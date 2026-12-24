@@ -47,7 +47,7 @@ Python citește toate coloanele; noi doar două: o coloană stricată în afara 
 | `git apply --check` pe copie curată a lui `4022d32b`, după cele opt legări | da (și binarele, la octet) |
 | `cargo check --release` al programelor (`user/`) | 0 erori, **12 avertismente, ca baza**; `desface` fără niciunul |
 | Linux, fișierul adevărat (75.137.198 octeți, `60401c34…`), citirea de aici + crate-ul din hub cu `--texte` | 60 / 60 documente în 0,9 s; `itemi_c2.jsonl` = `bb827e1b…` (1.038 rânduri) = `MANIFEST.json` = `construieste.py` cu pyarrow 27.0.0 |
-| QEMU `desface-parquet` (fișiere mici inventate de `proba/fa_parquet.py`): zstd + v1 + dicționar, Snappy + v2 + PLAIN, 4 grupuri, un `id` și un text lipsă în rânduri necerute | trece din prima, 16 / 16; cele 4 fișiere = `construieste.py` neschimbat; 7 refuzuri, nimic lăsat pe disc, cadrele toate înapoi |
+| QEMU `desface-parquet` (fișiere mici inventate de `proba/fa_parquet.py`): zstd + v2 + dicționar (scrisesem v1: vezi la capăt), Snappy + v2 + PLAIN, 4 grupuri, un `id` și un text lipsă în rânduri necerute | trece din prima, 16 / 16; cele 4 fișiere = `construieste.py` neschimbat; 7 refuzuri, nimic lăsat pe disc, cadrele toate înapoi |
 | QEMU cu **parquet-ul și examenul adevărate** (disc de 320 MB, doar aici, nu în scenariu, nu în hub) | `45783 randuri in 46 grupuri … 60 din 60`; `itemi_c2.jsonl` 1.038 rânduri, `bb827e1b…` = MANIFEST, scos de pe disc și comparat la octet cu al lui Python; C1 tot `02279a50…` |
 | durata / memoria în QEMU fără accelerare (256 MiB) | parquet-ul (suma + citirea) ≈ 10 s; tot examenul context ≈ 24 s; cea mai mare zonă cerută 16 MiB |
 | QEMU pe copia cu toate nouă legările: `desface-parquet`, `desface`, `lansator`, `boot` | 4 / 4 (scenariul vechi `desface` neschimbat, trece); nucleul fără trăsătura de probă: neatins (doar rânduri sub `cfg(feature)`) |
@@ -70,3 +70,10 @@ erorile discului păstrate în afara cititorului). Testul: `tools/test.sh desfac
 `tests/disk/desface-parquet/dp/` și sumele lui `construieste.py` neschimbat (singura atingere: `alege_fineweb.SHA256_PARQUET` primește
 suma fișierului de probă). Datele: cele patru rânduri inventate ale probei `desface` (`tests/disk/desface/desface/bun/texte.jsonl`) +
 rânduri de umplutură inventate. Niciun text de examen adevărat.
+
+## Adusă la zi, 24 dec, seara (baza `b04649d1`)
+- **Îndreptare a unei greșeli de-ale mele:** mai sus scria că scenariul probează „zstd + v1”. **Nu era așa:** pyarrow 27 scrie pagini v2 dacă nu i se cere altceva, deci
+  amândouă fișierele bune ale scenariului aveau pagini v2 (numărate acum cu `proba/pagini.py`). Paginile v1 erau probate doar de rulările cu fișierul FineWeb-2 adevărat
+  (75.137.198 octeți, descărcat din nou azi: 92 de pagini v1 + 92 de dicționare pe `id` și `text`, niveluri RLE), pe Linux și în QEMU.
+  Acum scenariul are și un caz `v1` adevărat, cu sumele lui `construieste.py`.
+- **DP-1 (`e25-revizie-os`):** nivelurile codate altfel decât RLE într-o pagină v1 = refuz cu numele codării. Caz nou, `niveluri` (`proba/fa_niveluri.py`, după `fa_parquet.py`).

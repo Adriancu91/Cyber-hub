@@ -1,8 +1,8 @@
 diff --git a/kernel/Cargo.toml b/kernel/Cargo.toml
-index f1474e72..a401ad35 100644
+index 6702a188..97668638 100644
 --- a/kernel/Cargo.toml
 +++ b/kernel/Cargo.toml
-@@ -255,6 +255,8 @@ test-confidentialitate = ["qemu-test"]
+@@ -270,6 +270,8 @@ test-confidentialitate = ["qemu-test"]
  test-putere = ["qemu-test"]
  test-cauta = ["qemu-test"]
  test-cautare-globala = ["qemu-test"]
@@ -12,10 +12,10 @@ index f1474e72..a401ad35 100644
  test-musafir = ["qemu-test"]
  test-descarca = ["qemu-test"]
 diff --git a/kernel/src/main.rs b/kernel/src/main.rs
-index 366965d7..80321e7c 100644
+index a2b4536a..34b2aa75 100644
 --- a/kernel/src/main.rs
 +++ b/kernel/src/main.rs
-@@ -843,6 +843,9 @@ fn run_tests() -> ! {
+@@ -849,6 +849,9 @@ fn run_tests() -> ! {
      #[cfg(feature = "test-threads")]
      tests::threads::run();
  
@@ -27,10 +27,10 @@ index 366965d7..80321e7c 100644
  
 diff --git a/kernel/src/tests/desface.rs b/kernel/src/tests/desface.rs
 new file mode 100644
-index 00000000..e994b3ba
+index 00000000..95dc2562
 --- /dev/null
 +++ b/kernel/src/tests/desface.rs
-@@ -0,0 +1,52 @@
+@@ -0,0 +1,70 @@
 +//! `desface` (Kronos's new exams unpacked without Python) on small invented exams (tests/disk/desface): the four exams,
 +//! then the refusals, which must leave no unpacked file behind. `tools/after-desface.sh` compares the files written with
 +//! those of Kronos's own Python programs. Every frame must come back.
@@ -57,9 +57,11 @@ index 00000000..e994b3ba
 +    let code = desface(&["context", "/disk/desface/bun/context", "/disk/desface/gata/doar-c1"]);
 +    assert!(code == 0, "desface: context fara texte a esuat (cod {})", code);
 +
-+    let refused: [(&str, &[&str], i64); 8] = [
++    let refused: [(&str, &[&str], i64); 10] = [
 +        ("fisierul exista deja", &["cod", "/disk/desface/bun/cod", "/disk/desface/gata/cod"], 2),
 +        ("dosarul rapoartelor", &["cod", "/disk/desface/bun/cod", "/disk/Raport/cod"], 2),
++        ("dosarul rapoartelor, cu .", &["cod", "/disk/desface/bun/cod", "/disk/./raport"], 2),
++        ("dosarul rapoartelor, cu ..", &["cod", "/disk/desface/bun/cod", "/disk/desface/../raport"], 2),
 +        ("--texte la cod", &["cod", "/disk/desface/bun/cod", "/disk/desface/rele", "--texte", "/disk/desface/bun/texte.jsonl"], 2),
 +        ("examenul altuia", &["planificare", "/disk/desface/bun/cod", "/disk/desface/rele"], 3),
 +        ("fisier de examen schimbat", &["rationament", "/disk/desface/rau/intrare", "/disk/desface/rele"], 3),
@@ -76,6 +78,22 @@ index 00000000..e994b3ba
 +    let left = crate::fs::list("/disk/desface/rele").expect("test: /disk/desface/rele").len();
 +    assert!(left == 0, "desface: refuzurile au lasat {} fisiere", left);
 +
++    // what a cut run left (`.part`) fills the disk: the next run takes its room back instead of refusing "MiB liberi"
++    let part = "/disk/desface/plin/itemi_rat.jsonl.part";
++    crate::fs::create_dirs("/disk/desface/plin").expect("test: /disk/desface/plin");
++    crate::fs::create(part, crate::fs::Kind::File).expect("test: .part");
++    let zero = alloc::vec![0u8; 256 * 1024];
++    let mut at = 0u64;
++    while crate::fs::space("/disk").ok().flatten().is_some_and(|(_, free)| free > (1 << 20)) {
++        at += crate::fs::write(part, at, &zero).expect("test: umplerea discului") as u64;
++    }
++    drop(zero);
++    let code = desface(&["rationament", "/disk/desface/bun/rationament", "/disk/desface/plin"]);
++    assert!(code == 0, "desface: discul plin de un .part ramas ({} octeti): cod {}", at, code);
++    for f in crate::fs::list("/disk/desface/plin").expect("test: /disk/desface/plin") {
++        crate::fs::remove(&alloc::format!("/disk/desface/plin/{}", f.0)).expect("test: sterg");
++    }
++
 +    while crate::sched::alive() > 1 {
 +        crate::sched::sleep_ms(10);
 +    }
@@ -84,7 +102,7 @@ index 00000000..e994b3ba
 +    crate::info!("test: desface: examenele desfacute fara Python OK");
 +}
 diff --git a/kernel/src/tests/mod.rs b/kernel/src/tests/mod.rs
-index 4c2a245c..b469fac9 100644
+index 8845be7c..feaddbc3 100644
 --- a/kernel/src/tests/mod.rs
 +++ b/kernel/src/tests/mod.rs
 @@ -8,6 +8,8 @@ pub mod fpu;
@@ -573,10 +591,10 @@ index 00000000..354cfeb2
 +{"id": "pl2-61-1", "examen": "PL2", "enunt": "As initial conditions I have that, the orange block is clear, the cyan block is clear, the red block is on the table, the cyan block is on the table, the hand is empty and the orange block is on top of the red block.\nMy goal is to have that the orange block is on top of the cyan block.", "lungime_optima": 2, "decizii": [{"variante": ["pick up the cyan block", "unstack the orange block from on top of the red block"], "corecte": [1], "ramas": 2}, {"variante": ["put down the orange block", "stack the orange block on top of the cyan block", "stack the orange block on top of the red block"], "corecte": [1], "ramas": 1}]}
 +{"id": "pl2-61-2", "examen": "PL2", "enunt": "As initial conditions I have that, the green block is on top of the white block, the white block is on the table, the yellow block is clear, the hand is empty and the yellow block is on top of the green block.\nMy goal is to have that the yellow block is on top of the white block and the green block is on top of the yellow block.", "lungime_optima": 8, "decizii": [{"variante": ["unstack the yellow block from on top of the green block"], "corecte": [0], "ramas": 8}, {"variante": ["put down the yellow block", "stack the yellow block on top of the green block"], "corecte": [0], "ramas": 7}, {"variante": ["unstack the green block from on top of the white block", "pick up the yellow block"], "corecte": [0], "ramas": 6}, {"variante": ["put down the green block", "stack the green block on top of the white block", "stack the green block on top of the yellow block"], "corecte": [0], "ramas": 5}, {"variante": ["pick up the green block", "pick up the white block", "pick up the yellow block"], "corecte": [2], "ramas": 4}, {"variante": ["put down the yellow block", "stack the yellow block on top of the green block", "stack the yellow block on top of the white block"], "corecte": [2], "ramas": 3}, {"variante": ["pick up the green block", "unstack the yellow block from on top of the white block"], "corecte": [0], "ramas": 2}, {"variante": ["put down the green block", "stack the green block on top of the yellow block"], "corecte": [1], "ramas": 1}]}
 diff --git a/tests/scenarios.txt b/tests/scenarios.txt
-index 5928d88e..a718a683 100644
+index 3719003c..d3062442 100644
 --- a/tests/scenarios.txt
 +++ b/tests/scenarios.txt
-@@ -95,6 +95,7 @@ confidentialitate | test-confidentialitate | success | hello: limitat gata;;hell
+@@ -98,6 +98,7 @@ confidentialitate | test-confidentialitate | success | hello: limitat gata;;hell
  putere | test-putere | success | putere: profil echilibrat (implicit);;putere:   Economic (economic): ;;putere: doar alegerea; nimic nu se schimba inca pe calculator;;putere: profil performanta salvat in /disk/config/settings.toml;;putere: profil performanta;;folosire: putere;;test: putere din terminal OK;;settings: salvat fus_orar +2, tastatura ro, putere economic in /disk/config/settings.toml;;test: putere in Setari OK;;settings: salvat fus_orar +2, tastatura ro, putere economic, actualizari securitate intreaba mari oprit in /disk/config/settings.toml;;settings: os-44 sarita (scris in /disk/actualizare-sarita.txt);;desktop: versiune noua anuntata: os-44 (mare);;desktop: anuntul de versiune noua -> Setari;;test: actualizari in Setari si pe desktop OK;;PUTERE: captura;;putere: profil echilibrat salvat in;;test: putere OK;;TEST READY | tests/screens/putere.png@PUTERE: captura | disk=putere.img
  cauta | test-cauta | success | cauta: index de nume: ;;cauta: "cozonac" in nume: 2 rezultate;;cauta:   /disk/muzica/cantec-cozonac.wav (player);;cauta:   /disk/documente/reteta-cozonac.md (editor);;cauta: index de nume din /tmp/index-cauta.txt;;cauta:   /disk/poze/vacanta-mare.png (imagini);;cauta:   /disk/documente/ (dosar);;cauta: index de continut: ;;cauta:   /disk/documente/scrisoare-mama.txt (editor): "vin acasă de Crăciun, cu trenul de seară.";;cauta: "cozonac" in continut: 2 rezultate;;cauta:   /disk/cod/main.rs (editor): "// cozonac de proba";;cauta: "cozonac pufos" in continut: 1 rezultate;;cauta:   /disk/documente/reteta-cozonac.md (editor): "Cozonacul iese pufos dacă aluatul crește de două ori.";;cauta: "zzzz": nimic;;test: cauta din terminal OK;;lansator: caut "cozonac" in fisiere;;cauta: "cozonac" in nume: 2 rezultate, primul /disk/muzica/cantec-cozonac.wav;;cauta: "cozonac" in continut: 2 rezultate, primul;;CAUTA: captura;;test: cauta OK;;TEST READY | tests/screens/cauta.png@CAUTA: captura | disk=cauta.img
  cautare-globala | test-cautare-globala | success | cauta: index de nume: ;;lansator: cautare globala: ;;fisiere in index;;lansator: "cozonac": niciun program;;lansator: "cozonac": setari 0; manual 0; fisiere 2 (primul /disk/muzica/cantec-cozonac.wav);;lansator: pornesc /bin/editor "/disk/documente/reteta-cozonac.md";;lansator: "aranjament": setari 1 (prima Tastatura);;lansator: pornesc /bin/settings "Tastatura";;settings: cautare "Tastatura": ;;primul Tastatura (Ceas si limba);;lansator: "scurtaturi": setari 0; manual 1 (prima taste);;lansator: pornesc /bin/ajutor "pagina taste";;ajutor: pagina taste;;lansator: "craciun": nimic;;lansator: pornesc /bin/cauta "craciun";;lansator: "fisiere": ;;CAUTARE: captura;;test: cautare globala OK;;TEST READY | tests/screens/cautare-globala.png@CAUTARE: captura | disk=cauta.img
@@ -611,10 +629,10 @@ index 00000000..389a4bc1
 +grep -aq 'desface: planificare: REFUZAT: .*deja atins' "$ROOT/build/serial-desface.log" || fail "lipsește refuzul cu citat"
 +echo "[after-desface] OK: 6 fișiere = Python, refuzurile n-au lăsat nimic"
 diff --git a/user/Cargo.toml b/user/Cargo.toml
-index 979cc0a1..a6a5ff70 100644
+index 11d7ff98..8ba50087 100644
 --- a/user/Cargo.toml
 +++ b/user/Cargo.toml
-@@ -14,6 +14,10 @@ cyber_web = { path = "../web" }
+@@ -16,6 +16,10 @@ cyber_web = { path = "../web" }
  # P6-19 (C-16): Kronos operators and the CPU reference backend from Cyber-GPU (MIT, same author), pinned to one commit.
  gpu-compute = { git = "https://github.com/Adriancu91/cyber-gpu", rev = "a2f9736" }
  
@@ -3023,10 +3041,10 @@ index 00000000..e1a35a18
 +}
 diff --git a/user/src/bin/desface.rs b/user/src/bin/desface.rs
 new file mode 100644
-index 00000000..c52f4836
+index 00000000..470fa3dc
 --- /dev/null
 +++ b/user/src/bin/desface.rs
-@@ -0,0 +1,305 @@
+@@ -0,0 +1,319 @@
 +//! `desface <rationament|planificare|context|cod> <dosarul EXAMEN> <dosarul de iesire> [--texte <id-text.jsonl>]`:
 +//! the unpacked files of Kronos's new exams (what `examene/<exam>/program/construieste.py` of the hub makes), without
 +//! Python. The rules are in the crate `desface_examene` (user/desface_examene); this file gives it the disk.
@@ -3179,10 +3197,20 @@ index 00000000..c52f4836
 +    (3, without_text(e))
 +}
 +
-+/// The folder where automatic reports are taken from and sent to the public hub.
++/// The folder where automatic reports are taken from and sent to the public hub. The kernel resolves `.` and `..`
++/// (`fs::vfs::components`), so they are resolved here too: `/usb/./raport` is `/usb/raport`.
 +fn goes_to_the_hub(dir: &str) -> bool {
-+    let mut parts = dir.split('/').filter(|p| !p.is_empty()).skip(1);
-+    parts.next().is_some_and(|p| p.eq_ignore_ascii_case("raport"))
++    let mut parts: Vec<&str> = Vec::new();
++    for p in dir.split('/') {
++        match p {
++            "" | "." => {}
++            ".." => {
++                parts.pop();
++            }
++            p => parts.push(p),
++        }
++    }
++    parts.get(1).is_some_and(|p| p.eq_ignore_ascii_case("raport"))
 +}
 +
 +fn run(exam: &str, dir: &str, out_dir: &str, texts: Option<&str>) -> R<()> {
@@ -3216,6 +3244,10 @@ index 00000000..c52f4836
 +        if made < 0 {
 +            return Err(disk(out_dir, made));
 +        }
++    }
++    // A run that was cut may have left its `.part` files (up to 113 MB): their room is ours.
++    for name in names {
++        cyber_user::remove(&format!("{}/{}.part", out_dir, name));
 +    }
 +    if let Ok((_, free)) = cyber_user::fs_space(out_dir) {
 +        if free < bytes + (1 << 20) {

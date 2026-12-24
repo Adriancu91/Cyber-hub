@@ -57,3 +57,10 @@ a modului automat, nimic din acces, criptare, rețea sau antrenare. `aduce.py` (
 De citit: `user/src/bin/construieste-r4.rs`: că o eroare a discului la citire nu e luată drept „fișier lipsă” (doar `E_NOT_FOUND`); că nu se scrie
 nimic la un refuz; că `write_file` nu lasă `.part`; că opțiunile refuzate de `argparse` (alte valori) dau 2. Proba independentă: `proba/fa_cazuri.py`
 refăcut (cu generatorul `e25-note`, sămânța 2424, 40 B) trebuie să dea aceleași fișiere.
+
+## Adusă la zi, 24 dec, seara (baza `b04649d1`)
+- **CR-1 (`e25-revizie-os`):** `.part` nu mai rămâne când recitirea dă eroare sau când numele e un dosar (cod 4). Altfel decât a propus revizorul: dacă fișierul vechi s-a șters
+  și redenumirea pică, `.part` **rămâne**, fiindcă e singura copie întreagă, iar mesajul îi spune numele (redenumirea OS-ului nu scrie peste un nume existent).
+- **CR-3:** `--dest ""` = refuz (cod 2), nu rădăcina discului. La Python, `""` e dosarul curent; programele OS-ului nu au așa ceva.
+- **CR-2, de știut:** mai strict decât `argparse`: `--dest=D`, prescurtările (`--de D`) și `-h` sunt refuzate cu 2; se scrie `--dest D`.
+- Scenariul are trei rulări în plus: `SHA256SUMS` un dosar → 4, fără `.part`; aceeași comandă după aceea → aceleași fișiere; `--dest` gol → 2.

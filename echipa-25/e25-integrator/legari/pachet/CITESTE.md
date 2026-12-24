@@ -62,3 +62,10 @@ Verdict: `PACHET REFACUT` sau `REFUZAT: <de ce>`.
   `pachet_kronos::curatare` primește textul deja scos din parquet. În OS nu există cititor parquet (nici Thrift, nici Snappy / ZSTD).
 - **zip:** perechile OPUS (Tatoeba, Europarl) vin arhivate zip; `curatare::perechi` primește fișierele `.en` / `.ro` scoase. În OS: niciun cititor zip (deflate).
 - **bz2 / XML / wikitext** există acum în crate (runda a zecea a `e25-pachete`) și vin cu `aduce.sh`, dar **nicio comandă a OS-ului nu le cheamă încă**.
+
+## Adusă la zi, 24 dec, seara (baza `b04649d1`)
+- **LG-1 / LG-2 (`e25-revizie-os`):** diferența nu mai are în context rândurile cu revizia Cyber-GPU, deci o urcare a bibliotecii nu o mai strică:
+  dependența stă în `kernel/Cargo.toml` după `cyber_tls`, iar `kernel/Cargo.lock` **nu mai e în diferență** (prima construire îl completează singură, fără
+  descărcări, ca la `user/Cargo.lock`). Probat: se aplică pe `be9219b7`, pe `b04649d1` și pe o copie cu o revizie inventată.
+- **PK-2 (`e25-revizie-os`), pusă în legare:** suma hărții din rețetă se taie fără panică și când nu e hexazecimală. Caz nou în `antrenare-pachet-refa`: pachetul
+  `harta-rea` (făcut de `proba/fa_harta_rea.py`) → `REFUZAT: harta are alta suma…`. `reparatii-5/PK-2/` nu mai trebuie aplicată separat.

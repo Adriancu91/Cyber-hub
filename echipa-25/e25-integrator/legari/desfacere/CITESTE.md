@@ -61,3 +61,7 @@ Predicția, scrisă înainte: `PREDICTIE.md`.
 ## Cum se reface proba
 `python3.12 -I proba/fa_proba.py <clona hub-ului> <clona OS-ului>` face examenele inventate (din `e25-note/vectori/desfacere.json`) și sumele de referință, rulând
 programele Kronos neschimbate.
+
+## Adusă la zi, 24 dec, seara (baza `b04649d1`)
+**DS-1 (`e25-revizie-os`, `reparatii-5/DS-1/`) e acum în legare; nu se mai aplică separat.** **DS-2:** fișierele `.part` rămase de la o rulare tăiată se șterg înaintea
+verificării locului. Scenariul `desface` are trei cazuri în plus (două căi scrise altfel spre dosarul rapoartelor; discul umplut de un `.part`). Rămâne DS-3 (doar un mesaj).

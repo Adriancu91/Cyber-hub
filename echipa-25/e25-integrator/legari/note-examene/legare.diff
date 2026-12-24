@@ -1,5 +1,5 @@
 diff --git a/kernel/Cargo.toml b/kernel/Cargo.toml
-index 0a9082e5..942ac966 100644
+index b8784010..5e160baf 100644
 --- a/kernel/Cargo.toml
 +++ b/kernel/Cargo.toml
 @@ -52,6 +52,8 @@ test-panic = ["qemu-test"]
@@ -40,10 +40,10 @@ index bceb8a74..e67be3cd 100644
  #[cfg(feature = "test-smp")]
 diff --git a/kernel/src/tests/note_examene.rs b/kernel/src/tests/note_examene.rs
 new file mode 100644
-index 00000000..951e9433
+index 00000000..9f59f37a
 --- /dev/null
 +++ b/kernel/src/tests/note_examene.rs
-@@ -0,0 +1,33 @@
+@@ -0,0 +1,42 @@
 +//! `note-examene` (the mark of the four new exams without Python) on invented cases made from e25-note's vectors
 +//! (tests/disk/note-examene, made by team 25's `legari/note-examene/proba/fa_cazuri.py`): every line of `/disk/ne/cazuri.txt` is one run (name, the exit code Python gave, the program's arguments, tab-separated).
 +//! The exit code must be Python's; `tools/after-note-examene.sh` then compares the files written and the lines printed with
@@ -68,6 +68,15 @@ index 00000000..951e9433
 +        assert!(code == want, "note-examene: {}: cod {}, Python a dat {}", name, code, want);
 +        n += 1;
 +    }
++    // `--iesire` that is a folder: a disk error (4), and no `.part` left beside it
++    let line = list.lines().find(|l| l.split('\t').nth(1) == Some("0") && l.contains("\t--iesire\t")).expect("test: un caz bun cu --iesire");
++    let mut all = alloc::vec!["note-examene"];
++    all.extend(line.split('\t').skip(2));
++    let at = all.iter().position(|a| *a == "--iesire").unwrap() + 1;
++    all[at] = "/disk/ne";
++    let code = crate::proc::wait(crate::proc::spawn_path("/bin/note-examene", &all).expect("note-examene nu porneste"));
++    assert!(code == 4, "note-examene cu --iesire un dosar: cod {}", code);
++    assert!(crate::fs::kind("/disk/ne.part").is_err(), "note-examene: .part ramas langa un dosar");
 +    let code = crate::proc::wait(crate::proc::spawn_path("/bin/note-examene", &["note-examene", "altceva"]).expect("note-examene nu porneste"));
 +    assert!(code == 2, "note-examene altceva: cod {}", code);
 +    while crate::sched::alive() > 1 {
@@ -6762,12 +6771,12 @@ index 00000000..d1c0314a
 + }
 +}
 diff --git a/tests/scenarios.txt b/tests/scenarios.txt
-index ccce9cc7..dddd8b51 100644
+index d083ec8c..94db3ff5 100644
 --- a/tests/scenarios.txt
 +++ b/tests/scenarios.txt
 @@ -101,6 +101,7 @@ cautare-globala | test-cautare-globala | success | cauta: index de nume: ;;lansa
  desface | test-desface | success | desface: itemi_rat.jsonl: 31 randuri, 6576 octeti, sha256 16a9c1f55f73030dede98530d0065feb2473869cc9587b9c08b21222e3576935;;desface: rationament: DESFACUT in /disk/desface/gata/rationament: sumele = MANIFEST.json, recitite de pe disc la fel;;desface: itemi_plan.jsonl: 28 randuri, 19082 octeti, sha256 5c80165d42122129ae0e48eb5cde0664e58bd716e68219a75614e4f880d2d295;;desface: planificare: DESFACUT;;desface: itemi_cod.jsonl: 18 randuri, 4873 octeti, sha256 97d139b95ecdb7e29f3bd8dca9a6dc295a0b0b27c208ffb10e7c6815f906a196;;desface: generare_cod.jsonl: 6 randuri, 1101 octeti, sha256 08fc02579ef1ddd7a35e75024660cf3d544a3455883cb4526b48607da886bdbd;;desface: cod: DESFACUT;;desface: itemi_c1.jsonl: 60 randuri, 174822 octeti, sha256 16da66e4c7d048bb15dc2df2615cf3d87dddce2d2fb843559612af190aec7676;;desface: itemi_c2.jsonl: 15 randuri, 84814 octeti, sha256 e0a391f4355975617f14927fecab4e6a1f18e0a3fcd27586c4b0a1b760a017c2;;desface: context: DESFACUT in /disk/desface/gata/context:;;desface: context: DESFACUT in /disk/desface/gata/doar-c1:;;itemi_cod.jsonl exista deja: nu scriu peste el;;de acolo rapoartele urca in hub;;--texte merge doar la context;;MANIFEST.json nu are itemi_plan.jsonl la `desfacute`;;r2_gsm8k.jsonl lipse;;un fisier desfacut nu are suma din MANIFEST.json;;/disk/desface/nu-exista/MANIFEST.json: ;;test: desface: examenele desfacute fara Python OK;;TEST READY | | disk=desface.img timeout=300
- desface-parquet | test-desface-parquet | success | desface: parquet: 14 randuri in 4 grupuri, suma c9f01dd38f9f738cc50bf2aadcde4d8cb24aad80cae881e91ec01996f095d8c1; 3 din 3 documente gasite;;desface: itemi_c2.jsonl: 15 randuri, 84814 octeti, sha256 e0a391f4355975617f14927fecab4e6a1f18e0a3fcd27586c4b0a1b760a017c2;;desface: context: DESFACUT in /disk/dp/gata/zstd:;;desface: parquet: 14 randuri in 4 grupuri, suma 0c0f2e27e1c9da09535c905d337f802adbaf784420d4141e745c2188ce0aff8c; 3 din 3 documente gasite;;desface: context: DESFACUT in /disk/dp/gata/v2:;;arhivarea 2 nu e cunoscuta;;suma lui /disk/dp/v2/fw.parquet nu e c9f01dd38f9f738cc50bf2aadcde4d8cb24aad80cae881e91ec01996f095d8c1;;desface: parquet: 13 randuri in 4 grupuri;; 2 din 3 documente gasite;;documentul doc-50-1 lips;;documentul doc-50-2 nu are text;;--texte merge doar la context; --parquet la fel;;folosire: desface;;nu-exista.parquet: nu exista;;test: desface-parquet: C2 / C3 din parquet fara Python OK;;TEST READY | | disk=desface-parquet.img timeout=300
+ desface-parquet | test-desface-parquet | success | desface: parquet: 14 randuri in 4 grupuri, suma c9f01dd38f9f738cc50bf2aadcde4d8cb24aad80cae881e91ec01996f095d8c1; 3 din 3 documente gasite;;desface: itemi_c2.jsonl: 15 randuri, 84814 octeti, sha256 e0a391f4355975617f14927fecab4e6a1f18e0a3fcd27586c4b0a1b760a017c2;;desface: context: DESFACUT in /disk/dp/gata/zstd:;;desface: parquet: 14 randuri in 4 grupuri, suma 0c0f2e27e1c9da09535c905d337f802adbaf784420d4141e745c2188ce0aff8c; 3 din 3 documente gasite;;desface: context: DESFACUT in /disk/dp/gata/v2:;;desface: parquet: 14 randuri in 4 grupuri, suma 9ebfe103210c91397f16c8b5c8bcb59f9646b9359c533602e4a53f3d46f35378; 3 din 3 documente gasite;;desface: context: DESFACUT in /disk/dp/gata/v1:;;arhivarea 2 nu e cunoscuta;;niveluri codate 4 (stiu doar RLE, 3);;suma lui /disk/dp/v2/fw.parquet nu e c9f01dd38f9f738cc50bf2aadcde4d8cb24aad80cae881e91ec01996f095d8c1;;desface: parquet: 13 randuri in 4 grupuri;; 2 din 3 documente gasite;;documentul doc-50-1 lips;;documentul doc-50-2 nu are text;;--texte merge doar la context; --parquet la fel;;folosire: desface;;nu-exista.parquet: nu exista;;test: desface-parquet: C2 / C3 din parquet fara Python OK;;TEST READY | | disk=desface-parquet.img timeout=300
  note-r4 | test-note-r4 | success | note-r4 caz nota-001-doar_bac: cod 0;;note-r4 caz parquet-000-bun: cod 0;;test: note-r4: 40 cazuri cu codul lui Python OK;;TEST READY | | disk=note-r4.img timeout=900
 +note-examene | test-note-examene | success | note-examene caz rat-003: cod 0;;note-examene caz ctx-001-doar-c1: cod 0;;test: note-examene: 60 cazuri cu codul lui Python OK;;TEST READY | | disk=note-examene.img timeout=900
  setari-mutare | test-setari-mutare | success | settings: export: ;;chei si poza de profil in /disk/export.txt;;test: setari mutare: export ;;fara secrete;;settings: verifica: /disk/export.txt verificat (SHA-256 bun;;cu poza de profil;;settings: verifica:   tema: intunecat -> luminos;;settings: import: importat in /disk/config/settings.toml; cele vechi in /disk/config/settings.toml.inainte-import;;test: setari mutare: import OK;;settings: import: refuzat: verificarea SHA-256 nu se potriveste;;settings: import: refuzat: nu e un export de setari;;test: setari mutare: refuzurile OK;;settings: exportat: ;;in /disk/setari-cyber.txt;;settings: import: /disk/setari-cyber.txt verificat (SHA-256 bun;;apasa Sigur?;;MUTARE: captura;;settings: import: importat in;;test: setari mutare OK;;TEST READY | tests/screens/setari-mutare.png@MUTARE: captura | disk=mutare.img
@@ -8196,10 +8205,10 @@ index 00000000..7643705e
 +}
 diff --git a/user/src/bin/note-examene.rs b/user/src/bin/note-examene.rs
 new file mode 100644
-index 00000000..364046d7
+index 00000000..3c354bd5
 --- /dev/null
 +++ b/user/src/bin/note-examene.rs
-@@ -0,0 +1,390 @@
+@@ -0,0 +1,397 @@
 +//! `note-examene`: the mark of Kronos's four new exams without Python — `examene/<exam>/program/noteaza.py` of the hub
 +//! (RAT-1 rationament, PLAN-1 planificare, context, COD-1 cod), with the same options:
 +//!
@@ -8329,16 +8338,23 @@ index 00000000..364046d7
 +        cyber_user::remove(&part);
 +        return Err(disk(&part, s));
 +    }
-+    if read_opt(&part)?.as_deref() != Some(text.as_bytes()) {
++    let back = read_opt(&part).inspect_err(|_| {
++        cyber_user::remove(&part);
++    })?;
++    if back.as_deref() != Some(text.as_bytes()) {
 +        cyber_user::remove(&part);
 +        return Err((4, format!("note-examene: {}: recitit de pe disc, nu e la fel", part)));
 +    }
-+    if cyber_user::stat(path) >= 0 {
-+        cyber_user::remove(path);
++    let there = cyber_user::stat(path);
++    let gone = if there == cyber_user::E_IS_DIR { there } else if there >= 0 { cyber_user::remove(path) } else { 0 };
++    if gone < 0 {
++        cyber_user::remove(&part);
++        return Err(disk(path, gone));
 +    }
 +    let n = cyber_user::rename(&part, path);
 +    if n < 0 {
-+        return Err(disk(path, n));
++        // the old file is gone and the new one is whole on the disk: it stays, and its name is said
++        return Err((4, format!("note-examene: {}: {}; fisierul nou, intreg si recitit, a ramas ca {}", path, error_text(n), part)));
 +    }
 +    let dir = path.rsplit_once('/').map_or("/", |(d, _)| if d.is_empty() { "/" } else { d });
 +    let s = cyber_user::sync(dir);

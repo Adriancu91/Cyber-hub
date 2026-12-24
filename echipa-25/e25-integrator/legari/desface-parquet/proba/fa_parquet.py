@@ -64,7 +64,9 @@ def scrie(nume, rows, **opt):
     return d, f, s
 
 
+# pyarrow 27 scrie pagini v2 dacă nu i se cere altceva: `zstd` are pagini v2; paginile v1 doar în `v1` (pagini.py le numără)
 cazuri = {
+    "v1": (randuri(), dict(compression="zstd", data_page_version="1.0")),
     "zstd": (randuri(), dict(compression="zstd")),
     "v2": (randuri(), dict(compression="snappy", data_page_version="2.0", use_dictionary=["id"])),
     "gzip": (randuri(), dict(compression="gzip")),

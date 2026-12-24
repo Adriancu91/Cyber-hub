@@ -1,5 +1,5 @@
 diff --git a/kernel/Cargo.toml b/kernel/Cargo.toml
-index 942ac966..98651af4 100644
+index 5e160baf..e37674a0 100644
 --- a/kernel/Cargo.toml
 +++ b/kernel/Cargo.toml
 @@ -54,6 +54,8 @@ test-jurnal-panica = ["qemu-test"]
@@ -27,10 +27,10 @@ index 4a6882d1..e6bb7fd9 100644
  
 diff --git a/kernel/src/tests/construieste_r4.rs b/kernel/src/tests/construieste_r4.rs
 new file mode 100644
-index 00000000..4cb6cdc0
+index 00000000..23e8588d
 --- /dev/null
 +++ b/kernel/src/tests/construieste_r4.rs
-@@ -0,0 +1,33 @@
+@@ -0,0 +1,46 @@
 +//! `construieste-r4` (the R4 items cut out of PDF papers without Python) on invented papers written by e25-note's generator
 +//! (tests/disk/construieste-r4, made by team 25's `legari/construieste-r4/proba/fa_cazuri.py`): every line of `/disk/cr4/cazuri.txt` is one run (name, the exit code Python gave, the program's arguments, tab-separated).
 +//! The exit code must be Python's; `tools/after-construieste-r4.sh` then compares the sums of the files written and the lines
@@ -55,6 +55,19 @@ index 00000000..4cb6cdc0
 +        assert!(code == want, "construieste-r4: {}: cod {}, Python a dat {}", name, code, want);
 +        n += 1;
 +    }
++    let again = |dest: &str| crate::proc::wait(crate::proc::spawn_path("/bin/construieste-r4", &["construieste-r4", "--dest", dest]).expect("construieste-r4 nu porneste"));
++    // a name that is a folder: a disk error (4) and no `.part`; put right, the same command makes the same files again
++    let (dest, sums) = ("/disk/cr4/B2424-0000", "/disk/cr4/B2424-0000/SHA256SUMS");
++    crate::fs::remove(sums).expect("test: SHA256SUMS");
++    crate::fs::create_dirs(sums).expect("test: dosar SHA256SUMS");
++    let code = again(dest);
++    assert!(code == 4, "construieste-r4 cu SHA256SUMS un dosar: cod {}", code);
++    assert!(crate::fs::kind("/disk/cr4/B2424-0000/SHA256SUMS.part").is_err(), "construieste-r4: .part ramas langa un dosar");
++    crate::fs::remove(sums).expect("test: dosar SHA256SUMS");
++    let code = again(dest);
++    assert!(code == 0, "construieste-r4 a doua oara: cod {}", code);
++    let code = again("");
++    assert!(code == 2, "construieste-r4 --dest gol: cod {}", code);
 +    let code = crate::proc::wait(crate::proc::spawn_path("/bin/construieste-r4", &["construieste-r4", "altceva"]).expect("construieste-r4 nu porneste"));
 +    assert!(code == 2, "construieste-r4 altceva: cod {}", code);
 +    while crate::sched::alive() > 1 {
@@ -10016,11 +10029,11 @@ index 00000000..f79ac37a
 +B2424-0002-al-doilea	0	--dest	/disk/cr4/B2424-0002-al-doilea	--al-doilea	propriu
 +B2424-0003-al-doilea	0	--dest	/disk/cr4/B2424-0003-al-doilea	--extractor	propriu	--al-doilea	propriu
 diff --git a/tests/scenarios.txt b/tests/scenarios.txt
-index dddd8b51..fd3ee1f1 100644
+index 94db3ff5..0a8c4239 100644
 --- a/tests/scenarios.txt
 +++ b/tests/scenarios.txt
 @@ -102,6 +102,7 @@ desface | test-desface | success | desface: itemi_rat.jsonl: 31 randuri, 6576 oc
- desface-parquet | test-desface-parquet | success | desface: parquet: 14 randuri in 4 grupuri, suma c9f01dd38f9f738cc50bf2aadcde4d8cb24aad80cae881e91ec01996f095d8c1; 3 din 3 documente gasite;;desface: itemi_c2.jsonl: 15 randuri, 84814 octeti, sha256 e0a391f4355975617f14927fecab4e6a1f18e0a3fcd27586c4b0a1b760a017c2;;desface: context: DESFACUT in /disk/dp/gata/zstd:;;desface: parquet: 14 randuri in 4 grupuri, suma 0c0f2e27e1c9da09535c905d337f802adbaf784420d4141e745c2188ce0aff8c; 3 din 3 documente gasite;;desface: context: DESFACUT in /disk/dp/gata/v2:;;arhivarea 2 nu e cunoscuta;;suma lui /disk/dp/v2/fw.parquet nu e c9f01dd38f9f738cc50bf2aadcde4d8cb24aad80cae881e91ec01996f095d8c1;;desface: parquet: 13 randuri in 4 grupuri;; 2 din 3 documente gasite;;documentul doc-50-1 lips;;documentul doc-50-2 nu are text;;--texte merge doar la context; --parquet la fel;;folosire: desface;;nu-exista.parquet: nu exista;;test: desface-parquet: C2 / C3 din parquet fara Python OK;;TEST READY | | disk=desface-parquet.img timeout=300
+ desface-parquet | test-desface-parquet | success | desface: parquet: 14 randuri in 4 grupuri, suma c9f01dd38f9f738cc50bf2aadcde4d8cb24aad80cae881e91ec01996f095d8c1; 3 din 3 documente gasite;;desface: itemi_c2.jsonl: 15 randuri, 84814 octeti, sha256 e0a391f4355975617f14927fecab4e6a1f18e0a3fcd27586c4b0a1b760a017c2;;desface: context: DESFACUT in /disk/dp/gata/zstd:;;desface: parquet: 14 randuri in 4 grupuri, suma 0c0f2e27e1c9da09535c905d337f802adbaf784420d4141e745c2188ce0aff8c; 3 din 3 documente gasite;;desface: context: DESFACUT in /disk/dp/gata/v2:;;desface: parquet: 14 randuri in 4 grupuri, suma 9ebfe103210c91397f16c8b5c8bcb59f9646b9359c533602e4a53f3d46f35378; 3 din 3 documente gasite;;desface: context: DESFACUT in /disk/dp/gata/v1:;;arhivarea 2 nu e cunoscuta;;niveluri codate 4 (stiu doar RLE, 3);;suma lui /disk/dp/v2/fw.parquet nu e c9f01dd38f9f738cc50bf2aadcde4d8cb24aad80cae881e91ec01996f095d8c1;;desface: parquet: 13 randuri in 4 grupuri;; 2 din 3 documente gasite;;documentul doc-50-1 lips;;documentul doc-50-2 nu are text;;--texte merge doar la context; --parquet la fel;;folosire: desface;;nu-exista.parquet: nu exista;;test: desface-parquet: C2 / C3 din parquet fara Python OK;;TEST READY | | disk=desface-parquet.img timeout=300
  note-r4 | test-note-r4 | success | note-r4 caz nota-001-doar_bac: cod 0;;note-r4 caz parquet-000-bun: cod 0;;test: note-r4: 40 cazuri cu codul lui Python OK;;TEST READY | | disk=note-r4.img timeout=900
  note-examene | test-note-examene | success | note-examene caz rat-003: cod 0;;note-examene caz ctx-001-doar-c1: cod 0;;test: note-examene: 60 cazuri cu codul lui Python OK;;TEST READY | | disk=note-examene.img timeout=900
 +construieste-r4 | test-construieste-r4 | success | construieste-r4 caz B2424-0000: cod 0;;construieste-r4 caz B2424-0002-al-doilea: cod 0;;test: construieste-r4: 28 cazuri cu codul lui Python OK;;TEST READY | | disk=construieste-r4.img timeout=1200
@@ -16044,10 +16057,10 @@ index 00000000..a104620e
 +
 diff --git a/user/src/bin/construieste-r4.rs b/user/src/bin/construieste-r4.rs
 new file mode 100644
-index 00000000..71f88b47
+index 00000000..c26b58a5
 --- /dev/null
 +++ b/user/src/bin/construieste-r4.rs
-@@ -0,0 +1,165 @@
+@@ -0,0 +1,172 @@
 +//! `construieste-r4 --dest D [--extractor propriu] [--al-doilea propriu]`: the R4 exam's items cut out of the PDF papers
 +//! without Python — `examene/r4/program/construieste.py` (1.9) of the hub, with the same options. From `D` it reads
 +//! `MANIFEST_R4_SURSE.json` and the PDF files of `fisiere/`, and writes into `D`, byte for byte as the Python program:
@@ -16131,16 +16144,23 @@ index 00000000..71f88b47
 +        cyber_user::remove(&part);
 +        return Err(disk(&part, s));
 +    }
-+    if read_opt(&part)?.as_deref() != Some(bytes) {
++    let back = read_opt(&part).inspect_err(|_| {
++        cyber_user::remove(&part);
++    })?;
++    if back.as_deref() != Some(bytes) {
 +        cyber_user::remove(&part);
 +        return Err((4, format!("construieste-r4: {}: recitit de pe disc, nu e la fel", part)));
 +    }
-+    if cyber_user::stat(path) >= 0 {
-+        cyber_user::remove(path);
++    let there = cyber_user::stat(path);
++    let gone = if there == cyber_user::E_IS_DIR { there } else if there >= 0 { cyber_user::remove(path) } else { 0 };
++    if gone < 0 {
++        cyber_user::remove(&part);
++        return Err(disk(path, gone));
 +    }
 +    let n = cyber_user::rename(&part, path);
 +    if n < 0 {
-+        return Err(disk(path, n));
++        // the old file is gone and the new one is whole on the disk: it stays, and its name is said
++        return Err((4, format!("construieste-r4: {}: {}; fisierul nou, intreg si recitit, a ramas ca {}", path, error_text(n), part)));
 +    }
 +    Ok(())
 +}
@@ -16158,7 +16178,7 @@ index 00000000..71f88b47
 +        }
 +        i += 2;
 +    }
-+    let dest = dest.ok_or_else(|| (2, String::from("eroare: lipseste --dest")))?.trim_end_matches('/');
++    let dest = dest.filter(|d| !d.is_empty()).ok_or_else(|| (2, String::from("eroare: lipseste --dest")))?.trim_end_matches('/');
 +    let dest = if dest.is_empty() { "/" } else { dest };
 +    // the crate asks for files by their path inside --dest; a disk error is kept and reported instead of the crate's result
 +    let mut disk_error: Option<(i64, String)> = None;

@@ -1,40 +1,20 @@
-diff --git a/kernel/Cargo.lock b/kernel/Cargo.lock
-index b0284bba..cc309f44 100644
---- a/kernel/Cargo.lock
-+++ b/kernel/Cargo.lock
-@@ -41,6 +41,7 @@ dependencies = [
-  "gpu-sim",
-  "limine",
-  "nvidia-ga104",
-+ "pachet_kronos",
- ]
- 
- [[package]]
-@@ -137,3 +138,7 @@ dependencies = [
- name = "nvidia-rm570"
- version = "0.1.0"
- source = "git+https://github.com/Adriancu91/cyber-gpu?rev=bed4c46#bed4c46ef039ea8c590182cc4fc7f782b5ec8a91"
-+
-+[[package]]
-+name = "pachet_kronos"
-+version = "0.1.0"
 diff --git a/kernel/Cargo.toml b/kernel/Cargo.toml
-index ffaaba74..e3839b31 100644
+index 1eed257f..a93a6180 100644
 --- a/kernel/Cargo.toml
 +++ b/kernel/Cargo.toml
-@@ -30,6 +30,9 @@ nvidia-ga104 = { git = "https://github.com/Adriancu91/cyber-gpu", rev = "bed4c46
- gpu-compute = { git = "https://github.com/Adriancu91/cyber-gpu", rev = "bed4c46" }
- # SIMULATION only (`gpu identifica --sim` in test builds); never compiled into the kernel people boot.
- gpu-sim = { git = "https://github.com/Adriancu91/cyber-gpu", rev = "bed4c46", optional = true }
+@@ -17,6 +17,9 @@ cyber_ecran = { path = "../ecran" }
+ cyber_punte = { path = "../punte" }
+ # P6-455 (PLAN-OS 2.3 a): our own TLS 1.3 client in the kernel, the pipe of the remote screen's link to the relay.
+ cyber_tls = { path = "../tls" }
 +# Echipa 25 (step 3): Kronos's training package without Python (hub echipa-25/e25-pachete/pachet_kronos, copied by
 +# legari/pachet/aduce.sh): the window draws, KFE1, SHA256SUMS, the recipe's JSON.
 +pachet_kronos = { path = "../pachet_kronos" }
- 
- [features]
- # P6-40 (C-52): the TEST STICK for the I6 window with Adrian: `gpu i6 --scrie` may write to the card (Bus Master, GSP
+ # P6-01: Realtek RTL8168/8111 driver logic (tested on the host against a model of the chip).
+ cyber_rtl8168 = { path = "../rtl8168" }
+ # P6-16: Intel e1000/82574/I219 driver logic (tested on the host against a model).
 diff --git a/kernel/src/shell/antrenare_pachet_refa.rs b/kernel/src/shell/antrenare_pachet_refa.rs
 new file mode 100644
-index 00000000..646b1e43
+index 00000000..b886d798
 --- /dev/null
 +++ b/kernel/src/shell/antrenare_pachet_refa.rs
 @@ -0,0 +1,149 @@
@@ -119,7 +99,7 @@ index 00000000..646b1e43
 +    let map_bytes = read(map_path)?;
 +    let map_sum = sha256::sha256_hex(&map_bytes);
 +    match at(&r, &["date", "harta", "sha256"]).and_then(Json::ca_text) {
-+        Some(want) if want != map_sum => return Err(format!("harta are alta suma SHA-256 decat in reteta ({}…, reteta {}…)", &map_sum[..12], &want[..want.len().min(12)])),
++        Some(want) if want != map_sum => return Err(format!("harta are alta suma SHA-256 decat in reteta ({}…, reteta {}…)", &map_sum[..12], want.get(..12).unwrap_or(want))),
 +        Some(_) => out.push(format!("antrenare pachet-refa: harta: suma SHA-256 = cea din reteta ({}…)", &map_sum[..12])),
 +        None => out.push(format!("antrenare pachet-refa: harta: reteta nu are suma hartii (pachet fara sume de date); harta data are {}…", &map_sum[..12])),
 +    }
@@ -188,7 +168,7 @@ index 00000000..646b1e43
 +    Ok(())
 +}
 diff --git a/kernel/src/shell/mod.rs b/kernel/src/shell/mod.rs
-index 2a603caf..2346112c 100644
+index 1d036045..17aa7c4d 100644
 --- a/kernel/src/shell/mod.rs
 +++ b/kernel/src/shell/mod.rs
 @@ -17,6 +17,7 @@ pub mod antrenare_ferestre; // P6-519: the windows of the patch phase
@@ -1022,6 +1002,235 @@ index 00000000..213cabbf
 + }
 +}
 \ No newline at end of file
+diff --git a/tests/disk/pachet-refa/pachete/harta-rea/FORMAT.md b/tests/disk/pachet-refa/pachete/harta-rea/FORMAT.md
+new file mode 100644
+index 00000000..b4d245ca
+--- /dev/null
++++ b/tests/disk/pachet-refa/pachete/harta-rea/FORMAT.md
+@@ -0,0 +1,24 @@
++# `ferestre.bin` (KFE1, versiunea 1)
++
++Scris de `unelte/pachet_os.py` (S165). Totul little-endian.
++
++| loc | ce | tip |
++|---|---|---|
++| 0 | `KFE1` | 4 octeți |
++| 4 | versiunea (1) | uint32 |
++| 8 | pași | uint64 |
++| 16 | adunare (loturi pe pas) | uint32 |
++| 20 | lot (ferestre pe lot) | uint32 |
++| 24 | context | uint32 |
++| 28 | K (faza pe bucăți) | uint32 |
++| 32 | numărul de grupe G | uint32 |
++| 36 | G nume: fiecare = uint32 lungimea + octeții UTF-8 | text |
++| apoi | N = pași × adunare × lot începuturi (în simboluri, în șirul W2) | int64 × N |
++| apoi | N grupe (indicele în lista de nume; 255 = fără amestec, tragere uniformă) | uint8 × N |
++
++Fereastra i (i = (pas × adunare + lot_din_pas) × lot + j) începe la `inceput[i]` în șirul de simboluri al datelor W2
++(`lucru/bucati/w2_amestec_be12`, citit ca `ModelTrepte._sirul`) și are:
++- **context + K** simboluri cât bucla e în faza pe bucăți (după CEAS: primele `minute_bucati` minute);
++- **context + 1** simboluri după aceea.
++Începuturile NU depind de fază (aceeași tragere în ambele): doar lungimea ferestrei se schimbă, iar trecerea se face după
++ceas, nu la un pas fix. Pașii rulării de referință pe faze sunt în `reteta.json` → `referinta`.
+diff --git a/tests/disk/pachet-refa/pachete/harta-rea/SHA256SUMS b/tests/disk/pachet-refa/pachete/harta-rea/SHA256SUMS
+new file mode 100644
+index 00000000..17a09802
+--- /dev/null
++++ b/tests/disk/pachet-refa/pachete/harta-rea/SHA256SUMS
+@@ -0,0 +1,3 @@
++911b897a1da75a5e3ca059c39de41d52a0d64b39fc8e6a47b28775a34374efaa  FORMAT.md
++41fa5aadb1d4e2c463e77411560582b7291dc76b9aa997fc9c441ab204dba279  ferestre.bin
++a585b4b8888ec1f5ca17658388dd274dcc251e775365f6997bc583be42e6d2db  reteta.json
+diff --git a/tests/disk/pachet-refa/pachete/harta-rea/ferestre.bin b/tests/disk/pachet-refa/pachete/harta-rea/ferestre.bin
+new file mode 100644
+index 0000000000000000000000000000000000000000..a70e74805872ee2628a32a877aac5b1b881cdb94
+GIT binary patch
+literal 8517
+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
+Q|Ni{<^WV>Z|M!3Y1C`vG_5c6?
+
+literal 0
+HcmV?d00001
+
+diff --git a/tests/disk/pachet-refa/pachete/harta-rea/reteta.json b/tests/disk/pachet-refa/pachete/harta-rea/reteta.json
+new file mode 100644
+index 00000000..09eb015e
+--- /dev/null
++++ b/tests/disk/pachet-refa/pachete/harta-rea/reteta.json
+@@ -0,0 +1,127 @@
++{
++ "ce_este": "S165 (C-183 A0): rețeta unei antrenări laborator_date, ca să pornească în OS exact ca în Windows",
++ "din_rulare": "/tmp/claude-0/sp/lucru/uniform_mic_r1/rulare",
++ "samanta": 1163,
++ "argumente": {
++  "reteta": 1,
++  "minute": 60.0,
++  "k": 4,
++  "minute_bucati": 1.0,
++  "samanta": 1163,
++  "dispozitiv": "cuda",
++  "iesire": "lucru/laborator/uniform_mic_r1",
++  "straturi": 12,
++  "capete": 12,
++  "n_emb": 768,
++  "context": 16,
++  "lot": 3,
++  "adunare": 8,
++  "rata": 0.0006,
++  "incalzire_minute": 3.0,
++  "racire_minute": 15.0,
++  "secunde_intre_randuri": 60.0,
++  "fara_r1": false,
++  "fara_examene": false,
++  "memorie_max_gb": 5.9,
++  "harta": "/tmp/claude-0/sp/lucru/uniform_mic_r1/harta.json",
++  "amestec": null,
++  "amestec_2": null,
++  "minut_schimb": null,
++  "martori": false,
++  "ferestre_trepte": null,
++  "qk_norm": false
++ },
++ "comanda_windows": "python -X utf8 unelte/laborator_date.py --reteta 1 --minute-bucati 1.0 --iesire lucru/laborator/uniform_mic_r1 --context 16 --lot 3 --harta /tmp/claude-0/sp/lucru/uniform_mic_r1/harta.json",
++ "setari_model": {
++  "n_straturi": 12,
++  "n_capete": 12,
++  "n_emb": 768,
++  "context": 16,
++  "lot": 3,
++  "rata_invatare": 0.0006,
++  "dropout": 0.0,
++  "tokenizer": "bpe",
++  "cale_tokenizer": "date/ws/bpe_16384.json",
++  "dispozitiv": "cuda",
++  "samanta": 1163,
++  "adunare_loturi": 8,
++  "abatere_incorporari": 0.02,
++  "incalzire_secunde": 180.0,
++  "racire_secunde": 900.0,
++  "k_bucata": 4,
++  "minute_bucati": 1.0
++ },
++ "optimizator": {
++  "fel": "AdamW",
++  "beta1": 0.9,
++  "beta2": 0.999,
++  "eps": 1e-08,
++  "scaderea_greutatilor": 0.1,
++  "taierea_gradientului": 1.0,
++  "rata_varf": 0.0006,
++  "rata_dupa_ceas": "încălzire liniară în incalzire_secunde, constantă, răcire liniară la 0 în ultimele racire_secunde ale bugetului (ModelTrepte.rata_dupa_ceas)",
++  "pierderea_pe_pas": "media celor `adunare` loturi (pierderea ÷ adunare, gradientele adunate)"
++ },
++ "precizie": "bf16 cu autocast pe placă (dacă torch.cuda.is_bf16_supported()), greutățile și AdamW în float32",
++ "faze": {
++  "buget_secunde": 3600.0,
++  "bucati_secunde": 60.0,
++  "k_bucata": 4,
++  "lungime_fereastra_bucati": 20,
++  "lungime_fereastra_simboluri": 17,
++  "nota": "faza după ceas; începuturile ferestrelor sunt aceleași în ambele faze"
++ },
++ "amestec": {
++  "text": null,
++  "ponderi": null
++ },
++ "la_sfarsit": {
++  "examene": true,
++  "r1": true,
++  "martori": false,
++  "ce": "laborator_trepte.examene (română curat, examen_bpb) + martori_date.masoara_model"
++ },
++ "ferestre": {
++  "fisier": "ferestre.bin",
++  "pasi": 39,
++  "ferestre": 936,
++  "pe_grupe": {
++   "en": 0,
++   "wiki": 0,
++   "web": 0,
++   "carti": 0,
++   "ro_alt": 0,
++   "cod": 0,
++   "numere": 0
++  },
++  "rezerva_fata_de_cea_mai_lunga": 1.3
++ },
++ "referinta": {
++  "rulari": [
++   {
++    "dosar": "/tmp/claude-0/sp/lucru/uniform_mic_r1/rulare",
++    "samanta": 1163,
++    "pasi": 30,
++    "pasi_bucati": 0,
++    "pasi_simboluri": 30,
++    "secunde_bucla": 1.0,
++    "versiuni": {
++     "torch": "2.14.1+cpu"
++    }
++   }
++  ],
++  "pasi_max": 30,
++  "rezerva": 1.3,
++  "pasi_ceruti": 39
++ },
++ "start": null,
++ "sha256": {
++  "FORMAT.md": "911b897a1da75a5e3ca059c39de41d52a0d64b39fc8e6a47b28775a34374efaa",
++  "ferestre.bin": "41fa5aadb1d4e2c463e77411560582b7291dc76b9aa997fc9c441ab204dba279"
++ },
++ "date": {
++  "harta": {
++   "sha256": "01234567890șstricat"
++  }
++ }
++}
 diff --git a/tests/disk/pachet-refa/pachete/octet/FORMAT.md b/tests/disk/pachet-refa/pachete/octet/FORMAT.md
 new file mode 100644
 index 00000000..b4d245ca
@@ -1525,14 +1734,14 @@ index 00000000..a78dbbfd
 +}
 \ No newline at end of file
 diff --git a/tests/scenarios.txt b/tests/scenarios.txt
-index 61661d54..8fe15b70 100644
+index c2dc3fce..11c81140 100644
 --- a/tests/scenarios.txt
 +++ b/tests/scenarios.txt
-@@ -383,6 +383,7 @@ antrenare-kronos-reluare-bucati | test-gpu-sim | success | TASTATURA: astept tas
+@@ -384,6 +384,7 @@ antrenare-kronos-reluare-bucati | test-gpu-sim | success | TASTATURA: astept tas
  lucrare-antrenare | test-gpu-sim,test-lucrare-antrenare | success | TASTATURA: astept taste;;lucrare antr: pornita (2 pasi pe tur, 1 tururi;;antrenare kronos-sim: O1-6 punct de control la pasul 10: /disk/la/punct.ck;;antrenare kronos-sim: O1-6 TAIAT dupa pasul 13 (pana de curent simulata);;lucrare antr: INTRERUPTA (pana de curent simulata) in turul 1, pasul 1;;antr: in lucru · tururi terminate 0, pasul urmator 1;;punct de control /disk/la/punct.ck: pasul 10 (faza ;;lucrare antr: RELUATA dupa o intrerupere (reluarea nr. 1): turul 1, pasul 1; 0 pasi facuti inainte;;lucrare antr: pasul se reia de la punctul de control /disk/la/punct.ck (scris de acest pas: nimic -> ;;antrenare kronos-sim: O1-6 reluare: punctul de control /disk/la/punct.ck citit (pasul 10, AdamW t = 10);;antrenare kronos-sim: O1-6 rularea reluata de la pasul 10 a ajuns la pasul 24: modelul SHA-256 03fdea09139f45aa;;lucrare antr: TERMINATA (toate tururile): 1 tururi terminate, 2 pasi facuti;;lucrare vechi: pornita (1 pasi pe tur;;antrenare kronos-sim: O1-6 TAIAT dupa pasul 3 (pana de curent simulata);;lucrare vechi: INTRERUPTA (pana de curent simulata);;lucrare vechi: RELUATA dupa o intrerupere (reluarea nr. 1);;lucrare vechi: punctul de control /disk/la/punct.ck e de dinaintea pasului;;antrenare kronos-sim: O1-6 punct de control la pasul 20: /disk/la/punct.ck;;antrenare kronos-sim: O1-4 modelul KGR1 F32 (476256 octeti, SHA-256 03fdea09139f45aa);;antrenare kronos-sim: O1-5 pe disc: /disk/la/model.kgr;;lucrare vechi: TERMINATA (toate tururile): 1 tururi terminate, 1 pasi facuti;;antrenare punct: /disk/la/punct.ck: pasul 20 (faza ;;doar antetul; verificarea intreaga: antrenare control /disk/la/punct.ck;;TEST READY | | -m 1G timeout=1500 disk=lucrare-antrenare.img keys=l u c r a r e spc a n t r ret asteapta=antr:~INTRERUPTA l u c r a r e spc s t a r e spc a n t r ret asteapta=antr:~in~lucru l u c r a r e spc a n t r ret asteapta=antr:~TERMINATA l u c r a r e spc v e c h i ret asteapta=vechi:~INTRERUPTA l u c r a r e spc v e c h i ret asteapta=vechi:~TERMINATA a n t r e n a r e spc p u n c t spc slash d i s k slash l a slash p u n c t dot c k ret asteapta=antetul t e s t minus g a t a ret
  antrenare-punct-bucati | test-gpu-sim | success | TASTATURA: astept taste;;antrenare control proba-bucati: punctul A:;;bucati de 128 KiB;;recitit ACEIASI BITI;;pana inainte de prima bucata: citit punctul A INTREG;;pana la jumatatea bucatilor: citit punctul A INTREG;;pana toate bucatile scrise, inainte de index: citit punctul A INTREG;;pana dupa index, inainte de stergerea celor vechi: citit punctul B INTREG;;pana in 4 locuri: de fiecare data un punct intreg;;un octet schimbat in bucata 1: REFUZAT;;bucata 1 lipsa: REFUZAT;;un fisier, un octet stricat dupa scriere: REFUZAT la recitire, punctul vechi ramane INTREG;;bucati -> un fisier;;fara resturi;;antrenare control proba-bucati: TRECE;;TEST READY | | -m 1G timeout=600 disk=disk-punct-bucati.img keys=a n t r e n a r e spc c o n t r o l spc p r o b a minus b u c a t i spc slash d i s k slash p b ret asteapta=bucati:~TRECE t e s t minus g a t a ret
  antrenare-pachet | test-gpu-sim | success | TASTATURA: astept taste;;antrenare pachet: sumele SHA-256: 4 fisiere la fel ca in SHA256SUMS;;antrenare pachet: reteta 1: buget 2280 s, bucati 912 s (K = 4), adunare 2, lot 12, context 512;;antrenare pachet: ferestre.bin: 1 pasi, 24 ferestre, 7 grupe = ale retetei;;antrenare pachet: start_f32.kgr: 11 chei, kronos_gpt F32, forma retetei, vocabular 32000;;antrenare pachet: proba: pachetul bun PRIMIT;;antrenare pachet: proba: un octet schimbat -> REFUZAT (ferestre.bin: suma SHA-256 diferita;;antrenare pachet: proba: o suma lipsa -> REFUZAT (start_f32.kgr lipseste din SHA256SUMS);;antrenare pachet: proba: ferestrele altei retete -> REFUZAT (ferestre.bin:;;antrenare pachet: proba: startul altei forme -> REFUZAT (start_f32.kgr: n_straturi diferit de reteta;;antrenare pachet: proba: pachete stricate refuzate 4 din 4;;antrenare pachet: proba: pachetul bun scris la loc;;antrenare pachet: proba: TRECE;;antrenare pachet: /disk/pachet-proba: PACHET BUN;;antrenare pachet: /nu: REFUZAT: nu pot citi /nu/SHA256SUMS;;TEST READY | | -m 1G timeout=300 disk=disk-pachet.img keys=a n t r e n a r e spc p a c h e t spc minus minus p r o b a spc slash d i s k slash p a c h e t minus p r o b a ret asteapta=proba:~TRECE a n t r e n a r e spc p a c h e t spc slash d i s k slash p a c h e t minus p r o b a ret asteapta=pachet-proba:~PACHET~BUN a n t r e n a r e spc p a c h e t spc slash n u ret asteapta=/nu:~REFUZAT t e s t minus g a t a ret
-+antrenare-pachet-refa | test-shell | success | TASTATURA: astept taste;;antrenare pachet-refa: sumele SHA-256: FORMAT.md, ferestre.bin, reteta.json la fel ca in SHA256SUMS;;antrenare pachet-refa: FORMAT.md = textul uneltei (\n, facut pe Linux);;antrenare pachet-refa: harta: reteta nu are suma hartii;;antrenare pachet-refa: ferestre.bin: 65 pasi x adunare 8 x lot 3, context 16 + K 4, 1560 ferestre;;antrenare pachet-refa: ferestre.bin tras din nou aici, pe grupe (amestecul retetei), samanta 1163: identic octet cu octet (14133 octeti);;antrenare pachet-refa: /disk/pachete/amestec: PACHET REFACUT;;antrenare pachet-refa: ferestre.bin tras din nou aici, uniform, samanta 1163: identic octet cu octet (8517 octeti);;antrenare pachet-refa: /disk/pachete/uniform: PACHET REFACUT;;antrenare pachet-refa: /disk/pachete/alta-samanta: REFUZAT: ferestrele trase aici nu sunt ale pachetului: prima diferita e fereastra 0;;antrenare pachet-refa: /disk/pachete/octet: REFUZAT: ferestre.bin: SHA-256 nu e cel din SHA256SUMS;;antrenare pachet-refa: /disk/pachete/amestec: REFUZAT: ferestrele trase aici nu sunt ale pachetului: prima diferita e fereastra;;antrenare pachet-refa: /nu: REFUZAT: nu pot citi /nu/FORMAT.md;;TEST READY | | -m 1G timeout=300 disk=pachet-refa.img keys=a n t r e n a r e spc p a c h e t minus r e f a spc slash d i s k slash p a c h e t e slash a m e s t e c spc slash d i s k slash h a r t a minus a m e s t e c dot j s o n ret asteapta=amestec:~PACHET~REFACUT a n t r e n a r e spc p a c h e t minus r e f a spc slash d i s k slash p a c h e t e slash u n i f o r m spc slash d i s k slash h a r t a minus u n i f o r m dot j s o n ret asteapta=uniform:~PACHET~REFACUT a n t r e n a r e spc p a c h e t minus r e f a spc slash d i s k slash p a c h e t e slash a l t a minus s a m a n t a spc slash d i s k slash h a r t a minus a m e s t e c dot j s o n ret asteapta=alta-samanta:~REFUZAT a n t r e n a r e spc p a c h e t minus r e f a spc slash d i s k slash p a c h e t e slash o c t e t spc slash d i s k slash h a r t a minus a m e s t e c dot j s o n ret asteapta=octet:~REFUZAT a n t r e n a r e spc p a c h e t minus r e f a spc slash d i s k slash p a c h e t e slash a m e s t e c spc slash d i s k slash h a r t a minus a l t a dot j s o n ret asteapta=amestec:~REFUZAT a n t r e n a r e spc p a c h e t minus r e f a spc slash n u spc slash d i s k slash h a r t a minus a m e s t e c dot j s o n ret asteapta=/nu:~REFUZAT t e s t minus g a t a ret
++antrenare-pachet-refa | test-shell | success | TASTATURA: astept taste;;antrenare pachet-refa: sumele SHA-256: FORMAT.md, ferestre.bin, reteta.json la fel ca in SHA256SUMS;;antrenare pachet-refa: FORMAT.md = textul uneltei (\n, facut pe Linux);;antrenare pachet-refa: harta: reteta nu are suma hartii;;antrenare pachet-refa: ferestre.bin: 65 pasi x adunare 8 x lot 3, context 16 + K 4, 1560 ferestre;;antrenare pachet-refa: ferestre.bin tras din nou aici, pe grupe (amestecul retetei), samanta 1163: identic octet cu octet (14133 octeti);;antrenare pachet-refa: /disk/pachete/amestec: PACHET REFACUT;;antrenare pachet-refa: ferestre.bin tras din nou aici, uniform, samanta 1163: identic octet cu octet (8517 octeti);;antrenare pachet-refa: /disk/pachete/uniform: PACHET REFACUT;;antrenare pachet-refa: /disk/pachete/alta-samanta: REFUZAT: ferestrele trase aici nu sunt ale pachetului: prima diferita e fereastra 0;;antrenare pachet-refa: /disk/pachete/octet: REFUZAT: ferestre.bin: SHA-256 nu e cel din SHA256SUMS;;antrenare pachet-refa: /disk/pachete/amestec: REFUZAT: ferestrele trase aici nu sunt ale pachetului: prima diferita e fereastra;;antrenare pachet-refa: /nu: REFUZAT: nu pot citi /nu/FORMAT.md;;antrenare pachet-refa: /disk/pachete/harta-rea: REFUZAT: harta are alta suma SHA-256 decat in reteta;;TEST READY | | -m 1G timeout=300 disk=pachet-refa.img keys=a n t r e n a r e spc p a c h e t minus r e f a spc slash d i s k slash p a c h e t e slash a m e s t e c spc slash d i s k slash h a r t a minus a m e s t e c dot j s o n ret asteapta=amestec:~PACHET~REFACUT a n t r e n a r e spc p a c h e t minus r e f a spc slash d i s k slash p a c h e t e slash u n i f o r m spc slash d i s k slash h a r t a minus u n i f o r m dot j s o n ret asteapta=uniform:~PACHET~REFACUT a n t r e n a r e spc p a c h e t minus r e f a spc slash d i s k slash p a c h e t e slash a l t a minus s a m a n t a spc slash d i s k slash h a r t a minus a m e s t e c dot j s o n ret asteapta=alta-samanta:~REFUZAT a n t r e n a r e spc p a c h e t minus r e f a spc slash d i s k slash p a c h e t e slash o c t e t spc slash d i s k slash h a r t a minus a m e s t e c dot j s o n ret asteapta=octet:~REFUZAT a n t r e n a r e spc p a c h e t minus r e f a spc slash d i s k slash p a c h e t e slash a m e s t e c spc slash d i s k slash h a r t a minus a l t a dot j s o n ret asteapta=amestec:~REFUZAT a n t r e n a r e spc p a c h e t minus r e f a spc slash n u spc slash d i s k slash h a r t a minus a m e s t e c dot j s o n ret asteapta=/nu:~REFUZAT a n t r e n a r e spc p a c h e t minus r e f a spc slash d i s k slash p a c h e t e slash h a r t a minus r e a spc slash d i s k slash h a r t a minus u n i f o r m dot j s o n ret asteapta=harta-rea:~REFUZAT t e s t minus g a t a ret
  antrenare-date-w2 | test-gpu-sim | success | TASTATURA: astept taste;;antrenare date-w2: lucru/bucati/w2_proba: 4 fisiere, 1057579 octeti, la fel ca in reteta;;antrenare date-w2: harta lucru/laborator/harta_proba.json: suma la fel;;antrenare date-w2: tokenizerul date/ws/bpe_proba.json: suma la fel;;antrenare date-w2: proba: datele bune PRIMITE;;antrenare date-w2: proba: un octet schimbat -> REFUZAT (lucru/bucati/w2_proba/bucata_00000.bin: suma SHA-256 diferita;;antrenare date-w2: proba: o bucata lipsa -> REFUZAT (bucata lucru/bucati/w2_proba/bucata_00002.bin lipseste;;antrenare date-w2: proba: un fisier in plus -> REFUZAT (lucru/bucati/w2_proba: fisier in plus, nu e in reteta: bucata_00003.bin);;antrenare date-w2: proba: alt tokenizer -> REFUZAT (date/ws/bpe_proba.json: suma SHA-256 diferita;;antrenare date-w2: proba: o cale cu .. -> REFUZAT (cale nepermisa: lucru/../bucati/w2_proba);;antrenare date-w2: proba: reteta fara date -> REFUZAT (reteta.json: lipseste blocul date;;antrenare date-w2: proba: date stricate refuzate 6 din 6;;antrenare date-w2: proba: TRECE;;antrenare date-w2: /disk/w2p: DATE BUNE;;antrenare date-w2: /disk/w2p: REFUZAT: nu pot citi /nu.json;;TEST READY | | -m 1G timeout=300 disk=disk-date-w2.img keys=a n t r e n a r e spc d a t e minus w 2 spc minus minus p r o b a spc slash d i s k slash w 2 p ret asteapta=proba:~TRECE a n t r e n a r e spc d a t e minus w 2 spc slash d i s k slash w 2 p slash r e t e t a shift-minus p r o b a dot j s o n spc slash d i s k slash w 2 p ret asteapta=w2p:~DATE a n t r e n a r e spc d a t e minus w 2 spc slash n u dot j s o n spc slash d i s k slash w 2 p ret asteapta=w2p:~REFUZAT t e s t minus g a t a ret
  antrenare-kronos-date | test-gpu-sim | success | TASTATURA: astept taste;;antrenare kronos-date: D1 pachetul /disk/kd/pachet si D2 datele W2 din /disk/kd: BUNE;;antrenare kronos-date: D3 sirul W2: 9500 simboluri int16 in 3 bucati, tokenizerul retetei; ferestre.bin: 576 ferestre de 516 simboluri, toate in sir;;antrenare kronos-date: D4 primul rand al pasului 1 (bucati): fereastra de la 3994 (grupa en);;antrenare kronos-date: O1-2 bucla: 24 pasi (10 pe bucati, 14 pe simboluri);;oprit: bugetul (normal);;antrenare kronos-date: O1-3 placa simulata fata de oracol pe toata rularea: ACELEASI NUMERE;;recitit ACEIASI BITI (greutati diferite 0), cheile startului pastrate;;antrenare kronos-date: D4 ferestrele reale citite din bucatile W2: 48 randuri, 1644 simboluri, 2 peste granita a doua bucati;;antrenare kronos-date: proba: pachetul si datele bune: rularea TRECE;;antrenare kronos-date: proba: o fereastra dupa capatul sirului -> REFUZAT (fereastra 288 (pasul 13) iese din sirul W2;;antrenare kronos-date: proba: un simbol in afara vocabularului -> REFUZAT (pasul 1: simbolul 300;;antrenare kronos-date: proba: seturi stricate refuzate 2 din 2;;antrenare kronos-date: proba: TRECE;;antrenare kronos-date: O1-2 bucla: 3 pasi (3 pe bucati, 0 pe simboluri);;oprit: paznicul: paznicul de proba la pasul 3;;antrenare kronos-date: O1-5 pe disc: /disk/kd-rulare/model.kgr;;modelul recitit de pe disc ACEIASI BITI;;antrenare kronos-date: TRECE;;antrenare kronos-date: REFUZAT: datele: dosarul bucatilor lucru/bucati/w2_kd lipseste;;TEST READY | | -m 1G timeout=900 disk=disk-kronos-date.img keys=a n t r e n a r e spc k r o n o s minus d a t e spc minus minus p r o b a spc slash d i s k slash k d ret asteapta=proba:~TRECE a n t r e n a r e spc k r o n o s minus d a t e spc slash d i s k slash k d slash p a c h e t spc slash d i s k slash k d spc minus minus p a z n i c minus l a spc 3 spc minus minus d o s a r spc slash d i s k slash k d minus r u l a r e ret asteapta=kronos-date:~TRECE a n t r e n a r e spc k r o n o s minus d a t e spc slash d i s k slash k d slash p a c h e t spc slash n u ret asteapta=kronos-date:~REFUZAT t e s t minus g a t a ret
  antrenare-kronos-date-reluare | test-gpu-sim | success | TASTATURA: astept taste;;antrenare kronos-date: O1-6 punct de control la pasul 10: /disk/kdr/r-taiat/punct.ck;;antrenare kronos-date: O1-6 TAIAT dupa pasul 13 (pana de curent simulata): fara model si fara rezultat; ultimul punct de control: pasul 10;;antrenare kronos-date: proba-reluare: rularea taiata la 13 (puncte la 5): TRECE;;antrenare kronos-date: O1-6 reluare: punctul de control /disk/kdr/r-taiat/punct.ck citit (pasul 10, AdamW t = 10);;antrenare kronos-date: O1-2 bucla: 24 pasi (10 pe bucati, 14 pe simboluri);;antrenare kronos-date: proba-reluare: reluarea de la ultimul punct: TRECE;;antrenare kronos-date: proba-reluare: modelul reluat = modelul intreg, bit cu bit (SHA-256 b044f7fe366e89b4);;antrenare kronos-date: proba-reluare: ferestre schimbate dupa pana -> reluarea REFUZATA (/disk/kdr/r-taiat/punct.ck: datele s-au schimbat de la punctul de control;;antrenare kronos-date: proba-reluare: TRECE;;folosire: antrenare kronos-date;;TEST READY | | -m 1G timeout=1500 disk=disk-kronos-date-reluare.img keys=a n t r e n a r e spc k r o n o s minus d a t e spc minus minus p r o b a minus r e l u a r e spc slash d i s k slash k d r ret asteapta=proba-reluare:~TRECE a n t r e n a r e spc k r o n o s minus d a t e spc slash d i s k slash k d r slash p a c h e t spc slash d i s k slash k d r spc minus minus r e i a ret t e s t minus g a t a ret

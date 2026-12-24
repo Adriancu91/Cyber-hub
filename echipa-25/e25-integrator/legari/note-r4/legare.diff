@@ -1,8 +1,8 @@
 diff --git a/kernel/Cargo.toml b/kernel/Cargo.toml
-index a401ad35..25c485c1 100644
+index 97668638..29365f01 100644
 --- a/kernel/Cargo.toml
 +++ b/kernel/Cargo.toml
-@@ -41,6 +41,8 @@ qemu-test = []
+@@ -50,6 +50,8 @@ qemu-test = []
  test-panic = ["qemu-test"]
  # P6-98: the gpu journal's held rows reach the test disk before a panic (scenario `jurnal-panica`).
  test-jurnal-panica = ["qemu-test"]
@@ -12,10 +12,10 @@ index a401ad35..25c485c1 100644
  test-divzero = ["qemu-test"]
  test-pagefault = ["qemu-test"]
 diff --git a/kernel/src/main.rs b/kernel/src/main.rs
-index 80321e7c..aebc3df0 100644
+index 34b2aa75..85753bc5 100644
 --- a/kernel/src/main.rs
 +++ b/kernel/src/main.rs
-@@ -861,6 +861,9 @@ fn run_tests() -> ! {
+@@ -870,6 +870,9 @@ fn run_tests() -> ! {
      #[cfg(feature = "test-rights")]
      tests::rights::run();
  
@@ -26,7 +26,7 @@ index 80321e7c..aebc3df0 100644
      tests::stress::run();
  
 diff --git a/kernel/src/tests/mod.rs b/kernel/src/tests/mod.rs
-index b469fac9..93fe7b49 100644
+index feaddbc3..abedb74c 100644
 --- a/kernel/src/tests/mod.rs
 +++ b/kernel/src/tests/mod.rs
 @@ -2,6 +2,8 @@
@@ -40,10 +40,10 @@ index b469fac9..93fe7b49 100644
  #[cfg(feature = "test-smp")]
 diff --git a/kernel/src/tests/note_r4.rs b/kernel/src/tests/note_r4.rs
 new file mode 100644
-index 00000000..3a719a30
+index 00000000..86c292b3
 --- /dev/null
 +++ b/kernel/src/tests/note_r4.rs
-@@ -0,0 +1,33 @@
+@@ -0,0 +1,42 @@
 +//! `note-r4` (the R4 exam's mark without Python) on the invented cases of e25-note's vectors (tests/disk/note-r4): every
 +//! line of `/disk/nr4/cazuri.txt` is one run (name, the exit code Python gave, the program's arguments, tab-separated).
 +//! The exit code must be Python's; `tools/after-note-r4.sh` then compares the files written and the lines printed with
@@ -68,6 +68,15 @@ index 00000000..3a719a30
 +        assert!(code == want, "note-r4: {}: cod {}, Python a dat {}", name, code, want);
 +        n += 1;
 +    }
++    // `--iesire` that is a folder: a disk error (4), and no `.part` left beside it
++    let line = list.lines().find(|l| l.split('\t').nth(1) == Some("0") && l.contains("\t--iesire\t")).expect("test: un caz bun cu --iesire");
++    let mut all = alloc::vec!["note-r4"];
++    all.extend(line.split('\t').skip(2));
++    let at = all.iter().position(|a| *a == "--iesire").unwrap() + 1;
++    all[at] = "/disk/nr4";
++    let code = crate::proc::wait(crate::proc::spawn_path("/bin/note-r4", &all).expect("note-r4 nu porneste"));
++    assert!(code == 4, "note-r4 cu --iesire un dosar: cod {}", code);
++    assert!(crate::fs::kind("/disk/nr4.part").is_err(), "note-r4: .part ramas langa un dosar");
 +    let code = crate::proc::wait(crate::proc::spawn_path("/bin/note-r4", &["note-r4", "altceva"]).expect("note-r4 nu porneste"));
 +    assert!(code == 2, "note-r4 altceva: cod {}", code);
 +    while crate::sched::alive() > 1 {
@@ -2947,10 +2956,10 @@ index 00000000..95290f69
 +}
 \ No newline at end of file
 diff --git a/tests/scenarios.txt b/tests/scenarios.txt
-index 2977715e..8332dd17 100644
+index 6bff0759..ff3f7b09 100644
 --- a/tests/scenarios.txt
 +++ b/tests/scenarios.txt
-@@ -96,6 +96,7 @@ putere | test-putere | success | putere: profil echilibrat (implicit);;putere:
+@@ -99,6 +99,7 @@ putere | test-putere | success | putere: profil echilibrat (implicit);;putere:
  cauta | test-cauta | success | cauta: index de nume: ;;cauta: "cozonac" in nume: 2 rezultate;;cauta:   /disk/muzica/cantec-cozonac.wav (player);;cauta:   /disk/documente/reteta-cozonac.md (editor);;cauta: index de nume din /tmp/index-cauta.txt;;cauta:   /disk/poze/vacanta-mare.png (imagini);;cauta:   /disk/documente/ (dosar);;cauta: index de continut: ;;cauta:   /disk/documente/scrisoare-mama.txt (editor): "vin acasă de Crăciun, cu trenul de seară.";;cauta: "cozonac" in continut: 2 rezultate;;cauta:   /disk/cod/main.rs (editor): "// cozonac de proba";;cauta: "cozonac pufos" in continut: 1 rezultate;;cauta:   /disk/documente/reteta-cozonac.md (editor): "Cozonacul iese pufos dacă aluatul crește de două ori.";;cauta: "zzzz": nimic;;test: cauta din terminal OK;;lansator: caut "cozonac" in fisiere;;cauta: "cozonac" in nume: 2 rezultate, primul /disk/muzica/cantec-cozonac.wav;;cauta: "cozonac" in continut: 2 rezultate, primul;;CAUTA: captura;;test: cauta OK;;TEST READY | tests/screens/cauta.png@CAUTA: captura | disk=cauta.img
  cautare-globala | test-cautare-globala | success | cauta: index de nume: ;;lansator: cautare globala: ;;fisiere in index;;lansator: "cozonac": niciun program;;lansator: "cozonac": setari 0; manual 0; fisiere 2 (primul /disk/muzica/cantec-cozonac.wav);;lansator: pornesc /bin/editor "/disk/documente/reteta-cozonac.md";;lansator: "aranjament": setari 1 (prima Tastatura);;lansator: pornesc /bin/settings "Tastatura";;settings: cautare "Tastatura": ;;primul Tastatura (Ceas si limba);;lansator: "scurtaturi": setari 0; manual 1 (prima taste);;lansator: pornesc /bin/ajutor "pagina taste";;ajutor: pagina taste;;lansator: "craciun": nimic;;lansator: pornesc /bin/cauta "craciun";;lansator: "fisiere": ;;CAUTARE: captura;;test: cautare globala OK;;TEST READY | tests/screens/cautare-globala.png@CAUTARE: captura | disk=cauta.img
  desface | test-desface | success | desface: itemi_rat.jsonl: 31 randuri, 6576 octeti, sha256 16a9c1f55f73030dede98530d0065feb2473869cc9587b9c08b21222e3576935;;desface: rationament: DESFACUT in /disk/desface/gata/rationament: sumele = MANIFEST.json, recitite de pe disc la fel;;desface: itemi_plan.jsonl: 28 randuri, 19082 octeti, sha256 5c80165d42122129ae0e48eb5cde0664e58bd716e68219a75614e4f880d2d295;;desface: planificare: DESFACUT;;desface: itemi_cod.jsonl: 18 randuri, 4873 octeti, sha256 97d139b95ecdb7e29f3bd8dca9a6dc295a0b0b27c208ffb10e7c6815f906a196;;desface: generare_cod.jsonl: 6 randuri, 1101 octeti, sha256 08fc02579ef1ddd7a35e75024660cf3d544a3455883cb4526b48607da886bdbd;;desface: cod: DESFACUT;;desface: itemi_c1.jsonl: 60 randuri, 174822 octeti, sha256 16da66e4c7d048bb15dc2df2615cf3d87dddce2d2fb843559612af190aec7676;;desface: itemi_c2.jsonl: 15 randuri, 84814 octeti, sha256 e0a391f4355975617f14927fecab4e6a1f18e0a3fcd27586c4b0a1b760a017c2;;desface: context: DESFACUT in /disk/desface/gata/context:;;desface: context: DESFACUT in /disk/desface/gata/doar-c1:;;itemi_cod.jsonl exista deja: nu scriu peste el;;de acolo rapoartele urca in hub;;--texte merge doar la context;;MANIFEST.json nu are itemi_plan.jsonl la `desfacute`;;r2_gsm8k.jsonl lipse;;un fisier desfacut nu are suma din MANIFEST.json;;/disk/desface/nu-exista/MANIFEST.json: ;;test: desface: examenele desfacute fara Python OK;;TEST READY | | disk=desface.img timeout=300
@@ -3016,10 +3025,10 @@ index 00000000..f808b55e
 +PY
 +echo "[after-note-r4] OK: fișierele, ecranul și codurile = Python"
 diff --git a/user/Cargo.toml b/user/Cargo.toml
-index a6a5ff70..8270e2b7 100644
+index 8ba50087..16687585 100644
 --- a/user/Cargo.toml
 +++ b/user/Cargo.toml
-@@ -18,6 +18,10 @@ gpu-compute = { git = "https://github.com/Adriancu91/cyber-gpu", rev = "a2f9736"
+@@ -20,6 +20,10 @@ gpu-compute = { git = "https://github.com/Adriancu91/cyber-gpu", rev = "a2f9736"
  [dependencies.desface_examene]
  path = "desface_examene"
  
@@ -8299,10 +8308,10 @@ index 00000000..70d1a944
 +}
 diff --git a/user/src/bin/note-r4.rs b/user/src/bin/note-r4.rs
 new file mode 100644
-index 00000000..cfb953c4
+index 00000000..d5492cd2
 --- /dev/null
 +++ b/user/src/bin/note-r4.rs
-@@ -0,0 +1,263 @@
+@@ -0,0 +1,270 @@
 +//! `note-r4`: the R4 exam's mark without Python — `examene/r4/program/noteaza.py` and `scurgeri.py` of the hub, with the same
 +//! options. The rules are all in the crate `note_r4` (user/note_r4, from the hub's `echipa-25/e25-note/note_r4`); this file
 +//! only gives it the disk:
@@ -8412,16 +8421,23 @@ index 00000000..cfb953c4
 +        cyber_user::remove(&part);
 +        return Err(disk(&part, s));
 +    }
-+    if read_all(&part)?.as_deref() != Some(text.as_bytes()) {
++    let back = read_all(&part).inspect_err(|_| {
++        cyber_user::remove(&part);
++    })?;
++    if back.as_deref() != Some(text.as_bytes()) {
 +        cyber_user::remove(&part);
 +        return Err((4, format!("note-r4: {}: recitit de pe disc, nu e la fel", part)));
 +    }
-+    if cyber_user::stat(path) >= 0 {
-+        cyber_user::remove(path);
++    let there = cyber_user::stat(path);
++    let gone = if there == cyber_user::E_IS_DIR { there } else if there >= 0 { cyber_user::remove(path) } else { 0 };
++    if gone < 0 {
++        cyber_user::remove(&part);
++        return Err(disk(path, gone));
 +    }
 +    let n = cyber_user::rename(&part, path);
 +    if n < 0 {
-+        return Err(disk(path, n));
++        // the old file is gone and the new one is whole on the disk: it stays, and its name is said
++        return Err((4, format!("note-r4: {}: {}; fisierul nou, intreg si recitit, a ramas ca {}", path, error_text(n), part)));
 +    }
 +    let dir = path.rsplit_once('/').map_or("/", |(d, _)| if d.is_empty() { "/" } else { d });
 +    let s = cyber_user::sync(dir);

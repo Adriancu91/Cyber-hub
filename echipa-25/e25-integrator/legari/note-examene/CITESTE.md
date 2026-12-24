@@ -72,3 +72,7 @@ răspunsurile, verificările crate-ului); că `write_out` nu lasă `.part`. Prob
 ## Pentru `e25-note`
 Crate-ul `note_examene` nu are încă partea din 24 dec 15:26 a contextului (`incarca` / `--doar-c1`); programul o face. Dacă o aduceți în crate,
 legarea se mută pe ea fără schimbări de notă. Suma `noteaza.py` al contextului din `REGULI-EXAMENE.md` e cea dinainte (acum `5ed29a53…`).
+
+## Adusă la zi, 24 dec, seara (baza `b04649d1`)
+**NE-1 (`e25-revizie-os`):** `.part` nu mai rămâne când recitirea dă eroare sau când numele cerut e un dosar (cod 4). Dacă nota veche s-a șters și redenumirea pică, `.part`
+**rămâne** dinadins (e singura copie întreagă), iar mesajul îi spune numele. Un caz în plus în scenariu (`--iesire` un dosar).

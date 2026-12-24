@@ -73,3 +73,7 @@ De citit: `antrenare_aduna_pachet.rs`: că `mixed` prinde ieșirea în / în jur
 exact fișierele alese. În `antrenare_verifica_pachet.rs`: că `option` dă aceleași valori ca `asteptari` al `noapte_comun`
 (implicitul vocabularului, `0` = nu se cere, sumele de cel puțin 8 cifre hex). Proba independentă: `proba/fa_perechi/` face dosarele;
 `aduna_pachet` al `e25-pachete` pe aceleași dosare trebuie să dea același pachet (sumele din `tests/aduna-pachet/SUME.txt`).
+
+## Adusă la zi, 24 dec, seara (baza `b04649d1`)
+- **AP-1 (`e25-revizie-os`):** când ieșirea are un `.incomplet`, refuzul spune „dintr-o copie taiata de dinainte: alege alt dosar”. Caz nou în scenariu (`/disk/aduna/taiat`).
+- **VP-1:** `antrenare verifica-pachet /` înseamnă rădăcina, nu un nume gol (schimbarea stă aici, fiindcă legarea aceasta a mutat citirea dosarului în `folder_arg`). Fără caz în scenariu.

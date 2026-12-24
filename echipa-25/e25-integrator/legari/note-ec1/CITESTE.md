@@ -66,3 +66,8 @@ de bun e un model. Predicția, scrisă înainte: `PREDICTIE.md`.
 ## Cum se reface proba
 `proba/fa_proba.py <clona Kronos> <model.kgr> <ieșire>` (Python 3.12 + torch pe procesor) face dosarul fără sens și referința, rulând codul
 Kronos neschimbat. Kronos citit la `e15cd018`.
+
+## Adusă la zi, 24 dec, seara (baza `b04649d1`)
+**EC1-1 și EC1-2 (`e25-revizie-os`, `reparatii-5/EC1-1-2/`) sunt acum în legare; nu se mai aplică separat.** Verificările de la capăt se fac înaintea scrierii celor
+20; dacă fișierul celor 20 există și e altul, rămâne neatins și raportul nu-l numește; un raport gol rămas de la proba locului se șterge. Scenariul
+`kronos-note-ec1` are două cazuri în plus (raport gol la pornire; cele 20 ale altei rulări). Rămân ale sesiunii OS / Kronos: EC1-3 (ceasul listei), EC1-4, EC1-5.
