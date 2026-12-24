@@ -622,3 +622,21 @@ Nu apar erori sau avertismente. La placa de retea, un pas de pornire („LAN_INI
 - **Calculatorul:** pornit de aprox. 32 de minute. Reteaua e conectata la 100 Mb/s.
 - **Lipsesc din date:** pasi, viteza, pierderi si temperatura nu apar acum. Testul nu e terminat inca (pasul 2/3 e in lucru).
 
+2026-12-24 19:26 tura 21
+Ruleaza lista automata, pasul 2 din 3: testul placii (memoria RAM si memoria placii video). Testul nu s-a terminat inca, iar raportul se scrie in /usb/auto/raport-20261224-1843.txt. Nu exista lucrari de antrenare, deci nu sunt pasi, viteza sau pierderi de raportat.
+Calculatorul e pornit de aproximativ 43 de minute. Memoria libera este de 126965 MiB, iar cea folosita de circa 3,7 GiB (heap 694 din 2546 MiB). Temperatura nu apare in date.
+Reteaua e conectata la 100 Mb/s, cu 2427 de pachete trimise si 4481 primite.
+Jurnalul placii video contine doar mesaje informative care se repeta, fara erori sau avertismente.
+
+2026-12-24 19:37 tura 26
+**Acum ruleaza** lista automata, pasul 2 din 3: testul memoriei placii video (`test-placa --ram-vram --stare-ram`). Testul **nu s-a terminat inca**, iar raportul se scrie in `/usb/auto/raport-20261224-1843.txt`. Nu exista nicio lucrare de antrenare, deci nu am pasi, viteza sau pierderi de raportat.
+**Calculatorul** e pornit de circa 53 de minute. Memoria e in regula: libera aproximativ 124 GiB, folosita aproximativ 3,7 GiB, iar zona interna a sistemului e plina cam 27%. Nu am primit date despre temperatura.
+**Reteaua** e conectata la 100 Mb/s, cu 2912 pachete trimise si 5542 primite.
+**In jurnal** sunt doar mesaje normale de la placa video: scrieri repetate in registre, fiecare cu nota „fereastra cu Adrian (P6-42)”. Nu apar erori si nici avertismente.
+
+2026-12-24 19:47 tura 31
+Calculatorul merge de circa 64 de minute. Ruleaza lista automata, pasul 2 din 3: testul de placa pentru memoria RAM si memoria placii video. Nu e terminat inca.
+Memorie: libere circa 124 GiB, folosite circa 3,7 GiB. Zona interna de lucru e plina cam 27% (0,7 din 2,5 GiB).
+Reteaua e conectata la 100 Mb/s, cu 3404 pachete trimise si 6388 primite. Nu ruleaza nicio lucrare de antrenare, deci nu exista pasi, viteza sau pierderi. Nu am date de temperatura.
+In jurnal, placa video repeta acelasi ciclu de scrieri in registre, toate cu rezultatul asteptat. Nu apar erori sau avertismente.
+
