@@ -14,16 +14,33 @@ def pct(x):
 
 
 print("SIM-D (SIMULARE pe procesor, model 4 x 256, lumea fictivă a probei D)")
-print("braț | sămânța | memoria % | nota nevăzuți % | nota văzuți % | text biți/octet | pierderea bio la capăt | min")
+print("braț | sămânța | memoria % (la capăt) | memoria % la pasul 3.600, (c) | nota nevăzuți % | nota văzuți % | "
+      "text biți/octet (la capăt) | text la pasul 3.600, (c) | pierderea bio la ultimul pas cu biografii | min, ultima bucată")
+
+
+def inainte(r):
+    for h in r["istoric"]:
+        if "inaintea_etapei_separate" in h:
+            return h["inaintea_etapei_separate"]
+    return None
+
+
 for (b, s), r in sorted(R.items()):
     ist = [h for h in r["istoric"] if h.get("pierdere_bio") is not None]
-    print(f"({b}) | {s} | {pct(r['memorie']['exact']):.2f} | {pct(r['nota_proba']['exact']):.2f} | "
-          f"{pct(r['nota_invatare']['exact']):.2f} | {r['text']['biti_pe_octet']:.5f} | "
+    i = inainte(r)
+    print(f"({b}) | {s} | {pct(r['memorie']['exact']):.2f} | {pct(i['memorie']['exact']) if i else '—'} | "
+          f"{pct(r['nota_proba']['exact']):.2f} | {pct(r['nota_invatare']['exact']):.2f} | "
+          f"{r['text']['biti_pe_octet']:.5f} | {i['text']['biti_pe_octet'] if i else '—'} | "
           f"{ist[-1]['pierdere_bio'] if ist else float('nan')} | {r['istoric'][-1]['sec'] / 60:.1f}")
 
 note = {b: [pct(R[(b, s)]["nota_proba"]["exact"]) for s in range(1, 5) if (b, s) in R] for b in "abc"}
 text = {b: [R[(b, s)]["text"]["biti_pe_octet"] for s in range(1, 5) if (b, s) in R] for b in "abc"}
-paza = {b: all(R[(b, s)]["memorie"]["exact"] >= 0.80 and R[(b, s)]["nota_invatare"]["exact"] >= 0.80
+def mem_paza(r):   # adaosul 1: la (c), memoria de la pasul 3.600, unde există
+    i = inainte(r)
+    return (i["memorie"]["exact"] if i else r["memorie"]["exact"])
+
+
+paza = {b: all(mem_paza(R[(b, s)]) >= 0.80 and R[(b, s)]["nota_invatare"]["exact"] >= 0.80
                for s in range(1, 5) if (b, s) in R) for b in "abc"}
 for b in "abc":
     if note[b]:
