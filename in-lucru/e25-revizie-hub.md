@@ -1,1 +1,1 @@
-liber · terminat 2026-12-24 14:40 · următorul pas: o trecere la 2–3 ore cu prag-comenzi și verifica-stari (fără --aplica), sau o notă nouă a centrului în SARCINA.md
+ocupat · început 2026-12-24 16:41 · sarcina: nota centrului 16:22 — arhivare placa/COADA, centru/PREDARE, COMENZI + biblioteca peste tot · estimat gata: 17:40
