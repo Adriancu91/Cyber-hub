@@ -78,7 +78,11 @@ const scopeParts = (s) => { const t = headRest(s), m = /^(?:\(((?:[^()]|\((?:[^(
 const ruleClasses = {
   media: grouping('CSSMediaRule', { get media() { const s = S(this); return (s.mediaSelf ??= mediaList(headRest(s), () => { s.head = `@media ${s.mediaSelf.mediaText}`; ruleTouched(s); })); }, set media(v) { this.media.mediaText = v; }, get conditionText() { return this.media.mediaText; }, get matches() { return S(win).api.media(this.media.mediaText); } }, CSSConditionRule),
   supports: grouping('CSSSupportsRule', { get matches() { return supportsText(headRest(S(this))) === true; } }, CSSConditionRule),
-  container: grouping('CSSContainerRule', { get containerName() { return containerParts(S(this))[0]; }, get containerQuery() { return containerParts(S(this))[1]; } }, CSSConditionRule),
+  container: grouping('CSSContainerRule', {
+    get containerName() { const l = S(this).conditions ?? [containerParts(S(this))]; return l.length === 1 ? l[0][0] : ''; },
+    get containerQuery() { const l = S(this).conditions ?? [containerParts(S(this))]; return l.length === 1 ? l[0][1] : ''; },
+    get conditions() { return (S(this).conditions ?? [containerParts(S(this))]).map(([name, query]) => ({ name, query })); },
+  }, CSSConditionRule),
   layer: grouping('CSSLayerBlockRule', { get name() { return headRest(S(this)); } }),
   scope: grouping('CSSScopeRule', { get start() { return scopeParts(S(this))[0]; }, get end() { return scopeParts(S(this))[1]; } }),
   'starting-style': grouping('CSSStartingStyleRule'),
@@ -256,6 +260,8 @@ function makeRule([head, body], sheet, parent, place = '') {
   s.type = RULE_TYPES[name] ?? 0;
   s.head = `@${name}${rest === '' ? '' : ` ${rest}`}`;
   if (name === 'media') { const t = mediaText(head.slice(at.length + 1)); s.head = `@media ${t}`; }
+  // (A wrong prelude drops the rule: CSS Conditional 5, 7.1.)
+  if (name === 'container') { const c = hContainerText(head.slice(at.length + 1)); if (c === null || body === null) return null; s.head = `@container ${c[0]}`; s.conditions = c[1]; }
   if (GROUPS.has(name) && body !== null) {
     if (name === 'layer' && /,/.test(rest)) return null;
     // (`@starting-style` has nothing before its block: CSS Transitions 2.)

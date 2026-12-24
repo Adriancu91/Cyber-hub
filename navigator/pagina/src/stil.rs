@@ -2,6 +2,7 @@
 //! in the page and `style` attributes, by importance, specificity and order, with inheritance. No layout, few
 //! shorthands, `@media` only for `screen` and `all`. The browser's real styles are those of the page engine.
 
+use crate::containere::{Ask, When};
 use crate::selectors::{self, Complex, Ctx, Namespaces, Simple};
 use crate::tree::*;
 use alloc::collections::{BTreeMap, BTreeSet};
@@ -22,6 +23,8 @@ struct Rule {
     starting: bool,
     /// An `@property` rule (it matches no element).
     registered: Option<Rc<Registered>>,
+    /// The conditions of the `@container` rules around it.
+    when: Option<Rc<When>>,
 }
 /// A custom property described by `@property` or by `CSS.registerProperty` (CSS Properties and Values API 1, 3 and 4).
 #[derive(Debug)]
@@ -101,6 +104,12 @@ pub(crate) struct Styles {
     pub scripted: BTreeMap<(Node, String), Rc<Registered>>,
     /// Some sheet has had `@property` (or a script has registered): only then are registrations looked for.
     registering: bool,
+    /// Some sheet has had `@container`: only then are containers asked.
+    containing: bool,
+    /// The sizes of the content boxes of elements, from the last layout (for container queries).
+    pub boxes: BTreeMap<Node, (f64, f64)>,
+    /// How many container queries are being answered one inside the other.
+    asking: u32,
 }
 
 /// Cuts at `at` outside quotes, brackets and comments; with `blocks`, `{…}` counts as a bracket.
@@ -837,10 +846,10 @@ pub(crate) fn media(list: &str, view: (f64, f64)) -> bool {
 }
 
 fn rules(t: &str, out: &mut Vec<Rule>, view: (f64, f64)) {
-    rules_in(t, "", false, out, 0, view, &mut Namespaces::default());
+    rules_in(t, "", false, out, 0, view, &mut Namespaces::default(), &None);
 }
 /// `above` = the selector of the rule around them.
-fn rules_in(t: &str, above: &str, starting: bool, out: &mut Vec<Rule>, depth: u32, view: (f64, f64), spaces: &mut Namespaces) {
+fn rules_in(t: &str, above: &str, starting: bool, out: &mut Vec<Rule>, depth: u32, view: (f64, f64), spaces: &mut Namespaces, when: &Option<Rc<When>>) {
     if depth > 8 {
         return;
     }
@@ -854,20 +863,30 @@ fn rules_in(t: &str, above: &str, starting: bool, out: &mut Vec<Rule>, depth: u3
         let body = cut(inside, '}')[0];
         rest = inside.get(body.len() + 1..).unwrap_or("");
         let start = head == "@starting-style";
-        if start || head.starts_with("@layer") || head.strip_prefix("@media").is_some_and(|m| media(m, view)) {
+        // (A wrong prelude drops the rule; a good one holds for some elements only: CSS Conditional 5, 7.)
+        let container = head.strip_prefix("@container").filter(|r| r.is_empty() || r.starts_with(|c: char| c.is_ascii_whitespace() || c == '(')).map(crate::containere::read);
+        if matches!(container, Some(None)) {
+            continue;
+        }
+        let queried = container.is_some();
+        let inner = match container {
+            Some(Some(conditions)) => Some(Rc::new(When { conditions, above: when.clone() })),
+            _ => when.clone(),
+        };
+        if start || queried || head.starts_with("@layer") || head.strip_prefix("@media").is_some_and(|m| media(m, view)) {
             if above.is_empty() {
-                rules_in(body, "", starting || start, out, depth + 1, view, spaces);
+                rules_in(body, "", starting || start, out, depth + 1, view, spaces, &inner);
             } else {
                 let mut t = String::from(above);
                 t.push('{');
                 t.push_str(body);
                 t.push('}');
-                rules_in(&t, "", starting || start, out, depth + 1, view, spaces);
+                rules_in(&t, "", starting || start, out, depth + 1, view, spaces, &inner);
             }
         } else if let Some(name) = head.strip_prefix("@property") {
             if let (Some(r), Ok(l)) = (registered_rule(name, body), selectors::read(":not(*)", spaces, false, false)) {
                 for on in l.each() {
-                    out.push(Rule { weight: on.weight(), on, place: Place::Here, pseudo: "\u{1}".into(), decls: Rc::default(), starting, registered: Some(r.clone()) });
+                    out.push(Rule { weight: on.weight(), on, place: Place::Here, pseudo: "\u{1}".into(), decls: Rc::default(), starting, registered: Some(r.clone()), when: None });
                 }
             }
         } else if !head.starts_with('@') {
@@ -897,11 +916,11 @@ fn rules_in(t: &str, above: &str, starting: bool, out: &mut Vec<Rule>, depth: u3
                     if own.iter().any(|t| !t.after.is_empty()) {
                         pseudo.push_str(":only-child");
                     }
-                    out.push(Rule { weight: on.weight(), on, place, pseudo, decls: decls.clone(), starting, registered: None });
+                    out.push(Rule { weight: on.weight(), on, place, pseudo, decls: decls.clone(), starting, registered: None, when: when.clone() });
                 }
             }
             if !more.is_empty() {
-                rules_in(&more, head, starting, out, depth + 1, view, spaces);
+                rules_in(&more, head, starting, out, depth + 1, view, spaces, when);
             }
         }
     }
@@ -952,6 +971,7 @@ impl Styles {
         }
         let mut out = Vec::new();
         self.registering |= t.contains("@property");
+        self.containing |= t.contains("@container");
         rules(&without_comments(t), &mut out, view);
         self.lively |= [":hover", ":focus", ":active", ":target"].iter().any(|w| t.contains(w));
         let out = Rc::new(out);
@@ -962,6 +982,21 @@ impl Styles {
         out
     }
 
+    /// Has any sheet had `@container`?
+    pub fn contains_queries(&self) -> bool {
+        self.containing
+    }
+    /// Do the container queries around a rule hold for `el`?
+    fn allowed<P: Pagina>(&mut self, p: &P, el: Node, r: &Rule) -> bool {
+        let Some(w) = &r.when else { return true };
+        if self.asking > 40 {
+            return false;
+        }
+        self.asking += 1;
+        let v = w.holds(el, !r.pseudo.is_empty(), &mut Asker { s: self, p });
+        self.asking -= 1;
+        v
+    }
     /// Has anything been registered (a quick answer for the pages that have nothing)?
     pub fn registers(&self) -> bool {
         self.registering
@@ -1054,7 +1089,7 @@ impl Styles {
             let cx = seen(Some((inner, el)));
             for s in self.sheets(p, inner).iter() {
                 for (i, r) in s.iter().enumerate().filter(|r| r.1.place == Place::Here && wanted(r.1)) {
-                    if r.on.matches(p, el, &cx) {
+                    if r.on.matches(p, el, &cx) && self.allowed(p, el, r) {
                         l.push(((0, r.weight), s.clone(), i));
                     }
                 }
@@ -1065,7 +1100,7 @@ impl Styles {
             let (cx, out) = (seen(self.roots.get(&home).map(|h| (home, *h))), seen(None));
             for s in self.sheets(p, home).iter() {
                 for (i, r) in s.iter().enumerate().filter(|r| r.1.place == Place::Slotted && wanted(r.1)) {
-                    if r.on.matches(p, slot, &cx) && r.on.tail().first().and_then(|t| t.slotted.as_ref()).is_some_and(|a| a.matches(p, el, &out)) {
+                    if r.on.matches(p, slot, &cx) && r.on.tail().first().and_then(|t| t.slotted.as_ref()).is_some_and(|a| a.matches(p, el, &out)) && self.allowed(p, el, r) {
                         l.push(((0, r.weight), s.clone(), i));
                     }
                 }
@@ -1074,7 +1109,7 @@ impl Styles {
         let cx = seen(host.map(|h| (root, h)));
         for s in self.sheets(p, root).iter() {
             for (i, r) in s.iter().enumerate().filter(|r| r.1.place == Place::Here && wanted(r.1)) {
-                if r.on.matches(p, el, &cx) {
+                if r.on.matches(p, el, &cx) && self.allowed(p, el, r) {
                     l.push(((1, r.weight), s.clone(), i));
                 }
             }
@@ -1086,7 +1121,7 @@ impl Styles {
             for s in self.sheets(p, home).iter() {
                 for (i, r) in s.iter().enumerate().filter(|r| r.1.place == Place::Part && wanted(r.1)) {
                     let fits = r.on.tail().first().is_some_and(|t| t.parts.iter().flatten().all(|n| mine.contains(&n.as_str())) && t.after.iter().all(|s: &Simple| s.matches(p, el, &cx)));
-                    if fits && r.on.matches(p, h, &cx) {
+                    if fits && r.on.matches(p, h, &cx) && self.allowed(p, el, r) {
                         l.push(((2, r.weight), s.clone(), i));
                     }
                 }
@@ -2359,4 +2394,24 @@ fn plainly_no_color(v: &str) -> bool {
     let v = v.trim();
     let l = v.to_ascii_lowercase();
     v.starts_with(|c: char| c.is_ascii_digit() || matches!(c, '"' | '\'' | '.' | '+')) || l.starts_with("url(") || l.starts_with("src(") || l.contains("gradient(")
+}
+
+/// What a container query asks of the cascade.
+struct Asker<'a, P: Pagina> {
+    s: &'a mut Styles,
+    p: &'a P,
+}
+impl<P: Pagina> Ask for Asker<'_, P> {
+    fn up(&mut self, n: Node) -> Option<Node> {
+        self.s.up(self.p, n)
+    }
+    fn value(&mut self, n: Node, property: &str) -> Option<String> {
+        self.s.computed(self.p, n, property)
+    }
+    fn size(&mut self, n: Node) -> Option<(f64, f64)> {
+        self.s.boxes.get(&n).copied()
+    }
+    fn resolve(&mut self, n: Node, text: &str) -> Option<String> {
+        self.s.with_variables(self.p, n, text)
+    }
 }

@@ -441,7 +441,23 @@ impl Arbore {
         }
         self.styles.views.insert(doc, view);
         let was = self.version;
-        let l = Rc::new(asezare::lay_out(self, doc, view));
+        let mut l = Rc::new(asezare::lay_out(self, doc, view));
+        // (Container queries ask for the sizes of boxes, and their answers can change them: laid out again, a few times at most.)
+        if self.styles.contains_queries() {
+            for _ in 0..3 {
+                let sizes = self.container_sizes(&l);
+                let old: BTreeMap<Node, (f64, f64)> = self.styles.boxes.iter().filter(|b| self.owner_document(*b.0) == doc || (doc == 0 && *b.0 == 0)).map(|(k, v)| (*k, *v)).collect();
+                if sizes == old {
+                    break;
+                }
+                let mut boxes = core::mem::take(&mut self.styles.boxes);
+                boxes.retain(|k, _| !old.contains_key(k));
+                boxes.extend(sizes);
+                self.styles.boxes = boxes;
+                self.styles.anew();
+                l = Rc::new(asezare::lay_out(self, doc, view));
+            }
+        }
         self.version = was;
         self.layouts.insert(doc, (was, l.clone()));
         // Nothing stays scrolled past its end.
@@ -456,6 +472,21 @@ impl Arbore {
         kept.retain(|s| s.1 != (0.0, 0.0));
         self.world.scroll = kept;
         Some(l)
+    }
+    /// The content boxes of the elements that are size containers (CSS Conditional 5, 7.2).
+    fn container_sizes(&mut self, l: &Layout) -> BTreeMap<Node, (f64, f64)> {
+        let mut out = BTreeMap::new();
+        let mut s = core::mem::take(&mut self.styles);
+        for (n, p) in &l.places {
+            s.keep(self, *n, self.version);
+            if s.computed(self, *n, "container-type").is_some_and(|t| t.contains("size")) {
+                let i = p.inner();
+                out.insert(*n, ((i.w - p.padding[1] - p.padding[3]).max(0.0), (i.h - p.padding[0] - p.padding[2]).max(0.0)));
+            }
+        }
+        s.fresh = false;
+        self.styles = s;
+        out
     }
     /// The size of the window, or of the frame, in which a document is shown.
     fn view_of(&mut self, doc: Node) -> Option<(f64, f64)> {
@@ -473,6 +504,10 @@ impl Arbore {
     /// The media queries of a frame ask about the frame: its size has to be known before its styles.
     fn size_up(&mut self, el: Node) {
         let doc = self.owner_document(el);
+        // (Container queries need the sizes of the boxes around.)
+        if self.world.laid && self.styles.contains_queries() {
+            let _ = self.layout(doc);
+        }
         if doc != 0 && self.world.laid {
             if let Some(v) = self.view_of(doc) {
                 self.styles.views.insert(doc, v);
@@ -1338,6 +1373,10 @@ impl Pagina for Arbore {
     fn css_motion(&mut self, doc: Node) -> Option<Motion> {
         if !self.world.styled {
             return None;
+        }
+        // (What the boxes are now, for container queries, before the picture of this moment is taken.)
+        if self.world.laid && self.styles.contains_queries() {
+            let _ = self.layout(doc);
         }
         let was = self.moments.remove(&doc);
         if let Some(m) = was {
