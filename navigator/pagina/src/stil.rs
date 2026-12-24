@@ -1103,7 +1103,8 @@ impl Styles {
             }
         }
         match best.map(|b| b.1) {
-            Some(v) if v != "inherit" && v != "unset" => Some(value(property, v)),
+            // (Counted in the tree as the element it is of: CSS Values 5.)
+            Some(v) if v != "inherit" && v != "unset" => Some(value(property, tree_counted(p, el, v).as_deref().unwrap_or(v))),
             _ if !any => None,
             None if !INHERITED.contains(&property) && !property.starts_with("--") => if property == "display" { Some("inline".into()) } else { initial(p, el, property) },
             _ => self.computed(p, el, property),
@@ -1404,7 +1405,7 @@ impl Styles {
             let mut best: Option<((bool, bool, (u32, u32, u32)), &str)> = given.as_deref().map(|v| ((false, false, (0, 0, 0)), v));
             if !self.still && !self.animated.is_empty() && !(base && x == el && asked == property) {
                 if let Some(d) = self.animated.get(&x).and_then(|l| l.iter().find(|d| d.0 == asked)) {
-                    return Some(value(property, &d.1));
+                    return Some(value(property, tree_counted(p, x, &d.1).as_deref().unwrap_or(&d.1)));
                 }
             }
             // (A physical longhand is also said by the logical one that stands for it here.)
@@ -1435,7 +1436,9 @@ impl Styles {
                 Some(v) => motion(asked.starts_with("transition"), v).into_iter().find(|m| m.0 == asked).map(|m| m.1),
                 None => full,
             };
-            match full.as_deref().or(best.map(|b| b.1)) {
+            // (`sibling-index()` and `sibling-count()` are numbers in the computed value, of the element that says them: CSS Values 5.)
+            let counted = full.as_deref().or(best.map(|b| b.1)).and_then(|v| tree_counted(p, x, v));
+            match counted.as_deref().or(full.as_deref()).or(best.map(|b| b.1)) {
                 Some("initial") => return initial(p, x, property),
                 // (No sheet of the browser is known here: going back to it is going back to nothing said.)
                 Some("unset" | "revert" | "revert-layer") if !inherits => return initial(p, x, property),
@@ -1594,6 +1597,51 @@ fn gap_list(property: &str, v: &str) -> Option<String> {
         }
     }
     Some(out.join(", "))
+}
+
+/// `v` with `sibling-index()` and `sibling-count()` said as the numbers they are for `x`: its place among the elements
+/// of its parent, from 1, and how many they are (CSS Values 5, "tree counting"). `None` when `v` has neither.
+pub(crate) fn tree_counted<P: Pagina>(p: &P, x: Node, v: &str) -> Option<String> {
+    let low = v.to_ascii_lowercase();
+    if !low.contains("sibling-index(") && !low.contains("sibling-count(") {
+        return None;
+    }
+    let elements = |mut at: Option<Node>, back: bool| {
+        let mut n = 0usize;
+        while let Some(c) = at {
+            if p.kind(c) == Some(NodeKind::Element) {
+                n += 1;
+            }
+            at = if back { p.prev_sibling(c) } else { p.next_sibling(c) };
+        }
+        n
+    };
+    let index = elements(p.prev_sibling(x), true) + 1;
+    let count = index + elements(p.next_sibling(x), false);
+    let mut out = String::with_capacity(v.len());
+    let mut i = 0;
+    let b = v.as_bytes();
+    while i < b.len() {
+        let rest = &low[i..];
+        let n = if rest.starts_with("sibling-index(") { Some((index, 14)) } else if rest.starts_with("sibling-count(") { Some((count, 14)) } else { None };
+        // (Only the empty form is a number; one with something inside stays as written, and is not valid.)
+        let before = i == 0 || !(b[i - 1].is_ascii_alphanumeric() || b[i - 1] == b'-' || b[i - 1] == b'_');
+        if let (Some((k, len)), true) = (n, before) {
+            let mut j = i + len;
+            while j < b.len() && b[j].is_ascii_whitespace() {
+                j += 1;
+            }
+            if j < b.len() && b[j] == b')' {
+                out.push_str(&format!("{k}"));
+                i = j + 1;
+                continue;
+            }
+        }
+        let c = v[i..].chars().next().unwrap_or(' ');
+        out.push(c);
+        i += c.len_utf8().max(1);
+    }
+    Some(out)
 }
 
 fn value(property: &str, v: &str) -> String {

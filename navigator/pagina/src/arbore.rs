@@ -280,9 +280,15 @@ impl Arbore {
     pub(crate) fn all_props(&mut self, el: Node) -> BTreeMap<String, String> {
         let mut s = core::mem::take(&mut self.styles);
         s.keep(self, el, self.version);
-        let p = s.props(self, el);
+        let mut p = s.props(self, el);
         s.fresh = false;
         self.styles = s;
+        // (Counted in the tree, for the box: CSS Values 5.)
+        for v in p.values_mut() {
+            if let Some(t) = crate::stil::tree_counted(&*self, el, v) {
+                *v = t;
+            }
+        }
         p
     }
     pub(crate) fn display_of(&self, el: Node, said: Option<&str>) -> String {

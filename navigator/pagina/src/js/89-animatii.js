@@ -1139,6 +1139,7 @@ function computedOf(el, prop, v, base) {
 }
 function computedOne(el, prop, v, base) {
   if (/\bvar\(/i.test(v)) { v = withVariables(el, v, null); if (v === null) return base(); }
+  v = treeCounted(el, v);
   const word = lower(v);
   // (The width of a line: its words are lengths, and what is inherited is the length even where no line is drawn,
   // CSS Backgrounds 3, `border-width`.)

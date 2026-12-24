@@ -768,6 +768,8 @@ function pseudoValue(s, k) {
   const moved = s.computed.pseudoMoves?.(s.computed, k, s.pseudo).get(k);
   if (moved !== undefined) return k === 'transform' && moved !== 'none' ? matrixText(s.computed, moved) : moved;
   const ask = (p) => hPseudoStyle(s.computed.id, s.pseudo, p), v = ask(k);
+  // (A number counted in the tree comes as a sum to work out.)
+  if (v !== null && v.includes('(') && !k.startsWith('--') && HAS_MATH.test(v) && /\bcalc\(\s*[\d.]+[a-z%]*(?:\s*[*/+-]\s*[\d.]+[a-z%]*)*\s*\)/i.test(v)) return mathInside(v, true, SHORTHANDS.has(k) ? '' : k) ?? v;
   if (v !== null) return v;
   const x = SHORTHANDS.get(k);
   // (Those of a view transition always are: what the page engine does not know has its first value.)
@@ -813,8 +815,8 @@ const SIZED_NOW = new Set(['width', 'height', 'line-height']);
 let computedOwn = (el, k, said) => said;
 function computedText(el, k) {
   // (What the element says itself only if the page engine knows nothing of it; `unset` or `inherit` with nothing above is nothing.)
-  if (k.startsWith('--')) return computedOwn(el, k, el.animated?.(el, k).get(k) ?? hStyle(el.id, k) ?? (el.style ? [styleMap(el.style).get(k)?.[0]].find((v) => v !== undefined && !WIDE.has(lower(asciiTrim(v)))) : undefined)) ?? '';
-  let moved = el.animated?.(el, k).get(k);
+  if (k.startsWith('--')) return computedOwn(el, k, treeCounted(el, el.animated?.(el, k).get(k)) ?? hStyle(el.id, k) ?? (el.style ? [styleMap(el.style).get(k)?.[0]].find((v) => v !== undefined && !WIDE.has(lower(asciiTrim(v)))) : undefined)) ?? '';
+  let moved = treeCounted(el, el.animated?.(el, k).get(k));
   // (What a script reads of a size is how large it is, of a line how high.)
   if (moved !== undefined && moved.includes('%') && /^(?:margin|padding)-/.test(k)) { const p = hParent(el.id), w = p === null ? NaN : parseFloat(hStyle(p, 'width') ?? ''); if (w - w === 0) { const t = moved.replace(/([+-]?[\d.]+)%/g, (_, n) => `${+n * w / 100}px`); moved = t.includes('(') ? mathInside(t, true, k) ?? moved : t; } }
   else if (moved !== undefined && SIZED_NOW.has(k) && !/^[\d.]+px$/.test(moved)) { const now = hStyle(el.id, k); if (/^-?[\d.]+px$/.test(now ?? '')) moved = now; }
@@ -844,16 +846,24 @@ function computedText(el, k) {
 function motionStyle(el, k, v) {
   const timed = /-(?:duration|delay|iteration-count)$/.test(k);
   if (timed && typeof v === 'string' && /\dcq(?:w|h|i|b|min|max)\b/i.test(v)) v = containerUnits(el, v);
+  // (A number counted in the tree comes in already; `jump-none` still takes at least 2.)
+  if (/-timing-function$/.test(k) && typeof v === 'string' && /steps\(/i.test(v) && /jump-none/i.test(v) && !/\(.*\(/.test(v)) v = workedSteps(el, v);
   let t = computedMotion(k, v);
   if (timed && t.includes('(') && HAS_MATH.test(t)) t = mathInside(t, true, k) ?? t;
   if (/-timing-function$/.test(k)) { if (/steps\(/i.test(t) && /\(.*\(/.test(t)) t = workedSteps(el, t); t = easingsWorked(t); }
   if (k === 'animation-duration' && /\bauto\b/.test(t) && motionStyle(el, 'animation-timeline', hStyle(el.id, 'animation-timeline')) === 'auto') t = t.split(/\s*,\s*/).map((x) => (x === 'auto' ? '0s' : x)).join(', ');
   return t;
 }
+/** `sibling-index()` and `sibling-count()` in `t` said as the numbers they are for the element (CSS Values 5, "tree counting"). */
+function treeCounted(el, t) {
+  if (typeof t !== 'string' || !/sibling-(?:index|count)\(/i.test(t)) return t;
+  const count = (back) => { let n = 1; for (let c = back ? hPrev(el.id) : hNext(el.id); c !== null; c = back ? hPrev(c) : hNext(c)) if (hKind(c) === ELEMENT) n++; return n; };
+  const i = count(true);
+  return t.replace(/(?<![\w-])sibling-index\(\s*\)/gi, `${i}`).replace(/(?<![\w-])sibling-count\(\s*\)/gi, () => `${i + count(false) - 1}`);
+}
 /** `steps()` with a sum for its number: worked out for the element, rounded, and at least 1 (2 for `jump-none`). */
 function workedSteps(el, t) {
-  const count = (back) => { let n = 1; for (let c = back ? hPrev(el.id) : hNext(el.id); c !== null; c = back ? hPrev(c) : hNext(c)) if (hKind(c) === ELEMENT) n++; return n; };
-  if (/sibling-(?:index|count)\(/i.test(t)) { const i = count(true); t = t.replace(/sibling-index\(\s*\)/gi, `${i}`).replace(/sibling-count\(\s*\)/gi, () => `${i + count(false) - 1}`); }
+  t = treeCounted(el, t);
   const v = mathInside(t, true, '') ?? t;
   return v.replace(/steps\(\s*([+-]?(?:\d+\.?\d*|\.\d+)(?:e[+-]?\d+)?)\s*(?:,\s*([a-z-]+)\s*)?\)/gi, (all, n, how) => {
     const c = Math.max(how !== undefined && lower(how) === 'jump-none' ? 2 : 1, Math.round(+n));

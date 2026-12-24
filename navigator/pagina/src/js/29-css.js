@@ -342,6 +342,8 @@ function functionType(f, l) {
     case 'abs': return one ? l[0] : null;
     case 'progress': { const t = l.length === 3 ? l.reduce((a, b) => (a === null ? null : sameTypes(a, b))) : null; return t === null ? null : {}; }
     case 'round': if (one) return plain(l[0]) ? {} : null; break;
+    // (CSS Values 5, "tree counting": an integer, from the place of the element; nothing inside.)
+    case 'sibling-index': case 'sibling-count': return l.length === 0 ? {} : null;
     case 'hypot': break;
   }
   if (f !== 'hypot' && l.length !== 2) return null;
@@ -410,6 +412,8 @@ function productNode(l) {
   }
   const times = (n) => (n.num === 'unit' ? unitNode(n.v * k, n.u) : { num: 'negate', l: [unitNode(n.l[0].v * k, n.l[0].u)] });
   if (rest.length === 0) return unitNode(k, 'number');
+  // (The numbers go into the one dimension beside them: `2 * 3px * x` is `6px * x`.)
+  if (k !== 1 && rest.length > 1 && rest.filter((x) => x.num === 'unit').length === 1 && rest.every((x) => x.num !== 'unit' || (x.v - x.v === 0 && k - k === 0))) { const j = rest.findIndex((x) => x.num === 'unit'); rest[j] = unitNode(rest[j].v * k, rest[j].u); k = 1; }
   if (rest.length === 1) {
     const [n] = rest;
     if (n.num === 'unit' || k === 1) return n.num === 'unit' ? times(n) : n;
@@ -424,6 +428,7 @@ function foldNode(n) {
   if ((n.num === 'min' || n.num === 'max') && l.length === 1) return l[0];
   const all = l.every((x) => x.num === 'unit' && x.u === l[0].u), v = all ? l.map((x) => x.v) : null;
   // (Percentages may be of something negative: only what does not mind that is worked out.)
+  if (n.num === 'fn' && l.length === 0) return n;
   if (n.num === 'fn') return all && (l[0].u !== 'percent' || n.f === 'hypot' || n.f === 'round' || n.f === 'mod' || n.f === 'rem') ? callNode(n, l[0].u, v) : { num: 'fn', f: n.f, way: n.way, l };
   switch (n.num) {
     case 'sum': return sumNode(l);
@@ -441,7 +446,7 @@ function callNode(n, u, [a, b, ...more]) {
     case 'tan': return num(u === 'deg' && a % 180 === 0 ? 0 * a : u === 'deg' && Math.abs(a % 180) === 90 ? ((a % 360) + 360) % 360 === 90 ? Infinity : -Infinity : Math.tan(rad));
     case 'asin': return deg(Math.asin(a)); case 'acos': return deg(Math.acos(a)); case 'atan': return deg(Math.atan(a)); case 'atan2': return deg(Math.atan2(a, b));
     case 'sqrt': return num(Math.sqrt(a)); case 'exp': return num(Math.exp(a)); case 'pow': return num(a ** b);
-    case 'log': return num(b === undefined ? Math.log(a) : b === 2 ? Math.log2(a) : b === 10 ? Math.log10(a) : Math.log(a) / Math.log(b));
+    case 'log': return num(b === undefined ? Math.log(a) : b === 1 ? NaN : b === 2 ? Math.log2(a) : b === 10 ? Math.log10(a) : Math.log(a) / Math.log(b) + 0);
     case 'sign': return num(Math.sign(a)); case 'abs': return num(Math.abs(a), u);
     case 'hypot': return num(b === undefined ? Math.abs(a) : Math.hypot(a, b, ...more), u);
     case 'mod': return num(b === 0 || Math.abs(a) === Infinity ? NaN : Math.abs(b) === Infinity ? (a >= 0 === b > 0 || a === 0 ? a : NaN) : ((x) => (x === 0 ? (b < 0 ? -0 : 0) : x))(a - b * Math.floor(a / b)), u);
@@ -491,6 +496,7 @@ function readNumber(t) {
         if (name === 'progress') { const w = /^[\t\n\f\r ]*no-clamp[\t\n\f\r ]/i.exec(t.slice(i)); if (w !== null) { i += w[0].length; return { num: 'fn', f: name, way: 'no-clamp', l: list() }; } }
         return { num: 'fn', f: name, way: way === 'nearest' ? undefined : way, l: list() };
       }
+      if (name === 'sibling-index' || name === 'sibling-count') { space(); if (t[i++] !== ')') stop(); return { num: 'fn', f: name, l: [] }; }
       if (!/^(?:calc|-webkit-calc|-moz-calc|min|max|clamp)$/.test(name)) { unknown = true; stop(); }
       if (name === 'clamp') {
         // (`none` = there is no such end.)
@@ -555,7 +561,7 @@ function mathText(t, computed = false, k = '') {
   if (n === null) return null;
   if (n === undefined) return tidyCss(t);
   const f = foldNode(n);
-  if (f.num !== 'unit') { const x = numText(sortedNode(f)); return f.num === 'fn' && !computed && /^calc\(/i.test(t) ? `calc(${x})` : x; }
+  if (f.num !== 'unit') { const x = numText(sortedNode(f)); return f.num === 'fn' && f.l.length > 0 && !computed && /^calc\(/i.test(t) ? `calc(${x})` : x; }
   if (!computed) return f.v - f.v === 0 ? `calc(${numText(f)})` : numText(f);
   if (f.v - f.v !== 0) return numText(unitNode(f.v !== f.v ? 0 : f.v < 0 ? -33554400 : 33554400, f.u));
   return numText(k === '' ? f : inGrammar(k, grammarOf(k)?.words, f));
@@ -2082,6 +2088,8 @@ function readDeclarations(t, descriptors = false) {
     if (m) { important = true; v = v.slice(0, m.index); }
     if (v === '' && !k.startsWith('--')) return;
     if (!/^(?:-?[a-z_]|--|\\)/i.test(k) || /[\s(){}]/.test(k.replace(/\\./g, ''))) return;
+    // (Of no element, a descriptor has no place in a tree to count: CSS Values 5, "tree counting".)
+    if (descriptors === true && /(?:^|[^\w-])sibling-(?:index|count)\(/i.test(v.replace(/"(?:[^"\\]|\\.)*"|'(?:[^'\\]|\\.)*'/g, '""'))) return;
     // (A keyframe takes no `!important` and of the animation properties only how it goes on and how it adds up: CSS Animations 1, 3.)
     if (descriptors === 'keyframe') { if (important || (/^animation(?:-|$)/.test(k) && k !== 'animation-timing-function' && k !== 'animation-composition')) return; } else if (descriptors && (DESCRIPTORS.has(k) || !KNOWN_CSS.has(k))) { const x = anyValue(k, v); if (x !== null) { map.delete(k); map.set(k, [x, false]); } return; }
     declare(map, k, v, important, true);

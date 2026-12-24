@@ -4014,3 +4014,32 @@ fn shadow_parts() {
         );
     });
 }
+
+#[test]
+fn tree_counting() {
+    // CSS Values 5: `sibling-index()` and `sibling-count()` are numbers in the computed value, also in a box and in a
+    // keyframe; one with something inside is no value, and a descriptor takes none.
+    run(|| {
+        let mut tree = Arbore::new(true);
+        tree.world.url = "https://exemplu.ro/pagina.html".into();
+        tree.world.now_ms = Some(now);
+        (tree.world.styled, tree.world.laid) = (true, true);
+        tree.open(
+            "<style>#t { width: calc(10px * sibling-index()); z-index: sibling-count(); height: 5px }
+            @keyframes k { from { top: calc(100px * sibling-index()) } to { top: 0px } }
+            #m { animation: k 1000s step-end; position: absolute }
+            @page { margin: 9px; margin: calc(1px * sibling-index()) }</style>
+            <div><p></p><p id=rm></p><div id=t></div><b id=m></b></div>
+            <script>
+            const t = document.getElementById('t'), s = getComputedStyle(t), e = document.createElement('div');
+            console.log(s.width, s.zIndex, t.offsetWidth, getComputedStyle(document.getElementById('m')).top);
+            e.style.left = 'calc(1px * sibling-index(2))'; e.style.zIndex = 'calc(sibling-index())'; e.style.rotate = 'calc(sibling-index() * 2rad * pi)';
+            console.log(JSON.stringify(e.style.left), e.style.zIndex, e.style.rotate, document.styleSheets[0].cssRules[3].style.margin);
+            document.getElementById('rm').remove();
+            console.log(s.width, s.zIndex, t.offsetWidth, getComputedStyle(document.getElementById('m')).top);</script>",
+        );
+        let mut p = Page::new(tree, Limits { max_steps: 100_000_000, ..Limits::default() }).expect("the prelude runs");
+        p.load();
+        assert_eq!(lines(&mut p), ["30px 4 30 400px", "\"\" sibling-index() calc(360deg * sibling-index()) 9px", "20px 3 20 300px"]);
+    });
+}
