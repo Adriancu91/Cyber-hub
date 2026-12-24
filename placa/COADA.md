@@ -3,14 +3,16 @@
 Istoria până la 8 dec: `arhiva/2026-12-08/COADA.md`. **Istoria 8–22 dec (întreagă, 205 rânduri): `arhiva/2026-12-22/COADA.md`.**
 Ținută de centrul de comandă. Regulile plăcii stau într-un singur loc: `RESURSE.md`, „Placa”. Procedura unei probe: `placa/GHID_OPUS.md`. Limită: 80 de rânduri (`REGULI.md` §3); la depășire, centrul arhivează (§9).
 
-## Acum (22 dec, seara)
+## Acum (24 dec, 07:50)
 | Cine | Lucrarea | Stare |
 |---|---|---|
-| — | workstation în Windows, placa LIBERĂ | din 22 dec 12:15 |
-| Kronos + OS | **K-C1**: prima antrenare de conversație în OS (304 min + nota), pachetul `S218_kc1_t304` pe stick | așteaptă confirmarea sesiunii OS (start din model antrenat, șirul din indexul pachetului, locul lui `bucata_00027.bin`) |
-| OS | proba **C-206 p.1** (`cand-801a`, puntea pornește singură) și **p.2** (`8aa44d7`, repornire prin punte) | după / împreună cu K-C1, cum spune sesiunea OS |
+| Kronos (Windows) | **S228**: notele brațului A pe procesor (EC-1 + cinci note, `model_513_pas_116964.kgr`); apoi A-2 „memoria numărată la ieșire” (doar procesor) | workstation în Windows din ~06:00; executantul lucrează |
+| OS | proba **M-1** din nou (stick pe `cand-801m`, cu reparația M-1) | ziua, după S228, cu plan |
+| OS | **M-2** „P comun”, **K3** (≤ 1 min), proba `copiaza` prin punte (singură) | ziua, pe rând, după M-1 |
+| Kronos + Cyber-GPU | **G-1 pe placă** și **brațul B** (16 × 768, regula A / B) | după ce lămuresc memoria |
+| OS + telecomanda | proba ecranului viu („CYBER-ECRAN 1”, C-189 / C-211) | pe workstation abia după antrenare |
 
-Pe stick: `cand-795b` (8f474c0). Pe Kingston: OS 1.9 (`cand-795b`) + firmware + Kronos. Coada OS: următorul rând **Q-17**. Urgența: următorul rând **12**.
+Pe stick: `cand-801k` (`36dee32`). Pe Kingston: OS 1.9 (`cand-795b`) + firmware + Kronos (neschimbat din 22 dec). Coada OS: următorul rând **Q-23**. Urgența: următorul rând **14** (rândul 13 s-a făcut la 05:53, dar în `live/urgenta.md` scrie încă `nou`).
 
 ## Jurnalul plăcii (cel mai nou JOS; un rând: ora, cine, ce, de ce)
 - 2026-12-22 03:05 · centru · **1.9 TRECE ÎNTREG.** Pasul 3 (Q-15 GATA 01:06, 20510 s) + nota Q-16: **română 1,244087** (≤ 1,2601) · examen_bpb 0,414422 (≤ 0,4263) · cod 0,873353 (≤ 0,9049) · numere 0,484761 (≤ 0,5074) · fabule 0,100134 (≤ 0,1171) — toate sub limite, cea mai bună română de până acum (nopțile OS 1,2666–1,2683; S210 1,2557). **C-205 p.1, cerere sesiunea OS:** rândurile exacte (coadă) pentru (a) `cand-795a`/1.9 pe Kingston, (b) modelul de conversație Kronos (`kronos/` de pe stick) + textele de examen + pachetele pe Kingston (DA Adrian 21 dec 22:36). Placa rămâne în OS (ramai, ascultă coada) până la rândurile voastre; dacă nu sunt gata până la ~08:00, centrul o repornește spre Windows pentru Kronos.
