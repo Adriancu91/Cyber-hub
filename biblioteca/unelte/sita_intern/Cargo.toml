@@ -1,0 +1,12 @@
+[package]
+name = "sita_intern"
+version = "0.1.0"
+edition = "2021"
+description = "Sita firelor de discutii INTERN (Î23): ce fire trec in seturile de conversatie, fara dependente"
+license = "MIT"
+publish = false
+
+[lib]
+path = "src/lib.rs"
+
+[dependencies]

@@ -83,3 +83,21 @@ afară (`RUPT`); (7) firele de la birourile Science / Humanities cu cuvinte de m
 - Română: nicio arhivă liberă de întrebări-răspunsuri sau de dialog în afara proiectelor Wikimedia și a teatrului vechi.
 - Engleză, pe domenii (programare, matematică, fizică, inginerie): Stack Exchange rămâne afară (Î6), ProofWiki afară
   (`ai-train=no`); ce rămâne sunt birourile Mathematics / Science / Computing din D1 și PEP-urile.
+
+## 6. Sita `INTERN` (hotărârea Î23, 20:40) — programul `biblioteca/unelte/sita_intern/`
+Rust (biblioteca `no_std + alloc`, fără dependențe; programul de rulat cu `std` doar pentru fișiere), 5 teste + proba
+de la capăt la capăt (`tests/proba/ruleaza.sh`, fire inventate de mine). Nu schimbă niciun text; scrie doar
+„trece” / „oprit” și de ce. Intrarea: `fire.jsonl` scos de `discutii` (`e25-pachete`) și, dacă există, fișierele
+`verdicte` ale cititorilor. Regulile, în ordine (primul motiv găsit câștigă):
+1. `JARGON` — mai mult de 5 % din cuvintele firului sunt legături, nume de pagini cu prefix (`Format:`, `Special:`,
+   `WP:`, `Utilizator:` …), resturi de marcaj (`[[`, `{{`, `|`) sau nume de unelte ale site-ului (listă fixă în cod);
+2. `UN_VORBITOR` — niciun răspuns al altcuiva decât cel care a întrebat;
+3. `FARA_RASPUNS_LUNG` — niciun răspuns al altcuiva de peste 20 de cuvinte;
+4. `OAMENI_PROGRAM` — o adresă de e-mail, o adresă IP sau 9 cifre la rând (telefon);
+5. `SCOT_CITITOR` / `NUME_CITITOR` — cititorii l-au scos, sau i-au pus `NUME` (trece abia după anonimizare și recitire).
+**Ieșirea:** `sita.tsv` (id, motiv, cuvinte, cuvinte-jargon, `INTERN`) și `numaratori.json` (doar numere, pe toate
+firele și pe cele `INTERN`) — în hub vine doar `numaratori.json`.
+**Predicția (scrisă înainte de rulare):** din firele cu `SEMN · INTERN` (1.406 la firele lungi și 1.382 la rest, după
+`citire.md`), trec sita **între 35 % și 65 %**; motivul cel mai des la cele oprite: `JARGON`. Regula de judecată: sub
+20 % trecute → sita e prea aspră, o îndrept; peste 80 % → prea slabă (la proba mea de 30, ~9 din 25 erau doar jargon),
+o îndrept. În ambele cazuri, proba de 30 citită de mine pe cele trecute: cel puțin 27 din 30 să fie schimburi bune.

@@ -5,6 +5,7 @@
 | `potrivire/wikipedia_ro.tsv` | potrivirea „categorie → raft” pentru Wikipedia RO (B2) | sesiunea `biblioteca`, 24 dec 2026 | formatul din `echipa-25/e25-pachete/CATEGORII.md` §3; numele de categorii din tabelul public `category` al copiei `rowiki-20261201` |
 | `potrivire/test/ruleaza.sh`, `categorii.jsonl`, `arbore.tsv`, `asteptat.tsv` | proba potrivirii pe 12 articole inventate | sesiunea `biblioteca`, 24 dec 2026 | rulează programul `raft` al lui `e25-pachete` (neschimbat) |
 | `retete/discutii-en/martor/*` | martori Python ai probei B5 (indicii Reference desk, bucățile bz2, curățarea de probă, PEP-urile) | sesiunea `biblioteca`, 24 dec 2026 | formatul public al arhivelor Wikimedia (multistream + index) și `peps.python.org/api/peps.json`; doar pentru probă |
+| `unelte/sita_intern/` | sita firelor `INTERN` (Î23): reguli 1–5, JSON citit de noi (RFC 8259), teste pe fire inventate | sesiunea `biblioteca`, 24 dec 2026 | formatul `fire.jsonl` din `echipa-25/e25-pachete/DISCUTII.md` §3 și rândul `verdicte` din `CITITOR.md`; fără cod luat de altundeva |
 
 Programele folosite, neschimbate: `echipa-25/e25-pachete/pachet_kronos` (`categorii`, `raft`). Fără cod luat din alte proiecte.
 Martorii în Python (citirea tabelului `category`, tăierea probei la granița unui flux bz2) au rămas în afara hub-ului.
