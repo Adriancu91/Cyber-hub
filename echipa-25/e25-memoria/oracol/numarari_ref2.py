@@ -50,13 +50,20 @@ def _pad8(b):
     return b + b"\0" * ((-len(b)) % 8)
 
 
-def taie(simb, V, K=KMAX, singur_de_la=0, primele=0, trepte=False, numarate=None):
+def taie(simb, V, K=KMAX, singur_de_la=0, primele=0, trepte=False, numarate=None, masa=False):
     """Numără (sau ia `numarate` = numara(simb, V, K)), apoi aplică tăierile. Întoarce uni și
     pastrat[k] = {ctx: [(y, c_pastrat), ...]} (contextele ca tupluri, cel mai vechi primul)."""
+    uni, pastrat, _ = taie_cu_total(simb, V, K, singur_de_la, primele, trepte, numarate, masa)
+    return uni, pastrat
+
+
+def taie_cu_total(simb, V, K=KMAX, singur_de_la=0, primele=0, trepte=False, numarate=None, masa=False):
+    """Ca `taie`, plus total[k] = {ctx: totalul scris în fișier}: suma celor păstrate; cu `masa`
+    („c reparat”), suma tuturor urmărilor (pe trepte, dacă e cazul) de dinaintea tăierii „primele”."""
     uni, tab = numarate if numarate is not None else numara(simb, V, K)
-    pastrat = {}
+    pastrat, total = {}, {}
     for k in range(1, K + 1):
-        d = {}
+        d, dt = {}, {}
         for ctx, urm in tab[k].items():
             tot0 = sum(urm.values())
             if singur_de_la and k >= singur_de_la and tot0 == 1:
@@ -64,18 +71,21 @@ def taie(simb, V, K=KMAX, singur_de_la=0, primele=0, trepte=False, numarate=None
             if k >= 2 and ctx[1:] not in pastrat[k - 1]:
                 continue
             per = sorted(urm.items())
+            tot_inainte = sum(TREPTE[cod_treapta(c)] if trepte else c for _, c in per)
             if primele and len(per) > primele:
                 per = sorted(per, key=lambda yc: (-yc[1], yc[0]))[:primele]
                 per = sorted(per)
             if trepte:
                 per = [(y, TREPTE[cod_treapta(c)]) for y, c in per]
             d[ctx] = per
+            dt[ctx] = tot_inainte if masa else sum(c for _, c in per)
         pastrat[k] = d
-    return uni, pastrat
+        total[k] = dt
+    return uni, pastrat, total
 
 
-def serializeaza2(simb, V, K=KMAX, singur_de_la=0, primele=0, trepte=False, numarate=None):
-    uni, pastrat = taie(simb, V, K, singur_de_la, primele, trepte, numarate)
+def serializeaza2(simb, V, K=KMAX, singur_de_la=0, primele=0, trepte=False, numarate=None, masa=False):
+    uni, pastrat, total = taie_cu_total(simb, V, K, singur_de_la, primele, trepte, numarate, masa)
     corp = _pad8(struct.pack("<%dI" % V, *uni))
     nctx, npair = [0] * KMAX, [0] * KMAX
     ordine = {k: sorted(pastrat[k], key=cheie_intoarsa) for k in pastrat}
@@ -88,7 +98,7 @@ def serializeaza2(simb, V, K=KMAX, singur_de_la=0, primele=0, trepte=False, numa
                 urm.append(y)
                 cnt.append(cod_treapta(n) if trepte else n)
             start.append(len(urm))
-            tot.append(sum(n for _, n in pastrat[k][c]))
+            tot.append(total[k][c])
         nctx[k - 1], npair[k - 1] = len(ctxs), len(urm)
         corp += _pad8(struct.pack("<%dH" % len(sim), *sim))
         corp += _pad8(struct.pack("<%dI" % len(start), *start))
@@ -105,7 +115,7 @@ def serializeaza2(simb, V, K=KMAX, singur_de_la=0, primele=0, trepte=False, numa
             corp += _pad8(struct.pack("<%dI" % len(fii), *fii))
         corp += _pad8(struct.pack("<%dH" % len(urm), *urm))
         corp += _pad8(struct.pack("<%dB" % len(cnt), *cnt) if trepte else struct.pack("<%dI" % len(cnt), *cnt))
-    steag = singur_de_la | (8 if trepte else 0)
+    steag = singur_de_la | (8 if trepte else 0) | (16 if masa else 0)
     antet = MAGIC2 + struct.pack("<IIIIIIQ", VERSIUNE2, V, K, steag, primele, 0, len(simb))
     antet += struct.pack("<4Q", *nctx) + struct.pack("<4Q", *npair)
     assert len(antet) == ANTET2
@@ -117,8 +127,9 @@ class Tabel2:
 
     def __init__(self, simb, V, K=KMAX, **taieri):
         self.V, self.K, self.N = V, K, len(simb)
-        self.uni, p = taie(simb, V, K, **taieri)
-        self.niv = {k: {c: (sum(n for _, n in per), dict(per)) for c, per in p[k].items()} for k in p}
+        self.uni, p, tot = taie_cu_total(simb, V, K, **taieri)
+        self.masa = taieri.get("masa", False)
+        self.niv = {k: {c: (tot[k][c], dict(per)) for c, per in p[k].items()} for k in p}
 
     def prob(self, ctx, y, alfa):
         p = 1.0 / self.V
@@ -130,5 +141,10 @@ class Tabel2:
             if e is None:
                 break
             tot, urm = e
-            p = (float(urm.get(y, 0)) + alfa * p) / (float(tot) + alfa)
+            if getattr(self, "masa", False):
+                # „c reparat”: masa tăiată (totalul − suma păstrată) se adaugă la α, deci trece la coborâre
+                r = tot - sum(urm.values())
+                p = (float(urm.get(y, 0)) + (alfa + float(r)) * p) / (float(tot) + alfa)
+            else:
+                p = (float(urm.get(y, 0)) + alfa * p) / (float(tot) + alfa)
         return p

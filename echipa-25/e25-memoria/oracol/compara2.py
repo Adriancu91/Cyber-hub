@@ -1,6 +1,6 @@
 # e25-memoria (SIM-T): compară formatul v2 din Rust cu referința Python, la ultimul bit, pe trei texte
 # și pe mai multe tăieri; plus: feliile unite din fișiere = construirea dintr-o bucată (la octet).
-#   python3 compara2.py <dosar_date> <unealta_rust> <iesire.json>
+#   python3 compara2.py <dosar_date> <unealta_rust> <iesire.json> [tăieri separate prin „;”]
 import hashlib, json, os, struct, subprocess, sys, tempfile, time
 import numpy as np
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
@@ -19,6 +19,11 @@ texte = {
 TAIERI = {"-": {}, "s4": {"singur_de_la": 4}, "s3": {"singur_de_la": 3}, "t": {"trepte": True},
           "p4": {"primele": 4}, "p8": {"primele": 8}, "s3,t": {"singur_de_la": 3, "trepte": True},
           "s4,p8,t": {"singur_de_la": 4, "primele": 8, "trepte": True}}
+# „c reparat” (SIM-G, 24 dec): „m” = masa tăiată trece la coborâre
+TAIERI.update({"p4,m": {"primele": 4, "masa": True}, "p8,m": {"primele": 8, "masa": True},
+               "s3,p8,t,m": {"singur_de_la": 3, "primele": 8, "trepte": True, "masa": True}})
+if len(sys.argv) > 4:  # doar tăierile cerute, separate prin „;” (de ex. „-;p4,m”)
+    TAIERI = {k: TAIERI[k] for k in sys.argv[4].split(";")}
 ALFE = [0.5, 1.0, 4.0]
 
 
@@ -61,8 +66,9 @@ for nume, (txt, cerere) in texte.items():
         # probabilitățile, poziție cu poziție, față de oracol (din dicționare, nu din fișier)
         tab = ref2.Tabel2.__new__(ref2.Tabel2)
         tab.V, tab.K, tab.N = V, K, len(lista)
-        tab.uni, pz = ref2.taie(lista, V, K, numarate=numarate, **tk)
-        tab.niv = {k: {c: (sum(n for _, n in per), dict(per)) for c, per in pz[k].items()} for k in pz}
+        tab.uni, pz, tz = ref2.taie_cu_total(lista, V, K, numarate=numarate, **tk)
+        tab.masa = tk.get("masa", False)
+        tab.niv = {k: {c: (tz[k][c], dict(per)) for c, per in pz[k].items()} for k in pz}
         e["prob"] = {}
         for alfa in ALFE:
             fp = os.path.join(tmp, "p.f64")

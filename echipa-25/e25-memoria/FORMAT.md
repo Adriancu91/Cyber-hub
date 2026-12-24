@@ -49,13 +49,14 @@ Octeți ≈ 128 + 4V + Σ_k (16·nctx_k + 6·npair_k) (plus completări). La 1 M
 
 # Versiunea 2: tabelul tăiat (`MEMNUMv2`, SIM-T)
 
-Scris de `e25-memoria`, 24 dec 2026. Îl scriu la fel `numarari/src/v2.rs` (`construieste2`, `uneste`) și oracolul `oracol/numarari_ref2.py` (`serializeaza2`); proba: `rezultate/simT/identic2.json`. Little-endian, fiecare tablou completat cu zerouri până la multiplu de 8 octeți. **Fără tăieri, v2 dă aceleași probabilități la bit ca v1**, doar în mai puțini octeți.
+Scris de `e25-memoria`, 24 dec 2026. Îl scriu la fel `numarari/src/v2.rs` (`construieste2`, `uneste`) și oracolul `oracol/numarari_ref2.py` (`serializeaza2`); proba: `rezultate/simT/identic2.json` (și `identic3.json` pentru bitul 4). Little-endian, fiecare tablou completat cu zerouri până la multiplu de 8 octeți. **Fără tăieri, v2 dă aceleași probabilități la bit ca v1**, doar în mai puțini octeți.
 
 ## Ce e altfel față de v1
 - Contextele stau ca **arbore**. Un context de lungime k, (c₁ … c_k) cu c₁ cel mai vechi, ține doar **c₁** (u16). Părintele lui e (c₂ … c_k), contextul de lungime k − 1 al acelorași poziții. Copiii aceluiași părinte stau la rând, crescător după c₁; tabloul `fii` al părintelui spune unde.
 - Ordinea contextelor de lungime k = după **cheia întoarsă** `c₁ + c₂·2^16 + … + c_k·2^(16(k−1))` (cel mai **nou** simbol în biții de sus). Așa, părintele = cheia >> 16 și copiii unui părinte ies la rând.
 - Tăierile, scrise în antet: (a) contextele de lungime ≥ L cu totalul inițial 1 scoase (`singur_de_la` = L; dacă un context lipsește, lipsesc și toți copiii lui); (c) doar primele k urmări ale fiecărui context (după număr descrescător, la egalitate simbolul mai mic; apoi puse înapoi crescător după simbol); (b) numărătorile pe 8 biți, pe trepte.
 - `tot` = **suma numărătorilor păstrate** (după tăieri și trepte), deci distribuția rămâne întreagă (însumează 1).
+- **Steagul „masa” (bitul 4, adăugat pe 24 dec la 12:40, „c reparat”):** cu el, `tot` = totalul **tuturor** urmărilor contextului de dinaintea tăierii „primele” (pe trepte, dacă bitul 3 e pus: suma `TREPTE[cod(n)]` peste toate urmările), iar la căutare masa tăiată r = `tot` − suma celor păstrate trece la coborâre: p = (c + (α + r) · p_scurt) / (`tot` + α). Distribuția rămâne întreagă. Fără „primele”, r = 0 și probabilitățile sunt aceleași la bit ca fără steag. Fișierele fără bitul 4 se citesc exact ca înainte.
 
 ## Treptele (b)
 Codul c (u8) are valoarea `TREPTE[c]`: c = 0 … 15 → 1 … 16 exact; apoi `TREPTE[c] = TREPTE[c−1] + max(1, TREPTE[c−1] >> 4)` (numai numere întregi; cea mai mare valoare ≈ 3,1·10⁷). Un număr n se scrie cu treapta cea mai apropiată (la egalitate, cea de jos): eroarea e cel mult ~3 %.
@@ -67,7 +68,7 @@ Codul c (u8) are valoarea `TREPTE[c]`: c = 0 … 15 → 1 … 16 exact; apoi `TR
 | 8 | u32 | versiunea = 2 |
 | 12 | u32 | V |
 | 16 | u32 | K (1 … 4) |
-| 20 | u32 | steaguri: biții 0–2 = `singur_de_la` (0 = fără), bitul 3 = trepte |
+| 20 | u32 | steaguri: biții 0–2 = `singur_de_la` (0 = fără), bitul 3 = trepte, bitul 4 = masa (vezi mai sus); ceilalți 0 |
 | 24 | u32 | `primele` (0 = toate) |
 | 28 | u32 | rezervat, 0 |
 | 32 | u64 | N = câte simboluri au fost numărate |
@@ -81,7 +82,7 @@ Codul c (u8) are valoarea `TREPTE[c]`: c = 0 … 15 → 1 … 16 exact; apoi `TR
 2. Pentru fiecare k = 1 … K:
    - `sim`: u16 × nctx — c₁ al fiecărui context, în ordinea cheii întoarse;
    - `start`: u32 × (nctx + 1) — perechile contextului j sunt `start[j] … start[j+1]−1`;
-   - `tot`: u32 × nctx — suma numărătorilor păstrate ale contextului;
+   - `tot`: u32 × nctx — suma numărătorilor păstrate ale contextului (cu bitul 4: totalul de dinaintea tăierii „primele”);
    - `fii`: u32 × (nctx + 1), **doar pentru k < K** — copiii contextului j sunt contextele `fii[j] … fii[j+1]−1` de la nivelul k + 1;
    - `urm`: u16 × npair — urmările, crescător în fiecare context;
    - `cnt`: u32 × npair, sau **u8 × npair** (codul treptei) când bitul 3 e pus.
@@ -90,7 +91,7 @@ Codul c (u8) are valoarea `TREPTE[c]`: c = 0 … 15 → 1 … 16 exact; apoi `TR
 La nivelul 1 se caută c_k (cel mai nou simbol) în tot `sim`; la nivelul k + 1 se caută simbolul următor înapoi doar printre `fii[j] … fii[j+1]−1` ai contextului găsit. Când un context lipsește, ne oprim (coborârea din v1). Formula e cea din v1, cu `cnt` = valoarea păstrată (sau `TREPTE[cod]`) și `tot` din tablou.
 
 ## Verificarea la deschidere
-`Tabel2::deschide`: semnătura, versiunea, steagurile, lungimea exactă; `sim` < V și strict crescător între copiii aceluiași părinte; `fii` și `start` crescătoare, de la 0 la total; fiecare context are cel puțin o pereche (și cel mult `primele`); `urm` < V, strict crescător; `cnt` ≥ 1; `tot` = suma; `uni` însumat = N. `deschide_verificat` mai verifică SHA-256.
+`Tabel2::deschide`: semnătura, versiunea, steagurile, lungimea exactă; `sim` < V și strict crescător între copiii aceluiași părinte; `fii` și `start` crescătoare, de la 0 la total; fiecare context are cel puțin o pereche (și cel mult `primele`); `urm` < V, strict crescător; `cnt` ≥ 1; `tot` = suma (cu bitul 4 și exact `primele` perechi: suma ≤ `tot`); `uni` însumat = N. `deschide_verificat` mai verifică SHA-256.
 
 ## Mărimea
 Octeți ≈ 136 + 4V + Σ_k (2 + 4 + 4 [+ 4 dacă k < K])·nctx_k + (2 + 4, sau 2 + 1 cu trepte)·npair_k.

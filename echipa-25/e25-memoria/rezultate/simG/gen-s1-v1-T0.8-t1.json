@@ -1,0 +1,21 @@
+{
+ "eticheta": "s1-v1-T0.8-t1",
+ "samanta_model": 1,
+ "tabel": "v1",
+ "temp": 0.8,
+ "samanta_trageri": 1,
+ "alfa": 4.0,
+ "lambda": 0.4,
+ "raspunsuri": 200,
+ "simboluri": 96,
+ "ferestre_proba": [
+  0,
+  6,
+  12,
+  "..."
+ ],
+ "sha256_iesire": "e82c45d83e3563cdb43b4bb0ccc1bf599625f85276e6f010ed358b0c69077b25",
+ "sec": 199.0,
+ "torch": "2.16.0+cpu",
+ "fire": 2
+}

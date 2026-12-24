@@ -4,7 +4,7 @@
 //!   unealta dist <tab> <cerere.bin u16> <alfa> <n_poz> <iesire.f64>  (distribuția întreagă la primele n_poz poziții)
 //!   unealta masoara <tab> <cerere.bin u16> <alfa> <repetari>
 //! v2 (SIM-T): construieste2 / prob2 / prob_fer2 / dist2 / masoara2 (aceleași argumente, plus
-//! <taieri> la construire: „-” sau de ex. „s3,p8,t” = singur_de_la 3, primele 8, trepte), și
+//! <taieri> la construire: „-” sau de ex. „s3,p8,t” = singur_de_la 3, primele 8, trepte; „m” = masa tăiată trece la coborâre), și
 //!   unealta felii <simb.bin> <V> <K> <n_max> <marime_felie> <dosar>   (scrie feliile pe disc)
 //!   unealta uneste <taieri> <iesire.tab> <felie>...                    (le unește citind din fișiere)
 use numarari::v2::Sursa;
@@ -19,6 +19,7 @@ fn taieri(s: &str) -> Taieri {
                 "s" => t.singur_de_la = p[1..].parse().unwrap(),
                 "p" => t.primele = p[1..].parse().unwrap(),
                 "t" => t.trepte = true,
+                "m" => t.masa = true,
                 _ => panic!("tăiere necunoscută"),
             }
         }

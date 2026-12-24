@@ -55,7 +55,10 @@ IN_PLUS = [("x_a234", "A", 2, "s2"), ("x_a34_b", "A", 2, "s3,t"), ("x_a4_b", "A"
            ("x_a234_b", "A", 2, "s2,t"), ("x_a34_b_c8", "A", 2, "s3,p8,t"), ("x_a4_b_c8", "A", 2, "s4,p8,t"),
            ("x_d2_a34_b", "A/2", 2, "s3,t"),
            ("T2_v2", "T2", 2, "-"), ("T2_a34_b", "T2", 2, "s3,t"), ("T2_a4_b", "T2", 2, "s4,t"), ("T2_a34", "T2", 2, "s3"),
-           ("T2_a234_b", "T2", 2, "s2,t")]
+           ("T2_a234_b", "T2", 2, "s2,t"),
+           # „c reparat” (24 dec, nota centrului de 12:20): masa tăiată trece la coborâre („m”)
+           ("cm4", "A", 2, "p4,m"), ("cm8", "A", 2, "p8,m"), ("cm16", "A", 2, "p16,m"),
+           ("x_a34_b_cm4", "A", 2, "s3,p4,t,m"), ("x_a34_b_cm8", "A", 2, "s3,p8,t,m"), ("x_a34_b_cm16", "A", 2, "s3,p16,t,m")]
 
 
 def fisier_text(t):

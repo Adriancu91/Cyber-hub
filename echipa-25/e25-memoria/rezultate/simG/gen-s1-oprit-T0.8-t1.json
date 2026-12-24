@@ -1,0 +1,21 @@
+{
+ "eticheta": "s1-oprit-T0.8-t1",
+ "samanta_model": 1,
+ "tabel": "oprit",
+ "temp": 0.8,
+ "samanta_trageri": 1,
+ "alfa": 4.0,
+ "lambda": 0.0,
+ "raspunsuri": 200,
+ "simboluri": 96,
+ "ferestre_proba": [
+  0,
+  6,
+  12,
+  "..."
+ ],
+ "sha256_iesire": "cc95e496001405dc5bf25fea586184fc4c88dabedddefd6eb8ed6321354c5d08",
+ "sec": 178.4,
+ "torch": "2.16.0+cpu",
+ "fire": 2
+}

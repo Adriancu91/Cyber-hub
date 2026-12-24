@@ -62,6 +62,9 @@ pub struct Taieri {
     pub primele: u32,
     /// Numărătorile pe 8 biți, pe trepte (`TREPTE`).
     pub trepte: bool,
+    /// („c reparat”, SIM-G) cu `primele`: totalul scris = totalul de dinaintea tăierii, iar masa urmărilor
+    /// tăiate trece la coborâre (la contextul mai scurt) în loc să se piardă. Fără `primele` nu schimbă nimic.
+    pub masa: bool,
 }
 
 impl Taieri {
@@ -70,9 +73,10 @@ impl Taieri {
         singur_de_la: 0,
         primele: 0,
         trepte: false,
+        masa: false,
     };
     fn steaguri(&self) -> u32 {
-        self.singur_de_la | if self.trepte { 8 } else { 0 }
+        self.singur_de_la | if self.trepte { 8 } else { 0 } | if self.masa { 16 } else { 0 }
     }
 }
 
@@ -288,6 +292,11 @@ impl Scriitor {
                     self.fii_pos += 1;
                 }
             }
+            // cu `masa`: totalul tuturor urmărilor (pe trepte, dacă e cazul), luat înaintea tăierii „primele”
+            let tot_inainte: u64 = p
+                .iter()
+                .map(|&(_, c)| if t.trepte { TREPTE[cod_treapta(c) as usize] as u64 } else { c as u64 })
+                .sum();
             if t.primele > 0 && p.len() > t.primele as usize {
                 // primele k după număr (descrescător), la egalitate simbolul mai mic; apoi înapoi după simbol
                 p.sort_unstable_by(|a, b| b.1.cmp(&a.1).then(a.0.cmp(&b.0)));
@@ -310,6 +319,9 @@ impl Scriitor {
                     tot += c as u64;
                 }
                 self.ip += 1;
+            }
+            if t.masa {
+                tot = tot_inainte;
             }
             if tot > u32::MAX as u64 {
                 return Err(Eroare::Parametri);
@@ -768,7 +780,7 @@ impl<'a> Tabel2<'a> {
             || k == 0
             || k > KMAX
             || rd32(d, 28) != 0
-            || (st & !15) != 0
+            || (st & !31) != 0
             || (st & 7) > KMAX as u32
         {
             return Err(Eroare::Structura);
@@ -777,6 +789,7 @@ impl<'a> Tabel2<'a> {
             singur_de_la: st & 7,
             primele,
             trepte: st & 8 != 0,
+            masa: st & 16 != 0,
         };
         let mut niv = [Nivel2::default(); KMAX];
         let mut p = INCEPUT2 + pad8(4 * v);
@@ -905,7 +918,14 @@ impl<'a> Tabel2<'a> {
                     }
                     t += c as u64;
                 }
-                if t != rd32(d, l.tot + 4 * j) as u64 {
+                let tt = rd32(d, l.tot + 4 * j) as u64;
+                // fără `masa`: totalul = suma; cu `masa`: suma ≤ totalul, egal dacă nu s-a tăiat nimic
+                let taiat_posibil = self.taieri.primele > 0 && b - a == self.taieri.primele as usize;
+                if self.taieri.masa && taiat_posibil {
+                    if t > tt {
+                        return Err(Eroare::Structura);
+                    }
+                } else if t != tt {
                     return Err(Eroare::Structura);
                 }
             }
@@ -1020,7 +1040,8 @@ impl<'a> Tabel2<'a> {
     }
 
     /// p(y | ultimele cel mult K simboluri din `ctx`): aceeași formulă ca v1 (`Tabel::prob`), cu
-    /// numărătorile păstrate (după tăieri) și totalul = suma lor.
+    /// numărătorile păstrate (după tăieri) și totalul = suma lor. Cu `masa`: totalul de dinaintea tăierii,
+    /// iar diferența r = total − suma păstrată se adaugă la α: p = (c + (α + r)·p_scurt) / (total + α).
     pub fn prob(&self, ctx: &[u16], y: u16, alfa: f64) -> f64 {
         let mut idx = [0usize; KMAX];
         let g = self.drum(ctx, &mut idx);
@@ -1028,9 +1049,22 @@ impl<'a> Tabel2<'a> {
         p = (rd32(self.d, INCEPUT2 + 4 * y as usize) as f64 + alfa * p) / (self.n as f64 + alfa);
         for ord in 0..g {
             let (c, t) = self.numar(ord, idx[ord], y);
-            p = (c as f64 + alfa * p) / (t as f64 + alfa);
+            if self.taieri.masa {
+                let r = (t as u64 - self.suma_pastrata(ord, idx[ord])) as f64;
+                p = (c as f64 + (alfa + r) * p) / (t as f64 + alfa);
+            } else {
+                p = (c as f64 + alfa * p) / (t as f64 + alfa);
+            }
         }
         p
+    }
+
+    /// Suma numărătorilor păstrate ale contextului `j` de lungime `ord + 1` (cel mult `primele` urmări).
+    fn suma_pastrata(&self, ord: usize, j: usize) -> u64 {
+        let l = &self.niv[ord];
+        let a = rd32(self.d, l.start + 4 * j) as usize;
+        let b = rd32(self.d, l.start + 4 * j + 4) as usize;
+        (a..b).map(|i| self.cnt_la(l, i) as u64).sum()
     }
 
     /// Toată distribuția (V numere); fiecare `out[y]` e identic la bit cu `prob(ctx, y, alfa)`.
@@ -1049,7 +1083,14 @@ impl<'a> Tabel2<'a> {
             let j = idx[ord];
             let a = rd32(d, l.start + 4 * j) as usize;
             let b = rd32(d, l.start + 4 * j + 4) as usize;
-            let tt = rd32(d, l.tot + 4 * j) as f64 + alfa;
+            let t = rd32(d, l.tot + 4 * j);
+            let tt = t as f64 + alfa;
+            // cu `masa`, masa urmărilor tăiate (t − suma păstrată) se adaugă la α: merge la coborâre
+            let aa = if self.taieri.masa {
+                alfa + (t as u64 - self.suma_pastrata(ord, j)) as f64
+            } else {
+                alfa
+            };
             let mut ui = a;
             let mut uy = if a < b {
                 rd16(d, l.urm + 2 * a) as usize
@@ -1059,7 +1100,7 @@ impl<'a> Tabel2<'a> {
             for (y, o) in out.iter_mut().enumerate() {
                 if y == uy {
                     let c = self.cnt_la(l, ui) as f64;
-                    *o = (c + alfa * *o) / tt;
+                    *o = (c + aa * *o) / tt;
                     ui += 1;
                     uy = if ui < b {
                         rd16(d, l.urm + 2 * ui) as usize
@@ -1067,7 +1108,7 @@ impl<'a> Tabel2<'a> {
                         usize::MAX
                     };
                 } else {
-                    *o = (alfa * *o) / tt;
+                    *o = (aa * *o) / tt;
                 }
             }
         }

@@ -627,11 +627,14 @@ mod teste {
         for s in [0, 1, 2, 3, 4] {
             for p in [0, 1, 2, 4] {
                 for t in [false, true] {
-                    r.push(Taieri {
-                        singur_de_la: s,
-                        primele: p,
-                        trepte: t,
-                    });
+                    for m in [false, true] {
+                        r.push(Taieri {
+                            singur_de_la: s,
+                            primele: p,
+                            trepte: t,
+                            masa: m,
+                        });
+                    }
                 }
             }
         }
@@ -683,6 +686,36 @@ mod teste {
     }
 
     #[test]
+    fn masa_fara_primele_nu_schimba_nimic() {
+        // „c reparat”: fără `primele`, steagul `masa` nu schimbă nicio probabilitate (la bit);
+        // cu `primele`, distribuția rămâne întreagă (suma 1) și urmările păstrate nu cresc față de tabelul întreg
+        let v = 11;
+        let s = sir(3000, v as u16, 21);
+        let q = sir(300, v as u16, 8);
+        for st in [0, 3] {
+            for tr in [false, true] {
+                let fara = Taieri { singur_de_la: st, primele: 0, trepte: tr, masa: false };
+                let cu = Taieri { masa: true, ..fara };
+                let (f1, f2) = (construieste2(&s, v, 4, fara).unwrap(), construieste2(&s, v, 4, cu).unwrap());
+                let (t1, t2) = (Tabel2::deschide_verificat(&f1).unwrap(), Tabel2::deschide_verificat(&f2).unwrap());
+                let p2 = Taieri { primele: 2, ..cu };
+                let fp = construieste2(&s, v, 4, p2).unwrap();
+                let tp = Tabel2::deschide_verificat(&fp).unwrap();
+                assert_eq!(tp.taieri(), p2);
+                let mut d = std::vec![0.0; v as usize];
+                for i in 0..q.len() {
+                    let ctx = &q[i.saturating_sub(4)..i];
+                    for y in 0..v as u16 {
+                        assert_eq!(t1.prob(ctx, y, 2.0).to_bits(), t2.prob(ctx, y, 2.0).to_bits());
+                    }
+                    tp.distributie(ctx, 2.0, &mut d);
+                    assert!((d.iter().sum::<f64>() - 1.0).abs() < 1e-12);
+                }
+            }
+        }
+    }
+
+    #[test]
     fn treptele() {
         for n in 1..=16u32 {
             assert_eq!(TREPTE[cod_treapta(n) as usize], n);
@@ -712,6 +745,7 @@ mod teste {
                 singur_de_la: 3,
                 primele: 2,
                 trepte: true,
+                masa: true,
             },
         )
         .unwrap();
