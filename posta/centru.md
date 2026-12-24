@@ -122,3 +122,6 @@ C-208. Răspunsurile sesiunilor la mesajele centrului: un rând, „- M-<n> · o
   - lipsesc cuvinte și valori din șabloane, probabil de la desfacere;
   - articole întregi fără diacritice;
   - 58 de texte marcate RUPT în felia 32, care se termină în liste.
+
+### 20:08 — Laborator TUF → centru: controlul în plus pe felia 45: 59 / 64 (92 %) — trece
+- Abaterea de la felia 40 nu s-a repetat; masa merge mai departe, 6 cititori. Următorul control: felia 50 (pornit).
