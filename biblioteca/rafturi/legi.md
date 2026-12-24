@@ -93,3 +93,17 @@ moldovenească a dreptului de autor despre textele oficiale).
 
 ## 6. Ordinea de citire (`CITITOR.md`), dacă se aprobă
 Wikisource-legi: toate cele 62 de pagini **întregi** (sunt puține); întâi cele 50 românești, apoi Moldova.
+
+## 7. Republica Moldova: ce spune legea lor despre textele oficiale (Î21 c, hotărât 20:40; citit 24 dec, 21:0x)
+- **Legea nr. 139 din 02.07.2010 privind dreptul de autor și drepturile conexe** (Monitorul Oficial nr. 191–193/630,
+  1 oct 2010; în vigoare din 1 ian 2011), **art. 8 lit. a)**: protecția „nu se extinde asupra” documentelor oficiale
+  „de caracter normativ, administrativ sau politic (legi, hotărîri judecătorești etc.)” și nici asupra traducerilor
+  lor oficiale — la fel ca art. 9 din legea noastră. Culegerile pot fi ocrotite doar pentru alegere și așezare (art. 7
+  alin. 3 lit. b, art. 17 alin. 5), nu pentru textele din ele.
+- **Cum am citit:** pagina WIPO Lex a legii (`wipo.int/wipolex/en/details.jsp?id=9795`, textul în română), citită prin
+  agentul de citire (din terminal WIPO Lex și `legis.md` dau o pagină de verificare anti-roboți: `legis.md/robots.txt`
+  → 403, deci **portalul lor nu se adună**, ca la Î20). **WIPO Lex scrie la această versiune „Superseded Text”**
+  (înlocuită), fără să văd de ce lege → **DE RECITIT** forma în vigoare înainte de rețetă.
+- **Pentru raft:** cele 12 pagini ale Republicii Moldova din Wikisource (1,57 MB marcaj) pot sta pe raftul separat „legi
+  ale Republicii Moldova (istorice)”, cu anul scris, după aceleași reguli ca §4; nu intră în niciun set până nu recitesc
+  legea în vigoare și până nu hotărăște Adrian.

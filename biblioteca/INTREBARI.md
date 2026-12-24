@@ -223,8 +223,8 @@ română; dacă centrul vrea (b), îi scriu rețeta până la 31 decembrie.
 
 ## Î26 (părere, punctele 2 și 9) — dialogurile scrise de oameni plătiți (Taskmaster, QuAC, MultiWOZ)
 Sunt scrise de oameni (2017–2019, înainte de modelele care scriu), cu licențe libere citite la fișa lor (Taskmaster
-CC BY 4.0, QuAC CC BY-SA 4.0; MultiWOZ DE RECITIT). **Griji:** (1) la Taskmaster-1 și -2, dialogurile „vorbite” au fost
-transcrise — n-am citit dacă de un om sau de un program (dacă de program → afară, ca text de mașină); (2) QuAC are
+CC BY 4.0, QuAC CC BY-SA 4.0; MultiWOZ DE RECITIT). **Griji:** (1) la Taskmaster-1, partea vorbită a fost transcrisă de
+alți oameni (lucrarea lor, §3.2, citită 24 dec); la Taskmaster-2 încă n-am citit (dacă de program → afară); (2) QuAC are
 mai ales biografii: întrebările sunt despre oameni reali, unii în viață (dar doar despre ce scrie în articolul lor);
 răspunsurile sunt bucăți copiate din Wikipedia EN; (3) sunt dialoguri „de comandă” (bilete, mâncare), înguste.
 **Propun:** (a) Taskmaster: doar dialogurile scrise de un om (T-1 „self-dialog”, T-3), până citesc cum s-au transcris
