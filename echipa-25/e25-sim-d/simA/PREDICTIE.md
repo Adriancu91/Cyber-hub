@@ -35,3 +35,9 @@ informativ. Paza: la AdamW pierderea scade lin, fără salturi; dacă nu, mă op
 - Adam-mini: între AdamW − 0,02 și AdamW + 0,05. Riscul principal: înglobarea legată de ieșire, cu un singur v pe simbol,
   la un model mic unde ea e jumătate din greutăți.
 - **Verdict prezis: TRECE** cu încredere ~55 %.
+
+## Adaos 1 — 2026-12-24 15:40 (pragul și predicția NU se schimbă)
+- Mașina merge acum ~1 pas pe secundă la vocabularul 16.384, deci o rulare durează ~34 min, peste limita de 20 de minute. Am oprit
+  prima rulare (adamw1) după 8 minute și am trecut la **2 bucăți de 1.000 de pași** cu starea păstrată local între ele (reluarea
+  verificată pe 20 de pași: aceleași cifre, la toate zecimalele). Rulările pornesc de la capăt; bugetul și ordinea rămân.
+- Cinstit: din rularea oprită am văzut pierderea AdamW sămânța 1 la pașii 250 și 500 (6,71 și 6,29 nats pe simbol), nimic de la Adam-mini.
