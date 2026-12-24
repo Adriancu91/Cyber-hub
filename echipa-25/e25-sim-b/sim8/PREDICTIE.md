@@ -63,6 +63,13 @@ ale propoziției cu data din biografie; cât de des vecinul cel mai apropiat e d
 pică (după „pe” vin 28 de zile, cheia de acolo seamănă la toți), luna și anul ies mai bine dacă ziua e dată; la formularea „Pe {X}
 s-a născut {N}” nota e ~0, la celelalte tot mică (< 5 %).
 
+## Îndreptare înaintea cifrelor (2026-12-24 17:35, nicio rulare de memorie făcută)
+- **(2i):** `bio5` există doar pentru cei 2.000 de oameni vechi (nu și pentru cei 200 de reglaj), iar `bio5[·][0]` poate repeta din
+  întâmplare șablonul din `bio1` (1 din 5 pe propoziție). Iau deci, pentru cei de probă și de reglaj, o biografie făcută de
+  `sim8_lume.py` (`bio_alt`): **fiecare propoziție cu un alt șablon decât în `bio1`** (din aceleași 5 șabloane, ca la D2) și ordinea
+  amestecată. Pragul și predicția rămân cum sunt scrise mai sus.
+- Oamenii „vechi” ai martorului sunt **4.280** (nu 4.200: listele vechi dau 6.480 de nume), deci martorul e **~2,9×** (6.480 de oameni).
+
 ## Ce nu va spune proba
 Nimic despre Kronos, despre placă sau despre faptele din Wikipedia; o lume inventată cu 6 atribute fixe și numele întreg în fiecare
 propoziție; un model de ~3,6 mil. de parametri; un singur fel de cheie. Memoriile de 4× și 16× au vecini greșiți **făcuți** de noi, nu
