@@ -1,1 +1,1 @@
-ocupat · început 2026-12-24 10:33 · sarcina: nota 10:10 — verificarea 3 + DP-1 pe perechea (a) în B-PORNIRE; apoi (2) memoria dacă au apărut probele · estimat gata: 11:40
+liber · terminat 2026-12-24 11:11 · următorul pas: runda 5 (2) memoria din Q-23…Q-25 (după rapoarte), apoi (3) NOAPTEA-A2 (~17:20)
