@@ -3,3 +3,4 @@
 - 2026-12-23 19:28: runda a treia gata: crate-ul note_examene (RAT-1, PLAN-1, context, COD-1) dă nota.json identic la octet cu programele Python pe 4 × 132 de probe și pe structura reală; REGULI-EXAMENE.md, LEGARE-EXAMENE.md; PREDARE → cyber-universe și → kronos. GATA.
 - 2026-12-23 21:40: construieste.py în Rust (desface_examene): cele patru examene desfăcute identic la octet cu sumele din MANIFEST.json, din prima; 266/266 vectori identici; PREDARE → cyber-universe și → kronos. GATA, rămân închis.
 - 2026-12-24 08:50: runda R4 gata: note_r4 (noteaza.py, scurgeri.py fără parquet, comun.py) identic la octet cu Python pe 460/460 vectori + 10.000 de probe; LEGARE-R4.md, LEGARE-PDF.md; PREDARE → cyber-universe și → kronos. GATA.
+- 2026-12-24 14:04: runda R5 gata: .parquet în note_r4 (691/691), pdf_text_r4 (600/600 + 5.000 nesalvate, mutații 30/30), NOTARE-IN-OS.md; PREDARE → cyber-universe, e25-pachete, e25-integrator, kronos. GATA.

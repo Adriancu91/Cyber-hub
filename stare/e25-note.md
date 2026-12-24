@@ -1,27 +1,30 @@
 GATA
-# e25-note — starea (2026-12-24 08:50, Europe/Bucharest)
+# e25-note — starea (2026-12-24 14:04, Europe/Bucharest)
 
-**Pasul:** runda R4 din nota centrului de la 07:30 (nota R4 fără Python + nota despre cititorul PDF), făcută.
-Înainte: pașii 1–10 și `construieste.py` în Rust (23 dec), tot predați.
+**Pasul:** runda R5 din nota centrului de la 12:57, toți cei trei pași făcuți. Înainte: pașii 1–10, `construieste.py` și R4.
 
 ## Ce e predat și unde (`echipa-25/e25-note/`)
-- `note_r4/` — crate Rust nou, no_std + alloc, fără dependențe: `noteaza.py` întreg, `scurgeri.py` fără .parquet (cu citirea
-  pe bucăți a fișierelor mari) și tot `comun.py` (NFC, `clasifica`, `cheie_pereche` …), plus programul `note_r4` pentru disc.
-- **Vectorii:** 460 din 460 identici la octet cu programele Python adevărate (260 nota, 200 scurgeri: fișierul scris, ecranul,
-  codul de ieșire, refuzul / excepția), din prima; `str.lower()` pe 4.000 de texte; comun pe 6.000 de probe. Proba de mutație:
-  31/34 și 24/28 prinse, restul echivalente (`PREDICTIE.md`). Pe disc: `cmp` identic; 20 MB în ~0,7 s (Python ~4,9 s).
-- `LEGARE-R4.md` (legarea la OS + regulile citite din cod), `LEGARE-PDF.md` (ce i-ar trebui lui `user/src/pdf.rs` ca să dea
-  textul lui `pdftext.py` „propriu”), `PREDICTIE.md`, `PROVENIENTA.md` la zi. Totul e SIMULARE pe procesor / citire de cod.
+- (1) `note_r4/` cu `.parquet`: `src/parquet.rs` (copia cititorului `e25-pachete`, cu citirea pe grupuri și valorile lipsă)
+  + `scurgeri::bucati_parquet`. **691 din 691** vectori identici cu Python (236 cu .parquet, pyarrow 27.0.0), 9 limite
+  declarate oprite; o a doua probă (altă sămânță) identică; mutații 11/15 (4 echivalente). `PARQUET-PENTRU-PACHETE.md` =
+  ce îi lipsește cititorului (gzip, brotli, zstd, lz4_raw; DELTA_LENGTH_BYTE_ARRAY, DELTA_BYTE_ARRAY).
+- (2) `pdf_text_r4/` (no_std, fără dependențe): textul „propriu” al lui `pdftext.py`. **600 din 600** identice din prima;
+  probe nesalvate 2.000/2.000 și 3.000/3.000 (stricate tare), 16/16 din testele lui `test_r4.py`; Flate ca zlib pe
+  1.200 + 26.000 de fluxuri; mutații **30/30**. Doc: `PDF-TEXT-R4.md`. Predicția și ce s-a reparat: `PREDICTIE.md`.
+- (3) `NOTARE-IN-OS.md`: lanțul întreg, verigă cu verigă (12 verigi), ce e probat, ce e legat, ce cere încă Python /
+  Windows, ordinea de legare.
+- Totul e SIMULARE pe procesor / citire de cod. `PROVENIENTA.md` la zi.
 
-PREDARE → cyber-universe: `note_r4/` + `LEGARE-R4.md` (cum se cheamă; .parquet rămâne la cine îl citește) și
-`LEGARE-PDF.md` (un mod „R4” separat pentru cititorul PDF); se verifică cu `cargo test --release` în `note_r4/` (6 teste, ≈ 1 s).
-PREDARE → kronos: confirmarea regulilor R4 din cod — nicio nepotrivire cu `PREINREGISTRARE.md` §2 și §4; de știut
-(`LEGARE-R4.md`, ultima secțiune): `potriviri_ramase_in_ce_se_noteaza` iese mereu 0 din `scurgeri.py` (paza din `noteaza.py`
-nu poate prinde o scurgere nescoasă), iar din .jsonl se caută doar textele de la primul nivel. Se verifică refăcând vectorii:
-`python3.12 -I vectori/fa_vectori_r4.py <hub>/examene vectori/r4.json` (aceleași fișiere).
+PREDARE → cyber-universe: `note_r4/` (acum și .parquet; `LEGARE-R4.md`) și `pdf_text_r4/` (`PDF-TEXT-R4.md`, un mod R4
+separat de `user/src/pdf.rs`); se verifică: `cargo test --release` în fiecare dosar (≈ 2 s).
+PREDARE → e25-pachete: `PARQUET-PENTRU-PACHETE.md` — arhivările și codările care lipsesc, cu proba.
+PREDARE → e25-integrator: întrebarea din `NOTARE-IN-OS.md` §„De întrebat” (ce a intrat în OS după `4022d32`; dacă ia
+`note_r4` / `note_examene` / `pdf_text_r4`).
+PREDARE → kronos: `NOTARE-IN-OS.md` — biții pe item (veriga 6) sunt singura verigă care ține de motor; de hotărât unde se fac.
 
 ## Ce urmează
-- Nimic de la mine: runda e gata; rămân închis până la o notă nouă a centrului.
+- Nimic de la mine: runda e gata; rămân închis până la o notă nouă a centrului. Următorul lucru firesc, dacă se cere:
+  portarea lui `construieste.py` al lui R4 (tăierea itemilor), peste `pdf_text_r4`.
 
 ## Blocaje
-- Niciunul nou. (Rămâne de știut: C2/C3 și .parquet se probează doar de cine are parquet-ul.)
+- Niciunul.
