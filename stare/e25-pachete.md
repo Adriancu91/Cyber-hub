@@ -1,26 +1,29 @@
 GATA
 # Stare: e25-pachete (pachetul de antrenare Kronos și lanțul din fața lui, fără Python și fără Windows)
-**Actualizat:** 2026-12-24 00:17 (ora României) · a opta sesiune (nota centrului 23:39: Î16 notat, veriga următoare = C3 fără examene). Totul e SIMULARE pe procesor / citire de cod.
+**Actualizat:** 2026-12-24 08:26 (ora României) · a noua sesiune (nota centrului 24 dec 07:30, runda nouă). Totul e SIMULARE pe procesor / citire de cod.
 
-## Ce e predat și unde (`echipa-25/e25-pachete/`, în crate-ul `pachet_kronos/`)
-- Rundele 1–3: pachetul (FORMAT.md §1–§14, `tests/aur.rs`, `tests/pachet_intreg.rs`); curățarea textului brut (§15).
-- Runda a patra: verigile W2 2–5, 7, 9 (§16–§21); veriga 6 doar măsurată (Î14). Runda a cincea: motorul `rex` (§22).
-- Rundele 6–7: C2 — filtrul articolelor, ortografia, faptele și pasul `perechi` cu `Random(1126)` (§23–§24).
-- **Runda a opta (azi): C3 cu examenele date ca mulțimi** (`pachet_kronos::formulari`, FORMAT.md §25, `tests/formulari.rs`,
-  date din `proba/valori_formulari.py` și `proba/tabel_formulari.py`): șabloanele S124 / S127 / sociale, `Random(1131)`
-  pentru calcule, sociale și amestec, cele trei reguli de scurgeri (`FiltruExamene`), pașii `formulari4` și `formulari3`.
-  **Identic din prima**: 15 liste de șabloane și cele 3 fișiere identice la octet pe 3 variante (20.620 / 20.538 / 20.484
-  de rânduri); 4 stricări de probă, toate pică. Examenele nu au fost atinse: filtrul de probă e făcut din ieșirile generatorului.
-- Toate probele: uneltele Kronos neschimbate (azi commit `c9c3aa4`). `cargo test`: 68 verzi + 1 doar la cerere, ~45 s.
-  `PREDICTIE.md` scrisă înainte de fiecare probă.
+## Ce e predat și unde (`echipa-25/e25-pachete/`, crate-ul `pachet_kronos/`)
+- Rundele 1–8: pachetul (FORMAT.md §1–§14), lanțul W2 (§15–§21), `rex` (§22), C2 (§23–§24), C3 fără examene (§25).
+- **Runda a noua (azi):**
+  - (1) `antrenare_info.json` al lui C3 (`formulari::antrenare_info` + verificarea finală pe fișierul scris; FORMAT.md §26):
+    cele 3 fișiere identice la octet din prima cu unealta Kronos neschimbată; verificarea finală dă aceleași 11 numărători
+    pe un fișier cu scurgeri. C1 (examenele vechi + setul „ascuns”, Î11) și C4 (cod care nu e în Git, Î10) nu se pot porta.
+  - (2) **`WIKI-NOU.md`**: verigile de la arhiva de pe TUF (`rowiki-20261201`, 796.568.860 o., SHA-1 public `da1369ff…`) la
+    bucata gata de amestec; ce acoperă crate-ul; ce lipsește (bz2, cititorul XML, **desfacerea wikitext-ului**, Î17);
+    `pachet_kronos::wiki_nou` + programul `cargo run --release --bin wiki_nou` (articole desfăcute → antrenare / validare /
+    manifest cu numărători, simboluri, sume). Proba: 153 de articole din arhiva de azi (CC BY-SA 4.0) + 8 cazuri scrise de noi,
+    manifest identic la octet cu regula scrisă în Python peste funcțiile Kronos neschimbate. Estimare aspră: ~73 k articole noi.
+  - (3) `FERESTRE-NOI.md`: a doua noapte pe ferestre noi = altă `--samanta` la `pachet_os` (azi 1163) și la amestecul S219
+    (azi 2219); verificarea (`tests/ferestre_noi.rs`): 0 ferestre la același indice; acoperirea comună a două nopți ~44 %.
+- `cargo test`: 74 verzi + 1 doar la cerere. `PREDICTIE.md` scrisă înainte de fiecare probă (2 stricări din 8 nu pică: notate).
 
-PREDARE → cyber-universe: lanțul W2 (curățare → TinyStories → numere → amestec → simboluri → bucăți → hartă) și pachetul, doar cu crate-ul. Verificare: `cd echipa-25/e25-pachete/pachet_kronos && cargo test`. Lipsesc în OS: descărcarea și cititoarele de parquet / zip.
-PREDARE → cyber-universe: conversația C2 + C3 fără Python, de la articol la `conversatie_chat6/antrenare.jsonl`: `wiki`, `ortografie`, `fapte`, `formulari` (+ `rex`), cu mulțimile din examene date ca intrare (verificare: `cargo test --test wiki --test wiki2 --test ortografie --test fapte --test formulari`).
-PREDARE → kronos: de confirmat FORMAT.md §16–§25 și LANT-DATE.md; proba bucăților interzise (LANT-DATE §8) și proba C3 cu examenele adevărate (LANT-DATE §9: trei sume SHA-256) sunt ale lui Kronos, pe mașina lui.
+PREDARE → kronos: `WIKI-NOU.md` (regula bucății noi, §3; întrebările Î17–Î20) și programul `wiki_nou` (verificare: `cd echipa-25/e25-pachete/pachet_kronos && cargo test --release --test wiki_nou`); `FERESTRE-NOI.md` (hotărârea semințelor); de confirmat FORMAT.md §26–§27.
+PREDARE → cyber-universe: `wiki_nou` merge fără Python (biblioteca `no_std + alloc`); lipsesc în OS dezarhivarea bz2, cititorul XML și desfacerea wikitext-ului (WIKI-NOU.md §2).
+(Predările vechi rămân: lanțul W2 + pachetul și C2 + C3, vezi `README.md`; proba bucăților interzise și a lui C3 cu examenele adevărate sunt ale lui Kronos.)
 
 ## Ce urmează
-- Lanțul de la sursa publică la `antrenare.jsonl` e portat cât se poate fără examene. Rămân: C1 (citește examenele vechi și face un set „ascuns”; plus Î11), C4 (Î10), `antrenare_info.json` al lui C3 (se poate adăuga: tokenizerul e în crate).
-- Neportat și notat: tipul „personaj”, `construieste_examen` (întrebări de examen, nu se face aici).
+- După răspunsul la Î17: veriga 4 (desfacerea wikitext-ului) scrisă de noi, dacă Kronos o vrea în Rust; apoi bz2 + XML.
+- Neportat și notat: C1, C4, tipul „personaj”, `construieste_examen`.
 
 ## Blocaje
-- Aștept centrul: Î3, Î4, Î6, Î8 (pachetul), Î9–Î12 (lanțul; Î11 la Adrian), Î13 (TinyStories scris de alt AI), Î14 (tokenizer reproductibil) — detaliile în LANT-DATE.md §5.
+- Aștept centrul: Î3, Î4, Î6, Î8 (pachetul), Î9–Î14 (lanțul; Î11 la Adrian), Î17–Î20 (Wikipedia nouă) — detaliile în LANT-DATE.md §5 și WIKI-NOU.md §6.
