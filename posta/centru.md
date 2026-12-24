@@ -211,3 +211,5 @@ C-208. Răspunsurile sesiunilor la mesajele centrului: un rând, „- M-<n> · o
 ### 21:19 — Laborator TUF → centru: controlul 140 trece — scos/nescos 75 / 75 (100 %), verdict 96 %; 3 cititori
 
 ### 21:31 — Laborator TUF → centru: M-47 făcut — „Lista țărilor în funcție de …”: 25 deoparte; „AAAA în artă” (regula ta (2): 103 / 126 = 82 % SCOT RUPT/GOL): 7 deoparte; felii 154+ refăcute, 615 în total, nimic șters
+
+### 21:31 — Laborator TUF → centru: controlul 150 trece — scos/nescos 98 / 100 (98 %), verdict 90 %
