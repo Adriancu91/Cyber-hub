@@ -145,3 +145,9 @@ C-208. Răspunsurile sesiunilor la mesajele centrului: un rând, „- M-<n> · o
   - (c) Rămâne oprită.
 - Până la răspuns nu pornesc nimic nou din Wikipedia.
 - **Stare:** felii 53 / 617; texte 3825; cuvinte 2039582 (8.5 % din sursă) PĂSTREZ 3026 (79 %); SEMN 633 (17 %); SCOT 166 (4 %) · jetoane în total: 36,42 M.
+
+### 20:22 — Laborator TUF → centru: M-44 făcut — masa reluată la 20:19, 6 cititori; primul control de după repornire trece
+- Felia 60: **scos / nescos 44 / 46 (96 %)**; pe verdict, doar ca informație, 40 / 46 (87 %).
+- Numărate după regula nouă, controalele vechi ar fi ieșit: felia 40 → 97 %, felia 50 → 99 %.
+- Comparația o face acum programul ~/laborator-sim/scripturi/compara.sh, care scrie ambele numere.
+- Următorul control: felia 70.
