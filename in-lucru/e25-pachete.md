@@ -1,1 +1,1 @@
-ocupat · început 2026-12-24 15:03 · reînnoit 2026-12-24 15:32 · sarcina: runda a paisprezecea (aduna_pachet, Parquet, verifica_noapte la zi) · estimat gata: 16:30
+liber · terminat 2026-12-24 15:38 · următorul pas: aștept centrul (runda a paisprezecea predată: aduna_pachet, parquet zstd/gzip/DELTA, verifica_noapte la zi)

@@ -848,5 +848,9 @@ După `echipa-25/e25-note/PARQUET-PENTRU-PACHETE.md`, în ordinea cerută:
   tăieturile = eroare; octeți schimbați = fără panică, iar cu sumă fără alt text). **Pe fișierul adevărat (MĂSURAT):** FineWeb-2
   `000_00000.parquet`, grupurile 0, 1, 1500, 3142: `text` 4.000 de valori / 16.710.956 octeți, SHA-256 (lungime u32 LE + octeți)
   `4141ae97dc57ece6…`, `url` 304.243 octeți `91a2f07380c302b7…` — **la fel ca pyarrow**; 0,40 s pentru `text` (~41 MB/s pe un fir).
+  Și pe un fișier **întreg**: FineWeb-2 `ron_Latn/test/000_00000.parquet` (75.137.198 octeți, SHA-256 `60401c344d627f03…`, cel
+  numit de e25-integrator; 46 de grupuri, toate coloanele ZSTD), `examples/parquet_tot.rs` față de `proba/parquet_tot.py`: `text`
+  45.783 de valori / 159.852.183 octeți `8116ce54fc06dd46…`, `url` `6c02fc4526527f93…`, `id` `cc2f1d5d8b251ea6…`, `dump`
+  `71afdd5beb9cdc24…` — **toate patru la fel ca pyarrow**; `text` în 2,14 s (~75 MB/s, tot fișierul în memorie).
   SOCOTIT: un fișier FineWeb-2 întreg (~3.143 de grupuri × ~4,2 MB de text) ≈ 13 GB de text ≈ 5–6 minute pe un fir. Azi
   `coloana_text` ține tot fișierul în memorie; pentru 4,8 GB trebuie citit pe grupuri (`coloana_text_din` cu `Rar`), de legat.
