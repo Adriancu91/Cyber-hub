@@ -113,7 +113,10 @@ def fa_memoria(tx):
             chei[poz:poz + m] = k[j, :m]
             val[poz:poz + m] = torch.tensor(t[1:]); om[poz:poz + m] = o; fel[poz:poz + m] = f
             poz += m
-    return {"chei": chei, "n2": (chei * chei).sum(1), "val": val, "om": om, "fel": fel}
+    n2 = torch.empty(n)
+    for c0 in range(0, n, 65536):   # pe bucăți: (chei * chei) întreg ar mai cere încă o dată toată memoria
+        n2[c0:c0 + 65536] = (chei[c0:c0 + 65536] ** 2).sum(1)
+    return {"chei": chei, "n2": n2, "val": val, "om": om, "fel": fel}
 
 
 def taie(M, n):
