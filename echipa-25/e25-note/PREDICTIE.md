@@ -280,3 +280,23 @@ două corecte”): vectorii nu aveau astfel de cazuri; am adăugat cazurile `sin
   are mesaje, recenzii și adrese web; fr / es / pt luate drept ro sau en: 3,6 % / 2,4 % / 3,0 % (sub ce credeam, 5–15 %);
   de 3,3 %, tr 0,1 %. La 3 propoziții: greșelile scad cum credeam, în afară de en → `altceva` (8,5 %). Crate = martor: 153 / 153
   + 10.752 / 10.752 texte UD, din prima; mutații 6 / 9 → 9 / 9 după vectorii la margine. Pragul nu s-a schimbat.
+
+## Runda R8 (1) (24 dec 2026, 20:13, scrisă ÎNAINTE de orice probă) — „cuprins în” la dubluri
+- **Măsura:** cuprinderea = bucăți comune / bucățile celui **mai mic** (aceleași bucăți de 5 cuvinte ca la §3). Textul mic
+  e „cuprins” dacă cuprinderea ≥ prag; „mama” = cel mare. Se verifică doar după identic și aproape (Jaccard ≥ 0,5), și doar
+  dacă textul mic are cel puțin **20 de cuvinte** (regulă pusă dinainte, nu aleasă pe probă: sub atât e treaba sitei).
+- **Proba (A2), pentru prag** (texte scrise de program din cuvintele mele, ca la §3): bucăți tăiate de 10 / 25 / 50 % din
+  text, bucăți cu 1 / 2 / 5 / 10 % cuvinte schimbate, „perechi” (început + o bucată de la mijloc lipite), bucată cu antet
+  pus; și ce NU trebuie prins: un text nou cu un citat de 40 de cuvinte din altul, un text pe jumătate luat din altul,
+  texte fără legătură, un paragraf comun de 40 de cuvinte în două texte.
+- **Ce cred că iese:** bucățile exacte 1,000; cu 2 % schimbat ≥ 0,85; cu 5 % p10 ≈ 0,65–0,75; perechile ≥ 0,9; citatul
+  sub 0,2; jumătate luată ≈ 0,5; fără legătură 0,000. Pragul va ieși pe la **0,800** (prinde până la ~3–4 % cuvinte
+  schimbate în bucată), cu o margine largă față de „jumătate luată”.
+- **Crate = martor:** identic la octet din prima la ≥ 98 % din colecții; greșelile probabile: ordinea rândurilor când un
+  text nou „înghite” mai mulți vechi, egalitățile, plafonul listelor de căutare. Mutații ≥ 9 / 10.
+- **Rezultatul (scris după):** (A2) cum credeam: bucăți exacte 1,000, 2 % schimbat p10 0,851, 5 % p10 0,686, perechi ≥ 0,895,
+  citatul 0,107, jumătate luată 0,49, fără legătură 0; **pragul ales 0,800**, scris înainte de crate. Crate = martor **261 / 261**
+  din prima (peste predicție). Mutații 9 / 11 la prima rulare (sub predicție: lipsea vectorul pentru listele pline), apoi
+  12 / 13 cu una echivalentă. **Ce n-am prevăzut:** măsura pe colecții ca la bibliotecă a arătat că regula, cum o scrisesem,
+  păstra articolul și scotea pagina care îl preia când articolul e peste jumătate din ea (ieșea „aproape” înaintea lui
+  „cuprins”): 142 de mame pierdute. Am adăugat punctul 4 din §3b; după: 1.016 / 1.016, 0 scoase fără motiv.

@@ -1,7 +1,7 @@
 //! `curata INTRARE PREFIX [--cod utf8|cp1250|latin2|latin1] [--fara diacritice|forma]`
 //! Scrie PREFIX.txt (textul curățat), PREFIX.jurnal.jsonl, PREFIX.ambigue.jsonl, PREFIX.rezumat.json.
 //! `curata --intoarce TEXT JURNAL IESIRE` scrie textul de la început (din textul curățat și jurnal).
-//! `curata --dubluri TEXTE.jsonl PREFIX` scrie PREFIX.dubluri.jsonl și PREFIX.dubluri-rezumat.json (§3).
+//! `curata --dubluri TEXTE.jsonl PREFIX` scrie PREFIX.dubluri.jsonl și PREFIX.dubluri-rezumat.json (§3, §3b: și „cuprins în”).
 //! `curata --limba TEXTE.jsonl PREFIX` scrie PREFIX.limba.jsonl și PREFIX.limba-rezumat.json (§4).
 //! Coduri de ieșire: 0 bine; 2 apel greșit, fișier care nu se citește sau nu e în codarea cerută.
 

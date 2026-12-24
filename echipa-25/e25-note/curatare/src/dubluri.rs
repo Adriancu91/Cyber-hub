@@ -1,6 +1,8 @@
 //! Dublurile (REGULI-CURATARE.md §3): texte identice (după cuvintele normalizate) și aproape identice (asemănarea
 //! Jaccard pe bucăți de 5 cuvinte ≥ pragul ales pe probă). Candidații se găsesc cu amprente MinHash în benzi (LSH), iar
 //! hotărârea se ia pe Jaccard-ul exact, în numere întregi. Se păstrează primul text; următoarele se raportează.
+//! §3b: un text cuprins aproape întreg în altul (cuprinderea = bucăți comune / bucățile celui mic ≥ 0,800) e „cuprins”, cu
+//! „mama” lui; dacă mama vine după, textul mic păstrat înainte e scos atunci.
 
 use crate::jurnal::sir_json;
 use crate::litere::e_litera;
@@ -15,6 +17,12 @@ pub const BENZI: usize = 32;
 const RAND: usize = K / BENZI;
 /// Pragul, la mie: ales pe proba `unelte/alege_prag.py` (REGULI-CURATARE.md §3); nu se mai schimbă.
 pub const TAU_MII: u64 = 500;
+/// Pragul cuprinderii, la mie: ales pe proba `unelte/alege_prag_cuprins.py` (REGULI-CURATARE.md §3b); nu se mai schimbă.
+pub const TAU_C_MII: u64 = 800;
+/// Câte cuvinte trebuie să aibă textul mic ca să poată fi „cuprins” (pus dinainte, §3b).
+pub const MIN_CUV_C: usize = 20;
+/// O bucată aflată în mai mult de atâtea texte păstrate nu mai e folosită la căutarea candidaților (§3b, doar viteza).
+pub const PLAFON: usize = 64;
 const P: u64 = (1 << 61) - 1;
 
 /// Litera mică (ASCII, latin1, românești; sedila → virgulă), la fel la dubluri și la limbă.
@@ -127,12 +135,19 @@ fn comune(a: &[u64], b: &[u64]) -> u64 {
 
 /// Raportul dublurilor (`.jsonl`, câte un rând pe text nepăstrat) și rezumatul (`.json`), pentru textele date în ordine.
 pub fn dubluri(docs: &[(String, String)]) -> (String, String) {
+    dubluri_cu(docs, Some(PLAFON))
+}
+
+/// Ca `dubluri`, cu plafonul listelor de căutare ales (`None` = fără plafon: aceleași hotărâri ca o comparare cu toate).
+pub fn dubluri_cu(docs: &[(String, String)], plafon: Option<usize>) -> (String, String) {
     let ab = coeficienti();
     let mut exacte: BTreeMap<Vec<String>, usize> = BTreeMap::new();
-    let mut pastrate: Vec<(usize, Vec<u64>)> = Vec::new(); // (indicele textului, bucățile)
+    let mut pastrate: Vec<(usize, Vec<u64>, usize)> = Vec::new(); // (indicele textului, bucățile, câte cuvinte)
+    let mut viu: Vec<bool> = Vec::new();
     let mut galeti: BTreeMap<(usize, [u64; RAND]), Vec<usize>> = BTreeMap::new();
+    let mut postari: BTreeMap<u64, Option<Vec<usize>>> = BTreeMap::new();
     let mut rap = String::new();
-    let (mut ident, mut aproape, mut goale, mut comp) = (0u64, 0u64, 0u64, 0u64);
+    let (mut ident, mut aproape, mut goale, mut comp, mut cupr, mut comp_c) = (0u64, 0u64, 0u64, 0u64, 0u64, 0u64);
     let id_json = |s: &str| {
         let mut o = String::new();
         sir_json(&mut o, s.chars());
@@ -178,37 +193,143 @@ pub fn dubluri(docs: &[(String, String)]) -> (String, String) {
                 }
             }
         }
+        // §3b: loviturile în listele de căutare (doar texte vii); bucățile din liste pline sunt „necunoscute”.
+        let mut lov: BTreeMap<usize, u64> = BTreeMap::new();
+        let mut necun = 0u64;
+        for h in &s {
+            match postari.get(h) {
+                Some(None) => necun += 1,
+                Some(Some(l)) => {
+                    for &k in l {
+                        if viu[k] {
+                            *lov.entry(k).or_insert(0) += 1;
+                        }
+                    }
+                }
+                None => {}
+            }
+        }
+        let mut inghite: Option<(usize, u64)> = None; // „aproape” de unul păstrat, dar îl cuprinde și e mai mare
         if let Some((c, inter, uni)) = best {
+            let t = &pastrate[c].1;
+            if viu[c] && s.len() > t.len() && pastrate[c].2 >= MIN_CUV_C && inter * 1000 >= TAU_C_MII * t.len() as u64 {
+                inghite = Some((c, inter));
+            } else {
+                rap.push_str(&format!(
+                    "{{\"id\":{},\"fel\":\"aproape\",\"dublura_lui\":{},\"comune\":{},\"reunite\":{},\"jaccard_mii\":{}}}\n",
+                    id_json(id),
+                    id_json(&docs[pastrate[c].0].0),
+                    inter,
+                    uni,
+                    inter * 1000 / uni
+                ));
+                aproape += 1;
+                continue;
+            }
+        }
+        let ns = s.len() as u64;
+        let mut mama: Option<(usize, u64)> = None;
+        if ws.len() >= MIN_CUV_C {
+            for (&k, &l) in &lov {
+                let t = &pastrate[k].1;
+                if t.len() >= s.len() && (l + necun) * 1000 >= TAU_C_MII * ns {
+                    comp_c += 1;
+                    let inter = comune(&s, t);
+                    if inter * 1000 >= TAU_C_MII * ns && mama.map_or(true, |(_, bi)| inter > bi) {
+                        mama = Some((k, inter));
+                    }
+                }
+            }
+        }
+        if let Some((k, inter)) = mama {
             rap.push_str(&format!(
-                "{{\"id\":{},\"fel\":\"aproape\",\"dublura_lui\":{},\"comune\":{},\"reunite\":{},\"jaccard_mii\":{}}}\n",
+                "{{\"id\":{},\"fel\":\"cuprins\",\"mama\":{},\"comune\":{},\"bucati\":{},\"cuprindere_mii\":{}}}\n",
                 id_json(id),
-                id_json(&docs[pastrate[c].0].0),
+                id_json(&docs[pastrate[k].0].0),
                 inter,
-                uni,
-                inter * 1000 / uni
+                ns,
+                inter * 1000 / ns
             ));
-            aproape += 1;
+            cupr += 1;
             continue;
         }
-        exacte.insert(ws, d);
-        let k = pastrate.len();
-        pastrate.push((d, s));
+        exacte.insert(ws.clone(), d);
+        let kb = pastrate.len();
         for (j, b) in benzi.iter().enumerate() {
-            galeti.entry((j, *b)).or_default().push(k);
+            galeti.entry((j, *b)).or_default().push(kb);
         }
+        if let Some((k, inter)) = inghite {
+            viu[k] = false;
+            let nt = pastrate[k].1.len() as u64;
+            rap.push_str(&format!(
+                "{{\"id\":{},\"fel\":\"cuprins\",\"mama\":{},\"comune\":{},\"bucati\":{},\"cuprindere_mii\":{}}}\n",
+                id_json(&docs[pastrate[k].0].0),
+                id_json(id),
+                inter,
+                nt,
+                inter * 1000 / nt
+            ));
+            cupr += 1;
+        }
+        for (&k, &l) in &lov {
+            let t = &pastrate[k].1;
+            let nt = t.len() as u64;
+            if viu[k] && t.len() < s.len() && pastrate[k].2 >= MIN_CUV_C && (l + necun) * 1000 >= TAU_C_MII * nt {
+                comp_c += 1;
+                let inter = comune(&s, t);
+                if inter * 1000 >= TAU_C_MII * nt {
+                    viu[k] = false;
+                    rap.push_str(&format!(
+                        "{{\"id\":{},\"fel\":\"cuprins\",\"mama\":{},\"comune\":{},\"bucati\":{},\"cuprindere_mii\":{}}}\n",
+                        id_json(&docs[pastrate[k].0].0),
+                        id_json(id),
+                        inter,
+                        nt,
+                        inter * 1000 / nt
+                    ));
+                    cupr += 1;
+                }
+            }
+        }
+        for &h in &s {
+            match postari.get_mut(&h) {
+                None => {
+                    postari.insert(h, Some(alloc::vec![kb]));
+                }
+                Some(e) => {
+                    let plin = match e {
+                        Some(l) => plafon.map_or(false, |p| l.len() >= p),
+                        None => false,
+                    };
+                    if plin {
+                        *e = None;
+                    } else if let Some(l) = e {
+                        l.push(kb);
+                    }
+                }
+            }
+        }
+        pastrate.push((d, s, ws.len()));
+        viu.push(true);
     }
+    let vii = viu.iter().filter(|&&v| v).count();
     let rez = format!(
-        "{{\n \"format\": \"curatare-dubluri\",\n \"versiune\": 1,\n \"documente\": {},\n \"pastrate\": {},\n \"identice\": {},\n \"aproape\": {},\n \"goale\": {},\n \"prag_jaccard_mii\": {},\n \"cuvinte_pe_bucata\": {},\n \"amprente\": {},\n \"benzi\": {},\n \"comparatii\": {}\n}}\n",
+        "{{\n \"format\": \"curatare-dubluri\",\n \"versiune\": 2,\n \"documente\": {},\n \"pastrate\": {},\n \"identice\": {},\n \"aproape\": {},\n \"cuprinse\": {},\n \"goale\": {},\n \"prag_jaccard_mii\": {},\n \"prag_cuprindere_mii\": {},\n \"cuvinte_minime_cuprins\": {},\n \"cuvinte_pe_bucata\": {},\n \"amprente\": {},\n \"benzi\": {},\n \"plafon_cautare\": {},\n \"comparatii\": {},\n \"comparatii_cuprins\": {}\n}}\n",
         docs.len(),
-        pastrate.len(),
+        vii,
         ident,
         aproape,
+        cupr,
         goale,
         TAU_MII,
+        TAU_C_MII,
+        MIN_CUV_C,
         BUCATA,
         K,
         BENZI,
-        comp
+        plafon.unwrap_or(0),
+        comp,
+        comp_c
     );
     (rap, rez)
 }

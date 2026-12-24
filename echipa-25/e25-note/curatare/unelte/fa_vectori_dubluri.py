@@ -40,6 +40,21 @@ def colectie(R):
         elif baze and x < 0.6:
             b = R.choice(baze)
             docs.append(b[: len(b) // R.choice([2, 3])])
+        elif baze and x < 0.68:                                                 # bucată (cuprins în), poate schimbată
+            ws = R.choice(baze).split(" ")
+            k = R.randint(1, len(ws))
+            i = R.randint(0, len(ws) - k)
+            b = " ".join(ws[i:i + k])
+            docs.append(schimba(R, b, R.choice([0, 0, 0.01, 0.03, 0.1])) if R.random() < 0.5 else b)
+        elif baze and x < 0.71:                                                 # „pereche”: început + bucată
+            ws = R.choice(baze).split(" ")
+            a = R.randint(1, max(1, len(ws) // 4))
+            i = R.randint(a, len(ws))
+            docs.append(" ".join(ws[:a]) + "\n" + " ".join(ws[i:i + R.randint(1, 80)]))
+        elif baze and x < 0.74:                                                 # mama vine după: un text mare care le cuprinde
+            t = R.choice(baze) + " " + text(R, R.choice([5, 30, 200])) + " " + R.choice(baze)
+            baze.append(t)
+            docs.append(t)
         elif x < 0.65:
             docs.append(R.choice(["", "  ", "...", "\n", "— 12 —"[:1]]))
         elif x < 0.72:
@@ -73,11 +88,47 @@ def main():
         Z = " ".join(f"z{i}" for i in range(ny))
         vs.append(vector(R, [("A", X + " " + Y), ("B", X + " " + Z), ("C", X)]))
         vs.append(vector(R, [("B", X + " " + Z), ("A", X + " " + Y), ("C", X)]))
+    # §3b la margine: 19 / 20 de cuvinte, mama înainte și după, lanț, doi copii înghițiți deodată, egalitate între mame,
+    # plafonul listelor (o bucată comună în peste 64 de texte)
+    W = [f"w{i}" for i in range(400)]
+    for m in (19, 20, 21):
+        mic = " ".join(W[100:100 + m])
+        mare = " ".join(W[:300])
+        vs.append(vector(R, [("mare", mare), ("mic", mic)]))
+        vs.append(vector(R, [("mic", mic), ("mare", mare)]))
+    vs.append(vector(R, [("c", " ".join(W[50:80])), ("a", " ".join(W[40:120])), ("b", " ".join(W[:300])),
+                         ("c2", " ".join(W[55:85])), ("d", " ".join(W[200:260]))]))
+    vs.append(vector(R, [("m1", " ".join(W[:150]) + " " + " ".join(f"p{i}" for i in range(100))),
+                         ("m2", " ".join(W[:150]) + " " + " ".join(f"q{i}" for i in range(100))),
+                         ("copil", " ".join(W[20:80]))]))
+    for nfr in (63, 64, 65, 70):
+        comun = " ".join(W[300:330])
+        col = [(f"f{i}", comun + " " + " ".join(f"u{i}_{j}" for j in range(120))) for i in range(nfr)]
+        col.append(("bucata", comun))
+        col.append(("bucata2", " ".join(W[300:325]) + " " + " ".join(f"u3_{j}" for j in range(4))))
+        # bucăți pe jumătate în partea comună (liste pline): se găsesc doar dacă bucățile necunoscute se socotesc
+        col.append(("bucata3", " ".join(W[315:330]) + " " + " ".join(f"u5_{j}" for j in range(25))))
+        col.append(("bucata4", " ".join(W[318:330]) + " " + " ".join(f"u7_{j}" for j in range(12))))
+        vs.append(vector(R, col))
+    for prag in (799, 800, 801):                                               # cuprinderea exact la prag
+        for _ in range(3):
+            base = [f"k{i}" for i in range(R.randint(40, 200))]
+            i = R.randint(0, 10)
+            mic = base[i:i + R.randint(25, 30)]
+            # schimbăm cuvinte la coadă până ajunge cuprinderea cât mai aproape de prag
+            for nsch in range(0, len(mic)):
+                t = mic[:len(mic) - nsch] + [f"n{j}" for j in range(nsch)]
+                S = d.bucati(t); T = d.bucati(base)
+                if len(S & T) * 1000 < prag * len(S):
+                    break
+                cand = t
+            vs.append(vector(R, [("b", " ".join(base)), ("m", " ".join(cand))]))
+            vs.append(vector(R, [("m", " ".join(cand)), ("b", " ".join(base))]))
     vs += [vector(R, colectie(R)) for _ in range(n)]
     nume = "dubluri.jsonl.z" if len(sys.argv) <= 3 else "dubluri_nesalvate.jsonl.z"
     with open(os.path.join(dest, nume), "wb") as f:
         f.write(zlib.compress("".join(json.dumps(v, ensure_ascii=False) + "\n" for v in vs).encode("utf-8"), 9))
-    tot = {"identice": 0, "aproape": 0, "goale": 0, "pastrate": 0}
+    tot = {"identice": 0, "aproape": 0, "cuprinse": 0, "goale": 0, "pastrate": 0}
     for v in vs:
         r = json.loads(v["rezumat"])
         for k in tot:

@@ -98,6 +98,32 @@ măsură, cu `comune / bucățile celui mic`). Pe scurt: „aproape identic” =
 **Ce nu e:** ținerea minte a tuturor textelor păstrate se face în memorie (≈ 8 octeți pe bucată); pentru o sursă de sute de
 mii de articole se rulează pe bucăți (de ex. pe litera titlului) sau se cere o variantă pe disc.
 
+## §3b. Cuprins în (runda R8, 24 dec 2026) — tot `curata --dubluri`, formatul `curatare-dubluri` versiunea 2
+Cerut de centru: perechile întrebare–răspuns tăiate din fire, un articol și bucata lui din alt raft, o știre preluată
+într-o pagină mai mare. **Cuprinderea** = bucăți comune / bucățile **celui mai mic** (aceleași bucăți de 5 cuvinte ca la §3).
+1. **Ordinea verificărilor** pentru fiecare text nou: gol → identic → aproape (§3) → cuprins → păstrat.
+2. **Cuprins** (`"fel":"cuprins","mama":…,"comune","bucati","cuprindere_mii"`; `bucati` = ale celui cuprins): textul mic are
+   **cel puțin 20 de cuvinte** (pus dinainte: sub atât e treaba sitei) și cuprinderea lui într-un text păstrat, viu, cel
+   puțin la fel de mare, e **≥ 0,800** (`comune × 1000 ≥ 800 × bucăți`). Dacă sunt mai multe mame: cea cu cele mai multe
+   bucăți comune, la egalitate prima păstrată.
+3. **Mama vine după:** un text nou, păstrat, care cuprinde (≥ 0,800) texte păstrate mai mici (cu ≥ 20 de cuvinte) le
+   scoate atunci: câte un rând `cuprins` pentru fiecare, cu `mama` = textul nou, în ordinea în care fuseseră păstrate.
+   Un text scos așa nu mai e „viu”: nu mai poate fi mamă; rămâne însă în căutarea identicelor și a celor aproape (o copie
+   a lui iese `identic` / `aproape` cu `dublura_lui` = el; lanțul se urmează până la un text păstrat).
+4. **Aproape, dar îl cuprinde:** dacă textul nou e „aproape” (§3) de unul păstrat, viu, mai mic (cu ≥ 20 de cuvinte) și îl
+   cuprinde (≥ 0,800), **se păstrează cel nou** (mama), iar cel vechi iese `cuprins` (altfel s-ar păstra bucata și s-ar
+   pierde întregul: așa ieșea pagina care preia un articol mai lung decât jumătatea ei).
+5. **Cine se compară** (doar viteza): liste de căutare bucată → textele păstrate care o au; o bucată aflată în **peste 64**
+   de texte (subsoluri, formule) nu mai e căutată și se socotește „necunoscută”: un candidat se verifică exact dacă
+   loviturile + necunoscutele ajung la prag. Un text mic ale cărui bucăți sunt **toate** în liste pline nu e găsit (limită
+   știută; pe probă n-a schimbat nicio hotărâre). Rezumatul are `cuprinse`, `prag_cuprindere_mii`, `cuvinte_minime_cuprins`,
+   `plafon_cautare`, `comparatii_cuprins`; `pastrate` = textele rămase vii.
+**Pragul 0,800 — ales pe proba (A2)** (`unelte/alege_prag_cuprins.py`, `vectori/prag_cuprins.json`, 200 de texte de
+150–3.000 de cuvinte; scris înainte de crate): bucăți tăiate 10 / 25 / 50 % → 1,000; perechi (început + bucată) ≥ 0,895;
+bucată cu antet ≥ 0,868; bucată cu 1 % / 2 % / 5 % cuvinte schimbate: p10 0,906 / 0,851 / 0,686 → prinse până la ~3 %;
+**ce nu trebuie prins:** text nou cu un citat de 40 de cuvinte 0,107; jumătate luată 0,490–0,495; text scurt cu 40 din 60
+de cuvinte luate 0,643–0,661; paragraf comun 0,247–0,253; fără legătură 0,000.
+
 ## §4. Limba — `curata --limba TEXTE.jsonl PREFIX`
 Intrarea ca la §3. Ieșirea: `PREFIX.limba.jsonl` (pe fiecare text: `limba`, `litere`, `trigrame`, `ro_mii`, `en_mii`) și
 `PREFIX.limba-rezumat.json`. **Limba** e `ro`, `en`, `altceva` sau `scurt`.
@@ -139,7 +165,20 @@ portugheză). Pragul nu s-a schimbat după `test`.
 (nesalvate, în afara hub-ului), din prima; mutațiile §4 **9 din 9** (la prima rulare 6 din 9: lipseau textele exact la prag,
 la egalitate peste prag și cu semne la sfârșit; am adăugat vectori găsiți prin căutare).
 
-**§3:** crate = martor la **231 din 231** colecții (`vectori/dubluri.jsonl.z`; 2.229 de texte păstrate, 1.319 identice, 426
+**§3b (24 dec 2026, R8):** crate = martor la **261 din 261** colecții (`vectori/dubluri.jsonl.z`, versiunea 2 — toate
+colecțiile §3 refăcute cu regulile noi: 2.113 păstrate, 1.153 identice, 477 aproape, 389 cuprinse, 439 goale; cu 19 / 20 / 21
+de cuvinte, mama înainte și după, lanțuri, doi copii înghițiți deodată, egalitate între mame, liste pline la 63–70 de texte,
+cuprinderea exact la 0,799 / 0,800 / 0,801) din prima, + 5 × 272 nesalvate; mutațiile §3b **12 din 13** (cea scăpată, „mama
+de aceeași mărime”, e echivalentă: la mărimi egale cuprinderea ≥ 0,8 dă Jaccard ≥ 0,67, deci iese deja `aproape`); la prima
+rulare 9 din 11 — „necunoscutele uitate” n-avea vector, am adăugat bucăți pe jumătate în listele pline. Măsura pe colecții ca
+la bibliotecă (`unelte/masura_cuprins.py`, `vectori/cuprins_masura.json`: fire cu subsol comun, perechi tăiate din fire,
+articole preluate în pagini, texte fără legătură; 2.378 de texte): **1.016 din 1.016** bucăți găsite cu mama bună, **0**
+texte scoase fără motiv; plafonul 64 față de fără plafon: **0** hotărâri diferite. Benzile + plafonul față de compararea cu
+toate (`unelte/masura_dubluri.py`): 1.448 = 1.448 aproape, 1.049 = 1.049 cuprinse. **Cinstit:** prima formă a regulii n-avea
+punctul 4; măsura a arătat 142 de pagini scoase în locul articolului lor (mama pierdută) — am îndreptat **regula** în martor și
+crate deodată și am refăcut vectorii; pragul nu s-a schimbat.
+
+**§3 (versiunea 1):** crate = martor la **231 din 231** colecții (`vectori/dubluri.jsonl.z`; 2.229 de texte păstrate, 1.319 identice, 426
 aproape, 624 goale; cu egalitățile, scăpările `\u`, cheile în plus, `\r\n`) din prima, + 5 × 231 nesalvate; mutațiile §3
 **11 din 11** (la prima rulare 10 din 11: egalitatea nu avea vector; am adăugat 6 colecții țintite). Benzile față de
 compararea cu toate (`unelte/masura_dubluri.py`, `vectori/dubluri_masura.json`): pe 12.626 de texte, **1.318 = 1.318**

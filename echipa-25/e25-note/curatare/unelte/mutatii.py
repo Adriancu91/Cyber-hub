@@ -62,6 +62,19 @@ M = [
     ("src/litere.rs", "        || (0x1E00..=0x1EFF).contains(&o)", "", "litere vietnameze uitate"),
     ("src/litere.rs", "pub const SEMN_RO2: &str = \"ăĂțȚţŢșȘâîÂÎ\";", "pub const SEMN_RO2: &str = \"ăĂțȚţŢșȘîÂÎ\";", "â uitat din semnul românesc"),
     ("src/litere.rs", "pub const TARE_UTF8: &str = \"ăâîșțşţĂÂÎȘȚŞŢ„”“’‘–—…«»€\";", "pub const TARE_UTF8: &str = \"ăâîșțşţĂÂÎȘȚŞŢ„”“‘–—…«»€\";", "’ uitat din semnele sigure"),
+    ("src/dubluri.rs", "pub const TAU_C_MII: u64 = 800;", "pub const TAU_C_MII: u64 = 700;", "§3b pragul 0,7"),
+    ("src/dubluri.rs", "                    if inter * 1000 >= TAU_C_MII * ns && mama", "                    if inter * 1000 > TAU_C_MII * ns && mama", "§3b pragul strict"),
+    ("src/dubluri.rs", "pub const MIN_CUV_C: usize = 20;", "pub const MIN_CUV_C: usize = 21;", "§3b 21 de cuvinte"),
+    ("src/dubluri.rs", "mama.map_or(true, |(_, bi)| inter > bi)", "mama.map_or(true, |(_, bi)| inter >= bi)", "§3b la egalitate ultima mamă"),
+    ("src/dubluri.rs", "                if t.len() >= s.len() && (l + necun)", "                if t.len() > s.len() && (l + necun)", "§3b mama de aceeași mărime"),
+    ("src/dubluri.rs", "                        if viu[k] {", "                        if true {", "§3b texte scoase rămân mame"),
+    ("src/dubluri.rs", "                    viu[k] = false;", "", "§3b textul înghițit rămâne viu"),
+    ("src/dubluri.rs", "            if viu[k] && t.len() < s.len() && pastrate[k].2 >= MIN_CUV_C && (l", "            if viu[k] && t.len() < s.len() && (l", "§3b fără 20 de cuvinte la cel înghițit"),
+    ("src/dubluri.rs", "                        Some(l) => plafon.map_or(false, |p| l.len() >= p),", "                        Some(l) => plafon.map_or(false, |p| l.len() > p),", "§3b plafonul 65"),
+    ("src/dubluri.rs", "                Some(None) => necun += 1,", "                Some(None) => {}", "§3b necunoscutele uitate"),
+    ("src/dubluri.rs", "            if viu[c] && s.len() > t.len() && pastrate[c].2 >= MIN_CUV_C", "            if false && viu[c]", "§3b fără înghițire la aproape"),
+    ("src/dubluri.rs", "            if viu[k] && t.len() < s.len() && pastrate[k].2", "            if t.len() < s.len() && pastrate[k].2", "§3b cel înghițit la aproape, înghițit de două ori"),
+    ("src/dubluri.rs", "    let vii = viu.iter().filter(|&&v| v).count();", "    let vii = viu.len();", "§3b păstratele numără și pe cei înghițiți"),
 ]
 def main():
     lucru = sys.argv[1]
@@ -70,7 +83,9 @@ def main():
     if not os.path.exists(os.path.join(lucru, "pdf_text_r4")):
         shutil.copytree(os.path.join(src, "..", "pdf_text_r4"), os.path.join(lucru, "pdf_text_r4"),
                         ignore=shutil.ignore_patterns("target"))
-    for f, a, b, nume in M:
+    filtru = sys.argv[2] if len(sys.argv) > 2 else ""
+    M2 = [m for m in M if filtru in m[3]]
+    for f, a, b, nume in M2:
         d = os.path.join(lucru, "curatare")
         if os.path.exists(d):
             shutil.rmtree(d)
@@ -84,5 +99,5 @@ def main():
         ok = r.returncode != 0
         prinse += ok
         print(("PRINSĂ  " if ok else "SCĂPATĂ ") + nume, flush=True)
-    print(f"{prinse} din {len(M)} prinse")
+    print(f"{prinse} din {len(M2)} prinse")
 main()

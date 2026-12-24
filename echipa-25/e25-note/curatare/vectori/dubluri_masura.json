@@ -1,6 +1,8 @@
 {
- "texte": 12626,
- "aproape_cu_benzi": 1318,
- "aproape_cu_toate": 1318,
- "comparatii_exacte_cu_benzi": 3027
+ "texte": 12601,
+ "aproape_cu_benzi": 1448,
+ "aproape_cu_toate": 1448,
+ "cuprinse_cu_benzi_si_plafon": 1049,
+ "cuprinse_cu_toate_fara_plafon": 1049,
+ "comparatii_exacte_cu_benzi": 5151
 }
