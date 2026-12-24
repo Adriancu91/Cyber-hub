@@ -1,0 +1,18 @@
+ferestre 12 x 2 = Kronos 12 x 2    DA  1000 de pasi, aceleasi 24 pe pas, aceeasi ordine
+ferestre 6 x 4 = Kronos 12 x 2     DA  1000 de pasi, aceleasi 24 pe pas, aceeasi ordine
+ferestre 3 x 8 = Kronos 12 x 2     DA  1000 de pasi, aceleasi 24 pe pas, aceeasi ordine
+forma 4 x 8 refuzata               DA  32 de ferestre pe pas
+forma 5 x 8 refuzata               DA  5 nu imparte 12
+parti jurnal n = 2 (lansari 1)     DA  nevoie 6 , rezervat 6 (rezerva 0)
+parti jurnal n = 2 (lansari 300)   DA  nevoie 604 , rezervat 604 (rezerva 0)
+parti jurnal n = 2 (lansari 2500)  DA  nevoie 5004 , rezervat 5004 (rezerva 0)
+parti jurnal n = 4 (lansari 1)     DA  nevoie 12 , rezervat 12 (rezerva 0)
+parti jurnal n = 4 (lansari 300)   DA  nevoie 1208 , rezervat 1208 (rezerva 0)
+parti jurnal n = 4 (lansari 2500)  DA  nevoie 10008 , rezervat 10008 (rezerva 0)
+parti jurnal n = 8 (lansari 1)     DA  nevoie 24 , rezervat 24 (rezerva 0)
+parti jurnal n = 8 (lansari 300)   DA  nevoie 2416 , rezervat 2416 (rezerva 0)
+parti jurnal n = 8 (lansari 2500)  DA  nevoie 20016 , rezervat 20016 (rezerva 0)
+randuri in asteptare n = 2         DA  128 (fara taiere la 1024)
+randuri in asteptare n = 4         DA  256 (fara taiere la 1024)
+randuri in asteptare n = 8         DA  512 (fara taiere la 1024)
+TOATE DA

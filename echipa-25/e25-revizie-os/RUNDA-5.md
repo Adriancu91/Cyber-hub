@@ -65,3 +65,34 @@ PREDARE → cyber-universe: `RUNDA-5.md` (trecerea 1) + `LEGARI-CITITE.md` + `re
 ### Primele 10, acum
 1. **Z9-1** · 2. **R4-1** · 3. **EC1-3** · 4. **Z9-2** · 5. **R4-2** · 6. **EC1-1** · 7. **Z7-3** · 8. **PK-1** (pasul 3 nu se poate
 aplica cum e predat) · 9. **R5-2** · 10. **R5-3**. (Apoi: R5-1, PK-2, SC-2, EC1-2, SC-1, IN-1, R5-5, TC-1.)
+
+## Trecerea 4 — 2026-12-24 12:28–12:35 · OS `main` `4022d32b` (de la `d6a92c82`: P6-602 `ca2d9466`, P6-603 `dbf5ae46`, documente)
+Predicția, scrisă înainte: `PREDICTIE-7.md`. Legările integratorului: neschimbate de la trecerea 3 (nimic de citit la (1)).
+
+### (a) Reparațiile mele în `main`
+- **R4-1 a intrat neschimbat** (P6-603): diff-ul din `main` = `reparatii-4/R4-1/reparatie.diff` la caracter (aceleași rânduri, același index
+  `98724861..5e0101f3`); `git apply --check -R` trece pe `4022d32b`. **Sigur.** Iese din primele 10.
+- **Tot neaplicate:** Z9-1, Z9-2, Z7-3, R4-2, R5-1 — diff-urile lor trec `git apply --check` pe `4022d32b` (verificat la fiecare).
+
+### (2) Brațul B: P6-602 `--adunare-loturi-8` (L3 + L4 la 8) — citit tot diff-ul (`gpu_i14.rs`, `ciclu.rs`, `mod.rs`, `gpu_tur.rs`)
+Bine făcut. Ce am urmărit de două ori (cod + o socoteală pe procesor, `reparatii-5/verificari-602/`, ieșirea în `IESIRE.txt`, toate DA):
+ferestrele 3 × 8 = cele 24 ale lui Kronos 12 × 2, în aceeași ordine (forma trece prin aceeași condiție din `window_starts_513`; 4 × 8 și
+5 × 8 rămân refuzate); semnătura punctelor are „adunare 8” și „loturi diferite in adunare 8” (`gpu_i14.rs:17987`, `17995`), deci un punct
+de 6 × 4 nu se reia ca 3 × 8; tăierea la 1,0 pe media celor 8 (`clip_threshold(…, acc_n)` + `check_clip`); paginile de înregistrări ale pasului
+(`n_parts_rec`, r. 17278) ajung exact și la 8 (aceeași socoteală care a mers la 2 și 4); limita rândurilor în așteptare 64 × 8 = 512 < 1.024.
+Fără `--zone-comune` rândul e refuzat cu motivul și la citire, și în nucleu. **Nicio greșeală cu pierdere de date sau cu oprirea nopții găsită.**
+
+| # | Fișier:rând (`4022d32b`) | Ce se poate întâmpla | Gravitate | Cât de sigur | Reparația |
+|---|---|---|---|---|---|
+| **R6-1** | `tests/scenarios.txt` r. 256–266 | Noaptea B în doi pași la 3 × 8 = rândul `… --adunare-loturi-8 --ferestre-pachet --faza-bucati --zone-comune` (citirea îl primește: `ciclu.rs:309-345`, `1103-1131`). Combinația **faza pe bucăți + zonele comune** nu e în niciun scenariu: cele cu bucăți au 2 micro-loturi fără zone comune, cele cu zone comune n-au bucăți. Dacă ceva nu se potrivește (planul pe bucăți peste zonele comune), se vede abia pe placă, în noaptea B. | blocaj posibil al nopții B | probabil (n-am găsit o greșeală, doar lipsa probei) | un scenariu `kronos-gpu-antrenare-513-bucati-adunare-8`: `gpu bucati513-sim` + `gpu loturi2-sim 8` + `gpu zone-comune-sim 1`, oracolul la fiecare pas, și trecerea la simboluri (ca `-trecere`), înainte de orice probă pe placă. |
+| R6-2 | `shell/antrenare_ferestre.rs:88-91` | Unealta `ferestre-bucati` (verificarea listei) citește tot „lot 12 × 2 ca 6 × 4” și scrie „citite ca 4 loturi de 6” și pentru o noapte 3 × 8. Ferestrele sunt aceleași (deci verificarea rămâne bună), doar textul nu e al rulării. | mărunt | sigur | în cuvinte: `split` să primească forma rulării (3 × 8) sau textul să spună „ca la 6 × 4; aceleași ferestre la 3 × 8”. |
+| R6-3 | `shell/antrenare_mini.rs:1249` | Mesajul de refuz al unei forme greșite sfătuiește doar `--lot-513 6` cu `--adunare-loturi-4`, nu și `--lot-513 3` cu `-8` + `--zone-comune`. | mărunt | sigur | o propoziție în plus în mesaj. |
+| R5-1 | `gpu_i14.rs:20489` (era 20482) | Neschimbat: la adunarea 2 cu `--mareste-16` rândul DP tot scrie „(a) 3 x 8”. La 8 eticheta e acum corectă. | mărunt | sigur | `reparatii-5/R5-1/reparatie.diff` (se aplică pe `4022d32b`). |
+| — | `antrenare_mini.rs:1170-1173`; `gpu_i14.rs:4207`, `4433` | **L2** (forma din rețetă) și **L5** (poarta de memorie în bucla nopții) tot lipsesc: un pachet de 16 straturi e refuzat la start, `model_mare::gate` e doar în probe. Planul P6-602 spune L2 = sarcina următoare. | oprește B (cunoscut) | sigur | ale sesiunii OS. |
+
+### Primele 10, acum
+1. **Z9-1** · 2. **EC1-3** · 3. **Z9-2** · 4. **R4-2** · 5. **EC1-1** · 6. **Z7-3** · 7. **R6-1** (proba bucăți + zone comune la 8 lipsește,
+înaintea nopții B) · 8. **PK-1** · 9. **R5-3** · 10. **R5-1**. (Apoi: PK-2, R5-2, SC-2, EC1-2, R6-2, R6-3, SC-1, IN-1, R5-5, TC-1.)
+
+PREDARE → cyber-universe: trecerea 4 de mai sus — R6-1 (scenariul care lipsește, înaintea nopții B); `reparatii-5/verificari-602/`
+(`cargo run --release` = `IESIRE.txt`, toate DA); Z9-1, Z9-2, Z7-3, R4-2, R5-1 se aplică tot curat (`git apply --check` pe `4022d32b`).

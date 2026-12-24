@@ -57,3 +57,6 @@
   `Adriancu91/cyberspace` `df6b791` (`unelte/mareste_model.py`, `docs/rapoarte/2026-12-23_2030_S221_G1a_marire.md`), hub
   `echipa-25/e25-integrator/legari/` (`note-ec1`, `telecomanda/cec3`) și `echipa-25/e25-revizie-motor/DRUMUL-B.md`.
   Reparațiile `reparatii-5/` și testele `reparatii-5/teste/` sunt scrise de mine; nimic copiat din alte proiecte.
+- **Runda a cincea, trecerea 4 (24 dec):** citite OS `main` `4022d32b` (P6-602 `ca2d9466`: `kernel/src/drivers/gpu_i14.rs`, `shell/ciclu.rs`,
+  `shell/mod.rs`, `drivers/gpu_tur.rs`, `tests/scenarios.txt`; P6-603 `dbf5ae46`: `shell/reluare.rs`; `shell/antrenare_mini.rs`,
+  `shell/antrenare_ferestre.rs`), Cyber-GPU `253b531` (`grad_accum.rs`, `model_mare.rs`, `kronos_fast.rs`). `reparatii-5/verificari-602/` e scris de mine.
