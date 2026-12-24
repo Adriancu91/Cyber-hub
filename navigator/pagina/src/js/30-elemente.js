@@ -790,7 +790,7 @@ function computedValue(el, k) {
     else if (k === 'transform-origin' || k === 'perspective-origin') { const [w, h] = unbentSize(el); v = originPx(v, w, h) ?? v; }
     else if (POSITION_PROPS.has(k)) v = placesComputed(k, v) ?? v;
     // (A shape that cannot be read is no declaration: what is left is the first value, as when nothing else is said.)
-    else if ((k === 'clip-path' || k === 'shape-outside' || k === 'offset-path') && v.includes('(') && !v.includes('url(')) v = shapedValue(k, v) === null ? 'none' : shapeComputed(v, k) ?? v;
+    else if ((k === 'clip-path' || k === 'shape-outside' || k === 'offset-path') && v.includes('(') && !v.includes('url(')) { const c = shapedValue(k, v); v = c === null ? 'none' : shapeComputed(c !== undefined && /^shape\(/i.test(c) ? c : v, k) ?? v; }
     else if (CORNER_SHAPE.test(k)) v = cornerShapeComputed(v);
     // (A border is never narrower than nothing, also when a sum says so.)
     else if (/^border-(?:top|right|bottom|left)-width$/.test(k) && /^-[\d.]+(?:e[+-]?\d+)?px$/.test(v)) v = '0px';
@@ -2041,6 +2041,9 @@ function shapeComputed(v, k) {
     let place = '';
     if (at >= 0) { const xy = readPosition(inner.slice(at + 1)); if (xy === null) return null; const a = xy.map((t) => axisPart(cssParts(t) ?? [])).map((t) => { const q = t === null ? null : lpSum(t); return q === null ? t : lpSumSaid(q); }); if (a.includes(null)) return null; place = ` at ${a.join(' ')}`; }
     out = `${name}(${head.join(' ')}${place})`.replace('( at', '(at');
+  } else if (name === 'shape') {
+    out = shapeFnComputed(inner);
+    if (out === null) return null;
   } else if (name === 'path' && k === 'shape-outside') {
     // (Each step from the corner of the box, as for `d`.)
     const g = layersOf(inner), last = g?.at(-1);
@@ -2050,6 +2053,40 @@ function shapeComputed(v, k) {
     out = `path(${g.length === 2 ? `${g[0].join(' ')}, ` : ''}"${pathText(absolutePath(steps))}")`;
   } else return null;
   return p.length === 2 ? (i === 0 ? `${out} ${p[1]}` : `${out} ${p[0]}`) : out;
+}
+/** A position as computed: across, then down, the words as percentages; null = not one. */
+function placeSaid(parts) {
+  const xy = readPosition(parts);
+  if (xy === null) return null;
+  const a = xy.map((t) => axisPart(cssParts(t) ?? [])).map((t) => { const q = t === null ? null : lpSum(t); return q === null ? t : lpSumSaid(q); });
+  return a.includes(null) ? null : a.join(' ');
+}
+/** `shape()` as computed (from its written form): the positions after `to` as percentages, the angle of `rotate` in degrees. */
+function shapeFnComputed(inner) {
+  const g = layersOf(inner);
+  if (g === null) return null;
+  const head = g[0], fi = head.findIndex((x) => lower(x) === 'from'), start = fi < 0 ? null : placeSaid(head.slice(fi + 1));
+  if (start === null) return null;
+  const SAID = { left: '0%', top: '0%', 'x-start': '0%', 'y-start': '0%', center: '50%', right: '100%', bottom: '100%', 'x-end': '100%', 'y-end': '100%' };
+  const deg = (t) => { const m = /^([+-]?(?:\d+\.?\d*|\.\d+)(?:e[+-]?\d+)?)(deg|rad|grad|turn)$/i.exec(t); return m === null ? t : `${+(+m[1] * { deg: 1, rad: 180 / Math.PI, grad: 0.9, turn: 360 }[lower(m[2])]).toPrecision(6)}deg`; };
+  const out = [];
+  for (const q of g.slice(1)) {
+    const c = lower(q[0]), to = lower(q[1] ?? '') === 'to';
+    if (c === 'hline' || c === 'vline') { out.push(to && Object.hasOwn(SAID, lower(q[2] ?? '')) ? `${c} to ${SAID[lower(q[2])]}` : q.join(' ')); continue; }
+    if (c === 'close' || q.length < 3) { out.push(q.join(' ')); continue; }
+    const stop = q.findIndex((x, i) => i > 1 && /^(?:with|of)$/i.test(x)), endQ = q.slice(2, stop < 0 ? q.length : stop);
+    const e = to ? placeSaid(endQ) : endQ.join(' ');
+    if (e === null) return null;
+    let text = `${c} ${q[1]} ${e}`;
+    if (stop >= 0 && lower(q[stop]) === 'with') {
+      const cs = q.slice(stop + 1), cut = cs.indexOf('/'), parts = cut < 0 ? [cs] : [cs.slice(0, cut), cs.slice(cut + 1)];
+      const t = parts.map((x) => (to && !x.some((y) => lower(y) === 'from') ? placeSaid(x) : x.join(' ')));
+      if (t.includes(null)) return null;
+      text += ` with ${t.join(' / ')}`;
+    } else if (stop >= 0) text += ` ${q.slice(stop).map(deg).join(' ')}`;
+    out.push(text);
+  }
+  return `shape(${fi > 0 ? `${head.slice(0, fi).join(' ')} ` : ''}from ${start}, ${out.join(', ')})`;
 }
 /** A point of the box (`transform-origin`, `perspective-origin`) as computed: across, then down, words as percentages. null = not such. */
 function originComputed(v) {

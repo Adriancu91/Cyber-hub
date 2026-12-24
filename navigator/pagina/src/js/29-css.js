@@ -1002,7 +1002,6 @@ function shapedValue(k, v) {
   }
   if (shape === null) return box;
   const name = lower(shape.slice(0, shape.indexOf('(')));
-  if (name === 'shape') return undefined;
   if (name === 'ray' && k !== 'offset-path') return null;
   const inner = cssParts(shape.slice(name.length + 1, -1));
   if (inner === null) return null;
@@ -1030,7 +1029,7 @@ function basicShape(name, l, k) {
     return ` round ${sx.join(' ')}${fy.join() === fx.join() ? '' : ` / ${sy.join(' ')}`}`;
   };
   const split = (word_) => { const i = l.findIndex((x) => word(x) === word_); return i < 0 ? [l, null] : [l.slice(0, i), l.slice(i + 1)]; };
-  if (l.includes(',') && !['polygon', 'path'].includes(name)) return null;
+  if (l.includes(',') && !['polygon', 'path', 'shape'].includes(name)) return null;
   switch (name) {
     case 'inset': {
       const [a, r] = split('round'), x = a.map((y) => lp(y, false));
@@ -1057,6 +1056,84 @@ function basicShape(name, l, k) {
       if (place === null) return null;
       const said = sizes.every((x) => x === 'closest-side') ? [] : sizes;
       return `${name}(${[...said, ...(place === '' ? [] : [`at ${place}`])].join(' ')})`;
+    }
+    case 'shape': {
+      // CSS Shapes 2: `shape( <fill-rule>? from <position> , <shape-command># )`.
+      const g = layersOf(l);
+      if (g === null || g.length < 2) return null;
+      const head = g[0];
+      let i = 0, rule = '';
+      if (['nonzero', 'evenodd'].includes(word(head[0]))) { if (word(head[0]) === 'evenodd') rule = 'evenodd '; i = 1; }
+      if (word(head[i]) !== 'from') return null;
+      const start = at(head.slice(i + 1));
+      if (start === null) return null;
+      const pair = (q) => { if (q.length !== 2) return null; const x = q.map((y) => (word(y) === null ? lp(y, false) : null)); return x.includes(null) ? null : x.join(' '); };
+      // (The end of a command: a position after `to`, two lengths after `by`.)
+      const end = (q, by) => (q.length === 0 ? null : by ? pair(q) : at(q));
+      // A control point: after `to` a position, or two lengths with where they are from (`origin` goes without saying);
+      // after `by` two lengths (`start` goes without saying).
+      const control = (q, by) => {
+        const f = q.findIndex((x) => word(x) === 'from');
+        if (f < 0) return by ? pair(q) : pair(q) ?? at(q);
+        const w = word(q[f + 1]);
+        if (f !== 2 || q.length !== 4 || !['start', 'end', 'origin'].includes(w)) return null;
+        const c = pair(q.slice(0, 2));
+        return c === null ? null : w === (by ? 'start' : 'origin') ? c : `${c} from ${w}`;
+      };
+      const out = [];
+      for (const q of g.slice(1)) {
+        const c = word(q[0]);
+        if (c === 'close') { if (q.length !== 1) return null; out.push('close'); continue; }
+        const how = word(q[1]), by = how === 'by', rest = q.slice(2);
+        if (how !== 'to' && !by) return null;
+        if (c === 'move' || c === 'line') { const e = end(rest, by); if (e === null) return null; out.push(`${c} ${how} ${e}`); continue; }
+        if (c === 'hline' || c === 'vline') {
+          if (rest.length !== 1) return null;
+          const w = word(rest[0]), words = c === 'hline' ? ['left', 'center', 'right', 'x-start', 'x-end'] : ['top', 'center', 'bottom', 'y-start', 'y-end'];
+          const x = w !== null ? (!by && words.includes(w) ? w : null) : lp(rest[0], false);
+          if (x === null) return null;
+          out.push(`${c} ${how} ${x}`);
+          continue;
+        }
+        if (c === 'curve' || c === 'smooth') {
+          const wi = rest.findIndex((x) => word(x) === 'with');
+          if (c === 'curve' && wi < 0) return null;
+          const e = end(wi < 0 ? rest : rest.slice(0, wi), by);
+          if (e === null) return null;
+          let text = `${c} ${how} ${e}`;
+          if (wi >= 0) {
+            const cs = rest.slice(wi + 1), cut = cs.indexOf('/'), parts = cut < 0 ? [cs] : [cs.slice(0, cut), cs.slice(cut + 1)];
+            if (parts.length > (c === 'curve' ? 2 : 1) || parts.some((x) => x.length === 0 || x.includes('/'))) return null;
+            const t = parts.map((x) => control(x, by));
+            if (t.includes(null)) return null;
+            text += ` with ${t.join(' / ')}`;
+          }
+          out.push(text);
+          continue;
+        }
+        if (c === 'arc') {
+          const oi = rest.findIndex((x) => word(x) === 'of');
+          if (oi < 0) return null;
+          const e = end(rest.slice(0, oi), by), tail = rest.slice(oi + 1), radii = [];
+          if (e === null) return null;
+          let j = 0;
+          while (j < tail.length && radii.length < 2 && word(tail[j]) === null && lp(tail[j], false) !== null) radii.push(lp(tail[j++], false));
+          if (radii.length === 0) return null;
+          let sweep = null, size = null, turn = null;
+          for (; j < tail.length; j++) {
+            const w = word(tail[j]);
+            if (w === 'cw' || w === 'ccw') { if (sweep !== null) return null; sweep = w; } else if (w === 'large' || w === 'small') { if (size !== null) return null; size = w; } else if (w === 'rotate' && turn === null) {
+              const [type, text] = cssPart(tail[j + 1] ?? '');
+              if (type !== 'angle' && !(type === 'math' && /(?:deg|rad|turn|grad)\b/.test(text))) return null;
+              turn = text; j++;
+            } else return null;
+          }
+          out.push(`arc ${how} ${e} of ${radii.join(' ')}${sweep === 'cw' ? ' cw' : ''}${size === 'large' ? ' large' : ''}${turn !== null && !/^[+-]?0(?:\.0*)?(?:deg|rad|grad|turn)$/.test(turn) ? ` rotate ${turn}` : ''}`);
+          continue;
+        }
+        return null;
+      }
+      return `shape(${rule}from ${start}, ${out.join(', ')})`;
     }
     case 'polygon': {
       const g = layersOf(l);
