@@ -1,0 +1,12 @@
+[package]
+name = "latex_text"
+version = "0.1.0"
+edition = "2021"
+description = "Cititorul LaTeX -> text al bibliotecii (B6, regulile R0-R4 din rafturi/manuale.md), fara dependente"
+license = "MIT"
+publish = false
+
+[lib]
+path = "src/lib.rs"
+
+[dependencies]

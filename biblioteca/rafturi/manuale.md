@@ -73,7 +73,20 @@ rfreceive, seriesparallel, spice_power, super, switch, synthres, thevenin_norton
 - **R3** un paragraf cu `???` (loc neterminat) afară; un modul cu sub 1.000 de cuvinte după R0–R3 afară (are doar
   schelet: 2 din 30 în probă).
 - **R4** formulele rămân în LaTeX, nu se înlocuiesc; tabelele și desenele (`.eps`) afară, cu numărătoarea.
-**Predicția pentru proba a doua** (alte 30, după R0–R4): cel puțin 27 / 30 curate. O fac doar după Î28.
+- **R1b** (scris după prima rulare a uneltei) secțiunile „Recommendations for instructors” (obiective pentru profesori,
+  aceleași peste tot) și secțiunile-șablon nescrise (titlu cu `???`, „(first project)”, „Example: ” gol) afară;
+  **R1c** citatele puse de autor în `quote` / `quotation` afară (vorbele altora, de ex. ale unei asociații de standarde);
+- **R5** un paragraf terminat în `:` urmat direct de un desen sau un citat scos afară (nu mai spune nimic fără el);
+- **R6** listele de locuri goale de completat (`- I:0/1 =` …) afară.
+
+**Unealta: `biblioteca/unelte/latex_text/`** (Rust `no_std + alloc`, fără dependențe; 12 teste pe fragmente inventate,
+toate trec). Rulată pe cele 30 de module ale probei (MĂSURAT, în afara hub-ului): 27 de module intră, 3 ies ca prea
+scurte; 230.655 → **175.123 de cuvinte** (−24 %); ieșite: 188 de capitole (R1), 42 de secțiuni (R1b), 985 de paragrafe-
+șablon (R2), 970 de paragrafe spre desen (R5), 73 de liste goale (R6), 1.510 medii (R4); 2.769 de formule păstrate.
+**Verificarea uneltei** (30 de paragrafe luate la întâmplare din ieșire, sămânța 4242, citite de mine): **27 curate**,
+2 trimit la fotografii sau figuri care nu mai sunt (se termină în punct, nu în `:` — R5 nu le prinde), 1 anunța un citat
+(îndreptat apoi prin R1c). E pe **aceleași** 30 de module, deci nu ține locul probei a doua.
+**Predicția pentru proba a doua** (alte 30 de module, după R0–R6): cel puțin 27 / 30 curate. O fac doar după Î28.
 
 ## 5. Ce lipsește pe fiecare raft, după B6
 | raftul | engleză, liber și limpede | română | golul |
@@ -92,5 +105,5 @@ rfreceive, seriesparallel, spice_power, super, switch, synthres, thevenin_norton
 2. **M3** după Î28; **M4** după ce Laboratorul citește `robots.txt`.
 3. **M5** după Î29 și după `robots.txt`; citită întreagă, ca orice text de medicină.
 4. **M6** (lista) oricând, încet; din ea fac la tura următoare a lui B6 lista cărților CC BY / CC BY-SA scrise înainte de 2023.
-**Unealta care lipsește:** un cititor LaTeX → text (R0–R4). Îl scriu eu în Rust, în `biblioteca/unelte/`, la o tură
-următoare (nimeni altcineva nu-l are în sarcină), cu test pe o probă mică de cel mult 20 KB, cu licența lângă ea.
+**Unealta:** cititorul LaTeX → text e scris (`biblioteca/unelte/latex_text/`, §4). Pe M1 și M2 n-a fost încă încercat
+(au alte obiceiuri LaTeX: Crowell scrie cu macro-uri proprii); după aducere, o rulare și o probă de 30 pe fiecare.

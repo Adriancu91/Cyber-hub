@@ -1,0 +1,127 @@
+// Teste pe fragmente LaTeX scrise de noi (inventate), câte unul pe regulă.
+use latex_text::*;
+
+const MODUL: &str = r"\input common_preamble.latex % antetul comun
+\begin{titlepage} Titlu \copyright{} 2020 \end{titlepage}
+\tableofcontents
+\chapter{Introduction}
+\section{Recommendations}
+A resistor limits \textbf{current} in a circuit.  % comentariu
+Ohm's law is $V = IR$, and power is
+$$P = I^2 R$$
+\vskip 10pt
+\noindent ``Quoted'' words -- and a dash --- here, 50\% done.
+
+\begin{itemize}
+\item First idea
+\item[b)] Second idea
+\end{itemize}
+
+$$\includegraphics[width=4in]{image_0001.eps}$$
+
+\begin{tabular}{|c|c|} a & b \\ \end{tabular}
+
+This paragraph is unfinished ???.
+\chapter{Historical References}
+A long quotation from another author.
+\chapter{Questions}
+What happens if the resistor value doubles?
+";
+
+#[test]
+fn comentariile_ies_si_nu_rup_paragraful() {
+    assert_eq!(fara_comentarii("ab % x\n  cd"), "ab cd");
+    assert_eq!(fara_comentarii("50\\% ok"), "50\\% ok");
+    assert_eq!(fara_comentarii("a\\\\% x\nb"), "a\\\\b");
+}
+
+#[test]
+fn modulul_intreg() {
+    let m = scoate(MODUL);
+    let titluri: Vec<&str> = m.capitole.iter().map(|c| c.titlu.as_str()).collect();
+    assert_eq!(titluri, ["Introduction", "Questions"]); // R1: Historical References afară; antetul afară
+    assert_eq!(m.numar.capitole_r1, 1);
+    assert_eq!(m.numar.intrari_r0, 1); // R0
+    assert_eq!(m.numar.paragrafe_r3, 1); // R3
+    assert_eq!(m.numar.medii_r4, 3); // R4: titlepage, desenul, tabelul
+    assert_eq!(m.numar.formule, 2); // R4: formulele rămân
+    let t = m.text();
+    assert!(t.contains("A resistor limits current in a circuit. Ohm's law is $V = IR$, and power is $$P = I^2 R$$"), "{t}");
+    assert!(t.contains("“Quoted” words – and a dash — here, 50% done."), "{t}");
+    assert!(t.contains("- First idea\n- b) Second idea"), "{t}");
+    assert!(!t.contains("10pt") && !t.contains("image_0001") && !t.contains("???") && !t.contains("quotation"), "{t}");
+    assert!(!t.contains('\\') || t.contains("$$"), "{t}");
+    assert!(t.contains("Recommendations\n\nA resistor"), "{t}");
+}
+
+#[test]
+fn fara_capitole_e_un_singur_capitol() {
+    let m = scoate("Plain \\emph{text} only.\n\nSecond one.");
+    assert_eq!(m.capitole.len(), 1);
+    assert_eq!(m.capitole[0].paragrafe, ["Plain text only.", "Second one."]);
+}
+
+#[test]
+fn medii_imbricate_ies_intregi() {
+    let m = scoate("\\chapter{A}\nBefore.\n\\begin{figure}x\\begin{figure}y\\end{figure}z\\end{figure}\nAfter words.");
+    assert_eq!(m.capitole[0].paragrafe, ["Before.", "After words."]);
+    assert_eq!(m.numar.medii_r4, 1);
+}
+
+#[test]
+fn r2_scoate_sabloanele() {
+    let sablon = "This section lists the outcomes of the module.";
+    let mut v: Vec<Modul> = (0..6)
+        .map(|i| scoate(&format!("\\chapter{{A}}\n{sablon}\n\nOwn text number {i} here.")))
+        .collect();
+    let scoase = aplica_r2(&mut v, 5);
+    assert_eq!(scoase, 6);
+    for (i, m) in v.iter().enumerate() {
+        assert_eq!(m.capitole[0].paragrafe, [format!("Own text number {i} here.")]);
+    }
+    let mut putine: Vec<Modul> = (0..4).map(|_| scoate(&format!("\\chapter{{A}}\n{sablon}"))).collect();
+    assert_eq!(aplica_r2(&mut putine, 5), 0); // sub prag rămâne
+}
+
+#[test]
+fn json_scapat() {
+    assert_eq!(json_sir("a\"b\\c\nd\u{1}"), "\"a\\\"b\\\\c\\nd\\u0001\"");
+}
+
+#[test]
+fn cuvintele() {
+    assert_eq!(numara_cuvinte("a 12 b-c $x$ ..."), 3);
+}
+
+#[test]
+fn notele_de_subsol_trec_dupa_paragraf() {
+    let m = scoate("\\chapter{A}\nRadians are natural\\footnote{Because of the circle.} units .\n\nNext.");
+    assert_eq!(m.capitole[0].paragrafe, ["Radians are natural units.", "Because of the circle.", "Next."]);
+}
+
+#[test]
+fn r5_paragraful_spre_desen_scos() {
+    let m = scoate("\\chapter{A}\nThe schematic below shows the circuit:\n$$\\includegraphics{x.eps}$$\nAfter it.\n\nA list:\n\n- one");
+    assert_eq!(m.capitole[0].paragrafe, ["After it.", "A list:", "- one"]);
+    assert_eq!(m.numar.paragrafe_r5, 1);
+}
+
+#[test]
+fn argumentul_optional_al_comenzilor_necunoscute_iese() {
+    let m = scoate("\\chapter{A}\n\\framebox[\\width] { Challenges } \\par\nText here.");
+    assert_eq!(m.capitole[0].paragrafe, ["Challenges", "Text here."]);
+}
+
+#[test]
+fn r1b_sectiunile_sablon_si_r6_listele_goale() {
+    let m = scoate("\\chapter{A}\n\\section{Recommendations for instructors}\nOutcome list.\n\\section{Real part}\nKept text.\n\n\\begin{itemize}\n\\item V1 =\n\\item V2 =\n\\end{itemize}\n\n\\section{???}\nPlaceholder words.");
+    assert_eq!(m.capitole[0].paragrafe, ["Real part", "Kept text."]);
+    assert_eq!(m.numar.sectiuni_r1, 2);
+    assert_eq!(m.numar.paragrafe_r6, 1);
+}
+
+#[test]
+fn lista_ramane_in_paragraful_ei() {
+    let m = scoate("\\chapter{A}\nAsk yourself:\n\\begin{itemize}\n\\item Why?\n\\item How?\n\\end{itemize}\n\nNext.");
+    assert_eq!(m.capitole[0].paragrafe, ["Ask yourself:\n- Why?\n- How?", "Next."]);
+}
