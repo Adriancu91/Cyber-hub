@@ -789,7 +789,8 @@ function computedValue(el, k) {
     // (CSSOM, "resolved value": the origins in pixels of the box, also while they move.)
     else if (k === 'transform-origin' || k === 'perspective-origin') { const [w, h] = unbentSize(el); v = originPx(v, w, h) ?? v; }
     else if (POSITION_PROPS.has(k)) v = placesComputed(k, v) ?? v;
-    else if ((k === 'clip-path' || k === 'shape-outside' || k === 'offset-path') && v.includes('(') && !v.includes('url(')) v = shapeComputed(v, k) ?? v;
+    // (A shape that cannot be read is no declaration: what is left is the first value, as when nothing else is said.)
+    else if ((k === 'clip-path' || k === 'shape-outside' || k === 'offset-path') && v.includes('(') && !v.includes('url(')) v = shapedValue(k, v) === null ? 'none' : shapeComputed(v, k) ?? v;
     else if (CORNER_SHAPE.test(k)) v = cornerShapeComputed(v);
     // (A border is never narrower than nothing, also when a sum says so.)
     else if (/^border-(?:top|right|bottom|left)-width$/.test(k) && /^-[\d.]+(?:e[+-]?\d+)?px$/.test(v)) v = '0px';

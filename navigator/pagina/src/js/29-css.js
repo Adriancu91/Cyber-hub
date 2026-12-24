@@ -1047,9 +1047,11 @@ function basicShape(name, l, k) {
     }
     case 'circle':
     case 'ellipse': {
+      // (At `shape-outside` an ellipse has no radius or both, as its tests ask; `clip-path` still takes one, as its
+      // tests ask. The corners are of CSS Shapes 2.)
       const [a, r] = split('at'), most = name === 'circle' ? 1 : 2;
-      if (a.length > most) return null;
-      const sizes = a.map((x) => (['closest-side', 'farthest-side'].includes(word(x)) ? word(x) : lp(x, true)));
+      if (a.length > most || (name === 'ellipse' && a.length === 1 && k === 'shape-outside')) return null;
+      const sizes = a.map((x) => (['closest-side', 'farthest-side', 'closest-corner', 'farthest-corner'].includes(word(x)) ? word(x) : lp(x, true)));
       if (sizes.includes(null)) return null;
       const place = r === null ? '' : at(r);
       if (place === null) return null;
