@@ -5,7 +5,7 @@ Istoria până la 8 dec 2026: `arhiva/2026-12-08/PROIECTE.md`. Regulile: `REGULI
 ## Kronos / Cyberspace (`kronos`)
 - **Ce e:** AI propriu, construit de la zero. Platforma se numește Cyberspace, nucleul AI se numește Kronos.
 - **Unde e codul:** repo public `Adriancu91/cyberspace` (cele patru depozite rămân publice, `DECIZII.md` 22 dec 23:46: nicio cheie, parolă sau adresă în ele).
-- **Cum se lucrează:** supraveghetorul din cloud trece de 8 ori pe zi, verifică rezultatele față de pragurile scrise dinainte și pune sarcina următoare în `plan/coada.md`. **Antrenările se fac în OS** (C-205: Kronos crește în OS), cu pachetele aprobate, pornite de centru prin coada OS; executantul din Windows face notele, pachetele și rezerva (C-196). Regulile plăcii: `RESURSE.md`.
+- **Cum se lucrează:** supraveghetorul din cloud (orarul: `DECIZII.md` r. 21) verifică rezultatele față de pragurile scrise dinainte și pune sarcina următoare în `plan/coada.md`. **Antrenările se fac în OS** (C-205: Kronos crește în OS), cu pachetele aprobate, pornite de centru prin coada OS; executantul din Windows face notele, pachetele și rezerva (C-196). Regulile plăcii: `RESURSE.md`.
 
 ## Cyber Universe OS (`cyber-universe`)
 - **Ce e:** sistem de operare propriu, minim și modular, scris de la zero (nucleu Rust, x86_64, UEFI).

@@ -14,6 +14,7 @@ Acest repo e centrul comun al proiectelor lui Adrian. Adrian e român și nu pro
 | `navigator` | agentul Navigator: motorul JavaScript propriu al navigatorului (C-199) | cloud, fără placă; codul în hub, `navigator/js/` |
 | `examene` | agentul Examene și date: examenele și sursele de date pentru etapele următoare ale lui Kronos (C-209) | cloud, fără placă; totul în hub, `examene/` |
 | `suita-os` | agentul Suita → OS: formatele, lista de funcții și cerințele paginii web a suitei, pentru OS și Navigator (C-209) | cloud; citește depozitul suitei, scrie doar în hub, `suita-os/` |
+| `telecomanda` | agentul Telecomanda: ecran viu, tastatură și mouse pentru OS, de pe telefon și de pe alt calculator (C-211) | cloud, fără placă; totul în hub, `telecomanda/` |
 | `e25-*` | **Echipa 25**: sesiuni temporare (23–28 dec 2026, până luni la 20:00; Adrian, 24 dec 07:22), câte una pe sarcină; planul `echipa-25/PLAN.md` | cloud; scriu doar în hub, `echipa-25/<id>/` |
 | `suita-office` | suita office — **în afara hub-ului** (se conduce din chatul ei) | ThinkPad |
 
@@ -34,7 +35,7 @@ O regulă stă scrisă într-un singur loc. Când o decizie o schimbă, centrul 
 | Fișier | Ce ține | Scrie | Limită |
 |---|---|---|---|
 | `REGULI.md`, `PROIECTE.md`, `AMINTIRI.md`, `standarde/` | regulile, lista proiectelor, lucrurile parcate | centrul | REGULI 130 de rânduri |
-| `DECIZII.md` | sus „În vigoare acum”; dedesubt deciziile noi, fiecare cu „înlocuiește: …” | centrul (doar ce a spus Adrian) | sus 45 de rânduri |
+| `DECIZII.md` | sus „În vigoare acum”; dedesubt deciziile noi, cu „înlocuiește: …” când schimbă o decizie mai veche | centrul (doar ce a spus Adrian) | sus 45 de rânduri |
 | `RESURSE.md` | mașinile; **singurul text despre placă**, cu excepțiile ei | centrul | 60 de rânduri |
 | `centru/` (`PREDARE.md`, `SABLOANE.md`, `unelte/`) | fișa de predare a centrului, șabloanele și butoanele lui | centrul | PREDARE o pagină |
 | `posta/<ID>.md`, `posta/grup.md` | mesajele centrului către sesiuni (C-208) | centrul scrie mesajul; sesiunea schimbă doar starea și răspunsul | — |
@@ -55,17 +56,20 @@ O regulă stă scrisă într-un singur loc. Când o decizie o schimbă, centrul 
 | `examene/` (restul) | examenele, sursele și programele agentului | agentul `examene` | fișier ≤ 1 MB |
 | `suita-os/CLAUDE.md`, `suita-os/COADA.md` | regulile și coada agentului Suita → OS | centrul | — |
 | `suita-os/` (restul) | descrierile, listele și fișierele de probă | agentul `suita-os` | fișier ≤ 1 MB |
+| `telecomanda/CLAUDE.md`, `telecomanda/PLAN.md`, notele centrului din `telecomanda/COADA.md` | regulile, planul și ordinea agentului Telecomanda (C-211) | centrul | — |
+| `telecomanda/` (restul) | protocolul, codorul, pagina, simulatorul, predările | agentul `telecomanda` | fișier ≤ 1 MB |
 | `echipa-25/REGULI.md`, `PLAN.md`, `SIMULARI-COMUN.md`, `<id>/SARCINA.md` | regulile, planul și sarcinile Echipei 25 | centrul | — |
 | `echipa-25/<id>/` (restul), `stare/<id>.md`, `in-lucru/<id>.md`, `jurnal/<id>.md` | lucrul fiecărei sesiuni `e25-*` | sesiunea cu acel id | fișier ≤ 1 MB |
-| `idei/` | un fișier nou pe idee | oricine propune; doar Adrian aprobă | — |
-| `arhiva/`, `rezumate/`, `prezentari/`, `studiu/`, `sedinta/` | istorie | nu se mai scrie; nu se citește la pornire | — |
+| `idei/` | un fișier (sau un dosar, pentru o idee cu mai mulți pași) nou pe idee | oricine propune; doar Adrian aprobă | — |
+| `studiu/<data>_<subiect>/` | studiile și judecățile centrului (azi: `studiu/2026-12-23_programul-x10/`, direcția lui Adrian, și `PROBE-1.md`) | centrul | — |
+| `arhiva/`, `rezumate/`, `prezentari/`, `sedinta/` | istorie | nu se mai scrie; nu se citește la pornire | — |
 
 În repo-uri scrie doar agentul proiectului. Două excepții, amândouă în `cyber-universe`: laboratorul scrie pe ramuri `wip/tuf-*` (în `main` unește doar sesiunea OS) și bancul de teste publică prerelease-uri `cand-NNNx` (niciodată `os-NNN`).
 Fiecare proiect are **o singură coadă**, în repo-ul lui: OS `docs/TASKS.md` (secțiunea „Coada”), Cyber-GPU `docs/COADA.md`, Kronos `plan/coada.md`; laboratorul `laborator-tuf/COADA-UNELTE.md`; Navigator `navigator/COADA.md` (el nu are repo: scrie doar în hub, iar sesiunea OS îi copiază codul la predare).
 
 ## 4. Pornirea sesiunii
 1. `git pull` în hub (`https://github.com/Adriancu91/Cyber-hub`, cu C mare). Ora României: `TZ=Europe/Bucharest date`.
-2. Citești `in-lucru/<ID>.md`. `ocupat` cu începutul (sau `reînnoit`) mai nou de 3 ore → ieși, fără niciun commit (regula semnului: `in-lucru/README.md`). (Supraveghetorul Kronos nu are semn: trecerile lui sunt scurte și rare.)
+2. Citești `in-lucru/<ID>.md`. `ocupat` cu începutul sau cu ultimul `reînnoit` mai nou de 3 ore → ieși, fără niciun commit (regula semnului: `in-lucru/README.md`). (Supraveghetorul Kronos nu are semn: trecerile lui sunt scurte și rare.)
 3. **Vezi dacă ai de lucru**, în ordinea din textul sarcinii tale. Un lucru care așteaptă pe altcineva (Adrian, placa, alt proiect) nu e de lucru. Dacă nu ai: mesajul final „Nimic nou.” și **niciun commit, nicăieri**.
 4. Abia acum scrii un singur rând `ocupat · început AAAA-LL-ZZ HH:MM · sarcina: … · estimat gata: HH:MM`, commit + push.
 5. Citești: `posta/<ID>.md` și `posta/grup.md` (dacă există), acest fișier, „În vigoare acum” din `DECIZII.md`, `RESURSE.md`, comenzile tale din `COMENZI.md`, stările celorlalte proiecte. Nimic din arhivă.

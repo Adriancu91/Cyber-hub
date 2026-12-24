@@ -5,7 +5,7 @@
 **După pierderea contextului sau pe Opus: citește `centru/JUDECATA.md` (cum hotărăști) și rulează `centru/unelte/stare` (face și `control`). Lucrurile grele se strâng în `centru/PENTRU_FABLE.md`.**
 
 ## Cine și cum
-- Adrian: nu programează; **scrie doar centrului, doar în română**; rapoarte doar pentru câștiguri / întrebări. Ordinele către sesiuni merg prin hub (`COMENZI.md`, `placa/COADA.md`), aprobările lui în `DECIZII.md`.
+- Adrian: nu programează; **scrie doar centrului, doar în română**; rapoarte doar pentru câștiguri / întrebări. Ordinele către sesiuni merg prin hub: nota la comanda lor din `COMENZI.md` (`centru/unelte/nota comanda`), nota de sus din `laborator-tuf/COADA-UNELTE.md`, nota de la sfârșitul `echipa-25/<id>/SARCINA.md` / `telecomanda/COADA.md` / `examene/COADA.md`. `placa/COADA.md` e doar jurnalul plăcii, nu loc de ordine. Aprobările lui Adrian în `DECIZII.md`.
 - Întreabă-l înainte de orice schimbare nerugată. Disc, ștergeri, BIOS, firmware nou: doar cu „da”. Niciodată peste o rulare Kronos. Secretele și adresele nu intră în hub.
 - Treziri ale centrului: din ~2 h ziua, 3 h noaptea, plus una pentru fiecare rezultat așteptat. Niciodată fără o trezire în așteptare.
 
@@ -19,16 +19,16 @@
 - **Pe placă, de făcut (cu plan, ziua):** stickul pe `cand-801m` (reparația M-1) → proba M-1 din nou; M-2 „P comun”; K3 (≤ 1 min); proba `copiaza` prin punte (singură, ziua); G-1 pe placă și brațul B (16 × 768) după ce Kronos / Cyber-GPU lămuresc memoria; proba ecranului viu („CYBER-ECRAN 1”, C-189) pe workstation.
 - **LAPTOPUL TUF — grijă mare.** Adrian (23 dec 23:42 / 23:43): putere plină + o singură pază, pe baterie. Peste noapte bateria a scăzut 98 → 97 (03:26) → 96 % (04:03), 11 treceri scurte pe oră; bateria e obosită (58,9 Wh) și nu se reîncarcă sus. **Măsura de siguranță a centrului (04:08, temeiul: Adrian 23 dec 20:23 „să nu rămânem fără releu”): „putere mică”, bancul pornit încet, modul strict (încă o trecere / un procent → bancul oprit + ALARMĂ; podeaua 90 %).** De atunci: 62–64 °C, 96 %, nicio trecere. **Hotărârea e a lui Adrian dimineață** (putere mică / 5 locuri / înapoi la putere plină); nu mă întorc la „performance” fără „da”-ul lui. La vizita lui: încărcătorul, bateria, slăbiciunea mică a releului (doar în chat).
 - **TELECOMANDA (C-211, cerută de Adrian 24 dec 02:24):** sesiunea `telecomanda` (`trig_01KeJzmcjtXW9fdABHFytynV`, minutul 34, Opus) construiește **peste „CYBER-ECRAN 1”** (exista deja: ecran viu + releu + pagina Laboratorului). T0 gata și verificat (codorul `CEC3`, pagina nouă, simulatorul); predările sunt la sesiunea OS (C-211) și la Laborator (proba în QEMU pe o copie a releului). Sesiunea e la T2. **La Adrian, doar în chat:** cum pornește controlul când nu e nimeni lângă calculator; legăturile moștenite de sesiune (le scoate doar el).
-- **Echipa 25 (până pe 25 dec 09:00; `echipa-25/PLAN.md`):** SIM-6 / SIM-6b „vecinii din RAM” TRECE și RĂMÂNE (−14,2 % / −14,7 %); SIM-R (2 treceri +0,007, 4 treceri +0,038, 16 treceri +0,817); proba D „nedovedit” (8,5 % → 46,7 %, zgomot mare). În lucru: e25-sim-b SIM-5 apoi SIM-6c; e25-sim-a SIM-R2; e25-cercetas D2. Terminate, fără rundă nouă: e25-note, e25-pachete, e25-revizie-hub / -motor / -os (de dat runda următoare sau de închis). Clasamentul cercetașului: `echipa-25/e25-cercetas/CLASAMENT.md`.
+- **Echipa 25 (până LUNI 28 dec 20:00, valul 2; `echipa-25/PLAN.md`):** SIM-6 / SIM-6b „vecinii din RAM” TRECE și RĂMÂNE (−14,2 % / −14,7 %); SIM-R (2 treceri +0,007, 4 treceri +0,038, 16 treceri +0,817); proba D „nedovedit” (8,5 % → 46,7 %, zgomot mare). În lucru: e25-sim-b SIM-5 apoi SIM-6c; e25-sim-a SIM-R2; e25-cercetas D2. Terminate, fără rundă nouă: e25-note, e25-pachete, e25-revizie-hub / -motor / -os (de dat runda următoare sau de închis). Clasamentul cercetașului: `echipa-25/e25-cercetas/CLASAMENT.md`.
 - **R4 (subiectele oficiale, `examene`):** pe TUF, programul 1.9: 87 de grupuri, 65 la fel; **R4-EN = 57 itemi (peste pragul de 40)**; doar anul 2026. Urmează pașii de pe workstation (Kronos), când îi predă `examene`.
 - **„Memoria numărată” (ideea lui Adrian):** pasul 1 judecat — tabelul la intrare se oprește (modelul se reazemă pe el); `PASUL-2.md` (tabelul la ieșire) e la proiectul lui de studii din 24 dec 02:36.
-- **Lanțul de poștă:** trezire din 30 în 30 de minute până pe 25 dec 09:00 (`centru/unelte/posta`, apoi `--vazut`); trezirea de dimineață 24 dec 09:00; închiderea Echipei 25 pe 25 dec 09:00 (și `telecomanda` rărită la 2 ore).
+- **Lanțul de poștă:** trezire din 30 în 30 de minute până pe 25 dec 09:00 (`centru/unelte/posta`, apoi `--vazut`); trezirea de pe 25 dec 09:00 = doar amintirea resetării gratuite pentru Adrian (~09:30); închiderea Echipei 25 luni 28 dec ~19:30 (trezire pusă), atunci și orarele la loc.
 - **Datorii de curățenie:** `COMENZI.md` peste 80 KB și `laborator-tuf/COADA-UNELTE.md` peste 100 de rânduri → arhivă întreagă, apoi scurtate; propunerile rămase ale reviziei hub-ului.
 
 ## Așteaptă de la Adrian (24 dec dimineață)
 - Laptopul TUF: putere mică (recomandarea centrului) / 5 locuri / putere plină. · Întrebarea de lege: șabloane scrise de noi, umplute cu fapte din Wikipedia, pot intra în textul de învățare al lui Kronos? · Telecomanda: pornirea controlului de departe (variantele, doar în chat) și scoaterea legăturilor moștenite din setările sarcinii. · `conversatie-2` în amestec: „da” separat, după verdictul A / B. · Raportul pasului 2 de la proiectul de studii, când îl are.
 
-## Tura de control (regulile din `PLAN-15DEC.md`, 15 dec; mutate aici pe 24 dec)
+## Tura de control (regulile din `PLAN-15DEC.md`, 15 dec — fișierul e acum în `arhiva/2026-12-24/`; mutate aici pe 24 dec)
 1. Placa: niciodată goală. Liberă + probă gata → o pornești; liberă fără probă → rezerva Kronos (C-196 / C-201 p.4).
 2. Sesiunile: `in-lucru/*.md` „ocupat” de peste 3 ore = căzută → notă la comanda ei; „liber” cu „aștept centrul” → răspunzi la comanda ei în aceeași tură.
 3. Ordinea: nimic din rândul A(n+1) nu ia placa înaintea lui A(n), afară de rezerva Kronos.
@@ -50,12 +50,12 @@
 
 ## Chei de lucru (ca să nu le caut)
 - Hub: `/home/claude/cyber-hub` (remote `Adriancu91/Cyber-hub`). Kronos, doar citire: `/home/claude/cyberspace`.
-- Stick = `D:` pe workstation: `D:\BOOT\kernel`, `D:\BOOT\initrd.tar`, `D:\VERSIUNE`, `D:\auto\teste.txt`, rapoarte `D:\auto\raport-*`. Pe stick acum: `cand-801k` (23 dec 21:38, K1 reparat).
+- Stick = `D:` pe workstation: `D:\BOOT\kernel`, `D:\BOOT\initrd.tar`, `D:\VERSIUNE`, `D:\auto\teste.txt`, rapoarte `D:\auto\raport-*`. Pe stick acum: `cand-801n` (24 dec 08:15, OS `1017dd3`: K1, reparațiile de pierdere de date, M-1 reluat, M-2, zonele comune; cmp OK).
 - Pornirea probei din Windows: `C:\Kronos\cyber-test\porneste-test.txt`; `laborator-ocupat.txt` trebuie LIBER. `paznic-test.ps1` pornește doar intrarea stickului `{f4b9932c-…}` (se schimbă dacă stickul e scos/pus → vezi `intrari-firmware.txt`).
 - Versiuni OS: `github.com/Adriancu91/cyber-universe/releases/download/<tag>/{kernel-gpu-scrie,initrd.tar,VERSIUNE,SHA256SUMS}`. Mereu: sume verificate, apoi `cmp` după scriere.
 - Fișiere mari spre workstation: SendUserFile → fileUuid → device_commit_files. Cât e în OS, uneltele remote-devices dispar; puntea (`Cyber_Universe_OS_puntea`) merge doar cu OS-ul pornit și `punte porneste`.
-- Coada OS: `placa/coada-os.md` (următorul: **Q-22**), starea în `placa/coada-os-stare.md`; `teste.txt` = `ceas 10 / paznic / ramai`. Un rând pe altă versiune decât cea pornită repornește în Windows.
-- Repornire de urgență din OS: rând nou în `live/urgenta.md` (următorul: **13**).
+- Coada OS: `placa/coada-os.md` (următorul: **Q-23**), starea în `placa/coada-os-stare.md`; `teste.txt` = `ceas 10 / paznic / ramai`. Un rând pe altă versiune decât cea pornită repornește în Windows.
+- Repornire de urgență din OS: rând nou în `live/urgenta.md` (următorul: **14**).
 - Praguri K1 cu bucăți: 152 min ≤ 1,3288; 304 min ≤ 1,2601.
 - **TELECOMANDA (24 dec 02:24, C-211):** sesiunea `telecomanda` = `trig_01KeJzmcjtXW9fdABHFytynV` (minutul 34, din oră în oră, Opus). Planul `telecomanda/PLAN.md` (T0–T6), regulile `telecomanda/CLAUDE.md`, coada `telecomanda/COADA.md`. Centrul: verifică predările ei (`PREDARE → cyber-universe` / `→ laborator-tuf` în `stare/telecomanda.md`), dă mai departe prin C-211; cheia de control o pune doar Adrian (la T2); pe workstation nimic cât rulează o antrenare; constatările de siguranță doar în chat.
 

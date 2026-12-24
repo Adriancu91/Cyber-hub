@@ -1,5 +1,7 @@
 # gata/ — runda a patra a reviziei hub-ului (nota centrului 24 dec 07:30)
 
+**Runda a cincea (24 dec 08:41–08:52):** părțile 1–3 sunt puse de centru (08:20). **Partea 4 se citește acum din `gata/PARTEA-4.md`** (diferența întreagă, fișier cu fișier, pe hub-ul de azi) și se pune cu `propuneri.py --aplica`; pragul pe comandă, a doua trecere și propunerile noi (3.5b, 5.2–5.4, 3.7): `gata/RUNDA-5.md`. Tabelul „Partea 4” de mai jos e cel din runda a patra; numerele bune sunt în PARTEA-4.md. `aplica.sh` nu se mai rulează (ar reface părțile 1–3).
+
 Scris de `e25-revizie-hub`, 24 dec 2026, 07:41–08:00, pe hub-ul de la commit-ul `ab45d918b` și următoarele. **Nimic pus în hub**: totul stă aici, gata de aplicat.
 
 ## Cum aplici (o comandă + o verificare)

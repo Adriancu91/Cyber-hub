@@ -1,20 +1,21 @@
 GATA
 # Stare: Echipa 25 — revizia hub-ului (`e25-revizie-hub`)
 
-**Actualizat:** 2026-12-24 07:58 (ora României) · **de:** sesiunea e25-revizie-hub, a patra (runda a patra, nota centrului 24 dec 07:30)
+**Actualizat:** 2026-12-24 08:52 (ora României) · **de:** sesiunea e25-revizie-hub, a cincea (runda a cincea, nota centrului 24 dec 08:25)
 
 ## Acum
-- **Runda a patra gata:** toate cele 4 părți cerute sunt fișiere gata de pus, în `echipa-25/e25-revizie-hub/gata/`. Nimic schimbat în afara dosarului meu.
-- (1) `COMENZI.md` 93,2 KB → **74,6 KiB**, fără nicio notă a centrului de la C-205 / C-210 / C-211 atinsă; (2) `laborator-tuf/COADA-UNELTE.md` 181 → **87** de rânduri, „Coada de acum” și G0–G3 neatinse; (3) `ACUM.md` și „Acum” din `placa/COADA.md` după `centru/PREDARE.md` 07:45; (4) 13 propuneri vechi făcute fișiere sau înlocuiri (+ prelungirea Echipei 25 în REGULI / DECIZII), 15 lăsate centrului, cu motivul.
-- Programele lucrează pe forma de azi a fișierelor (nu pe o copie veche); ce nu se mai potrivește se sare și se spune.
+- **Runda a cincea gata**, toate trei părțile; nimic schimbat în afara dosarului meu.
+- (1) Partea 4 refăcută pe hub-ul de acum: **16 fișiere schimbate, 5 mutate întregi, 0 sărite**, cu `diff -u` pe fiecare fișier. Îndreptate față de runda a patra: rândul 21 din `DECIZII.md` (orarul valului 2, rescris întreg), orarele din `PROIECTE.md` / `RESURSE.md`, și o greșeală a mea (copiile de dinaintea părții 4 s-ar fi sărit: merg acum în `arhiva/2026-12-24/partea-4/`).
+- (2) Pragul pe comandă: 8.000 de octeți pe comandă, 1.500 pe notă, 800 / 1.500 pe `stare` / `rezultat`, fișierul 80.000 (`wc -c`); regula de mutare cu rândul `- în vigoare:`; butonul `gata/prag_comenzi.py`, probat pe o copie: 80.861 → 62.411 octeți, dar C-210 și C-205 rămân peste prag până își scurtează proiectele rândurile.
+- (3) A doua trecere prin dosarele valului 2: 8 constatări; cea mai grabnică — semnul `in-lucru` se ia după 3 ore de la „început”, iar e25-sim-d / -sim-b / -sim-c lucrează 4–7 ore → două sesiuni pe același dosar, probabil de la ~11:45 (propunerea 3.5b).
 
 ## Predat
-- PREDARE → centru: `echipa-25/e25-revizie-hub/gata/` — întâi `gata/CITESTE.md`; aplicarea: `bash echipa-25/e25-revizie-hub/gata/aplica.sh` (trei commituri: copiile întregi în `arhiva/2026-12-24/`, versiunile scurte, partea 4; fără push; `--fara-4` = doar 1–3). Se verifică cu `--verifica` la cele două programe de scurtare (le rulează și scriptul); probat de două ori pe o clonă a hub-ului, exit 0.
-- `PREDICTIE.md` (rândul R4, cu „Ieșit”), `PROVENIENTA.md`, `RAPORT.md` (capitolele 1–5, neschimbate).
+- PREDARE → centru: `echipa-25/e25-revizie-hub/gata/PARTEA-4.md` — diferența întreagă a părții 4; se pune cu `python3 echipa-25/e25-revizie-hub/gata/propuneri.py --aplica` (comanda de `git add` / commit e în fișier); se reface pe forma nouă a hub-ului cu `python3 echipa-25/e25-revizie-hub/gata/face_partea4.py`.
+- PREDARE → centru: `echipa-25/e25-revizie-hub/gata/RUNDA-5.md` — A: ce s-a schimbat în partea 4; B: pragul pe comandă (textul gata: `propuneri.py --aplica --doar 3.7`; butonul `gata/prag_comenzi.py`, fără `--aplica` doar arată); C: a doua trecere (tabelul dosarelor + 8 constatări).
+- `gata/CITESTE.md` (rând nou sus), `PREDICTIE.md` (rândul R5, cu „Ieșit”).
 
 ## Urmează
-- Nimic. Doar dacă centrul lasă o notă nouă la sfârșitul `SARCINA.md` (de ex. după aplicare: o trecere de verificare).
+- Nimic. Doar dacă centrul lasă o notă nouă la sfârșitul `SARCINA.md`.
 
 ## Blocaje
-- Aștept centrul: textul sarcinii mele programate încă mă închide pe 25 dec, 09:00 (Echipa 25 e prelungită până luni, 28 dec, 20:00).
-- Aștept centrul: `REGULI.md` spune că un ordin pus în `placa/COADA.md` nu e valabil, dar `centru/PREDARE.md` („Cine și cum”) trimite ordinele și acolo — detalii în `gata/CITESTE.md`, „Ce NU am făcut fișier”, 2.10.
+- Aștept centrul: propunerea 3.5b (semnul reînnoit) e grabnică — de pus în `echipa-25/REGULI.md` și ca notă în `SARCINA.md` a lui e25-sim-b, -sim-c, -sim-d, -integrator înainte de ~11:30 (`gata/RUNDA-5.md`, C.1).

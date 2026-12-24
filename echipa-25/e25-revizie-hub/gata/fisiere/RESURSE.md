@@ -39,6 +39,4 @@ Pe TUF, înaintea oricărui alt lucru: releul și Dispecerul (`DECIZII.md` 23 de
 Orarul stă într-un singur loc: `DECIZII.md`, „În vigoare acum”, rândul 21. Aici doar ce nu e acolo:
 | Sesiune | Când |
 |---|---|
-| Kronos supraveghetor | 02:15, 05:15, 08:15, 11:15, 14:15, 17:15, 20:15, 23:15 |
-| Centrul | verificări la :50, din 2 în 2 ore între 07 și 23, plus o trezire pentru fiecare rezultat așteptat; niciodată fără o trezire în așteptare |
-| Echipa 25 | din oră în oră, până luni, 28 dec 2026, 20:00 (Adrian, 24 dec 07:22; orele: `echipa-25/PLAN.md`) |
+| Centrul | din ~2 ore ziua, din ~3 ore noaptea, plus o trezire pentru fiecare rezultat așteptat; niciodată fără o trezire în așteptare (`centru/PREDARE.md`, „Cine și cum”) |

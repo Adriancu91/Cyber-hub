@@ -5,6 +5,8 @@ Din rădăcina hub-ului:
   python3 echipa-25/e25-revizie-hub/gata/propuneri.py             # doar arată: scrie fișierele noi în gata/fisiere/<cale>
   python3 echipa-25/e25-revizie-hub/gata/propuneri.py --aplica    # copiile întregi în arhiva/2026-12-24/, apoi schimbările
   python3 echipa-25/e25-revizie-hub/gata/propuneri.py --doar 1.4,1.10   # doar unele propuneri (merge și cu --aplica)
+  python3 echipa-25/e25-revizie-hub/gata/propuneri.py --aplica --fara 4.2,5.3   # toate, afară de unele
+  python3 echipa-25/e25-revizie-hub/gata/propuneri.py --aplica --doar 3.7        # pragul pe comandă (schimbă o regulă: doar cerut pe nume)
 
 Două feluri de schimbări:
   * ÎNTREG: fișierul se înlocuiește cu gata/<nume>, doar dacă fișierul de azi e exact cel citit de mine (SHA-256);
@@ -16,7 +18,7 @@ import os
 import sys
 
 AICI = os.path.dirname(os.path.abspath(__file__))
-ARH = 'arhiva/2026-12-24'
+ARH = 'arhiva/2026-12-24/partea-4'  # copiile de dinaintea părții 4 (în arhiva/2026-12-24/ stau deja cele de dinaintea părților 1–3)
 
 INTREG = [  # (propunerea, fișierul, SHA-256 al formei citite, fișierul nou din gata/, motivul)
     ('1.4+3.3', 'RESURSE.md', '45d3d18d574c7c458f6a3ea20edf5f5223d74641454d315ed5cf66cb908d6e63', 'RESURSE.md',
@@ -70,9 +72,13 @@ INLOCUIRI = [  # (propunerea, fișierul, textul vechi, textul nou, motivul)
     ('1.12', 'DECIZII.md', 'Dedesubt: deciziile noi, cea mai nouă jos, fiecare cu „înlocuiește: …”.',
      'Dedesubt: deciziile noi, cea mai nouă jos, cu „înlocuiește: …” când schimbă o decizie mai veche.',
      'din cele peste 40 de decizii noi, doar câteva au „înlocuiește”: regula scrisă nu se ținea'),
-    ('ext', 'DECIZII.md', 'Orarul (23 dec 16:55, până pe 25 dec 09:00): OS, Cyber-GPU, Navigator, Examene și Echipa 25 din oră în oră;',
-     'Orarul (23 dec 16:55, până pe 25 dec 09:00): OS, Cyber-GPU, Navigator, Examene și Echipa 25 din oră în oră (Echipa 25 până luni, 28 dec, 20:00 — 24 dec 07:22);',
-     '„În vigoare acum” închidea Echipa 25 mâine dimineață'),
+    ('1.12', 'REGULI.md', '| `DECIZII.md` | sus „În vigoare acum”; dedesubt deciziile noi, fiecare cu „înlocuiește: …” |',
+     '| `DECIZII.md` | sus „În vigoare acum”; dedesubt deciziile noi, cu „înlocuiește: …” când schimbă o decizie mai veche |',
+     'același text ca în antetul `DECIZII.md` (propunerea de mai jos), ca să nu se bată'),
+    ('ext', 'DECIZII.md',
+     'Orarul (23 dec 16:55, până pe 25 dec 09:00): OS, Cyber-GPU, Navigator, Examene și Echipa 25 din oră în oră; Suita → OS la 2 ore; Kronos neschimbat. De pe 25 dec 09:00: Cyber-GPU la 2 ore, Navigator la 3, Examene la 2, Suita → OS la 4, OS din oră în oră;',
+     'Orarul (23 dec 16:55; valul 2, 24 dec 07:22), până luni 28 dec 20:00: OS, Cyber-GPU, Navigator, Examene, Suita → OS (:47), Kronos supraveghetor (:15), `telecomanda` (:34) și Echipa 25 din oră în oră (minutele: `echipa-25/PLAN.md`). De luni 28 dec 20:00 (închiderea Echipei 25): Kronos la 02:15, 05:15, … din 3 în 3 ore, Cyber-GPU la 2 ore, Navigator la 3, Examene la 2, Suita → OS la 4, `telecomanda` la 2, OS din oră în oră;',
+     '„În vigoare acum” închidea Echipa 25 și schimba orarul pe 25 dec 09:00; valul 2 a mutat amândouă pe 28 dec 20:00 și a pus Kronos și Suita din oră în oră'),
     ('2.9', 'posta/centru.md',
      'C-208. Răspunsurile sesiunilor la mesajele centrului: un rând, „- M-<n> · ora · <sesiune> · răspunsul”. Nu se trimit mai departe ca mesaje.',
      'C-208. Răspunsurile sesiunilor la mesajele centrului: un rând, „- M-<n> · ora · <sesiune> · răspunsul”. Nu se trimit mai departe ca mesaje. '
@@ -85,13 +91,68 @@ INLOCUIRI = [  # (propunerea, fișierul, textul vechi, textul nou, motivul)
      'Un `ocupat` mai vechi de 3 ore se consideră părăsit (sesiunea a căzut) și poate fi preluat.',
      'Un `ocupat` mai vechi de 3 ore se consideră părăsit (sesiunea a căzut) și poate fi preluat. '
      'Primul cuvânt e mereu `ocupat` sau `liber`; orice altceva se citește `liber`. Un lucru mai lung de 2 ore își rescrie rândul cel puțin o dată pe oră '
-     '(`ocupat · început … · reînnoit HH:MM · …`), iar cele 3 ore se numără de la „reînnoit”. Ora se ia din `TZ=Europe/Bucharest date` în clipa scrierii, nu se estimează.',
+     '(`ocupat · început AAAA-LL-ZZ HH:MM · reînnoit AAAA-LL-ZZ HH:MM · …`), iar cele 3 ore se numără de la ultimul „reînnoit” (sau de la „început”, dacă nu e niciunul). Ora se ia din `TZ=Europe/Bucharest date` în clipa scrierii, nu se estimează.',
      'un semn fără `ocupat` / `liber` nu se poate citi, iar un lucru lung își pierdea semnul după 3 ore → două sesiuni deodată'),
     ('3.5', 'REGULI.md', '2. Citești `in-lucru/<ID>.md`. `ocupat` cu începutul mai nou de 3 ore → ieși, fără niciun commit.',
-     '2. Citești `in-lucru/<ID>.md`. `ocupat` cu începutul (sau `reînnoit`) mai nou de 3 ore → ieși, fără niciun commit (regula semnului: `in-lucru/README.md`).',
+     '2. Citești `in-lucru/<ID>.md`. `ocupat` cu începutul sau cu ultimul `reînnoit` mai nou de 3 ore → ieși, fără niciun commit (regula semnului: `in-lucru/README.md`).',
      'la fel'),
+    ('3.5b', 'echipa-25/REGULI.md',
+     '2. Dacă `in-lucru/<ID>.md` scrie `ocupat` cu începutul mai nou de 3 ore: mesajul final „Altă sesiune <ID> lucrează.”, fără commit.',
+     '2. Dacă `in-lucru/<ID>.md` scrie `ocupat` cu începutul sau cu ultimul `reînnoit` mai nou de 3 ore: mesajul final „Altă sesiune <ID> lucrează.”, fără commit. Un lucru mai lung de 2 ore își rescrie rândul cel puțin o dată pe oră: `ocupat · început … · reînnoit AAAA-LL-ZZ HH:MM · …` (ora din `TZ=Europe/Bucharest date`, nu estimată).',
+     'e25-sim-d (estimat 7 h) și e25-sim-c (4 h) lucrează peste 3 ore: fără „reînnoit”, sesiunea de la :45 / :29 îi ia semnul și lucrează a doua oară'),
+    ('3.5b', 'telecomanda/CLAUDE.md',
+     '2. Dacă `in-lucru/telecomanda.md` scrie `ocupat` cu începutul mai nou de 3 ore: mesajul final „Altă sesiune telecomanda lucrează.”, fără commit.',
+     '2. Dacă `in-lucru/telecomanda.md` scrie `ocupat` cu începutul sau cu ultimul `reînnoit` mai nou de 3 ore: mesajul final „Altă sesiune telecomanda lucrează.”, fără commit (regula semnului: `in-lucru/README.md`).',
+     'aceeași regulă a semnului ca în `REGULI.md` §4'),
+    ('3.5b', 'centru/unelte/control',
+     "    m = re.search(r'(\\d{4}-\\d\\d-\\d\\d \\d\\d:\\d\\d)', t)\n",
+     "    m = (re.findall(r'(?:început|reînnoit)\\s+(\\d{4}-\\d\\d-\\d\\d \\d\\d:\\d\\d)', t) or re.findall(r'(\\d{4}-\\d\\d-\\d\\d \\d\\d:\\d\\d)', t)[:1] or [None])[-1]  # ultima dintre „început …” / „reînnoit …” (in-lucru/README.md); nu „estimat gata”\n",
+     'butonul număra cele 3 ore de la început: o sesiune lungă care se reînnoiește ar ieși „căzută”'),
+    ('3.5b', 'centru/unelte/control',
+     "        h = (acum - datetime.strptime(m.group(1), '%Y-%m-%d %H:%M')",
+     "        h = (acum - datetime.strptime(m, '%Y-%m-%d %H:%M')",
+     'la fel (m e acum textul datei)'),
+    ('5.2', 'REGULI.md',
+     '| `suita-os/` (restul) | descrierile, listele și fișierele de probă | agentul `suita-os` | fișier ≤ 1 MB |',
+     '| `suita-os/` (restul) | descrierile, listele și fișierele de probă | agentul `suita-os` | fișier ≤ 1 MB |\n'
+     '| `telecomanda/CLAUDE.md`, `telecomanda/PLAN.md`, notele centrului din `telecomanda/COADA.md` | regulile, planul și ordinea agentului Telecomanda (C-211) | centrul | — |\n'
+     '| `telecomanda/` (restul) | protocolul, codorul, pagina, simulatorul, predările | agentul `telecomanda` | fișier ≤ 1 MB |',
+     'dosarul `telecomanda/` (C-211, 24 dec) nu avea stăpân scris în tabel'),
+    ('5.2', 'REGULI.md',
+     "| `suita-os` | agentul Suita → OS: formatele, lista de funcții și cerințele paginii web a suitei, pentru OS și Navigator (C-209) | cloud; citește depozitul suitei, scrie doar în hub, `suita-os/` |",
+     "| `suita-os` | agentul Suita → OS: formatele, lista de funcții și cerințele paginii web a suitei, pentru OS și Navigator (C-209) | cloud; citește depozitul suitei, scrie doar în hub, `suita-os/` |\n"
+     "| `telecomanda` | agentul Telecomanda: ecran viu, tastatură și mouse pentru OS, de pe telefon și de pe alt calculator (C-211) | cloud, fără placă; totul în hub, `telecomanda/` |",
+     '`telecomanda` lucrează din 24 dec 02:44, dar nu era în lista proiectelor'),
+    ('5.3', 'REGULI.md',
+     '| `arhiva/`, `rezumate/`, `prezentari/`, `studiu/`, `sedinta/` | istorie | nu se mai scrie; nu se citește la pornire | — |',
+     '| `studiu/<data>_<subiect>/` | studiile și judecățile centrului (azi: `studiu/2026-12-23_programul-x10/`, direcția lui Adrian, și `PROBE-1.md`) | centrul | — |\n'
+     '| `arhiva/`, `rezumate/`, `prezentari/`, `sedinta/` | istorie | nu se mai scrie; nu se citește la pornire | — |',
+     'tabelul zicea „studiu/ = istorie, nu se mai scrie”, dar acolo s-au făcut 21 de commituri din 23 dec, iar PREDARE trimite la `PROGRAM.md`'),
+    ('5.3', 'REGULI.md',
+     '| `idei/` | un fișier nou pe idee | oricine propune; doar Adrian aprobă | — |',
+     '| `idei/` | un fișier (sau un dosar, pentru o idee cu mai mulți pași) nou pe idee | oricine propune; doar Adrian aprobă | — |',
+     '`idei/2026-12-23-adrian-memoria-numarata/` e dosar, cu pașii lui'),
+    ('5.4', 'echipa-25/PLAN.md', '| # | Sesiunea | Felul | Ce predă până pe 25 dec 09:00 | Cine preia |', '| # | Sesiunea | Felul | Ce predă (întâi până pe 25 dec 09:00; din valul 2, până luni 28 dec 20:00) | Cine preia |', '„închiderea pe 25 dec” din partea de sus a planului se bate cu „Valul 2” de la sfârșitul lui; la trezirea de pe 25 dec 09:00 cine citește doar partea de sus închide echipa și pune orarul vechi'),
+    ('5.4', 'echipa-25/PLAN.md', '2. Verificări mari: 24 dec dimineața și seara (ce e predat, ce bate pasul pe loc → se oprește), **25 dec 09:00 închiderea**.', '2. Verificări mari: în fiecare dimineață și seară (ce e predat, ce bate pasul pe loc → se oprește), **luni 28 dec 20:00 închiderea** (valul 2, mai jos; trezirea de pe 25 dec 09:00 nu mai închide echipa).', '„închiderea pe 25 dec” din partea de sus a planului se bate cu „Valul 2” de la sfârșitul lui; la trezirea de pe 25 dec 09:00 cine citește doar partea de sus închide echipa și pune orarul vechi'),
+    ('5.4', 'echipa-25/PLAN.md', 'orarul lor: minutul M, din oră în oră, doar 23–25 dec)', 'orarul lor: minutul M, din oră în oră, 23–28 dec — valul 2, mai jos)', '„închiderea pe 25 dec” din partea de sus a planului se bate cu „Valul 2” de la sfârșitul lui; la trezirea de pe 25 dec 09:00 cine citește doar partea de sus închide echipa și pune orarul vechi'),
+    ('5.4', 'echipa-25/PLAN.md', '**Orarul vechi, de pus la loc pe 25 dec:**', '**Orarul vechi, de pus la loc la închiderea echipei (luni 28 dec 20:00, valul 2; întâi era 25 dec):**', '„închiderea pe 25 dec” din partea de sus a planului se bate cu „Valul 2” de la sfârșitul lui; la trezirea de pe 25 dec 09:00 cine citește doar partea de sus închide echipa și pune orarul vechi'),
+    ('5.4', 'echipa-25/PLAN.md', 'Acum: din oră în oră, Suita la 2 ore (schimbat 23 dec 16:51).', 'Acum: din oră în oră (23 dec 16:51); Suita → OS și Kronos tot din oră în oră din 24 dec 07:43 (valul 2).', '„închiderea pe 25 dec” din partea de sus a planului se bate cu „Valul 2” de la sfârșitul lui; la trezirea de pe 25 dec 09:00 cine citește doar partea de sus închide echipa și pune orarul vechi'),
+    ('5.4', 'echipa-25/PLAN.md', '**Sesiune nouă, în afara echipei (nu se închide pe 25 dec):**', '**Sesiune nouă, în afara echipei (nu se închide odată cu ea):**', '„închiderea pe 25 dec” din partea de sus a planului se bate cu „Valul 2” de la sfârșitul lui; la trezirea de pe 25 dec 09:00 cine citește doar partea de sus închide echipa și pune orarul vechi'),
+    ('5.4', 'echipa-25/PLAN.md', 'Pe 25 dec 09:00, odată cu orarul vechi: de rărit la 2 ore', 'La închiderea echipei (luni 28 dec 20:00), odată cu orarul vechi: de rărit la 2 ore', '„închiderea pe 25 dec” din partea de sus a planului se bate cu „Valul 2” de la sfârșitul lui; la trezirea de pe 25 dec 09:00 cine citește doar partea de sus închide echipa și pune orarul vechi'),
+    ('3.7', 'REGULI.md',
+     '| `COMENZI.md` | doar comenzile deschise | centrul scrie comanda; proiectul schimbă doar `- stare:` și `- rezultat:` la comenzile lui | 15 rânduri pe comandă |',
+     '| `COMENZI.md` | doar comenzile deschise | centrul scrie comanda; proiectul schimbă doar `- stare:` și `- rezultat:` la comenzile lui | fișierul ≤ 80.000 de octeți (`wc -c`); o comandă ≤ 15 rânduri și ≤ 8.000 de octeți; o notă a centrului ≤ 1.500, `- stare:` ≤ 800, `- rezultat:` ≤ 1.500 (pragul pe comandă: sub tabel) |',
+     'rândul „15 rânduri pe comandă” nu ține mărimea: C-210 are 20 de rânduri, dar 21,7 KB (un rând până la 2,6 KB); fișierul a trecut iar de 80.000 la 08:41, la 20 de minute după scurtare'),
+    ('3.7', 'REGULI.md', 'În repo-uri scrie doar agentul proiectului.',
+     '**Pragul pe comandă (`COMENZI.md`, 24 dec):** când o comandă trece de 8.000 de octeți, centrul scrie întâi rândul `- în vigoare:` (ordinele și aprobările încă valabile, pe scurt, cu data notei și trimiterea la `DECIZII.md`), apoi rulează `centru/unelte/prag-comenzi --aplica`: copia întreagă a fișierului merge în `arhiva/<data>/COMENZI-<HHMM>.md`, iar la comandă rămân `data`, `stare`, `ce`, rândurile fără dată, `- în vigoare:`, ultimele 3 note ale centrului și `- rezultat:` (cea mai nouă intrare a fiecărui proiect); notele plecate devin un singur rând cu trimiterea la arhivă. O notă mai lungă de 1.500 de octeți se scrie într-un fișier (`integrare/<id>/`, `studiu/…`), iar la comandă rămân fraza ei și calea. Fără `--aplica`, butonul doar arată mărimile.\n\n'
+     'În repo-uri scrie doar agentul proiectului.',
+     'regula de mutare a notelor vechi, scrisă o dată, ca a patra scurtare să fie un buton (regula „a treia oară”, 22 dec)'),
+    ('3.7', 'COMENZI.md',
+     'Fiecare comandă are `- data:`, `- stare:`, `- ce:`, `- rezultat:` și cel mult 15 rânduri.',
+     'Fiecare comandă are `- data:`, `- stare:`, `- ce:`, `- rezultat:` și cel mult 15 rânduri și 8.000 de octeți (`REGULI.md` §3); ordinele și aprobările încă valabile ale unei comenzi lungi stau pe scurt în rândul `- în vigoare:`.',
+     'același prag, scris unde îl văd sesiunile'),
     ('4.1', 'centru/PREDARE.md', '## Datoriile centrului (',
-     '## Tura de control (regulile din `PLAN-15DEC.md`, 15 dec; mutate aici pe 24 dec)\n'
+     '## Tura de control (regulile din `PLAN-15DEC.md`, 15 dec — fișierul e acum în `arhiva/2026-12-24/`; mutate aici pe 24 dec)\n'
      '1. Placa: niciodată goală. Liberă + probă gata → o pornești; liberă fără probă → rezerva Kronos (C-196 / C-201 p.4).\n'
      '2. Sesiunile: `in-lucru/*.md` „ocupat” de peste 3 ore = căzută → notă la comanda ei; „liber” cu „aștept centrul” → răspunzi la comanda ei în aceeași tură.\n'
      '3. Ordinea: nimic din rândul A(n+1) nu ia placa înaintea lui A(n), afară de rezerva Kronos.\n'
@@ -119,7 +180,10 @@ def main():
     doar = None
     if '--doar' in sys.argv:
         doar = set(sys.argv[sys.argv.index('--doar') + 1].split(','))
-    alese = lambda p: doar is None or any(x in doar for x in p.split('+'))
+    # 3.7 schimbă o regulă: se pune doar cerută pe nume (--doar 3.7)
+    OPTIONALE = {'3.7'}
+    fara = set(sys.argv[sys.argv.index('--fara') + 1].split(',')) if '--fara' in sys.argv else set()
+    alese = lambda p: ((doar is None and p not in OPTIONALE) or (doar is not None and any(x in doar for x in p.split('+')))) and not any(x in fara for x in p.split('+'))
     noi, sarite, facute = {}, [], []
     citeste = lambda f: noi[f] if f in noi else open(f, encoding='utf-8').read()
     for p, f, baza, nume, motiv in INTREG:
