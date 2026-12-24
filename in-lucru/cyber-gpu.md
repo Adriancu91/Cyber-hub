@@ -1,1 +1,1 @@
-ocupat · început 2026-12-24 21:07 · sarcina: verdictul M-1 (cand-834a, nota centrului 20:53) + cele 61,5 ms · estimat gata: 22:30
+liber · terminat 2026-12-24 21:20 (sesiunea 500) · următorul pas: rândurile OS pentru M-1c întreg și M-1b pe drumul #513; verdictele probelor NaN (a) / (b); M-2, VITEZA nr. 5 / 4, K2, K5, DP: legarea / proba în OS
