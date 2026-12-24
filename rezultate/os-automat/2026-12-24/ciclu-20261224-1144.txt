@@ -1,0 +1,24 @@
+== ciclu de test din hub: raport Cyber Universe OS ==
+comanda: Q-23 (ciclu-test cand-801n)
+nucleu: cyber-universe 0.1.0 (cyber-gpu f4cc9ec)
+ora: 2026-12-24 11:44:03
+CICLU ESUAT: lista taiata (pana, blocare sau repornire): lista nu cere reluarea (`reia N`)
+-- raportul listei: /usb/auto/raport-20261224-1029.txt
+== bucla automata: raport Cyber Universe OS ==
+lista: /usb/auto/teste.txt
+nucleu: cyber-universe 0.1.0 (cyber-gpu 253b531)
+/usb/VERSIUNE: commit 1017dd39e4bf2ee9fd78be25e01529a6b4263b6c
+pornit: 2026-12-24 10:29:21 · ceasul de siguranta: 60 min
+dupa lista: OS-ul ramane pornit, fara repornire (`ramai`, C-198 3.2)
+oprire de urgenta: activa (hub live/urgenta.md, la ~2 min) · ore-max: -
+
+== [1/1] test-placa --ram-vram --stare-ram ==
+== heap inainte: 45446 / 61148 KiB (limita 8192 MiB) ==
+auto: agent veghe pornit in fundal (id 46): cifrele in hub la ~2 min, rezumatul lui Claude la ~10 min si la orice abatere
+in lucru (inceput): test-placa --ram-vram --stare-ram (de la 2026-12-24 10:29:22; randurile `pe parcurs` de mai jos vin cat ruleaza, restul la sfarsit)
+
+== INTRERUPT ==
+rularea nu a terminat (ceasul de siguranta sau o blocare); comanda de mai sus marcata `in lucru` nu s-a incheiat.
+gasit la pornirea din 2026-12-24 11:43:57; lista redenumita, nu se reia.
+dupa intrerupere: OS-ul ramane pornit (`ramai`), fara repornire
+
