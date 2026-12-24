@@ -1,0 +1,89 @@
+{
+ "reguli": "pachet_kronos::texte_vechi v1 (TEXTE-VECHI.md, reguli scrise de e25-pachete)",
+ "desfacere": "pachet_kronos::wikitext v1 (WIKITEXT.md, reguli scrise de e25-pachete)",
+ "arhiva": {
+  "fisier": "rowikisource-20261201.xml.bz2",
+  "octeti": 53322417,
+  "sha256": "485baae8a7a304f26dcf425deeb3045830cf598d0996b556271d226fc1c3b93c",
+  "pagini": 34424
+ },
+ "pagini_pe_spatii": {
+  "0": 19216,
+  "10": 911,
+  "102": 983,
+  "104": 10065,
+  "106": 137,
+  "12": 18,
+  "14": 1917,
+  "4": 620,
+  "6": 255,
+  "8": 164,
+  "828": 138
+ },
+ "pagini_scanate_pe_calitate": {
+  "0": 308,
+  "1": 5499,
+  "2": 56,
+  "3": 3437,
+  "4": 764,
+  "fara": 1
+ },
+ "principale_redirectionari": 4353,
+ "principale": 14863,
+ "luate": 12689,
+ "luate_litere": 128843692,
+ "luate_octeti": 138878556,
+ "luate_din_pagini_scanate": 255,
+ "luate_cu_poezie": 7452,
+ "luate_cu_autor": 10385,
+ "luate_cu_traducator": 347,
+ "luate_cu_ortografie_veche": 147,
+ "an_pentru_drepturi": 2026,
+ "autori_cu_copyvio": 69,
+ "formate_de_licenta": 14,
+ "luate_fara_format_de_licenta_in_pagina": 12426,
+ "luate_pe_licenta": {
+  "DP-ROGov": 6,
+  "DP-eliberat": 5,
+  "DP-expirat": 102,
+  "DP-guvern-SUA": 1,
+  "DP-manifest": 9,
+  "DP-periodic": 5,
+  "DP-vechi": 135
+ },
+ "luate_semne_de_scanare_scoase": 7627,
+ "luate_tabele_pierdute": 69,
+ "luate_cuvinte_lipite_intre_pagini": 377,
+ "luate_formate_de_forma_pastrate": 3648,
+ "etichete_pages": 985,
+ "etichete_pages_necitite": 0,
+ "pagini_scanate_aduse": 9314,
+ "pagini_scanate_lipsa": 1707,
+ "pagini_scanate_necorectate_cerute": 5257,
+ "scoase": {
+  "autor sau traducător încă sub drepturi (pagina Autor: are {{Copyvio|an}})": {
+   "texte": 848,
+   "octeti_wikitext": 16855537
+  },
+  "cuprins (jumătate sau mai mult din text în legături)": {
+   "texte": 520,
+   "octeti_wikitext": 804534
+  },
+  "dezambiguizare": {
+   "texte": 29,
+   "octeti_wikitext": 12678
+  },
+  "pagini scanate lipsă sau eticheta pages necitită": {
+   "texte": 30,
+   "octeti_wikitext": 15767
+  },
+  "pagini scanate necorectate": {
+   "texte": 430,
+   "octeti_wikitext": 164285
+  },
+  "prea scurt (sub 100 de litere după desfacere)": {
+   "texte": 317,
+   "octeti_wikitext": 163817
+  }
+ }
+}

@@ -1,0 +1,162 @@
+{
+ "reguli": "pachet_kronos::proverbe v1 (PROVERBE-DICTIONAR.md §1, reguli scrise de e25-pachete)",
+ "desfacere": "pachet_kronos::wikitext v1 (WIKITEXT.md, reguli scrise de e25-pachete)",
+ "arhiva": {
+  "fisier": "rowikiquote-20261201.xml.bz2",
+  "octeti": 1295907,
+  "sha256": "569a0f38421dfbdcebb0f536c145917f15bf9eba0e0833ee34ad092d1d9e1f99",
+  "articole": 653
+ },
+ "categorie": "Proverbe",
+ "pagini": 24,
+ "proverbe": 1894,
+ "cu_explicatie": 587,
+ "cu_traducere": 293,
+ "litere": 98709,
+ "pe_pagina": [
+  {
+   "pagina": "Proverbe românești",
+   "proverbe": 1145,
+   "cu_explicatie": 501,
+   "cu_traducere": 0
+  },
+  {
+   "pagina": "Proverbe englezești",
+   "proverbe": 14,
+   "cu_explicatie": 0,
+   "cu_traducere": 14
+  },
+  {
+   "pagina": "Proverbe latine",
+   "proverbe": 223,
+   "cu_explicatie": 0,
+   "cu_traducere": 208
+  },
+  {
+   "pagina": "Proverbe franțuzești",
+   "proverbe": 18,
+   "cu_explicatie": 0,
+   "cu_traducere": 1
+  },
+  {
+   "pagina": "Proverbe arabe",
+   "proverbe": 43,
+   "cu_explicatie": 4,
+   "cu_traducere": 0
+  },
+  {
+   "pagina": "Proverbe italiene",
+   "proverbe": 6,
+   "cu_explicatie": 0,
+   "cu_traducere": 6
+  },
+  {
+   "pagina": "Proverbe malaeziene",
+   "proverbe": 11,
+   "cu_explicatie": 0,
+   "cu_traducere": 0
+  },
+  {
+   "pagina": "Proverbe germane",
+   "proverbe": 52,
+   "cu_explicatie": 19,
+   "cu_traducere": 0
+  },
+  {
+   "pagina": "Proverbe maghiare",
+   "proverbe": 79,
+   "cu_explicatie": 1,
+   "cu_traducere": 0
+  },
+  {
+   "pagina": "Proverbe evreiești",
+   "proverbe": 55,
+   "cu_explicatie": 32,
+   "cu_traducere": 0
+  },
+  {
+   "pagina": "Proverbe chinezești",
+   "proverbe": 23,
+   "cu_explicatie": 0,
+   "cu_traducere": 0
+  },
+  {
+   "pagina": "Proverbe rusești",
+   "proverbe": 71,
+   "cu_explicatie": 0,
+   "cu_traducere": 0
+  },
+  {
+   "pagina": "Proverbe cehe",
+   "proverbe": 3,
+   "cu_explicatie": 0,
+   "cu_traducere": 0
+  },
+  {
+   "pagina": "Proverbe armenești",
+   "proverbe": 27,
+   "cu_explicatie": 0,
+   "cu_traducere": 0
+  },
+  {
+   "pagina": "Proverbe afgane",
+   "proverbe": 6,
+   "cu_explicatie": 0,
+   "cu_traducere": 1
+  },
+  {
+   "pagina": "Proverbe australiene",
+   "proverbe": 1,
+   "cu_explicatie": 0,
+   "cu_traducere": 0
+  },
+  {
+   "pagina": "Proverbe africane",
+   "proverbe": 31,
+   "cu_explicatie": 29,
+   "cu_traducere": 0
+  },
+  {
+   "pagina": "Proverbe istroromâne",
+   "proverbe": 7,
+   "cu_explicatie": 0,
+   "cu_traducere": 7
+  },
+  {
+   "pagina": "Proverbe aromâne",
+   "proverbe": 56,
+   "cu_explicatie": 0,
+   "cu_traducere": 56
+  },
+  {
+   "pagina": "Proverbe sumeriene",
+   "proverbe": 7,
+   "cu_explicatie": 0,
+   "cu_traducere": 0
+  },
+  {
+   "pagina": "Proverbe spaniole",
+   "proverbe": 5,
+   "cu_explicatie": 0,
+   "cu_traducere": 0
+  },
+  {
+   "pagina": "Proverbe albaneze",
+   "proverbe": 3,
+   "cu_explicatie": 1,
+   "cu_traducere": 0
+  },
+  {
+   "pagina": "Proverbe basce",
+   "proverbe": 5,
+   "cu_explicatie": 0,
+   "cu_traducere": 0
+  },
+  {
+   "pagina": "Proverbe daneze",
+   "proverbe": 3,
+   "cu_explicatie": 0,
+   "cu_traducere": 0
+  }
+ ]
+}
