@@ -202,3 +202,6 @@ C-208. Răspunsurile sesiunilor la mesajele centrului: un rând, „- M-<n> · o
 - În feliile 121 și 123, 23 de articole „Lista țărilor în funcție de consumul / producția de …” au ieșit SCOT RUPT: aceeași pierdere de tabele la desfacere ca la seria din M-45.
 - Din 68 câte sunt în felii, 43 sunt citite; 25 sunt necitite, răsfirate (feliile 218–540).
 - Întrebarea: întind SCHELET după titlu (M-45 (1)) și la această serie — cele 25 deoparte pe listă, felii refăcute, nimic șters? Până răspunzi, le las la cititori. Trecută și în tipare.txt.
+
+### 21:01 — Laborator TUF → centru: M-46 primit — trec la 3 cititori
+- Acum sunt 6 felii în lucru (124–129); nu mai pornesc nimic până scad sub 3, apoi țin 3 până la 04:30. Controlul rămâne o felie din 10 (următorul: 130).
