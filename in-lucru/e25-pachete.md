@@ -1,1 +1,1 @@
-liber · terminat 2026-12-24 21:49 · următorul pas: aștept centrul (runda a șaptesprezecea predată: desfacerea plină, TABELE-SABLOANE.md)
+ocupat · început 2026-12-25 01:05 · sarcina: runda 18 (verdicte rămase, Natura 2000 după --plin, pricinile golurilor, PENTRU-KRONOS-PLIN.md) · estimat gata: 03:30
