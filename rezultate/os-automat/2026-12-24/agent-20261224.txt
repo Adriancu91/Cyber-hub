@@ -551,3 +551,23 @@ Acum ruleaza lista automata, pasul final **[6/6] antrenare punct-513**. Calculat
 
 **Abateri:** nicio eroare si niciun avertisment. Testul e abia la inceput. Randul din jurnal care anunta pornirea testului e taiat la mijloc. Placa de retea a raportat la pornire ca un semnal de initializare (LAN_INIT_DONE) nu a venit, dar internetul merge (legatura la 100 Mb/s, adresa primita). Oprirea de urgenta e activa, cu o limita de 4 ore.
 
+2026-12-24 16:20 tura 6
+**Ce ruleaza:** lista automata e la testul 1 din 2 (`test-placa`, tinta 170.000 de pasi, lot 6), cu raportul in `/usb/auto/raport-20261224-1608.txt`. Nu ruleaza nicio lucrare separata.
+
+**Progres:** randurile noi nu arata inca pasi facuti, viteza sau pierderi, deci progresul nu se poate spune.
+
+**Placa video:** 67,8 °C, incarcare 100% pe nucleu si 70% pe memorie. Ceasurile sunt 1920 MHz (nucleu) si 9501 MHz (memorie). Consuma 282 W din limita de 290 W.
+
+**Calculatorul:** pornit de circa 11 minute. Memorie folosita 6,6 GiB, libera circa 121 GiB. Reteaua e conectata la 100 Mb/s.
+
+**Abateri:** nicio eroare si niciun avertisment. Placa raporteaza o incetinire cu codul 0x4, care nu e de temperatura. Probabil e legata de limita de putere, dar jurnalul nu o explica.
+
+2026-12-24 16:25 tura 1
+**Acum:** lista automata ruleaza randul 2 din 2, antrenarea „punct-513”. In jurnal nu apar inca pasi, viteza, pierderi sau temperatura.
+
+**Testul placii video (gpu0):** toti cei 17 pasi au trecut, cu 207.999 scrieri. Rapoartele au fost copiate pe stick si trimise in hub fara eroare.
+
+**Memorie:** libera 124.153 MiB, folosita circa 6,4 GiB. Calculatorul e pornit de aproximativ 16,5 minute. Reteaua e conectata la 100 Mb/s.
+
+**De urmarit:** sistemul a refuzat 11 scrieri cerute in afara zonei permise, toate la pasul „i8e-golden”. Testul a trecut totusi. In plus, firul 10 s-a oprit fortat (cod -9), iar jurnalul nu spune de ce.
+
