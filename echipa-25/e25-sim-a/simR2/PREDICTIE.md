@@ -1,4 +1,4 @@
-# SIM-R2 · Felia repetată — PREDICȚIA (scrisă 24 dec 2026, ~09:10, înaintea oricărei cifre a brațelor)
+# SIM-R2 · Felia repetată — PREDICȚIA (scrisă 24 dec 2026, 08:50, înaintea oricărei cifre a brațelor)
 
 **SIMULARE pe procesor**, model mic 4 × 256 (ca la SIM-R), aceeași mașină, brațele pe rând. Cerut de centru în nota din
 `SARCINA.md` (24 dec, 05:18): cazul lui Kronos — 10 % din fiecare lot dintr-un text mic repetat de ~16 ori, restul text proaspăt.
