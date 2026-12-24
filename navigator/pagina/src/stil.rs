@@ -26,6 +26,9 @@ struct Rule {
     registered: Option<Rc<Registered>>,
     /// The conditions of the `@container` rules around it.
     when: Option<Rc<When>>,
+    /// The cascade layer it is in, its full name (`a.b`); "" = in none. A rule with the pseudo `"\u{2}"` only says that the
+    /// layer is there (`@layer a, b;`).
+    layer: Rc<str>,
 }
 /// A custom property described by `@property` or by `CSS.registerProperty` (CSS Properties and Values API 1, 3 and 4).
 #[derive(Debug)]
@@ -49,9 +52,18 @@ enum Place {
 /// A rule that an element matches: how strongly, in which sheet, which one.
 type Found = ((u32, (u32, u32, u32)), Rc<Vec<Rule>>, usize);
 /// A rule of a tree around wins over one from inside, and the other way round with `!important` (CSS Cascade 5, 6.1).
+/// `at.0` = the tree (0 inner, 1 own, 2 around) × 10 000 + the rank of the cascade layer (`UNLAYERED` = in none, the
+/// strongest); with `!important` both orders turn round (CSS Cascade 5, 6.4).
 fn strength(at: (u32, (u32, u32, u32)), important: bool) -> (u32, u32, u32) {
-    let (layer, w) = at;
-    ((if important { 2 - layer } else { layer }) * 100_000 + w.0, w.1, w.2)
+    let (place, w) = at;
+    let (tree, layer) = (place / 10_000, (place % 10_000).min(UNLAYERED));
+    let level = if important { (2 - tree.min(2)) * 10_000 + (UNLAYERED - layer) } else { tree * 10_000 + layer };
+    (level * 1000 + w.0.min(999), w.1, w.2)
+}
+/// The rank of what is in no cascade layer.
+const UNLAYERED: u32 = 9_999;
+fn rank(ranks: &BTreeMap<Rc<str>, u32>, layer: &Rc<str>) -> u32 {
+    if layer.is_empty() { UNLAYERED } else { ranks.get(layer).copied().unwrap_or(UNLAYERED) }
 }
 /// (the sheet, its rules), the last ones used.
 #[derive(Default, Clone)]
@@ -107,6 +119,8 @@ pub(crate) struct Styles {
     registering: bool,
     /// Some sheet has had `@container`: only then are containers asked.
     containing: bool,
+    /// The ranks of the cascade layers of the last lists of sheets (CSS Cascade 5, 6.4.4).
+    ranks: Vec<(Rc<Vec<Rc<Vec<Rule>>>>, Rc<BTreeMap<Rc<str>, u32>>)>,
     /// Container units of a pseudo-element: its element may be the container.
     cq_itself: bool,
     /// How far scroll-state containers can still scroll (top, right, bottom, left), from the last layout.
@@ -860,16 +874,51 @@ pub(crate) fn media(list: &str, view: (f64, f64)) -> bool {
 }
 
 fn rules(t: &str, out: &mut Vec<Rule>, view: (f64, f64)) {
-    rules_in(t, "", false, out, 0, view, &mut Namespaces::default(), &None);
+    rules_in(t, "", false, out, 0, view, &mut Namespaces::default(), &None, &Rc::from(""));
+}
+/// Anonymous layers are each a layer of their own.
+static ANONYMOUS: core::sync::atomic::AtomicU32 = core::sync::atomic::AtomicU32::new(0);
+/// A layer name of `@layer` (`a.b`, idents without spaces); `None` = not valid.
+fn layer_name(t: &str) -> Option<&str> {
+    let t = t.trim();
+    (!t.is_empty() && t.split('.').all(|w| is_ident(w) && !is_wide(w) && !w.eq_ignore_ascii_case("default"))).then_some(t)
+}
+/// Under the layer `above`, the layer `name`.
+fn sub_layer(above: &str, name: &str) -> Rc<str> {
+    if above.is_empty() { Rc::from(name) } else { Rc::from(format!("{above}.{name}").as_str()) }
+}
+/// A rule that says that a layer is there.
+fn layer_mark(out: &mut Vec<Rule>, layer: Rc<str>, spaces: &Namespaces) {
+    if let Ok(l) = selectors::read(":not(*)", spaces, false, false) {
+        for on in l.each() {
+            out.push(Rule { weight: on.weight(), on, place: Place::Here, pseudo: "\u{2}".into(), decls: Rc::default(), starting: false, registered: None, when: None, layer: layer.clone() });
+        }
+    }
+}
+/// `@layer a, b;` statements in a piece of text between rules.
+fn layer_statements(t: &str, out: &mut Vec<Rule>, spaces: &Namespaces, layer: &Rc<str>) {
+    for st in cut(t, ';') {
+        let st = st.trim();
+        let Some(names) = st.strip_prefix("@layer").filter(|r| r.starts_with(|c: char| c.is_ascii_whitespace())) else { continue };
+        let names: Option<Vec<&str>> = cut(names, ',').into_iter().map(layer_name).collect();
+        for n in names.into_iter().flatten() {
+            layer_mark(out, sub_layer(layer, n), spaces);
+        }
+    }
 }
 /// `above` = the selector of the rule around them.
-fn rules_in(t: &str, above: &str, starting: bool, out: &mut Vec<Rule>, depth: u32, view: (f64, f64), spaces: &mut Namespaces, when: &Option<Rc<When>>) {
+#[allow(clippy::too_many_arguments)]
+fn rules_in(t: &str, above: &str, starting: bool, out: &mut Vec<Rule>, depth: u32, view: (f64, f64), spaces: &mut Namespaces, when: &Option<Rc<When>>, layer: &Rc<str>) {
     if depth > 8 {
         return;
     }
     let mut rest = t;
     while let Some(open) = cut(rest, '{').first().map(|h| h.len()).filter(|n| *n < rest.len()) {
         let head = rest[..open].rsplit(';').next().unwrap_or("").trim();
+        if rest[..open].contains("@layer") {
+            let before = &rest[..open];
+            layer_statements(&before[..before.len() - before.rsplit(';').next().unwrap_or("").len()], out, spaces, layer);
+        }
         if depth == 0 && rest[..open].contains("@namespace") {
             cut(&rest[..open], ';').into_iter().for_each(|t| namespace(t.trim(), spaces));
         }
@@ -887,20 +936,38 @@ fn rules_in(t: &str, above: &str, starting: bool, out: &mut Vec<Rule>, depth: u3
             Some(Some(conditions)) => Some(Rc::new(When { conditions, above: when.clone() })),
             _ => when.clone(),
         };
-        if start || queried || head.starts_with("@layer") || head.strip_prefix("@media").is_some_and(|m| media(m, view)) {
+        // (A layer block: named, or a layer of its own; a wrong name drops it.)
+        let layered = head.strip_prefix("@layer").filter(|r| r.is_empty() || r.starts_with(|c: char| c.is_ascii_whitespace())).map(|r| {
+            if r.trim().is_empty() {
+                Some(sub_layer(layer, &format!("\u{0}{}", ANONYMOUS.fetch_add(1, core::sync::atomic::Ordering::Relaxed))))
+            } else {
+                layer_name(r).map(|n| sub_layer(layer, n))
+            }
+        });
+        if matches!(layered, Some(None)) {
+            continue;
+        }
+        let in_layer = match &layered {
+            Some(Some(l)) => {
+                layer_mark(out, l.clone(), spaces);
+                l.clone()
+            }
+            _ => layer.clone(),
+        };
+        if start || queried || layered.is_some() || head.strip_prefix("@media").is_some_and(|m| media(m, view)) {
             if above.is_empty() {
-                rules_in(body, "", starting || start, out, depth + 1, view, spaces, &inner);
+                rules_in(body, "", starting || start, out, depth + 1, view, spaces, &inner, &in_layer);
             } else {
                 let mut t = String::from(above);
                 t.push('{');
                 t.push_str(body);
                 t.push('}');
-                rules_in(&t, "", starting || start, out, depth + 1, view, spaces, &inner);
+                rules_in(&t, "", starting || start, out, depth + 1, view, spaces, &inner, &in_layer);
             }
         } else if let Some(name) = head.strip_prefix("@property") {
             if let (Some(r), Ok(l)) = (registered_rule(name, body), selectors::read(":not(*)", spaces, false, false)) {
                 for on in l.each() {
-                    out.push(Rule { weight: on.weight(), on, place: Place::Here, pseudo: "\u{1}".into(), decls: Rc::default(), starting, registered: Some(r.clone()), when: None });
+                    out.push(Rule { weight: on.weight(), on, place: Place::Here, pseudo: "\u{1}".into(), decls: Rc::default(), starting, registered: Some(r.clone()), when: None, layer: layer.clone() });
                 }
             }
         } else if !head.starts_with('@') {
@@ -930,13 +997,16 @@ fn rules_in(t: &str, above: &str, starting: bool, out: &mut Vec<Rule>, depth: u3
                     if own.iter().any(|t| !t.after.is_empty()) {
                         pseudo.push_str(":only-child");
                     }
-                    out.push(Rule { weight: on.weight(), on, place, pseudo, decls: decls.clone(), starting, registered: None, when: when.clone() });
+                    out.push(Rule { weight: on.weight(), on, place, pseudo, decls: decls.clone(), starting, registered: None, when: when.clone(), layer: layer.clone() });
                 }
             }
             if !more.is_empty() {
-                rules_in(&more, head, starting, out, depth + 1, view, spaces, when);
+                rules_in(&more, head, starting, out, depth + 1, view, spaces, when, layer);
             }
         }
+    }
+    if rest.contains("@layer") {
+        layer_statements(rest, out, spaces, layer);
     }
 }
 
@@ -1116,10 +1186,12 @@ impl Styles {
         // (The inner trees first: at the same strength the later one wins.)
         if let Some(inner) = self.hosts.get(&el).copied() {
             let cx = seen(Some((inner, el)));
-            for s in self.sheets(p, inner).iter() {
+            let list = self.sheets(p, inner);
+            let ranks = self.ranks_of(&list);
+            for s in list.iter() {
                 for (i, r) in s.iter().enumerate().filter(|r| r.1.place == Place::Here && wanted(r.1)) {
                     if r.on.matches(p, el, &cx) && self.allowed(p, el, r) {
-                        l.push(((0, r.weight), s.clone(), i));
+                        l.push(((rank(&ranks, &r.layer), r.weight), s.clone(), i));
                     }
                 }
             }
@@ -1127,19 +1199,23 @@ impl Styles {
         if !self.hosts.is_empty() && let Some(slot) = self.slot(p, el) {
             let home = top(slot);
             let (cx, out) = (seen(self.roots.get(&home).map(|h| (home, *h))), seen(None));
-            for s in self.sheets(p, home).iter() {
+            let list = self.sheets(p, home);
+            let ranks = self.ranks_of(&list);
+            for s in list.iter() {
                 for (i, r) in s.iter().enumerate().filter(|r| r.1.place == Place::Slotted && wanted(r.1)) {
                     if r.on.matches(p, slot, &cx) && r.on.tail().first().and_then(|t| t.slotted.as_ref()).is_some_and(|a| a.matches(p, el, &out)) && self.allowed(p, el, r) {
-                        l.push(((0, r.weight), s.clone(), i));
+                        l.push(((rank(&ranks, &r.layer), r.weight), s.clone(), i));
                     }
                 }
             }
         }
         let cx = seen(host.map(|h| (root, h)));
-        for s in self.sheets(p, root).iter() {
+        let list = self.sheets(p, root);
+        let ranks = self.ranks_of(&list);
+        for s in list.iter() {
             for (i, r) in s.iter().enumerate().filter(|r| r.1.place == Place::Here && wanted(r.1)) {
                 if r.on.matches(p, el, &cx) && self.allowed(p, el, r) {
-                    l.push(((1, r.weight), s.clone(), i));
+                    l.push(((10_000 + rank(&ranks, &r.layer), r.weight), s.clone(), i));
                 }
             }
         }
@@ -1147,16 +1223,56 @@ impl Styles {
             let mine: Vec<&str> = attr(p, el, "part").unwrap_or("").split_ascii_whitespace().collect();
             let home = top(h);
             let cx = seen(self.roots.get(&home).map(|h| (home, *h)));
-            for s in self.sheets(p, home).iter() {
+            let list = self.sheets(p, home);
+            let ranks = self.ranks_of(&list);
+            for s in list.iter() {
                 for (i, r) in s.iter().enumerate().filter(|r| r.1.place == Place::Part && wanted(r.1)) {
                     let fits = r.on.tail().first().is_some_and(|t| t.parts.iter().flatten().all(|n| mine.contains(&n.as_str())) && t.after.iter().all(|s: &Simple| s.matches(p, el, &cx)));
                     if fits && r.on.matches(p, h, &cx) && self.allowed(p, el, r) {
-                        l.push(((2, r.weight), s.clone(), i));
+                        l.push(((20_000 + rank(&ranks, &r.layer), r.weight), s.clone(), i));
                     }
                 }
             }
         }
         l
+    }
+    /// The ranks of the layers of a list of sheets: the order in which they first appear, the sub-layers of a layer before
+    /// what it says itself (CSS Cascade 5, 6.4.4).
+    fn ranks_of(&mut self, list: &Rc<Vec<Rc<Vec<Rule>>>>) -> Rc<BTreeMap<Rc<str>, u32>> {
+        if let Some(r) = self.ranks.iter().find(|r| Rc::ptr_eq(&r.0, list)) {
+            return r.1.clone();
+        }
+        let mut path: BTreeMap<Rc<str>, Vec<u32>> = BTreeMap::new();
+        let mut kids: BTreeMap<String, u32> = BTreeMap::new();
+        for r in list.iter().flat_map(|s| s.iter()).filter(|r| !r.layer.is_empty()) {
+            if path.contains_key(&r.layer) {
+                continue;
+            }
+            let parts: Vec<&str> = r.layer.split('.').collect();
+            for i in 0..parts.len() {
+                let name: Rc<str> = Rc::from(parts[..=i].join(".").as_str());
+                if path.contains_key(&name) {
+                    continue;
+                }
+                let parent = parts[..i].join(".");
+                let n = kids.entry(parent.clone()).or_insert(0);
+                let mut p = path.get(parent.as_str()).cloned().unwrap_or_default();
+                p.push(*n);
+                *n += 1;
+                path.insert(name, p);
+            }
+        }
+        let mut names: Vec<(Vec<u32>, Rc<str>)> = path.into_iter().map(|(n, mut p)| {
+            p.push(u32::MAX);
+            (p, n)
+        }).collect();
+        names.sort();
+        let ranks: Rc<BTreeMap<Rc<str>, u32>> = Rc::new(names.into_iter().enumerate().map(|(i, (_, n))| (n, (i as u32).min(UNLAYERED - 1))).collect());
+        if self.ranks.len() >= 8 {
+            self.ranks.remove(0);
+        }
+        self.ranks.push((list.clone(), ranks.clone()));
+        ranks
     }
     /// Forgets what was remembered of another moment.
     pub fn anew(&mut self) {
@@ -1635,12 +1751,22 @@ impl Styles {
         if branches.iter().any(|(c, v)| !crate::inlocuire::well_formed(v) || !crate::inlocuire::well_formed(c) || c.trim().is_empty()) {
             return None;
         }
+        // (Conditions that read what came from an attribute taint what the `if()` gives: CSS Values 5, 7.7.2.)
+        let mut taint = false;
         for (c, v) in branches {
             let Some(c) = self.with_variables(p, el, c) else { continue };
-            let Some(c) = crate::inlocuire::condition(&crate::inlocuire::clean(&c)) else { continue };
+            taint |= crate::inlocuire::tainted(&c);
+            let c = crate::inlocuire::clean(&c);
+            for name in c.split(|ch: char| !(ch.is_alphanumeric() || ch == '-' || ch == '_' || !ch.is_ascii())).filter(|w| w.starts_with("--") && w.len() > 2) {
+                if !taint && !self.resolving.iter().any(|r| r.0 == el && r.1 == name) {
+                    taint |= self.look(p, el, name, false).is_some_and(|x| crate::inlocuire::tainted(&x));
+                }
+            }
+            let Some(c) = crate::inlocuire::condition(&c) else { continue };
             if self.if_holds(p, el, &c) {
                 let v = v.trim_start();
-                return self.with_variables(p, el, v);
+                let x = self.with_variables(p, el, v);
+                return if taint { x.map(|x| crate::inlocuire::taint_whole(format!("{}{x}", crate::inlocuire::TAINT_IN))) } else { x };
             }
         }
         Some(String::new())
@@ -2057,7 +2183,9 @@ impl Styles {
                         for d in r.decls.iter().filter(|d| d.0 == asked || d.0 == alias) {
                             let w = (d.2, false, strength(from, d.2));
                             before &= !core::ptr::eq(d.1.as_str(), at);
-                            if (w < bound || (w == bound && before)) && under.as_ref().is_none_or(|b| w >= b.0) {
+                            // (From a layer below, or of another importance.)
+                            let below = bound.1 || w.0 != bound.0 || w.2.0 / 1000 < bound.2.0 / 1000;
+                            if below && (w < bound || (w == bound && before)) && under.as_ref().is_none_or(|b| w >= b.0) {
                                 under = Some((w, &d.1));
                             }
                         }

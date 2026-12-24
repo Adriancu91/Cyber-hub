@@ -797,6 +797,41 @@ function grammarOf(k) {
  * what goes without saying; `light-dark()` of two images. null = wrong. What is not checked here stays as it is. */
 const GRADIENT_NAME = /^((?:repeating-)?(linear|radial|conic)-gradient)\(/i;
 const GRADIENT_WORDS = /^(?:to|at|in|from|top|left|right|bottom|center|circle|ellipse|closest-side|farthest-side|closest-corner|farthest-corner|none|shorter|longer|increasing|decreasing|hue|x-start|x-end|y-start|y-end)$/i;
+/** `image-set()` as it is written back (CSS Images 4, 2.2): each option an image or a string (as `url()`), then a resolution
+ * (`1x` if none) and `type()`, in that order; `-webkit-image-set()` is the same function. null = wrong. */
+function imageSetChecked(t, image, el = null) {
+  if (/light-dark\(/i.test(t)) return null;
+  const args = layersOf(cssParts(t.slice(t.indexOf('(') + 1, -1)) ?? []);
+  if (args === null || args.length === 0) return null;
+  const out = [];
+  for (const a of args) {
+    if (a.length === 0 || a.length > 3) return null;
+    const [kind, text] = cssPart(a[0]);
+    const img = kind === 'string' ? `url(${text})` : kind === 'url' ? text : kind === 'image' && !/^(?:-webkit-)?image-set\(/i.test(a[0]) ? image(a[0]) : null;
+    if (img === null) return null;
+    let res = null, type = null;
+    for (const p of a.slice(1)) {
+      if (/^type\(/i.test(p) && p.endsWith(')') && type === null) {
+        const inner = cssParts(p.slice(5, -1)) ?? [];
+        if (inner.length !== 1 || cssPart(inner[0])[0] !== 'string') return null;
+        type = `type(${cssPart(inner[0])[1]})`;
+        continue;
+      }
+      if (res !== null) return null;
+      const [k, x] = cssPart(p);
+      if (k === 'other' && /^[\d.+-]/.test(x) && /(?:x|dppx|dpi|dpcm)$/i.test(x)) {
+        if (parseFloat(x) < 0) return null;
+        res = lower(x);
+      } else if (k === 'math' && /(?:x|dppx|dpi|dpcm)\b/i.test(p)) res = x;
+      else return null;
+    }
+    // (As computed, for an element: the gradients worked out, the resolution in `dppx`.)
+    const shown = el !== null && GRADIENT_NAME.test(img) ? gradientComputed(el, img) ?? img : img;
+    const r = el === null || res === null || /^[a-z-]+\(/i.test(res) ? res ?? (el === null ? '1x' : '1dppx') : imageSetComputed(el, ` ${res}`).trim();
+    out.push([shown, r, type].filter((x) => x !== null).join(' '));
+  }
+  return `image-set(${out.join(', ')})`;
+}
 function imageChecked(t) {
   if (/\b(?:var|env|attr)\(/i.test(t)) return t;
   const isColor = (p) => !GRADIENT_WORDS.test(p) && (p[0] === '#' || COLOR_FN.test(p) || (/^[a-z-]+$/i.test(p) && cssColor(p) !== null));
@@ -807,7 +842,7 @@ function imageChecked(t) {
     const x = args.map(([p]) => (lower(p) === 'none' ? 'none' : image(p)));
     return x.includes(null) ? null : `light-dark(${x.join(', ')})`;
   }
-  if (/^image-set\(/i.test(t)) return /light-dark\(/i.test(t) ? null : t;
+  if (/^(?:-webkit-)?image-set\(/i.test(t)) return imageSetChecked(t, image);
   if (/^cross-fade\(/i.test(t)) {
     const args = layersOf(cssParts(t.slice(11, -1)) ?? []);
     if (args === null) return null;

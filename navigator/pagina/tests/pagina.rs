@@ -4047,7 +4047,8 @@ fn tree_counting() {
 #[test]
 fn variables_later() {
     // CSS Variables 1–2: a shorthand with `var()` is taken apart when its variables are known; a cycle makes its custom
-    // properties invalid (no fallback for them); `revert-layer` left by the variables rolls back; `{}` around a fallback.
+    // properties invalid (no fallback for them); `revert-layer` left by the variables rolls back (to the layer below: in the
+    // same layer, `aa` does not count, CSS Cascade 5); `{}` around a fallback.
     run(|| {
         let mut tree = Arbore::new(true);
         tree.world.url = "https://exemplu.ro/pagina.html".into();
@@ -4066,7 +4067,7 @@ fn variables_later() {
         );
         let mut p = Page::new(tree, Limits { max_steps: 100_000_000, ..Limits::default() }).expect("the prelude runs");
         p.load();
-        assert_eq!(lines(&mut p), ["11px 3px 7px", "[\"\",\"\",\"ok\"] rgb(1, 2, 3)", "aa"]);
+        assert_eq!(lines(&mut p), ["11px 3px 7px", "[\"\",\"\",\"ok\"] rgb(1, 2, 3)", ""]);
     });
 }
 
@@ -4435,4 +4436,24 @@ fn revert_rule() {
     let mut p = styled("<style>#d { color: green } #d { color: red; color: revert-rule } #e { color: green } #e { --k: 1; color: if(style(--k: 2): red; else: revert-rule) } #f { color: red; color: revert-rule }</style>\
         <div id=d></div><div id=e></div><div id=f></div><script>console.log(getComputedStyle(d).color, getComputedStyle(e).color, getComputedStyle(f).color, CSS.supports('color', 'revert-rule'))</script>");
     assert_eq!(lines(&mut p), ["rgb(0, 128, 0) rgb(0, 128, 0) rgb(0, 0, 0) true"]);
+}
+
+#[test]
+fn image_sets() {
+    // `image-set()` written back and computed (CSS Images 4): strings as addresses, `1x` when nothing is said, `dppx`.
+    let mut p = styled("<div id=d></div><script>d.style.backgroundImage = \"-webkit-image-set('a.png', url(b.png) 192dpi type('image/png'))\"; \
+        console.log(d.style.backgroundImage); console.log(getComputedStyle(d).backgroundImage); d.style.backgroundImage = 'image-set(url(a.png) -1x)'; console.log(d.style.backgroundImage)</script>");
+    assert_eq!(lines(&mut p), ["image-set(url(\"a.png\") 1x, url(\"b.png\") 192dpi type(\"image/png\"))", "image-set(url(\"https://exemplu.ro/a.png\") 1dppx, url(\"https://exemplu.ro/b.png\") 2dppx type(\"image/png\"))", "image-set(url(\"a.png\") 1x, url(\"b.png\") 192dpi type(\"image/png\"))"]);
+}
+
+#[test]
+fn cascade_layers() {
+    // `@layer`: the order in which layers first appear, sub-layers below what their layer says itself, what is in no layer
+    // above all, `!important` the other way round, `revert-layer` to the layer below (CSS Cascade 5).
+    let mut p = styled("<style>@layer b, a; @layer a { #d { color: green } } @layer b { #d { color: red } } \
+        @layer { #e { color: green } @layer { #e { color: red } } } #f { color: green } @layer { #f#f { color: red } } \
+        @layer x { #g { color: green !important } } #g { color: red !important } @layer y { #h { color: green } } #h { color: revert-layer }</style>\
+        <div id=d></div><div id=e></div><div id=f></div><div id=g></div><div id=h></div><script>\
+        console.log(['d', 'e', 'f', 'g', 'h'].map((x) => getComputedStyle(document.getElementById(x)).color).join(' '))</script>");
+    assert_eq!(lines(&mut p), ["rgb(0, 128, 0) rgb(0, 128, 0) rgb(0, 128, 0) rgb(0, 128, 0) rgb(0, 128, 0)"]);
 }

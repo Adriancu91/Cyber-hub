@@ -790,6 +790,7 @@ function computedValue(el, k) {
     else if (k === 'paint-order' && v !== 'normal') v = longhandValue(k, v) ?? 'normal';
     // (CSSOM, "resolved value": the origins in pixels of the box, also while they move.)
     else if (k === 'transform-origin' || k === 'perspective-origin') { const [w, h] = unbentSize(el); v = originPx(v, w, h) ?? v; }
+    else if ((IMAGE_PROPS.has(k) || k === 'content') && /image-set\(/i.test(v)) v = addressesComputed(el, imageSetsComputed(el, v));
     else if (IMAGE_PROPS.has(k) && /gradient\(/i.test(v)) v = imagesComputed(el, v);
     else if ((k === 'box-shadow' || k === 'text-shadow') && v !== 'none') v = shadowComputed(el, v, k === 'box-shadow') ?? v;
     else if (k === 'background-clip') v = longhandValue(k, v) ?? v;
@@ -806,7 +807,7 @@ function computedValue(el, k) {
     else if (k === 'offset-rotate') { const l = lower(v).trim().split(/\s+/); if (l[0] === 'reverse' && (l.length === 1 || /^-?[\d.]+(?:e[+-]?\d+)?deg$/.test(l[1]))) v = `auto ${+((l.length === 1 ? 0 : parseFloat(l[1])) + 180).toFixed(6)}deg`; }
     else if (k === 'd' && v.startsWith('path(')) { const s = absolutePath(pathSteps(unquoted(v.slice(5, -1).trim()))); v = s.length === 0 ? 'none' : `path("${pathText(s)}")`; }
     // (An address as it was written: the page engine may leave it so.)
-    else if (v.includes('url(') && !k.startsWith('--')) v = v.replace(/url\("([^"\\]*)"\)/g, (all, u) => { if (u === '' || u[0] === '#' || /^[a-z][a-z\d+.-]*:/i.test(u)) return all; const full = hResolve(u, baseUrl(docState(el))); return full ? `url("${full}")` : all; });
+    else if (v.includes('url(') && !k.startsWith('--')) v = addressesComputed(el, v);
   }
  if (k.endsWith('opacity') && typeof v === 'string' && /^[+-]?[\d.]+%?$/.test(v)) return numText(inGrammar(k, grammarOf(k)?.words, readNumber(v))); if (typeof v === 'string' && v.includes('(') && !k.startsWith('--') && HAS_MATH.test(v)) { v = mathInside(v, true, SHORTHANDS.has(k) ? '' : k) ?? v; if (k.startsWith('animation-range')) v = computedMotion(k, v); } return v; }
 const styleAsNow = (el, k) => el.animated?.(el, k).get(k) ?? hStyle(el.id, k) ?? '';
@@ -2112,6 +2113,21 @@ function shadowComputed(el, v, box) {
 const IMAGE_PROPS = new Set(['background-image', 'mask-image', 'mask', 'border-image-source', 'mask-border-source', 'shape-outside', 'list-style-image']);
 const GRADIENT_FN = /^(?:repeating-)?(linear|radial|conic)-gradient\(/i;
 /** A list of images with their gradients as computed (CSS Images 3 and 4): what is not a gradient stays as it is. */
+/** The addresses of a value as computed: quoted, and whole when the page engine leaves them so. */
+const addressesComputed = (el, v) => v.replace(/url\(\s*([^"'()\s\\]+)\s*\)/gi, 'url("$1")').replace(/url\("([^"\\]*)"\)/g, (all, u) => { if (u === '' || u[0] === '#' || /^[a-z][a-z\d+.-]*:/i.test(u)) return all; const full = hResolve(u, baseUrl(docState(el))); return full ? `url("${full}")` : all; });
+/** Each `image-set()` of a value as computed (also when it came from `var()` or `attr()`): its options written back, the
+ * gradients worked out, the resolutions in `dppx`. */
+function imageSetsComputed(el, v) {
+  const items = layersOf(cssParts(v) ?? []);
+  if (items === null) return v;
+  const image = (p) => { const [type, text] = cssPart(p); return type === 'url' ? text : type === 'image' ? imageChecked(text) : null; };
+  return items.map((it) => it.map((p) => (/^(?:-webkit-)?image-set\(/i.test(p) && p.endsWith(')') ? imageSetChecked(p, image, el) ?? p : GRADIENT_FN.test(p) && p.endsWith(')') ? gradientComputed(el, p) ?? p : p)).join(' ')).join(', ');
+}
+/** The resolutions of `image-set()` as computed: in `dppx` (CSS Values 4: 96dpi = 2.54dpcm = 1dppx = 1x). */
+const imageSetComputed = (el, v) => v.replace(/(\s)([+-]?(?:\d+\.?\d*|\.\d+)(?:e[+-]?\d+)?)(x|dppx|dpi|dpcm)(?=[\s,)]|$)/gi, (all, sp, n, u) => {
+  const k = { x: 1, dppx: 1, dpi: 1 / 96, dpcm: 2.54 / 96 }[lower(u)];
+  return `${sp}${Math.max(0, +(+n * k).toPrecision(6))}dppx`;
+});
 function imagesComputed(el, v) {
   const items = layersOf(cssParts(v) ?? []);
   if (items === null) return v;
