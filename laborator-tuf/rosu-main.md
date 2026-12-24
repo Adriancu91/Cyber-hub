@@ -4,6 +4,8 @@ Scris de `laborator-tuf/ci/nota-rosu.sh` la fiecare rulare roșie a lui `main` (
 
 <!-- note -->
 
+## 2026-12-25 00:09 · `b04649d` · picat:  CANDIDAT PICAT: b04649d — verifica-rand (dupa 159 min 16 s) 
+
 ## 2026-12-24 06:30 · `3c98c06` · picat:  antrenare-copiaza-pachet kronos-gpu-argmax-top-d2 navigator-public  
 - `antrenare-copiaza-pachet`:
   - - MOTIV: timp depasit, oprit dupa 687s; texte gasite 23 din 29; ultimul rand: 'cyber> antrena'; liniste pe serial 614s; QEMU a avut 6s de procesor; incarcarea 1.0 pe 16 nuclee
