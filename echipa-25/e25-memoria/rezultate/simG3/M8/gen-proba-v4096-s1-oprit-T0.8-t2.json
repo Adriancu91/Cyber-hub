@@ -1,0 +1,26 @@
+{
+ "eticheta": "proba-v4096-s1-oprit-T0.8-t2",
+ "set": "proba",
+ "vocab": 4096,
+ "samanta_model": 1,
+ "brat": "oprit",
+ "regula": [
+  "oprit",
+  {}
+ ],
+ "temp": 0.8,
+ "samanta_trageri": 2,
+ "alfa": 4.0,
+ "lambda0": 0.4,
+ "raspunsuri": 200,
+ "simboluri": 96,
+ "ferestre": "i*6, i<200",
+ "sha256_tabel": "4183eb2be287708e1047f94df26901c876cd31251283a006ceb12cf02ba4dfc5",
+ "sha256_iesire": "1198f65a7ecc30156580fcac6547c40e1dfc3cedb88802367dc3b8fef591260d",
+ "sec": 182.4,
+ "torch": "2.16.0+cpu",
+ "fire": 2,
+ "straturi": 8,
+ "parte_pasi_cu_memoria": 0.0,
+ "lambda_mediu": 0.0
+}
