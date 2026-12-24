@@ -1,0 +1,22 @@
+{
+ "sursa": "https://huggingface.co/datasets/wikimedia/wikipedia/resolve/refs%2Fconvert%2Fparquet/20231101.ro/train/0000.parquet",
+ "licenta": "CC BY-SA 4.0 (Wikipedia în română, instantaneul 2023-11-01, prin setul public wikimedia/wikipedia)",
+ "marime_octeti": 272311539,
+ "sha256": "3caae45c692dfa9b205225d2700ab756922700e522c9824aefeb43a075ce653a",
+ "amestec": "random.Random(25).shuffle pe articole cu >= 400 octeți",
+ "antrenare": {
+  "articole": 4288,
+  "octeti": 16014294,
+  "simboluri": 4112517
+ },
+ "proba": {
+  "articole": 133,
+  "octeti": 500663,
+  "simboluri": 128673
+ },
+ "vocab": {
+  "marime": 16384,
+  "din_octeti": 6004373,
+  "contopiri": 16128
+ }
+}

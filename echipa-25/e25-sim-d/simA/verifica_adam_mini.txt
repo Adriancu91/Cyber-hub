@@ -1,0 +1,19 @@
+diferența după pașii 1, 2, 5, 20: [3.725290298461914e-09, 7.450580596923828e-09, 5.960464477539063e-08, 1.1920928955078125e-07]
+pe element față de AdamW: cea mai mare diferență după 20 de pași = 1.1920928955078125e-07
+model 4 x 256, vocabular 16.384: greutăți 7386624 ; v la AdamW 7386624 ; v la Adam-mini 37536
+  tok.weight (16384, 256) → v (16384, 1)
+  poz.weight (128, 256) → v (128, 1)
+  blocuri.0.ln1.weight (256,) → v (256,)
+  blocuri.0.ln1.bias (256,) → v (256,)
+  blocuri.0.qkv.weight (768, 256) → v (264,)
+  blocuri.0.qkv.bias (768,) → v (768,)
+  blocuri.0.proj.weight (256, 256) → v (256, 1)
+  blocuri.0.proj.bias (256,) → v (256,)
+  blocuri.0.ln2.weight (256,) → v (256,)
+  blocuri.0.ln2.bias (256,) → v (256,)
+  blocuri.0.fc.weight (1024, 256) → v (1024, 1)
+  blocuri.0.fc.bias (1024,) → v (1024,)
+  blocuri.0.out.weight (256, 1024) → v (256, 1)
+  blocuri.0.out.bias (256,) → v (256,)
+  ln_f.weight (256,) → v (256,)
+  ln_f.bias (256,) → v (256,)
