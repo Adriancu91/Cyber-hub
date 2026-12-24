@@ -1,4 +1,4 @@
-# SIM-R4 · „O felie sau două” — PREDICȚIA și regulile, scrise înainte de orice cifră a brațelor noi (24 dec 2026, 22:58)
+# SIM-R4 · „O felie sau două” — PREDICȚIA și regulile, scrise înainte de orice cifră a brațelor noi (24 dec 2026, 22:49, ora din commit)
 
 **SIMULARE pe procesor**, model mic 4 × 256, ca la SIM-R2/R3. Sarcina: nota centrului din 24 dec 17:18 și citirea confirmată de
 centru la 21:29 (aceiași 3.800 de pași, aceleași 6.080 de ferestre de conversație; (u) text 4× în 4 treceri față de (r) text 1× în
