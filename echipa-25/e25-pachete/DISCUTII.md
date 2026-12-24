@@ -104,3 +104,22 @@ simbolurile firelor „bune”, pe toate / până în 2022 / fără an / Oracol 
 altora, 266 lungi; mediana unui răspuns 30 de cuvinte (p90 124), a unei întrebări 30 (p90 95); firele bune au 26.822 de
 cuvinte = **48.931 de simboluri** W2 (40.385 până în 2022). Pe arhiva întreagă: `RULARE-TUF.md` pasul 3. Proba programului:
 `tests/masura_fire.rs` (4 fire scrise de noi, numerele socotite de mână).
+
+## 8. Discuțiile articolelor (spațiul 1; runda a șaisprezecea, pentru `biblioteca`)
+`discutii --spatiu 1 --arhiva rowiki-20270101-pages-meta-current.xml.bz2 --vii rafturi.tsv --iesire <dosar gol>`
+(sau `--vii-categorii categorii.jsonl`; fără una din ele programul refuză). Regulile sunt cele din
+`biblioteca/retete/discutii-articole/RETETA.md` §3, aplicate cum sunt scrise acolo, peste regulile 1–9 de mai sus:
+1. doar paginile din spațiul 1, fără redirecționări; 2. un fir = o secțiune, textul dinaintea primei secțiuni se aruncă;
+3. pagina „Discuție:X” se aruncă dacă articolul X are `SEMN-in-viata` (coloana a patra din `rafturi.tsv`, scrisă de
+`raft`) sau, cu `--vii-categorii`, o categorie care se termină în „în viață”; 4. firul întreg afară pentru o adresă de
+e-mail, un telefon (9+ cifre cu spații / puncte / cratime, `+40…`, `07…`) sau o adresă poștală (`str.` / `strada` /
+`bd.` / `bulevardul` și, în cel mult 40 de caractere, `nr.` + cifră) — căutate în textul fără semnături și fără
+legăturile spre utilizatori; 5. afară replicile semnate de un cont care se termină în `bot` / `Bot`, cele care sunt doar un
+șablon (sau scriu „mesaj automat”), cele sub 3 cuvinte; 6. rămân doar firele cu **cel puțin doi vorbitori** (după
+semnături) și **un răspuns de peste 20 de cuvinte** al altcuiva decât cel care a întrebat. `an` = anul primei semnături.
+Numele ies cu `anonim` (`ANONIM.md`; `--fara-anonim` îl oprește). Ieșirea: `fire.jsonl` (`id` = id-ul paginii + `#` +
+numărul secțiunii) și `numaratori.json` (doar numere: pagini citite / luate / aruncate pentru oameni în viață, firele
+aruncate pe fiecare regulă, replicile scoase, semnăturile, numele scoase pe reguli, simbolurile cu `--tokenizer`).
+**Proba:** `cargo test --release --test discutii_articole` (3 teste, pe o arhivă inventată făcută de
+`proba/fa_discutii_articole.py`, câte un fir pe fiecare regulă; toate au trecut din prima). Nimic măsurat pe discuții
+adevărate: arhiva se ia abia în 1–6 ianuarie 2027 (`RETETA.md` §1).
