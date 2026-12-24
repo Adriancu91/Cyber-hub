@@ -505,3 +505,32 @@ Oprirea de urgenta e activa.
 
 **Abateri:** nu apar erori sau avertismente. Randurile noi nu contin pasii facuti, viteza sau pierderile testului, asa ca progresul nu se vede inca.
 
+2026-12-24 15:06 tura 90
+**Ruleaza:** lista automata, pasul 5 din 6, testul placii video (`test-placa`): 170000 pasi, lot 6, punct de control la 4000. Calculatorul e pornit de aproximativ 3 ore si 22 de minute. Randurile noi nu arata inca pasii facuti, viteza sau pierderile.
+
+**Placa video:** 66,5 °C, nucleul la 1920 MHz, memoria la 9501 MHz, incarcare 100% (memoria 72%). Consuma aproximativ 279 W din limita de 290 W.
+
+**Incetinire:** apare motivul cu codul 0x4, care nu inseamna supraincalzire. Probabil vine de la apropierea de limita de putere.
+
+**Memoria calculatorului:** folosita aproximativ 7,2 GB, libera aproximativ 120 GB. Reteaua e conectata la 100 Mb/s.
+
+**Abateri:** nicio eroare si niciun avertisment. Jurnalul repeta doar note obisnuite: „scriere fara recitire” la soneria canalului de lucru si „C-55 fereastra cu Adrian (P6-42)”.
+
+2026-12-24 15:17 tura 95
+**Ce ruleaza:** lista automata e la pasul 5 din 6, un test pe placa video programat pentru 170.000 de pasi. Calculatorul e pornit de circa 3 ore si 33 de minute.
+
+**Cifre:** jurnalul nu arata inca pasi facuti, viteza, pierderi sau temperatura. Memoria e in regula: aproximativ 7,2 GiB folosita si 120 GiB libera. Reteaua e conectata la 100 Mb/s.
+
+**Jurnal:** contine doar mesaje obisnuite de la placa video, care se repeta la cateva sutimi de secunda. Nu apar erori sau avertismente.
+
+**Abateri:** niciuna. Testul 5/6 nu s-a terminat inca, iar in coada de lucrari nu e nimic.
+
+2026-12-24 15:27 tura 1
+Acum ruleaza lista automata, pasul final **[6/6] antrenare punct-513**. Calculatorul e pornit de aproximativ 3 ore si 43 de minute. Pentru antrenare nu apar inca pasi, viteza, pierderi sau temperatura.
+
+**Testul pe placa video nr. 2 s-a terminat bine:** toti cei 17 pasi au trecut, cu 1.164.379 scrieri. Sistemul a blocat 11 scrieri cerute in afara zonei permise, toate la pasul i8e-golden. Rapoartele au fost salvate pe stick si trimise in hub, fara erori.
+
+**Abatere:** firul 51 a fost oprit fortat (cod -9), fara alta explicatie in jurnal.
+
+**Memorie:** aproximativ 7 GiB folositi, 123.562 MiB liberi. Reteaua e conectata la 100 Mb/s.
+
