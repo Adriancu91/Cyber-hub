@@ -778,10 +778,105 @@ function grammarOf(k) {
   return g;
 }
 /** One part as the grammar takes it, or null. */
+/** An image as it is written back (CSS Images 3 and 4): gradients and `cross-fade()` checked by their grammar, without
+ * what goes without saying; `light-dark()` of two images. null = wrong. What is not checked here stays as it is. */
+const GRADIENT_NAME = /^((?:repeating-)?(linear|radial|conic)-gradient)\(/i;
+const GRADIENT_WORDS = /^(?:to|at|in|from|top|left|right|bottom|center|circle|ellipse|closest-side|farthest-side|closest-corner|farthest-corner|none|shorter|longer|increasing|decreasing|hue|x-start|x-end|y-start|y-end)$/i;
+function imageChecked(t) {
+  if (/\b(?:var|env|attr)\(/i.test(t)) return t;
+  const isColor = (p) => !GRADIENT_WORDS.test(p) && (p[0] === '#' || COLOR_FN.test(p) || (/^[a-z-]+$/i.test(p) && cssColor(p) !== null));
+  const image = (p) => { const [type, text] = cssPart(p); return type === 'url' ? text : type === 'image' ? imageChecked(text) : null; };
+  if (/^light-dark\(/i.test(t)) {
+    const args = layersOf(cssParts(t.slice(11, -1)) ?? []);
+    if (args === null || args.length !== 2 || args.some((a) => a.length !== 1)) return null;
+    const x = args.map(([p]) => (lower(p) === 'none' ? 'none' : image(p)));
+    return x.includes(null) ? null : `light-dark(${x.join(', ')})`;
+  }
+  if (/^image-set\(/i.test(t)) return /light-dark\(/i.test(t) ? null : t;
+  if (/^cross-fade\(/i.test(t)) {
+    const args = layersOf(cssParts(t.slice(11, -1)) ?? []);
+    if (args === null) return null;
+    const out = [];
+    for (const a of args) {
+      const pct = a.filter((p) => cssPart(p)[0] === 'pct'), rest = a.filter((p) => cssPart(p)[0] !== 'pct');
+      if (pct.length > 1 || rest.length !== 1) return null;
+      const n = pct.length ? parseFloat(pct[0]) : 0;
+      if (n < 0 || n > 100) return null;
+      const x = isColor(rest[0]) ? cssColor(rest[0]) ?? rest[0] : image(rest[0]);
+      if (x === null) return null;
+      out.push(pct.length ? `${x} ${pct[0]}` : x);
+    }
+    return `cross-fade(${out.join(', ')})`;
+  }
+  const m = GRADIENT_NAME.exec(t);
+  if (m === null) return t;
+  const kind = lower(m[2]), args = layersOf(cssParts(t.slice(m[0].length, -1)) ?? []);
+  if (args === null) return null;
+  let head = null, stops = args;
+  if (!args[0].some(isColor)) { head = args[0]; stops = args.slice(1); }
+  if (stops.length === 0) return null;
+  // The stops: a colour with at most two places, and between two of them at most one hint (a place alone).
+  const place = (p) => { const [type, text] = cssPart(p); return p === '0' || type === 'pct' || (kind === 'conic' ? type === 'angle' : type === 'len') || (type === 'math' && (kind === 'conic' ? !/\d(?:px|em|rem|vw|vh)\b/.test(text) : !/(?:deg|rad|grad|turn)\b/.test(text))); };
+  let hint = true;
+  for (let i = 0; i < stops.length; i++) {
+    const s = stops[i], colors = s.filter(isColor).length;
+    if (colors === 0) { if (s.length !== 1 || !place(s[0]) || hint || i === stops.length - 1) return null; hint = true; continue; }
+    if (colors !== 1 || s.length > 3 || !s.every((p) => isColor(p) || place(p))) return null;
+    hint = false;
+  }
+  let said = '';
+  if (head !== null) {
+    // (`in <colour space> [<hue> hue]?` may stand before or after the rest.)
+    const into = head.findIndex((p) => lower(p) === 'in');
+    let space = [], rest = head;
+    if (into >= 0) {
+      const n = head[into + 2] !== undefined && /^(?:shorter|longer|increasing|decreasing)$/i.test(head[into + 2]) && lower(head[into + 3] ?? '') === 'hue' ? 4 : 2;
+      if (head[into + 1] === undefined || cssPart(head[into + 1])[0] !== 'ident') return null;
+      space = head.slice(into, into + n); rest = [...head.slice(0, into), ...head.slice(into + n)];
+      if (into > 0 && into + n < head.length) return null;
+    }
+    const words = [];
+    const lp = (p, positive) => { const [type, text] = cssPart(p); if (p === '0') return '0px'; if (type !== 'len' && type !== 'pct' && type !== 'math') return null; return positive && text[0] === '-' ? null : text; };
+    if (kind === 'linear') {
+      if (rest.length && lower(rest[0]) === 'to') {
+        const w = rest.slice(1).map(lower), h = w.filter((x) => x === 'left' || x === 'right'), v = w.filter((x) => x === 'top' || x === 'bottom');
+        if (w.length < 1 || w.length > 2 || h.length > 1 || v.length > 1 || h.length + v.length !== w.length) return null;
+        const dir = `to ${[...h, ...v].join(' ')}`;
+        if (dir !== 'to bottom' || space.length) words.push(dir);
+      } else if (rest.length === 1) {
+        const [type, text] = cssPart(rest[0]);
+        if (!(type === 'angle' || rest[0] === '0' || (type === 'math' && /(?:deg|rad|grad|turn)\b/.test(text)))) return null;
+        if (text !== '180deg' || space.length) words.push(rest[0] === '0' ? '0deg' : text);
+      } else if (rest.length) return null;
+    } else {
+      const at = rest.findIndex((p) => lower(p) === 'at'), before = at < 0 ? rest : rest.slice(0, at), where = at < 0 ? null : rest.slice(at + 1);
+      if (where !== null && (where.length === 0 || readPosition(where) === null)) return null;
+      if (kind === 'radial') {
+        const shapes = before.filter((p) => /^(?:circle|ellipse)$/i.test(p)).map(lower), extents = before.filter((p) => /^(?:closest|farthest)-(?:side|corner)$/i.test(p)).map(lower), sizes = before.filter((p) => !/^(?:circle|ellipse|(?:closest|farthest)-(?:side|corner))$/i.test(p));
+        if (shapes.length > 1 || extents.length > 1 || (extents.length && sizes.length) || sizes.length > 2) return null;
+        const v = sizes.map((p) => lp(p, true));
+        if (v.includes(null)) return null;
+        const shape = shapes[0] ?? (v.length === 1 ? 'circle' : 'ellipse');
+        if (shape === 'circle' && (v.length > 1 || (v.length === 1 && cssPart(sizes[0])[0] === 'pct'))) return null;
+        if (shape === 'ellipse' && v.length === 1) return null;
+        if (v.length) words.push(...v); else { if (shape === 'circle') words.push('circle'); if (extents.length && extents[0] !== 'farthest-corner') words.push(extents[0]); }
+      } else {
+        const from = before.findIndex((p) => lower(p) === 'from');
+        if ((from < 0 && before.length) || (from >= 0 && (from !== 0 || before.length !== 2))) return null;
+        if (from >= 0) { const [type, text] = cssPart(before[1]); if (!(type === 'angle' || before[1] === '0' || (type === 'math' && /(?:deg|rad|grad|turn)\b/.test(text)))) return null; words.push(`from ${before[1] === '0' ? '0deg' : text}`); }
+      }
+      if (where !== null) words.push(`at ${where.join(' ')}`);
+    }
+    if (space.length) words.push(space.map(lower).join(' '));
+    said = words.join(' ');
+  }
+  return `${m[1].toLowerCase()}(${[...(said ? [said] : []), ...stops.map((s) => s.join(' '))].join(', ')})`;
+}
 function takePart(g, t) {
   let [type, text] = cssPart(t);
   const w = g.words;
   if ((type === 'fn' || type === 'image') && HAS_MATH.test(text)) { text = mathInside(text); if (text === null) return null; }
+  if (w.has('image') && (type === 'image' || (type === 'colorfn' && /^light-dark\(/i.test(text)))) return imageChecked(text);
   if (type === 'ident') {
     const l = lower(text);
     if (w.has(l) && !/^(?:any|len|pct|num|int|time|angle|color|url|image|string|ident|fn|fr)$/.test(l)) return l;
