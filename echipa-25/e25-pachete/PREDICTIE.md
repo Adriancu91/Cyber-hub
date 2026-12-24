@@ -761,3 +761,19 @@ din uneltele obișnuite ale sistemului (`bzip2` 1.0.8, `xml.etree` din Python 3.
 - Arhiva rowikisource 1 dec 2026: ~14.900 de pagini principale (măsurat cu `grep` la explorare: 14.863 fără redirecționări).
   Cred că se iau **60–75 %**; cele mai multe scoase: textele cu pagini scanate necorectate (5.499 din 10.065 pagini scanate
   au calitatea 1) și cuprinsurile. Textul luat: **80–150 MB**. Proba de 30 citită cu ochii: **≥ 27 curate**.
+
+### Rezultatul (2), scris după rulare, 24 dec 17:40
+- Luate **12.689 din 14.863 = 85 %** ✗ (prezisesem 60–75 %: textele cu pagini scanate necorectate sunt doar 430; cele mai
+  multe pagini necorectate nu sunt cerute de niciun text). Text luat: **138,9 MB** ✓ la margine (80–150). Scoase, mai ales:
+  **848 de texte ale autorilor încă sub drepturi** (pagina `Autor:` are `{{Copyvio|an}}`; regulă adăugată după ce am văzut
+  paginile, înainte de cifra finală), 520 de cuprinsuri, 430 cu pagini necorectate, 317 prea scurte.
+- Proba de 30 citită cu ochii (sămânța 1524, înainte de regula drepturilor; toate 30 au rămas luate și după): **26 curate**
+  ✗ (prezisesem ≥ 27): 1 în franceză, 3 cu rânduri rupte în mijlocul frazei (textul copiat rând cu rând din carte). Două
+  aveau semne de scanare (`¬`, cratima moale): regula 6 le scoate acum; după ea, cele două sunt curate (recitite).
+
+### (3) proverbe și dicționar, scrisă înainte de rulare, 24 dec 17:42
+- Proverbe (rowikiquote 1 dec 2026, 24 de pagini în categoria „Proverbe”): „Proverbe românești” **1.100–1.400** de
+  proverbe; toate paginile **1.800–2.500**; cu explicație în paranteză: **30–50 %** dintre cele românești.
+- Dicționar (rowiktionary 1 dec 2026): 98.215 pagini cu secțiune română (măsurat la explorare). Cu cel puțin o definiție
+  scrisă (nu de formă): **50.000–65.000**; definiții scrise **85.000–100.000**; exemple **4.000–6.000**; definiții de formă
+  scoase **30.000–40.000**. Intrări cu „DEX” la referințe: **cel puțin jumătate** (le-am văzut des la explorare).
