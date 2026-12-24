@@ -51,6 +51,8 @@ pub struct Fir {
     pub an: Option<u32>,
     pub intrebare: String,
     pub raspunsuri: Vec<Replica>,
+    /// Semnele pentru cititor (`NUME`: a rămas [`crate::anonim::SEMN_NUME`] în text).
+    pub semne: Vec<String>,
 }
 
 /// Ce s-a lăsat deoparte dintr-o pagină.
@@ -61,8 +63,57 @@ pub struct Numaratori {
     pub fara_intrebare: u64,
     pub replici_goale: u64,
     pub semnaturi: u64,
-    /// Nume de utilizator scrise simplu în text, înlocuite cu [`LOC_NUME`].
+    /// Nume de utilizator scrise simplu în text, înlocuite cu [`LOC_NUME`] (sau cu semnul lui `anonim`).
     pub nume_inlocuite: u64,
+    /// Din ele: bucăți de nume ale vorbitorilor firului („Andrei” din „Andrei Ionescu”; doar cu `anonim`).
+    pub parti_nume: u64,
+    /// Ce a făcut `anonim` cu numele (doar cu [`Optiuni::anonim`]).
+    pub anonim: crate::anonim::Contori,
+    /// Fire cu semnul `NUME` (un nume n-a putut fi scos fără să strice fraza).
+    pub fire_cu_nume: u64,
+    // regulile discuțiilor articolelor (RETETA.md §3; doar cu [`Optiuni::articole`])
+    /// Fire aruncate întregi pentru o adresă de e-mail / un telefon / o adresă poștală.
+    pub fire_email: u64,
+    pub fire_telefon: u64,
+    pub fire_adresa: u64,
+    /// Replici scoase: semnate de un robot, doar un șablon, sub 3 cuvinte.
+    pub replici_robot: u64,
+    pub replici_sablon: u64,
+    pub replici_scurte: u64,
+    /// Fire lăsate deoparte: un singur vorbitor; niciun răspuns de peste 20 de cuvinte al altcuiva.
+    pub fire_un_vorbitor: u64,
+    pub fire_fara_raspuns_lung: u64,
+}
+
+/// Cum se citesc firele.
+#[derive(Clone, Debug, Default, PartialEq, Eq)]
+pub struct Optiuni {
+    /// Numele scoase cu `anonim` (fraza pusă la loc), nu înlocuite cu [`LOC_NUME`].
+    pub anonim: bool,
+    /// Regulile discuțiilor articolelor (`biblioteca/retete/discutii-articole/RETETA.md` §3, regulile 4–6).
+    pub articole: bool,
+}
+
+impl Numaratori {
+    pub fn aduna(&mut self, n: &Numaratori) {
+        self.sectiuni += n.sectiuni;
+        self.fara_raspuns += n.fara_raspuns;
+        self.fara_intrebare += n.fara_intrebare;
+        self.replici_goale += n.replici_goale;
+        self.semnaturi += n.semnaturi;
+        self.nume_inlocuite += n.nume_inlocuite;
+        self.parti_nume += n.parti_nume;
+        self.anonim.aduna(&n.anonim);
+        self.fire_cu_nume += n.fire_cu_nume;
+        self.fire_email += n.fire_email;
+        self.fire_telefon += n.fire_telefon;
+        self.fire_adresa += n.fire_adresa;
+        self.replici_robot += n.replici_robot;
+        self.replici_sablon += n.replici_sablon;
+        self.replici_scurte += n.replici_scurte;
+        self.fire_un_vorbitor += n.fire_un_vorbitor;
+        self.fire_fara_raspuns_lung += n.fire_fara_raspuns_lung;
+    }
 }
 
 /// O pagină se ia dacă e în spațiul 4, nu e redirecționare și titlul începe cu unul din `prefixe`.
@@ -389,7 +440,7 @@ fn bloc_deschis(randuri: &[String]) -> bool {
 
 /// Șabloanele de mențiune (`{{ping|X}}`, `{{ut|X}}`, `{{re|X}}`, `{{u|X}}`, `{{reply to|X}}` …): în locul lor,
 /// [`LOC_NUME`].
-fn mentiuni(r: &str) -> String {
+fn mentiuni(r: &str, loc: &str) -> String {
     const SAB: &[&str] = &["ping", "ut", "u", "re", "reply to", "replyto", "reply", "răspuns", "user", "utilizator",
         "mention", "noping"];
     let mut o = String::new();
@@ -404,7 +455,7 @@ fn mentiuni(r: &str) -> String {
         let corp = &r[a + 2..a + q];
         let nume = mic(corp.split('|').next().unwrap_or("").trim());
         if corp.contains('|') && !corp.contains("{{") && SAB.contains(&nume.as_str()) {
-            o.push_str(LOC_NUME);
+            o.push_str(loc);
         } else {
             o.push_str(&r[a..a + q + 2]);
         }
@@ -428,6 +479,16 @@ fn titlu_rand(r: &str) -> Option<(usize, &str)> {
 
 /// Textul unei replici: fără legăturile spre utilizatori (mențiuni), fără prefixele `:*#`, desfăcut din wikitext.
 fn curata(randuri: &[String], nume: &[String], inlocuite: &mut u64) -> String {
+    curata_cu(randuri, nume, inlocuite, None)
+}
+
+/// Ca [`curata`]; cu `anonim`, numele devin semnele lui [`crate::anonim`] și fraza e pusă la loc fără ele.
+fn curata_cu(randuri: &[String], nume: &[String], inlocuite: &mut u64, anonim: Option<&mut crate::anonim::Contori>) -> String {
+    let (loc, loc_at) = if anonim.is_some() {
+        (String::from(crate::anonim::MARCA), String::from(crate::anonim::MARCA_ADRESARE))
+    } else {
+        (String::from(LOC_NUME), String::from(LOC_NUME))
+    };
     let mut t = String::new();
     for r in randuri {
         let r = r.trim_start_matches([':', '*', '#', ';']);
@@ -436,15 +497,16 @@ fn curata(randuri: &[String], nume: &[String], inlocuite: &mut u64) -> String {
         let mut fara = String::new();
         let mut de_la = 0;
         for (a, b, _) in legaturi_utilizator(r) {
-            let a2 = if r[..a].ends_with('@') { a - 1 } else { a };
+            let at = r[..a].ends_with('@');
+            let a2 = if at { a - 1 } else { a };
             if a2 >= de_la {
                 fara.push_str(&r[de_la..a2]);
-                fara.push_str(LOC_NUME);
+                fara.push_str(if at { &loc_at } else { &loc });
                 de_la = b;
             }
         }
         fara.push_str(&r[de_la..]);
-        t.push_str(&mentiuni(&fara));
+        t.push_str(&mentiuni(&fara, &loc_at));
         t.push('\n');
     }
     let d = wikitext::desface(&t);
@@ -464,7 +526,15 @@ fn curata(randuri: &[String], nume: &[String], inlocuite: &mut u64) -> String {
         o.push_str(r);
     }
     let o = fara_formula_cu_nume(o.trim_end());
-    inlocuieste_nume(&o, nume, inlocuite)
+    match anonim {
+        None => inlocuieste_nume(&o, nume, inlocuite),
+        Some(k) => {
+            let o = inlocuieste_nume_cu(&o, nume, inlocuite, &loc, &loc_at);
+            let (x, c) = crate::anonim::anonimizeaza(&o);
+            k.aduna(&c);
+            x
+        }
+    }
 }
 
 const FORMULE: &[&str] = &["Cu stimă", "Cu respect", "Cu considerație", "Cu drag", "Toate cele bune", "Toate bune"];
@@ -493,6 +563,11 @@ pub const LOC_NUME: &str = "[utilizator]";
 
 /// Fiecare apariție ca cuvânt întreg a unui nume din `nume` (cel mai lung întâi), cu `@` dinainte, devine [`LOC_NUME`].
 pub fn inlocuieste_nume(t: &str, nume: &[String], inlocuite: &mut u64) -> String {
+    inlocuieste_nume_cu(t, nume, inlocuite, LOC_NUME, LOC_NUME)
+}
+
+/// Ca [`inlocuieste_nume`], cu semnul ales: `loc` pentru un nume, `loc_at` pentru `@Nume`.
+pub fn inlocuieste_nume_cu(t: &str, nume: &[String], inlocuite: &mut u64, loc: &str, loc_at: &str) -> String {
     let mut o = String::with_capacity(t.len());
     let mut i = 0;
     let inainte_ok = |o: &str| !o.chars().last().is_some_and(|c| c.is_alphanumeric() || c == '_');
@@ -502,11 +577,12 @@ pub fn inlocuieste_nume(t: &str, nume: &[String], inlocuite: &mut u64) -> String
                 if t[i..].starts_with(n.as_str())
                     && !t[i + n.len()..].chars().next().is_some_and(|c| c.is_alphanumeric() || c == '_')
                 {
-                    if o.ends_with('@') {
+                    let at = o.ends_with('@');
+                    if at {
                         o.pop();
                     }
                     if inainte_ok(&o) {
-                        o.push_str(LOC_NUME);
+                        o.push_str(if at { loc_at } else { loc });
                         *inlocuite += 1;
                         i += n.len();
                         continue 'sus;
@@ -521,8 +597,168 @@ pub fn inlocuieste_nume(t: &str, nume: &[String], inlocuite: &mut u64) -> String
     o
 }
 
-/// Firele unei pagini (wikitext-ul ei întreg), cu numărătorile.
+/// Firele unei pagini (wikitext-ul ei întreg), cu numărătorile (regulile din DISCUTII.md, numele → [`LOC_NUME`]).
 pub fn fire(wikitext_pagina: &str) -> (Vec<Fir>, Numaratori) {
+    fire_cu(wikitext_pagina, &Optiuni::default())
+}
+
+/// „← Acest comentariu nesemnat a fost adăugat de [[Utilizator:X|X]] (…)”: șablonul „nesemnat” scris ca text. Întoarce
+/// rândul fără notă și numele din ea (dacă are o legătură spre un utilizator).
+fn nota_nesemnat(r: &str) -> Option<(String, Option<String>)> {
+    let m = mic(r);
+    // „Acest comentariu [[Ajutor:Semnătura personală|nesemnat]] a fost adăugat de …” (cu legătura în mijloc)
+    let p = m.match_indices("acest comentariu").map(|(p, _)| p).find(|&p| {
+        let lim = m[p..].char_indices().nth(120).map(|(k, _)| p + k).unwrap_or(m.len());
+        m[p..lim].contains("a fost adăugat") || m[p..lim].contains("a fost adaugat")
+    }).or_else(|| m.find("preceding unsigned comment added by"))?;
+    // pozițiile din textul mic și din cel original sunt aceleași dacă literele mari și mici au aceeași lungime
+    if m.len() != r.len() {
+        return None;
+    }
+    let cine = legaturi_utilizator(&r[p..]).into_iter().next().map(|(_, _, n)| n);
+    let mut a = inapoi_peste_marcaj(r, p);
+    loop {
+        let t = r[..a].trim_end();
+        if let Some(x) = t.strip_suffix('←') {
+            a = inapoi_peste_marcaj(r, x.len());
+        } else {
+            break;
+        }
+    }
+    Some((String::from(&r[..a]), cine))
+}
+
+/// Numele de căutat și fără diacritice („Gikü” → „Giku”), dacă de așa ceva e nevoie.
+pub fn fara_diacritice(n: &str) -> String {
+    n.chars()
+        .map(|c| match c {
+            'ă' | 'â' | 'á' | 'à' | 'ä' => 'a',
+            'Ă' | 'Â' | 'Á' | 'À' | 'Ä' => 'A',
+            'î' | 'í' | 'ì' | 'ï' => 'i',
+            'Î' | 'Í' | 'Ì' | 'Ï' => 'I',
+            'ș' | 'ş' | 'š' => 's',
+            'Ș' | 'Ş' | 'Š' => 'S',
+            'ț' | 'ţ' => 't',
+            'Ț' | 'Ţ' => 'T',
+            'ü' | 'ú' | 'ù' | 'û' => 'u',
+            'Ü' | 'Ú' | 'Ù' | 'Û' => 'U',
+            'ö' | 'ó' | 'ò' | 'ô' | 'ő' => 'o',
+            'Ö' | 'Ó' | 'Ò' | 'Ô' | 'Ő' => 'O',
+            'é' | 'è' | 'ê' | 'ë' => 'e',
+            'É' | 'È' | 'Ê' | 'Ë' => 'E',
+            x => x,
+        })
+        .collect()
+}
+
+/// Cuvintele unui text (bucăți despărțite de spații albe care au măcar o literă sau o cifră).
+pub fn cuvinte(t: &str) -> usize {
+    t.split_whitespace().filter(|w| w.chars().any(|c| c.is_alphanumeric())).count()
+}
+
+/// Ce fel de date personale are un text (RETETA.md §3, regula 4): `email`, `telefon`, `adresa`, sau `None`.
+pub fn date_personale(t: &str) -> Option<&'static str> {
+    let b = t.as_bytes();
+    // e-mail: ceva@ceva.ceva
+    for (i, _) in t.match_indices('@') {
+        let loc = b[..i].iter().rev().take_while(|c| c.is_ascii_alphanumeric() || b"._%+-".contains(c)).count();
+        let dom = &t[i + 1..];
+        let d: &str = &dom[..dom.bytes().take_while(|c| c.is_ascii_alphanumeric() || *c == b'.' || *c == b'-').count()];
+        let d = d.trim_end_matches(['.', '-']);
+        if loc > 0 && d.contains('.') && d.rsplit('.').next().is_some_and(|x| x.len() >= 2 && x.bytes().all(|c| c.is_ascii_alphabetic()))
+            && d.split('.').all(|x| !x.is_empty())
+        {
+            return Some("email");
+        }
+    }
+    // telefon: 9+ cifre cu spații, puncte sau cratime (câte unul) între ele; sau „+40” / „07” urmat de cifre
+    let mut i = 0;
+    while i < b.len() {
+        if b[i].is_ascii_digit() && (i == 0 || !b[i - 1].is_ascii_alphanumeric()) {
+            let mut j = i;
+            let mut cifre = 0;
+            while j < b.len() {
+                if b[j].is_ascii_digit() {
+                    cifre += 1;
+                    j += 1;
+                } else if b"- .".contains(&b[j]) && j + 1 < b.len() && b[j + 1].is_ascii_digit() && b[j - 1].is_ascii_digit() {
+                    j += 1;
+                } else {
+                    break;
+                }
+            }
+            let sir = &t[i..j];
+            let plus = i > 0 && b[i - 1] == b'+' && sir.starts_with("40") && cifre >= 9;
+            let zero7 = sir.starts_with("07") && cifre >= 10;
+            if cifre >= 9 || plus || zero7 {
+                return Some("telefon");
+            }
+            i = j.max(i + 1);
+        } else {
+            i += 1;
+        }
+    }
+    // adresa: „str.” / „strada” / „bd.” / „bulevardul”, apoi în cel mult 40 de caractere „nr.” și o cifră
+    let m = mic(t);
+    for cuv in ["str.", "strada", "bd.", "bulevardul"] {
+        for (p, _) in m.match_indices(cuv) {
+            if p > 0 && m[..p].chars().last().is_some_and(|c| c.is_alphanumeric()) {
+                continue;
+            }
+            let dupa = &m[p + cuv.len()..];
+            let lim: usize = dupa.char_indices().nth(40).map(|(k, _)| k).unwrap_or(dupa.len());
+            if let Some(q) = dupa[..lim].find("nr.") {
+                let rest = dupa[q + 3..].trim_start();
+                if rest.starts_with(|c: char| c.is_ascii_digit()) {
+                    return Some("adresa");
+                }
+            }
+        }
+    }
+    None
+}
+
+/// O replică brută e doar un șablon (avertisment, „propus pentru ștergere”, mesaj automat): în afara șabloanelor nu are
+/// nicio literă; sau scrie „mesaj automat”.
+fn doar_sablon(randuri: &[String]) -> bool {
+    let t: String = randuri.join("\n");
+    if mic(&t).contains("mesaj automat") {
+        return true;
+    }
+    if !t.contains("{{") {
+        return false;
+    }
+    let mut ad = 0i32;
+    let mut afara = String::new();
+    let b = t.as_bytes();
+    let mut i = 0;
+    while i < b.len() {
+        if t[i..].starts_with("{{") {
+            ad += 1;
+            i += 2;
+            continue;
+        }
+        if t[i..].starts_with("}}") && ad > 0 {
+            ad -= 1;
+            i += 2;
+            continue;
+        }
+        let c = t[i..].chars().next().unwrap();
+        if ad == 0 {
+            afara.push(c);
+        }
+        i += c.len_utf8();
+    }
+    !afara.chars().any(|c| c.is_alphanumeric())
+}
+
+/// Numele unui robot al Wikipediei: se termină în `bot` / `Bot`.
+pub fn e_robot(nume: &str) -> bool {
+    nume.ends_with("bot") || nume.ends_with("Bot") || nume.ends_with("BOT")
+}
+
+/// Firele unei pagini, cu opțiunile alese.
+pub fn fire_cu(wikitext_pagina: &str, opt: &Optiuni) -> (Vec<Fir>, Numaratori) {
     let text = wikitext::fara_comentarii(wikitext_pagina);
     let mut num = Numaratori::default();
     // numele tuturor utilizatorilor spre care duce o legătură în pagină (cele de cel puțin 3 litere), cel mai lung întâi
@@ -551,6 +787,7 @@ pub fn fire(wikitext_pagina: &str) -> (Vec<Fir>, Numaratori) {
     let mut out = Vec::new();
     for (titlu, randuri) in sectiuni {
         num.sectiuni += 1;
+        let nr_sectiune = num.sectiuni as usize;
         let mut brute: Vec<Bruta> = Vec::new();
         let mut cur: Option<Bruta> = None;
         for r in randuri {
@@ -561,7 +798,22 @@ pub fn fire(wikitext_pagina: &str) -> (Vec<Fir>, Numaratori) {
                 continue;
             }
             let ad = adancime(r);
-            let (fara, nume, an, ns) = fara_semnaturi(r);
+            let (fara, mut nume, an, mut ns) = fara_semnaturi(r);
+            // nota „Acest comentariu nesemnat a fost adăugat de …” (șablonul „nesemnat” scris ca text): e o semnătură
+            let fara = if opt.anonim {
+                match nota_nesemnat(&fara) {
+                    Some((taiat, cine)) => {
+                        ns += 1;
+                        if cine.is_some() {
+                            nume = cine;
+                        }
+                        taiat
+                    }
+                    None => fara,
+                }
+            } else {
+                fara
+            };
             num.semnaturi += ns;
             let lista = r.starts_with(['*', '#']);
             let schimba = match &cur {
@@ -600,12 +852,92 @@ pub fn fire(wikitext_pagina: &str) -> (Vec<Fir>, Numaratori) {
                 _ => lipite.push(b),
             }
         }
-        let brute = lipite;
+        let mut brute = lipite;
+        if opt.articole {
+            // (4) datele personale: tot firul afară (în textul fără semnături și fără legăturile spre utilizatori)
+            let mut tot = String::from(titlu.as_str());
+            for b in &brute {
+                for r in &b.randuri {
+                    let mut x = String::new();
+                    let mut de_la = 0;
+                    for (a, z, _) in legaturi_utilizator(r) {
+                        x.push_str(&r[de_la..a]);
+                        x.push(' ');
+                        de_la = z;
+                    }
+                    x.push_str(&r[de_la..]);
+                    tot.push('\n');
+                    tot.push_str(&x);
+                }
+            }
+            match date_personale(&tot) {
+                Some("email") => { num.fire_email += 1; continue; }
+                Some("telefon") => { num.fire_telefon += 1; continue; }
+                Some(_) => { num.fire_adresa += 1; continue; }
+                None => {}
+            }
+            // (5) roboții și replicile care sunt doar un șablon
+            brute.retain(|b| {
+                if b.nume.as_deref().is_some_and(e_robot) {
+                    num.replici_robot += 1;
+                    false
+                } else if doar_sablon(&b.randuri) {
+                    num.replici_sablon += 1;
+                    false
+                } else {
+                    true
+                }
+            });
+        }
+        // numele de căutat în acest fir: ale paginii + bucățile numelor celor care au semnat în fir
+        let mut nume_fir = nume.clone();
+        if opt.anonim {
+            for n in &nume {
+                let f = fara_diacritice(n);
+                if f != *n && f.chars().count() >= 4 && !nume_fir.contains(&f) {
+                    nume_fir.push(f);
+                }
+            }
+            for b in &brute {
+                if let Some(n) = &b.nume {
+                    for p in crate::anonim::parti_nume(n) {
+                        if !nume_fir.contains(&p) {
+                            nume_fir.push(p);
+                        }
+                    }
+                }
+            }
+            nume_fir.sort_by(|a, b| b.len().cmp(&a.len()).then(a.cmp(b)));
+            nume_fir.dedup();
+        }
+        let parti: Vec<String> = nume_fir.iter().filter(|x| !nume.contains(x)).cloned().collect();
         let mut replici: Vec<(String, Bruta)> = Vec::new();
         for b in brute {
-            let t = curata(&b.randuri, &nume, &mut num.nume_inlocuite);
+            if !parti.is_empty() {
+                // câte bucăți de nume sunt în textul brut al replicii (fără legăturile spre utilizatori)
+                for r in &b.randuri {
+                    let mut x = String::new();
+                    let mut de_la = 0;
+                    for (a, z, _) in legaturi_utilizator(r) {
+                        x.push_str(&r[de_la..a]);
+                        x.push(' ');
+                        de_la = z;
+                    }
+                    x.push_str(&r[de_la..]);
+                    let _ = inlocuieste_nume_cu(&x, &parti, &mut num.parti_nume, "", "");
+                }
+            }
+            let t = if opt.anonim {
+                curata_cu(&b.randuri, &nume_fir, &mut num.nume_inlocuite, Some(&mut num.anonim))
+            } else {
+                curata(&b.randuri, &nume, &mut num.nume_inlocuite)
+            };
             if t.is_empty() {
                 num.replici_goale += 1;
+                continue;
+            }
+            if opt.articole && cuvinte(&t) < 3 {
+                num.replici_scurte += 1;
                 continue;
             }
             replici.push((t, b));
@@ -614,14 +946,30 @@ pub fn fire(wikitext_pagina: &str) -> (Vec<Fir>, Numaratori) {
             num.fara_intrebare += 1;
             continue;
         }
+        if opt.articole {
+            // (6) cel puțin doi vorbitori diferiți (după semnături) și un răspuns de peste 20 de cuvinte al altcuiva
+            let mut vorbitori: Vec<&String> = replici.iter().filter_map(|(_, b)| b.nume.as_ref()).collect();
+            vorbitori.sort();
+            vorbitori.dedup();
+            if vorbitori.len() < 2 {
+                num.fire_un_vorbitor += 1;
+                continue;
+            }
+            let cine = replici[0].1.nume.clone();
+            if !replici[1..].iter().any(|(t, b)| !(cine.is_some() && b.nume == cine) && cuvinte(t) > 20) {
+                num.fire_fara_raspuns_lung += 1;
+                continue;
+            }
+        }
+        let an_primul = replici.iter().find_map(|(_, b)| b.an);
         let (intrebare, prima) = replici.remove(0);
         if replici.is_empty() {
             num.fara_raspuns += 1;
             continue;
         }
-        let an = prima.an.or_else(|| replici.iter().find_map(|(_, b)| b.an));
+        let an = if opt.articole { an_primul } else { prima.an.or_else(|| replici.iter().find_map(|(_, b)| b.an)) };
         let cine = prima.nume.clone();
-        let raspunsuri = replici
+        let raspunsuri: Vec<Replica> = replici
             .into_iter()
             .map(|(text, b)| Replica {
                 de_la_intrebator: cine.is_some() && b.nume == cine,
@@ -630,7 +978,20 @@ pub fn fire(wikitext_pagina: &str) -> (Vec<Fir>, Numaratori) {
                 text,
             })
             .collect();
-        out.push(Fir { nr: num.sectiuni as usize, titlu: curata(&[titlu], &nume, &mut num.nume_inlocuite), an, intrebare, raspunsuri });
+        let titlu = if opt.anonim {
+            curata_cu(&[titlu], &nume_fir, &mut num.nume_inlocuite, Some(&mut num.anonim))
+        } else {
+            curata(&[titlu], &nume, &mut num.nume_inlocuite)
+        };
+        let mut semne = Vec::new();
+        if opt.anonim
+            && (titlu.contains(crate::anonim::SEMN_NUME) || intrebare.contains(crate::anonim::SEMN_NUME)
+                || raspunsuri.iter().any(|r| r.text.contains(crate::anonim::SEMN_NUME)))
+        {
+            semne.push(String::from("NUME"));
+            num.fire_cu_nume += 1;
+        }
+        out.push(Fir { nr: nr_sectiune, titlu, an, intrebare, raspunsuri, semne });
     }
     (out, num)
 }
@@ -658,6 +1019,13 @@ pub fn rand_fir(id_pagina: &str, pagina: &str, f: &Fir) -> String {
         ("intrebare", Json::text(&f.intrebare)),
         ("raspunsuri", Json::Lista(r)),
     ]);
+    let v = match v {
+        Json::Obiect(mut o) if !f.semne.is_empty() => {
+            o.push((String::from("semne"), Json::Lista(f.semne.iter().map(|x| Json::text(x)).collect())));
+            Json::Obiect(o)
+        }
+        v => v,
+    };
     let mut s = pyjson::scrie_pe_rand(&v);
     s.push('\n');
     s

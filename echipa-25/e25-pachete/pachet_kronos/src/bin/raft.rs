@@ -5,7 +5,8 @@
 //! cargo run --release --bin raft -- --categorii categorii.jsonl --arbore arbore.tsv --potrivire potrivire.tsv
 //!     --iesire <dosar gol> [--fara-din-formate]
 //! ```
-//! Scrie `rafturi.tsv` (`id<TAB>titlu<TAB>raft1,raft2`, rafturile în ordine; gol = fără raft) și `numaratori.json`
+//! Scrie `rafturi.tsv` (`id<TAB>titlu<TAB>raft1,raft2<TAB>semne`, rafturile în ordine; gol = fără raft; semnele:
+//! `AFARA-automat` — articol făcut de un program, pe niciun raft oricâte alte categorii are —, `SEMN-in-viata`) și `numaratori.json`
 //! (articole pe raft, fără raft, pe mai multe rafturi, ce categorii lasă cele mai multe articole fără raft). Cu
 //! `--fara-din-formate` se folosesc doar categoriile scrise în articol.
 
@@ -62,6 +63,8 @@ fn main() {
     let mut pe_raft: BTreeMap<String, u64> = BTreeMap::new();
     let mut fara_raft_cat: BTreeMap<String, u64> = BTreeMap::new();
     let (mut n, mut fara, mut multe, mut fara_cat) = (0u64, 0u64, 0u64, 0u64);
+    let mut semne_n: BTreeMap<String, u64> = BTreeMap::new();
+    let mut automat_scos_de_pe_raft = 0u64;
     for (k, r) in BufReader::new(f).lines().enumerate() {
         let r = r.unwrap_or_else(|e| opreste(&format!("{}: {}", cat, e)));
         if r.is_empty() {
@@ -78,8 +81,21 @@ fn main() {
         if cs.is_empty() {
             fara_cat += 1;
         }
-        let rf = m.rafturi(cs.iter().map(|x| x.as_str()));
-        if rf.is_empty() {
+        let sm = raft::semne(cs.iter().map(|x| x.as_str()));
+        let automat = sm.contains(&raft::SEMN_AUTOMAT);
+        for x in &sm {
+            *semne_n.entry(String::from(*x)).or_default() += 1;
+        }
+        let rf = if automat {
+            // ar fi fost pe un raft fără semn?
+            if !m.rafturi(cs.iter().map(|x| x.as_str())).is_empty() {
+                automat_scos_de_pe_raft += 1;
+            }
+            Default::default()
+        } else {
+            m.rafturi(cs.iter().map(|x| x.as_str()))
+        };
+        if rf.is_empty() && !automat {
             fara += 1;
             for c in &cs {
                 *fara_raft_cat.entry(c.clone()).or_default() += 1;
@@ -92,7 +108,7 @@ fn main() {
             *pe_raft.entry(x.clone()).or_default() += 1;
         }
         let rf: Vec<&str> = rf.iter().map(|x| x.as_str()).collect();
-        let linie = format!("{}\t{}\t{}\n", id, titlu.replace(['\t', '\n'], " "), rf.join(","));
+        let linie = format!("{}\t{}\t{}\t{}\n", id, titlu.replace(['\t', '\n'], " "), rf.join(","), sm.join(","));
         o.write_all(linie.as_bytes()).unwrap_or_else(|e| opreste(&e.to_string()));
     }
     o.flush().unwrap_or_else(|e| opreste(&e.to_string()));
@@ -106,6 +122,8 @@ fn main() {
         ("articole", Json::Int(n as i64)),
         ("fara_categorii", Json::Int(fara_cat as i64)),
         ("fara_raft", Json::Int(fara as i64)),
+        ("semne", Json::Obiect(semne_n.into_iter().map(|(k, v)| (k, Json::Int(v as i64))).collect())),
+        ("afara_automat_care_ar_fi_avut_raft", Json::Int(automat_scos_de_pe_raft as i64)),
         ("pe_doua_sau_mai_multe", Json::Int(multe as i64)),
         ("pe_raft", Json::Obiect(pe_raft.into_iter().map(|(k, v)| (k, Json::Int(v as i64))).collect())),
         ("categoriile_articolelor_fara_raft", Json::Lista(top.iter().take(60)
@@ -113,5 +131,5 @@ fn main() {
     ]);
     fs::write(dir.join("numaratori.json"), pyjson::scrie_cu_indent(&man, 1) + "\n")
         .unwrap_or_else(|e| opreste(&e.to_string()));
-    eprintln!("articole {} · fără raft {} · pe 2+ rafturi {}", n, fara, multe);
+    eprintln!("articole {} · fără raft {} (în afara celor {}) · pe 2+ rafturi {}", n, fara, raft::SEMN_AUTOMAT, multe);
 }

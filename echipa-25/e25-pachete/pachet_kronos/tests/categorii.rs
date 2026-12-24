@@ -106,10 +106,45 @@ fn programele_pe_arhiva_mica() {
         .arg("--iesire").arg(tmp.join("r")).output().unwrap();
     assert!(st.status.success(), "{}", String::from_utf8_lossy(&st.stderr));
     let r = fs::read_to_string(tmp.join("r/rafturi.tsv")).unwrap();
-    assert_eq!(r, "10\tEnergie\tștiințe\n11\tIon Fizicianul\toameni,științe\n12\tGol\t\n13\tMotor\tștiințe\n\
-                   14\tDoar ciot\t\n");
+    // runda a șaisprezecea: a patra coloană = semnele (`AFARA-automat`, `SEMN-in-viata`); aici niciunul
+    assert_eq!(r, "10\tEnergie\tștiințe\t\n11\tIon Fizicianul\toameni,științe\t\n12\tGol\t\t\n13\tMotor\tștiințe\t\n\
+                   14\tDoar ciot\t\t\n");
     let n = fs::read_to_string(tmp.join("r/numaratori.json")).unwrap();
     assert!(n.contains("\"fara_raft\": 2,"), "{}", n);
     assert!(n.contains("\"pe_doua_sau_mai_multe\": 1,"), "{}", n);
+    let _ = fs::remove_dir_all(&tmp);
+}
+
+/// Runda a șaisprezecea (nota centrului 24 dec 18:01, punctul 4): un articol „create automat” nu ajunge pe niciun raft,
+/// oricâte alte categorii cu raft are; semnul `SEMN-in-viata` se scrie pentru discuțiile articolelor.
+#[test]
+fn afara_automat_si_in_viata() {
+    assert!(raft::e_automat("Articole despre actori și regizori create automat"));
+    assert!(raft::e_automat("Articole_despre_asteroizi_create_automat"));
+    assert!(!raft::e_automat("Automatică"));
+    assert!(raft::e_in_viata("Oameni în viață") && raft::e_in_viata("Americani în viaţă"));
+    assert!(!raft::e_in_viata("Viața la țară"));
+    let tmp = std::env::temp_dir().join(format!("raft_automat_{}", std::process::id()));
+    let _ = fs::remove_dir_all(&tmp);
+    fs::create_dir_all(&tmp).unwrap();
+    fs::write(tmp.join("categorii.jsonl"), concat!(
+        "{\"id\": \"1\", \"title\": \"Asteroidul X\", \"categorii\": [\"Fizică\", \"Articole despre asteroizi create automat\"], \"din_formate\": []}\n",
+        "{\"id\": \"2\", \"title\": \"Ion Viu\", \"categorii\": [\"Fizicieni\"], \"din_formate\": [\"Oameni în viață\"]}\n",
+        "{\"id\": \"3\", \"title\": \"Regizorul Y\", \"categorii\": [\"Oameni în viață\"], \"din_formate\": [\"Articole despre actori și regizori create automat\"]}\n",
+        "{\"id\": \"4\", \"title\": \"Mecanica\", \"categorii\": [\"Fizică\"], \"din_formate\": []}\n",
+    )).unwrap();
+    fs::write(tmp.join("arbore.tsv"), "").unwrap();
+    fs::write(tmp.join("potrivire.tsv"), "științe\texact\tFizică\noameni\texact\tFizicieni\noameni\texact\tOameni în viață\n").unwrap();
+    let st = Command::new(env!("CARGO_BIN_EXE_raft")).arg("--categorii").arg(tmp.join("categorii.jsonl"))
+        .arg("--arbore").arg(tmp.join("arbore.tsv")).arg("--potrivire").arg(tmp.join("potrivire.tsv"))
+        .arg("--iesire").arg(tmp.join("r")).output().unwrap();
+    assert!(st.status.success(), "{}", String::from_utf8_lossy(&st.stderr));
+    let r = fs::read_to_string(tmp.join("r/rafturi.tsv")).unwrap();
+    assert_eq!(r, "1\tAsteroidul X\t\tAFARA-automat\n2\tIon Viu\toameni\tSEMN-in-viata\n\
+                   3\tRegizorul Y\t\tAFARA-automat,SEMN-in-viata\n4\tMecanica\tștiințe\t\n");
+    let n = fs::read_to_string(tmp.join("r/numaratori.json")).unwrap();
+    assert!(n.contains("\"fara_raft\": 0,"), "{}", n);
+    assert!(n.contains("\"AFARA-automat\": 2"), "{}", n);
+    assert!(n.contains("\"afara_automat_care_ar_fi_avut_raft\": 2,"), "{}", n);
     let _ = fs::remove_dir_all(&tmp);
 }

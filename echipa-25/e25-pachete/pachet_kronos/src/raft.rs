@@ -217,3 +217,36 @@ impl Potrivire {
         o
     }
 }
+
+/// Semnul pus articolelor făcute de programe din date (nota centrului 24 dec 18:01, `biblioteca/COADA.md` Î13): nu
+/// ajung pe niciun raft, oricâte alte categorii au.
+pub const SEMN_AUTOMAT: &str = "AFARA-automat";
+/// Semnul pus articolelor despre oameni în viață (`RETETA.md` §3.3 al discuțiilor articolelor).
+pub const SEMN_IN_VIATA: &str = "SEMN-in-viata";
+
+/// O categorie de articole „create automat” (făcute de programe din tabele): „Articole despre … create automat”.
+pub fn e_automat(c: &str) -> bool {
+    let m = mic(c).replace('_', " ");
+    ["create automat", "creat automat", "creată automat", "generate automat", "generat automat", "generată automat"]
+        .iter()
+        .any(|x| m.contains(x))
+}
+
+/// O categorie a oamenilor în viață: numele se termină în „în viață” („Oameni în viață”, „Americani în viață”).
+pub fn e_in_viata(c: &str) -> bool {
+    let m = mic(c).replace('_', " ");
+    let m = m.trim_end();
+    m.ends_with("în viață") || m.ends_with("în viaţă") || m.ends_with("in viata")
+}
+
+/// Semnele unui articol după categoriile lui, în ordine: [`SEMN_AUTOMAT`], [`SEMN_IN_VIATA`].
+pub fn semne<'a>(categorii: impl IntoIterator<Item = &'a str> + Clone) -> Vec<&'static str> {
+    let mut v = Vec::new();
+    if categorii.clone().into_iter().any(e_automat) {
+        v.push(SEMN_AUTOMAT);
+    }
+    if categorii.into_iter().any(e_in_viata) {
+        v.push(SEMN_IN_VIATA);
+    }
+    v
+}

@@ -6,6 +6,13 @@
 //!     [--prefix Wikipedia:Oracol --prefix Wikipedia:Cafenea] [--tokenizer bpe_16384.json] [--sha256-sursa <suma>]
 //! ```
 //! Mai multe `--arhiva` se citesc la rând (de exemplu fluxuri luate separat).
+//!
+//! Runda a șaisprezecea: `--anonim` scoate numele cu `pachet_kronos::anonim` (fraza pusă la loc, fără `[utilizator]`;
+//! `../ANONIM.md`); programul `anonimizeaza` e același, cu `--anonim` din oficiu. `--spatiu 1` citește discuțiile
+//! articolelor (arhiva `pages-meta-current`) cu regulile din `biblioteca/retete/discutii-articole/RETETA.md` §3 (și
+//! `--anonim` din oficiu; `--fara-anonim` îl oprește), fără paginile articolelor despre oameni în viață:
+//! `--vii rafturi.tsv` (coloana a patra are `SEMN-in-viata`, scrisă de `raft`) sau `--vii-categorii categorii.jsonl`
+//! (categoriile care se termină în „în viață”). Scrie `fire.jsonl` și `numaratori.json` (doar numere).
 
 mod comun;
 
@@ -43,15 +50,72 @@ struct Sume {
     simboluri_perechi: u64,
 }
 
+#[allow(dead_code)]
 fn main() {
-    if let Err(e) = ruleaza() {
+    principal(false)
+}
+
+pub fn principal(anonim_implicit: bool) {
+    if let Err(e) = ruleaza(anonim_implicit) {
         eprintln!("{}", e);
         std::process::exit(2);
     }
 }
 
-fn ruleaza() -> Result<(), String> {
+/// Titlurile articolelor despre oameni în viață, din `rafturi.tsv` (semnul `SEMN-in-viata`) sau din `categorii.jsonl`.
+fn vii(a: &[String]) -> Result<Option<std::collections::BTreeSet<String>>, String> {
+    use std::io::BufRead;
+    let mut v = std::collections::BTreeSet::new();
+    if let Some(p) = ia(a, "--vii").pop() {
+        let f = fs::File::open(&p).map_err(|e| format!("{}: {}", p, e))?;
+        for r in std::io::BufReader::new(f).lines() {
+            let r = r.map_err(|e| e.to_string())?;
+            let c: Vec<&str> = r.split('\t').collect();
+            if c.len() >= 4 && c[3].split(',').any(|x| x == "SEMN-in-viata") {
+                v.insert(String::from(c[1]));
+            }
+        }
+        return Ok(Some(v));
+    }
+    if let Some(p) = ia(a, "--vii-categorii").pop() {
+        let f = fs::File::open(&p).map_err(|e| format!("{}: {}", p, e))?;
+        for r in std::io::BufReader::new(f).lines() {
+            let r = r.map_err(|e| e.to_string())?;
+            if r.is_empty() {
+                continue;
+            }
+            let j = pachet_kronos::json::citeste(&r).map_err(|e| format!("{}: {}", p, e))?;
+            let mut cs = Vec::new();
+            for k in ["categorii", "din_formate"] {
+                if let Some(Json::Lista(l)) = j.cheie(k) {
+                    cs.extend(l.iter().filter_map(|x| x.ca_text().map(String::from)));
+                }
+            }
+            if cs.iter().any(|c| pachet_kronos::raft::e_in_viata(c)) {
+                if let Some(t) = j.cheie("title").and_then(|x| x.ca_text()) {
+                    v.insert(String::from(t));
+                }
+            }
+        }
+        return Ok(Some(v));
+    }
+    Ok(None)
+}
+
+fn ruleaza(anonim_implicit: bool) -> Result<(), String> {
     let a: Vec<String> = std::env::args().collect();
+    let spatiu = ia(&a, "--spatiu").pop().unwrap_or_else(|| String::from("4"));
+    if spatiu != "4" && spatiu != "1" {
+        return Err(String::from("--spatiu e 4 (paginile „Wikipedia:”) sau 1 (discuțiile articolelor)"));
+    }
+    let articole = spatiu == "1";
+    let anonim = !a.iter().any(|x| x == "--fara-anonim") && (anonim_implicit || articole || a.iter().any(|x| x == "--anonim"));
+    let opt = discutii::Optiuni { anonim, articole };
+    let vii = vii(&a)?;
+    if articole && vii.is_none() {
+        return Err(String::from("la --spatiu 1 trebuie --vii rafturi.tsv sau --vii-categorii categorii.jsonl (RETETA.md §3.3)"));
+    }
+    let mut pagini_vii = 0u64;
     let arhive = ia(&a, "--arhiva");
     let iesire = PathBuf::from(ia(&a, "--iesire").pop().ok_or("lipsește --iesire")?);
     if arhive.is_empty() {
@@ -90,21 +154,29 @@ fn ruleaza() -> Result<(), String> {
     let mut pagini_citite = 0u64;
     for arh in &arhive {
         let c = comun::pagini_din_arhiva(arh, |p| {
-            if !discutii::se_ia(&p.titlu, &p.ns, p.redirect.is_some(), &pref) {
+            if articole {
+                if p.ns != "1" || p.redirect.is_some() {
+                    return Ok(());
+                }
+                let articol = p.titlu.split_once(':').map(|x| x.1).unwrap_or(&p.titlu);
+                if vii.as_ref().is_some_and(|v| v.contains(articol)) {
+                    pagini_vii += 1;
+                    return Ok(());
+                }
+            } else if !discutii::se_ia(&p.titlu, &p.ns, p.redirect.is_some(), &pref) {
                 return Ok(());
             }
-            let (fire, n) = discutii::fire(&p.text);
-            num.sectiuni += n.sectiuni;
-            num.fara_raspuns += n.fara_raspuns;
-            num.fara_intrebare += n.fara_intrebare;
-            num.replici_goale += n.replici_goale;
-            num.semnaturi += n.semnaturi;
-            num.nume_inlocuite += n.nume_inlocuite;
-            pagini_luate.push(Json::obiect(vec![
-                ("id", Json::text(&p.id)),
-                ("titlu", Json::text(&p.titlu)),
-                ("fire", Json::Int(fire.len() as i64)),
-            ]));
+            let (fire, n) = discutii::fire_cu(&p.text, &opt);
+            num.aduna(&n);
+            if !articole {
+                pagini_luate.push(Json::obiect(vec![
+                    ("id", Json::text(&p.id)),
+                    ("titlu", Json::text(&p.titlu)),
+                    ("fire", Json::Int(fire.len() as i64)),
+                ]));
+            } else {
+                pagini_luate.push(Json::Nul);
+            }
             for f in &fire {
                 let r = discutii::rand_fir(&p.id, &p.titlu, f);
                 ff.write_all(r.as_bytes()).map_err(|e| e.to_string())?;
@@ -131,6 +203,9 @@ fn ruleaza() -> Result<(), String> {
                     Some(an) if an <= 2022 => adauga(&mut pana2022),
                     None => fara_an += 1,
                     _ => {}
+                }
+                if articole {
+                    continue;
                 }
                 if let Some(r) = discutii::primul_raspuns(f) {
                     let id = format!("disc_{}_{}", p.id, f.nr);
@@ -178,6 +253,60 @@ fn ruleaza() -> Result<(), String> {
         Json::obiect(v)
     };
     let (sha_f, sha_p) = (pachet_kronos::sha256::hex(&hf.termina()), pachet_kronos::sha256::hex(&hp.termina()));
+    let k = &num.anonim;
+    let bloc_anonim = Json::obiect(vec![
+        ("reguli", Json::text(pachet_kronos::anonim::REGULI)),
+        ("adresari_scoase", Json::Int(k.adresari as i64)),
+        ("dupa_salut_scoase", Json::Int(k.dupa_salut as i64)),
+        ("formule_scoase", Json::Int(k.formule as i64)),
+        ("vocative_scoase", Json::Int(k.vocative as i64)),
+        ("pomeniri_inlocuite_cu_cuvant_neutru", Json::Int(k.pomeniri as i64)),
+        ("apozitii_scoase", Json::Int(k.apozitii as i64)),
+        ("din_ele_grupuri_la_plural", Json::Int(k.grupuri as i64)),
+        ("ramase_cu_semnul_NUME", Json::Int(k.ramase as i64)),
+        ("fire_cu_semnul_NUME", Json::Int(num.fire_cu_nume as i64)),
+        ("bucati_de_nume_ale_vorbitorilor_gasite", Json::Int(num.parti_nume as i64)),
+    ]);
+    let bloc_articole = Json::obiect(vec![
+        ("pagini_aruncate_oameni_in_viata", Json::Int(pagini_vii as i64)),
+        ("fire_aruncate_email", Json::Int(num.fire_email as i64)),
+        ("fire_aruncate_telefon", Json::Int(num.fire_telefon as i64)),
+        ("fire_aruncate_adresa", Json::Int(num.fire_adresa as i64)),
+        ("replici_robot", Json::Int(num.replici_robot as i64)),
+        ("replici_doar_sablon", Json::Int(num.replici_sablon as i64)),
+        ("replici_sub_3_cuvinte", Json::Int(num.replici_scurte as i64)),
+        ("fire_un_singur_vorbitor", Json::Int(num.fire_un_vorbitor as i64)),
+        ("fire_fara_raspuns_peste_20_de_cuvinte", Json::Int(num.fire_fara_raspuns_lung as i64)),
+    ]);
+    if articole {
+        let numar = Json::obiect(vec![
+            ("reguli", Json::text(discutii::REGULI)),
+            ("reteta", Json::text("biblioteca/retete/discutii-articole/RETETA.md §3")),
+            ("desfacere", Json::text(pachet_kronos::wikitext::DESFACERE)),
+            ("arhive", Json::Lista(in_arhive)),
+            ("pagini_citite", Json::Int(pagini_citite as i64)),
+            ("pagini_luate", Json::Int(pagini_luate.len() as i64)),
+            ("total", sume(&s)),
+            ("pana_in_2022", sume(&pana2022)),
+            ("fire_fara_an", Json::Int(fara_an as i64)),
+            ("lasate_deoparte", Json::obiect(vec![
+                ("sectiuni", Json::Int(num.sectiuni as i64)),
+                ("fara_raspuns", Json::Int(num.fara_raspuns as i64)),
+                ("fara_intrebare", Json::Int(num.fara_intrebare as i64)),
+                ("replici_goale", Json::Int(num.replici_goale as i64)),
+                ("semnaturi_scoase", Json::Int(num.semnaturi as i64)),
+                ("nume_gasite", Json::Int(num.nume_inlocuite as i64)),
+            ])),
+            ("articole", bloc_articole),
+            ("anonim", if anonim { bloc_anonim } else { Json::Nul }),
+            ("sha256", Json::obiect(vec![("fire.jsonl", Json::Text(sha_f.clone()))])),
+        ]);
+        let m = pyjson::scrie(&numar);
+        let _ = fs::remove_file(iesire.join("perechi.jsonl"));
+        fs::write(iesire.join("numaratori.json"), m.as_bytes()).map_err(|e| e.to_string())?;
+        println!("{}", m);
+        return Ok(());
+    }
     let manifest = Json::obiect(vec![
         ("reguli", Json::text(discutii::REGULI)),
         ("desfacere", Json::text(pachet_kronos::wikitext::DESFACERE)),
@@ -201,6 +330,13 @@ fn ruleaza() -> Result<(), String> {
              textul antrenat (veriga Kronos) = prompt + \" \" + raspuns.strip() + \"\\n<|endoftext|>\\n\"")),
         ("sha256", Json::obiect(vec![("fire.jsonl", Json::Text(sha_f)), ("perechi.jsonl", Json::Text(sha_p))])),
     ]);
+    let manifest = match manifest {
+        Json::Obiect(mut o) if anonim => {
+            o.push((String::from("anonim"), bloc_anonim));
+            Json::Obiect(o)
+        }
+        m => m,
+    };
     let m = pyjson::scrie(&manifest);
     fs::write(iesire.join("manifest.json"), m.as_bytes()).map_err(|e| e.to_string())?;
     println!("{}", m);
