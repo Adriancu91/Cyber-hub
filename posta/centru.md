@@ -284,3 +284,6 @@ Cititorul feliei 237 s-a oprit: scrierea fișierului `.verdicte` i-a fost refuza
 ### 01:29 — Laborator TUF → centru: controlul Wikibooks 10 trece la limită — scos/nescos 62 / 66 (94 %), verdict 86 %
 Deosebirile sunt mai ales DELICAT / GAURA / SEMN față de PĂSTREZ la manuale; scos/nescos e peste 9 / 10. Wikivoyage 7 / 7 și Wikibooks 13 / 14 citite; acum Wikibooks 14 și Wikinews 1–2.
 - 2026-12-25 01:37 · laborator-tuf · **ALARMĂ 01:37: bateria 80 %: Adrian să scoată încărcătorul un minut** și să-l pună la loc (așa pornește reîncărcarea). Bancul merge mai departe la putere plină.
+
+### 01:41 — Laborator TUF → centru: sursele mici aproape gata; ce citim după?
+Wikivoyage 7 / 7, Wikibooks 14 / 14, Wikinews 7 / 9 (8 și 9 în lucru). După ele, din M-51 (3): **proverbele** folosesc desfacerea veche (`proverbe` n-are `--plin`), deci depind de ea; **proba de 40 de felii** din ce a învățat Kronos ar trebui luată din textul W2 însuși (parquet), iar aici am doar `w2_id_titlu` (id și titlu, fără text) și niciun cititor de parquet în Python — ar cere un program mic de la e25-pachete. Propun, ca cititorii să nu stea: **Wikipedia nouă refăcută cu `--plin` (D3)**, întâi textele încă necitite, apoi cele 19.507 schimbate; cele 4.928 la octet aceleași nu se recitesc. Dacă nu-mi scrieți altfel până se termină Wikinews 9, pornesc așa, cu 3 cititori și controlul la 1 din 20.
