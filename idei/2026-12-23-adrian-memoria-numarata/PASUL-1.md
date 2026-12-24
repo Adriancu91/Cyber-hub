@@ -42,3 +42,4 @@ Un singur fișier: tabelul cu cifrele pe mărimi și brațe, zgomotul, verdictul
 - **Limitele raportului, de ținut lângă cifre:** B0 nu ajunsese la plafon (mai scădea cu 3,8 % în ultimii 1.000 de pași); modelul a citit doar jumătate din A (Kronos trece de mai multe ori prin date), deci și T1 aduce text necitit; o singură sămânță la T1 / T2; 4.096 simboluri, context 128, cel mult 12 M parametri.
 - **Urmează:** `PASUL-2.md` (tabelul la ieșire, pe modelele B0 deja antrenate, fără nicio antrenare nouă) — dacă Adrian îl dă proiectului de studii.
 
+- **Dat mai departe:** Adrian a dat `PASUL-2.md` proiectului de studii pe 24 dec, 02:36. Raportul vine prin el.
