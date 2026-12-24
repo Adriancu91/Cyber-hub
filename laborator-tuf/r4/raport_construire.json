@@ -1,20 +1,20 @@
 {
  "extractor_cerut": "propriu",
- "versiune": "1.7",
+ "versiune": "1.8",
  "perechi": 31,
  "scoase_bac_e_c_istorie": 6,
  "fara_pereche": [
   "Proba_A_limba_romana_oral_model_2026.pdf"
  ],
  "itemi_pe_parte": {
-  "R4-BAC-MAT": 2,
+  "R4-BAC-MAT": 3,
   "R4-BAC-RO": 5,
   "R4-EN-MAT": 30
  },
  "verificare_al_doilea_cititor": {
   "al_doilea_cititor": "pdftotext",
   "grupuri": 57,
-  "la_fel": 37,
+  "la_fel": 38,
   "scoase_nepotrivire": [
    "r4-bac-2026-examen-e-a-romana-real-tehn-2026-01-sI",
    "r4-bac-2026-examen-e-c-matematica-m-mate-info-2026-04-lro-sI",
@@ -28,7 +28,6 @@
    "r4-bac-2026-simulare-e-a-romana-real-tehn-2026-simulare-sI",
    "r4-bac-2026-simulare-e-c-matematica-m-mate-info-2026-simulare-lro-sI",
    "r4-bac-2026-simulare-e-c-matematica-m-pedagogic-2026-simulare-lro-sI",
-   "r4-bac-2026-simulare-e-c-matematica-m-st-nat-2026-simulare-lro-sI",
    "r4-bac-2026-simulare-e-c-matematica-m-tehnologic-2026-simulare-lro-sI",
    "r4-en-2026-examen-enviii-matematica-2026-05-lro-sI-01",
    "r4-en-2026-examen-enviii-matematica-2026-05-lro-sI-02",
@@ -38,9 +37,9 @@
    "r4-en-2026-simulare-en-viii-matematica-2026-simulare-2-lro-sI-03"
   ],
   "de_ce_pe_scurt": {
-   "aceleași semne, altă ordine": 13,
+   "aceleași semne, altă ordine": 14,
    "grupul lipsește la al doilea cititor": 1,
-   "semne diferite": 6
+   "semne diferite": 4
   },
   "de_ce": {
    "r4-bac-2026-examen-e-a-romana-real-tehn-2026-01-sI": {
@@ -217,33 +216,25 @@
     "randuri_2": 41
    },
    "r4-bac-2026-model-e-c-matematica-m-mate-info-2026-model-sI": {
-    "fel": "semne diferite",
+    "fel": "aceleași semne, altă ordine",
     "unde": {
-     "enunț (sau textul de citit)": 1,
      "variantă": 1
     },
     "lungime_1": 1199,
-    "lungime_2": 1255,
+    "lungime_2": 1199,
     "doar_la_primul": {},
-    "doar_la_al_doilea": {
-     "alte semne": 56
-    },
+    "doar_la_al_doilea": {},
     "semne_doar_la_primul": {},
-    "semne_doar_la_al_doilea": {
-     "U+0002 ?": 25,
-     "U+0003 ?": 24,
-     "U+0004 ?": 6,
-     "U+0001 ?": 1
-    },
-    "bucati_diferite": 17,
+    "semne_doar_la_al_doilea": {},
+    "bucati_diferite": 12,
     "marimi_bucati": [
-     21,
-     21,
-     12,
      7,
      6,
-     5,
      4,
+     3,
+     3,
+     1,
+     1,
      1,
      1,
      1
@@ -253,9 +244,9 @@
      "cifre": 4,
      "litere fără diacritice": 2
     },
-    "prima_diferenta_procent": 19,
+    "prima_diferenta_procent": 88,
     "randuri_1": 39,
-    "randuri_2": 44
+    "randuri_2": 42
    },
    "r4-bac-2026-model-e-c-matematica-m-pedagogic-2026-model-sI": {
     "fel": "aceleași semne, altă ordine",
@@ -403,33 +394,6 @@
     "prima_diferenta_procent": 63,
     "randuri_1": 38,
     "randuri_2": 40
-   },
-   "r4-bac-2026-simulare-e-c-matematica-m-st-nat-2026-simulare-lro-sI": {
-    "fel": "semne diferite",
-    "unde": {
-     "enunț (sau textul de citit)": 1,
-     "variantă": 1
-    },
-    "lungime_1": 1218,
-    "lungime_2": 1220,
-    "doar_la_primul": {},
-    "doar_la_al_doilea": {
-     "alte semne": 2
-    },
-    "semne_doar_la_primul": {},
-    "semne_doar_la_al_doilea": {
-     "U+0002 ?": 1,
-     "U+0001 ?": 1
-    },
-    "bucati_diferite": 2,
-    "marimi_bucati": [
-     1,
-     1
-    ],
-    "semne_in_bucati_la_primul": {},
-    "prima_diferenta_procent": 15,
-    "randuri_1": 31,
-    "randuri_2": 31
    },
    "r4-bac-2026-simulare-e-c-matematica-m-tehnologic-2026-simulare-lro-sI": {
     "fel": "aceleași semne, altă ordine",
@@ -1093,6 +1057,10 @@
     "barem: titlul Subiectul III, cu itemi după el": 1,
     "itemi numerotați în Subiectul I": 6,
     "itemi numerotați în Subiectul II": 6,
+    "semn necitit U+F05B ?": 1,
+    "semn necitit U+F0A2 ?": 7,
+    "semn necitit U+F0B0 ?": 11,
+    "semn necitit U+F0D7 ?": 3,
     "semne „a) b) c) d)” (Subiectul I)": 5,
     "semne „a) b) c) d)” (Subiectul II)": 6,
     "titlul Subiectul I": 1,
@@ -1126,6 +1094,7 @@
     "barem: titlul Subiectul III, cu itemi după el": 1,
     "itemi numerotați în Subiectul I": 6,
     "itemi numerotați în Subiectul II": 6,
+    "semn necitit U+F0B0 ?": 19,
     "semne „a) b) c) d)” (Subiectul I)": 5,
     "semne „a) b) c) d)” (Subiectul II)": 6,
     "titlul Subiectul I": 1,
@@ -1160,6 +1129,14 @@
     "barem: titlul Subiectul III, cu itemi după el": 1,
     "itemi numerotați în Subiectul I": 6,
     "itemi numerotați în Subiectul II": 6,
+    "semn necitit U+F0A2 ?": 5,
+    "semn necitit U+F0B0 ?": 15,
+    "semn necitit U+F0E6 ?": 1,
+    "semn necitit U+F0E7 ?": 1,
+    "semn necitit U+F0E8 ?": 1,
+    "semn necitit U+F0F9 ?": 1,
+    "semn necitit U+F0FA ?": 1,
+    "semn necitit U+F0FB ?": 1,
     "semne „a) b) c) d)” (Subiectul I)": 5,
     "semne „a) b) c) d)” (Subiectul II)": 6,
     "semne „adevărat / fals” (Subiectul I)": 1,
@@ -1182,6 +1159,12 @@
     "litere a)–d) și în enunț (tăiere nesigură)": 1
    },
    "numarate": {
+    "barem fără literă: 1 litere a–d singure": 3,
+    "barem fără literă: are corect": 3,
+    "barem fără literă: are răspuns": 3,
+    "barem fără literă: are „:”": 3,
+    "barem fără literă: conține întreg textul a 0 variante": 3,
+    "barem fără literă: lungime 21–80 semne": 3,
     "barem: itemi numerotați în Subiectul I": 9,
     "barem: itemi numerotați în Subiectul II": 0,
     "barem: litera scrisă fără literă cu semn": 3,
@@ -1197,7 +1180,8 @@
     "semne „adevărat / fals” (Subiectul I)": 1,
     "titlul Subiectul I": 1,
     "titlul Subiectul I, cu itemi după el": 1,
-    "titlul Subiectul II": 1
+    "titlul Subiectul II": 1,
+    "tăiere nesigură: 16 semne de variantă în item": 1
    },
    "extractor": "propriu"
   },
@@ -1211,6 +1195,12 @@
     "litere a)–d) și în enunț (tăiere nesigură)": 1
    },
    "numarate": {
+    "barem fără literă: 1 litere a–d singure": 3,
+    "barem fără literă: are corect": 3,
+    "barem fără literă: are răspuns": 3,
+    "barem fără literă: are „:”": 3,
+    "barem fără literă: conține întreg textul a 0 variante": 3,
+    "barem fără literă: lungime 21–80 semne": 3,
     "barem: itemi numerotați în Subiectul I": 9,
     "barem: itemi numerotați în Subiectul II": 0,
     "barem: litera scrisă fără literă cu semn": 3,
@@ -1226,7 +1216,8 @@
     "semne „adevărat / fals” (Subiectul I)": 1,
     "titlul Subiectul I": 1,
     "titlul Subiectul I, cu itemi după el": 1,
-    "titlul Subiectul II": 1
+    "titlul Subiectul II": 1,
+    "tăiere nesigură: 16 semne de variantă în item": 1
    },
    "extractor": "propriu"
   },
@@ -1240,6 +1231,12 @@
     "litere a)–d) și în enunț (tăiere nesigură)": 1
    },
    "numarate": {
+    "barem fără literă: 1 litere a–d singure": 3,
+    "barem fără literă: are corect": 3,
+    "barem fără literă: are răspuns": 3,
+    "barem fără literă: are „:”": 3,
+    "barem fără literă: conține întreg textul a 0 variante": 3,
+    "barem fără literă: lungime 21–80 semne": 3,
     "barem: itemi numerotați în Subiectul I": 9,
     "barem: itemi numerotați în Subiectul II": 0,
     "barem: litera scrisă fără literă cu semn": 3,
@@ -1255,7 +1252,8 @@
     "semne „adevărat / fals” (Subiectul I)": 1,
     "titlul Subiectul I": 1,
     "titlul Subiectul I, cu itemi după el": 1,
-    "titlul Subiectul II": 1
+    "titlul Subiectul II": 1,
+    "tăiere nesigură: 16 semne de variantă în item": 1
    },
    "extractor": "propriu"
   },
@@ -1269,6 +1267,12 @@
     "litere a)–d) și în enunț (tăiere nesigură)": 1
    },
    "numarate": {
+    "barem fără literă: 1 litere a–d singure": 3,
+    "barem fără literă: are corect": 3,
+    "barem fără literă: are răspuns": 3,
+    "barem fără literă: are „:”": 3,
+    "barem fără literă: conține întreg textul a 0 variante": 3,
+    "barem fără literă: lungime 21–80 semne": 3,
     "barem: itemi numerotați în Subiectul I": 9,
     "barem: itemi numerotați în Subiectul II": 0,
     "barem: litera scrisă fără literă cu semn": 3,
@@ -1284,7 +1288,8 @@
     "semne „adevărat / fals” (Subiectul I)": 1,
     "titlul Subiectul I": 1,
     "titlul Subiectul I, cu itemi după el": 1,
-    "titlul Subiectul II": 1
+    "titlul Subiectul II": 1,
+    "tăiere nesigură: 16 semne de variantă în item": 1
    },
    "extractor": "propriu"
   },
@@ -1298,6 +1303,12 @@
     "litere a)–d) și în enunț (tăiere nesigură)": 1
    },
    "numarate": {
+    "barem fără literă: 1 litere a–d singure": 3,
+    "barem fără literă: are corect": 3,
+    "barem fără literă: are răspuns": 3,
+    "barem fără literă: are „:”": 3,
+    "barem fără literă: conține întreg textul a 0 variante": 3,
+    "barem fără literă: lungime 21–80 semne": 3,
     "barem: itemi numerotați în Subiectul I": 9,
     "barem: itemi numerotați în Subiectul II": 0,
     "barem: litera scrisă fără literă cu semn": 3,
@@ -1313,7 +1324,8 @@
     "semne „adevărat / fals” (Subiectul I)": 1,
     "titlul Subiectul I": 1,
     "titlul Subiectul I, cu itemi după el": 1,
-    "titlul Subiectul II": 1
+    "titlul Subiectul II": 1,
+    "tăiere nesigură: 16 semne de variantă în item": 1
    },
    "extractor": "propriu"
   }
