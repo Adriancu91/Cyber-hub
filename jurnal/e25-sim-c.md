@@ -2,3 +2,4 @@
 - 2026-12-24 11:15–17:25: SIM-E gata (PLD nu trece: +0,034 la timp egal, −21,5 % pe pas; B0 neaplatizat). Toți cei 3 pași GATA, predați centrului.
 - 2026-12-24 17:30–19:45: GATA-ul din 17:25 era greșit (nota 11:16 p. 2–3 nefăcute). SIM-MA: media din răcirea lui A nu ajută (+0,004). SIM-T: noaptea 3 aduce −0,08; repetarea costă −0,014 după 3 nopți (dublu față de noaptea 2). GATA, predate.
 - 2026-12-24 22:05: SIM-RF gata (refac în loc să țin): gradiente identice la bit la k = 1–6; vârful 271 → 71 MiB la k = 2, +29 % timp; la 12 × 768 ~1.389 MiB pentru ~81 ms, față de ~229 ms prin RAM (socoteală). Predat centrului.
+- 2026-12-24 23:40: SIM-C gata (ordinea treptelor): după prag B și C bat A (−0,012), dar zgomotul adevărat e mai mare (s3); B mai bun pe 3/3 semințe, câștigul vine în răcire (treapta grea). Predat centrului; urmează SIM-T2.

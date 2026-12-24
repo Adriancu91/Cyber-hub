@@ -18,3 +18,5 @@
   înapoi (a ține doar intrarea fiecărei bucăți de straturi și a reface restul) e idee publică, cunoscută; funcția `Bucata` e scrisă
   de noi, nu e cea gata din bibliotecă. Memoria: `saved_tensors_hooks` (PyTorch) pentru calculele ținute, `mallinfo2` (glibc)
   citit după fiecare operație pentru vârf. Textul: `cod/aduce.py` (8 MB), același manifest și același SHA-256.
+- **SIM-C (24 dec, noaptea):** `cod/simC.py`, `cod/analizaC.py`, `cod/lantC.sh` scrise de noi, după `simL.py`. Măsura greutății
+  (media lui −log₂ al frecvenței simbolului) e o idee publică simplă; fără alt model ca judecător. Același text (`cod/aduce.py`, 8 MB).
