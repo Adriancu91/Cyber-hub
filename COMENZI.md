@@ -203,6 +203,13 @@ Fiecare comandă are `- data:`, `- stare:`, `- ce:`, `- rezultat:` și cel mult 
 - granițe: legea lui Kronos (doar text scris de oameni; niciun text generat sau tradus automat); doar licență limpede, citită în pagina sursei (domeniu public, CC0, CC BY, CC BY-SA, texte oficiale libere) — restul în `biblioteca/NU-SE-POATE.md`; fără date personale; `robots.txt` și regulile site-urilor respectate; niciun text din surse în hub (doar catalog, rețete, manifeste); examenele nu intră niciodată în antrenare; **ce intră în antrenarea lui Kronos hotărăște Adrian, set cu set**.
 - în vigoare: tot ce e mai sus (24 dec).
 
+### C-213 · e25-revizie-hub, e25-revizie-os, e25-revizie-motor, laborator-tuf, centrul · ECONOMIA PLANULUI — unelte, butoane, șabloane
+- data: 2026-12-24 19:04 · de la: Adrian (24 dec 18:58 și 19:03, vorbele în `DECIZII.md`), prin centrul de comandă
+- stare: nou
+- ce: Azi consumăm ~1,8 % din plan pe oră; o săptămână întreagă ține la ~0,6 %. Construim acum uneltele care fac același lucru cu mai puțin: `am-treaba` (o sesiune pornește doar când are ce face), `fisa` (pagina scurtă de pornire), `ritm` (maneta cu trei trepte), șabloane, `proba` și `citeste-raport` (rutina plăcii într-o comandă). Planul și tabelul cine ce scrie: `studiu/2026-12-24_economia/PLAN.md`. Sarcina fiecărei sesiuni e în nota de la sfârșitul `SARCINA.md` a ei.
+- granițe: **orarul sesiunilor NU se schimbă acum** (se hotărăște luni 28 dec, la resetare). Nicio unealtă nu pornește sesiuni, nu schimbă orare, nu atinge chei: doar citește hub-ul și tipărește. Uneltele se predau în dosarul sesiunii; în `centru/unelte/` le mută doar centrul. Placa, antrenările lui Kronos și lucrul la OS nu se încetinesc.
+- în vigoare: tot ce e mai sus (24 dec).
+
 ## Închise pe 23 dec 2026 (întregi în `arhiva/2026-12-23/COMENZI.md`; nimic șters)
 - **C-190** · toate proiectele · Ședința generală — pauză de la 8 dec 2026, 12:00 · gata — ÎNCHEIAT 23 dec (pauza s-a terminat pe 9 dec); nicio sesiune nu se oprește din cauza ei
 - **C-183** · cyber-universe + cyber-gpu + kronos · Direcția: legăm tot, ieșim din Windows, antrenările  · gata — înlocuită de C-203 și C-205 (Kronos se antrenează în OS din 23 dec)
