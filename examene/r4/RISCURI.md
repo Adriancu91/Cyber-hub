@@ -94,3 +94,15 @@ Scris 23 dec 2026. Fiecare risc: ce e, cât de rău, ce am făcut, ce rămâne d
 - **Română, litera după „răspuns … corect:”:** se ia doar dacă e singura literă a–d singură din tot itemul din barem
   și nu e urmată de un cuvânt („a treia”, „a doua” nu sunt litera „a”). Un barem care ar scrie „răspuns corect: c”
   dar și altă literă singură (de ex. prepoziția „a”) iese afară — prudent, nu se ghicește.
+
+## După raportul 1.9 (24 dec 2026, 05:58): 57 de grupuri R4-EN, un singur an
+- **Un singur an (2026).** Site-ul ține doar anul curent (2024 și 2025 dau 404). Regula din `PREINREGISTRARE.md` §2
+  („un an întreg iese dacă ≥ 2 itemi ai lui sunt găsiți”) poate scoate deci **tot R4-EN** la o singură scurgere dublă —
+  de exemplu dacă o sursă nouă din amestec (o copie Wikipedia din 2026, `conversatie-2`) citează subiectele. Data
+  (după aprilie 2024) nu ajunge: scurgerile pe text se fac pe workstation, pe tot amestecul, înainte de martor.
+- **57 de grupuri e puțin.** La p ≈ 0,3 o eroare standard e ~0,06 (nu ~0,046, cum am socotit la ~100 de grupuri);
+  R4-EN-RO are 12 grupuri, deci nu poate da singur „parțial” (cere ≥ 30). Pragurile rămân cum sunt; notat la
+  `PRAGURI_PROPUSE.md` §5 pentru supraveghetor.
+- **Română: 3 itemi pe document** (5 documente). Dacă itemii unui document stau pe același text de citit (n-am văzut
+  textele), cei 12 nu sunt independenți și intervalul real e mai larg decât arată numărul de itemi.
+

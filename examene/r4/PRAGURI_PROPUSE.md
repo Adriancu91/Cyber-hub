@@ -34,3 +34,11 @@ văzut dacă nu cumva textele au intrat în antrenare (scurgerile se refac).
 ## 4. Când se notează
 La fiecare etapă (după conversație, mărire, context, raționament, planificare, cod), alături de examenul etapei: R4 e
 paza „de om” care arată dacă modelul se apropie de ce face un elev, nu poarta vreunei etape.
+
+## 5. Notă după numărarea grupurilor (24 dec 2026, 06:30 — **nicio notare făcută, niciun model văzut**)
+Tăierea pe TUF (1.9) dă **57 de grupuri R4-EN** (45 matematică + 12 română), înainte de scurgeri. Pragurile de mai sus
+**nu le schimb**. Doar socoteala pentru supraveghetor, care le fixează: la 57 de grupuri și p ≈ 0,3 o eroare standard
+e ~0,061, deci Δ 0,10 ≈ 1,6 erori standard (nu 2, cum era la ~100); a treia condiție („limita de jos > 0,25”) rămâne
+paza adevărată. R4-EN-RO (12) nu poate da „parțial” singur. Dacă supraveghetorul vrea alt prag, îl scrie el, acum,
+înaintea martorului.
+

@@ -38,9 +38,11 @@ sau desen necitit, variante lipsă, mai multe litere în barem) **nu intră** ș
   crește (CTX-1 măsoară asta separat).
 - Câți itemi vor fi nu se știe încă (subiectele nu se pot citi din cloud — `RISCURI.md` §1). Ghicitul meu: 60–140
   de itemi la R4-EN pe 2024–2026 → intervalele sunt late (±0,08); de aceea R4 e **paza „de om”**, nu poarta.
+  **Cifra adevărată (TUF, 24 dec 05:58, versiunea 1.9):** doar 2026 există pe site → **57 de grupuri R4-EN** (45
+  matematică + 12 română), înainte de scurgeri; plus 3 documente de biți la Bac matematică și 5 la Bac română.
 - Nu înlocuiește `examen_bpb`, româna (K1), EC-1, CTX-1, RAT-1, PLAN-1, COD-1: le stă alături.
 
 ## Unde e restul
 `EXAMEN/README.md` (cum se rulează: TUF, apoi workstation), `EXAMEN/PORNIRE.json` (paginile oficiale de unde pornește
-programul), `program/` (aducere, cititorul PDF, tăierea, scurgerile, notarea, 28 de teste), `PREINREGISTRARE.md` (regula,
+programul), `program/` (aducere, cititorul PDF, tăierea, scurgerile, notarea, 52 de teste), `PREINREGISTRARE.md` (regula,
 scrisă înaintea oricărei cifre), `SURSE.md`, `PRAGURI_PROPUSE.md`, `RISCURI.md`.

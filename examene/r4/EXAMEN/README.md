@@ -190,6 +190,24 @@ R4-EN-RO: dacă litera stă după „răspuns … corect:”, **≥ 12** la fel 
 cele două reparații: ≥ 42 (română) sau ≥ 38 (matematică). Dacă română dă tot 0, numărătorii noi arată forma, iar orice
 regulă mai largă merge întâi la centru.
 
+## Raportul 1.9 (Laboratorul, 24 dec 05:58) — R4-EN trece de 40
+Pasul 3 cu 1.9 (TUF, fără descărcare; programele = `SHA256SUMS_PROGRAME`): **87 de grupuri tăiate, 65 la fel** la
+`pdftotext`. Rămân: R4-EN-MAT **45** (din 51 tăiate), R4-EN-RO **12** (din 15), R4-BAC-MAT 3, R4-BAC-RO 5. Deci
+**R4-EN = 57 de grupuri, peste pragul de 40** din `PREINREGISTRARE.md` §5 (înainte de scurgeri, care se fac pe workstation).
+Predicția 1.9: EN-MAT ≥ 38 — **împlinită** (45); EN-RO ≥ 12 — **împlinită** (12); R4-EN ≥ 50 — **împlinită** (57).
+Cele 22 de grupuri scoase de paza celor doi cititori (17 „aceleași semne, altă ordine”, 4 „semne diferite”, 1 lipsă la
+`pdftotext`): la EN, 3 itemi de română (varianta 03: textul de citit în altă ordine), 5 de matematică la varianta 05
+(„ab” / „5” trec de la un item la cel de după, invers la cei doi cititori; sII-06 altă ordine) și 1 la simularea 2.
+Paza a lucrat cum trebuie; **niciun grup nu a fost trecut de mână**, regula și pragul neschimbate.
+Pe fișiere (tăiate de cititorul propriu, înainte de pază): EN-MAT 11 / 11 / 11 / 10 / 8 (examen 01, examen 05, model,
+simularea 2, simularea 1), EN-RO 3 pe fiecare din cele 5 fișiere; Bac: câte un document de biți pe fișier.
+Tot ce e pe TUF și s-a întors în hub e și aici: `MANIFEST_R4_SURSE.json` (69 de fișiere, adrese și sume, fără texte),
+`raport_construire.json` (doar nume de fișiere și numărători), `SHA256SUMS` (sumele de pe TUF pentru `itemi_r4.jsonl`,
+`MANIFEST_R4_SURSE.json`, `MANIFEST.json`; pe workstation pasul 5 trebuie să dea aceleași sume).
+**Ce rămâne (pe workstation, executantul Kronos):** pașii 4–8 de mai jos. Dacă scurgerile scot itemi și R4-EN coboară
+sub 40, R4 doar se scrie (`PREINREGISTRARE.md` §5). Atenție: e un singur an (2026), iar regula „un an întreg iese la
+≥ 2 itemi găsiți” poate scoate tot R4-EN dintr-odată (`RISCURI.md`).
+
 ## Pe TUF (Laboratorul)
 | pas | comanda (din `examene/r4/program/`) | ce iese | durata |
 |---|---|---|---|
