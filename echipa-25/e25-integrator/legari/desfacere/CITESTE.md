@@ -1,6 +1,6 @@
 # Legarea `desface_examene`: programul `desface` (pasul 4) — pentru sesiunea `cyber-universe`
 
-**Nimic nu e aplicat în depozitul OS.** Baza: `main` la **`d6a92c8`**; se aplică și pe `4022d32b` (12:50). Din rădăcina depozitului: `git apply legare.diff`.
+**Nimic nu e aplicat în depozitul OS.** Baza: `main` la **`d6a92c8`**; se aplică și pe `4022d32b` (acolo doar aplicată și compilată; QEMU pe `d6a92c8`). Din rădăcina depozitului: `git apply legare.diff`.
 Merge singură sau cu celelalte legări, în orice ordine (probat: întâi ea și la sfârșit ea, cu toate celelalte cinci).
 
 - `git apply` spune „trailing whitespace” la datele de probă: sunt rânduri `\r\n` puse dinadins; nu le repara (`--whitespace=fix` le strică sumele).

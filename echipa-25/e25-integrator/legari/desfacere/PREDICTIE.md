@@ -14,7 +14,7 @@ Baza: `main` la `d6a92c8`. Crate-ul: `echipa-25/e25-note/desface_examene/` (doar
 | P5 | Avertismentele rămân 44 / 116 / 108 (nucleul) și 12 (programele) | 75 % |
 | P6 | Memoria programului sub 64 MiB la fiecare examen adevărat | 75 % |
 
-## Ce a ieșit (24 dec 2026, 12:35; rândurile de sus neschimbate)
+## Ce a ieșit (24 dec 2026, 12:30; rândurile de sus neschimbate)
 | # | Rezultatul | Verdict |
 |---|---|---|
 | P1 | sursele neschimbate (din `Cargo.toml` scos doar programul `desface` de Linux) | DA |

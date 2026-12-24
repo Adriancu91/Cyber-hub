@@ -2,8 +2,8 @@
 
 **Nimic nu e aplicat în depozitul OS.** `legare.diff` se aplică **peste `../cec3/` și `../intrari/`**, în ordinea asta.
 
-- **Baza:** `main` la **`d6a92c8`**: `git apply ../cec3/legare.diff && git apply ../intrari/legare.diff && git apply legare.diff`.
-- **Biblioteca:** `telecomanda/schimb/`, neschimbată, suma `84690632c16c0c2e9fbf1f8bea9fc46bc2922dab79de5f378426f9e864d58e3b`.
+- **Baza:** `main` la **`4022d32b`** (se aplică și pe `d6a92c8`): `git apply ../cec3/legare.diff && git apply ../intrari/legare.diff && git apply legare.diff`.
+- **Biblioteca:** `telecomanda/schimb/`, neschimbată, suma `4e70b6a18dc2f28196ccf143854d946b7a985cce010deae79903c74f4cf4fa93` (cea nouă, T2-b; prima formă a legării avea `84690632…`). Adusă la zi 24 dec, 12:59.
 
 ## Ce schimbă
 | Fișier | Ce |
@@ -17,20 +17,20 @@
 **Nu schimbă:** `copiaza`, `lipeste`, `primeste`, `bucata`, `trimite` de azi (rămân pentru unealta de pe calculator), regula numelor care arată a cheie, cine are control, criptarea.
 
 ## Cum se poartă
-- **Textul:** cel mult **64 KiB** (cât ține memoria de copiere a OS-ului), nu 256 KiB cât spune §10: `pune … text <n>` peste asta primește pe loc `NUA <id> memoria de copiere a OS-ului tine cel mult 64 KiB`, înainte să plece vreo bucată. `COP ` doar când copiază OS-ul, nu și după textul pus de pagină.
+- **Textul:** cel mult **64 KiB** (cât ține memoria de copiere a OS-ului), nu 256 KiB cât spune §10: `pune … text <n>` peste asta primește pe loc `NUA <id> prea mare, cel mult 65536` (refuzul bibliotecii, prin `clipboard_limit()`), înainte să plece vreo bucată; pagina ține minte limita. `COP ` doar când copiază OS-ul, nu și după textul pus de pagină.
 - **Fișierele:** până la 64 MiB, scrise pe disc în blocuri de 256 KiB (nu stau întregi în memorie), sub `telecomanda.part` până sunt întregi, apoi redenumite; `… (2)` lângă un nume luat; trebuie să rămână liberi 16 MiB după fișier.
 - **Numele care arată a cheie** (cheie, token, permite, parola, secret, .key) nu se primesc, nu se listează și nu pleacă, ca la `primeste` / `trimite`.
 - **Fișierul început** se șterge la `lasa`, `vedere`, placă ocupată, capătul sesiunii; unul rămas după o pană se șterge la primul rând de schimb al sesiunii următoare (nu la pornirea OS-ului: hotărâți voi dacă vreți și acolo).
 - **`lista`** pune ultimul fișier scris primul, dar e doar ordinea din dosar: sistemele de fișiere ale OS-ului nu țin ora unui fișier.
-- **Hotărâri de luat:** dosarul (am luat `FILES_IN`, cel de azi); 64 KiB sau o memorie de copiere mai mare; întrebarea 9 a `telecomanda` (o singură formă de rânduri sau două).
+- **Hotărâri de luat** (părerea sesiunii `telecomanda`, `T5b-cyber-universe.md` §1: rămân așa cum sunt legate)**:** dosarul `FILES_IN`; 64 KiB; două forme de rânduri cât trăiește unealta de pe calculator.
 
 ## Ce am verificat aici (SIMULARE pe procesor, în cloud; nimic pe placă, nimic cu pagina adevărată)
 | Proba | Rezultat |
 |---|---|
-| `git apply --check` pe `d6a92c8`, după `cec3` și `intrari`; bibliotecile din copie = cele din hub | da |
+| `git apply` pe `4022d32b` și pe `d6a92c8`, după `cec3` și `intrari`, cu celelalte legări, în două ordini; bibliotecile din copie = cele din hub | da |
 | `cargo check --release` al nucleului (trei feluri) | 0 erori; avertismente 44 / 116 / 108, ca baza |
-| `cargo test --release` al bibliotecii | 7 / 7 |
-| QEMU `telecomanda-schimb` (nou), 31 de verificări: fără control refuzat; fișierul rămas după „pană” șters și cel cu nume de cheie ascuns; text în ambele sensuri cu ăîșț; `COP `; 600 000 de octeți dus-întors, aceeași SHA-256; `(2)`; sumă greșită, nume nepermise, număr care nu crește; jumătate de fișier + `vedere` / legătură ruptă → nimic rămas | trece; cât merge fișierul vin cadre (2 în 0,6 s la venit, 9 în 1,8 s la plecat) |
+| `cargo test --release` al bibliotecii | 8 / 8 |
+| QEMU `telecomanda-schimb` (nou), 33 de verificări: fără control refuzat; fișierul rămas după „pană” șters și cel cu nume de cheie ascuns; text în ambele sensuri cu ăîșț; 65 537 de octeți refuzați, exact 65 536 duși și aduși întregi; `COP `; 600 000 de octeți dus-întors, aceeași SHA-256; `(2)`; sumă greșită, nume nepermise, număr care nu crește; jumătate de fișier + `vedere` / legătură ruptă → nimic rămas | trece; cât merge fișierul vin cadre (2 în 0,6 s la venit, 9 în 1,8 s la plecat) |
 | Celelalte scenarii ale telecomenzii (`-intrari`, `-cec3`, `telecomanda`, `-fereastra`, `-releu`, `-reporneste`) | trec; o stricătură făcută dinadins (fără `release`) e prinsă |
 
 ## Ce mai trebuie probat

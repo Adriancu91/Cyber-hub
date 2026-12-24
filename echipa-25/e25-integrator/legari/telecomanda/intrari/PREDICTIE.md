@@ -38,3 +38,15 @@ iar o tastă necunoscută se pierde fără semn. Cu `k` legat, OS-ul spune numel
 | I7 | Shift + A, Shift + 2, a, săgeată, Enter din dreapta, Ctrl + C, o tastă ținută (de 2 ori `z`) | DA |
 | I8 | Page Up, Alt + F, Ctrl + 1: refuzate cu numele lor | DA |
 | I9 | doar una din două: butonul neridicat la `vedere` **nu** l-a prins prima probă; după o verificare în plus (`ui::holding`), da. Cozile negolite: prinse | PARȚIAL |
+
+## Adus la zi după `telecomanda/predare/T2b-cyber-universe.md` — predicția, scrisă la 12:41, înainte de cod
+Ating: `telecomanda_intrari.rs` (`Hand::row` întoarce și un răspuns), `telecomanda.rs` (două rânduri), proba. Tasta neștiută: `NUT <n> <cod> <modificatori>` în locul lui `TXT REFUZAT: OS-ul nu are inca tasta …`.
+| # | Ce cred | Cât de sigur |
+|---|---|---|
+| N1 | `NUT` vine o dată la apăsare, nimic la repetare și la ridicare, nimic pentru Shift / Ctrl singure; textul de după ajunge | 90 % |
+| N2 | celelalte scenarii ale telecomenzii trec neschimbate; avertismentele 44 / 116 / 108 | 85 % |
+
+| # | Rezultatul (24 dec, 12:59) | Verdict |
+|---|---|---|
+| N1 | `NUT 42 PageUp 0`, `NUT 45 KeyF 4`, `NUT 48 Digit1 2`, câte unul, nimic în plus în 1,5 s; textul de după a ajuns | DA |
+| N2 | 7 / 7 scenarii; 44 / 116 / 108 | DA |

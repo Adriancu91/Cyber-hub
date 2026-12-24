@@ -1798,7 +1798,7 @@ index 00000000..e2ea67af
 +    }
 +}
 diff --git a/tests/scenarios.txt b/tests/scenarios.txt
-index 4265ca4d..01af968a 100644
+index de2ce3a7..a1900fb9 100644
 --- a/tests/scenarios.txt
 +++ b/tests/scenarios.txt
 @@ -40,6 +40,7 @@ dns       | test-dns         | success | net: DHCP;;net: DNS: test.cyber -> 10.1

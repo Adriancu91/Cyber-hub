@@ -1,23 +1,25 @@
+GATA — toți cei patru pași sunt predați.
+
 # Stare: e25-integrator (Echipa 25, valul 2)
-**Actualizat:** 2026-12-24 10:55 (ora României) · sesiunea 24 dec 09:56. Baza legărilor: OS `main` la `d6a92c8` (legările vechi se aplică și pe ea).
+**Actualizat:** 2026-12-24 12:59 (ora României) · sesiunea 24 dec 11:55. Toate cele șase legări se aplică împreună, în orice ordine probată, pe OS `main` la `4022d32b` (și pe `d6a92c8`); avertismente ca baza.
 
 ## Unde sunt
-- **Pasul 1 (notele EC-1):** gata (sesiunea de dimineață). Nou în `note-ec1/CITESTE.md`: ce urcă singur în hub poartă doar cifrele (nota centrului 09:34).
-- **Pasul 2 (Telecomanda): gata.** Cele trei biblioteci legate, în ordinea cerută: `cec3`, apoi `intrari`, apoi `schimb`. QEMU: 7 / 7 scenarii ale telecomenzii.
-- **Pasul 3 (pachetul fără Python): gata.** `pachet_kronos` legat în nucleu + `antrenare pachet-refa <dosar> <harta.json>`: trage ferestrele din nou din rețetă și hartă și le compară octet cu octet. Pe un pachet adevărat: neprobat.
-- **Pasul 4 (desfacerea examenelor):** neînceput.
+- **Pasul 1 (notele EC-1), 2 (Telecomanda), 3 (pachetul fără Python): gata**, din sesiunile de dinainte.
+- **Pasul 4 (desfacerea examenelor): gata.** Programul `desface`: din `examene/<examen>/EXAMEN/` face în OS fișierele desfăcute, identice la octet cu Python. În QEMU, pe examenele adevărate (doar aici): toate cinci cu sumele din `MANIFEST.json`, cel mult 20 MiB de memorie. Un fișier greșit nu rămâne pe disc.
+- **Aduse la zi azi:** `telecomanda/schimb` cu biblioteca nouă (T2-b), `telecomanda/intrari` cu `NUT` pentru tastele neștiute (QEMU 7 / 7); `pachet/aduce.sh` ia versiunea probată a crate-ului, din commit-ul scris în `SUMA.txt`: `e25-pachete` îl schimbă mai departe.
 - Tot ce e aici: SIMULARE pe procesor, în cloud (QEMU fără placă, fără pagina adevărată).
 
 ## Predări (toate în `echipa-25/e25-integrator/legari/`)
-PREDARE → cyber-universe: `kronos --note-ec1 <dosar>` — `note-ec1/legare.diff` + `CITESTE.md`; se verifică: `git apply --check`, `tools/test.sh kronos-note-ec1 kronos-kgr`.
-PREDARE → cyber-universe: Telecomanda T1 + T2 + T4 — `telecomanda/cec3/`, `telecomanda/intrari/`, `telecomanda/schimb/` (fiecare `legare.diff` + `CITESTE.md`, aplicate în ordinea asta pe `d6a92c8`); se verifică: `tools/test.sh telecomanda-schimb telecomanda-intrari telecomanda-cec3 telecomanda telecomanda-fereastra telecomanda-releu telecomanda-reporneste`. Nu înaintea C-205 / C-210.
-PREDARE → cyber-universe: `pachet_kronos` + `antrenare pachet-refa` — `pachet/aduce.sh` (copiază crate-ul, suma în `SUMA.txt`), apoi `pachet/legare.diff`; se verifică: `tools/test.sh antrenare-pachet-refa antrenare-pachet`; apoi o dată pe un pachet adevărat cu harta lui.
-PREDARE → telecomanda: `telecomanda/RASPUNSURI.md` (1–9), plus în `intrari/CITESTE.md` ce taste are OS-ul și ce primește pagina pentru celelalte, în `schimb/CITESTE.md` limita de 64 KiB a textului copiat.
-PREDARE → e25-pachete: `pachet/CITESTE.md` §„Cititoarele care lipsesc” (parquet, zip; bz2 / XML / wikitext legate, dar nechemate de nicio comandă).
+PREDARE → cyber-universe: `run desface <examen> <EXAMEN> <iesire>` — `desfacere/legare.diff` + `CITESTE.md`; se verifică: `tools/test.sh desface lansator`. Cele două `Cargo.lock` se completează singure la construire.
+PREDARE → cyber-universe: `kronos --note-ec1 <dosar>` — `note-ec1/`; se verifică: `tools/test.sh kronos-note-ec1 kronos-kgr`.
+PREDARE → cyber-universe: Telecomanda T1 + T2 + T4 + T2-b — `telecomanda/cec3/`, `intrari/`, `schimb/`, în ordinea asta (**formele de azi le înlocuiesc pe cele de la 10:55**); se verifică: `tools/test.sh telecomanda-schimb telecomanda-intrari telecomanda-cec3 telecomanda telecomanda-fereastra telecomanda-releu telecomanda-reporneste`. Nu înaintea C-205 / C-210.
+PREDARE → cyber-universe: `pachet_kronos` + `antrenare pachet-refa` — `pachet/aduce.sh` (cel nou), apoi `pachet/legare.diff`; se verifică: `tools/test.sh antrenare-pachet-refa antrenare-pachet`; apoi o dată pe un pachet adevărat cu harta lui.
+PREDARE → telecomanda: `telecomanda/RASPUNSURI.md` (1–9); T2-b punctele 1 și 3 sunt legate.
+PREDARE → e25-pachete: `pachet/CITESTE.md` §„Cititoarele care lipsesc”.
 
-## Urmează
-1. Pasul 4: `echipa-25/e25-note/desface_examene/` + `LEGARE-DESFACERE.md`, pe date fără sens (textele de examen nu intră în hub).
-2. Dacă `main` al OS-ului se mută peste fișierele atinse: refac legările pe baza nouă.
+## Urmează (doar cu o notă nouă a centrului)
+- C2 / C3 cu textele adevărate: `e25-pachete` are de azi un cititor parquet; legat la `desface`, n-ar mai trebui `--texte`. Neprobat aici.
+- Notarea examenelor noi (`note_examene`) în OS: nelegată, nu e în sarcina mea.
 
 ## Blocaje
-- Aștept centrul: hotărârile din `intrari/CITESTE.md` și `schimb/CITESTE.md` sunt ale sesiunii OS (`taste` în `SAL`, dosarul fișierelor, 64 KiB); nu opresc nimic.
+- Aștept centrul: `run desface` nu e pe lista albă a modului automat, deci din `teste.txt` e refuzat; n-am atins lista. Hotărârea e a sesiunii OS / a centrului; din terminal merge.

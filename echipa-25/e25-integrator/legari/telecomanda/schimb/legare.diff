@@ -1,5 +1,5 @@
 diff --git a/kernel/Cargo.lock b/kernel/Cargo.lock
-index e916f32..792b97d 100644
+index e916f321..792b97db 100644
 --- a/kernel/Cargo.lock
 +++ b/kernel/Cargo.lock
 @@ -36,6 +36,7 @@ dependencies = [
@@ -22,7 +22,7 @@ index e916f32..792b97d 100644
  name = "cyber_tls"
  version = "0.1.0"
 diff --git a/kernel/Cargo.toml b/kernel/Cargo.toml
-index 53c82d8..de62d16 100644
+index 53c82d84..de62d16b 100644
 --- a/kernel/Cargo.toml
 +++ b/kernel/Cargo.toml
 @@ -17,6 +17,8 @@ cyber_ecran = { path = "../ecran" }
@@ -44,7 +44,7 @@ index 53c82d8..de62d16 100644
  test-telecomanda-releu = ["qemu-test"]
  # P6-560 (C-202 step b): the Claude bridge: tools/punte-test.py plays the relay and claude.ai.
 diff --git a/kernel/src/main.rs b/kernel/src/main.rs
-index c81609d..3406605 100644
+index c81609dc..34066057 100644
 --- a/kernel/src/main.rs
 +++ b/kernel/src/main.rs
 @@ -415,6 +415,8 @@ fn run_tests() -> ! {
@@ -111,7 +111,7 @@ index c81609d..3406605 100644
  /// with the test certificate, reached as 10.0.2.2:18448) and the phone, in order: 409; a link cut; a wrong key; a whole
  /// session, with a second viewer on the local port refused; a relay gone silent. The OS must call again by itself after
 diff --git a/kernel/src/net/mod.rs b/kernel/src/net/mod.rs
-index 4dbd3d0..8b902d4 100644
+index 4dbd3d03..8b902d48 100644
 --- a/kernel/src/net/mod.rs
 +++ b/kernel/src/net/mod.rs
 @@ -15,6 +15,7 @@ pub mod sntp;
@@ -123,7 +123,7 @@ index 4dbd3d0..8b902d4 100644
  pub mod telecomanda_releu;
  pub mod tls_link;
 diff --git a/kernel/src/net/telecomanda.rs b/kernel/src/net/telecomanda.rs
-index b337fa4..08f11b2 100644
+index bc496d8f..1fcdc832 100644
 --- a/kernel/src/net/telecomanda.rs
 +++ b/kernel/src/net/telecomanda.rs
 @@ -44,7 +44,8 @@
@@ -229,7 +229,7 @@ index b337fa4..08f11b2 100644
 +                }
                  let done = match self.hand.as_mut() {
                      Some(h) if new => h.row(l),
-                     _ => input(cmd, args, rest),
+                     _ => input(cmd, args, rest).map(|()| None),
 @@ -961,6 +991,19 @@ impl Control {
          }
      }
@@ -269,7 +269,7 @@ index b337fa4..08f11b2 100644
      SECRET_WORDS.iter().any(|w| low.contains(w))
  }
 diff --git a/kernel/src/net/telecomanda_intrari.rs b/kernel/src/net/telecomanda_intrari.rs
-index 5262882..65d1b84 100644
+index d42a1143..d3f11e63 100644
 --- a/kernel/src/net/telecomanda_intrari.rs
 +++ b/kernel/src/net/telecomanda_intrari.rs
 @@ -10,7 +10,7 @@ use crate::drivers::keyboard::{Key, push_key};
@@ -283,10 +283,10 @@ index 5262882..65d1b84 100644
  pub struct Hand {
 diff --git a/kernel/src/net/telecomanda_schimb.rs b/kernel/src/net/telecomanda_schimb.rs
 new file mode 100644
-index 0000000..c794e00
+index 00000000..7ffad17c
 --- /dev/null
 +++ b/kernel/src/net/telecomanda_schimb.rs
-@@ -0,0 +1,179 @@
+@@ -0,0 +1,181 @@
 +//! The remote screen's copied text and files (hub `telecomanda/PROTOCOL.md` §10), for a page that greeted with
 +//! `salut 1 cec3`. The rows, their limits and their sums: `telecomanda/schimb`; here is what it asks of the OS: the copy
 +//! memory (`ui::clip`) and one folder, the one files from afar already land in (`telecomanda::FILES_IN`).
@@ -326,18 +326,15 @@ index 0000000..c794e00
 +
 +    /// Does one row of the page; the answers go to `out`.
 +    pub fn row(&mut self, line: &str, out: &mut Vec<Vec<u8>>) -> Result<(), String> {
-+        // Refused before the first piece travels: what the OS could not keep at the end.
-+        let words: Vec<&str> = line.splitn(5, ' ').collect();
-+        let why = match words[..] {
-+            ["pune", _, "text", size] if size.parse::<usize>().is_ok_and(|n| n > clip::MAX) => "memoria de copiere a OS-ului tine cel mult 64 KiB",
-+            ["pune", _, "fisier", _, name] if is_secret(name) => "numele arata a cheie (cheie, token, permite, parola)",
-+            _ => "",
-+        };
-+        match (why, words.get(1).and_then(|id| id.parse::<u32>().ok())) {
-+            (why, Some(id)) if !why.is_empty() => out.push(format!("NUA {} {}", id, why).into_bytes()),
-+            _ => self.rows.row(line, &mut self.store, out).map_err(|_| String::from("rand gresit"))?,
++        // Refused before the first piece travels: what the OS would not keep at the end.
++        if let ["pune", id, "fisier", _, name] = line.splitn(5, ' ').collect::<Vec<_>>()[..]
++            && let Ok(id) = id.parse::<u32>()
++            && is_secret(name)
++        {
++            out.push(format!("NUA {} numele arata a cheie (cheie, token, permite, parola)", id).into_bytes());
++            return Ok(());
 +        }
-+        Ok(())
++        self.rows.row(line, &mut self.store, out).map_err(|_| String::from("rand gresit"))
 +    }
 +
 +    /// Something waits to go to the page, which has room for it.
@@ -388,12 +385,17 @@ index 0000000..c794e00
 +}
 +
 +impl Store for Folder {
++    /// A longer text is refused by the library before it travels.
++    fn clipboard_limit(&self) -> u32 {
++        clip::MAX as u32
++    }
++
 +    fn clipboard(&mut self) -> String {
 +        String::from_utf8_lossy(&clip::get()).into_owned()
 +    }
 +
 +    fn set_clipboard(&mut self, text: String) {
-+        // Never too long: `Swap::row` refused that before.
++        // Never too long: see `clipboard_limit`.
 +        let _ = clip::set(text.as_bytes());
 +    }
 +
@@ -468,14 +470,14 @@ index 0000000..c794e00
 +}
 diff --git a/telecomanda/schimb/.gitignore b/telecomanda/schimb/.gitignore
 new file mode 100644
-index 0000000..2f7896d
+index 00000000..2f7896d1
 --- /dev/null
 +++ b/telecomanda/schimb/.gitignore
 @@ -0,0 +1 @@
 +target/
 diff --git a/telecomanda/schimb/Cargo.lock b/telecomanda/schimb/Cargo.lock
 new file mode 100644
-index 0000000..7e92936
+index 00000000..7e929360
 --- /dev/null
 +++ b/telecomanda/schimb/Cargo.lock
 @@ -0,0 +1,7 @@
@@ -488,7 +490,7 @@ index 0000000..7e92936
 +version = "0.1.0"
 diff --git a/telecomanda/schimb/Cargo.toml b/telecomanda/schimb/Cargo.toml
 new file mode 100644
-index 0000000..61f5a55
+index 00000000..61f5a555
 --- /dev/null
 +++ b/telecomanda/schimb/Cargo.toml
 @@ -0,0 +1,10 @@
@@ -504,7 +506,7 @@ index 0000000..61f5a55
 +opt-level = 2
 diff --git a/telecomanda/schimb/README.md b/telecomanda/schimb/README.md
 new file mode 100644
-index 0000000..d5b9756
+index 00000000..ed55f9e7
 --- /dev/null
 +++ b/telecomanda/schimb/README.md
 @@ -0,0 +1,16 @@
@@ -512,7 +514,7 @@ index 0000000..d5b9756
 +
 +**Ce face:** `Exchange` citește rândurile din `../PROTOCOL.md` §10 și scrie răspunsurile. Ce are nevoie de la OS (memoria de copiere, un singur dosar) cere prin trăsătura `Store`.
 +**De ce depinde:** de nimic. `no_std + alloc`, fără `unsafe`. Suma o socotește singură.
-+**Memoria:** o bucată (cel mult 4 KB) sau un text (cel mult 256 KB). Fișierul nu stă niciodată întreg în memorie.
++**Memoria:** o bucată (cel mult 4 KB) sau un text (cel mult 256 KB, sau cât spune `clipboard_limit`). Fișierul nu stă niciodată întreg în memorie.
 +
 +**Cum se folosește în OS:**
 +- la fiecare rând, doar în `MOD control`: `Exchange::knows(cuvânt)`, apoi `row(rând, &mut store, &mut răspunsuri)`; `Err` → `TXT REFUZAT: rand gresit`;
@@ -523,13 +525,13 @@ index 0000000..d5b9756
 +**Ce garantează lui `Store`:** numele sunt deja verificate (un nume, niciodată o cale); un singur fișier deschis la scris și unul la citit; fiecare `create` se încheie cu `keep` sau `discard`, iar fiecare `open` reușit cu `close`; `keep` primește un nume liber.
 +**Ce rămâne al OS-ului:** la pornire, să șteargă un fișier început care a rămas după o pană de curent.
 +
-+**Cum se verifică:** `cargo test --release` (7 probe, una cu 1 milion de rânduri stricate); fără sistem: `cargo build --release --target x86_64-unknown-none`. Un `Store` întreg, pentru probă: `../simulator/src/dosar.rs`.
++**Cum se verifică:** `cargo test --release` (8 probe, una cu 1 milion de rânduri stricate); fără sistem: `cargo build --release --target x86_64-unknown-none`. Un `Store` întreg, pentru probă: `../simulator/src/dosar.rs`.
 diff --git a/telecomanda/schimb/src/lib.rs b/telecomanda/schimb/src/lib.rs
 new file mode 100644
-index 0000000..42e46d2
+index 00000000..634f2a60
 --- /dev/null
 +++ b/telecomanda/schimb/src/lib.rs
-@@ -0,0 +1,426 @@
+@@ -0,0 +1,431 @@
 +//! Copied text and files between the page and the OS (step T4), the OS's side. Their form: `telecomanda/PROTOCOL.md` §10.
 +//!
 +//! [`Exchange`] does the rows; what it needs from the OS (the clipboard, one folder) comes through [`Store`]. The page
@@ -569,6 +571,10 @@ index 0000000..42e46d2
 +pub trait Store {
 +    fn clipboard(&mut self) -> String;
 +    fn set_clipboard(&mut self, text: String);
++    /// The longest text its clipboard takes, in bytes. A longer one is refused before it is sent, never cut.
++    fn clipboard_limit(&self) -> u32 {
++        MAX_TEXT
++    }
 +    /// The files of the folder, the newest first.
 +    fn list(&mut self) -> Vec<(String, u64)>;
 +    fn exists(&mut self, name: &str) -> bool;
@@ -826,7 +832,7 @@ index 0000000..42e46d2
 +            if text.is_none() {
 +                store.close();
 +            }
-+            return no(id, "prea mare", out);
++            return no(id, &format!("prea mare, cel mult {limit}"), out);
 +        }
 +        out.push(format!("INC {id} {size}").into_bytes());
 +        self.going.push(Out { id, text, size: size as u32, at: 0, until: 0, sum: SUM });
@@ -840,8 +846,9 @@ index 0000000..42e46d2
 +        if name.is_some_and(|n| !good_name(n)) {
 +            return no(id, "nume nepermis", out);
 +        }
-+        if size > if name.is_some() { MAX_FILE } else { MAX_TEXT } {
-+            return no(id, "prea mare", out);
++        let limit = if name.is_some() { MAX_FILE } else { store.clipboard_limit().min(MAX_TEXT) };
++        if size > limit {
++            return no(id, &format!("prea mare, cel mult {limit}"), out);
 +        }
 +        if name.is_some() && !store.create(size) {
 +            return no(id, "nu e loc pe disc", out);
@@ -958,10 +965,10 @@ index 0000000..42e46d2
 +}
 diff --git a/telecomanda/schimb/tests/schimb.rs b/telecomanda/schimb/tests/schimb.rs
 new file mode 100644
-index 0000000..5e2110c
+index 00000000..95977f88
 --- /dev/null
 +++ b/telecomanda/schimb/tests/schimb.rs
-@@ -0,0 +1,316 @@
+@@ -0,0 +1,336 @@
 +use cyber_telecomanda_schimb::*;
 +use std::collections::BTreeMap;
 +
@@ -974,6 +981,7 @@ index 0000000..5e2110c
 +    open: Option<Vec<u8>>,
 +    full: bool,
 +    broken: bool,
++    limit: Option<u32>,
 +}
 +impl Store for Os {
 +    fn clipboard(&mut self) -> String {
@@ -981,6 +989,9 @@ index 0000000..5e2110c
 +    }
 +    fn set_clipboard(&mut self, text: String) {
 +        self.clip = text;
++    }
++    fn clipboard_limit(&self) -> u32 {
++        self.limit.unwrap_or(MAX_TEXT)
 +    }
 +    fn list(&mut self) -> Vec<(String, u64)> {
 +        self.files.iter().map(|(n, b)| (n.clone(), b.len() as u64)).collect()
@@ -1161,8 +1172,8 @@ index 0000000..5e2110c
 +    os.full = true;
 +    assert_eq!(run(&mut x, &mut os, "pune 7 fisier 3 b"), ["NUA 7 nu e loc pe disc"]);
 +    os.full = false;
-+    assert_eq!(run(&mut x, &mut os, &format!("pune 8 fisier {} b", MAX_FILE + 1)), ["NUA 8 prea mare"]);
-+    assert_eq!(run(&mut x, &mut os, &format!("pune 9 text {}", MAX_TEXT + 1)), ["NUA 9 prea mare"]);
++    assert_eq!(run(&mut x, &mut os, &format!("pune 8 fisier {} b", MAX_FILE + 1)), ["NUA 8 prea mare, cel mult 67108864"]);
++    assert_eq!(run(&mut x, &mut os, &format!("pune 9 text {}", MAX_TEXT + 1)), ["NUA 9 prea mare, cel mult 262144"]);
 +    assert_eq!(run(&mut x, &mut os, "ia 10 fisier nu"), ["NUA 10 nu exista"]);
 +    // Not text, or with characters no clipboard should have.
 +    os.clip = "vechi".into();
@@ -1278,8 +1289,24 @@ index 0000000..5e2110c
 +    println!("randuri facute {done}, fisiere pastrate {kept}, bucati trimise {sent}");
 +    assert!(done > 300_000 && kept > 1000 && sent > 30_000);
 +}
++
++/// An OS whose clipboard takes less than the protocol allows: a text that does not fit is refused whole, before it is sent.
++#[test]
++fn a_smaller_clipboard() {
++    let (mut x, mut os) = (Exchange::new(), Os { limit: Some(65536), ..Os::default() });
++    let fits = vec![b'a'; 65536];
++    assert_eq!(put(&mut x, &mut os, 1, None, &fits), "GTA 1");
++    assert_eq!(os.clip.len(), 65536);
++    assert_eq!(run(&mut x, &mut os, "pune 2 text 65537"), ["NUA 2 prea mare, cel mult 65536"]);
++    assert_eq!(os.clip.len(), 65536);
++    // A file is not a copied text.
++    assert_eq!(run(&mut x, &mut os, "pune 3 fisier 65537 a"), ["PRI 3 0"]);
++    // A limit above the protocol's changes nothing.
++    os.limit = Some(u32::MAX);
++    assert_eq!(run(&mut x, &mut os, "pune 4 text 262145"), ["NUA 4 prea mare, cel mult 262144"]);
++}
 diff --git a/tests/scenarios.txt b/tests/scenarios.txt
-index 99e7ca4..629bfb6 100644
+index 8c26ebbf..af8d7693 100644
 --- a/tests/scenarios.txt
 +++ b/tests/scenarios.txt
 @@ -42,6 +42,7 @@ remote    | test-remote      | success | test: remote: criptarea OK;;test: remot
@@ -1292,7 +1319,7 @@ index 99e7ca4..629bfb6 100644
  punte | test-punte | success | test: punte: nu porneste fara adresa, fara cheie sau cu o cheie scurta;;test: punte: placa: LIPSESTE fara placa;;punte: pornita de la consola (cheia din /disk/punte.cheie);;punte: 409 (alt OS tine locul); refac in 5 s (incercarea 1);;punte: cheie gresita (dovada releului nu se potriveste), 1 la rand;;punte: cheie gresita (releul nu primeste dovada noastra), 2 la rand;;punte: legata (DNS ;;desktop: puntea Claude pe bara: legata;;punte: coada-opreste · - · gata;;punte: lista-porneste · sha256 ;;REFUZAT: refuzat: lipseste cheia lui Adrian;;auto: lista pornita prin punte;;auto: dupa lista: OS-ul ramane pornit (ramai);;test: punte: lista pornita prin punte a rulat;;test: punte: actualizeaza (C-206 p. 4): candidat refuzat, fara cheia de repornire refuzat, cu ea pornit si oprit curat OK;;PUNTE: captura;;placa lucreaza;;test: punte: cat lucreaza placa, scrierea e refuzata;;prea multe cereri;;punte: legatura a cazut (cerere prea mare);;punte: legata (DNS ;;punte: legatura a cazut (fara pong 3 s);;punte: 3 chei gresite la rand: ma opresc;;punte: oprita;;punte: pornita singura la pornire;;test: punte: pornita singura la pornire, fara comanda;;test: punte: gata;;TEST READY | tests/screens/punte.png@PUNTE: captura | timeout=360 disk=punte.img -nic user,model=e1000e
 diff --git a/tools/after-telecomanda-schimb.sh b/tools/after-telecomanda-schimb.sh
 new file mode 100755
-index 0000000..ba3a5a0
+index 00000000..ba3a5a08
 --- /dev/null
 +++ b/tools/after-telecomanda-schimb.sh
 @@ -0,0 +1,9 @@
@@ -1307,7 +1334,7 @@ index 0000000..ba3a5a0
 +fi
 diff --git a/tools/before-telecomanda-schimb.sh b/tools/before-telecomanda-schimb.sh
 new file mode 100755
-index 0000000..0b35ac0
+index 00000000..0b35ac00
 --- /dev/null
 +++ b/tools/before-telecomanda-schimb.sh
 @@ -0,0 +1,10 @@
@@ -1322,7 +1349,7 @@ index 0000000..0b35ac0
 +MTOOLS_SKIP_CHECK=1 mcopy -o -i "$DISK_IMG@@1M" "$key" ::/telecomanda.cheie
 +exec python3 "$ROOT/tools/telecomanda-schimb-test.py" "$key" "$ROOT/build/telecomanda-schimb.log" "$ROOT/build/serial-telecomanda-schimb.log.live"
 diff --git a/tools/telecomanda-cec3-test.py b/tools/telecomanda-cec3-test.py
-index 62805a5..d07f94e 100644
+index 62805a5b..d07f94e6 100644
 --- a/tools/telecomanda-cec3-test.py
 +++ b/tools/telecomanda-cec3-test.py
 @@ -20,7 +20,7 @@ tc = importlib.util.module_from_spec(spec)
@@ -1336,10 +1363,10 @@ index 62805a5..d07f94e 100644
  class New(tc.Screen):
 diff --git a/tools/telecomanda-schimb-test.py b/tools/telecomanda-schimb-test.py
 new file mode 100644
-index 0000000..39a3a55
+index 00000000..607497f3
 --- /dev/null
 +++ b/tools/telecomanda-schimb-test.py
-@@ -0,0 +1,200 @@
+@@ -0,0 +1,203 @@
 +#!/usr/bin/env python3
 +"""The page's side of the scenario `telecomanda-schimb` (C-211, T4): copied text and files both ways (hub
 +`telecomanda/PROTOCOL.md` §10), through QEMU's port forward (127.0.0.1:12324 -> guest 2324). Written from the protocol,
@@ -1497,42 +1524,45 @@ index 0000000..39a3a55
 +    check(seen["COP "] == 0, "niciun `COP ` pentru textul paginii")
 +    check(take("COP ", wait=20) == b"COP ", "`COP ` cand copiaza OS-ul")
 +    check(get(3, "text") == FROM_OS.encode(), "textul copiat in OS, la pagina")
-+    check(put(4, "text 65537", b"") == "NUA 4 memoria de copiere a OS-ului tine cel mult 64 KiB", "un text peste 64 KiB: refuzat inainte sa plece")
++    check(put(4, "text 65537", b"") == "NUA 4 prea mare, cel mult 65536", "un text peste 64 KiB: refuzat inainte sa plece")
++    longest = ("ș" * 32768).encode()
++    check(put(5, f"text {len(longest)}", longest) == "GTA 5", "un text de exact 64 KiB")
++    check(get(6, "text") == longest, "textul de 64 KiB, inapoi intreg")
 +    # Files.
 +    data = random.Random(4).randbytes(600_000)
 +    frames, t0 = seen["CEC3"], time.time()
-+    m = put(5, f"fisier {len(data)} {NAME}", data)
-+    check(m == "GTA 5 " + NAME, f"un fisier de 600 000 de octeti: {m}")
++    m = put(7, f"fisier {len(data)} {NAME}", data)
++    check(m == "GTA 7 " + NAME, f"un fisier de 600 000 de octeti: {m}")
 +    check(seen["CEC3"] > frames, f"cat vine fisierul ecranul merge mai departe ({seen['CEC3'] - frames} cadre in {time.time() - t0:.1f} s)")
-+    m = put(6, f"fisier 5 {NAME}", b"salut")
++    m = put(8, f"fisier 5 {NAME}", b"salut")
 +    second = "notițe ăîșț (2).bin"
-+    check(m == "GTA 6 " + second, f"acelasi nume: pus alaturi ({m})")
++    check(m == "GTA 8 " + second, f"acelasi nume: pus alaturi ({m})")
 +    send("lista")
 +    m = take("LIS ")
 +    check(m is not None and sorted(m[4:].decode().splitlines()) == sorted([f"600000 {NAME}", f"5 {second}"]), "dosarul: cele doua, cu marimile lor")
 +    frames, t0 = seen["CEC3"], time.time()
-+    back = get(7, "fisier " + NAME)
++    back = get(9, "fisier " + NAME)
 +    same = isinstance(back, bytes) and hashlib.sha256(back).digest() == hashlib.sha256(data).digest()
 +    check(same, "luat inapoi: aceeasi suma SHA-256" if same else f"luat inapoi: {back[:80]!r}")
 +    check(seen["CEC3"] > frames, f"cat pleaca fisierul ecranul merge mai departe ({seen['CEC3'] - frames} cadre in {time.time() - t0:.1f} s)")
-+    check(get(8, "fisier " + second) == b"salut", "al doilea are continutul lui")
++    check(get(10, "fisier " + second) == b"salut", "al doilea are continutul lui")
 +    # What must be refused.
-+    m = put(9, "fisier 5 stricat.txt", b"salut", total=1)
-+    check(m == "NUA 9 nu a ajuns intreg", f"o suma gresita: {m}")
-+    for n, name in ((10, "telefon.cheie"), (11, "../boot/x"), (12, ".ascuns")):
++    m = put(11, "fisier 5 stricat.txt", b"salut", total=1)
++    check(m == "NUA 11 nu a ajuns intreg", f"o suma gresita: {m}")
++    for n, name in ((12, "telefon.cheie"), (13, "../boot/x"), (14, ".ascuns")):
 +        m = put(n, f"fisier 5 {name}", b"salut")
 +        check(m.startswith(f"NUA {n} num"), f"`{name}`: {m}")
-+    send("pune 12 fisier 5 x.txt")
++    send("pune 14 fisier 5 x.txt")
 +    check(says(take("TXT ")) == "TXT REFUZAT: rand gresit", "un numar care nu creste")
 +    # Half a file, then back to view only; and the same with the link broken.
-+    check(put(13, f"fisier {len(data)} jumatate.bin", data, upto=400_000) == "la jumatate", "un fisier la jumatate, apoi `vedere`")
++    check(put(15, f"fisier {len(data)} jumatate.bin", data, upto=400_000) == "la jumatate", "un fisier la jumatate, apoi `vedere`")
 +    send("vedere")
 +    check(take("MOD vedere") is not None, "`vedere`")
 +    want = f"notițe ăîșț (2).bin | {NAME} | parola-veche.txt"
 +    m = said("telecomanda-schimb: in dosar: ", 1)
 +    check(m == want, f"dupa `vedere` nu ramane nimic inceput: {m}")
 +    control(2)
-+    check(put(14, f"fisier {len(data)} jumatate.bin", data, upto=400_000) == "la jumatate", "un fisier la jumatate, apoi legatura rupta")
++    check(put(16, f"fisier {len(data)} jumatate.bin", data, upto=400_000) == "la jumatate", "un fisier la jumatate, apoi legatura rupta")
 +    ch.close()
 +    m = said("telecomanda-schimb: in dosar: ", 2)
 +    check(m == want, f"dupa ruperea legaturii nu ramane nimic inceput: {m}")

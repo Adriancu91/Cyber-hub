@@ -2,7 +2,8 @@
 
 **Nimic nu e aplicat în depozitul OS.** `legare.diff` se aplică **peste `../cec3/legare.diff`** (ordinea cerută de `telecomanda`: codorul, intrările, schimbul).
 
-- **Baza:** `Adriancu91/cyber-universe` `main` la **`d6a92c8`** (și pe `bb77acc6`: între ele nu s-a schimbat niciun fișier atins aici).
+- **Adusă la zi (24 dec, 12:59) după `telecomanda/predare/T2b-cyber-universe.md`:** o tastă pe care OS-ul n-o are primește acum `NUT <n> <cod> <modificatori>`, nu `TXT REFUZAT`. Restul e neschimbat.
+- **Baza:** `Adriancu91/cyber-universe` `main` la **`4022d32b`**; se aplică și pe `d6a92c8`.
   Din rădăcina depozitului: `git apply ../cec3/legare.diff && git apply legare.diff`. Se aplică și cu `note-ec1` după ele.
 - **Biblioteca:** `telecomanda/intrari/`, neschimbată, suma `f52448448cef095e987a277e5921343c9d76f5d7775796e77882f6680e1de83e`.
 - **Imaginea de probă** `tests/screens/telecomanda-fereastra.png` a ieșit altfel cu câțiva octeți la mine (scrisă de `tools/test.sh`); **n-am pus-o în diferență**.
@@ -22,19 +23,19 @@
 ## Cum se poartă
 - **Doar cu control:** fără el, `m` / `k` / `t` / `sus` primesc `TXT CONTROL REFUZAT`, ca `tasta`. Pentru o pagină care **n-a** spus `salut 1 cec3`, rândurile rămân necunoscute, ca azi.
 - **`m`:** loc absolut, adus la marginea ecranului; mutarea înaintea apăsării. Clicul ajunge la program ca azi (doar stânga, la apăsare); dreapta / mijloc ajung în serverul de ferestre, care încă nu le dă programelor.
-- **`k`:** doar ce are OS-ul: litere, cifre, semne (cu Shift), Enter (și cel din dreapta), Backspace, Tab, Esc, săgeți, Home, End, Delete, F1, Ctrl + literă. **Altceva** (Page Up, F2, Alt + …, Ctrl + cifră) → `TXT REFUZAT: OS-ul nu are inca tasta <nume>`, nimic scris. Repetarea paginii (`again`) la o tastă necunoscută: tăcere, ca să nu curgă refuzuri.
+- **`k`:** doar ce are OS-ul: litere, cifre, semne (cu Shift), Enter (și cel din dreapta), Backspace, Tab, Esc, săgeți, Home, End, Delete, F1, Ctrl + literă. **Altceva** (Page Up, F2, Alt + …, Ctrl + cifră) → `NUT <n> <cod> <modificatori>` (protocol §4, [T2-b]), nimic scris; doar la apăsare, nu la repetare sau ridicare; nimic pentru Shift / Ctrl / Alt / Meta singure.
 - **`t`:** literă cu literă, ca `text` de azi, cu ă â î ș ț.
 - **`r` (rotița):** `TXT REFUZAT: OS-ul nu are inca rotita`; `rotita` nu e în `SAL`.
 - **Ce era ținut** se ridică la `sus`, la `vedere`, când placa se ocupă, la `telecomanda vedere` de pe calculator, la capătul sesiunii (și legătură ruptă).
-- **Hotărâre de luat de sesiunea OS:** am spus `taste` în `SAL`. Fără el pagina trimite `tasta` vechi și **nu poate lipi textul la Ctrl + V** (§10.4); cu el, o tastă pe care OS-ul n-o are primește un refuz cu numele ei, nu se pierde. Dacă vreți doar `mouse,text`, scoateți `taste` din `KNOWS`.
+- **Hotărâre de luat de sesiunea OS** (părerea sesiunii `telecomanda`: da, așa)**:** am spus `taste` în `SAL`. Fără el pagina trimite `tasta` vechi și **nu poate lipi textul la Ctrl + V** (§10.4); cu el, o tastă pe care OS-ul n-o are e spusă paginii, nu se pierde. Dacă vreți doar `mouse,text`, scoateți `taste` din `KNOWS`.
 
 ## Ce am verificat aici (SIMULARE pe procesor, în cloud; nimic pe placă, nimic cu pagina adevărată)
 | Proba | Rezultat |
 |---|---|
-| `git apply --check` pe `d6a92c8`, după `cec3`; cu `note-ec1` după | da |
+| `git apply` pe `4022d32b` și pe `d6a92c8`, cu toate celelalte legări, în două ordini | da |
 | `cargo check --release` al nucleului (fără trăsături / `qemu-test` / `qemu-test,test-gpu-sim`) | 0 erori; avertismente 44 / 116 / 108, ca baza |
 | `cargo test --release` al bibliotecii | 8 / 8 |
-| QEMU `telecomanda-intrari` (nou): 20 de mișcări + clic pe pixelul cerut; tastele; text apoi clic în altă fereastră; fereastră trasă; `sus`, `vedere`, legătura ruptă cu butonul ținut | trece |
+| QEMU `telecomanda-intrari` (nou): 20 de mișcări + clic pe pixelul cerut; tastele, trei neștiute cu `NUT` o singură dată; text apoi clic în altă fereastră; fereastră trasă; `sus`, `vedere`, legătura ruptă cu butonul ținut | trece |
 | QEMU `telecomanda-cec3`, `telecomanda`, `-fereastra`, `-releu`, `-reporneste` | trec (cu `intrari` legat, și apoi cu `schimb`) |
 | Două stricături făcute dinadins | prima formă a probei **n-a prins-o** pe una (butonul neridicat la `vedere`); am adăugat verificarea, acum pică. Cealaltă (cozile negolite înaintea clicului) pică |
 

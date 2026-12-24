@@ -1,5 +1,5 @@
 diff --git a/kernel/Cargo.lock b/kernel/Cargo.lock
-index 75d3a62..e916f32 100644
+index 75d3a62c..e916f321 100644
 --- a/kernel/Cargo.lock
 +++ b/kernel/Cargo.lock
 @@ -35,6 +35,7 @@ dependencies = [
@@ -22,7 +22,7 @@ index 75d3a62..e916f32 100644
  name = "cyber_tls"
  version = "0.1.0"
 diff --git a/kernel/Cargo.toml b/kernel/Cargo.toml
-index b7fd0d9..53c82d8 100644
+index b7fd0d9d..53c82d84 100644
 --- a/kernel/Cargo.toml
 +++ b/kernel/Cargo.toml
 @@ -15,6 +15,8 @@ cyber_json = { path = "../json" }
@@ -44,7 +44,7 @@ index b7fd0d9..53c82d8 100644
  test-telecomanda-releu = ["qemu-test"]
  # P6-560 (C-202 step b): the Claude bridge: tools/punte-test.py plays the relay and claude.ai.
 diff --git a/kernel/src/main.rs b/kernel/src/main.rs
-index 933d5b5..c81609d 100644
+index 933d5b56..c81609dc 100644
 --- a/kernel/src/main.rs
 +++ b/kernel/src/main.rs
 @@ -413,6 +413,8 @@ fn run_tests() -> ! {
@@ -140,7 +140,7 @@ index 933d5b5..c81609d 100644
  /// with the test certificate, reached as 10.0.2.2:18448) and the phone, in order: 409; a link cut; a wrong key; a whole
  /// session, with a second viewer on the local port refused; a relay gone silent. The OS must call again by itself after
 diff --git a/kernel/src/net/mod.rs b/kernel/src/net/mod.rs
-index 98a7350..4dbd3d0 100644
+index 98a73502..4dbd3d03 100644
 --- a/kernel/src/net/mod.rs
 +++ b/kernel/src/net/mod.rs
 @@ -14,6 +14,7 @@ pub mod remote_crypto;
@@ -152,7 +152,7 @@ index 98a7350..4dbd3d0 100644
  pub mod telecomanda_releu;
  pub mod tls_link;
 diff --git a/kernel/src/net/telecomanda.rs b/kernel/src/net/telecomanda.rs
-index 9c11e61..b337fa4 100644
+index 9c11e611..bc496d8f 100644
 --- a/kernel/src/net/telecomanda.rs
 +++ b/kernel/src/net/telecomanda.rs
 @@ -43,13 +43,15 @@
@@ -240,19 +240,21 @@ index 9c11e61..b337fa4 100644
                  if !CONTROL.load(Ordering::Acquire) {
                      return Some(String::from("TXT CONTROL REFUZAT: intai `control` si `parola <cod>` (acum doar vedere)"));
                  }
-@@ -926,7 +945,11 @@ impl Control {
+@@ -926,8 +945,12 @@ impl Control {
                      crate::info!("telecomanda: control oprit: {} (raman doar vedere)", why);
                      return Some(format!("TXT CONTROL OPRIT: {} (raman doar vedere)", why));
                  }
 -                match input(cmd, args, rest) {
+-                    Ok(()) => None,
 +                let done = match self.hand.as_mut() {
 +                    Some(h) if new => h.row(l),
-+                    _ => input(cmd, args, rest),
++                    _ => input(cmd, args, rest).map(|()| None),
 +                };
 +                match done {
-                     Ok(()) => None,
++                    Ok(answer) => answer,
                      Err(e) => Some(format!("TXT REFUZAT: {}", e)),
                  }
+             }
 @@ -1044,7 +1067,7 @@ impl Control {
              self.window = code_window(&code);
              self.shown_s = CODE_MS / 1000;
@@ -272,7 +274,7 @@ index 9c11e61..b337fa4 100644
      while crate::drivers::keyboard::pending() + n > 60 {
          if now_ms() - start > 1_000 {
 diff --git a/kernel/src/net/telecomanda_cadre.rs b/kernel/src/net/telecomanda_cadre.rs
-index 6c047c2..166d8f6 100644
+index 6c047c2e..166d8f62 100644
 --- a/kernel/src/net/telecomanda_cadre.rs
 +++ b/kernel/src/net/telecomanda_cadre.rs
 @@ -17,6 +17,8 @@ const AHEAD: u32 = 2;
@@ -344,16 +346,16 @@ index 6c047c2..166d8f6 100644
                  Ok(Some(&self.out))
 diff --git a/kernel/src/net/telecomanda_intrari.rs b/kernel/src/net/telecomanda_intrari.rs
 new file mode 100644
-index 0000000..5262882
+index 00000000..d42a1143
 --- /dev/null
 +++ b/kernel/src/net/telecomanda_intrari.rs
-@@ -0,0 +1,122 @@
+@@ -0,0 +1,117 @@
 +//! The remote screen's mouse, key and text rows (`m`, `k`, `t`, `sus`; hub `telecomanda/PROTOCOL.md` §4), for a page that greeted with
 +//! `salut 1 cec3`. The reader of the rows: `telecomanda/intrari`; here its events go to the desktop.
 +//!
 +//! Who may send them is decided before, in `telecomanda.rs` (`Control::line`), by the rule of the old rows (`tasta`, `clic`);
 +//! this file never looks at it. The OS has no wheel yet, so `SAL ` does not tell `rotita` and `r` is refused; a key it does
-+//! not have (Page Up, F2, Alt + a letter...) is refused by its name, so nothing is lost without a word.
++//! not have (Page Up, F2, Alt + a letter...) is told to the page (`NUT `), so nothing is lost without a word.
 +
 +use alloc::{format, string::String, vec::Vec};
 +use crate::drivers::keyboard::{Key, push_key};
@@ -381,8 +383,8 @@ index 0000000..5262882
 +        (self.input.last(), self.at)
 +    }
 +
-+    /// Does one row of the page.
-+    pub fn row(&mut self, line: &str) -> Result<(), String> {
++    /// Does one row of the page. `NUT <row> <code> <modifiers>` = the answer for a key this OS does not have.
++    pub fn row(&mut self, line: &str) -> Result<Option<String>, String> {
 +        if line.starts_with("r ") {
 +            return Err(format!("OS-ul nu are inca rotita (stie: {})", KNOWS));
 +        }
@@ -406,12 +408,12 @@ index 0000000..5262882
 +                Event::Key { code, down: true, again, modifiers } if !is_modifier(&code) => match key(&code, modifiers) {
 +                    Some(k) => write(k)?,
 +                    None if again => {}
-+                    None => return Err(format!("OS-ul nu are inca tasta {}{}", held(modifiers), code)),
++                    None => return Ok(Some(format!("NUT {} {} {}", self.input.last(), code, modifiers))),
 +                },
 +                Event::Key { .. } | Event::Wheel { .. } => {}
 +            }
 +        }
-+        Ok(())
++        Ok(None)
 +    }
 +
 +    /// Lets go of what the page holds, where the cursor is now: the control stopped, or the session ended.
@@ -443,11 +445,6 @@ index 0000000..5262882
 +    ["Shift", "Control", "Alt", "Meta"].iter().any(|m| code.strip_prefix(m).is_some_and(|side| matches!(side, "Left" | "Right")))
 +}
 +
-+/// The names of the held modifiers that make a key another one here.
-+fn held(modifiers: u8) -> String {
-+    [(CTRL, "Ctrl+"), (ALT, "Alt+"), (META, "Meta+"), (ALT_GR, "AltGr+")].iter().filter(|(m, _)| modifiers & m != 0).map(|(_, n)| *n).collect()
-+}
-+
 +/// The OS's key for a place on the US keyboard (the W3C "UI Events code" names), as its own keyboards give it.
 +fn key(code: &str, modifiers: u8) -> Option<Key> {
 +    if modifiers & (ALT | META | ALT_GR) != 0 {
@@ -471,7 +468,7 @@ index 0000000..5262882
 +    })
 +}
 diff --git a/kernel/src/ui/mod.rs b/kernel/src/ui/mod.rs
-index 30acb58..c2a67b5 100644
+index 30acb58e..c2a67b58 100644
 --- a/kernel/src/ui/mod.rs
 +++ b/kernel/src/ui/mod.rs
 @@ -190,6 +190,12 @@ pub fn window_of(owner: u64) -> Option<(usize, usize)> {
@@ -507,7 +504,7 @@ index 30acb58..c2a67b5 100644
  pub fn running() -> bool {
      RUNNING.load(Ordering::Acquire)
 diff --git a/kernel/src/ui/server.rs b/kernel/src/ui/server.rs
-index d9224d9..d918905 100644
+index d9224d90..d918905f 100644
 --- a/kernel/src/ui/server.rs
 +++ b/kernel/src/ui/server.rs
 @@ -540,6 +540,29 @@ impl Server {
@@ -550,7 +547,7 @@ index d9224d9..d918905 100644
  
 diff --git a/telecomanda/intrari/Cargo.lock b/telecomanda/intrari/Cargo.lock
 new file mode 100644
-index 0000000..db6df0c
+index 00000000..db6df0c2
 --- /dev/null
 +++ b/telecomanda/intrari/Cargo.lock
 @@ -0,0 +1,7 @@
@@ -563,7 +560,7 @@ index 0000000..db6df0c
 +version = "0.1.0"
 diff --git a/telecomanda/intrari/Cargo.toml b/telecomanda/intrari/Cargo.toml
 new file mode 100644
-index 0000000..a5c8b14
+index 00000000..a5c8b14a
 --- /dev/null
 +++ b/telecomanda/intrari/Cargo.toml
 @@ -0,0 +1,10 @@
@@ -579,7 +576,7 @@ index 0000000..a5c8b14
 +opt-level = 2
 diff --git a/telecomanda/intrari/src/lib.rs b/telecomanda/intrari/src/lib.rs
 new file mode 100644
-index 0000000..edd7514
+index 00000000..edd7514e
 --- /dev/null
 +++ b/telecomanda/intrari/src/lib.rs
 @@ -0,0 +1,236 @@
@@ -821,7 +818,7 @@ index 0000000..edd7514
 +}
 diff --git a/telecomanda/intrari/tests/randuri.rs b/telecomanda/intrari/tests/randuri.rs
 new file mode 100644
-index 0000000..affa27c
+index 00000000..affa27c6
 --- /dev/null
 +++ b/telecomanda/intrari/tests/randuri.rs
 @@ -0,0 +1,165 @@
@@ -991,7 +988,7 @@ index 0000000..affa27c
 +    assert!(i.buttons() == 0 && i.keys().is_empty());
 +}
 diff --git a/tests/scenarios.txt b/tests/scenarios.txt
-index fb41ce8..99e7ca4 100644
+index a1900fb9..8c26ebbf 100644
 --- a/tests/scenarios.txt
 +++ b/tests/scenarios.txt
 @@ -41,6 +41,7 @@ tcp       | test-tcp         | success | net: DHCP;;tcp: GET /mic.txt -> 33 octe
@@ -1004,7 +1001,7 @@ index fb41ce8..99e7ca4 100644
  punte | test-punte | success | test: punte: nu porneste fara adresa, fara cheie sau cu o cheie scurta;;test: punte: placa: LIPSESTE fara placa;;punte: pornita de la consola (cheia din /disk/punte.cheie);;punte: 409 (alt OS tine locul); refac in 5 s (incercarea 1);;punte: cheie gresita (dovada releului nu se potriveste), 1 la rand;;punte: cheie gresita (releul nu primeste dovada noastra), 2 la rand;;punte: legata (DNS ;;desktop: puntea Claude pe bara: legata;;punte: coada-opreste · - · gata;;punte: lista-porneste · sha256 ;;REFUZAT: refuzat: lipseste cheia lui Adrian;;auto: lista pornita prin punte;;auto: dupa lista: OS-ul ramane pornit (ramai);;test: punte: lista pornita prin punte a rulat;;test: punte: actualizeaza (C-206 p. 4): candidat refuzat, fara cheia de repornire refuzat, cu ea pornit si oprit curat OK;;PUNTE: captura;;placa lucreaza;;test: punte: cat lucreaza placa, scrierea e refuzata;;prea multe cereri;;punte: legatura a cazut (cerere prea mare);;punte: legata (DNS ;;punte: legatura a cazut (fara pong 3 s);;punte: 3 chei gresite la rand: ma opresc;;punte: oprita;;punte: pornita singura la pornire;;test: punte: pornita singura la pornire, fara comanda;;test: punte: gata;;TEST READY | tests/screens/punte.png@PUNTE: captura | timeout=360 disk=punte.img -nic user,model=e1000e
 diff --git a/tools/after-telecomanda-intrari.sh b/tools/after-telecomanda-intrari.sh
 new file mode 100755
-index 0000000..bf827b5
+index 00000000..bf827b57
 --- /dev/null
 +++ b/tools/after-telecomanda-intrari.sh
 @@ -0,0 +1,9 @@
@@ -1019,7 +1016,7 @@ index 0000000..bf827b5
 +fi
 diff --git a/tools/before-telecomanda-intrari.sh b/tools/before-telecomanda-intrari.sh
 new file mode 100755
-index 0000000..fd2754e
+index 00000000..fd2754e4
 --- /dev/null
 +++ b/tools/before-telecomanda-intrari.sh
 @@ -0,0 +1,10 @@
@@ -1034,7 +1031,7 @@ index 0000000..fd2754e
 +MTOOLS_SKIP_CHECK=1 mcopy -o -i "$DISK_IMG@@1M" "$key" ::/telecomanda.cheie
 +exec python3 "$ROOT/tools/telecomanda-intrari-test.py" "$key" "$ROOT/build/telecomanda-intrari.log" "$ROOT/build/serial-telecomanda-intrari.log.live"
 diff --git a/tools/telecomanda-cec3-test.py b/tools/telecomanda-cec3-test.py
-index 4d08b01..62805a5 100644
+index 4d08b01f..62805a5b 100644
 --- a/tools/telecomanda-cec3-test.py
 +++ b/tools/telecomanda-cec3-test.py
 @@ -20,6 +20,7 @@ tc = importlib.util.module_from_spec(spec)
@@ -1087,10 +1084,10 @@ index 4d08b01..62805a5 100644
 +    main()
 diff --git a/tools/telecomanda-intrari-test.py b/tools/telecomanda-intrari-test.py
 new file mode 100644
-index 0000000..1e38242
+index 00000000..00610cbe
 --- /dev/null
 +++ b/tools/telecomanda-intrari-test.py
-@@ -0,0 +1,141 @@
+@@ -0,0 +1,144 @@
 +#!/usr/bin/env python3
 +"""The page's side of the scenario `telecomanda-intrari` (C-211, T2): the mouse, key and text rows of the remote screen (hub
 +`telecomanda/PROTOCOL.md` §4) on two real windows of the OS, through QEMU's port forward (127.0.0.1:12324 -> guest 2324).
@@ -1195,14 +1192,17 @@ index 0000000..1e38242
 +        m = take(b"TXT ") or b""
 +        check(m.decode().startswith("TXT REFUZAT: " + answer), f"`{row}`: {m.decode()!r}")
 +
-+    # The keys the OS has, as from its own keyboard; one it does not have is named, and nothing is written.
++    # The keys the OS has, as from its own keyboard; one it does not have is told once (`NUT `: not when it repeats, not when
++    # it goes up), and nothing is written.
 +    k = lambda code, mod=0: [("k", 1, code, mod), ("k", 0, code, mod)]
 +    rows(("k", 1, "ShiftLeft", 1), *k("KeyA", 1), *k("Digit2", 1), ("k", 0, "ShiftLeft", 0), *k("KeyA"), *k("ArrowLeft"), *k("NumpadEnter"),
 +         ("k", 1, "ControlLeft", 2), *k("KeyC", 2), ("k", 0, "ControlLeft", 0), ("k", 1, "KeyZ", 0), ("k", 1, "KeyZ", 0), ("k", 0, "KeyZ", 0))
-+    for code, mod, name in (("PageUp", 0, "PageUp"), ("KeyF", 4, "Alt+KeyF"), ("Digit1", 2, "Ctrl+Digit1")):
-+        rows(*k(code, mod))
-+        m = take(b"TXT ") or b""
-+        check(m.decode() == "TXT REFUZAT: OS-ul nu are inca tasta " + name, f"`{name}`: {m.decode()!r}")
++    for code, mod in (("PageUp", 0), ("KeyF", 4), ("Digit1", 2)):
++        rows(("k", 1, code, mod), ("k", 1, code, mod), ("k", 0, code, mod))
++        m = take((b"NUT ", b"TXT ")) or b""
++        check(m.decode() == f"NUT {n - 2} {code} {mod}", f"`{code}` {mod}: {m.decode()!r}")
++    m = take((b"NUT ", b"TXT "), 1.5)
++    check(m is None, f"nimic in plus dupa cele trei taste: {m!r}")
 +    # 2. A text for A and at once a click on B.
 +    rows(("t", "Bună, ăîșț  1"), ("m", bx + 295, by + 195, 1), ("m", bx + 295, by + 195, 0))
 +    said("fiecare la fereastra lui")

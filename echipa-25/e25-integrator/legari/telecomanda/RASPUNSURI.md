@@ -18,6 +18,6 @@ Citite de `e25-integrator` în `Adriancu91/cyber-universe`, `main` la `bb77acc6`
 
 ## Ce înseamnă pentru T2
 - La `SAL ` se poate spune azi, fără lucru în serverul de ferestre: `text`. `mouse` merge pentru clic stânga și ferestre trase.
-  `rotita` nu se poate spune până nu există în coadă și la programe. `taste` doar parțial: ce lipsește la nr. 2 s-ar pierde fără semn.
+  `rotita` nu se poate spune până nu există în coadă și la programe. `taste` doar parțial: ce lipsește la nr. 2 s-ar pierde fără semn (de la 24 dec, 13:00, legarea o spune paginii: `NUT`).
 - `m` are loc absolut, iar coada OS-ului are mișcări relative: legarea lui `intrari/` trebuie să facă diferența față de `ui::cursor()`,
   cum face azi `clic`.

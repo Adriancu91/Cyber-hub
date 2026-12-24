@@ -26,3 +26,15 @@ Nu ating: `copiaza` / `lipeste` / `primeste` / `trimite` de azi, cine are contro
 | S6 | prima rulare **a trecut** | NU |
 | — | stricătura făcută dinadins (fără `release` la ieșirea din control): proba pică (rămâne `telecomanda.part`) | prinsă |
 | — | celelalte 6 scenarii ale telecomenzii, cu `schimb` legat | trec |
+
+## Adus la zi cu `schimb/` cea nouă (`4e70b6a1…`, T2-b) — predicția, scrisă la 12:41, înainte de cod
+Ating: biblioteca, `clipboard_limit()` = 65 536 în `Store`-ul OS-ului, verificarea scrisă de mine iese; proba.
+| # | Ce cred | Cât de sigur |
+|---|---|---|
+| S1 | 65 537 de octeți: `NUA <id> prea mare, cel mult 65536` înainte de prima bucată; 65 536 exact: `GTA` și ajung întregi în OS și înapoi | 85 % |
+| S2 | restul celor 31 de verificări trec neschimbate | 90 % |
+
+| # | Rezultatul (24 dec, 12:59) | Verdict |
+|---|---|---|
+| S1 | `NUA 4 prea mare, cel mult 65536`; 65 536 de octeți: `GTA 5`, înapoi la fel | DA |
+| S2 | 33 / 33 (31 vechi + 2 noi) | DA |

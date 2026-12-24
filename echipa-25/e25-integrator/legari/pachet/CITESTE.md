@@ -8,10 +8,10 @@ git apply <hub>/echipa-25/e25-integrator/legari/pachet/legare.diff
 ```
 - **Crate-ul:** `echipa-25/e25-pachete/pachet_kronos/` din hub, doar `Cargo.toml` + `src/` fără `src/bin/` → `pachet_kronos/` în OS. Sunt aproape 900 KB de surse:
   o diferență cu ele n-ar încăpea în 1 MB, de aceea le aduce `aduce.sh`.
-- **Adus la zi la 12:55, 24 dec:** `e25-pachete` lucrează mai departe la crate (două schimbări de la prima formă a legării). De aceea `aduce.sh` ia acum **versiunea probată**, din
+- **Adus la zi la 12:40, 24 dec:** `e25-pachete` lucrează mai departe la crate (două schimbări de la prima formă a legării). De aceea `aduce.sh` ia acum **versiunea probată**, din
   commit-ul hub-ului scris în `SUMA.txt` (`8812d8c0`, suma `8e85fbef…`), nu fișierele de azi; merge și dintr-o clonă scurtă. `legare.diff` e neschimbată; cu crate-ul acesta,
   `antrenare-pachet-refa` și `antrenare-pachet` rulate din nou în QEMU: trec. O versiune mai nouă: se schimbă cele două rânduri din `SUMA.txt` și se rulează cele două scenarii.
-- **Se aplică și pe `main` la `4022d32b`** (12:50), cu toate celelalte legări.
+- **Se aplică și pe `main` la `4022d32b`**, cu toate celelalte legări.
 
 ## Ce schimbă
 | Fișier | Ce |

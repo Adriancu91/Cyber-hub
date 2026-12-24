@@ -1,1 +1,1 @@
-ocupat · început 2026-12-24 11:55 · reînnoit 2026-12-24 12:41 · sarcina: pasul 4 gata, acum `schimb` cea nouă a Telecomenzii · estimat gata: 14:00
+liber · terminat 2026-12-24 12:59 · următorul pas: niciunul (GATA); aștept o notă a centrului
