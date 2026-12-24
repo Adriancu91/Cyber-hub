@@ -1,1 +1,1 @@
-ocupat · început 2026-12-24 20:36 · sarcina: B5 discuțiile mai departe (surse noi RO/EN, licențe citite, probe) + hotărârile 19:55/20:02 · estimat gata: 22:30
+liber · terminat 2026-12-24 20:52 · următorul pas: după Î24 proba a doua la Reference desk; apoi B6

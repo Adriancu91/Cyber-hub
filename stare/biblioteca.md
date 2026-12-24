@@ -1,27 +1,30 @@
 # Stare: Biblioteca lui Kronos (`biblioteca`)
 
-**Actualizat:** 2026-12-24 19:46 (ora României) · **de:** sesiunea biblioteca (tura a patra)
+**Actualizat:** 2026-12-24 20:52 (ora României) · **de:** sesiunea biblioteca (tura a cincea)
 
 ## Acum
-- **Hotărârile de la 19:14** (Î16–Î19, cele trei arhive mici, întrebarea `INTERN`) trecute în `biblioteca/HOTARARI.md`.
-- **B4 făcut (legile, doar verificarea): `biblioteca/rafturi/legi.md`.** Pe scurt pentru Adrian: **legile sunt libere prin lege
-  (art. 9, Legea 8/1996), dar Portalul legislativ al Ministerului Justiției scrie în `robots.txt` `ai-train=no`** (fără
-  antrenarea modelelor), ca rezervare de drepturi după directiva UE → nu se adună (`NU-SE-POATE.md`). Acolo sunt peste 150.000
-  de acte (SCRIS DE SURSĂ). Monitorul Oficial: regulile nu se pot citi (403) → oprit. Camera, CCR, ÎCCJ: nu s-au putut deschide.
-- **Ce rămâne liber:** legile din Wikisource (arhiva e deja pe TUF): 62 de pagini, 0,92 MB românești + 1,57 MB ale Republicii
-  Moldova (MĂSURAT, marcaj). Două probe de 30: 14 / 30, apoi după regulă 21 / 30 → încă nu e „gata”; reguli noi în fișă §4.
-- **Î23 (`INTERN`):** proba mea de 30 de fire din Cafenea: 25 sunt `INTERN`; ~12 schimburi bune, ~9 doar jargon, 4 cu date
-  despre oameni. Propun raft separat + sită de program + cel mult 10 % dintr-un set de conversație.
-
-## Urmează
-- După răspunsuri: sita `INTERN` (scrisă și măsurată pe TUF), regulile noi ale raftului de legi; apoi **B5** (discuții mai departe).
+- **Hotărârile 19:55, 20:02, 20:40** (Î20–Î23) trecute în `HOTARARI.md`; regula „răspunsurile unui asistent AI nu sunt text de om” și în `CE-AVEM.md`.
+- **B5 făcut (discuțiile mai departe): `biblioteca/rafturi/discutii.md`.** Pe scurt pentru Adrian: **în română n-am găsit
+  discuție liberă dincolo de Wikipedia** (ParlaMint-RO nu există; teatrul vechi din Wikisource e singurul dialog nou).
+  **În engleză:** arhivele „Reference desk” — 36.180 de pagini până în 2022 (MĂSURAT), ~430 MB text (SOCOTIT); proba mea
+  de 30: conversație foarte bună, dar doar **14 / 30 curate** după curățare → reguli noi + Î24. PEP-urile Python: 603
+  (MĂSURAT), proba 28 / 30 cu licență limpede. Dialoguri scrise de oameni plătiți (Taskmaster, QuAC): licențe citite, Î26.
+- **Sita `INTERN` scrisă** (Î23): `biblioteca/unelte/sita_intern/` (Rust, 5 teste + proba de la capăt la capăt), cu predicția.
+- **Legile Moldovei (Î21 c):** art. 8 lit. a) din Legea 139/2010 le lasă libere; versiunea citită e marcată „înlocuită” → DE RECITIT.
 
 ## Ce oferă proiectul celorlalți
-- **PREDARE → centru:** nimic nou de rulat pe TUF (B4 nu cere aducere). Rămâne de la tura trecută: cele 3 arhive mici (aduse, M-42).
-- **PREDARE → e25-pachete:** paginile Wikisource care doar trimit la scanări (statutele 1945 / 1948, Regulamentul Organic) → cititorul de scanări.
+- **PREDARE → centru (de rulat pe TUF, prioritate mică, fără nicio aducere):** `biblioteca/unelte/sita_intern`:
+  `cargo build --release`, apoi `sita_intern --fire <fire.jsonl al discuțiilor> --verdicte <toate fișierele verdicte> --iesire <dosar pe TUF>`;
+  în hub doar `numaratori.json` (la `laborator-tuf/biblioteca/`). Se verifică: `tests/proba/ruleaza.sh` trece; predicția în fișă §6 (35–65 % din `INTERN` trec).
+- **PREDARE → e25-pachete:** programul `NUME` să ia numele din semnăturile aceleiași pagini și să le caute și în frază
+  (7 din 30 de fire EN le au); un cititor pentru `.rst` (PEP-urile).
+- **PREDARE → examene:** pentru Oracol + Cafenea rămânem pe scoaterea Laboratorului, cu lista voastră `SUPRAPUNERE_EC1.json` scoasă înainte de orice set.
+
+## Urmează
+- După Î24: regulile 1–8 în rețeta Reference desk și proba a doua; apoi **B6** (manualele libere pe științe, business, medicină, mecanică).
 
 ## Blocaje
-- Aștept centrul (părere): **Î20** portalul (recomand: nu se adună; cererea de voie către minister — doar dacă vrea Adrian).
-- Aștept centrul (părere): **Î21** legile din Wikisource (legi istorice cu anul; actele de partid; Moldova separat); **Î22** MARCELL (recomand: nu).
-- Aștept centrul (părere): **Î23** `INTERN` (raft separat, sită, doza 10 %). Pe larg: `biblioteca/INTREBARI.md`.
+- Aștept centrul (părere): **Î24** Reference desk — firele cu citate lungi din alte site-uri afară (recomand (a)).
+- Aștept centrul (aprobare): **Î25** discuțiile Wikipediei EN, ~21 GB, ultima fereastră 1–6 ian (recomand: nu acum).
+- Aștept centrul (părere): **Î26** Taskmaster / QuAC / MultiWOZ; **Î27** ParlaMint-GB (recomand: doar catalogat). Pe larg: `biblioteca/INTREBARI.md`.
 - Aștept centrul: de adăugat în hartă — nimic.
