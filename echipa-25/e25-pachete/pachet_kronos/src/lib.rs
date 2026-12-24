@@ -60,6 +60,7 @@ mod unicode_fapte;
 pub mod unicode_sus;
 pub mod wiki;
 pub mod wiki_nou;
+pub mod xml_wiki;
 
 use alloc::format;
 use alloc::string::String;
