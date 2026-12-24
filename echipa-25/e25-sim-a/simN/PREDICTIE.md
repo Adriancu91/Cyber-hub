@@ -61,3 +61,13 @@ aceeași comparație după noaptea 1 (A 25 % față de B, C 10 %).
 Nimic despre Kronos mare sau despre placă: model de 4 mil. parametri, 24 MB, nopți de 3.800 de pași (nu ore), două nopți (nu zeci),
 fără faza „pe bucăți” și fără schimbarea textului de la o noapte la alta. Spune doar dacă, la mic, continuarea din punctul de dinaintea
 răcirii bate „răcit + reîncălzit” la calcul egal, și dacă forma 1-√ adaugă ceva peste lanț.
+
+## 7. Adăugat la 24 dec ~07:50, DUPĂ cifrele A / B / C: brațul D, doar diagnostic (nu intră în prag, pragul de mai sus rămâne)
+La A / B / C, B schimbă două lucruri deodată față de A: (1) noaptea 2 pornește din punctul de dinaintea răcirii, (2) răcirea are
+10 % în loc de 25 %. Ca să se vadă care din ele a cântărit, **D = lanțul cu ramura de 25 %**: noaptea 1 = exact noaptea 1 a lui A
+(vârf până la 2.850, răcire liniară 950); noaptea 2 = lanțul continuă din punctul 2.850 (vârf, m, v păstrate, fără încălzire) până la
+5.700, apoi ramura liniară de 950 → nota la 6.650. Calcul: 2 T, ca la celelalte. 2 semințe. Codul: `cod/simN.py --lucrare lant2` și
+ramura `--din 5700 --lung 950`; `cod/lantD.sh`.
+Pază: lanțul reluat din punctul 2.850 trebuie să dea **aceleași note** ca lanțul inițial la pașii comuni (3.000 … 5.500).
+**Predicția (scrisă înainte de cifrele lui D):** D − A în **−0,006 … +0,006** (la răcire egală, lanțul ≈ reîncălzirea), deci
+aproape toată pierderea lui B vine din răcirea mai scurtă, nu din lanț.

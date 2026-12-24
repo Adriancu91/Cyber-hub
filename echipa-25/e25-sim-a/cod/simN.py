@@ -20,10 +20,11 @@ from model import Model, optimizator
 from bpe import Codor
 
 p = argparse.ArgumentParser()
-p.add_argument("--lucrare", required=True, choices=["lant", "ramura", "A"])
+p.add_argument("--lucrare", required=True, choices=["lant", "lant2", "ramura", "A"])
 p.add_argument("--samanta", type=int, required=True)
 p.add_argument("--din", type=int, default=0, help="ramura: pasul lanțului din care pornește")
 p.add_argument("--forma", default="lin", choices=["lin", "rad"])
+p.add_argument("--lung", type=int, default=380, help="ramura: lungimea răcirii (brațul D: 950)")
 p.add_argument("--lot", type=int, default=16)
 p.add_argument("--lr", type=float, default=1e-3)
 p.add_argument("--date", default="/home/claude/sim-date")
@@ -67,7 +68,13 @@ if a.lucrare == "lant":
     START, CAPAT = 0, LANT_CAPAT
     def rata(pas):
         return a.lr * (pas + 1) / INC if pas < INC else a.lr
+elif a.lucrare == "lant2":
+    # brațul D (adăugat după cifrele A/B/C, doar pentru diagnostic): lanțul reluat din punctul 2.850, la vârf până la 5.700
+    START, CAPAT = 2850, 5700
+    def rata(pas):
+        return a.lr
 elif a.lucrare == "ramura":
+    RAMURA = a.lung
     START, CAPAT = a.din, a.din + RAMURA
     def rata(pas):
         f = (pas - a.din) / RAMURA
@@ -86,10 +93,10 @@ else:
 
 
 def notam(pas):
-    if a.lucrare == "lant":
+    if a.lucrare in ("lant", "lant2"):
         return pas % 250 == 0
     if a.lucrare == "ramura":
-        return (pas - START) % 38 == 0
+        return (pas - START) % (RAMURA // 10) == 0
     return pas % 250 == 0 or pas == T or (T <= pas <= T + 500 and pas % 25 == 0)
 
 
@@ -107,7 +114,8 @@ def bpb(model):
 
 os.makedirs(a.puncte, exist_ok=True)
 pct = lambda pas: os.path.join(a.puncte, f"s{a.samanta}-lant-{pas}.pt")
-nume = {"lant": "lant", "A": "A", "ramura": f"{'B' if a.forma == 'lin' else 'C'}{a.din}"}[a.lucrare]
+nume = {"lant": "lant", "lant2": "lant2", "A": "A",
+        "ramura": f"{'B' if a.forma == 'lin' else 'C'}{a.din}" if a.lung == 380 else f"D{a.din}-{a.lung}"}[a.lucrare]
 stare_f = os.path.join(a.puncte, f"s{a.samanta}-{nume}-stare.pt")
 
 torch.manual_seed(a.samanta)
@@ -135,7 +143,7 @@ def noteaza():
 
 def scrie(gata):
     rez = {"lucrare": a.lucrare, "nume": nume, "samanta": a.samanta, "din": START, "capat": CAPAT,
-           "forma": a.forma if a.lucrare == "ramura" else None, "T": T, "lot": a.lot, "lr": a.lr, "fire": a.fire,
+           "forma": a.forma if a.lucrare == "ramura" else None, "lung": a.lung if a.lucrare == "ramura" else None, "T": T, "lot": a.lot, "lr": a.lr, "fire": a.fire,
            "gata": gata, "istoric": istoric, "sec_total": round(sec_total + time.time() - t0, 1)}
     os.makedirs(os.path.dirname(os.path.abspath(a.iesire)), exist_ok=True)
     json.dump(rez, open(a.iesire, "w"), indent=1)
@@ -168,7 +176,7 @@ while pas < CAPAT:
     pas += 1
     if notam(pas) or pas == CAPAT:
         noteaza()
-if a.lucrare == "lant" and not os.path.exists(pct(pas)):
+if a.lucrare in ("lant", "lant2") and not os.path.exists(pct(pas)):
     salveaza(pct(pas))
 scrie(True)
 if os.path.exists(stare_f):
