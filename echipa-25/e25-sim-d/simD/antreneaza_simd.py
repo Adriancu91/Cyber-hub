@@ -132,52 +132,6 @@ def lot(pas):
     return xs, ms, k
 
 
-model = Model(vocab=V, d=256, straturi=4, capete=4, fereastra=FER)
-opt = optimizator(model, a.lr)
-istoric, start, faza_qa_pornita = [], 0, False
-if a.stare and os.path.exists(a.stare):
-    st = torch.load(a.stare)
-    start, istoric, faza_qa_pornita = st["pas"], st["istoric"], st["faza_qa"]
-    model.load_state_dict(st["model"])
-    if faza_qa_pornita:
-        opt = optimizator(model, a.lr_qa)
-    opt.load_state_dict(st["opt"])
-    for pas in range(start):     # fluxurile țin de sămânță: le derulăm până unde a rămas
-        lot(pas)
-stop = min(T, start + a.bucata) if a.bucata else T
-s_bio = n_bio = s_qa = n_qa = 0.0
-for pas in range(start, stop):
-    if a.brat == "c" and pas == T_BIO and not faza_qa_pornita:
-        opt = optimizator(model, a.lr_qa)      # etapa separată: optimizator nou, ca în proba D
-        faza_qa_pornita = True
-    for g in opt.param_groups:
-        g["lr"] = rata(pas)
-    xs, ms, k = lot(pas)
-    x = torch.tensor(xs)
-    m = torch.tensor(ms, dtype=torch.float32)[:, 1:]
-    y = model(x[:, :-1])
-    l = F.cross_entropy(y.reshape(-1, V), x[:, 1:].reshape(-1), reduction="none").view(a.lot, FER)
-    pe_rand = (l * m).sum(1) / m.sum(1).clamp(min=1)        # fiecare rând cântărește la fel, la toate brațele
-    loss = pe_rand.mean()
-    opt.zero_grad(set_to_none=True)
-    loss.backward()
-    torch.nn.utils.clip_grad_norm_(model.parameters(), 1.0)
-    opt.step()
-    nb = a.lot - k
-    if nb:
-        s_bio += pe_rand[:nb].sum().item(); n_bio += nb
-    if k:
-        s_qa += pe_rand[nb:].sum().item(); n_qa += k
-    if (pas + 1) % 100 == 0:
-        istoric.append({"pas": pas + 1, "rata": round(rata(pas), 6),
-                        "pierdere_bio": round(s_bio / n_bio, 4) if n_bio else None,
-                        "pierdere_raspuns": round(s_qa / n_qa, 4) if n_qa else None,
-                        "randuri_qa_100": int(n_qa), "treceri_bio": tr_bio, "treceri_qa": tr_qa,
-                        "sec": round(time.time() - t0, 1)})
-        print(json.dumps(istoric[-1]), flush=True)
-        s_bio = n_bio = s_qa = n_qa = 0.0
-
-
 @torch.no_grad()
 def memorie(oameni):
     """Paza (ca la proba D): pe biografia văzută, textul până la valoare → valoarea, aleasă lacom."""
@@ -223,6 +177,56 @@ def pierdere_text(oameni):
         octeti += len(cod.decodeaza(ids[1:]).encode("utf-8"))
     model.train()
     return {"nats_pe_simbol": round(s / n, 5), "biti_pe_octet": round(s / math.log(2) / octeti, 5), "simboluri": n}
+
+
+model = Model(vocab=V, d=256, straturi=4, capete=4, fereastra=FER)
+opt = optimizator(model, a.lr)
+istoric, start, faza_qa_pornita = [], 0, False
+if a.stare and os.path.exists(a.stare):
+    st = torch.load(a.stare)
+    start, istoric, faza_qa_pornita = st["pas"], st["istoric"], st["faza_qa"]
+    model.load_state_dict(st["model"])
+    if faza_qa_pornita:
+        opt = optimizator(model, a.lr_qa)
+    opt.load_state_dict(st["opt"])
+    for pas in range(start):     # fluxurile țin de sămânță: le derulăm până unde a rămas
+        lot(pas)
+stop = min(T, start + a.bucata) if a.bucata else T
+s_bio = n_bio = s_qa = n_qa = 0.0
+for pas in range(start, stop):
+    if a.brat == "c" and pas == T_BIO and not faza_qa_pornita:
+        opt = optimizator(model, a.lr_qa)      # etapa separată: optimizator nou, ca în proba D
+        faza_qa_pornita = True
+    for g in opt.param_groups:
+        g["lr"] = rata(pas)
+    xs, ms, k = lot(pas)
+    x = torch.tensor(xs)
+    m = torch.tensor(ms, dtype=torch.float32)[:, 1:]
+    y = model(x[:, :-1])
+    l = F.cross_entropy(y.reshape(-1, V), x[:, 1:].reshape(-1), reduction="none").view(a.lot, FER)
+    pe_rand = (l * m).sum(1) / m.sum(1).clamp(min=1)        # fiecare rând cântărește la fel, la toate brațele
+    loss = pe_rand.mean()
+    opt.zero_grad(set_to_none=True)
+    loss.backward()
+    torch.nn.utils.clip_grad_norm_(model.parameters(), 1.0)
+    opt.step()
+    nb = a.lot - k
+    if nb:
+        s_bio += pe_rand[:nb].sum().item(); n_bio += nb
+    if k:
+        s_qa += pe_rand[nb:].sum().item(); n_qa += k
+    if a.brat == "c" and pas + 1 == T_BIO:   # adaos după c1: memoria și textul la capătul pregătirii, înaintea etapei separate
+        istoric.append({"pas": pas + 1, "inaintea_etapei_separate": {"memorie": memorie(prb[:500]),
+                                                                      "text": pierdere_text(prb[:500])}})
+        print(json.dumps(istoric[-1]), flush=True)
+    if (pas + 1) % 100 == 0:
+        istoric.append({"pas": pas + 1, "rata": round(rata(pas), 6),
+                        "pierdere_bio": round(s_bio / n_bio, 4) if n_bio else None,
+                        "pierdere_raspuns": round(s_qa / n_qa, 4) if n_qa else None,
+                        "randuri_qa_100": int(n_qa), "treceri_bio": tr_bio, "treceri_qa": tr_qa,
+                        "sec": round(time.time() - t0, 1)})
+        print(json.dumps(istoric[-1]), flush=True)
+        s_bio = n_bio = s_qa = n_qa = 0.0
 
 
 if stop < T:   # bucată neterminată: starea local, un fișier mic în hub, și gata

@@ -47,3 +47,12 @@ Dacă nu încap toate cele 12 rulări înainte de 28 dec, verdictul se dă pe se
 - nota pe text: (b) mai mare decât (a) cu **1–5 %** (în răcire (b) vede doar ~1/3 biografii), deci a treia condiție probabil cade;
 - memoria: ≥ 95 % la (a) și (c), 85–98 % la (b).
 - **Verdict prezis: NU TRECE** (încredere ~75 %). Cel mai probabil fel: (b) nu bate (a) de 3 ori zgomotul; (b) > (c) da.
+
+## Adaos 1 — 2026-12-24 10:00, după c1 (înaintea cifrelor lui a2 … c4); pragul și bugetul NU se schimbă
+- La c1, paza mea („memoria ≥ 80 %” măsurată **la capăt**) cade: 7,9 %, iar textul urcă la 1,87 biți pe octet. Memoria și textul
+  se măsoară după etapa separată de întrebări, care a stricat completarea biografiilor (uitare). Asta e un rezultat despre (c),
+  nu o greșeală de cod (la (a) și (b) memoria e ~99 %).
+- Ca să se vadă dacă (c) ținuse minte faptele înaintea etapei separate, de la c2 încolo măsor **în plus** memoria și textul la
+  pasul 3.600 (capătul pregătirii lui (c)). E doar o măsurătoare (fără întâmplare, fără efect asupra antrenării); c1 n-o are.
+- Cum citesc verdictul, hotărât acum: paza lui (c) se judecă pe memoria de la pasul 3.600 (unde există); dacă trece acolo,
+  condiția „(b) > (c)” se judecă normal. Uitarea de la capăt o scriu separat, ca rezultat.

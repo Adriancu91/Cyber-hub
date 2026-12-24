@@ -16,7 +16,7 @@ def pct(x):
 print("SIM-D (SIMULARE pe procesor, model 4 x 256, lumea fictivă a probei D)")
 print("braț | sămânța | memoria % | nota nevăzuți % | nota văzuți % | text biți/octet | pierderea bio la capăt | min")
 for (b, s), r in sorted(R.items()):
-    ist = [h for h in r["istoric"] if h["pierdere_bio"] is not None]
+    ist = [h for h in r["istoric"] if h.get("pierdere_bio") is not None]
     print(f"({b}) | {s} | {pct(r['memorie']['exact']):.2f} | {pct(r['nota_proba']['exact']):.2f} | "
           f"{pct(r['nota_invatare']['exact']):.2f} | {r['text']['biti_pe_octet']:.5f} | "
           f"{ist[-1]['pierdere_bio'] if ist else float('nan')} | {r['istoric'][-1]['sec'] / 60:.1f}")
