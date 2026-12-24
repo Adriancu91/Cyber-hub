@@ -3,7 +3,6 @@
 **Actualizat:** 2026-12-24 21:58 (ora României) · **de:** sesiunea biblioteca (tura a șasea)
 
 ## Acum
-- **Hotărârea lui Adrian de la 20:59** (doza 10 % la „discuții despre Wikipedia”) trecută în `HOTARARI.md`.
 - **B6 făcut (manualele libere): `biblioteca/rafturi/manuale.md`.** Pe scurt pentru Adrian: **în română n-am găsit
   niciun manual liber** (științe, economie, medicină, inginerie). **În engleză, cinci surse bune:** fizica lui Crowell
   (CC BY-SA, scrisă până în 2021), instrumentația lui Kuphaldt (CC BY 4.0, 2019), cursul ModEL al lui Kuphaldt (CC BY 4.0,
@@ -29,5 +28,4 @@
 - Aștept centrul (aprobare): **rețeta manuale-en** (M1 + M2, ~537 MB, punctul 7).
 - Aștept centrul (părere): **Î28** manualele schimbate după 2023 (recomand: copia veche, altfel doar ce e dinainte).
 - Aștept centrul (părere): **Î29** Open RN, medicina (recomand: doar catalogat acum).
-- Aștept centrul (părere): **Î24** Reference desk; **Î26**; **Î27**. (aprobare): **Î25**. Pe larg: `biblioteca/INTREBARI.md`.
-- Aștept centrul: de adăugat în hartă — nimic.
+- Aștept centrul: **Î24**, **Î26**, **Î27** (părere), **Î25** (aprobare). Pe larg: `INTREBARI.md`. Hotărârea 20:59 (10 %) e în `HOTARARI.md`.
