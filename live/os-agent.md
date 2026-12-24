@@ -1,45 +1,43 @@
 # Agentul de bord — starea live (Cyber Universe OS)
 
-**Actualizat:** 2026-12-24 15:27 (ceasul OS-ului) · tura 1 · fara abateri noi
+**Actualizat:** 2026-12-24 15:33 (ceasul OS-ului) · tura 1 · ABATERE
 
-## Rezumatul lui Claude (2026-12-24 15:27, acum)
-Acum ruleaza lista automata, pasul final **[6/6] antrenare punct-513**. Calculatorul e pornit de aproximativ 3 ore si 43 de minute. Pentru antrenare nu apar inca pasi, viteza, pierderi sau temperatura.
+## Rezumatul lui Claude (2026-12-24 15:33, acum)
+**Acum:** a pornit ciclul de test Q-26 (lista pe cand-801k). Nu e nicio lucrare in /usb/lucrari. Calculatorul e pornit de circa 3 ore si 49 de minute.
 
-**Testul pe placa video nr. 2 s-a terminat bine:** toti cei 17 pasi au trecut, cu 1.164.379 scrieri. Sistemul a blocat 11 scrieri cerute in afara zonei permise, toate la pasul i8e-golden. Rapoartele au fost salvate pe stick si trimise in hub, fara erori.
+**Cifre:** memoria are libera circa 120 GiB si folosita circa 7 GiB. Reteaua merge la 100 Mb/s. Testul pe placa video (nr. 2) a trecut toti pasii, cu 1.164.379 scrieri. Sistemul a blocat 11 scrieri in afara zonei permise, la pasul i8e-golden. Rapoartele au fost trimise cu succes. Jurnalul nu da pasi, viteza, pierderi sau temperatura.
 
-**Abatere:** firul 51 a fost oprit fortat (cod -9), fara alta explicatie in jurnal.
-
-**Memorie:** aproximativ 7 GiB folositi, 123.562 MiB liberi. Reteaua e conectata la 100 Mb/s.
+**Abateri:** ciclul Q-25 a ESUAT. Antrenarea #513 pe placa (memoria in VRAM) NU A TERMINAT, dupa 6 rulari in 12.765 s. Doua procese au fost oprite fortat (codul -9): firul 51 si firul 181, ultimul chiar acum, langa agent.
 
 ## Abateri noi
-- niciuna
+- `[13419.780] INFO  ciclu-test Q-25: capatul in starea cozii: da (ESUAT CICLU ESUAT: antrenare #513 pe placa (arena in VRAM): NU A TERMINAT (vezi randul de mai sus); REZULTAT: 6 rulate, 0 refuzate, 12765 s; teste pe placa pornite: 2)`
 
 ## Cifrele brute (la fiecare 0 min, fara Claude)
 ```
 $ uptime
-pornit de 13384.00 s
+pornit de 13735.12 s
 $ mem
-memorie: libera 123562 MiB, folosita 7356688 KiB (heap 44550 / 7120672 KiB)
+memorie: libera 123562 MiB, folosita 7356688 KiB (heap 44530 / 7120672 KiB)
 $ lucrare stare
 lucrarile din /usb/lucrari:
   niciuna (fisele: <nume>.txt; vezi docs/LUCRARI.md)
 $ net
   I219-LM  MAC xx:xx:xx:xx:xx:xx
-  pachete trimise 19199, primite 34924
+  pachete trimise 20521, primite 36420
   legatura: da, 100 Mb/s, full duplex; PHY 015400a6 (BMSR 796d); bloc DMA 0x20ae000
-  registre: CTRL 00100240, STATUS 40080443, CTRL_EXT 815a1027, EXTCNF_CTRL 002c0089, PHY_CTRL 0004000c, FWSM 60000040, FEXTNVM 08430a02, FEXTNVM4 20000007, RCTL 04008002, TCTL 000400fa, RDBAL 020ae000, RDBAH 00000000, RDH 0000000c, RDT 0000000b, TDH 0000001f, TDT 0000001f (pasii de pornire: log e1000)
+  registre: CTRL 00100240, STATUS 40080443, CTRL_EXT 815a1027, EXTCNF_CTRL 002c0089, PHY_CTRL 0004000c, FWSM 60000040, FEXTNVM 08430a02, FEXTNVM4 20000007, RCTL 04008002, TCTL 000400fa, RDBAL 020ae000, RDBAH 00000000, RDH 00000004, RDT 00000003, TDH 00000009, TDT 00000009 (pasii de pornire: log e1000)
   IPv4 x.x.x.x  masca x.x.x.x  ruta x.x.x.x  DNS x.x.x.x
 $ lista automata
-in lucru (/usb/auto/raport-20261224-1154.txt); ultimul rand pornit: [6/6] antrenare punct-513
+in lucru (/usb/auto/raport-20261224-1532.txt); ultimul rand pornit: [1/1] run kronos --model ultimul-513 --note-kronos /usb/antrenare
 ```
 
 ## Ultimele randuri importante din jurnal
 ```
-[13355.700] INFO  gpu: gpu0: i12-q8-matvec: TRECE
 [13355.700] INFO  gpu: gpu0: i13-strat: TRECE
 [13355.700] INFO  gpu: gpu0: i14-simbol: TRECE
 [13355.700] INFO  gpu: gpu0: bus-master-oprit: TRECE
 [13355.700] INFO  gpu: gpu0: tur-dupa: TRECE
+[13419.780] INFO  ciclu-test Q-25: capatul in starea cozii: da (ESUAT CICLU ESUAT: antrenare #513 pe placa (arena in VRAM): NU A TERMINAT (vezi randul de mai sus); REZULTAT: 6 rulate, 0 refuzate, 12765 s; teste pe placa pornite: 2)
 ```
 
 ## Puntea Claude (ultimele randuri din /disk/raport/punte.txt, fara continut)
