@@ -1,4 +1,4 @@
-# Predicția pentru legarea `note-examene` (scrisă 24 dec 2026, 19:25, înaintea primei construiri și a primei rulări)
+# Predicția pentru legarea `note-examene` (scrisă 24 dec 2026, înaintea primei construiri și a primei rulări, pornite la 19:07)
 
 - **Fișiere atinse:** ~10 în afara datelor de probă: `user/note_examene/` (crate, 9 fișiere + README), `user/src/bin/note-examene.rs` (nou,
   ~350 de rânduri), `user/Cargo.toml`, `user/src/programe.rs`, `kernel/Cargo.toml` (trăsătura), `kernel/src/main.rs` + `tests/mod.rs` (un rând),

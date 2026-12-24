@@ -28,3 +28,9 @@ Tabelele de probă: făcute de `legari/memoria/proba/fa_tabele` cu același crat
   Ajutoarele de disc (`write_out`, `read_opt`) sunt cele ale programului nostru `note-r4`.
 - Cazurile probei (`note-examene/proba/fa_cazuri.py`): din vectorii `e25-note/vectori/examen_*.json` (structură, biți inventați), răspunsuri
   inventate; rezultatul așteptat = `noteaza.py` adevărat, Python 3.12. Niciun text de examen.
+
+## `construieste-r4` (24 dec 2026, seara)
+- Programul `user/src/bin/construieste-r4.rs`: scris de noi; opțiunile și ecranul după `main()` din `examene/r4/program/construieste.py` al hub-ului;
+  tăierea = crate-ul `construieste_r4`, textul PDF = `pdf_text_r4`, ambele ale `e25-note`. Ajutoarele de disc sunt cele ale programului nostru `note-r4`.
+- Cazurile probei (`construieste-r4/proba/fa_cazuri.py`): „examene” inventate de generatorul `e25-note/vectori/fa_vectori_construieste.py` (sămânța
+  2424, 40, felul B); rezultatul așteptat = `construieste.py` adevărat, Python 3.12. Nimic din subiectele oficiale.

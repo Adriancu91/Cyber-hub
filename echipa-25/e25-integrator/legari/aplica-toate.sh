@@ -35,7 +35,7 @@ if [ -n "$(git -C "$OS" status --porcelain)" ]; then
     echo "$OS nu e curat (git status): aplic doar pe o copie curata"; exit 2
 fi
 
-ORDINE=(pachet telecomanda/cec3 telecomanda/intrari telecomanda/schimb note-ec1 desfacere verifica-pachet note-r4 desface-parquet aduna-pachet note-examene)
+ORDINE=(pachet telecomanda/cec3 telecomanda/intrari telecomanda/schimb note-ec1 desfacere verifica-pachet note-r4 desface-parquet aduna-pachet note-examene construieste-r4)
 [ $CU_MEMORIA = 1 ] && ORDINE+=(memoria)
 
 JURNAL="$OS/build/aplica-toate"; mkdir -p "$JURNAL"
@@ -87,12 +87,14 @@ echo "user/: 0 erori, $(grep -c '^warning: ' "$JURNAL/check-user.txt") randuri w
 
 # --- tests of the bound crates, each on a copy (the user/ crates would otherwise take user/.cargo's target) ---
 pas "testele crate-urilor legate"
-CRATES=(telecomanda/codec telecomanda/intrari telecomanda/schimb user/note_ec1 user/desface_examene user/note_r4 user/note_examene)
+CRATES=(telecomanda/codec telecomanda/intrari telecomanda/schimb user/note_ec1 user/desface_examene user/note_r4 user/note_examene user/pdf_text_r4 user/construieste_r4)
 [ $CU_MEMORIA = 1 ] && CRATES+=(user/numarari)
 for c in "${CRATES[@]}"; do
     # the copy keeps the crate's folder name under its parent; telecomanda's tests read ../PROTOCOL.md, which lives in the hub
     tmp=$(mktemp -d); mkdir -p "$tmp/$(dirname "$c")"; cp -r "$OS/$c" "$tmp/$c"
     case "$c" in telecomanda/*) cp "$HUB/telecomanda/PROTOCOL.md" "$tmp/telecomanda/" ;; esac
+    # construieste_r4 needs its two sibling crates (path = "../note_r4", "../pdf_text_r4")
+    case "$c" in user/construieste_r4) cp -r "$OS/user/note_r4" "$OS/user/pdf_text_r4" "$tmp/user/" ;; esac
     ( cd "$tmp/$c" && cargo test --release --target-dir "$OS/build/target-crates" ) >"$JURNAL/test-${c//\//-}.txt" 2>&1 \
         || { rm -rf "$tmp"; pica "cargo test --release in $c (vezi test-${c//\//-}.txt)"; }
     rm -rf "$tmp"
@@ -103,7 +105,7 @@ done
 if [ $QEMU = 1 ]; then
     SC=(antrenare-pachet-refa antrenare-pachet verifica-pachet aduna-pachet
         telecomanda-cec3 telecomanda-intrari telecomanda-schimb telecomanda telecomanda-fereastra telecomanda-releu telecomanda-reporneste
-        kronos-note-ec1 kronos-kgr desface note-r4 desface-parquet note-examene lansator)
+        kronos-note-ec1 kronos-kgr desface note-r4 desface-parquet note-examene construieste-r4 lansator)
     [ $CU_MEMORIA = 1 ] && SC+=(kronos-memoria)
     pas "QEMU: tools/test.sh ${SC[*]}"
     ( cd "$OS" && tools/test.sh "${SC[@]}" ) 2>&1 | tee "$JURNAL/qemu.txt"

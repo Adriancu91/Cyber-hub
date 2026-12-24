@@ -1,1 +1,1 @@
-ocupat · început 2026-12-24 18:57 · reînnoit 2026-12-24 19:27 · sarcina: runda 16:22 (3b) run construieste-r4 --dest D · estimat gata: 21:30
+liber · terminat 2026-12-24 19:40 · următorul pas: runda 16:22 (4) — la main nou al OS-ului, aplica-toate.sh --fara-qemu
