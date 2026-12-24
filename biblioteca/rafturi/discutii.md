@@ -82,14 +82,14 @@ Miscellaneous/2008 August 19; Language/2015 October 31; Language/2013 March 15; 
 **Regulile au oprit (MĂSURAT, din 68):** 16 fără al doilea vorbitor sau fără răspuns de 20 de cuvinte (R8), 10 „rupte” (R6),
 1 medical (R7). **Î24:** un singur citat lung scos (dintr-un dicționar), **0 fire pierdute din cauza lui**.
 
-| curate | curate, cu un nume de voluntar rămas în frază (`NUME`) | cu resturi | SCOT (scăpate de reguli) | altă limbă | bănuială de text generat / tradus | dubluri |
+| curate (2 cu numele înlocuit de program prin `<NUME>`) | curate, dar `INTERN` (despre Wikipedia, raftul Î23) | cu resturi | SCOT (scăpate de reguli) | altă limbă | bănuială de text generat / tradus | dubluri |
 |---|---|---|---|---|---|---|
-| **8** | **1** | **19** | **2** | 0 | 0 | 0 |
+| **9** | **1** | **18** | **2** | 0 | 0 | 0 |
 - **9 / 30 curate: predicția (cel puțin 24) a căzut.** Vina e a martorului, nu a firelor: regulile 1–3 erau scrise prea
   îngust. Resturile: „Preceding unsigned comment added by” lăsat de șablonul de semnătură (4), semne la capăt de rând
   după semnătura scoasă (`←`, `—`, `--`, `¦`, `(`; 8), semnături scrise de mână („--Anonymous, 05:37 UTC, …”; 2),
   `&mdash;` codat de două ori (1), virgule și puncte rămase în gol după un nume sau o legătură scoasă (3), **un text de
-  matematică stricat** (`a < b` luat drept etichetă HTML și tăiat; 1), un rând „says this:” rămas fără citat (1).
+  matematică stricat** (`a < b` luat drept etichetă HTML și tăiat; 1), un rând „says this:” rămas fără citat (1); unele fire au mai multe feluri de rest.
 - **SCOT:** un fir cu glume sexuale (adulți) și un fir de medicină (fiziologia tiroidei: explicație, nu sfat, dar
   medicina are setul ei). Încă unul (o insultă de vandal) era printre cele oprite de R6.
 - **De știut:** un fir e al unui elev sub 18 ani care își spune necazul (fără nume, fără loc) — l-am lăsat, dar e de
