@@ -88,6 +88,33 @@ scurte; 230.655 → **175.123 de cuvinte** (−24 %); ieșite: 188 de capitole (
 (îndreptat apoi prin R1c). E pe **aceleași** 30 de module, deci nu ține locul probei a doua.
 **Predicția pentru proba a doua** (alte 30 de module, după R0–R6): cel puțin 27 / 30 curate. O fac doar după Î28.
 
+## 4b. ModEL după Î28 și proba a doua (24 dec, 22:40–22:50)
+**Copia dinainte de 2023:** n-am putut verifica dacă există (Internet Archive a răspuns din nou „prea multe cereri”, 429)
+→ rămâne varianta de rezervă a centrului: **doar modulele cu „Last update” până la 31 dec 2022**. Cererea de verificare
+a copiei vechi o dau Laboratorului (`PREDARE → centru`, în stare).
+**Toate modulele, citite de mine pe antet (MĂSURAT, 24 dec):** pagina are 191 de module (`mod_*.pdf`); 17 n-au fișierul
+`.latex` public (404); am adus celelalte **174** (16.381.112 o., câte unul la 2 s, `Crawl-delay: 2` din `robots.txt`),
+în afara hub-ului. Toate au antetul CC BY 4.0. **„Last update”:** 2018: 2 · 2019: 1 · 2020: 4 · 2021: 7 · 2022: 1 ·
+2023: 2 · 2024: 13 · 2025: 35 · 2026: 109. **Până la 2022: 15 module (8,6 %).** După `latex_text` (R0–R7), 7 dintre ele
+intră (8 sunt sub 1.000 de cuvinte, R3): 21_relay, 79_relay, assembly, cybersecurity, linireg, semi, symmetrical —
+**31.429 de cuvinte, adică 2,4 % din cele 1.328.764 ale întregului ModEL** (MĂSURAT). Î28 taie deci aproape tot ModEL-ul;
+e hotărârea centrului (o regulă care aruncă peste jumătate — punctul 6 — luată deja); o scriu ca să se vadă cât costă.
+**Proba a doua:** 30 de paragrafe (de cel puțin 25 de cuvinte) luate la întâmplare (sămânța 20261225) din cele 335 ale
+modulelor vechi care **nu** au fost în proba întâi (6 module), citite de mine:
+| curate | curate doar în context (luat singur, paragraful se termină în „as follows:” sau începe cu „With this rule…”; în ieșire, codul e chiar dedesubt) | paragraf-șablon („Important concepts related to …”) | cu resturi | altă limbă / text generat sau tradus / greșit |
+|---|---|---|---|---|
+| **26** | **3** | **1** | 0 | 0 / 0 / 0 |
+- **Luate singure 26 / 30; în context 29 / 30.** Predicția (cel puțin 27) **trece doar în context** — o spun cinstit:
+  paragrafele luate singure par rupte, dar în textul de pe raft codul și lista sunt la locul lor.
+- **O greșeală a uneltei, găsită lângă probă:** în codul din `\texttt{…}` cratima dublă se făcea linie (`--icmp-type` →
+  `–icmp-type`): o comandă stricată. **Îndreptat: R4b** — codul din `\texttt` / `\verb` rămâne literă cu literă.
+- **R7 nou:** paragraful-șablon „Important concepts related to … include …” iese (e la începutul fiecărui modul, cu alte
+  cuvinte de fiecare dată, deci R2 nu-l prindea): 129 de paragrafe în tot ModEL-ul (MĂSURAT).
+- `latex_text`: 14 teste (12 + 2 noi), toate trec. Pe toate cele 174 de module: 165 intră, 1.328.764 de cuvinte; doar
+  modulele vechi merg pe raft.
+- **De știut:** un paragraf poartă data lui („at the time of this writing (2016)”) — fapt datat, nu greșit; și o greșeală
+  măruntă a autorului („from every using”), lăsată (o îndreptare de mână, ≤ 1 %, se face pe TUF, lângă date).
+
 ## 5. Ce lipsește pe fiecare raft, după B6
 | raftul | engleză, liber și limpede | română | golul |
 |---|---|---|---|

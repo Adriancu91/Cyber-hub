@@ -125,3 +125,20 @@ fn lista_ramane_in_paragraful_ei() {
     let m = scoate("\\chapter{A}\nAsk yourself:\n\\begin{itemize}\n\\item Why?\n\\item How?\n\\end{itemize}\n\nNext.");
     assert_eq!(m.capitole[0].paragrafe, ["Ask yourself:\n- Why?\n- How?", "Next."]);
 }
+
+#[test]
+fn r4b_codul_din_texttt_ramane_neschimbat() {
+    let m = scoate("\\chapter{Tutorial}\nA rule is as follows: \\texttt{iptables -A INPUT --icmp-type echo\\_request -j DROP} and \\verb|a--b| here.\n");
+    let t = m.text();
+    assert!(t.contains("iptables -A INPUT --icmp-type echo_request -j DROP"), "{}", t);
+    assert!(t.contains("a--b"), "{}", t);
+}
+
+#[test]
+fn r7_sablonul_de_concepte_iese() {
+    let m = scoate("\\chapter{Tutorial}\nImportant concepts related to current mirrors include Ohm's Law, diodes, and transistors.\n\nA current mirror copies a current from one branch of a circuit to another one nearby.\n");
+    assert!(!m.text().contains("Important concepts"));
+    assert!(m.text().contains("A current mirror copies"));
+    assert_eq!(m.numar.paragrafe_r7, 1);
+    assert!(!sablon_concepte("Important concepts are explained below."));
+}

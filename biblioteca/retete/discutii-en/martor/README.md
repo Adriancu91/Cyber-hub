@@ -11,3 +11,8 @@ Scriși de sesiunea `biblioteca`, 24 dec 2026. Nu aduc texte în hub: lucrează 
 - `pep_probe.py` — numără PEP-urile făcute înainte de 2023 (din `peps.python.org/api/peps.json`) și citește paragraful
   „Copyright” la 30 alese la întâmplare (sămânța 20261224), cu pauză 1 s.
 Rezultatele: `biblioteca/rafturi/discutii.md`.
+- `refdesk_alege2.py` — proba a doua (sămânța 20261225) și, cu sămânța 20261226 și paginile probei a doua scoase, a
+  treia: 10 pagini zilnice noi, bucățile lor bz2. Cere `refdesk_index.txt` (de la `refdesk_index.sh`).
+- `curata_proba2.py` — curățarea-martor cu regulile 1–8 (regula 5 după Î24) — proba a doua.
+- `curata_proba3.py` — aceeași, cu îndreptările F1–F9 scrise după proba a doua — verificarea și proba a treia.
+  Rulare: `python3 -I curata_proba3.py <pagini.json> <proba.json>`. Rezultatele: `rafturi/discutii.md` §3b–§3c.

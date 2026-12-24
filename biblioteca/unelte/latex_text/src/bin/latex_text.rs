@@ -47,10 +47,10 @@ fn main() {
     fs::create_dir_all(&iesire).expect("nu pot face dosarul de ieșire");
     let mut out = fs::File::create(Path::new(&iesire).join("texte.jsonl")).expect("texte.jsonl");
     let (mut intra, mut prea_scurte, mut cuv_intra) = (0u32, 0u32, 0usize);
-    let (mut r0, mut r1, mut r1b, mut r3, mut r4, mut r5, mut r6, mut formule) = (0u32, 0u32, 0u32, 0u32, 0u32, 0u32, 0u32, 0u32);
+    let (mut r0, mut r1, mut r1b, mut r3, mut r4, mut r5, mut r6, mut r7, mut formule) = (0u32, 0u32, 0u32, 0u32, 0u32, 0u32, 0u32, 0u32, 0u32);
     for (m, id) in module.iter().zip(ids.iter()) {
         r0 += m.numar.intrari_r0; r1 += m.numar.capitole_r1; r3 += m.numar.paragrafe_r3;
-        r4 += m.numar.medii_r4; r5 += m.numar.paragrafe_r5; r1b += m.numar.sectiuni_r1; r6 += m.numar.paragrafe_r6; formule += m.numar.formule;
+        r4 += m.numar.medii_r4; r5 += m.numar.paragrafe_r5; r1b += m.numar.sectiuni_r1; r6 += m.numar.paragrafe_r6; r7 += m.numar.paragrafe_r7; formule += m.numar.formule;
         let c = m.cuvinte();
         if c < min_cuv { prea_scurte += 1; continue; }
         intra += 1; cuv_intra += c;
@@ -58,8 +58,8 @@ fn main() {
             json_sir(id), json_sir(&sursa), json_sir(&licenta), c, json_sir(&m.text())).expect("scriere");
     }
     let num = format!(
-        "{{\"sursa\":{},\"fisiere\":{},\"necitite\":{},\"module_intra\":{},\"module_prea_scurte_r3\":{},\"cuvinte_inainte_r2\":{},\"cuvinte_intra\":{},\"r0_intrari_nedesfacute\":{},\"r1_capitole_scoase\":{},\"r2_paragrafe_sablon_scoase\":{},\"r2_prag\":{},\"r3_paragrafe_neterminate\":{},\"r3_min_cuvinte\":{},\"r4_medii_scoase\":{},\"r4_formule_pastrate\":{},\"r5_paragrafe_spre_desen_scoase\":{},\"r1b_sectiuni_scoase\":{},\"r6_liste_goale_scoase\":{}}}\n",
-        json_sir(&sursa), fisiere.len(), necitite, intra, prea_scurte, cuv_inainte, cuv_intra, r0, r1, r2, prag, r3, min_cuv, r4, formule, r5, r1b, r6);
+        "{{\"sursa\":{},\"fisiere\":{},\"necitite\":{},\"module_intra\":{},\"module_prea_scurte_r3\":{},\"cuvinte_inainte_r2\":{},\"cuvinte_intra\":{},\"r0_intrari_nedesfacute\":{},\"r1_capitole_scoase\":{},\"r2_paragrafe_sablon_scoase\":{},\"r2_prag\":{},\"r3_paragrafe_neterminate\":{},\"r3_min_cuvinte\":{},\"r4_medii_scoase\":{},\"r4_formule_pastrate\":{},\"r5_paragrafe_spre_desen_scoase\":{},\"r1b_sectiuni_scoase\":{},\"r6_liste_goale_scoase\":{},\"r7_sablon_concepte_scoase\":{}}}\n",
+        json_sir(&sursa), fisiere.len(), necitite, intra, prea_scurte, cuv_inainte, cuv_intra, r0, r1, r2, prag, r3, min_cuv, r4, formule, r5, r1b, r6, r7);
     fs::write(Path::new(&iesire).join("numaratori.json"), &num).expect("numaratori.json");
     print!("{num}");
 }

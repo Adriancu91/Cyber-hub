@@ -11,6 +11,7 @@
 //!   ies, cu numărătoarea.
 //! - **R1b** secțiunile din [`sectiune_afara`] ies întregi; **R6** listele de locuri goale ([`lista_goala`]) ies;
 //! - **R5** un paragraf terminat în `:` urmat direct de un desen scos iese (trimite la ceva ce nu mai e);
+//! - **R4b** codul din `\texttt` / `\verb` rămâne literă cu literă; **R7** paragraful-șablon „Important concepts related to …” iese;
 //! Nimic nu se rescrie: textul autorului trece doar prin scoaterea marcajului (comenzi, acolade, spații).
 //! Scris de noi, după regulile publice ale limbajului TeX (comentariile cu `%`, grupurile cu acolade, mediile
 //! `\begin…\end`); fără cod luat de altundeva.
@@ -76,6 +77,8 @@ pub struct Numaratori {
     pub paragrafe_r6: u32,
     /// R5: câte paragrafe care trimiteau la un desen scos (terminate în `:`) au ieșit.
     pub paragrafe_r5: u32,
+    /// R7: câte paragrafe-șablon „Important concepts related to …” au ieșit.
+    pub paragrafe_r7: u32,
 }
 
 #[derive(Clone, Debug, PartialEq)]
@@ -244,6 +247,15 @@ fn desface(s: &str, n: &mut Numaratori) -> String {
                         o.push(MARCA_NOTA); o.push_str(&simplu(&t)); o.push(MARCA_NOTA_SF);
                     }
                     "input" | "include" => { let _ = r.grup(); n.intrari_r0 += 1; }
+                    // R4b: codul din `\texttt{…}` / `\verb|…|` rămâne cum l-a scris autorul (fără `--` → `–`, fără ghilimele TeX).
+                    "texttt" => { if let Some(t) = r.grup() { o.push_str(&cod_literal(&t)); } }
+                    "verb" => {
+                        if r.i < r.b.len() {
+                            let d = r.b[r.i]; r.i += 1;
+                            while r.i < r.b.len() && r.b[r.i] != d { o.push(r.b[r.i]); r.i += 1; }
+                            r.i += 1;
+                        }
+                    }
                     "item" => {
                         while o.ends_with(|c: char| c == ' ' || c == '\t') { o.pop(); }
                         if o.ends_with('\n') && !o.ends_with("\n\n") { o.pop(); }
@@ -284,6 +296,22 @@ fn desface(s: &str, n: &mut Numaratori) -> String {
             '-' if r.b[r.i..].starts_with(&['-', '-']) => { o.push('–'); r.i += 2; }
             _ => { o.push(c); r.i += 1; }
         }
+    }
+    o
+}
+
+/// R4b: textul unui `\texttt{…}`: doar caracterele scăpate (`\_`, `\%`, `\&`, `\#`, `\$`, `\{`, `\}`) se desfac;
+/// cratimele și restul rămân literă cu literă.
+fn cod_literal(t: &str) -> String {
+    let mut o = String::new();
+    let mut it = t.chars().peekable();
+    while let Some(c) = it.next() {
+        if c == '\\' {
+            match it.peek() {
+                Some(&x) if "_%&#${}".contains(x) => { o.push(x); it.next(); }
+                _ => o.push(c),
+            }
+        } else { o.push(c); }
     }
     o
 }
@@ -380,9 +408,17 @@ fn filtreaza_r3(v: Vec<String>, n: &mut Numaratori) -> Vec<String> {
             continue;
         }
         if p.contains("???") { n.paragrafe_r3 += 1; continue; }
+        if sablon_concepte(&p) { n.paragrafe_r7 += 1; continue; }
         o.push(p);
     }
     o
+}
+
+/// R7: paragraful-șablon „Important concepts related to … include …” (lista de concepte de la începutul fiecărui
+/// modul, scrisă după același tipar, dar cu alte cuvinte în fiecare modul, deci R2 nu-l prinde) iese.
+pub fn sablon_concepte(p: &str) -> bool {
+    let m = p.trim_start();
+    m.starts_with("Important concepts related to ") && m.contains(" include ")
 }
 
 /// FNV-1a pe 64 de biți, peste paragraful cu spațiile strânse (pentru R2).
