@@ -134,3 +134,35 @@ print("\n## Paza la fiecare memorie cu paza: λ = 0 identic întrebare cu între
 for br in ("b", "c"):
     for p in ("m1", "q2"):
         print(f"- {p}-{br}: " + ", ".join(str(ia(f'{p}-{br}{s}')['paza_lambda0_identic']) for s in S if ia(f"{p}-{br}{s}")))
+
+print("\n## (4) Ce schimbă ordinea propozițiilor: nota pe atribute (media semințelor), memoria 1× cu biografiile de probă și reglaj")
+print("| braț | memoria | toate | data | oraș naștere | universitate | specializare | firmă | oraș firmă |")
+print("|---|---|---|---|---|---|---|---|---|")
+for br in ("b", "c"):
+    for p, et in (("m1", "bio1 (data mereu prima)"), ("o2", "aceleași șabloane, ordinea amestecată"),
+                  ("s2", "alte șabloane, ordinea fixă"), ("f2", "alte șabloane + ordinea amestecată")):
+        ds = [ia(f"{p}-{br}{s}") for s in S]
+        ds = [d for d in ds if d]
+        if not ds:
+            continue
+        f = lambda t: sum(d["proba_cu_memorie"]["pe_atribut"][t] for d in ds) / len(ds) * 100
+        print(f"| ({br}) | {et}{'' if len(ds) == 4 else f' (doar {len(ds)})'} | "
+              f"{sum(d['proba_cu_memorie']['exact'] for d in ds) / len(ds) * 100:.1f} | " +
+              " | ".join(f"{f(t):.1f}" for t in ("data", "oras", "univ", "spec", "firma", "oras_f")) + " |")
+print("\n## (4) Unde e cheia bună la primul simbol al răspunsului (sim8_data.py; media semințelor)")
+print("| braț | memoria/atribut | cheia bună e vecinul 1 | în primii 4 | rangul median | poziția ei în text (mediana) | distanța ei / a vecinului 1 | vecinul 1 când e devreme (poz. < 8) / mai târziu |")
+print("|---|---|---|---|---|---|---|---|")
+for br in ("b", "c"):
+    ds = [json.load(open(os.path.join(R, f"data-{br}{s}.json"))) for s in S if os.path.exists(os.path.join(R, f"data-{br}{s}.json"))]
+    if not ds:
+        continue
+    for key in [k for k in ds[0] if "/" in k]:
+        g = [d[key] for d in ds]
+        m = lambda c: sum(x.get(c, 0) for x in g) / len(g)
+        early = [x for x in g if "cheia_buna_prima_poz_sub_8" in x]
+        late = [x for x in g if "cheia_buna_prima_poz_8_si_peste" in x]
+        e_txt = f"{sum(x['cheia_buna_prima_poz_sub_8'] for x in early) / len(early) * 100:.1f}" if early else "—"
+        l_txt = f"{sum(x['cheia_buna_prima_poz_8_si_peste'] for x in late) / len(late) * 100:.1f}" if late else "—"
+        print(f"| ({br}){'' if len(ds) == 4 else f' doar {len(ds)}'} | {key} | {m('cheia_buna_prima') * 100:.1f} | "
+              f"{m('cheia_buna_in_primele_4') * 100:.1f} | {m('rang_median'):.0f} | {m('pozitia_cheii_bune_mediana'):.0f} | "
+              f"{m('distanta_cheii_bune_fata_de_vecinul_1_mediana'):.2f} | {e_txt} / {l_txt} |")
