@@ -1,57 +1,56 @@
 # Agentul de bord — starea live (Cyber Universe OS)
 
-**Actualizat:** 2026-12-24 11:28 (ceasul OS-ului) · tura 29 · fara abateri noi
+**Actualizat:** 2026-12-24 11:56 (ceasul OS-ului) · tura 1 · ABATERE
 
-## Rezumatul lui Claude (2026-12-24 11:22; urmatorul la abatere sau la ~10 min)
-**Acum ruleaza:** testul automat al placii video (memorie RAM/VRAM), pornit ca [1/1] in lista automata, inca neterminat. Nu e nicio lucrare de antrenare activa, deci nu exista pasi, viteza sau pierderi.
+## Rezumatul lui Claude (2026-12-24 11:56, acum)
+**Ce ruleaza:** lista automata e in lucru, la pasul 3 din 6: un test pe placa de 170.000 de pasi. Nu am primit inca pasi facuti, viteza, pierderi sau temperatura. Jurnalul a notat la 327 s ca o lista anterioara s-a terminat, deci aceasta pare pornita dupa aceea. Nu exista alte lucrari in asteptare.
 
-**Calculatorul:** pornit de aproximativ 63 de minute. Memorie libera circa 124 GB, folosita circa 3,7 GB (din care zona de lucru a sistemului circa 0,7 GB din 2,5 GB). Temperatura nu apare in date.
+**Calculator:** pornit de aproximativ 12 minute. Memorie folosita aproximativ 212 MiB, libera aproximativ 127 GiB (heap 43.760 din 189.396 KiB). Reteaua merge la 100 Mb/s.
 
-**Retea:** legatura functioneaza la 100 Mb/s; 5007 pachete trimise, 6795 primite.
-
-**Jurnal:** doar mesaje normale de la placa video, aceleasi operatii repetate. Nu apar erori sau avertismente.
+**Abateri:**
+- Legatura securizata cu telecomanda (releul) este refuzata (TLS refuzat) de 7 ori la rand. Urmatoarea incercare era programata in 300 s.
+- O actualizare (firul 28, la 304 s) s-a oprit cu cod de eroare 1.
+- Ciclul de test Q-24 s-a incheiat (1 rulat, 0 refuzate), dar nu a pornit niciun test pe placa. Ciclul Q-25, pornit la 639 s, nu are inca rezultat.
 
 ## Abateri noi
-- niciuna
+- `[ 160.800] WARN  telecomanda: releu: TLS refuzat: Io; refac in 160 s (incercarea 6)`
+- `[ 321.290] WARN  telecomanda: releu: TLS refuzat: Io; refac in 300 s (incercarea 7)`
 
 ## Cifrele brute (la fiecare 2 min, fara Claude)
 ```
 $ uptime
-pornit de 4188.27 s
+pornit de 739.91 s
 $ mem
-memorie: libera 126934 MiB, folosita 3904200 KiB (heap 726795 / 2635812 KiB)
+memorie: libera 130535 MiB, folosita 216712 KiB (heap 43760 / 189396 KiB)
 $ lucrare stare
 lucrarile din /usb/lucrari:
   niciuna (fisele: <nume>.txt; vezi docs/LUCRARI.md)
 $ net
   I219-LM  MAC xx:xx:xx:xx:xx:xx
-  pachete trimise 5326, primite 7288
-  legatura: da, 100 Mb/s, full duplex; PHY 015400a6 (BMSR 796d); bloc DMA 0x21ae000
-  registre: CTRL 00100240, STATUS 40080443, CTRL_EXT 815a1027, EXTCNF_CTRL 002c0089, PHY_CTRL 0004000c, FWSM 60000040, FEXTNVM 08430a02, FEXTNVM4 20000007, RCTL 04008002, TCTL 000400fa, RDBAL 021ae000, RDBAH 00000000, RDH 00000018, RDT 00000017, TDH 0000000e, TDT 0000000e (pasii de pornire: log e1000)
+  pachete trimise 1326, primite 1522
+  legatura: da, 100 Mb/s, full duplex; PHY 015400a6 (BMSR 796d); bloc DMA 0x20ae000
+  registre: CTRL 00100240, STATUS 40080443, CTRL_EXT 815a1027, EXTCNF_CTRL 002c0089, PHY_CTRL 0004000c, FWSM 60000040, FEXTNVM 08430a02, FEXTNVM4 20000007, RCTL 04008002, TCTL 000400fa, RDBAL 020ae000, RDBAH 00000000, RDH 00000012, RDT 00000011, TDH 0000000e, TDT 0000000e (pasii de pornire: log e1000)
   IPv4 x.x.x.x  masca x.x.x.x  ruta x.x.x.x  DNS x.x.x.x
 $ lista automata
-in lucru (/usb/auto/raport-20261224-1029.txt); ultimul rand pornit: [1/1] test-placa --ram-vram --stare-ram
+in lucru (/usb/auto/raport-20261224-1154.txt); ultimul rand pornit: [3/6] test-placa --baza --pas-q8-adunare-2 --viteza-513 --lot-513 6 --pasi-513 170000 --punct-513 4000 --rata-kronos --start-pachet --adunare-loturi-4 --ferestre-pachet --faza-bucati
 ```
 
 ## Ultimele randuri importante din jurnal
 ```
-[4188.260] INFO  gpu: jurnal: bar0 w 0xb830b0: 0x00000001 <- 0x80000001 => 0x80000001
-[4188.260] INFO  gpu: jurnal: nota: soneria canalului de lucru (I10): scriere fara recitire
-[4188.260] INFO  gpu: jurnal: bar0 w 0xbb0090: 0x00000000 <- 0x00000001 => 0x00000000
-[4188.260] INFO  gpu: jurnal: nota: C-55 gpu lant: fereastra cu Adrian (P6-42)
-[4188.260] INFO  gpu: jurnal: bar0 w 0x001700: 0x0001fff0 <- 0x00001b33 => 0x00001b33
+[ 160.800] WARN  telecomanda: releu: TLS refuzat: Io; refac in 160 s (incercarea 6)
+[ 321.290] WARN  telecomanda: releu: TLS refuzat: Io; refac in 300 s (incercarea 7)
 ```
 
 ## Puntea Claude (ultimele randuri din /disk/raport/punte.txt, fara continut)
 ```
-2026-12-24 10:20:40 · stare · - · gata
-2026-12-24 10:34:29 · stare · - · gata
-2026-12-24 11:02:51 · legatura a cazut (fara pong 20 s) dupa 43 min legata; refac in 5 s (incercarea 1)
-2026-12-24 11:03:16 · TLS refuzat: Io; refac in 5 s (incercarea 1)
-2026-12-24 11:03:42 · TLS refuzat: Io; refac in 10 s (incercarea 2)
-2026-12-24 11:04:12 · TLS refuzat: Io; refac in 20 s (incercarea 3)
-2026-12-24 11:04:52 · TLS refuzat: Io; refac in 40 s (incercarea 4)
-2026-12-24 11:05:53 · TLS refuzat: Io; refac in 80 s (incercarea 5)
 2026-12-24 11:07:13 · TLS refuzat: Io; refac in 160 s (incercarea 6)
 2026-12-24 11:09:54 · TLS refuzat: Io; refac in 300 s (incercarea 7)
+2026-12-24 11:43:58 · pornita singura la pornire (cheia din /usb/punte.cheie)
+2026-12-24 11:43:59 · TLS refuzat: Io; refac in 5 s (incercarea 1)
+2026-12-24 11:44:05 · TLS refuzat: Io; refac in 10 s (incercarea 2)
+2026-12-24 11:44:15 · TLS refuzat: Io; refac in 20 s (incercarea 3)
+2026-12-24 11:44:35 · TLS refuzat: Io; refac in 40 s (incercarea 4)
+2026-12-24 11:45:15 · TLS refuzat: Io; refac in 80 s (incercarea 5)
+2026-12-24 11:46:36 · TLS refuzat: Io; refac in 160 s (incercarea 6)
+2026-12-24 11:49:16 · TLS refuzat: Io; refac in 300 s (incercarea 7)
 ```
