@@ -752,3 +752,23 @@ tabele refăcute în Rust cu același generator (`Random(1411)`); funcția Krono
   cerută, start de altă formă / tăiat / mai lung / cu NaN, `pe_grupe` greșit, bugetul din `faze`, un subdosar, un rând stricat
   în `SHA256SUMS`, index parțial) sunt refuzate cu rândul așteptat și codul 1. Pe pachetele vechi ale probelor de aur, unealta
   spune ce le lipsește pentru o noapte (startul, indexul, `caz.txt` în plus) și nimic altceva.
+
+## 35. Veriga C4 a conversației: `c4` (runda a treisprezecea; `unelte/s217_conversatie_pas.py curata`, Kronos `7f95261`, din cod și măsurat)
+- **Intrările** (căile uneltei, din rădăcina depozitului): `lucru/conversatie_chat6/antrenare.jsonl` (sursa, C3),
+  `docs/conversatie/ec1/conv_tinut_deoparte.jsonl` (**exact 1.500** de rânduri), `docs/conversatie/examen_chat.json`,
+  `examen_calcule.json`, `examen_formulari.json` (contează `perechi`: toate textele, în adâncime), `lucru/romana_raspunsuri/ascuns.jsonl`
+  (R1: `intrebare`; restul textelor doar pentru numărul informativ), `date/conversatie/surse_excluse.txt` (numele fișierelor din
+  `date/conversatie/`, câte unul pe rând), `date/ws/bpe_16384.json`. Rândurile: `str.splitlines()` din Python (și U+2028,
+  U+2029, `\x85`, `\v`, `\f`, `\x1c`–`\x1e`), cele goale după `strip()` sărite.
+- **Scoaterea** („sigur”, urmărit de două ori și probat): cheia = (`prompt`, `raspuns.strip()`); motivul se hotărăște o dată pe
+  cheie, la prima ei apariție, în ordinea: rândul JSON identic cu unul din cele 1.500; aceeași cheie; textul
+  `prompt + " " + raspuns.strip() + "\n<|endoftext|>\n"` conține `prompt + " " + raspuns.strip()` al uneia din cele 1.500;
+  o bucată de 6 cuvinte (`bucati`, `normalizat`: litere mici, NFKD fără semne, doar `[a-z0-9 ]`) din `intrebare` / `raspuns` /
+  `text` comună cu bucățile unui examen (primul examen găsit, în ordinea de mai sus, dă numele motivului); comună cu întrebările
+  R1; `intrebare` / `raspuns` / `text` fără spațiile de la capete = un text de ≥ 20 de litere (puncte de cod) al unei surse
+  excluse; „qwen” în rândul JSON brut, cu litere mici. Un rând identic cu unul din cele 1.500 e „copie identică” oricum.
+- **Căutarea pe text** (înainte de simboluri): rânduri păstrate identice cu cele 1.500, chei identice, și
+  `prompt + " " + raspuns.strip()` al celor 1.500 căutat în **lipitura tuturor textelor păstrate** (deci și peste granițe); orice
+  găsit = oprire, cod 1, nimic scris.
+- **Simbolurile:** textele păstrate în ordine (cu repetările), fiecare text unic codificat o dată; int16 (vocabularul ≤ 32.768).
+- **Proba:** LANT-DATE.md §10, `tests/c4.rs`.

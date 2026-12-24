@@ -26,6 +26,7 @@
 //!
 //! - [`numara`]: tabelul „memoriei numărate” (S229) direct din pachet, pe felii `MEMFELv1` (formatul lui `e25-memoria`).
 //! - [`numara_taiat`]: același tabel, dar direct tăiat (`MEMNUMv2`), pe intervale ale ultimului simbol, fără felii.
+//! - [`c4`]: veriga C4 a conversației (`unelte/s217_conversatie_pas.py curata`): scoaterea celor ținute deoparte și șirul `conv_ec1`.
 //! - [`noapte`]: e bun un dosar de pachet de pus pe stick pentru o noapte (programul `verifica_noapte`).
 //! - [`parquet`]: cititorul nostru de Parquet (Thrift compact, Snappy), pentru lista id ⇥ titlu a copiei W2.
 //!
@@ -42,6 +43,7 @@ pub mod blake2b;
 pub mod bpe;
 pub mod bucati;
 pub mod bz2;
+pub mod c4;
 pub mod curatare;
 pub mod discutii;
 pub mod fapte;

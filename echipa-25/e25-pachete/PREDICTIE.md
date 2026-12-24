@@ -664,3 +664,19 @@ din uneltele obișnuite ale sistemului (`bzip2` 1.0.8, `xml.etree` din Python 3.
   mele au fost greșite și le-am reparat după ce le-am văzut: (a) `pe_grupe` nu numără ferestrele uniforme (grupa 255), deci
   suma e a ferestrelor cu grupă, nu a tuturor; (b) numărul de parametri la 12 × 768 l-am socotit întâi greșit de mână
   (98.021.328 în loc de 98.032.128); testul l-a prins. Celelalte reguli au trecut neschimbate pe toate pachetele uneltei.
+
+- **(3) Veriga C4 (`unelte/s217_conversatie_pas.py curata`, Kronos `7f95261`, acum în Git: Î10)** — scrisă ÎNAINTE de port și
+  de probă, 24 dec 13:45. Port în crate (`pachet_kronos::c4`): scoaterea înregistrărilor (copie identică / aceeași întrebare și
+  răspuns / subșir din cele 1.500 ținute deoparte; bucăți de 6 cuvinte comune cu cele trei examene și cu întrebările R1; texte
+  din sursele excluse; „qwen”), cu memoria pe cheie a uneltei, căutarea pe text, apoi simbolurile (fiecare text unic o dată,
+  `int16`). Examenele, R1, cele 1.500 și sursele excluse sunt **intrări date din afară** (fișierele lui Kronos, ca la C3).
+  **Proba:** unealta neschimbată, rulată aici pe o intrare mică făcută de mine din ieșirea C3 a probei (șabloanele uneltei, nu
+  text scris de mine): 1.500 de rânduri „ținute deoparte” luate din sursă (unele schimbate ca să atingă fiecare motiv),
+  „examene” și „R1” făcute din bucăți ale altor înregistrări, o sursă exclusă. **Prag:** aceleași numărători pe motiv, aceleași
+  păstrate (și unice, și pe fel, în aceeași ordine), aceeași căutare pe text, **același șir de simboluri** (SHA-256 `int16` LE)
+  și același număr de `<|endoftext|>`. Ce cred: identic după 1–2 reparații (ordinea lui `most_common` la egalitate; `strip`
+  și `lower` pe rândul JSON brut la „qwen”).
+
+### Rezultatul (3) C4, scris după probă, 24 dec 13:40
+- **Identic din prima**, fără nicio reparație (prezisesem 1–2): toate cele 9 motive cu aceleași numere și în aceeași ordine,
+  păstratele și `most_common`, căutarea, același șir de 371.168 de simboluri (`4447dbcb…`); varianta „oprit” la fel (cod 1).

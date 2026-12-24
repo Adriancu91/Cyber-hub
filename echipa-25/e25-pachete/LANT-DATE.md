@@ -54,7 +54,7 @@ fără textele care seamănă cu examenele), alt cache (`simboluri_091ad4c5d9a38
 | C1 | `unelte/romana_raspunsuri.py construieste` (S76a) + `unelte/conversatie_tipuri.py antrenare` (705–727) | `date/ws/curat/wikipedia_ro/antrenare.txt`, `docs/conversatie/conversatie_simpla.json` | `lucru/romana_raspunsuri_r2/antrenare.jsonl` | perechi după reguli din primele paragrafe Wikipedia (răspunsul = propoziții ale articolului) + șabloane; amestec cu `Random(109)` (712–717) | da (semințe fixe) | citit |
 | C2 | `unelte/conversatie_chat.py` (pașii `perechi`, S116: `Random(1126)`, 1556–1569) | Wikipedia curată (`conversatie_wikipedia.SURSA`, 284–293), șabloane din cod (61–80, 452–508) | `lucru/conversatie_chat/perechi.jsonl` | fapte și dialoguri scoase cu expresii regulate din Wikipedia, puse în șabloane | da | **sigur** în afară de bucățile interzise și examen (rundele 6–7: filtrul pe articol, ortografia, faptele, pasul `perechi` portate și dovedite, FORMAT.md §23–§24); bucățile interzise: de făcut de Kronos (§8) |
 | C3 | `unelte/conversatie_chat.py formulari4` (`DOSAR6`, `SAMANTA_FORMULARI4 = 1131`, `ORI_R2_6 = 3`: 1342–1345; `_pas_amestec_s129` 1362–1466) | C1 × 3, C2 (chat) × 5, calcule generate × 4 | `lucru/conversatie_chat6/antrenare.jsonl` (166.475 înregistrări) | scoate bucățile comune cu examenele (6 / 8 cuvinte, 1395–1414), amestecă cu `Random(1131)` | da | **sigur** cu examenele date ca mulțimi (runda a opta: generatoarele, filtrele și amestecul portate și dovedite pe un filtru de probă, FORMAT.md §25); proba cu examenele adevărate: de făcut de Kronos (§9) |
-| C4 | `lucru/cascada/S217_proba/pas.py` — **nu e în Git** | `conversatie_chat6`, setul EC-1, examenele, R1 | `simboluri_conv_ec1_s217.pt` → `conv_ec1_be12` | scoate 35.971 de înregistrări (rețeta în `docs/integrare_kronos/DATE_CONVERSATIE_OS.md`), forma `prompt + " " + raspuns.strip() + "\n<|endoftext|>\n"` | nu se poate spune (codul lipsește) | — |
+| C4 | `unelte/s217_conversatie_pas.py curata` (copia S226 a lui `lucru/cascada/S217_proba/pas.py`, în Git din Kronos `7f95261`, Î10) | `conversatie_chat6`, cele 1.500 ținute deoparte (EC-1), cele 3 examene, R1, sursele excluse | `simboluri_conv_ec1_s217.pt` → `conv_ec1_be12` | scoate înregistrările care ating ce e ținut deoparte (7 motive, cu memoria pe cheie), caută pe text, forma `prompt + " " + raspuns.strip() + "\n<|endoftext|>\n"` | da | **sigur** cu intrările date ca fișiere (runda a treisprezecea: `pachet_kronos::c4`, programul `c4`, §10 mai jos, FORMAT.md §35); proba cu fișierele adevărate: de făcut de Kronos |
 
 În lanțul C1–C3 nu intră niciun alt AI (nici profesorul Qwen, nici traducerea automată): `genereaza_conversatie.py`
 (Qwen), `traduce_conversatie.py` (traducere automată) și `nu_stiu_ro.py` scriu în `date/conversatie/`, pe care C3 nu-l
@@ -206,3 +206,17 @@ generatorului (nu din examene), cu modulele examenelor înlocuite în memorie ca
 **C1 nu se poate face aici** (citit, nu portat): `romana_raspunsuri.construieste` citește examenele vechi
 (`EXAMENE_VECHI`, 61–65) și face el însuși un set „ascuns” ținut deoparte (`alege_ascuns`, 437) — probabil tot un examen (citit o dată); plus
 Î11. Rămâne la Kronos și la Adrian.
+
+## 10. Runda a treisprezecea: C4 (`unelte/s217_conversatie_pas.py curata`, acum în Git)
+- **Portat și dovedit:** `pachet_kronos::c4` + programul `cargo run --release --bin c4 -- --radacina <depozitul Kronos> --iesire <dosar nou>`
+  (citește aceleași căi ca unealta; scrie `simboluri_conv_ec1.i16` = șirul int16 LE și `curatare.json` cu aceleași câmpuri ca al
+  uneltei, fără `cache` / `secunde` / textele fixe `regula_bucati`, `forma`). Regulile: FORMAT.md §35.
+- **Proba** (`proba/valori_c4.py`, unealta neschimbată; `tests/c4.rs`): sursa = ieșirea C3 „gol” a probei (20.620 de înregistrări,
+  identică cu unealta, `c1573e2d…`) + un rând cu „qwen”; cele 1.500, „examenele”, „R1” și sursa exclusă = bucăți ale sursei,
+  alese cu `Random(2417)`, astfel încât **toate cele 9 motive** apar (5.850 / 727 / 221 / 254 / 140 / 1.443 / 96 / 310 / 1). Ieșire
+  **identică din prima**: aceleași numărători pe motiv și în aceeași ordine, 11.579 păstrate (2.634 unice, pe fel în ordinea
+  `most_common`), 330 informativ R1, **același șir: 371.168 de simboluri, `4447dbcb…`**, 11.579 `<|endoftext|>`; și a doua
+  variantă, în care una din cele 1.500 se potrivește doar peste granița a două texte păstrate: amândouă se opresc (cod 1) cu
+  aceeași căutare (`tinut_peste`) și aceleași numărători. Programul `c4` dă același `curatare.json` (toate câmpurile comune egale).
+- **De făcut de Kronos, cu fișierele lui** (nu sunt în hub și nu le am): `c4 --radacina <depozitul lui>` → `sha256_sir_int16_le`
+  trebuie să fie cel al lui `conv_ec1_be12` (și numărătorile din `lucru/conversatie_ec1_os/curatare.json` al S217: 35.971 de scoase).

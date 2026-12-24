@@ -72,3 +72,4 @@ let pachet = pachet_kronos::reteta::pachet_os(&intrare /* rezultat.json, harta, 
   ultimului simbol, fără felii, cu RAM ales (`pachet_kronos::numara_taiat`, FORMAT.md §33, `tests/numara_taiat.rs`, măsura în
   `MASURA-NUMARA.md`); **`verifica_noapte <dosar>`** — e bun pachetul de pus pe stick pentru o noapte (cod 0 / 1;
   `pachet_kronos::noapte`, FORMAT.md §34, `tests/noapte.rs`).
+  Și veriga **C4** a conversației (`pachet_kronos::c4`, programul `c4`; identic cu `unelte/s217_conversatie_pas.py`, LANT-DATE §10).
