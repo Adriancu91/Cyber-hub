@@ -26,7 +26,8 @@ se reface din fișierul de test FineWeb-2, verificat la sumă, și fiecare docum
    (Text / Întrebare / Răspuns:); `format: "brut"` = text curat, fără șablon. Peste context: **se taie din stânga**.
    La C1, cele 4 rânduri ale unei întrebări au același prompt (se poate calcula o singură dată).
 5. `python ../program/noteaza.py --itemi itemi/ --raspunsuri biti.jsonl --excluse scurgeri.json --iesire nota.json`.
-   Refuză dacă o sumă, un id sau o lungime nu se potrivește.
+   Refuză dacă o sumă, un id sau o lungime nu se potrivește, și dacă lipsește `itemi_c2.jsonl` (C2 / C3 n-ar avea
+   notă). Doar C1, anume: `--doar-c1` — atunci nota scrie la `nenotate` că C2 / C3 lipsesc (nu „fără câștig”).
 
 ## Condițiile
 - **C1** (prompturi „intrebare”): `scurt` = doar pasajul; `departe_4000` / `departe_10000` = pasajul primul, apoi

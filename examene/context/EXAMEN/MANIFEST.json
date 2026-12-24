@@ -17,8 +17,8 @@
    "octeti": 24692
   },
   "README.md": {
-   "sha256": "d88b524d620cf12cb8c12bcfe8036d5aa83c03a1bcc8b356383d64ae7d4fd213",
-   "octeti": 3720
+   "sha256": "1f087fcff75117d6ef10649fb75cdc2d12b275554adb372e082b69fd0f14e12d",
+   "octeti": 3899
   }
  },
  "programe": {
@@ -39,8 +39,8 @@
    "octeti": 7959
   },
   "../program/noteaza.py": {
-   "sha256": "c278d1b4046edb4f8d5e4bf7ab96b343fa0d773d538fa6f3779f28d28260467e",
-   "octeti": 6092
+   "sha256": "5ed29a539e635d19214e9859704207b33eaa67bcbd17621c39a762712b1c3a9b",
+   "octeti": 7353
   },
   "../program/scurgeri.py": {
    "sha256": "8fee88be9c60cc59aa3495b67409f00a4cb778354cdfafb85d61fd968568834d",
@@ -55,8 +55,8 @@
    "octeti": 3137
   },
   "../program/test_context.py": {
-   "sha256": "af864d0271864a437cdf9a5a7c5965c7e1b8fa13bd48ecf651d034f190500c2d",
-   "octeti": 8727
+   "sha256": "e5b28b2021dae1f95b5067466d925418a26c395ca95117332ef448aecf2773b8",
+   "octeti": 11077
   }
  },
  "desfacute": {

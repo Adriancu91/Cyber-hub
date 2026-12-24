@@ -1,13 +1,16 @@
 """Notează examenul de context lung din biții scoși de unealta Kronos. Determinist, pe procesor, fără alt AI.
 
     python noteaza.py --itemi itemi/ --raspunsuri biti_model.jsonl [--excluse scurgeri_context.json]
-                      [--examen ../EXAMEN] [--iesire nota.json]
+                      [--examen ../EXAMEN] [--iesire nota.json] [--doar-c1]
 
 `--excluse`: ieșirea lui `scurgeri.py`; grupurile atinse de scurgeri nu intră în notă (nici în numărători).
 
 `biti_model.jsonl`: un rând pe item, {"id": ..., "biti": <suma biților răspunsului dat promptul>, "octeti": <octeții
 UTF-8 ai răspunsului>}. Refuză (cod 2) dacă: o sumă din MANIFEST nu se potrivește, lipsește vreun id, apare un id
 necunoscut, `octeti` nu e lungimea răspunsului, sau un `biti` nu e un număr finit ≥ 0.
+Refuză (cod 2) și dacă lipsește `itemi_c1.jsonl`, sau dacă lipsește ori e gol `itemi_c2.jsonl` — altfel C2 și C3 ar ieși
+goale fără niciun semn (nota centrului la C-205, 23 dec 19:50). Doar C1, anume: `--doar-c1` (C2 / C3 nu se citesc deloc,
+iar nota scrie la `nenotate` de ce lipsesc — o notă fără C2 nu înseamnă „fără câștig”).
 
 Notele:
 - C1 (Belebele): pe fiecare condiție, partea de întrebări la care varianta corectă are cei mai puțini biți pe octet
@@ -44,11 +47,24 @@ def verifica_manifest(examen: Path, itemi: Path) -> None:
             raise Refuz(f"{nume}: altă sumă decât în MANIFEST (desfacute)")
 
 
-def incarca(itemi_dir: Path, raspunsuri: Path) -> tuple[list[dict], dict[str, dict]]:
-    itemi = []
-    for nume in ("itemi_c1.jsonl", "itemi_c2.jsonl"):
-        if (itemi_dir / nume).exists():
-            itemi += citeste_jsonl(itemi_dir / nume)
+MOTIV_DOAR_C1 = "nenotat: cerut anume doar C1 (--doar-c1); lipsa notei NU înseamnă „fără câștig”"
+
+
+def incarca(itemi_dir: Path, raspunsuri: Path, doar_c1: bool = False) -> tuple[list[dict], dict[str, dict]]:
+    if not (itemi_dir / "itemi_c1.jsonl").exists():
+        raise Refuz(f"lipsește {itemi_dir / 'itemi_c1.jsonl'} (pasul 2 din README)")
+    itemi = citeste_jsonl(itemi_dir / "itemi_c1.jsonl")
+    if not itemi:
+        raise Refuz("itemi_c1.jsonl e gol")
+    if not doar_c1:
+        c2 = itemi_dir / "itemi_c2.jsonl"
+        if not c2.exists():
+            raise Refuz(f"lipsește {c2}: C2 și C3 nu se pot nota. Fă-l cu pasul 2 din README (FineWeb-2) "
+                        "sau cere anume doar C1 cu --doar-c1")
+        de_c2 = citeste_jsonl(c2)
+        if not any(i.get("examen") in ("C2", "C3") for i in de_c2):
+            raise Refuz(f"{c2} nu are niciun item C2 / C3")
+        itemi += de_c2
     biti = {}
     for r in citeste_jsonl(raspunsuri):
         if r["id"] in biti:
@@ -118,11 +134,14 @@ def main(argv: list[str] | None = None) -> int:
     p.add_argument("--examen", type=Path, default=Path(__file__).resolve().parent.parent / "EXAMEN")
     p.add_argument("--iesire", type=Path)
     p.add_argument("--excluse", type=Path, help="ieșirea lui scurgeri.py")
+    p.add_argument("--doar-c1", action="store_true", help="notează doar C1; C2 / C3 trec la „nenotate”")
     a = p.parse_args(argv)
     excluse = set(json.loads(a.excluse.read_text(encoding="utf-8"))["excluse"]) if a.excluse else set()
     try:
         verifica_manifest(a.examen, a.itemi)
-        nota = noteaza(*incarca(a.itemi, a.raspunsuri), excluse)
+        nota = noteaza(*incarca(a.itemi, a.raspunsuri, a.doar_c1), excluse)
+        if a.doar_c1:
+            nota["nenotate"] = {"C2": MOTIV_DOAR_C1, "C3": MOTIV_DOAR_C1}
     except Refuz as e:
         print(f"REFUZ: {e}", file=sys.stderr)
         return 2

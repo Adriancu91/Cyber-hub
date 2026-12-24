@@ -161,13 +161,54 @@ class TestNotare(unittest.TestCase):
         b = self.biti()
         rand = [v for k, v in b.items() if k.startswith("c1-")]
         scrie_jsonl(d / "r.jsonl", rand)
-        noteaza.incarca(d, d / "r.jsonl")                                       # merge
+        noteaza.incarca(d, d / "r.jsonl", doar_c1=True)                         # merge (doar C1, anume)
         scrie_jsonl(d / "r.jsonl", rand[1:])
         with self.assertRaises(noteaza.Refuz):
-            noteaza.incarca(d, d / "r.jsonl")                                   # lipsește un id
+            noteaza.incarca(d, d / "r.jsonl", doar_c1=True)                     # lipsește un id
         scrie_jsonl(d / "r.jsonl", [{**rand[0], "octeti": 999}] + rand[1:])
         with self.assertRaises(noteaza.Refuz):
-            noteaza.incarca(d, d / "r.jsonl")                                   # octeți greșiți
+            noteaza.incarca(d, d / "r.jsonl", doar_c1=True)                     # octeți greșiți
+
+    def _dosar(self, cu_c2: bool) -> Path:
+        d = Path(tempfile.mkdtemp())
+        scrie_jsonl(d / "itemi_c1.jsonl", [i for i in self.itemi if i["examen"] == "C1"])
+        if cu_c2:
+            scrie_jsonl(d / "itemi_c2.jsonl", [i for i in self.itemi if i["examen"] != "C1"])
+        return d
+
+    def test_refuz_fara_c2(self):
+        """Fără itemi_c2.jsonl: refuz limpede; doar cu --doar-c1 merge, și nota spune de ce lipsesc C2 / C3."""
+        d = self._dosar(cu_c2=False)
+        b = self.biti()
+        scrie_jsonl(d / "r.jsonl", [v for k, v in b.items() if k.startswith("c1-")])
+        with self.assertRaises(noteaza.Refuz) as e:
+            noteaza.incarca(d, d / "r.jsonl")
+        self.assertIn("itemi_c2.jsonl", str(e.exception))
+        self.assertIn("--doar-c1", str(e.exception))
+        ex = d / "examen"                                    # un MANIFEST de probă, fără sume (cel real e al datelor reale)
+        ex.mkdir()
+        (ex / "MANIFEST.json").write_text('{"fisiere": {}, "desfacute": {}}', encoding="utf-8")
+        cod = noteaza.main(["--itemi", str(d), "--raspunsuri", str(d / "r.jsonl"), "--examen", str(ex)])
+        self.assertEqual(cod, 2)
+        cod = noteaza.main(["--itemi", str(d), "--raspunsuri", str(d / "r.jsonl"), "--examen", str(ex),
+                            "--doar-c1", "--iesire", str(d / "nota.json")])
+        self.assertEqual(cod, 0)
+        nota = json.loads((d / "nota.json").read_text(encoding="utf-8"))
+        self.assertEqual(nota["C2"], {})
+        self.assertEqual(nota["nenotate"]["C2"], noteaza.MOTIV_DOAR_C1)
+        self.assertEqual(nota["C1"]["scurt"]["corecte"], 1.0)
+
+    def test_refuz_c2_gol_si_fara_c1(self):
+        d = self._dosar(cu_c2=True)
+        scrie_jsonl(d / "r.jsonl", list(self.biti().values()))
+        itemi, _ = noteaza.incarca(d, d / "r.jsonl")                            # cu amândouă: merge
+        self.assertTrue(any(i["examen"] == "C3" for i in itemi))
+        scrie_jsonl(d / "itemi_c2.jsonl", [])
+        with self.assertRaises(noteaza.Refuz):
+            noteaza.incarca(d, d / "r.jsonl")                                   # C2 gol
+        (d / "itemi_c1.jsonl").unlink()
+        with self.assertRaises(noteaza.Refuz):
+            noteaza.incarca(d, d / "r.jsonl", doar_c1=True)                     # fără C1: refuz mereu
 
 
 @unittest.skipIf(scurgeri is None, "fără numpy")
