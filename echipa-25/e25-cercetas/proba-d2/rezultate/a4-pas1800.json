@@ -1,0 +1,139 @@
+{
+ "brat": "a",
+ "samanta": 4,
+ "bucata_pana_la_pas": 1800,
+ "din": 7200,
+ "memorie": {
+  "exact": 0.6098,
+  "n": 2701
+ },
+ "istoric": [
+  {
+   "faza": "pre",
+   "pas": 100,
+   "pierdere": 4.0103,
+   "treceri": 2,
+   "sec": 24.5
+  },
+  {
+   "faza": "pre",
+   "pas": 200,
+   "pierdere": 1.73,
+   "treceri": 4,
+   "sec": 48.0
+  },
+  {
+   "faza": "pre",
+   "pas": 300,
+   "pierdere": 1.2043,
+   "treceri": 6,
+   "sec": 71.9
+  },
+  {
+   "faza": "pre",
+   "pas": 400,
+   "pierdere": 0.8981,
+   "treceri": 7,
+   "sec": 96.9
+  },
+  {
+   "faza": "pre",
+   "pas": 500,
+   "pierdere": 0.8635,
+   "treceri": 9,
+   "sec": 120.4
+  },
+  {
+   "faza": "pre",
+   "pas": 600,
+   "pierdere": 0.848,
+   "treceri": 11,
+   "sec": 143.9
+  },
+  {
+   "faza": "pre",
+   "pas": 700,
+   "pierdere": 0.8388,
+   "treceri": 12,
+   "sec": 167.5
+  },
+  {
+   "faza": "pre",
+   "pas": 800,
+   "pierdere": 0.8268,
+   "treceri": 14,
+   "sec": 191.0
+  },
+  {
+   "faza": "pre",
+   "pas": 900,
+   "pierdere": 0.8189,
+   "treceri": 16,
+   "sec": 214.7
+  },
+  {
+   "faza": "pre",
+   "pas": 1000,
+   "pierdere": 0.8092,
+   "treceri": 18,
+   "sec": 238.5
+  },
+  {
+   "faza": "pre",
+   "pas": 1100,
+   "pierdere": 0.7922,
+   "treceri": 19,
+   "sec": 262.1
+  },
+  {
+   "faza": "pre",
+   "pas": 1200,
+   "pierdere": 0.7785,
+   "treceri": 21,
+   "sec": 285.6
+  },
+  {
+   "faza": "pre",
+   "pas": 1300,
+   "pierdere": 0.7603,
+   "treceri": 23,
+   "sec": 308.6
+  },
+  {
+   "faza": "pre",
+   "pas": 1400,
+   "pierdere": 0.7364,
+   "treceri": 24,
+   "sec": 331.6
+  },
+  {
+   "faza": "pre",
+   "pas": 1500,
+   "pierdere": 0.7018,
+   "treceri": 26,
+   "sec": 355.0
+  },
+  {
+   "faza": "pre",
+   "pas": 1600,
+   "pierdere": 0.6693,
+   "treceri": 28,
+   "sec": 378.5
+  },
+  {
+   "faza": "pre",
+   "pas": 1700,
+   "pierdere": 0.6359,
+   "treceri": 30,
+   "sec": 401.7
+  },
+  {
+   "faza": "pre",
+   "pas": 1800,
+   "pierdere": 0.5879,
+   "treceri": 31,
+   "sec": 425.0
+  }
+ ],
+ "sec_bucata": 463.0
+}
