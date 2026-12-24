@@ -143,6 +143,40 @@ fn a_picture_that_never_rests_starves_no_tile() {
     assert!(seen.iter().all(|s| *s), "o placa n-a mai ajuns la rand");
 }
 
+/// T4: with a small budget, what is around the place looked at comes in the first frame; and even when everything changes
+/// all the time and the user looks at the same place all the time, no other tile starves.
+#[test]
+fn the_place_looked_at_comes_first_and_starves_nobody() {
+    let (w, h) = (1280, 720);
+    let mut rng = Rng(5);
+    let mut noise = |px: &mut [u32], from: usize| px[from..].iter_mut().for_each(|p| *p = rng.next() as u32 & 0xFF_FFFF);
+    let mut p = Pair::new(w, h);
+    let mut px = vec![0x182838u32; w * h];
+    p.step(&px, &[]);
+    for (x, y) in [(0, 0), (700, 400), (1279, 719), (5, 700)] {
+        noise(&mut px, 0);
+        p.enc.look_at(x, y);
+        p.enc.frame(&px, w, &[], 0, 8192, &mut p.buf).unwrap();
+        p.out.apply(&p.buf).unwrap();
+        let (tx, ty) = (x / 64 * 64, y / 64 * 64);
+        assert!((ty..h.min(ty + 64)).all(|r| p.out.pixels[r * w + tx..][..64.min(w - tx)] == px[r * w + tx..][..64.min(w - tx)]));
+        p.enc.frame(&px, w, &[], 0, 0, &mut p.buf).unwrap();
+        p.out.apply(&p.buf).unwrap();
+    }
+    let before = p.out.pixels.clone();
+    for _ in 0..2 * 20 * 12 + 2 {
+        noise(&mut px, 0);
+        p.enc.look_at(700, 400);
+        p.enc.frame(&px, w, &[], 0, 1, &mut p.buf).unwrap();
+        p.out.apply(&p.buf).unwrap();
+    }
+    for ty in (0..h).step_by(64) {
+        for tx in (0..w).step_by(64) {
+            assert!(before[ty * w + tx..][..8] != p.out.pixels[ty * w + tx..][..8], "placa {tx} {ty} a ramas in urma");
+        }
+    }
+}
+
 #[test]
 fn a_lost_frame_asks_for_a_whole_one() {
     let (w, h) = (200, 100);

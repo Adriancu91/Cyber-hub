@@ -11,3 +11,4 @@ path = "src/main.rs"
 [dependencies]
 cyber_telecomanda = { path = "../codec" }
 cyber_telecomanda_intrari = { path = "../intrari" }
+cyber_telecomanda_schimb = { path = "../schimb" }

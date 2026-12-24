@@ -24,12 +24,14 @@ pub struct Scene {
     /// The window held by its title: which, and where in it.
     held: Option<(usize, usize, usize)>,
     click: Option<(Instant, u8, usize, usize)>,
+    /// Where the page's mouse is; the scene moves the pointer too.
+    mouse: (usize, usize),
     pub picture: Vec<u32>,
 }
 
 impl Scene {
     pub fn new(name: &str, w: usize, h: usize) -> Scene {
-        Scene { name: name.into(), desk: Desktop::new(w, h), step: 0, marks: vec![], typed: 0, dragged: None, held: None, click: None, picture: vec![] }
+        Scene { name: name.into(), desk: Desktop::new(w, h), step: 0, marks: vec![], typed: 0, dragged: None, held: None, click: None, mouse: (w / 2, h / 2), picture: vec![] }
     }
 
     /// `tot` goes through all of them, 4 seconds each.
@@ -62,6 +64,16 @@ impl Scene {
         self.step += 1;
     }
 
+    /// Where the user looks: at the mouse, or at the letter just written.
+    pub fn eye(&self, writing: bool) -> (usize, usize) {
+        if !writing {
+            return self.mouse;
+        }
+        let win = &self.desk.windows[1];
+        let (line, at) = ((win.pic.w - 20) / 6, self.typed.saturating_sub(1));
+        (win.x + 8 + at % line * 6, win.y + win.pic.h - 80 + at / line % 3 * 12)
+    }
+
     /// A letter in the editor, on lines no other window covers.
     pub fn write(&mut self, c: char) {
         let win = &mut self.desk.windows[1].pic;
@@ -82,6 +94,9 @@ impl Scene {
     /// What the page's mouse and keys do here: a window goes by its title, the wheel scrolls the terminal, letters go in
     /// the editor. `facts` = what was understood, for the test to compare with what it asked for.
     pub fn hand(&mut self, e: &Event, facts: &mut Vec<String>, typed: &mut String) {
+        if matches!(e, Event::Button { .. }) {
+            self.desk.pointer = self.mouse;
+        }
         let (px, py) = self.desk.pointer;
         match e {
             Event::Move { x, y } => {
@@ -91,6 +106,7 @@ impl Scene {
                     self.drag(i, x as isize - (gx + win.x) as isize, y as isize - (gy + win.y) as isize);
                 }
                 self.desk.pointer = (x, y);
+                self.mouse = (x, y);
             }
             Event::Button { button, down: true } => {
                 facts.push(format!("apasat {button} {px} {py}"));

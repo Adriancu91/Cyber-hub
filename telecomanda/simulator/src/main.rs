@@ -2,7 +2,11 @@
 //! program through `telecomanda/PROTOCOL.md`. Everything on this machine; the key comes from a file made for the run.
 //!
 //!   os-de-proba --port P --cheie FILE [--scena tot|mouse|scris|derulare|fereastra|poza|liniste] [--ecran 1920x1080]
-//!               [--kib N --ms N]   a slow link: N KiB in a second towards the page, N ms each way
+//!               [--kib N --ms N]   a slow link: N KiB in a second and N ms, each way
+//!               [--repede S]       the slow link becomes fast after S seconds
+//!               [--plafon N]       at most N frames in a second, whatever the page asks (as while the GPU works)
+//!               [--stie LIST]      the words of `SAL `, instead of all
+//!               [--dosar DIR]      the folder of the files; [--copie FILE] = what Ctrl + C copies here
 //!               [--tremur N]       every row of the page late by 0 to N ms more, at random, still in order
 //!               [--pica S] [--ingheata S] [--pierde N]   once: the link cut after S seconds; nothing sent any more after S
 //!                                  seconds, the link still open; frame N lost on the way
@@ -11,10 +15,12 @@
 
 mod cec2;
 mod cripto;
+mod dosar;
 mod scena;
 
 use cyber_telecomanda::Encoder;
-use cyber_telecomanda_intrari::Input;
+use cyber_telecomanda_intrari::{CTRL, Event, Input};
+use cyber_telecomanda_schimb::Exchange;
 use std::collections::VecDeque;
 use std::io::{BufRead, BufReader, Read, Write};
 use std::net::TcpStream;
@@ -31,8 +37,13 @@ struct Args {
     scene: String,
     size: (usize, usize),
     kib: f64,
+    fast_after: Option<f64>,
     delay: Duration,
     shake: u32,
+    cap: u32,
+    knows: String,
+    folder: std::path::PathBuf,
+    copy: Option<String>,
     old: bool,
     cut: Option<f64>,
     freeze: Option<f64>,
@@ -51,6 +62,11 @@ fn args() -> Res<Args> {
         scene: get("--scena").unwrap_or("tot".into()),
         size: (w.parse()?, h.parse()?),
         kib: get("--kib").map_or(Ok(0.0), |v| v.parse())?,
+        fast_after: get("--repede").map(|v| v.parse()).transpose()?,
+        cap: get("--plafon").map_or(Ok(30), |v| v.parse())?,
+        knows: get("--stie").unwrap_or("mouse,rotita,text,taste,copiere,fisiere".into()),
+        folder: get("--dosar").unwrap_or(".".into()).into(),
+        copy: get("--copie"),
         delay: Duration::from_millis(get("--ms").map_or(Ok(0), |v| v.parse())?),
         shake: get("--tremur").map_or(Ok(0), |v| v.parse())?,
         cut: get("--pica").map(|v| v.parse()).transpose()?,
@@ -88,6 +104,24 @@ fn wait_for_page(port: u16) -> Res<BufReader<TcpStream>> {
     }
 }
 
+/// The link in one direction: when the last byte of each packet comes out at its end.
+struct Link {
+    free: Instant,
+    kib: f64,
+    fast: Option<Instant>,
+}
+
+impl Link {
+    fn new(a: &Args, start: Instant) -> Link {
+        Link { free: start, kib: a.kib, fast: a.fast_after.map(|s| start + Duration::from_secs_f64(s)) }
+    }
+    fn pass(&mut self, at: Instant, bytes: usize) -> Instant {
+        let slow = self.kib > 0.0 && self.fast.is_none_or(|f| at < f);
+        self.free = self.free.max(at) + Duration::from_secs_f64(if slow { bytes as f64 / (self.kib * 1024.0) } else { 0.0 });
+        self.free
+    }
+}
+
 /// The way out: records closed here, sent by a thread that plays the slow link.
 struct Out {
     way: cripto::Way,
@@ -97,15 +131,13 @@ struct Out {
 }
 
 impl Out {
-    fn new(way: cripto::Way, mut s: TcpStream, kib: f64, delay: Duration) -> Out {
+    fn new(way: cripto::Way, mut s: TcpStream, mut link: Link, delay: Duration) -> Out {
         let (to, from) = channel::<(Instant, Vec<u8>)>();
         let waiting = Arc::new(AtomicUsize::new(0));
         let left = waiting.clone();
         std::thread::spawn(move || {
-            let mut free = Instant::now();
             for (at, bytes) in from {
-                free = free.max(at) + Duration::from_secs_f64(if kib > 0.0 { bytes.len() as f64 / (kib * 1024.0) } else { 0.0 });
-                std::thread::sleep((free + delay).saturating_duration_since(Instant::now()));
+                std::thread::sleep((link.pass(at, bytes.len()) + delay).saturating_duration_since(Instant::now()));
                 left.fetch_sub(bytes.len(), Relaxed);
                 if s.write_all(&bytes).is_err() {
                     break;
@@ -168,27 +200,30 @@ fn session(a: &Args, first: bool, mut r: BufReader<TcpStream>) -> Res<Numbers> {
     let (tx, rx) = channel::<(Instant, String)>();
     let (delay, shake) = (a.delay, a.shake);
     let mut dice = u32::from_le_bytes(random()?);
+    let start = Instant::now();
+    let mut up = Link::new(a, start);
     std::thread::spawn(move || {
         let mut text = Vec::new();
         let mut at = Instant::now();
         while let Ok(p) = record() {
             text.extend_from_slice(&p);
+            let here = up.pass(Instant::now(), p.len() + 18);
             while let Some(i) = text.iter().position(|&b| b == b'\n') {
                 let line: Vec<u8> = text.drain(..=i).collect();
                 dice = dice.wrapping_mul(1_664_525).wrapping_add(1_013_904_223);
-                at = at.max(Instant::now() + delay + Duration::from_millis(u64::from((dice >> 8) % (shake + 1))));
+                at = at.max(here + delay + Duration::from_millis(u64::from((dice >> 8) % (shake + 1))));
                 let _ = tx.send((at, String::from_utf8_lossy(&line[..i]).into_owned()));
             }
         }
     });
 
-    let mut out = Out::new(to_page, s, a.kib, delay);
+    let mut out = Out::new(to_page, s, Link::new(a, start), delay);
     out.text("OK: OS-ul de proba (ecranul e facut de un program)");
     let (w, h) = a.size;
     let mut scene = scena::Scene::new(&a.scene, w, h);
     let mut enc = Encoder::new(w, h).map_err(|e| format!("{e:?}"))?;
     let (mut old, mut old_number) = (Vec::new(), 0u32);
-    let (start, mut steps) = (Instant::now(), 0);
+    let mut steps = 0;
     let mut lines: VecDeque<(Instant, String)> = VecDeque::new();
     let mut n = Numbers::default();
     // The page speaks the new frame; view only for the whole session; may use mouse and keys now.
@@ -196,13 +231,17 @@ fn session(a: &Args, first: bool, mut r: BufReader<TcpStream>) -> Res<Numbers> {
     let (mut sent, mut acked) = (0u32, 0u32);
     let mut hands = Input::new(w as u16, h as u16);
     let mut events = Vec::new();
-    let (mut period, mut budget) = (Duration::from_millis(66), 65536);
+    let (mut exchange, mut folder, mut answers) = (Exchange::new(), dosar::Folder::new(a.folder.clone()), Vec::new());
+    // Where the user has just clicked or written: there the next frames begin.
+    let mut look: Option<(Instant, usize, usize)> = None;
+    let (mut period, mut budget) = (Duration::from_secs_f64(1.0 / f64::from(a.cap.min(15))), 65536);
     let mut next = start;
     let mut heard = start;
     let past = |limit: Option<f64>| first && limit.is_some_and(|s| start.elapsed().as_secs_f64() > s);
     let password = format!("{:06}", u32::from_le_bytes(random()?) % 1_000_000);
     'session: loop {
-        let wake = lines.front().map_or(next, |l| l.0.min(next)).max(Instant::now() + Duration::from_micros(200));
+        let next_wake = if exchange.ready() { Instant::now() } else { next };
+        let wake = lines.front().map_or(next_wake, |l| l.0.min(next_wake)).max(Instant::now() + Duration::from_micros(200));
         match rx.recv_timeout(wake.saturating_duration_since(Instant::now()).min(Duration::from_millis(20))) {
             Ok(l) => lines.push_back(l),
             Err(RecvTimeoutError::Timeout) => {}
@@ -218,13 +257,13 @@ fn session(a: &Args, first: bool, mut r: BufReader<TcpStream>) -> Res<Numbers> {
             match word {
                 "salut" if !a.old && rest.starts_with("1 cec3") => {
                     (new, locked) = (true, rest.ends_with(" doar-vedere"));
-                    out.message(b"SAL 1 cec3 mouse,rotita,text,taste");
+                    out.message(format!("SAL 1 cec3 {}", a.knows).as_bytes());
                     out.message(b"MOD vedere");
                     enc.reset();
                 }
                 "primit" if new => acked = num() as u32,
                 "ritm" if new => {
-                    period = Duration::from_secs_f64(1.0 / num().clamp(1, 30) as f64);
+                    period = Duration::from_secs_f64(1.0 / num().clamp(1, i64::from(a.cap.min(30))) as f64);
                     budget = num().max(0) as usize;
                 }
                 "cadru-intreg" => {
@@ -250,10 +289,20 @@ fn session(a: &Args, first: bool, mut r: BufReader<TcpStream>) -> Res<Numbers> {
                 "vedere" => {
                     control = false;
                     hands.release(&mut events);
+                    exchange.release(&mut folder);
                     out.text("VEDERE: controlul e oprit");
                     if new { out.message(b"MOD vedere") }
                 }
                 "m" | "r" | "k" | "t" | "sus" | "atingere" | "text" | "tasta" if !control => out.text("REFUZAT: fara control"),
+                w if new && Exchange::knows(w) => {
+                    if !control {
+                        out.text("REFUZAT: fara control");
+                    } else if exchange.row(&line, &mut folder, &mut answers).is_err() {
+                        n.facts.push(format!("refuzat {:?}", &line[..line.len().min(60)]));
+                        out.text("REFUZAT: rand gresit");
+                    }
+                    answers.drain(..).for_each(|m| out.message(&m));
+                }
                 "m" | "r" | "k" | "t" | "sus" if new => {
                     n.rows.push(line.clone());
                     if let Err(e) = hands.row(&line, &mut events) {
@@ -278,7 +327,28 @@ fn session(a: &Args, first: bool, mut r: BufReader<TcpStream>) -> Res<Numbers> {
             }
             for e in events.drain(..) {
                 scene.hand(&e, &mut n.facts, &mut n.typed);
+                match &e {
+                    Event::Key { code, down: true, modifiers: CTRL, .. } if code == "KeyC" => {
+                        // The program copies; the page hears that there is something new, not what.
+                        folder.clip = a.copy.as_ref().and_then(|f| std::fs::read_to_string(f).ok()).unwrap_or_default();
+                        if a.knows.contains("copiere") {
+                            out.message(b"COP ");
+                        }
+                    }
+                    Event::Key { code, down: true, modifiers: CTRL, .. } if code == "KeyV" => {
+                        n.facts.push(format!("lipit {}", folder.clip.len()));
+                        n.typed.push_str(&folder.clip);
+                    }
+                    _ => {}
+                }
+                if matches!(e, Event::Button { down: true, .. } | Event::Key { down: true, .. } | Event::Text(_)) {
+                    let (x, y) = scene.eye(!matches!(e, Event::Button { .. }));
+                    look = Some((Instant::now(), x, y));
+                }
             }
+        }
+        if exchange.ready() && let Some(m) = exchange.next(&mut folder) {
+            out.message(&m);
         }
         let now = Instant::now();
         if past(a.cut) {
@@ -308,6 +378,9 @@ fn session(a: &Args, first: bool, mut r: BufReader<TcpStream>) -> Res<Numbers> {
         let t = Instant::now();
         let mut buf = Vec::new();
         if new {
+            if let Some((_, x, y)) = look.filter(|l| l.0.elapsed() < Duration::from_millis(300)) {
+                enc.look_at(x, y);
+            }
             enc.frame(&scene.picture, w, moved.as_slice(), hands.last(), budget, &mut buf).map_err(|e| format!("{e:?}"))?;
             sent = enc.number();
         } else if let Some(b) = cec2::frame(&old, &scene.picture, w, h, old_number + 1) {
@@ -336,8 +409,18 @@ fn session(a: &Args, first: bool, mut r: BufReader<TcpStream>) -> Res<Numbers> {
     for e in events.drain(..) {
         scene.hand(&e, &mut n.facts, &mut n.typed);
     }
+    exchange.release(&mut folder);
+    if let Some(f) = &a.report {
+        std::fs::write(format!("{f}.copiat"), &folder.clip)?;
+        std::fs::write(format!("{f}.scris"), &n.typed)?;
+    }
     n.facts.push(format!("ramase {}", hands.keys().len() + hands.buttons().count_ones() as usize));
     Ok(n)
+}
+
+/// The inside of a JSON string.
+fn json(s: &str) -> String {
+    s.chars().map(|c| if c < ' ' || c == '"' || c == '\\' { format!("\\u{:04x}", c as u32) } else { c.into() }).collect()
 }
 
 fn main() -> Res<()> {
@@ -356,8 +439,8 @@ fn main() -> Res<()> {
             Ok(mut n) => {
                 n.ms.sort_by(f64::total_cmp);
                 let line = format!(
-                    "{{\"scena\":\"{}\",\"cadre\":{},\"octeti\":{},\"primul\":{},\"codor_ms\":{:.2},\"randuri\":{:?},\"fapte\":{:?},\"text\":{:?}}}",
-                    a.scene, n.frames, n.bytes, n.first, n.ms.get(n.ms.len() / 2).unwrap_or(&0.0), n.rows, n.facts, n.typed
+                    "{{\"scena\":\"{}\",\"cadre\":{},\"octeti\":{},\"primul\":{},\"codor_ms\":{:.2},\"randuri\":{:?},\"fapte\":{:?},\"text\":\"{}\"}}",
+                    a.scene, n.frames, n.bytes, n.first, n.ms.get(n.ms.len() / 2).unwrap_or(&0.0), n.rows, n.facts, json(&n.typed)
                 );
                 println!("os-de-proba: sesiune gata, {} cadre, {} octeti", n.frames, n.bytes);
                 if let Some(f) = &a.report {

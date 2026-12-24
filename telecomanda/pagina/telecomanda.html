@@ -46,6 +46,12 @@
   #comenzi { max-height: 45vh; overflow-y: auto; padding: 0 8px 8px; }
   .rand { display: flex; gap: 6px; flex-wrap: wrap; margin-top: 8px; }
   .rand input { flex: 1; min-width: 140px; }
+  .rand textarea { flex: 1 1 100%; min-height: 3.2em; padding: 8px; font: inherit; border-radius: 8px; border: 1px solid var(--linie);
+    background: #0b0f14; color: var(--text); resize: vertical; }
+  #drumuri, #dosar { list-style: none; margin: 0; padding: 0; font-size: 14px; }
+  #drumuri li, #dosar li { display: flex; gap: 8px; align-items: center; margin-top: 6px; }
+  #drumuri span, #dosar span { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  body.aduce #loc { outline: 3px dashed var(--accent); outline-offset: -3px; }
   #mesaje { margin-top: 8px; font-size: 13px; color: var(--slab); max-height: 7.5em; overflow-y: auto; white-space: pre-wrap; }
   label { font-size: 14px; color: var(--slab); }
   /* Only the picture: the bars go, one small button stays. */
@@ -132,6 +138,23 @@
       <input id="text" type="text" autocomplete="off" autocapitalize="off" spellcheck="false" aria-label="text de scris"
         placeholder="text de scris">
       <button id="b-text">Scrie</button>
+    </div>
+    <div class="rand" id="r-copiat" hidden role="group" aria-label="text copiat">
+      <textarea id="clip" rows="2" autocomplete="off" autocapitalize="off" spellcheck="false" aria-label="text copiat"
+        placeholder="text copiat, din OS sau pentru OS"></textarea>
+      <button id="b-ia" title="aduce aici ce s-a copiat în OS">Ia din OS</button>
+      <button id="b-aici">Copiază aici</button>
+      <button id="b-pune" title="în memoria de copiere a OS-ului">Pune în OS</button>
+      <button id="b-lipeste" title="pune textul în OS și îl lipește (Ctrl + V)">Pune și lipește</button>
+    </div>
+    <div id="r-fisiere" hidden role="group" aria-label="fișiere">
+      <div class="rand">
+        <button id="b-trimite">Trimite fișiere</button>
+        <button id="b-dosar" aria-expanded="false" aria-controls="dosar">Fișiere din OS</button>
+        <input id="alege" type="file" multiple hidden>
+      </div>
+      <ul id="drumuri"></ul>
+      <ul id="dosar" hidden></ul>
     </div>
     <div class="rand" id="lipite" hidden role="group" aria-label="taste ținute pentru următoarea tastă"></div>
     <div class="rand" id="taste"></div>
@@ -741,9 +764,160 @@ const Ecran = (() => {
     }
   }
 
+  // FNV-1a 64 of bytes that come piece by piece (schimb/src/lib.rs, `sum`), in two halves of 32 bits.
+  class Suma {
+    constructor() {
+      this.hi = 0xcbf29ce4;
+      this.lo = 0x84222325;
+    }
+    adauga(b) {
+      let { hi, lo } = this;
+      for (let i = 0; i < b.length; i++) {
+        lo = (lo ^ b[i]) >>> 0;
+        const m = lo * 0x1b3;
+        hi = (Math.imul(hi, 0x1b3) + Math.floor(m / 0x100000000) + (lo << 8)) >>> 0;
+        lo = m >>> 0;
+      }
+      this.hi = hi;
+      this.lo = lo;
+    }
+    toString() {
+      return this.hi.toString(16).padStart(8, "0") + this.lo.toString(16).padStart(8, "0");
+    }
+  }
+
+  // Copied text and files (PROTOCOL.md section 10). In each direction one text and one file at a time; the others wait.
+  // A job: {spre: true = towards the OS, nume (a file) or none (a text), octeti: what goes or what came}. `cere` answers
+  // with the same job at its end: `ok`, or `why` it stopped.
+  class Schimb {
+    constructor(ses) {
+      this.ses = ses;
+      this.id = 0;
+      this.fereastra = 32768; // bytes on their way in one direction, not yet confirmed (the owner of the page sets it)
+      this.merg = new Map();  // id -> the job on its way
+      this.rand = [];         // the jobs that wait
+      this.liste = [];        // who waits for `LIS `
+    }
+
+    cere(job) {
+      return new Promise((gata) => {
+        Object.assign(job, { gata, id: 0, la: 0, ajuns: 0, cerut: 0, capat: false, ok: false, why: "", suma: new Suma(), marime: job.spre ? job.octeti.length : 0 });
+        this.rand.push(job);
+        this.porneste();
+      });
+    }
+
+    lista() {
+      return new Promise((gata) => {
+        this.liste.push(gata);
+        if (!this.ses.rand("lista")) this.opreste("nu sunt conectat");
+      });
+    }
+
+    porneste() {
+      for (const j of [...this.rand]) {
+        if ([...this.merg.values()].some((m) => m.spre === j.spre && !m.nume === !j.nume)) continue;
+        this.rand.splice(this.rand.indexOf(j), 1);
+        j.id = ++this.id;
+        this.merg.set(j.id, j);
+        const nume = j.nume ? " " + j.nume : "", fel = j.nume ? "fisier" : "text";
+        if (!this.ses.rand(j.spre ? `pune ${j.id} ${fel} ${j.marime}${nume}` : `ia ${j.id} ${fel}${nume}`)) return this.opreste("nu sunt conectat");
+        if (j.spre) this.impinge(j);
+        else this.ses.rand(`pana ${j.id} ${(j.cerut = this.fereastra)}`); // at once: the size comes with the first bytes
+      }
+    }
+
+    // Sends what there is room for; a few pieces at once, so that the page does not stop for a large file.
+    impinge(j) {
+      for (let k = 0; k < 16 && j.la < j.marime && j.la - j.ajuns < this.fereastra; k++) {
+        const b = j.octeti.subarray(j.la, j.la + 3000);
+        j.suma.adauga(b);
+        this.ses.rand(`b ${j.id} ${j.la} ${btoa(String.fromCharCode(...b))}`);
+        j.la += b.length;
+      }
+      if (j.la === j.marime && !j.capat) {
+        j.capat = true;
+        this.ses.rand(`capat ${j.id} ${j.suma}`);
+      }
+    }
+
+    // Tells the OS how far it may go; often, little by little, so that the pictures find room between the pieces.
+    lasaLoc(j) {
+      if (j.cerut === j.marime || j.cerut - j.la > this.fereastra * 0.875) return;
+      j.cerut = Math.min(j.marime, j.la + this.fereastra);
+      this.ses.rand(`pana ${j.id} ${j.cerut}`);
+    }
+
+    sfarsit(j, why) {
+      this.merg.delete(j.id);
+      j.ok = !why;
+      j.why = why || "";
+      j.gata(j);
+      this.porneste();
+    }
+
+    // The user stops one of them, or what came makes no sense.
+    lasa(j, why) {
+      if (this.merg.get(j.id) === j) {
+        this.ses.rand("lasa " + j.id);
+        this.sfarsit(j, why);
+      } else if (this.rand.includes(j)) {
+        this.rand.splice(this.rand.indexOf(j), 1);
+        this.sfarsit(j, why);
+      }
+    }
+
+    // The control or the link ended: the OS has already let go of all of them.
+    opreste(why) {
+      const toate = [...this.merg.values(), ...this.rand];
+      this.merg.clear();
+      this.rand = [];
+      for (const j of toate) this.sfarsit(j, why);
+      for (const gata of this.liste.splice(0)) gata(null);
+    }
+
+    mesaj(tip, b) {
+      if (tip === "LIS ") {
+        const gata = this.liste.shift();
+        if (gata) gata(text(b.subarray(4)).split("\n").filter(Boolean).map((r) => [r.slice(r.indexOf(" ") + 1), parseInt(r, 10)]));
+        return;
+      }
+      if (tip === "BUC ") {
+        const dv = new DataView(b.buffer, b.byteOffset, b.byteLength), j = this.merg.get(dv.getUint32(4, true));
+        if (!j || j.spre) return; // stopped here while it was on its way
+        const p = b.subarray(12);
+        if (dv.getUint32(8, true) !== j.la || p.length > j.marime - j.la) return this.lasa(j, "bucată greșită");
+        j.octeti.set(p, j.la);
+        j.suma.adauga(p);
+        j.la += p.length;
+        return this.lasaLoc(j);
+      }
+      const [id, unu, ...rest] = text(b.subarray(4)).split(" "), j = this.merg.get(Number(id));
+      if (!j) return;
+      if (tip === "NUA ") this.sfarsit(j, [unu, ...rest].join(" ") || "refuzat");
+      else if (tip === "PRI " && j.spre) {
+        j.ajuns = Number(unu);
+        this.impinge(j);
+      } else if (tip === "GTA " && j.spre) {
+        if (unu) j.numeOS = [unu, ...rest].join(" ");
+        this.sfarsit(j);
+      } else if (tip === "INC " && !j.spre) {
+        j.marime = Number(unu);
+        if (!(j.marime <= Schimb.FISIER)) return this.lasa(j, "prea mare");
+        j.octeti = new Uint8Array(j.marime);
+        j.cerut = Math.min(j.marime, j.cerut);
+        this.lasaLoc(j);
+      } else if (tip === "SUM " && !j.spre) {
+        this.sfarsit(j, j.octeti && j.la === j.marime && unu === String(j.suma) ? "" : "nu a ajuns întreg");
+      }
+    }
+  }
+  Schimb.TEXT = 256 * 1024;
+  Schimb.FISIER = 64 * 1024 * 1024;
+
   // One session over a byte transport. `trimite(bytes)` sends raw bytes; the owner calls `primit(bytes)` with what
-  // arrives and gets the events: text(t), salut(ce stie), mod(m), cadru(info), verificat(ok, number), copiere(t),
-  // viu(n), eroare(why), gata(why, definitiv).
+  // arrives and gets the events: text(t), salut(ce stie, ms), mod(m), cadru(info), verificat(ok, number), copiere(t),
+  // copiat(), viu(n), eroare(why), gata(why, definitiv).
   class Sesiune {
     constructor(cheie, doarVedere, trimite, ev) {
       this.cheie = C.utf8(cheie.trim());
@@ -762,6 +936,8 @@ const Ecran = (() => {
       this.salutat = false;
       this.cerut = false;     // a whole frame was asked for and has not come yet
       this.n = 0;             // the number of the last row of mouse / keys
+      this.retinute = null;   // these rows, while they wait for a text to reach the OS (then it is pasted, then they go)
+      this.schimb = new Schimb(this);
     }
 
     static cheieBuna(cheie) {
@@ -773,6 +949,7 @@ const Ecran = (() => {
     inchide(why, definitiv) {
       if (this.stare !== "inchis") {
         this.stare = "inchis";
+        this.schimb.opreste("legătura a căzut");
         this.ev.gata(why, !!definitiv);
       }
     }
@@ -856,7 +1033,7 @@ const Ecran = (() => {
         const t = text(b.subarray(4));
         this.ev.text(t);
         if (!this.salutat) {
-          this.salutat = true;
+          this.salutat = performance.now();
           this.rand("salut 1 cec3" + (this.doarVedere ? " doar-vedere" : ""));
         }
         // P6-509: the OS waits for `gata` (at most 5 s) before it restarts; answering at once makes it restart now.
@@ -866,7 +1043,7 @@ const Ecran = (() => {
         if (v !== "1" || format !== "cec3") throw definitiv("OS-ul vorbește altă versiune a telecomenzii");
         this.nou = true;
         this.stie = new Set((stie || "").split(",").filter(Boolean));
-        this.ev.salut(this.stie);
+        this.ev.salut(this.stie, performance.now() - this.salutat);
       } else if (tip === "MOD ") {
         this.ev.mod(text(b.subarray(4)).trim());
       } else if (tip === "VIU ") {
@@ -881,6 +1058,10 @@ const Ecran = (() => {
         this.ev.verificat(theirs === this.copie.hash(), dv.getUint32(4, true));
       } else if (tip === "CLP ") {
         this.ev.copiere(text(b.subarray(4)));
+      } else if (tip === "COP ") {
+        this.ev.copiat();
+      } else if (/^(LIS|INC|BUC|SUM|PRI|GTA|NUA) $/.test(tip)) {
+        this.schimb.mesaj(tip, b);
       } else if (tip !== "FIS " && tip !== "FIB " && tip !== "CUR ") {
         this.ev.text("(mesaj necunoscut: " + JSON.stringify(tip) + ")");
       }
@@ -912,11 +1093,15 @@ const Ecran = (() => {
 
     // A row of mouse / keys / text (PROTOCOL.md section 4). Returns its number, 0 when not connected.
     intrare(fel, rest) {
+      if (this.retinute && this.stare === "sesiune") {
+        this.retinute.push(`${fel} ${++this.n}` + (rest === undefined ? "" : " " + rest));
+        return this.n;
+      }
       return this.rand(`${fel} ${this.n + 1}` + (rest === undefined ? "" : " " + rest)) ? ++this.n : 0;
     }
   }
 
-  return { Sesiune, Copie, Canal, derive };
+  return { Sesiune, Copie, Canal, Schimb, Suma, derive };
 })();
 
 // ===== 3. PAGINA =====
@@ -927,14 +1112,15 @@ if (typeof document !== "undefined") (() => {
   let ultimul = 0;           // when the last bytes came
   // The link: `vreau` = the user wants to be connected; the page dials again by itself until `Închide`.
   let vreau = false, afost = false, incercari = 0, deCand = 0, ceasReluare = 0, reiaLa = 0;
-  let viu = null, dus = 0;   // the sign of life on its way [number, when]; how long the last one took, ms
+  let viu = null, dus = 0;   // the last sign of life [number, when, answered]; how long it took, ms
   const PAUZE = [1, 2, 4, 8, 15]; // seconds before each new try, the last one for all that follow
   let info = null;           // the last frame not yet drawn
   let munca = 0;             // ms spent on what came since the last drawing (records, frame)
   const asteapta = [];       // [row number, when it was sent, the list for its time]: rows whose picture has not come yet
   let control = false;       // the OS does what the mouse and the keys here say
   // Numbers for the header and for the test (`window.cifre`): never the key, never what is on the screen.
-  const cifre = window.cifre = { cadre: [], octeti: [], cost: [], clic: [], taste: [], miscari: [], verificat: [], nou: null, legari: 0, cazut: [], reluat: [] };
+  const cifre = window.cifre = { cadre: [], octeti: [], cost: [], clic: [], taste: [], miscari: [], verificat: [], nou: null, legari: 0, cazut: [], reluat: [],
+    schimb: [], copiat: [], buget: 65536, fereastra: 0, dus: [] };
   const tine = (lista, v) => { lista.push(v); if (lista.length > 4000) lista.shift(); };
 
   function stare(text, fel) {
@@ -1075,8 +1261,47 @@ if (typeof document !== "undefined") (() => {
   }
 
   function semn(acum) {
-    viu = [Math.floor(acum), acum];
+    viu = [Math.floor(acum), acum, false];
     ses.rand("viu " + viu[0]);
+  }
+
+  // ----- The quality after the link (step T4) -----
+  // On a slow link what was sent waits in line, and a click waits behind it. The sign of life waits in the same line, so
+  // the time it takes over the one of the empty link says how long that line is. The page keeps it near TINTA: it asks for
+  // smaller frames (`ritm`; the rest of the picture comes with the next ones), and lets less of a file be on its way.
+  const TINTA = 60;          // ms of waiting in line
+  const CADRU = 65536;       // the largest frame asked for, as the OS sends before it is asked anything
+  const linie = { gol: 0, buget: CADRU, spus: CADRU, grele: 0, multe: false };
+
+  const schimba = () => !!ses && ses.schimb.merg.size > 0;
+
+  // Four times a second while much is sent.
+  function masoara() {
+    if (!ses || !ses.nou || ses.stare !== "sesiune" || document.hidden || !viu) return;
+    if ((viu[2] || performance.now() - viu[1] > 5000) && (linie.grele || schimba())) semn(performance.now());
+  }
+
+  function raspunsViu(n) {
+    if (!viu || viu[0] !== n || viu[2]) return;
+    viu[2] = true;
+    dus = performance.now() - viu[1];
+    tine(cifre.dus, dus);
+    const plin = linie.grele > 0 || schimba();
+    // The empty link: the shortest time; when nothing much is sent, it may also grow (another network).
+    linie.gol = plin || dus < linie.gol ? Math.min(linie.gol, dus) : linie.gol + (dus - linie.gol) / 4;
+    if (!plin) return;
+    const coada = Math.max(1, dus - linie.gol);
+    const potriveste = (v, min, max) => Math.round(Math.max(min, Math.min(max, v * (coada < TINTA / 2 ? 1.5 : Math.max(0.25, Math.min(1.2, TINTA / coada))))));
+    if (linie.grele) linie.buget = potriveste(linie.buget, 8192, CADRU);
+    if (schimba()) ses.schimb.fereastra = cifre.fereastra = potriveste(ses.schimb.fereastra, 16384, 1 << 20);
+    linie.grele = 0;
+    ritm();
+  }
+
+  function ritm() {
+    if (Math.abs(linie.buget - linie.spus) < linie.spus / 10 && !(linie.buget === CADRU && linie.spus < CADRU)) return;
+    linie.spus = cifre.buget = linie.buget;
+    ses.rand("ritm 15 " + linie.buget);
   }
 
   // Once a second: the figures and the state of the link; the sign of life; the time until the next try.
@@ -1220,10 +1445,14 @@ if (typeof document !== "undefined") (() => {
         // The session has already answered `gata`: the OS restarts at once, and the page waits for it.
         if (/^REPORNESC/.test(t)) mesaj("OS-ul repornește; mă leg singur când e gata");
       },
-      salut: () => {
+      salut: (stie, ms) => {
         cifre.nou = true;
+        // The answer to the greeting comes before any picture: the time of the empty link.
+        Object.assign(linie, { gol: ms, spus: CADRU, grele: 0 });
+        ritm();              // what the link could carry before it fell
         semn(performance.now());
       },
+      copiat: copiatInOS,
       mod: (m) => {
         cuControl(m === "control");
         if (!control) stare(m === "ascuns" ? "OS-ul ascunde ecranul acum" : "conectat (doar vedere)", "bine");
@@ -1231,6 +1460,7 @@ if (typeof document !== "undefined") (() => {
       cadru: (i, octeti) => {
         info = i;
         tine(cifre.octeti, [performance.now(), octeti]);
+        if (i.more || octeti > linie.buget / 2) linie.grele++;
         if (!desenat) {
           desenat = true;
           requestAnimationFrame(deseneaza);
@@ -1241,7 +1471,7 @@ if (typeof document !== "undefined") (() => {
         mesaj(ok ? `cadrul ${n}: copia e identică cu ecranul OS-ului` : `cadrul ${n}: copia DIFERĂ`);
       },
       copiere: (t) => mesaj("memoria de copiere a OS-ului: " + t),
-      viu: (n) => { if (viu && viu[0] === n) dus = performance.now() - viu[1]; },
+      viu: raspunsViu,
       eroare: (e) => mesaj("eroare: " + e),
       gata: (why, definitiv) => {
         try { w.close(); } catch (e) { /* already closed */ }
@@ -1291,6 +1521,15 @@ if (typeof document !== "undefined") (() => {
     control = da;
     document.body.classList.toggle("control", da);
     $("lipite").hidden = !(da && poate("taste"));
+    $("r-copiat").hidden = !(da && poate("copiere"));
+    $("r-fisiere").hidden = !(da && poate("fisiere"));
+    if (!da) {
+      $("dosar").hidden = true;
+      if (ses) {
+        ses.retinute = null;
+        ses.schimb.opreste("controlul s-a încheiat");
+      }
+    }
     const deget = da && document.body.classList.contains("deget");
     $("rapide").hidden = $("b-tastatura").hidden = !deget;
     for (const b of $("rapide").children) b.hidden = b.dataset.nou === "1" && !poate("taste");
@@ -1304,7 +1543,10 @@ if (typeof document !== "undefined") (() => {
   }
 
   // Do the keys go to the OS? Not while a field or a button of the page has them.
-  const tasteleMerg = () => control && !["INPUT", "BUTTON"].includes(document.activeElement && document.activeElement.tagName);
+  const tasteleMerg = () => {
+    const el = document.activeElement;
+    return control && !(el && (["INPUT", "BUTTON"].includes(el.tagName) || el === $("clip")));
+  };
 
   function undeMerg() {
     if (!control) return;
@@ -1644,6 +1886,7 @@ if (typeof document !== "undefined") (() => {
     let mod = 0;
     const tinute = TINUTE.filter(([, c]) => lipite.has(c));
     for (const [, c, bit] of tinute) ses.intrare("k", `1 ${c} ${(mod |= bit)}`);
+    if (mod & 10 && E_COPIERE.test(cod)) ctrlC = performance.now();
     const n = ses.intrare("k", `1 ${cod} ${mod}`);
     if (n) asteapta.push([n, performance.now(), cifre.taste]);
     ses.intrare("k", `0 ${cod} ${mod}`);
@@ -1663,6 +1906,255 @@ if (typeof document !== "undefined") (() => {
     if (!poate("taste")) return trimite("tasta " + nume);
     const t = TASTE.find((x) => x[0] === nume);
     bate(t ? t[2] : nume);
+  }
+
+  // ----- Copied text (step T4) -----
+  // Nothing is sent by itself: a text goes to the OS only at `Ctrl + V` or a button, and comes only after `Ctrl + C` / `X`
+  // pressed here or a button. Who copied last wins: `osUltimul` = the OS copied after the last text known here;
+  // `plecat` = this page was left since then, so something may have been copied elsewhere.
+  let osUltimul = false, plecat = true, stiutAici = null, ctrlC = -1e9, lipire = 0;
+  const E_COPIERE = /^(Key[CX]|Insert)$/;
+
+  const curat = (t) => t.replace(/\r\n?/g, "\n").replace(/[\u0000-\u0008\u000b-\u001f\u007f-\u009f]/g, "").normalize("NFC");
+  const cate = (t) => { const n = Array.from(t).length; return n === 1 ? "un semn" : `${n} semne`; };
+
+  // What ends goes in the figures for the test.
+  async function cere(job) {
+    const de = performance.now();
+    await ses.schimb.cere(job);
+    tine(cifre.schimb, [job.spre, job.nume || "", job.ok, job.why, job.marime, performance.now() - de]);
+    return job;
+  }
+
+  // The program in the OS has copied something.
+  function copiatInOS() {
+    osUltimul = true;
+    plecat = !document.hasFocus();
+    if (performance.now() - ctrlC < 3000) iaCopiat();
+    else mesaj("în OS s-a copiat ceva nou („Ia din OS” îl aduce aici)");
+  }
+
+  let ultimaCerere = 0;
+  async function iaCopiat() {
+    if (!poate("copiere")) return;
+    const a = ++ultimaCerere, j = await cere({ spre: false });
+    if (a !== ultimaCerere) return; // copied again meanwhile
+    if (!j.ok) return mesaj("textul copiat în OS n-a venit: " + j.why);
+    const t = new TextDecoder().decode(j.octeti);
+    $("clip").value = t;
+    if (!t) return mesaj("în OS nu e niciun text copiat");
+    try {
+      await navigator.clipboard.writeText(t);
+      stiutAici = t;
+      tine(cifre.copiat, performance.now());
+      mesaj(`copiat și aici: ${cate(t)}`);
+    } catch (e) {
+      // Not on a plain http:// address, not without a click in some browsers.
+      mesaj("navigatorul nu mă lasă să copiez singur: apasă „Copiază aici” la Comenzi");
+    }
+  }
+
+  // The button does it even where the browser has no other way.
+  function copiazaAici() {
+    const el = $("clip");
+    if (!el.value) return mesaj("nu e nimic de copiat");
+    el.focus();
+    el.select();
+    if (document.execCommand("copy")) {
+      stiutAici = el.value;
+      mesaj(`copiat aici: ${cate(el.value)}`);
+    } else mesaj("navigatorul nu mă lasă să copiez: ține apăsat pe text și alege „Copiază”");
+  }
+
+  // Puts a text in the OS's clipboard. Answers whether it is there.
+  async function puneCopiat(t) {
+    const octeti = Cripto.utf8(t);
+    if (octeti.length > Ecran.Schimb.TEXT) {
+      mesaj("textul e prea lung (cel mult 256 KB): trimite-l ca fișier");
+      return false;
+    }
+    const j = await cere({ spre: true, octeti });
+    if (j.ok) osUltimul = false;
+    else mesaj("textul n-a ajuns în OS: " + j.why);
+    return j.ok;
+  }
+
+  // `Ctrl + V` in the OS: first the text from here, then the key. What is typed meanwhile waits, else it would come before.
+  function retine() {
+    if (!ses.retinute) ses.retinute = [];
+  }
+
+  function elibereaza(s, lipesc) {
+    const randuri = s.retinute || [];
+    s.retinute = null;
+    // The text is not there: `Ctrl + V` would paste something else.
+    if (!lipesc) for (const stare of [1, 0]) {
+      const i = randuri.findIndex((r) => new RegExp(`^k \\d+ ${stare} (KeyV|Insert) `).test(r));
+      if (i >= 0) randuri.splice(i, 1);
+    }
+    for (const r of randuri) s.rand(r);
+  }
+
+  async function lipesteDeAici(t) {
+    const s = ses;
+    const bine = await puneCopiat(t);
+    if (s === ses && s.retinute) elibereaza(s, bine);
+  }
+
+  // Is this key a paste that needs the text from here? Then the browser is let to give it (its `paste` event).
+  function ePaste(cod, mod) {
+    return (cod === "KeyV" && (mod === 2 || mod === 8)) || (cod === "Insert" && mod === 1);
+  }
+
+  function asteaptaLipirea() {
+    retine();
+    const s = ses;
+    // Nothing copied here, or not a text: the OS pastes what it has.
+    lipire = setTimeout(() => {
+      lipire = 0;
+      if (s === ses && s.retinute) elibereaza(s, true);
+    }, 150);
+  }
+
+  function lipit(ev) {
+    if (!lipire) return;     // a paste in a field of the page
+    ev.preventDefault();
+    clearTimeout(lipire);
+    lipire = 0;
+    const t = curat(ev.clipboardData.getData("text/plain"));
+    // Nothing new here since the OS copied: it pastes its own.
+    if (!t || (osUltimul && (t === stiutAici || !plecat))) return elibereaza(ses, true);
+    stiutAici = t;
+    lipesteDeAici(t);
+  }
+
+  async function puneDinCamp(siLipeste) {
+    const t = curat($("clip").value);
+    if (!t) return mesaj("scrie sau lipește întâi un text în câmp");
+    if (!(await puneCopiat(t))) return;
+    if (!siLipeste) return mesaj("textul e în memoria de copiere a OS-ului");
+    if (!poate("taste")) return;
+    lipeste();
+    lipite.add("ControlLeft");
+    bate("KeyV");
+    mesaj(`lipit în OS: ${cate(t)}`);
+  }
+
+  // ----- Files (step T4) -----
+  let drumuri = [];          // the files sent or taken in this page: jobs, with `fisier` = the one chosen here
+
+  const marimea = (n) => (n < 1000 ? `${n} B` : n < 1e6 ? `${Math.round(n / 1000)} KB` : `${(n / 1e6).toLocaleString("ro-RO", { maximumFractionDigits: 1 })} MB`);
+
+  // A name the OS accepts: one plain name, at most 120 bytes.
+  function numeBun(nume) {
+    nume = nume.normalize("NFC").replace(/[\u0000-\u001f\u007f-\u009f/\\:*?"<>|]/g, "_").replace(/^[. ]+/, "_").replace(/[. ]+$/, "") || "fisier";
+    const punct = nume.lastIndexOf("."), coada = punct > 0 && nume.length - punct <= 16 ? nume.slice(punct) : "";
+    let cap = Array.from(nume.slice(0, nume.length - coada.length));
+    while (Cripto.utf8(cap.join("") + coada).length > 120) cap.pop();
+    return cap.join("") + coada;
+  }
+
+  async function trimiteFisier(fisier) {
+    if (!poate("fisiere")) return mesaj("fișierele merg doar cu control");
+    if (fisier.size > Ecran.Schimb.FISIER) return mesaj(`„${fisier.name}” e prea mare (cel mult 64 MB)`);
+    const j = { spre: true, nume: numeBun(fisier.name), fisier };
+    try {
+      j.octeti = new Uint8Array(await fisier.arrayBuffer());
+    } catch (e) {
+      return mesaj(`„${fisier.name}” nu se poate citi (e un dosar?)`);
+    }
+    if (!poate("fisiere")) return mesaj("fișierele merg doar cu control");
+    drum(j, () => trimiteFisier(fisier));
+    await cere(j);
+    j.octeti = null;
+    if (j.ok) j.nume = j.numeOS || j.nume;
+    mesaj(j.ok ? `trimis în OS: ${j.nume}` : `„${j.nume}” n-a ajuns în OS: ${j.why}`);
+    aratDrumuri();
+    if (j.ok && !$("dosar").hidden) aratDosar();
+  }
+
+  async function iaFisier(nume) {
+    if (!poate("fisiere")) return;
+    const j = { spre: false, nume };
+    drum(j, () => iaFisier(nume));
+    await cere(j);
+    if (j.ok) {
+      const a = document.createElement("a");
+      // Never opened by the browser, whatever it is: only saved.
+      a.href = URL.createObjectURL(new Blob([j.octeti], { type: "application/octet-stream" }));
+      a.download = nume;
+      a.click();
+      setTimeout(() => URL.revokeObjectURL(a.href), 60000);
+    }
+    j.octeti = null;
+    mesaj(j.ok ? `luat din OS: ${nume}` : `„${nume}” n-a venit: ${j.why}`);
+    aratDrumuri();
+  }
+
+  // One more in the list; the oldest finished ones go.
+  function drum(j, dinNou) {
+    j.dinNou = dinNou;
+    j.de = 0;
+    drumuri = drumuri.filter((d) => !(d.gata && d.why && d.nume === j.nume && d.spre === j.spre)).slice(0, 7);
+    drumuri.unshift(j);        // the newest on top
+    aratDrumuri();
+  }
+
+  function buton(text, face) {
+    const b = document.createElement("button");
+    b.textContent = text;
+    b.onclick = face;
+    return b;
+  }
+
+  function aratDrumuri() {
+    const ul = $("drumuri");
+    if ($("r-fisiere").hidden) return;
+    const acum = performance.now();
+    drumuri.forEach((j, i) => {
+      let li = ul.children[i];
+      const gata = j.ok || !!j.why;
+      if (!li || li.job !== j || li.gata !== gata) {
+        const nou = document.createElement("li");
+        Object.assign(nou, { job: j, gata });
+        nou.append(document.createElement("span"));
+        if (!gata) nou.append(buton("Oprește", () => ses && ses.schimb.lasa(j, "oprit de tine")));
+        else if (!j.ok) nou.append(buton("Din nou", j.dinNou));
+        if (li) li.replaceWith(nou);
+        else ul.append(nou);
+        li = nou;
+      }
+      if (!j.de && j.la) j.de = acum;
+      const facut = j.spre ? j.ajuns : j.la;
+      const viteza = j.de && acum - j.de > 500 && !gata ? ` · ${marimea((facut * 1000) / (acum - j.de))}/s` : "";
+      const cum = j.ok ? `gata, ${marimea(j.marime)}` : j.why ? j.why : j.id && j.marime ? `${Math.floor((100 * facut) / j.marime)} % din ${marimea(j.marime)}${viteza}` : "așteaptă";
+      const t = `${j.spre ? "↑" : "↓"} ${cum} · ${j.nume}`;
+      if (li.firstChild.textContent !== t) li.firstChild.textContent = t;
+    });
+    while (ul.children.length > drumuri.length) ul.lastChild.remove();
+  }
+
+  async function aratDosar() {
+    const lista = await ses.schimb.lista();
+    if (!lista) return mesaj("lista fișierelor n-a venit");
+    $("dosar").replaceChildren(...lista.map(([nume, n]) => {
+      const li = document.createElement("li"), span = document.createElement("span");
+      span.textContent = `${nume} · ${marimea(n)}`;
+      span.title = nume;
+      li.append(span, buton("Ia", () => iaFisier(nume)));
+      return li;
+    }));
+    if (!lista.length) $("dosar").textContent = "Dosarul telecomenzii din OS e gol.";
+  }
+
+  function trage(ev) {
+    if (!ev.dataTransfer || !ev.dataTransfer.types.includes("Files")) return;
+    ev.preventDefault();     // else the browser would open the file in place of this page
+    const da = poate("fisiere");
+    ev.dataTransfer.dropEffect = da ? "copy" : "none";
+    document.body.classList.toggle("aduce", da && ev.type === "dragover");
+    if (ev.type !== "drop") return;
+    for (const f of ev.dataTransfer.files) trimiteFisier(f);
   }
 
   // ----- The phone's keyboard (step T3) -----
@@ -1769,7 +2261,9 @@ if (typeof document !== "undefined") (() => {
       }
       return;
     }
-    ev.preventDefault();
+    const paste = !ev.repeat && !lipite.size && poate("copiere") && !ses.retinute && ePaste(ev.code === "Insert" ? "Insert" : talmaceste(ev, mod).cod, mod);
+    // The browser gives what is copied here only if it may do its own paste.
+    if (!paste) ev.preventDefault();
     // The way out for who has only a keyboard.
     if (ev.code === "Home" && (mod & 6) === 6) {
       ridica();
@@ -1789,6 +2283,8 @@ if (typeof document !== "undefined") (() => {
       }
       jos.set(ev.code, cod);
     }
+    if (paste) asteaptaLipirea();
+    if (mod & 10 && E_COPIERE.test(cod)) ctrlC = performance.now();
     const n = text ? ses.intrare("t", text) : ses.intrare("k", `1 ${cod} ${mod}`);
     if (n) asteapta.push([n, performance.now(), cifre.taste]);
   }
@@ -1915,6 +2411,8 @@ if (typeof document !== "undefined") (() => {
     document.addEventListener("visibilitychange", treaz);
     window.addEventListener("online", treaz);
     setInterval(secunda, 1000);
+    setInterval(masoara, 250);
+    setInterval(aratDrumuri, 500);
     $("b-text").onclick = scrie;
     $("text").onkeydown = (e) => {
       if (e.key === "Enter") {
@@ -1954,6 +2452,24 @@ if (typeof document !== "undefined") (() => {
       };
       $("lipite").appendChild(b);
     }
+    $("b-ia").onclick = iaCopiat;
+    $("b-aici").onclick = copiazaAici;
+    $("b-pune").onclick = () => puneDinCamp(false);
+    $("b-lipeste").onclick = () => puneDinCamp(true);
+    document.addEventListener("paste", lipit);
+    document.addEventListener("copy", () => { osUltimul = false; }); // a field of the page
+    window.addEventListener("blur", () => { plecat = true; });
+    $("b-trimite").onclick = () => $("alege").click();
+    $("alege").onchange = () => {
+      for (const f of $("alege").files) trimiteFisier(f);
+      $("alege").value = "";
+    };
+    $("b-dosar").onclick = () => {
+      $("dosar").hidden = !$("dosar").hidden;
+      $("b-dosar").setAttribute("aria-expanded", String(!$("dosar").hidden));
+      if (!$("dosar").hidden) aratDosar();
+    };
+    for (const fel of ["dragover", "dragleave", "drop"]) window.addEventListener(fel, trage);
     document.addEventListener("keydown", tastaJos);
     document.addEventListener("keyup", tastaSus);
     window.addEventListener("blur", ridica);

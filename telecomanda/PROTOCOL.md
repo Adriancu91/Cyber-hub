@@ -3,11 +3,11 @@
 **Scris de:** sesiunea `telecomanda`, 24 dec 2026. Numerele de aici sunt fixe: o schimbare = versiunea 2.
 **Pe ce stă:** pe plicul „CYBER-ECRAN 1” care există deja în OS, în releu și în pagina de telefon (`TEREN.md` §1): aceleași salut, criptare și lungimi. Versiunea 1 adaugă **un cadru nou (`CEC3`)**, **mouse și taste adevărate** și **frâna pentru legături lente**.
 Confirmat de centru pe 24 dec, 03:01 (`COADA.md`).
-**Ce e probat, în SIMULARE:** cadrul `CEC3` (§3) cu `codec/`; de la T0-d și salutul (§2), frâna (§5), semnul de viață, `MOD` și rândurile `m`, `k`, `t` cu pagina și OS-ul de probă (`simulator/`); de la T1 și reluarea (§6); de la T2 tot §4, cu `intrari/`. Rândurile marcate **[T0-d]**, **[T1]**, **[T2]**, **[T3]** sunt lămuriri adăugate atunci; niciun număr nu s-a schimbat.
+**Ce e probat, în SIMULARE:** cadrul `CEC3` (§3) cu `codec/`; de la T0-d și salutul (§2), frâna (§5), semnul de viață, `MOD` și rândurile `m`, `k`, `t` cu pagina și OS-ul de probă (`simulator/`); de la T1 și reluarea (§6); de la T2 tot §4, cu `intrari/`; de la T4 §10, cu `schimb/`. Rândurile marcate **[T0-d]**, **[T1]**, **[T2]**, **[T3]**, **[T4]** sunt lămuriri adăugate atunci; niciun număr nu s-a schimbat.
 
 ## 1. Plicul (neschimbat)
-- OS → pagină: **mesaje** = 4 octeți lungime (little-endian) + corp. Primii 4 octeți ai corpului spun felul: `TXT `, `CEC2`, `HSH `, `CLP `, `FIS `, `FIB ` (de azi) și cele noi: `SAL `, `CEC3`, `MOD `, `VIU `, `CUR `.
-- Pagină → OS: **rânduri** de text UTF-8 terminate cu `\n`, cel mult 512 octeți (în afară de `bucata`, ca azi).
+- OS → pagină: **mesaje** = 4 octeți lungime (little-endian) + corp. Primii 4 octeți ai corpului spun felul: `TXT `, `CEC2`, `HSH `, `CLP `, `FIS `, `FIB ` (de azi) și cele noi: `SAL `, `CEC3`, `MOD `, `VIU `, `CUR `, iar pentru §10 `COP `, `INC `, `BUC `, `SUM `, `PRI `, `GTA `, `NUA `, `LIS `.
+- Pagină → OS: **rânduri** de text UTF-8 terminate cu `\n`, cel mult 512 octeți (în afară de `bucata`, ca azi, și de rândul `b` din §10: cel mult 4096).
 - Toate numerele din cadre sunt little-endian. Culorile se scriu `R G B`, câte un octet.
 
 ## 2. Salutul cu versiune
@@ -123,6 +123,8 @@ Pagina trimite cel mult 60 de mișcări pe secundă; schimbările de butoane ple
 - Tastatura telefonului nu spune taste, ci schimbă un text. Pagina trimite ce s-a schimbat: ce a dispărut ca `k` `Backspace`, câte unul pe semn, ce a apărut ca `t`, rândul nou ca `k` `Enter`. Un cuvânt corectat vine deci ca mai multe `Backspace`, apoi `t`: într-un program în care `Backspace` nu șterge semnul dinainte, corectura iese greșit.
 
 ## 5. Ritmul și frâna
+- **[T4]** Pagina cere singură `ritm 15 <octeți>` după legătură, între 8192 și 65536: vrea ca un mesaj să nu stea la rând mai mult de ~60 ms. Află cât stă din `viu` (§6), trimis atunci de cel mult 4 ori pe secundă. Un plafon pus de OS nu lungește rândul, deci nu micșorează cadrele. Pentru OS nu e nimic nou de făcut: `ritm` și `viu` erau deja.
+- **[T4]** Când bugetul taie un cadru, OS-ul trimite întâi bucățile de lângă locul unde omul tocmai a apăsat sau a scris (`Encoder::look_at`, 300 ms după faptă). Forma cadrului nu se schimbă.
 - `primit <numărul cadrului>` — pagina îl trimite după ce a desenat cadrul. OS-ul ține **cel mult 2 cadre neconfirmate**; cât așteaptă, nu face altele, deci pagina primește mereu imaginea cea mai nouă, nu un șir vechi.
   - **[T0-d]** `primit N` confirmă toate cadrele până la N. Un cadru pe care pagina nu l-a putut folosi e confirmat și el, după `cadru-intreg`, ca OS-ul să nu rămână pe loc.
   - **[T0-d]** O pagină ascunsă (alt tab, telefon blocat) nu desenează, deci nu confirmă: OS-ul se oprește singur după 2 cadre.
@@ -131,7 +133,7 @@ Pagina trimite cel mult 60 de mișcări pe secundă; schimbările de butoane ple
 - `cadru-intreg` — pagina și-a pierdut copia. `verifica` și răspunsul `HSH ` rămân ca azi. **[T0-d]** Cu `CEC3`, `HSH ` duce numărul ultimului cadru trimis și suma ecranului pe care pagina trebuie să-l aibă după el, și când bugetul l-a tăiat (`Encoder::sent`).
 
 ## 6. Semnul de viață și reluarea
-- Pagina trimite `viu <n>` la 10 s; OS-ul răspunde `VIU <n>`.
+- Pagina trimite `viu <n>` la 10 s (**[T4]** mai des cât trimite sau primește mult, §5); OS-ul răspunde `VIU <n>` pe loc.
 - Pagina fără niciun mesaj de 25 s socotește legătura căzută și o reia după 1, 2, 4, 8, apoi din 15 în 15 s.
 - OS-ul fără niciun rând de 30 s închide sesiunea și ridică tot ce era apăsat.
 - După reluare: salutul din nou, apoi cadru întreg.
@@ -148,4 +150,54 @@ Pagina trimite cel mult 60 de mișcări pe secundă; schimbările de butoane ple
 `CUR ` + u16 x + u16 y + u8 (1 = se vede). Atunci cadrele nu mai au săgeata, iar pagina o desenează singură, fără să aștepte rețeaua.
 
 ## 9. Ce nu intră în versiunea 1
-Sunetul, mai multe ecrane, poze cu pierderi (hotărârea la T4, după măsurători), DEFLATE (nu e nevoie: `codec/README.md`).
+Sunetul, mai multe ecrane, DEFLATE (nu e nevoie: `codec/README.md`), poze cu pierderi (**[T4]** nu e nevoie: proba C10, `simulator/README.md`), reluarea unui fișier de la mijloc.
+
+## 10. Text copiat și fișiere [T4]
+Doar dacă OS-ul a spus la salut `copiere` (textul) sau `fisiere`, și doar în `MOD control`; altfel `TXT REFUZAT: …`. Partea OS-ului e gata scrisă: `schimb/` (Rust, `no_std + alloc`). Rândurile au nume noi, ca să nu se încurce cu cele de azi (`copiaza`, `lipeste`, `primeste`, `trimite`, `bucata`).
+
+### 10.1 Regulile
+- **Numărul** (`<id>`, u32) îl alege pagina și crește la fiecare lucru nou, în orice sens. Un număr care nu crește = rând greșit.
+- În fiecare sens merg deodată cel mult **un text și un fișier**; restul așteaptă în pagină.
+- **Mărimi:** text ≤ 262 144 de octeți UTF-8, cu `\n` și tab, fără alte semne de control; fișier ≤ 67 108 864 de octeți.
+- **Fișierele stau într-un singur dosar al OS-ului**, al telecomenzii. Un nume e doar un nume, niciodată o cale: 1–120 de octeți, fără `/ \ : * ? " < > |` și fără semne de control, nu începe cu punct sau spațiu, nu se termină cu ele.
+- **Nimic nu se scrie peste un fișier vechi:** OS-ul pune `nume (2).txt` și spune numele ales. Un fișier apare în dosar abia când e întreg.
+- **Suma** = FNV-1a pe 64 de biți peste toți octeții, 16 cifre hexazecimale mici. Păzește de greșeli; de schimbări pe drum păzește criptarea.
+- La `lasa`, la ieșirea din control și la capătul sesiunii, ce era pe drum se oprește și fișierul început se șterge, fără răspuns.
+- Un rând pentru un număr care s-a încheiat se trece cu vederea: era deja pe drum.
+
+### 10.2 Rândurile paginii
+| Rândul | Ce | Răspunsul |
+|---|---|---|
+| `pune <id> text <octeți>` | vine un text pentru memoria de copiere | `PRI <id> 0` |
+| `pune <id> fisier <octeți> <nume>` | vine un fișier | `PRI <id> 0` |
+| `b <id> <loc> <base64>` | octeții de la `loc`, cel mult 3000 (RFC 4648 §4, cu `=`) | `PRI <id> <câți are>` |
+| `capat <id> <suma>` | atât a fost | `GTA <id>` la text, `GTA <id> <nume>` la fișier |
+| `ia <id> text` / `ia <id> fisier <nume>` | cere textul copiat în OS / un fișier | `INC <id> <octeți>` |
+| `pana <id> <loc>` | pagina are loc până la octetul `loc` | `BUC …`, apoi `SUM …` |
+| `lasa <id>` | oprește | — |
+| `lista` | ce e în dosar | `LIS ` |
+
+### 10.3 Mesajele OS-ului
+| Mesajul | Ce |
+|---|---|
+| `BUC ` + u32 id + u32 loc + octeții | o bucată, cel mult 4080 de octeți; niciodată peste ultimul `pana` |
+| `SUM <id> <suma>` | s-a trimis tot |
+| `NUA <id> <de ce>` | nu se poate; lucrul s-a încheiat |
+| `LIS ` + rânduri `<octeți> <nume>\n` | cel mult 500 de fișiere, cele mai noi sus |
+| `COP ` | un program din OS a copiat ceva nou. Nu spune ce: pagina cere textul doar dacă omul a apăsat aici Ctrl + C sau X, ori „Ia din OS” |
+
+Pagina nu așteaptă `PRI <id> 0` ca să trimită. **Ritmul îl ține pagina în ambele sensuri:** la trimis, după `PRI`; la luat, prin `pana`. OS-ul trimite câte **o** bucată între două cadre, deci imaginea nu stă după fișier.
+
+### 10.4 Lipirea
+La Ctrl + V, pagina trimite întâi textul de aici, așteaptă `GTA`, apoi trimite tasta; ce se tastează între timp vine după. Dacă textul n-a ajuns, tasta nu mai pleacă. Dacă ultimul a copiat OS-ul, pleacă doar tasta.
+
+### 10.5 Exemplu (proba `the_examples_in_the_document`)
+Un fișier de 5 octeți trimis, apoi luat înapoi:
+```
+pune 1 fisier 5 notă.txt      →  PRI 1 0
+b 1 0 c2FsdXQ=                →  PRI 1 5
+capat 1 bb1c3a0d8ee1950e      →  GTA 1 notă.txt
+ia 2 fisier notă.txt          →  INC 2 5
+pana 2 5                      →  BUC  02 00 00 00  00 00 00 00  "salut"
+                                 SUM 2 bb1c3a0d8ee1950e
+```

@@ -11,9 +11,14 @@ name = "cyber_telecomanda_intrari"
 version = "0.1.0"
 
 [[package]]
+name = "cyber_telecomanda_schimb"
+version = "0.1.0"
+
+[[package]]
 name = "simulator"
 version = "0.1.0"
 dependencies = [
  "cyber_telecomanda",
  "cyber_telecomanda_intrari",
+ "cyber_telecomanda_schimb",
 ]

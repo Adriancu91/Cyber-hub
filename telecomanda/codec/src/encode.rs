@@ -30,6 +30,10 @@ pub struct Encoder {
     key: bool,
     /// The tile to start from (after a frame cut by its budget: where it stopped, so no part of the screen starves).
     from: usize,
+    /// The place the user looks at now, for the next frame only.
+    look: Option<(usize, usize)>,
+    /// The budget ended inside that place: the next frame goes on with the rest of the screen.
+    held: bool,
 }
 
 /// A rectangle: x, y, one past the right, one past the bottom.
@@ -41,12 +45,19 @@ impl Encoder {
         if w == 0 || h == 0 || w > MAX_SIDE || h > MAX_SIDE {
             return Err(Error::Bounds);
         }
-        Ok(Encoder { w, h, sent: vec![0; w * h], number: 0, key: true, from: 0 })
+        Ok(Encoder { w, h, sent: vec![0; w * h], number: 0, key: true, from: 0, look: None, held: false })
     }
 
     /// The next frame is a whole one (a new viewer, or one that lost its copy).
     pub fn reset(&mut self) {
         self.key = true;
+    }
+
+    /// In the next frame the tiles around (x, y) go first: where the user has just clicked or writes. It matters only when
+    /// the budget cuts the frame. For one frame; and a film under the mouse gets at most every second one, so that it does
+    /// not hold back the rest of the screen.
+    pub fn look_at(&mut self, x: usize, y: usize) {
+        self.look = Some((x / TILE, y / TILE));
     }
 
     /// The number of the last frame.
@@ -98,10 +109,15 @@ impl Encoder {
 
         let cols = w.div_ceil(TILE);
         let first = changed.partition_point(|&(at, _)| at < self.from);
+        changed.rotate_left(first);
+        // Around the place looked at: its tile, then the eight others.
+        let look = self.look.take().filter(|_| !self.held);
+        let far = |at: usize| look.map_or(2, |(x, y)| (at % cols).abs_diff(x).max((at / cols).abs_diff(y)).min(2));
+        changed.sort_by_key(|&(at, _)| far(at));
         let mut tiles = 0;
         let mut cut = None;
         let mut part = Vec::with_capacity(TILE * TILE);
-        for &(at, (x0, y0, x1, y1)) in changed[first..].iter().chain(&changed[..first]) {
+        for &(at, (x0, y0, x1, y1)) in &changed {
             if budget > 0 && tiles > 0 && out.len() >= budget {
                 cut = Some(at);
                 break;
@@ -123,7 +139,10 @@ impl Encoder {
             out[kind_at] = tile::encode(&part, x1 - x0, out) | if whole { 0 } else { PART };
             tiles += 1;
         }
-        self.from = cut.unwrap_or(0);
+        self.held = cut.is_some_and(|at| far(at) < 2);
+        if !self.held {
+            self.from = cut.unwrap_or(0);
+        }
         self.key = false;
         self.number = self.number.wrapping_add(1);
 

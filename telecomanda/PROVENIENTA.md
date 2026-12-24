@@ -19,5 +19,7 @@ Tot codul din `telecomanda/` e scris de la zero de sesiunea `telecomanda`. Făr�
 | Pagina, mouse-ul și tastele (T2) | W3C „Pointer Events” (butoane apăsate împreună, urmărirea în afara imaginii), „UI Events” (`code`, `key`, AltGraph, rotița), HTML (`beforeunload`), WICG „Keyboard Lock” |
 | Pagina, degetele (T3) | W3C „Pointer Events” (`touch-action`, primul deget, gestul luat de sistem), „CSSOM View” (`visualViewport`), „Vibration API”; gesturile sunt cele obișnuite, socotite aici |
 | Pagina, tastatura telefonului (T3) | W3C „UI Events” (compunerea textului), „Input Events”; deosebirea dintre textul vechi și cel nou, scrisă aici |
+| Textul copiat și fișierele (`schimb/` și pagina, T4) | după `PROTOCOL.md` §10, gândit aici; RFC 4648 §4 (base64), FNV-1a pe 64 de biți; W3C „Clipboard API and events”, „File API”, HTML (`download`, tragerea fișierelor) |
+| Mărimea cadrelor după legătură (T4) | gândită aici; ideea (se măsoară cât stă un mesaj la rând, față de legătura goală) e veche și publică, de exemplu RFC 6817 |
 | Proba cu telefonul imitat | protocolul de depanare al navigatorului (degete, compunere), doar pentru probă |
 | Proba cu taste adevărate | extensia XTEST a ecranului X11 (biblioteca din sistem, doar pentru probă) |
