@@ -98,3 +98,9 @@ Q-1…Q-8: GATA. Q-9 ESUAT, Q-10 rămas PORNIT (au rulat pe os-786 de pe Kingsto
 - Q-24 · cand-801n · lista
   ceas 60
   test-placa --ram-vram --p-comun
+
+- Q-25 · cand-801n · lista
+  ceas 30
+  test-placa --baza --pas-q8-adunare-2 --viteza-513 --lot-513 6 --pasi-513 200 --rata-kronos --start-pachet --adunare-loturi-4 --ferestre-pachet
+  test-placa --baza --pas-q8-adunare-2 --viteza-513 --lot-513 6 --pasi-513 200 --rata-kronos --start-pachet --adunare-loturi-4 --ferestre-pachet --zone-comune
+  test-placa --baza --pas-q8-adunare-2 --viteza-513 --lot-513 6 --pasi-513 200 --rata-kronos --start-pachet --adunare-loturi-4 --ferestre-pachet --zone-comune --greutati-o-data
