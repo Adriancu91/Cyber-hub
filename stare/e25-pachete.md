@@ -1,6 +1,6 @@
 GATA
 # Stare: e25-pachete (pachetul de antrenare Kronos, lanțul din fața lui și cititoarele bibliotecii, fără Python și fără Windows)
-**Actualizat:** 2026-12-24 17:58 (ora României) · a cincisprezecea sesiune (nota centrului 24 dec 16:22). Totul e SIMULARE pe procesor.
+**Actualizat:** 2026-12-24 17:36 (ora României) · a cincisprezecea sesiune (nota centrului 24 dec 16:22). Totul e SIMULARE pe procesor.
 
 ## Ce e predat și unde (`echipa-25/e25-pachete/`, crate-ul `pachet_kronos/`)
 - Rundele 1–14: pachetul, lanțul W2, `wiki_nou`, `bz2`, `xml_wiki`, `wikitext`, `a2`, `discutii`, `bpe`, `numara(_taiat)`, `parquet`, `zstd`, `verifica_noapte`, `aduna_pachet`, `c4` (README.md, FORMAT.md).

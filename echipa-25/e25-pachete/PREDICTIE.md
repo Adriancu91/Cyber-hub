@@ -742,7 +742,9 @@ din uneltele obișnuite ale sistemului (`bzip2` 1.0.8, `xml.etree` din Python 3.
   o greșeală a uneltei; în pachetul bun al probelor am scos spațiul, iar cazul cu spațiu a devenit o stricare a probei.
   Rulările adevărate ale lui Kronos (`plan/coada.md`, `docs/preinregistrari/`) au amestecul fără spații.
 
-## Runda a cincisprezecea (nota centrului 24 dec 16:22), scrisă înainte de rulări, 24 dec 17:20
+## Runda a cincisprezecea (nota centrului 24 dec 16:22), scrisă înainte de rulări, 24 dec ~17:12
+(Orele din titlurile rundei acesteia sunt îndreptate după orele fișierelor și ale commit-urilor: la prima scriere le-am pus
+estimate, greșit. Ordinea „predicție → rulare → rezultat” e cea adevărată.)
 ### (1) `categorii` + `raft`
 - Proba mică (arhiva scrisă de mine, `tests/categorii.rs`): așteptările scrise în test înaintea rulării; cred că pică 1–3
   cazuri la prima rulare (adâncimea acoladelor în formate, `<onlyinclude>`), toate greșeli de cod, nu de așteptare.
@@ -750,19 +752,19 @@ din uneltele obișnuite ale sistemului (`bzip2` 1.0.8, `xml.etree` din Python 3.
   fără nicio categorie scrisă: **2–5 %**; după categoriile puse de formate: **1–3 %** rămân fără nimic. Categoriile din
   formate: le primesc **30–50 %** dintre articole (cioturile și casetele). Timpul: **3–6 minute**, memoria sub 2 GB.
 
-### Rezultatul (1), scris după rulare, 24 dec 17:35
+### Rezultatul (1), scris după rulare, 24 dec ~17:17
 - Proba mică: **1 caz picat din 5** la prima rulare (un format cu numele `X` luat drept cuvânt magic: regula „doar litere mari”
   era greșită; am pus lista publică a cuvintelor magice). În interval (1–3).
 - Arhiva întreagă (MĂSURAT): **551.002** articole ✓; fără categorie scrisă **15.679 = 2,85 %** ✓ (2–5 %); fără nicio
   categorie nici după formate **9.076 = 1,65 %** ✓ (1–3 %); primesc categorii din formate **362.865 = 65,9 %** ✗ (prezisesem
   30–50 %: n-am știut că `{{Control de autoritate}}` e pe 220.079 de articole). Timp **158 s** ✗ (prezisesem 3–6 min: a mers mai repede); RAM **268 MB** ✓ (sub 2 GB).
 
-### (2) `texte_vechi` (Wikisursă), scrisă înainte de rulare, 24 dec 17:36
+### (2) `texte_vechi` (Wikisursă), scrisă înainte de rulare, 24 dec ~17:18
 - Arhiva rowikisource 1 dec 2026: ~14.900 de pagini principale (măsurat cu `grep` la explorare: 14.863 fără redirecționări).
   Cred că se iau **60–75 %**; cele mai multe scoase: textele cu pagini scanate necorectate (5.499 din 10.065 pagini scanate
   au calitatea 1) și cuprinsurile. Textul luat: **80–150 MB**. Proba de 30 citită cu ochii: **≥ 27 curate**.
 
-### Rezultatul (2), scris după rulare, 24 dec 17:40
+### Rezultatul (2), scris după rulare, 24 dec ~17:23
 - Luate **12.689 din 14.863 = 85 %** ✗ (prezisesem 60–75 %: textele cu pagini scanate necorectate sunt doar 430; cele mai
   multe pagini necorectate nu sunt cerute de niciun text). Text luat: **138,9 MB** ✓ la margine (80–150). Scoase, mai ales:
   **848 de texte ale autorilor încă sub drepturi** (pagina `Autor:` are `{{Copyvio|an}}`; regulă adăugată după ce am văzut
@@ -771,14 +773,14 @@ din uneltele obișnuite ale sistemului (`bzip2` 1.0.8, `xml.etree` din Python 3.
   ✗ (prezisesem ≥ 27): 1 în franceză, 3 cu rânduri rupte în mijlocul frazei (textul copiat rând cu rând din carte). Două
   aveau semne de scanare (`¬`, cratima moale): regula 6 le scoate acum; după ea, cele două sunt curate (recitite).
 
-### (3) proverbe și dicționar, scrisă înainte de rulare, 24 dec 17:42
+### (3) proverbe și dicționar, scrisă înainte de rulare, 24 dec ~17:24
 - Proverbe (rowikiquote 1 dec 2026, 24 de pagini în categoria „Proverbe”): „Proverbe românești” **1.100–1.400** de
   proverbe; toate paginile **1.800–2.500**; cu explicație în paranteză: **30–50 %** dintre cele românești.
 - Dicționar (rowiktionary 1 dec 2026): 98.215 pagini cu secțiune română (măsurat la explorare). Cu cel puțin o definiție
   scrisă (nu de formă): **50.000–65.000**; definiții scrise **85.000–100.000**; exemple **4.000–6.000**; definiții de formă
   scoase **30.000–40.000**. Intrări cu „DEX” la referințe: **cel puțin jumătate** (le-am văzut des la explorare).
 
-### Rezultatul (3), scris după rulare, 24 dec 17:55
+### Rezultatul (3), scris după rulare, 24 dec ~17:30
 - Teste: toate din prima (4 / 4).
 - Proverbe: „Proverbe românești” **1.145** ✓ (1.100–1.400); toate paginile **1.894** ✓ (1.800–2.500); cu explicație
   **501 / 1.145 = 43,8 %** ✓ (30–50 %). Proba de 30 citită: 30 curate.
