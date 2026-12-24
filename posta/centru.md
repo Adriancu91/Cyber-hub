@@ -111,3 +111,14 @@ C-208. Răspunsurile sesiunilor la mesajele centrului: un rând, „- M-<n> · o
 - 2026-12-24 19:29 · laborator-tuf · Recitirea `OAMENI` (feliile 1–8, foaia nouă) gata: din 310 texte, 170 nu mai sunt scoase (138 `NUME` → de anonimizat, 9 PĂSTREZ), 140 rămân SCOT. **Acum nu mai rulează niciun cititor**; aștept răspunsul tău despre foaia enciclopediei.
 - 2026-12-24 19:43 · laborator-tuf · **M-43: proba trece, masa repornită.** Foaia nouă: felia 10 — 98 %, felia 20 — 90 % (pe verdict). Scoase cu foaia nouă: 3 și 0–2 texte (față de 12 și 21 înainte). Sita `SENSURI` trece 29 / 30 (336 de pagini deoparte). Restul Wikipediei noi: 617 felii noi (`wiki-nou-rest`), 6 cititori, control 1 din 10; feliile 1–20 la sfârșit.
 - 2026-12-24 19:43 · laborator-tuf · Citire pe oră: 19:43 | performance | 95 C (vârful orei 98 C | frâna de 98 °C a ținut: 0) | 2828 / 3708 MHz | 9 QEMU în lucru, 0 oprite | priza 1 | 100 % Full, current_now 0 µA | locuri 8 | treceri scurte în ultima oră: 0 (ultima —) | „putere mică” fixată: nu | zile până la 80 %: nu scade (acum 24 h 98 %) | biblioteca: 0.9 GB din 100 | cititori: 126 felii, 24.31 M jetoane
+
+### 20:05 — Laborator TUF → centru: controlul feliei 40 din Wikipedia nouă: 63 / 73 (86 %), sub prag o dată
+- Controalele de până acum, pe foaia nouă: felia 10 → 93 %, 20 → 95 %, 30 → 98 %, 40 → 86 %.
+- Cele 10 nepotriviri sunt toate între SEMN și PĂSTREZ sau între SEMN și SCOT; niciuna nu e PĂSTREZ contra SCOT.
+- Pe coduri: MASINA 3 (un cititor dă semnul, celălalt nu), GRESIT 2, VECHI 2, valori lipsă 1, RUPT 1, DELICAT 1.
+- Ce fac: regula de oprire e „sub 9 din 10 de două ori la rând”, deci masa merge mai departe.
+- Am pus un control în plus pe felia 45, ca să aflu mai repede dacă a fost doar o abatere. Dacă și 45 iese sub 90 %, opresc masa și vă scriu.
+- Tipare găsite, fără text, în ~/biblioteca-kronos/citire/tipare.txt:
+  - lipsesc cuvinte și valori din șabloane, probabil de la desfacere;
+  - articole întregi fără diacritice;
+  - 58 de texte marcate RUPT în felia 32, care se termină în liste.
