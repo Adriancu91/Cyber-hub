@@ -1,0 +1,27 @@
+{
+ "eticheta": "reglaj-v4096-s1-ap0.8-argmax-t1",
+ "set": "reglaj",
+ "vocab": 4096,
+ "samanta_model": 1,
+ "brat": "ap0.8",
+ "regula": [
+  "ap",
+  {
+   "lam0": 0.8
+  }
+ ],
+ "temp": 0.0,
+ "samanta_trageri": 1,
+ "alfa": 4.0,
+ "lambda0": 0.4,
+ "raspunsuri": 100,
+ "simboluri": 96,
+ "ferestre": "i*12, i<100",
+ "sha256_tabel": "4183eb2be287708e1047f94df26901c876cd31251283a006ceb12cf02ba4dfc5",
+ "sha256_iesire": "b561f11f6e8c39b798a8a1ea7f600f5b4a31bd9e0fc6c5b31a17628e29cf953d",
+ "sec": 95.9,
+ "torch": "2.16.0+cpu",
+ "fire": 2,
+ "parte_pasi_cu_memoria": 1.0,
+ "lambda_mediu": 0.5743657608301186
+}

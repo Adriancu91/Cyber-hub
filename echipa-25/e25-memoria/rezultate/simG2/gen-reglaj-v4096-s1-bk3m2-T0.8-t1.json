@@ -1,0 +1,28 @@
+{
+ "eticheta": "reglaj-v4096-s1-bk3m2-T0.8-t1",
+ "set": "reglaj",
+ "vocab": 4096,
+ "samanta_model": 1,
+ "brat": "b:k3m2",
+ "regula": [
+  "b",
+  {
+   "k": 3,
+   "m": 2
+  }
+ ],
+ "temp": 0.8,
+ "samanta_trageri": 1,
+ "alfa": 4.0,
+ "lambda0": 0.4,
+ "raspunsuri": 100,
+ "simboluri": 96,
+ "ferestre": "i*12, i<100",
+ "sha256_tabel": "4183eb2be287708e1047f94df26901c876cd31251283a006ceb12cf02ba4dfc5",
+ "sha256_iesire": "74bd69754624b7396658ad7552ed2a2832ec40e4a04df7190bbb1de7f3723d5e",
+ "sec": 114.9,
+ "torch": "2.16.0+cpu",
+ "fire": 2,
+ "parte_pasi_cu_memoria": 0.9886458333333333,
+ "lambda_mediu": 0.3954583333333947
+}

@@ -1,0 +1,28 @@
+{
+ "eticheta": "reglaj-v4096-s1-bk3m2-argmax-t1",
+ "set": "reglaj",
+ "vocab": 4096,
+ "samanta_model": 1,
+ "brat": "b:k3m2",
+ "regula": [
+  "b",
+  {
+   "k": 3,
+   "m": 2
+  }
+ ],
+ "temp": 0.0,
+ "samanta_trageri": 1,
+ "alfa": 4.0,
+ "lambda0": 0.4,
+ "raspunsuri": 100,
+ "simboluri": 96,
+ "ferestre": "i*12, i<100",
+ "sha256_tabel": "4183eb2be287708e1047f94df26901c876cd31251283a006ceb12cf02ba4dfc5",
+ "sha256_iesire": "0339cbafb9252feb84b14688ae00ec4aa05d9b4f91ab4588d78d61d2108f101a",
+ "sec": 134.5,
+ "torch": "2.16.0+cpu",
+ "fire": 2,
+ "parte_pasi_cu_memoria": 0.9652083333333333,
+ "lambda_mediu": 0.38608333333339256
+}

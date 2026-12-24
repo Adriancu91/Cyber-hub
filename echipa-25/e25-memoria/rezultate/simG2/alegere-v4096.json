@@ -1,0 +1,387 @@
+{
+ "reguli": "simG2/PREDICTIE.md, «Alegerea pe reglaj»",
+ "moduri": {
+  "argmax": {
+   "oprit": {
+    "a1_media_celei_mai_lungi": 7.29,
+    "a2_raspunsuri_peste_12": 3,
+    "b_raspunsuri_cu_repetari": 25
+   },
+   "a34b": {
+    "a1_media_celei_mai_lungi": 16.36,
+    "a2_raspunsuri_peste_12": 65,
+    "b_raspunsuri_cu_repetari": 2
+   },
+   "limite": {
+    "a1_media_celei_mai_lungi": 9.719999999999999,
+    "a2_raspunsuri_peste_12": 5.0,
+    "b_raspunsuri_cu_repetari": 27
+   },
+   "frane": {
+    "a": {
+     "candidati": [
+      {
+       "brat": "ap0.4",
+       "a1_media_celei_mai_lungi": 14.97,
+       "a2_raspunsuri_peste_12": 63,
+       "b_raspunsuri_cu_repetari": 2,
+       "c_potrivite_din_8": 0.53,
+       "parte_pasi_cu_memoria": 1.0,
+       "lambda_mediu": 0.2791251776902708,
+       "castig_scor_reglaj": -0.09239574930649497,
+       "trece": false
+      },
+      {
+       "brat": "ap0.8",
+       "a1_media_celei_mai_lungi": 18.13,
+       "a2_raspunsuri_peste_12": 77,
+       "b_raspunsuri_cu_repetari": 1,
+       "c_potrivite_din_8": 0.55,
+       "parte_pasi_cu_memoria": 1.0,
+       "lambda_mediu": 0.5743657608301186,
+       "castig_scor_reglaj": -0.0774125011422907,
+       "trece": false
+      },
+      {
+       "brat": "at0.3",
+       "a1_media_celei_mai_lungi": 13.33,
+       "a2_raspunsuri_peste_12": 53,
+       "b_raspunsuri_cu_repetari": 5,
+       "c_potrivite_din_8": 0.51,
+       "parte_pasi_cu_memoria": 0.6557291666666667,
+       "lambda_mediu": 0.26229166666669773,
+       "castig_scor_reglaj": -0.07828101553072664,
+       "trece": false
+      },
+      {
+       "brat": "at0.5",
+       "a1_media_celei_mai_lungi": 15.79,
+       "a2_raspunsuri_peste_12": 64,
+       "b_raspunsuri_cu_repetari": 4,
+       "c_potrivite_din_8": 0.54,
+       "parte_pasi_cu_memoria": 0.793125,
+       "lambda_mediu": 0.31725000000004355,
+       "castig_scor_reglaj": -0.08979611099032103,
+       "trece": false
+      }
+     ],
+     "ales": "at0.3",
+     "nota": "NU TRECE nici pe reglaj (ales cel cu a1 cel mai mic)"
+    },
+    "b": {
+     "candidati": [
+      {
+       "brat": "b:k3m1",
+       "a1_media_celei_mai_lungi": 11.58,
+       "a2_raspunsuri_peste_12": 34,
+       "b_raspunsuri_cu_repetari": 3,
+       "c_potrivite_din_8": 0.45,
+       "parte_pasi_cu_memoria": 0.8777083333333333,
+       "lambda_mediu": 0.3510833333333846,
+       "castig_scor_reglaj": null,
+       "trece": false
+      },
+      {
+       "brat": "b:k3m2",
+       "a1_media_celei_mai_lungi": 13.15,
+       "a2_raspunsuri_peste_12": 52,
+       "b_raspunsuri_cu_repetari": 2,
+       "c_potrivite_din_8": 0.52,
+       "parte_pasi_cu_memoria": 0.9652083333333333,
+       "lambda_mediu": 0.38608333333339256,
+       "castig_scor_reglaj": null,
+       "trece": false
+      },
+      {
+       "brat": "b:k3m4",
+       "a1_media_celei_mai_lungi": 14.56,
+       "a2_raspunsuri_peste_12": 64,
+       "b_raspunsuri_cu_repetari": 2,
+       "c_potrivite_din_8": 0.57,
+       "parte_pasi_cu_memoria": 0.9963541666666667,
+       "lambda_mediu": 0.39854166666672874,
+       "castig_scor_reglaj": null,
+       "trece": false
+      },
+      {
+       "brat": "b:k3m8",
+       "a1_media_celei_mai_lungi": 16.36,
+       "a2_raspunsuri_peste_12": 65,
+       "b_raspunsuri_cu_repetari": 2,
+       "c_potrivite_din_8": 0.57,
+       "parte_pasi_cu_memoria": 1.0,
+       "lambda_mediu": 0.40000000000006236,
+       "castig_scor_reglaj": null,
+       "trece": false
+      },
+      {
+       "brat": "b:k4m1",
+       "a1_media_celei_mai_lungi": 11.13,
+       "a2_raspunsuri_peste_12": 33,
+       "b_raspunsuri_cu_repetari": 3,
+       "c_potrivite_din_8": 0.46,
+       "parte_pasi_cu_memoria": 0.8615625,
+       "lambda_mediu": 0.3446250000000498,
+       "castig_scor_reglaj": null,
+       "trece": false
+      },
+      {
+       "brat": "b:k4m2",
+       "a1_media_celei_mai_lungi": 12.82,
+       "a2_raspunsuri_peste_12": 53,
+       "b_raspunsuri_cu_repetari": 4,
+       "c_potrivite_din_8": 0.49,
+       "parte_pasi_cu_memoria": 0.9429166666666666,
+       "lambda_mediu": 0.3771666666667239,
+       "castig_scor_reglaj": null,
+       "trece": false
+      },
+      {
+       "brat": "b:k4m4",
+       "a1_media_celei_mai_lungi": 14.08,
+       "a2_raspunsuri_peste_12": 58,
+       "b_raspunsuri_cu_repetari": 3,
+       "c_potrivite_din_8": 0.52,
+       "parte_pasi_cu_memoria": 0.9903125,
+       "lambda_mediu": 0.3961250000000615,
+       "castig_scor_reglaj": null,
+       "trece": false
+      },
+      {
+       "brat": "b:k4m8",
+       "a1_media_celei_mai_lungi": 15.46,
+       "a2_raspunsuri_peste_12": 65,
+       "b_raspunsuri_cu_repetari": 2,
+       "c_potrivite_din_8": 0.57,
+       "parte_pasi_cu_memoria": 0.9975,
+       "lambda_mediu": 0.39900000000006214,
+       "castig_scor_reglaj": null,
+       "trece": false
+      }
+     ],
+     "ales": "b:k4m1",
+     "nota": "NU TRECE nici pe reglaj (ales cel cu a1 cel mai mic)"
+    },
+    "c": {
+     "candidati": [
+      {
+       "brat": "c3",
+       "a1_media_celei_mai_lungi": 14.61,
+       "a2_raspunsuri_peste_12": 72,
+       "b_raspunsuri_cu_repetari": 4,
+       "c_potrivite_din_8": 0.55,
+       "parte_pasi_cu_memoria": 1.0,
+       "lambda_mediu": 0.40000000000006236,
+       "castig_scor_reglaj": null,
+       "trece": false
+      },
+      {
+       "brat": "c2",
+       "a1_media_celei_mai_lungi": 10.04,
+       "a2_raspunsuri_peste_12": 14,
+       "b_raspunsuri_cu_repetari": 4,
+       "c_potrivite_din_8": 0.41,
+       "parte_pasi_cu_memoria": 1.0,
+       "lambda_mediu": 0.40000000000006236,
+       "castig_scor_reglaj": null,
+       "trece": false
+      }
+     ],
+     "ales": "c2",
+     "nota": "NU TRECE nici pe reglaj (ales cel cu a1 cel mai mic)"
+    }
+   }
+  },
+  "T0.8": {
+   "oprit": {
+    "a1_media_celei_mai_lungi": 6.03,
+    "a2_raspunsuri_peste_12": 3,
+    "b_raspunsuri_cu_repetari": 0
+   },
+   "a34b": {
+    "a1_media_celei_mai_lungi": 7.91,
+    "a2_raspunsuri_peste_12": 5,
+    "b_raspunsuri_cu_repetari": 0
+   },
+   "limite": {
+    "a1_media_celei_mai_lungi": 8.04,
+    "a2_raspunsuri_peste_12": 5.0,
+    "b_raspunsuri_cu_repetari": 2
+   },
+   "frane": {
+    "a": {
+     "candidati": [
+      {
+       "brat": "ap0.4",
+       "a1_media_celei_mai_lungi": 7.64,
+       "a2_raspunsuri_peste_12": 6,
+       "b_raspunsuri_cu_repetari": 1,
+       "c_potrivite_din_8": 0.22,
+       "parte_pasi_cu_memoria": 1.0,
+       "lambda_mediu": 0.30008611220330983,
+       "castig_scor_reglaj": -0.09239574930649497,
+       "trece": false
+      },
+      {
+       "brat": "ap0.8",
+       "a1_media_celei_mai_lungi": 9.42,
+       "a2_raspunsuri_peste_12": 14,
+       "b_raspunsuri_cu_repetari": 0,
+       "c_potrivite_din_8": 0.3,
+       "parte_pasi_cu_memoria": 1.0,
+       "lambda_mediu": 0.6075997311254585,
+       "castig_scor_reglaj": -0.0774125011422907,
+       "trece": false
+      },
+      {
+       "brat": "at0.3",
+       "a1_media_celei_mai_lungi": 7.57,
+       "a2_raspunsuri_peste_12": 3,
+       "b_raspunsuri_cu_repetari": 0,
+       "c_potrivite_din_8": 0.28,
+       "parte_pasi_cu_memoria": 0.739375,
+       "lambda_mediu": 0.2957500000000387,
+       "castig_scor_reglaj": -0.07828101553072664,
+       "trece": true
+      },
+      {
+       "brat": "at0.5",
+       "a1_media_celei_mai_lungi": 8.06,
+       "a2_raspunsuri_peste_12": 5,
+       "b_raspunsuri_cu_repetari": 0,
+       "c_potrivite_din_8": 0.27,
+       "parte_pasi_cu_memoria": 0.8528125,
+       "lambda_mediu": 0.341125000000049,
+       "castig_scor_reglaj": -0.08979611099032103,
+       "trece": false
+      }
+     ],
+     "ales": "at0.3",
+     "nota": "trece pe reglaj"
+    },
+    "b": {
+     "candidati": [
+      {
+       "brat": "b:k3m1",
+       "a1_media_celei_mai_lungi": 7.49,
+       "a2_raspunsuri_peste_12": 4,
+       "b_raspunsuri_cu_repetari": 0,
+       "c_potrivite_din_8": 0.31,
+       "parte_pasi_cu_memoria": 0.9416666666666667,
+       "lambda_mediu": 0.37666666666672377,
+       "castig_scor_reglaj": null,
+       "trece": true
+      },
+      {
+       "brat": "b:k3m2",
+       "a1_media_celei_mai_lungi": 7.67,
+       "a2_raspunsuri_peste_12": 3,
+       "b_raspunsuri_cu_repetari": 0,
+       "c_potrivite_din_8": 0.31,
+       "parte_pasi_cu_memoria": 0.9886458333333333,
+       "lambda_mediu": 0.3954583333333947,
+       "castig_scor_reglaj": null,
+       "trece": true
+      },
+      {
+       "brat": "b:k3m4",
+       "a1_media_celei_mai_lungi": 7.94,
+       "a2_raspunsuri_peste_12": 5,
+       "b_raspunsuri_cu_repetari": 0,
+       "c_potrivite_din_8": 0.31,
+       "parte_pasi_cu_memoria": 0.9989583333333333,
+       "lambda_mediu": 0.39958333333339563,
+       "castig_scor_reglaj": null,
+       "trece": true
+      },
+      {
+       "brat": "b:k3m8",
+       "a1_media_celei_mai_lungi": 7.91,
+       "a2_raspunsuri_peste_12": 5,
+       "b_raspunsuri_cu_repetari": 0,
+       "c_potrivite_din_8": 0.31,
+       "parte_pasi_cu_memoria": 1.0,
+       "lambda_mediu": 0.40000000000006236,
+       "castig_scor_reglaj": null,
+       "trece": true
+      },
+      {
+       "brat": "b:k4m1",
+       "a1_media_celei_mai_lungi": 7.26,
+       "a2_raspunsuri_peste_12": 2,
+       "b_raspunsuri_cu_repetari": 0,
+       "c_potrivite_din_8": 0.28,
+       "parte_pasi_cu_memoria": 0.9603125,
+       "lambda_mediu": 0.3841250000000588,
+       "castig_scor_reglaj": null,
+       "trece": true
+      },
+      {
+       "brat": "b:k4m2",
+       "a1_media_celei_mai_lungi": 7.73,
+       "a2_raspunsuri_peste_12": 3,
+       "b_raspunsuri_cu_repetari": 0,
+       "c_potrivite_din_8": 0.25,
+       "parte_pasi_cu_memoria": 0.9872916666666667,
+       "lambda_mediu": 0.3949166666667279,
+       "castig_scor_reglaj": null,
+       "trece": true
+      },
+      {
+       "brat": "b:k4m4",
+       "a1_media_celei_mai_lungi": 7.86,
+       "a2_raspunsuri_peste_12": 4,
+       "b_raspunsuri_cu_repetari": 0,
+       "c_potrivite_din_8": 0.31,
+       "parte_pasi_cu_memoria": 0.9988541666666667,
+       "lambda_mediu": 0.39954166666672897,
+       "castig_scor_reglaj": null,
+       "trece": true
+      },
+      {
+       "brat": "b:k4m8",
+       "a1_media_celei_mai_lungi": 7.91,
+       "a2_raspunsuri_peste_12": 5,
+       "b_raspunsuri_cu_repetari": 0,
+       "c_potrivite_din_8": 0.31,
+       "parte_pasi_cu_memoria": 1.0,
+       "lambda_mediu": 0.40000000000006236,
+       "castig_scor_reglaj": null,
+       "trece": true
+      }
+     ],
+     "ales": "b:k3m8",
+     "nota": "trece pe reglaj"
+    },
+    "c": {
+     "candidati": [
+      {
+       "brat": "c3",
+       "a1_media_celei_mai_lungi": 7.37,
+       "a2_raspunsuri_peste_12": 2,
+       "b_raspunsuri_cu_repetari": 0,
+       "c_potrivite_din_8": 0.29,
+       "parte_pasi_cu_memoria": 1.0,
+       "lambda_mediu": 0.40000000000006236,
+       "castig_scor_reglaj": null,
+       "trece": true
+      },
+      {
+       "brat": "c2",
+       "a1_media_celei_mai_lungi": 6.78,
+       "a2_raspunsuri_peste_12": 1,
+       "b_raspunsuri_cu_repetari": 0,
+       "c_potrivite_din_8": 0.23,
+       "parte_pasi_cu_memoria": 1.0,
+       "lambda_mediu": 0.40000000000006236,
+       "castig_scor_reglaj": null,
+       "trece": true
+      }
+     ],
+     "ales": "c3",
+     "nota": "trece pe reglaj"
+    }
+   }
+  }
+ }
+}
