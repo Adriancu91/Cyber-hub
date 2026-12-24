@@ -1,1 +1,1 @@
-ocupat · început 2026-12-24 06:25 · sarcina: N3b, B6 partea 184 (CSS: background-position în scurtătură, contain-intrinsic-size, columns — sau pornirea paginii, după măsurătoare) · estimat gata: 08:55
+liber · terminat 2026-12-24 07:52 · următorul pas: N3b, B6 — citirea mai ușoară a corpurilor de funcții la pornire (lot mare, țintă înainte), apoi background-position în scurtătură, corner-shape, offset-path, ::column
