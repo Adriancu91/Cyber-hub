@@ -170,7 +170,7 @@ for s in [int(x) for x in a.seminte.split(",")]:
                                            "parte_din_castig": float((b0[m] - bm[m]).sum() / dif_tot)}
         e["vazut"] = {"castig": float(bm[vaz].sum() / b0[vaz].sum() - 1)}
         e["nevazut"] = {"castig": float(bm[~vaz].sum() / b0[~vaz].sum() - 1)}
-        e["vazut_nevazut_B0_bpb"] = [float(b0[vaz].sum()), float(b0[~vaz].sum())]
+        e["biti_B0_vazut_nevazut"] = [float(b0[vaz].sum()), float(b0[~vaz].sum())]
         r[nume] = e
     rez["seminte"][str(s)] = r
     print(s, json.dumps(r), flush=True)
