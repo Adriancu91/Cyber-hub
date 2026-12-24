@@ -1,0 +1,60 @@
+{
+ "format": "wiki_nou",
+ "versiune": 1,
+ "sursa": "rowiki-latest-pages-articles.xml.bz2",
+ "sha256_sursa": "94929cf0156ff4557458b07cdac36185df4e56d353734d462ff8dd224b5291a2",
+ "desfacere": "pachet_kronos::wikitext v1 (WIKITEXT.md, reguli scrise de e25-pachete)",
+ "licenta": "CC BY-SA 4.0 + GFDL (textul contribuitorilor Wikipedia în română)",
+ "citite": 551002,
+ "in_w2_dupa_id": 441162,
+ "titlu_in_w2": 150,
+ "deoparte": 0,
+ "prea_scurte": 5550,
+ "stricate": 27,
+ "la_fel_ca_in_w2": 0,
+ "duplicate": 0,
+ "atinge_textele_de_ferit": 0,
+ "sedile_inlocuite": 579,
+ "texte_antrenare": 103081,
+ "texte_validare": 1032,
+ "octeti_antrenare": 205225719,
+ "octeti_validare": 1749433,
+ "simboluri_antrenare": 62580603,
+ "simboluri_validare": 543618,
+ "minim_caractere": 300,
+ "fereastra_de_ferit": 50,
+ "ferestre_de_ferit": 0,
+ "intrari": {
+  "articole": [
+   {
+    "nume": "articole.jsonl",
+    "sha256": "2815edc20b614423771c089365284712308022f454d4631d548f47dc73ab9faf",
+    "articole": 551002
+   }
+  ],
+  "w2_id_titlu": [
+   {
+    "nume": "w2_id_titlu.tsv",
+    "sha256": "e8d226b4e32cd75b5eb7c3995b5593cfb08c6f3baaa158f7260ee5f43325e31c",
+    "randuri": 442389
+   }
+  ],
+  "w2_curat": [],
+  "deoparte": [],
+  "ferit": []
+ },
+ "primele_titluri": [
+  "Automobile Dacia",
+  "Ortodoxia răsăriteană",
+  "Destalinizare",
+  "Connex GSM",
+  "Kyokushinkai",
+  "Schröder",
+  "FC Politehnica Iași",
+  "Bursuc",
+  "Octavian",
+  "Uniunea Polono-Lituaniană"
+ ],
+ "sha256_antrenare": "4e5c2b3660a4938ef8d75880eff815f2e94c639c0a9c25ecd148bfb546f3ba6b",
+ "sha256_validare": "69bfcb3aa8857990e702200e7a168b1a1704add19500012f2c7368b094a0d48a"
+}

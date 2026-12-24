@@ -1,0 +1,10 @@
+{
+ "ce_este": "masura_fire: câtă conversație adevărată (răspuns de peste 20 cuvinte, al altcuiva decât cel care a întrebat)",
+ "prag_cuvinte": 20,
+ "tokenizer": true,
+ "toate": {"fire": 9230, "fire_cu_raspuns_lung": 6870, "raspunsuri": 35583, "raspunsuri_lungi": 24199, "raspunsuri_de_la_intrebator": 8324, "cuvinte_intrebare": {"mediana": 42, "p90": 140, "medie": 66.8}, "cuvinte_raspuns": {"mediana": 35, "p90": 141, "medie": 61.7}, "cuvinte_in_firele_cu_raspuns_lung": 3152629, "simboluri_in_firele_cu_raspuns_lung": 5494777},
+ "pana_in_2022": {"fire": 8180, "fire_cu_raspuns_lung": 6076, "raspunsuri": 31259, "raspunsuri_lungi": 21290, "raspunsuri_de_la_intrebator": 7079, "cuvinte_intrebare": {"mediana": 41, "p90": 136, "medie": 65.0}, "cuvinte_raspuns": {"mediana": 35, "p90": 142, "medie": 61.9}, "cuvinte_in_firele_cu_raspuns_lung": 2750344, "simboluri_in_firele_cu_raspuns_lung": 4797487},
+ "fara_an": {"fire": 117, "fire_cu_raspuns_lung": 84, "raspunsuri": 166, "raspunsuri_lungi": 112, "raspunsuri_de_la_intrebator": 0, "cuvinte_intrebare": {"mediana": 31, "p90": 132, "medie": 54.0}, "cuvinte_raspuns": {"mediana": 34, "p90": 132, "medie": 54.4}, "cuvinte_in_firele_cu_raspuns_lung": 13656, "simboluri_in_firele_cu_raspuns_lung": 26452},
+ "oracol": {"fire": 660, "fire_cu_raspuns_lung": 483, "raspunsuri": 2017, "raspunsuri_lungi": 1319, "raspunsuri_de_la_intrebator": 466, "cuvinte_intrebare": {"mediana": 31, "p90": 98, "medie": 48.6}, "cuvinte_raspuns": {"mediana": 31, "p90": 134, "medie": 57.6}, "cuvinte_in_firele_cu_raspuns_lung": 164302, "simboluri_in_firele_cu_raspuns_lung": 296837},
+ "cafenea": {"fire": 8570, "fire_cu_raspuns_lung": 6387, "raspunsuri": 33566, "raspunsuri_lungi": 22880, "raspunsuri_de_la_intrebator": 7858, "cuvinte_intrebare": {"mediana": 43, "p90": 143, "medie": 68.2}, "cuvinte_raspuns": {"mediana": 35, "p90": 142, "medie": 61.9}, "cuvinte_in_firele_cu_raspuns_lung": 2988327, "simboluri_in_firele_cu_raspuns_lung": 5197940}
+}

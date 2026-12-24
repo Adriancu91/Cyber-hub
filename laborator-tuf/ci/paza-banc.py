@@ -14,6 +14,8 @@ Runs by itself, every 5 seconds:
   pause (banc-asteapta.py) for a state of its own after a restart.
 - the emergency brake: the processor above 98 C for a minute -> one slot less (down to 2) from the next pass; a slot
   taken so is given back after an hour without heat, up to the count it had.
+- every hold of the brake goes to ~/laborator-ci/paza-frana.log, more than 3 in an hour = an ALARM (note of 14:40);
+  the peak of each minute goes to ~/laborator-ci/paza-temp.log, for the hourly readings;
 - the slots live in ~/laborator-ci/locuri, which ci-tuf.sh reads at the start of each pass;
 - the log ~/laborator-ci/paza-banc.log (also one line every 10 minutes with the temperature and the state).
 
@@ -38,6 +40,9 @@ WARN_PCT, SAVE_PCT = 80, 50
 OFF_S = 60
 LATCH = CI / "paza-putere-mica"
 DIPS = CI / "paza-baterie.log"
+TEMPS = CI / "paza-temp.log"     # one line a minute: the processor's peak of that minute (the hourly readings use it)
+HOLDS = CI / "paza-frana.log"    # one line each time the 98 C brake held for a minute
+HOLDS_PER_H = 3                  # the centre's note of 24 Dec 14:40: more than 3 holds in an hour -> an ALARM
 ROOTS = ("ci-tuf.sh", "candidat-ceas.sh", "examene/r4/program/aduce.py")
 
 
@@ -229,6 +234,7 @@ def main():
     pct0 = capacity()
     warned = pct0 is not None and pct0 <= WARN_PCT      # a guard restarted under 80 % does not repeat the alarm
     off_since, off_pct, off_told = None, None, False
+    minute_peak, minute_at, holds, holds_told = 0.0, int(time.time() // 60), [], 0.0
     while True:
         time.sleep(TICK)
         now = time.time()
@@ -261,13 +267,28 @@ def main():
                 profile("power-saver")
                 alarm(f"**ALARMĂ {time.strftime('%H:%M')}: bateria {pct} % (≤ {SAVE_PCT} %): am trecut singur pe "
                       f"„putere mică”**, bancul merge mai încet. Rămâne așa până hotărăște Adrian.")
-        # The emergency brake: a minute above the threshold -> one slot less.
+        if c is not None:
+            minute_peak = max(minute_peak, c)
+        if int(now // 60) != minute_at:
+            with TEMPS.open("a", encoding="utf-8") as f:
+                f.write(f"{time.strftime('%Y-%m-%d %H:%M', time.localtime(minute_at * 60))} {minute_peak:.0f}\n")
+            minute_peak, minute_at = 0.0, int(now // 60)
+        # The emergency brake: a minute above the threshold -> one slot less (each hold is counted).
         if c is not None and c > HOT_C:
             hot_since = hot_since or now
-            if now - hot_since >= HOT_S and slots() > MIN_SLOTS:
-                taken += 1
-                set_slots(slots() - 1, f"frana: procesorul peste {HOT_C:g} C de un minut")
+            if now - hot_since >= HOT_S:
+                holds = [t for t in holds if now - t < 3600] + [now]
+                with HOLDS.open("a", encoding="utf-8") as f:
+                    f.write(f"{time.strftime('%Y-%m-%d %H:%M:%S')} frana a tinut, {c:.0f} C, locuri {slots()}\n")
+                if slots() > MIN_SLOTS:
+                    taken += 1
+                    set_slots(slots() - 1, f"frana: procesorul peste {HOT_C:g} C de un minut")
                 hot_since, last_change = None, now
+                if len(holds) > HOLDS_PER_H and now - holds_told > 3600:
+                    holds_told = now
+                    alarm(f"**ALARMĂ {time.strftime('%H:%M')}: frâna de {HOT_C:g} °C a ținut de {len(holds)} ori în ultima "
+                          f"oră** (pragul {HOLDS_PER_H}); bancul e acum pe {slots()} locuri. Hotărăște Adrian dacă scădem "
+                          f"locurile (nota centrului 24 dec 14:40).")
         else:
             hot_since = None
         if taken > 0 and now - last_change >= RAISE_S and hot_since is None:

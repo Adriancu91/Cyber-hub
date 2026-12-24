@@ -1,0 +1,1558 @@
+{
+ "reguli": "pachet_kronos::discutii v1 (DISCUTII.md, reguli scrise de e25-pachete)",
+ "desfacere": "pachet_kronos::wikitext v1 (WIKITEXT.md, reguli scrise de e25-pachete)",
+ "arhive": [
+  {
+   "fisier": "rowiki-latest-pages-articles.xml.bz2",
+   "octeti": 796568860,
+   "sha256": "94929cf0156ff4557458b07cdac36185df4e56d353734d462ff8dd224b5291a2"
+  }
+ ],
+ "prefixe": [
+  "Wikipedia:Oracol",
+  "Wikipedia:Cafenea"
+ ],
+ "pagini_citite": 1743644,
+ "pagini_luate": [
+  {
+   "id": "7063",
+   "titlu": "Wikipedia:Cafenea",
+   "fire": 21
+  },
+  {
+   "id": "7073",
+   "titlu": "Wikipedia:Cafenea/Promovare",
+   "fire": 1
+  },
+  {
+   "id": "18136",
+   "titlu": "Wikipedia:Cafenea/Arhivă/2003",
+   "fire": 2
+  },
+  {
+   "id": "18138",
+   "titlu": "Wikipedia:Cafenea/Arhivă/2004",
+   "fire": 15
+  },
+  {
+   "id": "21221",
+   "titlu": "Wikipedia:Cafenea/Arhivă/2005",
+   "fire": 127
+  },
+  {
+   "id": "54157",
+   "titlu": "Wikipedia:Cafenea/Arhivă/2006/ianuarie",
+   "fire": 29
+  },
+  {
+   "id": "68037",
+   "titlu": "Wikipedia:Cafenea/Arhivă/2006/februarie",
+   "fire": 51
+  },
+  {
+   "id": "78414",
+   "titlu": "Wikipedia:Cafenea/Arhivă/2006/martie",
+   "fire": 50
+  },
+  {
+   "id": "85083",
+   "titlu": "Wikipedia:Cafenea/Arhivă/2006/aprilie",
+   "fire": 22
+  },
+  {
+   "id": "85355",
+   "titlu": "Wikipedia:Cafenea/protest cenzura",
+   "fire": 9
+  },
+  {
+   "id": "91772",
+   "titlu": "Wikipedia:Cafenea/Arhivă/2006/mai",
+   "fire": 30
+  },
+  {
+   "id": "95366",
+   "titlu": "Wikipedia:Cafenea/Arhivă/2006/iunie",
+   "fire": 22
+  },
+  {
+   "id": "102573",
+   "titlu": "Wikipedia:Cafenea/Arhivă/2006/iulie",
+   "fire": 8
+  },
+  {
+   "id": "108197",
+   "titlu": "Wikipedia:Cafenea/Arhivă/2006/august",
+   "fire": 22
+  },
+  {
+   "id": "115676",
+   "titlu": "Wikipedia:Cafenea/Arhivă/2006/septembrie",
+   "fire": 14
+  },
+  {
+   "id": "124498",
+   "titlu": "Wikipedia:Cafenea/Arhivă/2006/octombrie",
+   "fire": 14
+  },
+  {
+   "id": "134621",
+   "titlu": "Wikipedia:Cafenea/Arhivă/2006/noiembrie",
+   "fire": 36
+  },
+  {
+   "id": "153598",
+   "titlu": "Wikipedia:Cafenea/Arhivă/2006/decembrie",
+   "fire": 25
+  },
+  {
+   "id": "172614",
+   "titlu": "Wikipedia:Cafenea/Arhivă/2007/ianuarie",
+   "fire": 55
+  },
+  {
+   "id": "179991",
+   "titlu": "Wikipedia:Cafenea/Arhivă/2007/februarie",
+   "fire": 39
+  },
+  {
+   "id": "189242",
+   "titlu": "Wikipedia:Cafenea/Arhivă/2007/martie",
+   "fire": 56
+  },
+  {
+   "id": "200850",
+   "titlu": "Wikipedia:Cafenea/Arhivă/2007/aprilie",
+   "fire": 79
+  },
+  {
+   "id": "210822",
+   "titlu": "Wikipedia:Cafenea/Arhivă/2007/mai",
+   "fire": 60
+  },
+  {
+   "id": "221084",
+   "titlu": "Wikipedia:Cafenea/Arhivă/2007/iunie",
+   "fire": 76
+  },
+  {
+   "id": "228401",
+   "titlu": "Wikipedia:Cafenea/Arhivă/2007/iulie",
+   "fire": 56
+  },
+  {
+   "id": "236572",
+   "titlu": "Wikipedia:Cafenea/Arhivă/2007/august",
+   "fire": 53
+  },
+  {
+   "id": "265352",
+   "titlu": "Wikipedia:Cafenea/Arhivă/2007/septembrie",
+   "fire": 34
+  },
+  {
+   "id": "275480",
+   "titlu": "Wikipedia:Cafenea/Arhivă/2007/octombrie",
+   "fire": 53
+  },
+  {
+   "id": "287171",
+   "titlu": "Wikipedia:Cafenea/Arhivă/2007/noiembrie",
+   "fire": 82
+  },
+  {
+   "id": "298550",
+   "titlu": "Wikipedia:Cafenea/Arhivă/2007/decembrie",
+   "fire": 73
+  },
+  {
+   "id": "313819",
+   "titlu": "Wikipedia:Cafenea/Arhivă/2008/ianuarie",
+   "fire": 116
+  },
+  {
+   "id": "325164",
+   "titlu": "Wikipedia:Cafenea/Arhivă/2008/februarie",
+   "fire": 65
+  },
+  {
+   "id": "342214",
+   "titlu": "Wikipedia:Cafenea/Arhivă/2008/martie",
+   "fire": 81
+  },
+  {
+   "id": "345068",
+   "titlu": "Wikipedia:Oracol",
+   "fire": 0
+  },
+  {
+   "id": "350200",
+   "titlu": "Wikipedia:Cafenea/Arhivă/2008/aprilie",
+   "fire": 70
+  },
+  {
+   "id": "360679",
+   "titlu": "Wikipedia:Cafenea/Arhivă/2008/mai",
+   "fire": 75
+  },
+  {
+   "id": "371351",
+   "titlu": "Wikipedia:Cafenea/Arhivă/2008/iunie",
+   "fire": 80
+  },
+  {
+   "id": "375940",
+   "titlu": "Wikipedia:Oracol/Arhivă",
+   "fire": 0
+  },
+  {
+   "id": "375941",
+   "titlu": "Wikipedia:Oracol/Arhivă/2008",
+   "fire": 71
+  },
+  {
+   "id": "380719",
+   "titlu": "Wikipedia:Cafenea/Arhivă/2008/iulie",
+   "fire": 115
+  },
+  {
+   "id": "384303",
+   "titlu": "Wikipedia:Cafenea/Arhivă/2008/august",
+   "fire": 112
+  },
+  {
+   "id": "403078",
+   "titlu": "Wikipedia:Cafenea/Arhivă/2008/septembrie",
+   "fire": 93
+  },
+  {
+   "id": "408931",
+   "titlu": "Wikipedia:Cafenea/Arhivă/2008/octombrie",
+   "fire": 64
+  },
+  {
+   "id": "416128",
+   "titlu": "Wikipedia:Cafenea/Arhivă/2008/noiembrie",
+   "fire": 46
+  },
+  {
+   "id": "422085",
+   "titlu": "Wikipedia:Cafenea/Arhivă/2008/decembrie",
+   "fire": 78
+  },
+  {
+   "id": "426893",
+   "titlu": "Wikipedia:Cafenea/Arhivă/2009/ianuarie",
+   "fire": 92
+  },
+  {
+   "id": "433394",
+   "titlu": "Wikipedia:Oracol/Arhivă/2009",
+   "fire": 93
+  },
+  {
+   "id": "439987",
+   "titlu": "Wikipedia:Cafenea/Arhivă/2009/februarie",
+   "fire": 98
+  },
+  {
+   "id": "448478",
+   "titlu": "Wikipedia:Cafenea/Arhivă/2009/martie",
+   "fire": 60
+  },
+  {
+   "id": "456810",
+   "titlu": "Wikipedia:Cafenea/Arhivă/2009/aprilie",
+   "fire": 47
+  },
+  {
+   "id": "460852",
+   "titlu": "Wikipedia:Cafenea/Arhivă/2009/mai",
+   "fire": 95
+  },
+  {
+   "id": "469574",
+   "titlu": "Wikipedia:Cafenea/Arhivă/2009/iunie",
+   "fire": 85
+  },
+  {
+   "id": "490332",
+   "titlu": "Wikipedia:Cafenea/Arhivă/2009/iulie",
+   "fire": 72
+  },
+  {
+   "id": "548132",
+   "titlu": "Wikipedia:Cafenea/Arhivă/2009/august",
+   "fire": 60
+  },
+  {
+   "id": "558062",
+   "titlu": "Wikipedia:Cafenea/Arhivă/2009/septembrie",
+   "fire": 50
+  },
+  {
+   "id": "569354",
+   "titlu": "Wikipedia:Cafenea/Arhivă/2009/octombrie",
+   "fire": 53
+  },
+  {
+   "id": "575035",
+   "titlu": "Wikipedia:Cafenea/Arhivă/2009/noiembrie",
+   "fire": 43
+  },
+  {
+   "id": "592960",
+   "titlu": "Wikipedia:Cafenea/Arhivă/2009/decembrie",
+   "fire": 53
+  },
+  {
+   "id": "603290",
+   "titlu": "Wikipedia:Cafenea/Arhivă/2010/ianuarie",
+   "fire": 41
+  },
+  {
+   "id": "645190",
+   "titlu": "Wikipedia:Cafenea/Arhivă/2010/februarie",
+   "fire": 55
+  },
+  {
+   "id": "659441",
+   "titlu": "Wikipedia:Cafenea/Arhivă/2010/martie",
+   "fire": 38
+  },
+  {
+   "id": "667877",
+   "titlu": "Wikipedia:Cafenea/Arhivă/2010/aprilie",
+   "fire": 37
+  },
+  {
+   "id": "730049",
+   "titlu": "Wikipedia:Cafenea/Arhivă/2010/mai",
+   "fire": 46
+  },
+  {
+   "id": "752179",
+   "titlu": "Wikipedia:Cafenea/Arhivă/2010/iunie",
+   "fire": 38
+  },
+  {
+   "id": "772417",
+   "titlu": "Wikipedia:Cafenea/Arhivă/2010/iulie",
+   "fire": 67
+  },
+  {
+   "id": "786955",
+   "titlu": "Wikipedia:Cafenea/Arhivă/2010/august",
+   "fire": 41
+  },
+  {
+   "id": "787044",
+   "titlu": "Wikipedia:Cafenea/Arhivă/2010/septembrie",
+   "fire": 35
+  },
+  {
+   "id": "795265",
+   "titlu": "Wikipedia:Cafenea/Arhivă/2010/octombrie",
+   "fire": 48
+  },
+  {
+   "id": "814254",
+   "titlu": "Wikipedia:Cafenea/Arhivă/2010/noiembrie",
+   "fire": 52
+  },
+  {
+   "id": "824022",
+   "titlu": "Wikipedia:Cafenea/Arhivă/2010/decembrie",
+   "fire": 70
+  },
+  {
+   "id": "831272",
+   "titlu": "Wikipedia:Oracol/Arhivă/2010",
+   "fire": 60
+  },
+  {
+   "id": "835867",
+   "titlu": "Wikipedia:Cafenea/Arhivă/2011/ianuarie",
+   "fire": 74
+  },
+  {
+   "id": "841897",
+   "titlu": "Wikipedia:Cafenea/Arhivă/2011/februarie",
+   "fire": 50
+  },
+  {
+   "id": "856340",
+   "titlu": "Wikipedia:Cafenea/Arhivă/2011/martie",
+   "fire": 54
+  },
+  {
+   "id": "861972",
+   "titlu": "Wikipedia:Cafenea/Arhivă/2011/aprilie",
+   "fire": 31
+  },
+  {
+   "id": "870629",
+   "titlu": "Wikipedia:Cafenea/Arhivă/2011/iunie",
+   "fire": 40
+  },
+  {
+   "id": "870968",
+   "titlu": "Wikipedia:Oracol/Arhivă/2011",
+   "fire": 68
+  },
+  {
+   "id": "871177",
+   "titlu": "Wikipedia:Cafenea/Arhivă/2011/mai",
+   "fire": 35
+  },
+  {
+   "id": "890472",
+   "titlu": "Wikipedia:Cafenea/Arhivă/2011/iulie",
+   "fire": 36
+  },
+  {
+   "id": "896192",
+   "titlu": "Wikipedia:Cafenea/Arhivă/2011/august",
+   "fire": 41
+  },
+  {
+   "id": "914216",
+   "titlu": "Wikipedia:Cafenea/Arhivă/2011/septembrie",
+   "fire": 34
+  },
+  {
+   "id": "916471",
+   "titlu": "Wikipedia:Cafenea/Arhivă/2011/octombrie",
+   "fire": 35
+  },
+  {
+   "id": "932426",
+   "titlu": "Wikipedia:Cafenea/Arhivă/2011/noiembrie",
+   "fire": 42
+  },
+  {
+   "id": "941993",
+   "titlu": "Wikipedia:Cafenea/Arhivă/2011/decembrie",
+   "fire": 48
+  },
+  {
+   "id": "952618",
+   "titlu": "Wikipedia:Cafenea/Arhivă/2012/ianuarie",
+   "fire": 67
+  },
+  {
+   "id": "961759",
+   "titlu": "Wikipedia:Cafenea/Arhivă/2012/februarie",
+   "fire": 36
+  },
+  {
+   "id": "970315",
+   "titlu": "Wikipedia:Cafenea/Arhivă/2012/martie",
+   "fire": 54
+  },
+  {
+   "id": "979123",
+   "titlu": "Wikipedia:Cafenea/Arhivă/2012/aprilie",
+   "fire": 39
+  },
+  {
+   "id": "989144",
+   "titlu": "Wikipedia:Cafenea/Arhivă/2012/mai",
+   "fire": 31
+  },
+  {
+   "id": "1000496",
+   "titlu": "Wikipedia:Cafenea/Arhivă/2012/iunie",
+   "fire": 31
+  },
+  {
+   "id": "1030088",
+   "titlu": "Wikipedia:Cafenea/Arhivă/2012/iulie",
+   "fire": 46
+  },
+  {
+   "id": "1045566",
+   "titlu": "Wikipedia:Cafenea/Arhivă/2012/august",
+   "fire": 28
+  },
+  {
+   "id": "1051354",
+   "titlu": "Wikipedia:Cafenea/Arhivă/2012/septembrie",
+   "fire": 34
+  },
+  {
+   "id": "1060009",
+   "titlu": "Wikipedia:Cafenea/Arhivă/2012/octombrie",
+   "fire": 45
+  },
+  {
+   "id": "1097550",
+   "titlu": "Wikipedia:Cafenea/Arhivă/2012/noiembrie",
+   "fire": 31
+  },
+  {
+   "id": "1112302",
+   "titlu": "Wikipedia:Cafenea/Arhivă/2012/decembrie",
+   "fire": 48
+  },
+  {
+   "id": "1119473",
+   "titlu": "Wikipedia:Cafenea/Arhivă/2013/ianuarie",
+   "fire": 39
+  },
+  {
+   "id": "1125638",
+   "titlu": "Wikipedia:Oracol/Arhivă/2012",
+   "fire": 39
+  },
+  {
+   "id": "1127457",
+   "titlu": "Wikipedia:Cafenea/Arhivă/2013/februarie",
+   "fire": 39
+  },
+  {
+   "id": "1134950",
+   "titlu": "Wikipedia:Cafenea/Arhivă/2013/martie",
+   "fire": 38
+  },
+  {
+   "id": "1141666",
+   "titlu": "Wikipedia:Cafenea/Arhivă/2013/aprilie",
+   "fire": 39
+  },
+  {
+   "id": "1148895",
+   "titlu": "Wikipedia:Cafenea/Sondaje",
+   "fire": 0
+  },
+  {
+   "id": "1151297",
+   "titlu": "Wikipedia:Cafenea/Arhivă/2013/mai",
+   "fire": 41
+  },
+  {
+   "id": "1152443",
+   "titlu": "Wikipedia:Cafenea/Propunere",
+   "fire": 0
+  },
+  {
+   "id": "1157439",
+   "titlu": "Wikipedia:Cafenea/Arhivă/2013/iunie",
+   "fire": 45
+  },
+  {
+   "id": "1163876",
+   "titlu": "Wikipedia:Cafenea/Arhivă/2013/iulie",
+   "fire": 37
+  },
+  {
+   "id": "1169292",
+   "titlu": "Wikipedia:Cafenea/Arhivă/2013/august",
+   "fire": 56
+  },
+  {
+   "id": "1186813",
+   "titlu": "Wikipedia:Cafenea/Arhivă/2013/septembrie",
+   "fire": 40
+  },
+  {
+   "id": "1208231",
+   "titlu": "Wikipedia:Cafenea/Arhivă/2013/octombrie",
+   "fire": 53
+  },
+  {
+   "id": "1217558",
+   "titlu": "Wikipedia:Cafenea/Arhivă/2013/noiembrie",
+   "fire": 42
+  },
+  {
+   "id": "1222152",
+   "titlu": "Wikipedia:Cafenea/Arhivă/2013/decembrie",
+   "fire": 41
+  },
+  {
+   "id": "1222157",
+   "titlu": "Wikipedia:Oracol/Arhivă/2013",
+   "fire": 46
+  },
+  {
+   "id": "1230898",
+   "titlu": "Wikipedia:Cafenea/Arhivă/2014/ianuarie",
+   "fire": 46
+  },
+  {
+   "id": "1242491",
+   "titlu": "Wikipedia:Cafenea/Arhivă/2014/februarie",
+   "fire": 42
+  },
+  {
+   "id": "1248615",
+   "titlu": "Wikipedia:Cafenea/Arhivă/2014/martie",
+   "fire": 22
+  },
+  {
+   "id": "1254854",
+   "titlu": "Wikipedia:Cafenea/Arhivă/2014/aprilie",
+   "fire": 28
+  },
+  {
+   "id": "1262843",
+   "titlu": "Wikipedia:Cafenea/Arhivă/2014/mai",
+   "fire": 21
+  },
+  {
+   "id": "1264558",
+   "titlu": "Wikipedia:Oracol/Arhivă/2014",
+   "fire": 48
+  },
+  {
+   "id": "1297046",
+   "titlu": "Wikipedia:Cafenea/Arhivă/2014/iunie",
+   "fire": 28
+  },
+  {
+   "id": "1320477",
+   "titlu": "Wikipedia:Cafenea/Arhivă/2014/iulie",
+   "fire": 33
+  },
+  {
+   "id": "1329479",
+   "titlu": "Wikipedia:Cafenea/Arhivă/2014/august",
+   "fire": 22
+  },
+  {
+   "id": "1336821",
+   "titlu": "Wikipedia:Cafenea/Arhivă/2014/septembrie",
+   "fire": 27
+  },
+  {
+   "id": "1344637",
+   "titlu": "Wikipedia:Cafenea/Arhivă/2014/octombrie",
+   "fire": 26
+  },
+  {
+   "id": "1357601",
+   "titlu": "Wikipedia:Cafenea/Arhivă/2014/noiembrie",
+   "fire": 19
+  },
+  {
+   "id": "1365300",
+   "titlu": "Wikipedia:Cafenea/Arhivă/2014/decembrie",
+   "fire": 14
+  },
+  {
+   "id": "1375576",
+   "titlu": "Wikipedia:Cafenea/Arhivă/2015/ianuarie",
+   "fire": 22
+  },
+  {
+   "id": "1380656",
+   "titlu": "Wikipedia:Oracol/Arhivă/2015",
+   "fire": 48
+  },
+  {
+   "id": "1423421",
+   "titlu": "Wikipedia:Cafenea/Arhivă/2015/februarie",
+   "fire": 12
+  },
+  {
+   "id": "1516808",
+   "titlu": "Wikipedia:Cafenea/Arhivă/2015/martie",
+   "fire": 14
+  },
+  {
+   "id": "1569505",
+   "titlu": "Wikipedia:Cafenea/Arhivă/2015/aprilie",
+   "fire": 24
+  },
+  {
+   "id": "1620037",
+   "titlu": "Wikipedia:Cafenea/Arhivă/2015/mai",
+   "fire": 17
+  },
+  {
+   "id": "1642719",
+   "titlu": "Wikipedia:Cafenea/Arhivă/2015/iunie",
+   "fire": 21
+  },
+  {
+   "id": "1682758",
+   "titlu": "Wikipedia:Cafenea/Arhivă/2015/iulie",
+   "fire": 31
+  },
+  {
+   "id": "1781938",
+   "titlu": "Wikipedia:Cafenea/Arhivă/2015/august",
+   "fire": 53
+  },
+  {
+   "id": "1791035",
+   "titlu": "Wikipedia:Cafenea/Arhivă/2015/septembrie",
+   "fire": 35
+  },
+  {
+   "id": "1799022",
+   "titlu": "Wikipedia:Cafenea/Arhivă/2015/octombrie",
+   "fire": 34
+  },
+  {
+   "id": "1833522",
+   "titlu": "Wikipedia:Cafenea/Arhivă/2015/noiembrie",
+   "fire": 19
+  },
+  {
+   "id": "1836743",
+   "titlu": "Wikipedia:Cafenea/Arhivă/2015/decembrie",
+   "fire": 24
+  },
+  {
+   "id": "1914725",
+   "titlu": "Wikipedia:Cafenea/Arhivă/2016/ianuarie",
+   "fire": 27
+  },
+  {
+   "id": "1916818",
+   "titlu": "Wikipedia:Oracol/Arhivă/2016",
+   "fire": 44
+  },
+  {
+   "id": "1919181",
+   "titlu": "Wikipedia:Cafenea/Arhivă/2016/februarie",
+   "fire": 41
+  },
+  {
+   "id": "1931177",
+   "titlu": "Wikipedia:Cafenea/Arhivă/2016/aprilie",
+   "fire": 38
+  },
+  {
+   "id": "1932567",
+   "titlu": "Wikipedia:Cafenea/Arhivă/2016/martie",
+   "fire": 23
+  },
+  {
+   "id": "1945687",
+   "titlu": "Wikipedia:Cafenea/Arhivă/2016/mai",
+   "fire": 18
+  },
+  {
+   "id": "1945688",
+   "titlu": "Wikipedia:Cafenea/Arhivă/2016/iunie",
+   "fire": 27
+  },
+  {
+   "id": "1948796",
+   "titlu": "Wikipedia:Cafenea/Arhivă/2016/iulie",
+   "fire": 16
+  },
+  {
+   "id": "1959070",
+   "titlu": "Wikipedia:Cafenea/Arhivă/2016/august",
+   "fire": 15
+  },
+  {
+   "id": "1960051",
+   "titlu": "Wikipedia:Cafenea/Arhivă/2016/septembrie",
+   "fire": 17
+  },
+  {
+   "id": "1964284",
+   "titlu": "Wikipedia:Cafenea/Arhivă/2016/octombrie",
+   "fire": 23
+  },
+  {
+   "id": "1968184",
+   "titlu": "Wikipedia:Cafenea/Arhivă/2016/noiembrie",
+   "fire": 18
+  },
+  {
+   "id": "1974578",
+   "titlu": "Wikipedia:Cafenea/Arhivă/2016/decembrie",
+   "fire": 16
+  },
+  {
+   "id": "1979375",
+   "titlu": "Wikipedia:Cafenea/Arhivă/2017/ianuarie",
+   "fire": 27
+  },
+  {
+   "id": "1981704",
+   "titlu": "Wikipedia:Oracol/Arhivă/2017",
+   "fire": 18
+  },
+  {
+   "id": "1987781",
+   "titlu": "Wikipedia:Cafenea/Arhivă/2017/februarie",
+   "fire": 23
+  },
+  {
+   "id": "1991026",
+   "titlu": "Wikipedia:Cafenea/Arhivă/2017/martie",
+   "fire": 30
+  },
+  {
+   "id": "1995708",
+   "titlu": "Wikipedia:Cafenea/Arhivă/2017/aprilie",
+   "fire": 28
+  },
+  {
+   "id": "2001731",
+   "titlu": "Wikipedia:Cafenea/Arhivă/2017/mai",
+   "fire": 33
+  },
+  {
+   "id": "2006590",
+   "titlu": "Wikipedia:Cafenea/Arhivă/2017/iunie",
+   "fire": 22
+  },
+  {
+   "id": "2011283",
+   "titlu": "Wikipedia:Cafenea/Arhivă/2017/iulie",
+   "fire": 25
+  },
+  {
+   "id": "2016662",
+   "titlu": "Wikipedia:Cafenea/Arhivă/2017/august",
+   "fire": 29
+  },
+  {
+   "id": "2020630",
+   "titlu": "Wikipedia:Cafenea/Arhivă/2017/septembrie",
+   "fire": 21
+  },
+  {
+   "id": "2029688",
+   "titlu": "Wikipedia:Cafenea/Arhivă/2017/octombrie",
+   "fire": 24
+  },
+  {
+   "id": "2055117",
+   "titlu": "Wikipedia:Cafenea/Arhivă/2017/noiembrie",
+   "fire": 29
+  },
+  {
+   "id": "2215445",
+   "titlu": "Wikipedia:Cafenea/Arhivă/2006",
+   "fire": 0
+  },
+  {
+   "id": "2215447",
+   "titlu": "Wikipedia:Cafenea/Arhivă/2007",
+   "fire": 0
+  },
+  {
+   "id": "2215449",
+   "titlu": "Wikipedia:Cafenea/Arhivă/2008",
+   "fire": 0
+  },
+  {
+   "id": "2215451",
+   "titlu": "Wikipedia:Cafenea/Arhivă/2009",
+   "fire": 0
+  },
+  {
+   "id": "2215453",
+   "titlu": "Wikipedia:Cafenea/Arhivă/2010",
+   "fire": 0
+  },
+  {
+   "id": "2215456",
+   "titlu": "Wikipedia:Cafenea/Arhivă/2011",
+   "fire": 0
+  },
+  {
+   "id": "2215458",
+   "titlu": "Wikipedia:Cafenea/Arhivă/2012",
+   "fire": 0
+  },
+  {
+   "id": "2215460",
+   "titlu": "Wikipedia:Cafenea/Arhivă/2013",
+   "fire": 0
+  },
+  {
+   "id": "2215462",
+   "titlu": "Wikipedia:Cafenea/Arhivă/2014",
+   "fire": 0
+  },
+  {
+   "id": "2215464",
+   "titlu": "Wikipedia:Cafenea/Arhivă/2015",
+   "fire": 0
+  },
+  {
+   "id": "2215466",
+   "titlu": "Wikipedia:Cafenea/Arhivă/2016",
+   "fire": 0
+  },
+  {
+   "id": "2215469",
+   "titlu": "Wikipedia:Cafenea/Arhivă/2017",
+   "fire": 0
+  },
+  {
+   "id": "2215587",
+   "titlu": "Wikipedia:Cafenea/Arhivă/2017/decembrie",
+   "fire": 20
+  },
+  {
+   "id": "2262641",
+   "titlu": "Wikipedia:Cafenea/Arhivă/2018/ianuarie",
+   "fire": 28
+  },
+  {
+   "id": "2274582",
+   "titlu": "Wikipedia:Oracol/Arhivă/2018",
+   "fire": 24
+  },
+  {
+   "id": "2292056",
+   "titlu": "Wikipedia:Cafenea/Arhivă/2018/februarie",
+   "fire": 14
+  },
+  {
+   "id": "2298875",
+   "titlu": "Wikipedia:Cafenea/Arhivă/2018/martie",
+   "fire": 33
+  },
+  {
+   "id": "2317714",
+   "titlu": "Wikipedia:Cafenea/Arhivă/2018/aprilie",
+   "fire": 26
+  },
+  {
+   "id": "2324195",
+   "titlu": "Wikipedia:Cafenea/Arhivă/2018/mai",
+   "fire": 32
+  },
+  {
+   "id": "2329402",
+   "titlu": "Wikipedia:Cafenea/Arhivă/2018/iunie",
+   "fire": 17
+  },
+  {
+   "id": "2334145",
+   "titlu": "Wikipedia:Cafenea/Arhivă/2018/iulie",
+   "fire": 19
+  },
+  {
+   "id": "2340292",
+   "titlu": "Wikipedia:Cafenea/Arhivă/2018/august",
+   "fire": 28
+  },
+  {
+   "id": "2345980",
+   "titlu": "Wikipedia:Cafenea/Arhivă/2018/septembrie",
+   "fire": 24
+  },
+  {
+   "id": "2351228",
+   "titlu": "Wikipedia:Cafenea/Arhivă/2018/octombrie",
+   "fire": 27
+  },
+  {
+   "id": "2358724",
+   "titlu": "Wikipedia:Cafenea/Arhivă/2018/noiembrie",
+   "fire": 26
+  },
+  {
+   "id": "2366425",
+   "titlu": "Wikipedia:Cafenea/Arhivă/2018/decembrie",
+   "fire": 19
+  },
+  {
+   "id": "2375673",
+   "titlu": "Wikipedia:Cafenea/Arhivă/2019/ianuarie",
+   "fire": 19
+  },
+  {
+   "id": "2376539",
+   "titlu": "Wikipedia:Oracol/Arhivă/2019",
+   "fire": 23
+  },
+  {
+   "id": "2383181",
+   "titlu": "Wikipedia:Cafenea/Arhivă/2019/februarie",
+   "fire": 15
+  },
+  {
+   "id": "2392114",
+   "titlu": "Wikipedia:Cafenea/Arhivă/2019/martie",
+   "fire": 23
+  },
+  {
+   "id": "2401426",
+   "titlu": "Wikipedia:Cafenea/Arhivă/2019/aprilie",
+   "fire": 18
+  },
+  {
+   "id": "2408841",
+   "titlu": "Wikipedia:Cafenea/Arhivă/2019/mai",
+   "fire": 23
+  },
+  {
+   "id": "2418265",
+   "titlu": "Wikipedia:Cafenea/Arhivă/2019/iunie",
+   "fire": 19
+  },
+  {
+   "id": "2431362",
+   "titlu": "Wikipedia:Cafenea/Arhivă/2019/iulie",
+   "fire": 27
+  },
+  {
+   "id": "2432187",
+   "titlu": "Wikipedia:Cafenea/Arhivă/2019/august",
+   "fire": 28
+  },
+  {
+   "id": "2443132",
+   "titlu": "Wikipedia:Cafenea/Arhivă/2019/septembrie",
+   "fire": 17
+  },
+  {
+   "id": "2469416",
+   "titlu": "Wikipedia:Cafenea/Arhivă/2019/decembrie",
+   "fire": 15
+  },
+  {
+   "id": "2469418",
+   "titlu": "Wikipedia:Cafenea/Arhivă/2019/noiembrie",
+   "fire": 13
+  },
+  {
+   "id": "2469419",
+   "titlu": "Wikipedia:Cafenea/Arhivă/2019/octombrie",
+   "fire": 14
+  },
+  {
+   "id": "2476009",
+   "titlu": "Wikipedia:Cafenea/Arhivă/2020/ianuarie",
+   "fire": 22
+  },
+  {
+   "id": "2482884",
+   "titlu": "Wikipedia:Cafenea/Arhivă/2020/februarie",
+   "fire": 13
+  },
+  {
+   "id": "2490986",
+   "titlu": "Wikipedia:Cafenea/Arhivă/2020/martie",
+   "fire": 21
+  },
+  {
+   "id": "2492674",
+   "titlu": "Wikipedia:Oracol/Arhivă/2020",
+   "fire": 13
+  },
+  {
+   "id": "2501355",
+   "titlu": "Wikipedia:Cafenea/Arhivă/2020/aprilie",
+   "fire": 42
+  },
+  {
+   "id": "2510413",
+   "titlu": "Wikipedia:Cafenea/Arhivă/2020/mai",
+   "fire": 33
+  },
+  {
+   "id": "2524910",
+   "titlu": "Wikipedia:Cafenea/Arhivă/2020/iulie",
+   "fire": 37
+  },
+  {
+   "id": "2524911",
+   "titlu": "Wikipedia:Cafenea/Arhivă/2020/iunie",
+   "fire": 32
+  },
+  {
+   "id": "2528155",
+   "titlu": "Wikipedia:Cafenea/Arhivă/2020/august",
+   "fire": 25
+  },
+  {
+   "id": "2539903",
+   "titlu": "Wikipedia:Cafenea/Arhivă/2020/octombrie",
+   "fire": 28
+  },
+  {
+   "id": "2539904",
+   "titlu": "Wikipedia:Cafenea/Arhivă/2020/septembrie",
+   "fire": 21
+  },
+  {
+   "id": "2546344",
+   "titlu": "Wikipedia:Cafenea/Arhivă/2020/noiembrie",
+   "fire": 25
+  },
+  {
+   "id": "2553546",
+   "titlu": "Wikipedia:Cafenea/Arhivă/2020/decembrie",
+   "fire": 34
+  },
+  {
+   "id": "2554905",
+   "titlu": "Wikipedia:Cafenea/Arhivă/2018",
+   "fire": 0
+  },
+  {
+   "id": "2554906",
+   "titlu": "Wikipedia:Cafenea/Arhivă/2019",
+   "fire": 0
+  },
+  {
+   "id": "2554907",
+   "titlu": "Wikipedia:Cafenea/Arhivă/2020",
+   "fire": 0
+  },
+  {
+   "id": "2554908",
+   "titlu": "Wikipedia:Cafenea/Arhivă/2021",
+   "fire": 0
+  },
+  {
+   "id": "2561926",
+   "titlu": "Wikipedia:Cafenea/Arhivă/2021/ianuarie",
+   "fire": 21
+  },
+  {
+   "id": "2570603",
+   "titlu": "Wikipedia:Cafenea/Arhivă/2021/februarie",
+   "fire": 20
+  },
+  {
+   "id": "2576867",
+   "titlu": "Wikipedia:Oracol/Arhivă/2021",
+   "fire": 14
+  },
+  {
+   "id": "2578269",
+   "titlu": "Wikipedia:Cafenea/Arhivă/2021/martie",
+   "fire": 21
+  },
+  {
+   "id": "2585324",
+   "titlu": "Wikipedia:Cafenea/Arhivă/2021/aprilie",
+   "fire": 27
+  },
+  {
+   "id": "2591412",
+   "titlu": "Wikipedia:Cafenea/Arhivă/2021/mai",
+   "fire": 28
+  },
+  {
+   "id": "2596838",
+   "titlu": "Wikipedia:Cafenea/Arhivă/2021/iunie",
+   "fire": 18
+  },
+  {
+   "id": "2601301",
+   "titlu": "Wikipedia:Cafenea/Arhivă/2021/iulie",
+   "fire": 17
+  },
+  {
+   "id": "2606659",
+   "titlu": "Wikipedia:Cafenea/Arhivă/2021/august",
+   "fire": 13
+  },
+  {
+   "id": "2736229",
+   "titlu": "Wikipedia:Cafenea/Arhivă/2021/septembrie",
+   "fire": 9
+  },
+  {
+   "id": "2857969",
+   "titlu": "Wikipedia:Cafenea/Arhivă/2021/octombrie",
+   "fire": 33
+  },
+  {
+   "id": "2879816",
+   "titlu": "Wikipedia:Cafenea/Arhivă/2022",
+   "fire": 0
+  },
+  {
+   "id": "2879944",
+   "titlu": "Wikipedia:Cafenea/Arhivă/2021/noiembrie",
+   "fire": 31
+  },
+  {
+   "id": "2880864",
+   "titlu": "Wikipedia:Cafenea/Arhivă/2021/decembrie",
+   "fire": 29
+  },
+  {
+   "id": "2888053",
+   "titlu": "Wikipedia:Cafenea/Arhivă/2022/ianuarie",
+   "fire": 29
+  },
+  {
+   "id": "2888984",
+   "titlu": "Wikipedia:Oracol/Arhivă/2022",
+   "fire": 14
+  },
+  {
+   "id": "2896023",
+   "titlu": "Wikipedia:Cafenea/Arhivă/2022/februarie",
+   "fire": 26
+  },
+  {
+   "id": "2902844",
+   "titlu": "Wikipedia:Cafenea/Arhivă/2022/martie",
+   "fire": 22
+  },
+  {
+   "id": "2911470",
+   "titlu": "Wikipedia:Cafenea/Arhivă/2022/aprilie",
+   "fire": 19
+  },
+  {
+   "id": "2918830",
+   "titlu": "Wikipedia:Cafenea/Arhivă/2022/mai",
+   "fire": 17
+  },
+  {
+   "id": "2925734",
+   "titlu": "Wikipedia:Cafenea/Arhivă/2022/iunie",
+   "fire": 15
+  },
+  {
+   "id": "2931465",
+   "titlu": "Wikipedia:Cafenea/Arhivă/2022/iulie",
+   "fire": 21
+  },
+  {
+   "id": "2937038",
+   "titlu": "Wikipedia:Cafenea/Arhivă/2022/august",
+   "fire": 19
+  },
+  {
+   "id": "2942720",
+   "titlu": "Wikipedia:Cafenea/Arhivă/2022/septembrie",
+   "fire": 21
+  },
+  {
+   "id": "2948067",
+   "titlu": "Wikipedia:Cafenea/Arhivă/2022/octombrie",
+   "fire": 23
+  },
+  {
+   "id": "2954545",
+   "titlu": "Wikipedia:Cafenea/Arhivă/2022/noiembrie",
+   "fire": 14
+  },
+  {
+   "id": "2961359",
+   "titlu": "Wikipedia:Cafenea/Arhivă/2022/decembrie",
+   "fire": 11
+  },
+  {
+   "id": "2968643",
+   "titlu": "Wikipedia:Cafenea/Arhivă/2023/ianuarie",
+   "fire": 14
+  },
+  {
+   "id": "2975784",
+   "titlu": "Wikipedia:Cafenea/Arhivă/2023/februarie",
+   "fire": 16
+  },
+  {
+   "id": "2978332",
+   "titlu": "Wikipedia:Cafenea/Arhivă/2023",
+   "fire": 0
+  },
+  {
+   "id": "2982495",
+   "titlu": "Wikipedia:Cafenea/Arhivă/2023/martie",
+   "fire": 16
+  },
+  {
+   "id": "2987659",
+   "titlu": "Wikipedia:Oracol/Arhivă/2023",
+   "fire": 9
+  },
+  {
+   "id": "2989307",
+   "titlu": "Wikipedia:Cafenea/Arhivă/2023/aprilie",
+   "fire": 14
+  },
+  {
+   "id": "2996989",
+   "titlu": "Wikipedia:Cafenea/Arhivă/2023/mai",
+   "fire": 15
+  },
+  {
+   "id": "3001369",
+   "titlu": "Wikipedia:Cafenea/Arhivă/2023/iunie",
+   "fire": 9
+  },
+  {
+   "id": "3006274",
+   "titlu": "Wikipedia:Cafenea/Arhivă/2023/iulie",
+   "fire": 12
+  },
+  {
+   "id": "3011592",
+   "titlu": "Wikipedia:Cafenea/Arhivă/2023/august",
+   "fire": 8
+  },
+  {
+   "id": "3016073",
+   "titlu": "Wikipedia:Cafenea/Arhivă/2023/septembrie",
+   "fire": 17
+  },
+  {
+   "id": "3022082",
+   "titlu": "Wikipedia:Cafenea/Arhivă/2023/octombrie",
+   "fire": 13
+  },
+  {
+   "id": "3027947",
+   "titlu": "Wikipedia:Cafenea/Arhivă/2023/noiembrie",
+   "fire": 12
+  },
+  {
+   "id": "3033493",
+   "titlu": "Wikipedia:Cafenea/Arhivă/2023/decembrie",
+   "fire": 19
+  },
+  {
+   "id": "3033951",
+   "titlu": "Wikipedia:Cafenea/Arhivă/2024",
+   "fire": 0
+  },
+  {
+   "id": "3040217",
+   "titlu": "Wikipedia:Cafenea/Arhivă/2024/ianuarie",
+   "fire": 24
+  },
+  {
+   "id": "3044289",
+   "titlu": "Wikipedia:Oracol/Arhivă/2024",
+   "fire": 10
+  },
+  {
+   "id": "3046364",
+   "titlu": "Wikipedia:Cafenea/Arhivă/2024/februarie",
+   "fire": 15
+  },
+  {
+   "id": "3077253",
+   "titlu": "Wikipedia:Cafenea/Arhivă/2024/martie",
+   "fire": 13
+  },
+  {
+   "id": "3082268",
+   "titlu": "Wikipedia:Cafenea/Arhivă/2024/aprilie",
+   "fire": 10
+  },
+  {
+   "id": "3096629",
+   "titlu": "Wikipedia:Cafenea/Arhivă/2024/mai",
+   "fire": 15
+  },
+  {
+   "id": "3115978",
+   "titlu": "Wikipedia:Cafenea/Arhivă/2024/iunie",
+   "fire": 15
+  },
+  {
+   "id": "3137705",
+   "titlu": "Wikipedia:Cafenea/Arhivă/2024/iulie",
+   "fire": 11
+  },
+  {
+   "id": "3145101",
+   "titlu": "Wikipedia:Cafenea/Arhivă/2024/august",
+   "fire": 16
+  },
+  {
+   "id": "3148531",
+   "titlu": "Wikipedia:Cafenea/Arhivă/2024/septembrie",
+   "fire": 17
+  },
+  {
+   "id": "3180292",
+   "titlu": "Wikipedia:Cafenea/Arhivă/2024/octombrie",
+   "fire": 22
+  },
+  {
+   "id": "3187532",
+   "titlu": "Wikipedia:Cafenea/Arhivă/2024/noiembrie",
+   "fire": 23
+  },
+  {
+   "id": "3195371",
+   "titlu": "Wikipedia:Cafenea/Arhivă/2024/decembrie",
+   "fire": 19
+  },
+  {
+   "id": "3196703",
+   "titlu": "Wikipedia:Cafenea/Arhivă/2025",
+   "fire": 0
+  },
+  {
+   "id": "3207834",
+   "titlu": "Wikipedia:Cafenea/Arhivă/2025/ianuarie",
+   "fire": 23
+  },
+  {
+   "id": "3208087",
+   "titlu": "Wikipedia:Oracol/Arhivă/2025",
+   "fire": 8
+  },
+  {
+   "id": "3215351",
+   "titlu": "Wikipedia:Cafenea/Arhivă/2025/februarie",
+   "fire": 22
+  },
+  {
+   "id": "3220924",
+   "titlu": "Wikipedia:Cafenea/Arhivă/2025/martie",
+   "fire": 22
+  },
+  {
+   "id": "3226071",
+   "titlu": "Wikipedia:Cafenea/Arhivă/2025/aprilie",
+   "fire": 16
+  },
+  {
+   "id": "3232412",
+   "titlu": "Wikipedia:Cafenea/Arhivă/2025/mai",
+   "fire": 19
+  },
+  {
+   "id": "3239005",
+   "titlu": "Wikipedia:Cafenea/Arhivă/2025/iunie",
+   "fire": 21
+  },
+  {
+   "id": "3244037",
+   "titlu": "Wikipedia:Cafenea/Arhivă/2025/iulie",
+   "fire": 19
+  },
+  {
+   "id": "3249442",
+   "titlu": "Wikipedia:Cafenea/Arhivă/2025/august",
+   "fire": 20
+  },
+  {
+   "id": "3253882",
+   "titlu": "Wikipedia:Cafenea/Arhivă/2025/septembrie",
+   "fire": 15
+  },
+  {
+   "id": "3264527",
+   "titlu": "Wikipedia:Cafenea/Arhivă/2025/octombrie",
+   "fire": 20
+  },
+  {
+   "id": "3270520",
+   "titlu": "Wikipedia:Cafenea/Arhivă/2025/noiembrie",
+   "fire": 25
+  },
+  {
+   "id": "3301707",
+   "titlu": "Wikipedia:Cafenea/Arhivă/2025/decembrie",
+   "fire": 20
+  },
+  {
+   "id": "3317695",
+   "titlu": "Wikipedia:Cafenea/Arhivă/2026/ianuarie",
+   "fire": 25
+  },
+  {
+   "id": "3325293",
+   "titlu": "Wikipedia:Cafenea/Arhivă/2026",
+   "fire": 0
+  },
+  {
+   "id": "3327834",
+   "titlu": "Wikipedia:Oracol/Arhivă/2026",
+   "fire": 10
+  },
+  {
+   "id": "3330185",
+   "titlu": "Wikipedia:Cafenea/Arhivă/2026/februarie",
+   "fire": 27
+  },
+  {
+   "id": "3342879",
+   "titlu": "Wikipedia:Cafenea/Arhivă/2026/martie",
+   "fire": 14
+  },
+  {
+   "id": "3360947",
+   "titlu": "Wikipedia:Cafenea/Arhivă/2026/aprilie",
+   "fire": 13
+  },
+  {
+   "id": "3377346",
+   "titlu": "Wikipedia:Cafenea/Arhivă/2026/mai",
+   "fire": 21
+  },
+  {
+   "id": "3387881",
+   "titlu": "Wikipedia:Cafenea/Arhivă/2026/iunie",
+   "fire": 22
+  },
+  {
+   "id": "3396873",
+   "titlu": "Wikipedia:Cafenea/Arhivă/2026/iulie",
+   "fire": 31
+  },
+  {
+   "id": "3404052",
+   "titlu": "Wikipedia:Cafenea/Arhivă/2026/august",
+   "fire": 37
+  },
+  {
+   "id": "3411028",
+   "titlu": "Wikipedia:Cafenea/Arhivă/2026/septembrie",
+   "fire": 31
+  },
+  {
+   "id": "3416142",
+   "titlu": "Wikipedia:Cafenea/Arhivă/2026/octombrie",
+   "fire": 25
+  },
+  {
+   "id": "3418312",
+   "titlu": "Wikipedia:Cafenea/Ciorne/Antet",
+   "fire": 0
+  },
+  {
+   "id": "3418313",
+   "titlu": "Wikipedia:Cafenea/Ciorne",
+   "fire": 27
+  }
+ ],
+ "total": {
+  "fire": 9230,
+  "replici": 43907,
+  "replici_de_la_intrebator": 8324,
+  "perechi": 9023,
+  "simboluri_fire": 5795851,
+  "simboluri_perechi": 1889327
+ },
+ "pana_in_2022": {
+  "fire": 8180,
+  "replici": 38338,
+  "replici_de_la_intrebator": 7079,
+  "perechi": 8004,
+  "simboluri_fire": 5056230,
+  "simboluri_perechi": 1643259
+ },
+ "fire_fara_an": 117,
+ "lasate_deoparte": {
+  "sectiuni": 12197,
+  "fara_raspuns": 2930,
+  "fara_intrebare": 37,
+  "replici_goale": 571,
+  "semnaturi_scoase": 50842,
+  "nume_inlocuite": 6816
+ },
+ "forma_perechi": "prompt = „Întrebare: <întrebarea>⏎Răspuns:”, raspuns = primul răspuns care nu e al celui care a întrebat; textul antrenat (veriga Kronos) = prompt + \" \" + raspuns.strip() + \"\\n<|endoftext|>\\n\"",
+ "sha256": {
+  "fire.jsonl": "0255dbadd4ed2625c94c599cb181b6569fa6aa7326cf5408db9ba73eeac14090",
+  "perechi.jsonl": "2891fbfff33555722d66c533ee308885df9d673cd91eab26a4dcfe516da6244d"
+ }
+}
