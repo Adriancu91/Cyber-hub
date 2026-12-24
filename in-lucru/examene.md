@@ -1,1 +1,1 @@
-liber · terminat 2026-12-24 04:36 · următorul pas: aștept verificarea R4 1.8 și pasul 3 pe TUF, apoi număr grupurile R4-EN
+ocupat · început 2026-12-24 05:26 · sarcina: pasul 7 (R4), raportul pasului 3 cu 1.8 — număr grupurile R4-EN · estimat gata: 06:30
