@@ -26,6 +26,7 @@ p.add_argument("--brate", required=True)
 p.add_argument("--moduri", default="argmax,T0.8")
 p.add_argument("--trageri", type=int, default=1)
 p.add_argument("--vocab", type=int, default=4096)
+p.add_argument("--straturi", type=int, default=4, help="SIM-G3: modelul 8 × 256 (implicit 4 = exact SIM-G2)")
 p.add_argument("--fire", type=int, default=2)
 p.add_argument("--inceput", type=int, default=32)
 p.add_argument("--lungime", type=int, default=96)
@@ -51,7 +52,7 @@ fa = os.path.join(a.iesiri, "adevarat-%s.npy" % a.set)
 if not os.path.exists(fa):
     np.save(fa, fer[:, a.inceput:a.inceput + a.lungime])
 
-m = Model(vocab=V)
+m = Model(vocab=V, straturi=a.straturi)
 m.load_state_dict(torch.load(a.model))
 m.eval()
 
@@ -157,7 +158,7 @@ for nume in a.brate.split(","):
              "temp": temp, "samanta_trageri": a.trageri, "alfa": a.alfa, "lambda0": a.lam, "raspunsuri": int(g.shape[0]),
              "simboluri": int(g.shape[1]), "ferestre": "i*%d, i<%d" % (PAS, RASP), "sha256_tabel": SHA_TAB,
              "sha256_iesire": hashlib.sha256(g.tobytes()).hexdigest(), "sec": round(time.time() - t0, 1),
-             "torch": torch.__version__, "fire": a.fire}
+             "torch": torch.__version__, "fire": a.fire, "straturi": a.straturi}
         d.update(info)
         json.dump(d, open(fj, "w"), indent=1)
         print(et, d["sec"], "s", round(info["parte_pasi_cu_memoria"], 3), flush=True)

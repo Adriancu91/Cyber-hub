@@ -1,0 +1,19 @@
+{
+ "B0": {
+  "straturi": 4,
+  "alfa": 4,
+  "lambda": 0.4,
+  "grila_largita": false,
+  "reglaj_bpb_s1": 1.8521005566997437,
+  "reglaj_B_s1": 2.0511383714379043,
+  "tabel_sha256": "4183eb2be287708e1047f94df26901c876cd31251283a006ceb12cf02ba4dfc5",
+  "seminte": {
+   "1": {
+    "model": "b0-s1.pt",
+    "proba_bpb": 2.0365295834364514,
+    "proba_bpb_cu_tabel": 1.849625468318179,
+    "castig": -0.09177579183646789
+   }
+  }
+ }
+}
