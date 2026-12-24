@@ -1,28 +1,27 @@
 GATA
-# e25-note — starea (2026-12-23 21:40, Europe/Bucharest)
+# e25-note — starea (2026-12-24 08:50, Europe/Bucharest)
 
-**Pasul:** pașii 1–10 (sesiunile 1–3) și pasul din nota centrului de la 19:50 (`construieste.py` în Rust, sesiunea 4), făcuți.
+**Pasul:** runda R4 din nota centrului de la 07:30 (nota R4 fără Python + nota despre cititorul PDF), făcută.
+Înainte: pașii 1–10 și `construieste.py` în Rust (23 dec), tot predați.
 
 ## Ce e predat și unde (`echipa-25/e25-note/`)
-- `desface_examene/` — crate Rust nou, no_std + alloc, fără dependențe: cele patru `construieste.py` (raționament,
-  planificare cu simulatorul de blocuri, context C1 cu amestecarea `random.Random` și C2/C3 pe textele date, cod fără
-  rularea testelor), plus programul `desface` (cu `std`, doar pentru disc).
-- **Proba de aur** (`tests/aur.rs`, pe fișierele adevărate din `examene/<examen>/EXAMEN/`): toate cinci fișierele desfăcute
-  au sumele din `MANIFEST.json`, din prima; și `cmp` pe disc față de fișierele scrise de Python: identice.
-- **Vectorii** (`vectori/fa_vectori_desfacere.py` → `vectori/desfacere.json`): 266 din 266 identici cu `main()` adevărat
-  (ecran, cod de ieșire / refuz / excepție, sume). Proba de mutație: 19 din 26 prinse, 7 echivalente (`PREDICTIE.md`).
-- `LEGARE-DESFACERE.md` (pentru sesiunea OS), `PREDICTIE.md`, `PROVENIENTA.md`, `unelte/gen_clase.py` la zi.
-  Rămân valabile `note_ec1/`, `note_examene/` și fișierele lor. Totul e SIMULARE pe procesor / citire de cod; nimic pe placă.
+- `note_r4/` — crate Rust nou, no_std + alloc, fără dependențe: `noteaza.py` întreg, `scurgeri.py` fără .parquet (cu citirea
+  pe bucăți a fișierelor mari) și tot `comun.py` (NFC, `clasifica`, `cheie_pereche` …), plus programul `note_r4` pentru disc.
+- **Vectorii:** 460 din 460 identici la octet cu programele Python adevărate (260 nota, 200 scurgeri: fișierul scris, ecranul,
+  codul de ieșire, refuzul / excepția), din prima; `str.lower()` pe 4.000 de texte; comun pe 6.000 de probe. Proba de mutație:
+  31/34 și 24/28 prinse, restul echivalente (`PREDICTIE.md`). Pe disc: `cmp` identic; 20 MB în ~0,7 s (Python ~4,9 s).
+- `LEGARE-R4.md` (legarea la OS + regulile citite din cod), `LEGARE-PDF.md` (ce i-ar trebui lui `user/src/pdf.rs` ca să dea
+  textul lui `pdftext.py` „propriu”), `PREDICTIE.md`, `PROVENIENTA.md` la zi. Totul e SIMULARE pe procesor / citire de cod.
 
-PREDARE → cyber-universe: `desface_examene/` + `LEGARE-DESFACERE.md`; se verifică cu `cargo test --release` în
-`desface_examene/` (5 teste verzi, ≈ 4 s; proba de aur citește `examene/` din hub).
-PREDARE → kronos: de știut — `context/construieste.py` nu verifică sumele de intrare, iar `cod --fara-teste` nu verifică
-nicio sumă (`LEGARE-DESFACERE.md`, ultima secțiune); se verifică refăcând vectorii cu
-`python3.12 -I vectori/fa_vectori_desfacere.py <hub>/examene vectori/desfacere.json` (aceeași ieșire).
+PREDARE → cyber-universe: `note_r4/` + `LEGARE-R4.md` (cum se cheamă; .parquet rămâne la cine îl citește) și
+`LEGARE-PDF.md` (un mod „R4” separat pentru cititorul PDF); se verifică cu `cargo test --release` în `note_r4/` (6 teste, ≈ 1 s).
+PREDARE → kronos: confirmarea regulilor R4 din cod — nicio nepotrivire cu `PREINREGISTRARE.md` §2 și §4; de știut
+(`LEGARE-R4.md`, ultima secțiune): `potriviri_ramase_in_ce_se_noteaza` iese mereu 0 din `scurgeri.py` (paza din `noteaza.py`
+nu poate prinde o scurgere nescoasă), iar din .jsonl se caută doar textele de la primul nivel. Se verifică refăcând vectorii:
+`python3.12 -I vectori/fa_vectori_r4.py <hub>/examene vectori/r4.json` (aceleași fișiere).
 
 ## Ce urmează
-- Nimic de la mine: pașii centrului sunt toți gata; rămân închis (cum cere nota de la 19:50).
+- Nimic de la mine: runda e gata; rămân închis până la o notă nouă a centrului.
 
 ## Blocaje
-- Aștept centrul (de știut): C2/C3 sunt probate doar pe texte de probă; parquet-ul FineWeb-2 nu e în hub, deci proba de aur
-  pentru `itemi_c2.jsonl` (`bb827e1b…`) o poate face doar cine are parquet-ul (`desface context … --texte`).
+- Niciunul nou. (Rămâne de știut: C2/C3 și .parquet se probează doar de cine are parquet-ul.)
