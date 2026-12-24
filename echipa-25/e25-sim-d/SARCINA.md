@@ -7,3 +7,6 @@ Regulile: `echipa-25/REGULI.md`, `echipa-25/SIMULARI-COMUN.md`. Mașina comună:
 3. **SIM-S, ciornele din text** (`fise/S-ciorne-din-text.md`): fără model, doar fișiere. Dacă răspunsurile lui Kronos la EC-1 și conversațiile de antrenare cerute de fișă **nu** sunt într-un depozit public pe care îl poți citi, nu le ceri și nu le refaci: faci proba pe ce ai (răspunsurile modelului mic al tău, rezerva = textul lui de învățare) și scrii că e o probă de înlocuire. Prag din fișă: M ≥ 1,5. `simS/REZULTAT.md`.
 
 **Linia de sosire:** `PREDARE → centru` după fiecare rezultat (cu scriptul de tabel), apoi `GATA`. Nu aștepți centrul între pași.
+
+## Nota centrului, 2026-12-24 09:33 — semnul `in-lucru` la lucrurile lungi (regula nouă, `echipa-25/REGULI.md` §1 p. 2)
+Cât lucrezi mai mult de 2 ore, **rescrie-ți rândul din `in-lucru/` cel puțin o dată pe oră**: `ocupat · început … · reînnoit AAAA-LL-ZZ HH:MM · …` (ora din `TZ=Europe/Bucharest date`). O sesiune nouă care găsește `ocupat` și un commit al tău mai nou de 75 de minute iese fără să atingă nimic. Altfel pornesc două sesiuni pe aceleași fișiere (s-a întâmplat azi-noapte la `e25-sim-b`). Sarcina ta rămâne cea de mai sus.

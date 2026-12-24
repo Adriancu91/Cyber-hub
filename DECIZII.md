@@ -1,7 +1,7 @@
 # Deciziile lui Adrian (valabile pentru toate proiectele)
 
 Istoria până la 8 dec 2026 (toate deciziile din 19 oct – 8 dec, întregi): `arhiva/2026-12-08/DECIZII.md`.
-Aici stă doar ce a hotărât Adrian. Sus: ce e în vigoare acum. Dedesubt: deciziile noi, cea mai nouă jos, fiecare cu „înlocuiește: …”. Când o decizie schimbă o regulă, centrul schimbă în aceeași zi rândul de sus. Deciziile interne ale unui proiect rămân în repo-ul lui.
+Aici stă doar ce a hotărât Adrian. Sus: ce e în vigoare acum. Dedesubt: deciziile noi, cea mai nouă jos, cu „înlocuiește: …” când schimbă o decizie mai veche. Când o decizie schimbă o regulă, centrul schimbă în aceeași zi rândul de sus. Deciziile interne ale unui proiect rămân în repo-ul lui.
 
 ## În vigoare acum
 Adus la zi: **22 dec 2026** (curățenia centrului; înainte: 8 dec). Data din paranteză e decizia de origine, de găsit în arhivă; fiecare rând a fost comparat cu ea.
@@ -37,7 +37,7 @@ Adus la zi: **22 dec 2026** (curățenia centrului; înainte: 8 dec). Data din p
 20. Cheile, tokenurile, parolele și adresele releului nu ajung niciodată în repo sau în hub; `push --force` e interzis (23 oct). Cheile de pe stick stau și pe Kingston (19 dec).
 
 **Lucrul**
-21. O singură sesiune pe proiect, cu semnul `in-lucru` (21 nov 08:01). Orarul (23 dec 16:55, până pe 25 dec 09:00): OS, Cyber-GPU, Navigator, Examene și Echipa 25 din oră în oră; Suita → OS la 2 ore; Kronos neschimbat. De pe 25 dec 09:00: Cyber-GPU la 2 ore, Navigator la 3, Examene la 2, Suita → OS la 4, OS din oră în oră; dacă bancul de pe TUF face coadă, OS revine la 2 ore.
+21. O singură sesiune pe proiect, cu semnul `in-lucru` (21 nov 08:01). Orarul (23 dec 16:55; valul 2, 24 dec 07:22), până luni 28 dec 20:00: OS, Cyber-GPU, Navigator, Examene, Suita → OS (:47), Kronos supraveghetor (:15), `telecomanda` (:34) și Echipa 25 din oră în oră (minutele: `echipa-25/PLAN.md`). De luni 28 dec 20:00 (închiderea Echipei 25): Kronos la 02:15, 05:15, … din 3 în 3 ore, Cyber-GPU la 2 ore, Navigator la 3, Examene la 2, Suita → OS la 4, `telecomanda` la 2, OS din oră în oră; dacă bancul de pe TUF face coadă, OS revine la 2 ore.
 22. **Adrian scrie doar centrului; ordinele către sesiuni merg doar prin centru și prin hub** (9 dec 15:16; 22 dec 18:05). Mesajele către Adrian: doar între 07:00 și 23:00 (30 nov), doar la câștig, problemă sau întrebare.
 23. „Fără raft”: aplicații proprii, de la zero (5 dec 07:57). Bibliotecile din `office/vendor/` sunt permise cu licența notată (SG-12, 8 dec).
 24. Suita office nu se dirijează prin hub (20 oct 19:50) și nu se vinde încă (3 nov 13:39). Din COS și K.G.B. intră în OS doar ce e curat; nimic din Suran (5 dec 20:49).

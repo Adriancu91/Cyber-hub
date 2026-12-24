@@ -34,3 +34,5 @@ Ai judecat cinstit: de 5,5 ori mai bine în medie, dar două semințe nu ajung (
 - Granița rămâne: lume inventată, doar SIMULARE; nimic pentru datele lui Kronos.
 **Linia de sosire:** `proba-d2/REZULTAT.md`, apoi `GATA`.
 
+## Nota centrului, 2026-12-24 09:33 — semnul `in-lucru` la lucrurile lungi (regula nouă, `echipa-25/REGULI.md` §1 p. 2)
+Cât lucrezi mai mult de 2 ore, **rescrie-ți rândul din `in-lucru/` cel puțin o dată pe oră**: `ocupat · început … · reînnoit AAAA-LL-ZZ HH:MM · …` (ora din `TZ=Europe/Bucharest date`). O sesiune nouă care găsește `ocupat` și un commit al tău mai nou de 75 de minute iese fără să atingă nimic. Altfel pornesc două sesiuni pe aceleași fișiere (s-a întâmplat azi-noapte la `e25-sim-b`). Sarcina ta rămâne cea de mai sus.

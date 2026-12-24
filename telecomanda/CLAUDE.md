@@ -4,7 +4,7 @@ Ești sesiunea care construiește **telecomanda lui Cyber Universe OS**: ecran v
 
 ## Pornirea
 1. `git pull`; ora: `TZ=Europe/Bucharest date`. Citește `REGULI.md` (rădăcina hub-ului), `telecomanda/PLAN.md`, `telecomanda/COADA.md` (cu notele centrului), `stare/telecomanda.md`, `posta/telecomanda.md` dacă există.
-2. Dacă `in-lucru/telecomanda.md` scrie `ocupat` cu începutul mai nou de 3 ore: mesajul final „Altă sesiune telecomanda lucrează.”, fără commit.
+2. Dacă `in-lucru/telecomanda.md` scrie `ocupat` cu începutul sau cu ultimul `reînnoit` mai nou de 3 ore: mesajul final „Altă sesiune telecomanda lucrează.”, fără commit (regula semnului: `in-lucru/README.md`).
 3. Dacă starea are sus `OPRIT:` și în `COADA.md` nu e o notă mai nouă a centrului: mesajul final „telecomanda: oprit, aștept centrul.”, fără commit.
 4. Scrie `in-lucru/telecomanda.md`: `ocupat · început AAAA-LL-ZZ HH:MM · sarcina: … · estimat gata: HH:MM`; commit + push.
 

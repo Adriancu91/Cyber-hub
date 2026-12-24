@@ -3,7 +3,7 @@
 **Cererea lui Adrian (23 dec 16:44):** „mai fă sesiuni noi […] care fac unelte, studii pe net, studii și reparații la noi, implementări noi […] pentru lucruri care le finalizăm până pe 25 dec, ca apoi să le închidem […]. Fă un plan ordonat și fii focusat să nu greșești.”
 **De ce acum:** planul are loc mult până la resetarea gratuită (expiră 25 dec 09:59). **Ce nu se schimbă:** placa face tot o singură antrenare pe noapte; echipa lucrează doar în cloud și predă piese gata de legat, cu probe.
 
-| # | Sesiunea | Felul | Ce predă până pe 25 dec 09:00 | Cine preia |
+| # | Sesiunea | Felul | Ce predă (întâi până pe 25 dec 09:00; din valul 2, până luni 28 dec 20:00) | Cine preia |
 |---|---|---|---|---|
 | 1 | `e25-pachete` | unealtă | pachetul de antrenare făcut fără Python / Windows, identic la octet | OS + Kronos |
 | 2 | `e25-note` | unealtă | regulile și logica notelor de conversație (EC-1), potrivire 100 % cu unealta de azi | OS + Kronos |
@@ -28,7 +28,7 @@
 - Hub public: fără secrete și fără constatări de siguranță; acestea rămân la centru.
 - Prea multe predări deodată pentru sesiunea OS: se ordonează la închidere, nu se varsă toate în coada ei.
 
-## ID-urile sarcinilor programate (pentru închidere: `update_trigger enabled=false`; orarul lor: minutul M, din oră în oră, doar 23–25 dec)
+## ID-urile sarcinilor programate (pentru închidere: `update_trigger enabled=false`; orarul lor: minutul M, din oră în oră, 23–28 dec — valul 2, mai jos)
 | Sesiunea | ID | Minutul | Model |
 |---|---|---|---|
 | e25-pachete | trig_01KiFfMGzgFPfLh3w2t7Cq3b | :02 | Opus |
@@ -40,9 +40,9 @@
 | e25-sim-a | trig_01RvP727YjSiWoHKnvmN8dYg | :43 | Opus |
 | e25-sim-b | trig_018aFnoVNy567W3sWPorvpjb | :51 | Opus |
 
-**Orarul vechi, de pus la loc pe 25 dec:** Navigator `trig_01DdKocQAZmcixrxf31zHxeD` → `17 */3 * * *`; Cyber-GPU `trig_01CGHouV7JD5VqEn1ujYTBu4` → `5 */2 * * *`; Examene `trig_017EZSgnh9EQkZWS7CcqwqCY` → `23 */2 * * *`; Suita → OS `trig_01UMGkuX6n3VEVAP4MSdZrAq` → `47 */4 * * *` (toate cu `CRON_TZ=Europe/Bucharest`). Acum: din oră în oră, Suita la 2 ore (schimbat 23 dec 16:51).
+**Orarul vechi, de pus la loc la închiderea echipei (luni 28 dec 20:00, valul 2; întâi era 25 dec):** Navigator `trig_01DdKocQAZmcixrxf31zHxeD` → `17 */3 * * *`; Cyber-GPU `trig_01CGHouV7JD5VqEn1ujYTBu4` → `5 */2 * * *`; Examene `trig_017EZSgnh9EQkZWS7CcqwqCY` → `23 */2 * * *`; Suita → OS `trig_01UMGkuX6n3VEVAP4MSdZrAq` → `47 */4 * * *` (toate cu `CRON_TZ=Europe/Bucharest`). Acum: din oră în oră (23 dec 16:51); Suita → OS și Kronos tot din oră în oră din 24 dec 07:43 (valul 2).
 
-**Sesiune nouă, în afara echipei (nu se închide pe 25 dec):** `telecomanda` — `trig_01KeJzmcjtXW9fdABHFytynV`, `CRON_TZ=Europe/Bucharest 34 * * * *`, Opus (Adrian, 24 dec 02:24 și 02:28; C-211). Pe 25 dec 09:00, odată cu orarul vechi: de rărit la 2 ore (`34 */2 * * *`), dacă Adrian nu spune altfel.
+**Sesiune nouă, în afara echipei (nu se închide odată cu ea):** `telecomanda` — `trig_01KeJzmcjtXW9fdABHFytynV`, `CRON_TZ=Europe/Bucharest 34 * * * *`, Opus (Adrian, 24 dec 02:24 și 02:28; C-211). La închiderea echipei (luni 28 dec 20:00), odată cu orarul vechi: de rărit la 2 ore (`34 */2 * * *`), dacă Adrian nu spune altfel.
 
 ## Valul 2 (aprobat de Adrian pe 24 dec 07:22; `DECIZII.md`) — Echipa 25 lucrează până luni 28 dec, 20:00
 **De ce:** planul e la 35 % cu resetarea gratuită nefolosită (o apasă Adrian pe 25 dec ~09:30) și cu resetarea săptămânală luni 20:00. Locurile înguste sunt placa, laptopul TUF și sesiunea OS — valul 2 pune munca acolo unde nu depinde de ele.

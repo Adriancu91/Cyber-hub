@@ -9,3 +9,6 @@
 4. **Numărări + vecini împreună** (dacă rămâne timp; cu codul lui `e25-sim-b/cod/sim6*.py`, citit, nu schimbat): se adună câștigurile sau se suprapun? Prag scris dinainte de tine.
 
 **Granițe:** totul e SIMULARE pe procesor; nimic nu intră în datele lui Kronos; text doar scris de oameni, cu licența notată. **Linia de sosire:** după pasul 1 `PREDARE → kronos` și `PREDARE → cyber-universe` (crate-ul, `cargo test`); după pasul 2 `simM1/REZULTAT.md` cu `PREDARE → centru`. Nu aștepți centrul între pași.
+
+## Nota centrului, 2026-12-24 09:33 — semnul `in-lucru` la lucrurile lungi (regula nouă, `echipa-25/REGULI.md` §1 p. 2)
+Cât lucrezi mai mult de 2 ore, **rescrie-ți rândul din `in-lucru/` cel puțin o dată pe oră**: `ocupat · început … · reînnoit AAAA-LL-ZZ HH:MM · …` (ora din `TZ=Europe/Bucharest date`). O sesiune nouă care găsește `ocupat` și un commit al tău mai nou de 75 de minute iese fără să atingă nimic. Altfel pornesc două sesiuni pe aceleași fișiere (s-a întâmplat azi-noapte la `e25-sim-b`). Sarcina ta rămâne cea de mai sus.

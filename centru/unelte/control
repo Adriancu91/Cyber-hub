@@ -58,9 +58,9 @@ for f in sorted(glob.glob('in-lucru/*.md')):
     t = (linii(f) or [''])[0]
     rc, out = sh(f'git log -1 --format=%ct -- stare/{n}.md jurnal/{n}.md in-lucru/{n}.md')
     varsta = (time.time() - int(out)) / 3600 if out.isdigit() else -1
-    m = re.search(r'(\d{4}-\d\d-\d\d \d\d:\d\d)', t)
+    m = (re.findall(r'(?:început|reînnoit)\s+(\d{4}-\d\d-\d\d \d\d:\d\d)', t) or re.findall(r'(\d{4}-\d\d-\d\d \d\d:\d\d)', t)[:1] or [None])[-1]  # ultima dintre „început …” / „reînnoit …” (in-lucru/README.md); nu „estimat gata”
     if re.match(r'\s*(ocupat|lucrez)', t) and m:
-        h = (acum - datetime.strptime(m.group(1), '%Y-%m-%d %H:%M').replace(tzinfo=RO)).total_seconds() / 3600
+        h = (acum - datetime.strptime(m, '%Y-%m-%d %H:%M').replace(tzinfo=RO)).total_seconds() / 3600
         if h > 3: bad.append(f'{n}: „ocupat” de {h:.1f} h — sesiune căzută? notă la comanda ei')
         else: info.append(f'{n}: lucrează de {h:.1f} h · {t[:90]}')
     else: info.append(f'{n}: liber · ultimul semn acum {varsta:.1f} h')
