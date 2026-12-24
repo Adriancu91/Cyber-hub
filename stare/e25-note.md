@@ -14,8 +14,8 @@ dependențe; programul `curata`). Înainte: pașii 1–10, `construieste.py`, R4
 - (3) dubluri (`curata --dubluri`): identice + aproape identice, Jaccard pe 5 cuvinte ≥ 0,500 (ales pe probă): 231 / 231.
 - (4) limba (`curata --limba`): ro / en / altceva / scurt, trigrame din UD (CC BY-SA 4.0), prag ales pe `dev`; pe `test`:
   ro 97,8 % (o propoziție) / 99,6 % (trei), en 87,1 % / 91,5 %; străine luate drept ro ≤ 2,6 %. Crate = martor 10.752 texte.
-- Mutații: 59 din 60 prinse (cea scăpată e echivalentă). `cargo test --release --offline`: 17 teste. Totul SIMULARE pe procesor.
-- `PREDICTIE.md` (la (2) predicția a lipsit înaintea primei rulări — greșeala mea, scrisă acolo), `PROVENIENTA.md` la zi.
+- Mutații 59 / 60 (cea scăpată e echivalentă); 17 teste; SIMULARE pe procesor. `PREDICTIE.md` (la (2) predicția a lipsit
+  înaintea primei rulări — greșeala mea, scrisă acolo), `PROVENIENTA.md` la zi.
 
 PREDARE → biblioteca: `curatare/` — `cargo build --release` apoi `curata TEXT PREFIX [--cod cp1250] [--fara forma]`,
 `curata --dubluri TEXTE.jsonl PREFIX`, `curata --limba TEXTE.jsonl PREFIX`, `curata --intoarce TEXT JURNAL IESIRE`; se
@@ -24,8 +24,7 @@ proză într-un paragraf, (b) „cuprins în” la dubluri (texte tăiate), (c) 
 PREDARE → centru: `REGULI-CURATARE.md` §4 — engleza scrisă informal iese des `altceva` (12 %): pentru bibliotecă înseamnă
 „la mâna omului”, nu pierdere; pragul nu l-am schimbat după `test`.
 
-## Ce urmează
-- Nimic de la mine: runda e gata; rămân închis până la o notă nouă a centrului (sau răspunsul bibliotecii).
+## Ce urmează: nimic de la mine; rămân închis până la o notă nouă a centrului (sau răspunsul bibliotecii).
 
 ## Blocaje
 - Niciunul.
