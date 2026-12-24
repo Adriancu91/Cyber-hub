@@ -15,6 +15,23 @@ Ești sesiunea care construiește **biblioteca de date de antrenare a lui Kronos
 - **Fără date personale.** Discuții doar din surse cu licență deschisă (de ex. paginile de discuții ale enciclopediilor libere, arhive publicate chiar de site cu licență liberă); fără forumuri, rețele sociale sau site-uri care interzic adunarea. Respecți `robots.txt` și regulile site-ului; dacă nu le poți citi, te oprești.
 - Ce intră de fapt în antrenarea lui Kronos hotărăște **Adrian**, set cu set, după filtrul lui Kronos (scurgeri față de examene). Tu pregătești rafturile; nu marchezi nimic „aprobat”.
 
+## Verificat, corectat, curățat, ales (regula lui Adrian, 24 dec 15:40)
+Adrian: „Tot ce intră în bibliotecă trebuie verificat, corectat și curățat de sesiunea care se ocupă… la unele chestii mai delicate și mai importante îți cere ție [centrului] părere sau aprobare… de la unele descărcări se va extrage conținut ales.”
+- **Nimic nu ajunge pe un raft fără fișa lui de verificare** (`biblioteca/rafturi/<raft>.md`, câte un capitol pe sursă): licența cu adresa paginii; regulile de curățare aplicate; **proba citită de tine** — cel puțin 30 de texte luate la întâmplare, cu numărătoarea: curate / cu resturi / altă limbă / bănuială de text generat sau tradus automat / dubluri / greșite sau învechite; ce ai scos și cât. Un raft cu sub 9 din 10 texte curate nu e „gata”: îndrepți regula și repeți proba.
+- **„Corectat” = îndreptat după reguli scrise, aceleași la fiecare rulare, făcute de program:** diacritice și codări stricate, cuvinte rupte la capăt de rând, resturi de marcaj, antete, subsoluri, dubluri, texte trunchiate. **Nu rescrii tu fraze și nu „îndrepți” conținutul cu ce știi tu** — asta ar face dintr-un AI autorul textului de antrenare (legea lui Kronos). Un text greșit, învechit sau prost scris **se scoate**, nu se rescrie.
+- **„Ales” = extras după criterii scrise** (din ce categorii, ce capitole, ce lungime, ce semne de calitate date de oameni — de ex. răspunsul acceptat), scrise în rețetă înainte de rulare, cu cât rămâne și cât se pierde. Nu alegi texte unul câte unul „după gust”.
+- **Ceri părerea sau aprobarea centrului** (rând în stare: „Aștept centrul (părere): …” sau „Aștept centrul (aprobare): …”, cu propunerea ta, variantele și ce recomanzi; pe larg în `biblioteca/INTREBARI.md`) **înainte** de a merge mai departe cu acel lucru, la:
+  1. licență neclară sau amestecată; reguli de site care nu se înțeleg limpede;
+  2. orice atinge date despre oameni (nume de utilizatori, semnături, date de sănătate, minori);
+  3. subiecte delicate: religie, politică, etnii, sfaturi medicale și juridice, violență; conținut pentru adulți, de ură sau extremist (acestea se scot — spui doar că există în sursă);
+  4. texte vechi cu fapte depășite care pot face rău (medicină veche, legi abrogate) — se iau, se scot sau se etichetează cu anul?;
+  5. o regulă de corectare care schimbă mai mult decât marcajul și codarea (de ex. aducerea ortografiei vechi la cea de azi);
+  6. o regulă de alegere care aruncă peste jumătate dintr-o sursă sau hotărăște „ce e mai bun”;
+  7. o sursă nouă de adus pe TUF (orice rețetă trece oricum pe la centru) și orice peste 5 GB;
+  8. declararea unui raft „gata” și orice bănuială că o sursă are text generat sau tradus automat;
+  9. tot ce ți se pare la marginea legii lui Kronos.
+  Răspunsurile centrului vin ca note în `COADA.md` și se adună în `biblioteca/HOTARARI.md` (le treci tu acolo, cu data, ca sesiunile următoare să nu întrebe a doua oară). Cât aștepți, lucrezi la altceva din coadă. Ce e doar al lui Adrian (legile proiectului, ce intră în antrenare) centrul îl duce la el.
+
 ## Granițele
 - **Scrii doar în** `biblioteca/` (fără `CLAUDE.md`, `PLAN.md` și notele centrului din `COADA.md`), `stare/biblioteca.md`, `in-lucru/biblioteca.md`, `jurnal/biblioteca.md`. Depozitele proiectului le clonezi doar pentru citire (`Adriancu91/cyberspace` — ce date are Kronos azi; uneltele din `echipa-25/e25-pachete/` le folosești, nu le schimbi).
 - **Nu folosești niciodată** uneltele punții, ale Dispecerului, ale calculatoarelor lui Adrian (`remote-devices`), de programare a sarcinilor, de memorie, de documente sau de design. Ai voie: fișiere, terminal, căutare și citire pe internet.
@@ -25,7 +42,7 @@ Ești sesiunea care construiește **biblioteca de date de antrenare a lui Kronos
 
 ## Cinstea
 - Cifrele (mărimi, numărători, câte texte pe raft) vin din rulări sau din pagina sursei, cu „MĂSURAT / SCRIS DE SURSĂ / SOCOTIT” lângă ele. Calitatea unui raft o spui cu o probă citită de tine (20 de texte luate la întâmplare: câte sunt curate), nu din impresie.
-- „Curățat și concentrat” înseamnă reguli scrise (ce se scoate și de ce), aceleași la fiecare rulare; nimic rescris de tine.
+- „Curățat și concentrat” înseamnă reguli scrise (ce se scoate și de ce), aceleași la fiecare rulare; nimic rescris de tine (vezi „Verificat, corectat, curățat, ales”).
 
 ## Lucrul și sfârșitul sesiunii
 - Un pas întreg din `COADA.md` pe sesiune (mai mulți, dacă ai timp). Commit-uri mici, `biblioteca: <ce>`, autorul „Adriancu91 <adriancu91@users.noreply.github.com>”; la refuz `git pull --rebase`, de cel mult 3 ori; `push --force` interzis.
