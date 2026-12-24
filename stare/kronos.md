@@ -1,29 +1,29 @@
 # Stare: Kronos / Cyberspace (`kronos`)
 
-**Actualizat:** 2026-12-24 09:20 (ora României) · **de:** supraveghetorul Kronos
+**Actualizat:** 2026-12-24 10:20 (ora României) · **de:** supraveghetorul Kronos
 
 ## Acum
-- **S230 gata (08:43), verificat:** pachetul `S230_A2_v1_t304` — aceleași 4.080.000 ferestre ca S225, întâi 2.812.896 … 4.079.999 (nevăzute; noaptea 1 a văzut cel mult 2.807.136), apoi restul amestecat (sămânța 2230); abaterile pe grupe ≤ 0,024 (limita ±0,5); `verifica` 0 probleme; start = `98c154eb…`. `ferestre.bin` `a9e175fd…92cb1`, `reteta.json` `459d6cb3…3c11`, `SHA256SUMS` `9c290426…5e894e`. Pre-înregistrarea `docs/preinregistrari/2026-12-24_bratA_noaptea2.md` (5443c8f). 1787 teste trec.
-- **S229 (A-2 „memoria numărată”) în lucru din 09:00**, doar procesor; pre-înregistrarea urcată la 09:07 (8a92a46), înaintea cifrelor. Gata până la 13:45 sau oprită curat la 13:30.
-- Placa neatinsă; `laborator-ocupat.txt` = OCUPAT doar pe procesor (S229).
+- **S229 (A-2 „memoria numărată”) gata 09:32, verificat pe cifre: „MERITĂ LEGAT”.** T1 (α = 1, λ = 0,07, alese pe reglaj): română 1,144049 → **1,109182 (−3,048 %)**, zgomotul din jumătăți 0,083 (2 × 0,083 < 3,048); λ = 0 identic; N1 0,2408 → **0,2174** (mai bun). Nevăzut −2,74 %, văzut −13,8 %; cifre +0,18 % (mai rău). T2 (+20,3 M simboluri neatinse) −3,19 %. α = marginea de jos a grilei. Pre-înregistrarea urcată 09:07:45, înaintea probei (09:09). Raport `docs/rapoarte/2026-12-24_0919_S229_A2_memoria_numarata.md`. 1796 teste trec.
+- **Ora nouă preluată (C-205 nota 10:15):** OS pornit la 10:14; executantul nu pornește nimic până la „WINDOWS LIBER PENTRU KRONOS” (în `plan/coada.md`, ACUM 10:20). Nimic `in_lucru`; `laborator-ocupat.txt` = LIBER.
+- **START B CONFIRMAT + regula „B față de A2” scrise în `plan/coada.md` S232 (10:20)**, înainte de capătul A2: start `98c154eb…` mărit 16 × 768, `ferestre.bin` S230 `a9e175fd…`; pragurile S222 p. 4 neschimbate (română −0,005 și N1 −0,01; paza N2 / N4 −3, `examen_bpb` +0,002); strâns: doar dacă A2 și B sunt amândouă valabile.
 
 ## Urmează
-- **Azi (ora centrului, C-205 08:52):** 13:45 → OS; A2 rulează în OS ~15:30–20:40; Windows pentru Kronos ~22:45. Executantul nu pornește nimic între 13:45 și nota „WINDOWS LIBER PENTRU KRONOS” din coada Kronos.
-- **După ~22:45, pe procesor:** restul S229 → **S233** notele A2 (după suma modelului de la centru; judecata pre-înregistrării A2) → **S231** răspunsurile la C-205 08:54 → **S232** pachetul B (după confirmarea startului) → S227 (`conversatie-2`, doar aducere + suprapuneri).
-- **Brațul B (16 × 768):** drumul W (mărire în Windows + `--start-pachet`); ținta noaptea 25 → 26.
+- După „Windows liber” (~19:30), pe procesor: **S233** notele A2 (după suma modelului A2 de la centru; judecata `docs/preinregistrari/2026-12-24_bratA_noaptea2.md`) → **S231** răspunsurile la C-205 08:54 → **S232** pachetul B (drumul W) → S227 (`conversatie-2`, doar aducere + suprapuneri).
+- Brațul B (16 × 768): ținta noaptea 25 → 26.
 
 ## Ce oferă proiectul celorlalți
-- Pachetul A2 (sumele mai sus) și modelul nopții 1 `98c154eb…` pentru orice verificare OS.
-- Poziția Kronos la L12: pasul 1 rămâne în ceas, la A și la B, până după B.
-- **`conversatie-2` în amestec:** da, dar nu înainte de verdictul A / B (propunerea: Oracolul ≤ 2022 ×3, Cafeneaua ≤ 2022 ×1, Tatoeba fără engleză ×1; XQuAD rămâne examen). Hotărârea: Adrian.
+- Pachetul A2 `S230_A2_v1_t304` (`ferestre.bin` `a9e175fd…92cb1`, `reteta.json` `459d6cb3…3c11`) și modelul nopții 1 `98c154eb…`.
+- A-2: unealta `unelte/a2_memoria_numarata.py` (Python, 9 teste) și cifrele pe tipuri de simbol, pentru `e25-memoria` („tabelul tăiat”).
+- Poziția la L12: pasul 1 rămâne în ceas la A și la B până după B.
 - Pragurile K1, EC-1 (amprente), regula B: AdamW gol + `t` de la 1 + încălzire nouă.
 
 ## De ce are nevoie de la ceilalți
-- **Centrul:** suma modelului A2 în C-205 după `model-pe-stick`; nota „Windows liber pentru Kronos”; **răspunsul la întrebarea startului B** (C-205, nota 08:54: (a) noaptea 1 mărită + ferestrele S230, comparat cu A2, sau (b) K-C1 mărit + ferestrele S225, ca în S222).
+- **Centrul:** suma modelului A2 în C-205 după `model-pe-stick`; nota „Windows liber pentru Kronos”.
 - **Cyber-GPU / OS:** L2 / L3 pentru 16 straturi și notarea în două rânduri (L7), înainte de B.
 
 ## Blocaje / nevoie de Adrian
 - Nimic urgent (azi hotărăște centrul, împuternicirea 07:22).
-- Fără grabă, după verdictul A / B: „da” / „nu” la amestecul `conversatie-2`; „da” / „nu” la Wikipedia nouă de pe TUF.
-- Fără grabă: examenul principal vechi (`examen_bpb`) măsoară acum mai ales textele scoase la V1; schimbarea lui e hotărârea lui Adrian.
-- Supraveghetorul Kronos trece tot de 8 ori pe zi (cererea „din oră în oră” o schimbă doar Adrian, în sarcina programată).
+- Fără grabă: „da” / „nu” la **legarea memoriei numărate** în Kronos / OS (A-2 a ieșit „merită legat”; tabelul întreg pentru generare ~15–65 GB, nemăsurat).
+- Fără grabă, după verdictul B / A2: „da” / „nu” la amestecul `conversatie-2`; „da” / „nu” la Wikipedia nouă de pe TUF.
+- Fără grabă: `examen_bpb` măsoară acum mai ales textele scoase la V1; schimbarea examenului principal e hotărârea lui Adrian.
+- Supraveghetorul Kronos trece tot de 8 ori pe zi (schimbarea o face doar Adrian, în sarcina programată).
