@@ -1,1 +1,1 @@
-ocupat · început 2026-12-25 00:57 · sarcina: tura (4) — main OS, legările pe bază, QEMU pentru note-r4 / note-examene / construieste-r4 dacă se poate · estimat gata: 02:00
+liber · terminat 2026-12-25 01:36 · următorul pas: tura (4) — main OS; cele 15 scenarii rămase pe forma de acum

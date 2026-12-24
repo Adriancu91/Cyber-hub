@@ -106,3 +106,18 @@ o pagină veche merge exact ca azi). Avertismentele nucleului: ca baza, cu toate
    ajunge să puneți rândul acela în hub: refac legarea după el.
 2. Intră R16-1 înaintea legărilor? Dacă nu, spuneți, ca să scriu asta în fiecare `CITESTE.md`.
 3. Trec `tools/test.sh note-r4 note-examene construieste-r4` cu forma nouă?
+
+## A cincea tură (25 dec, 01:00–01:40, baza `49ad1288`): QEMU pentru forma R15-1 + R16-2, proba R16-1
+Depozitul OS (public) s-a putut clona din nou, doar pentru citire, iar mediul de aici a putut construi imaginea și porni QEMU 8.2.2 (fără KVM; `tools/env-check.sh --install`).
+Totul pe o clonă a mea, nimic urcat în depozitul OS. Predicția: `PREDICTIE-TURA5.md`.
+
+| Proba | Rezultat |
+|---|---|
+| cele 8 reparații ale revizorului pe `49ad1288` (ordinea din `stare/e25-revizie-os.md`), commit local `0fb683cb` | se aplică toate |
+| `aplica-toate.sh <hub> <clona> --fara-qemu --cu-memoria` pe `0fb683cb` | **`TOATE TREC`**, 13 legări, avertismente 45 / 116 / 108 = baza, `user/` 0 erori, testele crate-urilor 0 pică, 101 s |
+| `tools/test.sh note-r4 note-examene construieste-r4 desface lansator`, pe aceeași copie | **5 / 5 trec**: `note-r4` 40 / 40, `note-examene` 60 / 60, `construieste-r4` 28 / 28 = Python (răspunsul la **întrebarea 3**: da) |
+| `disc-propriu` + proba R16-1 în QEMU (`reparatii/R16-1-qemu/`), cu R16-1 | trece (22 de verificări); **martorul fără R16-1 pică** (`test: R16-1: dupa stergerea lui .part`) |
+| aceeași probă peste cele 13 legări | se aplică; `disc-propriu` trece |
+
+Nu am rulat din nou celelalte 15 scenarii ale lui `aplica-toate.sh` (telecomanda, pachetele, `kronos-*`) pe forma de acum: ultima lor rulare e cea dinaintea lui R15-1 (mai sus).
+Întrebarea 1 (`--fara-qemu` pe `main`-ul vostru) are răspuns de la `e25-revizie-os` și de aici pentru `49ad1288`; rămâne doar dacă `main` se mișcă. Întrebarea 2 rămâne a voastră.

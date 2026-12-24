@@ -1,0 +1,47 @@
+diff --git a/kernel/src/main.rs b/kernel/src/main.rs
+index 33364367..6e8ecc9c 100644
+--- a/kernel/src/main.rs
++++ b/kernel/src/main.rs
+@@ -1701,6 +1701,29 @@ fn test_own_disk() {
+         fs::remove(f).unwrap();
+         info!("test: Z9-1: a doua redenumire taiata (sigur.txt de 0 octeti si .nou = acelasi fisier): versiunea 2 pusa la loc, intreaga");
+ 
++        // R16-1 (e25-revizie-os; QEMU probe by e25-integrator): the write_file of the bound programs renames `<f>.part -> <f>`;
++        // a cut after the second flush leaves both names on the same clusters. Removing the leftover `.part` must drop only
++        // its name: a file written afterwards must not take the clusters `<f>` still uses.
++        let (a, part) = ("/disk/r16a.txt", "/disk/r16a.txt.part");
++        let data: alloc::vec::Vec<u8> = (0..20_000u32).map(|i| b"unu-doi-trei"[(i % 12) as usize]).collect();
++        fs::create(part, Kind::File).unwrap();
++        fs::write(part, 0, &data).unwrap();
++        fs::flush(part).unwrap();
++        fs::fat32::RENAME_CUT.store(2, Ordering::SeqCst);
++        fs::rename(part, a).unwrap();
++        assert!(fs::read_all(a).unwrap() == data && fs::read_all(part).unwrap() == data, "test: R16-1: starea redenumirii taiate");
++        fs::remove(part).unwrap();
++        assert!(fs::kind(part).is_err() && fs::read_all(a).unwrap() == data, "test: R16-1: dupa stergerea lui .part");
++        let filler3: alloc::vec::Vec<u8> = alloc::vec![0x3C; 256 * 1024];
++        fs::create("/disk/r16b.bin", Kind::File).unwrap();
++        fs::write("/disk/r16b.bin", 0, &filler3).unwrap();
++        fs::flush("/disk/r16b.bin").unwrap();
++        assert!(fs::read_all(a).unwrap() == data, "test: R16-1: fisierul ramas a pierdut datele dupa un fisier nou");
++        assert!(fs::read_all("/disk/r16b.bin").unwrap() == filler3, "test: R16-1: fisierul nou stricat");
++        fs::remove("/disk/r16b.bin").unwrap();
++        fs::remove(a).unwrap();
++        info!("test: R16-1: .part sters dupa o redenumire taiata: ramane doar numele celalalt, datele lui raman ocupate");
++
+         let before = drivers::nvme::FLUSHES.load(Ordering::Relaxed);
+         let line = fs::flush_all();
+         assert!(line.contains("golite") && !line.contains("refuzate"), "test: {}", line);
+diff --git a/tests/scenarios.txt b/tests/scenarios.txt
+index 0feb6c1a..b5cd7971 100644
+--- a/tests/scenarios.txt
++++ b/tests/scenarios.txt
+@@ -10,7 +10,7 @@ fara-pit  |            | success | CYBER UNIVERSE OS: BOOT OK;;acpi: temporizato
+ log       | test-disk  | success | INFO  jurnal: pornit;;INFO  cpu: GDT si IDT incarcate (CS=0x08, TR=0x28);;mem: usable:;;mem: alocator de cadre gata;;mem: tabele de pagini proprii active;;mem: heap gata;;sched: planificator gata;;acpi: ;;acpi: MADT: 1 procesoare, APIC local la 0xfee00000;;apic: temporizator 100 Hz pornit;;tastatura: PS/2 gata;;mouse: PS/2 gata;;pci: 00:00.0 8086:29c0 clasa 06:00:00 punte gazda;;pci: 00:1f.2 8086:2922 clasa 01:06:01 controler SATA (AHCI);;pci: 6 dispozitive;;rtc: 20;;boot: pornit de pe CD;;boot: 2 fisiere de la Limine;;fs: radacina din initrd;;fs: FAT32 (GPT, 38 MiB) montat la /disk;;mem: recuperat ;;metrici: pornire ;;WARN  jurnal: test avertisment;;ERR   jurnal: test eroare;;exceptie: breakpoint (#BP);;test: dupa breakpoint, nucleul continua;;eliberare invalida sau dubla;;test: 10000 cadre alocate, unice, eliberate;;test: toate cele ;;test: paginare OK;;test: temperatura procesorului: decodarea si pragul OK;;test: heap OK;;test: temporizator OK;;test: fire A1 B1 C1 A2 B2 C2 A3 B3 C3, stive eliberate;;test: preemptiune OK;;mutex: 4 fire x 10000 = 40000;;test: spatii de adrese separate OK;;test: sysret: SS=0x1b CS=0x23 pe Intel si pe AMD;;salut din ring 3;;a iesit cu codul 7;;(pagina prezenta, citire, mod utilizator);;diagnostic #PF (B-007): CR3=;;(aceeasi), adresa in tabelele active -> Some(;;proces oprit: page fault;;a iesit cu codul -1;;test: mod utilizator OK;;test: / = ;;ajutor/ bin/ disk/ etc/;;; /bin = actualizeaza ;;test: ramfs OK;;test: grafica OK;;test: /disk = Un nume lung de fisier.txt, docs/, pachete/, salut.txt;;test: disc OK;;fs: FAT32 (MBR, 38 MiB) montat la /mbr;;test: FAT32 OK;;hello din ELF;;a iesit cu codul 0;;test: ELF stricat refuzat;;test: ELF OK;;Bun venit in Cyber Universe OS!;;cat: /nu/exista: nu exista;;cat: /etc: e director;;test: fisiere din programe OK;;TEST READY|
+ panic     | test-panic | failed  | PANIC: panica intentionata de test |
+ jurnal-panica | test-jurnal-panica | failed | (scriere permisa);;gpu: jurnalul pe loc: /disk/raport/gpu-jurnal-001.txt;;test: jurnal-panica: 15 randuri tinute, scrise la a 16-a golire;;test: jurnal-panica: in generare 1100 randuri si 1100 goliri fara nicio scriere pe disc; 512 aruncate din inel;;test: jurnal-panica: 5 randuri tinute, urmeaza panica;;PANIC: panica intentionata de test cu randuri tinute;;gpu: jurnalul pe loc: 593 randuri tinute scrise pe stick inainte de oprire | | disk=jurnal-panica.img
+-disc-propriu | test-disc-propriu | success | nvme: disc QEMU NVMe Ctrl (80 MiB);;fs: /disk: partitia 2 (GPT) de pe nvme are cyber.rw: discul propriu, scriere permisa;;fs: FAT32 (GPT, 38 MiB) montat la /disk (scriere permisa);;nvme partitia 1 (GPT, EFI (sistem)): de la sectorul 2048, 34 MiB, FAT, fara cyber.rw;;test: discul propriu: inventarul OK;;test: nvme: Flush trimis si acceptat;;test: bucati: 200000 octeti in 4 bucati de 64 KiB;;test: golirea sigura: rescriere fara resturi;;test: Z9-1: prima redenumire taiata;;test: Z9-1: a doua redenumire taiata;;test: golirea discurilor:;;test: disc proba: TRECUT;;gpu: jurnalul pe loc: /disk/raport/gpu-jurnal-001.txt;;test: jurnalul la 6 x 4, 60 de pasi: creste cu 0 octeti;;doar inceputul si sfarsitul, intreg are 83;;copiat pe stick pentru trimite: /usb/raport/gpu-jurnal-;;test: discul propriu: jurnalul gpu pe /disk/raport/gpu-jurnal-001.txt, copiat identic pe /usb/raport/gpu-jurnal-;;kronos: discul propriu /disk are cyber.rw si un model: caut in /disk/kronos (nu pe stick);;kronos: model ales: /disk/kronos/kronos_513_q8_0.kgr;;test: discul propriu OK;;TEST READY | | -drive if=none,id=nv,format=raw,snapshot=on,file={BUILD}/disc-propriu.img -device nvme,serial=cu2,drive=nv -device qemu-xhci -drive if=none,id=st,format=raw,snapshot=on,file={BUILD}/stick-pick.img -device usb-storage,drive=st
++disc-propriu | test-disc-propriu | success | nvme: disc QEMU NVMe Ctrl (80 MiB);;fs: /disk: partitia 2 (GPT) de pe nvme are cyber.rw: discul propriu, scriere permisa;;fs: FAT32 (GPT, 38 MiB) montat la /disk (scriere permisa);;nvme partitia 1 (GPT, EFI (sistem)): de la sectorul 2048, 34 MiB, FAT, fara cyber.rw;;test: discul propriu: inventarul OK;;test: nvme: Flush trimis si acceptat;;test: bucati: 200000 octeti in 4 bucati de 64 KiB;;test: golirea sigura: rescriere fara resturi;;test: Z9-1: prima redenumire taiata;;test: Z9-1: a doua redenumire taiata;;test: R16-1: .part sters dupa o redenumire taiata;;test: golirea discurilor:;;test: disc proba: TRECUT;;gpu: jurnalul pe loc: /disk/raport/gpu-jurnal-001.txt;;test: jurnalul la 6 x 4, 60 de pasi: creste cu 0 octeti;;doar inceputul si sfarsitul, intreg are 83;;copiat pe stick pentru trimite: /usb/raport/gpu-jurnal-;;test: discul propriu: jurnalul gpu pe /disk/raport/gpu-jurnal-001.txt, copiat identic pe /usb/raport/gpu-jurnal-;;kronos: discul propriu /disk are cyber.rw si un model: caut in /disk/kronos (nu pe stick);;kronos: model ales: /disk/kronos/kronos_513_q8_0.kgr;;test: discul propriu OK;;TEST READY | | -drive if=none,id=nv,format=raw,snapshot=on,file={BUILD}/disc-propriu.img -device nvme,serial=cu2,drive=nv -device qemu-xhci -drive if=none,id=st,format=raw,snapshot=on,file={BUILD}/stick-pick.img -device usb-storage,drive=st
+ divzero   | test-divzero     | failed | EXCEPTIE: impartire la zero (#DE);;SISTEM OPRIT |
+ pagefault | test-pagefault   | failed | page fault la adresa 0x00007000deadb000 (pagina lipsa, citire, mod nucleu);;EXCEPTIE: page fault (#PF);;SISTEM OPRIT |
+ doublefault | test-doublefault | failed | EXCEPTIE: double fault (#DF);;SISTEM OPRIT |

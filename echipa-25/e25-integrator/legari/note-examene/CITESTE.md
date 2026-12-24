@@ -81,3 +81,5 @@ legarea se mută pe ea fără schimbări de notă. Suma `noteaza.py` al contextu
 Fișierul vechi nu se mai șterge înainte: așteaptă ca `<nume>.vechi` până când cel nou și-a luat numele, deci după orice oprire rămâne o copie întreagă.
 Fără fișier vechi, `.part` rămâne la o redenumire picată, iar mesajul îi spune numele. S-a schimbat doar programul din `user/src/bin/`.
 **Cere R16-1 în nucleu** (`e25-revizie-os/reparatii-5/R16-1/`), pus înainte. Probat pe Linux, peste un disc simulat; **neprobat în QEMU**: `../reparatii/R15-1/CITESTE.md`.
+
+**25 dec, 01:20 (a cincea tură):** forma cu R15-1 + R16-2, pe `49ad1288` + cele 8 reparații ale revizorului + toate 13 legările: `tools/test.sh note-examene` **trece** în QEMU aici (cloud, fără KVM). Vezi `../LEGARI-TOATE.md`, „a cincea tură”.
