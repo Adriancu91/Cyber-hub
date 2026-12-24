@@ -26,3 +26,18 @@ limbii) le scrie `e25-note` (`echipa-25/e25-note/curatare/`) — îi spun prin `
 - **La fiecare sursă din `CATALOG.md`: data și adresa paginii de licență deschise de mine;** tot ce e trecut din memorie,
   din rezultatul unei căutări sau din citirea altui agent se marchează **„DE RECITIT”** și nu intră în nicio rețetă până
   nu citesc pagina.
+
+## 2026-12-24 18:01 — răspunsurile la Î9–Î15, la cele trei întrebări ale lui `e25-pachete`; B2 aprobat
+| # | ce s-a întrebat | hotărârea | ce urmează pentru mine |
+|---|---|---|---|
+| B2 | rularea potrivirii pe TUF | **APROBAT** (centrul în locul lui Adrian, împuternicirea din 24 dec 07:22); ordinul dat Laboratorului | aștept `laborator-tuf/biblioteca/numaratori.json`, apoi îndrept potrivirea |
+| Î9 | drept UE (traducerea oficială poate fi și automată) | **(a), mai strâns:** doar **DGT-Acquis** și, din EUR-Lex, doar acte **până la sfârșitul lui 2012**, până citesc pagina oficială despre traducere (anul scris de centru e din memoria lui: 2013 / 2017; dacă pagina spune alt an, câștigă pagina). Raft separat „drept UE (traducere oficială)”, **niciodată pe treapta 1**. | citesc pagina oficială, scriu anul citit; proba de 30 cu codul `MASINA` urmărit |
+| Î10 | Reference desk (EN) | **da**, cu proba de 30 întâi și cele șase condiții de la Î2; **doar arhivele până la 31 decembrie 2022** | rețeta cu tăietura de dată |
+| Î11 | MedlinePlus | **nu aducem acum** (pagina oferă fișierul, `robots.txt` îl oprește). În catalog: „de luat de om”, când ajungem la setul de medicină; data fișierului pe raft | — |
+| Î12 | lucrări științifice | **(a):** doar CC BY / CC BY-SA / CC0, **trimise înainte de 1 ianuarie 2023**, doar din surse gratuite; ultimele la rând | — |
+| Î13 | articolele Wikipediei „create automat” | **(a): afară din toate rafturile.** Lista rămâne pe TUF cu semnul `AFARA-automat` (nu se șterge nimic); numărătoarea în fișă | semnul în potrivire / fișa B2 |
+| Î14 | paginile „traduse de la Wikipedia în …” | **(a):** raft separat „traduse de voluntari”, în niciun set până nu e citit **întreg** cu `MASINA` urmărit; **3 din 30** cu sunet de traducere de program → tot raftul afară | citesc pagina uneltei de traducere și scriu ce am citit |
+| Î15 | cum se arată proba de 30 de fire | **(c):** în hub doar titlurile paginilor și numărul secțiunii, fără text și fără nume de utilizatori | — |
+| e25-p 1 | dicționarul (81 % din intrări cu „DEX '98 via dexonline” la referințe) | **cele cu DEX nu se iau** → `NU-SE-POATE.md` (definiții dintr-un dicționar cu drepturi). Pentru cele **13.627 fără DEX**: proba de la Î4 pe 30 (fiecare definiție lângă dicționarele mari); 3 din 30 copiate → afară și ele. **Până atunci arhiva dicționarului nu se aduce pe TUF.** | în catalog, ca înlocuitor: dicționare românești ai căror autori au murit de peste 70 de ani (anul verificat la fiecare; raftul „texte vechi”) |
+| e25-p 3 | textele vechi | **intră doar textele la care și autorul, și traducătorul au murit de peste 70 de ani**, sau publicate fără nume acum peste 70 de ani. **Traducere fără traducător scris → afară. Biblia, ediția 1982 → afară** (`NU-SE-POATE.md`) | pentru religie: o ediție veche care trece regula, cu anul și sursa citite |
+| citire | citirea cuvânt cu cuvânt | codul `NUME` = „de anonimizat”, nu aruncat (programul îl face `e25-pachete`) | după primele 20 de felii: reguli de program din codurile cele mai dese (`GRESIT`, `VECHI`, `GOL`) |

@@ -112,3 +112,32 @@ fiecare pagină „Discuție:…” pe `ro.wikipedia.org/wiki/…` (calea `/wiki
 arhivă, și nu ieșirea programului; (b) proba o citește un cititor pe TUF, după `CITITOR.md`, cu controlul pe a doua citire,
 și vin în hub doar numerele; (c) amândouă. **Recomand (c):** (b) pentru ieșirea programului, (a) ca a doua privire, a mea,
 pe 10 din cele 30.
+
+## Î16 (părere, punctul 1) — Wikiștiri: jumătate din știri sunt preluate de pe alt site
+755 din cele 1.474 de știri cu dată (1,07 MB din 1,92; MĂSURAT) sunt luate de pe situl de știri pentru Europa de Sud-Est
+plătit de guvernul SUA (formatul `{{setimes|…}}` la „Sursă”, numele ziariștilor lui, rezumatele „(AFP, AP … - zz/ll/aa)”).
+Licența Wikiștiri (CC BY 2.5) acoperă ce au scris voluntarii; pentru preluări, ghidul sitului cere ca textul să fie liber
+sau în domeniul public, dar formatul nu scrie nicio licență, iar ziariștii erau localnici plătiți (lucrările lor nu sunt
+neapărat „ale guvernului SUA”). Situl preluat nu mai există, n-am ce citi. **Variante:** (a) preluările afară, rămân 719
+știri scrise de voluntari (0,85 MB); (b) le luăm ca „domeniu public”, cum le-a socotit comunitatea; (c) toată Wikiștiri
+afară. **Recomand (a).** Plus: în proba de 30, o știre cu numele și locurile unor eleve la un concurs (minori) — propun
+regula „știrile cu rezultate de concurs școlar / liste de elevi → afară” (le caut după cuvinte: „elev”, „eleva”, „clasa”,
+„locul”) și o probă pe ele.
+
+## Î17 (părere, punctele 2 și 3) — Wikimanuale: grupul de cărți despre custodie, divorț și sentințe CEDO
+Cel puțin 230 din 841 de pagini (1,02 MB din 3,44; după titlu, MĂSURAT): manuale de custodie, „Manualul părintelui
+divorțat”, „alienare părintească”, rezumate de sentințe CEDO cu **numele părților din procese de familie, cu copii**.
+Sunt scrise de oameni, dar sunt sfaturi juridice dintr-o singură parte (militante), unele pagini trimit la „traduceri
+preluate” de pe situri cu drepturi. **Variante:** (a) tot grupul afară; (b) păstrăm doar paginile care explică legea, fără
+nume de oameni; (c) le păstrăm pe raftul `t9-drept` cu eticheta „delicat”. **Recomand (a):** e puțin, iar riscul (nume de
+copii, sfaturi juridice) e mare. Separat: o pagină („ghid de clinici dentare”, revizuită după 2023) **pare text generat**
+(punctul 8) → propun regula „pagini cu ultima revizie după 31 dec 2022 → afară până la Î18”.
+
+## Î18 (aprobare, punctul 7 și 2) — istoricul paginilor pentru proiectele mici
+Pentru tăietura „scris înainte de 2023” (ca la Î10 și Î12) și ca să văd ce intrări au fost puse de roboți, trebuie
+arhiva cu istoricul (`pages-meta-history`): Wikimanuale 17,1 MB, Wikivoyage 7,3 MB, Wikiștiri 10,8 MB, Wikicitat 9,3 MB
+(SCRIS DE SURSĂ, `dumpstatus.json`; Wikisource 287 MB). Istoricul are **numele de utilizator și IP-urile** celor care au
+scris (date despre oameni). **Propun:** Laboratorul o aduce pe TUF; un program ia pentru fiecare pagină **textul așa cum
+era la 31 dec 2022** și semnul „prima versiune făcută de un robot” (după grupul `bot` al contului, din istoric), apoi
+aruncă numele și IP-urile; în hub doar numărătorile. Varianta: (b) nu luăm istoricul și scoatem paginile revizuite după
+2022 (Wikimanuale 117, Wikivoyage 169, Wikiștiri 134 — MĂSURAT; pierdem și pagini vechi doar îndreptate). **Recomand (a).**

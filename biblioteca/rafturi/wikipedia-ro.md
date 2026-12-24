@@ -96,3 +96,25 @@ Din numărătorile tabelului `category` (pagini direct în categorii, cu dubluri
 ## 7. Ce cer centrului (pe larg în `INTREBARI.md`)
 - **Î13** — articolele „create automat” (`AFARA-automat`): le scot din bibliotecă?
 - **Î14** — paginile „traduse de la Wikipedia în …” (`SEMN-tradus`): traducerea poate porni de la o traducere automată.
+
+## 8. Rularea de pe TUF, 24 dec 2026 (`laborator-tuf/biblioteca/b2b3-20261224/rafturi_numaratori.json`) față de predicția din §4
+Potrivirea SHA-256 `0be6a547…` (aceeași), 551.002 articole, proba `potrivire/test` 12/12 pe TUF. MĂSURAT de Laborator.
+| raft | predicția | pe TUF | în interval? |
+|---|---|---|---|
+| `t3-locuri` | 150.000 – 230.000 | 159.036 | da |
+| `t3-oameni` | 95.000 – 140.000 | 101.497 | da |
+| `t11-film` | 25.000 – 50.000 | 16.108 | **nu** (sub) — filmele au multe categorii, dar arborele „Filme” n-a ajuns la toate |
+| `t6-astronomie` | 25.000 – 40.000 | 36.541 | da |
+| `AFARA-automat` | 40.000 – 46.000 | 45.954 | da |
+| `SEMN-in-viata` | 15.000 – 35.000 | 24.795 | da |
+| `SEMN-tradus` | 0 – 28.000 | **1** | da — semnul stă pe paginile de discuție, nu pe articole: raftul „traduse de voluntari” (Î14) se poate face doar din discuții (Î2, ianuarie) |
+| `t3-sport` | 30.000 – 70.000 | 29.994 | **nu** (sub, cu 6) |
+| `t3-ani` | 3.000 – 6.000 | 7.475 | **nu** (peste) — intră și listele de evenimente pe ani |
+| `t3-geografie` / `t3-istorie` | 10.000 – 50.000 | 56.387 / 31.099 | **nu** / da |
+| științe, drept, economie, medicină, inginerie, informatică (1.000 – 15.000 fiecare) | | chimie 8.377, fizică 8.310, matematică 8.391, medicină 10.381, inginerie 11.929, informatică 5.084, drept 2.811, economie 12.183; **biologie 44.392** | toate da, **afară de biologie** (peste: cioturile de insecte și păianjeni, câte un articol pe specie) |
+| fără raft | 8 % – 25 % | 82.514 (15,0 %) | da |
+| pe 2+ rafturi | 15 % – 40 % | 199.696 (36,2 %) | da |
+**Judecata:** 16 din 21 de rânduri în interval. Intervalele nu se schimbă (regula din §4). Ce fac mai departe: cele mai
+dese categorii fără raft (`rafturi_numaratori.json`: cioturi de muște, păianjeni, geografia Franței, așezări din Ucraina)
+— adaug reguli pentru ele în `potrivire/wikipedia_ro.tsv` (biologie / locuri) și o etichetă „ciot pe specie” pe care
+setul poate să o lase afară; apoi proba de 30 pe rafturile mici, din ieșirea de pe TUF.
