@@ -1,4 +1,4 @@
-# e25-revizie-os — starea (2026-12-24 2026-12-24 14:28, Europe/Bucharest)
+# e25-revizie-os — starea (2026-12-24 14:28, Europe/Bucharest)
 
 **Pasul:** runda a cincea (nota centrului 24 dec 08:53), **trecerea 6 gata** (fără nimic nou: OS `main` tot la **`4022d32b`**, legările integratorului
 neschimbate de la 12:59). Predările trecerii 5 rămân valabile. Doar citire; nimic în depozitul OS, nimic pe placă, nimic în QEMU. Siguranța sărită.
