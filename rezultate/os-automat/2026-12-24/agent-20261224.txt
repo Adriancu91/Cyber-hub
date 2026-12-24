@@ -391,3 +391,28 @@ Oprirea de urgenta e activa.
 
 **Abateri:** nu sunt erori sau avertismente. Placa nu incetineste din cauza caldurii. Mesajele repetate „scriere fara recitire” sunt doar note de jurnal. Testul 3/6 e inca in lucru.
 
+2026-12-24 12:56 tura 30
+**Ce ruleaza:** lista automata e la testul 3 din 6 (test pe placa video, planificat la 170000 de pasi). Raportul se scrie in /usb/auto/raport-20261224-1154.txt.
+
+**Cifre:** calculatorul merge de circa 1 ora si 13 minute. Memorie libera: circa 122 GiB; folosita: circa 5,2 GiB. Reteaua e conectata la 100 Mb/s.
+
+**Ce lipseste:** in randurile noi nu apar pasii facuti, viteza, pierderile sau temperatura. Jurnalul arata doar operatii repetitive de rutina ale placii video.
+
+**Abateri:** nu sunt erori sau avertismente. Testul 3/6 e inca neterminat, deci lista automata nu s-a incheiat.
+
+2026-12-24 13:07 tura 35
+**Ruleaza acum:** lista automata, pasul 3 din 6: testul pe placa video (`test-placa`, 170000 de pasi planificati). Calculatorul e pornit de aproximativ 1 ora si 23 de minute.
+**Placa video:** 65 °C, nucleul la 1935 MHz, memoria la 9501 MHz, la viteza maxima (P0). Incarcare bruta: 89 la nucleu, 57 la memorie. Consum: 259 W din limita de 290 W.
+**Memoria calculatorului:** folositi aproximativ 5,2 GiB, liberi aproximativ 122 GiB. Reteaua e conectata (100 Mb/s).
+**Abateri:** nicio eroare si niciun avertisment. Placa nu e incetinita de caldura, iar toate citirile au reusit.
+**De retinut:** randurile noi nu arata cati pasi s-au facut, viteza sau pierderile, deci progresul testului nu se vede inca.
+
+2026-12-24 13:17 tura 40
+**Ruleaza acum:** lista automata, pasul 3 din 6. Este un test pe placa video cu 170.000 de pasi si lot 6, pornit de aproximativ 1 ora si 34 de minute. Randurile noi din jurnal nu arata pasul la care a ajuns, viteza sau pierderile, asa ca nu le pot raporta.
+
+**Placa video:** 65 °C, incarcata 99%, cu memoria folosita 65%. Consuma aproximativ 259 W din limita de 290 W. Ceasurile sunt 1935 MHz (nucleu) si 9501 MHz (memorie), la performanta maxima, fara incetinire din cauza caldurii.
+
+**Calculatorul:** memoria are liberi aproximativ 122 GiB, iar aproximativ 5,2 GiB sunt folositi. Reteaua este conectata la 100 Mb/s.
+
+**Abateri:** nu apar erori sau avertismente, toate randurile sunt informative. Testul este inca in lucru.
+
