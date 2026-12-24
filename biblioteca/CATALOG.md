@@ -214,10 +214,34 @@ Fiecare pagină de licență am deschis-o în această tură (de mine din termin
 |---|---|---|---|---|---|---|
 | 6.3 | **Light and Matter** (B. Crowell), 10 cărți de fizică | 6, 10 | en | CC BY-SA 3.0 (pagina de drepturi a cărții, rev. 2020), fără fotografiile altora; arhiva surselor CC BY-SA 4.0 | surse 230.187.504 o., SHA-1 `4abc1211…` (S) | de propus pentru TUF (punctul 7) |
 | 10.7 | **Lessons In Industrial Instrumentation** (T. Kuphaldt) 3.01 | 10 | en | CC BY 4.0 (`ibiblio.org/kuphaldt/socratic/sinst/`) | surse 306.863.538 o., din 4 ian 2019 (M) | de propus pentru TUF (punctul 7) |
-| 10.8 | **ModEL** (T. Kuphaldt), 196 de module de electrotehnică | 6, 10 | en | CC BY 4.0 (`ibiblio.org/kuphaldt/socratic/model/`) | 3.617.945.600 o. (M); ~1,5 mil. cuvinte (≈) | proba 22/30 → reguli R0–R4; **Î28** (26/30 schimbate după 2023) |
+| 10.8 | **ModEL** (T. Kuphaldt), 196 de module de electrotehnică | 6, 10 | en | CC BY 4.0 (`ibiblio.org/kuphaldt/socratic/model/`) | 3.617.945.600 o. (M); ~1,5 mil. cuvinte (≈) | după Î28 doar 15 module ≤ 2022, 31.429 de cuvinte (M); proba a doua 26/30 (29 în context); rețeta `retete/manuale-en/RETETA-M3.md` |
 | 10.9 | **Mechanics Map** (J. Moore) | 6, 10 | en | CC BY-SA 4.0 pe copia Pressbooks; „Share-alike” fără versiune pe site-ul nou | nemăsurat | `robots.txt` DE RECITIT |
 | 10.10 | **Open RN**, 14 cărți de asistență medicală (2021–2025) | 10 | en | CC BY 4.0, cu excepții pe pagină | nemăsurat | **Î29**; `robots.txt` DE RECITIT |
 | — | **Open Textbook Library** (catalogul a 2.061 de manuale, cu licența fiecăruia) | harta | en | catalogul: CC BY 4.0 (`license.xml`) | 207 pagini de listă (M); `Crawl-delay: 120` | listă de făcut de Laborator (PREDARE) |
 **Respinse la B6** (`NU-SE-POATE.md`): BCcampus (`ai-train=no`), trei manuale NC, Presa Universitară Clujeană („In
 Copyright”). **Manualele digitale ale Republicii Moldova** (`eduresurse.gov.md`): pagina nu s-a deschis → DE RECITIT.
 **În română: niciun manual liber găsit** pentru treptele 6, 9, 10.
+
+## Pasul B7 — programare (24 dec, 22:50–23:10; fiecare pagină deschisă de mine din terminal în această tură)
+Treapta 8. Azi Kronos are doar cod Python (The Stack) și cerințe → cod (MBPP, Exercism) — **nicio documentație, nicio
+carte, nimic în română** (`ACOPERIRE.md`). Căutam text scris de oameni **despre** programare: explicații, cărți, ghiduri.
+| # | sursa | ce e | limba | licența (citită 24 dec, unde) | data / ediția | regulile site-ului | starea |
+|---|---|---|---|---|---|---|---|
+| 8.2 | **The Rust Programming Language** (`rust-lang/book`) | carte cu exemple | en | Apache-2.0 sau MIT, la alegere (`COPYRIGHT`, raw din depozit) | schimbată mereu → **copia git de la 31 dec 2022** (aceeași tăietură ca Î10/Î12/Î28) | din git, nu de pe site | **Î31** (licență de program pe text) |
+| 8.3 | **The Rust Reference**, **Rust by Example**, **The Rustonomicon** (`rust-lang/reference`, `…/rust-by-example`, `…/nomicon`) | referința limbajului, exemple explicate, partea „unsafe” | en | MIT (+ Apache-2.0 la Rust by Example, scris în README); `LICENSE-MIT` citit la Reference și Nomicon | copia git de la 31 dec 2022; la Rust by Example doar textul englez (traducerile `po/` afară) | din git | **Î31** |
+| 8.4 | **Documentația Go** (`go.dev`: Effective Go, specificația, ghidurile, blogul) | ghiduri și articole | en | „Except as noted” **CC BY 4.0**, codul BSD (`go.dev/copyright`) | site viu → copia din depozitul site-ului de la 31 dec 2022 | `robots.txt`: `Allow: /`, fără semnal AI | de verificat în depozit ce e „as noted” |
+| 8.1 | **MDN** (`mdn/content`) | documentația web | en | text CC BY-SA 2.5, exemple CC0 / MIT (citit la B1) | copia git de la 31 dec 2022 | din git (site-ul: `robots.txt` oprește doar `/api/`, `/media`) | de verificat (mare, nemăsurat) |
+| 8.5 | **Structure and Interpretation of Computer Programs**, ed. 2 (Abelson, Sussman, Sussman) | carte de programare clasică | en | **CC BY-SA 4.0**, scris pe pagina cărții de la MIT Press (`mitp-content-server.mit.edu/…/sicp.zip/index.html`) | 1996 | `robots.txt` lipsă | bun; mic |
+| 8.6 | **Algorithms** (Jeff Erickson) | manual de algoritmi, 472 de pagini | en | **cartea CC BY 4.0**; restul notelor de curs **NC-SA** → afară (`jeffe.cs.illinois.edu/teaching/algorithms/`) | ed. 1, iunie 2019 | `robots.txt` lipsă (pagina de eroare) | doar PDF → trebuie scos text din PDF (fără program încă) |
+| 8.7 | **Open Data Structures** (Pat Morin) | structuri de date, cu surse LaTeX pe GitHub | en | „Creative Commons Attribution License” (`opendatastructures.org`), **versiunea nescrisă pe pagină** → de citit în surse | ed. 0.1 (anii 2010) | `robots.txt` lipsă | DE RECITIT versiunea |
+| 8.8 | **Documentația Python** (`docs.python.org`) | referința limbajului și a bibliotecii, ghiduri | en | **PSF License v2** pentru pagini, **0BSD** pentru exemple (scris în subsolul paginii și la „History and License”) | versiunea 3.11 (oct. 2022) — arhiva oferită de site | `robots.txt`: oprește doar `/dev`, `/release`, versiunile vechi 2.x | **Î31** |
+| 8.9 | **Documentația PostgreSQL** | manualul bazei de date | en | **PostgreSQL License** (permisivă, „software and its documentation”; `postgresql.org/about/licence/`) | versiunea 15 (oct. 2022) | `robots.txt`: oprește `/docs/devel/` și listele de e-mail | **Î31** |
+| 8.10 | **ArchWiki** | ghiduri Linux scrise de voluntari | en | **doar GFDL 1.3** (subsolul paginilor) | wiki viu | `robots.txt`: oprește doar paginile tehnice | **Î31** (GFDL singură) |
+| 8.11 | **Rosetta Code** | aceeași problemă rezolvată în sute de limbaje | en | DE RECITIT (pagina de drepturi a cerut o verificare „nu ești robot”; n-am trecut-o) | — | — | DE RECITIT |
+**Respinse la B7** (`NU-SE-POATE.md`): **cppreference** (`robots.txt`: `Content-Signal: ai-train=no`), notele de curs ale
+lui Erickson (NC-SA). **În română:** n-am găsit nicio carte sau documentație de programare liberă; rămân articolele de
+informatică din Wikipedia RO (raftul „programare” din B2) și cărțile de programare din Wikimanuale (rețeta
+`wikimedia-ro-mic`). **Ordinea în care le-aș aduce:** (1) SICP și Rust Book + Reference + Rust by Example + Nomicon
+(mici, din git, copia 31 dec 2022) după Î31; (2) Go (CC BY 4.0, fără întrebare) după ce citesc în depozit ce e „as noted”;
+(3) MDN (mare; întâi măsurat); (4) Python și PostgreSQL după Î31; (5) Erickson când avem un cititor de PDF; ArchWiki doar
+catalogat. Toate se citesc întregi (sunt mici și dense; codul din ele se verifică și prin compilare, nu doar la ochi).

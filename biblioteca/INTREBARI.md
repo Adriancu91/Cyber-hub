@@ -276,3 +276,14 @@ semn, nimic șters); (b) se iau doar birourile Mathematics, Computing și Langua
 paginilor pe birouri, de măsurat); (c) Reference desk afară din toate rafturile — pierdem cea mai bună conversație în
 engleză pe care am găsit-o. **Recomand (a)**; dacă cititorii nu ajung la 27 / 30 pe proba de după ei, atunci (b).
 Până la răspuns nu pun nimic din Reference desk într-o rețetă de aducere (Î25 e altă sursă).
+
+## Î31 (părere, punctul 1) — programare: licențe de program puse pe text, și GFDL singură (B7, `CATALOG.md` „Pasul B7”)
+Cele mai bune cărți și documentații de programare găsite azi nu au licență Creative Commons, ci **licențe de program**,
+puse chiar pe text: Apache-2.0 / MIT (cărțile Rust; Rust Book e deja în catalog ca „lămurit”), **PSF License v2**
+(documentația Python; exemplele 0BSD), **PostgreSQL License** (scrie limpede „software and its documentation”). Toate
+dau voie la orice folosire, și comercială, **cu condiția să păstrezi anunțul de drepturi și textul licenței**. Altă
+grijă: **ArchWiki are doar GFDL 1.3**, care cere ca textul licenței să meargă cu fiecare copie și are reguli pentru
+„secțiuni invariabile”. **Variante:** (a) licențele de program permisive se primesc ca CC BY (anunțul și textul
+licenței stau în fișa raftului și în manifestul setului, lângă date); GFDL singură doar catalogată; (b) se primesc și
+GFDL; (c) doar CC / domeniu public. **Recomand (a).** La toate: copia de la 31 dec 2022 (din git sau arhiva versiunii
+din 2022), ca la Î10 / Î12 / Î28. Go (CC BY 4.0) și SICP (CC BY-SA 4.0) nu așteaptă răspunsul.

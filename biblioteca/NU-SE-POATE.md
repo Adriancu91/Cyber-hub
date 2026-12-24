@@ -47,6 +47,8 @@ pagina scrisă în `examene/*/SURSE.md`.
 | **ParlaMint-RO** (dezbaterile Parlamentului României, CC BY 4.0) | nu există în ParlaMint 5.0 (29 de corpusuri, fără RO); în 3.0 doar taxonomii, lipsă în 4.0–4.1 (după `examene`) | citit 24 dec: lista fișierelor din `hdl.handle.net/11356/2004` |
 | **PEP-urile fără paragraf de licență** (de ex. 211, 217) | nu scriu nicio licență | proba B5, 24 dec (`rafturi/discutii.md` D3) |
 | Paginile de discuție ale articolelor Wikipediei, **după ianuarie 2027** | forma de arhivă care le are (`pages-meta-current`) se oprește; vine alta (de verificat atunci) | citit: `wikitech.wikimedia.org/wiki/Legacy_content_dumps_sunset` |
+| **cppreference** (referința C și C++, wiki) | licența conținutului n-am putut-o citi (pagina de drepturi cere verificarea „nu ești robot”); oricum `robots.txt` cere: `Content-Signal: search=yes,ai-train=no` și oprește roboții de antrenare — o rezervare scrisă limpede, ca la Î6 / Î20; pierdem cea mai bună referință C++ | citit 24 dec: `en.cppreference.com/robots.txt` |
+| **Notele de curs ale lui Jeff Erickson** (în afară de cartea „Algorithms”) | CC BY-NC-SA 4.0 („more restrictive”) — fără folosire comercială | citit 24 dec: `jeffe.cs.illinois.edu/teaching/algorithms/` |
 
 ## Sunt examene (doar pentru notare, niciodată pe rafturi)
 Belebele, FLORES-200, Global PIQA, GSM8K **test**, ARC **test**, HumanEval(+), MBPP **test** și copiile lui, subiectele
