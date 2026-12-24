@@ -1,1 +1,1 @@
-ocupat · început 2026-12-24 21:33 · sarcina: nota 21:08 (punctul fără amprentă K5, NEAMPRENTAT.md) apoi nota 21:18 (RISIPA.md) · estimat gata: 23:00
+liber · terminat 2026-12-24 21:46 · următorul pas: rapoartele M-1 și --nefinit-unde când apar; tabelul R-3 al lui Cyber-GPU lângă RISIPA.md §3

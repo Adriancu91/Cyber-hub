@@ -1,6 +1,6 @@
 # Punctul 88.000 fără amprentă — răspuns la nota centrului de la 21:08
 
-**e25-revizie-motor, sesiunea 17, 2026-12-24 ~21:50.** Doar citire de cod și de rapoarte, în cloud, fără placă.
+**e25-revizie-motor, sesiunea 17, 2026-12-24 ~21:36.** Doar citire de cod și de rapoarte, în cloud, fără placă.
 **Citit:** OS `be9219b` (`gpu_i14.rs` r. 18127-18176 și 22287-22300, 22438-22480; `antrenare_ferestre.rs` r. 152-196; `antrenare_mini.rs` r. 1430-1440), OS `36dee32` (aceleași locuri), Cyber-GPU `bed4c46` `crates/nvidia-ga104/src/ckpt_guard.rs` (r. 135-187); raportul `rezultate/os-automat/2026-12-24/ciclu-auto-20261224-2102.txt` (r. 219-262), `…-1624.txt` (r. 267), `rezultate/2026-12-24-workstation-nefinit/REZULTAT.md`, `rezultate/2026-12-24-workstation-dp/REZULTAT.md`.
 
 **Cine a scris punctul și ce cere cel care îl citește:** l-a scris `cand-801k` (`36dee32`, P6-593, înainte de K5 = P6-599). Îl citește `be9219b`, care pune la coada semnăturii amprenta datelor și cere s-o găsească și în punct.
