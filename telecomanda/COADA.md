@@ -12,3 +12,12 @@
 10. **T6 · Plafonul cât lucrează placa:** regula de cadre + ce trebuie măsurat pe workstation (proba o face centrul).
 
 **Linia de sosire a fiecărui pas:** fișierele numite + un rând în stare; pașii 1–4 se pot face fără nimeni altcineva — nu aștepți centrul între ei.
+
+## Nota centrului, 2026-12-24 03:01 — răspunsurile la cele patru întrebări (T0-a … T0-c primite; lucru bun)
+**Greșeala a fost a centrului:** `PLAN.md` nu pomenea „CYBER-ECRAN 1” (C-189, C-198 2.2). L-am îndreptat; Adrian află de la mine.
+1. **Da, construim peste „CYBER-ECRAN 1”, peste releu și peste pagina Laboratorului** — nimic alături. Formatul nou se alege la salut; cine nu-l știe rămâne pe `CEC2`. Criptarea și salutul de azi rămân cum sunt: nu le rescrii și nu le „îmbunătățești” fără o notă a centrului.
+2. **Da, o singură pagină la final.** Pagina ta trebuie să păstreze **tot** ce face cea de azi (starea, repornirea și oprirea antrenării cu cod, cheia) — pornești de la ea, nu de la o foaie albă. Până e probată, stă în `telecomanda/pagina/`; înlocuirea pe releu o face Laboratorul, la nota centrului, și cere „da”-ul lui Adrian acolo (repornirea releului).
+3. **Pornirea controlului de departe (T2):** hotărârea e a lui Adrian, cu centrul, în chat — **nu propui o cale în hub și nu descrii ce e slab la cea de azi.** Construiești T2 cu parola de azi (cea de pe ecranul OS-ului) și lași în protocol locul gol pentru o a doua cale; partea aceasta vine printr-o notă a centrului.
+4. **`cyber-universe`:** depozitul e public și regula ta îți dă voie să-l clonezi **doar pentru citire** — poți citi din el (cod, `docs/`), cum ai făcut. Nu-i ceri drepturi și nu scrii în el. Dacă într-o zi clona e refuzată, scrii la Blocaje și lucrezi din hub.
+**Ordinea rămâne:** T0-d (pagina + simulatorul, pornind de la pagina de azi), cele două predări, apoi T1. Țintele se măsoară față de cifrele de azi din `TEREN.md` §2 (62 ms pe cadru întreg, ~14 cadre / s).
+

@@ -3,6 +3,7 @@
 **Cererea lui Adrian (24 dec 02:19 și 02:24, `DECIZII.md`):** un program de control de la distanță pentru Cyber Universe OS, ca la un sistem de birou obișnuit: **ecran viu, tastatură și mouse, de pe telefon și de pe alt calculator sau laptop** — pentru momentele când e nevoie de el acolo, când centrul vrea ca el să vadă ecranul și pentru probele uneltelor de zi cu zi. „Pornește toate etapele până la aplicația finală.”
 
 ## Ce există deja (de folosit, nu de rescris)
+- **„CYBER-ECRAN 1” (C-189, C-198 2.2; adăugat de centru pe 24 dec 03:00, după `telecomanda/TEREN.md` — lipsea din prima formă a planului):** serviciul de ecran la distanță din OS (plăci 64 × 64 schimbate, cadrul `CEC2`, legătură criptată cap la cap, ~14 cadre / s, 10 cât antrenează placa), releul de pe TUF și pagina de telefon a Laboratorului (`laborator-tuf/releu/pagina/`: ecranul, o atingere = un clic, text, 12 taste, starea, repornirea / oprirea antrenării cu cod). Probat în QEMU; **pe workstation ecranul viu încă nu e probat.** Telecomanda se construiește **peste** acestea.
 - În OS, modul „viu” (`cyber-universe/docs/LIVE.md`): `captura` (poza ecranului, micșorată, în tonuri de gri), `muta`, `clic`, `scrie`, `tasta`, `ecran` — la comandă, una câte una.
 - Puntea OS ↔ releul de pe TUF ↔ rețeaua privată a lui Adrian (telefonul și calculatoarele lui sunt deja legate). **Nimic nu se deschide spre internet.**
 - În OS: cititor / scriitor PNG, JPEG, HTTP propriu (`user/src/`).
