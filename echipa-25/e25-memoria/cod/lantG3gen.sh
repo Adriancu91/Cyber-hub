@@ -7,6 +7,9 @@ D=/home/claude/g3; L=$D/lucru; Z=$H/rezultate/simG3
 U=/home/claude/build/numarari/target/release/examples/unealta
 LIB=/home/claude/build/numarari/legatura/target/release/libnumarari_c.so
 cd $R
+# 24 dec, 21:45: generările și antrenarea în paralel (2 + 2 fire pe 2 nuclee) s-au încetinit una pe alta de 3–6 ori;
+# de aici generările pornesc abia după ce lantG3.sh a terminat toate antrenările (pe rând, fără suprapunere).
+while ! grep -q GATA /home/claude/lantG3.log; do sleep 30; done
 astept() { while [ ! -f $1 ]; do sleep 30; done; }
 lam() { python3 -c "import json,sys;e=json.load(open(sys.argv[1]))[sys.argv[2]];print(e['lambda'],e['alfa'])" $Z/lam-s1.json $1; }
 gen() { # model nume straturi samanta brate moduri [trageri]
