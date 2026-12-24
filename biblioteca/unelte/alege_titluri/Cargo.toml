@@ -1,0 +1,12 @@
+[package]
+name = "alege_titluri"
+version = "0.1.0"
+edition = "2021"
+description = "Alegerea articolelor dupa o lista de titluri scoasa dintr-o pagina wiki (raftul t3-vitale, B8), fara dependente"
+license = "MIT"
+publish = false
+
+[lib]
+path = "src/lib.rs"
+
+[dependencies]

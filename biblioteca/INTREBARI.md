@@ -308,3 +308,14 @@ păstrăm — sunt atribuiri publice, ca numele autorilor unei cărți; (c) scoa
 207.100 de cuvinte de istorie a limbajului, 16 %, MĂSURAT). **Recomand (a):** pierdem doar nume, nu idei, iar licența PSF nu cere
 păstrarea lor (cere doar mențiunea de copyright a fundației și acordul de licență, ținute lângă date). Până la răspuns,
 rețeta `RETETA-PY-PG.md` rămâne cum e (cu numele); regula P3 se adaugă înainte de aducere dacă alegeți (a).
+
+## Î34 (părere, punctele 1 și 9) — *forall x: Calgary*: site-ul oprește în `robots.txt` robotul de antrenare al unei firme de AI
+Manualul de logică *forall x: Calgary* (Open Logic Project) e sub CC BY 4.0, scris pe pagina cărții. Dar
+`forallx.openlogicproject.org/robots.txt` și `builds.openlogicproject.org/robots.txt` (citite azi) au doar două rânduri:
+„User-agent: GPTBot” / „Disallow: /” — opresc robotul cu care o firmă de AI adună texte pentru antrenare. Pe noi nu ne
+numesc, iar licența dată rămâne. **Variante:** (a) îl citim ca pe o voință a autorilor („nu pentru antrenarea AI”), ca la
+`ai-train=no` (Î6, Î20): cartea **nu se ia**, nici de pe site, nici din depozitul ei, și trece în `NU-SE-POATE.md`; (b) îl
+citim strict, ca oprire doar pentru acel robot: o aducem o singură dată, din depozit, cu licența CC BY 4.0; (c) le scriem
+autorilor (doar Adrian, dacă vrea). **Recomand (a):** e mai strict și se potrivește cu cum am făcut până acum; avem
+oricum celălalt *forall x* (P.D. Magnus, CC BY 4.0, fără nicio oprire pe site). La fel aș face cu orice alt site care
+oprește pe nume roboții de antrenare AI (o regulă pentru toată biblioteca: „R-AI”).
