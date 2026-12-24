@@ -63,3 +63,4 @@
 - **Runda a cincea, trecerea 5 (24 dec):** citite OS `main` `4022d32b` (`kernel/src/fs/vfs.rs` `components`, `fs/fat32.rs`, `syscall/mod.rs` `sync`,
   `user/src/heap.rs`, `net/telecomanda.rs`), legările hub `4fee336f7` (`desfacere/legare.diff`: `user/src/bin/desface.rs`, crate-ul
   `desface_examene`; `intrari`, `schimb`, `pachet/aduce.sh`). `reparatii-5/DS-1/` și testul DS-1 din `reparatii-5/teste/` sunt scrise de mine.
+- Trecerea 7 (24 dec): `reparatii-5/verificari-vp/` scris de noi; `sum` și `start_head` luate din legarea `verifica-pachet` a lui `e25-integrator` (cod al proiectului), cu discul și suma înlocuite; nicio sursă din afară.

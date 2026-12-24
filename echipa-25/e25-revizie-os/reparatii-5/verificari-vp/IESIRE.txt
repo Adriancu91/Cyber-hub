@@ -1,0 +1,6 @@
+2. sum pe bucati, citiri scurte la intamplare: 2000 / 2000 la fel ca pe tot fisierul, 0 diferite; fisier mai scurt decat marimea: 2000 / 2000 eroare
+3. start_head: 73 bune, 0 gresite (se opreste, <= 64 MiB, <= marimea, cuprinde antetul; citirea scurta = nimic)
+4. note-r4 write_out, taiat dupa fiecare pas:
+  taiere dupa pasul 7: sub nume None, .part Some("NOU"); rularea urmatoare sterge .part -> sub nume None
+4. 9 locuri de taiere, 1 lasa dosarul fara rezultat sub nume
+VERIFICARI 2-3: DA

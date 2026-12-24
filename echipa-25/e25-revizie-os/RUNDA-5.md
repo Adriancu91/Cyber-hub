@@ -115,3 +115,19 @@ PREDARE → cyber-universe: trecerea 5 — DS-1 (`reparatii-5/DS-1/reparatie.dif
 - Legările lui `e25-integrator`: neschimbate de la 12:59 (`desfacere`, `note-ec1`, `pachet`, `telecomanda`), citite toate în trecerea 5.
   Următoarea care vine: `antrenare verifica-pachet` (integratorul lucrează la ea de la 13:56); o citesc când apare.
 - Deci, după nota centrului: doar (1), fără nimic nou; primele 10 și predările trecerii 5 rămân valabile. Z9-1, Z9-2, Z7-3, R4-2, R5-1 tot neaplicate.
+
+## Trecerea 7 — 2026-12-24 15:28–15:38 · OS `main` tot la `4022d32b`
+Predicția: `PREDICTIE-9.md` (4 / 4 DA). Brațul B (L2, L5), K2 / K5, T5: nimic nou în `main` (`git log 4022d32b..origin/main` gol).
+- **(1) Legări:** două noi, `verifica-pachet` (`antrenare verifica-pachet`) și `note-r4` (`run note-r4`) → `LEGARI-CITITE.md`, trecerea 7. Toate opt se
+  aplică pe `4022d32b` și se compilează (nucleul 0 erori / 44, programele 0 erori). Citite tot; punctele cerute de integrator verificate: căile,
+  citirea scurtă, antetul ca pe Linux, nimic scris; `leaks` = `scurgeri::principal`, fără `.part` pe drumurile de eroare, „lipsă” doar la `E_NOT_FOUND`.
+  Proba pe procesor: `reparatii-5/verificari-vp/` (sumele pe bucăți 2 000 / 2 000, `start_head` 73 / 73). **Nimic cu pierdere de date.**
+  Mărunte: VP-1, VP-2 (lent, de știut înaintea nopții B), NR-1, NR-2.
+- Z9-1, Z9-2, Z7-3, R4-2, R5-1, DS-1: tot neaplicate în `main`.
+
+### Primele 10, acum (neschimbate)
+1. **Z9-1** · 2. **EC1-3** · 3. **Z9-2** · 4. **R4-2** · 5. **EC1-1** · 6. **Z7-3** · 7. **R6-1** · 8. **DS-1** · 9. **R5-3** · 10. **R5-1**.
+(Apoi: PK-2, R5-2, SC-2, EC1-2, R6-2, R6-3, DS-2, SC-1, NR-1, IN-1, DS-3, VP-2, NR-2, VP-1, R5-5, TC-1.)
+
+PREDARE → cyber-universe: trecerea 7 — `verifica-pachet` și `note-r4` citite de al doilea cititor, se pot aplica așa (`LEGARI-CITITE.md`, trecerea 7);
+proba: `cargo run --release` în `reparatii-5/verificari-vp/` = `IESIRE.txt`.

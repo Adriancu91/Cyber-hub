@@ -101,3 +101,55 @@ la fel pentru text și fișier. Testele bibliotecii au o probă nouă pentru o m
 (`telecomanda_schimb.rs:169`, `let _ = fs::flush(FILES_IN)`); SC-2, IN-1 neschimbate.
 
 PREDARE → cyber-universe: această secțiune + `reparatii-5/DS-1/` (se aplică după `desfacere/legare.diff` pe `4022d32b`).
+
+# Trecerea 7 (24 dec 2026, 15:28–15:38): `verifica-pachet` (nou) și `note-r4` (nou)
+Predicția, scrisă înainte de proba pe procesor: `PREDICTIE-9.md` (4 / 4 DA). QEMU nu e în acest mediu: proba e doar pe procesor, pe logica izolată.
+
+## Se aplică și se compilează
+Toate opt, în ordinea predării (pachet cu `aduce.sh` → cec3 → intrari → schimb → note-ec1 → desfacere → verifica-pachet → note-r4), pe OS `main`
+**`4022d32b`**: `git apply` curat; `aduce.sh` ia crate-ul din commitul hub-ului `52e381e5f`, suma `ff2a2d8e…` se potrivește (rulat). Nucleul
+`cargo check --release` 0 erori (44 de avertismente, ca baza); programele 0 erori, `note_r4` adăugat singur în `Cargo.lock`, fără avertismente la `note-r4`.
+
+## `verifica-pachet` (`antrenare verifica-pachet …`) — citit tot `kernel/src/shell/antrenare_verifica_pachet.rs` (238 de rânduri)
+Ce cere integratorul, punct cu punct (fiecare drum urmărit de două ori):
+- **Căile:** fără argument = `antrenare_copiaza_pachet::DEST` = `antrenare_mini::PACHET_513_DIR` = `/disk/antrenare/pachet`; un nume trece prin
+  `is_name` (cel mult 64 de caractere, fără `/`) și `fs::on_stick` (`/usb/antrenare/pachete/<nume>`, `/usb2/…` când OS-ul a pornit de pe disc și pe
+  `/usb` nu e); `/…` = orice dosar. **Sigur.**
+- **Un fișier scurt la citire oprește:** `sum` dă eroare la o citire de 0 octeți înainte de mărime, iar `?` oprește tot cu `REFUZAT: …` (nicio sumă
+  greșită). La `start_head`, o citire scurtă dă „nimic”, ca `read_exact` pe Linux; apoi `sum` pe același fișier oprește oricum. **Sigur** (+ proba).
+- **Antetul startului:** pe Linux se citesc dintr-o dată `min(mărime, 64 MiB)`; aici 1, 4, 16, 64 MiB până se citește antetul. `noapte::verifica`
+  folosește din acel început doar `Kgr::citeste_antet` (cheile și tabelul; mărimea vine separat, din listă), deci judecata e aceeași. **Sigur.**
+- **Nimic nu se scrie:** doar `fs::kind`, `list`, `size`, `read`, `read_all`. **Sigur.**
+- **Memoria:** cel mult un tampon de 1 MiB + antetul (cel mult 64 MiB, doar pentru un start stricat al cărui antet nu se citește) + cele patru fișiere
+  mici (fiecare cel mult 256 MiB, la un pachet adevărat ~3,5 MB). Grămada nucleului crește până la 8 GiB (`mem/heap.rs:33`). Fără problemă.
+
+| # | Fișier:rând (după legare) | Ce se poate întâmpla | Gravitate | Cât de sigur | Reparația |
+|---|---|---|---|---|---|
+| VP-1 | `antrenare_verifica_pachet.rs:54-55` | `antrenare verifica-pachet /` → `trim_end_matches('/')` face din cale `""` → „nu pot citi dosarul”. Nimeni nu are pachetul la rădăcină. | mărunt | sigur | în cuvinte: `"/"` rămâne `"/"`. |
+| VP-2 | `:122-147` (`sum`) | Pe stick (forma cu nume), întregul start (~392–506 MB) se citește prin USB-ul OS-ului; timpul pe workstation e necunoscut (QEMU: 14,9 s pe disc). Consola stă cât citește. | lent, de știut | probabil | nimic de reparat; înaintea nopții B, rulat pe forma fără argument (de pe disc), după `copiaza-pachet`. |
+
+**Proba pe procesor** (`reparatii-5/verificari-vp/`, `cargo run --release` = `IESIRE.txt`): `sum` și `start_head` ale legării, cu un disc fals care
+dă la întâmplare mai puțini octeți decât cere și cu începutul datelor nealiniat: **2 000 / 2 000** aceiași octeți dați sumei și același număr de
+nefinite ca pe tot fișierul; **2 000 / 2 000** fișiere mai scurte decât mărimea → eroare; `start_head` **73 / 73** (se oprește și la 0 octeți, cel
+mult 64 MiB și cel mult mărimea, cuprinde antetul; citirea scurtă = nimic). Mărimea de 390 MB n-a intrat în proba lui `start_head` (discul fals ține
+cel mult 70 MiB); limita de 64 MiB e acoperită de mărimile 64 MiB și 64 MiB + 7.
+
+## `note-r4` (`run note-r4 noteaza|scurgeri …`) — citit tot `user/src/bin/note-r4.rs` (263 de rânduri) și `scurgeri::principal` / `text.rs` ale crate-ului
+- **`leaks` = pașii lui `scurgeri::principal`, în aceeași ordine:** itemii (lipsă → `FileNotFoundError`), textele, amprentele, apoi fiecare fișier
+  (lipsă / stricat), rândul de ecran după fiecare, apoi data surselor, `judeca`, fișierul, rândurile pe părți. În plus față de crate: un `.parquet` peste
+  1 GiB e refuzat (cod 4) înainte de citire. La `.jsonl`, bucățile intră în căutare pe măsură ce vin (crate-ul le strânge întâi), dar la o eroare
+  rularea se oprește oricum și nimic din căutare nu se mai arată. **Sigur.**
+- **„Lipsă” doar la `E_NOT_FOUND`:** `read_pieces` întreabă `stat`; orice altă eroare merge la `open` / `read` și iese cu codul 4. **Sigur.**
+- **`write_out` nu lasă `.part`** pe niciun drum de eroare (scriere scurtă, `sync`, recitire diferită: `.part` șters). Rămâne doar la o oprire bruscă,
+  și atunci nu sub nume (NR-1). **Sigur.**
+- Probabil: căile trebuie să fie absolute (`user_path`, `syscall/mod.rs:839`, nu adaugă un dosar curent); o cale relativă la `--iesire` ar da eroare de disc la `create`, înainte de orice scriere. Neprobat.
+
+| # | Fișier:rând (după legare) | Ce se poate întâmpla | Gravitate | Cât de sigur | Reparația |
+|---|---|---|---|---|---|
+| NR-1 | `note-r4.rs:114-117` și `:93` | Redenumirea OS-ului refuză un nume existent (`fs/fat32.rs:1015`), deci întâi se șterge nota veche, apoi `.part` primește numele. O oprire bruscă între cele două: sub nume nu mai e nimic, iar rularea următoare șterge `.part`-ul (întreg) chiar la început. Nota se poate reface din aceleași fișiere. | mărunt (un rezultat care se reface; fereastra e foarte scurtă) | sigur (drumul urmărit de două ori + modelul: 1 din 9 locuri de tăiere) | în cuvinte: la început, dacă `<iesire>` lipsește și `<iesire>.part` există, nu-l șterge orb: îl lasă și spune pe ecran; sau o redenumire care înlocuiește (a sesiunii OS). |
+| NR-2 | `user/note_r4/src/text.rs:216-224` (`pune`) | `--caractere` negativ (Python: „tot fișierul dintr-o citire”) sau foarte mare face o singură bucată din tot fișierul: un `.txt` de câțiva GB stă întreg în memorie, deși programul îl citește pe bucăți de 1 MiB. La fel ca Python, deci nu e o deosebire; doar memoria OS-ului. | mărunt | sigur | în cuvinte: refuz (cod 2) pentru `--caractere` < 0 sau peste, de ex., 256 Mi caractere, scris în `CITESTE.md`. |
+
+**Nimic cu pierdere de date și nimic care să oprească o noapte** în aceste două legări (ele nu ating antrenarea).
+
+PREDARE → cyber-universe: această secțiune; `verifica-pachet` și `note-r4` se pot aplica așa (VP-1, VP-2, NR-1, NR-2 mărunte). Proba:
+`cargo run --release` în `reparatii-5/verificari-vp/` (= `IESIRE.txt`); în QEMU rămân cele din `CITESTE.md`-urile integratorului.
