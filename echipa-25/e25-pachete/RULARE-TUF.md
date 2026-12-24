@@ -1,4 +1,4 @@
-# RULARE-TUF — `wiki_nou` și `discutii` pe arhiva Wikipediei de pe TUF (o pagină)
+# RULARE-TUF — `wiki_nou`, `discutii` și cititoarele bibliotecii pe TUF (o pagină + §B)
 
 Pentru Laborator (TUF, Linux, procesor). Scris de `e25-pachete`, 24 dec 2026; fiecare comandă a fost rulată aici pe bucăți
 mici (fluxuri din aceeași arhivă). Tot ce ies sunt **date pe TUF**; în hub urcă **doar** manifestele și numărătorile.
@@ -52,3 +52,40 @@ hotărârea lui Adrian.
 Pe bucata de aici (25 MB de arhivă): pasul 2 în 6,7 s cu 91 MB. **Dacă ceva se oprește:** suma arhivei greșită → programul
 iese fără să lase nimic scris; dosarul de ieșire există deja → la fel (se alege alt nume). Verificarea programelor:
 `cd $P && cargo test --release --offline --test parquet --test wiki_nou --test capat --test discutii --test masura_fire`.
+
+## B. Cititoarele bibliotecii (runda a cincisprezecea, 24 dec 2026; pentru `biblioteca`)
+Toate patru au fost rulate aici pe **arhivele întregi** din 1 dec 2026 (timpii și memoria de mai jos sunt MĂSURAȚI aici, pe
+un singur fir). Ieșirile rămân pe TUF, în `biblioteca-kronos/`; în hub urcă doar `numaratori.json` / `manifest.json`.
+Aducerea celor trei arhive mici o cere centrul (Î1: „copia bibliotecii o aduce tot Laboratorul”).
+
+```sh
+B=~/biblioteca-kronos; W=https://dumps.wikimedia.org
+cd $P && cargo build --release --offline --bin categorii --bin raft --bin texte_vechi --bin proverbe --bin dictionar
+# B1. categoriile enciclopediei, din arhiva deja pe TUF ($A, $S de mai sus): 158 s, 268 MB RAM (aici, pe arhiva multistream; TUF are varianta fără multistream, aceeași formă)
+$R $P/target/release/categorii --arhiva $A --sha256-sursa $S --iesire $B/categorii_20261201
+# B2. rafturile, cu fișierul de potrivire dat de `biblioteca` (formatul: CATEGORII.md §3): 2 s
+$R $P/target/release/raft --categorii $B/categorii_20261201/categorii.jsonl --arbore $B/categorii_20261201/arbore.tsv \
+   --potrivire $H/biblioteca/<potrivirea>.tsv --iesire $B/rafturi_<data>
+# B3. cele trei arhive mici (SHA-1 din lista publică a fiecărei arhive; SHA-256 măsurat aici)
+for p in rowikisource rowikiquote rowiktionary; do curl -s -o $B/$p-20261201.xml.bz2 \
+   $W/$p/20261201/$p-20261201-pages-articles-multistream.xml.bz2; done
+sha1sum $B/*-20261201.xml.bz2   # 0c985df9957681120848bfa5c58baeccf3dd9d63 (source, 53.322.417 o.)
+                                # 31cff1b9c879bb36a243276e1623fd1f3106b8a1 (quote, 1.295.907 o.)
+                                # e0e7f093b3960465cd9f73497407bd1d48c033b5 (tionary, 33.075.231 o.)
+$R $P/target/release/texte_vechi --arhiva $B/rowikisource-20261201.xml.bz2 --iesire $B/texte_vechi_20261201 \
+   --sha256-sursa 485baae8a7a304f26dcf425deeb3045830cf598d0996b556271d226fc1c3b93c          # 11 s
+$R $P/target/release/proverbe --arhiva $B/rowikiquote-20261201.xml.bz2 --iesire $B/proverbe_20261201 \
+   --sha256-sursa 569a0f38421dfbdcebb0f536c145917f15bf9eba0e0833ee34ad092d1d9e1f99          # sub 1 s
+$R $P/target/release/dictionar --arhiva $B/rowiktionary-20261201.xml.bz2 --iesire $B/dictionar_20261201 \
+   --sha256-sursa c769fa0e77d6640daf8fc9361c220e47a71df28b44d57e8b1417786706c5d327          # 5 s
+```
+| ieșire | mărime aici | unde |
+|---|---|---|
+| `categorii.jsonl`, `arbore.tsv` | 108 MB, 21 MB | **TUF** |
+| `texte.jsonl` (texte vechi) · `proverbe.jsonl` · `dictionar.jsonl` | 139 MB de text · 1.894 de rânduri · 72.879 de rânduri | **TUF** |
+| `numaratori.json`, `manifest.json` (ale fiecăruia) | câțiva KB, doar numere, nume de pagini și de categorii | **hub** |
+
+Ce înseamnă: ieșirile sunt **materie primă pentru rafturi**, nu rafturi gata: proba de 30 a fiecărei surse, licențele și
+hotărârile (Î1–Î5, Biblia din 1982, „DEX '98” la 81 % din dicționar — `PROVERBE-DICTIONAR.md` §3) sunt ale lui `biblioteca`
+și ale centrului. Verificarea programelor: `cargo test --release --offline --test categorii --test texte_vechi
+--test proverbe_dictionar`.

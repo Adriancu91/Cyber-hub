@@ -755,7 +755,7 @@ din uneltele obișnuite ale sistemului (`bzip2` 1.0.8, `xml.etree` din Python 3.
   era greșită; am pus lista publică a cuvintelor magice). În interval (1–3).
 - Arhiva întreagă (MĂSURAT): **551.002** articole ✓; fără categorie scrisă **15.679 = 2,85 %** ✓ (2–5 %); fără nicio
   categorie nici după formate **9.076 = 1,65 %** ✓ (1–3 %); primesc categorii din formate **362.865 = 65,9 %** ✗ (prezisesem
-  30–50 %: n-am știut că `{{Control de autoritate}}` e pe 220.079 de articole). Timp **158 s** ✓ (sub 3 min); RAM — vezi CATEGORII.md.
+  30–50 %: n-am știut că `{{Control de autoritate}}` e pe 220.079 de articole). Timp **158 s** ✗ (prezisesem 3–6 min: a mers mai repede); RAM **268 MB** ✓ (sub 2 GB).
 
 ### (2) `texte_vechi` (Wikisursă), scrisă înainte de rulare, 24 dec 17:36
 - Arhiva rowikisource 1 dec 2026: ~14.900 de pagini principale (măsurat cu `grep` la explorare: 14.863 fără redirecționări).
@@ -777,3 +777,11 @@ din uneltele obișnuite ale sistemului (`bzip2` 1.0.8, `xml.etree` din Python 3.
 - Dicționar (rowiktionary 1 dec 2026): 98.215 pagini cu secțiune română (măsurat la explorare). Cu cel puțin o definiție
   scrisă (nu de formă): **50.000–65.000**; definiții scrise **85.000–100.000**; exemple **4.000–6.000**; definiții de formă
   scoase **30.000–40.000**. Intrări cu „DEX” la referințe: **cel puțin jumătate** (le-am văzut des la explorare).
+
+### Rezultatul (3), scris după rulare, 24 dec 17:55
+- Teste: toate din prima (4 / 4).
+- Proverbe: „Proverbe românești” **1.145** ✓ (1.100–1.400); toate paginile **1.894** ✓ (1.800–2.500); cu explicație
+  **501 / 1.145 = 43,8 %** ✓ (30–50 %). Proba de 30 citită: 30 curate.
+- Dicționar: luate **72.879** ✗ (prezisesem 50.000–65.000: mai multe intrări au măcar o definiție scrisă); definiții scrise
+  **110.773** ✗ (85.000–100.000); exemple **5.918** ✓; de formă scoase **34.079** ✓; cu „DEX” la referințe **63.550 din
+  98.215** ✓ (cel puțin jumătate) — 81 % din cele luate. Proba de 30 citită: 30 cu definiții scrise, 1 cu un rest `[copac]`.

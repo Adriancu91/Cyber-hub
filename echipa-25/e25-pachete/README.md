@@ -79,3 +79,11 @@ let pachet = pachet_kronos::reteta::pachet_os(&intrare /* rezultat.json, harta, 
   (`zstd`, RFC 8878), probat și pe FineWeb-2 adevărat (FORMAT.md §38, `tests/parquet.rs`, `tests/zstd.rs`); **`verifica_noapte`
   adus la zi** după `VERIFICA-NOAPTE.md` (`--start`, `--ferestre`, `--pasi`, vocabularul plăcii, comanda citită ca OS-ul, faza pe
   bucăți, atenționările; FORMAT.md §34).
+- Runda a cincisprezecea (cititoarele bibliotecii): **`categorii`** + **`raft`** — categoriile fiecărui articol (scrise și puse
+  sigur de formate), arborele categoriilor și potrivirea „categorie → raft” (`pachet_kronos::categorii`, `pachet_kronos::raft`,
+  **`CATEGORII.md`**, `tests/categorii.rs`, exemplul `biblioteca/potrivire_exemplu.tsv`); **`texte_vechi`** — textele
+  bibliotecii libere de texte vechi, cu paginile scanate corectate, fără autorii încă sub drepturi (`pachet_kronos::texte_vechi`,
+  **`TEXTE-VECHI.md`**, `tests/texte_vechi.rs`); **`proverbe`** și **`dictionar`** (doar definițiile scrise, fără intrările de
+  formă; `pachet_kronos::proverbe`, `pachet_kronos::dictionar`, **`PROVERBE-DICTIONAR.md`**, `tests/proverbe_dictionar.rs`);
+  `RULARE-TUF.md` §B. Toate patru rulate pe arhivele întregi din 1 dec 2026.
+
