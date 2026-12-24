@@ -1,1 +1,1 @@
-ocupat · început 2026-12-24 14:24 · sarcina: N3b, B6 — CSS: trecerile cu latura mutată la schimbarea lui direction, scurtăturile logice cu var() în animații, apoi următorul lot de CSS · estimat gata: 17:00
+liber · terminat 2026-12-24 16:05 · următorul pas: N3b, B6 — @property din foaie, @container cu sibling-index(), valorile invalide la calcul; apoi if() și attr() din CSS Values 5
