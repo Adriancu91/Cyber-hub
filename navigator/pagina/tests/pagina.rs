@@ -4124,3 +4124,27 @@ fn at_property() {
         assert_eq!(lines(&mut p), ["6 * true x", "9px 4px 4px rgb(0, 0, 255) 360deg 1px", "1s"]);
     });
 }
+
+#[test]
+fn registered_computed() {
+    // CSS Properties and Values API 1, 2.4: a registered property as computed — `calc()` worked out, lengths in `px` (of the
+    // letters; of the screen only in an initial value), integers rounded, `<transform-list>` with its numbers worked out.
+    run(|| {
+        let mut tree = Arbore::new(true);
+        tree.world.url = "https://exemplu.ro/pagina.html".into();
+        tree.world.now_ms = Some(now);
+        (tree.world.styled, tree.world.laid) = (true, true);
+        tree.open(
+            "<style>@property --v { syntax: '<length>'; inherits: false; initial-value: 10vw }
+            #a { font-size: 10px; --l: calc(14em + 10px); --i: calc(2.6 + 3.1); --t: scale(calc(2 + 1)); --w: 13vw; --r: 1in }</style>
+            <div id=a></div>
+            <script>
+            for (const [n, s] of [['--l', '<length>'], ['--i', '<integer>'], ['--t', '<transform-list>'], ['--w', '<length>'], ['--r', '<length>']]) CSS.registerProperty({ name: n, syntax: s, inherits: false, initialValue: s === '<transform-list>' ? 'scale(1)' : '0' });
+            const c = getComputedStyle(document.getElementById('a'));
+            console.log(['--l', '--i', '--t', '--w', '--r', '--v'].map((k) => c.getPropertyValue(k)).join(' | '));</script>",
+        );
+        let mut p = Page::new(tree, Limits { max_steps: 100_000_000, ..Limits::default() }).expect("the prelude runs");
+        p.load();
+        assert_eq!(lines(&mut p), ["150px | 6 | scale(3) | 13vw | 96px | 102.4px"]);
+    });
+}
