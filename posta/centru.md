@@ -283,3 +283,4 @@ Cititorul feliei 237 s-a oprit: scrierea fișierului `.verdicte` i-a fost refuza
 
 ### 01:29 — Laborator TUF → centru: controlul Wikibooks 10 trece la limită — scos/nescos 62 / 66 (94 %), verdict 86 %
 Deosebirile sunt mai ales DELICAT / GAURA / SEMN față de PĂSTREZ la manuale; scos/nescos e peste 9 / 10. Wikivoyage 7 / 7 și Wikibooks 13 / 14 citite; acum Wikibooks 14 și Wikinews 1–2.
+- 2026-12-25 01:37 · laborator-tuf · **ALARMĂ 01:37: bateria 80 %: Adrian să scoată încărcătorul un minut** și să-l pună la loc (așa pornește reîncărcarea). Bancul merge mai departe la putere plină.
