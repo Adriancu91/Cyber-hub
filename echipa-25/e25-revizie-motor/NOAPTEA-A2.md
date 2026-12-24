@@ -99,3 +99,17 @@ Partea 1 de mai sus e neschimbată. Lipsesc încă: raportul fazei 2, raportul l
 
 #### Predicția mea pentru reluare (scrisă înainte; nu o schimb)
 - **NaN din nou la pasul 90.290** (aceeași pierdere 2,7153902): cred mai mult așa (~60 %), fiindcă normele dinainte erau obișnuite și pasul e determinist; altfel trece și rândul ajunge la buget, ~116.400 de pași.
+
+### 2c. Reluarea din 88.000 — raportul `ciclu-auto-20261224-1624.txt` („`1624` r. N”), citit 24 dec 16:35–16:40
+**Predicția s-a adeverit:** NaN din nou la pasul 90.290, pierderea **2,7153902** (`1624` r. 1243), la fel ca `1526` r. 1407.
+
+| Ce | Rândul | MĂSURAT | Verdict |
+|---|---|---|---|
+| Reluarea | `1624` r. 267, 269 | „REIAU … dupa pasul 88000 … pierderea 2.319762”; m și v urcate (747 MiB) | ✓ lista de reluare a mers (fără `punct-nou`) |
+| Pașii refăcuți | r. 1211-1234 față de `1526` r. 1375-1398 | toate cele 913 rânduri `pas-lung` **identice la octet** (inclusiv cele 23 refăcute, 88.100…90.289), la fel rândurile „pasii lungi” și „ferestre de 500” | **determinist** (sigur la cele 6–7 cifre scrise; probabil bit cu bit) |
+| Timpul pe pas | r. 278, 282 | 273,86 / 273,57 ms (prima: 273,69 / 273,58) | la fel; doar ceasul variază |
+| Punctul de pe disc | r. 1240 | „punctele acestei porniri 0” | ✓ punctul 88.000 rămâne neatins; o nouă reluare pornește tot de acolo |
+| Rândul „oprirea la buget” | r. 1238 | iar „toti cei 170000 pasi ceruti au rulat” | fals, ca în 2b (patch-ul Cyber-GPU C-210 (3) îl îndreaptă) |
+
+**Ce înseamnă:** cauza e în calcul, nu o întâmplare; o reluare neschimbată cade mereu la 90.290. Ce se poate face mai departe: `PAZA-NAN.md`
+(diagnosticul `--nefinit-unde`, proba S / 2, lotul sărit P0 sau pasul refăcut P3).

@@ -1,22 +1,20 @@
 # Stare: e25-revizie-motor (Echipa 25, temporară)
-**Actualizat:** 2026-12-24 15:38 (ora României) · sesiunea 11 (cloud, fără placă; doar citire de cod și de rapoarte)
+**Actualizat:** 2026-12-24 16:40 (ora României) · sesiunea 12 (cloud, fără placă; doar citire de cod și de rapoarte)
 
-## Rundele 1–4 gata. Runda a cincea (nota 13:32): (1) și (2) gata; (3) `NOAPTEA-A2.md` 2b gata — **A2 a căzut cu NaN la pasul 90.290.**
-1. **`NOAPTEA-A2.md` § 2b** (rapoartele `1526` și `1527`):
-   - **Sigur:** faza 2 a mers 13.150 de pași (278,6 ms / pas, ca noaptea 1), rata 6e-4 (nu în răcire), normele obișnuite până la pasul de dinainte; la 90.290 pierderea 2,7154 e număr, norma NaN → oprire. După pre-înregistrare (r. 44) **A2 e nevalidă, fără verdict**.
-   - **Sigur:** punctul după pasul 88.000 (`e01eb2b4…`, ceasul 10.332 s) e curat; `ultimul-513` e refuzat de OS (Q-26 nu notează un model greșit). Rândul „oprirea la buget” scrie fals „toti cei 170000 pasi … au rulat”.
-   - **Probabil:** cauza = scara fixă S = 16.384 pe bucățile f16 (cap, atenție, norme), fără pas sărit; nu o fugă a antrenării.
-   - **Reluarea (sigur, urmărit de două ori):** doar rândul de antrenare identic + `antrenare punct-513`, **fără `antrenare punct-nou`** (altfel pornește de la pasul 1 și scrie peste punct); ~28.400 de pași → total ~116.400 (în bandă), ~2 h 25 min. E și proba: pașii sunt probabil aceiași bit cu bit; NaN din nou la 90.290 (pierderea 2,7153902) = cauză în calcul. Predicția mea (scrisă înainte): revine (~60 %).
-2. **`NOAPTEA-B.md` § NaN** (nou): la B gradienții cu scară sunt ~2× mai mari (S / n = 10,7 față de 5,3) → NaN probabil mai des; ce se vede și ce se face.
-3. **`CORECTITUDINE.md` K7:** propunerea „S → 2¹⁶” retrasă.
+## Rundele 1–5 gata. Nota 16:22 / 16:26: (1), (2), (3) gata.
+1. **Reluarea lui A2** (`NOAPTEA-A2.md` 2c, raportul `1624`): predicția s-a adeverit — NaN iar la 90.290, pierderea 2,7153902; toate cele 913 rânduri `pas-lung` identice la octet (și cele 23 refăcute). **Determinist (sigur):** o reluare neschimbată cade mereu acolo. Punctul 88.000 neatins.
+2. **`PAZA-NAN.md`** (nou): pazele P0–P7 una lângă alta (lotul sărit de mână, pas sărit automat pe procesor / pe placă, scara dinamică, pasul refăcut cu S / 2, cap-atenție-norme pe 32 de biți, S fix după formă, saturare, steag de depășire), cu ce schimbă în matematică, față de Kronos, viteza, codul, sigur / probabil. Plus ce se poate citi de pe placă (a–d) și predicția mea (scrisă înainte).
+   - **Sigur, nou:** (i) când OS vede NaN, `opt_step` a rulat deja și w, m, v sunt NaN în VRAM pe tot modelul (`gnorm.comp:60-62`, `opt_step.comp:95`); discul e curat. (ii) `q8_scale(∞)` = 1,0 (`q8_div.glsl`, urmărit de două ori + emulat): o depășire care intră doar pe 8 biți devine gradient greșit, dar finit (K3). (iii) pragul tăierii din listă depinde de S (`grad_accum.rs:375-376`): o pază care schimbă S trebuie să schimbe și pragul, și 1/(S·n). (iv) S e fix 16.384 pentru orice formă (OS `gpu_i14.rs:16034`).
+   - **Probabil:** S schimbat cu puteri ale lui 2 dă aceiași biți pe 8 biți și pe f16 în afara subnormalelor → P2 / P3 / P5 aproape nu schimbă matematica. La pasul sărit pe procesor (P1), pre-trimiterea pasului următor (`--doua-locuri`) trebuie oprită pe granița pasului, altfel pas tăcut pe greutăți vechi.
+3. **`NOAPTEA-B.md` § NaN la zi:** reluarea fără schimbare nu repară B; marginea la B e pe jumătate (S / rânduri 10,67 față de 5,33, 16 straturi). Propunere: S = 8.192 la B + pas sărit automat, înainte de noapte.
 
-PREDARE → centru: `NOAPTEA-A2.md` § 2b „Reluarea din 88.000” — lista de reluare (fără `punct-nou`), durata, proba de determinism; se verifică pe raportul reluării: rândul „REIAU … dupa pasul 88000”, apoi pasul 90.290.
-PREDARE → kronos (prin centru): A2 nevalidă după (c); dacă o reluare din 88.000 se socotește aceeași noapte e hotărârea lui; lotul pasului 90.290 = pozițiile 2.166.936–2.166.959 din `ferestre.bin` S230, de citit în Windows.
-PREDARE → cyber-gpu (prin centru): NaN la scara fixă, fără pas sărit (§ 2b „De unde”); B are risc mai mare. Se verifică cu reluarea (același pas, aceeași pierdere).
-Rămân valabile: `VERIFICA-NOAPTE.md`, `NOAPTEA-B.md`, `PARITATE-8.md`, `M1-BLOCAT.md`, `B-PORNIRE.md`, `PREDICTIE-MEMORIA.md`.
+PREDARE → kronos (prin centru): `PAZA-NAN.md` § 2 (tabelul) și § 4 — hotărârea: lot / pas sărit permis? S după formă = aceeași rețetă? Pentru A2: diagnosticul (§3 a, b), apoi P0 sau P3. Se verifică pe rândurile citate.
+PREDARE → cyber-universe (prin centru): `PAZA-NAN.md` § 4 „OS” (opțiunea „sari pasul”, opțiunea pentru S, legarea `--nefinit-unde`, pre-trimiterea la P1, pragul tăierii cu S); `NOAPTEA-B.md` § NaN.
+PREDARE → cyber-gpu (prin centru): `PAZA-NAN.md` §1a, §1b, P1g / P7 și cele două probe de SIMULARE din § 4.
+Rămân valabile: `VERIFICA-NOAPTE.md`, `NOAPTEA-A2.md`, `PARITATE-8.md`, `M1-BLOCAT.md`, `B-PORNIRE.md`, `PREDICTIE-MEMORIA.md`.
 
 ## Ce urmează
-- Citirea reluării lui A2 (dacă centrul o pune): pasul 90.290, apoi foaia 2b până la capăt (rândul 7, oprirea la buget, pașii în bandă).
-- `NOAPTEA-B.md` la zi când intră L2 / L5 în OS. Memoria lui 16 × 768 din cifre MĂSURATE după M-1 / M-2.
+- Citirea rezultatului `--nefinit-unde` / probei S / 2 când apar (față de predicția din `PAZA-NAN.md` §3).
+- `NOAPTEA-B.md` la zi când intră L2 / L5 sau o pază. Memoria lui 16 × 768 din cifre MĂSURATE după M-1 / M-2.
 
 ## Blocaje: niciunul.
