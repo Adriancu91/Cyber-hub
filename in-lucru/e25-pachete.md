@@ -1,1 +1,1 @@
-ocupat · început 2026-12-24 10:04 · sarcina: runda a unsprezecea (reordoneaza în Rust, discutii) · estimat gata: 11:45
+liber · terminat 2026-12-24 10:46 · următorul pas: aștept centrul (runda a unsprezecea predată: a2, discutii, bpe)

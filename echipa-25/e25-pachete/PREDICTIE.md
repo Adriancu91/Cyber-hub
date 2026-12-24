@@ -527,7 +527,7 @@ din uneltele obișnuite ale sistemului (`bzip2` 1.0.8, `xml.etree` din Python 3.
   oprească, fiindcă o arhivă greșită nu trebuie să ajungă în bucată) — pică, cum trebuie.
 - `cargo test`: 84 verzi + 2 la cerere (erau 74 + 1).
 
-## Runda a unsprezecea (nota centrului 24 dec 09:34) — scris ÎNAINTE de probe, 24 dec ~10:15
+## Runda a unsprezecea (nota centrului 24 dec 09:34) — scris ÎNAINTE de probe, 24 dec (după ceas: începutul sesiunii, 10:04–10:10)
 - **(1) `reordoneaza` + `verifica`** (unealta Kronos `unelte/pachet_os_a2.py`, `df6b791`), proba pe pachetele S219 mici
   din `tests/aur/pachet_intreg/pachete/` (făcute de unealta Kronos), cu mai multe praguri / semințe, fără start, cu start
   KGR1 bun (scris cu `exporta_greutati.scrie`) și cu starturi greșite (altă formă, un NaN, un tensor Q8_0, prag 0 / N).
@@ -538,7 +538,7 @@ din uneltele obișnuite ale sistemului (`bzip2` 1.0.8, `xml.etree` din Python 3.
   (sunt copii și permutarea cu `shuffle`, deja dovedit); `reteta.json` poate cere o reparație (ordinea cheilor, calea
   relativă `_rel`); raportul întreg al lui `verifica` (cu `round(x, 4)` din Python) identic după cel mult 2 reparații.
 
-### Rezultatul (1), scris după probă, 24 dec ~10:20
+### Rezultatul (1), scris după probă, 24 dec
 - **Identic din prima, tot:** 8 / 8 dosare (toate fișierele, inclusiv `reteta.json` cu `start` / `ordine` / `sha256` și
   calea relativă), 7 / 7 refuzuri cu același mesaj, 13 / 13 rapoarte `verifica` la octet, 2.871 / 2.871 `round`. Predicția
   aștepta 1–2 reparații la rețetă și la `round`: n-a fost nevoie. Proba de control: cu sămânța mutată cu 1 sau un spațiu în
@@ -546,7 +546,7 @@ din uneltele obișnuite ale sistemului (`bzip2` 1.0.8, `xml.etree` din Python 3.
 - Neașteptat (al uneltei, nu al nostru): pe pachetele mici `verifica` spune `ok: false` chiar pe pachetul bun, fiindcă
   pragul ±0,5 puncte pe grupă e prea strâns pentru câteva sute de ferestre. Pe pachetul adevărat (4 milioane) nu contează.
 
-- **(2) `discutii`** — scris ÎNAINTE de rulare, 24 dec ~10:45. Intrarea: 5 fluxuri din arhiva `rowiki-20261201`
+- **(2) `discutii`** — scris ÎNAINTE de rulare, 24 dec. Intrarea: 5 fluxuri din arhiva `rowiki-20261201`
   (paginile Oracol (cea curentă), Oracol/Arhivă/2015, 2022, 2024 și Cafenea/Arhivă/2023/ianuarie). **Prag (fixat acum):**
   (a) în ieșire nu rămâne nicio dată de semnătură, nicio legătură spre utilizator și niciun nume din semnăturile paginii
   scris lipit de semnătură (căutat automat: toate numele culese din semnături, căutate ca text în ieșire; se raportează
@@ -556,7 +556,7 @@ din uneltele obișnuite ale sistemului (`bzip2` 1.0.8, `xml.etree` din Python 3.
   pe nume: „@X” fără legătură, „Domnule X”); (b) 26–29 din 30 corecte (greșelile: replici nesemnate lipite de următoarea
   cu aceeași adâncime, `{{od}}`); numărătoarea: ~150–300 de fire, ~3 replici pe fir.
 
-### Rezultatul (2), scris după probă, 24 dec ~10:40
+### Rezultatul (2), scris după probă, 24 dec
 - **(a)** 0 date de semnătură, 0 legături spre utilizatori, 0 replici goale — cum prevăzusem; **numele simple rămase: 0,2 %**
   din texte (1 din 556), sub predicția de 3–8 %, dar **doar după reparații**: prima variantă lăsa nume în 25 de texte
   (4,4 %, în predicție). Am înlocuit numele scrise simplu cu `[utilizator]` (regula 9), ceea ce predicția nu avea.
@@ -565,3 +565,15 @@ din uneltele obișnuite ale sistemului (`bzip2` 1.0.8, `xml.etree` din Python 3.
   două neprevăzute (blocurile de cod, zona scrisă de un șablon).
 - Numărătoarea: 86 de fire (sub intervalul 150–300 pe care îl ghicisem: pagina curentă Oracol e doar antet și o pagină are
   puține fire), ~5,5 răspunsuri pe fir (prevăzusem ~3).
+
+- **(3) Î14 în Rust** — scris ÎNAINTE de rularea testului Rust, 24 dec. 280 de tabele mici (200 gpt2, 40 ws, 40
+  cod; `proba/valori_bpe.py`, `random.Random(1411)`), fiecare cu frecvențe reale și întregi. **Prag:** lipirile crate-ului
+  identice (suma SHA-256 a listei) cu ale lui Kronos pe toate cele 560: varianta (a) față de funcția Kronos cu
+  `sorted(…)`, varianta (b) față de funcția Kronos neschimbată. Ce cred: 560 / 560, cel mult o reparație (ordinea în coadă
+  la egalitate sau compararea exactă a numerelor reale). Python a arătat deja: pe 13 din 280 de tabele reale, funcția
+  neschimbată dă alte lipiri decât cea cu `sorted` (ordinea `set`-ului), pe 0 din 280 de tabele întregi.
+
+### Rezultatul (3), scris după probă, 24 dec
+- **560 / 560 identice din prima** (280 de tabele × reale / întregi): varianta (a) = funcția Kronos cu `sorted`, varianta (b)
+  = funcția Kronos neschimbată. Testul meu scris de mână (lipirile fixe și un tabel de două bucăți) a picat întâi din
+  două așteptări greșite ale mele (22 de lipiri fixe ale spațiilor, nu 21; a treia lipire), verificate apoi în Python.

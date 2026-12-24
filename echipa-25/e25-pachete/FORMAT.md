@@ -646,3 +646,13 @@ pornire); crate-ul le scrie în ordinea tensorilor.
   de_la_intrebator}]`), `perechi.jsonl` (cheile perechilor C2 / C3: `fel=discutie, tip, prompt, intrebare, raspuns,
   cheie=[], subiect, id` — forma citită de `unelte/s217_conversatie_pas.py`), `manifest.json` (indent 1).
 **Proba:** `tests/discutii.rs` (6 cazuri scrise de mână; la cerere cele 5 fluxuri reale), DISCUTII.md §4.
+
+## 30. Antrenarea tokenizerului în variantele reproductibile (runda a unsprezecea, Î14; `pachet_kronos::bpe`)
+- `bpe::antreneaza(frecvente, marime, speciale, reguli)` = `antreneaza_din_frecvente(...).imbinari` (Kronos `df6b791`,
+  `module/tokenizer_bpe.py` rândurile 278–329), cu bucățile atinse de o lipire parcurse în ordine crescătoare; generic pe
+  `f64` (varianta a) și `i64` (varianta b). Regulile `gpt2` / `ws` (1.100 de lipiri fixe ale numerelor, bucățile doar din
+  cifre ies) / `cod` (22 de lipiri fixe ale spațiilor și tab-urilor, care nu se mai învață; bucățile doar din spații sau
+  doar din tab-uri ies).
+**Proba:** `tests/bpe.rs` (`proba/valori_bpe.py`): 560 / 560 de liste de lipiri identice (sumele SHA-256), pe 280 de
+tabele refăcute în Rust cu același generator (`Random(1411)`); funcția Kronos neschimbată dă alte lipiri pe 13 din cele
+280 de tabele reale (ordinea `set`-ului) și pe 0 din cele 280 întregi.

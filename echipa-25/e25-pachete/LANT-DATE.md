@@ -122,6 +122,9 @@ cel mult 6.000 de octeți) și 8 rânduri de cod instruct scrise de noi. Rezulta
   doar din ordinea `set`-ului; cu frecvențe întregi, niciunul. Pentru un tokenizer nou reproductibil, Kronos ar putea
   (a) parcurge `sorted(unde.pop(pereche, set()))`, sau (b) rotunji frecvențele la întregi înainte de învățare. Vreți una
   dintre ele? Tokenizerul W2 existent nu e atins (e un fișier fix).
+  **Runda a unsprezecea:** ambele variante sunt scrise în Rust (`pachet_kronos::bpe`, FORMAT.md §30) și dau aceleași
+  lipiri ca Python pe 560 / 560 de tabele: (a) = funcția Kronos cu `sorted(unde.pop(…))`, (b) = funcția neschimbată pe
+  frecvențe întregi. Oricare ar alege Kronos, un tokenizer nou se poate face și fără Python.
 - **Î16** (runda a șaptea) — C3 folosește trei examene din `docs/conversatie/` (calcule, chat, formulări) în fiecare
   parte a pasului (§8). Le socotim tot „fișiere de examen” (ca la Î15, deci proba o face Kronos), sau sunt voie pentru
   probă, doar citite, fără să intre în hub?

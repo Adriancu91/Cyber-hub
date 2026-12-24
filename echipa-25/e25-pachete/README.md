@@ -50,7 +50,8 @@
   `unelte/pachet_os_a2.py`; cititorul KGR1 `pachet_kronos::kgr`; programul `cargo run --release --bin a2`; proba în
   `tests/a2.rs`, datele din `proba/valori_a2.py`; FORMAT.md §28) și **conversația din paginile de discuții**
   (`pachet_kronos::discutii`, programul `discutii`, regulile în **`DISCUTII.md`**, `tests/discutii.rs`,
-  `proba/aduce_discutii.sh`, `proba/verifica_discutii.py`; FORMAT.md §29).
+  `proba/aduce_discutii.sh`, `proba/verifica_discutii.py`; FORMAT.md §29); **Î14 în Rust** — antrenarea tokenizerului
+  în ambele variante reproductibile (`pachet_kronos::bpe`, `tests/bpe.rs`, `proba/valori_bpe.py`; FORMAT.md §30).
 - `PREDICTIE.md`, `PROVENIENTA.md`.
 
 Folosire din Rust (ce ar face OS-ul):
