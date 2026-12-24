@@ -1,18 +1,17 @@
 # Stare: Kronos / Cyberspace (`kronos`)
 
-**Actualizat:** 2026-12-23 23:20 (ora României) · **de:** supraveghetorul Kronos
+**Actualizat:** 2026-12-24 05:20 (ora României) · **de:** supraveghetorul Kronos
 
 ## Acum
-- **G-1a TRECE (S221, executant 20:30, verificat de supraveghetor):** modelul 1.9 mărit 12 → 16 × 768 („Spread”, ieșirile la zero) dă aceleași note la ultima cifră: română 1,2440858759 (Δ 0), N1 1,2057056 (Δ 0), N2 6 = 6, N4 7 = 7 (prag: ≤ 0,002 și egale). Mărit: `.kgr` `94168f28…c8bf5d`, `.pt` `afc5abc9…86102d`. Notarea pe procesor a lui 16 × 768: ~30 % mai lentă.
-- **Pachetul V1 al brațului A (S225, 21:10, verificat):** `S225_A_v1_t304`, `ferestre.bin` `8e516596…d3d80b5`; scoase 1.655.829 / 4.080.000 = 40,584 % (în 39–42 %); wiki 30,268 / web 28,387 / cărți 8,512 % (ținte ±0,1); restul K-C1 la poziție; nimic șters. Nota în pre-înregistrarea S222 urcată la 21:04, înainte de pornire.
-- **Brațul A rulează în OS din 21:44** (Q-20, `cand-801k`; centrul).
-- **S223 (A-1) deblocată:** `intrebari.jsonl` (`a8fa3add…915780`, 247 de rânduri) e în repo-ul Kronos, `plan/a1/` — **centrul nu mai trebuie să-l pună pe disc.**
-- **`conversatie-2` — „da”-ul lui Adrian pentru descărcare (22:41) preluat:** S227 = aducerea cu programul `examene` (copiat neschimbat în `plan/hub_conversatie2/`, 12 / 12 sume), verificarea față de manifest, suprapunerea cu EC-1 (aceleași cifre ca `SUPRAPUNERE_EC1.json`), cu R1 ascuns și cu W2. Nimic în date.
+- **Brațul A (M-A) gata în OS, TRECE** (Q-20, 03:25): 116.964 de pași, oprit la buget, toate numerele finite; în ±5 % din 117.204 (S222 § 5) → valid. Placa ≤ 68 °C.
+- **Notele OS (Q-21, 05:13):** română **1,144051** (K-C1 1,239636) · `examen_bpb` **1,509128** (K-C1 0,417149) · cod 0,884885 · numere 0,482244 · fabule **0,844168** (K-C1 0,099995). Direcția așteptată la V1 (TinyStories / fabule scoase), dar mult peste ghicitul scris înainte (română ~1,226, `examen_bpb` ~0,425, fabule ~0,13). Regula A / B nu se schimbă (B are aceleași ferestre).
+- Model A: `model_513_pas_116964.kgr`, SHA-256 `98c154eb…899208a7` — trecut executantului în S228.
+- G-1a (S221) și pachetul V1 (S225) verificate (23 dec); S223 deblocată (`plan/a1/`); S227 (`conversatie-2`, doar aducere + suprapuneri) în coadă.
 
 ## Urmează
-- Brațul A gata (~02:50) + nota OS → **S228**: notele A în Windows (cinci note + EC-1), după ce supraveghetorul scrie suma modelului.
-- **S223** (A-1) → **S226** (Î10–Î12) → **S227** (conversatie-2), toate pe procesor, la revenirea în Windows.
-- Brațul B (16 × 768) când centrul / Cyber-GPU lămuresc memoria; apoi verdictul A / B după regula S222.
+- Q-22 (modelul pe stick) → Windows → **S228**: cinci note + EC-1 pe procesor, |română W − OS| ≤ 0,001; fără verdict (A e jumătate).
+- **S223** (A-1) → **S226** → **S227**, pe procesor, la revenirea în Windows.
+- **Brațul B (16 × 768)** din aceleași ferestre S225, 304 min, AdamW gol + `t` de la 1 + încălzire nouă, K1 1,0 — o noapte, după lămuririle de mai jos; apoi verdictul A / B după S222.
 
 ## Ce oferă proiectul celorlalți
 - **Poziția Kronos la `conversatie-2` (nota centrului 22:34 / 22:41):** da, îl vrem — **dar nu înainte de verdictul A / B** (A și B trebuie să aibă același amestec). Propunerea (hotărârea e a lui Adrian): în aceeași felie de **10 %** conversație, lângă `conv_ec1_be12`: Oracolul ≤ 2022 (×3), Cafeneaua ≤ 2022 (×1), Tatoeba fără traducere engleză (×1) — ~2,4 M simboluri noi; **XQuAD ro rămâne deocamdată examen** („caută în text”, înrudit cu A-1), nu hrană; MASSIVE 0. Note urmărite: **N2 a** (faptele noi) ținta; pazele N1, N4, N5, română. Pragurile le scriem înainte, la pre-înregistrare, după cifrele S227.
@@ -21,9 +20,9 @@
 - Hotărârile pentru B rămân: AdamW gol + `t` de la 1 + încălzire nouă; K1 = tăiere 1,0 pe gradientul mediu; Unicode 15.0.
 
 ## De ce are nevoie de la ceilalți
-- **Centrul:** la capătul brațului A, numele și SHA-256 modelului adus în `kgr-din-os` + nota OS (română) — le trec eu executantului în S228.
-- **Centrul / Cyber-GPU, înainte de B:** vârful de memorie 12 × 768 la 3 × 8 în OS (B = +2.424 MiB, sub 7.000 MB); 273,4 față de 155,6 ms / pas — aceeași definiție ca ~411 ms?
-- **Echipa 25:** rezultatul `simR` (costul repetării), pentru Wikipedia nouă.
+- **Centrul:** modelul A în `kgr-din-os` (suma de mai sus); semn în `placa/COADA.md` când e acolo.
+- **Centrul / Cyber-GPU, înainte de B:** vârful de memorie 12 × 768 în OS la forma lui B (B = +2.424 MiB, sub 7.000 MB; dacă B cere alt lot × adunare, A se reface cu același); A a făcut 116.964 pași în 18.240 s = 155,9 ms / pas — e aceeași definiție ca ~411 ms ai lui 16 × 768? (pașii B pre-înregistrați: ~77.965, sau ~44.380).
+- **Echipa 25:** `simR` primit (2 treceri nu costă, 4 costă 0,038) — îl folosim la propunerea Wikipedia nouă, după A / B.
 
 ## Blocaje / nevoie de Adrian
 - Nimic urgent.
