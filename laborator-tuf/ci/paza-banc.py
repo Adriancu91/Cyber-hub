@@ -4,6 +4,9 @@
 no other brake than the emergency one at 98 C.
 
 Runs by itself, every 5 seconds:
+- M-28 (24 Dec 03:34): the way out needs no 98 %: 10 minutes on mains with the battery no longer falling. The level
+  then is the mark (~/laborator-ci/paza-reper): every percent lost under it starts survival again, with an ALARM; at
+  90 % or less survival stays until Adrian decides.
 - SURVIVAL MODE (centre's correction of 24 Dec 00:16, M-24) when the battery shows 97 % or less (under the level it had
   when the last survival ended, if that was lower), or when the mains are missing for more than 60 seconds without a
   break. A short dip on battery with the percentage unchanged is only counted (~/laborator-ci/paza-baterie.log);
@@ -42,6 +45,8 @@ TICK, CALM_S, HOT_C, HOT_S, RAISE_S = 5, 600, 98.0, 60, 3600
 MAX_SLOTS, MIN_SLOTS = 8, 2
 LOW_PCT = 98
 OFF_S, DIP_LONG_S, DIPS_PER_H = 60, 30, 10
+FLOOR_PCT = 90          # M-28: at 90 % or less, survival stays until Adrian decides
+MARK = CI / "paza-reper"   # the battery level of the last way out (kept over a restart of the guard)
 DIPS = CI / "paza-baterie.log"
 ROOTS = ("ci-tuf.sh", "candidat-ceas.sh", "examene/r4/program/aduce.py")
 
@@ -219,7 +224,12 @@ def main():
         f"{CALM_S // 60} min pe priza pana la reluare, locuri {slots()}")
     frozen_at, mains_since = None, time.time()
     hot_since, last_change, next_note = None, time.time(), time.time()
-    worst, low_mark, floor = 0.0, None, LOW_PCT
+    worst, low_mark = 0.0, None
+    # M-28: after a way out, the level of then is the mark; one percent lost under it starts survival again.
+    try:
+        floor = min(LOW_PCT, int(read(MARK) or LOW_PCT))
+    except ValueError:
+        floor = LOW_PCT
     saved_profile, saved_bright = None, None
     taken = 0       # slots taken by the heat brake: only those are given back
     off_since, off_pct, dips, warned = None, None, [], 0.0
@@ -282,6 +292,12 @@ def main():
                 mains_since, pct_at_mains = now, pct       # still falling on mains: the 10 minutes start again
             if now - mains_since < CALM_S:
                 continue
+            if pct is not None and pct <= FLOOR_PCT:
+                if low_mark != -1:
+                    low_mark = -1
+                    alarm(f"{time.strftime('%H:%M')}: bateria e la **{pct} %** (≤ {FLOOR_PCT} %): rămân în modul de "
+                          f"supraviețuire până hotărăște Adrian (M-28).")
+                continue
             n = signal_all(signal.SIGCONT)
             if saved_profile:
                 profile(saved_profile)
@@ -289,14 +305,16 @@ def main():
                 brightness(saved_bright)
             # A battery that stays lower on mains (it does not charge above its limit) must not start it again.
             floor = min(LOW_PCT, pct if pct is not None else LOW_PCT)
+            MARK.write_text(f"{floor}\n")
             alarm(f"**ALARMA s-a încheiat {time.strftime('%H:%M')}:** {CALM_S // 60} min neîntrerupte pe priză; munca "
                   f"reluată (SIGCONT la {n} procese) după {(now - frozen_at) / 60:.0f} min, profilul „{saved_profile}”, "
                   f"bateria {battery()} %, procesorul cel mult {worst:.0f} C. Testele oprite la mijloc pot ieși roșii "
                   f"din cauza timpului (nu sunt roșii adevărate).")
             frozen_at, last_change = None, now
             continue
-        if pct is not None and pct >= LOW_PCT:
+        if pct is not None and pct >= LOW_PCT and floor != LOW_PCT:
             floor = LOW_PCT
+            MARK.write_text(f"{floor}\n")
         # The emergency brake: a minute above the threshold -> one slot less.
         if c is not None and c > HOT_C:
             hot_since = hot_since or now
