@@ -37,3 +37,4 @@ Tabelele de probă: făcute de `legari/memoria/proba/fa_tabele` cu același crat
 - `legari/desface-parquet/proba/pagini.py`, `fa_niveluri.py`, `legari/pachet/proba/fa_harta_rea.py` (24 dec, seara): scrise aici; antetele paginilor după specificația publică Apache Parquet (`parquet.thrift`) și Thrift Compact Protocol. Reparațiile PK-2, DS-1, EC1-1, EC1-2: codul lui `e25-revizie-os` (`reparatii-5/`); DS-2, NE-1, CR-1, CR-3, AP-1, VP-1, DP-1: scrise aici, după observațiile lui.
 
 - `legari/reparatii/R15-1/` (24 dec): scris de noi, după constatarea `e25-revizie-os` (`RUNDA-5.md`, trecerea 14); fără surse de pe internet, fără dependențe externe.
+- R16-2 (25 dec): scris aici, după observația `e25-revizie-os` (trecerea 15). Discul simulat cu lanțuri și două nume (`proba/cyber_user/`): scris aici, după descrierea din `reparatii-5/R16-1/CITESTE.md`, fără cod luat de acolo.

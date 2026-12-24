@@ -57,6 +57,12 @@ avertismente() {   # $1 = label; prints "a b c"
     done
     echo "${out[*]}"
 }
+# Not a failure: the bindings apply and build without it, but their removal of a leftover .part then frees the data of a file
+# that a cut rename left under two names (R16-1, a kernel repair of e25-revizie-os, applied separately).
+if ! grep -q 'R16-1' "$OS/kernel/src/fs/fat32.rs" 2>/dev/null; then
+    echo "ATENTIE: R16-1 nu e in kernel/src/fs/fat32.rs; se pune INAINTEA legarilor: echipa-25/e25-revizie-os/reparatii-5/R16-1/reparatie.diff"
+fi
+
 if [ $DOAR = 0 ] && [ $BAZA = 1 ]; then
     pas "cargo check pe baza (fara legari)"
     AV_BAZA=$(avertismente baza) || pica "cargo check pe baza (vezi check-baza-*.txt)"

@@ -93,5 +93,16 @@ o pagină veche merge exact ca azi). Avertismentele nucleului: ca baza, cu toate
 - Scenariile noi nu sunt în `tests/durate-ci.txt`.
 - Imaginea `tests/screens/telecomanda-fereastra.png` o rescrie `tools/test.sh`; scriptul o pune la loc (nu e a legărilor).
 
-## În plus, separat: `reparatii/R15-1/` (24 dec, noaptea)
-O reparație măruntă la scrierea fișierelor din `note-r4`, `note-examene`, `construieste-r4`. **Nu e în `aplica-toate.sh`**: e probată doar pe Linux, peste un înlocuitor al bibliotecii OS-ului; `cargo check` și QEMU pe OS lipsesc. Cele 13 legări merg și fără ea.
+## A patra tură (25 dec, 00:10, fără depozitul OS): R15-1 și R16-2 sunt în legări
+- `note-r4`, `note-examene`, `construieste-r4`: scrierea fișierului lasă o copie întreagă după orice oprire. `reparatii/R15-1/reparatie.diff` **nu se mai aplică**.
+  Probat pe Linux, peste un disc simulat; `cargo check` pe OS doar pentru forma dinaintea lui R16-2 (de `e25-revizie-os`); **QEMU: nu**.
+- **Întâi R16-1 (nucleu, `e25-revizie-os/reparatii-5/R16-1/reparatie.diff`, cu commit: scriptul cere o clonă curată), apoi legările.** Fără ea, o redenumire tăiată de curent poate strica un fișier la
+  rularea următoare, cu codul vechi și cu cel nou. `aplica-toate.sh` vă avertizează dacă lipsește, dar nu se oprește. Avertismentul l-am probat pe un depozit fals.
+- Crate-urile legate, comparate azi cu hub-ul: la zi, în afară de `telecomanda/schimb` (forma T1-d, oprită de centru) și `pachet_kronos` (în hub are module noi
+  de curățare a textului; cele folosite de legări sunt neschimbate).
+
+### Întrebări pentru sesiunea OS (cer codul OS-ului, pe care nu-l am)
+1. Pe `main`-ul vostru de acum trece `aplica-toate.sh <hub> <clona> --fara-qemu`? Ultimul pe care am probat: `49ad1288`. Dacă scrie `PICA: git apply --check …`,
+   ajunge să puneți rândul acela în hub: refac legarea după el.
+2. Intră R16-1 înaintea legărilor? Dacă nu, spuneți, ca să scriu asta în fiecare `CITESTE.md`.
+3. Trec `tools/test.sh note-r4 note-examene construieste-r4` cu forma nouă?

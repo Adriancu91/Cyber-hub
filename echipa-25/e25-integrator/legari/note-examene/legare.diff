@@ -8205,10 +8205,10 @@ index 00000000..7643705e
 +}
 diff --git a/user/src/bin/note-examene.rs b/user/src/bin/note-examene.rs
 new file mode 100644
-index 00000000..3c354bd5
+index 00000000..51d078f1
 --- /dev/null
 +++ b/user/src/bin/note-examene.rs
-@@ -0,0 +1,397 @@
+@@ -0,0 +1,422 @@
 +//! `note-examene`: the mark of Kronos's four new exams without Python — `examene/<exam>/program/noteaza.py` of the hub
 +//! (RAT-1 rationament, PLAN-1 planificare, context, COD-1 cod), with the same options:
 +//!
@@ -8320,7 +8320,14 @@ index 00000000..3c354bd5
 +
 +/// `--iesire` written as `.part`, read back, then renamed over the name (Python writes it in place).
 +fn write_out(path: &str, text: &str) -> R<()> {
-+    let part = format!("{}.part", path);
++    let (part, old) = (format!("{}.part", path), format!("{}.vechi", path));
++    // a run cut between the two renames below left the file under `.vechi`: it gets its name back before anything is removed
++    if cyber_user::stat(path) == cyber_user::E_NOT_FOUND && cyber_user::stat(&old) >= 0 {
++        let n = cyber_user::rename(&old, path);
++        if n < 0 {
++            return Err(disk(&old, n));
++        }
++    }
 +    cyber_user::remove(&part);
 +    let made = cyber_user::create(&part, false);
 +    let fd = if made < 0 { made } else { cyber_user::open(&part) };
@@ -8346,15 +8353,33 @@ index 00000000..3c354bd5
 +        return Err((4, format!("note-examene: {}: recitit de pe disc, nu e la fel", part)));
 +    }
 +    let there = cyber_user::stat(path);
-+    let gone = if there == cyber_user::E_IS_DIR { there } else if there >= 0 { cyber_user::remove(path) } else { 0 };
-+    if gone < 0 {
++    if there == cyber_user::E_IS_DIR {
 +        cyber_user::remove(&part);
-+        return Err(disk(path, gone));
++        return Err(disk(path, there));
++    }
++    // the OS's rename does not write over a name: the file before waits as `.vechi`, so a whole copy is on the disk at every step
++    if there >= 0 {
++        cyber_user::remove(&old);
++        let n = cyber_user::rename(path, &old);
++        if n < 0 {
++            cyber_user::remove(&part);
++            return Err(disk(path, n));
++        }
 +    }
 +    let n = cyber_user::rename(&part, path);
 +    if n < 0 {
-+        // the old file is gone and the new one is whole on the disk: it stays, and its name is said
-+        return Err((4, format!("note-examene: {}: {}; fisierul nou, intreg si recitit, a ramas ca {}", path, error_text(n), part)));
++        if there < 0 {
++            // no file before: the new one, whole and read back, is the only copy; it stays and its name is said
++            return Err((4, format!("note-examene: {}: {}; fisierul nou, intreg si recitit, a ramas ca {}", path, error_text(n), part)));
++        }
++        if cyber_user::rename(&old, path) < 0 {
++            return Err((4, format!("note-examene: {}: {}; fisierul dinainte e intreg in {}, cel nou in {}", path, error_text(n), old, part)));
++        }
++        cyber_user::remove(&part);
++        return Err(disk(path, n));
++    }
++    if there >= 0 {
++        cyber_user::remove(&old); // if it stays, the next run removes it
 +    }
 +    let dir = path.rsplit_once('/').map_or("/", |(d, _)| if d.is_empty() { "/" } else { d });
 +    let s = cyber_user::sync(dir);

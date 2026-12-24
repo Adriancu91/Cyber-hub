@@ -65,5 +65,7 @@ refăcut (cu generatorul `e25-note`, sămânța 2424, 40 B) trebuie să dea acel
 - **CR-2, de știut:** mai strict decât `argparse`: `--dest=D`, prescurtările (`--de D`) și `-h` sunt refuzate cu 2; se scrie `--dest D`.
 - Scenariul are trei rulări în plus: `SHA256SUMS` un dosar → 4, fără `.part`; aceeași comandă după aceea → aceleași fișiere; `--dest` gol → 2.
 
-## R15-1, 24 dec, noaptea
-`.part` rămas singura copie era șters de rularea următoare. Reparația e **separată**, `../reparatii/R15-1/` (probată pe Linux, nu încă în OS); `legare.diff` e neschimbată.
+## R15-1 și R16-2, 25 dec, noaptea: acum în `legare.diff`
+Fișierul vechi nu se mai șterge înainte: așteaptă ca `<nume>.vechi` până când cel nou și-a luat numele, deci după orice oprire rămâne o copie întreagă.
+Fără fișier vechi, `.part` rămâne la o redenumire picată, iar mesajul îi spune numele. S-a schimbat doar programul din `user/src/bin/`.
+**Cere R16-1 în nucleu** (`e25-revizie-os/reparatii-5/R16-1/`), pus înainte. Probat pe Linux, peste un disc simulat; **neprobat în QEMU**: `../reparatii/R15-1/CITESTE.md`.

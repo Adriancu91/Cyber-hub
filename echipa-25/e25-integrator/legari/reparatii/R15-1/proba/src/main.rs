@@ -1,7 +1,11 @@
 //! R15-1 on the host: the three programs as they are in the bindings (`vechi`) and repaired (`nou`), over the stand-in disk.
 //! 1. every case of the bindings' scenarios, no fault: exit code, files, screen = Python's (asteptat.json);
 //! 2. two runs in a row, each with one fault at every changing call: is a whole copy of the output always left?
-//! 3. after the two, a run without faults must give the right file and leave no `.part` / `.vechi`.
+//! 3. after the two, a run without faults must give the right file and leave no `.part` / `.vechi`;
+//! 4. two cut runs in a row, also cut inside a rename (one file under two names, R16-1), with a stranger's file written after
+//!    them and another after the third run: is any file on another's chain or on a free one? With `remove` as it is in the OS
+//!    today and as in reparatii-5/R16-1;
+//! 5. no file before and the last rename fails (R16-2): the new one must stay whole as `.part`, and the message must say so.
 mod vechi { pub mod construieste_r4; pub mod note_examene; pub mod note_r4; }
 mod nou { pub mod construieste_r4; pub mod note_examene; pub mod note_r4; }
 use cyber_user::{Disc, Pana, Taiat};
@@ -15,7 +19,7 @@ fn incarca(d: &mut Disc, real: &Path, at: &str) {
     for e in fs::read_dir(real).unwrap() {
         let e = e.unwrap();
         let p = format!("{}/{}", at, e.file_name().to_str().unwrap());
-        if e.path().is_dir() { incarca(d, &e.path(), &p) } else { d.fisiere.insert(p, fs::read(e.path()).unwrap()); }
+        if e.path().is_dir() { incarca(d, &e.path(), &p) } else { d.pune(&p, &fs::read(e.path()).unwrap()); }
     }
 }
 /// Exit code (None = the current stopped), the disk after, the changing calls, the screen.
@@ -33,7 +37,7 @@ fn cazuri(t: &str, nume: &str, dos: &str, prog: Prog) -> (usize, usize) {
     let mut d = Disc::default();
     incarca(&mut d, Path::new(&format!("{t}/tests/disk/{nume}/{dos}")), &format!("/disk/{dos}"));
     let want = json::citeste(&fs::read(format!("{t}/tests/{nume}/asteptat.json")).unwrap()).ok().unwrap();
-    let list = String::from_utf8(d.fisiere[&format!("/disk/{dos}/cazuri.txt")].clone()).unwrap();
+    let list = String::from_utf8(d.date(&format!("/disk/{dos}/cazuri.txt")).unwrap().to_vec()).unwrap();
     let (mut n, mut bad) = (0, 0);
     for l in list.lines().filter(|l| !l.is_empty()) {
         let f: Vec<String> = l.split('\t').map(String::from).collect();
@@ -44,7 +48,7 @@ fn cazuri(t: &str, nume: &str, dos: &str, prog: Prog) -> (usize, usize) {
         let base = format!("/disk/{dos}/{}/", f[0]);
         let ecran = ecran.replace(&base, "").replace("caractere, 0 s\n", "caractere, # s\n");
         let astept = format!("{}{}", text(w, "ecran").unwrap(), text(w, "mesaj").map_or(String::new(), |m| format!("{m}\n")));
-        let noi: BTreeMap<&String, &Vec<u8>> = dupa.fisiere.iter().filter(|(k, _)| !d.fisiere.contains_key(*k)).collect();
+        let noi: BTreeMap<String, Vec<u8>> = dupa.fisiere().into_iter().filter(|(k, _)| !d.nume.contains_key(k)).collect();
         let bun = if let Ok(s @ V::Obiect(o)) = w.cheie("sume") {
             noi.len() == o.len() && noi.iter().all(|(k, v)| text(s, &k[base.len()..]) == Some(sha256_hex(v).as_str()))
         } else {
@@ -58,41 +62,95 @@ fn cazuri(t: &str, nume: &str, dos: &str, prog: Prog) -> (usize, usize) {
     }
     (n, bad)
 }
-/// Two faulted runs in a row over a disk where the watched file is there, whole, with an older content.
-fn pene(t: &str, nume: &str, dos: &str, prog: Prog, caz: &str, iesire: &str) -> (usize, usize, usize, String) {
+/// The case's disk after a good run, the arguments, the watched file.
+fn inceput(t: &str, nume: &str, dos: &str, prog: Prog, caz: &str, iesire: &str) -> (Disc, Vec<String>, String) {
     let mut d = Disc::default();
     incarca(&mut d, Path::new(&format!("{t}/tests/disk/{nume}/{dos}")), &format!("/disk/{dos}"));
-    let list = String::from_utf8(d.fisiere[&format!("/disk/{dos}/cazuri.txt")].clone()).unwrap();
+    let list = String::from_utf8(d.date(&format!("/disk/{dos}/cazuri.txt")).unwrap().to_vec()).unwrap();
     let l = list.lines().find(|l| l.split('\t').next() == Some(caz)).unwrap();
     let mut args = vec![nume.to_string()];
     args.extend(l.split('\t').skip(2).map(String::from));
     let x = format!("/disk/{dos}/{caz}/{iesire}");
-    let (part, old) = (format!("{x}.part"), format!("{x}.vechi"));
     let (c, bun, _, _) = ruleaza(prog, &d, Pana::Fara, &args);
     assert_eq!(c, Some(0));
-    let nou = bun.fisiere[&x].clone();
-    let vechi = b"continutul dinainte, intreg".to_vec();
+    (bun, args, x)
+}
+const VECHI: &[u8] = b"continutul dinainte, intreg";
+fn e_intreg(d: &Disc, x: &str, nou: &[u8]) -> bool {
+    ["", ".part", ".vechi"].iter().any(|e| d.date(&format!("{x}{e}")).is_some_and(|v| v == nou || v == VECHI))
+}
+/// Two faulted runs in a row over a disk where the watched file is there, whole, with an older content.
+fn pene(prog: Prog, bun: &Disc, args: &[String], x: &str) -> (usize, usize, usize, String) {
+    let nou = bun.date(x).unwrap().to_vec();
     let mut d0 = bun.clone();
-    d0.fisiere.insert(x.clone(), vechi.clone());
-    let intreg = |d: &Disc| [&x, &part, &old].iter().any(|p| d.fisiere.get(*p).is_some_and(|v| *v == nou || *v == vechi));
+    d0.pune(x, VECHI);
+    let intreg = |d: &Disc| e_intreg(d, x, &nou);
+    let bune = bun.fisiere();
     let feluri: [fn(usize) -> Pana; 3] = [Pana::Taiere, Pana::Eroare, Pana::EroareDeLa];
     let (mut total, mut fara, mut nerefacut, mut prima) = (0, 0, 0, String::new());
-    let n1 = ruleaza(prog, &d0, Pana::Fara, &args).2;
+    let n1 = ruleaza(prog, &d0, Pana::Fara, args).2;
     for f1 in feluri { for k1 in 0..n1 {
-        let (_, d1, _, _) = ruleaza(prog, &d0, f1(k1), &args);
-        let n2 = ruleaza(prog, &d1, Pana::Fara, &args).2;
+        let (_, d1, _, _) = ruleaza(prog, &d0, f1(k1), args);
+        let n2 = ruleaza(prog, &d1, Pana::Fara, args).2;
         for f2 in feluri { for k2 in 0..n2 {
-            let (_, d2, _, _) = ruleaza(prog, &d1, f2(k2), &args);
+            let (_, d2, _, _) = ruleaza(prog, &d1, f2(k2), args);
             total += 1;
             if !intreg(&d1) || !intreg(&d2) {
                 fara += 1;
                 if prima.is_empty() { prima = format!("rularea 1 {:?}, rularea 2 {:?}", f1(k1), f2(k2)); }
             }
-            let (c3, d3, _, _) = ruleaza(prog, &d2, Pana::Fara, &args);
-            if c3 != Some(0) || d3.fisiere != bun.fisiere { nerefacut += 1; }
+            let (c3, d3, _, _) = ruleaza(prog, &d2, Pana::Fara, args);
+            if c3 != Some(0) || d3.fisiere() != bune { nerefacut += 1; }
         } }
     } }
     (total, fara, nerefacut, prima)
+}
+/// Every cut of a run: before each changing call, and inside each rename.
+fn taieturi(prog: Prog, d: &Disc, args: &[String]) -> Vec<Pana> {
+    let n = ruleaza(prog, d, Pana::Fara, args).2;
+    let red = cyber_user::redenumiri();
+    (0..n).map(Pana::Taiere).chain(red.into_iter().map(Pana::TaiereIntre)).collect()
+}
+/// Combinations, those with a bad disk at the end, those with no whole copy after the two cuts, the first bad one.
+fn taieri(prog: Prog, bun: &Disc, args: &[String], x: &str, r16_1: bool) -> (usize, usize, usize, String) {
+    let nou = bun.date(x).unwrap().to_vec();
+    let mut d0 = bun.clone();
+    d0.pune(x, VECHI);
+    d0.r16_1 = r16_1;
+    let mut bune = bun.fisiere();
+    for s in ["/disk/strain-1", "/disk/strain-2"] { bune.insert(s.into(), s.as_bytes().to_vec()); }
+    let (mut total, mut rele, mut fara, mut prima) = (0, 0, 0, String::new());
+    for p1 in taieturi(prog, &d0, args) {
+        let d1 = ruleaza(prog, &d0, p1, args).1;
+        for p2 in taieturi(prog, &d1, args) {
+            let mut d2 = ruleaza(prog, &d1, p2, args).1;
+            d2.pune("/disk/strain-1", b"/disk/strain-1");
+            total += 1;
+            if !e_intreg(&d2, x, &nou) { fara += 1; }
+            let (c3, mut d3, _, _) = ruleaza(prog, &d2, Pana::Fara, args);
+            d3.pune("/disk/strain-2", b"/disk/strain-2");
+            if c3 != Some(0) || !d3.curat() || d3.fisiere() != bune {
+                rele += 1;
+                if prima.is_empty() { prima = format!("{p1:?}, {p2:?}"); }
+            }
+        }
+    }
+    (total, rele, fara, prima)
+}
+/// No file before, the rename that gives the watched file its name fails: the exit code, `.part` whole, its name on the screen.
+fn fara_vechi(prog: Prog, bun: &Disc, args: &[String], x: &str) -> (usize, usize) {
+    let mut d0 = bun.clone();
+    d0.sterge(x);
+    let part = format!("{x}.part");
+    ruleaza(prog, &d0, Pana::Fara, args);
+    let (mut n, mut bune) = (0, 0);
+    for k in cyber_user::redenumiri() {
+        let (c, d, _, e) = ruleaza(prog, &d0, Pana::Eroare(k), args);
+        if d.nume.contains_key(x) || !e.contains(x) { continue } // the rename of another file
+        n += 1;
+        if c == Some(4) && d.date(&part) == bun.date(x) && e.contains(&format!("a ramas ca {part}")) { bune += 1; }
+    }
+    (n, bune)
 }
 fn main() {
     panic::set_hook(Box::new(|i| if !i.payload().is::<Taiat>() { eprintln!("{i}") }));
@@ -107,8 +165,15 @@ fn main() {
         for (cum, prog) in [("vechi", v), ("nou", n)] {
             let (c, bad) = cazuri(&t, nume, dos, prog);
             println!("{nume} [{cum}] fara pene: {} / {c} = Python", c - bad);
+            let (bun, args, x) = inceput(&t, nume, dos, prog, caz, ies);
+            let (k, b) = fara_vechi(prog, &bun, &args, &x);
+            println!("{nume} [{cum}] fara fisier dinainte, redenumirea pica: {b} / {k} cu .part intreg si numele lui spus");
             if repede && nume == "construieste-r4" { continue }
-            let (total, fara, neref, prima) = pene(&t, nume, dos, prog, caz, ies);
+            for r16_1 in [false, true] {
+                let (total, rele, fara, prima) = taieri(prog, &bun, &args, &x, r16_1);
+                println!("{nume} [{cum}] doua taieri la rand, si in mijlocul redenumirii, remove {}: {total} combinatii, disc stricat la capat: {rele}{}; fara nicio copie intreaga dupa ele: {fara}", if r16_1 { "cu R16-1" } else { "ca azi" }, if prima.is_empty() { String::new() } else { format!(" (prima: {prima})") });
+            }
+            let (total, fara, neref, prima) = pene(prog, &bun, &args, &x);
             println!("{nume} [{cum}] doua pene la rand ({caz}, {ies}): {total} combinatii, fara nicio copie intreaga: {fara}{}; nerefacute la a treia rulare: {neref}", if prima.is_empty() { String::new() } else { format!(" (prima: {prima})") });
         }
     }

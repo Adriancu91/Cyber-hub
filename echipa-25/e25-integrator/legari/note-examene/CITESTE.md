@@ -77,5 +77,7 @@ legarea se mută pe ea fără schimbări de notă. Suma `noteaza.py` al contextu
 **NE-1 (`e25-revizie-os`):** `.part` nu mai rămâne când recitirea dă eroare sau când numele cerut e un dosar (cod 4). Dacă nota veche s-a șters și redenumirea pică, `.part`
 **rămâne** dinadins (e singura copie întreagă), iar mesajul îi spune numele. Un caz în plus în scenariu (`--iesire` un dosar).
 
-## R15-1, 24 dec, noaptea
-`.part` rămas singura copie era șters de rularea următoare. Reparația e **separată**, `../reparatii/R15-1/` (probată pe Linux, nu încă în OS); `legare.diff` e neschimbată.
+## R15-1 și R16-2, 25 dec, noaptea: acum în `legare.diff`
+Fișierul vechi nu se mai șterge înainte: așteaptă ca `<nume>.vechi` până când cel nou și-a luat numele, deci după orice oprire rămâne o copie întreagă.
+Fără fișier vechi, `.part` rămâne la o redenumire picată, iar mesajul îi spune numele. S-a schimbat doar programul din `user/src/bin/`.
+**Cere R16-1 în nucleu** (`e25-revizie-os/reparatii-5/R16-1/`), pus înainte. Probat pe Linux, peste un disc simulat; **neprobat în QEMU**: `../reparatii/R15-1/CITESTE.md`.
