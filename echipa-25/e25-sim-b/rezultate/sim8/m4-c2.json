@@ -1,0 +1,55 @@
+{
+ "chei": 743566,
+ "GB_chei_f32": 0.761,
+ "mediana_d1_reglaj": 73.1982,
+ "ales": {
+  "k": 16,
+  "tau_rel": 0.25,
+  "lambda": 0.8
+ },
+ "largit": false,
+ "reglaj_exact_ales": 0.2783,
+ "reglaj_cel_mai_bun_pe_lambda": {
+  "0.0": 0.0158,
+  "0.05": 0.0167,
+  "0.1": 0.0183,
+  "0.2": 0.035,
+  "0.3": 0.0767,
+  "0.4": 0.1608,
+  "0.5": 0.2675,
+  "0.6": 0.2667,
+  "0.7": 0.2758,
+  "0.8": 0.2783,
+  "0.9": 0.2708,
+  "1.0": 0.2683
+ },
+ "proba_cu_memorie": {
+  "exact": 0.2805,
+  "pe_atribut": {
+   "spec": 0.405,
+   "firma": 0.371,
+   "oras_f": 0.21,
+   "data": 0.0,
+   "univ": 0.448,
+   "oras": 0.249
+  }
+ },
+ "proba_fara_memorie": {
+  "exact": 0.0157,
+  "pe_atribut": {
+   "spec": 0.027,
+   "firma": 0.007,
+   "oras_f": 0.021,
+   "data": 0.0,
+   "univ": 0.019,
+   "oras": 0.02
+  }
+ },
+ "oameni_in_memorie": 8800,
+ "sec": 314.0,
+ "brat": "c",
+ "model_brat": "c",
+ "samanta": 2,
+ "SIMULARE": "procesor, model 4 x 256",
+ "proba_test": 0
+}
