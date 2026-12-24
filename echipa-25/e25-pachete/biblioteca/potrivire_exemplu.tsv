@@ -1,0 +1,22 @@
+# Fișier de potrivire „categorie → raft” — EXEMPLU de format (e25-pachete, 24 dec 2026), nu potrivirea bibliotecii.
+# raft<TAB>fel<TAB>valoare[<TAB>adâncime]; fel = exact | arbore | incepe | contine | termina; raftul „-” = categoria nu contează.
+# Rafturile de mai jos sunt cele din biblioteca/PLAN.md, cu rădăcini alese doar ca să se vadă cum merge programul.
+-	incepe	Articole 
+-	incepe	Pagini 
+-	incepe	Cioturi
+-	incepe	Wikipedia:
+-	contine	create automat
+științe	arbore	Fizică	3
+științe	arbore	Chimie	3
+științe	arbore	Biologie	3
+științe	arbore	Matematică	3
+științe	arbore	Geografie	2
+medicină	arbore	Medicină	3
+programare	arbore	Informatică	3
+programare	arbore	Programare	3
+legi	arbore	Drept	3
+filosofie	arbore	Filozofie	3
+business, management	arbore	Economie	3
+business, management	arbore	Management	3
+mecanică, inginerie	arbore	Inginerie	3
+mecanică, inginerie	arbore	Mecanică	3

@@ -741,3 +741,23 @@ din uneltele obișnuite ale sistemului (`bzip2` 1.0.8, `xml.etree` din Python 3.
   lipită cu spații dă un cuvânt `wiki=…` pe care OS-ul nu-l știe. E un refuz adevărat (OS-ul l-ar fi refuzat la copiere), nu
   o greșeală a uneltei; în pachetul bun al probelor am scos spațiul, iar cazul cu spațiu a devenit o stricare a probei.
   Rulările adevărate ale lui Kronos (`plan/coada.md`, `docs/preinregistrari/`) au amestecul fără spații.
+
+## Runda a cincisprezecea (nota centrului 24 dec 16:22), scrisă înainte de rulări, 24 dec 17:20
+### (1) `categorii` + `raft`
+- Proba mică (arhiva scrisă de mine, `tests/categorii.rs`): așteptările scrise în test înaintea rulării; cred că pică 1–3
+  cazuri la prima rulare (adâncimea acoladelor în formate, `<onlyinclude>`), toate greșeli de cod, nu de așteptare.
+- Arhiva întreagă rowiki 1 dec 2026 (859 MB, adusă aici, în afara hub-ului): **~550.000 de articole** (PLAN: 551.002);
+  fără nicio categorie scrisă: **2–5 %**; după categoriile puse de formate: **1–3 %** rămân fără nimic. Categoriile din
+  formate: le primesc **30–50 %** dintre articole (cioturile și casetele). Timpul: **3–6 minute**, memoria sub 2 GB.
+
+### Rezultatul (1), scris după rulare, 24 dec 17:35
+- Proba mică: **1 caz picat din 5** la prima rulare (un format cu numele `X` luat drept cuvânt magic: regula „doar litere mari”
+  era greșită; am pus lista publică a cuvintelor magice). În interval (1–3).
+- Arhiva întreagă (MĂSURAT): **551.002** articole ✓; fără categorie scrisă **15.679 = 2,85 %** ✓ (2–5 %); fără nicio
+  categorie nici după formate **9.076 = 1,65 %** ✓ (1–3 %); primesc categorii din formate **362.865 = 65,9 %** ✗ (prezisesem
+  30–50 %: n-am știut că `{{Control de autoritate}}` e pe 220.079 de articole). Timp **158 s** ✓ (sub 3 min); RAM — vezi CATEGORII.md.
+
+### (2) `texte_vechi` (Wikisursă), scrisă înainte de rulare, 24 dec 17:36
+- Arhiva rowikisource 1 dec 2026: ~14.900 de pagini principale (măsurat cu `grep` la explorare: 14.863 fără redirecționări).
+  Cred că se iau **60–75 %**; cele mai multe scoase: textele cu pagini scanate necorectate (5.499 din 10.065 pagini scanate
+  au calitatea 1) și cuprinsurile. Textul luat: **80–150 MB**. Proba de 30 citită cu ochii: **≥ 27 curate**.
