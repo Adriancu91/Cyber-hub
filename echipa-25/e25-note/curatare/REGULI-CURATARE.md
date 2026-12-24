@@ -7,7 +7,8 @@ scris separat) o mai scrie o dată; vectorii arată că cele două dau **acelaș
 **Principiul:** se schimbă doar ce e sigur. Ce nu e sigur rămâne cum e și intră în lista cazurilor ambigue (cu motivul),
 ca un om să hotărască. Fiecare schimbare intră în jurnal (`JURNAL-CORECTURI.md`), de unde se poate și întoarce.
 
-Stadiul: **§1 (diacritice și codări) gata**. §2 forma textului, §3 dubluri, §4 limba — urmează (`SARCINA.md`, R7).
+Stadiul: **§1 (diacritice și codări) și §2 (forma textului) gata**. §3 dubluri, §4 limba — urmează (`SARCINA.md`, R7).
+Programul rulează §1 apoi §2; `--fara diacritice` sau `--fara forma` oprește o parte.
 
 ## §0. Litere și cuvinte
 - **Literă** = un semn din intervalele fixe: `A–Z a–z`, `ª µ º`, U+00C0–U+00D6, U+00D8–U+00F6, U+00F8–U+024F (latin
@@ -49,7 +50,38 @@ un fișier nu ghicește programul**: o spune cine îl aduce (rețeta), pentru c�
 - **Nu se schimbă niciodată**: ortografia veche (`sînt`, `â` / `î` după reguli vechi) — e regula 5 din „Ceri părerea
   centrului” a bibliotecii; dacă o vrea, se scrie ca regulă nouă, cu aprobare.
 
+## §2. Forma textului — pașii 10–17, după §1
+**Pagini** = bucățile dintre semnele `\f` (cum le scrie un cititor de PDF), inclusiv cea de după ultimul `\f`.
+**Rând** = bucata dintre două `\n` dintr-o pagină. Spațiile = doar ` ` și tab (cele ciudate devin ` ` la pasul 11).
+
+| pas | regula | ce face | când NU schimbă |
+|---|---|---|---|
+| 10 | `forma.capat_rand` | `\r\n`, `\r` singur, U+2028, U+2029 → `\n` | — |
+| 11 | `forma.spatii_speciale` | spațiile ciudate (U+00A0, U+1680, U+2000–U+200A, U+202F, U+205F, U+3000) → ` `; se scot semnele nevăzute U+200B, U+2060, U+FEFF și cratima moale U+00AD din mijlocul rândului | cratima moale la capăt de rând rămâne (o folosește pasul 13); semnele de control C0 (în afară de tab, `\n`, `\f`) rămân și intră la ambigue („semn de control C0”) |
+| 12 | `forma.antete` | antetele și subsolurile repetate: se ia primul și ultimul rând nevid al fiecărei pagini; cheia rândului = fără spațiile de la capete, cu fiecare șir de cifre făcut `#` (numărul paginii); un rând de cel mult 100 de semne a cărui cheie apare în aceeași poziție (sus / jos) pe **cel puțin 3 pagini și cel puțin 30 % din pagini** se scoate (doar textul rândului; rândul gol rămas îl strânge pasul 17). Se face de **două ori** (al doilea rând de sus / jos, de ex. numărul paginii deasupra antetului). | sub 3 pagini; rânduri peste 100 de semne |
+| 13 | `forma.despartire*` | cuvânt rupt la capăt de rând: litere + cratimă (`-`, U+00AD sau U+2010) + (spații) + `\n` + (spații) + litere care încep cu **literă mică**. Trei feluri, scrise separat în jurnal: **`forma.despartire`** (lipit fără cratimă) când cuvântul întreg apare în același text, sau când cratima e cea moale (U+00AD); **`forma.despartire_cratima`** (lipit cu cratimă) când „stânga-dreapta” apare așa în text, sau dreapta e o formă scurtă (`un o a ai am au ați aș ar i l s n`), sau stânga e `într dintr printr s n c m l v` (și cu literă mare); **`forma.despartire_fara_dovada`** (lipit fără cratimă) altfel | partea a doua începe cu literă mare („Cluj-⏎Napoca”) → ambigue |
+| 14 | `forma.lipite` | spațiu pus după `. ! ? , ; :` lipit de cuvântul următor: înainte două litere, ultima mică; după, o literă mare și una mică („sfârșit.Început” → „sfârșit. Început”) | cifre („3.5”), prescurtări cu literă mare înainte („U.S.A”) |
+| 15 | `forma.spatii_capat` | spațiile și taburile de la capătul rândului (înainte de `\n`, `\f` sau sfârșit) se scot | — |
+| 16 | `forma.spatii_multiple` | două sau mai multe spații în rând → unul | la începutul rândului (retragerea versurilor, a listelor) și după tab |
+| 17 | `forma.linii_goale` | rândurile goale de la începutul textului și cele lipite de `\f` se scot; trei sau mai multe `\n` la rând → două (cel mult un rând gol); la sfârșit cel mult un `\n` | nu se adaugă `\n` la sfârșit dacă lipsește |
+
+**Ce NU face §2 (scris înainte):** nu lipește rândurile unui paragraf rupt pe mai multe rânduri (la versuri, liste și
+dialoguri ar strica forma; dacă biblioteca o vrea, e o regulă nouă, pentru proză, cu `\n\n` ca graniță de paragraf); nu
+scoate `\f` (granița paginilor rămâne pentru cine o vrea); nu atinge taburile din interiorul rândului.
+**Riscul știut (și numărat separat):** `forma.despartire_fara_dovada` lipește și cuvintele compuse rupte exact la cratimă
+fără altă apariție în text („nord-⏎vest” → „nordvest”); în textele cu multe compuse, biblioteca le poate citi din jurnal.
+
 ## Cifrele (MĂSURAT, 24 dec 2026; SIMULARE pe procesor)
+**§2:** crate = martor la **464 din 464** vectori de formă (`vectori/forma.jsonl.z`, cu și fără §1; pagini, antete
+alternate, numere deasupra antetului, cuvinte rupte, spații, `\r\n`) + **5.000 din 5.000** nesalvați; mutațiile §2:
+**16 din 16** (la prima rulare 12 din 16 — vectorii aveau o greșeală a mea la semnele nevăzute și prea puține antete
+alternate; am îndreptat **vectorii**). Măsura a doua (`unelte/masura_forma.py`, `vectori/forma_masura.json`, 300 de texte cu
+3–12 pagini, rupturi cu cel puțin 2 litere de fiecare parte, ca la culegere): cuvinte rupte refăcute exact **685 din 749**
+(41 de compuse rămase fără cratimă — „nord-vest”, „bună-dimineața”, fără altă apariție; 23 cu literă mare lăsate ambigue;
+0 cratime puse greșit); antete și numere de pagină scoase **3.126 din 3.247** (cele rămase: pe sub 3 pagini); **0 din
+9.512** rânduri bune scoase.
+
+**§1:**
 - **Crate = martor:** 616 din 616 vectori salvați (`vectori/diacritice.jsonl.z`) + **10.000 din 10.000** nesalvați (10 semințe
   × 1.000, pe regulile de acum): text, jurnal, ambigue, rezumat identice la octet; întoarcerea din jurnal dă intrarea la toți;
   tabelele de codare = codecurile Python la 3 × 128 de octeți; șirurile JSON = `json.dumps`; programul cap la cap

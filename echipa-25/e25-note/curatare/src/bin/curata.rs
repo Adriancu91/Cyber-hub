@@ -1,4 +1,4 @@
-//! `curata INTRARE PREFIX [--cod utf8|cp1250|latin2|latin1]`
+//! `curata INTRARE PREFIX [--cod utf8|cp1250|latin2|latin1] [--fara diacritice|forma]`
 //! Scrie PREFIX.txt (textul curățat), PREFIX.jurnal.jsonl, PREFIX.ambigue.jsonl, PREFIX.rezumat.json.
 //! `curata --intoarce TEXT JURNAL IESIRE` scrie textul de la început (din textul curățat și jurnal).
 //! Coduri de ieșire: 0 bine; 2 apel greșit, fișier care nu se citește sau nu e în codarea cerută.
@@ -37,18 +37,26 @@ fn main() {
     }
     let mut poz = Vec::new();
     let mut cod: Option<Cod> = None;
+    let mut opt = curatare::Optiuni::default();
     let mut i = 0;
     while i < a.len() {
         if a[i] == "--cod" {
             i += 1;
             cod = Some(a.get(i).and_then(|s| Cod::din_nume(s)).unwrap_or_else(|| opreste("--cod cere utf8, cp1250, latin2 sau latin1")));
+        } else if a[i] == "--fara" {
+            i += 1;
+            match a.get(i).map(|s| s.as_str()) {
+                Some("diacritice") => opt.diacritice = false,
+                Some("forma") => opt.forma = false,
+                _ => opreste("--fara cere diacritice sau forma"),
+            }
         } else {
             poz.push(a[i].clone());
         }
         i += 1;
     }
     if poz.len() != 2 {
-        opreste("folosire: curata INTRARE PREFIX [--cod utf8|cp1250|latin2|latin1]");
+        opreste("folosire: curata INTRARE PREFIX [--cod utf8|cp1250|latin2|latin1] [--fara diacritice|forma]");
     }
     let date = citeste(&poz[0]);
     let text = match decodeaza(&date, cod.unwrap_or(Cod::Utf8)) {
@@ -58,7 +66,7 @@ fn main() {
             Some(_) => format!("octetul {} nu există în codarea aleasă", k),
         }),
     };
-    let r = curatare::curata(&text);
+    let r = curatare::curata_cu(&text, opt);
     let p = &poz[1];
     scrie(&format!("{}.txt", p), &r.text());
     scrie(&format!("{}.jurnal.jsonl", p), &r.jurnal());

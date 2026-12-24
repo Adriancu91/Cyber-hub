@@ -1,5 +1,5 @@
 //! `curatare` — curățarea textelor pentru biblioteca lui Kronos, **prin program, după reguli scrise**
-//! (`REGULI-CURATARE.md`), aceleași la fiecare rulare. Partea 1: diacritice și codări (§1). Fiecare corectură intră în
+//! (`REGULI-CURATARE.md`), aceleași la fiecare rulare: §1 diacritice și codări, §2 forma textului. Fiecare corectură intră în
 //! jurnal (`jurnal.rs`, formatul în `JURNAL-CORECTURI.md`), cu locul, cum era, cum e și regula; ce nu e sigur nu se
 //! schimbă și intră în lista cazurilor ambigue.
 //!
@@ -12,6 +12,7 @@ extern crate alloc;
 
 pub mod cod;
 pub mod diacritice;
+pub mod forma;
 pub mod jurnal;
 pub mod litere;
 pub mod tabele_cod;
@@ -43,11 +44,17 @@ pub struct Pas {
     pub text: Vec<char>,
     pub sch: Vec<Schimbare>,
     pub amb: Vec<Ambiguu>,
+    /// Regula fiecărei schimbări, când pasul are mai multe (`forma.despartire*`); gol = `regula`.
+    pub reg: Vec<&'static str>,
 }
 
 impl Pas {
     pub fn nou(nr: u32, regula: &'static str, text: &[char]) -> Pas {
-        Pas { nr, regula, text: text.to_vec(), sch: Vec::new(), amb: Vec::new() }
+        Pas { nr, regula, text: text.to_vec(), sch: Vec::new(), amb: Vec::new(), reg: Vec::new() }
+    }
+    /// Regula schimbării `k`.
+    pub fn regula_sch(&self, k: usize) -> &'static str {
+        if self.reg.is_empty() { self.regula } else { self.reg[k] }
     }
     /// Textul de la ieșirea pasului.
     pub fn aplica(&self) -> Vec<char> {
@@ -64,7 +71,7 @@ impl Pas {
 }
 
 /// Regulile, în ordinea din rezumat.
-pub const REGULI: [&str; 7] = [
+pub const REGULI: [&str; 17] = [
     "cod.bom",
     "cod.utf8_citit_cp1252",
     "cod.c1_citit_latin1",
@@ -72,7 +79,32 @@ pub const REGULI: [&str; 7] = [
     "diacritice.compunere",
     "diacritice.tilda",
     "diacritice.sedila",
+    "forma.capat_rand",
+    "forma.spatii_speciale",
+    "forma.antete",
+    "forma.despartire",
+    "forma.despartire_cratima",
+    "forma.despartire_fara_dovada",
+    "forma.lipite",
+    "forma.spatii_capat",
+    "forma.spatii_multiple",
+    "forma.linii_goale",
 ];
+
+/// Ce părți rulează (implicit amândouă).
+#[derive(Clone, Copy, Debug, PartialEq)]
+pub struct Optiuni {
+    /// §1: diacritice și codări.
+    pub diacritice: bool,
+    /// §2: forma textului.
+    pub forma: bool,
+}
+
+impl Default for Optiuni {
+    fn default() -> Self {
+        Optiuni { diacritice: true, forma: true }
+    }
+}
 
 /// Rezultatul curățării: textul și pașii (din care se scriu jurnalul, cazurile ambigue și rezumatul).
 pub struct Rezultat {
@@ -96,8 +128,13 @@ impl Rezultat {
     }
 }
 
-/// Curăță un text după regulile §1 (diacritice și codări), în ordinea din `REGULI-CURATARE.md`.
+/// Curăță un text după toate regulile (§1 diacritice și codări, apoi §2 forma), în ordinea din `REGULI-CURATARE.md`.
 pub fn curata(text: &str) -> Rezultat {
+    curata_cu(text, Optiuni::default())
+}
+
+/// Curăță un text doar cu părțile cerute.
+pub fn curata_cu(text: &str, o: Optiuni) -> Rezultat {
     let intrare: Vec<char> = text.chars().collect();
     let mut t = intrare.clone();
     let mut pasi: Vec<Pas> = Vec::new();
@@ -105,22 +142,30 @@ pub fn curata(text: &str) -> Rezultat {
         *t = p.aplica();
         pasi.push(p);
     };
-    fa(cod::pas_bom(&t), &mut t, &mut pasi);
-    for it in 0..3u32 {
-        let mut p = cod::pas_utf8(&t, 2 + it);
-        let gol = p.sch.is_empty();
-        if !(gol || it == 2) {
-            p.amb.clear();
+    if o.diacritice {
+        fa(cod::pas_bom(&t), &mut t, &mut pasi);
+        for it in 0..3u32 {
+            let mut p = cod::pas_utf8(&t, 2 + it);
+            let gol = p.sch.is_empty();
+            if !(gol || it == 2) {
+                p.amb.clear();
+            }
+            fa(p, &mut t, &mut pasi);
+            if gol {
+                break;
+            }
         }
-        fa(p, &mut t, &mut pasi);
-        if gol {
-            break;
+        fa(cod::pas_c1(&t), &mut t, &mut pasi);
+        fa(cod::pas_latin2(&t), &mut t, &mut pasi);
+        fa(diacritice::pas_compunere(&t), &mut t, &mut pasi);
+        fa(diacritice::pas_tilda(&t), &mut t, &mut pasi);
+        fa(diacritice::pas_sedila(&t), &mut t, &mut pasi);
+    }
+    if o.forma {
+        for f in forma::PASI {
+            let p = f(&t);
+            fa(p, &mut t, &mut pasi);
         }
     }
-    fa(cod::pas_c1(&t), &mut t, &mut pasi);
-    fa(cod::pas_latin2(&t), &mut t, &mut pasi);
-    fa(diacritice::pas_compunere(&t), &mut t, &mut pasi);
-    fa(diacritice::pas_tilda(&t), &mut t, &mut pasi);
-    fa(diacritice::pas_sedila(&t), &mut t, &mut pasi);
     Rezultat { intrare, iesire: t, pasi }
 }

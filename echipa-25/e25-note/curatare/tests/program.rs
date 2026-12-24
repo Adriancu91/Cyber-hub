@@ -45,3 +45,36 @@ fn fisier_cp1250() {
     let o = Command::new(env!("CARGO_BIN_EXE_curata")).arg(d.join("in.txt")).arg(&p).args(["--cod", "x"]).output().unwrap();
     assert_eq!(o.status.code(), Some(2));
 }
+
+#[test]
+fn fara_o_parte() {
+    let d = dosar("c");
+    std::fs::write(d.join("in.txt"), "Ştiin-
+ţa  
+
+
+
+şi ă
+").unwrap();
+    let p = d.join("iesire");
+    let rul = |extra: &[&str]| {
+        let st = Command::new(env!("CARGO_BIN_EXE_curata")).arg(d.join("in.txt")).arg(&p).args(extra).status().unwrap();
+        (st.code(), std::fs::read_to_string(format!("{}.txt", p.display())).unwrap_or_default())
+    };
+    assert_eq!(rul(&[]), (Some(0), String::from("Știința
+
+și ă
+")));
+    assert_eq!(rul(&["--fara", "forma"]), (Some(0), String::from("Știin-
+ța  
+
+
+
+și ă
+")));
+    assert_eq!(rul(&["--fara", "diacritice"]), (Some(0), String::from("Ştiinţa
+
+şi ă
+")));
+    assert_eq!(rul(&["--fara", "x"]).0, Some(2));
+}

@@ -12,14 +12,28 @@ fn sir(v: &[(String, Val)], k: &str) -> String {
     }
 }
 
+fn optiuni(v: &[(String, Val)]) -> curatare::Optiuni {
+    let f = sir(v, "fara");
+    curatare::Optiuni { diacritice: f != "diacritice", forma: f != "forma" }
+}
+
 fn vectori() -> Vec<Vec<(String, Val)>> {
     // CURATARE_VECTORI = alt fișier (proba nesalvată, din `fa_vectori.py DOSAR SĂMÂNȚĂ N`)
-    let f = std::env::var("CURATARE_VECTORI")
-        .unwrap_or_else(|_| String::from(concat!(env!("CARGO_MANIFEST_DIR"), "/vectori/diacritice.jsonl.z")));
-    let z = std::fs::read(f).unwrap();
-    let d = pdf_text_r4::inflate::flate(&z).unwrap();
-    let s = String::from_utf8(d).unwrap();
-    s.split('\n').filter(|r| !r.is_empty()).map(|r| obiect_plat(r).unwrap()).collect()
+    let fs: Vec<String> = match std::env::var("CURATARE_VECTORI") {
+        Ok(f) => vec![f],
+        Err(_) => ["diacritice", "forma"]
+            .iter()
+            .map(|n| format!("{}/vectori/{}.jsonl.z", env!("CARGO_MANIFEST_DIR"), n))
+            .collect(),
+    };
+    let mut r = Vec::new();
+    for f in fs {
+        let z = std::fs::read(f).unwrap();
+        let d = pdf_text_r4::inflate::flate(&z).unwrap();
+        let s = String::from_utf8(d).unwrap();
+        r.extend(s.split('\n').filter(|r| !r.is_empty()).map(|r| obiect_plat(r).unwrap()));
+    }
+    r
 }
 
 #[test]
@@ -29,7 +43,7 @@ fn identic_cu_martorul() {
     let mut rau = Vec::new();
     for (i, v) in vs.iter().enumerate() {
         let intrare = sir(v, "intrare");
-        let r = curatare::curata(&intrare);
+        let r = curatare::curata_cu(&intrare, optiuni(v));
         let mut bine = true;
         for (k, a) in [("text", r.text()), ("jurnal", r.jurnal()), ("ambigue", r.ambigue()), ("rezumat", r.rezumat())] {
             if a != sir(v, k) {
@@ -51,7 +65,7 @@ fn identic_cu_martorul() {
 fn intoarcerea_da_intrarea() {
     for v in vectori() {
         let intrare = sir(&v, "intrare");
-        let r = curatare::curata(&intrare);
+        let r = curatare::curata_cu(&intrare, optiuni(&v));
         assert_eq!(intoarce(&r.text(), &r.jurnal()).unwrap(), intrare);
     }
 }

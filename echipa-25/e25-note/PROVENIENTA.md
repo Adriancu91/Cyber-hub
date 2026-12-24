@@ -125,3 +125,6 @@
   Niciun text din surse, nimic din examene; nu sunt date de antrenare.
 - Unelte: Python 3.13.18 (al mediului din cloud), Rust stabil 1.97.0 (doar `core` + `alloc`; `pdf_text_r4::inflate`, tot al
   nostru, doar în teste, pentru vectorii arhivați).
+- **§2 (forma textului, `curatare/src/forma.rs`, `curatare/martor/forma_martor.py`):** reguli scrise de noi; nicio sursă
+  în afară de standardul Unicode (semnele de spațiu, U+00AD, U+2028 / U+2029). Vectorii: `fa_vectori.py` (sămânța 7474),
+  măsura a doua: `unelte/masura_forma.py` (7575); textele, antetele și cuvintele compuse sunt scrise de mână de e25-note.

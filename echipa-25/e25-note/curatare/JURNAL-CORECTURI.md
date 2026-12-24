@@ -22,8 +22,8 @@ Un obiect JSON pe un rând (UTF-8, fără scăpări `\u` în afară de semnele d
 ```
 | cheie | ce e |
 |---|---|
-| `pas` | numărul pasului (1–9 la `curata`, §1 din `REGULI-CURATARE.md`; **100 și mai mult = de mână**) |
-| `regula` | numele regulii (`cod.*`, `diacritice.*`; de mână: `mana`) |
+| `pas` | numărul pasului (1–9 la §1, 10–17 la §2 din `REGULI-CURATARE.md`; **100 și mai mult = de mână**) |
+| `regula` | numele regulii (`cod.*`, `diacritice.*`, `forma.*`; de mână: `mana`) |
 | `poz` | locul, în **semne Unicode de la 0**, în textul **de la intrarea pasului** |
 | `rand`, `col` | același loc pentru oameni: rândul (de la 1, se desparte doar la `\n`) și coloana (de la 1, în semne) |
 | `era`, `este` | cum era și cum e (șiruri; `este` poate fi gol: ceva scos) |

@@ -61,6 +61,10 @@ class Pas:
         self.nr, self.regula, self.text = nr, regula, text
         self.sch = []      # (poz, lung, nou)
         self.amb = []      # (poz, lung, motiv)
+        self.reguli = None # regula fiecărei schimbări, când pasul are mai multe (forma.despartire*)
+
+    def regula_sch(self, k):
+        return self.reguli[k] if self.reguli is not None else self.regula
 
 def rand_col(text, poz):
     r = text.count('\n', 0, poz) + 1
@@ -254,10 +258,12 @@ def pas_tilda(t):
                 p.amb.append((k, 1, motiv))
     return p
 
-REGULI = ["cod.bom", "cod.utf8_citit_cp1252", "cod.c1_citit_latin1", "cod.latin2_citit_latin1",
-          "diacritice.compunere", "diacritice.tilda", "diacritice.sedila"]
+REGULI_DIA = ["cod.bom", "cod.utf8_citit_cp1252", "cod.c1_citit_latin1", "cod.latin2_citit_latin1",
+              "diacritice.compunere", "diacritice.tilda", "diacritice.sedila"]
 
-def curata(text):
+def curata(text, fara=""):
+    """fara = "" (totul), "forma" (doar §1) sau "diacritice" (doar §2)."""
+    import forma_martor
     pasi = []
     t = text
     def fa(p, cu_amb=True):
@@ -266,18 +272,22 @@ def curata(text):
             p.amb = []
         pasi.append(p)
         t = aplica(p)
-    fa(pas_bom(t))
-    for it in range(3):
-        p = pas_utf8(t, 2 + it)
-        ultim = (not p.sch) or it == 2
-        fa(p, cu_amb=ultim)
-        if not p.sch:
-            break
-    fa(pas_c1(t))
-    fa(pas_latin2(t))
-    fa(pas_compunere(t))
-    fa(pas_tilda(t))
-    fa(pas_sedila(t))
+    if fara != "diacritice":
+        fa(pas_bom(t))
+        for it in range(3):
+            p = pas_utf8(t, 2 + it)
+            ultim = (not p.sch) or it == 2
+            fa(p, cu_amb=ultim)
+            if not p.sch:
+                break
+        fa(pas_c1(t))
+        fa(pas_latin2(t))
+        fa(pas_compunere(t))
+        fa(pas_tilda(t))
+        fa(pas_sedila(t))
+    if fara != "forma":
+        for f in forma_martor.PASI_FORMA:
+            fa(f(t))
     return t, pasi
 
 def jd(o):
@@ -286,9 +296,9 @@ def jd(o):
 def jurnal(pasi):
     rs = []
     for p in pasi:
-        for poz, ln, nou in p.sch:
+        for k, (poz, ln, nou) in enumerate(p.sch):
             r, c = rand_col(p.text, poz)
-            rs.append(jd({"pas": p.nr, "regula": p.regula, "poz": poz, "rand": r, "col": c,
+            rs.append(jd({"pas": p.nr, "regula": p.regula_sch(k), "poz": poz, "rand": r, "col": c,
                           "era": p.text[poz:poz + ln], "este": nou}) + "\n")
     return ''.join(rs)
 
@@ -302,10 +312,12 @@ def ambigue(pasi):
     return ''.join(rs)
 
 def rezumat(intrare, iesire, pasi):
-    reg = {r: 0 for r in REGULI}
+    import forma_martor
+    reg = {r: 0 for r in REGULI_DIA + forma_martor.REGULI_FORMA}
     amb = {}
     for p in pasi:
-        reg[p.regula] += len(p.sch)
+        for k in range(len(p.sch)):
+            reg[p.regula_sch(k)] += 1
         for _poz, _ln, m in p.amb:
             amb[m] = amb.get(m, 0) + 1
     o = {"format": "curatare-rezumat", "versiune": 1,

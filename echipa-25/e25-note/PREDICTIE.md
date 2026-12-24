@@ -234,3 +234,18 @@ două corecte”): vectorii nu aveau astfel de cazuri; am adăugat cazurile `sin
   interval); cp1250 citit latin1 246/300 = 82 % (sub ce credeam: ~95 %), pentru că „ș” singur, textele scurte și lipiturile
   rămân ambigue. La prima formă a regulilor cifrele erau mai slabe (de două ori 0/300); le-am îndreptat **regulile**, nu
   pragul — scris pe larg în `curatare/REGULI-CURATARE.md`, „Istoria regulilor”.
+
+## Runda R7 (2) (24 dec 2026, 17:36) — `curatare/` partea 2: forma textului — **PREDICȚIE LIPSĂ (greșeala mea)**
+- Am rulat proba (crate față de martor, 464 de vectori noi de formă) **înainte** să scriu aici predicția. Nu pretind deci
+  nicio predicție pentru prima rulare; scriu doar ce a ieșit: **identice la octet toate, din prima** (1.080 cu cei de la
+  partea 1). Pragul e același ca la partea 1 (identic la octet, întoarcerea dă intrarea, `cargo test` verde, mutații ≥ 9/10)
+  și nu s-a schimbat.
+- **Predicție pentru proba care urmează (mutațiile pe §2, scrisă înainte de rularea lor):** cred că scapă 1–3 din ~10
+  (pragul de 30 % la antete, limita de 100 de semne a unui antet, U+2029 la capătul de rând), pentru că vectorii mei
+  au puține pagini la margine.
+- **Rezultatul mutațiilor §2 (scris după rulare):** **12 din 16** la prima rulare (am crezut 13–15): au scăpat U+3000, pragul
+  de 30 %, a doua rundă de antete și cifrele făcute `#`. Două cauze, amândouă în **vectori**: generatorul meu strica
+  semnele nevăzute (le trecea de două ori prin scăpări, deci nu ajungeau în text) și avea prea puține pagini cu antete
+  alternate / cu numărul deasupra antetului; iar mutația „cifrele nu devin #” scrisă de mine era echivalentă (am înlocuit-o
+  cu una adevărată). După îndreptarea vectorilor: **16 din 16**; crate = martor tot 464 / 464 + 5.000 nesalvați. Pragul nu s-a
+  schimbat.

@@ -70,9 +70,9 @@ pub fn jurnal(pasi: &[Pas]) -> String {
     for p in pasi {
         let poz: Vec<usize> = p.sch.iter().map(|s| s.poz).collect();
         let loc = locuri(&p.text, &poz);
-        for (s, (r, c)) in p.sch.iter().zip(loc) {
+        for (k, (s, (r, c))) in p.sch.iter().zip(loc).enumerate() {
             o.push_str(&format!("{{\"pas\":{},\"regula\":", p.nr));
-            sir_json(&mut o, p.regula.chars());
+            sir_json(&mut o, p.regula_sch(k).chars());
             o.push_str(&format!(",\"poz\":{},\"rand\":{},\"col\":{},\"era\":", s.poz, r, c));
             sir_json(&mut o, p.text[s.poz..s.poz + s.lung].iter().copied());
             o.push_str(",\"este\":");
@@ -105,8 +105,10 @@ pub fn rezumat(intrare: &[char], iesire: &[char], pasi: &[Pas]) -> String {
     let mut reg = [0usize; REGULI.len()];
     let mut amb: BTreeMap<&str, usize> = BTreeMap::new();
     for p in pasi {
-        let k = REGULI.iter().position(|&r| r == p.regula).unwrap();
-        reg[k] += p.sch.len();
+        for j in 0..p.sch.len() {
+            let k = REGULI.iter().position(|&r| r == p.regula_sch(j)).unwrap();
+            reg[k] += 1;
+        }
         for a in &p.amb {
             *amb.entry(a.motiv).or_insert(0) += 1;
         }

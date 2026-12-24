@@ -95,11 +95,93 @@ def patru(t):
         t = t.encode("utf-8").decode("latin-1")
     return t
 
-def vector(t):
-    o, pasi = m.curata(t)
+def vector(t, fara="forma"):
+    o, pasi = m.curata(t, fara)
     j = m.jurnal(pasi)
     assert m.intoarce(o, j) == t
-    return {"intrare": t, "text": o, "jurnal": j, "ambigue": m.ambigue(pasi), "rezumat": m.rezumat(t, o, pasi)}
+    return {"intrare": t, "fara": fara, "text": o, "jurnal": j, "ambigue": m.ambigue(pasi), "rezumat": m.rezumat(t, o, pasi)}
+
+# ---- §2: texte cu pagini, antete, cuvinte rupte, spații ----
+COMPUSE = ["nord-vest", "într-un", "s-a", "dintr-o", "printr-un", "l-am", "mi-a", "c-ar", "social-democrat", "Baden-Württemberg",
+           "Cluj-Napoca", "bună-dimineața", "n-am", "v-ați"]
+ANTETE = ["Titlul cărții", "CAPITOLUL I", "Istoria satului", "Revista de probă 2026"]
+NUMERE = ["{n}", "- {n} -", "Pagina {n}", "pag. {n} din 12", "{n}/12"]
+
+def corp(R, nrand):
+    rs = []
+    for _ in range(nrand):
+        ws = []
+        for _ in range(R.randint(0, 12)):
+            x = R.random()
+            if x < 0.08:
+                ws.append(R.choice(COMPUSE))
+            elif x < 0.12:
+                ws.append(R.choice(["cuvântul.Altul", "da,Ion", "sfârșit!Început", "a.B", "U.S.A", "3.5", "etc.Ion", "e:Ana"]))
+            elif x < 0.16:
+                ws.append(R.choice(["\u00a0", "\u2009", "\u200b", "\u00ad", "\u202f", "\x00", "\x07", "\x1b", "\u2060",
+                                    "\ufeff", "\u3000"]))
+            else:
+                ws.append(R.choice(RO))
+        sep = R.choice([" ", " ", " ", "  ", "   ", "\t"])
+        lin = sep.join(ws)
+        if R.random() < 0.15:
+            lin = R.choice(["  ", "\t", "    "]) + lin
+        if R.random() < 0.2:
+            lin += R.choice([" ", "  ", "\t", " \t "])
+        rs.append(lin)
+    # cuvinte rupte la capăt de rând
+    out = []
+    for k, lin in enumerate(rs):
+        if k + 1 < len(rs) and R.random() < 0.35:
+            w = R.choice(RO + COMPUSE)
+            if "-" in w and R.random() < 0.6:
+                a, b = w.split("-", 1)
+                h = "-"
+            elif len(w) >= 2:
+                c = R.randint(1, len(w) - 1)
+                a, b = w[:c], w[c:]
+                h = R.choice(["-", "-", "-", "\u00ad", "\u2010"])
+            else:
+                out.append(lin); continue
+            lin = lin + " " + a + h + R.choice(["", "", " ", "\t"])
+            rs[k + 1] = R.choice(["", "", " "]) + b + " " + rs[k + 1]
+            if R.random() < 0.3:      # dovada: cuvântul întreg mai apare o dată
+                rs[k + 1] += " " + w.replace("-", R.choice(["", "-"]))
+        out.append(lin)
+    return out
+
+def text_forma(R):
+    npag = R.choice([0, 1, 2, 3, 4, 5, 6, 8, 10])
+    antet, antet2 = R.sample(ANTETE, 2)
+    alterneaza = R.random() < 0.3          # pe paginile pare alt antet (37–50 % din pagini fiecare)
+    num = R.choice(NUMERE)
+    num_sus = R.random() < 0.25            # numărul paginii deasupra antetului (trebuie două runde)
+    p_antet = R.choice([0.85, 0.85, 0.4])  # uneori antetul e doar pe o parte din pagini
+    pag = []
+    for q in range(max(npag, 1)):
+        rs = corp(R, R.randint(0, 8))
+        a = antet2 if (alterneaza and q % 2) else antet
+        if npag and R.random() < p_antet:
+            rs = [R.choice(["", " ", "  "]) + a + R.choice(["", " "])] + R.choice([[], [""]]) + rs
+        if npag and num_sus:
+            rs = [num.format(n=q + 1)] + rs
+        elif npag and R.random() < 0.8:
+            rs = rs + R.choice([[], [""], ["", ""]]) + [num.format(n=q + 1)]
+        if R.random() < 0.3:
+            rs = R.choice([[""], ["", ""], ["", "", ""]]) + rs
+        if R.random() < 0.3:
+            k = R.randrange(len(rs) + 1)
+            rs = rs[:k] + [""] * R.randint(1, 4) + rs[k:]
+        pag.append("\n".join(rs))
+    t = "\f".join(pag)
+    x = R.random()
+    if x < 0.2:
+        t = t.replace("\n", "\r\n")
+    elif x < 0.25:
+        t = t.replace("\n", R.choice(["\r", "\u2028", "\u2029"]))
+    if R.random() < 0.4:
+        t += R.choice(["\n", "\n\n", "\n\n\n", "\f", "\r\n\r\n"])
+    return t
 
 def main():
     dest = sys.argv[1]
@@ -109,6 +191,11 @@ def main():
         for i in range(int(sys.argv[3])):
             t = text_curat(R, strain=R.choice([0.0, 0.0, 0.1, 0.3, 0.8]))
             vs.append(vector(strica(R, t, FELURI[i % len(FELURI)])))
+        for i in range(int(sys.argv[3])):
+            t = text_forma(R)
+            if R.random() < 0.3:
+                t = strica(R, t, R.choice(["cp1252", "sedila", "tilda", "nfd", "latin1"]))
+            vs.append(vector(t, R.choice(["", "", "diacritice"])))
         with open(os.path.join(dest, "diacritice.jsonl.z"), "wb") as f:
             f.write(zlib.compress("".join(json.dumps(v, ensure_ascii=False) + "\n" for v in vs).encode("utf-8"), 9))
         print(len(vs), "vectori nesalvați")
@@ -128,6 +215,23 @@ def main():
         vs.append(vector(strica(R, t, fel)))
     with open(os.path.join(dest, "diacritice.jsonl.z"), "wb") as f:
         f.write(zlib.compress("".join(json.dumps(v, ensure_ascii=False) + "\n" for v in vs).encode("utf-8"), 9))
+    # §2: forma (cu și fără §1)
+    R3 = random.Random(7474)
+    vf = []
+    for t in ["", "\n", "\n\n\n", "\f", "\f\f\f", "a\fb\fc", "A\fA\fA", "A\nx\fA\ny\fA\nz", "1\na\f2\nb\f3\nc",
+              "cuvân-\ntul", "cuvân-\nTul", "cuvân- \n  tul cuvântul", "s-\na", "nord-\nvest nord-vest", "a\u00ad\nb", "a\u00adb",
+              "x-\n", "-\nab", "ab-\n-cd", "e.Ana", "ab.Cd", "aB.Cd", "a  b", "  a", "a  \n", "\ta  b\t", "a\r\rb", "a\r\n\r\nb",
+              "\x00\x01\x1f", "a\n\n\n\n\fb", "a\f\n\nb", "  \n  \n\n\nb"]:
+        for fara in ("", "diacritice"):
+            vf.append(vector(t, fara))
+    for i in range(400):
+        t = text_forma(R3)
+        if R3.random() < 0.3:
+            t = strica(R3, t, R3.choice(["cp1252", "sedila", "tilda", "nfd", "latin1"]))
+        vf.append(vector(t, R3.choice(["", "", "diacritice"])))
+    with open(os.path.join(dest, "forma.jsonl.z"), "wb") as f:
+        f.write(zlib.compress("".join(json.dumps(v, ensure_ascii=False) + "\n" for v in vf).encode("utf-8"), 9))
+    print(len(vf), "vectori pentru forma")
     # tabelele de codare: semnul fiecărui octet 0x80–0xFF (null = nu se poate citi)
     tab = {}
     for nume, cod in (("cp1250", "cp1250"), ("latin2", "iso8859-2"), ("latin1", "latin-1")):
@@ -157,7 +261,7 @@ def main():
             except UnicodeEncodeError:
                 continue
             tot += 1
-            ok += m.curata(s)[0] == t
+            ok += m.curata(s, "forma")[0] == t
         rest[fel] = [ok, tot]
     with open(os.path.join(dest, "restaurare.json"), "w", encoding="utf-8") as f:
         json.dump(rest, f, ensure_ascii=False, indent=1)
