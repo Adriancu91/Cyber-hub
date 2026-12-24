@@ -18,6 +18,8 @@
 //!   al conversației (`unelte/conversatie_wikipedia.py`, `pereche_din`); [`fapte`]: faptele și perechile de chat C2
 //!   (`unelte/conversatie_chat.py` `fapte_din` și pasul `perechi`, cu `Random(1126)`); [`formulari`]: C3, generatoarele
 //!   și amestecul pasului `formulari4` (cu `Random(1131)`), cu examenele date ca mulțimi.
+//! - [`wiki_nou`]: bucata nouă de Wikipedia; [`bz2`] (dezarhivarea), [`xml_wiki`] (paginile arhivei) și [`wikitext`]
+//!   (wikitext → text, regulile din `../WIKITEXT.md`): de la arhiva `.xml.bz2` la bucată, fără nimic din afară.
 //!
 //! Nu face: `start_f32.kgr` (greutățile de start se trag pe placă, cu generatorul plăcii; vezi `../FORMAT.md` §7, Î5).
 //! Fără `std`, fără dependențe: se poate lega în nucleul OS-ului.

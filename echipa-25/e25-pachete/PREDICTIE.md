@@ -507,3 +507,22 @@ din uneltele obișnuite ale sistemului (`bzip2` 1.0.8, `xml.etree` din Python 3.
   fluxuri lipite), `manifest.json` identic la octet cu cel scris de programul de azi pe `articole.jsonl` făcut din
   aceleași pagini desfăcute cu aceeași funcție (adică arhiva → bucată = pașii separați); stricare: alt `--sha256-sursa`
   trebuie să schimbe manifestul. Ce cred: identic din prima.
+
+### Rezultatul rundei a zecea (scris după probe, 24 dec ~10:20)
+- **(2a) bz2: identic din prima** — 14 vectori făcuți cu `bzip2` 1.0.8 (gol, un octet, 4 / 5 / 255 / 256 / 259 / 1.000 de
+  octeți la fel, toți octeții, șiruri lungi, aleator la nivelul 1, text la nivelurile 1 și 9, trei fluxuri lipite) + cele
+  2 fluxuri Wikipedia din hub (+ al treilea, la cerere): ieșirea identică la octet cu `bzcat`; CRC stricat → `CrcBloc(0)`,
+  4 octeți stricați în date → eroare toți 4, tăiată → `Scurt`, coadă după flux → `Coada`. Predicția spunea „după 1–2
+  reparații”: a ieșit mai bine.
+- **(2b) XML: identic din prima** — 271 de pagini (100 + 100 + 71) cu aceleași id, ns, redirecționare, text (suma) și
+  titlu ca `xml.etree.ElementTree`, citite pe bucăți de 997 de octeți, 64 KiB și dintr-o dată; cazul cu toate entitățile
+  și `\r\n` dă aceleași valori ca Python.
+- **(1) wikitext:** cele 36 de cazuri trec (2 așteptări ale mele reparate la recitire, înainte de rulare; 1 la prima
+  rulare — tot o așteptare a mea, regula 12; o regulă reparată înainte de rulare: `{{{…}}}`); pe toate cele 153 de articole
+  niciun rest de semne, nicio cădere. **Stilul față de W2: 83,8 % din rânduri întocmai** (predicția: ~75 %), 89,0 % aproape
+  (predicția ~85 %), lungimea 1,055 (în intervalul prezis). Prima variantă a regulilor dădea 80,5 %; regulile 5, 8 și 12
+  le-am schimbat după ce am văzut forma W2 (categoriile, spațiile titlurilor): scris în WIKITEXT.md §3, cu ambele cifre.
+- **(3) capătul: identic din prima** — `wiki_nou --arhiva` dă manifestul, `antrenare.txt`, `validare.txt` identice la octet
+  cu pașii separați. Stricarea: o sumă greșită **oprește programul** (predicția spunea „schimbă manifestul”; am ales să
+  oprească, fiindcă o arhivă greșită nu trebuie să ajungă în bucată) — pică, cum trebuie.
+- `cargo test`: 84 verzi + 2 la cerere (erau 74 + 1).

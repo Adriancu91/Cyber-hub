@@ -260,3 +260,16 @@ impl Pagini {
         }
     }
 }
+
+/// Un rând din `articole.jsonl`: `{"id": …, "title": …, "text": …}`, ca `json.dumps(…, ensure_ascii=False)` + `\n`.
+pub fn rand_jsonl(id: &str, titlu: &str, text: &str) -> String {
+    let mut s = String::with_capacity(text.len() + titlu.len() + 48);
+    s.push_str("{\"id\": ");
+    crate::pyjson::text(id, &mut s);
+    s.push_str(", \"title\": ");
+    crate::pyjson::text(titlu, &mut s);
+    s.push_str(", \"text\": ");
+    crate::pyjson::text(text, &mut s);
+    s.push_str("}\n");
+    s
+}

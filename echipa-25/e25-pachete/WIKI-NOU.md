@@ -17,10 +17,10 @@ amestec sunt „da”-ul separat al lui Adrian (nu se face nimic din ele aici).
 
 | # | Veriga | Ce intră → ce iese | Acoperit de crate? |
 |---|---|---|---|
-| 1 | dezarhivarea bz2 | `.xml.bz2` → XML (~3–4 GB) | **nu** (lipsește; `bzcat` pe Linux; în OS ar trebui un decodor bz2 scris de noi) |
-| 2 | citirea XML (MediaWiki export 0.11) | XML → pagini: `title`, `ns`, `id`, `redirect`, `revision/text` (cu `&lt;` `&amp;` `&quot;` decodate) | **nu** (lipsește; e mic: un cititor de etichete, fără DTD) |
-| 3 | alegerea paginilor | doar `ns` = 0, fără `<redirect>` | **nu** (în același cititor) |
-| 4 | **desfacerea wikitext-ului în text** | wikitext → text simplu (șabloane, referințe, tabele, fișiere, categorii, legături, formatare) | **nu — e veriga cea mai mare și o întrebare (Î17)** |
+| 1 | dezarhivarea bz2 | `.xml.bz2` → XML (~3–4 GB) | **da, din runda a zecea**: `pachet_kronos::bz2` (scris de noi, bloc cu bloc, CRC verificat), identic cu `bzcat` |
+| 2 | citirea XML (MediaWiki export 0.11) | XML → pagini: `title`, `ns`, `id`, `redirect`, `revision/text` (cu `&lt;` `&amp;` `&quot;` decodate) | **da, din runda a zecea**: `pachet_kronos::xml_wiki` (pagină cu pagină), aceleași pagini ca `xml.etree` |
+| 3 | alegerea paginilor | doar `ns` = 0, fără `<redirect>` | **da**: `Pagina::e_articol()` |
+| 4 | **desfacerea wikitext-ului în text** | wikitext → text simplu (șabloane, referințe, tabele, fișiere, categorii, legături, formatare) | **da, din runda a zecea**: `pachet_kronos::wikitext`, reguli scrise de noi în `WIKITEXT.md` (Î17 = varianta a); 83,8 % din rândurile W2 regăsite întocmai |
 | 5 | **bucata nouă** | articole desfăcute (`articole.jsonl`: `id`, `title`, `text`, în ordinea arhivei) + copia W2 + mulțimile date din afară → `antrenare.txt`, `validare.txt`, `manifest.json` | **da**: `pachet_kronos::wiki_nou` + programul `wiki_nou` (§3) |
 | 6 | simbolurile | textul → simboluri cu tokenizerul W2 | **da** (`tokenizer`, `simboluri`; numărate și în manifest) |
 | 7 | bucățile | simboluri → `bucata_NNNNN.bin` + `index.json` | **da** (`bucati::scrie_sir`, FORMAT.md §11) |
@@ -103,3 +103,21 @@ să nu existe. Memoria: amprentele W2 (~442 k × 8 octeți) + ferestrele de feri
   ca W2 (§5).
 - **Î20** — textele de ferit: pe lângă EC-1, punem și validarea W2 (`wikipedia_ro/validare_curata.txt`), validările FineWeb-2 /
   Wikisource și examenele „răspuns din text” (lista lui S110, `DE_FERIT_TEXT` / `DE_FERIT_JSON`)?
+
+## 7. Capătul: de la arhivă la bucată într-o comandă (runda a zecea)
+```
+cargo run --release --bin wiki_nou -- --arhiva rowiki-20261201-pages-articles.xml.bz2 \
+  --sha256-sursa <suma SHA-256 a arhivei> --w2-id-titlu w2_id_titlu.tsv --w2-curat …/antrenare.txt --w2-curat …/validare.txt \
+  --deoparte titluri_deoparte.txt --ferit …/validare_curata.txt --ferit examen_ec1.json --tokenizer date/ws/bpe_16384.json \
+  [--scrie-articole articole.jsonl] --iesire date/ws/wiki_nou_20261201
+```
+Arhiva se citește pagină cu pagină (bz2 → XML → articole → `wikitext::desface` → regula §3), fără s-o desfacă pe disc;
+suma SHA-256 a arhivei se calculează din octeții citiți și, dacă `--sha256-sursa` e dată și nu se potrivește, programul se
+oprește și nu lasă nimic scris (Wikimedia publică SHA-1 / MD5; suma SHA-256 o scrie programul în manifest, ca s-o
+compare Kronos). `desfacere` din manifest = `pachet_kronos::wikitext v1 (…)`. Manifestul descrie la `articole` exact
+`articole.jsonl` cu textul desfăcut (scris doar dacă e cerut), deci e **identic la octet** cu cel făcut în doi pași
+(`desface arhiva > articole.jsonl`, apoi `wiki_nou --articole articole.jsonl`). Proba: `tests/capat.rs` (cele două
+fluxuri din hub: manifest, `antrenare.txt`, `validare.txt` identice între cele două drumuri; o sumă greșită oprește
+programul). Mai multe arhive: `--arhiva a --arhiva b` (în ordine; `sursa` și `sha256_sursa` le înșiră cu spațiu).
+Ce rămâne în afară: mulțimile date de Kronos (titlurile ținute deoparte, EC-1, examenele) și hotărârea dacă textul nou
+intră în antrenare (a lui Adrian).

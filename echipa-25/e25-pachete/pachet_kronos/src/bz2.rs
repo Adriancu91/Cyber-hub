@@ -204,6 +204,11 @@ impl<S: Sursa> Decodor<S> {
         }
     }
 
+    /// Sursa de dedesubt (de exemplu ca să citești ce a rămas după ultimul flux).
+    pub fn sursa(&mut self) -> &mut S {
+        &mut self.b.s
+    }
+
     fn antet(&mut self, primul: Option<u8>) -> Result<bool, Eroare> {
         let b0 = match primul {
             Some(x) => x,

@@ -1,29 +1,26 @@
 GATA
 # Stare: e25-pachete (pachetul de antrenare Kronos și lanțul din fața lui, fără Python și fără Windows)
-**Actualizat:** 2026-12-24 08:26 (ora României) · a noua sesiune (nota centrului 24 dec 07:30, runda nouă). Totul e SIMULARE pe procesor / citire de cod.
+**Actualizat:** 2026-12-24 10:27 (ora României) · a zecea sesiune (nota centrului 24 dec 08:53, runda a zecea). Totul e SIMULARE pe procesor / citire de cod.
 
 ## Ce e predat și unde (`echipa-25/e25-pachete/`, crate-ul `pachet_kronos/`)
-- Rundele 1–8: pachetul (FORMAT.md §1–§14), lanțul W2 (§15–§21), `rex` (§22), C2 (§23–§24), C3 fără examene (§25).
-- **Runda a noua (azi):**
-  - (1) `antrenare_info.json` al lui C3 (`formulari::antrenare_info` + verificarea finală pe fișierul scris; FORMAT.md §26):
-    cele 3 fișiere identice la octet din prima cu unealta Kronos neschimbată; verificarea finală dă aceleași 11 numărători
-    pe un fișier cu scurgeri. C1 (examenele vechi + setul „ascuns”, Î11) și C4 (cod care nu e în Git, Î10) nu se pot porta.
-  - (2) **`WIKI-NOU.md`**: verigile de la arhiva de pe TUF (`rowiki-20261201`, 796.568.860 o., SHA-1 public `da1369ff…`) la
-    bucata gata de amestec; ce acoperă crate-ul; ce lipsește (bz2, cititorul XML, **desfacerea wikitext-ului**, Î17);
-    `pachet_kronos::wiki_nou` + programul `cargo run --release --bin wiki_nou` (articole desfăcute → antrenare / validare /
-    manifest cu numărători, simboluri, sume). Proba: 153 de articole din arhiva de azi (CC BY-SA 4.0) + 8 cazuri scrise de noi,
-    manifest identic la octet cu regula scrisă în Python peste funcțiile Kronos neschimbate. Estimare aspră: ~73 k articole noi.
-  - (3) `FERESTRE-NOI.md`: a doua noapte pe ferestre noi = altă `--samanta` la `pachet_os` (azi 1163) și la amestecul S219
-    (azi 2219); verificarea (`tests/ferestre_noi.rs`): 0 ferestre la același indice; acoperirea comună a două nopți ~44 %.
-- `cargo test`: 74 verzi + 1 doar la cerere. `PREDICTIE.md` scrisă înainte de fiecare probă (2 stricări din 8 nu pică: notate).
+- Rundele 1–9: pachetul (FORMAT.md §1–§14), lanțul W2 (§15–§21), `rex` (§22), C2 (§23–§24), C3 (§25–§26), `WIKI-NOU.md` + `wiki_nou` (§27), `FERESTRE-NOI.md`.
+- **Runda a zecea (azi), toate trei, scrise de noi, `no_std + alloc`, fără dependențe:**
+  - (1) **desfacerea wikitext-ului** (`pachet_kronos::wikitext`, regulile în **`WIKITEXT.md`**): 36 de cazuri scrise de mână trec;
+    pe cele 153 de articole ale probei niciun rest de semne; **stilul față de W2: 83,8 % din rândurile W2 regăsite întocmai,
+    89,0 % aproape, lungimea 1,055** (91 de articole comune; o parte din diferență e text schimbat din 2023, nu stil).
+  - (2) **bz2** (`pachet_kronos::bz2`, bloc cu bloc, CRC verificat): identic la octet cu `bzcat` pe 14 vectori + 3 fluxuri
+    Wikipedia; stricăturile refuzate. **Cititorul XML** (`pachet_kronos::xml_wiki`): aceleași 271 de pagini ca ElementTree.
+  - (3) **capătul**: `cargo run --release --bin wiki_nou -- --arhiva <x.xml.bz2> …` (arhivă → bucată + manifest, suma
+    arhivei verificată) și `--bin desface` (arhivă → `articole.jsonl`); manifestul identic la octet cu drumul în doi pași.
+- `cargo test`: 84 verzi + 2 doar la cerere. `PREDICTIE.md` scrisă înainte de probe (rezultatele dedesubt, cu așteptările mele greșite notate).
 
-PREDARE → kronos: `WIKI-NOU.md` (regula bucății noi, §3; întrebările Î17–Î20) și programul `wiki_nou` (verificare: `cd echipa-25/e25-pachete/pachet_kronos && cargo test --release --test wiki_nou`); `FERESTRE-NOI.md` (hotărârea semințelor); de confirmat FORMAT.md §26–§27.
-PREDARE → cyber-universe: `wiki_nou` merge fără Python (biblioteca `no_std + alloc`); lipsesc în OS dezarhivarea bz2, cititorul XML și desfacerea wikitext-ului (WIKI-NOU.md §2).
-(Predările vechi rămân: lanțul W2 + pachetul și C2 + C3, vezi `README.md`; proba bucăților interzise și a lui C3 cu examenele adevărate sunt ale lui Kronos.)
+PREDARE → kronos: `WIKITEXT.md` (regulile desfacerii; de hotărât dacă forma e bună pentru antrenare) + `WIKI-NOU.md` §7 (comanda întreagă pe arhiva de pe TUF); verificare: `cd echipa-25/e25-pachete/pachet_kronos && cargo test --release --test wikitext --test capat`.
+PREDARE → cyber-universe: `bz2`, `xml_wiki`, `wikitext` se pot lega în OS (bibliotecă fără `std`); verificare: `cargo test --release --test bz2 --test xml_wiki`.
+(Predările vechi rămân: lanțul W2 + pachetul, C2 + C3, `wiki_nou`, vezi `README.md`.)
 
 ## Ce urmează
-- După răspunsul la Î17: veriga 4 (desfacerea wikitext-ului) scrisă de noi, dacă Kronos o vrea în Rust; apoi bz2 + XML.
+- Nimic deschis din rundele 1–10. Dacă centrul vrea: rularea pe arhiva întreagă se face pe TUF (aici n-o aduc: 760 MiB; socoteala: ~2 minute).
 - Neportat și notat: C1, C4, tipul „personaj”, `construieste_examen`.
 
 ## Blocaje
-- Aștept centrul: Î3, Î4, Î6, Î8 (pachetul), Î9–Î14 (lanțul; Î11 la Adrian), Î17–Î20 (Wikipedia nouă) — detaliile în LANT-DATE.md §5 și WIKI-NOU.md §6.
+- Aștept centrul: Î3, Î4, Î8, Î14, Î16 (la Kronos), confirmările lui Kronos la Î6 / Î9, Î18, Î20; Î11 la Adrian — detaliile în LANT-DATE.md §5 și WIKI-NOU.md §6.

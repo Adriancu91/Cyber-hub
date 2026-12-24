@@ -13,6 +13,9 @@
 use alloc::string::String;
 use alloc::vec::Vec;
 
+/// Ce scrie programul `wiki_nou --arhiva` la `desfacere` în manifest (crește când se schimbă o regulă din WIKITEXT.md).
+pub const DESFACERE: &str = "pachet_kronos::wikitext v1 (WIKITEXT.md, reguli scrise de e25-pachete)";
+
 /// Etichetele scoase cu tot cu conținut (note, formule, galerii, hărți, cronologii, stiluri).
 pub const SCOASE: &[&str] = &[
     "ref", "references", "math", "chem", "ce", "gallery", "timeline", "graph", "mapframe", "maplink",

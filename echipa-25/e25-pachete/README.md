@@ -41,6 +41,11 @@
   `cargo run --release --bin wiki_nou` (FORMAT.md §27; proba în `tests/wiki_nou.rs`, `proba/bucata_wiki_nou.py`,
   `proba/valori_wiki_nou.py`, `proba/masura_wiki_nou.py`); **`FERESTRE-NOI.md`** — nota pentru a doua noapte pe ferestre
   noi (`tests/ferestre_noi.rs`).
+- Runda a zecea: **bz2** (`pachet_kronos::bz2`, `tests/bz2.rs`, vectorii din `proba/vectori_bz2.sh`), **cititorul XML**
+  (`pachet_kronos::xml_wiki`, `tests/xml_wiki.rs`, aurul din `proba/valori_xml_wiki.py`), **desfacerea wikitext-ului**
+  (`pachet_kronos::wikitext`, regulile în **`WIKITEXT.md`**, `tests/wikitext.rs`, măsura stilului `proba/masura_stil_w2.py`)
+  și capătul: programele `desface` (arhivă → `articole.jsonl`) și `wiki_nou --arhiva` (arhivă → bucată + manifest,
+  `tests/capat.rs`; WIKI-NOU.md §7).
 - `PREDICTIE.md`, `PROVENIENTA.md`.
 
 Folosire din Rust (ce ar face OS-ul):
