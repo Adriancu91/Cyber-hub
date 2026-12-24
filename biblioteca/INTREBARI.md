@@ -102,3 +102,13 @@ Traducerile sunt făcute de voluntari, dar unealta de traducere a Wikipediei poa
 RECITIT**: n-am deschis azi pagina uneltei). **Propun:** după rularea de pe TUF, dacă semnul cade pe articole: raft separat
 „traduse de voluntari”, citit întreg de cititori cu codul `MASINA` urmărit anume; dacă 3 din 30 sună a traducere de program,
 tot raftul afară. Variante: (b) toate afară de la început; (c) le lăsăm pe rafturile lor. **Recomand (a).**
+
+## Î15 (părere, punctul 2) — cum citesc proba de 30 de fire când textele sunt doar pe TUF
+Pentru discuțiile articolelor (Î2), proba de 30 de fire trebuie citită înainte de orice predare, iar arhiva (~1 GB) o
+aduce Laboratorul pe TUF; sesiunile mele nu păstrează nimic și hub-ul e public (niciun text acolo). **Variante:** (a)
+citesc eu: Laboratorul scrie în hub doar **titlurile** celor 30 de pagini și numărul secțiunii (fără text), iar eu deschid
+fiecare pagină „Discuție:…” pe `ro.wikipedia.org/wiki/…` (calea `/wiki/` e îngăduită de `robots.txt`, citit azi; `/w/`,
+`/api/` și `/wiki/Special:` nu) și verific firul de mână față de regulile rețetei — dar văd pagina de azi, nu pe cea din
+arhivă, și nu ieșirea programului; (b) proba o citește un cititor pe TUF, după `CITITOR.md`, cu controlul pe a doua citire,
+și vin în hub doar numerele; (c) amândouă. **Recomand (c):** (b) pentru ieșirea programului, (a) ca a doua privire, a mea,
+pe 10 din cele 30.
