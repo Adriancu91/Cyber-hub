@@ -1,29 +1,31 @@
 # Stare: Biblioteca lui Kronos (`biblioteca`)
-**Actualizat:** 2026-12-24 23:59 (ora României) · **de:** sesiunea biblioteca (tura a opta)
+**Actualizat:** 2026-12-25 01:10 (ora României) · **de:** sesiunea biblioteca (tura a noua)
 
 ## Acum
-- **Hotărârile de la 23:13 trecute în `HOTARARI.md`** (rețeta ModEL vechi aprobată; Î30; Î31; de la 23:59 aprobările
-  noi de descărcare așteaptă „da”-ul lui Adrian).
-- **Raftul „programare” are primele rețete (B7, după Î31):** SICP (cartea MIT, CC BY-SA 4.0), documentația Go
-  (CC BY 4.0, copia din git de la 28 dec 2022) și cele patru cărți Rust (MIT / Apache-2.0, copiile de la sfârșitul lui
-  2022). Împreună **~958.000 de cuvinte** de engleză scrisă de oameni, cu ~4.500 de bucăți de cod explicate (MĂSURAT pe
-  copia de probă, ținută în afara hub-ului). Probele citite de mine: **SICP 27/30, Go 27/30, Rust 30/30** (pe programul
-  îndreptat; primele probe 28, 25 și 23 / 30). Fișa: `rafturi/programare.md`.
-- **Unealtă nouă `unelte/doc_text`** (Rust, fără dependențe, 20 de teste): pagini HTML și Markdown → text, reguli D0–D9
-  (cod păstrat literă cu literă, glifele SICP → caractere, exemplele cărților Rust desfăcute din fișiere). Pierdem doar
-  paragrafele care trimit la formule desenate (SICP 2,8 %, Go 1,1 %).
+- **Cioturile Natura 2000 (întrebarea centrului, 00:15):** 498 din 500 au fost puse de un robot în iul.–aug. 2024, dintr-un
+  tabel, dar **n-au categoria „create automat”** — de aceea regula de acum nu le prinde (MĂSURAT; `rafturi/wikipedia-ro.md` §9).
+- **Programare (B7) — rețetă nouă:** documentațiile **Python 3.11.1** (dec. 2022) și **PostgreSQL 15.1** (nov. 2022):
+  **2,09 milioane de cuvinte**, probele **30/30** și **29/30**; raftul ajunge la ~3,05 milioane (`retete/programare-en/RETETA-PY-PG.md`).
+  `doc_text` are 6 reguli noi pentru paginile generate (26 de teste); rețetele vechi rămân legate de versiunea lor.
+- **Reference desk, după Î30:** îndreptările F10–F15 (IP-uri, `[link]`, subtitluri, semnături de mână, notele „EC”) scrise
+  și verificate pe proba a treia; **rețeta de adus** (36.172 de pagini până în 2022, ~0,9 GB): `retete/discutii-en/RETETA-REFDESK.md`.
+- **B8 (prima trecere):** raftul **„t3-vitale”** — cele 989 de articole vitale ale Wikipediei RO, alese după lista
+  comunității; unealtă nouă `unelte/alege_titluri` (3 teste); se rulează pe TUF **fără nicio descărcare**. Logica:
+  *forall x* proba 11/30 (trebuie tabelul simbolurilor). Fișa: `rafturi/rationament-fapte.md`.
 
 ## Ce oferă proiectul celorlalți
-- **PREDARE → centru (aprobare, punctul 7; acum a lui Adrian):** `biblioteca/retete/programare-en/RETETA.md` (SICP + Go,
-  ~12 MB, sume SHA-256 / id-uri git, predicțiile în `asteptat-*.json`) și `RETETA-RUST.md` (~26 MB, commituri și arbori
-  git). Partea SICP așteaptă și **Î32**.
-- **Rămân la centru / Laborator:** RETETA-M3 (ModEL vechi, aprobată), manuale-en (adusă), `robots.txt` Pressbooks, lista OTL.
+- **PREDARE → centru (fără nicio descărcare; centrul vede dacă îi trebuie „da”-ul lui Adrian):** raftul `t3-vitale` — `rafturi/rationament-fapte.md`
+  §1 (bucata de 190.281 o. din arhiva de pe TUF, SHA-256-urile, predicția `gasite` 900–989).
+- **PREDARE → centru (aprobare, a lui Adrian):** `RETETA-PY-PG.md` (~30 MB), `RETETA-REFDESK.md` (~0,9 GB), plus cele de
+  ieri: `RETETA.md` (SICP + Go), `RETETA-RUST.md`.
 
 ## Urmează
-- Reference desk după Î30 (F10–F13 în program, apoi cititorii, proba a patra). Programare: Python 3.11 și PostgreSQL 15
-  (Î31: da), apoi MDN (întâi măsurat). Apoi **B8** (planificare, raționament, cultură generală, fapte).
+- Reference desk: programul de curățare în Rust (R1–R9, F1–F15, cu `NUME`), apoi cititorii, apoi proba a patra.
+- B8 mai departe: *forall x* (tabelul simbolurilor, proba a doua); planificare; apoi B9 (fișele seturilor).
 
 ## Blocaje
-- Aștept centrul (părere): **Î32** — paginile SICP au `noindex` (recomand: nu ne oprește, e doar pentru motoarele de căutare).
-- Aștept centrul (aprobare, prin Adrian): rețetele `programare-en` (RETETA.md, RETETA-RUST.md), ~38 MB în tot.
-- Aștept: **Î25** (a lui Adrian, până la 1 ianuarie). Pe larg: `INTREBARI.md`.
+- Aștept centrul (părere): **Natura 2000** — regula nouă `AFARA-automat` pentru „Natura 2000 în <țară>”, afară de România (recomand).
+- Aștept centrul (părere): **Î33** (numele din „Contributed by …”, Python; recomand scoase prin program), **Î34**
+  (*forall x: Calgary* oprește robotul de antrenare GPTBot; recomand să n-o luăm).
+- Aștept centrul (aprobare, prin Adrian): rețetele `programare-en` (A, B, Rust, Python + PostgreSQL) și `RETETA-REFDESK`.
+- Aștept: **Î25** (a lui Adrian, până la 1 ianuarie). MDN: depozitul de pe GitHub nu se poate citi din sesiune. Pe larg: `INTREBARI.md`.
