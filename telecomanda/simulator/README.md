@@ -12,6 +12,7 @@
 | `releu_proba.py` | releul Laboratorului + pagina nouă, cu antetul de care are nevoie |
 | `proba.py` | proba T0-d, în navigator |
 | `proba_t2.py` | proba T2: mouse, rotiță, taste; și într-o fereastră adevărată de navigator, cu taste apăsate la nivelul sistemului |
+| `proba_t3.py` | proba T3: telefonul imitat (degete, tastatura telefonului, ecran culcat) |
 | `proba_t1.py` | proba T1, partea paginii: reluarea, potrivirea la ecran, clicul la pixel |
 
 **Cum se rulează** (cere `cargo`, `node`, Python cu `playwright` și Chromium):
@@ -21,6 +22,7 @@ cargo run --release --bin vectori -- /tmp/v.bin && node proba-decodor.mjs /tmp/v
 cargo build --release && python3 proba.py                        # ~5 minute; „proba: OK”
 python3 proba_t1.py                                              # ~2 minute
 python3 proba_t2.py fara-ecran                                   # ~1 minut
+python3 proba_t3.py                                              # ~3 minute; --doar <parte> pentru una singură
 xvfb-run -a -s "-screen 0 1280x1024x24" python3 proba_t2.py navigator   # ~2 minute; cere și Xvfb, setxkbmap, libXtst
 ```
 
@@ -110,3 +112,34 @@ xvfb-run -a -s "-screen 0 1280x1024x24" python3 proba_t2.py navigator   # ~2 min
 
 **T0-d, din nou, cu pagina de acum:** la fel, cu o excepție știută de la T1: text derulat pe legătura lentă, mediana clicului 208 ms (D5 cerea ≤ 200); 13,3 cadre / s.
 **Neprobat aici:** Firefox și Safari, Windows și Mac (AltGr și Meta se poartă altfel acolo), accentele compuse din două taste, un mouse sau o tastatură adevărate, OS-ul.
+
+## T3, partea paginii (24 dec 2026) — SIMULARE în cloud
+**Nu e tot T3:** etapa se închide când Adrian deschide un program și scrie un rând de pe telefonul lui. „Telefonul” de aici e Chromium care se dă drept telefon, cu degete și tastatură făcute de probă. Predicțiile: `../predictii/T3.md`.
+**Ce e nou în pagină:** gesturile, mărirea cu două degete, butonul „Tastatură”, rândul de taste mari (Esc, Tab, Ctrl, Alt, săgeți, F1–F12…), așezarea culcată (tastele la dreapta imaginii).
+
+| Nr. | Ce | Cifra | Verdict |
+|---|---|---|---|
+| P1 | o atingere, în 5 locuri: în picioare, culcat, mărit | 15 din 15 | DA |
+| P2 | ținut apăsat = clic dreapta | 5 din 5; niciun clic în plus | DA |
+| P3 | dublă atingere, al doilea deget la 12 pixeli alături | local 20 din 20; lentă + tremur 20 din 20 | DA |
+| P4 | fereastră trasă: direct; după ținut apăsat, în imaginea mărită; cu un al doilea deget pus pe drum | abatere sub 1 pixel | DA |
+| P5 | două degete împreună, 20 de feluri | 20 din 20 rotiță, suma cerută la fiecare; 0 măriri din greșeală | DA |
+| P6 | mărit de 5 ori, plimbat, apropiat la loc | locul de sub degete: abatere 0,5 pixeli; niciun rând la OS | DA |
+| P7 | tastatura telefonului: compunere, corectură, propunere, ă â î ș ț, ștergere, Enter | text identic | DA |
+| P8 | butoanele mari | toate ≥ 48 pixeli înălțime; Ctrl + c și Alt + săgeată întregi; tastatura rămâne deschisă | DA |
+| P9 | săgeata ținută 1,5 s | de 12 ori, apoi se oprește | DA |
+| P10 | culcat; tastatura deschisă în 4 feluri | imaginea = 96 % din cea mai mare posibilă; butoanele și locul atins se văd | DA |
+| P11 | doar privit | mărirea și plimbarea merg; nimic nu pleacă | DA |
+| P12 | tras, apoi: legătura tăiată, „Doar vedere”, gestul luat de telefon, pagina ascunsă | 0 butoane rămase | DA |
+| P13 | atingere → imagine; fereastră trasă | local 39 ms (p95 71), 14,8 cadre / s; lentă 115 ms (p95 144), 14,6; procesor de 4 ori mai încet, local 57 ms (p95 72), 14,9 | DA |
+| P14 | OS-ul de dinainte; probele T0-d (`--scurt`), T1, T2 (amândouă), decodorul | toate trec | DA |
+
+**Judecata, după regula scrisă înainte:** partea paginii din T3 e gata pentru proba Laboratorului și pentru un telefon adevărat.
+
+**Ce n-a ieșit din prima:**
+- **P1, P2 și P4 au picat la prima rulare: o greșeală în pagină.** Antetul trecea pe două rânduri când apăreau cifrele, iar imaginea sărea cu 11 pixeli sub deget. Acum antetul și bara de jos au mereu aceeași înălțime pe telefon.
+- P5 trecea și fără nicio rotiță (sumele cerute se anulau între ele). Proba compară acum fiecare gest în parte.
+- Proba probei: am stricat pagina în 7 feluri; 6 au fost prinse. A șaptea (nu mai ridică butonul când telefonul ia gestul) nu se vede, pentru că butonul e ridicat și în alt loc din pagină; rămâne neprobată tragerea începută chiar pe marginea imaginii.
+
+**Neprobat aici:** un telefon adevărat; Safari de pe iPhone și Firefox; tastaturile adevărate de telefon (fiecare compune textul în felul ei); vibrația; `P10` cu tastatura care acoperă pagina e o imitație a semnalului dat de navigator.
+**Știut:** în „Tot ecranul” nu sunt butoanele mari; în imaginea mărită, o tragere merge doar până la marginea a ce se vede; primii 10 pixeli ai unei plimbări se pierd (deosebesc plimbarea de atingere).

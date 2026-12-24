@@ -2,7 +2,7 @@
 <html lang="ro">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, interactive-widget=resizes-content">
 <meta name="referrer" content="no-referrer">
 <title>Telecomanda Cyber Universe</title>
 <style>
@@ -35,7 +35,9 @@
   #ecran { flex: 1; min-height: 0; display: flex; flex-direction: column; }
   /* The place of the picture. `margin: auto` keeps it in the middle, and lets it be scrolled when it is larger. */
   #loc { flex: 1; min-height: 0; overflow: auto; display: flex; background: #000; }
-  #panza { display: block; margin: auto; flex: none; touch-action: manipulation; }
+  /* The fingers are read by the page (step T3): the browser must not scroll, enlarge or select by itself here. */
+  #loc, #panza { touch-action: none; user-select: none; -webkit-user-select: none; -webkit-touch-callout: none; }
+  #panza { display: block; margin: auto; flex: none; }
   #panza.vechi { opacity: .45; }
   #bara { display: flex; flex-wrap: wrap; gap: 6px; padding: 6px 8px; align-items: center; background: var(--panou); }
   #ultim { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-size: 13px; color: var(--slab); }
@@ -48,7 +50,50 @@
   label { font-size: 14px; color: var(--slab); }
   /* Only the picture: the bars go, one small button stays. */
   #iesire { position: fixed; top: 8px; right: 8px; opacity: .6; }
-  body.plin header, body.plin #bara, body.plin #comenzi { display: none; }
+  body.plin header, body.plin #bara, body.plin #comenzi, body.plin #rapide { display: none; }
+  /* A finger instead of a mouse. */
+  body.deget { padding: env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left); }
+  body.deget #lipite, body.deget #taste, body:not(.deget) #ajutor { display: none; }
+  /* One line, always as tall: else the picture would jump under the finger when a figure appears. */
+  body.deget header { flex-wrap: nowrap; white-space: nowrap; }
+  body.deget.legat header b { display: none; }
+  body.deget #stare { order: -1; flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; }
+  @media (max-width: 559px) {
+    body.deget #cifre { display: none; }
+    /* One row whatever is written on the buttons, for the same reason. */
+    body.deget #bara { flex-wrap: nowrap; }
+    body.deget #bara button { flex: 1 1 0; min-width: 0; margin: 0; padding: 4px 2px; font-size: 13px; }
+  }
+  #ajutor { margin: 8px 0 0; font-size: 14px; color: var(--slab); }
+  #rapide { display: flex; gap: 6px; padding: 6px 8px 0; overflow-x: auto; background: var(--panou); scrollbar-width: none; }
+  #rapide button { flex: none; min-width: 50px; min-height: 50px; padding: 4px 8px; user-select: none; -webkit-user-select: none; }
+  #bara button { min-height: 48px; }
+  /* While the phone's keyboard is open the place is small. */
+  body.scriu #b-marime, body.scriu #b-plin, body.scriu #ultim { display: none; }
+  /* Where the phone's keyboard writes; seen by nobody. 16px: some phones enlarge the page for smaller letters. */
+  #scris { position: fixed; top: 0; left: 0; width: 1px; height: 1px; padding: 0; border: 0; opacity: 0; font-size: 16px; resize: none;
+    pointer-events: none; }
+  /* The finger was held long enough. */
+  #inel { position: fixed; width: 84px; height: 84px; margin: -42px 0 0 -42px; border: 3px solid var(--accent); border-radius: 50%;
+    pointer-events: none; }
+  /* A phone lying down: the picture takes the height, everything else sits at its right. */
+  @media (orientation: landscape) and (max-height: 500px) and (min-width: 560px) {
+    body.deget.legat:not(.plin) { display: grid; grid-template-columns: minmax(0, 1fr) 176px; grid-template-rows: auto minmax(0, 1fr) auto; }
+    body.deget.legat:not(.plin) #ecran { display: contents; }
+    body.deget.legat header { grid-area: 1 / 2; padding: 4px 8px; flex-wrap: wrap; }
+    body.deget.legat #cifre, .deget.legat #ultim { display: none; }
+    body.deget.legat #stare { flex-basis: 100%; font-size: 13px; }
+    .deget.legat #loc { grid-area: 1 / 1 / -1 / 2; }
+    .deget.legat #comenzi { grid-area: 1 / 1 / -1 / 2; align-self: end; max-height: 100%; background: var(--fond); z-index: 1; }
+    .deget.legat #rapide { grid-area: 2 / 2; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 4px; align-content: start;
+      overflow: hidden auto; padding: 4px 6px; }
+    .deget.legat #rapide button { min-width: 0; padding: 2px; font-size: 13px; }
+    .deget.legat #bara { grid-area: 3 / 2; gap: 4px; padding: 4px 6px; }
+    .deget.legat #bara button { flex: 1 1 74px; margin: 0; padding: 4px; font-size: 13px; }
+  }
+  @media (orientation: landscape) and (max-height: 260px) and (min-width: 560px) {
+    .deget.legat.scriu header, .deget.legat.scriu #bara button:not(#b-tastatura) { display: none; }
+  }
 </style>
 </head>
 <body>
@@ -70,6 +115,8 @@
 <section id="ecran" hidden>
   <div id="loc"><canvas id="panza" width="640" height="400" tabindex="0" aria-label="ecranul OS-ului"></canvas></div>
   <div id="comenzi" hidden>
+    <p id="ajutor">O atingere = clic. Ținut apăsat = clic dreapta; ținut și mișcat = tras. Două degete împreună = rotița;
+      depărtate = mărire. Ecranul mărit se plimbă cu un deget.</p>
     <div class="rand">
       <button id="b-control">Cere control</button>
       <button id="b-vedere">Doar vedere</button>
@@ -94,7 +141,9 @@
     </div>
     <div id="mesaje"></div>
   </div>
+  <div id="rapide" hidden role="group" aria-label="taste pentru OS"></div>
   <div id="bara">
+    <button id="b-tastatura" aria-pressed="false" hidden>Tastatură</button>
     <button id="b-comenzi" aria-expanded="false" aria-controls="comenzi">Comenzi</button>
     <button id="b-marime" title="cum se așază ecranul OS-ului în pagină">Încape</button>
     <button id="b-plin" title="doar ecranul OS-ului; Esc iese (Esc-ul OS-ului e la Comenzi)">Tot ecranul</button>
@@ -103,6 +152,9 @@
     <button id="b-gata" class="pericol">Închide</button>
   </div>
   <button id="iesire" hidden aria-label="arată din nou barele">✕</button>
+  <textarea id="scris" tabindex="-1" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false"
+    aria-label="scrie în OS cu tastatura telefonului"></textarea>
+  <div id="inel" hidden></div>
 </section>
 <script>
 // ===== 1. CRIPTAREA: laborator-tuf/releu/pagina/cripto.js, octet cu octet (proba o compara). Nu se schimba aici. =====
@@ -946,17 +998,54 @@ if (typeof document !== "undefined") (() => {
   // How the OS's screen sits in the page: whole, as wide as the page, or one OS pixel = one pixel of this screen.
   const MARIMI = ["Încape", "Pe lățime", "Mărime 1:1"];
   let marime = 0;
+  let lupa = 0;              // enlarged with two fingers: page pixels for one OS pixel; 0 = as `marime` says
+  const LUPA_MAX = 3;
+  let centru = [0.5, 0.5];   // the point of the picture in the middle of its place, as parts of its width and height
 
-  function aseaza() {
+  const incape = () => Math.min($("loc").clientWidth / $("panza").width, $("loc").clientHeight / $("panza").height);
+
+  // Is the picture larger than its place? Then one finger moves it around.
+  const sePlimba = () => $("panza").offsetWidth > $("loc").clientWidth + 1 || $("panza").offsetHeight > $("loc").clientHeight + 1;
+
+  // `ancora` = [x, y as parts of the picture, x, y in the page]: that point of the picture goes there; else the middle stays.
+  function aseaza(ancora) {
     const p = $("panza"), loc = $("loc");
-    $("b-marime").textContent = MARIMI[marime];
+    const deget = document.body.classList.contains("deget");
     // Without the scroll bars of the mode before, else they would take from the place.
-    loc.style.overflow = marime === 0 ? "hidden" : "auto";
-    const incape = Math.min(loc.clientWidth / p.width, loc.clientHeight / p.height);
-    const scara = [incape, loc.clientWidth / p.width, 1 / (window.devicePixelRatio || 1)][marime];
+    loc.style.overflow = deget || (marime === 0 && !lupa) ? "hidden" : "auto";
+    const toata = incape();
+    const scara = lupa ? Math.max(lupa, toata) : [toata, loc.clientWidth / p.width, 1 / (window.devicePixelRatio || 1)][marime];
+    $("b-marime").textContent = lupa ? `Mărit × ${(scara / toata).toLocaleString("ro-RO", { maximumFractionDigits: 1 })}` : MARIMI[marime];
     p.style.width = p.width * scara + "px";
     p.style.height = p.height * scara + "px";
     p.style.imageRendering = scara * (window.devicePixelRatio || 1) >= 2 ? "pixelated" : "auto";
+    const r = loc.getBoundingClientRect();
+    const [fx, fy, x, y] = ancora || [...centru, r.left + loc.clientWidth / 2, r.top + loc.clientHeight / 2];
+    loc.scrollLeft = fx * p.width * scara - (x - r.left);
+    loc.scrollTop = fy * p.height * scara - (y - r.top);
+    tineCentrul();
+  }
+
+  function tineCentrul() {
+    const p = $("panza"), loc = $("loc");
+    const parte = (dus, loc, tot) => (tot > loc ? (dus + loc / 2) / tot : 0.5);
+    centru = [parte(loc.scrollLeft, loc.clientWidth, p.offsetWidth), parte(loc.scrollTop, loc.clientHeight, p.offsetHeight)];
+  }
+
+  // The place of the picture changed (turned phone, keyboard open or closed): the same part stays in sight.
+  function altLoc() {
+    const c = ses && ses.copie;
+    // With the keyboard open, where the last touch was: there one writes.
+    if (lupa && c && c.w && scriu()) centru = [soarece.x / c.w, soarece.y / c.h];
+    aseaza();
+  }
+
+  // Phones whose keyboard only covers the page: the page takes the height that can still be seen.
+  function inaltime() {
+    const v = window.visualViewport;
+    if (!v || Math.abs(v.scale - 1) > 0.01) return;
+    document.body.style.height = v.height < window.innerHeight - 60 ? v.height + "px" : "";
+    window.scrollTo(0, 0);
   }
 
   function plin(da) {
@@ -1040,6 +1129,7 @@ if (typeof document !== "undefined") (() => {
     if (document.body.classList.contains("plin")) plin(false);
     $("intrare").hidden = false;
     $("ecran").hidden = true;
+    document.body.classList.remove("legat");
   }
 
   // The link ended. A wrong key or `Închide` ends there; anything else is taken up again, the last picture stays, dimmed.
@@ -1163,6 +1253,7 @@ if (typeof document !== "undefined") (() => {
       deschis = true;
       $("intrare").hidden = true;
       $("ecran").hidden = false;
+      document.body.classList.add("legat");
       if (!afost) stare("legat la releu, aștept OS-ul…");
       aseaza();
     };
@@ -1200,12 +1291,16 @@ if (typeof document !== "undefined") (() => {
     control = da;
     document.body.classList.toggle("control", da);
     $("lipite").hidden = !(da && poate("taste"));
+    const deget = da && document.body.classList.contains("deget");
+    $("rapide").hidden = $("b-tastatura").hidden = !deget;
+    for (const b of $("rapide").children) b.hidden = b.dataset.nou === "1" && !poate("taste");
+    if (!da) $("scris").blur();
     if (nou) peEcran();
     if (da) undeMerg();
   }
 
   function peEcran() {
-    $("panza").focus({ preventScroll: true });
+    if (!scriu()) $("panza").focus({ preventScroll: true }); // else the phone's keyboard would close
   }
 
   // Do the keys go to the OS? Not while a field or a button of the page has them.
@@ -1280,7 +1375,8 @@ if (typeof document !== "undefined") (() => {
   let cuMouse = false;       // the last press on the picture was a mouse's: its `click` was already said in `m` rows
 
   function apasa(ev) {
-    cuMouse = ev.pointerType !== "touch" && poate("mouse");
+    if (ev.pointerType === "touch") return; // degetJos
+    cuMouse = poate("mouse");
     if (!cuMouse) return;
     // From here on the moves come even from outside the picture, until the button is up.
     try { $("panza").setPointerCapture(ev.pointerId); } catch (e) { /* gone already */ }
@@ -1301,14 +1397,201 @@ if (typeof document !== "undefined") (() => {
     curand();
   }
 
-  // A finger (step T3 will do more), or a click without control: pressed and released there (an OS from before: `atingere`).
+  // A click of a mouse that the OS does not get as `m` rows: without control, or an OS from before.
   function atingere(ev) {
-    if (cuMouse || !ses || !ses.copie.w) return;
-    const [x, y] = punct(ev);
+    if (!cuMouse && ses && ses.copie.w) clicVechi(...punct(ev));
+  }
+
+  // Pressed and released there. Without control the OS refuses it, and says so.
+  function clicVechi(x, y) {
     if (!ses.stie.has("mouse")) return trimite(`atingere ${x} ${y}`);
     const n = ses.intrare("m", `${x} ${y} 1`);
     if (n) asteapta.push([n, performance.now(), cifre.clic]);
     ses.intrare("m", `${x} ${y} 0`);
+  }
+
+  // ----- The fingers (step T3): they become the rows of the mouse and of the wheel -----
+  const ALUNECA = 10;        // page pixels a finger may slip and still be in the same place
+  const TINUT = 500;         // ms until a finger that rests becomes the right button (let go) or a drag (moved)
+  const TREAPTA = 30;        // page pixels of two fingers for one step of the wheel
+  const degete = new Map();  // the fingers on the picture: id -> [x, y] in the page
+  // What the fingers do now. `fel`: "apasat" (not known yet), "tras", "plimba", "doua" (not known yet), "rotita", "lupa",
+  // "gata" (over; nothing more until the fingers are up).
+  let gest = null;
+  let clicDinainte = null;   // the last tap: [when, x, y in the page, the place in the OS]
+
+  // The place in the OS under a finger; null beside the picture. The edge is hard to hit: a little outside is still on it.
+  function subDeget(x, y) {
+    const r = $("panza").getBoundingClientRect(), e = 16;
+    if (x < r.left - e || x > r.right + e || y < r.top - e || y > r.bottom + e) return null;
+    return punct({ clientX: x, clientY: y });
+  }
+
+  function gataGest() {
+    if (gest) clearTimeout(gest.ceas);
+    $("inel").hidden = true;
+    gest = degete.size ? { fel: "gata" } : null;
+  }
+
+  function degetJos(ev) {
+    if (ev.pointerType !== "touch" || !ses || !ses.copie.w) return;
+    // The focus stays where it is (the phone's keyboard stays open), and no mouse is imitated after this finger.
+    ev.preventDefault();
+    cuMouse = true;
+    if (ev.isPrimary) {      // the first finger: nothing is left from before
+      degete.clear();
+      gataGest();
+    }
+    const x = ev.clientX, y = ev.clientY;
+    degete.set(ev.pointerId, [x, y]);
+    if (degete.size === 1) {
+      gest = { fel: "apasat", id: ev.pointerId, x0: x, y0: y, x, y, de: performance.now(), os: subDeget(x, y), tinut: false, ceas: 0 };
+      if (gest.os && poate("mouse")) gest.ceas = setTimeout(tinut, TINUT);
+    } else if (degete.size === 2 && gest && ["apasat", "plimba", "gata"].includes(gest.fel)) {
+      gataGest();
+      const [d, mx, my] = intre(), r = $("panza").getBoundingClientRect();
+      gest = { fel: "doua", d, mx, my, scara: r.width / $("panza").width, ancora: [(mx - r.left) / r.width, (my - r.top) / r.height],
+               os: punct({ clientX: mx, clientY: my }), trepte: 0, x: mx, y: my };
+    }
+  }
+
+  // The two fingers: how far from one another, and the middle between them.
+  function intre() {
+    const [a, b] = [...degete.values()];
+    return [Math.hypot(a[0] - b[0], a[1] - b[1]), (a[0] + b[0]) / 2, (a[1] + b[1]) / 2];
+  }
+
+  function tinut() {
+    gest.tinut = true;
+    $("inel").style.left = gest.x0 + "px";
+    $("inel").style.top = gest.y0 + "px";
+    $("inel").hidden = false;
+    if (navigator.vibrate) navigator.vibrate(20);
+  }
+
+  function degetMisca(ev) {
+    if (!degete.has(ev.pointerId) || !gest) return;
+    degete.set(ev.pointerId, [ev.clientX, ev.clientY]);
+    if (gest.fel === "tras") {
+      if (ev.pointerId !== gest.id) return;
+      [soarece.x, soarece.y] = punct(ev);
+      curand();
+    } else if (gest.fel === "apasat") {
+      if (!gest.tinut && Math.hypot(ev.clientX - gest.x0, ev.clientY - gest.y0) > ALUNECA) {
+        clearTimeout(gest.ceas);
+        gest.mutat = true;
+      }
+      porneste(ev);
+    } else if (gest.fel !== "gata" && !gest.cadru) {
+      // The two fingers say their places one after the other: they are read together, once for each picture of this screen.
+      const g = gest;
+      g.cadru = requestAnimationFrame(() => {
+        g.cadru = 0;
+        if (g === gest) urmareste();
+      });
+    }
+  }
+
+  // One finger that moves: around the picture, or a drag in the OS.
+  function porneste(ev) {
+    const g = gest;
+    if (!g.mutat && !(g.tinut && Math.hypot(ev.clientX - g.x0, ev.clientY - g.y0) > ALUNECA)) return;
+    // Two fingers never land in the same moment: a very quick slip may be the first of them.
+    if (performance.now() - g.de < 80) return;
+    if (!g.tinut && sePlimba()) {
+      Object.assign(g, { fel: "plimba", x: ev.clientX, y: ev.clientY });
+      return;
+    }
+    if (!g.os || !poate("mouse")) return gataGest();
+    clearTimeout(g.ceas);
+    $("inel").hidden = true;
+    g.fel = "tras";
+    [soarece.x, soarece.y] = g.os;
+    soarece.butoane = 1;
+    pleaca();
+    [soarece.x, soarece.y] = punct(ev);
+    curand();
+  }
+
+  // Moves the picture with the finger or the fingers.
+  function plimba(x, y) {
+    $("loc").scrollLeft -= x - gest.x;
+    $("loc").scrollTop -= y - gest.y;
+    gest.x = x;
+    gest.y = y;
+    tineCentrul();
+  }
+
+  function urmareste() {
+    const g = gest;
+    if (g.fel === "plimba" && degete.size === 1) return plimba(...degete.values().next().value);
+    if (degete.size < 2 || !("d" in g)) return;
+    const [d, mx, my] = intre();
+    if (g.fel === "doua") {
+      const departe = Math.abs(d - g.d), impreuna = Math.hypot(mx - g.mx, my - g.my);
+      if (Math.max(departe, impreuna) < 14) return;
+      g.fel = departe > impreuna ? "lupa" : poate("rotita") ? "rotita" : "plimba";
+      g.lateral = Math.abs(mx - g.mx) > Math.abs(my - g.my);
+    }
+    if (g.fel === "lupa") {
+      lupa = Math.max(incape(), Math.min(LUPA_MAX, (g.scara * d) / g.d));
+      aseaza([...g.ancora, mx, my]);
+    } else if (g.fel === "plimba") {
+      plimba(mx, my);
+    } else if (g.fel === "rotita") {
+      // Whole steps only. What is on the screen goes with the fingers: fingers up = further down in the text.
+      const trepte = Math.trunc((g.lateral ? g.mx - mx : g.my - my) / TREAPTA), nou = trepte - g.trepte;
+      if (!nou) return;
+      g.trepte = trepte;
+      [soarece.x, soarece.y] = g.os;
+      soarece[g.lateral ? "dx" : "dy"] += 120 * nou;
+      curand();
+    }
+  }
+
+  function degetSus(ev) {
+    if (!degete.has(ev.pointerId)) return;
+    const g = gest, luat = ev.type === "pointercancel";
+    if (!luat) degete.set(ev.pointerId, [ev.clientX, ev.clientY]);
+    if (g && g.fel === "tras" && ev.pointerId !== g.id) {
+      degete.delete(ev.pointerId); // another finger, beside the one that drags
+      return;
+    }
+    if (g && !luat) {
+      if (g.fel === "tras") {
+        [soarece.x, soarece.y] = punct(ev);
+        soarece.butoane = 0;
+        pleaca();
+      } else if (g.fel === "apasat" && !g.mutat && g.os) clicDeget(g);
+      else if (g.fel !== "apasat" && g.fel !== "gata") urmareste();
+    }
+    if (g && g.fel === "tras" && luat) ridica();
+    if (g && g.fel === "lupa" && lupa < incape() * 1.05) {
+      lupa = marime = 0;     // almost whole = whole
+      aseaza();
+    }
+    degete.delete(ev.pointerId);
+    gataGest();
+  }
+
+  // A tap = the left button; held, then let go = the right one.
+  function clicDeget(g) {
+    peEcran();
+    golesteScris();          // the OS's cursor may be elsewhere now
+    if (!poate("mouse")) return clicVechi(...g.os);
+    let os = g.os;
+    const acum = performance.now(), c = clicDinainte;
+    clicDinainte = null;
+    if (!g.tinut) {
+      // A finger never falls twice in the same place, and the OS wants 4 pixels: the second tap takes the place of the first.
+      if (c && acum - c[0] < 450 && Math.hypot(g.x0 - c[1], g.y0 - c[2]) < 24) os = c[3];
+      else clicDinainte = [acum, g.x0, g.y0, os];
+    }
+    [soarece.x, soarece.y] = os;
+    soarece.butoane = g.tinut ? 2 : 1;
+    pleaca();
+    soarece.butoane = 0;
+    pleaca();
   }
 
   // Keys the OS of today knows by name; the third = the name in the new rows (W3C "UI Events code").
@@ -1321,6 +1604,10 @@ if (typeof document !== "undefined") (() => {
   const PENTRU_OS = new RegExp("^(Key[A-Z]|Digit[0-9]|F[0-9]{1,2}|Numpad[A-Z0-9][A-Za-z]*|Arrow(Up|Down|Left|Right)|Enter|Escape|Tab|" +
     "Backspace|Delete|Insert|Home|End|PageUp|PageDown|Space|ContextMenu|Pause|(Shift|Control|Alt|Meta)(Left|Right)|Minus|Equal|" +
     "BracketLeft|BracketRight|Backslash|Semicolon|Quote|Backquote|Comma|Period|Slash|Intl[A-Z][A-Za-z]*)$");
+  // The big buttons of a phone: the ones above, `Ctrl`…, and more that only the new rows can say.
+  const RAPIDE = ["Esc", "Tab", "Ctrl", "Alt", "Stanga", "Sus", "Jos", "Dreapta", "Backspace", "Enter", "Shift", "Meta", "Home", "End",
+                  "PageUp", "PageDown", "Delete", ...Array.from({ length: 12 }, (_, i) => "F" + (i + 1))];
+  const SE_REPETA = /^(Stanga|Sus|Jos|Dreapta|Backspace|Delete|PageUp|PageDown)$/;
   const TINUTE = [["Ctrl", "ControlLeft", 2], ["Alt", "AltLeft", 4], ["Shift", "ShiftLeft", 1], ["Meta", "MetaLeft", 8]];
   // The US keyboard, the one the OS reads the codes with: key -> its two characters.
   const US = Object.fromEntries([
@@ -1368,18 +1655,110 @@ if (typeof document !== "undefined") (() => {
   function lipeste(cod) {
     if (!cod) lipite.clear();
     else if (!lipite.delete(cod)) lipite.add(cod);
-    for (const b of $("lipite").children) b.setAttribute("aria-pressed", String(lipite.has(b.dataset.cod)));
+    for (const b of document.querySelectorAll("button[data-cod]")) b.setAttribute("aria-pressed", String(lipite.has(b.dataset.cod)));
   }
 
   // A key button of the page.
   function tasta(nume) {
+    if (!poate("taste")) return trimite("tasta " + nume);
     const t = TASTE.find((x) => x[0] === nume);
-    if (!t || !poate("taste")) return trimite("tasta " + nume);
-    bate(t[2]);
+    bate(t ? t[2] : nume);
+  }
+
+  // ----- The phone's keyboard (step T3) -----
+  // It does not say keys, but changes a text: letters come together as words, a word is corrected or replaced by another.
+  // So the page keeps a hidden field, and after each change does the same in the OS: deletes what went, writes what came.
+  // The invisible characters in front are there to be deleted: else `⌫` in an empty field would say nothing.
+  const GOL = "\u200b", UMPLUT = GOL.repeat(32);
+  let scrisVechi = UMPLUT;
+
+  const scriu = () => document.activeElement === $("scris");
+
+  // The next change has nothing to do with what was written until now.
+  function golesteScris() {
+    const el = $("scris");
+    if (el.value !== UMPLUT) el.value = UMPLUT;
+    scrisVechi = UMPLUT;
+    if (scriu()) el.setSelectionRange(UMPLUT.length, UMPLUT.length);
+  }
+
+  function scrisNou() {
+    const nou = $("scris").value.normalize("NFC");
+    const a = Array.from(scrisVechi), b = Array.from(nou);
+    scrisVechi = nou;
+    if (!control) return golesteScris();
+    let i = 0;
+    while (i < a.length && i < b.length && a[i] === b[i]) i++;
+    const dus = a.slice(i), literele = dus.filter((c) => c !== GOL).length;
+    const venit = b.slice(i).filter((c) => c !== GOL && (c === "\n" || c >= " ") && c !== "\x7f");
+    if (lipite.size && venit.length) {
+      // `Ctrl` lit, then a letter on the phone's keyboard.
+      const semn = venit[venit.length - 1].toLowerCase();
+      const cod = semn === "\n" ? "Enter" : (Object.entries(US).find(([, p]) => p.includes(semn)) || [""])[0];
+      if (cod) bate(cod);
+      else mesaj("tasta aceasta nu merge cu Ctrl / Alt");
+      return golesteScris();
+    }
+    // Many invisible ones gone at once (a held `⌫`) are still one key.
+    for (let k = literele + (literele < dus.length ? 1 : 0); k > 0; k--) tasta("Backspace");
+    venit.join("").split("\n").forEach((bucata, k) => {
+      if (k) tasta("Enter");
+      trimiteText(Array.from(bucata), cifre.taste);
+    });
+    if (venit.includes("\n") || literele < dus.length || (b.length > 400 && venit[venit.length - 1] === " ")) golesteScris();
+  }
+
+  // Text already put together, at most 200 characters in a row.
+  function trimiteText(t, lista) {
+    for (let i = 0; i < t.length; i += 200) {
+      const bucata = t.slice(i, i + 200).join("");
+      if (ses && ses.stie.has("text")) {
+        const n = ses.intrare("t", bucata);
+        if (n && lista && control) asteapta.push([n, performance.now(), lista]);
+      } else trimite("text " + bucata);
+    }
+  }
+
+  let repetare = 0;          // the clock of a button held down
+
+  // A big button. It never takes the focus (the phone's keyboard stays open); the ones that move or delete repeat while held.
+  function butonMare(nume) {
+    const b = document.createElement("button"), t = TASTE.find((x) => x[0] === nume), tinuta = TINUTE.find((x) => x[0] === nume);
+    b.textContent = t ? t[1] : nume.replace("Page", "Pg");
+    b.title = nume;
+    b.dataset.nou = t ? "0" : "1";
+    let repetat = false;
+    const apasa = () => {
+      tasta(nume);
+      golesteScris();
+    };
+    const lasa = () => clearTimeout(repetare);
+    b.onpointerdown = (e) => {
+      e.preventDefault();
+      repetat = false;
+      if (!SE_REPETA.test(nume)) return;
+      const iar = () => {
+        repetat = true;
+        apasa();
+        repetare = setTimeout(iar, 90);
+      };
+      lasa();
+      repetare = setTimeout(iar, 450);
+    };
+    b.onpointerup = b.onpointercancel = b.onpointerleave = lasa;
+    b.onmousedown = b.oncontextmenu = (e) => e.preventDefault();
+    if (tinuta) {
+      b.dataset.cod = tinuta[1];
+      b.setAttribute("aria-pressed", "false");
+      b.onclick = () => lipeste(tinuta[1]);
+    } else b.onclick = () => repetat || apasa();
+    return b;
   }
 
   function tastaJos(ev) {
     if (!tasteleMerg() || ev.isComposing || ev.key === "Dead") return;
+    // The phone's keyboard gives no name of a key: what it does is read from the field (scrisNou).
+    if (ev.target === $("scris") && (!ev.code || ev.code === "Unidentified")) return;
     if (!poate("taste")) return tastaVeche(ev);
     const mod = modificatori(ev);
     if (!PENTRU_OS.test(ev.code)) {
@@ -1441,6 +1820,8 @@ if (typeof document !== "undefined") (() => {
   // Forgets what is held here (the OS lets go by itself when the control or the session ends).
   function uita() {
     clearTimeout(soarece.ceas);
+    clearTimeout(repetare);
+    gataGest();
     Object.assign(soarece, { butoane: 0, spus: "", tinut: false, dx: 0, dy: 0, ceas: 0 });
     jos.clear();
     lipeste();
@@ -1454,13 +1835,7 @@ if (typeof document !== "undefined") (() => {
   }
 
   function scrie() {
-    const t = Array.from($("text").value.replace(/[\r\n\t]/g, " "));
-    // The OS takes at most 200 characters a message.
-    for (let i = 0; i < t.length; i += 200) {
-      const bucata = t.slice(i, i + 200).join("");
-      if (ses && ses.stie.has("text")) ses.intrare("t", bucata);
-      else trimite("text " + bucata);
-    }
+    trimiteText(Array.from($("text").value.replace(/[\r\n\t]/g, " ")));
     $("text").value = "";
   }
 
@@ -1480,6 +1855,36 @@ if (typeof document !== "undefined") (() => {
     for (const fel of ["pointermove", "pointerup"]) panza.addEventListener(fel, misca);
     for (const fel of ["pointercancel", "lostpointercapture"]) panza.addEventListener(fel, () => soarece.butoane && ridica());
     panza.addEventListener("wheel", rotita, { passive: false });
+    $("loc").addEventListener("pointerdown", degetJos);
+    $("loc").addEventListener("pointermove", degetMisca);
+    for (const fel of ["pointerup", "pointercancel"]) $("loc").addEventListener(fel, degetSus);
+    $("loc").addEventListener("contextmenu", (e) => degete.size && e.preventDefault());
+    $("loc").addEventListener("scroll", tineCentrul);
+    const peDeget = window.matchMedia("(pointer: coarse)");
+    const deget = () => {
+      document.body.classList.toggle("deget", peDeget.matches);
+      cuControl(control);
+      aseaza();
+    };
+    for (const nume of RAPIDE) $("rapide").appendChild(butonMare(nume));
+    deget();
+    peDeget.addEventListener("change", deget);
+    golesteScris();
+    $("scris").addEventListener("input", scrisNou);
+    for (const fel of ["focus", "blur"]) {
+      $("scris").addEventListener(fel, () => {
+        golesteScris();
+        document.body.classList.toggle("scriu", scriu());
+        $("b-tastatura").setAttribute("aria-pressed", String(scriu()));
+      });
+    }
+    $("b-tastatura").onpointerdown = $("b-tastatura").onmousedown = (e) => e.preventDefault();
+    $("b-tastatura").onclick = () => {
+      if (scriu()) return $("scris").blur();
+      comenzi(false);
+      $("scris").focus({ preventScroll: true });
+    };
+    if (window.visualViewport) window.visualViewport.addEventListener("resize", inaltime);
     // Not the browser's: its menu, the scrolling with the middle button, back and forward on the side buttons.
     for (const fel of ["contextmenu", "mousedown", "mouseup", "auxclick"]) {
       panza.addEventListener(fel, (e) => poate("mouse") && e.preventDefault());
@@ -1497,7 +1902,8 @@ if (typeof document !== "undefined") (() => {
     $("b-reia").onclick = reia;
     $("b-comenzi").onclick = () => comenzi($("comenzi").hidden);
     $("b-marime").onclick = () => {
-      marime = (marime + 1) % MARIMI.length;
+      marime = lupa ? 0 : (marime + 1) % MARIMI.length;
+      lupa = 0;
       aseaza();
     };
     $("b-plin").onclick = () => plin(true);
@@ -1505,7 +1911,7 @@ if (typeof document !== "undefined") (() => {
     document.addEventListener("fullscreenchange", () => {
       if (!document.fullscreenElement && document.body.classList.contains("plin")) plin(false);
     });
-    new ResizeObserver(aseaza).observe($("loc"));
+    new ResizeObserver(altLoc).observe($("loc"));
     document.addEventListener("visibilitychange", treaz);
     window.addEventListener("online", treaz);
     setInterval(secunda, 1000);

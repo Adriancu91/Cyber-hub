@@ -17,4 +17,7 @@ Tot codul din `telecomanda/` e scris de la zero de sesiunea `telecomanda`. Făr�
 | Criptarea OS-ului de probă | FIPS 180-4, RFC 2104, RFC 5869, RFC 7748, RFC 8439; verificată pe exemplele lor |
 | Cititorul rândurilor (`intrari/`) | după `PROTOCOL.md` §4, de aici; așezarea tastaturii americane = numele din W3C „UI Events code” |
 | Pagina, mouse-ul și tastele (T2) | W3C „Pointer Events” (butoane apăsate împreună, urmărirea în afara imaginii), „UI Events” (`code`, `key`, AltGraph, rotița), HTML (`beforeunload`), WICG „Keyboard Lock” |
+| Pagina, degetele (T3) | W3C „Pointer Events” (`touch-action`, primul deget, gestul luat de sistem), „CSSOM View” (`visualViewport`), „Vibration API”; gesturile sunt cele obișnuite, socotite aici |
+| Pagina, tastatura telefonului (T3) | W3C „UI Events” (compunerea textului), „Input Events”; deosebirea dintre textul vechi și cel nou, scrisă aici |
+| Proba cu telefonul imitat | protocolul de depanare al navigatorului (degete, compunere), doar pentru probă |
 | Proba cu taste adevărate | extensia XTEST a ecranului X11 (biblioteca din sistem, doar pentru probă) |

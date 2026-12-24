@@ -3,7 +3,7 @@
 **Scris de:** sesiunea `telecomanda`, 24 dec 2026. Numerele de aici sunt fixe: o schimbare = versiunea 2.
 **Pe ce stă:** pe plicul „CYBER-ECRAN 1” care există deja în OS, în releu și în pagina de telefon (`TEREN.md` §1): aceleași salut, criptare și lungimi. Versiunea 1 adaugă **un cadru nou (`CEC3`)**, **mouse și taste adevărate** și **frâna pentru legături lente**.
 Confirmat de centru pe 24 dec, 03:01 (`COADA.md`).
-**Ce e probat, în SIMULARE:** cadrul `CEC3` (§3) cu `codec/`; de la T0-d și salutul (§2), frâna (§5), semnul de viață, `MOD` și rândurile `m`, `k`, `t` cu pagina și OS-ul de probă (`simulator/`); de la T1 și reluarea (§6); de la T2 tot §4, cu `intrari/`. Rândurile marcate **[T0-d]**, **[T1]**, **[T2]** sunt lămuriri adăugate atunci; niciun număr nu s-a schimbat.
+**Ce e probat, în SIMULARE:** cadrul `CEC3` (§3) cu `codec/`; de la T0-d și salutul (§2), frâna (§5), semnul de viață, `MOD` și rândurile `m`, `k`, `t` cu pagina și OS-ul de probă (`simulator/`); de la T1 și reluarea (§6); de la T2 tot §4, cu `intrari/`. Rândurile marcate **[T0-d]**, **[T1]**, **[T2]**, **[T3]** sunt lămuriri adăugate atunci; niciun număr nu s-a schimbat.
 
 ## 1. Plicul (neschimbat)
 - OS → pagină: **mesaje** = 4 octeți lungime (little-endian) + corp. Primii 4 octeți ai corpului spun felul: `TXT `, `CEC2`, `HSH `, `CLP `, `FIS `, `FIB ` (de azi) și cele noi: `SAL `, `CEC3`, `MOD `, `VIU `, `CUR `.
@@ -116,6 +116,11 @@ Pagina trimite cel mult 60 de mișcări pe secundă; schimbările de butoane ple
 - **Un rând greșit** (câmp lipsă sau în plus, număr care nu crește, peste 16 taste ținute) nu schimbă nimic: `TXT REFUZAT: …`.
 - **Ce era apăsat se ridică** la `sus`, la orice ieșire din `MOD control` și la capătul sesiunii, oricum s-ar termina.
 - Pagina se uită separat la fiecare cuvânt din `SAL `: `mouse` (altfel `atingere`), `rotita`, `taste` (altfel `tasta`), `text`.
+
+**[T3] Degetele și tastatura telefonului** (nimic nou pentru OS: aceleași rânduri):
+- O atingere = `m … 1`, `m … 0`; ținut apăsat 0,5 s și ridicat = `m … 2`, `m … 0`; ținut și mișcat = tras cu butonul 1. A doua atingere, dacă vine în 450 ms și la cel mult 24 de pixeli ai paginii, ia locul primei: OS-ul vede un dublu clic în același punct.
+- Două degete împreună = `r`, doar în trepte întregi (120), cu mouse-ul la locul dintre degete; textul merge după degete. Mărirea și plimbarea sunt numai ale paginii: nu pleacă nimic la OS.
+- Tastatura telefonului nu spune taste, ci schimbă un text. Pagina trimite ce s-a schimbat: ce a dispărut ca `k` `Backspace`, câte unul pe semn, ce a apărut ca `t`, rândul nou ca `k` `Enter`. Un cuvânt corectat vine deci ca mai multe `Backspace`, apoi `t`: într-un program în care `Backspace` nu șterge semnul dinainte, corectura iese greșit.
 
 ## 5. Ritmul și frâna
 - `primit <numărul cadrului>` — pagina îl trimite după ce a desenat cadrul. OS-ul ține **cel mult 2 cadre neconfirmate**; cât așteaptă, nu face altele, deci pagina primește mereu imaginea cea mai nouă, nu un șir vechi.
