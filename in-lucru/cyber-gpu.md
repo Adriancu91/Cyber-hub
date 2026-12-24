@@ -1,1 +1,1 @@
-liber · terminat 2026-12-24 01:15 (sesiunea 491) · următorul pas: COADA nr. 21b pasul (4) (alegerea A / B, planul fără `g`, cererea de probă); CI pe `253b531` … `4d5e237`; M-1 / M-2 (OS: P6-597 `9cd2e26`), VITEZA nr. 4, K2, K5: legarea / proba în OS
+ocupat · început 2026-12-24 02:10 · sarcina: COADA nr. 21b pasul (4) (VITEZA nr. 5: alegerea A / B, planul fără g, cererea de probă) · estimat gata: 03:30
