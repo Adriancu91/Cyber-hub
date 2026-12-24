@@ -55,3 +55,19 @@
 - **Vectorii** (`vectori/desfacere.json`, 924 KB): scriși de `vectori/fa_vectori_desfacere.py` cu `random.Random(2929)`, din
   bucăți inventate de noi; ieșirile le dă `main()` adevărat al fiecărui `construieste.py`, importat neschimbat. Nimic din
   fișierele adevărate ale examenelor; acelea le citește doar `tests/aur.rs`, din hub, fără să le copieze.
+
+## Runda R4 (24 dec 2026) — `note_r4/`
+- **Regulile**: citite din hub, `examene/r4/program/noteaza.py`, `scurgeri.py`, `comun.py` (commit `428d66cfd`) și
+  `examene/r4/PREINREGISTRARE.md`, `EXAMEN/README.md`; doar citire. Codul Rust e scris de noi după reguli; `json.rs`, `py.rs`,
+  `clase.rs`, `sha256.rs`, `pyfmt.rs`, `radical.rs` sunt luate din crate-urile noastre de dinainte (același autor).
+- **Tabelele Unicode** (`litere.rs`, `tabele_comun.rs`): generate de `unelte/gen_litere.py` și `unelte/gen_comun.py` din
+  baza de date Unicode 15.0 a lui Python 3.12.3 (`str.lower()` / `str.upper()`, `unicodedata`, `re`), măsurate caracter cu
+  caracter. Algoritmii NFC (descompunere, ordonare canonică, recompunere, Hangul) după standardul public Unicode UAX #15;
+  datele ISO după ISO 8601 și documentația `datetime`.
+- **Vectorii** (`vectori/r4_noteaza_*.json`, `r4_scurgeri_*.json`, `r4_lower.json`, `r4_comun.json`): scriși de
+  `fa_vectori_r4.py` (`random.Random(3030)`), `fa_vectori_lower.py` (3131), `fa_vectori_comun.py` (3232) din bucăți
+  inventate de noi; verdictele le dau programele R4 importate neschimbate. Niciun subiect, barem sau adresă reală de
+  subiect; nu sunt date de antrenare și nici examen.
+- **Kronos** (pentru punctul 2 din `LEGARE-R4.md`): `Adriancu91/cyberspace` commit `2501580`, `unelte/conversatie_chat.py`,
+  doar citire.
+- Unelte: Python 3.12.3 + numpy 2.5.5, Rust stabil 1.97.0 (doar `core` + `alloc`).

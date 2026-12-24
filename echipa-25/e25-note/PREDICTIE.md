@@ -107,3 +107,18 @@ două corecte”): vectorii nu aveau astfel de cazuri; am adăugat cazurile `sin
   scurgeri: identic după cel mult 2 reparații; greșelile probabile: `str.lower()` (sigma finală, `İ`), tăierea fișierului .txt
   în bucăți cu `\r\n` la margine și înlocuirea octeților UTF-8 stricați (`errors="replace"`), ordinea cheilor în `pe_grup`.
 - Ceasul din rândurile de ecran ale lui scurgeri („… s”) nu e determinist: îl compar înlocuit cu `#` (singura excepție).
+- **Rezultatul (scris după rulare):** **460 din 460 identici din prima** (nota 260, scurgeri 200), deci am greșit spre
+  prudență: niciuna dintre greșelile probabile (int/float pe texte, ordinea excepțiilor, `round(…, 6)`, `lower()` cu sigma
+  finală, `\r\n` la marginea bucății, octeții stricați) nu a apărut. Pragul nu s-a schimbat.
+- **Proba de mutație** (34 de greșeli puse pe rând în crate, apoi codul pus la loc): la prima rundă de vectori 21 prinse;
+  am întărit **vectorii** (aproape-egalități de 1e-15…1e-11, ≥ 5 id-uri lipsă, aceeași parte cu alegere și biți, pasaj
+  găsit exact 50 %, un .jsonl tăiat exact la `caractere`, doi ani scoși deodată, date la granițe, săptămâna 53) → **31 din 34**.
+  Cele 3 rămase sunt echivalente: (1) `≤ m + 1e-12` față de `< m + 1e-12` — diferă doar la egalitate exactă cu m + 1e-12
+  (probabil); (2) sortarea variantelor după `-vN` — creditul nu depinde de ordine (valorile și indicele corect se mută
+  împreună; sigur, urmărit de două ori); (3) ultima bucată de 49 de caractere a unui .txt — nu are nicio fereastră de 50,
+  schimbă doar `citite`, care se vede pe ecran abia la milioane de caractere (crate-ul o face oricum ca Python).
+- **comun.py** (făcut în plus, tot înainte de rulare am crezut „NFC: 1–2 reparații”): identic din prima pe 3.009 texte NFC +
+  3.000 de nume + 60 de liste JSON; mutații **24 din 28** prinse după întărire; 4 echivalente: o condiție care nu poate fi
+  adevărată în compunerea NFC (clasa 0 resetează mereu starter-ul), `upper()` față de `to_uppercase` la `_LIMBA` (doar
+  literele ASCII contează; aceleași în ambele), ordinea cuvintelor la `cheie_pereche` (cel mult unul se potrivește într-un
+  loc, din cauza separatorului cerut după el) și `"materna" not in n` (cod mort: `_STRAIN` prinde „materna” înainte; sigur).
