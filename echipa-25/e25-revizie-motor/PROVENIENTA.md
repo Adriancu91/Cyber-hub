@@ -73,3 +73,10 @@ Doar citire și socoteli. Nu am scris și nu am copiat cod. Nu am folosit nicio 
 - **Kronos** (citire): `cyberspace` la `df6b791`: `module/model_trepte.py:153-217`, `module/model_racit.py`, `module/model_gpt.py:21`,
   `teste/test_laborator_trepte.py:136-142`, `plan/coada.md` (S232), `docs/preinregistrari/2026-12-23_marire_16x768.md`, `…/2026-12-24_bratA_noaptea2.md`.
 - Socotelile (mărimea startului de 16 straturi, timpul în plus al punctelor, rata ultimului pas): de mână / Python, scrise în fișiere. Nimic copiat.
+
+## Runda a cincea (3), partea 1 — `NOAPTEA-A2.md` (24 dec 2026, 11:33–11:45)
+- **Kronos** (citire): `cyberspace` la `89cabc4`: `docs/preinregistrari/2026-12-24_bratA_noaptea2.md` (r. 23-44, 71), `plan/coada.md` (S230, r. 233-250; START B, r. 216).
+- **OS** (citire): `git diff 36dee321 1017dd39` (801k → 801n) pe `kernel/src/drivers/gpu_i14.rs` (drumul adunării: `shared_on` / `once_on`), `kernel/Cargo.toml`; mesajele P6-594 … P6-601.
+- **Cyber-GPU** (citire): `git diff f4cc9ec 253b531` (`grad_accum.rs`, `q8_step.rs`: doar adăugiri).
+- **Rapoarte** (hub): `rezultate/os-automat/2026-12-24/ciclu-auto-20261224-0007.txt` (r. 288-344), `…-0324.txt` (r. 342, 2102-2150), `ciclu-20261224-0325.txt` (r. 25-32);
+  `2026-12-23/ciclu-auto-20261223-0757.txt` (pasul 1 al lui K-C1). Socotelile (pașii nevăzutelor, minutul lor, partea văzută): Python, scrise în fișier.
