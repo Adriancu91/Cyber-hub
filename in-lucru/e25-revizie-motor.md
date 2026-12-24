@@ -1,1 +1,1 @@
-liber · terminat 2026-12-24 14:46 · următorul pas: NOAPTEA-A2 2b după faza 2 a lui Q-25 și Q-26; NOAPTEA-B la zi la L2 / L5
+ocupat · început 2026-12-24 15:33 · sarcina: nota 13:32 (3) NOAPTEA-A2 2b / NOAPTEA-B la zi · estimat gata: 16:30
