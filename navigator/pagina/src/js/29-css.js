@@ -940,6 +940,10 @@ function longhandValue(k, v) {
   if (k === 'translate') for (const x of out) for (const i of [2, 1]) if (x.length === i + 1 && x[i] === '0px') x.pop();
   if (k === 'rotate' && out[0].length === 1 && /^[-\d.]+$/.test(out[0][0])) return null;
   if (k === 'stroke-dasharray') return out.flat().join(', ');
+  // (One axis only, an edge then how far from it: CSS Backgrounds 4.)
+  if (k === 'background-position-x' || k === 'background-position-y') { const edge = k.endsWith('x') ? /^(?:left|right|x-start|x-end)$/ : /^(?:top|bottom|y-start|y-end)$/; for (const x of out) if (x.length === 2 && (!edge.test(x[0]) || /^[a-z-]+$/i.test(x[1]))) return null; }
+  // (`[ auto | reverse ] || <angle>`, the word first: CSS Motion.)
+  if (k === 'offset-rotate' && out[0].length === 2) { const x = out[0], w = (t) => t === 'auto' || t === 'reverse'; if (w(x[0]) === w(x[1])) return null; if (!w(x[0])) x.reverse(); }
   if (k === 'background-size' || k === 'mask-size') for (const x of out) if (x.length === 1 && /^[-+.\dc]/.test(x[0]) && x[0] !== 'cover' && x[0] !== 'contain') x.push('auto');
   if (g.most === 2) for (const x of out) if (x[0] === x[1] && /radius$|^(?:background|mask)-(?:size|repeat)$/.test(k) && (x[0] === 'auto' || !k.endsWith('-size'))) x.pop();
   return out.map((x) => x.join(' ')).join(', ');

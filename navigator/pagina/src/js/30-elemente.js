@@ -788,6 +788,8 @@ function computedValue(el, k) {
     else if (k === 'paint-order' && v !== 'normal') v = longhandValue(k, v) ?? 'normal';
     // (CSSOM, "resolved value": the origins in pixels of the box, also while they move.)
     else if (k === 'transform-origin' || k === 'perspective-origin') { const [w, h] = unbentSize(el); v = originPx(v, w, h) ?? v; }
+    else if (POSITION_PROPS.has(k)) v = placesComputed(k, v) ?? v;
+    else if (k === 'offset-rotate') { const l = lower(v).trim().split(/\s+/); if (l[0] === 'reverse' && (l.length === 1 || /^-?[\d.]+(?:e[+-]?\d+)?deg$/.test(l[1]))) v = `auto ${+((l.length === 1 ? 0 : parseFloat(l[1])) + 180).toFixed(6)}deg`; }
     else if (k === 'd' && v.startsWith('path(')) { const s = absolutePath(pathSteps(unquoted(v.slice(5, -1).trim()))); v = s.length === 0 ? 'none' : `path("${pathText(s)}")`; }
     // (An address as it was written: the page engine may leave it so.)
     else if (v.includes('url(') && !k.startsWith('--')) v = v.replace(/url\("([^"\\]*)"\)/g, (all, u) => { if (u === '' || u[0] === '#' || /^[a-z][a-z\d+.-]*:/i.test(u)) return all; const full = hResolve(u, baseUrl(docState(el))); return full ? `url("${full}")` : all; });
@@ -1961,6 +1963,42 @@ function focusInside(s) {
 }
 const canFocus = (s) => (focusable(s) || (s.local === 'option' && openListOf(s) !== null && !optionOff(s.id)) || (tabPlace(s) !== null && !isDisabled(s)) || (s.ns === HTML && hAttr(s.id, 'contenteditable') !== null && editWord(s.id) !== 'false' && editWord(s.id) !== null)) && (s.ns !== SVG || !svgHidden(s)) && !(s.local === 'button' && isListButton(s));
 
+/** The properties whose value is a `<position>` (or a list of them, or one axis of it): as computed, each axis is a
+ * `<length-percentage>` (CSS Values 4: `left` 0%, `center` 50%, `right 10px` `calc(100% - 10px)`). */
+const POSITION_PROPS = new Set(['background-position', 'background-position-x', 'background-position-y', 'mask-position', 'object-position', 'offset-anchor', 'offset-position']);
+/** One axis as computed (`l` = its parts: a word, a length, or both); null = not worked out here. */
+function axisPart(l) {
+  const at = { left: 0, top: 0, 'x-start': 0, 'y-start': 0, center: 50, right: 100, bottom: 100, 'x-end': 100, 'y-end': 100 }, n = (t) => (t === '0' ? '0px' : t);
+  const w = l.length > 0 ? at[lower(l[0])] : undefined;
+  if (l.length === 1) return w === undefined ? n(l[0]) : `${w}%`;
+  if (l.length !== 2 || w === undefined || w === 50) return null;
+  if (w === 0) return n(l[1]);
+  const m = /^([+-]?(?:\d+\.?\d*|\.\d+)(?:e[+-]?\d+)?)(%|[a-z]+)?$/i.exec(l[1]);
+  if (m === null) return null;
+  if (m[2] === '%') return `${+(100 - +m[1]).toFixed(6)}%`;
+  if (+m[1] === 0) return '100%';
+  return m[2] === undefined ? null : +m[1] < 0 ? `calc(100% + ${-m[1]}${m[2]})` : `calc(100% - ${l[1]})`;
+}
+/** The value of one of `POSITION_PROPS` as computed; null = not worked out here (left as the page engine says it). */
+function placesComputed(k, v) {
+  const p = cssParts(v);
+  if (p === null || p.length === 0 || (p.length === 1 && /^(?:auto|normal|none)$/i.test(p[0]))) return null;
+  const layers = layersOf(p);
+  if (layers === null) return null;
+  const axis = k.endsWith('-x') || k.endsWith('-y');
+  // (A start or an end alone, in a single layer, stays a word, as the other browsers say it.)
+  if (axis && layers.length === 1 && layers[0].length === 1 && /^[xy]-(?:start|end)$/i.test(layers[0][0])) return null;
+  const out = [];
+  for (const g of layers) {
+    if (axis) { const a = axisPart(g); if (a === null) return null; out.push(a); continue; }
+    const xy = readPosition(g);
+    if (xy === null) return null;
+    const a = xy.map((t) => axisPart(cssParts(t) ?? []));
+    if (a.includes(null)) return null;
+    out.push(a.join(' '));
+  }
+  return out.join(', ');
+}
 /** A point of the box (`transform-origin`, `perspective-origin`) as computed: across, then down, words as percentages. null = not such. */
 function originComputed(v) {
   const l = lower(asciiTrim(v)).split(/\s+(?![^()]*\))/);
