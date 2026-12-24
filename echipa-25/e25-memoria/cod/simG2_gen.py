@@ -31,10 +31,13 @@ p.add_argument("--inceput", type=int, default=32)
 p.add_argument("--lungime", type=int, default=96)
 p.add_argument("--alfa", type=float, default=4.0)
 p.add_argument("--lam", type=float, default=0.4)
+p.add_argument("--pas", type=int, default=0, help="pasul ferestrelor (0 = 6 la proba, 12 la reglaj); la 16.384 proba are doar 1.009 ferestre → 5")
 a = p.parse_args()
 torch.set_num_threads(a.fire)
 V, K, W = a.vocab, 4, 129
 RASP, PAS = (200, 6) if a.set == "proba" else (100, 12)
+if a.pas:
+    PAS = a.pas
 os.makedirs(a.iesiri, exist_ok=True)
 os.makedirs(a.rez, exist_ok=True)
 

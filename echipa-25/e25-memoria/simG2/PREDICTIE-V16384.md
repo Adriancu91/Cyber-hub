@@ -20,3 +20,6 @@ Același model mic; vocabularul de 16.384 e învățat pe doar 3 MB de text, dec
 ## Adaosul de la 17:20 (scris după verdictul de la 4.096 și ÎNAINTEA oricărei generări la 16.384)
 - După regula de mai sus, **„cea mai bună frână” = `c2`** (la 4.096 nicio frână n-a atins ținta; `c2` are a1 cel mai mic la argmax, 10,94).
 - **Braț de confirmare în plus:** `c2 + b:k4m1` (contextul de 2 la tabel și frâna de recitare k = 4, m = 1, cu semnul din tabelul de 4), doar la argmax, ambele semințe. La 4.096 a ieșit bine doar ca idee de după verdict (`REZULTAT.md`, „În plus”); aici se judecă **după același prag**, ca probă scrisă dinainte. Cred: a1 +25–40 %, a2 „nedovedit”, repetări jos → „nu strică” la limită; dacă a1 trece de o treime, spun „nu se confirmă”.
+
+## Abaterea de la 17:42 (înaintea oricărei generări la 16.384)
+Proba la 16.384 are doar 1.009 ferestre de 129 de simboluri (130.251 de simboluri), deci fereastra `i · 6` nu încape pentru 200 de începuturi. Iau **`i · 5`** (i = 0 … 199; ultima fereastră 995). Restul neschimbat.
