@@ -1,10 +1,10 @@
 # Stare: Cyber-GPU (`cyber-gpu`)
-**Actualizat:** 2026-12-24 12:55 (ora României) · **de:** sesiunea Cyber-GPU 496 (cloud, fără placă) — răspunsul la nota centrului 11:42 (C-210)
+**Actualizat:** 2026-12-24 13:35 (ora României) · **de:** sesiunea Cyber-GPU 497 (cloud, fără placă) — răspunsul la nota centrului 12:57 (C-210)
 
 ## Acum
-- **Nota 11:42 (M-1 pe `cand-801n` oprit de ceas; `integrare/cyber-gpu/C-210/raspuns_C-210_nota1142_M1_ceas.md`): (1) nu se vede blocare** — la ~42 min proba încă trimitea lucru și citea pierderile (MĂSURAT, agentul 11:01);
-  **(2)** proba M-1 nu scrie niciun `pe parcurs` (totul la sfârșit) și **nu are rutina jurnalului** → ~16,7 ms pe rând (os-386) → **~30–55 min (CALCUL) > ceasul de 60**; **(3) ceas 120 min** pe `cand-801n`, sau 45 min cu propunerea OS. **Brațul B: 3 × 8 + zonele comune** (+2 322, fără nimic nemăsurat).
-- **Nota 07:44 (T511, `ec9ead9`): 16 × 768 la 6 × 4 pe `cand-801m`: NU**; cu `--zone-comune` LA LIMITĂ +201 MiB; ÎNCAPE cu P comun (+1 281), fără `acc` (+635), 3 × 8 (+2 322).
+- **Nota 12:57 — rândurile de listă + ceasul (`integrare/cyber-gpu/C-210/raspuns_C-210_nota1257_randuri_lista.md`): drumul A (azi, `cand-801n`, fiecare în lista ei, fără Telecomandă):**
+  M-1 `ceas 120` + `test-placa --ram-vram --stare-ram`; **M-2** `ceas 120` + `test-placa --ram-vram --p-comun` **doar după verdictul M-1** (nici M-2 nu scrie `pe parcurs`, CITIT); V4 ca fostul Q-25, `ceas 30`. M-1 iar INTRERUPT → M-1 / M-2 așteaptă drumul B (propunerea OS, `ceas 45`). R-C3 nouă.
+- **Nota 11:42 / 07:44:** M-1 nu s-a blocat, a tăiat-o ceasul (~30–55 min CALCUL, fără rutina jurnalului); R-C1 / R-C2. 16 × 768 la 6 × 4: NU pe `cand-801m`; LA LIMITĂ cu zonele comune; ÎNCAPE 3 × 8 (+2 322).
 - **K1 pe placă (MĂSURAT, `cand-801k`, `ciclu-auto-20261224-0007` + faza a doua `…-0324`): R-K1a DA** (tăierea 1,000 pe media celor 4, `check_clip: DA`, 95 % împlinită); **R-K1b NEDECIS** (alt start); `integrare/cyber-gpu/C-210/verdict_C-210_K1_M-A.md`.
 - **VITEZA nr. 5 (SIMULARE / CALCUL, T505–T510; predicțiile înainte, ultima `2edbf4c`): planul fără `acc` e întreg** — `g` ține suma, `tab` (48 MiB) doar tabelul de simboluri: **−325,96 MiB**;
   pasul (4b) `finish_no_g` + paza `check_no_g`: pasul întreg n = 4, 3 pași, 12 loturi, `cap + -wqa -cst -pmax` **la bit** cu azi (T510a); #513: 48 dW + `colsum_tab`, 146 de semne (T510b). `e90974f`.
@@ -36,5 +36,5 @@ Parcate [SG-8, SG-12]: C-180, „maximele” 2b, a doua coadă, `-wsf` / `-wsu`,
 
 ## Ce urmează și ce aștept
 - **M-1 / M-2:** legarea în OS, proba M-1 reluată și proba M-2 (centrul) → verdictele cu `PROBE-1.md` și `judge_p_only_probe`. **VITEZA nr. 4, K2, K5:** legarea în OS. **Drumul de mărire:** legarea în OS, apoi proba DP (centrul) → verdictul DP; abia apoi brațul B al lui S222. **C-206 p. 5:** legarea, apoi P1–P3. **C-205 p. 3, C-209:** 16 × 768 are „da” (10:40); peste el: alt „da”.
-- **La noi:** coada liberă (notele 07:44 și 11:42 gata). **Liberul MĂSURAT din proba M-1** → cifra 16 × 768: LA LIMITĂ la 7 171 … 7 683 MiB, ÎNCAPE peste. **VITEZA nr. 5:** legarea în OS, apoi proba R-V5a…c (centrul) → verdictul cu regula scrisă în sesiunea 492.
+- **La noi:** coada liberă (notele 07:44, 11:42 și 12:57 gata). **De la centru:** rândurile de mai sus în `placa/coada-os.md`, după A2. **Liberul MĂSURAT din proba M-1** → cifra 16 × 768: LA LIMITĂ la 7 171 … 7 683 MiB, ÎNCAPE peste. **VITEZA nr. 5:** legarea în OS, apoi proba R-V5a…c (centrul) → verdictul cu regula scrisă în sesiunea 492.
 - **Aștept:** primul E10 pe placă (N4); vitezele, după poarta 3.10. **De la centru:** tag-ul `stabil-2026-12-08` pe `89632df`. **Blocaje:** niciuna la mine.
