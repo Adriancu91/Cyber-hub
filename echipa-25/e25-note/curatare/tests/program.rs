@@ -106,3 +106,26 @@ fn limba_cap_la_cap() {
     let l: Vec<&str> = r.lines().collect();
     assert!(l[0].contains("\"limba\":\"ro\"") && l[1].contains("\"limba\":\"en\"") && l[2].contains("\"limba\":\"scurt\""), "{}", r);
 }
+
+#[test]
+fn sita_cap_la_cap() {
+    let d = dosar("s");
+    let ro = "Dimineața am plecat devreme spre gară, fiindcă trenul spre Iași pleca la șapte. Bunica ne-a pus în traistă pâine caldă, brânză și câteva mere din grădină. Pe drum am văzut o căruță.";
+    let en = "We left early in the morning because the train was due at seven. The old man fixed the fence and then sat down to rest in the shade of the tree.";
+    let t = format!("{{\"id\":\"a\",\"text\":\"{}\"}}\n{{\"id\":\"b\",\"text\":\"{}\"}}\n{{\"id\":\"c\",\"text\":\"scurt\"}}\n", ro, en);
+    std::fs::write(d.join("t.jsonl"), &t).unwrap();
+    let p = d.join("r");
+    let st = Command::new(env!("CARGO_BIN_EXE_curata")).arg("--sita").arg(d.join("t.jsonl")).arg(&p).status().unwrap();
+    assert_eq!(st.code(), Some(0));
+    let r = std::fs::read_to_string(format!("{}.sita.jsonl", p.display())).unwrap();
+    let l: Vec<&str> = r.lines().collect();
+    assert!(l[0].contains("\"verdict\":\"trece\"") && l[1].contains("\"LIMBA\"") && l[2].contains("\"SCURT\""), "{}", r);
+    let st = Command::new(env!("CARGO_BIN_EXE_curata")).arg("--sita").arg(d.join("t.jsonl")).arg(&p).args(["--limba", "en"]).status().unwrap();
+    assert_eq!(st.code(), Some(0));
+    let r = std::fs::read_to_string(format!("{}.sita.jsonl", p.display())).unwrap();
+    assert!(r.lines().nth(0).unwrap().contains("\"LIMBA\"") && r.lines().nth(1).unwrap().contains("\"trece\""), "{}", r);
+    let rez = std::fs::read_to_string(format!("{}.sita-rezumat.json", p.display())).unwrap();
+    assert!(rez.contains("\"limba_raftului\": \"en\""));
+    let o = Command::new(env!("CARGO_BIN_EXE_curata")).arg("--sita").arg(d.join("t.jsonl")).arg(&p).args(["--limba", "fr"]).output().unwrap();
+    assert_eq!(o.status.code(), Some(2));
+}

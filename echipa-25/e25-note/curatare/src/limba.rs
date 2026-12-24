@@ -58,6 +58,11 @@ pub struct Verdict {
 }
 
 pub fn ghiceste(tab: &Tabel, text: &str) -> Verdict {
+    ghiceste_cu(tab, text, PRAG_MII)
+}
+
+/// Ca `ghiceste`, cu pragul „altceva” dat (sita folosește unul pentru texte întregi, §5).
+pub fn ghiceste_cu(tab: &Tabel, text: &str, prag: i64) -> Verdict {
     let n0 = norm(text);
     let litere = n0.iter().filter(|&&c| c != ' ').count();
     let mut s = Vec::with_capacity(n0.len() + 2);
@@ -78,7 +83,7 @@ pub fn ghiceste(tab: &Tabel, text: &str) -> Verdict {
         "scurt"
     } else {
         let (best, mb) = if sro > sen { ("ro", mro) } else { ("en", men) };
-        if mb >= PRAG_MII { best } else { "altceva" }
+        if mb >= prag { best } else { "altceva" }
     };
     Verdict { limba, litere, trigrame: n, ro_mii: mro, en_mii: men }
 }

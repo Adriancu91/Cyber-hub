@@ -139,3 +139,15 @@
   în `curatare/vectori/limba_tabele.json`); tabelele derivate rămân sub CC BY-SA 4.0. Proba: și UD_French-GSD (`7110d466`),
   UD_German-GSD (`f223fbc3`), UD_Portuguese-Bosque (`036da549`), UD_Turkish-BOUN (`09521f40`) — CC BY-SA 4.0 —, UD_Spanish-AnCora
   (`3ea1f747`) — CC BY 4.0. Textul lor n-a intrat în hub (nici bucăți); în hub doar cifrele.
+- **§3b (cuprins în, runda R8):** cuprinderea (bucăți comune / bucățile celui mic) e măsura publică de „conținere” a lui
+  Broder (1997), scrisă de noi; listele de căutare cu plafon sunt o idee de inginerie obișnuită, scrisă de noi. Pragul:
+  `alege_prag_cuprins.py` (8282); măsura: `masura_cuprins.py` (8383); vectorii: `fa_vectori_dubluri.py` (7777); texte din
+  cuvintele scrise de mână de e25-note.
+- **§5 (sita, `curatare/src/sita.rs`, `curatare/martor/sita_martor.py`, runda R8):** regulile vin din ce au scris laboratorul
+  și cititorii bibliotecii (`laborator-tuf/biblioteca/citire.md`, `biblioteca/CITITOR.md`, nota centrului din 24 dec 18:33) și
+  din sintaxa publică a marcajului de wiki și HTML (entitățile, etichetele); scrise de noi. Proba (`proba_sita.py`, 9191 / 9292):
+  UD_Romanian-RRT (`806266ab`) și **UD_Romanian-Nonstandard** (`b13eb26b`), UD_English-EWT, UD_French-GSD, UD_Portuguese-Bosque —
+  CC BY-SA 4.0 —, UD_Spanish-AnCora — CC BY 4.0 —, în afara hub-ului; în hub doar cifrele (`vectori/sita_proba_*.json`).
+  UD_Italian-ISDT l-am descărcat și **l-am șters fără să-l folosesc**: licența lui e CC BY-NC-SA 3.0. Vectorii
+  (`fa_vectori_sita.py`, 5151): **propoziții scrise de mână de e25-note** (28 românești, 8 englezești, nicio sursă; nu sunt date
+  de antrenare și nici examen) și cuvintele de la §1.

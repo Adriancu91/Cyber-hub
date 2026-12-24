@@ -1,0 +1,110 @@
+{
+ "impartire": "test",
+ "texte_bune": {
+  "rrt": {
+   "texte": 103,
+   "cuvinte": 28850,
+   "trece": 100,
+   "semn": 3,
+   "deoparte": 0,
+   "pe_reguli": {
+    "MARCAJ_PUTIN": 1,
+    "TAIAT": 2
+   }
+  },
+  "nonstd": {
+   "texte": 77,
+   "cuvinte": 33677,
+   "trece": 76,
+   "semn": 1,
+   "deoparte": 0,
+   "pe_reguli": {
+    "TAIAT": 1
+   }
+  }
+ },
+ "stricaciuni": {
+  "marcaj_pus_2%": {
+   "n": 180,
+   "min": 7,
+   "p10": 16,
+   "mediana": 21,
+   "p90": 34,
+   "max": 75,
+   "prinse_MARCAJ": 0
+  },
+  "marcaj_pus_5%": {
+   "n": 180,
+   "min": 29,
+   "p10": 41,
+   "mediana": 49,
+   "p90": 64,
+   "max": 97,
+   "prinse_MARCAJ": 0
+  },
+  "marcaj_pus_10%": {
+   "n": 180,
+   "min": 62,
+   "p10": 86,
+   "mediana": 95,
+   "p90": 107,
+   "max": 153,
+   "prinse_MARCAJ": 52
+  },
+  "marcaj_pus_20%": {
+   "n": 180,
+   "min": 158,
+   "p10": 176,
+   "mediana": 185,
+   "p90": 203,
+   "max": 223,
+   "prinse_MARCAJ": 180
+  },
+  "marcaj_pus_40%": {
+   "n": 180,
+   "min": 318,
+   "p10": 353,
+   "mediana": 370,
+   "p90": 383,
+   "max": 434,
+   "prinse_MARCAJ": 180
+  },
+  "marcaj_in_textele_bune": {
+   "n": 180,
+   "max": 3,
+   "nenule": 1
+  },
+  "limba_en": {
+   "n": 181,
+   "prinse": 181
+  },
+  "limba_fr": {
+   "n": 84,
+   "prinse": 84
+  },
+  "limba_es": {
+   "n": 379,
+   "prinse": 379
+  },
+  "limba_pt": {
+   "n": 331,
+   "prinse": 331
+  },
+  "sensuri_scrise_de_noi": {
+   "n": 300,
+   "prinse": 295
+  },
+  "taiat_la_intamplare": {
+   "n": 180,
+   "prinse": 161
+  },
+  "diacritice_scoase": {
+   "n": 103,
+   "prinse": 103
+  },
+  "lacune_puse": {
+   "n": 180,
+   "prinse": 175
+  }
+ }
+}

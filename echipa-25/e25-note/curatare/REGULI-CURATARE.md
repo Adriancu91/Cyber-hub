@@ -159,11 +159,74 @@ recenzii, adrese web) iese des `altceva` — un text englezesc respins ca `altce
 Greșeala gravă (o limbă străină luată drept `ro`) e 0 la 3 propoziții și sub 3 % la o propoziție (mai ales spaniolă,
 portugheză). Pragul nu s-a schimbat după `test`.
 
+## §5. Sita — `curata --sita TEXTE.jsonl PREFIX [--limba ro|en]` (runda R8, 24 dec 2026)
+Regulile pe care laboratorul le-a pus în grabă înaintea cititorilor (gol sau prea scurt, rupt, resturi de marcaj, altă
+limbă, pagini de sensuri) și tiparele strânse de cititori (valori lipsă din șabloane, articole fără diacritice, texte care se
+termină în liste), făcute **reguli cu nume, aceleași la fiecare rulare**. Intrarea ca la §3; ieșirea: `PREFIX.sita.jsonl`
+— un rând pe text, în ordinea intrării: `id`, `verdict` (`deoparte` / `semn` / `trece`), `reguli` (cele atinse, în ordinea de
+mai jos), `cuvinte`, `marcaj_mii`, `limba`, `diacritice_mii`, `lacune` — și `PREFIX.sita-rezumat.json` (câte pe verdict, câte
+pe regulă, pragurile). **Nimic nu se șterge:** `deoparte` = stă deoparte cu numele regulii; `semn` = merge la cititori cu
+semnul. Ce nu poate judeca un program — `GRESIT`, `URAT`, `DELICAT`, `OAMENI`, `VECHI`, `MASINA`, `ADULT`, `INTERN`,
+`NUME` — **nu e în sită** (rămâne al cititorilor; numele de utilizator le scoate programul cerut lui `e25-pachete`).
+Cuvintele = ca la §3; „spațiu” = ` \t \r \v \f` și U+00A0; un rând = bucata dintre două `\n`; rând plin = are ceva în afară de spații.
+
+**Pun textul deoparte** (în ordinea verificării; `GOL` și `SCURT` opresc restul):
+1. `GOL` — niciun cuvânt. (La cititori: `GOL`.)
+2. `SCURT` — sub **25** de cuvinte (pus dinainte). (`GOL` / `RUPT`.)
+3. `MARCAJ` — semnele de marcaj sunt **≥ 100 ‰** din semnele textului (fără spații și rânduri noi). Semne de marcaj: `{{ }}
+   [[ ]] {| |}`; două sau mai multe `'` la rând; o etichetă `<x…>` / `</x…>` (literă ASCII după `<`, `>` în cel mult 200 de
+   semne, fără `<` sau rând nou între ele); o entitate `&nume;` (2–8 litere ASCII), `&#123;` (1–7 cifre), `&#x1F;` (1–6 cifre
+   hexa); o adresă care începe cu `http://`, `https://` sau `www.` (nelipită de o literă sau cifră din față), până la primul
+   spațiu; un rând întreg care începe (după spații) cu `|`, `!` sau `{|` (tabel). (`MARCAJ`.)
+4. `LIMBA` — ghicirea §4 pe textul întreg, cu pragul „altceva” al sitei **−8.125** (la §4, −7.875, e pentru propoziții), dă
+   altă limbă decât raftul (`--limba`, implicit `ro`). (`LIMBA`.)
+5. `SENSURI` — pagină de sensuri: textul (litere mici, restul un spațiu) are „se poate referi la”, „se mai poate referi la”,
+   „se pot referi la” sau „dezambiguizare”, are **sub 600** de cuvinte, cel puțin 3 rânduri pline și dintre rândurile pline de
+   după primul **cel puțin 60 %** au cel mult 15 cuvinte. (Foaia cititorilor: pagina „se poate referi la” = `GOL`.)
+
+**Pun doar semn:**
+6. `TAIAT` — ultimul rând plin are **≥ 8** cuvinte și ultimul lui semn (fără spații) nu e unul din `. ! ? … " ” “ » ) ] ’ ' }
+   >`. **Era gândită să scoată; a trecut la semn** după regula scrisă dinainte în `PREDICTIE.md` (pe `dev` scotea 2,9 % din
+   textele bune — liste de lege încheiate cu `;` sau `:` — peste 1 %). (`RUPT`.)
+7. `MARCAJ_PUTIN` — are marcaj, dar sub 100 ‰ (se poate curăța prin program).
+8. `COADA_LISTA` — cel puțin 8 rânduri pline, iar din ultimele max(5, ⌈30 %⌉) cel puțin 80 % sunt rânduri de listă (încep cu
+   `* - • – #` sau cu cifre urmate de `.` / `)`, ori au cel mult 4 cuvinte). (Tiparul cititorilor: texte `RUPT` care se termină
+   în liste.)
+9. `LACUNE` — urme de valori lipsă (tiparul: „lipsesc cuvinte și valori din șabloane”), **≥ 3 și ≥ 5 la mia de cuvinte**:
+   paranteză goală (doar spații, `, ; – -` înăuntru); spații între o literă / cifră și `, . ; :` urmat de spațiu sau sfârșit;
+   două sau mai multe spații între două litere; două virgule cu doar spații între ele.
+10. `FARA_DIACRITICE` — raftul e `ro`, textul e ghicit `ro`, are **≥ 300** de litere și diacriticele (`ăâîșțşţ` și cele mari)
+   sunt **sub 2 ‰** din litere. (Tiparul: articole întregi fără diacritice; refacerea lor e altă regulă — punctul 5 din lista
+   bibliotecii, cu întrebare la centru.)
+
+Verdictul: `deoparte` dacă e atinsă una din 1–5; altfel `semn` dacă e atinsă una din 6–10; altfel `trece`. Dublurile nu sunt
+în sită: se rulează `--dubluri` (§3, §3b) pe ce a trecut.
+
+**Pragurile:** 25, 600, 60 %, 8, 3 / 5 ‰, 300 / 2 ‰ puse dinainte; **100 ‰** (marcaj) și **−8.125** (limba) alese pe `dev` (=
+împărțirea `train` a UD, `unelte/proba_sita.py`): textele bune au marcaj cel mult 12 ‰, marcajul pus pe 5 % din semne dă cel
+mult 81 ‰, pe 20 % cel puțin 155 ‰; la limbă, cele mai puține greșeli pe textele întregi (ro nou, ro vechi față de en, fr, es,
+pt): 3 din 5.332 la −8.125 și la −8.000 — la egalitate am ales pragul care păstrează textele (ce trece de sită tot e citit).
+
 ## Cifrele (MĂSURAT, 24 dec 2026; SIMULARE pe procesor)
 **§4:** crate = martor la **153 din 153** colecții (`vectori/limba.jsonl.z`, 2.435 de texte: cuvintele noastre, litere la
 întâmplare, majuscule, cazuri găsite prin căutare la prag și la egalitate) și la **10.752 din 10.752** texte `test` UD
 (nesalvate, în afara hub-ului), din prima; mutațiile §4 **9 din 9** (la prima rulare 6 din 9: lipseau textele exact la prag,
 la egalitate peste prag și cu semne la sfârșit; am adăugat vectori găsiți prin căutare).
+
+**§5 (24 dec 2026, R8):** **câte texte bune ar fi scos** — proba pe `test` (= `dev` + `test` ale UD, neatinse până atunci;
+`vectori/sita_proba_test.json`): UD_Romanian-RRT 103 texte (28.850 de cuvinte) și UD_Romanian-Nonstandard (texte vechi) 77
+(33.677): **deoparte 0 din 180**; semn 4 (`TAIAT` 3, `MARCAJ_PUTIN` 1). Pe `dev` (1.363 de texte): deoparte 0, semn 17. **Ce
+prinde:** engleză 181 / 181, franceză 84 / 84, spaniolă 379 / 379, portugheză 331 / 331 (`LIMBA`); marcaj pus pe 20 % / 40 % din
+semne 180 / 180, pe 10 % 52 / 180, pe 2–5 % 0 (rămân `MARCAJ_PUTIN`); pagini de sensuri scrise de noi 295 / 300; text tăiat
+într-un loc la întâmplare 161 / 180 (scapă când tăietura cade după un punct); diacritice scoase 103 / 103; lacune puse 175 /
+180. **Crate = martor:** **211 din 211** colecții (`vectori/sita.jsonl.z`; texte din propozițiile noastre și din cuvintele
+noastre, cu fiecare regulă împinsă la margine: 24 / 25 / 26 de cuvinte, marcajul la 99 / 100 / 101 ‰, etichete de 199–202 de
+semne, 299 / 300 / 301 de litere, diacriticele exact la 2 ‰, 598–600 de cuvinte la sensuri, raftul `en`) din prima, + 5 × ~209
+nesalvate + **272 de colecții UD** (6.487 de texte, fiecare la raftul `ro` și la `en`; nesalvate) identice. Mutații §5 **23 din 24** (cea
+scăpată — marginea căutării etichetei — e echivalentă: verificarea de după o oprește); la prima rulare 20 din 23 (lipseau
+vectorii de 299 / 300 de litere, de 2 ‰ exact și eticheta de 202). **Cinstit:** prima formă (cu `TAIAT` scoțând și cu pragul
+limbii de la propoziții) punea deoparte pe `dev` 11 din 375 texte RRT (`TAIAT`) și 25 din 988 texte vechi (`LIMBA` 24): de aici
+`TAIAT` → semn (hotărât dinainte) și pragul −8.125 (ales pe `dev`), înainte de `test`.
 
 **§3b (24 dec 2026, R8):** crate = martor la **261 din 261** colecții (`vectori/dubluri.jsonl.z`, versiunea 2 — toate
 colecțiile §3 refăcute cu regulile noi: 2.113 păstrate, 1.153 identice, 477 aproape, 389 cuprinse, 439 goale; cu 19 / 20 / 21

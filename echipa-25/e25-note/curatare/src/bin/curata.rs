@@ -3,6 +3,7 @@
 //! `curata --intoarce TEXT JURNAL IESIRE` scrie textul de la început (din textul curățat și jurnal).
 //! `curata --dubluri TEXTE.jsonl PREFIX` scrie PREFIX.dubluri.jsonl și PREFIX.dubluri-rezumat.json (§3, §3b: și „cuprins în”).
 //! `curata --limba TEXTE.jsonl PREFIX` scrie PREFIX.limba.jsonl și PREFIX.limba-rezumat.json (§4).
+//! `curata --sita TEXTE.jsonl PREFIX [--limba ro|en]` scrie PREFIX.sita.jsonl și PREFIX.sita-rezumat.json (§5).
 //! Coduri de ieșire: 0 bine; 2 apel greșit, fișier care nu se citește sau nu e în codarea cerută.
 
 use curatare::cod::{decodeaza, Cod};
@@ -57,6 +58,20 @@ fn main() {
         let (r, rez) = curatare::limba::raport(&docs);
         scrie(&format!("{}.limba.jsonl", a[2]), &r);
         scrie(&format!("{}.limba-rezumat.json", a[2]), &rez);
+        return;
+    }
+    if a.first().map(|s| s.as_str()) == Some("--sita") {
+        let raft = match (a.len(), a.get(3).map(|s| s.as_str()), a.get(4).map(|s| s.as_str())) {
+            (3, _, _) => "ro",
+            (5, Some("--limba"), Some("ro")) => "ro",
+            (5, Some("--limba"), Some("en")) => "en",
+            _ => opreste("folosire: curata --sita TEXTE.jsonl PREFIX [--limba ro|en]"),
+        };
+        let s = String::from_utf8(citeste(&a[1])).unwrap_or_else(|_| opreste("fișierul cu texte nu e UTF-8"));
+        let docs = curatare::dubluri::citeste_docs(&s).unwrap_or_else(|m| opreste(&m));
+        let (r, rez) = curatare::sita::sita(&docs, raft);
+        scrie(&format!("{}.sita.jsonl", a[2]), &r);
+        scrie(&format!("{}.sita-rezumat.json", a[2]), &rez);
         return;
     }
     let mut poz = Vec::new();

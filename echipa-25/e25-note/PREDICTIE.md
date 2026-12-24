@@ -300,3 +300,31 @@ două corecte”): vectorii nu aveau astfel de cazuri; am adăugat cazurile `sin
   12 / 13 cu una echivalentă. **Ce n-am prevăzut:** măsura pe colecții ca la bibliotecă a arătat că regula, cum o scrisesem,
   păstra articolul și scotea pagina care îl preia când articolul e peste jumătate din ea (ieșea „aproape” înaintea lui
   „cuprins”): 142 de mame pierdute. Am adăugat punctul 4 din §3b; după: 1.016 / 1.016, 0 scoase fără motiv.
+
+## Runda R8 (2) (24 dec 2026, 20:30, scrisă ÎNAINTE de orice probă) — regulile sitei, `curata --sita`
+- **Regulile, puse dinainte** (doar pragul `MARCAJ` se alege pe probă, pe `dev`): SCOT — `GOL` (niciun cuvânt), `SCURT`
+  (sub 25 de cuvinte), `MARCAJ` (semnele de marcaj ≥ prag din semnele textului), `LIMBA` (ghicirea §4 ≠ limba raftului),
+  `SENSURI` („se poate referi la” / „dezambiguizare”, sub 600 de cuvinte, ≥ 60 % rânduri scurte), `TAIAT` (ultimul rând
+  are ≥ 8 cuvinte și nu se încheie cu un semn de sfârșit). SEMN — `MARCAJ_PUTIN`, `COADA_LISTA` (ultima parte e o listă),
+  `LACUNE` (paranteze goale, spații înainte de virgulă, două spații între cuvinte: ≥ 3 și ≥ 5 la mia de cuvinte),
+  `FARA_DIACRITICE` (text românesc de ≥ 300 de litere cu sub 2 ‰ diacritice). Ce nu poate judeca un program (`GRESIT`,
+  `URAT`, `DELICAT`, `OAMENI`, `VECHI`) nu e în sită.
+- **Proba de texte bune** (UD_Romanian-RRT și UD_Romanian-Nonstandard, CC BY-SA 4.0, texte de 60–800 de cuvinte lipite
+  din propoziții, în afara hub-ului): câte ar fi puse deoparte. **Cred:** `GOL`/`SCURT` 0; `MARCAJ` 0; `LIMBA` ≤ 1 %;
+  `SENSURI` 0; `TAIAT` ≤ 1 % (UD are propoziții întregi; textele care se termină cu un titlu sau o listă scurtă); deoparte
+  per total ≤ 2 %. SEMN: `FARA_DIACRITICE` 0 la RRT, 0–5 % la Nonstandard (texte vechi); `LACUNE` ≤ 1 %; `COADA_LISTA` 0.
+  **Dacă `TAIAT` scoate peste 1 % din textele bune pe `dev`, trece la SEMN** (hotărât acum).
+- **Proba stricăciunilor** (aceleași texte, stricate de program): marcaj pus pe 2 / 5 / 10 / 20 / 40 % din semne → pragul
+  va ieși pe la **100 ‰** (10 %): deoparte de la ~20 %, SEMN sub; engleză și franceză luate drept ro ≤ 3 %; pagini de sensuri
+  scrise de mine prinse ~100 %; text tăiat la un loc la întâmplare prins 85–95 % (scapă când tăietura cade după punct);
+  diacritice scoase prinse 100 %; lacune puse (cifre scoase din paranteze) prinse ≥ 90 %.
+- **Crate = martor:** identic la octet din prima la ≥ 98 % din vectori; mutații ≥ 9 / 10.
+- **Rezultatul (scris după):** pe `dev`, **două abateri de la predicție**: `TAIAT` scotea 2,9 % din textele RRT (liste de
+  lege încheiate cu `;` / `:`) → a trecut la SEMN, cum hotărâsem dinainte; `LIMBA` scotea 2,4 % din textele vechi
+  (Nonstandard: media pe trigramă până la −8.118, sub −7.875) → prag nou pentru texte întregi, ales pe `dev` (−8.125), cu
+  spaniola și portugheza puse în probă (cele mai apropiate). Pragul de marcaj a ieșit 100 ‰, cum credeam. Pe **`test`**
+  (neatins): **deoparte 0 din 180 de texte bune** (credeam ≤ 2 %), semn 4; engleză / franceză / spaniolă / portugheză luate drept
+  română **0 din 975** (credeam ≤ 3 %); sensuri 295 / 300; tăiat 161 / 180 (89 %, în ce credeam); diacritice 103 / 103; lacune
+  175 / 180 (97 %). Crate = martor **211 / 211** din prima + UD 272 / 272; mutații 20 / 23 la prima rulare (sub predicție:
+  lipseau vectorii la marginea literelor și a etichetelor), apoi 23 / 24 cu una echivalentă.
+

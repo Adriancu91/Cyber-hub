@@ -17,6 +17,7 @@ pub mod forma;
 pub mod jurnal;
 pub mod limba;
 pub mod litere;
+pub mod sita;
 pub mod tabele_cod;
 pub mod tabele_limba;
 
