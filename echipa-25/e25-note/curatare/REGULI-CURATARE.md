@@ -7,7 +7,7 @@ scris separat) o mai scrie o dată; vectorii arată că cele două dau **acelaș
 **Principiul:** se schimbă doar ce e sigur. Ce nu e sigur rămâne cum e și intră în lista cazurilor ambigue (cu motivul),
 ca un om să hotărască. Fiecare schimbare intră în jurnal (`JURNAL-CORECTURI.md`), de unde se poate și întoarce.
 
-Stadiul: **§1 (diacritice și codări) și §2 (forma textului) gata**. §3 dubluri, §4 limba — urmează (`SARCINA.md`, R7).
+Stadiul: **§1 (diacritice și codări), §2 (forma textului) și §3 (dubluri) gata**. §4 limba — urmează (`SARCINA.md`, R7).
 Programul rulează §1 apoi §2; `--fara diacritice` sau `--fara forma` oprește o parte.
 
 ## §0. Litere și cuvinte
@@ -71,7 +71,40 @@ scoate `\f` (granița paginilor rămâne pentru cine o vrea); nu atinge taburile
 **Riscul știut (și numărat separat):** `forma.despartire_fara_dovada` lipește și cuvintele compuse rupte exact la cratimă
 fără altă apariție în text („nord-⏎vest” → „nordvest”); în textele cu multe compuse, biblioteca le poate citi din jurnal.
 
+## §3. Dubluri — `curata --dubluri TEXTE.jsonl PREFIX`
+Intrarea: un text pe rând, `{"id": "…", "text": "…"}` (șiruri; alte chei se sar; rândurile goale se sar; obiectul trebuie
+să fie „plat”: valori șiruri, numere naturale sau `null`). Ieșirea: `PREFIX.dubluri.jsonl` — câte un rând pentru fiecare
+text **nepăstrat**, în ordinea intrării — și `PREFIX.dubluri-rezumat.json` (câte texte, păstrate, identice, aproape, goale,
+pragul, câte comparații exacte s-au făcut). **Se păstrează primul text**; următoarele se compară doar cu cele păstrate.
+1. **Cuvintele normalizate:** bucăți de litere (§0) și cifre ASCII; literele mari ASCII, latin1 (U+00C0–U+00DE fără ×) și
+   românești devin mici; `ş ţ` devin `ș ț`. Punctuația, spațiile, rândurile nu contează.
+2. **Gol** (`"fel":"gol"`): niciun cuvânt. Nu se păstrează.
+3. **Identic** (`"fel":"identic","dublura_lui":…`): aceleași cuvinte normalizate, în aceeași ordine, ca un text păstrat.
+4. **Aproape identic** (`"fel":"aproape"`, cu `comune`, `reunite`, `jaccard_mii`): bucățile = toate șirurile de câte
+   **5 cuvinte** la rând (un text cu sub 5 cuvinte = o singură bucată), fiecare ca amprentă FNV-1a pe 64 de biți a
+   cuvintelor unite cu spațiu; **asemănarea Jaccard** = bucăți comune / bucăți reunite. Dublură dacă
+   `comune × 1000 ≥ 500 × reunite`, adică **Jaccard ≥ 0,500**; dacă sunt mai mulți, cel mai asemănător, la egalitate
+   primul păstrat. Socoteala e în numere întregi (fără rotunjiri).
+5. **Cine se compară** (doar viteza, nu hotărârea): 64 de amprente MinHash (`(a·h + b) mod (2⁶¹−1)`, `a`, `b` din
+   SplitMix64 cu sămânța 0x2525), în 32 de benzi de câte 2; un text păstrat e candidat dacă are o bandă la fel. La Jaccard
+   0,5 o pereche ajunge candidată cu 1 − (1 − 0,25)³² ≈ 99,99 %.
+
+**Pragul 0,500 — ales pe proba (A)** (`unelte/alege_prag.py`, `vectori/prag_dubluri.json`, 200 de texte de 60–1.000 de
+cuvinte; scris înainte de crate și neschimbat după): copii cu 1 % / 2 % / 5 % cuvinte schimbate au Jaccard (10 % cele mai
+mici) ≥ 0,85 / 0,71 / 0,55 → prinse; cu 10 % mediana 0,44, cu 20 % 0,22 → în mare parte nu; un antet pus: ≥ 0,90 → prins;
+**texte fără legătură: 0,000**; **un paragraf comun de 40 de cuvinte: cel mult 0,239** → nu; **tăiat la jumătate: 0,46–0,50 →
+nu e prins** (limită știută: un text cuprins în altul nu e „aproape identic”; dacă biblioteca vrea și „cuprins în”, e altă
+măsură, cu `comune / bucățile celui mic`). Pe scurt: „aproape identic” = până la ~5–7 % din cuvinte schimbate.
+**Ce nu e:** ținerea minte a tuturor textelor păstrate se face în memorie (≈ 8 octeți pe bucată); pentru o sursă de sute de
+mii de articole se rulează pe bucăți (de ex. pe litera titlului) sau se cere o variantă pe disc.
+
 ## Cifrele (MĂSURAT, 24 dec 2026; SIMULARE pe procesor)
+**§3:** crate = martor la **231 din 231** colecții (`vectori/dubluri.jsonl.z`; 2.229 de texte păstrate, 1.319 identice, 426
+aproape, 624 goale; cu egalitățile, scăpările `\u`, cheile în plus, `\r\n`) din prima, + 5 × 231 nesalvate; mutațiile §3
+**11 din 11** (la prima rulare 10 din 11: egalitatea nu avea vector; am adăugat 6 colecții țintite). Benzile față de
+compararea cu toate (`unelte/masura_dubluri.py`, `vectori/dubluri_masura.json`): pe 12.626 de texte, **1.318 = 1.318**
+dubluri aproape identice găsite, cu doar 3.027 de comparații exacte.
+
 **§2:** crate = martor la **464 din 464** vectori de formă (`vectori/forma.jsonl.z`, cu și fără §1; pagini, antete
 alternate, numere deasupra antetului, cuvinte rupte, spații, `\r\n`) + **5.000 din 5.000** nesalvați; mutațiile §2:
 **16 din 16** (la prima rulare 12 din 16 — vectorii aveau o greșeală a mea la semnele nevăzute și prea puține antete

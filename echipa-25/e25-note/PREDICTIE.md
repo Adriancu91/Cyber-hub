@@ -249,3 +249,20 @@ două corecte”): vectorii nu aveau astfel de cazuri; am adăugat cazurile `sin
   alternate / cu numărul deasupra antetului; iar mutația „cifrele nu devin #” scrisă de mine era echivalentă (am înlocuit-o
   cu una adevărată). După îndreptarea vectorilor: **16 din 16**; crate = martor tot 464 / 464 + 5.000 nesalvați. Pragul nu s-a
   schimbat.
+
+## Runda R7 (3) (24 dec 2026, 17:44, scrisă ÎNAINTE de orice rulare) — `curatare/` partea 3: dubluri
+- **Probele:** (A) **alegerea pragului** — perechi de texte scrise de program din cuvintele mele: copia aceluiași text cu
+  1 / 2 / 5 / 10 / 20 / 30 % din cuvinte schimbate, cu un antet pus sau scos, tăiat la jumătate, și perechi de texte fără
+  legătură (din același vocabular, plus texte cu un paragraf comun). Măsura: asemănarea Jaccard pe bucăți de 5 cuvinte.
+  Pragul se alege din (A), se scrie, apoi **nu se mai schimbă**. (B) **crate = martor** (identic la octet: raportul
+  dublurilor și rezumatul), cu mutații ≥ 9 / 10.
+- **Ce cred că iese la (A):** copiile cu ≤ 5 % cuvinte schimbate au Jaccard ≥ 0,55; cele cu 20 % sub 0,25; textele fără
+  legătură sub 0,05; pragul va ieși pe la **0,5**, deci „aproape identic” ≈ până la ~6–7 % cuvinte schimbate. Textele tăiate
+  la jumătate vor ieși sub prag (Jaccard ≈ 0,5 din definiție) — le scriu ca limită, nu le prind.
+- **La (B):** ≥ 98 % identice din prima; greșelile probabile: aritmetica pe 61 de biți la amprente, ordinea perechilor
+  candidate, literele mari / mici în afara ASCII.
+- **Rezultatul (scris după rulare):** (A) cum credeam: 5 % schimbat → Jaccard ≥ 0,55 la 90 % din perechi; 20 % → mediana
+  0,22; fără legătură 0,000; tăiat la jumătate 0,46–0,50 (sub prag, cum am scris). **Pragul ales: 0,500**, scris în
+  `curatare/REGULI-CURATARE.md` §3 înainte de crate. Tot din (A), înainte de crate: benzile 16 × 4 ar fi prins o pereche cu
+  Jaccard 0,5 doar cu ~64 %, deci am trecut la 32 × 2 (99,99 %). (B) **225 din 225** colecții identice din prima (cu cele 6
+  de egalitate adăugate apoi: 231 / 231), peste predicție; mutații 10 / 11 → 11 / 11 după vectorii de egalitate.

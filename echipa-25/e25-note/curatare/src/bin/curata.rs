@@ -1,6 +1,7 @@
 //! `curata INTRARE PREFIX [--cod utf8|cp1250|latin2|latin1] [--fara diacritice|forma]`
 //! Scrie PREFIX.txt (textul curățat), PREFIX.jurnal.jsonl, PREFIX.ambigue.jsonl, PREFIX.rezumat.json.
 //! `curata --intoarce TEXT JURNAL IESIRE` scrie textul de la început (din textul curățat și jurnal).
+//! `curata --dubluri TEXTE.jsonl PREFIX` scrie PREFIX.dubluri.jsonl și PREFIX.dubluri-rezumat.json (§3).
 //! Coduri de ieșire: 0 bine; 2 apel greșit, fișier care nu se citește sau nu e în codarea cerută.
 
 use curatare::cod::{decodeaza, Cod};
@@ -33,6 +34,17 @@ fn main() {
             Ok(s) => scrie(&a[3], &s),
             Err(m) => opreste(&m),
         }
+        return;
+    }
+    if a.first().map(|s| s.as_str()) == Some("--dubluri") {
+        if a.len() != 3 {
+            opreste("folosire: curata --dubluri TEXTE.jsonl PREFIX");
+        }
+        let s = String::from_utf8(citeste(&a[1])).unwrap_or_else(|_| opreste("fișierul cu texte nu e UTF-8"));
+        let docs = curatare::dubluri::citeste_docs(&s).unwrap_or_else(|m| opreste(&m));
+        let (rap, rez) = curatare::dubluri::dubluri(&docs);
+        scrie(&format!("{}.dubluri.jsonl", a[2]), &rap);
+        scrie(&format!("{}.dubluri-rezumat.json", a[2]), &rez);
         return;
     }
     let mut poz = Vec::new();

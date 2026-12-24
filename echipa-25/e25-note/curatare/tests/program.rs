@@ -78,3 +78,18 @@ fn fara_o_parte() {
 ")));
     assert_eq!(rul(&["--fara", "x"]).0, Some(2));
 }
+
+#[test]
+fn dubluri_cap_la_cap() {
+    let d = dosar("d");
+    let t = "{\"id\":\"a\",\"text\":\"unu doi trei patru cinci șase șapte\"}\n{\"id\":\"b\",\"text\":\"Unu, doi trei patru cinci şase şapte\"}\n{\"id\":\"c\",\"text\":\"\"}\n";
+    std::fs::write(d.join("t.jsonl"), t).unwrap();
+    let p = d.join("r");
+    let st = Command::new(env!("CARGO_BIN_EXE_curata")).arg("--dubluri").arg(d.join("t.jsonl")).arg(&p).status().unwrap();
+    assert_eq!(st.code(), Some(0));
+    let r = std::fs::read_to_string(format!("{}.dubluri.jsonl", p.display())).unwrap();
+    assert_eq!(r, "{\"id\":\"b\",\"fel\":\"identic\",\"dublura_lui\":\"a\"}\n{\"id\":\"c\",\"fel\":\"gol\"}\n");
+    std::fs::write(d.join("rau.jsonl"), "{\"id\":3}\n").unwrap();
+    let o = Command::new(env!("CARGO_BIN_EXE_curata")).arg("--dubluri").arg(d.join("rau.jsonl")).arg(&p).output().unwrap();
+    assert_eq!(o.status.code(), Some(2));
+}

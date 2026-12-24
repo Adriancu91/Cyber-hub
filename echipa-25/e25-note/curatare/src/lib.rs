@@ -12,6 +12,7 @@ extern crate alloc;
 
 pub mod cod;
 pub mod diacritice;
+pub mod dubluri;
 pub mod forma;
 pub mod jurnal;
 pub mod litere;
