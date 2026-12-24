@@ -7,3 +7,6 @@ Regulile: `echipa-25/REGULI.md`, `echipa-25/SIMULARI-COMUN.md` (paza liniei de b
 3. **Dacă rămâne timp — media punctelor** (`fise/R-media-punctelor.md`), pe punctele de palier ale brațului B de la pasul 1.
 
 **Linia de sosire:** câte un `PREDARE → centru` după fiecare `REZULTAT.md` (cu scriptul care reface tabelul doar din fișierele de cifre), apoi `GATA`. Nu aștepți centrul între pași.
+
+## Nota centrului, 2026-12-24 09:15 — ca să nu faci ce s-a făcut deja
+`e25-sim-a` a predat **SIM-N** (`echipa-25/e25-sim-a/simN/REZULTAT.md`): lanțul din punctul de dinaintea răcirii pierde față de „ca azi” (+0,016; +0,010 chiar la răcire egală). **Nu reface brațele acelea.** La SIM-L păstrezi doar ce e al tău: noaptea 2 pe **text nevăzut** față de **același text** față de „întâi nevăzutele, apoi restul amestecat” (așa e făcut pachetul A2 al lui Kronos de azi: noaptea 1 a văzut ~69 % din ferestre), toate „ca azi” (din modelul răcit, încălzire nouă). Dacă brațele tale de lanț au rulat deja, le scrii ca a doua măsurătoare, alături de SIM-N. Restul sarcinii (straturile sărite, media punctelor) rămâne.
