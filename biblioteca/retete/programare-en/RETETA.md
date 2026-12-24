@@ -49,11 +49,11 @@ Mărimea întreagă: **~12 MB** (punctul 7, sub 5 GB).
 - **Curățarea (din `_content/`, cu căile relative, ca `id` să fie calea):**
   `doc_text --iesire <dosar>/go --sursa "go.dev (golang/website 7a2ed92)" --licenta "CC BY 4.0, The Go Authors" <cele 385 de căi>`
 - **Predicția:** 263 de pagini intră, 122 ies ca prea scurte (D9; 3.666 de cuvinte: anunțuri, pagini-tabel ale
-  sondajelor), **427.400 de cuvinte**, 1.584 de bucăți de cod, 514 incluziuni de cod scoase, 183 de paragrafe scoase lângă
+  sondajelor), **427.099 de cuvinte**, 1.584 de bucăți de cod, 514 incluziuni de cod scoase, 183 de paragrafe scoase lângă
   ele (4.530 de cuvinte); `numaratori.json` identic cu `asteptat-go.json`.
 
 ## C. Ce intră în hub, ce rămâne pe TUF
 În hub: `biblioteca/manifeste/programare-en.json` (adresele, licențele, commitul, octeții, sumele, cele două
 `numaratori.json`). Pe TUF, lângă date: `texte.jsonl` (câte un rând pe pagină, cu `autori` și licența), textul licenței
 BSD și o notă de atribuire pentru SICP (CC BY-SA 4.0). Pe raft intră abia după citirea întreagă de cititori (§5 din fișă).
-**Unealta:** `biblioteca/unelte/doc_text` (`cargo build --release`; testele: `cargo test`, 18 trec).
+**Unealta:** `biblioteca/unelte/doc_text` (`cargo build --release`; testele: `cargo test`, 20 trec).

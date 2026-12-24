@@ -121,3 +121,22 @@ fn d8_lista_cu_continuare_si_cod_ingradit() {
 fn json_scapari() {
     assert_eq!(json_sir("a\"b\\c\nd\u{1}"), "\"a\\\"b\\\\c\\nd\\u0001\"");
 }
+
+#[test]
+fn d8_comentarii_citat_rupere() {
+    let s = "Inainte <!-- ascuns --> dupa.\n\n<!-- ignore: cod simplificat -->\n\n```rust\n// <!-- in cod ramane -->\n# fn main() {\nlet x = 1;\n# }\n```\n\n> Nota: unu.\n>\n> Doi\\\n> trei.\n";
+    let d = din_md(s);
+    assert_eq!(d.text(), "Inainte dupa.\n\n// <!-- in cod ramane -->\nlet x = 1;\n\nNota: unu.\n\nDoi trei.");
+    assert_eq!(d.numar.linii_ascunse_d4, 2);
+}
+
+#[test]
+fn d1b_incluziuni_rust() {
+    let fisier = "fn a() {}\n// ANCHOR: aici\nfn b() {}\n// ANCHOR_END: aici\n// ANCHOR: acolo\nfn c() {}\n// ANCHOR_END: acolo\n";
+    let citeste = |cale: &str| if cale == "ex/main.rs" { Some(fisier.to_string()) } else { None };
+    let s = "Cod:\n\n```rust\n{{#rustdoc_include ex/main.rs:aici}}\n```\n\nRandul doi:\n\n```text\n{{#include ex/main.rs:3}}\n```\n\nToate:\n\n```text\n{{#include ex/main.rs::1}}\n```\n\nLipsa:\n\n{{#include nu/exista.rs}}\n\nGata.";
+    let d = doc_text::din_md_cu(s, &citeste);
+    assert_eq!(d.text(), "Cod:\n\nfn b() {}\n\nRandul doi:\n\nfn b() {}\n\nToate:\n\nfn a() {}\n\nGata.");
+    assert_eq!(d.numar.incluziuni_desfacute_d1, 3);
+    assert_eq!(d.numar.incluziuni_scoase_d1, 1);
+}

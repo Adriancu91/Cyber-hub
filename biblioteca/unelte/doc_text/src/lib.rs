@@ -5,6 +5,7 @@
 //! după regulile scrise în `biblioteca/rafturi/programare.md` §2, aceleași la fiecare rulare:
 //! - **D0** antetul (`---` … `---` sau `<!--{ … }-->`) iese; titlul rămâne primul rând; autorii (`by:`) merg în câmpul
 //!   `autori` (pentru atribuire), nu în text;
+//! - **D1b** (doar Markdown) incluziunile cărților Rust se desfac din fișierele alăturate ([`desfa_incluziuni`]);
 //! - **D1** acțiunile de șablon `{{…}}` ies; cele care aduceau cod, imagini sau HTML din alt fișier (`code`, `play`,
 //!   `image`, `video`) lasă în urmă un „loc scos” (vezi D5); din `raw` rămâne textul din șir (e al autorului);
 //! - **D2** regiunile care ies întregi: `script`, `style`, `head`, `table`, `iframe`, `svg`, `noscript`, `nav`, `form`,
@@ -12,7 +13,7 @@
 //! - **D3** marcajul iese; blocurile (`p`, `div`, `h1`–`h6`, `li` …) devin paragrafe; entitățile se decodează
 //!   (cele numite din [`entitate`] și cele cu număr); una necunoscută rămâne cum e și se numără;
 //! - **D4** codul rămâne literă cu literă: `<pre>`, `<tt>` cu `<br>` (felul în care SICP își scrie programele), blocurile
-//!   Markdown cu ``` sau cu tab / 4 spații;
+//!   Markdown cu ``` sau cu tab / 4 spații; **D4b** în blocurile `rust`, rândurile ascunse cititorului (`# …`) ies;
 //! - **D5** imaginile: cele din tabelul de glife (litere și semne desenate ca imagini, tabel scris de noi după ce le-am
 //!   văzut) devin caracterul lor; un paragraf cu altă imagine în mijlocul textului iese („gaură”); o imagine singură e
 //!   un „loc scos” (la fel un tabel scos la D2): paragraful dinainte iese dacă se termină în `:` sau fără semn de sfârșit, cel de după iese dacă
@@ -21,7 +22,8 @@
 //! - **D7** ghilimelele TeX (două accente grave, două apostrofuri) → `"`, în afara codului;
 //! - **D8** Markdown: legăturile rămân doar cu textul lor, imaginile ies (ca la D5), `#` din titluri, `**` / `__` și
 //!   apostroafele inverse ale codului din rând ies, `_x_` / `*x*` (subliniere la margine de cuvânt) pierd semnele,
-//!   definițiile de legături ies, rândurile unui paragraf se unesc.
+//!   definițiile de legături și comentariile HTML ies, semnul de citat `>` și `\` de la capăt de rând ies,
+//!   rândurile unui paragraf se unesc.
 //! - **D9** (în program) un text cu prea puține cuvinte iese întreg.
 //! Nimic nu se rescrie: textul autorului trece doar prin scoaterea marcajului. Scris de noi, după regulile publice ale
 //! HTML (etichete, comentarii, entități) și ale Markdown-ului de bază; fără cod luat de altundeva.
@@ -42,6 +44,8 @@ pub struct Numar {
     pub epigrafe_scoase_d2: u32,
     pub entitati_necunoscute_d3: u32,
     pub blocuri_cod_d4: u32,
+    pub linii_ascunse_d4: u32,
+    pub incluziuni_desfacute_d1: u32,
     pub glife_d5: u32,
     pub imagini_scoase_d5: u32,
     pub paragrafe_gaura_d5: u32,
@@ -56,7 +60,7 @@ impl Numar {
         self.antet_d0 += o.antet_d0; self.actiuni_sablon_d1 += o.actiuni_sablon_d1;
         self.incluziuni_scoase_d1 += o.incluziuni_scoase_d1; self.raw_pastrate_d1 += o.raw_pastrate_d1; self.regiuni_scoase_d2 += o.regiuni_scoase_d2;
         self.tabele_scoase_d2 += o.tabele_scoase_d2; self.epigrafe_scoase_d2 += o.epigrafe_scoase_d2;
-        self.entitati_necunoscute_d3 += o.entitati_necunoscute_d3; self.blocuri_cod_d4 += o.blocuri_cod_d4;
+        self.entitati_necunoscute_d3 += o.entitati_necunoscute_d3; self.blocuri_cod_d4 += o.blocuri_cod_d4; self.linii_ascunse_d4 += o.linii_ascunse_d4; self.incluziuni_desfacute_d1 += o.incluziuni_desfacute_d1;
         self.glife_d5 += o.glife_d5; self.imagini_scoase_d5 += o.imagini_scoase_d5;
         self.paragrafe_gaura_d5 += o.paragrafe_gaura_d5; self.paragrafe_langa_scos_d5 += o.paragrafe_langa_scos_d5; self.cuvinte_langa_scos_d5 += o.cuvinte_langa_scos_d5;
         self.semne_note_d6 += o.semne_note_d6; self.imagini_md_d8 += o.imagini_md_d8;
@@ -147,7 +151,7 @@ fn decodeaza(s: &str) -> Option<(String, usize)> {
 /// Ce lasă un „loc scos” (D1, D5).
 const SANTINELA_HTML: &str = "<img src=\"__loc_scos__\">";
 const SANTINELA_MD: &str = "\u{1}LOC_SCOS\u{1}";
-const INCLUZIUNI: &[&str] = &["code", "play", "image", "video"];
+const INCLUZIUNI: &[&str] = &["code", "play", "image", "video", "include", "rustdoc_include", "playground"];
 
 /// D1: scoate acțiunile `{{…}}`; cele din [`INCLUZIUNI`] sunt înlocuite cu santinela dată.
 pub fn scoate_sablon(s: &str, santinela: &str, n: &mut Numar) -> String {
@@ -170,7 +174,7 @@ pub fn scoate_sablon(s: &str, santinela: &str, n: &mut Numar) -> String {
         }
         let Some(j) = j else { o.push_str(&rest[i..]); return o; };
         let act = dupa[..j].trim_start_matches('-').trim_start();
-        let fel: String = act.chars().take_while(|c| c.is_ascii_alphabetic()).collect();
+        let fel: String = act.trim_start_matches('#').chars().take_while(|c| c.is_ascii_alphabetic() || *c == '_').collect();
         n.actiuni_sablon_d1 += 1;
         if fel == "raw" {
             // `raw` doar ferește textul de șablon: textul din șir e al autorului și rămâne
@@ -559,7 +563,92 @@ fn e_definitie_legatura(l: &str) -> bool {
 }
 
 /// Citește o pagină Markdown (D0, D1, D4, D5, D8).
-pub fn din_md(intrare: &str) -> Doc {
+pub fn din_md(intrare: &str) -> Doc { din_md_cu(intrare, &|_| None) }
+
+/// D1b: desface `{{#include cale[:început[:sfârșit]]}}`, `{{#include cale:ancoră}}` și `{{#rustdoc_include …}}` (felul
+/// în care cărțile Rust își iau exemplele din fișiere alăturate, după regulile publice ale uneltei lor de cărți):
+/// `:N` = doar rândul N; `:A:B` = rândurile A–B (oricare poate lipsi); `:nume` = rândurile dintre `ANCHOR: nume` și
+/// `ANCHOR_END: nume`; rândurile `ANCHOR` / `ANCHOR_END` ies mereu. La `rustdoc_include` se ia doar partea arătată
+/// cititorului. `citeste` primește calea scrisă în pagină; ce nu se poate citi rămâne și iese apoi la D1 („loc scos”).
+pub fn desfa_incluziuni(s: &str, citeste: &dyn Fn(&str) -> Option<String>, n: &mut Numar) -> String {
+    let mut o = String::with_capacity(s.len());
+    let mut rest = s;
+    loop {
+        let p1 = rest.find("{{#include ");
+        let p2 = rest.find("{{#rustdoc_include ");
+        let p = match (p1, p2) { (Some(a), Some(b)) => a.min(b), (Some(a), None) => a, (None, Some(b)) => b, (None, None) => break };
+        let Some(z) = rest[p..].find("}}") else { break };
+        let act = &rest[p + 3..p + z];
+        let arg = act.split_once(' ').map(|x| x.1).unwrap_or("").trim();
+        let (cale, sel) = match arg.split_once(':') { Some((a, b)) => (a, Some(b)), None => (arg, None) };
+        match citeste(cale) {
+            Some(f) => {
+                o.push_str(&rest[..p]);
+                let linii: Vec<&str> = f.lines().collect();
+                let ales: Vec<&str> = match sel {
+                    None => linii.clone(),
+                    Some(x) if x.chars().next().map(|c| c.is_ascii_digit() || c == ':').unwrap_or(false) => {
+                        let (a, b) = match x.split_once(':') { Some((a, b)) => (a, Some(b)), None => (x, None) };
+                        let a: usize = a.parse().unwrap_or(1).max(1);
+                        let b: usize = match b { None => a, Some("") => linii.len(), Some(b) => b.parse().unwrap_or(linii.len()) };
+                        linii.iter().enumerate().filter(|(i, _)| i + 1 >= a && i + 1 <= b).map(|(_, l)| *l).collect()
+                    }
+                    Some(nume) => {
+                        let mut in_a = false; let mut v = Vec::new();
+                        for l in &linii {
+                            let t = l.trim();
+                            let nume_dupa = |sem: &str| t.split_once(sem).map(|x| x.1.trim().trim_end_matches("*/").trim() == nume).unwrap_or(false);
+                            if nume_dupa("ANCHOR_END:") { in_a = false; continue; }
+                            if nume_dupa("ANCHOR:") { in_a = true; continue; }
+                            if in_a { v.push(*l); }
+                        }
+                        v
+                    }
+                };
+                let mut prim = true;
+                for l in ales {
+                    if l.contains("ANCHOR:") || l.contains("ANCHOR_END:") { continue; }
+                    if !prim { o.push('\n'); }
+                    o.push_str(l); prim = false;
+                }
+                n.incluziuni_desfacute_d1 += 1;
+            }
+            None => { o.push_str(&rest[..p + z + 2]); }
+        }
+        rest = &rest[p + z + 2..];
+    }
+    o.push_str(rest);
+    o
+}
+
+/// D8: comentariile HTML (`<!-- … -->`, și pe mai multe rânduri) ies, în afara blocurilor de cod cu gard.
+fn scoate_comentarii_md(s: &str) -> String {
+    let mut o = String::with_capacity(s.len());
+    let mut in_gard = false;
+    let mut in_com = false;
+    for l in s.split_inclusive('\n') {
+        let t = l.trim_start();
+        if !in_com && (t.starts_with("```") || t.starts_with("~~~")) { in_gard = !in_gard; o.push_str(l); continue; }
+        if in_gard { o.push_str(l); continue; }
+        let mut rest = l;
+        let mut iesit = String::new();
+        loop {
+            if in_com {
+                match rest.find("-->") { Some(p) => { rest = &rest[p + 3..]; in_com = false; } None => break }
+            } else {
+                match rest.find("<!--") { Some(p) => { iesit.push_str(&rest[..p]); rest = &rest[p + 4..]; in_com = true; } None => { iesit.push_str(rest); break; } }
+            }
+        }
+        // un rând care avea doar un comentariu dispare cu totul (nu lasă un rând gol în plus)
+        if iesit.trim().is_empty() && !l.trim().is_empty() { continue; }
+        if in_com && !iesit.ends_with('\n') { iesit.push('\n'); }
+        o.push_str(&iesit);
+    }
+    o
+}
+
+/// Ca [`din_md`], cu incluziunile desfăcute prin `citeste` (D1b).
+pub fn din_md_cu(intrare: &str, citeste: &dyn Fn(&str) -> Option<String>) -> Doc {
     let mut c = Constructor::default();
     let mut s = intrare.trim_start_matches('\u{feff}');
     let mut titlu = String::new();
@@ -584,7 +673,9 @@ pub fn din_md(intrare: &str) -> Doc {
             s = dupa.find('\n').map(|k| &dupa[k + 1..]).unwrap_or("");
         }
     }
-    let sursa = scoate_sablon(s, &alloc::format!("\n{}\n", SANTINELA_MD), &mut c.numar);
+    let desfacut = desfa_incluziuni(s, citeste, &mut c.numar);
+    let desfacut = scoate_comentarii_md(&desfacut);
+    let sursa = scoate_sablon(&desfacut, &alloc::format!("\n{}\n", SANTINELA_MD), &mut c.numar);
     if !titlu.is_empty() { c.cur.push_str(&titlu); c.titlu = true; c.rupe(); }
     let linii: Vec<&str> = sursa.lines().collect();
     let mut k = 0;
@@ -608,10 +699,13 @@ pub fn din_md(intrare: &str) -> Doc {
             goleste(&mut para, &mut c);
             let gard = &t[..3];
             let w = l.len() - t.len();
+            // D4b: în blocurile `rust`, rândurile ascunse la afișare (`# …`) ies, ca textul să fie cel pe care îl vede cititorul
+            let rust = t[3..].trim_start().starts_with("rust");
             k += 1;
             let mut cod = String::new();
             while k < linii.len() && !linii[k].trim_start().starts_with(gard) {
                 let x = linii[k].trim_end_matches('\r');
+                if rust { let z = x.trim_start(); if z == "#" || z.starts_with("# ") { c.numar.linii_ascunse_d4 += 1; k += 1; continue; } }
                 // conținutul pierde indentarea gardului (blocul e într-un element de listă)
                 let mut taiat = 0;
                 let mut y = x;
@@ -622,7 +716,7 @@ pub fn din_md(intrare: &str) -> Doc {
             c.cur.push_str(&cod); c.cod = true; c.rupe();
             continue;
         }
-        if l.trim().is_empty() { goleste(&mut para, &mut c); k += 1; continue; }
+        if l.trim().is_empty() || t == ">" { goleste(&mut para, &mut c); k += 1; continue; }
         if t == SANTINELA_MD { goleste(&mut para, &mut c); c.imagine = true; c.rupe(); k += 1; continue; }
         if lista && indentat {
             if para.is_empty() || e_element_lista(t) { goleste(&mut para, &mut c); }
@@ -661,7 +755,9 @@ pub fn din_md(intrare: &str) -> Doc {
             if r.trim().is_empty() { if c.imagine { c.rupe(); } k += 1; continue; }
             para.push(t.to_string()); k += 1; continue;
         }
-        para.push(t.trim_start_matches("> ").to_string());
+        // citatul (`>`) pierde semnul; `\` la capăt de rând e doar o rupere de rând
+        let r = t.strip_prefix("> ").or_else(|| t.strip_prefix('>')).unwrap_or(t);
+        para.push(r.trim_end_matches('\\').trim_end().to_string());
         k += 1;
     }
     goleste(&mut para, &mut c);

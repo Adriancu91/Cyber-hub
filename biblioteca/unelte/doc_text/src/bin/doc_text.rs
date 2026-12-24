@@ -1,10 +1,10 @@
-//! `doc_text --iesire <dosar> [--min-cuvinte 200] [--glife <tabel.tsv>] [--sursa <nume>] [--licenta <text>] <fișiere .html/.md>…`
+//! `doc_text --iesire <dosar> [--min-cuvinte 200] [--glife <tabel.tsv>] [--incluziuni <rădăcina depozitului>] [--sursa <nume>] [--licenta <text>] <fișiere .html/.md>…`
 //!
 //! Scrie în `<dosar>`: `texte.jsonl` (un rând pe pagină: `id`, `sursa`, `licenta`, `autori`, `cuvinte`, `text`) și
 //! `numaratori.json` (doar cifre: câte pagini intră, câte ies și de ce, ce a scos fiecare regulă D0–D9).
 //! Doar `numaratori.json` merge în hub; textele rămân lângă date (pe TUF). Fișierele `.md` / `.markdown` se citesc ca
 //! Markdown, restul ca HTML. `id` = calea dată în linia de comandă.
-use doc_text::{din_html, din_md, json_sir, Glife, Numar};
+use doc_text::{din_html, din_md_cu, json_sir, Glife, Numar};
 use std::fs;
 use std::io::Write;
 use std::path::Path;
@@ -17,10 +17,12 @@ fn main() {
     let mut licenta = String::from("de scris");
     let mut glife = Glife::default();
     let mut fisiere = Vec::new();
+    let mut incluziuni: Option<std::path::PathBuf> = None;
     let mut i = 0;
     while i < a.len() {
         match a[i].as_str() {
             "--iesire" => { iesire = a.get(i + 1).cloned(); i += 2; }
+            "--incluziuni" => { incluziuni = a.get(i + 1).and_then(|p| Path::new(p).canonicalize().ok()); i += 2; }
             "--min-cuvinte" => { min_cuv = a.get(i + 1).and_then(|x| x.parse().ok()).unwrap_or(200); i += 2; }
             "--sursa" => { sursa = a.get(i + 1).cloned().unwrap_or_default(); i += 2; }
             "--licenta" => { licenta = a.get(i + 1).cloned().unwrap_or_default(); i += 2; }
@@ -43,7 +45,16 @@ fn main() {
         if std::str::from_utf8(&b).is_err() { octeti_invalizi += 1; }
         let t = String::from_utf8_lossy(&b);
         let md = f.ends_with(".md") || f.ends_with(".markdown");
-        let d = if md { din_md(&t) } else { din_html(&t, &glife) };
+        // D1b: incluziunile se citesc față de dosarul paginii, doar cu `--incluziuni`, și doar dinăuntrul acelui arbore
+        let dosar = Path::new(f).parent().map(|p| p.to_path_buf()).unwrap_or_default();
+        let radacina = incluziuni.clone();
+        let citeste = |cale: &str| -> Option<String> {
+            let r = radacina.as_ref()?;
+            let p = dosar.join(cale).canonicalize().ok()?;
+            if !p.starts_with(r) { return None; }
+            fs::read_to_string(p).ok()
+        };
+        let d = if md { din_md_cu(&t, &citeste) } else { din_html(&t, &glife) };
         tot.aduna(&d.numar);
         let c = d.cuvinte();
         if c < min_cuv { prea_scurte += 1; cuv_scurte += c; continue; }
@@ -55,10 +66,10 @@ fn main() {
     }
     let n = &tot;
     let num = format!(
-        "{{\"sursa\":{},\"fisiere\":{},\"necitite\":{},\"cu_octeti_neutf8\":{},\"pagini_intra\":{},\"pagini_prea_scurte_d9\":{},\"d9_min_cuvinte\":{},\"cuvinte_intra\":{},\"cuvinte_in_paginile_scurte\":{},\"blocuri_cod_in_paginile_care_intra\":{},\"d0_antete\":{},\"d1_actiuni_sablon\":{},\"d1_incluziuni_scoase\":{},\"d1_raw_pastrate\":{},\"d2_regiuni_scoase\":{},\"d2_tabele_scoase\":{},\"d2_epigrafe_scoase\":{},\"d3_entitati_necunoscute\":{},\"d4_blocuri_cod\":{},\"d5_glife\":{},\"d5_imagini_scoase\":{},\"d5_paragrafe_gaura\":{},\"d5_paragrafe_langa_loc_scos\":{},\"d5_cuvinte_langa_loc_scos\":{},\"d6_semne_note\":{},\"d8_imagini_md\":{}}}\n",
+        "{{\"sursa\":{},\"fisiere\":{},\"necitite\":{},\"cu_octeti_neutf8\":{},\"pagini_intra\":{},\"pagini_prea_scurte_d9\":{},\"d9_min_cuvinte\":{},\"cuvinte_intra\":{},\"cuvinte_in_paginile_scurte\":{},\"blocuri_cod_in_paginile_care_intra\":{},\"d0_antete\":{},\"d1_actiuni_sablon\":{},\"d1_incluziuni_scoase\":{},\"d1_raw_pastrate\":{},\"d2_regiuni_scoase\":{},\"d2_tabele_scoase\":{},\"d2_epigrafe_scoase\":{},\"d3_entitati_necunoscute\":{},\"d4_blocuri_cod\":{},\"d4b_linii_ascunse_scoase\":{},\"d1b_incluziuni_desfacute\":{},\"d5_glife\":{},\"d5_imagini_scoase\":{},\"d5_paragrafe_gaura\":{},\"d5_paragrafe_langa_loc_scos\":{},\"d5_cuvinte_langa_loc_scos\":{},\"d6_semne_note\":{},\"d8_imagini_md\":{}}}\n",
         json_sir(&sursa), fisiere.len(), necitite, octeti_invalizi, intra, prea_scurte, min_cuv, cuv_intra, cuv_scurte, blocuri_cod,
         n.antet_d0, n.actiuni_sablon_d1, n.incluziuni_scoase_d1, n.raw_pastrate_d1, n.regiuni_scoase_d2, n.tabele_scoase_d2, n.epigrafe_scoase_d2,
-        n.entitati_necunoscute_d3, n.blocuri_cod_d4, n.glife_d5, n.imagini_scoase_d5, n.paragrafe_gaura_d5, n.paragrafe_langa_scos_d5, n.cuvinte_langa_scos_d5,
+        n.entitati_necunoscute_d3, n.blocuri_cod_d4, n.linii_ascunse_d4, n.incluziuni_desfacute_d1, n.glife_d5, n.imagini_scoase_d5, n.paragrafe_gaura_d5, n.paragrafe_langa_scos_d5, n.cuvinte_langa_scos_d5,
         n.semne_note_d6, n.imagini_md_d8);
     fs::write(Path::new(&iesire).join("numaratori.json"), &num).expect("numaratori.json");
     print!("{num}");
