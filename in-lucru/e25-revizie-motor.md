@@ -1,1 +1,1 @@
-ocupat · început 2026-12-24 12:33 · sarcina: nota 11:42 (M1-BLOCAT.md, NOAPTEA-A2 candidatul/coada) · estimat gata: 13:40
+liber · terminat 2026-12-24 12:41 · următorul pas: NOAPTEA-A2 partea 2 după Q-25/Q-26; memoria după reluarea M-1

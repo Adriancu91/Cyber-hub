@@ -94,7 +94,9 @@
 
 ## Perechea (a) — ce se schimbă (nota centrului 10:10)
 **B = modelul nopții 1 (`98c154eb041814773893…899208a7`) mărit la 16 × 768, pe `ferestre.bin` al lui A2 (`a9e175fd0adb64c3…8192cb1`), comparat cu A2.**
-1. **Verificarea 3 are acum un model sigur: raportul listei lui A2.** A2 (Q-26) rulează pe `cand-801n` (`D:\VERSIUNE` = `1017dd3`, `placa/COADA.md` 10:15), care conține P6-599
+> **Îndreptare 24 dec 12:45 (nota centrului 11:42):** A2 rulează ca **Q-25 pe `cand-801k`**, fără P6-599, deci raportul lui A2 **nu** are coada „; date ferestre …”. Verificarea 3 a lui B se face față de sumele din `SHA256SUMS` al lui S230 (`ferestre.bin` `a9e175fd…`, `index.json` `fb5501ec…`), verificate de A2 la `copiaza-pachet`. Detaliile: `NOAPTEA-A2.md` § „Îndreptarea din 12:45”. Unde scrie mai jos „Q-26 … Q-28 ale lui A2”, se citește „Q-25 (antrenarea) și Q-26 (notarea)”.
+
+1. **Verificarea 3 are acum un model sigur: raportul listei lui A2.** *(depășit, vezi îndreptarea)* A2 (Q-26) rulează pe `cand-801n` (`D:\VERSIUNE` = `1017dd3`, `placa/COADA.md` 10:15), care conține P6-599
    (`8be0404`, înaintea lui `1017dd3` în istoria OS). Deci rândul „#513: semnatura punctelor de control: …” din raportul listei Q-26 se va termina deja în
    „`; date ferestre a9e175fd… index fb5501ec…`” (probabil: codul `gpu_i14.rs:18001-18012` citit o dată pentru A2; la A lipsea, `cand-801k`). **La B, coada semnăturii,
    de la „; date ferestre” până la capăt, trebuie să fie la caracter cea a lui A2.** Restul semnăturii diferă, cum e firesc (straturi 16, lot 3 x 128, adunare 8).

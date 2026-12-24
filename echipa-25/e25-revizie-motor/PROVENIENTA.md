@@ -80,3 +80,10 @@ Doar citire și socoteli. Nu am scris și nu am copiat cod. Nu am folosit nicio 
 - **Cyber-GPU** (citire): `git diff f4cc9ec 253b531` (`grad_accum.rs`, `q8_step.rs`: doar adăugiri).
 - **Rapoarte** (hub): `rezultate/os-automat/2026-12-24/ciclu-auto-20261224-0007.txt` (r. 288-344), `…-0324.txt` (r. 342, 2102-2150), `ciclu-20261224-0325.txt` (r. 25-32);
   `2026-12-23/ciclu-auto-20261223-0757.txt` (pasul 1 al lui K-C1). Socotelile (pașii nevăzutelor, minutul lor, partea văzută): Python, scrise în fișier.
+
+## `M1-BLOCAT.md` și îndreptarea lui `NOAPTEA-A2.md` (24 dec, 12:35–12:45, sesiunea 8)
+- **OS** (citire, `Adriancu91/cyber-universe` la `1017dd39`): `kernel/src/shell/auto.rs` (progress, ceasul, board_start), `drivers/gpu_i14.rs` (state_ram_probe / state_ram_run, apelurile progress și set_routine),
+  `gpu_i10.rs`, `gpu_i11.rs` (așteptarea), `gpu_i6.rs` (jurnalul pe loc), `net/telecomanda.rs`, `gfx/console.rs`, `gfx/framebuffer.rs`, `sched/mod.rs`; istoria `git log 36dee321..1017dd39`.
+- **Cyber-GPU** (citire, `253b531`): `crates/nvidia-ga104/src/vram_window.rs`, `train_step.rs` (batch_uploads).
+- **Hub:** `rezultate/os-automat/2026-12-24/ciclu-20261224-1144.txt`, `ciclu-20261224-1149.txt`, `agent-20261224.txt`, `gpu-jurnal-594.txt` (distanța dintre rânduri, socotită cu awk), `gpu-jurnal-596.txt`;
+  `placa/coada-os.md`, `placa/coada-os-stare.md`, `placa/coada-os-amanate.md`.
