@@ -4,6 +4,22 @@ Scris de `laborator-tuf/ci/nota-rosu.sh` la fiecare rulare roșie a lui `main` (
 
 <!-- note -->
 
+## 2026-12-24 06:30 · `3c98c06` · picat:  antrenare-copiaza-pachet kronos-gpu-argmax-top-d2 navigator-public  
+- `antrenare-copiaza-pachet`:
+  - - MOTIV: timp depasit, oprit dupa 687s; texte gasite 23 din 29; ultimul rand: 'cyber> antrena'; liniste pe serial 614s; QEMU a avut 6s de procesor; incarcarea 1.0 pe 16 nuclee
+  - - lipseste textul: 'antrenare copiaza-pachet: PACHETUL CERUT NU E PE DISC: s1; pe disc nu e niciun pachet intreg'
+  - - lipseste textul: 'antrenare pachet: proba: TRECE'
+  - - lipseste textul: 'antrenare copiaza-pachet: sursa /usb/antrenare/pachete/s1: 4 fisiere in SHA256SUMS'
+- `kronos-gpu-argmax-top-d2`:
+  - - MOTIV: timp depasit, oprit dupa 658s; texte gasite 14 din 17; ultimul rand: 'cyber> gpu argmax-'; liniste pe serial 614s; QEMU a avut 19s de procesor; incarcarea 1.0 pe 16 nuclee
+  - - lipseste textul: 'gpu argmax-sim: oprita'
+  - - lipseste textul: 'gpu dieta-sim: oprita'
+  - - lipseste textul: 'TEST READY'
+- `navigator-public`:
+  - - MOTIV: timp depasit, oprit dupa 1418s; texte gasite 12 din 14; ultimul rand: '[ 370.470] INFO  mem_map: 6912 KiB la 0x1000a2800000 (3 pagini de 2 MiB, 192 de 4 KiB)'; liniste pe serial 1036s; QEMU a avut 29s de procesor; incarcarea 0.2 pe 16 nuclee
+  - - lipseste textul: 'NAVIGATOR-PUBLIC: captura'
+  - - lipseste textul: 'test: navigator-public OK'
+
 ## 2026-12-24 01:44 · `ca4b498` · picat:  kronos-gpu-antrenare-513-coada-pf kronos-gpu-antrenare-513-treapta-lansare kronos-gpu-antrenare-513-v9-nt-plin kronos-gpu-antrenare-513-bucati-fereastra kronos-gpu-antrenare-513-v9-plin kronos-gpu-antrenare-513-dw-lat kronos-gpu-antrenare-513-100k kronos-gpu gpu-viteza-1800 kronos-gpu-mm-tc128-v4 punte kronos-gpu-bariera kronos-gpu-strica kronos-gpu-argmax-top kronos-kgr  
 - **Nota laboratorului (24 dec 01:50): 13 din cele 15 NU sunt roșii adevărate.** Au stat înghețate (SIGSTOP), iar ceasul lor a mers mai departe. Sunt trei înghețări: 22:34–23:17, când bancul aștepta candidatul (cele 7 `kronos-gpu-antrenare-513-*`, cu liniște 2600–6300 s); 23:53–00:05, după prima trecere pe baterie (`kronos-gpu`, `gpu-viteza-1800`, `kronos-gpu-mm-tc128-v4`, `punte`, cu liniște ~710–740 s); 00:08–00:15, în modul de supraviețuire (`kronos-gpu-bariera`, `kronos-gpu-strica`, cu liniște 378 s). **Nesigure, de urmărit la trecerea `3c98c06`:** `kronos-gpu-argmax-top` (fără liniște, încărcarea 6,4) și `kronos-kgr` (panică a temporizatorului: 130–165 de întreruperi pe secundă). Aceasta din urmă poate fi și efectul reluării unei mașini QEMU înghețate, care își recuperează ceasul.
 - `kronos-gpu-antrenare-513-coada-pf`:
