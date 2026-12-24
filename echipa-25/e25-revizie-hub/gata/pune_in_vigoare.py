@@ -19,8 +19,8 @@ B = lambda s: len(s.encode('utf-8'))
 RANDURI = {
     'C-205': (
         "- în vigoare: (rândul scris de centru pe 24 dec; notele vechi sunt în arhivă) "
-        "**Mărirea:** la 16 × 768 din modelul antrenat; comparația mărit / nemărit după regula S222 "
-        "(B câștigă dacă româna_B ≤ româna_A − 0,005 și N1_B ≤ N1_A − 0,01, cu paza N2 / N4 / `examen_bpb`); "
+        "**Mărirea:** la 16 × 768 din modelul antrenat; comparația mărit / nemărit după regula scrisă de Kronos "
+        "în pre-înregistrarea S222 (depozitul Kronos, `docs/preinregistrari/2026-12-23_marire_16x768.md`; pragurile se citesc acolo); "
         "peste 16 × 768, alt „da” (`DECIZII.md` 23 dec 10:40, nota 10:40). "
         "**Startul B = varianta (a):** modelul nopții 1 (`98c154eb…`) mărit, pe `ferestre.bin` S230, comparat cu A2; "
         "comparația o scrie Kronos înainte de capătul lui A2 (`DECIZII.md` 24 dec 09:36, nota 09:36). "
