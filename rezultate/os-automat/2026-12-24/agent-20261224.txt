@@ -597,3 +597,28 @@ Memorie: aproximativ 128 GB libera, aproximativ 55 MB folosita. Pasi, viteza, pi
 Reteaua merge pe cablu la 100 Mb/s si are adresa luata automat. Discurile (NVMe 512 GB, SSD Kingston 240 GB) si stick-ul USB sunt montate.
 Nu apar erori sau avertismente. La placa de retea, un pas de pornire („LAN_INIT_DONE”) nu a venit, dar legatura functioneaza. Cititorul de carduri e gol si a fost sarit, ceea ce nu e o problema.
 
+2026-12-24 18:54 tura 6
+- **Ce ruleaza:** lista automata e la pasul 2 din 3, testul de placa video (memoria RAM si VRAM). Nu e terminat inca. Raportul se scrie in `/usb/auto/raport-20261224-1843.txt`. Nu ruleaza nicio alta lucrare.
+- **Memorie:** aproximativ 124 GiB libere si 3,7 GiB folosite. Din spatiul intern rezervat (heap) se folosesc cam 0,7 GiB din 2,5 GiB.
+- **Pasi, viteza, pierderi, temperatura:** nu apar in datele primite.
+- **Retea:** conectata la 100 Mb/s, cu 779 pachete trimise si 1099 primite. Calculatorul e pornit de aproximativ 11 minute.
+- **Jurnal:** apar doar mesaje informative ale placii video, aceleasi operatii repetate cam o data pe secunda. Nu exista erori sau avertismente.
+
+2026-12-24 19:05 tura 11
+**Acum ruleaza:** lista automata, pasul 2 din 3, testul memoriei placii video (`test-placa --ram-vram --stare-ram`). Calculatorul e pornit de aproximativ 21,5 minute.
+
+**Antrenare:** nu ruleaza nicio lucrare, deci nu exista pasi, viteza sau pierderi. Temperatura nu apare in date.
+
+**Memorie:** libera aproximativ 124 GiB, folosita aproximativ 3,7 GiB. Din rezerva interna a sistemului e ocupata cam o patrime (aproximativ 0,7 din 2,5 GiB).
+
+**Retea:** conectata la 100 Mb/s, 1263 pachete trimise si 1879 primite.
+
+**Abateri:** niciuna. Jurnalul contine doar mesaje normale (INFO), cu scrieri repetate in placa video. Testul 2/3 inca ruleaza, iar raportul se scrie in `/usb/auto/raport-20261224-1843.txt`.
+
+2026-12-24 19:16 tura 16
+- **Ce ruleaza:** lista automata e la pasul 2 din 3, testul memoriei placii video (test-placa --ram-vram --stare-ram). Raportul se scrie in /usb/auto/raport-20261224-1843.txt. Nicio alta lucrare nu ruleaza.
+- **Ce arata jurnalul:** in ultima secunda, placa video primeste aceleasi scrieri care se repeta. Toate randurile sunt informative, fara erori sau avertismente. Apare des nota „C-55 gpu lant: fereastra cu Adrian (P6-42)”.
+- **Memoria:** libera aprox. 124 GiB, folosita aprox. 3,7 GiB. Memoria interna a sistemului e la aprox. 694 MiB din 2,5 GiB.
+- **Calculatorul:** pornit de aprox. 32 de minute. Reteaua e conectata la 100 Mb/s.
+- **Lipsesc din date:** pasi, viteza, pierderi si temperatura nu apar acum. Testul nu e terminat inca (pasul 2/3 e in lucru).
+
