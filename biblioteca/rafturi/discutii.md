@@ -153,6 +153,33 @@ program (SCOT 2, GREȘIT 1). Socotit: **~25 / 30 după program** (SOCOTIT, ca la
 aprobarea e a lui Adrian); (2) programul de curățare în Rust (regulile R1–R9, F1–F15, cu `NUME`), cu martorul Python
 alături; (3) cititorii, întreg (cum scrie la §4); (4) **proba a patra**, pe 10 pagini noi (sămânța 20261228), după cititori.
 
+## 3e. Programul de curățare în Rust: `unelte/curata_refdesk/` (25 dec, 01:36–01:55)
+**Ce e:** pasul (2) de la §3d. Rust, biblioteca `no_std + alloc`, fără dependențe; programul cu `std` doar citește și scrie
+fișiere. Face **exact** ce face martorul `curata_proba3.py` + `curata_proba4.py`: regulile R1–R9, F1–F15, R10 și `NUME`
+(numele din semnăturile paginii înlocuite cu `<NUME>` în tot firul; F14 pentru semnăturile de mână). Ca să nu rescriu
+regulile de mână (și să greșesc), am scris un **motor mic de expresii regulate** (`src/re.rs`), cu înțelesul celor din
+Python: aceeași ordine de încercare, clasele `\w \d \s` după aceleași tabele Unicode, și `html.unescape` după lista
+de entități HTML5 (tabelele în `src/tabele.rs`, generate din Python de `gen/tabele.py` — doar date). Nimic din textul
+oamenilor nu e rescris: se scoate doar marcaj, semnături, nume, citate lungi.
+**Comparația cu martorul, fir cu fir** (`tests/compara.sh`; același text, aceleași motive, aceleași numărători — MĂSURAT):
+- cele 29 de pagini ale probelor 1–3: **174 de fire, 174 la fel, 0 diferite**;
+- 60 de pagini noi, alese la întâmplare doar pentru comparație (sămânța 20261230, fără cele 29; martorul
+  `retete/discutii-en/martor/refdesk_alege_paritate.py`; **necitite, nu sunt o probă**): **263 de fire, 263 la fel, 0 diferite**.
+  **Proba a patra (§3d) le lasă deoparte și pe acestea**, ca să fie pagini pe care nu le-a văzut niciun program de-al meu.
+**Testele:** 10 (`cargo test`): 3 de comparație cu Python generate de `gen/teste_re.py` (26 de înlocuiri, 5 potriviri
+întregi, 3 șiruri cu entități), 4 pe fire mici inventate, plus proba de la capăt la capăt `tests/proba/ruleaza.sh`
+(2 pagini inventate de mine pentru test, cu rezultatul scos de martor).
+**Viteza (MĂSURAT aici):** 89 de pagini în 1,35 s (martorul Python: ~2,5 s doar pe 29) → toate cele 36.172 de pagini în
+**~9 minute** pe un procesor ca al sesiunii (SOCOTIT).
+**Ce trece, pe cele 60 de pagini alese la întâmplare (MĂSURAT; doar numere):** 263 de fire → **213 trec** (81 %),
+91.760 de cuvinte; oprite: 24 fără răspuns lung, 6 cu un singur vorbitor, 7 rupte, 7 medicale, 4 mutate la medicină,
+7 adulți/jigniri, 4 cu o adresă IP rămasă. **Socotit pe toată arhiva până în 2022: ~128.000 de fire, ~55 de milioane
+de cuvinte** (SOCOTIT din 60 de pagini; cifra adevărată o dă rularea pe TUF).
+**De știut despre R10 (o adresă IP rămasă → firul afară):** din cele 4 fire oprite așa pe cele 60 de pagini, 2 aveau
+adresa unui om (semnături de mână), 2 doar numere tehnice (adresele unor servere publice de nume, într-o explicație
+despre rețele, și un număr de versiune de program, de forma `2.0.0.20`). Regula rămâne aspră cum e (date despre oameni,
+punctul 2); dacă se vor pierde prea multe fire de la Computing, o îndreptare ar fi de întrebat centrul.
+
 ## 4. Ordinea în care le-aș aduce și ce se citește întreg
 1. **Lista `EC-1` peste scoaterea Laboratorului (2.1)** — nimic de adus.
 2. **PEP-urile (D3)**, după ce `e25-pachete` are cititor pentru `.rst` (sunt mici: le pot citi și cititorii întregi).

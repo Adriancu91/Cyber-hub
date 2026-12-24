@@ -42,3 +42,21 @@ F1–F15, `NUME`) vine într-un program Rust separat, apoi cititorii, apoi proba
 ## Ce nu face rețeta
 Nu curăță și nu pune nimic pe raft. Paginile brute au semnături, nume de utilizator și adrese IP: rămân doar pe TUF,
 până trec prin programul de curățare și prin cititori (Î2, Î10, Î15).
+
+## Pasul 2, după aducere: curățarea pe TUF (programul `unelte/curata_refdesk/`, 25 dec, 01:55)
+Fără nicio descărcare: programul nostru peste `refdesk-2022.jsonl` adus la pasul 1. Rândurile trebuie să aibă câmpurile
+**`titlu`** (ex. `Wikipedia:Reference desk/Archives/Science/2006 August 12`) și **`text`** = conținutul lui `<text>`
+**exact cum e în XML** (cu `&lt;`, `&amp;` … neschimbate: programul le desface de două ori, ca martorul).
+```
+cd biblioteca/unelte/curata_refdesk && cargo build --release && tests/proba/ruleaza.sh
+nice -n 19 ./target/release/curata_refdesk --pagini <biblioteca-kronos>/refdesk-2022.jsonl --iesire <biblioteca-kronos>/refdesk-curat
+```
+- **Ieșirea (pe TUF, nu în hub):** `fire.jsonl` (firele care trec: pagina, secțiunea, titlul, textul curățat, câte nume
+  înlocuite), `oprite.tsv` (pagina, secțiunea, motivele — fără text), `numaratori.json` (doar numere: pe motive și pe birouri).
+- **Timpul:** ~9 minute pentru 36.172 de pagini (SOCOTIT din 89 de pagini măsurate aici); un singur fir de procesor.
+- **Cum se verifică:** `numaratori.json` are `"pagini": 36172` și `"randuri_stricate": 0`; în hub vine doar
+  `numaratori.json`, ca `biblioteca/manifeste/refdesk-2022-curat.json`. Așteptat (SOCOTIT din 60 de pagini la întâmplare,
+  `rafturi/discutii.md` §3e): ~81 % din fire trec, ~55 de milioane de cuvinte; sub 60 % sau peste 95 % → mă uit la reguli
+  înainte de cititori.
+- **Ce urmează pe TUF:** cititorii, întreg, pe `fire.jsonl` (foaia `CITITOR.md`), apoi proba a patra (§3d, fără cele 89 de
+  pagini deja văzute de programele mele).

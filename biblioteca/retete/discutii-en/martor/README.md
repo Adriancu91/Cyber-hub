@@ -19,3 +19,7 @@ Rezultatele: `biblioteca/rafturi/discutii.md`.
 - `refdesk_aduce_titluri.py` (25 dec) — aduce paginile date pe nume (cele 10 ale probei a treia), bucata bz2 a fiecăreia.
 - `curata_proba4.py` (25 dec) — `curata_proba3.py` + îndreptările F10–F15 (după Î30). Rulare:
   `python3 -I curata_proba4.py <pagini.json> <proba.json> [sămânța]`. Rezultatele: `rafturi/discutii.md` §3d.
+- `toate_martor.py` (25 dec) — trece **toate** firele prin `curata_proba3` + `curata_proba4` și le scrie pe rând, cu
+  motivele, pentru comparația cu programul Rust (`unelte/curata_refdesk/tests/compara.sh`).
+- `refdesk_alege_paritate.py` (25 dec) — alege N pagini la întâmplare (o sămânță, cu excluderi) pentru comparație și le
+  aduce bucata bz2; pagini necitite, nu sunt o probă. Folosit cu sămânța 20261230, N = 60.
