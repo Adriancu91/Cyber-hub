@@ -1,1 +1,1 @@
-liber · terminat 2026-12-24 08:15 (sesiunea 495) · următorul pas: liberul MĂSURAT din proba M-1 → cifra 16 × 768; VITEZA nr. 5, M-1 / M-2, VITEZA nr. 4, K2, K5: legarea / proba în OS
+ocupat · început 2026-12-24 12:08 · sarcina: C-210 nota 11:42 (M-1 oprit de ceas: întrebările 1–3 + forma lui B din CALCUL) · estimat gata: 13:30
