@@ -41,8 +41,8 @@ fn pad8(n: usize) -> usize {
 /// Ferestrele văzute: începuturile (sortate) și lungimea lor.
 #[derive(Clone, Debug)]
 pub struct Vederi {
-    inc: Vec<u64>,
-    l: u64,
+    pub(crate) inc: Vec<u64>,
+    pub(crate) l: u64,
 }
 
 impl Vederi {
@@ -76,7 +76,7 @@ impl Vederi {
     }
 
     /// Câte ferestre încep la cel mult x (x poate fi negativ).
-    fn pana_la(&self, x: i64) -> u64 {
+    pub(crate) fn pana_la(&self, x: i64) -> u64 {
         if x < 0 {
             return 0;
         }

@@ -631,3 +631,21 @@ din uneltele obișnuite ale sistemului (`bzip2` 1.0.8, `xml.etree` din Python 3.
 - 60 din 86 de fire (70 %) cu un răspuns de peste 20 de cuvinte (prezisesem 55–65), 47 până în 2022 (45–50); mediana unui
   răspuns 30 de cuvinte (25–35), p90 124 (~100, ceva mai mult); mediana unei întrebări 30 (prezisesem ~40: întrebările sunt
   mai scurte decât credeam). Proba de mână (4 fire): toate numerele cum le socotisem.
+
+## Runda a treisprezecea (nota centrului 24 dec 12:57) — scrisă ÎNAINTE de cod și de cifre, 24 dec 13:15
+- **(1) `numara_pachet --taiat <regula>`: tabelul tăiat `MEMNUMv2` direct din pachet, fără felii.** Cum: o trecere de
+  pregătire (unigramele și câte intrări are fiecare „ultim simbol al contextului”), apoi șirul împărțit pe **intervale ale
+  ultimului simbol din context** (cel mai nou), cât să încapă într-un buget de RAM dat; pentru fiecare interval, o trecere
+  peste șir care adună doar perechile lui, le sortează, le adună și le taie. Contextul, părintele lui și toți copiii lui au
+  același ultim simbol, deci tăierea „văzut o dată” (care cere totalul din tot pachetul) și tabloul `fii` se fac complet într-un
+  interval. Tablourile ies în ordine, pe disc, și se lipesc la sfârșit, cu SHA-256 socotit din mers.
+  **Prag (test):** pe pachetele mici ale probelor (cele 6 ale uneltei Kronos + șiruri scrise de mine), fișierul identic la
+  octet cu `numarari::uneste(felii, taieri)` pentru tăierile `-`, `s3`, `t`, `s3,t`, `s2,t`, `p8`, `s3,p8,t`, cu și fără
+  margine, cu 1 interval și cu multe. Ce cred: identic după 0–2 reparații (cel mai probabil la `fii` sau la nivelurile goale).
+- **(1′) Măsura pe cei 14.150.711 simboluri** (aceeași bucată ca MASURA-NUMARA.md, 15.204.972 de vederi), tăierea `s3,t`
+  (a34 + b) și `s2,t` (a234 + b). Ce cred: **6,5–8,5 octeți pe vedere** la `s3,t` și **5–6,5** la `s2,t` (V = 16.384 are mai
+  multe contexte decât SIM-T cu 4.096); timpul **0,5–1 µs pe vedere** (sortarea domină; plus o trecere peste șir pe interval);
+  RAM de vârf ≈ bugetul + ~50 MB (nu tabelul: tabelul iese pe disc); discul ≈ de 2 ori tabelul în timpul lipirii, apoi
+  tabelul. Același fișier la octet cu 1 interval și cu 8+ intervale, și cu unirea feliilor din runda 12.
+- **Socoteala pentru 1,45 miliarde de vederi (SOCOTIT, nu măsurat):** tabelul `s3,t` ~3–8 octeți pe vedere → 4–12 GB pe disc;
+  15–35 de minute pe un fir cu un buget de 2 GB (~40 de treceri peste șir); fără cele 26–35 GB de felii.
