@@ -323,3 +323,35 @@ Oprirea de urgenta e activa.
 
 **Jurnalul:** contine doar mesaje informative de la placa video, care se repeta in acelasi ciclu, fara erori sau avertismente. Testul nu s-a terminat inca, asa ca rezultatul lui nu se cunoaste.
 
+2026-12-24 11:11 tura 21
+**Acum ruleaza** testul automat de placa video (memoria RAM si VRAM), pasul 1 din 1. Inca nu s-a terminat, raportul se scrie in /usb/auto/raport-20261224-1029.txt.
+
+**Calculatorul** e pornit de aproximativ 53 de minute. Memorie libera: circa 124 GB, folosita circa 3,7 GB.
+
+**Lucrari:** nu e pornita niciuna, deci nu exista pasi, viteza sau pierderi de raportat. Temperatura nu apare in date.
+
+**Reteaua** functioneaza la 100 Mb/s (4499 pachete trimise, 6017 primite).
+
+**Jurnalul** contine doar mesaje obisnuite: placa video repeta aceleasi operatii, fara erori sau avertismente.
+
+2026-12-24 11:22 tura 26
+**Acum ruleaza:** testul automat al placii video (memorie RAM/VRAM), pornit ca [1/1] in lista automata, inca neterminat. Nu e nicio lucrare de antrenare activa, deci nu exista pasi, viteza sau pierderi.
+
+**Calculatorul:** pornit de aproximativ 63 de minute. Memorie libera circa 124 GB, folosita circa 3,7 GB (din care zona de lucru a sistemului circa 0,7 GB din 2,5 GB). Temperatura nu apare in date.
+
+**Retea:** legatura functioneaza la 100 Mb/s; 5007 pachete trimise, 6795 primite.
+
+**Jurnal:** doar mesaje normale de la placa video, aceleasi operatii repetate. Nu apar erori sau avertismente.
+
+2026-12-24 11:56 tura 1 ABATERE
+**Ce ruleaza:** lista automata e in lucru, la pasul 3 din 6: un test pe placa de 170.000 de pasi. Nu am primit inca pasi facuti, viteza, pierderi sau temperatura. Jurnalul a notat la 327 s ca o lista anterioara s-a terminat, deci aceasta pare pornita dupa aceea. Nu exista alte lucrari in asteptare.
+
+**Calculator:** pornit de aproximativ 12 minute. Memorie folosita aproximativ 212 MiB, libera aproximativ 127 GiB (heap 43.760 din 189.396 KiB). Reteaua merge la 100 Mb/s.
+
+**Abateri:**
+- Legatura securizata cu telecomanda (releul) este refuzata (TLS refuzat) de 7 ori la rand. Urmatoarea incercare era programata in 300 s.
+- O actualizare (firul 28, la 304 s) s-a oprit cu cod de eroare 1.
+- Ciclul de test Q-24 s-a incheiat (1 rulat, 0 refuzate), dar nu a pornit niciun test pe placa. Ciclul Q-25, pornit la 639 s, nu are inca rezultat.
+  abatere: [ 160.800] WARN  telecomanda: releu: TLS refuzat: Io; refac in 160 s (incercarea 6)
+  abatere: [ 321.290] WARN  telecomanda: releu: TLS refuzat: Io; refac in 300 s (incercarea 7)
+
