@@ -71,3 +71,8 @@ deci citirea rămâne pe modelul tare; sita de program a trecut (29 / 30).
 **De la Laborator (20:40):** desfacerea de acum pierde tabelele și valorile din șabloane (articole „Listă de …” rămase
 schelet); până repară `e25-pachete`, articolele-schelet stau deoparte (regula `SCHELET`). La articole citirea păstrează
 79 %, 17 % cu semn, 4–6 % scoase.
+
+## 2026-12-24 21:00 — Adrian a hotărât doza de la Î23
+| # | ce s-a întrebat | hotărârea | ce urmează pentru mine |
+|---|---|---|---|
+| Î23 (doza) | cât din raftul „discuții despre Wikipedia” intră în seturile de conversație | **Adrian, 20:59: „da propunerea de 10%”** (`DECIZII.md`, 24 dec 21:00) → **cel mult 10 % din simbolurile unui set de conversație**, și doar firele care trec sita `sita_intern` | la fișa fiecărui set de conversație (B9): partea „discuții despre Wikipedia” socotită în simboluri, ≤ 10 % |

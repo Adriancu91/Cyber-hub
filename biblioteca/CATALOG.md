@@ -207,3 +207,17 @@ Fiecare pagină de licență de mai jos am deschis-o eu în această tură; „D
 | 2.10 | **MultiWOZ** | ~10.000 de dialoguri de turism între doi oameni | d | en | **DE RECITIT** (pagina lor e pe GitHub; copia de pe Hugging Face e a altcuiva) | nemăsurat | JSON | nu se știe | de recitit |
 | 9.8 | **ParlaMint-GB** (CLARIN.SI, ParlaMint 5.0) | dezbaterile Parlamentului britanic | d | en | CC BY 4.0 (`hdl.handle.net/11356/2004`) | 520,04 MB (SCRIS DE SURSĂ) | TEI XML în `.tgz` | varianta „tradusă automat” a altor țări: **niciodată** | **Î27**; ParlaMint-RO lipsește din 5.0 |
 | 2.11 | **Teatrul din Wikisource RO** (B3: 28 de piese) | dialog scris de oameni, în română, domeniu public | d | ro | ca Wikisource RO (B3) | în arhiva de pe TUF | — | nu | deja pe raftul B3; de socotit și la conversație (Adrian) |
+
+## Pasul B6 — manualele libere: științe, business, medicină, mecanică (24 dec, 21:36–23:00; pe larg în `rafturi/manuale.md`)
+Fiecare pagină de licență am deschis-o în această tură (de mine din terminal sau prin cititor; scris la fiecare în fișă).
+| # | sursa | treapta | limba | licența (citită 24 dec) | mărimea | starea |
+|---|---|---|---|---|---|---|
+| 6.3 | **Light and Matter** (B. Crowell), 10 cărți de fizică | 6, 10 | en | CC BY-SA 3.0 (pagina de drepturi a cărții, rev. 2020), fără fotografiile altora; arhiva surselor CC BY-SA 4.0 | surse 230.187.504 o., SHA-1 `4abc1211…` (S) | de propus pentru TUF (punctul 7) |
+| 10.7 | **Lessons In Industrial Instrumentation** (T. Kuphaldt) 3.01 | 10 | en | CC BY 4.0 (`ibiblio.org/kuphaldt/socratic/sinst/`) | surse 306.863.538 o., din 4 ian 2019 (M) | de propus pentru TUF (punctul 7) |
+| 10.8 | **ModEL** (T. Kuphaldt), 196 de module de electrotehnică | 6, 10 | en | CC BY 4.0 (`ibiblio.org/kuphaldt/socratic/model/`) | 3.617.945.600 o. (M); ~1,5 mil. cuvinte (≈) | proba 22/30 → reguli R0–R4; **Î28** (26/30 schimbate după 2023) |
+| 10.9 | **Mechanics Map** (J. Moore) | 6, 10 | en | CC BY-SA 4.0 pe copia Pressbooks; „Share-alike” fără versiune pe site-ul nou | nemăsurat | `robots.txt` DE RECITIT |
+| 10.10 | **Open RN**, 14 cărți de asistență medicală (2021–2025) | 10 | en | CC BY 4.0, cu excepții pe pagină | nemăsurat | **Î29**; `robots.txt` DE RECITIT |
+| — | **Open Textbook Library** (catalogul a 2.061 de manuale, cu licența fiecăruia) | harta | en | catalogul: CC BY 4.0 (`license.xml`) | 207 pagini de listă (M); `Crawl-delay: 120` | listă de făcut de Laborator (PREDARE) |
+**Respinse la B6** (`NU-SE-POATE.md`): BCcampus (`ai-train=no`), trei manuale NC, Presa Universitară Clujeană („In
+Copyright”). **Manualele digitale ale Republicii Moldova** (`eduresurse.gov.md`): pagina nu s-a deschis → DE RECITIT.
+**În română: niciun manual liber găsit** pentru treptele 6, 9, 10.

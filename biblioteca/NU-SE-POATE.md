@@ -36,6 +36,9 @@ pagina scrisă în `examene/*/SURSE.md`.
 | CulturaX `ro` | nicio licență pe fișă, cere acceptarea condițiilor | `DATE_surse.md` al lui Kronos |
 | OpenLLM-Ro fineweb2-ro, Romanian-BabyLM | fără licență clară pe fișă | după `examene` |
 | proScript, DeScript / InScript | licență nescrisă / pagină necitibilă | după `examene` |
+| **Cărțile de pe BCcampus** (`opentextbc.ca`): „Physical Geology”, „Concepts of Biology – 1st Canadian Edition”, „Project Management – 2nd Edition” ș.a. | cărțile sunt CC BY 4.0, dar `robots.txt` scrie pentru toți roboții `Content-Signal: … ai-train=no` (rezervare după art. 4 al Directivei 2019/790) și oprește ~40 de roboți de AI; nu ocolim prin copii de pe alte site-uri (regula de la Î6). Ce pierdem: geologie, biologie și managementul proiectelor, în engleză | citit 24 dec prin cititor: `opentextbc.ca/robots.txt`, paginile cărților (`rafturi/manuale.md` §3) |
+| **Manualele NC găsite la B6**: „Introductory Chemistry – 1st Canadian Edition” (NC-SA; doar adăugirile lui J. Key sunt CC BY), „Engineering Statics: Open and Interactive” (NC-SA), „Fundamentals of Business” ed. 4 (NC-SA) | „fără folosire comercială” — Kronos poate deveni produs | citit 24 dec prin cititor (`rafturi/manuale.md` §3) |
+| **Presa Universitară Clujeană** (cărți universitare gratuite, în română) | pagina cărții trimite la „In Copyright” (`rightsstatements.org/vocab/InC/1.0/`): gratuit nu înseamnă liber | citit de mine 24 dec: `editura.ubbcluj.ro/index.php/puc/catalog/book/2800` |
 
 ## Nu se pot aduna (deocamdată)
 | sursa | de ce | unde e scris |

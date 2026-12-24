@@ -236,3 +236,28 @@ până hotărăște Adrian. **Recomand (a)+(b)+(c)+(d).**
 Discursuri reale, transcrise de stenografi, oameni publici; dar e **politică** și e engleză britanică de parlament.
 ParlaMint-RO nu există în 5.0. **Propun:** doar catalogat, fără rețetă, până când avem un set „dezbatere și
 argumentare” cerut de Adrian. Varianta „tradusă automat în engleză” a celorlalte țări: niciodată. **Recomand așa.**
+
+## Î28 (părere, punctele 8 și 9) — manualele pe care același autor le-a tot schimbat după 2023 (B6, `rafturi/manuale.md`)
+La Reference desk (Î10) și la lucrările științifice (Î12) s-a hotărât tăietura **31 dec 2022**: după ea, un text poate fi
+scris cu ajutorul unui model fără să o spună. La manuale apare aceeași grijă: **ModEL** (M3, Tony Kuphaldt, CC BY 4.0,
+196 de module) e scris de un singur om din 2016, fiecare modul are „ultima actualizare” și un capitol „Version history”,
+dar în proba mea **26 din 30 de module au fost schimbate după 2023** (doar 4 sunt mai vechi). La fel unele cărți Open RN
+(M5, edițiile 2023–2025). N-am văzut niciun semn de text generat în cele 30 (proba: 0 bănuieli), dar nu am cum dovedi.
+**Variante:** (a) aceeași tăietură ca la Î10/Î12: se ia doar ce are data ultimei schimbări înainte de 2023 (la ModEL,
+~13 % din module, SOCOTIT din probă; restul afară); (b) se caută o copie a arhivei de dinainte de 2023 (de ex. pe
+Internet Archive — n-am putut verifica azi, serverul a răspuns „prea multe cereri”) și se ia aceea, întreagă; (c) se ia
+tot, fiindcă autorul e un om cunoscut care scrie la fel de 20 de ani, cu raftul marcat „schimbat după 2022”, în niciun set
+până nu e citit întreg de cititori. **Recomand (b), cu (a) ca rezervă** dacă nu există copia veche: păstrăm aceeași regulă
+peste tot. Cărțile scrise înainte de 2023 și neschimbate (M1 Crowell, M2 instrumentația lui Kuphaldt, 2019) nu au grija asta.
+
+## Î29 (părere, punctele 3 și 4) — manualele de asistență medicală Open RN (M5)
+CC BY 4.0 (citit prin cititor, pe pagina NCBI a cărții „Nursing Fundamentals” și în prefața „Nursing Advanced Skills”),
+scrise de profesori de nursing; edițiile 2021–2022 trec tăietura de la Î28. **Griji:** (1) sunt sfaturi medicale de
+lucru — doze, medicamente, proceduri — care se învechesc (punctul 4); (2) fiecare carte ia bucăți din alte surse cu
+licența lor („unless otherwise indicated”): cel puțin o figură e CC BY-NC-ND, iar unele capitole sunt luate din alte
+cărți (StatPearls, OpenStax), cu licența scrisă în nota de subsol a paginii; (3) `robots.txt` al site-urilor care le țin
+(Pressbooks, NCBI) nu l-am putut citi din cloud. **Variante:** (a) doar catalogat, ca MedlinePlus (Î11), până la setul de
+medicină al lui Adrian; (b) rețetă acum, cu regulile: doar edițiile ≤ 2022; afară orice pagină cu o notă de subsol NC sau
+ND; afară capitolele de farmacologie și dozaj (cele mai grabnic învechite); anul ediției scris pe raft; citit întreg;
+(c) ca (b), dar și cu farmacologia, etichetată cu anul. **Recomand (a)** acum — medicina are deja hotărârea „set cu set”
+a lui Adrian și nu e la rând înaintea limbii — și **(b)** când vine setul de medicină.
