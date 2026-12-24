@@ -1,0 +1,15 @@
+[package]
+name = "curatare"
+version = "0.1.0"
+edition = "2021"
+description = "Curatarea textelor pentru biblioteca lui Kronos, prin program, dupa reguli scrise (REGULI-CURATARE.md); no_std + alloc"
+license = "MIT"
+publish = false
+
+[dependencies]
+
+[profile.test]
+opt-level = 2
+
+[dev-dependencies]
+pdf_text_r4 = { path = "../pdf_text_r4" }

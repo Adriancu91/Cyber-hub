@@ -112,3 +112,16 @@
   `itemi_r4.jsonl` scriși de `construieste.py` adevărat pe probele inventate 6969; verdictele le dă oracolul meu Python
   (scris separat de crate) cu un model de probă determinist (text mic scris de mine), iar ferestrele și
   `simboluri_notate` al lui Kronos, importat neschimbat. Niciun subiect real; nu sunt date de antrenare și nici examen.
+
+## Runda R7 (24 dec 2026) — `curatare/` (partea 1: diacritice și codări; formatul jurnalului)
+- **Regulile** (`curatare/REGULI-CURATARE.md`): scrise de noi; nu e portarea unui program al altcuiva. Standarde publice:
+  UTF-8 după RFC 3629 (forme prea lungi, surogate, U+10FFFF); compunerea canonică a celor 14 litere după standardul Unicode;
+  formele cu virgulă (U+0218–U+021B) față de cele cu sedilă (U+015E, U+015F, U+0162, U+0163), după standardul Unicode.
+- **`src/tabele_cod.rs`**: generat de `curatare/unelte/gen_tabele_cod.py` din codecurile Python 3.13 (`cp1252`, `cp1250`,
+  `iso8859-2`), care urmează fișierele de potrivire publicate de Unicode; verificat la toți cei 3 × 128 de octeți.
+- **Martorul** (`curatare/martor/curata_martor.py`): scris separat, de noi, după aceleași reguli; oracolul vectorilor.
+- **Vectorii** (`curatare/vectori/`): făcuți de `curatare/unelte/fa_vectori.py` (sămânța 7171; restaurarea 7272) din
+  cuvinte scrise de mână de e25-note (românești și câteva străine), stricate cu codecurile adevărate ale lui Python.
+  Niciun text din surse, nimic din examene; nu sunt date de antrenare.
+- Unelte: Python 3.13.18 (al mediului din cloud), Rust stabil 1.97.0 (doar `core` + `alloc`; `pdf_text_r4::inflate`, tot al
+  nostru, doar în teste, pentru vectorii arhivați).

@@ -210,3 +210,27 @@ două corecte”): vectorii nu aveau astfel de cazuri; am adăugat cazurile `sin
   fel ca `simboluri_notate` adevărat al lui Kronos pe 703 rânduri. Mutații: 9 din 10 la început — `repr(float)` înlocuit cu
   afișarea din Rust a scăpat (pe biții modelului de probă cele două scriu la fel); am adăugat un test cu 7 valori scoase din
   Python (`5.0`, `1e-05`, `1e+16` …) → **10 din 10**. Pragul nu s-a schimbat.
+
+## Runda R7 (1) (24 dec 2026, 17:17, scrisă ÎNAINTE de orice rulare a probelor) — `curatare/` partea 1: diacritice și codări
+- **Proba:** `curatare/unelte/fa_vectori.py` face texte de probă din cuvinte scrise de mine (română + câteva străine: turcă,
+  portugheză, islandeză, franceză, germană, greacă, rusă) și le strică cu codecurile adevărate ale lui Python (UTF-8 citit
+  ca cp1252 / latin1, de două ori, cp1250 citit ca latin1, sedilă, `ã`, forme despărțite NFD, BOM, U+FFFD, semne C1).
+  Oracolul = martorul meu Python (`curatare/martor/curata_martor.py`), scris separat. **Pragul (nu se schimbă):** textul,
+  jurnalul, ambiguele și rezumatul **identice la octet** la toți vectorii (≥ 400); întoarcerea din jurnal dă intrarea la
+  toți; tabelele de codare = codecurile Python la toate cele 3 × 128 de octeți; `cargo test` verde; mutații: cel puțin 9 din 10.
+- **A doua măsură (nu e prag, e cifra pentru `biblioteca`):** din textele românești curate stricate cu un singur fel de
+  greșeală, câte ies înapoi exact. Cred: ~100 % la latin1, sedilă, NFD; ~85–95 % la cp1252 cu `errors="replace"`
+  (ghilimelele ” și semnele cu octetul 0x9D se pierd); ~95 % la cp1250 citit ca latin1 („aș”, „ăș” la 2 litere rămân ambigue).
+- **Ce cred că iese din prima (martor vs crate):** ≥ 97 % identice; greșelile probabile: ordinea cheilor din
+  `ambigue_pe_motiv` (sortare după octeți vs după semne), rândul / coloana după `\n` la poziția 0, scăparea `\u00xx` la
+  semnele de control, a treia trecere UTF-8 (când se păstrează ambiguele).
+- **Rezultatul (scris după rulare):** **594 din 594** identice din prima (peste predicție), apoi la fiecare formă a regulilor
+  (cele de acum: **616 din 616** salvați + **10.000 din 10.000** nesalvați); întoarcerea, tabelele, JSON-ul — toate la fel.
+  Pragul nu s-a schimbat. Mutații: 17 din 22 la început (scăpau: C0 / C1 ca început de secvență, egalitatea „latin2 = UTF-8”,
+  `\u` cu litere mari, literele U+1E00–U+1EFF, „’” la semnele sigure); am întărit **vectorii** (cazuri țintite; plus o probă a
+  lui `sir_json` față de `json.dumps`) → **23 din 24** (cu cele 2 mutații noi), cea scăpată echivalentă (vezi
+  `curatare/REGULI-CURATARE.md`).
+- **A doua măsură, față de ce credeam:** latin1, sedilă, NFD ~100 % (cum credeam); cp1252 cu pierderi 278/300 = 93 % (în
+  interval); cp1250 citit latin1 246/300 = 82 % (sub ce credeam: ~95 %), pentru că „ș” singur, textele scurte și lipiturile
+  rămân ambigue. La prima formă a regulilor cifrele erau mai slabe (de două ori 0/300); le-am îndreptat **regulile**, nu
+  pragul — scris pe larg în `curatare/REGULI-CURATARE.md`, „Istoria regulilor”.

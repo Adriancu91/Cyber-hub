@@ -1,0 +1,47 @@
+//! Programul `curata` cap la cap: fișierele scrise, refuzul unui fișier care nu e UTF-8, `--cod`, `--intoarce`.
+
+use std::process::Command;
+
+fn dosar(n: &str) -> std::path::PathBuf {
+    let d = std::env::temp_dir().join(format!("curatare-test-{}-{}", n, std::process::id()));
+    let _ = std::fs::remove_dir_all(&d);
+    std::fs::create_dir_all(&d).unwrap();
+    d
+}
+
+#[test]
+fn cap_la_cap() {
+    let d = dosar("a");
+    let intrare = "È˜tiinÈ›a ºi ţara\n";
+    std::fs::write(d.join("in.txt"), intrare).unwrap();
+    let p = d.join("iesire");
+    let st = Command::new(env!("CARGO_BIN_EXE_curata")).arg(d.join("in.txt")).arg(&p).status().unwrap();
+    assert_eq!(st.code(), Some(0));
+    let r = curatare::curata(intrare);
+    let citeste = |s: &str| std::fs::read_to_string(format!("{}{}", p.display(), s)).unwrap();
+    assert_eq!(citeste(".txt"), r.text());
+    assert_eq!(citeste(".jurnal.jsonl"), r.jurnal());
+    assert_eq!(citeste(".ambigue.jsonl"), r.ambigue());
+    assert_eq!(citeste(".rezumat.json"), r.rezumat());
+    assert_eq!(r.text(), "Știința și țara\n");
+    let st = Command::new(env!("CARGO_BIN_EXE_curata"))
+        .args(["--intoarce"]).arg(format!("{}.txt", p.display())).arg(format!("{}.jurnal.jsonl", p.display())).arg(d.join("inapoi.txt"))
+        .status().unwrap();
+    assert_eq!(st.code(), Some(0));
+    assert_eq!(std::fs::read_to_string(d.join("inapoi.txt")).unwrap(), intrare);
+}
+
+#[test]
+fn fisier_cp1250() {
+    let d = dosar("b");
+    std::fs::write(d.join("in.txt"), b"\xAAtiin\xFEa \xBAi \xE3\n").unwrap(); // „Ştiinţa şi ă” în cp1250
+    let p = d.join("iesire");
+    let o = Command::new(env!("CARGO_BIN_EXE_curata")).arg(d.join("in.txt")).arg(&p).output().unwrap();
+    assert_eq!(o.status.code(), Some(2));
+    assert!(String::from_utf8_lossy(&o.stderr).contains("nu e UTF-8 valid (octetul 0)"));
+    let st = Command::new(env!("CARGO_BIN_EXE_curata")).arg(d.join("in.txt")).arg(&p).args(["--cod", "cp1250"]).status().unwrap();
+    assert_eq!(st.code(), Some(0));
+    assert_eq!(std::fs::read_to_string(format!("{}.txt", p.display())).unwrap(), "Știința și ă\n");
+    let o = Command::new(env!("CARGO_BIN_EXE_curata")).arg(d.join("in.txt")).arg(&p).args(["--cod", "x"]).output().unwrap();
+    assert_eq!(o.status.code(), Some(2));
+}
