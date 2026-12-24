@@ -37,6 +37,10 @@ pub const MAX_LIST: usize = 500;
 pub trait Store {
     fn clipboard(&mut self) -> String;
     fn set_clipboard(&mut self, text: String);
+    /// The longest text its clipboard takes, in bytes. A longer one is refused before it is sent, never cut.
+    fn clipboard_limit(&self) -> u32 {
+        MAX_TEXT
+    }
     /// The files of the folder, the newest first.
     fn list(&mut self) -> Vec<(String, u64)>;
     fn exists(&mut self, name: &str) -> bool;
@@ -294,7 +298,7 @@ impl Exchange {
             if text.is_none() {
                 store.close();
             }
-            return no(id, "prea mare", out);
+            return no(id, &format!("prea mare, cel mult {limit}"), out);
         }
         out.push(format!("INC {id} {size}").into_bytes());
         self.going.push(Out { id, text, size: size as u32, at: 0, until: 0, sum: SUM });
@@ -308,8 +312,9 @@ impl Exchange {
         if name.is_some_and(|n| !good_name(n)) {
             return no(id, "nume nepermis", out);
         }
-        if size > if name.is_some() { MAX_FILE } else { MAX_TEXT } {
-            return no(id, "prea mare", out);
+        let limit = if name.is_some() { MAX_FILE } else { store.clipboard_limit().min(MAX_TEXT) };
+        if size > limit {
+            return no(id, &format!("prea mare, cel mult {limit}"), out);
         }
         if name.is_some() && !store.create(size) {
             return no(id, "nu e loc pe disc", out);

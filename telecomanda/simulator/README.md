@@ -19,6 +19,7 @@
 | `proba_t4.py` | proba T4: text copiat, fișiere, cadre după legătură |
 | `proba_t5.py` | proba T5: pagina pusă ca aplicație, „doar privesc”, lista legărilor, semnul |
 | `proba_t6.py` | proba T6: pagina cât lucrează placa |
+| `proba_azi.py` | proba T2-b: un OS care știe mai puțin (`--taste-azi`, `--memorie`, `--refuza`) și mărirea comodă pe telefon |
 | `proba_t1.py` | proba T1, partea paginii: reluarea, potrivirea la ecran, clicul la pixel |
 
 **Cum se rulează** (cere `cargo`, `node`, Python cu `playwright` și Chromium):
@@ -31,6 +32,7 @@ python3 proba_t2.py fara-ecran                                   # ~1 minut
 python3 proba_t3.py                                              # ~3 minute; --doar <parte> pentru una singură
 python3 proba_t4.py                                              # ~4 minute; la fel
 python3 proba_t6.py                                              # ~6 minute
+python3 proba_azi.py                                             # ~1 minut
 ./target/release/ab                                              # ~30 de secunde, cu calculatorul liber
 xvfb-run -a -s "-screen 0 1280x1024x24" python3 proba_t5.py     # ~2 minute; cere Xvfb și Chromium-ul întreg
 xvfb-run -a -s "-screen 0 1280x1024x24" python3 proba_t2.py navigator   # ~2 minute; cere și Xvfb, setxkbmap, libXtst
@@ -252,6 +254,23 @@ xvfb-run -a -s "-screen 0 1280x1024x24" python3 proba_t2.py navigator   # ~2 min
 
 **Neprobat aici:** placa, antrenarea adevărată, zgomotul ei peste o noapte (al nostru e luat din 11 pași scriși într-un raport), un telefon adevărat.
 **Știut:** legat din nou cât ecranul e oprit, prima poză poate veni după până la 10 s; până atunci imaginea e neagră. O pauză de măsurat ține 25 de pași: ~2 s la pași de 70 ms, ~7 s la pași de 271 ms.
+
+## T2-b, ce a scos proba de pe workstation și codul OS-ului (24 dec 2026) — SIMULARE în cloud
+Predicțiile: `../predictii/imperechere.md`.
+| Nr. | Ce | A ieșit | |
+|---|---|---|---|
+| I1 | codul de împerechere, 10 000 de treceri HMAC în Chromium | 100 ms; cu procesorul încetinit de 4 ori: 418 ms (mediane din 7) | DA |
+| Z1 | taste pe care OS-ul nu le știe | spuse o dată fiecare, în cel mult 16 ms; doar butoanele lor stinse; tastele știute merg toate | DA |
+| Z2 | rotița și clicul dreapta fără sprijin în OS | spuse o dată; clicul din stânga merge | DA |
+| Z3 | text de 64 KiB și 64 KiB + 1 | primul identic; al doilea refuzat, nimic tăiat, nimic lipit; a doua oară pagina nici nu-l mai trimite | DA |
+| Z4 | „Citeț” pe telefonul imitat | un rând de 16 pixeli are 11,2; se plimbă cu degetul | DA |
+| Z5 | doar vedere: două atingeri | mărește acolo, abatere 0,4 pixeli; cu control rămâne dublu clic | DA |
+| Z6 | control refuzat | motivul peste imagine, urma în antet; privitul merge mai departe | DA |
+| Z7 | `schimb/` 8 / 8; T0-d (`--scurt`), T1, T2 (amândouă), T3–T6, decodorul | trec; C11 rămâne NU (6,5 cadre / s), știut | DA |
+
+**Ce n-a ieșit din prima:** „Pe lățime” rămânea în șirul de mărimi și când nu schimba nimic (reparat); așteptarea tastelor din Z1 era scrisă greșit în probă; proba citea uneori raportul OS-ului de probă înainte să fie scris până la capăt (reparat în `proba.py`).
+**După probele T0-d – T6** pagina s-a mai schimbat într-un singur loc (motivul refuzului nu se mai scrie de două ori în jurnal); după aceea s-au rulat din nou T2-b, T2 în fereastră adevărată și decodorul.
+**Proba probei:** pagina stricată în 6 feluri; niciunul n-a trecut.
 
 ## C11, încă o încercare (24 dec 2026) — SIMULARE: rămâne NU
 Predicția: `../predictii/C11.md`. **Codorul rămâne neschimbat.** Încercat pe o copie: o placă mai mare decât bugetul se taie în felii. Câte 3 rulări, 100 KiB / s, 80 ms pe sens, poze una după alta:

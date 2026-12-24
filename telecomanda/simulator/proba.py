@@ -84,7 +84,8 @@ class Setup:
         self.url = f"http://127.0.0.1:{self.telp}/telecomanda.html"
 
     def reports(self):
-        return [json.loads(ln) for ln in open(self.report)] if os.path.exists(self.report) else []
+        # A line without its end is still being written.
+        return [json.loads(ln) for ln in open(self.report) if ln.endswith("\n")] if os.path.exists(self.report) else []
 
     def stop(self):
         self.os.stop()

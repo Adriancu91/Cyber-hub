@@ -10,6 +10,7 @@ struct Os {
     open: Option<Vec<u8>>,
     full: bool,
     broken: bool,
+    limit: Option<u32>,
 }
 impl Store for Os {
     fn clipboard(&mut self) -> String {
@@ -17,6 +18,9 @@ impl Store for Os {
     }
     fn set_clipboard(&mut self, text: String) {
         self.clip = text;
+    }
+    fn clipboard_limit(&self) -> u32 {
+        self.limit.unwrap_or(MAX_TEXT)
     }
     fn list(&mut self) -> Vec<(String, u64)> {
         self.files.iter().map(|(n, b)| (n.clone(), b.len() as u64)).collect()
@@ -197,8 +201,8 @@ fn what_goes_wrong_leaves_nothing_behind() {
     os.full = true;
     assert_eq!(run(&mut x, &mut os, "pune 7 fisier 3 b"), ["NUA 7 nu e loc pe disc"]);
     os.full = false;
-    assert_eq!(run(&mut x, &mut os, &format!("pune 8 fisier {} b", MAX_FILE + 1)), ["NUA 8 prea mare"]);
-    assert_eq!(run(&mut x, &mut os, &format!("pune 9 text {}", MAX_TEXT + 1)), ["NUA 9 prea mare"]);
+    assert_eq!(run(&mut x, &mut os, &format!("pune 8 fisier {} b", MAX_FILE + 1)), ["NUA 8 prea mare, cel mult 67108864"]);
+    assert_eq!(run(&mut x, &mut os, &format!("pune 9 text {}", MAX_TEXT + 1)), ["NUA 9 prea mare, cel mult 262144"]);
     assert_eq!(run(&mut x, &mut os, "ia 10 fisier nu"), ["NUA 10 nu exista"]);
     // Not text, or with characters no clipboard should have.
     os.clip = "vechi".into();
@@ -313,4 +317,20 @@ fn a_million_broken_rows() {
     }
     println!("randuri facute {done}, fisiere pastrate {kept}, bucati trimise {sent}");
     assert!(done > 300_000 && kept > 1000 && sent > 30_000);
+}
+
+/// An OS whose clipboard takes less than the protocol allows: a text that does not fit is refused whole, before it is sent.
+#[test]
+fn a_smaller_clipboard() {
+    let (mut x, mut os) = (Exchange::new(), Os { limit: Some(65536), ..Os::default() });
+    let fits = vec![b'a'; 65536];
+    assert_eq!(put(&mut x, &mut os, 1, None, &fits), "GTA 1");
+    assert_eq!(os.clip.len(), 65536);
+    assert_eq!(run(&mut x, &mut os, "pune 2 text 65537"), ["NUA 2 prea mare, cel mult 65536"]);
+    assert_eq!(os.clip.len(), 65536);
+    // A file is not a copied text.
+    assert_eq!(run(&mut x, &mut os, "pune 3 fisier 65537 a"), ["PRI 3 0"]);
+    // A limit above the protocol's changes nothing.
+    os.limit = Some(u32::MAX);
+    assert_eq!(run(&mut x, &mut os, "pune 4 text 262145"), ["NUA 4 prea mare, cel mult 262144"]);
 }

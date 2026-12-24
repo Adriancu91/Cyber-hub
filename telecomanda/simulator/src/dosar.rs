@@ -8,13 +8,14 @@ use std::path::PathBuf;
 pub struct Folder {
     pub dir: PathBuf,
     pub clip: String,
+    pub limit: u32,
     coming: Option<File>,
     going: Option<File>,
 }
 
 impl Folder {
-    pub fn new(dir: PathBuf) -> Folder {
-        Folder { dir, clip: String::new(), coming: None, going: None }
+    pub fn new(dir: PathBuf, limit: u32) -> Folder {
+        Folder { dir, limit, clip: String::new(), coming: None, going: None }
     }
     fn part(&self) -> PathBuf {
         self.dir.join(".parte")
@@ -27,6 +28,9 @@ impl Store for Folder {
     }
     fn set_clipboard(&mut self, text: String) {
         self.clip = text;
+    }
+    fn clipboard_limit(&self) -> u32 {
+        self.limit
     }
     fn list(&mut self) -> Vec<(String, u64)> {
         let mut all: Vec<_> = fs::read_dir(&self.dir)

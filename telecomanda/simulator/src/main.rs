@@ -7,6 +7,9 @@
 //!               [--plafon N]       at most N frames in a second, whatever the page asks (as while the GPU works)
 //!               [--stie LIST]      the words of `SAL `, instead of all
 //!               [--dosar DIR]      the folder of the files; [--copie FILE] = what Ctrl + C copies here
+//!               [--memorie N]      its clipboard takes at most N bytes
+//!               [--taste-azi]      its desktop knows only the keys of today's OS, and says which it does not (`NUT `)
+//!               [--refuza WHY]     control is refused, with this reason
 //!               [--jurnal FILE]    the list of the sessions is kept there from one start to the next
 //!               [--semn]           the sign on the screen while a page is connected (blue: it looks, red: it has control)
 //!               [--opreste S]      once: stopped from the computer after S seconds
@@ -24,7 +27,7 @@ mod dosar;
 mod scena;
 
 use cyber_telecomanda::Encoder;
-use cyber_telecomanda_intrari::{CTRL, Event, Input};
+use cyber_telecomanda_intrari::{ALT, CTRL, Event, Input, META, SHIFT, us_character};
 use cyber_telecomanda_legari::{End, Log};
 use cyber_telecomanda_plafon::Guard;
 use cyber_telecomanda_schimb::Exchange;
@@ -51,6 +54,9 @@ struct Args {
     knows: String,
     folder: std::path::PathBuf,
     copy: Option<String>,
+    memory: u32,
+    few_keys: bool,
+    refuse: Option<String>,
     old: bool,
     journal: Option<String>,
     sign: bool,
@@ -75,9 +81,12 @@ fn args() -> Res<Args> {
         kib: get("--kib").map_or(Ok(0.0), |v| v.parse())?,
         fast_after: get("--repede").map(|v| v.parse()).transpose()?,
         cap: get("--plafon").map_or(Ok(30), |v| v.parse())?,
-        knows: get("--stie").unwrap_or("mouse,rotita,text,taste,copiere,fisiere,legari,placa".into()),
+        knows: get("--stie").unwrap_or("mouse,dreapta,rotita,text,taste,copiere,fisiere,legari,placa".into()),
         folder: get("--dosar").unwrap_or(".".into()).into(),
         copy: get("--copie"),
+        memory: get("--memorie").map_or(Ok(u32::MAX), |v| v.parse())?,
+        few_keys: all.iter().any(|a| a == "--taste-azi"),
+        refuse: get("--refuza"),
         delay: Duration::from_millis(get("--ms").map_or(Ok(0), |v| v.parse())?),
         shake: get("--tremur").map_or(Ok(0), |v| v.parse())?,
         cut: get("--pica").map(|v| v.parse()).transpose()?,
@@ -297,7 +306,7 @@ fn session(a: &Args, first: bool, journal: &mut Journal, board: &mut Board, end:
     let (mut sent, mut acked) = (0u32, 0u32);
     let mut hands = Input::new(w as u16, h as u16);
     let mut events = Vec::new();
-    let (mut exchange, mut folder, mut answers) = (Exchange::new(), dosar::Folder::new(a.folder.clone()), Vec::new());
+    let (mut exchange, mut folder, mut answers) = (Exchange::new(), dosar::Folder::new(a.folder.clone(), a.memory), Vec::new());
     // Where the user has just clicked or written: there the next frames begin.
     let mut look: Option<(Instant, usize, usize)> = None;
     let (mut period, mut budget) = (Duration::from_secs_f64(1.0 / f64::from(a.cap.min(15))), 65536);
@@ -359,6 +368,7 @@ fn session(a: &Args, first: bool, journal: &mut Journal, board: &mut Board, end:
                     out.message(&[&b"HSH "[..], &number.to_le_bytes(), &sum.to_le_bytes()].concat());
                 }
                 "control" if locked => out.text("REFUZAT: sesiunea e doar pentru privit"),
+                "control" if a.refuse.is_some() => out.text(&format!("CONTROL REFUZAT: {}", a.refuse.as_deref().unwrap_or(""))),
                 "control" => {
                     println!("os-de-proba: parola {password}");
                     out.text("CONTROL: scrie parola de pe ecranul OS-ului (aici, din terminal)");
@@ -416,6 +426,16 @@ fn session(a: &Args, first: bool, journal: &mut Journal, board: &mut Board, end:
                 _ => out.text("REFUZAT: rand necunoscut"),
             }
             for e in events.drain(..) {
+                if let Event::Key { code, down, again, modifiers } = &e
+                    && a.few_keys
+                    && !known_today(code, *modifiers)
+                {
+                    if *down && !again {
+                        n.facts.push(format!("nestiuta {code} {modifiers}"));
+                        out.message(format!("NUT {} {code} {modifiers}", hands.last()).as_bytes());
+                    }
+                    continue;
+                }
                 scene.hand(&e, &mut n.facts, &mut n.typed);
                 match &e {
                     Event::Key { code, down: true, modifiers: CTRL, .. } if code == "KeyC" => {
@@ -536,6 +556,18 @@ fn session(a: &Args, first: bool, journal: &mut Journal, board: &mut Board, end:
     }
     n.facts.push(format!("ramase {}", hands.keys().len() + hands.buttons().count_ones() as usize));
     Ok(n)
+}
+
+/// The keys that the OS's keyboard driver has today (`echipa-25/e25-integrator/legari/telecomanda/RASPUNSURI.md`, number 2).
+fn known_today(code: &str, modifiers: u8) -> bool {
+    match code {
+        "ShiftLeft" | "ShiftRight" | "ControlLeft" | "ControlRight" => true,
+        _ if modifiers & (ALT | META) != 0 => false,
+        _ if modifiers & CTRL != 0 => modifiers == CTRL && code.starts_with("Key"),
+        "ArrowLeft" | "ArrowRight" | "ArrowUp" | "ArrowDown" | "Home" | "End" => modifiers & SHIFT == 0,
+        "Enter" | "Backspace" | "Tab" | "Escape" | "Delete" | "F1" => true,
+        _ => us_character(code, false).is_some(),
+    }
 }
 
 /// The inside of a JSON string.

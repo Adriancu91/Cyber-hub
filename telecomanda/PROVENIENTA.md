@@ -27,3 +27,4 @@ Tot codul din `telecomanda/` e scris de la zero de sesiunea `telecomanda`. Făr�
 | Plafonul cât lucrează placa (`plafon/`, T6) | după `PROTOCOL.md` §12, gândit aici; pragul și blocurile de câte 50 de pași pornesc de la regula C-198 2.4 (Cyber-GPU, în hub); mediana pe feluri de pași: statistică de manual |
 | Proba cu telefonul imitat | protocolul de depanare al navigatorului (degete, compunere), doar pentru probă |
 | Proba cu taste adevărate | extensia XTEST a ecranului X11 (biblioteca din sistem, doar pentru probă) |
+| Propunerea de împerechere (`IMPERECHERE.md`) | gândită aici; HMAC: RFC 2104, HKDF: RFC 5869; pătratul de scanat: ISO/IEC 18004 (doar mărimile, socotite); purtarea iPhone-ului: paginile WebKit numite acolo |

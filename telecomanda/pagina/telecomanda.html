@@ -53,6 +53,11 @@
     display: flex; gap: 4px 10px; align-items: center; justify-content: center; flex-wrap: wrap; padding: 6px 12px; border-radius: 8px;
     border: 1px solid var(--linie); background: var(--panou); font-size: 14px; pointer-events: none; }
   #placa button { pointer-events: auto; }
+  /* What must be seen now, also on a phone, where the last message has no room in the bar. The script puts it over the picture. */
+  #vorba { position: fixed; transform: translateX(-50%); z-index: 3; width: max-content; max-width: min(480px, calc(100% - 24px)); padding: 8px 14px;
+    border-radius: 8px; border: 1px solid var(--mediu); background: var(--panou); font-size: 14px; pointer-events: none; white-space: normal; }
+  /* A key that the OS said it does not know. It can still be pressed: a newer OS may know it. */
+  button.nestiut { color: var(--slab); border-style: dashed; }
   #bara { display: flex; flex-wrap: wrap; gap: 6px; padding: 6px 8px; align-items: center; background: var(--panou); }
   #ultim { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-size: 13px; color: var(--slab); }
   #b-gata { margin-left: auto; }
@@ -156,7 +161,7 @@
   <div id="loc"><canvas id="panza" width="640" height="400" tabindex="0" aria-label="ecranul OS-ului"></canvas></div>
   <div id="placa" role="status" hidden><span id="placa-text"></span><button id="b-poza">O poză acum</button></div>
   <div id="comenzi" hidden>
-    <p class="privit">Doar privești: nimic din ce faci aici nu ajunge în OS. Pe telefon, ecranul se mărește cu două degete.</p>
+    <p class="privit">Doar privești: nimic din ce faci aici nu ajunge în OS. Pe telefon, ecranul se mărește cu două degete, cu două atingeri în același loc sau din butonul „Încape”.</p>
     <p id="ajutor" class="cu-control">O atingere = clic. Ținut apăsat = clic dreapta; ținut și mișcat = tras. Două degete împreună = rotița;
       depărtate = mărire. Ecranul mărit se plimbă cu un deget.</p>
     <div class="rand">
@@ -217,6 +222,7 @@
   <textarea id="scris" tabindex="-1" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false"
     aria-label="scrie în OS cu tastatura telefonului"></textarea>
   <div id="inel" hidden></div>
+  <div id="vorba" role="status" hidden></div>
 </section>
 <script>
 // ===== 1. CRIPTAREA: laborator-tuf/releu/pagina/cripto.js, octet cu octet (proba o compara). Nu se schimba aici. =====
@@ -959,7 +965,7 @@ const Ecran = (() => {
 
   // One session over a byte transport. `trimite(bytes)` sends raw bytes; the owner calls `primit(bytes)` with what
   // arrives and gets the events: text(t), salut(ce stie, ms), mod(m), cadru(info), verificat(ok, number), copiere(t),
-  // copiat(), viu(n), legari(text), placa(word, frames), eroare(why), gata(why, definitiv).
+  // copiat(), nestiuta(key, modifiers), viu(n), legari(text), placa(word, frames), eroare(why), gata(why, definitiv).
   class Sesiune {
     constructor(cheie, doarVedere, trimite, ev) {
       this.cheie = C.utf8(cheie.trim());
@@ -980,6 +986,7 @@ const Ecran = (() => {
       this.n = 0;             // the number of the last row of mouse / keys
       this.retinute = null;   // these rows, while they wait for a text to reach the OS (then it is pasted, then they go)
       this.schimb = new Schimb(this);
+      this.incape = Schimb.TEXT; // the longest text for the OS's clipboard, until it says less
     }
 
     static cheieBuna(cheie) {
@@ -1095,6 +1102,9 @@ const Ecran = (() => {
       } else if (tip === "PLC ") {
         const [ce, cadre] = text(b.subarray(4)).trim().split(" ");
         this.ev.placa(ce, Number(cadre) || 0);
+      } else if (tip === "NUT ") {
+        const [, cod, mod] = text(b.subarray(4)).trim().split(" ");
+        if (/^[A-Za-z0-9]{1,24}$/.test(cod)) this.ev.nestiuta(cod, Number(mod) || 0);
       } else if (tip === "VIU ") {
         this.ev.viu(Number(text(b.subarray(4))));
       } else if (tip === "CEC3") {
@@ -1170,7 +1180,7 @@ if (typeof document !== "undefined") (() => {
   let control = false;       // the OS does what the mouse and the keys here say
   // Numbers for the header and for the test (`window.cifre`): never the key, never what is on the screen.
   const cifre = window.cifre = { cadre: [], octeti: [], cost: [], clic: [], taste: [], miscari: [], verificat: [], nou: null, legari: 0, cazut: [], reluat: [],
-    schimb: [], copiat: [], buget: 65536, fereastra: 0, dus: [], lista: "", placa: [], poze: [] };
+    schimb: [], copiat: [], buget: 65536, fereastra: 0, dus: [], lista: "", placa: [], poze: [], nestiute: [] };
   const tine = (lista, v) => { lista.push(v); if (lista.length > 4000) lista.shift(); };
 
   function stare(text, fel) {
@@ -1183,6 +1193,28 @@ if (typeof document !== "undefined") (() => {
     const ora = new Date().toLocaleTimeString("ro-RO", { hour: "2-digit", minute: "2-digit", second: "2-digit" });
     m.textContent = (ora + "  " + text + "\n" + m.textContent).slice(0, 4000);
     $("ultim").textContent = text;
+  }
+
+  // The same, where nobody can miss it: over the picture, for a few seconds.
+  let ceasVorba = 0;
+  function anunta(text, scris) {
+    if (!scris) mesaj(text);
+    const r = $("loc").getBoundingClientRect(), v = $("vorba");
+    v.textContent = text;
+    v.style.left = r.left + r.width / 2 + "px";
+    v.style.top = r.top + 12 + "px";
+    v.hidden = false;
+    clearTimeout(ceasVorba);
+    ceasVorba = setTimeout(() => { v.hidden = true; }, 6000);
+  }
+
+  // What this OS cannot do yet is said once in a session, not at every key.
+  const spuse = new Set();
+  function odata(ce, text) {
+    if (spuse.has(ce)) return;
+    spuse.add(ce);
+    tine(cifre.nestiute, [performance.now(), ce]);
+    anunta(text);
   }
 
   function trimite(line) {
@@ -1283,12 +1315,15 @@ if (typeof document !== "undefined") (() => {
     info = null;
   }
 
-  // How the OS's screen sits in the page: whole, as wide as the page, or one OS pixel = one pixel of this screen.
-  const MARIMI = ["Încape", "Pe lățime", "Mărime 1:1"];
+  // How the OS's screen sits in the page: whole; on a phone, large enough to read its text (a line of 16 OS pixels becomes
+  // 11 of the page); as wide as the page; or one OS pixel = one pixel of this screen.
+  const MARIMI = ["Încape", "Citeț", "Pe lățime", "Mărime 1:1"], CITET = 0.7;
   let marime = 0;
   let lupa = 0;              // enlarged with two fingers: page pixels for one OS pixel; 0 = as `marime` says
   const LUPA_MAX = 3;
   let centru = [0.5, 0.5];   // the point of the picture in the middle of its place, as parts of its width and height
+
+  const scari = () => [incape(), Math.max(incape(), CITET), $("loc").clientWidth / $("panza").width, 1 / (window.devicePixelRatio || 1)];
 
   const incape = () => Math.min($("loc").clientWidth / $("panza").width, $("loc").clientHeight / $("panza").height);
 
@@ -1302,7 +1337,7 @@ if (typeof document !== "undefined") (() => {
     // Without the scroll bars of the mode before, else they would take from the place.
     loc.style.overflow = deget || (marime === 0 && !lupa) ? "hidden" : "auto";
     const toata = incape();
-    const scara = lupa ? Math.max(lupa, toata) : [toata, loc.clientWidth / p.width, 1 / (window.devicePixelRatio || 1)][marime];
+    const scara = lupa ? Math.max(lupa, toata) : scari()[marime];
     $("b-marime").textContent = lupa ? `Mărit × ${(scara / toata).toLocaleString("ro-RO", { maximumFractionDigits: 1 })}` : MARIMI[marime];
     p.style.width = p.width * scara + "px";
     p.style.height = p.height * scara + "px";
@@ -1312,6 +1347,18 @@ if (typeof document !== "undefined") (() => {
     loc.scrollLeft = fx * p.width * scara - (x - r.left);
     loc.scrollTop = fy * p.height * scara - (y - r.top);
     tineCentrul();
+  }
+
+  // The next size that would show something else than the one of now; from one made with the fingers, back to the whole.
+  function altaMarime() {
+    const deget = document.body.classList.contains("deget"), s = scari(), acum = s[marime], dinLupa = lupa;
+    lupa = 0;
+    do marime = dinLupa ? 0 : (marime + 1) % MARIMI.length;
+    while (marime && ((marime === 1 && !deget) || (deget && [acum, s[0]].some((v) => Math.abs(s[marime] / v - 1) < 0.02))));
+    // Where the last touch was, there one wants to read.
+    const c = ses && ses.copie;
+    if (marime === 1 && c && c.w && atins) centru = [atins[0] / c.w, atins[1] / c.h];
+    aseaza();
   }
 
   function tineCentrul() {
@@ -1532,6 +1579,7 @@ if (typeof document !== "undefined") (() => {
     $("b-legari").hidden = true;
     aratLegari(false);
     aratPlaca("", 0);
+    uitaNestiute();
     const s = ses = new Ecran.Sesiune($("cheie").value, doar, (b) => w.readyState === 1 && w.send(b), {
       text: (t) => {
         // An OS from before does not know the greeting: the page says so by itself, in 3 s.
@@ -1560,6 +1608,12 @@ if (typeof document !== "undefined") (() => {
           cuControl(false);
           stare(VEDERE, "bine");
         }
+        // Why there is no control: seen without opening `Comenzi`. Looking goes on.
+        if (/^CONTROL REFUZAT/.test(t)) {
+          const deCe = t.replace(/^CONTROL REFUZAT:?\s*/, "").trim();
+          anunta("control refuzat de OS" + (deCe ? ": " + deCe : ""), true);
+          stare("doar vedere; control refuzat", "mediu");
+        }
         if (/^CONTROL:/.test(t)) {
           comenzi(true);
           $("r-parola").hidden = false;
@@ -1581,6 +1635,7 @@ if (typeof document !== "undefined") (() => {
         semn(performance.now());
       },
       copiat: copiatInOS,
+      nestiuta,
       mod: (m) => {
         cuControl(m === "control");
         if (!control) stare(m === "ascuns" ? "OS-ul ascunde ecranul acum" : VEDERE, "bine");
@@ -1788,6 +1843,7 @@ if (typeof document !== "undefined") (() => {
     const acumE = `${m.x} ${m.y} ${m.butoane}`;
     if (acumE === m.spus) return;
     const apasat = m.butoane & ~Number(m.spus.split(" ")[2] || 0);
+    if (apasat & 6 && !ses.stie.has("dreapta")) odata("dreapta", "programele din OS nu primesc încă decât clicul din stânga");
     const n = ses.intrare("m", acumE);
     if (n && apasat) asteapta.push([n, acum, cifre.clic]);
     if (n && !apasat) tine(cifre.miscari, acum);
@@ -1834,7 +1890,13 @@ if (typeof document !== "undefined") (() => {
     misca(ev);
   }
 
+  // There is a mouse, but the OS has nothing to do with its wheel.
+  function faraRotita() {
+    if (poate("mouse") && !ses.stie.has("rotita")) odata("rotita", "OS-ul nu știe încă de rotiță: folosește săgețile sau bara ferestrei");
+  }
+
   function rotita(ev) {
+    faraRotita();
     if (!poate("rotita") || !ses.copie.w) return;
     ev.preventDefault();
     [soarece.x, soarece.y] = punct(ev);
@@ -1867,6 +1929,7 @@ if (typeof document !== "undefined") (() => {
   // What the fingers do now. `fel`: "apasat" (not known yet), "tras", "plimba", "doua" (not known yet), "rotita", "lupa",
   // "gata" (over; nothing more until the fingers are up).
   let gest = null;
+  let atins = null;          // where the last tap was, in the OS
   let clicDinainte = null;   // the last tap: [when, x, y in the page, the place in the OS]
 
   // The place in the OS under a finger; null beside the picture. The edge is hard to hit: a little outside is still on it.
@@ -1980,6 +2043,7 @@ if (typeof document !== "undefined") (() => {
       const departe = Math.abs(d - g.d), impreuna = Math.hypot(mx - g.mx, my - g.my);
       if (Math.max(departe, impreuna) < 14) return;
       g.fel = departe > impreuna ? "lupa" : poate("rotita") ? "rotita" : "plimba";
+      if (g.fel === "plimba" && !sePlimba()) faraRotita();
       g.lateral = Math.abs(mx - g.mx) > Math.abs(my - g.my);
     }
     if (g.fel === "lupa") {
@@ -2023,14 +2087,26 @@ if (typeof document !== "undefined") (() => {
     gataGest();
   }
 
+  function maresteAici(x, y) {
+    const r = $("panza").getBoundingClientRect(), toata = incape(), mic = r.width / $("panza").width < toata * 1.05;
+    marime = 0;
+    lupa = mic ? Math.min(LUPA_MAX, Math.max(CITET, 2 * toata)) : 0;
+    aseaza(mic ? [(x - r.left) / r.width, (y - r.top) / r.height, x, y] : undefined);
+  }
+
   // A tap = the left button; held, then let go = the right one.
   function clicDeget(g) {
     peEcran();
     golesteScris();          // the OS's cursor may be elsewhere now
-    if (!poate("mouse")) return clicVechi(...g.os);
-    let os = g.os;
+    let os = atins = g.os;
     const acum = performance.now(), c = clicDinainte;
     clicDinainte = null;
+    if (!control) {
+      // Only looking: two taps enlarge there, two more show it whole again. The first one is still a tap.
+      if (c && acum - c[0] < 450 && Math.hypot(g.x0 - c[1], g.y0 - c[2]) < 24) return maresteAici(g.x0, g.y0);
+      clicDinainte = [acum, g.x0, g.y0, os];
+    }
+    if (!poate("mouse")) return clicVechi(...os);
     if (!g.tinut) {
       // A finger never falls twice in the same place, and the OS wants 4 pixels: the second tap takes the place of the first.
       if (c && acum - c[0] < 450 && Math.hypot(g.x0 - c[1], g.y0 - c[2]) < 24) os = c[3];
@@ -2108,6 +2184,31 @@ if (typeof document !== "undefined") (() => {
     for (const b of document.querySelectorAll("button[data-cod]")) b.setAttribute("aria-pressed", String(lipite.has(b.dataset.cod)));
   }
 
+  // The OS says that it has nothing for a key (PROTOCOL.md section 4): the key was lost, so whoever pressed it must know.
+  const NUME_TASTE = { ArrowLeft: "săgeata stânga", ArrowRight: "săgeata dreapta", ArrowUp: "săgeata sus", ArrowDown: "săgeata jos",
+                       PageUp: "Page Up", PageDown: "Page Down", Escape: "Esc", Space: "Spațiu" };
+  function nestiuta(cod, mod) {
+    const singura = /^(Shift|Control|Alt|Meta)(Left|Right)$/.test(cod);
+    const nume = singura ? cod.replace(/Left|Right/, "").replace("Control", "Ctrl") : NUME_TASTE[cod] || cod.replace(/^(Key|Digit)/, "");
+    const cu = singura ? "" : TINUTE.filter(([, , bit]) => mod & bit).map(([n]) => n + " + ").join("");
+    // `Alt` + something: `Alt` was said already.
+    if (cu && spuse.has("tasta Alt") && mod & 4) return;
+    if (!cu) for (const b of document.querySelectorAll(`button[data-tasta="${singura ? cod.replace("Right", "Left") : cod}"]`)) {
+      b.classList.add("nestiut");
+      b.title = "OS-ul nu știe încă această tastă";
+    }
+    odata("tasta " + cu + nume, `OS-ul nu știe încă tasta ${cu}${nume}: nu s-a întâmplat nimic`);
+  }
+
+  // A new session, maybe a newer OS: nothing is known to be missing.
+  function uitaNestiute() {
+    spuse.clear();
+    for (const b of document.querySelectorAll("button.nestiut")) {
+      b.classList.remove("nestiut");
+      b.title = b.dataset.titlu;
+    }
+  }
+
   // A key button of the page.
   function tasta(nume) {
     if (!poate("taste")) return trimite("tasta " + nume);
@@ -2175,14 +2276,20 @@ if (typeof document !== "undefined") (() => {
 
   // Puts a text in the OS's clipboard. Answers whether it is there.
   async function puneCopiat(t) {
-    const octeti = Cripto.utf8(t);
-    if (octeti.length > Ecran.Schimb.TEXT) {
-      mesaj("textul e prea lung (cel mult 256 KB): trimite-l ca fișier");
+    const octeti = Cripto.utf8(t), s = ses;
+    const preaLung = () => anunta(`textul e prea lung: are ${Math.ceil(octeti.length / 1024)} KB, memoria de copiere a OS-ului ține ` +
+      `cel mult ${Math.floor(s.incape / 1024)}. N-am trimis nimic; trimite-l ca fișier`);
+    if (octeti.length > s.incape) {
+      preaLung();
       return false;
     }
     const j = await cere({ spre: true, octeti });
+    const limita = /^prea mare, cel mult (\d+)$/.exec(j.why);
     if (j.ok) osUltimul = false;
-    else mesaj("textul n-a ajuns în OS: " + j.why);
+    else if (limita) {
+      s.incape = Number(limita[1]); // known from now on: the next one is not sent for nothing
+      preaLung();
+    } else mesaj("textul n-a ajuns în OS: " + j.why);
     return j.ok;
   }
 
@@ -2424,7 +2531,8 @@ if (typeof document !== "undefined") (() => {
   function butonMare(nume) {
     const b = document.createElement("button"), t = TASTE.find((x) => x[0] === nume), tinuta = TINUTE.find((x) => x[0] === nume);
     b.textContent = t ? t[1] : nume.replace("Page", "Pg");
-    b.title = nume;
+    b.title = b.dataset.titlu = nume;
+    b.dataset.tasta = t ? t[2] : tinuta ? tinuta[1] : nume;
     b.dataset.nou = t ? "0" : "1";
     let repetat = false;
     const apasa = () => {
@@ -2635,11 +2743,7 @@ if (typeof document !== "undefined") (() => {
     $("b-gata").onclick = inchide;
     $("b-reia").onclick = reia;
     $("b-comenzi").onclick = () => comenzi($("comenzi").hidden);
-    $("b-marime").onclick = () => {
-      marime = lupa ? 0 : (marime + 1) % MARIMI.length;
-      lupa = 0;
-      aseaza();
-    };
+    $("b-marime").onclick = altaMarime;
     $("b-plin").onclick = () => plin(true);
     $("iesire").onclick = () => plin(false);
     document.addEventListener("fullscreenchange", () => {
@@ -2668,10 +2772,11 @@ if (typeof document !== "undefined") (() => {
       if (confirma("Oprești antrenarea de pe placă (ca Esc)?")) trimite("opreste-antrenarea");
       else mesaj("antrenarea NU a fost oprită (codul nu s-a potrivit)");
     };
-    for (const [nume, semn] of TASTE) {
+    for (const [nume, semn, cod] of TASTE) {
       const b = document.createElement("button");
       b.textContent = semn;
-      b.title = nume;
+      b.title = b.dataset.titlu = nume;
+      b.dataset.tasta = cod;
       b.onclick = (e) => {
         tasta(nume);
         if (control && e.detail) peEcran(); // pressed with the mouse: the next key is again the OS's
@@ -2681,7 +2786,8 @@ if (typeof document !== "undefined") (() => {
     for (const [nume, cod] of TINUTE) {
       const b = document.createElement("button");
       b.textContent = nume;
-      b.title = `${nume} ținut pentru următoarea tastă (și pentru cele pe care le ia navigatorul: Ctrl + W, Alt + Tab…)`;
+      b.dataset.tasta = cod;
+      b.title = b.dataset.titlu = `${nume} ținut pentru următoarea tastă (și pentru cele pe care le ia navigatorul: Ctrl + W, Alt + Tab…)`;
       b.dataset.cod = cod;
       b.setAttribute("aria-pressed", "false");
       b.onclick = () => {
