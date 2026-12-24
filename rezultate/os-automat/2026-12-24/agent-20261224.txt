@@ -640,3 +640,32 @@ Memorie: libere circa 124 GiB, folosite circa 3,7 GiB. Zona interna de lucru e p
 Reteaua e conectata la 100 Mb/s, cu 3404 pachete trimise si 6388 primite. Nu ruleaza nicio lucrare de antrenare, deci nu exista pasi, viteza sau pierderi. Nu am date de temperatura.
 In jurnal, placa video repeta acelasi ciclu de scrieri in registre, toate cu rezultatul asteptat. Nu apar erori sau avertismente.
 
+2026-12-24 19:58 tura 36
+**Ce ruleaza:** lista automata e la pasul 2 din 3, testul placii video (memoria RAM si VRAM). Calculatorul e pornit de aproximativ 1 ora si 15 minute.
+
+**Memoria:** libera aproximativ 124 GiB, folosita aproximativ 3,7 GiB. Memoria de lucru a sistemului (heap) e la 693 MiB din 2,5 GiB (27%).
+
+**Reteaua:** conectata la 100 Mb/s, cu 4068 pachete trimise si 7907 primite.
+
+**Lucrari:** nicio lucrare de antrenare nu e pornita, deci nu exista cifre de pasi, viteza sau pierderi. Nici temperatura nu apare in date.
+
+**Jurnalul:** contine doar scrieri de rutina in placa video, care se repeta la cateva fractiuni de secunda. Nu apar erori sau avertismente. Testul nu e terminat inca (2/3).
+
+2026-12-24 20:09 tura 41
+Ruleaza testul automat al placii, pasul 2 din 3 (verificare RAM si memorie video), inca neterminat. Raportul se scrie in /usb/auto/raport-20261224-1843.txt.
+Nu ruleaza nicio lucrare de antrenare, deci nu exista pasi, viteza sau pierderi. Temperatura nu apare in date.
+Memorie: aproximativ 122 GiB libere si 5,6 GiB folosite. Calculatorul e pornit de circa 85 de minute.
+Reteaua merge la 100 Mb/s, cu 4585 de pachete trimise si 9439 primite.
+In jurnal apar doar mesaje normale, fara erori sau avertismente. Placa video repeta aceeasi serie de scrieri cam la fiecare 0,4 secunde.
+
+2026-12-24 20:19 tura 46
+**Acum ruleaza** lista automata, pasul 2 din 3: testul placii video (memoria RAM si VRAM). Raportul se scrie in /usb/auto/raport-20261224-1843.txt. Calculatorul e pornit de circa 1 ora si 36 de minute.
+
+**Antrenare:** nu e nicio lucrare pornita, deci nu exista pasi, viteza sau pierderi. Nici temperatura nu apare in date.
+
+**Memorie:** libere circa 122 GiB, folosite circa 5,6 GiB. Din rezerva interna de 4,3 GiB sunt ocupati circa 1 GiB.
+
+**Retea:** conectata la 100 Mb/s, cu 5076 de pachete trimise si 10219 primite.
+
+**Jurnalul** contine doar mesaje obisnuite despre placa video, care se repeta. Notele din el amintesc de o „fereastra cu Adrian (P6-42)”. Nu apar erori sau avertismente. Testul este inca in desfasurare.
+
