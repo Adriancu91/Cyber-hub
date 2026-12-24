@@ -12,7 +12,7 @@ OS `main` tot la `d6a92c82` (verificat: `git log d6a92c82..origin/main` gol). No
    sau `.part` rămas (60 % că e ceva de notat, cel puțin „probabil”). În `intrari`: un buton rămas ținut pe un drum de ieșire
    (30 %). În `pachet`: memoria pentru `ferestre.bin` citit întreg (50 %).
 
-**Rezultat (scris după, 11:45):** 1 da, trec toate cinci, în ordine; **dar** `pachet/aduce.sh` refuză pe hub-ul de azi (crate-ul s-a
+**Rezultat (scris după, 11:34):** 1 da, trec toate cinci, în ordine; **dar** `pachet/aduce.sh` refuză pe hub-ul de azi (crate-ul s-a
 schimbat după legare; PK-1). 2 da: 0 erori, 44. 3 da: 8 / 8, 7 / 7. 4: **greșit** pentru `schimb` — drumul fișierului e bine făcut
 (`.part` → redenumire → golire, apoi `GTA`; ce rămâne se șterge); nimic de pierdere de date. `intrari`: nimic rămas ținut (`release`
 la `Drop`). `pachet`: memoria în regulă; în schimb o panică mică la un mesaj de refuz (PK-2). Testul PK-2 l-am scris și rulat fără

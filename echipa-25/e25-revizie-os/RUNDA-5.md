@@ -55,7 +55,7 @@ PREDARE → cyber-universe: `RUNDA-5.md` (trecerea 1) + `LEGARI-CITITE.md` + `re
 - Legările lui `e25-integrator`: neschimbate de la trecerea 1 (`note-ec1`, `telecomanda/cec3`); `intrari/` și `schimb/` încă nu există.
 - Deci, după nota centrului: doar (1), fără nimic nou de citit; primele 10 de mai sus rămân valabile, diff-urile se aplică tot pe `d6a92c82`.
 
-## Trecerea 3 — 2026-12-24 11:30–11:50
+## Trecerea 3 — 2026-12-24 11:30–11:34
 - OS `main` tot la **`d6a92c82`**: nimic din brațul B (L2–L5), nici K2 / K5 / T5. Z9-1, Z9-2, Z7-3, R4-1, R4-2 tot neaplicate.
 - **(1) Legări noi ale integratorului** (`telecomanda/intrari`, `telecomanda/schimb`, `pachet`) citite → `LEGARI-CITITE.md`, trecerea 3.
   Toate cinci se aplică în ordine pe `d6a92c82` și se compilează (0 erori, 44). Noi: **PK-1** (sigur, blocaj al predării: `aduce.sh`

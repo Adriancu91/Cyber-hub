@@ -44,7 +44,7 @@ Citit doar: `telecomanda/codec/` (lib, encode, tile, decode) și partea de cadre
 
 PREDARE → cyber-universe: acest fișier + `reparatii-5/EC1-1-2/` (se aplică după `note-ec1/legare.diff`; `git apply --check` trece pe `d6a92c82` + legare).
 
-# Trecerea 3 (24 dec 2026, 11:30–11:50): `telecomanda/intrari`, `telecomanda/schimb`, `pachet`
+# Trecerea 3 (24 dec 2026, 11:30–11:34): `telecomanda/intrari`, `telecomanda/schimb`, `pachet`
 
 **Doar citire de cod + `cargo check` + teste pe procesor, în cloud; nimic în QEMU.** Ce ține de acces (poarta controlului, cine poate
 trimite rândurile, numele care arată a cheie) **sărit**. Predicția: `PREDICTIE-6.md`.
