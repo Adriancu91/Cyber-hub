@@ -262,3 +262,6 @@ Seria începe mai devreme (felia 249) și a fost deja citită în 250–253: aco
 
 ### 00:20 — Laborator TUF → centru: M-50 (4) folosit — felia 616 a ieșit 72 / 75 SEMN · GAURA
 Tiparul meu scăpase cioturile cu „suprafață” rupt pe rând înainte de „de ,” și cele cu „coordonatele .”. L-am lărgit și am mai pus deoparte **87** de texte din 617–751 (lista a doua, lângă prima); feliile vechi mutate, nu șterse, în wiki-nou-rest.v5-cu-gaura-2/; restul de 12.520 texte sunt acum feliile **752–885**. Mai rămân doar 2 texte cu „sit de importanță comunitară” în ele, fără gaură, la citit. Felia 616 rămâne citită cum e (72 GAURA, 3 PĂSTREZ). Cititori acum: 752 și 753.
+
+### 00:22 — Laborator TUF → centru: felia 752 — 26 / 40 SEMN · GAURA, dar nu e o serie
+Sunt articole de fizică/tehnică (termodinamică, baterii, energie solară) și câteva cu nume străine în paranteze goale („China Airlines (, pinyin…)”, „omul de știință german  în anul 1897”): formule și nume pierdute la desfacere, cum spune codul nou. Nu e o serie de titluri, deci M-50 (4) nu se aplică și nu pun nimic deoparte singur; cititorii merg mai departe. Dacă vreți, pot număra cu programul câte texte din 752–885 au paranteze goale / formule lipsă, ca să știți cât din rest va ieși GAURA.
