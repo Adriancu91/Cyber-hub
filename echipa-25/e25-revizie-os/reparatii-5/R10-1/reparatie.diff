@@ -1,0 +1,38 @@
+diff --git a/kernel/src/drivers/gpu_i14.rs b/kernel/src/drivers/gpu_i14.rs
+index 9c317346..3213f84e 100644
+--- a/kernel/src/drivers/gpu_i14.rs
++++ b/kernel/src/drivers/gpu_i14.rs
+@@ -18140,6 +18140,8 @@ fn train_513_resident<V: Mmio + ?Sized, K: Clock + ?Sized>(
+         lines.push(format!("{}: kronos --gpu: {}: trecerea la simboluri (P6-519 pasul 4) REFUZATA inainte de primul pas: {}; nimic trimis", p, tag, ckpt_off_why.unwrap_or("fara puncte de control")));
+         return Ok(false);
+     }
++    // C-210 (`--nefinit-unde`), read here so the checkpoint's lookup below already knows it (R10-1, e25-revizie-os).
++    let nf_where = long && super::gpu_tur::TRAIN_513_NONFINITE_WHERE.load(core::sync::atomic::Ordering::SeqCst);
+     let mut resume: Option<Resume513> = None;
+     if let Some(why) = ckpt_off_why.filter(|w| !w.is_empty()) {
+         lines.push(format!("{}: kronos --gpu: {}: punctele de control (--punct-513, P6-426) NU se fac: {}", p, tag, why));
+@@ -18164,6 +18166,16 @@ fn train_513_resident<V: Mmio + ?Sized, K: Clock + ?Sized>(
+                 ));
+                 resume = Some(r);
+             }
++            // R10-1 (e25-revizie-os): `--nefinit-unde` writes no checkpoint, so it only makes sense resumed from the one on
++            // the disk; a row that does not match it (other steps, other recipe) is refused here, before `ckpt_513_guard`
++            // (which would move an agreement file) and before a start from step 1 that could never reach the bad step.
++            Err(why) if nf_where => {
++                lines.push(format!(
++                    "{}: kronos --gpu: {}: unde e primul nefinit (--nefinit-unde, R10-1) REFUZAT inainte de primul pas: proba reia doar din punctul de pe disc, iar in {} nu e punctul neterminat al acestui rand: {}; randul trebuie sa fie exact cel al rularii de reluat, plus --nefinit-unde; nimic trimis, punctul si acordul neatinse",
++                    p, tag, ckpt_path, why
++                ));
++                return Ok(false);
++            }
+             // P6-519 step 4: the second phase has no start of its own.
+             Err(why) if after_k > 0 => {
+                 lines.push(format!(
+@@ -18442,7 +18454,6 @@ fn train_513_resident<V: Mmio + ?Sized, K: Clock + ?Sized>(
+     // not a number, `g` (and `acc`) read back and `nefinit::locate` before the stop. The run then writes NO checkpoint and
+     // NO end model (the probe resumes from `punct.ck` and must never write over it) and sends no step ahead (the next
+     // step would write `g` while it is read). Nothing else changes: the same launches, lists, registers.
+-    let nf_where = long && super::gpu_tur::TRAIN_513_NONFINITE_WHERE.load(core::sync::atomic::Ordering::SeqCst);
+     let nf_plant = if board || !nf_where { 0 } else { super::gpu_tur::TRAIN_513_NONFINITE_PLANT_SIM.load(core::sync::atomic::Ordering::SeqCst) };
+     if nf_where {
+         lines.push(format!(

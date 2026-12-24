@@ -198,3 +198,20 @@ PLAIN 0, PLAIN_DICTIONARY 2, RLE_DICTIONARY 8, SNAPPY 1, ZSTD 6, paginile 0 / 1 
 
 PREDARE → cyber-universe: trecerea 8 — `desface-parquet` se poate aplica așa (DP-1, DP-2 mărunte); `memoria` e corectă ca diff, legarea
 rămâne hotărârea lui Adrian. Toate zece se aplică pe `fa2e17d0`; în QEMU rămân probele din `CITESTE.md`-urile integratorului.
+
+## Trecerea 10 (2026-12-24 18:38) — `LEGARI-TOATE.md`, `aplica-toate.sh`, legarea nouă `aduna-pachet`, pe OS `main` = `be9219b7`
+- **LG-1 (sigur, mărunt, blochează scriptul):** `aplica-toate.sh … --doar-aplica` pe o clonă curată la `be9219b7` se oprește la prima legare:
+  `PICA: git apply --check pachet/legare.diff (… kernel/Cargo.lock:137)`. Cauza: P6-607 a urcat Cyber-GPU de la `253b531` la `bed4c46`,
+  iar `pachet/legare.diff` are în **context** (nu în ce schimbă) rândurile cu `rev=253b531` din `Cargo.lock` și `Cargo.toml`.
+  Probă aici (pe o copie, nimic scris în dosarul integratorului): cu doar acele rânduri de context schimbate în `bed4c46`, **toate zece**
+  se aplică în ordine pe `be9219b7`, iar nucleul se compilează: `cargo check --release` 0 erori, 45 de avertismente (= baza `be9219b7`).
+  Reparația (a integratorului): `pachet/legare.diff` refăcut pe `be9219b7` (sau `git apply -3`). Cuvintele „44 / 116 / 108” din
+  `LEGARI-TOATE.md` devin 45 / … pe noua bază (nucleul simplu are acum 45 și fără legări).
+- **`aduna-pachet`** (`kernel/src/shell/antrenare_aduna_pachet.rs`, 240 de rânduri, citit tot): nu scrie decât în ieșirea cerută; refuză
+  ieșirea care e (sau conține, sau stă în) dosarul vechi, cel nou ori dosarul nopții `/disk/antrenare/pachet`, și o ieșire care nu e goală;
+  fiecare fișier se scrie ca `<nume>.incomplet`, se recitește cu suma, abia apoi se redenumește, `SHA256SUMS` ultimul; a doua judecată se
+  face de pe disc (listele, ambele sortate după nume, comparate la octet). Nimic cu pierdere de date.
+  - **AP-1 (mărunt, sigur):** după o copie tăiată (oprire, eroare la mijloc), ieșirea rămâne cu fișiere + un `.incomplet`, iar aceeași
+    comandă dată din nou e refuzată („exista si nu e goala”): trebuie alt dosar sau curățat de mână. Mesajul spune „copia ramane ca …”,
+    dar nu spune că dosarul întreg trebuie lăsat. În cuvinte: la refuzul „nu e goală”, dacă în ea e un `.incomplet`, motivul să spună
+    „copie tăiată de dinainte: alege alt dosar”.

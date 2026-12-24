@@ -1,0 +1,20 @@
+R10-1 (--nefinit-unde si punctul de pe disc)
+  azi      (a) randul exact + --nefinit-unde                                    -> Resume(88000)  BINE
+  reparat  (a) randul exact + --nefinit-unde                                    -> Resume(88000)  BINE
+  azi      (b) alt --pasi-513 + --nefinit-unde, modelul 88.000 scos             -> FromStep1  GRESIT
+  reparat  (b) alt --pasi-513 + --nefinit-unde, modelul 88.000 scos             -> Refused  BINE
+  azi      (c) alt --pasi-513 + --nefinit-unde, acord punct-nou pentru 88.000   -> FromStep1 [disc schimbat: ["acord-punct-nou-folosit.txt", "punct.ck"]]  GRESIT
+  reparat  (c) alt --pasi-513 + --nefinit-unde, acord punct-nou pentru 88.000   -> Refused  BINE
+  azi      (d) alt --pasi-513 + --nefinit-unde, fara model, fara acord          -> Refused  BINE
+  reparat  (d) alt --pasi-513 + --nefinit-unde, fara model, fara acord          -> Refused  BINE
+  azi      (e) fara --nefinit-unde, alt rand, modelul scos (neschimbat)         -> FromStep1  BINE
+  reparat  (e) fara --nefinit-unde, alt rand, modelul scos (neschimbat)         -> FromStep1  BINE
+  azi      (f) fara --nefinit-unde, alt rand, acord (neschimbat)                -> FromStep1 [disc schimbat: ["acord-punct-nou-folosit.txt", "punct.ck"]]  BINE
+  reparat  (f) fara --nefinit-unde, alt rand, acord (neschimbat)                -> FromStep1 [disc schimbat: ["acord-punct-nou-folosit.txt", "punct.ck"]]  BINE
+  R10-1: azi 2 gresite, reparat 0 gresite
+R10-2 (coada: REPORNITA dupa un numar peste randuri nerulate)
+  oprita, fara repornire                                                 oprita = true  (asteptat true) BINE
+  repornita dupa Q-25: Q-26 poate porni                                  oprita = false (asteptat false) BINE
+  repornita dupa Q-25, Q-26 + Q-27 pica: se opreste                      oprita = true  (asteptat true) BINE
+  repornita dupa Q-28 (rand nerulat), Q-26 + Q-27 pica: se opreste?      oprita = false (asteptat true) GRESIT
+  R10-2: 1 gresite (azi; reparatia e in cuvinte)

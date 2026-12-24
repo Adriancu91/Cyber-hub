@@ -179,3 +179,40 @@ de la 15:58 (toate citite). Predările trecerii 8 rămân valabile; R8-1 neaplic
 `fa2e17d0` **nu** scriu, nu redenumesc și nu șterg `punct.ck`, acordul, modelele din `punct-513/` sau pachetul (sigur; fără `--punct-513`
 nu există `ckpt_on`, iar la ≤ 26.000 de pași ar fi oricum `punct-proba.ck`); pornirea cu altă versiune de OS nu face nimic cu punctul (sigur).
 Proba recomandată, doar citire: `antrenare punct-513` primul și ultimul rând al listei → același `pasul 88000` și același sha256.
+
+## Trecerea 10 (2026-12-24 18:38) — OS `main` la `be9219b7` (P6-607: `--nefinit-unde`, Cyber-GPU `bed4c46`, rândul bugetului, repornirea cozii)
+Predicția: `PREDICTIE-11.md` (scrisă înainte). Ieșit: 1 DA, 2 DA, 3 DA, **4 NU** (legarea `pachet` nu se mai aplică, vezi (1)).
+Am citit tot diff-ul (`gpu_i14.rs`, `ciclu.rs`, `coada.rs`, `mod.rs`, `gpu_tur.rs`, `Cargo.*`). Siguranța sărită.
+
+**Ce e bine (sigur, drumul urmărit de două ori):** cu `--nefinit-unde` toate locurile care scriu pe disc în `train_513_resident` sunt închise:
+punctul (`save_with`) și modelul de la capăt (`write_model`) stau amândouă în blocul `ckpt_at`, iar `ckpt_at` are acum `!nf_where`; tăierea
+simulată nu există pe placă (`ckpt_cut = 0`); celelalte `save_with` sunt doar în testele QEMU. Niciun pas trimis înainte (`!nf_where` la
+`next_prep`). Rândul bugetului primește `losses.len()`, care la o reluare include pașii din punct: la A2 ar scrie „după pasul 90.289 din
+170.000” — corect. Cuvântul e scos primul și în `board_command_form`, și în `board_test`, deci restul rândului se citește ca înainte.
+Memoria: `g` + `acc` = 2 × ~368 MiB în RAM, mai puțin decât punctul obișnuit (w + m + v) care a trecut deja în aceeași rulare.
+**La rândul exact din CERERE DE PROBĂ `be9219b`** (rândul Q-25 + `--nefinit-unde`, fără `antrenare punct-nou` și fără `copiaza-pachet` în
+listă): semnătura e a punctului 88.000 → reia de acolo; `punct.ck`, acordul, modelele și pachetul **neatinse — sigur** (completează `PUNCT-88000.md`).
+
+| # | Fișier:rând (`be9219b7`) | Ce se poate întâmpla | Gravitate | Cât de sigur | Reparația |
+|---|---|---|---|---|---|
+| **R10-1** | `gpu_i14.rs:18147-18205`, `22237-22264`; semnătura la `22381` | Semnătura punctului conține `pasi {N}` (și rata, pachetul, fazele). Un rând cu `--nefinit-unde` care diferă de A2 cât de puțin (de ex. `--pasi-513 91000` ca „să fie scurt”) nu e refuzat pe motivul opțiunii: trece la `ckpt_513_guard`. Cu modelul punctului 88.000 scos → **pornește de la pasul 1**, fără puncte, și nu ajunge la 90.290 în `ceas 30` (o noapte de probă pierdută); cu un acord `antrenare punct-nou` pentru 88.000 → acordul e **mutat** în `…-folosit` (o scriere în `punct-513/`, exact ce nota 16:27 nu voia). Fără model și fără acord: refuz, nimic atins. | blocaj (proba pierdută) + mărunt pe disc | **sigur** (cod de două ori + modelul pe procesor) | `reparatii-5/R10-1/reparatie.diff`: cu `--nefinit-unde`, fără reluare = refuz înainte de primul pas, înaintea pazei. 0 erori / 45. Până se aplică: rândul probei = rândul tăiat, cuvânt cu cuvânt, plus `--nefinit-unde`. |
+| R10-2 | `coada.rs:220-232`, `283-292` | `coada: REPORNITA dupa Q-<nr>` ridică oprirea și numărătoarea eșecurilor pentru toate rândurile ≤ `<nr>`, și pentru cele încă **nerulate**. Un număr scris prea mare (de ex. Q-28 când abia Q-25 a căzut) lasă Q-26 … Q-28 să cadă la rând fără ca coada să se oprească (proba: 2 eșecuri noi, oprita = NU). Fiecare rând rulează o singură dată, deci paguba are capăt. | mărunt | sigur (cod + modelul pe procesor) | în cuvinte: `restarted_after` folosește cel mult cel mai nou rând din fișierul de stare (`min(nr, newest)`), sau rândul repornirii e refuzat dacă `<nr>` nu a rulat încă. Proba QEMU: în `coada::self_test` 8b, `REPORNITA dupa Q-7` cu Q-6 / Q-7 nerulate, apoi două `ESUAT` → `Stopped`. |
+| R10-3 | `gpu_i14.rs:20538-20543`, `22138` | Cu `--nefinit-unde`, dacă rularea se oprește din hub, raportul scrie „punctul de control scris după el”; dacă ajunge la bugetul rețetei, „ultimul punct de control = după pasul N, notat terminat”. Niciunul nu e adevărat (nu se scrie nimic). Rândul de la capăt „puncte de control scrise … 0” îl contrazice, dar cine citește doar rândul opririi se înșală. | mărunt (text) | sigur | `reparatii-5/R10-1/reparatie-R10-3.diff`. 0 erori / 45. |
+| R10-4 | `gpu_i14.rs:19689-19704`, `20531`; `pierderi_ferestre.rs:192-221` | Cu `--pierderi-ferestre` în rând, jurnalul pierderilor pe fereastră se scrie și cu `--nefinit-unde` (`/disk/antrenare/pierderi-ferestre/<semnătura>/p000088001.kpf` + `semnatura.txt`, rescrise). Rândul A2 (Q-25) **nu** are `--pierderi-ferestre`, deci azi nu se întâmplă; „nimic scris” din P6-607 e adevărat doar pentru `punct-513/`. | mărunt | sigur (drumul); probabil fără efect (rândul de azi) | în cuvinte: `win_losses = None` când `nf_where`, sau propoziția din P6-607 restrânsă la „niciun punct, niciun model”. |
+| R10-5 | `gpu_i14.rs:18204-18235` (Z4-2) | Cu `--nefinit-unde` se cere tot locul pentru puncte noi + model, deși nu se scrie nimic: pe un disc aproape plin proba e refuzată fără motiv. | mărunt | sigur | în cuvinte: `need = 0` când `nf_where`. |
+
+**`--nefinit-unde` în `ciclu.rs`:** primit doar ca ultim cuvânt, o dată, cu `--pasi-513`; refuzurile au motivul (testele din `self_test`
+acoperă cele trei forme greșite). Nimic greșit. **Coada (`coada.rs`, testul 8b):** fără rândul repornirii totul e ca înainte (`after = 0`
+→ orice `OPRITA` ține); o repornire mai veche nu ridică o oprire mai nouă; două eșecuri noi o opresc iar — corect; singura gaură e R10-2.
+**Tot neaplicate, dar se aplică curat pe `be9219b7`:** Z9-1, Z9-2, Z7-3, R4-2, R5-1, R8-1 (+ R8-2) (`git apply --check`).
+
+### (1) Legări: `LEGARI-TOATE.md`, `aplica-toate.sh` și `aduna-pachet` (noi) → `LEGARI-CITITE.md`, trecerea 10
+### Primele 10, acum
+1. **Z9-1** · 2. **EC1-3** · 3. **Z9-2** · 4. **R4-2** · 5. **EC1-1** · 6. **Z7-3** · 7. **R10-1** (o probă `--nefinit-unde` cu alt rând:
+de la pasul 1 sau acordul mutat; reparația gata) · 8. **R6-1** · 9. **DS-1** · 10. **R8-1**. (Apoi: R5-3, R5-1, PK-2, R5-2, SC-2, EC1-2,
+R8-3, R10-2, R6-2, R6-3, R8-4, DS-2, SC-1, NR-1, IN-1, DS-3, VP-2, NR-2, R10-3, R10-4, R10-5, R8-2, VP-1, R5-5, TC-1.)
+
+PREDARE → cyber-universe: trecerea 10 — P6-607 citit: corect la rândul CERERII; R10-1 + R10-3 (`reparatii-5/R10-1/`, `git apply`,
+0 erori / 45), R10-2, R10-4, R10-5 în cuvinte; proba pe procesor: `cargo run --release` în `reparatii-5/R10-1/test/` = `IESIRE.txt`.
+PREDARE → centru: rândul probei `--nefinit-unde` trebuie să fie rândul Q-25 **cuvânt cu cuvânt** + `--nefinit-unde` (cum e în CERERE);
+lista fără `antrenare punct-nou` și fără `antrenare copiaza-pachet`.

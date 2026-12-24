@@ -1,0 +1,24 @@
+diff --git a/kernel/src/drivers/gpu_i14.rs b/kernel/src/drivers/gpu_i14.rs
+index 9c317346..608c11c0 100644
+--- a/kernel/src/drivers/gpu_i14.rs
++++ b/kernel/src/drivers/gpu_i14.rs
+@@ -20538,7 +20538,7 @@ fn train_513_resident<V: Mmio + ?Sized, K: Clock + ?Sized>(
+         if urgent_stop.get() {
+             lines.push(format!(
+                 "{}: kronos --gpu: {}: OPRITA DE URGENTA (C-200, nivelul 1 din hub) dupa pasul {} din {}: pasul in lucru terminat{}; se poate relua de la punct",
+-                p, tag, steps_run, steps, if ckpt_on { ", punctul de control scris dupa el" } else { " (fara --punct-513: niciun punct de control)" }
++                p, tag, steps_run, steps, if nf_where { " (--nefinit-unde: niciun punct de control scris)" } else if ckpt_on { ", punctul de control scris dupa el" } else { " (fara --punct-513: niciun punct de control)" }
+             ));
+         }
+         // P6-435 f: the stop at the recipe's budget (or why the clock did not reach it).
+@@ -20549,6 +20549,10 @@ fn train_513_resident<V: Mmio + ?Sized, K: Clock + ?Sized>(
+             } else {
+                 lines.push(budget_513_line(p, tag, budget_last.get(), steps, losses.len(), c.budget_s, run_secs(), budget_sim));
+             }
++            // R10-3 (e25-revizie-os): with `--nefinit-unde` the stop at the budget wrote no checkpoint (the line above says one).
++            if nf_where && budget_last.get().is_some() {
++                lines.push(format!("{}: kronos --gpu: {}: --nefinit-unde: la oprire NU s-a scris niciun punct de control; pe disc ramane punctul de la care s-a reluat", p, tag));
++            }
+         }
+         // P6-435: the rates the recipe's clock gave (first, highest, last step of this start) and the clock at the end.
+         if let Some(c) = lr_clock.as_ref() {
