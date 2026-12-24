@@ -1,1 +1,1 @@
-liber · terminat 2026-12-24 06:16 · următorul pas: N3b, B6 — traducerea funcțiilor abia la primul apel (pornirea paginii, pasul mare), apoi background-position în scurtătură, contain-intrinsic-size, columns
+ocupat · început 2026-12-24 06:25 · sarcina: N3b, B6 partea 184 (CSS: background-position în scurtătură, contain-intrinsic-size, columns — sau pornirea paginii, după măsurătoare) · estimat gata: 08:55
