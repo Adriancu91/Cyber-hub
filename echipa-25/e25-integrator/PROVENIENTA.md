@@ -34,3 +34,4 @@ Tabelele de probă: făcute de `legari/memoria/proba/fa_tabele` cu același crat
   tăierea = crate-ul `construieste_r4`, textul PDF = `pdf_text_r4`, ambele ale `e25-note`. Ajutoarele de disc sunt cele ale programului nostru `note-r4`.
 - Cazurile probei (`construieste-r4/proba/fa_cazuri.py`): „examene” inventate de generatorul `e25-note/vectori/fa_vectori_construieste.py` (sămânța
   2424, 40, felul B); rezultatul așteptat = `construieste.py` adevărat, Python 3.12. Nimic din subiectele oficiale.
+- `legari/desface-parquet/proba/pagini.py`, `fa_niveluri.py`, `legari/pachet/proba/fa_harta_rea.py` (24 dec, seara): scrise aici; antetele paginilor după specificația publică Apache Parquet (`parquet.thrift`) și Thrift Compact Protocol. Reparațiile PK-2, DS-1, EC1-1, EC1-2: codul lui `e25-revizie-os` (`reparatii-5/`); DS-2, NE-1, CR-1, CR-3, AP-1, VP-1, DP-1: scrise aici, după observațiile lui.

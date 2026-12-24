@@ -13,3 +13,10 @@ aplice **o singură dată**, pun în legări reparațiile mărunte din `e25-revi
 Fișiere atinse: ~8 de cod, plus cazuri noi în 2–3 scenarii. Ce cred că pică: o probă care ține la literă un mesaj schimbat (30 %);
 avertismentele rămân ale bazei (95 %). Nu ating: `criptarea`, salutul, controlul Telecomenzii, lista albă.
 T1-d (`telecomanda/schimb` cu `termina`): **nu** o leg în runda asta — schimbă ce are voie sesiunea după ieșirea din control; întreb centrul.
+
+## Ce a ieșit (23:00)
+- LG: DA pe toate trei; dar prima mutare a dependenței s-a bătut cu `cec3` (a doua, după `cyber_tls`, nu). `cargo` **schimbă** `kernel/Cargo.lock` la prima construire
+  (l-am scos din diferență): aici am prezis greșit.
+- Reparațiile revizorului: PK-2 și EC1-1 / 2 s-au aplicat; DS-1 nu (ciocnirea cu `desface-parquet`, cum mă temeam), pusă de mână, același cod.
+- Scenariile vechi: DA, trec toate. Niciun mesaj ținut la literă nu a picat. Avertismentele: DA, ca baza.
+- Neprezis: cazul „v1” al lui `desface-parquet` nu era v1.

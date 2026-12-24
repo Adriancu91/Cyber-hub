@@ -45,6 +45,27 @@ Niciuna nu schimbă `kernel/src/` fără proba ei, în afară de: consola (`shel
 fișiere și scriere doar în dosarul cerut la 10) și Telecomanda (`net/telecomanda*`, `ui/`: legările 2–4, toate după `salut 1 cec3`;
 o pagină veche merge exact ca azi). Avertismentele nucleului: ca baza, cu toate legările (pe `8b2923cc` 44 / 116 / 108; pe `be9219b7` **45 / 116 / 108** — al 45-lea e al bazei).
 
+## Ce a ieșit aici, a treia tură (24 dec, 20:57 – 23:00, bazele `b04649d1` și `49ad1288`)
+**Ce s-a schimbat pentru voi:** reparațiile celui de-al doilea cititor sunt acum **în legări**. `reparatii-5/PK-2`, `DS-1` și `EC1-1-2` **nu se mai aplică separat** (s-ar bate).
+| Legarea | Ce a intrat (codurile din `e25-revizie-os/LEGARI-CITITE.md`) |
+|---|---|
+| `pachet` | LG-1 / LG-2: fără revizia Cyber-GPU în context; `kernel/Cargo.lock` îl completează prima construire; PK-2 |
+| `note-ec1` | EC1-1, EC1-2 (scenariul are acum `timeout=900`; aici a ținut 416 s) |
+| `desfacere` | DS-1, DS-2 |
+| `desface-parquet` | DP-1; un caz cu pagini v1 adevărate (scrisesem greșit că era deja: vezi `CITESTE.md`) |
+| `aduna-pachet` | AP-1, VP-1 |
+| `note-r4`, `note-examene`, `construieste-r4` | NE-1, CR-1, CR-3 (și aceeași scriere la `note-r4`) |
+
+`cec3`, `intrari`, `schimb`: neschimbate. `verifica-pachet`, `memoria`: doar rândurile de context. Rămân: EC1-3 – EC1-5, SC-1, SC-2, IN-1, DS-3, NR-1, NR-2, DP-2.
+
+| Proba | Rezultat |
+|---|---|
+| `aplica-toate.sh … --fara-qemu --cu-memoria` pe clone curate, la `b04649d1` și la `49ad1288` (P6-609) | **`TOATE TREC`** la amândouă: 13 legări, avertismente 45 / 116 / 108 = baza, `user/` 0 erori |
+| doar aplicarea: pe `be9219b7` și pe o copie cu o revizie Cyber-GPU inventată în `kernel/` | se aplică toate 13 |
+| QEMU la `b04649d1` (toate 13 legările) | 17 scenarii trec: toate din tabelul mare de sus, fără `antrenare-pachet`, `kronos-note-ec1`, `kronos-memoria` (nerulate acolo până la capăt: am șters eu din greșeală dosarul probei) |
+| QEMU la `49ad1288` (P6-609 a schimbat `rename` / `remove` pe disc) | 7 / 7: `kronos-note-ec1`, `antrenare-pachet`, `kronos-memoria`, `desface`, `aduna-pachet`, `telecomanda-schimb`, `lansator`; celelalte 13 nu au fost rulate din nou pe baza asta |
+| martorul: probele noi cu **codul vechi** (`desface`, `desface-parquet`, `note-r4`, `note-examene`, `construieste-r4`, `antrenare-pachet-refa`; DS-2 separat) | pică toate, fiecare la cazul ei nou, deci probele prind greșelile. Fără martor: EC1-1, EC1-2, AP-1, VP-1 |
+
 ## Ce a ieșit aici, a doua tură (24 dec seara, baza `be9219b7`)
 | Proba | Rezultat |
 |---|---|
