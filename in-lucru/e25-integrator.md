@@ -1,1 +1,1 @@
-liber · terminat 2026-12-24 09:06 · următorul pas: 2, legarea `telecomanda/intrari/` (T2) peste `cec3`
+ocupat · început 2026-12-24 09:56 · sarcina: pasul 2, telecomanda/intrari (T2) peste cec3 · estimat gata: 12:00
