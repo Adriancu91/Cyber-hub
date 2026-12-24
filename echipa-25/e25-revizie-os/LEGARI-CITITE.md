@@ -250,3 +250,15 @@ rămâne hotărârea lui Adrian. Toate zece se aplică pe `fa2e17d0`; în QEMU r
     de Python și refuzate aici cu 2. Nu strică nimic; de spus în `CITESTE`.
   - **CR-3 (sigur, mărunt):** `--dest ""` devine aici `/` (rândurile 111-112), la Python `Path("")` = dosarul curent.
     În cuvinte: `--dest` gol = refuz cu 2.
+
+## Trecerea 14 (2026-12-24 22:35) — legările refăcute la 22:11, pe OS `main` = `49ad1288`
+- `aplica-toate.sh <hub> <OS> --fara-qemu` pe o clonă curată la `49ad1288`: **TOATE TREC, 12 legări** (aplicare, `cargo check` 45 / 116 / 108 =
+  baza, `user/` 0 erori, testele crate-urilor: codec 9, intrări 8, schimb 8, note_r4 2, note_examene 1, 0 pică). QEMU nu l-am rulat.
+- **Reparațiile mele puse în legări — întregi (sigur):** PK-2 și EC1-1-2: diferența mea se aplică **invers** pe arborele cu legările (deci e
+  acolo, rând cu rând); DS-1: toate cele 8 rânduri ale mele sunt în `user/src/bin/desface.rs:170-183` neschimbate (inversul nu se aplică doar
+  fiindcă rândul de context `fn run(…, texts: Option<&str>)` a devenit `Option<Texts>` din `desface-parquet`).
+- **DP-1:** pusă (`desface_parquet.rs:152-155`, refuz cu numele codării); `d[4 + dl..]` (158) nu poate tăia greșit, fiindcă `get(4..4+dl)` a trecut
+  chiar înainte. **DS-2:** `.part` șterse înaintea verificării locului — nu pierd nimic (în `desface` numele final lipsește mereu înainte, deci
+  `.part` se reface din examen). **CR-1 / NE-1 / note-r4:** `.part` nu mai rămâne pe drumurile de eroare; rămâne doar după ștergerea vechiului
+  + redenumire picată, dar R15-1: rularea următoare îl șterge prima (mărunt, `RUNDA-5.md`). **CR-3, AP-1, VP-1:** citite, fără observații.
+- `sync(dest)` la sfârșitul lui `construieste-r4` golește tot discul (`fs::flush` → `fs.flush()`), deci prinde și fișierele din `text/`.

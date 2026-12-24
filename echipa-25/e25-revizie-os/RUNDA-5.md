@@ -291,3 +291,38 @@ PREDARE → centru: rândul (b) nu atinge punctul 88.000 (sigur); până intră 
   probabil nu). Se potrivește cu `e25-revizie-motor`.
 - **R14-1 (sigur, blocaj al probei de diagnostic):** `be9219b` / `b04649d1` nu poate relua niciodată punctul 88.000 (scris de `36dee32`), nici
   cu `--nefinit-unde`, care nu scrie nimic. Reparația: `reparatii-5/R14-1/` (singură sau peste R10-1), `cargo check` 0 erori, test 8 / 8.
+
+## Trecerea 14 — 2026-12-24 22:35 — OS `main` = `49ad1288` (P6-609 `1661ffeb`: R4-2, Z9-1, Z9-2, Z7-3)
+Predicția: `PREDICTIE-15.md` (scrisă înaintea primei comenzi). Doar citire și `cargo check` pe procesor; nimic în QEMU, nimic pe placă.
+
+**(a) Au intrat reparațiile cum le-am scris? DA — sigur.** Am pus cele patru diferențe ale mele (`reparatii-4/R4-2`, `reparatii/Z9-1`, `Z9-2`,
+`Z7-3`) pe `b04649d1` (părintele lui P6-609; toate se aplică) și am comparat arborele cu `1661ffeb`: în `bucati.rs`, `fs/mod.rs`, `vfs.rs`,
+`randuri.rs` și în cele patru locuri `zeroed` din `gpu_i14.rs` **nicio deosebire**. Ce are P6-609 în plus e numai probă: `fat32::RENAME_CUT`
+(sub `test-disc-propriu`, care nu e în construirea normală: `kernel/Cargo.toml:44`), `zeroed_self_test` (sub `qemu-test`; `HEAP_MAX + PAGE`
+e refuzat în `heap.rs:217` înainte de orice mapare, deci proba nu ia memorie), cele două redenumiri tăiate din `test_own_disk`, rularea
+„dinainte” din `sim_chain` și verificarea din `tools/after-auto-randuri.sh`. Nimic pierdut pe drum.
+`new_run()` e chemat o singură dată în cod adevărat (`gpu_i14.rs:15403`, `if long`), ca în diferența mea.
+
+**(b) Greșeli noi cu pierdere de date sau oprirea unei nopți:** niciuna în P6-609. Locurile rămase cu `vec![0u8; …]` în `gpu_i14.rs`
+(3759, 5355, 7809, 9407, 21329) sunt mici și mărginite de zona probei (nu de arenă): nu țin de Z7-3.
+
+**Reparațiile mele încă neaplicate, pe `49ad1288`:** R10-1, R10-3, R14-1 (peste R10-1), R12-1, R5-1, R8-1, R8-2 se aplică **toate șapte
+împreună**, în ordinea aceasta; `cargo check --release` 0 erori, avertismente 45 / 116 / 108 = baza (fără trăsături / `qemu-test` /
+`qemu-test,test-gpu-sim`). Sigur (rulat).
+
+**(1) Legările lui `e25-integrator` (refăcute la 22:11):** toate 12 se aplică pe `49ad1288` cu `aplica-toate.sh --fara-qemu`; avertismente
+45 / 116 / 108 = baza; testele crate-urilor trec. Detaliile: `LEGARI-CITITE.md`, trecerea 14.
+
+| # | Fișier:rând (cu legările) | Ce se poate întâmpla | Gravitate | Cât de sigur | Reparația |
+|---|---|---|---|---|---|
+| R15-1 | `user/src/bin/construieste-r4.rs:66-67`, `note-examene.rs:112-113`, `note-r4.rs:92-93` (CR-1 / NE-1 puse de integrator) | Dacă redenumirea `.part → nume` pică după ce vechiul a fost șters (sau curentul cade între cele două), mesajul spune „fișierul nou a rămas ca `X.part`”. Dar **primul lucru** al rulării următoare e `remove(&part)`: singura copie întreagă e ștearsă înainte să se scrie alta. Se reface din aceleași intrări, deci nu se pierde ceva de neînlocuit. | mărunt | sigur (urmărit în toate trei) | În cuvinte: vechiul redenumit întâi în `X.vechi`, apoi `.part → X`, apoi `X.vechi` șters (ca `bucati::write_safe`), ca numele să nu lipsească niciodată; sau, la pornire, dacă `X` lipsește și `X.part` există, mesaj în loc de ștergere. |
+
+### Primele 10, acum (Z9-1, Z9-2, R4-2, Z7-3 ies: sunt în `main`)
+1. **R14-1** (proba de diagnostic NaN nu poate relua punctul 88.000) · 2. **EC1-3** · 3. **R10-1** · 4. **R12-1** · 5. **R6-1** · 6. **R8-1** ·
+7. **EC1-1** (acum în legarea `note-ec1`) · 8. **DS-1** (acum în legarea `desfacere`) · 9. **R5-3** · 10. **R5-1**.
+(Apoi: PK-2 (în legarea `pachet`), R5-2, SC-2, EC1-2, R8-3, R10-2, R6-2, R6-3, R8-4, DS-2, NE-1, CR-1, R15-1, SC-1, NR-1, IN-1, DS-3, VP-2, NR-2,
+NE-2, R12-3, CR-2, CR-3, R10-3, R10-4, R10-5, R8-2, VP-1, R5-5, TC-1.)
+
+PREDARE → cyber-universe: trecerea 14 — P6-609 verificat (cele patru reparații întregi); de aplicat, în ordine, pe `49ad1288`:
+`reparatii-5/R10-1/reparatie.diff`, `R10-1/reparatie-R10-3.diff`, `R14-1/reparatie-peste-R10-1.diff`, `R12-1/reparatie.diff`,
+`R5-1/reparatie.diff`, `R8-1/reparatie.diff`, `R8-1/reparatie-R8-2.diff` (`git apply`; 0 erori, avertismentele bazei).
