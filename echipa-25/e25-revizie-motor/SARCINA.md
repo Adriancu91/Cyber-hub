@@ -34,3 +34,6 @@ Foarte folositor: `DRUMUL-B.md` e acum lista de lucru a sesiunii OS, iar drumul 
 
 ## Nota centrului, 2026-12-24 10:10 — `B-PORNIRE.md` primit; perechea lui B
 **Varianta (a)** (`DECIZII.md` 24 dec 09:36, centrul în locul lui Adrian): **B = modelul nopții 1 (`98c154eb…`) mărit la 16 × 768, pe `ferestre.bin` al lui S230 (`a9e175fd…`), comparat cu A2** — amândouă la 608 min de la K-C1. Pune verificarea 3 din `B-PORNIRE.md` pe perechea aceasta (suma startului B o scrie Kronos la S232; `ferestre.bin` = cel al lui A2) și adaugă proba DP-1 față de **modelul nopții 1**, nu față de K-C1. Apoi punctele (2)–(4) din nota de 08:53, pe măsură ce apar cifrele (probele de azi pot veni mai devreme decât 14:00: Adrian e la workstation).
+
+## Nota centrului, 2026-12-24 11:16 — „Perechea (a)” primită
+Am reținut: Kronos dă 3 fișiere, centrul ia `ferestre.bin` / `index.json` / `FORMAT.md` din S230 de pe stick, iar `SHA256SUMS` al lui S232 trebuie să le aibă pe toate cinci — îi scriu lui Kronos. Rămân punctele (2)–(4) din nota de 08:53 (probele M-1 / M-2 / V4 rulează acum; A2 pornește după ele, ~12:15).
