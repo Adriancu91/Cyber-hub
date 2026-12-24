@@ -3,6 +3,7 @@
  "felie_treceri": 0,
  "felie_parte": 0.1,
  "tarziu": false,
+ "mascat": false,
  "ferestre_felie": 0,
  "pozitii_felie": 0,
  "ferestre_wiki_folosite": 60800,
@@ -11,7 +12,7 @@
  "lot": 16,
  "lr": 0.001,
  "samanta": 2,
- "gata": false,
+ "gata": true,
  "istoric": [
   {
    "pas": 0,
@@ -168,8 +169,73 @@
    "dif_wiki": 0.029790884648166482,
    "lr": 0.00026759837933764774,
    "sec": 1156.8
+  },
+  {
+   "pas": 3000,
+   "felie_vazuta": 0,
+   "treceri_felie": 0.0,
+   "bpb_proba": 1.9237721976931397,
+   "bpb_proba_felie": 2.413895141591902,
+   "bpb_text_felie": 2.429496773672101,
+   "bpb_text_wiki": 1.8886133651221386,
+   "dif_felie": -0.015601632080199046,
+   "dif_wiki": 0.03515883257100105,
+   "lr": 0.00020012407054358273,
+   "sec": 1239.3
+  },
+  {
+   "pas": 3250,
+   "felie_vazuta": 0,
+   "treceri_felie": 0.0,
+   "bpb_proba": 1.9039291111840733,
+   "bpb_proba_felie": 2.3784512564307865,
+   "bpb_text_felie": 2.395298640250866,
+   "bpb_text_wiki": 1.8681762667297215,
+   "dif_felie": -0.016847383820079553,
+   "dif_wiki": 0.035752844454351784,
+   "lr": 0.00014835552501872885,
+   "sec": 1323.4
+  },
+  {
+   "pas": 3500,
+   "felie_vazuta": 0,
+   "treceri_felie": 0.0,
+   "bpb_proba": 1.8913065567464247,
+   "bpb_proba_felie": 2.361050225266949,
+   "bpb_text_felie": 2.376802278445783,
+   "bpb_text_wiki": 1.8510356230731722,
+   "dif_felie": -0.01575205317883377,
+   "dif_wiki": 0.04027093367325252,
+   "lr": 0.00011461660803174803,
+   "sec": 1407.7
+  },
+  {
+   "pas": 3750,
+   "felie_vazuta": 0,
+   "treceri_felie": 0.0,
+   "bpb_proba": 1.8797822527003218,
+   "bpb_proba_felie": 2.347409617627247,
+   "bpb_text_felie": 2.36491756348618,
+   "bpb_text_wiki": 1.8390508612719803,
+   "dif_felie": -0.017507945858933116,
+   "dif_wiki": 0.04073139142834159,
+   "lr": 0.0001004218434425139,
+   "sec": 1489.5
+  },
+  {
+   "pas": 3800,
+   "felie_vazuta": 0,
+   "treceri_felie": 0.0,
+   "bpb_proba": 1.8795261245728305,
+   "bpb_proba_felie": 2.3537559803502757,
+   "bpb_text_felie": 2.371342278354186,
+   "bpb_text_wiki": 1.8378410324523933,
+   "dif_felie": -0.01758629800391054,
+   "dif_wiki": 0.04168509212043725,
+   "lr": 0.00010000016221043515,
+   "sec": 1517.3
   }
  ],
  "fire": 2,
- "sec_total": 1156.8
+ "sec_total": 1517.3
 }
