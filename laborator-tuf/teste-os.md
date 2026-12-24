@@ -4,6 +4,7 @@ Scrise de `laborator-tuf/ci/ci-tuf.sh`: build + toate scenariile QEMU, pe vârfu
 
 | Când | Ramura | Commit | Rezultat | Ce a picat | Durata |
 |---|---|---|---|---|---|
+| 24.12 09:23 | `main` [candidat] | `8890844` | **candidat bun** `cand-801o` (11 scenarii) | — | 51 min |
 | 24.12 06:08 | `main` [candidat] | `1017dd3` | **candidat bun** `cand-801n` (11 scenarii) | — | 46 min |
 | 24.12 01:44 | `main` | `3c98c06` | **roșu** (449 trecute) | antrenare-copiaza-pachet kronos-gpu-argmax-top-d2 navigator-public  | 4 h 46 min |
 | 23.12 20:54 | `main` | `ca4b498` | **roșu** (433 trecute) — *13 din cele 15 sunt înghețate de mână, nu roșii adevărate (vezi `rosu-main.md`)* | kronos-gpu-antrenare-513-coada-pf kronos-gpu-antrenare-513-treapta-lansare kronos-gpu-antrenare-513-v9-nt-plin kronos-gpu-antrenare-513-bucati-fereastra kronos-gpu-antrenare-513-v9-plin kronos-gpu-antrenare-513-dw-lat kronos-gpu-antrenare-513-100k kronos-gpu gpu-viteza-1800 kronos-gpu-mm-tc128-v4 punte kronos-gpu-bariera kronos-gpu-strica kronos-gpu-argmax-top kronos-kgr  | 4 h 49 min |
