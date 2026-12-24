@@ -47,3 +47,4 @@ Q-23 · PORNIT 10:29 · cand-801n; citit de OS-ul 1017dd39e4bf2ee9fd78 pornit de
 Q-23 · ESUAT 11:44 · CICLU ESUAT: lista taiata (pana, blocare sau repornire): lista nu cere reluarea (`reia N`)
 Q-24 · PORNIT 11:49 · cand-801k; citit de OS-ul 36dee321e76127b8abdb pornit de pe stick
 Q-24 · GATA 11:49 · REZULTAT: 1 rulate, 0 refuzate, 1 s; teste pe placa pornite: 0
+Q-25 · PORNIT 11:54 · cand-801k; citit de OS-ul 36dee321e76127b8abdb pornit de pe stick
