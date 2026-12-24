@@ -21,3 +21,6 @@ Româna cu T1: **−1 % … −3 %**; pe contextele nevăzute aproape nimic (sub
 
 ## Granițe
 Doar procesor, nimic pe placă; nimic nu intră în datele de învățare și nimic din Kronos nu se schimbă; fără alt AI; tabelul e o numărare a textului deja folosit. Dacă proba trece, **legarea în Kronos / în OS e o hotărâre separată** a lui Adrian.
+
+## Ce a ieșit (Kronos S229, 24 dec 2026, 09:19 — trecut aici de centru la 09:36)
+**„Merită legat.”** Româna 1,144049 → **1,109182 (−3,05 %)** cu 7 % tabel + 93 % model; N1 0,2408 → **0,2174**; λ = 0 identic. A2-1, A2-2, A2-3: toate trec. Pe nevăzut −2,74 %; continuarea de cuvânt −8,3 %; cifrele +0,18 %. Predicția centrului (−1 … −3 %; pe nevăzut sub 1 %): prima atinsă la margine, a doua greșită — a patra oară când prezic prea puțin la ideea asta. Raportul întreg: depozitul Kronos, `docs/rapoarte/2026-12-24_0919_S229_A2_memoria_numarata.md`. **Ce urmează (pasul 4):** tabelul întreg ar cere 15–65 GB în RAM (estimat) → întâi „tabelul tăiat” în simulare (`e25-memoria`), apoi hotărârea lui Adrian despre legarea în Kronos / OS.
