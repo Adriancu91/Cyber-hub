@@ -24,6 +24,7 @@ p.add_argument("--porneste", default="")
 p.add_argument("--salveaza-la", type=int, default=-1)
 p.add_argument("--salveaza", default="")
 p.add_argument("--evaluari", type=int, default=100)
+p.add_argument("--note_la", default="", help="(SIM-5 v2) pași în plus la care se dă nota, ex. 3500,4000")
 p.add_argument("--iesire", required=True)
 a = p.parse_args()
 torch.set_num_threads(2)
@@ -67,11 +68,23 @@ torch.manual_seed(a.samanta)
 gen = np.random.default_rng(a.samanta)
 model = Model(straturi=a.straturi)
 opt = optimizator(model, a.lr)
-pas, istoric = 0, []
+pas, istoric, noi_idx = 0, [], []
 if a.porneste:
     st = torch.load(a.porneste, weights_only=False)
     model = Model(straturi=st["straturi"]); model.load_state_dict(st["model"])
-    opt = optimizator(model, a.lr); opt.load_state_dict(st["opt"])
+    noi_idx = list(st.get("noi", []))
+    if noi_idx:   # (SIM-5 v2) reluarea unui model mărit: aceleași 4 grupe ale optimizatorului, în aceeași ordine
+        vechi_p = [(n, q) for n, q in model.named_parameters()
+                   if not any(n.startswith("blocuri.%d." % i) for i in noi_idx)]
+        opt = torch.optim.AdamW([{"params": [q for n, q in vechi_p if q.dim() >= 2 and "poz" not in n], "weight_decay": 0.1},
+                                 {"params": [q for n, q in vechi_p if not (q.dim() >= 2 and "poz" not in n)], "weight_decay": 0.0}],
+                                lr=a.lr, betas=(0.9, 0.95))
+        nq = [q for i in noi_idx for q in model.blocuri[i].parameters()]
+        opt.add_param_group({"params": [q for q in nq if q.dim() >= 2], "weight_decay": 0.1})
+        opt.add_param_group({"params": [q for q in nq if q.dim() < 2], "weight_decay": 0.0})
+    else:
+        opt = optimizator(model, a.lr)
+    opt.load_state_dict(st["opt"])
     torch.set_rng_state(st["rng_torch"]); gen.bit_generator.state = st["rng_np"]
     pas, istoric = st["pas"], list(st["istoric"])
 
@@ -109,6 +122,7 @@ if a.brat in ("Gz", "Gs", "Gsr"):
                 n.c = 0.0
         lst = vechi + noi
     model.blocuri = torch.nn.ModuleList(lst)
+    noi_idx = [i for i, b in enumerate(lst) if any(b is n for n in noi)]
     dec, nodec = [], []
     for n in noi:
         for q in n.parameters():
@@ -146,9 +160,10 @@ for k in range(a.pasi):
         istoric.append({"pas": pas, "bpb": nota(), "pierdere_lot": loss.item()})
         torch.save({"model": model.state_dict(), "opt": opt.state_dict(), "rng_torch": torch.get_rng_state(),
                     "rng_np": gen.bit_generator.state, "pas": pas, "istoric": list(istoric),
-                    "straturi": len(model.blocuri)}, a.salveaza)
+                    "straturi": len(model.blocuri), "noi": noi_idx}, a.salveaza)
         continue
-    if pas % a.evaluari == 0 or k == a.pasi - 1 or (marire and (pas - p0) in dupa_marire) or pas in (25, 50):
+    if pas % a.evaluari == 0 or k == a.pasi - 1 or (marire and (pas - p0) in dupa_marire) or pas in (25, 50) \
+            or str(pas) in a.note_la.split(","):
         istoric.append({"pas": pas, "bpb": nota(), "pierdere_lot": loss.item(), "sec": round(time.time() - t0, 1)})
         print(json.dumps(istoric[-1]), flush=True)
 
