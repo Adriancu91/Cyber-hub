@@ -3521,8 +3521,9 @@ fn cldr(language: &str) -> V {
     include_str!("cldr.txt").lines().find_map(|l| l.strip_prefix(language)?.strip_prefix('\t')).map_or(V::Null, s)
 }
 
-/// The whole prelude as one script.
-fn prelude() -> String {
+/// The whole prelude as one script (public for the tests: `tests/pagina.rs`, the prelude read on skips).
+#[doc(hidden)]
+pub fn prelude() -> String {
     let mut t = String::from("(function (newRealm, gazda, X, frame) { 'use strict';\n");
     for part in PRELUDE {
         t.push_str(part);

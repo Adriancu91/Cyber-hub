@@ -332,6 +332,10 @@ Model de urmat: `src/arbore.rs` (arborele de probă) și `examples/pagina.rs`.
 - Locurile din `@keyframes` pot fi scrise cu `calc()` (`calc(10%)`, `entry calc(10%)`).
 - `cyber_js` **nu s-a schimbat** în sesiunea asta.
 
+### Sesiunea 56 (24 dec 2026)
+- **`cyber_js` s-a schimbat** (doar viteză, nimic nou de legat): corpurile funcțiilor din preludiu (codul nostru, `Engine::compile_prelude`) nu se mai citesc la pornire, ci doar se sar, cu acoladele numărate (`lexer.rs`: `skip_body`; `parser.rs`: `skip_body`, `lazy_body`; `ast.rs`: `Function::lazy`), și se citesc de-a binelea la primul apel. Scripturile paginilor se citesc întregi, ca înainte. Prima pagină: −41,2 % instrucțiuni (1,137 → 0,669 miliarde); paginile următoare la fel. Ce vede o pagină rămâne la fel (test262 întreg, la fel; testul nou `prelude_read_on_skips` cere același arbore citit întreg și pe sărite).
+- **Pentru gazdă:** nimic de legat. Dacă se schimbă preludiul, testul `prelude_read_on_skips` spune dacă săritul îl citește bine; `cyber_pagina::prelude()` dă textul lui (doar pentru teste).
+
 ### Sesiunea 55 (24 dec 2026)
 - **`cyber_js` s-a schimbat** (doar viteză, nimic nou de legat): o funcție (obișnuită, săgeată, metodă, getter, setter) e tradusă în codul motorului abia la primul ei apel, nu la citirea scriptului (`compiler.rs`: `Lazy`, `lazy_here`, `compile_lazy`, `CScope::freeze`; `vm.rs`: `template_code`). Traducătorul ține minte, pentru ea, numele din jur așa cum erau în locul unde e scrisă, deci codul iese la fel. Constructorii de clasă, câmpurile și corpul modulelor se traduc tot la început. Toată compilarea folosește aceleași șiruri pentru nume, și funcțiile traduse mai târziu. Prima pagină: −26,5 % instrucțiuni, pe ceas 262 → 153 ms; paginile următoare la fel. Ce vede o pagină rămâne la fel (test262 întreg, la fel).
 - **Pentru gazdă:** o funcție care folosește ceva ce motorul nu știe încă oprește scriptul abia când e chemată (aceeași eroare `JsError::Unsupported`), nu la citire. `Engine::disassemble` arată doar funcțiile traduse deja.

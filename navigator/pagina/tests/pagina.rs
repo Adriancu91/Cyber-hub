@@ -3934,3 +3934,11 @@ fn lists_of_rules_in_gaps() {
     p.load();
     assert_eq!(lines(&mut p), ["10px 20px / 10px 20px | 20px |  | overlap-join | intersection", "5% 10% / 15% 15% |  | 15% | around"]);
 }
+
+/// The prelude is read on skips (its function bodies at their first call): reading them later gives the same
+/// tree as reading it at once, and the skipping really leaves most of it out (24 Dec 2026).
+#[test]
+fn prelude_read_on_skips() {
+    let (whole, skipped) = cyber_js::parser::check_lazy_reading(&cyber_pagina::prelude(), Limits::default().max_nesting).expect("the same tree");
+    assert!(skipped * 3 < whole, "skipped {skipped} of {whole}");
+}

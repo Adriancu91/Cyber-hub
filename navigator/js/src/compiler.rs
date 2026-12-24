@@ -1666,6 +1666,7 @@ impl Compiler {
             start: 0,
             end: 0,
             text: prog.text.clone(),
+            lazy: None,
         });
         self.next_module = Some((imports, index));
         let t = self.compile_function(&func, Some(""))?;
@@ -1853,6 +1854,14 @@ impl Compiler {
 
     /// Compiles the body of a function into its own code.
     fn function_code(&mut self, func: &Rc<Function>) -> CR<Rc<Code>> {
+        // A body skipped at reading (the browser's own code) is read now.
+        let full;
+        let func = if func.lazy.is_some() {
+            full = crate::parser::lazy_body(func).map_err(|e| CompileError(e.msg))?;
+            &full
+        } else {
+            func
+        };
         let is_arrow = func.kind == FnKind::Arrow;
         let mut st = FnState::new(func.strict, is_arrow, false);
         st.src = func.text.clone();
@@ -4710,6 +4719,7 @@ impl Compiler {
                     start: c.start,
                     end: c.end,
                     text: c.text.clone(),
+                    lazy: None,
                 })
             }
         };
@@ -4848,7 +4858,7 @@ impl Compiler {
     fn auto_accessor(&mut self, key: &PropKey, is_static: bool, span: (usize, usize), text: &Rc<crate::lexer::Source>, storage: &str) -> CR<()> {
         let field = || Expr::Member { obj: Box::new(Expr::This), prop: MemberProp::Private(storage.into()), optional: false, pos: 0 };
         let func = |kind: FnKind, params: Vec<Param>, stmt: Stmt| {
-            Rc::new(Function { name: None, kind, is_async: false, is_generator: false, params, rest: None, body: alloc::vec![stmt], expression_body: false, strict: true, start: span.0, end: span.1, text: text.clone() })
+            Rc::new(Function { name: None, kind, is_async: false, is_generator: false, params, rest: None, body: alloc::vec![stmt], expression_body: false, strict: true, start: span.0, end: span.1, lazy: None, text: text.clone() })
         };
         let getter = func(FnKind::Getter, Vec::new(), Stmt::Return(Some(field()), 0));
         let set = Expr::Assign { op: None, target: Box::new(Pattern::Expr(Box::new(field()))), value: Box::new(Expr::Ident("v".into())) };

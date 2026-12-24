@@ -147,6 +147,8 @@ pub struct Parser {
     /// Module: exported names, and local names referenced by `export { ... }` without `from`.
     pub(crate) exported: Vec<String>,
     pub(crate) export_locals: Vec<(String, usize)>,
+    /// Skipped bodies are read at once (a check that skipping gives the same tree: `check_lazy_reading`).
+    pub(crate) materialize: bool,
 }
 
 pub(crate) const RESERVED: [&str; 37] = [
@@ -206,6 +208,91 @@ pub fn parse_program(source: impl Into<Source>, module: bool, max_depth: u32) ->
     Ok(Program { body, strict: p.f.strict, module, text: p.lex.src.clone() })
 }
 
+/// Reads a Script as the browser's own code twice: at once, and with every function body skipped and then read
+/// (as at the first calls). The two trees must be the same (for the tests of a prelude). Returns how long the
+/// printed tree is when read at once, and when the bodies are only skipped.
+pub fn check_lazy_reading(source: &str, max_depth: u32) -> Result<(u64, u64), String> {
+    struct Sum(u64, u64);
+    impl core::fmt::Write for Sum {
+        fn write_str(&mut self, s: &str) -> core::fmt::Result {
+            for b in s.bytes() {
+                self.0 = (self.0 ^ b as u64).wrapping_mul(0x100000001b3);
+                self.1 += 1;
+            }
+            Ok(())
+        }
+    }
+    let sum = |p: &Program| {
+        let mut h = Sum(0xcbf29ce484222325, 0);
+        let _ = core::fmt::write(&mut h, format_args!("{:?}", p.body));
+        (h.0, h.1)
+    };
+    let shown = |e: ParseError| alloc::format!("{} (at {})", e.msg, e.pos);
+    let whole = parse_program(source, false, max_depth).map_err(shown)?;
+    let src = Source::from(source);
+    src.native.set(true);
+    let mut p = Parser::new(src, false, max_depth).map_err(shown)?;
+    p.materialize = true;
+    p.scopes.push(Scope { is_function: true, ..Scope::default() });
+    let body = p.script_body().map_err(shown)?;
+    let skipped = Program { body, strict: p.f.strict, module: false, text: p.lex.src.clone() };
+    let (a, b) = (sum(&whole), sum(&skipped));
+    if a != b {
+        return Err(alloc::format!("the trees differ ({} and {} characters printed)", a.1, b.1));
+    }
+    let src = Source::from(source);
+    src.native.set(true);
+    let lazy = parse_program(src, false, max_depth).map_err(shown)?;
+    Ok((a.1, sum(&lazy).1))
+}
+
+/// Reads the body of a function whose body was skipped (`Parser::skip_body`), at its first call: the same
+/// function, with its body. It must end where the skipping ended.
+pub fn lazy_body(f: &Function) -> R<Rc<Function>> {
+    lazy_body_in(f, false)
+}
+
+fn lazy_body_in(f: &Function, materialize: bool) -> R<Rc<Function>> {
+    let Some(lb) = f.lazy else { return Ok(Rc::new(f.clone())) };
+    let fail = |msg: &str| ParseError { msg: msg.into(), pos: lb.pos, unsupported: false };
+    let mut p = Parser::from_lexer(Lexer { src: f.text.clone(), pos: lb.pos, module: lb.module }, lb.max_depth)?;
+    p.materialize = materialize;
+    p.f = Fctx {
+        strict: f.strict,
+        is_async: f.is_async,
+        is_generator: f.is_generator,
+        in_function: true,
+        super_prop: matches!(f.kind, FnKind::Method | FnKind::Getter | FnKind::Setter),
+        super_call: false,
+        new_target: true,
+        no_arguments: false,
+        static_block: false,
+        module: lb.module,
+        in_params: false,
+    };
+    p.push_scope(true);
+    for q in &f.params {
+        p.declare_pattern(&q.pattern, DeclKind::Param, lb.pos)?;
+    }
+    if let Some(r) = &f.rest {
+        p.declare_pattern(r, DeclKind::Param, lb.pos)?;
+    }
+    let mut body = Vec::new();
+    while !p.is("}") {
+        if p.tok.tok == Tok::Eof {
+            return Err(fail("a skipped function body does not end"));
+        }
+        body.push(p.statement_list_item()?);
+    }
+    if p.tok.end != f.end {
+        return Err(fail("a skipped function body ends elsewhere"));
+    }
+    let mut g = f.clone();
+    g.body = body;
+    g.lazy = None;
+    Ok(Rc::new(g))
+}
+
 /// Where a direct `eval` runs: what its code may contain (19.2.1.1, PerformEval steps on the context).
 #[derive(Clone, Copy, Debug, Default)]
 pub struct EvalCtx {
@@ -248,7 +335,11 @@ pub fn parse_eval_privates(source: impl Into<Source>, ctx: EvalCtx, max_depth: u
 
 impl Parser {
     pub(crate) fn new(source: impl Into<Source>, module: bool, max_depth: u32) -> R<Self> {
-        let mut lex = Lexer::new(source, module);
+        Self::from_lexer(Lexer::new(source, module), max_depth)
+    }
+
+    /// A parser reading on from where `lex` stands.
+    pub(crate) fn from_lexer(mut lex: Lexer, max_depth: u32) -> R<Self> {
         let tok = lex.next()?;
         Ok(Parser {
             lex,
@@ -272,6 +363,7 @@ impl Parser {
             bare_arrow: None,
             exported: Vec::new(),
             export_locals: Vec::new(),
+            materialize: false,
         })
     }
 
@@ -1448,7 +1540,8 @@ impl Parser {
         }
         self.expect("{")?;
         let mut body = Vec::new();
-        let became_strict = self.directives(&mut body)?;
+        let lazy = self.skip_body(kind)?;
+        let became_strict = if lazy.is_some() { false } else { self.directives(&mut body)? };
         if became_strict && !simple {
             return self.err_at("\"use strict\" not allowed in a function with non-simple parameters", start);
         }
@@ -1470,7 +1563,28 @@ impl Parser {
                 }
             }
         }
-        Ok(Rc::new(Function { name, kind, is_async, is_generator: is_gen, params, rest, body, expression_body: false, strict, start, end, text: self.lex.src.clone() }))
+        let f = Function { name, kind, is_async, is_generator: is_gen, params, rest, body, expression_body: false, strict, start, end, lazy, text: self.lex.src.clone() };
+        if self.materialize && f.lazy.is_some() {
+            return lazy_body_in(&f, true);
+        }
+        Ok(Rc::new(f))
+    }
+
+    /// The browser's own code (a prelude): the body of a plain function or method (its `{` just read) is only
+    /// skipped, and read at the first call (`lazy_body`). Not when it begins with a directive (it could change
+    /// the strictness), and not where the skipping stops (`Lexer::skip_body`): then it is read now.
+    fn skip_body(&mut self, kind: FnKind) -> R<Option<LazyBody>> {
+        if !self.lex.src.native.get() || !matches!(kind, FnKind::Normal | FnKind::Method | FnKind::Getter | FnKind::Setter) || self.is("}") || matches!(self.tok.tok, Tok::Str { .. } | Tok::Eof) {
+            return Ok(None);
+        }
+        let (pos, after) = (self.tok.start, self.lex.pos);
+        self.lex.pos = pos;
+        if self.lex.skip_body(self.f.strict).is_none() {
+            self.lex.pos = after;
+            return Ok(None);
+        }
+        self.tok = self.lex.next()?;
+        Ok(Some(LazyBody { pos, module: self.f.module, max_depth: self.max_depth }))
     }
 
     pub(crate) fn check_params(&self, params: &[Param], rest: &Option<Pattern>, unique: bool, strict: bool, pos: usize) -> R<()> {
@@ -1777,6 +1891,7 @@ impl Parser {
             start,
             end,
             text: self.lex.src.clone(),
+            lazy: None,
         }))
     }
 
@@ -1811,6 +1926,7 @@ impl Parser {
             start,
             end: self.prev_end,
             text: self.lex.src.clone(),
+            lazy: None,
         }))
     }
 
