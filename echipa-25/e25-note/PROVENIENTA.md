@@ -105,3 +105,10 @@
 - **Vectorii** `vectori/construieste_r4_{A,B}.jsonl.z` (`fa_vectori_construieste.py`, semințele 6969 și 7070): subiecte,
   bareme, PDF-uri și manifeste scrise de programul nostru, cu cuvinte inventate; verdictele le dă `construieste.py`
   adevărat (Python 3.12.3). Niciun subiect real; nu sunt date de antrenare și nici examen.
+## Runda R6 (2) (24 dec 2026) — `biti_item/`
+- **Regula**: citită din depozitul public al lui Kronos, `unelte/examen_ec1.py` (commit `dd6ebdb`, r. 59–61, 164–190),
+  și din `noteaza.py` al examenelor din hub (octeții); doar citire. Ce nu e limpede: `BITI-PE-ITEM.md`.
+- **Vectorii** `vectori/biti_item.jsonl.z` (`fa_vectori_biti.py`, sămânța 7171): itemi inventați de program + 38 de
+  `itemi_r4.jsonl` scriși de `construieste.py` adevărat pe probele inventate 6969; verdictele le dă oracolul meu Python
+  (scris separat de crate) cu un model de probă determinist (text mic scris de mine), iar ferestrele și
+  `simboluri_notate` al lui Kronos, importat neschimbat. Niciun subiect real; nu sunt date de antrenare și nici examen.

@@ -197,3 +197,16 @@ două corecte”): vectorii nu aveau astfel de cazuri; am adăugat cazurile `sin
   în interiorul unei secțiuni. Am întărit **vectorii** cu cazuri țintite (codul crate-ului nu s-a schimbat) → **29 din 30**.
   Cea scăpată (`{0,2}?` leneș → `{0,2}` lacom în tiparul 1.9) e **echivalentă**: aceleași `findall` pe 400.000 de șiruri
   la întâmplare din cuvintele tiparului (probat cu `re` din Python).
+
+## Runda R6 (2) (24 dec 2026, 15:41, scrisă ÎNAINTE de orice rulare) — `biti_item/` (biții pe item, fără motor)
+- **Pragul (din nota centrului, nu se schimbă):** cu un model de probă determinist (numărări de perechi pe un text mic,
+  tokenizator pe octeți cu îmbinări), `biti.jsonl` scris de crate e **identic la octet** cu cel al oracolului meu Python
+  (scris separat, după aceeași regulă), iar refuzurile au același mesaj; fereastra (simbolurile + câte se notează) e la
+  fel ca `simboluri_notate` adevărat al lui Kronos acolo unde regulile se suprapun; `cargo test` verde.
+- **Ce cred că iese din prima:** ≥ 95 % identice; greșelile probabile: `repr(float)` al biților (cifrele cele mai
+  scurte), ordinea adunării, capătul ferestrei când promptul e gol (Python taie `logits[-n:]`, deci primul simbol al
+  răspunsului nu se notează), rândurile goale și `\r\n` din `itemi.jsonl`.
+- **Rezultatul (scris după rulare):** **338 din 338** identice din prima (peste predicție), cu refuzurile; ferestrele la
+  fel ca `simboluri_notate` adevărat al lui Kronos pe 703 rânduri. Mutații: 9 din 10 la început — `repr(float)` înlocuit cu
+  afișarea din Rust a scăpat (pe biții modelului de probă cele două scriu la fel); am adăugat un test cu 7 valori scoase din
+  Python (`5.0`, `1e-05`, `1e+16` …) → **10 din 10**. Pragul nu s-a schimbat.

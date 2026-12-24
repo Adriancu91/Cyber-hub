@@ -1,0 +1,16 @@
+[package]
+name = "biti_item"
+version = "0.1.0"
+edition = "2021"
+description = "Bitii pe item (veriga 6 din NOTARE-IN-OS.md) fara motor: itemi.jsonl -> biti.jsonl, cu modelul dat din afara; no_std + alloc"
+license = "MIT"
+publish = false
+
+[dependencies]
+note_r4 = { path = "../note_r4" }
+
+[profile.test]
+opt-level = 2
+
+[dev-dependencies]
+pdf_text_r4 = { path = "../pdf_text_r4" }
