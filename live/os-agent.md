@@ -1,30 +1,33 @@
 # Agentul de bord — starea live (Cyber Universe OS)
 
-**Actualizat:** 2026-12-24 12:14 (ceasul OS-ului) · tura 10 · ABATERE
+**Actualizat:** 2026-12-24 12:46 (ceasul OS-ului) · tura 25 · fara abateri noi
 
-## Rezumatul lui Claude (2026-12-24 12:14, acum)
-**Ce ruleaza:** lista automata e la pasul 3 din 6, un test pe placa video cu 170.000 de pasi tinta. Jurnalul GPU arata doar scrieri repetate, fara erori.
-**Cifre:** calculatorul e pornit de aproximativ 30 de minute. Memorie folosita circa 5,2 GB, libera circa 122 GB. Jurnalul nu arata inca pasul atins, viteza, pierderile sau temperatura.
-**Retea:** legatura e activa la 100 Mb/s.
-**Abatere:** puntea si releul telecomenzii nu reusesc conexiunea securizata (TLS refuzat). Sunt la a 12-a incercare si reincearca la fiecare 5 minute (avertisment).
+## Rezumatul lui Claude (2026-12-24 12:46, acum)
+**Ce ruleaza:** lista automata e la testul 3 din 6, un antrenament de proba pe placa video (170.000 de pasi planificati, lot 6). Calculatorul e pornit de aproximativ 1 ora si 2 minute. Nu e nicio lucrare in coada.
+
+**Cifre:** jurnalul nu arata inca pasul curent, viteza sau pierderile. Placa video e la 61 °C, ceasul nucleului la 1935 MHz si cel al memoriei la 9501 MHz. Nucleul e incarcat 98%, memoria placii 63%. Consuma 258 W din limita de 290 W.
+
+**Memorie:** sunt folositi aproximativ 5,2 GB si raman liberi aproximativ 122 GB. Reteaua e conectata la 100 Mb/s.
+
+**Abateri:** nu sunt erori sau avertismente. Placa nu incetineste din cauza caldurii. Mesajele repetate „scriere fara recitire” sunt doar note de jurnal. Testul 3/6 e inca in lucru.
 
 ## Abateri noi
-- `[1824.860] WARN  telecomanda: releu: TLS refuzat: Io; refac in 300 s (incercarea 12)`
+- niciuna
 
 ## Cifrele brute (la fiecare 2 min, fara Claude)
 ```
 $ uptime
-pornit de 1829.05 s
+pornit de 3734.62 s
 $ mem
-memorie: libera 125420 MiB, folosita 5454824 KiB (heap 2707493 / 5023516 KiB)
+memorie: libera 125420 MiB, folosita 5454824 KiB (heap 408905 / 5023516 KiB)
 $ lucrare stare
 lucrarile din /usb/lucrari:
   niciuna (fisele: <nume>.txt; vezi docs/LUCRARI.md)
 $ net
   I219-LM  MAC xx:xx:xx:xx:xx:xx
-  pachete trimise 2389, primite 3537
+  pachete trimise 4147, primite 10228
   legatura: da, 100 Mb/s, full duplex; PHY 015400a6 (BMSR 796d); bloc DMA 0x20ae000
-  registre: CTRL 00100240, STATUS 40080443, CTRL_EXT 815a1027, EXTCNF_CTRL 002c0089, PHY_CTRL 0004000c, FWSM 60000040, FEXTNVM 08430a02, FEXTNVM4 20000007, RCTL 04008002, TCTL 000400fa, RDBAL 020ae000, RDBAH 00000000, RDH 00000011, RDT 00000010, TDH 00000015, TDT 00000015 (pasii de pornire: log e1000)
+  registre: CTRL 00100240, STATUS 40080443, CTRL_EXT 815a1027, EXTCNF_CTRL 002c0089, PHY_CTRL 0004000c, FWSM 60000040, FEXTNVM 08430a02, FEXTNVM4 20000007, RCTL 04008002, TCTL 000400fa, RDBAL 020ae000, RDBAH 00000000, RDH 00000014, RDT 00000013, TDH 00000013, TDT 00000013 (pasii de pornire: log e1000)
   IPv4 x.x.x.x  masca x.x.x.x  ruta x.x.x.x  DNS x.x.x.x
 $ lista automata
 in lucru (/usb/auto/raport-20261224-1154.txt); ultimul rand pornit: [3/6] test-placa --baza --pas-q8-adunare-2 --viteza-513 --lot-513 6 --pasi-513 170000 --punct-513 4000 --rata-kronos --start-pachet --adunare-loturi-4 --ferestre-pachet --faza-bucati
@@ -32,13 +35,15 @@ in lucru (/usb/auto/raport-20261224-1154.txt); ultimul rand pornit: [3/6] test-p
 
 ## Ultimele randuri importante din jurnal
 ```
-[1824.860] WARN  telecomanda: releu: TLS refuzat: Io; refac in 300 s (incercarea 12)
+[3734.930] INFO  gpu: jurnal: valoare kd motivele incetinirii (masca; 0x20/0x40 = termic) = 0x00000000
+[3734.930] INFO  gpu: jurnal: valoare kd puterea medie a placii (mW) = 0x0003f0df
+[3734.930] INFO  gpu: jurnal: valoare kd limita de putere impusa (mW) = 0x00046cd0
+[3734.930] INFO  gpu: jurnal: valoare kd sectiuni citite (biti: 0 ceasuri, 1 motive, 2 incarcare, 3 stare, 4 temperatura, 5 putere medie, 6 limita) = 0x0000007f
+[3734.930] INFO  gpu: jurnal: valoare kd sectiuni ocupate dupa 10 incercari (aceiasi biti) = 0x00000000
 ```
 
 ## Puntea Claude (ultimele randuri din /disk/raport/punte.txt, fara continut)
 ```
-2026-12-24 11:09:54 · TLS refuzat: Io; refac in 300 s (incercarea 7)
-2026-12-24 11:43:58 · pornita singura la pornire (cheia din /usb/punte.cheie)
 2026-12-24 11:43:59 · TLS refuzat: Io; refac in 5 s (incercarea 1)
 2026-12-24 11:44:05 · TLS refuzat: Io; refac in 10 s (incercarea 2)
 2026-12-24 11:44:15 · TLS refuzat: Io; refac in 20 s (incercarea 3)
@@ -47,4 +52,6 @@ in lucru (/usb/auto/raport-20261224-1154.txt); ultimul rand pornit: [3/6] test-p
 2026-12-24 11:46:36 · TLS refuzat: Io; refac in 160 s (incercarea 6)
 2026-12-24 11:49:16 · TLS refuzat: Io; refac in 300 s (incercarea 7)
 2026-12-24 12:14:19 · TLS refuzat: Io; refac in 300 s (incercarea 12)
+2026-12-24 12:39:22 · legatura 1: legata dupa 55 min fara releu
+2026-12-24 12:39:35 · stare · - · gata
 ```
