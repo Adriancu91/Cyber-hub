@@ -1,6 +1,7 @@
 # PREDARE → cyber-universe: codorul `CEC3`, pentru T1 „doar privit” (C-211)
 
 **Ce:** `telecomanda/codec/` — biblioteca `cyber_telecomanda` (Rust, `no_std + alloc`, fără dependențe, fără `unsafe`). Se pune **lângă** codorul de azi; `CEC2` rămâne pentru paginile vechi.
+**Mai nou (24 dec, T4):** codorul are o funcție în plus; se ia cel de acum, vezi `T4-cyber-universe.md`. Restul notei rămâne valabil.
 **Suma dosarului:** în `stare/telecomanda.md`; se verifică cu `sh telecomanda/predare/suma.sh codec`.
 **Forma octeților și regulile:** `telecomanda/PROTOCOL.md` §2, §3, §5, §6. Nu intră înaintea C-205 / C-210 (ordinea centrului).
 

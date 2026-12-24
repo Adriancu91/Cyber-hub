@@ -5,7 +5,8 @@
 
 | Fișierul | Ce face |
 |---|---|
-| `src/main.rs` | sesiunea din partea OS-ului: salut, `CEC3` sau `CEC2` (`--vechi`), frâna, controlul cu parolă, rândurile de mouse / taste / text; o legătură lentă de probă (`--kib`, `--ms`); stricăciuni la cerere (`--pica`, `--ingheata`, `--pierde`, `--tremur`) |
+| `src/main.rs` | sesiunea din partea OS-ului: salut, `CEC3` sau `CEC2` (`--vechi`), frâna, controlul cu parolă, rândurile de mouse / taste / text; o legătură lentă de probă (`--kib`, `--ms`); stricăciuni la cerere (`--pica`, `--ingheata`, `--pierde`, `--tremur`); de la T4 legătura lentă în ambele sensuri, `--repede`, `--plafon`, `--stie`, `--dosar`, `--copie` |
+| `src/dosar.rs` | dosarul și memoria de copiere ale OS-ului de probă, pentru `../schimb` |
 | `src/scena.rs` | ecranul mișcat de program; de la T2 și ce fac mouse-ul și tastele: fereastra se trage, textul se derulează, literele apar |
 | `src/cripto.rs` | criptarea din partea OS-ului, **doar pentru probă** (cea adevărată e în OS și nu se schimbă) |
 | `src/bin/vectori.rs`, `proba-decodor.mjs` | același șir de cadre, bune și stricate, prin decodorul din Rust și prin cel din pagină |
@@ -13,6 +14,7 @@
 | `proba.py` | proba T0-d, în navigator |
 | `proba_t2.py` | proba T2: mouse, rotiță, taste; și într-o fereastră adevărată de navigator, cu taste apăsate la nivelul sistemului |
 | `proba_t3.py` | proba T3: telefonul imitat (degete, tastatura telefonului, ecran culcat) |
+| `proba_t4.py` | proba T4: text copiat, fișiere, cadre după legătură |
 | `proba_t1.py` | proba T1, partea paginii: reluarea, potrivirea la ecran, clicul la pixel |
 
 **Cum se rulează** (cere `cargo`, `node`, Python cu `playwright` și Chromium):
@@ -23,6 +25,7 @@ cargo build --release && python3 proba.py                        # ~5 minute; �
 python3 proba_t1.py                                              # ~2 minute
 python3 proba_t2.py fara-ecran                                   # ~1 minut
 python3 proba_t3.py                                              # ~3 minute; --doar <parte> pentru una singură
+python3 proba_t4.py                                              # ~4 minute; la fel
 xvfb-run -a -s "-screen 0 1280x1024x24" python3 proba_t2.py navigator   # ~2 minute; cere și Xvfb, setxkbmap, libXtst
 ```
 
@@ -143,3 +146,43 @@ xvfb-run -a -s "-screen 0 1280x1024x24" python3 proba_t2.py navigator   # ~2 min
 
 **Neprobat aici:** un telefon adevărat; Safari de pe iPhone și Firefox; tastaturile adevărate de telefon (fiecare compune textul în felul ei); vibrația; `P10` cu tastatura care acoperă pagina e o imitație a semnalului dat de navigator.
 **Știut:** în „Tot ecranul” nu sunt butoanele mari; în imaginea mărită, o tragere merge doar până la marginea a ce se vede; primii 10 pixeli ai unei plimbări se pierd (deosebesc plimbarea de atingere).
+
+## T4, partea paginii (24 dec 2026) — SIMULARE în cloud
+**Nu e tot T4:** etapa se închide după proba fiecărei bucăți în QEMU. Predicțiile: `../predictii/T4.md`. Legătura „lentă” (320 KiB / s, 40 ms pe sens) e de acum lentă în ambele sensuri; „foarte lentă” = 100 KiB / s, 80 ms.
+**Ce e nou în pagină:** Ctrl + C și Ctrl + V trec între calculatorul din față și OS; patru butoane pentru text (și pentru telefon); „Trimite fișiere”, „Fișiere din OS”, fișiere trase cu mouse-ul pe pagină; cadre mai mici când legătura se aglomerează.
+
+| Nr. | Ce | Cifra | Verdict |
+|---|---|---|---|
+| C1 | Ctrl + C în OS → copiat aici, 10 texte (diacritice, rânduri, emoji, 200 KB) | 10 din 10 identice; mediana local 10 ms, lentă 171 ms | DA |
+| C2 | Ctrl + V → lipit în OS, cu litere tastate imediat după | 10 din 10 identice; literele vin după, de fiecare dată | DA |
+| C3 | cine a copiat ultimul câștigă | 4 din 4 | DA |
+| C4 | navigatorul nu lasă pagina să copieze singură | textul rămâne în câmp, butonul îl copiază | DA |
+| C5 | 5 fișiere trimise, 0 octeți – 20 MB; nume nepermise; același nume | identice (SHA-256); al doilea devine „(2)” | DA |
+| C6 | aceleași, luate | identice (SHA-256) | DA |
+| C7 | fără control; oprit la mijloc în 4 feluri | oprit, pagina spune de ce; 0 fișiere începute rămase | DA |
+| C8 | 1 milion de rânduri stricate prin `schimb/` | nicio cădere, niciun nume cu cale, nimic pierdut pe drum | DA |
+| C9 | fișier pe drum + fereastră trasă, lentă | spre OS: urma clicului 212 ms (p95 300), 12,4 cadre / s, fișierul 239 KiB / s; din OS: 213 ms (p95 334), 12,6, 301 KiB / s | DA |
+| C10 | poze noi una după alta, lentă | 10,3–11,3 cadre / s; urma clicului: mediana 246–261 ms, p95 325–391 ms (3 rulări) | DA |
+| C11 | la fel, foarte lentă | **6,4–6,5 cadre / s** (cerut 7); mediana 404–431 ms | **NU** |
+| C12 | legătura se face rapidă | cadre întregi din nou după cel mult 1 s | DA |
+| C13 | plafonul OS-ului, legătura bună | cadrele rămân întregi | DA |
+| C14 | OS-ul de dinainte; probele T0-d (`--scurt`), T1, T2 (amândouă), T3, decodorul | toate trec | DA |
+
+**Judecata, după regula scrisă înainte:** partea paginii din T4 e gata pentru proba Laboratorului. **Poze cu pierderi nu intră în versiunea 1** (C10 = DA).
+
+**De unde vine câștigul la C10**, aceeași scenă, câte o bucată scoasă:
+| | cadre / s | urma clicului, mediana | cifra „clic” din pagină |
+|---|---|---|---|
+| fără nimic nou | 4,8 | 913 ms | 511 ms |
+| doar cadre mai mici | 11,3 | 612 ms | 221 ms |
+| doar bucățile de lângă mouse întâi | 4,8 | 544 ms | 524 ms |
+| amândouă | 10,3–11,3 | 246–261 ms | 213–241 ms |
+
+**Ce am aflat pe drum:**
+- **Cifra „clic” de până acum era prea bună la poze.** Ea spune când a venit un cadru care știe de clic, nu când se vede urma lui: 511 ms față de 913 ms. Unde bugetul nu taie cadrul (mouse, scris, ferestre), cadrul are și urma, deci cifrele de la T0-d – T3 pentru scenele obișnuite rămân bune; rândul „poze” de la T0-d (522 ms) e prea optimist.
+- La prima rulare C10 și C9 au picat (8,7 și 7,6 cadre / s): pagina lăsa un mesaj să stea la rând 100 ms. Am coborât la 60 ms și cer bucățile de fișier mai des, puține o dată.
+- Două greșeli erau în probă, nu în pagină: OS-ul de probă muta singur mouse-ul între mișcare și apăsare, iar un clic cădea înainte ca imaginea să-și ia locul înapoi după închiderea panoului.
+- Proba probei: am stricat pagina și OS-ul de probă în 6 feluri; toate au fost prinse.
+
+**Neprobat aici:** Firefox și Safari (acolo copierea fără clic e refuzată des: cazul C4), un telefon adevărat, un disc plin sau încet, OS-ul.
+**Știut:** un fișier oprit la mijloc se ia de la capăt („Din nou”), nu de unde a rămas; cel mult 64 MB, pentru că pagina îl ține în memorie; dosarele nu se trimit, doar fișiere.

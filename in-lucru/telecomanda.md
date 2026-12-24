@@ -1,1 +1,1 @@
-ocupat · început 2026-12-24 06:35 · sarcina: T4 (confortul: copiere, fișiere, calitate după legătură) · estimat gata: 08:15
+liber · terminat 2026-12-24 07:22 · următorul pas: T5 (forma de aplicație: pictograma, doar privit, lista legărilor)

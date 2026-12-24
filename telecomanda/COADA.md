@@ -7,7 +7,7 @@
 5. ◐ partea paginii gata 24 dec (`simulator/README.md`), așteaptă proba din QEMU · **T1 · Doar privit:** ce mai trebuie paginii după proba din QEMU a Laboratorului (reluare după cădere, potrivirea la ecran, indicatorul de legătură).
 6. ◐ partea paginii gata 24 dec (`intrari/`, `simulator/README.md`), așteaptă sesiunea OS și proba din QEMU · **T2 · Mouse și tastatură de pe calculator** în pagină + în protocol (clic, dublu clic, tras, rotiță, taste cu modificatori, taste care nu trebuie să ajungă la browser); simulatorul le înregistrează și proba le compară.
 7. ◐ partea paginii gata 24 dec (`simulator/README.md`), așteaptă proba din QEMU și telefonul adevărat · **T3 · Telefonul:** atingere = mouse (o atingere, ținut apăsat = clic dreapta, două degete = rotiță / mărire), tastatura pe ecran, ecran culcat, butoane mari pentru Esc / Tab / săgeți.
-8. **T4 · Confortul:** text copiat în ambele sensuri, fișiere, calitate după legătură.
+8. ◐ partea paginii gata 24 dec (`schimb/`, `simulator/README.md`), așteaptă sesiunea OS și proba din QEMU · **T4 · Confortul:** text copiat în ambele sensuri, fișiere, calitate după legătură.
 9. **T5 · Forma de aplicație:** pagina care se pune pe ecranul telefonului și ca pictogramă pe calculator, modul „doar privit”, lista legărilor.
 10. **T6 · Plafonul cât lucrează placa:** regula de cadre + ce trebuie măsurat pe workstation (proba o face centrul).
 
