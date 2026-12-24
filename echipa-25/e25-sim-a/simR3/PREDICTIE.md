@@ -56,3 +56,8 @@ Din SIM-R2: f16 1,833 nevăzut (+0,668 pe de rost), f4 1,722 (+0,122). Zgomotul 
 Nimic despre Kronos sau despre placă: model de 4 mil. parametri, o rulare scurtă, felia e Tatoeba (propoziții scurte), cel mult
 0,08 simboluri pe parametru în felie. Nu spune nimic despre 8× (n-a încăput) și nici despre feliile de alte feluri. Spune doar, la mic,
 până unde mai mult text de conversație (la aceiași pași) scade nota pe conversația nevăzută.
+
+## 7. Abatere tehnică (adăugată la 15:17, după cifrele lui f8 și înaintea cifrelor lui f3 și f6x20)
+La f3, 6.080 de poziții nu se împart exact la 3 treceri (3 × 2.026 = 6.078): prima pornire a căzut cu eroare. Reparat în
+`cod/simR2.py`: ultimele 2 poziții vin dintr-o a patra amestecare a aceluiași text (deci 3,001 treceri); la f6x20, 6 × 2.026 = 12.156,
+plus 4 (6,002 treceri). Pentru f16, f8, f4 fluxul e identic cu cel vechi (verificat: aceleași șiruri). Predicția și pragul nu se schimbă.
