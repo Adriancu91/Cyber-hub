@@ -542,3 +542,12 @@ Acum ruleaza lista automata, pasul final **[6/6] antrenare punct-513**. Calculat
 **Abateri:** ciclul Q-25 a ESUAT. Antrenarea #513 pe placa (memoria in VRAM) NU A TERMINAT, dupa 6 rulari in 12.765 s. Doua procese au fost oprite fortat (codul -9): firul 51 si firul 181, ultimul chiar acum, langa agent.
   abatere: [13419.780] INFO  ciclu-test Q-25: capatul in starea cozii: da (ESUAT CICLU ESUAT: antrenare #513 pe placa (arena in VRAM): NU A TERMINAT (vezi randul de mai sus); REZULTAT: 6 rulate, 0 refuzate, 12765 s; teste pe placa pornite: 2)
 
+2026-12-24 16:09 tura 1
+**Ce ruleaza:** calculatorul a pornit acum cateva secunde, iar lista automata a pornit testul pe placa video (pasul 1 din 2): o antrenare cu 170.000 de pasi planificati, in loturi de cate 6.
+
+**Cifre:** inca nu exista pasi facuti, viteza sau pierderi in jurnal. Temperatura nu apare. Memoria e aproape toata libera (aprox. 130 GB liberi, folositi doar aprox. 51 MB).
+
+**Placa video:** primii 3 pasi de pornire au mers bine.
+
+**Abateri:** nicio eroare si niciun avertisment. Testul e abia la inceput. Randul din jurnal care anunta pornirea testului e taiat la mijloc. Placa de retea a raportat la pornire ca un semnal de initializare (LAN_INIT_DONE) nu a venit, dar internetul merge (legatura la 100 Mb/s, adresa primita). Oprirea de urgenta e activa, cu o limita de 4 ore.
+
