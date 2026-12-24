@@ -94,3 +94,14 @@
   (`fa_vectori_zlib.py`, 3838): PDF-uri și fluxuri scrise de programele noastre, cu cuvinte inventate; verdictele le dă
   `citeste_pdf` / `zlib` adevărat. Niciun subiect real; nu sunt date de antrenare și nici examen.
 - `unelte/capteaza_pdf_teste.py`: rulează testele lui `test_r4.py` neschimbate, doar ca să vadă PDF-urile lor (de probă).
+## Runda R6 (1) (24 dec 2026) — `construieste_r4/`
+- **Regulile**: citite din hub, `examene/r4/program/construieste.py` (commit `6b1d34eed`, versiunea 1.9) și `comun.py`,
+  doar citire; codul Rust e scris de noi după ele (`CONSTRUIESTE-R4.md`).
+- **Motorul `re`** (`construieste_r4/src/rex.rs`, `unicode_clase.rs`, `unicode_mici.rs`): copiat din
+  `echipa-25/e25-pachete/pachet_kronos/src/` (commit `8245074dd`, scris de echipa noastră după documentația publică a
+  modulului `re`; tabelele generate acolo cu Python 3.12.3 / Unicode 15.0.0). Adăugat de e25-note: steagul pe bucată
+  `(?i: … )`. Restul crate-ului folosește `note_r4` (normalizarea, `cheie_pereche`, JSON, SHA-256) și `pdf_text_r4`
+  (cititorul și tabelul Symbol), ambele ale noastre, ca dependențe de cale.
+- **Vectorii** `vectori/construieste_r4_{A,B}.jsonl.z` (`fa_vectori_construieste.py`, semințele 6969 și 7070): subiecte,
+  bareme, PDF-uri și manifeste scrise de programul nostru, cu cuvinte inventate; verdictele le dă `construieste.py`
+  adevărat (Python 3.12.3). Niciun subiect real; nu sunt date de antrenare și nici examen.

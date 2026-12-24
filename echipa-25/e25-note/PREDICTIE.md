@@ -171,3 +171,29 @@ două corecte”): vectorii nu aveau astfel de cazuri; am adăugat cazurile `sin
   pe care vectorii nu le atingeau (jetonul în plus al lui `_privire`, `true` ca întreg, `/R`, cheile repetate, ordinea
   obiectelor, capetele de rând dinaintea lui `endstream`, transportul la `bfrange`, `XBI`); am întărit **vectorii** cu
   cazuri țintite → **30 din 30**.
+
+## Runda R6 (1) (24 dec 2026, în jur de 15:25 — ora pusă greșit „15:50” la scriere; scrisă ÎNAINTE de orice rulare) — `construieste_r4/` (`construieste.py` al lui R4)
+- **Pragul (din nota centrului, nu se schimbă):** pe date de probă scrise de program (subiecte și bareme inventate, fără
+  niciun text de examen), `itemi_r4.jsonl`, `MANIFEST.json` și `raport_construire.json` — și, în plus, `text/*.txt`,
+  `previzualizare.txt`, `SHA256SUMS`, ecranul, refuzurile și excepțiile Python — **identice la octet** cu programul
+  adevărat; `cargo test` verde. Două feluri de probe: (A) textul dat direct (cititorul înlocuit, ca să încerc multe tăieri)
+  și (B) PDF-uri de probă citite cap la cap cu `pdf_text_r4`. Limitele declarate dinainte (`Nesuportat`, numărate separat):
+  `pdftotext` / `pypdf`, al doilea cititor care dă alte grupuri (`difflib`), excepțiile Python din cititorul PDF,
+  câmpuri ale manifestului de alt tip decât scrie `aduce.py`.
+- **Ce cred că iese din prima:** ≥ 80 % din probele (A) identice; ≥ 90 % din (B) (sunt mai cuminți). Greșelile probabile:
+  tiparele `re` (`\s*` care trece peste rânduri în `^\s*SUBIECTUL`, steagul `(?i:` pe bucată — adăugat de mine în motor,
+  `{0,2}?` leneș, `$` fără `M`), ordinea cheilor din `motive` și sortarea lui `numarate`, `str(tuple)` la perechi,
+  rotunjirea / tăierea la 400 / 300 de semne în previzualizare, cifrele Unicode din numărul itemului.
+- **Rezultatul (scris după rulare):** **520 din 520** identice din prima (400 A + 120 B, cu refuzuri și excepții Python),
+  deci peste predicție; niciuna din greșelile pe care le credeam probabile nu a apărut. Probe nesalvate: **6.000 din 6.000**
+  (5 × 1.000 A, 1.000 B), 0 limite atinse. Pragul nu s-a schimbat.
+- **Acoperirea** (citită în rapoartele lui Python, nu în ale mele): la prima generare intrau prea puțini itemi EN
+  (cuvântul de probă „(a+b)” făcea din „b)” o variantă, deci aproape toți itemii ieșeau „tăiere nesigură”); am curățat
+  lista de cuvinte și am schimbat sămânța, **înainte** de proba de mutație. Vectorii din hub: semințele 6969 (A) și 7070 (B).
+- **Proba de mutație** (30 de greșeli pe regulile lui Python, puse de mână în crate): la început **21 din 30** prinse;
+  scăpau granițele exacte (300 de semne la variantă, 120 la rândul de instrucțiuni, 200 de semne la Bac cu diacritice),
+  itemul „0.”, `(?i:` pe bucată, variantele care diferă doar prin litere mari, rândurile `12⏎3p⏎p` din barem (unde `^\s*\d+\s*p\s*$`
+  trece peste rânduri), o intrare Bac E.c istorie care arată spre fișierul unei perechi, rândul de subsol „• Se acordă …”
+  în interiorul unei secțiuni. Am întărit **vectorii** cu cazuri țintite (codul crate-ului nu s-a schimbat) → **29 din 30**.
+  Cea scăpată (`{0,2}?` leneș → `{0,2}` lacom în tiparul 1.9) e **echivalentă**: aceleași `findall` pe 400.000 de șiruri
+  la întâmplare din cuvintele tiparului (probat cu `re` din Python).
