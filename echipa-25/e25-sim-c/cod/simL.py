@@ -16,7 +16,7 @@
 #        pe ramura de 10 % până la 0. Ferestrele continuă de unde a rămas P: 12T .. 28T (noi pentru trunchi).
 #   C  : = B, dar răcirea ramurii în forma 1-√: lr = vârf · (1 − √f), f = partea parcursă din răcire.
 # Nota: biți pe octet pe proba nevăzută (aceleași 640 de ferestre ca la SIM-1/2/2b/R).
-# B salvează în afara hub-ului și 3 puncte de palier (0,3T, 0,6T, 0,9T), pentru pasul 3 (media punctelor).
+# B salvează în afara hub-ului punctele de palier PALIER (ultimele 5 la câte 0,1T, până la ramură), pentru pasul 3.
 #   python3 simL.py --brat n1 --samanta 1 --T 1800 --iesire ../rezultate/simL/n1-s1.json
 import argparse, json, math, os, sys, time
 import numpy as np
@@ -61,6 +61,10 @@ S_WSD = int(round(0.75 * T))        # începutul răcirii la rețeta de azi
 S_LANT = int(round(0.90 * T))       # începutul ramurii de răcire în lanț
 START = {"n1": 0, "A": 0, "Ap": T * a.lot, "B": S_WSD * a.lot, "C": S_WSD * a.lot}[a.brat]
 assert START + T * a.lot <= W, "nu ajung ferestrele"
+
+
+# punctele de palier ale lui B (pentru pasul 3, media punctelor): ultimele 5, din 0,1T în 0,1T până la ramură, plus 0,36T
+PALIER = sorted({int(0.36 * T)} | {S_LANT - k * int(0.1 * T) for k in range(5)})
 
 
 def lr_la(i):
@@ -160,7 +164,7 @@ while pas < T:
     if a.brat == "n1" and pas == S_WSD:
         torch.save({"model": model.state_dict(), "opt": opt.state_dict(), "pas": pas}, f_P)
         noteaza({"punct": "P (dinaintea racirii)"})
-    elif a.brat == "B" and pas in (int(0.3 * T), int(0.6 * T), S_LANT):
+    elif a.brat == "B" and pas in PALIER:
         torch.save({"model": model.state_dict(), "pas": pas}, os.path.join(a.puncte, f"B-s{s}-p{pas}.pt"))
         noteaza({"punct": f"palier B, pasul {pas}"})
     elif pas % a.evaluari == 0 or pas == T:
