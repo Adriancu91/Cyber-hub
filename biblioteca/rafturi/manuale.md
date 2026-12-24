@@ -88,7 +88,7 @@ scurte; 230.655 → **175.123 de cuvinte** (−24 %); ieșite: 188 de capitole (
 (îndreptat apoi prin R1c). E pe **aceleași** 30 de module, deci nu ține locul probei a doua.
 **Predicția pentru proba a doua** (alte 30 de module, după R0–R6): cel puțin 27 / 30 curate. O fac doar după Î28.
 
-## 4b. ModEL după Î28 și proba a doua (24 dec, 22:40–22:50)
+## 4b. ModEL după Î28 și proba a doua (24 dec, 22:40–22:47)
 **Copia dinainte de 2023:** n-am putut verifica dacă există (Internet Archive a răspuns din nou „prea multe cereri”, 429)
 → rămâne varianta de rezervă a centrului: **doar modulele cu „Last update” până la 31 dec 2022**. Cererea de verificare
 a copiei vechi o dau Laboratorului (`PREDARE → centru`, în stare).

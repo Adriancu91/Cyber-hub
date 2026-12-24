@@ -222,7 +222,7 @@ Fiecare pagină de licență am deschis-o în această tură (de mine din termin
 Copyright”). **Manualele digitale ale Republicii Moldova** (`eduresurse.gov.md`): pagina nu s-a deschis → DE RECITIT.
 **În română: niciun manual liber găsit** pentru treptele 6, 9, 10.
 
-## Pasul B7 — programare (24 dec, 22:50–23:10; fiecare pagină deschisă de mine din terminal în această tură)
+## Pasul B7 — programare (24 dec, 22:48–22:51; fiecare pagină deschisă de mine din terminal în această tură)
 Treapta 8. Azi Kronos are doar cod Python (The Stack) și cerințe → cod (MBPP, Exercism) — **nicio documentație, nicio
 carte, nimic în română** (`ACOPERIRE.md`). Căutam text scris de oameni **despre** programare: explicații, cărți, ghiduri.
 | # | sursa | ce e | limba | licența (citită 24 dec, unde) | data / ediția | regulile site-ului | starea |

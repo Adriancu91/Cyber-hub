@@ -68,7 +68,7 @@ afară (`RUPT`); (7) firele de la birourile Science / Humanities cu cuvinte de m
 **Predicția pentru proba a doua (scrisă acum):** cu regulile 1–8, cel puțin 24 din 30 curate; dacă iese sub 27, mai
 îndrept o dată, apoi întreb centrul.
 
-## 3b. Proba a doua pe Reference desk (24 dec, 22:35–22:45; după Î24)
+## 3b. Proba a doua pe Reference desk (24 dec, 22:36–22:42; după Î24)
 **Ce s-a schimbat după Î24 (centrul, 22:07):** regula 5 nu mai scoate tot firul: **citatul lung (peste 50 de cuvinte sau
 peste două propoziții, în `blockquote` / șabloanele de citat / între ghilimele / după „says:”) se scoate din fir**, cu
 rândul care îl anunță; **firul iese doar dacă rămâne fără înțeles** (sub 60 de cuvinte sau citatul mai lung decât restul).
@@ -108,7 +108,7 @@ titlurile curățate de marcaj; și R6 se uită la toată întrebarea, nu doar l
 **Predicția pentru proba a treia (scrisă la 22:45, înainte de rulare; alte 10 pagini, sămânța 20261226):** cel puțin
 26 / 30 curate (cu `NUME` socotit curat, ca la §3). Sub 27 → nu mai îndrept singur: întreb centrul.
 
-## 3c. Proba a treia pe Reference desk (24 dec, 22:45–22:55; martorul cu F1–F9)
+## 3c. Proba a treia pe Reference desk (24 dec, 22:43–22:48; martorul cu F1–F9)
 **Cum:** sămânța 20261226; alte 10 pagini zilnice (fără cele 19 ale probelor întâi și a doua): Humanities/2010 September
 20; Miscellaneous/2009 June 1; Entertainment/2018 May 1; Language/2014 June 7; Language/2021 October 11;
 Miscellaneous/2017 July 14; Computing/2008 August 4; Humanities/2011 November 2; Science/2009 February 13;
