@@ -381,12 +381,14 @@ tx1 = texte_1x()
 if any(x in parti for x in ("m1", "q2", "m4", "m16")):
     if "m4" in parti or "m16" in parti:
         assert a.brat == "c"
-        tx = tx1 + [(cod.codeaza(b) + NL, 100000 + j, 0) for j, b in enumerate(NOI)]
+        # biografiile cu nume noi au ~83 de simboluri (față de ~60): numele noi se taie în mai multe bucăți; 9 din 33.000 trec de
+        # fereastra de 128 și se taie la 128 de simboluri (se pierd doar ultimele simboluri ale ultimei propoziții)
+        tx = tx1 + [((cod.codeaza(b) + NL)[:FER], 100000 + j, 0) for j, b in enumerate(NOI)]
     else:
         tx = tx1
     M = fa_memoria(tx)
     n1 = sum(len(t) - 1 for t, _, _ in tx1)
-    n4 = n1 + sum(len(cod.codeaza(b)) for b in NOI[:N4])   # biografia + „\n” = len(cod)+1 simboluri → len(cod) chei
+    n4 = n1 + sum(len(t) - 1 for t, _, _ in tx[len(tx1):len(tx1) + N4])
     M1 = taie(M, n1)
     if "m1" in parti:
         parte_vecini("m1", M1, QA1, paza=True, diag_data=True, extra={"oameni_in_memorie": 2200})
