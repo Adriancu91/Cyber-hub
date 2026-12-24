@@ -1,0 +1,46 @@
+{
+ "brat": "adamw",
+ "samanta": 1,
+ "bucata_pana_la_pas": 1000,
+ "istoric": [
+  {
+   "pas": 0,
+   "nats_pe_simbol": 9.75599,
+   "biti_pe_octet": 3.61705,
+   "sec": 21.0
+  },
+  {
+   "pas": 250,
+   "pierdere_lot": 7.516,
+   "nats_pe_simbol": 6.70704,
+   "biti_pe_octet": 2.48664,
+   "rata": 0.001,
+   "sec": 272.7
+  },
+  {
+   "pas": 500,
+   "pierdere_lot": 6.4844,
+   "nats_pe_simbol": 6.29014,
+   "biti_pe_octet": 2.33208,
+   "rata": 0.001,
+   "sec": 515.8
+  },
+  {
+   "pas": 750,
+   "pierdere_lot": 6.1456,
+   "nats_pe_simbol": 6.06335,
+   "biti_pe_octet": 2.248,
+   "rata": 0.001,
+   "sec": 746.9
+  },
+  {
+   "pas": 1000,
+   "pierdere_lot": 5.9226,
+   "nats_pe_simbol": 5.88402,
+   "biti_pe_octet": 2.18151,
+   "rata": 0.001,
+   "sec": 995.2
+  }
+ ],
+ "sec_bucata": 995.3
+}
