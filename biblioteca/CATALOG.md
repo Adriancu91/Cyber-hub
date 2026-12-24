@@ -1,10 +1,10 @@
-# Catalogul bibliotecii (pasul B1, prima trecere: treptele 1–3 din `HARTA.md`)
+# Catalogul bibliotecii (pasul B1, prima trecere: treptele 1–5 din `HARTA.md`)
 
 Scris de sesiunea `biblioteca`, 24 dec 2026. Un rând pe sursă. **Licența e citită de mine în pagina sursei, azi**
 (adresa e în coloană); mărimile sunt SCRISE DE SURSĂ (octeții arhivei din lista serverului) sau MĂSURATE (pe o probă
 adusă aici, în afara hub-ului, cu suma verificată). Starea: `de verificat` → `rețetă gata` → `adus pe TUF` →
 `trecut de Kronos`. Felurile de text: (a) explicație, (b) întrebare cu răspuns, (c) pas cu pas, (d) discuție.
-Ce s-a respins e în `NU-SE-POATE.md`; întrebările pentru centru în `INTREBARI.md`. Treptele 4–12: sesiunile următoare.
+Ce s-a respins e în `NU-SE-POATE.md`; întrebările pentru centru în `INTREBARI.md`. Treptele 6–12: sesiunile următoare.
 
 ## Regulile comune ale surselor Wikimedia (citite azi)
 - **Licența** (`https://dumps.wikimedia.org/legal.html`): textul e sub **CC BY-SA 4.0 + GFDL**; excepții: **Wikiștiri**
@@ -54,7 +54,30 @@ Ce s-a respins e în `NU-SE-POATE.md`; întrebările pentru centru în `INTREBAR
 | 3.5 | **ARC train + validation** | întrebări de știință școlară cu răspuns | b | en | CC BY-SA 4.0 (citit de `examene`) | 4.156 de întrebări, 0,7 MB (MĂSURAT de `examene`) | parquet | nu | rețetă gata la `examene`; doar catalogat (partea de **test** e examen) |
 | 3.6 | **Wikidata** | fapte în tabel (cine, unde, când) | — | toate | CC0 (legal.html) | foarte mare (nemăsurat) | JSON | — | **doar catalogat**: din tabele ar ieși text doar cu șabloane scrise de noi — întrebarea deschisă la Adrian |
 
-## Ordinea în care le-aș aduce (treptele 1–3) și de ce
+## Treapta 4 — Numere și matematică
+
+| # | sursa | ce e | fel | limba | licența (citită) | mărimea | forma | model / traducere? | starea |
+|---|---|---|---|---|---|---|---|---|---|
+| 4.1 | **Wikipedia RO**, articolele de matematică | definiții, teoreme, exemple | a | ro | CC BY-SA 4.0 + GFDL | parte din 3.1 (de măsurat la B2) | pe TUF | — | prin B2 |
+| 4.2 | **Wikimanuale RO**, „Analiză matematică” | curs | a, c | ro | CC BY-SA 4.0 + GFDL | 34 de pagini (MĂSURAT, în 1.4) | în 1.4 | — | prin 1.4 |
+| 4.3 | **Manualele OpenStax de matematică, în versiunile CC BY** (Prealgebra, Elementary / Intermediate Algebra, College Algebra, Precalculus, Algebra and Trigonometry, Calculus 1–3, Introductory Statistics, Business Statistics, Contemporary Mathematics) | manuale de liceu și de început de facultate: explicații, exemple rezolvate, exerciții | a, c | en | **amestecată**: azi **CC BY-NC-SA 4.0** (`help.openstax.org/…/Licensing-information-of-OpenStax-textbooks`, și fișierul `LICENSE` din depozite); dar **până la 12 mar 2026 depozitele erau CC BY 4.0** (MĂSURAT în istoricul `openstax/osbooks-prealgebra-bundle`: commit `751be97` „updating license to CC BY NC SA”; revizia dinainte, `77a933c` din 2 oct 2025, are `LICENSE` = CC BY 4.0) | 12 titluri de matematică (SCRIS DE SURSĂ, `openstax.org/new-subjects/math-books`); octeții nemăsurați | depozite git, CNXML | nu (scrise de autori, recenzate) | **de verificat cu centrul** (`INTREBARI.md` Î7): doar reviziile CC BY, fixate pe commit |
+| 4.4 | **GSM8K train** | probleme de aritmetică rezolvate pas cu pas | c | en | MIT (citit de `examene`) | 7.407 probleme, 3,7 MB (MĂSURAT de `examene`) | parquet | nu | rețetă gata la `examene`; doar catalogat (testul = examen) |
+| 4.5 | **Wikibooks EN**, cărțile de matematică (în 2.5) | manuale de aritmetică, algebră, geometrie | a, c | en | CC BY-SA 4.0 + GFDL | parte din 2.5 | în 2.5 | — | prin 2.5 |
+
+## Treapta 5 — Raționament și planificare
+
+| # | sursa | ce e | fel | limba | licența (citită) | mărimea | forma | model / traducere? | starea |
+|---|---|---|---|---|---|---|---|---|---|
+| 5.1 | **forall x: Calgary** (Open Logic Project) | manual de logică: propoziții, demonstrații, exerciții | a, c | en | **CC BY 4.0** (`forallx.openlogicproject.org`, `github.com/rzach/forallx-yyc`); unele părți „folosite cu permisiune” (Lorain County Remix, A Modal Logic Primer) — de scos sau de întrebat | o carte (nemăsurat) | LaTeX în git | nu | de verificat |
+| 5.2 | **Wikibooks EN Cookbook** (în 2.5) | rețete: ținta, ingredientele, pașii în ordine | c | en | CC BY-SA | 1.193 de rețete, 1,02 MB (MĂSURAT de `examene`) | — | nu | rețetă gata la `examene` |
+| 5.3 | **ARC, GSM8K** (3.5, 4.4) | întrebări de raționament școlar | b, c | en | ca mai sus | ca mai sus | — | — | la `examene` |
+| 5.4 | **Wikipedia RO**, articolele de logică și argumentare | logică, sofisme, metoda științifică | a | ro | CC BY-SA 4.0 + GFDL | parte din 3.1 | pe TUF | — | prin B2 |
+
+**Golul la treptele 4–5, în română:** n-am găsit probleme rezolvate pas cu pas, manuale sau culegeri cu licență liberă.
+Manualele școlare de pe `manuale.edu.ro` sunt ale editurilor (vezi `NU-SE-POATE.md`). Ce e în română la aceste trepte
+vine doar din Wikipedia și din cele 34 de pagini de Wikimanuale.
+
+## Ordinea în care le-aș aduce (treptele 1–5) și de ce
 1. **Wikipedia RO pe domenii (3.1)** și **discuțiile (2.1)** — sunt deja pe TUF: nu se descarcă nimic, doar se taie și se
    verifică (B2, B5).
 2. **Pachetul „Wikimedia RO mic”: 1.1 + 1.2 + 1.3 + 1.4 + 2.3 + 3.3** — șase arhive, **~85,6 MB comprimat** (SOCOTIT din
@@ -67,3 +90,5 @@ Ce s-a respins e în `NU-SE-POATE.md`; întrebările pentru centru în `INTREBAR
    ~700 MB comprimat împreună (SOCOTIT); întâi după ce româna e pusă pe rafturi.
 5. **UD (1.6)** — mic, util doar pentru gramatică; **Gutenberg (1.7)** — aproape nimic nou.
 6. **Tatoeba, MASSIVE, ARC** — deja la `examene`; nu se aduc a doua oară.
+7. **Treptele 4–5:** întâi ce vine fără nicio aducere (Wikipedia pe domenii, Wikimanuale, GSM8K / ARC / Cookbook de la
+   `examene`); apoi **forall x** (o carte, CC BY 4.0 limpede); **OpenStax** doar după răspunsul la Î7.

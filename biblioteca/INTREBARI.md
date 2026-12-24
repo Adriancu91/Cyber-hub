@@ -34,6 +34,16 @@ copiate din dicționare cu drepturi, sursa trece în `NU-SE-POATE.md`.
 Știrile au fapte care se învechesc și multe sunt politice. **Propun:** se iau, fiecare text cu **anul** lui la început
 (din data știrii, scrisă de autori), fără să schimb textul. Variante: fără an; sau deloc.
 
+## Î7 (părere, punctul 1) — OpenStax, licența schimbată în martie 2026
+Manualele OpenStax (matematică, statistică, biologie, chimie, fizică, anatomie — cele mai bune manuale libere în
+engleză pentru treptele 4, 6 și 10) sunt azi **CC BY-NC-SA 4.0**. În depozitele lor, **până la 12 martie 2026, fișierul
+`LICENSE` era CC BY 4.0** (MĂSURAT la `osbooks-prealgebra-bundle`: commit `751be97` schimbă licența; revizia dinainte,
+`77a933c`, 2 oct 2025, e CC BY 4.0, iar README-ul ei scrie „Creative Commons Attribution License”). O licență CC dată
+nu se poate retrage pentru copiile deja publicate. **Propun:** iau din fiecare depozit **doar ultima revizie în care
+`LICENSE` e CC BY 4.0**, cu commit-ul fixat în rețetă, și scriu atribuirea cerută (OpenStax, titlul, adresa). Variante:
+(b) le lăsăm de tot (cea mai strictă); (c) cerem voie OpenStax (formular de cerere pentru folosire comercială).
+**Recomand (a)**, dar e „licență amestecată” → aștept părerea centrului înainte de orice rețetă.
+
 ## Î6 (părere, punctul 1) — Stack Exchange
 Licența conținutului (CC BY-SA 4.0) e liberă, dar descărcarea oficială cere acum promisiunea că nu antrenezi un model de
 limbă; copia comunității de pe Internet Archive (2025-12-31) n-are condiția, dar nu e a site-ului. **Recomand: nu se ia**
