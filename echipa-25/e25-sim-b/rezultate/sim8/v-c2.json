@@ -1,0 +1,56 @@
+{
+ "chei": 456236,
+ "GB_chei_f32": 0.467,
+ "mediana_d1_reglaj": 73.7309,
+ "ales": {
+  "k": 16,
+  "tau_rel": 0.25,
+  "lambda": 0.8
+ },
+ "largit": false,
+ "reglaj_exact_ales": 0.2925,
+ "reglaj_cel_mai_bun_pe_lambda": {
+  "0.0": 0.0158,
+  "0.05": 0.0167,
+  "0.1": 0.0183,
+  "0.2": 0.035,
+  "0.3": 0.0783,
+  "0.4": 0.1658,
+  "0.5": 0.2842,
+  "0.6": 0.2833,
+  "0.7": 0.2908,
+  "0.8": 0.2925,
+  "0.9": 0.2867,
+  "1.0": 0.285
+ },
+ "proba_cu_memorie": {
+  "exact": 0.3005,
+  "pe_atribut": {
+   "spec": 0.472,
+   "firma": 0.405,
+   "oras_f": 0.216,
+   "data": 0.001,
+   "univ": 0.456,
+   "oras": 0.253
+  }
+ },
+ "proba_fara_memorie": {
+  "exact": 0.0157,
+  "pe_atribut": {
+   "spec": 0.027,
+   "firma": 0.007,
+   "oras_f": 0.021,
+   "data": 0.0,
+   "univ": 0.019,
+   "oras": 0.02
+  }
+ },
+ "oameni_in_memorie": 6480,
+ "nume": "doar din listele vechi",
+ "sec": 231.5,
+ "brat": "c",
+ "model_brat": "c",
+ "samanta": 2,
+ "SIMULARE": "procesor, model 4 x 256",
+ "proba_test": 0
+}
