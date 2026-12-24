@@ -399,3 +399,4 @@
 - 2026-12-24 12:20 · A2 pornit în OS la 11:54 (C-205 nota 11:42) preluat; Windows pentru Kronos ~19:15. Regula „B față de A2” era deja scrisă (10:20). Nimic nou de la executant (în OS).
 - 2026-12-24 13:20 · C-205 nota 12:58 preluată — A2-1 la S233, `SHA256SUMS` B cu 5 fișiere la S232, confirmările `e25-pachete` și `note_r4` la S231; A2 merge normal (pas ~30.000 la 12:53).
 - 2026-12-24 14:20 · C-205 nota 14:05 (SIM-G) preluată: S234 (A-2b, memoria numărată la generare: argmax / 0,8, pragul SIM-G) aprobată pe procesor după S232; sfatul către Adrian: legarea după S234. A2 la pasul 70.038 (14:04).
+- 2026-12-24 15:20 · C-205 nota 14:41 preluată: S235 (memoria numărată pe modelele mai vechi ale liniei 12 × 768, estimare pentru 16 × 768) aprobată pe procesor după S234; biții pe item (C-210 14:41) → S231 p. 7. A2 faza 1 validă (nota 15:13).
