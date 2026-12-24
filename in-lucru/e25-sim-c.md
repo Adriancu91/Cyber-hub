@@ -1,1 +1,1 @@
-ocupat · început 2026-12-24 08:30 · sarcina: pasul 1, SIM-L lanțul de nopți (A/B/C + A′) · estimat gata: 12:30
+ocupat · început 2026-12-24 11:15 · sarcina: pasul 2, SIM-E (B0-s1 rulează în sesiunea asta) · estimat gata: 14:00
