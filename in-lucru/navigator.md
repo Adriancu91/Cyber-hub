@@ -1,1 +1,1 @@
-liber · terminat 2026-12-24 07:52 · următorul pas: N3b, B6 — citirea mai ușoară a corpurilor de funcții la pornire (lot mare, țintă înainte), apoi background-position în scurtătură, corner-shape, offset-path, ::column
+ocupat · început 2026-12-24 08:24 · sarcina: N3b, B6 — citirea mai ușoară a corpurilor de funcții la pornire · estimat gata: 11:00
