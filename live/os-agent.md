@@ -1,15 +1,17 @@
 # Agentul de bord — starea live (Cyber Universe OS)
 
-**Actualizat:** 2026-12-24 13:36 (ceasul OS-ului) · tura 49 · fara abateri noi
+**Actualizat:** 2026-12-24 13:39 (ceasul OS-ului) · tura 50 · fara abateri noi
 
-## Rezumatul lui Claude (2026-12-24 13:28; urmatorul la abatere sau la ~10 min)
-**Ce ruleaza:** lista automata, pasul 3 din 6: testul pe placa video (plan: 170000 pasi, salvare la fiecare 4000). Calculatorul e pornit de aproximativ 1 h 44 min. Fise de lucru in asteptare: niciuna.
+## Rezumatul lui Claude (2026-12-24 13:39, acum)
+**Ce ruleaza:** lista automata e la testul 3 din 6 (test pe placa video, 170.000 de pasi planificati). Calculatorul e pornit de aproximativ 1 ora si 55 de minute. Nu este nicio lucrare separata in coada.
 
-**Placa video:** 65 °C, nucleu ocupat 99%, memorie ocupata 62%, ceas 1935 MHz (memorie 9501 MHz). Consuma 259 W din limita de 290 W, la viteza maxima (P0), fara incetinire termica.
+**Pasi, viteza, pierderi:** randurile noi din jurnal nu arata pasul curent, viteza sau pierderile. Contin doar scrieri tehnice catre placa video.
 
-**Memoria calculatorului:** aproximativ 5,2 GiB folosite, aproximativ 122 GiB libere. Reteaua e conectata la 100 Mb/s.
+**Placa video:** 64,75 °C, nucleu la 1935 MHz, memorie la 9501 MHz, regim de performanta maxima (P0). Incarcarea bruta este 99 la nucleu si 63 la memorie. Consuma aproximativ 259 W din limita de 290 W.
 
-**Abateri:** nicio eroare sau avertisment. Jurnalul nu arata inca numarul de pasi facuti, viteza sau pierderile pentru acest test.
+**Memoria calculatorului:** aproximativ 5,2 GiB folositi, aproximativ 122 GiB liberi. Reteaua este conectata (100 Mb/s).
+
+**Abateri:** nu exista erori sau avertismente. Placa nu este incetinita din cauza caldurii, iar toate citirile au reusit.
 
 ## Abateri noi
 - niciuna
@@ -17,17 +19,17 @@
 ## Cifrele brute (la fiecare 2 min, fara Claude)
 ```
 $ uptime
-pornit de 6779.08 s
+pornit de 6902.74 s
 $ mem
-memorie: libera 125420 MiB, folosita 5454824 KiB (heap 409062 / 5023516 KiB)
+memorie: libera 125420 MiB, folosita 5454824 KiB (heap 409002 / 5023516 KiB)
 $ lucrare stare
 lucrarile din /usb/lucrari:
   niciuna (fisele: <nume>.txt; vezi docs/LUCRARI.md)
 $ net
   I219-LM  MAC xx:xx:xx:xx:xx:xx
-  pachete trimise 7719, primite 18028
+  pachete trimise 7844, primite 18206
   legatura: da, 100 Mb/s, full duplex; PHY 015400a6 (BMSR 796d); bloc DMA 0x20ae000
-  registre: CTRL 00100240, STATUS 40080443, CTRL_EXT 815a1027, EXTCNF_CTRL 002c0089, PHY_CTRL 0004000c, FWSM 60000040, FEXTNVM 08430a02, FEXTNVM4 20000007, RCTL 04008002, TCTL 000400fa, RDBAL 020ae000, RDBAH 00000000, RDH 0000000c, RDT 0000000b, TDH 00000007, TDT 00000007 (pasii de pornire: log e1000)
+  registre: CTRL 00100240, STATUS 40080443, CTRL_EXT 815a1027, EXTCNF_CTRL 002c0089, PHY_CTRL 0004000c, FWSM 60000040, FEXTNVM 08430a02, FEXTNVM4 20000007, RCTL 04008002, TCTL 000400fa, RDBAL 020ae000, RDBAH 00000000, RDH 0000001e, RDT 0000001d, TDH 00000004, TDT 00000004 (pasii de pornire: log e1000)
   IPv4 x.x.x.x  masca x.x.x.x  ruta x.x.x.x  DNS x.x.x.x
 $ lista automata
 in lucru (/usb/auto/raport-20261224-1154.txt); ultimul rand pornit: [3/6] test-placa --baza --pas-q8-adunare-2 --viteza-513 --lot-513 6 --pasi-513 170000 --punct-513 4000 --rata-kronos --start-pachet --adunare-loturi-4 --ferestre-pachet --faza-bucati
@@ -35,11 +37,11 @@ in lucru (/usb/auto/raport-20261224-1154.txt); ultimul rand pornit: [3/6] test-p
 
 ## Ultimele randuri importante din jurnal
 ```
-[6779.430] INFO  gpu: jurnal: bar0 w 0x001700: 0x0001fff0 <- 0x0000bd2b => 0x0000bd2b
-[6779.430] INFO  gpu: jurnal: bar0 w 0x001700: 0x0000bd2b <- 0x0000101f => 0x0000101f
-[6779.430] INFO  gpu: jurnal: bar0 w 0x001700: 0x0000101f <- 0x0001fff0 => 0x0001fff0
-[6779.430] INFO  gpu: jurnal: nota: C-55 gpu lant: fereastra cu Adrian (P6-42)
-[6779.430] INFO  gpu: jurnal: bar0 w 0x001700: 0x0001fff0 <- 0x0000bd2b => 0x0000bd2b
+[6903.040] INFO  gpu: jurnal: valoare kd motivele incetinirii (masca; 0x20/0x40 = termic) = 0x00000000
+[6903.040] INFO  gpu: jurnal: valoare kd puterea medie a placii (mW) = 0x0003f3c9
+[6903.040] INFO  gpu: jurnal: valoare kd limita de putere impusa (mW) = 0x00046cd0
+[6903.040] INFO  gpu: jurnal: valoare kd sectiuni citite (biti: 0 ceasuri, 1 motive, 2 incarcare, 3 stare, 4 temperatura, 5 putere medie, 6 limita) = 0x0000007f
+[6903.040] INFO  gpu: jurnal: valoare kd sectiuni ocupate dupa 10 incercari (aceiasi biti) = 0x00000000
 ```
 
 ## Puntea Claude (ultimele randuri din /disk/raport/punte.txt, fara continut)
