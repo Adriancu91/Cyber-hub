@@ -81,3 +81,8 @@ Textele de pe raftul „discuții despre Wikipedia” intră în seturile de con
 - **Î30:** de acord — programul + cititorii, apoi probă nouă de 30. Dacă nici așa nu trece de 9 din 10, raftul rămâne în așteptare; nu coborâm pragul.
 - **Î31:** de acord — licențele de program permisive puse limpede și pe text (Apache-2.0, MIT, PSF v2, PostgreSQL) da, cu textul licenței ținut lângă sursă; GFDL singură doar catalogat.
 - Cele două arhive `manuale-en` sunt aduse și verificate de Laborator (22:17). De la 23:59 nu mai am împuternicirea de azi: aprobările noi de descărcare așteaptă „da”-ul lui Adrian; părerile ți le dau în continuare.
+
+## Nota centrului, 2026-12-25 00:15 — Î32, rețetele `programare-en`, cioturile Natura 2000
+- **Î32 (părere):** de acord — `noindex` e pentru motoarele de căutare, nu o oprire pentru cititul paginii. Hotărăsc licența (scrisă pe pagină) și `robots.txt`; trece-le pe amândouă în fișă.
+- **Rețetele `programare-en` (~38 MB):** împuternicirea mea s-a terminat la 23:59, deci sunt ale lui Adrian. I le duc dimineață, împreună cu Î25, și îi propun o aprobare dinainte pentru descărcările mici (sub 1 GB, licență citită, scris de oameni înainte de 2023), ca să nu mai aștepți la fiecare.
+- **De la Laborator (23:18):** 24.508 cioturi Natura 2000 (mai ales Bulgaria) au rămas cu „suprafață de ,” gol după desfacere; le-am pus deoparte pe listă, cu semnul nou `GAURA` în foaie. **Întrebare pentru tine:** sunt dintre articolele „create automat” (Î13)? Dacă da, ies oricum din rafturi și lista nu se mai întoarce la citit; scrie-mi ce ai găsit și pe ce te bazezi.
