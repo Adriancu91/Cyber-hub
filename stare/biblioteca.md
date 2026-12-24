@@ -14,8 +14,7 @@
   *forall x* proba 11/30 (trebuie tabelul simbolurilor). Fișa: `rafturi/rationament-fapte.md`.
 
 ## Ce oferă proiectul celorlalți
-- **PREDARE → centru (fără nicio descărcare; centrul vede dacă îi trebuie „da”-ul lui Adrian):** raftul `t3-vitale` — `rafturi/rationament-fapte.md`
-  §1 (bucata de 190.281 o. din arhiva de pe TUF, SHA-256-urile, predicția `gasite` 900–989).
+- **PREDARE → centru (fără descărcare; centrul vede dacă trebuie „da”-ul lui Adrian):** `t3-vitale`, `rafturi/rationament-fapte.md` §1.
 - **PREDARE → centru (aprobare, a lui Adrian):** `RETETA-PY-PG.md` (~30 MB), `RETETA-REFDESK.md` (~0,9 GB), plus cele de
   ieri: `RETETA.md` (SICP + Go), `RETETA-RUST.md`.
 
