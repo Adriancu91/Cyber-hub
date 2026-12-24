@@ -1,2 +1,3 @@
 - 2026-12-24 08:30–11:20: SIM-L gata (lanțul nu trece, +0,027; A′ pe ferestre noi −0,007; 1-√ −0,003); media punctelor gata (trece, −0,059). SIM-E pornit (B0-s1).
 - 2026-12-24 11:15–17:25: SIM-E gata (PLD nu trece: +0,034 la timp egal, −21,5 % pe pas; B0 neaplatizat). Toți cei 3 pași GATA, predați centrului.
+- 2026-12-24 17:30–19:45: GATA-ul din 17:25 era greșit (nota 11:16 p. 2–3 nefăcute). SIM-MA: media din răcirea lui A nu ajută (+0,004). SIM-T: noaptea 3 aduce −0,08; repetarea costă −0,014 după 3 nopți (dublu față de noaptea 2). GATA, predate.

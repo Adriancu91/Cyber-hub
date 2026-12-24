@@ -11,3 +11,6 @@
   CC BY-SA 4.0; SHA-256 `3caae45c…653a`, 272.311.539 octeți (aceleași ca în `e25-sim-a/date/MANIFEST.json`); 24 MB de antrenare,
   aduși de `cod/aduceR.py`. Textul nu e în hub.
 - Niciun alt AI ca profesor sau judecător; notele sunt biți pe octet pe text scris de oameni.
+- **SIM-T / SIM-MA (24 dec, seara):** `cod/simT.py` e copia noastră a lui `cod/simL.py`, cu două brațe noi (A3, Ap3) și puncte salvate
+  în răcire; `cod/mediaA.py`, `cod/analizaMA.py`, `cod/analizaT.py`, `cod/lantT.sh` scrise de noi. Media uniformă a greutăților e idee
+  publică (aceeași ca la SIM-M). Același text, același manifest.
