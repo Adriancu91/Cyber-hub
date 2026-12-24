@@ -329,6 +329,21 @@ pub(crate) fn declarations(t: &str) -> Vec<Decl> {
                 add(names.0, a);
                 add(names.1, b);
             }
+            "contain-intrinsic-size" => {
+                // One or two values `auto? [none | <length>]` (CSS Sizing 4); the second is the first when missing.
+                let mut parts: Vec<String> = Vec::new();
+                let mut words = v.split_ascii_whitespace();
+                while let Some(w) = words.next() {
+                    match w.eq_ignore_ascii_case("auto") {
+                        true => parts.push(format!("auto {}", words.next().unwrap_or(""))),
+                        false => parts.push(w.to_string()),
+                    }
+                }
+                let a = parts.first().cloned().unwrap_or_default();
+                let b = parts.get(1).cloned().unwrap_or_else(|| a.clone());
+                add("contain-intrinsic-width", &a);
+                add("contain-intrinsic-height", &b);
+            }
             "flex" => {
                 let (mut grow, mut shrink, mut basis, mut n) = ("1", "1", "0px", 0);
                 for w in v.split_ascii_whitespace() {

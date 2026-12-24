@@ -95,7 +95,7 @@ function defineGrammar() {
   says('column-count', 'auto int+');
   says('column-width', 'auto len+');
   says('column-fill', 'auto balance balance-all');
-  says('column-span', 'none all');
+  says('column-span', 'none all auto');
   says('row-gap column-gap', 'normal len+ pct+');
   says('resize', 'none both horizontal vertical block inline');
   says('user-select', 'auto text none contain all');
@@ -167,7 +167,7 @@ function defineGrammar() {
   says('color-interpolation color-interpolation-filters', 'auto srgb linearrgb');
   says('color-rendering', 'auto optimizespeed optimizequality');
   says('contain', 'none strict content size inline-size block-size layout style paint {1,6}');
-  says('contain-intrinsic-width contain-intrinsic-height contain-intrinsic-block-size contain-intrinsic-inline-size', 'auto none len+ from-element {1,3}');
+  says('contain-intrinsic-width contain-intrinsic-height contain-intrinsic-block-size contain-intrinsic-inline-size', 'auto none len+ {1,2}');
   says('container-name', 'none ident {1,99}');
   says('container-type', 'normal size inline-size scroll-state anchored {1,3}');
   says('counter-increment counter-reset counter-set', 'none ident int fn {1,99}');
@@ -883,6 +883,14 @@ function gapRuleWrite([w, s, c]) {
   }
   return out.join(', ');
 }
+const INTRINSIC = /^contain-intrinsic-(?:width|height|block-size|inline-size)$/;
+/** CSS Sizing 4: `auto? [ none | <length [0,∞]> ]` (no percentages), or null. */
+function intrinsicValue(l) {
+  if (l.length < 1 || l.length > 2 || (l.length === 2 && lower(l[0]) !== 'auto')) return null;
+  const last = l.at(-1), w = lower(last);
+  const x = w === 'none' ? 'none' : w === 'auto' || cssPart(last)[0] === 'pct' ? null : longhandValue('column-width', last);
+  return x === null ? null : l.length === 2 ? `auto ${x}` : x;
+}
 /** The value of a longhand as it is read back, or null when it is not one. */
 function longhandValue(k, v) {
   const l = lower(v);
@@ -894,6 +902,7 @@ function longhandValue(k, v) {
   if (k === 'cursor' && /^-?[a-z-]+$/.test(l) && !CURSORS.has(l)) return null;
   if (k in TRANSITION_NAME_WORDS) return transitionNameValue(k, v);
   if (k === 'animation-range-start' || k === 'animation-range-end') return cssRangeValue(k, v);
+  if (INTRINSIC.test(k)) { const l = cssParts(v); return l === null ? null : intrinsicValue(l); }
   if (g === null || g.any) return k === 'aspect-ratio' ? ratioText(anyValue(k, v)) : anyValue(k, v);
   const parts = cssParts(v);
   if (parts === null || parts.length === 0) return null;
@@ -1243,7 +1252,19 @@ function defineShorthands() {
       (v) => { const p = v.map((x) => cssParts(x)), a = tell(p.map((x) => x[0])), b = tell(p.map((x) => x[1] ?? x[0])); return a === b ? a : `${a} / ${b}`; });
   }
   two('overflow', 'overflow-x', 'overflow-y'); two('overscroll-behavior', 'overscroll-behavior-x', 'overscroll-behavior-y');
-  two('gap', 'row-gap', 'column-gap'); two('contain-intrinsic-size', 'contain-intrinsic-width', 'contain-intrinsic-height');
+  two('gap', 'row-gap', 'column-gap'); short('contain-intrinsic-size', ['contain-intrinsic-width', 'contain-intrinsic-height'], (l) => {
+    // One or two values, each `auto? [ none | <length> ]`; the second is the first when missing.
+    const out = [];
+    for (let i = 0; i < l.length; i++) {
+      if (WIDE.has(lower(l[i]))) return null;
+      const g = lower(l[i]) === 'auto' ? [l[i], l[++i]] : [l[i]];
+      if (g.includes(undefined)) return null;
+      const x = intrinsicValue(g);
+      if (x === null) return null;
+      out.push(x);
+    }
+    return out.length < 1 || out.length > 2 ? null : [out[0], out[1] ?? out[0]];
+  }, ([x, y]) => (x === y ? x : `${x} ${y}`));
   anyOrder('outline', ['outline-width', 'outline-style', 'outline-color'], 1, 1);
   // (CSS Gaps 1: the rules of both gaps, each a list; `rule` is both, `rule-width` and its like both of one kind.)
   for (const g of ['column', 'row']) short(`${g}-rule`, [`${g}-rule-width`, `${g}-rule-style`, `${g}-rule-color`], gapRuleRead, gapRuleWrite);
@@ -1283,7 +1304,27 @@ function defineShorthands() {
   anyOrder('flex-flow', ['flex-direction', 'flex-wrap']);
   anyOrder('text-decoration', ['text-decoration-line', 'text-decoration-thickness', 'text-decoration-style', 'text-decoration-color'], 4);
   anyOrder('text-emphasis', ['text-emphasis-color', 'text-emphasis-style'], 3, 1);
-  anyOrder('columns', ['column-width', 'column-count']);
+  // CSS Multicol 2: `<'column-width'> || <'column-count'> [ / <'column-height'> ]?`; a bare 0 is a width (a count is at least 1).
+  short('columns', ['column-width', 'column-count', 'column-height'], (l) => {
+    const at = l.indexOf('/'), head = at < 0 ? l : l.slice(0, at), tail = at < 0 ? [] : l.slice(at + 1);
+    if (head.length < 1 || head.length > 2 || (at >= 0 && tail.length !== 1) || l.some((p) => WIDE.has(lower(p)))) return null;
+    const width = (p) => longhandValue('column-width', p), count = (p) => { const x = longhandValue('column-count', p); return x === null || x === '0' ? null : x; };
+    let best = null;
+    // Each part is the width, the count or `auto` (whichever is left); the first way that works wins.
+    const ways = head.length === 1 ? [['w'], ['c']] : [['w', 'c'], ['c', 'w']];
+    for (const way of ways) {
+      let w = 'auto', c = 'auto', ok = true;
+      head.forEach((p, i) => {
+        if (lower(p) === 'auto') return;
+        const x = way[i] === 'w' ? width(p) : count(p);
+        if (x === null || x === 'auto') ok = false; else if (way[i] === 'w') w = x; else c = x;
+      });
+      if (ok) { best = [w, c]; break; }
+    }
+    if (best === null) return null;
+    const h = tail.length ? longhandValue('column-height', tail[0]) : 'auto';
+    return h === null ? null : [...best, h];
+  }, ([w, c, h]) => { const l = [w, c].filter((x) => x !== 'auto'); return `${l.length ? l.join(' ') : 'auto'}${h === 'auto' ? '' : ` / ${h}`}`; });
   short('marker', ['marker-start', 'marker-mid', 'marker-end'], (l) => { const x = l.length === 1 ? longhandValue('marker-start', l[0]) : null; return x === null ? null : [x, x, x]; }, ([a, b, c]) => (a === b && b === c ? a : ''));
   short('list-style', ['list-style-position', 'list-style-image', 'list-style-type'], (l) => {
     let nones = 0, pos = null, image = null, type = null;
