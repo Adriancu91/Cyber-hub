@@ -65,6 +65,23 @@
     border-radius: 8px; border: 1px solid var(--mediu); background: var(--panou); font-size: 14px; pointer-events: none; white-space: normal; }
   #harta { position: fixed; z-index: 2; background: rgb(16 20 26 / .6); outline: 1px solid var(--slab); pointer-events: none; }
   #harta div { position: absolute; outline: 2px solid var(--accent); }
+  /* Control while the GPU works: the warning, and one more question for what may stop the work. */
+  #intreb { width: min(460px, calc(100vw - 20px)); max-height: calc(100dvh - 16px); padding: 14px 16px; border-radius: 12px; border: 2px solid var(--rau);
+    background: var(--panou); color: var(--text); overflow-y: auto; }
+  #intreb::backdrop { background: rgb(0 0 0 / .65); }
+  #intreb b { font-size: 18px; }
+  #intreb p { margin: 6px 0; overflow-wrap: anywhere; }
+  #intreb-ce { max-height: 4.2em; overflow: hidden; color: var(--slab); font-size: 14px; }
+  #intreb ul { margin: 6px 0 12px; padding-left: 20px; font-size: 15px; }
+  #intreb .doua { display: flex; gap: 14px; flex-wrap: wrap; }
+  #intreb button { flex: 1 1 150px; min-height: 52px; }
+  /* Held down it fills; only full does it count. */
+  #b-tine { border-color: var(--rau); touch-action: none; user-select: none; -webkit-user-select: none; -webkit-touch-callout: none;
+    background: linear-gradient(#a5281f, #a5281f) no-repeat left / 0 100% var(--fond); }
+  #b-tine.plin { background-size: 100% 100%; transition: background-size 1.5s linear; }
+  #intreb-ceas { font-size: 13px; color: var(--slab); }
+  @media (max-height: 420px) { #intreb { width: min(680px, calc(100vw - 20px)); padding: 8px 14px; } #intreb ul { font-size: 14px; margin: 4px 0 8px; } #intreb p { margin: 2px 0; }
+    #intreb-ce { max-height: 2.8em; } }
   /* A key that the OS said it does not know. It can still be pressed: a newer OS may know it. */
   button.nestiut { color: var(--slab); border-style: dashed; }
   #bara { display: flex; flex-wrap: wrap; gap: 6px; padding: 6px 8px; align-items: center; background: var(--panou); }
@@ -106,6 +123,7 @@
   #iesire { position: fixed; top: 8px; right: 8px; opacity: .7; padding: 4px 10px; font-size: 13px; }
   body.control #iesire, body.control #stare { background: var(--accent); color: #fff; }
   body.control #stare { border-radius: 6px; padding: 0 8px; }
+  body.control.lucreaza #iesire, body.control.lucreaza #stare { background: #b3261e; opacity: 1; }
   body.plin header, body.plin #bara, body.plin #comenzi, body.plin #rapide { display: none; }
   /* A finger instead of a mouse. */
   body.deget { padding: env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left); }
@@ -142,6 +160,7 @@
     body.deget.legat header { grid-area: 1 / 2; padding: 4px 8px; flex-wrap: wrap; }
     body.deget.legat #cifre, .deget.legat #ultim { display: none; }
     body.deget.legat #stare { flex-basis: 100%; font-size: 13px; }
+    body.deget.legat.lucreaza #stare { white-space: normal; }
     .deget.legat #loc { grid-area: 1 / 1 / -1 / 2; }
     .deget.legat:not(.plin) #placa { grid-area: 1 / 1 / -1 / 2; position: relative; left: 0; transform: none; align-self: start; justify-self: center; }
     .deget.legat #comenzi { grid-area: 1 / 1 / -1 / 2; align-self: end; max-height: 100%; background: var(--fond); z-index: 1; }
@@ -269,6 +288,13 @@
   <div id="inel" hidden></div>
   <div id="vorba" role="status" hidden></div>
   <div id="harta" aria-hidden="true" hidden><div></div></div>
+  <dialog id="intreb" aria-labelledby="intreb-titlu">
+    <b id="intreb-titlu"></b>
+    <p id="intreb-ce"></p>
+    <ul id="intreb-lista"></ul>
+    <div class="doua"><button id="b-renunt">Renunț</button><button id="b-tine"></button></div>
+    <p id="intreb-ceas"></p>
+  </dialog>
 </section>
 <script>
 // ===== 1. CRIPTAREA: laborator-tuf/releu/pagina/cripto.js, octet cu octet (proba o compara). Nu se schimba aici. =====
@@ -1078,7 +1104,7 @@ const Ecran = (() => {
 
   // One session over a byte transport. `trimite(bytes)` sends raw bytes; the owner calls `primit(bytes)` with what
   // arrives and gets the events: text(t), salut(ce stie, ms), mod(m), cadru(info), verificat(ok, number), copiere(t),
-  // copiat(), nestiuta(key, modifiers), viu(n), legari(text), placa(word, frames), eroare(why), gata(why, definitiv).
+  // copiat(), nestiuta(key, modifiers), avertizare(number, seconds, fields), intreaba(number, seconds, kind, what), viu(n), legari(text), placa(word, frames), eroare(why), gata(why, definitiv).
   class Sesiune {
     constructor(cheie, doarVedere, trimite, ev) {
       this.cheie = C.utf8(cheie.trim());
@@ -1097,6 +1123,7 @@ const Ecran = (() => {
       this.salutat = false;
       this.cerut = false;     // a whole frame was asked for and has not come yet
       this.n = 0;             // the number of the last row of mouse / keys
+      this.pauza = false;     // a question of the OS waits for its answer: no input until then (section 14)
       this.tacuta = false;    // the page is hidden: only what keeps the session goes, whoever asks
       this.termina = false;   // the control was given back by `vedere termina`: the files begun go on without it
       this.retinute = null;   // these rows, while they wait for a text to reach the OS (then it is pasted, then they go)
@@ -1228,6 +1255,12 @@ const Ecran = (() => {
       } else if (tip === "NUT ") {
         const [, cod, mod] = text(b.subarray(4)).trim().split(" ");
         if (/^[A-Za-z0-9]{1,24}$/.test(cod)) this.ev.nestiuta(cod, Number(mod) || 0);
+      } else if (tip === "AVZ ") {
+        const [cap, ...randuri] = text(b.subarray(4)).split("\n"), [nr, s] = cap.split(" ").map(Number);
+        this.ev.avertizare(nr, s || 0, Object.fromEntries(randuri.map((r) => [r.split(" ", 1)[0], r.slice(r.indexOf(" ") + 1)])));
+      } else if (tip === "INT ") {
+        const [, nr, s, fel, ce] = /^(\d+) (\d+) (\S+) ?(.*)$/s.exec(text(b.subarray(4))) || [];
+        if (nr) this.ev.intreaba(Number(nr), Number(s), fel, ce);
       } else if (tip === "IMP " && this.pereche) {
         this.pereche.mesaj(text(b.subarray(4)).trim());
       } else if (tip === "VIU ") {
@@ -1278,7 +1311,7 @@ const Ecran = (() => {
 
     // A row of mouse / keys / text (PROTOCOL.md section 4). Returns its number, 0 when not connected.
     intrare(fel, rest) {
-      if (this.tacuta) return 0;
+      if (this.tacuta || this.pauza) return 0;
       if (this.retinute && !this.doarVedere && this.stare === "sesiune") {
         this.retinute.push(`${fel} ${++this.n}` + (rest === undefined ? "" : " " + rest));
         return this.n;
@@ -1296,6 +1329,8 @@ if (typeof document !== "undefined") (() => {
   const STORE = "telecomanda.cheie", STORE_NUME = "telecomanda.nume", STORE_DOAR = "telecomanda.doar";
   // Pairing with a code from the monitor (telecomanda/IMPERECHERE.md). Off until Adrian says yes and the OS has its side.
   const IMPERECHERE = false;
+  // Control while the GPU works, with a warning (telecomanda/CONTROL-CU-AVERTIZARE.md). Off until the OS has its side and the center says so.
+  const AVERTIZARE = false;
   const DOAR = "#doar-privit"; // the address of the second entry of the icon's menu
   let ses = null, ws = null, ctx = null, imagine = null, desenat = false;
   let ultimul = 0;           // when the last bytes came
@@ -1309,14 +1344,14 @@ if (typeof document !== "undefined") (() => {
   let control = false;       // the OS does what the mouse and the keys here say
   // Numbers for the header and for the test (`window.cifre`): never the key, never what is on the screen.
   const cifre = window.cifre = { cadre: [], octeti: [], cost: [], clic: [], taste: [], miscari: [], verificat: [], nou: null, legari: 0, cazut: [], reluat: [],
-    schimb: [], copiat: [], buget: 65536, fereastra: 0, dus: [], texte: [], lista: "", placa: [], poze: [], nestiute: [], intors: [] };
+    schimb: [], copiat: [], buget: 65536, fereastra: 0, dus: [], texte: [], lista: "", placa: [], poze: [], nestiute: [], intors: [], intrebari: [] };
   const tine = (lista, v) => { lista.push(v); if (lista.length > 4000) lista.shift(); };
 
   function stare(text, fel) {
     $("stare").textContent = text;
     $("stare").className = fel || "";
     const legat = ses && ses.stare === "sesiune";
-    $("iesire").textContent = "✕ " + (control ? "ai controlul" : !legat ? "fără legătură" : ses.doarVedere ? "doar privești" : "doar vedere");
+    $("iesire").textContent = "✕ " + (control ? (lucru ? "ai controlul, placa lucrează" : "ai controlul") : !legat ? "fără legătură" : ses.doarVedere ? "doar privești" : "doar vedere");
   }
 
   function mesaj(text) {
@@ -1357,6 +1392,122 @@ if (typeof document !== "undefined") (() => {
     spuse.add(ce);
     tine(cifre.nestiute, [performance.now(), ce]);
     anunta(text);
+  }
+
+  // ----- Control while the GPU works (PROTOCOL.md section 14) -----
+  // `lucru` = what the OS works at now, as its last warning said; null = nothing. `intreb` = the question that is shown.
+  let lucru = null, intreb = null, apasatDe = 0, eraScris = false;
+  const APASAT = 1500;       // ms: a touch by mistake is shorter
+
+  function numeTasta(cod, mod) {
+    return (mod & 2 ? "Ctrl + " : "") + (NUME_TASTE[cod] || cod.replace(/^(Key|Digit)/, ""));
+  }
+
+  // What is lost if it stops now.
+  function pierderea(l) {
+    if (l.fel === "pauza") return "placa e între două rânduri ale listei: următorul poate porni oricând";
+    if (l.fel === "antrenare") {
+      return l.punct ? `ultimul punct salvat e de acum ${durata(l.punct * 1000)}: dacă se oprește, ce a lucrat de atunci se pierde și ${l.reia === "1" ? "s-ar putea să nu pornească" : "nu pornește"} singură din nou`
+        : "nu are niciun punct salvat: dacă se oprește, se pierde tot ce a lucrat";
+    }
+    return l.fel === "masuratoare" ? "e o măsurătoare: dacă faci ceva acum, cifra ei poate ieși greșită; dacă se oprește, se pierde" : "dacă se oprește, trebuie luată de la capăt";
+  }
+
+  function aratIntrebare(q, titlu, ce, lista, buton) {
+    const legat = control && !intreb;
+    if (control) {
+      const l = ses.lung;
+      if (l) anunta(`textul s-a oprit: au intrat ${catIntrat(l)} de semne`);
+      ses.lung = ses.retinute = null;
+      if (legat) eraScris = scriu();
+      ridica();                // what is held must not stay so behind the question
+      ses.pauza = true;
+      $("scris").blur();
+      golesteScris();
+    }
+    lasa();
+    intreb = Object.assign(q, { pana: performance.now() + q.secunde * 1000 });
+    tine(cifre.intrebari, [performance.now(), q.fel, q.nr]);
+    $("intreb-titlu").textContent = titlu;
+    $("intreb-ce").textContent = ce;
+    $("intreb-lista").replaceChildren(...lista.filter(Boolean).map((t) => Object.assign(document.createElement("li"), { textContent: t })));
+    $("b-tine").textContent = "Ține apăsat: " + buton;
+    ceasIntreb();
+    if (!$("intreb").open) $("intreb").showModal();
+    // An `Enter` or a space out of habit must not say yes.
+    $("b-renunt").focus();
+  }
+
+  function ascundeIntrebarea() {
+    lasa();
+    intreb = null;
+    if (ses) ses.pauza = false;
+    if ($("intreb").open) $("intreb").close();
+    if (!control) return;
+    if (eraScris) $("scris").focus({ preventScroll: true });
+    else peEcran();
+    eraScris = false;
+  }
+
+  function ceasIntreb() {
+    if (!intreb) return;
+    const mai = Math.ceil((intreb.pana - performance.now()) / 1000);
+    if (mai <= 0) return raspunde(false, "n-ai răspuns la timp");
+    $("intreb-ceas").textContent = `Fără răspuns, se închide în ${mai} s.`;
+  }
+
+  function raspunde(da, why) {
+    const q = intreb;
+    if (!q) return;
+    tine(cifre.intrebari, [performance.now(), da ? "da" : "nu", q.nr]);
+    ascundeIntrebarea();
+    ses.rand((da ? (q.fel === "avz" ? "stiu " : "da ") : "nu ") + q.nr);
+    if (da) return;
+    if (q.fel === "avz") {
+      if (!control) lucru = null;
+      mesaj((why ? why + ": " : "") + (control ? "dau controlul înapoi" : "nu mai cer controlul"));
+    } else anunta(`${why ? why + ": " : ""}n-am trimis ${q.ce}`);
+  }
+
+  // The button counts only when held down until it is full.
+  function tineApasat() {
+    if (apasatDe || !intreb) return;
+    $("b-tine").classList.add("plin");
+    apasatDe = setTimeout(() => raspunde(true), APASAT);
+  }
+  function lasa() {
+    clearTimeout(apasatDe);
+    apasatDe = 0;
+    $("b-tine").classList.remove("plin");
+  }
+
+  const randul = (l) => (l.rand ? `rândul ${l.rand.replace(" ", " din ")} al listei: ` : "") + (l.ce || "");
+
+  function avertizare(nr, secunde, l) {
+    if (!AVERTIZARE) return;
+    for (const k of ["de", "punct", "ceas", "raman"]) if (k in l) l[k] = Number(l[k]);
+    const avea = lucru;
+    lucru = l.fel ? l : null;
+    if (!nr) {
+      if (intreb) ascundeIntrebarea();
+      cuControl(control);
+      if (control && avea) anunta(lucru ? "rândul s-a terminat; lista mai are de lucru" : "placa a terminat: controlul merge ca de obicei");
+      return;
+    }
+    aratIntrebare({ fel: "avz", nr, secunde }, l.fel === "pauza" ? "Lista nu e gata" : control ? "A pornit altceva pe placă" : "Placa video lucrează acum",
+      l.fel === "pauza" ? `mai sunt ${l.raman} rânduri de făcut` : randul(l), [
+        l.de >= 0 && `lucrează de ${durata(l.de * 1000)}` + (l.ceas >= 0 ? `; ceasul listei mai are ${durata(l.ceas * 1000)}` : ""),
+        "Esc, Ctrl + C și comenzile de oprire o pot opri: la ele te mai întreb o dată",
+        pierderea(l),
+        "controlul se încheie singur după 5 minute fără nicio tastă și rămâne scris în raportul listei",
+      ], "știu, vreau controlul");
+  }
+
+  function intreaba(nr, secunde, fel, ce) {
+    if (!AVERTIZARE || !control) return;
+    const [cod, mod] = ce.split(" "), nume = fel === "tasta" ? numeTasta(cod, Number(mod)) : "comanda";
+    aratIntrebare({ fel: "int", nr, secunde, ce: nume }, `${fel === "tasta" ? nume : "Comanda asta"} poate opri ce lucrează placa`, fel === "tasta" ? randul(lucru || {}) : ce,
+      [lucru && pierderea(lucru)], fel === "tasta" ? "trimite " + nume : "rulează comanda");
   }
 
   function trimite(line) {
@@ -1604,6 +1755,7 @@ if (typeof document !== "undefined") (() => {
   // Once a second: the figures and the state of the link; the sign of life; the time until the next try.
   function secunda() {
     const acum = performance.now();
+    ceasIntreb();
     if (ceasReluare) stare(`legătura a căzut; reiau în ${Math.max(1, Math.ceil((reiaLa - acum) / 1000))} s`, "mediu");
     if (!ses || ses.stare !== "sesiune") return;
     const cadre = cifre.cadre.filter((t) => t > acum - 1000).length;
@@ -1685,6 +1837,7 @@ if (typeof document !== "undefined") (() => {
     ascunsDe = performance.now();
     ascunsCeas = Date.now();
     intoarceri++;
+    lasa();
     const s = ses, dinainte = s && s.tacuta; // hidden again before the gate opened: what was to be said stays
     if (!dinainte) [rupt, aveaControl, lasate] = ["", control, s ? s.schimb.fisiere() : []];
     if (s) s.schimb.tine();
@@ -1904,6 +2057,7 @@ if (typeof document !== "undefined") (() => {
         // Why there is no control: seen without opening `Comenzi`. Looking goes on.
         if (/^CONTROL REFUZAT/.test(t)) {
           const deCe = t.replace(/^CONTROL REFUZAT:?\s*/, "").trim();
+          lucru = null;
           anunta("control refuzat de OS" + (deCe ? ": " + deCe : ""), true);
           stare("doar vedere; control refuzat", "mediu");
         }
@@ -1929,6 +2083,8 @@ if (typeof document !== "undefined") (() => {
       },
       copiat: copiatInOS,
       nestiuta,
+      avertizare,
+      intreaba,
       mod: (m) => {
         cuControl(m === "control");
         if (!control) stare(m === "ascuns" ? "OS-ul ascunde ecranul acum" : VEDERE, "bine");
@@ -2151,9 +2307,12 @@ if (typeof document !== "undefined") (() => {
 
   function cuControl(da) {
     if (!da) uita();
-    const nou = da && !control;
+    const nou = da && !control, avea = control;
     control = da;
+    if (avea && !da) lucru = null;
+    if (!da && intreb) ascundeIntrebarea();
     document.body.classList.toggle("control", da);
+    document.body.classList.toggle("lucreaza", !!lucru);
     $("lipite").hidden = !(da && poate("taste"));
     $("r-copiat").hidden = !(da && poate("copiere"));
     if (da) ses.termina = false;
@@ -2192,7 +2351,7 @@ if (typeof document !== "undefined") (() => {
   function undeMerg() {
     if (!control) return;
     const calculator = window.matchMedia("(pointer: fine)").matches;
-    stare(PE_ECRAN + (!calculator ? "" : tasteleMerg() ? " · tastele merg în OS" : " · apasă pe ecran ca să scrii în OS"), "bine");
+    stare((lucru ? "ai controlul, placa lucrează" : PE_ECRAN) + (!calculator ? "" : tasteleMerg() ? " · tastele merg în OS" : " · apasă pe ecran ca să scrii în OS"), "bine");
   }
 
   // The place of an event, in the OS's pixels.
@@ -3243,7 +3402,22 @@ if (typeof document !== "undefined") (() => {
     for (const fel of ["contextmenu", "mousedown", "mouseup", "auxclick"]) {
       panza.addEventListener(fel, (e) => poate("mouse") && e.preventDefault());
     }
-    $("b-control").onclick = () => trimite("control");
+    $("b-control").onclick = () => trimite(AVERTIZARE && ses && ses.stie.has("avertizare") ? "control avertizare" : "control");
+    $("b-renunt").onclick = () => raspunde(false);
+    $("intreb").addEventListener("cancel", (e) => { // Esc, or `back` on a phone
+      e.preventDefault();
+      raspunde(false);
+    });
+    const tineB = $("b-tine");
+    tineB.onpointerdown = tineApasat;
+    for (const fel of ["pointerup", "pointercancel", "pointerleave", "blur"]) tineB.addEventListener(fel, lasa);
+    tineB.oncontextmenu = (e) => e.preventDefault();
+    tineB.onkeydown = (e) => {
+      if (e.key !== " " && e.key !== "Enter") return;
+      e.preventDefault();
+      if (!e.repeat) tineApasat();
+    };
+    tineB.onkeyup = lasa;
     $("b-parola").onclick = () => {
       trimite("parola " + $("parola").value.trim());
       $("parola").value = "";

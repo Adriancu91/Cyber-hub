@@ -23,6 +23,7 @@
 | `proba_t1c.py` | proba T1-c: fila ascunsă nu trimite nicio intrare; la întoarcere pagina o spune înainte (`repede`, `fisier`, `fereastra`); cere `--spune` în OS-ul de probă |
 | `proba_t1d.py` | proba T1-d: fișierul început se termină și cu fila ascunsă, fără control; nimic nou nu pornește (cu limitele scurtate; `fereastra` = cele 10 minute adevărate) |
 | `proba_t1e.py` | proba T1-e: fișierele rămase la rând pornesc doar când omul apasă |
+| `src/rulare.rs`, `proba_t2c.py` | lista care „lucrează” (`--rulare`, `--raport-lista`, `--avertizare`, cu `../avertizare`) și proba T2-c: controlul cu avertizare, cu pagina aprinsă doar aici (`--doar taste` pentru o singură parte; `--poze <dosar>`) |
 | `proba_azi.py` | proba T2-b: un OS care știe mai puțin (`--taste-azi`, `--memorie`, `--refuza`) și mărirea comodă pe telefon |
 | `proba_t5b.py` | proba T5-b: butoanele grele deoparte, modul scris mereu, trasul dincolo de margine, harta mică |
 | `src/perechi.rs`, `src/bin/patrat.rs` | aparatele și împerecherea OS-ului de probă, cu `../imperechere` (`--impereche`, `--aparate`, `--tastatura`, `--lucru`, `--grabit`); unealta care dă probelor cheile și pătratul |
@@ -45,6 +46,7 @@ python3 proba_t1b.py                                             # ~2 minute
 python3 proba_t1d.py                                             # ~6 minute; --doar q3 pentru una singură
 python3 proba_t1e.py                                             # ~6 minute; --doar r5 pentru una singură; --poze <dosar>
 python3 proba_imperechere.py                                     # ~2 minute
+python3 proba_t2c.py                                             # ~4 minute
 pip install zxing-cpp numpy pillow && python3 proba_patrat.py    # câteva secunde; și proba dinainte îl cere
 ./target/release/ab                                              # ~30 de secunde, cu calculatorul liber
 xvfb-run -a -s "-screen 0 1280x1024x24" python3 proba_t5.py     # ~2 minute; cere Xvfb și Chromium-ul întreg
@@ -405,3 +407,24 @@ Predicțiile: `../predictii/T1e.md`. Răspunsul centrului din `../COADA.md` (24 
 **Ce n-a ieșit din prima:** R8 a scos la iveală o greșeală veche a paginii: pe telefonul culcat, cu control, „Tot ecranul” acoperea imaginea cu tastele (aceeași purtare și pe pagina dinainte). Reparată; proba o cere acum. A doua: rândul nou, în aceeași așezare, ieșea din ecran. Alte NU-uri au fost ale probei: căuta rândul într-o cutie de înălțime zero și credea alt nume pentru rândul unei taste.
 **Proba probei:** pagina stricată în 7 feluri (fără poartă la rând, fără ținut la ascundere, fără rândul cu butoane, „Renunță” care pornește, citirea lentă neținută, ținut și ce e ales după, tastele peste imagine); toate prinse.
 **Neprobat aici:** telefonul adevărat, mai ales lista din care se alege fișierul; un OS adevărat.
+
+## T2-c: controlul cât lucrează placa, cu avertizare, oprit (24 dec 2026) — SIMULARE în cloud
+Predicțiile: `../predictii/T2c.md`; propunerea: `../CONTROL-CU-AVERTIZARE.md`. Pagina e aprinsă doar în probă. Lista care „lucrează” e un fișier scris de probă: nu rulează nimic adevărat, deci **aici nu se vede ce pățește o antrenare**.
+| Nr. | Ce | A ieșit | |
+|---|---|---|---|
+| W1 | biblioteca, un milion de lucruri în orice ordine | 0 rânduri făcute fără „știu” pentru chiar rândul care rulează, 0 Esc / Ctrl + C fără „da”; peste 10 000 de rânduri făcute cu placa ocupată | DA |
+| W2 | oprită în pagină, în OS, în amândouă | refuzat, ca azi; nicio fereastră, niciun rând nou, nimic în raport | DA |
+| W3 | avertizarea pe telefon (390 × 844, 360 × 640, culcat 844 × 390) și pe calculator | totul deodată, fără derulare; butoane de 52 pixeli; antetul roșu se citește întreg | DA, după o reparație |
+| W4 | 200 de atingeri scurte, 20 de apăsări de 1 s; una mai lungă de 1,5 s; Enter din reflex | 0; una; renunț | DA |
+| W5 | Esc și Ctrl + C: tastatură, butoane, tastatura telefonului | o dată, după „da”; niciodată cu „Renunț” sau fără răspuns (închis la 30 s); ce se scrie peste întrebare nu ajunge | DA |
+| W6 | comanda de oprire scrisă în Terminal, „Oprește antrenarea” | la fel; `reporneste`: refuzat | DA |
+| W7 | doar mișcări de mouse | anunțat la 271 s, încheiat la 300 s (ceasul grăbit de 20 de ori); cu câte o tastă la 200 s, controlul ține | DA |
+| W8 | alt rând al listei, cu un buton al mouse-ului ținut | butonul s-a ridicat, nimic nu trece până la un nou „știu”; fără răspuns, 60 s; placa liberă: nu mai întreabă | DA |
+| W9 | raportul listei | câte două rânduri pentru fiecare rând atins, și cu legătura tăiată; numai numere, nimic din ce s-a scris | DA |
+| W10 | fișier cât lucrează placa; text copiat | refuzat cu motivul, merge când placa e liberă; textul merge | DA |
+| V | T0-d (`--scurt`), T1–T6, T2 în fereastră adevărată, T1-b – T1-e, T2-b, T5-b, împerecherea, decodorul | trec; C11 rămâne NU (6,4 cadre / s), știut. T1-c în fereastră adevărată: un NU la prima rulare, vezi mai jos. Probele lungi din T1-b și T1-d (8–15 minute) nu s-au rulat din nou |
+
+**Ce n-a ieșit din prima:** W3: pe telefonul culcat și pe cel mic antetul era tăiat înainte de cuvântul care contează („placa lucrează”); scurtat, iar pe telefonul culcat trece pe două rânduri. Un NU a fost al probei: căuta butonul „Ctrl” al telefonului în alt loc.
+**Proba probei:** biblioteca stricată în 5 feluri (fără oprire la alt rând, parola fără „știu”, Esc fără întrebare, răspuns târziu la fiecare dintre cele două avertizări): toate prinse. Pagina stricată în 6 feluri (apăsare prea scurtă, „da” la primul Enter, „Renunț” care confirmă, întrebarea care nu se închide, antetul fără roșu, avertizarea cerută și cu pagina stinsă): toate prinse.
+**NU-ul din T1-c (J5, fereastra adevărată):** la întoarcere poarta tastelor s-a deschis la 101 ms, iar limita e 100. Rulat apoi pe amândouă paginile: cea nouă, 4 din 27 peste limită, mediana 74 ms; cea de dinainte, 2 din 26, mediana 63 ms. Limita tremură și fără schimbarea de azi; o încetinire de ~10 ms nu pot s-o exclud. Ce apără proba (nicio tastă înainte să se vadă vorba) a ieșit bine în toate cele 9 rulări citite întreg; la celelalte am citit doar timpul porții
+**Neprobat aici:** ce face OS-ul adevărat cu Esc și cu tastele în mijlocul unei antrenări; raportul și ceasul lui; telefonul adevărat.

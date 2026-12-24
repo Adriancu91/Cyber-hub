@@ -1,0 +1,10 @@
+[package]
+name = "cyber_telecomanda_avertizare"
+version = "0.1.0"
+edition = "2024"
+description = "Control from afar while the GPU works: a warning first, a second yes for what may stop the work, an end by itself, lines for the list's report (CONTROL-CU-AVERTIZARE.md). Off until the OS turns it on. no_std + alloc, no dependencies."
+
+[dependencies]
+
+[profile.test]
+opt-level = 2

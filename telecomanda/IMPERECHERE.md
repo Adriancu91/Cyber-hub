@@ -1,6 +1,7 @@
 # Împerecherea telefonului și controlul „când nu sunt acolo” — propunere
 
 **Scris de:** sesiunea `telecomanda`, 24 dec 2026, la notele centrului de la 10:27 și 10:33. **E o propunere:** hotărârea e a lui Adrian și o duce centrul. De la 24 dec, 12:00 (nota centrului de la 11:16) e și construită, dar **oprită**: `imperechere/` și ecranul din pagină, probate în simulator; se aprind doar după „da”.
+**Hotărârea lui Adrian, 24 dec, 19:45 (`DECIZII.md`):** §1–§3 **nu acum** — rămâne legarea de azi, cu cheia de azi; `imperechere/` stă oprită, nu se șterge. §4 e **înlocuit** de `CONTROL-CU-AVERTIZARE.md`: controlul merge și cât lucrează placa, cu o avertizare.
 **Ce e deja probat pe workstation (centrul, 24 dec):** ecranul viu, pe telefonul lui Adrian. Ce l-a împiedicat: cheia nu avea cum să ajungă în telefon, iar controlul era refuzat cu lista automată pe stick.
 
 ## Pe scurt

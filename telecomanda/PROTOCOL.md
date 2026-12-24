@@ -3,17 +3,17 @@
 **Scris de:** sesiunea `telecomanda`, 24 dec 2026. Numerele de aici sunt fixe: o schimbare = versiunea 2.
 **Pe ce stă:** pe plicul „CYBER-ECRAN 1” care există deja în OS, în releu și în pagina de telefon (`TEREN.md` §1): aceleași salut, criptare și lungimi. Versiunea 1 adaugă **un cadru nou (`CEC3`)**, **mouse și taste adevărate** și **frâna pentru legături lente**.
 Confirmat de centru pe 24 dec, 03:01 (`COADA.md`).
-**Ce e probat, în SIMULARE:** cadrul `CEC3` (§3) cu `codec/`; de la T0-d și salutul (§2), frâna (§5), semnul de viață, `MOD` și rândurile `m`, `k`, `t` cu pagina și OS-ul de probă (`simulator/`); de la T1 și reluarea (§6); de la T2 tot §4, cu `intrari/`; de la T4 §10, cu `schimb/`; de la T5 §11, cu `legari/`; de la T6 §12, cu `plafon/`; §13, **oprit** până la „da”-ul lui Adrian, cu `imperechere/`; `NUT `, `dreapta` și limita textului copiat (**[T2-b]**: adăugate după răspunsurile integratorului din codul OS-ului) cu `simulator/proba_azi.py`. Rândurile marcate **[T0-d]**, **[T1]**, **[T2]**, **[T3]**, **[T4]**, **[T5]**, **[T6]** sunt lămuriri adăugate atunci; niciun număr nu s-a schimbat.
+**Ce e probat, în SIMULARE:** cadrul `CEC3` (§3) cu `codec/`; de la T0-d și salutul (§2), frâna (§5), semnul de viață, `MOD` și rândurile `m`, `k`, `t` cu pagina și OS-ul de probă (`simulator/`); de la T1 și reluarea (§6); de la T2 tot §4, cu `intrari/`; de la T4 §10, cu `schimb/`; de la T5 §11, cu `legari/`; de la T6 §12, cu `plafon/`; §13, **oprit** până la „da”-ul lui Adrian, cu `imperechere/`; de la T2-c §14, **oprit** și el, cu `avertizare/`; `NUT `, `dreapta` și limita textului copiat (**[T2-b]**: adăugate după răspunsurile integratorului din codul OS-ului) cu `simulator/proba_azi.py`. Rândurile marcate **[T0-d]**, **[T1]**, **[T2]**, **[T3]**, **[T4]**, **[T5]**, **[T6]** sunt lămuriri adăugate atunci; niciun număr nu s-a schimbat.
 
 ## 1. Plicul (neschimbat)
-- OS → pagină: **mesaje** = 4 octeți lungime (little-endian) + corp. Primii 4 octeți ai corpului spun felul: `TXT `, `CEC2`, `HSH `, `CLP `, `FIS `, `FIB ` (de azi) și cele noi: `SAL `, `CEC3`, `MOD `, `VIU `, `CUR `, iar pentru §10 `COP `, `INC `, `BUC `, `SUM `, `PRI `, `GTA `, `NUA `, `LIS `, pentru §11 `LEG `, iar pentru §12 `PLC `; pentru §4 și `NUT ` (**[T2-b]**), iar pentru §13 `IMP `.
+- OS → pagină: **mesaje** = 4 octeți lungime (little-endian) + corp. Primii 4 octeți ai corpului spun felul: `TXT `, `CEC2`, `HSH `, `CLP `, `FIS `, `FIB ` (de azi) și cele noi: `SAL `, `CEC3`, `MOD `, `VIU `, `CUR `, iar pentru §10 `COP `, `INC `, `BUC `, `SUM `, `PRI `, `GTA `, `NUA `, `LIS `, pentru §11 `LEG `, iar pentru §12 `PLC `; pentru §4 și `NUT ` (**[T2-b]**), pentru §13 `IMP `, iar pentru §14 `AVZ ` și `INT `.
 - Pagină → OS: **rânduri** de text UTF-8 terminate cu `\n`, cel mult 512 octeți (în afară de `bucata`, ca azi, și de rândul `b` din §10: cel mult 4096).
 - Toate numerele din cadre sunt little-endian. Culorile se scriu `R G B`, câte un octet.
 
 ## 2. Salutul cu versiune
 1. Sesiunea se deschide ca azi; OS-ul trimite primul `TXT `.
 2. Pagina trimite `salut 1 cec3` sau, când vrea doar să privească, `salut 1 cec3 doar-vedere`.
-3. OS-ul răspunde `SAL 1 cec3 <ce știe, despărțit prin virgule>`, din: `mouse`, `dreapta` (**[T2-b]**), `rotita`, `taste`, `text`, `copiere`, `fisiere`, `cursor`, `legari`, `placa`, `termina` (**[T1-d]**, §7). Primul cadru de după `SAL ` e un `CEC3` întreg.
+3. OS-ul răspunde `SAL 1 cec3 <ce știe, despărțit prin virgule>`, din: `mouse`, `dreapta` (**[T2-b]**), `rotita`, `taste`, `text`, `copiere`, `fisiere`, `cursor`, `legari`, `placa`, `termina` (**[T1-d]**, §7), `avertizare` (**[T2-c]**, §14). Primul cadru de după `SAL ` e un `CEC3` întreg.
 4. Fără `SAL ` în 3 s, OS-ul e unul vechi: pagina rămâne pe `CEC2` și pe rândurile de azi (`atingere`, `text`, `tasta`).
 5. O pagină veche nu trimite `salut`: OS-ul rămâne cu ea pe `CEC2`.
 6. **[T0-d]** OS-ul așteaptă salutul cel mult 1 s după `TXT OK`, înainte de primul `CEC2` (altfel ar trimite degeaba un ecran întreg în formatul vechi). Un salut venit mai târziu e bun și el: OS-ul trece atunci pe `CEC3`, cu un cadru întreg.
@@ -300,3 +300,55 @@ Un cod mort nu mai e încercat la salut, deci răspunsul e cel de la o cheie gre
 - Numele din lista legărilor (§11) e cel de la împerechere; rândul `nume` al paginii nu-l mai schimbă.
 - Un aparat scos cât e legat: `TXT OPRIT: aparatul a fost scos`, apoi sesiunea închisă (§6).
 - Controlul: `imperechere/src/control.rs`, după tabelul din `IMPERECHERE.md` §4; refuzul vine ca `TXT CONTROL REFUZAT: <de ce>`.
+
+## 14. Controlul cât lucrează placa, cu avertizare [T2-c] — **oprit**, așteaptă centrul
+Ce și de ce: `CONTROL-CU-AVERTIZARE.md`. Partea OS-ului e gata scrisă: `avertizare/` (Rust, `no_std + alloc`); în pagină e scrisă și ea, dar stinsă (`AVERTIZARE = false`). Doar dacă OS-ul a spus la salut `avertizare`; atunci spune și `mouse`, `taste`, `text`.
+
+### 14.1 Rândurile paginii
+| Rândul | Ce |
+|---|---|
+| `control avertizare` | în loc de `control`: pagina știe să arate avertizarea. La `control` simplu OS-ul refuză cât lucrează placa, ca azi |
+| `stiu <nr>` | omul a citit avertizarea `<nr>` și vrea controlul |
+| `da <nr>` | fă ce ai întrebat cu `INT <nr>` |
+| `nu <nr>` | renunț. La o avertizare venită în timpul controlului: controlul se încheie |
+
+### 14.2 Mesajele OS-ului
+- **`AVZ <nr> <secunde>`** + rânduri `<nume> <valoare>`: ce rulează acum; se așteaptă `stiu <nr>` cel mult atâtea secunde (60). Duratele sunt în secunde.
+
+| Numele | Valoarea |
+|---|---|
+| `fel` | `antrenare`, `masuratoare`, `altceva`, `pauza` (între două rânduri ale listei) |
+| `rand` | al câtelea și din câte |
+| `de` | de cât timp lucrează |
+| `reia` | 1 = lista cere reluarea după o tăiere |
+| `punct` | de când e ultimul punct salvat; lipsește = nu are |
+| `ceas` | cât mai are ceasul listei; lipsește = nu are |
+| `raman` | la `pauza`: câte rânduri mai sunt |
+| `ce` | numele, cel mult 120 de semne, mereu ultimul |
+
+- **`AVZ 0 …`** = nimic de răspuns, doar ce rulează acum. `AVZ 0` singur = placa e liberă.
+- **`INT <nr> <secunde> tasta <cod> <modificatori>`** sau **`INT <nr> <secunde> comanda <textul>`**: tasta sau comanda e ținută pe loc și așteaptă `da <nr>`, cel mult 30 s.
+
+### 14.3 Regulile
+- `stiu` e bun pentru rândul listei despre care a fost avertizarea, și cel mult 3 minute până la parola bună. Dacă între timp a început altul: `AVZ` nou.
+- **Alt rând al listei în timpul controlului:** OS-ul ridică tot ce e apăsat și trimite `AVZ`. Până la `stiu` nu trece nimic în afară de ridicări și mișcări. Fără răspuns în 60 s, controlul se încheie.
+- **Ținute pe loc:** `Escape` cu orice modificator, `KeyC` cu Ctrl, comenzile de oprire și repornire. După `da`, OS-ul apasă și ridică tasta o singură dată. Cât așteaptă, tastele, textul și clicurile noi se aruncă.
+- `reporneste` cât lucrează placa: refuzat, ca azi.
+- Rândurile vechi (`tasta`, `text`, `mouse`, `clic`, `atingere`) sunt refuzate cât lucrează placa.
+- Fișierele (§10): `NUA <id> placa lucreaza: fisierele asteapta`. Textul copiat merge.
+- 5 minute fără tastă, text, clic sau rotiță: `TXT CONTROL OPRIT: …`, anunțat cu 30 s înainte (`TXT CONTROLUL SE INCHEIE in 30 s: …`).
+
+### 14.4 Exemplu (proba `the_example_in_the_document`)
+```
+control avertizare        →  AVZ 1 60
+                             fel antrenare
+                             rand 3 6
+                             de 5040
+                             reia 1
+                             punct 340
+                             ceas 2240
+                             ce antrenare model-513
+stiu 1                    →  TXT CONTROL: … (parola, ca azi)
+k 9 1 Escape 0            →  INT 2 30 tasta Escape 0
+da 2                      →  (Esc, o dată)
+```

@@ -22,6 +22,8 @@
 //!               [--tastatura FILE] what is pressed at the computer: a line for each key or command, see `perechi.rs`
 //!               [--grabit N]       the life of the code goes N times faster
 //!               [--lucru FILE]     what the OS works at, and so when control may be given: see `perechi.rs`
+//!               [--avertizare]     control may be asked for while it works, with a warning first (`../avertizare`)
+//!               [--rulare FILE]    the row of the list that runs: see `rulare.rs`; [--raport-lista FILE] the lines for its report
 //!               [--vechi]          as today's OS: `CEC2`, no greeting with a version
 //!               [--spune]          prints every row of the page, but the ones that only keep the session
 //!               [--raport FILE]    one line of JSON for each session (numbers and the rows received, never the key)
@@ -31,9 +33,11 @@ mod cec2;
 mod cripto;
 mod dosar;
 mod perechi;
+mod rulare;
 mod scena;
 
 use cyber_telecomanda::Encoder;
+use cyber_telecomanda_avertizare as warned;
 use cyber_telecomanda_imperechere::{Keeper, Step};
 use cyber_telecomanda_intrari::{ALT, CTRL, Event, Input, META, SHIFT, us_character};
 use cyber_telecomanda_legari::{End, Log};
@@ -82,6 +86,9 @@ struct Args {
     keyboard: Option<String>,
     hurry: u64,
     work: Option<String>,
+    warn: bool,
+    running: Option<String>,
+    list_report: Option<String>,
 }
 
 fn args() -> Res<Args> {
@@ -134,6 +141,9 @@ fn args() -> Res<Args> {
         keyboard: get("--tastatura"),
         hurry: get("--grabit").map_or(Ok(1), |v| v.parse())?,
         work: get("--lucru"),
+        warn: all.iter().any(|a| a == "--avertizare"),
+        running: get("--rulare"),
+        list_report: get("--raport-lista"),
     })
 }
 
@@ -421,6 +431,17 @@ fn session(a: &Args, first: bool, journal: &mut Journal, board: &mut Board, desk
     let mut next = start;
     let mut heard = start;
     let past = |limit: Option<f64>| first && limit.is_some_and(|s| start.elapsed().as_secs_f64() > s);
+    let mut running = rulare::Running::new(a.running.clone());
+    let mut guard = warned::Guard::new(a.warn);
+    let seconds = || rulare::EARLIER + perechi::seconds(desk);
+    let report = |g: &mut warned::Guard| for l in g.lines() {
+        println!("os-de-proba: raport: {l}");
+        if let Some(f) = &a.list_report {
+            let _ = std::fs::OpenOptions::new().create(true).append(true).open(f).and_then(|mut f| writeln!(f, "{l}"));
+        }
+    };
+    // What is written in the stand-in terminal since the last `Enter`.
+    let mut command = String::new();
     let password = format!("{:06}", u32::from_le_bytes(random()?) % 1_000_000);
     'session: loop {
         let next_wake = if exchange.ready() { Instant::now() } else { next };
@@ -430,7 +451,23 @@ fn session(a: &Args, first: bool, journal: &mut Journal, board: &mut Board, desk
             Err(RecvTimeoutError::Timeout) => {}
             Err(RecvTimeoutError::Disconnected) => break,
         }
-        while lines.front().is_some_and(|l| l.0 <= Instant::now()) {
+        running.look(seconds());
+        // Taken back by the OS: the same for every reason.
+        let mut taken: Option<String> = None;
+        match guard.step(seconds(), &running.work) {
+            warned::Step::Stay => {}
+            warned::Step::Say(m) => out.message(m.as_bytes()),
+            warned::Step::Warn(m) => {
+                hands.release(&mut events);
+                for e in events.drain(..) {
+                    scene.hand(&e, &mut n.facts, &mut n.typed);
+                }
+                exchange.release(&mut folder);
+                out.message(m.as_bytes());
+            }
+            warned::Step::End(why) => taken = Some(why.into()),
+        }
+        while taken.is_none() && lines.front().is_some_and(|l| l.0 <= Instant::now()) {
             let line = lines.pop_front().unwrap().1;
             heard = Instant::now();
             let mut f = line.split(' ');
@@ -445,7 +482,7 @@ fn session(a: &Args, first: bool, journal: &mut Journal, board: &mut Board, desk
             match word {
                 "salut" if !a.old && rest.starts_with("1 cec3") => {
                     (new, locked) = (true, rest.ends_with(" doar-vedere"));
-                    out.message(format!("SAL 1 cec3 {}", a.knows).as_bytes());
+                    out.message(format!("SAL 1 cec3 {}{}", a.knows, if a.warn { ",avertizare" } else { "" }).as_bytes());
                     out.message(b"MOD vedere");
                     enc.reset();
                     said = None;
@@ -481,9 +518,32 @@ fn session(a: &Args, first: bool, journal: &mut Journal, board: &mut Board, desk
                     out.text(&format!("CONTROL REFUZAT: {}", perechi::may(desk, who, &a.work).unwrap_err()));
                 }
                 "control" if a.refuse.is_some() => out.text(&format!("CONTROL REFUZAT: {}", a.refuse.as_deref().unwrap_or(""))),
-                "control" => {
-                    println!("os-de-proba: parola {password}");
-                    out.text("CONTROL: scrie parola de pe ecranul OS-ului (aici, din terminal)");
+                "control" if !control => match guard.ask(seconds(), &running.work, new && rest == "avertizare") {
+                    warned::Ask::Go => {
+                        println!("os-de-proba: parola {password}");
+                        out.text("CONTROL: scrie parola de pe ecranul OS-ului (aici, din terminal)");
+                    }
+                    warned::Ask::Warn(m) => out.message(m.as_bytes()),
+                    warned::Ask::Refuse(why) => out.text(&format!("CONTROL REFUZAT: {why}")),
+                },
+                "control" => out.text("CONTROL OK"),
+                "stiu" | "da" | "nu" if new && a.warn && !locked => match guard.answer(seconds(), &line, &running.work) {
+                    warned::Answer::Nothing => {}
+                    warned::Answer::Go => {
+                        println!("os-de-proba: parola {password}");
+                        out.text("CONTROL: scrie parola de pe ecranul OS-ului (aici, din terminal)");
+                    }
+                    warned::Answer::Warn(m) => out.message(m.as_bytes()),
+                    warned::Answer::End(why) => taken = Some(why.into()),
+                    warned::Answer::Do(warned::Held::Key { code, modifiers }) => {
+                        for down in [true, false] {
+                            events.push(Event::Key { code: code.clone(), down, again: false, modifiers });
+                        }
+                    }
+                    warned::Answer::Do(warned::Held::Command(c)) => n.facts.push(format!("comanda {c}")),
+                },
+                "parola" if !locked && rest == password && let Err(why) = guard.begin(seconds(), &running.work) => {
+                    out.text(&format!("CONTROL REFUZAT: {why}"));
                 }
                 "parola" if !locked && rest == password => {
                     control = true;
@@ -496,6 +556,7 @@ fn session(a: &Args, first: bool, journal: &mut Journal, board: &mut Board, desk
                 "parola" => out.text("REFUZAT: parola gresita"),
                 // The files begun go on until their end, but for them there is no control any more.
                 "vedere" if new && rest == "termina" && a.knows.contains("termina") => {
+                    guard.end(seconds(), "vedere");
                     exchange.finish(control);
                     if control {
                         control = false;
@@ -508,6 +569,7 @@ fn session(a: &Args, first: bool, journal: &mut Journal, board: &mut Board, desk
                     out.message(b"MOD vedere");
                 }
                 "vedere" => {
+                    guard.end(seconds(), "vedere");
                     control = false;
                     let line = journal.log.control(clock(), false);
                     journal.add(line);
@@ -517,6 +579,9 @@ fn session(a: &Args, first: bool, journal: &mut Journal, board: &mut Board, desk
                     if new { out.message(b"MOD vedere") }
                 }
                 "m" | "r" | "k" | "t" | "sus" | "atingere" | "text" | "tasta" if !control => out.text("REFUZAT: fara control"),
+                "pune" | "ia" if new && !guard.files() && rest.split(' ').nth(1) == Some("fisier") => {
+                    out.message(format!("NUA {} placa lucreaza: fisierele asteapta", rest.split(' ').next().unwrap_or("")).as_bytes());
+                }
                 w if new && Exchange::knows(w) => {
                     if !exchange.allows(w, control) {
                         out.text("REFUZAT: fara control");
@@ -526,6 +591,22 @@ fn session(a: &Args, first: bool, journal: &mut Journal, board: &mut Board, desk
                     }
                     answers.drain(..).for_each(|m| out.message(&m));
                 }
+                "m" | "r" | "k" | "t" | "sus" | "atingere" | "text" | "tasta"
+                    if match guard.row(seconds(), &line, &running.work) {
+                        warned::Gate::Do => false,
+                        warned::Gate::Drop => {
+                            n.facts.push(format!("oprit {word}"));
+                            true
+                        }
+                        warned::Gate::Ask(m) => {
+                            out.message(m.as_bytes());
+                            true
+                        }
+                        warned::Gate::Refuse(why) => {
+                            out.text(&format!("REFUZAT: {why}"));
+                            true
+                        }
+                    } => {}
                 "m" | "r" | "k" | "t" | "sus" if new => {
                     n.rows.push(line.clone());
                     if let Err(e) = hands.row(&line, &mut events) {
@@ -543,6 +624,12 @@ fn session(a: &Args, first: bool, journal: &mut Journal, board: &mut Board, desk
                 }
                 "tasta" => n.rows.push(line.clone()),
                 "stare" => out.text(&format!("STARE: OS de proba, merge de {} s, scena {}", start.elapsed().as_secs(), a.scene)),
+                "reporneste" if control && running.work != warned::Work::Free => out.text("REFUZAT: placa lucreaza; opreste intai rularea"),
+                "opreste-antrenarea" if control && a.running.is_some() => match guard.command(seconds(), word, &running.work) {
+                    warned::Gate::Do => n.facts.push("comanda opreste-antrenarea".into()),
+                    warned::Gate::Ask(m) => out.message(m.as_bytes()),
+                    _ => {}
+                },
                 "opreste-antrenarea" if control => out.text("ANTRENARE: nu ruleaza nimic (OS de proba)"),
                 "reporneste" if control => out.text("REPORNESC: OS-ul de proba inchide sesiunea"),
                 "gata" => {
@@ -583,6 +670,20 @@ fn session(a: &Args, first: bool, journal: &mut Journal, board: &mut Board, desk
                 }
                 scene.hand(&e, &mut n.facts, &mut n.typed);
                 match &e {
+                    Event::Text(t) => command.push_str(t),
+                    Event::Key { code, down: true, modifiers, .. } if modifiers & CTRL == 0 && a.running.is_some() => match code.as_str() {
+                        "Enter" => {
+                            let line = std::mem::take(&mut command);
+                            let gate = if rulare::stops(&line) { guard.command(seconds(), &line, &running.work) } else { warned::Gate::Do };
+                            match gate {
+                                warned::Gate::Do => n.facts.push(format!("comanda {line}")),
+                                warned::Gate::Ask(m) => out.message(m.as_bytes()),
+                                _ => {}
+                            }
+                        }
+                        "Backspace" => drop(command.pop()),
+                        _ => command.extend(us_character(code, modifiers & SHIFT != 0)),
+                    },
                     Event::Key { code, down: true, modifiers: CTRL, .. } if code == "KeyC" => {
                         // The program copies; the page hears that there is something new, not what.
                         folder.clip = a.copy.as_ref().and_then(|f| std::fs::read_to_string(f).ok()).unwrap_or_default();
@@ -602,6 +703,20 @@ fn session(a: &Args, first: bool, journal: &mut Journal, board: &mut Board, desk
                 }
             }
         }
+        if let Some(why) = taken {
+            control = false;
+            let line = journal.log.control(clock(), false);
+            journal.add(line);
+            guard.end(seconds(), &why);
+            hands.release(&mut events);
+            for e in events.drain(..) {
+                scene.hand(&e, &mut n.facts, &mut n.typed);
+            }
+            exchange.release(&mut folder);
+            out.text(&format!("CONTROL OPRIT: {why}"));
+            if new { out.message(b"MOD vedere") }
+        }
+        report(&mut guard);
         if exchange.ready() && let Some(m) = exchange.next(&mut folder) {
             out.message(&m);
         }
@@ -644,6 +759,7 @@ fn session(a: &Args, first: bool, journal: &mut Journal, board: &mut Board, desk
                 Step::Notice(s) => out.text(&format!("CONTROLUL SE INCHEIE in {s} s: porneste lucrul pe placa")),
                 Step::NoLonger => out.text("controlul ramane: lucrul pe placa nu mai porneste"),
                 Step::End(why) => {
+                    guard.end(seconds(), why);
                     control = false;
                     let line = journal.log.control(clock(), false);
                     journal.add(line);
@@ -729,6 +845,8 @@ fn session(a: &Args, first: bool, journal: &mut Journal, board: &mut Board, desk
         next = now + period;
     }
     // However the session ended, nothing stays down.
+    guard.end(seconds(), "legatura s-a incheiat");
+    report(&mut guard);
     n.facts.push(format!("sfarsit: tinute {}", hands.keys().len() + hands.buttons().count_ones() as usize));
     hands.release(&mut events);
     for e in events.drain(..) {

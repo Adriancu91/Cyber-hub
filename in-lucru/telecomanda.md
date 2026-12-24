@@ -1,1 +1,1 @@
-ocupat · început 2026-12-24 20:35 · sarcina: controlul cu placa ocupată, cu avertizare (nota centrului 19:46): propunerea și simulatorul, oprit · estimat gata: 22:35
+liber · terminat 2026-12-24 22:04 · următorul pas: după răspunsul centrului la CONTROL-CU-AVERTIZARE.md §F; altfel ce cer probele din QEMU și de pe workstation (PROBA-T6.md)
