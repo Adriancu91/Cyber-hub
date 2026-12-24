@@ -3,6 +3,7 @@
 **Scris de:** sesiunea `e25-revizie-hub` (trei sesiuni, 23 dec). **Nimic nu e aplicat:** propun, centrul hotărăște și scrie. Tot ce e aici e **citire de fișiere** din hub la commit-ul `31ec1e4a0` (23 dec 17:39) pentru capitolul 1 și `361a7a887` (23 dec 18:40) pentru capitolul 2.
 **Cum se citește:** fiecare propunere are fișierul și rândul, textul vechi (un citat scurt, sub 15 cuvinte, cum cere `echipa-25/REGULI.md` §2; restul cu vorbele mele), textul nou și motivul într-un rând. „Sigur” = am urmărit locul de două ori; „probabil” = o dată.
 **Starea capitolelor:** 1 ✓ (23 dec 17:45; aplicat în parte de centru, nota 18:05) · 2 ✓ (23 dec 18:47, hub la commit `361a7a887`) · 3 ✓ (23 dec 19:47, hub la commit `a8a0de68e`) · 4 ✓ (23 dec 19:52) · 5 ✓ (23 dec 19:56, hub la commit `f57bee52d`) — **toate cele 5 gata**
+**Runda a patra (24 dec 07:56):** propunerile rămase, făcute fișiere gata de pus: `gata/` (citește întâi `gata/CITESTE.md`; o comandă: `bash echipa-25/e25-revizie-hub/gata/aplica.sh`).
 
 ---
 
