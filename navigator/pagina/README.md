@@ -332,6 +332,11 @@ Model de urmat: `src/arbore.rs` (arborele de probă) și `examples/pagina.rs`.
 - Locurile din `@keyframes` pot fi scrise cu `calc()` (`calc(10%)`, `entry calc(10%)`).
 - `cyber_js` **nu s-a schimbat** în sesiunea asta.
 
+### Sesiunea 55 (24 dec 2026)
+- **`cyber_js` s-a schimbat** (doar viteză, nimic nou de legat): o funcție (obișnuită, săgeată, metodă, getter, setter) e tradusă în codul motorului abia la primul ei apel, nu la citirea scriptului (`compiler.rs`: `Lazy`, `lazy_here`, `compile_lazy`, `CScope::freeze`; `vm.rs`: `template_code`). Traducătorul ține minte, pentru ea, numele din jur așa cum erau în locul unde e scrisă, deci codul iese la fel. Constructorii de clasă, câmpurile și corpul modulelor se traduc tot la început. Toată compilarea folosește aceleași șiruri pentru nume, și funcțiile traduse mai târziu. Prima pagină: −26,5 % instrucțiuni, pe ceas 262 → 153 ms; paginile următoare la fel. Ce vede o pagină rămâne la fel (test262 întreg, la fel).
+- **Pentru gazdă:** o funcție care folosește ceva ce motorul nu știe încă oprește scriptul abia când e chemată (aceeași eroare `JsError::Unsupported`), nu la citire. `Engine::disassemble` arată doar funcțiile traduse deja.
+- `cyber_pagina` neschimbat în afară de texte.
+
 ### Sesiunea 54 (24 dec 2026)
 - **`cyber_js` s-a schimbat** (doar viteză, nimic nou de legat): citirea textului unui script mută numele și textele citite în loc să le copieze (`parser.rs`, `parser_expr.rs`: `checked_ident`, `ident_name`, `primary`, `property_key`, `bound_names_ref`); cuvintele după care se alege instrucțiunea și cuvintele rezervate se recunosc cu un `match`, nu căutând prin listă; traducerea face numele variabilelor fiecărui bloc o singură dată pe program (`compiler.rs`, `shared`). Prima pagină (cea care citește preludiul): −10,6 % instrucțiuni. Ce vede o pagină rămâne la fel (test262 întreg, la fel).
 - `cyber_pagina` neschimbat în afară de texte.
