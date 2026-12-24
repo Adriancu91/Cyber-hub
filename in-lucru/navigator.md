@@ -1,1 +1,1 @@
-ocupat · început 2026-12-24 12:21 · sarcina: N3b, B6 — colțurile logice după writing-mode și mișcarea formelor de colț (CSS) · estimat gata: 15:10
+liber · terminat 2026-12-24 13:57 · următorul pas: N3b, B6 — trecerile care își mută latura la schimbarea lui direction, scurtăturile logice cu var() în animații, mișcarea formelor de colț; apoi citirea mai ușoară a scripturilor site-urilor

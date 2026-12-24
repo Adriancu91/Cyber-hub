@@ -791,8 +791,12 @@ function computedValue(el, k) {
     else if (IMAGE_PROPS.has(k) && /gradient\(/i.test(v)) v = imagesComputed(el, v);
     else if ((k === 'box-shadow' || k === 'text-shadow') && v !== 'none') v = shadowComputed(el, v, k === 'box-shadow') ?? v;
     else if (k === 'background-clip') v = longhandValue(k, v) ?? v;
+    // (CSS Borders 4: the parts of a shadow as computed: lengths in pixels, an offset of two equal lengths said once, colours in `rgb()`.)
+    else if (/^box-shadow-(?:offset|blur|spread|color)$/.test(k)) v = shadowPartComputed(el, k, v) ?? v;
     else if (POSITION_PROPS.has(k)) v = placesComputed(k, v) ?? v;
     // (A shape that cannot be read is no declaration: what is left is the first value, as when nothing else is said.)
+    // (The shapes of the border as computed; two that are the same are one.)
+    else if (k === 'border-shape' && v.includes('(')) { const l = borderShapeParts(v); if (l !== null) { for (const g of l) g.shape = shapeComputed(g.shape, 'clip-path') ?? g.shape; if (l.length === 2 && l[0].shape === l[1].shape && l[0].box === l[1].box) l.pop(); v = borderShapeText(l); } }
     else if ((k === 'clip-path' || k === 'shape-outside' || k === 'offset-path') && v.includes('(') && !v.includes('url(')) { const c = shapedValue(k, v); v = c === null ? 'none' : shapeComputed(c !== undefined && /^shape\(/i.test(c) ? c : v, k) ?? v; }
     else if (CORNER_SHAPE.test(k)) v = cornerShapeComputed(v);
     // (A border is never narrower than nothing, also when a sum says so.)
@@ -2063,6 +2067,12 @@ function shapeComputed(v, k) {
 /** A colour [r, g, b, a] (0 to 1) as `rgb()` or `rgba()`. */
 function rgbText([r, g, b, a]) { const x = [r, g, b].map((v) => Math.min(255, Math.round(Math.max(0, Math.min(1, v)) * 255))); return a >= 1 ? `rgb(${x.join(', ')})` : `rgba(${x.join(', ')}, ${+Math.max(0, a).toFixed(3)})`; }
 /** Shadows as computed (CSS Backgrounds 3): the colour first, worked out; every length said; `inset` last. */
+function shadowPartComputed(el, k, v) {
+  const layers = layersOf(cssParts(v) ?? []);
+  if (layers === null) return null;
+  if (k === 'box-shadow-color') { const said = hCColor(hStyle(el.id, 'color') ?? 'black', 0, 0, 0, 1), cur = said ? said.slice(0, 4) : [0, 0, 0, 1]; return layers.map((l) => { const c = l.length === 1 ? hCColor(l[0], ...cur) : null; return c === null ? l.join(' ') : rgbText(c.slice(0, 4)); }).join(', '); }
+  return layers.map((l) => { const w = l.map((p) => (/^[+-]?0*\.?0+$/.test(p) ? '0px' : p)); return k !== 'box-shadow-offset' || w.length < 2 ? w.join(' ') : w[0] === w[1] ? w[0] : l.join(' '); }).join(', ');
+}
 function shadowComputed(el, v, box) {
   const layers = layersOf(cssParts(v) ?? []);
   if (layers === null) return null;

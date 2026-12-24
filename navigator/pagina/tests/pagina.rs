@@ -3997,3 +3997,20 @@ fn logical_sides() {
         assert_eq!(lines(&mut p), ["5px 1px 5px", "7px 0px 3px 0px", "0px 5px", "1px"]);
     });
 }
+
+#[test]
+fn shadow_parts() {
+    // CSS Borders 4 (proposals): the parts of `box-shadow` as lists, `border-clip`, `border-shape` with its boxes.
+    run(|| {
+        let mut p = styled(
+            "<div id=t></div><script>
+            const s = t.style, c = getComputedStyle(t), out = [];
+            for (const [k, v] of [['box-shadow-offset', '0 0'], ['box-shadow-offset', '10px 10px, 1px 2px'], ['box-shadow-color', 'red, blue'], ['box-shadow-blur', '-1px'], ['border-clip', '0 1fr'], ['border-shape', 'circle() border-box circle() content-box'], ['border-shape', 'padding-box circle()']]) { s.cssText = ''; s.setProperty(k, v); out.push(s.getPropertyValue(k) + ' / ' + c.getPropertyValue(k)); }
+            console.log(out.join(' | '));</script>",
+        );
+        assert_eq!(
+            lines(&mut p),
+            ["0 0 / 0px | 10px 10px, 1px 2px / 10px, 1px 2px | rgb(255, 0, 0), rgb(0, 0, 255) / rgb(255, 0, 0), rgb(0, 0, 255) |  / 0px | 0 1fr / 0 1fr | circle() circle() content-box / circle() circle() content-box |  / none"]
+        );
+    });
+}

@@ -155,6 +155,13 @@ function defineGrammar() {
   says('column-rule-visibility-items row-rule-visibility-items', 'all around between normal');
   says('rule-overlap', 'row-over-column column-over-row');
   says('border-image-outset mask-border-outset', 'len+ num+ {1,4}');
+  // (CSS Borders 4: the parts of `box-shadow` as longhands of their own, each a list; `border-clip`.)
+  says('box-shadow-color', 'color #');
+  says('box-shadow-offset', 'none len {1,2} #');
+  says('box-shadow-blur', 'len+ #');
+  says('box-shadow-spread', 'len #');
+  says('box-shadow-position', 'outset inset #');
+  says('border-clip', 'normal len+ pct+ fr+ {1,99}');
   says('border-image-slice mask-border-slice', 'num+ pct+ fill {1,5}');
   says('border-image-width mask-border-width', 'auto len+ pct+ num+ {1,4}');
   says('border-image-repeat mask-border-repeat', 'stretch repeat round space {1,2}');
@@ -164,6 +171,7 @@ function defineGrammar() {
   says('buffered-rendering', 'auto dynamic static');
   says('clip', 'auto fn');
   says('clip-path', 'none url fn border-box padding-box content-box margin-box fill-box stroke-box view-box {1,2}');
+  says('border-shape', 'none fn border-box padding-box content-box margin-box half-border-box fill-box stroke-box view-box {1,4}');
   says('clip-rule fill-rule', 'nonzero evenodd');
   says('color-interpolation color-interpolation-filters', 'auto srgb linearrgb');
   says('color-rendering', 'auto optimizespeed optimizequality');
@@ -1013,14 +1021,26 @@ function intrinsicValue(l) {
   const x = w === 'none' ? 'none' : w === 'auto' || cssPart(last)[0] === 'pct' ? null : longhandValue('column-width', last);
   return x === null ? null : l.length === 2 ? `auto ${x}` : x;
 }
+/** The parts of `box-shadow` and `border-clip` (CSS Borders 4) keep a `0` as it is written, as the other browsers do; a list of
+ * colours is said in `rgb()`. */
+const ZERO_KEPT = new Set(['box-shadow-offset', 'box-shadow-blur', 'box-shadow-spread', 'border-clip', 'box-shadow-color']);
+let keepingZero = false;
+function zeroKept(k, v, x) {
+  const a = layersOf(cssParts(v) ?? []) ?? [], b = layersOf(cssParts(x) ?? []) ?? [];
+  if (a.length !== b.length || a.some((l, i) => l.length !== b[i].length)) return x;
+  if (k === 'box-shadow-color') return b.length > 1 ? b.map((l) => { const c = hCColor(l[0], 0, 0, 0, 1); return c === null || /currentcolor/i.test(l[0]) ? l[0] : rgbText(c.slice(0, 4)); }).join(', ') : x;
+  return b.map((l, i) => l.map((t, j) => (/^[+-]?0*\.?0+$/.test(a[i][j]) && t === '0px' ? '0' : t)).join(' ')).join(', ');
+}
 /** The value of a longhand as it is read back, or null when it is not one. */
 function longhandValue(k, v) {
   const l = lower(v);
   if (WIDE.has(l)) return l;
+  if (ZERO_KEPT.has(k) && !keepingZero && !/\b(?:var|env)\(/i.test(v)) { keepingZero = true; let x; try { x = longhandValue(k, v); } finally { keepingZero = false; } return x === null ? null : zeroKept(k, v, x); }
   if (GAP_LIST.test(k)) { const x = gapListValue(k, v); if (x !== undefined) return x; }
   const g = grammarOf(k);
   if (POSITIONED.has(k)) return placeValue(k, l, v);
   if (k === 'clip-path' || k === 'shape-outside' || k === 'offset-path') { const x = shapedValue(k, v); if (x !== undefined) return x; }
+  if (k === 'border-shape' && !/\b(?:var|env)\(/i.test(v)) return borderShapeValue(v);
   if (k === 'box-shadow' || k === 'text-shadow') { const s = l === 'none' ? null : cssParts(v); return s === null ? (l === 'none' ? l : null) : /\b(?:var|env)\(/.test(l) ? anyValue(k, v) : shadowText(s, k === 'box-shadow' ? 4 : 3, k === 'box-shadow'); }
   if (k === 'cursor' && /^-?[a-z-]+$/.test(l) && !CURSORS.has(l)) return null;
   if (k in TRANSITION_NAME_WORDS) return transitionNameValue(k, v);
@@ -1106,6 +1126,37 @@ function shapedValue(k, v) {
   const t = basicShape(name, inner, k);
   if (t === undefined) return undefined;
   return t === null ? null : box === null || box === usual ? t : `${t} ${box}`;
+}
+/** CSS Borders 4, `border-shape`: `none | [ <basic-shape> <geometry-box>? ]{1,2}`, as it is written back; null = wrong.
+ * `parts` = the shapes with their boxes, when they are wanted. */
+const SHAPE_BOXES = ['content-box', 'padding-box', 'border-box', 'margin-box', 'half-border-box', 'fill-box', 'stroke-box', 'view-box'];
+function borderShapeParts(v) {
+  const p = cssParts(v);
+  if (p === null || p.length === 0) return null;
+  const l = [];
+  for (const x of p) {
+    const [type, text] = cssPart(x);
+    if (type === 'fn') { l.push({ shape: x, box: null }); continue; }
+    const w = type === 'ident' ? lower(text) : '';
+    if (!SHAPE_BOXES.includes(w) || l.length === 0 || l.at(-1).box !== null) return null;
+    l.at(-1).box = w;
+  }
+  if (l.length < 1 || l.length > 2) return null;
+  // (One shape stands in the middle of the border; of two, the outer one is at the border box, the inner one at the padding box.)
+  const usual = l.length === 1 ? ['half-border-box'] : ['border-box', 'padding-box'];
+  l.forEach((g, i) => { g.box ??= usual[i]; });
+  return l;
+}
+function borderShapeText(l) {
+  const usual = l.length === 1 ? ['half-border-box'] : ['border-box', 'padding-box'];
+  return l.map((g, i) => (g.box === usual[i] ? g.shape : `${g.shape} ${g.box}`)).join(' ');
+}
+function borderShapeValue(v) {
+  if (lower(asciiTrim(v)) === 'none') return 'none';
+  const l = borderShapeParts(v);
+  if (l === null) return null;
+  for (const g of l) { const t = shapedValue('clip-path', g.shape); if (typeof t !== 'string' || !t.includes('(')) return null; g.shape = t; }
+  return borderShapeText(l);
 }
 /** One basic shape (its name and the parts inside it), as it is written back; null = wrong, undefined = not known here. */
 function basicShape(name, l, k) {
