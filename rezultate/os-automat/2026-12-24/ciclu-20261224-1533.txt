@@ -1,0 +1,32 @@
+== ciclu de test din hub: raport Cyber Universe OS ==
+comanda: Q-26 (ciclu-test cand-801k)
+nucleu: cyber-universe 0.1.0 (cyber-gpu f4cc9ec)
+ora: 2026-12-24 15:33:23
+== ciclu-test cand-801k ==
+-- actualizeaza --versiune cand-801k (codul 0)
+actualizeaza: intreb GitHub de versiunea cand-801k (Adriancu91/cyber-universe, cu token)
+actualizeaza: stick-ul are deja cand-801k (nesemnata, pusa de mana), nimic de facut
+
+stick-ul are deja cand-801k: testul porneste acum
+CICLU ESUAT: REZULTAT: 0 rulate, 1 refuzate, 23 s; teste pe placa pornite: 2
+-- raportul listei: /usb/auto/raport-20261224-1532.txt
+== bucla automata: raport Cyber Universe OS ==
+lista: /usb/auto/teste.txt
+nucleu: cyber-universe 0.1.0 (cyber-gpu f4cc9ec)
+/usb/VERSIUNE: commit 36dee321e76127b8abdb7cff021e69309abed56a
+pornit: 2026-12-24 15:32:55 · ceasul de siguranta: 120 min
+dupa lista: OS-ul ramane pornit, fara repornire (`ramai`, C-198 3.2)
+oprire de urgenta: activa (hub live/urgenta.md, la ~2 min) · ore-max: -
+
+== [1/1] run kronos --model ultimul-513 --note-kronos /usb/antrenare ==
+== heap inainte: 44489 / 7120672 KiB (limita 8192 MiB) ==
+auto: agent veghe pornit in fundal (id 181): cifrele in hub la ~2 min, rezumatul lui Claude la ~10 min si la orice abatere
+in lucru: run kronos --model ultimul-513 --note-kronos /usb/antrenare (de la 2026-12-24 15:32:57)
+REFUZAT: ultimul-513: antrenarea din /disk/antrenare/punct-513/punct.ck nu e terminata (pasul 88000) (nimic nu s-a rulat)
+== heap la sfarsitul listei: 44512 / 7120672 KiB (limita 8192 MiB) ==
+auto: agent veghe oprit (id 181); tura finala:
+agent: 4 simboluri intrare (+3054 cache), 733 iesire = 0.112298 $; azi 6.828860 $ din plafonul de 40.000000 $
+agent: veghe tura 1: 1 abateri noi; cu rezumat; in hub: live/os-agent.md actualizat (os/live); live/os-agent.md actualizat, rezultate/os-automat/2026-12-24/agent-20261224.txt actualizat (main)
+agent: veghe: comenzi: nicio comanda noua
+
+== REZULTAT: 0 rulate, 1 refuzate, 23 s; teste pe placa pornite: 2 ==
