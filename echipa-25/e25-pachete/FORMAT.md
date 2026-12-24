@@ -506,7 +506,7 @@ compilează o dată cele 39 de tipare; datele — tiparele, listele, șabloanele
 - **`intrebari_din_text`**: ordinea faptelor: definiția, apoi (loc) județ, comună, locuitori, distanța; (loc, ce) regiune,
   capitală, suprafață; (om) născut, murit (doar cu „(n.” în text); (ce) regizat, scris, fondat, dezvoltat, an. Distanța nu
   are răspuns în `RASPUNS`, deci `fapte_din` o sare (crate-ul o calculează la fel, fără efect).
-- **`extrage`**: 12 tipuri în ordinea lui `GENERATOR`; „personaj” nu e portat (`fapte_din` îl sare). `_unic` compară
+- **`extrage`**: 12 tipuri în ordinea lui `GENERATOR`; „personaj” (pe care `fapte_din` îl sare) e portat în runda a treisprezecea (§36). `_unic` compară
   mulțimea valorilor grupului (cu `None`); `_in_propozitie_despre_x` caută în propozițiile `_PROPOZITII.split`, poziția
   potrivirii e în propoziție; `_lista_nume` potrivește de la poziție (felia e echivalentă: tiparul nu privește înapoi).
   Regula de la capăt: cheia are ≥ 2 caractere, e în text, nu e în X și X nu e în ea.
@@ -772,3 +772,16 @@ tabele refăcute în Rust cu același generator (`Random(1411)`); funcția Krono
   găsit = oprire, cod 1, nimic scris.
 - **Simbolurile:** textele păstrate în ordine (cu repetările), fiecare text unic codificat o dată; int16 (vocabularul ≤ 32.768).
 - **Proba:** LANT-DATE.md §10, `tests/c4.rs`.
+
+## 36. Tipul „personaj” al lui `extrage` (runda a treisprezecea; `unelte/conversatie_tipuri.py` 306–313, Kronos `7f95261`, din cod și măsurat)
+- Doar pentru `tip_subiect` = „om”, pe textul fără paranteze (`fara`): (1) `_ROL_FILM` („rolul / personajul <Nume> din / în
+  [filmul …] „<titlu>”” sau <titlu> cu literă mare până la `,.;(` / „ și ” / „ pentru ” / „ alături ” / „ unde ” / capăt):
+  titlul = grupul 2, altfel 3, fără spațiile de la capete și fără cuvintele mici de la sfârșit (`(?: (?:de|din|la|…))+$`);
+  primit dacă nu e gol, nu e în x și x nu e în el → `{cheie: nume, raspuns: "nume.", fel: "film", y: titlu}`; (2) altfel
+  `_ROL_CUNOSCUT` („cunoscut / cunoscută (mai ales / în special) pentru / prin rolul <Nume>”) → `fel: "cunoscut"`, `c` = primul
+  cuvânt. Apoi paza comună a lui `extrage` (cheia ≥ 2 litere, în text, nu în x, x nu în ea). Tiparele sunt date din unealtă
+  (`proba/tabel_fapte.py` → `fapte_date.rs`, trei rânduri noi la sfârșit; celelalte 39 neschimbate la octet).
+- `Fapte::extrage_json(tip, text, x, tip_subiect, verb)`: rezultatul ca dicționarul uneltei (pentru orice tip).
+- **Proba** (`tests/personaj.rs`, `proba/valori_personaj.py`): 180 de cazuri din 65.875 de articole Wikipedia RO (cele 111 fluxuri
+  ale măsurii + următorii 100 MB ai arhivei din 1 dec 2026), textul tăiat la 2.000 de litere: toate cele 30 cu rezultat
+  (24 „film”, 6 „cunoscut”) și 150 fără, identice cu unealta; cu `tip_subiect` „ce”, toate None.

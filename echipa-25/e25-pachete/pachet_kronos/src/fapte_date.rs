@@ -1,6 +1,6 @@
 //! Generat de `../../proba/tabel_fapte.py` din uneltele Kronos (date: tipare, liste, șabloane). Nu se scrie de mână.
 
-pub(crate) static TIPARE: [(&str, &str, u32); 39] = [
+pub(crate) static TIPARE: [(&str, &str, u32); 42] = [
     ("PARANTEZA", "\\s*\\([^()]*\\)", 0),
     ("JUDET", "\\bjudețul ([A-ZĂÂÎȘȚ][\\w-]*(?:[- ][A-ZĂÂÎȘȚ][\\w-]*)?)", 0),
     ("COMUNA", "\\bcomuna ([A-ZĂÂÎȘȚ][\\w-]*(?: [A-ZĂÂÎȘȚ][\\w-]*)?)", 0),
@@ -40,6 +40,9 @@ pub(crate) static TIPARE: [(&str, &str, u32); 39] = [
     ("ALT_SUBIECT", "([A-ZĂÂÎȘȚ][\\w'’-]+|\\bcare|\\bce) (?:a|au|și-a) (?:mai )?$", 0),
     ("PROPOZITII", "(?<=[.!?])\\s+(?=[A-ZĂÂÎȘȚ„])", 0),
     ("COPULA", "\\b(?:este|era|e|a fost|sunt|au fost)\\s+(?:(?:un|o|unul|una|cel|cea|niște)\\s+)?([^\\s,.;()]+)(?:\\s+([^\\s,.;()]+))?", 0),
+    ("ROL_FILM", "\\b(?:rolul|personajul) (?:lui |ei |principal al lui |principal, )?([A-ZĂÂÎȘȚÀ-ÖØ-ÞŠŽČĆŁ][\\w'’-]*(?: (?:(?:von|van|de|der|du|da|la|del|della|di|dos|y) )?[A-ZĂÂÎȘȚÀ-ÖØ-ÞŠŽČĆŁ][\\w'’-]*){1,3})\\b,? (?:din|în) (?:serialul |filmul |filmele |sitcomul |telenovela |serialul de televiziune |producția )?(?:„([^”]{2,50})”|([A-ZĂÂÎȘȚ0-9][^,.;()]{1,50}?)(?=[,.;(]| și | pentru | alături | unde |$))", 0),
+    ("ROL_CUNOSCUT", "\\b(cunoscut|cunoscută) (?:mai ales |în special |mai ales )?(?:pentru|prin) rolul (?:lui |ei |său |sau )?([A-ZĂÂÎȘȚÀ-ÖØ-ÞŠŽČĆŁ][\\w'’-]*(?: (?:(?:von|van|de|der|du|da|la|del|della|di|dos|y) )?[A-ZĂÂÎȘȚÀ-ÖØ-ÞŠŽČĆŁ][\\w'’-]*){1,3})", 0),
+    ("MIC_TITLU_SFARSIT", "(?: (?:de|din|la|și|of|the|and|în|cu|pe|a|al|le|la))+$", 0),
 ];
 pub(crate) static NUME_TIPURI: &str = "[A-ZĂÂÎȘȚÀ-ÖØ-ÞŠŽČĆŁ][\\w'’-]*(?: (?:(?:von|van|de|der|du|da|la|del|della|di|dos|y) )?[A-ZĂÂÎȘȚÀ-ÖØ-ÞŠŽČĆŁ][\\w'’-]*){1,3}";
 pub(crate) static DESPRE: [&str; 21] = ["A ", "Ea ", "El ", "Acesta", "Aceasta", "Filmul", "Romanul", "Cartea", "Albumul", "Piesa", "Serialul", "Cântecul", "Melodia", "Lucrarea", "Jocul", "Opera", "Nuvela", "Poemul", "Între ", "Din ", "În perioada "];

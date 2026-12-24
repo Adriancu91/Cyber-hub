@@ -680,3 +680,17 @@ din uneltele obișnuite ale sistemului (`bzip2` 1.0.8, `xml.etree` din Python 3.
 ### Rezultatul (3) C4, scris după probă, 24 dec 13:40
 - **Identic din prima**, fără nicio reparație (prezisesem 1–2): toate cele 9 motive cu aceleași numere și în aceeași ordine,
   păstratele și `most_common`, căutarea, același șir de 371.168 de simboluri (`4447dbcb…`); varianta „oprit” la fel (cod 1).
+
+- **(3′) Tipul „personaj” al lui `extrage`** (`unelte/conversatie_tipuri.py`, rândurile 306–313, Kronos `7f95261`) — scrisă
+  ÎNAINTE de port și de probă, 24 dec 13:52. Singurul tip din `GENERATOR` lăsat neportat (C2 îl sare; îl folosește
+  `construieste_antrenare`, partea C1). Port: tiparele `_ROL_FILM`, `_ROL_CUNOSCUT` și tăierea cuvintelor mici de la capătul
+  titlului, ca date din unealtă (`proba/tabel_fapte.py`), logica scrisă de noi; răspunsul cu `y` (titlul) și `c`.
+  **Proba:** `extrage("personaj", text, x, "om", verb)` al uneltei neschimbate pe primele 2.000 de litere ale celor 9.271 de
+  articole Wikipedia ale măsurii (și pe aceleași cu `tip_subiect` ≠ „om”); în hub doar articolele cu rezultat + 150 fără.
+  **Prag:** același rezultat (None sau aceleași cheie / răspuns / fel / y / c) pe toate. Ce cred: ~20–60 de articole cu
+  rezultat; identic după 0–1 reparații (grupul 2 sau 3 al titlului, `strip` / „not in x”).
+
+### Rezultatul (3′) „personaj”, scris după probă, 24 dec 13:45
+- Pe cele 9.271 de articole prevăzute au ieșit **doar 2** cazuri cu rezultat (prezisesem 20–60 ✗). Ca proba să aibă ce prinde am
+  mărit intrarea (nu pragul): încă 100 MB din aceeași arhivă publică → 65.875 de articole, 30 cu rezultat (24 „film”, 6 „cunoscut”).
+- **Identic din prima** pe toate cele 180 de cazuri (prezisesem 0–1 reparații).

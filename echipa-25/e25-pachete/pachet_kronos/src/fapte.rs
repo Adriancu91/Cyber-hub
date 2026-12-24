@@ -277,10 +277,14 @@ pub struct Fapte {
 }
 
 /// Rezultatul lui `extrage`.
+#[derive(Default)]
 struct Info {
     cheie: String,
     raspuns: String,
     fel: &'static str,
+    /// „personaj”: titlul filmului (`y`) sau „cunoscut / cunoscută” (`c`); gol la celelalte tipuri.
+    y: String,
+    c: String,
 }
 
 impl Default for Fapte {
@@ -562,18 +566,18 @@ impl Fapte {
                         toate_tarile.finditer(&prima).iter().map(|m| grup(m, 1, &prima).unwrap_or_default()).collect();
                     if tari.len() == 1 {
                         let c = lui(&m, 1);
-                        r = Some(Info { raspuns: format!("În {}.", c), cheie: c, fel: "" });
+                        r = Some(Info { raspuns: format!("În {}.", c), cheie: c, fel: "", ..Info::default() });
                     }
                 }
             }
         } else if tip == "oras" && tip_subiect == "ce" {
             if let Some(m) = self.unic(g("SEDIU"), &fara, 1) {
                 let c = lui(&m, 1);
-                r = Some(Info { raspuns: format!("În {}.", c), cheie: c, fel: "sediu" });
+                r = Some(Info { raspuns: format!("În {}.", c), cheie: c, fel: "sediu", ..Info::default() });
             } else if let Some(m) = self.unic(g("IN_ORAS"), &prima, 1) {
                 if self.nu_oras.search(&prima).is_none() {
                     let c = lui(&m, 1);
-                    r = Some(Info { raspuns: format!("În {}.", c), cheie: c, fel: "loc" });
+                    r = Some(Info { raspuns: format!("În {}.", c), cheie: c, fel: "loc", ..Info::default() });
                 }
             }
             if let Some(i) = &r {
@@ -589,19 +593,19 @@ impl Fapte {
             };
             if let Some(m) = medalie {
                 let c = lui(&m, 1);
-                r = Some(Info { raspuns: format!("{}.", cap(&c)), cheie: c, fel: "medalie" });
+                r = Some(Info { raspuns: format!("{}.", cap(&c)), cheie: c, fel: "medalie", ..Info::default() });
             } else if self.premi.finditer(&fara).len() == 1 {
                 if let Some(m) = self.in_propozitie_despre_x(g("PREMIU"), &fara_s, x) {
                     let c = String::from(strip(&lui(&m, 1)));
                     if self.premiu_rau.search(&ch(&c)).is_none() {
-                        r = Some(Info { raspuns: format!("{}.", cap(&c)), cheie: c, fel: "premiu" });
+                        r = Some(Info { raspuns: format!("{}.", cap(&c)), cheie: c, fel: "premiu", ..Info::default() });
                     }
                 }
             }
         } else if tip == "actori" && tip_subiect == "ce" {
             if let Some(m) = g("ACTORI").search(&fara) {
                 if let Some(lista) = self.lista_nume(&grup(&m, 1, &fara).unwrap()) {
-                    r = Some(Info { raspuns: format!("{}.", lista), cheie: lista, fel: "" });
+                    r = Some(Info { raspuns: format!("{}.", lista), cheie: lista, fel: "", ..Info::default() });
                 }
             }
         } else if tip == "profesie" && tip_subiect == "om" {
@@ -618,7 +622,7 @@ impl Fapte {
                             c = format!("{} și {}", c, g3);
                         }
                     }
-                    r = Some(Info { raspuns: format!("{}.", cap(&c)), cheie: c, fel: timp });
+                    r = Some(Info { raspuns: format!("{}.", cap(&c)), cheie: c, fel: timp, ..Info::default() });
                 }
             }
         } else if tip == "post" && tip_subiect == "om" {
@@ -626,18 +630,18 @@ impl Fapte {
                 let g1 = lui(&m, 1);
                 let fel = if ["joacă", "evoluează", "activează"].contains(&g1.as_str()) { "prezent" } else { "trecut" };
                 let c = lui(&m, 2);
-                r = Some(Info { raspuns: format!("{}.", cap(&c)), cheie: c, fel });
+                r = Some(Info { raspuns: format!("{}.", cap(&c)), cheie: c, fel, ..Info::default() });
             }
         } else if tip == "pictor" && tip_subiect == "ce" && g("E_PICTURA").search(&prima_mic).is_some() {
             if let Some(m) = g("PICTOR").search(&fara) {
                 let nume = (1..=g("PICTOR").grupuri).filter_map(|k| grup(&m, k, &fara)).find(|s| !s.is_empty());
                 let nume = nume.expect("StopIteration în unealtă");
-                r = Some(Info { raspuns: format!("{}.", nume), cheie: nume, fel: "" });
+                r = Some(Info { raspuns: format!("{}.", nume), cheie: nume, fel: "", ..Info::default() });
             }
         } else if tip == "producator" && tip_subiect == "ce" {
             if let Some(m) = self.unic(g("PRODUS"), &fara, 1) {
                 let c = lui(&m, 1);
-                r = Some(Info { raspuns: format!("{}.", c), cheie: c, fel: "" });
+                r = Some(Info { raspuns: format!("{}.", c), cheie: c, fel: "", ..Info::default() });
             }
         } else if tip == "functie" && tip_subiect == "om" {
             if let Some(m) = self.in_propozitie_despre_x(g("FUNCTIE"), &fara_s, x) {
@@ -645,23 +649,38 @@ impl Fapte {
                     let g1 = lui(&m, 1);
                     let fel = if ["este", "deține funcția de", "ocupă funcția de"].contains(&g1.as_str()) { "prezent" } else { "trecut" };
                     let c = String::from(strip(&lui(&m, 2)));
-                    r = Some(Info { raspuns: format!("{}.", cap(&c)), cheie: c, fel });
+                    r = Some(Info { raspuns: format!("{}.", cap(&c)), cheie: c, fel, ..Info::default() });
                 }
             }
         } else if tip == "canal" && tip_subiect == "ce" && g("E_EMISIUNE").search(&prima_mic).is_some() {
             if let Some(m) = self.unic(g("CANAL"), &fara, 1) {
                 let c = lui(&m, 1);
                 if !self.luni.contains(c.as_str()) && toate_tarile.fullmatch(&ch(&c)).is_none() {
-                    r = Some(Info { raspuns: format!("Pe {}.", c), cheie: c, fel: "" });
+                    r = Some(Info { raspuns: format!("Pe {}.", c), cheie: c, fel: "", ..Info::default() });
                 }
             }
-        } else if tip == "personaj" {
-            panic!("tipul „personaj” nu e portat (fapte_din îl sare)");
+        } else if tip == "personaj" && tip_subiect == "om" {
+            // rândurile 306–313: întâi „rolul / personajul X din <titlu>”, apoi „cunoscut pentru rolul X”
+            if let Some(m) = g("ROL_FILM").search(&fara) {
+                let t = grup(&m, 2, &fara).filter(|t| !t.is_empty()).or_else(|| grup(&m, 3, &fara)).unwrap_or_default();
+                let titlu = Self::sub(g("MIC_TITLU_SFARSIT"), "", strip(&t));
+                if !titlu.is_empty() && !x.contains(titlu.as_str()) && !titlu.contains(x) {
+                    let c = grup(&m, 1, &fara).unwrap();
+                    r = Some(Info { raspuns: format!("{}.", c), cheie: c, fel: "film", y: titlu, ..Info::default() });
+                }
+            }
+            if r.is_none() {
+                if let Some(m) = g("ROL_CUNOSCUT").search(&fara) {
+                    let c = grup(&m, 2, &fara).unwrap();
+                    r = Some(Info { raspuns: format!("{}.", c), cheie: c, fel: "cunoscut", c: grup(&m, 1, &fara).unwrap(),
+                                    ..Info::default() });
+                }
+            }
         } else if tip == "castigator" && tip_subiect == "ce" && g("E_COMPETITIE").search(&prima).is_some() {
             let m = self.unic(g("CASTIGAT_DE"), &fara, 1).or_else(|| self.unic(g("CASTIGATOR"), &fara, 1));
             if let Some(m) = m {
                 let c = lui(&m, 1);
-                r = Some(Info { raspuns: format!("{}.", c), cheie: c, fel: "" });
+                r = Some(Info { raspuns: format!("{}.", c), cheie: c, fel: "", ..Info::default() });
             }
         } else if tip == "sot" && tip_subiect == "om" {
             let mic = mici(&fara_s);
@@ -669,10 +688,10 @@ impl Fapte {
             if n <= 1 && !mic.contains("recăsători") {
                 if let Some(m) = g("CASATORIT").search(&fara) {
                     let c = grup(&m, 2, &fara).unwrap();
-                    r = Some(Info { raspuns: format!("Cu {}.", c), cheie: c, fel: "cu" });
+                    r = Some(Info { raspuns: format!("Cu {}.", c), cheie: c, fel: "cu", ..Info::default() });
                 } else if let Some(m) = self.in_propozitie_despre_x(g("SOTIA_LUI"), &fara_s, x) {
                     let c = lui(&m, 1);
-                    r = Some(Info { raspuns: format!("{}.", c), cheie: c, fel: "sotia_lui" });
+                    r = Some(Info { raspuns: format!("{}.", c), cheie: c, fel: "sotia_lui", ..Info::default() });
                 }
             }
         }
@@ -682,6 +701,20 @@ impl Fapte {
             return None;
         }
         Some(r)
+    }
+
+    /// `extrage(tip, text, x, tip_subiect, verb)` (`conversatie_tipuri.py`), ca dicționarul uneltei: `cheie`, `raspuns`,
+    /// `fel` și, la „personaj”, `y` (filmul) sau `c`; `None` dacă nu se găsește nimic.
+    pub fn extrage_json(&self, tip: &str, text: &str, x: &str, tip_subiect: &str, verb: &str) -> Option<Json> {
+        let i = self.extrage(tip, text, x, tip_subiect, verb)?;
+        let mut v = alloc::vec![("cheie", Json::Text(i.cheie)), ("raspuns", Json::Text(i.raspuns)), ("fel", Json::text(i.fel))];
+        if tip == "personaj" && i.fel == "film" {
+            v.push(("y", Json::Text(i.y)));
+        }
+        if tip == "personaj" && i.fel == "cunoscut" {
+            v.push(("c", Json::Text(i.c)));
+        }
+        Some(Json::obiect(v))
     }
 
     // --- conversatie_chat.py ----------------------------------------------------------------------------------

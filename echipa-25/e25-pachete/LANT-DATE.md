@@ -220,3 +220,5 @@ generatorului (nu din examene), cu modulele examenelor înlocuite în memorie ca
   aceeași căutare (`tinut_peste`) și aceleași numărători. Programul `c4` dă același `curatare.json` (toate câmpurile comune egale).
 - **De făcut de Kronos, cu fișierele lui** (nu sunt în hub și nu le am): `c4 --radacina <depozitul lui>` → `sha256_sir_int16_le`
   trebuie să fie cel al lui `conv_ec1_be12` (și numărătorile din `lucru/conversatie_ec1_os/curatare.json` al S217: 35.971 de scoase).
+- **Runda a treisprezecea, „personaj”:** tipul lui `extrage` pe care C2 îl sare e portat și dovedit (FORMAT.md §36); îl
+  folosește `construieste_antrenare` (partea C1), care rămâne nefăcută aici (cere examenele: §9).

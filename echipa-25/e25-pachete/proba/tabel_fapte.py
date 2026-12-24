@@ -12,6 +12,7 @@ Tabelele Unicode (Python 3.12.3, Unicode 15.0.0):
 from __future__ import annotations
 
 import os
+import re
 import sys
 import unicodedata
 
@@ -62,6 +63,9 @@ TIPARE = [
     ("E_COMPETITIE", ct._E_COMPETITIE), ("CASTIGAT_DE", ct._CASTIGAT_DE), ("CASTIGATOR", ct._CASTIGATOR),
     ("CASATORIT", ct._CASATORIT), ("SOTIA_LUI", ct._SOTIA_LUI), ("ALT_SUBIECT", ct._ALT_SUBIECT),
     ("PROPOZITII", cw._PROPOZITII), ("COPULA", rr._COPULA),
+    # runda a treisprezecea: tipul „personaj” (`extrage`, rândurile 306–313); la sfârșit, ca celelalte să rămână pe loc
+    ("ROL_FILM", ct._ROL_FILM), ("ROL_CUNOSCUT", ct._ROL_CUNOSCUT),
+    ("MIC_TITLU_SFARSIT", re.compile(rf"(?: {ct._MIC_TITLU})+$")),
 ]
 # fapte_din folosește doar cele patru de mai sus din _FACUT_DE, în ordinea dicționarului
 assert list(ctx._FACUT_DE) == ["regizat", "scris", "fondat", "dezvoltat"]
