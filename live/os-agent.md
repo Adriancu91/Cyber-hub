@@ -1,6 +1,6 @@
 # Agentul de bord — starea live (Cyber Universe OS)
 
-**Actualizat:** 2026-12-24 04:50 (ceasul OS-ului) · tura 39 · fara abateri noi
+**Actualizat:** 2026-12-24 04:52 (ceasul OS-ului) · tura 40 · fara abateri noi
 
 ## Rezumatul lui Claude (2026-12-24 04:44; urmatorul la abatere sau la ~10 min)
 **Acum ruleaza** lista automata: kronos cu modelul „ultimul-513” (pasul 1 din 1), raport in /usb/auto/raport-20261224-0330.txt. Nu e nicio lucrare in /usb/lucrari.
@@ -15,7 +15,7 @@
 ## Cifrele brute (la fiecare 2 min, fara Claude)
 ```
 $ uptime
-pornit de 25579.82 s
+pornit de 25703.11 s
 $ mem
 memorie: libera 123100 MiB, folosita 7829688 KiB (heap 44870 / 7119368 KiB)
 $ lucrare stare
@@ -23,9 +23,9 @@ lucrarile din /usb/lucrari:
   niciuna (fisele: <nume>.txt; vezi docs/LUCRARI.md)
 $ net
   I219-LM  MAC xx:xx:xx:xx:xx:xx
-  pachete trimise 34120, primite 50468
+  pachete trimise 34248, primite 50658
   legatura: da, 100 Mb/s, full duplex; PHY 015400a6 (BMSR 796d); bloc DMA 0x20ae000
-  registre: CTRL 00100240, STATUS 40080443, CTRL_EXT 815a1027, EXTCNF_CTRL 002c0089, PHY_CTRL 0004000c, FWSM 60000040, FEXTNVM 08430a02, FEXTNVM4 20000007, RCTL 04008002, TCTL 000400fa, RDBAL 020ae000, RDBAH 00000000, RDH 00000004, RDT 00000003, TDH 00000008, TDT 00000008 (pasii de pornire: log e1000)
+  registre: CTRL 00100240, STATUS 40080443, CTRL_EXT 815a1027, EXTCNF_CTRL 002c0089, PHY_CTRL 0004000c, FWSM 60000040, FEXTNVM 08430a02, FEXTNVM4 20000007, RCTL 04008002, TCTL 000400fa, RDBAL 020ae000, RDBAH 00000000, RDH 00000002, RDT 00000001, TDH 00000008, TDT 00000008 (pasii de pornire: log e1000)
   IPv4 x.x.x.x  masca x.x.x.x  ruta x.x.x.x  DNS x.x.x.x
 $ lista automata
 in lucru (/usb/auto/raport-20261224-0330.txt); ultimul rand pornit: [1/1] run kronos --model ultimul-513 --note-kronos /usb/antrenare
@@ -33,11 +33,11 @@ in lucru (/usb/auto/raport-20261224-0330.txt); ultimul rand pornit: [1/1] run kr
 
 ## Ultimele randuri importante din jurnal
 ```
-[25307.340] INFO  proces: firul 262 a iesit cu codul 0
-[25427.830] INFO  drepturi: gh-ia a cerut /usb/github.token
 [25428.240] INFO  proces: firul 263 a iesit cu codul 0
 [25548.700] INFO  drepturi: gh-ia a cerut /usb/github.token
 [25549.120] INFO  proces: firul 264 a iesit cu codul 0
+[25669.560] INFO  drepturi: gh-ia a cerut /usb/github.token
+[25669.980] INFO  proces: firul 265 a iesit cu codul 0
 ```
 
 ## Puntea Claude (ultimele randuri din /disk/raport/punte.txt, fara continut)
