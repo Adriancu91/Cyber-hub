@@ -1,0 +1,545 @@
+{
+ "brat": "c",
+ "samanta": 4,
+ "pasi": 4800,
+ "q": 0.25,
+ "randuri_qa_total": 19200,
+ "T_bio_c": 3600,
+ "lot": 16,
+ "fereastra": 128,
+ "vocab": 1776,
+ "lr": 0.001,
+ "lr_qa": 0.0003,
+ "treceri_bio": 62,
+ "treceri_qa": 31,
+ "memorie": {
+  "exact": 0.0922,
+  "n": 2701
+ },
+ "text": {
+  "nats_pe_simbol": 6.82361,
+  "biti_pe_octet": 1.86521,
+  "simboluri": 29375
+ },
+ "nota_proba": {
+  "exact": 0.0843,
+  "pe_atribut": {
+   "data": 0.003,
+   "univ": 0.254,
+   "oras": 0.047,
+   "spec": 0.042,
+   "firma": 0.124,
+   "oras_f": 0.036
+  }
+ },
+ "nota_invatare": {
+  "exact": 0.9943,
+  "pe_atribut": {
+   "data": 0.996,
+   "univ": 0.987,
+   "oras": 0.994,
+   "spec": 0.996,
+   "firma": 0.999,
+   "oras_f": 0.994
+  }
+ },
+ "istoric": [
+  {
+   "pas": 100,
+   "rata": 0.000556,
+   "pierdere_bio": 4.545,
+   "pierdere_raspuns": null,
+   "randuri_qa_100": 0,
+   "treceri_bio": 2,
+   "treceri_qa": 0,
+   "sec": 49.3
+  },
+  {
+   "pas": 200,
+   "rata": 0.001,
+   "pierdere_bio": 1.9001,
+   "pierdere_raspuns": null,
+   "randuri_qa_100": 0,
+   "treceri_bio": 4,
+   "treceri_qa": 0,
+   "sec": 92.3
+  },
+  {
+   "pas": 300,
+   "rata": 0.001,
+   "pierdere_bio": 1.4487,
+   "pierdere_raspuns": null,
+   "randuri_qa_100": 0,
+   "treceri_bio": 6,
+   "treceri_qa": 0,
+   "sec": 128.6
+  },
+  {
+   "pas": 400,
+   "rata": 0.001,
+   "pierdere_bio": 0.9433,
+   "pierdere_raspuns": null,
+   "randuri_qa_100": 0,
+   "treceri_bio": 7,
+   "treceri_qa": 0,
+   "sec": 179.6
+  },
+  {
+   "pas": 500,
+   "rata": 0.001,
+   "pierdere_bio": 0.8735,
+   "pierdere_raspuns": null,
+   "randuri_qa_100": 0,
+   "treceri_bio": 9,
+   "treceri_qa": 0,
+   "sec": 230.6
+  },
+  {
+   "pas": 600,
+   "rata": 0.001,
+   "pierdere_bio": 0.8526,
+   "pierdere_raspuns": null,
+   "randuri_qa_100": 0,
+   "treceri_bio": 11,
+   "treceri_qa": 0,
+   "sec": 281.8
+  },
+  {
+   "pas": 700,
+   "rata": 0.001,
+   "pierdere_bio": 0.8441,
+   "pierdere_raspuns": null,
+   "randuri_qa_100": 0,
+   "treceri_bio": 12,
+   "treceri_qa": 0,
+   "sec": 333.2
+  },
+  {
+   "pas": 800,
+   "rata": 0.001,
+   "pierdere_bio": 0.8312,
+   "pierdere_raspuns": null,
+   "randuri_qa_100": 0,
+   "treceri_bio": 14,
+   "treceri_qa": 0,
+   "sec": 373.7
+  },
+  {
+   "pas": 900,
+   "rata": 0.001,
+   "pierdere_bio": 0.824,
+   "pierdere_raspuns": null,
+   "randuri_qa_100": 0,
+   "treceri_bio": 16,
+   "treceri_qa": 0,
+   "sec": 419.7
+  },
+  {
+   "pas": 1000,
+   "rata": 0.001,
+   "pierdere_bio": 0.8126,
+   "pierdere_raspuns": null,
+   "randuri_qa_100": 0,
+   "treceri_bio": 18,
+   "treceri_qa": 0,
+   "sec": 460.2
+  },
+  {
+   "pas": 1100,
+   "rata": 0.001,
+   "pierdere_bio": 0.799,
+   "pierdere_raspuns": null,
+   "randuri_qa_100": 0,
+   "treceri_bio": 19,
+   "treceri_qa": 0,
+   "sec": 491.0
+  },
+  {
+   "pas": 1200,
+   "rata": 0.001,
+   "pierdere_bio": 0.7859,
+   "pierdere_raspuns": null,
+   "randuri_qa_100": 0,
+   "treceri_bio": 21,
+   "treceri_qa": 0,
+   "sec": 520.0
+  },
+  {
+   "pas": 1300,
+   "rata": 0.001,
+   "pierdere_bio": 0.7661,
+   "pierdere_raspuns": null,
+   "randuri_qa_100": 0,
+   "treceri_bio": 23,
+   "treceri_qa": 0,
+   "sec": 550.8
+  },
+  {
+   "pas": 1400,
+   "rata": 0.001,
+   "pierdere_bio": 0.7472,
+   "pierdere_raspuns": null,
+   "randuri_qa_100": 0,
+   "treceri_bio": 24,
+   "treceri_qa": 0,
+   "sec": 586.1
+  },
+  {
+   "pas": 1500,
+   "rata": 0.001,
+   "pierdere_bio": 0.7148,
+   "pierdere_raspuns": null,
+   "randuri_qa_100": 0,
+   "treceri_bio": 26,
+   "treceri_qa": 0,
+   "sec": 618.6
+  },
+  {
+   "pas": 1600,
+   "rata": 0.001,
+   "pierdere_bio": 0.6862,
+   "pierdere_raspuns": null,
+   "randuri_qa_100": 0,
+   "treceri_bio": 28,
+   "treceri_qa": 0,
+   "sec": 654.1
+  },
+  {
+   "pas": 1700,
+   "rata": 0.001,
+   "pierdere_bio": 0.6582,
+   "pierdere_raspuns": null,
+   "randuri_qa_100": 0,
+   "treceri_bio": 30,
+   "treceri_qa": 0,
+   "sec": 685.4
+  },
+  {
+   "pas": 1800,
+   "rata": 0.001,
+   "pierdere_bio": 0.6159,
+   "pierdere_raspuns": null,
+   "randuri_qa_100": 0,
+   "treceri_bio": 31,
+   "treceri_qa": 0,
+   "sec": 716.7
+  },
+  {
+   "pas": 1900,
+   "rata": 0.001,
+   "pierdere_bio": 0.5783,
+   "pierdere_raspuns": null,
+   "randuri_qa_100": 0,
+   "treceri_bio": 33,
+   "treceri_qa": 0,
+   "sec": 753.3
+  },
+  {
+   "pas": 2000,
+   "rata": 0.001,
+   "pierdere_bio": 0.547,
+   "pierdere_raspuns": null,
+   "randuri_qa_100": 0,
+   "treceri_bio": 35,
+   "treceri_qa": 0,
+   "sec": 791.3
+  },
+  {
+   "pas": 2100,
+   "rata": 0.001,
+   "pierdere_bio": 0.5162,
+   "pierdere_raspuns": null,
+   "randuri_qa_100": 0,
+   "treceri_bio": 36,
+   "treceri_qa": 0,
+   "sec": 836.9
+  },
+  {
+   "pas": 2200,
+   "rata": 0.001,
+   "pierdere_bio": 0.4725,
+   "pierdere_raspuns": null,
+   "randuri_qa_100": 0,
+   "treceri_bio": 38,
+   "treceri_qa": 0,
+   "sec": 870.1
+  },
+  {
+   "pas": 2300,
+   "rata": 0.001,
+   "pierdere_bio": 0.4519,
+   "pierdere_raspuns": null,
+   "randuri_qa_100": 0,
+   "treceri_bio": 40,
+   "treceri_qa": 0,
+   "sec": 901.8
+  },
+  {
+   "pas": 2400,
+   "rata": 0.001,
+   "pierdere_bio": 0.434,
+   "pierdere_raspuns": null,
+   "randuri_qa_100": 0,
+   "treceri_bio": 42,
+   "treceri_qa": 0,
+   "sec": 937.3
+  },
+  {
+   "pas": 2500,
+   "rata": 0.001,
+   "pierdere_bio": 0.4109,
+   "pierdere_raspuns": null,
+   "randuri_qa_100": 0,
+   "treceri_bio": 43,
+   "treceri_qa": 0,
+   "sec": 32.2
+  },
+  {
+   "pas": 2600,
+   "rata": 0.001,
+   "pierdere_bio": 0.394,
+   "pierdere_raspuns": null,
+   "randuri_qa_100": 0,
+   "treceri_bio": 45,
+   "treceri_qa": 0,
+   "sec": 70.4
+  },
+  {
+   "pas": 2700,
+   "rata": 0.001,
+   "pierdere_bio": 0.3767,
+   "pierdere_raspuns": null,
+   "randuri_qa_100": 0,
+   "treceri_bio": 47,
+   "treceri_qa": 0,
+   "sec": 116.4
+  },
+  {
+   "pas": 2800,
+   "rata": 0.000901,
+   "pierdere_bio": 0.362,
+   "pierdere_raspuns": null,
+   "randuri_qa_100": 0,
+   "treceri_bio": 48,
+   "treceri_qa": 0,
+   "sec": 148.4
+  },
+  {
+   "pas": 2900,
+   "rata": 0.000801,
+   "pierdere_bio": 0.3252,
+   "pierdere_raspuns": null,
+   "randuri_qa_100": 0,
+   "treceri_bio": 50,
+   "treceri_qa": 0,
+   "sec": 186.3
+  },
+  {
+   "pas": 3000,
+   "rata": 0.000701,
+   "pierdere_bio": 0.3068,
+   "pierdere_raspuns": null,
+   "randuri_qa_100": 0,
+   "treceri_bio": 52,
+   "treceri_qa": 0,
+   "sec": 223.0
+  },
+  {
+   "pas": 3100,
+   "rata": 0.000601,
+   "pierdere_bio": 0.2892,
+   "pierdere_raspuns": null,
+   "randuri_qa_100": 0,
+   "treceri_bio": 54,
+   "treceri_qa": 0,
+   "sec": 258.7
+  },
+  {
+   "pas": 3200,
+   "rata": 0.000501,
+   "pierdere_bio": 0.2725,
+   "pierdere_raspuns": null,
+   "randuri_qa_100": 0,
+   "treceri_bio": 55,
+   "treceri_qa": 0,
+   "sec": 303.6
+  },
+  {
+   "pas": 3300,
+   "rata": 0.000401,
+   "pierdere_bio": 0.2568,
+   "pierdere_raspuns": null,
+   "randuri_qa_100": 0,
+   "treceri_bio": 57,
+   "treceri_qa": 0,
+   "sec": 334.6
+  },
+  {
+   "pas": 3400,
+   "rata": 0.000301,
+   "pierdere_bio": 0.2464,
+   "pierdere_raspuns": null,
+   "randuri_qa_100": 0,
+   "treceri_bio": 59,
+   "treceri_qa": 0,
+   "sec": 368.1
+  },
+  {
+   "pas": 3500,
+   "rata": 0.000201,
+   "pierdere_bio": 0.2393,
+   "pierdere_raspuns": null,
+   "randuri_qa_100": 0,
+   "treceri_bio": 60,
+   "treceri_qa": 0,
+   "sec": 400.0
+  },
+  {
+   "pas": 3600,
+   "inaintea_etapei_separate": {
+    "memorie": {
+     "exact": 0.9985,
+     "n": 2701
+    },
+    "text": {
+     "nats_pe_simbol": 0.10184,
+     "biti_pe_octet": 0.02784,
+     "simboluri": 29375
+    }
+   }
+  },
+  {
+   "pas": 3600,
+   "rata": 0.000101,
+   "pierdere_bio": 0.23,
+   "pierdere_raspuns": null,
+   "randuri_qa_100": 0,
+   "treceri_bio": 62,
+   "treceri_qa": 0,
+   "sec": 498.7
+  },
+  {
+   "pas": 3700,
+   "rata": 0.0003,
+   "pierdere_bio": null,
+   "pierdere_raspuns": 2.1766,
+   "randuri_qa_100": 1600,
+   "treceri_bio": 62,
+   "treceri_qa": 3,
+   "sec": 530.8
+  },
+  {
+   "pas": 3800,
+   "rata": 0.0003,
+   "pierdere_bio": null,
+   "pierdere_raspuns": 1.078,
+   "randuri_qa_100": 1600,
+   "treceri_bio": 62,
+   "treceri_qa": 6,
+   "sec": 562.9
+  },
+  {
+   "pas": 3900,
+   "rata": 0.0003,
+   "pierdere_bio": null,
+   "pierdere_raspuns": 0.7012,
+   "randuri_qa_100": 1600,
+   "treceri_bio": 62,
+   "treceri_qa": 8,
+   "sec": 597.1
+  },
+  {
+   "pas": 4000,
+   "rata": 0.0003,
+   "pierdere_bio": null,
+   "pierdere_raspuns": 0.4037,
+   "randuri_qa_100": 1600,
+   "treceri_bio": 62,
+   "treceri_qa": 11,
+   "sec": 629.1
+  },
+  {
+   "pas": 4100,
+   "rata": 0.0003,
+   "pierdere_bio": null,
+   "pierdere_raspuns": 0.1703,
+   "randuri_qa_100": 1600,
+   "treceri_bio": 62,
+   "treceri_qa": 13,
+   "sec": 661.0
+  },
+  {
+   "pas": 4200,
+   "rata": 0.0003,
+   "pierdere_bio": null,
+   "pierdere_raspuns": 0.0677,
+   "randuri_qa_100": 1600,
+   "treceri_bio": 62,
+   "treceri_qa": 16,
+   "sec": 710.4
+  },
+  {
+   "pas": 4300,
+   "rata": 0.0003,
+   "pierdere_bio": null,
+   "pierdere_raspuns": 0.0337,
+   "randuri_qa_100": 1600,
+   "treceri_bio": 62,
+   "treceri_qa": 18,
+   "sec": 762.0
+  },
+  {
+   "pas": 4400,
+   "rata": 0.0003,
+   "pierdere_bio": null,
+   "pierdere_raspuns": 0.0262,
+   "randuri_qa_100": 1600,
+   "treceri_bio": 62,
+   "treceri_qa": 21,
+   "sec": 813.9
+  },
+  {
+   "pas": 4500,
+   "rata": 0.0003,
+   "pierdere_bio": null,
+   "pierdere_raspuns": 0.022,
+   "randuri_qa_100": 1600,
+   "treceri_bio": 62,
+   "treceri_qa": 23,
+   "sec": 866.2
+  },
+  {
+   "pas": 4600,
+   "rata": 0.0003,
+   "pierdere_bio": null,
+   "pierdere_raspuns": 0.0208,
+   "randuri_qa_100": 1600,
+   "treceri_bio": 62,
+   "treceri_qa": 26,
+   "sec": 913.9
+  },
+  {
+   "pas": 4700,
+   "rata": 0.0003,
+   "pierdere_bio": null,
+   "pierdere_raspuns": 0.0171,
+   "randuri_qa_100": 1600,
+   "treceri_bio": 62,
+   "treceri_qa": 28,
+   "sec": 964.2
+  },
+  {
+   "pas": 4800,
+   "rata": 0.0003,
+   "pierdere_bio": null,
+   "pierdere_raspuns": 0.0156,
+   "randuri_qa_100": 1600,
+   "treceri_bio": 62,
+   "treceri_qa": 31,
+   "sec": 1015.8
+  }
+ ],
+ "sec_ultima_bucata": 1150.2,
+ "fire": 2,
+ "SIMULARE": "procesor, model 4 x 256"
+}
