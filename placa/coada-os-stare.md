@@ -39,3 +39,4 @@ Q-19 · PORNIT 13:18 · cand-801d; citit de OS-ul 0bd3ca7e2d966efaf255 pornit de
 Q-19 · ESUAT 13:18 · CICLU OPRIT la actualizare: versiunea de pe stick a ramas cea veche; nicio scriere in placa
 Q-20 · PORNIT 21:44 · cand-801k; citit de OS-ul 36dee321e76127b8abdb pornit de pe stick
 Q-20 · GATA 03:25 · antrenare #513 pe placa (arena in VRAM): TRECE (pasul #513 cu arena in VRAM: pierderea porneste de la ln V si ; REZULTAT: 6 rulate, 0 refuzate, 20452 s; teste p
+Q-21 · PORNIT 03:30 · cand-801k; citit de OS-ul 36dee321e76127b8abdb pornit de pe stick
