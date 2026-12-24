@@ -27,6 +27,7 @@ Pentru fiecare: `git clone --filter=blob:none --no-checkout <depozit>` → `git 
 `git rev-parse HEAD^{tree}` egal cu arborele din tabel (git verifică singur restul conținutului).
 
 ## Curățarea (`biblioteca/unelte/doc_text`, din rădăcina fiecărui depozit)
+**Unealta din commitul hub-ului `0433e529ab6bcbfb2d024520de2985ed21b46bf5`** (versiunile de după, 25 dec, pot schimba cifrele din `asteptat-rust-*.json`).
 `doc_text --iesire <dosar>/<carte> --incluziuni . --sursa <carte> --licenta "MIT sau Apache-2.0, The Rust Project Developers" $(find src -name '*.md' ! -name SUMMARY.md | sort)`
 — la *Rust by Example* cu `--min-cuvinte 60` (paginile ei sunt scurte prin felul lor: un exemplu și câteva rânduri;
 cu 200 ar ieși 89 din 197) și `--licenta "MIT sau Apache-2.0, Jorge Aparicio și autorii Rust by Example"`.

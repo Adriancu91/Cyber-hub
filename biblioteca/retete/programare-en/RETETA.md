@@ -56,4 +56,4 @@ Mărimea întreagă: **~12 MB** (punctul 7, sub 5 GB).
 În hub: `biblioteca/manifeste/programare-en.json` (adresele, licențele, commitul, octeții, sumele, cele două
 `numaratori.json`). Pe TUF, lângă date: `texte.jsonl` (câte un rând pe pagină, cu `autori` și licența), textul licenței
 BSD și o notă de atribuire pentru SICP (CC BY-SA 4.0). Pe raft intră abia după citirea întreagă de cititori (§5 din fișă).
-**Unealta:** `biblioteca/unelte/doc_text` (`cargo build --release`; testele: `cargo test`, 20 trec).
+**Unealta:** `biblioteca/unelte/doc_text` **din commitul hub-ului `0433e529ab6bcbfb2d024520de2985ed21b46bf5`** (`git worktree add … 0433e529`, apoi `cargo build --release`; testele: `cargo test`, 20 trec). Versiunile de după (25 dec: D2c, D6b, D8b, `--fara-sabloane`, pentru paginile Sphinx) pot schimba cifrele din `asteptat-*.json`.

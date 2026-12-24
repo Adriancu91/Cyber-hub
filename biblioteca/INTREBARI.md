@@ -296,3 +296,15 @@ licența. **Variante:** (a) îl citim ca pe un semn doar pentru motoarele de că
 2 secunde, o singură dată); (b) îl citim ca „nu aduna” și SICP rămâne doar catalogată. **Recomand (a)**: nu e o
 rezervare față de antrenare (ca `ai-train=no` la Î6 / Î20), iar editura a pus chiar ea licența liberă pe carte.
 Până la răspuns, partea A a rețetei nu se rulează; partea B (Go) nu ține de întrebare.
+
+## Î33 (părere, punctul 2) — documentația Python: numele din parantezele „(Contributed by …)”
+În cele 18 pagini „What's New” ale documentației Python 3.11.1 sunt **2.259 de paranteze** de felul „(Contributed by
+<nume> in bpo-12345.)”, **15.007 cuvinte, 1,2 %** din documentație (MĂSURAT, `rafturi/programare.md` §4). Sunt numele
+publice ale programatorilor care au scris schimbarea — o mulțumire, scrisă de echipa Python, nu date private. Dar sunt nume
+de oameni, iar un model care le învață poate pune nume lângă lucruri pe care omul nu le-a făcut. **Variante:** (a) le
+scoatem prin program (regula P3: paranteza care începe cu „Contributed / Patch / Written / Implemented / Suggested /
+Fixed / Reported / Original patch” și conține „by” iese întreagă, cu numărătoarea; textul dinainte rămâne neatins); (b) le
+păstrăm — sunt atribuiri publice, ca numele autorilor unei cărți; (c) scoatem toate paginile „What's New” (pierdem
+207.100 de cuvinte de istorie a limbajului, 16 %, MĂSURAT). **Recomand (a):** pierdem doar nume, nu idei, iar licența PSF nu cere
+păstrarea lor (cere doar mențiunea de copyright a fundației și acordul de licență, ținute lângă date). Până la răspuns,
+rețeta `RETETA-PY-PG.md` rămâne cum e (cu numele); regula P3 se adaugă înainte de aducere dacă alegeți (a).

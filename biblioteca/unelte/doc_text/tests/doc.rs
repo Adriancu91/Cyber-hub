@@ -1,4 +1,5 @@
 // Teste pe fragmente inventate de noi (nu din surse), câte unul pe regulă.
+use doc_text::din_html_cu;
 use doc_text::{din_html, din_md, json_sir, Glife};
 
 fn html(s: &str) -> String { din_html(s, &Glife::default()).text() }
@@ -139,4 +140,50 @@ fn d1b_incluziuni_rust() {
     assert_eq!(d.text(), "Cod:\n\nfn b() {}\n\nRandul doi:\n\nfn b() {}\n\nToate:\n\nfn a() {}\n\nGata.");
     assert_eq!(d.numar.incluziuni_desfacute_d1, 3);
     assert_eq!(d.numar.incluziuni_scoase_d1, 1);
+}
+
+#[test]
+fn d2c_navigare_si_subsol_sphinx_docbook() {
+    let t = html("<div class=\"related\" role=\"navigation\"><ul><li>Previous</li></ul></div>\
+<div class=\"body\" role=\"main\"><h1>Classes<a class=\"headerlink\" href=\"#c\">\u{b6}</a></h1><p>Text about classes here.</p></div>\
+<div class=\"sphinxsidebar\"><p>Table of contents</p></div><div class=\"footer\">&copy; Copyright 2022.</div>\
+<div class=\"navfooter\"><p>Next chapter</p></div><div role=\"search\"><p>Search</p></div>");
+    assert_eq!(t, "Classes\n\nText about classes here.");
+}
+
+#[test]
+fn d1_oprit_lasa_acoladele_duble() {
+    let p = "<p>Use <code>{{</code> and <code>}}</code> to write a brace in a format string.</p>";
+    assert_eq!(din_html_cu(p, &Glife::default(), false).text(), "Use {{ and }} to write a brace in a format string.");
+    assert_eq!(din_html_cu(p, &Glife::default(), true).text(), "Use to write a brace in a format string.");
+}
+
+#[test]
+fn d8b_d6b_liste_cu_paragrafe_si_note_sphinx() {
+    let t = html("<p>Powers <a class=\"footnote-reference brackets\" href=\"#id3\" id=\"id1\">1</a>:</p>\
+<ul><li><p>first item</p></li><li><p>second item</p></li></ul>\
+<dl class=\"footnote brackets\"><dt class=\"label\" id=\"id3\"><span class=\"brackets\"><a class=\"fn-backref\" href=\"#id1\">1</a></span></dt><dd><p>The note text.</p></dd></dl>");
+    assert_eq!(t, "Powers:\n\n- first item\n\n- second item\n\nThe note text.");
+}
+
+#[test]
+fn d2c_cuprinsul_paginii_iese() {
+    let t = html("<div class=\"toc\"><dl><dt>1. Intro</dt><dt>2. More</dt></dl></div><p>Body text stays.</p>\
+<div class=\"toctree-wrapper compound\"><ul><li>Tutorial</li></ul></div>");
+    assert_eq!(t, "Body text stays.");
+}
+
+#[test]
+fn d2d_tabel_docbook_cu_titlu() {
+    let t = html("<p>First paragraph about something else entirely.</p><p>Table F.16 lists the algorithms.</p>\
+<div class=\"table\" id=\"T\"><p class=\"title\"><strong>Table F.16. Algorithms</strong></p><div class=\"table-contents\"><table><tr><td>bf</td></tr></table></div></div>\
+<p>After the table.</p>");
+    assert_eq!(t, "First paragraph about something else entirely.\n\nAfter the table.");
+}
+
+#[test]
+fn d6c_note_docbook() {
+    let t = html("<p>Use DISTINCT and ORDER BY together: <sup>[<a id=\"id1\" href=\"#ftn.id1\" class=\"footnote\">3</a>]</sup></p>\
+<div class=\"footnote\"><p><a href=\"#id1\" class=\"para\"><sup class=\"para\">[3] </sup></a>In some systems DISTINCT orders rows.</p></div><p>x<sup>2</sup> grows.</p>");
+    assert_eq!(t, "Use DISTINCT and ORDER BY together:\n\nIn some systems DISTINCT orders rows.\n\nx^2 grows.");
 }

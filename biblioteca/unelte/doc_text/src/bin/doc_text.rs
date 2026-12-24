@@ -1,10 +1,10 @@
-//! `doc_text --iesire <dosar> [--min-cuvinte 200] [--glife <tabel.tsv>] [--incluziuni <rădăcina depozitului>] [--sursa <nume>] [--licenta <text>] <fișiere .html/.md>…`
+//! `doc_text --iesire <dosar> [--min-cuvinte 200] [--glife <tabel.tsv>] [--incluziuni <rădăcina depozitului>] [--sursa <nume>] [--licenta <text>] [--fara-sabloane] <fișiere .html/.md>…`
 //!
 //! Scrie în `<dosar>`: `texte.jsonl` (un rând pe pagină: `id`, `sursa`, `licenta`, `autori`, `cuvinte`, `text`) și
 //! `numaratori.json` (doar cifre: câte pagini intră, câte ies și de ce, ce a scos fiecare regulă D0–D9).
 //! Doar `numaratori.json` merge în hub; textele rămân lângă date (pe TUF). Fișierele `.md` / `.markdown` se citesc ca
 //! Markdown, restul ca HTML. `id` = calea dată în linia de comandă.
-use doc_text::{din_html, din_md_cu, json_sir, Glife, Numar};
+use doc_text::{din_html_cu, din_md_cu, json_sir, Glife, Numar};
 use std::fs;
 use std::io::Write;
 use std::path::Path;
@@ -18,11 +18,13 @@ fn main() {
     let mut glife = Glife::default();
     let mut fisiere = Vec::new();
     let mut incluziuni: Option<std::path::PathBuf> = None;
+    let mut sabloane = true;
     let mut i = 0;
     while i < a.len() {
         match a[i].as_str() {
             "--iesire" => { iesire = a.get(i + 1).cloned(); i += 2; }
             "--incluziuni" => { incluziuni = a.get(i + 1).and_then(|p| Path::new(p).canonicalize().ok()); i += 2; }
+            "--fara-sabloane" => { sabloane = false; i += 1; }
             "--min-cuvinte" => { min_cuv = a.get(i + 1).and_then(|x| x.parse().ok()).unwrap_or(200); i += 2; }
             "--sursa" => { sursa = a.get(i + 1).cloned().unwrap_or_default(); i += 2; }
             "--licenta" => { licenta = a.get(i + 1).cloned().unwrap_or_default(); i += 2; }
@@ -54,7 +56,7 @@ fn main() {
             if !p.starts_with(r) { return None; }
             fs::read_to_string(p).ok()
         };
-        let d = if md { din_md_cu(&t, &citeste) } else { din_html(&t, &glife) };
+        let d = if md { din_md_cu(&t, &citeste) } else { din_html_cu(&t, &glife, sabloane) };
         tot.aduna(&d.numar);
         let c = d.cuvinte();
         if c < min_cuv { prea_scurte += 1; cuv_scurte += c; continue; }

@@ -245,7 +245,25 @@ impl Constructor {
         self.iesire.push(Some(Bloc { text, cod, titlu }));
     }
 
-    /// D5, vecinii unui loc scos; întoarce blocurile rămase.
+    /// D5c: paragraful dinaintea unui tabel scos care îl numește („shown in Table 71.1”, „Figure 3.2”) iese și el.
+fn trimite_la_tabel(t: &str) -> bool {
+    for cuv in ["Table ", "Figure "] {
+        let mut from = 0;
+        while let Some(p) = t[from..].find(cuv) {
+            let r = &t[from + p + cuv.len()..];
+            let tok: &str = r.split(|c: char| c.is_whitespace() || c == ',' || c == ')').next().unwrap_or("");
+            let tok = tok.trim_end_matches('.');
+            let mut parti = tok.split('.');
+            let a = parti.next().unwrap_or("");
+            let b = parti.next().unwrap_or("");
+            if !a.is_empty() && a.chars().all(|c| c.is_ascii_alphanumeric()) && !b.is_empty() && b.chars().all(|c| c.is_ascii_digit()) { return true; }
+            from += p + cuv.len();
+        }
+    }
+    false
+}
+
+/// D5, vecinii unui loc scos; întoarce blocurile rămase.
     fn termina(mut self) -> (Vec<Bloc>, Numar) {
         self.rupe();
         let v = core::mem::take(&mut self.iesire);
@@ -255,7 +273,7 @@ impl Constructor {
             if i > 0 {
                 if let Some(b) = &v[i - 1] {
                     let ultim = b.text.chars().last().unwrap_or('.');
-                    if !b.cod && !b.titlu && (ultim == ':' || !".?!\")'”’]".contains(ultim)) { scos[i - 1] = true; }
+                    if !b.cod && !b.titlu && (ultim == ':' || !".?!\")'”’]".contains(ultim) || Self::trimite_la_tabel(&b.text)) { scos[i - 1] = true; }
                 }
             }
             if let Some(Some(b)) = v.get(i + 1) {
@@ -279,6 +297,8 @@ const BLOCURI: &[&str] = &[
     "blockquote", "hr", "caption", "center", "section", "article", "header", "footer", "figure", "figcaption",
     "main", "aside", "details", "summary",
 ];
+/// D2c: clase (cuvinte întregi) ale căror elemente ies întregi: meniuri, sus/jos-ul paginii, ancorele de titlu.
+const CLASE_SCOASE: &[&str] = &["sphinxsidebar", "related", "footer", "headerlink", "navheader", "navfooter", "admonition-title-link", "skip-link", "toc", "toctree-wrapper"];
 const REGIUNI: &[&str] = &["script", "style", "head", "table", "iframe", "svg", "noscript", "nav", "form", "object", "title"];
 
 fn atribut<'a>(attrs: &'a str, nume: &str) -> Option<&'a str> {
@@ -302,8 +322,12 @@ fn atribut<'a>(attrs: &'a str, nume: &str) -> Option<&'a str> {
     None
 }
 
-/// Citește o pagină HTML (D0–D7).
-pub fn din_html(intrare: &str, glife: &Glife) -> Doc {
+/// Citește o pagină HTML (D0–D7), cu D1 (șabloanele `{{…}}` ale site-ului Go).
+pub fn din_html(intrare: &str, glife: &Glife) -> Doc { din_html_cu(intrare, glife, true) }
+
+/// Ca `din_html`; cu `sabloane = false`, D1 nu se aplică: la paginile fără șabloane (Sphinx, DocBook) `{{` e text
+/// sau cod (`'{{'` în `str.format`) și trebuie să rămână literă cu literă.
+pub fn din_html_cu(intrare: &str, glife: &Glife, sabloane: bool) -> Doc {
     let mut c = Constructor::default();
     let mut titlu = String::new();
     // D0: antetul `<!--{ … }-->` (JSON): doar titlul.
@@ -319,7 +343,7 @@ pub fn din_html(intrare: &str, glife: &Glife) -> Doc {
             s = &s[f + 4..];
         }
     }
-    let sursa = scoate_sablon(s, SANTINELA_HTML, &mut c.numar);
+    let sursa = if sabloane { scoate_sablon(s, SANTINELA_HTML, &mut c.numar) } else { String::from(s) };
     if !titlu.is_empty() { c.cur.push_str(&titlu); c.titlu = true; c.rupe(); }
     let b = sursa.as_str();
     let mut i = 0;
@@ -357,18 +381,28 @@ pub fn din_html(intrare: &str, glife: &Glife) -> Doc {
             i += lung;
             // D2: regiuni întregi
             let clasa = atribut(attrs, "class").unwrap_or("");
-            let navig = nume == "div" && clasa.contains("navigation");
+            // D2c: navigarea, căutarea și subsolul paginilor de documentație făcute de generatoare (Sphinx, DocBook):
+            // `role` navigation / search / contentinfo, ori o clasă (cuvânt întreg) din `CLASE_SCOASE`; și ancora „¶”.
+            let rol = atribut(attrs, "role").unwrap_or("");
+            let navig = (nume == "div" && clasa.contains("navigation"))
+                || matches!(rol, "navigation" | "search" | "contentinfo")
+                || clasa.split_whitespace().any(|w| CLASE_SCOASE.contains(&w));
             let epigraf = nume == "span" && clasa.contains("epigraph");
-            let nota = nume == "a" && (atribut(attrs, "name").map(|v| v.contains("footnote")).unwrap_or(false)
-                || atribut(attrs, "href").map(|v| v.contains("#footnote")).unwrap_or(false));
-            if !inchis && !auto_inchis && (REGIUNI.contains(&nume.as_str()) || navig || epigraf || nota) {
-                if nota { c.numar.semne_note_d6 += 1; }
-                else if nume == "table" { c.numar.tabele_scoase_d2 += 1; }
+            // D2d (DocBook): tabelul vine învelit, cu titlul lui („Table F.16. …”) deasupra; tot învelișul iese, ca un tabel
+            let tabel = nume == "table" || (nume == "div" && clasa.split_whitespace().any(|w| matches!(w, "table" | "informaltable" | "figure" | "informalfigure")));
+            let nota = (nume == "a" && (atribut(attrs, "name").map(|v| v.contains("footnote")).unwrap_or(false)
+                || atribut(attrs, "href").map(|v| v.contains("#footnote")).unwrap_or(false)))
+                // D6b (Sphinx): trimiterea la notă din text și eticheta notei („1”) ies; nota rămâne
+                || clasa.split_whitespace().any(|w| w == "footnote-reference" || w == "fn-backref")
+                || (nume == "dt" && clasa.split_whitespace().any(|w| w == "label"));
+            if !inchis && !auto_inchis && (REGIUNI.contains(&nume.as_str()) || navig || epigraf || nota || tabel) {
+                if nota { c.numar.semne_note_d6 += 1; while c.cur.ends_with(' ') { c.cur.pop(); } spatiu = false; }
+                else if tabel { c.numar.tabele_scoase_d2 += 1; }
                 else if epigraf { c.numar.epigrafe_scoase_d2 += 1; }
                 else { c.numar.regiuni_scoase_d2 += 1; }
-                if nume == "table" || navig || epigraf { c.rupe(); }
+                if tabel || navig || epigraf { c.rupe(); }
                 // un tabel scos e și el un „loc scos” (D5): fraza dinainte poate trimite la el
-                if nume == "table" { c.iesire.push(None); }
+                if tabel { c.iesire.push(None); }
                 i += sari_regiune(&b[i..], &nume);
                 continue;
             }
@@ -376,7 +410,22 @@ pub fn din_html(intrare: &str, glife: &Glife) -> Doc {
                 "br" => { if in_pre == 0 { if in_tt > 0 { c.cod = true; } c.cur.push('\n'); } else { c.cur.push('\n'); } spatiu = false; }
                 "pre" => { c.rupe(); if inchis { in_pre = in_pre.saturating_sub(1); } else { in_pre += 1; c.cod = true; } }
                 "tt" => { if inchis { in_tt = in_tt.saturating_sub(1); } else { in_tt += 1; } }
-                "sup" if !inchis => { c.cur.push('^'); spatiu = false; }
+                "sup" if !inchis => {
+                    // D6c (DocBook): `<sup>[<a class="footnote">2</a>]</sup>` și `<sup class="para">[2] </sup>` sunt
+                    // semne de notă, nu exponenți: ies întregi (nota rămâne la sfârșitul paginii)
+                    let rest_sup = &b[i..];
+                    let semn = rest_sup.to_ascii_lowercase().find("</sup>").map(|z| {
+                        let mut t = String::new(); let mut in_tag = false;
+                        for ch in rest_sup[..z].chars() { if ch == '<' { in_tag = true; } else if ch == '>' { in_tag = false; } else if !in_tag { t.push(ch); } }
+                        let t = t.trim();
+                        let semn = t.len() >= 3 && t.starts_with('[') && t.ends_with(']') && t[1..t.len() - 1].chars().all(|x| x.is_ascii_digit());
+                        (semn, z + 6)
+                    });
+                    if let Some((true, lung)) = semn {
+                        c.numar.semne_note_d6 += 1; i += lung;
+                        while c.cur.ends_with(' ') { c.cur.pop(); } spatiu = false;
+                    } else { c.cur.push('^'); spatiu = false; }
+                }
                 "sub" if !inchis => { c.cur.push('_'); spatiu = false; }
                 "img" => {
                     let src = atribut(attrs, "src").unwrap_or("");
@@ -388,7 +437,8 @@ pub fn din_html(intrare: &str, glife: &Glife) -> Doc {
                     }
                 }
                 x if BLOCURI.contains(&x) => {
-                    if in_pre == 0 {
+                    // D8b: `<li><p>…` — paragraful dinăuntrul unui element de listă continuă rândul „- ”
+                    if in_pre == 0 && !(x == "p" && !inchis && c.cur == "- ") {
                         c.rupe();
                         spatiu = false;
                         if !inchis && x.len() == 2 && x.starts_with('h') && x.as_bytes()[1].is_ascii_digit() { c.titlu = true; }
