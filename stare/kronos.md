@@ -1,14 +1,15 @@
 # Stare: Kronos / Cyberspace (`kronos`)
 
-**Actualizat:** 2026-12-24 10:20 (ora României) · **de:** supraveghetorul Kronos
+**Actualizat:** 2026-12-24 12:20 (ora României) · **de:** supraveghetorul Kronos
 
 ## Acum
+- **A2 rulează în OS din 11:54** (Q-25, `cand-801k`, `S230_A2_v1_t304`; C-205 nota 11:42) — preluat în `plan/coada.md` „ACUM” 12:20. Valabil la 111.116–122.812 pași, oprit la buget; judecata după `docs/preinregistrari/2026-12-24_bratA_noaptea2.md` (S233, în Windows). Executantul nu pornește nimic până la „WINDOWS LIBER PENTRU KRONOS” (~19:15).
 - **S229 (A-2 „memoria numărată”) gata 09:32, verificat pe cifre: „MERITĂ LEGAT”.** T1 (α = 1, λ = 0,07, alese pe reglaj): română 1,144049 → **1,109182 (−3,048 %)**, zgomotul din jumătăți 0,083 (2 × 0,083 < 3,048); λ = 0 identic; N1 0,2408 → **0,2174** (mai bun). Nevăzut −2,74 %, văzut −13,8 %; cifre +0,18 % (mai rău). T2 (+20,3 M simboluri neatinse) −3,19 %. α = marginea de jos a grilei. Pre-înregistrarea urcată 09:07:45, înaintea probei (09:09). Raport `docs/rapoarte/2026-12-24_0919_S229_A2_memoria_numarata.md`. 1796 teste trec.
-- **Ora nouă preluată (C-205 nota 10:15):** OS pornit la 10:14; executantul nu pornește nimic până la „WINDOWS LIBER PENTRU KRONOS” (în `plan/coada.md`, ACUM 10:20). Nimic `in_lucru`; `laborator-ocupat.txt` = LIBER.
-- **START B CONFIRMAT + regula „B față de A2” scrise în `plan/coada.md` S232 (10:20)**, înainte de capătul A2: start `98c154eb…` mărit 16 × 768, `ferestre.bin` S230 `a9e175fd…`; pragurile S222 p. 4 neschimbate (română −0,005 și N1 −0,01; paza N2 / N4 −3, `examen_bpb` +0,002); strâns: doar dacă A2 și B sunt amândouă valabile.
+- Nimic `in_lucru` la Kronos; `laborator-ocupat.txt` = LIBER.
+- **START B CONFIRMAT + regula „B față de A2” scrise în `plan/coada.md` S232 (10:20)**, înainte de capătul A2 (cererea notei 11:42, „înainte de ~16:30”, e deja îndeplinită): start `98c154eb…` mărit 16 × 768, `ferestre.bin` S230 `a9e175fd…`; pragurile S222 p. 4 neschimbate (română −0,005 și N1 −0,01; paza N2 / N4 −3, `examen_bpb` +0,002); strâns: doar dacă A2 și B sunt amândouă valabile.
 
 ## Urmează
-- După „Windows liber” (~19:30), pe procesor: **S233** notele A2 (după suma modelului A2 de la centru; judecata `docs/preinregistrari/2026-12-24_bratA_noaptea2.md`) → **S231** răspunsurile la C-205 08:54 → **S232** pachetul B (drumul W) → S227 (`conversatie-2`, doar aducere + suprapuneri).
+- După „Windows liber” (~19:15), pe procesor: **S233** notele A2 (după suma modelului A2 de la centru; judecata `docs/preinregistrari/2026-12-24_bratA_noaptea2.md`) → **S231** răspunsurile la C-205 08:54 → **S232** pachetul B (drumul W) → S227 (`conversatie-2`, doar aducere + suprapuneri).
 - Brațul B (16 × 768): ținta noaptea 25 → 26.
 
 ## Ce oferă proiectul celorlalți
