@@ -113,3 +113,5 @@ Q-1…Q-8: GATA. Q-9 ESUAT, Q-10 rămas PORNIT (au rulat pe os-786 de pe Kingsto
 - Q-26 · cand-801k · lista
   ceas 120
   run kronos --model ultimul-513 --note-kronos /usb/antrenare
+
+coada: REPORNITA dupa Q-26 · Adrian, 24 dec 19:37 (prin centru)
