@@ -77,3 +77,15 @@ pub unsafe extern "C" fn nm2_distributie(h: *const core::ffi::c_void, ctx: *cons
     let o = core::slice::from_raw_parts_mut(out, t.v());
     t.distributie(c, alfa, o);
 }
+
+/// SIM-G2: urmarea unică a contextului de `k` simboluri (ultimele din `ctx`) în tabelul v2, sau −1.
+/// # Safety
+/// `h` vine din `nm2_deschide`; `ctx` are `nc` simboluri.
+#[no_mangle]
+pub unsafe extern "C" fn nm2_urmare_unica(h: *const core::ffi::c_void, ctx: *const u16, nc: usize, k: usize) -> i32 {
+    let t = &*(h as *const Tabel2<'static>);
+    match t.urmare_unica(core::slice::from_raw_parts(ctx, nc), k) {
+        Some(y) => y as i32,
+        None => -1,
+    }
+}

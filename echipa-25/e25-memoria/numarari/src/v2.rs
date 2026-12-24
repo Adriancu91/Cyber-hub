@@ -1018,6 +1018,28 @@ impl<'a> Tabel2<'a> {
         self.drum(ctx, &mut idx)
     }
 
+    /// SIM-G2 („frâna de recitare”): dacă contextul format din ultimele `k` simboluri din `ctx` e în tabel
+    /// și are o singură urmare păstrată, întoarce acea urmare; altfel `None`. Nu schimbă formatul.
+    pub fn urmare_unica(&self, ctx: &[u16], k: usize) -> Option<u16> {
+        if k == 0 || k > self.k || ctx.len() < k {
+            return None;
+        }
+        let mut idx = [0usize; KMAX];
+        let g = self.drum(&ctx[ctx.len() - k..], &mut idx);
+        if g < k {
+            return None;
+        }
+        let l = &self.niv[k - 1];
+        let j = idx[k - 1];
+        let a = rd32(self.d, l.start + 4 * j) as usize;
+        let b = rd32(self.d, l.start + 4 * j + 4) as usize;
+        if b == a + 1 {
+            Some(rd16(self.d, l.urm + 2 * a))
+        } else {
+            None
+        }
+    }
+
     #[inline]
     fn numar(&self, ord: usize, j: usize, y: u16) -> (u32, u32) {
         let l = &self.niv[ord];

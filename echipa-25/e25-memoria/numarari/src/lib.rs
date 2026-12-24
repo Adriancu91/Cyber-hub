@@ -768,4 +768,38 @@ mod teste {
         let mut surse: std::vec::Vec<&[u8]> = fl.iter().map(|x| x.as_slice()).collect();
         assert!(uneste(&mut surse, Taieri::NIMIC).is_err());
     }
+
+    #[test]
+    fn v2_urmare_unica_ca_numararea_naiva() {
+        // SIM-G2: urmarea unică văzută din tabelul tăiat (s3,t) = numărarea naivă cu aceleași tăieri
+        for (n, v, sam) in [(3000usize, 9u16, 7u64), (1500, 5, 11)] {
+            let s = sir(n, v, sam);
+            let t = Taieri { singur_de_la: 3, primele: 0, trepte: true, masa: false };
+            let f = construieste2(&s, v as u32, 4, t).unwrap();
+            let tab = Tabel2::deschide_verificat(&f).unwrap();
+            let mut verificate = 0;
+            for k in 1..=4usize {
+                let mut m: std::collections::BTreeMap<std::vec::Vec<u16>, (u32, std::collections::BTreeSet<u16>)> =
+                    std::collections::BTreeMap::new();
+                for i in 0..s.len() - k {
+                    let e = m.entry(s[i..i + k].to_vec()).or_default();
+                    e.0 += 1;
+                    e.1.insert(s[i + k]);
+                }
+                for i in 0..s.len() - k {
+                    let c = &s[i..i + k];
+                    let (tot, urm) = &m[c];
+                    let asteptat = if (k < 3 || *tot >= 2) && urm.len() == 1 { urm.iter().next().copied() } else { None };
+                    // contextul dat cu un simbol în plus în față: se iau tot ultimele k
+                    let mut lung = std::vec![0u16];
+                    lung.extend_from_slice(c);
+                    assert_eq!(tab.urmare_unica(&lung, k), asteptat, "k={} i={}", k, i);
+                    verificate += 1;
+                }
+            }
+            assert!(verificate > 0);
+            assert_eq!(tab.urmare_unica(&s[..2], 3), None);
+            assert_eq!(tab.urmare_unica(&s[..4], 0), None);
+        }
+    }
 }
