@@ -128,10 +128,39 @@ R4-EN-RO 0). Predicția mea (EN-MAT ≥ 30 de grupuri) **nu s-a împlinit**: EN-
 la fel; R4-EN-RO: dacă baremul scrie litera „c)” sau „c.”, **≥ 16** grupuri; altfel 0, și numărătorii arată cum e
 scrisă. Cu ambele, R4-EN ar trece de 40. Dacă nu, `de_ce` și numărătorii arată unde, fără să văd vreun text.
 
+## Raportul 1.7 și ce s-a reparat în 1.8 (raportul Laboratorului 24 dec 04:16)
+Pasul 3 cu 1.7 (TUF, fără descărcare): **57 de grupuri, 37 la fel** — R4-EN-MAT **30**, R4-BAC-RO 5, R4-BAC-MAT 2,
+R4-EN-RO **0**. Deci **R4-EN = 30, sub pragul de 40**. Predicția 1.7: EN-MAT ≥ 32 tăiate și ≥ 28 la fel — **împlinită**
+(36 tăiate, 30 la fel); BAC-MAT ≥ 8 / 14 — **neîmplinită** (2 / 14: 11 „aceleași semne, altă ordine”, adică formule
+citite în altă ordine, și 2 cu semne de control doar la `pdftotext`); EN-RO ≥ 16 — **neîmplinită** (0).
+1. **R4-EN-RO = 0:** pe fiecare din cele 5 fișiere, 4 itemi au variantele „a. b. c. d.”, 3 se taie curat, dar la toți 3
+   **baremul nu scrie litera cu semn** („barem: litera scrisă fără literă cu semn” 3, „nicio literă a)–d) la item” 3;
+   nici „răspuns corect”). Bănuiala: baremul scrie **litera singură** („c”, „c 2p”). 1.8 primește, **doar la română**,
+   și litera fără semn, dar **numai când tot itemul din barem, fără punctaje, e doar litera** (cel mult cu „varianta”,
+   „răspuns corect”, „litera” în față: `_LITERA_DOAR`, `litera_doar`) — tot „exact o literă la acel item”
+   (`PREINREGISTRARE.md` §3). Dacă bănuiala e greșită, raportul scrie acum la fiecare item fără literă **forma** baremului,
+   doar numere (`forma_barem_fara_litera`: lungimea, câte litere a–d stau singure, cuvintele de legătură, câte variante
+   din subiect apar întregi în el). Al patrulea item (1 pe fișier) are semne de variantă și în enunț: rămâne afară;
+   raportul spune câte semne are.
+2. **Semnele de control** (U+0001–U+0004): în 1.7 doar cititorul propriu le scotea, iar `pdftotext` le scrie (2 grupuri
+   Bac). 1.8 le scoate din textul **ambilor** cititori, înainte de tăiere (`_CONTROL` în `curata`). Nu e o pereche de
+   semne „egale”: semnul de control nu e text.
+3. **17 itemi EN matematică „semne necitite”** (model și simulări): raportul scrie acum **numele** semnelor (`semne_necitite`,
+   „semn necitit U+…”), ca să se vadă dacă sunt bucăți de paranteze mari sau glife fără nume. Tăierea nu se schimbă.
+4. **Cele 6 grupuri EN matematică scoase** (examenul 05: 01 / 02 și 03 / 04, „ab” și „5” trec de la un item la cel de
+   după, la cei doi cititori invers; sII-06 altă ordine; simularea 2 sI-03 lipsește la `pdftotext`): paza a lucrat cum
+   trebuie; nu le ating.
+**Neschimbate:** regula de comparare, pragul de 40 la R4-EN, `PREINREGISTRARE.md` (`8c0037b5…`), tăierea la matematică.
+Teste: **46 / 46** (`TestCititor18`, 5 noi).
+**Predicția, scrisă înainte de rulare:** R4-EN-MAT rămâne **30**; R4-BAC-MAT **3** (+1: simularea st-nat avea doar
+semne de control); R4-EN-RO: dacă baremul scrie litera singură, **≥ 12** grupuri la fel (din 15 tăiate) → **R4-EN ≥ 42**,
+peste prag; altfel 0, și `forma_barem_fara_litera` arată cum scrie baremul răspunsul (atunci schimbarea regulii merge
+întâi la centru, fiindcă nu mai e „o literă”).
+
 ## Pe TUF (Laboratorul)
 | pas | comanda (din `examene/r4/program/`) | ce iese | durata |
 |---|---|---|---|
-| 0 | `python3 -m unittest test_r4` | 41 de teste „OK” (unul se sare fără `qpdf`, unul fără `pdftotext`) | ~2,5 min |
+| 0 | `python3 -m unittest test_r4` | 46 de teste „OK” (unul se sare fără `qpdf`, unul fără `pdftotext`) | ~2,5 min |
 | 1 | `python3 aduce.py --dest DEST` | `DEST/fisiere/*.pdf`, `DEST/MANIFEST_R4_SURSE.json` | ~10 min – 1 h (la 250 kB/s: 100 MB ≈ 7 min; în 1.5 fără arhivele de olimpiadă) |
 | 2 | `python3 aduce.py --dest DEST --verifica` | „N / N ok” | secunde |
 | 3 | `python3 construieste.py --dest DEST --al-doilea pdftotext` (fără `--al-doilea` dacă lipsește `pdftotext`) | `itemi_r4.jsonl`, `raport_construire.json`, `previzualizare.txt`, `MANIFEST.json`, `SHA256SUMS` | minute |
@@ -159,7 +188,7 @@ Din `scurgeri_r4.json` merg în hub doar numerele (`pe_parte`, `ani_scosi`, `mot
 `url_barem`, `sha256_subiect`, `sha256_barem`, `temei`.
 
 ## Cum verifică centrul programul (înainte de rularea pe TUF)
-1. `python3 -m unittest test_r4` → 41 „OK”, ~2,5 min (`TestCititor17` — 1.7: fontul Symbol fără /ToUnicode la fel ca
+1. `python3 -m unittest test_r4` → 46 „OK”, ~2,5 min (`TestCititor18` — 1.8: la română litera singură în barem doar când itemul nu are nimic altceva, semnele de control scoase la ambii cititori, numărătorii noi doar numere, cap la cap cu `pdftotext` (2 / 2); `TestCititor17` — 1.7: fontul Symbol fără /ToUnicode la fel ca
    `pdftotext`, semnele de control nescrise, titlul de Subiect repetat în instrucțiuni, română „a. b. c. d.” cap la cap
    cu `pdftotext` (2 / 2), forma diferenței doar numere; `TestCititor16` — 1.6: obiectele /Form citite pe loc cu
    fonturile lor, o formă care se cheamă pe ea însăși nu blochează, exponentul pe rândul lui, Bac E.c istorie scos,

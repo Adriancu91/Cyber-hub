@@ -13,7 +13,7 @@ Părțile (fixate în `PREINREGISTRARE.md`, înainte de orice cifră):
 - **R4-EN-MAT**: EN VIII matematică, Subiectele I și II — itemi cu variantele a)–d) din subiect; varianta corectă =
   litera din barem. Se notează alegerea (biți pe variantă, ca la RAT-1).
 - **R4-EN-RO**: EN VIII română — doar itemii cu variantele a)–d) din subiect (scrise „a)” sau, de la 1.7, „a.”) și o
-  singură literă la acel item în barem;
+  singură literă la acel item în barem (de la 1.8 și litera fără semn, dacă itemul din barem nu are nimic altceva);
   promptul are în față textul (textele) de la începutul subiectului.
 - **R4-BAC-MAT** (informativ): Bac E.c, Subiectul I — biți pe octet pe rezolvarea din barem (fără punctaje),
   cu enunțul în față.
@@ -38,7 +38,7 @@ from comun import (DATA_REGULII, TEMEI, alta_proba_e_c, cheie_pereche, normalize
                    sha256_fisier)
 from pdftext import PdfNecitit, text_pdf  # noqa: E402
 
-VERSIUNE = "1.7"
+VERSIUNE = "1.8"
 ITEMI = "itemi_r4.jsonl"
 MANIFEST_SURSE = "MANIFEST_R4_SURSE.json"
 LITERE = "abcd"
@@ -54,10 +54,20 @@ _VARIANTA = re.compile(r"(?<![0-9A-Za-zĂÂÎȘȚăâîșț])([a-d])\)\s*")
 # 0 cu „a)”). Litera, punctul, apoi un spațiu sau capăt de rând; nu după o literă, o cifră sau alt punct.
 _VARIANTA_PUNCT = re.compile(r"(?<![0-9A-Za-zĂÂÎȘȚăâîșț.])([a-d])\.(?:[ \t]+|\n\s*|$)")
 _PUNCTAJ = re.compile(r"(?<![0-9A-Za-z])\d+\s*p(?:uncte)?\b\.?")
+# 1.8, DOAR la română: baremul poate scrie litera singură („c”, „c 2p”, „c –”) sau după un cuvânt de legătură
+# („varianta c”, „răspuns corect: c”, „litera c”). Tot itemul din barem (fără punctaje) trebuie să fie EXACT asta —
+# nimic altceva în rând —, deci tot „exact o literă la acel item” (`PREINREGISTRARE.md` §3). Literele mari nu.
+_LITERA_DOAR = re.compile(r"(?:(?i:varianta(?:\s+corect[ăa])?|r[ăa]spuns(?:ul)?(?:\s+corect)?|litera)\s*[:\-–—]?\s*)?"
+                          r"([a-d])\s*[).]?\s*[.;,–—-]?")
+_LITERA_SINGURA = re.compile(r"(?<![0-9A-Za-zĂÂÎȘȚăâîșț])([a-d])(?![0-9A-Za-zĂÂÎȘȚăâîșț])")
+# 1.8: un semn de control (U+0000–U+001F, fără tab și capăt de rând; U+007F) nu e text. Raportul 1.7 (24 dec 04:16):
+# `pdftotext` scrie U+0001–U+0004 în 2 grupuri Bac, cititorul propriu nu (1.7). Se scot din textul AMBILOR cititori,
+# înainte de orice tăiere și comparare — singura schimbare a textului; nicio pereche de semne „egale”.
+_CONTROL = re.compile(r"[\x00-\x08\x0b\x0e-\x1f\x7f]")
 
 
 def curata(text: str) -> str:
-    rand = [r for r in normalizeaza(text).split("\n") if r != "\f" and not _SUBSOL.match(r)]
+    rand = [r for r in normalizeaza(_CONTROL.sub("", text)).split("\n") if r != "\f" and not _SUBSOL.match(r)]
     return "\n".join(rand)
 
 
@@ -156,15 +166,58 @@ def _litere(t: str, tipare: tuple) -> set[str]:
     return {x.group(1) for tp in tipare for x in tp.finditer(t)}
 
 
-def litera_din_barem(sect_barem: str, numar: int, tipare: tuple = (_VARIANTA,)) -> str | None:
+def litera_doar(t: str) -> str | None:
+    """1.8 (doar română): litera, dacă tot itemul din barem, fără punctaje, e doar litera (cu „varianta”, „răspuns
+    corect”, „litera” în față, cel mult). Altfel None."""
+    m = _LITERA_DOAR.fullmatch(_un_rand(t).strip())
+    return m.group(1) if m else None
+
+
+def litera_din_barem(sect_barem: str, numar: int, tipare: tuple = (_VARIANTA,), doar_litera: bool = False) -> str | None:
     """Litera de la itemul `numar` din barem, doar dacă e una singură (altfel None). La română (1.7) litera poate fi
-    scrisă „c)” sau „c.” — tot una singură trebuie să fie, cu oricare din semne."""
+    scrisă „c)” sau „c.” — tot una singură trebuie să fie, cu oricare din semne; de la 1.8 (`doar_litera`, română)
+    și litera fără semn, dar numai când itemul din barem nu are nimic altceva (`litera_doar`)."""
     _ina, itemi = itemi_numerotati(sect_barem)
     for n, t in itemi:
         if n == numar:
             litere = _litere(t, tipare)
-            return litere.pop() if len(litere) == 1 else None
+            if len(litere) == 1:
+                return litere.pop()
+            if not litere and doar_litera:
+                return litera_doar(t)
+            return None
     return None
+
+
+def _fara_spatii(t: str) -> str:
+    return re.sub(r"\s+", "", t.lower())
+
+
+def forma_barem_fara_litera(tb: str, var: list[str]) -> Counter:
+    """Doar pentru raport (1.8), doar numere: cum arată un item din barem la care nu s-a găsit litera — cât e de lung,
+    câte litere a–d stau singure (ca un cuvânt), ce cuvinte de legătură are, câte variante din subiect apar întregi
+    în el. Așa se vede, fără texte, cum scrie baremul răspunsul."""
+    c: Counter = Counter()
+    t = _un_rand(tb)
+    n = len(t)
+    c["barem fără literă: lungime " + ("≤ 3" if n <= 3 else "4–20" if n <= 20 else "21–80" if n <= 80 else
+                                       "81–300" if n <= 300 else "> 300") + " semne"] += 1
+    singure = len(_LITERA_SINGURA.findall(t))
+    c[f"barem fără literă: {min(singure, 5)}{'+' if singure > 5 else ''} litere a–d singure"] += 1
+    for nume, tipar in (("varianta", r"(?i)\bvarianta\b"), ("răspuns", r"(?i)\br[ăa]spuns"),
+                        ("corect", r"(?i)\bcorect"), ("litera", r"(?i)\blitera\b"), ("„:”", r":"),
+                        ("ghilimele", r"[„”\"«»]"), ("„/” sau „sau”", r"(?i)/|\bsau\b")):
+        if re.search(tipar, t):
+            c[f"barem fără literă: are {nume}"] += 1
+    tf = _fara_spatii(t)
+    k = sum(1 for v in var if len(_fara_spatii(v)) >= 3 and _fara_spatii(v) in tf)
+    c[f"barem fără literă: conține întreg textul a {k} variante"] += 1
+    return c
+
+
+def semne_necitite(t: str) -> Counter:
+    """Doar pentru raport (1.8): numele semnelor necitite (U+FFFD și zona privată) dintr-un item."""
+    return Counter(_nume_semn(ch) for ch in t if ch == "\ufffd" or "\ue000" <= ch <= "\uf8ff")
 
 
 def de_ce_fara_litera(sect_barem: str, numar: int, tipare: tuple = (_VARIANTA,)) -> str:
@@ -252,6 +305,12 @@ def itemi_alegere(doc_id: str, examen: str, subiect: str, barem: str, meta: dict
                 if not isinstance(tv, str):
                     raport["numarate"]["română: variante tăiate după „a. b. c. d.”"] += 1
             if isinstance(tv, str):
+                if tv.startswith("semne necitite"):
+                    for nume, k in semne_necitite(t).items():
+                        raport["numarate"][f"semn necitit {nume}"] += k
+                if tv.startswith("litere a)–d) și în enunț"):
+                    k = sum(len(tp.findall(t)) for tp in tipare)
+                    raport["numarate"][f"tăiere nesigură: {k} semne de variantă în item"] += 1
                 if examen == "R4-EN-MAT" or tv != "fără variante a)–d)":
                     raport["motive"][tv] += 1
                 else:
@@ -261,11 +320,16 @@ def itemi_alegere(doc_id: str, examen: str, subiect: str, barem: str, meta: dict
                 if nb == n:
                     for fel in fel_barem(tb):
                         raport["numarate"][f"barem: litera scrisă {fel}"] += 1
-            lit = litera_din_barem(s_bar[sect], n, tipare)
+            lit = litera_din_barem(s_bar[sect], n, tipare, doar_litera=examen == "R4-EN-RO")
             if lit is None:
                 raport["motive"]["litera din barem lipsește sau nu e una singură"] += 1
                 raport["numarate"]["barem: " + de_ce_fara_litera(s_bar[sect], n, tipare)] += 1
+                for nb, tb in itemi_b:
+                    if nb == n:
+                        raport["numarate"].update(forma_barem_fara_litera(tb, tv[1]))
                 continue
+            if examen == "R4-EN-RO" and not _litere(next((tb for nb, tb in itemi_b if nb == n), ""), tipare):
+                raport["numarate"]["română: litera din barem fără semn (1.8)"] += 1
             enunt, var = tv
             grup = f"{doc_id}-s{sect}-{n:02d}"
             prompt = prompt_alegere(pasaj, enunt)

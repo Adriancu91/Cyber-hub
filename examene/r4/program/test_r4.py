@@ -1003,5 +1003,74 @@ class TestCititor17(unittest.TestCase):
             self.assertTrue(all(x["pasaj"] and x["prompt"].startswith("Text: ") for x in itemi))
 
 
+
+BAREM_RO_18 = ["SUBIECTUL I (60 de puncte)", "A.", "1. c 2p", "2. varianta b 2p", "3. orice enunț 2p",
+               "SUBIECTUL al II-lea (30 de puncte)", "Compunerea: 30p"]
+
+
+class TestCititor18(unittest.TestCase):
+    """Versiunea 1.8 (raportul din 24 dec 04:16: 57 de grupuri, 37 la fel; EN română tot 0 — „barem: litera scrisă
+    fără literă cu semn” 3 / 3 pe fișier): la română, litera singură în barem; semnele de control scoase la ambii
+    cititori; numărătorii noi (doar numere și nume de semne)."""
+
+    def test_litera_doar(self):
+        for t, l in (("c 2p", "c"), ("varianta c", "c"), ("Răspuns corect: d", "d"), ("c – 2 puncte", "c"),
+                     ("răspunsul corect: b.", "b"), ("litera a", "a")):
+            self.assertEqual(cz.litera_doar(t), l, t)
+        for t in ("a fost", "orice enunț", "C", "a, b", "c și d", "Se acordă 2p pentru răspunsul c", ""):
+            self.assertIsNone(cz.litera_doar(t), t)
+
+    def test_litera_din_barem_doar_la_romana(self):
+        s = cz.sectiuni(cz.curata("\n".join(BAREM_RO_18)))["I"]
+        ambele = (cz._VARIANTA, cz._VARIANTA_PUNCT)
+        self.assertEqual(cz.litera_din_barem(s, 1, ambele, doar_litera=True), "c")
+        self.assertEqual(cz.litera_din_barem(s, 2, ambele, doar_litera=True), "b")
+        self.assertIsNone(cz.litera_din_barem(s, 3, ambele, doar_litera=True))
+        self.assertIsNone(cz.litera_din_barem(s, 1, ambele))               # fără `doar_litera`: ca în 1.7
+        self.assertIsNone(cz.litera_din_barem(s, 1))                       # matematica: neschimbată
+        # o literă cu semn rămâne cum era, chiar dacă rândul mai are text
+        s2 = cz.sectiuni(cz.curata("\n".join(BAREM_RO)))["I"]
+        self.assertEqual(cz.litera_din_barem(s2, 1, ambele, doar_litera=True), "c")
+
+    def test_semne_de_control_scoase(self):
+        self.assertEqual(cz.curata("a\x02b\x03 c\x7f"), "ab c")
+        self.assertEqual(cz.curata("rând\tunu\nrând doi"), "rând unu\nrând doi")
+
+    def test_numaratori_doar_numere(self):
+        c = cz.forma_barem_fara_litera("Se acordă 2p pentru „tristețe”", ["bucurie", "tristețe", "frică", "furie"])
+        self.assertEqual(c["barem fără literă: conține întreg textul a 1 variante"], 1)
+        self.assertEqual(c["barem fără literă: are ghilimele"], 1)
+        self.assertEqual(c["barem fără literă: lungime 21–80 semne"], 1)
+        self.assertTrue(all(k.startswith("barem fără literă: ") and isinstance(v, int) for k, v in c.items()))
+        self.assertNotIn("tristețe", " ".join(c))
+        self.assertEqual(cz.semne_necitite("x\uf8ebq\ufffd"),
+                         {"U+F8EB ?": 1, "U+FFFD REPLACEMENT CHARACTER": 1})
+
+    @unittest.skipUnless(shutil.which("pdftotext"), "pdftotext lipsește")
+    def test_cap_la_cap_romana_litera_singura(self):
+        with tempfile.TemporaryDirectory() as d:
+            dest = Path(d)
+            (dest / "fisiere").mkdir()
+            fis = []
+            for nume, randuri, fel in (("EN_VIII_2026_Limba_si_literatura_romana_var_03.pdf", SUBIECT_RO, "subiect"),
+                                       ("EN_VIII_2026_Limba_si_literatura_romana_bar_03.pdf", BAREM_RO_18, "barem")):
+                fara = str.maketrans("șțăȘȚĂ", "staSTA")
+                fl = b"".join(_rand(50, 800 - 18 * k, r.translate(fara)) for k, r in enumerate(randuri))
+                c = dest / "fisiere" / nume
+                c.write_bytes(pdf_cu_forme(fl))
+                fis.append({"url": "http://subiecte.edu.ro/2026/x/" + nume, "nume": nume, "examen": "EN",
+                            "proba": "romana", "sesiune": "examen", "fel": fel, "an": 2026,
+                            "octeti": c.stat().st_size, "sha256": sha256_fisier(c), "fisier_local": "fisiere/" + nume})
+            (dest / "MANIFEST_R4_SURSE.json").write_text(json.dumps({"fisiere": fis}), encoding="utf-8")
+            r = cz.construieste(dest, "propriu", "pdftotext")
+            v = r["verificare_al_doilea_cititor"]
+            self.assertEqual((v["grupuri"], v["la_fel"], v["scoase_nepotrivire"]), (2, 2, []))
+            self.assertEqual(r["itemi_pe_parte"], {"R4-EN-RO": 2})
+            self.assertEqual(r["fisiere"][0]["numarate"]["română: litera din barem fără semn (1.8)"], 2)
+            itemi = [json.loads(x) for x in (dest / cz.ITEMI).read_text(encoding="utf-8").splitlines()]
+            corecte = sorted(x["raspuns"] for x in itemi if x["corect"])
+            self.assertEqual(corecte, [" a treia varianta", " beta;"])
+
+
 if __name__ == "__main__":
     unittest.main()
