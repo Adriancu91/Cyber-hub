@@ -44,3 +44,9 @@ for f in sorted(glob.glob(os.path.join(DIR, "k*.json"))):
     ori200 = r["la_pozitii"]["200"]["ori_1"]
     print(f"VERDICT (pragul centrului): simboluri aceleași = {'DA' if toate else 'NU'}; "
           f"(1) la 200 de simboluri = x{ori200:.2f} (prag x3) -> {'TRECE' if toate and ori200 >= 3 else 'NU TRECE'}")
+
+f = os.path.join(DIR, "ceas.json")
+if os.path.exists(f):
+    print("\n=== Verificarea ceasului (ceasK.py): poziția 200, aceeași formă repetată de 15 ori, 3 runde alternate ===")
+    for n, v in json.load(open(f)).items():
+        print(f"   {n}: " + "; ".join(f"(0) {r['ms_0']:.2f} ms, (1) {r['ms_1']:.2f} ms, x{r['ms_0'] / r['ms_1']:.2f}" for r in v))
