@@ -9,7 +9,7 @@ G=echipa-25/e25-revizie-hub/gata
 A=arhiva/2026-12-24
 [ -f COMENZI.md ] && [ -d "$G" ] || { echo "Rulează din rădăcina hub-ului."; exit 1; }
 FARA4=0; [ "${1:-}" = "--fara-4" ] && FARA4=1
-[ -z "$(git status --porcelain -- COMENZI.md ACUM.md placa/COADA.md laborator-tuf/COADA-UNELTE.md RESURSE.md PROIECTE.md REGULI.md DECIZII.md PLAN-OS.md placa/GHID_OPUS.md in-lucru/README.md posta/centru.md posta/kronos-exec.md $A)" ] \
+[ -z "$(git status --porcelain -- COMENZI.md ACUM.md placa/COADA.md laborator-tuf/COADA-UNELTE.md RESURSE.md PROIECTE.md README.md PANOU.md PLAN-15DEC.md REGULI.md DECIZII.md PLAN-OS.md placa/GHID_OPUS.md in-lucru/README.md posta/centru.md posta/kronos-exec.md centru/PREDARE.md idei arhiva/idei $A)" ] \
   || { echo "Fișierele au schimbări necomise: întâi commit sau git stash."; exit 1; }
 
 # Formele pe care le-am citit (24 dec 07:50). Dacă s-au schimbat, ACUM / „Acum” nu se pun (le refac pe forma nouă).
@@ -54,8 +54,8 @@ git commit -q -m "centru: COMENZI sub 80 KB, COADA-UNELTE sub 100 de randuri, AC
 if [ $FARA4 = 0 ]; then
   echo "== 4. propunerile rămase (partea 4)"
   python3 $G/propuneri.py --aplica
-  git add -A RESURSE.md PROIECTE.md REGULI.md DECIZII.md PLAN-OS.md placa/GHID_OPUS.md in-lucru/README.md posta/centru.md posta/kronos-exec.md COMENZI.md "$A"
-  git commit -q -m "centru: propunerile ramase ale reviziei hub-ului (1.4, 1.6, 1.7, 1.10-1.12, 2.9, 3.3; e25-revizie-hub, gata/CITESTE.md)"
+  git add -A -- RESURSE.md PROIECTE.md README.md PANOU.md PLAN-15DEC.md REGULI.md DECIZII.md PLAN-OS.md placa/GHID_OPUS.md in-lucru/README.md posta/centru.md posta/kronos-exec.md centru/PREDARE.md idei arhiva/idei COMENZI.md "$A"
+  git commit -q -m "centru: propunerile ramase ale reviziei hub-ului (1.4, 1.6, 1.7, 1.10-1.12, 2.9, 3.3, 3.5, 4.1, 4.2, 4.5; e25-revizie-hub, gata/CITESTE.md)"
 fi
 git log --oneline -3
 echo "Gata. Verifică cu ochii: git show --stat HEAD~1 HEAD; apoi git push."

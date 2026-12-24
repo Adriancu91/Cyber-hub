@@ -29,4 +29,5 @@ Workstation în Windows din 24 dec ~06:00: Kronos face pe procesor notele brațu
 
 ## De nu uitat
 - Laptopul TUF: bateria e obosită și nu se mai încarcă până sus. Dacă pierde încă un procent sau trecerile scurte pe baterie trec de 10 într-o oră, trece singur pe „putere mică”, iar centrul îți scrie.
+- La mărirea 16 × 768: amintirea „2 din 4” (`AMINTIRI.md`).
 - Ceasul de pază hardware al OS-ului e în cod, dar cere „da”-ul tău și o probă cu tine lângă calculator; până atunci, un OS înghețat cere butonul.

@@ -65,7 +65,7 @@ Fiecare proiect are **o singură coadă**, în repo-ul lui: OS `docs/TASKS.md` (
 
 ## 4. Pornirea sesiunii
 1. `git pull` în hub (`https://github.com/Adriancu91/Cyber-hub`, cu C mare). Ora României: `TZ=Europe/Bucharest date`.
-2. Citești `in-lucru/<ID>.md`. `ocupat` cu începutul mai nou de 3 ore → ieși, fără niciun commit. (Supraveghetorul Kronos nu are semn: trecerile lui sunt scurte și rare.)
+2. Citești `in-lucru/<ID>.md`. `ocupat` cu începutul (sau `reînnoit`) mai nou de 3 ore → ieși, fără niciun commit (regula semnului: `in-lucru/README.md`). (Supraveghetorul Kronos nu are semn: trecerile lui sunt scurte și rare.)
 3. **Vezi dacă ai de lucru**, în ordinea din textul sarcinii tale. Un lucru care așteaptă pe altcineva (Adrian, placa, alt proiect) nu e de lucru. Dacă nu ai: mesajul final „Nimic nou.” și **niciun commit, nicăieri**.
 4. Abia acum scrii un singur rând `ocupat · început AAAA-LL-ZZ HH:MM · sarcina: … · estimat gata: HH:MM`, commit + push.
 5. Citești: `posta/<ID>.md` și `posta/grup.md` (dacă există), acest fișier, „În vigoare acum” din `DECIZII.md`, `RESURSE.md`, comenzile tale din `COMENZI.md`, stările celorlalte proiecte. Nimic din arhivă.

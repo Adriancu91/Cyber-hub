@@ -23,6 +23,16 @@ INTREG = [  # (propunerea, fișierul, SHA-256 al formei citite, fișierul nou di
      'placa: „Kronos lucrează în Windows” → antrenările în OS (DECIZII 3, 9; C-205); TUF: pazele de azi; excepțiile C-190 încheiate; orarul trimite la DECIZII r. 21'),
     ('1.10+1.11+3.3', 'PROIECTE.md', '9136c9b00cbc6d2b3bcee2746942dcd0fd7ba00118248e5e0c79fe50313d8480', 'PROIECTE.md',
      'depozitul Kronos e public; examene, suita-os, Echipa 25 lipseau; orarele trimit la DECIZII r. 21; C-183 închisă'),
+    ('4.2', 'README.md', 'b4270c1e2936a31c4562e60fd7073af144cc15385928f7b66a5798c8bdb1ef05', 'README.md',
+     'prima pagină numea doar 3 proiecte și trimitea la `PANOU.md` (gol din 8 dec) și la `rezumate/` (oprite din 24 oct)'),
+]
+
+MUTARI = [  # (propunerea, de unde, unde, motivul) — copia merge întâi în arhivă, apoi pleacă din locul vechi
+    ('4.1', 'PLAN-15DEC.md', 'arhiva/2026-12-24/PLAN-15DEC.md', 'planul turei din 15 dec, depășit; cele 4 reguli ale turei trec în `centru/PREDARE.md` (tot 4.1); 0 trimiteri vii'),
+    ('4.2', 'PANOU.md', 'arhiva/2026-12-24/PANOU.md', '„înlocuit” de `ACUM.md` din 8 dec; singura trimitere era în `README.md` (4.2)'),
+    ('4.5', 'idei/2026-11-04_cyber-universe-dezvoltare-din-interior.md', 'arhiva/idei/2026-11-04_cyber-universe-dezvoltare-din-interior.md', 'ideea scrie singură „înlocuit” (4 nov)'),
+    ('4.5', 'idei/2026-11-24-kronos-oracol-513-pytorch.md', 'arhiva/idei/2026-11-24-kronos-oracol-513-pytorch.md', 'ideea scrie singură „retras” (24 nov)'),
+    ('4.5', 'idei/2026-12-05-cyber-universe-p6-366-adunare-cap-v10.md', 'arhiva/idei/2026-12-05-cyber-universe-p6-366-adunare-cap-v10.md', 'ideea scrie singură „rezolvat” (5 dec)'),
 ]
 
 INLOCUIRI = [  # (propunerea, fișierul, textul vechi, textul nou, motivul)
@@ -71,6 +81,30 @@ INLOCUIRI = [  # (propunerea, fișierul, textul vechi, textul nou, motivul)
     ('2.9', 'posta/centru.md', '- M-2 · 2026-12-23 08:46 · laborator-tuf ·', '- M-2b · 2026-12-23 08:46 · laborator-tuf ·', 'M-2 apărea de două ori'),
     ('2.9', 'posta/kronos-exec.md', '· obișnuit · **livrat 05:16** ·', '· obișnuit · **făcut 05:16** (răspuns în `posta/centru.md`, transcris de laborator) ·',
      'mesajul a primit răspuns, starea rămăsese „livrat”'),
+    ('3.5', 'in-lucru/README.md',
+     'Un `ocupat` mai vechi de 3 ore se consideră părăsit (sesiunea a căzut) și poate fi preluat.',
+     'Un `ocupat` mai vechi de 3 ore se consideră părăsit (sesiunea a căzut) și poate fi preluat. '
+     'Primul cuvânt e mereu `ocupat` sau `liber`; orice altceva se citește `liber`. Un lucru mai lung de 2 ore își rescrie rândul cel puțin o dată pe oră '
+     '(`ocupat · început … · reînnoit HH:MM · …`), iar cele 3 ore se numără de la „reînnoit”. Ora se ia din `TZ=Europe/Bucharest date` în clipa scrierii, nu se estimează.',
+     'un semn fără `ocupat` / `liber` nu se poate citi, iar un lucru lung își pierdea semnul după 3 ore → două sesiuni deodată'),
+    ('3.5', 'REGULI.md', '2. Citești `in-lucru/<ID>.md`. `ocupat` cu începutul mai nou de 3 ore → ieși, fără niciun commit.',
+     '2. Citești `in-lucru/<ID>.md`. `ocupat` cu începutul (sau `reînnoit`) mai nou de 3 ore → ieși, fără niciun commit (regula semnului: `in-lucru/README.md`).',
+     'la fel'),
+    ('4.1', 'centru/PREDARE.md', '## Datoriile centrului (',
+     '## Tura de control (regulile din `PLAN-15DEC.md`, 15 dec; mutate aici pe 24 dec)\n'
+     '1. Placa: niciodată goală. Liberă + probă gata → o pornești; liberă fără probă → rezerva Kronos (C-196 / C-201 p.4).\n'
+     '2. Sesiunile: `in-lucru/*.md` „ocupat” de peste 3 ore = căzută → notă la comanda ei; „liber” cu „aștept centrul” → răspunzi la comanda ei în aceeași tură.\n'
+     '3. Ordinea: nimic din rândul A(n+1) nu ia placa înaintea lui A(n), afară de rezerva Kronos.\n'
+     '4. Lui Adrian: doar rezultate, întrebări sau o sesiune blocată pe care nu o poți debloca singur. Doar în română.\n\n'
+     '## Datoriile centrului (',
+     'cele 4 reguli ale turei nu stăteau nicăieri altundeva; `PLAN-15DEC.md` pleacă în arhivă'),
+    ('4.1', 'PLAN-OS.md', '| D0 | noaptea repetată în OS (pasul 1.2) | acum |', '| D0 | noaptea repetată în OS (pasul 1.2) | ✓ 13 dec 08:15 (`DECIZII.md`) |', '„acum”, deși „da”-ul e din 13 dec'),
+    ('4.1', 'PLAN-OS.md', '| DK | „da” pentru pachetul S181 pe disc (1.3); marja K1 (0,0062 sau 0,0082) | acum |',
+     '| DK | „da” pentru pachetul S181 pe disc (1.3); marja K1 (0,0062 sau 0,0082) | ✓ 13 dec 08:15 (`DECIZII.md`) |', 'la fel'),
+    ('4.1', 'PLAN-OS.md', '| D2 | lista celor 15–20 de site-uri care trebuie să meargă | până la N3b |',
+     '| D2 | lista celor 15–20 de site-uri care trebuie să meargă | ✓ 15 dec 18:24: 13 site-uri (`DECIZII.md`) |', 'lista a venit pe 15 dec'),
+    ('4.1', 'PLAN-OS.md', '| D5 | e-mailul: unealtă proprie sau prin navigator | înainte de 5.6 |',
+     '| D5 | e-mailul: unealtă proprie sau prin navigator | ✓ 15 dec 18:24: ambele (unealta proprie în OS + webmail prin navigator) |', 'răspunsul din 15 dec'),
 ]
 
 
@@ -108,6 +142,17 @@ def main():
             continue
         noi[f] = azi.replace(vechi, nou_t)
         facute.append((p, f, 'înlocuire', motiv))
+    mutari = []
+    for p, src, dst, motiv in MUTARI:
+        if not alese(p):
+            continue
+        if not os.path.exists(src):
+            sarite.append((p, src, 'nu mai există (poate e deja mutat)'))
+        elif os.path.exists(dst):
+            sarite.append((p, src, f'{dst} există deja'))
+        else:
+            mutari.append((src, dst))
+            facute.append((p, src, f'mutat → {dst}', motiv))
     for p, f, ce, motiv in facute:
         print(f'  DA    {p:13} {f:24} {ce} — {motiv}')
     for p, f, de_ce in sarite:
@@ -131,6 +176,14 @@ def main():
             open(copie, 'wb').write(vechi)
         open(f, 'w', encoding='utf-8').write(t)
         print(f'  pus: {f} (forma de dinainte: {copie})')
+    for src, dst in mutari:
+        os.makedirs(os.path.dirname(dst), exist_ok=True)
+        date = open(src, 'rb').read()
+        open(dst, 'wb').write(date)
+        if open(dst, 'rb').read() != date:
+            sys.exit(f'Copia {dst} nu e identică: mă opresc înainte să mut.')
+        os.remove(src)
+        print(f'  mutat: {src} → {dst} (identic la octet)')
 
 
 if __name__ == '__main__':

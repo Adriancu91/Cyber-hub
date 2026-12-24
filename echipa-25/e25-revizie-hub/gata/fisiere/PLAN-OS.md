@@ -132,13 +132,13 @@ Laboratorul și agentul Navigator scriu, sesiunea OS unește. Bara măsurată: 3
 ## Decizii care îl așteaptă pe Adrian
 | | Ce | Când e nevoie |
 |---|---|---|
-| D0 | noaptea repetată în OS (pasul 1.2) | acum |
-| DK | „da” pentru pachetul S181 pe disc (1.3); marja K1 (0,0062 sau 0,0082) | acum |
+| D0 | noaptea repetată în OS (pasul 1.2) | ✓ 13 dec 08:15 (`DECIZII.md`) |
+| DK | „da” pentru pachetul S181 pe disc (1.3); marja K1 (0,0062 sau 0,0082) | ✓ 13 dec 08:15 (`DECIZII.md`) |
 | D1 | drumul telecomenzii — **ALES 13 dec 21:31: A** (releu prin TUF: OS-ul sună el spre adresa publică Tailscale Funnel a TUF, un singur port; telefonul intră prin Tailscale; criptarea rămâne între OS și pagină). La vizită se hotărăște rezerva: **(B)** un port în routerul de la workstation sau **(C)** o cutie mică cu Tailscale în rețeaua workstation-ului (fără nimic public) | rezerva: la vizită |
-| D2 | lista celor 15–20 de site-uri care trebuie să meargă | până la N3b |
+| D2 | lista celor 15–20 de site-uri care trebuie să meargă | ✓ 15 dec 18:24: 13 site-uri (`DECIZII.md`) |
 | D3 | construirea OS-ului în OS (compilatorul în OS) | după Etapa 4 |
 | D4 | modelul imprimantei (și dacă scanează) | înainte de 5.4 |
-| D5 | e-mailul: unealtă proprie sau prin navigator | înainte de 5.6 |
+| D5 | e-mailul: unealtă proprie sau prin navigator | ✓ 15 dec 18:24: ambele (unealta proprie în OS + webmail prin navigator) |
 | vizita | BIOS (pornirea, pana de curent), cheia reală de semnare, „da” pentru OS-ul pe SSD | Etapa 3 |
 
 ## Ce nu trebuie uitat pe drum
