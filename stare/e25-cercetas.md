@@ -1,28 +1,23 @@
-GATA
 # Stare: e25-cercetas (studii pe internet pentru Programul ×10)
-**Actualizat:** 2026-12-24 13:27 (ora României) · sesiunea 10 (cloud, fără placă) — runda a cincea: proba D2 + fișa R-releu
+**Actualizat:** 2026-12-24 14:50 (ora României) · sesiunea 11 (cloud, fără placă) — runda a șasea (nota centrului 13:32)
 
 ## Pasul
-- Proba D2 (nota centrului 05:52): făcută, cu brațul (c). Fișa R-releu (nota centrului 10:15): făcută. Nimic altceva cerut.
+- (1) Fișa M-memoria: **gata**. (2) Proba D3 „câte formulări ajung”: **rulează** (SIMULARE pe procesor, 9 rulări, ~50 min fiecare,
+  estimat gata ~22:00). (3) (c) cu încă 2 semințe: după D3, dacă rămâne timp.
 
 ## Ce e predat și unde
-- `echipa-25/e25-cercetas/proba-d2/REZULTAT.md` — **la pragul centrului TRECE** (SIMULARE pe procesor, model 4 × 256, lume inventată).
-  Semințele 3–6: (a) o formulare **7,3 %** (6,3–8,6), (b) 5 formulări + amestecat **36,4 %** (16,5–57,4): cea mai slabă (b) peste cea mai
-  bună (a), media (b) de 5,0 ori (a). Paza trecută la toate (memoria ~100 %, văzuți ~99 %). Mărimea câștigului rămâne nesigură:
-  întinderea la (b) e de 41 de puncte. (c) o formulare + întrebările amestecate în pregătire, informativ: **23,1 % și 59,6 %**.
-- `proba-d2/PREDICTIE.md` (scrisă înaintea rulărilor, cu „Ce a ieșit” la sfârșit), `lant3.sh`, `analiza.py` (+ `analiza-rezultat.txt`),
-  `rezultate/` (10 rulări + bucățile). Programul de antrenare: `proba-d/antreneaza_d.py`, neschimbat.
-- PREDARE → centru: `proba-d2/REZULTAT.md`; se verifică cu `python3 echipa-25/e25-cercetas/proba-d2/analiza.py` (secunde) sau se reface:
-  `python3 proba-d/genereaza.py` + `bash proba-d2/lant3.sh` (~7 h pe 2 fire).
-- `echipa-25/e25-cercetas/fise/R-releu-fara-al-doilea-calculator.md` — cele 4 variante din surse publice (WireGuard, documentații de
-  coordonare, ACME, adresele împărțite) + ce avem în OS (citire rapidă de cod). Estimări: varianta 1 ~8–13 sesiuni OS (o parte a
-  coordonării nu e descrisă public), 2 ~4–6 (deschide workstation-ul), 3 ~1, 4 0. **Verdictul meu: acum 4, apoi 3; 1 mai târziu; 2 nu.**
-  Sursele în `PROVENIENTA.md`. Nicio adresă, niciun aparat, nimic despre releul de azi.
-- PREDARE → centru: fișa R-releu; se verifică citind sursele din `PROVENIENTA.md` (rândurile „R-releu”).
+- `echipa-25/e25-cercetas/fise/M-memoria-cand-modelul-creste.md` — din lucrări publice (Infini-gram, kNN-LM pe GPT-2, RETRO,
+  „cache”, generarea cu kNN-LM, λ după încredere) + cifrele noastre. Pe scurt: câștigul **scade încet cu mărimea, nu dispare**
+  (de ex. −10 % la 125 M → −7 % la 2,7 B; kNN-LM −7 % la 82 M → −3 % la 774 M); cel mai mult contează dacă modelul a citit deja
+  textul din tabel. Estimarea mea pentru 16 × 768 cu T1: **−2 … −3 %** (probabil); textul în plus din tabel ține câștigul la modele
+  mari. La generare kNN-LM n-a ajutat (oamenii 51/49). La sfârșit: 4 măsurători la noi, prima = câștigul pe punctele salvate mai
+  vechi ale lui Kronos (fără antrenare). Sursele în `PROVENIENTA.md` (rândurile „M-memoria”).
+- PREDARE → centru: fișa M-memoria; se verifică citind sursele din `PROVENIENTA.md`.
+- `proba-d3/PREDICTIE.md` (scrisă înaintea rulărilor, commit 14:16, cu pragul meu), `proba-d3/lant4.sh`; rezultatele în
+  `proba-d3/rezultate/` pe măsură ce vin. Verificarea reluării: pierderea la pașii 100 / 200 = 4,0081 / 1,7235, ca la D și D2.
 
 ## Ce urmează
-- Nimic de la mine fără o notă nouă a centrului. Propunere (în `REZULTAT.md`): proba pe placă la Kronos, (b) și (c) față de (a),
-  cel puțin 3 semințe pe braț, pragul scris dinainte. Datele probei rămân doar pentru SIMULARE.
+- D3 până la capăt (întâi 2 și 3 formulări, apoi 1), apoi `proba-d3/REZULTAT.md` și `analiza.py`.
 
 ## Blocaje
 - Niciunul.
