@@ -1,0 +1,334 @@
+{
+ "extractor_cerut": "propriu",
+ "perechi": 34,
+ "fara_pereche": [
+  "Proba_A_limba_romana_oral_model_2026.pdf"
+ ],
+ "itemi_pe_parte": {
+  "R4-BAC-MAT": 3,
+  "R4-BAC-RO": 5,
+  "R4-EN-MAT": 6
+ },
+ "verificare_al_doilea_cititor": {
+  "al_doilea_cititor": "pdftotext",
+  "grupuri": 36,
+  "la_fel": 14,
+  "scoase_nepotrivire": [
+   "r4-bac-2026-examen-e-a-romana-real-tehn-2026-01-sI",
+   "r4-bac-2026-examen-e-c-matematica-m-mate-info-2026-04-lro-sI",
+   "r4-bac-2026-examen-e-c-matematica-m-pedagogic-2026-04-lro-sI",
+   "r4-bac-2026-examen-e-c-matematica-m-st-nat-2026-04-lro-sI",
+   "r4-bac-2026-examen-e-c-matematica-m-st-nat-2026-05-lro-sI",
+   "r4-bac-2026-examen-e-c-matematica-m-tehnologic-2026-04-lro-sI",
+   "r4-bac-2026-examen-e-c-matematica-m-tehnologic-2026-05-lro-sI",
+   "r4-bac-2026-model-e-c-matematica-m-mate-info-2026-model-sI",
+   "r4-bac-2026-model-e-c-matematica-m-pedagogic-2026-model-sI",
+   "r4-bac-2026-model-e-c-matematica-m-st-nat-2026-model-sI",
+   "r4-bac-2026-model-e-c-matematica-m-tehnologic-2026-model-sI",
+   "r4-bac-2026-simulare-e-a-romana-real-tehn-2026-simulare-sI",
+   "r4-bac-2026-simulare-e-c-matematica-m-mate-info-2026-simulare-lro-sI",
+   "r4-bac-2026-simulare-e-c-matematica-m-pedagogic-2026-simulare-lro-sI",
+   "r4-bac-2026-simulare-e-c-matematica-m-st-nat-2026-simulare-lro-sI",
+   "r4-bac-2026-simulare-e-c-matematica-m-tehnologic-2026-simulare-lro-sI",
+   "r4-en-2026-examen-enviii-matematica-2026-01-lro-sII-03",
+   "r4-en-2026-examen-enviii-matematica-2026-01-lro-sII-04",
+   "r4-en-2026-examen-enviii-matematica-2026-01-lro-sII-06",
+   "r4-en-2026-examen-enviii-matematica-2026-05-lro-sII-01",
+   "r4-en-2026-examen-enviii-matematica-2026-05-lro-sII-04",
+   "r4-en-2026-examen-enviii-matematica-2026-05-lro-sII-06"
+  ]
+ },
+ "fisiere": [
+  {
+   "subiect": "E_c_istorie_2026_var_04_LRO.pdf",
+   "barem": "E_c_istorie_2026_bar_04_LRO.pdf",
+   "examen": "R4-BAC-MAT",
+   "intrati": 1,
+   "motive": {},
+   "extractor": "propriu"
+  },
+  {
+   "subiect": "E_c_matematica_M_mate-info_2026_var_04_LRO.pdf",
+   "barem": "E_c_matematica_M_mate-info_2026_bar_04_LRO.pdf",
+   "examen": "R4-BAC-MAT",
+   "intrati": 1,
+   "motive": {},
+   "extractor": "propriu"
+  },
+  {
+   "subiect": "E_c_matematica_M_pedagogic_2026_var_04_LRO.pdf",
+   "barem": "E_c_matematica_M_pedagogic_2026_bar_04_LRO.pdf",
+   "examen": "R4-BAC-MAT",
+   "intrati": 1,
+   "motive": {},
+   "extractor": "propriu"
+  },
+  {
+   "subiect": "E_c_matematica_M_st-nat_2026_var_04_LRO.pdf",
+   "barem": "E_c_matematica_M_st-nat_2026_bar_04_LRO.pdf",
+   "examen": "R4-BAC-MAT",
+   "intrati": 1,
+   "motive": {},
+   "extractor": "propriu"
+  },
+  {
+   "subiect": "E_c_matematica_M_st-nat_2026_var_05_LRO.pdf",
+   "barem": "E_c_matematica_M_st-nat_2026_bar_05_LRO.pdf",
+   "examen": "R4-BAC-MAT",
+   "intrati": 1,
+   "motive": {},
+   "extractor": "propriu"
+  },
+  {
+   "subiect": "E_c_matematica_M_tehnologic_2026_var_04_LRO.pdf",
+   "barem": "E_c_matematica_M_tehnologic_2026_bar_04_LRO.pdf",
+   "examen": "R4-BAC-MAT",
+   "intrati": 1,
+   "motive": {},
+   "extractor": "propriu"
+  },
+  {
+   "subiect": "E_c_matematica_M_tehnologic_2026_var_05_LRO.pdf",
+   "barem": "E_c_matematica_M_tehnologic_2026_bar_05_LRO.pdf",
+   "examen": "R4-BAC-MAT",
+   "intrati": 1,
+   "motive": {},
+   "extractor": "propriu"
+  },
+  {
+   "subiect": "E_c_istorie_2026_var_model.pdf",
+   "barem": "E_c_istorie_2026_bar_model.pdf",
+   "examen": "R4-BAC-MAT",
+   "intrati": 1,
+   "motive": {},
+   "extractor": "propriu"
+  },
+  {
+   "subiect": "E_c_matematica_M_mate-info_2026_var_model.pdf",
+   "barem": "E_c_matematica_M_mate-info_2026_bar_model.pdf",
+   "examen": "R4-BAC-MAT",
+   "intrati": 1,
+   "motive": {},
+   "extractor": "propriu"
+  },
+  {
+   "subiect": "E_c_matematica_M_pedagogic_2026_var_model.pdf",
+   "barem": "E_c_matematica_M_pedagogic_2026_bar_model.pdf",
+   "examen": "R4-BAC-MAT",
+   "intrati": 1,
+   "motive": {},
+   "extractor": "propriu"
+  },
+  {
+   "subiect": "E_c_matematica_M_st-nat_2026_var_model.pdf",
+   "barem": "E_c_matematica_M_st-nat_2026_bar_model.pdf",
+   "examen": "R4-BAC-MAT",
+   "intrati": 1,
+   "motive": {},
+   "extractor": "propriu"
+  },
+  {
+   "subiect": "E_c_matematica_M_tehnologic_2026_var_model.pdf",
+   "barem": "E_c_matematica_M_tehnologic_2026_bar_model.pdf",
+   "examen": "R4-BAC-MAT",
+   "intrati": 1,
+   "motive": {},
+   "extractor": "propriu"
+  },
+  {
+   "subiect": "E_c_istorie_2026_var_simulare_LRO.pdf",
+   "barem": "E_c_istorie_2026_bar_simulare_LRO.pdf",
+   "examen": "R4-BAC-MAT",
+   "intrati": 1,
+   "motive": {},
+   "extractor": "propriu"
+  },
+  {
+   "subiect": "E_c_matematica_M_mate-info_2026_var_simulare_LRO.pdf",
+   "barem": "E_c_matematica_M_mate-info_2026_bar_simulare_LRO.pdf",
+   "examen": "R4-BAC-MAT",
+   "intrati": 1,
+   "motive": {},
+   "extractor": "propriu"
+  },
+  {
+   "subiect": "E_c_matematica_M_pedagogic_2026_var_simulare_LRO.pdf",
+   "barem": "E_c_matematica_M_pedagogic_2026_bar_simulare_LRO.pdf",
+   "examen": "R4-BAC-MAT",
+   "intrati": 1,
+   "motive": {},
+   "extractor": "propriu"
+  },
+  {
+   "subiect": "E_c_matematica_M_st-nat_2026_var_simulare_LRO.pdf",
+   "barem": "E_c_matematica_M_st-nat_2026_bar_simulare_LRO.pdf",
+   "examen": "R4-BAC-MAT",
+   "intrati": 1,
+   "motive": {},
+   "extractor": "propriu"
+  },
+  {
+   "subiect": "E_c_matematica_M_tehnologic_2026_var_simulare_LRO.pdf",
+   "barem": "E_c_matematica_M_tehnologic_2026_bar_simulare_LRO.pdf",
+   "examen": "R4-BAC-MAT",
+   "intrati": 1,
+   "motive": {},
+   "extractor": "propriu"
+  },
+  {
+   "subiect": "E_a_romana_real_tehn_2026_var_01.pdf",
+   "barem": "E_a_romana_real_tehn_2026_bar_01.pdf",
+   "examen": "R4-BAC-RO",
+   "intrati": 1,
+   "motive": {},
+   "extractor": "propriu"
+  },
+  {
+   "subiect": "E_a_romana_real_tehn_2026_var_04.pdf",
+   "barem": "E_a_romana_real_tehn_2026_bar_04.pdf",
+   "examen": "R4-BAC-RO",
+   "intrati": 1,
+   "motive": {},
+   "extractor": "propriu"
+  },
+  {
+   "subiect": "E_a_romana_uman_ped_2026_var_04.pdf",
+   "barem": "E_a_romana_uman_ped_2026_bar_04.pdf",
+   "examen": "R4-BAC-RO",
+   "intrati": 1,
+   "motive": {},
+   "extractor": "propriu"
+  },
+  {
+   "subiect": "E_a_romana_real_tehn_2026_var_model.pdf",
+   "barem": "E_a_romana_real_tehn_2026_bar_model.pdf",
+   "examen": "R4-BAC-RO",
+   "intrati": 1,
+   "motive": {},
+   "extractor": "propriu"
+  },
+  {
+   "subiect": "E_a_romana_uman_ped_2026_var_model.pdf",
+   "barem": "E_a_romana_uman_ped_2026_bar_model.pdf",
+   "examen": "R4-BAC-RO",
+   "intrati": 1,
+   "motive": {},
+   "extractor": "propriu"
+  },
+  {
+   "subiect": "E_a_romana_real_tehn_2026_var_simulare.pdf",
+   "barem": "E_a_romana_real_tehn_2026_bar_simulare.pdf",
+   "examen": "R4-BAC-RO",
+   "intrati": 1,
+   "motive": {},
+   "extractor": "propriu"
+  },
+  {
+   "subiect": "E_a_romana_uman_ped_2026_var_simulare.pdf",
+   "barem": "E_a_romana_uman_ped_2026_bar_simulare.pdf",
+   "examen": "R4-BAC-RO",
+   "intrati": 1,
+   "motive": {},
+   "extractor": "propriu"
+  },
+  {
+   "subiect": "ENVIII_Matematica_2026_Var_01_LRO.pdf",
+   "barem": "ENVIII_Matematica_2026_Bar_01_LRO.pdf",
+   "examen": "R4-EN-MAT",
+   "intrati": 6,
+   "motive": {
+    "litera din barem lipsește sau nu e una singură": 5,
+    "nu are toate cele patru variante": 1
+   },
+   "extractor": "propriu"
+  },
+  {
+   "subiect": "ENVIII_Matematica_2026_Var_05_LRO.pdf",
+   "barem": "ENVIII_Matematica_2026_Bar_05_LRO.pdf",
+   "examen": "R4-EN-MAT",
+   "intrati": 6,
+   "motive": {
+    "litera din barem lipsește sau nu e una singură": 5,
+    "nu are toate cele patru variante": 1
+   },
+   "extractor": "propriu"
+  },
+  {
+   "subiect": "EN_VIII_2026_Matematica_var_model.pdf",
+   "barem": "EN_VIII_2026_Matematica_bar_model.pdf",
+   "examen": "R4-EN-MAT",
+   "intrati": 0,
+   "motive": {
+    "variantă goală (probabil formulă sau desen)": 10,
+    "litera din barem lipsește sau nu e una singură": 1,
+    "nu are toate cele patru variante": 1
+   },
+   "extractor": "propriu"
+  },
+  {
+   "subiect": "EN_VIII_Matematica_2026_Var_Simulare_2_LRO.pdf",
+   "barem": "EN_VIII_Matematica_2026_Bar_Simulare_2_LRO.pdf",
+   "examen": "R4-EN-MAT",
+   "intrati": 0,
+   "motive": {
+    "variantă goală (probabil formulă sau desen)": 9,
+    "variante identice după tăiere": 1,
+    "litera din barem lipsește sau nu e una singură": 1,
+    "nu are toate cele patru variante": 1
+   },
+   "extractor": "propriu"
+  },
+  {
+   "subiect": "ENVIII_Matematica_2026_Var_Simulare_LRO.pdf",
+   "barem": "ENVIII_Matematica_2026_Bar_Simulare_LRO.pdf",
+   "examen": "R4-EN-MAT",
+   "intrati": 0,
+   "motive": {
+    "variantă goală (probabil formulă sau desen)": 10,
+    "litera din barem lipsește sau nu e una singură": 1,
+    "nu are toate cele patru variante": 1
+   },
+   "extractor": "propriu"
+  },
+  {
+   "subiect": "EN_VIII_2026_Limba_si_literatura_romana_var_03.pdf",
+   "barem": "EN_VIII_2026_limba_si_literatura_romana_bar_03.pdf",
+   "examen": "R4-EN-RO",
+   "intrati": 0,
+   "motive": {},
+   "extractor": "propriu"
+  },
+  {
+   "subiect": "EN_VIII_2026_Limba_si_literatura_romana_var_05.pdf",
+   "barem": "EN_VIII_2026_limba_si_literatura_romana_bar_05.pdf",
+   "examen": "R4-EN-RO",
+   "intrati": 0,
+   "motive": {},
+   "extractor": "propriu"
+  },
+  {
+   "subiect": "EN_VIII_2026_limba_si_literatura_romana_var_model.pdf",
+   "barem": "EN_VIII_2026_limba_si_literatura_romana_bar_model.pdf",
+   "examen": "R4-EN-RO",
+   "intrati": 0,
+   "motive": {},
+   "extractor": "propriu"
+  },
+  {
+   "subiect": "EN_VIII_2026_Limba_si_literatura_romana_var_simulare.pdf",
+   "barem": "EN_VIII_2026_Limba_si_literatura_romana_bar_simulare.pdf",
+   "examen": "R4-EN-RO",
+   "intrati": 0,
+   "motive": {},
+   "extractor": "propriu"
+  },
+  {
+   "subiect": "EN_VIII_2026_Limba_si_literatura_romana_var_simulare_2.pdf",
+   "barem": "EN_VIII_2026_limba_si_literatura_romana_bar_simulare_2.pdf",
+   "examen": "R4-EN-RO",
+   "intrati": 0,
+   "motive": {},
+   "extractor": "propriu"
+  }
+ ]
+}
