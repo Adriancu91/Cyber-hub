@@ -1,1 +1,1 @@
-liber · terminat 2026-12-24 05:50 · următorul pas: niciunul (GATA, proba-d predată; aștept o notă a centrului)
+ocupat · început 2026-12-24 06:16 · sarcina: proba D2 (încă 4 semințe la (a) și (b), runda a doua) · estimat gata: 12:45
