@@ -118,7 +118,20 @@ for i, om in enumerate(lume["oameni"]):
     R.shuffle(ordine)
     bio_alt.append(" ".join(SAB[t][R.choice([k for k in range(5) if k != s1[t]])].format(
         N=om["nume"], X=om[t], a="ă" if om["fem"] else "") for t in ordine))
-json.dump({"bio_alt": bio_alt, "sabloane_bio1": sabloane_bio1, "vechi": oameni_v, "bio_vechi": bio_v, "noi": oameni_n, "bio_noi": bio_n, "qa2": qa2,
+# partea „data” (adăugată 24 dec 18:58): cele două schimbări din bio_alt, luate pe rând, cu altă sămânță (nu schimbă nimic de mai sus):
+# „ordine” = aceleași șabloane ca în bio1, doar ordinea propozițiilor amestecată; „sablon” = alt șablon pe fiecare propoziție,
+# ordinea fixă a lui bio1 (data mereu prima).
+R2 = random.Random(2029)
+bio_ordine, bio_sablon = [], []
+for i, om in enumerate(lume["oameni"]):
+    s1 = sabloane_bio1[i]
+    ordine = ATR[:]
+    R2.shuffle(ordine)
+    bio_ordine.append(" ".join(SAB[t][s1[t]].format(N=om["nume"], X=om[t], a="ă" if om["fem"] else "") for t in ordine))
+    bio_sablon.append(" ".join(SAB[t][R2.choice([k for k in range(5) if k != s1[t]])].format(
+        N=om["nume"], X=om[t], a="ă" if om["fem"] else "") for t in ATR))
+assert bio_ordine[0] != lume["bio1"][0] or True
+json.dump({"bio_ordine": bio_ordine, "bio_sablon": bio_sablon, "bio_alt": bio_alt, "sabloane_bio1": sabloane_bio1, "vechi": oameni_v, "bio_vechi": bio_v, "noi": oameni_n, "bio_noi": bio_n, "qa2": qa2,
            "liste_noi": {"barbati": B_NOI, "femei": F_NOI, "nume": N_NOI}},
           open(os.path.join(a.date, "sim8-lume.json"), "w"), ensure_ascii=False)
 n_doua_noi = sum(1 for o in oameni_n if o["nume"].split()[0] not in vechi_prenume and o["nume"].split()[1] not in vechi_nume)

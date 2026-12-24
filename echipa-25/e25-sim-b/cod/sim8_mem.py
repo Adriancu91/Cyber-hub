@@ -6,6 +6,7 @@
 #   m4   (doar (c)) memoria 1× + primii 6.600 de oameni „noi” (4×);  m16: + toți cei 33.000 (16×)
 #   f2   faptele oamenilor de probă și de reglaj în memorie în altă formulare (alt șablon pe fiecare propoziție, ordinea amestecată)
 #   q2   întrebările formulate altfel (șabloanele noi din sim8_lume.py), memoria 1×
+#   o2   ca f2, dar doar ordinea amestecată (aceleași șabloane ca bio1);  s2: ca f2, dar doar alt șablon (ordinea fixă)
 #   tab  memoria numărată (tabelul MEMNUMv1 al lui e25-memoria, oracolul Python) din același text ca memoria 1×
 #   python3 sim8_mem.py --brat c --samanta 1 --model /home/claude/sim8-date/model-c1.pt --parti m1,v,m4,m16,f2,q2,tab
 import argparse, json, os, sys, time
@@ -414,6 +415,13 @@ if "f2" in parti:
     parte_vecini("f2", Mf, QA1, extra={"oameni_in_memorie": 2200,
                                        "memorie": "la proba si reglaj: alt sablon pe fiecare propozitie + ordinea amestecata"})
     del Mf
+for parte, cheie_bio, descr in (("o2", "bio_ordine", "aceleasi sabloane ca bio1, ordinea amestecata"),
+                                ("s2", "bio_sablon", "alt sablon pe fiecare propozitie, ordinea fixa (data prima)")):
+    if parte in parti:   # partea (4): care din cele două schimbări din f2 face să iasă data
+        alt = set(lume["proba"]) | set(lume["reglaj"])
+        Mx = fa_memoria(texte_1x(lambda i: s8[cheie_bio][i] if i in alt else lume["bio1"][i]))
+        parte_vecini(parte, Mx, QA1, extra={"oameni_in_memorie": 2200, "memorie": "la proba si reglaj: " + descr})
+        del Mx
 if "tab" in parti:
     t1 = time.time()
     tb = Numarata(tx1)

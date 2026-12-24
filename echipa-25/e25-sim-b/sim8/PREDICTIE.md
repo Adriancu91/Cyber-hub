@@ -70,6 +70,13 @@ s-a născut {N}” nota e ~0, la celelalte tot mică (< 5 %).
   amestecată. Pragul și predicția rămân cum sunt scrise mai sus.
 - Oamenii „vechi” ai martorului sunt **4.280** (nu 4.200: listele vechi dau 6.480 de nume), deci martorul e **~2,9×** (6.480 de oameni).
 
+## Adaos la (4), 2026-12-24 18:58 — după ce am văzut cifrele lui c1 (m1, q2, m4, m16, v, f2, tab), înaintea rulărilor noi
+Văzut la c1: cu faptele în altă formulare (f2), data nașterii iese la **41,9 %** (la memoria obișnuită 0,2 %). În `bio1` ordinea
+propozițiilor e fixă și **data e mereu prima propoziție**; f2 schimbă două lucruri deodată (șablonul și ordinea). Ca să știu care din
+ele contează, adaug două memorii (fără prag; parametrii tot pe reglaj): **o2** = aceleași șabloane ca `bio1`, doar ordinea amestecată;
+**s2** = alt șablon pe fiecare propoziție, ordinea fixă (data tot prima). **Ce cred:** ordinea e cauza — o2: data ≈ 35–45 %;
+s2: data ≈ 0–2 %. (Dacă iese invers, explicația mea cu „prima propoziție” e greșită și o scriu așa.) Pragurile de mai sus nu se schimbă.
+
 ## Ce nu va spune proba
 Nimic despre Kronos, despre placă sau despre faptele din Wikipedia; o lume inventată cu 6 atribute fixe și numele întreg în fiecare
 propoziție; un model de ~3,6 mil. de parametri; un singur fel de cheie. Memoriile de 4× și 16× au vecini greșiți **făcuți** de noi, nu

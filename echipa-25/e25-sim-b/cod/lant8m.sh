@@ -8,7 +8,7 @@ urca() { ( cd ../../.. && for i in 1 2 3; do git add echipa-25/e25-sim-b/rezulta
 for br in ${BRATE:-c1 c2 c3 c4 a1 a2 a3 a4}; do
   b=${br:0:1}; s=${br:1:1}; o=$([ $b = a ] && echo b$s || echo c$s)
   while [ ! -f $R/$br.json ] || [ ! -f $D/model-$br.pt ]; do sleep 30; done
-  if [ $b = c ]; then BUC="m1,q2 m4,m16 v,f2,tab"; ULT=tab; else BUC="m1,q2 f2,tab"; ULT=tab; fi
+  if [ $b = c ]; then BUC="m1,q2 m4,m16 v,f2,tab o2,s2"; else BUC="m1,q2 f2,tab o2,s2"; fi
   # două procese pe 2 fire se încurcă rău: antrenarea în curs stă pe loc cât rulează memoria (bugetul e în pași; doar ora se schimbă)
   for i in $(seq 40); do pgrep -f "python3 sim7_antr.py" >/dev/null && break; [ -f $D/lant8-gata ] && break; sleep 15; done
   for buc in $BUC; do
