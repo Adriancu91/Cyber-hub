@@ -24,11 +24,13 @@ PAGE = os.environ.get("TELECOMANDA_PAGINA") or os.path.join(HERE, "..", "pagina"
 def headers(body):
     scripts = re.findall(rb"<script>(.*?)</script>", body, re.S)
     marks = " ".join("'sha256-" + base64.b64encode(hashlib.sha256(s).digest()).decode() + "'" for s in scripts)
+    # The page's own clock for a hidden tab (../predare/T1b-laborator-tuf.md); TELECOMANDA_FARA_FIR=1: a relay without it.
+    worker = "" if os.environ.get("TELECOMANDA_FARA_FIR") else " worker-src blob:;"
     return ("HTTP/1.1 200 OK\r\nContent-Type: text/html; charset=utf-8\r\n"
             f"Content-Length: {len(body)}\r\nCache-Control: no-store\r\nX-Frame-Options: DENY\r\n"
             "Referrer-Policy: no-referrer\r\n"
             f"Content-Security-Policy: default-src 'none'; script-src {marks}; style-src 'unsafe-inline'; "
-            "connect-src 'self' ws: wss:; img-src 'self' data:; manifest-src data:; base-uri 'none'; form-action 'none'; "
+            f"connect-src 'self' ws: wss:; img-src 'self' data:; manifest-src data:;{worker} base-uri 'none'; form-action 'none'; "
             "frame-ancestors 'none'\r\nConnection: close\r\n\r\n").encode()
 
 

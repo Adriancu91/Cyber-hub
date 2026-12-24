@@ -118,6 +118,9 @@ Pagina trimite cel mult 60 de mișcări pe secundă; schimbările de butoane ple
 - **Ce era apăsat se ridică** la `sus`, la orice ieșire din `MOD control` și la capătul sesiunii, oricum s-ar termina.
 - Pagina se uită separat la fiecare cuvânt din `SAL `: `mouse` (altfel `atingere`), `rotita`, `taste` (altfel `tasta`), `text`.
 
+- **[T1-b] Un text mai lung de 200 de semne** pleacă bucată cu bucată: după fiecare `t`, pagina trimite `viu <n>` și așteaptă `VIU <n>` înainte de bucata următoare; ce se apasă între timp așteaptă la rând. Merge fiindcă OS-ul face rândurile în ordine și răspunde la `viu` abia după ele.
+- **[T1-b] `TXT REFUZAT: coada tastaturii e plina`** (forma e fixă) = programul din OS nu mai ia taste; din rândul acela a intrat doar începutul. Pagina se oprește: nu mai trimite nici restul textului, nici tastele apăsate după el (un `Enter` ar porni o comandă scrisă pe jumătate), și spune câte semne au intrat.
+
 **[T2-b] Un OS care știe mai puțin** (nimic nu se pierde pe tăcute; toate sunt adaosuri, o pagină sau un OS fără ele merg ca înainte):
 - **`NUT <n> <cod> <modificatori>`** (OS → pagină): pentru tasta din rândul `k` cu numărul `n` OS-ul nu are nimic. Se trimite la apăsare, nu la repetare și nu la ridicare. Pagina o spune o dată pe sesiune pentru fiecare tastă și stinge butonul ei; o tastă învățată mai târziu de OS nu cere nimic nou în pagină. `Shift` și `Ctrl` singure nu primesc `NUT `.
 - **`dreapta`** în `SAL ` = programele din OS primesc și clicul din dreapta și din mijloc. Fără el, pagina trimite rândurile `m` la fel, dar spune o dată că doar clicul din stânga face ceva. Fără `rotita` nu pleacă niciun `r`, iar pagina o spune.
@@ -135,6 +138,7 @@ Pagina trimite cel mult 60 de mișcări pe secundă; schimbările de butoane ple
   - **[T0-d]** O pagină ascunsă (alt tab, telefon blocat) nu desenează, deci nu confirmă: OS-ul se oprește singur după 2 cadre.
 - `ritm <cadre pe secundă> <octeți pe cadru>` — cât cere pagina. Implicit `ritm 15 65536`; `0` la octeți = fără limită. Un cadru trece peste limită cu cel mult o placă (12 295 de octeți).
 - Plafonul OS-ului cât lucrează placa e mereu mai tare decât cererea paginii (**[T6]** regula întreagă: §12).
+- **[T1-b]** Dacă ecranul își schimbă mărimea în mijlocul sesiunii: codor nou, cadru întreg, numerele de la 1. Un `primit` pentru un cadru de dinainte poate veni după aceea: OS-ul ia cel mult numărul ultimului cadru trimis, altfel frâna s-ar bloca. Și `Input` se face din nou, cu mărimea nouă, după `release()`.
 - `cadru-intreg` — pagina și-a pierdut copia. `verifica` și răspunsul `HSH ` rămân ca azi. **[T0-d]** Cu `CEC3`, `HSH ` duce numărul ultimului cadru trimis și suma ecranului pe care pagina trebuie să-l aibă după el, și când bugetul l-a tăiat (`Encoder::sent`).
 
 ## 6. Semnul de viață și reluarea
@@ -144,6 +148,7 @@ Pagina trimite cel mult 60 de mișcări pe secundă; schimbările de butoane ple
 - După reluare: salutul din nou, apoi cadru întreg.
 - **[T1]** Pagina **nu** reia singură după o cheie greșită, un `REFUZAT` la salut, un record stricat sau „Închide”: acolo hotărăște omul. Controlul nu se reia niciodată singur: orice sesiune nouă începe cu `MOD vedere`.
 - **[T5]** `TXT OPRIT: <de ce>`, apoi sesiunea închisă = cineva a oprit legătura de la calculator. Pagina arată de ce și **nu** mai reia singură. Orice alt sfârșit e o legătură căzută, pe care pagina o reia.
+- **[T1-b]** Navigatoarele trezesc o filă ascunsă o dată pe minut, deci semnul de viață ar lipsi și OS-ul ar închide. Pagina îl bate atunci de pe un fir separat, cel mult 10 minute (mai mult doar cât merge un fișier); apoi trimite `gata` și închide ea. Pentru OS nu e nimic nou.
 - **[T1]** Cele 30 s ale OS-ului contează: cât el ține sesiunea unui telefon dispărut, releul refuză telefonul care revine.
 
 ## 7. Modul și locul cheii

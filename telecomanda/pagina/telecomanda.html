@@ -103,9 +103,12 @@
   /* A finger instead of a mouse. */
   body.deget { padding: env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left); }
   body.deget #lipite, body.deget #taste, body:not(.deget) #ajutor { display: none; }
-  /* One line, always as tall: else the picture would jump under the finger when a figure appears. */
-  body.deget header { flex-wrap: nowrap; white-space: nowrap; }
+  /* One line, always as tall: else the picture would jump under the finger, or under the mouse in a narrow window, when the
+     words change. */
+  body.deget header, body.legat header { flex-wrap: nowrap; white-space: nowrap; }
+  body.legat #stare { min-width: 0; overflow: hidden; text-overflow: ellipsis; }
   body.deget.legat header b { display: none; }
+  @media (max-width: 559px) { body.legat header b, body.legat #cifre { display: none; } }
   body.deget #stare { order: -1; flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; }
   @media (max-width: 559px) {
     body.deget #cifre { display: none; }
@@ -1047,6 +1050,7 @@ const Ecran = (() => {
       this.cerut = false;     // a whole frame was asked for and has not come yet
       this.n = 0;             // the number of the last row of mouse / keys
       this.retinute = null;   // these rows, while they wait for a text to reach the OS (then it is pasted, then they go)
+      this.lung = null;       // a long text that goes piece by piece (`pompa`); what comes after it waits in `retinute`
       this.schimb = new Schimb(this);
       this.pereche = null;    // {nume, cifre(4 digits), mesaj(words)}: this session only pairs the device (section 13)
       this.incape = Schimb.TEXT; // the longest text for the OS's clipboard, until it says less
@@ -1253,7 +1257,7 @@ if (typeof document !== "undefined") (() => {
   let control = false;       // the OS does what the mouse and the keys here say
   // Numbers for the header and for the test (`window.cifre`): never the key, never what is on the screen.
   const cifre = window.cifre = { cadre: [], octeti: [], cost: [], clic: [], taste: [], miscari: [], verificat: [], nou: null, legari: 0, cazut: [], reluat: [],
-    schimb: [], copiat: [], buget: 65536, fereastra: 0, dus: [], lista: "", placa: [], poze: [], nestiute: [] };
+    schimb: [], copiat: [], buget: 65536, fereastra: 0, dus: [], texte: [], lista: "", placa: [], poze: [], nestiute: [] };
   const tine = (lista, v) => { lista.push(v); if (lista.length > 4000) lista.shift(); };
 
   function stare(text, fel) {
@@ -1372,6 +1376,7 @@ if (typeof document !== "undefined") (() => {
     const t = performance.now();
     const p = $("panza");
     if (!imagine || imagine.data.buffer !== c.px.buffer) {
+      if (imagine && (p.width !== c.w || p.height !== c.h)) atins = clicDinainte = null; // places of another screen
       p.width = c.w;
       p.height = c.h;
       imagine = new ImageData(new Uint8ClampedArray(c.px.buffer), c.w, c.h);
@@ -1588,6 +1593,7 @@ if (typeof document !== "undefined") (() => {
   // Back to the page with the key.
   function inapoi() {
     vreau = false;
+    pierdut = "";
     cuControl(false);
     clearTimeout(ceasReluare);
     ceasReluare = 0;
@@ -1602,8 +1608,41 @@ if (typeof document !== "undefined") (() => {
     treazEcran(false);
   }
 
+  // How long the page was not seen, when that is why the link ended (step T1-b): browsers wake a hidden tab once a minute,
+  // or not at all, while the OS closes after 30 s without a word. 0 = not that.
+  let ascunsDe = 0, ascunsPana = 0;
+  function ascunsa() {
+    const pana = document.hidden ? performance.now() : ascunsPana;
+    return ascunsDe && performance.now() - pana < 3000 && pana - ascunsDe > 25000 ? pana - ascunsDe : 0;
+  }
+  // Browsers do not slow down the clock of a separate thread (HTML "Web workers"), so while the tab is hidden the sign of
+  // life goes at its beat. Not for ever: a forgotten tab would keep the place of another device, and the control.
+  // Where the relay's headers allow no worker, the page is only as before.
+  const ASCUNS_MAX = 10 * 60000;
+  let fir = null;
+  function tineAscuns() {
+    if (fir) fir.terminate();
+    fir = null;
+    if (!document.hidden || !ses || ses.stare !== "sesiune") return;
+    try {
+      const url = URL.createObjectURL(new Blob(["setInterval(() => postMessage(0), 5000)"], { type: "text/javascript" }));
+      fir = new Worker(url);
+      URL.revokeObjectURL(url);
+    } catch (e) { return; /* not allowed */ }
+    fir.onerror = (e) => e.preventDefault();
+    fir.onmessage = () => {
+      if (!document.hidden || !ses || ses.stare !== "sesiune") return tineAscuns();
+      if (performance.now() - ascunsDe < ASCUNS_MAX || schimba()) return secunda();
+      ses.rand("gata");      // so that the OS and the relay are free at once
+      ses.inchide("pagina a stat ascunsă");
+    };
+  }
+  let pierdut = "";          // the control went with the link: what to say when the link is back
+
   // The link ended. A wrong key or `Închide` ends there; anything else is taken up again, the last picture stays, dimmed.
   function cazut(why, definitiv) {
+    const ascuns = ascunsa();
+    if (control) pierdut = ascuns ? "controlul s-a încheiat cât pagina a stat ascunsă; îl ceri din nou de la „Comenzi”" : "controlul s-a încheiat odată cu legătura; îl ceri din nou de la „Comenzi”";
     cuControl(false);
     // Only what was connected once is taken up again; a first try that fails says why and stops.
     if (!vreau || !afost || definitiv) {
@@ -1615,7 +1654,7 @@ if (typeof document !== "undefined") (() => {
     if (deCand && acum - deCand > 10000) incercari = 0; // it had held for a while: start from the short pause
     if (deCand) {
       cifre.cazut.push(acum);
-      mesaj(/^mă leg/.test(why) ? why : "legătura a căzut: " + why);
+      mesaj(/^mă leg/.test(why) ? why : ascuns ? "legătura s-a închis cât pagina a stat ascunsă" : "legătura a căzut: " + why);
     }
     deCand = 0;
     $("panza").classList.add("vechi");
@@ -1682,6 +1721,8 @@ if (typeof document !== "undefined") (() => {
           deCand = performance.now();
           $("b-reia").hidden = true;
           stare(VEDERE, "bine");
+          if (pierdut) anunta(pierdut);
+          pierdut = "";
           if (doar) treazEcran(true);
           // No answer to the greeting in 3 s: an OS from before, the page stays on its frames and rows.
           setTimeout(() => {
@@ -1691,6 +1732,7 @@ if (typeof document !== "undefined") (() => {
             }
           }, 3000);
         }
+        if (/^REFUZAT: coada tastaturii e plina/.test(t)) tastaturaPlina();
         if (/^CONTROL OK/.test(t)) cuControl(true);
         if (/^VEDERE|^CONTROL OPRIT/.test(t)) {
           cuControl(false);
@@ -1746,7 +1788,7 @@ if (typeof document !== "undefined") (() => {
         mesaj(ok ? `cadrul ${n}: copia e identică cu ecranul OS-ului` : `cadrul ${n}: copia DIFERĂ`);
       },
       copiere: (t) => mesaj("memoria de copiere a OS-ului: " + t),
-      viu: raspunsViu,
+      viu: (n) => bucataScrisa(n) || raspunsViu(n),
       legari: listaLegari,
       placa: aratPlaca,
       eroare: (e) => mesaj("eroare: " + e),
@@ -1957,7 +1999,8 @@ if (typeof document !== "undefined") (() => {
     if (!da) {
       $("dosar").hidden = true;
       if (ses) {
-        ses.retinute = null;
+        if (ses.lung) mesaj(`textul s-a oprit odată cu controlul, după ${ses.lung.facut} de semne`);
+        ses.retinute = ses.lung = null;
         ses.schimb.opreste("controlul s-a încheiat");
       }
     }
@@ -2518,7 +2561,67 @@ if (typeof document !== "undefined") (() => {
       const i = randuri.findIndex((r) => new RegExp(`^k \\d+ ${stare} (KeyV|Insert) `).test(r));
       if (i >= 0) randuri.splice(i, 1);
     }
-    for (const r of randuri) s.rand(r);
+    pompa(s, randuri);
+  }
+
+  // ----- A long text (step T1-b) -----
+  // The OS writes a text letter by letter in the queue of its keyboard. When the program there takes no more keys, the row
+  // stops half way; the rows after it must not come then, else the text would have holes in it, and an `Enter` typed after
+  // it would send half of a command. So a piece goes only after the OS is done with the one before: the answer to a `viu`
+  // sent behind it says so (rows are done in order, PROTOCOL.md section 4).
+  const BUCATA = 200;        // characters in a row
+  let semnLung = 1e9;        // the numbers of these `viu`: apart from those of the link's sign of life
+
+  const semneIn = (rand) => (rand.startsWith("t ") ? Array.from(rand.slice(rand.indexOf(" ", 2) + 1)).length : 0);
+
+  // Sends the rows in order, and stops behind each piece of a long text. `s.retinute` stays until the last piece is done.
+  function pompa(s, randuri) {
+    const total = randuri.reduce((n, r) => n + semneIn(r), 0);
+    if (total <= BUCATA && !s.lung) {
+      for (const r of randuri) s.rand(r);
+      return;
+    }
+    s.retinute = randuri;
+    if (!s.lung) s.lung = { facut: 0, pe_drum: 0, semn: 0, intreg: 0 };
+    impinge(s);
+  }
+
+  function impinge(s) {
+    const l = s.lung;
+    while (s.retinute.length) {
+      const n = semneIn(s.retinute[0]);
+      if (l.pe_drum && (!n || l.pe_drum + n > BUCATA)) break;
+      s.rand(s.retinute.shift());
+      l.pe_drum += n;
+    }
+    if (l.pe_drum) s.rand("viu " + (l.semn = ++semnLung));
+    else {
+      s.lung = s.retinute = null;
+      tine(cifre.texte, [true, l.facut]);
+    }
+  }
+
+  function bucataScrisa(n) {
+    const l = ses && ses.lung;
+    if (!l || l.semn !== n) return false;
+    l.facut += l.pe_drum;
+    l.pe_drum = 0;
+    impinge(ses);
+    return true;
+  }
+
+  // The queue of the OS's keyboard is full: of the last piece only a part is written. Nothing of what comes after goes any
+  // more, but what was pressed is let go, and the mouse is where it is.
+  function tastaturaPlina() {
+    const l = ses.lung;
+    golesteScris();
+    if (!l) return anunta("programul din OS nu mai ia taste: ce ai scris acum n-a intrat tot", true);
+    const restul = ses.retinute.reduce((n, r) => n + semneIn(r), 0), tot = l.facut + l.pe_drum + restul;
+    const pleaca = ses.retinute.filter((r) => !/^(t \d+ |k \d+ 1 )/.test(r));
+    ses.lung = ses.retinute = null;
+    for (const r of pleaca) ses.rand(r);
+    tine(cifre.texte, [false, l.facut]);
+    anunta(`textul s-a oprit: programul din OS nu mai ia taste. Au intrat ${l.facut ? `primele ${l.facut}` : "cel mult " + l.pe_drum}${l.facut ? `, cel mult ${l.facut + l.pe_drum}` : ""} din ${tot} de semne`);
   }
 
   async function lipesteDeAici(t) {
@@ -2726,15 +2829,18 @@ if (typeof document !== "undefined") (() => {
     if (venit.includes("\n") || literele < dus.length || (b.length > 400 && venit[venit.length - 1] === " ")) golesteScris();
   }
 
-  // Text already put together, at most 200 characters in a row.
+  // Text already put together, at most 200 characters in a row; a longer one goes piece by piece.
   function trimiteText(t, lista) {
-    for (let i = 0; i < t.length; i += 200) {
-      const bucata = t.slice(i, i + 200).join("");
+    const lung = t.length > BUCATA && ses && ses.stie.has("text") && !ses.retinute;
+    if (lung) ses.retinute = [];
+    for (let i = 0; i < t.length; i += BUCATA) {
+      const bucata = t.slice(i, i + BUCATA).join("");
       if (ses && ses.stie.has("text")) {
         const n = ses.intrare("t", bucata);
         if (n && lista && control) asteapta.push([n, performance.now(), lista]);
       } else trimite("text " + bucata);
     }
+    if (lung) pompa(ses, ses.retinute);
   }
 
   let repetare = 0;          // the clock of a button held down
@@ -2798,6 +2904,11 @@ if (typeof document !== "undefined") (() => {
       if (document.body.classList.contains("plin")) plin(false);
       $("b-comenzi").focus();
       return;
+    }
+    // What is copied here cannot overtake the text under way, and the OS would paste something else.
+    if (ses.lung && !ev.repeat && poate("copiere") && ePaste(ev.code === "Insert" ? "Insert" : talmaceste(ev, mod).cod, mod)) {
+      ev.preventDefault();
+      return anunta("încă scriu textul dinainte; lipește din nou după ce se termină");
     }
     let cod = jos.get(ev.code), text = "";
     if (ev.repeat && !cod && cod !== "") return;
@@ -2979,7 +3090,12 @@ if (typeof document !== "undefined") (() => {
       if (!document.fullscreenElement && document.body.classList.contains("plin")) plin(false);
     });
     new ResizeObserver(altLoc).observe($("loc"));
-    document.addEventListener("visibilitychange", treaz);
+    document.addEventListener("visibilitychange", () => {
+      if (document.hidden) ascunsDe = performance.now();
+      else ascunsPana = performance.now();
+      tineAscuns();
+      treaz();
+    });
     window.addEventListener("online", treaz);
     setInterval(secunda, 1000);
     setInterval(masoara, 250);

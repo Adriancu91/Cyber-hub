@@ -5,7 +5,7 @@
 
 | Fișierul | Ce face |
 |---|---|
-| `src/main.rs` | sesiunea din partea OS-ului: salut, `CEC3` sau `CEC2` (`--vechi`), frâna, controlul cu parolă, rândurile de mouse / taste / text; o legătură lentă de probă (`--kib`, `--ms`); stricăciuni la cerere (`--pica`, `--ingheata`, `--pierde`, `--tremur`); de la T4 legătura lentă în ambele sensuri, `--repede`, `--plafon`, `--stie`, `--dosar`, `--copie`; de la T5 `--jurnal` (lista legărilor, cu `../legari`), `--semn`, `--opreste`; de la T6 `--placa` (o „antrenare” pe procesor, cu `../plafon`) |
+| `src/main.rs` | sesiunea din partea OS-ului: salut, `CEC3` sau `CEC2` (`--vechi`), frâna, controlul cu parolă, rândurile de mouse / taste / text; o legătură lentă de probă (`--kib`, `--ms`); stricăciuni la cerere (`--pica`, `--ingheata`, `--pierde`, `--tremur`); de la T4 legătura lentă în ambele sensuri, `--repede`, `--plafon`, `--stie`, `--dosar`, `--copie`; de la T5 `--jurnal` (lista legărilor, cu `../legari`), `--semn`, `--opreste`; de la T1-b `--marimi`, `--ia-taste`; de la T6 `--placa` (o „antrenare” pe procesor, cu `../plafon`) |
 | `src/antrenare.rs` | „antrenarea” de probă: un fir care face pași adevărați pe procesor și spune cât a ținut fiecare; un fișier îi spune când începe, cât e un pas și cât să-l strice, anume, fiecare cadru |
 | `src/bin/ab.rs` | cât costă codorul și criptarea o astfel de antrenare, pe calculatorul pe care rulează (blocuri A / B, ca la C-198 2.4) |
 | `src/dosar.rs` | dosarul și memoria de copiere ale OS-ului de probă, pentru `../schimb` |
@@ -19,6 +19,7 @@
 | `proba_t4.py` | proba T4: text copiat, fișiere, cadre după legătură |
 | `proba_t5.py` | proba T5: pagina pusă ca aplicație, „doar privesc”, lista legărilor, semnul |
 | `proba_t6.py` | proba T6: pagina cât lucrează placa |
+| `proba_t1b.py` | proba T1-b: fila ascunsă, într-o fereastră adevărată de Chromium; textul lung; ecranul care își schimbă mărimea |
 | `proba_azi.py` | proba T2-b: un OS care știe mai puțin (`--taste-azi`, `--memorie`, `--refuza`) și mărirea comodă pe telefon |
 | `proba_t5b.py` | proba T5-b: butoanele grele deoparte, modul scris mereu, trasul dincolo de margine, harta mică |
 | `src/perechi.rs`, `src/bin/patrat.rs` | aparatele și împerecherea OS-ului de probă, cu `../imperechere` (`--impereche`, `--aparate`, `--tastatura`, `--lucru`, `--grabit`); unealta care dă probelor cheile și pătratul |
@@ -37,10 +38,12 @@ python3 proba_t4.py                                              # ~4 minute; la
 python3 proba_t6.py                                              # ~6 minute
 python3 proba_azi.py                                             # ~1 minut
 python3 proba_t5b.py                                             # ~1 minut
+python3 proba_t1b.py                                             # ~2 minute
 python3 proba_imperechere.py                                     # ~2 minute
 pip install zxing-cpp numpy pillow && python3 proba_patrat.py    # câteva secunde; și proba dinainte îl cere
 ./target/release/ab                                              # ~30 de secunde, cu calculatorul liber
 xvfb-run -a -s "-screen 0 1280x1024x24" python3 proba_t5.py     # ~2 minute; cere Xvfb și Chromium-ul întreg
+xvfb-run -a python3 proba_t1b.py fundal --minute 8              # 8 minute; și 11; și fundal-fisiere --minute 13
 xvfb-run -a -s "-screen 0 1280x1024x24" python3 proba_t2.py navigator   # ~2 minute; cere și Xvfb, setxkbmap, libXtst
 ```
 
@@ -320,3 +323,22 @@ Predicțiile: `../predictii/T5b.md`. Mărirea cu două degete și plimbarea erau
 **Judecata, după regula scrisă înainte:** e gata de legat. **Neprobat aici:** un iPhone adevărat (camera, pictograma, copiatul codului), monitorul și tastatura OS-ului, strâmbătura unei fotografii adevărate (cea din B1 e făcută de program).
 **Proba probei:** pagina stricată în 5 feluri, biblioteca în 9: 13 prinse. Una scăpa (un număr scris „01” în fișier trecea drept 1; nu schimba niciun drept): proba o cere acum.
 **Știut:** dacă aplicația se redeschide în mai puțin de ~0,5 s după închidere, OS-ul de probă încă nu așteaptă la releu și prima încercare dă „releul nu răspunde”; a doua merge.
+
+## T1-b: fila ascunsă, textul lung, ecranul care își schimbă mărimea (24 dec 2026) — SIMULARE în cloud
+Predicțiile: `../predictii/T1b.md`. Pornite de la observațiile reviziei OS-ului (`echipa-25/e25-revizie-os/LEGARI-CITITE.md`, TC-1 și IN-1).
+| Nr. | Ce | A ieșit | |
+|---|---|---|---|
+| H1 | pagina de dinainte, ascunsă în spatele altei file | sesiunea și controlul pierdute la **81 s** (două rulări la fel); navigatorul trezește fila o dată la 60 s | predicția a greșit: spunea ~5 minute |
+| H7 | pagina nouă, ascunsă 8 minute | aceeași sesiune, controlul rămâne, imaginea imediat, copia identică | DA |
+| H8 | ascunsă 11 minute | închisă de pagină la 600 s, curat (`gata`) | DA |
+| H2 | întoarcerea după ce s-a închis | imaginea nouă în 0,2–0,3 s, copia identică; pagina spune mare că s-a încheiat controlul și de ce; nu-l reia singură | DA |
+| H3 | un fișier de 30 MB în fiecare sens, cu fila ascunsă, 100 KiB / s | întregi amândouă, 402 s și 430 s. Pagina de dinainte: 40 MB spre OS întregi, în 536 s; celălalt sens nu se terminase la 9 minute | DA |
+| H9 | releul fără `worker-src blob:` | ca înainte: pierdută la 81 s, apoi ca la H2; textul și mărimea merg la fel | DA |
+| H4 | 3 000 de semne într-un program care nu mai ia taste | înainte: 2 763 de semne, cu găuri, iar Enter-ul de după trecea. Acum: primele 760, fără găuri, fără Enter; pagina scrie „au intrat primele 600, cel mult 800 din 3000 de semne” | DA |
+| H5 | același text, într-un program care ia tot | întreg, în ordine: 0,15 s local, 1,3 s pe legătura lentă (înainte: sub 0,1 s) | DA |
+| H6 | 1920 × 1080 → 1280 × 720 → 2560 × 1440 în aceeași sesiune | copia identică; 60 de clicuri din 60 la pixelul cerut | DA, după o reparație |
+| V | T0-d (`--scurt`), T1–T6, T2 în fereastră adevărată, T5-b, împerecherea, decodorul | trec; C11 rămâne NU (6,4 cadre / s), știut | DA |
+
+**Ce n-a ieșit din prima:** H6 a scos la iveală o greșeală veche a paginii. Într-o fereastră îngustă (390 de pixeli), cu imaginea mărită, primul clic cădea la ~20 de pixeli alături: clicul schimba vorbele din antet, antetul scădea cu un rând și muta imaginea sub mouse. Cât e legată, pagina ține acum antetul pe un singur rând. Tot la proba dintâi, proba număra greșit și cele trei taste apăsate după text.
+**Proba probei:** pagina stricată în 6 feluri; toate prinse.
+**Neprobat aici:** iPhone-ul (Safari oprește de tot o filă ascunsă; acolo rămâne reluarea de la L4), Firefox, un OS adevărat.

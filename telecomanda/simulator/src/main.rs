@@ -72,6 +72,8 @@ struct Args {
     cut: Option<f64>,
     freeze: Option<f64>,
     lose: Option<u32>,
+    sizes: Vec<(f64, usize, usize)>,
+    takes: Option<(usize, Duration)>,
     report: Option<String>,
     devices: Option<String>,
     pair: Option<String>,
@@ -104,6 +106,20 @@ fn args() -> Res<Args> {
         cut: get("--pica").map(|v| v.parse()).transpose()?,
         freeze: get("--ingheata").map(|v| v.parse()).transpose()?,
         lose: get("--pierde").map(|v| v.parse()).transpose()?,
+        // `--marimi 3:1280x720,6:2560x1440`: the screen has another size from that second on.
+        sizes: get("--marimi").map_or(Ok(vec![]), |v| {
+            let one = |p: &str| {
+                let (at, size) = p.split_once(':')?;
+                let (w, h) = size.split_once('x')?;
+                Some((at.parse().ok()?, w.parse().ok()?, h.parse().ok()?))
+            };
+            v.split(',').map(|p| one(p).ok_or("--marimi S:LxI,...")).collect::<Result<_, _>>()
+        })?,
+        // `--ia-taste 300:2.5`: the program in the OS takes 300 keys, then none for 2.5 seconds, then all.
+        takes: get("--ia-taste").map(|v| {
+            let (keys, pause) = v.split_once(':').ok_or("--ia-taste N:S")?;
+            Ok::<_, Box<dyn std::error::Error>>((keys.parse()?, Duration::from_secs_f64(pause.parse()?)))
+        }).transpose()?,
         old: all.iter().any(|a| a == "--vechi"),
         report: get("--raport"),
         journal: get("--jurnal"),
@@ -116,6 +132,43 @@ fn args() -> Res<Args> {
         hurry: get("--grabit").map_or(Ok(1), |v| v.parse())?,
         work: get("--lucru"),
     })
+}
+
+/// The OS's queue of keys, and a program that stops taking them for a while. As in the OS (`echipa-25/e25-integrator`,
+/// `telecomanda/intrari`): a full queue is waited for one second, then the row stops where it is.
+struct Keys {
+    left: usize,
+    pause: Duration,
+    since: Option<Instant>,
+    waiting: usize,
+}
+
+impl Keys {
+    const QUEUE: usize = 60;
+
+    fn new(takes: Option<(usize, Duration)>) -> Keys {
+        let (left, pause) = takes.unwrap_or((usize::MAX, Duration::ZERO));
+        Keys { left, pause, since: None, waiting: 0 }
+    }
+
+    /// Is there room for one more?
+    fn push(&mut self) -> bool {
+        if self.left > 0 {
+            self.left -= 1;
+            return true;
+        }
+        let since = *self.since.get_or_insert_with(Instant::now);
+        if self.waiting == Self::QUEUE {
+            std::thread::sleep(self.pause.saturating_sub(since.elapsed()).min(Duration::from_secs(1)));
+        }
+        if since.elapsed() >= self.pause {
+            self.left = usize::MAX;
+            return true;
+        }
+        let room = self.waiting < Self::QUEUE;
+        self.waiting += usize::from(room);
+        room
+    }
 }
 
 fn random<const N: usize>() -> Res<[u8; N]> {
@@ -338,7 +391,10 @@ fn session(a: &Args, first: bool, journal: &mut Journal, board: &mut Board, desk
         journal.add(line);
     }
     let mut keeper: Option<Keeper> = None;
-    let (w, h) = a.size;
+    let (mut w, mut h) = a.size;
+    let mut sizes = a.sizes.iter().filter(|_| first);
+    let mut size_next = sizes.next();
+    let mut keys = Keys::new(a.takes);
     let mut scene = scena::Scene::new(&a.scene, w, h);
     let mut enc = Encoder::new(w, h).map_err(|e| format!("{e:?}"))?;
     let (mut old, mut old_number) = (Vec::new(), 0u32);
@@ -387,7 +443,9 @@ fn session(a: &Args, first: bool, journal: &mut Journal, board: &mut Board, desk
                     enc.reset();
                     said = None;
                 }
-                "primit" if new => acked = num() as u32,
+                // Never more than was sent: after a change of size the numbers start again, and the answer to an old frame may
+                // still be on its way.
+                "primit" if new => acked = acked.max((num() as u32).min(sent)),
                 "ritm" if new => {
                     period = Duration::from_secs_f64(1.0 / num().clamp(1, i64::from(a.cap.min(30))) as f64);
                     budget = num().max(0) as usize;
@@ -476,7 +534,23 @@ fn session(a: &Args, first: bool, journal: &mut Journal, board: &mut Board, desk
             if let (Some(k), false) = (&mut keeper, matches!(word, "viu" | "primit" | "ritm")) {
                 k.input(perechi::seconds(desk));
             }
-            for e in events.drain(..) {
+            for mut e in events.drain(..) {
+                let full = match &mut e {
+                    Event::Text(t) => {
+                        let all = t.chars().count();
+                        *t = t.chars().take_while(|_| keys.push()).collect();
+                        t.chars().count() < all
+                    }
+                    Event::Key { code, down: true, .. } if !matches!(code.as_str(), "ShiftLeft" | "ShiftRight" | "ControlLeft" | "ControlRight") => !keys.push(),
+                    _ => false,
+                };
+                if full {
+                    n.facts.push("plina".into());
+                    out.text("REFUZAT: coada tastaturii e plina");
+                    if !matches!(&e, Event::Text(t) if !t.is_empty()) {
+                        continue;
+                    }
+                }
                 if let Event::Key { code, down, again, modifiers } = &e
                     && a.few_keys
                     && !known_today(code, *modifiers)
@@ -512,6 +586,21 @@ fn session(a: &Args, first: bool, journal: &mut Journal, board: &mut Board, desk
             out.message(&m);
         }
         let now = Instant::now();
+        if let Some(&(_, nw, nh)) = size_next.filter(|s| start.elapsed().as_secs_f64() > s.0) {
+            size_next = sizes.next();
+            (w, h) = (nw, nh);
+            println!("os-de-proba: ecranul are {w} x {h}");
+            hands.release(&mut events);
+            for e in events.drain(..) {
+                scene.hand(&e, &mut n.facts, &mut n.typed);
+            }
+            n.facts.push(format!("marime {w} {h}"));
+            scene = scena::Scene::new(&a.scene, w, h);
+            enc = Encoder::new(w, h).map_err(|e| format!("{e:?}"))?;
+            hands = Input::new(w as u16, h as u16);
+            (sent, acked) = (0, 0);
+            (old, look) = (Vec::new(), None);
+        }
         if past(a.cut) {
             println!("os-de-proba: tai legatura");
             raw.shutdown(std::net::Shutdown::Both)?;
