@@ -164,10 +164,13 @@ def main():
     if not bun:
         sys.exit('Verificarea n-a trecut: nu aplic nimic.')
     os.makedirs(ARH_DIR, exist_ok=True)
-    for p in (ARH_TOT, ARH_NOTE):
-        if os.path.exists(p):
-            sys.exit(f'{p} există deja: nu suprascriu arhiva.')
-    open(ARH_TOT, 'w', encoding='utf-8').write(vechi)
+    if os.path.exists(ARH_NOTE):
+        sys.exit(f'{ARH_NOTE} există deja: nu suprascriu arhiva.')
+    if os.path.exists(ARH_TOT):
+        if hashlib.sha256(open(ARH_TOT, 'rb').read()).hexdigest() != sha:
+            sys.exit(f'{ARH_TOT} există și e alt fișier: nu suprascriu arhiva.')
+    else:
+        open(ARH_TOT, 'w', encoding='utf-8').write(vechi)
     open(ARH_NOTE, 'w', encoding='utf-8').write(note)
     if hashlib.sha256(open(ARH_TOT, 'rb').read()).hexdigest() != sha:
         sys.exit('Copia din arhivă nu e identică: nu aplic.')

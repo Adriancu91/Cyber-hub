@@ -209,8 +209,10 @@ def main():
         sys.exit('Verificarea n-a trecut: nu aplic nimic.')
     os.makedirs(ARH_DIR, exist_ok=True)
     if os.path.exists(ARH):
-        sys.exit(f'{ARH} există deja: nu suprascriu arhiva. Verifică-l, apoi alege alt nume.')
-    open(ARH, 'w', encoding='utf-8').write(vechi)
+        if hashlib.sha256(open(ARH, 'rb').read()).hexdigest() != sha:
+            sys.exit(f'{ARH} există și e alt fișier: nu suprascriu arhiva.')
+    else:
+        open(ARH, 'w', encoding='utf-8').write(vechi)
     if hashlib.sha256(open(ARH, 'rb').read()).hexdigest() != sha:
         sys.exit('Copia din arhivă nu e identică: nu aplic.')
     open('COMENZI.md', 'w', encoding='utf-8').write(nou)
