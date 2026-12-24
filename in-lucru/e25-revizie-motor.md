@@ -1,1 +1,1 @@
-liber · terminat 2026-12-24 11:11 · următorul pas: runda 5 (2) memoria din Q-23…Q-25 (după rapoarte), apoi (3) NOAPTEA-A2 (~17:20)
+ocupat · început 2026-12-24 11:33 · sarcina: runda 5 (2) memoria din cifre măsurate dacă apar; pregătirea (3) NOAPTEA-A2 (valorile așteptate din pre-înregistrare) · estimat gata: 12:30
