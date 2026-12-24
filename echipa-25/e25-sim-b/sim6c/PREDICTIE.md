@@ -1,4 +1,4 @@
-# SIM-6c · Costul vecinilor: chei mici și căutare pe grupe — pragul și predicția (scrise 2026-12-24 05:25, înaintea oricărei cifre)
+# SIM-6c · Costul vecinilor: chei mici și căutare pe grupe — pragul și predicția (scrise 2026-12-24 05:10, înaintea oricărei cifre)
 
 SIMULARE pe procesor, model mic. Sarcina: nota centrului din 24 dec 04:44 (`SARCINA.md`). Proba de referință: `sim6b/` (căutare exactă, −14,7 %).
 Se rulează după SIM-5 varianta (2). Nicio cifră a SIM-6c nu există la scrierea acestui fișier.
