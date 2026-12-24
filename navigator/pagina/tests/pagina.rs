@@ -4069,3 +4069,27 @@ fn variables_later() {
         assert_eq!(lines(&mut p), ["11px 3px 7px", "[\"\",\"\",\"ok\"] rgb(1, 2, 3)", "aa"]);
     });
 }
+
+#[test]
+fn flow_keywords() {
+    // CSS Writing Modes 4: the values of SVG 1.1 as the new ones, `sideways-right` as `sideways`, `digits` with 2 to 4;
+    // what is not of the grammar is no declaration; `text-orientation` and `text-combine-upright` are inherited.
+    run(|| {
+        let mut tree = Arbore::new(true);
+        tree.world.url = "https://exemplu.ro/pagina.html".into();
+        tree.world.now_ms = Some(now);
+        (tree.world.styled, tree.world.laid) = (true, true);
+        tree.open(
+            "<style>#a { writing-mode: tb-rl; writing-mode: foo; text-orientation: sideways-right; text-combine-upright: digits }
+            #b { text-combine-upright: digits calc(2 + 1) } #c { text-combine-upright: digits calc(3 * 1.0) }</style>
+            <div id=a><span id=s></span></div><div id=b></div><div id=c></div>
+            <script>
+            const c = (id) => getComputedStyle(document.getElementById(id));
+            console.log(c('a').writingMode, c('a').textOrientation, c('a').textCombineUpright, c('s').textOrientation, c('s').textCombineUpright);
+            console.log(c('b').textCombineUpright, c('c').textCombineUpright);</script>",
+        );
+        let mut p = Page::new(tree, Limits { max_steps: 100_000_000, ..Limits::default() }).expect("the prelude runs");
+        p.load();
+        assert_eq!(lines(&mut p), ["vertical-rl sideways digits 2 sideways digits 2", "digits 3 none"]);
+    });
+}

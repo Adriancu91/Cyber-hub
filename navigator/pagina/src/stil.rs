@@ -394,6 +394,16 @@ pub(crate) fn declarations(t: &str) -> Vec<Decl> {
         if (v.is_empty() && !k.starts_with("--")) || k.is_empty() || k.contains(|c: char| c.is_whitespace() || c == '{') {
             continue;
         }
+        // (CSS Writing Modes 4: what is not of their grammar is no declaration; what is is said as computed.)
+        let wrote;
+        let v = match flow_keyword(&k, v) {
+            Some(Some(t)) => {
+                wrote = t;
+                wrote.as_str()
+            }
+            Some(None) => continue,
+            None => v,
+        };
         let start = out.len();
         let mut add = |k: &str, v: &str| out.push((k.to_string(), v.to_string(), important));
         match k.as_str() {
@@ -715,6 +725,74 @@ pub(crate) fn declarations(t: &str) -> Vec<Decl> {
     out
 }
 
+/// `writing-mode`, `text-orientation`, `text-combine-upright` as computed (CSS Writing Modes 4: the values of SVG 1.1 are
+/// the new ones, `sideways-right` is `sideways`, `digits` takes 2 to 4 and is `digits 2` alone). `None` = another property,
+/// a keyword of the cascade or a variable; `Some(None)` = not valid.
+fn flow_keyword(k: &str, v: &str) -> Option<Option<String>> {
+    if !matches!(k, "writing-mode" | "text-orientation" | "text-combine-upright") {
+        return None;
+    }
+    let low = v.to_ascii_lowercase();
+    let words: Vec<&str> = low.split_ascii_whitespace().collect();
+    if words.len() == 1 && matches!(words[0], "initial" | "inherit" | "unset" | "revert" | "revert-layer") || low.contains("var(") || low.contains("attr(") {
+        return None;
+    }
+    let one = |l: &[&str]| -> Option<String> { (words.len() == 1 && l.contains(&words[0])).then(|| words[0].to_string()) };
+    Some(match k {
+        "writing-mode" => match words.as_slice() {
+            ["lr" | "lr-tb" | "rl" | "rl-tb"] => Some("horizontal-tb".into()),
+            ["tb" | "tb-rl"] => Some("vertical-rl".into()),
+            _ => one(&["horizontal-tb", "vertical-rl", "vertical-lr", "sideways-rl", "sideways-lr"]),
+        },
+        "text-orientation" => match words.as_slice() {
+            ["sideways-right"] => Some("sideways".into()),
+            _ => one(&["mixed", "upright", "sideways"]),
+        },
+        _ => {
+            // (`digits+3` is `digits` and `+3`.)
+            let t = low.trim();
+            match t.strip_prefix("digits") {
+                Some(rest) if rest.trim().is_empty() => Some("digits 2".into()),
+                Some(rest) if rest.starts_with(|c: char| c.is_ascii_whitespace() || c == '+') => digits_count(rest.trim()).map(|n| format!("digits {n}")),
+                _ => one(&["none", "all"]),
+            }
+        }
+    })
+}
+/// The number of `digits`: an integer of 2 to 4, also as a sum of integers (no `1.0`, and a division only if it is exact).
+fn digits_count(t: &str) -> Option<u32> {
+    let whole = |w: &str| w.trim_start_matches(['+', '-']).bytes().all(|b| b.is_ascii_digit()) && !w.trim_start_matches(['+', '-']).is_empty();
+    let n: i64 = if let Some(inner) = t.strip_prefix("calc(").and_then(|x| x.strip_suffix(')')) {
+        let l: Vec<&str> = inner.split_ascii_whitespace().collect();
+        if l.is_empty() || l.len() % 2 == 0 || !l.iter().step_by(2).all(|w| whole(w)) || !l.iter().skip(1).step_by(2).all(|o| matches!(*o, "+" | "-" | "*" | "/")) {
+            return None;
+        }
+        // (Products first, then sums.)
+        let mut sum = 0i64;
+        let mut term: i64 = l[0].parse().ok()?;
+        let mut sign = 1i64;
+        for pair in l[1..].chunks(2) {
+            let x: i64 = pair[1].parse().ok()?;
+            match pair[0] {
+                "*" => term = term.checked_mul(x)?,
+                "/" if x != 0 && term % x == 0 => term /= x,
+                "/" => return None,
+                o => {
+                    sum = sum.checked_add(sign.checked_mul(term)?)?;
+                    sign = if o == "+" { 1 } else { -1 };
+                    term = x;
+                }
+            }
+        }
+        sum.checked_add(sign.checked_mul(term)?)?
+    } else if whole(t) {
+        t.parse().ok()?
+    } else {
+        return None;
+    };
+    (2..=4).contains(&n).then_some(n as u32)
+}
+
 /// What a shorthand taken apart later (`"\u{2}margin\u{2}1px 2px"`, its variables known now) says of `longhand`
 /// (or of `alias`, the logical one that stands for it); `None` = the shorthand is not valid so.
 fn later_part(v: &str, longhand: &str, alias: &str) -> Option<Option<String>> {
@@ -835,6 +913,7 @@ const TRANSITION_SHEET: &str = ":root::view-transition { position: absolute; ins
 const INHERITED: &[&str] = &[
     "clip-rule", "color-interpolation", "dominant-baseline", "fill", "fill-opacity", "fill-rule", "image-rendering", "marker-end", "marker-mid", "marker-start", "paint-order", "shape-rendering",
     "stroke", "stroke-dasharray", "stroke-dashoffset", "stroke-linecap", "stroke-linejoin", "stroke-miterlimit", "stroke-opacity", "stroke-width", "text-anchor", "text-rendering", "word-spacing", "writing-mode",
+    "text-orientation", "text-combine-upright",
     "color", "visibility", "cursor", "direction", "font-family", "font-size", "font-style", "font-weight", "letter-spacing", "line-height", "list-style-type", "pointer-events", "text-align", "text-indent", "text-transform", "white-space", "word-spacing", "text-shadow",
     // (Also inherited, CSS 2 and the CSS modules: what the tests of animations ask for.)
     "border-spacing", "border-collapse", "caption-side", "empty-cells", "quotes", "tab-size", "orphans", "widows", "hyphens", "list-style-position", "list-style-image",
