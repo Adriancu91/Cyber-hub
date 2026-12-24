@@ -563,6 +563,12 @@ pub(crate) fn declarations(t: &str) -> Vec<Decl> {
                 add(names.0, a);
                 add(names.1, b);
             }
+            "container" => {
+                // `<name> [ / <type> ]` (CSS Conditional 5, 7.4).
+                let (n, t) = v.split_once('/').map_or((v, "normal"), |(n, t)| (n.trim(), t.trim()));
+                add("container-name", n);
+                add("container-type", t);
+            }
             "contain-intrinsic-size" => {
                 // One or two values `auto? [none | <length>]` (CSS Sizing 4); the second is the first when missing.
                 let mut parts: Vec<String> = Vec::new();
@@ -1226,7 +1232,7 @@ impl Styles {
         }
         let best: Vec<(String, String)> = best.into_iter().map(|(k, v)| (k, v.1.to_string())).collect();
         let best = best.iter().map(|(k, v)| (k.as_str(), ((), v.as_str())));
-        best.into_iter().map(|(k, v)| (k.to_string(), if v.1.contains("var(") { self.computed(p, el, k).unwrap_or_default() } else if k.starts_with("--") { v.1.to_string() } else { v.1.trim().to_ascii_lowercase() })).collect()
+        best.into_iter().map(|(k, v)| (k.to_string(), if v.1.contains("var(") { self.computed(p, el, k).unwrap_or_default() } else if k.starts_with("--") || k == "container-name" { v.1.to_string() } else { v.1.trim().to_ascii_lowercase() })).collect()
     }
     /// The writing mode and whether the direction is right to left, as computed.
     pub(crate) fn flow<P: Pagina>(&mut self, p: &P, el: Node) -> (String, bool) {
@@ -1987,7 +1993,7 @@ fn value(property: &str, v: &str) -> String {
     if let Some(u) = v.strip_prefix("url(").and_then(|u| u.strip_suffix(')')).filter(|_| cut(v, ' ').len() == 1) {
         return format!("url(\"{}\")", u.trim_matches(['"', '\'']));
     }
-    if property.starts_with("--") || matches!(property, "font-family" | "animation-name" | "transition-property") || v.contains(['"', '\'', '(']) { v.to_string() } else { v.to_ascii_lowercase() }
+    if property.starts_with("--") || matches!(property, "font-family" | "animation-name" | "transition-property" | "container-name" | "container") || v.contains(['"', '\'', '(']) { v.to_string() } else { v.to_ascii_lowercase() }
 }
 
 /// `translate`, `scale`, `rotate` as computed (CSS Transforms 2): the last parts that change nothing are not said,

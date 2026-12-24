@@ -478,6 +478,10 @@ impl Arbore {
         let mut out = BTreeMap::new();
         let mut s = core::mem::take(&mut self.styles);
         for (n, p) in &l.places {
+            // (Only a box that can be contained: no inline box, no SVG element inside an `<svg>`.)
+            if p.inline || (self.namespace(*n) != HTML_NS && self.local_name(*n) != "svg") {
+                continue;
+            }
             s.keep(self, *n, self.version);
             if s.computed(self, *n, "container-type").is_some_and(|t| t.contains("size")) {
                 let i = p.inner();
@@ -504,9 +508,17 @@ impl Arbore {
     /// The media queries of a frame ask about the frame: its size has to be known before its styles.
     fn size_up(&mut self, el: Node) {
         let doc = self.owner_document(el);
-        // (Container queries need the sizes of the boxes around.)
-        if self.world.laid && self.styles.contains_queries() {
-            let _ = self.layout(doc);
+        // (Container queries need the sizes of the boxes around; the sheets say whether there are any.)
+        if self.world.laid {
+            if !self.styles.contains_queries() {
+                let mut s = core::mem::take(&mut self.styles);
+                s.keep(self, el, self.version);
+                s.fresh = false;
+                self.styles = s;
+            }
+            if self.styles.contains_queries() {
+                let _ = self.layout(doc);
+            }
         }
         if doc != 0 && self.world.laid {
             if let Some(v) = self.view_of(doc) {

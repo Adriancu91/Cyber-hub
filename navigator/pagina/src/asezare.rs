@@ -607,11 +607,15 @@ impl Work<'_> {
         let px = |v: Option<&str>, of: Option<f64>, edge: f64| v.and_then(|v| length(v, s.size, of, view)).map(|v| if border_box { v.max(edge) } else { v + edge });
         let (given_w, given_h) = given.unwrap_or_default();
         let auto = |k: &str| s.get(k) == Some("auto");
+        // Size containment: the box is sized as if it were empty, on the contained axes (CSS Containment 2, 3.1; CSS Conditional 5, 7.4).
+        let kept = |k: &str, w: &str| s.get(k).is_some_and(|v| v.split_ascii_whitespace().any(|x| x == w));
+        let block_kept = (kept("container-type", "size") || kept("contain", "size") || kept("contain", "strict")) && natural.is_none();
+        let inline_kept = (block_kept || kept("container-type", "inline-size") || kept("contain", "inline-size")) && natural.is_none();
         let w_own = px(s.get("width"), Some(wide), ex);
         let mut w = match (given_w, w_own) {
             (Some(w), _) | (None, Some(w)) => w,
             _ if natural.is_some() || fit || matches!(s.display(), "table" | "inline-table") || s.is("width", "max-content") || s.is("width", "fit-content") => {
-                let k = natural.map(|n| n.0).unwrap_or_else(|| self.wish(el, s)) + ex;
+                let k = natural.map(|n| n.0).unwrap_or_else(|| if inline_kept { 0.0 } else { self.wish(el, s) }) + ex;
                 if natural.is_some() { k } else { k.min((wide - m[1] - m[3]).max(0.0)) }
             }
             _ => (wide - m[1] - m[3]).max(ex),
@@ -670,7 +674,7 @@ impl Work<'_> {
         } else {
             high_in += bottom;
         }
-        let mut h = h_own.unwrap_or(high_in + ey);
+        let mut h = h_own.unwrap_or(if block_kept { ey } else { high_in + ey });
         if given_h.is_none() {
             h = h.min(px(s.get("max-height"), high, ey).unwrap_or(f64::MAX)).max(px(s.get("min-height"), high, ey).unwrap_or(0.0));
         }

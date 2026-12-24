@@ -46,8 +46,8 @@ enum Q {
     /// `( … )` around a query.
     Group(Box<Q>),
     Size(Feature),
-    /// `style(…)` or `scroll-state(…)`.
-    Call(Mode, Box<Q>),
+    /// `style(…)` or `scroll-state(…)`; with `true` the feature stands alone inside, without brackets of its own.
+    Call(Mode, Box<Q>, bool),
     /// A feature of `style()`.
     Style(StyleFeature),
     /// `(stuck: top)` …
@@ -148,28 +148,28 @@ fn in_parens(p: &Part, mode: Mode) -> Option<Q> {
                 (Mode::Container, "scroll-state") => Some(Mode::Scroll),
                 _ => None,
             };
-            Some(deep.and_then(|m| whole(inner, m).map(|q| Q::Call(m, Box::new(q)))).unwrap_or_else(|| Q::Unknown(t.to_string())))
+            Some(deep.and_then(|m| whole(inner, m).map(|(q, bare)| Q::Call(m, Box::new(q), bare))).unwrap_or_else(|| Q::Unknown(t.to_string())))
         }
-        Part::Group(t) => {
-            let t = t.trim();
+        Part::Group(raw) => {
+            let t = raw.trim();
             if let Some(l) = parts(t).filter(|l| !l.is_empty() && !(l.len() == 1 && matches!(l[0], Part::Word(_)))) {
                 if let Some(q) = query(&l, mode) {
                     return Some(Q::Group(Box::new(q)));
                 }
             }
-            Some(leaf(t, mode).unwrap_or_else(|| Q::Unknown(format!("({})", spaced(t)))))
+            Some(leaf(t, mode).unwrap_or_else(|| Q::Unknown(format!("({raw})"))))
         }
     }
 }
 /// What is inside `style(…)` or `scroll-state(…)`: a query of features, or one feature.
-fn whole(t: &str, mode: Mode) -> Option<Q> {
+fn whole(t: &str, mode: Mode) -> Option<(Q, bool)> {
     let t = t.trim();
     if let Some(l) = parts(t).filter(|l| !l.is_empty() && !(l.len() == 1 && matches!(l[0], Part::Word(_)))) {
         if let Some(q) = query(&l, mode) {
-            return Some(q);
+            return Some((q, false));
         }
     }
-    leaf(t, mode)
+    leaf(t, mode).map(|q| (q, true))
 }
 fn leaf(t: &str, mode: Mode) -> Option<Q> {
     match mode {
@@ -188,13 +188,15 @@ fn unit(u: &str, em: f64, rem: f64) -> Option<Val> {
     let px = |n: f64| Some(Val { n, k: Kind::Length });
     match u {
         "px" => px(1.0),
-        "em" | "ic" => px(em),
-        "rem" | "ric" => px(rem),
-        "ex" | "ch" => px(em / 2.0),
-        "rex" | "rch" => px(rem / 2.0),
+        // (The letters as the layout of our own page tree has them.)
+        "em" => px(em),
+        "rem" => px(rem),
+        "ex" | "ch" | "ic" => px(em / 2.0),
+        "rex" | "rch" | "ric" => px(rem / 2.0),
         "cap" => px(em * 0.7),
-        "lh" => px(em * 1.2),
-        "rlh" => px(rem * 1.2),
+        "rcap" => px(rem * 0.7),
+        "lh" => px(em * 1.15),
+        "rlh" => px(rem * 1.15),
         "in" => px(96.0),
         "cm" => px(96.0 / 2.54),
         "mm" => px(9.6 / 2.54),
@@ -205,6 +207,12 @@ fn unit(u: &str, em: f64, rem: f64) -> Option<Val> {
         "rad" => Some(Val { n: 180.0 / core::f64::consts::PI, k: Kind::Angle }),
         "turn" => Some(Val { n: 360.0, k: Kind::Angle }),
         "grad" => Some(Val { n: 0.9, k: Kind::Angle }),
+        "%" => Some(Val { n: 1.0, k: Kind::Percent }),
+        "s" => Some(Val { n: 1.0, k: Kind::Time }),
+        "ms" => Some(Val { n: 0.001, k: Kind::Time }),
+        "dppx" | "x" => Some(Val { n: 1.0, k: Kind::Density }),
+        "dpi" => Some(Val { n: 1.0 / 96.0, k: Kind::Density }),
+        "dpcm" => Some(Val { n: 2.54 / 96.0, k: Kind::Density }),
         _ => None,
     }
 }
@@ -349,7 +357,7 @@ fn declared(v: &str) -> Option<String> {
         }
         _ => {}
     });
-    (!bad && open == 0).then(|| spaced(v))
+    (!bad && open == 0).then(|| v.to_string())
 }
 fn style_feature(t: &str) -> Option<StyleFeature> {
     let t = t.trim();
@@ -368,6 +376,7 @@ fn style_feature(t: &str) -> Option<StyleFeature> {
         return None;
     }
     Some(StyleFeature::Range(l.into_iter().map(spaced).collect(), ops))
+
 }
 fn scroll_feature(t: &str) -> Option<Q> {
     let t = t.trim();
@@ -397,9 +406,9 @@ impl Q {
             Q::Or(l) => list(l, " or "),
             Q::Group(q) => format!("({})", q.text()),
             Q::Size(f) => format!("({})", f.text),
-            Q::Call(m, q) => {
+            Q::Call(m, q, bare) => {
                 let inner = match &**q {
-                    Q::Style(_) | Q::Scroll(..) => {
+                    Q::Style(_) | Q::Scroll(..) if *bare => {
                         let t = q.text();
                         t.strip_prefix('(').and_then(|t| t.strip_suffix(')')).map_or(t.clone(), String::from)
                     }
@@ -408,7 +417,7 @@ impl Q {
                 format!("{}({inner})", if *m == Mode::Style { "style" } else { "scroll-state" })
             }
             Q::Style(StyleFeature::Has(n)) => format!("({n})"),
-            Q::Style(StyleFeature::Is(n, v)) => if v.is_empty() { format!("({n}:)") } else { format!("({n}: {v})") },
+            Q::Style(StyleFeature::Is(n, v)) => format!("({n}: {v})"),
             Q::Style(StyleFeature::Range(l, ops)) => {
                 let mut out = String::from("(");
                 for (i, v) in l.iter().enumerate() {
@@ -427,6 +436,15 @@ impl Q {
             Q::Unknown(t) => t.clone(),
         }
     }
+    /// Is something in it unknown ("general enclosed")? Then it never holds (CSS Conditional 5, 7.2).
+    fn unknown(&self) -> bool {
+        match self {
+            Q::Unknown(_) => true,
+            Q::Not(q) | Q::Group(q) | Q::Call(_, q, _) => q.unknown(),
+            Q::And(l) | Q::Or(l) => l.iter().any(Q::unknown),
+            _ => false,
+        }
+    }
     /// Can an element whose `container-type` is this answer every feature of the query?
     fn fits(&self, size: (bool, bool), scroll: bool) -> bool {
         match self {
@@ -437,7 +455,7 @@ impl Q {
                 "height" | "block-size" => size.1,
                 _ => size.0 && size.1,
             },
-            Q::Call(Mode::Scroll, _) => scroll,
+            Q::Call(Mode::Scroll, ..) => scroll,
             _ => true,
         }
     }
@@ -445,7 +463,7 @@ impl Q {
         match self {
             Q::Unknown(_) => None,
             Q::Not(q) => q.holds(x, a, c).map(|v| !v),
-            Q::Group(q) | Q::Call(_, q) => q.holds(x, a, c),
+            Q::Group(q) | Q::Call(_, q, _) => q.holds(x, a, c),
             Q::And(l) => {
                 let mut v = Some(true);
                 for q in l {
@@ -526,10 +544,20 @@ impl StyleFeature {
             StyleFeature::Has(n) => a.value(x, n).is_some(),
             StyleFeature::Is(n, v) => {
                 let own = a.value(x, n).map(|v| spaced(&v));
-                let want = if v.contains("var(") { a.resolve(x, v).map(|v| spaced(&v)) } else { Some(v.clone()) };
+                // (The words of the cascade: what the container has from them.)
+                match v.trim().to_ascii_lowercase().as_str() {
+                    "initial" => return own.is_none(),
+                    "inherit" | "unset" => {
+                        let up = a.up(x).and_then(|u| a.value(u, n)).map(|v| spaced(&v));
+                        return own == up;
+                    }
+                    _ => {}
+                }
+                let want = if v.contains("var(") { a.resolve(x, v).map(|v| spaced(&v)) } else { Some(spaced(v)) };
                 match (own, want) {
                     (Some(o), Some(w)) => o == w,
                     (None, Some(w)) => w.is_empty(),
+                    (None, None) => true,
                     _ => false,
                 }
             }
@@ -540,7 +568,9 @@ impl StyleFeature {
                     let Some(n) = t.and_then(|t| amount(&t.to_ascii_lowercase(), c.em, c.rem)) else { return false };
                     vals.push(n);
                 }
-                if vals.windows(2).any(|w| w[0].k != w[1].k) {
+                // (A zero without a unit goes with a length: `0 = 0px`.)
+                let zero = |v: &Val| v.k == Kind::Number && v.n == 0.0;
+                if vals.windows(2).any(|w| w[0].k != w[1].k && !(zero(&w[0]) && w[1].k == Kind::Length) && !(zero(&w[1]) && w[0].k == Kind::Length)) {
                     return false;
                 }
                 ops.iter().enumerate().all(|(i, op)| {
@@ -561,6 +591,9 @@ impl StyleFeature {
 impl Condition {
     /// Does it hold for `el` (`itself` = `el` may be its own container: it is the element of a pseudo-element)?
     pub fn holds(&self, el: Node, itself: bool, a: &mut dyn Ask) -> bool {
+        if self.query.as_ref().is_some_and(Q::unknown) {
+            return false;
+        }
         let mut at = if itself { Some(el) } else { a.up(el) };
         while let Some(x) = at {
             let kind = a.value(x, "container-type").unwrap_or_default().to_ascii_lowercase();

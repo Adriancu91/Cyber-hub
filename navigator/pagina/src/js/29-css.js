@@ -1038,11 +1038,27 @@ function zeroKept(k, v, x) {
   return b.map((l, i) => l.map((t, j) => (/^[+-]?0*\.?0+$/.test(a[i][j]) && t === '0px' ? '0' : t)).join(' ')).join(', ');
 }
 /** The value of a longhand as it is read back, or null when it is not one. */
+/** `container-type`: `normal`, or each of `[size | inline-size] || scroll-state || anchored` at most once; `container-name`:
+ * `none`, or names (escapes kept) that are not `and`, `or`, `not`, `none` (CSS Conditional 5, 7.4). `undefined` = the grammar decides. */
+function containerValue(k, v) {
+  const l = cssParts(v);
+  if (l === null || l.length === 0) return null;
+  if (k === 'container-type') {
+    const w = l.map(lower);
+    if (w.length === 1 && w[0] === 'normal') return undefined;
+    if (new Set(w).size !== w.length || w.includes('normal') || (w.includes('size') && w.includes('inline-size'))) return null;
+    return undefined;
+  }
+  if (l.length === 1 && lower(l[0]) === 'none') return 'none';
+  const name = /^(?:--|-?(?:[a-z_\u0080-\uffff]|\\[^\n]))(?:[\w\u0080-\uffff-]|\\[^\n])*$/i;
+  return l.every((p) => name.test(p) && !/^(?:none|and|or|not|default|initial|inherit|unset|revert|revert-layer)$/i.test(p)) ? l.join(' ') : null;
+}
 function longhandValue(k, v) {
   const l = lower(v);
   if (WIDE.has(l)) return l;
   if (ZERO_KEPT.has(k) && !keepingZero && !/\b(?:var|env)\(/i.test(v)) { keepingZero = true; let x; try { x = longhandValue(k, v); } finally { keepingZero = false; } return x === null ? null : zeroKept(k, v, x); }
   if (GAP_LIST.test(k)) { const x = gapListValue(k, v); if (x !== undefined) return x; }
+  if ((k === 'container-type' || k === 'container-name') && !/\b(?:var|env)\(/i.test(v)) { const x = containerValue(k, v); if (x !== undefined) return x; }
   const g = grammarOf(k);
   if (POSITIONED.has(k)) return placeValue(k, l, v);
   if (k === 'clip-path' || k === 'shape-outside' || k === 'offset-path') { const x = shapedValue(k, v); if (x !== undefined) return x; }
@@ -1842,7 +1858,7 @@ function defineShorthands() {
     }, (v) => { const same = (x) => (/^-?[a-z_\u0080-\uffff][\w\u0080-\uffff-]*$/i.test(x) && x !== 'auto' ? x : 'auto'), l = [...v]; if (l.length === 4 && l[3] === same(l[1])) l.pop(); if (l.length === 3 && l[2] === same(l[0])) l.pop(); if (l.length === 2 && l[1] === same(l[0])) l.pop(); return l.join(' / '); });
     lines('grid-row', ['grid-row-start', 'grid-row-end']); lines('grid-column', ['grid-column-start', 'grid-column-end']); lines('grid-area', ['grid-row-start', 'grid-column-start', 'grid-row-end', 'grid-column-end']);
   }
-  short('container', ['container-name', 'container-type'], (l) => { const i = l.indexOf('/'); if (l.length === 0 || i === 0 || i === l.length - 1) return null; return [(i < 0 ? l : l.slice(0, i)).join(' '), i < 0 ? 'normal' : lower(l.slice(i + 1).join(' '))]; }, ([n, t]) => (t === 'normal' ? n : `${n} / ${t}`));
+  short('container', ['container-name', 'container-type'], (l) => { const i = l.indexOf('/'); if (l.length === 0 || i === 0 || i === l.length - 1 || l.indexOf('/', i + 1) >= 0) return null; const n = longhandValue('container-name', (i < 0 ? l : l.slice(0, i)).join(' ')), t = i < 0 ? 'normal' : longhandValue('container-type', l.slice(i + 1).join(' ')); return n === null || t === null || WIDE.has(n) || WIDE.has(t) ? null : [n, t]; }, ([n, t]) => (t === 'normal' ? n : `${n} / ${t}`));
   short('font-synthesis', ['font-synthesis-weight', 'font-synthesis-style', 'font-synthesis-small-caps'], (l) => { const w = l.map(lower); if (w.length === 1 && w[0] === 'none') return ['none', 'none', 'none']; return w.length && w.every((x, i) => ['weight', 'style', 'small-caps'].includes(x) && w.indexOf(x) === i) ? ['weight', 'style', 'small-caps'].map((x) => (w.includes(x) ? 'auto' : 'none')) : null; }, (v) => ['weight', 'style', 'small-caps'].filter((x, i) => v[i] === 'auto').join(' ') || 'none');
   {
     const C = new Map([['normal', ['collapse', 'wrap']], ['pre', ['preserve', 'nowrap']], ['pre-wrap', ['preserve', 'wrap']], ['pre-line', ['preserve-breaks', 'wrap']], ['nowrap', ['collapse', 'nowrap']]]), P = ['white-space-collapse', 'text-wrap-mode'];
