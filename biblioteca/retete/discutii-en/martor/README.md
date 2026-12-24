@@ -16,3 +16,6 @@ Rezultatele: `biblioteca/rafturi/discutii.md`.
 - `curata_proba2.py` — curățarea-martor cu regulile 1–8 (regula 5 după Î24) — proba a doua.
 - `curata_proba3.py` — aceeași, cu îndreptările F1–F9 scrise după proba a doua — verificarea și proba a treia.
   Rulare: `python3 -I curata_proba3.py <pagini.json> <proba.json>`. Rezultatele: `rafturi/discutii.md` §3b–§3c.
+- `refdesk_aduce_titluri.py` (25 dec) — aduce paginile date pe nume (cele 10 ale probei a treia), bucata bz2 a fiecăreia.
+- `curata_proba4.py` (25 dec) — `curata_proba3.py` + îndreptările F10–F15 (după Î30). Rulare:
+  `python3 -I curata_proba4.py <pagini.json> <proba.json> [sămânța]`. Rezultatele: `rafturi/discutii.md` §3d.

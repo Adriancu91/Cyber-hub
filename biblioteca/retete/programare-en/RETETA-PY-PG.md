@@ -53,7 +53,7 @@ aprobare (**a lui Adrian**: împuternicirea centrului s-a terminat la 24 dec 23:
   (8.408 cuvinte).
 
 ## Unealta
-`biblioteca/unelte/doc_text` **de la commitul hub-ului care aduce această rețetă** (25 dec; 26 de teste trec) — are
+`biblioteca/unelte/doc_text` **din commitul hub-ului `61dfab345ad025d666055db5b828a16d8398a079`** (25 dec; 26 de teste trec) — are
 regulile noi D2c, D2d, D5c, D6b, D6c, D8b și `--fara-sabloane` (`rafturi/programare.md` §2). Rețetele A și B (SICP, Go,
 Rust) rămân pe commitul `0433e529`.
 

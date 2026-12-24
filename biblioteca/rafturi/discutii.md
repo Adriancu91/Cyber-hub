@@ -131,6 +131,28 @@ de mine (la cele 5 fire de peste ~600 de cuvinte: primele ~3.600 de semne și ul
 - **Ce e bun:** conversația rămâne foarte bună (explicații răbdătoare, surse, contraziceri cuviincioase); 0 text generat,
   0 tradus, 0 dubluri. Firele rămase au în medie ~450 de cuvinte (SOCOTIT din probă).
 
+## 3d. După Î30 (centrul, 23:13): F10–F15 în program; proba a patra abia după cititori
+**Hotărârea (Î30):** programul + cititorii, apoi o probă nouă de 30; dacă nici așa nu trece de 9 din 10, raftul rămâne în
+așteptare (pragul nu coboară). **Ce am făcut acum (25 dec, 00:50–01:05):** am adus din nou cele 10 pagini ale probei a
+treia (după nume, martorul `retete/discutii-en/martor/refdesk_aduce_titluri.py`; aceleași 74 de fire, aceleași 10 oprite,
+64 trec — MĂSURAT, la fel ca la §3c) și am scris îndreptările în martorul `curata_proba4.py` (peste `curata_proba3.py`):
+- **F10** semnătura de mână cu o adresă IP între acolade iese; **orice adresă IP rămasă → firul afară** (R10, ca la sită);
+- **F11** semnul nostru `[link]` iese; **F12** subtitlurile `=== … ===` rămân doar ca text de titlu;
+- **F13** textele-model ale barei editorului („Bold text”, „Italic text”, „Link title”, „Headline text”) ies;
+- **F14** semnătura de mână la capăt de rând („… text. – Nume”) iese dacă înainte sunt cel puțin 4 cuvinte; numele prins
+  așa se înlocuiește în tot firul cu `<NUME>`; liniuța rămasă după punct iese. Pe cele 64 de fire: 3 semnături prinse,
+  **toate adevărate** (văzute de mine); de urmărit la proba a patra dacă nu prinde și altceva;
+- **F15** notele de conflict de editare („(EC)”, „(ECx2)”, „(EC with <nume> …)”) ies întregi — au nume de utilizator
+  (4 pe cele 64 de fire; una scăpase în proba a treia, citită acum).
+**Verificarea pe aceleași 30 (prin program; nu ține loc de probă):** toate resturile de felul F10–F13 și semnăturile de
+mână din §3c au dispărut (0 adrese IP, 0 `[link]`, 0 subtitluri, 0 semnături „– Nume”); niciun fir n-a ieșit din pricina
+lui R10. **Rămân pentru cititori:** 2 rânduri care anunță ceva ce nu mai e („More info about …:”, „says (scroll down …):”
+fără citatul scos) și o trimitere la o imagine („see picture here”) — plus cele 3 de la §3c pe care nu le prinde niciun
+program (SCOT 2, GREȘIT 1). Socotit: **~25 / 30 după program** (SOCOTIT, ca la Î30); restul ține de cititori.
+**Ce urmează (în ordine):** (1) aducerea paginilor pe TUF — rețeta `retete/discutii-en/RETETA-REFDESK.md` (~0,9 GB,
+aprobarea e a lui Adrian); (2) programul de curățare în Rust (regulile R1–R9, F1–F15, cu `NUME`), cu martorul Python
+alături; (3) cititorii, întreg (cum scrie la §4); (4) **proba a patra**, pe 10 pagini noi (sămânța 20261228), după cititori.
+
 ## 4. Ordinea în care le-aș aduce și ce se citește întreg
 1. **Lista `EC-1` peste scoaterea Laboratorului (2.1)** — nimic de adus.
 2. **PEP-urile (D3)**, după ce `e25-pachete` are cititor pentru `.rst` (sunt mici: le pot citi și cititorii întregi).
