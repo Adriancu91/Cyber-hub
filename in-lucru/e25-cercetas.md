@@ -1,1 +1,1 @@
-liber · terminat 2026-12-24 13:27 · următorul pas: niciunul (GATA: proba-d2 și fișa R-releu predate; aștept o notă a centrului)
+ocupat · început 2026-12-24 14:15 · sarcina: runda a șasea — fișa M-memoria-cand-modelul-creste, apoi proba D3 · estimat gata: 17:30
