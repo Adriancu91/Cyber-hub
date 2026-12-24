@@ -1,5 +1,6 @@
 //! `latex_text --iesire <dosar> [--prag-r2 5] [--min-cuvinte 1000] [--sursa <nume>] [--licenta <text>]
-//!            [--macrouri <tabel.tsv>] [--medii-afara proof] [--paragraf-dupa-lista earg,ekey] <fișiere .tex/.latex>…`
+//!            [--macrouri <tabel.tsv>] [--medii-afara proof] [--paragraf-dupa-lista earg,ekey]
+//!            [--medii-formula displaymath,equation] <fișiere .tex/.latex>…`
 //!
 //! Scrie în `<dosar>`: `texte.jsonl` (un rând pe modul: `id`, `sursa`, `licenta`, `cuvinte`, `text`) și
 //! `numaratori.json` (doar cifre: câte module intră, câte ies și de ce, câte paragrafe, capitole și medii au ieșit).
@@ -34,6 +35,10 @@ fn main() {
             }
             "--medii-afara" => {
                 opt.medii_afara = a.get(i + 1).map(|x| x.split(',').map(|s| s.trim().to_string()).filter(|s| !s.is_empty()).collect()).unwrap_or_default();
+                i += 2;
+            }
+            "--medii-formula" => {
+                opt.medii_formula = a.get(i + 1).map(|x| x.split(',').map(|s| s.trim().to_string()).filter(|s| !s.is_empty()).collect()).unwrap_or_default();
                 i += 2;
             }
             "--paragraf-dupa-lista" => {

@@ -48,10 +48,19 @@ fn r8_r9_in_scoate() {
         medii_afara: vec!["proof".into()],
         paragraf_dupa_lista: true,
         liste: vec!["earg".into()],
+        medii_formula: vec!["displaymath".into()],
     };
     let t = "\\chapter{Logic}\nAn \\define{argument} has premises.\n\\begin{earg}\n\\item[] $A$\n\\item[] $\\enot B$\n\\end{earg}\nSo we conclude it. Here is a proof:\n\\begin{proof}\n\\have{a}{A}\n\\end{proof}\n\nThe end of the chapter.\n";
     let m = scoate_cu(t, &opt);
     assert_eq!(m.text(), "Logic\n\nAn argument has premises.\n- $A$\n- $\\neg B$\n\nThe end of the chapter.");
     assert_eq!(m.numar.medii_r4, 1);
     assert_eq!(m.numar.paragrafe_r5, 1);
+}
+
+#[test]
+fn mbox_e_text_si_displaymath_ramane() {
+    assert_eq!(d(r"$x = \mbox{if \script{A} holds}$"), r"$x = \mbox{if $\mathscr{A}$ holds}$");
+    let opt = Optiuni { medii_formula: vec!["displaymath".into()], ..Default::default() };
+    let m = scoate_cu("\\chapter{A}\nSo\n\\begin{displaymath}s = \\left\\{\\begin{array}{ll} 1 & x\\end{array}\\right.\\end{displaymath}\nends.\n", &opt);
+    assert_eq!(m.text(), "A\n\nSo \\begin{displaymath}s = \\left\\{\\begin{array}{ll} 1 & x\\end{array}\\right.\\end{displaymath} ends.");
 }

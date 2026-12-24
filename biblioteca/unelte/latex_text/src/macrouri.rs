@@ -198,6 +198,22 @@ impl<'a> D<'a> {
             let mut j = st;
             while j < b.len() && e_litera(b[j]) { j += 1; }
             let nume: String = b[st..j].iter().collect();
+            // textul din `\mbox{…}` și rudele lui e text, chiar într-o formulă
+            if matches!(nume.as_str(), "mbox" | "text" | "textrm" | "textit" | "textbf" | "hbox") {
+                let mut k = j;
+                while k < b.len() && (b[k] == ' ' || b[k] == '\t') { k += 1; }
+                if k < b.len() && b[k] == '{' {
+                    let a = argument(&b, &mut k);
+                    let x = self.desfa(&a, false, adanc + 1);
+                    o.push('\\');
+                    o.push_str(&nume);
+                    o.push('{');
+                    o.push_str(&x);
+                    o.push('}');
+                    i = k;
+                    continue;
+                }
+            }
             if nume == "begin" || nume == "end" {
                 let mut k = j;
                 let m = argument(&b, &mut k);
