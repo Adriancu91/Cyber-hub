@@ -1,2 +1,3 @@
 - 2026-12-24 15:48 — B0 (`CE-AVEM.md`), B1 treptele 1–5 + privire 6–8 (`CATALOG.md`, `NU-SE-POATE.md`, `INTREBARI.md` Î1–Î7), B1b (`ACOPERIRE.md`). Nicio aducere mare; probe mici de 4 arhive Wikimedia în afara hub-ului.
 - 2026-12-24 17:54 — HOTARARI (Î1–Î7), CATALOG recitit (DE RECITIT marcat), B1 treptele 9–12, B2: potrivirea categorie → raft + test 12/12 + probă 30 (26/2/2/0) + rețeta TUF; ciorna rețetei discuțiilor articolelor (fereastra 1–6 ian confirmată); Î8–Î15.
+- 2026-12-24 18:51 — HOTARARI (18:01); rețeta Wikimedia RO mic (Î1) cu probe de 30 pe 5 surse: proverbe RO 28/30, proverbe străine afară, Wikționar afară (14/30 copiate), Î16–Î18; B3 Wikisource: 9.112 texte intră, 982 noi față de 2023, proba 28/30, Î19; B2 de pe TUF față de predicție (16/21).

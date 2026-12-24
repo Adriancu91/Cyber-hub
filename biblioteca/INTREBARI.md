@@ -141,3 +141,13 @@ scris (date despre oameni). **Propun:** Laboratorul o aduce pe TUF; un program i
 era la 31 dec 2022** și semnul „prima versiune făcută de un robot” (după grupul `bot` al contului, din istoric), apoi
 aruncă numele și IP-urile; în hub doar numărătorile. Varianta: (b) nu luăm istoricul și scoatem paginile revizuite după
 2022 (Wikimanuale 117, Wikivoyage 169, Wikiștiri 134 — MĂSURAT; pierdem și pagini vechi doar îndreptate). **Recomand (a).**
+
+## Î19 (părere, punctele 1 și 9) — Wikisource: ce facem cu textele „fără nume și fără an” (1.265, 21,7 MB)
+Regula celor 70 de ani le pune „neclar” (= nu intră). În ele (după categorii, MĂSURAT): **poeziile populare culese de
+Vasile Alecsandri** (200; culegătorul a murit în 1890, culegerile tipărite în anii 1850–1860), colinde (155), doine (131),
+o „Antologie de folclor din Maramureș” (98, **culegere modernă**: culegătorii pot fi în viață), cântece religioase,
+**Biblia de la București (1688; 87 de pagini, 5,3 MB)** și **„Legea nr. 2/1968, republicată în 1981”** (43 de pagini).
+**Propun:** (a) intră doar grupurile la care anul tipăririi se poate scrie dintr-o pagină citită: Alecsandri (anul
+culegerii lui) și Biblia de la București (1688) — un rând în potrivire cu anul și pagina citită; (b) antologia modernă și
+restul folclorului fără an rămân afară; (c) legea din 1968 trece la raftul „legi” (B4), nu la texte vechi. **Recomand
+(a)+(b)+(c).** Biblia de la București e ediția veche pe care ai cerut-o pentru religie (punctul 3 rămâne: raft separat).
