@@ -1,1 +1,1 @@
-liber · terminat 2026-12-24 22:12 (sesiunea 502) · următorul pas: R-V4a când vin rândurile M / Z / O cu rată fixă; R-3 în bibliotecă după „da”-ul centrului; rândurile OS pentru M-1c / M-1b; verdictele NaN (a) / (b)
+ocupat · început 2026-12-24 23:10 · sarcina: C-210 nota 22:39 (2) — R-3 partea sigură (dlogits 192 + dwide 36 MiB) în bibliotecă, SIMULARE la bit, PREDARE → OS cu proba și predicția · estimat gata: 01:10
