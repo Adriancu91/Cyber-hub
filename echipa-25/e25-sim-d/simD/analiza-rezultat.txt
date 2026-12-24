@@ -1,0 +1,22 @@
+SIM-D (SIMULARE pe procesor, model 4 x 256, lumea fictivă a probei D)
+braț | sămânța | memoria % (la capăt) | memoria % la pasul 3.600, (c) | nota nevăzuți % | nota văzuți % | text biți/octet (la capăt) | text la pasul 3.600, (c) | pierderea bio la ultimul pas cu biografii | min, ultima bucată
+(a) | 1 | 98.96 | — | 31.03 | 99.97 | 0.03465 | — | 0.2538 | 13.3
+(a) | 2 | 97.85 | — | 29.53 | 99.98 | 0.04021 | — | 0.2748 | 15.3
+(a) | 3 | 98.26 | — | 28.25 | 100.00 | 0.04024 | — | 0.2568 | 18.4
+(a) | 4 | 86.08 | — | 8.65 | 98.63 | 0.05621 | — | 0.3145 | 18.4
+(b) | 1 | 98.37 | — | 21.73 | 99.98 | 0.03639 | — | 0.2709 | 18.6
+(b) | 2 | 97.26 | — | 28.05 | 100.00 | 0.04169 | — | 0.2801 | 15.7
+(b) | 3 | 95.52 | — | 13.83 | 100.00 | 0.04044 | — | 0.2762 | 18.9
+(b) | 4 | 97.48 | — | 22.32 | 100.00 | 0.04335 | — | 0.287 | 19.8
+(c) | 1 | 7.92 | — | 6.80 | 99.25 | 1.86921 | — | 0.2295 | 16.9
+(c) | 2 | 10.66 | 99.67 | 8.30 | 99.30 | 1.78182 | 0.02685 | 0.2293 | 16.0
+(c) | 3 | 10.51 | 100.0 | 7.72 | 99.38 | 2.02416 | 0.02622 | 0.2293 | 16.4
+(c) | 4 | 9.22 | 99.85 | 8.43 | 99.43 | 1.86521 | 0.02784 | 0.23 | 16.9
+(a) semințe 4: nota medie 24.36 %, abaterea standard 10.54 p., plaja 22.38 p.; text mediu 0.04283; paza DA (pe semințele [1, 2, 3, 4])
+(b) semințe 4: nota medie 21.48 %, abaterea standard 5.84 p., plaja 14.22 p.; text mediu 0.04047; paza DA (pe semințele [1, 2, 3, 4])
+(c) semințe 4: nota medie 7.81 %, abaterea standard 0.74 p., plaja 1.63 p.; text mediu 1.88510; paza DA (pe semințele [2, 3, 4])
+
+(b) − (a) = -2.88 p.; zgomotul (abaterea standard cea mai mare) = 10.54 p.; 3 × zgomotul = 31.61
+(b) − (a) > 3 × zgomotul: False;  (b) > (c) (21.48 față de 7.81): True;  text (b) față de (a): -5.51 % (≤ +1 %): True
+VERDICT: NU TRECE — (b) față de (a): nedovedit (sub 2 × zgomotul)
+(informativ) cu zgomotul = plaja dintre semințe (22.38 p.): (b) − (a) > 3 × plaja: False

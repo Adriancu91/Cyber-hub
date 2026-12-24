@@ -28,7 +28,7 @@ def inainte(r):
 for (b, s), r in sorted(R.items()):
     ist = [h for h in r["istoric"] if h.get("pierdere_bio") is not None]
     i = inainte(r)
-    print(f"({b}) | {s} | {pct(r['memorie']['exact']):.2f} | {pct(i['memorie']['exact']) if i else '—'} | "
+    print(f"({b}) | {s} | {pct(r['memorie']['exact']):.2f} | {round(pct(i['memorie']['exact']), 2) if i else '—'} | "
           f"{pct(r['nota_proba']['exact']):.2f} | {pct(r['nota_invatare']['exact']):.2f} | "
           f"{r['text']['biti_pe_octet']:.5f} | {i['text']['biti_pe_octet'] if i else '—'} | "
           f"{ist[-1]['pierdere_bio'] if ist else float('nan')} | {r['istoric'][-1]['sec'] / 60:.1f}")
