@@ -43,3 +43,34 @@ Citit doar: `telecomanda/codec/` (lib, encode, tile, decode) și partea de cadre
   accepte); `ritm` cu numere foarte mari.
 
 PREDARE → cyber-universe: acest fișier + `reparatii-5/EC1-1-2/` (se aplică după `note-ec1/legare.diff`; `git apply --check` trece pe `d6a92c82` + legare).
+
+# Trecerea 3 (24 dec 2026, 11:30–11:50): `telecomanda/intrari`, `telecomanda/schimb`, `pachet`
+
+**Doar citire de cod + `cargo check` + teste pe procesor, în cloud; nimic în QEMU.** Ce ține de acces (poarta controlului, cine poate
+trimite rândurile, numele care arată a cheie) **sărit**. Predicția: `PREDICTIE-6.md`.
+
+## Se aplică și se compilează
+- Pe OS `main` **`d6a92c82`** (neschimbat), în ordinea `cec3` → `intrari` → `schimb` → `pachet` → `note-ec1`: `git apply --check` trece
+  la fiecare. Cu toate cinci + crate-ul `pachet_kronos`: `cargo check --release` al nucleului **0 erori, 44 de avertismente** (ca baza).
+- `cargo test --release`: `telecomanda/intrari` 8 / 8, `telecomanda/schimb` 7 / 7. Rust nightly 2026-12-23.
+
+| # | Fișier:rând (după aplicare) | Ce se poate întâmpla | Gravitate | Cât de sigur | Reparația |
+|---|---|---|---|---|---|
+| **PK-1** | `legari/pachet/aduce.sh` + `SUMA.txt` | Legarea e făcută pe `pachet_kronos` din hub-ul de la `c76ae3783` (09:22). `e25-pachete` l-a schimbat apoi (10:17–10:43: a2, discuții, bpe). Pe hub-ul de azi `aduce.sh` **refuză** („are alta suma … opresc”): sesiunea OS nu poate aplica pasul 3 cum scrie în predare. | blocaj (al predării) | **sigur** (rulat: suma azi `8e85fbef…`, așteptată `5749ddcf…` = cea de la `c76ae3783`) | în cuvinte: crate-ul se ia din commitul hub-ului `c76ae3783` (`git -C <hub> worktree add --detach <loc> c76ae3783`, apoi `aduce.sh <loc> <os>`: trece, încercat). Sau integratorul reface `SUMA.txt` pe crate-ul nou. Încercat și asta: cu crate-ul de azi, nucleul + `pachet-refa` se compilează (0 erori, 44); dacă trage aceleași ferestre, doar proba QEMU `antrenare-pachet-refa` o spune. |
+| **PK-2** | `kernel/src/shell/antrenare_pachet_refa.rs:82` | `&want[..want.len().min(12)]` taie textul după octetul 12. Dacă `date.harta.sha256` din rețetă nu e hex (o rețetă stricată sau scrisă de altă unealtă) și are o literă de 2 octeți peste octeții 11–12 (de ex. `ș`), nucleul **intră în panică** în loc să scrie `REFUZAT`; într-o listă, ca la Z7-3, se pierde lista. | mărunt (cere o rețetă stricată) | **sigur** (regula limbii; portat în test) | `reparatii-5/PK-2/reparatie.diff`: `want.get(..12).unwrap_or(want)`. Compilează (44). Test: `reparatii-5/teste` (azi pică, reparat trece). |
+| SC-1 | `kernel/src/net/telecomanda_schimb.rs:165-171` (`keep`) | `GTA` (fișier pus) pleacă spre pagină și când golirea discului (`fs::flush`) a dat eroare (rezultatul e aruncat). Pe stick scos sau stricat în acel moment, pagina crede că fișierul e pe disc. La fel la `primeste` de azi (`telecomanda.rs:1078`). | mărunt | probabil | în cuvinte: golirea intră în `done`; la eroare, `NUA … nu am putut goli discul` (fișierul rămâne sub nume, pagina știe că nu e sigur). Hotărârea e a sesiunii OS (schimbă ce vede pagina). |
+| SC-2 | `telecomanda_schimb.rs:159-161` + `drivers/usb/storage.rs:437` (Z1-1, încă neaplicat) | În probă fișierele merg în `/disk/primite`; pe placă în **`/usb/primite`**, stick-ul. Acolo scrierea iese tot câte 4 KiB pe comandă (Z1-1), plus FAT-ul de 2 ori + FSInfo + intrarea la fiecare bloc (Z1-3). Un bloc de 256 KiB ≈ 64 de comenzi ≈ 0,7 s cât bucla telecomenzii stă (fără cadre); 20 MB ≈ 1 min, 64 MiB ≈ 3 min; la fiecare fișier și `space` pe tot FAT-ul (Z1-6, ~1,6 s pe 64 GB). | lent | probabil (CALCUL din cifrele Z1-1, nemăsurat) | nimic nou: Z1-1 (scrieri mari) ar tăia de ~16 ori. Proba QEMU: `telecomanda-schimb` cu `FILES_IN` pe un disc de stick cu limită de comenzi (`throttling.iops-total=100`), ca la Z1-1. |
+| IN-1 | `kernel/src/net/telecomanda_intrari.rs` (`Event::Text`) + `telecomanda.rs:1209` | Un rând `t` lung (până la 16 KiB) se scrie literă cu literă; când coada tastaturii (60) e plină și programul nu mai ia taste 1 s, rândul se oprește la jumătate: o parte din text e scrisă, restul nu, pagina primește „coada tastaturii e plina” fără să știe cât a intrat. Cât așteaptă, bucla telecomenzii stă. | mărunt | probabil | în cuvinte: mesajul să spună câte litere au intrat (pagina poate relua de acolo); sau `t` peste ~60 de litere trimis pe drumul memoriei de copiere (`pune … text`). |
+
+**Bine făcut (citit):** `schimb` scrie fișierul în blocuri de 256 KiB sub `telecomanda.part`, verifică locul (mărime + 16 MiB) înainte,
+redenumește doar spre un nume liber (`free_name`, iar FAT-ul refuză oricum un nume luat, `fat32.rs:1014`), golește discul, abia apoi
+`GTA`; orice eșec (scriere scurtă, sumă, redenumire) șterge `.part`; ce rămâne după o pană se șterge la primul rând al sesiunii
+următoare; memoria e mărginită (un bloc la venit, un bloc la plecat). `intrari`: `release` la `Drop`, la `sus`, la `vedere`, la capăt;
+tastele pe care OS-ul nu le are se refuză cu numele lor. `pachet-refa`: doar citire, `no_std`, fără `unsafe`, fără dependențe; memoria
+cât `ferestre.bin` de câteva ori (MB), în regulă (probabil).
+**De știut (nu e greșeală de cod):** `pachet_kronos/Cargo.toml` scrie `license = "MIT"`, iar codul OS-ului e proprietar (D-015):
+hotărârea e a centrului / sesiunii OS.
+**Teste care lipsesc (în cuvinte):** `schimb` pe stick-ul FAT32 din QEMU cu limită de comenzi (SC-2); golirea care pică (SC-1);
+un `t` de 1 000 de litere fără program care să le ia (IN-1); `pachet-refa` cu o rețetă cu suma hărții stricată (PK-2).
+
+PREDARE → cyber-universe: această secțiune + `reparatii-5/PK-2/` (se aplică după `pachet/legare.diff` pe `d6a92c82`); PK-1 înaintea pasului 3.

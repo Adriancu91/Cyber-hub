@@ -1,4 +1,4 @@
-//! e25-revizie-os, runda a cincea: testele pe procesor ale reparațiilor R5-1, EC1-1, EC1-2.
+//! e25-revizie-os, runda a cincea: testele pe procesor ale reparațiilor R5-1, EC1-1, EC1-2, PK-2 (trecerea 3).
 //! Logica e scoasă din cod (OS `main` d6a92c82 + legarea `note-ec1`) și pusă lângă un sistem de fișiere în memorie.
 //! Fiecare test rulează „azi” (codul de acum) și „reparat”; așteptat: azi PICĂ, reparat TRECE.
 use std::collections::BTreeMap;
@@ -106,6 +106,20 @@ fn ec1_2(fixed: bool) -> bool {
     c1 == -1 && c2 == 0 && report_honest(&fs)
 }
 
+
+// ---------- PK-2: mesajul de refuz al hărții (antrenare_pachet_refa.rs, legarea `pachet`) ----------
+// The two forms of the expression, as in the kernel; `catch_unwind` stands for "the kernel did not panic".
+fn pk2_today(want: &str) -> String { format!("reteta {}…", &want[..want.len().min(12)]) }
+fn pk2_fixed(want: &str) -> String { format!("reteta {}…", want.get(..12).unwrap_or(want)) }
+fn pk2(f: fn(&str) -> String) -> bool {
+    // A recipe whose `date.harta.sha256` is not hex: an `ș` (2 bytes) over bytes 11-12; plus the normal cases.
+    let cases = ["0123456789aș-rest", "ab", "0123456789abcdef"];
+    std::panic::set_hook(Box::new(|_| {}));
+    let ok = cases.iter().all(|w| std::panic::catch_unwind(|| f(w)).is_ok());
+    let _ = std::panic::take_hook();
+    ok && f("0123456789abcdef") == "reteta 0123456789ab…"
+}
+
 fn main() {
     let mut all = true;
     let mut line = |name: &str, today: bool, fixed: bool| {
@@ -116,6 +130,7 @@ fn main() {
     line("R5-1", r5_1(arm_today), r5_1(arm_fixed));
     line("EC1-1", ec1_1(false), ec1_1(true));
     line("EC1-2", ec1_2(false), ec1_2(true));
+    line("PK-2", pk2(pk2_today), pk2(pk2_fixed));
     println!("{}", if all { "TOATE TREC: azi pica, reparat merge" } else { "CEVA NU E CA IN PREDICTIE" });
     std::process::exit(if all { 0 } else { 1 });
 }

@@ -1,0 +1,13 @@
+diff --git a/kernel/src/shell/antrenare_pachet_refa.rs b/kernel/src/shell/antrenare_pachet_refa.rs
+index 646b1e43..b886d798 100644
+--- a/kernel/src/shell/antrenare_pachet_refa.rs
++++ b/kernel/src/shell/antrenare_pachet_refa.rs
+@@ -79,7 +79,7 @@ fn check(d: &str, map_path: &str, out: &mut Vec<String>) -> Result<(), String> {
+     let map_bytes = read(map_path)?;
+     let map_sum = sha256::sha256_hex(&map_bytes);
+     match at(&r, &["date", "harta", "sha256"]).and_then(Json::ca_text) {
+-        Some(want) if want != map_sum => return Err(format!("harta are alta suma SHA-256 decat in reteta ({}…, reteta {}…)", &map_sum[..12], &want[..want.len().min(12)])),
++        Some(want) if want != map_sum => return Err(format!("harta are alta suma SHA-256 decat in reteta ({}…, reteta {}…)", &map_sum[..12], want.get(..12).unwrap_or(want))),
+         Some(_) => out.push(format!("antrenare pachet-refa: harta: suma SHA-256 = cea din reteta ({}…)", &map_sum[..12])),
+         None => out.push(format!("antrenare pachet-refa: harta: reteta nu are suma hartii (pachet fara sume de date); harta data are {}…", &map_sum[..12])),
+     }

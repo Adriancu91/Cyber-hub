@@ -54,3 +54,14 @@ PREDARE → cyber-universe: `RUNDA-5.md` (trecerea 1) + `LEGARI-CITITE.md` + `re
 - OS `main` tot la **`d6a92c82`** (`git log d6a92c82..origin/main` gol): nimic din brațul B (L2–L5), nici K2 / K5 / T5.
 - Legările lui `e25-integrator`: neschimbate de la trecerea 1 (`note-ec1`, `telecomanda/cec3`); `intrari/` și `schimb/` încă nu există.
 - Deci, după nota centrului: doar (1), fără nimic nou de citit; primele 10 de mai sus rămân valabile, diff-urile se aplică tot pe `d6a92c82`.
+
+## Trecerea 3 — 2026-12-24 11:30–11:50
+- OS `main` tot la **`d6a92c82`**: nimic din brațul B (L2–L5), nici K2 / K5 / T5. Z9-1, Z9-2, Z7-3, R4-1, R4-2 tot neaplicate.
+- **(1) Legări noi ale integratorului** (`telecomanda/intrari`, `telecomanda/schimb`, `pachet`) citite → `LEGARI-CITITE.md`, trecerea 3.
+  Toate cinci se aplică în ordine pe `d6a92c82` și se compilează (0 erori, 44). Noi: **PK-1** (sigur, blocaj al predării: `aduce.sh`
+  refuză pe hub-ul de azi; crate-ul se ia din hub `c76ae3783`), **PK-2** (sigur, mărunt: panică la un mesaj de refuz; `reparatii-5/PK-2/`),
+  SC-1, SC-2, IN-1 (probabil, mărunte / lent). Fișierele primite prin `schimb`: fără pierdere de date găsită.
+
+### Primele 10, acum
+1. **Z9-1** · 2. **R4-1** · 3. **EC1-3** · 4. **Z9-2** · 5. **R4-2** · 6. **EC1-1** · 7. **Z7-3** · 8. **PK-1** (pasul 3 nu se poate
+aplica cum e predat) · 9. **R5-2** · 10. **R5-3**. (Apoi: R5-1, PK-2, SC-2, EC1-2, SC-1, IN-1, R5-5, TC-1.)
