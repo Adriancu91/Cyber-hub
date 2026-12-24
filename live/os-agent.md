@@ -1,8 +1,8 @@
 # Agentul de bord — starea live (Cyber Universe OS)
 
-**Actualizat:** 2026-12-24 04:02 (ceasul OS-ului) · tura 16 · fara abateri noi
+**Actualizat:** 2026-12-24 04:04 (ceasul OS-ului) · tura 17 · fara abateri noi
 
-## Rezumatul lui Claude (2026-12-24 04:02, acum)
+## Rezumatul lui Claude (2026-12-24 04:02; urmatorul la abatere sau la ~10 min)
 **Acum ruleaza:** lista automata, cu comanda „kronos” pe modelul „ultimul-513” (raport in /usb/auto/raport-20261224-0330.txt). Nu sunt alte lucrari in asteptare.
 
 **Calculatorul:** pornit de aproximativ 6 ore si 18 minute. Memorie libera: circa 120 GiB, folosita: circa 7,5 GiB.
@@ -19,17 +19,17 @@
 ## Cifrele brute (la fiecare 2 min, fara Claude)
 ```
 $ uptime
-pornit de 22678.30 s
+pornit de 22816.18 s
 $ mem
-memorie: libera 123100 MiB, folosita 7829688 KiB (heap 44863 / 7119368 KiB)
+memorie: libera 123100 MiB, folosita 7829688 KiB (heap 44865 / 7119368 KiB)
 $ lucrare stare
 lucrarile din /usb/lucrari:
   niciuna (fisele: <nume>.txt; vezi docs/LUCRARI.md)
 $ net
   I219-LM  MAC xx:xx:xx:xx:xx:xx
-  pachete trimise 30892, primite 45728
+  pachete trimise 31147, primite 46026
   legatura: da, 100 Mb/s, full duplex; PHY 015400a6 (BMSR 796d); bloc DMA 0x20ae000
-  registre: CTRL 00100240, STATUS 40080443, CTRL_EXT 815a1027, EXTCNF_CTRL 002c0089, PHY_CTRL 0004000c, FWSM 60000040, FEXTNVM 08430a02, FEXTNVM4 20000007, RCTL 04008002, TCTL 000400fa, RDBAL 020ae000, RDBAH 00000000, RDH 00000000, RDT 0000001f, TDH 0000000c, TDT 0000000c (pasii de pornire: log e1000)
+  registre: CTRL 00100240, STATUS 40080443, CTRL_EXT 815a1027, EXTCNF_CTRL 002c0089, PHY_CTRL 0004000c, FWSM 60000040, FEXTNVM 08430a02, FEXTNVM4 20000007, RCTL 04008002, TCTL 000400fa, RDBAL 020ae000, RDBAH 00000000, RDH 0000000a, RDT 00000009, TDH 0000000b, TDT 0000000b (pasii de pornire: log e1000)
   IPv4 x.x.x.x  masca x.x.x.x  ruta x.x.x.x  DNS x.x.x.x
 $ lista automata
 in lucru (/usb/auto/raport-20261224-0330.txt); ultimul rand pornit: [1/1] run kronos --model ultimul-513 --note-kronos /usb/antrenare
