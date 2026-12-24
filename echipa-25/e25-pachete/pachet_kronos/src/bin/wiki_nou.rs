@@ -40,6 +40,9 @@ fn nume(p: &Path) -> String {
 
 fn ruleaza() -> Result<(), String> {
     let mut a: Vec<String> = std::env::args().skip(1).collect();
+    // `--plin` (runda a șaptesprezecea): desfacerea plină, `pachet_kronos::plin` (tabelele în rânduri, valorile din șabloane)
+    let plin = a.iter().any(|x| x == "--plin");
+    a.retain(|x| x != "--plin");
     let mut ia = |k: &str| -> Vec<String> {
         let mut v = Vec::new();
         let mut i = 0;
@@ -73,6 +76,7 @@ fn ruleaza() -> Result<(), String> {
     let sha_dat = ia("--sha256-sursa").into_iter().next();
     let desfacere = match ia("--desfacere").into_iter().next() {
         Some(x) => x,
+        None if !arhive.is_empty() && plin => String::from(pachet_kronos::plin::DESFACERE_PLIN),
         None if !arhive.is_empty() => String::from(wikitext::DESFACERE),
         None => return Err(String::from("lipsește --desfacere")),
     };
@@ -193,7 +197,7 @@ fn ruleaza() -> Result<(), String> {
         let mut sume = Vec::new();
         for a in &arhive {
             let c = comun::articole_din_arhiva(a, |p| {
-                let t = wikitext::desface(&p.text);
+                let t = if plin { pachet_kronos::plin::desface_plin(&p.text).text } else { wikitext::desface(&p.text) };
                 let rand = rand_jsonl(&p.id, &p.titlu, &t);
                 hart.actualizeaza(rand.as_bytes());
                 if let Some(f) = fart.as_mut() {

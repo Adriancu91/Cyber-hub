@@ -87,3 +87,7 @@ Pe cele **91** de articole din fluxuri care sunt și în W2 (după id), textul n
   `cargo run --release --bin wiki_nou -- --arhiva arhiva.xml.bz2 …` (verigile 1–6 dintr-o dată, `WIKI-NOU.md` §7).
 - Viteza (măsurată aici, un singur fir): 913 KB de arhivă (3,2 MB de XML, 100 de pagini) în 0,14 s cu tot cu desfacerea,
   față de 0,10 s doar pentru `bzcat`; arhiva întreagă (760 MiB) ar lua deci în jur de 2 minute (socoteală, nemăsurat pe ea).
+
+## 5. Runda a șaptesprezecea: desfacerea plină
+Ce „nu face” desfacerea de mai sus (tabelele, valorile din șabloane) face acum `pachet_kronos::plin` (`desface --plin`,
+`wiki_nou --plin`), alături, fără să schimbe un octet din `desface`: regulile și măsura în `TABELE-SABLOANE.md`.

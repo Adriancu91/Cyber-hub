@@ -4,6 +4,8 @@
 //!
 //! ```text
 //! desface <arhiva.xml.bz2> [<arhiva2.xml.bz2> ...] > articole.jsonl     (--wikitext: textul nedesfăcut, pentru probe)
+//! desface --plin <arhiva.xml.bz2> ... > articole.jsonl   (desfacerea plină, `pachet_kronos::plin`: tabelele în rânduri,
+//!                                                         șabloanele de valori desfăcute, `goluri` și `semne` pe rând)
 //! ```
 //! Fiecare rând: `{"id": "...", "title": "...", "text": "..."}` (ca `json.dumps(…, ensure_ascii=False)`), în ordinea
 //! arhivei. Pe ecranul de erori: câte pagini, câte articole, suma fiecărei arhive.
@@ -18,7 +20,8 @@ use pachet_kronos::xml_wiki::rand_jsonl;
 fn main() {
     let mut a: Vec<String> = std::env::args().skip(1).collect();
     let brut = a.iter().any(|x| x == "--wikitext");
-    a.retain(|x| x != "--wikitext");
+    let plin = a.iter().any(|x| x == "--plin");
+    a.retain(|x| x != "--wikitext" && x != "--plin");
     if a.is_empty() {
         eprintln!("desface <arhiva.xml.bz2> ... > articole.jsonl");
         std::process::exit(2);
@@ -27,6 +30,10 @@ fn main() {
     let mut o = BufWriter::new(out.lock());
     for f in &a {
         let r = comun::articole_din_arhiva(f, |p| {
+            if plin {
+                let d = pachet_kronos::plin::desface_plin(&p.text);
+                return o.write_all(pachet_kronos::plin::rand_jsonl_plin(&p.id, &p.titlu, &d).as_bytes()).map_err(|e| e.to_string());
+            }
             let t = if brut { p.text.clone() } else { wikitext::desface(&p.text) };
             o.write_all(rand_jsonl(&p.id, &p.titlu, &t).as_bytes()).map_err(|e| e.to_string())
         });

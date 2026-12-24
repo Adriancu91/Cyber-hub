@@ -69,7 +69,8 @@ fn fereste(s: &str, o: &mut String) {
     }
 }
 
-fn pune_la_loc(s: &str) -> String {
+/// Pune la loc semnele ferite (zona privată U+F0000 + cod → semnul), pasul 12 (folosit și de `plin`).
+pub fn pune_la_loc(s: &str) -> String {
     s.chars()
         .map(|c| {
             let v = c as u32;

@@ -121,3 +121,25 @@ $R $P/target/release/discutii --spatiu 1 --arhiva $B/discutii-articole/rowiki-20
 Ce s-a măsurat aici: C1 pe arhiva multistream întreagă (465 s, un fir, două treceri; 9.269 de fire, 168 cu `NUME` — `ANONIM.md` §4), C2 cu potrivirea `wikipedia_ro.tsv`,
 C3 pe arhiva întreagă (`TEXTE-VECHI.md` §5); C4 doar pe o arhivă inventată (`DISCUTII.md` §8). Verificarea programelor:
 `cargo test --release --offline --test anonim --test discutii --test discutii_articole --test drepturi --test categorii`.
+
+## D. Runda a șaptesprezecea (24 dec 2026): desfacerea plină — tabelele și valorile din șabloane (`TABELE-SABLOANE.md`)
+Aceleași variabile (`H`, `P`, `A` = arhiva Wikipediei 1 dec 2026, `S`, `D`, `R`, `K`, `B`). Timpii sunt MĂSURAȚI aici, un fir.
+```sh
+cd $P && git -C $H pull --ff-only && cargo build --release --offline --bin desface --bin wiki_nou --bin masura_sabloane
+cargo test --release --offline --test plin --test wikitext --test capat     # trebuie: toate verzi
+# D1. măsura (doar numere, ~7 min): ce pierdea desfacerea de azi și ce rămâne după cea plină
+$R $P/target/release/masura_sabloane $A --top 120 > $D/masura_sabloane_20261201.json
+# D2. articolele din nou, cu desfacerea plină: fiecare rând are în plus "goluri" (câte [...] au rămas) și "semne" (["SCHELET"])
+$R $P/target/release/desface --plin $A > $B/articole_plin_20261201.jsonl
+# D3. Wikipedia nouă din nou, cu desfacerea plină (aceleași argumente ca la A, plus --plin; manifestul scrie
+#     "desfacere": "pachet_kronos::plin v1 …")
+#     $R $P/target/release/wiki_nou --plin --arhiva $A … (restul ca în A)
+```
+| ieșire | unde |
+|---|---|
+| `articole_plin_20261201.jsonl`, bucata nouă cu `--plin` | **TUF** |
+| `masura_sabloane_20261201.json` (numere și nume de șabloane) | **hub** (`laborator-tuf/biblioteca/`) |
+
+Cititorii: un rând cu `"goluri": N > 0` are în text `[…]` în locul unui șablon pe care programul nu l-a putut desface sigur
+(de obicei date luate din Wikidata: primarul, populația, datele de naștere); `SCHELET` = un tabel cu alt tabel înăuntru, iar
+fără el rămân sub 300 de litere. Regula `SCHELET` din sită se poate muta pe acest semn.

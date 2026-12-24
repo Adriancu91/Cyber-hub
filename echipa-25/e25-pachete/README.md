@@ -94,3 +94,8 @@ let pachet = pachet_kronos::reteta::pachet_os(&intrare /* rezultat.json, harta, 
   cu regula celor 70 de ani** — anii morții și ai publicării din tabelul public al categoriilor sitului, verdictul „intră / nu
   intră / neclar” (`pachet_kronos::drepturi`, `TEXTE-VECHI.md` §5, `tests/drepturi.rs`); **`raft`** cu `AFARA-automat` (pe
   niciun raft) și `SEMN-in-viata` în a patra coloană (`tests/categorii.rs`); `RULARE-TUF.md` §C.
+- Runda a șaptesprezecea: **desfacerea plină** — `pachet_kronos::plin` (tabelele `{| |}` în rânduri de text cu celulele
+  despărțite de ` | `, `rowspan` umplut, coloanele de imagini scoase; ~60 de șabloane de valori desfăcute după regulile
+  noastre; șabloanele necunoscute din fraze → `[…]`, numărate; `SCHELET` pentru articolele rămase fără text), cu
+  `desface --plin` și `wiki_nou --plin`; `desface` de azi (forma W2) neschimbat la octet. Măsura pe arhiva întreagă și
+  proba pe 30 de articole: **`TABELE-SABLOANE.md`** (programul `masura_sabloane`, `examples/proba30.rs`, `tests/plin.rs`).

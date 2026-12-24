@@ -1,0 +1,1105 @@
+//! Desfacerea „plină” a wikitext-ului (runda a șaptesprezecea, `../TABELE-SABLOANE.md`): aceiași pași ca
+//! [`crate::wikitext::desface`] (forma W2, neschimbată), dar pasul 4 nu mai aruncă totul:
+//! - **tabelele** `{| … |}` simple devin rânduri de text, câte un rând de tabel pe rând, celulele despărțite de ` | `
+//!   (titlul tabelului pe primul rând; `rowspan` umplut pe rândurile de dedesubt); un tabel cu alt tabel înăuntru nu se
+//!   desface (se numără, iar articolul care rămâne fără text primește semnul `SCHELET`);
+//! - **șabloanele dese de valori** (numere, unități, date, limbi, secole, traduceri lipsă …) sunt desfăcute în textul lor,
+//!   după regulile scrise de noi în [`regula`]; cele care nu au text de afișat (note, steaguri, „necesită citare” …) dispar
+//!   fără urmă;
+//! - un șablon necunoscut pus **în mijlocul unui rând de text** nu mai lasă fraza ciuntită în tăcere: în locul lui rămâne
+//!   [`GOL`] (`[…]`), iar [`Desfacut::goluri`] îl numără. Șabloanele pe rândul lor (casete, navigări) dispar ca înainte.
+//!
+//! Fără `std`, fără dependențe. Nu e copia niciunei unelte: regulile sunt citite din paginile publice ale șabloanelor
+//! (arhiva Wikipediei, spațiul „Format:”) și scrise de noi, doar pentru ce se poate desface sigur.
+
+use alloc::string::String;
+use alloc::vec::Vec;
+
+use crate::wikitext;
+
+/// Ce scriu programele la `desfacere` când folosesc desfacerea plină.
+pub const DESFACERE_PLIN: &str = "pachet_kronos::plin v1 (TABELE-SABLOANE.md, peste wikitext v1)";
+
+/// Semnul pus în locul unui șablon necunoscut din mijlocul unui rând de text.
+pub const GOL: &str = "[…]";
+
+/// Despărțitorul celulelor unui rând de tabel.
+pub const CELULE: &str = " | ";
+
+/// Cât de adânc desfacem șabloane în șabloane (pază împotriva buclelor).
+const ADANC: usize = 12;
+
+/// Rezultatul desfacerii pline a unui articol.
+#[derive(Clone, Debug, Default, PartialEq)]
+pub struct Desfacut {
+    pub text: String,
+    /// câte [`GOL`] au rămas în text
+    pub goluri: usize,
+    /// câte dintre ele sunt în rândurile venite din tabele (textul de dinainte nu avea tabelele deloc)
+    pub goluri_tabel: usize,
+    /// numele șabloanelor din goluri, în ordine
+    pub nume_goluri: Vec<String>,
+    /// tabele desfăcute în rânduri / tabele lăsate deoparte (cu alt tabel înăuntru)
+    pub tabele: usize,
+    pub tabele_complexe: usize,
+    /// rânduri de text venite din tabele
+    pub randuri_tabel: usize,
+    /// șabloane desfăcute în text după [`regula`]
+    pub sabloane_desfacute: usize,
+    /// articol care rămâne doar cu introducerea și categoriile (un tabel nedesfăcut, sub 300 de litere de text)
+    pub schelet: bool,
+}
+
+#[derive(Clone, Copy, Debug, PartialEq, Eq)]
+pub enum Fel {
+    Sablon,
+    Tabel,
+}
+
+/// O bucată de pe nivelul de sus: șablon `{{…}}` (sau parametru `{{{…}}}`) ori tabel `{|…|}`, de la `a` la `z`.
+#[derive(Clone, Copy, Debug, PartialEq, Eq)]
+pub struct Bucata {
+    pub a: usize,
+    pub z: usize,
+    pub fel: Fel,
+}
+
+fn la_inceput_de_rand(b: &[u8], i: usize) -> bool {
+    let mut k = i;
+    while k > 0 {
+        match b[k - 1] {
+            b'\n' => return true,
+            b' ' | b'\t' | b':' => k -= 1,
+            _ => return false,
+        }
+    }
+    true
+}
+
+/// Capătul bucății care începe la `i` (aceeași stivă ca pasul 4 din `wikitext`).
+fn capat(b: &[u8], i: usize) -> Option<usize> {
+    let mut stiva: Vec<u8> = Vec::new();
+    let mut k = i;
+    while k < b.len() {
+        if b[k..].starts_with(b"{{{") && !b[k..].starts_with(b"{{{{") {
+            stiva.push(b'P');
+            k += 3;
+        } else if b[k..].starts_with(b"}}}") && stiva.last() == Some(&b'P') {
+            stiva.pop();
+            k += 3;
+        } else if b[k] == b'{' && k + 1 < b.len() && b[k + 1] == b'{' {
+            stiva.push(b'T');
+            k += 2;
+        } else if b[k] == b'{' && k + 1 < b.len() && b[k + 1] == b'|' && la_inceput_de_rand(b, k) {
+            stiva.push(b'B');
+            k += 2;
+        } else if b[k] == b'}' && k + 1 < b.len() && b[k + 1] == b'}' && stiva.last() == Some(&b'T') {
+            stiva.pop();
+            k += 2;
+        } else if b[k] == b'|' && k + 1 < b.len() && b[k + 1] == b'}' && stiva.last() == Some(&b'B')
+            && la_inceput_de_rand(b, k)
+        {
+            stiva.pop();
+            k += 2;
+        } else {
+            k += 1;
+        }
+        if stiva.is_empty() {
+            return Some(k);
+        }
+    }
+    None
+}
+
+/// Bucățile de pe nivelul de sus, în ordine (exact cele pe care pasul 4 din `wikitext` le scoate).
+pub fn bucati(s: &str) -> Vec<Bucata> {
+    let b = s.as_bytes();
+    let mut v = Vec::new();
+    let mut i = 0;
+    while i < b.len() {
+        let sablon = b[i] == b'{' && i + 1 < b.len() && b[i + 1] == b'{';
+        let tabel = b[i] == b'{' && i + 1 < b.len() && b[i + 1] == b'|' && la_inceput_de_rand(b, i);
+        if !sablon && !tabel {
+            i += 1;
+            continue;
+        }
+        match capat(b, i) {
+            Some(z) => {
+                v.push(Bucata { a: i, z, fel: if tabel { Fel::Tabel } else { Fel::Sablon } });
+                i = z;
+            }
+            None => i += 2,
+        }
+    }
+    v
+}
+
+/// Funcțiile și cuvintele magice ale analizorului: numele lor e partea dinaintea lui `:` (cu tot cu `:`).
+const FUNCTII: &[&str] = &[
+    "formatnum", "lc", "uc", "lcfirst", "ucfirst", "padleft", "padright", "urlencode", "anchorencode", "fullurl",
+    "localurl", "ns", "plural", "grammar", "gender", "int", "msg", "subst", "safesubst", "msgnw", "raw", "tag",
+    "displaytitle", "defaultsort", "sortare implicită", "titlu afișat", "nr", "numberofarticles",
+];
+
+/// Numele unui șablon din interiorul lui `{{…}}`: până la primul `|` (sau `:` pentru funcțiile analizorului), fără
+/// prefixul `Format:` / `Template:`, cu `_` → spațiu, spațiile strânse, prima literă mare.
+pub fn nume(inner: &str) -> String {
+    let cap = inner.find('|').unwrap_or(inner.len());
+    let mut n = inner[..cap].trim();
+    if let Some(p) = n.find(':') {
+        let pre = n[..p].trim();
+        let mic: String = pre.chars().flat_map(|c| c.to_lowercase()).collect();
+        if pre.starts_with('#') || FUNCTII.contains(&mic.as_str()) {
+            let mut o = mic;
+            o.push(':');
+            return o;
+        }
+        if matches!(mic.as_str(), "format" | "template" | "șablon" | "formate") {
+            n = n[p + 1..].trim();
+        }
+    }
+    let mut o = String::with_capacity(n.len());
+    let mut spatiu = false;
+    for c in n.chars() {
+        let c = if c == '_' { ' ' } else { c };
+        if c.is_whitespace() {
+            spatiu = true;
+            continue;
+        }
+        if spatiu && !o.is_empty() {
+            o.push(' ');
+        }
+        spatiu = false;
+        if o.is_empty() {
+            o.extend(c.to_uppercase());
+        } else {
+            o.push(c);
+        }
+    }
+    o
+}
+
+/// Împarte la `sep` doar pe nivelul de sus (nu în `[[…]]`, `{{…}}`).
+fn imparte<'a>(s: &'a str, sep: &str) -> Vec<&'a str> {
+    let b = s.as_bytes();
+    let sb = sep.as_bytes();
+    let mut v = Vec::new();
+    let (mut leg, mut sab) = (0i32, 0i32);
+    let mut i = 0;
+    let mut ultim = 0;
+    while i < b.len() {
+        if b[i..].starts_with(b"[[") {
+            leg += 1;
+            i += 2;
+            continue;
+        }
+        if b[i..].starts_with(b"]]") && leg > 0 {
+            leg -= 1;
+            i += 2;
+            continue;
+        }
+        if b[i..].starts_with(b"{{") {
+            sab += 1;
+            i += 2;
+            continue;
+        }
+        if b[i..].starts_with(b"}}") && sab > 0 {
+            sab -= 1;
+            i += 2;
+            continue;
+        }
+        if leg == 0 && sab == 0 && b[i..].starts_with(sb) {
+            v.push(&s[ultim..i]);
+            i += sb.len();
+            ultim = i;
+            continue;
+        }
+        i += 1;
+    }
+    v.push(&s[ultim..]);
+    v
+}
+
+/// Parametrii unui șablon: cei fără nume (în ordine) și cei cu nume (`nume = valoare`).
+#[derive(Debug, Default)]
+pub struct Parametri<'a> {
+    /// partea dinaintea primului `|` (numele, cu tot cu argumentul funcțiilor: `#tag:ref`)
+    pub cap: &'a str,
+    pub poz: Vec<&'a str>,
+    pub numite: Vec<(String, &'a str)>,
+}
+
+impl<'a> Parametri<'a> {
+    pub fn din(inner: &'a str) -> Self {
+        let mut p = Parametri::default();
+        let parti = imparte(inner, "|");
+        p.cap = parti[0];
+        for x in parti.into_iter().skip(1) {
+            // `nume=valoare` doar dacă `=` e înaintea oricărui `[[` / `{{` / `<`
+            let eg = x.find('=');
+            let alt = [x.find("[["), x.find("{{"), x.find('<')].into_iter().flatten().min();
+            match eg {
+                Some(e) if alt.map_or(true, |a| e < a) && !x[..e].trim().is_empty() => {
+                    p.numite.push((String::from(x[..e].trim()), &x[e + 1..]));
+                }
+                _ => p.poz.push(x),
+            }
+        }
+        // `1=…`, `2=…` țin locul celor fără nume
+        p
+    }
+    /// Parametrul fără nume `k` (de la 1), sau cel numit „k”.
+    pub fn n(&self, k: usize) -> Option<&'a str> {
+        let mut c = [0u8; 4];
+        let _ = &mut c;
+        let kk = alloc::format!("{}", k);
+        if let Some((_, v)) = self.numite.iter().rev().find(|(n, _)| *n == kk) {
+            return Some(v);
+        }
+        self.poz.get(k - 1).copied()
+    }
+    pub fn numit(&self, n: &str) -> Option<&'a str> {
+        self.numite.iter().rev().find(|(x, _)| x.as_str() == n).map(|x| x.1)
+    }
+}
+
+/// Ce face desfacerea plină cu un șablon.
+pub enum Regula {
+    /// nu are text de afișat (note, steaguri, semne de întreținere): dispare fără gol
+    Nimic,
+    /// textul lui (wikitext, desfăcut mai departe); `None` = nu se poate desface sigur → gol
+    Text(fn(&Parametri) -> Option<String>),
+    /// șablon de limbă: `în <limba> <text>` (`true`) sau `<limba> <text>` (`false`, felul `lang-xx`)
+    Limba(&'static str, bool),
+}
+
+fn param(p: &Parametri, k: usize) -> Option<String> {
+    p.n(k).map(|x| String::from(x.trim())).filter(|x| !x.is_empty())
+}
+
+fn numit(p: &Parametri, n: &str) -> Option<String> {
+    p.numit(n).map(|x| String::from(x.trim())).filter(|x| !x.is_empty())
+}
+
+/// Șabloanele care nu afișează text de citit: note și trimiteri, semne de întreținere, steaguri mici, „(în engleză)” din
+/// bibliografii, arhivări, spații de aliniere. Dispar fără gol.
+pub const NIMIC: &[&str] = &[
+    "Sfn", "Sfnp", "Sfnm", "Rp", "R", "Refn", "Efn", "Note label", "Ref label", "Notă", "Nota", "Webarchive",
+    "Legătură nefuncțională", "Necesită citare", "Nc", "Citation needed", "Cn", "Clarificare", "Control de autoritate",
+    "Referințe", "Anchor", "0", "Flagicon", "Drapel", "Lire en ligne", "Ien", "En icon", "Ro icon", "Fr icon",
+    "De icon", "Hu icon", "Es icon", "Ru icon", "It icon", "Pl icon", "Bg icon", "Pt icon", "Nl icon", "Sv icon",
+    "Creștere", "Scădere", "Increase", "Decrease", "Steady", "Constant",
+    "Uk icon", "Ja icon", "Cs icon", "Flagicon image", "Flagdeco", "Verify credibility", "Ciot-geo-SUA", "Ciot", "Clear", "-",
+];
+
+const LUNI: &[&str] = &[
+    "ianuarie", "februarie", "martie", "aprilie", "mai", "iunie", "iulie", "august", "septembrie", "octombrie",
+    "noiembrie", "decembrie",
+];
+
+/// Limbile șabloanelor scurte (`{{hu|…}}`, `{{lang-en|…}}`, `{{langx|en|…}}`).
+const LIMBI: &[(&str, &str)] = &[
+    ("hu", "maghiară"), ("en", "engleză"), ("la", "latină"), ("uk", "ucraineană"), ("de", "germană"),
+    ("bg", "bulgară"), ("ru", "rusă"), ("fr", "franceză"), ("ro", "română"), ("ar", "arabă"), ("el", "greacă"),
+    ("grc", "greacă veche"), ("pl", "poloneză"), ("it", "italiană"), ("es", "spaniolă"), ("pt", "portugheză"),
+    ("sr", "sârbă"), ("tr", "turcă"), ("ja", "japoneză"), ("zh", "chineză"), ("he", "ebraică"), ("cs", "cehă"),
+    ("sk", "slovacă"), ("nl", "neerlandeză"), ("sv", "suedeză"), ("fa", "persană"), ("th", "thailandeză"),
+    ("ko", "coreeană"), ("hr", "croată"), ("sl", "slovenă"), ("fi", "finlandeză"), ("da", "daneză"), ("no", "norvegiană"),
+    ("yi", "idiș"), ("hy", "armeană"), ("ka", "georgiană"), ("be", "belarusă"), ("lt", "lituaniană"), ("lv", "letonă"),
+    ("et", "estonă"), ("sq", "albaneză"), ("mk", "macedoneană"), ("rup", "aromână"), ("ga", "irlandeză"),
+];
+
+fn limba(cod: &str) -> Option<&'static str> {
+    let c: String = cod.trim().chars().flat_map(|c| c.to_lowercase()).collect();
+    let c = if c == "gr" { String::from("el") } else { c };
+    LIMBI.iter().find(|x| x.0 == c).map(|x| x.1)
+}
+
+/// Un număr scris ca în română: mii despărțite cu `.`, zecimalele cu `,` (`formatnum`). Altceva decât un număr → `None`.
+pub fn numar_ro(x: &str) -> Option<String> {
+    let x = x.trim();
+    let (semn, x) = match x.strip_prefix('-').or_else(|| x.strip_prefix('−')) {
+        Some(r) => ("−", r),
+        None => ("", x),
+    };
+    let (int, frac) = match x.find('.') {
+        Some(k) => (&x[..k], Some(&x[k + 1..])),
+        None => (x, None),
+    };
+    // `,` doar ca despărțitor de mii, în grupe de câte 3 („1,234,567”); „12,5” nu e număr de formatat
+    let grupe: Vec<&str> = int.split(',').collect();
+    if grupe.len() > 1 && (grupe[0].is_empty() || grupe[0].len() > 3 || grupe[1..].iter().any(|g| g.len() != 3)) {
+        return None;
+    }
+    let int = int.replace(',', "");
+    if int.is_empty() || !int.bytes().all(|c| c.is_ascii_digit()) || frac.is_some_and(|f| f.is_empty() || !f.bytes().all(|c| c.is_ascii_digit())) {
+        return None;
+    }
+    let mut o = String::from(semn);
+    let n = int.len();
+    for (k, c) in int.chars().enumerate() {
+        if k > 0 && (n - k) % 3 == 0 && n > 4 {
+            o.push('.');
+        }
+        o.push(c);
+    }
+    if let Some(f) = frac {
+        o.push(',');
+        o.push_str(f);
+    }
+    Some(o)
+}
+
+fn data_ro(an: &str, luna: &str, zi: &str) -> Option<String> {
+    let l: usize = luna.trim().parse().ok().filter(|&l| (1..=12).contains(&l))?;
+    let mut o = String::new();
+    if !zi.trim().is_empty() {
+        let z: usize = zi.trim().parse().ok().filter(|&z| (1..=31).contains(&z))?;
+        o.push_str(&alloc::format!("{} ", z));
+    }
+    o.push_str(LUNI[l - 1]);
+    if !an.trim().is_empty() {
+        o.push(' ');
+        o.push_str(an.trim());
+    }
+    Some(o)
+}
+
+fn r_formatnum(p: &Parametri) -> Option<String> {
+    // `{{formatnum:1234}}` (argumentul e în `cap`, după `:`) sau `{{Formatnum|1234}}`
+    let v = match p.cap.find(':') {
+        Some(k) if p.cap.trim_start().starts_with(['f', 'F']) && p.cap[..k].trim().eq_ignore_ascii_case("formatnum") => &p.cap[k + 1..],
+        _ => p.n(1)?,
+    };
+    if v.contains("{{") {
+        return None;
+    }
+    numar_ro(v).or_else(|| Some(String::from(v.trim())))
+}
+fn r_p1(p: &Parametri) -> Option<String> {
+    param(p, 1)
+}
+fn r_p2(p: &Parametri) -> Option<String> {
+    param(p, 2)
+}
+fn r_mp(p: &Parametri) -> Option<String> {
+    Some(alloc::format!("{}{}", param(p, 1)?, param(p, 2).unwrap_or_default()))
+}
+fn r_ill_wd(p: &Parametri) -> Option<String> {
+    numit(p, "3").or_else(|| numit(p, "text")).or_else(|| p.poz.get(2).map(|x| String::from(x.trim())).filter(|x| !x.is_empty()))
+}
+fn r_ill(p: &Parametri) -> Option<String> {
+    param(p, 4).or_else(|| param(p, 2))
+}
+fn r_data(p: &Parametri) -> Option<String> {
+    let a = param(p, 1)?;
+    if let (Some(l), z) = (param(p, 2), param(p, 3)) {
+        return data_ro(&a, &l, &z.unwrap_or_default());
+    }
+    let parti: Vec<&str> = a.split('-').collect();
+    if parti.len() == 3 && parti.iter().all(|x| !x.is_empty() && x.bytes().all(|c| c.is_ascii_digit())) {
+        return data_ro(parti[0], parti[1], parti[2]);
+    }
+    if a.bytes().all(|c| c.is_ascii_digit()) || a.chars().any(|c| c.is_alphabetic()) {
+        return Some(a); // „12 martie 2008”, „2008”
+    }
+    None
+}
+fn r_dts_ro(p: &Parametri) -> Option<String> {
+    // `{{{1}}} {{MONTHNAME|{{{2}}}}} {{{3|}}}`: ziua, luna (număr), anul
+    let z = param(p, 1).unwrap_or_default();
+    data_ro(&param(p, 3).unwrap_or_default(), &param(p, 2)?, &z)
+}
+fn r_dim(p: &Parametri) -> Option<String> {
+    let a = param(p, 1)?;
+    let f = |x: &str| numar_ro(x).unwrap_or_else(|| String::from(x));
+    match (param(p, 2), param(p, 3)) {
+        (Some(b), Some(u)) => Some(alloc::format!("{}–{} {}", f(&a), f(&b), unitate(&u))),
+        (Some(u), None) => Some(alloc::format!("{} {}", f(&a), unitate(&u))),
+        _ => Some(f(&a)),
+    }
+}
+fn r_conversie(p: &Parametri) -> Option<String> {
+    let a = param(p, 1)?;
+    let f = |x: &str| numar_ro(x).unwrap_or_else(|| String::from(x));
+    let b = param(p, 2)?;
+    if matches!(b.as_str(), "-" | "–" | "to" | "and" | "și" | "or" | "sau" | "x" | "by") {
+        let c = param(p, 3)?;
+        let u = param(p, 4)?;
+        let leg = match b.as_str() { "-" | "–" => "–", "to" => " la ", "and" | "și" => " și ", "x" | "by" => " × ", _ => " sau " };
+        return Some(alloc::format!("{}{}{} {}", f(&a), leg, f(&c), unitate(&u)));
+    }
+    Some(alloc::format!("{} {}", f(&a), unitate(&b)))
+}
+
+/// Unitățile scrise scurt în `{{conversie}}`: `C` → `°C`, `km2` → `km²` …
+fn unitate(u: &str) -> String {
+    let u = u.trim();
+    String::from(match u {
+        "C" | "°C" | "degC" => "°C",
+        "F" | "°F" | "degF" => "°F",
+        "km2" | "sqkm" => "km²",
+        "m2" | "sqm" => "m²",
+        "mi2" | "sqmi" => "mi²",
+        "ft2" | "sqft" => "ft²",
+        "m3" => "m³",
+        "km/h" | "kph" | "kmh" => "km/h",
+        "mph" => "mph",
+        _ => u,
+    })
+}
+fn r_limba_scurta(p: &Parametri, l: &str) -> Option<String> {
+    // „în” îl scriu autorii înaintea șablonului: „(în {{bg|Плевен}})” → „(în bulgară Плевен)”
+    match param(p, 1) {
+        Some(t) => Some(alloc::format!("{} {}", l, t)),
+        None => Some(String::from(l)),
+    }
+}
+fn r_lang(p: &Parametri) -> Option<String> {
+    param(p, 2).or_else(|| numit(p, "text"))
+}
+fn r_langx(p: &Parametri) -> Option<String> {
+    let l = limba(&param(p, 1)?)?;
+    Some(alloc::format!("în {} {}", l, param(p, 2).or_else(|| numit(p, "text"))?))
+}
+fn r_isbn(p: &Parametri) -> Option<String> {
+    Some(alloc::format!("ISBN {}", param(p, 1)?))
+}
+fn r_plural(p: &Parametri) -> Option<String> {
+    let n = param(p, 1)?;
+    let v: u64 = n.replace(['.', ' '], "").parse().ok()?;
+    let sg = param(p, 2)?;
+    let pl = param(p, 3).unwrap_or_else(|| sg.clone());
+    let de = param(p, 4).unwrap_or_else(|| alloc::format!("de {}", pl));
+    let r = v % 100;
+    let forma = if v == 1 { sg } else if v != 0 && (r == 0 || r >= 20) { de } else { pl };
+    Some(alloc::format!("{} {}", numar_ro(&n).unwrap_or(n), forma))
+}
+fn r_nihongo(p: &Parametri) -> Option<String> {
+    let a = param(p, 1)?;
+    match (param(p, 2), param(p, 3)) {
+        (Some(k), Some(r)) => Some(alloc::format!("{} ({}, {})", a, k, r)),
+        (Some(k), None) => Some(alloc::format!("{} ({})", a, k)),
+        _ => Some(a),
+    }
+}
+fn r_alt(p: &Parametri) -> Option<String> {
+    Some(alloc::format!("altitudinea de {} m {} nivelul mării", param(p, 1)?, param(p, 2).unwrap_or_else(|| String::from("deasupra"))))
+}
+fn r_codlmi(p: &Parametri) -> Option<String> {
+    Some(alloc::format!("{} {}", param(p, 2).unwrap_or_else(|| String::from("cod LMI")), param(p, 1)?))
+}
+fn r_flag(p: &Parametri) -> Option<String> {
+    param(p, 1)
+}
+fn r_coord(p: &Parametri) -> Option<String> {
+    // {{coord|45|N|25|E}}, {{coord|45|30|N|25|10|E}}, {{coord|45|30|10|N|…}}; zecimal {{coord|45.5|25.1}}
+    let mut o = String::new();
+    let mut nr: Vec<String> = Vec::new();
+    let mut emisfere = 0;
+    for x in &p.poz {
+        let x = x.trim();
+        if matches!(x, "N" | "S" | "E" | "W" | "V") {
+            if nr.is_empty() || nr.len() > 3 {
+                return None;
+            }
+            let semne = ["°", "′", "″"];
+            if !o.is_empty() {
+                o.push(' ');
+            }
+            for (k, v) in nr.iter().enumerate() {
+                o.push_str(v);
+                o.push_str(semne[k]);
+            }
+            o.push_str(match x { "N" => "N", "S" => "S", "E" => "E", _ => "V" });
+            nr.clear();
+            emisfere += 1;
+        } else if !x.is_empty() && x.bytes().all(|c| c.is_ascii_digit() || c == b'.' || c == b'-') {
+            nr.push(String::from(x).replace('.', ","));
+        } else {
+            break;
+        }
+    }
+    if emisfere == 2 {
+        return Some(o);
+    }
+    if emisfere == 0 && nr.len() == 2 {
+        return Some(alloc::format!("{}°, {}°", nr[0], nr[1]));
+    }
+    None
+}
+fn r_tag(p: &Parametri) -> Option<String> {
+    let _ = p;
+    None
+}
+fn r_server(_: &Parametri) -> Option<String> {
+    Some(String::from("https://ro.wikipedia.org"))
+}
+fn r_localurl(_: &Parametri) -> Option<String> {
+    Some(String::from("/wiki/"))
+}
+fn r_snd(_: &Parametri) -> Option<String> {
+    Some(String::from(" – "))
+}
+fn r_ndash(_: &Parametri) -> Option<String> {
+    Some(String::from("–"))
+}
+fn r_punct(_: &Parametri) -> Option<String> {
+    Some(String::from(" · "))
+}
+fn r_puncte(_: &Parametri) -> Option<String> {
+    Some(String::from("..."))
+}
+fn r_val(p: &Parametri) -> Option<String> {
+    let v = param(p, 1)?;
+    let v = numar_ro(&v).unwrap_or(v);
+    match numit(p, "u").or_else(|| numit(p, "ul")) {
+        Some(u) => Some(alloc::format!("{} {}", v, u)),
+        None => Some(v),
+    }
+}
+fn r_afi(p: &Parametri) -> Option<String> {
+    // `{{AFI|ˈbukureʃtʲ}}` sau `{{AFI|fr|fʁɑ̃s}}`: transcrierea e ultimul parametru fără nume
+    let t = p.poz.iter().rev().map(|x| x.trim()).find(|x| !x.is_empty())?;
+    Some(alloc::format!("[{}]", t))
+}
+fn r_bara(_: &Parametri) -> Option<String> {
+    Some(String::from("|"))
+}
+fn r_legend(p: &Parametri) -> Option<String> {
+    param(p, 2)
+}
+
+/// Regula pentru șablonul `n` (numele dat de [`nume`]); `None` = necunoscut. Regulile sunt ale noastre, scrise după ce
+/// afișează șablonul (pagina lui din spațiul „Format:” și documentația ei); lista e în `../TABELE-SABLOANE.md` §3.
+pub fn regula(n: &str) -> Option<Regula> {
+    if NIMIC.contains(&n) {
+        return Some(Regula::Nimic);
+    }
+    let r: fn(&Parametri) -> Option<String> = match n {
+        "formatnum:" | "Formatnum" | "Nts" => r_formatnum,
+        "Mp" => r_mp,
+        "Ill-wd" | "Ill-WD" => r_ill_wd,
+        "Ill" => r_ill,
+        "Dată" => r_data,
+        "Dts-ro" => r_dts_ro,
+        "Dim" => r_dim,
+        "Conversie" | "Convert" => r_conversie,
+        "Lang" => r_lang,
+        "Langx" => r_langx,
+        "Mvar" | "Math" | "Small" | "Nowrap" | "Nobr" | "Trim" | "Yes2" | "Big" | "Sub" | "Sup" | "Abbr" | "Nowrap begin" => r_p1,
+        "Flag" | "Flagcountry" | "Steag" => r_flag,
+        "Flagathlete" => r_p1,
+        "ISBN" => r_isbn,
+        "Plural" => r_plural,
+        "Nihongo" => r_nihongo,
+        "Alt" => r_alt,
+        "CodLMI" => r_codlmi,
+        "Coord" => r_coord,
+        "#tag:" => r_tag,
+        "SERVER" => r_server,
+        "localurl:" => r_localurl,
+        "Snd" => r_snd,
+        "Ndash" => r_ndash,
+        "·" => r_punct,
+        "..." => r_puncte,
+        "Val" => r_val,
+        "AFI" | "IPA" => r_afi,
+        "Legend" => r_legend,
+        "F1" => r_p1,
+        "!" => r_bara,
+        "Sort" => r_sort,
+        "Br" => r_spatiu,
+        "Sortname" => r_sortname,
+        "FlagIOCathlete" | "Tooltip" | "Center" => r_p1,
+        "Dts" => r_data,
+        "Percentage bar" => r_procent,
+        "Limba" => r_limba,
+        _ => {
+            // `{{hu|…}}`, `{{gr|…}}`: „în maghiară …”; `{{lang-en|…}}`: „engleză …”
+            let mic: String = n.chars().flat_map(|c| c.to_lowercase()).collect();
+            // doar forma „Hu” (nu „HU” / „UK”, care sunt coduri de țări cu steag)
+            let forma: String = mic.chars().enumerate().flat_map(|(k, c)| if k == 0 { c.to_uppercase().collect::<Vec<_>>() } else { alloc::vec![c] }).collect();
+            if forma == n {
+                if let Some(l) = limba(&mic) {
+                    return Some(Regula::Limba(l, true));
+                }
+            }
+            if let Some(c) = mic.strip_prefix("lang-") {
+                if let Some(l) = limba(c) {
+                    return Some(Regula::Limba(l, false));
+                }
+            }
+            return None;
+        }
+    };
+    Some(Regula::Text(r))
+}
+fn r_sort(p: &Parametri) -> Option<String> {
+    // `{{sort|cheie|text}}`: se vede textul; fără text, cheia
+    param(p, 2).or_else(|| param(p, 1))
+}
+fn r_spatiu(_: &Parametri) -> Option<String> {
+    Some(String::from(" "))
+}
+fn r_sortname(p: &Parametri) -> Option<String> {
+    Some(alloc::format!("{} {}", param(p, 1)?, param(p, 2)?))
+}
+fn r_procent(p: &Parametri) -> Option<String> {
+    Some(alloc::format!("{}%", param(p, 1)?))
+}
+fn r_limba(p: &Parametri) -> Option<String> {
+    Some(alloc::format!("{} {}", param(p, 1)?, param(p, 2)?))
+}
+
+#[derive(Default)]
+struct Stare {
+    goluri: usize,
+    /// câte dintre goluri sunt în celule de tabel (adâncimea tabelelor în care suntem)
+    goluri_tabel: usize,
+    in_tabel: usize,
+    nume_goluri: Vec<String>,
+    tabele: usize,
+    tabele_complexe: usize,
+    randuri_tabel: usize,
+    sabloane_desfacute: usize,
+}
+
+/// Rândul pe care stă poziția `a` în `s`: are text (altceva decât spații / semne de listă) înainte, pe același rând?
+fn text_inainte(s: &str, a: usize) -> bool {
+    let inceput = s[..a].rfind('\n').map_or(0, |k| k + 1);
+    s[inceput..a].chars().any(|c| !c.is_whitespace() && !matches!(c, '*' | '#' | ':' | ';'))
+}
+
+fn text_dupa(s: &str, z: usize) -> bool {
+    let sfarsit = s[z..].find('\n').map_or(s.len(), |k| z + k);
+    let r = &s[z..sfarsit];
+    // un alt șablon lipit după nu e text
+    r.trim().len() > 0 && !r.trim_start().starts_with("{{")
+}
+
+/// Pasul 4 al desfacerii pline: bucățile de pe nivelul de sus, tratate după fel. `in_text`: suntem într-o celulă sau
+/// într-un parametru (orice șablon necunoscut lasă gol).
+fn sabloane_plin(s: &str, st: &mut Stare, adanc: usize, in_text: bool) -> String {
+    let mut o = String::with_capacity(s.len());
+    let mut ultim = 0;
+    for bu in bucati(s) {
+        o.push_str(&s[ultim..bu.a]);
+        ultim = bu.z;
+        match bu.fel {
+            Fel::Tabel => {
+                if adanc >= ADANC {
+                    st.tabele_complexe += 1;
+                    continue;
+                }
+                st.in_tabel += 1;
+                let r = tabel(&s[bu.a..bu.z], st, adanc);
+                st.in_tabel -= 1;
+                match r {
+                    Some(r) => {
+                        st.tabele += 1;
+                        o.push_str("\n\n");
+                        o.push_str(&r);
+                        o.push_str("\n\n");
+                    }
+                    None => st.tabele_complexe += 1,
+                }
+            }
+            Fel::Sablon => {
+                let x = &s[bu.a..bu.z];
+                if x.starts_with("{{{") && !x.starts_with("{{{{") {
+                    continue; // parametru al unei pagini de șablon: nimic
+                }
+                let inner = &x[2..x.len() - 2];
+                let n = nume(inner);
+                let pe_rand = !x.contains('\n') && (text_inainte(s, bu.a) || text_dupa(s, bu.z));
+                let in_rand = in_text || pe_rand;
+                match regula(&n) {
+                    Some(Regula::Nimic) => {}
+                    Some(r @ (Regula::Text(_) | Regula::Limba(..))) => {
+                        let p = Parametri::din(inner);
+                        let t = match r {
+                            Regula::Text(f) => f(&p),
+                            Regula::Limba(l, true) => r_limba_scurta(&p, l),
+                            Regula::Limba(l, false) => param(&p, 1).map(|t| alloc::format!("{} {}", l, t)),
+                            Regula::Nimic => None,
+                        };
+                        let t = if n == "#tag:" && p.cap.trim_start_matches(|c: char| c != ':').trim_start_matches(':').trim().starts_with("ref") {
+                            st.sabloane_desfacute += 1;
+                            continue;
+                        } else {
+                            t
+                        };
+                        match t {
+                            Some(t) if adanc < ADANC => {
+                                st.sabloane_desfacute += 1;
+                                o.push_str(&sabloane_plin(&t, st, adanc + 1, true));
+                            }
+                            _ if in_rand => {
+                                st.goluri += 1;
+                                st.goluri_tabel += (st.in_tabel > 0) as usize;
+                                st.nume_goluri.push(n);
+                                o.push_str(GOL);
+                            }
+                            _ => {}
+                        }
+                    }
+                    None if in_rand => {
+                        st.goluri += 1;
+                        st.goluri_tabel += (st.in_tabel > 0) as usize;
+                        st.nume_goluri.push(n);
+                        o.push_str(GOL);
+                    }
+                    None => {}
+                }
+            }
+        }
+    }
+    o.push_str(&s[ultim..]);
+    o
+}
+
+/// Valoarea unui atribut numeric dintr-o listă de atribute (`rowspan="2"`, `colspan=3`).
+fn atribut_numar(attr: &str, nume: &str) -> usize {
+    let m: String = attr.chars().flat_map(|c| c.to_lowercase()).collect();
+    let Some(p) = m.find(nume) else { return 1 };
+    let r = m[p + nume.len()..].trim_start();
+    let Some(r) = r.strip_prefix('=') else { return 1 };
+    let r = r.trim_start().trim_start_matches(['"', '\'']);
+    let d: String = r.chars().take_while(|c| c.is_ascii_digit()).collect();
+    d.parse::<usize>().ok().filter(|&n| (1..=500).contains(&n)).unwrap_or(1)
+}
+
+/// O celulă: (atributele, conținutul). Atributele sunt partea dinaintea unui `|` singur de pe nivelul de sus, dacă nu
+/// conține legături sau șabloane.
+fn celula(x: &str) -> (&str, &str) {
+    let p = imparte(x, "|");
+    if p.len() >= 2 {
+        let a = p[0];
+        if !a.contains("[[") && !a.contains("{{") && (a.contains('=') || a.trim().is_empty()) {
+            return (a, &x[a.len() + 1..]);
+        }
+    }
+    ("", x)
+}
+
+/// Textul unei celule: șabloanele desfăcute, `<br>` → spațiu, rândurile lipite (fără semnele de listă de la început).
+fn text_celula(c: &str, st: &mut Stare, adanc: usize) -> String {
+    let t = sabloane_plin(c, st, adanc + 1, true);
+    let mut fara_br = String::with_capacity(t.len());
+    let m: Vec<u8> = t.bytes().map(|b| b.to_ascii_lowercase()).collect();
+    let mut i = 0;
+    while i < t.len() {
+        if m[i..].starts_with(b"<br") && matches!(m.get(i + 3), Some(b' ' | b'/' | b'>')) {
+            if let Some(k) = t[i..].find('>') {
+                fara_br.push(' ');
+                i += k + 1;
+                continue;
+            }
+        }
+        let c = t[i..].chars().next().unwrap();
+        fara_br.push(c);
+        i += c.len_utf8();
+    }
+    let mut o = String::new();
+    for r in fara_br.split('\n') {
+        let r = r.trim();
+        if r.len() >= 4 && r.bytes().all(|c| c == b'-') {
+            continue; // linia orizontală
+        }
+        // semnele de listă de la începutul unui rând din celulă, doar dacă după ele mai e ceva („#” singur rămâne)
+        let fara = r.trim_start_matches(['*', '#', ':', ';']).trim();
+        let r = if fara.is_empty() { r } else { fara };
+        if r.is_empty() {
+            continue;
+        }
+        if !o.is_empty() {
+            o.push(' ');
+        }
+        o.push_str(r);
+    }
+    o
+}
+
+/// Un semn de la începutul unui rând de tabel care ar fi luat drept semn de listă sau de titlu: ferit (zona privată).
+fn fereste_inceput(r: &mut String) {
+    if let Some(c) = r.chars().next() {
+        if matches!(c, '*' | '#' | ':' | ';' | '=' | '-') {
+            r.replace_range(..c.len_utf8(), &String::from(char::from_u32(0xF_0000 + c as u32).unwrap()));
+        }
+    }
+}
+
+/// Un tabel `{| … |}` → rândurile lui de text; `None` dacă are alt tabel înăuntru.
+fn tabel(t: &str, st: &mut Stare, adanc: usize) -> Option<String> {
+    // conținutul, fără `{|atribute` și fără `|}`
+    let corp = &t[2..t.len() - 2];
+    let corp = match corp.find('\n') {
+        Some(k) => &corp[k + 1..],
+        None => "",
+    };
+    // rândurile tabelului, cu celulele brute (atribute, conținut)
+    let mut titlu: Option<String> = None;
+    let mut randuri: Vec<Vec<String>> = Vec::new(); // celule brute
+    let mut curent: Vec<String> = Vec::new();
+    // un tabel înăuntru (pe nivelul de sus al corpului) → nu desfacem
+    for bu in bucati(corp) {
+        if bu.fel == Fel::Tabel {
+            return None;
+        }
+    }
+    // rândurile fizice, dar un șablon / o legătură pe mai multe rânduri rămâne întreg
+    let mut fizice: Vec<String> = Vec::new();
+    {
+        let mut ultim = 0;
+        let mut ascunse: Vec<(usize, usize)> = bucati(corp).iter().map(|b| (b.a, b.z)).collect();
+        ascunse.sort();
+        let b = corp.as_bytes();
+        let mut i = 0;
+        let mut k = 0;
+        while i < b.len() {
+            if k < ascunse.len() && i == ascunse[k].0 {
+                i = ascunse[k].1;
+                k += 1;
+                continue;
+            }
+            if b[i] == b'\n' {
+                fizice.push(String::from(&corp[ultim..i]));
+                ultim = i + 1;
+            }
+            i += 1;
+        }
+        fizice.push(String::from(&corp[ultim..]));
+    }
+    let mut ultima: Option<usize> = None; // continuarea celulei de pe rândul de dinainte
+    for r in fizice {
+        let rt = r.trim_start();
+        if rt.starts_with("|+") {
+            let (_, c) = celula(&rt[2..]);
+            titlu = Some(String::from(c));
+            ultima = None;
+        } else if rt.starts_with("|-") {
+            if !curent.is_empty() {
+                randuri.push(core::mem::take(&mut curent));
+            }
+            ultima = None;
+        } else if let Some(x) = rt.strip_prefix('!') {
+            for c in imparte(x, "!!").into_iter().flat_map(|y| imparte(y, "||")) {
+                curent.push(String::from(c));
+            }
+            ultima = Some(curent.len() - 1);
+        } else if let Some(x) = rt.strip_prefix('|') {
+            for c in imparte(x, "||") {
+                curent.push(String::from(c));
+            }
+            ultima = Some(curent.len() - 1);
+        } else if let Some(u) = ultima {
+            curent[u].push('\n');
+            curent[u].push_str(&r);
+        } else if let Some(tl) = titlu.as_mut() {
+            tl.push('\n');
+            tl.push_str(&r);
+        }
+    }
+    if !curent.is_empty() {
+        randuri.push(curent);
+    }
+    // grila: rowspan umplut în jos, colspan sărit
+    let mut purtate: Vec<(usize, usize, String)> = Vec::new(); // (coloana, rânduri rămase, text)
+    let mut iesire: Vec<String> = Vec::new();
+    if let Some(tl) = titlu {
+        let t = text_celula(&tl, st, adanc);
+        if !t.is_empty() {
+            iesire.push(t);
+        }
+    }
+    let mut grila: Vec<Vec<(usize, usize, String)>> = Vec::new(); // (coloana, câte coloane, text)
+    for rand in randuri {
+        let mut celule: Vec<(usize, usize, String)> = Vec::new();
+        let mut col = 0;
+        let pune_purtate = |col: &mut usize, celule: &mut Vec<(usize, usize, String)>, purtate: &mut Vec<(usize, usize, String)>| {
+            while let Some(p) = purtate.iter_mut().find(|p| p.0 == *col && p.1 > 0) {
+                celule.push((*col, 1, p.2.clone()));
+                p.1 -= 1;
+                *col += 1;
+            }
+        };
+        for c in rand {
+            pune_purtate(&mut col, &mut celule, &mut purtate);
+            let (attr, cont) = celula(&c);
+            let mut text = text_celula(cont, st, adanc);
+            // o celulă care după desfacere nu mai are nimic (doar o imagine, un steag) e goală
+            if text.contains(['[', '{', '<']) && wikitext::desface(&text).trim().is_empty() {
+                text.clear();
+            }
+            let rs = atribut_numar(attr, "rowspan");
+            let cs = atribut_numar(attr, "colspan");
+            if rs > 1 {
+                purtate.push((col, rs - 1, text.clone()));
+            }
+            celule.push((col, cs, text));
+            col += cs;
+        }
+        // purtatele de după ultima celulă
+        loop {
+            let urm = purtate.iter().filter(|p| p.0 >= col && p.1 > 0).map(|p| p.0).min();
+            let Some(c) = urm else { break };
+            col = c;
+            pune_purtate(&mut col, &mut celule, &mut purtate);
+        }
+        purtate.retain(|p| p.1 > 0);
+        grila.push(celule);
+    }
+    // coloanele goale în toate rândurile de sub primul (stemă, steag, imagine) ies cu totul, și din capul de tabel
+    let coloane = grila.iter().flatten().map(|c| c.0 + c.1).max().unwrap_or(0);
+    let mut plina = alloc::vec![grila.len() < 2; coloane];
+    for r in grila.iter().skip(1) {
+        for c in r {
+            if !c.2.is_empty() {
+                for k in c.0..c.0 + c.1 {
+                    plina[k] = true;
+                }
+            }
+        }
+    }
+    for r in grila {
+        let mut texte: Vec<String> = r
+            .into_iter()
+            .filter(|c| (c.0..c.0 + c.1).any(|k| plina[k]))
+            .map(|c| c.2)
+            .collect();
+        while texte.last().is_some_and(|x| x.is_empty()) {
+            texte.pop();
+        }
+        if texte.iter().all(|x| x.is_empty()) {
+            continue;
+        }
+        let mut linie = texte.join(CELULE);
+        fereste_inceput(&mut linie);
+        iesire.push(linie);
+    }
+    st.randuri_tabel += iesire.len();
+    Some(iesire.join("\n"))
+}
+
+/// Literele unui text (pentru `SCHELET`).
+fn litere(s: &str) -> usize {
+    s.chars().filter(|c| c.is_alphabetic()).count()
+}
+
+/// Literele numelor de categorii scrise în articol (`[[Categorie:X|…]]`), ca să nu fie numărate drept text.
+fn litere_categorii(w: &str) -> usize {
+    let m: String = w.chars().flat_map(|c| c.to_lowercase()).collect();
+    let mut n = 0;
+    for pre in ["[[categorie:", "[[category:"] {
+        let mut i = 0;
+        while let Some(k) = m[i..].find(pre) {
+            let a = i + k + pre.len();
+            let z = m[a..].find("]]").map_or(m.len(), |x| a + x);
+            let nume = m[a..z].split('|').next().unwrap_or("");
+            n += litere(nume);
+            i = z.min(m.len());
+            if i >= m.len() {
+                break;
+            }
+        }
+    }
+    n
+}
+
+/// Pragul de litere sub care un articol cu un tabel nedesfăcut e `SCHELET`.
+pub const PRAG_SCHELET: usize = 300;
+
+/// Wikitext → text, desfacerea plină (`../TABELE-SABLOANE.md`).
+pub fn desface_plin(w: &str) -> Desfacut {
+    let mut st = Stare::default();
+    let t = wikitext::fara_comentarii(w);
+    let t = wikitext::literal(&t);
+    let t = wikitext::fara_scoase(&t);
+    let t = sabloane_plin(&t, &mut st, 0, false);
+    let t = wikitext::fara_legaturi(&t);
+    let t = wikitext::fara_externe(&t);
+    let t = wikitext::fara_magice(&t);
+    let t = wikitext::randuri(&t);
+    let t = wikitext::fara_apostrofuri(&t);
+    let t = wikitext::fara_html(&t);
+    let t = wikitext::entitati(&t);
+    let t = wikitext::pune_la_loc(&t);
+    let text = wikitext::randuri_goale(&t);
+    // un rând rămas doar cu `[…]` (un șablon pe rândul lui, lângă etichete sau formatare) nu e o frază ciuntită
+    let singure = text.split('\n').filter(|r| r.trim() == GOL).count();
+    let text = if singure > 0 {
+        let r: Vec<&str> = text.split('\n').filter(|r| r.trim() != GOL).collect();
+        wikitext::randuri_goale(&r.join("\n"))
+    } else {
+        text
+    };
+    st.goluri = st.goluri.saturating_sub(singure);
+    let corp = litere(&text).saturating_sub(litere_categorii(w));
+    let schelet = st.tabele_complexe > 0 && corp < PRAG_SCHELET;
+    Desfacut {
+        goluri: text.matches(GOL).count().min(st.goluri),
+        goluri_tabel: st.goluri_tabel.min(st.goluri),
+        text,
+        nume_goluri: st.nume_goluri,
+        tabele: st.tabele,
+        tabele_complexe: st.tabele_complexe,
+        randuri_tabel: st.randuri_tabel,
+        sabloane_desfacute: st.sabloane_desfacute,
+        schelet,
+    }
+}
+
+/// Pentru măsură: literele de text ale desfacerii de azi (forma W2), fără numele categoriilor.
+pub fn litere_corp_w2(w: &str) -> usize {
+    litere(&wikitext::desface(w)).saturating_sub(litere_categorii(w))
+}
+
+/// Pentru măsură: șabloanele de pe nivelul de sus (după pașii 1–3) care stau în mijlocul unui rând de text, cu
+/// (numele, rândul, propoziția din rând); și câte tabele are articolul și câte litere au tabelele (brut).
+pub struct Masura {
+    pub goluri: Vec<(String, usize, usize)>,
+    pub tabele: usize,
+    pub litere_tabele: usize,
+}
+
+pub fn masoara(w: &str) -> Masura {
+    let t = wikitext::fara_comentarii(w);
+    let t = wikitext::literal(&t);
+    let t = wikitext::fara_scoase(&t);
+    let mut m = Masura { goluri: Vec::new(), tabele: 0, litere_tabele: 0 };
+    for bu in bucati(&t) {
+        let x = &t[bu.a..bu.z];
+        match bu.fel {
+            Fel::Tabel => {
+                m.tabele += 1;
+                if let Some(r) = tabel(x, &mut Stare::default(), 0) {
+                    m.litere_tabele += litere(&wikitext::desface(&r));
+                }
+            }
+            Fel::Sablon => {
+                if x.starts_with("{{{") && !x.starts_with("{{{{") || x.contains('\n') {
+                    continue;
+                }
+                if !(text_inainte(&t, bu.a) || text_dupa(&t, bu.z)) {
+                    continue;
+                }
+                let rand = t[..bu.a].matches('\n').count();
+                let inceput = t[..bu.a].rfind('\n').map_or(0, |k| k + 1);
+                let b = t[inceput..bu.a].as_bytes();
+                let prop = (1..b.len()).filter(|&i| matches!(b[i - 1], b'.' | b'!' | b'?') && b[i] == b' ').count();
+                m.goluri.push((nume(&x[2..x.len() - 2]), rand, prop));
+            }
+        }
+    }
+    m
+}
+
+/// Un rând `articole.jsonl` al desfacerii pline: ca `xml_wiki::rand_jsonl`, plus `goluri` (câte [`GOL`]) și `semne`
+/// (`["SCHELET"]` sau `[]`), ca cititorii și programele de după să poată alege.
+pub fn rand_jsonl_plin(id: &str, titlu: &str, d: &Desfacut) -> String {
+    let mut s = crate::xml_wiki::rand_jsonl(id, titlu, &d.text);
+    s.truncate(s.len() - 2); // fără `}\n`
+    s.push_str(&alloc::format!(", \"goluri\": {}, \"semne\": [{}]}}\n", d.goluri, if d.schelet { "\"SCHELET\"" } else { "" }));
+    s
+}

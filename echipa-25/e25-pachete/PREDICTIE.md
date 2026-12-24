@@ -824,3 +824,29 @@ estimate, greșit. Ordinea „predicție → rulare → rezultat” e cea adevă
 - (3) regula celor 70 de ani: anul morții 79 % ✓; intră 71,8 % ✓; nu intră 10,8 % ✗ (prag 10 %; Biblia 1982 = 1.203);
   neclar 17,4 % ✗ (sub 20 %); traduceri fără traducător 148 + 782 de autori străini = 930 ✗ (300–900); Biblia ✓.
 - (4) `AFARA-automat`: 45.954 ✓ (40.000–50.000).
+
+## Runda a șaptesprezecea (nota centrului 24 dec 20:40) — scrisă 24 dec 21:12, înaintea oricărei măsurări
+Tabelele și valorile din șabloane pierdute la desfacere. Arhiva: `rowiki-20261201-pages-articles-multistream.xml.bz2`
+(551.002 articole, după `categorii`). Definițiile le scriu în `TABELE-SABLOANE.md` §1 înainte de rulare.
+### (1) Măsura pe arhiva întreagă, cu desfacerea de azi
+- Articole cu cel puțin un tabel `{| … |}` scris în articol: **12–25 %**.
+- Articole care rămân „schelet” (tabelul avea mai mult text decât tot restul, iar fără el rămân sub 300 de litere de text,
+  fără categorii): **1–3 %** (cel puțin cele 137 de la Laborator).
+- „Goluri”: un șablon pus în mijlocul unui rând de text (litere înainte și după, pe același rând). Articole cu cel puțin
+  un gol: **25–45 %**. Primele 30 de șabloane după număr: cele mai multe dintre ele vor fi de limbă (`lang`), de unități
+  (`convert`), de date, de numere (`formatnum`), de secol și de traduceri lipsă; cam **o treime** vor fi șabloane care
+  oricum nu au text de afișat (note, „necesită citare”, steaguri).
+### (2)–(3) După reparație
+- Golurile (fără șabloanele fără text) scad cu **60–80 %**; ce rămâne e marcat.
+- Testele scrise de mine pe articole inventate: la prima rulare **0–3 picate**.
+- Proba pe 30 de articole adevărate (alese după o regulă scrisă înainte), citite de mine înainte / după: „după” e mai bun
+  sau la fel la **cel puțin 27 / 30**, fără niciun articol mai rău decât înainte.
+- Desfacerea de până acum (`desface`, forma W2) **nu se schimbă la niciun octet**: testele vechi rămân verzi.
+
+### Rezultatele rundei a șaptesprezecea, scrise după rulări, 24 dec ~21:50
+- (1) Articole cu tabel: **7,97 %** ✗ (12–25 %). Schelet înainte: **1,05 %** (5.775) ✓ (1–3 %). Articole cu gol: **62,2 %** ✗
+  (25–45 %, mult mai multe). Primele 30: limbă / unități / date / numere / traduceri lipsă ✓, dar și multe valori din
+  Wikidata, pe care nu le prevăzusem; fără text: 8 din 30 ≈ o treime ✓ (puțin sub).
+- (2) Golurile cu text pierdut: **−67,7 %** ✓ (60–80 %). Teste: **3 din 10 picate** la prima rulare ✓ (0–3; plus încă una
+  ieșită după reparare, tot o așteptare a mea). Proba de 30: **27 mai bune, 3 la fel, 0 mai rele** ✓. `desface` neschimbat: ✓
+  (toate testele vechi verzi).

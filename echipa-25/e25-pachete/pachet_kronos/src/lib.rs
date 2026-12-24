@@ -89,6 +89,7 @@ mod unicode_fapte;
 pub mod unicode_sus;
 pub mod wiki;
 pub mod wiki_nou;
+pub mod plin;
 pub mod wikitext;
 pub mod xml_wiki;
 pub mod zstd;
