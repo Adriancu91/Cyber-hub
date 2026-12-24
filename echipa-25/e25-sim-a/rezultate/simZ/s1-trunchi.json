@@ -9,7 +9,7 @@
  "lot": 16,
  "lr": 0.001,
  "fire": 1,
- "gata": false,
+ "gata": true,
  "istoric": [
   {
    "pas": 0,
@@ -87,7 +87,21 @@
    "lr_ultim": 0.001,
    "loss_antr_medie": 4.317363394737244,
    "sec": 2036.5
+  },
+  {
+   "pas": 2750,
+   "bpb_proba": 1.9970266803427825,
+   "lr_ultim": 0.001,
+   "loss_antr_medie": 4.249353896141052,
+   "sec": 2241.8
+  },
+  {
+   "pas": 2850,
+   "bpb_proba": 1.9907521059634987,
+   "lr_ultim": 0.001,
+   "loss_antr_medie": 4.198454566001892,
+   "sec": 2336.8
   }
  ],
- "sec_total": 2201.1
+ "sec_total": 2336.8
 }
