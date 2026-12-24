@@ -1,5 +1,5 @@
 # Stare: Cyber-GPU (`cyber-gpu`)
-**Actualizat:** 2026-12-24 03:45 (ora României) · **de:** sesiunea Cyber-GPU 493 (cloud, fără placă) — CI roșu pe `a94799b` reparat (`896d974`)
+**Actualizat:** 2026-12-24 03:25 (ora României) · **de:** sesiunea Cyber-GPU 493 (cloud, fără placă) — CI roșu pe `a94799b` reparat (`896d974`)
 
 ## Acum
 - **K1 pe placă (MĂSURAT, M-A faza întâi, `cand-801k` = OS `36dee32`, raportul `ciclu-auto-20261224-0007`): R-K1a DA** — tăierea la 1,000 pe media celor 4 micro-loturi,
