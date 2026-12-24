@@ -1,4 +1,4 @@
-# Proba D2c — brațul (c) cu încă 2 semințe (3 și 4), informativ · scrisă 2026-12-24 23:25, înaintea rulărilor
+# Proba D2c — brațul (c) cu încă 2 semințe (3 și 4), informativ · scrisă 2026-12-24 23:15 (commit-ul ei), înaintea rulărilor
 
 **Ce:** nota centrului 13:32, pasul (3). Brațul (c) = o formulare + întrebările jumătății „învățare” amestecate în pregătire
 (fără pasul separat de întrebări). SIMULARE pe procesor, 4 × 256, lumea inventată din `proba-d/genereaza.py`, programul

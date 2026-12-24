@@ -1,1 +1,1 @@
-ocupat · început 2026-12-24 23:16 · sarcina: sita ideilor vechi (nota centrului 19:33), apoi brațul (c) dacă încape · estimat gata: 01:30
+ocupat · început 2026-12-24 23:16 · reînnoit 2026-12-24 23:22 · sarcina: sita ideilor (gata), brațul (c) semințele 3–4 rulează · estimat gata: 01:15
