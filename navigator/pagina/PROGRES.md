@@ -10,7 +10,21 @@ Planul și pragurile: `navigator/js/docs/PLAN-N3b.md` (aprobat de centru, C-199,
 - Comanda, din `navigator/pagina/`: `cargo run --release --example wpt -- <copia WPT> dom/nodes`.
 - Pragurile: B1 = `dom/nodes` ≥ 50 %; B2 = `dom/events` ≥ 50 %.
 
-## Ultima măsurătoare (24 dec 2026, sesiunea 59)
+## Ultima măsurătoare (24 dec 2026, sesiunea 60)
+Trei loturi, fiecare cu ținta scrisă înainte de cod (rândurile în „Loturile”): partea 205 (`@property` din foaie și înregistrarea în cascadă), partea 206 (valorile calculate ale proprietăților înregistrate), partea 207 (`registerProperty` fără `inherits` / `initialValue`, `var()` greșit = `unset`, `cssText` al lui `@property`).
+
+| Dosar (fără server; programul de la începutul sesiunii, rulat azi cu aceeași copie WPT) | Început | Acum |
+|---|---|---|
+| `css/css-properties-values-api` | 63 / 112 | **82 / 112** |
+| `css/css-variables` | 40 / 65 | **41 / 65** |
+| `css/css-animations` | 122 / 135 | 125 / 135 (`display-none-dont-cancel` trece sau nu după ceas, la ambele programe) |
+| `css/css-transitions` | 103 / 130 | 104 / 130 (`z-index-interpolation`; `transition-behavior-events` iese uneori din timp) |
+| `css/css-values`, `css/cssom`, `css/css-color` | 120, 193, 38 | la fel |
+| test262 | 48 954 / 48 974 | 48 954 / 48 974 (la fel; `cyber_js` neschimbat, măsurat întreg) |
+
+Viteza, setul fix `viteza`, ambele programe construite azi și rulate pe rând: 2 914 / 2 931 ms la început, 2 319 / 2 046 ms acum — nicio încetinire (o pagină fără `@property` primește răspunsul gazdei imediat).
+
+## Măsurătoarea dinainte (24 dec 2026, sesiunea 59)
 Trei loturi, fiecare cu ținta scrisă înainte (rândurile în „Loturile”; la 203 ținta a venit după primele rânduri de cod și o primă rulare a lor, notat): partea 202 (`sibling-index()` și `sibling-count()` în valorile calculate), partea 203 (variabilele CSS), partea 204 (citirea și moștenirea proprietăților din CSS Writing Modes).
 
 | Dosar (fără server; programul de la începutul sesiunii, rulat azi cu aceeași copie WPT) | Început | Acum |

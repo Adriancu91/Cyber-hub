@@ -1,1 +1,1 @@
-ocupat · început 2026-12-24 16:23 · sarcina: N3b, B6 — @property din foaie, @container, valorile invalide la calcul (CSS) · estimat gata: 19:00
+liber · terminat 2026-12-24 17:46 · următorul pas: N3b, B6 — valorile înregistrate prin var() în cascada gazdei, lista proprietăților proprii în getComputedStyle, @supports în arborele de probă; apoi @container, if() și attr()
