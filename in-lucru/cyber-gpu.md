@@ -1,1 +1,1 @@
-ocupat · început 2026-12-24 23:10 · sarcina: C-210 nota 22:39 (2) — R-3 partea sigură (dlogits 192 + dwide 36 MiB) în bibliotecă, SIMULARE la bit, PREDARE → OS cu proba și predicția · estimat gata: 01:10
+liber · terminat 2026-12-24 23:37 (sesiunea 503) · următorul pas: verdictul R3a după legarea în OS și proba centrului; partea „probabil” a lui R-3 (162 + 9 MiB) după el; R-V4a când vin rândurile M / Z / O cu rată fixă; verdictele NaN (a) / (b)
