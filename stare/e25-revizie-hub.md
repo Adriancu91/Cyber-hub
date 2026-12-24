@@ -1,4 +1,3 @@
-GATA
 # Stare: Echipa 25 — revizia hub-ului (`e25-revizie-hub`)
 
 **Actualizat:** 2026-12-24 09:50 (ora României, din `date`) · **de:** sesiunea e25-revizie-hub, a șasea (runda a șasea, nota centrului 24 dec 09:34)
