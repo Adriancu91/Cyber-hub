@@ -355,3 +355,17 @@ Oprirea de urgenta e activa.
   abatere: [ 160.800] WARN  telecomanda: releu: TLS refuzat: Io; refac in 160 s (incercarea 6)
   abatere: [ 321.290] WARN  telecomanda: releu: TLS refuzat: Io; refac in 300 s (incercarea 7)
 
+2026-12-24 12:06 tura 6
+**Ce ruleaza:** lista automata, testul 3 din 6 (test pe placa video, 170.000 de pasi planificati). Calculatorul e pornit de circa 23 de minute. Nu exista lucrari in asteptare.
+**Progres:** randurile noi nu arata pasul curent, viteza sau pierderea. Se vad doar comenzi trimise placii video, deci nu pot spune cat a avansat testul.
+**Placa video:** 65,9 °C, nucleul la 1935 MHz, memoria la 9501 MHz, incarcare 99% nucleu si 63% memorie. Consuma circa 260 W din limita de 290 W. Nu e incetinita (nici termic), iar toate valorile s-au citit fara probleme.
+**Memoria calculatorului:** folosita circa 5,2 GB, libera circa 122 GB.
+**Abateri:** nicio eroare sau avertisment. Reteaua e conectata la 100 Mb/s. Testul 3/6 e inca in desfasurare.
+
+2026-12-24 12:14 tura 10 ABATERE
+**Ce ruleaza:** lista automata e la pasul 3 din 6, un test pe placa video cu 170.000 de pasi tinta. Jurnalul GPU arata doar scrieri repetate, fara erori.
+**Cifre:** calculatorul e pornit de aproximativ 30 de minute. Memorie folosita circa 5,2 GB, libera circa 122 GB. Jurnalul nu arata inca pasul atins, viteza, pierderile sau temperatura.
+**Retea:** legatura e activa la 100 Mb/s.
+**Abatere:** puntea si releul telecomenzii nu reusesc conexiunea securizata (TLS refuzat). Sunt la a 12-a incercare si reincearca la fiecare 5 minute (avertisment).
+  abatere: [1824.860] WARN  telecomanda: releu: TLS refuzat: Io; refac in 300 s (incercarea 12)
+
