@@ -3,3 +3,4 @@
 - 2026-12-24 04:55: SIM-R (repetarea) gata: 2 treceri nu costă (la margine), 4 costă +0,038, 16 costă +0,82; formula din fișă nu se potrivește la modelul mic. Predat centrului.
 - 2026-12-24 08:37: SIM-N (lanțul de nopți A/B/C + D diagnostic) gata: la calcul egal lanțul e mai rău (+0,016), 1-√ ajută pe ramură (−0,004) dar nu ajunge; D: ramura moartă costă ~0,010. Predat centrului.
 - 2026-12-24 11:30: SIM-R2 (felia repetată, Tatoeba 10 % × 16) gata: strică textul mare +0,025 și se învață pe de rost (+0,67), dar diagnosticul m arată că pierderea vine din textul înlocuit; f4 mai bună, felia la final cea mai rea. GATA, predat centrului.
+- 2026-12-24 16:57: SIM-Z (capătul răcirii 10/3/1/0 %) gata: nu contează (toate în ±0,0011, nici după noaptea 2); SIM-R3 gata: textul de conversație ajută până la 4×, apoi nu; felia de 20 % −0,076 pe conversație, +0,023 pe Wikipedia. Predat centrului.
