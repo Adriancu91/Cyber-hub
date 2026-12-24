@@ -1,0 +1,102 @@
+{
+ "brat": "c",
+ "samanta": 1,
+ "SIMULARE": "procesor, model 4 x 256",
+ "bio1/data": {
+  "n": 1000,
+  "cheia_buna_prima": 0.004,
+  "cheia_buna_in_primele_4": 0.028,
+  "cheia_buna_in_primele_64": 0.5,
+  "rang_median": 63.0,
+  "pozitia_cheii_bune_mediana": 6.0,
+  "pozitia_cheii_bune_sub_8": 1.0,
+  "distanta_cheii_bune_fata_de_vecinul_1_mediana": 1.984,
+  "pozitia_celei_mai_apropiate_chei_a_omului_mediana": 26.0,
+  "cea_mai_apropiata_cheie_a_omului_sub_4": 0.0
+ },
+ "bio1/univ": {
+  "n": 1000,
+  "cheia_buna_prima": 0.207,
+  "cheia_buna_in_primele_4": 0.535,
+  "cheia_buna_in_primele_64": 0.832,
+  "rang_median": 3.0,
+  "pozitia_cheii_bune_mediana": 25.0,
+  "pozitia_cheii_bune_sub_8": 0.0,
+  "distanta_cheii_bune_fata_de_vecinul_1_mediana": 1.111,
+  "pozitia_celei_mai_apropiate_chei_a_omului_mediana": 33.0,
+  "cea_mai_apropiata_cheie_a_omului_sub_4": 0.0
+ },
+ "bio1/oras": {
+  "n": 1000,
+  "cheia_buna_prima": 0.158,
+  "cheia_buna_in_primele_4": 0.351,
+  "cheia_buna_in_primele_64": 0.791,
+  "rang_median": 12.0,
+  "pozitia_cheii_bune_mediana": 16.0,
+  "pozitia_cheii_bune_sub_8": 0.0,
+  "distanta_cheii_bune_fata_de_vecinul_1_mediana": 1.266,
+  "pozitia_celei_mai_apropiate_chei_a_omului_mediana": 19.0,
+  "cea_mai_apropiata_cheie_a_omului_sub_4": 0.0
+ },
+ "bio1/spec": {
+  "n": 1000,
+  "cheia_buna_prima": 0.201,
+  "cheia_buna_in_primele_4": 0.564,
+  "cheia_buna_in_primele_64": 0.967,
+  "rang_median": 2.0,
+  "pozitia_cheii_bune_mediana": 37.0,
+  "pozitia_cheii_bune_sub_8": 0.0,
+  "distanta_cheii_bune_fata_de_vecinul_1_mediana": 1.096,
+  "pozitia_celei_mai_apropiate_chei_a_omului_mediana": 38.0,
+  "cea_mai_apropiata_cheie_a_omului_sub_4": 0.0
+ },
+ "o2/data": {
+  "n": 1000,
+  "cheia_buna_prima": 0.311,
+  "cheia_buna_in_primele_4": 0.665,
+  "cheia_buna_in_primele_64": 0.843,
+  "rang_median": 1.0,
+  "pozitia_cheii_bune_mediana": 29.0,
+  "pozitia_cheii_bune_sub_8": 0.185,
+  "distanta_cheii_bune_fata_de_vecinul_1_mediana": 1.0,
+  "pozitia_celei_mai_apropiate_chei_a_omului_mediana": 35.0,
+  "cea_mai_apropiata_cheie_a_omului_sub_4": 0.0
+ },
+ "o2/univ": {
+  "n": 1000,
+  "cheia_buna_prima": 0.179,
+  "cheia_buna_in_primele_4": 0.431,
+  "cheia_buna_in_primele_64": 0.776,
+  "rang_median": 6.0,
+  "pozitia_cheii_bune_mediana": 27.0,
+  "pozitia_cheii_bune_sub_8": 0.186,
+  "distanta_cheii_bune_fata_de_vecinul_1_mediana": 1.209,
+  "pozitia_celei_mai_apropiate_chei_a_omului_mediana": 33.0,
+  "cea_mai_apropiata_cheie_a_omului_sub_4": 0.001
+ },
+ "o2/oras": {
+  "n": 1000,
+  "cheia_buna_prima": 0.115,
+  "cheia_buna_in_primele_4": 0.298,
+  "cheia_buna_in_primele_64": 0.764,
+  "rang_median": 15.0,
+  "pozitia_cheii_bune_mediana": 29.0,
+  "pozitia_cheii_bune_sub_8": 0.149,
+  "distanta_cheii_bune_fata_de_vecinul_1_mediana": 1.297,
+  "pozitia_celei_mai_apropiate_chei_a_omului_mediana": 35.0,
+  "cea_mai_apropiata_cheie_a_omului_sub_4": 0.0
+ },
+ "o2/spec": {
+  "n": 1000,
+  "cheia_buna_prima": 0.112,
+  "cheia_buna_in_primele_4": 0.395,
+  "cheia_buna_in_primele_64": 0.87,
+  "rang_median": 6.0,
+  "pozitia_cheii_bune_mediana": 32.0,
+  "pozitia_cheii_bune_sub_8": 0.152,
+  "distanta_cheii_bune_fata_de_vecinul_1_mediana": 1.224,
+  "pozitia_celei_mai_apropiate_chei_a_omului_mediana": 35.0,
+  "cea_mai_apropiata_cheie_a_omului_sub_4": 0.0
+ },
+ "sec": 95.1
+}
