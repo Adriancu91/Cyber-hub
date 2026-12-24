@@ -1,1 +1,1 @@
-ocupat · început 2026-12-24 16:10 · sarcina: C-210 nota 15:49 (NaN A2: unde apare, paza, budget_513_line, coada după 2 ESUAT) · estimat gata: 18:00
+liber · terminat 2026-12-24 16:40 (sesiunea 498) · următorul pas: verdictul probei --nefinit-unde (după legarea în OS); garda scării la Kronos; M-1 / M-2, VITEZA nr. 5 / 4, K2, K5: legarea / proba în OS
