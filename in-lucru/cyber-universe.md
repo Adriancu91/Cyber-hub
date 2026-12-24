@@ -1,1 +1,1 @@
-ocupat · început 2026-12-24 01:38 · sarcina: C-210 nota 18:06 (3) — unirea ramurilor Laboratorului wip/tuf-sdoc, -foi, -docx, -pdf-adnotari · estimat gata: 03:00
+liber · terminat 2026-12-24 02:25 · următorul pas: restul „Primele 10” e25-revizie-os (Z4-2 p. 2, Z5-2 pe /disk/raport), apoi drumul DP (6fd4dce)
