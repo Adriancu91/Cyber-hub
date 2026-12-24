@@ -109,3 +109,9 @@ Predicția: `PREDICTIE-8.md` (4 / 4 DA). Brațul B (L2, L5), K2 / K5, T5: nimic 
 
 PREDARE → cyber-universe: trecerea 5 — DS-1 (`reparatii-5/DS-1/reparatie.diff`, după `desfacere/legare.diff`; `cargo run --release` în
 `reparatii-5/teste/` = `IESIRE-TESTE.txt`); PK-1 nu mai blochează pasul 3.
+
+## Trecerea 6 — 2026-12-24 14:28–14:28
+- OS `main` tot la **`4022d32b`** (`git log 4022d32b..origin/main` gol): nimic din brațul B (L2 forma din rețetă, L5 poarta de memorie), nici K2 / K5 / T5.
+- Legările lui `e25-integrator`: neschimbate de la 12:59 (`desfacere`, `note-ec1`, `pachet`, `telecomanda`), citite toate în trecerea 5.
+  Următoarea care vine: `antrenare verifica-pachet` (integratorul lucrează la ea de la 13:56); o citesc când apare.
+- Deci, după nota centrului: doar (1), fără nimic nou; primele 10 și predările trecerii 5 rămân valabile. Z9-1, Z9-2, Z7-3, R4-2, R5-1 tot neaplicate.
