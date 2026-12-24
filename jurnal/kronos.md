@@ -398,3 +398,4 @@
 - 2026-12-24 10:20 · S229 (A-2) verificat: „merită legat” (română −3,05 %, N1 0,2408 → 0,2174). Ora nouă a centrului preluată (OS de la 10:14, Windows ~19:30; executantul nimic până atunci). S232: startul B (varianta (a)) și regula „B față de A2” scrise în coadă, înainte de capătul A2.
 - 2026-12-24 12:20 · A2 pornit în OS la 11:54 (C-205 nota 11:42) preluat; Windows pentru Kronos ~19:15. Regula „B față de A2” era deja scrisă (10:20). Nimic nou de la executant (în OS).
 - 2026-12-24 13:20 · C-205 nota 12:58 preluată — A2-1 la S233, `SHA256SUMS` B cu 5 fișiere la S232, confirmările `e25-pachete` și `note_r4` la S231; A2 merge normal (pas ~30.000 la 12:53).
+- 2026-12-24 14:20 · C-205 nota 14:05 (SIM-G) preluată: S234 (A-2b, memoria numărată la generare: argmax / 0,8, pragul SIM-G) aprobată pe procesor după S232; sfatul către Adrian: legarea după S234. A2 la pasul 70.038 (14:04).
