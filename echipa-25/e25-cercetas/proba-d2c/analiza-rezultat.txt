@@ -1,0 +1,13 @@
+== (c) vechi, semințele 1–2 (proba D2) ==
+c1: memoria 99.7 %  nevăzuți 23.10 %  văzuți 99.9 %  pe atribut (nevăzuți) data 23.6 univ 54.0 oras 7.5 spec 27.8 firma 18.5 oras_f 7.2  48.6 min
+c2: memoria 99.9 %  nevăzuți 59.55 %  văzuți 100.0 %  pe atribut (nevăzuți) data 25.8 univ 82.9 oras 48.6 spec 82.3 firma 84.8 oras_f 32.9  46.1 min
+== (c) nou, semințele 3–4 (proba D2c) ==
+c3: memoria 99.8 %  nevăzuți 39.03 %  văzuți 100.0 %  pe atribut (nevăzuți) data 16.7 univ 68.7 oras 29.1 spec 46.1 firma 60.0 oras_f 13.6  56.5 min
+c4: memoria 99.9 %  nevăzuți 47.15 %  văzuți 100.0 %  pe atribut (nevăzuți) data 26.7 univ 64.9 oras 33.8 spec 65.1 firma 77.0 oras_f 15.4  57.9 min
+
+(a) 6 semințe: media 7.70 %, cea mai bună 10.38
+(b) 6 semințe: media 39.83 %, cea mai slabă 16.52
+(c) 4 semințe: media 42.21 %, cea mai slabă 23.10, cea mai bună 59.55; (c)/(a) 5.49
+citirea 1 — c3 și c4 peste cea mai bună (a) 10.38: True
+citirea 2 — media (c) în ±10 puncte de media (b): True (diferența +2.38)
+întinderea c3–c4: 8.12 puncte

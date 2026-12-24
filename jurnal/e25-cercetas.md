@@ -9,3 +9,4 @@
 - 2026-12-24 05:50 — sesiunea 9: proba D (formulările) făcută pe procesor: 5 formulări 46,7 % față de 8,5 % la oameni nevăzuți, dar semințele (b) diferă cu 29 de puncte → la prag NU TRECE (nedovedit). REZULTAT.md predat; GATA.
 - 2026-12-24 13:27 — sesiunea 10: proba D2 (încă 4 semințe) TRECE la pragul centrului: (b) 36,4 % față de (a) 7,3 %, cea mai slabă (b) 16,5 % > cea mai bună (a) 8,6 %; (c) 23 / 60 %. Fișa R-releu: acum varianta 4, apoi 3. GATA.
 - 2026-12-24 22:47 · sesiunea 11: fișa M-memoria (câștigul tabelului scade încet cu mărimea, estimat −2…−3 % la 16 × 768) și proba D3 (SIMULARE: ajung 3 formulări — 4,2 / 20,1 / 41,7 / 39,8 % la k = 1/2/3/5). Urmează (c) cu încă 2 semințe.
+- 2026-12-25 01:15 · sesiunea 12: sita ideilor (46 de fișe: cele mai multe făcute, răspunsul nescris înapoi; încă bune: contextul mai lung, scrisul rapid, a doua coadă) și brațul (c) cu încă 2 semințe (SIMULARE: 39 / 47 %, media (c) 42,2 % ≈ (b) 39,8 % ≫ (a) 7,7 %). GATA.
