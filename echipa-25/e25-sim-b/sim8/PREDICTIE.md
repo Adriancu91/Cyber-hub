@@ -1,4 +1,4 @@
-# SIM-8 · Rezerva de fapte, mai departe — predicția și pragurile (scrise 2026-12-24 17:10, înaintea oricărei cifre a probei)
+# SIM-8 · Rezerva de fapte, mai departe — predicția și pragurile (scrise 2026-12-24 16:56 — commit 493be1442 —, înaintea oricărei cifre a probei)
 
 SIMULARE pe procesor (2 fire), model mic 4 × 256, lumea inventată a cercetașului + cei 200 de oameni de reglaj (ca la SIM-7).
 Sarcina: nota centrului din 24 dec 16:22 din `SARCINA.md`, punctele (1)–(4). Nimic de aici nu spune ceva despre Kronos sau despre placă.
@@ -63,7 +63,7 @@ ale propoziției cu data din biografie; cât de des vecinul cel mai apropiat e d
 pică (după „pe” vin 28 de zile, cheia de acolo seamănă la toți), luna și anul ies mai bine dacă ziua e dată; la formularea „Pe {X}
 s-a născut {N}” nota e ~0, la celelalte tot mică (< 5 %).
 
-## Îndreptare înaintea cifrelor (2026-12-24 17:35, nicio rulare de memorie făcută)
+## Îndreptare înaintea cifrelor (2026-12-24 17:00, nicio rulare de memorie făcută; commit-ul cu codul, 17:01)
 - **(2i):** `bio5` există doar pentru cei 2.000 de oameni vechi (nu și pentru cei 200 de reglaj), iar `bio5[·][0]` poate repeta din
   întâmplare șablonul din `bio1` (1 din 5 pe propoziție). Iau deci, pentru cei de probă și de reglaj, o biografie făcută de
   `sim8_lume.py` (`bio_alt`): **fiecare propoziție cu un alt șablon decât în `bio1`** (din aceleași 5 șabloane, ca la D2) și ordinea
