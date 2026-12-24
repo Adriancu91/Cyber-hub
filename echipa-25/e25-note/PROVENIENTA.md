@@ -71,3 +71,15 @@
 - **Kronos** (pentru punctul 2 din `LEGARE-R4.md`): `Adriancu91/cyberspace` commit `2501580`, `unelte/conversatie_chat.py`,
   doar citire.
 - Unelte: Python 3.12.3 + numpy 2.5.5, Rust stabil 1.97.0 (doar `core` + `alloc`).
+## Runda R5 (1) (24 dec 2026) — `.parquet` în `note_r4/`
+- **`note_r4/src/parquet.rs`**: copie a lui `echipa-25/e25-pachete/pachet_kronos/src/parquet.rs` (hub, commit `9d901656d`,
+  SHA-256 `53bee073d05bfcdccaf64375c46b9c4457b684f73c25e6dd636e0f2c7e1b6f7d`), scris de `e25-pachete` după specificația
+  publică Apache Parquet („File Format”, „Encodings”, `parquet.thrift`), protocolul Thrift compact și descrierea publică a
+  formatului Snappy. Neschimbate: Thrift, Snappy, RLE / bit-packed, PLAIN. Scrise de noi: `deschide` (regulile cozii),
+  `fel_coloana`, `grupuri`, `randuri`, `valori_text` (pe grup, cu valorile lipsă păstrate). Copie, nu dependență: crate-ul
+  rămâne fără dependențe, iar ce am adăugat nu atinge fișierele lui `e25-pachete`.
+- **Regula** `bucati_parquet`: citită din `examene/r4/program/scurgeri.py` (hub), doar citire. Excepțiile lui pyarrow
+  (`ArrowInvalid`, `OSError`, `IndexError`, `TypeError`, `UnicodeDecodeError`) măsurate pe fișiere de probă, nu din memorie.
+- **Vectorii** `vectori/r4_parquet_*.json`: scriși de `vectori/fa_vectori_parquet.py` (`random.Random(3434)`), din bucăți
+  inventate de noi, fișierele .parquet scrise de pyarrow 27.0.0 (biblioteca Apache Arrow, licența Apache-2.0, instalată din
+  PyPI doar pentru probă; nu intră în crate). Niciun subiect real; nu sunt date de antrenare și nici examen.

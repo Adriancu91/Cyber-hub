@@ -580,7 +580,7 @@
 ],
 "python": {
 "ecran": "  antrenare0.txt: 0.00 miliarde de caractere, # s\n",
-"iesire": "ModuleNotFoundError",
+"iesire": "ArrowInvalid",
 "fisier": null
 }
 },
@@ -1569,7 +1569,7 @@
 ],
 "python": {
 "ecran": "  antrenare0.txt: 0.00 miliarde de caractere, # s\n  conv1.jsonl: 0.00 miliarde de caractere, # s\n",
-"iesire": "ModuleNotFoundError",
+"iesire": "ArrowInvalid",
 "fisier": null
 }
 },

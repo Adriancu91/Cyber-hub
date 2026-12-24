@@ -1,12 +1,12 @@
 //! `note_r4` — nota examenului R4 (subiectele oficiale de Evaluare Națională și Bacalaureat) fără Python: programele
-//! `examene/r4/program/noteaza.py` și `scurgeri.py` (fără citirea fișierelor .parquet), cu bucățile din `comun.py` de care
+//! `examene/r4/program/noteaza.py` și `scurgeri.py` (din runda R5 și cu fișierele .parquet, `parquet.rs`), cu bucățile din `comun.py` de care
 //! au nevoie, scrise de noi în Rust după regulile citite din cod. Ieșirea (fișierul notei, fișierul scurgerilor, ce se
 //! scrie pe ecran, refuzurile și numele excepțiilor) e **identică la octet** cu programele Python, pe vectorii din
-//! `vectori/r4.json`.
+//! `vectori/r4*.json` (și `vectori/r4_parquet_*.json`).
 //!
 //! `no_std + alloc`, fără dependențe. Fișierele le dă cel care cheamă (octeți); programul `note_r4` (cu `std`) e doar
-//! pentru disc. Ce NU e aici: citirea .parquet (cine are parquet-ul dă textele lui, ca bucăți), ceasul din rândurile de
-//! ecran ale lui scurgeri (îl pune cel care cheamă).
+//! pentru disc. Ce NU e aici: ceasul din rândurile de ecran ale lui scurgeri (îl pune cel care cheamă); în .parquet,
+//! arhivările gzip / zstd / brotli / lz4 și codările DELTA_* (se opresc cu „nesuportat: .parquet …”).
 
 #![cfg_attr(not(test), no_std)]
 
@@ -19,6 +19,7 @@ pub mod data;
 pub mod json;
 pub mod litere;
 pub mod noteaza;
+pub mod parquet;
 pub mod py;
 pub mod pyfmt;
 pub mod radical;

@@ -5,7 +5,7 @@ Programele citite: `examene/r4/program/noteaza.py`, `scurgeri.py`, `comun.py` di
 (SHA-256: `40a65aa7ebf11ca2…`, `c5d12ccf73aa093a…`, `e540631685533961…`). Vectorii sunt făcuți cu ele, neschimbate.
 
 ## Ce face
-`note_r4/` = nota examenului R4 fără Python: `noteaza.py` întreg, `scurgeri.py` fără citirea .parquet și tot `comun.py`,
+`note_r4/` = nota examenului R4 fără Python: `noteaza.py` întreg, `scurgeri.py` (din runda R5 și cu .parquet) și tot `comun.py`,
 scrise de noi în Rust. Ieșirea e **identică la octet** cu programele Python: fișierul notei (`nota_r4.json`), fișierul
 scurgerilor (`scurgeri_r4.json`), ce se scrie pe ecran, codul de ieșire, refuzurile (`REFUZ: …`, același text) și numele
 excepțiilor. `no_std + alloc`, fără dependențe; `src/bin/note_r4.rs` (cu `std`) e doar pentru disc.
@@ -34,9 +34,15 @@ excepțiilor. `no_std + alloc`, fără dependențe; `src/bin/note_r4.rs` (cu `st
   bucăți oricât de mici (proba `tests/bucati.rs`: tăiat la întâmplare = identic), `gata(…)`; la sfârșit
   `judeca(&itemi, &cautare.gasite, data::din_iso(data_surse)?)`. Rândul de ecran al fiecărui fișier:
   `"  {nume}: {citite/1e9:.2f} miliarde de caractere, {secunde:.0f} s"`.
-- **.parquet (nu e în crate):** cine îl citește dă `Cautare::bucata` exact ce face `bucati_parquet`: textele rândurilor
-  unui grup de rânduri (row group) se strâng; la capătul unui grup, dacă s-au strâns ≥ `caractere` caractere, se dau
-  lipite cu `\n` și se golește; la sfârșit, restul. Fără suprapunere între bucăți.
+- **.parquet (din runda R5, în crate):** `scurgeri::bucati_parquet(octeti, caractere, |b| cautare.bucata(&b))` face exact
+  ce face `bucati_parquet` din Python: coloana `text`, grup cu grup de rânduri; la capătul unui grup, dacă s-au strâns
+  ≥ `caractere` caractere (puncte de cod), se dau lipite cu `\n` și se golește; la sfârșit, restul. Fără suprapunere
+  între bucăți. Cititorul e `src/parquet.rs` (copie a celui scris de `e25-pachete`, cu citirea pe grupuri adăugată, vezi
+  `PROVENIENTA.md`); citește fișierul întreg din memorie (Python îl mapează în memorie): pentru fișierele de câțiva GB,
+  OS-ul ar trebui să dea pe rând doar grupul de rânduri (pozițiile sunt în metadatele de la coadă). Excepțiile (măsurate la
+  pyarrow 27.0.0): coada stricată → `ArrowInvalid` / `OSError`; fără coloana `text` → `IndexError`; altă coloană decât
+  text (număr, octeți, structură, listă) cu rânduri → `TypeError`; în grup: întâi octeții UTF-8 stricați
+  (`UnicodeDecodeError`), apoi valoarea lipsă (`TypeError`); stricat înăuntru → `OSError`.
 - Programul: `note_r4 noteaza --dest D --raspunsuri biti.jsonl --excluse s.json --iesire nota.json` și
   `note_r4 scurgeri --dest D --antrenare a.txt b.jsonl … [--data-surse AAAA-LL-ZZ] [--caractere N] --iesire s.json`.
   Refuz / excepție → textul pe stderr, codul 1. Pe 20 MB de text: ~0,7 s (Python ~4,9 s), același fișier.
@@ -62,7 +68,8 @@ bucății dinainte în față; .jsonl: valorile text de la primul nivel al fiec�
 
 ## Limitele crate-ului (se opresc cu „nesuportat”, nu ghicesc)
 Întregi JSON peste 64 de biți; `id` / `grup` / `examen` care nu sunt texte (Python ar merge uneori mai departe);
-surogate Unicode singure în .jsonl de antrenare; `.parquet` (vezi mai sus). Niciuna nu apare în fișierele scrise de
+surogate Unicode singure în .jsonl de antrenare; în .parquet: arhivările GZIP, LZO, BROTLI, LZ4, ZSTD, LZ4_RAW și codările
+DELTA_LENGTH_BYTE_ARRAY, DELTA_BYTE_ARRAY (pyarrow le citește; cititorul nostru nu). Niciuna nu apare în fișierele scrise de
 `construieste.py` / unealta Kronos.
 
 ## Verificarea
@@ -73,6 +80,11 @@ surogate Unicode singure în .jsonl de antrenare; `.parquet` (vezi mai sus). Nic
 `python3.12 -I vectori/fa_vectori_r4.py <hub>/examene vectori/r4.json`, `fa_vectori_lower.py`, `fa_vectori_comun.py`
 (și numpy). Proba de mutație: nota + scurgeri **31 din 34** greșeli puse în crate prinse, comun **24 din 28**; cele 7 rămase
 sunt echivalente (în `PREDICTIE.md`). Pe disc, programul și Python au dat fișiere identice (`cmp`) la o notă și o scurgere.
+**Runda R5 (.parquet):** `tests/vectori.rs` citește și `vectori/r4_parquet_*.json` (240 de cazuri, `fa_vectori_parquet.py`,
+pyarrow 27.0.0): în total **691 din 691** identici (236 cu .parquet), plus 9 cazuri cu o arhivare / codare necunoscută
+oprite cu „nesuportat”, cum trebuie. O a doua probă, cu altă sămânță (3535, nesalvată în hub), tot identică. Mutații pe
+partea nouă: **11 din 15** prinse, 4 echivalente (`PREDICTIE.md`). Pe disc: un .parquet de 8,3 MB (13,9 milioane de
+caractere, 15 grupuri) → fișier și ecran identice cu Python, ~0,65 s (Python 3,8–5,5 s).
 
 ## De știut pentru Kronos (confirmarea regulilor; nu am reparat nimic)
 1. **`potriviri_ramase_in_ce_se_noteaza` iese mereu 0 din `scurgeri.py`** (sigur, drumul urmărit de două ori: orice grup

@@ -1,8 +1,10 @@
 //! Vectorii de probă (`vectori/r4_noteaza_*.json`, `vectori/r4_scurgeri_*.json`, scriși de `vectori/fa_vectori_r4.py`
 //! cu `main()` ADEVĂRAT al lui `noteaza.py` / `scurgeri.py`): examene R4 mici inventate de program. Crate-ul trebuie să
 //! dea la fiecare exact ce a dat Python: același fișier scris (la octet), același text pe ecran, același cod de ieșire
-//! sau același refuz / aceeași excepție. Singura diferență îngăduită: ceasul de pe ecran (Python „N s” → „# s”) și
-//! fișierele .parquet, pe care crate-ul nu le citește (în mediul vectorilor Python nu avea pyarrow: `ModuleNotFoundError`).
+//! sau același refuz / aceeași excepție. Singura diferență îngăduită: ceasul de pe ecran (Python „N s” → „# s”).
+//! Din runda R5 și `vectori/r4_parquet_*.json` (`fa_vectori_parquet.py`, pyarrow 27.0.0): fișiere `.parquet` de probă.
+//! Acolo cazurile cu `"limita": true` (arhivare / codare pe care cititorul nu o știe) trebuie să se oprească cu
+//! „nesuportat: .parquet …” și se numără separat; toate celelalte, identice.
 
 use std::collections::BTreeMap;
 
@@ -44,10 +46,10 @@ fn fisiere(prefix: &str) -> Vec<std::path::PathBuf> {
 
 #[test]
 fn vectori_identici_cu_python() {
-    let (mut bune, mut rele, mut parquet) = (0, Vec::new(), 0);
+    let (mut bune, mut rele, mut limite, mut pq_bune) = (0, Vec::new(), 0, 0);
     let mut pe_fel: BTreeMap<String, usize> = BTreeMap::new();
     let mut tot = 0;
-    for f in fisiere("r4_noteaza_").into_iter().chain(fisiere("r4_scurgeri_")) {
+    for f in fisiere("r4_noteaza_").into_iter().chain(fisiere("r4_scurgeri_")).chain(fisiere("r4_parquet_")) {
         let doc = loads(std::fs::read_to_string(&f).unwrap().trim_end()).unwrap();
         for c in doc.cheie("cazuri").unwrap().lista().unwrap() {
             tot += 1;
@@ -101,16 +103,21 @@ fn vectori_identici_cu_python() {
                 Err(Eroare::Python(n)) => format!("{} {}", program, n),
             };
             *pe_fel.entry(fel).or_default() += 1;
-            let e_parquet = asteptat == Err(Eroare::Python("ModuleNotFoundError")) && argv.iter().any(|a| a.ends_with(".parquet"));
-            let iesire_bun = if e_parquet {
+            let limita = matches!(c.cheie("limita"), Ok(V::Bool(true)));
+            let e_pq = argv.iter().any(|a| a.to_lowercase().ends_with(".parquet"));
+            let bun = if limita {
                 matches!(&iesire, Err(Eroare::Python(n)) if n.starts_with("nesuportat: .parquet"))
             } else {
-                iesire == asteptat
+                iesire == asteptat && ecran == py_ecran && fisier == py_fisier
             };
-            if iesire_bun && ecran == py_ecran && fisier == py_fisier {
-                bune += 1;
-                if e_parquet {
-                    parquet += 1;
+            if bun {
+                if limita {
+                    limite += 1;
+                } else {
+                    bune += 1;
+                    if e_pq {
+                        pq_bune += 1;
+                    }
                 }
             } else {
                 rele.push(format!(
@@ -126,7 +133,10 @@ fn vectori_identici_cu_python() {
             }
         }
     }
-    eprintln!("{} din {} identici ({} cu .parquet, oprite la fel); pe feluri: {:?}", bune, tot, parquet, pe_fel);
+    eprintln!(
+        "{} din {} identici ({} cu .parquet); {} limite declarate oprite cu „nesuportat”; pe feluri: {:?}",
+        bune, tot - limite, pq_bune, limite, pe_fel
+    );
     for r in rele.iter().take(4) {
         eprintln!("{}\n", r);
     }

@@ -122,3 +122,28 @@ două corecte”): vectorii nu aveau astfel de cazuri; am adăugat cazurile `sin
   adevărată în compunerea NFC (clasa 0 resetează mereu starter-ul), `upper()` față de `to_uppercase` la `_LIMBA` (doar
   literele ASCII contează; aceleași în ambele), ordinea cuvintelor la `cheie_pereche` (cel mult unul se potrivește într-un
   loc, din cauza separatorului cerut după el) și `"materna" not in n` (cod mort: `_STRAIN` prinde „materna” înainte; sigur).
+
+## Runda R5 (1) (24 dec 2026, 13:35, scrisă ÎNAINTE de orice rulare) — `scurgeri` cu `.parquet` în `note_r4/`
+- **Pragul (din nota centrului, nu se schimbă):** ieșire identică la octet cu `scurgeri.py` adevărat (pyarrow 27.0.0) pe toți
+  vectorii cu fișiere `.parquet` de probă (fișierul scris, ecranul, codul de ieșire, numele excepției), plus `cargo test` verde;
+  vechii 460 de vectori rămân identici. Excepție declarată dinainte: fișierele arhivate / codate cum cititorul nu știe
+  (gzip, zstd, brotli, lz4, DELTA_*) — acolo crate-ul se oprește cu „nesuportat” și se numără separat, nu ca identice.
+- **Ce cred că iese:** ≥ 90 % identici din prima; greșelile probabile: ordinea excepțiilor în același grup (octeți stricați
+  față de valoare lipsă), numărarea caracterelor (nu a octeților) la `marime`, bucata goală la `--caractere` ≤ 0 după un grup
+  gol, coloana lipsă într-un fișier fără rânduri, coada fișierului (pyarrow nu verifică `PAR1` de la început).
+- **Rezultatul (scris după rulare):** la prima rulare **221 din 224** cazuri .parquet identice (98,7 %, peste predicția de
+  90 %); vechii 460 tot identici (cei 5 vechi cu „PAR1” de 4 octeți au acum `ArrowInvalid`, fiindcă pyarrow e instalat; doar
+  ei s-au schimbat la refacere). Cele 3 diferențe: toate cozi stricate, unde pyarrow dă `OSError` și crate-ul spunea
+  „nesuportat”: metadate fără câmpurile cerute (`version`, `schema`, `num_rows`, `row_groups`) și stricăciuni dinăuntru
+  (poziții de coloană greșite, antet de pagină care nu se citește). Reparat: câmpurile cerute verificate; înăuntru,
+  stricat → `OSError`, iar doar arhivarea / codarea necunoscută rămâne „nesuportat”. Niciuna dintre greșelile pe care le
+  credeam probabile nu a apărut. Pragul nu s-a schimbat.
+- **Proba de mutație** (15 greșeli puse pe rând în partea nouă): la început **7 din 15**; am întărit **vectorii** (un enunț
+  tăiat în două rânduri din grupuri vecine, cu `--caractere` pus la graniță în caractere / octeți ± 1; un singur rând rămas
+  la sfârșit) → **11 din 15**. Cele 4 rămase sunt echivalente (sigur, drumul urmărit de două ori): (1) bucata goală dată
+  când `caractere` ≤ 0 după un grup gol — o bucată goală nu are amprente și nu schimbă `citite`; (2) fără verificarea
+  câmpului `row_groups` în `deschide` — lipsa lui dă tot `OSError`, la `grupuri()`; (3) valorile lipsă puse la sfârșitul
+  grupului, nu la locul lor — orice `None` din grup dă `TypeError`, iar octeții stricați se verifică înainte pe toate;
+  (4) numărătoarea copiilor rădăcinii — săritul subarborilor ajunge oricum la capătul schemei exact atunci.
+- **A doua probă** (altă sămânță, 3535, 240 de cazuri, nesalvată): identică toată, fără nicio reparație în plus.
+- Totul e SIMULARE pe procesor (pyarrow scrie fișierele, crate-ul le citește); nimic pe placă.

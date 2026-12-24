@@ -428,7 +428,7 @@
 ],
 "python": {
 "ecran": "  conv0.jsonl: 0.00 miliarde de caractere, # s\n  antrenare1.txt: 0.00 miliarde de caractere, # s\n  antrenare2.txt: 0.00 miliarde de caractere, # s\n",
-"iesire": "ModuleNotFoundError",
+"iesire": "ArrowInvalid",
 "fisier": null
 }
 },
@@ -1490,7 +1490,7 @@
 ],
 "python": {
 "ecran": "  conv0.jsonl: 0.00 miliarde de caractere, # s\n",
-"iesire": "ModuleNotFoundError",
+"iesire": "ArrowInvalid",
 "fisier": null
 }
 },
@@ -2651,7 +2651,7 @@
 ],
 "python": {
 "ecran": "  conv0.jsonl: 0.00 miliarde de caractere, # s\n",
-"iesire": "ModuleNotFoundError",
+"iesire": "ArrowInvalid",
 "fisier": null
 }
 },

@@ -1,4 +1,4 @@
-//! `scurgeri.py` (fără .parquet): ce itemi și ce ani R4 se scot din examen pentru că apar în datele de antrenare.
+//! `scurgeri.py` (cu .parquet din runda R5, prin `crate::parquet`): ce itemi și ce ani R4 se scot din examen pentru că apar în datele de antrenare.
 //! Regula (din cod): data publicării ≤ data celei mai noi surse → se scoate; un an (examen + an) cu ≥ 2 itemi găsiți →
 //! se scoate tot; un item cu o bucată de 50 de caractere din enunț + variante (sau din textul notat, la Bac) găsită →
 //! se scoate; un pasaj găsit ≥ 50 % → se scoate. Ieșirea: `scurgeri_r4.json` (indent=1, fără sortarea cheilor) și
@@ -361,12 +361,11 @@ fn ruleaza(
     for cale in antrenare {
         let (nume, sufix) = nume_si_sufix(cale);
         let sufix = sufix.to_lowercase();
-        if sufix == ".parquet" {
-            return Err(Eroare::Python("nesuportat: .parquet (textele le dă cine are parquet-ul, prin Cautare::bucata)"));
-        }
         let b = disc.citeste(cale).ok_or(Eroare::Python("FileNotFoundError"))?;
         let mut bucati: Vec<String> = Vec::new();
-        if sufix == ".jsonl" {
+        if sufix == ".parquet" {
+            bucati_parquet(&b, caractere, &mut |x| bucati.push(x))?;
+        } else if sufix == ".jsonl" {
             let mut tj = TaietorJsonl::nou(caractere);
             tj.adauga(&b, &mut |x| bucati.push(String::from(x)))?;
             tj.gata(&mut |x| bucati.push(String::from(x)))?;
@@ -421,4 +420,63 @@ fn ruleaza(
     };
     ecran.push_str(&format!("ani scoși: {}; potriviri rămase: {}\n", ani_txt, ramase));
     Ok(0)
+}
+
+/// `bucati_parquet`: coloana `text`, grup cu grup de rânduri; după fiecare grup, dacă s-au strâns ≥ `caractere`
+/// caractere (puncte de cod, `len(t)`), se dă `"\n".join(strans)` și se golește (și când nu s-a strâns nimic, dacă
+/// `caractere` ≤ 0); la sfârșit restul, dacă a rămas vreo valoare. Între bucăți nu se păstrează nimic (spre deosebire
+/// de .txt). Excepțiile, măsurate la pyarrow 27.0.0 (`vectori/fa_vectori_parquet.py`): coada stricată → `ArrowInvalid`
+/// / `OSError`; fără coloana `text` (și măcar un grup) → `IndexError`; o coloană care nu dă `str` (număr, octeți,
+/// structură, listă) și are rânduri → `TypeError`; într-un grup: întâi octeții UTF-8 stricați (`UnicodeDecodeError`,
+/// la `to_pylist`), apoi valoarea lipsă (`TypeError`, la `len(None)`).
+pub fn bucati_parquet(f: &[u8], caractere: i64, da: &mut dyn FnMut(String)) -> Result<(), Eroare> {
+    use crate::parquet::{self as pq, Fel, Problema};
+    let lim = |p: Problema| match p {
+        Problema::Python(n) => Eroare::Python(n),
+        Problema::Limita(m) => nesuportat(&m),
+    };
+    let m = pq::deschide(f).map_err(lim)?;
+    let fel = pq::fel_coloana(&m, "text").map_err(lim)?;
+    let mut strans: Vec<String> = Vec::new();
+    let mut marime: i64 = 0;
+    for rg in pq::grupuri(&m).map_err(lim)? {
+        match fel {
+            None => return Err(Eroare::Python("IndexError")),
+            Some(Fel::Alt) => {
+                if pq::randuri(rg).map_err(lim)? > 0 {
+                    return Err(Eroare::Python("TypeError"));
+                }
+            }
+            Some(Fel::Text { max_def }) => {
+                let v = pq::valori_text(f, rg, "text", max_def).map_err(lim)?;
+                let mut texte = Vec::with_capacity(v.len());
+                for x in &v {
+                    if let Some(b) = x {
+                        texte.push(Some(core::str::from_utf8(b).map_err(|_| Eroare::Python("UnicodeDecodeError"))?));
+                    } else {
+                        texte.push(None);
+                    }
+                }
+                for t in texte {
+                    let t = t.ok_or(Eroare::Python("TypeError"))?;
+                    marime += t.chars().count() as i64;
+                    strans.push(String::from(t));
+                }
+            }
+        }
+        if marime >= caractere {
+            da(strans.join("\n"));
+            strans.clear();
+            marime = 0;
+        }
+    }
+    if !strans.is_empty() {
+        da(strans.join("\n"));
+    }
+    Ok(())
+}
+
+/// O limită a cititorului (Python ar fi mers mai departe sau ar fi dat altă excepție, nemăsurată): „nesuportat: …”.
+fn nesuportat(m: &str) -> Eroare {
+    Eroare::Python(alloc::boxed::Box::leak(format!("nesuportat: .parquet ({})", m).into_boxed_str()))
 }
