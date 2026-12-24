@@ -508,7 +508,7 @@ din uneltele obișnuite ale sistemului (`bzip2` 1.0.8, `xml.etree` din Python 3.
   aceleași pagini desfăcute cu aceeași funcție (adică arhiva → bucată = pașii separați); stricare: alt `--sha256-sursa`
   trebuie să schimbe manifestul. Ce cred: identic din prima.
 
-### Rezultatul rundei a zecea (scris după probe, 24 dec ~10:20)
+### Rezultatul rundei a zecea (scris după probe, 24 dec ~09:20)
 - **(2a) bz2: identic din prima** — 14 vectori făcuți cu `bzip2` 1.0.8 (gol, un octet, 4 / 5 / 255 / 256 / 259 / 1.000 de
   octeți la fel, toți octeții, șiruri lungi, aleator la nivelul 1, text la nivelurile 1 și 9, trei fluxuri lipite) + cele
   2 fluxuri Wikipedia din hub (+ al treilea, la cerere): ieșirea identică la octet cu `bzcat`; CRC stricat → `CrcBloc(0)`,

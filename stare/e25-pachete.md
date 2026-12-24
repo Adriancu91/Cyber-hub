@@ -1,6 +1,6 @@
 GATA
 # Stare: e25-pachete (pachetul de antrenare Kronos și lanțul din fața lui, fără Python și fără Windows)
-**Actualizat:** 2026-12-24 10:27 (ora României) · a zecea sesiune (nota centrului 24 dec 08:53, runda a zecea). Totul e SIMULARE pe procesor / citire de cod.
+**Actualizat:** 2026-12-24 09:23 (ora României) · a zecea sesiune (nota centrului 24 dec 08:53, runda a zecea). Totul e SIMULARE pe procesor / citire de cod.
 
 ## Ce e predat și unde (`echipa-25/e25-pachete/`, crate-ul `pachet_kronos/`)
 - Rundele 1–9: pachetul (FORMAT.md §1–§14), lanțul W2 (§15–§21), `rex` (§22), C2 (§23–§24), C3 (§25–§26), `WIKI-NOU.md` + `wiki_nou` (§27), `FERESTRE-NOI.md`.
