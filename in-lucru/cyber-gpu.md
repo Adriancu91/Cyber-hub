@@ -1,1 +1,1 @@
-ocupat · început 2026-12-25 00:12 · sarcina: CI roșu pe g0-g2-fundatie (clippy 1.101, model_mare.rs:789) · estimat gata: 00:50
+liber · terminat 2026-12-24 23:37 (sesiunea 503) · următorul pas: verdictul R3a după legarea în OS și proba centrului; partea „probabil” a lui R-3 (162 + 9 MiB) după el; R-V4a când vin rândurile M / Z / O cu rată fixă; verdictele NaN (a) / (b)
