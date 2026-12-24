@@ -3,14 +3,14 @@
  "samanta": 1,
  "straturi": 8,
  "buget_sec": 7200.0,
- "pasi": 7912,
+ "pasi": 8436,
  "pasi_b0": 0,
  "theta": null,
  "lot": 16,
  "lr_varf": 0.001,
  "fire": 2,
- "gata": false,
- "nota_finala": null,
+ "gata": true,
+ "nota_finala": 1.673668728640506,
  "istoric": [
   {
    "pas": 0,
@@ -201,6 +201,26 @@
    "pastrare_medie": 1.0,
    "straturi_calculate_medie": 8.0,
    "pierdere_antr_ultimii_50": 3.381365122795105
+  },
+  {
+   "pas": 8029,
+   "sec_antr": 6840.4,
+   "frac": 0.9501,
+   "bpb_proba": 1.6769765132265586,
+   "lr": 0.00010587556870843078,
+   "pastrare_medie": 1.0,
+   "straturi_calculate_medie": 8.0,
+   "pierdere_antr_ultimii_50": 3.428725700378418
+  },
+  {
+   "pas": 8436,
+   "sec_antr": 7200.7,
+   "frac": 1.0001,
+   "bpb_proba": 1.673668728640506,
+   "lr": 0.0001,
+   "pastrare_medie": 1.0,
+   "straturi_calculate_medie": 8.0,
+   "pierdere_antr_ultimii_50": 3.405015845298767
   }
  ],
  "pierdere_pe_25": [
@@ -520,6 +540,27 @@
   3.3516,
   3.3923,
   3.4599,
-  3.4561
+  3.4371,
+  3.4395,
+  3.4163,
+  3.3923,
+  3.4378,
+  3.351,
+  3.4529,
+  3.405,
+  3.4467,
+  3.3804,
+  3.3207,
+  3.452,
+  3.3504,
+  3.4215,
+  3.3574,
+  3.3547,
+  3.3993,
+  3.4044,
+  3.3646,
+  3.4398,
+  3.4071,
+  3.3534
  ]
 }
