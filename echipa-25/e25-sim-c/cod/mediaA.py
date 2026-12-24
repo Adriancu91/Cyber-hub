@@ -9,7 +9,7 @@ import torch
 import torch.nn.functional as F
 from model import Model
 from bpe import Codor
-torch.set_num_threads(2)
+torch.set_num_threads(1)
 D, PCT = "/home/claude/sim-date", "/home/claude/sim-date/T"
 R = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "rezultate", "simMA")
 os.makedirs(R, exist_ok=True)
