@@ -37,7 +37,7 @@ Scrisă de centru la 19:33, din `COMENZI.md`, stările sesiunilor, `placa/`, coa
 1. Poza cu consumul pe la 21:00; resetarea pe la 05:00 (expiră 25 dec 09:59).
 2. ~~„Da” pentru repornirea cozii din hub~~ **FĂCUT 24 dec 19:40** (Adrian 19:37; rândul e în `placa/coada-os.md`). Înainte: **„Da” pentru repornirea cozii din hub** (`coada: REPORNITA`, mecanismul nou din P6-607): nopțile pornesc iar singure, fără mine cu mâna pe stick.
 3. ~~Telecomanda: cele 5 întrebări~~ **RĂSPUNS 24 dec 19:45:** rămâne legarea de azi (împerecherea nouă nu se aprinde); controlul de la distanță îngăduit și cu placa ocupată, cu avertizare — de proiectat de `telecomanda`, de pus în OS de sesiunea OS. Rămâne: cum primește Adrian dreptul de control.
-4. ~~Întrebarea de lege~~ **RĂSPUNS 24 dec 19:52:** varianta (b) rămâne „până adunăm destule texte scrise de oameni și cele mai multe de mine”; raftul „scris de Adrian” pornit (centrul scoate mesajele lui din conversații). **Rămâne de hotărât de el:** ce facem cu răspunsurile asistentului (regula furnizorului; centrul i-a dat pagina).
+4. ~~Întrebarea de lege~~ **RĂSPUNS 24 dec 19:52:** varianta (b) rămâne „până adunăm destule texte scrise de oameni și cele mai multe de mine”; apoi, **20:01: scoaterea conversațiilor oprită de Adrian** („Ok lasă nu mai extrag conversația”); varianta (b) stă pe loc. Nimic de făcut până spune altfel.
 5. Biblioteca: OpenStax (da / nu); un depozit separat de date; citirea pe creditul de API.
 6. Legarea memoriei numărate (după cifrele de la III.6).
 7. Ideea „Data Pool” ca experiment la Kronos (`studiu/2026-12-23_data-pool/`; SIM-7 a dat un prim semn bun).
