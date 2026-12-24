@@ -194,3 +194,16 @@ Nu apar erori sau avertismente. Jurnalul nu arata inca pasii parcursi, viteza sa
 
 **Cifre:** memoria folosita e de aproximativ 7 GiB, iar cea libera de aproximativ 120 GiB. Reteaua merge la 100 Mb/s. Pentru antrenare nu apar inca pasi, viteza, pierderi sau temperatura.
 
+2026-12-24 03:30 tura 1
+**Acum:** calculatorul e pornit de aproape 5 ore și 47 de minute. Lista automată (raport-20261224-0330) a pornit ultimul ei pas: antrenarea Kronos cu modelul „ultimul-513”. Rețeaua merge la 100 Mb/s și nu sunt lucrări în așteptare.
+
+**Testul pe placa video nr. 2 a trecut:** toți pașii au reușit, cu 3.511.101 scrieri în memorie. Antrenarea #513 cu datele în memoria plăcii a trecut: 6 teste rulate, 0 refuzate, în 20.452 s.
+
+**Memoria:** liberi aproximativ 120 GiB, folosiți aproximativ 7,4 GiB.
+
+**Abateri:**
+- Sistemul a blocat 11 scrieri care ieșeau din zona permisă, toate la pasul „i8e-golden”. Protecția a funcționat, dar e un semn de urmărit.
+- Un proces (firul 28) a fost oprit forțat, cu codul -9.
+
+**Lipsesc din date:** pierderile, viteza și temperatura nu apar (rândul cu pierderea e tăiat).
+
