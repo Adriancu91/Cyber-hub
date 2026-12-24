@@ -1,1 +1,1 @@
-ocupat · început 2026-12-24 06:16 · sarcina: proba D2 (încă 4 semințe la (a) și (b), runda a doua) · estimat gata: 12:45
+ocupat · început 2026-12-24 06:25 (rescris după fiecare bucată; sesiunea a pornit 06:16) · sarcina: proba D2 · ultimul: a3 bucată · estimat gata: 14:00
