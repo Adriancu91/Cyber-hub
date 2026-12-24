@@ -44,3 +44,4 @@ Q-21 · GATA 05:13 · NOTE KRONOS: romana 1.144051; examen_bpb 1.509128; cod 0.8
 Q-22 · PORNIT 05:23 · cand-801k; citit de OS-ul 36dee321e76127b8abdb pornit de pe stick
 Q-22 · GATA 05:52 · REZULTAT: 1 rulate, 0 refuzate, 1727 s; teste pe placa pornite: 2
 Q-23 · PORNIT 10:29 · cand-801n; citit de OS-ul 1017dd39e4bf2ee9fd78 pornit de pe stick
+Q-23 · ESUAT 11:44 · CICLU ESUAT: lista taiata (pana, blocare sau repornire): lista nu cere reluarea (`reia N`)
