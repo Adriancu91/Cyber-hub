@@ -6,7 +6,7 @@
 ## Ce e nou, după nota centrului din 24 dec, 13:32
 1. **Cât fila e ascunsă nu pleacă nicio intrare.** La ascundere pleacă un `sus`, iar textul sau lipirea în curs se aruncă. Mai departe trec doar rândurile care țin sesiunea și fișierele deja cerute.
 2. **La întoarcere**, întâi vorba „pagina a stat ascunsă 4 min 12 s; …”, abia apoi poate pleca prima tastă sau primul clic.
-3. **La 10 minute se închide mereu**, și dacă merge un fișier; el apare în listă ca oprit, cu „Din nou”.
+3. *(Înlocuit de nota T1-d.)* **La 10 minute se închide mereu**, și dacă merge un fișier; el apare în listă ca oprit, cu „Din nou”.
 
 ## De probat în QEMU
 | Ce | Bine înseamnă |

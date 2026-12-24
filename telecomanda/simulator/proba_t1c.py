@@ -344,7 +344,8 @@ def file_over(browser):
         f.write(html.replace("10 * 60000", "60000"))
     os.environ["TELECOMANDA_PAGINA"] = path
     folder = tempfile.mkdtemp(prefix="telecomanda-dosar-")
-    s = opened(browser, Session, "--dosar", folder, "--kib", "25")
+    # An OS that cannot let a file end without control: since T1-d only there does the file stop at the first limit.
+    s = opened(browser, Session, "--dosar", folder, "--kib", "25", "--stie", "mouse,dreapta,rotita,text,taste,copiere,fisiere,legari,placa")
     del os.environ["TELECOMANDA_PAGINA"]
     s.page.evaluate("faraTaste = true")
     up = os.path.join(tempfile.mkdtemp(prefix="telecomanda-trimis-"), "lung.bin")
@@ -361,7 +362,7 @@ def file_over(browser):
     sec = time.time() - t0
     until(s.page, "!document.getElementById('vorba').hidden", 15)
     said = s.page.inner_text("#vorba")
-    check("J8 pagina spune cat, ca nu mai are controlul si ca fisierul s-a oprit", abs(seconds(said) - sec) <= 2 and "controlul" in said and "fișierele" in said, repr(said))
+    check("J8 pagina spune cat, ca nu mai are controlul si ca fisierul s-a oprit", abs(seconds(said) - sec) <= 2 and "controlul" in said and "n-a ajuns" in said, repr(said))
     control(s.page, s.s)
     row = s.page.locator("#drumuri li").first
     row.get_by_text("Din nou").wait_for(timeout=3000)     # the list is drawn twice a second

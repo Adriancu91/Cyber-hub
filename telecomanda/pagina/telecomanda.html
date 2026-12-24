@@ -918,6 +918,7 @@ const Ecran = (() => {
     }
 
     lista() {
+      if (this.ses.tacuta) return Promise.resolve(null);
       return new Promise((gata) => {
         this.liste.push(gata);
         if (!this.ses.rand("lista")) this.opreste("nu sunt conectat");
@@ -925,6 +926,7 @@ const Ecran = (() => {
     }
 
     porneste() {
+      if (this.ses.tacuta) return; // the page is hidden: nothing new begins, it waits until somebody sees it (step T1-d)
       for (const j of [...this.rand]) {
         if ([...this.merg.values()].some((m) => m.spre === j.spre && !m.nume === !j.nume)) continue;
         this.rand.splice(this.rand.indexOf(j), 1);
@@ -982,6 +984,16 @@ const Ecran = (() => {
       for (const j of [...this.rand, ...this.merg.values()]) if (!j.nume) this.lasa(j, why);
     }
 
+    // The files not yet at their end; the ones that still wait have no `id`.
+    fisiere() {
+      return [...this.merg.values(), ...this.rand].filter((j) => j.nume);
+    }
+
+    // The control ends by `vedere termina`: only the files begun go on, as the OS does too.
+    doarIncepute(why) {
+      for (const j of [...this.rand, ...[...this.merg.values()].filter((m) => !m.nume)]) this.lasa(j, why);
+    }
+
     // The control or the link ended: the OS has already let go of all of them.
     opreste(why) {
       const toate = [...this.merg.values(), ...this.rand];
@@ -1032,8 +1044,9 @@ const Ecran = (() => {
 
   // What a page that only looks may say: nothing of it changes anything in the OS (`doarVedere`, whatever the OS answers).
   const DE_PRIVIT = /^(salut|nume|legari|primit|ritm|viu|cadru-intreg|poza|verifica|stare|gata)( |$)/;
-  // And what goes on beside it while the page is hidden (step T1-c): the files already asked for. No input, no copied text.
-  const FISIERE = /^(pune \d+ fisier|ia \d+ fisier|b|capat|pana|lasa|lista)( |$)/;
+  // And what goes on beside it while the page is hidden (steps T1-c, T1-d): the files already begun, and giving the control
+  // back. No input, no copied text, nothing new.
+  const FISIERE = /^(vedere termina$|(b|capat|pana|lasa) )/;
 
   // One session over a byte transport. `trimite(bytes)` sends raw bytes; the owner calls `primit(bytes)` with what
   // arrives and gets the events: text(t), salut(ce stie, ms), mod(m), cadru(info), verificat(ok, number), copiere(t),
@@ -1057,6 +1070,7 @@ const Ecran = (() => {
       this.cerut = false;     // a whole frame was asked for and has not come yet
       this.n = 0;             // the number of the last row of mouse / keys
       this.tacuta = false;    // the page is hidden: only what keeps the session goes, whoever asks
+      this.termina = false;   // the control was given back by `vedere termina`: the files begun go on without it
       this.retinute = null;   // these rows, while they wait for a text to reach the OS (then it is pasted, then they go)
       this.lung = null;       // a long text that goes piece by piece (`pompa`); what comes after it waits in `retinute`
       this.schimb = new Schimb(this);
@@ -1294,7 +1308,7 @@ if (typeof document !== "undefined") (() => {
     v.style.top = r.top + 12 + "px";
     v.hidden = false;
     clearTimeout(ceasVorba);
-    ceasVorba = setTimeout(() => { v.hidden = true; }, 6000);
+    ceasVorba = setTimeout(() => { v.hidden = true; }, Math.max(6000, text.length * 55)); // a long one needs longer to be read
   }
 
   // A tap or a key that can do nothing in the OS now: why, over the picture; not at every one of them.
@@ -1635,13 +1649,14 @@ if (typeof document !== "undefined") (() => {
   // Hidden, the page only keeps the session (step T1-c). What is pressed is let go by one last row, `sus`; what still waited to
   // be written or pasted is thrown away, not put off: nobody would see where it lands. From here on `tacuta` stops every
   // input, whatever asks for it.
-  let rupt = "", aveaControl = false, intoarceri = 0;
+  // A file begun before goes on (step T1-d); `lasate` = the files that were not at their end when the page was left.
+  let rupt = "", aveaControl = false, lasate = [], intoarceri = 0;
   function ascunde() {
     ascunsDe = performance.now();
     ascunsCeas = Date.now();
     intoarceri++;
     const s = ses, dinainte = s && s.tacuta; // hidden again before the gate opened: what was to be said stays
-    if (!dinainte) [rupt, aveaControl] = ["", control];
+    if (!dinainte) [rupt, aveaControl, lasate] = ["", control, s ? s.schimb.fisiere() : []];
     if (!s || dinainte) return;
     clearTimeout(lipire);
     lipire = 0;
@@ -1660,6 +1675,17 @@ if (typeof document !== "undefined") (() => {
     s.tacuta = true;
   }
 
+  // What became of the files meanwhile.
+  function despreFisiere() {
+    const scurt = (n) => (Array.from(n).length > 40 ? Array.from(n).slice(0, 39).join("") + "…" : n);
+    const spune = (care, unu, multe) => (!care.length ? "" : care.length > 1 ? `; ${care.length} fișiere ${multe}` : `; „${scurt(care[0].nume)}” ${unu(care[0])}`);
+    const merg = lasate.filter((j) => !j.ok && !j.why);
+    return spune(lasate.filter((j) => j.ok), () => "a ajuns întreg", "au ajuns întregi") +
+      spune(merg.filter((j) => j.id), (j) => "e încă în drum" + (j.marime ? ` (${facut(j)} %)` : ""), "sunt încă în drum") +
+      spune(merg.filter((j) => !j.id), () => "pornește acum", "pornesc acum") +
+      spune(lasate.filter((j) => j.why), (j) => `n-a ajuns (${j.why})`, "n-au ajuns (de ce, scrie la „Comenzi”)");
+  }
+
   // Seen again. First the page says that it was hidden, and for how long; the gate opens only after that is on the screen: the
   // first `requestAnimationFrame` runs before it is drawn, the second after.
   function arata() {
@@ -1667,15 +1693,18 @@ if (typeof document !== "undefined") (() => {
     intorsCeas = Date.now();
     const s = ses, nr = ++intoarceri;
     if (!s || !s.tacuta) return;
-    if (s.stare === "sesiune" && aveaControl) {
-      anunta(`pagina a stat ascunsă ${durata(catAscunsa())}; ` + (control ? "în timpul acesta n-a plecat nicio tastă și niciun clic. Ai în continuare controlul" :
-        "între timp controlul s-a încheiat (de ce, scrie la „Comenzi”)") + rupt);
+    if (s.stare === "sesiune" && (aveaControl || lasate.length)) {
+      anunta(`pagina a stat ascunsă ${durata(catAscunsa())}` + (control ? "; în timpul acesta n-a plecat nicio tastă și niciun clic. Ai în continuare controlul" : !aveaControl ? "" :
+        s.termina ? `; după ${durata(ASCUNS_MAX)} controlul s-a încheiat, îl ceri din nou de la „Comenzi”` : "; între timp controlul s-a încheiat (de ce, scrie la „Comenzi”)") +
+        rupt + despreFisiere());
     }
     requestAnimationFrame(() => requestAnimationFrame(() => {
       if (nr !== intoarceri || s !== ses) return;
       uita();                // what was pressed meanwhile did not go
       golesteScris();
       s.tacuta = false;
+      s.schimb.porneste();   // the files that waited
+      if (!$("dosar").hidden) aratDosar();
       undeMerg();
       tine(cifre.intors, [ascunsPana, performance.now(), catAscunsa()]);
     }));
@@ -1683,7 +1712,9 @@ if (typeof document !== "undefined") (() => {
   // Browsers do not slow down the clock of a separate thread (HTML "Web workers"), so while the tab is hidden the sign of
   // life goes at its beat. Not for ever: a forgotten tab would keep the place of another device, and the control.
   // Where the relay's headers allow no worker, the page is only as before.
-  const ASCUNS_MAX = 10 * 60000;
+  // Then the control ends. A file begun while the page was seen may still come to its end, without the control, if the OS
+  // can do that (`termina`); then, or at the second limit, the page closes (step T1-d).
+  const ASCUNS_MAX = 10 * 60000, FISIER_MAX = 60 * 60000;
   let fir = null;
   function tineAscuns() {
     if (fir) fir.terminate();
@@ -1697,8 +1728,17 @@ if (typeof document !== "undefined") (() => {
     fir.onerror = (e) => e.preventDefault();
     fir.onmessage = () => {
       if (!document.hidden || !ses || ses.stare !== "sesiune") return tineAscuns();
-      if (performance.now() - ascunsDe < ASCUNS_MAX) return secunda();
-      if (schimba()) rupt += "; fișierele neterminate s-au oprit";
+      const cat = performance.now() - ascunsDe;
+      if (cat < ASCUNS_MAX) return secunda();
+      if (cat < FISIER_MAX && ses.schimb.fisiere().some((j) => j.id)) {
+        if (control && ses.stie.has("termina")) {
+          ses.schimb.doarIncepute("n-a mai pornit: controlul s-a încheiat cât pagina era ascunsă");
+          ses.rand("vedere termina");
+          ses.termina = true;
+          cuControl(false);  // here at once, whatever the OS answers
+        }
+        if (ses.termina) return secunda();
+      }
       ses.rand("gata");      // so that the OS and the relay are free at once
       ses.schimb.opreste("oprit: pagina a stat ascunsă prea mult");
       ses.inchide("pagina a stat ascunsă");
@@ -1710,8 +1750,10 @@ if (typeof document !== "undefined") (() => {
   function cazut(why, definitiv) {
     const ascuns = ascunsa();
     // Said when the link is back; only then is it known for how long.
-    if (control) pierdut = ascuns ? () => `pagina a stat ascunsă ${durata(catAscunsa())}, iar controlul s-a încheiat; îl ceri din nou de la „Comenzi”${rupt}` :
-      () => "controlul s-a încheiat odată cu legătura; îl ceri din nou de la „Comenzi”";
+    if (ascuns && (control || aveaControl || lasate.length)) {
+      const avea = control || aveaControl;
+      pierdut = () => `pagina a stat ascunsă ${durata(catAscunsa())}${avea ? ", iar controlul s-a încheiat; îl ceri din nou de la „Comenzi”" : ""}${rupt}${despreFisiere()}`;
+    } else if (control) pierdut = () => "controlul s-a încheiat odată cu legătura; îl ceri din nou de la „Comenzi”";
     cuControl(false);
     // Only what was connected once is taken up again; a first try that fails says why and stops.
     if (!vreau || !afost || definitiv) {
@@ -1804,6 +1846,7 @@ if (typeof document !== "undefined") (() => {
         if (/^REFUZAT: coada tastaturii e plina/.test(t)) tastaturaPlina();
         if (/^CONTROL OK/.test(t)) cuControl(true);
         if (/^VEDERE|^CONTROL OPRIT/.test(t)) {
+          if (/^C/.test(t)) s.termina = false; // the OS ended it by itself, and with it the files
           cuControl(false);
           stare(VEDERE, "bine");
         }
@@ -2065,13 +2108,16 @@ if (typeof document !== "undefined") (() => {
     document.body.classList.toggle("control", da);
     $("lipite").hidden = !(da && poate("taste"));
     $("r-copiat").hidden = !(da && poate("copiere"));
-    $("r-fisiere").hidden = !(da && poate("fisiere"));
+    if (da) ses.termina = false;
+    // Without control the list of files stays only while some of them may still go on.
+    $("r-fisiere").hidden = !(da ? poate("fisiere") : ses && ses.termina);
+    $("r-fisiere").firstElementChild.hidden = !da;
     if (!da) {
       $("dosar").hidden = true;
       if (ses) {
         if (ses.lung) mesaj(`textul s-a oprit odată cu controlul, după ${ses.lung.facut} de semne`);
         ses.retinute = ses.lung = null;
-        ses.schimb.opreste("controlul s-a încheiat");
+        if (!ses.termina) ses.schimb.opreste("controlul s-a încheiat");
       }
     }
     const deget = da && document.body.classList.contains("deget");
@@ -2773,7 +2819,7 @@ if (typeof document !== "undefined") (() => {
     if (j.ok) j.nume = j.numeOS || j.nume;
     mesaj(j.ok ? `trimis în OS: ${j.nume}` : `„${j.nume}” n-a ajuns în OS: ${j.why}`);
     aratDrumuri();
-    if (j.ok && !$("dosar").hidden) aratDosar();
+    if (j.ok && !$("dosar").hidden && !ses.tacuta) aratDosar(); // hidden: at the return
   }
 
   async function iaFisier(nume) {
@@ -2810,6 +2856,8 @@ if (typeof document !== "undefined") (() => {
     return b;
   }
 
+  const facut = (j) => Math.floor((100 * (j.spre ? j.ajuns : j.la)) / j.marime);
+
   function aratDrumuri() {
     const ul = $("drumuri");
     if ($("r-fisiere").hidden) return;
@@ -2828,9 +2876,8 @@ if (typeof document !== "undefined") (() => {
         li = nou;
       }
       if (!j.de && j.la) j.de = acum;
-      const facut = j.spre ? j.ajuns : j.la;
-      const viteza = j.de && acum - j.de > 500 && !gata ? ` · ${marimea((facut * 1000) / (acum - j.de))}/s` : "";
-      const cum = j.ok ? `gata, ${marimea(j.marime)}` : j.why ? j.why : j.id && j.marime ? `${Math.floor((100 * facut) / j.marime)} % din ${marimea(j.marime)}${viteza}` : "așteaptă";
+      const viteza = j.de && acum - j.de > 500 && !gata ? ` · ${marimea(((j.spre ? j.ajuns : j.la) * 1000) / (acum - j.de))}/s` : "";
+      const cum = j.ok ? `gata, ${marimea(j.marime)}` : j.why ? j.why : j.id && j.marime ? `${facut(j)} % din ${marimea(j.marime)}${viteza}` : "așteaptă";
       const t = `${j.spre ? "↑" : "↓"} ${cum} · ${j.nume}`;
       if (li.firstChild.textContent !== t) li.firstChild.textContent = t;
     });
@@ -3242,7 +3289,7 @@ if (typeof document !== "undefined") (() => {
     document.addEventListener("focusin", undeMerg);
     document.addEventListener("focusout", () => setTimeout(undeMerg));
     // Ctrl + W out of habit, for a window of the OS, would close this page.
-    window.addEventListener("beforeunload", (e) => control && e.preventDefault());
+    window.addEventListener("beforeunload", (e) => (control || schimba()) && e.preventDefault());
     // From the icon, with the key kept on this device: nothing to press. The menu of an open icon only changes the address.
     const dinMeniu = () => {
       if (location.hash !== DOAR || $("doar").checked) return;

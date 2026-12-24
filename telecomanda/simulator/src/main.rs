@@ -97,7 +97,7 @@ fn args() -> Res<Args> {
         kib: get("--kib").map_or(Ok(0.0), |v| v.parse())?,
         fast_after: get("--repede").map(|v| v.parse()).transpose()?,
         cap: get("--plafon").map_or(Ok(30), |v| v.parse())?,
-        knows: get("--stie").unwrap_or("mouse,dreapta,rotita,text,taste,copiere,fisiere,legari,placa".into()),
+        knows: get("--stie").unwrap_or("mouse,dreapta,rotita,text,taste,copiere,fisiere,legari,placa,termina".into()),
         folder: get("--dosar").unwrap_or(".".into()).into(),
         copy: get("--copie"),
         memory: get("--memorie").map_or(Ok(u32::MAX), |v| v.parse())?,
@@ -494,6 +494,19 @@ fn session(a: &Args, first: bool, journal: &mut Journal, board: &mut Board, desk
                     if new { out.message(b"MOD control") }
                 }
                 "parola" => out.text("REFUZAT: parola gresita"),
+                // The files begun go on until their end, but for them there is no control any more.
+                "vedere" if new && rest == "termina" && a.knows.contains("termina") => {
+                    exchange.finish(control);
+                    if control {
+                        control = false;
+                        println!("os-de-proba: vedere termina la {:.1} s", start.elapsed().as_secs_f64());
+                        let line = journal.log.control(clock(), false);
+                        journal.add(line);
+                    }
+                    hands.release(&mut events);
+                    out.text("VEDERE: controlul e oprit, fisierele incepute se termina");
+                    out.message(b"MOD vedere");
+                }
                 "vedere" => {
                     control = false;
                     let line = journal.log.control(clock(), false);
@@ -505,7 +518,7 @@ fn session(a: &Args, first: bool, journal: &mut Journal, board: &mut Board, desk
                 }
                 "m" | "r" | "k" | "t" | "sus" | "atingere" | "text" | "tasta" if !control => out.text("REFUZAT: fara control"),
                 w if new && Exchange::knows(w) => {
-                    if !control {
+                    if !exchange.allows(w, control) {
                         out.text("REFUZAT: fara control");
                     } else if exchange.row(&line, &mut folder, &mut answers).is_err() {
                         n.facts.push(format!("refuzat {:?}", &line[..line.len().min(60)]));
@@ -624,7 +637,7 @@ fn session(a: &Args, first: bool, journal: &mut Journal, board: &mut Board, desk
             *end = End::Stopped;
             break;
         }
-        if let (Some(k), true) = (&mut keeper, control) {
+        if let (Some(k), true) = (&mut keeper, control || exchange.finishing()) {
             let w = perechi::work(&a.work);
             match k.step(perechi::seconds(desk), w.left > 0, w.free.is_none()) {
                 Step::Stay => {}

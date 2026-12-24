@@ -21,6 +21,7 @@
 | `proba_t6.py` | proba T6: pagina cât lucrează placa |
 | `proba_t1b.py` | proba T1-b: fila ascunsă, într-o fereastră adevărată de Chromium; textul lung; ecranul care își schimbă mărimea |
 | `proba_t1c.py` | proba T1-c: fila ascunsă nu trimite nicio intrare; la întoarcere pagina o spune înainte (`repede`, `fisier`, `fereastra`); cere `--spune` în OS-ul de probă |
+| `proba_t1d.py` | proba T1-d: fișierul început se termină și cu fila ascunsă, fără control; nimic nou nu pornește (cu limitele scurtate; `fereastra` = cele 10 minute adevărate) |
 | `proba_azi.py` | proba T2-b: un OS care știe mai puțin (`--taste-azi`, `--memorie`, `--refuza`) și mărirea comodă pe telefon |
 | `proba_t5b.py` | proba T5-b: butoanele grele deoparte, modul scris mereu, trasul dincolo de margine, harta mică |
 | `src/perechi.rs`, `src/bin/patrat.rs` | aparatele și împerecherea OS-ului de probă, cu `../imperechere` (`--impereche`, `--aparate`, `--tastatura`, `--lucru`, `--grabit`); unealta care dă probelor cheile și pătratul |
@@ -40,11 +41,13 @@ python3 proba_t6.py                                              # ~6 minute
 python3 proba_azi.py                                             # ~1 minut
 python3 proba_t5b.py                                             # ~1 minut
 python3 proba_t1b.py                                             # ~2 minute
+python3 proba_t1d.py                                             # ~6 minute; --doar q3 pentru una singură
 python3 proba_imperechere.py                                     # ~2 minute
 pip install zxing-cpp numpy pillow && python3 proba_patrat.py    # câteva secunde; și proba dinainte îl cere
 ./target/release/ab                                              # ~30 de secunde, cu calculatorul liber
 xvfb-run -a -s "-screen 0 1280x1024x24" python3 proba_t5.py     # ~2 minute; cere Xvfb și Chromium-ul întreg
 xvfb-run -a python3 proba_t1b.py fundal --minute 8              # 8 minute; și 11; și fundal-fisiere --minute 13
+xvfb-run -a python3 proba_t1d.py fereastra                       # ~15 minute
 xvfb-run -a -s "-screen 0 1280x1024x24" python3 proba_t2.py navigator   # ~2 minute; cere și Xvfb, setxkbmap, libXtst
 ```
 
@@ -362,3 +365,22 @@ Predicțiile: `../predictii/T1c.md`. Cele două condiții ale centrului din `../
 **Schimbat față de T1-b:** la 10 minute se închide și dacă merge un fișier. Cele de sub 10 minute ajung ca înainte (30 MB în fiecare sens, 402 s și 428 s).
 **Proba probei:** pagina stricată în 5 feluri (fără poartă, poarta deschisă prea devreme, fără vorbă, coada păstrată, fără `sus`); toate prinse.
 **Neprobat aici:** iPhone-ul (acolo fila ascunsă e oprită de tot; `sus` pleacă înainte, dar numai telefonul adevărat o poate arăta), un OS adevărat.
+
+## T1-d: fișierul pornit se termină și cu fila ascunsă (24 dec 2026) — SIMULARE în cloud
+Predicțiile: `../predictii/T1d.md`. Hotărârea centrului din `../COADA.md` (24 dec, 14:40). Q1–Q6 cu limitele scurtate pe o copie a paginii (20 s sau 30 s, și 50 s); Q7 cu cele 10 minute adevărate.
+| Nr. | Ce | A ieșit | |
+|---|---|---|---|
+| Q1 | câte un fișier în fiecare sens, mai lung decât prima limită | controlul încheiat la 20,2 s; amândouă întregi la 35 s; sesiunea închisă în aceeași secundă; niciun rând de intrare | DA |
+| Q2 | întoarcerea cu fișierul în drum | „„lung.bin” e încă în drum (36 %)”; merge mai departe la vedere și după ce se cere din nou controlul; cât n-a fost control, în OS nu s-a întâmplat nimic | DA |
+| Q3 | mai multe fișiere alese deodată | ascunsă, al doilea nu pornește; la întoarcere pornesc singure; după limită apar ca nepornite, iar „Din nou” le trimite | DA |
+| Q4 | a doua limită | închisă la 50,0 s, nimic rămas în dosar, pagina spune de ce | DA |
+| Q5 | un OS fără `termina` | la prima limită se închide tot, ca la J8; rândul nou nu pleacă | DA |
+| Q6 | omul apasă „Doar vedere”; OS-ul ia singur controlul; placa primește de lucru după `vedere termina` | fișierul oprit în amândouă părțile, nimic rămas în dosar | DA, după o reparație |
+| Q7 | fereastră adevărată, 48 MB și 45 MB, 80 KiB / s | controlul încheiat la 600 s; fișierele întregi la 792 s și 809 s; sesiunea închisă la 810 s; copia identică la întoarcere | DA |
+| Q8 | `schimb/`: 1 milion de rânduri după `vedere termina` | nimic nou început, textele oprite, nicio cădere (10 / 10 probe) | DA |
+| V | T0-d (`--scurt`), T1–T6, T2 în fereastră adevărată, T1-b (și 8, 11 și 13 minute), T1-c, T2-b, T5-b, împerecherea, decodorul | trec; C11 rămâne NU (6,5 cadre / s), știut. J8 cere acum un OS fără `termina` și caută vorba nouă a paginii | DA |
+
+**Ce n-a ieșit din prima:** în prima formă, dacă placa primea de lucru după `vedere termina`, fișierul mergea mai departe în timpul lucrului (Q6). Regula de azi îl oprește, deci acum îl oprește și aici. Restul NU-urilor au fost ale probei: ordinea în care navigatorul citește mai multe fișiere, un clic fără control care pleacă (ca înainte) și e refuzat de OS, o limită scurtată sub cele 25 s de la care pagina socotește că „a stat ascunsă”.
+**Proba probei:** pagina stricată în 6 feluri (fără poartă la rând, fără `vedere termina`, fără a doua limită, fără vorba despre fișiere, `CONTROL OPRIT` neascultat, `termina` neîntrebat); toate prinse.
+**Schimbat pe drum:** vorbele lungi de peste imagine stau mai mult de 6 s; pagina întreabă înainte să se închidă și când merge un fișier, nu doar când e control.
+**Neprobat aici:** cele 60 de minute cu cifra lor adevărată, iPhone-ul, un OS adevărat.

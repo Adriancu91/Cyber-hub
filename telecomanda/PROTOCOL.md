@@ -13,7 +13,7 @@ Confirmat de centru pe 24 dec, 03:01 (`COADA.md`).
 ## 2. Salutul cu versiune
 1. Sesiunea se deschide ca azi; OS-ul trimite primul `TXT `.
 2. Pagina trimite `salut 1 cec3` sau, când vrea doar să privească, `salut 1 cec3 doar-vedere`.
-3. OS-ul răspunde `SAL 1 cec3 <ce știe, despărțit prin virgule>`, din: `mouse`, `dreapta` (**[T2-b]**), `rotita`, `taste`, `text`, `copiere`, `fisiere`, `cursor`, `legari`, `placa`. Primul cadru de după `SAL ` e un `CEC3` întreg.
+3. OS-ul răspunde `SAL 1 cec3 <ce știe, despărțit prin virgule>`, din: `mouse`, `dreapta` (**[T2-b]**), `rotita`, `taste`, `text`, `copiere`, `fisiere`, `cursor`, `legari`, `placa`, `termina` (**[T1-d]**, §7). Primul cadru de după `SAL ` e un `CEC3` întreg.
 4. Fără `SAL ` în 3 s, OS-ul e unul vechi: pagina rămâne pe `CEC2` și pe rândurile de azi (`atingere`, `text`, `tasta`).
 5. O pagină veche nu trimite `salut`: OS-ul rămâne cu ea pe `CEC2`.
 6. **[T0-d]** OS-ul așteaptă salutul cel mult 1 s după `TXT OK`, înainte de primul `CEC2` (altfel ar trimite degeaba un ecran întreg în formatul vechi). Un salut venit mai târziu e bun și el: OS-ul trece atunci pe `CEC3`, cu un cadru întreg.
@@ -148,8 +148,8 @@ Pagina trimite cel mult 60 de mișcări pe secundă; schimbările de butoane ple
 - După reluare: salutul din nou, apoi cadru întreg.
 - **[T1]** Pagina **nu** reia singură după o cheie greșită, un `REFUZAT` la salut, un record stricat sau „Închide”: acolo hotărăște omul. Controlul nu se reia niciodată singur: orice sesiune nouă începe cu `MOD vedere`.
 - **[T5]** `TXT OPRIT: <de ce>`, apoi sesiunea închisă = cineva a oprit legătura de la calculator. Pagina arată de ce și **nu** mai reia singură. Orice alt sfârșit e o legătură căzută, pe care pagina o reia.
-- **[T1-b]** Navigatoarele trezesc o filă ascunsă o dată pe minut, deci semnul de viață ar lipsi și OS-ul ar închide. Pagina îl bate atunci de pe un fir separat, cel mult 10 minute, și dacă merge un fișier; apoi trimite `gata` și închide ea. Pentru OS nu e nimic nou.
-- **[T1-c]** O pagină ascunsă nu trimite nicio intrare. În clipa ascunderii pleacă un `sus`; ce era în coadă (text lung, lipire, taste) se aruncă. Cât e ascunsă trec doar rândurile care țin sesiunea și cele ale fișierelor deja cerute. După întoarcere, prima intrare pleacă abia după ce pagina a arătat că a stat ascunsă și cât.
+- **[T1-b]** Navigatoarele trezesc o filă ascunsă o dată pe minut, deci semnul de viață ar lipsi și OS-ul ar închide. Pagina îl bate atunci de pe un fir separat, cel mult 10 minute; apoi trimite `gata` și închide ea. (Cu un fișier în drum: **[T1-d]**, §7.)
+- **[T1-c]** O pagină ascunsă nu trimite nicio intrare. În clipa ascunderii pleacă un `sus`; ce era în coadă (text lung, lipire, taste) se aruncă. Cât e ascunsă trec doar rândurile care țin sesiunea și cele ale fișierelor deja începute (**[T1-d]** `b`, `capat`, `pana`, `lasa`; un fișier care stă la rând așteaptă întoarcerea). După întoarcere, prima intrare pleacă abia după ce pagina a arătat că a stat ascunsă și cât.
 - **[T1]** Cele 30 s ale OS-ului contează: cât el ține sesiunea unui telefon dispărut, releul refuză telefonul care revine.
 
 ## 7. Modul și locul cheii
@@ -157,6 +157,8 @@ Pagina trimite cel mult 60 de mișcări pe secundă; schimbările de butoane ple
 - Orice sesiune începe cu `MOD vedere`. Rândurile din §4 sunt primite doar în `MOD control`; altfel, răspuns `TXT REFUZAT: …`.
 - **Locul gol pentru cheie:** rândul `dovada …` și mesajul `CER ` sunt păstrate pentru trecerea la control. Forma lor o hotărăște centrul la T2.
 - Ce cere azi „DA” de la tastatura adevărată rămâne așa.
+- **[T1-d]** `vedere termina`: pagina dă controlul înapoi, dar **fișierele deja începute se termină**. Doar dacă OS-ul a spus `termina` la salut; altfel pagina închide totul, cu `gata`. OS-ul ridică ce era apăsat, oprește textele, răspunde `TXT VEDERE: …` și `MOD vedere`. De atunci, fără control, primește din §10 doar `b`, `capat`, `pana` și `lasa`; `pune`, `ia` și `lista` sunt refuzate ca orice rând fără control. Fișierele se opresc la `vedere` simplu, la capătul sesiunii și **când placa primește de lucru**: atunci OS-ul spune `TXT CONTROL OPRIT: <de ce>`, ca și cum ar lua controlul înapoi.
+- **[T1-d]** Pagina ascunsă îl trimite la 10 minute, dacă merge un fișier. Când s-a terminat ultimul, sau la 60 de minute de la ascundere, trimite `gata`.
 
 - **[T5-b]** Când OS-ul ia singur controlul înapoi, spune întâi `TXT CONTROLUL SE INCHEIE in <secunde> s: <de ce>` (dacă știe dinainte), apoi `TXT CONTROL OPRIT: <de ce>` și `MOD vedere`. Pagina le arată pe amândouă peste imagine.
 
@@ -177,7 +179,7 @@ Doar dacă OS-ul a spus la salut `copiere` (textul) sau `fisiere`, și doar în 
 - **Fișierele stau într-un singur dosar al OS-ului**, al telecomenzii. Un nume e doar un nume, niciodată o cale: 1–120 de octeți, fără `/ \ : * ? " < > |` și fără semne de control, nu începe cu punct sau spațiu, nu se termină cu ele.
 - **Nimic nu se scrie peste un fișier vechi:** OS-ul pune `nume (2).txt` și spune numele ales. Un fișier apare în dosar abia când e întreg.
 - **Suma** = FNV-1a pe 64 de biți peste toți octeții, 16 cifre hexazecimale mici. Păzește de greșeli; de schimbări pe drum păzește criptarea.
-- La `lasa`, la ieșirea din control și la capătul sesiunii, ce era pe drum se oprește și fișierul început se șterge, fără răspuns.
+- La `lasa`, la ieșirea din control și la capătul sesiunii, ce era pe drum se oprește și fișierul început se șterge, fără răspuns. Singura excepție: `vedere termina` (**[T1-d]**, §7).
 - Un rând pentru un număr care s-a încheiat se trece cu vederea: era deja pe drum.
 
 ### 10.2 Rândurile paginii

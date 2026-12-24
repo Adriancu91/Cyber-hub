@@ -319,6 +319,97 @@ fn a_million_broken_rows() {
     assert!(done > 300_000 && kept > 1000 && sent > 30_000);
 }
 
+/// `vedere termina`: the files begun go on without control, and nothing else does.
+#[test]
+fn files_begun_end_without_control() {
+    let (mut x, mut os) = (Exchange::new(), Os::default());
+    let all = ["lista", "ia", "pune", "pana", "b", "capat", "lasa"];
+    let may = |x: &Exchange, control| all.into_iter().filter(|w| x.allows(w, control)).collect::<Vec<_>>();
+    assert_eq!((may(&x, true).len(), may(&x, false).len(), x.allows("m", true)), (7, 0, false));
+    // Asked for without control, it gives nothing.
+    x.finish(false);
+    assert!(may(&x, false).is_empty());
+
+    os.files.insert("a".into(), vec![7; 9000]);
+    os.clip = "vechi".into();
+    run(&mut x, &mut os, "pune 1 fisier 6 b");
+    run(&mut x, &mut os, "b 1 0 AAAA");
+    run(&mut x, &mut os, "ia 2 fisier a");
+    run(&mut x, &mut os, "pune 3 text 3");
+    run(&mut x, &mut os, "ia 4 text");
+    run(&mut x, &mut os, "pana 4 5");
+    x.finish(true);
+    assert!(x.finishing());
+    assert_eq!(may(&x, false), ["pana", "b", "capat", "lasa"]);
+    // The texts have stopped: no piece of them goes any more, and the end of one is passed over.
+    assert!(!x.ready());
+    assert_eq!(run(&mut x, &mut os, "b 3 0 AAAA"), [""; 0]);
+    assert_eq!(run(&mut x, &mut os, &format!("capat 3 {:016x}", sum(SUM, &[0; 3]))), [""; 0]);
+    assert_eq!(os.clip, "vechi");
+    // The files come to their end.
+    run(&mut x, &mut os, "b 1 3 AAAA");
+    assert_eq!(run(&mut x, &mut os, &format!("capat 1 {:016x}", sum(SUM, &[0; 6]))), ["GTA 1 b"]);
+    run(&mut x, &mut os, "pana 2 9000");
+    let mut bytes = 0;
+    while let Some(m) = x.next(&mut os) {
+        bytes += m.strip_prefix(b"BUC ").map_or(0, |b| b.len() - 8);
+    }
+    assert!(bytes == 9000 && os.open.is_none() && os.part.is_none() && !x.finishing());
+    // The control ends in any other way, now or before: everything stops.
+    run(&mut x, &mut os, "pune 5 fisier 6 c");
+    x.finish(true);
+    x.release(&mut os);
+    assert!(os.part.is_none() && may(&x, false).is_empty() && os.files.len() == 2);
+}
+
+/// Q8: a million rows after `vedere termina`, asked as the session does: nothing new begins, whatever comes.
+#[test]
+fn a_million_rows_without_control() {
+    let mut s = 0x2545_F491_4F6C_DD1Du64;
+    let mut below = move |n: usize| {
+        s ^= s << 13;
+        s ^= s >> 7;
+        s ^= s << 17;
+        (s >> 16) as usize % n
+    };
+    let (mut x, mut os) = (Exchange::new(), Os::default());
+    let (mut done, mut whole) = (0, 0);
+    for n in 0..1_000_000u32 {
+        if n % 500 == 0 {
+            whole += os.files.len().saturating_sub(1);
+            x.release(&mut os);
+            (x, os) = (Exchange::new(), Os { clip: "vechi".into(), ..Os::default() });
+            os.files.insert("a".into(), vec![1; 900_000]);
+            run(&mut x, &mut os, "pune 1 fisier 30 b");
+            run(&mut x, &mut os, "ia 2 fisier a");
+            run(&mut x, &mut os, "pune 3 text 3");
+            run(&mut x, &mut os, "ia 4 text");
+            x.finish(true);
+        }
+        let id = [1, 2, 3, 4, 5, below(9) as u32][below(6)];
+        let line = match below(8) {
+            0 => "lista".to_string(),
+            1 => format!("ia {id} {}", ["text", "fisier a", "fisier b"][below(3)]),
+            2 => format!("pune {id} {}", ["text 3", "fisier 3 c", "fisier 0 d"][below(3)]),
+            3 => format!("pana {id} {}", below(1_000_000)),
+            4 | 5 => format!("b {id} {} AAAA", os.part.as_ref().map_or(0, |p| p.1.len())),
+            6 if below(40) == 0 => format!("lasa {id}"),
+            6 => format!("pana 2 {}", below(900_000)),
+            _ if os.part.as_ref().is_some_and(|p| p.1.len() < 30) && below(20) > 0 => "b 1 0".into(),
+            _ => format!("capat {id} {:016x}", sum(SUM, &[0; 30][..os.part.as_ref().map_or(0, |p| p.1.len())])),
+        };
+        let mut out = vec![];
+        if x.allows(line.split(' ').next().unwrap(), false) {
+            done += usize::from(x.row(&line, &mut os, &mut out).is_ok());
+        }
+        out.extend(x.next(&mut os));
+        assert!(x.last() == 4 && os.clip == "vechi" && os.files.keys().all(|f| f == "a" || f == "b"), "{line}");
+        assert!(!out.iter().any(|m| m.starts_with(b"INC ") || m.starts_with(b"LIS ") || m.ends_with(b" 0") && m.starts_with(b"PRI ")), "{line}");
+    }
+    println!("randuri facute {done}, fisiere intregi {whole}");
+    assert!(done > 400_000 && whole > 100);
+}
+
 /// An OS whose clipboard takes less than the protocol allows: a text that does not fit is refused whole, before it is sent.
 #[test]
 fn a_smaller_clipboard() {

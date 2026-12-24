@@ -5,7 +5,8 @@
 //! [`MAX_TEXT`]). A name that reaches the [`Store`] is always one plain name, never a path. A file begun is either kept
 //! whole, with its sum checked, or discarded: also when the control or the session ends ([`Exchange::release`]).
 //!
-//! Whether a row may be done at all (`MOD control`) is asked before, by the session: nothing here gives control.
+//! Whether a row may be done at all (`MOD control`) is asked before, by the session, with [`Exchange::allows`]: nothing here
+//! gives control. Only after [`Exchange::finish`] do the files begun before go on without it.
 //!
 //! `no_std` + `alloc`, no dependencies, no `unsafe`, no panic on any row.
 
@@ -103,6 +104,8 @@ pub struct Exchange {
     last: u32,
     coming: Vec<In>,
     going: Vec<Out>,
+    /// The control ended by `vedere termina`: what is on its way may still come to its end.
+    finishing: bool,
 }
 
 /// The sum of the bytes (FNV-1a, 64 bits, as for the screen): against mistakes, the records are already authenticated.
@@ -148,6 +151,12 @@ impl Exchange {
     /// Is this row one of §10?
     pub fn knows(word: &str) -> bool {
         matches!(word, "lista" | "ia" | "pana" | "pune" | "b" | "capat" | "lasa")
+    }
+
+    /// May a row with this first word be done now? With control, every row of §10. Without it none, but for the ones that carry
+    /// on a file begun before `vedere termina`: nothing new begins, no copied text goes either way, and the folder is not shown.
+    pub fn allows(&self, word: &str, control: bool) -> bool {
+        Exchange::knows(word) && (control || self.finishing && matches!(word, "pana" | "b" | "capat" | "lasa"))
     }
 
     /// Does one row (without its `\n`); the messages for the page are added to `out`. A piece, an end or a stop for
@@ -219,7 +228,24 @@ impl Exchange {
 
     /// Lets go of everything: when the control stops and at the end of the session, however it ends.
     pub fn release(&mut self, store: &mut impl Store) {
+        self.finishing = false;
         self.stop(None, store);
+    }
+
+    /// `vedere termina`, only while there is control: the texts stop, the files on their way go on until their end, or until
+    /// [`Exchange::release`]. Without control it changes nothing.
+    pub fn finish(&mut self, control: bool) {
+        if control {
+            self.finishing = true;
+            self.coming.retain(|c| c.text.is_none());
+            self.going.retain(|g| g.text.is_none());
+        }
+    }
+
+    /// After [`Exchange::finish`]: is a file still on its way? While it is, what would take the control back by itself (work for
+    /// the GPU) must stop it too, with [`Exchange::release`].
+    pub fn finishing(&self) -> bool {
+        self.finishing && !(self.coming.is_empty() && self.going.is_empty())
     }
 
     /// Is something waiting to go, with room at the page?
