@@ -1,0 +1,50 @@
+# SIM-A3 — memoria eliberată, cheltuită pe model — predicția (scrisă 2026-12-24 20:15, ÎNAINTEA cifrelor probei)
+
+Cerută de centru (nota din 24 dec 19:15): **la aceeași memorie (greutăți + starea optimizatorului) și același timp de ceas, ce e
+mai bun: modelul de azi cu AdamW sau un model cu un strat în plus cu Adam-mini?** Întrebarea lui Adrian („un Kronos mai mare în
+aceeași placă”), pusă la mic. Totul e **SIMULARE pe procesor** (2 fire, mașina comună PyTorch); nu spune nimic despre placă.
+
+Ce am văzut înainte: doar prima notare a lui AdamW 8 × 256 sămânța 1 din SIM-A2 (pasul 250: 6,93 nats pe simbol) și viteza
+din verificările SIM-A2 (sămânța 9). Nimic de la Adam-mini 9 × 256.
+
+## Brațele
+| braț | model | optimizator | greutăți | greutăți + starea optimizatorului (f32) |
+|---|---|---|---|---|
+| (a) „modelul de azi” | 8 × 256 | AdamW (rețeta lui Kronos, ca la SIM-A2) | 10.545.664 | w + m + v = 31.636.992 numere = **120,7 MiB** |
+| (b) „un strat în plus” | 9 × 256 | Adam-mini (aceeași rețetă) | 11.335.424 | w + m + v-bloc = 22.734.024 numere = **86,7 MiB** |
+
+(b) încape în memoria lui (a) cu loc de rămas (gradientul și activările nu intră în socoteala cerută; gradientul ar fi
+4 × greutățile la amândouă). Informativ, dacă rămâne timp: (c) Adam-mini cu **cât încape în aceeași memorie** —
+14 × 256, 15.284.224 greutăți, w + m + v-bloc = 30.657.264 numere = 116,9 MiB — o sămânță, nu intră în verdict.
+
+## Același timp de ceas, fără zgomotul procesorului
+- **Linia (a) e chiar AdamW 8 × 256 din SIM-A2** (aceleași 3 semințe, 4.000 de pași, aceleași loturi): nu o mai rulez o dată.
+- **Ceasul** se măsoară o dată, pe rând, pe mașina liberă (după SIM-A2): câte secunde de antrenare ia un pas (fără notare),
+  media pe 300 de pași cu sămânța 9 (nefolosită), pentru (a), (b) și (c). Bugetul lui (b) = **round(4.000 × t(a) / t(b))** pași,
+  la (c) la fel. Programul ratei (5 / 70 / 25 %) se întinde pe pașii fiecăruia. Așa, toate brațele au același timp de ceas
+  măsurat, dar rulările rămân deterministe și se pot tăia în bucăți. Cifrele ceasului: `rezultate/ceas.json`.
+- Cinstit despre ceas: pe procesor, raportul vitezelor ține și de felul în care PyTorch face AdamW față de Adam-mini-ul nostru
+  scris în Python; pe placă optimizatorul e o parte mică din pas. Scriu și raportul „calculului” (înainte + înapoi, ~6 × greutăți
+  fără tabelul de poziții + atenția), ca să se vadă dacă cele două diferă; verdictul se dă pe ceasul măsurat, cum cere nota.
+
+## Pragul (scris acum de noi: fișa nu are unul pentru această întrebare; nu se schimbă după cifre)
+Pierderea = nats pe simbol pe cele 997 de ferestre nevăzute la capătul bugetului, media celor 3 semințe; zgomotul = abaterea
+standard (n − 1) a lui (a) între semințe (din SIM-A2); marja = max(0,005; 2 × zgomotul) (regula „de două ori zgomotul” din
+`SIMULARI-COMUN.md`, cu podeaua din fișa M).
+- **(b) MAI BUN** dacă media (b) < media (a) − marja;
+- **(b) MAI RĂU** dacă media (b) > media (a) + marja;
+- altfel **NEDOVEDIT** (la egalitate, în limitele zgomotului).
+
+## Paza
+Ca la SIM-A2: pierderea lui (b) scade lin, fără NaN și fără salturi; paza mărimilor (8 × 256 trece de 4 × 256 cu AdamW) e cea din
+SIM-A2 și trebuie să fi trecut înainte de orice cifră A3.
+
+## Ce cred că iese
+- Ceasul: (b) are ~10 % mai mult calcul pe pas decât (a); pe procesor Adam-mini-ul nostru e cam cât AdamW, deci ~3.600–3.700
+  de pași pentru (b). (c): ~2.700–2.900 de pași.
+- (b) − (a): între **−0,03 și +0,02**. Un strat în plus la 8 × 256 aduce puțin (un model mic, cu 40 % din greutăți în tabel), iar
+  pașii pierduți iau o parte din câștig; Adam-mini singur a fost la egalitate (SIM-A).
+- **Verdict prezis: NEDOVEDIT** (~55 %); MAI BUN ~30 %; MAI RĂU ~15 %. (c): mai rău decât (a) cu 0,0–0,06 (prea puțini pași
+  pentru un model aproape dublu).
+- Ce nu va spune: la Kronos (12 × 768, activările mari) un strat costă mult mai multă memorie de activări decât aici
+  (`../simA/PENTRU-CYBER-GPU.md` §2), deci „cât încape” acolo e ~1 strat, nu 6.
