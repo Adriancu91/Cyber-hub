@@ -1,0 +1,2325 @@
+{
+ "A": {
+  "70/0/40": {
+   "hotarari_bune": 12228,
+   "hotarari": 12573,
+   "pe_fel": {
+    "dialog": {
+     "n": 612,
+     "lipite": 16
+    },
+    "lista": {
+     "n": 554,
+     "lipite": 6
+    },
+    "paragraf": {
+     "n": 1165,
+     "lipite": 134
+    },
+    "rand_gol": {
+     "n": 627,
+     "lipite": 0
+    },
+    "rupere": {
+     "n": 6131,
+     "lipite": 6094
+    },
+    "rupere_dialog": {
+     "n": 757,
+     "lipite": 754
+    },
+    "titlu": {
+     "n": 213,
+     "lipite": 0
+    },
+    "vers": {
+     "n": 2514,
+     "lipite": 149
+    }
+   }
+  },
+  "70/0/50": {
+   "hotarari_bune": 12167,
+   "hotarari": 12573,
+   "pe_fel": {
+    "dialog": {
+     "n": 612,
+     "lipite": 16
+    },
+    "lista": {
+     "n": 554,
+     "lipite": 6
+    },
+    "paragraf": {
+     "n": 1165,
+     "lipite": 131
+    },
+    "rand_gol": {
+     "n": 627,
+     "lipite": 0
+    },
+    "rupere": {
+     "n": 6131,
+     "lipite": 5991
+    },
+    "rupere_dialog": {
+     "n": 757,
+     "lipite": 742
+    },
+    "titlu": {
+     "n": 213,
+     "lipite": 0
+    },
+    "vers": {
+     "n": 2514,
+     "lipite": 98
+    }
+   }
+  },
+  "70/0/60": {
+   "hotarari_bune": 11850,
+   "hotarari": 12573,
+   "pe_fel": {
+    "dialog": {
+     "n": 612,
+     "lipite": 16
+    },
+    "lista": {
+     "n": 554,
+     "lipite": 5
+    },
+    "paragraf": {
+     "n": 1165,
+     "lipite": 124
+    },
+    "rand_gol": {
+     "n": 627,
+     "lipite": 0
+    },
+    "rupere": {
+     "n": 6131,
+     "lipite": 5653
+    },
+    "rupere_dialog": {
+     "n": 757,
+     "lipite": 696
+    },
+    "titlu": {
+     "n": 213,
+     "lipite": 0
+    },
+    "vers": {
+     "n": 2514,
+     "lipite": 39
+    }
+   }
+  },
+  "70/85/40": {
+   "hotarari_bune": 12305,
+   "hotarari": 12573,
+   "pe_fel": {
+    "dialog": {
+     "n": 612,
+     "lipite": 11
+    },
+    "lista": {
+     "n": 554,
+     "lipite": 6
+    },
+    "paragraf": {
+     "n": 1165,
+     "lipite": 69
+    },
+    "rand_gol": {
+     "n": 627,
+     "lipite": 0
+    },
+    "rupere": {
+     "n": 6131,
+     "lipite": 6084
+    },
+    "rupere_dialog": {
+     "n": 757,
+     "lipite": 754
+    },
+    "titlu": {
+     "n": 213,
+     "lipite": 0
+    },
+    "vers": {
+     "n": 2514,
+     "lipite": 132
+    }
+   }
+  },
+  "70/85/50": {
+   "hotarari_bune": 12238,
+   "hotarari": 12573,
+   "pe_fel": {
+    "dialog": {
+     "n": 612,
+     "lipite": 11
+    },
+    "lista": {
+     "n": 554,
+     "lipite": 6
+    },
+    "paragraf": {
+     "n": 1165,
+     "lipite": 68
+    },
+    "rand_gol": {
+     "n": 627,
+     "lipite": 0
+    },
+    "rupere": {
+     "n": 6131,
+     "lipite": 5981
+    },
+    "rupere_dialog": {
+     "n": 757,
+     "lipite": 742
+    },
+    "titlu": {
+     "n": 213,
+     "lipite": 0
+    },
+    "vers": {
+     "n": 2514,
+     "lipite": 85
+    }
+   }
+  },
+  "70/85/60": {
+   "hotarari_bune": 11912,
+   "hotarari": 12573,
+   "pe_fel": {
+    "dialog": {
+     "n": 612,
+     "lipite": 11
+    },
+    "lista": {
+     "n": 554,
+     "lipite": 5
+    },
+    "paragraf": {
+     "n": 1165,
+     "lipite": 66
+    },
+    "rand_gol": {
+     "n": 627,
+     "lipite": 0
+    },
+    "rupere": {
+     "n": 6131,
+     "lipite": 5644
+    },
+    "rupere_dialog": {
+     "n": 757,
+     "lipite": 696
+    },
+    "titlu": {
+     "n": 213,
+     "lipite": 0
+    },
+    "vers": {
+     "n": 2514,
+     "lipite": 31
+    }
+   }
+  },
+  "70/90/40": {
+   "hotarari_bune": 12285,
+   "hotarari": 12573,
+   "pe_fel": {
+    "dialog": {
+     "n": 612,
+     "lipite": 6
+    },
+    "lista": {
+     "n": 554,
+     "lipite": 6
+    },
+    "paragraf": {
+     "n": 1165,
+     "lipite": 47
+    },
+    "rand_gol": {
+     "n": 627,
+     "lipite": 0
+    },
+    "rupere": {
+     "n": 6131,
+     "lipite": 6036
+    },
+    "rupere_dialog": {
+     "n": 757,
+     "lipite": 750
+    },
+    "titlu": {
+     "n": 213,
+     "lipite": 0
+    },
+    "vers": {
+     "n": 2514,
+     "lipite": 127
+    }
+   }
+  },
+  "70/90/50": {
+   "hotarari_bune": 12217,
+   "hotarari": 12573,
+   "pe_fel": {
+    "dialog": {
+     "n": 612,
+     "lipite": 6
+    },
+    "lista": {
+     "n": 554,
+     "lipite": 6
+    },
+    "paragraf": {
+     "n": 1165,
+     "lipite": 47
+    },
+    "rand_gol": {
+     "n": 627,
+     "lipite": 0
+    },
+    "rupere": {
+     "n": 6131,
+     "lipite": 5934
+    },
+    "rupere_dialog": {
+     "n": 757,
+     "lipite": 738
+    },
+    "titlu": {
+     "n": 213,
+     "lipite": 0
+    },
+    "vers": {
+     "n": 2514,
+     "lipite": 81
+    }
+   }
+  },
+  "70/90/60": {
+   "hotarari_bune": 11889,
+   "hotarari": 12573,
+   "pe_fel": {
+    "dialog": {
+     "n": 612,
+     "lipite": 6
+    },
+    "lista": {
+     "n": 554,
+     "lipite": 5
+    },
+    "paragraf": {
+     "n": 1165,
+     "lipite": 46
+    },
+    "rand_gol": {
+     "n": 627,
+     "lipite": 0
+    },
+    "rupere": {
+     "n": 6131,
+     "lipite": 5597
+    },
+    "rupere_dialog": {
+     "n": 757,
+     "lipite": 693
+    },
+    "titlu": {
+     "n": 213,
+     "lipite": 0
+    },
+    "vers": {
+     "n": 2514,
+     "lipite": 29
+    }
+   }
+  },
+  "70/95/40": {
+   "hotarari_bune": 12146,
+   "hotarari": 12573,
+   "pe_fel": {
+    "dialog": {
+     "n": 612,
+     "lipite": 1
+    },
+    "lista": {
+     "n": 554,
+     "lipite": 6
+    },
+    "paragraf": {
+     "n": 1165,
+     "lipite": 27
+    },
+    "rand_gol": {
+     "n": 627,
+     "lipite": 0
+    },
+    "rupere": {
+     "n": 6131,
+     "lipite": 5880
+    },
+    "rupere_dialog": {
+     "n": 757,
+     "lipite": 741
+    },
+    "titlu": {
+     "n": 213,
+     "lipite": 0
+    },
+    "vers": {
+     "n": 2514,
+     "lipite": 126
+    }
+   }
+  },
+  "70/95/50": {
+   "hotarari_bune": 12077,
+   "hotarari": 12573,
+   "pe_fel": {
+    "dialog": {
+     "n": 612,
+     "lipite": 1
+    },
+    "lista": {
+     "n": 554,
+     "lipite": 6
+    },
+    "paragraf": {
+     "n": 1165,
+     "lipite": 27
+    },
+    "rand_gol": {
+     "n": 627,
+     "lipite": 0
+    },
+    "rupere": {
+     "n": 6131,
+     "lipite": 5778
+    },
+    "rupere_dialog": {
+     "n": 757,
+     "lipite": 729
+    },
+    "titlu": {
+     "n": 213,
+     "lipite": 0
+    },
+    "vers": {
+     "n": 2514,
+     "lipite": 81
+    }
+   }
+  },
+  "70/95/60": {
+   "hotarari_bune": 11751,
+   "hotarari": 12573,
+   "pe_fel": {
+    "dialog": {
+     "n": 612,
+     "lipite": 1
+    },
+    "lista": {
+     "n": 554,
+     "lipite": 5
+    },
+    "paragraf": {
+     "n": 1165,
+     "lipite": 26
+    },
+    "rand_gol": {
+     "n": 627,
+     "lipite": 0
+    },
+    "rupere": {
+     "n": 6131,
+     "lipite": 5443
+    },
+    "rupere_dialog": {
+     "n": 757,
+     "lipite": 684
+    },
+    "titlu": {
+     "n": 213,
+     "lipite": 0
+    },
+    "vers": {
+     "n": 2514,
+     "lipite": 29
+    }
+   }
+  },
+  "75/0/40": {
+   "hotarari_bune": 12300,
+   "hotarari": 12573,
+   "pe_fel": {
+    "dialog": {
+     "n": 612,
+     "lipite": 15
+    },
+    "lista": {
+     "n": 554,
+     "lipite": 5
+    },
+    "paragraf": {
+     "n": 1165,
+     "lipite": 109
+    },
+    "rand_gol": {
+     "n": 627,
+     "lipite": 0
+    },
+    "rupere": {
+     "n": 6131,
+     "lipite": 6073
+    },
+    "rupere_dialog": {
+     "n": 757,
+     "lipite": 754
+    },
+    "titlu": {
+     "n": 213,
+     "lipite": 0
+    },
+    "vers": {
+     "n": 2514,
+     "lipite": 83
+    }
+   }
+  },
+  "75/0/50": {
+   "hotarari_bune": 12181,
+   "hotarari": 12573,
+   "pe_fel": {
+    "dialog": {
+     "n": 612,
+     "lipite": 15
+    },
+    "lista": {
+     "n": 554,
+     "lipite": 4
+    },
+    "paragraf": {
+     "n": 1165,
+     "lipite": 108
+    },
+    "rand_gol": {
+     "n": 627,
+     "lipite": 0
+    },
+    "rupere": {
+     "n": 6131,
+     "lipite": 5936
+    },
+    "rupere_dialog": {
+     "n": 757,
+     "lipite": 741
+    },
+    "titlu": {
+     "n": 213,
+     "lipite": 0
+    },
+    "vers": {
+     "n": 2514,
+     "lipite": 54
+    }
+   }
+  },
+  "75/0/60": {
+   "hotarari_bune": 11798,
+   "hotarari": 12573,
+   "pe_fel": {
+    "dialog": {
+     "n": 612,
+     "lipite": 15
+    },
+    "lista": {
+     "n": 554,
+     "lipite": 4
+    },
+    "paragraf": {
+     "n": 1165,
+     "lipite": 102
+    },
+    "rand_gol": {
+     "n": 627,
+     "lipite": 0
+    },
+    "rupere": {
+     "n": 6131,
+     "lipite": 5574
+    },
+    "rupere_dialog": {
+     "n": 757,
+     "lipite": 683
+    },
+    "titlu": {
+     "n": 213,
+     "lipite": 0
+    },
+    "vers": {
+     "n": 2514,
+     "lipite": 23
+    }
+   }
+  },
+  "75/85/40": {
+   "hotarari_bune": 12344,
+   "hotarari": 12573,
+   "pe_fel": {
+    "dialog": {
+     "n": 612,
+     "lipite": 11
+    },
+    "lista": {
+     "n": 554,
+     "lipite": 5
+    },
+    "paragraf": {
+     "n": 1165,
+     "lipite": 68
+    },
+    "rand_gol": {
+     "n": 627,
+     "lipite": 0
+    },
+    "rupere": {
+     "n": 6131,
+     "lipite": 6063
+    },
+    "rupere_dialog": {
+     "n": 757,
+     "lipite": 754
+    },
+    "titlu": {
+     "n": 213,
+     "lipite": 0
+    },
+    "vers": {
+     "n": 2514,
+     "lipite": 74
+    }
+   }
+  },
+  "75/85/50": {
+   "hotarari_bune": 12221,
+   "hotarari": 12573,
+   "pe_fel": {
+    "dialog": {
+     "n": 612,
+     "lipite": 11
+    },
+    "lista": {
+     "n": 554,
+     "lipite": 4
+    },
+    "paragraf": {
+     "n": 1165,
+     "lipite": 68
+    },
+    "rand_gol": {
+     "n": 627,
+     "lipite": 0
+    },
+    "rupere": {
+     "n": 6131,
+     "lipite": 5926
+    },
+    "rupere_dialog": {
+     "n": 757,
+     "lipite": 741
+    },
+    "titlu": {
+     "n": 213,
+     "lipite": 0
+    },
+    "vers": {
+     "n": 2514,
+     "lipite": 48
+    }
+   }
+  },
+  "75/85/60": {
+   "hotarari_bune": 11836,
+   "hotarari": 12573,
+   "pe_fel": {
+    "dialog": {
+     "n": 612,
+     "lipite": 11
+    },
+    "lista": {
+     "n": 554,
+     "lipite": 4
+    },
+    "paragraf": {
+     "n": 1165,
+     "lipite": 64
+    },
+    "rand_gol": {
+     "n": 627,
+     "lipite": 0
+    },
+    "rupere": {
+     "n": 6131,
+     "lipite": 5565
+    },
+    "rupere_dialog": {
+     "n": 757,
+     "lipite": 683
+    },
+    "titlu": {
+     "n": 213,
+     "lipite": 0
+    },
+    "vers": {
+     "n": 2514,
+     "lipite": 18
+    }
+   }
+  },
+  "75/90/40": {
+   "hotarari_bune": 12322,
+   "hotarari": 12573,
+   "pe_fel": {
+    "dialog": {
+     "n": 612,
+     "lipite": 6
+    },
+    "lista": {
+     "n": 554,
+     "lipite": 5
+    },
+    "paragraf": {
+     "n": 1165,
+     "lipite": 47
+    },
+    "rand_gol": {
+     "n": 627,
+     "lipite": 0
+    },
+    "rupere": {
+     "n": 6131,
+     "lipite": 6015
+    },
+    "rupere_dialog": {
+     "n": 757,
+     "lipite": 750
+    },
+    "titlu": {
+     "n": 213,
+     "lipite": 0
+    },
+    "vers": {
+     "n": 2514,
+     "lipite": 70
+    }
+   }
+  },
+  "75/90/50": {
+   "hotarari_bune": 12200,
+   "hotarari": 12573,
+   "pe_fel": {
+    "dialog": {
+     "n": 612,
+     "lipite": 6
+    },
+    "lista": {
+     "n": 554,
+     "lipite": 4
+    },
+    "paragraf": {
+     "n": 1165,
+     "lipite": 47
+    },
+    "rand_gol": {
+     "n": 627,
+     "lipite": 0
+    },
+    "rupere": {
+     "n": 6131,
+     "lipite": 5879
+    },
+    "rupere_dialog": {
+     "n": 757,
+     "lipite": 737
+    },
+    "titlu": {
+     "n": 213,
+     "lipite": 0
+    },
+    "vers": {
+     "n": 2514,
+     "lipite": 44
+    }
+   }
+  },
+  "75/90/60": {
+   "hotarari_bune": 11812,
+   "hotarari": 12573,
+   "pe_fel": {
+    "dialog": {
+     "n": 612,
+     "lipite": 6
+    },
+    "lista": {
+     "n": 554,
+     "lipite": 4
+    },
+    "paragraf": {
+     "n": 1165,
+     "lipite": 46
+    },
+    "rand_gol": {
+     "n": 627,
+     "lipite": 0
+    },
+    "rupere": {
+     "n": 6131,
+     "lipite": 5519
+    },
+    "rupere_dialog": {
+     "n": 757,
+     "lipite": 680
+    },
+    "titlu": {
+     "n": 213,
+     "lipite": 0
+    },
+    "vers": {
+     "n": 2514,
+     "lipite": 16
+    }
+   }
+  },
+  "75/95/40": {
+   "hotarari_bune": 12182,
+   "hotarari": 12573,
+   "pe_fel": {
+    "dialog": {
+     "n": 612,
+     "lipite": 1
+    },
+    "lista": {
+     "n": 554,
+     "lipite": 5
+    },
+    "paragraf": {
+     "n": 1165,
+     "lipite": 27
+    },
+    "rand_gol": {
+     "n": 627,
+     "lipite": 0
+    },
+    "rupere": {
+     "n": 6131,
+     "lipite": 5859
+    },
+    "rupere_dialog": {
+     "n": 757,
+     "lipite": 741
+    },
+    "titlu": {
+     "n": 213,
+     "lipite": 0
+    },
+    "vers": {
+     "n": 2514,
+     "lipite": 70
+    }
+   }
+  },
+  "75/95/50": {
+   "hotarari_bune": 12060,
+   "hotarari": 12573,
+   "pe_fel": {
+    "dialog": {
+     "n": 612,
+     "lipite": 1
+    },
+    "lista": {
+     "n": 554,
+     "lipite": 4
+    },
+    "paragraf": {
+     "n": 1165,
+     "lipite": 27
+    },
+    "rand_gol": {
+     "n": 627,
+     "lipite": 0
+    },
+    "rupere": {
+     "n": 6131,
+     "lipite": 5723
+    },
+    "rupere_dialog": {
+     "n": 757,
+     "lipite": 728
+    },
+    "titlu": {
+     "n": 213,
+     "lipite": 0
+    },
+    "vers": {
+     "n": 2514,
+     "lipite": 44
+    }
+   }
+  },
+  "75/95/60": {
+   "hotarari_bune": 11676,
+   "hotarari": 12573,
+   "pe_fel": {
+    "dialog": {
+     "n": 612,
+     "lipite": 1
+    },
+    "lista": {
+     "n": 554,
+     "lipite": 4
+    },
+    "paragraf": {
+     "n": 1165,
+     "lipite": 26
+    },
+    "rand_gol": {
+     "n": 627,
+     "lipite": 0
+    },
+    "rupere": {
+     "n": 6131,
+     "lipite": 5367
+    },
+    "rupere_dialog": {
+     "n": 757,
+     "lipite": 671
+    },
+    "titlu": {
+     "n": 213,
+     "lipite": 0
+    },
+    "vers": {
+     "n": 2514,
+     "lipite": 16
+    }
+   }
+  },
+  "80/0/40": {
+   "hotarari_bune": 12344,
+   "hotarari": 12573,
+   "pe_fel": {
+    "dialog": {
+     "n": 612,
+     "lipite": 12
+    },
+    "lista": {
+     "n": 554,
+     "lipite": 3
+    },
+    "paragraf": {
+     "n": 1165,
+     "lipite": 88
+    },
+    "rand_gol": {
+     "n": 627,
+     "lipite": 0
+    },
+    "rupere": {
+     "n": 6131,
+     "lipite": 6045
+    },
+    "rupere_dialog": {
+     "n": 757,
+     "lipite": 754
+    },
+    "titlu": {
+     "n": 213,
+     "lipite": 0
+    },
+    "vers": {
+     "n": 2514,
+     "lipite": 37
+    }
+   }
+  },
+  "80/0/50": {
+   "hotarari_bune": 12176,
+   "hotarari": 12573,
+   "pe_fel": {
+    "dialog": {
+     "n": 612,
+     "lipite": 12
+    },
+    "lista": {
+     "n": 554,
+     "lipite": 3
+    },
+    "paragraf": {
+     "n": 1165,
+     "lipite": 88
+    },
+    "rand_gol": {
+     "n": 627,
+     "lipite": 0
+    },
+    "rupere": {
+     "n": 6131,
+     "lipite": 5884
+    },
+    "rupere_dialog": {
+     "n": 757,
+     "lipite": 721
+    },
+    "titlu": {
+     "n": 213,
+     "lipite": 0
+    },
+    "vers": {
+     "n": 2514,
+     "lipite": 11
+    }
+   }
+  },
+  "80/0/60": {
+   "hotarari_bune": 11666,
+   "hotarari": 12573,
+   "pe_fel": {
+    "dialog": {
+     "n": 612,
+     "lipite": 11
+    },
+    "lista": {
+     "n": 554,
+     "lipite": 3
+    },
+    "paragraf": {
+     "n": 1165,
+     "lipite": 79
+    },
+    "rand_gol": {
+     "n": 627,
+     "lipite": 0
+    },
+    "rupere": {
+     "n": 6131,
+     "lipite": 5427
+    },
+    "rupere_dialog": {
+     "n": 757,
+     "lipite": 657
+    },
+    "titlu": {
+     "n": 213,
+     "lipite": 0
+    },
+    "vers": {
+     "n": 2514,
+     "lipite": 10
+    }
+   }
+  },
+  "80/85/40": {
+   "hotarari_bune": 12357,
+   "hotarari": 12573,
+   "pe_fel": {
+    "dialog": {
+     "n": 612,
+     "lipite": 11
+    },
+    "lista": {
+     "n": 554,
+     "lipite": 3
+    },
+    "paragraf": {
+     "n": 1165,
+     "lipite": 68
+    },
+    "rand_gol": {
+     "n": 627,
+     "lipite": 0
+    },
+    "rupere": {
+     "n": 6131,
+     "lipite": 6036
+    },
+    "rupere_dialog": {
+     "n": 757,
+     "lipite": 754
+    },
+    "titlu": {
+     "n": 213,
+     "lipite": 0
+    },
+    "vers": {
+     "n": 2514,
+     "lipite": 36
+    }
+   }
+  },
+  "80/85/50": {
+   "hotarari_bune": 12188,
+   "hotarari": 12573,
+   "pe_fel": {
+    "dialog": {
+     "n": 612,
+     "lipite": 11
+    },
+    "lista": {
+     "n": 554,
+     "lipite": 3
+    },
+    "paragraf": {
+     "n": 1165,
+     "lipite": 68
+    },
+    "rand_gol": {
+     "n": 627,
+     "lipite": 0
+    },
+    "rupere": {
+     "n": 6131,
+     "lipite": 5875
+    },
+    "rupere_dialog": {
+     "n": 757,
+     "lipite": 721
+    },
+    "titlu": {
+     "n": 213,
+     "lipite": 0
+    },
+    "vers": {
+     "n": 2514,
+     "lipite": 11
+    }
+   }
+  },
+  "80/85/60": {
+   "hotarari_bune": 11677,
+   "hotarari": 12573,
+   "pe_fel": {
+    "dialog": {
+     "n": 612,
+     "lipite": 11
+    },
+    "lista": {
+     "n": 554,
+     "lipite": 3
+    },
+    "paragraf": {
+     "n": 1165,
+     "lipite": 60
+    },
+    "rand_gol": {
+     "n": 627,
+     "lipite": 0
+    },
+    "rupere": {
+     "n": 6131,
+     "lipite": 5419
+    },
+    "rupere_dialog": {
+     "n": 757,
+     "lipite": 657
+    },
+    "titlu": {
+     "n": 213,
+     "lipite": 0
+    },
+    "vers": {
+     "n": 2514,
+     "lipite": 10
+    }
+   }
+  },
+  "80/90/40": {
+   "hotarari_bune": 12335,
+   "hotarari": 12573,
+   "pe_fel": {
+    "dialog": {
+     "n": 612,
+     "lipite": 6
+    },
+    "lista": {
+     "n": 554,
+     "lipite": 3
+    },
+    "paragraf": {
+     "n": 1165,
+     "lipite": 47
+    },
+    "rand_gol": {
+     "n": 627,
+     "lipite": 0
+    },
+    "rupere": {
+     "n": 6131,
+     "lipite": 5988
+    },
+    "rupere_dialog": {
+     "n": 757,
+     "lipite": 750
+    },
+    "titlu": {
+     "n": 213,
+     "lipite": 0
+    },
+    "vers": {
+     "n": 2514,
+     "lipite": 32
+    }
+   }
+  },
+  "80/90/50": {
+   "hotarari_bune": 12165,
+   "hotarari": 12573,
+   "pe_fel": {
+    "dialog": {
+     "n": 612,
+     "lipite": 6
+    },
+    "lista": {
+     "n": 554,
+     "lipite": 3
+    },
+    "paragraf": {
+     "n": 1165,
+     "lipite": 47
+    },
+    "rand_gol": {
+     "n": 627,
+     "lipite": 0
+    },
+    "rupere": {
+     "n": 6131,
+     "lipite": 5828
+    },
+    "rupere_dialog": {
+     "n": 757,
+     "lipite": 717
+    },
+    "titlu": {
+     "n": 213,
+     "lipite": 0
+    },
+    "vers": {
+     "n": 2514,
+     "lipite": 9
+    }
+   }
+  },
+  "80/90/60": {
+   "hotarari_bune": 11653,
+   "hotarari": 12573,
+   "pe_fel": {
+    "dialog": {
+     "n": 612,
+     "lipite": 6
+    },
+    "lista": {
+     "n": 554,
+     "lipite": 3
+    },
+    "paragraf": {
+     "n": 1165,
+     "lipite": 43
+    },
+    "rand_gol": {
+     "n": 627,
+     "lipite": 0
+    },
+    "rupere": {
+     "n": 6131,
+     "lipite": 5374
+    },
+    "rupere_dialog": {
+     "n": 757,
+     "lipite": 654
+    },
+    "titlu": {
+     "n": 213,
+     "lipite": 0
+    },
+    "vers": {
+     "n": 2514,
+     "lipite": 8
+    }
+   }
+  },
+  "80/95/40": {
+   "hotarari_bune": 12195,
+   "hotarari": 12573,
+   "pe_fel": {
+    "dialog": {
+     "n": 612,
+     "lipite": 1
+    },
+    "lista": {
+     "n": 554,
+     "lipite": 3
+    },
+    "paragraf": {
+     "n": 1165,
+     "lipite": 27
+    },
+    "rand_gol": {
+     "n": 627,
+     "lipite": 0
+    },
+    "rupere": {
+     "n": 6131,
+     "lipite": 5832
+    },
+    "rupere_dialog": {
+     "n": 757,
+     "lipite": 741
+    },
+    "titlu": {
+     "n": 213,
+     "lipite": 0
+    },
+    "vers": {
+     "n": 2514,
+     "lipite": 32
+    }
+   }
+  },
+  "80/95/50": {
+   "hotarari_bune": 12026,
+   "hotarari": 12573,
+   "pe_fel": {
+    "dialog": {
+     "n": 612,
+     "lipite": 1
+    },
+    "lista": {
+     "n": 554,
+     "lipite": 3
+    },
+    "paragraf": {
+     "n": 1165,
+     "lipite": 27
+    },
+    "rand_gol": {
+     "n": 627,
+     "lipite": 0
+    },
+    "rupere": {
+     "n": 6131,
+     "lipite": 5673
+    },
+    "rupere_dialog": {
+     "n": 757,
+     "lipite": 708
+    },
+    "titlu": {
+     "n": 213,
+     "lipite": 0
+    },
+    "vers": {
+     "n": 2514,
+     "lipite": 9
+    }
+   }
+  },
+  "80/95/60": {
+   "hotarari_bune": 11519,
+   "hotarari": 12573,
+   "pe_fel": {
+    "dialog": {
+     "n": 612,
+     "lipite": 1
+    },
+    "lista": {
+     "n": 554,
+     "lipite": 3
+    },
+    "paragraf": {
+     "n": 1165,
+     "lipite": 24
+    },
+    "rand_gol": {
+     "n": 627,
+     "lipite": 0
+    },
+    "rupere": {
+     "n": 6131,
+     "lipite": 5224
+    },
+    "rupere_dialog": {
+     "n": 757,
+     "lipite": 646
+    },
+    "titlu": {
+     "n": 213,
+     "lipite": 0
+    },
+    "vers": {
+     "n": 2514,
+     "lipite": 8
+    }
+   }
+  },
+  "85/0/40": {
+   "hotarari_bune": 12292,
+   "hotarari": 12573,
+   "pe_fel": {
+    "dialog": {
+     "n": 612,
+     "lipite": 11
+    },
+    "lista": {
+     "n": 554,
+     "lipite": 2
+    },
+    "paragraf": {
+     "n": 1165,
+     "lipite": 68
+    },
+    "rand_gol": {
+     "n": 627,
+     "lipite": 0
+    },
+    "rupere": {
+     "n": 6131,
+     "lipite": 5952
+    },
+    "rupere_dialog": {
+     "n": 757,
+     "lipite": 743
+    },
+    "titlu": {
+     "n": 213,
+     "lipite": 0
+    },
+    "vers": {
+     "n": 2514,
+     "lipite": 7
+    }
+   }
+  },
+  "85/0/50": {
+   "hotarari_bune": 12059,
+   "hotarari": 12573,
+   "pe_fel": {
+    "dialog": {
+     "n": 612,
+     "lipite": 11
+    },
+    "lista": {
+     "n": 554,
+     "lipite": 2
+    },
+    "paragraf": {
+     "n": 1165,
+     "lipite": 68
+    },
+    "rand_gol": {
+     "n": 627,
+     "lipite": 0
+    },
+    "rupere": {
+     "n": 6131,
+     "lipite": 5758
+    },
+    "rupere_dialog": {
+     "n": 757,
+     "lipite": 703
+    },
+    "titlu": {
+     "n": 213,
+     "lipite": 0
+    },
+    "vers": {
+     "n": 2514,
+     "lipite": 6
+    }
+   }
+  },
+  "85/0/60": {
+   "hotarari_bune": 11438,
+   "hotarari": 12573,
+   "pe_fel": {
+    "dialog": {
+     "n": 612,
+     "lipite": 11
+    },
+    "lista": {
+     "n": 554,
+     "lipite": 1
+    },
+    "paragraf": {
+     "n": 1165,
+     "lipite": 60
+    },
+    "rand_gol": {
+     "n": 627,
+     "lipite": 0
+    },
+    "rupere": {
+     "n": 6131,
+     "lipite": 5201
+    },
+    "rupere_dialog": {
+     "n": 757,
+     "lipite": 629
+    },
+    "titlu": {
+     "n": 213,
+     "lipite": 0
+    },
+    "vers": {
+     "n": 2514,
+     "lipite": 5
+    }
+   }
+  },
+  "85/85/40": {
+   "hotarari_bune": 12292,
+   "hotarari": 12573,
+   "pe_fel": {
+    "dialog": {
+     "n": 612,
+     "lipite": 11
+    },
+    "lista": {
+     "n": 554,
+     "lipite": 2
+    },
+    "paragraf": {
+     "n": 1165,
+     "lipite": 68
+    },
+    "rand_gol": {
+     "n": 627,
+     "lipite": 0
+    },
+    "rupere": {
+     "n": 6131,
+     "lipite": 5952
+    },
+    "rupere_dialog": {
+     "n": 757,
+     "lipite": 743
+    },
+    "titlu": {
+     "n": 213,
+     "lipite": 0
+    },
+    "vers": {
+     "n": 2514,
+     "lipite": 7
+    }
+   }
+  },
+  "85/85/50": {
+   "hotarari_bune": 12059,
+   "hotarari": 12573,
+   "pe_fel": {
+    "dialog": {
+     "n": 612,
+     "lipite": 11
+    },
+    "lista": {
+     "n": 554,
+     "lipite": 2
+    },
+    "paragraf": {
+     "n": 1165,
+     "lipite": 68
+    },
+    "rand_gol": {
+     "n": 627,
+     "lipite": 0
+    },
+    "rupere": {
+     "n": 6131,
+     "lipite": 5758
+    },
+    "rupere_dialog": {
+     "n": 757,
+     "lipite": 703
+    },
+    "titlu": {
+     "n": 213,
+     "lipite": 0
+    },
+    "vers": {
+     "n": 2514,
+     "lipite": 6
+    }
+   }
+  },
+  "85/85/60": {
+   "hotarari_bune": 11438,
+   "hotarari": 12573,
+   "pe_fel": {
+    "dialog": {
+     "n": 612,
+     "lipite": 11
+    },
+    "lista": {
+     "n": 554,
+     "lipite": 1
+    },
+    "paragraf": {
+     "n": 1165,
+     "lipite": 60
+    },
+    "rand_gol": {
+     "n": 627,
+     "lipite": 0
+    },
+    "rupere": {
+     "n": 6131,
+     "lipite": 5201
+    },
+    "rupere_dialog": {
+     "n": 757,
+     "lipite": 629
+    },
+    "titlu": {
+     "n": 213,
+     "lipite": 0
+    },
+    "vers": {
+     "n": 2514,
+     "lipite": 5
+    }
+   }
+  },
+  "85/90/40": {
+   "hotarari_bune": 12268,
+   "hotarari": 12573,
+   "pe_fel": {
+    "dialog": {
+     "n": 612,
+     "lipite": 6
+    },
+    "lista": {
+     "n": 554,
+     "lipite": 2
+    },
+    "paragraf": {
+     "n": 1165,
+     "lipite": 47
+    },
+    "rand_gol": {
+     "n": 627,
+     "lipite": 0
+    },
+    "rupere": {
+     "n": 6131,
+     "lipite": 5904
+    },
+    "rupere_dialog": {
+     "n": 757,
+     "lipite": 739
+    },
+    "titlu": {
+     "n": 213,
+     "lipite": 0
+    },
+    "vers": {
+     "n": 2514,
+     "lipite": 5
+    }
+   }
+  },
+  "85/90/50": {
+   "hotarari_bune": 12036,
+   "hotarari": 12573,
+   "pe_fel": {
+    "dialog": {
+     "n": 612,
+     "lipite": 6
+    },
+    "lista": {
+     "n": 554,
+     "lipite": 2
+    },
+    "paragraf": {
+     "n": 1165,
+     "lipite": 47
+    },
+    "rand_gol": {
+     "n": 627,
+     "lipite": 0
+    },
+    "rupere": {
+     "n": 6131,
+     "lipite": 5711
+    },
+    "rupere_dialog": {
+     "n": 757,
+     "lipite": 699
+    },
+    "titlu": {
+     "n": 213,
+     "lipite": 0
+    },
+    "vers": {
+     "n": 2514,
+     "lipite": 4
+    }
+   }
+  },
+  "85/90/60": {
+   "hotarari_bune": 11415,
+   "hotarari": 12573,
+   "pe_fel": {
+    "dialog": {
+     "n": 612,
+     "lipite": 6
+    },
+    "lista": {
+     "n": 554,
+     "lipite": 1
+    },
+    "paragraf": {
+     "n": 1165,
+     "lipite": 43
+    },
+    "rand_gol": {
+     "n": 627,
+     "lipite": 0
+    },
+    "rupere": {
+     "n": 6131,
+     "lipite": 5157
+    },
+    "rupere_dialog": {
+     "n": 757,
+     "lipite": 626
+    },
+    "titlu": {
+     "n": 213,
+     "lipite": 0
+    },
+    "vers": {
+     "n": 2514,
+     "lipite": 3
+    }
+   }
+  },
+  "85/95/40": {
+   "hotarari_bune": 12128,
+   "hotarari": 12573,
+   "pe_fel": {
+    "dialog": {
+     "n": 612,
+     "lipite": 1
+    },
+    "lista": {
+     "n": 554,
+     "lipite": 2
+    },
+    "paragraf": {
+     "n": 1165,
+     "lipite": 27
+    },
+    "rand_gol": {
+     "n": 627,
+     "lipite": 0
+    },
+    "rupere": {
+     "n": 6131,
+     "lipite": 5748
+    },
+    "rupere_dialog": {
+     "n": 757,
+     "lipite": 730
+    },
+    "titlu": {
+     "n": 213,
+     "lipite": 0
+    },
+    "vers": {
+     "n": 2514,
+     "lipite": 5
+    }
+   }
+  },
+  "85/95/50": {
+   "hotarari_bune": 11898,
+   "hotarari": 12573,
+   "pe_fel": {
+    "dialog": {
+     "n": 612,
+     "lipite": 1
+    },
+    "lista": {
+     "n": 554,
+     "lipite": 2
+    },
+    "paragraf": {
+     "n": 1165,
+     "lipite": 27
+    },
+    "rand_gol": {
+     "n": 627,
+     "lipite": 0
+    },
+    "rupere": {
+     "n": 6131,
+     "lipite": 5557
+    },
+    "rupere_dialog": {
+     "n": 757,
+     "lipite": 690
+    },
+    "titlu": {
+     "n": 213,
+     "lipite": 0
+    },
+    "vers": {
+     "n": 2514,
+     "lipite": 4
+    }
+   }
+  },
+  "85/95/60": {
+   "hotarari_bune": 11285,
+   "hotarari": 12573,
+   "pe_fel": {
+    "dialog": {
+     "n": 612,
+     "lipite": 1
+    },
+    "lista": {
+     "n": 554,
+     "lipite": 1
+    },
+    "paragraf": {
+     "n": 1165,
+     "lipite": 24
+    },
+    "rand_gol": {
+     "n": 627,
+     "lipite": 0
+    },
+    "rupere": {
+     "n": 6131,
+     "lipite": 5009
+    },
+    "rupere_dialog": {
+     "n": 757,
+     "lipite": 620
+    },
+    "titlu": {
+     "n": 213,
+     "lipite": 0
+    },
+    "vers": {
+     "n": 2514,
+     "lipite": 3
+    }
+   }
+  },
+  "90/0/40": {
+   "hotarari_bune": 11768,
+   "hotarari": 12573,
+   "pe_fel": {
+    "dialog": {
+     "n": 612,
+     "lipite": 6
+    },
+    "lista": {
+     "n": 554,
+     "lipite": 0
+    },
+    "paragraf": {
+     "n": 1165,
+     "lipite": 47
+    },
+    "rand_gol": {
+     "n": 627,
+     "lipite": 0
+    },
+    "rupere": {
+     "n": 6131,
+     "lipite": 5477
+    },
+    "rupere_dialog": {
+     "n": 757,
+     "lipite": 663
+    },
+    "titlu": {
+     "n": 213,
+     "lipite": 0
+    },
+    "vers": {
+     "n": 2514,
+     "lipite": 4
+    }
+   }
+  },
+  "90/0/50": {
+   "hotarari_bune": 11462,
+   "hotarari": 12573,
+   "pe_fel": {
+    "dialog": {
+     "n": 612,
+     "lipite": 6
+    },
+    "lista": {
+     "n": 554,
+     "lipite": 0
+    },
+    "paragraf": {
+     "n": 1165,
+     "lipite": 47
+    },
+    "rand_gol": {
+     "n": 627,
+     "lipite": 0
+    },
+    "rupere": {
+     "n": 6131,
+     "lipite": 5211
+    },
+    "rupere_dialog": {
+     "n": 757,
+     "lipite": 621
+    },
+    "titlu": {
+     "n": 213,
+     "lipite": 0
+    },
+    "vers": {
+     "n": 2514,
+     "lipite": 2
+    }
+   }
+  },
+  "90/0/60": {
+   "hotarari_bune": 10281,
+   "hotarari": 12573,
+   "pe_fel": {
+    "dialog": {
+     "n": 612,
+     "lipite": 5
+    },
+    "lista": {
+     "n": 554,
+     "lipite": 0
+    },
+    "paragraf": {
+     "n": 1165,
+     "lipite": 40
+    },
+    "rand_gol": {
+     "n": 627,
+     "lipite": 0
+    },
+    "rupere": {
+     "n": 6131,
+     "lipite": 4207
+    },
+    "rupere_dialog": {
+     "n": 757,
+     "lipite": 434
+    },
+    "titlu": {
+     "n": 213,
+     "lipite": 0
+    },
+    "vers": {
+     "n": 2514,
+     "lipite": 0
+    }
+   }
+  },
+  "90/85/40": {
+   "hotarari_bune": 11768,
+   "hotarari": 12573,
+   "pe_fel": {
+    "dialog": {
+     "n": 612,
+     "lipite": 6
+    },
+    "lista": {
+     "n": 554,
+     "lipite": 0
+    },
+    "paragraf": {
+     "n": 1165,
+     "lipite": 47
+    },
+    "rand_gol": {
+     "n": 627,
+     "lipite": 0
+    },
+    "rupere": {
+     "n": 6131,
+     "lipite": 5477
+    },
+    "rupere_dialog": {
+     "n": 757,
+     "lipite": 663
+    },
+    "titlu": {
+     "n": 213,
+     "lipite": 0
+    },
+    "vers": {
+     "n": 2514,
+     "lipite": 4
+    }
+   }
+  },
+  "90/85/50": {
+   "hotarari_bune": 11462,
+   "hotarari": 12573,
+   "pe_fel": {
+    "dialog": {
+     "n": 612,
+     "lipite": 6
+    },
+    "lista": {
+     "n": 554,
+     "lipite": 0
+    },
+    "paragraf": {
+     "n": 1165,
+     "lipite": 47
+    },
+    "rand_gol": {
+     "n": 627,
+     "lipite": 0
+    },
+    "rupere": {
+     "n": 6131,
+     "lipite": 5211
+    },
+    "rupere_dialog": {
+     "n": 757,
+     "lipite": 621
+    },
+    "titlu": {
+     "n": 213,
+     "lipite": 0
+    },
+    "vers": {
+     "n": 2514,
+     "lipite": 2
+    }
+   }
+  },
+  "90/85/60": {
+   "hotarari_bune": 10281,
+   "hotarari": 12573,
+   "pe_fel": {
+    "dialog": {
+     "n": 612,
+     "lipite": 5
+    },
+    "lista": {
+     "n": 554,
+     "lipite": 0
+    },
+    "paragraf": {
+     "n": 1165,
+     "lipite": 40
+    },
+    "rand_gol": {
+     "n": 627,
+     "lipite": 0
+    },
+    "rupere": {
+     "n": 6131,
+     "lipite": 4207
+    },
+    "rupere_dialog": {
+     "n": 757,
+     "lipite": 434
+    },
+    "titlu": {
+     "n": 213,
+     "lipite": 0
+    },
+    "vers": {
+     "n": 2514,
+     "lipite": 0
+    }
+   }
+  },
+  "90/90/40": {
+   "hotarari_bune": 11768,
+   "hotarari": 12573,
+   "pe_fel": {
+    "dialog": {
+     "n": 612,
+     "lipite": 6
+    },
+    "lista": {
+     "n": 554,
+     "lipite": 0
+    },
+    "paragraf": {
+     "n": 1165,
+     "lipite": 47
+    },
+    "rand_gol": {
+     "n": 627,
+     "lipite": 0
+    },
+    "rupere": {
+     "n": 6131,
+     "lipite": 5477
+    },
+    "rupere_dialog": {
+     "n": 757,
+     "lipite": 663
+    },
+    "titlu": {
+     "n": 213,
+     "lipite": 0
+    },
+    "vers": {
+     "n": 2514,
+     "lipite": 4
+    }
+   }
+  },
+  "90/90/50": {
+   "hotarari_bune": 11462,
+   "hotarari": 12573,
+   "pe_fel": {
+    "dialog": {
+     "n": 612,
+     "lipite": 6
+    },
+    "lista": {
+     "n": 554,
+     "lipite": 0
+    },
+    "paragraf": {
+     "n": 1165,
+     "lipite": 47
+    },
+    "rand_gol": {
+     "n": 627,
+     "lipite": 0
+    },
+    "rupere": {
+     "n": 6131,
+     "lipite": 5211
+    },
+    "rupere_dialog": {
+     "n": 757,
+     "lipite": 621
+    },
+    "titlu": {
+     "n": 213,
+     "lipite": 0
+    },
+    "vers": {
+     "n": 2514,
+     "lipite": 2
+    }
+   }
+  },
+  "90/90/60": {
+   "hotarari_bune": 10281,
+   "hotarari": 12573,
+   "pe_fel": {
+    "dialog": {
+     "n": 612,
+     "lipite": 5
+    },
+    "lista": {
+     "n": 554,
+     "lipite": 0
+    },
+    "paragraf": {
+     "n": 1165,
+     "lipite": 40
+    },
+    "rand_gol": {
+     "n": 627,
+     "lipite": 0
+    },
+    "rupere": {
+     "n": 6131,
+     "lipite": 4207
+    },
+    "rupere_dialog": {
+     "n": 757,
+     "lipite": 434
+    },
+    "titlu": {
+     "n": 213,
+     "lipite": 0
+    },
+    "vers": {
+     "n": 2514,
+     "lipite": 0
+    }
+   }
+  },
+  "90/95/40": {
+   "hotarari_bune": 11629,
+   "hotarari": 12573,
+   "pe_fel": {
+    "dialog": {
+     "n": 612,
+     "lipite": 1
+    },
+    "lista": {
+     "n": 554,
+     "lipite": 0
+    },
+    "paragraf": {
+     "n": 1165,
+     "lipite": 27
+    },
+    "rand_gol": {
+     "n": 627,
+     "lipite": 0
+    },
+    "rupere": {
+     "n": 6131,
+     "lipite": 5322
+    },
+    "rupere_dialog": {
+     "n": 757,
+     "lipite": 654
+    },
+    "titlu": {
+     "n": 213,
+     "lipite": 0
+    },
+    "vers": {
+     "n": 2514,
+     "lipite": 4
+    }
+   }
+  },
+  "90/95/50": {
+   "hotarari_bune": 11324,
+   "hotarari": 12573,
+   "pe_fel": {
+    "dialog": {
+     "n": 612,
+     "lipite": 1
+    },
+    "lista": {
+     "n": 554,
+     "lipite": 0
+    },
+    "paragraf": {
+     "n": 1165,
+     "lipite": 27
+    },
+    "rand_gol": {
+     "n": 627,
+     "lipite": 0
+    },
+    "rupere": {
+     "n": 6131,
+     "lipite": 5057
+    },
+    "rupere_dialog": {
+     "n": 757,
+     "lipite": 612
+    },
+    "titlu": {
+     "n": 213,
+     "lipite": 0
+    },
+    "vers": {
+     "n": 2514,
+     "lipite": 2
+    }
+   }
+  },
+  "90/95/60": {
+   "hotarari_bune": 10160,
+   "hotarari": 12573,
+   "pe_fel": {
+    "dialog": {
+     "n": 612,
+     "lipite": 1
+    },
+    "lista": {
+     "n": 554,
+     "lipite": 0
+    },
+    "paragraf": {
+     "n": 1165,
+     "lipite": 23
+    },
+    "rand_gol": {
+     "n": 627,
+     "lipite": 0
+    },
+    "rupere": {
+     "n": 6131,
+     "lipite": 4070
+    },
+    "rupere_dialog": {
+     "n": 757,
+     "lipite": 429
+    },
+    "titlu": {
+     "n": 213,
+     "lipite": 0
+    },
+    "vers": {
+     "n": 2514,
+     "lipite": 0
+    }
+   }
+  }
+ },
+ "B": {
+  "80/85/40": {
+   "hotarari_bune": 12462,
+   "hotarari": 12655,
+   "pe_fel": {
+    "dialog": {
+     "n": 617,
+     "lipite": 9
+    },
+    "lista": {
+     "n": 583,
+     "lipite": 4
+    },
+    "paragraf": {
+     "n": 1194,
+     "lipite": 68
+    },
+    "rand_gol": {
+     "n": 746,
+     "lipite": 0
+    },
+    "rupere": {
+     "n": 6315,
+     "lipite": 6223
+    },
+    "rupere_dialog": {
+     "n": 613,
+     "lipite": 602
+    },
+    "titlu": {
+     "n": 193,
+     "lipite": 0
+    },
+    "vers": {
+     "n": 2394,
+     "lipite": 9
+    }
+   }
+  }
+ },
+ "ales": "80/85/40"
+}

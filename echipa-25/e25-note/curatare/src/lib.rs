@@ -102,11 +102,13 @@ pub struct Optiuni {
     pub diacritice: bool,
     /// §2: forma textului.
     pub forma: bool,
+    /// §2b (pasul 18): lipirea rândurilor de proză; implicit nu (`curata … --lipeste`).
+    pub lipire: bool,
 }
 
 impl Default for Optiuni {
     fn default() -> Self {
-        Optiuni { diacritice: true, forma: true }
+        Optiuni { diacritice: true, forma: true, lipire: false }
     }
 }
 
@@ -170,6 +172,9 @@ pub fn curata_cu(text: &str, o: Optiuni) -> Rezultat {
             let p = f(&t);
             fa(p, &mut t, &mut pasi);
         }
+    }
+    if o.lipire {
+        fa(forma::pas_lipire(&t), &mut t, &mut pasi);
     }
     Rezultat { intrare, iesire: t, pasi }
 }

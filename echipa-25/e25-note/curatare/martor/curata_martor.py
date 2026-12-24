@@ -261,8 +261,8 @@ def pas_tilda(t):
 REGULI_DIA = ["cod.bom", "cod.utf8_citit_cp1252", "cod.c1_citit_latin1", "cod.latin2_citit_latin1",
               "diacritice.compunere", "diacritice.tilda", "diacritice.sedila"]
 
-def curata(text, fara=""):
-    """fara = "" (totul), "forma" (doar §1) sau "diacritice" (doar §2)."""
+def curata(text, fara="", lipire=False):
+    """fara = "" (totul), "forma" (doar §1) sau "diacritice" (doar §2); lipire = pasul 18 (§2b) la sfârșit."""
     import forma_martor
     pasi = []
     t = text
@@ -288,6 +288,9 @@ def curata(text, fara=""):
     if fara != "forma":
         for f in forma_martor.PASI_FORMA:
             fa(f(t))
+    if lipire:
+        import lipire_martor
+        fa(lipire_martor.pas_lipire(t))
     return t, pasi
 
 def jd(o):
@@ -314,6 +317,8 @@ def ambigue(pasi):
 def rezumat(intrare, iesire, pasi):
     import forma_martor
     reg = {r: 0 for r in REGULI_DIA + forma_martor.REGULI_FORMA}
+    if any(p.regula == "forma.lipire_rand" for p in pasi):
+        reg["forma.lipire_rand"] = 0
     amb = {}
     for p in pasi:
         for k in range(len(p.sch)):

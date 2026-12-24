@@ -66,10 +66,38 @@ un fișier nu ghicește programul**: o spune cine îl aduce (rețeta), pentru c�
 | 17 | `forma.linii_goale` | rândurile goale de la începutul textului și cele lipite de `\f` se scot; trei sau mai multe `\n` la rând → două (cel mult un rând gol); la sfârșit cel mult un `\n` | nu se adaugă `\n` la sfârșit dacă lipsește |
 
 **Ce NU face §2 (scris înainte):** nu lipește rândurile unui paragraf rupt pe mai multe rânduri (la versuri, liste și
-dialoguri ar strica forma; dacă biblioteca o vrea, e o regulă nouă, pentru proză, cu `\n\n` ca graniță de paragraf); nu
+dialoguri ar strica forma; din runda R8 o face, doar la cerere, pasul 18 — §2b); nu
 scoate `\f` (granița paginilor rămâne pentru cine o vrea); nu atinge taburile din interiorul rândului.
 **Riscul știut (și numărat separat):** `forma.despartire_fara_dovada` lipește și cuvintele compuse rupte exact la cratimă
 fără altă apariție în text („nord-⏎vest” → „nordvest”); în textele cu multe compuse, biblioteca le poate citi din jurnal.
+
+## §2b. Lipirea rândurilor de proză — pasul 18 `forma.lipire_rand`, doar cu `curata … --lipeste` (runda R8)
+Pentru textele vechi și pentru textul scos din PDF, unde un paragraf vine rupt pe rânduri. Rulează **după** §2 (cuvintele
+rupte cu cratimă sunt deja lipite; capetele de rând sunt `\n`; spațiile de la capăt sunt scoase). Fiecare lipire e în jurnal
+(`\n` → ` `), deci se întoarce cu `--intoarce`. Fără `--lipeste`, ieșirile sunt **exact ca înainte** (rezumatul nu are nici
+măcar rândul regulii).
+1. **Rândurile** = bucățile dintre `\n` și `\f`. **Lățimea** W = decila a 9-a a lungimilor (în semne, cu retragerea)
+   rândurilor cu cel puțin 2 cuvinte (indicele ⌊9m/10⌋ din lungimile sortate, cel mult ultimul). Un rând e **plin** dacă
+   lungimea × 100 ≥ **80** × W.
+2. **Nu se lipește nimic** dacă sunt sub **5** rânduri cu ≥ 2 cuvinte, dacă W < **40** de semne, sau dacă rândurile pline sunt
+   sub **40 %** din rândurile cu ≥ 2 cuvinte (textul nu e proză: versuri, liste, tabele).
+3. **Blocuri** = rânduri pline la rând, despărțite de un rând gol (doar spații / taburi) sau de `\f` (nu se lipește peste
+   pagină). În bloc, `\n` dintre rândul A și rândul B devine spațiu dacă: A e plin; B nu începe cu spațiu / tab (retras =
+   paragraf nou); B nu începe cu `* - • – —` sau cu cifre urmate de `.` / `)` (listă, dialog); A nu se termină în cratimă
+   (`-`, U+00AD, U+2010 → ambigue „cratimă la capăt de rând”); și **nu** e cazul „A se încheie cu `. ! ? …`, B începe cu
+   literă mare, iar A are sub **85 %** din W” (= sfârșit de paragraf).
+4. **Ambigue:** A nu e plin, dar B începe cu literă mică („rând scurt urmat de literă mică”) — nu se lipește.
+**Pragurile alese pe proba (A)** (`unelte/alege_prag_lipire.py`, `vectori/prag_lipire.json`; 400 de texte din propozițiile
+noastre, rupte la 45–95 de semne, cu paragrafe despărțite prin rând gol / retragere / nimic, plus versuri, liste, dialoguri și
+titluri; 12.573 de `\n` cu adevărul știut): s-au încercat plinul 70–90 %, fraza 0 / 85 / 90 / 95 %, proza 40 / 50 / 60 %; s-a ales
+varianta cu cele mai multe hotărâri bune **cu versurile lipite greșit sub 2 %** (condiție scrisă înainte de (B)): 80 / 85 / 40 →
+12.357 / 12.573 (98,3 %). **Proba (B)** (altă sămânță, pragurile neschimbate): **12.462 / 12.655 (98,5 %)**: ruperi lipite 6.223 /
+6.315 (98,5 %), replici de dialog rupte 602 / 613; greșit lipite: granițe de paragraf 68 / 1.194 (5,7 % — toate la paragrafele
+„ca la PDF”, fără rând gol și fără retragere, al căror ultim rând e aproape plin), versuri 9 / 2.394 (0,4 %), liste 4 / 583,
+replici 9 / 617, titluri 0 / 193, rânduri goale 0 / 746. **Prima formă** (proza judecată pe bloc, fără semnul frazei) dădea
+11.919 / 12.573 pe (A): pierdea textele fără rânduri goale în care versurile trăgeau blocul sub prag.
+**Ce nu face:** nu desparte paragrafele lipite greșit; nu se uită la fonturi sau la poziția pe pagină (cititorul de PDF dă
+doar text); un paragraf care continuă pe pagina următoare rămâne rupt la `\f`.
 
 ## §3. Dubluri — `curata --dubluri TEXTE.jsonl PREFIX`
 Intrarea: un text pe rând, `{"id": "…", "text": "…"}` (șiruri; alte chei se sar; rândurile goale se sar; obiectul trebuie
@@ -212,6 +240,14 @@ pt): 3 din 5.332 la −8.125 și la −8.000 — la egalitate am ales pragul car
 întâmplare, majuscule, cazuri găsite prin căutare la prag și la egalitate) și la **10.752 din 10.752** texte `test` UD
 (nesalvate, în afara hub-ului), din prima; mutațiile §4 **9 din 9** (la prima rulare 6 din 9: lipseau textele exact la prag,
 la egalitate peste prag și cu semne la sfârșit; am adăugat vectori găsiți prin căutare).
+
+**§2b (24 dec 2026, R8):** crate = martor la **397 din 397** vectori `--lipeste` (`vectori/lipire.jsonl.z`; cu `\r\n`,
+spații la capăt, pagini, cratime la capăt de rând urmate de literă mică și mare, rânduri exact la 79 / 80 / 84 / 85 % din
+lățime, 4 / 5 / 6 rânduri, lățimea 38–41, liste cu `1)`, dialog, rânduri doar cu tab; cu §1 și fără, cu §2 și fără) + **5 × 421**
+nesalvate, toate din prima; întoarcerea din jurnal dă intrarea la toți; vectorii vechi (§1, §2) neschimbați și tot identici
+(fără `--lipeste` nimic nu se mișcă). Mutații §2b **15 din 15** (la prima rulare 10 din 15 — lipseau vectorii la marginea
+plinului, cu `1)`, U+2010, `…` și rândul cu tab; adăugați). **Toată proba de mutație** (`unelte/mutatii.py`, 112 greșeli):
+la rularea întreagă de dinaintea §2b, **94 din 97** — cele 3 scăpate sunt echivalente (scrise la §1, §3b, §5).
 
 **§5 (24 dec 2026, R8):** **câte texte bune ar fi scos** — proba pe `test` (= `dev` + `test` ale UD, neatinse până atunci;
 `vectori/sita_proba_test.json`): UD_Romanian-RRT 103 texte (28.850 de cuvinte) și UD_Romanian-Nonstandard (texte vechi) 77

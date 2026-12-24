@@ -129,3 +129,27 @@ fn sita_cap_la_cap() {
     let o = Command::new(env!("CARGO_BIN_EXE_curata")).arg("--sita").arg(d.join("t.jsonl")).arg(&p).args(["--limba", "fr"]).output().unwrap();
     assert_eq!(o.status.code(), Some(2));
 }
+
+#[test]
+fn lipeste_cap_la_cap() {
+    let d = dosar("l");
+    let r = "Dimineața am plecat devreme spre gară, fiindcă trenul\nspre Iași pleca la șapte. Bunica ne-a pus în traistă\npâine caldă, brânză și câteva mere din grădină. Pe drum\nam văzut o căruță încărcată cu lemne, trasă de doi cai\nobosiți.\n\nÎnvățătoarea le-a cerut elevilor să scrie o compunere\ndespre iarnă, iar copiii au alergat pe câmp până seara.\n";
+    std::fs::write(d.join("in.txt"), r).unwrap();
+    let p = d.join("o");
+    let st = Command::new(env!("CARGO_BIN_EXE_curata")).arg(d.join("in.txt")).arg(&p).arg("--lipeste").status().unwrap();
+    assert_eq!(st.code(), Some(0));
+    let o = std::fs::read_to_string(format!("{}.txt", p.display())).unwrap();
+    assert_eq!(o.matches('\n').count(), 3, "{}", o);
+    assert!(o.contains("trenul spre Iași") && o.contains("obosiți.\n\nÎnvățătoarea"));
+    let rez = std::fs::read_to_string(format!("{}.rezumat.json", p.display())).unwrap();
+    assert!(rez.contains("\"forma.lipire_rand\": 5"), "{}", rez);
+    let st = Command::new(env!("CARGO_BIN_EXE_curata"))
+        .arg("--intoarce").arg(format!("{}.txt", p.display())).arg(format!("{}.jurnal.jsonl", p.display())).arg(d.join("inapoi.txt"))
+        .status().unwrap();
+    assert_eq!(st.code(), Some(0));
+    assert_eq!(std::fs::read_to_string(d.join("inapoi.txt")).unwrap(), r);
+    let st = Command::new(env!("CARGO_BIN_EXE_curata")).arg(d.join("in.txt")).arg(&p).status().unwrap();
+    assert_eq!(st.code(), Some(0));
+    let rez = std::fs::read_to_string(format!("{}.rezumat.json", p.display())).unwrap();
+    assert!(!rez.contains("lipire"), "fără --lipeste rezumatul rămâne ca înainte");
+}

@@ -1,4 +1,4 @@
-//! `curata INTRARE PREFIX [--cod utf8|cp1250|latin2|latin1] [--fara diacritice|forma]`
+//! `curata INTRARE PREFIX [--cod utf8|cp1250|latin2|latin1] [--fara diacritice|forma] [--lipeste]`
 //! Scrie PREFIX.txt (textul curățat), PREFIX.jurnal.jsonl, PREFIX.ambigue.jsonl, PREFIX.rezumat.json.
 //! `curata --intoarce TEXT JURNAL IESIRE` scrie textul de la început (din textul curățat și jurnal).
 //! `curata --dubluri TEXTE.jsonl PREFIX` scrie PREFIX.dubluri.jsonl și PREFIX.dubluri-rezumat.json (§3, §3b: și „cuprins în”).
@@ -82,6 +82,8 @@ fn main() {
         if a[i] == "--cod" {
             i += 1;
             cod = Some(a.get(i).and_then(|s| Cod::din_nume(s)).unwrap_or_else(|| opreste("--cod cere utf8, cp1250, latin2 sau latin1")));
+        } else if a[i] == "--lipeste" {
+            opt.lipire = true;
         } else if a[i] == "--fara" {
             i += 1;
             match a.get(i).map(|s| s.as_str()) {
@@ -95,7 +97,7 @@ fn main() {
         i += 1;
     }
     if poz.len() != 2 {
-        opreste("folosire: curata INTRARE PREFIX [--cod utf8|cp1250|latin2|latin1] [--fara diacritice|forma]");
+        opreste("folosire: curata INTRARE PREFIX [--cod utf8|cp1250|latin2|latin1] [--fara diacritice|forma] [--lipeste]");
     }
     let date = citeste(&poz[0]);
     let text = match decodeaza(&date, cod.unwrap_or(Cod::Utf8)) {

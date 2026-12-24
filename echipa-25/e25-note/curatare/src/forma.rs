@@ -334,3 +334,98 @@ pub fn pas_linii_goale(t: &[char]) -> Pas {
     }
     p
 }
+
+/// Pasul 18 (§2b, doar cu `--lipeste`): rândurile unui paragraf de proză lipite într-unul (`\n` → spațiu).
+pub const LIPIRE_PLIN_PROC: usize = 80;
+pub const LIPIRE_MIN_LATIME: usize = 40;
+pub const LIPIRE_MIN_RANDURI: usize = 5;
+pub const LIPIRE_PROZA_PROC: usize = 40;
+pub const LIPIRE_FRAZA_PROC: usize = 85;
+
+fn e_lista_lipire(s: &[char]) -> bool {
+    if matches!(s.first(), Some('*' | '-' | '•' | '–' | '—')) {
+        return true;
+    }
+    let mut j = 0;
+    while j < s.len() && s[j].is_ascii_digit() {
+        j += 1;
+    }
+    j > 0 && j < s.len() && (s[j] == '.' || s[j] == ')')
+}
+
+pub fn pas_lipire(t: &[char]) -> Pas {
+    let mut p = Pas::nou(18, "forma.lipire_rand", t);
+    let mut linii: Vec<(usize, usize, bool)> = Vec::new(); // (început, sfârșit, urmează „\n”)
+    let mut a = 0;
+    for (i, &c) in t.iter().enumerate() {
+        if c == '\n' || c == '\u{c}' {
+            linii.push((a, i, c == '\n'));
+            a = i + 1;
+        }
+    }
+    linii.push((a, t.len(), false));
+    let mut lung: Vec<usize> = linii
+        .iter()
+        .filter(|&&(a, b, _)| {
+            let s: alloc::string::String = t[a..b].iter().collect();
+            crate::dubluri::cuvinte_norm(&s).len() >= 2
+        })
+        .map(|&(a, b, _)| b - a)
+        .collect();
+    lung.sort_unstable();
+    if lung.len() < LIPIRE_MIN_RANDURI {
+        return p;
+    }
+    let w = lung[core::cmp::min((9 * lung.len()) / 10, lung.len() - 1)];
+    if w < LIPIRE_MIN_LATIME {
+        return p;
+    }
+    let plin = |a: usize, b: usize| (b - a) * 100 >= LIPIRE_PLIN_PROC * w;
+    if lung.iter().filter(|&&x| x * 100 >= LIPIRE_PLIN_PROC * w).count() * 100 < LIPIRE_PROZA_PROC * lung.len() {
+        return p;
+    }
+    let gol = |a: usize, b: usize| t[a..b].iter().all(|&c| c == ' ' || c == '\t');
+    let mut blocuri: Vec<Vec<usize>> = Vec::new();
+    let mut cur: Vec<usize> = Vec::new();
+    for (k, &(a, b, nl)) in linii.iter().enumerate() {
+        if gol(a, b) {
+            if !cur.is_empty() {
+                blocuri.push(core::mem::take(&mut cur));
+            }
+            continue;
+        }
+        cur.push(k);
+        if !nl {
+            blocuri.push(core::mem::take(&mut cur));
+        }
+    }
+    if !cur.is_empty() {
+        blocuri.push(cur);
+    }
+    for bl in &blocuri {
+        for j in 0..bl.len().saturating_sub(1) {
+            let (a1, b1, _) = linii[bl[j]];
+            let (a2, b2, _) = linii[bl[j + 1]];
+            let (sa, sb) = (&t[a1..b1], &t[a2..b2]);
+            if !plin(a1, b1) {
+                if e_mica(sb[0]) {
+                    p.amb.push(Ambiguu { poz: b1, lung: 1, motiv: "rând scurt urmat de literă mică" });
+                }
+                continue;
+            }
+            if sb[0] == ' ' || sb[0] == '\t' || e_lista_lipire(sb) {
+                continue;
+            }
+            let u = sa[sa.len() - 1];
+            if u == '-' || u == '\u{ad}' || u == '\u{2010}' {
+                p.amb.push(Ambiguu { poz: b1, lung: 1, motiv: "cratimă la capăt de rând" });
+                continue;
+            }
+            if matches!(u, '.' | '!' | '?' | '…') && e_mare(sb[0]) && (b1 - a1) * 100 < LIPIRE_FRAZA_PROC * w {
+                continue;
+            }
+            p.sch.push(sch(b1, 1, " "));
+        }
+    }
+    p
+}

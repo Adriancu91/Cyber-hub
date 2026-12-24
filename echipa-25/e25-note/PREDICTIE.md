@@ -328,3 +328,23 @@ două corecte”): vectorii nu aveau astfel de cazuri; am adăugat cazurile `sin
   175 / 180 (97 %). Crate = martor **211 / 211** din prima + UD 272 / 272; mutații 20 / 23 la prima rulare (sub predicție:
   lipseau vectorii la marginea literelor și a etichetelor), apoi 23 / 24 cu una echivalentă.
 
+
+## Runda R8 (3) (24 dec 2026, 20:45, scrisă ÎNAINTE de orice probă) — lipirea rândurilor de proză (`curata --lipeste`, pasul 18)
+- **Regula:** după §2, în fiecare bloc de rânduri pline (între rânduri goale și `\f`), dacă blocul e proză (cel puțin 60 %
+  din rândurile lui, fără ultimul, sunt „pline”: lungimea ≥ un prag × lățimea textului = decila a 9-a a lungimilor), `\n`
+  dintre rândul A și rândul B devine spațiu când A e plin și B nu e retras, nu e listă / dialog (`* - • – — 1.`), iar A nu se
+  termină în cratimă. Lățimea sub 40 de semne sau sub 5 rânduri → nu se lipește nimic (versuri, liste, texte mici).
+- **Proba (A), pentru pragul „plin”** (70 / 75 / 80 / 85 / 90 %): texte din propozițiile mele, rupte la 45–95 de semne, cu
+  paragrafele despărțite în trei feluri (rând gol; retragere; nimic — doar rândul scurt de la sfârșit, ca la PDF), plus
+  versuri, liste, dialoguri și titluri. Măsura: fiecare `\n` dintr-un text — lipit când trebuia / lăsat când trebuia.
+- **Ce cred că iese:** pragul ~**75 %**; la paragrafele cu rând gol sau retragere ≥ 99 % hotărâri bune; la cele „ca la PDF”
+  greșelile vin din paragrafele al căror ultim rând e aproape plin (lipite de următorul): 2–5 % din granițele de paragraf;
+  versurile și listele: ≤ 2 % din rânduri lipite greșit. Proba (B), altă sămânță, cu pragul neschimbat: în aceleași margini.
+- **Crate = martor:** identic la octet din prima la ≥ 98 %; mutații ≥ 9 / 10; întoarcerea din jurnal dă intrarea la toți.
+- **Rezultatul (scris după):** pe (A) pragul a ieșit **80 %**, nu 75 %; regula, cum o scrisesem (proza judecată pe bloc),
+  pierdea textele fără rânduri goale în care versurile trăgeau blocul sub 60 % — am trecut criteriul pe textul întreg
+  (≥ 40 % rânduri pline) și am adăugat semnul frazei (`. ! ? …` + literă mare, sub 85 % din lățime), alese tot pe (A), cu
+  condiția versurilor sub 2 % scrisă înainte de (B). Pe **(B)**: 98,5 % hotărâri bune; versuri lipite greșit 0,4 % (în ce
+  credeam); **granițe de paragraf „ca la PDF” lipite greșit 5,7 %** (credeam 2–5 %: puțin peste). Crate = martor 397 / 397 +
+  5 × 421 din prima (peste predicție); mutații 10 / 15 la prima rulare (sub predicție: lipseau vectorii țintiți), apoi 15 / 15.
+

@@ -14,14 +14,15 @@ fn sir(v: &[(String, Val)], k: &str) -> String {
 
 fn optiuni(v: &[(String, Val)]) -> curatare::Optiuni {
     let f = sir(v, "fara");
-    curatare::Optiuni { diacritice: f != "diacritice", forma: f != "forma" }
+    let lipire = matches!(v.iter().find(|(x, _)| x == "lipire"), Some((_, Val::Sir(s))) if s.iter().collect::<String>() == "da");
+    curatare::Optiuni { diacritice: f != "diacritice", forma: f != "forma", lipire }
 }
 
 fn vectori() -> Vec<Vec<(String, Val)>> {
     // CURATARE_VECTORI = alt fișier (proba nesalvată, din `fa_vectori.py DOSAR SĂMÂNȚĂ N`)
     let fs: Vec<String> = match std::env::var("CURATARE_VECTORI") {
         Ok(f) => vec![f],
-        Err(_) => ["diacritice", "forma"]
+        Err(_) => ["diacritice", "forma", "lipire"]
             .iter()
             .map(|n| format!("{}/vectori/{}.jsonl.z", env!("CARGO_MANIFEST_DIR"), n))
             .collect(),

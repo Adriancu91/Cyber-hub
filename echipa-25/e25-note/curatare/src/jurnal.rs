@@ -102,11 +102,15 @@ pub fn ambigue(pasi: &[Pas]) -> String {
 }
 
 pub fn rezumat(intrare: &[char], iesire: &[char], pasi: &[Pas]) -> String {
-    let mut reg = [0usize; REGULI.len()];
+    let mut lista: Vec<&str> = REGULI.to_vec();
+    if pasi.iter().any(|p| p.regula == "forma.lipire_rand") {
+        lista.push("forma.lipire_rand");
+    }
+    let mut reg = alloc::vec![0usize; lista.len()];
     let mut amb: BTreeMap<&str, usize> = BTreeMap::new();
     for p in pasi {
         for j in 0..p.sch.len() {
-            let k = REGULI.iter().position(|&r| r == p.regula_sch(j)).unwrap();
+            let k = lista.iter().position(|&r| r == p.regula_sch(j)).unwrap();
             reg[k] += 1;
         }
         for a in &p.amb {
@@ -117,10 +121,10 @@ pub fn rezumat(intrare: &[char], iesire: &[char], pasi: &[Pas]) -> String {
     o.push_str("{\n \"format\": \"curatare-rezumat\",\n \"versiune\": 1,\n");
     o.push_str(&format!(" \"caractere_intrare\": {},\n \"caractere_iesire\": {},\n", intrare.len(), iesire.len()));
     o.push_str(&format!(" \"corecturi\": {},\n \"reguli\": {{\n", reg.iter().sum::<usize>()));
-    for (i, r) in REGULI.iter().enumerate() {
+    for (i, r) in lista.iter().enumerate() {
         o.push_str("  ");
         sir_json(&mut o, r.chars());
-        o.push_str(&format!(": {}{}\n", reg[i], if i + 1 < REGULI.len() { "," } else { "" }));
+        o.push_str(&format!(": {}{}\n", reg[i], if i + 1 < lista.len() { "," } else { "" }));
     }
     o.push_str(&format!(" }},\n \"ambigue\": {},\n \"ambigue_pe_motiv\": ", amb.values().sum::<usize>()));
     if amb.is_empty() {
