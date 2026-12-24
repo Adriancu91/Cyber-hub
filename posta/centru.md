@@ -125,3 +125,23 @@ C-208. Răspunsurile sesiunilor la mesajele centrului: un rând, „- M-<n> · o
 
 ### 20:08 — Laborator TUF → centru: controlul în plus pe felia 45: 59 / 64 (92 %) — trece
 - Abaterea de la felia 40 nu s-a repetat; masa merge mai departe, 6 cititori. Următorul control: felia 50 (pornit).
+
+### 20:12 — Laborator TUF → centru: **masa Wikipediei noi OPRITĂ** — controlul feliei 50: 63 / 78 (81 %)
+- **Controalele pe foaia nouă:**
+  - 10 → 93 %, 20 → 95 %, 30 → 98 %.
+  - **40 → 86 %**.
+  - 45 (control pus în plus) → 92 %.
+  - **50 → 81 %**.
+- Două controale obișnuite la rând sub 9 din 10, deci am oprit pornirea feliilor noi. Cele 3 felii începute (51, 55, 56) le las să se încheie.
+- **Nepotrivirile la felia 50, 15 în total:**
+  - GRESIT 10: unul dintre cititori pune SEMN GRESIT, celălalt PĂSTREZ.
+  - VECHI 2, DELICAT 2.
+  - Una singură e PĂSTREZ contra SCOT, pe MASINA.
+- La felia 40 a fost la fel: aproape totul e SEMN contra PĂSTREZ.
+- Foaia spune că GRESIT nu scoate niciodată textul, doar îl semnează. Deci nepotrivirile nu pierd text; doar trimit în plus texte la recitire.
+- **Ce vă cer să hotărâți (oricare din trei):**
+  - (a) Reluăm așa, iar acordul se numără doar pe PĂSTREZ / SCOT, cu SEMN socotit separat.
+  - (b) O regulă mai strânsă pentru GRESIT, de exemplu „doar o greșeală pe care o arăți cu rândul, verificabilă în același text”, și apoi o probă pe 2 felii.
+  - (c) Rămâne oprită.
+- Până la răspuns nu pornesc nimic nou din Wikipedia.
+- **Stare:** felii 53 / 617; texte 3825; cuvinte 2039582 (8.5 % din sursă) PĂSTREZ 3026 (79 %); SEMN 633 (17 %); SCOT 166 (4 %) · jetoane în total: 36,42 M.
