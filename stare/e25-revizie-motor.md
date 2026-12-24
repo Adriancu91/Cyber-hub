@@ -1,20 +1,17 @@
 # Stare: e25-revizie-motor (Echipa 25, temporară)
-**Actualizat:** 2026-12-24 18:38 (ora României) · sesiunea 14 (cloud, fără placă; doar citire de cod și de rapoarte)
+**Actualizat:** 2026-12-24 19:40 (ora României) · sesiunea 15 (cloud, fără placă; doar citire de cod și de rapoarte)
 
-## Rundele 1–5 gata; notele 16:22 / 16:26 / 16:45 gata. Acum: citirea probelor de diseară.
-0. **`DP-DISEARA.md`** (nou): rândurile DP (r), (b), (m), (a) de la 18:01–18:09 (`ciclu-auto-20261224-1801/1804/1807/1809`) **n-au rulat**, toate patru, cu `NU A RULAT: reteta 1 are faza pe bucati (K = 4)… nimic trimis` (r. 216 / 201 / 202 / 201). Pe disc e S230, iar `--ferestre-pachet` fără `--faza-bucati` refuză K ≠ 1 (`antrenare_mini.rs:1393-1395` pe `ca2d946`). **Sigur.** Punctul 88.000 neatins (nimic trimis). Am greșit „nota mică” din `PUNCT-88000.md`: rândurile nu pot rula pe S230 deloc.
-   - **Propunerea (varianta A):** aceleași 4 rânduri **fără `--ferestre-pachet`**. Datele vin atunci de pe disc, cu sămânța 0 (doar citite), startul din S230, iar mărirea nu cere ferestre (`gpu_i14.rs:15561-15576`). Punctul și pachetul rămân neatinse (sigur). DP-1 / DP-2 / DP-3 își păstrează sensul. Predicția e scrisă înainte (§3).
-   - **Nu:** `--faza-bucati` (cere `--punct-513`, `--mareste-16` e refuzat „nu cu faza pe bucati”, iar faza 1 are doar 128 de poziții) și nici alt pachet pe disc (ar rescrie S230).
-   - **Pentru B (sigur):** pe `ca2d946` mărirea în OS + faza pe bucăți = refuz, deci B pe ferestrele S230 merge doar pe drumul W.
-1. **Rândul `--nefinit-unde` (`be9219b`)** (DP-DISEARA §4): nu scrie niciun punct și niciun model (`ckpt_at` cere `!nf_where`, r. 18455; singurul loc de scriere e r. 20226). **Sigur**, urmărit de două ori. Dovada: rândul `puncte de control scrise in aceasta rulare: 0` + sha256 din `antrenare punct-513` înainte și după.
-2. Rămân valabile: `PUNCT-88000.md` (răspunsul despre punct), `PAZA-NAN.md`, `NOAPTEA-B.md`, `NOAPTEA-A2.md`, `VERIFICA-NOAPTE.md`, `PARITATE-8.md`, `M1-BLOCAT.md`, `B-PORNIRE.md`, `PREDICTIE-MEMORIA.md`.
+## Rundele 1–5 gata; notele de la 16:22 până la 18:44 gata. Nota 19:04 (C-213 U6): unealta e predată.
+0. **`citeste-raport` (C-213 U6), în `echipa-25/e25-revizie-motor/gata/economie/`:** `citeste_raport.py` (Python 3, doar biblioteca standard; doar citește și tipărește), `README.md`, `teste/teste.py` (17 verificări pe un hub inventat, toate trec), `PREDICTIE.md` (scrisă înainte), `PROBA.md` + `PROBA-IESIRE.md` (proba pe rapoartele de azi).
+   - Proba: 1801 / 1804 / 1807 / 1809 → patru `NU A RULAT`, motivul cuvânt cu cuvânt; 1526 și 1624 → NaN la 90290, pierderea 2.7153902; REIAU din 77139 / 88000. **La fel ca citirea centrului.**
+   - **Limita:** sha256 al punctului e doar în raportul listei (`antrenare punct-513`). Pentru DP, `raport-20261224-1759.txt` e pe stick, nu în hub, deci unealta scrie „nedovedit”, nu „la fel”. Cu `--lista <raport>` compară (testul „la fel” / „DIFERIT” trece pe hub-ul inventat).
+1. **M-1 (18:41, `cand-834a`) și `--nefinit-unde`:** rapoartele **nu sunt încă** în `rezultate/os-automat/2026-12-24/` (19:40). Rămân primele la pornirea următoare: M-1 față de `M1-BLOCAT.md` (ceasul de perete față de timpul plăcii, cum ajunge proba la 5 minute în loc de 30); `--nefinit-unde`: `locate` față de `PAZA-NAN.md` (P3 / P5). Unealta nouă le scoate cifrele într-o secundă.
+2. Rămân valabile: `DP-DISEARA.md`, `PUNCT-88000.md`, `PAZA-NAN.md`, `NOAPTEA-B.md`, `NOAPTEA-A2.md`, `VERIFICA-NOAPTE.md`, `PARITATE-8.md`, `M1-BLOCAT.md`, `B-PORNIRE.md`.
 
-PREDARE → centru: `DP-DISEARA.md` §2 (cele 4 rânduri DP refăcute, fără `--ferestre-pachet`) și §4 (proba `--nefinit-unde` nu atinge punctul). Se verifică pe rândurile din raport citate acolo.
-PREDARE → cyber-universe (prin centru): `DP-DISEARA.md` §1–2: cererea DP de pe `ca2d946` / `8890844` presupune un pachet fără bucăți; cu S230 pe disc trebuie scoase ferestrele (sau OS-ul primește o cale pentru ferestre K = 4 fără faza pe bucăți).
-PREDARE → kronos (prin centru): `PAZA-NAN.md` § 2 și § 4 (neschimbat).
+PREDARE → centru: `echipa-25/e25-revizie-motor/gata/economie/` (`citeste-raport`, U6). Se verifică așa: `python3 …/teste/teste.py` (17 TRECE) și comanda din `PROBA.md`, care trebuie să dea `PROBA-IESIRE.md`. Pentru „punct la fel / DIFERIT” trebuie dat raportul listei (`--lista`).
 
 ## Ce urmează
-- Citirea rândurilor DP refăcute, a probei `--nefinit-unde` și a probei S / 2, când apar, față de predicții (`DP-DISEARA.md` §3, `PAZA-NAN.md` §3).
-- M-1 / M-2 (`fa2e17d`): memoria lui 16 × 768 din cifre MĂSURATE. `NOAPTEA-B.md` la zi la o pază NaN.
+- Citirea rapoartelor M-1 și `--nefinit-unde`, când apar (cu `citeste-raport` întâi, apoi citirea de cod).
+- Dacă centrul vrea: numerele de rând în pagina uneltei (unde e fiecare cifră), ca la citirea cu mâna.
 
 ## Blocaje: niciunul.

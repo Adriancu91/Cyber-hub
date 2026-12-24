@@ -1,0 +1,8 @@
+== bucla automata: raport Cyber Universe OS ==
+pornit: 2099-12-31 03:00:00
+
+== [1/1] test-placa --ram-vram --stare-ram ==
+in lucru (inceput): test-placa --ram-vram --stare-ram (de la 2099-12-31 03:00:01; randurile)
+
+== INTRERUPT ==
+rularea nu a terminat (inventat)

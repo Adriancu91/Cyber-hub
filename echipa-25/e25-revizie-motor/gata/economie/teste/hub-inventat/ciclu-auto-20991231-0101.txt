@@ -1,0 +1,10 @@
+== test pe placa din lista automata (P6-96, C-143): raport Cyber Universe OS ==
+ora: 2099-12-31 01:01:00
+in lucru: test-placa --baza --pasi-513 20 --mareste-16
+(descriere: aici NU A RULAT apare doar in text de ajutor si trebuie sarit)
+kronos: lant: gpu0: kronos --gpu: antrenare #513: marit (--mareste-16, P6-601): 12 -> 16 straturi x E 768
+kronos: lant: gpu0: kronos --gpu: antrenare #513 pe placa (arena in VRAM): pasul 1: pierderea 9.7000, norma gradientului 3.1, rata 1e-5
+kronos: lant: gpu0: kronos --gpu: antrenare #513 pe placa (arena in VRAM): pasul 20: pierderea 8.5000, norma gradientului 1.2, rata 1e-5
+kronos: lant: gpu0: kronos --gpu: antrenare #513 pe placa (arena in VRAM): timpul pe pas (median, 20 pasi): placa 360000 us = 34000 simboluri/s la antrenare (lot 3 x 512); pasul intreg 361000 us = 33900 simboluri/s
+REZULTAT TEST PLACA: kronos: lant: gpu0: rezultat lant: toti pasii au trecut; antrenare #513 pe placa (arena in VRAM): TRECE (inventat)
+-- gata in 600000 ms

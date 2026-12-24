@@ -1,0 +1,11 @@
+== test pe placa din lista automata (P6-96, C-143): raport Cyber Universe OS ==
+ora: 2099-12-31 02:02:00
+in lucru: test-placa --baza --pasi-513 170000 --punct-513 4000 --nefinit-unde
+kronos: lant: gpu0: kronos --gpu: antrenare #513 pe placa (arena in VRAM): punctele de control (--punct-513 4000, P6-426): REIAU de la punctul din /disk/x/punct.ck (dupa pasul 100 din 170000, pierderea 3.0)
+kronos: lant: gpu0: kronos --gpu: antrenare #513 pe placa (arena in VRAM): pasul 150: pierderea 3.1, norma gradientului 0.4, rata 6e-4
+kronos: lant: gpu0: kronos --gpu: antrenare #513 pe placa (arena in VRAM): pasul intreg pe pasii 2..60: media 273000 us, mediana 272000 us, cel mai scurt 1 us, cel mai lung 2 us (media = timpul real pe pas)
+kronos: lant: gpu0: kronos --gpu: antrenare #513: unde e primul nefinit (--nefinit-unde, pasul 160; g citite in 900 ms): blocks.11.attn (inventat)
+kronos: lant: gpu0: kronos --gpu: antrenare #513 pe placa (arena in VRAM): pasul 160: pierderea 3.25 / norma gradientului NaN nu e un numar (scara S prea mare?); proba oprita, fara reincercare
+kronos: lant: gpu0: kronos --gpu: antrenare #513: --nefinit-unde: puncte de control scrise in aceasta rulare: 0 (asteptat 0; punctul de pe disc neatins, niciun model scris)
+REZULTAT TEST PLACA: antrenare #513 pe placa (arena in VRAM): NU A TERMINAT (vezi randul de mai sus)
+-- gata in 90000 ms

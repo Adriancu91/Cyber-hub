@@ -1,0 +1,25 @@
+== bucla automata: raport Cyber Universe OS ==
+lista: /usb/auto/teste.txt
+pornit: 2099-12-31 00:59:00 · ceasul de siguranta: 30 min
+
+== [1/4] antrenare punct-513 ==
+in lucru: antrenare punct-513 (de la 2099-12-31 00:59:01)
+antrenare punct-513: /disk/x/punct.ck: pasul 100 din 170000; capatul rularii: NU; pierderea la pas 3.000000; sha256 aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa (citit in 1 ms)
+-- gata in 1000 ms
+
+== [2/4] test-placa --baza --pasi-513 20 --ferestre-pachet ==
+in lucru (inceput): test-placa --baza --pasi-513 20 --ferestre-pachet (de la 2099-12-31 01:00:00; randurile)
+pe parcurs 2099-12-31 01:00:30: #513 pornit (inventat)
+kronos: lant: gpu0: kronos --gpu: antrenare #513 pe placa (arena in VRAM): --ferestre-pachet (P6-435 c): NU A RULAT: reteta inventata; nimic trimis
+-- gata in 2000 ms
+
+== [3/4] run kronos --model ultimul-513 ==
+in lucru: run kronos --model ultimul-513 (de la 2099-12-31 01:01:00)
+REFUZAT: ultimul-513: inventat (nimic nu s-a rulat)
+
+== [4/4] antrenare punct-513 ==
+in lucru: antrenare punct-513 (de la 2099-12-31 01:02:00)
+antrenare punct-513: /disk/x/punct.ck: pasul 100 din 170000; capatul rularii: NU; pierderea la pas 3.000000; sha256 bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb (citit in 1 ms)
+-- gata in 1000 ms
+
+== REZULTAT: 3 rulate, 1 refuzate, 4 s; teste pe placa pornite: 1 ==
