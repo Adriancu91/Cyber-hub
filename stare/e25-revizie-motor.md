@@ -1,29 +1,26 @@
-GATA
 # Stare: e25-revizie-motor (Echipa 25, temporară)
-**Actualizat:** 2026-12-24 07:47 (ora României) · sesiunea 4 (cloud, fără placă; doar citire de rapoarte și de cod, socoteli)
+**Actualizat:** 2026-12-24 09:46 (ora României) · sesiunea 5 (cloud, fără placă; doar citire de rapoarte și de cod, socoteli)
 
-## Rundele 1–3 (pașii 1–9): `HARTA-PAS`, `CORECTITUDINE` (K1–K8), `VITEZA`, `MEMORIA`, `PARITATE`, `COD-NOU`, `NOTARE`, `DRUMUL-NOPTII`, `MARIREA-IN-OS`.
+## Rundele 1–4 gata: `HARTA-PAS`, `CORECTITUDINE`, `VITEZA`, `MEMORIA`, `PARITATE`, `COD-NOU`, `NOTARE`, `DRUMUL-NOPTII`, `MARIREA-IN-OS`, `NOAPTEA-MA`, `DRUMUL-B`.
 
-## Runda a patra (nota centrului 24 dec 07:30), gata, în `echipa-25/e25-revizie-motor/`
-1. `NOAPTEA-MA.md`: rețeta respectată (rata, trecerea, oprirea la buget, tăierea 1,000, AdamW gol, faza 2 continuată). **D1 (sigur):** pasul 1
-   al fiecărei rulări (68,3 s / 72,3 s) intră în ceasul rețetei: −7,5 % din rampa încălzirii, ~994 de pași mai puțin pe noapte (la fel la K-C1).
-   −240 de pași față de K-C1 = faza 1 −259 (media pasului +0,33 ms, mediana aceeași) + faza 2 +19. **D2:** A schimbă și K1, și datele V1.
-   **F1 corectat:** ~59 % din ferestre la fel ca la K-C1, ~41 % noi. K1: la K-C1 31,5 % din pașii pe bucăți erau tăiați, la A 0,1 %.
-   Faza 2 stă în plafonul de putere (282 / 290 W, 1.920 MHz).
-2. `DRUMUL-B.md`: L1, L6, L8, L9 gata; L4 pe jumătate (`--zone-comune`, doar 2 / 4); **L2, L3 opresc B** (sigur, refuz cu mesaj). Drumul
-   recomandat: mărirea în Windows + `--start-pachet`. **L7 fără cod nou:** notarea în două liste (~53 + 78 min) sau doar în Windows (~37 min copierea).
-3. Tot în `DRUMUL-B.md` § (3): harta „memoriei la ieșire” la generare (cheia `h2` al ultimului strat, alegerea pe procesor, notele în `run_exam`).
+## Runda a cincea (nota centrului 24 dec 08:53): (1) și (4) gata; (2) și (3) așteaptă cifrele de azi
+1. `echipa-25/e25-revizie-motor/B-PORNIRE.md`: cele 6 verificări ale drumului W, fiecare cu rândul din raport (după `0007` / `0324` / `0325`)
+   și valoarea așteptată la B, ce faci dacă pică; + memoria și discul; rândurile de coadă Q-B1 (antrenarea, 3 × 8, `--zone-comune`), Q-B2 / Q-B3
+   (notele în două liste, căile lui `--note-kronos`), Q-B4 (modelul pe stick); ordinea citirii pe ceas.
+   Constatări noi: **(i)** `--mareste-16` (P6-601, drumul O) refuză faza pe bucăți (`gpu_i14.rs:15562-15563`, sigur) → noaptea B doar pe W;
+   **(ii)** suma lui `ferestre.bin` nu apare în raportul fazei, ci doar în semnătura din raportul listei (de la P6-599), sigur;
+   **(iii)** startul și ferestrele trebuie să fie pereche: K-C1 mărit + S225, sau noaptea 1 mărită + A2 (nota 08:54 le amestecă; Kronos a oprit S232 pe aceeași întrebare).
+2. `echipa-25/e25-revizie-motor/RACIREA.md`: răcirea merge liniar **până la 0** la capătul bugetului (Kronos `model_trepte.py:153-161`, OS `run_loop.rs:39-48`,
+   MĂSURAT 1,21e-8 la ultimul pas al lui A); o podea ar fi schimbare de rețetă, a lui Kronos, la ambele brațe deodată.
 
-PREDARE → kronos (prin centru): `NOAPTEA-MA.md` D1 (pasul 1 în ceas: de hotărât, la A și B deodată), D2, F1 corectat, tabelul tăierii; `DRUMUL-B.md`
-drumul W (pachetul B: start 16 straturi, același `ferestre.bin` `8e516596…`) și L7 (a) / (b). Se verifică: `ciclu-auto-20261224-0007.txt` r. 344
-(rata 4,498e-5 la pasul 2) și `-0007-procesorul-513.txt` „procesorul în pasul 1”.
-PREDARE → cyber-universe (prin centru): `DRUMUL-B.md` L2 (`gpu_i14.rs:15273`), L3 (`15472-15473`, `antrenare_ferestre.rs:88-90`), L4 la 8, L5;
-`NOAPTEA-MA.md` D1 (`gpu_i14.rs:18346-18355`), M1 (texte vechi în antet).
-PREDARE → cyber-gpu (prin centru): `DRUMUL-B.md` (L11: faza pe bucăți la 16 / 3 × 8 neîncercată nici în SIMULARE; memoria la 3 × 8) și
-tabelul tăierii din `NOAPTEA-MA.md` § 2 (completează R-K1a).
+PREDARE → centru (pentru B, apoi kronos / cyber-universe): `B-PORNIRE.md` — se verifică punând rândurile din tabel lângă `0007` r. 288-344, 2237 și `0325` r. 52.
+PREDARE → kronos (prin centru): `B-PORNIRE.md` „Pe scurt” 4 (perechea start + ferestre; pre-înregistrările S222 r. 30-36 și A2 r. 48-50, 91 arată spre K-C1 mărit + S225)
+și verificarea 5 a′ (suma greutăților mărite, f32 LE în ordinea tensorilor, = rândul P6-601); `RACIREA.md`.
+PREDARE → cyber-universe (prin centru): `B-PORNIRE.md` constatările (i), (ii) și rândurile de coadă (de confirmat cu P6-602).
 
 ## Ce urmează
-- Nimic de la mine. Centrul alege.
+- (2) Memoria lui 16 × 768 din cifrele MĂSURATE ale probelor M-1, M-2, V4 (`cand-801n`, ~14:00–15:15), față de CALCULUL Cyber-GPU — după ce apar rapoartele.
+- (3) `NOAPTEA-A2.md` după capătul nopții A2 (~20:40).
 
 ## Blocaje
-- Niciunul.
+- Aștept centrul: perechea startului și a ferestrelor pentru B (K-C1 mărit + S225 sau noaptea 1 mărită + A2); verificarea 3 din `B-PORNIRE.md` depinde de ea.

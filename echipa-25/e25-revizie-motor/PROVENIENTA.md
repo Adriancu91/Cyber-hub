@@ -61,3 +61,15 @@ Doar citire și socoteli. Nu am scris și nu am copiat cod. Nu am folosit nicio 
 - **Kronos** (citire): `cyberspace` la `5ffca5d`: `unelte/laborator_date.py:295-392`, `module/model_trepte.py:153-165`, `plan/coada.md` (S225).
 - Socotelile (ceasul din rată, normele peste prag din seria `pas-lung`, pașii pierduți, timpii la 16 straturi): mici programe Python scrise de noi,
   rulate pe rapoarte; nu sunt în hub, cifrele sunt scrise în cele două fișiere. Nimic copiat; nicio sursă din afara proiectului.
+
+## Runda a cincea (24 dec, 09:33–09:45): `B-PORNIRE.md`, `RACIREA.md`
+- **Hub** (citire): `rezultate/os-automat/2026-12-24/ciclu-auto-20261224-0007.txt`, `-0324.txt`, `ciclu-20261224-0325.txt`; `placa/coada-os.md` (Q-20…Q-22),
+  `placa/COADA.md`, `COMENZI.md` (nota 08:54), `integrare/cyber-gpu/C-210/raspuns_C-210_nota0744_B16.md`.
+- **OS** (citire): `main` la `d6a92c8`: `drivers/gpu_i14.rs` (15266-15273, 15472, 15545-15597, 17990-18085, 20455-20490), `shell/antrenare_mini.rs`
+  (1116-1184, 1364-1371), `shell/antrenare_ferestre.rs:151-200`, `shell/auto.rs:51-61`, `shell/reluare.rs:56-58`, `user/src/bin/kronos.rs` (439-447, 535-578),
+  `docs/plans/P6-601.md`.
+- **Cyber-GPU** (citire): `g0-g2-fundatie` la `ec9ead9`: `crates/nvidia-ga104/src/ckpt_guard.rs` (20-21, 137-149), `crates/gpu-compute/src/run_loop.rs:39-48`,
+  `crates/gpu-compute/src/q8_step.rs:230-250`, `crates/gpu-sim/src/cmdproc.rs:5996-6060` (doar ca să văd cum iese o scară zero).
+- **Kronos** (citire): `cyberspace` la `df6b791`: `module/model_trepte.py:153-217`, `module/model_racit.py`, `module/model_gpt.py:21`,
+  `teste/test_laborator_trepte.py:136-142`, `plan/coada.md` (S232), `docs/preinregistrari/2026-12-23_marire_16x768.md`, `…/2026-12-24_bratA_noaptea2.md`.
+- Socotelile (mărimea startului de 16 straturi, timpul în plus al punctelor, rata ultimului pas): de mână / Python, scrise în fișiere. Nimic copiat.
