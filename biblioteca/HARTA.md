@@ -44,6 +44,6 @@ Cele mai rare în română sunt (b), (c) și (d): acolo e munca adevărată.
 - se pot face la fel: contabil / om de afaceri (9), profesor (3–7), materiale și reciclare (6 + 10).
 
 ## De ținut minte (cinstit)
-- Un AI de top are de mii de ori mai mulți parametri decât Kronos de azi (98 de milioane). Biblioteca se construiește **înaintea** lui: cât din ea încape în model depinde de mărimea lui. De aceea treptele 1–5 sunt și cele mai mici și mai curate — sunt făcute să încapă întâi.
+- Un AI de top e de sute până la mii de ori mai mare decât Kronos de azi (98 de milioane de parametri; mărimile lor exacte nu sunt publice). Biblioteca se construiește **înaintea** lui: cât din ea încape în model depinde de mărimea lui. De aceea treptele 1–5 sunt și cele mai mici și mai curate — sunt făcute să încapă întâi.
 - La multe categorii textul liber în română e puțin; în engleză e mult. Harta arată și golurile: `ACOPERIRE.md` (treaptă × fel de text: cât avem, în MB, în română și în engleză).
 - Ce intră în antrenare hotărăște Adrian, set cu set.
