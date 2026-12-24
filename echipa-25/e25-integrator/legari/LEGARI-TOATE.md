@@ -1,0 +1,63 @@
+# Toate legările `e25-integrator`, pe o pagină — pentru sesiunea `cyber-universe`
+
+Scrisă de `e25-integrator`, 24 dec 2026 (nota centrului 16:22, (1)). **Nimic nu e aplicat în depozitul OS**; nimic de aici nu
+atinge criptarea, cheile, salutul punții / ecranului sau accesul. Tot ce e probat: SIMULARE pe procesor, în cloud (QEMU fără
+accelerare, 2 nuclee), nimic pe placă.
+
+## Cum se aplică (un singur script)
+Pe o clonă **curată** a OS-ului (`git status` gol), la `main`-ul pe care îl vreți:
+```
+bash <hub>/echipa-25/e25-integrator/legari/aplica-toate.sh <hub> <clona OS>                # tot: aplică + verifică + QEMU
+bash <hub>/echipa-25/e25-integrator/legari/aplica-toate.sh <hub> <clona OS> --fara-qemu    # fără QEMU (~5 min)
+bash <hub>/echipa-25/e25-integrator/legari/aplica-toate.sh <hub> <clona OS> --doar-aplica  # doar aplicarea (~10 s)
+```
+Scriptul: `cargo check --release` al nucleului pe bază (fără trăsături / `qemu-test` / `qemu-test,test-gpu-sim`) și numără
+avertismentele; aduce crate-ul `pachet_kronos` din hub (`pachet/aduce.sh`, commit-ul și suma din `pachet/SUMA.txt`); pentru fiecare
+legare `git apply --check`, apoi `git apply`, **în ordinea de mai jos**; din nou `cargo check` (trebuie aceleași avertismente) și
+`cargo check` al `user/`; `cargo test --release` al crate-urilor legate (pe o copie, pentru calculatorul gazdă); la capăt
+`tools/test.sh` cu scenariile de mai jos. Se oprește la prima problemă și spune unde (`PICA: …`; jurnalele în `build/aplica-toate/`).
+Nu face commit și nu urcă nimic: după `TOATE TREC` faceți voi commit-ul (unul pe legare sau unul pentru toate).
+`--cu-memoria` adaugă a unsprezecea legare (`memoria/`) — **doar după hotărârea lui Adrian**.
+
+## Ordinea și ce face fiecare
+Coloana „nucleu” = ce fișiere ale nucleului atinge legarea în afară de proba ei (`kernel/src/tests/…` și rândul `#[cfg(feature =
+"test-…")]` din `main.rs`). „Timp” = scenariile ei în `tools/test.sh` aici (fără KVM, 2 nuclee, cu construirea imaginii fiecărei trăsături; din orele jurnalelor serial), rotunjit; un scenariu comun mai multor legări (`desface`, `kronos-kgr`, `verifica-pachet`) rulează o singură dată.
+
+| # | Legarea (dosar) | Ce adaugă | Nucleu atins | Ce NU atinge | Testul | Timp |
+|---|---|---|---|---|---|---|
+| 0 | `pachet/aduce.sh` | crate-ul `pachet_kronos` (e25-pachete, commit `3a3d9249d`) în `pachet_kronos/` | — | — | suma crate-ului | 5 s |
+| 1 | `pachet/` | `antrenare pachet-refa <dosar> <harta.json>`: ferestrele pachetului trase din nou, fără Python | `shell/antrenare_pachet_refa.rs` (nou), `shell/mod.rs` | `antrenare pachet`, `copiaza-pachet`, antrenarea | `antrenare-pachet-refa`, `antrenare-pachet` | ~6 min |
+| 2 | `telecomanda/cec3/` | codorul `CEC3` lângă `CEC2`, ales la salut (`salut 1 cec3`) | `net/telecomanda.rs`, `net/telecomanda_cadre.rs` (nou), `net/mod.rs`, `main.rs` (proba) | salutul, cheia, criptarea, `CEC2`, parola unică | `telecomanda-cec3`, `telecomanda`, `telecomanda-fereastra`, `telecomanda-releu`, `telecomanda-reporneste` | ~12 min (toate 5) |
+| 3 | `telecomanda/intrari/` | mouse, taste, text de la distanță (`m` / `k` / `t` / `sus`), doar cu control | `net/telecomanda*.rs`, `net/telecomanda_intrari.rs` (nou), `ui/mod.rs`, `ui/server.rs`, `main.rs` (proba) | parola, cine are control, criptarea, rândurile vechi | `telecomanda-intrari` | ~5 min |
+| 4 | `telecomanda/schimb/` | text copiat și fișiere în ambele sensuri | `net/telecomanda.rs`, `net/telecomanda_schimb.rs` (nou), `net/telecomanda_intrari.rs` (1 rând), `main.rs` (proba) | `copiaza` / `lipeste` / `primeste` de azi, regula numelor-cheie | `telecomanda-schimb` | ~5 min |
+| 5 | `note-ec1/` | `run kronos … --note-ec1 <dosar>`: notele EC-1 (N1–N5, raportul, cele 20) ca unealta Kronos | `main.rs` (proba) | motorul, tokenizerul, `--examen`, antrenarea | `kronos-note-ec1`, `kronos-kgr` | ~12 min |
+| 6 | `desfacere/` | `run desface …`: examenele desfăcute fără Python, la octet | `main.rs` (proba) | `kronos`, lista albă a modului automat | `desface`, `lansator` | ~4 min |
+| 7 | `verifica-pachet/` | `antrenare verifica-pachet [nume\|dosar] …`: e bun pachetul pentru o noapte? | `shell/antrenare_verifica_pachet.rs` (nou), `shell/mod.rs` | `antrenare pachet`, `copiaza-pachet`, lista albă | `verifica-pachet` | ~2 min |
+| 8 | `note-r4/` | `run note-r4 noteaza\|scurgeri …`: nota R4 fără Python (și .parquet) | `main.rs` (proba) | `kronos`, `desface`, lista albă | `note-r4` | ~2 min |
+| 9 | `desface-parquet/` | `run desface context … --parquet <fișier>`: C2 / C3 direct din parquet | `main.rs` (proba) | crate-ul `desface_examene`, `pagina`, mesajele vechi ale lui `desface` | `desface-parquet`, `desface` | ~4 min |
+| 10 | `aduna-pachet/` | `antrenare aduna-pachet <vechi> <nou> <iesire> …`: pachetul nopții din dosarul vechi + cele 3 fișiere ale lui Kronos; și `verifica-pachet` la zi (opțiunile noi, `ATENTIE`) | `shell/antrenare_aduna_pachet.rs` (nou), `shell/antrenare_verifica_pachet.rs`, `shell/mod.rs` | `copiaza-pachet` (dosarul nopții e refuzat ca ieșire), antrenarea, lista albă | `aduna-pachet`, `verifica-pachet` | ~6 min |
+| 11 | `memoria/` **(NELEGAT)** | `run kronos … --memoria <tabel>`: amestecul `numarari` la alegerea greedy, oprit implicit | `main.rs` (proba) | `kgr.rs`, antrenarea, notele, `--gpu` | `kronos-memoria`, `kronos-kgr`, `kronos-note-ec1` | ~15 min |
+
+**În total, fără `memoria`:** 10 legări, 17 scenarii QEMU; aici ~65 de minute plus ~5 minute de `cargo check` / teste de crate (`--fara-qemu` singur: 104 s, cu construirea dinainte). Pe TUF / cu KVM: mai repede. **Legările 7 și 10 merg împreună** cu crate-ul din `pachet/SUMA.txt`: `verifica-pachet` singur, cu crate-ul nou, își refuză pachetul de probă (amestecul cu spații, regula nouă `comanda_os`); a zecea îl aduce la zi.
+Niciuna nu schimbă `kernel/src/` fără proba ei, în afară de: consola (`shell/`: legările 1, 7, 10, doar comenzi noi, citire de
+fișiere și scriere doar în dosarul cerut la 10) și Telecomanda (`net/telecomanda*`, `ui/`: legările 2–4, toate după `salut 1 cec3`;
+o pagină veche merge exact ca azi). Avertismentele nucleului: **44 / 116 / 108**, ca baza, cu toate legările.
+
+## Ce a ieșit aici (24 dec, baza `8b2923cc`)
+| Proba | Rezultat |
+|---|---|
+| `aplica-toate.sh … --fara-qemu` pe o clonă curată (10 legări) | **`TOATE TREC`**: 10 / 10 `git apply --check` + `git apply`; avertismente 44 / 116 / 108 = baza; `user/` 0 erori; teste: `codec` 9, `intrari` 8, `schimb` 8, `note_r4` 2 trec (0 pică); 104 s |
+| aceeași copie față de cea probată în QEMU (mai jos) | aceleași fișiere, la octet (`diff -r`, fără `build/` și `Cargo.lock`) |
+| `aplica-toate.sh` întreg (cu QEMU), primele 9 legări + crate-ul nou | 15 scenarii **trec**: `telecomanda`, `telecomanda-cec3`, `-schimb`, `-reporneste`, `-releu`, `-fereastra`, `lansator`, `desface`, `desface-parquet`, `note-r4` (40 / 40 = Python), `kronos-kgr` (118), `kronos-note-ec1` (= unealta Kronos, N1 ≤ 2,46e-7), `antrenare-pachet`, `antrenare-pachet-refa`, `telecomanda-intrari`* |
+| \* `telecomanda-intrari` | a picat o dată cât rulam **două** QEMU-uri deodată (clientul a tăcut 30 s, sesiunea s-a închis: întârziere, nu cod); rulat din nou singur: **trece** |
+| `verifica-pachet` vechi cu crate-ul nou (fără a zecea) | pică, cum am scris înainte în `aduna-pachet/PREDICTIE.md`: `OS-ul ar refuza comanda_windows: cuvantul "wiki=0.1,web=0.1,…"` — de aceea 7 + 10 împreună |
+| cu a zecea (`aduna-pachet`): `verifica-pachet`, `aduna-pachet` | **trec** (23 + 23 de verificări, `after-aduna-pachet` OK); rândurile = programul Linux (`aduna-pachet/CITESTE.md`) |
+| toate 11 (cu `memoria`) | se aplică; `cargo check`: 0 erori, 44 / 116 / 108; `user/` 0 erori (QEMU `kronos-memoria` rulat la 15:58 pe `4022d32b`, nu din nou acum) |
+
+## Ce rămâne pentru sesiunea OS / Laborator (din `CITESTE.md` al fiecăreia)
+- Lista albă a modului automat: niciuna nu o atinge (`run desface`, `run note-r4` intră odată cu scenariul lanțului întreg — hotărârea
+  centrului 13:32; `antrenare verifica-pachet` / `aduna-pachet` — de hotărât, dacă le vreți într-un `teste.txt`).
+- Pe workstation, înainte de noaptea B: `antrenare aduna-pachet …` pe dosarele adevărate, apoi `antrenare verifica-pachet <nume> --minute 304
+  --forma 16x768` (vezi `aduna-pachet/CITESTE.md`).
+- Scenariile noi nu sunt în `tests/durate-ci.txt`.
+- Imaginea `tests/screens/telecomanda-fereastra.png` o rescrie `tools/test.sh`; scriptul o pune la loc (nu e a legărilor).

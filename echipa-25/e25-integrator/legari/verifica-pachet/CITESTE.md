@@ -10,6 +10,9 @@ git apply <hub>/echipa-25/e25-integrator/legari/verifica-pachet/legare.diff
 - **`pachet/SUMA.txt` e adus la zi (24 dec, 14:05):** commit-ul hub-ului **`52e381e5f`** (suma `ff2a2d8e…`), ultimul al crate-ului (`e25-pachete` e GATA); el are
   `pachet_kronos::noapte`. Cu el, `antrenare-pachet-refa` și `antrenare-pachet` (ce era) rulate din nou în QEMU: trec.
 
+**De la 24 dec 17:40:** legarea `../aduna-pachet/` (a zecea) aduce comanda la zi cu crate-ul nou (`--start`, `--ferestre`, `--pasi`,
+`--vocabular`, rândurile `ATENTIE`, vocabularul plăcii implicit) și reface pachetele de probă; vezi `../aduna-pachet/CITESTE.md`.
+
 ## Comanda
 `antrenare verifica-pachet [nume | dosar] [--minute M] [--forma LxE]` — doar citire, pe procesor:
 - fără argument: `/disk/antrenare/pachet` (pachetul pe care îl citește noaptea, unde îl pune `copiaza-pachet`);

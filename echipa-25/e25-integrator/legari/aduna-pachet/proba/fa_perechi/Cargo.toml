@@ -1,0 +1,11 @@
+[package]
+name = "fa_perechi"
+version = "0.1.0"
+edition = "2021"
+publish = false
+description = "Face perechile de proba ale scenariului aduna-pachet (un dosar vechi, dosare noi bune si stricate, pachetul intreg asteptat)"
+
+[dependencies]
+pachet_kronos = { path = "../../../../../e25-pachete/pachet_kronos" }
+
+[workspace]

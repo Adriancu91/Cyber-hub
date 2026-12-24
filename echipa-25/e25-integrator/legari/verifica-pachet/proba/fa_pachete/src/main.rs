@@ -90,6 +90,11 @@ fn read_json(p: &Path) -> Json {
 /// The recipe moved to another model shape (and lot), as the tool would have written it.
 fn small_recipe(j: &mut Json, l: i64, h: i64, e: i64) {
     let mut a = j.cheie("argumente").unwrap().clone();
+    // the probe's mix is written "en=0.4, wiki=..." (with spaces): the command glued with spaces would have a word the OS
+    // does not know (`noapte::comanda_os` refuses it since the crate of 24 Dec 13:33), so the spaces go
+    if let Some(t) = a.cheie("amestec").and_then(|x| x.ca_text()).map(|t| t.replace(' ', "")) {
+        a.pune("amestec", Json::Text(t));
+    }
     a.pune("straturi", Json::Int(l));
     a.pune("capete", Json::Int(h));
     a.pune("n_emb", Json::Int(e));

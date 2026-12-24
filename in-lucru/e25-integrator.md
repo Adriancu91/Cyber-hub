@@ -1,1 +1,1 @@
-ocupat · început 2026-12-24 16:57 · sarcina: runda 16:22 — LEGARI-TOATE.md + scriptul, apoi aduna-pachet · estimat gata: 18:45
+liber · terminat 2026-12-24 18:14 · următorul pas: runda 16:22 (3) run note-examene, apoi run construieste-r4 --dest D

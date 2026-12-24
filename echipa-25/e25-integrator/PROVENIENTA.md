@@ -17,3 +17,7 @@ Fișierul FineWeb-2 adevărat (ODC-By 1.0, `examene/context/MANIFEST_SURSE.json`
 `memoria` (runda nouă, (4), pregătită, nelegată): `user/numarari/` = crate-ul `echipa-25/e25-memoria/numarari` (hub `a3d09e1ed`), neschimbat;
 `user/src/kronos_memoria.rs` scris de noi (softmax cu `mate::exp` al OS-ului, amestecul = `numarari::amesteca`, regula din `e25-memoria/cod/simG_gen.py`).
 Tabelele de probă: făcute de `legari/memoria/proba/fa_tabele` cu același crate, din simboluri inventate. Nicio sursă din afara proiectului.
+`aduna-pachet` (runda 16:22, (2)): `kernel/src/shell/antrenare_aduna_pachet.rs` scris de noi după FORMAT.md §37 și programul `aduna_pachet` al
+`e25-pachete` (citit ca idee, nu tradus); judecata = `pachet_kronos::aduna` + `noapte` (hub `3a3d9249d`), neschimbate. Datele de probă: făcute de
+`legari/aduna-pachet/proba/fa_perechi` (codul nostru din `verifica-pachet/proba/fa_pachete`, refolosit) din `pachet_kronos/tests/aur/a2/jumatate`.
+`aplica-toate.sh` și `LEGARI-TOATE.md`: scrise de noi. Nicio sursă din afara proiectului.

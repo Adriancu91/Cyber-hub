@@ -14,6 +14,8 @@ git apply <hub>/echipa-25/e25-integrator/legari/pachet/legare.diff
 - **Se aplică și pe `main` la `4022d32b`**, cu toate celelalte legări.
 - **Adus la zi din nou la 14:05, 24 dec:** `SUMA.txt` = commit-ul **`52e381e5f`** (suma `ff2a2d8e…`), ultimul al crate-ului (`e25-pachete` e GATA), pentru `pachet_kronos::noapte`
   (legarea `../verifica-pachet/`). `legare.diff` e neschimbată; cu crate-ul acesta `antrenare-pachet-refa` și `antrenare-pachet` rulate din nou în QEMU: trec.
+- **Adus la zi a treia oară, 24 dec 17:40 (legarea `aduna-pachet`):** `SUMA.txt` = commit-ul **`3a3d9249d`** (suma `86ec16de…`), runda 14 a
+  `e25-pachete` (`aduna`, `zstd`, parquet DELTA / GZIP, `verifica_noapte` la zi). Toate legările trec cu el (`../LEGARI-TOATE.md`).
 
 ## Ce schimbă
 | Fișier | Ce |
