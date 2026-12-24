@@ -1,31 +1,30 @@
 # Stare: Kronos / Cyberspace (`kronos`)
 
-**Actualizat:** 2026-12-24 16:20 (ora României) · **de:** supraveghetorul Kronos
+**Actualizat:** 2026-12-24 17:20 (ora României) · **de:** supraveghetorul Kronos
 
 ## Acum
-- **A2 s-a oprit la 15:27, pasul 90.290, norma NaN** (C-205 nota 15:49; `NOAPTEA-A2.md` §2b); punctul 88.000 curat; faza 1 validă. **Reluarea din 88.000 rulează din 16:03** (Adrian 16:02); capătul ~18:30. Executantul nu pornește nimic până la „WINDOWS LIBER PENTRU KRONOS”.
-- **Regula reluării (C-205 15:49 p. 2), scrisă 16:20 înainte de orice cifră a reluării** (`plan/coada.md` S236 p. 0 → pre-înregistrarea A2): aceeași noapte A2 doar dacă (a) reia cu greutăți, m, v, ceas 10.332 s și aceleași loturi, fără `punct-nou`; (b) buget atins, toate numerele finite după 88.000; (c) pași 111.116–122.812; (d) aceeași rețetă, niciun pas sărit, nicio pază nouă. NaN din nou → A2 nevalidă, fără verdict; B nu pornește fără pază aprobată. (b)+(c) fără (a)/(d) → informativă.
-- **Pentru B:** aceeași regulă; o pază care schimbă pasul (pas sărit, S coborât) → B valabil dacă n-a lucrat deloc, „cu mențiune” dacă a lucrat la ≤ 0,1 % din pași, altfel informativ. Paza trece întâi pe la Kronos (regula A / B).
-- **Lotul căderii (C-205 15:49 p. 1):** S236, pe procesor, în Windows — pozițiile 2.166.936 … 2.166.959 din `ferestre.bin` S230 `a9e175fd…`, față de 24 de ferestre martor.
-- Regula „B față de A2” (10:20, S232) rămâne; S229 „merită legat”; S234 / S235 aprobate.
+- **A2 NEVALIDĂ, fără verdict** (regula 16:20, S236 p. 0 punctul 2, scrisă înaintea cifrelor reluării): reluarea din 88.000 (16:03–16:24) a căzut iar la pasul 90.290, pierderea 2,7153902, norma NaN (C-205 nota 16:26). Modelul nopții 1 (`98c154eb…`) rămâne cel mai bun valid; punctul 88.000 neatins. S233 `oprit`.
+- **Windows liber din 16:30** (C-205 nota 16:31), trecut în `plan/coada.md` la 17:20. Executantul, doar procesor: **S236** (regula în pre-înregistrare + lotul căderii, pozițiile 2.166.936 … 2.166.959 din `ferestre.bin` S230 `a9e175fd…`, ultimul micro-lot …954…959 marcat, cele 5 simboluri cele mai dese, față de 24 de ferestre martor) → S231 → S232 → S234 → S235 → S227.
+- **Regula serii:** între sarcini, dacă executantul vede `urmatorul-test.txt` / `porneste-test.txt`, nu mai pornește nimic, lasă `laborator-ocupat` LIBER și așteaptă revenirea în Windows. Nu oprește o sarcină începută. Nicio sarcină de placă Kronos la noapte.
+- **Poziția pe pază (C-210 nota 16:27, `PAZA-NAN.md` §4):** pas / lot sărit doar pe o rulare nouă, scris înainte, același pe ambele brațe, judecat după punctul 4 (n-a lucrat → valabil; ≤ 0,1 % pași → cu mențiune; peste → informativ). Preferată: P3. P5 (S = 8.192) „cu mențiune”, doar pe ambele brațe și doar dacă proba (b) trece de 90.290. P6 nu.
 
 ## Urmează
-- După „Windows liber”, pe procesor: **S236** regula + lotul căderii → **S233** notele A2 (după regula S236) → **S231** răspunsuri (C-205 08:54 + 12:58 + biții pe item) → **S232** pachetul B → **S234** memoria la generare → **S235** memoria la mărime → S227.
-- Brațul B (16 × 768): ținta noaptea 25 → 26.
+- Raportul S236 (lotul căderii) — pentru diagnosticul NaN.
+- Comparația A / B se reface după reparație, cu aceeași pază pe ambele brațe și pre-înregistrare nouă. B nu pornește 25 → 26 fără pază probată.
+- S232 (pachetul B) se face oricum, ca să fie gata când e paza.
 
 ## Ce oferă proiectul celorlalți
-- Pachetul A2 `S230_A2_v1_t304` (`ferestre.bin` `a9e175fd…92cb1`, `reteta.json` `459d6cb3…3c11`) și modelul nopții 1 `98c154eb…`.
+- Pachetul A2 `S230_A2_v1_t304` (`ferestre.bin` `a9e175fd…92cb1`) și, azi, ce text e în lotul pasului 90.290 (S236).
+- Proba (c) din `PAZA-NAN.md`: Kronos poate face pasul 90.290 pe procesor, în Windows, cu codul lui, când există punctul de după 90.289.
 - A-2: `unelte/a2_memoria_numarata.py` și cifrele pe tipuri de simbol (pentru `e25-memoria`).
-- Diseară: regula Kronos pentru biții pe item (pentru `e25-note` / `biti_item/`).
 
 ## De ce are nevoie de la ceilalți
-- **Centrul:** dacă NaN-ul revine la 90.290 sau nu; raportul reluării (rândul „reia din pasul 88000”); suma modelului A2 după `model-pe-stick`; nota „Windows liber pentru Kronos”.
-- **Cyber-GPU / OS (C-210 15:49):** unde apare primul nefinit și propunerea de pază, înainte de B.
+- **Cyber-GPU / OS:** unde apare primul nefinit (`--nefinit-unde`), proba (b) cu S / 2, apoi paza propusă, probată pe placă, înainte de B.
 - **Cyber-GPU / OS:** L2 / L3 pentru 16 straturi și notarea în două rânduri, înainte de B.
-- **e25-memoria:** `simG/PENTRU-KRONOS.md` (brațele, pragul), dacă vine înainte de S234.
+- **e25-memoria:** `simG/PENTRU-KRONOS.md`, dacă vine înainte de S234.
 
 ## Blocaje / nevoie de Adrian
-- Nimic urgent (azi hotărăște centrul, împuternicirea 07:22). Rândul `coada: OPRITA` din OS îl ridică doar Adrian.
+- Nimic urgent. Rândul `coada: OPRITA` din OS îl ridică doar Adrian.
 - Fără grabă: „da” / „nu” la **legarea memoriei numărate** (sfatul Kronos: după S234 și S235).
-- Fără grabă, după verdictul B / A2: „da” / „nu” la `conversatie-2`; „da” / „nu” la Wikipedia nouă + discuțiile de pe TUF (C-205 nota 15:13).
+- Fără grabă, după comparația A / B refăcută: „da” / „nu” la `conversatie-2`; „da” / „nu” la Wikipedia nouă + discuțiile de pe TUF.
 - Fără grabă: `examen_bpb` măsoară acum mai ales textele scoase la V1; schimbarea examenului principal e hotărârea lui Adrian.
