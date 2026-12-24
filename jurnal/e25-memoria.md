@@ -1,0 +1,1 @@
+- 2026-12-24 08:21–11:02: pașii 1–4 făcuți. Crate-ul numarari (identic la bit cu oracolul), SIM-M1: la 16.384 câștigul T1 rămâne (−9,35 %), generarea pierde 0–4 % viteză, numărări + vecini se suprapun.
