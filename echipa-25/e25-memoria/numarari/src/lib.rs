@@ -13,6 +13,8 @@ extern crate alloc;
 
 mod sha256;
 pub use sha256::sha256;
+pub mod v2;
+pub use v2::{construieste2, felie, uneste, Tabel2, Taieri};
 
 use alloc::vec::Vec;
 
@@ -549,5 +551,117 @@ mod teste {
                 let _ = t.prob(&[0, 1, 2, 3], 4, 1.0);
             }
         }
+    }
+
+    // ---- v2 (SIM-T) ----
+    use crate::v2::*;
+
+    #[test]
+    fn v2_fara_taieri_e_identic_cu_v1() {
+        let v = 13;
+        for (n, sem) in [(3000usize, 5u64), (40, 2), (0, 1), (3, 1)] {
+            let s = sir(n, v as u16, sem);
+            let f1 = construieste(&s, v, 4).unwrap();
+            let t1 = Tabel::deschide_verificat(&f1).unwrap();
+            let f2 = construieste2(&s, v, 4, Taieri::NIMIC).unwrap();
+            let t2 = Tabel2::deschide_verificat(&f2).unwrap();
+            let q = sir(300, v as u16, 77);
+            let mut d2 = std::vec![0.0; v as usize];
+            for &alfa in &[0.25, 1.0, 4.0] {
+                for i in 0..q.len() {
+                    let ctx = &q[i.saturating_sub(4)..i];
+                    assert_eq!(t1.lungime(ctx), t2.lungime(ctx));
+                    t2.distributie(ctx, alfa, &mut d2);
+                    for y in 0..v as u16 {
+                        let a = t1.prob(ctx, y, alfa);
+                        assert_eq!(a.to_bits(), t2.prob(ctx, y, alfa).to_bits());
+                        assert_eq!(a.to_bits(), d2[y as usize].to_bits());
+                    }
+                }
+            }
+        }
+    }
+
+    fn toate_taierile() -> std::vec::Vec<Taieri> {
+        let mut r = std::vec::Vec::new();
+        for s in [0, 1, 2, 3, 4] {
+            for p in [0, 1, 2, 4] {
+                for t in [false, true] {
+                    r.push(Taieri { singur_de_la: s, primele: p, trepte: t });
+                }
+            }
+        }
+        r
+    }
+
+    #[test]
+    fn felii_unite_dau_acelasi_fisier() {
+        let v = 9;
+        let s = sir(2500, v as u16, 11);
+        for t in toate_taierile() {
+            let f = construieste2(&s, v, 4, t).unwrap();
+            let td = Tabel2::deschide_verificat(&f).unwrap();
+            let q = sir(200, v as u16, 3);
+            let mut dd = std::vec![0.0; v as usize];
+            for i in 0..q.len() {
+                let ctx = &q[i.saturating_sub(4)..i];
+                td.distributie(ctx, 1.0, &mut dd);
+                let sum: f64 = dd.iter().sum();
+                assert!((sum - 1.0).abs() < 1e-12);
+                for y in 0..v as u16 {
+                    assert_eq!(td.prob(ctx, y, 1.0).to_bits(), dd[y as usize].to_bits());
+                }
+            }
+            for taieturi in [std::vec![0, 2500], std::vec![0, 1, 2, 3, 700, 701, 2500], std::vec![0, 1250, 2500], std::vec![0, 0, 999, 2500, 2500]] {
+                let fl: std::vec::Vec<std::vec::Vec<u8>> =
+                    taieturi.windows(2).map(|w| felie(&s, w[0], w[1], v, 4).unwrap()).collect();
+                let mut surse: std::vec::Vec<&[u8]> = fl.iter().map(|x| x.as_slice()).collect();
+                assert_eq!(uneste(&mut surse, t).unwrap(), f);
+            }
+            for k in 1..4 {
+                let fk = construieste2(&s, v, k, t).unwrap();
+                Tabel2::deschide_verificat(&fk).unwrap();
+                let fl = [felie(&s, 0, 1000, v, k).unwrap(), felie(&s, 1000, 2500, v, k).unwrap()];
+                let mut surse: std::vec::Vec<&[u8]> = fl.iter().map(|x| x.as_slice()).collect();
+                assert_eq!(uneste(&mut surse, t).unwrap(), fk);
+            }
+        }
+    }
+
+    #[test]
+    fn treptele() {
+        for n in 1..=16u32 {
+            assert_eq!(TREPTE[cod_treapta(n) as usize], n);
+        }
+        for c in 1..256 {
+            assert!(TREPTE[c] > TREPTE[c - 1]);
+        }
+        let mut prec = 0;
+        for n in 1..200_000u32 {
+            let c = cod_treapta(n);
+            assert!(c >= prec);
+            prec = c;
+            let x = TREPTE[c as usize];
+            let e = if x > n { x - n } else { n - x };
+            assert!(e as f64 <= 0.04 * n as f64 + 0.5, "{} {}", n, x);
+        }
+    }
+
+    #[test]
+    fn v2_stricat_e_refuzat() {
+        let s = sir(800, 9, 4);
+        let f = construieste2(&s, 9, 4, Taieri { singur_de_la: 3, primele: 2, trepte: true }).unwrap();
+        assert!(Tabel2::deschide_verificat(&f).is_ok());
+        let mut g = f.clone();
+        let o = g.len() - 20;
+        g[o] ^= 1;
+        assert!(Tabel2::deschide_verificat(&g).is_err());
+        assert_eq!(Tabel2::deschide(&f[..f.len() - 8]).unwrap_err(), Eroare::Lungime);
+        let mut h = f.clone();
+        h[3] = b'X';
+        assert_eq!(Tabel2::deschide(&h).unwrap_err(), Eroare::Semnatura);
+        let fl = [felie(&s, 0, 400, 9, 4).unwrap(), felie(&s, 401, 800, 9, 4).unwrap()];
+        let mut surse: std::vec::Vec<&[u8]> = fl.iter().map(|x| x.as_slice()).collect();
+        assert!(uneste(&mut surse, Taieri::NIMIC).is_err());
     }
 }
