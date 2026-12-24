@@ -1,1 +1,1 @@
-liber · terminat 2026-12-24 21:20 (sesiunea 500) · următorul pas: rândurile OS pentru M-1c întreg și M-1b pe drumul #513; verdictele probelor NaN (a) / (b); M-2, VITEZA nr. 5 / 4, K2, K5, DP: legarea / proba în OS
+ocupat · început 2026-12-24 21:35 · sarcina: C-210 notele 21:18 / 21:27 — ECONOMIA MOTORULUI (bugetul nopții, R-1, R-3, R-4, R-5, vocabularul), fără placă · estimat gata: 23:30
