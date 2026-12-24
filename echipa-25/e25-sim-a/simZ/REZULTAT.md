@@ -1,4 +1,4 @@
-# SIM-Z · Capătul răcirii — REZULTATUL (24 dec 2026, 14:50)
+# SIM-Z · Capătul răcirii — REZULTATUL (24 dec 2026, 14:29)
 
 **SIMULARE pe procesor**, model mic 4 × 256 (4,24 mil. parametri), Wikipedia în română 24 MB, aceeași probă nevăzută și același
 vocabular ca la SIM-R / SIM-N. Predicția și pragul: `simZ/PREDICTIE.md`, în hub la 11:47, înaintea oricărei cifre. Cifrele:
