@@ -1,7 +1,7 @@
 GATA
 # e25-note — starea (2026-12-24 15:44, Europe/Bucharest)
 
-**Pasul:** runda R6 din nota centrului de la 14:40, toți cei trei pași făcuți. Înainte: pașii 1–10, , R4, R5.
+**Pasul:** runda R6 din nota centrului de la 14:40, toți cei trei pași făcuți. Înainte: pașii 1–10, `construieste.py` (examenele noi), R4, R5.
 
 ## Ce e predat și unde (`echipa-25/e25-note/`)
 - (1) `construieste_r4/` (no_std + alloc; cu `note_r4`, `pdf_text_r4` și motorul `re` al echipei, copiat din `e25-pachete`
@@ -23,9 +23,7 @@ PREDARE → e25-integrator: ordinea mea de legare pentru ce rămâne: (a) verigi
 (b) veriga 9 — `note_examene` ca `run note-examene`, la fel de simplu; (c) verigile 3 + 4 împreună — `run construieste-r4
 --dest D` (`construieste_r4` cu `cititor_propriu`; fișierele în / din dosar); (d) veriga 6 — `biti_item` lângă motor, abia
 după ce Kronos confirmă regula; apoi lanțul R4 întreg: construieste → scurgeri → biți → notă.
-
 ## Ce urmează
 - Nimic de la mine: runda e gata; rămân închis până la o notă nouă a centrului.
-
 ## Blocaje
 - Niciunul.
