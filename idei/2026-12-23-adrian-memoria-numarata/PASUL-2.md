@@ -28,3 +28,15 @@ La 6 × 384 cu T2: între −5 % și −10 % (mai puțin decât −14,4 % de la 
 
 ## Ce se aduce înapoi la centru
 Un raport ca la pasul 1: verdictul pe Q1–Q3, tabelul pe mărimi, împărțirea văzut / nevăzut, costurile, limitele, predicția centrului față de ce a ieșit.
+
+## Ce a ieșit (raportul proiectului de studii, 24 dec 07:30, adus de Adrian 07:01; întreg în `RAPORT-PASUL-2.md`)
+- **Q1 TRECE:** la 6 × 384 cu T2′, amestecul la ieșire 1,3536 față de B0 1,5848: **−14,6 %** (prag −3 %; 2 × zgomotul 0,50 %); pe textul nevăzut **−12,1 %**.
+- **Q2 TRECE:** cu λ = 0 nota e exact B0 (diferența cea mai mare pe o poziție 2,2·10⁻¹⁶).
+- **Q3:** doar cu T1 (numărat pe A) **−8,2 %** (nevăzut −6,7 %): ~56 % din câștig vine din numărarea textului pe care modelul îl citește deja.
+- **Neașteptat:** la ieșire, fără nicio antrenare, câștigul e același ca la intrare (−14,6 % față de −14,4 %), fără dependență. Brațul „λ după context” aduce doar 0,3–0,4 % — nu merită.
+- **Cazul lui Kronos (două treceri prin A, model aproape de plafon, 4 × 256, o sămânță):** T1 scade de la −9,3 % la **−4,8 %**, T2′ de la −15,9 % la **−10,4 %**. Se înjumătățește, dar rămâne peste prag.
+- **Unde ajută:** 73 % din câștig e la continuarea cuvintelor (vocabular de 4.096); Kronos are 16.384, deci acolo câștigul va fi probabil mai mic.
+- **Costul:** 900 MB în RAM, ~0,001 ms pe poziție căutarea (pe tot textul deodată; simbol cu simbol nemăsurat), zero antrenare.
+- **Predicția centrului a fost greșită a treia oară** (credeam −5…−10 %; a ieșit −14,6 %).
+- **Judecata centrului, după regula scrisă dinainte:** Q1 + Q2 trec → **ideea merge la proba pe forma lui Kronos**; hotărârea e a lui Adrian (întrebat în chat, 24 dec 07:05).
+
