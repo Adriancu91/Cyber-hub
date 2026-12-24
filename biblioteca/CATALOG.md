@@ -85,7 +85,7 @@ vine doar din Wikipedia și din cele 34 de pagini de Wikimanuale.
 | 6.2 | **Wikiversity EN**, `enwikiversity-20261201` | cursuri și lecții scrise de voluntari | a, c | en | CC BY-SA 4.0 + GFDL | arhiva 116.806.867 o. (SCRIS DE SURSĂ); Wikiversity în română nu există pe server | de verificat (calitate inegală — proba) |
 | 7.1 | **Wikisource EN**, `enwikisource-20261201` | cărți vechi în engleză, documente istorice | a | en | CC BY-SA 4.0 + GFDL; operele, mai ales domeniu public | arhiva 3.453.940.263 o. (SCRIS DE SURSĂ) — **peste 5 GB desfăcut**: aprobarea centrului (punctul 7) | de verificat |
 | 8.1 | **MDN** (documentația web: HTML, CSS, JavaScript), depozitul `mdn/content` | documentație cu exemple | a, c | en | textul **CC BY-SA 2.5**; exemplele de cod puse după 20 aug 2010 **CC0** (`LICENSE.md` din depozit, citit azi) | nemăsurat | de verificat; se ia din git, nu de pe site |
-| 8.2 | **„The Rust Programming Language”**, depozitul `rust-lang/book` | carte de programare cu exemple | a, c | en | MIT sau Apache-2.0 (`LICENSE-MIT` din depozit, citit azi) | nemăsurat | de verificat |
+| 8.2 | **„The Rust Programming Language”**, depozitul `rust-lang/book` | carte de programare cu exemple | a, c | en | MIT și Apache-2.0: depozitul are `LICENSE-MIT` și `LICENSE-APACHE` (citite azi); README-ul nu spune care se aplică — de lămurit la B7 | nemăsurat | de verificat |
 
 ## Ordinea în care le-aș aduce (treptele 1–5) și de ce
 1. **Wikipedia RO pe domenii (3.1)** și **discuțiile (2.1)** — sunt deja pe TUF: nu se descarcă nimic, doar se taie și se
