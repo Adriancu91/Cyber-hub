@@ -1799,6 +1799,59 @@ function defineShorthands() {
     ([x, y]) => { const a = listOf(x), b = listOf(y); return a.length !== b.length ? '' : a.map((p, i) => placePair(p, b[i])).join(', '); });
   const LAYER = ['background-image', 'background-position-x', 'background-position-y', 'background-size', 'background-repeat', 'background-attachment', 'background-origin', 'background-clip'];
   const CLIP_WORDS = /^(?:border-area|text)$/i;
+  // CSS Masking 1: `mask` takes layers like `background`; it also puts `mask-border` back to its first values.
+  {
+    const MASK = ['mask-image', 'mask-position', 'mask-size', 'mask-repeat', 'mask-origin', 'mask-clip', 'mask-composite', 'mask-mode'];
+    const MASK_BORDER = ['mask-border-source', 'mask-border-slice', 'mask-border-width', 'mask-border-outset', 'mask-border-repeat'];
+    const FIRST = ['none', '0% 0%', 'auto', 'repeat', 'border-box', 'border-box', 'add', 'match-source'];
+    const BOX = /^(?:border-box|padding-box|content-box|fill-box|stroke-box|view-box)$/i;
+    short('mask', [...MASK, ...MASK_BORDER], (l) => {
+      const layers = layersOf(l);
+      if (layers === null) return null;
+      const cols = MASK.map(() => []);
+      for (const parts of layers) {
+        const v = MASK.map(() => null), boxes = [];
+        for (let i = 0; i < parts.length; i++) {
+          const p = parts[i], w = lower(p);
+          if (WIDE.has(w)) return null;
+          if (v[1] === null && isPlace(p)) {
+            let e = i;
+            while (e < parts.length && e < i + 4 && parts[e] !== '/' && isPlace(parts[e])) e++;
+            const at = longhandValue('mask-position', parts.slice(i, e).join(' '));
+            if (at === null) return null;
+            v[1] = at; i = e - 1;
+            if (parts[e] === '/') { let z = longhandValue('mask-size', parts.slice(e + 1, e + 3).join(' ')), used = 2; if (z === null || parts.length < e + 3 || /^(?:cover|contain)\b|\b(?:cover|contain)$/.test(z) && z.includes(' ')) { z = longhandValue('mask-size', parts[e + 1] ?? ''); used = 1; } if (z === null) return null; v[2] = z; i = e + used; }
+            continue;
+          }
+          if (v[3] === null) { const two_ = parts[i + 1] !== undefined ? longhandValue('mask-repeat', `${p} ${parts[i + 1]}`) : null, one = longhandValue('mask-repeat', p); if (two_ !== null && one !== null) { v[3] = two_; i++; continue; } if (one !== null) { v[3] = one; continue; } }
+          if (BOX.test(p)) { boxes.push(w); if (boxes.length > 2) return null; continue; }
+          if (w === 'no-clip') { if (v[5] !== null) return null; v[5] = w; continue; }
+          const k = [0, 6, 7].find((j) => v[j] === null && longhandValue(MASK[j], p) !== null);
+          if (k === undefined || (k === 7 && w === 'auto')) return null;
+          v[k] = longhandValue(MASK[k], p);
+        }
+        if (boxes.length === 2 && v[5] !== null) return null;
+        if (boxes.length) { v[4] = boxes[0]; v[5] ??= boxes[1] ?? boxes[0]; }
+        MASK.forEach((k, j) => cols[j].push(v[j] ?? FIRST[j]));
+      }
+      return [...cols.map((c) => c.join(', ')), ...MASK_BORDER.map((k) => INITIAL.get(k))];
+    }, (v) => {
+      if (MASK_BORDER.some((k, i) => v[8 + i] !== INITIAL.get(k))) return '';
+      const cols = v.slice(0, 8).map(listOf), n = cols[0].length;
+      if (cols.some((c) => c.length !== n)) return '';
+      return cols[0].map((_, i) => {
+        const x = cols.map((c) => c[i]), out = [];
+        if (x[0] !== 'none') out.push(x[0]);
+        if (x[1] !== FIRST[1] || x[2] !== FIRST[2]) out.push(x[1]);
+        if (x[2] !== FIRST[2]) out.push(`/ ${x[2]}`);
+        if (x[3] !== FIRST[3]) out.push(x[3]);
+        if (x[4] === x[5]) { if (x[4] !== 'border-box') out.push(x[4]); } else if (x[4] === 'border-box' && x[5] === 'no-clip') out.push('no-clip'); else out.push(x[4], x[5]);
+        if (x[6] !== FIRST[6]) out.push(x[6]);
+        if (x[7] !== FIRST[7]) out.push(x[7]);
+        return out.join(' ') || 'none';
+      }).join(', ');
+    });
+  }
   short('background', [...LAYER, 'background-color'], (l) => {
     const layers = layersOf(l);
     if (layers === null) return null;
@@ -1917,12 +1970,12 @@ function defineShorthands() {
   }
 
   // Shorthands that stay one piece: what they hold is kept as it was written.
-  for (const k of 'grid grid-template mask offset scroll-timeline view-timeline position-try caret text-box rule -webkit-mask-box-image line-clamp font-palette'.split(' ')) if (!GRAMMAR.has(k)) GRAMMAR.set(k, 'any');
+  for (const k of 'grid grid-template offset scroll-timeline view-timeline position-try caret text-box rule -webkit-mask-box-image line-clamp font-palette'.split(' ')) if (!GRAMMAR.has(k)) GRAMMAR.set(k, 'any');
   for (const [name, s] of SHORTHANDS) for (const k of s.parts) { if (!IN_SHORT.has(k)) IN_SHORT.set(k, []); IN_SHORT.get(k).push(name); }
   for (const l of IN_SHORT.values()) l.sort((a, b) => SHORTHANDS.get(b).parts.length - SHORTHANDS.get(a).parts.length);
 }
 if (NEW_CSS) defineShorthands();
-const WHOLE = new Set('grid grid-template mask offset scroll-timeline view-timeline position-try animation-range caret text-box rule'.split(' '));
+const WHOLE = new Set('grid grid-template offset scroll-timeline view-timeline position-try animation-range caret text-box rule'.split(' '));
 /** All properties: what `in` and `CSS.supports` know. */
 const KNOWN_CSS = (CSS_.known ??= new Set([...GRAMMAR.keys(), ...SHORTHANDS.keys(), ...ALIASES.keys(), 'all']));
 /** The longhands in the order of `getComputedStyle`. */

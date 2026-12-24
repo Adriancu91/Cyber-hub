@@ -5,7 +5,7 @@ Comanda: `cargo run --release --example test262 -- <copia test262>` (din `naviga
 
 ## Ultima măsurătoare
 2026-12-24 · **48 954 / 48 974 = 100,0 %** · language 23 959 / 23 979 (99,9 %) · built-ins 23 909 / 23 909 (100,0 %) · annexB 1 086 / 1 086 (100,0 %)
-(100,0 % e rotunjit: 99,96 %; 0 căderi, 0 teste peste bugetul de pași; măsurată din nou întreagă în sesiunea 56, după ce corpurile funcțiilor din preludiu sunt sărite la citire; 334 s)
+(100,0 % e rotunjit: 99,96 %; 0 căderi, 0 teste peste bugetul de pași; măsurată din nou întreagă în sesiunea 57, cu motorul neschimbat; 666 s, mașina încărcată)
 (ce lipsește, 20 de teste: toate cer decoratorii `@nume`, o propunere care nu e în standard)
 Separat, nenumărat: `test/intl402/Temporal` 204 / 2 066 — cele picate cer `Intl` sau alte calendare; dintre cele care țin doar de fusuri pică unul, unde baza IANA 2026f spune altceva decât testul (`CST6CDT`).
 
@@ -148,3 +148,4 @@ Testul vechi de viteză (`--example viteza`, fixat la J4): 1 342 → ≈ 600–8
 | 2026-12-24 | N3b: B6, partea 183 (pornirea paginii: citirea textului fără copii ale numelor, cuvintele rezervate găsite după lungime, numele blocurilor făcute o dată pe program; prima pagină −10,6 % instrucțiuni) — sesiunea 54 | 48 954 / 48 974 | 100,0 % |
 | 2026-12-24 | N3b: B6, partea 184 (pornirea paginii, pasul mare: o funcție e tradusă în cod abia la primul apel, cu numele din jur ținute minte din locul unde e scrisă; prima pagină −26,5 % instrucțiuni, pe ceas 262 → 153 ms) — sesiunea 55 | 48 954 / 48 974 | 100,0 % |
 | 2026-12-24 | N3b: B6, partea 186 (pornirea paginii: corpurile funcțiilor din preludiu sunt doar sărite la citire și citite la primul apel; scripturile site-urilor, ca înainte; prima pagină −41,2 % instrucțiuni) — sesiunea 56 | 48 954 / 48 974 | 100,0 % |
+| 2026-12-24 | N3b: B6, părțile 190–198 (colțurile din CSS Borders 4, `border-image`, `shape()`, degradeurile citite și calculate, umbrele, scurtăturile `background` și `mask`); motorul neschimbat — sesiunea 57 | 48 954 / 48 974 | 100,0 % |

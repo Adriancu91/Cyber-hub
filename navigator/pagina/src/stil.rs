@@ -491,6 +491,49 @@ pub(crate) fn declarations(t: &str) -> Vec<Decl> {
                 add("font-style", style);
                 add("font-weight", weight);
             }
+            "mask" => {
+                // CSS Masking 1: layers of `image position [/ size] repeat origin clip composite mode`, in any order
+                // (the bridge has checked them); `mask-border` goes back to its first values.
+                let mut cols: [Vec<String>; 8] = Default::default();
+                for l in cut(v, ',') {
+                    // (The bridge writes the slash with spaces around it; one inside an address stays there.)
+                    let w: Vec<&str> = cut(l, ' ').into_iter().map(str::trim).filter(|w| !w.is_empty()).collect();
+                    let (mut image, mut place, mut size, mut repeat, mut boxes, mut clip, mut composite, mut mode) = (None, Vec::new(), None, Vec::new(), Vec::new(), None, None, None);
+                    let mut i = 0;
+                    while i < w.len() {
+                        let x = w[i];
+                        let lx = x.to_ascii_lowercase();
+                        match lx.as_str() {
+                            "/" => {
+                                let n = if w.get(i + 2).is_some_and(|z| z.starts_with(|c: char| c.is_ascii_digit() || c == '.') || z.eq_ignore_ascii_case("auto")) { 2 } else { 1 };
+                                size = Some(w[i + 1..(i + 1 + n).min(w.len())].join(" "));
+                                i += n;
+                            }
+                            "repeat" | "repeat-x" | "repeat-y" | "space" | "round" | "no-repeat" => repeat.push(x),
+                            "border-box" | "padding-box" | "content-box" | "fill-box" | "stroke-box" | "view-box" => boxes.push(x),
+                            "no-clip" => clip = Some(x),
+                            "add" | "subtract" | "intersect" | "exclude" => composite = Some(x),
+                            "alpha" | "luminance" | "match-source" => mode = Some(x),
+                            _ if x == "none" || x.ends_with(')') && !x.starts_with("calc(") => image = Some(x),
+                            _ => place.push(x),
+                        }
+                        i += 1;
+                    }
+                    let origin = boxes.first().copied().unwrap_or("border-box");
+                    let clip = clip.or(boxes.get(1).copied()).unwrap_or(origin);
+                    let place = if place.is_empty() { "0% 0%".to_string() } else { place.join(" ") };
+                    let row = [image.unwrap_or("none").to_string(), place, size.unwrap_or_else(|| "auto".into()), if repeat.is_empty() { "repeat".into() } else { repeat.join(" ") }, origin.to_string(), clip.to_string(), composite.unwrap_or("add").to_string(), mode.unwrap_or("match-source").to_string()];
+                    for (c, x) in cols.iter_mut().zip(row) {
+                        c.push(x);
+                    }
+                }
+                for (k, c) in ["mask-image", "mask-position", "mask-size", "mask-repeat", "mask-origin", "mask-clip", "mask-composite", "mask-mode"].iter().zip(&cols) {
+                    add(k, &c.join(", "));
+                }
+                for (k, x) in [("mask-border-source", "none"), ("mask-border-slice", "0"), ("mask-border-width", "auto"), ("mask-border-outset", "0"), ("mask-border-repeat", "stretch")] {
+                    add(k, x);
+                }
+            }
             "background" => {
                 let layers = cut(v, ',');
                 let (mut images, mut repeats, mut origins, mut clips) = (Vec::new(), Vec::new(), Vec::new(), Vec::new());
@@ -1171,7 +1214,7 @@ impl Styles {
         if matches!(property, "column-rule" | "row-rule" | "rule" | "rule-width" | "rule-style" | "rule-color" | "rule-break" | "rule-visibility-items")
             || property.contains("rule-inset") && !property.ends_with("-cap-start") && !property.ends_with("-cap-end") && !property.ends_with("-junction-start") && !property.ends_with("-junction-end")
             || corner_shorthand(property).is_some()
-            || matches!(property, "border-color" | "border-width" | "border-style")
+            || matches!(property, "border-color" | "border-width" | "border-style" | "mask")
         {
             return None;
         }

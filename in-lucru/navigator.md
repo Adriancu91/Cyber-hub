@@ -1,1 +1,1 @@
-ocupat · început 2026-12-24 10:25 · sarcina: N3b, B6 — următoarea parte (pornirea / CSS) · estimat gata: 13:10
+liber · terminat 2026-12-24 12:20 · următorul pas: N3b, B6 — colțurile logice după writing-mode, mișcarea formelor de colț, apoi citirea mai ușoară a scripturilor site-urilor (lot mare, țintă înainte)
