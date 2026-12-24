@@ -53,6 +53,13 @@
     display: flex; gap: 4px 10px; align-items: center; justify-content: center; flex-wrap: wrap; padding: 6px 12px; border-radius: 8px;
     border: 1px solid var(--linie); background: var(--panou); font-size: 14px; pointer-events: none; }
   #placa button { pointer-events: auto; }
+  /* The files kept back (step T1-e): over the lower edge of the picture until the user chooses, also with only the picture. */
+  #ramase { position: relative; height: 0; z-index: 2; }
+  #ramase div { position: absolute; bottom: 8px; left: 50%; transform: translateX(-50%); width: max-content; max-width: calc(100% - 16px);
+    display: flex; gap: 6px 10px; align-items: center; justify-content: center; flex-wrap: wrap; padding: 6px 12px; border-radius: 8px;
+    border: 1px solid var(--mediu); background: var(--panou); font-size: 14px; }
+  #ramase-text { min-width: 0; overflow-wrap: anywhere; }
+  #ramase div span:last-child { display: flex; gap: 10px; }
   /* What must be seen now, also on a phone, where the last message has no room in the bar. The script puts it over the picture. */
   #vorba { position: fixed; transform: translateX(-50%); z-index: 3; width: max-content; max-width: min(480px, calc(100% - 24px)); padding: 8px 14px;
     border-radius: 8px; border: 1px solid var(--mediu); background: var(--panou); font-size: 14px; pointer-events: none; white-space: normal; }
@@ -138,7 +145,8 @@
     .deget.legat #loc { grid-area: 1 / 1 / -1 / 2; }
     .deget.legat:not(.plin) #placa { grid-area: 1 / 1 / -1 / 2; position: relative; left: 0; transform: none; align-self: start; justify-self: center; }
     .deget.legat #comenzi { grid-area: 1 / 1 / -1 / 2; align-self: end; max-height: 100%; background: var(--fond); z-index: 1; }
-    .deget.legat #rapide { grid-area: 2 / 2; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 4px; align-content: start;
+    .deget.legat:not(.plin) #ramase { grid-area: 1 / 1 / -1 / 2; align-self: end; }
+    .deget.legat:not(.plin) #rapide { grid-area: 2 / 2; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 4px; align-content: start;
       overflow: hidden auto; padding: 4px 6px; }
     .deget.legat #rapide button { min-width: 0; padding: 2px; font-size: 13px; }
     .deget.legat #bara { grid-area: 3 / 2; gap: 4px; padding: 4px 6px; }
@@ -192,6 +200,8 @@
 </section>
 <section id="ecran" hidden>
   <div id="loc"><canvas id="panza" width="640" height="400" tabindex="0" aria-label="ecranul OS-ului"></canvas></div>
+  <div id="ramase" role="group" aria-label="fișiere rămase la rând" hidden><div><span id="ramase-text"></span>
+    <span><button id="b-porneste" class="principal">Pornește</button><button id="b-renunta">Renunță</button></span></div></div>
   <div id="placa" role="status" hidden><span id="placa-text"></span><button id="b-poza">O poză acum</button></div>
   <div id="comenzi" hidden>
     <p class="privit">Doar privești: nimic din ce faci aici nu ajunge în OS. Pe telefon, ecranul se mărește cu două degete, cu două atingeri în același loc sau din butonul „Încape”.</p>
@@ -926,8 +936,9 @@ const Ecran = (() => {
     }
 
     porneste() {
-      if (this.ses.tacuta) return; // the page is hidden: nothing new begins, it waits until somebody sees it (step T1-d)
+      if (this.ses.tacuta) return; // the page is hidden: nothing new begins (step T1-d)
       for (const j of [...this.rand]) {
+        if (j.tinut) continue;     // it waited when the page was left: only the user starts it (step T1-e)
         if ([...this.merg.values()].some((m) => m.spre === j.spre && !m.nume === !j.nume)) continue;
         this.rand.splice(this.rand.indexOf(j), 1);
         j.id = ++this.id;
@@ -982,6 +993,23 @@ const Ecran = (() => {
     // The copied texts, both ways; the files go on. First the ones that wait: else one would start when another ends.
     lasaTexte(why) {
       for (const j of [...this.rand, ...this.merg.values()]) if (!j.nume) this.lasa(j, why);
+    }
+
+    // The files kept back, and what the user chose for them: `why` = given up.
+    tinute() {
+      return this.rand.filter((j) => j.tinut);
+    }
+
+    tine() {
+      for (const j of this.rand) if (j.nume) j.tinut = true;
+    }
+
+    alege(why) {
+      for (const j of this.tinute()) {
+        if (why) this.lasa(j, why);
+        else j.tinut = false;
+      }
+      this.porneste();
     }
 
     // The files not yet at their end; the ones that still wait have no `id`.
@@ -1649,14 +1677,17 @@ if (typeof document !== "undefined") (() => {
   // Hidden, the page only keeps the session (step T1-c). What is pressed is let go by one last row, `sus`; what still waited to
   // be written or pasted is thrown away, not put off: nobody would see where it lands. From here on `tacuta` stops every
   // input, whatever asks for it.
-  // A file begun before goes on (step T1-d); `lasate` = the files that were not at their end when the page was left.
-  let rupt = "", aveaControl = false, lasate = [], intoarceri = 0;
+  // A file begun before goes on (step T1-d); `lasate` = the files that were not at their end when the page was left. The ones
+  // that waited for their turn are kept back until the user starts them (step T1-e); `plecari` = how often it was left.
+  let rupt = "", aveaControl = false, lasate = [], intoarceri = 0, plecari = 0;
   function ascunde() {
+    plecari++;
     ascunsDe = performance.now();
     ascunsCeas = Date.now();
     intoarceri++;
     const s = ses, dinainte = s && s.tacuta; // hidden again before the gate opened: what was to be said stays
     if (!dinainte) [rupt, aveaControl, lasate] = ["", control, s ? s.schimb.fisiere() : []];
+    if (s) s.schimb.tine();
     if (!s || dinainte) return;
     clearTimeout(lipire);
     lipire = 0;
@@ -1682,8 +1713,24 @@ if (typeof document !== "undefined") (() => {
     const merg = lasate.filter((j) => !j.ok && !j.why);
     return spune(lasate.filter((j) => j.ok), () => "a ajuns întreg", "au ajuns întregi") +
       spune(merg.filter((j) => j.id), (j) => "e încă în drum" + (j.marime ? ` (${facut(j)} %)` : ""), "sunt încă în drum") +
-      spune(merg.filter((j) => !j.id), () => "pornește acum", "pornesc acum") +
+      spune(merg.filter((j) => j.tinut), () => "a rămas la rând: pornește doar dacă apeși „Pornește”", "au rămas la rând: pornesc doar dacă apeși „Pornește”") +
       spune(lasate.filter((j) => j.why), (j) => `n-a ajuns (${j.why})`, "n-au ajuns (de ce, scrie la „Comenzi”)");
+  }
+
+  // The files kept back, until the user chooses.
+  function aratRamase() {
+    const care = ses ? ses.schimb.tinute() : [];
+    $("ramase").hidden = !care.length;
+    const n = care.length === 1 ? Array.from(care[0].nume) : [];
+    const t = n.length ? `„${n.length > 40 ? n.slice(0, 39).join("") + "…" : n.join("")}” a rămas la rând` : `${care.length} fișiere au rămas la rând`;
+    if ($("ramase-text").textContent !== t) $("ramase-text").textContent = t;
+  }
+  function alegeRamase(why) {
+    if (!ses || ses.tacuta) return;
+    ses.schimb.alege(why);
+    aratRamase();
+    aratDrumuri();
+    if (control) peEcran();    // the keys go back to the OS
   }
 
   // Seen again. First the page says that it was hidden, and for how long; the gate opens only after that is on the screen: the
@@ -1692,6 +1739,7 @@ if (typeof document !== "undefined") (() => {
     ascunsPana = performance.now();
     intorsCeas = Date.now();
     const s = ses, nr = ++intoarceri;
+    aratRamase();
     if (!s || !s.tacuta) return;
     if (s.stare === "sesiune" && (aveaControl || lasate.length)) {
       anunta(`pagina a stat ascunsă ${durata(catAscunsa())}` + (control ? "; în timpul acesta n-a plecat nicio tastă și niciun clic. Ai în continuare controlul" : !aveaControl ? "" :
@@ -1703,7 +1751,7 @@ if (typeof document !== "undefined") (() => {
       uita();                // what was pressed meanwhile did not go
       golesteScris();
       s.tacuta = false;
-      s.schimb.porneste();   // the files that waited
+      s.schimb.porneste();   // what was chosen from a list that had hidden the page
       if (!$("dosar").hidden) aratDosar();
       undeMerg();
       tine(cifre.intors, [ascunsPana, performance.now(), catAscunsa()]);
@@ -2806,13 +2854,17 @@ if (typeof document !== "undefined") (() => {
   async function trimiteFisier(fisier) {
     if (!poate("fisiere")) return mesaj("fișierele merg doar cu control");
     if (fisier.size > Ecran.Schimb.FISIER) return mesaj(`„${fisier.name}” e prea mare (cel mult 64 MB)`);
-    const j = { spre: true, nume: numeBun(fisier.name), fisier };
+    const j = { spre: true, nume: numeBun(fisier.name), fisier }, nr = plecari;
     try {
       j.octeti = new Uint8Array(await fisier.arrayBuffer());
     } catch (e) {
       return mesaj(`„${fisier.name}” nu se poate citi (e un dosar?)`);
     }
     if (!poate("fisiere")) return mesaj("fișierele merg doar cu control");
+    if (nr !== plecari) {      // left while the browser was still reading it
+      j.tinut = true;
+      if (ses.tacuta) lasate.push(j);
+    }
     drum(j, () => trimiteFisier(fisier));
     await cere(j);
     j.octeti = null;
@@ -2877,7 +2929,7 @@ if (typeof document !== "undefined") (() => {
       }
       if (!j.de && j.la) j.de = acum;
       const viteza = j.de && acum - j.de > 500 && !gata ? ` · ${marimea(((j.spre ? j.ajuns : j.la) * 1000) / (acum - j.de))}/s` : "";
-      const cum = j.ok ? `gata, ${marimea(j.marime)}` : j.why ? j.why : j.id && j.marime ? `${facut(j)} % din ${marimea(j.marime)}${viteza}` : "așteaptă";
+      const cum = j.ok ? `gata, ${marimea(j.marime)}` : j.why ? j.why : j.id && j.marime ? `${facut(j)} % din ${marimea(j.marime)}${viteza}` : j.tinut ? "a rămas la rând" : "așteaptă";
       const t = `${j.spre ? "↑" : "↓"} ${cum} · ${j.nume}`;
       if (li.firstChild.textContent !== t) li.firstChild.textContent = t;
     });
@@ -3223,6 +3275,9 @@ if (typeof document !== "undefined") (() => {
     setInterval(secunda, 1000);
     setInterval(masoara, 250);
     setInterval(aratDrumuri, 500);
+    setInterval(aratRamase, 500);
+    $("b-porneste").onclick = () => alegeRamase("");
+    $("b-renunta").onclick = () => alegeRamase("n-a mai pornit: ai renunțat");
     $("b-text").onclick = scrie;
     $("text").onkeydown = (e) => {
       if (e.key === "Enter") {

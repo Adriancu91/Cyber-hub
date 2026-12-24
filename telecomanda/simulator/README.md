@@ -22,6 +22,7 @@
 | `proba_t1b.py` | proba T1-b: fila ascunsă, într-o fereastră adevărată de Chromium; textul lung; ecranul care își schimbă mărimea |
 | `proba_t1c.py` | proba T1-c: fila ascunsă nu trimite nicio intrare; la întoarcere pagina o spune înainte (`repede`, `fisier`, `fereastra`); cere `--spune` în OS-ul de probă |
 | `proba_t1d.py` | proba T1-d: fișierul început se termină și cu fila ascunsă, fără control; nimic nou nu pornește (cu limitele scurtate; `fereastra` = cele 10 minute adevărate) |
+| `proba_t1e.py` | proba T1-e: fișierele rămase la rând pornesc doar când omul apasă |
 | `proba_azi.py` | proba T2-b: un OS care știe mai puțin (`--taste-azi`, `--memorie`, `--refuza`) și mărirea comodă pe telefon |
 | `proba_t5b.py` | proba T5-b: butoanele grele deoparte, modul scris mereu, trasul dincolo de margine, harta mică |
 | `src/perechi.rs`, `src/bin/patrat.rs` | aparatele și împerecherea OS-ului de probă, cu `../imperechere` (`--impereche`, `--aparate`, `--tastatura`, `--lucru`, `--grabit`); unealta care dă probelor cheile și pătratul |
@@ -42,6 +43,7 @@ python3 proba_azi.py                                             # ~1 minut
 python3 proba_t5b.py                                             # ~1 minut
 python3 proba_t1b.py                                             # ~2 minute
 python3 proba_t1d.py                                             # ~6 minute; --doar q3 pentru una singură
+python3 proba_t1e.py                                             # ~6 minute; --doar r5 pentru una singură; --poze <dosar>
 python3 proba_imperechere.py                                     # ~2 minute
 pip install zxing-cpp numpy pillow && python3 proba_patrat.py    # câteva secunde; și proba dinainte îl cere
 ./target/release/ab                                              # ~30 de secunde, cu calculatorul liber
@@ -384,3 +386,22 @@ Predicțiile: `../predictii/T1d.md`. Hotărârea centrului din `../COADA.md` (24
 **Proba probei:** pagina stricată în 6 feluri (fără poartă la rând, fără `vedere termina`, fără a doua limită, fără vorba despre fișiere, `CONTROL OPRIT` neascultat, `termina` neîntrebat); toate prinse.
 **Schimbat pe drum:** vorbele lungi de peste imagine stau mai mult de 6 s; pagina întreabă înainte să se închidă și când merge un fișier, nu doar când e control.
 **Neprobat aici:** cele 60 de minute cu cifra lor adevărată, iPhone-ul, un OS adevărat.
+
+## T1-e: fișierele rămase la rând pornesc doar la un semn al omului (24 dec 2026) — SIMULARE în cloud
+Predicțiile: `../predictii/T1e.md`. Răspunsul centrului din `../COADA.md` (24 dec, 16:45). Trei fișiere de 500 KB, legătură de 100 KiB / s.
+| Nr. | Ce | A ieșit | |
+|---|---|---|---|
+| R1 | trei fișiere alese deodată, fila ascunsă 8 s, întoarcere | ajunge doar primul; pagina spune „2 fișiere au rămas la rând”; 10 s fără nicio apăsare: 0 rânduri `pune` | DA |
+| R2 | „Pornește” | amândouă întregi, rândul dispare | DA |
+| R3 | „Renunță” | nu pleacă nimic; „Din nou” îl trimite doar pe cel apăsat | DA |
+| R4 | primul încă în drum la întoarcere | se termină; la capătul lui al doilea tot nu pornește | DA |
+| R5 | un fișier nou, ales după întoarcere sau dintr-o listă care a ascuns pagina | pornește singur; cele ținute stau pe loc | DA |
+| R6 | două fișiere luate din OS | la fel ca la trimise | DA |
+| R7 | ascunsă a doua oară; plecat și întors repede; legătura tăiată; prima limită trecută | același număr, nimic pornit; după tăiere și după limită rândul dispare, iar după limită „Din nou” trimite fișierul | DA |
+| R8 | telefon în picioare și culcat, calculator, tot ecranul | întreg pe ecran, butoane de 44 pixeli, sub vorba de sus; apăsarea nu trimite nicio intrare, apoi tastele merg iar în OS | DA, după două reparații |
+| R9 | fila ascunsă cât navigatorul încă citește fișierul | nici acesta nu pornește singur | DA |
+| V | T0-d (`--scurt`), T1–T6, T2 în fereastră adevărată, T1-b, T1-c (și în fereastră), T1-d (și cele 10 minute adevărate), T2-b, T5-b, împerecherea, decodorul | trec; C11 rămâne NU (6,3 cadre / s), știut. Probele lungi din T1-b (8, 11 și 13 minute) nu s-au rulat din nou | DA |
+
+**Ce n-a ieșit din prima:** R8 a scos la iveală o greșeală veche a paginii: pe telefonul culcat, cu control, „Tot ecranul” acoperea imaginea cu tastele (aceeași purtare și pe pagina dinainte). Reparată; proba o cere acum. A doua: rândul nou, în aceeași așezare, ieșea din ecran. Alte NU-uri au fost ale probei: căuta rândul într-o cutie de înălțime zero și credea alt nume pentru rândul unei taste.
+**Proba probei:** pagina stricată în 7 feluri (fără poartă la rând, fără ținut la ascundere, fără rândul cu butoane, „Renunță” care pornește, citirea lentă neținută, ținut și ce e ales după, tastele peste imagine); toate prinse.
+**Neprobat aici:** telefonul adevărat, mai ales lista din care se alege fișierul; un OS adevărat.

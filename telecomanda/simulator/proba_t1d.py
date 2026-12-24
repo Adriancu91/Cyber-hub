@@ -204,7 +204,8 @@ def q3(browser):
     first = c.files()
     check("Q3 ascunsa: primul ajunge, al doilea nu porneste", len(first) == 1 and first[0] in c.up and not c.begun(), (first, c.begun()))
     said, _ = c.show()
-    check("Q3 la intoarcere inainte de limita spune ce porneste acum", f"„{first[0]}” a ajuns întreg" in said and "2 fișiere pornesc acum" in said and "Ai în continuare controlul" in said, repr(said))
+    check("Q3 la intoarcere inainte de limita spune ce a ramas la rand", f"„{first[0]}” a ajuns întreg" in said and "2 fișiere au rămas la rând" in said and "Ai în continuare controlul" in said, repr(said))
+    c.page.click("#b-porneste")        # since T1-e only the user starts them
     until(c.page, "cifre.schimb.length === 3", 30)
     check("Q3 ajung toate trei", all(c.has(n, h) for n, h in c.up.items()), c.files())
     c.end()
