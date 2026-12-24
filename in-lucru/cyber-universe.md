@@ -1,1 +1,1 @@
-ocupat · început 2026-12-24 09:40 · reînnoit 2026-12-24 11:25 · sarcina: C-210 nota 08:17 / 08:54 brațul B — P6-602 opt micro-loturi (L3, L4 la 8; scenariul QEMU ține ~2,5 h), P6-603 R4-1 · estimat gata: 13:15
+liber · terminat 2026-12-24 12:30 · următorul pas: C-210 brațul B — L2 (forma din rețeta pachetului, 16 straturi, în bucla nopții) + L5 (poarta înaintea pasului 1); apoi R4-2 / Z9-1 / Z9-2 / Z7-3, wip/tuf-z7-4, rândul mare pe ecran (nota 10:34)
