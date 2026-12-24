@@ -1,1 +1,1 @@
-liber · terminat 2026-12-24 12:19 · următorul pas: după răspunsurile lui Adrian la IMPERECHERE.md §6, aprinderea împerecherii; altfel ce cer probele din QEMU
+ocupat · început 2026-12-24 12:35 · sarcina: T1-b, observațiile reviziei OS care țin de pagină (fila în fundal, textul lung, ecranul care își schimbă mărimea) · estimat gata: 14:15
