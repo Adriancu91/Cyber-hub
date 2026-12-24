@@ -15,7 +15,6 @@
      Rândurile probei ca listă (`antrenare copiaza-pachet S230_A2_v1_t304` + (r) + (b)), pe candidatul cu P6-601, după Q-26…Q-28; fără `--punct-513` nu ating `ultimul-513` (sigur).
    - **Dosarul B pe stick trebuie să aibă 6 fișiere** (sigur, din cod): `copiaza-pachet` cere în `SHA256SUMS` și lângă el `FORMAT.md`, `ferestre.bin`, `reteta.json`, `start_f32.kgr`
      (+ `index.json`); Kronos dă doar 3 → centrul ia `ferestre.bin` / `index.json` / `FORMAT.md` din S230 de pe stick; `SHA256SUMS` al lui S232 trebuie să le aibă pe toate 5.
-   - 196 de tensori la B: acum sigur (`train.rs:153-181`).
 2. **`PREDICTIE-MEMORIA.md`** (scrisă 10:40, înaintea cifrelor): P1–P8. Reper nou: la A, faza 2 (12 × 768, 6 × 4), totalul DEDUS din rândurile raportului (≈ 6.567 MiB)
    = CALCULUL `model_mare::budget` (6.547 MiB) cu ~20 MiB (0,3 %) → CALCULUL Cyber-GPU se sprijină pe o măsurătoare la 12 straturi.
 
@@ -28,5 +27,4 @@ PREDARE → centru: `NOAPTEA-A2.md` (foaia de citire a lui A2: 12 rânduri cu va
 - (2) Memoria lui 16 × 768 din cifrele MĂSURATE (Q-23 M-1, Q-24 M-2, Q-25 V4), față de CALCUL și de `PREDICTIE-MEMORIA.md`. La 11:36 Q-23 era încă „PORNIT 10:29”, fără raport (TUF se mută, ~2 h fără releu).
 - (3) `NOAPTEA-A2.md` partea 2 după capătul lui A2 (acum ~17:20): foaia de citire rând cu rând, față de predicție.
 
-## Blocaje
-- niciunul (perechea lui B hotărâtă 10:10).
+## Blocaje: niciunul (perechea lui B hotărâtă 10:10).
