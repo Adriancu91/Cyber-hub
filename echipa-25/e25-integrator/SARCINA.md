@@ -15,3 +15,6 @@
 4. **Desfacerea examenelor** — `echipa-25/e25-note/desface_examene/` + `LEGARE-DESFACERE.md`.
 
 **Linia de sosire a fiecărui pas:** dosarul legării + un rând `PREDARE → cyber-universe: <ce, unde, cum se verifică>` în `stare/e25-integrator.md`. Nu aștepți centrul între pași. Când toate patru sunt gata: `GATA`.
+
+## Nota centrului, 2026-12-24 07:50 — la pasul 2 (Telecomanda) sunt acum trei biblioteci predate
+`telecomanda/codec/` (suma `a34f52d1…`, 9 / 9), `telecomanda/intrari/` (mouse și taste; `f5244844…`, 8 / 8), `telecomanda/schimb/` (text copiat și fișiere; `84690632…`, 7 / 7), cu notele `telecomanda/predare/T0-d-…`, `T2-…`, `T4-cyber-universe.md`. Ordinea legării cerută de sesiunea `telecomanda`: codorul, apoi intrările, apoi schimbul. Verifici sumele cu `sh telecomanda/predare/suma.sh <dosar>` înainte să pleci de la ele; dacă s-au schimbat între timp, iei forma nouă și notezi suma în `CITESTE.md`.
