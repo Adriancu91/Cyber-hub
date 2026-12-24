@@ -1,0 +1,95 @@
+# Fișa „legi” — pasul B4, doar verificarea — sesiunea `biblioteca`, 24 dec 2026 (19:35–19:50)
+
+**Starea: verificat, NIMIC adus pentru raft, nimic de rulat pe TUF.** Coada cere la B4 „întâi doar verificarea: ce spune
+legea, ce permite site-ul oficial, în ce formă se pot aduna, cât e”. Răspunsul pe scurt, pentru Adrian:
+**legile în sine sunt libere, dar locul de unde s-ar lua toate (Portalul legislativ al Ministerului Justiției) a scris
+limpede, din 2026, că nu dă voie la antrenarea modelelor.** Ce rămâne liber și curat e puțin (~0,9 MB, din Wikisource).
+Întrebările pentru centru: `INTREBARI.md` Î20–Î22. Niciun text din surse în hub.
+
+## 1. Ce spune legea (Legea nr. 8/1996, republicată în 2018)
+Citită 24 dec într-o **copie neoficială** (PDF pe `ispaim.mapn.ro`, „forma actualizată valabilă la 27 februarie 2025”, cu
+legile 15/2019, 8/2020, 39/2022, 69/2022 cuprinse); pagina oficială `legislatie.just.ro/Public/DetaliiDocument/221527` a
+răspuns **520** (eroare de server) și azi → numerele de articol de mai jos sunt **DE RECITIT** pe pagina oficială.
+- **Art. 9 lit. b):** nu sunt ocrotite de dreptul de autor „textele oficiale de natură politică, legislativă,
+  administrativă, judiciară şi traducerile oficiale ale acestora”. Lit. c): simbolurile oficiale (stema, sigiliul, drapelul…).
+  Deci **textul unei legi, al unei hotărâri de guvern, al unei decizii de instanță e liber** (în România).
+- **Art. 140–143, drepturile „sui-generis” ale fabricanților bazelor de date:** cine a făcut „o investiţie substanţială”
+  într-o bază de date are dreptul să interzică „extragerea şi/sau reutilizarea” întregii baze sau a unei părți
+  însemnate; 15 ani, socotiți din nou la fiecare schimbare însemnată (art. 143). **Așa că textele sunt libere, dar
+  colecția lor, cu formele actualizate făcute de minister, poate fi ocrotită ca bază de date.**
+- **Art. 36^2 (extragerea de text și de date, din Legea 69/2022, după Directiva 2019/790):** extragerea e permisă „cu
+  condiţia ca utilizarea … să nu fi fost rezervată în mod expres” de titular, „cum ar fi mijloace care pot fi citite
+  automat în cazul conţinutului făcut public online”. Un `robots.txt` cu `ai-train=no` e exact o asemenea rezervare.
+- Nu sunt avocat; ce scriu e citirea mea, pentru centru.
+
+## 2. Portalul legislativ (`legislatie.just.ro`, Ministerul Justiției)
+- **Cât e (SCRIS DE SURSĂ, pagina N-Lex a UE despre baza românească, `n-lex.europa.eu/n-lex/info/info-ro/index?lang=ro`):**
+  „peste 150 000 de acte”, din 1989 până azi și câteva mai vechi, actualizată zilnic. Gratuit pentru toți din 2014–2015
+  (angajamentul OGP RO0021). Un „serviciu web” pentru reutilizare a fost promis în 2013–2015; pagina lui
+  (`ServiciulWebLegislatie.htm`) răspunde **520** azi — **DE RECITIT** dacă există.
+- **`robots.txt` (citit de mine 24 dec 19:3x; 2.676 o., SHA-256 `3073d1e3…`):**
+  `User-agent: *` → `Content-Signal: search=yes,ai-train=no,use=reference`, cu fraza că orice restricție de felul acesta
+  e o „rezervare expresă de drepturi după articolul 4 al Directivei 2019/790”; plus `Disallow: /` pentru 30 de roboți de
+  antrenare (printre ei `CCBot`, `GPTBot`, `ClaudeBot`, `anthropic-ai`). Paginile cu acte: **520** toată ziua.
+- **Concluzia mea:** după legea lui Kronos („respecți `robots.txt` și regulile site-ului”) și după precedentul Î6
+  (Stack Exchange: condiția sitului se respectă, nu se ocolește prin copia de pe alt sit), **portalul nu se adună** — nici
+  prin program, nici „cu mâna, act cu act” pentru antrenare (rezervarea e pentru folosire, nu doar pentru roboți).
+  Trecut în `NU-SE-POATE.md`. **Î20** pentru centru: confirmare, și dacă Adrian ar vrea să ceară voie ministerului
+  (eu nu trimit nimic nimănui).
+
+## 3. Celelalte locuri oficiale
+| sursa | ce am aflat | starea |
+|---|---|---|
+| **Monitorul Oficial** (`monitoruloficial.ro`) | acces gratuit permanent la forma electronică, părțile I și II, „în varianta pentru citire”, din 1 iunie 2017 (o lege care schimbă Legea 202/1998; articolul de presă din 28.10.2016 nu dă numărul legii — OGP scrie 195/2016, **DE RECITIT**). Tipăritul rămâne cu plată. | `robots.txt` → **403** (pagină de verificare a sitului, nu fișierul) → regulile nu se pot citi → **mă opresc** (regula noastră). „Pentru citire” sună a nedescărcabil. |
+| Camera Deputaților (`cdep.ro`, baza „legis”), Curtea Constituțională (`ccr.ro`), ÎCCJ (`scj.ro`), `rolii.ro` (hotărâri), `data.gov.ro` | — | **necitite**: legătura din sesiune e tăiată (conexiune respinsă), nu le-am putut deschide. **DE RECITIT.** Hotărârile instanțelor au oricum nume de părți → punctul 2, întrebare separată când ajungem acolo. |
+| **Senatul** (`senat.ro`) | `robots.txt` → 404 (nu are) | nedeschis mai departe; **DE RECITIT** ce acte are în formă de text |
+| **MARCELL, subcorpusul românesc** (ELRC-SHARE; articolele LREC 2020 „Collection and Annotation of the Romanian Legal Corpus” și „The MARCELL Legislative Corpus”) | 163.274 de fișiere, acte din 1881–2021 (pagina ELRC, citită de agentul de citire); v1: 144.131 de documente, 66,9 M cuvinte după un articol, 375 M jetoane după celălalt (nelămurit); **„obtained via crawling from the public Romanian legislative portal”**; doar adnotare (fără OCR, fără traducere automată) | **licența nu apare** în textul paginii primite; pagina nu se deschide din terminal → **DE RECITIT**. Chiar cu licență liberă, e o copie a bazei portalului → **Î22** (precedentul Î6). |
+| **Actele UE în română** | catalog 9.2 / 9.3 | după Î9 (doar DGT-Acquis și EUR-Lex până în 2012), raft separat |
+
+## 4. Wikisource RO: legile care sunt deja în arhiva de pe TUF (fără nicio aducere nouă)
+Măsurat aici pe `rowikisource-20261201-pages-articles.xml.bz2` (52.228.608 o., SHA-1 `083bfa1c…` = lista publică;
+arhiva e copia celei multistream de pe TUF, nu ceva nou). Licența paginilor: CC BY-SA 4.0 + GFDL; textele de lege:
+art. 9 lit. b) (cele românești); **cele ale Republicii Moldova** sunt după legea lor (**DE RECITIT** articolul din legea
+moldovenească a dreptului de autor despre textele oficiale).
+- **Cum le-am ales (program `legi_ws.py`, martor Python în afara hub-ului):** spațiul 0, fără redirecționări; categoriile
+  `Documente legislative`, `Documente constituționale`, `Constituții ale României`, `Legi`, `Legi ale României`,
+  `Legi ale Republicii Moldova` și ale celor trei legi cu anexe, plus titlurile care încep cu „Legea nr”, „Decretul”,
+  „Constituția”, „Codul”, „Hotărârea”, „Ordonanța”, „Regulamentul”, „Statutul”, „Înalt”.
+- **MĂSURAT (octeți de marcaj wiki, nu text curat):** 114 pagini, 3,35 MB. Din ele **52 sunt anexe** (liste de
+  localități, 0,86 MB) → **afară** (liste, nu text). Rămân **62 de pagini, 2,49 MB**: **12 ale Republicii Moldova
+  (1,57 MB, din care Codul penal 1,02 MB)** și **50 ale României (0,92 MB)** — 10 constituții (1864–2003), decrete și legi
+  1848–1922, acte 1948–1989, Legea 8/1996 (copie din 2011), OUG 13/2017, Regulamentul Camerei (2012).
+- **Proba de 30, luată la întâmplare din cele 114 (sămânța 20261224), citită de mine (început și sfârșit):**
+  **14 texte de lege curate** (după scoaterea marcajului; 1 cu mult tabel HTML — Codul penal al RM; 1 în ortografia veche
+  cu `ŭ ĭ`, păstrată) · **12 liste** (anexe cu localități; cele din 1968 fără diacritice) · **2 goale** (statutele de partid
+  din 1945 și 1948: pagina doar trimite la scanări, textul e în spațiul „Pagină”) · **2 nu sunt legi** (o poezie și o
+  schiță cu „Legea” în titlu — sunt deja pe raftul de literatură) · 0 altă limbă · 0 bănuieli de text generat · 0 dubluri.
+  **14 / 30 nu trece**; după regulile de mai jos (anexele afară, doar categoriile + titlul „Legea nr…”, paginile goale
+  trimise la cititorul de scanări al lui `e25-pachete`) ar rămâne doar texte de felul celor 14 — **proba se repetă
+  pe cele 62 după regulă**, la tura următoare.
+- **Proba a doua, după regulă (anexele afară): 30 din cele 62 (sămânța 1224), citite de mine:** **21 curate** · **4 cu
+  resturi** (2 constituții, 1923 și 1938, scrise parțial fără diacritice; 2 legi ale RM cu mult marcaj HTML, una dintre ele
+  copiată „cu scop informativ” de pe situl ministerului lor, cu liste rupte) · **5 goale** (o pagină de dezambiguizare,
+  un cuprins de constituții, un decret-lege din 1989 cu doar antetul și legăturile, două pagini care doar trimit la
+  scanări) · 0 altă limbă · 0 generat · 0 dubluri · **2 învechite** printre cele curate (OUG 13/2017, abrogată după
+  câteva zile; Legea 59/1974, cu un număr de lege nepotrivit între titlu și text). **21 / 30 = 70 % → nu e „gata”.**
+  **Reguli noi:** (1) afară paginile cu sub 100 de cuvinte după scoaterea marcajului și dezambiguizările; (2) paginile
+  care trimit la scanări → cititorul de scanări al lui `e25-pachete` (`TEXTE-VECHI.md`); (3) marcajul HTML (tabele,
+  `font`, `div`) scos prin program; (4) diacriticele lipsă **nu se pun la loc** fără întrebare (punctul 5) — rămân „cu
+  resturi”. Pe cele 25 nevide ar rămâne 21 / 25 = 84 % (SOCOTIT) → tot sub 9 din 10, din cauza celor 4 cu resturi.
+- **De întrebat (Î21):** (1) **actele fostelor partide** (statutele PCR / PMR, Hotărârea CC al PMR, codul eticii
+  comuniștilor) nu sunt „texte oficiale” ale statului — șablonul paginii le dă ca domeniu public guvernamental; după
+  regula noastră (autori fără nume, peste 70 de ani) trec doar cele din 1945 și 1948; (2) **legile vechi sau abrogate**
+  (punctul 4: Legea 8/1996 în forma din 2011, legile din 1968 și 1974, constituțiile vechi) — raft „legi istorice”, cu anul
+  din titlu, niciodată ca „legea de azi”; (3) **legile Republicii Moldova** — raft separat (alt stat, altă lege).
+- Subiecte delicate prezente (punctul 3, doar le pomenesc): hotărârea CFSN din 24 dec 1989 (procesul Ceaușeștilor),
+  acte ale regimului comunist, legea limbilor din RSSM (1989).
+
+## 5. Ce înseamnă pentru Kronos (SOCOTIT)
+- Liber și curat azi: **~0,9 MB de legi românești** (plus ~1,6 MB ale Republicii Moldova) — prea puțin pentru un „Kronos
+  avocat”. Grosul (peste 150.000 de acte) e pe portal, oprit prin `ai-train=no`.
+- Ce mai poate da drept românesc fără portal: actele UE în română (Î9), Wikipedia pe domeniul „drept” (B2, explicații,
+  nu texte de lege), și — dacă centrul / Adrian vor — **voia scrisă a ministerului** (Î20 b).
+
+## 6. Ordinea de citire (`CITITOR.md`), dacă se aprobă
+Wikisource-legi: toate cele 62 de pagini **întregi** (sunt puține); întâi cele 50 românești, apoi Moldova.

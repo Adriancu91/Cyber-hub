@@ -151,3 +151,51 @@ o „Antologie de folclor din Maramureș” (98, **culegere modernă**: culegăt
 culegerii lui) și Biblia de la București (1688) — un rând în potrivire cu anul și pagina citită; (b) antologia modernă și
 restul folclorului fără an rămân afară; (c) legea din 1968 trece la raftul „legi” (B4), nu la texte vechi. **Recomand
 (a)+(b)+(c).** Biblia de la București e ediția veche pe care ai cerut-o pentru religie (punctul 3 rămâne: raft separat).
+
+## Î20 (părere, punctele 1 și 9) — Portalul legislativ: `ai-train=no` (B4, `rafturi/legi.md` §1–2)
+Textele de lege sunt libere (art. 9 lit. b, Legea 8/1996), dar `legislatie.just.ro/robots.txt` (citit 24 dec 19:3x)
+scrie pentru toți `ai-train=no`, cu fraza că e „rezervare expresă de drepturi după art. 4 al Directivei 2019/790”, și
+oprește 30 de roboți de antrenare. Legea noastră (art. 36^2) recunoaște tocmai asemenea rezervări „care pot fi citite
+automat”; colecția mai poate fi ocrotită și ca bază de date (art. 140–143). **Variante:** (a) portalul nu se adună deloc
+(nici prin program, nici act cu act cu mâna) — trecut deja în `NU-SE-POATE.md`; (b) ca (a), iar Adrian, dacă vrea, cere
+în scris voie Ministerului Justiției (eu nu trimit nimic nimănui); (c) luăm textele, socotind că `ai-train=no` nu poate
+opri ce legea lasă liber (art. 9) — **nu recomand** (e exact ocolirea de la Î6). **Recomand (a), cu (b) lăsat lui Adrian.**
+Ce pierdem: aproape tot dreptul românesc (peste 150.000 de acte, SCRIS DE SURSĂ pe N-Lex).
+
+## Î21 (părere, punctele 3, 4 și 1) — legile din Wikisource (`rafturi/legi.md` §4)
+Arhiva e deja pe TUF; rămân 62 de pagini (2,49 MB marcaj): 50 românești (0,92 MB), 12 ale Republicii Moldova (1,57 MB).
+Anexele cu liste de localități (52) afară. **Propun:** (a) raftul „legi istorice” cu anul din titlu sau din pagină, scris
+așa cum e acolo, niciodată ca „legea de azi” (constituțiile 1864–2003, decretele 1848–1922, actele 1948–1989, Legea 8/1996
+în forma din 2011); (b) **actele fostelor partide** (statutele PCR 1945 și PMR 1948, Hotărârea CC al PMR, codul eticii
+comuniștilor) nu sunt texte oficiale ale statului: intră doar ce trece regula celor 70 de ani fără nume (1945, 1948), pe
+același raft, cu `DELICAT`; restul afară; (c) legile Republicii Moldova pe raft separat, după ce citesc articolul legii
+lor despre textele oficiale. **Recomand (a)+(b)+(c).** Proba a doua (30 din cele 62): 21 curate, 4 cu resturi, 5 goale → regulile noi în fișă §4.
+
+## Î22 (părere, punctul 1) — corpusurile făcute de alții de pe portal (MARCELL, 163.274 de fișiere, 1881–2021)
+Pagina ELRC-SHARE (citită de agentul de citire) spune că textele au fost luate „via crawling from the public Romanian
+legislative portal”; licența nu apare în ce s-a putut citi, iar din terminal pagina nu se deschide. **Propun:** nu-l
+luăm, chiar dacă ar avea licență liberă, cât timp portalul scrie `ai-train=no` (o licență a celui care a copiat nu poate
+da mai mult decât avea el; precedentul Î6). Rămâne în catalog „DE RECITIT”. **Recomand: nu.**
+
+## Î23 (părere, cerută de centru la 19:14) — textele `INTERN` ale discuțiilor
+**Proba mea de 30** (24 dec 19:44, sămânța 20261224): 30 de fire din 10 pagini ale Cafenelei luate la întâmplare
+(2006–2025), aduse doar cele 10 bucăți din arhiva Wikipediei după index (în afara hub-ului), citite de mine. În hub doar
+titlul paginii și numărul secțiunii (Î15 c): Cafenea/Arhivă/2012/septembrie §3, 6, 13, 20, 25, 26, 30, 36, 38;
+2010/mai §3, 18, 20, 32, 34, 53, 54, 55, 66; 2024/octombrie §14, 25; 2025/septembrie §1, 21; 2025/octombrie §4, 17, 24;
+2017/februarie §2, 6, 7, 30; 2006/octombrie §19.
+- **25 / 30 sunt `INTERN`** (după foaie), 5 nu (denumirea unei țări după DOOM, numele unui împărat în română, o propunere
+  către UNESCO, un deces, cererea unui banner politic).
+- Din cele 25 `INTERN` (judecata mea, nu măsurată de program): **~12 sunt schimburi bune** — întrebare, explicație
+  răbdătoare, mulțumire, argumente cuviincioase (cum se citează o traducere, ce e notabil, de ce nu se șterge un fișier);
+  **~9 sunt aproape doar jargon de site** (nume de unelte, formate, legături `Special:`, adrese de unelte vechi); **4 au
+  date despre oameni** (un e-mail, un IP pus lângă un județ, o ceartă despre o persoană anume, plângerea cuiva despre
+  pagina lui) → ar fi oricum `OAMENI` / `NUME`. Multe din 2006–2012 sunt fără diacritice.
+- **Ce învață Kronos din ele:** felul de a vorbi (a întreba politicos, a explica pas cu pas, a nu fi de acord cuviincios)
+  — bun; subiectul (regulile Wikipediei) — slab și strâmt.
+**Propun:** (a) raft separat „discuții despre Wikipedia” (nimic nu se aruncă); (b) în seturile de conversație intră din
+el **doar firele care trec o sită de program**: cel mult 5 % din cuvinte să fie legături, nume de pagini cu prefix
+(`Format:`, `Special:`, `WP:`, `Utilizator:`), adrese sau nume de unelte, plus condițiile Î2 (doi vorbitori, un răspuns
+de peste 20 de cuvinte) și fără `OAMENI` / `NUME` rămase; (c) **doza: cel mult 10 % din simbolurile unui set de
+conversație** (restul: Oracolul, Reference desk după Î10, discuțiile articolelor după Î2), ca Kronos să nu creadă că
+„a vorbi” înseamnă „a vorbi despre Wikipedia”. Sita o scriu și o măsor pe TUF la tura următoare (cât trece din cele 3.263
++ 1.382 `INTERN`), înainte de orice set. **Recomand (a)+(b)+(c)**; doza o hotărăște Adrian, set cu set.

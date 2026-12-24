@@ -1,1 +1,1 @@
-ocupat · început 2026-12-24 19:35 · sarcina: HOTARARI (nota 19:14), B4 legile (doar verificarea), întrebarea INTERN · estimat gata: 21:00
+liber · terminat 2026-12-24 19:46 · următorul pas: sita INTERN și regulile raftului de legi (după Î20–Î23), apoi B5
