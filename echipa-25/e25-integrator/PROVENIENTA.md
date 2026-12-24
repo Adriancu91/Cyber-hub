@@ -5,3 +5,7 @@ Tot codul din `legari/` e scris de noi, peste biblioteci scrise tot de sesiunile
 Standardele după care s-au scris probele: protocolul din `telecomanda/PROTOCOL.md` (al proiectului); numele tastelor: W3C „UI Events KeyboardEvent code Values”
 (doar numele, ca în protocol). Datele de probă ale pasului 3: pachetele de aur ale `e25-pachete`, făcute cu unealta Kronos pe intervale inventate; hărțile, din ele.
 Datele de probă ale pasului 4: examene inventate de program (`e25-note/vectori/desfacere.json`), cu sumele scoase de programele Python neschimbate din `examene/`; niciun text de examen adevărat.
+Runda nouă (24 dec, după nota centrului de 13:32): `verifica-pachet` leagă `pachet_kronos::noapte` (`e25-pachete`, hub commit `52e381e5f`); pachetele de probă sunt făcute
+de `legari/verifica-pachet/proba/fa_pachete` din dosarul `a2/jumatate` al probelor de aur `e25-pachete` (făcut cu unealta Kronos), cu modelul mutat pe 2 × 16 și un start
+inventat (numere fără sens). `note-r4` leagă `echipa-25/e25-note/note_r4` (commit `a00a4b36`); datele de probă sunt cazurile vectorilor `e25-note/vectori/r4_*_1.json`
+(„date inventate”, răspunsurile programelor Python neschimbate din `examene/r4/program/`). Niciun text de examen adevărat; nicio sursă din afara proiectului.

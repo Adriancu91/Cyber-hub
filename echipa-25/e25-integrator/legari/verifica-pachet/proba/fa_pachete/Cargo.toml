@@ -1,0 +1,11 @@
+[package]
+name = "fa_pachete"
+version = "0.1.0"
+edition = "2021"
+publish = false
+description = "Face pachetele de proba ale scenariului verifica-pachet (unul bun, trei stricate) si, la cerere, unul de marimea adevarata"
+
+[dependencies]
+pachet_kronos = { path = "../../../../../e25-pachete/pachet_kronos" }
+
+[workspace]
