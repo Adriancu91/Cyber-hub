@@ -295,3 +295,31 @@ In jurnal, `gh-ia` a cerut acces la tokenul GitHub, iar firul 255 s-a incheiat c
 Oprirea de urgenta e activa.
   abatere: [  13.450] WARN  sanatate: atentie caderi: 0 de la pornire; rapoarte: kronos (/usb, 2026-12-15 15:24)
 
+2026-12-24 10:40 tura 6
+**Ce ruleaza:** testul automat de memorie a placii video (RAM si VRAM), 1 din 1, e inca in desfasurare. Raportul se scrie in /usb/auto/raport-20261224-1029.txt.
+
+**Cifre:**
+- Calculatorul e pornit de aproximativ 21 de minute.
+- Memorie: libera circa 124 GB, folosita circa 3,7 GB.
+- Nu ruleaza nicio lucrare de antrenare, deci nu exista pasi, viteza sau pierderi.
+- Temperatura nu apare in date.
+
+**Retea:** conectata la 100 Mb/s, pachetele circula normal.
+
+**Jurnal:** doar mesaje informative de la placa video, aceleasi scrieri repetate. Nu apare nicio eroare si niciun avertisment. Testul nu s-a terminat inca, asa ca rezultatul lui nu se stie.
+
+2026-12-24 10:50 tura 11
+**Ce ruleaza:** lista automata e in lucru, la testul 1 din 1: verificarea memoriei placii video (`test-placa --ram-vram --stare-ram`). Raportul se scrie in `/usb/auto/raport-20261224-1029.txt`. Nu e nicio alta lucrare pornita.
+**Calculatorul:** pornit de aproximativ 32 de minute. Memorie libera multa (aproximativ 124 GiB), folosita aproximativ 3,7 GiB. Reteaua merge la 100 Mb/s, cu 3117 pachete trimise si 4160 primite.
+**Jurnalul:** contine doar mesaje obisnuite de la placa video, care se repeta la fiecare cateva zecimi de secunda. Nu apare nicio eroare sau avertisment.
+**Lipsesc:** nu exista date despre pasi, viteza, pierderi sau temperatura. Testul nu s-a terminat inca, deci nu avem rezultat.
+
+2026-12-24 11:01 tura 16
+**Acum ruleaza:** testul automat `test-placa --ram-vram --stare-ram` (1 din 1). Este inca in lucru, iar raportul se scrie in `/usb/auto/raport-20261224-1029.txt`. Nu exista nicio lucrare de antrenare (`/usb/lucrari` este gol), deci nu am pasi, viteza sau pierderi de raportat.
+
+**Calculatorul:** este pornit de aproximativ 42 de minute. Memoria libera este de circa 124 GiB, iar cea folosita de circa 3,7 GiB (heap circa 710 MiB din 2,5 GiB). Nu am date despre temperatura.
+
+**Reteaua:** functioneaza la 100 Mb/s, cu 3766 de pachete trimise si 5055 primite.
+
+**Jurnalul:** contine doar mesaje informative de la placa video, care se repeta in acelasi ciclu, fara erori sau avertismente. Testul nu s-a terminat inca, asa ca rezultatul lui nu se cunoaste.
+
