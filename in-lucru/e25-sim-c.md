@@ -1,1 +1,1 @@
-liber · terminat 2026-12-24 19:30 · următorul pas: niciunul (GATA; aștept o notă nouă a centrului)
+ocupat · început 2026-12-24 21:30 · sarcina: SIM-RF (refac în loc să țin, nota centrului 21:26) · estimat gata: 23:15
