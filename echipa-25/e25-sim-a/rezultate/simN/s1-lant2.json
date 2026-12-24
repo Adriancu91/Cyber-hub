@@ -10,7 +10,7 @@
  "lot": 16,
  "lr": 0.001,
  "fire": 1,
- "gata": false,
+ "gata": true,
  "istoric": [
   {
    "pas": 2850,
@@ -60,7 +60,49 @@
    "lr_ultim": 0.001,
    "loss_antr_medie": 3.9820855646133424,
    "sec": 1002.0
+  },
+  {
+   "pas": 4500,
+   "bpb_proba": 1.8842790675477503,
+   "lr_ultim": 0.001,
+   "loss_antr_medie": 3.9539952907562257,
+   "sec": 1183.8
+  },
+  {
+   "pas": 4750,
+   "bpb_proba": 1.8679145841502305,
+   "lr_ultim": 0.001,
+   "loss_antr_medie": 3.9218686227798463,
+   "sec": 1401.0
+  },
+  {
+   "pas": 5000,
+   "bpb_proba": 1.8663524129674511,
+   "lr_ultim": 0.001,
+   "loss_antr_medie": 3.915421652793884,
+   "sec": 1607.9
+  },
+  {
+   "pas": 5250,
+   "bpb_proba": 1.8552935910643322,
+   "lr_ultim": 0.001,
+   "loss_antr_medie": 3.88687464427948,
+   "sec": 1804.8
+  },
+  {
+   "pas": 5500,
+   "bpb_proba": 1.8480307806880822,
+   "lr_ultim": 0.001,
+   "loss_antr_medie": 3.8793635520935057,
+   "sec": 1991.1
+  },
+  {
+   "pas": 5700,
+   "bpb_proba": 1.843830977022477,
+   "lr_ultim": 0.001,
+   "loss_antr_medie": 3.855524628162384,
+   "sec": 2134.7
   }
  ],
- "sec_total": 1100.3
+ "sec_total": 2134.7
 }
