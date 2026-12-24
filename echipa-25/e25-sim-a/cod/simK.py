@@ -24,7 +24,7 @@ torch.manual_seed(0)
 
 st = torch.load(a.model, weights_only=False)
 CTX = st["ctx"]
-model = Model(straturi=st["straturi"], fereastra=CTX)
+model = Model(straturi=st["straturi"], d=st.get("latime", 256), capete=st.get("capete", 4), fereastra=CTX)
 model.load_state_dict(st["model"]); model.eval()
 L, D, H = st["straturi"], model.d, model.capete
 proba = torch.from_numpy(np.fromfile(os.path.join(a.date, "proba.bin"), dtype=np.uint16).astype(np.int64))
@@ -151,7 +151,7 @@ for nume, inc in inceputuri.items():
             "text_0": cod.decodeaza(s0)[:300] if hasattr(cod, "decodeaza") else None}
         print("aceleasi", nume, temp, k, abat, flush=True)
 # pe 64 de biți (arată că abaterea e doar rotunjire)
-m64 = Model(straturi=L, fereastra=CTX); m64.load_state_dict(st["model"]); m64 = m64.double().eval()
+m64 = Model(straturi=L, d=D, capete=H, fereastra=CTX); m64.load_state_dict(st["model"]); m64 = m64.double().eval()
 s0, l0, _, _ = scrie("0", m64, inceputuri["56"], 200, 0.0)
 s1, l1, _, _ = scrie("1", m64, inceputuri["56"], 200, 0.0)
 rez["aceleasi"]["56-T0-f64"] = {"aceleasi_0_1": int(sum(x == y for x, y in zip(s0, s1))),
