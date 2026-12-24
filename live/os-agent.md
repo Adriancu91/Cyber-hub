@@ -1,54 +1,58 @@
 # Agentul de bord — starea live (Cyber Universe OS)
 
-**Actualizat:** 2026-12-24 05:12 (ceasul OS-ului) · tura 1 · fara abateri noi
+**Actualizat:** 2026-12-24 10:29 (ceasul OS-ului) · tura 1 · ABATERE
 
-## Rezumatul lui Claude (2026-12-24 05:12, acum)
-**Acum:** lista automata ruleaza `kronos` cu modelul ultimul-513 (raport /usb/auto/raport-20261224-0330.txt). Nu exista lucrari in /usb/lucrari. Calculatorul e pornit de aproximativ 7 ore si 29 de minute.
-**Cifre:** memoria folosita e de circa 7 GiB, iar cea libera de circa 120 GiB. Reteaua merge la 100 Mb/s, cu 35.645 de pachete trimise si 52.798 primite. Adresa DHCP s-a reinnoit normal. Datele primite nu contin pasi, viteza, pierderi sau temperatura.
-**Abatere:** firul 222 s-a oprit cu codul -9, adica a fost oprit fortat, nu s-a terminat normal. Imediat dupa, programul „agent” a cerut tokenul GitHub si cheia Claude.
-**Repetitiv:** „gh-ia” cere tokenul GitHub cam la fiecare 2 minute, iar firele lui se inchid normal (cod 0).
+## Rezumatul lui Claude (2026-12-24 10:29, acum)
+**Ce ruleaza:** testul de placa (1 din 1, memorie RAM si video) a pornit acum cateva secunde. Primii trei pasi de pornire a placii video au iesit bine; testul nu e inca terminat.
+
+**Cifre:** calculatorul e pornit de aproximativ 10 minute. Memorie folosita: aproximativ 138 MiB, libera: aproximativ 127 GiB. Reteaua merge la 100 Mb/s, iar puntea e conectata. Temperatura, pasii, viteza si pierderile nu apar in date.
+
+**Abateri:**
+- Verificarea de sanatate are 1 avertisment din 9. Nu au fost caderi de la pornire, dar exista un raport de cadere mai vechi (kronos, 15.12.2026).
+- Programul de actualizare s-a oprit o data cu eroare (codul 1), la aproximativ 5 minute de la pornire.
+
+Oprirea de urgenta e activa.
 
 ## Abateri noi
-- niciuna
+- `[  13.450] WARN  sanatate: atentie caderi: 0 de la pornire; rapoarte: kronos (/usb, 2026-12-15 15:24)`
 
-## Cifrele brute (la fiecare 0 min, fara Claude)
+## Cifrele brute (la fiecare 2 min, fara Claude)
 ```
 $ uptime
-pornit de 26918.04 s
+pornit de 626.45 s
 $ mem
-memorie: libera 123564 MiB, folosita 7355384 KiB (heap 44842 / 7119368 KiB)
+memorie: libera 130608 MiB, folosita 141400 KiB (heap 107833 / 123232 KiB)
 $ lucrare stare
 lucrarile din /usb/lucrari:
   niciuna (fisele: <nume>.txt; vezi docs/LUCRARI.md)
 $ net
   I219-LM  MAC xx:xx:xx:xx:xx:xx
-  pachete trimise 35645, primite 52798
-  legatura: da, 100 Mb/s, full duplex; PHY 015400a6 (BMSR 796d); bloc DMA 0x20ae000
-  registre: CTRL 00100240, STATUS 40080443, CTRL_EXT 815a1027, EXTCNF_CTRL 002c0089, PHY_CTRL 0004000c, FWSM 60000040, FEXTNVM 08430a02, FEXTNVM4 20000007, RCTL 04008002, TCTL 000400fa, RDBAL 020ae000, RDBAH 00000000, RDH 0000001e, RDT 0000001d, TDH 0000001d, TDT 0000001d (pasii de pornire: log e1000)
+  pachete trimise 1028, primite 1507
+  legatura: da, 100 Mb/s, full duplex; PHY 015400a6 (BMSR 796d); bloc DMA 0x21ae000
+  registre: CTRL 00100240, STATUS 40080443, CTRL_EXT 815a1027, EXTCNF_CTRL 002c0089, PHY_CTRL 0004000c, FWSM 60000040, FEXTNVM 08430a02, FEXTNVM4 20000007, RCTL 04008002, TCTL 000400fa, RDBAL 021ae000, RDBAH 00000000, RDH 00000003, RDT 00000002, TDH 00000004, TDT 00000004 (pasii de pornire: log e1000)
   IPv4 x.x.x.x  masca x.x.x.x  ruta x.x.x.x  DNS x.x.x.x
 $ lista automata
-in lucru (/usb/auto/raport-20261224-0330.txt); ultimul rand pornit: [1/1] run kronos --model ultimul-513 --note-kronos /usb/antrenare
+in lucru (/usb/auto/raport-20261224-1029.txt); ultimul rand pornit: [1/1] test-placa --ram-vram --stare-ram
 ```
 
 ## Ultimele randuri importante din jurnal
 ```
-[26879.070] INFO  proces: firul 275 a iesit cu codul 0
-[26915.600] INFO  proces: firul 224 a iesit cu codul 0
-[26916.100] INFO  proces: firul 222 a iesit cu codul -9
-[26916.350] INFO  drepturi: agent a cerut /usb/github.token
-[26917.580] INFO  drepturi: agent a cerut /usb/claude.cheie
+[  13.450] WARN  sanatate: atentie caderi: 0 de la pornire; rapoarte: kronos (/usb, 2026-12-15 15:24)
+[ 626.140] INFO  gpu: jurnal: pas I4: booter_load-570.144: ok
+[ 626.190] INFO  gpu: jurnal: pas I4: booter_unload-570.144: ok
+[ 626.240] INFO  gpu: jurnal: pas I4: bootloader-570.144: ok
 ```
 
 ## Puntea Claude (ultimele randuri din /disk/raport/punte.txt, fara continut)
 ```
-2026-12-24 00:12:03 · placa · - · gata
-2026-12-24 00:13:03 · stare · - · gata
-2026-12-24 00:14:33 · stare · - · gata
-2026-12-24 00:14:33 · placa · - · gata
-2026-12-24 00:44:32 · stare · - · gata
-2026-12-24 01:51:38 · stare · - · gata
 2026-12-24 02:13:37 · placa · - · gata
 2026-12-24 02:13:40 · stare · - · gata
 2026-12-24 02:58:37 · stare · - · gata
 2026-12-24 03:35:25 · stare · - · gata
+2026-12-24 05:17:26 · stare · - · gata
+2026-12-24 05:50:30 · stare · - · gata
+2026-12-24 05:53:12 · stare · - · gata
+2026-12-24 10:19:11 · pornita singura la pornire (cheia din /usb/punte.cheie)
+2026-12-24 10:19:12 · legatura 1: legata dupa 2 s fara releu
+2026-12-24 10:20:40 · stare · - · gata
 ```
