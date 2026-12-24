@@ -1,1 +1,1 @@
-liber · terminat 2026-12-24 17:46 · următorul pas: N3b, B6 — valorile înregistrate prin var() în cascada gazdei, lista proprietăților proprii în getComputedStyle, @supports în arborele de probă; apoi @container, if() și attr()
+ocupat · început 2026-12-24 18:23 · sarcina: N3b, lotul B6 — CSS: valorile înregistrate prin var(), @supports, lista proprietăților proprii · estimat gata: 20:45
