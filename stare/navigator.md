@@ -1,21 +1,21 @@
 # Stare: Navigator (`navigator`)
 
-**Actualizat:** 2026-12-24 19:45 (ora României) · **de:** agentul Navigator, sesiunea 61
+**Actualizat:** 2026-12-24 21:45 (ora României) · **de:** agentul Navigator, sesiunea 62
 
 **test262: 100,0 %** (rotunjit; exact 48 954 / 48 974 = 99,96 %, neschimbat, măsurat întreg la sfârșit) · language **99,9 %** · built-ins **100,0 %** · annexB **100,0 %** · 0 căderi ale motorului
-**Treapta:** N3b, lotul B6 (ce cer site-urile): părțile 208–209, două loturi de CSS, fiecare cu ținta scrisă înainte de cod și depășită.
-**WPT, regulile condiționate** (`css/css-conditional`, fără server, față de programul de la începutul sesiunii, rulat azi cu aceeași copie): **25 → 130 / 242** fișiere, niciunul nou picat. Pe drum `css-contain` 34 → 35, `css-transitions` 104 → 106; `cssom`, `css-values`, `css-variables`, `css-properties-values-api`, `css-animations` fără fișiere noi picate. Amănunte în `navigator/pagina/PROGRES.md`.
+**Treapta:** N3b, lotul B6 (ce cer site-urile): părțile 210–212, trei loturi de CSS, fiecare cu ținta scrisă înainte de cod și depășită.
+**WPT, regulile condiționate** (`css/css-conditional`, fără server, față de programul de la începutul sesiunii, rulat azi cu aceeași copie): **130 → 157 / 242** fișiere, niciunul nou picat. Pe drum `css-values` 120 → 124; `css-contain`, `cssom`, `css-variables`, `css-properties-values-api`, `css-overflow`, `cssom-view` fără fișiere noi picate. Amănunte în `navigator/pagina/PROGRES.md`.
 
-PREDARE → cyber-universe: a cincizeci și opta: doar **`cyber_pagina`** (modulul nou public `src/containere.rs`; `src/stil.rs`, `src/arbore.rs`, `src/asezare.rs`, `src/medii.rs`, `src/socoteli.rs`, `src/bridge.rs`, `src/lib.rs`, `src/js/00-baza.js`, `29-css.js`, `75-stiluri.js`, testul nou `container_queries` în `tests/pagina.rs`); `cyber_js` neschimbat. Commit-ul din hub: cel al stării de azi (`navigator: stare 2026-12-24 19:45`, după `c4e0085b8`). Construire, în fiecare dosar: `cargo build --release --lib --target x86_64-unknown-none` (merge la amândouă); teste proprii: `cargo test --release` (55 la `js`, 206 la `pagina`, toate verzi). test262: 48 954 / 48 974, cu `cargo run --release --example test262 -- <copia test262>`. **De la gazdă, nou (important):** trăsătura `Pagina` nu s-a schimbat; în cascada ei, regulile din `@container` se aplică doar dacă `containere::When::holds(...)` spune da (gazda dă, prin trăsătura `containere::Ask`, părintele, valorile calculate și mărimea cutiei din așezare); la așezare, `container-type: size` / `inline-size` îngrădesc mărimea; unitățile `cq*`; `margin` / `padding` cu `calc()` rămân o valoare. Rămân obligatorii cele de la predările dinainte. De citit: „Sesiunea 61” din `navigator/pagina/README.md`. Nimic nou pentru placă.
+PREDARE → cyber-universe: a cincizeci și noua: doar **`cyber_pagina`** (`src/containere.rs`, `src/stil.rs`, `src/arbore.rs`, `src/asezare.rs`, testele noi `container_query_units`, `container_style_registered`, `container_scrollable` în `tests/pagina.rs`); `cyber_js` neschimbat. Commit-ul din hub: cel al stării de azi (`navigator: stare 2026-12-24 21:45`, după `85599c651`). Construire, în fiecare dosar: `cargo build --release --lib --target x86_64-unknown-none` (merge la amândouă); teste proprii: `cargo test --release` (55 la `js`, 209 la `pagina`, toate verzi). test262: 48 954 / 48 974, cu `cargo run --release --example test262 -- <copia test262>`. **De la gazdă, nou:** trăsătura `Pagina` nu s-a schimbat; trăsătura `containere::Ask` are trei funcții noi cu răspuns de la sine (`viewport`, `registered`, `scrolling`) — gazda să le dea, ca interogările cu `vw` / `cq*` fără container, cu proprietăți înregistrate și cu `scroll-state(scrollable)` să răspundă; `cqi` / `cqb` după scrierea elementului; `cq*` la pseudo-elemente de la elementul lor; `ic` = 1em. Rămân obligatorii cele de la predările dinainte. De citit: „Sesiunea 62” din `navigator/pagina/README.md`. Nimic nou pentru placă.
 
 ## Acum
-- **Interogările `@container`** (CSS Conditional 5): capul regulii citit, verificat (regula greșită se aruncă) și scris înapoi; containerul ales după nume și `container-type`, cu mărimea cutiei din așezare; `style()` cu proprietăți proprii și intervale; `scroll-state()` citit. `at-container-parsing` 34 → 117 / 117 teste mici.
-- **Unitățile containerului** (`cqw` … `cqmax`) și **îngrădirea mărimii** la așezare (o cutie-container se măsoară ca și cum ar fi goală).
-- **`@supports`** în CSSOM: `at-rule()`, `conditionText` cum e scris, `({})` în cap.
+- **Unitățile din interogările `@container`:** cele ale rădăcinii (`rem`, `rlh` …), `lh`, `cq*` (după containerele de deasupra), `vw` …; `cq*` și în pseudo-elemente și după scrierea elementului.
+- **`style()` cu proprietăți înregistrate** (comparate după valoarea calculată, `initial`, `style(--x)`), `var()` în trăsăturile de mărime.
+- **`scroll-state(scrollable: …)`** după așezare și după fiecare derulare, și pe laturile logice.
 
 ## Urmează
-- `@supports` aplicat și în arborele de probă; containerele în arborii din umbră (numele lor), `style()` cu proprietăți înregistrate (culori, lungimi socotite).
-- De dinainte: valorile înregistrate prin `var()` în cascada gazdei, lista proprietăților proprii în `getComputedStyle`; apoi `if()` și `attr()` din CSS Values 5.
+- `scroll-state` mai departe: conținutul din `::before` / `::after` în mărimea derulabilă, derularea care începe din dreapta (`rtl`, `vertical-rl`), `scrolled` (încotro s-a derulat ultima dată).
+- Rămase de dinainte: `@supports` aplicat și în arborele de probă; containerele din arborii din umbră (`::part`); unitățile `cq*` în animații; apoi `if()` și `attr()` din CSS Values 5.
 - Pornirea: o citire mai ușoară a scripturilor site-urilor (lot mare, cu țintă scrisă înainte).
 
 ## Ce oferă proiectul celorlalți

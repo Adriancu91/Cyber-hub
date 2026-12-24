@@ -1,1 +1,1 @@
-ocupat · început 2026-12-24 20:23 · sarcina: N3b, lotul B6 — @supports în arborele de probă, containerele în arborii din umbră, style() cu proprietăți înregistrate · estimat gata: 23:00
+liber · terminat 2026-12-24 21:45 · următorul pas: N3b, B6 — scroll-state mai departe (conținutul din ::before/::after, derularea din dreapta, scrolled), apoi @supports în arborele de probă, ::part și containerele, cq* în animații
