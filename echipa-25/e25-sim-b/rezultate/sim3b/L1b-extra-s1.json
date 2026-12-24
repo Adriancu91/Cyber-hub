@@ -1,0 +1,177 @@
+{
+ "proba": "SIM-3",
+ "brat": "L1",
+ "samanta": 1,
+ "pasi": 3000,
+ "lot": 16,
+ "fereastra": 128,
+ "model": "4x256, vocab 4096, cap legat",
+ "lr": 0.001,
+ "qa": 0.3,
+ "scos": 0.3,
+ "perechi_antrenare": 7666,
+ "perechi_proba_nevazute": 600,
+ "bpo_raspuns_pasaj_bun": 0.3848,
+ "bpo_raspuns_fara_pasaj": 1.1278,
+ "bpo_raspuns_pasaj_intamplare": 2.5245,
+ "bpo_text_obisnuit": 1.9696,
+ "sec_antrenare": 896.0,
+ "istoric": [
+  {
+   "pas": 100,
+   "pierdere_antr": 6.019,
+   "sec": 28.2
+  },
+  {
+   "pas": 200,
+   "pierdere_antr": 5.6789,
+   "sec": 70.7
+  },
+  {
+   "pas": 300,
+   "pierdere_antr": 5.3544,
+   "sec": 100.9
+  },
+  {
+   "pas": 400,
+   "pierdere_antr": 5.0458,
+   "sec": 130.4
+  },
+  {
+   "pas": 500,
+   "pierdere_antr": 5.1734,
+   "sec": 156.6
+  },
+  {
+   "pas": 600,
+   "pierdere_antr": 4.8128,
+   "sec": 184.5
+  },
+  {
+   "pas": 700,
+   "pierdere_antr": 4.4571,
+   "sec": 217.1
+  },
+  {
+   "pas": 800,
+   "pierdere_antr": 4.5643,
+   "sec": 260.5
+  },
+  {
+   "pas": 900,
+   "pierdere_antr": 4.7663,
+   "sec": 294.8
+  },
+  {
+   "pas": 1000,
+   "pierdere_antr": 4.5577,
+   "sec": 321.0
+  },
+  {
+   "pas": 1100,
+   "pierdere_antr": 4.2702,
+   "sec": 347.2
+  },
+  {
+   "pas": 1200,
+   "pierdere_antr": 4.3943,
+   "sec": 373.1
+  },
+  {
+   "pas": 1300,
+   "pierdere_antr": 4.2915,
+   "sec": 400.6
+  },
+  {
+   "pas": 1400,
+   "pierdere_antr": 4.1286,
+   "sec": 427.4
+  },
+  {
+   "pas": 1500,
+   "pierdere_antr": 3.8399,
+   "sec": 452.9
+  },
+  {
+   "pas": 1600,
+   "pierdere_antr": 4.2499,
+   "sec": 479.2
+  },
+  {
+   "pas": 1700,
+   "pierdere_antr": 3.8848,
+   "sec": 505.3
+  },
+  {
+   "pas": 1800,
+   "pierdere_antr": 3.8451,
+   "sec": 531.6
+  },
+  {
+   "pas": 1900,
+   "pierdere_antr": 3.3638,
+   "sec": 556.6
+  },
+  {
+   "pas": 2000,
+   "pierdere_antr": 3.8124,
+   "sec": 581.8
+  },
+  {
+   "pas": 2100,
+   "pierdere_antr": 3.782,
+   "sec": 608.2
+  },
+  {
+   "pas": 2200,
+   "pierdere_antr": 3.558,
+   "sec": 635.0
+  },
+  {
+   "pas": 2300,
+   "pierdere_antr": 3.8014,
+   "sec": 661.6
+  },
+  {
+   "pas": 2400,
+   "pierdere_antr": 3.5883,
+   "sec": 688.2
+  },
+  {
+   "pas": 2500,
+   "pierdere_antr": 3.5976,
+   "sec": 714.2
+  },
+  {
+   "pas": 2600,
+   "pierdere_antr": 3.6807,
+   "sec": 750.1
+  },
+  {
+   "pas": 2700,
+   "pierdere_antr": 3.4785,
+   "sec": 799.3
+  },
+  {
+   "pas": 2800,
+   "pierdere_antr": 3.5568,
+   "sec": 837.6
+  },
+  {
+   "pas": 2900,
+   "pierdere_antr": 3.7064,
+   "sec": 867.5
+  },
+  {
+   "pas": 3000,
+   "pierdere_antr": 3.5061,
+   "sec": 896.0
+  }
+ ],
+ "bpo_raspuns_pasaj_jumatate": 2.1758,
+ "bpo_raspuns_pasaj_mutat": 0.9417,
+ "mutat": {
+  "deplasare_simboluri": 24,
+  "raspuns_intreg_in_pasaj_procent": 100.0
+ }
+}

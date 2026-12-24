@@ -1,6 +1,6 @@
 # SIM-5 · Felurile de mărire 4 → 8 — REZULTAT
 
-**Varianta (2), bugetul lung (2026-12-24 07:35, ora României): rulată întreagă; ambele praguri ale fișelor PICĂ — rămâne regula de azi (Gz).**
+**Varianta (2), bugetul lung (2026-12-24 06:50, ora României): rulată întreagă; ambele praguri ale fișelor PICĂ — rămâne regula de azi (Gz).**
 Varianta (1) (oprită la pază, 23 dec) e păstrată neschimbată mai jos, cu cifrele ei.
 
 **SIMULARE pe procesor** (2 nuclee, în cloud), model mic, Wikipedia RO (CC BY-SA 4.0). Condițiile și pragurile: `PREDICTIE.md` (neschimbate);

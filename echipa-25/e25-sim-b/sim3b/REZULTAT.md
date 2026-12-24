@@ -32,3 +32,20 @@ corect (−12 % la 1.500, −38 % la 2.000). (b) trece — corect. Textul obișn
 - Perechile sunt după tipar: pasajul **începe chiar cu răspunsul** (prima propoziție a articolului), deci „cititul” aici e copiere aproape
   literală dintr-un loc ușor de găsit. Nu spune nimic despre întrebări adevărate, pasaje lungi sau răspunsuri care cer să combini idei.
 - O singură sămânță la L1b; model 4 × 256, 3.000 de pași. Nimic despre Kronos, despre rezerva de date a lui Adrian sau despre placă.
+
+## Adăugat 2026-12-24 07:10 — cele două feluri cerute de centru (nota din 23 dec 23:07)
+Predicția: `PREDICTIE-2.md` (scrisă înaintea cifrelor). L1b-s1 antrenat din nou la fel (`python3 cod/sim3.py --brat L1 --nume L1b-extra --samanta 1
+--pasi 3000 --qa 0.30 --extra`, ~15 min); paza: cele patru note vechi au ieșit **la bit** aceleași (0,3848 / 1,1278 / 2,5245 / 1,9696). Cifrele: `rezultate/sim3b/L1b-extra-s1.json`.
+| pasajul pus în față (L1b-s1, 600 de perechi nevăzute) | biți pe octet ai răspunsului bun |
+|---|---|
+| bun, la început | 0,3848 |
+| **bun, dar după 24 de simboluri dintr-un pasaj străin** (tăiat la coadă; propoziția-răspuns întreagă în toate 600) | **0,9417** |
+| fără pasaj | 1,1278 |
+| **pe jumătate bun** (același articol, fără propoziția-răspuns) | **2,1758** |
+| străin (la întâmplare) | 2,5245 |
+
+**Fraza pentru centru:** un pasaj pe jumătate bun (subiectul bun, răspunsul lipsă) strică aproape cât unul străin (2,18 față de 2,52, iar fără pasaj
+1,13) — modelul copiază ce găsește la locul obișnuit, fără să vadă că răspunsul lipsește; pasajul bun mutat cu 24 de simboluri mai încolo ajută încă
+doar puțin (−16 % față de fără pasaj, față de −66 % la început), deci modelul a învățat în mare parte „copiază de la începutul ferestrei”, nu
+„caută răspunsul în pasaj”. Predicția mea s-a potrivit la „pe jumătate bun” (1,6–2,2) și a fost puțin prea bună la „mutat” (0,5–0,9).
+SIMULARE pe procesor, o singură sămânță, perechi după tipar; nimic despre Kronos.
