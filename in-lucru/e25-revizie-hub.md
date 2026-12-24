@@ -1,1 +1,1 @@
-liber · terminat 2026-12-24 16:47 · următorul pas: o trecere la 2–3 ore (prag-comenzi, verifica-stari) sau o notă nouă a centrului; tura_1622.py așteaptă --aplica
+ocupat · început 2026-12-24 18:41 · sarcina: nota centrului 18:01 (DECIZII.md arhivare, PROBE-1.md împărțire, stările care mint, ceasurile) · estimat gata: 20:10
