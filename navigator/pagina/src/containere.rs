@@ -28,6 +28,11 @@ pub trait Ask {
     fn scrolling(&mut self, _n: Node) -> Option<[f64; 4]> {
         None
     }
+    /// Which way the last relative scroll of a scroll container went, on each axis: (x, y), -1 = left / up, 1 = right /
+    /// down, 0 = it never went on that axis; `None` = never scrolled so.
+    fn scrolled(&mut self, _n: Node) -> Option<[i8; 2]> {
+        None
+    }
     /// How a custom property is registered for the element's document: (syntax, initial value); `None` = it is not.
     fn registered(&mut self, _n: Node, _name: &str) -> Option<(String, Option<String>)> {
         None
@@ -558,9 +563,17 @@ impl Q {
             }
             Q::Size(f) => f.holds(x, a, c),
             Q::Style(s) => Some(s.holds(x, a, c)),
-            Q::Scroll(name, w) if name == "scrollable" => {
-                let Some(left) = a.scrolling(x) else { return Some(w.as_deref() == Some("none")) };
-                let can = |i: usize| left[i] >= 0.5;
+            Q::Scroll(name, w) if name == "scrollable" || name == "scrolled" => {
+                // (Each side: top, right, bottom, left. `scrollable`: it can still go there; `scrolled`: the last relative
+                // scroll on that axis went there.)
+                let sides = if name == "scrollable" {
+                    let Some(left) = a.scrolling(x) else { return Some(w.as_deref() == Some("none")) };
+                    left.map(|v| v >= 0.5)
+                } else {
+                    let Some([h, v]) = a.scrolled(x) else { return Some(w.as_deref() == Some("none")) };
+                    [v < 0, h > 0, v > 0, h < 0]
+                };
+                let can = |i: usize| sides[i];
                 let any = (0..4).any(can);
                 let Some(w) = w.as_deref() else { return Some(any) };
                 let mode = a.value(x, "writing-mode").unwrap_or_default();
@@ -589,7 +602,7 @@ impl Q {
                     _ => false,
                 })
             }
-            // (Nothing here sticks or snaps, and nothing remembers where it scrolled.)
+            // (Nothing here sticks or snaps.)
             Q::Scroll(_, w) => Some(w.as_deref() == Some("none")),
         }
     }

@@ -147,7 +147,12 @@ pub struct World {
     pub window: Option<(f64, f64)>,
     /// Another size of the window than the usual one.
     pub view: Option<(f64, f64)>,
+    /// Where each box is scrolled to, as scripts see it (`scrollLeft`, `scrollTop`: negative on an axis that starts at the
+    /// end, see `flips`).
     pub scroll: Vec<(Option<Node>, (f64, f64))>,
+    /// The boxes whose scrolling starts from the right (x) or from the bottom (y): `direction: rtl`, `vertical-rl` …
+    /// (CSSOM View, "scrolling area" origin). Known when they were scrolled.
+    pub flips: BTreeMap<Node, (bool, bool)>,
 }
 
 impl World {
@@ -487,11 +492,27 @@ impl Arbore {
                 None => (l.extent, l.view),
                 Some(e) => l.places.get(&e).filter(|p| p.scrolls).map_or(((0.0, 0.0), (0.0, 0.0)), |p| (p.extent, (p.inner().w, p.inner().h))),
             };
-            *at = (at.0.min(most.0 - seen.0).max(0.0), at.1.min(most.1 - seen.1).max(0.0));
+            let f = el.and_then(|e| self.world.flips.get(&e)).copied().unwrap_or_default();
+            *at = (within(at.0, most.0 - seen.0, f.0), within(at.1, most.1 - seen.1, f.1));
         }
         kept.retain(|s| s.1 != (0.0, 0.0));
         self.world.scroll = kept;
         Some(l)
+    }
+    /// Does the scrolling of a box start from its right side (x) or from its bottom (y)? So it does when its inline axis
+    /// or its block axis runs that way (CSSOM View 4.1, the origin of the scrolling area). Kept for `moved`.
+    fn flips(&mut self, e: Node) -> (bool, bool) {
+        let mut s = core::mem::take(&mut self.styles);
+        let mode = s.computed(self, e, "writing-mode").unwrap_or_default();
+        let rtl = s.computed(self, e, "direction").is_some_and(|d| d == "rtl");
+        self.styles = s;
+        let f = flip_of(&mode, rtl);
+        if f == (false, false) {
+            self.world.flips.remove(&e);
+        } else {
+            self.world.flips.insert(e, f);
+        }
+        f
     }
     /// The content boxes of the elements that are size containers (CSS Conditional 5, 7.2).
     fn container_sizes(&mut self, l: &Layout) -> BTreeMap<Node, (f64, f64)> {
@@ -511,8 +532,16 @@ impl Arbore {
             // (How far a scroll-state container can still scroll, to each side: CSS Conditional 5, 7.5.)
             if kind.contains("scroll-state") {
                 if p.scrolls {
-                    let (x, y) = self.scroll(Some(*n));
                     let i = p.inner();
+                    let (x, y) = self.scroll(Some(*n));
+                    let mode = s.computed(self, *n, "writing-mode").unwrap_or_default();
+                    let f = flip_of(&mode, s.computed(self, *n, "direction").is_some_and(|d| d == "rtl"));
+                    if f == (false, false) {
+                        self.world.flips.remove(n);
+                    } else {
+                        self.world.flips.insert(*n, f);
+                    }
+                    let (x, y) = (if f.0 { x + (p.extent.0 - i.w).max(0.0) } else { x }, if f.1 { y + (p.extent.1 - i.h).max(0.0) } else { y });
                     let mut left = [y, (p.extent.0 - i.w - x).max(0.0), (p.extent.1 - i.h - y).max(0.0), x];
                     // (`hidden` scrolls only for scripts: the user cannot.)
                     let shut = |s: &mut crate::stil::Styles, k: &str| s.computed(self, *n, k).is_some_and(|v| v == "hidden" || v == "clip");
@@ -565,7 +594,17 @@ impl Arbore {
         let mut by = if p.fixed { (0.0, 0.0) } else { self.scroll(if doc == 0 { None } else { Some(doc) }) };
         let mut up = p.up;
         while let Some(u) = up {
-            let s = self.scroll(Some(u));
+            let mut s = self.scroll(Some(u));
+            // (An axis that starts at the end: 0 is the far side of what is laid out.)
+            if let (Some(f), Some(q)) = (self.world.flips.get(&u), l.places.get(&u)) {
+                let i = q.inner();
+                if f.0 {
+                    s.0 += (q.extent.0 - i.w).max(0.0);
+                }
+                if f.1 {
+                    s.1 += (q.extent.1 - i.h).max(0.0);
+                }
+            }
             by = (by.0 + s.0, by.1 + s.1);
             up = l.places.get(&u).and_then(|q| q.up).filter(|z| *z != u);
         }
@@ -953,12 +992,17 @@ impl Pagina for Arbore {
                     None => return,
                 },
             };
-            let (x, y) = (x.min(most.0 - view.0).max(0.0), y.min(most.1 - view.1).max(0.0));
+            let f = match el.filter(|e| *e != doc) {
+                Some(e) => self.flips(e),
+                None => (false, false),
+            };
+            let (x, y) = (within(x, most.0 - view.0, f.0), within(y, most.1 - view.1, f.1));
             if (x, y) != (0.0, 0.0) {
                 self.world.scroll.push((el, (x, y)));
             }
             // (A scroll-state container answers its queries by where it is now.)
             if let Some(e) = el {
+                let (x, y) = (if f.0 { x + (most.0 - view.0).max(0.0) } else { x }, if f.1 { y + (most.1 - view.1).max(0.0) } else { y });
                 let mut now = [y, (most.0 - view.0 - x).max(0.0), (most.1 - view.1 - y).max(0.0), x];
                 let mut st = core::mem::take(&mut self.styles);
                 for (k, (i, j)) in [("overflow-x", (1, 3)), ("overflow-y", (0, 2))] {
@@ -972,6 +1016,21 @@ impl Pagina for Arbore {
                     self.styles.anew();
                 }
             }
+        }
+    }
+    fn scrolled_toward(&mut self, el: Option<Node>, x: i8, y: i8) {
+        // (The window, or the page of a frame, is the scrolling of its root element.)
+        let e = match el {
+            None => self.parent_element(0),
+            Some(d) if self.kind(d) == Some(NodeKind::Document) => self.parent_element(d),
+            Some(e) => Some(e).filter(|e| self.kind(*e) == Some(NodeKind::Element)),
+        };
+        let Some(e) = e else { return };
+        let was = self.styles.scrolled.get(&e).copied().unwrap_or([0, 0]);
+        let now = [if x != 0 { x } else { was[0] }, if y != 0 { y } else { was[1] }];
+        if now != was || !self.styles.scrolled.contains_key(&e) {
+            self.styles.scrolled.insert(e, now);
+            self.styles.anew();
         }
     }
     fn document(&self) -> Node {
@@ -1842,4 +1901,20 @@ fn origin_px(v: &str, w: f64, h: f64) -> Option<String> {
         }
     }
     Some(out)
+}
+
+/// A place to scroll to, kept between the ends: `0 ..= most`, or `-most ..= 0` on an axis that starts at the end.
+fn within(v: f64, most: f64, flipped: bool) -> f64 {
+    let most = most.max(0.0);
+    let v = if v.is_finite() { v } else { 0.0 };
+    if flipped { v.max(-most).min(0.0) } else { v.min(most).max(0.0) }
+}
+/// Which axes of a box with this writing mode and direction scroll from their far end: (x, y).
+fn flip_of(mode: &str, rtl: bool) -> (bool, bool) {
+    match mode {
+        "vertical-rl" | "sideways-rl" | "tb" | "tb-rl" => (true, rtl),
+        "vertical-lr" => (false, rtl),
+        "sideways-lr" => (false, !rtl),
+        _ => (rtl, false),
+    }
 }

@@ -826,6 +826,9 @@ pub trait Pagina {
     }
     /// The page engine keeps it between the ends of what can be scrolled.
     fn set_scroll(&mut self, _el: Option<Node>, _x: f64, _y: f64) {}
+    /// A relative scroll (`scrollBy`, the wheel, a finger, the keys) has just moved `el`: the sign of the move on each axis
+    /// (0 = not on that one; the axis then keeps its last way). For `scroll-state(scrolled: …)` (CSS Conditional 5, 7.5).
+    fn scrolled_toward(&mut self, _el: Option<Node>, _x: i8, _y: i8) {}
     /// Something a script changed has to be drawn.
     fn redraw(&mut self) {}
 

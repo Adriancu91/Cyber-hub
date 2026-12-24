@@ -3,10 +3,11 @@
 
 // ---- scrolling (CSSOM View 12)
 
-/** Moves a scrolled box (id) or the page (null); the events come if it really moved. */
-function scrollBox(id, x, y) {
+/** Moves a scrolled box (id) or the page (null); the events come if it really moved. `by` = a relative scroll (the page
+ *  engine remembers which way it went, for `scroll-state(scrolled)`). */
+function scrollBox(id, x, y, by = false) {
   const before = hScroll(id);
-  hSetScroll(id, x, y);
+  hSetScroll(id, x, y, by);
   const after = hScroll(id);
   if (after[0] !== before[0] || after[1] !== before[1]) scrolled(id);
 }

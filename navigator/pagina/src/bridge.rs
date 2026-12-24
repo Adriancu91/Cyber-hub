@@ -2062,7 +2062,18 @@ impl<P: Pagina + 'static> Bridge<P> {
             }
             Op::setScroll => {
                 self.work.changed = true;
-                p.set_scroll(node(a, 0), num(a, 1), num(a, 2));
+                let el = node(a, 0);
+                let was = p.scroll(el);
+                p.set_scroll(el, num(a, 1), num(a, 2));
+                // (A relative scroll: which way it really went, for `scroll-state(scrolled)`.)
+                if flag(a, 3) {
+                    let now = p.scroll(el);
+                    let way = |d: f64| if d > 0.25 { 1 } else if d < -0.25 { -1 } else { 0 };
+                    let (x, y) = (way(now.0 - was.0), way(now.1 - was.1));
+                    if (x, y) != (0, 0) {
+                        p.scrolled_toward(el, x, y);
+                    }
+                }
                 V::Undefined
             }
             Op::redraw => {

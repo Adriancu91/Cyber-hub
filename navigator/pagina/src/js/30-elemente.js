@@ -1990,7 +1990,7 @@ function focusInside(s) {
   }
   return first;
 }
-const canFocus = (s) => (focusable(s) || (s.local === 'option' && openListOf(s) !== null && !optionOff(s.id)) || (tabPlace(s) !== null && !isDisabled(s)) || (s.ns === HTML && hAttr(s.id, 'contenteditable') !== null && editWord(s.id) !== 'false' && editWord(s.id) !== null)) && (s.ns !== SVG || !svgHidden(s)) && !(s.local === 'button' && isListButton(s));
+const canFocus = (s) => (focusable(s) || focusScroller(s) || (s.local === 'option' && openListOf(s) !== null && !optionOff(s.id)) || (tabPlace(s) !== null && !isDisabled(s)) || (s.ns === HTML && hAttr(s.id, 'contenteditable') !== null && editWord(s.id) !== 'false' && editWord(s.id) !== null)) && (s.ns !== SVG || !svgHidden(s)) && !(s.local === 'button' && isListButton(s));
 
 /** The properties whose value is a `<position>` (or a list of them, or one axis of it): as computed, each axis is a
  * `<length-percentage>` (CSS Values 4: `left` 0%, `center` 50%, `right 10px` `calc(100% - 10px)`). */

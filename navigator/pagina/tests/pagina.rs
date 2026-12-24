@@ -4290,3 +4290,36 @@ fn container_scrollable() {
         assert_eq!(lines(&mut p), ["noyes yesno nono"]);
     });
 }
+
+#[test]
+fn container_scrolled() {
+    // CSS Conditional 5, 7.5: `scroll-state(scrolled: …)` by the way the last relative scroll went, each axis kept apart;
+    // an absolute scroll does not change it. CSSOM View: in `direction: rtl` `scrollLeft` goes from 0 below zero.
+    run(|| {
+        let mut tree = Arbore::new(true);
+        tree.world.url = "https://exemplu.ro/pagina.html".into();
+        tree.world.now_ms = Some(now);
+        (tree.world.styled, tree.world.laid) = (true, true);
+        tree.open(
+            "<style>.s { container-type: scroll-state; overflow: scroll; width: 100px; height: 100px } .s > div { height: 600px; width: 600px }
+            span { --w: none }
+            @container scroll-state(scrolled: top) { span { --w: top } }
+            @container scroll-state(scrolled: bottom) { span { --w: bottom } }
+            @container scroll-state(scrolled: inline-end) { span { --x: end } }</style>
+            <div id=s class=s><div><span id=a></span></div></div><div id=r class=s style='direction: rtl'><div><span id=b></span></div></div>
+            <script>
+            const s = document.getElementById('s'), r = document.getElementById('r'), w = (id) => getComputedStyle(document.getElementById(id)).getPropertyValue('--w');
+            const out = [w('a')];
+            s.scrollTop = 200; out.push(w('a'));
+            s.scrollBy(0, -50); out.push(w('a'));
+            s.scrollBy(100, 0); out.push(w('a'));
+            s.scrollBy(0, 300); out.push(w('a'), s.scrollTop);
+            r.scrollBy(-150, 0); out.push(r.scrollLeft, getComputedStyle(document.getElementById('b')).getPropertyValue('--x'));
+            r.scrollLeft = -10000; out.push(r.scrollLeft);
+            console.log(out.join(' '));</script>",
+        );
+        let mut p = Page::new(tree, Limits { max_steps: 100_000_000, ..Limits::default() }).expect("the prelude runs");
+        p.load();
+        assert_eq!(lines(&mut p), ["none none top top bottom 450 -150 end -500"]);
+    });
+}
