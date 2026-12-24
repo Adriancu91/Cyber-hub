@@ -1,1 +1,1 @@
-ocupat · început 2026-12-24 11:40 · sarcina: runda a șaptea (BUTOANE.md, propunerea stare/rezultat C-205 și C-210, trecerea cu prag_comenzi și verifica_stari) · estimat gata: 12:40
+liber · terminat 2026-12-24 11:45 · următorul pas: o trecere la 2–3 ore cu prag-comenzi și verifica-stari (fără --aplica), sau o notă nouă a centrului în SARCINA.md

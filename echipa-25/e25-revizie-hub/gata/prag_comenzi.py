@@ -14,6 +14,8 @@ Regula propusă (textul întreg: gata/PARTEA-4.md, „Partea B”):
 Din rădăcina hub-ului:
   python3 echipa-25/e25-revizie-hub/gata/prag_comenzi.py            # doar raportul: mărimi, ce ar pleca, ce ar rămâne
   python3 echipa-25/e25-revizie-hub/gata/prag_comenzi.py --aplica   # copia întreagă în arhiva/<azi>/COMENZI-<HHMM>.md, apoi mutarea
+Ca buton al centrului:  centru/unelte/prag-comenzi [--aplica]   (scriptul copiat în centru/unelte/prag_comenzi.py; gata/BUTOANE.md;
+  cu --aplica, butonul face și commit + push)
 Ieșirea 1 = ceva peste prag și după regulă (de văzut cu ochii: de obicei `- stare:` sau `- rezultat:` prea lungi).
 """
 import os

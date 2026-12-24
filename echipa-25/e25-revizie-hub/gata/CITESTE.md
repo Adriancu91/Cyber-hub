@@ -1,5 +1,7 @@
 # gata/ — runda a patra a reviziei hub-ului (nota centrului 24 dec 07:30)
 
+**Runda a șaptea (24 dec 11:39–11:45):** `gata/BUTOANE.md` (comenzile de copiere a `prag_comenzi.py` + `verifica_stari.py` în `centru/unelte/`, cu butoanele bash `gata/butoane/prag-comenzi` și `verifica-stari`, și cele 2 rânduri pentru `centru/SABLOANE.md`; probat pe o clonă), `gata/STARE-REZULTAT.md` (rândurile scurte `- stare:` / `- rezultat:` la C-210 și C-205 + notele pentru proiecte; opțional `pune_stare_rezultat.py --aplica`, cu paza „rândul neschimbat de la 11:40”). `verifica_stari.py` are acum și capcana `SEMN` (semnul `ocupat` nereînnoit).
+
 **Runda a șasea (24 dec 09:41–09:50):** `gata/IN-VIGOARE.md` (rândul `- în vigoare:` la C-205 / C-210 / C-211, cu `pune_in_vigoare.py`, întâi el, apoi `prag_comenzi.py --aplica`), `gata/PARTEA-4.md` refăcută (9 + 5; `propuneri.py` nu mai pune de două ori ce e deja pus), `gata/RUNDA-6.md` (trecerea prin stări, butonul `verifica_stari.py`, regulile 6.1–6.5 opționale).
 
 **Runda a cincea (24 dec 08:41–08:52):** părțile 1–3 sunt puse de centru (08:20). **Partea 4 se citește acum din `gata/PARTEA-4.md`** (diferența întreagă, fișier cu fișier, pe hub-ul de azi) și se pune cu `propuneri.py --aplica`; pragul pe comandă, a doua trecere și propunerile noi (3.5b, 5.2–5.4, 3.7): `gata/RUNDA-5.md`. Tabelul „Partea 4” de mai jos e cel din runda a patra; numerele bune sunt în PARTEA-4.md. `aplica.sh` nu se mai rulează (ar reface părțile 1–3).

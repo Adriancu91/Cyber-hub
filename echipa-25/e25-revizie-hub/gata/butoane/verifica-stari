@@ -1,0 +1,6 @@
+#!/bin/bash
+# Butonul „verifica-stari”: trece prin stare/*.md și in-lucru/*.md; nu schimbă nimic.
+# VIITOR = ora scrisă e după commitul care a scris-o (ora estimată, nu din `date`) · GATA+ = `GATA` sus cât sesiunea lucrează
+# SEMN = `ocupat` de peste 2 h fără `reînnoit` în ultima oră (echipa-25/REGULI.md §1 p. 2). Ieșirea 1 = cel puțin o capcană.
+H=${HUB:-/home/claude/cyber-hub}; cd "$H" && git pull -q --rebase || { echo "!!! PULL EȘUAT — hub-ul local e vechi, NU te baza pe ce urmează"; }
+python3 centru/unelte/verifica_stari.py

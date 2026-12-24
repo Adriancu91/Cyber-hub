@@ -1,0 +1,11 @@
+#!/bin/bash
+# Butonul „prag-comenzi”: COMENZI.md față de prag (fișierul 80.000, o comandă 8.000, o notă 1.500 de octeți). Fără argument doar arată.
+# prag-comenzi --aplica → copia întreagă în arhiva/<azi>/COMENZI-<HHMM>.md (identică la octet), mută notele vechi după regulă, commit + push.
+# Regula și scriptul: centru/unelte/prag_comenzi.py (din echipa-25/e25-revizie-hub/gata/, 24 dec 2026).
+H=${HUB:-/home/claude/cyber-hub}; cd "$H" && git pull -q --rebase || { echo "!!! PULL EȘUAT — hub-ul local e vechi, NU te baza pe ce urmează"; }
+python3 centru/unelte/prag_comenzi.py "$@"; R=$?
+[ "$1" = --aplica ] || exit $R
+git diff --quiet -- COMENZI.md && { echo "nimic mutat, niciun commit"; exit $R; }
+git add COMENZI.md arhiva/ && git commit -qm "centru: prag COMENZI.md ($(wc -c < COMENZI.md) octeti)" || { echo "!!! COMMIT EȘUAT"; exit 8; }
+for i in 1 2 3 4; do git push -q 2>/tmp/prag-push.err && break; git pull -q --rebase || true; [ $i = 4 ] && { cat /tmp/prag-push.err; echo "!!! PUSH EȘUAT de 4 ori — mutarea NU a ajuns în hub"; exit 9; }; done
+echo "scris + împins (COMENZI.md $(wc -c < COMENZI.md) octeți)"; exit $R
