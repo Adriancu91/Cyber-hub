@@ -13,7 +13,8 @@ Părțile (fixate în `PREINREGISTRARE.md`, înainte de orice cifră):
 - **R4-EN-MAT**: EN VIII matematică, Subiectele I și II — itemi cu variantele a)–d) din subiect; varianta corectă =
   litera din barem. Se notează alegerea (biți pe variantă, ca la RAT-1).
 - **R4-EN-RO**: EN VIII română — doar itemii cu variantele a)–d) din subiect (scrise „a)” sau, de la 1.7, „a.”) și o
-  singură literă la acel item în barem (de la 1.8 și litera fără semn, dacă itemul din barem nu are nimic altceva);
+  singură literă la acel item în barem (de la 1.8 și litera fără semn, dacă itemul din barem nu are nimic altceva;
+  de la 1.9 și litera singură scrisă după „răspuns … corect:”, dacă e singura literă a–d din acel item);
   promptul are în față textul (textele) de la începutul subiectului.
 - **R4-BAC-MAT** (informativ): Bac E.c, Subiectul I — biți pe octet pe rezolvarea din barem (fără punctaje),
   cu enunțul în față.
@@ -36,9 +37,9 @@ from pathlib import Path
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 from comun import (DATA_REGULII, TEMEI, alta_proba_e_c, cheie_pereche, normalizeaza, prompt_alegere, scrie_jsonl,  # noqa: E402
                    sha256_fisier)
-from pdftext import PdfNecitit, text_pdf  # noqa: E402
+from pdftext import _SYMBOL, PdfNecitit, text_pdf  # noqa: E402
 
-VERSIUNE = "1.8"
+VERSIUNE = "1.9"
 ITEMI = "itemi_r4.jsonl"
 MANIFEST_SURSE = "MANIFEST_R4_SURSE.json"
 LITERE = "abcd"
@@ -64,11 +65,25 @@ _LITERA_SINGURA = re.compile(r"(?<![0-9A-Za-zĂÂÎȘȚăâîșț])([a-d])(?![0-
 # `pdftotext` scrie U+0001–U+0004 în 2 grupuri Bac, cititorul propriu nu (1.7). Se scot din textul AMBILOR cititori,
 # înainte de orice tăiere și comparare — singura schimbare a textului; nicio pereche de semne „egale”.
 _CONTROL = re.compile(r"[\x00-\x08\x0b\x0e-\x1f\x7f]")
+# 1.9: semnele fontului Symbol scrise în zona privată (U+F020–U+F0FF = 0xF000 + codul din fontul Symbol, cum le scrie
+# Word în /ToUnicode). Raportul 1.8 (24 dec 04:48): 17 itemi EN matematică scoși pentru „semne necitite” — U+F0B0 (34),
+# U+F0A2 (12), U+F0D7 (3), U+F05B (1) și 6 bucăți de paranteze mari (U+F0E6–E8, U+F0F9–FB). Lista EXACTĂ a perechilor:
+# U+F000 + cod → `_SYMBOL[cod]` (tabelul fontului Symbol din `pdftext.py`, 1.7), DOAR când rezultatul nu e tot în zona
+# privată (bucățile de paranteze mari rămân necitite, deci itemul tot nu intră). Se face în textul AMBILOR cititori,
+# înainte de orice tăiere și comparare (ca semnele de control); paza celor doi cititori rămâne neschimbată.
+PUA_SYMBOL = {0xF000 + cod: v for cod, v in _SYMBOL.items()
+              if 0x20 <= cod <= 0xFF and not all("\ue000" <= ch <= "\uf8ff" for ch in v)}
 
 
 def curata(text: str) -> str:
-    rand = [r for r in normalizeaza(_CONTROL.sub("", text)).split("\n") if r != "\f" and not _SUBSOL.match(r)]
+    text = _CONTROL.sub("", text).translate(PUA_SYMBOL)
+    rand = [r for r in normalizeaza(text).split("\n") if r != "\f" and not _SUBSOL.match(r)]
     return "\n".join(rand)
+
+
+def semne_symbol_traduse(text: str) -> int:
+    """Doar pentru raport (1.9): câte semne din zona privată au fost traduse după `PUA_SYMBOL`."""
+    return sum(1 for ch in text if ord(ch) in PUA_SYMBOL)
 
 
 def _toate_sectiunile(text: str) -> list[tuple[str, str]]:
@@ -173,6 +188,25 @@ def litera_doar(t: str) -> str | None:
     return m.group(1) if m else None
 
 
+# 1.9, DOAR la română: raportul 1.8 (24 dec 04:48) arată, la toți cei 15 itemi tăiați, forma baremului fără literă cu
+# semn: 21–80 de semne, cuvintele „răspuns” și „corect” și „:”, exact O literă a–d singură, nicio variantă scrisă întreg.
+# Deci baremul scrie litera singură, dar cu alte cuvinte în jur („Pentru indicarea răspunsului corect: c”). Regula:
+# litera e cea scrisă imediat după „răspuns… [cel mult 2 cuvinte] corect… [este]” + „:” / „–” (cel mult „varianta” / „litera”
+# între ele), urmată de capăt sau de un semn de punctuație (nu de un cuvânt: „a treia” nu e litera „a”), și e SINGURA
+# literă a–d singură din tot itemul din barem. Tot „exact o literă la acel item” (`PREINREGISTRARE.md` §3).
+_DUPA_RASPUNS = re.compile(r"(?i:r[ăa]spuns\w*\s+(?:\w+\s+){0,2}?corect\w*(?:\s+(?:este|e))?)\s*[:\-–—]\s*(?:(?i:varianta|litera)\s+)?"
+                           r"([a-d])(?=\s*(?:$|[).;,:–—\-(]))")
+
+
+def litera_dupa_raspuns_corect(t: str) -> str | None:
+    """1.9 (doar română): litera de după „răspuns … corect:”, dacă e singura literă a–d singură din item. Altfel None."""
+    u = _un_rand(t)
+    m = _DUPA_RASPUNS.findall(u)
+    if len(m) != 1 or len(_LITERA_SINGURA.findall(u)) != 1:
+        return None
+    return m[0]
+
+
 def litera_din_barem(sect_barem: str, numar: int, tipare: tuple = (_VARIANTA,), doar_litera: bool = False) -> str | None:
     """Litera de la itemul `numar` din barem, doar dacă e una singură (altfel None). La română (1.7) litera poate fi
     scrisă „c)” sau „c.” — tot una singură trebuie să fie, cu oricare din semne; de la 1.8 (`doar_litera`, română)
@@ -184,7 +218,7 @@ def litera_din_barem(sect_barem: str, numar: int, tipare: tuple = (_VARIANTA,), 
             if len(litere) == 1:
                 return litere.pop()
             if not litere and doar_litera:
-                return litera_doar(t)
+                return litera_doar(t) or litera_dupa_raspuns_corect(t)
             return None
     return None
 
@@ -212,6 +246,22 @@ def forma_barem_fara_litera(tb: str, var: list[str]) -> Counter:
     tf = _fara_spatii(t)
     k = sum(1 for v in var if len(_fara_spatii(v)) >= 3 and _fara_spatii(v) in tf)
     c[f"barem fără literă: conține întreg textul a {k} variante"] += 1
+    # 1.9: unde stă litera singură față de cuvinte (doar numere): câte cuvinte sunt înainte de „răspuns”, dacă „:”
+    # vine chiar înainte de literă, ce urmează după ea.
+    m = re.search(r"(?i)r[ăa]spuns", t)
+    if m:
+        k = len(t[: m.start()].split())
+        c[f"barem fără literă: {min(k, 4)}{'+' if k > 4 else ''} cuvinte înainte de „răspuns”"] += 1
+    ls = list(_LITERA_SINGURA.finditer(t))
+    if len(ls) == 1:
+        x = ls[0]
+        if re.search(r"[:\-–—]\s*(?:(?i:varianta|litera)\s+)?$", t[: x.start()]):
+            c["barem fără literă: „:” / „–” chiar înainte de literă"] += 1
+        dupa = t[x.end():].strip()
+        fel = ("nimic" if not dupa else "un semn, apoi text" if re.match(r"[).;,:–—\-(]", dupa) and
+               re.search(r"[A-Za-zĂÂÎȘȚăâîșț]", dupa) else "doar semne" if not re.search(r"[A-Za-zĂÂÎȘȚăâîșț]", dupa)
+               else "un cuvânt direct")
+        c[f"barem fără literă: după literă — {fel}"] += 1
     return c
 
 
@@ -328,8 +378,12 @@ def itemi_alegere(doc_id: str, examen: str, subiect: str, barem: str, meta: dict
                     if nb == n:
                         raport["numarate"].update(forma_barem_fara_litera(tb, tv[1]))
                 continue
-            if examen == "R4-EN-RO" and not _litere(next((tb for nb, tb in itemi_b if nb == n), ""), tipare):
-                raport["numarate"]["română: litera din barem fără semn (1.8)"] += 1
+            tb_n = next((tb for nb, tb in itemi_b if nb == n), "")
+            if examen == "R4-EN-RO" and not _litere(tb_n, tipare):
+                if litera_doar(tb_n):
+                    raport["numarate"]["română: litera din barem fără semn (1.8)"] += 1
+                else:
+                    raport["numarate"]["română: litera după „răspuns … corect:” (1.9)"] += 1
             enunt, var = tv
             grup = f"{doc_id}-s{sect}-{n:02d}"
             prompt = prompt_alegere(pasaj, enunt)
@@ -393,6 +447,7 @@ def examen_de(f: dict) -> str:
 def _itemi(dest: Path, man: dict, extractor: str, scrie_text: bool) -> tuple[list, list, list, list]:
     texte: dict[str, str] = {}
     folosit: dict[str, str] = {}
+    traduse: dict[str, int] = {}
     rapoarte: list[dict] = []
     for f in man["fisiere"]:
         if alta_proba_e_c(f["nume"]):
@@ -408,6 +463,7 @@ def _itemi(dest: Path, man: dict, extractor: str, scrie_text: bool) -> tuple[lis
         if scrie_text:
             (dest / "text" / f"{f['sha256']}.txt").write_text(t, encoding="utf-8", newline="\n")
         texte[f["sha256"]] = curata(t)
+        traduse[f["sha256"]] = semne_symbol_traduse(t)
         folosit[f["sha256"]] = cine
     bune, singure = perechi([f for f in man["fisiere"] if f["sha256"] in texte and not alta_proba_e_c(f["nume"])])
     itemi: list[dict] = []
@@ -421,6 +477,9 @@ def _itemi(dest: Path, man: dict, extractor: str, scrie_text: bool) -> tuple[lis
                   "numarate": Counter(), "extractor": folosit[sub["sha256"]]}
         raport["numarate"].update(titluri(texte[sub["sha256"]]))
         raport["numarate"].update({"barem: " + k: v for k, v in titluri(texte[bar["sha256"]]).items()})
+        for cine_e, f_ in (("subiect", sub), ("barem", bar)):
+            if traduse.get(f_["sha256"]):
+                raport["numarate"][f"semne Symbol din zona privată traduse în {cine_e} (1.9)"] += traduse[f_["sha256"]]
         fn = itemi_alegere if ex in ("R4-EN-MAT", "R4-EN-RO") else itemi_biti
         itemi += fn(doc_id, ex, texte[sub["sha256"]], texte[bar["sha256"]], meta, raport)
         raport["motive"] = dict(raport["motive"])

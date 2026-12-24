@@ -10,6 +10,7 @@ from __future__ import annotations
 
 import hashlib
 import json
+import re
 import shutil
 import subprocess
 import sys
@@ -27,9 +28,12 @@ import pdftext  # noqa: E402
 from comun import cheie_pereche, clasifica, sha256_fisier  # noqa: E402
 
 
-def pdf_simplu(randuri: list[str], cu_tounicode: bool = True, flux_extra: bytes = b"") -> bytes:
-    """Un PDF de o pagină, scris de mână: font simplu, codurile 1–5 duse prin /ToUnicode la ă â î ș ț."""
+def pdf_simplu(randuri: list[str], cu_tounicode: bool = True, flux_extra: bytes = b"", cu_pua: bool = False) -> bytes:
+    """Un PDF de o pagină, scris de mână: font simplu, codurile 1–5 duse prin /ToUnicode la ă â î ș ț. Cu `cu_pua`
+    (1.9), codul 6 („°” în rânduri) e dus prin /ToUnicode la U+F0B0, cum scrie Word semnul Symbol „°”."""
     speciale = {"ă": 1, "â": 2, "î": 3, "ș": 4, "ț": 5}
+    if cu_pua:
+        speciale["°"] = 6
 
     def cod(s: str) -> bytes:
         out = bytearray()
@@ -46,7 +50,8 @@ def pdf_simplu(randuri: list[str], cu_tounicode: bool = True, flux_extra: bytes 
     flux += b"ET\n" + flux_extra
     comp = zlib.compress(flux)
     cmap = (b"/CIDInit /ProcSet findresource begin 12 dict begin begincmap\n1 begincodespacerange <00> <FF> "
-            b"endcodespacerange\n5 beginbfchar\n<01> <0103>\n<02> <00E2>\n<03> <00EE>\n<04> <0219>\n<05> <021B>\n"
+            b"endcodespacerange\n" + (b"6" if cu_pua else b"5") + b" beginbfchar\n<01> <0103>\n<02> <00E2>\n<03> <00EE>\n"
+            b"<04> <0219>\n<05> <021B>\n" + (b"<06> <F0B0>\n" if cu_pua else b"") +
             b"endbfchar\nendcmap CMapName currentdict /CMap defineresource pop end end\n")
     ob = [b"<< /Type /Catalog /Pages 2 0 R >>",
           b"<< /Type /Pages /Kids [3 0 R] /Count 1 >>",
@@ -1070,6 +1075,93 @@ class TestCititor18(unittest.TestCase):
             itemi = [json.loads(x) for x in (dest / cz.ITEMI).read_text(encoding="utf-8").splitlines()]
             corecte = sorted(x["raspuns"] for x in itemi if x["corect"])
             self.assertEqual(corecte, [" a treia varianta", " beta;"])
+
+
+BAREM_RO_19 = ["SUBIECTUL I (60 de puncte)", "A.", "1. Pentru indicarea răspunsului corect: c 2p",
+               "2. Se acordă 2p pentru răspunsul corect – varianta b (2 p)", "3. răspuns corect: varianta a treia 2p",
+               "SUBIECTUL al II-lea (30 de puncte)", "Compunerea: 30p"]
+
+
+class TestCititor19(unittest.TestCase):
+    """Versiunea 1.9 (raportul din 24 dec 04:48: 57 de grupuri, 38 la fel; EN română tot 0 — forma baremului: 21–80 de
+    semne, „răspuns”, „corect”, „:”, o singură literă a–d): la română, litera de după „răspuns … corect:”, dacă e
+    singura literă din item; semnele Symbol din zona privată (U+F0xx) citite după tabelul Symbol, la ambii cititori."""
+
+    def test_litera_dupa_raspuns_corect(self):
+        for t, l in (("Pentru indicarea răspunsului corect: c", "c"), ("Se acordă 2p pentru răspunsul corect: b (2 p)", "b"),
+                     ("răspuns corect – varianta d", "d"), ("Răspuns corect: c. Se acordă 2 p.", "c"),
+                     ("răspunsul corect este: a", "a"), ("indicarea răspunsului corect: litera b;", "b")):
+            self.assertEqual(cz.litera_dupa_raspuns_corect(t), l, t)
+        for t in ("răspuns corect: a sau b", "răspunsul corect: c, nu a", "răspuns corect: varianta a treia",
+                  "Răspuns corect c", "răspuns corect: C", "orice răspuns: c", "răspuns corect: c și d", ""):
+            self.assertIsNone(cz.litera_dupa_raspuns_corect(t), t)
+
+    def test_litera_din_barem_19(self):
+        s = cz.sectiuni(cz.curata("\n".join(BAREM_RO_19)))["I"]
+        ambele = (cz._VARIANTA, cz._VARIANTA_PUNCT)
+        self.assertEqual(cz.litera_din_barem(s, 1, ambele, doar_litera=True), "c")
+        self.assertEqual(cz.litera_din_barem(s, 2, ambele, doar_litera=True), "b")
+        self.assertIsNone(cz.litera_din_barem(s, 3, ambele, doar_litera=True))   # „a treia” nu e litera „a”
+        self.assertIsNone(cz.litera_din_barem(s, 1, ambele))                     # fără `doar_litera`: ca în 1.7
+        self.assertIsNone(cz.litera_din_barem(s, 1))                             # matematica: neschimbată
+        # 1.8 rămâne cum era
+        s18 = cz.sectiuni(cz.curata("\n".join(BAREM_RO_18)))["I"]
+        self.assertEqual(cz.litera_din_barem(s18, 1, ambele, doar_litera=True), "c")
+
+    def test_symbol_din_zona_privata(self):
+        self.assertEqual(cz.curata("unghiul de 30\uf0b0, x\uf0a2, 2\uf0d73, \uf05b1"), "unghiul de 30°, x′, 2⋅3, [1")
+        self.assertEqual(cz.PUA_SYMBOL[0xF02D], "\u2212")
+        # bucățile de paranteze mari rămân în zona privată (deci tot „semne necitite”)
+        self.assertEqual(cz.curata("\uf0e6x\uf0f9"), "\uf0e6x\uf0f9")
+        self.assertNotIn(0xF0E6, cz.PUA_SYMBOL)
+        self.assertEqual(cz.semne_symbol_traduse("a\uf0b0\uf0e6\uf0a2"), 2)
+        # doar U+F020–U+F0FF; restul zonei private rămâne neatins
+        self.assertEqual(cz.curata("\ue0b0\uf1b0"), "\ue0b0\uf1b0")
+
+    def test_symbol_pua_la_ambii_cititori(self):
+        """Același PDF (semnul „°” scris ca U+F0B0 prin /ToUnicode): după `curata`, ambii cititori dau „°”."""
+        randuri = ["SUBIECTUL I", "5p 1. Un unghi are 30° de probă, cât are suplementul lui?"]
+        with tempfile.TemporaryDirectory() as d:
+            c = Path(d) / "p.pdf"
+            c.write_bytes(pdf_simplu(randuri, cu_pua=True))
+            t1, _ = cz.text_pdf(c, "propriu")
+            self.assertIn("\uf0b0", t1)
+            self.assertIn("30° de probă", cz.curata(t1))
+            if shutil.which("pdftotext"):
+                t2, _ = cz.text_pdf(c, "pdftotext")
+                self.assertEqual(re.sub(r"\s+", "", cz.curata(t1)), re.sub(r"\s+", "", cz.curata(t2)))
+
+    @unittest.skipUnless(shutil.which("pdftotext"), "pdftotext lipsește")
+    def test_cap_la_cap_romana_dupa_raspuns_corect(self):
+        with tempfile.TemporaryDirectory() as d:
+            dest = Path(d)
+            (dest / "fisiere").mkdir()
+            fis = []
+            for nume, randuri, fel in (("EN_VIII_2026_Limba_si_literatura_romana_var_03.pdf", SUBIECT_RO, "subiect"),
+                                       ("EN_VIII_2026_Limba_si_literatura_romana_bar_03.pdf", BAREM_RO_19, "barem")):
+                fara = str.maketrans("șțăȘȚĂ", "staSTA")
+                fl = b"".join(_rand(50, 800 - 18 * k, r.translate(fara)) for k, r in enumerate(randuri))
+                c = dest / "fisiere" / nume
+                c.write_bytes(pdf_cu_forme(fl))
+                fis.append({"url": "http://subiecte.edu.ro/2026/x/" + nume, "nume": nume, "examen": "EN",
+                            "proba": "romana", "sesiune": "examen", "fel": fel, "an": 2026,
+                            "octeti": c.stat().st_size, "sha256": sha256_fisier(c), "fisier_local": "fisiere/" + nume})
+            (dest / "MANIFEST_R4_SURSE.json").write_text(json.dumps({"fisiere": fis}), encoding="utf-8")
+            r = cz.construieste(dest, "propriu", "pdftotext")
+            v = r["verificare_al_doilea_cititor"]
+            self.assertEqual((v["grupuri"], v["la_fel"], v["scoase_nepotrivire"]), (2, 2, []))
+            self.assertEqual(r["itemi_pe_parte"], {"R4-EN-RO": 2})
+            self.assertEqual(r["fisiere"][0]["numarate"]["română: litera după „răspuns … corect:” (1.9)"], 2)
+            itemi = [json.loads(x) for x in (dest / cz.ITEMI).read_text(encoding="utf-8").splitlines()]
+            corecte = sorted(x["raspuns"] for x in itemi if x["corect"])
+            self.assertEqual(corecte, [" a treia varianta", " beta;"])
+
+    def test_numaratori_19_doar_numere(self):
+        c = cz.forma_barem_fara_litera("Pentru indicarea răspunsului corect: c. Se acordă", ["x1", "y1", "z1", "w1"])
+        self.assertEqual(c["barem fără literă: 2 cuvinte înainte de „răspuns”"], 1)
+        self.assertEqual(c["barem fără literă: „:” / „–” chiar înainte de literă"], 1)
+        self.assertEqual(c["barem fără literă: după literă — un semn, apoi text"], 1)
+        self.assertNotIn("indicarea", " ".join(c))
 
 
 if __name__ == "__main__":

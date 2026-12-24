@@ -84,3 +84,13 @@ Scris 23 dec 2026. Fiecare risc: ce e, cât de rău, ce am făcut, ce rămâne d
   paza celor doi cititori și litera „una singură” din barem rămân.
 - Română „a. b. c. d.”: o literă urmată de punct poate fi și o prescurtare. Aceleași verificări ca la „a)” (patru, în
   ordine, niciuna în enunț, litera din barem una singură) + paza celor doi cititori; doar la română.
+
+## Cititorul PDF, versiunea 1.9 (24 dec 2026, după raportul de la 04:48)
+- **Semnele din zona privată U+F020–U+F0FF** se citesc după tabelul fontului Symbol (U+F000 + cod), la **ambii**
+  cititori. Riscul: un alt font „de simboluri” (Wingdings) folosește aceeași zonă cu alte desene; atunci semnul ar fi
+  citit greșit **la fel** de ambii cititori, iar paza nu l-ar prinde. La matematica EN, numele semnelor din raport sunt
+  doar cele obișnuite din Symbol (°, ′, ⋅, [ și bucăți de paranteze); raportul 1.9 numără pe fiecare pereche câte semne
+  s-au tradus. Bucățile de paranteze mari (rezultat tot în zona privată) nu se traduc: acei itemi rămân afară.
+- **Română, litera după „răspuns … corect:”:** se ia doar dacă e singura literă a–d singură din tot itemul din barem
+  și nu e urmată de un cuvânt („a treia”, „a doua” nu sunt litera „a”). Un barem care ar scrie „răspuns corect: c”
+  dar și altă literă singură (de ex. prepoziția „a”) iese afară — prudent, nu se ghicește.
