@@ -1,0 +1,15 @@
+{
+  "program": "curata_refdesk 0.1.0",
+  "pagini": 2,
+  "randuri_stricate": 0,
+  "fire": 4,
+  "trec": 1,
+  "cuvinte_trec": 115,
+  "nume_inlocuite": 1,
+  "citate_scoase": 1,
+  "blocuri_scoase": 0,
+  "semnaturi_de_mana": 1,
+  "note_ec": 1,
+  "motive": {"R5-fara-inteles": 1, "R7-medical": 1, "R8-fara-raspuns-lung": 2, "R8-un-vorbitor": 1, "TRECE": 1},
+  "birouri": {"Humanities": {"pagini": 1, "fire": 1, "trec": 0, "cuvinte_trec": 0}, "Science": {"pagini": 1, "fire": 3, "trec": 1, "cuvinte_trec": 115}}
+}
