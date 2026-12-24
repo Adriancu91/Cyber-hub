@@ -284,7 +284,7 @@ impl Style {
             }
             match self.get(&name) {
                 Some("medium") => 3.0,
-                Some("thin") => 1.0,
+                Some("thin" | "hairline") => 1.0,
                 Some("thick") => 5.0,
                 Some(v) => length(v, self.size, Some(of), view).unwrap_or(0.0),
                 None if tail == "width" => 3.0,
@@ -340,6 +340,30 @@ impl Work<'_> {
             v => length(v, up.size, Some(up.size), self.view),
         });
         let size = size.unwrap_or(up.size);
+        // (A width that is inherited is the length above, also where the border above is not drawn: CSS Borders 4.)
+        for s in ["top", "right", "bottom", "left"] {
+            let k = alloc::format!("border-{s}-width");
+            if p.get(&k).is_some_and(|v| v.eq_ignore_ascii_case("inherit")) {
+                let w = match up.p.get(&k).map(String::as_str) {
+                    None | Some("medium" | "initial" | "unset" | "inherit") => 3.0,
+                    Some("thin" | "hairline") => 1.0,
+                    Some("thick") => 5.0,
+                    Some(v) => length(v, up.size, None, self.view).unwrap_or(3.0),
+                };
+                p.insert(k, alloc::format!("{w}px"));
+            }
+            for k in [alloc::format!("padding-{s}"), alloc::format!("margin-{s}")] {
+                if p.get(&k).is_some_and(|v| v.eq_ignore_ascii_case("inherit")) {
+                    let v = up.p.get(&k).map(String::as_str).filter(|v| !matches!(*v, "initial" | "unset" | "inherit"));
+                    let v = match v {
+                        None => "0px".into(),
+                        Some(v) if v.contains('%') || v == "auto" => v.to_string(),
+                        Some(v) => length(v, up.size, None, self.view).map_or_else(|| v.to_string(), |n| alloc::format!("{n}px")),
+                    };
+                    p.insert(k, v);
+                }
+            }
+        }
         let line = match one(&p, "line-height").as_deref() {
             Some("normal" | "initial") => None,
             Some(v) => v.parse::<f64>().ok().map(|k| k * size).or_else(|| length(v, size, Some(size), self.view)),

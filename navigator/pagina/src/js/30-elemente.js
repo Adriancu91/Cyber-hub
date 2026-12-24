@@ -796,7 +796,7 @@ function computedValue(el, k) {
     else if ((k === 'clip-path' || k === 'shape-outside' || k === 'offset-path') && v.includes('(') && !v.includes('url(')) { const c = shapedValue(k, v); v = c === null ? 'none' : shapeComputed(c !== undefined && /^shape\(/i.test(c) ? c : v, k) ?? v; }
     else if (CORNER_SHAPE.test(k)) v = cornerShapeComputed(v);
     // (A border is never narrower than nothing, also when a sum says so.)
-    else if (/^border-(?:top|right|bottom|left)-width$/.test(k) && /^-[\d.]+(?:e[+-]?\d+)?px$/.test(v)) v = '0px';
+    else if (/^border-(?:top|right|bottom|left|block-start|block-end|inline-start|inline-end)-width$/.test(k)) { if (/^-[\d.]+(?:e[+-]?\d+)?px$/.test(v) || /^(?:none|hidden)$/i.test(styleAsNow(el, `${k.slice(0, -6)}-style`) || 'none')) v = '0px'; }
     else if (k === 'offset-rotate') { const l = lower(v).trim().split(/\s+/); if (l[0] === 'reverse' && (l.length === 1 || /^-?[\d.]+(?:e[+-]?\d+)?deg$/.test(l[1]))) v = `auto ${+((l.length === 1 ? 0 : parseFloat(l[1])) + 180).toFixed(6)}deg`; }
     else if (k === 'd' && v.startsWith('path(')) { const s = absolutePath(pathSteps(unquoted(v.slice(5, -1).trim()))); v = s.length === 0 ? 'none' : `path("${pathText(s)}")`; }
     // (An address as it was written: the page engine may leave it so.)
@@ -910,7 +910,8 @@ const styleHandler = {
   },
   has(t, k) { return k in t || (typeof k === 'string' && (/^\d+$/.test(k) ? +k < styleNames(S(t)).length : (cssKeys.get(k) ?? cssKey(k)) !== '')); },
   ownKeys(t) { X.styleNames?.(); return [...styleNames(S(t)).map((_, i) => `${i}`), ...rOwnKeys(t)]; },
-  getOwnPropertyDescriptor(t, k) { const n = typeof k === 'string' && /^\d+$/.test(k) ? styleNames(S(t))[k] : undefined; return n === undefined ? oGetDesc(t, k) : { value: n, writable: false, enumerable: true, configurable: true }; },
+  // (Who asks what a name is goes on to the class, where the names are attributes: made now, as for `ownKeys`.)
+  getOwnPropertyDescriptor(t, k) { if (X.styleNames && typeof k === 'string' && !(k in t)) X.styleNames(); const n = typeof k === 'string' && /^\d+$/.test(k) ? styleNames(S(t))[k] : undefined; return n === undefined ? oGetDesc(t, k) : { value: n, writable: false, enumerable: true, configurable: true }; },
 };
 const cssKeys = new Map();
 /** The property that a script names so (`marginTop`, `margin-top`, `webkitTransform`), '' = none. */

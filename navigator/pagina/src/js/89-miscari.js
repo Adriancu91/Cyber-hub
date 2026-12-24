@@ -73,7 +73,7 @@ function transitionsOf(r) {
     for (let i = names.length - 1; i >= 0; i--) {
       const n = names[i].startsWith('--') ? names[i] : lower(names[i]);
       if (n === 'none' && names.length === 1) return null;
-      if (n !== prop && !(n === 'all' && (!prop.startsWith('--') || true)) && physical(n) !== prop && !SHORTHANDS.get(n)?.parts.some((p) => p === prop || physical(p) === prop)) continue;
+      if (n !== prop && !(n === 'all' && (!prop.startsWith('--') || true)) && K.sideOf(r.el, ALIASES.get(n) ?? n) !== prop && !SHORTHANDS.get(n)?.parts.some((p) => p === prop || K.sideOf(r.el, p) === prop)) continue;
       return { duration: Math.max(0, timeOfText(at(durations, i))), delay: timeOfText(at(delays, i)), easing: at(easings, i), discrete: lower(at(ways, i)) === 'allow-discrete' };
     }
     return null;
@@ -180,9 +180,10 @@ function framesOfRule(rule, easing) {
       const sum = /^\s*calc\(/i.test(t) ? mathOf(t.trim()) : null, offset = sum !== null ? (sum[1] === '%' ? sum[0] / 100 : NaN) : parseFloat(t) / 100;
       if (!(offset >= 0 && offset <= 1)) continue;
       let f = out.find((y) => y.offset === offset && y.ease.text === ease.text && y.composite === composite);
-      if (f === undefined) out.push((f = { offset, easing: ease.text, ease, composite, values: new Map() }));
+      if (f === undefined) out.push((f = { offset, easing: ease.text, ease, composite, values: new Map(), ordered: true }));
       for (const [p, v] of map) {
-        const name = p.startsWith('--') ? p : physical(p), k = camel(name);
+        // (A logical property stays so: which side it is, the element says when it moves.)
+        const name = p.startsWith('--') ? p : ALIASES.get(p) ?? p, k = camel(name);
         if (v[1] || SHORTHANDS.has(p) || K.animatedName(k) === null) continue;
         for (const y of out) if (y.offset === offset) y.values.delete(k);
         f.values.set(k, v[0]);
@@ -205,7 +206,8 @@ function shownFrames(r, e) {
   }
   return list.map((f) => {
     const o = { offset: f.offset, computedOffset: f.offset, easing: f.ease.text, composite: f.composite };
-    for (const [k, v] of f.values) { const p = K.animatedName(k), x = K.computedOf(r.el, p, v, () => ask(r, p)), c = /color$/.test(p) ? hCColor(x, 0, 0, 0, 1) : null; oDefine(o, k, { value: c === null ? x : K.colorText(c), writable: true, enumerable: true, configurable: true }); }
+    // (A logical property is said as the physical one it is for the element.)
+    for (const [k, v] of f.values) { const p = K.sideOf(r.el, K.animatedName(k)), x = K.computedOf(r.el, p, v, () => ask(r, p)), c = /color$/.test(p) ? hCColor(x, 0, 0, 0, 1) : null; oDefine(o, camel(p), { value: c === null ? x : K.colorText(c), writable: true, enumerable: true, configurable: true }); }
     return o;
   });
 }
@@ -390,7 +392,7 @@ function update(d, l) {
     const fresh = l[i + 2] || !!r.gone;
     r.gone = false;
     if (fresh) stopAll(r);
-    restyle(r, fresh, new Set(l[i + 3] === '' ? [] : l[i + 3].split(' ').map((p) => (p.startsWith('--') ? p : physical(p)))));
+    restyle(r, fresh, new Set(l[i + 3] === '' ? [] : l[i + 3].split(' ').map((p) => (p.startsWith('--') ? p : K.sideOf(r.el, ALIASES.get(p) ?? p)))));
   }
   for (const r of [...recs.all]) {
     if (!seen.has(r)) { if (docState(r.el) !== d || !isShown(r) || (r.pseudo !== '' && /^(?:|none|normal)$/.test(ask(r, 'content')) && /^::(?:before|after)$/.test(r.pseudo))) { stopAll(r); recs.delete(r); continue; } restyle(r, false, new Set()); }

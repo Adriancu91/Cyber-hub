@@ -498,7 +498,7 @@ impl Arbore {
             return None;
         }
         // (`auto` margins: what they came to.)
-        if property.starts_with("margin-") && self.all_props(el).get(property).is_none_or(|v| v != "auto") {
+        if property.starts_with("margin-") && self.all_props(el).get(property).is_none_or(|v| v != "auto" && !v.contains('%')) {
             return None;
         }
         let doc = self.owner_document(el);
@@ -1278,6 +1278,17 @@ impl Pagina for Arbore {
     fn computed_style(&mut self, el: Node, property: &str) -> Option<String> {
         if !self.world.styled {
             return None;
+        }
+        // (A logical longhand is what its physical one is, for the writing mode of the element: CSS Logical 1.)
+        if ["inline", "block", "start", "end"].iter().any(|w| property.contains(w)) && !property.starts_with("--") {
+            let mut s = core::mem::take(&mut self.styles);
+            s.keep(self, el, self.version);
+            let (wm, rtl) = s.flow(self, el);
+            s.fresh = false;
+            self.styles = s;
+            if let Some(ph) = crate::stil::physical_name(property, &wm, rtl) {
+                return self.computed_style(el, &ph);
+            }
         }
         self.size_up(el);
         // (What an animation says as it is; but a size that is no length is worked out.)

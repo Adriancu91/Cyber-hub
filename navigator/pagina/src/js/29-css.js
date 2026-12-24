@@ -24,7 +24,8 @@ function defineGrammar() {
   says([...BOX_SIDES, ...FLOWS].map((f) => `padding-${f}`).join(' '), 'len+ pct+');
   says([...BOX_SIDES, ...FLOWS].map((f) => `scroll-margin-${f}`).join(' '), 'len');
   says([...BOX_SIDES, ...FLOWS].map((f) => `scroll-padding-${f}`).join(' '), 'auto len+ pct+');
-  says(`${[...BOX_SIDES, ...FLOWS].map((f) => `border-${f}-width`).join(' ')} outline-width column-rule-width row-rule-width -webkit-text-stroke-width`, 'thin medium thick len+');
+  says(`${[...BOX_SIDES, ...FLOWS].map((f) => `border-${f}-width`).join(' ')} outline-width column-rule-width row-rule-width`, 'thin medium thick hairline len+');
+  says('-webkit-text-stroke-width', 'thin medium thick len+');
   says(`${[...BOX_SIDES, ...FLOWS].map((f) => `border-${f}-style`).join(' ')} column-rule-style row-rule-style`, LINE_STYLES);
   says('outline-style', 'auto none dotted dashed solid double groove ridge inset outset');
   says(`color background-color ${[...BOX_SIDES, ...FLOWS].map((f) => `border-${f}-color`).join(' ')} text-decoration-color text-emphasis-color column-rule-color row-rule-color flood-color lighting-color stop-color -webkit-text-fill-color -webkit-text-stroke-color -webkit-tap-highlight-color`, 'color');

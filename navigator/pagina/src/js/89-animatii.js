@@ -1081,6 +1081,8 @@ const timeGiven = (v, line = null) => {
   const n = branded(v) ? S(v).num : undefined; if (n === undefined) return finite(v); if (n !== 'unit' || !['number', 'ms', 's'].includes(S(v).u)) throw new TypeError('not a time'); return S(v).u === 's' ? S(v).v * 1000 : S(v).v; };
 idl(KeyframeEffect);
 
+/** The logical shorthands of two sides. */
+const FLOW_LONG = /^(?:margin|padding|inset|scroll-margin|scroll-padding)-(?:inline|block)$/;
 const LOGICAL = /^(margin|padding|inset|border)-(inline|block)-(start|end)(-width|-color|-style)?$|^(inline|block|min-inline|max-inline|min-block|max-block)-size$/;
 /** `margin-inline-start` is one of the four sides: which one, the element says. */
 function sideOf(el, name) {
@@ -1094,21 +1096,28 @@ function sideOf(el, name) {
 }
 /** The keyframes of each property: name → [[place, value, easing, composite] …]. */
 function byProperty(e) {
-  const way = e.target !== null && (e.logical ??= e.frames.some((f) => [...f.values.keys()].some((k) => LOGICAL.test(animatedName(k) ?? '')))) ? `${hStyle(e.target.id, 'writing-mode')} ${hStyle(e.target.id, 'direction')}` : '';
+  const way = e.target !== null && (e.logical ??= e.frames.some((f) => [...f.values.keys()].some((k) => { const n = animatedName(k) ?? ''; return LOGICAL.test(n) || FLOW_LONG.test(n); }))) ? `${hStyle(e.target.id, 'writing-mode')} ${hStyle(e.target.id, 'direction')}` : '';
   if (e.byProperty && e.way === way) return e.byProperty;
   e.way = way;
   const out = new Map(), at = placed(e.frames);
   e.frames.forEach((f, i) => {
+    // (In one keyframe a longhand wins over a shorthand, then a physical property over a logical one (Web Animations 1,
+    // "computed keyframes"); in a rule of `@keyframes` the later declaration wins, as in any block.)
+    const mine = new Map();
+    const take = (n, x, rank) => { if (!fineValue(n, x)) return; const was = mine.get(n); if (was === undefined || f.ordered || rank >= was[0]) { mine.delete(n); mine.set(n, [rank, x]); } };
     for (const [k, v] of f.values) {
       const named = animatedName(k), name = named === null ? null : sideOf(e.target, named);
       if (name === null) continue;
-      const put = (n, x) => { if (!fineValue(n, x)) return; let l = out.get(n); if (!l) out.set(n, (l = [])); l.push([at[i], x, f.ease, f.composite === 'auto' ? null : f.composite]); };
-      if (LONG[name]) { const p = v.trim().split(/\s+(?![^(]*\))/), [a, b = a, c = a, d = b] = p; [a, b, c, d].forEach((x, j) => put(LONG[name][j], x)); } else put(name, asciiTrim(v));
+      const own = named === name ? 1 : 0;
+      if (LONG[name]) { const p = v.trim().split(/\s+(?![^(]*\))/), [a, b = a, c = a, d = b] = p; [a, b, c, d].forEach((x, j) => take(LONG[name][j], x, own)); }
+      else if (FLOW_LONG.test(name)) { const p = v.trim().split(/\s+(?![^(]*\))/), [a, b = a] = p; [a, b].forEach((x, j) => take(sideOf(e.target, `${name}-${j === 0 ? 'start' : 'end'}`), x, 0)); }
+      else take(name, asciiTrim(v), 2 + own);
     }
+    for (const [n, [, x]] of mine) { let l = out.get(n); if (!l) out.set(n, (l = [])); l.push([at[i], x, f.ease, f.composite === 'auto' ? null : f.composite]); }
   });
   return (e.byProperty = out);
 }
-const LINE_WIDTH = /^(?:border-(?:top|right|bottom|left|block-start|block-end|inline-start|inline-end)-width|outline-width|column-rule-width|row-rule-width)$/, LINE_WORDS = { thin: '1px', medium: '3px', thick: '5px' };
+const LINE_WIDTH = /^(?:border-(?:top|right|bottom|left|block-start|block-end|inline-start|inline-end)-width|outline-width|column-rule-width|row-rule-width)$/, LINE_WORDS = { thin: '1px', medium: '3px', thick: '5px', hairline: '1px' };
 /** The initial value as computed, where the start value of the page engine is it: its words (`auto`, `none`), the lengths of
  * margins, paddings and corners, black for `fill`; not a length or a colour worked out from `auto` (`min-width`, `caret-color`). */
 function firstWord(el, prop) {
@@ -1571,6 +1580,6 @@ function cssScroll({ source, near, subject, axis, inset }) {
 }
 /** One of a style sheet, along a scrolled box: it is seen at once. */
 const begin = (a) => { const now = a.timeline?.scroll ? timeOf(a.timeline) : null; if (a.pending !== null && now !== null) becomeReady(a, now); };
-return { home: win, begin, clockOf, cssScroll, rangeIn, otherTimeline, otherRange, scrolled: () => { if ([...live].some((a) => a.timeline?.scroll)) { scrolledNow = true; tickSoon(); } }, order, FIRST, css: (a, b) => { cssEvents = a; cssStopped = b; }, byProperty, colorText, Animation, makeCss, freeCss, play, pause, cancel, stateOf, nowOf, computed, updateFinished, changed, smooth, computedOf, styleOf, parseEasing, live, tickSoon, animatedName, NOT_ANIMATED, activeOf, durationOf, endOf, styleFor: animatedStyle, newFrames: (e, frames) => { e.frames = frames; e.byProperty = e.logical = undefined; },
+return { home: win, begin, clockOf, cssScroll, rangeIn, otherTimeline, otherRange, scrolled: () => { if ([...live].some((a) => a.timeline?.scroll)) { scrolledNow = true; tickSoon(); } }, order, FIRST, css: (a, b) => { cssEvents = a; cssStopped = b; }, byProperty, sideOf, colorText, Animation, makeCss, freeCss, play, pause, cancel, stateOf, nowOf, computed, updateFinished, changed, smooth, computedOf, styleOf, parseEasing, live, tickSoon, animatedName, NOT_ANIMATED, activeOf, durationOf, endOf, styleFor: animatedStyle, newFrames: (e, frames) => { e.frames = frames; e.byProperty = e.logical = undefined; },
   animate, of, under, timelineOf: (d) => { const t = new DocumentTimeline(); if (!d.view) S(t).still = true; return t; }, style: animatedStyle, show: showStyle, mix: (prop, a, b, k, el = null) => { if (el !== null && /currentcolor/i.test(a + b)) current = currentOf(el, prop); try { return mixValues(prop, a, b, k); } finally { current = BLACK; } }, add: onTop };
 }

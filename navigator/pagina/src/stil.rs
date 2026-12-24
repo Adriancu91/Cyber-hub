@@ -72,6 +72,9 @@ pub(crate) struct Styles {
     pub fresh: bool,
     kept_for: (u64, (f64, f64), BTreeMap<Node, (f64, f64)>),
     found: BTreeMap<Node, Rc<Vec<Found>>>,
+    /// Whether an element says anything logical, and its writing mode and direction, as long as `found` holds.
+    flows: BTreeMap<Node, (Rc<str>, bool)>,
+    logical_at: BTreeMap<Node, bool>,
     /// What the custom properties of elements mean, as long as `found` holds.
     meant: BTreeMap<(Node, String), String>,
     /// How many `var()` stand in one another now.
@@ -196,7 +199,116 @@ fn side_corners(side: &str) -> Option<[&'static str; 2]> {
         _ => return None,
     })
 }
-const FOUR_CORNERS: [&str; 4] = ["top-left", "top-right", "bottom-right", "bottom-left"];
+/// The physical side of a logical one, for a writing mode and a direction (CSS Writing Modes 4, 6.4).
+fn physical_side(side: &str, wm: &str, rtl: bool) -> Option<&'static str> {
+    let vertical = matches!(wm, "vertical-rl" | "vertical-lr" | "sideways-rl" | "sideways-lr");
+    let block = match wm {
+        "vertical-rl" | "sideways-rl" => "right",
+        "vertical-lr" | "sideways-lr" => "left",
+        _ => "top",
+    };
+    let inline = match (vertical, wm == "sideways-lr", rtl) {
+        (false, _, false) => "left",
+        (false, _, true) => "right",
+        (true, true, false) | (true, false, true) => "bottom",
+        _ => "top",
+    };
+    let away = |s: &str| match s {
+        "top" => "bottom",
+        "bottom" => "top",
+        "left" => "right",
+        _ => "left",
+    };
+    Some(match side {
+        "block-start" => block,
+        "block-end" => away(block),
+        "inline-start" => inline,
+        "inline-end" => away(inline),
+        _ => return None,
+    })
+}
+/// What a physical longhand that may have a logical twin contains.
+const LOGICAL_GROUPS: [&str; 11] = ["top", "right", "bottom", "left", "width", "height", "overflow-", "margin", "padding", "inset", "border"];
+/// The shorthands of logical longhands: the bridge puts them together.
+const LOGICAL_SHORTHANDS: [&str; 22] = [
+    "margin-inline", "margin-block", "padding-inline", "padding-block", "inset-inline", "inset-block", "scroll-margin-inline", "scroll-margin-block", "scroll-padding-inline", "scroll-padding-block",
+    "border-inline", "border-block", "border-inline-start", "border-inline-end", "border-block-start", "border-block-end", "border-inline-width", "border-block-width", "border-inline-style", "border-block-style", "border-inline-color", "border-block-color",
+];
+const LOGICAL_SIDES: [&str; 4] = ["block-start", "block-end", "inline-start", "inline-end"];
+const SIDED: [&str; 5] = ["margin-", "padding-", "scroll-margin-", "scroll-padding-", "inset-"];
+/// The physical longhand of a logical one (CSS Logical 1), for a writing mode and a direction; `None` = it is not logical.
+pub(crate) fn physical_name(k: &str, wm: &str, rtl: bool) -> Option<String> {
+    let vertical = matches!(wm, "vertical-rl" | "vertical-lr" | "sideways-rl" | "sideways-lr");
+    let size = |axis: &str| if (axis == "inline") != vertical { "width" } else { "height" };
+    for pre in SIDED {
+        if let Some(s) = k.strip_prefix(pre).and_then(|s| physical_side(s, wm, rtl)) {
+            return Some(if pre == "inset-" { s.into() } else { format!("{pre}{s}") });
+        }
+    }
+    if let Some(r) = k.strip_prefix("border-") {
+        for tail in ["-width", "-style", "-color"] {
+            if let Some(s) = r.strip_suffix(tail).and_then(|s| physical_side(s, wm, rtl)) {
+                return Some(format!("border-{s}{tail}"));
+            }
+        }
+    }
+    let corner = |c: &str| {
+        let (a, b) = c.split_once('-')?;
+        if !matches!(a, "start" | "end") || !matches!(b, "start" | "end") {
+            return None;
+        }
+        let (x, y) = (physical_side(&format!("block-{a}"), wm, rtl)?, physical_side(&format!("inline-{b}"), wm, rtl)?);
+        Some(if matches!(x, "top" | "bottom") { format!("{x}-{y}") } else { format!("{y}-{x}") })
+    };
+    if let Some(c) = k.strip_prefix("border-").and_then(|r| r.strip_suffix("-radius")).and_then(corner) {
+        return Some(format!("border-{c}-radius"));
+    }
+    if let Some(c) = k.strip_prefix("corner-").and_then(|r| r.strip_suffix("-shape")).and_then(corner) {
+        return Some(format!("corner-{c}-shape"));
+    }
+    for pre in ["", "min-", "max-", "contain-intrinsic-"] {
+        if let Some(axis) = k.strip_prefix(pre).and_then(|r| r.strip_suffix("-size")).filter(|a| matches!(*a, "inline" | "block")) {
+            return Some(format!("{pre}{}", size(axis)));
+        }
+    }
+    match k {
+        "overflow-inline" | "overflow-block" => Some(if size(&k[9..]) == "width" { "overflow-x" } else { "overflow-y" }.into()),
+        _ => None,
+    }
+}
+/// The logical longhand that stands for a physical one here (the inverse of `physical_name`); `None` = there is none.
+pub(crate) fn logical_name(k: &str, wm: &str, rtl: bool) -> Option<String> {
+    let mut each: Vec<String> = Vec::new();
+    for s in ["top", "right", "bottom", "left"] {
+        for pre in SIDED {
+            if (pre == "inset-" && k == s) || k.strip_prefix(pre) == Some(s) {
+                each.extend(LOGICAL_SIDES.iter().map(|l| format!("{pre}{l}")));
+            }
+        }
+        for tail in ["-width", "-style", "-color"] {
+            if k.strip_prefix("border-").and_then(|r| r.strip_suffix(tail)) == Some(s) {
+                each.extend(LOGICAL_SIDES.iter().map(|l| format!("border-{l}{tail}")));
+            }
+        }
+    }
+    let four = ["start-start", "start-end", "end-start", "end-end"];
+    if k.strip_prefix("border-").and_then(|r| r.strip_suffix("-radius")).is_some_and(|c| FOUR_CORNERS.contains(&c)) {
+        each.extend(four.iter().map(|c| format!("border-{c}-radius")));
+    }
+    if k.strip_prefix("corner-").and_then(|r| r.strip_suffix("-shape")).is_some_and(|c| FOUR_CORNERS.contains(&c)) {
+        each.extend(four.iter().map(|c| format!("corner-{c}-shape")));
+    }
+    for pre in ["", "min-", "max-", "contain-intrinsic-"] {
+        if matches!(k.strip_prefix(pre), Some("width" | "height")) {
+            each.extend(["inline", "block"].iter().map(|a| format!("{pre}{a}-size")));
+        }
+    }
+    if matches!(k, "overflow-x" | "overflow-y") {
+        each.extend(["overflow-inline".to_string(), "overflow-block".to_string()]);
+    }
+    each.into_iter().find(|l| physical_name(l, wm, rtl).as_deref() == Some(k))
+}
+const FOUR_CORNERS: [&str; 4] =["top-left", "top-right", "bottom-right", "bottom-left"];
 const ONE_CORNERS: [&str; 8] = ["top-left", "top-right", "bottom-right", "bottom-left", "start-start", "start-end", "end-start", "end-end"];
 /// A shorthand of the corners: (its corners, does it set shapes, does it set radii); None = not one.
 pub(crate) fn corner_shorthand(k: &str) -> Option<(Vec<&'static str>, bool, bool)> {
@@ -292,7 +404,7 @@ pub(crate) fn declarations(t: &str) -> Vec<Decl> {
                 for w in cut(v, ' ').into_iter().map(str::trim).filter(|w| !w.is_empty()) {
                     match w.to_ascii_lowercase().as_str() {
                         "none" | "hidden" | "dotted" | "dashed" | "solid" | "double" | "groove" | "ridge" | "inset" | "outset" => style = w,
-                        "thin" | "medium" | "thick" => width = w,
+                        "thin" | "medium" | "thick" | "hairline" => width = w,
                         _ if w.starts_with(|c: char| c.is_ascii_digit() || c == '.') || w.starts_with("calc(") => width = w,
                         _ => ink = w,
                     }
@@ -381,7 +493,7 @@ pub(crate) fn declarations(t: &str) -> Vec<Decl> {
                 for w in cut(v, ' ').into_iter().map(str::trim).filter(|w| !w.is_empty()) {
                     match w.to_ascii_lowercase().as_str() {
                         "none" | "auto" | "dotted" | "dashed" | "solid" | "double" | "groove" | "ridge" | "inset" | "outset" => style = w,
-                        "thin" | "medium" | "thick" => width = w,
+                        "thin" | "medium" | "thick" | "hairline" => width = w,
                         _ if w.starts_with(|c: char| c.is_ascii_digit() || c == '.') || w.starts_with("calc(") => width = w,
                         _ => ink = w,
                     }
@@ -443,24 +555,40 @@ pub(crate) fn declarations(t: &str) -> Vec<Decl> {
                 add("flex-shrink", shrink);
                 add("flex-basis", basis);
             }
-            "margin-inline" | "margin-block" | "padding-inline" | "padding-block" | "inset-inline" | "inset-block" => {
-                let (a, b) = v.split_once(char::is_whitespace).map_or((v, v), |(a, b)| (a, b.trim()));
-                let (what, axis) = k.split_once('-').unwrap_or((&k, ""));
-                let sides = if axis == "inline" { ["left", "right"] } else { ["top", "bottom"] };
-                for (side, v) in sides.iter().zip([a, b]) {
-                    if what == "inset" { add(side, v) } else { add(&format!("{what}-{side}"), v) }
+            // (The logical ones stay logical: which side they are is known only with the writing mode of the element.)
+            "margin-inline" | "margin-block" | "padding-inline" | "padding-block" | "inset-inline" | "inset-block" | "scroll-margin-inline" | "scroll-margin-block" | "scroll-padding-inline" | "scroll-padding-block" | "border-inline-width" | "border-block-width" | "border-inline-style" | "border-block-style" | "border-inline-color" | "border-block-color" => {
+                let p: Vec<&str> = cut(v, ' ').into_iter().map(str::trim).filter(|w| !w.is_empty()).collect();
+                let (a, b) = match p[..] {
+                    [a, b] => (a, b),
+                    _ => (v, v),
+                };
+                let (what, tail) = match k.strip_prefix("border-") {
+                    Some(r) => ("border", r.split_once('-').map_or("", |x| x.1)),
+                    None => (k.rsplit_once('-').map_or("", |x| x.0), ""),
+                };
+                let axis = if k.contains("inline") { "inline" } else { "block" };
+                for (end, v) in ["start", "end"].iter().zip([a, b]) {
+                    if tail.is_empty() { add(&format!("{what}-{axis}-{end}"), v) } else { add(&format!("border-{axis}-{end}-{tail}"), v) }
                 }
             }
-            "inline-size" => add("width", v),
-            "block-size" => add("height", v),
-            "margin-inline-start" | "padding-inline-start" | "margin-inline-end" | "padding-inline-end" | "margin-block-start" | "padding-block-start" | "margin-block-end" | "padding-block-end" => {
-                let side = match &k[k.find('-').unwrap_or(0)..] {
-                    "-inline-start" => "left",
-                    "-inline-end" => "right",
-                    "-block-start" => "top",
-                    _ => "bottom",
-                };
-                add(&format!("{}-{side}", k.split('-').next().unwrap_or("")), v);
+            "border-inline" | "border-block" | "border-inline-start" | "border-inline-end" | "border-block-start" | "border-block-end" => {
+                let (mut width, mut style, mut ink) = ("medium", "none", "currentcolor");
+                for w in cut(v, ' ').into_iter().map(str::trim).filter(|w| !w.is_empty()) {
+                    match w.to_ascii_lowercase().as_str() {
+                        "none" | "hidden" | "dotted" | "dashed" | "solid" | "double" | "groove" | "ridge" | "inset" | "outset" => style = w,
+                        "thin" | "medium" | "thick" | "hairline" => width = w,
+                        "inherit" | "initial" | "unset" | "revert" | "revert-layer" => (width, style, ink) = (w, w, w),
+                        _ if w.starts_with(|c: char| c.is_ascii_digit() || c == '.') || w.starts_with("calc(") => width = w,
+                        _ => ink = w,
+                    }
+                }
+                let r = &k[7..];
+                let sides: Vec<String> = if r.contains('-') { alloc::vec![r.to_string()] } else { alloc::vec![format!("{r}-start"), format!("{r}-end")] };
+                for side in sides {
+                    add(&format!("border-{side}-width"), width);
+                    add(&format!("border-{side}-style"), style);
+                    add(&format!("border-{side}-color"), ink);
+                }
             }
             "transition" | "-webkit-transition" | "animation" | "-webkit-animation" => {
                 for (name, v) in motion(k.ends_with("transition"), v) {
@@ -820,6 +948,8 @@ impl Styles {
         self.kept.clear();
         self.found.clear();
         self.meant.clear();
+        self.flows.clear();
+        self.logical_at.clear();
         self.fresh = false;
     }
     /// The sheets of this tree are read again only if something has changed since the last question.
@@ -828,7 +958,9 @@ impl Styles {
         if (self.kept_for.0, self.kept_for.1) != now || self.kept_for.2 != self.views {
             self.kept.clear();
             self.found.clear();
-        self.meant.clear();
+            self.meant.clear();
+            self.flows.clear();
+            self.logical_at.clear();
             self.kept_for = (now.0, now.1, self.views.clone());
         }
         let mut root = el;
@@ -842,12 +974,12 @@ impl Styles {
         self.fresh = true;
     }
     /// The rules that an element matches, with `asked` only those that say something of that property.
-    fn found<P: Pagina>(&mut self, p: &P, el: Node, asked: &str) -> Rc<Vec<Found>> {
+    fn found<P: Pagina>(&mut self, p: &P, el: Node, asked: &str, alias: &str) -> Rc<Vec<Found>> {
         if let Some(l) = self.found.get(&el).filter(|_| self.still || self.fresh) {
             return l.clone();
         }
         let every = self.still || self.fresh;
-        let l = Rc::new(self.matching(p, el, &|r: &Rule| r.pseudo.is_empty() && (every || r.decls.iter().any(|d| d.0 == asked))));
+        let l = Rc::new(self.matching(p, el, &|r: &Rule| r.pseudo.is_empty() && (every || r.decls.iter().any(|d| d.0 == asked || d.0 == alias))));
         if every {
             self.found.insert(el, l.clone());
         }
@@ -877,31 +1009,69 @@ impl Styles {
 
     /// Everything that the sheets and the attributes say about an element, without inheritance.
     pub fn props<P: Pagina>(&mut self, p: &P, el: Node) -> BTreeMap<String, String> {
+        let (wm, rtl) = if self.says_logical(p, el) { self.flow(p, el) } else { (String::new(), false) };
         let found = self.matching(p, el, &|r: &Rule| r.pseudo.is_empty() && !r.starting);
-        let mut best: BTreeMap<&str, ((bool, bool, (u32, u32, u32)), &str)> = BTreeMap::new();
+        // (A logical longhand is its physical one here: the later of the two wins, as one property would.)
+        let named = |k: &str| -> String { physical_name(k, &wm, rtl).unwrap_or_else(|| k.to_string()) };
+        let mut best: BTreeMap<String, ((bool, bool, (u32, u32, u32)), &str)> = BTreeMap::new();
         for (at, r) in found.iter().map(|f| (f.0, &f.1[f.2])) {
             for d in r.decls.iter() {
                 let w = (d.2, false, strength(at, d.2));
-                if best.get(d.0.as_str()).is_none_or(|b| w >= b.0) {
-                    best.insert(&d.0, (w, &d.1));
+                let k = named(&d.0);
+                if best.get(&k).is_none_or(|b| w >= b.0) {
+                    best.insert(k, (w, &d.1));
                 }
             }
         }
         let inline = if self.forbidden.contains(&el) { Rc::default() } else { attr(p, el, "style").map(|t| self.inline_of(t)).unwrap_or_default() };
         for d in inline.iter() {
             let w = (d.2, true, (0, 0, 0));
-            if best.get(d.0.as_str()).is_none_or(|b| w >= b.0) {
-                best.insert(&d.0, (w, &d.1));
+            let k = named(&d.0);
+            if best.get(&k).is_none_or(|b| w >= b.0) {
+                best.insert(k, (w, &d.1));
             }
         }
         for d in self.animated.get(&el).into_iter().flatten() {
-            if best.get(d.0.as_str()).is_none_or(|b| !b.0.0) {
-                best.insert(&d.0, ((false, true, (0, 0, 1)), &d.1));
+            let k = named(&d.0);
+            if best.get(&k).is_none_or(|b| !b.0.0) {
+                best.insert(k, ((false, true, (0, 0, 1)), &d.1));
             }
         }
-        let best: Vec<(String, String)> = best.into_iter().map(|(k, v)| (k.to_string(), v.1.to_string())).collect();
+        let best: Vec<(String, String)> = best.into_iter().map(|(k, v)| (k, v.1.to_string())).collect();
         let best = best.iter().map(|(k, v)| (k.as_str(), ((), v.as_str())));
         best.into_iter().map(|(k, v)| (k.to_string(), if v.1.contains("var(") { self.computed(p, el, k).unwrap_or_default() } else if k.starts_with("--") { v.1.to_string() } else { v.1.trim().to_ascii_lowercase() })).collect()
+    }
+    /// The writing mode and whether the direction is right to left, as computed.
+    pub(crate) fn flow<P: Pagina>(&mut self, p: &P, el: Node) -> (String, bool) {
+        let keep = self.still || self.fresh;
+        if let Some((w, rtl)) = self.flows.get(&el).filter(|_| keep) {
+            return (w.to_string(), *rtl);
+        }
+        let wm = self.look(p, el, "writing-mode", false).map(|v| v.to_ascii_lowercase()).unwrap_or_default();
+        let rtl = self.look(p, el, "direction", false).is_some_and(|v| v.eq_ignore_ascii_case("rtl"));
+        if keep {
+            self.flows.insert(el, (wm.as_str().into(), rtl));
+        }
+        (wm, rtl)
+    }
+    /// Does a rule or the style of the element say a logical longhand? (If not, no physical one has a twin to look for.)
+    fn says_logical<P: Pagina>(&mut self, p: &P, el: Node) -> bool {
+        if !(self.still || self.fresh) {
+            return true;
+        }
+        if let Some(b) = self.logical_at.get(&el) {
+            return *b;
+        }
+        let logical = |k: &str| (k.contains("inline") || k.contains("block") || k.contains("start") || k.contains("end")) && physical_name(k, "", false).is_some();
+        let found = self.found(p, el, "", "");
+        let mut said = found.iter().any(|f| f.1[f.2].decls.iter().any(|d| logical(&d.0)));
+        if !said && !self.forbidden.contains(&el) {
+            if let Some(t) = attr(p, el, "style") {
+                said = self.inline_of(t).iter().any(|d| logical(&d.0));
+            }
+        }
+        self.logical_at.insert(el, said);
+        said
     }
 
     /// Does an `!important` declaration give the value of `property` (`pseudo` = "" for the element itself)? Then it is
@@ -1117,7 +1287,7 @@ impl Styles {
             return true;
         }
         let named = |n: &str| n.starts_with("transition") || n.starts_with("animation");
-        if self.found(p, el, "").iter().any(|f| f.1[f.2].decls.iter().any(|d| named(&d.0))) {
+        if self.found(p, el, "", "").iter().any(|f| f.1[f.2].decls.iter().any(|d| named(&d.0))) {
             return true;
         }
         !self.forbidden.contains(&el) && attr(p, el, "style").is_some_and(|t| self.inline_of(t).iter().any(|d| named(&d.0)))
@@ -1214,12 +1384,13 @@ impl Styles {
         if matches!(property, "column-rule" | "row-rule" | "rule" | "rule-width" | "rule-style" | "rule-color" | "rule-break" | "rule-visibility-items")
             || property.contains("rule-inset") && !property.ends_with("-cap-start") && !property.ends_with("-cap-end") && !property.ends_with("-junction-start") && !property.ends_with("-junction-end")
             || corner_shorthand(property).is_some()
-            || matches!(property, "border-color" | "border-width" | "border-style" | "mask")
+            || matches!(property, "border-color" | "border-width" | "border-style" | "mask" | "border" | "border-top" | "border-right" | "border-bottom" | "border-left")
+            || (property.contains("inline") || property.contains("block")) && physical_name(property, "", false).is_none() && LOGICAL_SHORTHANDS.contains(&property)
         {
             return None;
         }
         // The ring around what has the focus (HTML 15.3, "focus").
-        if property == "outline-style" && self.pointed.visible && self.pointed.at == Some(el) && !self.found(p, el, property).iter().any(|f| f.1[f.2].decls.iter().any(|d| d.0 == property)) && !attr(p, el, "style").is_some_and(|t| t.contains("outline")) {
+        if property == "outline-style" && self.pointed.visible && self.pointed.at == Some(el) && !self.found(p, el, property, "").iter().any(|f| f.1[f.2].decls.iter().any(|d| d.0 == property)) && !attr(p, el, "style").is_some_and(|t| t.contains("outline")) {
             return Some("auto".into());
         }
         self.look(p, el, property, true)
@@ -1236,12 +1407,15 @@ impl Styles {
                     return Some(value(property, &d.1));
                 }
             }
-            let found = self.found(p, x, &asked);
+            // (A physical longhand is also said by the logical one that stands for it here.)
+            let alias = if LOGICAL_GROUPS.iter().any(|g| asked.contains(g)) && self.says_logical(p, x) { let (wm, rtl) = self.flow(p, x); logical_name(&asked, &wm, rtl) } else { None };
+            let alias = alias.as_deref().unwrap_or("\u{0}");
+            let found = self.found(p, x, &asked, alias);
             for (from, r) in found.iter().map(|f| (f.0, &f.1[f.2])) {
                 if r.starting && self.starting != Some(x) {
                     continue;
                 }
-                for d in r.decls.iter().filter(|d| d.0 == asked) {
+                for d in r.decls.iter().filter(|d| d.0 == asked || d.0 == alias) {
                     let w = (d.2, false, strength(from, d.2));
                     if best.as_ref().is_none_or(|b| w >= b.0) {
                         best = Some((w, &d.1));
@@ -1249,7 +1423,7 @@ impl Styles {
                 }
             }
             let inline = if self.forbidden.contains(&x) { Rc::default() } else { attr(p, x, "style").map(|t| self.inline_of(t)).unwrap_or_default() };
-            for d in inline.iter().filter(|d| d.0 == asked) {
+            for d in inline.iter().filter(|d| d.0 == asked || d.0 == alias) {
                 let w = (d.2, true, (0, 0, 0));
                 if best.as_ref().is_none_or(|b| w >= b.0) {
                     best = Some((w, &d.1));
@@ -1358,7 +1532,7 @@ fn gap_rule(v: &str) -> Option<[String; 3]> {
         for w in cut(t, ' ').into_iter().map(str::trim).filter(|w| !w.is_empty()) {
             match w.to_ascii_lowercase().as_str() {
                 "none" | "hidden" | "dotted" | "dashed" | "solid" | "double" | "groove" | "ridge" | "inset" | "outset" => style = w,
-                "thin" | "medium" | "thick" => width = w,
+                "thin" | "medium" | "thick" | "hairline" => width = w,
                 _ if w.starts_with(|c: char| c.is_ascii_digit() || c == '.') || w.starts_with("calc(") => width = w,
                 _ => ink = w,
             }
@@ -1400,7 +1574,7 @@ fn gap_list(property: &str, v: &str) -> Option<String> {
         let t = t.trim();
         if property.ends_with("width") {
             match t.to_ascii_lowercase().as_str() {
-                "thin" => return "1px".to_string(),
+                "thin" | "hairline" => return "1px".to_string(),
                 "medium" => return "3px".to_string(),
                 "thick" => return "5px".to_string(),
                 _ => {}
@@ -1429,7 +1603,7 @@ fn value(property: &str, v: &str) -> String {
     // (The width of a rule in a gap is a length: CSS Gaps 1, as `border-width`.)
     if matches!(property, "column-rule-width" | "row-rule-width") {
         match v.trim().to_ascii_lowercase().as_str() {
-            "thin" => return "1px".into(),
+            "thin" | "hairline" => return "1px".into(),
             "medium" => return "3px".into(),
             "thick" => return "5px".into(),
             _ => {}

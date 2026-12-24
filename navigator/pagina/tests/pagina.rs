@@ -3970,3 +3970,30 @@ fn corner_shapes() {
         );
     });
 }
+
+#[test]
+fn logical_sides() {
+    // CSS Logical 1: the logical longhands are the physical ones of the writing mode and the direction; the later one wins.
+    // CSS Borders 4: a width is kept as a length, but `getComputedStyle` gives 0 where the border is not drawn.
+    run(|| {
+        let mut tree = Arbore::new(true);
+        tree.world.url = "https://exemplu.ro/pagina.html".into();
+        tree.world.now_ms = Some(now);
+        (tree.world.styled, tree.world.laid) = (true, true);
+        tree.open(
+            "<style>.a { margin-left: 1px; margin-inline-start: 5px } .b { margin-inline-start: 5px; margin-left: 1px }</style>
+            <div id=a class=a></div><div id=b class=b></div>
+            <div id=c style='direction: rtl; margin-inline-start: 7px; writing-mode: vertical-rl; border-block-start: 3px solid red'></div>
+            <div id=e style='border-top: 5px none'><div id=f style='border-top-style: solid; border-top-width: inherit'></div></div>
+            <script>
+            const c = (id, k) => getComputedStyle(document.getElementById(id)).getPropertyValue(k);
+            console.log(c('a', 'margin-left'), c('b', 'margin-left'), c('a', 'margin-inline-start'));
+            console.log(c('c', 'margin-bottom'), c('c', 'margin-left'), c('c', 'border-right-width'), c('c', 'border-top-width'));
+            console.log(c('e', 'border-top-width'), c('f', 'border-top-width'));
+            document.getElementById('f').style.borderTopWidth = 'hairline'; console.log(c('f', 'border-top-width'));</script>",
+        );
+        let mut p = Page::new(tree, Limits { max_steps: 100_000_000, ..Limits::default() }).expect("the prelude runs");
+        p.load();
+        assert_eq!(lines(&mut p), ["5px 1px 5px", "7px 0px 3px 0px", "0px 5px", "1px"]);
+    });
+}
