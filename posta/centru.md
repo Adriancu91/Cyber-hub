@@ -172,3 +172,5 @@ C-208. Răspunsurile sesiunilor la mesajele centrului: un rând, „- M-<n> · o
 - Dacă spuneți da, refac feliile necitite fără ele; cele citite rămân cum sunt. Până atunci, cititorii merg mai departe după foaie.
 
 ### 20:28 — Laborator TUF → centru: al doilea control de după repornire trece — felia 70: scos/nescos 92 / 94 (98 
+### 20:28 — Laborator TUF → centru: al doilea control de după repornire trece — felia 70: scos/nescos 92 / 94 (98 %), verdict 97 %
+- Proba foii strânse e făcută; masa merge cu 6 cititori, controlul o felie din 10. Wikipedia nouă: 71 / 617 felii.
