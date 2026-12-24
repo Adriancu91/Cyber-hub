@@ -1,12 +1,9 @@
 # Fișa R-releu — releul fără al doilea calculator (surse publice + citirea codului OS, 2026-12-24)
-**Ce e:** ideea lui Adrian (`idei/2026-12-24-adrian-releul-in-os.md`): legătura din afară spre OS fără laptop. Fișa spune, din
-documentații publice, ce cere fiecare variantă. Nimic despre releul de azi; nicio adresă, niciun aparat.
-**Surse (deschise de mine; toate adresele în `PROVENIENTA.md`):** [P] wireguard.com/protocol; [W] Donenfeld, „WireGuard”, NDSS 2017;
-[N][K][T][D] articolele și documentațiile Tailscale (NAT, chei, `controlbase`, releele DERP, tipurile de legătură) — un exemplu public
-de rețea privată, ales de mine; [L] Let's Encrypt, „Challenge Types”; [A] RFC 8555 (ACME, 2019); [C] RFC 6598 (2012).
+**Ce e:** ideea lui Adrian (`idei/2026-12-24-adrian-releul-in-os.md`): legătura spre OS fără laptop; ce cere fiecare variantă, din surse publice.
+**Surse (deschise de mine; adresele în `PROVENIENTA.md`):** [P] wireguard.com/protocol; [W] Donenfeld, „WireGuard”, NDSS 2017; [N][K][T][D]
+documentațiile Tailscale (exemplu public ales de mine); [L] Let's Encrypt, „Challenge Types”; [A] RFC 8555 (2019); [C] RFC 6598 (2012).
 
-## (1) Varianta 1 — OS-ul intră singur într-o rețea privată de tip WireGuard cu server de coordonare
-Ce avem vine din citirea rapidă a codului `cyber-universe`, deci „probabil”.
+## (1) Varianta 1 — OS-ul intră singur într-o rețea privată de tip WireGuard cu coordonare („avem” = citire rapidă de cod: probabil)
 - **Tunelul** [P][W]: doar UDP; schimb de chei Noise IK (`Noise_IKpsk2_25519_ChaChaPoly_BLAKE2s`), un dus-întors; mesaje de 148 / 92 / 64
   de octeți (socoteala mea din structuri), apoi pachete cu antet de 16 + etichetă de 16. Linux: sub 4.000 de rânduri (lucrarea).
   **Avem:** X25519, ChaCha20-Poly1305, HKDF, HMAC, BLAKE2b, UDP. **Lipsesc:** BLAKE2s, XChaCha20 (la „cookie”), Noise IK, ceasurile de
@@ -29,7 +26,6 @@ Ce avem vine din citirea rapidă a codului `cyber-universe`, deci „probabil”
 - **Adresa împărțită** [C]: furnizorii pot folosi 100.64.0.0/10 între ei și client (NAT „de operator”); atunci n-ai ce deschide în router
   și varianta cade. Nu știu ce are Adrian. Workstation-ul ar sta cu fața la internet: cea mai mare deschidere dintre toate.
 
-## (3)–(4) și tabelul
 - **3. Releu de rezervă:** OS-ul încearcă releele pe rând (~1 sesiune OS); al doilea releu pe un aparat mereu pornit. Scapă de „un singur
   punct care cade”, nu de „al doilea aparat”. **4. Releul mutat pe un aparat mic, mereu în priză:** 0 sesiuni OS; Adrian pregătește aparatul.
 | | depindem de | sesiuni OS | ce face Adrian | ce se deschide spre afară |
@@ -39,7 +35,6 @@ Ce avem vine din citirea rapidă a codului `cyber-universe`, deci „probabil”
 | 3 | al doilea aparat (oricare din două) | ~1 | al doilea releu | nimic nou |
 | 4 | aparatul mic | 0 | cumpără, mută | nimic nou |
 
-**Verdict:** **acum 4** (apoi 3, cu laptopul ca rezervă): cel mai puțin lucru, nimic nou deschis, scapă de baterie. **1 mai târziu:**
-frumoasă, dar mare și cu o parte nedescrisă public. **2 nu:** deschide workstation-ul și poate cădea la adresa împărțită.
-**Ce nu știu:** dacă rețeaua lui Adrian e de felul exemplului; dacă legătura de acasă are adresă publică; cât de stabil e formatul de
-coordonare. Proba mică pe procesor: aici nu ajută la alegere; la varianta 1, prima ar fi BLAKE2s + Noise IK pe vectorii de test publici.
+**Verdict: acum 4** (apoi 3, laptopul ca rezervă): puțin lucru, nimic nou deschis. **1 mai târziu:** mare, o parte nedescrisă public. **2 nu.**
+**Ce nu știu:** dacă rețeaua lui Adrian e de felul exemplului; dacă acasă e adresă publică; cât de stabil e formatul de coordonare.
+Proba mică: la varianta 1, BLAKE2s + Noise IK pe vectorii de test publici.
