@@ -791,6 +791,8 @@ function computedValue(el, k) {
     else if (POSITION_PROPS.has(k)) v = placesComputed(k, v) ?? v;
     else if ((k === 'clip-path' || k === 'shape-outside' || k === 'offset-path') && v.includes('(') && !v.includes('url(')) v = shapeComputed(v, k) ?? v;
     else if (CORNER_SHAPE.test(k)) v = cornerShapeComputed(v);
+    // (A border is never narrower than nothing, also when a sum says so.)
+    else if (/^border-(?:top|right|bottom|left)-width$/.test(k) && /^-[\d.]+(?:e[+-]?\d+)?px$/.test(v)) v = '0px';
     else if (k === 'offset-rotate') { const l = lower(v).trim().split(/\s+/); if (l[0] === 'reverse' && (l.length === 1 || /^-?[\d.]+(?:e[+-]?\d+)?deg$/.test(l[1]))) v = `auto ${+((l.length === 1 ? 0 : parseFloat(l[1])) + 180).toFixed(6)}deg`; }
     else if (k === 'd' && v.startsWith('path(')) { const s = absolutePath(pathSteps(unquoted(v.slice(5, -1).trim()))); v = s.length === 0 ? 'none' : `path("${pathText(s)}")`; }
     // (An address as it was written: the page engine may leave it so.)

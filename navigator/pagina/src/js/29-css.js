@@ -968,12 +968,21 @@ function longhandValue(k, v) {
   if (k === 'translate') for (const x of out) for (const i of [2, 1]) if (x.length === i + 1 && x[i] === '0px') x.pop();
   if (k === 'rotate' && out[0].length === 1 && /^[-\d.]+$/.test(out[0][0])) return null;
   if (k === 'stroke-dasharray') return out.flat().join(', ');
+  // (`[ <number> | <percentage> ]{1,4} && fill?`: the numbers as few as say the same, then `fill`: CSS Backgrounds 3.)
+  if (k === 'border-image-slice' || k === 'mask-border-slice') {
+    const x = out[0], at = x.indexOf('fill');
+    if (x.lastIndexOf('fill') !== at || (at > 0 && at < x.length - 1)) return null;
+    const n = x.filter((t) => t !== 'fill');
+    if (n.length < 1 || n.length > 4) return null;
+    const v = [n[0], n[1] ?? n[0], n[2] ?? n[0], n[3] ?? n[1] ?? n[0]], c = v[3] !== v[1] ? 4 : v[2] !== v[0] ? 3 : v[1] !== v[0] ? 2 : 1;
+    return `${v.slice(0, c).join(' ')}${at >= 0 ? ' fill' : ''}`;
+  }
   // (One axis only, an edge then how far from it: CSS Backgrounds 4.)
   if (k === 'background-position-x' || k === 'background-position-y') { const edge = k.endsWith('x') ? /^(?:left|right|x-start|x-end)$/ : /^(?:top|bottom|y-start|y-end)$/; for (const x of out) if (x.length === 2 && (!edge.test(x[0]) || /^[a-z-]+$/i.test(x[1]))) return null; }
   // (`[ auto | reverse ] || <angle>`, the word first: CSS Motion.)
   if (k === 'offset-rotate' && out[0].length === 2) { const x = out[0], w = (t) => t === 'auto' || t === 'reverse'; if (w(x[0]) === w(x[1])) return null; if (!w(x[0])) x.reverse(); }
   if (k === 'background-size' || k === 'mask-size') for (const x of out) if (x.length === 1 && /^[-+.\dc]/.test(x[0]) && x[0] !== 'cover' && x[0] !== 'contain') x.push('auto');
-  if (g.most === 2) for (const x of out) if (x[0] === x[1] && /radius$|^(?:background|mask)-(?:size|repeat)$/.test(k) && (x[0] === 'auto' || !k.endsWith('-size'))) x.pop();
+  if (g.most === 2) for (const x of out) if (x[0] === x[1] && /radius$|^(?:background|mask)-(?:size|repeat)$|^(?:border-image|mask-border)-repeat$/.test(k) && (x[0] === 'auto' || !k.endsWith('-size'))) x.pop();
   return out.map((x) => x.join(' ')).join(', ');
 }
 /** `clip-path`, `shape-outside`, `offset-path` with a basic shape, `ray()` or a box (CSS Shapes 1 and 2, CSS Masking,
@@ -1373,8 +1382,16 @@ function defineShorthands() {
     if (i >= 0) out[0] = longhandValue(PARTS[0], l[i]);
     let at = 0; const repeat = [];
     for (const p of rest) { if (p === '/') { if (++at > 2) return null; } else if (/^(?:stretch|repeat|round|space)$/i.test(p)) repeat.push(lower(p)); else if (/^(?:fill|auto)$/i.test(p) || ['num', 'pct', 'len', 'math'].includes(cssPart(p)[0])) seen[at].push(cssPart(p)[1]); else return null; }
-    seen.forEach((x, j) => { if (x.length) out[j + 1] = x.join(' '); });
-    if (repeat.length) out[4] = repeat.join(' ');
+    // (The slashes need the slice before them and something after them; each piece is checked as its longhand; the
+    // image and the repeat do not go inside the pieces, and the repeat is one run.)
+    if (at > 0 && seen[0].length === 0) return null;
+    if (at > 0 && seen[at].length === 0) return null;
+    const inPieces = l.map((p, j) => j !== i && !/^(?:stretch|repeat|round|space)$/i.test(p)), a = inPieces.indexOf(true), b = inPieces.lastIndexOf(true);
+    if (i >= 0 && a >= 0 && i > a && i < b) return null;
+    const rep = l.map((p) => /^(?:stretch|repeat|round|space)$/i.test(p)), r0 = rep.indexOf(true), r1 = rep.lastIndexOf(true);
+    if (r0 >= 0 && (rep.slice(r0, r1 + 1).includes(false) || (a >= 0 && r0 > a && r0 < b))) return null;
+    for (let j = 0; j < 3; j++) if (seen[j].length) { const x = longhandValue(PARTS[j + 1], seen[j].join(' ')); if (x === null || WIDE.has(x)) return null; out[j + 1] = x; }
+    if (repeat.length) { const x = longhandValue(PARTS[4], repeat.join(' ')); if (x === null || WIDE.has(x)) return null; out[4] = x; }
     return l.length ? out : null;
   }, (v) => {
     const d = PARTS.map((k) => INITIAL.get(k)), out = v[0] === d[0] ? [] : [v[0]];

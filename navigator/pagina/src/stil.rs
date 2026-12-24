@@ -1157,6 +1157,7 @@ impl Styles {
         if matches!(property, "column-rule" | "row-rule" | "rule" | "rule-width" | "rule-style" | "rule-color" | "rule-break" | "rule-visibility-items")
             || property.contains("rule-inset") && !property.ends_with("-cap-start") && !property.ends_with("-cap-end") && !property.ends_with("-junction-start") && !property.ends_with("-junction-end")
             || corner_shorthand(property).is_some()
+            || matches!(property, "border-color" | "border-width" | "border-style")
         {
             return None;
         }
