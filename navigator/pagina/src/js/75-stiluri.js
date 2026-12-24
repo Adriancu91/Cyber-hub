@@ -84,7 +84,7 @@ const ruleClasses = {
   container: grouping('CSSContainerRule', {
     get containerName() { const l = S(this).conditions ?? [containerParts(S(this))]; return l.length === 1 ? l[0][0] : ''; },
     get containerQuery() { const l = S(this).conditions ?? [containerParts(S(this))]; return l.length === 1 ? l[0][1] : ''; },
-    get conditions() { return (S(this).conditions ?? [containerParts(S(this))]).map(([name, query]) => ({ name, query })); },
+    get conditions() { const s = S(this); return (s.frozen ??= Object.freeze((s.conditions ?? [containerParts(s)]).map(([name, query]) => ({ name, query })))); },
   }, CSSConditionRule),
   layer: grouping('CSSLayerBlockRule', { get name() { return headRest(S(this)); } }),
   scope: grouping('CSSScopeRule', { get start() { return scopeParts(S(this))[0]; }, get end() { return scopeParts(S(this))[1]; } }),

@@ -1014,6 +1014,10 @@ impl Styles {
         self.asking -= 1;
         v
     }
+    /// Does a container query hold for `el` (`Element.matchContainer`)?
+    pub fn holds_when<P: Pagina>(&mut self, p: &P, el: Node, w: &crate::containere::When) -> bool {
+        w.holds(el, false, &mut Asker { s: self, p })
+    }
     /// Has anything been registered (a quick answer for the pages that have nothing)?
     pub fn registers(&self) -> bool {
         self.registering

@@ -1051,6 +1051,21 @@ impl Pagina for Arbore {
             }
         }
     }
+    fn container_matches(&mut self, el: Node, query: &str) -> Option<bool> {
+        if !self.world.styled {
+            return None;
+        }
+        let w = crate::containere::When { conditions: crate::containere::read(query)?, above: None };
+        // (The sizes of the containers are needed from now on.)
+        self.styles.want_containers();
+        self.size_up(el);
+        let mut s = core::mem::take(&mut self.styles);
+        s.keep(self, el, self.version);
+        let v = s.holds_when(self, el, &w);
+        s.fresh = false;
+        self.styles = s;
+        Some(v)
+    }
     fn scrolled_toward(&mut self, el: Option<Node>, x: i8, y: i8) {
         // (The window, or the page of a frame, is the scrolling of its root element.)
         let e = match el {

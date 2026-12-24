@@ -4351,3 +4351,28 @@ fn container_scrollable_more() {
         assert_eq!(lines(&mut p), ["100 yesyes"]);
     });
 }
+
+#[test]
+fn match_container() {
+    // `Element.matchContainer` (CSSWG proposal, PR 13551): the query written again, the answer by the container around now,
+    // `SyntaxError` for a query that is not one.
+    run(|| {
+        let mut tree = Arbore::new(true);
+        tree.world.url = "https://exemplu.ro/pagina.html".into();
+        tree.world.now_ms = Some(now);
+        (tree.world.styled, tree.world.laid) = (true, true);
+        tree.open(
+            "<style>.c { container-type: inline-size; width: 200px }</style><div id=c class=c><div id=t></div></div>
+            <script>
+            const t = document.getElementById('t'), q = t.matchContainer('(WIDTH>100px),(width < 50px)');
+            const out = [q.query, q.matches];
+            document.getElementById('c').style.width = '80px'; out.push(q.matches);
+            t.remove(); out.push(q.matches);
+            try { t.matchContainer('???') } catch (e) { out.push(e.name) }
+            console.log(out.join(' '));</script>",
+        );
+        let mut p = Page::new(tree, Limits { max_steps: 100_000_000, ..Limits::default() }).expect("the prelude runs");
+        p.load();
+        assert_eq!(lines(&mut p), ["(width > 100px), (width < 50px) true false false SyntaxError"]);
+    });
+}

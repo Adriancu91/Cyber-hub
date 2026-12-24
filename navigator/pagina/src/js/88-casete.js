@@ -174,6 +174,10 @@ function chainScroll(s, amount, absolute = false) {
     if (!alive_(d)) return;
     let [dx, dy] = x.k === ELEMENT && !isWindow(x) ? amount(x, false) : [0, 0];
     if (x.k === ELEMENT && !isWindow(x) && scrollsInside(x) && canMoveBy(x, dx, dy, false)) { go(x.id, dx, dy); return true; }
+    // (A box that scrolls on that axis, with `overscroll-behavior: contain` or `none` there, lets nothing go on to the boxes
+    // around: CSS Overscroll Behavior 1.)
+    const holds = (k, d) => d !== 0 && /auto|scroll|hidden|overlay/.test(hStyle(x.id, `overflow-${k}`) ?? '') && !/^(auto)?$/.test(hStyle(x.id, `overscroll-behavior-${k}`) ?? '');
+    if (x.k === ELEMENT && !isWindow(x) && scrollsInside(x) && (holds('x', dx) || holds('y', dy))) return false;
     const p = x.k !== DOCUMENT && hParent(x.id) !== null || x.host ? eventParentNode(wrap(x.id)) : null;
     if (p !== null && p !== undefined && S(p).k !== DOCUMENT) { x = S(p); continue; }
     // The window of this page, then the frame in the page around it.

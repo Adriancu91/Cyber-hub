@@ -79,6 +79,52 @@ function mediaChanged() {
 }
 (X.resized ??= []).push(resized);
 
+// ---- Element.matchContainer (CSS Conditional 5, CSSWG proposal PR 13551)
+
+/** The answer of a container query for an element, now: the containers around it, as `@container` rules see them. */
+class ContainerQueryList extends EventTarget {
+  constructor() { illegal(); }
+  get query() { return S(this).query; }
+  get matches() { return containerHolds(S(this)); }
+  addListener(f) { if (f) this.addEventListener('change', f); }
+  removeListener(f) { if (f) this.removeEventListener('change', f); }
+}
+handlerAccessors(ContainerQueryList.prototype, ['change']);
+idl(ContainerQueryList);
+const containerHeard = new Set();
+/** An element out of the page has no container. */
+const containerHolds = (s) => connected(s.el) && hContainerMatches(s.el.id, s.query) === true;
+member(Element, {
+  matchContainer(query) {
+    if (arguments.length < 1) few(1, arguments.length);
+    const el = E(this), t = hContainerText(str(query));
+    if (t === null) fail('SyntaxError', `'${str(query)}' is not a container query`);
+    const s = { listeners: null, query: t[0], el }, m = brand(oCreate(ContainerQueryList.prototype), s);
+    s.last = containerHolds(s);
+    // Who listens has to hear, even if nobody holds the list: looked at before each frame is drawn.
+    s.onListen = () => { containerHeard.add(m); watchContainers(); };
+    return m;
+  },
+});
+/** Before each frame, while somebody listens: a `change` for each list whose answer is not what it was at the last frame. */
+function watchContainers() {
+  if (X.containerWatch) return;
+  X.containerWatch = true;
+  const look = () => {
+    X.containerWatch = false;
+    for (const m of [...containerHeard]) {
+      const s = S(m);
+      if (!s.listeners || s.listeners.length === 0) { containerHeard.delete(m); continue; }
+      // (In a document that is not fully active nothing is drawn: nothing is told either.)
+      if (!alive_(docState(s.el))) continue;
+      const now = containerHolds(s);
+      if (now !== s.last) { s.last = now; dispatch(s, m, makeEvent(Event, 'change', {})); }
+    }
+    if (containerHeard.size > 0) { X.containerWatch = true; beforeFrame(look); }
+  };
+  beforeFrame(look);
+}
+
 class VisualViewport extends EventTarget {
   constructor() { illegal(); }
   get offsetLeft() { return 0; } get offsetTop() { return 0; } get pageLeft() { return hScroll(pageKey())[0]; } get pageTop() { return hScroll(pageKey())[1]; }

@@ -829,6 +829,12 @@ pub trait Pagina {
     /// A relative scroll (`scrollBy`, the wheel, a finger, the keys) has just moved `el`: the sign of the move on each axis
     /// (0 = not on that one; the axis then keeps its last way). For `scroll-state(scrolled: …)` (CSS Conditional 5, 7.5).
     fn scrolled_toward(&mut self, _el: Option<Node>, _x: i8, _y: i8) {}
+    /// Does a container query (the prelude of an `@container` rule, without the name of the rule) hold for `el` now?
+    /// For `Element.matchContainer` (CSSWG proposal, PR 13551). `None` = not known (model: `Arbore::container_matches`,
+    /// with `containere::read`, `containere::When::holds` and the host's `containere::Ask`).
+    fn container_matches(&mut self, _el: Node, _query: &str) -> Option<bool> {
+        None
+    }
     /// Something a script changed has to be drawn.
     fn redraw(&mut self) {}
 
