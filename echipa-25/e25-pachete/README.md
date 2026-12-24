@@ -46,6 +46,11 @@
   (`pachet_kronos::wikitext`, regulile în **`WIKITEXT.md`**, `tests/wikitext.rs`, măsura stilului `proba/masura_stil_w2.py`)
   și capătul: programele `desface` (arhivă → `articole.jsonl`) și `wiki_nou --arhiva` (arhivă → bucată + manifest,
   `tests/capat.rs`; WIKI-NOU.md §7).
+- Runda a unsprezecea: **a doua noapte fără Windows** — `pachet_kronos::a2` (`reordoneaza` + `verifica`, ca
+  `unelte/pachet_os_a2.py`; cititorul KGR1 `pachet_kronos::kgr`; programul `cargo run --release --bin a2`; proba în
+  `tests/a2.rs`, datele din `proba/valori_a2.py`; FORMAT.md §28) și **conversația din paginile de discuții**
+  (`pachet_kronos::discutii`, programul `discutii`, regulile în **`DISCUTII.md`**, `tests/discutii.rs`,
+  `proba/aduce_discutii.sh`, `proba/verifica_discutii.py`; FORMAT.md §29).
 - `PREDICTIE.md`, `PROVENIENTA.md`.
 
 Folosire din Rust (ce ar face OS-ul):

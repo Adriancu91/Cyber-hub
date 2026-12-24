@@ -37,6 +37,7 @@ pub mod blake2b;
 pub mod bucati;
 pub mod bz2;
 pub mod curatare;
+pub mod discutii;
 pub mod fapte;
 pub mod formulari;
 mod formulari_date;

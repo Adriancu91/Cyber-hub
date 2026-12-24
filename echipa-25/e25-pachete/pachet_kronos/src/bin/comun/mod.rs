@@ -1,3 +1,4 @@
+#![allow(dead_code)]
 //! Ce folosesc împreună programele `desface` și `wiki_nou`: citirea unei arhive `.xml.bz2` de pe disc, pagină cu pagină,
 //! cu suma SHA-256 a octeților citiți.
 
@@ -49,7 +50,19 @@ pub struct Citita {
 }
 
 /// Citește arhiva `cale` pagină cu pagină și cheamă `f` pentru fiecare articol (spațiul principal, fără redirecționări).
-pub fn articole_din_arhiva(cale: &str, mut f: impl FnMut(&Pagina) -> Result<(), String>) -> Result<Citita, String> {
+pub fn articole_din_arhiva(cale: &str, f: impl FnMut(&Pagina) -> Result<(), String>) -> Result<Citita, String> {
+    citeste_arhiva(cale, |p| p.e_articol(), f)
+}
+
+/// Ca [`articole_din_arhiva`], dar `f` primește toate paginile (orice spațiu, și redirecționările); `articole` numără
+/// tot articolele.
+#[allow(dead_code)]
+pub fn pagini_din_arhiva(cale: &str, f: impl FnMut(&Pagina) -> Result<(), String>) -> Result<Citita, String> {
+    citeste_arhiva(cale, |_| true, f)
+}
+
+fn citeste_arhiva(cale: &str, ia: impl Fn(&Pagina) -> bool, mut f: impl FnMut(&Pagina) -> Result<(), String>)
+    -> Result<Citita, String> {
     let fis = File::open(cale).map_err(|e| format!("{}: {}", cale, e))?;
     let mut d = Decodor::nou(SursaFisier::noua(BufReader::new(fis)));
     let mut c = Pagini::nou();
@@ -68,6 +81,8 @@ pub fn articole_din_arhiva(cale: &str, mut f: impl FnMut(&Pagina) -> Result<(), 
             pagini += 1;
             if p.e_articol() {
                 articole += 1;
+            }
+            if ia(&p) {
                 f(&p)?;
             }
         }

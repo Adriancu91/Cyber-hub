@@ -545,3 +545,23 @@ din uneltele obișnuite ale sistemului (`bzip2` 1.0.8, `xml.etree` din Python 3.
   textul `ordine`, 4 din cele 6 teste pică.
 - Neașteptat (al uneltei, nu al nostru): pe pachetele mici `verifica` spune `ok: false` chiar pe pachetul bun, fiindcă
   pragul ±0,5 puncte pe grupă e prea strâns pentru câteva sute de ferestre. Pe pachetul adevărat (4 milioane) nu contează.
+
+- **(2) `discutii`** — scris ÎNAINTE de rulare, 24 dec ~10:45. Intrarea: 5 fluxuri din arhiva `rowiki-20261201`
+  (paginile Oracol (cea curentă), Oracol/Arhivă/2015, 2022, 2024 și Cafenea/Arhivă/2023/ianuarie). **Prag (fixat acum):**
+  (a) în ieșire nu rămâne nicio dată de semnătură, nicio legătură spre utilizator și niciun nume din semnăturile paginii
+  scris lipit de semnătură (căutat automat: toate numele culese din semnături, căutate ca text în ieșire; se raportează
+  câte replici conțin un nume — mențiunile scrise simplu în text, de om, nu pot fi scoase sigur); (b) 30 de fire citite
+  cu ochii față de wikitext: împărțirea în întrebare / răspunsuri corectă la cel puțin 27; (c) nicio replică goală, niciun
+  șablon `{{`/`}}` rămas. Ce cred: (a) 0 date, 0 legături; numele simple rămase în ~3–8 % din replici (oamenii se adresează
+  pe nume: „@X” fără legătură, „Domnule X”); (b) 26–29 din 30 corecte (greșelile: replici nesemnate lipite de următoarea
+  cu aceeași adâncime, `{{od}}`); numărătoarea: ~150–300 de fire, ~3 replici pe fir.
+
+### Rezultatul (2), scris după probă, 24 dec ~10:40
+- **(a)** 0 date de semnătură, 0 legături spre utilizatori, 0 replici goale — cum prevăzusem; **numele simple rămase: 0,2 %**
+  din texte (1 din 556), sub predicția de 3–8 %, dar **doar după reparații**: prima variantă lăsa nume în 25 de texte
+  (4,4 %, în predicție). Am înlocuit numele scrise simplu cu `[utilizator]` (regula 9), ceea ce predicția nu avea.
+- **(b)** la prima citire **27 / 30** (în intervalul 26–29), după reparații 30 / 30; pe 7 fire noi, citite după reparații,
+  5 / 7 la prima citire, apoi 7 / 7 (DISCUTII.md §4). Greșelile au fost de felul prevăzut (completări nesemnate) plus
+  două neprevăzute (blocurile de cod, zona scrisă de un șablon).
+- Numărătoarea: 86 de fire (sub intervalul 150–300 pe care îl ghicisem: pagina curentă Oracol e doar antet și o pagină are
+  puține fire), ~5,5 răspunsuri pe fir (prevăzusem ~3).

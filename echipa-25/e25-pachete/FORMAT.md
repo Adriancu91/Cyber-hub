@@ -639,3 +639,10 @@ mare și negativă, start nou peste start vechi, startul vechi păstrat, pachet 
 mesaj, 13 rapoarte `verifica` identice la octet (pachetul bun cu / fără `--vazute`, 8 stricări), 2.871 de `round(x, 4)`.
 Singura deosebire știută: la refuzul „altă formă”, Python scrie diferențele de formă în ordinea unei mulțimi (alta la fiecare
 pornire); crate-ul le scrie în ordinea tensorilor.
+
+## 29. Firele de discuții (runda a unsprezecea; `pachet_kronos::discutii`, programul `discutii`; regulile noastre, DISCUTII.md)
+- **Intrare:** arhiva `.xml.bz2` (una sau mai multe `--arhiva`), paginile spațiului 4 cu titlul `Wikipedia:Oracol…` /
+  `Wikipedia:Cafenea…`. **Ieșiri:** `fire.jsonl` (`id, pagina, titlu, an, intrebare, raspunsuri[{text, adancime,
+  de_la_intrebator}]`), `perechi.jsonl` (cheile perechilor C2 / C3: `fel=discutie, tip, prompt, intrebare, raspuns,
+  cheie=[], subiect, id` — forma citită de `unelte/s217_conversatie_pas.py`), `manifest.json` (indent 1).
+**Proba:** `tests/discutii.rs` (6 cazuri scrise de mână; la cerere cele 5 fluxuri reale), DISCUTII.md §4.
