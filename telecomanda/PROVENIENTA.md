@@ -15,3 +15,6 @@ Tot codul din `telecomanda/` e scris de la zero de sesiunea `telecomanda`. Făr�
 | Pagina, partea 3 (butoanele) | pornită de la `index.html` și `pagina.js` ale Laboratorului; W3C „Pointer Events”, „UI Events”, HTML (canvas) |
 | Antetul paginii (semnul scriptului) | W3C „Content Security Policy Level 3” |
 | Criptarea OS-ului de probă | FIPS 180-4, RFC 2104, RFC 5869, RFC 7748, RFC 8439; verificată pe exemplele lor |
+| Cititorul rândurilor (`intrari/`) | după `PROTOCOL.md` §4, de aici; așezarea tastaturii americane = numele din W3C „UI Events code” |
+| Pagina, mouse-ul și tastele (T2) | W3C „Pointer Events” (butoane apăsate împreună, urmărirea în afara imaginii), „UI Events” (`code`, `key`, AltGraph, rotița), HTML (`beforeunload`), WICG „Keyboard Lock” |
+| Proba cu taste adevărate | extensia XTEST a ecranului X11 (biblioteca din sistem, doar pentru probă) |

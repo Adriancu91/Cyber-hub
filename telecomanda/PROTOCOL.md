@@ -3,7 +3,7 @@
 **Scris de:** sesiunea `telecomanda`, 24 dec 2026. Numerele de aici sunt fixe: o schimbare = versiunea 2.
 **Pe ce stă:** pe plicul „CYBER-ECRAN 1” care există deja în OS, în releu și în pagina de telefon (`TEREN.md` §1): aceleași salut, criptare și lungimi. Versiunea 1 adaugă **un cadru nou (`CEC3`)**, **mouse și taste adevărate** și **frâna pentru legături lente**.
 Confirmat de centru pe 24 dec, 03:01 (`COADA.md`).
-**Ce e probat, în SIMULARE:** cadrul `CEC3` (§3) cu `codec/`; de la T0-d și salutul (§2), frâna (§5), semnul de viață, `MOD` și rândurile `m`, `k`, `t` cu pagina și OS-ul de probă (`simulator/`); de la T1 și reluarea (§6). Rândurile marcate **[T0-d]** sunt lămuriri adăugate atunci; niciun număr nu s-a schimbat.
+**Ce e probat, în SIMULARE:** cadrul `CEC3` (§3) cu `codec/`; de la T0-d și salutul (§2), frâna (§5), semnul de viață, `MOD` și rândurile `m`, `k`, `t` cu pagina și OS-ul de probă (`simulator/`); de la T1 și reluarea (§6); de la T2 tot §4, cu `intrari/`. Rândurile marcate **[T0-d]**, **[T1]**, **[T2]** sunt lămuriri adăugate atunci; niciun număr nu s-a schimbat.
 
 ## 1. Plicul (neschimbat)
 - OS → pagină: **mesaje** = 4 octeți lungime (little-endian) + corp. Primii 4 octeți ai corpului spun felul: `TXT `, `CEC2`, `HSH `, `CLP `, `FIS `, `FIB ` (de azi) și cele noi: `SAL `, `CEC3`, `MOD `, `VIU `, `CUR `.
@@ -103,6 +103,19 @@ Fiecare rând are un număr `n`, din 1 în 1, același șir pentru toate feluril
 Exemplu, un clic la (300, 200): `m 7 300 200 1`, apoi `m 8 300 200 0`.
 Pagina trimite cel mult 60 de mișcări pe secundă; schimbările de butoane pleacă toate.
 **Atingerea** (T3) nu are rânduri ale ei: pagina o preface în `m` și `r`.
+
+**[T2] Lămuriri** (cititorul gata scris: `intrari/`, Rust `no_std + alloc`):
+- **`m`:** dacă rândul are și alt loc, și alte butoane, OS-ul mută întâi, apoi apasă sau ridică. Un loc în afara ecranului se aduce la margine. Cât un buton e apăsat, pagina trimite mișcările și din afara imaginii.
+- **`r`:** `dx` pozitiv = la dreapta. Mai multe trepte pot veni adunate într-un rând.
+- **Dublul clic** îl judecă OS-ul după ora la care primește rândurile. Propunem 500 ms și 4 pixeli: așa a fost probat pe o legătură care tremură cu 0–80 ms.
+- **`k`, codul:** OS-ul îl citește **ca pe o tastatură americană** (`KeyA` + Shift = `A`), oricare ar fi tastatura din fața paginii. Un semn pe care locul acela nu l-ar da pe tastatura americană (ă, ș, alt loc pentru Y / Z, Caps Lock, AltGr, cifrele din dreapta) vine ca `t`. Cu Ctrl, Alt sau Meta, pagina trimite litera scrisă pe tastă (Ctrl + tasta pe care scrie Z = `KeyZ`).
+- **`k`, ținut apăsat:** repetarea o face pagina: `k <n> 1 …` din nou pentru o tastă deja apăsată. OS-ul **nu** repetă singur tastele telecomenzii (altfel, la o legătură care se oprește, ar scrie la nesfârșit).
+- **`k`, modificatorii** = cum sunt în clipa aceea, cu tasta de acum cu tot. Shift, Ctrl, Alt și Meta vin și ca taste (`ShiftLeft`, `ControlLeft`, `AltLeft`, `MetaLeft`; dreapta: `…Right`).
+- **`t`** se scrie așa cum e, orice modificator ar fi apăsat.
+- **Nu se trimit:** Caps Lock, Num Lock, Scroll Lock, tastele de volum. Efectul lor se vede în semnele venite ca `t`.
+- **Un rând greșit** (câmp lipsă sau în plus, număr care nu crește, peste 16 taste ținute) nu schimbă nimic: `TXT REFUZAT: …`.
+- **Ce era apăsat se ridică** la `sus`, la orice ieșire din `MOD control` și la capătul sesiunii, oricum s-ar termina.
+- Pagina se uită separat la fiecare cuvânt din `SAL `: `mouse` (altfel `atingere`), `rotita`, `taste` (altfel `tasta`), `text`.
 
 ## 5. Ritmul și frâna
 - `primit <numărul cadrului>` — pagina îl trimite după ce a desenat cadrul. OS-ul ține **cel mult 2 cadre neconfirmate**; cât așteaptă, nu face altele, deci pagina primește mereu imaginea cea mai nouă, nu un șir vechi.

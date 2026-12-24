@@ -172,7 +172,10 @@ def scene(browser, name, link, old=False, clicks=24, picture=None):
         time.sleep(0.3)
         row["os"] = setup.reports()[-1]
         rows = row["os"]["randuri"]
-        row["randuri_bune"] = old or (len(rows) == 2 * clicks and [int(r.split()[1]) for r in rows] == list(range(1, 2 * clicks + 1)))
+        # Since T2 the moves between the clicks come too: every number once, and as many presses and releases as clicks.
+        facts = [f.split()[0] for f in row["os"]["fapte"]]
+        row["randuri_bune"] = old or ([int(r.split()[1]) for r in rows] == list(range(1, len(rows) + 1))
+                                      and facts.count("apasat") == facts.count("ridicat") == clicks and "refuzat" not in facts)
         row["erori"] = errors
         return row
     finally:

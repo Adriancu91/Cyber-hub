@@ -4,11 +4,15 @@
 mod ecrane;
 
 use cyber_telecomanda::Move;
+use cyber_telecomanda_intrari::{ALT, CTRL, Event, LEFT, META, SHIFT, WHEEL_STEP, us_character};
 use ecrane::{Desktop, photo};
+use std::time::{Duration, Instant};
 
 /// Steps of the desktop in a second: twice the rhythm the page asks for, so that the number of frames says what the remote
 /// control can do, not how often the scene changes.
 pub const STEPS: u32 = 30;
+/// Two clicks this near in time (and 4 pixels in place) are a double click.
+const DOUBLE: Duration = Duration::from_millis(500);
 
 pub struct Scene {
     name: String,
@@ -17,12 +21,15 @@ pub struct Scene {
     marks: Vec<(usize, usize)>,
     typed: usize,
     dragged: Option<Move>,
+    /// The window held by its title: which, and where in it.
+    held: Option<(usize, usize, usize)>,
+    click: Option<(Instant, u8, usize, usize)>,
     pub picture: Vec<u32>,
 }
 
 impl Scene {
     pub fn new(name: &str, w: usize, h: usize) -> Scene {
-        Scene { name: name.into(), desk: Desktop::new(w, h), step: 0, marks: vec![], typed: 0, dragged: None, picture: vec![] }
+        Scene { name: name.into(), desk: Desktop::new(w, h), step: 0, marks: vec![], typed: 0, dragged: None, held: None, click: None, picture: vec![] }
     }
 
     /// `tot` goes through all of them, 4 seconds each.
@@ -40,10 +47,7 @@ impl Scene {
             "scris" => self.write(char::from(b'a' + (s % 26) as u8)),
             "derulare" => self.desk.scroll(1),
             "fereastra" => {
-                let m = self.desk.drag(2, if s / 40 % 2 == 0 { -8 } else { 8 }, if s / 15 % 2 == 0 { -5 } else { 5 });
-                // Several steps can fall between two frames: the hint goes from where the window was in the last one.
-                let from = self.dragged.unwrap_or(m);
-                self.dragged = Some(Move { sx: from.sx, sy: from.sy, ..m });
+                self.drag(2, if s / 40 % 2 == 0 { -8 } else { 8 }, if s / 15 % 2 == 0 { -5 } else { 5 });
             }
             "poza" if s % 15 == 0 => {
                 let p = photo(640, 480, &mut self.desk.rng);
@@ -68,8 +72,69 @@ impl Scene {
         self.typed += 1;
     }
 
-    pub fn pointer(&mut self, x: usize, y: usize) {
-        self.desk.pointer = (x.min(self.desk.w - 1), y.min(self.desk.h - 1));
+    fn drag(&mut self, window: usize, dx: isize, dy: isize) {
+        let m = self.desk.drag(window, dx, dy);
+        // Several steps can fall between two frames: the hint goes from where the window was in the last one.
+        let from = self.dragged.unwrap_or(m);
+        self.dragged = Some(Move { sx: from.sx, sy: from.sy, ..m });
+    }
+
+    /// What the page's mouse and keys do here: a window goes by its title, the wheel scrolls the terminal, letters go in
+    /// the editor. `facts` = what was understood, for the test to compare with what it asked for.
+    pub fn hand(&mut self, e: &Event, facts: &mut Vec<String>, typed: &mut String) {
+        let (px, py) = self.desk.pointer;
+        match e {
+            Event::Move { x, y } => {
+                let (x, y) = (usize::from(*x), usize::from(*y));
+                if let Some((i, gx, gy)) = self.held {
+                    let win = &self.desk.windows[i];
+                    self.drag(i, x as isize - (gx + win.x) as isize, y as isize - (gy + win.y) as isize);
+                }
+                self.desk.pointer = (x, y);
+            }
+            Event::Button { button, down: true } => {
+                facts.push(format!("apasat {button} {px} {py}"));
+                self.click(px, py);
+                let twice = self.click.take().is_some_and(|(t, b, x, y)| {
+                    b == *button && t.elapsed() <= DOUBLE && x.abs_diff(px) <= 4 && y.abs_diff(py) <= 4
+                });
+                if twice {
+                    facts.push(format!("dublu {button} {px} {py}"));
+                } else {
+                    self.click = Some((Instant::now(), *button, px, py));
+                }
+                let title = |w: &ecrane::Window| (w.x..w.x + w.pic.w - 20).contains(&px) && (w.y..w.y + 22).contains(&py);
+                if *button == LEFT && let Some(i) = self.desk.windows.iter().rposition(title) {
+                    let win = &self.desk.windows[i];
+                    self.held = Some((i, px - win.x, py - win.y));
+                    facts.push(format!("prinsa {i} {} {}", win.x, win.y));
+                }
+            }
+            Event::Button { button, .. } => {
+                facts.push(format!("ridicat {button} {px} {py}"));
+                if *button == LEFT && let Some((i, ..)) = self.held.take() {
+                    facts.push(format!("lasata {i} {} {}", self.desk.windows[i].x, self.desk.windows[i].y));
+                }
+            }
+            Event::Wheel { dx, dy } => {
+                facts.push(format!("rotita {dx} {dy}"));
+                self.desk.scroll((3 * dy / WHEEL_STEP).max(0) as usize);
+            }
+            Event::Key { code, down, again, modifiers } => {
+                facts.push(format!("tasta {} {code} {modifiers}", if *again { "=" } else if *down { "+" } else { "-" }));
+                if *down && modifiers & (CTRL | ALT | META) == 0 {
+                    if let Some(c) = us_character(code, modifiers & SHIFT != 0) {
+                        self.write(c);
+                        typed.push(c);
+                    }
+                }
+            }
+            Event::Text(t) => {
+                facts.push(format!("text {t}"));
+                t.chars().for_each(|c| self.write(c));
+                typed.push_str(t);
+            }
+        }
     }
 
     /// A click leaves a mark, so the picture answers it.

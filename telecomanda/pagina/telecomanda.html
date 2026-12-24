@@ -28,7 +28,10 @@
     color: var(--text); min-width: 44px; min-height: 44px; }
   button.principal { background: var(--accent); border-color: var(--accent); color: #fff; }
   button.pericol { border-color: #a5432f; }
+  button[aria-pressed=true] { background: var(--accent); border-color: var(--accent); color: #fff; }
   :focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+  /* With control the header says where the keys go; a frame would cover the edge of the OS's screen. */
+  body.control #panza:focus-visible { outline: none; }
   #ecran { flex: 1; min-height: 0; display: flex; flex-direction: column; }
   /* The place of the picture. `margin: auto` keeps it in the middle, and lets it be scrolled when it is larger. */
   #loc { flex: 1; min-height: 0; overflow: auto; display: flex; background: #000; }
@@ -65,7 +68,7 @@
   <button id="conecteaza" class="principal">Conectează</button>
 </section>
 <section id="ecran" hidden>
-  <div id="loc"><canvas id="panza" width="640" height="400" aria-label="ecranul OS-ului"></canvas></div>
+  <div id="loc"><canvas id="panza" width="640" height="400" tabindex="0" aria-label="ecranul OS-ului"></canvas></div>
   <div id="comenzi" hidden>
     <div class="rand">
       <button id="b-control">Cere control</button>
@@ -83,6 +86,7 @@
         placeholder="text de scris">
       <button id="b-text">Scrie</button>
     </div>
+    <div class="rand" id="lipite" hidden role="group" aria-label="taste ținute pentru următoarea tastă"></div>
     <div class="rand" id="taste"></div>
     <div class="rand">
       <button id="b-antrenare" class="pericol">Oprește antrenarea</button>
@@ -93,7 +97,7 @@
   <div id="bara">
     <button id="b-comenzi" aria-expanded="false" aria-controls="comenzi">Comenzi</button>
     <button id="b-marime" title="cum se așază ecranul OS-ului în pagină">Încape</button>
-    <button id="b-plin" title="doar ecranul OS-ului">Tot ecranul</button>
+    <button id="b-plin" title="doar ecranul OS-ului; Esc iese (Esc-ul OS-ului e la Comenzi)">Tot ecranul</button>
     <span id="ultim"></span>
     <button id="b-reia" class="principal" hidden>Reia acum</button>
     <button id="b-gata" class="pericol">Închide</button>
@@ -875,9 +879,10 @@ if (typeof document !== "undefined") (() => {
   const PAUZE = [1, 2, 4, 8, 15]; // seconds before each new try, the last one for all that follow
   let info = null;           // the last frame not yet drawn
   let munca = 0;             // ms spent on what came since the last drawing (records, frame)
-  const asteapta = [];       // [row number, when it was sent]: clicks whose picture has not come yet
+  const asteapta = [];       // [row number, when it was sent, the list for its time]: rows whose picture has not come yet
+  let control = false;       // the OS does what the mouse and the keys here say
   // Numbers for the header and for the test (`window.cifre`): never the key, never what is on the screen.
-  const cifre = window.cifre = { cadre: [], octeti: [], cost: [], clic: [], verificat: [], nou: null, legari: 0, cazut: [], reluat: [] };
+  const cifre = window.cifre = { cadre: [], octeti: [], cost: [], clic: [], taste: [], miscari: [], verificat: [], nou: null, legari: 0, cazut: [], reluat: [] };
   const tine = (lista, v) => { lista.push(v); if (lista.length > 4000) lista.shift(); };
 
   function stare(text, fel) {
@@ -930,7 +935,10 @@ if (typeof document !== "undefined") (() => {
     tine(cifre.cadre, acum);
     if (info && ses.nou) {
       ses.rand("primit " + info.number);
-      while (asteapta.length && asteapta[0][0] <= info.input) tine(cifre.clic, acum - asteapta.shift()[1]);
+      while (asteapta.length && asteapta[0][0] <= info.input) {
+        const [, cand, lista] = asteapta.shift();
+        tine(lista, acum - cand);
+      }
     }
     info = null;
   }
@@ -955,9 +963,15 @@ if (typeof document !== "undefined") (() => {
     document.body.classList.toggle("plin", da);
     $("iesire").hidden = !da;
     // Where the browser has no full screen (some phones), the bars still go.
-    if (da && document.documentElement.requestFullscreen) document.documentElement.requestFullscreen().catch(() => {});
+    if (da && document.documentElement.requestFullscreen) {
+      document.documentElement.requestFullscreen()
+        // Where the browser can (W3C / WICG "Keyboard Lock"; not on a plain http:// address), Ctrl-W and the like come too.
+        .then(() => control && navigator.keyboard && navigator.keyboard.lock && navigator.keyboard.lock())
+        .catch(() => {});
+    }
     if (!da && document.fullscreenElement) document.exitFullscreen().catch(() => {});
     aseaza();
+    if (control) peEcran();
   }
 
   function comenzi(da) {
@@ -1016,6 +1030,7 @@ if (typeof document !== "undefined") (() => {
   // Back to the page with the key.
   function inapoi() {
     vreau = false;
+    cuControl(false);
     clearTimeout(ceasReluare);
     ceasReluare = 0;
     $("cifre").textContent = "";
@@ -1029,6 +1044,7 @@ if (typeof document !== "undefined") (() => {
 
   // The link ended. A wrong key or `Închide` ends there; anything else is taken up again, the last picture stays, dimmed.
   function cazut(why, definitiv) {
+    cuControl(false);
     // Only what was connected once is taken up again; a first try that fails says why and stops.
     if (!vreau || !afost || definitiv) {
       stare("deconectat: " + why, "rau");
@@ -1101,8 +1117,11 @@ if (typeof document !== "undefined") (() => {
             }
           }, 3000);
         }
-        if (/^CONTROL OK/.test(t)) stare("conectat, cu control", "bine");
-        if (/^VEDERE|^CONTROL OPRIT/.test(t)) stare("conectat (doar vedere)", "bine");
+        if (/^CONTROL OK/.test(t)) cuControl(true);
+        if (/^VEDERE|^CONTROL OPRIT/.test(t)) {
+          cuControl(false);
+          stare("conectat (doar vedere)", "bine");
+        }
         if (/^CONTROL:/.test(t)) {
           comenzi(true);
           $("r-parola").hidden = false;
@@ -1115,7 +1134,10 @@ if (typeof document !== "undefined") (() => {
         cifre.nou = true;
         semn(performance.now());
       },
-      mod: (m) => stare({ control: "conectat, cu control", ascuns: "OS-ul ascunde ecranul acum" }[m] || "conectat (doar vedere)", "bine"),
+      mod: (m) => {
+        cuControl(m === "control");
+        if (!control) stare(m === "ascuns" ? "OS-ul ascunde ecranul acum" : "conectat (doar vedere)", "bine");
+      },
       cadru: (i, octeti) => {
         info = i;
         tine(cifre.octeti, [performance.now(), octeti]);
@@ -1166,16 +1188,126 @@ if (typeof document !== "undefined") (() => {
     setTimeout(() => s.inchide("închis de tine"), 1000);
   }
 
-  // A touch or click on the canvas, in the OS's pixels: pressed and released there (an OS from before: `atingere x y`).
-  function atingere(ev) {
-    const c = ses && ses.copie;
-    if (!c || !c.w) return;
-    const r = $("panza").getBoundingClientRect();
+  // ----- The mouse and the keys (step T2, PROTOCOL.md section 4) -----
+
+  // Can this go to the OS now, in the new rows?
+  const poate = (ce) => control && ses.nou && ses.stie.has(ce);
+  const PE_ECRAN = "conectat, cu control";
+
+  function cuControl(da) {
+    if (!da) uita();
+    const nou = da && !control;
+    control = da;
+    document.body.classList.toggle("control", da);
+    $("lipite").hidden = !(da && poate("taste"));
+    if (nou) peEcran();
+    if (da) undeMerg();
+  }
+
+  function peEcran() {
+    $("panza").focus({ preventScroll: true });
+  }
+
+  // Do the keys go to the OS? Not while a field or a button of the page has them.
+  const tasteleMerg = () => control && !["INPUT", "BUTTON"].includes(document.activeElement && document.activeElement.tagName);
+
+  function undeMerg() {
+    if (!control) return;
+    const calculator = window.matchMedia("(pointer: fine)").matches;
+    stare(PE_ECRAN + (!calculator ? "" : tasteleMerg() ? " · tastele merg în OS" : " · apasă pe ecran ca să scrii în OS"), "bine");
+  }
+
+  // The place of an event, in the OS's pixels.
+  function punct(ev) {
+    const c = ses.copie, r = $("panza").getBoundingClientRect();
     const loc = (v, marime, max) => Math.max(0, Math.min(max - 1, Math.floor((v / marime) * max)));
-    const x = loc(ev.clientX - r.left, r.width, c.w), y = loc(ev.clientY - r.top, r.height, c.h);
+    return [loc(ev.clientX - r.left, r.width, c.w), loc(ev.clientY - r.top, r.height, c.h)];
+  }
+
+  // What the mouse is now, what the OS was told last, the wheel not yet sent.
+  const soarece = { x: 0, y: 0, butoane: 0, spus: "", tinut: false, dx: 0, dy: 0, ceas: 0, ultima: 0 };
+  const PAS = 1000 / 60;     // the most often moves go
+
+  function pleaca() {
+    clearTimeout(soarece.ceas);
+    soarece.ceas = 0;
+    if (!poate("mouse")) return;
+    const acum = performance.now(), m = soarece;
+    const dx = Math.trunc(m.dx), dy = Math.trunc(m.dy);
+    if (dx || dy) {
+      const limita = (v) => Math.max(-32767, Math.min(32767, v));
+      if (ses.intrare("r", `${m.x} ${m.y} ${limita(dx)} ${limita(dy)}`)) tine(cifre.miscari, acum);
+      m.dx -= dx;
+      m.dy -= dy;
+      m.spus = `${m.x} ${m.y} ${m.spus.split(" ")[2] || 0}`; // the row said the place too
+    }
+    const acumE = `${m.x} ${m.y} ${m.butoane}`;
+    if (acumE === m.spus) return;
+    const apasat = m.butoane & ~Number(m.spus.split(" ")[2] || 0);
+    const n = ses.intrare("m", acumE);
+    if (n && apasat) asteapta.push([n, acum, cifre.clic]);
+    if (n && !apasat) tine(cifre.miscari, acum);
+    m.spus = acumE;
+    m.ultima = acum;
+  }
+
+  // Moves and the wheel: only the newest place, at most 60 times in a second, and not while the link is full.
+  function curand() {
+    if (soarece.ceas) return;
+    const mai = soarece.ultima + PAS - performance.now();
+    const incearca = () => {
+      soarece.ceas = 0;
+      if (ws && ws.bufferedAmount > 4096) soarece.ceas = setTimeout(incearca, PAS);
+      else pleaca();
+    };
+    if (mai <= 0) incearca();
+    else soarece.ceas = setTimeout(incearca, Math.ceil(mai));
+  }
+
+  // Every event of a mouse or a pen. The second button of a pair comes as a move (W3C "Pointer Events", chorded buttons),
+  // so the buttons are read from `buttons`, whatever the event.
+  function misca(ev) {
+    if (ev.pointerType === "touch" || !poate("mouse") || !ses.copie.w) return;
+    [soarece.x, soarece.y] = punct(ev);
+    // A button pressed outside the picture is not the OS's.
+    const b = soarece.tinut ? ev.buttons & 7 : 0;
+    if (!ev.buttons) soarece.tinut = false;
+    if (b === soarece.butoane) return curand();
+    soarece.butoane = b;
+    pleaca();
+  }
+
+  let cuMouse = false;       // the last press on the picture was a mouse's: its `click` was already said in `m` rows
+
+  function apasa(ev) {
+    cuMouse = ev.pointerType !== "touch" && poate("mouse");
+    if (!cuMouse) return;
+    // From here on the moves come even from outside the picture, until the button is up.
+    try { $("panza").setPointerCapture(ev.pointerId); } catch (e) { /* gone already */ }
+    soarece.tinut = true;
+    peEcran();
+    misca(ev);
+  }
+
+  function rotita(ev) {
+    if (!poate("rotita") || !ses.copie.w) return;
+    ev.preventDefault();
+    [soarece.x, soarece.y] = punct(ev);
+    // One step of a wheel is 120 in `wheelDelta` where the browser has it; else 3 lines, a page, or 100 pixels.
+    const scara = [1.2, 40, 120][ev.deltaMode];
+    const trepte = (vechi, nou) => (vechi && vechi % 120 === 0 ? -vechi : nou * scara);
+    soarece.dx += trepte(ev.wheelDeltaX, ev.deltaX);
+    soarece.dy += trepte(ev.wheelDeltaY, ev.deltaY);
+    curand();
+  }
+
+  // A finger (step T3 will do more), or a click without control: pressed and released there (an OS from before: `atingere`).
+  function atingere(ev) {
+    if (cuMouse || !ses || !ses.copie.w) return;
+    const [x, y] = punct(ev);
     if (!ses.stie.has("mouse")) return trimite(`atingere ${x} ${y}`);
     const n = ses.intrare("m", `${x} ${y} 1`);
-    if (n) asteapta.push([n, performance.now()]);
+    if (n) asteapta.push([n, performance.now(), cifre.clic]);
     ses.intrare("m", `${x} ${y} 0`);
   }
 
@@ -1184,22 +1316,141 @@ if (typeof document !== "undefined") (() => {
                  ["Stanga", "←", "ArrowLeft"], ["Sus", "↑", "ArrowUp"], ["Jos", "↓", "ArrowDown"], ["Dreapta", "→", "ArrowRight"],
                  ["Home", "⇤", "Home"], ["End", "⇥|", "End"], ["Delete", "Del", "Delete"], ["F1", "F1", "F1"]];
   const DIN_TASTATURA = Object.fromEntries([...TASTE.map(([nume, , cod]) => [cod, nume]), [" ", "Spatiu"]]);
+  // The keys that go to the OS. The others (volume, Caps Lock, Num Lock) stay with this computer: the characters they
+  // change come right anyway.
+  const PENTRU_OS = new RegExp("^(Key[A-Z]|Digit[0-9]|F[0-9]{1,2}|Numpad[A-Z0-9][A-Za-z]*|Arrow(Up|Down|Left|Right)|Enter|Escape|Tab|" +
+    "Backspace|Delete|Insert|Home|End|PageUp|PageDown|Space|ContextMenu|Pause|(Shift|Control|Alt|Meta)(Left|Right)|Minus|Equal|" +
+    "BracketLeft|BracketRight|Backslash|Semicolon|Quote|Backquote|Comma|Period|Slash|Intl[A-Z][A-Za-z]*)$");
+  const TINUTE = [["Ctrl", "ControlLeft", 2], ["Alt", "AltLeft", 4], ["Shift", "ShiftLeft", 1], ["Meta", "MetaLeft", 8]];
+  // The US keyboard, the one the OS reads the codes with: key -> its two characters.
+  const US = Object.fromEntries([
+    ...Array.from("ABCDEFGHIJKLMNOPQRSTUVWXYZ", (l) => ["Key" + l, l.toLowerCase() + l]),
+    ...Array.from(")!@#$%^&*(", (c, i) => ["Digit" + i, i + c]),
+    ["Space", "  "], ["Minus", "-_"], ["Equal", "=+"], ["BracketLeft", "[{"], ["BracketRight", "]}"], ["Backslash", "\\|"],
+    ["Semicolon", ";:"], ["Quote", "'\""], ["Backquote", "`~"], ["Comma", ",<"], ["Period", ".>"], ["Slash", "/?"],
+  ]);
+  // The keys held here -> the code the OS was told; "" = it went as text; null = it was used with a button `Ctrl`, `Alt`…
+  const jos = new Map();
+  const lipite = new Set();  // the buttons `Ctrl`, `Alt`, `Shift`, `Meta` that are lit: for the next key only
 
-  function tasta(nume) {
-    const t = TASTE.find((x) => x[0] === nume);
-    if (!ses || !ses.stie.has("taste") || !t) return trimite("tasta " + nume);
-    ses.intrare("k", `1 ${t[2]} 0`);
-    ses.intrare("k", `0 ${t[2]} 0`);
+  function modificatori(ev) {
+    const m = (ev.shiftKey ? 1 : 0) | (ev.ctrlKey ? 2 : 0) | (ev.altKey ? 4 : 0) | (ev.metaKey ? 8 : 0);
+    // Some systems say AltGr as Ctrl + Alt too.
+    return ev.getModifierState("AltGraph") ? (m & ~6) | 16 : m;
   }
 
-  function tastaFizica(ev) {
-    if (!ses || ses.stare !== "sesiune" || ev.target.tagName === "INPUT" || ev.target.tagName === "BUTTON") return;
+  // A key of this keyboard as the OS must get it: {cod} = a key by its place on the US keyboard, {text} = a character.
+  // What is written on Adrian's key is what appears: a character that the same place on the US keyboard would not give
+  // (another layout, Caps Lock, AltGr) goes as text.
+  function talmaceste(ev, mod) {
+    const semn = Array.from(ev.key).length === 1 ? ev.key : "";
+    if (mod & 14 || lipite.size) return { cod: /^[a-zA-Z]$/.test(semn) ? "Key" + semn.toUpperCase() : ev.code };
+    if (ev.code.startsWith("Numpad")) {
+      if (semn) return { text: semn };
+      return { cod: ev.key !== "Enter" && PENTRU_OS.test(ev.key) ? ev.key : ev.code };
+    }
+    return semn && (mod & 16 || !US[ev.code] || US[ev.code][mod & 1] !== semn) ? { text: semn } : { cod: ev.code };
+  }
+
+  // One key, pressed and released, with the lit buttons around it.
+  function bate(cod) {
+    let mod = 0;
+    const tinute = TINUTE.filter(([, c]) => lipite.has(c));
+    for (const [, c, bit] of tinute) ses.intrare("k", `1 ${c} ${(mod |= bit)}`);
+    const n = ses.intrare("k", `1 ${cod} ${mod}`);
+    if (n) asteapta.push([n, performance.now(), cifre.taste]);
+    ses.intrare("k", `0 ${cod} ${mod}`);
+    for (const [, c, bit] of tinute.reverse()) ses.intrare("k", `0 ${c} ${(mod &= ~bit)}`);
+    lipeste();
+  }
+
+  // Lights or puts out one of the buttons `Ctrl`…; without a name, puts them all out.
+  function lipeste(cod) {
+    if (!cod) lipite.clear();
+    else if (!lipite.delete(cod)) lipite.add(cod);
+    for (const b of $("lipite").children) b.setAttribute("aria-pressed", String(lipite.has(b.dataset.cod)));
+  }
+
+  // A key button of the page.
+  function tasta(nume) {
+    const t = TASTE.find((x) => x[0] === nume);
+    if (!t || !poate("taste")) return trimite("tasta " + nume);
+    bate(t[2]);
+  }
+
+  function tastaJos(ev) {
+    if (!tasteleMerg() || ev.isComposing || ev.key === "Dead") return;
+    if (!poate("taste")) return tastaVeche(ev);
+    const mod = modificatori(ev);
+    if (!PENTRU_OS.test(ev.code)) {
+      // The keyboard of some phones gives characters without a place.
+      if (!ev.code && Array.from(ev.key).length === 1) {
+        ev.preventDefault();
+        ses.intrare("t", ev.key);
+      }
+      return;
+    }
+    ev.preventDefault();
+    // The way out for who has only a keyboard.
+    if (ev.code === "Home" && (mod & 6) === 6) {
+      ridica();
+      if (document.body.classList.contains("plin")) plin(false);
+      $("b-comenzi").focus();
+      return;
+    }
+    let cod = jos.get(ev.code), text = "";
+    if (ev.repeat && !cod && cod !== "") return;
+    if (cod === undefined || cod === "") {
+      const t = talmaceste(ev, mod);
+      cod = t.cod || "";
+      text = t.text || "";
+      if (cod && lipite.size && !/^(Shift|Control|Alt|Meta)/.test(cod)) {
+        jos.set(ev.code, null);
+        return bate(cod);
+      }
+      jos.set(ev.code, cod);
+    }
+    const n = text ? ses.intrare("t", text) : ses.intrare("k", `1 ${cod} ${mod}`);
+    if (n) asteapta.push([n, performance.now(), cifre.taste]);
+  }
+
+  function tastaSus(ev) {
+    if (!jos.has(ev.code)) return;
+    ev.preventDefault();
+    const mod = modificatori(ev);
+    const lasa = (tasta) => {
+      const cod = jos.get(tasta);
+      jos.delete(tasta);
+      if (cod && poate("taste")) ses.intrare("k", `0 ${cod} ${mod}`);
+    };
+    lasa(ev.code);
+    // Some systems never say that a key was released while Meta was held.
+    if (ev.code.startsWith("Meta")) [...jos.keys()].forEach(lasa);
+  }
+
+  // An OS from before: a few keys by name, letters, Ctrl + a letter.
+  function tastaVeche(ev) {
     let nume = DIN_TASTATURA[ev.key];
     if (!nume && ev.ctrlKey && /^[a-z]$/.test(ev.key)) nume = "Ctrl-" + ev.key;
     else if (!nume && ev.key.length === 1 && !ev.ctrlKey && !ev.metaKey) nume = ev.key;
     if (!nume) return;
     ev.preventDefault();
-    tasta(nume);
+    trimite("tasta " + nume);
+  }
+
+  // Forgets what is held here (the OS lets go by itself when the control or the session ends).
+  function uita() {
+    clearTimeout(soarece.ceas);
+    Object.assign(soarece, { butoane: 0, spus: "", tinut: false, dx: 0, dy: 0, ceas: 0 });
+    jos.clear();
+    lipeste();
+  }
+
+  // This page no longer hears the keys or the mouse: the OS must not keep them pressed.
+  function ridica() {
+    const ceva = jos.size || soarece.butoane;
+    uita();
+    if (ceva && control) ses.intrare("sus");
   }
 
   function scrie() {
@@ -1223,7 +1474,16 @@ if (typeof document !== "undefined") (() => {
     }
     $("conecteaza").onclick = conecteaza;
     $("cheie").onkeydown = (e) => e.key === "Enter" && conecteaza();
-    $("panza").addEventListener("click", atingere);
+    const panza = $("panza");
+    panza.addEventListener("click", atingere);
+    panza.addEventListener("pointerdown", apasa);
+    for (const fel of ["pointermove", "pointerup"]) panza.addEventListener(fel, misca);
+    for (const fel of ["pointercancel", "lostpointercapture"]) panza.addEventListener(fel, () => soarece.butoane && ridica());
+    panza.addEventListener("wheel", rotita, { passive: false });
+    // Not the browser's: its menu, the scrolling with the middle button, back and forward on the side buttons.
+    for (const fel of ["contextmenu", "mousedown", "mouseup", "auxclick"]) {
+      panza.addEventListener(fel, (e) => poate("mouse") && e.preventDefault());
+    }
     $("b-control").onclick = () => trimite("control");
     $("b-parola").onclick = () => {
       trimite("parola " + $("parola").value.trim());
@@ -1270,10 +1530,33 @@ if (typeof document !== "undefined") (() => {
       const b = document.createElement("button");
       b.textContent = semn;
       b.title = nume;
-      b.onclick = () => tasta(nume);
+      b.onclick = (e) => {
+        tasta(nume);
+        if (control && e.detail) peEcran(); // pressed with the mouse: the next key is again the OS's
+      };
       $("taste").appendChild(b);
     }
-    document.addEventListener("keydown", tastaFizica);
+    for (const [nume, cod] of TINUTE) {
+      const b = document.createElement("button");
+      b.textContent = nume;
+      b.title = `${nume} ținut pentru următoarea tastă (și pentru cele pe care le ia navigatorul: Ctrl + W, Alt + Tab…)`;
+      b.dataset.cod = cod;
+      b.setAttribute("aria-pressed", "false");
+      b.onclick = () => {
+        lipeste(cod);
+        peEcran();
+      };
+      $("lipite").appendChild(b);
+    }
+    document.addEventListener("keydown", tastaJos);
+    document.addEventListener("keyup", tastaSus);
+    window.addEventListener("blur", ridica);
+    panza.addEventListener("blur", ridica);
+    document.addEventListener("focusin", undeMerg);
+    document.addEventListener("focusout", () => setTimeout(undeMerg));
+    document.addEventListener("visibilitychange", () => document.hidden && ridica());
+    // Ctrl + W out of habit, for a window of the OS, would close this page.
+    window.addEventListener("beforeunload", (e) => control && e.preventDefault());
   });
 })();
 </script>

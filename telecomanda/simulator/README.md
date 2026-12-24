@@ -5,11 +5,13 @@
 
 | Fișierul | Ce face |
 |---|---|
-| `src/main.rs` | sesiunea din partea OS-ului: salut, `CEC3` sau `CEC2` (`--vechi`), frâna, controlul cu parolă, rândurile de mouse / taste / text; o legătură lentă de probă (`--kib`, `--ms`); stricăciuni la cerere (`--pica`, `--ingheata`, `--pierde`) |
+| `src/main.rs` | sesiunea din partea OS-ului: salut, `CEC3` sau `CEC2` (`--vechi`), frâna, controlul cu parolă, rândurile de mouse / taste / text; o legătură lentă de probă (`--kib`, `--ms`); stricăciuni la cerere (`--pica`, `--ingheata`, `--pierde`, `--tremur`) |
+| `src/scena.rs` | ecranul mișcat de program; de la T2 și ce fac mouse-ul și tastele: fereastra se trage, textul se derulează, literele apar |
 | `src/cripto.rs` | criptarea din partea OS-ului, **doar pentru probă** (cea adevărată e în OS și nu se schimbă) |
 | `src/bin/vectori.rs`, `proba-decodor.mjs` | același șir de cadre, bune și stricate, prin decodorul din Rust și prin cel din pagină |
 | `releu_proba.py` | releul Laboratorului + pagina nouă, cu antetul de care are nevoie |
 | `proba.py` | proba T0-d, în navigator |
+| `proba_t2.py` | proba T2: mouse, rotiță, taste; și într-o fereastră adevărată de navigator, cu taste apăsate la nivelul sistemului |
 | `proba_t1.py` | proba T1, partea paginii: reluarea, potrivirea la ecran, clicul la pixel |
 
 **Cum se rulează** (cere `cargo`, `node`, Python cu `playwright` și Chromium):
@@ -18,6 +20,8 @@ cargo test --release                                             # criptarea, pe
 cargo run --release --bin vectori -- /tmp/v.bin && node proba-decodor.mjs /tmp/v.bin
 cargo build --release && python3 proba.py                        # ~5 minute; „proba: OK”
 python3 proba_t1.py                                              # ~2 minute
+python3 proba_t2.py fara-ecran                                   # ~1 minut
+xvfb-run -a -s "-screen 0 1280x1024x24" python3 proba_t2.py navigator   # ~2 minute; cere și Xvfb, setxkbmap, libXtst
 ```
 
 ## Rezultatele T0-d (24 dec 2026) — SIMULARE în cloud
@@ -74,3 +78,35 @@ python3 proba_t1.py                                              # ~2 minute
 **Despre L8:** la a doua rulare întreagă mediana aceleiași scene a fost 207 ms, deci atunci **D5 (≤ 200 ms) a picat** la text derulat. Cu panoul „Comenzi” închis: 174–187 ms. Bănuiala (nedovedită): imaginea micșorată mai mult costă desenarea într-un navigator fără placă video. Țintele din `PLAN.md` (≥ 10 cadre / s, ≤ 300 ms) rămân ținute; de văzut pe un telefon adevărat.
 **După reparația de la L4** s-au rulat din nou `proba_t1.py` întreagă, `proba.py --scurt` și `proba-decodor.mjs`: toate trec. Tabelul T0-d de sus e de pe prima formă a paginii.
 **Neprobat aici:** telefonul adevărat, Firefox și Safari, repornirea OS-ului.
+
+## T2, partea paginii (24 dec 2026) — SIMULARE în cloud
+**Nu e tot T2:** etapa se închide abia cu proba din QEMU și cea de pe workstation. Predicțiile: `../predictii/T2.md`. Controlul: cu parola de azi.
+**Ce e nou în pagină:** mouse-ul întreg (apăsat, tras, ridicat, trei butoane, rotița), tastatura întreagă, butoanele Ctrl / Alt / Shift / Meta pentru tastele pe care navigatorul nu le lasă, întrebarea dinainte de închidere cât ai control, `Ctrl + Alt + Home` = tastatura înapoi la pagină.
+
+| Nr. | Ce | Cifra | Verdict |
+|---|---|---|---|
+| M1 | clic cu 3 butoane, în 5 locuri | 15 din 15, abatere ≤ 1 pixel | DA |
+| M2 | fereastră trasă; ridicat în afara imaginii | exact (0 pixeli abatere), nu rămâne ținută; 57–58 de mișcări pe secundă | DA |
+| M3 | dublu clic | local 20 din 20; lentă + tremur 20 din 20 | DA |
+| M4 | rotița | suma exactă, și cu o rotiță adevărată; pagina nu se mișcă și nu se mărește | DA |
+| M5 | cele 95 de semne + 28 de taste cu nume | text identic; fiecare apăsată și ridicată o dată | DA |
+| M6 | tastaturi: română (ă â î ș ț pe tastele lor), română de programator (cu AltGr), una cu Y / Z schimbate, Caps Lock | text identic cu ce scrie pe taste | DA |
+| M7 | 25 de taste și combinații ale navigatorului, într-o fereastră adevărată | toate la OS, 0 în navigator. Aceleași taste pe o pagină goală: navigatorul face ceva la 20 din 25 | DA |
+| M8 | Ctrl + T, N, W | le ia navigatorul; cu butonul „Ctrl” al paginii ajung la OS; la Ctrl + W pagina întreabă înainte | DA |
+| M9 | taste și butoane ținute: altă fereastră, legătura tăiată, „Doar vedere” | 0 rămase, în toate trei | DA |
+| M10 | fără control | nimic nu pleacă; clicul e refuzat, ca azi | DA |
+| M11 | tasta → litera desenată; fereastră trasă cu mouse-ul | local: mediana 34 ms, p95 66; 15,1 cadre / s. Lentă: 121 ms, p95 150; 14,8 cadre / s | DA |
+| M12 | 1 milion de rânduri, multe stricate | 319 137 făcute, 680 863 refuzate, nicio oprire, starea bună după fiecare | DA |
+| M13 | OS-ul de dinainte; probele T0-d și T1 | rândurile de azi; toate trec (T0-d întreagă, nu doar `--scurt`) | DA |
+
+**Judecata, după regula scrisă înainte:** partea paginii din T2 e gata pentru proba Laboratorului.
+**În plus, fără predicție:** cu „Tot ecranul”, pe o adresă pe care navigatorul o socotește sigură (`https` sau chiar calculatorul acesta), ajung la OS și Ctrl + T, N, W și Esc. Pe o adresă `http` simplă nu: acolo rămân butoanele.
+
+**Ce n-a ieșit din prima (toate în probă, niciuna în pagină):**
+- M6: tastatura română obișnuită a sistemului e cea de programator (literele pe AltGr); așteptarea mea era pentru cealaltă. Acum se probează amândouă.
+- M7: unealta de probă face fiecare pagină să creadă că are tastatura, deci prima trecere nu dovedea nimic. Am oprit asta și am adăugat proba pe pagina goală (20 din 25).
+- M8: întrebarea de la Ctrl + W venea, dar proba nu o asculta. M9: proba ținea două lucruri apăsate, nu trei cum credea. M13: un clic poate cădea cu un pixel alături.
+- M11: la primele rulări p95 local era 186–209 ms: aceeași literă scrisă peste aceeași literă nu schimbă niciun pixel, deci nu vine niciun cadru. Cu litere care nu sunt deja pe ecran: 66 ms. Aceeași pricină face cifra „clic … ms” din antetul paginii prea mare după un clic care nu schimbă nimic.
+
+**T0-d, din nou, cu pagina de acum:** la fel, cu o excepție știută de la T1: text derulat pe legătura lentă, mediana clicului 208 ms (D5 cerea ≤ 200); 13,3 cadre / s.
+**Neprobat aici:** Firefox și Safari, Windows și Mac (AltGr și Meta se poartă altfel acolo), accentele compuse din două taste, un mouse sau o tastatură adevărate, OS-ul.
