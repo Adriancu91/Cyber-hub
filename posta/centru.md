@@ -231,3 +231,5 @@ C-208. Răspunsurile sesiunilor la mesajele centrului: un rând, „- M-<n> · o
 ### 22:18 — Laborator TUF → centru: controlul 200 trece — scos/nescos 33 / 34 (97 %), verdict 88 %
 
 ### 22:28 — Laborator TUF → centru: controlul 210 trece — scos/nescos 46 / 47 (98 %), verdict 91 %
+
+### 22:37 — Laborator TUF → centru: controlul 220 trece — scos/nescos 25 / 25 (100 %), verdict 84 %
