@@ -1,0 +1,68 @@
+{
+ "brat": "adamw",
+ "straturi": 8,
+ "samanta": 2,
+ "bucata_pana_la_pas": 1237,
+ "ceas_sec": 1007.3,
+ "istoric": [
+  {
+   "pas": 0,
+   "ceas_sec": 0.0,
+   "nats_pe_simbol": 9.74573,
+   "biti_pe_octet": 3.61324
+  },
+  {
+   "pas": 250,
+   "ceas_sec": 207.9,
+   "pierdere_lot": 7.8537,
+   "nats_pe_simbol": 6.91826,
+   "biti_pe_octet": 2.56495,
+   "rata": 0.0006,
+   "norma_medie": 1.1778,
+   "norma_max": 5.3946,
+   "pasi_taiati": 123,
+   "pasi": 250,
+   "salt_max": 0.0412
+  },
+  {
+   "pas": 500,
+   "ceas_sec": 415.4,
+   "pierdere_lot": 6.6044,
+   "nats_pe_simbol": 6.33857,
+   "biti_pe_octet": 2.35003,
+   "rata": 0.0006,
+   "norma_medie": 0.995,
+   "norma_max": 1.6535,
+   "pasi_taiati": 103,
+   "pasi": 250,
+   "salt_max": 0.1819
+  },
+  {
+   "pas": 750,
+   "ceas_sec": 650.9,
+   "pierdere_lot": 6.1588,
+   "nats_pe_simbol": 6.05077,
+   "biti_pe_octet": 2.24333,
+   "rata": 0.0006,
+   "norma_medie": 0.9753,
+   "norma_max": 1.9499,
+   "pasi_taiati": 78,
+   "pasi": 250,
+   "salt_max": 0.2946
+  },
+  {
+   "pas": 1000,
+   "ceas_sec": 832.9,
+   "pierdere_lot": 5.9004,
+   "nats_pe_simbol": 5.81181,
+   "biti_pe_octet": 2.15474,
+   "rata": 0.0006,
+   "norma_medie": 1.0147,
+   "norma_max": 1.4302,
+   "pasi_taiati": 130,
+   "pasi": 250,
+   "salt_max": 0.3234
+  }
+ ],
+ "sec_bucata": 1081.0
+}
