@@ -1,4 +1,4 @@
-# Proba D3 — „câte formulări ajung” — predicția (scrisă 2026-12-24 14:25, ÎNAINTE de orice rulare)
+# Proba D3 — „câte formulări ajung” — predicția (scrisă 2026-12-24, commit 14:16, ÎNAINTE de orice rulare; ora din titlu corectată după `git log`, textul neschimbat)
 
 **Ce rulez:** SIMULARE pe procesor (2 fire), lumea inventată a probei D (2.000 de oameni × 6 atribute, sămânța lumii 2026),
 programul `proba-d/antreneaza_d.py` **neschimbat**, brațul (b) („formulări + ordinea propozițiilor amestecată”), model comun
