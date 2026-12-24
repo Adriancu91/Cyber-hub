@@ -9,6 +9,15 @@ Adrian: „Vreau ca tot textul să fie parcurs cuvânt cu cuvânt… dacă avem 
 - **SEMN** (nu se scoate, doar se numără), tot cu un cod: `NUME` (**schimbat 24 dec 17:51**: a rămas doar un nume de utilizator sau o semnătură, fără alte date despre om — textul trece pe lista „de anonimizat”: numele îl scoate programul, apoi textul se recitește; dacă pe lângă nume e și altceva de scos, câștigă codul de SCOT) · `INTERN` (vorbește doar despre treburile dinăuntru ale site-ului de unde vine) · `DELICAT` (religie, politică, etnii, sănătate, lege — scris cuviincios; hotărăște centrul).
 La îndoială între PĂSTREZ și SCOT: **SCOT**, cu codul cel mai apropiat. Nu inventezi coduri; dacă nu se potrivește niciunul, scrii `ALTUL` și trei cuvinte.
 
+## La enciclopedie (articole) — reguli în plus, de la 24 dec 19:38
+Scrise de centru după primele 20 de felii din Wikipedia, unde a doua citire s-a potrivit doar la 81–82 % (la discuții: 91–98 %). Propunerea Laboratorului, primită, cu o înăsprire la `GRESIT`. La articole se aplică acestea **peste** regulile de mai sus:
+- **`RUPT`** doar dacă textul se taie în mijlocul frazei, amestecă două articole sau are bucăți lipsă care îl fac de neînțeles. **Un articol scurt, dar întreg, e PĂSTREZ.** O pagină de felul „se poate referi la…” (listă de sensuri) e `GOL`.
+- **`MASINA`** doar cu un semn limpede, **scris de cititor în jurnal**: cuvinte fără sens, traducere literală cuvânt cu cuvânt, fraze care se contrazic gramatical ca la un program. „Stil sec” sau „stil de enciclopedie” nu e semn. Fără semn scris → nu e `MASINA`.
+- **`GRESIT` nu mai scoate niciodată un articol.** Cititorul nu e judecătorul faptelor: dacă o afirmație i se pare greșită, pune **SEMN · `GRESIT`** și scrie în jurnal al câtelea rând și ce anume (un rând), fără să schimbe nimic. Un articol se scoate doar dacă e limpede bătaie de joc sau vandalism (atunci `URAT` sau `ALTUL` + trei cuvinte).
+- **`VECHI`** la articole: doar SEMN (o enciclopedie are voie să vorbească despre trecut); se scoate doar ce se dă drept „de azi” cu o dată veche de ani (program TV, anunț, „anul acesta”).
+- La îndoială, la articole: **SEMN**, nu SCOT (regula „la îndoială SCOT” rămâne doar pentru discuții).
+- Controlul la articole: o felie din 10. Potrivirea se numără pe verdict (PĂSTREZ / SCOT / SEMN).
+
 ## Îndreptările mărunte (jurnalul)
 Ai voie să îndrepți doar **greșelile mărunte de scriere ale omului**: o literă greșită, cuvinte lipite sau repetate din greșeală, o virgulă, un acord, diacritice lipsă într-un cuvânt altfel limpede. **Cel mult 1 % din cuvintele textului.** Un rând în `jurnal` pentru fiecare: `id-ul textului · al câtelea cuvânt · cum era · cum e · felul` (`litera`, `lipit`, `repetat`, `virgula`, `acord`, `diacritice`).
 **Nu** rescrii fraze, **nu** schimbi cuvinte bune cu altele „mai frumoase”, **nu** schimbi stilul, regionalismele sau vorbirea de zi cu zi, **nu** îndrepți fapte, **nu** adaugi și nu scoți idei. Un text care ar cere mai mult de 1 %: `SCOT · RUPT`.
