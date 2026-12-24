@@ -1,1 +1,1 @@
-ocupat · început 2026-12-24 04:10 · sarcina: COADA nr. 21b pasul 4b (VITEZA nr. 5: „adună” la finish_*, SIMULAREA pasului întreg) · estimat gata: 06:10
+liber · terminat 2026-12-24 05:05 (sesiunea 494) · următorul pas: CI pe `896d974` / `e90974f`; VITEZA nr. 5: legarea în OS, apoi proba R-V5a…c (centrul); M-1 / M-2, VITEZA nr. 4, K2, K5: legarea / proba în OS
