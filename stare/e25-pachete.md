@@ -1,29 +1,31 @@
 GATA
 # Stare: e25-pachete (pachetul de antrenare Kronos și lanțul din fața lui, fără Python și fără Windows)
-**Actualizat:** 2026-12-24 10:46 (ora României) · a unsprezecea sesiune (nota centrului 24 dec 09:34). Totul e SIMULARE pe procesor / citire de cod.
+**Actualizat:** 2026-12-24 12:27 (ora României) · a douăsprezecea sesiune (nota centrului 24 dec 11:16). Totul e SIMULARE pe procesor / citire de cod.
 
 ## Ce e predat și unde (`echipa-25/e25-pachete/`, crate-ul `pachet_kronos/`)
-- Rundele 1–10: pachetul (FORMAT.md §1–§14), lanțul W2 (§15–§21), `rex`, C2, C3, `wiki_nou`, `bz2`, `xml_wiki`, `wikitext` (§22–§27, WIKITEXT.md, WIKI-NOU.md, FERESTRE-NOI.md).
-- **Runda a unsprezecea, toate trei părțile, scrise de noi, `no_std + alloc`, fără dependențe:**
-  - (1) **a doua noapte fără Windows:** `pachet_kronos::a2` (`reordoneaza` + `verifica`, ca `unelte/pachet_os_a2.py`) + cititorul
-    KGR1 al startului (`kgr`) + programul `cargo run --release --bin a2`. **Identic la octet din prima:** 8 dosare (toate fișierele),
-    7 refuzuri cu același mesaj, 13 rapoarte `verifica`, 2.871 de `round(x, 4)` (FORMAT.md §28, `tests/a2.rs`).
-  - (2) **conversație scrisă de oameni din paginile de discuții** (Oracol, Cafenea): `pachet_kronos::discutii` + `--bin discutii`
-    (arhivă → `fire.jsonl` + `perechi.jsonl` în forma veriga Kronos + `manifest.json`); regulile în **`DISCUTII.md`**. Pe 5 fluxuri
-    ale arhivei din 1 dec 2026: 86 de fire, 470 de răspunsuri, 83 de perechi (până în 2022: 65 / 389 / 63); 0 date de semnătură,
-    0 legături spre utilizatori, nume simple rămase în 1 text din 556; 30 de fire citite cu ochii: 27/30 la prima citire, 30/30
-    după reparații, plus 7 fire noi: 5/7 → 7/7 (DISCUTII.md §4, cu reparațiile scrise cinstit în §5).
-  - (3) **Î14 în Rust, ambele variante** (`pachet_kronos::bpe`): 560 / 560 de liste de lipiri identice cu Python — (a) cu
-    `sorted(unde.pop(…))`, (b) pe frecvențe întregi (FORMAT.md §30, `tests/bpe.rs`).
-- `cargo test --release`: 98 verzi + 3 doar la cerere. `PREDICTIE.md` scrisă înainte de fiecare probă, rezultatele dedesubt.
+- Rundele 1–11: pachetul, lanțul W2, `wiki_nou`, `bz2`, `xml_wiki`, `wikitext`, `a2`, `discutii`, `bpe` (vezi `README.md`, FORMAT.md §1–§30).
+- **Runda a douăsprezecea, scrise de noi, biblioteca `no_std + alloc`, fără dependențe:**
+  - (1) **`numara_pachet`** (`pachet_kronos::numara`): numărările „ce urmează după ultimele 1–4” din exact ferestrele văzute
+    (`ferestre.bin` + `index.json` + bucăți, primii N pași), pe felii `MEMFELv1` ale lui e25-memoria (a / b = vederi). **Identic
+    din prima** cu `numara` a lui Kronos (S229) pe 6 pachete făcute de unealta lui; feliile unite cu `numarari::uneste` = tabelul
+    numărării în memorie, la octet (FORMAT.md §31, `tests/numara.rs`). Măsurat pe 14,15 M simboluri Wikipedia adevărate
+    (`MASURA-NUMARA.md`): 0,5 µs pe poziție, 19–26 o. pe poziție pe disc, 58–595 MB RAM → pachetul întreg: **11–13 min pe un
+    fir, 26–35 GB de felii**; unirea (a lor) ține tabelul în RAM.
+  - (2) **`RULARE-TUF.md`**: `wiki_nou` + `discutii` + `masura_fire` pe arhiva de pe TUF, comenzile rulate aici pe bucăți mici;
+    în hub doar manifestele. Ca să nu mai trebuiască Python acolo: **`w2_id_titlu`** cu cititorul nostru de Parquet
+    (`pachet_kronos::parquet`, Thrift compact + Snappy): lista id⇥titlu W2 **identică la octet cu pyarrow** din prima
+    (442.389 de rânduri, `e8d226b4…`; FORMAT.md §32, `tests/parquet.rs`); `wiki_nou` merge acum și fără `--w2-curat`.
+  - (3) **`masura_fire`** (DISCUTII.md §7): pe proba de 5 fluxuri, 60 / 86 de fire cu un răspuns de peste 20 de cuvinte
+    (47 până în 2022), 48.931 de simboluri (`discutii_masura_5fluxuri.json`).
+- `cargo test --release`: 108 verzi + 4 doar la cerere. `PREDICTIE.md` scrisă înainte de fiecare probă, rezultatele dedesubt.
 
-PREDARE → kronos: (1) `a2 reordoneaza` / `verifica` — a doua / a treia noapte se pot face fără Windows (FORMAT.md §28; verificare: `cd echipa-25/e25-pachete/pachet_kronos && cargo test --release --test a2`); (2) `DISCUTII.md` + `--bin discutii` — de hotărât dacă forma `perechi.jsonl` e bună pentru veriga lui (`cargo test --release --test discutii`); (3) Î14: alegerea între (a) și (b), ambele gata în Rust (`--test bpe`).
-PREDARE → cyber-universe: `a2`, `kgr`, `discutii`, `bpe` se pot lega în OS (biblioteci fără `std`).
-(Predările vechi rămân, vezi `README.md`.)
+PREDARE → kronos: `numara_pachet` — tabelul memoriei numărate din tot pachetul, fără Python (FORMAT.md §31; verificare: `cd echipa-25/e25-pachete/pachet_kronos && cargo test --release --test numara`); de știut: marginea S229 (p < 13 nenumărate, `--margine-s229`) și netezirea de la nivelul 0 diferită de `numarari`.
+PREDARE → laborator-tuf: `RULARE-TUF.md` (o pagină: comenzi, ce iese, ce rămâne pe TUF, ce urcă); verificare: `cargo test --release --offline --test parquet --test wiki_nou --test discutii --test masura_fire`.
+PREDARE → e25-memoria: feliile lui `numara_pachet` intră neschimbate în `uneste` (a / b în vederi; N = vederi).
 
 ## Ce urmează
-- Nimic deschis din rundele 1–11. Dacă centrul vrea: `discutii` pe arhiva întreagă (pe TUF, DISCUTII.md §6) și `a2` pe pachetul adevărat S225 → S230.
+- Nimic deschis din runda 12. Dacă centrul vrea: `numara_pachet` pe pachetul adevărat S225 (unde e șirul) și unirea pe felii (e25-memoria).
 - Neportat și notat: C1, C4, tipul „personaj”, `construieste_examen`.
 
 ## Blocaje
-- Aștept centrul: Î3, Î4, Î8, Î16 (la Kronos), confirmările lui Kronos la Î6 / Î9, Î18, Î20, alegerea la Î14 (a / b); Î11 la Adrian; intrarea `discutii` în antrenare (`conversatie-2`) e hotărârea lui Adrian.
+- Aștept centrul: Î3, Î4, Î8, Î16 (la Kronos), confirmările lui Kronos la Î6 / Î9, Î18, Î20, alegerea la Î14 (a / b); Î11 la Adrian; intrarea `discutii` / Wikipedia nouă în antrenare e hotărârea lui Adrian.

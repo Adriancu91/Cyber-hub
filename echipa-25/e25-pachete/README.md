@@ -64,3 +64,7 @@ let simboluri = tok.codifica(text);
 let (bucati, index) = pachet_kronos::bucati::scrie_sir(&simboluri, Tip::Int16, 50_000_000, &metadate, Randuri::Windows)?;
 let pachet = pachet_kronos::reteta::pachet_os(&intrare /* rezultat.json, harta, referințe */, Randuri::Windows)?;
 ```
+- Runda a douăsprezecea: **`numara_pachet`** (`pachet_kronos::numara`) — tabelul memoriei numărate (S229) direct din
+  pachet, pe felii `MEMFELv1` pentru `numarari::uneste` (FORMAT.md §31, `tests/numara.rs`, `MASURA-NUMARA.md`);
+  **`w2_id_titlu`** (`pachet_kronos::parquet`, cititorul nostru de Parquet; FORMAT.md §32, `tests/parquet.rs`);
+  **`RULARE-TUF.md`** (`wiki_nou` + `discutii` pe arhiva de pe TUF); **`masura_fire`** (DISCUTII.md §7, `tests/masura_fire.rs`).
