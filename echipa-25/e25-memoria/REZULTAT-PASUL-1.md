@@ -8,7 +8,7 @@
 - **Oracolul** Python: `oracol/numarari_ref.py` (dicționare, fără trucuri) și compararea `oracol/compara.py`.
 - **Unealta de probă** (cu std, doar pentru măsurători): `numarari/examples/unealta.rs`.
 
-Cum se verifică: în `numarari/`, `cargo test --release` (5 teste: vectorii publici SHA-256, identitatea cu o numărare naivă pe toate simbolurile și trei α, λ = 0 exact, fișiere stricate refuzate, șiruri scurte). Identitatea cu oracolul: `python3 oracol/compara.py <dosar_date> <unealta>` după `oracol/aduce_vocab.py` (sau `e25-sim-a/cod/aduce.py`).
+Cum se verifică: în `numarari/`, `cargo test --release` (la pasul 1 erau 5 teste; din SIM-T sunt 9, cu v2: vectorii publici SHA-256, identitatea cu o numărare naivă pe toate simbolurile și trei α, λ = 0 exact, fișiere stricate refuzate, șiruri scurte). Identitatea cu oracolul: `python3 oracol/compara.py <dosar_date> <unealta>` după `oracol/aduce_vocab.py` (sau `e25-sim-a/cod/aduce.py`).
 
 ## Identic cu oracolul la ultimul bit — DA, pe trei texte
 | Text (Wikipedia RO, vocabular 4.096) | Simboluri | Fișier Rust = fișier Python | p pe poziții (3 α × 60.000) | Distribuția întreagă (100 × 4.096) |

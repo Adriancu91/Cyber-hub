@@ -1,0 +1,1524 @@
+{
+ "V": 4096,
+ "K": 4,
+ "alfe": [
+  0.5,
+  1.0,
+  4.0
+ ],
+ "texte": {
+  "A_antr_0_1M": {
+   "simboluri": 1000000,
+   "cerere": 20000,
+   "taieri": {
+    "-": {
+     "rust": {
+      "simboluri": 1000000,
+      "V": 4096,
+      "K": 4,
+      "taieri": {
+       "singur_de_la": 0,
+       "primele": 0,
+       "trepte": false
+      },
+      "octeti": 35242912,
+      "octeti_pe_simbol": 35.2429,
+      "secunde_construire": 0.7045,
+      "varf_mb": 61.5,
+      "niveluri": [
+       {
+        "k": 1,
+        "contexte": 4018,
+        "perechi": 226075
+       },
+       {
+        "k": 2,
+        "contexte": 226074,
+        "perechi": 618996
+       },
+       {
+        "k": 3,
+        "contexte": 618995,
+        "perechi": 808425
+       },
+       {
+        "k": 4,
+        "contexte": 808424,
+        "perechi": 888980
+       }
+      ]
+     },
+     "fisier_identic": true,
+     "sha256_continut": "8c08e42ac726c479221bf0f9b5d01adc73d6d07a75c4b241e8f66af2119a2dd2",
+     "felii": 5,
+     "felii_unite_identic": true,
+     "prob": {
+      "0.5": {
+       "pozitii": 20000,
+       "biti_diferiti": 0
+      },
+      "1.0": {
+       "pozitii": 20000,
+       "biti_diferiti": 0
+      },
+      "4.0": {
+       "pozitii": 20000,
+       "biti_diferiti": 0
+      }
+     },
+     "distributie": {
+      "pozitii": 40,
+      "valori": 163840,
+      "diferite": 0,
+      "suma_max_abatere": 2.220446049250313e-16
+     },
+     "v2_egal_v1_biti_diferiti": 0
+    },
+    "s4": {
+     "rust": {
+      "simboluri": 1000000,
+      "V": 4096,
+      "K": 4,
+      "taieri": {
+       "singur_de_la": 4,
+       "primele": 0,
+       "trepte": false
+      },
+      "octeti": 23660352,
+      "octeti_pe_simbol": 23.6604,
+      "secunde_construire": 0.6615,
+      "varf_mb": 50.4,
+      "niveluri": [
+       {
+        "k": 1,
+        "contexte": 4018,
+        "perechi": 226075
+       },
+       {
+        "k": 2,
+        "contexte": 226074,
+        "perechi": 618996
+       },
+       {
+        "k": 3,
+        "contexte": 618995,
+        "perechi": 808425
+       },
+       {
+        "k": 4,
+        "contexte": 84513,
+        "perechi": 165069
+       }
+      ]
+     },
+     "fisier_identic": true,
+     "sha256_continut": "049743fcce55b092810f63d18e9afef4f46b9646e8568bf272c918e4dc146fc8",
+     "felii": 5,
+     "felii_unite_identic": true,
+     "prob": {
+      "0.5": {
+       "pozitii": 20000,
+       "biti_diferiti": 0
+      },
+      "1.0": {
+       "pozitii": 20000,
+       "biti_diferiti": 0
+      },
+      "4.0": {
+       "pozitii": 20000,
+       "biti_diferiti": 0
+      }
+     },
+     "distributie": {
+      "pozitii": 40,
+      "valori": 163840,
+      "diferite": 0,
+      "suma_max_abatere": 2.220446049250313e-16
+     }
+    },
+    "s3": {
+     "rust": {
+      "simboluri": 1000000,
+      "V": 4096,
+      "K": 4,
+      "taieri": {
+       "singur_de_la": 3,
+       "primele": 0,
+       "trepte": false
+      },
+      "octeti": 13892272,
+      "octeti_pe_simbol": 13.8923,
+      "secunde_construire": 0.6715,
+      "varf_mb": 36.4,
+      "niveluri": [
+       {
+        "k": 1,
+        "contexte": 4018,
+        "perechi": 226075
+       },
+       {
+        "k": 2,
+        "contexte": 226074,
+        "perechi": 618996
+       },
+       {
+        "k": 3,
+        "contexte": 130591,
+        "perechi": 320021
+       },
+       {
+        "k": 4,
+        "contexte": 84513,
+        "perechi": 165069
+       }
+      ]
+     },
+     "fisier_identic": true,
+     "sha256_continut": "a7c76289154cebce55df3f59a6ac59b7f8e71627e429667763fb2fbdf459434a",
+     "felii": 5,
+     "felii_unite_identic": true,
+     "prob": {
+      "0.5": {
+       "pozitii": 20000,
+       "biti_diferiti": 0
+      },
+      "1.0": {
+       "pozitii": 20000,
+       "biti_diferiti": 0
+      },
+      "4.0": {
+       "pozitii": 20000,
+       "biti_diferiti": 0
+      }
+     },
+     "distributie": {
+      "pozitii": 40,
+      "valori": 163840,
+      "diferite": 0,
+      "suma_max_abatere": 2.220446049250313e-16
+     }
+    },
+    "t": {
+     "rust": {
+      "simboluri": 1000000,
+      "V": 4096,
+      "K": 4,
+      "taieri": {
+       "singur_de_la": 0,
+       "primele": 0,
+       "trepte": true
+      },
+      "octeti": 27615496,
+      "octeti_pe_simbol": 27.6155,
+      "secunde_construire": 0.8347,
+      "varf_mb": 54.2,
+      "niveluri": [
+       {
+        "k": 1,
+        "contexte": 4018,
+        "perechi": 226075
+       },
+       {
+        "k": 2,
+        "contexte": 226074,
+        "perechi": 618996
+       },
+       {
+        "k": 3,
+        "contexte": 618995,
+        "perechi": 808425
+       },
+       {
+        "k": 4,
+        "contexte": 808424,
+        "perechi": 888980
+       }
+      ]
+     },
+     "fisier_identic": true,
+     "sha256_continut": "444f40ac8806ce319b025c3aca29ffa4b669fb71c19bd791f2a51abeb2f187f8",
+     "felii": 5,
+     "felii_unite_identic": true,
+     "prob": {
+      "0.5": {
+       "pozitii": 20000,
+       "biti_diferiti": 0
+      },
+      "1.0": {
+       "pozitii": 20000,
+       "biti_diferiti": 0
+      },
+      "4.0": {
+       "pozitii": 20000,
+       "biti_diferiti": 0
+      }
+     },
+     "distributie": {
+      "pozitii": 40,
+      "valori": 163840,
+      "diferite": 0,
+      "suma_max_abatere": 2.220446049250313e-16
+     }
+    },
+    "p4": {
+     "rust": {
+      "simboluri": 1000000,
+      "V": 4096,
+      "K": 4,
+      "taieri": {
+       "singur_de_la": 0,
+       "primele": 4,
+       "trepte": false
+      },
+      "octeti": 32334048,
+      "octeti_pe_simbol": 32.334,
+      "secunde_construire": 0.6658,
+      "varf_mb": 58.7,
+      "niveluri": [
+       {
+        "k": 1,
+        "contexte": 4018,
+        "perechi": 15811
+       },
+       {
+        "k": 2,
+        "contexte": 226074,
+        "perechi": 403869
+       },
+       {
+        "k": 3,
+        "contexte": 618995,
+        "perechi": 761618
+       },
+       {
+        "k": 4,
+        "contexte": 808424,
+        "perechi": 876365
+       }
+      ]
+     },
+     "fisier_identic": true,
+     "sha256_continut": "81a1d04eb5e111360c0638595b8fcc29d7f727f710a40a55f58a2173c0d0c4ce",
+     "felii": 5,
+     "felii_unite_identic": true,
+     "prob": {
+      "0.5": {
+       "pozitii": 20000,
+       "biti_diferiti": 0
+      },
+      "1.0": {
+       "pozitii": 20000,
+       "biti_diferiti": 0
+      },
+      "4.0": {
+       "pozitii": 20000,
+       "biti_diferiti": 0
+      }
+     },
+     "distributie": {
+      "pozitii": 40,
+      "valori": 163840,
+      "diferite": 0,
+      "suma_max_abatere": 2.220446049250313e-16
+     }
+    },
+    "p8": {
+     "rust": {
+      "simboluri": 1000000,
+      "V": 4096,
+      "K": 4,
+      "taieri": {
+       "singur_de_la": 0,
+       "primele": 8,
+       "trepte": false
+      },
+      "octeti": 33161896,
+      "octeti_pe_simbol": 33.1619,
+      "secunde_construire": 0.8913,
+      "varf_mb": 59.5,
+      "niveluri": [
+       {
+        "k": 1,
+        "contexte": 4018,
+        "perechi": 30455
+       },
+       {
+        "k": 2,
+        "contexte": 226074,
+        "perechi": 489719
+       },
+       {
+        "k": 3,
+        "contexte": 618995,
+        "perechi": 790277
+       },
+       {
+        "k": 4,
+        "contexte": 808424,
+        "perechi": 885188
+       }
+      ]
+     },
+     "fisier_identic": true,
+     "sha256_continut": "9fcbca4f668ee8e51eac2ccf4382541d6d76ce66f8428274663d8dc83f902101",
+     "felii": 5,
+     "felii_unite_identic": true,
+     "prob": {
+      "0.5": {
+       "pozitii": 20000,
+       "biti_diferiti": 0
+      },
+      "1.0": {
+       "pozitii": 20000,
+       "biti_diferiti": 0
+      },
+      "4.0": {
+       "pozitii": 20000,
+       "biti_diferiti": 0
+      }
+     },
+     "distributie": {
+      "pozitii": 40,
+      "valori": 163840,
+      "diferite": 0,
+      "suma_max_abatere": 2.220446049250313e-16
+     }
+    },
+    "s3,t": {
+     "rust": {
+      "simboluri": 1000000,
+      "V": 4096,
+      "K": 4,
+      "taieri": {
+       "singur_de_la": 3,
+       "primele": 0,
+       "trepte": true
+      },
+      "octeti": 9901792,
+      "octeti_pe_simbol": 9.9018,
+      "secunde_construire": 0.5925,
+      "varf_mb": 32.6,
+      "niveluri": [
+       {
+        "k": 1,
+        "contexte": 4018,
+        "perechi": 226075
+       },
+       {
+        "k": 2,
+        "contexte": 226074,
+        "perechi": 618996
+       },
+       {
+        "k": 3,
+        "contexte": 130591,
+        "perechi": 320021
+       },
+       {
+        "k": 4,
+        "contexte": 84513,
+        "perechi": 165069
+       }
+      ]
+     },
+     "fisier_identic": true,
+     "sha256_continut": "daf1eff4bbedbffd2ed0e529dd7bdcd67f30bf4271d4c50b2587793ed45431b7",
+     "felii": 5,
+     "felii_unite_identic": true,
+     "prob": {
+      "0.5": {
+       "pozitii": 20000,
+       "biti_diferiti": 0
+      },
+      "1.0": {
+       "pozitii": 20000,
+       "biti_diferiti": 0
+      },
+      "4.0": {
+       "pozitii": 20000,
+       "biti_diferiti": 0
+      }
+     },
+     "distributie": {
+      "pozitii": 40,
+      "valori": 163840,
+      "diferite": 0,
+      "suma_max_abatere": 2.220446049250313e-16
+     }
+    },
+    "s4,p8,t": {
+     "rust": {
+      "simboluri": 1000000,
+      "V": 4096,
+      "K": 4,
+      "taieri": {
+       "singur_de_la": 4,
+       "primele": 8,
+       "trepte": true
+      },
+      "octeti": 17164144,
+      "octeti_pe_simbol": 17.1641,
+      "secunde_construire": 0.6253,
+      "varf_mb": 44.2,
+      "niveluri": [
+       {
+        "k": 1,
+        "contexte": 4018,
+        "perechi": 30455
+       },
+       {
+        "k": 2,
+        "contexte": 226074,
+        "perechi": 489719
+       },
+       {
+        "k": 3,
+        "contexte": 618995,
+        "perechi": 790277
+       },
+       {
+        "k": 4,
+        "contexte": 84513,
+        "perechi": 161277
+       }
+      ]
+     },
+     "fisier_identic": true,
+     "sha256_continut": "9f4e6e245b5cc8ab4ca1bd55c62986597ccb9fc260f2a7b22a61a1bcd8c4703f",
+     "felii": 5,
+     "felii_unite_identic": true,
+     "prob": {
+      "0.5": {
+       "pozitii": 20000,
+       "biti_diferiti": 0
+      },
+      "1.0": {
+       "pozitii": 20000,
+       "biti_diferiti": 0
+      },
+      "4.0": {
+       "pozitii": 20000,
+       "biti_diferiti": 0
+      }
+     },
+     "distributie": {
+      "pozitii": 40,
+      "valori": 163840,
+      "diferite": 0,
+      "suma_max_abatere": 2.220446049250313e-16
+     }
+    }
+   },
+   "sec_numarare_python": 7.0
+  },
+  "B_antr_1.5M_2.5M": {
+   "simboluri": 1000000,
+   "cerere": 20000,
+   "taieri": {
+    "-": {
+     "rust": {
+      "simboluri": 1000000,
+      "V": 4096,
+      "K": 4,
+      "taieri": {
+       "singur_de_la": 0,
+       "primele": 0,
+       "trepte": false
+      },
+      "octeti": 34814040,
+      "octeti_pe_simbol": 34.814,
+      "secunde_construire": 0.6146,
+      "varf_mb": 61.0,
+      "niveluri": [
+       {
+        "k": 1,
+        "contexte": 3994,
+        "perechi": 219596
+       },
+       {
+        "k": 2,
+        "contexte": 219596,
+        "perechi": 608955
+       },
+       {
+        "k": 3,
+        "contexte": 608954,
+        "perechi": 802732
+       },
+       {
+        "k": 4,
+        "contexte": 802731,
+        "perechi": 887803
+       }
+      ]
+     },
+     "fisier_identic": true,
+     "sha256_continut": "67c4b39bd00c6e925d6d14a3bee8d5af3924982903d2ed75cb76daf07c8065bd",
+     "felii": 5,
+     "felii_unite_identic": true,
+     "prob": {
+      "0.5": {
+       "pozitii": 20000,
+       "biti_diferiti": 0
+      },
+      "1.0": {
+       "pozitii": 20000,
+       "biti_diferiti": 0
+      },
+      "4.0": {
+       "pozitii": 20000,
+       "biti_diferiti": 0
+      }
+     },
+     "distributie": {
+      "pozitii": 40,
+      "valori": 163840,
+      "diferite": 0,
+      "suma_max_abatere": 4.440892098500626e-16
+     },
+     "v2_egal_v1_biti_diferiti": 0
+    },
+    "s4": {
+     "rust": {
+      "simboluri": 1000000,
+      "V": 4096,
+      "K": 4,
+      "taieri": {
+       "singur_de_la": 4,
+       "primele": 0,
+       "trepte": false
+      },
+      "octeti": 23369792,
+      "octeti_pe_simbol": 23.3698,
+      "secunde_construire": 0.5462,
+      "varf_mb": 50.1,
+      "niveluri": [
+       {
+        "k": 1,
+        "contexte": 3994,
+        "perechi": 219596
+       },
+       {
+        "k": 2,
+        "contexte": 219596,
+        "perechi": 608955
+       },
+       {
+        "k": 3,
+        "contexte": 608954,
+        "perechi": 802732
+       },
+       {
+        "k": 4,
+        "contexte": 87465,
+        "perechi": 172537
+       }
+      ]
+     },
+     "fisier_identic": true,
+     "sha256_continut": "9adcad2cb675087147e4bf3a90982c863856594a9ea8fdd6f63d98d1e0a75919",
+     "felii": 5,
+     "felii_unite_identic": true,
+     "prob": {
+      "0.5": {
+       "pozitii": 20000,
+       "biti_diferiti": 0
+      },
+      "1.0": {
+       "pozitii": 20000,
+       "biti_diferiti": 0
+      },
+      "4.0": {
+       "pozitii": 20000,
+       "biti_diferiti": 0
+      }
+     },
+     "distributie": {
+      "pozitii": 40,
+      "valori": 163840,
+      "diferite": 0,
+      "suma_max_abatere": 4.440892098500626e-16
+     }
+    },
+    "s3": {
+     "rust": {
+      "simboluri": 1000000,
+      "V": 4096,
+      "K": 4,
+      "taieri": {
+       "singur_de_la": 3,
+       "primele": 0,
+       "trepte": false
+      },
+      "octeti": 13814176,
+      "octeti_pe_simbol": 13.8142,
+      "secunde_construire": 0.4706,
+      "varf_mb": 37.3,
+      "niveluri": [
+       {
+        "k": 1,
+        "contexte": 3994,
+        "perechi": 219596
+       },
+       {
+        "k": 2,
+        "contexte": 219596,
+        "perechi": 608955
+       },
+       {
+        "k": 3,
+        "contexte": 131173,
+        "perechi": 324951
+       },
+       {
+        "k": 4,
+        "contexte": 87465,
+        "perechi": 172537
+       }
+      ]
+     },
+     "fisier_identic": true,
+     "sha256_continut": "d0467cbc489d5ae6822eaa4c34efb8dbd814424ed073741cb290ca2ca3885c75",
+     "felii": 5,
+     "felii_unite_identic": true,
+     "prob": {
+      "0.5": {
+       "pozitii": 20000,
+       "biti_diferiti": 0
+      },
+      "1.0": {
+       "pozitii": 20000,
+       "biti_diferiti": 0
+      },
+      "4.0": {
+       "pozitii": 20000,
+       "biti_diferiti": 0
+      }
+     },
+     "distributie": {
+      "pozitii": 40,
+      "valori": 163840,
+      "diferite": 0,
+      "suma_max_abatere": 4.440892098500626e-16
+     }
+    },
+    "t": {
+     "rust": {
+      "simboluri": 1000000,
+      "V": 4096,
+      "K": 4,
+      "taieri": {
+       "singur_de_la": 0,
+       "primele": 0,
+       "trepte": true
+      },
+      "octeti": 27256792,
+      "octeti_pe_simbol": 27.2568,
+      "secunde_construire": 0.555,
+      "varf_mb": 53.8,
+      "niveluri": [
+       {
+        "k": 1,
+        "contexte": 3994,
+        "perechi": 219596
+       },
+       {
+        "k": 2,
+        "contexte": 219596,
+        "perechi": 608955
+       },
+       {
+        "k": 3,
+        "contexte": 608954,
+        "perechi": 802732
+       },
+       {
+        "k": 4,
+        "contexte": 802731,
+        "perechi": 887803
+       }
+      ]
+     },
+     "fisier_identic": true,
+     "sha256_continut": "90c72de6296873754ec0fe671f1245910418f399f352adb85df8010d7a038b44",
+     "felii": 5,
+     "felii_unite_identic": true,
+     "prob": {
+      "0.5": {
+       "pozitii": 20000,
+       "biti_diferiti": 0
+      },
+      "1.0": {
+       "pozitii": 20000,
+       "biti_diferiti": 0
+      },
+      "4.0": {
+       "pozitii": 20000,
+       "biti_diferiti": 0
+      }
+     },
+     "distributie": {
+      "pozitii": 40,
+      "valori": 163840,
+      "diferite": 0,
+      "suma_max_abatere": 4.440892098500626e-16
+     }
+    },
+    "p4": {
+     "rust": {
+      "simboluri": 1000000,
+      "V": 4096,
+      "K": 4,
+      "taieri": {
+       "singur_de_la": 0,
+       "primele": 4,
+       "trepte": false
+      },
+      "octeti": 31914664,
+      "octeti_pe_simbol": 31.9147,
+      "secunde_construire": 0.605,
+      "varf_mb": 58.2,
+      "niveluri": [
+       {
+        "k": 1,
+        "contexte": 3994,
+        "perechi": 15632
+       },
+       {
+        "k": 2,
+        "contexte": 219596,
+        "perechi": 393663
+       },
+       {
+        "k": 3,
+        "contexte": 608954,
+        "perechi": 752781
+       },
+       {
+        "k": 4,
+        "contexte": 802731,
+        "perechi": 873780
+       }
+      ]
+     },
+     "fisier_identic": true,
+     "sha256_continut": "e9d9abe716a7c784d842e2a4658bff9fc01e12d13774d1932287b022c3fb8dda",
+     "felii": 5,
+     "felii_unite_identic": true,
+     "prob": {
+      "0.5": {
+       "pozitii": 20000,
+       "biti_diferiti": 0
+      },
+      "1.0": {
+       "pozitii": 20000,
+       "biti_diferiti": 0
+      },
+      "4.0": {
+       "pozitii": 20000,
+       "biti_diferiti": 0
+      }
+     },
+     "distributie": {
+      "pozitii": 40,
+      "valori": 163840,
+      "diferite": 0,
+      "suma_max_abatere": 4.440892098500626e-16
+     }
+    },
+    "p8": {
+     "rust": {
+      "simboluri": 1000000,
+      "V": 4096,
+      "K": 4,
+      "taieri": {
+       "singur_de_la": 0,
+       "primele": 8,
+       "trepte": false
+      },
+      "octeti": 32741792,
+      "octeti_pe_simbol": 32.7418,
+      "secunde_construire": 0.7531,
+      "varf_mb": 59.0,
+      "niveluri": [
+       {
+        "k": 1,
+        "contexte": 3994,
+        "perechi": 30065
+       },
+       {
+        "k": 2,
+        "contexte": 219596,
+        "perechi": 477456
+       },
+       {
+        "k": 3,
+        "contexte": 608954,
+        "perechi": 782851
+       },
+       {
+        "k": 4,
+        "contexte": 802731,
+        "perechi": 883338
+       }
+      ]
+     },
+     "fisier_identic": true,
+     "sha256_continut": "258029d1c8c50672f4c05308057deecb8366676924ca6339f6f50a69668a9be4",
+     "felii": 5,
+     "felii_unite_identic": true,
+     "prob": {
+      "0.5": {
+       "pozitii": 20000,
+       "biti_diferiti": 0
+      },
+      "1.0": {
+       "pozitii": 20000,
+       "biti_diferiti": 0
+      },
+      "4.0": {
+       "pozitii": 20000,
+       "biti_diferiti": 0
+      }
+     },
+     "distributie": {
+      "pozitii": 40,
+      "valori": 163840,
+      "diferite": 0,
+      "suma_max_abatere": 4.440892098500626e-16
+     }
+    },
+    "s3,t": {
+     "rust": {
+      "simboluri": 1000000,
+      "V": 4096,
+      "K": 4,
+      "taieri": {
+       "singur_de_la": 3,
+       "primele": 0,
+       "trepte": true
+      },
+      "octeti": 9836064,
+      "octeti_pe_simbol": 9.8361,
+      "secunde_construire": 0.549,
+      "varf_mb": 33.5,
+      "niveluri": [
+       {
+        "k": 1,
+        "contexte": 3994,
+        "perechi": 219596
+       },
+       {
+        "k": 2,
+        "contexte": 219596,
+        "perechi": 608955
+       },
+       {
+        "k": 3,
+        "contexte": 131173,
+        "perechi": 324951
+       },
+       {
+        "k": 4,
+        "contexte": 87465,
+        "perechi": 172537
+       }
+      ]
+     },
+     "fisier_identic": true,
+     "sha256_continut": "bfb3316be7a6cd0567e73110cd53751d1e1702c99ad41ccbaf7bf558d9704ae2",
+     "felii": 5,
+     "felii_unite_identic": true,
+     "prob": {
+      "0.5": {
+       "pozitii": 20000,
+       "biti_diferiti": 0
+      },
+      "1.0": {
+       "pozitii": 20000,
+       "biti_diferiti": 0
+      },
+      "4.0": {
+       "pozitii": 20000,
+       "biti_diferiti": 0
+      }
+     },
+     "distributie": {
+      "pozitii": 40,
+      "valori": 163840,
+      "diferite": 0,
+      "suma_max_abatere": 4.440892098500626e-16
+     }
+    },
+    "s4,p8,t": {
+     "rust": {
+      "simboluri": 1000000,
+      "V": 4096,
+      "K": 4,
+      "taieri": {
+       "singur_de_la": 4,
+       "primele": 8,
+       "trepte": true
+      },
+      "octeti": 16922208,
+      "octeti_pe_simbol": 16.9222,
+      "secunde_construire": 0.6368,
+      "varf_mb": 43.9,
+      "niveluri": [
+       {
+        "k": 1,
+        "contexte": 3994,
+        "perechi": 30065
+       },
+       {
+        "k": 2,
+        "contexte": 219596,
+        "perechi": 477456
+       },
+       {
+        "k": 3,
+        "contexte": 608954,
+        "perechi": 782851
+       },
+       {
+        "k": 4,
+        "contexte": 87465,
+        "perechi": 168072
+       }
+      ]
+     },
+     "fisier_identic": true,
+     "sha256_continut": "f5656ac85622564779c497a488671e6fdcb57e857e4c0087a644d144b8d12452",
+     "felii": 5,
+     "felii_unite_identic": true,
+     "prob": {
+      "0.5": {
+       "pozitii": 20000,
+       "biti_diferiti": 0
+      },
+      "1.0": {
+       "pozitii": 20000,
+       "biti_diferiti": 0
+      },
+      "4.0": {
+       "pozitii": 20000,
+       "biti_diferiti": 0
+      }
+     },
+     "distributie": {
+      "pozitii": 40,
+      "valori": 163840,
+      "diferite": 0,
+      "suma_max_abatere": 2.220446049250313e-16
+     }
+    }
+   },
+   "sec_numarare_python": 8.1
+  },
+  "C_proba_toata": {
+   "simboluri": 161610,
+   "cerere": 20000,
+   "taieri": {
+    "-": {
+     "rust": {
+      "simboluri": 161610,
+      "V": 4096,
+      "K": 4,
+      "taieri": {
+       "singur_de_la": 0,
+       "primele": 0,
+       "trepte": false
+      },
+      "octeti": 6883304,
+      "octeti_pe_simbol": 42.5921,
+      "secunde_construire": 0.0876,
+      "varf_mb": 13.5,
+      "niveluri": [
+       {
+        "k": 1,
+        "contexte": 3843,
+        "perechi": 67620
+       },
+       {
+        "k": 2,
+        "contexte": 67619,
+        "perechi": 119234
+       },
+       {
+        "k": 3,
+        "contexte": 119233,
+        "perechi": 137489
+       },
+       {
+        "k": 4,
+        "contexte": 137488,
+        "perechi": 146007
+       }
+      ]
+     },
+     "fisier_identic": true,
+     "sha256_continut": "de8f3f4ed9700b6dd6a7f604c833140887173a91726160dcd5897b21e69e5aa3",
+     "felii": 5,
+     "felii_unite_identic": true,
+     "prob": {
+      "0.5": {
+       "pozitii": 20000,
+       "biti_diferiti": 0
+      },
+      "1.0": {
+       "pozitii": 20000,
+       "biti_diferiti": 0
+      },
+      "4.0": {
+       "pozitii": 20000,
+       "biti_diferiti": 0
+      }
+     },
+     "distributie": {
+      "pozitii": 40,
+      "valori": 163840,
+      "diferite": 0,
+      "suma_max_abatere": 2.220446049250313e-16
+     },
+     "v2_egal_v1_biti_diferiti": 0
+    },
+    "s4": {
+     "rust": {
+      "simboluri": 161610,
+      "V": 4096,
+      "K": 4,
+      "taieri": {
+       "singur_de_la": 4,
+       "primele": 0,
+       "trepte": false
+      },
+      "octeti": 4863480,
+      "octeti_pe_simbol": 30.0939,
+      "secunde_construire": 0.074,
+      "varf_mb": 11.5,
+      "niveluri": [
+       {
+        "k": 1,
+        "contexte": 3843,
+        "perechi": 67620
+       },
+       {
+        "k": 2,
+        "contexte": 67619,
+        "perechi": 119234
+       },
+       {
+        "k": 3,
+        "contexte": 119233,
+        "perechi": 137489
+       },
+       {
+        "k": 4,
+        "contexte": 11249,
+        "perechi": 19768
+       }
+      ]
+     },
+     "fisier_identic": true,
+     "sha256_continut": "6f2232dbdc0bc89efe9e6670d770c8a5916544378e787acd03a98c18d17090e5",
+     "felii": 5,
+     "felii_unite_identic": true,
+     "prob": {
+      "0.5": {
+       "pozitii": 20000,
+       "biti_diferiti": 0
+      },
+      "1.0": {
+       "pozitii": 20000,
+       "biti_diferiti": 0
+      },
+      "4.0": {
+       "pozitii": 20000,
+       "biti_diferiti": 0
+      }
+     },
+     "distributie": {
+      "pozitii": 40,
+      "valori": 163840,
+      "diferite": 0,
+      "suma_max_abatere": 2.220446049250313e-16
+     }
+    },
+    "s3": {
+     "rust": {
+      "simboluri": 161610,
+      "V": 4096,
+      "K": 4,
+      "taieri": {
+       "singur_de_la": 3,
+       "primele": 0,
+       "trepte": false
+      },
+      "octeti": 2838120,
+      "octeti_pe_simbol": 17.5615,
+      "secunde_construire": 0.0654,
+      "varf_mb": 8.7,
+      "niveluri": [
+       {
+        "k": 1,
+        "contexte": 3843,
+        "perechi": 67620
+       },
+       {
+        "k": 2,
+        "contexte": 67619,
+        "perechi": 119234
+       },
+       {
+        "k": 3,
+        "contexte": 17965,
+        "perechi": 36221
+       },
+       {
+        "k": 4,
+        "contexte": 11249,
+        "perechi": 19768
+       }
+      ]
+     },
+     "fisier_identic": true,
+     "sha256_continut": "f27f65d84abd005e4e4fdbb7712b06e15cf8b27a40fc2b363a1d766b89b5c9ae",
+     "felii": 5,
+     "felii_unite_identic": true,
+     "prob": {
+      "0.5": {
+       "pozitii": 20000,
+       "biti_diferiti": 0
+      },
+      "1.0": {
+       "pozitii": 20000,
+       "biti_diferiti": 0
+      },
+      "4.0": {
+       "pozitii": 20000,
+       "biti_diferiti": 0
+      }
+     },
+     "distributie": {
+      "pozitii": 40,
+      "valori": 163840,
+      "diferite": 0,
+      "suma_max_abatere": 4.440892098500626e-16
+     }
+    },
+    "t": {
+     "rust": {
+      "simboluri": 161610,
+      "V": 4096,
+      "K": 4,
+      "taieri": {
+       "singur_de_la": 0,
+       "primele": 0,
+       "trepte": true
+      },
+      "octeti": 5472264,
+      "octeti_pe_simbol": 33.8609,
+      "secunde_construire": 0.0805,
+      "varf_mb": 12.1,
+      "niveluri": [
+       {
+        "k": 1,
+        "contexte": 3843,
+        "perechi": 67620
+       },
+       {
+        "k": 2,
+        "contexte": 67619,
+        "perechi": 119234
+       },
+       {
+        "k": 3,
+        "contexte": 119233,
+        "perechi": 137489
+       },
+       {
+        "k": 4,
+        "contexte": 137488,
+        "perechi": 146007
+       }
+      ]
+     },
+     "fisier_identic": true,
+     "sha256_continut": "66af137fe70de3c4559a799101cd5d103af3c2ebce12d84576b8349b3dbd44fd",
+     "felii": 5,
+     "felii_unite_identic": true,
+     "prob": {
+      "0.5": {
+       "pozitii": 20000,
+       "biti_diferiti": 0
+      },
+      "1.0": {
+       "pozitii": 20000,
+       "biti_diferiti": 0
+      },
+      "4.0": {
+       "pozitii": 20000,
+       "biti_diferiti": 0
+      }
+     },
+     "distributie": {
+      "pozitii": 40,
+      "valori": 163840,
+      "diferite": 0,
+      "suma_max_abatere": 2.220446049250313e-16
+     }
+    },
+    "p4": {
+     "rust": {
+      "simboluri": 161610,
+      "V": 4096,
+      "K": 4,
+      "taieri": {
+       "singur_de_la": 0,
+       "primele": 4,
+       "trepte": false
+      },
+      "octeti": 6433312,
+      "octeti_pe_simbol": 39.8076,
+      "secunde_construire": 0.1159,
+      "varf_mb": 13.0,
+      "niveluri": [
+       {
+        "k": 1,
+        "contexte": 3843,
+        "perechi": 13808
+       },
+       {
+        "k": 2,
+        "contexte": 67619,
+        "perechi": 102139
+       },
+       {
+        "k": 3,
+        "contexte": 119233,
+        "perechi": 134508
+       },
+       {
+        "k": 4,
+        "contexte": 137488,
+        "perechi": 144898
+       }
+      ]
+     },
+     "fisier_identic": true,
+     "sha256_continut": "4ce174c550808160cae25fb3a43b714e40f5803a427022ba3b8f8f74ba541573",
+     "felii": 5,
+     "felii_unite_identic": true,
+     "prob": {
+      "0.5": {
+       "pozitii": 20000,
+       "biti_diferiti": 0
+      },
+      "1.0": {
+       "pozitii": 20000,
+       "biti_diferiti": 0
+      },
+      "4.0": {
+       "pozitii": 20000,
+       "biti_diferiti": 0
+      }
+     },
+     "distributie": {
+      "pozitii": 40,
+      "valori": 163840,
+      "diferite": 0,
+      "suma_max_abatere": 4.440892098500626e-16
+     }
+    },
+    "p8": {
+     "rust": {
+      "simboluri": 161610,
+      "V": 4096,
+      "K": 4,
+      "taieri": {
+       "singur_de_la": 0,
+       "primele": 8,
+       "trepte": false
+      },
+      "octeti": 6559432,
+      "octeti_pe_simbol": 40.588,
+      "secunde_construire": 0.0993,
+      "varf_mb": 13.1,
+      "niveluri": [
+       {
+        "k": 1,
+        "contexte": 3843,
+        "perechi": 22956
+       },
+       {
+        "k": 2,
+        "contexte": 67619,
+        "perechi": 111361
+       },
+       {
+        "k": 3,
+        "contexte": 119233,
+        "perechi": 136443
+       },
+       {
+        "k": 4,
+        "contexte": 137488,
+        "perechi": 145611
+       }
+      ]
+     },
+     "fisier_identic": true,
+     "sha256_continut": "75e124d41fef642c5b620a2a36bef46b8a825c4c9e1bc3d8ef40bb4dfbc5c593",
+     "felii": 5,
+     "felii_unite_identic": true,
+     "prob": {
+      "0.5": {
+       "pozitii": 20000,
+       "biti_diferiti": 0
+      },
+      "1.0": {
+       "pozitii": 20000,
+       "biti_diferiti": 0
+      },
+      "4.0": {
+       "pozitii": 20000,
+       "biti_diferiti": 0
+      }
+     },
+     "distributie": {
+      "pozitii": 40,
+      "valori": 163840,
+      "diferite": 0,
+      "suma_max_abatere": 2.220446049250313e-16
+     }
+    },
+    "s3,t": {
+     "rust": {
+      "simboluri": 161610,
+      "V": 4096,
+      "K": 4,
+      "taieri": {
+       "singur_de_la": 3,
+       "primele": 0,
+       "trepte": true
+      },
+      "octeti": 2109600,
+      "octeti_pe_simbol": 13.0536,
+      "secunde_construire": 0.091,
+      "varf_mb": 8.0,
+      "niveluri": [
+       {
+        "k": 1,
+        "contexte": 3843,
+        "perechi": 67620
+       },
+       {
+        "k": 2,
+        "contexte": 67619,
+        "perechi": 119234
+       },
+       {
+        "k": 3,
+        "contexte": 17965,
+        "perechi": 36221
+       },
+       {
+        "k": 4,
+        "contexte": 11249,
+        "perechi": 19768
+       }
+      ]
+     },
+     "fisier_identic": true,
+     "sha256_continut": "14c8d13d9e5b89cc9946cb1acdb74bdca1207c027c8e7cad0a0f7c593f8a06f1",
+     "felii": 5,
+     "felii_unite_identic": true,
+     "prob": {
+      "0.5": {
+       "pozitii": 20000,
+       "biti_diferiti": 0
+      },
+      "1.0": {
+       "pozitii": 20000,
+       "biti_diferiti": 0
+      },
+      "4.0": {
+       "pozitii": 20000,
+       "biti_diferiti": 0
+      }
+     },
+     "distributie": {
+      "pozitii": 40,
+      "valori": 163840,
+      "diferite": 0,
+      "suma_max_abatere": 4.440892098500626e-16
+     }
+    },
+    "s4,p8,t": {
+     "rust": {
+      "simboluri": 161610,
+      "V": 4096,
+      "K": 4,
+      "taieri": {
+       "singur_de_la": 4,
+       "primele": 8,
+       "trepte": true
+      },
+      "octeti": 3669224,
+      "octeti_pe_simbol": 22.7042,
+      "secunde_construire": 0.072,
+      "varf_mb": 10.4,
+      "niveluri": [
+       {
+        "k": 1,
+        "contexte": 3843,
+        "perechi": 22956
+       },
+       {
+        "k": 2,
+        "contexte": 67619,
+        "perechi": 111361
+       },
+       {
+        "k": 3,
+        "contexte": 119233,
+        "perechi": 136443
+       },
+       {
+        "k": 4,
+        "contexte": 11249,
+        "perechi": 19372
+       }
+      ]
+     },
+     "fisier_identic": true,
+     "sha256_continut": "4adafccdad6847791f1cd9b31bf358ffdd20805374341af86a44265d0e6ed21e",
+     "felii": 5,
+     "felii_unite_identic": true,
+     "prob": {
+      "0.5": {
+       "pozitii": 20000,
+       "biti_diferiti": 0
+      },
+      "1.0": {
+       "pozitii": 20000,
+       "biti_diferiti": 0
+      },
+      "4.0": {
+       "pozitii": 20000,
+       "biti_diferiti": 0
+      }
+     },
+     "distributie": {
+      "pozitii": 40,
+      "valori": 163840,
+      "diferite": 0,
+      "suma_max_abatere": 2.220446049250313e-16
+     }
+    }
+   },
+   "sec_numarare_python": 0.6
+  }
+ },
+ "toate_identice": true
+}

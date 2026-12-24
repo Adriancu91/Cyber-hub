@@ -1,0 +1,1044 @@
+{
+ "variante": {
+  "v1": {
+   "text": "A",
+   "format": 1,
+   "taieri": "-",
+   "simboluri_numarate": 2593864,
+   "octeti": 94201040,
+   "octeti_pe_simbol": 36.31687706063232,
+   "niveluri": [
+    {
+     "k": 1,
+     "contexte": 4035,
+     "perechi": 380562
+    },
+    {
+     "k": 2,
+     "contexte": 380562,
+     "perechi": 1342240
+    },
+    {
+     "k": 3,
+     "contexte": 1342240,
+     "perechi": 1947417
+    },
+    {
+     "k": 4,
+     "contexte": 1947417,
+     "perechi": 2229183
+    }
+   ],
+   "secunde_construire": 1.3901,
+   "alfa": 4,
+   "lambda": 0.4,
+   "grila_largita": false,
+   "la_margine_dupa_largire": false,
+   "reglaj_bpb": 1.8445625827211514,
+   "proba_bpb": 1.8418679972660787,
+   "castig": -0.0955849538124065,
+   "tabel_singur_proba_bpb": 2.407058038493235,
+   "lambda0_identic_B0": true,
+   "ns_cautare_median": 1834.2,
+   "ns_cautare_min": 1776.2,
+   "ns_distributie_median": 29064.0,
+   "sec": 15.8,
+   "castig_pastrat": 1.0
+  },
+  "v2": {
+   "text": "A",
+   "format": 2,
+   "taieri": "-",
+   "simboluri_numarate": 2593864,
+   "octeti": 79062904,
+   "octeti_pe_simbol": 30.480743786104437,
+   "niveluri": [
+    {
+     "k": 1,
+     "contexte": 4035,
+     "perechi": 380562
+    },
+    {
+     "k": 2,
+     "contexte": 380562,
+     "perechi": 1342240
+    },
+    {
+     "k": 3,
+     "contexte": 1342240,
+     "perechi": 1947417
+    },
+    {
+     "k": 4,
+     "contexte": 1947417,
+     "perechi": 2229183
+    }
+   ],
+   "secunde_construire": 1.1111,
+   "alfa": 4,
+   "lambda": 0.4,
+   "grila_largita": false,
+   "la_margine_dupa_largire": false,
+   "reglaj_bpb": 1.8445625827211514,
+   "proba_bpb": 1.8418679972660787,
+   "castig": -0.0955849538124065,
+   "tabel_singur_proba_bpb": 2.407058038493235,
+   "lambda0_identic_B0": true,
+   "ns_cautare_median": 936.2,
+   "ns_cautare_min": 917.9,
+   "ns_distributie_median": 27418.0,
+   "sec": 11.9,
+   "castig_pastrat": 1.0
+  },
+  "a4": {
+   "text": "A",
+   "format": 2,
+   "taieri": "s4",
+   "simboluri_numarate": 2593864,
+   "octeti": 51840728,
+   "octeti_pe_simbol": 19.985908282007074,
+   "niveluri": [
+    {
+     "k": 1,
+     "contexte": 4035,
+     "perechi": 380562
+    },
+    {
+     "k": 2,
+     "contexte": 380562,
+     "perechi": 1342240
+    },
+    {
+     "k": 3,
+     "contexte": 1342240,
+     "perechi": 1947417
+    },
+    {
+     "k": 4,
+     "contexte": 246031,
+     "perechi": 527797
+    }
+   ],
+   "secunde_construire": 1.2874,
+   "alfa": 4,
+   "lambda": 0.4,
+   "grila_largita": false,
+   "la_margine_dupa_largire": false,
+   "reglaj_bpb": 1.8468005794363143,
+   "proba_bpb": 1.8442887344799654,
+   "castig": -0.09439629579654707,
+   "tabel_singur_proba_bpb": 2.406608805539604,
+   "lambda0_identic_B0": true,
+   "ns_cautare_median": 903.9,
+   "ns_cautare_min": 867.4,
+   "ns_distributie_median": 27655.4,
+   "sec": 11.2,
+   "castig_pastrat": 0.9875643815428077
+  },
+  "a34": {
+   "text": "A",
+   "format": 2,
+   "taieri": "s3",
+   "simboluri_numarate": 2593864,
+   "octeti": 31688744,
+   "octeti_pe_simbol": 12.21681013345341,
+   "niveluri": [
+    {
+     "k": 1,
+     "contexte": 4035,
+     "perechi": 380562
+    },
+    {
+     "k": 2,
+     "contexte": 380562,
+     "perechi": 1342240
+    },
+    {
+     "k": 3,
+     "contexte": 334641,
+     "perechi": 939818
+    },
+    {
+     "k": 4,
+     "contexte": 246031,
+     "perechi": 527797
+    }
+   ],
+   "secunde_construire": 0.7936,
+   "alfa": 4,
+   "lambda": 0.4,
+   "grila_largita": false,
+   "la_margine_dupa_largire": false,
+   "reglaj_bpb": 1.8521103376448629,
+   "proba_bpb": 1.8496347886808249,
+   "castig": -0.09177121524562348,
+   "tabel_singur_proba_bpb": 2.408939259741316,
+   "lambda0_identic_B0": true,
+   "ns_cautare_median": 812.0,
+   "ns_cautare_min": 805.3,
+   "ns_distributie_median": 26261.4,
+   "sec": 8.8,
+   "castig_pastrat": 0.960101057596703
+  },
+  "b": {
+   "text": "A",
+   "format": 2,
+   "taieri": "t",
+   "simboluri_numarate": 2593864,
+   "octeti": 61364704,
+   "octeti_pe_simbol": 23.65764126415263,
+   "niveluri": [
+    {
+     "k": 1,
+     "contexte": 4035,
+     "perechi": 380562
+    },
+    {
+     "k": 2,
+     "contexte": 380562,
+     "perechi": 1342240
+    },
+    {
+     "k": 3,
+     "contexte": 1342240,
+     "perechi": 1947417
+    },
+    {
+     "k": 4,
+     "contexte": 1947417,
+     "perechi": 2229183
+    }
+   ],
+   "secunde_construire": 1.0161,
+   "alfa": 4,
+   "lambda": 0.4,
+   "grila_largita": false,
+   "la_margine_dupa_largire": false,
+   "reglaj_bpb": 1.844552396167681,
+   "proba_bpb": 1.8418583206859682,
+   "castig": -0.09558970531721611,
+   "tabel_singur_proba_bpb": 2.4068586266919274,
+   "lambda0_identic_B0": true,
+   "ns_cautare_median": 1040.3,
+   "ns_cautare_min": 1001.2,
+   "ns_distributie_median": 26921.3,
+   "sec": 11.2,
+   "castig_pastrat": 1.0000497097568195
+  },
+  "c4": {
+   "text": "A",
+   "format": 2,
+   "taieri": "p4",
+   "simboluri_numarate": 2593864,
+   "octeti": 71515136,
+   "octeti_pe_simbol": 27.57088883611477,
+   "niveluri": [
+    {
+     "k": 1,
+     "contexte": 4035,
+     "perechi": 15978
+    },
+    {
+     "k": 2,
+     "contexte": 380562,
+     "perechi": 715055
+    },
+    {
+     "k": 3,
+     "contexte": 1342240,
+     "perechi": 1742881
+    },
+    {
+     "k": 4,
+     "contexte": 1947417,
+     "perechi": 2167526
+    }
+   ],
+   "secunde_construire": 1.169,
+   "alfa": 1,
+   "lambda": 0.25,
+   "grila_largita": false,
+   "la_margine_dupa_largire": false,
+   "reglaj_bpb": 1.8939374671488365,
+   "proba_bpb": 1.8908338389368604,
+   "castig": -0.0715411873633297,
+   "tabel_singur_proba_bpb": 4.520469012179139,
+   "lambda0_identic_B0": true,
+   "ns_cautare_median": 851.4,
+   "ns_cautare_min": 826.5,
+   "ns_distributie_median": 23310.2,
+   "sec": 11.0,
+   "castig_pastrat": 0.7484565772112554
+  },
+  "c8": {
+   "text": "A",
+   "format": 2,
+   "taieri": "p8",
+   "simboluri_numarate": 2593864,
+   "octeti": 73621616,
+   "octeti_pe_simbol": 28.38299001027039,
+   "niveluri": [
+    {
+     "k": 1,
+     "contexte": 4035,
+     "perechi": 31276
+    },
+    {
+     "k": 2,
+     "contexte": 380562,
+     "perechi": 902539
+    },
+    {
+     "k": 3,
+     "contexte": 1342240,
+     "perechi": 1852623
+    },
+    {
+     "k": 4,
+     "contexte": 1947417,
+     "perechi": 2206083
+    }
+   ],
+   "secunde_construire": 1.1489,
+   "alfa": 1,
+   "lambda": 0.3,
+   "grila_largita": false,
+   "la_margine_dupa_largire": false,
+   "reglaj_bpb": 1.8786580326275988,
+   "proba_bpb": 1.875009261626303,
+   "castig": -0.07931155192825534,
+   "tabel_singur_proba_bpb": 4.253804166067277,
+   "lambda0_identic_B0": true,
+   "ns_cautare_median": 831.2,
+   "ns_cautare_min": 813.5,
+   "ns_distributie_median": 23592.1,
+   "sec": 10.9,
+   "castig_pastrat": 0.8297493356947258
+  },
+  "c16": {
+   "text": "A",
+   "format": 2,
+   "taieri": "p16",
+   "simboluri_numarate": 2593864,
+   "octeti": 75291016,
+   "octeti_pe_simbol": 29.026585819456994,
+   "niveluri": [
+    {
+     "k": 1,
+     "contexte": 4035,
+     "perechi": 59109
+    },
+    {
+     "k": 2,
+     "contexte": 380562,
+     "perechi": 1078312
+    },
+    {
+     "k": 3,
+     "contexte": 1342240,
+     "perechi": 1911159
+    },
+    {
+     "k": 4,
+     "contexte": 1947417,
+     "perechi": 2222174
+    }
+   ],
+   "secunde_construire": 1.1746,
+   "alfa": 2,
+   "lambda": 0.35,
+   "grila_largita": false,
+   "la_margine_dupa_largire": false,
+   "reglaj_bpb": 1.8673944729577991,
+   "proba_bpb": 1.8639123217437572,
+   "castig": -0.08476049800436425,
+   "tabel_singur_proba_bpb": 3.677085313772249,
+   "lambda0_identic_B0": true,
+   "ns_cautare_median": 909.4,
+   "ns_cautare_min": 874.0,
+   "ns_distributie_median": 23848.7,
+   "sec": 11.3,
+   "castig_pastrat": 0.8867556516343967
+  },
+  "d2": {
+   "text": "A/2",
+   "format": 2,
+   "taieri": "-",
+   "simboluri_numarate": 1296932,
+   "octeti": 43792584,
+   "octeti_pe_simbol": 33.76629152492189,
+   "niveluri": [
+    {
+     "k": 1,
+     "contexte": 4023,
+     "perechi": 260419
+    },
+    {
+     "k": 2,
+     "contexte": 260419,
+     "perechi": 763592
+    },
+    {
+     "k": 3,
+     "contexte": 763591,
+     "perechi": 1025253
+    },
+    {
+     "k": 4,
+     "contexte": 1025252,
+     "perechi": 1139237
+    }
+   ],
+   "secunde_construire": 0.6024,
+   "alfa": 2,
+   "lambda": 0.35,
+   "grila_largita": false,
+   "la_margine_dupa_largire": false,
+   "reglaj_bpb": 1.8993095016579926,
+   "proba_bpb": 1.899261497553282,
+   "castig": -0.0674029422403688,
+   "tabel_singur_proba_bpb": 2.70699385990993,
+   "lambda0_identic_B0": true,
+   "ns_cautare_median": 808.3,
+   "ns_cautare_min": 773.9,
+   "ns_distributie_median": 25353.8,
+   "sec": 9.0,
+   "castig_pastrat": 0.7051626804429151
+  },
+  "d4": {
+   "text": "A/4",
+   "format": 2,
+   "taieri": "-",
+   "simboluri_numarate": 648466,
+   "octeti": 24250152,
+   "octeti_pe_simbol": 37.39618114133972,
+   "niveluri": [
+    {
+     "k": 1,
+     "contexte": 4000,
+     "perechi": 175060
+    },
+    {
+     "k": 2,
+     "contexte": 175059,
+     "perechi": 428492
+    },
+    {
+     "k": 3,
+     "contexte": 428491,
+     "perechi": 537935
+    },
+    {
+     "k": 4,
+     "contexte": 537934,
+     "perechi": 583267
+    }
+   ],
+   "secunde_construire": 0.3033,
+   "alfa": 2,
+   "lambda": 0.25,
+   "grila_largita": false,
+   "la_margine_dupa_largire": false,
+   "reglaj_bpb": 1.9477109896733884,
+   "proba_bpb": 1.9453675956912921,
+   "castig": -0.04476339970045118,
+   "tabel_singur_proba_bpb": 2.8572091949530134,
+   "lambda0_identic_B0": true,
+   "ns_cautare_median": 641.4,
+   "ns_cautare_min": 626.4,
+   "ns_distributie_median": 23565.5,
+   "sec": 6.8,
+   "castig_pastrat": 0.46831010441562915
+  },
+  "d8": {
+   "text": "A/8",
+   "format": 2,
+   "taieri": "-",
+   "simboluri_numarate": 324233,
+   "octeti": 13336336,
+   "octeti_pe_simbol": 41.13195140531655,
+   "niveluri": [
+    {
+     "k": 1,
+     "contexte": 3957,
+     "perechi": 113766
+    },
+    {
+     "k": 2,
+     "contexte": 113765,
+     "perechi": 235242
+    },
+    {
+     "k": 3,
+     "contexte": 235241,
+     "perechi": 280632
+    },
+    {
+     "k": 4,
+     "contexte": 280631,
+     "perechi": 299018
+    }
+   ],
+   "secunde_construire": 0.1561,
+   "alfa": 1,
+   "lambda": 0.15,
+   "grila_largita": false,
+   "la_margine_dupa_largire": false,
+   "reglaj_bpb": 1.9891959336996001,
+   "proba_bpb": 1.9782103069580848,
+   "castig": -0.02863659676377417,
+   "tabel_singur_proba_bpb": 3.229908726884235,
+   "lambda0_identic_B0": true,
+   "ns_cautare_median": 445.0,
+   "ns_cautare_min": 436.7,
+   "ns_distributie_median": 20210.9,
+   "sec": 5.1,
+   "castig_pastrat": 0.29959314328880565
+  },
+  "x_a234": {
+   "text": "A",
+   "format": 2,
+   "taieri": "s2",
+   "simboluri_numarate": 2593864,
+   "octeti": 27908528,
+   "octeti_pe_simbol": 10.759441512739295,
+   "niveluri": [
+    {
+     "k": 1,
+     "contexte": 4035,
+     "perechi": 380562
+    },
+    {
+     "k": 2,
+     "contexte": 191551,
+     "perechi": 1153229
+    },
+    {
+     "k": 3,
+     "contexte": 334641,
+     "perechi": 939818
+    },
+    {
+     "k": 4,
+     "contexte": 246031,
+     "perechi": 527797
+    }
+   ],
+   "secunde_construire": 0.7524,
+   "alfa": 4,
+   "lambda": 0.4,
+   "grila_largita": false,
+   "la_margine_dupa_largire": false,
+   "reglaj_bpb": 1.8574869310453568,
+   "proba_bpb": 1.8549404092639437,
+   "castig": -0.08916598887117233,
+   "tabel_singur_proba_bpb": 2.415084665380801,
+   "lambda0_identic_B0": true,
+   "ns_cautare_median": 705.1,
+   "ns_cautare_min": 696.3,
+   "ns_distributie_median": 24294.5,
+   "sec": 7.8,
+   "castig_pastrat": 0.9328454460120164
+  },
+  "x_a34_b": {
+   "text": "A",
+   "format": 2,
+   "taieri": "s3,t",
+   "simboluri_numarate": 2593864,
+   "octeti": 22117504,
+   "octeti_pe_simbol": 8.526855687113896,
+   "niveluri": [
+    {
+     "k": 1,
+     "contexte": 4035,
+     "perechi": 380562
+    },
+    {
+     "k": 2,
+     "contexte": 380562,
+     "perechi": 1342240
+    },
+    {
+     "k": 3,
+     "contexte": 334641,
+     "perechi": 939818
+    },
+    {
+     "k": 4,
+     "contexte": 246031,
+     "perechi": 527797
+    }
+   ],
+   "secunde_construire": 0.6875,
+   "alfa": 4,
+   "lambda": 0.4,
+   "grila_largita": false,
+   "la_margine_dupa_largire": false,
+   "reglaj_bpb": 1.8521005566997437,
+   "proba_bpb": 1.849625468318179,
+   "castig": -0.09177579183646789,
+   "tabel_singur_proba_bpb": 2.40874093844815,
+   "lambda0_identic_B0": true,
+   "ns_cautare_median": 734.7,
+   "ns_cautare_min": 721.4,
+   "ns_distributie_median": 23599.7,
+   "sec": 7.3,
+   "castig_pastrat": 0.9601489374215275
+  },
+  "x_a4_b": {
+   "text": "A",
+   "format": 2,
+   "taieri": "s4,t",
+   "simboluri_numarate": 2593864,
+   "octeti": 39246688,
+   "octeti_pe_simbol": 15.130588188123973,
+   "niveluri": [
+    {
+     "k": 1,
+     "contexte": 4035,
+     "perechi": 380562
+    },
+    {
+     "k": 2,
+     "contexte": 380562,
+     "perechi": 1342240
+    },
+    {
+     "k": 3,
+     "contexte": 1342240,
+     "perechi": 1947417
+    },
+    {
+     "k": 4,
+     "contexte": 246031,
+     "perechi": 527797
+    }
+   ],
+   "secunde_construire": 0.8027,
+   "alfa": 4,
+   "lambda": 0.4,
+   "grila_largita": false,
+   "la_margine_dupa_largire": false,
+   "reglaj_bpb": 1.846790652118794,
+   "proba_bpb": 1.8442791604966775,
+   "castig": -0.09440099692309378,
+   "tabel_singur_proba_bpb": 2.406409720785389,
+   "lambda0_identic_B0": true,
+   "ns_cautare_median": 931.9,
+   "ns_cautare_min": 921.2,
+   "ns_distributie_median": 25822.1,
+   "sec": 9.4,
+   "castig_pastrat": 0.9876135642473989
+  },
+  "x_a234_b": {
+   "text": "A",
+   "format": 2,
+   "taieri": "s2,t",
+   "simboluri_numarate": 2593864,
+   "octeti": 18904320,
+   "octeti_pe_simbol": 7.288092205296808,
+   "niveluri": [
+    {
+     "k": 1,
+     "contexte": 4035,
+     "perechi": 380562
+    },
+    {
+     "k": 2,
+     "contexte": 191551,
+     "perechi": 1153229
+    },
+    {
+     "k": 3,
+     "contexte": 334641,
+     "perechi": 939818
+    },
+    {
+     "k": 4,
+     "contexte": 246031,
+     "perechi": 527797
+    }
+   ],
+   "secunde_construire": 0.8557,
+   "alfa": 4,
+   "lambda": 0.4,
+   "grila_largita": false,
+   "la_margine_dupa_largire": false,
+   "reglaj_bpb": 1.8574755421646874,
+   "proba_bpb": 1.8549304254269923,
+   "castig": -0.08917089124874278,
+   "tabel_singur_proba_bpb": 2.414884741209506,
+   "lambda0_identic_B0": true,
+   "ns_cautare_median": 668.6,
+   "ns_cautare_min": 663.9,
+   "ns_distributie_median": 23396.1,
+   "sec": 7.5,
+   "castig_pastrat": 0.932896734184212
+  },
+  "x_a34_b_c8": {
+   "text": "A",
+   "format": 2,
+   "taieri": "s3,p8,t",
+   "simboluri_numarate": 2593864,
+   "octeti": 19396856,
+   "octeti_pe_simbol": 7.4779772570959775,
+   "niveluri": [
+    {
+     "k": 1,
+     "contexte": 4035,
+     "perechi": 31276
+    },
+    {
+     "k": 2,
+     "contexte": 380562,
+     "perechi": 902539
+    },
+    {
+     "k": 3,
+     "contexte": 334641,
+     "perechi": 845024
+    },
+    {
+     "k": 4,
+     "contexte": 246031,
+     "perechi": 504697
+    }
+   ],
+   "secunde_construire": 0.7222,
+   "alfa": 1,
+   "lambda": 0.3,
+   "grila_largita": false,
+   "la_margine_dupa_largire": false,
+   "reglaj_bpb": 1.8886566371567939,
+   "proba_bpb": 1.8851086826667227,
+   "castig": -0.07435241893919375,
+   "tabel_singur_proba_bpb": 4.247899069414512,
+   "lambda0_identic_B0": true,
+   "ns_cautare_median": 618.8,
+   "ns_cautare_min": 591.7,
+   "ns_distributie_median": 20590.4,
+   "sec": 6.7,
+   "castig_pastrat": 0.7778673941205916
+  },
+  "x_a4_b_c8": {
+   "text": "A",
+   "format": 2,
+   "taieri": "s4,p8,t",
+   "simboluri_numarate": 2593864,
+   "octeti": 36526040,
+   "octeti_pe_simbol": 14.081709758106053,
+   "niveluri": [
+    {
+     "k": 1,
+     "contexte": 4035,
+     "perechi": 31276
+    },
+    {
+     "k": 2,
+     "contexte": 380562,
+     "perechi": 902539
+    },
+    {
+     "k": 3,
+     "contexte": 1342240,
+     "perechi": 1852623
+    },
+    {
+     "k": 4,
+     "contexte": 246031,
+     "perechi": 504697
+    }
+   ],
+   "secunde_construire": 0.8042,
+   "alfa": 1,
+   "lambda": 0.3,
+   "grila_largita": false,
+   "la_margine_dupa_largire": false,
+   "reglaj_bpb": 1.8806400551550406,
+   "proba_bpb": 1.8773133503472557,
+   "castig": -0.07818017198676452,
+   "tabel_singur_proba_bpb": 4.244631296709932,
+   "lambda0_identic_B0": true,
+   "ns_cautare_median": 676.7,
+   "ns_cautare_min": 671.6,
+   "ns_distributie_median": 20938.7,
+   "sec": 8.0,
+   "castig_pastrat": 0.8179129545869707
+  },
+  "x_d2_a34_b": {
+   "text": "A/2",
+   "format": 2,
+   "taieri": "s3,t",
+   "simboluri_numarate": 1296932,
+   "octeti": 12280936,
+   "octeti_pe_simbol": 9.46922120820521,
+   "niveluri": [
+    {
+     "k": 1,
+     "contexte": 4023,
+     "perechi": 260419
+    },
+    {
+     "k": 2,
+     "contexte": 260419,
+     "perechi": 763592
+    },
+    {
+     "k": 3,
+     "contexte": 169686,
+     "perechi": 431348
+    },
+    {
+     "k": 4,
+     "contexte": 113732,
+     "perechi": 227717
+    }
+   ],
+   "secunde_construire": 0.3581,
+   "alfa": 2,
+   "lambda": 0.35,
+   "grila_largita": false,
+   "la_margine_dupa_largire": false,
+   "reglaj_bpb": 1.9058699891132589,
+   "proba_bpb": 1.9055221014943815,
+   "castig": -0.06432878903777428,
+   "tabel_singur_proba_bpb": 2.697753059253744,
+   "lambda0_identic_B0": true,
+   "ns_cautare_median": 545.1,
+   "ns_cautare_min": 538.3,
+   "ns_distributie_median": 20941.2,
+   "sec": 5.6,
+   "castig_pastrat": 0.6730012043948354
+  },
+  "T2_v2": {
+   "text": "T2",
+   "format": 2,
+   "taieri": "-",
+   "simboluri_numarate": 7846524,
+   "octeti": 197833248,
+   "octeti_pe_simbol": 25.212851958395845,
+   "niveluri": [
+    {
+     "k": 1,
+     "contexte": 4043,
+     "perechi": 666911
+    },
+    {
+     "k": 2,
+     "contexte": 666911,
+     "perechi": 3143714
+    },
+    {
+     "k": 3,
+     "contexte": 3143713,
+     "perechi": 5224621
+    },
+    {
+     "k": 4,
+     "contexte": 5224620,
+     "perechi": 6325605
+    }
+   ],
+   "secunde_construire": 3.1526,
+   "alfa": 8,
+   "lambda": 0.55,
+   "grila_largita": true,
+   "la_margine_dupa_largire": false,
+   "reglaj_bpb": 1.7393876492228952,
+   "proba_bpb": 1.7463053999492169,
+   "castig": -0.14250919105113546,
+   "tabel_singur_proba_bpb": 2.11347279976002,
+   "lambda0_identic_B0": true,
+   "ns_cautare_median": 1317.9,
+   "ns_cautare_min": 1257.7,
+   "ns_distributie_median": 29593.8,
+   "sec": 29.9,
+   "castig_pastrat": 1.4909165654965082
+  },
+  "T2_a34_b": {
+   "text": "T2",
+   "format": 2,
+   "taieri": "s3,t",
+   "simboluri_numarate": 7846524,
+   "octeti": 56519928,
+   "octeti_pe_simbol": 7.203180414665144,
+   "niveluri": [
+    {
+     "k": 1,
+     "contexte": 4043,
+     "perechi": 666911
+    },
+    {
+     "k": 2,
+     "contexte": 666911,
+     "perechi": 3143714
+    },
+    {
+     "k": 3,
+     "contexte": 920628,
+     "perechi": 3001536
+    },
+    {
+     "k": 4,
+     "contexte": 806288,
+     "perechi": 1907273
+    }
+   ],
+   "secunde_construire": 2.0883,
+   "alfa": 8,
+   "lambda": 0.55,
+   "grila_largita": true,
+   "la_margine_dupa_largire": false,
+   "reglaj_bpb": 1.7476058913534311,
+   "proba_bpb": 1.7540802109885822,
+   "castig": -0.1386915145967399,
+   "tabel_singur_proba_bpb": 2.1195446514450476,
+   "lambda0_identic_B0": true,
+   "ns_cautare_median": 1059.4,
+   "ns_cautare_min": 1035.6,
+   "ns_distributie_median": 28462.3,
+   "sec": 16.1,
+   "castig_pastrat": 1.4509764253162023
+  },
+  "T2_a4_b": {
+   "text": "T2",
+   "format": 2,
+   "taieri": "s4,t",
+   "simboluri_numarate": 7846524,
+   "octeti": 94312384,
+   "octeti_pe_simbol": 12.019638759787137,
+   "niveluri": [
+    {
+     "k": 1,
+     "contexte": 4043,
+     "perechi": 666911
+    },
+    {
+     "k": 2,
+     "contexte": 666911,
+     "perechi": 3143714
+    },
+    {
+     "k": 3,
+     "contexte": 3143713,
+     "perechi": 5224621
+    },
+    {
+     "k": 4,
+     "contexte": 806288,
+     "perechi": 1907273
+    }
+   ],
+   "secunde_construire": 2.3904,
+   "alfa": 8,
+   "lambda": 0.55,
+   "grila_largita": true,
+   "la_margine_dupa_largire": false,
+   "reglaj_bpb": 1.7423716540988234,
+   "proba_bpb": 1.7490177376360816,
+   "castig": -0.14117734804285076,
+   "tabel_singur_proba_bpb": 2.114941002344628,
+   "lambda0_identic_B0": true,
+   "ns_cautare_median": 1132.0,
+   "ns_cautare_min": 1106.5,
+   "ns_distributie_median": 27964.4,
+   "sec": 20.6,
+   "castig_pastrat": 1.4769829603090372
+  },
+  "T2_a34": {
+   "text": "T2",
+   "format": 2,
+   "taieri": "s3",
+   "simboluri_numarate": 7846524,
+   "octeti": 82678224,
+   "octeti_pe_simbol": 10.536923611015528,
+   "niveluri": [
+    {
+     "k": 1,
+     "contexte": 4043,
+     "perechi": 666911
+    },
+    {
+     "k": 2,
+     "contexte": 666911,
+     "perechi": 3143714
+    },
+    {
+     "k": 3,
+     "contexte": 920628,
+     "perechi": 3001536
+    },
+    {
+     "k": 4,
+     "contexte": 806288,
+     "perechi": 1907273
+    }
+   ],
+   "secunde_construire": 2.3071,
+   "alfa": 8,
+   "lambda": 0.55,
+   "grila_largita": true,
+   "la_margine_dupa_largire": false,
+   "reglaj_bpb": 1.7475911568437785,
+   "proba_bpb": 1.754065179199075,
+   "castig": -0.1386988956775892,
+   "tabel_singur_proba_bpb": 2.119646544310077,
+   "lambda0_identic_B0": true,
+   "ns_cautare_median": 1051.8,
+   "ns_cautare_min": 1038.2,
+   "ns_distributie_median": 29290.1,
+   "sec": 18.9,
+   "castig_pastrat": 1.4510536454283112
+  },
+  "T2_a234_b": {
+   "text": "T2",
+   "format": 2,
+   "taieri": "s2,t",
+   "simboluri_numarate": 7846524,
+   "octeti": 51394304,
+   "octeti_pe_simbol": 6.549945428064707,
+   "niveluri": [
+    {
+     "k": 1,
+     "contexte": 4043,
+     "perechi": 666911
+    },
+    {
+     "k": 2,
+     "contexte": 365404,
+     "perechi": 2842207
+    },
+    {
+     "k": 3,
+     "contexte": 920628,
+     "perechi": 3001536
+    },
+    {
+     "k": 4,
+     "contexte": 806288,
+     "perechi": 1907273
+    }
+   ],
+   "secunde_construire": 2.1268,
+   "alfa": 8,
+   "lambda": 0.55,
+   "grila_largita": true,
+   "la_margine_dupa_largire": false,
+   "reglaj_bpb": 1.7500918353522446,
+   "proba_bpb": 1.7572180342911403,
+   "castig": -0.1371507447851552,
+   "tabel_singur_proba_bpb": 2.12341056754802,
+   "lambda0_identic_B0": true,
+   "ns_cautare_median": 957.2,
+   "ns_cautare_min": 926.5,
+   "ns_distributie_median": 27250.4,
+   "sec": 15.3,
+   "castig_pastrat": 1.4348570493042772
+  }
+ },
+ "B0_proba": 2.0365295834364514,
+ "B0_reglaj": 2.0511383714379043,
+ "simboluri_A": 2593864,
+ "tinte_proba": 160256,
+ "v2_egal_v1_biti_diferiti": 0
+}

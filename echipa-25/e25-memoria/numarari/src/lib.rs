@@ -88,7 +88,11 @@ pub fn construieste(simb: &[u16], v: u32, k: usize) -> Result<Vec<u8>, Eroare> {
         if simb.len() > ord {
             perechi.reserve(simb.len() - ord);
             // cheia contextului se ține „pe rulate”: se mută 16 biți și intră simbolul nou
-            let masca: u64 = if ord == 4 { u64::MAX } else { (1u64 << (16 * ord)) - 1 };
+            let masca: u64 = if ord == 4 {
+                u64::MAX
+            } else {
+                (1u64 << (16 * ord)) - 1
+            };
             let mut c = cheie(&simb[..ord]);
             for i in ord..simb.len() {
                 perechi.push(((c as u128) << 16) | simb[i] as u128);
@@ -263,14 +267,21 @@ impl<'a> Tabel<'a> {
             if rd32(d, l.start) != 0 || rd32(d, l.start + 4 * l.nctx) as usize != np {
                 return Err(Eroare::Structura);
             }
-            let lim = if ord == 3 { u64::MAX } else { (1u64 << (16 * (ord + 1))) - 1 };
+            let lim = if ord == 3 {
+                u64::MAX
+            } else {
+                (1u64 << (16 * (ord + 1))) - 1
+            };
             let mut tot_toate: u64 = 0;
             for j in 0..l.nctx {
                 let ch = rd64(d, l.chei + 8 * j);
                 if ch > lim || (j > 0 && ch <= rd64(d, l.chei + 8 * (j - 1))) {
                     return Err(Eroare::Structura);
                 }
-                let (a, b) = (rd32(d, l.start + 4 * j) as usize, rd32(d, l.start + 4 * j + 4) as usize);
+                let (a, b) = (
+                    rd32(d, l.start + 4 * j) as usize,
+                    rd32(d, l.start + 4 * j + 4) as usize,
+                );
                 if a >= b || b > np {
                     return Err(Eroare::Structura);
                 }
@@ -278,7 +289,10 @@ impl<'a> Tabel<'a> {
                 for i in a..b {
                     let y = rd16(d, l.urm + 2 * i) as usize;
                     let c = rd32(d, l.cnt + 4 * i);
-                    if y >= self.v || c == 0 || (i > a && y <= rd16(d, l.urm + 2 * (i - 1)) as usize) {
+                    if y >= self.v
+                        || c == 0
+                        || (i > a && y <= rd16(d, l.urm + 2 * (i - 1)) as usize)
+                    {
                         return Err(Eroare::Structura);
                     }
                     t += c as u64;
@@ -313,7 +327,10 @@ impl<'a> Tabel<'a> {
     }
     /// Câte contexte și câte perechi (context, următorul) are nivelul `ord` (1 … K).
     pub fn marime_nivel(&self, ord: usize) -> (u64, u64) {
-        (rd64(self.d, 32 + 8 * (ord - 1)), rd64(self.d, 64 + 8 * (ord - 1)))
+        (
+            rd64(self.d, 32 + 8 * (ord - 1)),
+            rd64(self.d, 64 + 8 * (ord - 1)),
+        )
     }
 
     /// Caută contextul la nivelul `ord` (0-bazat). Întoarce (început, sfârșit, total).
@@ -359,7 +376,11 @@ impl<'a> Tabel<'a> {
     pub fn lungime(&self, ctx: &[u16]) -> usize {
         let mut l = 0;
         for ord in 1..=self.k {
-            if ctx.len() < ord || self.gaseste(ord - 1, cheie(&ctx[ctx.len() - ord..])).is_none() {
+            if ctx.len() < ord
+                || self
+                    .gaseste(ord - 1, cheie(&ctx[ctx.len() - ord..]))
+                    .is_none()
+            {
                 break;
             }
             l = ord;
@@ -410,13 +431,21 @@ impl<'a> Tabel<'a> {
                     let tt = t as f64 + alfa;
                     // întâi toți cu numărul 0 (0.0 + x == x exact), apoi cei văzuți
                     let mut urm_i = a;
-                    let mut urm_y = if a < b { rd16(d, l.urm + 2 * a) as usize } else { usize::MAX };
+                    let mut urm_y = if a < b {
+                        rd16(d, l.urm + 2 * a) as usize
+                    } else {
+                        usize::MAX
+                    };
                     for (y, o) in out.iter_mut().enumerate() {
                         if y == urm_y {
                             let c = rd32(d, l.cnt + 4 * urm_i) as f64;
                             *o = (c + alfa * *o) / tt;
                             urm_i += 1;
-                            urm_y = if urm_i < b { rd16(d, l.urm + 2 * urm_i) as usize } else { usize::MAX };
+                            urm_y = if urm_i < b {
+                                rd16(d, l.urm + 2 * urm_i) as usize
+                            } else {
+                                usize::MAX
+                            };
                         } else {
                             *o = (alfa * *o) / tt;
                         }
@@ -447,10 +476,18 @@ mod teste {
     #[test]
     fn sha_vectori_publici() {
         // vectorii de probă din FIPS 180-4 (exemplele publicate)
-        assert_eq!(hex(&sha256(b"")), "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855");
-        assert_eq!(hex(&sha256(b"abc")), "ba7816bf8f01cfea414140de5dae2223b00361a396177a9cb410ff61f20015ad");
         assert_eq!(
-            hex(&sha256(b"abcdbcdecdefdefgefghfghighijhijkijkljklmklmnlmnomnopnopq")),
+            hex(&sha256(b"")),
+            "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        );
+        assert_eq!(
+            hex(&sha256(b"abc")),
+            "ba7816bf8f01cfea414140de5dae2223b00361a396177a9cb410ff61f20015ad"
+        );
+        assert_eq!(
+            hex(&sha256(
+                b"abcdbcdecdefdefgefghfghighijhijkijkljklmklmnlmnomnopnopq"
+            )),
             "248d6a61d20638b8e5c026930c3e6039a33ce45964ff2167f6ecedd419db06c1"
         );
     }
@@ -533,7 +570,10 @@ mod teste {
         let o = g.len() - 3;
         g[o] ^= 1;
         assert!(Tabel::deschide_verificat(&g).is_err());
-        assert_eq!(Tabel::deschide(&f[..f.len() - 8]).unwrap_err(), Eroare::Lungime);
+        assert_eq!(
+            Tabel::deschide(&f[..f.len() - 8]).unwrap_err(),
+            Eroare::Lungime
+        );
         let mut h = f.clone();
         h[0] = b'X';
         assert_eq!(Tabel::deschide(&h).unwrap_err(), Eroare::Semnatura);
@@ -587,7 +627,11 @@ mod teste {
         for s in [0, 1, 2, 3, 4] {
             for p in [0, 1, 2, 4] {
                 for t in [false, true] {
-                    r.push(Taieri { singur_de_la: s, primele: p, trepte: t });
+                    r.push(Taieri {
+                        singur_de_la: s,
+                        primele: p,
+                        trepte: t,
+                    });
                 }
             }
         }
@@ -612,16 +656,26 @@ mod teste {
                     assert_eq!(td.prob(ctx, y, 1.0).to_bits(), dd[y as usize].to_bits());
                 }
             }
-            for taieturi in [std::vec![0, 2500], std::vec![0, 1, 2, 3, 700, 701, 2500], std::vec![0, 1250, 2500], std::vec![0, 0, 999, 2500, 2500]] {
-                let fl: std::vec::Vec<std::vec::Vec<u8>> =
-                    taieturi.windows(2).map(|w| felie(&s, w[0], w[1], v, 4).unwrap()).collect();
+            for taieturi in [
+                std::vec![0, 2500],
+                std::vec![0, 1, 2, 3, 700, 701, 2500],
+                std::vec![0, 1250, 2500],
+                std::vec![0, 0, 999, 2500, 2500],
+            ] {
+                let fl: std::vec::Vec<std::vec::Vec<u8>> = taieturi
+                    .windows(2)
+                    .map(|w| felie(&s, w[0], w[1], v, 4).unwrap())
+                    .collect();
                 let mut surse: std::vec::Vec<&[u8]> = fl.iter().map(|x| x.as_slice()).collect();
                 assert_eq!(uneste(&mut surse, t).unwrap(), f);
             }
             for k in 1..4 {
                 let fk = construieste2(&s, v, k, t).unwrap();
                 Tabel2::deschide_verificat(&fk).unwrap();
-                let fl = [felie(&s, 0, 1000, v, k).unwrap(), felie(&s, 1000, 2500, v, k).unwrap()];
+                let fl = [
+                    felie(&s, 0, 1000, v, k).unwrap(),
+                    felie(&s, 1000, 2500, v, k).unwrap(),
+                ];
                 let mut surse: std::vec::Vec<&[u8]> = fl.iter().map(|x| x.as_slice()).collect();
                 assert_eq!(uneste(&mut surse, t).unwrap(), fk);
             }
@@ -650,17 +704,33 @@ mod teste {
     #[test]
     fn v2_stricat_e_refuzat() {
         let s = sir(800, 9, 4);
-        let f = construieste2(&s, 9, 4, Taieri { singur_de_la: 3, primele: 2, trepte: true }).unwrap();
+        let f = construieste2(
+            &s,
+            9,
+            4,
+            Taieri {
+                singur_de_la: 3,
+                primele: 2,
+                trepte: true,
+            },
+        )
+        .unwrap();
         assert!(Tabel2::deschide_verificat(&f).is_ok());
         let mut g = f.clone();
         let o = g.len() - 20;
         g[o] ^= 1;
         assert!(Tabel2::deschide_verificat(&g).is_err());
-        assert_eq!(Tabel2::deschide(&f[..f.len() - 8]).unwrap_err(), Eroare::Lungime);
+        assert_eq!(
+            Tabel2::deschide(&f[..f.len() - 8]).unwrap_err(),
+            Eroare::Lungime
+        );
         let mut h = f.clone();
         h[3] = b'X';
         assert_eq!(Tabel2::deschide(&h).unwrap_err(), Eroare::Semnatura);
-        let fl = [felie(&s, 0, 400, 9, 4).unwrap(), felie(&s, 401, 800, 9, 4).unwrap()];
+        let fl = [
+            felie(&s, 0, 400, 9, 4).unwrap(),
+            felie(&s, 401, 800, 9, 4).unwrap(),
+        ];
         let mut surse: std::vec::Vec<&[u8]> = fl.iter().map(|x| x.as_slice()).collect();
         assert!(uneste(&mut surse, Taieri::NIMIC).is_err());
     }

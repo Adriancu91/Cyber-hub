@@ -12,7 +12,9 @@
 //! Formatul e scris în `../FORMAT.md` (secțiunile v2 și „feliile”). Aceeași formulă f64 ca v1:
 //! fără tăieri, probabilitățile sunt identice la bit cu cele din v1.
 use crate::{sha256, Eroare, KMAX};
+use alloc::collections::BinaryHeap;
 use alloc::vec::Vec;
+use core::cmp::Reverse;
 
 /// Semnătura fișierului v2.
 pub const MAGIC2: &[u8; 8] = b"MEMNUMv2";
@@ -64,7 +66,11 @@ pub struct Taieri {
 
 impl Taieri {
     /// Fără nicio tăiere.
-    pub const NIMIC: Taieri = Taieri { singur_de_la: 0, primele: 0, trepte: false };
+    pub const NIMIC: Taieri = Taieri {
+        singur_de_la: 0,
+        primele: 0,
+        trepte: false,
+    };
     fn steaguri(&self) -> u32 {
         self.singur_de_la | if self.trepte { 8 } else { 0 }
     }
@@ -126,30 +132,44 @@ pub fn cheie_intoarsa(ctx: &[u16]) -> u64 {
     k
 }
 
-#[derive(Default)]
-struct NivelOut {
-    sim: Vec<u16>,
-    start: Vec<u32>,
-    tot: Vec<u32>,
-    fii: Vec<u32>,
-    urm: Vec<u16>,
-    cnt32: Vec<u32>,
-    cnt8: Vec<u8>,
+#[inline]
+fn wr16(o: &mut [u8], p: usize, x: u16) {
+    o[p..p + 2].copy_from_slice(&x.to_le_bytes());
+}
+#[inline]
+fn wr32(o: &mut [u8], p: usize, x: u32) {
+    o[p..p + 4].copy_from_slice(&x.to_le_bytes());
 }
 
-/// Scriitorul v2: primește perechile (cheie întoarsă, următorul, număr) nivel cu nivel, în ordine
-/// strict crescătoare, aplică tăierile și face fișierul. Îl folosesc și `construieste2`, și `uneste`.
+// pozițiile tablourilor unui nivel în fișier
+const O_SIM: usize = 0;
+const O_START: usize = 1;
+const O_TOT: usize = 2;
+const O_FII: usize = 3;
+const O_URM: usize = 4;
+const O_CNT: usize = 5;
+
+/// Scriitorul v2, în **două treceri** peste aceleași perechi (cheie întoarsă, următorul, număr), date
+/// nivel cu nivel, strict crescător: prima trecere doar numără ce rămâne după tăieri; a doua scrie
+/// direct în fișierul de mărime exactă. Memoria: fișierul + cheile păstrate ale nivelului de dinainte.
+/// Îl folosesc și `construieste2`, și `uneste`, deci ies aceiași octeți.
 struct Scriitor {
     v: u32,
     k: usize,
     taieri: Taieri,
     n: u64,
     uni: Vec<u32>,
-    niv: Vec<NivelOut>,
+    faza2: bool,
+    nctx: [usize; KMAX],
+    npair: [usize; KMAX],
+    out: Vec<u8>,
+    off: [[usize; 6]; KMAX],
+    ic: usize,
+    ip: usize,
     prec: Vec<u64>,
     cur: Vec<u64>,
-    copii: Vec<u32>,
     p_prec: usize,
+    fii_pos: usize,
     ord: usize,
     ctx: u64,
     perechi: Vec<(u16, u32)>,
@@ -158,17 +178,37 @@ struct Scriitor {
 
 impl Scriitor {
     fn nou(v: u32, k: usize, taieri: Taieri, uni: Vec<u32>) -> Result<Self, Eroare> {
-        if v == 0 || v > 65536 || k == 0 || k > KMAX || taieri.singur_de_la > KMAX as u32 || uni.len() != v as usize {
+        if v == 0
+            || v > 65536
+            || k == 0
+            || k > KMAX
+            || taieri.singur_de_la > KMAX as u32
+            || uni.len() != v as usize
+        {
             return Err(Eroare::Parametri);
         }
         let n = uni.iter().map(|&x| x as u64).sum();
-        let mut niv = Vec::new();
-        for _ in 0..k {
-            niv.push(NivelOut::default());
-        }
         Ok(Scriitor {
-            v, k, taieri, n, uni, niv, prec: Vec::new(), cur: Vec::new(), copii: Vec::new(), p_prec: 0, ord: 0,
-            ctx: 0, perechi: Vec::new(), ultima: None,
+            v,
+            k,
+            taieri,
+            n,
+            uni,
+            faza2: false,
+            nctx: [0; KMAX],
+            npair: [0; KMAX],
+            out: Vec::new(),
+            off: [[0; 6]; KMAX],
+            ic: 0,
+            ip: 0,
+            prec: Vec::new(),
+            cur: Vec::new(),
+            p_prec: 0,
+            fii_pos: 0,
+            ord: 0,
+            ctx: 0,
+            perechi: Vec::new(),
+            ultima: None,
         })
     }
 
@@ -178,16 +218,26 @@ impl Scriitor {
             return Err(Eroare::Parametri);
         }
         self.ord = ord;
-        self.copii = alloc::vec![0u32; self.prec.len()];
-        self.p_prec = 0;
         self.ultima = None;
-        self.niv[ord - 1].start.push(0);
+        self.ic = 0;
+        self.ip = 0;
+        self.p_prec = 0;
+        self.fii_pos = 0;
         Ok(())
     }
 
     fn pune(&mut self, rk: u64, y: u16, c: u32) -> Result<(), Eroare> {
-        let lim = if self.ord == 4 { u64::MAX } else { (1u64 << (16 * self.ord)) - 1 };
-        if c == 0 || y as u32 >= self.v || rk > lim || (rk & 0xffff) as u32 >= self.v {
+        let lim = if self.ord == 4 {
+            u64::MAX
+        } else {
+            (1u64 << (16 * self.ord)) - 1
+        };
+        if self.ord == 0
+            || c == 0
+            || y as u32 >= self.v
+            || rk > lim
+            || (rk & 0xffff) as u32 >= self.v
+        {
             return Err(Eroare::Structura);
         }
         if let Some(u) = self.ultima {
@@ -210,52 +260,71 @@ impl Scriitor {
         }
         let ord = self.ord;
         let rk = self.ctx;
+        let t = self.taieri;
         let mut p = core::mem::take(&mut self.perechi);
         let tot0: u64 = p.iter().map(|&(_, c)| c as u64).sum();
-        let mut pastrez = !(self.taieri.singur_de_la > 0 && ord as u32 >= self.taieri.singur_de_la && tot0 == 1);
-        let mut idx_par = 0;
-        if pastrez && ord >= 2 {
-            let par = rk >> 16;
-            while self.p_prec < self.prec.len() && self.prec[self.p_prec] < par {
-                self.p_prec += 1;
-            }
-            if self.p_prec < self.prec.len() && self.prec[self.p_prec] == par {
-                idx_par = self.p_prec;
+        let pastrez = !(t.singur_de_la > 0 && ord as u32 >= t.singur_de_la && tot0 == 1);
+        if pastrez && !self.faza2 {
+            let np = if t.primele > 0 {
+                p.len().min(t.primele as usize)
             } else {
-                pastrez = false;
+                p.len()
+            };
+            self.nctx[ord - 1] += 1;
+            self.npair[ord - 1] += np;
+        } else if pastrez {
+            // părintele trebuie să fie păstrat (tăierea „văzut o dată” îl păstrează mereu când păstrează copilul)
+            if ord >= 2 {
+                let par = rk >> 16;
+                while self.p_prec < self.prec.len() && self.prec[self.p_prec] < par {
+                    self.p_prec += 1;
+                }
+                if self.p_prec >= self.prec.len() || self.prec[self.p_prec] != par {
+                    return Err(Eroare::Structura);
+                }
+                let of = self.off[ord - 2][O_FII];
+                while self.fii_pos <= self.p_prec {
+                    wr32(&mut self.out, of + 4 * self.fii_pos, self.ic as u32);
+                    self.fii_pos += 1;
+                }
             }
-        }
-        if pastrez {
-            let t = self.taieri;
             if t.primele > 0 && p.len() > t.primele as usize {
                 // primele k după număr (descrescător), la egalitate simbolul mai mic; apoi înapoi după simbol
                 p.sort_unstable_by(|a, b| b.1.cmp(&a.1).then(a.0.cmp(&b.0)));
                 p.truncate(t.primele as usize);
                 p.sort_unstable_by(|a, b| a.0.cmp(&b.0));
             }
-            let l = &mut self.niv[ord - 1];
+            let o = self.off[ord - 1];
+            if self.ic >= self.nctx[ord - 1] || self.ip + p.len() > self.npair[ord - 1] {
+                return Err(Eroare::Structura);
+            }
             let mut tot: u64 = 0;
             for &(y, c) in &p {
-                l.urm.push(y);
+                wr16(&mut self.out, o[O_URM] + 2 * self.ip, y);
                 if t.trepte {
                     let q = cod_treapta(c);
-                    l.cnt8.push(q);
+                    self.out[o[O_CNT] + self.ip] = q;
                     tot += TREPTE[q as usize] as u64;
                 } else {
-                    l.cnt32.push(c);
+                    wr32(&mut self.out, o[O_CNT] + 4 * self.ip, c);
                     tot += c as u64;
                 }
+                self.ip += 1;
             }
-            if tot > u32::MAX as u64 || l.urm.len() > u32::MAX as usize {
+            if tot > u32::MAX as u64 {
                 return Err(Eroare::Parametri);
             }
-            l.sim.push((rk & 0xffff) as u16);
-            l.start.push(l.urm.len() as u32);
-            l.tot.push(tot as u32);
-            if ord >= 2 {
-                self.copii[idx_par] += 1;
+            wr16(&mut self.out, o[O_SIM] + 2 * self.ic, (rk & 0xffff) as u16);
+            wr32(&mut self.out, o[O_TOT] + 4 * self.ic, tot as u32);
+            wr32(
+                &mut self.out,
+                o[O_START] + 4 * (self.ic + 1),
+                self.ip as u32,
+            );
+            self.ic += 1;
+            if ord < self.k {
+                self.cur.push(rk);
             }
-            self.cur.push(rk);
         }
         p.clear();
         self.perechi = p;
@@ -267,90 +336,95 @@ impl Scriitor {
             return Ok(());
         }
         self.goleste_ctx()?;
-        if self.ord >= 2 {
-            let f = &mut self.niv[self.ord - 2].fii;
-            f.clear();
-            f.push(0);
-            let mut s = 0u32;
-            for &c in &self.copii {
-                s += c;
-                f.push(s);
+        if self.faza2 {
+            let ord = self.ord;
+            if self.ic != self.nctx[ord - 1] || self.ip != self.npair[ord - 1] {
+                return Err(Eroare::Structura);
             }
+            if ord >= 2 {
+                let of = self.off[ord - 2][O_FII];
+                while self.fii_pos <= self.prec.len() {
+                    wr32(&mut self.out, of + 4 * self.fii_pos, self.ic as u32);
+                    self.fii_pos += 1;
+                }
+            }
+            self.prec = core::mem::take(&mut self.cur);
         }
-        self.prec = core::mem::take(&mut self.cur);
         Ok(())
     }
 
-    fn termina(mut self) -> Result<Vec<u8>, Eroare> {
-        // nivelurile neatinse (șir prea scurt) rămân goale, dar cu start = [0]
+    /// Termină prima trecere: socotește pozițiile, face fișierul (zerouri), scrie antetul și `uni`.
+    fn a_doua_trecere(&mut self) -> Result<(), Eroare> {
         while self.ord < self.k {
             let o = self.ord + 1;
             self.incepe_nivel(o)?;
         }
         self.inchide_nivel()?;
         let k = self.k;
-        // fii pentru ultimul nivel nu există; pentru nivelurile < K, dacă nivelul următor n-a avut nimic
-        for ord in 1..k {
-            if self.niv[ord - 1].fii.is_empty() {
-                let n = self.niv[ord - 1].sim.len();
-                self.niv[ord - 1].fii = alloc::vec![0u32; n + 1];
-            }
-        }
-        let mut corp: Vec<u8> = Vec::new();
-        for x in &self.uni {
-            corp.extend_from_slice(&x.to_le_bytes());
-        }
-        corp.resize(pad8(corp.len()), 0);
-        let mut nctx = [0u64; KMAX];
-        let mut npair = [0u64; KMAX];
+        let tr = self.taieri.trepte;
+        let mut p = INCEPUT2 + pad8(4 * self.v as usize);
         for ord in 1..=k {
-            let l = &self.niv[ord - 1];
-            nctx[ord - 1] = l.sim.len() as u64;
-            npair[ord - 1] = l.urm.len() as u64;
-            for x in &l.sim {
-                corp.extend_from_slice(&x.to_le_bytes());
+            let (nc, np) = (self.nctx[ord - 1], self.npair[ord - 1]);
+            if nc > u32::MAX as usize || np > u32::MAX as usize {
+                return Err(Eroare::Parametri);
             }
-            corp.resize(pad8(corp.len()), 0);
-            for x in &l.start {
-                corp.extend_from_slice(&x.to_le_bytes());
-            }
-            corp.resize(pad8(corp.len()), 0);
-            for x in &l.tot {
-                corp.extend_from_slice(&x.to_le_bytes());
-            }
-            corp.resize(pad8(corp.len()), 0);
+            let o = &mut self.off[ord - 1];
+            o[O_SIM] = p;
+            p += pad8(2 * nc);
+            o[O_START] = p;
+            p += pad8(4 * (nc + 1));
+            o[O_TOT] = p;
+            p += pad8(4 * nc);
+            o[O_FII] = p;
             if ord < k {
-                for x in &l.fii {
-                    corp.extend_from_slice(&x.to_le_bytes());
-                }
-                corp.resize(pad8(corp.len()), 0);
+                p += pad8(4 * (nc + 1));
             }
-            for x in &l.urm {
-                corp.extend_from_slice(&x.to_le_bytes());
-            }
-            corp.resize(pad8(corp.len()), 0);
-            if self.taieri.trepte {
-                corp.extend_from_slice(&l.cnt8);
-            } else {
-                for x in &l.cnt32 {
-                    corp.extend_from_slice(&x.to_le_bytes());
-                }
-            }
-            corp.resize(pad8(corp.len()), 0);
+            o[O_URM] = p;
+            p += pad8(2 * np);
+            o[O_CNT] = p;
+            p += pad8(if tr { np } else { 4 * np });
         }
-        let mut out: Vec<u8> = Vec::with_capacity(INCEPUT2 + corp.len());
-        out.extend_from_slice(MAGIC2);
-        for x in [VERSIUNE2, self.v, k as u32, self.taieri.steaguri(), self.taieri.primele, 0] {
-            out.extend_from_slice(&x.to_le_bytes());
+        let mut out = alloc::vec![0u8; p];
+        out[..8].copy_from_slice(MAGIC2);
+        for (i, x) in [
+            VERSIUNE2,
+            self.v,
+            k as u32,
+            self.taieri.steaguri(),
+            self.taieri.primele,
+            0,
+        ]
+        .iter()
+        .enumerate()
+        {
+            wr32(&mut out, 8 + 4 * i, *x);
         }
-        out.extend_from_slice(&self.n.to_le_bytes());
-        for x in nctx.iter().chain(npair.iter()) {
-            out.extend_from_slice(&x.to_le_bytes());
+        out[32..40].copy_from_slice(&self.n.to_le_bytes());
+        for ord in 0..k {
+            out[40 + 8 * ord..48 + 8 * ord].copy_from_slice(&(self.nctx[ord] as u64).to_le_bytes());
+            out[72 + 8 * ord..80 + 8 * ord]
+                .copy_from_slice(&(self.npair[ord] as u64).to_le_bytes());
         }
-        debug_assert_eq!(out.len(), ANTET2);
-        out.extend_from_slice(&sha256(&corp));
-        out.extend_from_slice(&corp);
-        Ok(out)
+        for (y, &x) in self.uni.iter().enumerate() {
+            wr32(&mut out, INCEPUT2 + 4 * y, x);
+        }
+        self.out = out;
+        self.faza2 = true;
+        self.ord = 0;
+        self.prec.clear();
+        self.cur.clear();
+        Ok(())
+    }
+
+    fn termina(mut self) -> Result<Vec<u8>, Eroare> {
+        while self.ord < self.k {
+            let o = self.ord + 1;
+            self.incepe_nivel(o)?;
+        }
+        self.inchide_nivel()?;
+        let h = sha256(&self.out[INCEPUT2..]);
+        self.out[ANTET2..INCEPUT2].copy_from_slice(&h);
+        Ok(self.out)
     }
 }
 
@@ -390,17 +464,22 @@ pub fn construieste2(simb: &[u16], v: u32, k: usize, taieri: Taieri) -> Result<V
     }
     let mut w = Scriitor::nou(v, k, taieri, uni)?;
     let mut p: Vec<u128> = Vec::new();
-    for ord in 1..=k {
-        w.incepe_nivel(ord)?;
-        perechi_nivel(simb, 0, simb.len(), ord, &mut p);
-        let mut i = 0;
-        while i < p.len() {
-            let mut j = i + 1;
-            while j < p.len() && p[j] == p[i] {
-                j += 1;
+    for trecere in 0..2 {
+        if trecere == 1 {
+            w.a_doua_trecere()?;
+        }
+        for ord in 1..=k {
+            w.incepe_nivel(ord)?;
+            perechi_nivel(simb, 0, simb.len(), ord, &mut p);
+            let mut i = 0;
+            while i < p.len() {
+                let mut j = i + 1;
+                while j < p.len() && p[j] == p[i] {
+                    j += 1;
+                }
+                w.pune((p[i] >> 16) as u64, (p[i] & 0xffff) as u16, (j - i) as u32)?;
+                i = j;
             }
-            w.pune((p[i] >> 16) as u64, (p[i] & 0xffff) as u16, (j - i) as u32)?;
-            i = j;
         }
     }
     w.termina()
@@ -409,10 +488,30 @@ pub fn construieste2(simb: &[u16], v: u32, k: usize, taieri: Taieri) -> Result<V
 /// O felie: numărările pentru țintele a … b−1 ale șirului (contextele pot începe înainte de a).
 /// Toate feliile unui șir, la rând (a₀ = 0, bᵢ = aᵢ₊₁, b_ultim = N), unite, dau tabelul întreg.
 pub fn felie(simb: &[u16], a: usize, b: usize, v: u32, k: usize) -> Result<Vec<u8>, Eroare> {
-    verifica_simb(simb, v, k)?;
     if a > b || b > simb.len() {
         return Err(Eroare::Parametri);
     }
+    let i0 = a.saturating_sub(k);
+    felie_la(&simb[i0..b], i0, a, b, v, k)
+}
+
+/// Ca `felie`, dar primește doar bucata șirului de care are nevoie: `bucata` = s[inceput … b−1],
+/// cu `inceput` = max(0, a − K). Așa felia nu cere tot șirul în memorie.
+pub fn felie_la(
+    bucata: &[u16],
+    inceput: usize,
+    a: usize,
+    b: usize,
+    v: u32,
+    k: usize,
+) -> Result<Vec<u8>, Eroare> {
+    verifica_simb(bucata, v, k)?;
+    if a > b || inceput != a.saturating_sub(k) || inceput + bucata.len() != b {
+        return Err(Eroare::Parametri);
+    }
+    let simb = bucata;
+    let (a, b) = (a - inceput, b - inceput);
+    let (a_glob, b_glob) = (a + inceput, b + inceput);
     let mut corp: Vec<u8> = Vec::new();
     let mut uni = alloc::vec![0u32; v as usize];
     for &t in &simb[a..b] {
@@ -445,8 +544,8 @@ pub fn felie(simb: &[u16], a: usize, b: usize, v: u32, k: usize) -> Result<Vec<u
     for x in [1u32, v, k as u32, 0] {
         out.extend_from_slice(&x.to_le_bytes());
     }
-    out.extend_from_slice(&(a as u64).to_le_bytes());
-    out.extend_from_slice(&(b as u64).to_le_bytes());
+    out.extend_from_slice(&(a_glob as u64).to_le_bytes());
+    out.extend_from_slice(&(b_glob as u64).to_le_bytes());
     for x in &nrec {
         out.extend_from_slice(&x.to_le_bytes());
     }
@@ -512,8 +611,9 @@ impl Cursor {
     }
 }
 
-/// Unește feliile (date la rând) într-un fișier v2, cu tăierile cerute. Memoria folosită:
-/// fișierul rezultat + cheile nivelului de dinainte + câte un tampon mic pe felie (nu feliile întregi).
+/// Unește feliile (date la rând) într-un fișier v2, cu tăierile cerute. Citește feliile de două ori
+/// (prima trecere numără, a doua scrie). Memoria folosită: fișierul rezultat + cheile păstrate ale
+/// nivelului de dinainte + câte un tampon mic pe felie (nu feliile întregi).
 /// Nu verifică SHA-256 al feliilor (ar cere citirea lor de două ori); verifică ordinea și antetele.
 pub fn uneste<S: Sursa>(felii: &mut [S], taieri: Taieri) -> Result<Vec<u8>, Eroare> {
     if felii.is_empty() {
@@ -562,7 +662,9 @@ pub fn uneste<S: Sursa>(felii: &mut [S], taieri: Taieri) -> Result<Vec<u8>, Eroa
     for s in felii.iter_mut() {
         s.citeste(INCEPUT_FELIE as u64, &mut bu)?;
         for y in 0..v as usize {
-            uni[y] = uni[y].checked_add(rd32(&bu, 4 * y)).ok_or(Eroare::Parametri)?;
+            uni[y] = uni[y]
+                .checked_add(rd32(&bu, 4 * y))
+                .ok_or(Eroare::Parametri)?;
         }
     }
     let n: u64 = uni.iter().map(|&x| x as u64).sum();
@@ -571,51 +673,57 @@ pub fn uneste<S: Sursa>(felii: &mut [S], taieri: Taieri) -> Result<Vec<u8>, Eroa
     }
     let mut w = Scriitor::nou(v, k, taieri, uni)?;
     let baza = (INCEPUT_FELIE + pad8(4 * v as usize)) as u64;
-    let mut inceput: Vec<u64> = alloc::vec![baza; felii.len()];
-    for ord in 1..=k {
-        w.incepe_nivel(ord)?;
-        let mut cur: Vec<Cursor> = Vec::new();
-        for j in 0..felii.len() {
-            cur.push(Cursor { poz: inceput[j], ramase: ante[j][ord - 1], buf: Vec::new(), i: 0, n: 0 });
-            inceput[j] += ante[j][ord - 1] * REC as u64;
+    for trecere in 0..2 {
+        if trecere == 1 {
+            w.a_doua_trecere()?;
         }
-        let mut cap: Vec<Option<(u64, u16, u32)>> = Vec::new();
-        for (j, c) in cur.iter_mut().enumerate() {
-            cap.push(c.cap(&mut felii[j])?);
-        }
-        loop {
-            // cea mai mică pereche dintre capetele feliilor; numerele egale se adună
-            let mut min: Option<(u64, u16)> = None;
-            for x in cap.iter().flatten() {
-                let p = (x.0, x.1);
-                if min.map_or(true, |m| p < m) {
-                    min = Some(p);
+        let mut inceput: Vec<u64> = alloc::vec![baza; felii.len()];
+        for ord in 1..=k {
+            w.incepe_nivel(ord)?;
+            let mut cur: Vec<Cursor> = Vec::new();
+            for j in 0..felii.len() {
+                cur.push(Cursor {
+                    poz: inceput[j],
+                    ramase: ante[j][ord - 1],
+                    buf: Vec::new(),
+                    i: 0,
+                    n: 0,
+                });
+                inceput[j] += ante[j][ord - 1] * REC as u64;
+            }
+            // grămada (heap) capetelor feliilor: cea mai mică pereche iese prima; cele egale se adună
+            let mut gr: BinaryHeap<Reverse<(u64, u16, usize, u32)>> = BinaryHeap::new();
+            for (j, c) in cur.iter_mut().enumerate() {
+                if let Some(x) = c.cap(&mut felii[j])? {
+                    gr.push(Reverse((x.0, x.1, j, x.2)));
                 }
             }
-            let m = match min {
-                None => break,
-                Some(m) => m,
-            };
-            let mut s: u64 = 0;
-            for j in 0..cur.len() {
-                if let Some(x) = cap[j] {
-                    if (x.0, x.1) == m {
-                        s += x.2 as u64;
-                        cur[j].i += 1;
-                        let urm = cur[j].cap(&mut felii[j])?;
-                        if let Some(u) = urm {
-                            if (u.0, u.1) <= m {
-                                return Err(Eroare::Structura);
-                            }
+            while let Some(Reverse((rk, y, j0, c0))) = gr.pop() {
+                let m = (rk, y);
+                let mut s: u64 = c0 as u64;
+                let mut j = j0;
+                loop {
+                    cur[j].i += 1;
+                    if let Some(u) = cur[j].cap(&mut felii[j])? {
+                        if (u.0, u.1) <= m {
+                            return Err(Eroare::Structura);
                         }
-                        cap[j] = urm;
+                        gr.push(Reverse((u.0, u.1, j, u.2)));
+                    }
+                    match gr.peek() {
+                        Some(Reverse((r2, y2, j2, c2))) if (*r2, *y2) == m => {
+                            s += *c2 as u64;
+                            j = *j2;
+                            gr.pop();
+                        }
+                        _ => break,
                     }
                 }
+                if s > u32::MAX as u64 {
+                    return Err(Eroare::Parametri);
+                }
+                w.pune(m.0, m.1, s as u32)?;
             }
-            if s > u32::MAX as u64 {
-                return Err(Eroare::Parametri);
-            }
-            w.pune(m.0, m.1, s as u32)?;
         }
     }
     w.termina()
@@ -655,10 +763,21 @@ impl<'a> Tabel2<'a> {
         let st = rd32(d, 20);
         let primele = rd32(d, 24);
         let n = rd64(d, 32);
-        if v == 0 || v > 65536 || k == 0 || k > KMAX || rd32(d, 28) != 0 || (st & !15) != 0 || (st & 7) > KMAX as u32 {
+        if v == 0
+            || v > 65536
+            || k == 0
+            || k > KMAX
+            || rd32(d, 28) != 0
+            || (st & !15) != 0
+            || (st & 7) > KMAX as u32
+        {
             return Err(Eroare::Structura);
         }
-        let taieri = Taieri { singur_de_la: st & 7, primele, trepte: st & 8 != 0 };
+        let taieri = Taieri {
+            singur_de_la: st & 7,
+            primele,
+            trepte: st & 8 != 0,
+        };
         let mut niv = [Nivel2::default(); KMAX];
         let mut p = INCEPUT2 + pad8(4 * v);
         for ord in 0..KMAX {
@@ -697,7 +816,15 @@ impl<'a> Tabel2<'a> {
         if p != d.len() {
             return Err(Eroare::Lungime);
         }
-        let t = Tabel2 { d, v, k, n, trepte: taieri.trepte, taieri, niv };
+        let t = Tabel2 {
+            d,
+            v,
+            k,
+            n,
+            trepte: taieri.trepte,
+            taieri,
+            niv,
+        };
         t.verifica_structura()?;
         Ok(t)
     }
@@ -740,7 +867,10 @@ impl<'a> Tabel2<'a> {
                     return Err(Eroare::Structura);
                 }
                 for j in 0..pl.nctx {
-                    let (a, b) = (rd32(d, pl.fii + 4 * j) as usize, rd32(d, pl.fii + 4 * j + 4) as usize);
+                    let (a, b) = (
+                        rd32(d, pl.fii + 4 * j) as usize,
+                        rd32(d, pl.fii + 4 * j + 4) as usize,
+                    );
                     if a > b || b > l.nctx {
                         return Err(Eroare::Structura);
                     }
@@ -753,7 +883,10 @@ impl<'a> Tabel2<'a> {
                 }
             }
             for j in 0..l.nctx {
-                let (a, b) = (rd32(d, l.start + 4 * j) as usize, rd32(d, l.start + 4 * j + 4) as usize);
+                let (a, b) = (
+                    rd32(d, l.start + 4 * j) as usize,
+                    rd32(d, l.start + 4 * j + 4) as usize,
+                );
                 if a >= b || b > np {
                     return Err(Eroare::Structura);
                 }
@@ -807,7 +940,10 @@ impl<'a> Tabel2<'a> {
     }
     /// Câte contexte și câte perechi are nivelul `ord` (1 … K).
     pub fn marime_nivel(&self, ord: usize) -> (u64, u64) {
-        (rd64(self.d, 40 + 8 * (ord - 1)), rd64(self.d, 72 + 8 * (ord - 1)))
+        (
+            rd64(self.d, 40 + 8 * (ord - 1)),
+            rd64(self.d, 72 + 8 * (ord - 1)),
+        )
     }
 
     /// Caută copilul cu simbolul `x` între copiii a … b−1 de la nivelul `ord` (0-bazat).
@@ -915,13 +1051,21 @@ impl<'a> Tabel2<'a> {
             let b = rd32(d, l.start + 4 * j + 4) as usize;
             let tt = rd32(d, l.tot + 4 * j) as f64 + alfa;
             let mut ui = a;
-            let mut uy = if a < b { rd16(d, l.urm + 2 * a) as usize } else { usize::MAX };
+            let mut uy = if a < b {
+                rd16(d, l.urm + 2 * a) as usize
+            } else {
+                usize::MAX
+            };
             for (y, o) in out.iter_mut().enumerate() {
                 if y == uy {
                     let c = self.cnt_la(l, ui) as f64;
                     *o = (c + alfa * *o) / tt;
                     ui += 1;
-                    uy = if ui < b { rd16(d, l.urm + 2 * ui) as usize } else { usize::MAX };
+                    uy = if ui < b {
+                        rd16(d, l.urm + 2 * ui) as usize
+                    } else {
+                        usize::MAX
+                    };
                 } else {
                     *o = (alfa * *o) / tt;
                 }

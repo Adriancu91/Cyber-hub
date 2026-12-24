@@ -8,7 +8,7 @@
 //!   unealta felii <simb.bin> <V> <K> <n_max> <marime_felie> <dosar>   (scrie feliile pe disc)
 //!   unealta uneste <taieri> <iesire.tab> <felie>...                    (le unește citind din fișiere)
 use numarari::v2::Sursa;
-use numarari::{construieste, construieste2, felie, uneste, Tabel, Tabel2, Taieri};
+use numarari::{construieste, construieste2, uneste, Tabel, Tabel2, Taieri};
 use std::io::{Read, Seek, SeekFrom};
 
 fn taieri(s: &str) -> Taieri {
@@ -31,7 +31,13 @@ fn varf_mb() -> f64 {
     let s = std::fs::read_to_string("/proc/self/status").unwrap_or_default();
     for l in s.lines() {
         if let Some(r) = l.strip_prefix("VmHWM:") {
-            return r.trim().trim_end_matches("kB").trim().parse::<f64>().unwrap_or(0.0) / 1024.0;
+            return r
+                .trim()
+                .trim_end_matches("kB")
+                .trim()
+                .parse::<f64>()
+                .unwrap_or(0.0)
+                / 1024.0;
         }
     }
     0.0
@@ -40,8 +46,12 @@ fn varf_mb() -> f64 {
 struct Fisier(std::fs::File, u64);
 impl Sursa for Fisier {
     fn citeste(&mut self, poz: u64, buf: &mut [u8]) -> Result<(), numarari::Eroare> {
-        self.0.seek(SeekFrom::Start(poz)).map_err(|_| numarari::Eroare::Lungime)?;
-        self.0.read_exact(buf).map_err(|_| numarari::Eroare::Lungime)
+        self.0
+            .seek(SeekFrom::Start(poz))
+            .map_err(|_| numarari::Eroare::Lungime)?;
+        self.0
+            .read_exact(buf)
+            .map_err(|_| numarari::Eroare::Lungime)
     }
     fn lungime(&mut self) -> u64 {
         self.1
@@ -51,7 +61,9 @@ use std::time::Instant;
 
 fn citeste_simb(cale: &str) -> Vec<u16> {
     let b = std::fs::read(cale).expect("citire");
-    b.chunks_exact(2).map(|c| u16::from_le_bytes([c[0], c[1]])).collect()
+    b.chunks_exact(2)
+        .map(|c| u16::from_le_bytes([c[0], c[1]]))
+        .collect()
 }
 
 fn scrie_f64(cale: &str, v: &[f64]) {
@@ -110,22 +122,39 @@ fn main() {
             println!("{}", info2(&f, s.len(), dt, varf_mb()));
         }
         "felii" => {
-            let s = citeste_simb(&a[2]);
+            // citește din fișier doar bucata fiecărei felii (plus cel mult K simboluri dinainte)
+            let mut fis = std::fs::File::open(&a[2]).unwrap();
+            let n_fis = (fis.metadata().unwrap().len() / 2) as usize;
             let v: u32 = a[3].parse().unwrap();
             let k: usize = a[4].parse().unwrap();
-            let n: usize = a[5].parse::<usize>().unwrap().min(s.len());
+            let n: usize = a[5].parse::<usize>().unwrap().min(n_fis);
             let m: usize = a[6].parse().unwrap();
             let t0 = Instant::now();
             let (mut i, mut j, mut oct) = (0usize, 0usize, 0usize);
             while i < n || (n == 0 && j == 0) {
                 let b = (i + m).min(n);
-                let f = felie(&s[..n], i, b, v, k).expect("felie");
+                let i0 = i.saturating_sub(k);
+                let mut buf = vec![0u8; 2 * (b - i0)];
+                fis.seek(SeekFrom::Start(2 * i0 as u64)).unwrap();
+                fis.read_exact(&mut buf).unwrap();
+                let buc: Vec<u16> = buf
+                    .chunks_exact(2)
+                    .map(|c| u16::from_le_bytes([c[0], c[1]]))
+                    .collect();
+                drop(buf);
+                let f = numarari::v2::felie_la(&buc, i0, i, b, v, k).expect("felie");
                 oct += f.len();
                 std::fs::write(format!("{}/felie-{:05}.fel", a[7], j), &f).unwrap();
                 i = b;
                 j += 1;
             }
-            println!("{{\"felii\":{},\"octeti_felii\":{},\"secunde\":{:.3},\"varf_mb\":{:.1}}}", j, oct, t0.elapsed().as_secs_f64(), varf_mb());
+            println!(
+                "{{\"felii\":{},\"octeti_felii\":{},\"secunde\":{:.3},\"varf_mb\":{:.1}}}",
+                j,
+                oct,
+                t0.elapsed().as_secs_f64(),
+                varf_mb()
+            );
         }
         "uneste" => {
             let t = taieri(&a[2]);
@@ -149,7 +178,9 @@ fn main() {
             let t = Tabel2::deschide_verificat(&f).unwrap();
             let q = citeste_simb(&a[3]);
             let alfa: f64 = a[4].parse().unwrap();
-            let p: Vec<f64> = (0..q.len()).map(|i| t.prob(ctx(&q, i, t.k()), q[i], alfa)).collect();
+            let p: Vec<f64> = (0..q.len())
+                .map(|i| t.prob(ctx(&q, i, t.k()), q[i], alfa))
+                .collect();
             scrie_f64(&a[5], &p);
         }
         "prob_fer2" => {
@@ -219,7 +250,9 @@ fn main() {
             let t = Tabel::deschide_verificat(&f).unwrap();
             let q = citeste_simb(&a[3]);
             let alfa: f64 = a[4].parse().unwrap();
-            let p: Vec<f64> = (0..q.len()).map(|i| t.prob(ctx(&q, i, t.k()), q[i], alfa)).collect();
+            let p: Vec<f64> = (0..q.len())
+                .map(|i| t.prob(ctx(&q, i, t.k()), q[i], alfa))
+                .collect();
             scrie_f64(&a[5], &p);
         }
         "prob_fer" => {

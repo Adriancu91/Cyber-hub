@@ -1,1 +1,2 @@
 - 2026-12-24 08:21–11:02: pașii 1–4 făcuți. Crate-ul numarari (identic la bit cu oracolul), SIM-M1: la 16.384 câștigul T1 rămâne (−9,35 %), generarea pierde 0–4 % viteză, numărări + vecini se suprapun.
+- 2026-12-24 11:22–12:18: SIM-T (a–f) făcut. Formatul v2 tăiat + felii (identic cu oracolul); a34 + b = 8,53 o./simbol cu 96 % din câștig (pragul 8: nu încape, la limită); a234 + b 7,29 o. / 93 %; unirea pe felii ține ≈ tabelul în RAM.
