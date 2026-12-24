@@ -1,1 +1,1 @@
-ocupat · început 2026-12-24 23:35 · sarcina: HOTARARI (Î30, Î31, M3); rețetele de programare SICP și Go (după Î31) · estimat gata: 01:15
+liber · terminat 2026-12-24 23:59 · următorul pas: Reference desk după Î30 (F10–F13); Python și PostgreSQL; apoi B8
