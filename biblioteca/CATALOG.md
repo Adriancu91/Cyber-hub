@@ -126,3 +126,71 @@ vine doar din Wikipedia și din cele 34 de pagini de Wikimanuale.
 6. **Tatoeba, MASSIVE, ARC** — deja la `examene`; nu se aduc a doua oară.
 7. **Treptele 4–5:** întâi ce vine fără nicio aducere (Wikipedia pe domenii, Wikimanuale, GSM8K / ARC / Cookbook de la
    `examene`); apoi **forall x** (o carte, CC BY 4.0 limpede); **OpenStax** doar după răspunsul la Î7.
+
+## Treptele 9–12 (tura a doua, 24 dec 17:40–18:10; fiecare pagină de licență deschisă de mine azi, adresa în coloană)
+
+**Golul mare, spus de la început:** la treptele 9–12 n-am găsit **în română** nicio carte-manual sau culegere cu licență
+liberă (drept, economie, medicină, inginerie). În română vin doar: Wikipedia pe domenii (B2), textele vechi din Wikisource
+(B3), legile (B4, site-ul nu răspunde) și actele UE traduse oficial (9.2, Î9). Restul e în engleză.
+
+### Treapta 9 — Societate, drept și bani
+| # | sursa | ce e | fel | limba | licența (citită 24 dec) | mărimea | forma, regulile site-ului | model / traducere? | starea |
+|---|---|---|---|---|---|---|---|---|---|
+| 9.1 | **Legislația României**, `legislatie.just.ro` | legi, coduri, hotărâri | a | ro | textele oficiale nu au drept de autor (art. 9, Legea 8/1996) — **DE RECITIT**: legea n-am putut-o deschide azi | nemăsurat | `robots.txt` se citește (200); paginile cu acte răspund **520** (eroare de server) azi | nu | pasul B4; fără aducere până nu confirmă centrul |
+| 9.2 | **EUR-Lex, actele UE în română** (tratate, regulamente, directive, hotărâri ale Curții) | drept european | a | ro (și toate limbile UE) | „Unless otherwise specified, you can re-use the legal documents published in EUR-Lex for commercial or non-commercial purposes” — politica Comisiei, Decizia 2011/833/UE; excepții scrise în document (de ex. standardele contabile internaționale) (`eur-lex.europa.eu/content/legal-notice/legal-notice.html`) | nemăsurat (foarte mare) | `robots.txt`: `Crawl-delay: 10`, interzise căile `/legal-content/RO/TXT/DOC/` ș.a.; forma de aducere în masă — **DE RECITIT** | **textul românesc e o traducere** (oficială, a UE); dacă la traducere s-au folosit programe de traducere automată, pagina nu spune → **Î9** | de verificat |
+| 9.3 | **DGT-Acquis** (Centrul Comun de Cercetare al UE) | aceleași acte, aliniate frază cu frază, în 24 de limbi | a | ro + en | reutilizare gratuită după Decizia 2011/833/UE; cere: adresa sursei, data ultimei actualizări și mențiunea că datele sunt ale Comisiei; programul însoțitor e EUPL (`joint-research-centre.ec.europa.eu/language-technology-resources/dgt-acquis_en`) | **DE RECITIT** | arhive pe limbă | ca la 9.2 (Î9) | de verificat |
+| 9.4 | **Wikipedia RO**: drept, economie, filosofie, psihologie, politică | explicații | a | ro | ca la 3.1 | parte din 3.1 | pe TUF | — | prin B2; politica și religia = punctul 3 (SEMN `DELICAT`) |
+| 9.5 | **Wikisource RO**: filosofie și eseistică românească veche | texte în domeniul public | a | ro | ca la 1.1; fiecare autor mort de peste 70 de ani (`HOTARARI.md` Î1) | parte din 1.1 | — | nu | prin B3 |
+| 9.6 | **Project Gutenberg EN**: filosofie, economie, istorie clasică | cărți vechi (și traduceri vechi) | a | en | ca la 1.7; în România se verifică autorul **și traducătorul** (70 de ani) | nemăsurat | ca la 1.7 (oglindă sau `wget -w 2`) | nu | de verificat |
+| 9.7 | **Wikipedia EN, „Reference desk”** (arhivele: Humanities, Language, Miscellaneous; Science, Mathematics, Computing la treptele 6, 4, 8) | **întrebări puse de oameni, răspunse de voluntari**, pe toate subiectele, de peste 20 de ani | **b, d** | en | CC BY-SA 4.0 + GFDL (`dumps.wikimedia.org/legal.html`); pagina `en.wikipedia.org/wiki/Wikipedia:Reference_desk` (citită azi) scrie că **sfaturile medicale și juridice sunt interzise** acolo | arhiva întreagă `enwiki-20261201-pages-articles` = 26.008.885.529 o. (SCRIS DE SURSĂ, recombinată); arhivele biroului sunt o parte mică (nemăsurată) | spațiul „Wikipedia:” (pagini ale proiectului, incluse în „pages-articles”, scrie pe server); se pot lua doar paginile lor din arhiva „multistream”, după index, fără toată arhiva (de încercat) | nu | **răspunsul meu la Î6** (alt Q&A liber, fără condiția Stack Exchange); semnături și nume → aceleași condiții ca Î2 → **Î10** |
+| 9.8 | **OpenStax**: Principles of Economics, Introduction to Business, Principles of Management / Accounting, Psychology 2e, Introduction to Sociology | manuale | a, c | en | ca la 4.3 (azi NC) — **DE RECITIT** depozit cu depozit | nemăsurat | — | nu | doar catalogat (Î7, hotărăște Adrian) |
+
+### Treapta 10 — Meserii și tehnică
+| # | sursa | ce e | fel | limba | licența (citită 24 dec) | mărimea | forma, regulile site-ului | model / traducere? | starea |
+|---|---|---|---|---|---|---|---|---|---|
+| 10.1 | **MedlinePlus** (Biblioteca Națională de Medicină a SUA) — **doar părțile în domeniul public** | rezumatele paginilor de boli și sănătate, analizele medicale, paginile de genetică, rețetele sănătoase | a | en (+ es) | domeniu public: rezumatele „health topic”, analizele, genetica, rețetele, tutorialele; cere mențiunea „Source: MedlinePlus, National Library of Medicine”. **Cu drepturi (nu se iau):** enciclopedia A.D.A.M., fișele de medicamente ASHP, plantele și suplimentele, imaginile (`medlineplus.gov/about/using/usingcontent/`) | nemăsurat | site-ul oferă fișiere XML zilnice (`medlineplus.gov/xml.html`), **dar `robots.txt` scrie `Disallow: /xml/`** → **Î11** | nu (scrise de oameni ai bibliotecii) | de verificat; medicină = punctul 3 |
+| 10.2 | **Manualele FAA** (aviația SUA: aerodinamică, motoare, meteorologie, instrumente) | manuale tehnice lungi, cu desene | a, c | en | lucrări ale guvernului SUA (în SUA fără drept de autor, prin lege) — **DE RECITIT**: pagina `faa.gov/…/handbooks_manuals/aviation/phak` (deschisă azi) **nu scrie nimic despre drepturi** | nemăsurat | PDF | nu | de verificat (cere citirea PDF-urilor) |
+| 10.3 | **Wikibooks EN**: inginerie, electronică, auto, medicină, gătit | manuale „cum se face” | a, c | en | ca la 2.5 | parte din 2.5 | — | nu | prin 2.5 |
+| 10.4 | **Wikipedia RO**: medicină, inginerie, agricultură, transport | explicații | a | ro | ca la 3.1 | parte din 3.1 | pe TUF | — | prin B2 (medicina: punctele 3 și 4) |
+| 10.5 | **OpenStax**: Anatomy and Physiology 2e, Microbiology, Nutrition, Chemistry, University Physics | manuale | a, c | en | ca la 6.1 (azi NC) | nemăsurat | — | nu | doar catalogat (Î7) |
+| 10.6 | **PubMed Central, „Open Access Subset”**, doar articolele **CC BY / CC0** | articole de medicină și biologie | a | en | „License terms vary”: licența se citește la fiecare articol; aducerea automată **doar** prin PMC Cloud Service, OAI-PMH, E-Utilities sau BioC API — orice altă aducere în masă e interzisă (`pmc.ncbi.nlm.nih.gov/tools/openftlist/`) | foarte mare (nemăsurat) | XML; doar prin serviciile numite | articolele noi pot avea text scris cu ajutorul unui model → **Î12** | de verificat (treapta 12 mai mult decât 10) |
+
+### Treapta 11 — Cultură și creație
+| # | sursa | ce e | fel | limba | licența (citită 24 dec) | mărimea | starea |
+|---|---|---|---|---|---|---|---|
+| 11.1 | **Wikisource RO** (1.1): literatură, poezie, teatru, folclor | texte în domeniul public | a | ro | ca la 1.1 | parte din 1.1 | prin B3; ortografia veche rămâne cum e (Î1) |
+| 11.2 | **Project Gutenberg EN** (1.7, 9.6): literatura universală veche | romane, poezie, teatru | a | en | ca la 1.7; verificat autorul și traducătorul (70 de ani) | **DE RECITIT** (numărul de cărți nu l-am citit azi) | de verificat |
+| 11.3 | **Wikisource EN** (7.1) | cărți vechi, documente istorice | a | en | ca la 7.1 | 3.453.940.263 o. comprimat (SCRIS DE SURSĂ) — peste 5 GB desfăcut: punctul 7 | de verificat |
+| 11.4 | **UD Nonstandard** (1.6): texte românești vechi (1648–1743) și balade | propoziții adnotate | a | ro | CC BY-SA 4.0 (recitit azi) | ca la 1.6 | de verificat |
+| 11.5 | **Wikimanuale RO „Șah”** (1.4) și **Wikibooks EN „Chess”** (2.5) | jocuri, explicații | a, c | ro, en | ca la 1.4, 2.5 | 19 pagini RO (MĂSURAT în prima tură) | prin 1.4, 2.5 |
+
+### Treapta 12 — Vârful
+| # | sursa | ce e | fel | limba | licența (citită 24 dec) | mărimea | forma, regulile site-ului | model / traducere? | starea |
+|---|---|---|---|---|---|---|---|---|---|
+| 12.1 | **Wikipedia EN**, `enwiki-20261201` | enciclopedia întreagă | a | en | CC BY-SA 4.0 + GFDL | 26.008.885.529 o. comprimat (SCRIS DE SURSĂ) | XML bz2; aceleași reguli ca la Wikimedia | puțin (articole de roboți) | de verificat; **peste 5 GB** → aprobarea centrului (punctul 7), după ce româna e pe rafturi |
+| 12.2 | **arXiv**, doar lucrările **CC BY 4.0 / CC BY-SA 4.0 / CC0** | lucrări de cercetare: matematică, fizică, informatică | a, c | en | licența e **a fiecărei versiuni** și „irevocabilă”; există și licențe NC / ND și licența proprie arXiv (care nu lasă reutilizarea) — acelea nu se iau (`info.arxiv.org/help/license/index.html`); aducerea în masă: AWS sau Kaggle, cu condițiile API și ale licențelor; pentru proiecte comerciale nu se cere acord scris (`info.arxiv.org/help/bulk_data/index.html`) | foarte mare (nemăsurat) | sursele LaTeX sau PDF | lucrările din ultimii ani pot avea text scris cu ajutorul unui model → **Î12** | de verificat |
+| 12.3 | **PubMed Central** (10.6) | — | — | — | — | — | — | Î12 | vezi 10.6 |
+| 12.4 | **Python PEP-urile** (propunerile de schimbare ale limbajului Python) | documente de proiectare: motivul, varianta aleasă, obiecțiile și răspunsurile | a, **d** | en | PEP 1 (`peps.python.org/pep-0001/`, citit azi) cere ca fiecare PEP să fie pus „în domeniul public sau sub CC0-1.0-Universal”; **regula rețetei: se ia doar PEP-ul al cărui paragraf „Copyright” scrie asta** | nemăsurat | depozitul `python/peps` (fișiere `.rst`) | nu | de verificat (folosește și la treapta 8) |
+
+### Ce am căutat la Î6 (alte arhive de întrebări și răspunsuri, fără condiția Stack Exchange)
+- **Găsit:** arhivele „Reference desk” ale Wikipediei EN (9.7) — întrebări de oameni, răspunsuri de oameni, pe toate
+  domeniile (treptele 2, 4, 6, 8), aceeași licență ca Wikipedia, fără nicio condiție împotriva antrenării pe pagina de
+  licență a arhivelor. Datele despre oameni (semnături) cer aceleași condiții ca discuțiile (Î10).
+- **În română** rămân Oracolul Wikipediei (2.1, deja pe TUF) și discuțiile articolelor (2.2).
+- **Nu merg:** propunerile Rust (RFC) — licența „e încă în curs de stabilire” (`NU-SE-POATE.md`); ProofWiki, Stack
+  Exchange (deja respinse).
+
+## Ordinea pentru treptele 6–12 și ce se citește cuvânt cu cuvânt (`CITITOR.md`)
+1. **Tot ce vine din arhive deja pe TUF** (Wikipedia RO pe domenii, B2): citit întreg de cititori după ce cititorii termină
+   firele și Wikipedia nouă; felii **întâi pe rafturile mici** (medicină, drept), apoi pe cele mari.
+2. **Wikisource RO** (B3) — citit întreg (e literatură: fiecare text e lung, dar curat; sar cititorii doar peste
+   tabelele de cuprins, scoase prin program înainte).
+3. **Legile** (B4) și **actele UE în română** (9.2, 9.3), după Î9 — citite doar pe probă (sunt foarte multe și foarte
+   asemănătoare între ele; probă de 30 pe fiecare fel de act).
+4. **Reference desk EN** (9.7), după Î10 — citit întreg (firele sunt scurte și au cele mai multe date despre oameni).
+5. **Simple English Wikipedia, Wikivoyage EN, Wikibooks EN** (3.2, 2.4, 2.5) — pe probă la început (30 pe carte sau pe
+   raft), întreg doar raftul care intră într-un set.
+6. **PEP-urile** (12.4), **MDN**, **Rust Book** (8.1, 8.2) — mici, citite întreg.
+7. **MedlinePlus** (10.1), după Î11 — citit întreg (e medicină: fiecare sfat greșit sau vechi trebuie prins).
+8. **Wikipedia EN, Wikisource EN, arXiv, PubMed Central** (12.1, 11.3, 12.2, 10.6) — ultimele: peste 5 GB, licență pe
+   articol (arXiv, PMC) și Î12; citite doar pe probă.
