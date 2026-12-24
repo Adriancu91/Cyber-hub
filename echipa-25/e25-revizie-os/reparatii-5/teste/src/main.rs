@@ -120,6 +120,34 @@ fn pk2(f: fn(&str) -> String) -> bool {
     ok && f("0123456789abcdef") == "reteta 0123456789ab…"
 }
 
+// DS-1: `goes_to_the_hub` of `user/src/bin/desface.rs` (legare `desfacere`), copied as it is today and as repaired.
+// The kernel resolves `.` and `..` (`kernel/src/fs/vfs.rs`, `components`): these paths all end in `/usb/raport` or `/disk/raport`.
+fn ds1_today(dir: &str) -> bool {
+    let mut parts = dir.split('/').filter(|p| !p.is_empty()).skip(1);
+    parts.next().is_some_and(|p| p.eq_ignore_ascii_case("raport"))
+}
+
+fn ds1_fixed(dir: &str) -> bool {
+    let mut parts: Vec<&str> = Vec::new();
+    for p in dir.split('/') {
+        match p {
+            "" | "." => {}
+            ".." => {
+                parts.pop();
+            }
+            p => parts.push(p),
+        }
+    }
+    parts.get(1).is_some_and(|p| p.eq_ignore_ascii_case("raport"))
+}
+
+/// True when every path that the kernel opens inside a report folder is refused, and the ordinary ones are not.
+fn ds1(f: fn(&str) -> bool) -> bool {
+    let hub = ["/usb/raport", "/disk/raport/x", "/usb/RAPORT", "/usb//raport", "/usb/./raport", "/usb/x/../raport", "/disk/examene/../raport/iesire"];
+    let ok = ["/disk/iesire", "/usb/desfacute", "/disk/examene/raport", "/usb/raport/../desfacute"];
+    hub.iter().all(|d| f(d)) && ok.iter().all(|d| !f(d))
+}
+
 fn main() {
     let mut all = true;
     let mut line = |name: &str, today: bool, fixed: bool| {
@@ -131,6 +159,7 @@ fn main() {
     line("EC1-1", ec1_1(false), ec1_1(true));
     line("EC1-2", ec1_2(false), ec1_2(true));
     line("PK-2", pk2(pk2_today), pk2(pk2_fixed));
+    line("DS-1", ds1(ds1_today), ds1(ds1_fixed));
     println!("{}", if all { "TOATE TREC: azi pica, reparat merge" } else { "CEVA NU E CA IN PREDICTIE" });
     std::process::exit(if all { 0 } else { 1 });
 }

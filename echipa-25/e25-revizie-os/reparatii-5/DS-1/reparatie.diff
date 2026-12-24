@@ -1,0 +1,28 @@
+diff --git a/user/src/bin/desface.rs b/user/src/bin/desface.rs
+index c52f4836..f87014d5 100644
+--- a/user/src/bin/desface.rs
++++ b/user/src/bin/desface.rs
+@@ -150,10 +150,20 @@ fn exam_error(e: Eroare) -> (i64, String) {
+     (3, without_text(e))
+ }
+ 
+-/// The folder where automatic reports are taken from and sent to the public hub.
++/// The folder where automatic reports are taken from and sent to the public hub. The kernel resolves `.` and `..`
++/// (`fs::vfs::components`), so they are resolved here too: `/usb/./raport` is `/usb/raport`.
+ fn goes_to_the_hub(dir: &str) -> bool {
+-    let mut parts = dir.split('/').filter(|p| !p.is_empty()).skip(1);
+-    parts.next().is_some_and(|p| p.eq_ignore_ascii_case("raport"))
++    let mut parts: Vec<&str> = Vec::new();
++    for p in dir.split('/') {
++        match p {
++            "" | "." => {}
++            ".." => {
++                parts.pop();
++            }
++            p => parts.push(p),
++        }
++    }
++    parts.get(1).is_some_and(|p| p.eq_ignore_ascii_case("raport"))
+ }
+ 
+ fn run(exam: &str, dir: &str, out_dir: &str, texts: Option<&str>) -> R<()> {

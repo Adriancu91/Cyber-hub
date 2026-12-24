@@ -60,3 +60,6 @@
 - **Runda a cincea, trecerea 4 (24 dec):** citite OS `main` `4022d32b` (P6-602 `ca2d9466`: `kernel/src/drivers/gpu_i14.rs`, `shell/ciclu.rs`,
   `shell/mod.rs`, `drivers/gpu_tur.rs`, `tests/scenarios.txt`; P6-603 `dbf5ae46`: `shell/reluare.rs`; `shell/antrenare_mini.rs`,
   `shell/antrenare_ferestre.rs`), Cyber-GPU `253b531` (`grad_accum.rs`, `model_mare.rs`, `kronos_fast.rs`). `reparatii-5/verificari-602/` e scris de mine.
+- **Runda a cincea, trecerea 5 (24 dec):** citite OS `main` `4022d32b` (`kernel/src/fs/vfs.rs` `components`, `fs/fat32.rs`, `syscall/mod.rs` `sync`,
+  `user/src/heap.rs`, `net/telecomanda.rs`), legările hub `4fee336f7` (`desfacere/legare.diff`: `user/src/bin/desface.rs`, crate-ul
+  `desface_examene`; `intrari`, `schimb`, `pachet/aduce.sh`). `reparatii-5/DS-1/` și testul DS-1 din `reparatii-5/teste/` sunt scrise de mine.

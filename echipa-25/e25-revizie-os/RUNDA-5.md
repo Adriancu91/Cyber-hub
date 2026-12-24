@@ -96,3 +96,16 @@ Fără `--zone-comune` rândul e refuzat cu motivul și la citire, și în nucle
 
 PREDARE → cyber-universe: trecerea 4 de mai sus — R6-1 (scenariul care lipsește, înaintea nopții B); `reparatii-5/verificari-602/`
 (`cargo run --release` = `IESIRE.txt`, toate DA); Z9-1, Z9-2, Z7-3, R4-2, R5-1 se aplică tot curat (`git apply --check` pe `4022d32b`).
+
+## Trecerea 5 — 2026-12-24 13:29–13:34 · OS `main` tot la `4022d32b`
+Predicția: `PREDICTIE-8.md` (4 / 4 DA). Brațul B (L2, L5), K2 / K5, T5: nimic nou în `main`. Z9-1, Z9-2, Z7-3, R4-2, R5-1 se aplică tot curat.
+- **(1) Legări:** `desfacere` (nou), `intrari` + `schimb` aduse la zi, `pachet` cu `aduce.sh` legat de commit → `LEGARI-CITITE.md`, trecerea 5.
+  Toate șase se aplică și se compilează pe `4022d32b`. **PK-1 rezolvat** (iese din primele 10). Nou: **DS-1** (sigur: ieșirea lui `desface` în
+  `/usb/./raport` ocolește paza; reparația + testul în `reparatii-5/DS-1/`, `reparatii-5/teste/`), DS-2 și DS-3 mărunte.
+
+### Primele 10, acum
+1. **Z9-1** · 2. **EC1-3** · 3. **Z9-2** · 4. **R4-2** · 5. **EC1-1** · 6. **Z7-3** · 7. **R6-1** · 8. **DS-1** (textele examenului pot ajunge
+în hub; reparația e gata) · 9. **R5-3** · 10. **R5-1**. (Apoi: PK-2, R5-2, SC-2, EC1-2, R6-2, R6-3, DS-2, SC-1, IN-1, DS-3, R5-5, TC-1.)
+
+PREDARE → cyber-universe: trecerea 5 — DS-1 (`reparatii-5/DS-1/reparatie.diff`, după `desfacere/legare.diff`; `cargo run --release` în
+`reparatii-5/teste/` = `IESIRE-TESTE.txt`); PK-1 nu mai blochează pasul 3.

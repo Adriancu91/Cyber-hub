@@ -74,3 +74,30 @@ hotărârea e a centrului / sesiunii OS.
 un `t` de 1 000 de litere fără program care să le ia (IN-1); `pachet-refa` cu o rețetă cu suma hărții stricată (PK-2).
 
 PREDARE → cyber-universe: această secțiune + `reparatii-5/PK-2/` (se aplică după `pachet/legare.diff` pe `d6a92c82`); PK-1 înaintea pasului 3.
+
+# Trecerea 5 (24 dec 2026, 13:29–13:34): `desfacere` (nou), `intrari` + `schimb` aduse la zi, `pachet` legat de un commit
+Predicția, scrisă înainte: `PREDICTIE-8.md` (4 / 4 DA).
+
+## Se aplică și se compilează
+Toate șase, în ordinea cec3 → intrari → schimb → note-ec1 → pachet → desfacere, pe OS `main` **`4022d32b`**: `git apply` curat; nucleul
+`cargo check --release` 0 erori (44 de avertismente, ca baza), programele 0 erori. `intrari` și `schimb` se aplică doar după `cec3` (așa scrie și predarea).
+**PK-1 rezolvat:** `aduce.sh` ia acum crate-ul din commitul hub-ului `8812d8c0`; suma `8e85fbef…` se potrivește (rulat).
+
+## `desfacere` (`run desface …`) — citit tot `user/src/bin/desface.rs` și `lib.rs` al crate-ului
+Bine făcut: un fișier primește numele doar după sumă, rânduri, octeți și recitire; la orice eroare `.part` se șterge; o redenumire care pică
+le șterge pe cele deja redenumite. **Nicio pierdere de date găsită** (drumul erorii urmărit de două ori). Fișierele se scriu unul după altul în
+toate cele patru examene (`cod.rs`, `context.rs`), deci schimbarea fișierului în `Out::write` nu taie nimic.
+
+| # | Fișier:rând (după legare) | Ce se poate întâmpla | Gravitate | Cât de sigur | Reparația |
+|---|---|---|---|---|---|
+| **DS-1** | `user/src/bin/desface.rs:154-157` (`goes_to_the_hub`) | Paza se uită la al doilea nume din cale așa cum e scris; nucleul rezolvă `.` și `..` (`fs/vfs.rs:79-94`). `run desface cod <EXAMEN> /usb/./raport` (sau `/disk/x/../raport`) trece de pază, iar textele examenului ajung în dosarul de unde rapoartele urcă în hub-ul public. | textele examenului în hub (o greșeală de tastare ajunge) | **sigur** (testul pe procesor + `components` citit) | `reparatii-5/DS-1/reparatie.diff` + `CITESTE.md`; test în `reparatii-5/teste/` (azi PICĂ, reparat TRECE) |
+| DS-2 | `desface.rs:191-195` față de `120` | Un `.part` rămas de la o rulare tăiată (C1: 113 MB) se șterge abia în `begin`, după verificarea locului liber: pe un disc strâmt rularea următoare e refuzată „MiB liberi”, deși locul ar ajunge. | mărunt | sigur | în cuvinte: `remove` pe `<nume>.part` pentru toate numele înaintea verificării locului. |
+| DS-3 | `desface.rs:280-281` | Dacă golirea dosarului de la capăt pică după redenumiri, fișierele bune rămân cu nume, dar programul spune REFUZAT (cod 4); rularea următoare refuză „există deja”. Conținutul e bun (recitit). | mărunt | sigur | în cuvinte: mesajul să spună că fișierele sunt scrise și recitite, doar golirea a picat. |
+| — | `desface.rs` (lista albă) | `run desface` nu e pe lista modului automat: dintr-un `teste.txt` e refuzat. Integratorul a lăsat hotărârea sesiunii OS. | — | sigur | al sesiunii OS. |
+
+## `intrari` + `schimb` după T2-b
+Schimbarea: limita textului (64 KiB) a trecut din `telecomanda_schimb.rs` în bibliotecă (`clipboard_limit`); refuzul spune acum „prea mare, cel mult N”,
+la fel pentru text și fișier. Testele bibliotecii au o probă nouă pentru o memorie de copiere mai mică. Nimic nou de semnalat. **SC-1 rămâne**
+(`telecomanda_schimb.rs:169`, `let _ = fs::flush(FILES_IN)`); SC-2, IN-1 neschimbate.
+
+PREDARE → cyber-universe: această secțiune + `reparatii-5/DS-1/` (se aplică după `desfacere/legare.diff` pe `4022d32b`).

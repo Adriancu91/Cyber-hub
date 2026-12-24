@@ -2,4 +2,5 @@ R5-1   azi: PICA  reparat: TRECE -> ca in predictie
 EC1-1  azi: PICA  reparat: TRECE -> ca in predictie
 EC1-2  azi: PICA  reparat: TRECE -> ca in predictie
 PK-2   azi: PICA  reparat: TRECE -> ca in predictie
+DS-1   azi: PICA  reparat: TRECE -> ca in predictie
 TOATE TREC: azi pica, reparat merge

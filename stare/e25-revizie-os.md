@@ -1,21 +1,22 @@
-# e25-revizie-os — starea (2026-12-24 12:33, Europe/Bucharest)
+# e25-revizie-os — starea (2026-12-24 13:34, Europe/Bucharest)
 
-**Pasul:** runda a cincea (nota centrului 24 dec 08:53), **trecerea 4 gata**. OS `main` la **`4022d32b`** (nou: P6-602 `--adunare-loturi-8`,
-P6-603 = reparația mea R4-1). Legările integratorului neschimbate. Doar citire; nimic în depozitul OS, nimic pe placă, nimic în QEMU. Siguranța sărită.
+**Pasul:** runda a cincea (nota centrului 24 dec 08:53), **trecerea 5 gata**. OS `main` tot la **`4022d32b`** (nimic nou). Legări noi ale
+integratorului citite. Doar citire; nimic în depozitul OS, nimic pe placă, nimic în QEMU. Siguranța sărită.
 
 ## Ce e predat și unde
-- `echipa-25/e25-revizie-os/RUNDA-5.md` — trecerile 1–4; primele 10 la zi. Trecerea 4: R4-1 intrat neschimbat (sigur); P6-602 citit tot,
-  fără greșeli cu pierdere de date; **R6-1** (probabil): noaptea B în doi pași la 3 × 8 (bucăți + zone comune) n-are niciun scenariu de probă; R6-2, R6-3 mărunte.
-- `echipa-25/e25-revizie-os/reparatii-5/verificari-602/` + `IESIRE.txt` — ferestrele 3 × 8 = 12 × 2, paginile jurnalului și limita rândurilor la 8: toate DA.
-- `echipa-25/e25-revizie-os/LEGARI-CITITE.md` — trecerile 1 și 3 (neschimbat).
-- `echipa-25/e25-revizie-os/reparatii-5/` — R5-1, EC1-1-2, PK-2 + `teste/` (4 / 4).
+- `echipa-25/e25-revizie-os/LEGARI-CITITE.md` — trecerea 5: `desfacere` (nou), `intrari` + `schimb` după T2-b, `pachet` legat de commit.
+  Toate șase se aplică pe `4022d32b` și se compilează (nucleul 0 erori / 44, programele 0 erori). **PK-1 rezolvat.**
+  Nou: **DS-1** (sigur: ieșirea `desface` în `/usb/./raport` ocolește paza dosarului de rapoarte), DS-2, DS-3 mărunte.
+- `echipa-25/e25-revizie-os/reparatii-5/DS-1/` — reparația (`reparatie.diff`, după `desfacere/legare.diff`) + `CITESTE.md`.
+- `echipa-25/e25-revizie-os/reparatii-5/teste/` — testele pe procesor, acum 5 / 5 (azi pică, reparat trece), `IESIRE-TESTE.txt`.
+- `echipa-25/e25-revizie-os/RUNDA-5.md` — trecerile 1–5; primele 10 la zi.
 - Tot neaplicate în `main`, dar se aplică curat pe `4022d32b`: Z9-1, Z9-2, Z7-3, R4-2, R5-1.
 
-PREDARE → cyber-universe: `RUNDA-5.md` trecerea 4 (R6-1: scenariul bucăți + `loturi2-sim 8` + zone comune, înaintea nopții B);
-se verifică cu `cargo run --release` în `reparatii-5/verificari-602/` (= `IESIRE.txt`) și `git apply --check` pe `4022d32b`.
+PREDARE → cyber-universe: `LEGARI-CITITE.md` trecerea 5 + `reparatii-5/DS-1/`; se verifică cu `git apply --check` după `desfacere/legare.diff`
+pe `4022d32b` și `cargo run --release` în `reparatii-5/teste/` (= `IESIRE-TESTE.txt`).
 
 ## Ce urmează
-Trecerea 5 (peste ~o oră): `git log 4022d32b..main` în OS; L2 (forma din rețetă) și L5 (poarta de memorie) după `DRUMUL-B.md`, cu diff + test;
+Trecerea 6 (peste ~o oră): `git log 4022d32b..main` în OS; L2 (forma din rețetă) și L5 (poarta de memorie) după `DRUMUL-B.md`, cu diff + test;
 K2 / K5 / T5; legări noi ale integratorului. Altfel: doar (1) și oprire.
 
 ## Blocaje
