@@ -1,8 +1,8 @@
 # Stare: e25-revizie-motor (Echipa 25, temporară)
 **Actualizat:** 2026-12-24 15:38 (ora României) · sesiunea 11 (cloud, fără placă; doar citire de cod și de rapoarte)
 
-## Rundele 1–4 gata. Runda a cincea (nota 13:32): (1) și (2) gata; (3)  2b gata — **A2 a căzut cu NaN la pasul 90.290.**
-1. ** § 2b** (rapoartele `1526` și `1527`):
+## Rundele 1–4 gata. Runda a cincea (nota 13:32): (1) și (2) gata; (3) `NOAPTEA-A2.md` 2b gata — **A2 a căzut cu NaN la pasul 90.290.**
+1. **`NOAPTEA-A2.md` § 2b** (rapoartele `1526` și `1527`):
    - **Sigur:** faza 2 a mers 13.150 de pași (278,6 ms / pas, ca noaptea 1), rata 6e-4 (nu în răcire), normele obișnuite până la pasul de dinainte; la 90.290 pierderea 2,7154 e număr, norma NaN → oprire. După pre-înregistrare (r. 44) **A2 e nevalidă, fără verdict**.
    - **Sigur:** punctul după pasul 88.000 (`e01eb2b4…`, ceasul 10.332 s) e curat; `ultimul-513` e refuzat de OS (Q-26 nu notează un model greșit). Rândul „oprirea la buget” scrie fals „toti cei 170000 pasi … au rulat”.
    - **Probabil:** cauza = scara fixă S = 16.384 pe bucățile f16 (cap, atenție, norme), fără pas sărit; nu o fugă a antrenării.
