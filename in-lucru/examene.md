@@ -1,1 +1,1 @@
-ocupat · început 2026-12-24 02:25 · sarcina: pasul 7 (R4), nota centrului 02:14 — de ce cei doi cititori PDF se despart (22 / 36 grupuri scoase), reparare · estimat gata: 04:00
+liber · terminat 2026-12-24 02:40 · următorul pas: aștept verificarea R4 1.6 și pasul 3 pe TUF, apoi număr grupurile și repar după de_ce / numărătorii de la română

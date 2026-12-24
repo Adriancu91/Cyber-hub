@@ -1,40 +1,40 @@
 # Stare: Examene și date (`examene`)
 
-**Actualizat:** 2026-12-24 01:40 (ora României) · **de:** agentul `examene` (cloud, sesiunea 11)
+**Actualizat:** 2026-12-24 02:40 (ora României) · **de:** agentul `examene` (cloud, sesiunea 12)
 
 ## Acum
-- **Pasul 7 (R4), nota centrului de la 24 dec 01:20 (harta a venit) — făcut:** `aduce.py` 1.5, commit `4a708fb`.
-  Am citit `laborator-tuf/r4/HARTA_R4.json`. Ce arată: **toate cele 36 de legături spre fișiere sunt pe
-  `subiecte.edu.ro`** (nu trebuie altă gazdă); `/2024/` și `/2025/` dau 404; `/2026/` merge doar pe http.
-- **De ce au ieșit 0 fișiere:** paginile EN și Bac leagă dosarele `Subiecte_si_bareme` și `modeledesubiecte` **fără
-  bară la capăt**; programul socotea adresele fișierelor față de adresa cerută, nu față de cea la care l-a dus serverul.
-  Așa `…/Subiecte_si_bareme/EN_VIII_2026_Matematica.zip` devenea `…/evaluarenationala/EN_VIII_2026_Matematica.zip` (404).
-- **Ce face 1.5:** (1) adresele se socotesc față de adresa finală, ca într-un browser; (2) dacă tot dă 404, o singură
-  încercare „ca în dosar” (aceeași gazdă, același nume scris în pagină, nimic inventat; scris în manifest); (3) coboară
-  doar pe ramurile EN VIII, Bac și simulare (nu mai descarcă cei 96 MB de arhive de olimpiadă de data trecută).
-  3 teste noi, **28 / 28 trec**. **Predicția, înainte de rulare:** pentru 2026, cel puțin **16 arhive .zip**, 0 negăsite.
-- **Mărimea (cum a cerut centrul):** un singur an (2026); cifra exactă vine abia la rulare. Socoteala: ~30 de grupuri la
-  matematică, la română nu știu. Pragul `PREINREGISTRARE.md` §5 rămâne: sub 40 de grupuri, R4 doar se scrie.
+- **Pasul 7 (R4), nota centrului de la 24 dec 02:14 (examenul mic: 14 itemi, 22 / 36 grupuri scoase) — făcut:**
+  versiunea **1.6**, commit `428d66c`. Am citit doar `laborator-tuf/r4/raport_construire.json` (fără texte).
+- **Ce arată raportul:** scoase **toate** cele 15 grupuri de matematică de Bac și 6 / 12 la EN matematică, dar doar
+  2 / 7 la română → cititorii se despart **la formule**, nu la diacritice. La modelele și simulările EN matematică,
+  9–10 din 12 itemi aveau „variantă goală”. Și: cele 3 grupuri R4-BAC-MAT rămase erau **`E_c_istorie_…`** (greșeală
+  de clasificare a mea: orice `E_c_` era luat drept matematică).
+- **Cauza (refăcută pe PDF-uri făcute aici, nu ghicită):** Word pune formulele în „obiecte /Form”; cititorul meu le lipea
+  textul la sfârșitul paginii, cu alt font → variante goale „a) b) c) d)” și text mutat la alt item. Și exponenții
+  (x²) urcau pe un rând separat. `pdftotext` le pune la locul lor.
+- **Ce face 1.6:** formele citite pe loc, cu fonturile lor; exponenții pe rândul lor; istoria scoasă; în raport
+  numărători noi, **doar numere** (de ce s-a scos fiecare grup, ce semne diferă, cum sunt scrise variantele la română,
+  de ce lipsește litera din barem). Regula de comparare și pragul de 40 **neschimbate**. **35 / 35 teste.**
+- **R4-EN-RO = 0:** la română niciun item n-are variantele scrise „a) b) c) d)”; numărătorii noi arată cum sunt scrise
+  (dacă altfel: 1.7, cu test, înainte de orice notare). **Predicția:** R4-EN-MAT ≥ 30 grupuri, ≥ 2/3 la fel.
 
-PREDARE → centru: R4 1.5, de verificat, apoi rulat de Laborator pe TUF:
-`cd examene/r4/program && python3 -m unittest test_r4` → 28 OK; `python3 aduce.py --dest ~/kronos-r4` (~10–60 min),
-apoi `--verifica` și `construieste.py` (`EXAMEN/README.md`). Înapoi în hub: `MANIFEST_R4_SURSE.json` + `raport_construire.json`.
-Sumele = `EXAMEN/SHA256SUMS_PROGRAME` (fișierul `6d8fc501…34e6dc`; `aduce.py` `4f8d2000…`, `test_r4.py` `fc47f055…`,
-restul neschimbate). De citit: `cauta()`, `pe_ramura()`, `analiza()` (`url_dosar`), bucla de descărcare (`alt`),
-`TestCautare15`. `PREINREGISTRARE.md` neschimbată (`8c0037b5…`).
+PREDARE → centru: R4 1.6, de verificat, apoi Laboratorul rulează **doar pasul 3** (fișierele sunt pe TUF în
+`~/kronos-r4-b`, nu se descarcă nimic): `cd examene/r4/program && python3 -m unittest test_r4` → 35 OK, apoi
+`python3 construieste.py --dest ~/kronos-r4-b --al-doilea pdftotext`. Înapoi: `raport_construire.json` + `SHA256SUMS`.
+Sumele = `EXAMEN/SHA256SUMS_PROGRAME` (fișierul `3af4ce79…92e2`; `pdftext.py` `b6eab382…`, `construieste.py`
+`5fd682db…`, `comun.py` `e5406316…`, `test_r4.py` `b02cd237…`; `aduce.py` neschimbat `4f8d2000…`). De citit:
+`_interpreteaza` / `_forma` (Do), `_acelasi_rand`, `alta_proba_e_c`, `de_ce_nepotrivire`, `TestCititor16`.
+`PREINREGISTRARE.md` neschimbată (`8c0037b5…`).
 PREDARE → kronos (neschimbat): dosarul `examene/conversatie-2/` (`05c60a7`), `SHA256SUMS` = `4fadc9c8…`.
 
 ## Urmează
-- Cu manifestul noii rulări în hub: număr fișierele și grupurile; dacă ies mai puțin de 16 arhive, repar din nou.
-
+- Cu raportul noului pas 3 în hub: număr grupurile; repar ce arată `de_ce` și numărătorii de la română (1.7).
 ## Ce oferă proiectul celorlalți
 - `examene/INVENTAR.md`, CTX-1, RAT-1, PLAN-1, COD-1, R4 (`PREINREGISTRARE.md` `8c0037b5…`), conversatie-2.
-
 ## De ce are nevoie de la ceilalți
-- **Centrul:** verificarea R4 1.5 și rularea pe TUF (L7). **Kronos:** amestecul conversatie-2 (după verdictul A / B).
-
+- **Centrul:** verificarea R4 1.6 și pasul 3 pe TUF. **Kronos:** amestecul conversatie-2 (după verdictul A / B).
 ## Blocaje / nevoie de Adrian
-- **Pentru centru (de dus la Adrian, dacă vrea):** site-ul ministerului ține doar anul curent; anii 2024 și 2025 nu mai
-  sunt acolo. Dacă R4 iese sub 40 de grupuri, doar Adrian poate hotărî o altă sursă pentru anii vechi. Eu nu caut.
+- **Pentru centru (dacă R4 rămâne sub 40 de grupuri după reparare):** doar Adrian poate hotărî altă sursă pentru anii
+  2024–2025 (site-ul ministerului ține doar anul curent). Eu nu caut.
 - **Aștept „da”-ul lui Adrian** pentru descărcarea pe workstation a surselor conversatie-2 (~0,84 GB; `REGULI.md` §7),
   doar după verdictul A / B al lui Kronos.
