@@ -694,3 +694,14 @@ In jurnal apar doar mesaje normale, fara erori sau avertismente. Placa video rep
 
 **Abateri:** nu apar erori sau avertismente. Placa de retea a raportat la pornire ca un semnal de initializare („LAN_INIT_DONE”) nu a venit, dar functioneaza normal. Cititorul de carduri e gol si a fost sarit, ceea ce nu e o problema. Ultimul rand din jurnal e taiat la mijloc.
 
+2026-12-24 21:03 tura 1
+**Acum:** lista automata e in lucru, la ultimul punct, [3/3] antrenare punct-513. In jurnal nu apar inca cifre de la antrenare (pasi, viteza, pierderi) si nici temperatura. Calculatorul e pornit de aproximativ 4,5 minute.
+
+**Testul placii video:** toti cei 17 pasi au trecut, cu 3211 scrieri. Rapoartele au fost copiate pe stick si trimise in hub fara eroare.
+
+**Abatere:** sistemul a blocat 12 scrieri cerute in afara zonei permise (11 la pasul i8e-golden, 1 la i14-simbol). Testul a trecut totusi.
+
+**Abatere:** firul 9 a fost oprit fortat (cod -9). Din date nu reiese ce program era.
+
+**Memorie:** aproximativ 129 GB liberi, aproximativ 1,3 GB folositi. Reteaua merge (100 Mb/s).
+
