@@ -1,9 +1,10 @@
-//! `latex_text --iesire <dosar> [--prag-r2 5] [--min-cuvinte 1000] [--sursa <nume>] [--licenta <text>] <fișiere .tex/.latex>…`
+//! `latex_text --iesire <dosar> [--prag-r2 5] [--min-cuvinte 1000] [--sursa <nume>] [--licenta <text>]
+//!            [--macrouri <tabel.tsv>] [--medii-afara proof,ekey] <fișiere .tex/.latex>…`
 //!
 //! Scrie în `<dosar>`: `texte.jsonl` (un rând pe modul: `id`, `sursa`, `licenta`, `cuvinte`, `text`) și
 //! `numaratori.json` (doar cifre: câte module intră, câte ies și de ce, câte paragrafe, capitole și medii au ieșit).
 //! Doar `numaratori.json` merge în hub; textele rămân lângă date (pe TUF).
-use latex_text::{aplica_r2, json_sir, scoate, Modul};
+use latex_text::{aplica_r2, json_sir, macrouri, scoate_cu, Modul, Optiuni};
 use std::fs;
 use std::io::Write;
 use std::path::Path;
@@ -16,6 +17,7 @@ fn main() {
     let mut sursa = String::from("necunoscuta");
     let mut licenta = String::from("de scris");
     let mut fisiere = Vec::new();
+    let mut opt = Optiuni::default();
     let mut i = 0;
     while i < a.len() {
         match a[i].as_str() {
@@ -24,6 +26,16 @@ fn main() {
             "--min-cuvinte" => { min_cuv = a.get(i + 1).and_then(|x| x.parse().ok()).unwrap_or(1000); i += 2; }
             "--sursa" => { sursa = a.get(i + 1).cloned().unwrap_or_default(); i += 2; }
             "--licenta" => { licenta = a.get(i + 1).cloned().unwrap_or_default(); i += 2; }
+            "--macrouri" => {
+                let f = a.get(i + 1).cloned().unwrap_or_default();
+                let t = fs::read_to_string(&f).unwrap_or_else(|e| { eprintln!("{}: {}", f, e); std::process::exit(2) });
+                opt.macrouri = macrouri::citeste(&t).unwrap_or_else(|e| { eprintln!("{}: {}", f, e); std::process::exit(2) });
+                i += 2;
+            }
+            "--medii-afara" => {
+                opt.medii_afara = a.get(i + 1).map(|x| x.split(',').map(|s| s.trim().to_string()).filter(|s| !s.is_empty()).collect()).unwrap_or_default();
+                i += 2;
+            }
             x => { fisiere.push(x.to_string()); i += 1; }
         }
     }
@@ -36,7 +48,7 @@ fn main() {
         match fs::read(f) {
             Ok(b) => {
                 let t = String::from_utf8_lossy(&b);
-                module.push(scoate(&t));
+                module.push(scoate_cu(&t, &opt));
                 ids.push(Path::new(f).file_stem().map(|s| s.to_string_lossy().into_owned()).unwrap_or_default());
             }
             Err(_) => necitite += 1,
@@ -48,9 +60,11 @@ fn main() {
     let mut out = fs::File::create(Path::new(&iesire).join("texte.jsonl")).expect("texte.jsonl");
     let (mut intra, mut prea_scurte, mut cuv_intra) = (0u32, 0u32, 0usize);
     let (mut r0, mut r1, mut r1b, mut r3, mut r4, mut r5, mut r6, mut r7, mut formule) = (0u32, 0u32, 0u32, 0u32, 0u32, 0u32, 0u32, 0u32, 0u32);
+    let (mut r8m, mut r8e, mut r8t) = (0u32, 0u32, 0u32);
     for (m, id) in module.iter().zip(ids.iter()) {
         r0 += m.numar.intrari_r0; r1 += m.numar.capitole_r1; r3 += m.numar.paragrafe_r3;
         r4 += m.numar.medii_r4; r5 += m.numar.paragrafe_r5; r1b += m.numar.sectiuni_r1; r6 += m.numar.paragrafe_r6; r7 += m.numar.paragrafe_r7; formule += m.numar.formule;
+        r8m += m.numar.macrouri_r8; r8e += m.numar.exemple_r8; r8t += m.numar.trimiteri_r8;
         let c = m.cuvinte();
         if c < min_cuv { prea_scurte += 1; continue; }
         intra += 1; cuv_intra += c;
@@ -58,8 +72,8 @@ fn main() {
             json_sir(id), json_sir(&sursa), json_sir(&licenta), c, json_sir(&m.text())).expect("scriere");
     }
     let num = format!(
-        "{{\"sursa\":{},\"fisiere\":{},\"necitite\":{},\"module_intra\":{},\"module_prea_scurte_r3\":{},\"cuvinte_inainte_r2\":{},\"cuvinte_intra\":{},\"r0_intrari_nedesfacute\":{},\"r1_capitole_scoase\":{},\"r2_paragrafe_sablon_scoase\":{},\"r2_prag\":{},\"r3_paragrafe_neterminate\":{},\"r3_min_cuvinte\":{},\"r4_medii_scoase\":{},\"r4_formule_pastrate\":{},\"r5_paragrafe_spre_desen_scoase\":{},\"r1b_sectiuni_scoase\":{},\"r6_liste_goale_scoase\":{},\"r7_sablon_concepte_scoase\":{}}}\n",
-        json_sir(&sursa), fisiere.len(), necitite, intra, prea_scurte, cuv_inainte, cuv_intra, r0, r1, r2, prag, r3, min_cuv, r4, formule, r5, r1b, r6, r7);
+        "{{\"sursa\":{},\"fisiere\":{},\"necitite\":{},\"module_intra\":{},\"module_prea_scurte_r3\":{},\"cuvinte_inainte_r2\":{},\"cuvinte_intra\":{},\"r0_intrari_nedesfacute\":{},\"r1_capitole_scoase\":{},\"r2_paragrafe_sablon_scoase\":{},\"r2_prag\":{},\"r3_paragrafe_neterminate\":{},\"r3_min_cuvinte\":{},\"r4_medii_scoase\":{},\"r4_formule_pastrate\":{},\"r5_paragrafe_spre_desen_scoase\":{},\"r1b_sectiuni_scoase\":{},\"r6_liste_goale_scoase\":{},\"r7_sablon_concepte_scoase\":{},\"r8_macrouri_desfacute\":{},\"r8_exemple\":{},\"r8_trimiteri_rezolvate\":{},\"medii_afara_in_plus\":{}}}\n",
+        json_sir(&sursa), fisiere.len(), necitite, intra, prea_scurte, cuv_inainte, cuv_intra, r0, r1, r2, prag, r3, min_cuv, r4, formule, r5, r1b, r6, r7, r8m, r8e, r8t, json_sir(&opt.medii_afara.join(",")));
     fs::write(Path::new(&iesire).join("numaratori.json"), &num).expect("numaratori.json");
     print!("{num}");
 }

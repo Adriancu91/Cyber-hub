@@ -56,6 +56,17 @@ sume și numărători. Ce am adus la probă a stat doar în afara hub-ului.
   `forallx.sty`); demonstrațiile desenate afară, cu paragraful care le anunță (ca R5); trimiterile `\ref` la exemple
   înlocuite cu numărul exemplului. Apoi proba a doua. **Nu intră pe raft până nu trece de 27 / 30.**
 
+### 2b. Proba a doua (25 dec, 02:05–): R8 (macrourile cărții) + demonstrațiile afară + trimiterile rezolvate
+**Ce s-a schimbat (scris înainte de rulare):** `latex_text` are regula nouă **R8**: macrourile proprii ale cărții, desfăcute
+după tabelul `retete/logica-en/forallx-macrouri.tsv`, scris de mine din `forallx.sty` (31 de rânduri: simbolurile logice →
+LaTeX obișnuit cu același semn, literele „script”, exemplele numerotate `\ex` → „N.” cu numărătoarea pe capitol, `\ref` la
+un exemplu → numărul lui); **mediul `proof` (demonstrațiile desenate) iese întreg**, ca un desen (R4), cu paragraful
+terminat în „:” care îl anunță (R5). **Ales (criteriu scris înainte):** capitolele 1–6 și anexa de notație; **afară**
+anexa de soluții (chei scurte de răspuns, fără text) și fișa-rezumat (tabele și reguli de demonstrație) — ~12 % din
+octeții sursei (SOCOTIT), sub jumătate. **Proba:** 30 de paragrafe de cel puțin 25 de cuvinte, la întâmplare (sămânța
+20261227), din ieșirea programului. **Predicția:** cel puțin 25 / 30 curate; dacă iese sub 27, raftul nu e gata și scriu
+ce mai trebuie.
+
 ## 3. Ce n-am putut citi sau ce aștept
 - ***forall x: Calgary*** (Open Logic Project, CC BY 4.0, pe site): `forallx.openlogicproject.org/robots.txt` și
   `builds.openlogicproject.org/robots.txt` au **„User-agent: GPTBot / Disallow: /”** — opresc robotul de adunare pentru

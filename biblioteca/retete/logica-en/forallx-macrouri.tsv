@@ -1,0 +1,39 @@
+# Macrourile proprii ale cărții „forall x” (P.D. Magnus, v1.4, CC BY 4.0), pentru regula R8 a lui `latex_text`.
+# Scrise de mână de sesiunea biblioteca (25 dec 2026) după definițiile din `forallx.sty` (citit de mine); înlocuirea e
+# LaTeX obișnuit cu același semn (formulele rămân în LaTeX, R4). Coloanele: nume, argumente, fel (m/t/e/r), înlocuire.
+# Simbolurile logice (`\def\… {\ensuremath{…}}` în sty)
+eor	0	m	\vee
+eand	0	m	\,\&\,
+eif	0	m	\rightarrow
+eiff	0	m	\leftrightarrow
+enot	0	m	\neg
+therefore	0	m	\therefore
+script	1	m	\mathscr{#1}
+model	1	m	\mathbb{#1}
+extension	1	m	\mbox{extension}(#1)
+referent	1	m	\mbox{referent}(#1)
+# În sty: \mbox{<}#1\mbox{>} — merge și în text, și în formule
+ntuple	1	t	<#1>
+# Titlul cărții: {\tt forall\script{x}}
+forallx	0	t	forall$\mathscr{x}$
+# Definițiile: \textsc{\lowercase{#1}} — cuvântul definit, scris mărunt; rămâne cuvântul
+define	1	t	#1
+# Locul gol de completat: \underline{\hspace*{2.5em}}
+blank	0	t	\_\_\_\_\_
+# \providecommand{\nix}[1]{} — textul pus deoparte de autor nu se tipărește
+nix	1	t	
+# Exemplele numerotate: \refstepcounter{Example}\arabic{Example}.\label{#1}, numărătoarea pe capitol
+ex	1	e	
+ref	1	r	
+# Începutul exercițiilor: \section*{Practice Exercises}
+practiceproblems	0	t	\section*{Practice Exercises}
+# Mărci fără text (stele pentru soluții, numărătoarea din anexa de soluții, etichetele „Part A” ale exercițiilor)
+problempart	0	t	
+solutions	0	t	
+leftsolutions	0	t	
+nextSeq	0	t	
+noSeq	0	t	
+lastSeq	0	t	
+TTbf	1	t	#1
+TTon	0	t	
+TToff	0	t	

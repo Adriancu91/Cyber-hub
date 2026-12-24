@@ -11,6 +11,7 @@
 //!   ies, cu numărătoarea.
 //! - **R1b** secțiunile din [`sectiune_afara`] ies întregi; **R6** listele de locuri goale ([`lista_goala`]) ies;
 //! - **R5** un paragraf terminat în `:` urmat direct de un desen scos iese (trimite la ceva ce nu mai e);
+//! - **R8** (opțional) macrourile proprii ale cărții, după un tabel ([`macrouri`]); mediile ei în plus ies ca la R4;
 //! - **R4b** codul din `\texttt` / `\verb` rămâne literă cu literă; **R7** paragraful-șablon „Important concepts related to …” iese;
 //! Nimic nu se rescrie: textul autorului trece doar prin scoaterea marcajului (comenzi, acolade, spații).
 //! Scris de noi, după regulile publice ale limbajului TeX (comentariile cu `%`, grupurile cu acolade, mediile
@@ -19,6 +20,8 @@
 extern crate alloc;
 use alloc::string::String;
 use alloc::vec::Vec;
+
+pub mod macrouri;
 
 /// R1: capitolele care ies întregi (comparate fără majuscule).
 pub const CAPITOLE_AFARA: &[&str] = &[
@@ -79,6 +82,17 @@ pub struct Numaratori {
     pub paragrafe_r5: u32,
     /// R7: câte paragrafe-șablon „Important concepts related to …” au ieșit.
     pub paragrafe_r7: u32,
+    /// R8: câte macrouri ale cărții au fost desfăcute, câte exemple numerotate, câte trimiteri la ele rezolvate.
+    pub macrouri_r8: u32,
+    pub exemple_r8: u32,
+    pub trimiteri_r8: u32,
+}
+
+/// Ce se schimbă pentru o carte anume: macrourile ei (R8) și mediile ei care ies întregi, ca desenele (R4).
+#[derive(Default, Clone, Debug)]
+pub struct Optiuni {
+    pub macrouri: Vec<macrouri::Macro>,
+    pub medii_afara: Vec<String>,
 }
 
 #[derive(Clone, Debug, PartialEq)]
@@ -219,7 +233,7 @@ const MARCA_NOTA: char = '\u{4}';
 const MARCA_NOTA_SF: char = '\u{5}';
 
 /// Trece textul (fără comentarii) prin regulile R0, R4 și scoaterea marcajului; capitolele rămân ca mărci.
-fn desface(s: &str, n: &mut Numaratori) -> String {
+fn desface(s: &str, n: &mut Numaratori, extra: &[String]) -> String {
     let mut r = Cititor { b: s.chars().collect(), i: 0 };
     let mut o = String::new();
     while r.i < r.b.len() {
@@ -230,7 +244,7 @@ fn desface(s: &str, n: &mut Numaratori) -> String {
                 match nume.as_str() {
                     "begin" => {
                         let m = r.grup().unwrap_or_default();
-                        if MEDII_AFARA.contains(&m.as_str()) { r.sari_mediu(&m); n.medii_r4 += 1; o.push_str("\n\n"); o.push(MARCA_DESEN); o.push_str("\n\n"); }
+                        if MEDII_AFARA.contains(&m.as_str()) || extra.iter().any(|x| x == &m) { r.sari_mediu(&m); n.medii_r4 += 1; o.push_str("\n\n"); o.push(MARCA_DESEN); o.push_str("\n\n"); }
                         else { r.sari_rand_gol(); }
                     }
                     "end" => { let _ = r.grup(); r.sari_rand_gol(); }
@@ -319,7 +333,7 @@ fn cod_literal(t: &str) -> String {
 /// Un titlu sau un argument scurt: marcajul scos, spațiile strânse, fără rânduri noi.
 fn simplu(t: &str) -> String {
     let mut n = Numaratori::default();
-    let d = desface(t, &mut n);
+    let d = desface(t, &mut n, &[]);
     let v: Vec<&str> = d.split_whitespace().collect();
     v.join(" ")
 }
@@ -363,8 +377,21 @@ fn paragrafe(t: &str) -> Vec<String> {
 /// Citește un fișier LaTeX întreg. Textul dinaintea primului `\chapter` (antetul, cuprinsul) iese.
 /// Dacă fișierul n-are niciun `\chapter`, tot textul e un singur capitol fără titlu.
 pub fn scoate(latex: &str) -> Modul {
+    scoate_cu(latex, &Optiuni::default())
+}
+
+/// Ca [`scoate`], cu macrourile cărții (R8) desfăcute întâi și cu mediile ei în plus scoase (R4).
+pub fn scoate_cu(latex: &str, opt: &Optiuni) -> Modul {
     let mut n = Numaratori::default();
-    let d = desface(&fara_comentarii(latex), &mut n);
+    let mut t = fara_comentarii(latex);
+    if !opt.macrouri.is_empty() {
+        let mut nm = macrouri::NumarMacro::default();
+        t = macrouri::desfa(&t, &opt.macrouri, &mut nm);
+        n.macrouri_r8 = nm.desfacute;
+        n.exemple_r8 = nm.exemple;
+        n.trimiteri_r8 = nm.trimiteri_rezolvate;
+    }
+    let d = desface(&t, &mut n, &opt.medii_afara);
     let mut capitole = Vec::new();
     let are_capitole = d.contains(MARCA_CAPITOL);
     let mut rest = d.as_str();
