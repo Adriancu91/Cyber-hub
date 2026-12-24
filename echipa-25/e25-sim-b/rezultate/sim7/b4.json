@@ -1,0 +1,164 @@
+{
+ "brat": "b",
+ "model_brat": "a",
+ "samanta": 4,
+ "memorie_tot_textul": {
+  "chei": 202581,
+  "GB_chei_f32": 0.207,
+  "mediana_d1_reglaj": 51.6844,
+  "ales": {
+   "k": 4,
+   "tau_rel": 2.0,
+   "lambda": 0.8
+  },
+  "largit": false,
+  "reglaj_exact_ales": 0.2408,
+  "reglaj_exact_lambda0": 0.08,
+  "proba_lacom_cu_memorie": {
+   "exact": 0.2395,
+   "pe_atribut": {
+    "spec": 0.302,
+    "firma": 0.465,
+    "oras_f": 0.024,
+    "data": 0.008,
+    "univ": 0.541,
+    "oras": 0.097
+   }
+  },
+  "proba_lacom_lambda0": {
+   "exact": 0.0892,
+   "pe_atribut": {
+    "spec": 0.115,
+    "firma": 0.171,
+    "oras_f": 0.041,
+    "data": 0.007,
+    "univ": 0.15,
+    "oras": 0.051
+   }
+  },
+  "proba_lacom_fara_memorie": {
+   "exact": 0.0892,
+   "pe_atribut": {
+    "spec": 0.115,
+    "firma": 0.171,
+    "oras_f": 0.041,
+    "data": 0.007,
+    "univ": 0.15,
+    "oras": 0.051
+   }
+  },
+  "paza_lambda0_identic": true,
+  "proba_cu_prefix": {
+   "lambda0": 0.0892,
+   "ales": 0.2395
+  },
+  "acelasi_om_printre_vecini_primul_simbol": {
+   "reglaj": {
+    "k1": 0.7067,
+    "k8": 0.8608,
+    "k64": 0.9842
+   },
+   "proba": {
+    "k1": 0.6923,
+    "k8": 0.8018,
+    "k64": 0.8018
+   }
+  },
+  "reglaj_cel_mai_bun_pe_lambda": {
+   "0.0": 0.08,
+   "0.05": 0.0833,
+   "0.1": 0.0875,
+   "0.2": 0.1058,
+   "0.3": 0.1383,
+   "0.4": 0.1767,
+   "0.5": 0.2292,
+   "0.6": 0.2317,
+   "0.7": 0.2375,
+   "0.8": 0.2408,
+   "0.9": 0.2325,
+   "1.0": 0.2183
+  },
+  "sec": 280.1
+ },
+ "memorie_doar_biografii": {
+  "chei": 130239,
+  "GB_chei_f32": 0.133,
+  "mediana_d1_reglaj": 100.6191,
+  "ales": {
+   "k": 1,
+   "tau_rel": 0.25,
+   "lambda": 0.4
+  },
+  "largit": false,
+  "reglaj_exact_ales": 0.1942,
+  "reglaj_exact_lambda0": 0.08,
+  "proba_lacom_cu_memorie": {
+   "exact": 0.1935,
+   "pe_atribut": {
+    "spec": 0.231,
+    "firma": 0.412,
+    "oras_f": 0.049,
+    "data": 0.026,
+    "univ": 0.335,
+    "oras": 0.108
+   }
+  },
+  "proba_lacom_lambda0": {
+   "exact": 0.0892,
+   "pe_atribut": {
+    "spec": 0.115,
+    "firma": 0.171,
+    "oras_f": 0.041,
+    "data": 0.007,
+    "univ": 0.15,
+    "oras": 0.051
+   }
+  },
+  "proba_lacom_fara_memorie": {
+   "exact": 0.0892,
+   "pe_atribut": {
+    "spec": 0.115,
+    "firma": 0.171,
+    "oras_f": 0.041,
+    "data": 0.007,
+    "univ": 0.15,
+    "oras": 0.051
+   }
+  },
+  "paza_lambda0_identic": true,
+  "proba_cu_prefix": {
+   "lambda0": 0.0892,
+   "ales": 0.1935
+  },
+  "acelasi_om_printre_vecini_primul_simbol": {
+   "reglaj": {
+    "k1": 0.8875,
+    "k8": 0.9825,
+    "k64": 0.9975
+   },
+   "proba": {
+    "k1": 0.8953,
+    "k8": 0.8953,
+    "k64": 0.8953
+   }
+  },
+  "reglaj_cel_mai_bun_pe_lambda": {
+   "0.0": 0.08,
+   "0.05": 0.085,
+   "0.1": 0.09,
+   "0.2": 0.1092,
+   "0.3": 0.1475,
+   "0.4": 0.1942,
+   "0.5": 0.045,
+   "0.6": 0.0008,
+   "0.7": 0.0,
+   "0.8": 0.0,
+   "0.9": 0.0,
+   "1.0": 0.0
+  },
+  "sec": 243.8
+ },
+ "sec_total": 524.0,
+ "fire": 2,
+ "SIMULARE": "procesor, model 4 x 256"
+}
