@@ -1,1 +1,1 @@
-ocupat · început 2026-12-24 15:33 · sarcina: nota 13:32 (3) NOAPTEA-A2 2b / NOAPTEA-B la zi · estimat gata: 16:30
+liber · terminat 2026-12-24 15:38 · următorul pas: citirea reluării lui A2 (pasul 90.290) dacă centrul o pune; NOAPTEA-B la zi la L2 / L5

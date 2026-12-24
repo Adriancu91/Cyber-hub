@@ -61,6 +61,11 @@ Raportul fazei vine abia la capătul ei (~2 h 30 min). Devreme se văd doar rân
 | 12–30 min | „recitit” lipsește sau scrierea punctului > 120 s; heap-ul crește de la un rând la altul | disc / memorie | se notează; nu e motiv de oprire singur |
 | 12–30 min | „paznicul pe nucleu: ARMAT … hranit de N ori” lipsește | — (ca la noaptea 1, `0325` r. 54) | se notează |
 
+## NaN (adăugat 24 dec 16:10, după A2: `NOAPTEA-A2.md` 2b)
+- A2 a căzut în faza 2 la pasul 90.290 cu norma NaN, fără niciun semn înainte (normele obișnuite). La B, micro-lotul de 1.536 de rânduri face gradienții cu scară de ~2 ori mai mari decât la A (S / n = 10,7 față de 5,3; S = 16.384 la fel): **NaN probabil mai des la B**, mai ales în faza 2.
+- **Cum se vede:** raportul fazei scrie „norma gradientului NaN nu e un numar (scara S prea mare?)”, iar coada dă `ESUAT · … NU A TERMINAT`. Punctul de pe disc rămâne ultimul bun (la 4.000 de pași); `ultimul-513` e refuzat, deci nicio notă nu se ia pe un model greșit (sigur, `NOAPTEA-A2.md` 2b).
+- **Ce faci:** reluarea = **doar** rândul de antrenare, identic, plus `antrenare punct-513`; **fără** `antrenare punct-nou` (altfel pornește de la pasul 1 și scrie peste punct). Dacă NaN-ul revine la același pas cu aceeași pierdere, cauza e în calcul și rândul nu trece de acolo: centrul și Cyber-GPU (scara S / un pas sărit). Valabilitatea unei nopți reluate o hotărăște Kronos.
+
 ## Ce **nu** se poate citi din raport
 1. Că startul e chiar noaptea 1 mărită: raportul dă doar SHA-256 = `SHA256SUMS` (B-5); suma cerută e a lui Kronos (S232). Că mărirea păstrează funcția: doar B-2 (la capătul
    fazei 1), proba DP înaintea nopții și notele „fără niciun pas” ale lui Kronos (S232 pasul 3). Niciun gard al OS-ului nu le leagă (`VERIFICA-NOAPTE.md` r. 29-30).

@@ -85,6 +85,7 @@ cyber-gpu la `rev = "1599999"` (`kernel/Cargo.toml:26-28`); Cyber-GPU `g0-g2-fun
   pe micro-lot, gradientul capului e (p − y) × 5,33. Pentru probabilități sub ~1e-5 iese sub cel mai mic număr f16 normal (subnormal),
   iar sub ~1e-8 devine 0. Pierderea de precizie e foarte mică, dar e altfel decât la oracol.
 - **Propunerea:** `loss_scale_for(16384, 3072)` = 2¹⁶ (funcția există), cu proba de 200 de pași de la M-1a ca pază.
+- **Retras 24 dec 2026 (16:05):** A2 s-a oprit cu NaN la pasul 90.290 (`NOAPTEA-A2.md` 2b). Nu mări S; marginea de sus (65.504 în f16) e cea care a cedat.
 
 ## K8 — PROBABIL: o copie de pierderi care n-a sosit se citește ca 0
 

@@ -66,3 +66,36 @@ Partea 1 de mai sus e neschimbată. Lipsesc încă: raportul fazei 2, raportul l
 - **Pentru B (`NOAPTEA-B.md`):** reperele lui A2 de folosit sunt cele de mai sus: pasul 1 7,3962 (B-2), media 1–4000 = 5,1902 (B-9), pasul mediu 93,700 ms (B-12).
 - **Ce urmează (2b):** faza 2 (pașii totali în banda 111.116–122.812; predicția 116.900 ± 400, deci faza 2 ~39.760), oprirea la buget, rândul 7 (grupele), semnătura
   și `copiaza-pachet` din raportul listei, apoi notele Q-26.
+
+### 2b. Faza 2 (pe simboluri) — raportul `ciclu-auto-20261224-1526.txt` („`1526` r. N”) și raportul listei `ciclu-20261224-1527.txt` („`1527` r. N”), citite 24 dec 15:33–16:10
+**A2 s-a oprit la pasul 90.290 cu norma gradientului NaN** (`1526` r. 1407: „pierderea 2.7153902 / norma gradientului NaN nu e un numar (scara S prea mare?); proba oprita, fara reincercare”). Q-25 = `ESUAT 15:27` (`placa/coada-os-stare.md` r. 51). Partea 1 rămâne neschimbată; predicția de pași (116.900 ± 400) nu se mai poate judeca.
+
+| Ce | Rândul | MĂSURAT | Verdict |
+|---|---|---|---|
+| Reluarea fazei 2 din capătul fazei 1 | `1526` r. 233, 280, 282 | „faza pe SIMBOLURI, din punctul fazei pe bucati”; reia după pasul 77.139, m și v urcate (747 MiB) | ✓ (ca noaptea 1) |
+| Pasul în faza 2 | `1526` r. 1403; 77.140…90.289 | 13.150 de pași în 3.663,2 s de ceas = **278,6 ms** (noaptea 1: 39.801 în 10.943,2 s = 275,0 ms) | la fel (sigur, aritmetică) |
+| Rata | `1526` r. 1403 | 6e-4 de la 77.140 la 90.289 (vârful; răcirea ar fi început la 13.680 s, ceasul era 10.960 s) | ✓; **NaN-ul nu e în răcire** |
+| Normele înainte | rândurile `pas-lung`, câte unul la 100 de pași | media 0,454 (noaptea 1, aceiași 13.150 de pași ai fazei 2: 0,442); cea mai mare 0,674 (88.700); ultima 0,576 (90.289, r. 1398) | **nicio creștere înainte** (sigur): oprire bruscă, nu o antrenare care fuge |
+| Pierderea la pasul NaN | r. 1407 | 2,7154, **număr** (media celor 21 de rânduri din 88.300–90.289: ~2,40; cea mai mare 2,59) | înainte totul e finit; stricat e doar drumul înapoi (sigur din cod: pierderea vine din rândurile drumului înainte, `gpu_i14.rs` @801k r. 19389-19433) |
+| Punctele de control | `1526` r. 483-485; `1527` r. 2035 | ultimul **după pasul 88.000**, `e01eb2b4…`, „capatul rularii: NU (o rulare a aceluiasi rand o reia de aici)”, ceasul 10.332 s; **niciun punct după NaN** | ✓ punctul e curat (sigur: la NaN funcția iese înainte de orice punct, @801k r. 19462-19465; reluarea refuză oricum un punct cu valori nefinite în w / pierderi / norme, r. 21692) |
+| `ultimul-513` | — | Q-26 (`--model ultimul-513`) e **refuzat** de OS: „antrenarea … nu e terminata (pasul 88000)” | ✓ nicio notă pe un model greșit (sigur, citit de două ori: `antrenare_model513.rs` @801k r. 461-473) |
+| Rândul „oprirea la buget” | `1526` r. 1402 | scrie „toti cei 170000 pasi ceruti au rulat” | **fals** (sigur): `budget_513_line` (@801k r. 21359-21369) presupune că rularea s-a terminat când bugetul nu e atins; la o oprire NaN înșală. Mic, doar raportul |
+
+**Validitatea (pre-înregistrarea, `cyberspace/docs/preinregistrari/2026-12-24_bratA_noaptea2.md` r. 44):** „oprită la buget, toate numerele finite” → **A2, așa cum a rulat, e nevalidă, fără verdict** (sigur). Dacă o reluare din pasul 88.000 se mai socotește aceeași noapte hotărăște Kronos, nu eu.
+
+#### De unde poate veni NaN-ul (probabil; fără date de pe placă nu se poate spune sigur)
+- **Scara fixă S = 16.384** (`train_step.rs:3909`): gradienții trec înmulțiți cu S prin bucăți f16 (cel mai mare număr f16 = 65.504). Pe drumul de 8 biți, capul, atenția și normele rămân pe f16 (`q8_train.rs` r. 20-21); un singur element peste 65.504 devine infinit, iar o scădere infinit − infinit (de ex. media din LayerNorm înapoi) dă NaN. **Nu există pas sărit:** nicio pază care să sară pasul și să micșoreze S (căutat în `gpu_i14.rs` @801k și `train_step.rs`; probabil, nu am citit tot pasul).
+- **Nu pare o fugă a antrenării:** normele și pierderea erau obișnuite până la pasul de dinainte (tabelul).
+- **Frecvența văzută:** faza 2 la 12 × 768 a mers 39.801 de pași la noaptea 1 și 13.150 la A2: **1 NaN în ~53.000 de pași** (doar orientativ, un singur caz). Pe bucăți (2 × 77.000 de pași) niciunul.
+- **Pentru B (16 × 768, 3 × 8):** micro-lotul are 1.536 de rânduri, nu 3.072, deci gradienții cu scară sunt de ~2 ori mai mari la cap (S / n = 10,7 față de 5,3): **riscul de NaN e probabil mai mare la B** (`NOAPTEA-B.md` § „NaN”).
+- **Îndreptare la K7 (`CORECTITUDINE.md`):** propunerea de a mări S la 2¹⁶ se retrage: A2 arată că marginea de sus contează mai mult decât cea de jos.
+
+#### Reluarea din 88.000: ce face codul (citit pe `36dee321`)
+- **Rândul de antrenare identic** (fără `antrenare punct-nou`) reia din 88.000: `reluare::row_phase` (@801k `reluare.rs` r. 90-104) vede semnătura „… dupa bucati 4”, neterminată → faza pe simboluri; `ckpt_513_find` (`gpu_i14.rs` @801k r. 21651-21695) cere aceeași semnătură și același start (`98c154eb…`, pachetul e pe disc) → reia cu greutățile, m, v, pierderile, normele și ceasul (10.332 s); loturile continuă de unde erau (`1526` r. 280: „cu aceleasi loturi”). Sigur (urmărit de două ori).
+- **Capcana (sigur):** dacă lista lui Q-25 se pune din nou întreagă, `antrenare punct-nou` scrie acordul pentru punctul 88.000 (`antrenare_model513.rs` r. 596-599, acordul e legat de pasul și semnătura punctului de acum) → rândul pornește **de la pasul 1** și scrie peste punct la pasul 4.000. Lista de reluare = doar rândul de antrenare + `antrenare punct-513`.
+- **Cât ține:** 18.240 − 10.332 = 7.908 s de ceas ≈ **28.400 de pași** la 278,6 ms → total **~116.400** (în banda 111.116–122.812); pe ceas ~2 h 15 min + punctele (~7 × 52 s) + pornirea ≈ **2 h 25 min**.
+- **Proba gratuită:** pașii 88.001–90.290 se refac cu aceleași greutăți, aceleași loturi și aceeași rată (6e-4 fixă, deci ceasul nu schimbă nimic). Înmulțirile folosesc numărători atomice doar pe întregi (`q8_wmax.comp` r. 125-126, `grid_barrier.comp`), deci pasul e **probabil același bit cu bit**. Pasul 90.290 din nou NaN, cu pierderea **2,7153902** → cauza e în calcul (S / f16), iar rândul tot cade acolo; trece → o cădere întâmplătoare (placă, copie).
+- **Cine poate vedea lotul:** pozițiile lui sunt 24 × 90.289 = **2.166.936 … 2.166.959** din `ferestre.bin` al lui S230 (în partea amestecată). Kronos le poate citi în Windows (de ex. un șir lung din același simbol).
+
+#### Predicția mea pentru reluare (scrisă înainte; nu o schimb)
+- **NaN din nou la pasul 90.290** (aceeași pierdere 2,7153902): cred mai mult așa (~60 %), fiindcă normele dinainte erau obișnuite și pasul e determinist; altfel trece și rândul ajunge la buget, ~116.400 de pași.
