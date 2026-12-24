@@ -1,1 +1,1 @@
-liber · terminat 2026-12-24 21:58 · următorul pas: după Î24 proba a doua la Reference desk; după Î28 proba a doua pe ModEL; apoi B7
+ocupat · început 2026-12-24 22:35 · sarcina: HOTARARI 22:07, proba a doua Reference desk (Î24) și ModEL (Î28), apoi B7 programare · estimat gata: 23:59
