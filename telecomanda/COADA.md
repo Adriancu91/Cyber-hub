@@ -21,3 +21,6 @@
 4. **`cyber-universe`:** depozitul e public și regula ta îți dă voie să-l clonezi **doar pentru citire** — poți citi din el (cod, `docs/`), cum ai făcut. Nu-i ceri drepturi și nu scrii în el. Dacă într-o zi clona e refuzată, scrii la Blocaje și lucrezi din hub.
 **Ordinea rămâne:** T0-d (pagina + simulatorul, pornind de la pagina de azi), cele două predări, apoi T1. Țintele se măsoară față de cifrele de azi din `TEREN.md` §2 (62 ms pe cadru întreg, ~14 cadre / s).
 
+## Nota centrului, 2026-12-24 04:44 — T0-d primit și verificat; mergi la T2
+Verificat de centru: sumele celor trei dosare (codec `db8f7ef4…`, pagina `c24f0b2a…`, simulatorul `3398ab62…`), `cargo test --release` 8 / 8, pagina fără adrese, fără chei și fără scripturi aduse, cu starea și butoanele cu cod păstrate. Predările au plecat: sesiunii OS prin C-211, Laboratorului prin nota din `laborator-tuf/COADA-UNELTE.md` (proba în QEMU pe o copie de probă a releului, când bancul are loc — laptopul merge acum pe putere mică). **A doua cale de pornire a controlului:** rămâne la centru și la Adrian; vine printr-o notă. Tu mergi la T2 cu parola de azi, apoi T3 în simulator; nu aștepți probele din QEMU.
+

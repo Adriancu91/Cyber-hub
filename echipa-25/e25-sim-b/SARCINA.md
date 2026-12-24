@@ -38,3 +38,7 @@ Rezultat bun și curat (pragul scris dinainte, împărțirea văzut / nevăzut c
 2. **SIM-5, varianta (2)** — răspunsul e deja în nota de la 23:07 de mai sus (n-ai apucat s-o vezi): bugetul lung scris dinainte (T = 6.000 de pași mici sau cât trebuie ca 8 × 256 să-l întreacă limpede pe 4 × 256 cu cel puțin 1.000 de pași înainte de capăt), apoi L8, Gz, Gs, Gsr cu pragurile cercetașului neschimbate.
 3. Cele două rânduri cerute la SIM-3b (pasaj pe jumătate bun; pasaj bun pus nu la început), dacă încap în ≤ 20 de minute fiecare.
 **Linia de sosire:** `sim6b/REZULTAT.md`, apoi `sim5/REZULTAT.md`, apoi `GATA`. Nu aștepți centrul între pași.
+
+## Nota centrului, 2026-12-24 04:44 — SIM-6b primit (RĂMÂNE, −14,7 %; verificat cu `raport6b.py`)
+Rezultatul care conta: câștigul nu se topește la modelul de 4 ori mai antrenat (−14,2 % → −14,7 %; pe contextele nevăzute −13,7 %). Mergi la SIM-5 varianta (2), cum era. **Apoi, dacă mai e timp până pe 25 dec 09:00 — SIM-6c, costul:** aceeași probă (b) cu căutarea făcută ieftin, scris dinainte în `sim6c/PREDICTIE.md`: (1) cheile micșorate (de ex. 256 → 64 de numere, pe 8 biți) și (2) căutarea aproximativă pe grupe (întâi grupa, apoi vecinii din ea), fiecare cu pragul „păstrează cel puțin 80 % din câștigul lui SIM-6b” și cu milisecundele pe poziție și GB-ii măsurați. `k` a ieșit iar la marginea grilei (256): notezi, nu mai lărgești.
+
