@@ -1,0 +1,109 @@
+{
+ "brat": "b-s1",
+ "treceri": 4,
+ "parte_text": 0.25,
+ "ferestre_brat": 15202,
+ "simboluri_unice": 1961058,
+ "ferestre_tot": 60811,
+ "pasi": 3800,
+ "pasi_plin": 3800,
+ "simboluri_vazute": 7843200,
+ "lot": 16,
+ "lr": 0.001,
+ "samanta": 1,
+ "gata": false,
+ "istoric": [
+  {
+   "pas": 0,
+   "treceri_facute": 0.0,
+   "bpb_proba": 3.886964407761421,
+   "bpb_text_propriu": 3.9433132684959697,
+   "diferenta": -0.05634886073454881,
+   "lr": 1e-05,
+   "sec": 12.7
+  },
+  {
+   "pas": 250,
+   "treceri_facute": 0.263,
+   "bpb_proba": 2.7247356239734617,
+   "bpb_text_propriu": 2.7425515338598125,
+   "diferenta": -0.017815909886350845,
+   "lr": 0.000996403566643042,
+   "sec": 139.3
+  },
+  {
+   "pas": 500,
+   "treceri_facute": 0.526,
+   "bpb_proba": 2.50321872264226,
+   "bpb_text_propriu": 2.5019130761824653,
+   "diferenta": 0.001305646459794918,
+   "lr": 0.0009744219854136602,
+   "sec": 267.0
+  },
+  {
+   "pas": 750,
+   "treceri_facute": 0.789,
+   "bpb_proba": 2.3695639565838644,
+   "bpb_text_propriu": 2.3456224628285254,
+   "diferenta": 0.02394149375533905,
+   "lr": 0.0009333883040883616,
+   "sec": 381.2
+  },
+  {
+   "pas": 1000,
+   "treceri_facute": 1.052,
+   "bpb_proba": 2.2894025631696264,
+   "bpb_text_propriu": 2.24404206609932,
+   "diferenta": 0.045360497070306316,
+   "lr": 0.0008751445050120331,
+   "sec": 501.6
+  },
+  {
+   "pas": 1250,
+   "treceri_facute": 1.316,
+   "bpb_proba": 2.216424096503807,
+   "bpb_text_propriu": 2.152610588176217,
+   "diferenta": 0.06381350832758992,
+   "lr": 0.0008023051244907685,
+   "sec": 620.4
+  },
+  {
+   "pas": 1500,
+   "treceri_facute": 1.579,
+   "bpb_proba": 2.1513083979292174,
+   "bpb_text_propriu": 2.065614457488443,
+   "diferenta": 0.08569394044077416,
+   "lr": 0.0007181398875065649,
+   "sec": 751.9
+  },
+  {
+   "pas": 1750,
+   "treceri_facute": 1.842,
+   "bpb_proba": 2.1056104227092916,
+   "bpb_text_propriu": 2.002019573045366,
+   "diferenta": 0.10359084966392551,
+   "lr": 0.0006264269313254657,
+   "sec": 861.5
+  },
+  {
+   "pas": 2000,
+   "treceri_facute": 2.105,
+   "bpb_proba": 2.063962837543893,
+   "bpb_text_propriu": 1.9383966520461597,
+   "diferenta": 0.12556618549773324,
+   "lr": 0.0005312832067212431,
+   "sec": 976.0
+  },
+  {
+   "pas": 2250,
+   "treceri_facute": 2.368,
+   "bpb_proba": 2.0288234758494372,
+   "bpb_text_propriu": 1.8878826856480346,
+   "diferenta": 0.1409407902014026,
+   "lr": 0.0004369796700226351,
+   "sec": 1108.5
+  }
+ ],
+ "fire": 2,
+ "sec_total": 1150.5
+}
