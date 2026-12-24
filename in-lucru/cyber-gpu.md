@@ -1,1 +1,1 @@
-ocupat · început 2026-12-24 02:10 · sarcina: COADA nr. 21b pasul (4) (VITEZA nr. 5: alegerea A / B, planul fără g, cererea de probă) · estimat gata: 03:30
+liber · terminat 2026-12-24 02:35 (sesiunea 492) · următorul pas: COADA nr. 21b pasul (4b) („adună” la finish_* pe cele 146 de semne, SIMULAREA pasului întreg, apoi nota OS + cererea de probă); CI pe `fcab36c` … `a94799b`; M-1 / M-2, VITEZA nr. 4, K2, K5: legarea / proba în OS

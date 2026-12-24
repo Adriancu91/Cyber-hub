@@ -1,15 +1,15 @@
 # Stare: Cyber-GPU (`cyber-gpu`)
-**Actualizat:** 2026-12-24 01:40 (ora României) · **de:** sesiunea Cyber-GPU 491 (cloud, fără placă) — verdictul K1 pe noaptea M-A, faza întâi (MĂSURAT)
+**Actualizat:** 2026-12-24 02:35 (ora României) · **de:** sesiunea Cyber-GPU 492 (cloud, fără placă) — VITEZA nr. 5 pasul (4a): varianta A aleasă (CALCUL)
 
 ## Acum
 - **K1 pe placă (MĂSURAT, M-A faza întâi, `cand-801k` = OS `36dee32`, raportul `ciclu-auto-20261224-0007`): R-K1a DA** — tăierea la 1,000 pe media celor 4 micro-loturi,
   `check_clip: DA`, jurnalul x1000 = 1000 (predicția 95 %, împlinită); **R-K1b NEDECIS** (K-C1 a pornit din alt model, `c014…` ≠ `cf92…`). `4d5e237`, T508 3/3; `integrare/cyber-gpu/C-210/verdict_C-210_K1_M-A.md`.
-- **VITEZA nr. 5 p. (1)–(3) (SIMULARE, T505 5/5 `e163d45`, T506 4/4 `fcab36c`, T507 4/4 `5717db2`; predicțiile înainte, ultima `939b051`):** sumele pe coloane și
-  dW pe 8 biți adună în `acc` la bit; **cap-dW**: program nou `mm_tc_v10_tn_add` (`e770b1bb…`), tabelul de simboluri în 2 ulp ale sumei termenilor (la limită), restul la bit; varianta A (fără program nou, −326 MiB) notată. Oprite implicit: **nimic de legat încă**.
+- **VITEZA nr. 5 (SIMULARE / CALCUL, T505–T507, T509 4/4 `a94799b`; predicțiile înainte, ultima `4c637b9`): aleasă varianta A** — `g` devine locul sumei,
+  `tab` (48 MiB) doar pentru tabelul de simboluri: **−325,96 MiB** față de `acc`, biți neschimbați, 1 program nou (`colsum_tab_add`). Harta lui `g` pe #513: 100 %. Lipsește (4b): „adună” la `finish_*`. **Nimic de legat încă.**
 - **M-1 / M-2 (SIMULARE / CALCUL, T504 8/8, `253b531`):** starea peste 4 GiB merge în bibliotecă (limita e în OS); `admit`, `gate` („NU INCAPE”); **M-2 „P comun”:**
   +618 MiB la 7 372 măsurați, aceiași biți → 26 × 768 la 3 × 8 fără nimic în RAM. **G-1a TRECE** (Δ 0, prezis 85 %). **VITEZA nr. 4**, **K2 / K5 / K3**: la legare.
 - **Lanțul implicit** (MĂSURAT): `--pas-q8` cu `-wq`, A1, `-wqa`, `-cst`, `-pmax`. **Martorul** os-630 (lot 6, date reale): **70,334 ms = 43 675 simb/s**; 6 × 4: **273,3 ms**. Recordul: doar `placa/record.json`.
-- **C-210 (SIMULARE, oprit implicit):** M-1 p. 1 (T498), G-1 (T499), drumul de mărire (T500); C-209 (T497), C-206 p. 5 (T496). **Nopți: 7 din 7 bune** (3.8; nu 3.10). CI: verde până la `f4cc9ec` (și `2a59e80`; `05cd07d` stable verde); `253b531` … `4d5e237` în lucru / la rând (~3 h pe rulare).
+- **C-210 (SIMULARE, oprit implicit):** M-1 p. 1 (T498), G-1 (T499), drumul de mărire (T500); C-209 (T497), C-206 p. 5 (T496). **Nopți: 7 din 7 bune** (3.8; nu 3.10). CI: verde până la `e163d45`; `fcab36c` … `a94799b` în lucru / la rând (~3 h pe rulare).
 
 ## Predări deschise (copii la octet: `integrare/cyber-gpu/C-198/` … `C-209/`, `C-210/`)
 | Către | Ce | Nota | Commit | Nou pentru placă | Predicția și regula |
@@ -35,6 +35,6 @@ Parcate [SG-8, SG-12]: C-180, „maximele” 2b, a doua coadă, `-wsf` / `-wsu`,
 
 ## Ce urmează și ce aștept
 - **M-1 / M-2:** legarea în OS, proba M-1 reluată și proba M-2 (centrul) → verdictele cu `PROBE-1.md` și `judge_p_only_probe`. **VITEZA nr. 4, K2, K5:** legarea în OS.
-- **La noi:** COADA nr. 21b pasul (4) — alegerea A (−326 MiB, 1 program nou, biți neschimbați) / B (−374 MiB, 2 programe noi), planul fără `g`, predicția + cererea de probă.
+- **La noi:** COADA nr. 21b pasul (4b) — „adună” la `finish_*` pe cele 146 de semne, refuzul semnelor neaplicate, SIMULAREA pasului întreg; apoi nota OS + cererea de probă (R-V5a pierderile la bit, R-V5b +326 MiB, scrise înainte).
 - **Drumul de mărire:** legarea în OS, apoi proba DP (centrul) → verdictul DP; abia apoi brațul B al lui S222. **C-206 p. 5:** legarea, apoi P1–P3. **C-205 p. 3, C-209:** 16 × 768 are „da” (10:40); peste el: alt „da”.
 - **Aștept:** primul E10 pe placă (N4); vitezele, după poarta 3.10. **De la centru:** tag-ul `stabil-2026-12-08` pe `89632df`. **Blocaje:** niciuna la mine.
