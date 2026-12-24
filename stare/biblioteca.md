@@ -1,25 +1,26 @@
 # Stare: Biblioteca lui Kronos (`biblioteca`)
 
-**Actualizat:** 2026-12-24 15:48 (ora României) · **de:** sesiunea biblioteca (prima tură)
+**Actualizat:** 2026-12-24 17:54 (ora României) · **de:** sesiunea biblioteca (tura a doua)
 
 ## Acum
-- **B0 gata:** `biblioteca/CE-AVEM.md` — ce a învățat Kronos până azi, pe rafturi. Cifra principală: din W2 doar ~40 % e text scris de oameni (Wikipedia, web, Wikisource, Europarl, cod); ~53 % e text de model (TinyStories, fabulele, cod_instruct), care nu poate intra în bibliotecă (SOCOTIT din regula amestecului).
-- **B1 făcut pentru treptele 1–5** (+ o primă privire la 6–8): `biblioteca/CATALOG.md` — 30 de surse, licența citită azi în pagina fiecăreia, mărimile din server sau măsurate pe probe mici (în afara hub-ului). Respinse, cu motivul: `biblioteca/NU-SE-POATE.md` (de ex. dexonline, ProofWiki — „ai-train=no”, Stack Exchange, manualele școlare, OpenStax după martie 2026).
-- **B1b gata:** `biblioteca/ACOPERIRE.md` — tabla treaptă × fel de text, pentru Adrian: în română avem doar explicații (Wikipedia); întrebări-răspuns, rezolvări pas cu pas și discuții aproape lipsesc.
-- Găsit: discuțiile articolelor Wikipediei (cea mai mare sursă de discuție în română) se pot lua doar în zilele 1–6 ale lunii și doar până în ianuarie 2027; OpenStax a trecut la licență NC abia pe 12 mar 2026 (versiunile vechi sunt CC BY).
+- **Hotărârile Î1–Î7** trecute în `biblioteca/HOTARARI.md`. **CATALOG recitit** (cererea de la 17:19): fiecare pagină de licență deschisă azi, cu adresa; ce n-am citit eu = „DE RECITIT”. Îndreptări: MDN (exemplele vechi sunt MIT), Rust Book (Apache-2.0 sau MIT, lămurit). `CE-AVEM.md`: sus, îndreptarea „varianta 1” (fără textele de model din 23 dec, cifrele din §7 al pre-înregistrării Kronos).
+- **B1 treptele 9–12 gata** (`CATALOG.md`): EUR-Lex și DGT-Acquis (drept UE în română), Reference desk EN (Q&A liber în locul Stack Exchange), MedlinePlus (doar părțile publice), PubMed Central și arXiv (doar CC BY / CC0), PEP-urile Python. Golul: la treptele 9–12 nu există manuale libere în română.
+- **B2 făcut (rețeta):** `biblioteca/potrivire/wikipedia_ro.tsv` (2.387 de reguli, 40 de rafturi pe treptele hărții + 3 semne), testul pe articole inventate 12/12, proba pe primele 10.100 de articole (aici, în afara hub-ului): 30 luate la întâmplare — 26 bine, 2 parțial, 2 fără raft, 0 greșit. Fișa, predicția și rețeta: `biblioteca/rafturi/wikipedia-ro.md`.
+- **Ciorna rețetei discuțiilor articolelor** (Î2): `biblioteca/retete/discutii-articole/RETETA.md`. Fereastra **1–6 ianuarie (UTC)** e adevărată (serverul refuză acum fișierul, cu explicația).
 
 ## Urmează
-- B1 pentru treptele 6–12 (pe larg), apoi **B2** — Wikipedia pe domenii (arhiva e deja pe TUF).
-- Rețeta „Wikimedia RO mic” (după răspunsul la Î1); rețeta discuțiilor articolelor înainte de 1 ianuarie (dacă Î2 = da).
+- Rețeta „Wikimedia RO mic” (Î1 aprobat): cele 6 arhive mici aduse aici, proba de 30 pe fiecare; apoi B3.
+- După rularea B2 pe TUF: îndrept potrivirea după `numaratori.json`, proba de 30 pe rafturile mici.
 
 ## Ce oferă proiectul celorlalți
-- PREDARE → kronos: nimic încă (niciun raft gata). Pentru centru și Adrian: `CE-AVEM.md`, `ACOPERIRE.md`, `CATALOG.md`.
+- **PREDARE → centru:** rețeta B2 de rulat pe TUF (`rafturi/wikipedia-ro.md` §5): arhiva deja pe TUF, programele `categorii` + `raft` din `pachet_kronos`, potrivirea SHA-256 `0be6a547…`, ~3 min, 268 MB RAM, prioritate mică; în hub doar `numaratori.json`; judecata: predicția din §4.
+- **PREDARE → e25-pachete:** `discutii` primește azi doar spațiul 4; pentru Î2 trebuie spațiul 1 cu regulile din `retete/discutii-articole/RETETA.md` §3 (un fir = o secțiune, fără „oameni în viață” după B2, fire cu e-mail / telefon / adresă aruncate, roboții afară, ≥2 vorbitori + răspuns >20 de cuvinte), gata înainte de 1 ianuarie.
+- **PREDARE → e25-note** (curățarea, în ordinea asta): ş ţ cu sedilă → ș ț; codări stricate (UTF-8 citit ca Latin-1 / Windows-1250); cuvinte rupte cu cratimă la capăt de rând; resturi de marcaj wiki (`{{`, `[[`, `''`, `<ref>`); dubluri exacte pe paragraf; ghicirea limbii pe paragraf. **Ortografia veche (â / î) nu se atinge.**
 
 ## De ce are nevoie de la ceilalți
-- nimic azi.
+- Laboratorul: rularea B2 (prin centru); `e25-pachete`: spațiul 1 la `discutii`.
 
 ## Blocaje
-- Aștept centrul (aprobare): Î1 — rețeta „Wikimedia RO mic” (6 arhive, ~86 MB comprimat). Pe larg: `biblioteca/INTREBARI.md`.
-- Aștept centrul (părere): Î2 — discuțiile articolelor Wikipedia (date despre oameni; fereastra 1–6 ianuarie 2027).
-- Aștept centrul (părere): Î3 Wikicitat doar proverbe; Î4 Wikționar (intrări puse de roboți?); Î5 știrile cu anul lor; Î6 Stack Exchange = nu; Î7 OpenStax doar reviziile CC BY.
-- Aștept centrul: de adăugat în hartă — nimic deocamdată.
+- Aștept centrul (aprobare): rularea B2 pe TUF (`PREDARE → centru`), aducerea discuțiilor în 1–6 ian (notă separată).
+- Aștept centrul (părere): Î9 drept UE (traducere oficială: e și automată?), Î10 Reference desk, Î11 MedlinePlus (`robots.txt` oprește `/xml/`), Î12 lucrări științifice doar dinainte de 2023, Î13 articolele „create automat” (recomand afară), Î14 paginile „traduse de la Wikipedia în …”, Î15 cum citesc proba de 30 de fire. Pe larg: `biblioteca/INTREBARI.md`.
+- Aștept centrul: de adăugat în hartă — nimic.

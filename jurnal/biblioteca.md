@@ -1,1 +1,2 @@
 - 2026-12-24 15:48 — B0 (`CE-AVEM.md`), B1 treptele 1–5 + privire 6–8 (`CATALOG.md`, `NU-SE-POATE.md`, `INTREBARI.md` Î1–Î7), B1b (`ACOPERIRE.md`). Nicio aducere mare; probe mici de 4 arhive Wikimedia în afara hub-ului.
+- 2026-12-24 17:54 — HOTARARI (Î1–Î7), CATALOG recitit (DE RECITIT marcat), B1 treptele 9–12, B2: potrivirea categorie → raft + test 12/12 + probă 30 (26/2/2/0) + rețeta TUF; ciorna rețetei discuțiilor articolelor (fereastra 1–6 ian confirmată); Î8–Î15.
