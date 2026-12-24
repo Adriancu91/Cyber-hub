@@ -1,7 +1,7 @@
 //! `wiki_nou`: bucata nouă de Wikipedia (`../WIKI-NOU.md`), din articolele deja desfăcute, doar cu crate-ul.
 //!
 //! ```text
-//! wiki_nou --articole articole.jsonl --w2-id-titlu id_titlu.tsv --w2-curat antrenare.txt [--w2-curat validare.txt]
+//! wiki_nou --articole articole.jsonl --w2-id-titlu id_titlu.tsv [--w2-curat antrenare.txt] [--w2-curat validare.txt]
 //!          [--deoparte titluri.txt] [--ferit validare_curata.txt | examen.json ...] [--tokenizer bpe_16384.json]
 //!          --sursa <nume arhivă> --sha256-sursa <sumă> --desfacere <cum> --iesire <dosar nou>
 //! ```
@@ -81,8 +81,10 @@ fn ruleaza() -> Result<(), String> {
     if !a.is_empty() {
         return Err(format!("argumente necunoscute: {:?}", a));
     }
-    if id_titlu.is_empty() || curat.is_empty() {
-        return Err(String::from("trebuie cel puțin un --w2-id-titlu și un --w2-curat"));
+    // `--w2-curat` poate lipsi (pe TUF nu sunt textele curățate ale W2): atunci pasul „la fel ca în W2” nu scoate nimic,
+    // iar manifestul arată `w2_curat` gol (RULARE-TUF.md); `--w2-id-titlu` rămâne obligatoriu
+    if id_titlu.is_empty() {
+        return Err(String::from("trebuie cel puțin un --w2-id-titlu"));
     }
     if iesire.exists() {
         return Err(format!("{} există deja", iesire.display()));

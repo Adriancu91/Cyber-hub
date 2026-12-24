@@ -95,3 +95,12 @@ regula 9: numele simple și formulele de încheiere.
 `cargo run --release --bin discutii -- --arhiva rowiki-20261201-pages-articles-multistream.xml.bz2 --iesire discutii_ro
 --tokenizer bpe_16384.json --sha256-sursa <suma>`. Socoteala (nu măsurat): cele 304 pagini, la ~17 fire pe pagină cât am
 văzut, ar da câteva mii de fire și câteva milioane de simboluri; cifra adevărată o dă rularea.
+
+## 7. Câtă conversație adevărată e (runda a douăsprezecea; `--bin masura_fire`)
+`masura_fire fire.jsonl [--tokenizer …] [--prag-cuvinte 20]` scrie doar numere: firele cu cel puțin un răspuns de **peste 20
+de cuvinte** al altcuiva decât cel care a întrebat, răspunsurile, lungimile (mediana, p90, media, în cuvinte), cuvintele și
+simbolurile firelor „bune”, pe toate / până în 2022 / fără an / Oracol / Cafenea. Pe proba de 5 fluxuri
+(`discutii_masura_5fluxuri.json`): **60 din 86 de fire** (70 %) au un răspuns lung (47 din 65 până în 2022); 407 răspunsuri ale
+altora, 266 lungi; mediana unui răspuns 30 de cuvinte (p90 124), a unei întrebări 30 (p90 95); firele bune au 26.822 de
+cuvinte = **48.931 de simboluri** W2 (40.385 până în 2022). Pe arhiva întreagă: `RULARE-TUF.md` pasul 3. Proba programului:
+`tests/masura_fire.rs` (4 fire scrise de noi, numerele socotite de mână).

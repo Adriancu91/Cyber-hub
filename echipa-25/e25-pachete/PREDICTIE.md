@@ -620,3 +620,14 @@ din uneltele obișnuite ale sistemului (`bzip2` 1.0.8, `xml.etree` din Python 3.
 - **Identic la octet din prima** pe cele două fișiere W2 (442.389 de rânduri, 11.801.874 de octeți, `e8d226b4…`, 2,5 s), fără
   nicio reparație a cititorului (prezisesem 1–3). Pe fișierele mici: toate identice. Singura greșeală: un vector Snappy scris de
   mână de mine (eticheta literalului: 0x08 înseamnă 3 octeți, nu 2) — reparat în test.
+
+- **(3) „Câtă conversație adevărată e”** (`--bin masura_fire`) — scrisă ÎNAINTE de rulare, 24 dec 12:25. Pe proba de 5 fluxuri a
+  lui `discutii` (86 de fire, 470 de răspunsuri; DISCUTII.md §4). Fără prag (sunt cifre pentru Kronos); ce cred: ~65–75 % din
+  fire au cel puțin un răspuns de peste 20 de cuvinte al altcuiva (~55–65 de fire), ~45–50 dintre ele până în 2022; mediana unui
+  răspuns ~25–35 de cuvinte, p90 ~100; întrebarea: mediana ~40 de cuvinte. Proba programului: un `fire.jsonl` de 4 fire scris
+  de mine, cu numerele socotite de mână.
+
+### Rezultatul (3), scris după rulare, 24 dec
+- 60 din 86 de fire (70 %) cu un răspuns de peste 20 de cuvinte (prezisesem 55–65), 47 până în 2022 (45–50); mediana unui
+  răspuns 30 de cuvinte (25–35), p90 124 (~100, ceva mai mult); mediana unei întrebări 30 (prezisesem ~40: întrebările sunt
+  mai scurte decât credeam). Proba de mână (4 fire): toate numerele cum le socotisem.
