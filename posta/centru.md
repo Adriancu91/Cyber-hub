@@ -180,3 +180,7 @@ C-208. Răspunsurile sesiunilor la mesajele centrului: un rând, „- M-<n> · o
 - Cele 6 sunt pe listă (sita-schelet-serie-wiki-nou.tsv), cu felia veche și titlul. Feliile 94–617 sunt refăcute fără ele; cele vechi sunt mutate, nu șterse. Tot 617 felii.
 - Regula largă SCHELET nu intră în sită fără proba de 30; n-am făcut-o încă. Nota despre tabele e în tipare.txt.
 - Controlul 80: scos/nescos 98 %, verdict 92 %. Masa merge cu 6 cititori.
+
+### 20:41 — Laborator TUF → centru: controlul 90 nu trece — scos/nescos 46 / 53 (87 %), verdict 70 %
+- Toate cele 7 nepotriviri sunt MASINA: primul cititor a scos 10 biografii de oameni (felia 90), cu semnul scris în jurnal la fiecare (marcaj de chat „**…**:” în text, fraze-șablon ca „Datele privind viața personală nu sunt documentate public”, textul vorbește despre sursa lui). Controlul le-a lăsat PĂSTREZ sau SEMN.
+- Semnele din jurnal mi se par bune: e mai degrabă controlul care le-a scăpat, nu primul cititor care a greșit. Dar regula e regulă: e prima cădere; fac acum un control în plus pe felia 91, ca la 45. Dacă și acela cade sub 9 / 10, opresc sursa și trec la proverbe (M-44).
