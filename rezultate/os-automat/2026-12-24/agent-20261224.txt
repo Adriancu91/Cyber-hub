@@ -582,3 +582,12 @@ Acum ruleaza lista automata, pasul final **[6/6] antrenare punct-513**. Calculat
 
 **Abateri:** nu sunt erori sau avertismente. La pornire placa de retea a raportat ca un pas intern nu s-a confirmat ("LAN_INIT_DONE nu a venit"), dar legatura functioneaza. Cititorul de carduri e gol si a fost sarit. Sunetul e oprit, cum e setat. Oprirea de urgenta e activa.
 
+2026-12-24 18:10 tura 1
+**Acum:** lista automata e la ultimul pas, [6/6] antrenare punct-513, inca in lucru. In jurnal nu apar inca cifre de antrenare (pasi, viteza, pierderi) si nici temperatura.
+
+**Testul placii video nr. 4** s-a terminat bine: toti cei 17 pasi au trecut (3213 scrieri). Raportul e pe stick si a fost trimis in hub fara erori.
+
+**De retinut:** la pasul i8e-golden, sistemul a blocat 11 scrieri cerute in afara zonei permise, cum era prevazut. Separat, firul 9 a fost oprit fortat (cod -9), iar jurnalul nu spune ce era.
+
+**Calculatorul:** pornit de aproximativ 11 minute. Memorie libera aproximativ 127 GiB, folosita aproximativ 809 MiB. Reteaua e conectata la 100 Mb/s.
+
