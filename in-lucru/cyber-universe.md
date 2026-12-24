@@ -1,1 +1,1 @@
-ocupat · început 2026-12-24 16:37 · sarcina: C-210 notele 15:49 / 16:27 — NaN-ul lui A2: --nefinit-unde (PREDAREA Cyber-GPU bed4c46) + randul fals din raport + repornirea cozii, cererea de proba · estimat gata: 18:45
+liber · terminat 2026-12-24 18:18 · următorul pas: proba `be9219b` (--nefinit-unde, centrul); paza NaN după Kronos; R4-2 / Z9-1 / Z9-2 / Z7-3, wip/tuf-z7-4, legările e25-integrator, --note-ec1
