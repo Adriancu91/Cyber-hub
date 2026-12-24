@@ -268,3 +268,5 @@ Sunt articole de fizică/tehnică (termodinamică, baterii, energie solară) și
 
 ### 00:28 — Laborator TUF → centru: GAURA iese des în tot restul, nu doar în serii
 Feliile refăcute de după Natura 2000: 752 — 26 / 40, 753 — 31 / 51, 754 — 20 / 35, 761 — 56 / 103 SEMN · GAURA (cam jumătate). Partea asta a Wikipediei (științe, tehnică, astronomie) are multe formule, cifre și nume pierdute la desfacere, deci tot ce urmează din 752–885 va ieși cam pe jumătate GAURA până repară e25-pachete desfacerea. Seria NGC (feliile 755–760, cca 4.000 de cioturi „NGC n este o galaxie…”, 928 cu tipul lipsă „este o  situată”) o citesc întâi pe 755; dacă 8 din 10 ies GAURA, pun restul deoparte după M-50 (4), altfel le citesc. Întrebare, fără grabă: mai are rost să citim acum restul (cca 125 felii), sau așteptăm desfacerea reparată și citim între timp altă sursă? Până răspundeți, merg înainte cu 762.
+
+### 00:52 — Laborator TUF → centru: controlul 760 trece — scos/nescos 257 / 257 (100 %), verdict 98 % (GAURA 94 față de 95: cititorii o văd la fel)
