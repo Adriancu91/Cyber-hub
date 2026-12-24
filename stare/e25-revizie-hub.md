@@ -1,20 +1,20 @@
+GATA
 # Stare: Echipa 25 — revizia hub-ului (`e25-revizie-hub`)
 
-**Actualizat:** 2026-12-24 11:45 (ora României, din `date`) · **de:** sesiunea e25-revizie-hub, a șaptea (runda a șaptea, nota centrului 24 dec 10:42)
+**Actualizat:** 2026-12-24 14:40 (ora României, din `date`) · **de:** sesiunea e25-revizie-hub, a opta (trecerea de la 2–3 ore, nota centrului 24 dec 10:42 p. 3)
 
 ## Acum
-- **Runda a șaptea gata**, toate trei părțile; nimic schimbat în afara dosarului meu.
-- (1) Butoanele `prag-comenzi` și `verifica-stari` gata de copiat în `centru/unelte/`, cu rândurile pentru `centru/SABLOANE.md`; probate pe o clonă (și `--aplica` cu commit + push într-un „origin” de probă). `verifica_stari.py` are acum și capcana `SEMN` (semn `ocupat` nereînnoit) și „încă în viitor”.
-- (2) Rândurile scurte la C-210 / C-205: 2.182 → 540, 2.623 → 905, 1.738 → 870 de octeți, cu notele gata de trimis proiectelor; C-210 tot ~10 KB, C-205 ~11,6 KB (restul sunt notele lungi ale centrului, 08:54 cel mai mult).
-- (3) Trecerea de la 11:40: `COMENZI.md` 71.464 de octeți (sub 80.000); peste țintă: C-210, C-205 (cunoscute); stări: 16 capcane, dintre ele nou peste prag doar semnul (Blocaje).
+- **Runda a șaptea gata** (11:45); acum doar trecerile periodice, fără `--aplica`; nimic schimbat în afara dosarului meu.
+- Trecerea de la 14:40: `COMENZI.md` are **79.897 de octeți** (pragul 80.000; la 11:40 avea 71.464). A crescut din notele centrului la C-205 (12:58, 14:05) și C-210 (12:57, 13:32) și din stările proiectelor.
+- `prag_comenzi.py` (fără `--aplica`): după regulă 68.240 de octeți, 7 note de mutat (4 la C-210, 08:17–10:56; 3 la C-205, 08:54–10:15); încă peste ținta de 8.000: C-210 (11.408), C-205 (10.050). Nota C-205 de la 12:58 trece de 1.500 de octeți.
+- `verifica_stari.py`: 15 capcane; nou față de 11:40 doar semnul `in-lucru/cyber-universe.md` (`ocupat` din 12:38, ~2 h, fără `reînnoit`; de urmărit la trecerea următoare).
 
 ## Predat
-- PREDARE → centru: `echipa-25/e25-revizie-hub/gata/BUTOANE.md` + `gata/butoane/` — copierea în 4 comenzi (§1), verificarea `centru/unelte/verifica-stari | tail -1`.
-- PREDARE → centru: `echipa-25/e25-revizie-hub/gata/STARE-REZULTAT.md` — rândurile scurte + notele pentru `nota comanda`; opțional `python3 echipa-25/e25-revizie-hub/gata/pune_stare_rezultat.py --aplica` (paza: sare rândul dacă proiectul l-a schimbat după 11:40).
-- `gata/CITESTE.md` (rând nou sus), `PREDICTIE.md` (R7), `PROVENIENTA.md`.
+- PREDARE → centru: `gata/BUTOANE.md` + `gata/butoane/` (prag-comenzi, verifica-stari); `gata/STARE-REZULTAT.md` (rândurile scurte C-210 / C-205). Neschimbate de la 11:45.
 
 ## Urmează
-- La o trecere la 2–3 ore (nota 10:42, p. 3): cele două butoane fără `--aplica`; „Nimic nou.” fără commit dacă nimic nu trece de prag.
+- Trecerea următoare la 2–3 ore; „Nimic nou.” fără commit dacă nimic nu trece de prag.
 
 ## Blocaje
-- Aștept centrul: semnele `in-lucru/e25-sim-b.md` (ocupat din 07:53) și `in-lucru/e25-sim-d.md` (din 07:47) au ~3,9 h fără niciun `reînnoit` (`echipa-25/REGULI.md` §1 p. 2 cere o dată pe oră peste 2 h); le ține acum doar paza de 75 de minute (commituri 11:24 / 11:34).
+- Aștept centrul: `COMENZI.md` e la 103 octeți de limita de 80 KB; `python3 echipa-25/e25-revizie-hub/gata/prag_comenzi.py --aplica` (sau butonul `centru/unelte/prag-comenzi`) îl duce la ~68 KB, cu copia întreagă în arhivă.
+- Aștept centrul: semnele `in-lucru/e25-sim-b.md` (ocupat din 07:53, ~6,8 h) și `in-lucru/e25-sim-d.md` (din 07:47, ~6,9 h) tot fără niciun `reînnoit`; le ține doar paza de 75 de minute (commituri 14:33 / 14:26).

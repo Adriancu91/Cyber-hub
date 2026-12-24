@@ -1,1 +1,1 @@
-ocupat · început 2026-12-24 14:40 · sarcina: trecerea de la 2–3 ore (prag-comenzi, verifica-stari) · estimat gata: 14:50
+liber · terminat 2026-12-24 14:40 · următorul pas: o trecere la 2–3 ore cu prag-comenzi și verifica-stari (fără --aplica), sau o notă nouă a centrului în SARCINA.md
