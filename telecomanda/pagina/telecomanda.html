@@ -56,6 +56,8 @@
   /* What must be seen now, also on a phone, where the last message has no room in the bar. The script puts it over the picture. */
   #vorba { position: fixed; transform: translateX(-50%); z-index: 3; width: max-content; max-width: min(480px, calc(100% - 24px)); padding: 8px 14px;
     border-radius: 8px; border: 1px solid var(--mediu); background: var(--panou); font-size: 14px; pointer-events: none; white-space: normal; }
+  #harta { position: fixed; z-index: 2; background: rgb(16 20 26 / .6); outline: 1px solid var(--slab); pointer-events: none; }
+  #harta div { position: absolute; outline: 2px solid var(--accent); }
   /* A key that the OS said it does not know. It can still be pressed: a newer OS may know it. */
   button.nestiut { color: var(--slab); border-style: dashed; }
   #bara { display: flex; flex-wrap: wrap; gap: 6px; padding: 6px 8px; align-items: center; background: var(--panou); }
@@ -68,6 +70,12 @@
   #legari li { padding: 6px 0; border-bottom: 1px solid var(--linie); overflow-wrap: anywhere; }
   #legari .acum { color: var(--bine); } #legari .gresit { color: var(--rau); }
   #intrare summary { min-height: 44px; display: flex; align-items: center; color: var(--slab); cursor: pointer; }
+  #pereche[open] { display: grid; gap: 10px; padding-bottom: 14px; border-bottom: 1px solid var(--linie); }
+  #pereche p { margin: 0 0 10px; font-size: 14px; }
+  #cod { text-transform: uppercase; letter-spacing: 2px; font-size: 20px; margin-bottom: 10px; }
+  #pereche button { width: 100%; margin-bottom: 10px; }
+  #cifrele { text-align: center; font-size: 14px; }
+  #cifrele b { display: block; font-size: 44px; letter-spacing: 8px; font-variant-numeric: tabular-nums; }
   #intrare ul { margin: 0; padding-left: 20px; font-size: 14px; color: var(--slab); }
   #comenzi { max-height: 45vh; overflow-y: auto; padding: 0 8px 8px; }
   .rand { display: flex; gap: 6px; flex-wrap: wrap; margin-top: 8px; }
@@ -80,8 +88,17 @@
   body.aduce #loc { outline: 3px dashed var(--accent); outline-offset: -3px; }
   #mesaje { margin-top: 8px; font-size: 13px; color: var(--slab); max-height: 7.5em; overflow-y: auto; white-space: pre-wrap; }
   label { font-size: 14px; color: var(--slab); }
-  /* Only the picture: the bars go, one small button stays. */
-  #iesire { position: fixed; top: 8px; right: 8px; opacity: .6; }
+  /* What changes the workstation's work: closed, at the end, far from everything else and from one another. */
+  #grele { margin-top: 28px; border-top: 1px solid var(--linie); font-size: 14px; color: var(--slab); }
+  #grele summary { min-height: 48px; display: flex; align-items: center; cursor: pointer; }
+  #grele p { margin: 0 0 24px; }
+  #grele button { display: block; width: 100%; max-width: 360px; margin-bottom: 28px; }
+  #grele[open] { padding-bottom: 28px; }
+  #grele button:last-child { margin-bottom: 0; }
+  /* Only the picture: the bars go, one small button stays; it also says whether one only looks. */
+  #iesire { position: fixed; top: 8px; right: 8px; opacity: .7; padding: 4px 10px; font-size: 13px; }
+  body.control #iesire, body.control #stare { background: var(--accent); color: #fff; }
+  body.control #stare { border-radius: 6px; padding: 0 8px; }
   body.plin header, body.plin #bara, body.plin #comenzi, body.plin #rapide { display: none; }
   /* A finger instead of a mouse. */
   body.deget { padding: env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left); }
@@ -137,6 +154,19 @@
   <span id="stare" role="status">neconectat</span>
 </header>
 <section id="intrare">
+  <details id="pereche" hidden>
+    <summary>Leagă acest aparat cu un cod de pe monitor</summary>
+    <p>La tastatura calculatorului scrie <b>telecomanda adauga</b>. Pe monitor apar 12 semne, bune 5 minute: scrie-le aici.</p>
+    <div id="pictograma-intai" hidden>
+      <p><b>Întâi pune pictograma</b> (butonul de trimitere, apoi „Adaugă pe ecranul principal”), deschide-o și scrie codul acolo:
+        ce ține minte pagina aceasta nu ajunge în pictogramă.</p>
+      <button id="b-cod" hidden>Copiază codul</button>
+    </div>
+    <input id="cod" type="text" autocomplete="off" autocapitalize="characters" spellcheck="false" maxlength="24"
+      aria-label="codul de pe monitor" placeholder="cele 12 semne">
+    <button id="b-pereche" class="principal">Leagă acest aparat</button>
+    <div id="cifrele" role="status" hidden><b></b><span>Același număr trebuie să fie pe monitor. Dacă e, apasă Enter la calculator.</span></div>
+  </details>
   <p>Scrie cheia telecomenzii: cea din fișierul „telecomanda.cheie” de pe stick. Cheia rămâne doar în acest
     aparat: releul de pe TUF nu o vede și nu o primește.</p>
   <input id="cheie" type="password" autocomplete="off" autocapitalize="off" spellcheck="false"
@@ -202,11 +232,13 @@
     </div>
     <div class="rand" id="lipite" hidden role="group" aria-label="taste ținute pentru următoarea tastă"></div>
     <div class="rand cu-control" id="taste"></div>
-    <div class="rand cu-control">
-      <button id="b-antrenare" class="pericol">Oprește antrenarea</button>
-      <button id="b-reporneste" class="pericol">Repornește</button>
-    </div>
     <div id="mesaje"></div>
+    <details id="grele" class="cu-control">
+      <summary>Oprirea antrenării și repornirea…</summary>
+      <p>Amândouă cer un cod de 4 cifre, ca să nu pornească dintr-o atingere.</p>
+      <button id="b-antrenare" class="pericol">Oprește antrenarea</button>
+      <button id="b-reporneste" class="pericol">Repornește calculatorul OS-ului</button>
+    </details>
   </div>
   <div id="rapide" hidden role="group" aria-label="taste pentru OS"></div>
   <div id="bara">
@@ -216,13 +248,14 @@
     <button id="b-plin" title="doar ecranul OS-ului; Esc iese (Esc-ul OS-ului e la Comenzi)">Tot ecranul</button>
     <span id="ultim"></span>
     <button id="b-reia" class="principal" hidden>Reia acum</button>
-    <button id="b-gata" class="pericol">Închide</button>
+    <button id="b-gata" title="închide legătura; OS-ul merge mai departe">Închide</button>
   </div>
-  <button id="iesire" hidden aria-label="arată din nou barele">✕</button>
+  <button id="iesire" hidden title="arată din nou barele">✕</button>
   <textarea id="scris" tabindex="-1" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false"
     aria-label="scrie în OS cu tastatura telefonului"></textarea>
   <div id="inel" hidden></div>
   <div id="vorba" role="status" hidden></div>
+  <div id="harta" aria-hidden="true" hidden><div></div></div>
 </section>
 <script>
 // ===== 1. CRIPTAREA: laborator-tuf/releu/pagina/cripto.js, octet cu octet (proba o compara). Nu se schimba aici. =====
@@ -538,6 +571,35 @@ const Ecran = (() => {
       send: C.hkdfExpand(prk, concat(C.utf8("c2s"), th), 32),
       recv: C.hkdfExpand(prk, concat(C.utf8("s2c"), th), 32),
     };
+  }
+
+  // ----- Pairing (PROTOCOL.md section 13; imperechere/src/code.rs does the same in the OS) -----
+  const SEMNE = "0123456789ABCDEFGHJKMNPQRSTVWXYZ"; // no I, L, O, U
+
+  // The code as it was written -> its 12 characters; "" = not a code.
+  function codBun(scris) {
+    const c = scris.toUpperCase().replace(/[\s-]/g, "").replace(/O/g, "0").replace(/[IL]/g, "1");
+    return c.length === 12 && [...c].every((x) => SEMNE.includes(x)) ? c : "";
+  }
+
+  // The key of the pairing session: PBKDF2-HMAC-SHA256 (RFC 8018), 10 000 passes, a little at a time.
+  async function cheieDinCod(cod) {
+    const c = C.utf8(cod);
+    let u = C.hmac(c, C.utf8("cyber-ecran imperechere 1"), new Uint8Array([0, 0, 0, 1]));
+    const out = u.slice();
+    for (let i = 1; i < 10000; i++) {
+      u = C.hmac(c, u);
+      for (let k = 0; k < 32; k++) out[k] ^= u[k];
+      if (i % 500 === 0) await new Promise((gata) => setTimeout(gata));
+    }
+    return C.hex(out);
+  }
+
+  // This device's own key and the 4 digits that both screens show, from the keys of the pairing session. Never sent.
+  function cheieAparat(keys) {
+    const prk = C.hkdfExtract(C.utf8("cyber-ecran aparat"), concat(keys.send, keys.recv));
+    const n = new DataView(C.hkdfExpand(prk, C.utf8("cele patru cifre"), 4).buffer).getUint32(0) % 10000;
+    return { cheie: C.hex(C.hkdfExpand(prk, C.utf8("cheia aparatului"), 32)), cifre: String(n).padStart(4, "0") };
   }
 
   // The record layer of one connection, page side.
@@ -986,6 +1048,7 @@ const Ecran = (() => {
       this.n = 0;             // the number of the last row of mouse / keys
       this.retinute = null;   // these rows, while they wait for a text to reach the OS (then it is pasted, then they go)
       this.schimb = new Schimb(this);
+      this.pereche = null;    // {nume, cifre(4 digits), mesaj(words)}: this session only pairs the device (section 13)
       this.incape = Schimb.TEXT; // the longest text for the OS's clipboard, until it says less
     }
 
@@ -1081,6 +1144,12 @@ const Ecran = (() => {
       if (tip === "TXT ") {
         const t = text(b.subarray(4));
         this.ev.text(t);
+        if (this.pereche && !this.salutat) {
+          this.salutat = performance.now();
+          this.aparat = cheieAparat(this.canal.keys);
+          this.rand("impereche 1 " + this.pereche.nume);
+          this.pereche.cifre(this.aparat.cifre);
+        }
         if (!this.salutat) {
           this.salutat = performance.now();
           this.rand("salut 1 cec3" + (this.doarVedere ? " doar-vedere" : ""));
@@ -1105,6 +1174,8 @@ const Ecran = (() => {
       } else if (tip === "NUT ") {
         const [, cod, mod] = text(b.subarray(4)).trim().split(" ");
         if (/^[A-Za-z0-9]{1,24}$/.test(cod)) this.ev.nestiuta(cod, Number(mod) || 0);
+      } else if (tip === "IMP " && this.pereche) {
+        this.pereche.mesaj(text(b.subarray(4)).trim());
       } else if (tip === "VIU ") {
         this.ev.viu(Number(text(b.subarray(4))));
       } else if (tip === "CEC3") {
@@ -1160,13 +1231,15 @@ const Ecran = (() => {
     }
   }
 
-  return { Sesiune, Copie, Canal, Schimb, Suma, derive };
+  return { Sesiune, Copie, Canal, Schimb, Suma, derive, codBun, cheieDinCod, cheieAparat };
 })();
 
 // ===== 3. PAGINA =====
 if (typeof document !== "undefined") (() => {
   const $ = (id) => document.getElementById(id);
   const STORE = "telecomanda.cheie", STORE_NUME = "telecomanda.nume", STORE_DOAR = "telecomanda.doar";
+  // Pairing with a code from the monitor (telecomanda/IMPERECHERE.md). Off until Adrian says yes and the OS has its side.
+  const IMPERECHERE = false;
   const DOAR = "#doar-privit"; // the address of the second entry of the icon's menu
   let ses = null, ws = null, ctx = null, imagine = null, desenat = false;
   let ultimul = 0;           // when the last bytes came
@@ -1186,6 +1259,8 @@ if (typeof document !== "undefined") (() => {
   function stare(text, fel) {
     $("stare").textContent = text;
     $("stare").className = fel || "";
+    const legat = ses && ses.stare === "sesiune";
+    $("iesire").textContent = "✕ " + (control ? "ai controlul" : !legat ? "fără legătură" : ses.doarVedere ? "doar privești" : "doar vedere");
   }
 
   function mesaj(text) {
@@ -1206,6 +1281,17 @@ if (typeof document !== "undefined") (() => {
     v.hidden = false;
     clearTimeout(ceasVorba);
     ceasVorba = setTimeout(() => { v.hidden = true; }, 6000);
+  }
+
+  // A tap or a key that can do nothing in the OS now: why, over the picture; not at every one of them.
+  let ceasFara = 0, spusFara = -1e9;
+  function faraControl() {
+    clearTimeout(ceasFara);
+    ceasFara = setTimeout(() => {
+      if (control || !ses || ses.stare !== "sesiune" || performance.now() - spusFara < 8000) return;
+      spusFara = performance.now();
+      anunta(ses.doarVedere ? "doar privești: nimic nu ajunge în OS" : "n-ai controlul: îl ceri de la „Comenzi”", true);
+    }, 500);                   // two quick taps enlarge the picture: then there is nothing to say
   }
 
   // What this OS cannot do yet is said once in a session, not at every key.
@@ -1347,6 +1433,7 @@ if (typeof document !== "undefined") (() => {
     loc.scrollLeft = fx * p.width * scara - (x - r.left);
     loc.scrollTop = fy * p.height * scara - (y - r.top);
     tineCentrul();
+    aratHarta();
   }
 
   // The next size that would show something else than the one of now; from one made with the fingers, back to the whole.
@@ -1400,6 +1487,7 @@ if (typeof document !== "undefined") (() => {
 
   function comenzi(da) {
     $("comenzi").hidden = !da;
+    $("grele").open = false;   // each time from the start
     $("b-comenzi").setAttribute("aria-expanded", String(da));
   }
 
@@ -1608,6 +1696,9 @@ if (typeof document !== "undefined") (() => {
           cuControl(false);
           stare(VEDERE, "bine");
         }
+        // The OS takes the control back by itself, or soon will (work for the GPU, nobody here): never without a word.
+        const luat = /^CONTROL(UL SE INCHEIE| OPRIT):? *(.+)/.exec(t);
+        if (luat) anunta(luat[1] === " OPRIT" ? "controlul s-a încheiat: " + luat[2] : "controlul se încheie " + luat[2], true);
         // Why there is no control: seen without opening `Comenzi`. Looking goes on.
         if (/^CONTROL REFUZAT/.test(t)) {
           const deCe = t.replace(/^CONTROL REFUZAT:?\s*/, "").trim();
@@ -1680,6 +1771,84 @@ if (typeof document !== "undefined") (() => {
       munca += performance.now() - t;
     };
     w.onclose = () => s.inchide(deschis ? "legătura s-a închis" : "releul nu răspunde (OS-ul nu e legat sau altă sesiune merge)");
+  }
+
+  // ----- Pairing: a code from the monitor becomes this device's own key -----
+  let pereche = null;        // the socket of the pairing session, while it goes on
+
+  // The code that the square put in the address: out of there at once, so that it stays neither in the history nor in a link.
+  function codDinAdresa() {
+    const m = /^#cod=(.*)$/.exec(location.hash);
+    if (!m) return;
+    history.replaceState(null, "", location.pathname + location.search);
+    const cod = Ecran.codBun(m[1]);
+    $("cod").value = cod.replace(/(.{4})(?=.)/g, "$1-");
+    $("b-cod").hidden = !cod;
+    $("pereche").open = true;
+  }
+
+  function gataPereche(why, fel) {
+    const w = pereche;
+    pereche = null;
+    $("cifrele").hidden = true;
+    $("b-pereche").textContent = "Leagă acest aparat";
+    $("conecteaza").disabled = false;
+    if (why) stare(why, fel || "rau");
+    if (w && w.close) w.close();
+  }
+
+  async function imperecheaza() {
+    if (pereche) return gataPereche("renunțat; codul nu mai e bun", "mediu");
+    const cod = Ecran.codBun($("cod").value);
+    if (!cod) return stare("codul are 12 semne: cifre și litere, fără I, L, O, U", "rau");
+    try {
+      localStorage.setItem(STORE + ".proba", "1");
+      localStorage.removeItem(STORE + ".proba");
+    } catch (e) {
+      return stare("aparatul nu mă lasă să țin minte cheia, deci nu-l pot lega", "rau");
+    }
+    const eu = pereche = {};
+    $("b-pereche").textContent = "Renunță";
+    $("conecteaza").disabled = true;
+    stare("socotesc cheia din cod…");
+    const cheie = await Ecran.cheieDinCod(cod);
+    if (pereche !== eu) return;
+    const w = pereche = new WebSocket((location.protocol === "https:" ? "wss://" : "ws://") + location.host + "/telefon");
+    w.binaryType = "arraybuffer";
+    stare("caut calculatorul…");
+    const merge = () => pereche === w, nimic = () => {};
+    const s = new Ecran.Sesiune(cheie, false, (b) => w.readyState === 1 && w.send(b), {
+      text: nimic, eroare: nimic, cadru: nimic, salut: nimic, mod: nimic, viu: nimic, legari: nimic, placa: nimic, copiere: nimic, copiat: nimic,
+      nestiuta: nimic, verificat: nimic,
+      gata: (why, definitiv) => merge() && gataPereche(definitiv && /GRESIT/.test(why) ? "codul nu e bun sau a expirat; la calculator, Spațiu face altul" :
+        "nelegat: legătura a căzut înainte de răspuns; cere alt cod"),
+    });
+    s.pereche = {
+      nume: $("nume").value.replace(/\s+/g, " ").trim(),
+      cifre: (c) => {
+        $("cifrele").firstElementChild.textContent = c;
+        $("cifrele").hidden = false;
+        stare("aștept Enter la calculator", "mediu");
+      },
+      mesaj: (m) => {
+        const [ce, ...rest] = m.split(" ");
+        if (!merge()) return;
+        if (ce === "nu") return gataPereche("nelegat: " + rest.join(" "));
+        if (ce !== "gata") return;
+        // The OS keeps it: now this device does too, and connects as it will from now on.
+        $("cheie").value = s.aparat.cheie;
+        $("tine").checked = true;
+        $("cod").value = "";
+        $("b-cod").hidden = true;
+        s.rand("gata");
+        gataPereche(rest[1] === "1" ? "legat; poate cere și controlul" : "legat, doar ca să privească", "bine");
+        $("pereche").open = false;
+        conecteaza();
+        afost = true;          // the OS needs a moment until it waits for a page again: a try that fails is not the last
+      },
+    };
+    w.onmessage = (e) => merge() && s.primit(new Uint8Array(e.data));
+    w.onclose = () => merge() && s.inchide("legătura s-a închis");
   }
 
   // ----- The page as an application (step T5) -----
@@ -1796,7 +1965,10 @@ if (typeof document !== "undefined") (() => {
     $("rapide").hidden = $("b-tastatura").hidden = !deget;
     for (const b of $("rapide").children) b.hidden = b.dataset.nou === "1" && !poate("taste");
     if (!da) $("scris").blur();
-    if (nou) peEcran();
+    if (nou) {
+      $("vorba").hidden = true; // it may still say that there is no control
+      peEcran();
+    }
     if (da) undeMerg();
   }
 
@@ -1915,6 +2087,7 @@ if (typeof document !== "undefined") (() => {
 
   // Pressed and released there. Without control the OS refuses it, and says so.
   function clicVechi(x, y) {
+    if (!control) faraControl();
     if (ses.doarVedere || !ses.stie.has("mouse")) return trimite(`atingere ${x} ${y}`);
     const n = ses.intrare("m", `${x} ${y} 1`);
     if (n) asteapta.push([n, performance.now(), cifre.clic]);
@@ -1986,8 +2159,10 @@ if (typeof document !== "undefined") (() => {
     degete.set(ev.pointerId, [ev.clientX, ev.clientY]);
     if (gest.fel === "tras") {
       if (ev.pointerId !== gest.id) return;
+      gest.la = { clientX: ev.clientX, clientY: ev.clientY };
       [soarece.x, soarece.y] = punct(ev);
       curand();
+      if (!gest.margine) gest.margine = requestAnimationFrame(() => laMargine(gest));
     } else if (gest.fel === "apasat") {
       if (!gest.tinut && Math.hypot(ev.clientX - gest.x0, ev.clientY - gest.y0) > ALUNECA) {
         clearTimeout(gest.ceas);
@@ -2025,6 +2200,25 @@ if (typeof document !== "undefined") (() => {
     curand();
   }
 
+  // A drag that comes near the edge of the enlarged picture: the picture goes on under the finger, faster nearer the edge.
+  const MARGINE = 36;        // page pixels
+  function laMargine(g) {
+    if (!g || g !== gest || g.fel !== "tras") return;
+    const loc = $("loc"), r = loc.getBoundingClientRect(), inainte = [loc.scrollLeft, loc.scrollTop];
+    const cat = (v, a, b) => (v < a + MARGINE ? Math.max(-1, (v - a) / MARGINE - 1) : v > b - MARGINE ? Math.min(1, 1 - (b - v) / MARGINE) : 0);
+    // Half a second from one side of the place to the other, at most.
+    const pas = Math.min(loc.clientWidth, loc.clientHeight) / 30;
+    loc.scrollLeft += Math.round(cat(g.la.clientX, r.left, r.right) * pas);
+    loc.scrollTop += Math.round(cat(g.la.clientY, r.top, r.bottom) * pas);
+    g.margine = 0;
+    if (loc.scrollLeft === inainte[0] && loc.scrollTop === inainte[1]) return; // the next move of the finger asks again
+    tineCentrul();
+    aratHarta();
+    [soarece.x, soarece.y] = punct(g.la);
+    curand();
+    g.margine = requestAnimationFrame(() => laMargine(g));
+  }
+
   // Moves the picture with the finger or the fingers.
   function plimba(x, y) {
     $("loc").scrollLeft -= x - gest.x;
@@ -2032,6 +2226,21 @@ if (typeof document !== "undefined") (() => {
     gest.x = x;
     gest.y = y;
     tineCentrul();
+    aratHarta();
+  }
+
+  // Where one is in the enlarged picture: the whole screen, small, with a frame around what is seen; gone in a moment.
+  let ceasHarta = 0;
+  function aratHarta() {
+    const p = $("panza"), loc = $("loc"), h = $("harta"), f = h.firstElementChild;
+    clearTimeout(ceasHarta);
+    if (!document.body.classList.contains("deget") || !sePlimba()) return void (h.hidden = true);
+    const r = loc.getBoundingClientRect(), lat = Math.min(110, r.width / 3), scara = lat / p.offsetWidth;
+    Object.assign(h.style, { width: lat + "px", height: p.offsetHeight * scara + "px", left: r.right - lat - 8 + "px", top: r.bottom - p.offsetHeight * scara - 8 + "px" });
+    Object.assign(f.style, { left: loc.scrollLeft * scara + "px", top: loc.scrollTop * scara + "px",
+      width: Math.min(loc.clientWidth, p.offsetWidth) * scara + "px", height: Math.min(loc.clientHeight, p.offsetHeight) * scara + "px" });
+    h.hidden = false;
+    ceasHarta = setTimeout(() => { h.hidden = true; }, 1200);
   }
 
   function urmareste() {
@@ -2103,7 +2312,10 @@ if (typeof document !== "undefined") (() => {
     clicDinainte = null;
     if (!control) {
       // Only looking: two taps enlarge there, two more show it whole again. The first one is still a tap.
-      if (c && acum - c[0] < 450 && Math.hypot(g.x0 - c[1], g.y0 - c[2]) < 24) return maresteAici(g.x0, g.y0);
+      if (c && acum - c[0] < 450 && Math.hypot(g.x0 - c[1], g.y0 - c[2]) < 24) {
+        clearTimeout(ceasFara);
+        return maresteAici(g.x0, g.y0);
+      }
       clicDinainte = [acum, g.x0, g.y0, os];
     }
     if (!poate("mouse")) return clicVechi(...os);
@@ -2563,6 +2775,7 @@ if (typeof document !== "undefined") (() => {
   }
 
   function tastaJos(ev) {
+    if (!control && document.activeElement === $("panza") && Array.from(ev.key).length === 1 && !ev.ctrlKey && !ev.metaKey) faraControl();
     if (!tasteleMerg() || ev.isComposing || ev.key === "Dead") return;
     // The phone's keyboard gives no name of a key: what it does is read from the field (scrisNou).
     if (ev.target === $("scris") && (!ev.code || ev.code === "Unidentified")) return;
@@ -2663,6 +2876,20 @@ if (typeof document !== "undefined") (() => {
       $("nume").value = localStorage.getItem(STORE_NUME) || $("nume").value;
       $("doar").checked = localStorage.getItem(STORE_DOAR) === "1";
     } catch (e) { /* no storage here */ }
+    if (IMPERECHERE) {
+      $("pereche").hidden = false;
+      $("pereche").open = !tinuta;
+      // Only the iPhone's browser has this word; there the icon and the browser do not share what they keep.
+      $("pictograma-intai").hidden = navigator.standalone !== false;
+      $("b-pereche").onclick = imperecheaza;
+      $("cod").onkeydown = (e) => e.key === "Enter" && !pereche && imperecheaza();
+      $("b-cod").onclick = () => {
+        $("cod").select();
+        stare(document.execCommand("copy") ? "copiat; deschide pictograma și lipește-l acolo" : "ține apăsat pe cod și alege „Copiază”", "mediu");
+      };
+      codDinAdresa();
+      window.addEventListener("hashchange", codDinAdresa);
+    }
     manifest();
     if (eAplicatie()) $("cum-pictograma").hidden = true;
     let pune = null;           // the browser is ready to put the icon
@@ -2743,6 +2970,8 @@ if (typeof document !== "undefined") (() => {
     $("b-gata").onclick = inchide;
     $("b-reia").onclick = reia;
     $("b-comenzi").onclick = () => comenzi($("comenzi").hidden);
+    // A touch anywhere else closes the drawer of the two dangerous buttons.
+    document.addEventListener("click", (e) => { if (!e.target.closest("#grele")) $("grele").open = false; });
     $("b-marime").onclick = altaMarime;
     $("b-plin").onclick = () => plin(true);
     $("iesire").onclick = () => plin(false);
@@ -2832,9 +3061,9 @@ if (typeof document !== "undefined") (() => {
     dinMeniu();
     window.addEventListener("hashchange", () => {
       dinMeniu();
-      if (!vreau && eAplicatie() && $("cheie").value) conecteaza();
+      if (!vreau && eAplicatie() && $("cheie").value && !$("pereche").open) conecteaza();
     });
-    if (eAplicatie() && tinuta) conecteaza();
+    if (eAplicatie() && tinuta && !$("pereche").open) conecteaza(); // open = it came with a new code
   });
 })();
 </script>

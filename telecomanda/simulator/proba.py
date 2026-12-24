@@ -231,6 +231,7 @@ def main():
         page.click("#b-stare")
         until(page, "document.getElementById('mesaje').textContent.includes('STARE:')")
         page.once("dialog", lambda d: d.accept("0000"))
+        page.click("#grele summary")
         page.click("#b-antrenare")
         until(page, "document.getElementById('mesaje').textContent.includes('NU a fost oprită')")
         check("starea si codul de confirmare: ca in pagina de azi", True)

@@ -20,6 +20,9 @@
 | `proba_t5.py` | proba T5: pagina pusă ca aplicație, „doar privesc”, lista legărilor, semnul |
 | `proba_t6.py` | proba T6: pagina cât lucrează placa |
 | `proba_azi.py` | proba T2-b: un OS care știe mai puțin (`--taste-azi`, `--memorie`, `--refuza`) și mărirea comodă pe telefon |
+| `proba_t5b.py` | proba T5-b: butoanele grele deoparte, modul scris mereu, trasul dincolo de margine, harta mică |
+| `src/perechi.rs`, `src/bin/patrat.rs` | aparatele și împerecherea OS-ului de probă, cu `../imperechere` (`--impereche`, `--aparate`, `--tastatura`, `--lucru`, `--grabit`); unealta care dă probelor cheile și pătratul |
+| `proba_imperechere.py`, `proba_patrat.py` | împerecherea cap la cap, cu pagina aprinsă doar aici; pătratul citit de un cititor străin |
 | `proba_t1.py` | proba T1, partea paginii: reluarea, potrivirea la ecran, clicul la pixel |
 
 **Cum se rulează** (cere `cargo`, `node`, Python cu `playwright` și Chromium):
@@ -33,6 +36,9 @@ python3 proba_t3.py                                              # ~3 minute; --
 python3 proba_t4.py                                              # ~4 minute; la fel
 python3 proba_t6.py                                              # ~6 minute
 python3 proba_azi.py                                             # ~1 minut
+python3 proba_t5b.py                                             # ~1 minut
+python3 proba_imperechere.py                                     # ~2 minute
+pip install zxing-cpp numpy pillow && python3 proba_patrat.py    # câteva secunde; și proba dinainte îl cere
 ./target/release/ab                                              # ~30 de secunde, cu calculatorul liber
 xvfb-run -a -s "-screen 0 1280x1024x24" python3 proba_t5.py     # ~2 minute; cere Xvfb și Chromium-ul întreg
 xvfb-run -a -s "-screen 0 1280x1024x24" python3 proba_t2.py navigator   # ~2 minute; cere și Xvfb, setxkbmap, libXtst
@@ -282,3 +288,35 @@ Predicția: `../predictii/C11.md`. **Codorul rămâne neschimbat.** Încercat pe
 K1 = NU (cerut 7), deci schimbarea nu intră. K3 și K4 = DA. K2: octeții aproape la fel. K5: probele codorului trec; decodorul din pagină nu s-a mai rulat pe copie, fiindcă K1 hotărâse deja.
 **De ce greșea socoteala mea:** nu placa ține numărul de cadre jos, ci drumul. OS-ul ține cel mult 2 cadre neconfirmate, iar un dus-întors are 160 ms; pagina alege singură cadre de 10–12 KB, nu de 8. Și cu o coadă de două ori mai scurtă (30 ms în loc de 60, câte 2 rulări, doar de curiozitate) ies 6,7–7,2 cu plăci tăiate și 6,5–6,7 fără.
 **Ce ar mai fi:** 3 cadre neconfirmate pe legături cu drum lung; e un număr fix al protocolului, deci hotărârea e a centrului. Părerea mea: nu merită; e vorba doar de poze schimbate fără oprire pe o legătură de 3 ori mai slabă decât cea măsurată pe TUF.
+
+## T5-b: modul scris mereu, butoanele grele deoparte (24 dec 2026) — SIMULARE în cloud
+Predicțiile: `../predictii/T5b.md`. Mărirea cu două degete și plimbarea erau deja (P6, Z4, Z5); aici e ce le lipsea.
+| Nr. | Ce | A ieșit | |
+|---|---|---|---|
+| N1 | „Oprește antrenarea” și „Repornește” | într-un sertar închis, la capătul panoului; 28 de pixeli între ele și până la orice alt buton, 36 până la bară; 181–188 de atingeri la întâmplare pe restul panoului, cu 5 feluri de zaruri: niciun cod cerut | DA, după o reparație |
+| N2 | ce mod e | în cuvinte și în „Tot ecranul”: „doar privești”, „doar vedere”, „ai controlul”, „fără legătură”; o atingere sau o literă fără control spune de ce nu se întâmplă nimic; două atingeri măresc, fără vorbă | DA |
+| N3 | fereastră trasă dincolo de marginea imaginii mărite | dusă 914 de pixeli când se vedeau 384; abatere 0,5–0,7 pixeli ai OS-ului; nimic ținut | DA |
+| N4 | harta mică | partea văzută exactă (0,0 pixeli); dispare singură; atingerea trece prin ea | DA |
+| N5 | legătura tăiată cu ecranul mărit | același loc, 0,00 pixeli | DA |
+| V | T0-d (`--scurt`), T1–T6, T2-b, decodorul | trec; C11 rămâne NU (6,1 cadre / s), știut | DA |
+
+**Ce n-a ieșit din prima:** N1 a picat: navigatorul duce o atingere de lângă un buton pe butonul acela, iar sertarul rămas deschis era atunci la îndemână. Acum orice atingere în altă parte îl închide. „N-ai controlul” rămânea pe imagine și după ce controlul venea (reparat). La N3 și N1 au fost și trei greșeli ale probei (fereastra de probă nu coboară sub ecran; proba atingea chiar sertarul).
+**Proba probei:** pagina stricată în 6 feluri; 5 prinse. A șasea (fereastra nu mai merge cât degetul stă la margine) scăpa: proba numără acum și mutările de atunci, și o prinde.
+
+## Împerecherea, oprită (24 dec 2026) — SIMULARE în cloud
+**În pagina predată e stinsă** (`IMPERECHERE = false`); proba o aprinde pe o copie. Hotărârea e a lui Adrian (`../IMPERECHERE.md` §6).
+| Nr. | Ce | A ieșit | |
+|---|---|---|---|
+| B1 | pătratul de scanat, citit de un cititor străin | drepte 300 din 300 (1–180 de octeți, toate mărimile 21–53); strâmbe, neclare și cu zgomot 120 din 120; cu o pată de 5 % 120 din 120. O adresă de 55–109 semne: 33–45 de pătrățele | DA |
+| B2 | cheile și cele 4 cifre | Rust = pagina = Python; 0 diferențe în 220 de cazuri (Python doar pentru cheia din cod) | DA |
+| B3 | de la codul scanat la imagine, fără timpul omului | 1,5–1,6 s; apoi cu cheia lui, și după reîncărcare; cheia veche merge mai departe | DA |
+| B4 | codul moare | la 5 minute, la 3 greșeli, la Esc, la prima folosire, la legătura căzută; pagina spune de ce | DA |
+| B5 | sesiunea de împerechere | niciun cadru; un singur rând plecat; nimic ținut minte înainte de Enter | DA |
+| B6 | lista aparatelor | 1 milion de rânduri stricate, fișierul tăiat la fiecare octet: nicio cădere, niciun drept în plus | DA |
+| B7 | regula controlului | toate cele 180 de stări, ca în tabel; cu placa ocupată, niciodată. Cap la cap: 6 refuzuri cu motivul lor; încheiat singur la 60 s când vine lucru și la 5 minute fără nicio tastă | DA |
+| B8 | oprită | nimic în pagină, niciun rând nou | DA |
+| B9 | codul din pătrat | scos din adresă și din istoric; nici codul, nici cheia la releu | DA |
+
+**Judecata, după regula scrisă înainte:** e gata de legat. **Neprobat aici:** un iPhone adevărat (camera, pictograma, copiatul codului), monitorul și tastatura OS-ului, strâmbătura unei fotografii adevărate (cea din B1 e făcută de program).
+**Proba probei:** pagina stricată în 5 feluri, biblioteca în 9: 13 prinse. Una scăpa (un număr scris „01” în fișier trecea drept 1; nu schimba niciun drept): proba o cere acum.
+**Știut:** dacă aplicația se redeschide în mai puțin de ~0,5 s după închidere, OS-ul de probă încă nu așteaptă la releu și prima încercare dă „releul nu răspunde”; a doua merge.

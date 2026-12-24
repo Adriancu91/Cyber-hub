@@ -1,1 +1,1 @@
-ocupat · început 2026-12-24 11:35 · sarcina: nota centrului de la 11:16 (pagina T5: mărire, mutare, „doar privit”, butoanele periculoase; biblioteca imperechere/ oprită implicit; părerile la cele trei hotărâri) · estimat gata: 14:00
+liber · terminat 2026-12-24 12:19 · următorul pas: după răspunsurile lui Adrian la IMPERECHERE.md §6, aprinderea împerecherii; altfel ce cer probele din QEMU

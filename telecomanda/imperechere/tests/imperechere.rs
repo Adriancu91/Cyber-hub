@@ -273,6 +273,11 @@ fn a_broken_file() {
     let twice = format!("{}{}", file, lines[1].replace(" v ", " c "));
     let (r, bad) = Devices::read(&twice);
     assert_eq!((r.all(), bad), (d.all(), 1));
+    // A number has one form.
+    for (good, bad) in [("a 1 ", "a 01 "), ("a 1 ", "a +1 "), (" 1000 ", " +1000 ")] {
+        assert!(file.contains(good));
+        assert_eq!(Devices::read(&file.replacen(good, bad, 1)).0.all().len(), 3);
+    }
     // Too many lines, and a file that is something else.
     let many: String = (1..100).map(|i| format!("a {i} 0 0 v {:064x} n\n", i)).collect();
     assert_eq!(Devices::read(&many).0.all().len(), devices::MAX);

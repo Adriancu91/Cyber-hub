@@ -1,6 +1,6 @@
 # Împerecherea telefonului și controlul „când nu sunt acolo” — propunere
 
-**Scris de:** sesiunea `telecomanda`, 24 dec 2026, la notele centrului de la 10:27 și 10:33. **E o propunere:** nimic de aici nu e construit; hotărârea e a lui Adrian și o duce centrul.
+**Scris de:** sesiunea `telecomanda`, 24 dec 2026, la notele centrului de la 10:27 și 10:33. **E o propunere:** hotărârea e a lui Adrian și o duce centrul. De la 24 dec, 12:00 (nota centrului de la 11:16) e și construită, dar **oprită**: `imperechere/` și ecranul din pagină, probate în simulator; se aprind doar după „da”.
 **Ce e deja probat pe workstation (centrul, 24 dec):** ecranul viu, pe telefonul lui Adrian. Ce l-a împiedicat: cheia nu avea cum să ajungă în telefon, iar controlul era refuzat cu lista automată pe stick.
 
 ## Pe scurt
@@ -82,8 +82,10 @@ Azi e refuzat toată sesiunea, pentru că fișierul listei există. Propun să c
 7. Adresa paginii într-un fișier de setări, ca s-o poată arăta. Fără ea, fereastra arată doar semnele.
 8. Când drumul spre telefon nu e legat, comanda o spune pe loc, în loc să arate un cod care nu folosește la nimic.
 
-**Ce fac eu după „da”:** biblioteca `telecomanda/imperechere/` (Rust, `no_std + alloc`: codul, pătratul de scanat, lista aparatelor, regula din §4), pagina cu ecranul de împerechere și probele în simulator. Socotesc una–două rulări ale mele. Sesiunea OS leagă fereastra, tastatura și locul cheilor.
+**Ce e gata (24 dec):** biblioteca `telecomanda/imperechere/` (codul, pătratul de scanat, lista aparatelor, regula din §4), ecranul de împerechere din pagină (stins) și probele. **După „da”:** în pagină se schimbă un singur cuvânt (`IMPERECHERE = true`), iar sesiunea OS leagă fereastra, tastatura și locul cheilor după `predare/T5b-cyber-universe.md`. Dacă Adrian schimbă ceva la cele 5 răspunsuri, schimb eu întâi biblioteca.
 **Ce rămâne de probat pe un iPhone adevărat:** camera, pictograma, cât ține socoteala codului.
+
+**O alegere mai strictă, făcută la construit:** un aparat împerecheat „doar vedere” nu primește control nici în pornirile fără listă pe stick; cheia veche, cu lista pe stick, rămâne refuzată ca azi, și după ce lista e gata.
 
 ## 6. Ce are de hotărât Adrian (centrul întreabă)
 | Nr. | Întrebarea | Propunerea mea |

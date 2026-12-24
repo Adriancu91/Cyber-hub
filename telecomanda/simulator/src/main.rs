@@ -17,6 +17,11 @@
 //!               [--tremur N]       every row of the page late by 0 to N ms more, at random, still in order
 //!               [--pica S] [--ingheata S] [--pierde N]   once: the link cut after S seconds; nothing sent any more after S
 //!                                  seconds, the link still open; frame N lost on the way
+//!               [--aparate FILE]   the list of the paired devices (`../imperechere`); each one's key opens a session too
+//!               [--impereche [ADDRESS]] a code for a new device from the start (printed here, with the square to scan)
+//!               [--tastatura FILE] what is pressed at the computer: a line for each key or command, see `perechi.rs`
+//!               [--grabit N]       the life of the code goes N times faster
+//!               [--lucru FILE]     what the OS works at, and so when control may be given: see `perechi.rs`
 //!               [--vechi]          as today's OS: `CEC2`, no greeting with a version
 //!               [--raport FILE]    one line of JSON for each session (numbers and the rows received, never the key)
 
@@ -24,9 +29,11 @@ mod antrenare;
 mod cec2;
 mod cripto;
 mod dosar;
+mod perechi;
 mod scena;
 
 use cyber_telecomanda::Encoder;
+use cyber_telecomanda_imperechere::{Keeper, Step};
 use cyber_telecomanda_intrari::{ALT, CTRL, Event, Input, META, SHIFT, us_character};
 use cyber_telecomanda_legari::{End, Log};
 use cyber_telecomanda_plafon::Guard;
@@ -66,6 +73,11 @@ struct Args {
     freeze: Option<f64>,
     lose: Option<u32>,
     report: Option<String>,
+    devices: Option<String>,
+    pair: Option<String>,
+    keyboard: Option<String>,
+    hurry: u64,
+    work: Option<String>,
 }
 
 fn args() -> Res<Args> {
@@ -98,6 +110,11 @@ fn args() -> Res<Args> {
         sign: all.iter().any(|a| a == "--semn"),
         stop: get("--opreste").map(|v| v.parse()).transpose()?,
         board: get("--placa"),
+        devices: get("--aparate"),
+        pair: all.iter().position(|a| a == "--impereche").map(|i| all.get(i + 1).filter(|v| !v.starts_with("--")).cloned().unwrap_or_default()),
+        keyboard: get("--tastatura"),
+        hurry: get("--grabit").map_or(Ok(1), |v| v.parse())?,
+        work: get("--lucru"),
     })
 }
 
@@ -246,7 +263,7 @@ struct Board {
     training: Option<antrenare::Training>,
 }
 
-fn session(a: &Args, first: bool, journal: &mut Journal, board: &mut Board, end: &mut End, mut r: BufReader<TcpStream>) -> Res<Numbers> {
+fn session(a: &Args, first: bool, journal: &mut Journal, board: &mut Board, desk: &perechi::Shared, end: &mut End, mut r: BufReader<TcpStream>) -> Res<Numbers> {
     let mut s = r.get_ref().try_clone()?;
     let raw = s.try_clone()?;
     s.set_read_timeout(Some(Duration::from_secs(15)))?;
@@ -255,20 +272,38 @@ fn session(a: &Args, first: bool, journal: &mut Journal, board: &mut Board, end:
     s.write_all(&[b"CYBER-ECRAN 1\n", &hello[..]].concat())?;
     let mut page = [0; 48];
     r.read_exact(&mut page)?;
-    let (mut from_page, to_page) = cripto::session(&a.key, &secret, &hello, &page);
-    let mut record = move || -> Res<Vec<u8>> {
+    let mut sealed = move || -> Res<([u8; 2], Vec<u8>)> {
         let mut len = [0; 2];
         r.read_exact(&mut len)?;
         let mut body = vec![0; u16::from_be_bytes(len) as usize];
         r.read_exact(&mut body)?;
-        from_page.open(len, &body).ok_or("record stricat".into())
+        Ok((len, body))
     };
-    if !record().is_ok_and(|p| p == b"AUTH") {
+    // Whose key is it? The one from the file, the devices', the pairing's.
+    let auth = sealed();
+    let mut found = None;
+    if let Ok((len, body)) = &auth {
+        for (who, key) in [(perechi::Whose::Old, a.key.clone())].into_iter().chain(perechi::keys(desk)) {
+            let ways = cripto::session(&key, &secret, &hello, &page);
+            let (from, to) = (ways.0.key, ways.1.key);
+            let (mut from_page, to_page) = ways;
+            if from_page.open(*len, body).is_some_and(|p| p == b"AUTH") && perechi::good(desk, who, &from, &to) {
+                found = Some((who, from_page, to_page));
+                break;
+            }
+        }
+    }
+    let Some((who, mut from_page, to_page)) = found else {
         s.write_all(b"GRESIT\n")?;
+        perechi::missed(desk);
         let line = journal.log.refused(clock());
         journal.add(line);
         return Err("cheie gresita".into());
-    }
+    };
+    let mut record = move || -> Res<Vec<u8>> {
+        let (len, body) = sealed()?;
+        from_page.open(len, &body).ok_or("record stricat".into())
+    };
     s.set_read_timeout(None)?;
     let (tx, rx) = channel::<(Instant, String)>();
     let (delay, shake) = (a.delay, a.shake);
@@ -291,9 +326,18 @@ fn session(a: &Args, first: bool, journal: &mut Journal, board: &mut Board, end:
     });
 
     let mut out = Out::new(to_page, s, Link::new(a, start), delay);
+    if let perechi::Whose::Pairing = who {
+        return Ok(perechi::session(desk, &mut out, &rx));
+    }
     out.text("OK: OS-ul de proba (ecranul e facut de un program)");
     let line = journal.log.begin(clock());
     journal.add(Some(line));
+    // A paired device is called as it was when it was paired, whatever the page says now.
+    if let Some(name) = perechi::name(desk, who) {
+        let line = journal.log.name(&name);
+        journal.add(line);
+    }
+    let mut keeper: Option<Keeper> = None;
     let (w, h) = a.size;
     let mut scene = scena::Scene::new(&a.scene, w, h);
     let mut enc = Encoder::new(w, h).map_err(|e| format!("{e:?}"))?;
@@ -368,6 +412,9 @@ fn session(a: &Args, first: bool, journal: &mut Journal, board: &mut Board, end:
                     out.message(&[&b"HSH "[..], &number.to_le_bytes(), &sum.to_le_bytes()].concat());
                 }
                 "control" if locked => out.text("REFUZAT: sesiunea e doar pentru privit"),
+                "control" if perechi::may(desk, who, &a.work).is_err() => {
+                    out.text(&format!("CONTROL REFUZAT: {}", perechi::may(desk, who, &a.work).unwrap_err()));
+                }
                 "control" if a.refuse.is_some() => out.text(&format!("CONTROL REFUZAT: {}", a.refuse.as_deref().unwrap_or(""))),
                 "control" => {
                     println!("os-de-proba: parola {password}");
@@ -375,6 +422,7 @@ fn session(a: &Args, first: bool, journal: &mut Journal, board: &mut Board, end:
                 }
                 "parola" if !locked && rest == password => {
                     control = true;
+                    keeper = a.work.as_ref().map(|_| Keeper::new(perechi::seconds(desk)));
                     let line = journal.log.control(clock(), true);
                     journal.add(line);
                     out.text("CONTROL OK");
@@ -425,6 +473,9 @@ fn session(a: &Args, first: bool, journal: &mut Journal, board: &mut Board, end:
                 }
                 _ => out.text("REFUZAT: rand necunoscut"),
             }
+            if let (Some(k), false) = (&mut keeper, matches!(word, "viu" | "primit" | "ritm")) {
+                k.input(perechi::seconds(desk));
+            }
             for e in events.drain(..) {
                 if let Event::Key { code, down, again, modifiers } = &e
                     && a.few_keys
@@ -471,6 +522,31 @@ fn session(a: &Args, first: bool, journal: &mut Journal, board: &mut Board, end:
             out.text("OPRIT: de la calculator");
             *end = End::Stopped;
             break;
+        }
+        if perechi::gone(desk, who) {
+            out.text("OPRIT: aparatul a fost scos");
+            *end = End::Stopped;
+            break;
+        }
+        if let (Some(k), true) = (&mut keeper, control) {
+            let w = perechi::work(&a.work);
+            match k.step(perechi::seconds(desk), w.left > 0, w.free.is_none()) {
+                Step::Stay => {}
+                Step::Notice(s) => out.text(&format!("CONTROLUL SE INCHEIE in {s} s: porneste lucrul pe placa")),
+                Step::NoLonger => out.text("controlul ramane: lucrul pe placa nu mai porneste"),
+                Step::End(why) => {
+                    control = false;
+                    let line = journal.log.control(clock(), false);
+                    journal.add(line);
+                    hands.release(&mut events);
+                    for e in events.drain(..) {
+                        scene.hand(&e, &mut n.facts, &mut n.typed);
+                    }
+                    exchange.release(&mut folder);
+                    out.text(&format!("CONTROL OPRIT: {why}"));
+                    if new { out.message(b"MOD vedere") }
+                }
+            }
         }
         if new && heard.elapsed() > Duration::from_secs(30) {
             println!("os-de-proba: 30 s fara niciun rand, inchid sesiunea");
@@ -580,6 +656,7 @@ fn main() -> Res<()> {
     println!("os-de-proba: pornit, scena {}, {} x {}{}", a.scene, a.size.0, a.size.1, if a.old { ", ca OS-ul de azi" } else { "" });
     let mut journal = Journal::open(a.journal.clone());
     let mut board = Board { guard: Guard::new(), training: a.board.clone().map(antrenare::Training::start) };
+    let desk = perechi::start(&a);
     for turn in 0.. {
         let r = match wait_for_page(a.port) {
             Ok(r) => r,
@@ -590,7 +667,7 @@ fn main() -> Res<()> {
             }
         };
         let mut end = End::Lost;
-        let done = session(&a, turn == 0, &mut journal, &mut board, &mut end, r);
+        let done = session(&a, turn == 0, &mut journal, &mut board, &desk, &mut end, r);
         let line = journal.log.end(clock(), end);
         journal.add(line);
         match done {

@@ -3,10 +3,10 @@
 **Scris de:** sesiunea `telecomanda`, 24 dec 2026. Numerele de aici sunt fixe: o schimbare = versiunea 2.
 **Pe ce stă:** pe plicul „CYBER-ECRAN 1” care există deja în OS, în releu și în pagina de telefon (`TEREN.md` §1): aceleași salut, criptare și lungimi. Versiunea 1 adaugă **un cadru nou (`CEC3`)**, **mouse și taste adevărate** și **frâna pentru legături lente**.
 Confirmat de centru pe 24 dec, 03:01 (`COADA.md`).
-**Ce e probat, în SIMULARE:** cadrul `CEC3` (§3) cu `codec/`; de la T0-d și salutul (§2), frâna (§5), semnul de viață, `MOD` și rândurile `m`, `k`, `t` cu pagina și OS-ul de probă (`simulator/`); de la T1 și reluarea (§6); de la T2 tot §4, cu `intrari/`; de la T4 §10, cu `schimb/`; de la T5 §11, cu `legari/`; de la T6 §12, cu `plafon/`; `NUT `, `dreapta` și limita textului copiat (**[T2-b]**: adăugate după răspunsurile integratorului din codul OS-ului) cu `simulator/proba_azi.py`. Rândurile marcate **[T0-d]**, **[T1]**, **[T2]**, **[T3]**, **[T4]**, **[T5]**, **[T6]** sunt lămuriri adăugate atunci; niciun număr nu s-a schimbat.
+**Ce e probat, în SIMULARE:** cadrul `CEC3` (§3) cu `codec/`; de la T0-d și salutul (§2), frâna (§5), semnul de viață, `MOD` și rândurile `m`, `k`, `t` cu pagina și OS-ul de probă (`simulator/`); de la T1 și reluarea (§6); de la T2 tot §4, cu `intrari/`; de la T4 §10, cu `schimb/`; de la T5 §11, cu `legari/`; de la T6 §12, cu `plafon/`; §13, **oprit** până la „da”-ul lui Adrian, cu `imperechere/`; `NUT `, `dreapta` și limita textului copiat (**[T2-b]**: adăugate după răspunsurile integratorului din codul OS-ului) cu `simulator/proba_azi.py`. Rândurile marcate **[T0-d]**, **[T1]**, **[T2]**, **[T3]**, **[T4]**, **[T5]**, **[T6]** sunt lămuriri adăugate atunci; niciun număr nu s-a schimbat.
 
 ## 1. Plicul (neschimbat)
-- OS → pagină: **mesaje** = 4 octeți lungime (little-endian) + corp. Primii 4 octeți ai corpului spun felul: `TXT `, `CEC2`, `HSH `, `CLP `, `FIS `, `FIB ` (de azi) și cele noi: `SAL `, `CEC3`, `MOD `, `VIU `, `CUR `, iar pentru §10 `COP `, `INC `, `BUC `, `SUM `, `PRI `, `GTA `, `NUA `, `LIS `, pentru §11 `LEG `, iar pentru §12 `PLC `; pentru §4 și `NUT ` (**[T2-b]**).
+- OS → pagină: **mesaje** = 4 octeți lungime (little-endian) + corp. Primii 4 octeți ai corpului spun felul: `TXT `, `CEC2`, `HSH `, `CLP `, `FIS `, `FIB ` (de azi) și cele noi: `SAL `, `CEC3`, `MOD `, `VIU `, `CUR `, iar pentru §10 `COP `, `INC `, `BUC `, `SUM `, `PRI `, `GTA `, `NUA `, `LIS `, pentru §11 `LEG `, iar pentru §12 `PLC `; pentru §4 și `NUT ` (**[T2-b]**), iar pentru §13 `IMP `.
 - Pagină → OS: **rânduri** de text UTF-8 terminate cu `\n`, cel mult 512 octeți (în afară de `bucata`, ca azi, și de rândul `b` din §10: cel mult 4096).
 - Toate numerele din cadre sunt little-endian. Culorile se scriu `R G B`, câte un octet.
 
@@ -152,6 +152,8 @@ Pagina trimite cel mult 60 de mișcări pe secundă; schimbările de butoane ple
 - **Locul gol pentru cheie:** rândul `dovada …` și mesajul `CER ` sunt păstrate pentru trecerea la control. Forma lor o hotărăște centrul la T2.
 - Ce cere azi „DA” de la tastatura adevărată rămâne așa.
 
+- **[T5-b]** Când OS-ul ia singur controlul înapoi, spune întâi `TXT CONTROLUL SE INCHEIE in <secunde> s: <de ce>` (dacă știe dinainte), apoi `TXT CONTROL OPRIT: <de ce>` și `MOD vedere`. Pagina le arată pe amândouă peste imagine.
+
 ## 8. Cursorul (dacă OS-ul îl poate da separat)
 `CUR ` + u16 x + u16 y + u8 (1 = se vede). Atunci cadrele nu mai au săgeata, iar pagina o desenează singură, fără să aștepte rețeaua.
 
@@ -262,3 +264,31 @@ Partea OS-ului e gata scrisă: `plafon/` (Rust, `no_std + alloc`). Regula merge 
 `poza` — pagina cere un ecran întreg acum. OS-ul trimite un cadru întreg (`cadru-intreg` e cuprins). Cerut prea devreme, vine când îi vine rândul. Merge și în `doar-vedere`.
 
 Pagina nu arată niciodată imaginea oprită ca și cum ar fi vie: o stinge, sau scrie lângă ea ora pozei. Când se iese din `oprit`, cere `cadru-intreg`.
+
+## 13. Împerecherea unui aparat [T5-b] — **oprită**, așteaptă hotărârea lui Adrian
+Ce și de ce: `IMPERECHERE.md`. Partea OS-ului e gata scrisă: `imperechere/` (Rust, `no_std + alloc`); în pagină e scrisă și ea, dar stinsă (`IMPERECHERE = false`). Salutul, criptarea și plicul din §1 nu se schimbă cu niciun octet: se schimbă doar **ce cheie** se pune în ele.
+
+### 13.1 Codul și cheile
+- **Codul:** 12 semne din `0123456789ABCDEFGHJKMNPQRSTVWXYZ`, câte 5 biți din câte un octet întâmplător. La citit: litere mici, spații și liniuțe oriunde; O = 0; I și L = 1.
+- **Cheia de împerechere** = PBKDF2-HMAC-SHA256 (RFC 8018), parola = cele 12 semne, sarea = `cyber-ecran imperechere 1`, 10 000 de treceri, 32 de octeți.
+- **Cheia aparatului** și cele 4 cifre: HKDF (RFC 5869) din cheile celor două sensuri ale sesiunii de împerechere: `prk = HMAC(„cyber-ecran aparat”, cheia c2s ‖ cheia s2c)`; cheia = `Expand(prk, „cheia aparatului”, 32)`; cifrele = `Expand(prk, „cele patru cifre”, 4)`, număr big-endian, modulo 10 000, scris cu 4 cifre.
+- O cheie de aici intră în salut ca text: cele 64 de cifre hexazecimale mici, exact unde stă azi textul din fișierul cheii.
+- **Pătratul de scanat** (ISO/IEC 18004, nivelul M) ține `<adresa paginii>#cod=<cele 12 semne>`. Ce e după `#` nu pleacă din navigator; pagina îl scoate imediat din adresă.
+
+### 13.2 Sesiunea de împerechere
+Se deschide ca oricare alta, cu cheia de împerechere. OS-ul nu trimite niciun cadru și nu ascultă alt rând decât cel de aici.
+| Cine | Ce | |
+|---|---|---|
+| OS | `TXT IMPERECHERE` | primul mesaj, în locul lui `TXT OK` |
+| pagina | `impereche 1 <numele aparatului>` | o singură dată; apoi arată cele 4 cifre |
+| OS | `IMP asteapta` | numele și cifrele sunt pe monitor |
+| OS | `IMP gata <numărul aparatului> <1 = și control, 0 = doar vedere>` | după Enter sau C **și** după ce lista e scrisă pe disc. Abia acum pagina ține minte cheia, trimite `gata` și se leagă din nou, cu ea |
+| OS | `IMP nu <de ce>` | expirat, refuzat, nu s-a putut scrie; sesiunea se închide |
+
+Un cod mort nu mai e încercat la salut, deci răspunsul e cel de la o cheie greșită (`GRESIT`).
+
+### 13.3 După împerechere
+- OS-ul încearcă la salut, pe rând: cheia din fișier, cheile aparatelor (cel mult 8), cheia de împerechere cât codul e bun. Prima care deschide `AUTH` spune cine e.
+- Numele din lista legărilor (§11) e cel de la împerechere; rândul `nume` al paginii nu-l mai schimbă.
+- Un aparat scos cât e legat: `TXT OPRIT: aparatul a fost scos`, apoi sesiunea închisă (§6).
+- Controlul: `imperechere/src/control.rs`, după tabelul din `IMPERECHERE.md` §4; refuzul vine ca `TXT CONTROL REFUZAT: <de ce>`.
