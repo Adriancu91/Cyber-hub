@@ -1,9 +1,10 @@
 # Stare: Laboratorul TUF (`laborator-tuf`)
 
-Actualizat: 2026-12-24 15:02 (ora României) · de: Laborator TUF
+Actualizat: 2026-12-24 15:58 (ora României) · de: Laborator TUF
 
 ## Acum
 - **Bancul (Adrian 12:38 „da”, nota centrului 12:39, M-34):** putere plină („performance”), 8 locuri, laptopul pe masa de răcire. Paza v3 pe baterie (`paza-banc.py`): 80 % = ALARMĂ, 50 % = „putere mică” singur + ALARMĂ, priza lipsă > 60 s = ALARMĂ; nu mai oprește nimic. Citiri pe oră la :43 (`citiri-zi.py`, cu „zile până la 80 %”). Frâna de urgență la 98 °C.
+- **Biblioteca lui Kronos (C-212, nota 15:26):** dosarul `biblioteca-kronos` pe TUF, în afara hub-ului, limita 100 GB; nimic adus până la o rețetă verificată de centru.
 - **Bucla #97** sare acum ramurile `wip/*` unite în `main` sau neatinse de 2 zile (`ci/alege-ramura.sh`): pe 20 dec pierdea câte 2 h 20 min pe ramuri vechi de e-mail.
 - **C-203:** băncile 3.4 / 3.5 unite în `main` (stick, SATA, NVMe, 126 MiB, `--kingston`: trec). `cand-766c` publicat după un HTTP 408; `candidat-ceas.sh` reia singur încărcarea.
 - **E-mailul** e unit în `main` complet (până la agrafa din listă, P6-TUF-115 + P6-547); **oprit până după mutare** (C-203).
