@@ -4409,3 +4409,30 @@ fn conditional_small_things() {
         console.log(d.style.containerType, CSS.supports('container-name', '\\\\!x'), CSS.supports('selector(::details-content:hover'), CSS.supports('(color: red'))</script>");
     assert_eq!(lines(&mut p), ["inline-size scroll-state true true true"]);
 }
+
+#[test]
+fn attr_and_if() {
+    // `attr()` with its kinds and fallbacks, `if()` with `style()`, `media()`, `supports()` and `else` (CSS Values 5).
+    let mut p = styled("<style>#d { --n: attr(data-n number); --w: attr(data-n px); --s: attr(data-s); --t: attr(data-c type(<color>), blue); --m: attr(data-x, \"none\"); \
+        --i: if(style(--k: 1): one; else: two); --j: if(media(width > 1px): wide; else: narrow); --u: if(supports(display: grid): yes; else: no); --v: if(supports(display: nothing): yes; else: no) } \
+        #d { width: attr(data-n px) }</style><div id=d data-n=' 12 ' data-s='a\"b' data-c=red style='--k: 1'></div><script>\
+        const c = getComputedStyle(d); console.log(['--n', '--w', '--s', '--t', '--m', '--i', '--j', '--u', '--v'].map((k) => c.getPropertyValue(k)).join('|'))</script>");
+    assert_eq!(lines(&mut p), ["12|12px|\"a\\\"b\"|red|\"none\"|one|wide|yes|no"]);
+}
+
+#[test]
+fn attr_tainted_urls() {
+    // What came from an attribute does not make an address; a colour from it may stand beside one (CSS Values 5, 7.7.2).
+    let mut p = styled("<style>#d { background-image: image-set(attr(data-u)); color: attr(data-c type(<color>)) } #e { --x: attr(data-u); background-image: image-set(var(--x)) }</style>\
+        <div id=d data-u='https://example.com/a.png' data-c=green></div><div id=e data-u='https://example.com/a.png'></div><script>\
+        console.log(getComputedStyle(d).backgroundImage, getComputedStyle(d).color, getComputedStyle(e).backgroundImage)</script>");
+    assert_eq!(lines(&mut p), ["none rgb(0, 128, 0) none"]);
+}
+
+#[test]
+fn revert_rule() {
+    // `revert-rule`: as if the rule that says it were not there, also from `if()` (CSS Cascade 5).
+    let mut p = styled("<style>#d { color: green } #d { color: red; color: revert-rule } #e { color: green } #e { --k: 1; color: if(style(--k: 2): red; else: revert-rule) } #f { color: red; color: revert-rule }</style>\
+        <div id=d></div><div id=e></div><div id=f></div><script>console.log(getComputedStyle(d).color, getComputedStyle(e).color, getComputedStyle(f).color, CSS.supports('color', 'revert-rule'))</script>");
+    assert_eq!(lines(&mut p), ["rgb(0, 128, 0) rgb(0, 128, 0) rgb(0, 0, 0) true"]);
+}

@@ -995,7 +995,7 @@ function animatedName(k) {
   return !NOT_ANIMATED.test(n) && (KNOWN_CSS.has(n) || MORE_NAMES.has(n)) ? n : null;
 }
 /** (What we can tell is wrong counts as nothing.) */
-const fineValue = (prop, v) => /\b(?:var|env|attr)\(/i.test(v) || /^(?:inherit|initial|unset|revert|revert-layer)$/i.test(v) || v !== '' && !/[;{}]/.test(v) && (prop !== 'opacity' || /^[+-]?(?:\d+\.?\d*|\.\d+)(?:e[+-]?\d+)?%?$/i.test(v)) && !(/^(?:left|right|top|bottom|width|height|margin|padding)/.test(prop) && /^[a-z]+$/i.test(v) && !/^(?:auto|none|inherit|initial|unset|revert|min-content|max-content|fit-content)$/i.test(v)) && !(/color$/.test(prop) && /^[a-z]+$/i.test(v) && !/^(?:inherit|initial|unset|revert)$/i.test(v) && hCColor(v, 0, 0, 0, 1) === null);
+const fineValue = (prop, v) => /\b(?:var|env|attr)\(/i.test(v) || /^(?:inherit|initial|unset|revert|revert-layer|revert-rule)$/i.test(v) || v !== '' && !/[;{}]/.test(v) && (prop !== 'opacity' || /^[+-]?(?:\d+\.?\d*|\.\d+)(?:e[+-]?\d+)?%?$/i.test(v)) && !(/^(?:left|right|top|bottom|width|height|margin|padding)/.test(prop) && /^[a-z]+$/i.test(v) && !/^(?:auto|none|inherit|initial|unset|revert|min-content|max-content|fit-content)$/i.test(v)) && !(/color$/.test(prop) && /^[a-z]+$/i.test(v) && !/^(?:inherit|initial|unset|revert)$/i.test(v) && hCColor(v, 0, 0, 0, 1) === null);
 /** A number, or a calculation that gives one. */
 const offsetOf = (v) => { if (typeof v !== 'string' || !v.includes('(')) return +v; const x = mathInside(v, true, 'opacity'); return typeof x === 'string' && NUMBER.test(x) ? +x : NaN; };
 function readKeyframes(v) {
@@ -1149,7 +1149,7 @@ function computedOne(el, prop, v, base) {
     if (word === 'inherit') { const p = hParent(el.id), x = p === null || hKind(p) !== ELEMENT ? '3px' : (S(wrap(p)).animated?.(S(wrap(p)), prop).get(prop) ?? hMotionStyle(p, '', prop, 0) ?? '3px'); return Object.hasOwn(LINE_WORDS, lower(x)) ? LINE_WORDS[lower(x)] : x; }
   }
   if (word === 'inherit' || (word === 'unset' && /^(?:color|visibility|cursor|direction|font|letter-spacing|line-height|text-align|text-indent|text-shadow|text-transform|white-space|word-spacing|list-style|border-spacing|border-collapse|fill|stroke|accent-color|caret-color|quotes)/.test(prop))) { const p = hParent(el.id); const x = p === null || hKind(p) !== ELEMENT ? '' : styleOf(S(wrap(p)), prop); if (prop === 'offset-rotate' && /\d\S*\s+(?:auto|reverse)$/.test(x)) { const l = x.split(/\s+/); return `${l[1]} ${l[0]}`; } return /(?:opacity|threshold)$/.test(prop) && NUMBER.test(x) ? short(Math.max(0, Math.min(1, +x))) : x; }
-  if (word === 'revert' || word === 'revert-layer') return base();
+  if (word === 'revert' || word === 'revert-layer' || word === 'revert-rule') return base();
   if (prop === 'transform-origin' || prop === 'perspective-origin') { if (word === 'initial' || word === 'unset') return '50% 50%'; const o = originComputed(v); if (o !== null) v = o; }
   if (/^(?:background|mask)-position-[xy]$/.test(prop) && /[a-z]{3}/i.test(v) && !/\(/.test(v)) { const o = axisComputed(v); if (o !== null) v = o; }
   if (word === 'initial' || word === 'unset') { const x = FIRST[prop] ?? INITIAL.get(prop) ?? firstWord(el, prop); if (x !== undefined) return x; }

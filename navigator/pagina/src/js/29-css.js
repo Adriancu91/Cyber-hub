@@ -2,7 +2,7 @@
 // how a value is written back; shorthands taken apart and put together. What they mean for the page belongs to the page
 // engine. A value that we are not sure about is kept as it is: only what is certainly wrong is refused.
 
-const WIDE = new Set(['inherit', 'initial', 'unset', 'revert', 'revert-layer']);
+const WIDE = new Set(['inherit', 'initial', 'unset', 'revert', 'revert-layer', 'revert-rule']);
 const BOX_SIDES = ['top', 'right', 'bottom', 'left'], FLOWS = ['block-start', 'block-end', 'inline-start', 'inline-end'];
 const LINE_STYLES = 'none hidden dotted dashed solid double groove ridge inset outset';
 
@@ -1053,7 +1053,7 @@ function containerValue(k, v) {
   }
   if (l.length === 1 && lower(l[0]) === 'none') return 'none';
   const name = /^(?:--|-?(?:[a-z_\u0080-\uffff]|\\[^\n]))(?:[\w\u0080-\uffff-]|\\[^\n])*$/i;
-  return l.every((p) => name.test(p) && !/^(?:none|and|or|not|default|initial|inherit|unset|revert|revert-layer)$/i.test(p)) ? l.join(' ') : null;
+  return l.every((p) => name.test(p) && !/^(?:none|and|or|not|default|initial|inherit|unset|revert|revert-layer|revert-rule)$/i.test(p)) ? l.join(' ') : null;
 }
 function longhandValue(k, v) {
   const l = lower(v);
@@ -1357,7 +1357,7 @@ const CSS_RANGE_NAMES = new Set(['cover', 'contain', 'entry', 'exit', 'entry-cro
 function cssRangeAt(l, i) {
   const p = l[i];
   if (p === undefined || p === ',') return null;
-  const w = lower(p), at = (t) => { if (t === undefined || t === ',' || /^(?:auto|inherit|initial|unset|revert|revert-layer)$/i.test(t)) return null; const x = longhandValue('margin-top', t); return x === null || x === 'auto' ? null : x; };
+  const w = lower(p), at = (t) => { if (t === undefined || t === ',' || /^(?:auto|inherit|initial|unset|revert|revert-layer|revert-rule)$/i.test(t)) return null; const x = longhandValue('margin-top', t); return x === null || x === 'auto' ? null : x; };
   if (w === 'normal') return { name: null, at: 'normal', n: 1 };
   if (CSS_RANGE_NAMES.has(w)) { const x = at(l[i + 1]); return { name: w, at: x, n: x === null ? 1 : 2 }; }
   const x = at(p);
@@ -1425,7 +1425,7 @@ const MOVING = /^(?:transition-property|animation-name|(?:transition|animation)-
 function movingParts(k, l) {
   if (k === 'transition-property') return l.some((x) => lower(x) === 'default' || WIDE.has(lower(x)) || (x === 'none' && l.length > 1)) ? null : l;
   if (k === 'animation-name') {
-    const out = l.map((x) => (x[0] !== '"' ? (lower(x) === 'default' || WIDE.has(lower(x)) ? null : x) : ((n) => (n === '' ? null : /^(?:none|default|initial|inherit|unset|revert|revert-layer)$/i.test(n) ? x : win.CSS.escape(n)))(unquoted(x).replace(/\\([0-9a-f]{1,6})\s?/gi, (_, h) => String.fromCodePoint(Math.min(0x10ffff, parseInt(h, 16)))))));
+    const out = l.map((x) => (x[0] !== '"' ? (lower(x) === 'default' || WIDE.has(lower(x)) ? null : x) : ((n) => (n === '' ? null : /^(?:none|default|initial|inherit|unset|revert|revert-layer|revert-rule)$/i.test(n) ? x : win.CSS.escape(n)))(unquoted(x).replace(/\\([0-9a-f]{1,6})\s?/gi, (_, h) => String.fromCodePoint(Math.min(0x10ffff, parseInt(h, 16)))))));
     return out.includes(null) ? null : out;
   }
   const out = l.map((x) => {

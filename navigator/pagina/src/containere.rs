@@ -37,6 +37,10 @@ pub trait Ask {
     fn registered(&mut self, _n: Node, _name: &str) -> Option<(String, Option<String>)> {
         None
     }
+    /// Whether a registered custom property is inherited; `None` = not known (then `unset` is taken as `initial`).
+    fn inherits(&mut self, _n: Node, _name: &str) -> Option<bool> {
+        None
+    }
     /// The small viewport of the element's document (for `vw` … and for `cq*` with no container above); `None` = not known.
     fn viewport(&mut self, _n: Node) -> Option<(f64, f64)> {
         None
@@ -148,7 +152,7 @@ fn condition(t: &str) -> Option<Condition> {
     let first = l.first()?;
     if let Part::Word(w) = first {
         if !w.eq_ignore_ascii_case("not") {
-            if ["none", "and", "or", "initial", "inherit", "unset", "default", "revert", "revert-layer"].iter().any(|k| w.eq_ignore_ascii_case(k)) {
+            if ["none", "and", "or", "initial", "inherit", "unset", "default", "revert", "revert-layer", "revert-rule"].iter().any(|k| w.eq_ignore_ascii_case(k)) {
                 return None;
             }
             let query = if l.len() > 1 { Some(query(&l[1..], Mode::Container)?) } else { None };
@@ -637,7 +641,7 @@ impl Feature {
         }
         let near = |a: f64, b: f64| a == b || (a - b).abs() < 1e-9 * (1.0 + a.abs());
         let mut one = |(op, v): &(&'static str, String)| -> Option<bool> {
-            let v = if v.to_ascii_lowercase().contains("var(") { a.resolve(x, v)? } else { v.clone() };
+            let v = if crate::inlocuire::substitutes(v) { a.resolve(x, v)? } else { v.clone() };
             if self.name != "aspect-ratio" && !value_fits(&self.name, &v) {
                 return None;
             }
@@ -692,8 +696,9 @@ impl StyleFeature {
                 let want = match v.trim().to_ascii_lowercase().as_str() {
                     "initial" => initial,
                     "inherit" => a.up(x).and_then(|u| a.value(u, n)),
+                    "unset" if a.inherits(x, n) == Some(true) => a.up(x).and_then(|u| a.value(u, n)).or_else(|| initial.clone()),
                     "unset" => initial,
-                    _ if v.contains("var(") => a.resolve(x, v),
+                    _ if crate::inlocuire::substitutes(v) => a.resolve(x, v),
                     _ => Some(v.clone()),
                 };
                 match (own, want) {
@@ -714,7 +719,7 @@ impl StyleFeature {
                     }
                     _ => {}
                 }
-                let want = if v.contains("var(") { a.resolve(x, v).map(|v| v.trim().to_string()) } else { Some(v.trim().to_string()) };
+                let want = if crate::inlocuire::substitutes(v) { a.resolve(x, v).map(|v| v.trim().to_string()) } else { Some(v.trim().to_string()) };
                 match (own, want) {
                     (Some(o), Some(w)) => o == w,
                     (None, Some(w)) => w.is_empty(),
@@ -725,7 +730,7 @@ impl StyleFeature {
             StyleFeature::Range(l, ops) => {
                 let mut vals = Vec::new();
                 for v in l {
-                    let t = if v.starts_with("--") && name_end(v) == v.len() { a.value(x, v) } else if v.contains("var(") { a.resolve(x, v) } else { Some(v.clone()) };
+                    let t = if v.starts_with("--") && name_end(v) == v.len() { a.value(x, v) } else if crate::inlocuire::substitutes(v) { a.resolve(x, v) } else { Some(v.clone()) };
                     let Some(n) = t.and_then(|t| amount(&t.to_ascii_lowercase(), &c.letters)) else { return false };
                     vals.push(n);
                 }
@@ -836,6 +841,18 @@ fn line(a: &mut dyn Ask, n: Node, em: f64) -> f64 {
         Ok(k) => k * em,
         _ => em * 1.15,
     }
+}
+/// A `style(…)` test of `if()` (what is inside its brackets), answered for the element itself: CSS Values 5, 7.3.
+/// `None` = not a style query.
+pub fn style_holds(inside: &str, el: Node, a: &mut dyn Ask) -> Option<bool> {
+    let c = read(&format!("style({inside})"))?.into_iter().next()?;
+    let q = c.query.as_ref()?;
+    if q.unknown() {
+        return Some(false);
+    }
+    let letters = c.letters(el, false, a);
+    let b = Box_ { size: None, vertical: false, letters };
+    Some(q.holds(el, a, &b) == Some(true))
 }
 /// All of a list (the conditions of one rule) and those of the rules around it.
 #[derive(Debug)]

@@ -731,7 +731,7 @@ impl Parser<'_> {
                 "view-transition-group" | "view-transition-image-pair" | "view-transition-old" | "view-transition-new" | "view-transition-group-children" if first => {
                     // `*` or a name, then classes.
                     let mut t = if self.eat('*') { "*".to_string() } else if self.ident_ahead() { ident_text(&self.name()) } else { String::new() };
-                    if matches!(t.to_ascii_lowercase().as_str(), "default" | "initial" | "inherit" | "unset" | "revert" | "revert-layer") {
+                    if matches!(t.to_ascii_lowercase().as_str(), "default" | "initial" | "inherit" | "unset" | "revert" | "revert-layer" | "revert-rule") {
                         return Err(());
                     }
                     while self.eat('.') {

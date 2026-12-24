@@ -3,6 +3,7 @@
 //! shorthands, `@media` only for `screen` and `all`. The browser's real styles are those of the page engine.
 
 use crate::containere::{Ask, When};
+use crate::inlocuire::Fun;
 use crate::selectors::{self, Complex, Ctx, Namespaces, Simple};
 use crate::tree::*;
 use alloc::collections::{BTreeMap, BTreeSet};
@@ -185,7 +186,7 @@ fn motion(transition: bool, v: &str) -> Vec<(&'static str, String)> {
         return of.iter().map(|x| (x.0, v.to_string())).collect();
     }
     // (Taken apart when the variables are known.)
-    if v.contains("var(") {
+    if crate::inlocuire::substitutes(v) {
         return of.iter().map(|x| (x.0, format!("\u{1}{v}"))).collect();
     }
     let mut out: Vec<Vec<String>> = of.iter().map(|_| Vec::new()).collect();
@@ -378,7 +379,7 @@ fn corner_decls(k: &str, v: &str) -> Option<Vec<(String, String)>> {
     let words: Vec<&str> = cut(&t, ' ').into_iter().map(str::trim).filter(|w| !w.is_empty()).collect();
     let mut out = Vec::new();
     if let [w] = words[..] {
-        if matches!(w.to_ascii_lowercase().as_str(), "inherit" | "initial" | "unset" | "revert" | "revert-layer") {
+        if matches!(w.to_ascii_lowercase().as_str(), "inherit" | "initial" | "unset" | "revert" | "revert-layer" | "revert-rule") {
             for c in &corners {
                 if shapes { out.push((format!("corner-{c}-shape"), w.to_string())); }
                 if radii { out.push((format!("border-{c}-radius"), w.to_string())); }
@@ -629,7 +630,7 @@ pub(crate) fn declarations(t: &str) -> Vec<Decl> {
                     match w.to_ascii_lowercase().as_str() {
                         "none" | "hidden" | "dotted" | "dashed" | "solid" | "double" | "groove" | "ridge" | "inset" | "outset" => style = w,
                         "thin" | "medium" | "thick" | "hairline" => width = w,
-                        "inherit" | "initial" | "unset" | "revert" | "revert-layer" => (width, style, ink) = (w, w, w),
+                        "inherit" | "initial" | "unset" | "revert" | "revert-layer" | "revert-rule" => (width, style, ink) = (w, w, w),
                         _ if w.starts_with(|c: char| c.is_ascii_digit() || c == '.') || w.starts_with("calc(") => width = w,
                         _ => ink = w,
                     }
@@ -749,13 +750,13 @@ pub(crate) fn declarations(t: &str) -> Vec<Decl> {
             }
         }
         // (A shorthand with a variable is taken apart when the variables are known: CSS Variables 1, 3.2.)
-        if !k.starts_with("--") && v.as_bytes().windows(4).any(|w| w.eq_ignore_ascii_case(b"var(")) {
+        if !k.starts_with("--") && crate::inlocuire::substitutes(v) {
             for d in out[start..].iter_mut().filter(|d| d.0 != k && !d.1.starts_with('\u{1}')) {
                 d.1 = format!("\u{2}{k}\u{2}{v}");
             }
         }
         // A colour that is none is not a declaration.
-        if !(matches!(k.as_str(), "color" | "background-color") && color(v).is_none() && !matches!(v.to_ascii_lowercase().as_str(), "inherit" | "initial" | "unset") && !v.contains('(')) {
+        if !(matches!(k.as_str(), "color" | "background-color") && color(v).is_none() && !is_wide(v) && !v.contains('(')) {
             out.push((k.to_string(), v.to_string(), important));
         }
     }
@@ -771,7 +772,7 @@ fn flow_keyword(k: &str, v: &str) -> Option<Option<String>> {
     }
     let low = v.to_ascii_lowercase();
     let words: Vec<&str> = low.split_ascii_whitespace().collect();
-    if words.len() == 1 && matches!(words[0], "initial" | "inherit" | "unset" | "revert" | "revert-layer") || low.contains("var(") || low.contains("attr(") {
+    if words.len() == 1 && matches!(words[0], "initial" | "inherit" | "unset" | "revert" | "revert-layer" | "revert-rule") || low.contains("var(") || low.contains("attr(") {
         return None;
     }
     let one = |l: &[&str]| -> Option<String> { (words.len() == 1 && l.contains(&words[0])).then(|| words[0].to_string()) };
@@ -963,6 +964,13 @@ const TRANSITION_SHEET: &str = ":root::view-transition { position: absolute; ins
 :root::view-transition-image-pair(*) { position: absolute; inset: 0px; }
 :root::view-transition-old(*), :root::view-transition-new(*) { position: absolute; inset-block-start: 0px; inline-size: 100%; block-size: auto; }
 :root::view-transition-image-pair(*), :root::view-transition-old(*), :root::view-transition-new(*) { animation-duration: inherit; animation-fill-mode: inherit; animation-delay: inherit; animation-timing-function: inherit; animation-iteration-count: inherit; animation-direction: inherit; animation-play-state: inherit; }";
+/// More properties that `supports()` in `if()` knows, besides the inherited ones and those with a starting value here.
+const KNOWN_ELSE: &[&str] = &[
+    "display", "position", "width", "height", "min-width", "min-height", "max-width", "max-height", "top", "right", "bottom", "left", "inset", "float", "clear", "overflow", "overflow-x", "overflow-y", "z-index", "opacity", "transform",
+    "transform-origin", "translate", "rotate", "scale", "background", "background-color", "background-image", "border", "border-width", "border-style", "border-color", "border-radius", "outline", "margin", "padding", "flex", "flex-direction",
+    "flex-wrap", "flex-grow", "flex-shrink", "flex-basis", "grid", "grid-template-columns", "grid-template-rows", "gap", "row-gap", "column-gap", "align-items", "align-self", "align-content", "justify-content", "justify-items",
+    "justify-self", "order", "box-sizing", "box-shadow", "content", "filter", "transition", "animation", "aspect-ratio", "contain", "container", "container-type", "container-name", "vertical-align", "text-decoration", "mask", "clip-path",
+];
 const INHERITED: &[&str] = &[
     "clip-rule", "color-interpolation", "dominant-baseline", "fill", "fill-opacity", "fill-rule", "image-rendering", "marker-end", "marker-mid", "marker-start", "paint-order", "shape-rendering",
     "stroke", "stroke-dasharray", "stroke-dashoffset", "stroke-linecap", "stroke-linejoin", "stroke-miterlimit", "stroke-opacity", "stroke-width", "text-anchor", "text-rendering", "word-spacing", "writing-mode",
@@ -1247,7 +1255,7 @@ impl Styles {
         }
         let best: Vec<(String, String)> = best.into_iter().map(|(k, v)| (k, v.1.to_string())).collect();
         let best = best.iter().map(|(k, v)| (k.as_str(), ((), v.as_str())));
-        best.into_iter().map(|(k, v)| (k.to_string(), if v.1.contains("var(") { self.computed(p, el, k).unwrap_or_default() } else if k.starts_with("--") || k == "container-name" { v.1.to_string() } else { v.1.trim().to_ascii_lowercase() })).collect()
+        best.into_iter().map(|(k, v)| (k.to_string(), if crate::inlocuire::substitutes(v.1) { self.computed(p, el, k).unwrap_or_default() } else if k.starts_with("--") || k == "container-name" { v.1.to_string() } else { v.1.trim().to_ascii_lowercase() })).collect()
     }
     /// The writing mode and whether the direction is right to left, as computed.
     pub(crate) fn flow<P: Pagina>(&mut self, p: &P, el: Node) -> (String, bool) {
@@ -1313,6 +1321,21 @@ impl Styles {
         match best.map(|b| b.1) {
             // (Counted in the tree as the element it is of: CSS Values 5.)
             Some(v) if v != "inherit" && v != "unset" => {
+                // (Its substitutions, as for its element (the custom properties said on the pseudo-element itself are not
+                // looked at); `attr()` reads the attributes of the element: CSS Values 5, 7.7.)
+                let subst;
+                let v = if crate::inlocuire::substitutes(v) && !property.starts_with("--") {
+                    match self.with_variables(p, el, v).filter(|v| !crate::inlocuire::tainted(v) || !crate::inlocuire::taint_in_url(property, v)) {
+                        Some(x) => {
+                            subst = crate::inlocuire::clean(&x);
+                            subst.as_str()
+                        }
+                        None if INHERITED.contains(&property) => return self.computed(p, el, property),
+                        None => return if property == "display" { Some("inline".into()) } else { initial(p, el, property) },
+                    }
+                } else {
+                    v
+                };
                 let mut v = tree_counted(p, el, v).unwrap_or_else(|| v.to_string());
                 // (Container units from the element's own box on: CSS Conditional 5, 7.6.)
                 if has_cq(&v) && !property.starts_with("--") {
@@ -1439,7 +1462,7 @@ impl Styles {
         match best.map(|b| b.1) {
             Some(v) if v.eq_ignore_ascii_case("initial") => initial(p, el, property),
             Some(v) if v.eq_ignore_ascii_case("inherit") || (inherits && (v.eq_ignore_ascii_case("unset") || v.eq_ignore_ascii_case("revert"))) => up(self),
-            Some(v) if v.eq_ignore_ascii_case("unset") || v.eq_ignore_ascii_case("revert") || v.eq_ignore_ascii_case("revert-layer") => initial(p, el, property),
+            Some(v) if v.eq_ignore_ascii_case("unset") || v.eq_ignore_ascii_case("revert") || v.eq_ignore_ascii_case("revert-layer") || v.eq_ignore_ascii_case("revert-rule") => initial(p, el, property),
             Some(v) => Some(value(property, &v)),
             None if inherits => up(self),
             None if property == "display" => Some("block".into()),
@@ -1455,55 +1478,43 @@ impl Styles {
         }
     }
 
-    /// `var(--x, …)` as what it means for the element; `None` = it means nothing.
+    /// `var(--x, …)`, `attr()`, `if()` and `inherit()` as what they mean for the element (CSS Variables 1, CSS Values 5,
+    /// "arbitrary substitution"); `None` = it means nothing (the guaranteed-invalid value).
     fn with_variables<P: Pagina>(&mut self, p: &P, el: Node, v: &str) -> Option<String> {
         if self.deep > 12 {
             return None;
         }
         let (mut out, mut rest, mut failed) = (String::new(), v, false);
-        while let Some(i) = rest.find("var(") {
+        while let Some((i, fun, open)) = crate::inlocuire::next_function(rest) {
             out.push_str(&rest[..i]);
-            let inside = cut(&rest[i + 4..], ')')[0];
-            let next = rest[i + 4..].get(inside.len() + 1..).unwrap_or("");
-            let parts = cut(inside, ',');
-            let name = parts[0].trim();
-            // (One that is being worked out already: all from it on are in a cycle, and none of them takes a fallback.
-            // The other references are still followed, for the cycles they may close.)
-            if let Some(at) = self.resolving.iter().position(|r| r.0 == el && r.1 == name) {
-                self.cycle = Some(self.cycle.map_or(at, |c| c.min(at)));
-                failed = true;
-                rest = next;
-                continue;
-            }
+            let inside = cut(&rest[open..], ')')[0];
+            let next = rest[open..].get(inside.len() + 1..).unwrap_or("");
             self.deep += 1;
-            let kept = (self.still || self.fresh) && self.animated.is_empty() && self.starting.is_none() && !self.said;
-            let known = if kept { self.meant.get(&(el, name.to_string())).cloned() } else { None };
-            let x = known.or_else(|| {
-                let x = self.look(p, el, name, false).filter(|x| x != INVALID);
-                if let Some(x) = x.as_ref().filter(|_| kept) {
-                    self.meant.insert((el, name.to_string()), x.clone());
-                }
-                x
-            });
-            // (A fallback that is one `{}` block is what is inside it: CSS Values 5, "arbitrary substitution".)
-            let fallback = |f: &str| -> String {
-                let f = f.trim();
-                match f.strip_prefix('{').and_then(|t| t.strip_suffix('}')) {
-                    Some(t) if cut(&f[1..], '}').len() == 2 && cut(&f[1..], '}')[1].is_empty() => t.trim().to_string(),
-                    _ => f.to_string(),
+            let x = match fun {
+                Fun::Var => self.var_function(p, el, inside),
+                Fun::Attr => self.attr_function(p, el, inside),
+                Fun::If => self.if_function(p, el, inside),
+                Fun::Inherit => self.inherit_function(p, el, inside),
+                Fun::Env => {
+                    let parts = cut(inside, ',');
+                    let name = self.with_variables(p, el, parts[0]).map(|n| n.trim().to_string());
+                    match name.as_deref().and_then(crate::inlocuire::env_value) {
+                        Some(v) => Some(v.into()),
+                        None => parts.get(1).and_then(|_| self.with_variables(p, el, &Self::fallback_of(&inside[parts[0].len() + 1..]))),
+                    }
                 }
             };
-            let x = if self.cycle.is_some_and(|c| c < self.resolving.len()) { None } else { x.or_else(|| parts.get(1).and_then(|_| self.with_variables(p, el, &fallback(&inside[parts[0].len() + 1..])))) };
             self.deep -= 1;
             // (What comes in is tokens of its own: it never makes one with what stands beside it, CSS Variables 1, 3.)
             let word = |c: Option<char>| c.is_some_and(|c| c.is_alphanumeric() || matches!(c, '-' | '_' | '.' | '%') || !c.is_ascii());
+            let mark = |c: &char| matches!(*c, crate::inlocuire::TAINT_IN | crate::inlocuire::TAINT_OUT);
             match x {
                 Some(x) if !failed => {
-                    if word(out.chars().last()) && word(x.chars().next()) {
+                    if word(out.chars().rev().find(|c| !mark(c))) && word(x.chars().find(|c| !mark(c))) {
                         out.push(' ');
                     }
                     out.push_str(&x);
-                    if word(out.chars().last()) && word(next.chars().next()) && !next.starts_with("var(") {
+                    if word(out.chars().rev().find(|c| !mark(c))) && word(next.chars().next()) && crate::inlocuire::next_function(next).is_none_or(|f| f.0 != 0) {
                         out.push(' ');
                     }
                 }
@@ -1520,6 +1531,153 @@ impl Styles {
         }
         out.push_str(rest);
         Some(out)
+    }
+    /// A fallback that is one `{}` block is what is inside it: CSS Values 5, "arbitrary substitution".
+    fn fallback_of(f: &str) -> String {
+        let f = f.trim();
+        match f.strip_prefix('{').and_then(|t| t.strip_suffix('}')) {
+            Some(t) if cut(&f[1..], '}').len() == 2 && cut(&f[1..], '}')[1].is_empty() => t.trim().to_string(),
+            _ => f.to_string(),
+        }
+    }
+    /// What is inside `var( … )`.
+    fn var_function<P: Pagina>(&mut self, p: &P, el: Node, inside: &str) -> Option<String> {
+        let parts = cut(inside, ',');
+        let name = parts[0].trim();
+        // (One that is being worked out already: all from it on are in a cycle, and none of them takes a fallback.
+        // The other references are still followed, for the cycles they may close.)
+        if let Some(at) = self.resolving.iter().position(|r| r.0 == el && r.1 == name) {
+            self.cycle = Some(self.cycle.map_or(at, |c| c.min(at)));
+            return None;
+        }
+        let kept = (self.still || self.fresh) && self.animated.is_empty() && self.starting.is_none() && !self.said;
+        let known = if kept { self.meant.get(&(el, name.to_string())).cloned() } else { None };
+        let x = known.or_else(|| {
+            let x = self.look(p, el, name, false).filter(|x| x != INVALID);
+            if let Some(x) = x.as_ref().filter(|_| kept) {
+                self.meant.insert((el, name.to_string()), x.clone());
+            }
+            x
+        });
+        if self.cycle.is_some_and(|c| c < self.resolving.len()) {
+            return None;
+        }
+        x.map(crate::inlocuire::taint_whole).or_else(|| parts.get(1).and_then(|_| self.with_variables(p, el, &Self::fallback_of(&inside[parts[0].len() + 1..]))))
+    }
+    /// What is inside `attr( … )` (CSS Values 5, 7.7.1, "replace an attr() function").
+    fn attr_function<P: Pagina>(&mut self, p: &P, el: Node, inside: &str) -> Option<String> {
+        use crate::inlocuire::Kind;
+        let parts = cut(inside, ',');
+        let second = parts.get(1).map(|_| &inside[parts[0].len() + 1..]);
+        let head = self.with_variables(p, el, parts[0]).and_then(|h| crate::inlocuire::attr_head(&h));
+        let typed = !matches!(head, Some((_, _, Kind::Raw(false))));
+        let got = head.and_then(|(prefix, local, kind)| {
+            // (A name in the null namespace; in an HTML document, the attributes of HTML elements are matched in lower case.)
+            if prefix.as_deref().is_some_and(|x| !x.is_empty()) {
+                return None;
+            }
+            let html = p.namespace(el) == HTML_NS && p.is_html_document(p.owner_document(el));
+            let local = if html { local.to_ascii_lowercase() } else { local };
+            let value = (0..p.attr_count(el)).filter_map(|i| p.attr_at(el, i)).find(|a| a.ns.is_empty() && a.local == local).map(|a| a.value.to_string())?;
+            match kind {
+                Kind::Raw(_) => Some(crate::inlocuire::css_string(&value)),
+                Kind::Number => crate::inlocuire::number_token(&value).map(String::from),
+                Kind::Unit(u) => crate::inlocuire::known_unit(&u).then(|| crate::inlocuire::number_token(&value).map(|n| format!("{n}{u}"))).flatten(),
+                Kind::Syntax(s) => {
+                    // (`<url>` may not come from an attribute: CSS Values 5, 7.7.2.)
+                    let parts = syntax_parts(&s)?;
+                    if parts.iter().any(|x| x.1 && x.0 == "url") {
+                        return None;
+                    }
+                    // (An attribute that is being worked out already is a cycle: nothing.)
+                    let key = format!("\u{0}attr {local}");
+                    if let Some(at) = self.resolving.iter().position(|r| r.0 == el && r.1 == key) {
+                        self.cycle = Some(self.cycle.map_or(at, |c| c.min(at)));
+                        return None;
+                    }
+                    if !crate::inlocuire::well_formed(&value) {
+                        return None;
+                    }
+                    self.resolving.push((el, key));
+                    let r = self.with_variables(p, el, &value);
+                    let cyclic = self.cycle.is_some_and(|c| c + 1 >= self.resolving.len());
+                    if cyclic && self.cycle == Some(self.resolving.len() - 1) {
+                        self.cycle = None;
+                    }
+                    self.resolving.pop();
+                    let r = crate::inlocuire::clean(r?.trim());
+                    if cyclic {
+                        return None;
+                    }
+                    if parts.is_empty() {
+                        return (!r.is_empty()).then_some(r);
+                    }
+                    // (Parsed with the syntax: dimensions are written in lower case.)
+                    let r = value_parts(&r).iter().map(|w| match dimension(w) { Some((_, u)) if !u.is_empty() && !w.starts_with(['"', '\'']) => w.to_ascii_lowercase(), _ => w.to_string() }).collect::<Vec<_>>().join(" ").replace(" , ", ", ");
+                    (!is_wide(&r) && fits(&s, &r, false)).then_some(r)
+                }
+            }
+        });
+        if self.cycle.is_some_and(|c| c < self.resolving.len()) {
+            return None;
+        }
+        match (got, second) {
+            (Some(v), _) => Some(format!("{}{v}{}", crate::inlocuire::TAINT_IN, crate::inlocuire::TAINT_OUT)),
+            (None, None) if !typed => Some("\"\"".into()),
+            (None, None) => None,
+            (None, Some(f)) => self.with_variables(p, el, &Self::fallback_of(f)),
+        }
+    }
+    /// What is inside `if( … )` (CSS Values 5, 7.3, "replace an if() function").
+    fn if_function<P: Pagina>(&mut self, p: &P, el: Node, inside: &str) -> Option<String> {
+        let Some(branches) = crate::inlocuire::branches(inside) else { return None };
+        // (A branch whose condition or value is no `<declaration-value>` makes the whole `if()` wrong.)
+        if branches.iter().any(|(c, v)| !crate::inlocuire::well_formed(v) || !crate::inlocuire::well_formed(c) || c.trim().is_empty()) {
+            return None;
+        }
+        for (c, v) in branches {
+            let Some(c) = self.with_variables(p, el, c) else { continue };
+            let Some(c) = crate::inlocuire::condition(&crate::inlocuire::clean(&c)) else { continue };
+            if self.if_holds(p, el, &c) {
+                let v = v.trim_start();
+                return self.with_variables(p, el, v);
+            }
+        }
+        Some(String::new())
+    }
+    fn if_holds<P: Pagina>(&mut self, p: &P, el: Node, c: &crate::inlocuire::Cond) -> bool {
+        use crate::inlocuire::Cond;
+        match c {
+            Cond::Else => true,
+            Cond::Unknown => false,
+            Cond::Not(c) => !self.if_holds(p, el, c),
+            Cond::And(l) => l.iter().all(|c| self.if_holds(p, el, c)),
+            Cond::Or(l) => l.iter().any(|c| self.if_holds(p, el, c)),
+            Cond::Test("media", t) => {
+                let view = self.views.get(&p.owner_document(el)).copied().unwrap_or(self.view);
+                media(&format!("({t})"), view)
+            }
+            Cond::Test("supports", t) => crate::inlocuire::supports(t, &|k| INHERITED.contains(&k) || initial(p, el, k).is_some() || KNOWN_ELSE.contains(&k)),
+            Cond::Test(_, t) => {
+                // (A test of a property being worked out now, through this very value, is false: CSS Values 5, 7.3.)
+                let name = t.split(':').next().unwrap_or("").trim();
+                if self.resolving.iter().any(|r| r.0 == el && r.1 == name) {
+                    return false;
+                }
+                let mut a = Asker { s: self, p };
+                crate::containere::style_holds(t, el, &mut a).unwrap_or(false)
+            }
+        }
+    }
+    /// What is inside `inherit( … )` (CSS Values 5, 7.6).
+    fn inherit_function<P: Pagina>(&mut self, p: &P, el: Node, inside: &str) -> Option<String> {
+        let parts = cut(inside, ',');
+        let name = self.with_variables(p, el, parts[0]).map(|n| n.trim().to_string());
+        let got = name.filter(|n| n.starts_with("--") && is_ident(n)).and_then(|n| {
+            let up = self.up(p, el)?;
+            self.look(p, up, &n, false).filter(|x| x != INVALID).map(crate::inlocuire::taint_whole)
+        });
+        got.or_else(|| parts.get(1).and_then(|_| self.with_variables(p, el, &Self::fallback_of(&inside[parts[0].len() + 1..]))))
     }
 
     /// Does some rule of this tree set a property with such a name?
@@ -1754,7 +1912,7 @@ impl Styles {
         if property == "outline-style" && self.pointed.visible && self.pointed.at == Some(el) && !self.found(p, el, property, "").iter().any(|f| f.1[f.2].decls.iter().any(|d| d.0 == property)) && !attr(p, el, "style").is_some_and(|t| t.contains("outline")) {
             return Some("auto".into());
         }
-        self.look(p, el, property, true).map(|v| if v == INVALID { String::new() } else { v })
+        self.look(p, el, property, true).map(|v| if v == INVALID { String::new() } else if crate::inlocuire::tainted(&v) { crate::inlocuire::clean(&v) } else { v })
     }
     fn look<P: Pagina>(&mut self, p: &P, el: Node, property: &str, base: bool) -> Option<String> {
         let reg = self.registration(p, el, property);
@@ -1801,8 +1959,17 @@ impl Styles {
             let inherits = INHERITED.contains(&asked.as_str()) || (asked.starts_with("--") && reg.as_ref().is_none_or(|r| r.inherits));
             // (`revert-layer`, also when the variables leave it: what is said under it counts. The layers are not told
             // apart here, so "under" is what is weaker.)
+            let mut taint;
+            let mut gone: Vec<*const Vec<Decl>> = Vec::new();
+            let mut rounds = 0;
             let full = loop {
-                let full = best.as_ref().filter(|b| b.1.contains("var(")).map(|b| b.1.to_string());
+                // (`revert-rule` and `revert-layer` that send to each other: a cycle, as `unset`.)
+                rounds += 1;
+                if rounds > 64 {
+                    taint = false;
+                    break Some("unset".into());
+                }
+                let full = best.as_ref().filter(|b| crate::inlocuire::substitutes(b.1)).map(|b| b.1.to_string());
                 let full = match full {
                     // (A custom property that cannot be worked out is the guaranteed-invalid value: CSS Variables 1, 3.3.)
                     Some(v) if asked.starts_with("--") => {
@@ -1821,20 +1988,65 @@ impl Styles {
                     }
                     // (What is left must be of the property, else the declaration is invalid at computed-value time: CSS Variables 1,
                     // 3.1. Here only what plainly is no colour is told apart.)
-                    Some(v) => Some(self.with_variables(p, x, &v).filter(|v| !(asked == "color" || asked.ends_with("-color")) || !plainly_no_color(v)).unwrap_or_else(|| "unset".into())),
+                    Some(v) => Some(
+                        self.with_variables(p, x, &v)
+                            // (What came from an attribute may not make an address: CSS Values 5, 7.7.2.)
+                            .and_then(|v| if !crate::inlocuire::tainted(&v) { Some(v) } else if crate::inlocuire::taint_in_url(&asked, &v) { None } else { Some(crate::inlocuire::clean(&v)) })
+                            .filter(|v| !(asked == "color" || asked.ends_with("-color")) || !plainly_no_color(v))
+                            .unwrap_or_else(|| "unset".into()),
+                    ),
                     None => None,
                 };
                 let full = match full.as_deref().and_then(|v| v.strip_prefix('\u{1}')) {
                     Some(v) => motion(asked.starts_with("transition"), v).into_iter().find(|m| m.0 == asked).map(|m| m.1),
                     None => full,
                 };
+                // (A custom property keeps whether it came from an attribute, as a whole.)
+                taint = asked.starts_with("--") && full.as_deref().is_some_and(crate::inlocuire::tainted);
+                let full = if taint { full.map(|v| crate::inlocuire::clean(&v)) } else { full };
                 // (A keyword of the cascade left alone by the variables is that keyword: CSS Variables 2.)
-                let full = full.map(|v| if asked.starts_with("--") && matches!(v.trim().to_ascii_lowercase().as_str(), "initial" | "inherit" | "unset" | "revert" | "revert-layer") { v.trim().to_ascii_lowercase() } else { v });
+                let full = full.map(|v| if asked.starts_with("--") && matches!(v.trim().to_ascii_lowercase().as_str(), "initial" | "inherit" | "unset" | "revert" | "revert-layer" | "revert-rule") { v.trim().to_ascii_lowercase() } else { v });
                 let full = match full.as_deref().and_then(|v| later_part(v, &asked, alias)) {
                     Some(part) => Some(part.unwrap_or_else(|| "unset".into())),
                     None => full,
                 };
                 let back = full.as_deref().or(best.map(|b| b.1)).is_some_and(|v| v.trim().eq_ignore_ascii_case("revert-layer"));
+                // (`revert-rule`: as if the style rule that says it were not there, CSS Cascade 5, 7.3.5. The `style`
+                // attribute counts as one rule.)
+                let back_rule = full.as_deref().or(best.map(|b| b.1)).is_some_and(|v| v.trim().eq_ignore_ascii_case("revert-rule"));
+                if let Some((_, at)) = best.filter(|_| back_rule) {
+                    let own = found.iter().map(|f| &f.1[f.2]).find(|r| r.decls.iter().any(|d| core::ptr::eq(d.1.as_str(), at))).map(|r| Rc::as_ptr(&r.decls));
+                    let own = own.or_else(|| inline.iter().any(|d| core::ptr::eq(d.1.as_str(), at)).then(|| Rc::as_ptr(&inline)));
+                    let Some(own) = own else { break None };
+                    gone.push(own);
+                    let mut under: Option<((bool, bool, (u32, u32, u32)), &str)> = None;
+                    for (from, r) in found.iter().map(|f| (f.0, &f.1[f.2])) {
+                        if r.starting && self.starting != Some(x) || gone.contains(&Rc::as_ptr(&r.decls)) {
+                            continue;
+                        }
+                        for d in r.decls.iter().filter(|d| d.0 == asked || d.0 == alias) {
+                            let w = (d.2, false, strength(from, d.2));
+                            if under.as_ref().is_none_or(|b| w >= b.0) {
+                                under = Some((w, &d.1));
+                            }
+                        }
+                    }
+                    if !gone.contains(&Rc::as_ptr(&inline)) {
+                        for d in inline.iter().filter(|d| d.0 == asked || d.0 == alias) {
+                            let w = (d.2, true, (0, 0, 0));
+                            if under.as_ref().is_none_or(|b| w >= b.0) {
+                                under = Some((w, &d.1));
+                            }
+                        }
+                    }
+                    // (Nothing else said: as if nothing were.)
+                    best = under;
+                    if best.is_some() || given.is_some() {
+                        best = best.or(given.as_deref().map(|v| ((false, false, (0, 0, 0)), v)));
+                        continue;
+                    }
+                    break None;
+                }
                 if let Some((bound, at)) = best.filter(|_| back) {
                     // (Weaker, or as strong and said before it.)
                     let (mut under, mut before): (Option<((bool, bool, (u32, u32, u32)), &str)>, bool) = (None, true);
@@ -1875,8 +2087,8 @@ impl Styles {
             match said {
                 Some("initial") => return init(p, x),
                 // (No sheet of the browser is known here: going back to it is going back to nothing said.)
-                Some("unset" | "revert" | "revert-layer") if !inherits => return init(p, x),
-                Some("revert" | "revert-layer") => {}
+                Some("unset" | "revert" | "revert-layer" | "revert-rule") if !inherits => return init(p, x),
+                Some("revert" | "revert-layer" | "revert-rule") => {}
                 Some(v) if v.eq_ignore_ascii_case("inherit") || (asked == "color" && v.eq_ignore_ascii_case("currentcolor")) || (inherits && v.eq_ignore_ascii_case("unset")) => {}
                 Some(v) if self.said && v.eq_ignore_ascii_case("currentcolor") => return Some("currentcolor".into()),
                 // (currentcolor)
@@ -1921,7 +2133,7 @@ impl Styles {
                         let c = up.and_then(|u| self.look(p, u, "color", false)).unwrap_or_else(|| "rgb(0, 0, 0)".into());
                         return Some(value(property, &v.to_ascii_lowercase().replace("currentcolor", &c)));
                     }
-                    return Some(value(property, &v));
+                    return Some(if taint { crate::inlocuire::taint_whole(format!("{}{}", crate::inlocuire::TAINT_IN, value(property, &v))) } else { value(property, &v) });
                 }
                 None if inherits => {}
                 None if above => return init(p, x),
@@ -2289,7 +2501,7 @@ pub(crate) fn origin_computed(v: &str) -> Option<String> {
         "0" => "0px".to_string(),
         t => t.to_string(),
     };
-    if [x, y].iter().any(|t| matches!(*t, "initial" | "inherit" | "unset" | "revert" | "revert-layer")) {
+    if [x, y].iter().any(|t| matches!(*t, "initial" | "inherit" | "unset" | "revert" | "revert-layer" | "revert-rule")) {
         return None;
     }
     let mut out = format!("{} {}", word(x), word(y));
@@ -2327,9 +2539,12 @@ pub(crate) fn axis_computed(v: &str) -> Option<String> {
 
 // ---- registered custom properties (CSS Properties and Values API 1)
 
-/// `initial`, `inherit`, `unset`, `revert`, `revert-layer`.
+/// `initial`, `inherit`, `unset`, `revert`, `revert-layer`, `revert-rule`.
+pub(crate) fn is_wide_keyword(v: &str) -> bool {
+    is_wide(v)
+}
 fn is_wide(v: &str) -> bool {
-    matches!(v.trim().to_ascii_lowercase().as_str(), "initial" | "inherit" | "unset" | "revert" | "revert-layer")
+    matches!(v.trim().to_ascii_lowercase().as_str(), "initial" | "inherit" | "unset" | "revert" | "revert-layer" | "revert-rule")
 }
 const SYNTAX_TYPES: &[&str] = &["length", "number", "percentage", "length-percentage", "color", "image", "url", "integer", "angle", "time", "resolution", "transform-function", "transform-list", "custom-ident", "string"];
 fn is_ident(w: &str) -> bool {
@@ -2548,7 +2763,7 @@ impl<P: Pagina> Ask for Asker<'_, P> {
         self.s.boxes.get(&n).copied()
     }
     fn resolve(&mut self, n: Node, text: &str) -> Option<String> {
-        self.s.with_variables(self.p, n, text)
+        self.s.with_variables(self.p, n, text).map(|v| crate::inlocuire::clean(&v))
     }
     fn scrolling(&mut self, n: Node) -> Option<[f64; 4]> {
         self.s.scrollers.get(&n).copied()
@@ -2558,6 +2773,9 @@ impl<P: Pagina> Ask for Asker<'_, P> {
     }
     fn registered(&mut self, n: Node, name: &str) -> Option<(String, Option<String>)> {
         self.s.registration(self.p, n, name).map(|r| (r.syntax.clone(), r.initial.clone()))
+    }
+    fn inherits(&mut self, n: Node, name: &str) -> Option<bool> {
+        self.s.registration(self.p, n, name).map(|r| r.inherits)
     }
     fn viewport(&mut self, n: Node) -> Option<(f64, f64)> {
         Some(self.s.views.get(&self.p.owner_document(n)).copied().unwrap_or(self.s.view))

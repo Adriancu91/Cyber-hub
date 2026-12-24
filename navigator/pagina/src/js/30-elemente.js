@@ -2211,7 +2211,7 @@ function originComputed(v) {
   const up = (t) => t === 'top' || t === 'bottom', side = (t) => t === 'left' || t === 'right';
   const [x, y] = l.length === 1 ? (up(l[0]) ? ['center', l[0]] : [l[0], 'center']) : up(l[0]) || side(l[1]) ? [l[1], l[0]] : [l[0], l[1]];
   const word = (t) => ({ left: '0%', top: '0%', center: '50%', right: '100%', bottom: '100%', 0: '0px' })[t] ?? t;
-  if ([x, y].some((t) => /^(?:initial|inherit|unset|revert|revert-layer)$/.test(t))) return null;
+  if ([x, y].some((t) => /^(?:initial|inherit|unset|revert|revert-layer|revert-rule)$/.test(t))) return null;
   return [word(x), word(y), ...(l.length === 3 ? [word(l[2])] : [])].join(' ');
 }
 /** The same point in pixels of a box `w` × `h`; the third part only when it is not 0. null = it cannot be worked out. */

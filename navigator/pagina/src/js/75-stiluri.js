@@ -102,7 +102,7 @@ function keyTexts(t) {
 class CSSKeyframeRule extends CSSRule { get keyText() { return S(this).head; } set keyText(v) { const s = S(this), t = keyTexts(str(v)); if (t === null) fail('SyntaxError', 'not a place in an animation'); s.head = t; ruleTouched(s); } }
 mixin([CSSKeyframeRule], styled);
 idl(CSSKeyframeRule);
-const keyframesName = (n) => (/^(?:none|default|initial|inherit|unset|revert|revert-layer)$/i.test(n) || !/^-?-?[a-z_\u0080-\uffff][\w\u0080-\uffff-]*$/i.test(n) ? cssString(n) : n);
+const keyframesName = (n) => (/^(?:none|default|initial|inherit|unset|revert|revert-layer|revert-rule)$/i.test(n) || !/^-?-?[a-z_\u0080-\uffff][\w\u0080-\uffff-]*$/i.test(n) ? cssString(n) : n);
 class CSSKeyframesRule extends CSSRule {
   get name() { return S(this).name; }
   set name(v) { const s = S(this); s.name = str(v); s.head = `@keyframes ${keyframesName(s.name)}`; ruleTouched(s); }
@@ -158,7 +158,7 @@ class CSSViewTransitionRule extends CSSRule {
   get types() { const s = S(this); return (s.typesSelf ??= Object.freeze([...(s.vt.types ?? [])])); }
 }
 idl(CSSViewTransitionRule);
-const NOT_A_TYPE = /^(?:none|default|initial|inherit|unset|revert|revert-layer)$/i;
+const NOT_A_TYPE = /^(?:none|default|initial|inherit|unset|revert|revert-layer|revert-rule)$/i;
 /** The `types` descriptor: a list of names (`none` = an empty one), or null when it is wrong. */
 function viewTypes(v) {
   const words = [];

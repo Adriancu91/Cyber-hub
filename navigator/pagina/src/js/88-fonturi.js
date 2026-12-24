@@ -203,7 +203,7 @@ const inRange = (range, text) => {
 const weightNumber = (t) => ({ normal: 400, bold: 700, bolder: 700, lighter: 300, '': 400 }[t] ?? +t);
 /** The faces that a text in this font needs: for each family the nearest ones. */
 function facesFor(set, font, text) {
-  const p = /(?:^|\s)(?:inherit|initial|unset|revert|revert-layer|default)\s*$|var\(/i.test(font) ? null : parseFont(font, 16), out = [];
+  const p = /(?:^|\s)(?:inherit|initial|unset|revert|revert-layer|revert-rule|default)\s*$|var\(/i.test(font) ? null : parseFont(font, 16), out = [];
   if (p === null) fail('SyntaxError', `'${font}' is not a font`);
   const all = facesOf(set), weight = weightNumber(p.weight), slanted = p.style !== '';
   for (const name of cutAtCommas(p.family)) {

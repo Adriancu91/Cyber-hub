@@ -40,6 +40,7 @@ pub mod cripto;
 mod sha2;
 mod socoteli;
 mod stil;
+mod inlocuire;
 pub mod sunet;
 mod traseu;
 pub mod tree;
