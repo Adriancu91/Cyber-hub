@@ -11,6 +11,8 @@ for br in ${BRATE:-a1 c1 a2 c2 a3 c3 a4 c4}; do
   [ -f $o ] && continue
   # două procese pe 2 fire se încurcă rău (de ~10 ori mai încet): antrenarea în curs stă pe loc cât rulează memoria
   # (bugetul e în pași, deci cifrele nu se schimbă; doar ora)
+  # așteaptă să pornească antrenarea următoare (altfel oprirea n-o prinde și cele două rulează deodată)
+  for i in $(seq 40); do pgrep -f "python3 sim7_antr.py" >/dev/null && break; [ -f $D/lant7-gata ] && break; sleep 15; done
   pkill -STOP -f "python3 sim7_antr.py"
   python3 sim7_mem.py --brat $b --samanta $s --model $D/model-$br.pt --iesire $o >> $D/logm-$br.txt 2>&1 || { echo "EROARE $br" >> $D/logm-$br.txt; pkill -CONT -f "python3 sim7_antr.py"; exit 1; }
   pkill -CONT -f "python3 sim7_antr.py"
