@@ -1,0 +1,10 @@
+# Makes the small invented tables of scenario `kronos-memoria` with e25-memoria's own crate, and the oracle of lambda 1.
+#   cargo run --release -- <the OS clone>/tests/disk/kronos-memoria/memoria
+[package]
+name = "fa_tabele"
+version = "0.1.0"
+edition = "2021"
+publish = false
+
+[dependencies]
+numarari = { path = "../../../../../e25-memoria/numarari" }

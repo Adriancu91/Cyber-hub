@@ -14,3 +14,6 @@ inventat (numere fără sens). `note-r4` leagă `echipa-25/e25-note/note_r4` (co
 zstd = `pagina/src/zstd.rs` din depozitul OS (Navigator, RFC 8878), inclus cu `#[path]`, necopiat. Datele de probă: fișiere parquet mici scrise
 de pyarrow 27.0.0 (`legari/desface-parquet/proba/fa_parquet.py`) din cele patru rânduri inventate ale probei `desface` + umplutură inventată.
 Fișierul FineWeb-2 adevărat (ODC-By 1.0, `examene/context/MANIFEST_SURSE.json`) doar descărcat și citit în cloud; nimic din el în hub sau în diferență.
+`memoria` (runda nouă, (4), pregătită, nelegată): `user/numarari/` = crate-ul `echipa-25/e25-memoria/numarari` (hub `a3d09e1ed`), neschimbat;
+`user/src/kronos_memoria.rs` scris de noi (softmax cu `mate::exp` al OS-ului, amestecul = `numarari::amesteca`, regula din `e25-memoria/cod/simG_gen.py`).
+Tabelele de probă: făcute de `legari/memoria/proba/fa_tabele` cu același crate, din simboluri inventate. Nicio sursă din afara proiectului.

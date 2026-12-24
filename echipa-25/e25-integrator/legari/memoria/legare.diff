@@ -1,0 +1,3116 @@
+diff --git a/kernel/Cargo.toml b/kernel/Cargo.toml
+index 3cf753ff..c44891e0 100644
+--- a/kernel/Cargo.toml
++++ b/kernel/Cargo.toml
+@@ -321,6 +321,8 @@ test-kronos-kgr = ["qemu-test"]
+ test-kronos-note-mare = ["qemu-test"]
+ # `kronos --note-ec1` (notes N1-N5) on the tiny model and nonsense texts (scenario disk=note-ec1.img).
+ test-kronos-note-ec1 = ["qemu-test"]
++# Echipa 25 (prepared, not bound): `kronos --memoria <tabel>` on the tiny model and small invented tables (disk=kronos-memoria.img).
++test-kronos-memoria = ["qemu-test"]
+ # P1-13: a write to .rodata must fault (the kernel image keeps its per-segment rights).
+ test-rodata = ["qemu-test"]
+ # Stability test (P1-11): 5 minutes; the quick variant runs the same loop for 15 seconds.
+diff --git a/kernel/src/main.rs b/kernel/src/main.rs
+index e7edf4f5..a2f09232 100644
+--- a/kernel/src/main.rs
++++ b/kernel/src/main.rs
+@@ -867,6 +867,9 @@ fn run_tests() -> ! {
+     #[cfg(feature = "test-kronos-note-ec1")]
+     tests::note_ec1::run();
+ 
++    #[cfg(feature = "test-kronos-memoria")]
++    tests::kronos_memoria::run();
++
+     #[cfg(feature = "test-kronos-reglaj")]
+     tests::reglaj::run();
+ 
+diff --git a/kernel/src/tests/kronos_memoria.rs b/kernel/src/tests/kronos_memoria.rs
+new file mode 100644
+index 00000000..36969a3a
+--- /dev/null
++++ b/kernel/src/tests/kronos_memoria.rs
+@@ -0,0 +1,48 @@
++//! `kronos --memoria <tabel>` (Echipa 25, prepared, not bound) on the tiny model and small invented counting tables
++//! (tests/disk/kronos-memoria, made by the crate `numarari` itself): without the flag, with lambda 0 (the same tokens),
++//! with lambda 1 (the table's own greedy tokens, computed outside the OS), with the default lambda twice (the same both
++//! times), then the refusals. The scenario's expected lines hold the tokens. Every frame must come back.
++
++use crate::mem::frame;
++
++fn kronos(more: &[&str]) -> i64 {
++    let mut args = alloc::vec!["kronos", "--model", "/disk/kronos/mic_q8_0.kgr", "--simboluri", "100,101,102", "--n", "8", "--fara-ecran"];
++    args.extend_from_slice(more);
++    let id = crate::proc::spawn_path("/bin/kronos", &args).expect("kronos nu porneste");
++    crate::proc::wait(id)
++}
++
++pub fn run() {
++    let before = frame::free_frames();
++    let runs: [(&str, &[&str]); 6] = [
++        ("fara memorie", &[]),
++        ("lambda 0", &["--memoria", "/disk/memoria/v1.tab", "--memoria-lambda", "0"]),
++        ("lambda 1, v1", &["--memoria", "/disk/memoria/v1.tab", "--memoria-lambda", "1"]),
++        ("lambda 1, v2", &["--memoria", "/disk/memoria/v2.tab", "--memoria-lambda", "1"]),
++        ("lambda implicit", &["--memoria", "/disk/memoria/v1.tab"]),
++        ("lambda implicit, a doua oara", &["--memoria", "/disk/memoria/v1.tab", "--memoria-alfa", "4"]),
++    ];
++    for (what, args) in runs {
++        crate::info!("test: kronos-memoria: {}", what);
++        let code = kronos(args);
++        assert!(code == 0, "kronos-memoria: {} a esuat (cod {})", what, code);
++    }
++    let refused: [(&str, &[&str]); 6] = [
++        ("tabel stricat", &["--memoria", "/disk/memoria/stricat.tab"]),
++        ("alt vocabular", &["--memoria", "/disk/memoria/v96.tab"]),
++        ("tabel lipsa", &["--memoria", "/disk/memoria/nu-exista.tab"]),
++        ("lambda fara tabel", &["--memoria-lambda", "0.2"]),
++        ("lambda peste 1", &["--memoria", "/disk/memoria/v1.tab", "--memoria-lambda", "1.5"]),
++        ("cu notele EC-1", &["--memoria", "/disk/memoria/v1.tab", "--note-ec1", "/disk/kronos"]),
++    ];
++    for (what, args) in refused {
++        let code = kronos(args);
++        assert!(code == 2, "kronos-memoria: {}: cod {}, astept 2", what, code);
++    }
++    while crate::sched::alive() > 1 {
++        crate::sched::sleep_ms(10);
++    }
++    let after = frame::free_frames();
++    assert!(after == before, "kronos-memoria: cadre pierdute ({} -> {})", before, after);
++    crate::info!("test: kronos-memoria: memoria pregatita (oprita implicit) OK");
++}
+diff --git a/kernel/src/tests/mod.rs b/kernel/src/tests/mod.rs
+index bceb8a74..6488e68e 100644
+--- a/kernel/src/tests/mod.rs
++++ b/kernel/src/tests/mod.rs
+@@ -24,6 +24,8 @@ pub mod kgr;
+ pub mod note_mare;
+ #[cfg(feature = "test-kronos-note-ec1")]
+ pub mod note_ec1;
++#[cfg(feature = "test-kronos-memoria")]
++pub mod kronos_memoria;
+ #[cfg(feature = "test-kronos-reglaj")]
+ pub mod reglaj;
+ #[cfg(feature = "test-rights")]
+diff --git a/tests/disk/kronos-memoria/memoria/stricat.tab b/tests/disk/kronos-memoria/memoria/stricat.tab
+new file mode 100644
+index 0000000000000000000000000000000000000000..e8d2b7b49c934dddb46ccad3e33d3693f26e3349
+GIT binary patch
+literal 99392
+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
+
+literal 0
+HcmV?d00001
+
+diff --git a/tests/disk/kronos-memoria/memoria/v1.tab b/tests/disk/kronos-memoria/memoria/v1.tab
+new file mode 100644
+index 0000000000000000000000000000000000000000..b644b300aed95f49cc7e2ac39bcc433b05941b94
+GIT binary patch
+literal 99392
+zcmeI*4Rn-sz8~=K6DDtyFqyo~FquhaGD*nHWF{n;FqtHij0l&jNW36=;YQ_RAYsF<
+zf(wh{?kXT_+)@g*6`@sHp-2V6mPiCDf(VFPTY4q7)Kbtb1xv35RJ`>qx998c&ne46
+z2q7<%@chp4d`<GaKhHcb^ZU%u@MjHo-`B9PTmyjH00R?%ElzU&kADDuqjIszWh#HG
+za*4{{sr<dlzfanJ->(C;Rmp$z+TV8N&)W90(`A+I3m$rCzx9rn?yZUYJDH1K{Z(qW
+z{A48n1Nz@ksq1ZLz4Yp>(vLO0^wO&@Yp9=N`fB~IHQj6dO)tIl(rd8PP&}7$od#;X
+zdNSXhjMJU^sp<aI?{BoOHl3^e?#k-UFtJ{-x(>0rTzd6R_2>TW&w1$;yERb9!9dOT
+zdezs<)z{M>%%yJ|z52R_$}x7e^|;#adZYSky1iY4WjXb_cJ*XGc4wUK4AUPKE6btR
+z;4A&u>7BZKJ6`_(SF7v&y)SDZ=iQq%(CabK^Ve%=RbL-ZH#+?r9eyZOU#)XrO}95H
+zmX~cPR8O{VPsZu%>Z@hytLfg#HQ2Z5U|;^BRQkT?{ThnfbSSQqUVUGK?YJ3i%R3aR
+zH@EqXPU}X8kEI&S%RUrK-yeGEr59@;&jkZH?^vte*cQDpjqcXX%<E>x)vI?a7Wc)q
+zmg!o5)2n;MZP=6T*xhluJDgs6-E76$u@-B~qgVGz-*5d_*W1?D`+Ilm(sV9mtW>Nm
+z&p_6d+v3Wf2SW|UW$up}%-dx!FMDrPf3AOj&MVgHR$liTDSbQjf9czNaMYFi>B^tG
+zTRk0bpzC_eeZ9ZmN_DMmakal)?RR<&-MZ2JeWSzoX7%^H`+I%^T|Hgjo{l%vswdl_
+zC*$;1_2s<#a@u<7)nBC_#{*aDp9$%4>H9AB>dJj`<<ENkbluFhy3uiObod*ozMOV%
+z*I-)K-maTn_nRI6TGgFtcW0PbtHHR;L$P{eKU{Ab*ZX^{*I-}%SgEUR$E*FWCv~;y
+zT<v$USh2dCS3Z~Y_Hy?2^lrt9^=<f5%lA{i*K6q4P}}#H*5^_VwYu^;Fi_PO+qW;K
+z8LP#0y>fl8{JA^TlX3Klt%}8cc(coNv*Qni>W^*EAM;@K*L+y9a*Z48b@@Ky|6l&|
+zm36JZ4MfG-@?2RrvV1o(tX{oWv9R4^VHtj^Vr|*3wmet+onCqk)#{7my)UMz*PqtS
+zZsYEZ-<@H4T75a~SgV0r*WQ|Mcc#;wVY*wrIW4{P8Z0#s$NfOeQ?LH5%lGl+{~rq#
+zYs;fo?38|N4194PT)rQ!{JA&l^7-_%dSe=T={3}9AYK;(F;Bhpx?1VS;-6N3Y>)n!
+zhhBQ=rPn~$wa#_d`rGx2<KE2pdfixccUyONxc;hGTb>)O!M^;rQVsOJ;`|4C8Cbo&
+z481kI?o6jU!wiP%?e*yG>GfCj_Hy_3^sZMoGQS%c_D1W<X<zyCV6XmIpZ=J~tzNOX
+zjbm|{^os2oD#y%~>v84JgRutVI$T=jOF2+A(DT>pPwQs)$K~T+{{NTiYQNK~XLYmN
+z@@B@rnQ;fI2IDgKX5H%Rf2|q{+h!=N!__Jl)@z`aVW8%#*R4^v((x55>l!P|5i2!R
+zw#QIe552lyy}8eOb6VZ4ftaUWgS&3EW9C*{-~O(iY~P-Y)0fqg<>|>dte%c{tJlqL
+zx0@Y*u+^=$zL)CKdSA*|s~cUe8y#M+zNx{uAG)*5-5Ex&zNuK>_OZTvtiiC1dfi$z
+z*pA7;w!FPrxAMAQS=<(beS7rg^7rPn^wNuU`7w3*|LfH^H5mTggIGBZVr4moV%-Yc
+z_D0vSyTf;PxLBwgIp18lURVAcOV!`Y#`)dsJbN;JPsWLr8qCYi8tluj*U+q<9G5*A
+zr#sbG(`EJLwDpo2=xyAS`S)a;!Cd{hzWq6`ST21#T)&3WHtNZ`^kkggsDYaA&D8al
+z`O@DnWnWf*%ww=uPq$G|$Ge#th<WyQ#rir7<nr~`y!&fDdi8DT`*CoTzMpztKeg?C
+z>h}X#v9L_BunbpLe=O6D%;QFe9n5vBtY>f4P~2WOvrZ4F4LeI^v&t5gvsL~~Wvj|L
+zDu1r>7b+iC`H0H7D(9(uROK&K&R4lW<*!sORQZ_7$5k#;`Gm?}tNe}1->Q64<x?sb
+zt6ZXTsmiBScBq`JHs&1FY+kQ&r^>x5zZfPX6dNQxD#xpwqOw)xT$M{yKBID_%6%$N
+ztDGJ$(_N(UJC(Ks`F&L7RF&&gRwc^cTU9=ya+%6)DqTr3TtH<=<usLNR8}X;a1oW`
+zRL)fSyviLa?=;Hr52<`u<z|)pRGv{8O_AXzs(e&so66%VQ&VNQxhfB+{6=NlaQS<?
+zO0!9RE>Jm2<#d(%RUS-};ZCV6Hp|apl~YtUsXVCitjY^2Z%>!;#;Tm8vQgzlm9`8S
+zu1)11Ri0J(y~-|??o1iJS!Jur)hdsxOv#er?o!#Ja-+&~Dko;ka2+alt30goYn5Fp
+z$5>?eJ5)BPd|%~9D!)=`w#x7mRW_=8QRS;D534+>^0^T*-g%X<$<NIyTUEZH@?Dij
+zRGwCuo+IN;QaMBAV=5P`+^RCoF2lQ2dQ?tRxmo4wD&J9gNacBz7KcnHM`fwXr&MlI
+zxmBe<SB9UVvPtC{mAh3QQEAMR;ZszmsdT7Zp>n&*{VIn!Wju$<kjlv_H>i9?<tCNe
+zRDP)PTb1!Hnchs5%T#Vrc|>KW%2oL?{6>{sDot+ry;WtY%2t(aD%Yx9uX2aV`2{lm
+zDwWBF@^h-nGL>(t98n~Hx2bff%vBjwIZmZ<qzqrI@((Ia#p?Gen>_M!tIEe!E>hX4
+z@`TDbuMA(I@+FmfRKBh9q{=T<#`|PElgisv-m7w{%GD~jtK6fqQ{^$0sU<SKB9%|7
+z+@P||FMn@R*`o3Vl?PNFQh8eCgn*3KsPaLTO)7V&JgBl$rB*8AjZyim%3UhYsWgw0
+z;Yw8=QmK{6?+aAUR=HNCrCk2*RXJYeQI%;G^7q*)7pPpLa-+(2m0D1SPgmKXa=FSC
+zD%(}=RheHY<K3-ts>%+PCsZbmmf>Dgc}%4>B)@M|dB4i#D%YtDR>^Q7l`B>5RQa*W
+z@~{jyN9975i&bt>*`ac`%1>4Ppt4J)samFIS2;oD6DnOb^7nwsu__x?wyQj<@)MPg
+zS{biO<sy~)RbEsX7m?vyDjQVZr*f*wc`A3Qd{5;mmDzPNojR2ds9dP>GnMz$%WyBN
+z+@$gYm7lB3h{|v!DnlygseDW21(ht`it=`ox0<{y<Sig?^LPu#+cVyB@ivOLNW2Z=
+ztq*T&cq_x(65ev~HiEYZy!`W$&dW3}xxCEslF7>;FJZha@lwOf22b@oee;yZ(;QD-
+zJPq;G!P5g@>U`PqCCQf`Ut)Y2@uk7ToQE(ES00Ky%y?*U_j6ZrH*phl^KsK~b#DVO
+z2EgqA#sU}z;LiYz2k_?r?f`HnfC&KZ0x%Ik1Aw~$`~`qX044*t2f!2n_X4;Nz+VEG
+z3Sb(5zXH$*;C|r8XPyTEOb77S0A>Jq2tX5nnZS?FLVOP5GZ3GD`0T^y9zOH%d56zB
+ze9qxB4xexMY{TaoKGX1dhR-s5j^Q&5pI`Xw!siw~v+#L^&nkRQ;WG-KPxx%Y=Mp}X
+z@OfkzfZqXl20$BtX94^kz&`-69Kb&WumZq80<aRmDge&`_{RYL34nhJ;CTS60lWZU
+zEr5Rp;GY9{5x`3T)&ckz0RAO_mjSE?umQlo0<aOlD*!eD_}2hl1+W>w767jS*a~19
+zfY$;1TL9Yuv;%kpzz*QYXQ?*<>;$k2z`q0V7Jxkf-UhH2z&-%)0N4-UT>u9F90YI(
+zz<U7R2k-{~{~o{x0R97j{|Mj+fd2&GZvcD<;3$Aj03QMP&j9`lfMWpuD}avy{5Jr{
+z0sMCWCjguT@CkrV0sIlb{{V0b!2bkr8o(I<p8@z^0L}vV-vIs=z~=z|4}fz3&I7mr
+z;0pj>0{9BRMF3v|_&Wgq7r-|Fz6J0dfbRkP0H6!N->Vn4rU7vpFiZms8W67m2^x^7
+z0ZAH=tN}(1NYQ{)4H&KgCJji_0J8?9Ye0quWNJW`24ri1MFXrFFhT=t8jzy_b`5Z7
+zK&}SlX@FA$TpEzC0d5T_(11b>DAItD8c?hO9u4qnfKLNTG{CO`0SzeCfKeJyrUB&|
+zP@w@q4XD(B(HaoafGQ0LYe2OI)M!Ah21GQVP6O&SAgTekX}}l_xLpIrYQQ)R_%jU{
+zuK|Cq0e5J?of<Gf1Mbp*i5k$L0e_(ZlQjJJjDC*>OwoXQHQ+uC_)86#ssYn9;IA~G
+zQ3LMRfCn_-K@FI$0e`IlGc@2K4QSGUnHn%l1DZ9UMFVDQz|S<GRRiW|z|S?{7aH)e
+z20Wqxb2VU|20W?(ztn*F8n8eEex(5mHQ+G~cw7S(X}}X2@M{hDjRyQylXE%G-2?d_
+zuP6F{gL@nBexR@RVRxq8onfwAzMhP8<uvr4`)<Dv#I_yG#{{b})QlF)#?R1-Iruq#
+zfrs%3=3*Wm#V;`*3-Bu}#AA3Ii|_<~jo;w6coI)xF_vH{o<>#Tv?Pn;4<k2LJW!Wk
+zIi@r%@5vIA`$Ol&T1U}}yz}<<;Kuyo;*#jSzQoa|{SO9O-7i}A*QVrc3Ev;u;_3{1
+zQe!JhO<h!bIQyj4me6YJ%HQKV>FxBzMN+c5GPe7gJabd$gl8serLLqE!Mn0-8M|{g
+zIa&>o<ipmE@Wd3C{g|&IxHxB#Cs@_$c`KS`A7fdQd#5p)GBq+b{cZ2O=zi0)rHkSl
+zBKJj>hq|)YRJ08@j$B(dF}p3pRNUz~THY9Fu(YMz=37~HY_u`2eRz4;k#~MXMs%|C
+z0UWY#w!dqeZdz3^zu+s&xa4h#jn>jpxkVS#XXLmd1*Qps<0;<qd68g|rTnp+gXWIP
+zckHQ!={ei;7S=tVd{2F`VO4%>;%UPk?_5K6U5o#b#C?YKagTd8)o;x?m9{+ik!7Ow
+zh%4lDXEvrc1zIzAxYL8Xv)gOFb-ow*E`C>Ob@D9iiWHS}pec8lbBb9jo0PLRc&>Cq
+z$&Nrv*7q6Tq)v}Np1I!rdHpOrWc1hz%2xZvmml!&&r2?xUA8RI>OPw>uIOluqxOUP
+zea6O`K$3Y>SNP4sm+L2`7mp0o91O(!%KR^R9ZqZL?#hE{Ve{A7&6&}J8M#Y+Z`k5p
+z8?#=we^z&*a!2xH?TcYYa(9Pc@TXOTq7~i=)jO-UIcK^$U6Y-sZ5N^&oc8K-Sqm!G
+zx}P!p5FSzFF-)`nF=La{Rb%pPHjXlds^-KkF|4e5qIz*Sl(Z&y7V7E_q<-nGsx5W<
+zbJr!DF?M8+t(k>S!wbVrW{YEX#VbxNxYcoc`umo>aVrh4jXvZ*YhD*>uQ=f;b(l?M
+zh09!1E4PHtB;`1o{BhnXhVh0&qt1``xGJ^eRK!$$hh-KXO)*<9n2XKLw$+)hT94Rv
+z#<jU0Ha_K;ngH9S_i1^~(C=l2);W0~t^@i!^<zjs1_sA5Aoo2Y2AY)^Xi;Kdwh{wB
+zQ(~Z1iGevv4E$V)fnO*w@URjCk0>!PSBZgnN(?-z#K13=7?`ibzyc)(ex<~~LL~+s
+zQ)1w8B?cBLG4O;E1HV>c;5SMP{8ov9CzTj@N{NBRN(?MfVqmEf15Yb4P?acRU|N!-
+z#Uc5Jk&+uLBp;}g%&!z#Fs4*wL0X>3f+tHv7MR>33qEv;EVx)JvcOR!vS3A?$b$2B
+zkp=BRkp&y`MHUnni!3OKiY&O-C$b=Mw8(<fevt(a21FLLx<wYeXcbwozgA>HN}kAq
+zEn$%b_lHClY;lP!=nRM~_@qW;fvrenL29bVf<?6=3l3+CEI4TuSzt>LS<q?|S<sa)
+zvS5!-WWh<V$bwFv$bz_t$bytCkp*2DA`7<rL>4r8L>A0V6<IJREV5u`vd99hRAhlG
+zNo2u_pvZ!|vP2fxGDH^a&J|g($sw|!)gZDUk}R^|uvKJ1M_6RR#1xSQF1yHrV?L1u
+z4MC9wi*rO4Eb@pf2v&(KX!VFJcq=NhAk8kaV2nj%!J1r=1$P=n7DQ7-7EFzZEEt<E
+zvfyp6$bxxMkp=rrA`6}^6<M$-USvT-L}bBz5s?MULm~^hvPBlGsSsJvHe6(ZaiqwC
+zwPhj;CT5E)Xv+{;U@8__(CHCbaI{=xL1RE<L4!qPL0gK*g4=u|3szQ%EI2k=WPveH
+zWI_9Ikp<;pkp+%Ckp<^Rh%Cs6iY%Dy6j|_qk_CtCA`3R#MHakk6In3bB(h*tfyjdS
+z1tJT+vWP4gmn?Uz+Y&_<G+HG~M~N`VEfQgHF<pegj2saLu80VO0+R@X2>}rX$5TWY
+zc*{i?%!`OH2o{Mju#}51cq~VR!9lYKgN{lO2JhHK7^D`8Fi6i4VX!?<gu%i(5eCmE
+zi!ivSUW7rhL4?7oe96{Ckp`y?A`SL<MH<XCh&0Hq6KT-m7isWFqDX^%29XBq<3t)f
+z?vdP7FXCWpj);R(X(A4m2SprwWD#*N(JJELh)cvl$SLB$ohjm=F<rz#Q$WN)Yo>^U
+z9c~c^=|Rce*&+|xYeXJ=>lAtLUPR=<ckv<*c9n`es7@AnFiXjUT@jH7MI|B+I+Q$U
+z$`yGq%qj9<idp1=RwnXbQjW-jy+M%&=SoE$Y$y?Vup=Pype0M>!S@*=557qic`!X*
+z<iYVwkq7JDA`d>V7kMyC$%BWCA`d)vkp~53A`e#kL>`PU7kO~NFY;i2p2&mbLXiiv
+z%S0Y5OB8uvb&EVWn<4UGT#?9wqctKA9JL}3KByOYu+J#+ps_~eK_E%wfq9h3gRZd1
+zgEtFB9=u#H@?cWB$b;gMA`b#JA`cD*L>|QZL>`p+MIOB56?x!riafA}L>}B-De~Z8
+zn#hB&S>(aj*&+{`GesUm6GR@&$Q608)F<-b4V%b=c$dh7jaecOUbl-p_^eLk!HG(d
+z2Ro8Q9!%Cm9(*xO<iU|#kq5iOA`f2hi#$lH5P1-aiae<BiaeN5E%IPzmB@o_PLT&Q
+zT_O)UT_O)AJ4GIxwuwBr5EXf_!71{<UM=$AT$ad#1r;I>*1AO=JYx`f@IzSS!H6P}
+z2OfjSgK2h=2Y<{Ed9cYT^1xLi^1$R1d9c|i@?exn<Uy!P<iVUckq1i*A`hOZ7ICmR
+zEaD)PB;sIAu84zKN*vVHi8wfrD&pWvuZV-HS`i1OZV?CmToDKB5=0!FF^V|o$QE%h
+zwnoIkEF}&;4U0Hf7#4BRWEOE?afmpWT_NJ&6{m;;EhxFwA@bn%bdd+|TSOl0jT3pW
+z(jfBSwb3FE4*5kMoHdI)SQip`&|V?(;DkryL8(LJf!QSTpsY~j!7`V~gQ=Aw54MCw
+z9-K)Md644}dC=q+c@XCnc`(Hw@?g9{<iVj)A`i}w5P9%%mB@qC5|Ia|A|ek=)glk>
+zu!uaErR2e*DIyQdR*?r6%pwnp%_0w)Z6Xg=XNo*{)hhDfh)v|d&Nz_=ZEleV4;w`u
+zJmnC1Ff~ER1DnW$=SKX0dBEo}zCSw<?tuJCcLzhm9jxhNd+=|%=?`}I&>$Sv9fIx<
+zuHq2x9^@9`Ney^P0~Tw*5}xeU`%n7&`GezqIQ{)neLv~PfPM_z%rQ_^+go~}Gtg=)
+zHY`j0V}{wfvZ})SktLciDd)TRIPYrT5!XHSbK<6$&t^PqEc4I8iOMgAZ77*;YVt1+
+zYQa)>QAt|G)XIXgO^zJLvC&^yQt~dQYh`y=PD($RHpO5nUQ=NWjVo$3G@0Wfq3Gf4
+zP*taAQT(R*xrUATC%y9vwmMb>J1WEG%|=W42lZ!+M{8g^Xf6*w?%D2hC4F4=w)f@w
+zsR@fb6RKadvdityZ67|(-VshNv{$#KG(@cKea2@DleP0BY#H&su{8%$Po+&vSs0#Z
+zZM3$z(}Rtn=abWOT#>~&$1|tLKY&i(qS|+Dov!ia&z8=Mj5i$f?MU98yPzVq<beNN
+zR<P(!V<>51-RJekQ$o%Q=9H{vo1<u$^OKqf18)`<7tcbx%T{#S|73}y_Eqa+Ijx>i
+zrpeCD_71dWwhiBJI+DA#?3+}RZ)H_k;jU6s_5RwOReOBRI2CEm%&**MXiOhtIc@Wn
+zFEMO$&dA*zK3d+Dec0OSZp-*SV`p45nmq5=FGL;AweHvL?#%V>4bIfmy}{+7{dvn=
+zTf#?dGn37xlh&E8m4=6mt25_CXP2Guyx<SiEcJDTn*v{YpQsL2rP+;n#*tgXk0ie2
+zosm<W+!)xNS8QIB+m$h<^kVJSoZHhkX8jO;%3&UL);tUEMP{KXcZYjI;JFdIvk&<j
+zEFMEk*1f*HaUT1Mywt+`BHudOD-H(cgd2h#*=czt(RHEO6}E)+am{!%C6Zh`@=VgX
+z(iZ;~msWb4uhh|u_bnF3n%q_SBZ}H<Ts7HsW79LDA3769*VTPi7fo50u*un2bK2mt
+z(|0TmzvAr5Z%ur|7D#Fjp0`hSZcF?${B`ynme)o*@|tm1)*<`U$Xn6eqKVn73JOdn
+z_m05a)IHw&L#3lGeU6c@p@F*ZxtZ6mKCXWL*N*}H7|@S_n?D9ve1Ds=fu4cig+R~1
+z&j8Ug@N+=)4E!t*Jp(@vM9;v_1kp3_b3ybB{A>_C13w=`&%n<J(KGOKLi7y$tPni|
+zKQBbjz|RcPGw^dm^bGv$5IqAwKSa;K&k)fw@N-1;4E!t+Jp(^aM9;v_6wx#Ab4BzF
+z{A>|D13zCx&%n<Z(KGOKM)VB)tPwo}KW{|Oz|S1fGw^dq^bAaT1|~fNlb(S|&%mSu
+zplo12pUJ)?lYJ^C`xQ*SZ_Q+1h4O*@L&^vCdng~+hogL8pO5l^@1s*bus=rm!2TlT
+z1N)zp5A0`9KCquh`M^FH<pbZ>rhH&Oit>Sd49W-gg(x4`2cmpne~<Ek{bI@ozJE{o
+z!2TxX1N#k>5A1JHKCrJy`M^FA<pcWxln?CVQ9jTOP(H99K>5HvH{}ES&Xf<FD&+(F
+z%9Ic6KT<xhFGl&mJ{#o&`(wNpVgG>gf&F&M2lnYHAJ|W$d|<zi@_|l)@`3#m$_I``
+z`M^FF<pY<3@_~II$_MuCDIe$qC?DA8rF>wYnDT*Jlk$N}L;1k|IpqWUE|d?P3grX)
+z*OU+J<551a??m~)emCU<`;L?k>;q9gurK+ee6WdpU>}_Ffqj3<2lkyQAGmgu4_s=>
+z2lh!QALtz@AJ~_qd|<zV@_}=qd|;oB@_~Dk@`3#p$_MsaC?D9LqI{q?pnPCIjq-tO
+zMft!!E9C?Gbd(SD3zQF>3grX)t&|V!qf$PwUq|`C{vzcAy#nO}w<_fW`=XQ&?0Zo@
+zuzyDRz&<+V1GggO1N&c;5A35;KF}jjKCn+i`M~}-<pa+~{7wZr0LlkC0m=uu1j+|)
+zb;<|!p(!8Om!^E+Sd<Suswf|LbW%KUEas2>OB;UdKT|$%D^fntF;G6Re?|Ggy-fMQ
+zzAEJdj~dDc_Ax0R*vF!LVE>x(fqhQO2mVC)z`aWOz&<1816>2<1N-EZ51bn11N{Ky
+z1N&Q)4?OxQAK2fbeBjxD;(`5qCSQe=4}4WqKCpjH`M|RQ<pcX?ln?A1Q$Fz3O8LOE
+z0p$bFJ`@k^mowQnqkP~}Q$FyhrF>vNmGXgmgYtn}pYnmufbxN^f%1Vz6XgSsO3DZJ
+zn<*c7R8c<A4NyF=U(4jtLHWRbBjp2q1LXtzfRqnBD^WhM|4jM7vjyb?uS)#R1@;Xo
+zAJ{*qe4sDmcP?=4C?B{Kln;EBQ9iIgP5HpRM)|;gFy#aL+LRCMyHh@}KTi3;qnz@A
+zuNuk+o((7;c=n`x;H!i3fq$iZV4solfy>A5T;N%X@_~Ds@_~JE$_M%Y$_MtpDIeI!
+zr+nbnqkQ1hC?D8Ar+nbqmGXg0OZmW8Gvxz^rhH(Zmhyr9S;`0YJt-e}Hl%!DUzhTM
+zXJg6-_U|bl*e|Ah;8IdPuzyPVz_SbG1Lscpz&<hM1HAy{1An4?piiKD;8Z9dxVI@E
+z*e9oaV4t1xfoDO=2cGpPA9xm^eBfD!@_|<y$_E~uln<O5<pW=Zln>nNln*@HP(JWg
+zLixb{FXaRK_LL92N>D!VDogpmt0?6Ik7mjT_RT3DI2FnVdIQP__JJuMxK$`0*e|Di
+zV85R7fkz|d1CKh&2OeFN4?LPFA9z-vd|=<0@_|P+<pcZgln*>RQa;c#P(JXeqI}?0
+zn(~4Dd&&nMC6o`m+EYI8>_GXzvpD4gUmcVW?B7#9aBomP@ajkTz^f4D1Kk1T1Me~@
+zA9z<l`M~}^<pX^I<pZzEln*=$P(JXu<##Qx-%k0!t03hAj{?dE_Wdaz_-dhi;8}(8
+zfp-U#54`G9KJe^M`9N1d`M~M&yB6pbC?Dt?C?9y$qkQ1mjPikNPx-*J0mTE?lF73e
+z<pZyRln=Z*P(JW(iSmJWIg}4vYRU&56_gLWic&ss=_nt#^(Y_sYM^}JS(EaCS98h-
+zzG^8Scvhi&;8vo1;L=b&@UDgOfoEOH2Ogc24}4WoKJc!L@_~10ln*>QC?9y$p?u)l
+zQ$FzMr+lDupnTv`Q$Fx2Ncq6+#qV6;-3sLcuX>aZyc?i=;9Uge1HB&Q1FzPU54`$O
+zKJaQq`M|qM$_Jj!C?9yYMESt01my$o?kFGV|0o}LmAoV$_$)OL?tx!Xqq~Qp^L-1t
+zd(gjsVJLq8!ccP$OEutW4OpfDzvIbYy_cl-18)93HT``_eH-e>fPM@NwqxK-Qty1H
+z!{sU>t>R+3qbN1?zQ`fFdDLX*maw;ce{CSi;p{-OEiG@1WqD|B>QY}b*5qESosqjZ
+z=MCE^ldI-jX>;Ze;l<$#(Yc1!!~>}hV0rM_($lsls^>+6Rqa8mdz$@A@BX}v`D=2g
+z7@l$*8{Lt;&-kMCRcmqa6!WC?>G9chp{h_)nte|AT-FhrR=UhpI_gg2!my*(8akZ)
+zY53*()tUE)KBzxyo^E3Iyv08;CADy?W4-&3-<EM`)ZXCC<a>Q%N*k?<;sZ6Mj!1H=
+zXGPHB;I}*M2$+0TwJBN0Q^p%C<!u?Q?#9r;v>b;k(v-W_J)t_a<h(s>?#kFy?=gIx
+z{kpxua=^dcXG^$X-Wj($w>5KW#8jMHwA$C0KDF|TVGkM4W;CNZxuEPsWi(++cvV5L
+z=x9wtFg=)_lV7>EtRuY0vo*(Feb{<1!0$WQS@qiJCjTtlUD<*=EXI*5t4{m(o65rz
+z0t+fiqVGi>NxVJ%8AJQ<`2`zF8X{fUCU*<Q6)miLZbVa{C2M<L+wku*c4u#LEHU_V
+z-I=>0uQ&@#aS@mOD+}KbX!1<Vo|>@1*;unN>xAbe?@Ggw+~SezLT8Kz&8O0m3$>uF
+zs4F}#vd1@B3pwA4u8&(&QQ?jAK9(~!y)m#iZjX1SE1J>_Q*|@;8NNx~kvuMWWz}bO
+z=SQr_J6c}m|Iqo4{fO)H`tu`pm2Psr;BPW-Hs0p@$nvmpUBZZ>l)NWPT5wm^N$>2k
+zuKaDzcvn$LC>rlOZD>J8bXET2o?%Xpy{xdkViw-^wz<EH=XW*~n_Wp;T;Dp)rUwHZ
+zl~g0ME81(cvQKJe<eaq5iMywMhkH@&`xaxKBd@M*qO}E`p68Q4u7YiRd0Wcy%wxVu
+zIlIHHhBpgK-JPyW-xtc)??BuS4Yu=!zP$RiPCo|pW8hXe23YdG_yfvG%u-IGSviRo
+z<s@b+C-F1oBwCe|n4_G;&y|z-g>n)PD<|=YauRculbENR#G}ed{8BlI`N~NwP)_1k
+z%1JC#PU11;Bpz2zVv%wZPbeqxYvm+<qnyNVm6Lc<If<u~lUS^r#1iEsmMAB&L^+8i
+z%1JCyPGX625=)hnSgM@FQspF;Dkrg2If<pp89c4Lz|*Sl`LybTJ+1m7PpkLEpH_XF
+z$(r;h=fp`rX?>jZ`F6%hA8~J-yifndFzLS)8>D~fF-U)Pyg~XUQw-8CY&A%qZSIfC
+zfISrHcRgc}KFLah^quw@q|bEPApOJX@zRf86fgaO@8YF@YD<uQMl?bCCsPxoZ@Df(
+z`cPGg(r;)@ls@4jiQ*ELB}%_xTcY&QT}jf{4kU@!2qj71dRmh7H_s$V->o`X`goCK
+z>A#Ijmj1-dWa;NWpDYewN3!(m?lek2@gbu)h=+~RpV@2_kFn1veX=t~@g30==`&4C
+z5f|`iiui-J6zL-$Pmw-!YN|MuxvAnj4x~zd{+m?k>$D9QpV2;C`r~Gk^a%@0($^Yg
+zl79O1AG;bf57K8km?nMCQ)$w_C^k!<J!}?NFvTo=?IyFhk%MOOAZN|ehq+)DPjP#?
+z^gYL>OFv{%y7-O8bm;?LOcy6(%aDFfTZZ&={+J>Cud^BA8NSbueqC3FcoC{&krmPh
+zY|RuOu{u+H#_>$)=cZ&ypZ2aS=?AuCN&j+VmUxJBS>jbDW=r3-BU}1vyR)S~cQ{-6
+z^j~L-PwC2*{@NIe^y%-gh<9kPNFV5Zi}c?=vWWBg$|BCdY!!zv(JJnt(JG$hMXU6=
+zU$si#`><6!#!0Jqo##fd8^&!S9^?E7)gQG<f4kWxKBd(rPT~!l^vB+{iJv)QlfLa~
+zn|Pe`9O;uz%8@?Vj2!8YKb9kX)WtdCEVkx|mr1irAJb(QH{r2MAAXu$oW^Fm_=MN(
+z(m#90F0Sa1UHWI|?c%H~4)FpOhxn!(hj^({hxEsva)`6q<dFW{R)_SZ{kh_xX8hQN
+zrachXwI)~k@oRFWFSk2aJjjt;@j%8r>DQ*@iE~NI6W8L%6UVS3Pu#@zJaIbv^ThiM
+zb4owk;S{eEa*9is?38}+WT&{B4NmE2zTy-=vB@cY#%)gVULQK8zx}OK99Fzbyx&Zh
+z^d*<Mq(8sKC0?Y{C9Y#tzPP20`O^39$`=P?a!a4t>Xv?asayK_t#0YNx4Fd)t#yk-
+zTJIKLwZknQZGM4xqg4gsEs_hRf0<e+%T-n=?(5A$@iQZeq~C5U5_jMzlD>Lwk@$dM
+zk$9AGMdCAzBc(52JW{;cA4ZD*FcpiBDlQg((d3c-Z>vZ8zK?sPpSs8+zO2(D{o)fI
+z@ojNlaRC)x=|jKd75A~nD}C9wz2db_dc|{m>6QL-yiXj0$tS+zHlMhMdwt?Emiolc
+ztoBL&eY;Qk_j`Qe$~t}G$d38MRi&25*`}yO{N9r#;(a!hh|ehVi)(7~i=%1ri{E;|
+zFYf4oU;4_2{Ne#l`^DW&2#8y342Vm7Fd#mtDIop$9RYC}2Ls|5Is?*Q)=I^hj472q
+z{IjLv0QhMRIYRg|hY_z+I!b)dp;6+jv@+>O7nF$;nq4M+{k3J{%`D~OB)sL~bjFv9
+zdpue$E+DN!+|BF?@skTG#9OVY5Er+xLcCFXg}4AMD83~<D4wt(D6VgLP&~tmpt#NU
+zpg7CDL2(6lSBhJhS}D%4qf%VeiAp(c6GuxQ|FzNL3XhEzS7Qx{Cuj_bKe|68PHTBc
+zyyd!(IL2U=c)C!Pc!iZ!GToh3;vhb*5<kID`p6YqeAvRUc#_3o@l{*G;zqWF#f5c*
+z#TD)ji?{nUEdKO|u(;8#us9G?wKyAlwYbCy)#5##s1}dnsu5ols1b)YwnltpV-5E&
+z=Pgd_XpOj&Pin+>IBLa#R@I7QTU0CFXMe3YrHi%VT;n3*UR@FKHVqNE+T0frPck(k
+zo@ib~{KT$^IFR=u;tEeiWP4@TiT|vt6G!+!o%qUyb>cEVtE0x^y`cEVm+Qq7ZmJjm
+z_d&fl-OuaAhh;>?pO!?$-G!p!W#>i36}}Y}cPOHQ&qDp}DfrI;>7Ig~M)wrm{WmQ1
+z?~%~|J&S?(_bi6Gr+7vK+BD!<4fs7T2I~Dmy`P}JPkJl7PpYq@ew^#az_pKouKeEk
+z7c_oKTl^4ywsf^`ljHn|=aXl;(t}!XK}D1Qq_ruKUzuC<k)=HB&uull<ZZ$FxH#`4
+ziI(yiISs+~ifvBg$h~p1E1nxsT>ME*B)Ks($~2*RLSS8JYQh=goVdNg)WYJC?#wCX
+z$35-AJ>CPUxA|r!^WVETn=!^RFWTy!g^p}n!a;MBxxrFk3PpECI$hg+7RQ$Gm)>Ke
+z-?yyJoS0qeK4OceEY4wHKHjw=_<4PH-S-)v)h&vj>|A1qi<J2*yzkmxw4U&sHk|Yx
+ztqE1F%ICLH><%9coJlej@6J7MKbO@I*-%nd8?0(g9B<fXXvsQj{yO`f`ZW8RidU^G
+z@{D=g^UjZW-EIw~<V}s3+?(pxmVI1hb&oH1IQN?thcDJPd6tJ-u*Y{H%6IQxaURb+
+z;9ut2Y&7|fr>v~9S8sKEQ2$uYA^-e>7ySH&2L1~aZ`hjgMD=Vq@{$WrR4(!?4DU$x
+z7#=p7s%=GM)9>|7Oqm`(Blpm#_TiIqW@CTe1@pM%Be_S*L(YzHSN6)PxrUNxi@$C7
+zsYrXxG2awJN96-Qega@zQCrIWq21YLQ)8g9rYoE{dTY+?vULes>7B+_&w973rl4%4
+zA+_Z0$}y#_nXo-sGR<xt6-Wvez3rW>edv6%a28xiEqHBo3r_nFTe~tkePe5i&5hP0
+zu4fEOec#0|tn0wexNV6$tG;z^%vzH>Cmipa?3|mr#pSUt4@MJaqti1feS=dgdoNO*
+z+?@H8gU|T0(dHiJbksJczhj?;P0nV#T)!i*zn0%I@mBP3c2UW$QkVUUVWA{ylo3T`
+zg{N&(E9XVNvZUoT+rCN7ab!eKrA@RxnzGqG8~cnYS)YbWN3C_+GTJi2W^eiJ=^OJO
+oGM+1K%DwdOQS-df-}g!Sx$4^IDt-It+ebeJ^kX1ajse#H1H9TGCIA2c
+
+literal 0
+HcmV?d00001
+
+diff --git a/tests/disk/kronos-memoria/memoria/v2.tab b/tests/disk/kronos-memoria/memoria/v2.tab
+new file mode 100644
+index 0000000000000000000000000000000000000000..260b5dd68d28ad2b1f4dd9c6f190bc4d802e8d70
+GIT binary patch
+literal 73016
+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
+
+literal 0
+HcmV?d00001
+
+diff --git a/tests/disk/kronos-memoria/memoria/v96.tab b/tests/disk/kronos-memoria/memoria/v96.tab
+new file mode 100644
+index 0000000000000000000000000000000000000000..a2aae08d68c7edb09ac25b240858fbdb7b2ba200
+GIT binary patch
+literal 29656
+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
+
+literal 0
+HcmV?d00001
+
+diff --git a/tests/scenarios.txt b/tests/scenarios.txt
+index c4322afb..a3fe4b13 100644
+--- a/tests/scenarios.txt
++++ b/tests/scenarios.txt
+@@ -350,6 +350,7 @@ kronos-kgr | test-kronos-kgr,test-smp-all | success | smp: 2 nuclee pornite din
+ kronos-kgr-1 | test-kronos-kgr | success | test: consola: un bloc de randuri = aceeasi imagine ca rand cu rand;;kronos: SHA-256 638e12c898247e0bbbac8d3b8244235694065f24ef54a3c180020c804cf014df = suma asteptata;;kronos: /disk/kronos/mini-f32.kgr (f32, 0 MiB, citit in ;;2 straturi, 4 capete, n_emb 64, context 32, vocabular 96;;fara vectori (scalar), 1 fir, ordine t-j;;kronos: secventa 1: 5 simboluri, continuarea greedy [20, 20, 20, 20, 20, 20, 20, 20] = referinta;;kronos: secventa 2: 11 simboluri, continuarea greedy [80, 80, 80, 80, 80, 48, 82, 14] = referinta;;kronos: secventa 3: 1 simboluri, continuarea greedy [49, 49, 49, 49, 49, 49, 49, 49] = referinta;;kronos: logit-uri: 0 din 1632 in afara tolerantei;;kronos: motorul KGR1 = referinta (OK);;kronos: SHA-256 f4c488455d8cede638e08f1e1bf378ed92b4c2d9a8d733598a5d94e19d2872b9 = suma asteptata;;(q8_0, 0 MiB;;kronos: secventa 2: 11 simboluri, continuarea greedy [80, 80, 80, 80, 80, 80, 80, 80] = referinta;;kronos: motorul KGR1 = referinta (OK);;fara vectori (scalar);;kronos: motorul KGR1 = referinta (OK);;kronos: SHA-256 GRESIT;;kronos: continuare: [20, 20, 20, 20, 20, 20, 20, 20];;simboluri/s;;kronos: tokenizer Ws: 16127 imbinari, 16384 simboluri;;kronos: vectori f32 text 1 `Ana are mere.`: simboluri [65, 1988, 1585, 2717, 46] = referinta, decodare = referinta; argmax pe 5 pozitii = referinta;;kronos: vectorii oficiali Kronos (f32): tokenizer, logit-uri, argmax si greedy = referinta (OK);;kronos: vectorii oficiali Kronos (q8_0): tokenizer, logit-uri, argmax si greedy = referinta (OK);;kronos: examen /disk/kronos/validare.txt: 427 caractere (500 cerute), 434 octeti;;verificarea primei ferestre cu cache, pozitie cu pozitie:;;(prag 1e-3): ACELEASI;;kronos: examen /disk/kronos/validare.txt: 112 caractere (200 cerute), 112 octeti;;kronos: EXAMEN: bpb;;kronos: examen /disk/kronos/validare_web.txt: 465 caractere (500 cerute), 465 octeti;;biti 2185.359; bpb 4.6997;;fisierul: 471 octeti, SHA-256 9409eb228d1923cf21b57e6442148500c7d516aaaedf214989db67fac230cebe;;kronos: EXAMEN: bpb 4.8828 pe grupul de 2 texte (suma bitilor;;/ suma octetilor 899, ca bpb_romana_curat la Kronos;;kronos: EXAMEN: bpb 4.6997 pe grupul de 2 texte;;/ suma octetilor 930, ca bpb_romana_curat la Kronos;;kronos: examen /disk/kronos/validare_web.txt: 207 caractere (300 cerute), 207 octeti;;kronos: EXAMEN: grupul de 2 texte REFUZAT la textul 2 (/disk/kronos/lipsa.txt);;kronos: examen /disk/kronos/validare_web.txt: 300 caractere (300 cerute), 300 octeti;;bucata SHA-256 a252c95ff806fce5aad3b29ea8382352e7edb34b169aaa252c685e3e8c66810e;;kronos: EXAMEN examen_bpb: bpb 4.9033 (primele 300 caractere, netaiate, ca module/examen_bpb.py;;bucata SHA-256 ecd9d3076b64b256a75b22abb061e07053a2cef25f912f634aa2ddfe73147f1c;;kronos: EXAMEN martor cod: bpb 5.1575 (bucata taiata ca inceput_de_text;;bucata SHA-256 f4253a8ab3d61268259ee1dbb11369057af8ac179ee37bb305f5ab1de13f32b6;;bucata SHA-256 9f8383bf9809fe1bc858ae0142aadd3fbdd316dc7865b6211bf06058c900fbb5;;kronos: examen /disk/kronos/note/examen_bpb/validare.txt: 200 caractere (200 cerute), 200 octeti;;bucata SHA-256 2cba3fbd0e45c2e73ff334d2f58dc0631e0bf3df1c5f41c98047d64c44bd2ab6;;kronos: EXAMEN martor fabule: bpb 5.5623;;kronos: NOTE KRONOS: romana 5.0999;;; examen_bpb 4.6787;;; cod 5.5622;;; numere 4.8873;;; fabule 5.5622;;kronos: NOTE KRONOS: REFUZAT la fabule (/disk/kronos/note-lipsa/martori/fabule/validare.txt): fara randul de note;;kronos: --note-kronos ia toate textele din dosar;;kronos: --martor cere <nume>=<fisier>;;= 3 simboluri [16383, 65, 1988]; decodat inapoi identic;;= 3 simboluri [1347, 32, 263]; decodat inapoi identic;;bunny ep rule bunny`;;kronos: simboluri generate: [4978, 3604, 4649, 13843, 3604];;kronos: test fire: 200 lucrari cu 1..6 parti, fiecare element scris o data;;kronos: proiectia la generare pe 1 fir (din reglaj sau --fire-proiectie);;kronos: proiectia la generare pe 3 fire (din reglaj sau --fire-proiectie);;kronos: textul a fost scris doar la sfarsit (--fara-ecran);;kronos: intrebare cu 0 schimburi din istoric (/etc/conversatie.txt, 0 in total);;kronos: raspuns:;;kronos: istoric salvat in /etc/conversatie.txt (1 schimburi;;kronos: intrebare cu 1 schimburi din istoric;;kronos: istoric salvat in /etc/conversatie.txt (2 schimburi; 1 folosite acum);;test: kronos --intreaba: 2 schimburi in istoric OK;;kronos: conversatie cu;;Tu: Ce faci?;;Kronos: ;;Tu: Spune;;... mai mult.;;kronos: conversatie incheiata: 2 intrebari;;--conversatie merge singura;;test: kronos --conversatie: 2 intrebari tastate, istoric OK;;kronos: control 3 `def suma(a, b):`: simboluri [2082, 15746, 40, 97, 44, 1376, 1754] = asteptat; greedy [8117, 8117, 3604, 3604, 3604] = asteptat;;kronos: CONTROL: TRECE (modelul mic;;nu am textele de control pentru acest model;;kronos: model ales: /disk/kronos-513/kronos_513_q8_0.kgr (#513, modelul Kronos pentru OS);;folosesc suma cunoscuta a lui #513;;astept 66f734b3136206d1be8825b1188b1a90f0c5b00c2e19746547f327f9b95c5859;;kronos: model ales: /disk/kronos-477/kronos_477_q8_0.kgr (#477, rezerva: kronos_513_q8_0.kgr lipseste);;folosesc suma cunoscuta a lui #477;;astept bcbe8187087dbb3e531a8a7b10991cd24ea14a6e067d07c0fcbb8d3edd753963;;kronos: model ales: /disk/kronos-459/kronos_459_q8_0.kgr (#459, rezerva: nici kronos_513_q8_0.kgr, nici kronos_477_q8_0.kgr);;astept e80618b4ef555983085c3127acb10114e4f4915d939734207aa849ba0f6d382e;;kronos: fisa mic_q8_0: pachet kronos-gpt-q8-generare v1: forma noua, PROBA NECESARA;;kronos: fisa #513: pachet kronos-gpt-q8-generare v1: dovedit pe placa (#513, os-346;;kronos: fisa #513: limitele din fisa (cu argmax pe placa): limite (12 straturi): ;;kronos: fisa #651: limitele din fisa (cu argmax pe placa): limite (24 straturi): ;;kronos: fisa #513 langa tensorii modelului mic: Some("REFUZ: fisa modelului nu se potriveste cu tensorii (fisa: 12 straturi;;kronos: fisa mini-f32: REFUZ: niciun pachet de calcul;;test: fisa modelului: mic = PROBA NECESARA, #513 si #651 dovedite pe placa (limitele din fisa = limitele din forme), fisa = tensorii, f32 / cap nelegat / fisier taiat / fisa straina refuzate OK;;test: kronos: motorul KGR1 = referinta (F32, Q8_0, vectori si scalar), suma gresita refuzata;;TEST READY | | -cpu qemu64 -m 1G disk=kgr.img timeout=240
+ kronos-note-mare | test-kronos-note-mare,test-smp-all | success | kronos: SHA-256 a3cba66ce817613f837f2a373c91872b1a38bc58b48c4bb4521978f4fb14ab68 = suma asteptata;;kronos: model antrenat in OS: #513 pe placa, 481 pasi;;(suma lui nu e o suma publicata de Kronos);;model_513_pas_481.kgr (f32, 374 MiB;;n_emb 768, context 512, vocabular 16384;;1584 simboluri, 4 ferestre de cel mult 512; biti 23534.45;;kronos: NOTE KRONOS: romana 4.2858;;; examen_bpb 4.3874;;; cod 4.2858;;; numere 4.2858;;; fabule 4.2858;;test: note-mare: notele lui Kronos pe un model cat #513 OK;;TEST READY | | -m 2G -smp 2 sata=note-mare.img timeout=1500
+ kronos-note-ec1 | test-kronos-note-ec1,test-smp-all | success | kronos: EC-1: 6 fisiere = sumele din MANIFEST.json;;(din fisierul .sha256 de langa ea, NU cea publicata de Kronos);;tokenizerul din model NU e cel al examenului;;kronos: EC-1: N1 conv_bpb 6.4222;;kronos: EC-1: N2 7/14;;kronos: EC-1: N3 2/8;;kronos: EC-1: N4 8/12;;kronos: EC-1: N5 R1 50.00 (corect 33.33, in tema 50.00, limba curata 66.67; 18 raspunsuri;;kronos: NOTE EC-1: N1 6.4222;;cele 20 de raspunsuri: /disk/ec1/docs/conversatie/ec1/20_raspunsuri_mic_q8_0.md;;raportul: /disk/ec1/docs/conversatie/ec1/note_mic_q8_0.json;;20_raspunsuri_mic_q8_0.md exista deja: nu scriu peste el;;raportul: /disk/ec1/note_zero.json;;note_mic_q8_0.json exista deja: EC-1 nu se ruleaza a doua oara;;kronos: EC-1: REFUZAT: docs/conversatie/ec1/conv_tinut_deoparte.jsonl: lipseste;;examen_calcule.json: suma nu se potriveste cu manifestul;;kronos: --note-ec1 merge singura;;test: note-ec1: notele EC-1 OK;;TEST READY | | -smp 2 disk=note-ec1.img timeout=600
++kronos-memoria | test-kronos-memoria | success | test: kronos-memoria: fara memorie;;kronos: continuare: [8803, 3604, 3604, 3604, 8069, 13843, 3604, 3604];;test: kronos-memoria: lambda 0;;kronos: memoria PORNITA (--memoria, pregatita, nelegata): /disk/memoria/v1.tab (MEMNUMv1, K 4, 537 simboluri numarate, suma verificata); lambda 0, alfa 4;;kronos: continuare: [8803, 3604, 3604, 3604, 8069, 13843, 3604, 3604];;kronos: memoria: 0 din 8 simboluri alese altfel;;test: kronos-memoria: lambda 1, v1;;kronos: continuare: [103, 104, 105, 106, 107, 108, 109, 110];;kronos: memoria: 8 din 8;;test: kronos-memoria: lambda 1, v2;;/disk/memoria/v2.tab (MEMNUMv2, K 3, 537 simboluri numarate, suma verificata); lambda 1, alfa 4;;kronos: continuare: [103, 104, 105, 106, 107, 108, 109, 110];;test: kronos-memoria: lambda implicit;;lambda 0.4, alfa 4;;kronos: continuare: [103, 104, 105, 106, 107, 108, 109, 110];;test: kronos-memoria: lambda implicit, a doua oara;;kronos: continuare: [103, 104, 105, 106, 107, 108, 109, 110];;REFUZAT: suma SHA-256 din antet nu se potriveste;;REFUZAT: tabelul are vocabularul 96, modelul 16384;;nu-exista.tab: nu exista;;kronos: --memoria-lambda si --memoria-alfa merg doar cu --memoria <tabel>;;kronos: --memoria-lambda cere un numar intre 0 si 1;;kronos: --memoria merge doar la continuarea simpla;;test: kronos-memoria: memoria pregatita (oprita implicit) OK;;TEST READY | | disk=kronos-memoria.img timeout=300
+ kronos-reglaj | test-kronos-reglaj,test-smp-all | success | smp: 2 nuclee pornite din 2;;cauta: procesor `;;2 nuclee, AVX2+FMA da; ceas fin: TSC ;;cauta: produsul Q8_0 [512, 128] pe 1 rand si pe 16 randuri;;cauta: pe dimensiunile modelului /disk/kronos/mic_q8_0.kgr: ;;cauta: vectori AVX2+FMA, 2 fire, ordine j-t: 1 rand ;;cauta: vectori AVX2+FMA, 1 fir, ordine stricata: RESPINSA;;cauta: proiectia pe 1 fir: model ;;cauta: proiectia (dupa impartirea pe capete): cea mai buna pe ;;cauta: un bloc pe simbol, 2 fire, 1 bucati pe fir: model ;;cauta: un bloc pe simbol: cel mai bun pe ;;cauta: bariera goala pe 2 fire: ;;cauta: 12 variante incercate, 4 respinse; cea mai buna pe model: ;;cauta: scris /disk/kronos/reglaj-;;kronos: reglaj din /disk/kronos/reglaj-;;kronos: motorul KGR1 = referinta (OK);;test: reglaj: varianta stricata respinsa;;TEST READY | | -m 1G -smp 2 -cpu max disk=reglaj.img
+ fire-1    | test-threads     | success | fire: scris intre bucati;;fire: rand bucata intreg;;fire: 4 fire x 4 treceri peste 64 MiB comuni, suma exacta 35184367894528;;test: fire: 4 fire intr-un program, suma exacta;;test: fire: exit dintr-un fir opreste tot programul (cod 42);;test: fire: eroarea unui fir opreste tot programul (cod -1);;test: fire: program cu 4 fire in bucla oprit cu kill, toate firele terminate (1 nuclee);;fire: futex: limita de 500 ms tinuta;;fire: futex: 4000 de predari;;fire: futex: incuietoare: 4 fire x 20000 = 80000;;fire: futex: trezit unul din trei, apoi ceilalti doi;;alt program, aceeasi adresa: 0 fire trezite;;test: futex: asteptari pe adresa OK;;TEST READY | | -m 1G
+ auto      | test-auto        | reset   | test: lista alba a modului automat OK;;test: reluarea dupa pana (P6-459): randul taiat, decizia, limita, rotirea modelelor OK;;test: comenzile din hub: citire si lista alba OK;;auto: lista /disk/auto/teste.txt: 8 comenzi, ceasul de siguranta 5 min;;auto: [1/8] uptime;;pornit de;;auto: [2/8] REFUZAT: gpu i6 --scrie;;auto: [3/8] REFUZAT: reboot;;auto: [4/8] ls /disk;;salut.txt;;auto: [5/8] test-jurnal din lista;;auto: [6/8] run kronos --control;;auto: [7/8] cat /disk/salut.txt;;auto: [8/8] REFUZAT: test-placa (ciclul de test e DEZACTIVAT: lipseste /usb/hub/permite-test-placa;;auto: REZULTAT: 5 rulate, 3 refuzate;;auto: lista redenumita: /disk/auto/teste-facut-;;auto: repornesc | | disk=auto.img
+diff --git a/user/Cargo.toml b/user/Cargo.toml
+index 8b8a4a4e..7b20d8be 100644
+--- a/user/Cargo.toml
++++ b/user/Cargo.toml
+@@ -29,6 +29,11 @@ path = "note_r4"
+ [dependencies.pachet_kronos]
+ path = "../pachet_kronos"
+ 
++# e25-memoria's counting table (MEMNUMv1 / v2), for `kronos --memoria` (prepared, off by default; hub
++# echipa-25/e25-memoria/numarari, commit a3d09e1ed; see src/kronos_memoria.rs).
++[dependencies.numarari]
++path = "numarari"
++
+ [lib]
+ path = "src/lib.rs"
+ 
+diff --git a/user/numarari/Cargo.toml b/user/numarari/Cargo.toml
+new file mode 100644
+index 00000000..6a7d5e32
+--- /dev/null
++++ b/user/numarari/Cargo.toml
+@@ -0,0 +1,12 @@
++[package]
++name = "numarari"
++version = "0.1.0"
++edition = "2021"
++description = "Tabelul de numărări „ce urmează” (memoria din RAM), no_std + alloc, fără dependențe"
++license = "MIT"
++publish = false
++
++[dependencies]
++
++[profile.release]
++debug = false
+diff --git a/user/numarari/src/lib.rs b/user/numarari/src/lib.rs
+new file mode 100644
+index 00000000..7830d2da
+--- /dev/null
++++ b/user/numarari/src/lib.rs
+@@ -0,0 +1,805 @@
++//! `numarari` — tabelul de numărări „ce simbol urmează” (memoria din RAM), scris de noi.
++//!
++//! * `construieste`: din șirul de simboluri (u16) face fișierul (formatul în `../FORMAT.md`).
++//! * `Tabel::deschide`: citește fișierul **fără copiere** (doar privește octeții).
++//! * `Tabel::prob`: p(y | ultimele cel mult K simboluri), netezire recursivă cu α și
++//!   coborâre la contextul mai scurt când cel lung lipsește.
++//! * `amesteca`: amestecul la ieșire cu prezicerea modelului; cu λ = 0 dă exact prezicerea modelului.
++//!
++//! `no_std + alloc`, fără dependențe. Ordinea operațiilor pe numere f64 e aceeași ca în
++//! referința Python (`../oracol/numarari_ref.py`), ca rezultatele să fie identice la ultimul bit.
++#![cfg_attr(not(test), no_std)]
++extern crate alloc;
++
++mod sha256;
++pub use sha256::sha256;
++pub mod v2;
++pub use v2::{construieste2, felie, uneste, Tabel2, Taieri};
++
++use alloc::vec::Vec;
++
++/// Semnătura de la începutul fișierului.
++pub const MAGIC: &[u8; 8] = b"MEMNUMv1";
++/// Versiunea formatului.
++pub const VERSIUNE: u32 = 1;
++/// Cel mai lung context (4 simboluri × 16 biți = o cheie u64).
++pub const KMAX: usize = 4;
++/// Octeții antetului dinaintea sumei SHA-256.
++pub const ANTET: usize = 96;
++/// De aici începe conținutul acoperit de SHA-256.
++pub const INCEPUT: usize = ANTET + 32;
++
++/// Ce poate merge prost.
++#[derive(Debug, Clone, Copy, PartialEq, Eq)]
++pub enum Eroare {
++    /// Parametri greșiți la construire (V, K, simbol ≥ V, prea multe simboluri).
++    Parametri,
++    /// Fișierul nu începe cu semnătura sau are altă versiune.
++    Semnatura,
++    /// Lungimea fișierului nu se potrivește cu antetul.
++    Lungime,
++    /// Structura internă e stricată (chei nesortate, indici greșiți, sume greșite).
++    Structura,
++    /// Suma SHA-256 nu se potrivește.
++    Sha,
++}
++
++#[inline]
++fn pad8(n: usize) -> usize {
++    (n + 7) & !7
++}
++
++/// Cheia unui context: cel mai vechi simbol în biții de sus.
++#[inline]
++pub fn cheie(ctx: &[u16]) -> u64 {
++    let mut k = 0u64;
++    for &t in ctx {
++        k = (k << 16) | t as u64;
++    }
++    k
++}
++
++fn pune_u32s(out: &mut Vec<u8>, v: impl Iterator<Item = u32>) {
++    for x in v {
++        out.extend_from_slice(&x.to_le_bytes());
++    }
++    out.resize(pad8(out.len()), 0);
++}
++
++/// Construiește fișierul tabelului din șirul de simboluri `simb` (toate < `v`), cu contexte 1 … `k`.
++pub fn construieste(simb: &[u16], v: u32, k: usize) -> Result<Vec<u8>, Eroare> {
++    if v == 0 || v > 65536 || k == 0 || k > KMAX || simb.len() >= u32::MAX as usize {
++        return Err(Eroare::Parametri);
++    }
++    if simb.iter().any(|&t| t as u32 >= v) {
++        return Err(Eroare::Parametri);
++    }
++    let mut corp: Vec<u8> = Vec::new();
++    let mut uni = alloc::vec![0u32; v as usize];
++    for &t in simb {
++        uni[t as usize] += 1;
++    }
++    pune_u32s(&mut corp, uni.iter().copied());
++    let mut nctx = [0u64; KMAX];
++    let mut npair = [0u64; KMAX];
++    let mut perechi: Vec<u128> = Vec::new();
++    for ord in 1..=k {
++        perechi.clear();
++        if simb.len() > ord {
++            perechi.reserve(simb.len() - ord);
++            // cheia contextului se ține „pe rulate”: se mută 16 biți și intră simbolul nou
++            let masca: u64 = if ord == 4 {
++                u64::MAX
++            } else {
++                (1u64 << (16 * ord)) - 1
++            };
++            let mut c = cheie(&simb[..ord]);
++            for i in ord..simb.len() {
++                perechi.push(((c as u128) << 16) | simb[i] as u128);
++                c = ((c << 16) | simb[i] as u64) & masca;
++            }
++        }
++        perechi.sort_unstable();
++        let mut chei: Vec<u64> = Vec::new();
++        let mut start: Vec<u32> = alloc::vec![0];
++        let mut tot: Vec<u32> = Vec::new();
++        let mut urm: Vec<u16> = Vec::new();
++        let mut cnt: Vec<u32> = Vec::new();
++        let mut i = 0;
++        while i < perechi.len() {
++            let p = perechi[i];
++            let mut j = i + 1;
++            while j < perechi.len() && perechi[j] == p {
++                j += 1;
++            }
++            let ch = (p >> 16) as u64;
++            if chei.last() != Some(&ch) {
++                if !chei.is_empty() {
++                    start.push(urm.len() as u32);
++                }
++                chei.push(ch);
++                tot.push(0);
++            }
++            urm.push((p & 0xffff) as u16);
++            cnt.push((j - i) as u32);
++            *tot.last_mut().unwrap() += (j - i) as u32;
++            i = j;
++        }
++        if !chei.is_empty() {
++            start.push(urm.len() as u32);
++        }
++        nctx[ord - 1] = chei.len() as u64;
++        npair[ord - 1] = urm.len() as u64;
++        for x in &chei {
++            corp.extend_from_slice(&x.to_le_bytes());
++        }
++        corp.resize(pad8(corp.len()), 0);
++        pune_u32s(&mut corp, start.iter().copied());
++        pune_u32s(&mut corp, tot.iter().copied());
++        for x in &urm {
++            corp.extend_from_slice(&x.to_le_bytes());
++        }
++        corp.resize(pad8(corp.len()), 0);
++        pune_u32s(&mut corp, cnt.iter().copied());
++    }
++    let mut out: Vec<u8> = Vec::with_capacity(INCEPUT + corp.len());
++    out.extend_from_slice(MAGIC);
++    for x in [VERSIUNE, v, k as u32, 0] {
++        out.extend_from_slice(&x.to_le_bytes());
++    }
++    out.extend_from_slice(&(simb.len() as u64).to_le_bytes());
++    for x in nctx.iter().chain(npair.iter()) {
++        out.extend_from_slice(&x.to_le_bytes());
++    }
++    debug_assert_eq!(out.len(), ANTET);
++    out.extend_from_slice(&sha256(&corp));
++    out.extend_from_slice(&corp);
++    Ok(out)
++}
++
++#[derive(Clone, Copy, Default, Debug)]
++struct Nivel {
++    nctx: usize,
++    chei: usize,
++    start: usize,
++    tot: usize,
++    urm: usize,
++    cnt: usize,
++}
++
++/// Tabelul deschis peste octeții fișierului (fără copiere).
++#[derive(Clone, Copy, Debug)]
++pub struct Tabel<'a> {
++    d: &'a [u8],
++    v: usize,
++    k: usize,
++    n: u64,
++    niv: [Nivel; KMAX],
++}
++
++#[inline]
++fn rd16(d: &[u8], o: usize) -> u16 {
++    u16::from_le_bytes([d[o], d[o + 1]])
++}
++#[inline]
++fn rd32(d: &[u8], o: usize) -> u32 {
++    u32::from_le_bytes([d[o], d[o + 1], d[o + 2], d[o + 3]])
++}
++#[inline]
++fn rd64(d: &[u8], o: usize) -> u64 {
++    let mut b = [0u8; 8];
++    b.copy_from_slice(&d[o..o + 8]);
++    u64::from_le_bytes(b)
++}
++
++impl<'a> Tabel<'a> {
++    /// Deschide fișierul și îi verifică structura (fără SHA-256; pentru ea: `deschide_verificat`).
++    pub fn deschide(d: &'a [u8]) -> Result<Self, Eroare> {
++        if d.len() < INCEPUT || &d[..8] != MAGIC || rd32(d, 8) != VERSIUNE {
++            return Err(Eroare::Semnatura);
++        }
++        let v = rd32(d, 12) as usize;
++        let k = rd32(d, 16) as usize;
++        let n = rd64(d, 24);
++        if v == 0 || v > 65536 || k == 0 || k > KMAX || rd32(d, 20) != 0 {
++            return Err(Eroare::Structura);
++        }
++        let mut niv = [Nivel::default(); KMAX];
++        let mut p = INCEPUT + pad8(4 * v);
++        for ord in 0..KMAX {
++            let nc = rd64(d, 32 + 8 * ord);
++            let np = rd64(d, 64 + 8 * ord);
++            if ord >= k {
++                if nc != 0 || np != 0 {
++                    return Err(Eroare::Structura);
++                }
++                continue;
++            }
++            if nc > u32::MAX as u64 || np > u32::MAX as u64 || nc > np {
++                return Err(Eroare::Structura);
++            }
++            let (nc, np) = (nc as usize, np as usize);
++            let l = &mut niv[ord];
++            l.nctx = nc;
++            l.chei = p;
++            p += 8 * nc;
++            l.start = p;
++            p += pad8(4 * (nc + 1));
++            l.tot = p;
++            p += pad8(4 * nc);
++            l.urm = p;
++            p += pad8(2 * np);
++            l.cnt = p;
++            p += pad8(4 * np);
++            if p > d.len() {
++                return Err(Eroare::Lungime);
++            }
++        }
++        if p != d.len() {
++            return Err(Eroare::Lungime);
++        }
++        let t = Tabel { d, v, k, n, niv };
++        t.verifica_structura()?;
++        Ok(t)
++    }
++
++    /// Ca `deschide`, plus verificarea sumei SHA-256 a conținutului.
++    pub fn deschide_verificat(d: &'a [u8]) -> Result<Self, Eroare> {
++        let t = Self::deschide(d)?;
++        if sha256(&d[INCEPUT..]) != d[ANTET..INCEPUT] {
++            return Err(Eroare::Sha);
++        }
++        Ok(t)
++    }
++
++    fn verifica_structura(&self) -> Result<(), Eroare> {
++        let d = self.d;
++        let mut s: u64 = 0;
++        for y in 0..self.v {
++            s += rd32(d, INCEPUT + 4 * y) as u64;
++        }
++        if s != self.n {
++            return Err(Eroare::Structura);
++        }
++        for ord in 0..self.k {
++            let l = &self.niv[ord];
++            let np = rd64(d, 64 + 8 * ord) as usize;
++            if rd32(d, l.start) != 0 || rd32(d, l.start + 4 * l.nctx) as usize != np {
++                return Err(Eroare::Structura);
++            }
++            let lim = if ord == 3 {
++                u64::MAX
++            } else {
++                (1u64 << (16 * (ord + 1))) - 1
++            };
++            let mut tot_toate: u64 = 0;
++            for j in 0..l.nctx {
++                let ch = rd64(d, l.chei + 8 * j);
++                if ch > lim || (j > 0 && ch <= rd64(d, l.chei + 8 * (j - 1))) {
++                    return Err(Eroare::Structura);
++                }
++                let (a, b) = (
++                    rd32(d, l.start + 4 * j) as usize,
++                    rd32(d, l.start + 4 * j + 4) as usize,
++                );
++                if a >= b || b > np {
++                    return Err(Eroare::Structura);
++                }
++                let mut t: u64 = 0;
++                for i in a..b {
++                    let y = rd16(d, l.urm + 2 * i) as usize;
++                    let c = rd32(d, l.cnt + 4 * i);
++                    if y >= self.v
++                        || c == 0
++                        || (i > a && y <= rd16(d, l.urm + 2 * (i - 1)) as usize)
++                    {
++                        return Err(Eroare::Structura);
++                    }
++                    t += c as u64;
++                }
++                if t != rd32(d, l.tot + 4 * j) as u64 {
++                    return Err(Eroare::Structura);
++                }
++                tot_toate += t;
++            }
++            if tot_toate != self.n.saturating_sub(ord as u64 + 1) {
++                return Err(Eroare::Structura);
++            }
++        }
++        Ok(())
++    }
++
++    /// Mărimea vocabularului.
++    pub fn v(&self) -> usize {
++        self.v
++    }
++    /// Cel mai lung context.
++    pub fn k(&self) -> usize {
++        self.k
++    }
++    /// Câte simboluri au fost numărate.
++    pub fn n(&self) -> u64 {
++        self.n
++    }
++    /// Suma SHA-256 scrisă în antet.
++    pub fn sha(&self) -> &'a [u8] {
++        &self.d[ANTET..INCEPUT]
++    }
++    /// Câte contexte și câte perechi (context, următorul) are nivelul `ord` (1 … K).
++    pub fn marime_nivel(&self, ord: usize) -> (u64, u64) {
++        (
++            rd64(self.d, 32 + 8 * (ord - 1)),
++            rd64(self.d, 64 + 8 * (ord - 1)),
++        )
++    }
++
++    /// Caută contextul la nivelul `ord` (0-bazat). Întoarce (început, sfârșit, total).
++    #[inline]
++    fn gaseste(&self, ord: usize, ch: u64) -> Option<(usize, usize, u32)> {
++        let l = &self.niv[ord];
++        let (mut lo, mut hi) = (0usize, l.nctx);
++        while lo < hi {
++            let m = (lo + hi) / 2;
++            let x = rd64(self.d, l.chei + 8 * m);
++            if x < ch {
++                lo = m + 1;
++            } else if x > ch {
++                hi = m;
++            } else {
++                let a = rd32(self.d, l.start + 4 * m) as usize;
++                let b = rd32(self.d, l.start + 4 * m + 4) as usize;
++                return Some((a, b, rd32(self.d, l.tot + 4 * m)));
++            }
++        }
++        None
++    }
++
++    #[inline]
++    fn numar(&self, ord: usize, a: usize, b: usize, y: u16) -> u32 {
++        let l = &self.niv[ord];
++        let (mut lo, mut hi) = (a, b);
++        while lo < hi {
++            let m = (lo + hi) / 2;
++            let x = rd16(self.d, l.urm + 2 * m);
++            if x < y {
++                lo = m + 1;
++            } else if x > y {
++                hi = m;
++            } else {
++                return rd32(self.d, l.cnt + 4 * m);
++            }
++        }
++        0
++    }
++
++    /// Lungimea celui mai lung context găsit în tabel (0 … K) pentru ultimele simboluri din `ctx`.
++    pub fn lungime(&self, ctx: &[u16]) -> usize {
++        let mut l = 0;
++        for ord in 1..=self.k {
++            if ctx.len() < ord
++                || self
++                    .gaseste(ord - 1, cheie(&ctx[ctx.len() - ord..]))
++                    .is_none()
++            {
++                break;
++            }
++            l = ord;
++        }
++        l
++    }
++
++    /// p(y | ultimele cel mult K simboluri din `ctx`), cu netezirea `alfa` (> 0):
++    /// p₋₁ = 1/V; p₀ = (c(y) + α·p₋₁)/(N + α); p_k = (c_k(y) + α·p_{k−1})/(C_k + α);
++    /// dacă un context de lungime k lipsește, rămâne p_{k−1} (coborâre).
++    pub fn prob(&self, ctx: &[u16], y: u16, alfa: f64) -> f64 {
++        let d = self.d;
++        let mut p = 1.0 / self.v as f64;
++        p = (rd32(d, INCEPUT + 4 * y as usize) as f64 + alfa * p) / (self.n as f64 + alfa);
++        for ord in 1..=self.k {
++            if ctx.len() < ord {
++                break;
++            }
++            match self.gaseste(ord - 1, cheie(&ctx[ctx.len() - ord..])) {
++                None => break,
++                Some((a, b, t)) => {
++                    let c = self.numar(ord - 1, a, b, y);
++                    p = (c as f64 + alfa * p) / (t as f64 + alfa);
++                }
++            }
++        }
++        p
++    }
++
++    /// Toată distribuția (V numere) pentru contextul dat, în `out` (lungime V).
++    /// Fiecare `out[y]` e identic la ultimul bit cu `prob(ctx, y, alfa)`.
++    pub fn distributie(&self, ctx: &[u16], alfa: f64, out: &mut [f64]) {
++        assert_eq!(out.len(), self.v);
++        let d = self.d;
++        let p0 = 1.0 / self.v as f64;
++        let nn = self.n as f64 + alfa;
++        for (y, o) in out.iter_mut().enumerate() {
++            *o = (rd32(d, INCEPUT + 4 * y) as f64 + alfa * p0) / nn;
++        }
++        for ord in 1..=self.k {
++            if ctx.len() < ord {
++                break;
++            }
++            match self.gaseste(ord - 1, cheie(&ctx[ctx.len() - ord..])) {
++                None => break,
++                Some((a, b, t)) => {
++                    let l = &self.niv[ord - 1];
++                    let tt = t as f64 + alfa;
++                    // întâi toți cu numărul 0 (0.0 + x == x exact), apoi cei văzuți
++                    let mut urm_i = a;
++                    let mut urm_y = if a < b {
++                        rd16(d, l.urm + 2 * a) as usize
++                    } else {
++                        usize::MAX
++                    };
++                    for (y, o) in out.iter_mut().enumerate() {
++                        if y == urm_y {
++                            let c = rd32(d, l.cnt + 4 * urm_i) as f64;
++                            *o = (c + alfa * *o) / tt;
++                            urm_i += 1;
++                            urm_y = if urm_i < b {
++                                rd16(d, l.urm + 2 * urm_i) as usize
++                            } else {
++                                usize::MAX
++                            };
++                        } else {
++                            *o = (alfa * *o) / tt;
++                        }
++                    }
++                }
++            }
++        }
++    }
++}
++
++/// Amestecul la ieșire: (1 − λ)·p_model + λ·p_tabel. Cu λ = 0 întoarce exact `p_model`.
++#[inline]
++pub fn amesteca(p_model: f64, p_tabel: f64, lam: f64) -> f64 {
++    if lam == 0.0 {
++        return p_model;
++    }
++    (1.0 - lam) * p_model + lam * p_tabel
++}
++
++#[cfg(test)]
++mod teste {
++    use super::*;
++
++    fn hex(b: &[u8]) -> std::string::String {
++        b.iter().map(|x| std::format!("{:02x}", x)).collect()
++    }
++
++    #[test]
++    fn sha_vectori_publici() {
++        // vectorii de probă din FIPS 180-4 (exemplele publicate)
++        assert_eq!(
++            hex(&sha256(b"")),
++            "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
++        );
++        assert_eq!(
++            hex(&sha256(b"abc")),
++            "ba7816bf8f01cfea414140de5dae2223b00361a396177a9cb410ff61f20015ad"
++        );
++        assert_eq!(
++            hex(&sha256(
++                b"abcdbcdecdefdefgefghfghighijhijkijkljklmklmnlmnomnopnopq"
++            )),
++            "248d6a61d20638b8e5c026930c3e6039a33ce45964ff2167f6ecedd419db06c1"
++        );
++    }
++
++    fn naiv(simb: &[u16], v: usize, ctx: &[u16], y: u16, alfa: f64) -> f64 {
++        let mut p = 1.0 / v as f64;
++        let c0 = simb.iter().filter(|&&t| t == y).count();
++        p = (c0 as f64 + alfa * p) / (simb.len() as f64 + alfa);
++        for k in 1..=KMAX {
++            if ctx.len() < k {
++                break;
++            }
++            let c = &ctx[ctx.len() - k..];
++            let (mut tot, mut n) = (0, 0);
++            for i in k..simb.len() {
++                if &simb[i - k..i] == c {
++                    tot += 1;
++                    if simb[i] == y {
++                        n += 1;
++                    }
++                }
++            }
++            if tot == 0 {
++                break;
++            }
++            p = (n as f64 + alfa * p) / (tot as f64 + alfa);
++        }
++        p
++    }
++
++    fn sir(n: usize, v: u16, s: u64) -> std::vec::Vec<u16> {
++        let mut x = s;
++        (0..n)
++            .map(|_| {
++                x ^= x << 13;
++                x ^= x >> 7;
++                x ^= x << 17;
++                // puțin repetitiv, ca să apară contexte lungi
++                ((x % 7) as u16 * (x % 3) as u16) % v
++            })
++            .collect()
++    }
++
++    #[test]
++    fn identic_cu_numararea_naiva() {
++        let v = 11;
++        let s = sir(3000, v as u16, 7);
++        let f = construieste(&s, v, 4).unwrap();
++        let t = Tabel::deschide_verificat(&f).unwrap();
++        let q = sir(400, v as u16, 99);
++        let mut dist = std::vec![0.0; v as usize];
++        for &alfa in &[0.25, 1.0, 3.0] {
++            for i in 0..q.len() {
++                let ctx = &q[i.saturating_sub(4)..i];
++                t.distributie(ctx, alfa, &mut dist);
++                for y in 0..v as u16 {
++                    let a = t.prob(ctx, y, alfa);
++                    assert_eq!(a.to_bits(), naiv(&s, v as usize, ctx, y, alfa).to_bits());
++                    assert_eq!(a.to_bits(), dist[y as usize].to_bits());
++                }
++                let sum: f64 = dist.iter().sum();
++                assert!((sum - 1.0).abs() < 1e-12);
++            }
++        }
++    }
++
++    #[test]
++    fn lambda_zero_da_exact_modelul() {
++        for &pm in &[1e-300, 0.1, 0.3333333333333333, 0.999] {
++            assert_eq!(amesteca(pm, 0.5, 0.0).to_bits(), pm.to_bits());
++        }
++    }
++
++    #[test]
++    fn fisier_stricat_e_refuzat() {
++        let s = sir(500, 9, 3);
++        let f = construieste(&s, 9, 3).unwrap();
++        assert!(Tabel::deschide_verificat(&f).is_ok());
++        let mut g = f.clone();
++        let o = g.len() - 3;
++        g[o] ^= 1;
++        assert!(Tabel::deschide_verificat(&g).is_err());
++        assert_eq!(
++            Tabel::deschide(&f[..f.len() - 8]).unwrap_err(),
++            Eroare::Lungime
++        );
++        let mut h = f.clone();
++        h[0] = b'X';
++        assert_eq!(Tabel::deschide(&h).unwrap_err(), Eroare::Semnatura);
++        assert_eq!(construieste(&[3, 9], 9, 2).unwrap_err(), Eroare::Parametri);
++    }
++
++    #[test]
++    fn siruri_scurte_si_k_mic() {
++        for n in 0..6 {
++            let s: std::vec::Vec<u16> = (0..n as u16).collect();
++            for k in 1..=4 {
++                let f = construieste(&s, 8, k).unwrap();
++                let t = Tabel::deschide_verificat(&f).unwrap();
++                assert_eq!(t.n(), n as u64);
++                let _ = t.prob(&[0, 1, 2, 3], 4, 1.0);
++            }
++        }
++    }
++
++    // ---- v2 (SIM-T) ----
++    use crate::v2::*;
++
++    #[test]
++    fn v2_fara_taieri_e_identic_cu_v1() {
++        let v = 13;
++        for (n, sem) in [(3000usize, 5u64), (40, 2), (0, 1), (3, 1)] {
++            let s = sir(n, v as u16, sem);
++            let f1 = construieste(&s, v, 4).unwrap();
++            let t1 = Tabel::deschide_verificat(&f1).unwrap();
++            let f2 = construieste2(&s, v, 4, Taieri::NIMIC).unwrap();
++            let t2 = Tabel2::deschide_verificat(&f2).unwrap();
++            let q = sir(300, v as u16, 77);
++            let mut d2 = std::vec![0.0; v as usize];
++            for &alfa in &[0.25, 1.0, 4.0] {
++                for i in 0..q.len() {
++                    let ctx = &q[i.saturating_sub(4)..i];
++                    assert_eq!(t1.lungime(ctx), t2.lungime(ctx));
++                    t2.distributie(ctx, alfa, &mut d2);
++                    for y in 0..v as u16 {
++                        let a = t1.prob(ctx, y, alfa);
++                        assert_eq!(a.to_bits(), t2.prob(ctx, y, alfa).to_bits());
++                        assert_eq!(a.to_bits(), d2[y as usize].to_bits());
++                    }
++                }
++            }
++        }
++    }
++
++    fn toate_taierile() -> std::vec::Vec<Taieri> {
++        let mut r = std::vec::Vec::new();
++        for s in [0, 1, 2, 3, 4] {
++            for p in [0, 1, 2, 4] {
++                for t in [false, true] {
++                    for m in [false, true] {
++                        r.push(Taieri {
++                            singur_de_la: s,
++                            primele: p,
++                            trepte: t,
++                            masa: m,
++                        });
++                    }
++                }
++            }
++        }
++        r
++    }
++
++    #[test]
++    fn felii_unite_dau_acelasi_fisier() {
++        let v = 9;
++        let s = sir(2500, v as u16, 11);
++        for t in toate_taierile() {
++            let f = construieste2(&s, v, 4, t).unwrap();
++            let td = Tabel2::deschide_verificat(&f).unwrap();
++            let q = sir(200, v as u16, 3);
++            let mut dd = std::vec![0.0; v as usize];
++            for i in 0..q.len() {
++                let ctx = &q[i.saturating_sub(4)..i];
++                td.distributie(ctx, 1.0, &mut dd);
++                let sum: f64 = dd.iter().sum();
++                assert!((sum - 1.0).abs() < 1e-12);
++                for y in 0..v as u16 {
++                    assert_eq!(td.prob(ctx, y, 1.0).to_bits(), dd[y as usize].to_bits());
++                }
++            }
++            for taieturi in [
++                std::vec![0, 2500],
++                std::vec![0, 1, 2, 3, 700, 701, 2500],
++                std::vec![0, 1250, 2500],
++                std::vec![0, 0, 999, 2500, 2500],
++            ] {
++                let fl: std::vec::Vec<std::vec::Vec<u8>> = taieturi
++                    .windows(2)
++                    .map(|w| felie(&s, w[0], w[1], v, 4).unwrap())
++                    .collect();
++                let mut surse: std::vec::Vec<&[u8]> = fl.iter().map(|x| x.as_slice()).collect();
++                assert_eq!(uneste(&mut surse, t).unwrap(), f);
++            }
++            for k in 1..4 {
++                let fk = construieste2(&s, v, k, t).unwrap();
++                Tabel2::deschide_verificat(&fk).unwrap();
++                let fl = [
++                    felie(&s, 0, 1000, v, k).unwrap(),
++                    felie(&s, 1000, 2500, v, k).unwrap(),
++                ];
++                let mut surse: std::vec::Vec<&[u8]> = fl.iter().map(|x| x.as_slice()).collect();
++                assert_eq!(uneste(&mut surse, t).unwrap(), fk);
++            }
++        }
++    }
++
++    #[test]
++    fn masa_fara_primele_nu_schimba_nimic() {
++        // „c reparat”: fără `primele`, steagul `masa` nu schimbă nicio probabilitate (la bit);
++        // cu `primele`, distribuția rămâne întreagă (suma 1) și urmările păstrate nu cresc față de tabelul întreg
++        let v = 11;
++        let s = sir(3000, v as u16, 21);
++        let q = sir(300, v as u16, 8);
++        for st in [0, 3] {
++            for tr in [false, true] {
++                let fara = Taieri { singur_de_la: st, primele: 0, trepte: tr, masa: false };
++                let cu = Taieri { masa: true, ..fara };
++                let (f1, f2) = (construieste2(&s, v, 4, fara).unwrap(), construieste2(&s, v, 4, cu).unwrap());
++                let (t1, t2) = (Tabel2::deschide_verificat(&f1).unwrap(), Tabel2::deschide_verificat(&f2).unwrap());
++                let p2 = Taieri { primele: 2, ..cu };
++                let fp = construieste2(&s, v, 4, p2).unwrap();
++                let tp = Tabel2::deschide_verificat(&fp).unwrap();
++                assert_eq!(tp.taieri(), p2);
++                let mut d = std::vec![0.0; v as usize];
++                for i in 0..q.len() {
++                    let ctx = &q[i.saturating_sub(4)..i];
++                    for y in 0..v as u16 {
++                        assert_eq!(t1.prob(ctx, y, 2.0).to_bits(), t2.prob(ctx, y, 2.0).to_bits());
++                    }
++                    tp.distributie(ctx, 2.0, &mut d);
++                    assert!((d.iter().sum::<f64>() - 1.0).abs() < 1e-12);
++                }
++            }
++        }
++    }
++
++    #[test]
++    fn treptele() {
++        for n in 1..=16u32 {
++            assert_eq!(TREPTE[cod_treapta(n) as usize], n);
++        }
++        for c in 1..256 {
++            assert!(TREPTE[c] > TREPTE[c - 1]);
++        }
++        let mut prec = 0;
++        for n in 1..200_000u32 {
++            let c = cod_treapta(n);
++            assert!(c >= prec);
++            prec = c;
++            let x = TREPTE[c as usize];
++            let e = if x > n { x - n } else { n - x };
++            assert!(e as f64 <= 0.04 * n as f64 + 0.5, "{} {}", n, x);
++        }
++    }
++
++    #[test]
++    fn v2_stricat_e_refuzat() {
++        let s = sir(800, 9, 4);
++        let f = construieste2(
++            &s,
++            9,
++            4,
++            Taieri {
++                singur_de_la: 3,
++                primele: 2,
++                trepte: true,
++                masa: true,
++            },
++        )
++        .unwrap();
++        assert!(Tabel2::deschide_verificat(&f).is_ok());
++        let mut g = f.clone();
++        let o = g.len() - 20;
++        g[o] ^= 1;
++        assert!(Tabel2::deschide_verificat(&g).is_err());
++        assert_eq!(
++            Tabel2::deschide(&f[..f.len() - 8]).unwrap_err(),
++            Eroare::Lungime
++        );
++        let mut h = f.clone();
++        h[3] = b'X';
++        assert_eq!(Tabel2::deschide(&h).unwrap_err(), Eroare::Semnatura);
++        let fl = [
++            felie(&s, 0, 400, 9, 4).unwrap(),
++            felie(&s, 401, 800, 9, 4).unwrap(),
++        ];
++        let mut surse: std::vec::Vec<&[u8]> = fl.iter().map(|x| x.as_slice()).collect();
++        assert!(uneste(&mut surse, Taieri::NIMIC).is_err());
++    }
++
++    #[test]
++    fn v2_urmare_unica_ca_numararea_naiva() {
++        // SIM-G2: urmarea unică văzută din tabelul tăiat (s3,t) = numărarea naivă cu aceleași tăieri
++        for (n, v, sam) in [(3000usize, 9u16, 7u64), (1500, 5, 11)] {
++            let s = sir(n, v, sam);
++            let t = Taieri { singur_de_la: 3, primele: 0, trepte: true, masa: false };
++            let f = construieste2(&s, v as u32, 4, t).unwrap();
++            let tab = Tabel2::deschide_verificat(&f).unwrap();
++            let mut verificate = 0;
++            for k in 1..=4usize {
++                let mut m: std::collections::BTreeMap<std::vec::Vec<u16>, (u32, std::collections::BTreeSet<u16>)> =
++                    std::collections::BTreeMap::new();
++                for i in 0..s.len() - k {
++                    let e = m.entry(s[i..i + k].to_vec()).or_default();
++                    e.0 += 1;
++                    e.1.insert(s[i + k]);
++                }
++                for i in 0..s.len() - k {
++                    let c = &s[i..i + k];
++                    let (tot, urm) = &m[c];
++                    let asteptat = if (k < 3 || *tot >= 2) && urm.len() == 1 { urm.iter().next().copied() } else { None };
++                    // contextul dat cu un simbol în plus în față: se iau tot ultimele k
++                    let mut lung = std::vec![0u16];
++                    lung.extend_from_slice(c);
++                    assert_eq!(tab.urmare_unica(&lung, k), asteptat, "k={} i={}", k, i);
++                    verificate += 1;
++                }
++            }
++            assert!(verificate > 0);
++            assert_eq!(tab.urmare_unica(&s[..2], 3), None);
++            assert_eq!(tab.urmare_unica(&s[..4], 0), None);
++        }
++    }
++}
+diff --git a/user/numarari/src/sha256.rs b/user/numarari/src/sha256.rs
+new file mode 100644
+index 00000000..65477f2f
+--- /dev/null
++++ b/user/numarari/src/sha256.rs
+@@ -0,0 +1,81 @@
++//! SHA-256 după standardul public FIPS 180-4, scris de noi (fără dependențe).
++
++const K: [u32; 64] = [
++    0x428a2f98, 0x71374491, 0xb5c0fbcf, 0xe9b5dba5, 0x3956c25b, 0x59f111f1, 0x923f82a4, 0xab1c5ed5,
++    0xd807aa98, 0x12835b01, 0x243185be, 0x550c7dc3, 0x72be5d74, 0x80deb1fe, 0x9bdc06a7, 0xc19bf174,
++    0xe49b69c1, 0xefbe4786, 0x0fc19dc6, 0x240ca1cc, 0x2de92c6f, 0x4a7484aa, 0x5cb0a9dc, 0x76f988da,
++    0x983e5152, 0xa831c66d, 0xb00327c8, 0xbf597fc7, 0xc6e00bf3, 0xd5a79147, 0x06ca6351, 0x14292967,
++    0x27b70a85, 0x2e1b2138, 0x4d2c6dfc, 0x53380d13, 0x650a7354, 0x766a0abb, 0x81c2c92e, 0x92722c85,
++    0xa2bfe8a1, 0xa81a664b, 0xc24b8b70, 0xc76c51a3, 0xd192e819, 0xd6990624, 0xf40e3585, 0x106aa070,
++    0x19a4c116, 0x1e376c08, 0x2748774c, 0x34b0bcb5, 0x391c0cb3, 0x4ed8aa4a, 0x5b9cca4f, 0x682e6ff3,
++    0x748f82ee, 0x78a5636f, 0x84c87814, 0x8cc70208, 0x90befffa, 0xa4506ceb, 0xbef9a3f7, 0xc67178f2,
++];
++
++const H0: [u32; 8] = [
++    0x6a09e667, 0xbb67ae85, 0x3c6ef372, 0xa54ff53a, 0x510e527f, 0x9b05688c, 0x1f83d9ab, 0x5be0cd19,
++];
++
++fn bloc(h: &mut [u32; 8], b: &[u8]) {
++    let mut w = [0u32; 64];
++    for i in 0..16 {
++        w[i] = u32::from_be_bytes([b[4 * i], b[4 * i + 1], b[4 * i + 2], b[4 * i + 3]]);
++    }
++    for i in 16..64 {
++        let s0 = w[i - 15].rotate_right(7) ^ w[i - 15].rotate_right(18) ^ (w[i - 15] >> 3);
++        let s1 = w[i - 2].rotate_right(17) ^ w[i - 2].rotate_right(19) ^ (w[i - 2] >> 10);
++        w[i] = w[i - 16]
++            .wrapping_add(s0)
++            .wrapping_add(w[i - 7])
++            .wrapping_add(s1);
++    }
++    let (mut a, mut bb, mut c, mut d, mut e, mut f, mut g, mut hh) =
++        (h[0], h[1], h[2], h[3], h[4], h[5], h[6], h[7]);
++    for i in 0..64 {
++        let s1 = e.rotate_right(6) ^ e.rotate_right(11) ^ e.rotate_right(25);
++        let ch = (e & f) ^ (!e & g);
++        let t1 = hh
++            .wrapping_add(s1)
++            .wrapping_add(ch)
++            .wrapping_add(K[i])
++            .wrapping_add(w[i]);
++        let s0 = a.rotate_right(2) ^ a.rotate_right(13) ^ a.rotate_right(22);
++        let maj = (a & bb) ^ (a & c) ^ (bb & c);
++        let t2 = s0.wrapping_add(maj);
++        hh = g;
++        g = f;
++        f = e;
++        e = d.wrapping_add(t1);
++        d = c;
++        c = bb;
++        bb = a;
++        a = t1.wrapping_add(t2);
++    }
++    for (x, y) in h.iter_mut().zip([a, bb, c, d, e, f, g, hh]) {
++        *x = x.wrapping_add(y);
++    }
++}
++
++/// Suma SHA-256 a unui șir de octeți.
++pub fn sha256(date: &[u8]) -> [u8; 32] {
++    let mut h = H0;
++    let mut bucati = date.chunks_exact(64);
++    for b in &mut bucati {
++        bloc(&mut h, b);
++    }
++    let rest = bucati.remainder();
++    let mut ultim = [0u8; 128];
++    ultim[..rest.len()].copy_from_slice(rest);
++    ultim[rest.len()] = 0x80;
++    let n = if rest.len() < 56 { 64 } else { 128 };
++    let biti = (date.len() as u64).wrapping_mul(8);
++    ultim[n - 8..n].copy_from_slice(&biti.to_be_bytes());
++    bloc(&mut h, &ultim[..64]);
++    if n == 128 {
++        bloc(&mut h, &ultim[64..128]);
++    }
++    let mut out = [0u8; 32];
++    for (i, x) in h.iter().enumerate() {
++        out[4 * i..4 * i + 4].copy_from_slice(&x.to_be_bytes());
++    }
++    out
++}
+diff --git a/user/numarari/src/v2.rs b/user/numarari/src/v2.rs
+new file mode 100644
+index 00000000..ceabe9b2
+--- /dev/null
++++ b/user/numarari/src/v2.rs
+@@ -0,0 +1,1138 @@
++//! Formatul v2 (`MEMNUMv2`): „tabelul tăiat”. Scris de noi, 24 dec 2026 (SIM-T).
++//!
++//! * Contextele stau ca **arbore**: un context de lungime k ține doar simbolul lui cel mai vechi;
++//!   părintele lui e contextul de lungime k − 1 al acelorași poziții (fără simbolul cel mai vechi).
++//!   Copiii unui părinte stau la rând, deci căutarea e una binară într-un șir scurt.
++//! * Tăierile (`Taieri`): contextele văzute o singură dată scoase de la o lungime în sus;
++//!   doar primele k urmări pe context; numărătorile pe 8 biți, pe trepte.
++//! * Construirea pe **felii** (`felie` + `uneste`): fiecare felie numără o bucată din șir, iar unirea
++//!   citește feliile pe rând, bucată cu bucată (`Sursa`), fără să le țină întregi în memorie.
++//!   Iese **același fișier la octet** ca `construieste2` dintr-o bucată.
++//!
++//! Formatul e scris în `../FORMAT.md` (secțiunile v2 și „feliile”). Aceeași formulă f64 ca v1:
++//! fără tăieri, probabilitățile sunt identice la bit cu cele din v1.
++use crate::{sha256, Eroare, KMAX};
++use alloc::collections::BinaryHeap;
++use alloc::vec::Vec;
++use core::cmp::Reverse;
++
++/// Semnătura fișierului v2.
++pub const MAGIC2: &[u8; 8] = b"MEMNUMv2";
++/// Versiunea formatului v2.
++pub const VERSIUNE2: u32 = 2;
++/// Octeții antetului v2 dinaintea sumei SHA-256.
++pub const ANTET2: usize = 104;
++/// De aici începe conținutul v2 (acoperit de SHA-256).
++pub const INCEPUT2: usize = ANTET2 + 32;
++
++/// Semnătura unei felii.
++pub const MAGIC_FELIE: &[u8; 8] = b"MEMFELv1";
++/// Octeții antetului feliei dinaintea sumei SHA-256.
++pub const ANTET_FELIE: usize = 72;
++/// De aici începe conținutul feliei.
++pub const INCEPUT_FELIE: usize = ANTET_FELIE + 32;
++/// Mărimea unei înregistrări din felie: cheia (u64), următorul (u16), 2 octeți zero, numărul (u32).
++pub const REC: usize = 16;
++
++#[inline]
++fn pad8(n: usize) -> usize {
++    (n + 7) & !7
++}
++#[inline]
++fn rd16(d: &[u8], o: usize) -> u16 {
++    u16::from_le_bytes([d[o], d[o + 1]])
++}
++#[inline]
++fn rd32(d: &[u8], o: usize) -> u32 {
++    u32::from_le_bytes([d[o], d[o + 1], d[o + 2], d[o + 3]])
++}
++#[inline]
++fn rd64(d: &[u8], o: usize) -> u64 {
++    let mut b = [0u8; 8];
++    b.copy_from_slice(&d[o..o + 8]);
++    u64::from_le_bytes(b)
++}
++
++/// Ce se taie din tabel.
++#[derive(Clone, Copy, Debug, Default, PartialEq, Eq)]
++pub struct Taieri {
++    /// 0 = nimic; L (1 … 4) = contextele de lungime ≥ L văzute o singură dată (totalul inițial 1) se scot.
++    pub singur_de_la: u32,
++    /// 0 = toate urmările; k = doar primele k urmări ale fiecărui context (după număr, apoi după simbol).
++    pub primele: u32,
++    /// Numărătorile pe 8 biți, pe trepte (`TREPTE`).
++    pub trepte: bool,
++    /// („c reparat”, SIM-G) cu `primele`: totalul scris = totalul de dinaintea tăierii, iar masa urmărilor
++    /// tăiate trece la coborâre (la contextul mai scurt) în loc să se piardă. Fără `primele` nu schimbă nimic.
++    pub masa: bool,
++}
++
++impl Taieri {
++    /// Fără nicio tăiere.
++    pub const NIMIC: Taieri = Taieri {
++        singur_de_la: 0,
++        primele: 0,
++        trepte: false,
++        masa: false,
++    };
++    fn steaguri(&self) -> u32 {
++        self.singur_de_la | if self.trepte { 8 } else { 0 } | if self.masa { 16 } else { 0 }
++    }
++}
++
++const fn fa_trepte() -> [u32; 256] {
++    let mut t = [0u32; 256];
++    let mut c = 0;
++    while c < 256 {
++        t[c] = if c < 16 {
++            c as u32 + 1
++        } else {
++            let p = t[c - 1];
++            let d = if (p >> 4) > 0 { p >> 4 } else { 1 };
++            p.saturating_add(d)
++        };
++        c += 1;
++    }
++    t
++}
++
++/// Valoarea fiecărui cod pe 8 biți: 0 … 15 → 1 … 16 exact; apoi fiecare treaptă = cea dinainte
++/// plus a 16-a ei parte (rotunjit în jos, cel puțin 1). Numai numere întregi, deci la fel peste tot.
++pub const TREPTE: [u32; 256] = fa_trepte();
++
++/// Codul pe 8 biți al numărului `n` ≥ 1: treapta cea mai apropiată (la egalitate, cea de jos).
++pub fn cod_treapta(n: u32) -> u8 {
++    if n <= 16 {
++        return (n.max(1) - 1) as u8;
++    }
++    let (mut lo, mut hi) = (15usize, 255usize);
++    while lo < hi {
++        let m = (lo + hi + 1) / 2;
++        if TREPTE[m] <= n {
++            lo = m
++        } else {
++            hi = m - 1
++        }
++    }
++    if lo == 255 {
++        return 255;
++    }
++    let (a, b) = (TREPTE[lo], TREPTE[lo + 1]);
++    if n - a <= b - n {
++        lo as u8
++    } else {
++        (lo + 1) as u8
++    }
++}
++
++/// Cheia „întoarsă” a unui context (c₁ … c_k, c₁ cel mai vechi): c₁ în biții de jos, c_k în cei de sus.
++/// Ordinea după ea pune copiii aceluiași părinte la rând; părintele = cheia >> 16.
++#[inline]
++pub fn cheie_intoarsa(ctx: &[u16]) -> u64 {
++    let mut k = 0u64;
++    for (j, &t) in ctx.iter().enumerate() {
++        k |= (t as u64) << (16 * j);
++    }
++    k
++}
++
++#[inline]
++fn wr16(o: &mut [u8], p: usize, x: u16) {
++    o[p..p + 2].copy_from_slice(&x.to_le_bytes());
++}
++#[inline]
++fn wr32(o: &mut [u8], p: usize, x: u32) {
++    o[p..p + 4].copy_from_slice(&x.to_le_bytes());
++}
++
++// pozițiile tablourilor unui nivel în fișier
++const O_SIM: usize = 0;
++const O_START: usize = 1;
++const O_TOT: usize = 2;
++const O_FII: usize = 3;
++const O_URM: usize = 4;
++const O_CNT: usize = 5;
++
++/// Scriitorul v2, în **două treceri** peste aceleași perechi (cheie întoarsă, următorul, număr), date
++/// nivel cu nivel, strict crescător: prima trecere doar numără ce rămâne după tăieri; a doua scrie
++/// direct în fișierul de mărime exactă. Memoria: fișierul + cheile păstrate ale nivelului de dinainte.
++/// Îl folosesc și `construieste2`, și `uneste`, deci ies aceiași octeți.
++struct Scriitor {
++    v: u32,
++    k: usize,
++    taieri: Taieri,
++    n: u64,
++    uni: Vec<u32>,
++    faza2: bool,
++    nctx: [usize; KMAX],
++    npair: [usize; KMAX],
++    out: Vec<u8>,
++    off: [[usize; 6]; KMAX],
++    ic: usize,
++    ip: usize,
++    prec: Vec<u64>,
++    cur: Vec<u64>,
++    p_prec: usize,
++    fii_pos: usize,
++    ord: usize,
++    ctx: u64,
++    perechi: Vec<(u16, u32)>,
++    ultima: Option<(u64, u16)>,
++}
++
++impl Scriitor {
++    fn nou(v: u32, k: usize, taieri: Taieri, uni: Vec<u32>) -> Result<Self, Eroare> {
++        if v == 0
++            || v > 65536
++            || k == 0
++            || k > KMAX
++            || taieri.singur_de_la > KMAX as u32
++            || uni.len() != v as usize
++        {
++            return Err(Eroare::Parametri);
++        }
++        let n = uni.iter().map(|&x| x as u64).sum();
++        Ok(Scriitor {
++            v,
++            k,
++            taieri,
++            n,
++            uni,
++            faza2: false,
++            nctx: [0; KMAX],
++            npair: [0; KMAX],
++            out: Vec::new(),
++            off: [[0; 6]; KMAX],
++            ic: 0,
++            ip: 0,
++            prec: Vec::new(),
++            cur: Vec::new(),
++            p_prec: 0,
++            fii_pos: 0,
++            ord: 0,
++            ctx: 0,
++            perechi: Vec::new(),
++            ultima: None,
++        })
++    }
++
++    fn incepe_nivel(&mut self, ord: usize) -> Result<(), Eroare> {
++        self.inchide_nivel()?;
++        if ord != self.ord + 1 || ord > self.k {
++            return Err(Eroare::Parametri);
++        }
++        self.ord = ord;
++        self.ultima = None;
++        self.ic = 0;
++        self.ip = 0;
++        self.p_prec = 0;
++        self.fii_pos = 0;
++        Ok(())
++    }
++
++    fn pune(&mut self, rk: u64, y: u16, c: u32) -> Result<(), Eroare> {
++        let lim = if self.ord == 4 {
++            u64::MAX
++        } else {
++            (1u64 << (16 * self.ord)) - 1
++        };
++        if self.ord == 0
++            || c == 0
++            || y as u32 >= self.v
++            || rk > lim
++            || (rk & 0xffff) as u32 >= self.v
++        {
++            return Err(Eroare::Structura);
++        }
++        if let Some(u) = self.ultima {
++            if (rk, y) <= u {
++                return Err(Eroare::Structura);
++            }
++            if rk != u.0 {
++                self.goleste_ctx()?;
++            }
++        }
++        self.ultima = Some((rk, y));
++        self.ctx = rk;
++        self.perechi.push((y, c));
++        Ok(())
++    }
++
++    fn goleste_ctx(&mut self) -> Result<(), Eroare> {
++        if self.perechi.is_empty() {
++            return Ok(());
++        }
++        let ord = self.ord;
++        let rk = self.ctx;
++        let t = self.taieri;
++        let mut p = core::mem::take(&mut self.perechi);
++        let tot0: u64 = p.iter().map(|&(_, c)| c as u64).sum();
++        let pastrez = !(t.singur_de_la > 0 && ord as u32 >= t.singur_de_la && tot0 == 1);
++        if pastrez && !self.faza2 {
++            let np = if t.primele > 0 {
++                p.len().min(t.primele as usize)
++            } else {
++                p.len()
++            };
++            self.nctx[ord - 1] += 1;
++            self.npair[ord - 1] += np;
++        } else if pastrez {
++            // părintele trebuie să fie păstrat (tăierea „văzut o dată” îl păstrează mereu când păstrează copilul)
++            if ord >= 2 {
++                let par = rk >> 16;
++                while self.p_prec < self.prec.len() && self.prec[self.p_prec] < par {
++                    self.p_prec += 1;
++                }
++                if self.p_prec >= self.prec.len() || self.prec[self.p_prec] != par {
++                    return Err(Eroare::Structura);
++                }
++                let of = self.off[ord - 2][O_FII];
++                while self.fii_pos <= self.p_prec {
++                    wr32(&mut self.out, of + 4 * self.fii_pos, self.ic as u32);
++                    self.fii_pos += 1;
++                }
++            }
++            // cu `masa`: totalul tuturor urmărilor (pe trepte, dacă e cazul), luat înaintea tăierii „primele”
++            let tot_inainte: u64 = p
++                .iter()
++                .map(|&(_, c)| if t.trepte { TREPTE[cod_treapta(c) as usize] as u64 } else { c as u64 })
++                .sum();
++            if t.primele > 0 && p.len() > t.primele as usize {
++                // primele k după număr (descrescător), la egalitate simbolul mai mic; apoi înapoi după simbol
++                p.sort_unstable_by(|a, b| b.1.cmp(&a.1).then(a.0.cmp(&b.0)));
++                p.truncate(t.primele as usize);
++                p.sort_unstable_by(|a, b| a.0.cmp(&b.0));
++            }
++            let o = self.off[ord - 1];
++            if self.ic >= self.nctx[ord - 1] || self.ip + p.len() > self.npair[ord - 1] {
++                return Err(Eroare::Structura);
++            }
++            let mut tot: u64 = 0;
++            for &(y, c) in &p {
++                wr16(&mut self.out, o[O_URM] + 2 * self.ip, y);
++                if t.trepte {
++                    let q = cod_treapta(c);
++                    self.out[o[O_CNT] + self.ip] = q;
++                    tot += TREPTE[q as usize] as u64;
++                } else {
++                    wr32(&mut self.out, o[O_CNT] + 4 * self.ip, c);
++                    tot += c as u64;
++                }
++                self.ip += 1;
++            }
++            if t.masa {
++                tot = tot_inainte;
++            }
++            if tot > u32::MAX as u64 {
++                return Err(Eroare::Parametri);
++            }
++            wr16(&mut self.out, o[O_SIM] + 2 * self.ic, (rk & 0xffff) as u16);
++            wr32(&mut self.out, o[O_TOT] + 4 * self.ic, tot as u32);
++            wr32(
++                &mut self.out,
++                o[O_START] + 4 * (self.ic + 1),
++                self.ip as u32,
++            );
++            self.ic += 1;
++            if ord < self.k {
++                self.cur.push(rk);
++            }
++        }
++        p.clear();
++        self.perechi = p;
++        Ok(())
++    }
++
++    fn inchide_nivel(&mut self) -> Result<(), Eroare> {
++        if self.ord == 0 {
++            return Ok(());
++        }
++        self.goleste_ctx()?;
++        if self.faza2 {
++            let ord = self.ord;
++            if self.ic != self.nctx[ord - 1] || self.ip != self.npair[ord - 1] {
++                return Err(Eroare::Structura);
++            }
++            if ord >= 2 {
++                let of = self.off[ord - 2][O_FII];
++                while self.fii_pos <= self.prec.len() {
++                    wr32(&mut self.out, of + 4 * self.fii_pos, self.ic as u32);
++                    self.fii_pos += 1;
++                }
++            }
++            self.prec = core::mem::take(&mut self.cur);
++        }
++        Ok(())
++    }
++
++    /// Termină prima trecere: socotește pozițiile, face fișierul (zerouri), scrie antetul și `uni`.
++    fn a_doua_trecere(&mut self) -> Result<(), Eroare> {
++        while self.ord < self.k {
++            let o = self.ord + 1;
++            self.incepe_nivel(o)?;
++        }
++        self.inchide_nivel()?;
++        let k = self.k;
++        let tr = self.taieri.trepte;
++        let mut p = INCEPUT2 + pad8(4 * self.v as usize);
++        for ord in 1..=k {
++            let (nc, np) = (self.nctx[ord - 1], self.npair[ord - 1]);
++            if nc > u32::MAX as usize || np > u32::MAX as usize {
++                return Err(Eroare::Parametri);
++            }
++            let o = &mut self.off[ord - 1];
++            o[O_SIM] = p;
++            p += pad8(2 * nc);
++            o[O_START] = p;
++            p += pad8(4 * (nc + 1));
++            o[O_TOT] = p;
++            p += pad8(4 * nc);
++            o[O_FII] = p;
++            if ord < k {
++                p += pad8(4 * (nc + 1));
++            }
++            o[O_URM] = p;
++            p += pad8(2 * np);
++            o[O_CNT] = p;
++            p += pad8(if tr { np } else { 4 * np });
++        }
++        let mut out = alloc::vec![0u8; p];
++        out[..8].copy_from_slice(MAGIC2);
++        for (i, x) in [
++            VERSIUNE2,
++            self.v,
++            k as u32,
++            self.taieri.steaguri(),
++            self.taieri.primele,
++            0,
++        ]
++        .iter()
++        .enumerate()
++        {
++            wr32(&mut out, 8 + 4 * i, *x);
++        }
++        out[32..40].copy_from_slice(&self.n.to_le_bytes());
++        for ord in 0..k {
++            out[40 + 8 * ord..48 + 8 * ord].copy_from_slice(&(self.nctx[ord] as u64).to_le_bytes());
++            out[72 + 8 * ord..80 + 8 * ord]
++                .copy_from_slice(&(self.npair[ord] as u64).to_le_bytes());
++        }
++        for (y, &x) in self.uni.iter().enumerate() {
++            wr32(&mut out, INCEPUT2 + 4 * y, x);
++        }
++        self.out = out;
++        self.faza2 = true;
++        self.ord = 0;
++        self.prec.clear();
++        self.cur.clear();
++        Ok(())
++    }
++
++    fn termina(mut self) -> Result<Vec<u8>, Eroare> {
++        while self.ord < self.k {
++            let o = self.ord + 1;
++            self.incepe_nivel(o)?;
++        }
++        self.inchide_nivel()?;
++        let h = sha256(&self.out[INCEPUT2..]);
++        self.out[ANTET2..INCEPUT2].copy_from_slice(&h);
++        Ok(self.out)
++    }
++}
++
++fn verifica_simb(simb: &[u16], v: u32, k: usize) -> Result<(), Eroare> {
++    if v == 0 || v > 65536 || k == 0 || k > KMAX || simb.len() >= u32::MAX as usize {
++        return Err(Eroare::Parametri);
++    }
++    if simb.iter().any(|&t| t as u32 >= v) {
++        return Err(Eroare::Parametri);
++    }
++    Ok(())
++}
++
++/// Perechile (cheie întoarsă << 16 | următorul) ale nivelului `ord` pentru țintele a … b−1, sortate.
++fn perechi_nivel(simb: &[u16], a: usize, b: usize, ord: usize, out: &mut Vec<u128>) {
++    out.clear();
++    let i0 = a.max(ord);
++    if b <= i0 {
++        return;
++    }
++    out.reserve(b - i0);
++    let mut c = cheie_intoarsa(&simb[i0 - ord..i0]);
++    let sus = 16 * (ord as u32 - 1);
++    for i in i0..b {
++        out.push(((c as u128) << 16) | simb[i] as u128);
++        c = (c >> 16) | ((simb[i] as u64) << sus);
++    }
++    out.sort_unstable();
++}
++
++/// Construiește fișierul v2 dintr-o bucată (tot șirul în memorie).
++pub fn construieste2(simb: &[u16], v: u32, k: usize, taieri: Taieri) -> Result<Vec<u8>, Eroare> {
++    verifica_simb(simb, v, k)?;
++    let mut uni = alloc::vec![0u32; v as usize];
++    for &t in simb {
++        uni[t as usize] += 1;
++    }
++    let mut w = Scriitor::nou(v, k, taieri, uni)?;
++    let mut p: Vec<u128> = Vec::new();
++    for trecere in 0..2 {
++        if trecere == 1 {
++            w.a_doua_trecere()?;
++        }
++        for ord in 1..=k {
++            w.incepe_nivel(ord)?;
++            perechi_nivel(simb, 0, simb.len(), ord, &mut p);
++            let mut i = 0;
++            while i < p.len() {
++                let mut j = i + 1;
++                while j < p.len() && p[j] == p[i] {
++                    j += 1;
++                }
++                w.pune((p[i] >> 16) as u64, (p[i] & 0xffff) as u16, (j - i) as u32)?;
++                i = j;
++            }
++        }
++    }
++    w.termina()
++}
++
++/// O felie: numărările pentru țintele a … b−1 ale șirului (contextele pot începe înainte de a).
++/// Toate feliile unui șir, la rând (a₀ = 0, bᵢ = aᵢ₊₁, b_ultim = N), unite, dau tabelul întreg.
++pub fn felie(simb: &[u16], a: usize, b: usize, v: u32, k: usize) -> Result<Vec<u8>, Eroare> {
++    if a > b || b > simb.len() {
++        return Err(Eroare::Parametri);
++    }
++    let i0 = a.saturating_sub(k);
++    felie_la(&simb[i0..b], i0, a, b, v, k)
++}
++
++/// Ca `felie`, dar primește doar bucata șirului de care are nevoie: `bucata` = s[inceput … b−1],
++/// cu `inceput` = max(0, a − K). Așa felia nu cere tot șirul în memorie.
++pub fn felie_la(
++    bucata: &[u16],
++    inceput: usize,
++    a: usize,
++    b: usize,
++    v: u32,
++    k: usize,
++) -> Result<Vec<u8>, Eroare> {
++    verifica_simb(bucata, v, k)?;
++    if a > b || inceput != a.saturating_sub(k) || inceput + bucata.len() != b {
++        return Err(Eroare::Parametri);
++    }
++    let simb = bucata;
++    let (a, b) = (a - inceput, b - inceput);
++    let (a_glob, b_glob) = (a + inceput, b + inceput);
++    let mut corp: Vec<u8> = Vec::new();
++    let mut uni = alloc::vec![0u32; v as usize];
++    for &t in &simb[a..b] {
++        uni[t as usize] += 1;
++    }
++    for x in &uni {
++        corp.extend_from_slice(&x.to_le_bytes());
++    }
++    corp.resize(pad8(corp.len()), 0);
++    let mut nrec = [0u64; KMAX];
++    let mut p: Vec<u128> = Vec::new();
++    for ord in 1..=k {
++        perechi_nivel(simb, a, b, ord, &mut p);
++        let mut i = 0;
++        while i < p.len() {
++            let mut j = i + 1;
++            while j < p.len() && p[j] == p[i] {
++                j += 1;
++            }
++            corp.extend_from_slice(&((p[i] >> 16) as u64).to_le_bytes());
++            corp.extend_from_slice(&((p[i] & 0xffff) as u16).to_le_bytes());
++            corp.extend_from_slice(&[0, 0]);
++            corp.extend_from_slice(&((j - i) as u32).to_le_bytes());
++            nrec[ord - 1] += 1;
++            i = j;
++        }
++    }
++    let mut out = Vec::with_capacity(INCEPUT_FELIE + corp.len());
++    out.extend_from_slice(MAGIC_FELIE);
++    for x in [1u32, v, k as u32, 0] {
++        out.extend_from_slice(&x.to_le_bytes());
++    }
++    out.extend_from_slice(&(a_glob as u64).to_le_bytes());
++    out.extend_from_slice(&(b_glob as u64).to_le_bytes());
++    for x in &nrec {
++        out.extend_from_slice(&x.to_le_bytes());
++    }
++    debug_assert_eq!(out.len(), ANTET_FELIE);
++    out.extend_from_slice(&sha256(&corp));
++    out.extend_from_slice(&corp);
++    Ok(out)
++}
++
++/// De unde citește unirea o felie: octeți de la o poziție (un fișier pe disc, sau octeți în memorie).
++pub trait Sursa {
++    /// Umple `buf` cu octeții de la poziția `poz`.
++    fn citeste(&mut self, poz: u64, buf: &mut [u8]) -> Result<(), Eroare>;
++    /// Lungimea totală.
++    fn lungime(&mut self) -> u64;
++}
++
++impl Sursa for &[u8] {
++    fn citeste(&mut self, poz: u64, buf: &mut [u8]) -> Result<(), Eroare> {
++        let p = poz as usize;
++        if p.checked_add(buf.len()).map_or(true, |e| e > self.len()) {
++            return Err(Eroare::Lungime);
++        }
++        buf.copy_from_slice(&self[p..p + buf.len()]);
++        Ok(())
++    }
++    fn lungime(&mut self) -> u64 {
++        self.len() as u64
++    }
++}
++
++/// Câte înregistrări citește unirea deodată dintr-o felie (memoria: felii × BUC × 16 octeți).
++pub const BUC: usize = 4096;
++
++struct Cursor {
++    poz: u64,
++    ramase: u64,
++    buf: Vec<u8>,
++    i: usize,
++    n: usize,
++}
++
++impl Cursor {
++    fn cap<S: Sursa>(&mut self, s: &mut S) -> Result<Option<(u64, u16, u32)>, Eroare> {
++        if self.i == self.n {
++            if self.ramase == 0 {
++                return Ok(None);
++            }
++            let m = (self.ramase as usize).min(BUC);
++            self.buf.resize(m * REC, 0);
++            s.citeste(self.poz, &mut self.buf)?;
++            self.poz += (m * REC) as u64;
++            self.ramase -= m as u64;
++            self.i = 0;
++            self.n = m;
++        }
++        let o = self.i * REC;
++        let b = &self.buf;
++        if b[o + 10] != 0 || b[o + 11] != 0 {
++            return Err(Eroare::Structura);
++        }
++        Ok(Some((rd64(b, o), rd16(b, o + 8), rd32(b, o + 12))))
++    }
++}
++
++/// Unește feliile (date la rând) într-un fișier v2, cu tăierile cerute. Citește feliile de două ori
++/// (prima trecere numără, a doua scrie). Memoria folosită: fișierul rezultat + cheile păstrate ale
++/// nivelului de dinainte + câte un tampon mic pe felie (nu feliile întregi).
++/// Nu verifică SHA-256 al feliilor (ar cere citirea lor de două ori); verifică ordinea și antetele.
++pub fn uneste<S: Sursa>(felii: &mut [S], taieri: Taieri) -> Result<Vec<u8>, Eroare> {
++    if felii.is_empty() {
++        return Err(Eroare::Parametri);
++    }
++    let mut ante = Vec::new();
++    let (mut v, mut k, mut b_prec) = (0u32, 0usize, 0u64);
++    for (j, s) in felii.iter_mut().enumerate() {
++        let mut h = [0u8; ANTET_FELIE];
++        s.citeste(0, &mut h)?;
++        if &h[..8] != MAGIC_FELIE || rd32(&h, 8) != 1 || rd32(&h, 20) != 0 {
++            return Err(Eroare::Semnatura);
++        }
++        let (vv, kk) = (rd32(&h, 12), rd32(&h, 16) as usize);
++        if j == 0 {
++            v = vv;
++            k = kk;
++            if v == 0 || v > 65536 || k == 0 || k > KMAX {
++                return Err(Eroare::Structura);
++            }
++        } else if vv != v || kk != k {
++            return Err(Eroare::Structura);
++        }
++        let (a, b) = (rd64(&h, 24), rd64(&h, 32));
++        if a != b_prec || b < a {
++            return Err(Eroare::Structura);
++        }
++        b_prec = b;
++        let mut nrec = [0u64; KMAX];
++        let mut lung = (INCEPUT_FELIE + pad8(4 * v as usize)) as u64;
++        for o in 0..KMAX {
++            nrec[o] = rd64(&h, 40 + 8 * o);
++            if o >= k && nrec[o] != 0 {
++                return Err(Eroare::Structura);
++            }
++            lung += nrec[o] * REC as u64;
++        }
++        if lung != s.lungime() {
++            return Err(Eroare::Lungime);
++        }
++        ante.push(nrec);
++    }
++    // unigramele: suma feliilor
++    let mut uni = alloc::vec![0u32; v as usize];
++    let mut bu = alloc::vec![0u8; 4 * v as usize];
++    for s in felii.iter_mut() {
++        s.citeste(INCEPUT_FELIE as u64, &mut bu)?;
++        for y in 0..v as usize {
++            uni[y] = uni[y]
++                .checked_add(rd32(&bu, 4 * y))
++                .ok_or(Eroare::Parametri)?;
++        }
++    }
++    let n: u64 = uni.iter().map(|&x| x as u64).sum();
++    if n != b_prec {
++        return Err(Eroare::Structura);
++    }
++    let mut w = Scriitor::nou(v, k, taieri, uni)?;
++    let baza = (INCEPUT_FELIE + pad8(4 * v as usize)) as u64;
++    for trecere in 0..2 {
++        if trecere == 1 {
++            w.a_doua_trecere()?;
++        }
++        let mut inceput: Vec<u64> = alloc::vec![baza; felii.len()];
++        for ord in 1..=k {
++            w.incepe_nivel(ord)?;
++            let mut cur: Vec<Cursor> = Vec::new();
++            for j in 0..felii.len() {
++                cur.push(Cursor {
++                    poz: inceput[j],
++                    ramase: ante[j][ord - 1],
++                    buf: Vec::new(),
++                    i: 0,
++                    n: 0,
++                });
++                inceput[j] += ante[j][ord - 1] * REC as u64;
++            }
++            // grămada (heap) capetelor feliilor: cea mai mică pereche iese prima; cele egale se adună
++            let mut gr: BinaryHeap<Reverse<(u64, u16, usize, u32)>> = BinaryHeap::new();
++            for (j, c) in cur.iter_mut().enumerate() {
++                if let Some(x) = c.cap(&mut felii[j])? {
++                    gr.push(Reverse((x.0, x.1, j, x.2)));
++                }
++            }
++            while let Some(Reverse((rk, y, j0, c0))) = gr.pop() {
++                let m = (rk, y);
++                let mut s: u64 = c0 as u64;
++                let mut j = j0;
++                loop {
++                    cur[j].i += 1;
++                    if let Some(u) = cur[j].cap(&mut felii[j])? {
++                        if (u.0, u.1) <= m {
++                            return Err(Eroare::Structura);
++                        }
++                        gr.push(Reverse((u.0, u.1, j, u.2)));
++                    }
++                    match gr.peek() {
++                        Some(Reverse((r2, y2, j2, c2))) if (*r2, *y2) == m => {
++                            s += *c2 as u64;
++                            j = *j2;
++                            gr.pop();
++                        }
++                        _ => break,
++                    }
++                }
++                if s > u32::MAX as u64 {
++                    return Err(Eroare::Parametri);
++                }
++                w.pune(m.0, m.1, s as u32)?;
++            }
++        }
++    }
++    w.termina()
++}
++
++#[derive(Clone, Copy, Default, Debug)]
++struct Nivel2 {
++    nctx: usize,
++    sim: usize,
++    start: usize,
++    tot: usize,
++    fii: usize,
++    urm: usize,
++    cnt: usize,
++}
++
++/// Tabelul v2 deschis peste octeții fișierului (fără copiere).
++#[derive(Clone, Copy, Debug)]
++pub struct Tabel2<'a> {
++    d: &'a [u8],
++    v: usize,
++    k: usize,
++    n: u64,
++    trepte: bool,
++    taieri: Taieri,
++    niv: [Nivel2; KMAX],
++}
++
++impl<'a> Tabel2<'a> {
++    /// Deschide fișierul v2 și îi verifică structura (fără SHA-256; pentru ea: `deschide_verificat`).
++    pub fn deschide(d: &'a [u8]) -> Result<Self, Eroare> {
++        if d.len() < INCEPUT2 || &d[..8] != MAGIC2 || rd32(d, 8) != VERSIUNE2 {
++            return Err(Eroare::Semnatura);
++        }
++        let v = rd32(d, 12) as usize;
++        let k = rd32(d, 16) as usize;
++        let st = rd32(d, 20);
++        let primele = rd32(d, 24);
++        let n = rd64(d, 32);
++        if v == 0
++            || v > 65536
++            || k == 0
++            || k > KMAX
++            || rd32(d, 28) != 0
++            || (st & !31) != 0
++            || (st & 7) > KMAX as u32
++        {
++            return Err(Eroare::Structura);
++        }
++        let taieri = Taieri {
++            singur_de_la: st & 7,
++            primele,
++            trepte: st & 8 != 0,
++            masa: st & 16 != 0,
++        };
++        let mut niv = [Nivel2::default(); KMAX];
++        let mut p = INCEPUT2 + pad8(4 * v);
++        for ord in 0..KMAX {
++            let nc = rd64(d, 40 + 8 * ord);
++            let np = rd64(d, 72 + 8 * ord);
++            if ord >= k {
++                if nc != 0 || np != 0 {
++                    return Err(Eroare::Structura);
++                }
++                continue;
++            }
++            if nc > u32::MAX as u64 || np > u32::MAX as u64 || nc > np {
++                return Err(Eroare::Structura);
++            }
++            let (nc, np) = (nc as usize, np as usize);
++            let l = &mut niv[ord];
++            l.nctx = nc;
++            l.sim = p;
++            p += pad8(2 * nc);
++            l.start = p;
++            p += pad8(4 * (nc + 1));
++            l.tot = p;
++            p += pad8(4 * nc);
++            if ord + 1 < k {
++                l.fii = p;
++                p += pad8(4 * (nc + 1));
++            }
++            l.urm = p;
++            p += pad8(2 * np);
++            l.cnt = p;
++            p += pad8(if taieri.trepte { np } else { 4 * np });
++            if p > d.len() {
++                return Err(Eroare::Lungime);
++            }
++        }
++        if p != d.len() {
++            return Err(Eroare::Lungime);
++        }
++        let t = Tabel2 {
++            d,
++            v,
++            k,
++            n,
++            trepte: taieri.trepte,
++            taieri,
++            niv,
++        };
++        t.verifica_structura()?;
++        Ok(t)
++    }
++
++    /// Ca `deschide`, plus verificarea sumei SHA-256 a conținutului.
++    pub fn deschide_verificat(d: &'a [u8]) -> Result<Self, Eroare> {
++        let t = Self::deschide(d)?;
++        if sha256(&d[INCEPUT2..]) != d[ANTET2..INCEPUT2] {
++            return Err(Eroare::Sha);
++        }
++        Ok(t)
++    }
++
++    fn verifica_structura(&self) -> Result<(), Eroare> {
++        let d = self.d;
++        let mut s: u64 = 0;
++        for y in 0..self.v {
++            s += rd32(d, INCEPUT2 + 4 * y) as u64;
++        }
++        if s != self.n {
++            return Err(Eroare::Structura);
++        }
++        for ord in 0..self.k {
++            let l = &self.niv[ord];
++            let np = rd64(d, 72 + 8 * ord) as usize;
++            if rd32(d, l.start) != 0 || rd32(d, l.start + 4 * l.nctx) as usize != np {
++                return Err(Eroare::Structura);
++            }
++            // simbolurile contextelor: < V și strict crescătoare între copiii aceluiași părinte
++            if ord == 0 {
++                for j in 0..l.nctx {
++                    let x = rd16(d, l.sim + 2 * j) as usize;
++                    if x >= self.v || (j > 0 && x <= rd16(d, l.sim + 2 * (j - 1)) as usize) {
++                        return Err(Eroare::Structura);
++                    }
++                }
++            } else {
++                let pl = &self.niv[ord - 1];
++                if rd32(d, pl.fii) != 0 || rd32(d, pl.fii + 4 * pl.nctx) as usize != l.nctx {
++                    return Err(Eroare::Structura);
++                }
++                for j in 0..pl.nctx {
++                    let (a, b) = (
++                        rd32(d, pl.fii + 4 * j) as usize,
++                        rd32(d, pl.fii + 4 * j + 4) as usize,
++                    );
++                    if a > b || b > l.nctx {
++                        return Err(Eroare::Structura);
++                    }
++                    for i in a..b {
++                        let x = rd16(d, l.sim + 2 * i) as usize;
++                        if x >= self.v || (i > a && x <= rd16(d, l.sim + 2 * (i - 1)) as usize) {
++                            return Err(Eroare::Structura);
++                        }
++                    }
++                }
++            }
++            for j in 0..l.nctx {
++                let (a, b) = (
++                    rd32(d, l.start + 4 * j) as usize,
++                    rd32(d, l.start + 4 * j + 4) as usize,
++                );
++                if a >= b || b > np {
++                    return Err(Eroare::Structura);
++                }
++                if self.taieri.primele > 0 && b - a > self.taieri.primele as usize {
++                    return Err(Eroare::Structura);
++                }
++                let mut t: u64 = 0;
++                for i in a..b {
++                    let y = rd16(d, l.urm + 2 * i) as usize;
++                    if y >= self.v || (i > a && y <= rd16(d, l.urm + 2 * (i - 1)) as usize) {
++                        return Err(Eroare::Structura);
++                    }
++                    let c = self.cnt_la(l, i);
++                    if c == 0 {
++                        return Err(Eroare::Structura);
++                    }
++                    t += c as u64;
++                }
++                let tt = rd32(d, l.tot + 4 * j) as u64;
++                // fără `masa`: totalul = suma; cu `masa`: suma ≤ totalul, egal dacă nu s-a tăiat nimic
++                let taiat_posibil = self.taieri.primele > 0 && b - a == self.taieri.primele as usize;
++                if self.taieri.masa && taiat_posibil {
++                    if t > tt {
++                        return Err(Eroare::Structura);
++                    }
++                } else if t != tt {
++                    return Err(Eroare::Structura);
++                }
++            }
++        }
++        Ok(())
++    }
++
++    #[inline]
++    fn cnt_la(&self, l: &Nivel2, i: usize) -> u32 {
++        if self.trepte {
++            TREPTE[self.d[l.cnt + i] as usize]
++        } else {
++            rd32(self.d, l.cnt + 4 * i)
++        }
++    }
++
++    /// Mărimea vocabularului.
++    pub fn v(&self) -> usize {
++        self.v
++    }
++    /// Cel mai lung context.
++    pub fn k(&self) -> usize {
++        self.k
++    }
++    /// Câte simboluri au fost numărate.
++    pub fn n(&self) -> u64 {
++        self.n
++    }
++    /// Tăierile cu care a fost făcut.
++    pub fn taieri(&self) -> Taieri {
++        self.taieri
++    }
++    /// Câte contexte și câte perechi are nivelul `ord` (1 … K).
++    pub fn marime_nivel(&self, ord: usize) -> (u64, u64) {
++        (
++            rd64(self.d, 40 + 8 * (ord - 1)),
++            rd64(self.d, 72 + 8 * (ord - 1)),
++        )
++    }
++
++    /// Caută copilul cu simbolul `x` între copiii a … b−1 de la nivelul `ord` (0-bazat).
++    #[inline]
++    fn copil(&self, ord: usize, a: usize, b: usize, x: u16) -> Option<usize> {
++        let l = &self.niv[ord];
++        let (mut lo, mut hi) = (a, b);
++        while lo < hi {
++            let m = (lo + hi) / 2;
++            let s = rd16(self.d, l.sim + 2 * m);
++            if s < x {
++                lo = m + 1;
++            } else if s > x {
++                hi = m;
++            } else {
++                return Some(m);
++            }
++        }
++        None
++    }
++
++    /// Mergând în arbore: indicii contextelor de lungime 1, 2, … găsite pentru ultimele simboluri din `ctx`.
++    /// Întoarce câte s-au găsit; `idx[o]` = indicele la nivelul o (0-bazat).
++    #[inline]
++    fn drum(&self, ctx: &[u16], idx: &mut [usize; KMAX]) -> usize {
++        let mut a = 0usize;
++        let mut b = self.niv[0].nctx;
++        let mut g = 0;
++        for ord in 0..self.k {
++            if ctx.len() < ord + 1 {
++                break;
++            }
++            match self.copil(ord, a, b, ctx[ctx.len() - 1 - ord]) {
++                None => break,
++                Some(j) => {
++                    idx[ord] = j;
++                    g = ord + 1;
++                    if ord + 1 < self.k {
++                        let l = &self.niv[ord];
++                        a = rd32(self.d, l.fii + 4 * j) as usize;
++                        b = rd32(self.d, l.fii + 4 * j + 4) as usize;
++                    }
++                }
++            }
++        }
++        g
++    }
++
++    /// Lungimea celui mai lung context găsit (0 … K).
++    pub fn lungime(&self, ctx: &[u16]) -> usize {
++        let mut idx = [0usize; KMAX];
++        self.drum(ctx, &mut idx)
++    }
++
++    /// SIM-G2 („frâna de recitare”): dacă contextul format din ultimele `k` simboluri din `ctx` e în tabel
++    /// și are o singură urmare păstrată, întoarce acea urmare; altfel `None`. Nu schimbă formatul.
++    pub fn urmare_unica(&self, ctx: &[u16], k: usize) -> Option<u16> {
++        if k == 0 || k > self.k || ctx.len() < k {
++            return None;
++        }
++        let mut idx = [0usize; KMAX];
++        let g = self.drum(&ctx[ctx.len() - k..], &mut idx);
++        if g < k {
++            return None;
++        }
++        let l = &self.niv[k - 1];
++        let j = idx[k - 1];
++        let a = rd32(self.d, l.start + 4 * j) as usize;
++        let b = rd32(self.d, l.start + 4 * j + 4) as usize;
++        if b == a + 1 {
++            Some(rd16(self.d, l.urm + 2 * a))
++        } else {
++            None
++        }
++    }
++
++    #[inline]
++    fn numar(&self, ord: usize, j: usize, y: u16) -> (u32, u32) {
++        let l = &self.niv[ord];
++        let a = rd32(self.d, l.start + 4 * j) as usize;
++        let b = rd32(self.d, l.start + 4 * j + 4) as usize;
++        let t = rd32(self.d, l.tot + 4 * j);
++        let (mut lo, mut hi) = (a, b);
++        while lo < hi {
++            let m = (lo + hi) / 2;
++            let x = rd16(self.d, l.urm + 2 * m);
++            if x < y {
++                lo = m + 1;
++            } else if x > y {
++                hi = m;
++            } else {
++                return (self.cnt_la(l, m), t);
++            }
++        }
++        (0, t)
++    }
++
++    /// p(y | ultimele cel mult K simboluri din `ctx`): aceeași formulă ca v1 (`Tabel::prob`), cu
++    /// numărătorile păstrate (după tăieri) și totalul = suma lor. Cu `masa`: totalul de dinaintea tăierii,
++    /// iar diferența r = total − suma păstrată se adaugă la α: p = (c + (α + r)·p_scurt) / (total + α).
++    pub fn prob(&self, ctx: &[u16], y: u16, alfa: f64) -> f64 {
++        let mut idx = [0usize; KMAX];
++        let g = self.drum(ctx, &mut idx);
++        let mut p = 1.0 / self.v as f64;
++        p = (rd32(self.d, INCEPUT2 + 4 * y as usize) as f64 + alfa * p) / (self.n as f64 + alfa);
++        for ord in 0..g {
++            let (c, t) = self.numar(ord, idx[ord], y);
++            if self.taieri.masa {
++                let r = (t as u64 - self.suma_pastrata(ord, idx[ord])) as f64;
++                p = (c as f64 + (alfa + r) * p) / (t as f64 + alfa);
++            } else {
++                p = (c as f64 + alfa * p) / (t as f64 + alfa);
++            }
++        }
++        p
++    }
++
++    /// Suma numărătorilor păstrate ale contextului `j` de lungime `ord + 1` (cel mult `primele` urmări).
++    fn suma_pastrata(&self, ord: usize, j: usize) -> u64 {
++        let l = &self.niv[ord];
++        let a = rd32(self.d, l.start + 4 * j) as usize;
++        let b = rd32(self.d, l.start + 4 * j + 4) as usize;
++        (a..b).map(|i| self.cnt_la(l, i) as u64).sum()
++    }
++
++    /// Toată distribuția (V numere); fiecare `out[y]` e identic la bit cu `prob(ctx, y, alfa)`.
++    pub fn distributie(&self, ctx: &[u16], alfa: f64, out: &mut [f64]) {
++        assert_eq!(out.len(), self.v);
++        let d = self.d;
++        let mut idx = [0usize; KMAX];
++        let g = self.drum(ctx, &mut idx);
++        let p0 = 1.0 / self.v as f64;
++        let nn = self.n as f64 + alfa;
++        for (y, o) in out.iter_mut().enumerate() {
++            *o = (rd32(d, INCEPUT2 + 4 * y) as f64 + alfa * p0) / nn;
++        }
++        for ord in 0..g {
++            let l = &self.niv[ord];
++            let j = idx[ord];
++            let a = rd32(d, l.start + 4 * j) as usize;
++            let b = rd32(d, l.start + 4 * j + 4) as usize;
++            let t = rd32(d, l.tot + 4 * j);
++            let tt = t as f64 + alfa;
++            // cu `masa`, masa urmărilor tăiate (t − suma păstrată) se adaugă la α: merge la coborâre
++            let aa = if self.taieri.masa {
++                alfa + (t as u64 - self.suma_pastrata(ord, j)) as f64
++            } else {
++                alfa
++            };
++            let mut ui = a;
++            let mut uy = if a < b {
++                rd16(d, l.urm + 2 * a) as usize
++            } else {
++                usize::MAX
++            };
++            for (y, o) in out.iter_mut().enumerate() {
++                if y == uy {
++                    let c = self.cnt_la(l, ui) as f64;
++                    *o = (c + aa * *o) / tt;
++                    ui += 1;
++                    uy = if ui < b {
++                        rd16(d, l.urm + 2 * ui) as usize
++                    } else {
++                        usize::MAX
++                    };
++                } else {
++                    *o = (aa * *o) / tt;
++                }
++            }
++        }
++    }
++}
+diff --git a/user/src/bin/kronos.rs b/user/src/bin/kronos.rs
+index e1fcf0d3..1321b882 100644
+--- a/user/src/bin/kronos.rs
++++ b/user/src/bin/kronos.rs
+@@ -33,6 +33,10 @@
+ //! once a second, P6-39).
+ //! `--repetitie <p>` (P6-29, optional, off by default): divides (or multiplies, when negative) the logit of every token
+ //! already in the text by p > 1 before the greedy choice; without it the result is the plain greedy one.
++//! `--memoria <tabel>` (Echipa 25, PREPARED, NOT BOUND, off by default): the counting table of e25-memoria (`numarari`,
++//! MEMNUMv1 / v2, `src/kronos_memoria.rs`) mixed into the greedy choice, `--memoria-lambda <l>` (0..1, default 0.4) and
++//! `--memoria-alfa <a>` (> 0, default 4); only with the plain continuation (not with exams, notes, --gpu or a conversation).
++//! Without it nothing of it runs: the same tokens as before, bit for bit.
+ //! The shell splits on spaces, so the words of the text are joined back with one space (surrounding `"` removed).
+ //! The tokenizer is the one inside the model file (`tokenizer.bpe`, `src/bpe.rs`, P6-27b). Generation stops at a
+ //! special token (`<|endoftext|>`), at `--n` tokens or at the end of the context.
+@@ -90,6 +94,8 @@ mod kgr;
+ mod ec1_date;
+ #[path = "../ec1.rs"]
+ mod ec1;
++#[path = "../kronos_memoria.rs"]
++mod kronos_memoria;
+ 
+ use bpe::Tokenizer;
+ use jscan::Scan;
+@@ -432,6 +438,11 @@ struct Opts {
+     /// P6-TUF-65: `--rezuma <cale>` (in the terminal) or `--rezuma=<cale>` (one argument: the window, as the editor and
+     /// the PDF reader start it): the summary of a document.
+     summarize: Option<String>,
++    /// `--memoria <tabel>` (Echipa 25, prepared, off by default): the counting table mixed into the greedy choice, with
++    /// its lambda and alpha (`--memoria-lambda`, `--memoria-alfa`; None = not given).
++    memory: Option<String>,
++    memory_lambda: Option<f64>,
++    memory_alpha: Option<f64>,
+ }
+ 
+ impl Opts {
+@@ -496,6 +507,9 @@ fn parse_args() -> Result<Opts, String> {
+         ec1_dir: None,
+         ec1_report: None,
+         summarize: None,
++        memory: None,
++        memory_lambda: None,
++        memory_alpha: None,
+     };
+     let mut args = cyber_user::args().skip(1);
+     while let Some(a) = args.next() {
+@@ -566,6 +580,21 @@ fn parse_args() -> Result<Opts, String> {
+                 }
+                 o.penalty = (p > 1.0).then_some(p);
+             }
++            "--memoria" => o.memory = Some(val()?.into()),
++            "--memoria-lambda" => {
++                let l: f64 = val()?.parse().map_err(|_| String::from("--memoria-lambda cere un numar (de ex. 0.4)"))?;
++                if !(0.0..=1.0).contains(&l) {
++                    return Err("--memoria-lambda cere un numar intre 0 si 1".into());
++                }
++                o.memory_lambda = Some(l);
++            }
++            "--memoria-alfa" => {
++                let a: f64 = val()?.parse().map_err(|_| String::from("--memoria-alfa cere un numar (de ex. 4)"))?;
++                if !(a > 0.0 && a < 1e9) {
++                    return Err("--memoria-alfa cere un numar mai mare decat 0".into());
++                }
++                o.memory_alpha = Some(a);
++            }
+             "--vectori" => {
+                 let j = val()?;
+                 o.vectors = Some((j.into(), val()?.into()));
+@@ -590,6 +619,14 @@ fn parse_args() -> Result<Opts, String> {
+             }
+         }
+     }
++    if o.memory.is_none() && (o.memory_lambda.is_some() || o.memory_alpha.is_some()) {
++        return Err("--memoria-lambda si --memoria-alfa merg doar cu --memoria <tabel>".into());
++    }
++    if o.memory.is_some()
++        && (o.has_exam() || o.notes_dir.is_some() || o.ec1_dir.is_some() || o.chat || o.window || o.gpu.is_some() || o.summarize.is_some() || o.vectors.is_some() || o.control || o.encode_only || o.pool_test.is_some() || o.reference.is_some())
++    {
++        return Err("--memoria merge doar la continuarea simpla a unui text: fara examene, note, --gpu, --conversatie, --rezuma, --vectori, --control sau --codeaza".into());
++    }
+     if o.ec1_report.is_some() && o.ec1_dir.is_none() {
+         return Err("--iesire merge doar cu --note-ec1".into());
+     }
+@@ -2657,6 +2694,25 @@ fn run(held: &mut Held) -> i64 {
+         }
+     };
+     let t2 = now_ms();
++    // `--memoria` (prepared, off by default): opened here, after the model, so its vocabulary can be checked.
++    let mut memory = None;
++    if let Some(path) = &o.memory {
++        let opened = read_all(path).and_then(|d| kronos_memoria::Memory::open(d, logits.len(), o.memory_lambda.unwrap_or(0.4), o.memory_alpha.unwrap_or(4.0)));
++        match opened {
++            Ok(mem) => {
++                let (format, k, counted) = mem.about();
++                println!(
++                    "kronos: memoria PORNITA (--memoria, pregatita, nelegata): {} ({}, K {}, {} simboluri numarate, suma verificata); lambda {}, alfa {}",
++                    path, format, k, counted, mem.lambda, mem.alpha
++                );
++                memory = Some(mem);
++            }
++            Err(e) => {
++                println!("kronos: --memoria {}: REFUZAT: {}", path, e);
++                return 2;
++            }
++        }
++    }
+     // The profile counts only the generated tokens (the given text runs as one batch, timed above).
+     kgr::prof::reset();
+     let (mut c_screen, mut c_pick, c_start) = (0u64, 0u64, kgr::prof::now());
+@@ -2674,7 +2730,10 @@ fn run(held: &mut Held) -> i64 {
+         if let Some(p) = o.penalty {
+             penalize(&mut logits, &seen, p);
+         }
+-        let next = kgr::argmax(&logits);
++        let next = match memory.as_mut() {
++            None => kgr::argmax(&logits),
++            Some(mem) => mem.pick(&logits, &seen),
++        };
+         let c1 = kgr::prof::now();
+         c_pick += c1 - c0;
+         if let Some(t) = &tok {
+@@ -2744,6 +2803,9 @@ fn run(held: &mut Held) -> i64 {
+     if let Some(p) = o.penalty {
+         println!("kronos: penalizarea repetitiilor {} (fara --repetitie: alegerea greedy simpla)", p);
+     }
++    if let Some(mem) = &memory {
++        println!("kronos: memoria: {} din {} simboluri alese altfel decat greedy-ul modelului (lambda {})", mem.changed, mem.steps, mem.lambda);
++    }
+     let gen_ms = (t3 - t2).max(1);
+     println!(
+         "kronos: textul dat ({} simboluri) in {} ms; {} simboluri noi in {} ms = {}.{} simboluri/s",
+diff --git a/user/src/kronos_memoria.rs b/user/src/kronos_memoria.rs
+new file mode 100644
+index 00000000..671f0782
+--- /dev/null
++++ b/user/src/kronos_memoria.rs
+@@ -0,0 +1,106 @@
++//! `kronos --memoria <tabel>` (Echipa 25, e25-memoria; PREPARED, NOT BOUND: off unless the flag is given). The counting
++//! table "which token comes next" of the crate `numarari` (user/numarari, formats `MEMNUMv1` / `MEMNUMv2`), mixed into the
++//! greedy choice: p(y) = (1 - lambda) * softmax(logits)(y) + lambda * p_table(y | the last K tokens), then the largest p
++//! (the first one on a tie). Without the flag nothing here runs and the generation is the old one, bit for bit.
++//! The table's own rules (smoothing alpha, backing off to a shorter context) are the crate's; nothing re-written here.
++//! e25-memoria's measure on a small model (SIM-G): with greedy choice the table makes the model recite its training
++//! text; that is why it stays off and why every run with it says so on the screen.
++
++use alloc::string::String;
++use alloc::vec::Vec;
++
++use numarari::{Tabel, Tabel2};
++
++#[path = "mate.rs"]
++#[allow(dead_code)]
++mod mate;
++
++enum Table<'a> {
++    V1(Tabel<'a>),
++    V2(Tabel2<'a>),
++}
++
++/// An open table and the numbers of one run.
++pub struct Memory<'a> {
++    table: Table<'a>,
++    pub lambda: f64,
++    pub alpha: f64,
++    model: Vec<f64>,
++    counted: Vec<f64>,
++    /// Tokens chosen, and how many of them differ from the model's own greedy choice.
++    pub steps: u64,
++    pub changed: u64,
++}
++
++fn why(e: numarari::Eroare) -> &'static str {
++    match e {
++        numarari::Eroare::Parametri => "parametri gresiti",
++        numarari::Eroare::Semnatura => "nu e un tabel MEMNUMv1 / MEMNUMv2 (sau are un steag necunoscut)",
++        numarari::Eroare::Lungime => "lungimea nu e cea din antet",
++        numarari::Eroare::Structura => "structura stricata",
++        numarari::Eroare::Sha => "suma SHA-256 din antet nu se potriveste",
++    }
++}
++
++impl<'a> Memory<'a> {
++    /// Opens the table in `d` (the whole file), checked at its SHA-256 and its structure; its vocabulary must be the model's.
++    pub fn open(d: &'a [u8], vocab: usize, lambda: f64, alpha: f64) -> Result<Memory<'a>, String> {
++        let table = match d.get(..8) {
++            Some(b"MEMNUMv1") => Table::V1(Tabel::deschide_verificat(d).map_err(|e| String::from(why(e)))?),
++            Some(b"MEMNUMv2") => Table::V2(Tabel2::deschide_verificat(d).map_err(|e| String::from(why(e)))?),
++            _ => return Err(String::from(why(numarari::Eroare::Semnatura))),
++        };
++        let v = match &table {
++            Table::V1(t) => t.v(),
++            Table::V2(t) => t.v(),
++        };
++        if v != vocab {
++            return Err(alloc::format!("tabelul are vocabularul {}, modelul {}", v, vocab));
++        }
++        Ok(Memory { table, lambda, alpha, model: alloc::vec![0.0; vocab], counted: alloc::vec![0.0; vocab], steps: 0, changed: 0 })
++    }
++
++    /// (format, K, tokens counted)
++    pub fn about(&self) -> (&'static str, usize, u64) {
++        match &self.table {
++            Table::V1(t) => ("MEMNUMv1", t.k(), t.n()),
++            Table::V2(t) => ("MEMNUMv2", t.k(), t.n()),
++        }
++    }
++
++    /// The next token: the largest mixed probability, after the text so far (`seen`, the given text and what came).
++    pub fn pick(&mut self, logits: &[f32], seen: &[u32]) -> u32 {
++        // softmax in f64: e^(l - max) / sum, the sum in the order of the tokens
++        let top = logits.iter().fold(f32::NEG_INFINITY, |a, &x| if x > a { x } else { a }) as f64;
++        let mut sum = 0.0;
++        for (p, &l) in self.model.iter_mut().zip(logits) {
++            *p = mate::exp(l as f64 - top);
++            sum += *p;
++        }
++        for p in self.model.iter_mut() {
++            *p /= sum;
++        }
++        let k = match &self.table {
++            Table::V1(t) => t.k(),
++            Table::V2(t) => t.k(),
++        };
++        let ctx: Vec<u16> = seen[seen.len().saturating_sub(k)..].iter().map(|&x| x as u16).collect();
++        match &self.table {
++            Table::V1(t) => t.distributie(&ctx, self.alpha, &mut self.counted),
++            Table::V2(t) => t.distributie(&ctx, self.alpha, &mut self.counted),
++        }
++        let mut best = 0;
++        let mut best_p = f64::NEG_INFINITY;
++        for (y, (&pm, &pt)) in self.model.iter().zip(&self.counted).enumerate() {
++            let p = numarari::amesteca(pm, pt, self.lambda);
++            if p > best_p {
++                best = y;
++                best_p = p;
++            }
++        }
++        let own = logits.iter().enumerate().fold(0, |b, (i, &x)| if x > logits[b] { i } else { b });
++        self.steps += 1;
++        self.changed += (own != best) as u64;
++        best as u32
++    }
++}

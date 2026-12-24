@@ -1,1 +1,1 @@
-ocupat · început 2026-12-24 14:56 · reînnoit 2026-12-24 15:32 · sarcina: runda nouă (4) numarari + --memoria pregătit (3 predat) · estimat gata: 17:15
+liber · terminat 2026-12-24 15:58 · următorul pas: aștept centrul (runda de la 13:32 gata; memoria pregătită, nelegată)
