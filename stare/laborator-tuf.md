@@ -3,7 +3,7 @@
 **Actualizat:** 2026-12-24 07:20 (ora României) · **de:** sesiunea Laborator TUF — **L4 gata** (`wip/tuf-pptx-edit` `83c0c43`, QEMU `diapozitive` 29 + `diapozitive-editare` 19 verificări, de unit de OS); **Telecomanda, pagina nouă**: probată în QEMU cu OS-ul de azi, Chromium + Firefox, reluarea singură (M-31 b); **L7** pasul 3 cu 1.9 (87 de grupuri, 65 la fel); **L6** Z2-1 pe `wip/tuf-z2-1` (`9ada706`); L1–L3 gata.
 
 ## Acum
-- **Bancul (Adrian 23:42, ordinele M-22 / M-23 / M-24):** „performanță”, 6 locuri, candidatul alături de banc. O singură pază, pe baterie (`paza-banc.py`): modul de supraviețuire se pornește sub 98 % sau după 60 s fără priză; trecerile scurte se numără în `~/laborator-ci/paza-baterie.log` (4 până la 02:35). Frâna de urgență e la 98 °C. Piedica de somn e pusă.
+- **Bancul (Adrian 07:09 „5 locuri”, nota centrului 07:10):** 5 locuri; de la 09:37 „putere mică” fixată (un procent pierdut, 96 → 95 %), până hotărăște Adrian. O singură pază, pe baterie (`paza-banc.py`): supraviețuire la 1 % pierdut sau 60 s fără priză; podeaua 90 %; trecerile scurte în `~/laborator-ci/paza-baterie.log`. Citiri pe oră la :43 (`citiri-zi.py`). Frâna de urgență la 98 °C.
 - **Bucla #97** sare acum ramurile `wip/*` unite în `main` sau neatinse de 2 zile (`ci/alege-ramura.sh`): pe 20 dec pierdea câte 2 h 20 min pe ramuri vechi de e-mail.
 - **C-203:** băncile 3.4 / 3.5 unite în `main` (stick, SATA, NVMe, 126 MiB, `--kingston`: trec). `cand-766c` publicat după un HTTP 408; `candidat-ceas.sh` reia singur încărcarea.
 - **E-mailul** e unit în `main` complet (până la agrafa din listă, P6-TUF-115 + P6-547); **oprit până după mutare** (C-203).
