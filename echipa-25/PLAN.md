@@ -19,7 +19,7 @@
 
 ## Cum dirijează centrul
 1. La fiecare tură: `centru/unelte/control` (vede stările, blocajele „Aștept centrul:” și sesiunile căzute). Răspunsurile se scriu ca **notă la sfârșitul `SARCINA.md`** a sesiunii.
-2. Verificări mari: 24 dec dimineața și seara (ce e predat, ce bate pasul pe loc → se oprește), **25 dec 09:00 închiderea**.
+2. Verificări mari: 24 dec dimineața și seara (ce e predat, ce bate pasul pe loc → se oprește), închiderea **luni 28 dec ~19:30** (valul 2).
 3. La închidere: sesiunile echipei oprite; orarul vechi pus la loc; fiecare predare citită și trecută la cine o preia (comandă nouă sau notă); un raport scurt pentru Adrian: ce a ieșit, ce intră în plan, ce se aruncă.
 4. Nimic din echipă nu ajunge pe placă sau în depozitele proiectelor fără drumul obișnuit (sesiunea proiectului, bancul TUF, „da”-ul lui Adrian unde se cere).
 
@@ -58,3 +58,9 @@
 **Orare schimbate azi:** toate sesiunile echipei rulează 23–28 dec; Kronos supraveghetor din oră în oră la :15 (înainte: 02:15, 05:15, … din 3 în 3 ore); Suita → OS din oră în oră la :47. **La închidere (luni 28 dec 20:00):** sesiunile echipei oprite; Kronos înapoi la `15 2,5,8,11,14,17,20,23 * * *`; Navigator `17 */3`, Cyber-GPU `5 */2`, Examene `23 */2`, Suita `47 */4`; `telecomanda` rărită la 2 ore; `echipa-25/INCHIDERE.md`.
 
 **ID-urile valului 2 (create 24 dec 07:29–07:37; minutul, din oră în oră, 24–28 dec; Opus):** `e25-integrator` `trig_0187HKLbo7twyFfoEENAaxoy` (:55) · `e25-memoria` `trig_01NVu7LSL4ZR1gziwAqDVXjc` (:20) · `e25-sim-c` `trig_01PwAhP53f7SRaMSUf3FY7Ub` (:29) · `e25-sim-d` `trig_01X7tvTjnpTattMr9heiU5sz` (:45). Cele 8 vechi: orarul mutat la 23–28 dec și data închiderii din ordinul lor schimbată la 28 dec 20:00 (24 dec 07:38–07:43). Kronos supraveghetor: `15 * * * *` (din 07:43); Suita → OS: `47 * * * *`. Sesiunea `telecomanda` (`trig_01KeJzmcjtXW9fdABHFytynV`, :34) nu ține de echipă și nu se închide.
+
+## Verificarea mare, 24 dec 09:00 (centrul)
+- **Toate cele 12 sesiuni lucrează**; niciuna n-a stat 12 ore fără pas, niciuna n-a scris în afara dosarului ei (doar `echipa-25/<id>/`, `stare/`, `in-lucru/`, `jurnal/` proprii). Scrieri în 16 ore: sim-a 85, sim-b 84, cercetaș 70, pachete 35, revizie-hub 19, note 19, revizie-os 14, revizie-motor 11, sim-d 10, sim-c 5, integrator 3, memoria 2. Niciun fișier nou peste 1 MB; hub-ul: 254 MiB în Git.
+- **Predat și verificat de centru de aseară:** SIM-2b, SIM-6, SIM-6b, SIM-6c, SIM-R, SIM-5 (v2), SIM-N, proba D (toate în PROBE-1); `desface_examene` și `noteaza` în Rust (note); pachetul + lanțul W2 + `wiki_nou` (pachete); `DRUMUL-B.md`, `NOAPTEA-MA.md` (revizie-motor); `RUNDA-4.md` + `reparatii-4/` (revizie-os); curățenia hub-ului, părțile 1–3 aplicate (revizie-hub); legarea notelor EC-1 (integrator, `git apply --check` OK); tabelul de numărări în Rust (memoria, 5 teste din 5).
+- **În lucru acum:** D2 (cercetaș), SIM-7 (sim-b), SIM-R2 + SIM-Z (sim-a), SIM-L / SIM-E (sim-c), SIM-D (sim-d), SIM-M1 (memoria), legarea Telecomenzii (integrator), `LEGARE-R4` (note), wikitext / bz2 / XML în Rust (pachete), rundele a cincea (cele trei revizii). Nicio sesiune oprită.
+- Următoarea verificare mare: diseară ~20:00.
