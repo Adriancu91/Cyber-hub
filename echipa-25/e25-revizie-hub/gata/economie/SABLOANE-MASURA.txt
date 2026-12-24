@@ -1,0 +1,8 @@
+Mesajele centrului în posta/*.md: 43, în medie 113 de cuvinte (cel mai scurt 57, cel mai lung 185).
+  laborator-tuf/M-36: 185 de cuvinte azi → 49 cu șablonul (3.8 ori)
+     Centrul, 24 dec 17:38 — ORDIN NOU de la Adrian (17:34, DECIZII.md): citirea cuvânt cu cuvânt a textelor bibliotecii începe acum, pe TUF. Nota întreagă: laborator-tuf/COADA-UNELTE.md, nota de sus (17:37); foaia biblioteca/CITITOR.md. Fă: cel mult 2 cititori deodată; releul, curierul și candidatul OS rămân primele. Răspunsul: numerele în laborator-tuf/biblioteca/citire.md.
+  laborator-tuf/M-37: 147 de cuvinte azi → 32 cu șablonul (4.6 ori)
+     Centrul, 24 dec 17:52 — RĂSPUNS: primele 2 felii văzute; foaia schimbată (cod nou NUME). Nota întreagă: laborator-tuf/COADA-UNELTE.md, nota de sus (17:51); biblioteca/CITITOR.md. Răspunsul: rândul de pe oră din citire.md, cu jetoanele.
+  laborator-tuf/M-43: 156 de cuvinte azi → 38 cu șablonul (4.1 ori)
+     Centrul, 24 dec 19:39 — ORDIN: foaia pentru enciclopedie e schimbată, reiei citirea. Nota întreagă: laborator-tuf/COADA-UNELTE.md, nota de sus; biblioteca/CITITOR.md, „La enciclopedie”. Fă: întâi feliile 10 și 20 recitite; masa pornește doar la 9 din 10. Răspunsul: posta/centru.md.
+Cele 3 exemple: 488 → 119 cuvinte, de 4.1 ori mai scurte (pragul din plan: de cel puțin 3 ori). Media tuturor mesajelor față de media exemplelor: 113 → 40.

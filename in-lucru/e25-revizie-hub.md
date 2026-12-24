@@ -1,1 +1,1 @@
-ocupat · început 2026-12-24 19:40 · sarcina: nota centrului 19:04 (C-213 economia: U1 am-treaba, U2 fisa, U3 ritm, U4 sabloane) · estimat gata: 21:30
+liber · terminat 2026-12-24 20:08 · următorul pas: o trecere la 2–3 ore (proba U1 pe orele de după 24 dec 19:40) sau o notă nouă a centrului

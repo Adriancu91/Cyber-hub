@@ -1,0 +1,4 @@
+#!/usr/bin/env bash
+# sablon — buton al centrului (C-213). Doar citește hub-ul și tipărește. Textul întreg: centru/unelte/sablon.py --help
+cd "$(dirname "$0")/../.." || exit 2
+exec python3 centru/unelte/sablon.py "$@"

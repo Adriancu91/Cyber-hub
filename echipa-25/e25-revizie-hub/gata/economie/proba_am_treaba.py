@@ -97,7 +97,7 @@ def main(a):
     for ses in sorted(ORAR):
         if doar and ses != doar:
             continue
-        p = porniri(ses, de_la, pana)
+        p = porniri(ses, de_la, pana + timedelta(hours=12))  # și pornirile de după capăt, ca să închidă ultima fereastră
         # nu socotim pornirile dinaintea primului commit al sesiunii (sarcina nu exista încă)
         prim = min((c[1] for c in hub.log if hub.al_ei(ses, c)), default=None)
         if prim is None:
@@ -105,7 +105,9 @@ def main(a):
         p = [t for t in p if t.timestamp() >= prim - 3600]
         r = dict(corect=0, plus=0, ocupat=0, economie=0, ratat=0)
         for k, t in enumerate(p):
-            urm = p[k + 1] if k + 1 < len(p) else pana + timedelta(hours=1)
+            if t > pana:
+                break
+            urm = p[k + 1] if k + 1 < len(p) else pana + timedelta(hours=12)
             hub.muta(t + timedelta(minutes=1))
             v, motive, _ = A.judeca(hub, ses)
             ale_ei = [c for c in hub.log if t.timestamp() <= c[1] < urm.timestamp() and hub.al_ei(ses, c)]
@@ -120,7 +122,7 @@ def main(a):
                 ratate.append((ses, t, ale_ei))
             else:
                 r['economie'] += 1
-        n = len(p)
+        n = len([t for t in p if t <= pana])
         for k in r:
             tot[k] += r[k]
         tot['n'] += n

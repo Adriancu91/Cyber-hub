@@ -1,3 +1,0 @@
-#!/usr/bin/env bash
-# am-treaba <sesiune> | --toate — TREABA: <motive> / NIMIC (C-213, U1). Doar citește hub-ul. Textul întreg: am_treaba.py
-exec python3 "$(dirname "$0")/am_treaba.py" "$@"

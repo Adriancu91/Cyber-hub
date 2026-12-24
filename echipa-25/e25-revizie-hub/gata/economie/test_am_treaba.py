@@ -127,6 +127,37 @@ if hub.al_ei('cyber-universe', hub.log[0]):
 else:
     trecute[0] += 1
 
+# 14. U2 fișa: textul notei noi întreg; notele vechi doar cu titlul; regulile citate din fișierul hub-ului
+import fisa as F  # noqa: E402
+scrie('echipa-25/REGULI.md', '# Regulile echipei\n## 1. Pornirea\nREGULA-PROBA-1\n', '2026-12-24 18:40', 'centru: reguli', 'Centrul de comanda')
+scrie('DECIZII.md', '# D\n## În vigoare acum\n17. legea ABC\n5. altceva\n## Decizii noi\n', '2026-12-24 18:41', 'centru: decizii', 'Centrul de comanda')
+adauga(f'echipa-25/{S}/SARCINA.md', '## Nota centrului, 2026-12-24 18:45 — pasul 5\nTEXTUL-NOTEI-NOI rândul doi', '2026-12-24 18:45', 'centru: nota 5', 'Centrul de comanda')
+hub = A.Hub(D, datetime.strptime('2026-12-24 19:29', A.FMT).replace(tzinfo=A.RO))
+t = F.fisa(hub, S)
+for ce, ok in (('textul notei noi', 'TEXTUL-NOTEI-NOI rândul doi' in t), ('regula echipei citată', 'REGULA-PROBA-1' in t),
+               ('rândul 17 din În vigoare', '17. legea ABC' in t), ('rândul 5 lăsat afară', '5. altceva' not in t),
+               ('nota veche doar cu titlul', '## Nota centrului, 2026-12-24 10:40 — pasul 2' in t and t.count('pasul 2') == 1)):
+    if ok:
+        trecute[0] += 1
+    else:
+        picate.append('fișa: ' + ce)
+# 15. U4 șabloanele: câmp lipsă → ieșirea 2; paza: sumă în hex → semnalată; trezirea scurtă
+import sablon as T  # noqa: E402
+try:
+    T.umple('trezire', {'ora': '1'}); picate.append('șablon: câmpul lipsă n-a fost prins')
+except KeyError:
+    trecute[0] += 1
+_t, pb = T.umple('trezire', dict(ora='1', fel='ORDIN', titlu='x', nota='a' * 40 + 'f' * 10, raspuns='y'))
+trecute[0] += 1 if pb else 0
+if not pb:
+    picate.append('șablon: paza n-a prins o înșiruire hex de 50')
+# 16. U3 ritmul: treapta „plin” = orarul de azi; OS-ul nu se rărește pe nicio treaptă (planul: „Ce NU se încetinește”)
+import ritm as R  # noqa: E402
+os_ = [x for x in R.S if x[0] == 'cyber-universe'][0]
+trecute[0] += 1 if all(x[4][2] == x[3] for x in R.S) and os_[4] == (1, 1, 1) else 0
+if not (all(x[4][2] == x[3] for x in R.S) and os_[4] == (1, 1, 1)):
+    picate.append('ritm: „plin” diferă de azi sau OS-ul e rărit')
+
 if picate:
     print('PICATE:\n  ' + '\n  '.join(picate) + f'\n(trecute {trecute[0]})')
     sys.exit(1)

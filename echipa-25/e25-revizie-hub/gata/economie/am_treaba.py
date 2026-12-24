@@ -129,6 +129,8 @@ class Hub:
         O notă venită cât sesiunea lucra poate să nu fi fost citită (23 dec 21:39 la e25-sim-b, 24 dec 11:16 la e25-sim-c);
         cu baza la începutul rulării, pornirea următoare o vede. Fără semn: ultimul commit al sesiunii."""
         cale = f'in-lucru/{ses}.md'
+        if not re.match(r'(ocupat|lucrez|liber)', (self.citeste(cale) or '').lstrip()):
+            return ib  # semn în alt format (Laboratorul TUF): baza rămâne ultimul commit
         at = self.atinge(cale)
         idx = [i for i in range(self.i0, len(self.log)) if self.log[i][0] in at]
         for k, i in enumerate(idx):
@@ -139,7 +141,7 @@ class Hub:
                 continue
             vechi = (self.citeste(cale, self.log[idx[k + 1]][0]) or '').lstrip() if k + 1 < len(idx) else ''
             if not re.match(r'(ocupat|lucrez)', vechi):
-                return i
+                return i  # (o rulare lungă, cu `reînnoit`, poate ține peste 6 h: e25-sim-c, 24 dec 09:xx → 17:18)
         return ib
 
     def ultimul_al_ei(self, ses):

@@ -1,4 +1,4 @@
-Proba am-treaba: 21 Dec 19:40 → 24 Dec 19:40 (ora României), hub 97a39640
+Proba am-treaba: 21 Dec 19:40 → 24 Dec 19:40 (ora României), hub 78036f93
 sesiunea           porniri TREABA+lucrat TREABA+nimic NIMIC-ocupat NIMIC+nimic RATATE
 biblioteca               5             4            1            0           0      0
 cyber-gpu               50            22           28            0           0      0
