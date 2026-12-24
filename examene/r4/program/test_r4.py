@@ -699,5 +699,156 @@ class TestCautare15(unittest.TestCase):
         self.assertNotIn("url_dosar", a["legaturi"][0])
 
 
+def pdf_cu_forme(flux: bytes, forme: dict[str, bytes] | None = None, font_forma: bytes = b"Times-Italic") -> bytes:
+    """Un PDF de o pagină, scris de mână, cu obiecte /Form (cum pune Word formulele MathType). Fontul paginii și cel al
+    formelor au ACELAȘI nume (/F1) dar sunt fonturi diferite — ca în fișierele adevărate. Fontul paginii: Courier cu
+    lățimile scrise (600), ca ambii cititori să socotească la fel unde se termină fiecare literă."""
+    forme = forme or {}
+    nume = sorted(forme)
+    ob = {1: b"<< /Type /Catalog /Pages 2 0 R >>", 2: b"<< /Type /Pages /Kids [3 0 R] /Count 1 >>"}
+    xo = b" ".join(b"/%s %d 0 R" % (n.encode(), 10 + k) for k, n in enumerate(nume))
+    ob[3] = (b"<< /Type /Page /Parent 2 0 R /MediaBox [0 0 595 842] /Contents 4 0 R /Resources << /Font << /F1 5 0 R"
+             b" >> /XObject << " + xo + b" >> >> >>")
+    ob[4] = b"<< /Length %d >>\nstream\n" % len(flux) + flux + b"\nendstream"
+    latimi = b"/FirstChar 32 /LastChar 255 /Widths [" + b" ".join([b"600"] * 224) + b"]"
+    ob[5] = b"<< /Type /Font /Subtype /Type1 /BaseFont /Courier /Encoding /WinAnsiEncoding " + latimi + b" >>"
+    ob[6] = b"<< /Type /Font /Subtype /Type1 /BaseFont /" + font_forma + b" /Encoding /WinAnsiEncoding >>"
+    for k, n in enumerate(nume):
+        f = forme[n]
+        ob[10 + k] = (b"<< /Type /XObject /Subtype /Form /BBox [0 0 60 14] /Resources << /Font << /F1 6 0 R >> >> "
+                      b"/Length %d >>\nstream\n" % len(f)) + f + b"\nendstream"
+    out = bytearray(b"%PDF-1.4\n")
+    poz = {}
+    for i in sorted(ob):
+        poz[i] = len(out)
+        out += b"%d 0 obj\n" % i + ob[i] + b"\nendobj\n"
+    n = max(ob) + 1
+    x = len(out)
+    out += b"xref\n0 %d\n0000000000 65535 f \n" % n
+    for i in range(1, n):
+        out += (b"%010d 00000 n \n" % poz[i]) if i in poz else b"0000000000 65535 f \n"
+    out += b"trailer\n<< /Size %d /Root 1 0 R >>\nstartxref\n%d\n%%%%EOF\n" % (n, x)
+    return bytes(out)
+
+
+def _rand(x: float, y: float, text: str, marime: float = 11) -> bytes:
+    t = text.encode("cp1252").replace(b"\\", b"\\\\").replace(b"(", b"\\(").replace(b")", b"\\)")
+    return b"BT /F1 %g Tf 1 0 0 1 %g %g Tm (%s) Tj ET\n" % (marime, x, y, t)
+
+
+def _subiect_cu_forme() -> bytes:
+    """Subiectul I de probă: itemul 1 cu variantele în obiecte /Form, itemul 2 cu un exponent mic și ridicat."""
+    f = _rand(50, 800, "SUBIECTUL I") + _rand(50, 780, "5p 1. Rezultatul calculului de proba este:")
+    forme = {}
+    for k, (x, v) in enumerate(zip((50, 170, 290, 410), ("12", "15", "18", "21"))):
+        f += _rand(x, 760, "abcd"[k] + ")") + b"q 1 0 0 1 %d 758 cm /Fm%d Do Q\n" % (x + 14, k)
+        forme[f"Fm{k}"] = b"BT /F1 11 Tf 1 0 0 1 2 2 Tm (" + v.encode() + b") Tj ET"
+    f += _rand(50, 740, "5p 2. Valoarea expresiei x") + _rand(222, 744, "2", 7.5) + _rand(227, 740, " + 1 pentru x = 3 este:")
+    f += _rand(50, 720, "a) 7 b) 10 c) 9 d) 16")
+    f += _rand(50, 700, "SUBIECTUL al III-lea") + _rand(50, 680, "1. Scrie rezolvarea completa.")
+    return pdf_cu_forme(f, forme)
+
+
+class TestCititor16(unittest.TestCase):
+    """Versiunea 1.6 (centrul, 24 dec 02:14: 22 din 36 de grupuri scoase la compararea cititorilor): obiectele /Form
+    citite pe loc, exponenții pe rândul lor, Bac E.c istorie scos, numărătorii nepotrivirilor (fără texte)."""
+
+    def test_formele_citite_pe_loc_cu_fontul_lor(self):
+        with tempfile.TemporaryDirectory() as d:
+            c = Path(d) / "a.pdf"
+            c.write_bytes(_subiect_cu_forme())
+            t, _ = pdftext.text_pdf(c, "propriu")
+            self.assertIn("a) 12 b) 15 c) 18 d) 21", t)          # 1.5 dădea „a) b) c) d)” + „12…21” la sfârșit
+            self.assertEqual(t.count("12"), 1)
+
+    def test_exponent_pe_randul_lui_si_fractia_separata(self):
+        self.assertTrue(pdftext._acelasi_rand(740, 11, 744, 7.5))   # x² (Word: 7,5 pt ridicat 4 pt)
+        self.assertTrue(pdftext._acelasi_rand(740, 11, 738, 7.5))   # indice
+        self.assertFalse(pdftext._acelasi_rand(740, 11, 747, 11))   # numărătorul unei fracții
+        self.assertFalse(pdftext._acelasi_rand(740, 11, 726, 11))   # rândul următor
+        with tempfile.TemporaryDirectory() as d:
+            c = Path(d) / "a.pdf"
+            c.write_bytes(_subiect_cu_forme())
+            t, _ = pdftext.text_pdf(c, "propriu")
+            self.assertIn("5p2.Valoareaexpresieix2+1pentrux=3este:", t.replace(" ", ""))
+
+    def test_forma_care_se_cheama_pe_ea_insasi_nu_blocheaza(self):
+        f = _rand(50, 800, "Inainte") + b"q 1 0 0 1 50 780 cm /Fm0 Do Q\n" + _rand(50, 760, "Dupa")
+        forma = b"BT /F1 11 Tf 1 0 0 1 0 0 Tm (in forma) Tj ET /Fm0 Do"
+        with tempfile.TemporaryDirectory() as d:
+            c = Path(d) / "a.pdf"
+            c.write_bytes(pdf_cu_forme(f, {"Fm0": forma}))
+            t, _ = pdftext.text_pdf(c, "propriu")
+            self.assertEqual(t.split("\n"), ["Inainte", "in forma", "Dupa"])
+
+    def test_bac_e_c_istorie_nu_e_matematica(self):
+        b = "https://subiecte.edu.ro/2026/bacalaureat/Subiecte_si_bareme/"
+        self.assertIsNone(clasifica(b + "E_c_istorie_2026_var_04_LRO.pdf", "E_c_istorie_2026_var_04_LRO.pdf"))
+        c = clasifica(b + "E_c_matematica_M_st-nat_2026_var_04_LRO.pdf", "E_c_matematica_M_st-nat_2026_var_04_LRO.pdf")
+        self.assertEqual(c["proba"], "matematica")
+        self.assertIsNotNone(clasifica(b + "E_c_2026.zip", "E_c_2026.zip"))     # arhiva comună se aduce mai departe
+
+    def _dosar(self, d: Path, subiect: bytes, cu_istorie: bool = False) -> None:
+        (d / "fisiere").mkdir()
+        barem = pdf_cu_forme(_rand(50, 800, "SUBIECTUL I") + _rand(50, 780, "1. c) 5p") + _rand(50, 760, "2. b) 5p")
+                             + _rand(50, 740, "SUBIECTUL al III-lea") + _rand(50, 720, "1. ceva 2p"))
+        fis = []
+        perechi = [("ENVIII_Matematica_2026_Var_01_LRO.pdf", subiect, "EN", "subiect"),
+                   ("ENVIII_Matematica_2026_Bar_01_LRO.pdf", barem, "EN", "barem")]
+        if cu_istorie:
+            perechi += [("E_c_istorie_2026_var_04_LRO.pdf", barem, "BAC", "subiect"),
+                        ("E_c_istorie_2026_bar_04_LRO.pdf", barem, "BAC", "barem")]
+        for nume, cont, ex, fel in perechi:
+            c = d / "fisiere" / nume
+            c.write_bytes(cont)
+            fis.append({"url": "http://subiecte.edu.ro/2026/x/" + nume, "nume": nume, "examen": ex,
+                        "proba": "matematica", "sesiune": "examen", "fel": fel, "an": 2026,
+                        "octeti": c.stat().st_size, "sha256": sha256_fisier(c), "fisier_local": "fisiere/" + nume})
+        (d / "MANIFEST_R4_SURSE.json").write_text(json.dumps({"fisiere": fis}), encoding="utf-8")
+
+    @unittest.skipUnless(shutil.which("pdftotext"), "pdftotext lipsește")
+    def test_cap_la_cap_cei_doi_cititori_la_fel_si_istoria_scoasa(self):
+        with tempfile.TemporaryDirectory() as d:
+            dest = Path(d)
+            self._dosar(dest, _subiect_cu_forme(), cu_istorie=True)
+            r = cz.construieste(dest, "propriu", "pdftotext")
+            v = r["verificare_al_doilea_cititor"]
+            self.assertEqual((v["grupuri"], v["la_fel"], v["scoase_nepotrivire"]), (2, 2, []))
+            self.assertEqual(r["itemi_pe_parte"], {"R4-EN-MAT": 2})
+            self.assertEqual(r["scoase_bac_e_c_istorie"], 2)
+            self.assertEqual(r["versiune"], "1.6")
+            num = r["fisiere"][0]["numarate"]
+            self.assertEqual(num["itemi numerotați în Subiectul I"], 2)
+            self.assertEqual(num["semne „a) b) c) d)” (Subiectul I)"], 2)
+
+    def test_de_ce_nepotrivire_doar_numere(self):
+        g = [{"id": "g-v0", "prompt": "Întrebare: Enunț de probă x2\nRăspuns:", "raspuns": " 12", "corect": True}]
+        h = [{"id": "g-v0", "prompt": "Întrebare: Enunț de probă x\nRăspuns:", "raspuns": " 1−2", "corect": True}]
+        r = cz.de_ce_nepotrivire(g, h)
+        self.assertEqual(r["fel"], "semne diferite")
+        self.assertEqual(r["unde"], {"enunț (sau textul de citit)": 1, "variantă": 1})
+        self.assertEqual(r["doar_la_al_doilea"], {"semne matematice": 1})
+        self.assertEqual(r["semne_doar_la_al_doilea"], {"U+2212 MINUS SIGN": 1})
+        self.assertEqual(cz.de_ce_nepotrivire(g, [])["fel"], "grupul lipsește la al doilea cititor")
+        inv = [{"id": "g-v0", "prompt": "Întrebare: Enunț de probă 2x\nRăspuns:", "raspuns": " 12", "corect": True}]
+        self.assertEqual(cz.de_ce_nepotrivire(g, inv)["fel"], "aceleași semne, altă ordine")
+        # nicio bucată de text de mai mult de un semn nu intră în diagnostic
+        for val in r.values():
+            if isinstance(val, dict):
+                for k in val:
+                    self.assertTrue(k.startswith("U+") or k in ("enunț (sau textul de citit)", "variantă",
+                                    "varianta corectă") or k in ("cifre", "semne matematice", "alte semne",
+                                    "litere fără diacritice", "litere cu diacritice sau alte alfabete"))
+
+    def test_semne_variante_si_barem(self):
+        self.assertEqual(cz.semne_variante("Text\nA. unu\nB. doi\nC. trei\nD. patru"), ["A. B. C. D."])
+        self.assertEqual(cz.semne_variante("Ceva adevărat sau fals □"), ["căsuțe", "adevărat / fals"])
+        text = cz.curata("\n".join(["SUBIECTUL I", "1. c) 5p", "2. a) sau b) 5p", "3. 5p"]))
+        s = cz.sectiuni(text)["I"]
+        self.assertEqual(cz.de_ce_fara_litera(s, 2), "mai multe litere la item")
+        self.assertEqual(cz.de_ce_fara_litera(s, 3), "nicio literă a)–d) la item")
+        self.assertEqual(cz.de_ce_fara_litera(s, 7), "itemul nu e găsit în barem")
+
+
 if __name__ == "__main__":
     unittest.main()

@@ -66,3 +66,11 @@ Scris 23 dec 2026. Fiecare risc: ce e, cât de rău, ce am făcut, ce rămâne d
 - Matematica de clasa a VIII-a are un fel anume de a scrie numerele și unitățile; româna are texte alese pentru
   elevi. R4 măsoară „ce știe un elev român”, nu „cunoașterea generală”.
 - Puțini itemi → intervale late; un singur an cu probleme ușoare poate muta media. Notarea scrie și pe părți.
+
+## Cititorul PDF (adăugat 24 dec 2026, versiunea 1.6)
+- La prima construire (TUF, 24 dec 02:00) cititorul propriu nu urma obiectele /Form (formulele din Word) și urca
+  exponenții pe alt rând: variantele cu formule ieșeau goale și 22 din 36 de grupuri nu se potriveau cu `pdftotext`.
+  Paza (doi cititori la fel) a prins asta: **niciun item greșit n-a intrat**, doar au ieșit prea puțini. Reparat în
+  1.6, cu teste pe PDF-uri făcute aici; pragul și regula de comparare neschimbate.
+- Tot atunci: `E_c_istorie_…` (Bac, proba profilului uman) intrase la R4-BAC-MAT. Scos în 1.6 (`alta_proba_e_c`).
+- Rămâne: formule desenate (imagini, nu text) nu se pot citi de niciun cititor — acei itemi nu intră (se numără).

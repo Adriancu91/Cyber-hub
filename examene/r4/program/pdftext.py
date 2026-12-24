@@ -589,14 +589,29 @@ class Font:
 
 
 # ---------------------------------------------------------------- textul paginilor
-def _text_pagina(doc: Document, pag: dict) -> str:
-    res = doc.rezolva(pag.get("Resources")) or {}
-    fonturi_dic = doc.rezolva(res.get("Font")) or {}
-    fonturi: dict[str, Font] = {}
-    for nume, ref in fonturi_dic.items():
+_IMAGINI_IN_FLUX = re.compile(rb"(?<![A-Za-z])BI\b.*?\bID\b.*?\bEI\b", re.S)
+ADANCIME_FORME = 8          # obiecte /Form în obiecte /Form: cel mult atâtea niveluri (și fără cercuri)
+
+
+def _fonturi(doc: Document, res: dict, cache: dict) -> dict[str, "Font"]:
+    """Fonturile unei resurse (pagină sau obiect /Form). Fiecare resursă are numele ei: /F1 din pagină și /F1 dintr-un
+    obiect /Form pot fi fonturi diferite (1.6: înainte se amestecau)."""
+    rez: dict[str, Font] = {}
+    for nume, ref in (doc.rezolva(res.get("Font")) or {}).items() if isinstance(res, dict) else []:
+        cheie = ref.n if isinstance(ref, Ref) else None
+        if cheie is not None and cheie in cache:
+            rez[nume] = cache[cheie]
+            continue
         fd = doc.rezolva(ref)
         if isinstance(fd, dict):
-            fonturi[nume] = Font(doc, fd, ref.n if isinstance(ref, Ref) else None)
+            rez[nume] = Font(doc, fd, cheie)
+            if cheie is not None:
+                cache[cheie] = rez[nume]
+    return rez
+
+
+def _text_pagina(doc: Document, pag: dict) -> str:
+    res = doc.rezolva(pag.get("Resources")) or {}
     cont = pag.get("Contents")
     cont_l = doc.rezolva(cont)
     refs = cont_l if isinstance(cont_l, list) else [cont]
@@ -604,22 +619,12 @@ def _text_pagina(doc: Document, pag: dict) -> str:
     for r in refs:
         if isinstance(r, Ref) and r.n in doc.fluxuri:
             date += doc.flux(r.n) + b"\n"
-    # obiectele de formă (XObject /Form) cu text: le adăugăm la sfârșit, în ordine
-    xo = doc.rezolva(res.get("XObject")) or {}
-    for _n, ref in (xo.items() if isinstance(xo, dict) else []):
-        x = doc.rezolva(ref)
-        if isinstance(x, dict) and x.get("Subtype") == "Form" and isinstance(ref, Ref):
-            r2 = doc.rezolva(x.get("Resources")) or {}
-            for nume, fref in (doc.rezolva(r2.get("Font")) or {}).items():
-                fd = doc.rezolva(fref)
-                if isinstance(fd, dict) and nume not in fonturi:
-                    fonturi[nume] = Font(doc, fd, None)
-            try:
-                date += doc.flux(ref.n) + b"\n"
-            except PdfNecitit:
-                pass
-    date = re.sub(rb"(?<![A-Za-z])BI\b.*?\bID\b.*?\bEI\b", b" ", date, flags=re.S)  # imaginile din flux
-    return _interpreteaza(date, fonturi, doc)
+    bucati: list[list] = []
+    # Obiectele /Form (de ex. formulele din Word / MathType) se citesc ACOLO UNDE LE CHEAMĂ pagina (operatorul Do),
+    # cu matricea lor și cu fonturile lor (1.6). Înainte (1.5) textul lor se lipea la sfârșitul paginii, așa că
+    # variantele cu formule ieșeau goale („a) b) c) d)”) și cele două cititoare nu se potriveau.
+    _interpreteaza(_IMAGINI_IN_FLUX.sub(b" ", date), res, doc, [1.0, 0, 0, 1.0, 0, 0], bucati, set(), {})
+    return _aseaza(bucati)
 
 
 def _inm(m, n):
@@ -629,13 +634,15 @@ def _inm(m, n):
     return [a * A + b * C, a * B + b * D, c * A + d * C, c * B + d * D, e * A + f * C + E, e * B + f * D + F]
 
 
-def _interpreteaza(date: bytes, fonturi: dict[str, Font], doc: Document) -> str:
-    """Bucăți de text cu locul lor pe pagină → rânduri (de sus în jos), bucățile unui rând de la stânga la dreapta."""
-    bucati: list[list] = []          # [x0, y, x1, marime, text]
+def _interpreteaza(date: bytes, res: dict, doc: Document, ctm: list, bucati: list[list], in_lucru: set,
+                   cache: dict, adanc: int = 0) -> None:
+    """Bucăți de text cu locul lor pe pagină (adăugate în `bucati`: [x0, y, x1, mărime, text]); `Do` pe un obiect
+    /Form îl citește pe loc, cu matricea lui înmulțită cu cea curentă (ca pdftotext)."""
+    fonturi = _fonturi(doc, res, cache)
     stiva: list = []
     font: Font | None = None
     marime, tc, tw, tz, tl, rise = 10.0, 0.0, 0.0, 1.0, 0.0, 0.0
-    ctm = [1.0, 0, 0, 1.0, 0, 0]
+    ctm = list(ctm)
     stari: list = []
     tm = [1.0, 0, 0, 1.0, 0, 0]
     tlm = list(tm)
@@ -661,6 +668,26 @@ def _interpreteaza(date: bytes, fonturi: dict[str, Font], doc: Document) -> str:
         nonlocal tm, tlm
         tlm = m
         tm = list(m)
+
+    def _forma(nume: str) -> None:
+        xo = doc.rezolva(res.get("XObject")) if isinstance(res, dict) else None
+        ref = xo.get(nume) if isinstance(xo, dict) else None
+        x = doc.rezolva(ref)
+        if not (isinstance(ref, Ref) and isinstance(x, dict) and x.get("Subtype") == "Form"):
+            return                                   # imagine sau lipsă: fără text
+        if ref.n in in_lucru or adanc >= ADANCIME_FORME:
+            return
+        m = doc.rezolva(x.get("Matrix"))
+        m = [float(doc.rezolva(v)) for v in m] if isinstance(m, list) and len(m) == 6 else [1.0, 0, 0, 1.0, 0, 0]
+        r2 = doc.rezolva(x.get("Resources"))
+        if not isinstance(r2, dict):
+            r2 = res                                 # fără resurse proprii: le moștenește pe ale celui care-l cheamă
+        in_lucru.add(ref.n)
+        try:
+            _interpreteaza(_IMAGINI_IN_FLUX.sub(b" ", doc.flux(ref.n)), r2, doc, _inm(m, ctm), bucati, in_lucru,
+                           cache, adanc + 1)
+        finally:
+            in_lucru.discard(ref.n)
 
     for tok, _poz in jetoane(date):
         if not isinstance(tok, Op) or tok in ("[", "]", "<<", ">>"):
@@ -724,23 +751,36 @@ def _interpreteaza(date: bytes, fonturi: dict[str, Font], doc: Document) -> str:
             elif op == "Q":
                 if stari:
                     ctm = stari.pop()
-        except (TypeError, ValueError, IndexError):
+            elif op == "Do" and stiva and isinstance(stiva[-1], Nume):
+                _forma(str(stiva[-1]))
+        except (TypeError, ValueError, IndexError, PdfNecitit, zlib.error):
             pass
         stiva.clear()
-    return _aseaza(bucati)
+
+
+def _acelasi_rand(y_r: float, h_r: float, y: float, h: float) -> bool:
+    """Două bucăți sunt pe același rând dacă înălțimile lor ([y, y + h]) se suprapun pe cel puțin jumătate din cea
+    mai mică. La litere de aceeași mărime e regula de dinainte (linia de bază la cel mult o jumătate de literă);
+    în plus, un exponent mic și ridicat (x², ca în Word) rămâne pe rândul lui, nu urcă pe un rând separat (1.6).
+    O fracție (numărătorul cu o literă întreagă mai sus) rămâne pe rândul ei, ca la pdftotext."""
+    h_r, h = max(h_r, 1.0), max(h, 1.0)
+    supra = min(y_r + h_r, y + h) - max(y_r, y)
+    return supra >= 0.5 * min(h_r, h)
 
 
 def _aseaza(bucati: list[list]) -> str:
-    """Literele (cu locul lor) → rânduri. Un rând = literele cu linia de bază la cel mult o jumătate de literă
-    distanță; în rând, de la stânga la dreapta; un spațiu unde golul e mai mare de 0,15 din mărimea literei."""
+    """Literele (cu locul lor) → rânduri (`_acelasi_rand`); în rând, de la stânga la dreapta; un spațiu unde golul
+    e mai mare de 0,15 din mărimea literei."""
     if not bucati:
         return ""
     bucati.sort(key=lambda b: (-round(b[1], 1), b[0]))
     randuri: list[list] = []
     for b in bucati:
         for r in randuri[-6:]:
-            if abs(r[0] - b[1]) <= 0.5 * max(min(r[1], b[3]), 1.0):
+            if _acelasi_rand(r[0], r[1], b[1], b[3]):
                 r[2].append(b)
+                if b[3] > r[1]:                 # rândul se ține după litera cea mai mare din el
+                    r[0], r[1] = b[1], b[3]
                 break
         else:
             randuri.append([b[1], b[3], [b]])

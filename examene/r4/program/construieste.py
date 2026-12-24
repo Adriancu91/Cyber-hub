@@ -27,14 +27,16 @@ import argparse
 import json
 import re
 import sys
+import unicodedata
 from collections import Counter, defaultdict
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
-from comun import (DATA_REGULII, TEMEI, cheie_pereche, normalizeaza, prompt_alegere, scrie_jsonl,  # noqa: E402
+from comun import (DATA_REGULII, TEMEI, alta_proba_e_c, cheie_pereche, normalizeaza, prompt_alegere, scrie_jsonl,  # noqa: E402
                    sha256_fisier)
 from pdftext import PdfNecitit, text_pdf  # noqa: E402
 
+VERSIUNE = "1.6"
 ITEMI = "itemi_r4.jsonl"
 MANIFEST_SURSE = "MANIFEST_R4_SURSE.json"
 LITERE = "abcd"
@@ -131,6 +133,39 @@ def litera_din_barem(sect_barem: str, numar: int) -> str | None:
     return None
 
 
+def de_ce_fara_litera(sect_barem: str, numar: int) -> str:
+    """Doar pentru raport (1.6): de ce `litera_din_barem` a dat None."""
+    _ina, itemi = itemi_numerotati(sect_barem)
+    for n, t in itemi:
+        if n == numar:
+            k = len({x.group(1) for x in _VARIANTA.finditer(t)})
+            return "nicio literă a)–d) la item" if k == 0 else "mai multe litere la item"
+    return "itemul nu e găsit în barem" if itemi else "niciun item numerotat în barem"
+
+
+# Semnele de variantă pe care le numărăm la raport (1.6), ca să se vadă fără texte cum sunt scrise variantele la
+# română. NU schimbă tăierea: tăierea rămâne doar „a) b) c) d)”.
+_SEMNE = {"a) b) c) d)": r"(?<![0-9A-Za-zĂÂÎȘȚăâîșț])%s\)",
+          "A) B) C) D)": r"(?<![0-9A-Za-zĂÂÎȘȚăâîșț])%s\)",
+          "a. b. c. d.": r"(?m)(?:^|\s)%s\.\s",
+          "A. B. C. D.": r"(?m)(?:^|\s)%s\.\s",
+          "(a) (b) (c) (d)": r"\(%s\)"}
+
+
+def semne_variante(item: str) -> list[str]:
+    """Ce feluri de semne de variantă are un item (toate patru literele, o dată fiecare cel puțin)."""
+    rez = []
+    for fel, tipar in _SEMNE.items():
+        litere = "ABCD" if fel.startswith("A") else "abcd"
+        if all(re.search(tipar % re.escape(c), item) for c in litere):
+            rez.append(fel)
+    if re.search(r"[□☐▢◻❑]", item):
+        rez.append("căsuțe")
+    if re.search(r"(?i)\badevărat\b", item) and re.search(r"(?i)\bfals\b", item):
+        rez.append("adevărat / fals")
+    return rez
+
+
 def pasaj_romana(inainte: str) -> str:
     """Textul de citit din fața itemilor (fără rândurile de instrucțiuni și fără titlul părții A)."""
     rand = []
@@ -155,16 +190,22 @@ def itemi_alegere(doc_id: str, examen: str, subiect: str, barem: str, meta: dict
             raport["motive"][f"lipsește Subiectul {sect} în barem"] += 1
             continue
         inainte, itemi = itemi_numerotati(s_sub[sect])
+        raport["numarate"][f"itemi numerotați în Subiectul {sect}"] += len(itemi)
         pasaj = pasaj_romana(inainte) if examen == "R4-EN-RO" else ""
         for n, t in itemi:
+            for fel in semne_variante(t):
+                raport["numarate"][f"semne „{fel}” (Subiectul {sect})"] += 1
             tv = taie_variante(t)
             if isinstance(tv, str):
                 if examen == "R4-EN-MAT" or tv != "fără variante a)–d)":
                     raport["motive"][tv] += 1
+                else:
+                    raport["numarate"]["română: itemi fără a)–d) (nu sunt cu alegere)"] += 1
                 continue
             lit = litera_din_barem(s_bar[sect], n)
             if lit is None:
                 raport["motive"]["litera din barem lipsește sau nu e una singură"] += 1
+                raport["numarate"]["barem: " + de_ce_fara_litera(s_bar[sect], n)] += 1
                 continue
             enunt, var = tv
             grup = f"{doc_id}-s{sect}-{n:02d}"
@@ -231,6 +272,8 @@ def _itemi(dest: Path, man: dict, extractor: str, scrie_text: bool) -> tuple[lis
     folosit: dict[str, str] = {}
     rapoarte: list[dict] = []
     for f in man["fisiere"]:
+        if alta_proba_e_c(f["nume"]):
+            continue                    # Bac E.c istorie: nu e R4 (1.6); numărat în `construieste`
         cale = dest / f["fisier_local"]
         if sha256_fisier(cale) != f["sha256"]:
             raise SystemExit(f"REFUZ: {f['fisier_local']} nu are suma din manifest")
@@ -243,7 +286,7 @@ def _itemi(dest: Path, man: dict, extractor: str, scrie_text: bool) -> tuple[lis
             (dest / "text" / f"{f['sha256']}.txt").write_text(t, encoding="utf-8", newline="\n")
         texte[f["sha256"]] = curata(t)
         folosit[f["sha256"]] = cine
-    bune, singure = perechi([f for f in man["fisiere"] if f["sha256"] in texte])
+    bune, singure = perechi([f for f in man["fisiere"] if f["sha256"] in texte and not alta_proba_e_c(f["nume"])])
     itemi: list[dict] = []
     for sub, bar in bune:
         ex = examen_de(sub)
@@ -252,10 +295,11 @@ def _itemi(dest: Path, man: dict, extractor: str, scrie_text: bool) -> tuple[lis
         meta = {"an": sub["an"], "sesiune": sub["sesiune"], "url_subiect": sub["url"], "url_barem": bar["url"],
                 "sha256_subiect": sub["sha256"], "sha256_barem": bar["sha256"], "temei": TEMEI}
         raport = {"subiect": sub["nume"], "barem": bar["nume"], "examen": ex, "intrati": 0, "motive": Counter(),
-                  "extractor": folosit[sub["sha256"]]}
+                  "numarate": Counter(), "extractor": folosit[sub["sha256"]]}
         fn = itemi_alegere if ex in ("R4-EN-MAT", "R4-EN-RO") else itemi_biti
         itemi += fn(doc_id, ex, texte[sub["sha256"]], texte[bar["sha256"]], meta, raport)
         raport["motive"] = dict(raport["motive"])
+        raport["numarate"] = dict(sorted(raport["numarate"].items()))
         rapoarte.append(raport)
     return itemi, rapoarte, bune, singure
 
@@ -263,6 +307,56 @@ def _itemi(dest: Path, man: dict, extractor: str, scrie_text: bool) -> tuple[lis
 def _amprenta_item(r: dict) -> str:
     """Ce trebuie să iasă la fel cu ambii cititori: textul fără spații, litere mici, și varianta corectă."""
     return re.sub(r"\s+", "", (r["prompt"] + "|" + r["raspuns"]).lower()) + f"|{r['corect']}"
+
+
+def _fel_semn(c: str) -> str:
+    if c.isdigit():
+        return "cifre"
+    if c.isascii() and c.isalpha():
+        return "litere fără diacritice"
+    if c.isalpha():
+        return "litere cu diacritice sau alte alfabete"
+    cat = unicodedata.category(c)
+    if cat == "Sm" or c in "−·×÷√∞≤≥≠±":
+        return "semne matematice"
+    return "alte semne"
+
+
+def _nume_semn(c: str) -> str:
+    return f"U+{ord(c):04X} {unicodedata.name(c, '?')}"
+
+
+def de_ce_nepotrivire(g1: list[dict], g2: list[dict]) -> dict:
+    """Doar numere (și numele câtorva semne Unicode), niciun text: de ce un grup dă altfel la cei doi cititori (1.6)."""
+    if not g2:
+        return {"fel": "grupul lipsește la al doilea cititor"}
+    d1 = {r["id"]: r for r in g1}
+    d2 = {r["id"]: r for r in g2}
+    if set(d1) != set(d2):
+        return {"fel": "alt număr de variante la al doilea cititor", "variante_1": len(d1), "variante_2": len(d2)}
+    parti = Counter()
+    for k, r in d1.items():
+        q = d2[k]
+        if r["corect"] != q["corect"]:
+            parti["varianta corectă"] += 1
+        if re.sub(r"\s+", "", r["prompt"].lower()) != re.sub(r"\s+", "", q["prompt"].lower()):
+            parti["enunț (sau textul de citit)"] += 1
+        if re.sub(r"\s+", "", r["raspuns"].lower()) != re.sub(r"\s+", "", q["raspuns"].lower()):
+            parti["variantă"] += 1
+    t1 = re.sub(r"\s+", "", "".join(d1[k]["prompt"] + d1[k]["raspuns"] for k in sorted(d1)).lower())
+    t2 = re.sub(r"\s+", "", "".join(d2[k]["prompt"] + d2[k]["raspuns"] for k in sorted(d2)).lower())
+    c1, c2 = Counter(t1), Counter(t2)
+    doar1, doar2 = c1 - c2, c2 - c1
+    fel1, fel2 = Counter(), Counter()
+    for c, n in doar1.items():
+        fel1[_fel_semn(c)] += n
+    for c, n in doar2.items():
+        fel2[_fel_semn(c)] += n
+    return {"fel": "aceleași semne, altă ordine" if not doar1 and not doar2 else "semne diferite",
+            "unde": dict(sorted(parti.items())), "lungime_1": len(t1), "lungime_2": len(t2),
+            "doar_la_primul": dict(sorted(fel1.items())), "doar_la_al_doilea": dict(sorted(fel2.items())),
+            "semne_doar_la_primul": {_nume_semn(c): n for c, n in doar1.most_common(6)},
+            "semne_doar_la_al_doilea": {_nume_semn(c): n for c, n in doar2.most_common(6)}}
 
 
 def construieste(dest: Path, extractor: str, al_doilea: str | None = None) -> dict:
@@ -277,8 +371,18 @@ def construieste(dest: Path, extractor: str, al_doilea: str | None = None) -> di
         a2 = {r["id"]: _amprenta_item(r) for r in itemi2}
         rau = {r["grup"] for r in itemi if a2.get(r["id"]) != _amprenta_item(r)}
         grupuri = {r["grup"] for r in itemi}
+        pe_grup1: dict[str, list] = defaultdict(list)
+        pe_grup2: dict[str, list] = defaultdict(list)
+        for r in itemi:
+            pe_grup1[r["grup"]].append(r)
+        for r in itemi2:
+            pe_grup2[r["grup"]].append(r)
+        de_ce = {g: de_ce_nepotrivire(pe_grup1[g], pe_grup2.get(g, [])) for g in sorted(rau)}
         verificare = {"al_doilea_cititor": al_doilea, "grupuri": len(grupuri), "la_fel": len(grupuri - rau),
-                      "scoase_nepotrivire": sorted(rau)}
+                      "scoase_nepotrivire": sorted(rau),
+                      "de_ce_pe_scurt": dict(sorted(Counter(v["fel"] for v in de_ce.values()).items())),
+                      "de_ce": de_ce,
+                      "grupuri_doar_la_al_doilea": len({r["grup"] for r in itemi2} - grupuri)}
         itemi = [r for r in itemi if r["grup"] not in rau]
     vazute = set()
     unice = []
@@ -295,7 +399,9 @@ def construieste(dest: Path, extractor: str, al_doilea: str | None = None) -> di
         for r in unice[:200]:
             f.write(f"{r['id']}  corect={r['corect']}\n  PROMPT: {r['prompt'][-400:]}\n  RĂSPUNS: {r['raspuns'][:300]}\n\n")
     sume = {ITEMI: {"sha256": sha256_fisier(dest / ITEMI), "octeti": (dest / ITEMI).stat().st_size}}
-    raport_tot = {"extractor_cerut": extractor, "perechi": len(bune), "fara_pereche": [x["nume"] for x in singure],
+    scoase_ec = sorted(f["nume"] for f in man["fisiere"] if alta_proba_e_c(f["nume"]))
+    raport_tot = {"extractor_cerut": extractor, "versiune": VERSIUNE, "perechi": len(bune),
+                  "scoase_bac_e_c_istorie": len(scoase_ec), "fara_pereche": [x["nume"] for x in singure],
                   "itemi_pe_parte": dict(pe), "verificare_al_doilea_cititor": verificare, "fisiere": rapoarte}
     (dest / "raport_construire.json").write_text(json.dumps(raport_tot, ensure_ascii=False, indent=1) + "\n",
                                                  encoding="utf-8")

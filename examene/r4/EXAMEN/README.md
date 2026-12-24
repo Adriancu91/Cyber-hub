@@ -64,10 +64,46 @@ Mai puțin de 16 = căutarea e tot greșită → manifestul (fără texte) vine 
 literă nu îl știu (nu am văzut niciun subiect). Pragul de valabilitate din `PREINREGISTRARE.md` §5 rămâne **neschimbat**:
 sub 40 de grupuri după scoatere, R4 doar se scrie și nu judecă nimic. Cifra adevărată o dă `raport_construire.json`.
 
+## De ce examenul a ieșit mic și ce s-a reparat (versiunea 1.6; centrul, 24 dec 02:14)
+Aducerea 1.5 (TUF, 24 dec 01:57–02:00) a mers: 22 de arhive, 69 de PDF-uri, 0 negăsite. Dar `construieste.py` a dat
+**14 itemi** (R4-BAC-MAT 3, R4-BAC-RO 5, R4-EN-MAT 6, R4-EN-RO 0): al doilea cititor (`pdftotext`) a scos **22 din 36**
+de grupuri. Din `laborator-tuf/r4/raport_construire.json` (fără texte) se vede:
+- **toate** cele 15 grupuri de matematică de Bac și 6 din 12 de la EN matematică au fost scoase; la română doar 2 din 7
+  — deci nepotrivirea stă **la formule**, nu la diacritice;
+- la modelele și simulările EN matematică, 9–10 din 12 itemi aveau „variantă goală (probabil formulă sau desen)”;
+- cele 3 grupuri R4-BAC-MAT rămase erau, de fapt, **`E_c_istorie_…`** (clasificarea lua orice `E_c_` drept matematică).
+**Cauza, refăcută pe PDF-uri făcute aici** (`TestCititor16`): (1) Word pune formulele (MathType) în **obiecte /Form**,
+chemate din pagină cu `Do`. Cititorul propriu 1.5 nu urma `Do`: lipea textul formelor la **sfârșitul paginii**, fără
+locul lor și cu fonturile paginii (același nume `/F1`, alt font). Așa variantele cu formule ieșeau goale
+(„a) b) c) d)”) și textul formulelor ajungea la alt item — `pdftotext` le pune la locul lor. (2) Un exponent mic și
+ridicat (x², ca în Word: 7,5 pt, 4 pt mai sus) urca pe un **rând separat** la cititorul propriu, nu la `pdftotext`.
+**Ce face 1.6** (doar cititorul și raportul; regula de comparare și pragul din `PREINREGISTRARE.md` neschimbate):
+1. `pdftext.py`: `Do` pe un obiect /Form îl citește **pe loc**, cu matricea lui și cu fonturile lui (cel mult 8
+   niveluri, fără cercuri); fonturile se țin pe resursă, nu se mai amestecă între pagină și forme;
+2. `pdftext.py`: două bucăți sunt pe același rând dacă înălțimile lor se suprapun pe cel puțin jumătate din cea mai mică
+   (`_acelasi_rand`) — la litere de aceeași mărime e exact regula de dinainte; exponenții și indicii rămân pe rândul
+   lor; numărătorul unei fracții (o literă întreagă mai sus) rămâne pe rândul lui, ca la `pdftotext`;
+3. `comun.py` / `construieste.py`: Bac E.c **istorie** nu mai intră (`alta_proba_e_c`; raport: `scoase_bac_e_c_istorie`);
+4. `raport_construire.json` primește **numărători, fără texte**: la fiecare grup scos, `de_ce` (lipsește la al doilea /
+   altă literă corectă / unde diferă: enunț sau variantă / lungimile / câte cifre, litere, semne matematice sunt doar
+   la unul / cele mai dese 6 semne diferite, ca nume Unicode, de ex. `U+2212 MINUS SIGN`) și `de_ce_pe_scurt`; la
+   fiecare fișier, `numarate`: câți itemi numerotați are fiecare Subiect, câți au semnele „a) b) c) d)”, „A. B. C. D.”,
+   „A) …”, „a. …”, „(a) …”, căsuțe, „adevărat / fals”, și de ce lipsește litera din barem (item negăsit / nicio literă /
+   mai multe). Tăierea rămâne doar pe „a) b) c) d)”: numărătorii doar arată cum sunt scrise variantele la română.
+
+**De rulat pe TUF (Laboratorul), doar pasul 3 — fișierele sunt deja în `~/kronos-r4-b`, nu se descarcă nimic:**
+`python3 -m unittest test_r4` (35 „OK”), apoi `python3 construieste.py --dest ~/kronos-r4-b --al-doilea pdftotext`.
+Înapoi în hub: `raport_construire.json` și `SHA256SUMS` (manifestul surselor nu se schimbă).
+**Predicția, scrisă înainte de rulare:** R4-EN-MAT trece de la 12 la **cel puțin 30** de grupuri tăiate de cititorul
+propriu (variantele cu formule nu mai ies goale) și **cel puțin două treimi** dintre ele rămân la compararea cu
+`pdftotext`; R4-BAC-MAT pierde cele 3 grupuri de istorie; R4-EN-RO rămâne probabil **0** — numărătorii vor arăta de
+ce (dacă variantele la română sunt scrise altfel decât „a)–d)”, schimbarea tăierii se face într-o versiune următoare,
+cu test, înainte de orice notare). Dacă predicția nu se împlinește, `de_ce` arată unde, fără să văd vreun text.
+
 ## Pe TUF (Laboratorul)
 | pas | comanda (din `examene/r4/program/`) | ce iese | durata |
 |---|---|---|---|
-| 0 | `python3 -m unittest test_r4` | 28 de teste „OK” (unul se sare fără `qpdf`) | ~2,5 min |
+| 0 | `python3 -m unittest test_r4` | 35 de teste „OK” (unul se sare fără `qpdf`, unul fără `pdftotext`) | ~2,5 min |
 | 1 | `python3 aduce.py --dest DEST` | `DEST/fisiere/*.pdf`, `DEST/MANIFEST_R4_SURSE.json` | ~10 min – 1 h (la 250 kB/s: 100 MB ≈ 7 min; în 1.5 fără arhivele de olimpiadă) |
 | 2 | `python3 aduce.py --dest DEST --verifica` | „N / N ok” | secunde |
 | 3 | `python3 construieste.py --dest DEST --al-doilea pdftotext` (fără `--al-doilea` dacă lipsește `pdftotext`) | `itemi_r4.jsonl`, `raport_construire.json`, `previzualizare.txt`, `MANIFEST.json`, `SHA256SUMS` | minute |
@@ -95,7 +131,9 @@ Din `scurgeri_r4.json` merg în hub doar numerele (`pe_parte`, `ani_scosi`, `mot
 `url_barem`, `sha256_subiect`, `sha256_barem`, `temei`.
 
 ## Cum verifică centrul programul (înainte de rularea pe TUF)
-1. `python3 -m unittest test_r4` → 28 „OK”, ~2,5 min (`TestCautare15` — 1.5: dosarul fără bară redirecționat de
+1. `python3 -m unittest test_r4` → 35 „OK”, ~2,5 min (`TestCititor16` — 1.6: obiectele /Form citite pe loc cu
+   fonturile lor, o formă care se cheamă pe ea însăși nu blochează, exponentul pe rândul lui, Bac E.c istorie scos,
+   numărătorii nepotrivirilor doar numere și nume de semne, cap la cap cu `pdftotext`: 2 / 2 grupuri la fel; `TestCautare15` — 1.5: dosarul fără bară redirecționat de
    server → fișierul găsit din prima, fără a doua citire; dosarul fără bară fără redirecționare → a doua citire, o
    singură dată, pentru fișiere și pagini; doar ramurile R4: olimpiade, EN IV, titularizare, `legislatie` necerute;
    `TestHarta` — modul hartă: niciun .pdf / .zip cerut, nicio

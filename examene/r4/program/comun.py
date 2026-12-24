@@ -66,6 +66,13 @@ _STRAIN = re.compile(r"(?i)maghiar|german|sarb|slovac|ucrainean|croat|ceh|turc|p
                      r"_lm[a-z]{1,2}[_.]|_lg[_.]|_lmg")
 
 
+def alta_proba_e_c(nume: str) -> bool:
+    """Bac E.c e proba „obligatorie a profilului”: matematică la real, **istorie** la uman. Un fișier E.c fără
+    „matematic” în nume nu e R4 (1.6: la rularea din 24 dec, `E_c_istorie_…` intrase la R4-BAC-MAT)."""
+    n = Path(nume).name.lower()
+    return bool(re.match(r"e_c_", n)) and n.endswith(".pdf") and not re.search(r"matematic|_mate", n)
+
+
 def clasifica(url: str, nume: str) -> dict | None:
     """Din adresă și din numele fișierului: examenul, sesiunea, proba, felul (subiect / barem). None = nu ne trebuie.
 
@@ -86,6 +93,8 @@ def clasifica(url: str, nume: str) -> dict | None:
     limbi = set(_LIMBA.findall(Path(nume).stem.upper()))
     if _STRAIN.search(n) or (limbi and "LRO" not in limbi):
         return None
+    if alta_proba_e_c(nume):
+        return None                                       # Bac E.c istorie (profilul uman): nu e matematică
     if re.search(r"(?i)matematic|^e_c_|_mate", n):
         proba = "matematica"
     elif re.search(r"(?i)roman|^e_a_|limba_si_literatura", n) and "materna" not in n:
