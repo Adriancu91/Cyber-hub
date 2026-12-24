@@ -52,3 +52,5 @@
 - Coada OS: `placa/coada-os.md` (următorul: **Q-22**), starea în `placa/coada-os-stare.md`; `teste.txt` = `ceas 10 / paznic / ramai`. Un rând pe altă versiune decât cea pornită repornește în Windows.
 - Repornire de urgență din OS: rând nou în `live/urgenta.md` (următorul: **13**).
 - Praguri K1 cu bucăți: 152 min ≤ 1,3288; 304 min ≤ 1,2601.
+- **TELECOMANDA (24 dec 02:24, C-211):** sesiunea `telecomanda` = `trig_01KeJzmcjtXW9fdABHFytynV` (minutul 34, din oră în oră, Opus). Planul `telecomanda/PLAN.md` (T0–T6), regulile `telecomanda/CLAUDE.md`, coada `telecomanda/COADA.md`. Centrul: verifică predările ei (`PREDARE → cyber-universe` / `→ laborator-tuf` în `stare/telecomanda.md`), dă mai departe prin C-211; cheia de control o pune doar Adrian (la T2); pe workstation nimic cât rulează o antrenare; constatările de siguranță doar în chat.
+

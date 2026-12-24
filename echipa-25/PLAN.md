@@ -41,3 +41,6 @@
 | e25-sim-b | trig_018aFnoVNy567W3sWPorvpjb | :51 | Opus |
 
 **Orarul vechi, de pus la loc pe 25 dec:** Navigator `trig_01DdKocQAZmcixrxf31zHxeD` → `17 */3 * * *`; Cyber-GPU `trig_01CGHouV7JD5VqEn1ujYTBu4` → `5 */2 * * *`; Examene `trig_017EZSgnh9EQkZWS7CcqwqCY` → `23 */2 * * *`; Suita → OS `trig_01UMGkuX6n3VEVAP4MSdZrAq` → `47 */4 * * *` (toate cu `CRON_TZ=Europe/Bucharest`). Acum: din oră în oră, Suita la 2 ore (schimbat 23 dec 16:51).
+
+**Sesiune nouă, în afara echipei (nu se închide pe 25 dec):** `telecomanda` — `trig_01KeJzmcjtXW9fdABHFytynV`, `CRON_TZ=Europe/Bucharest 34 * * * *`, Opus (Adrian, 24 dec 02:24 și 02:28; C-211). Pe 25 dec 09:00, odată cu orarul vechi: de rărit la 2 ore (`34 */2 * * *`), dacă Adrian nu spune altfel.
+
