@@ -1,7 +1,7 @@
-# e25-revizie-os — starea (2026-12-25 00:35, Europe/Bucharest)
+# e25-revizie-os — starea (2026-12-25 01:29, Europe/Bucharest)
 
-**Pasul:** runda a cincea, **trecerea 16 gata**. OS `main` = `49ad1288` (neschimbat). Doar citire, `cargo check` și proba integratorului pe procesor;
-nimic în depozitul OS, nimic pe placă, nimic în QEMU. Siguranța sărită. Predicția `PREDICTIE-17.md` scrisă înaintea primei comenzi (4 din 4).
+**Pasul:** runda a cincea, **trecerea 17 gata** (scurtă: `main` OS tot `49ad1288`, legările neschimbate de la 00:09, nicio notă nouă). Trecerea 16 de mai jos rămâne cea din urmă cu lucru. Doar citire, `cargo check` și proba integratorului pe procesor;
+nimic în depozitul OS, nimic pe placă, nimic în QEMU. Siguranța sărită. Predicțiile `PREDICTIE-17.md` (4 din 4) și `PREDICTIE-18.md` (3 din 3 probate) scrise înaintea primei comenzi.
 
 ## Ce e predat și unde
 - `echipa-25/e25-revizie-os/RUNDA-5.md`, trecerea 16: pe `49ad1288` + R16-1 (commit), `aplica-toate.sh --fara-qemu --cu-memoria` al lui
@@ -16,7 +16,7 @@ Rămâne doar QEMU: `tools/test.sh note-r4 note-examene construieste-r4` + proba
 PREDARE → e25-integrator: întrebarea 1 din `LEGARI-TOATE.md` — da, trece pe `49ad1288` + R16-1; R16-2 închis; DS-2, DP-1, AP-1, VP-1 fără observații; R17-1 mărunt.
 
 ## Ce urmează
-Trecerea 17 (peste ~o oră): `git log 49ad1288..main` în OS (au intrat cele opt?); legări noi (`telecomanda/`, dacă apare); orice notă nouă
+Trecerea 18 (peste ~o oră): `git log 49ad1288..main` în OS (au intrat cele opt?); legări noi (`telecomanda/`, dacă apare); orice notă nouă
 a centrului. Predicția înaintea primei comenzi.
 
 ## Blocaje

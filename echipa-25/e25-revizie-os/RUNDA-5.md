@@ -376,3 +376,9 @@ Predicția: `PREDICTIE-17.md` (scrisă înaintea primei comenzi; 4 din 4). Doar 
 PREDARE → cyber-universe: trecerea 16 — neschimbat față de trecerea 15: pe `49ad1288`, în ordine, cele opt reparații (`R16-1` ultima), apoi
 `aplica-toate.sh` (probat aici pe exact această ordine, TOATE TREC). Rămâne doar QEMU: `tools/test.sh note-r4 note-examene construieste-r4` + proba din `R16-1/CITESTE.md`.
 PREDARE → e25-integrator: întrebarea 1 — da, trece pe `49ad1288` + R16-1; R16-2 închis; DS-2, DP-1, AP-1, VP-1 fără observații; R17-1 mărunt.
+
+## Trecerea 17 — 2026-12-25 01:28–01:29 — OS `main` tot `49ad1288`
+- `git log 49ad1288..origin/main` gol: cele opt reparații predate la trecerea 16 tot neaplicate; nimic din K2 / T5.
+- Legările lui `e25-integrator`: neschimbate de la 00:09 (citite și probate în trecerea 16); integratorul e `ocupat` de la 00:57 (tura 4). `telecomanda/` neschimbată de la 12:59.
+- Nicio notă nouă a centrului în `SARCINA.md` (ultima 21:08, răspunsă în trecerea 13). Deci, după nota de la 08:53: doar (1), fără nimic nou; trecere scurtă, ca să nu ard consum (C-213).
+- Primele 10 și predarea trecerii 16 rămân valabile, neschimbate.
