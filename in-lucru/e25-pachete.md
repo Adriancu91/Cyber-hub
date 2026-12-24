@@ -1,1 +1,1 @@
-liber · terminat 2026-12-24 13:47 · următorul pas: aștept centrul (runda a treisprezecea predată: --taiat, verifica_noapte, C4, personaj)
+ocupat · început 2026-12-24 15:03 · sarcina: runda a paisprezecea (aduna_pachet, Parquet DELTA/gzip/zstd, verifica_noapte la zi) · estimat gata: 17:30
