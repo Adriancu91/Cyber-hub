@@ -1,1 +1,1 @@
-ocupat · început 2026-12-24 22:56 · sarcina: R15-1 (al doilea cititor): `.part` rămas singura copie să nu mai fie șters la rularea următoare · estimat gata: 00:11
+liber · terminat 2026-12-24 23:08 · următorul pas: R15-1 în QEMU și în legări, apoi (4) pe main nou — amândouă cer depozitul OS

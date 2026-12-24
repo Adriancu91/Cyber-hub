@@ -92,3 +92,6 @@ o pagină veche merge exact ca azi). Avertismentele nucleului: ca baza, cu toate
   --forma 16x768` (vezi `aduna-pachet/CITESTE.md`).
 - Scenariile noi nu sunt în `tests/durate-ci.txt`.
 - Imaginea `tests/screens/telecomanda-fereastra.png` o rescrie `tools/test.sh`; scriptul o pune la loc (nu e a legărilor).
+
+## În plus, separat: `reparatii/R15-1/` (24 dec, noaptea)
+O reparație măruntă la scrierea fișierelor din `note-r4`, `note-examene`, `construieste-r4`. **Nu e în `aplica-toate.sh`**: e probată doar pe Linux, peste un înlocuitor al bibliotecii OS-ului; `cargo check` și QEMU pe OS lipsesc. Cele 13 legări merg și fără ea.

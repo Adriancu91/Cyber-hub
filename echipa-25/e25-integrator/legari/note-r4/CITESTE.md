@@ -58,3 +58,6 @@ fiecare fișier lipsă / stricat, data surselor; rândul de ecran după fiecare 
 ## Adusă la zi, 24 dec, seara (baza `b04649d1`)
 Scrierea lui `--iesire` (ca la NE-1 / CR-1): `.part` nu mai rămâne nici când recitirea dă eroare, nici când numele cerut e un dosar (cod 4). Dacă nota veche s-a șters și
 redenumirea pică, `.part` **rămâne** dinadins (e singura copie întreagă), iar mesajul îi spune numele. Un caz în plus în scenariu (`--iesire` un dosar). Rămân NR-1 și NR-2, mărunte.
+
+## R15-1, 24 dec, noaptea
+`.part` rămas singura copie era șters de rularea următoare. Reparația e **separată**, `../reparatii/R15-1/` (probată pe Linux, nu încă în OS); `legare.diff` e neschimbată.

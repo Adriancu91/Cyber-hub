@@ -1,0 +1,10 @@
+[package]
+name = "banc_r15"
+version = "0.0.0"
+edition = "2021"
+[dependencies]
+cyber_user = { path = "cyber_user" }
+note_r4 = { path = "../t/user/note_r4" }
+note_examene = { path = "../t/user/note_examene" }
+construieste_r4 = { path = "../t/user/construieste_r4" }
+[workspace]

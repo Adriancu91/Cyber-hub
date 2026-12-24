@@ -64,3 +64,6 @@ refăcut (cu generatorul `e25-note`, sămânța 2424, 40 B) trebuie să dea acel
 - **CR-3:** `--dest ""` = refuz (cod 2), nu rădăcina discului. La Python, `""` e dosarul curent; programele OS-ului nu au așa ceva.
 - **CR-2, de știut:** mai strict decât `argparse`: `--dest=D`, prescurtările (`--de D`) și `-h` sunt refuzate cu 2; se scrie `--dest D`.
 - Scenariul are trei rulări în plus: `SHA256SUMS` un dosar → 4, fără `.part`; aceeași comandă după aceea → aceleași fișiere; `--dest` gol → 2.
+
+## R15-1, 24 dec, noaptea
+`.part` rămas singura copie era șters de rularea următoare. Reparația e **separată**, `../reparatii/R15-1/` (probată pe Linux, nu încă în OS); `legare.diff` e neschimbată.
