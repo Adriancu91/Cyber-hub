@@ -1,4 +1,4 @@
-# SIM-A2 — Adam-mini la mai mare și mai lung, cu rețeta lui Kronos — predicția (scrisă 2026-12-24 20:10, ÎNAINTEA cifrelor probei)
+# SIM-A2 — Adam-mini la mai mare și mai lung, cu rețeta lui Kronos — predicția (scrisă 2026-12-24 19:55, ÎNAINTEA cifrelor probei)
 
 Cerută de centru în nota din 24 dec 19:15 (`../SARCINA.md`). Totul e **SIMULARE pe procesor** (2 fire), pe mașina comună
 (`../cod/model.py`, PyTorch), nu pe placă și nu pe oracolul din `gpu-compute` (motivul: `../simA/PREDICTIE.md`, „De ce nu pe oracol”).

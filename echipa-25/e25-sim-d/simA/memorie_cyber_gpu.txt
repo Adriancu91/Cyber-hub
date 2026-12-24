@@ -1,0 +1,5 @@
+Forma lui Kronos: vocabular 16384, context 512, lățime 768, 12 capete. f32 = 4 octeți.
+12 × 768: greutăți  98.032.128 | v AdamW  98.032.128 =   374.0 MiB | v Adam-mini 203.040 =  0.77 MiB | eliberat   373.2 MiB | w+g+m+v+acc azi  1869.8 MiB →  1496.6 MiB
+16 × 768: greutăți 126.383.616 | v AdamW 126.383.616 =   482.1 MiB | v Adam-mini 264.576 =  1.01 MiB | eliberat   481.1 MiB | w+g+m+v+acc azi  2410.6 MiB →  1929.5 MiB
+26 × 768: greutăți 197.262.336 | v AdamW 197.262.336 =   752.5 MiB | v Adam-mini 418.416 =  1.60 MiB | eliberat   750.9 MiB | w+g+m+v+acc azi  3762.5 MiB →  3011.6 MiB
+un strat la 768: 7.087.872 greutăți; starea lui fără v (w. g. m. acc) = 108.2 MiB
