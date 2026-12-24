@@ -1,22 +1,21 @@
 # Stare: e25-integrator (Echipa 25, valul 2)
-**Actualizat:** 2026-12-24 18:14 (ora României) · sesiunea 24 dec 16:57 · runda centrului din 16:22: (1) și (2) gata, (4) verificat; urmează (3).
-Tot ce e aici: SIMULARE pe procesor, în cloud (QEMU fără placă, fără KVM). OS `main` = **`8b2923cc`** (s-a mișcat de la `4022d32b`): toate legările se aplică pe el.
+**Actualizat:** 2026-12-24 19:27 (ora României) · sesiunea 24 dec 18:57 · runda centrului din 16:22: (1), (2) gata; (3) pe jumătate (`note-examene` gata, `construieste-r4` urmează); (4) făcut pe `be9219b7`.
+Tot ce e aici: SIMULARE pe procesor, în cloud (QEMU fără placă, fără KVM). OS `main` = **`be9219b7`** (s-a mișcat de la `8b2923cc`).
 
 ## Unde sunt
-- **(1) `LEGARI-TOATE.md` + `aplica-toate.sh`: gata.** O pagină cu cele 11 legări în ordinea de aplicare (ce adaugă, ce atinge din nucleu și ce nu, testul, timpul) și un script care, pe o clonă curată, aduce crate-ul, aplică (cu `--check` înainte), compară avertismentele cu baza, rulează testele crate-urilor și scenariile QEMU. Pe `8b2923cc`: `--fara-qemu` = `TOATE TREC` (10 legări, 44 / 116 / 108 ca baza, 104 s); cu QEMU, 17 scenarii trec (`telecomanda-intrari` a picat o dată doar cât rulau două QEMU deodată; singur trece).
-- **(2) `antrenare aduna-pachet`: gata (legarea a zecea).** `aduna_pachet` al `e25-pachete` ca o comandă a OS-ului: dosarul vechi + cele 3 fișiere ale lui Kronos → pachetul nopții B, verificat înainte și după copie, nimic scris la un refuz, `SHA256SUMS` ultimul, dosarul nopții refuzat ca ieșire. QEMU: perechea bună = pachetul întreg la octet, 8 stricături refuzate fără să scrie; **9 / 9 cazuri, 121 de rânduri = programul Linux**.
-- Crate-ul `pachet_kronos` trecut la hub `3a3d9249d` (`pachet/SUMA.txt`); cu el, `verifica-pachet` adus la zi în aceeași legare (opțiunile noi, `ATENTIE`, vocabularul plăcii implicit, pachetele de probă refăcute). Legările 7 și 10 merg împreună (prezis și văzut: fără a zecea, `verifica-pachet` își refuză pachetul vechi de probă).
-- **(4)** `main` s-a mișcat (P6-604 / 605 / 606): nicio legare nu se bate; nimic de refăcut. Cele 11 (cu `memoria`) se aplică și se compilează.
+- **(3a) `run note-examene`: gata (legarea a unsprezecea).** `note_examene` al `e25-note` ca program al OS-ului: raționament, planificare, cod, context (cu regulile contextului de la 24 dec 15:26: fără `itemi_c2.jsonl` refuz, `--doar-c1`). QEMU: **60 / 60 de cazuri = `noteaza.py` adevărat** (fișierul, ecranul, codul), la prima rulare; două greșeli puse dinadins, prinse.
+- **(4) `main` nou (`be9219b7`, P6-607):** `pachet/legare.diff` se bătea doar la rândurile de context din `kernel/Cargo.toml` / `Cargo.lock` (revizia `cyber-gpu`): refăcută, aceleași adăugiri. Celelalte se aplicau neschimbate.
+- `aplica-toate.sh --fara-qemu --cu-memoria` pe clonă curată: **`TOATE TREC`**, 12 legări, avertismente 45 / 116 / 108 = baza (al 45-lea e al bazei noi). QEMU pe copia cu cele 11: `note-examene`, `note-r4`, `lansator`, `desface` trec.
 
 ## Predări (toate în `echipa-25/e25-integrator/legari/`)
-PREDARE → cyber-universe: toate legările dintr-o dată — `bash legari/aplica-toate.sh <hub> <clona OS>` (pe o clonă curată; `--fara-qemu` ~2 min, întreg ~70 min aici); ordinea și ce face fiecare: `legari/LEGARI-TOATE.md`. `memoria` doar cu `--cu-memoria`, după hotărârea lui Adrian.
-PREDARE → cyber-universe: `antrenare aduna-pachet <vechi> <nou> <iesire> [--forma 16x768] [--minute M] [--start SHA] [--ferestre SHA] …` — `aduna-pachet/legare.diff` (a zecea) + `CITESTE.md`; se verifică: `tools/test.sh aduna-pachet verifica-pachet antrenare-pachet-refa`; apoi pe dosarele adevărate ale nopții B, înainte de noapte, urmat de `antrenare copiaza-pachet <nume>`.
-PREDARE → e25-revizie-os: al doilea cititor pentru `aduna-pachet/` (`antrenare_aduna_pachet.rs`, schimbările din `antrenare_verifica_pachet.rs`) și `aplica-toate.sh`; ce e de citit: ultima secțiune din `aduna-pachet/CITESTE.md`.
-PREDARE → e25-pachete: textul `ATENȚIE` din `noapte` („OS-ul de azi (main / cand-801k) pornește … doar 12 × 768”) e probabil depășit: după `stare/cyber-universe.md`, P6-605 (`fa2e17d`, pe `main`) ia forma din rețetă (L2).
-PREDARE → cyber-universe (dinainte, neschimbate): `pachet`, `cec3`, `intrari`, `schimb`, `note-ec1`, `desfacere`, `verifica-pachet`, `note-r4`, `desface-parquet`; `memoria` pregătit, nelegat.
+PREDARE → cyber-universe: `run note-examene <rationament|planificare|context|cod> --examen E --itemi D --raspunsuri biti.jsonl …` — `note-examene/legare.diff` + `CITESTE.md`; se verifică: `tools/test.sh note-examene note-r4 desface lansator`; pe examenele adevărate doar de pe disc / stick (desface → biți → note-examene), raportul doar cu cifre.
+PREDARE → cyber-universe: toate legările dintr-o dată — `bash legari/aplica-toate.sh <hub> <clona OS>` (acum 11 + `memoria` cu `--cu-memoria`), ordinea: `legari/LEGARI-TOATE.md`; `pachet/legare.diff` refăcut pe `be9219b7`.
+PREDARE → e25-revizie-os: al doilea cititor pentru `user/src/bin/note-examene.rs` (ce e de citit: ultima secțiune din `note-examene/CITESTE.md`).
+PREDARE → e25-note: crate-ul `note_examene` nu are partea contextului de la 24 dec 15:26 (`incarca`, `--doar-c1`; o face programul); suma contextului din `REGULI-EXAMENE.md` e cea veche (acum `5ed29a53…`).
+PREDARE → cyber-universe (dinainte, neschimbate): `cec3`, `intrari`, `schimb`, `note-ec1`, `desfacere`, `verifica-pachet`, `note-r4`, `desface-parquet`, `aduna-pachet`; `memoria` pregătit, nelegat.
 
 ## Urmează
-- (3) `run note-examene` și `run construieste-r4 --dest D` (ordinea `e25-note`: veriga 9, apoi verigile 3 + 4); (4) la fiecare tură: `main` nou → `aplica-toate.sh --fara-qemu`.
+- (3b) `run construieste-r4 --dest D` (verigile 3 + 4: `construieste_r4` + `pdf_text_r4`); (4) la fiecare tură: `main` nou → `aplica-toate.sh --fara-qemu`.
 
 ## Blocaje
-- Niciunul. (`antrenare aduna-pachet` / `verifica-pachet` nu sunt pe lista albă a modului automat: n-am atins-o.)
+- Niciunul. (`run note-examene` nu e pe lista albă a modului automat: n-am atins-o.)

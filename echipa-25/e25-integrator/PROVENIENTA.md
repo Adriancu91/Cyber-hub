@@ -21,3 +21,10 @@ Tabelele de probă: făcute de `legari/memoria/proba/fa_tabele` cu același crat
 `e25-pachete` (citit ca idee, nu tradus); judecata = `pachet_kronos::aduna` + `noapte` (hub `3a3d9249d`), neschimbate. Datele de probă: făcute de
 `legari/aduna-pachet/proba/fa_perechi` (codul nostru din `verifica-pachet/proba/fa_pachete`, refolosit) din `pachet_kronos/tests/aur/a2/jumatate`.
 `aplica-toate.sh` și `LEGARI-TOATE.md`: scrise de noi. Nicio sursă din afara proiectului.
+
+## `note-examene` (24 dec 2026, seara)
+- Programul `user/src/bin/note-examene.rs`: scris de noi; pașii după `main()` / `incarca` din `examene/<examen>/program/noteaza.py` ale hub-ului
+  (citite, nu traduse rând cu rând); notarea = crate-ul `note_examene` al `e25-note`, citirea JSON / SHA-256 = crate-ul `note_r4` al `e25-note`.
+  Ajutoarele de disc (`write_out`, `read_opt`) sunt cele ale programului nostru `note-r4`.
+- Cazurile probei (`note-examene/proba/fa_cazuri.py`): din vectorii `e25-note/vectori/examen_*.json` (structură, biți inventați), răspunsuri
+  inventate; rezultatul așteptat = `noteaza.py` adevărat, Python 3.12. Niciun text de examen.

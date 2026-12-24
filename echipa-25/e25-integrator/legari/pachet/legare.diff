@@ -1,5 +1,5 @@
 diff --git a/kernel/Cargo.lock b/kernel/Cargo.lock
-index 5bddbaa..731f810 100644
+index b0284bba..cc309f44 100644
 --- a/kernel/Cargo.lock
 +++ b/kernel/Cargo.lock
 @@ -41,6 +41,7 @@ dependencies = [
@@ -13,19 +13,19 @@ index 5bddbaa..731f810 100644
 @@ -137,3 +138,7 @@ dependencies = [
  name = "nvidia-rm570"
  version = "0.1.0"
- source = "git+https://github.com/Adriancu91/cyber-gpu?rev=253b531#253b5318772744aafe253f6ee61307e12cb7458e"
+ source = "git+https://github.com/Adriancu91/cyber-gpu?rev=bed4c46#bed4c46ef039ea8c590182cc4fc7f782b5ec8a91"
 +
 +[[package]]
 +name = "pachet_kronos"
 +version = "0.1.0"
 diff --git a/kernel/Cargo.toml b/kernel/Cargo.toml
-index f1474e7..83680a8 100644
+index ffaaba74..e3839b31 100644
 --- a/kernel/Cargo.toml
 +++ b/kernel/Cargo.toml
-@@ -30,6 +30,9 @@ nvidia-ga104 = { git = "https://github.com/Adriancu91/cyber-gpu", rev = "253b531
- gpu-compute = { git = "https://github.com/Adriancu91/cyber-gpu", rev = "253b531" }
+@@ -30,6 +30,9 @@ nvidia-ga104 = { git = "https://github.com/Adriancu91/cyber-gpu", rev = "bed4c46
+ gpu-compute = { git = "https://github.com/Adriancu91/cyber-gpu", rev = "bed4c46" }
  # SIMULATION only (`gpu identifica --sim` in test builds); never compiled into the kernel people boot.
- gpu-sim = { git = "https://github.com/Adriancu91/cyber-gpu", rev = "253b531", optional = true }
+ gpu-sim = { git = "https://github.com/Adriancu91/cyber-gpu", rev = "bed4c46", optional = true }
 +# Echipa 25 (step 3): Kronos's training package without Python (hub echipa-25/e25-pachete/pachet_kronos, copied by
 +# legari/pachet/aduce.sh): the window draws, KFE1, SHA256SUMS, the recipe's JSON.
 +pachet_kronos = { path = "../pachet_kronos" }
@@ -34,7 +34,7 @@ index f1474e7..83680a8 100644
  # P6-40 (C-52): the TEST STICK for the I6 window with Adrian: `gpu i6 --scrie` may write to the card (Bus Master, GSP
 diff --git a/kernel/src/shell/antrenare_pachet_refa.rs b/kernel/src/shell/antrenare_pachet_refa.rs
 new file mode 100644
-index 0000000..646b1e4
+index 00000000..646b1e43
 --- /dev/null
 +++ b/kernel/src/shell/antrenare_pachet_refa.rs
 @@ -0,0 +1,149 @@
@@ -188,7 +188,7 @@ index 0000000..646b1e4
 +    Ok(())
 +}
 diff --git a/kernel/src/shell/mod.rs b/kernel/src/shell/mod.rs
-index d6840e2..8dbd594 100644
+index 2a603caf..2346112c 100644
 --- a/kernel/src/shell/mod.rs
 +++ b/kernel/src/shell/mod.rs
 @@ -17,6 +17,7 @@ pub mod antrenare_ferestre; // P6-519: the windows of the patch phase
@@ -216,7 +216,7 @@ index d6840e2..8dbd594 100644
              // P6-100 (C-148 point 5): the computer's own disks as seen at start-up (reads only).
 diff --git a/pachet_kronos/README.md b/pachet_kronos/README.md
 new file mode 100644
-index 0000000..10008b0
+index 00000000..10008b0c
 --- /dev/null
 +++ b/pachet_kronos/README.md
 @@ -0,0 +1,8 @@
@@ -230,7 +230,7 @@ index 0000000..10008b0
 +**Nu se schimbă aici:** o schimbare se face în hub și se aduce din nou cu `aduce.sh`.
 diff --git a/tests/disk/pachet-refa/harta-alta.json b/tests/disk/pachet-refa/harta-alta.json
 new file mode 100644
-index 0000000..e8c4551
+index 00000000..e8c45515
 --- /dev/null
 +++ b/tests/disk/pachet-refa/harta-alta.json
 @@ -0,0 +1,74 @@
@@ -310,7 +310,7 @@ index 0000000..e8c4551
 +}
 diff --git a/tests/disk/pachet-refa/harta-amestec.json b/tests/disk/pachet-refa/harta-amestec.json
 new file mode 100644
-index 0000000..364444f
+index 00000000..364444f1
 --- /dev/null
 +++ b/tests/disk/pachet-refa/harta-amestec.json
 @@ -0,0 +1,74 @@
@@ -390,7 +390,7 @@ index 0000000..364444f
 +}
 diff --git a/tests/disk/pachet-refa/harta-uniform.json b/tests/disk/pachet-refa/harta-uniform.json
 new file mode 100644
-index 0000000..364444f
+index 00000000..364444f1
 --- /dev/null
 +++ b/tests/disk/pachet-refa/harta-uniform.json
 @@ -0,0 +1,74 @@
@@ -470,7 +470,7 @@ index 0000000..364444f
 +}
 diff --git a/tests/disk/pachet-refa/pachete/alta-samanta/FORMAT.md b/tests/disk/pachet-refa/pachete/alta-samanta/FORMAT.md
 new file mode 100644
-index 0000000..b4d245c
+index 00000000..b4d245ca
 --- /dev/null
 +++ b/tests/disk/pachet-refa/pachete/alta-samanta/FORMAT.md
 @@ -0,0 +1,24 @@
@@ -500,7 +500,7 @@ index 0000000..b4d245c
 +ceas, nu la un pas fix. Pașii rulării de referință pe faze sunt în `reteta.json` → `referinta`.
 diff --git a/tests/disk/pachet-refa/pachete/alta-samanta/SHA256SUMS b/tests/disk/pachet-refa/pachete/alta-samanta/SHA256SUMS
 new file mode 100644
-index 0000000..f172585
+index 00000000..f1725850
 --- /dev/null
 +++ b/tests/disk/pachet-refa/pachete/alta-samanta/SHA256SUMS
 @@ -0,0 +1,3 @@
@@ -610,7 +610,7 @@ HcmV?d00001
 
 diff --git a/tests/disk/pachet-refa/pachete/alta-samanta/reteta.json b/tests/disk/pachet-refa/pachete/alta-samanta/reteta.json
 new file mode 100644
-index 0000000..57a550a
+index 00000000..57a550af
 --- /dev/null
 +++ b/tests/disk/pachet-refa/pachete/alta-samanta/reteta.json
 @@ -0,0 +1,130 @@
@@ -747,7 +747,7 @@ index 0000000..57a550a
 \ No newline at end of file
 diff --git a/tests/disk/pachet-refa/pachete/amestec/FORMAT.md b/tests/disk/pachet-refa/pachete/amestec/FORMAT.md
 new file mode 100644
-index 0000000..b4d245c
+index 00000000..b4d245ca
 --- /dev/null
 +++ b/tests/disk/pachet-refa/pachete/amestec/FORMAT.md
 @@ -0,0 +1,24 @@
@@ -777,7 +777,7 @@ index 0000000..b4d245c
 +ceas, nu la un pas fix. Pașii rulării de referință pe faze sunt în `reteta.json` → `referinta`.
 diff --git a/tests/disk/pachet-refa/pachete/amestec/SHA256SUMS b/tests/disk/pachet-refa/pachete/amestec/SHA256SUMS
 new file mode 100644
-index 0000000..7fa3a7d
+index 00000000..7fa3a7d0
 --- /dev/null
 +++ b/tests/disk/pachet-refa/pachete/amestec/SHA256SUMS
 @@ -0,0 +1,3 @@
@@ -887,7 +887,7 @@ HcmV?d00001
 
 diff --git a/tests/disk/pachet-refa/pachete/amestec/reteta.json b/tests/disk/pachet-refa/pachete/amestec/reteta.json
 new file mode 100644
-index 0000000..213cabb
+index 00000000..213cabbf
 --- /dev/null
 +++ b/tests/disk/pachet-refa/pachete/amestec/reteta.json
 @@ -0,0 +1,130 @@
@@ -1024,7 +1024,7 @@ index 0000000..213cabb
 \ No newline at end of file
 diff --git a/tests/disk/pachet-refa/pachete/octet/FORMAT.md b/tests/disk/pachet-refa/pachete/octet/FORMAT.md
 new file mode 100644
-index 0000000..b4d245c
+index 00000000..b4d245ca
 --- /dev/null
 +++ b/tests/disk/pachet-refa/pachete/octet/FORMAT.md
 @@ -0,0 +1,24 @@
@@ -1054,7 +1054,7 @@ index 0000000..b4d245c
 +ceas, nu la un pas fix. Pașii rulării de referință pe faze sunt în `reteta.json` → `referinta`.
 diff --git a/tests/disk/pachet-refa/pachete/octet/SHA256SUMS b/tests/disk/pachet-refa/pachete/octet/SHA256SUMS
 new file mode 100644
-index 0000000..7fa3a7d
+index 00000000..7fa3a7d0
 --- /dev/null
 +++ b/tests/disk/pachet-refa/pachete/octet/SHA256SUMS
 @@ -0,0 +1,3 @@
@@ -1164,7 +1164,7 @@ HcmV?d00001
 
 diff --git a/tests/disk/pachet-refa/pachete/octet/reteta.json b/tests/disk/pachet-refa/pachete/octet/reteta.json
 new file mode 100644
-index 0000000..213cabb
+index 00000000..213cabbf
 --- /dev/null
 +++ b/tests/disk/pachet-refa/pachete/octet/reteta.json
 @@ -0,0 +1,130 @@
@@ -1301,7 +1301,7 @@ index 0000000..213cabb
 \ No newline at end of file
 diff --git a/tests/disk/pachet-refa/pachete/uniform/FORMAT.md b/tests/disk/pachet-refa/pachete/uniform/FORMAT.md
 new file mode 100644
-index 0000000..b4d245c
+index 00000000..b4d245ca
 --- /dev/null
 +++ b/tests/disk/pachet-refa/pachete/uniform/FORMAT.md
 @@ -0,0 +1,24 @@
@@ -1331,7 +1331,7 @@ index 0000000..b4d245c
 +ceas, nu la un pas fix. Pașii rulării de referință pe faze sunt în `reteta.json` → `referinta`.
 diff --git a/tests/disk/pachet-refa/pachete/uniform/SHA256SUMS b/tests/disk/pachet-refa/pachete/uniform/SHA256SUMS
 new file mode 100644
-index 0000000..6d3a6d8
+index 00000000..6d3a6d8c
 --- /dev/null
 +++ b/tests/disk/pachet-refa/pachete/uniform/SHA256SUMS
 @@ -0,0 +1,3 @@
@@ -1397,7 +1397,7 @@ HcmV?d00001
 
 diff --git a/tests/disk/pachet-refa/pachete/uniform/reteta.json b/tests/disk/pachet-refa/pachete/uniform/reteta.json
 new file mode 100644
-index 0000000..a78dbbf
+index 00000000..a78dbbfd
 --- /dev/null
 +++ b/tests/disk/pachet-refa/pachete/uniform/reteta.json
 @@ -0,0 +1,122 @@
@@ -1525,10 +1525,10 @@ index 0000000..a78dbbf
 +}
 \ No newline at end of file
 diff --git a/tests/scenarios.txt b/tests/scenarios.txt
-index 5928d88..b8985e9 100644
+index 61661d54..8fe15b70 100644
 --- a/tests/scenarios.txt
 +++ b/tests/scenarios.txt
-@@ -381,6 +381,7 @@ antrenare-kronos-reluare-bucati | test-gpu-sim | success | TASTATURA: astept tas
+@@ -383,6 +383,7 @@ antrenare-kronos-reluare-bucati | test-gpu-sim | success | TASTATURA: astept tas
  lucrare-antrenare | test-gpu-sim,test-lucrare-antrenare | success | TASTATURA: astept taste;;lucrare antr: pornita (2 pasi pe tur, 1 tururi;;antrenare kronos-sim: O1-6 punct de control la pasul 10: /disk/la/punct.ck;;antrenare kronos-sim: O1-6 TAIAT dupa pasul 13 (pana de curent simulata);;lucrare antr: INTRERUPTA (pana de curent simulata) in turul 1, pasul 1;;antr: in lucru · tururi terminate 0, pasul urmator 1;;punct de control /disk/la/punct.ck: pasul 10 (faza ;;lucrare antr: RELUATA dupa o intrerupere (reluarea nr. 1): turul 1, pasul 1; 0 pasi facuti inainte;;lucrare antr: pasul se reia de la punctul de control /disk/la/punct.ck (scris de acest pas: nimic -> ;;antrenare kronos-sim: O1-6 reluare: punctul de control /disk/la/punct.ck citit (pasul 10, AdamW t = 10);;antrenare kronos-sim: O1-6 rularea reluata de la pasul 10 a ajuns la pasul 24: modelul SHA-256 03fdea09139f45aa;;lucrare antr: TERMINATA (toate tururile): 1 tururi terminate, 2 pasi facuti;;lucrare vechi: pornita (1 pasi pe tur;;antrenare kronos-sim: O1-6 TAIAT dupa pasul 3 (pana de curent simulata);;lucrare vechi: INTRERUPTA (pana de curent simulata);;lucrare vechi: RELUATA dupa o intrerupere (reluarea nr. 1);;lucrare vechi: punctul de control /disk/la/punct.ck e de dinaintea pasului;;antrenare kronos-sim: O1-6 punct de control la pasul 20: /disk/la/punct.ck;;antrenare kronos-sim: O1-4 modelul KGR1 F32 (476256 octeti, SHA-256 03fdea09139f45aa);;antrenare kronos-sim: O1-5 pe disc: /disk/la/model.kgr;;lucrare vechi: TERMINATA (toate tururile): 1 tururi terminate, 1 pasi facuti;;antrenare punct: /disk/la/punct.ck: pasul 20 (faza ;;doar antetul; verificarea intreaga: antrenare control /disk/la/punct.ck;;TEST READY | | -m 1G timeout=1500 disk=lucrare-antrenare.img keys=l u c r a r e spc a n t r ret asteapta=antr:~INTRERUPTA l u c r a r e spc s t a r e spc a n t r ret asteapta=antr:~in~lucru l u c r a r e spc a n t r ret asteapta=antr:~TERMINATA l u c r a r e spc v e c h i ret asteapta=vechi:~INTRERUPTA l u c r a r e spc v e c h i ret asteapta=vechi:~TERMINATA a n t r e n a r e spc p u n c t spc slash d i s k slash l a slash p u n c t dot c k ret asteapta=antetul t e s t minus g a t a ret
  antrenare-punct-bucati | test-gpu-sim | success | TASTATURA: astept taste;;antrenare control proba-bucati: punctul A:;;bucati de 128 KiB;;recitit ACEIASI BITI;;pana inainte de prima bucata: citit punctul A INTREG;;pana la jumatatea bucatilor: citit punctul A INTREG;;pana toate bucatile scrise, inainte de index: citit punctul A INTREG;;pana dupa index, inainte de stergerea celor vechi: citit punctul B INTREG;;pana in 4 locuri: de fiecare data un punct intreg;;un octet schimbat in bucata 1: REFUZAT;;bucata 1 lipsa: REFUZAT;;un fisier, un octet stricat dupa scriere: REFUZAT la recitire, punctul vechi ramane INTREG;;bucati -> un fisier;;fara resturi;;antrenare control proba-bucati: TRECE;;TEST READY | | -m 1G timeout=600 disk=disk-punct-bucati.img keys=a n t r e n a r e spc c o n t r o l spc p r o b a minus b u c a t i spc slash d i s k slash p b ret asteapta=bucati:~TRECE t e s t minus g a t a ret
  antrenare-pachet | test-gpu-sim | success | TASTATURA: astept taste;;antrenare pachet: sumele SHA-256: 4 fisiere la fel ca in SHA256SUMS;;antrenare pachet: reteta 1: buget 2280 s, bucati 912 s (K = 4), adunare 2, lot 12, context 512;;antrenare pachet: ferestre.bin: 1 pasi, 24 ferestre, 7 grupe = ale retetei;;antrenare pachet: start_f32.kgr: 11 chei, kronos_gpt F32, forma retetei, vocabular 32000;;antrenare pachet: proba: pachetul bun PRIMIT;;antrenare pachet: proba: un octet schimbat -> REFUZAT (ferestre.bin: suma SHA-256 diferita;;antrenare pachet: proba: o suma lipsa -> REFUZAT (start_f32.kgr lipseste din SHA256SUMS);;antrenare pachet: proba: ferestrele altei retete -> REFUZAT (ferestre.bin:;;antrenare pachet: proba: startul altei forme -> REFUZAT (start_f32.kgr: n_straturi diferit de reteta;;antrenare pachet: proba: pachete stricate refuzate 4 din 4;;antrenare pachet: proba: pachetul bun scris la loc;;antrenare pachet: proba: TRECE;;antrenare pachet: /disk/pachet-proba: PACHET BUN;;antrenare pachet: /nu: REFUZAT: nu pot citi /nu/SHA256SUMS;;TEST READY | | -m 1G timeout=300 disk=disk-pachet.img keys=a n t r e n a r e spc p a c h e t spc minus minus p r o b a spc slash d i s k slash p a c h e t minus p r o b a ret asteapta=proba:~TRECE a n t r e n a r e spc p a c h e t spc slash d i s k slash p a c h e t minus p r o b a ret asteapta=pachet-proba:~PACHET~BUN a n t r e n a r e spc p a c h e t spc slash n u ret asteapta=/nu:~REFUZAT t e s t minus g a t a ret

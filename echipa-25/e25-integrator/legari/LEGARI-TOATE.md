@@ -17,7 +17,7 @@ legare `git apply --check`, apoi `git apply`, **în ordinea de mai jos**; din no
 `cargo check` al `user/`; `cargo test --release` al crate-urilor legate (pe o copie, pentru calculatorul gazdă); la capăt
 `tools/test.sh` cu scenariile de mai jos. Se oprește la prima problemă și spune unde (`PICA: …`; jurnalele în `build/aplica-toate/`).
 Nu face commit și nu urcă nimic: după `TOATE TREC` faceți voi commit-ul (unul pe legare sau unul pentru toate).
-`--cu-memoria` adaugă a unsprezecea legare (`memoria/`) — **doar după hotărârea lui Adrian**.
+`--cu-memoria` adaugă a douăsprezecea legare (`memoria/`) — **doar după hotărârea lui Adrian**.
 
 ## Ordinea și ce face fiecare
 Coloana „nucleu” = ce fișiere ale nucleului atinge legarea în afară de proba ei (`kernel/src/tests/…` și rândul `#[cfg(feature =
@@ -36,12 +36,20 @@ Coloana „nucleu” = ce fișiere ale nucleului atinge legarea în afară de pr
 | 8 | `note-r4/` | `run note-r4 noteaza\|scurgeri …`: nota R4 fără Python (și .parquet) | `main.rs` (proba) | `kronos`, `desface`, lista albă | `note-r4` | ~2 min |
 | 9 | `desface-parquet/` | `run desface context … --parquet <fișier>`: C2 / C3 direct din parquet | `main.rs` (proba) | crate-ul `desface_examene`, `pagina`, mesajele vechi ale lui `desface` | `desface-parquet`, `desface` | ~4 min |
 | 10 | `aduna-pachet/` | `antrenare aduna-pachet <vechi> <nou> <iesire> …`: pachetul nopții din dosarul vechi + cele 3 fișiere ale lui Kronos; și `verifica-pachet` la zi (opțiunile noi, `ATENTIE`) | `shell/antrenare_aduna_pachet.rs` (nou), `shell/antrenare_verifica_pachet.rs`, `shell/mod.rs` | `copiaza-pachet` (dosarul nopții e refuzat ca ieșire), antrenarea, lista albă | `aduna-pachet`, `verifica-pachet` | ~6 min |
-| 11 | `memoria/` **(NELEGAT)** | `run kronos … --memoria <tabel>`: amestecul `numarari` la alegerea greedy, oprit implicit | `main.rs` (proba) | `kgr.rs`, antrenarea, notele, `--gpu` | `kronos-memoria`, `kronos-kgr`, `kronos-note-ec1` | ~15 min |
+| 11 | `note-examene/` | `run note-examene rationament\|planificare\|context\|cod …`: notele celor patru examene noi fără Python (și `--doar-c1` al contextului de la 24 dec) | `main.rs` (proba) | `kronos`, `desface`, `note-r4`, lista albă | `note-examene` | ~5 min |
+| 12 | `memoria/` **(NELEGAT)** | `run kronos … --memoria <tabel>`: amestecul `numarari` la alegerea greedy, oprit implicit | `main.rs` (proba) | `kgr.rs`, antrenarea, notele, `--gpu` | `kronos-memoria`, `kronos-kgr`, `kronos-note-ec1` | ~15 min |
 
-**În total, fără `memoria`:** 10 legări, 17 scenarii QEMU; aici ~65 de minute plus ~5 minute de `cargo check` / teste de crate (`--fara-qemu` singur: 104 s, cu construirea dinainte). Pe TUF / cu KVM: mai repede. **Legările 7 și 10 merg împreună** cu crate-ul din `pachet/SUMA.txt`: `verifica-pachet` singur, cu crate-ul nou, își refuză pachetul de probă (amestecul cu spații, regula nouă `comanda_os`); a zecea îl aduce la zi.
+**În total, fără `memoria`:** 11 legări, 18 scenarii QEMU; aici ~70 de minute plus ~5 minute de `cargo check` / teste de crate (`--fara-qemu` singur: 104 s, cu construirea dinainte). Pe TUF / cu KVM: mai repede. **Legările 7 și 10 merg împreună** cu crate-ul din `pachet/SUMA.txt`: `verifica-pachet` singur, cu crate-ul nou, își refuză pachetul de probă (amestecul cu spații, regula nouă `comanda_os`); a zecea îl aduce la zi.
 Niciuna nu schimbă `kernel/src/` fără proba ei, în afară de: consola (`shell/`: legările 1, 7, 10, doar comenzi noi, citire de
 fișiere și scriere doar în dosarul cerut la 10) și Telecomanda (`net/telecomanda*`, `ui/`: legările 2–4, toate după `salut 1 cec3`;
-o pagină veche merge exact ca azi). Avertismentele nucleului: **44 / 116 / 108**, ca baza, cu toate legările.
+o pagină veche merge exact ca azi). Avertismentele nucleului: ca baza, cu toate legările (pe `8b2923cc` 44 / 116 / 108; pe `be9219b7` **45 / 116 / 108** — al 45-lea e al bazei).
+
+## Ce a ieșit aici, a doua tură (24 dec seara, baza `be9219b7`)
+| Proba | Rezultat |
+|---|---|
+| `main` s-a mișcat (`8b2923cc` → `be9219b7`, P6-607, Cyber-GPU `bed4c46`): legările de dinainte | 9 din 10 se aplicau; **`pachet/` se bătea** doar la rândurile de context din `kernel/Cargo.toml` / `kernel/Cargo.lock` (revizia `cyber-gpu`): refăcută pe baza nouă, aceleași adăugiri |
+| `aplica-toate.sh … --fara-qemu --cu-memoria` pe o clonă curată (12 legări, cu `note-examene`) | **`TOATE TREC`**: avertismente 45 / 116 / 108 = baza; `user/` 0 erori; teste: `codec` 9, `intrari` 8, `schimb` 8, `note_r4` 2, `note_examene` 1 (0 pică); 203 s |
+| QEMU, pe copia cu cele zece + `note-examene`: `note-examene`, `note-r4`, `lansator`, `desface` | `note-examene` **60 / 60** = Python; `note-r4` 40 / 40, `lansator`, `desface` trec (tools/test.sh: 4 / 4) |
 
 ## Ce a ieșit aici (24 dec, baza `8b2923cc`)
 | Proba | Rezultat |
