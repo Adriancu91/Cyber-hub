@@ -1,0 +1,21 @@
+{
+ "sursa": "https://huggingface.co/datasets/loretoparisi/tatoeba-sentences/resolve/main/sentences.csv",
+ "licenta": "CC BY 2.0 FR (Tatoeba, propoziții scrise de oameni), copia loretoparisi/tatoeba-sentences",
+ "marime_octeti": 483496929,
+ "sha256": "24f8e89aafa04329417867f10eb4d17933950e769fc354268050a685b5640bf9",
+ "propozitii_ron": 27516,
+ "blocuri": 276,
+ "bloc": 100,
+ "amestec": "random.Random(25).shuffle pe blocuri de 100 propoziții la rând",
+ "scoase_din_proba_identice_cu_felia": 0,
+ "felie": {
+  "propozitii": 20816,
+  "octeti": 784448,
+  "simboluri": 289301
+ },
+ "proba_felie": {
+  "propozitii": 6700,
+  "octeti": 244796,
+  "simboluri": 90411
+ }
+}
