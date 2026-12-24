@@ -1,6 +1,6 @@
 //! The OS's side: pictures to `CEC3` frames.
 
-use crate::{Error, HEAD, KEY, MAGIC, MAX_MOVES, MAX_SIDE, MORE, Move, PART, TILE, apply_moves, tile};
+use crate::{Error, HEAD, KEY, MAGIC, MAX_MOVES, MAX_SIDE, MORE, Move, PART, TILE, apply_moves, screen_hash, tile};
 use alloc::{vec, vec::Vec};
 
 /// Scrolled text is looked for when at least this many tiles changed.
@@ -47,6 +47,17 @@ impl Encoder {
     /// The next frame is a whole one (a new viewer, or one that lost its copy).
     pub fn reset(&mut self) {
         self.key = true;
+    }
+
+    /// The number of the last frame.
+    pub fn number(&self) -> u32 {
+        self.number
+    }
+
+    /// The number of the last frame and the sum of the picture the other side has after it: the answer to `verifica`
+    /// (`HSH `), right also when the budget cut that frame.
+    pub fn sent(&self) -> (u32, u64) {
+        (self.number, screen_hash(&self.sent, self.w, self.h))
     }
 
     /// Puts the frame that turns the other side's picture into `px` (`stride` pixels a row) in `out` (cleared first).

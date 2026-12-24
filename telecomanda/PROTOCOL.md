@@ -1,8 +1,9 @@
 # Protocolul telecomenzii, versiunea 1 (T0-b)
 
 **Scris de:** sesiunea `telecomanda`, 24 dec 2026. Numerele de aici sunt fixe: o schimbare = versiunea 2.
-**Pe ce stă:** pe plicul „CYBER-ECRAN 1” care există deja în OS, în releu și în pagina de telefon (`TEREN.md` §1): aceleași salut, criptare și lungimi. Versiunea 1 adaugă **un cadru nou (`CEC3`)**, **mouse și taste adevărate** și **frâna pentru legături lente**. Așteaptă confirmarea centrului (`TEREN.md` §5.1).
-**Ce e probat:** doar cadrul `CEC3` (§3), în SIMULARE, cu `codec/`. Restul e formă scrisă, probată de la T0-d înainte.
+**Pe ce stă:** pe plicul „CYBER-ECRAN 1” care există deja în OS, în releu și în pagina de telefon (`TEREN.md` §1): aceleași salut, criptare și lungimi. Versiunea 1 adaugă **un cadru nou (`CEC3`)**, **mouse și taste adevărate** și **frâna pentru legături lente**.
+Confirmat de centru pe 24 dec, 03:01 (`COADA.md`).
+**Ce e probat, în SIMULARE:** cadrul `CEC3` (§3) cu `codec/`; de la T0-d și salutul (§2), frâna (§5), semnul de viață, `MOD` și rândurile `m`, `k`, `t` cu pagina și OS-ul de probă (`simulator/`). Rândurile marcate **[T0-d]** sunt lămuriri adăugate atunci; niciun număr nu s-a schimbat.
 
 ## 1. Plicul (neschimbat)
 - OS → pagină: **mesaje** = 4 octeți lungime (little-endian) + corp. Primii 4 octeți ai corpului spun felul: `TXT `, `CEC2`, `HSH `, `CLP `, `FIS `, `FIB ` (de azi) și cele noi: `SAL `, `CEC3`, `MOD `, `VIU `, `CUR `.
@@ -15,6 +16,8 @@
 3. OS-ul răspunde `SAL 1 cec3 <ce știe, despărțit prin virgule>`, din: `mouse`, `rotita`, `taste`, `text`, `copiere`, `fisiere`, `cursor`. Primul cadru de după `SAL ` e un `CEC3` întreg.
 4. Fără `SAL ` în 3 s, OS-ul e unul vechi: pagina rămâne pe `CEC2` și pe rândurile de azi (`atingere`, `text`, `tasta`).
 5. O pagină veche nu trimite `salut`: OS-ul rămâne cu ea pe `CEC2`.
+6. **[T0-d]** OS-ul așteaptă salutul cel mult 1 s după `TXT OK`, înainte de primul `CEC2` (altfel ar trimite degeaba un ecran întreg în formatul vechi). Un salut venit mai târziu e bun și el: OS-ul trece atunci pe `CEC3`, cu un cadru întreg.
+7. **[T0-d]** Corpul e text: `SAL 1 cec3 mouse,text,taste`. Ce nu e în listă pagina trimite cu rândurile de azi (`atingere`, `text`, `tasta`), deci la T1 OS-ul poate răspunde doar `SAL 1 cec3`.
 
 Cu `doar-vedere`, OS-ul nu dă controlul în acea sesiune, orice ar cere pagina.
 
@@ -103,9 +106,11 @@ Pagina trimite cel mult 60 de mișcări pe secundă; schimbările de butoane ple
 
 ## 5. Ritmul și frâna
 - `primit <numărul cadrului>` — pagina îl trimite după ce a desenat cadrul. OS-ul ține **cel mult 2 cadre neconfirmate**; cât așteaptă, nu face altele, deci pagina primește mereu imaginea cea mai nouă, nu un șir vechi.
+  - **[T0-d]** `primit N` confirmă toate cadrele până la N. Un cadru pe care pagina nu l-a putut folosi e confirmat și el, după `cadru-intreg`, ca OS-ul să nu rămână pe loc.
+  - **[T0-d]** O pagină ascunsă (alt tab, telefon blocat) nu desenează, deci nu confirmă: OS-ul se oprește singur după 2 cadre.
 - `ritm <cadre pe secundă> <octeți pe cadru>` — cât cere pagina. Implicit `ritm 15 65536`; `0` la octeți = fără limită. Un cadru trece peste limită cu cel mult o placă (12 295 de octeți).
 - Plafonul OS-ului cât lucrează placa e mereu mai tare decât cererea paginii.
-- `cadru-intreg` — pagina și-a pierdut copia. `verifica` și răspunsul `HSH ` rămân ca azi.
+- `cadru-intreg` — pagina și-a pierdut copia. `verifica` și răspunsul `HSH ` rămân ca azi. **[T0-d]** Cu `CEC3`, `HSH ` duce numărul ultimului cadru trimis și suma ecranului pe care pagina trebuie să-l aibă după el, și când bugetul l-a tăiat (`Encoder::sent`).
 
 ## 6. Semnul de viață și reluarea
 - Pagina trimite `viu <n>` la 10 s; OS-ul răspunde `VIU <n>`.

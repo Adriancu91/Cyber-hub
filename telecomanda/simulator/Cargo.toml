@@ -1,0 +1,12 @@
+[package]
+name = "simulator"
+version = "0.1.0"
+edition = "2024"
+description = "The stand-in OS for the remote control's page (telecomanda T0-d): the OS's side of the session, with a desktop made by a program. Only for tests."
+
+[[bin]]
+name = "os-de-proba"
+path = "src/main.rs"
+
+[dependencies]
+cyber_telecomanda = { path = "../codec" }

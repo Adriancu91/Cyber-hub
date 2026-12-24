@@ -117,6 +117,7 @@ fn the_budget_cuts_and_everything_still_arrives() {
             // At most one tile past the budget.
             assert!(s.bytes < (8 << 10) + 64 * 64 * 3 + 7);
             assert_eq!(p.out.apply(&p.buf).unwrap().more, s.more);
+            assert_eq!(p.enc.sent(), (p.enc.number(), p.out.hash()));
             frames += 1;
             if !s.more {
                 break;

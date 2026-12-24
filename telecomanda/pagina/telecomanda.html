@@ -1,0 +1,1090 @@
+<!DOCTYPE html>
+<html lang="ro">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="referrer" content="no-referrer">
+<title>Telecomanda Cyber Universe</title>
+<style>
+  :root { color-scheme: dark; --fond: #10141a; --panou: #1b222c; --linie: #39424e; --text: #e6edf3; --slab: #9aa6b4;
+    --accent: #2f7be8; --bine: #4ec98a; --rau: #ff7b72; }
+  * { box-sizing: border-box; }
+  [hidden] { display: none !important; }
+  body { margin: 0; background: var(--fond); color: var(--text); font: 16px/1.4 system-ui, sans-serif; }
+  header { padding: 8px 12px; background: var(--panou); display: flex; gap: 4px 12px; align-items: baseline; flex-wrap: wrap; }
+  header b { flex: 1; }
+  #stare { font-size: 14px; color: var(--slab); }
+  #stare.bine { color: var(--bine); } #stare.rau { color: var(--rau); }
+  #cifre { font-size: 13px; color: var(--slab); font-variant-numeric: tabular-nums; }
+  main { padding: 8px; }
+  #intrare { max-width: 420px; margin: 24px auto; display: grid; gap: 10px; }
+  input[type=password], input[type=text] { width: 100%; padding: 10px; font-size: 16px; border-radius: 8px;
+    border: 1px solid var(--linie); background: #0b0f14; color: var(--text); }
+  button { padding: 10px 12px; font-size: 15px; border-radius: 8px; border: 1px solid var(--linie); background: var(--panou);
+    color: var(--text); min-width: 44px; min-height: 44px; }
+  button.principal { background: var(--accent); border-color: var(--accent); color: #fff; }
+  button.pericol { border-color: #a5432f; }
+  :focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+  #panza { width: 100%; height: auto; display: block; background: #000; touch-action: manipulation; border-radius: 4px; }
+  .rand { display: flex; gap: 6px; flex-wrap: wrap; margin-top: 8px; }
+  .rand input { flex: 1; min-width: 140px; }
+  #mesaje { margin-top: 8px; font-size: 13px; color: var(--slab); max-height: 7.5em; overflow-y: auto; white-space: pre-wrap; }
+  label { font-size: 14px; color: var(--slab); }
+</style>
+</head>
+<body>
+<header>
+  <b>Telecomanda</b>
+  <span id="cifre"></span>
+  <span id="stare" role="status">neconectat</span>
+</header>
+<main>
+  <section id="intrare">
+    <p>Scrie cheia telecomenzii (aceeași ca în <code>telecomanda.cheie</code> de pe stick). Cheia rămâne doar în acest
+      aparat: releul de pe TUF nu o vede și nu o primește.</p>
+    <input id="cheie" type="password" autocomplete="off" autocapitalize="off" spellcheck="false"
+      aria-label="cheia telecomenzii" placeholder="cheia (16–256 caractere)">
+    <label><input id="tine" type="checkbox"> ține minte cheia pe acest aparat</label>
+    <label><input id="doar" type="checkbox"> doar privesc (fără control în această sesiune)</label>
+    <button id="conecteaza" class="principal">Conectează</button>
+  </section>
+  <section id="ecran" hidden>
+    <canvas id="panza" width="640" height="400" aria-label="ecranul OS-ului"></canvas>
+    <div class="rand">
+      <button id="b-control">Cere control</button>
+      <button id="b-vedere">Doar vedere</button>
+      <button id="b-verifica">Verifică</button>
+      <button id="b-gata" class="pericol">Închide</button>
+    </div>
+    <div class="rand" id="r-parola" hidden>
+      <input id="parola" type="text" inputmode="numeric" autocomplete="off" aria-label="parola de pe ecranul OS-ului"
+        placeholder="parola de pe ecranul OS-ului">
+      <button id="b-parola" class="principal">Trimite parola</button>
+    </div>
+    <div class="rand">
+      <input id="text" type="text" autocomplete="off" autocapitalize="off" spellcheck="false" aria-label="text de scris"
+        placeholder="text de scris">
+      <button id="b-text">Scrie</button>
+    </div>
+    <div class="rand" id="taste"></div>
+    <div class="rand">
+      <button id="b-stare">Starea</button>
+      <button id="b-antrenare" class="pericol">Oprește antrenarea</button>
+      <button id="b-reporneste" class="pericol">Repornește</button>
+    </div>
+    <div id="mesaje"></div>
+  </section>
+</main>
+<script>
+// ===== 1. CRIPTAREA: laborator-tuf/releu/pagina/cripto.js, octet cu octet (proba o compara). Nu se schimba aici. =====
+// The phone page's cryptography (C-198 2.6, lab side). Written from scratch, from the standards only:
+//   SHA-256      FIPS 180-4
+//   HMAC / HKDF  RFC 2104 / RFC 5869
+//   X25519       RFC 7748
+//   ChaCha20, Poly1305 and the AEAD  RFC 8439
+// No libraries and no WebCrypto: the page must also work on a plain http:// address inside the tailnet, where browsers
+// hide crypto.subtle. Only crypto.getRandomValues is taken from the browser (it is there in every context).
+// Checked on the official vectors of each RFC by proba.html (and by proba-pagina.py, headless).
+"use strict";
+
+const Cripto = (() => {
+  // ---------- SHA-256 (FIPS 180-4) ----------
+  const K = new Uint32Array([
+    0x428a2f98, 0x71374491, 0xb5c0fbcf, 0xe9b5dba5, 0x3956c25b, 0x59f111f1, 0x923f82a4, 0xab1c5ed5,
+    0xd807aa98, 0x12835b01, 0x243185be, 0x550c7dc3, 0x72be5d74, 0x80deb1fe, 0x9bdc06a7, 0xc19bf174,
+    0xe49b69c1, 0xefbe4786, 0x0fc19dc6, 0x240ca1cc, 0x2de92c6f, 0x4a7484aa, 0x5cb0a9dc, 0x76f988da,
+    0x983e5152, 0xa831c66d, 0xb00327c8, 0xbf597fc7, 0xc6e00bf3, 0xd5a79147, 0x06ca6351, 0x14292967,
+    0x27b70a85, 0x2e1b2138, 0x4d2c6dfc, 0x53380d13, 0x650a7354, 0x766a0abb, 0x81c2c92e, 0x92722c85,
+    0xa2bfe8a1, 0xa81a664b, 0xc24b8b70, 0xc76c51a3, 0xd192e819, 0xd6990624, 0xf40e3585, 0x106aa070,
+    0x19a4c116, 0x1e376c08, 0x2748774c, 0x34b0bcb5, 0x391c0cb3, 0x4ed8aa4a, 0x5b9cca4f, 0x682e6ff3,
+    0x748f82ee, 0x78a5636f, 0x84c87814, 0x8cc70208, 0x90befffa, 0xa4506ceb, 0xbef9a3f7, 0xc67178f2,
+  ]);
+
+  function sha256(...parts) {
+    let total = 0;
+    for (const p of parts) total += p.length;
+    // Message + 0x80 + zeros + 8-byte bit length, padded to 64 bytes.
+    const padded = new Uint8Array(((total + 9 + 63) >> 6) << 6);
+    let at = 0;
+    for (const p of parts) {
+      padded.set(p, at);
+      at += p.length;
+    }
+    padded[total] = 0x80;
+    const bits = total * 8;
+    const dv = new DataView(padded.buffer);
+    dv.setUint32(padded.length - 8, Math.floor(bits / 0x100000000));
+    dv.setUint32(padded.length - 4, bits >>> 0);
+    const H = new Uint32Array([
+      0x6a09e667, 0xbb67ae85, 0x3c6ef372, 0xa54ff53a, 0x510e527f, 0x9b05688c, 0x1f83d9ab, 0x5be0cd19,
+    ]);
+    const W = new Uint32Array(64);
+    const rotr = (x, n) => (x >>> n) | (x << (32 - n));
+    for (let off = 0; off < padded.length; off += 64) {
+      for (let t = 0; t < 16; t++) W[t] = dv.getUint32(off + 4 * t);
+      for (let t = 16; t < 64; t++) {
+        const s0 = rotr(W[t - 15], 7) ^ rotr(W[t - 15], 18) ^ (W[t - 15] >>> 3);
+        const s1 = rotr(W[t - 2], 17) ^ rotr(W[t - 2], 19) ^ (W[t - 2] >>> 10);
+        W[t] = (W[t - 16] + s0 + W[t - 7] + s1) >>> 0;
+      }
+      let [a, b, c, d, e, f, g, h] = H;
+      for (let t = 0; t < 64; t++) {
+        const S1 = rotr(e, 6) ^ rotr(e, 11) ^ rotr(e, 25);
+        const ch = (e & f) ^ (~e & g);
+        const t1 = (h + S1 + ch + K[t] + W[t]) >>> 0;
+        const S0 = rotr(a, 2) ^ rotr(a, 13) ^ rotr(a, 22);
+        const maj = (a & b) ^ (a & c) ^ (b & c);
+        const t2 = (S0 + maj) >>> 0;
+        h = g;
+        g = f;
+        f = e;
+        e = (d + t1) >>> 0;
+        d = c;
+        c = b;
+        b = a;
+        a = (t1 + t2) >>> 0;
+      }
+      H[0] += a; H[1] += b; H[2] += c; H[3] += d;
+      H[4] += e; H[5] += f; H[6] += g; H[7] += h;
+    }
+    const out = new Uint8Array(32);
+    const odv = new DataView(out.buffer);
+    for (let i = 0; i < 8; i++) odv.setUint32(4 * i, H[i]);
+    return out;
+  }
+
+  // ---------- HMAC-SHA256 (RFC 2104) and HKDF (RFC 5869) ----------
+  function hmac(key, ...parts) {
+    if (key.length > 64) key = sha256(key);
+    const ipad = new Uint8Array(64).fill(0x36);
+    const opad = new Uint8Array(64).fill(0x5c);
+    for (let i = 0; i < key.length; i++) {
+      ipad[i] ^= key[i];
+      opad[i] ^= key[i];
+    }
+    return sha256(opad, sha256(ipad, ...parts));
+  }
+
+  const hkdfExtract = (salt, ikm) => hmac(salt, ikm);
+
+  function hkdfExpand(prk, info, len) {
+    const out = new Uint8Array(len);
+    let t = new Uint8Array(0);
+    for (let i = 1, at = 0; at < len; i++) {
+      t = hmac(prk, t, info, new Uint8Array([i]));
+      out.set(t.subarray(0, Math.min(32, len - at)), at);
+      at += 32;
+    }
+    return out;
+  }
+
+  // ---------- X25519 (RFC 7748 §5), on BigInt: one exchange per connection, so speed does not matter ----------
+  const P = (1n << 255n) - 19n;
+  const A24 = 121665n;
+  const mod = (x) => ((x % P) + P) % P;
+
+  function powMod(b, e) {
+    let r = 1n;
+    b = mod(b);
+    while (e > 0n) {
+      if (e & 1n) r = (r * b) % P;
+      b = (b * b) % P;
+      e >>= 1n;
+    }
+    return r;
+  }
+
+  function leToBig(bytes) {
+    let x = 0n;
+    for (let i = bytes.length - 1; i >= 0; i--) x = (x << 8n) | BigInt(bytes[i]);
+    return x;
+  }
+
+  function bigToLe(x, n) {
+    const out = new Uint8Array(n);
+    for (let i = 0; i < n; i++) {
+      out[i] = Number(x & 0xffn);
+      x >>= 8n;
+    }
+    return out;
+  }
+
+  function x25519(scalar, u) {
+    const k = Uint8Array.from(scalar);
+    k[0] &= 248;
+    k[31] &= 127;
+    k[31] |= 64;
+    const kn = leToBig(k);
+    const uu = Uint8Array.from(u);
+    uu[31] &= 127; // the top bit of u is ignored (§5)
+    const x1 = mod(leToBig(uu));
+    let x2 = 1n, z2 = 0n, x3 = x1, z3 = 1n, swap = 0n;
+    for (let t = 254n; t >= 0n; t--) {
+      const kt = (kn >> t) & 1n;
+      swap ^= kt;
+      if (swap) [x2, x3, z2, z3] = [x3, x2, z3, z2];
+      swap = kt;
+      const A = mod(x2 + z2), AA = (A * A) % P;
+      const B = mod(x2 - z2), BB = (B * B) % P;
+      const E = mod(AA - BB);
+      const C = mod(x3 + z3), D = mod(x3 - z3);
+      const DA = (D * A) % P, CB = (C * B) % P;
+      x3 = ((DA + CB) * (DA + CB)) % P;
+      z3 = (x1 * mod((DA - CB) * (DA - CB))) % P;
+      x2 = (AA * BB) % P;
+      z2 = (E * ((AA + A24 * E) % P)) % P;
+    }
+    if (swap) [x2, x3, z2, z3] = [x3, x2, z3, z2];
+    return bigToLe((x2 * powMod(z2, P - 2n)) % P, 32);
+  }
+
+  const BASE = new Uint8Array(32);
+  BASE[0] = 9;
+  const x25519Base = (scalar) => x25519(scalar, BASE);
+
+  // ---------- ChaCha20 (RFC 8439 §2.3, §2.4) ----------
+  function chachaBlock(key32, counter, nonce32, out) {
+    const s = new Uint32Array(16);
+    s[0] = 0x61707865; s[1] = 0x3320646e; s[2] = 0x79622d32; s[3] = 0x6b206574;
+    s.set(key32, 4);
+    s[12] = counter >>> 0;
+    s.set(nonce32, 13);
+    const x = Uint32Array.from(s);
+    const qr = (a, b, c, d) => {
+      x[a] += x[b]; x[d] ^= x[a]; x[d] = (x[d] << 16) | (x[d] >>> 16);
+      x[c] += x[d]; x[b] ^= x[c]; x[b] = (x[b] << 12) | (x[b] >>> 20);
+      x[a] += x[b]; x[d] ^= x[a]; x[d] = (x[d] << 8) | (x[d] >>> 24);
+      x[c] += x[d]; x[b] ^= x[c]; x[b] = (x[b] << 7) | (x[b] >>> 25);
+    };
+    for (let i = 0; i < 10; i++) {
+      qr(0, 4, 8, 12); qr(1, 5, 9, 13); qr(2, 6, 10, 14); qr(3, 7, 11, 15);
+      qr(0, 5, 10, 15); qr(1, 6, 11, 12); qr(2, 7, 8, 13); qr(3, 4, 9, 14);
+    }
+    for (let i = 0; i < 16; i++) out[i] = (x[i] + s[i]) >>> 0;
+  }
+
+  function words(bytes) {
+    const w = new Uint32Array(bytes.length / 4);
+    const dv = new DataView(bytes.buffer, bytes.byteOffset, bytes.byteLength);
+    for (let i = 0; i < w.length; i++) w[i] = dv.getUint32(4 * i, true);
+    return w;
+  }
+
+  // XORs `data` with the key stream from block `counter` on; returns a new array.
+  function chacha20(key, counter, nonce, data) {
+    const k = words(key), n = words(nonce);
+    const out = new Uint8Array(data.length);
+    const block = new Uint32Array(16);
+    const bytes = new Uint8Array(block.buffer); // little-endian on every phone and computer we target
+    for (let at = 0; at < data.length; at += 64, counter++) {
+      chachaBlock(k, counter, n, block);
+      const end = Math.min(64, data.length - at);
+      for (let i = 0; i < end; i++) out[at + i] = data[at + i] ^ bytes[i];
+    }
+    return out;
+  }
+
+  // ---------- Poly1305 (RFC 8439 §2.5), on BigInt (fast enough for what TUF's uplink can carry) ----------
+  const P130 = (1n << 130n) - 5n;
+
+  // `parts` are one message, cut anywhere (the blocks run over the joins).
+  function poly1305(key, ...parts) {
+    const r = leToBig(key.subarray(0, 16)) & 0x0ffffffc0ffffffc0ffffffc0fffffffn;
+    const s = leToBig(key.subarray(16, 32));
+    let total = 0;
+    for (const p of parts) total += p.length;
+    const msg = new Uint8Array(total);
+    for (let i = 0, at = 0; i < parts.length; at += parts[i].length, i++) msg.set(parts[i], at);
+    let acc = 0n;
+    for (let at = 0; at < msg.length; at += 16) {
+      const end = Math.min(at + 16, msg.length);
+      let n = 1n;
+      for (let i = end - 1; i >= at; i--) n = (n << 8n) | BigInt(msg[i]);
+      acc = ((acc + n) * r) % P130;
+    }
+    return bigToLe((acc + s) & ((1n << 128n) - 1n), 16);
+  }
+
+  // ---------- AEAD_CHACHA20_POLY1305 (RFC 8439 §2.8) ----------
+  const pad16 = (n) => new Uint8Array((16 - (n % 16)) % 16);
+
+  function lengths(aadLen, textLen) {
+    const out = new Uint8Array(16);
+    const dv = new DataView(out.buffer);
+    dv.setUint32(0, aadLen >>> 0, true);
+    dv.setUint32(4, Math.floor(aadLen / 0x100000000), true);
+    dv.setUint32(8, textLen >>> 0, true);
+    dv.setUint32(12, Math.floor(textLen / 0x100000000), true);
+    return out;
+  }
+
+  function tagOf(key, nonce, aad, cipher) {
+    const otk = chacha20(key, 0, nonce, new Uint8Array(32));
+    return poly1305(otk, aad, pad16(aad.length), cipher, pad16(cipher.length), lengths(aad.length, cipher.length));
+  }
+
+  // Returns ciphertext || 16-byte tag.
+  function seal(key, nonce, aad, plain) {
+    const cipher = chacha20(key, 1, nonce, plain);
+    const out = new Uint8Array(cipher.length + 16);
+    out.set(cipher);
+    out.set(tagOf(key, nonce, aad, cipher), cipher.length);
+    return out;
+  }
+
+  // Returns the plaintext, or null when the tag does not match (wrong key or changed bytes).
+  function open(key, nonce, aad, sealed) {
+    if (sealed.length < 16) return null;
+    const cipher = sealed.subarray(0, sealed.length - 16);
+    const tag = tagOf(key, nonce, aad, cipher);
+    let diff = 0;
+    for (let i = 0; i < 16; i++) diff |= tag[i] ^ sealed[cipher.length + i];
+    return diff === 0 ? chacha20(key, 1, nonce, cipher) : null;
+  }
+
+  // ---------- small helpers ----------
+  const hex = (b) => Array.from(b, (x) => x.toString(16).padStart(2, "0")).join("");
+  const fromHex = (s) => Uint8Array.from(s.match(/../g) || [], (h) => parseInt(h, 16));
+  const utf8 = (s) => new TextEncoder().encode(s);
+  const random = (n) => crypto.getRandomValues(new Uint8Array(n));
+
+  return { sha256, hmac, hkdfExtract, hkdfExpand, x25519, x25519Base, chacha20, poly1305, seal, open,
+           hex, fromHex, utf8, random };
+})();
+// ===== 2. SESIUNEA: CYBER-ECRAN 1 (greeting, keys, records: as laborator-tuf/releu/pagina/ecran.js, unchanged on the
+// wire) and on top of it telecomanda/PROTOCOL.md version 1: the greeting with a version, the CEC3 frame, the brake. =====
+const Ecran = (() => {
+  const C = Cripto;
+  const GREETING = C.utf8("CYBER-ECRAN 1\n");
+  const HELLO_LEN = 48;
+  const MAX_PLAIN = 4096;
+  const TILE = 64;
+  const MAX_SIDE = 8192;
+  const MSG_MAX = 64 * 1024 * 1024;
+  const text = (b) => new TextDecoder().decode(b);
+
+  function concat(a, b) {
+    const out = new Uint8Array(a.length + b.length);
+    out.set(a);
+    out.set(b, a.length);
+    return out;
+  }
+
+  function nonce(seq) {
+    const n = new Uint8Array(12);
+    const dv = new DataView(n.buffer);
+    dv.setUint32(4, Math.floor(seq / 0x100000000));
+    dv.setUint32(8, seq >>> 0);
+    return n;
+  }
+
+  function derive(key, secret, osHello, pageHello) {
+    const shared = C.x25519(secret, osHello.subarray(0, 32));
+    if (shared.every((b) => b === 0)) return null;
+    const prk = C.hkdfExtract(C.sha256(C.utf8("cyber-ecran cheie\0"), key), shared);
+    const th = C.sha256(C.utf8("CYBER-ECRAN 1"), osHello, pageHello);
+    return {
+      send: C.hkdfExpand(prk, concat(C.utf8("c2s"), th), 32),
+      recv: C.hkdfExpand(prk, concat(C.utf8("s2c"), th), 32),
+    };
+  }
+
+  // The record layer of one connection, page side.
+  class Canal {
+    constructor(keys) {
+      this.keys = keys;
+      this.sendSeq = 0;
+      this.recvSeq = 0;
+    }
+
+    seal(plain) {
+      const out = [];
+      for (let at = 0; at < plain.length; at += MAX_PLAIN) {
+        const piece = plain.subarray(at, at + MAX_PLAIN);
+        const len = new Uint8Array([(piece.length + 16) >> 8, (piece.length + 16) & 0xff]);
+        out.push(concat(len, C.seal(this.keys.send, nonce(this.sendSeq++), len, piece)));
+      }
+      return out.reduce(concat, new Uint8Array(0));
+    }
+
+    // Opens every complete record at the front of `buf`; returns [plaintexts, rest]. Throws on a bad record.
+    openAll(buf) {
+      const plains = [];
+      let at = 0;
+      while (buf.length - at >= 2) {
+        const len = (buf[at] << 8) | buf[at + 1];
+        if (len < 16 || len > MAX_PLAIN + 16) throw new Error("record cu lungime greșită");
+        if (buf.length - at < 2 + len) break;
+        const p = C.open(this.keys.recv, nonce(this.recvSeq), buf.subarray(at, at + 2), buf.subarray(at + 2, at + 2 + len));
+        if (p === null) throw new Error("record stricat (cheie greșită sau octeți schimbați)");
+        this.recvSeq++;
+        plains.push(p);
+        at += 2 + len;
+      }
+      return [plains, buf.slice(at)];
+    }
+  }
+
+  // Bytes of a frame, read from the front; past the end = a bad frame.
+  class Cititor {
+    constructor(b) {
+      this.b = b;
+      this.at = 0;
+    }
+    take(n) {
+      if (this.at + n > this.b.length) throw new Error("cadru tăiat");
+      this.at += n;
+      return this.at - n;
+    }
+    u8() { return this.b[this.take(1)]; }
+    u16() { const a = this.take(2); return this.b[a] | (this.b[a + 1] << 8); }
+    u32() { const a = this.take(4); return (this.b[a] | (this.b[a + 1] << 8) | (this.b[a + 2] << 16) | (this.b[a + 3] << 24)) >>> 0; }
+  }
+
+  // A color in the canvas's order: bytes R, G, B, 255 (little-endian, as every phone and computer we target).
+  const culoare = (r, g, b) => (0xff000000 | (b << 16) | (g << 8) | r) >>> 0;
+  const NEGRU = culoare(0, 0, 0);
+
+  // The copy of the OS's screen, kept as the canvas wants it.
+  class Copie {
+    constructor() {
+      this.w = 0;
+      this.h = 0;
+      this.px = new Uint32Array(0);
+      this.numar = 0;
+      this.buna = false;                    // CEC3: the next frame may lean on this copy
+      this.atins = null;                    // [x0, y0, x1, y1] = what changed since the last drawing
+      this.placa = new Uint32Array(TILE * TILE);
+      this.tabela = new Uint32Array(64);
+    }
+
+    marime(w, h) {
+      if (!(w > 0 && w <= MAX_SIDE && h > 0 && h <= MAX_SIDE)) throw new Error("mărime greșită");
+      if (w !== this.w || h !== this.h) {
+        this.w = w;
+        this.h = h;
+        this.px = new Uint32Array(w * h);
+      }
+      this.px.fill(NEGRU);
+      this.atins = [0, 0, w, h];
+    }
+
+    atinge(x, y, w, h) {
+      const a = this.atins;
+      this.atins = a ? [Math.min(a[0], x), Math.min(a[1], y), Math.max(a[2], x + w), Math.max(a[3], y + h)] : [x, y, x + w, y + h];
+    }
+
+    // Copies the first `w` x `h` pixels of `this.placa` to (x, y).
+    pune(x, y, w, h) {
+      for (let r = 0; r < h; r++) this.px.set(this.placa.subarray(r * w, r * w + w), (y + r) * this.w + x);
+      this.atinge(x, y, w, h);
+    }
+
+    // Any frame. Returns {number, input, tiles, moves, key, more}. Throws on a bad one.
+    apply(b) {
+      const tip = String.fromCharCode(...b.subarray(0, 4));
+      if (tip === "CEC3") {
+        try {
+          const info = this.cec3(b);
+          this.buna = true;
+          return info;
+        } catch (e) {
+          this.buna = false;
+          throw e;
+        }
+      }
+      if (tip === "CEC1" || tip === "CEC2") return this.vechi(b, tip === "CEC2");
+      throw new Error("nu e un cadru");
+    }
+
+    // PROTOCOL.md section 3, the same steps and the same refusals as codec/src/decode.rs.
+    cec3(b) {
+      const r = new Cititor(b);
+      r.take(4);
+      const number = r.u32(), input = r.u32(), w = r.u16(), h = r.u16(), semne = r.u8(), mutari = r.u8(), placi = r.u16();
+      if (!(w > 0 && w <= MAX_SIDE && h > 0 && h <= MAX_SIDE) || semne & ~3 || mutari > 16) throw new Error("cadru cu valori greșite");
+      const key = (semne & 1) !== 0;
+      if (key) {
+        if (mutari) throw new Error("cadru întreg cu mutări");
+        this.marime(w, h);
+      } else if (!this.buna || w !== this.w || h !== this.h || number !== ((this.numar + 1) >>> 0)) {
+        throw new Error("lipsește cadrul dinainte");
+      }
+      this.numar = number;
+
+      const lista = [];
+      for (let i = 0; i < mutari; i++) {
+        const m = { sx: r.u16(), sy: r.u16(), dx: r.u16(), dy: r.u16(), w: r.u16(), h: r.u16() };
+        if (!m.w || !m.h || m.sx + m.w > w || m.sy + m.h > h || m.dx + m.w > w || m.dy + m.h > h) throw new Error("mutare în afara ecranului");
+        lista.push(m);
+      }
+      // Every source is read before any of them is written.
+      for (const m of lista) {
+        m.px = new Uint32Array(m.w * m.h);
+        for (let i = 0; i < m.h; i++) m.px.set(this.px.subarray((m.sy + i) * w + m.sx, (m.sy + i) * w + m.sx + m.w), i * m.w);
+      }
+      for (const m of lista) {
+        for (let i = 0; i < m.h; i++) this.px.set(m.px.subarray(i * m.w, (i + 1) * m.w), (m.dy + i) * w + m.dx);
+        this.atinge(m.dx, m.dy, m.w, m.h);
+      }
+
+      const cols = Math.ceil(w / TILE), rows = Math.ceil(h / TILE);
+      for (let i = 0; i < placi; i++) {
+        const at = r.u16();
+        if (at >= cols * rows) throw new Error("placă în afara ecranului");
+        const tx = (at % cols) * TILE, ty = Math.floor(at / cols) * TILE;
+        const tw = Math.min(TILE, w - tx), th = Math.min(TILE, h - ty);
+        const fel = r.u8();
+        let x = 0, y = 0, pw = tw, ph = th;
+        if (fel & 0x80) {
+          x = r.u8();
+          y = r.u8();
+          pw = r.u8() + 1;
+          ph = r.u8() + 1;
+        }
+        if (x + pw > tw || y + ph > th) throw new Error("dreptunghi în afara plăcii");
+        this.desface(fel & 0x7f, pw, ph, r);
+        this.pune(tx + x, ty + y, pw, ph);
+      }
+      if (r.at !== b.length) throw new Error("octeți în plus");
+      return { number, input, tiles: placi, moves: mutari, key, more: (semne & 2) !== 0 };
+    }
+
+    // One rectangle of a tile into `this.placa` (codec/src/tile.rs).
+    desface(fel, w, h, r) {
+      const p = this.placa, n = w * h, b = r.b;
+      const rgb = () => { const a = r.take(3); return culoare(b[a], b[a + 1], b[a + 2]); };
+      if (fel === 0) {
+        p.fill(rgb(), 0, n);
+      } else if (fel === 1) {
+        const cate = r.u8();
+        if (cate < 2 || cate > 16) throw new Error("paletă greșită");
+        const culori = [];
+        for (let i = 0; i < cate; i++) culori.push(rgb());
+        const biti = cate <= 2 ? 1 : cate <= 4 ? 2 : 4, masca = (1 << biti) - 1;
+        for (let y = 0, o = 0; y < h; y++) {
+          const rand = r.take(Math.ceil((w * biti) / 8));
+          for (let x = 0; x < w; x++) {
+            const bit = x * biti, i = (b[rand + (bit >> 3)] >> (8 - biti - (bit & 7))) & masca;
+            if (i >= cate) throw new Error("culoare în afara paletei");
+            p[o++] = culori[i];
+          }
+        }
+      } else if (fel === 2) {
+        const t = this.tabela.fill(NEGRU);
+        let o = 0;
+        while (o < n) {
+          const j = r.u8();
+          let cate = (j & 63) + 1, sus = false;
+          if (j >= 0x80 && j < 0xc0) {
+            p[o++] = t[j & 63];
+            continue;
+          } else if (j === 0xc0) {
+            const a = r.take(3);
+            const c = culoare(b[a], b[a + 1], b[a + 2]);
+            t[Math.imul((b[a] << 16) | (b[a + 1] << 8) | b[a + 2], 0x9e3779b1) >>> 26] = c;
+            p[o++] = c;
+            continue;
+          } else if (j === 0xc1 || j === 0xc2) {
+            cate = r.u16();
+            sus = j === 0xc2;
+          } else if (j > 0xc2) {
+            throw new Error("jeton necunoscut");
+          } else {
+            sus = j >= 0x40;
+          }
+          if (!cate || cate > n - o || (sus && o < w)) throw new Error("jeton greșit");
+          if (sus) for (const pana = o + cate; o < pana; o++) p[o] = p[o - w];
+          else p.fill(o ? p[o - 1] : NEGRU, o, (o += cate));
+        }
+      } else if (fel === 3) {
+        let a = r.take(3 * n);
+        for (let i = 0; i < n; i++, a += 3) p[i] = culoare(b[a], b[a + 1], b[a + 2]);
+      } else {
+        throw new Error("fel de placă necunoscut");
+      }
+    }
+
+    // Today's frames, CEC1 / CEC2 (an OS that does not answer the new greeting).
+    vechi(b, packed) {
+      const r = new Cititor(b);
+      r.take(4);
+      const number = r.u32(), w = r.u32(), h = r.u32(), n = r.u32();
+      if (w !== this.w || h !== this.h) this.marime(w, h);
+      const p = this.placa;
+      const pixel = () => { const a = r.take(4); return culoare(b[a + 2], b[a + 1], b[a]); };
+      for (let t = 0; t < n; t++) {
+        const x = r.u32(), y = r.u32(), tw = r.u32(), th = r.u32();
+        if (!(tw > 0 && tw <= TILE && th > 0 && th <= TILE && x + tw <= w && y + th <= h)) throw new Error("placă în afara ecranului");
+        const count = tw * th, fel = packed ? r.u8() : 0;
+        if (fel === 0) {
+          for (let i = 0; i < count; i++) p[i] = pixel();
+        } else if (fel === 1) {
+          let i = 0;
+          for (let serii = r.u32(); serii > 0; serii--) {
+            const k = r.u16(), c = pixel();
+            if (i + k > count) throw new Error("serii greșite");
+            p.fill(c, i, (i += k));
+          }
+          if (i !== count) throw new Error("serii greșite");
+        } else {
+          throw new Error("fel de placă necunoscut");
+        }
+        this.pune(x, y, tw, th);
+      }
+      if (r.at !== b.length) throw new Error("octeți în plus");
+      return { number, input: 0, tiles: n, moves: 0, key: false, more: false };
+    }
+
+    // FNV-1a 64 over the size and every pixel's 4 bytes as the OS has them (B, G, R, 0), in two halves of 32 bits.
+    // Returned as 16 hex digits.
+    hash() {
+      let hi = (0xcbf29ce4 ^ this.w) >>> 0;
+      let lo = (0x84222325 ^ this.h) >>> 0;
+      const pas = (o) => {
+        lo = (lo ^ o) >>> 0;
+        // (hi:lo) * 0x100000001b3 = (hi:lo) * 0x1b3 + (lo << 40), modulo 2^64.
+        const m = lo * 0x1b3;
+        hi = (Math.imul(hi, 0x1b3) + Math.floor(m / 0x100000000) + (lo << 8)) >>> 0;
+        lo = m >>> 0;
+      };
+      for (const p of this.px) {
+        pas((p >>> 16) & 0xff);
+        pas((p >>> 8) & 0xff);
+        pas(p & 0xff);
+        pas(0);
+      }
+      return hi.toString(16).padStart(8, "0") + lo.toString(16).padStart(8, "0");
+    }
+  }
+
+  // One session over a byte transport. `trimite(bytes)` sends raw bytes; the owner calls `primit(bytes)` with what
+  // arrives and gets the events: text(t), salut(ce stie), mod(m), cadru(info), verificat(ok, number), copiere(t),
+  // viu(n), eroare(why), gata(why).
+  class Sesiune {
+    constructor(cheie, doarVedere, trimite, ev) {
+      this.cheie = C.utf8(cheie.trim());
+      this.doarVedere = doarVedere;
+      this.trimite = trimite;
+      this.ev = ev;
+      this.stare = "salut"; // salut -> raspuns -> sesiune -> inchis
+      this.buf = new Uint8Array(0);
+      this.cap = new Uint8Array(4); // the length of the message that comes now, then its body
+      this.corp = null;
+      this.are = 0;
+      this.copie = new Copie();
+      this.canal = null;
+      this.nou = false;       // the OS answered the greeting with a version
+      this.stie = new Set();  // what it can do
+      this.salutat = false;
+      this.cerut = false;     // a whole frame was asked for and has not come yet
+      this.n = 0;             // the number of the last row of mouse / keys
+    }
+
+    static cheieBuna(cheie) {
+      const k = cheie.trim();
+      return k.length >= 16 && k.length <= 256 && /^[\x21-\x7e]+$/.test(k);
+    }
+
+    inchide(why) {
+      if (this.stare !== "inchis") {
+        this.stare = "inchis";
+        this.ev.gata(why);
+      }
+    }
+
+    primit(bytes) {
+      if (this.stare === "inchis") return;
+      this.buf = this.buf.length ? concat(this.buf, bytes) : bytes;
+      try {
+        this.pas();
+      } catch (e) {
+        this.ev.eroare(e.message);
+        this.inchide(e.message);
+      }
+    }
+
+    pas() {
+      if (this.stare === "salut") {
+        const nl = this.buf.indexOf(10);
+        if (nl < 0) {
+          if (this.buf.length > 64) throw new Error("nu e telecomanda OS-ului");
+          return;
+        }
+        for (let i = 0; i < GREETING.length; i++) {
+          if (this.buf[i] !== GREETING[i]) throw new Error("nu e telecomanda OS-ului");
+        }
+        const rest = text(this.buf.subarray(GREETING.length));
+        if (rest.startsWith("REFUZAT")) {
+          if (!rest.includes("\n")) return;
+          throw new Error(rest.trim());
+        }
+        if (this.buf.length < GREETING.length + HELLO_LEN) return;
+        const osHello = this.buf.slice(GREETING.length, GREETING.length + HELLO_LEN);
+        this.buf = this.buf.slice(GREETING.length + HELLO_LEN);
+        const r = C.random(48);
+        const secret = r.slice(0, 32);
+        const pageHello = concat(C.x25519Base(secret), r.subarray(32, 48));
+        const keys = derive(this.cheie, secret, osHello, pageHello);
+        secret.fill(0);
+        if (!keys) throw new Error("răspuns ciudat de la OS");
+        this.canal = new Canal(keys);
+        this.trimite(concat(pageHello, this.canal.seal(C.utf8("AUTH"))));
+        this.stare = "raspuns";
+      }
+      if (this.stare === "raspuns") {
+        if (this.buf.length < 2) return;
+        if (this.buf[0] === 0x47 && this.buf[1] === 0x52) throw new Error("cheie greșită (GRESIT)");
+        this.stare = "sesiune";
+      }
+      if (this.stare === "sesiune") {
+        const [plains, rest] = this.canal.openAll(this.buf);
+        this.buf = rest;
+        for (const p of plains) this.aduna(p);
+      }
+    }
+
+    // Puts the plaintext of the records together into messages (4 bytes of length + the body).
+    aduna(p) {
+      let at = 0;
+      while (at < p.length && this.stare === "sesiune") {
+        const tinta = this.corp || this.cap;
+        const k = Math.min(tinta.length - this.are, p.length - at);
+        tinta.set(p.subarray(at, at + k), this.are);
+        this.are += k;
+        at += k;
+        if (this.are < tinta.length) return;
+        this.are = 0;
+        if (this.corp) {
+          this.corp = null;
+          this.mesaj(tinta);
+        } else {
+          const n = new DataView(this.cap.buffer).getUint32(0, true);
+          if (n < 4 || n > MSG_MAX) throw new Error("mesaj cu lungime greșită");
+          this.corp = new Uint8Array(n);
+        }
+      }
+    }
+
+    mesaj(b) {
+      const tip = String.fromCharCode(...b.subarray(0, 4));
+      if (tip === "TXT ") {
+        const t = text(b.subarray(4));
+        this.ev.text(t);
+        if (!this.salutat) {
+          this.salutat = true;
+          this.rand("salut 1 cec3" + (this.doarVedere ? " doar-vedere" : ""));
+        }
+        // P6-509: the OS waits for `gata` (at most 5 s) before it restarts; answering at once makes it restart now.
+        if (/^REPORNESC/.test(t)) this.rand("gata");
+      } else if (tip === "SAL ") {
+        const [v, format, stie] = text(b.subarray(4)).trim().split(" ");
+        if (v !== "1" || format !== "cec3") throw new Error("OS-ul vorbește altă versiune a telecomenzii");
+        this.nou = true;
+        this.stie = new Set((stie || "").split(",").filter(Boolean));
+        this.ev.salut(this.stie);
+      } else if (tip === "MOD ") {
+        this.ev.mod(text(b.subarray(4)).trim());
+      } else if (tip === "VIU ") {
+        this.ev.viu(Number(text(b.subarray(4))));
+      } else if (tip === "CEC3") {
+        this.cadruNou(b);
+      } else if (tip === "CEC1" || tip === "CEC2") {
+        this.ev.cadru(this.copie.apply(b), b.length);
+      } else if (tip === "HSH ") {
+        const dv = new DataView(b.buffer, b.byteOffset, b.byteLength);
+        const theirs = dv.getUint32(12, true).toString(16).padStart(8, "0") + dv.getUint32(8, true).toString(16).padStart(8, "0");
+        this.ev.verificat(theirs === this.copie.hash(), dv.getUint32(4, true));
+      } else if (tip === "CLP ") {
+        this.ev.copiere(text(b.subarray(4)));
+      } else if (tip !== "FIS " && tip !== "FIB " && tip !== "CUR ") {
+        this.ev.text("(mesaj necunoscut: " + JSON.stringify(tip) + ")");
+      }
+    }
+
+    // A frame that cannot be used is not the end: ask once for a whole one and let the others pass until it comes.
+    cadruNou(b) {
+      let info;
+      try {
+        info = this.copie.apply(b);
+      } catch (e) {
+        if (!this.cerut) this.ev.eroare(e.message + "; cer un cadru întreg");
+        if (!this.cerut || (b[16] & 1)) this.rand("cadru-intreg");
+        this.cerut = true;
+        // The OS keeps at most two frames without an answer: these must not stop it.
+        if (b.length >= 8) this.rand("primit " + new DataView(b.buffer, b.byteOffset).getUint32(4, true));
+        return;
+      }
+      this.cerut = false;
+      this.ev.cadru(info, b.length);
+    }
+
+    // A command line to the OS (`verifica`, `control`, `stare`, ...).
+    rand(line) {
+      if (this.stare !== "sesiune" || line.includes("\n")) return false;
+      this.trimite(this.canal.seal(C.utf8(line + "\n")));
+      return true;
+    }
+
+    // A row of mouse / keys / text (PROTOCOL.md section 4). Returns its number, 0 when not connected.
+    intrare(fel, rest) {
+      return this.rand(`${fel} ${this.n + 1}` + (rest === undefined ? "" : " " + rest)) ? ++this.n : 0;
+    }
+  }
+
+  return { Sesiune, Copie, Canal, derive };
+})();
+
+// ===== 3. PAGINA =====
+if (typeof document !== "undefined") (() => {
+  const $ = (id) => document.getElementById(id);
+  const STORE = "telecomanda.cheie";
+  let ses = null, ws = null, ctx = null, imagine = null, desenat = false, ceas = 0;
+  let ultimul = 0;           // when the last bytes came
+  let info = null;           // the last frame not yet drawn
+  let munca = 0;             // ms spent on what came since the last drawing (records, frame)
+  const asteapta = [];       // [row number, when it was sent]: clicks whose picture has not come yet
+  // Numbers for the header and for the test (`window.cifre`): never the key, never what is on the screen.
+  const cifre = window.cifre = { cadre: [], octeti: [], cost: [], clic: [], verificat: [], nou: null };
+  const tine = (lista, v) => { lista.push(v); if (lista.length > 4000) lista.shift(); };
+
+  function stare(text, fel) {
+    $("stare").textContent = text;
+    $("stare").className = fel || "";
+  }
+
+  function mesaj(text) {
+    const m = $("mesaje");
+    const ora = new Date().toLocaleTimeString("ro-RO", { hour: "2-digit", minute: "2-digit", second: "2-digit" });
+    m.textContent = (ora + "  " + text + "\n" + m.textContent).slice(0, 4000);
+  }
+
+  function trimite(line) {
+    if (!ses || !ses.rand(line)) mesaj("nu sunt conectat");
+  }
+
+  // A confirmation code before anything that changes what the workstation does.
+  function confirma(ce) {
+    const cod = String(1000 + (crypto.getRandomValues(new Uint16Array(1))[0] % 9000));
+    const raspuns = window.prompt(`${ce}\nScrie ${cod} ca să confirmi:`);
+    return raspuns !== null && raspuns.trim() === cod;
+  }
+
+  function deseneaza() {
+    desenat = false;
+    const c = ses && ses.copie;
+    if (!c || !c.w || !c.atins) return;
+    const t = performance.now();
+    const p = $("panza");
+    if (!imagine || imagine.data.buffer !== c.px.buffer) {
+      p.width = c.w;
+      p.height = c.h;
+      imagine = new ImageData(new Uint8ClampedArray(c.px.buffer), c.w, c.h);
+      c.atins = [0, 0, c.w, c.h];
+    }
+    const [x0, y0, x1, y1] = c.atins;
+    ctx.putImageData(imagine, 0, 0, x0, y0, x1 - x0, y1 - y0);
+    c.atins = null;
+    const acum = performance.now();
+    tine(cifre.cost, munca + acum - t);
+    munca = 0;
+    tine(cifre.cadre, acum);
+    if (info && ses.nou) {
+      ses.rand("primit " + info.number);
+      while (asteapta.length && asteapta[0][0] <= info.input) tine(cifre.clic, acum - asteapta.shift()[1]);
+    }
+    info = null;
+  }
+
+  // Once a second: the figures in the header; every 10 s the sign of life; 25 s of silence = the link is dead.
+  function secunda() {
+    const acum = performance.now();
+    const cadre = cifre.cadre.filter((t) => t > acum - 1000).length;
+    const octeti = cifre.octeti.filter((o) => o[0] > acum - 1000).reduce((s, o) => s + o[1], 0);
+    const clic = cifre.clic.length ? ` · clic ${Math.round(cifre.clic[cifre.clic.length - 1])} ms` : "";
+    $("cifre").textContent = `${cadre} cadre/s · ${Math.round(octeti / 1024)} KB/s${clic}`;
+    if (!ses || !ses.nou) return;
+    if (acum - ultimul > 25000) ses.inchide("nu mai vine nimic de la OS");
+    else if (Math.floor(acum / 10000) !== Math.floor((acum - 1000) / 10000)) ses.rand("viu " + Math.floor(acum / 1000));
+  }
+
+  function conecteaza() {
+    const cheie = $("cheie").value;
+    if (!Ecran.Sesiune.cheieBuna(cheie)) {
+      stare("cheia trebuie să aibă 16–256 caractere vizibile, fără spații", "rau");
+      return;
+    }
+    try {
+      if ($("tine").checked) localStorage.setItem(STORE, cheie.trim());
+      else localStorage.removeItem(STORE);
+    } catch (e) { mesaj("aparatul nu mă lasă să țin minte cheia"); }
+    const url = (location.protocol === "https:" ? "wss://" : "ws://") + location.host + "/telefon";
+    stare("mă conectez…");
+    const w = ws = new WebSocket(url);
+    w.binaryType = "arraybuffer";
+    asteapta.length = 0;
+    cifre.nou = null;
+    const s = ses = new Ecran.Sesiune(cheie, $("doar").checked, (b) => w.readyState === 1 && w.send(b), {
+      text: (t) => {
+        // The OS's answers, without the `TXT ` in front.
+        mesaj(t);
+        if (/^OK:/.test(t)) {
+          stare("conectat (doar vedere)", "bine");
+          // No answer to the greeting in 3 s: an OS from before, the page stays on its frames and rows.
+          setTimeout(() => {
+            if (ses === s && !s.nou && s.stare === "sesiune") {
+              cifre.nou = false;
+              mesaj("OS-ul are telecomanda de dinainte: merg cu formatul vechi");
+            }
+          }, 3000);
+        }
+        if (/^CONTROL OK/.test(t)) stare("conectat, cu control", "bine");
+        if (/^VEDERE|^CONTROL OPRIT/.test(t)) stare("conectat (doar vedere)", "bine");
+        if (/^CONTROL:/.test(t)) $("r-parola").hidden = false;
+        // The session has already answered `gata`: the OS restarts at once.
+        if (/^REPORNESC/.test(t)) stare("OS-ul repornește; conectează-te din nou peste un minut", "bine");
+      },
+      salut: () => { cifre.nou = true; },
+      mod: (m) => stare({ control: "conectat, cu control", ascuns: "OS-ul ascunde ecranul acum" }[m] || "conectat (doar vedere)", "bine"),
+      cadru: (i, octeti) => {
+        info = i;
+        tine(cifre.octeti, [performance.now(), octeti]);
+        if (!desenat) {
+          desenat = true;
+          requestAnimationFrame(deseneaza);
+        }
+      },
+      verificat: (ok, n) => {
+        tine(cifre.verificat, ok);
+        mesaj(ok ? `cadrul ${n}: copia e identică cu ecranul OS-ului` : `cadrul ${n}: copia DIFERĂ`);
+      },
+      copiere: (t) => mesaj("memoria de copiere a OS-ului: " + t),
+      viu: () => {},
+      eroare: (e) => mesaj("eroare: " + e),
+      gata: (why) => {
+        stare("deconectat: " + why, "rau");
+        try { w.close(); } catch (e) { /* already closed */ }
+      },
+    });
+    ultimul = performance.now();
+    w.onopen = () => {
+      $("intrare").hidden = true;
+      $("ecran").hidden = false;
+      stare("legat la releu, aștept OS-ul…");
+      clearInterval(ceas);
+      ceas = setInterval(secunda, 1000);
+    };
+    w.onmessage = (e) => {
+      const t = ultimul = performance.now();
+      s.primit(new Uint8Array(e.data));
+      munca += performance.now() - t;
+    };
+    w.onerror = () => stare("releul nu răspunde (OS-ul nu e legat sau altă sesiune merge)", "rau");
+    w.onclose = () => {
+      s.inchide("legătura s-a închis");
+      if (ses !== s) return;
+      clearInterval(ceas);
+      $("cifre").textContent = "";
+      $("intrare").hidden = false;
+      $("ecran").hidden = true;
+      $("r-parola").hidden = true;
+    };
+  }
+
+  // A touch or click on the canvas, in the OS's pixels: pressed and released there (an OS from before: `atingere x y`).
+  function atingere(ev) {
+    const c = ses && ses.copie;
+    if (!c || !c.w) return;
+    const r = $("panza").getBoundingClientRect();
+    const loc = (v, marime, max) => Math.max(0, Math.min(max - 1, Math.floor((v / marime) * max)));
+    const x = loc(ev.clientX - r.left, r.width, c.w), y = loc(ev.clientY - r.top, r.height, c.h);
+    if (!ses.stie.has("mouse")) return trimite(`atingere ${x} ${y}`);
+    const n = ses.intrare("m", `${x} ${y} 1`);
+    if (n) asteapta.push([n, performance.now()]);
+    ses.intrare("m", `${x} ${y} 0`);
+  }
+
+  // Keys the OS of today knows by name; the third = the name in the new rows (W3C "UI Events code").
+  const TASTE = [["Enter", "↵", "Enter"], ["Backspace", "⌫", "Backspace"], ["Tab", "⇥", "Tab"], ["Esc", "Esc", "Escape"],
+                 ["Stanga", "←", "ArrowLeft"], ["Sus", "↑", "ArrowUp"], ["Jos", "↓", "ArrowDown"], ["Dreapta", "→", "ArrowRight"],
+                 ["Home", "⇤", "Home"], ["End", "⇥|", "End"], ["Delete", "Del", "Delete"], ["F1", "F1", "F1"]];
+  const DIN_TASTATURA = Object.fromEntries([...TASTE.map(([nume, , cod]) => [cod, nume]), [" ", "Spatiu"]]);
+
+  function tasta(nume) {
+    const t = TASTE.find((x) => x[0] === nume);
+    if (!ses || !ses.stie.has("taste") || !t) return trimite("tasta " + nume);
+    ses.intrare("k", `1 ${t[2]} 0`);
+    ses.intrare("k", `0 ${t[2]} 0`);
+  }
+
+  function tastaFizica(ev) {
+    if (!ses || ses.stare !== "sesiune" || ev.target.tagName === "INPUT" || ev.target.tagName === "BUTTON") return;
+    let nume = DIN_TASTATURA[ev.key];
+    if (!nume && ev.ctrlKey && /^[a-z]$/.test(ev.key)) nume = "Ctrl-" + ev.key;
+    else if (!nume && ev.key.length === 1 && !ev.ctrlKey && !ev.metaKey) nume = ev.key;
+    if (!nume) return;
+    ev.preventDefault();
+    tasta(nume);
+  }
+
+  function scrie() {
+    const t = Array.from($("text").value.replace(/[\r\n\t]/g, " "));
+    // The OS takes at most 200 characters a message.
+    for (let i = 0; i < t.length; i += 200) {
+      const bucata = t.slice(i, i + 200).join("");
+      if (ses && ses.stie.has("text")) ses.intrare("t", bucata);
+      else trimite("text " + bucata);
+    }
+    $("text").value = "";
+  }
+
+  window.addEventListener("DOMContentLoaded", () => {
+    ctx = $("panza").getContext("2d", { alpha: false });
+    let tinuta = null;
+    try { tinuta = localStorage.getItem(STORE); } catch (e) { /* no storage here */ }
+    if (tinuta) {
+      $("cheie").value = tinuta;
+      $("tine").checked = true;
+    }
+    $("conecteaza").onclick = conecteaza;
+    $("cheie").onkeydown = (e) => e.key === "Enter" && conecteaza();
+    $("panza").addEventListener("click", atingere);
+    $("b-control").onclick = () => trimite("control");
+    $("b-parola").onclick = () => {
+      trimite("parola " + $("parola").value.trim());
+      $("parola").value = "";
+      $("r-parola").hidden = true;
+    };
+    $("b-vedere").onclick = () => trimite("vedere");
+    $("b-verifica").onclick = () => trimite("verifica");
+    $("b-gata").onclick = () => trimite("gata");
+    $("b-text").onclick = scrie;
+    $("text").onkeydown = (e) => {
+      if (e.key === "Enter") {
+        e.preventDefault();
+        if ($("text").value) scrie();
+        else tasta("Enter");
+      }
+    };
+    $("b-stare").onclick = () => trimite("stare");
+    $("b-reporneste").onclick = () => {
+      if (confirma("Repornești calculatorul OS-ului? (doar cu control și placa liberă)")) trimite("reporneste");
+      else mesaj("NU repornesc (codul nu s-a potrivit)");
+    };
+    $("b-antrenare").onclick = () => {
+      if (confirma("Oprești antrenarea de pe placă (ca Esc)?")) trimite("opreste-antrenarea");
+      else mesaj("antrenarea NU a fost oprită (codul nu s-a potrivit)");
+    };
+    for (const [nume, semn] of TASTE) {
+      const b = document.createElement("button");
+      b.textContent = semn;
+      b.title = nume;
+      b.onclick = () => tasta(nume);
+      $("taste").appendChild(b);
+    }
+    document.addEventListener("keydown", tastaFizica);
+  });
+})();
+</script>
+</body>
+</html>

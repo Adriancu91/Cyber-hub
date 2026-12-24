@@ -1,0 +1,322 @@
+//! The stand-in OS: dials the relay (`laborator-tuf/releu/releu.py`), waits for a page, and plays a screen made by a
+//! program through `telecomanda/PROTOCOL.md`. Everything on this machine; the key comes from a file made for the run.
+//!
+//!   os-de-proba --port P --cheie FILE [--scena tot|mouse|scris|derulare|fereastra|poza|liniste] [--ecran 1920x1080]
+//!               [--kib N --ms N]   a slow link: N KiB in a second towards the page, N ms each way
+//!               [--vechi]          as today's OS: `CEC2`, no greeting with a version
+//!               [--raport FILE]    one line of JSON for each session (numbers and the rows received, never the key)
+
+mod cec2;
+mod cripto;
+mod scena;
+
+use cyber_telecomanda::Encoder;
+use std::collections::VecDeque;
+use std::io::{BufRead, BufReader, Read, Write};
+use std::net::TcpStream;
+use std::sync::Arc;
+use std::sync::atomic::{AtomicUsize, Ordering::Relaxed};
+use std::sync::mpsc::{RecvTimeoutError, Sender, channel};
+use std::time::{Duration, Instant};
+
+type Res<T> = Result<T, Box<dyn std::error::Error>>;
+
+struct Args {
+    port: u16,
+    key: Vec<u8>,
+    scene: String,
+    size: (usize, usize),
+    kib: f64,
+    delay: Duration,
+    old: bool,
+    report: Option<String>,
+}
+
+fn args() -> Res<Args> {
+    let all: Vec<String> = std::env::args().collect();
+    let get = |name: &str| all.iter().position(|a| a == name).and_then(|i| all.get(i + 1)).cloned();
+    let size = get("--ecran").unwrap_or("1920x1080".into());
+    let (w, h) = size.split_once('x').ok_or("--ecran LxI")?;
+    Ok(Args {
+        port: get("--port").ok_or("lipseste --port")?.parse()?,
+        key: std::fs::read(get("--cheie").ok_or("lipseste --cheie")?)?.trim_ascii().to_vec(),
+        scene: get("--scena").unwrap_or("tot".into()),
+        size: (w.parse()?, h.parse()?),
+        kib: get("--kib").map_or(Ok(0.0), |v| v.parse())?,
+        delay: Duration::from_millis(get("--ms").map_or(Ok(0), |v| v.parse())?),
+        old: all.iter().any(|a| a == "--vechi"),
+        report: get("--raport"),
+    })
+}
+
+fn random<const N: usize>() -> Res<[u8; N]> {
+    let mut b = [0; N];
+    std::fs::File::open("/dev/urandom")?.read_exact(&mut b)?;
+    Ok(b)
+}
+
+/// Waits at the relay until a page joins.
+fn wait_for_page(port: u16) -> Res<BufReader<TcpStream>> {
+    let mut s = TcpStream::connect(("127.0.0.1", port))?;
+    s.set_nodelay(true)?;
+    s.write_all(b"GET /os HTTP/1.1\r\nHost: releu.test\r\nUpgrade: cyber-releu/1\r\nConnection: Upgrade\r\n\r\n")?;
+    let mut r = BufReader::new(s);
+    let mut line = String::new();
+    loop {
+        line.clear();
+        if r.read_line(&mut line)? == 0 {
+            return Err("releul a inchis".into());
+        }
+        match line.trim() {
+            "ping" => r.get_mut().write_all(b"pong\n")?,
+            "PERECHE" => return Ok(r),
+            l if l.starts_with("HTTP/1.1 4") => return Err(l.to_string().into()),
+            _ => {}
+        }
+    }
+}
+
+/// The way out: records closed here, sent by a thread that plays the slow link.
+struct Out {
+    way: cripto::Way,
+    to: Sender<(Instant, Vec<u8>)>,
+    waiting: Arc<AtomicUsize>,
+}
+
+impl Out {
+    fn new(way: cripto::Way, mut s: TcpStream, kib: f64, delay: Duration) -> Out {
+        let (to, from) = channel::<(Instant, Vec<u8>)>();
+        let waiting = Arc::new(AtomicUsize::new(0));
+        let left = waiting.clone();
+        std::thread::spawn(move || {
+            let mut free = Instant::now();
+            for (at, bytes) in from {
+                free = free.max(at) + Duration::from_secs_f64(if kib > 0.0 { bytes.len() as f64 / (kib * 1024.0) } else { 0.0 });
+                std::thread::sleep((free + delay).saturating_duration_since(Instant::now()));
+                left.fetch_sub(bytes.len(), Relaxed);
+                if s.write_all(&bytes).is_err() {
+                    break;
+                }
+            }
+            let _ = s.shutdown(std::net::Shutdown::Both);
+        });
+        Out { way, to, waiting }
+    }
+    fn message(&mut self, body: &[u8]) {
+        let mut all = (body.len() as u32).to_le_bytes().to_vec();
+        all.extend_from_slice(body);
+        for p in all.chunks(4096) {
+            let r = self.way.seal(p);
+            self.waiting.fetch_add(r.len(), Relaxed);
+            let _ = self.to.send((Instant::now(), r));
+        }
+    }
+    fn text(&mut self, t: &str) {
+        self.message(format!("TXT {t}").as_bytes());
+    }
+}
+
+#[derive(Default)]
+struct Numbers {
+    frames: usize,
+    bytes: usize,
+    first: usize,
+    ms: Vec<f64>,
+    rows: Vec<String>,
+}
+
+fn session(a: &Args, mut r: BufReader<TcpStream>) -> Res<Numbers> {
+    let mut s = r.get_ref().try_clone()?;
+    s.set_read_timeout(Some(Duration::from_secs(15)))?;
+    let secret: [u8; 32] = random()?;
+    let hello = [&cripto::x25519(&secret, &cripto::BASE)[..], &random::<16>()?].concat();
+    s.write_all(&[b"CYBER-ECRAN 1\n", &hello[..]].concat())?;
+    let mut page = [0; 48];
+    r.read_exact(&mut page)?;
+    let (mut from_page, to_page) = cripto::session(&a.key, &secret, &hello, &page);
+    let mut record = move || -> Res<Vec<u8>> {
+        let mut len = [0; 2];
+        r.read_exact(&mut len)?;
+        let mut body = vec![0; u16::from_be_bytes(len) as usize];
+        r.read_exact(&mut body)?;
+        from_page.open(len, &body).ok_or("record stricat".into())
+    };
+    if !record().is_ok_and(|p| p == b"AUTH") {
+        s.write_all(b"GRESIT\n")?;
+        return Err("cheie gresita".into());
+    }
+    s.set_read_timeout(None)?;
+    let (tx, rx) = channel::<(Instant, String)>();
+    let delay = a.delay;
+    std::thread::spawn(move || {
+        let mut text = Vec::new();
+        while let Ok(p) = record() {
+            text.extend_from_slice(&p);
+            while let Some(i) = text.iter().position(|&b| b == b'\n') {
+                let line: Vec<u8> = text.drain(..=i).collect();
+                let _ = tx.send((Instant::now() + delay, String::from_utf8_lossy(&line[..i]).into_owned()));
+            }
+        }
+    });
+
+    let mut out = Out::new(to_page, s, a.kib, delay);
+    out.text("OK: OS-ul de proba (ecranul e facut de un program)");
+    let (w, h) = a.size;
+    let mut scene = scena::Scene::new(&a.scene, w, h);
+    let mut enc = Encoder::new(w, h).map_err(|e| format!("{e:?}"))?;
+    let (mut old, mut old_number) = (Vec::new(), 0u32);
+    let (start, mut steps) = (Instant::now(), 0);
+    let mut lines: VecDeque<(Instant, String)> = VecDeque::new();
+    let mut n = Numbers::default();
+    // The page speaks the new frame; view only for the whole session; may use mouse and keys now.
+    let (mut new, mut locked, mut control) = (false, false, false);
+    let (mut sent, mut acked, mut input) = (0u32, 0u32, 0u32);
+    let (mut period, mut budget) = (Duration::from_millis(66), 65536);
+    let mut next = start;
+    let password = format!("{:06}", u32::from_le_bytes(random()?) % 1_000_000);
+    'session: loop {
+        let wake = lines.front().map_or(next, |l| l.0.min(next)).max(Instant::now() + Duration::from_micros(200));
+        match rx.recv_timeout(wake.saturating_duration_since(Instant::now()).min(Duration::from_millis(20))) {
+            Ok(l) => lines.push_back(l),
+            Err(RecvTimeoutError::Timeout) => {}
+            Err(RecvTimeoutError::Disconnected) => break,
+        }
+        while lines.front().is_some_and(|l| l.0 <= Instant::now()) {
+            let line = lines.pop_front().unwrap().1;
+            let mut f = line.split(' ');
+            let word = f.next().unwrap_or("");
+            let rest = &line[line.len().min(word.len() + 1)..];
+            let mut num = || f.next().and_then(|v| v.parse::<i64>().ok()).unwrap_or(0);
+            match word {
+                "salut" if !a.old && rest.starts_with("1 cec3") => {
+                    (new, locked) = (true, rest.ends_with(" doar-vedere"));
+                    out.message(b"SAL 1 cec3 mouse,text,taste");
+                    out.message(b"MOD vedere");
+                    enc.reset();
+                }
+                "primit" if new => acked = num() as u32,
+                "ritm" if new => {
+                    period = Duration::from_secs_f64(1.0 / num().clamp(1, 30) as f64);
+                    budget = num().max(0) as usize;
+                }
+                "cadru-intreg" => {
+                    enc.reset();
+                    old.clear();
+                }
+                "viu" if new => out.message(format!("VIU {rest}").as_bytes()),
+                "verifica" => {
+                    let (number, sum) = if new { enc.sent() } else { (old_number, cyber_telecomanda::screen_hash(&old, w, h)) };
+                    out.message(&[&b"HSH "[..], &number.to_le_bytes(), &sum.to_le_bytes()].concat());
+                }
+                "control" if locked => out.text("REFUZAT: sesiunea e doar pentru privit"),
+                "control" => {
+                    println!("os-de-proba: parola {password}");
+                    out.text("CONTROL: scrie parola de pe ecranul OS-ului (aici, din terminal)");
+                }
+                "parola" if !locked && rest == password => {
+                    control = true;
+                    out.text("CONTROL OK");
+                    if new { out.message(b"MOD control") }
+                }
+                "parola" => out.text("REFUZAT: parola gresita"),
+                "vedere" => {
+                    control = false;
+                    out.text("VEDERE: controlul e oprit");
+                    if new { out.message(b"MOD vedere") }
+                }
+                "m" | "r" | "k" | "t" | "sus" | "atingere" | "text" | "tasta" if !control => out.text("REFUZAT: fara control"),
+                "m" | "r" | "k" | "t" | "sus" if new => {
+                    n.rows.push(line.clone());
+                    input = num() as u32;
+                    let (x, y) = (num().max(0) as usize, num().max(0) as usize);
+                    if word == "m" {
+                        scene.pointer(x, y);
+                        if num() & 1 != 0 { scene.click(x, y) }
+                    } else if word == "t" {
+                        rest.split_once(' ').map_or("", |p| p.1).chars().for_each(|c| scene.write(c));
+                    }
+                }
+                "atingere" => {
+                    n.rows.push(line.clone());
+                    scene.click(num().max(0) as usize, num().max(0) as usize);
+                }
+                "text" => {
+                    n.rows.push(line.clone());
+                    rest.chars().for_each(|c| scene.write(c));
+                }
+                "tasta" => n.rows.push(line.clone()),
+                "stare" => out.text(&format!("STARE: OS de proba, merge de {} s, scena {}", start.elapsed().as_secs(), a.scene)),
+                "opreste-antrenarea" if control => out.text("ANTRENARE: nu ruleaza nimic (OS de proba)"),
+                "reporneste" if control => out.text("REPORNESC: OS-ul de proba inchide sesiunea"),
+                "gata" => break 'session,
+                _ => out.text("REFUZAT: rand necunoscut"),
+            }
+        }
+        let now = Instant::now();
+        // An OS that knows the new greeting waits one second for it before it falls back to `CEC2`.
+        if now < next || !new && !a.old && start.elapsed() < Duration::from_secs(1) {
+            continue;
+        }
+        // The brake: two frames not yet confirmed, or (today's OS) what the network holds.
+        if new && sent.wrapping_sub(acked) >= 2 || !new && out.waiting.load(Relaxed) > 65536 {
+            next = now + Duration::from_millis(1);
+            continue;
+        }
+        while steps < (start.elapsed().as_secs_f64() * f64::from(scena::STEPS)) as u32 {
+            scene.advance();
+            steps += 1;
+        }
+        let moved = scene.draw();
+        let t = Instant::now();
+        let mut buf = Vec::new();
+        if new {
+            enc.frame(&scene.picture, w, moved.as_slice(), input, budget, &mut buf).map_err(|e| format!("{e:?}"))?;
+            sent = enc.number();
+        } else if let Some(b) = cec2::frame(&old, &scene.picture, w, h, old_number + 1) {
+            old_number += 1;
+            old.clone_from(&scene.picture);
+            buf = b;
+        }
+        if !buf.is_empty() {
+            n.ms.push(t.elapsed().as_secs_f64() * 1e3);
+            n.frames += 1;
+            n.bytes += buf.len();
+            if n.frames == 1 {
+                n.first = buf.len();
+            }
+            out.message(&buf);
+        }
+        next = now + period;
+    }
+    Ok(n)
+}
+
+fn main() -> Res<()> {
+    let a = args()?;
+    println!("os-de-proba: pornit, scena {}, {} x {}{}", a.scene, a.size.0, a.size.1, if a.old { ", ca OS-ul de azi" } else { "" });
+    loop {
+        let r = match wait_for_page(a.port) {
+            Ok(r) => r,
+            Err(e) => {
+                println!("os-de-proba: {e}; sun din nou");
+                std::thread::sleep(Duration::from_millis(500));
+                continue;
+            }
+        };
+        match session(&a, r) {
+            Ok(mut n) => {
+                n.ms.sort_by(f64::total_cmp);
+                let line = format!(
+                    "{{\"scena\":\"{}\",\"cadre\":{},\"octeti\":{},\"primul\":{},\"codor_ms\":{:.2},\"randuri\":{:?}}}",
+                    a.scene, n.frames, n.bytes, n.first, n.ms.get(n.ms.len() / 2).unwrap_or(&0.0), n.rows
+                );
+                println!("os-de-proba: sesiune gata, {} cadre, {} octeti", n.frames, n.bytes);
+                if let Some(f) = &a.report {
+                    writeln!(std::fs::OpenOptions::new().create(true).append(true).open(f)?, "{line}")?;
+                }
+            }
+            Err(e) => println!("os-de-proba: sesiune oprita: {e}"),
+        }
+        std::thread::sleep(Duration::from_millis(300));
+    }
+}
