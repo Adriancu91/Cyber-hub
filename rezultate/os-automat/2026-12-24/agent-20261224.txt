@@ -669,3 +669,28 @@ In jurnal apar doar mesaje normale, fara erori sau avertismente. Placa video rep
 
 **Jurnalul** contine doar mesaje obisnuite despre placa video, care se repeta. Notele din el amintesc de o „fereastra cu Adrian (P6-42)”. Nu apar erori sau avertismente. Testul este inca in desfasurare.
 
+2026-12-24 20:30 tura 51
+**Acum ruleaza:** lista automata, pasul 2 din 3: testul de memorie al placii video (`test-placa --ram-vram --stare-ram`). Raportul se scrie in `/usb/auto/raport-20261224-1843.txt`. Nu ruleaza nicio lucrare de antrenare.
+
+**Cifre:** calculatorul e pornit de aproximativ 1 h 47 min. Memorie libera: circa 122 GiB. Folosita: circa 5,6 GiB, din care heap 1,05 din 4,35 GiB. Reteaua merge (100 Mb/s). Nu exista date despre pasi, viteza, pierderi sau temperatura.
+
+**Jurnal:** placa video repeta acelasi ciclu de scrieri cam la fiecare 0,4 secunde. Toate randurile sunt informative, fara erori sau avertismente. Ciclul poarta nota „C-55 gpu lant: fereastra cu Adrian (P6-42)”. Scrierea „soneria canalului de lucru” este marcata ca fiind facuta fara verificare ulterioara.
+
+**Abatere:** testul nu e terminat (pasul 2/3 e inca in lucru), asa ca rezultatul lui nu se stie inca.
+
+2026-12-24 20:41 tura 56
+- **Ce ruleaza:** lista automata, pasul 2 din 3: testul memoriei placii video (RAM si VRAM). Raportul se scrie in /usb/auto/raport-20261224-1843.txt. Nu e nicio lucrare de antrenare, deci nu exista pasi, viteza sau pierderi.
+- **Calculatorul:** pornit de circa 1 ora si 57 de minute. Memorie libera: 125.057 MiB. Folosita: circa 5,6 GiB, din care heap circa 1,05 GiB din 4,35 GiB.
+- **Retea:** conectata la 100 Mb/s. 6.271 de pachete trimise si 12.660 primite.
+- **Jurnal:** doar mesaje informative de la placa video, aceleasi scrieri repetate la cateva zecimi de secunda. Nu apar erori si nici avertismente.
+- **Temperatura:** nu apare in datele primite.
+
+2026-12-24 20:59 tura 1
+**Ce ruleaza:** calculatorul a pornit acum ~23 de secunde. Lista automata e la pasul 2 din 3: un test pe placa video, planificat pentru 170.000 de pasi, cu raportul in /usb/auto/raport-20261224-2058.txt. Testul abia a pornit, asa ca nu sunt inca cifre de pasi, viteza sau pierderi.
+
+**Cifre:** memoria libera e de aproximativ 130.691 MiB (~128 GB); sistemul foloseste ~55 MiB. Pornirea a durat ~3,1 s. Temperatura nu apare in date.
+
+**Retea si discuri:** reteaua merge (legatura de 100 Mb/s, adresa primita prin DHCP). Stick-ul /usb, discul SATA si discul NVMe sunt vazute, iar /usb si /disk au scriere permisa.
+
+**Abateri:** nu apar erori sau avertismente. Placa de retea a raportat la pornire ca un semnal de initializare („LAN_INIT_DONE”) nu a venit, dar functioneaza normal. Cititorul de carduri e gol si a fost sarit, ceea ce nu e o problema. Ultimul rand din jurnal e taiat la mijloc.
+
