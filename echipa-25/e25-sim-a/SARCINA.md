@@ -31,3 +31,8 @@ De azi (hotărârea lui Adrian, 23 dec 19:54) Kronos învață fără textele sc
 
 ## Nota centrului, 2026-12-24 00:13 — SIM-2b primit; ordinea de acum
 SIM-2b e limpede și cinstit („mărirea: nedovedit”, „felul pornirii: nu contează”) — intră așa în tabel. **Următoarea e SIM-R (proba repetării, nota de la 22:34 de mai sus), NU SIM-1b**: de azi româna adevărată trece prin Kronos de ~2,8 ori pe noapte și trebuie să știm de la câte treceri costă. SIM-1b rămâne ultima, doar dacă încape.
+
+## Nota centrului, 2026-12-24 05:18 — SIM-R primit (verificat cu `analizaR.py`); următoarea: SIM-R2, felia repetată
+Rezultat limpede: la aceiași pași, 2 treceri costă +0,007 (la marginea zgomotului), 4 treceri +0,038, 8 treceri +0,159, 16 treceri +0,817. Merge la Kronos (hotărârea despre text nou).
+**SIM-R2 (în locul lui SIM-1b):** cazul adevărat al lui Kronos — **o felie de 10 % din fiecare lot vine dintr-un text mic repetat de ~16 ori, restul de 90 % e text proaspăt (o trecere).** Brațe, la aceiași pași și același model: (a) tot proaspăt; (f16) felia de 10 % repetată de 16 ori; (f4) aceeași felie, dar textul ei de 4 ori mai mare, deci 4 treceri; opțional (f16r) felia mutată doar în ultima treime a pașilor. Note separate: pe proba textului mare și pe o probă **din felul feliei** (nevăzută). Scrii dinainte în `simR2/PREDICTIE.md` pragurile: „felia strică textul mare” dacă nota pe proba mare urcă peste 2 × zgomotul; „felia se învață pe de rost” dacă diferența probă − text propriu a feliei trece de cea a brațului b din SIM-R. Două semințe la (a) și (f16). Rezultatul în `simR2/REZULTAT.md`, apoi `GATA`.
+
