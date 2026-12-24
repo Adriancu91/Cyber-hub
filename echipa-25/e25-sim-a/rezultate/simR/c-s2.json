@@ -1,0 +1,136 @@
+{
+ "brat": "c-s2",
+ "treceri": 16,
+ "parte_text": 0.0625,
+ "ferestre_brat": 3800,
+ "simboluri_unice": 490200,
+ "ferestre_tot": 60811,
+ "pasi": 3800,
+ "pasi_plin": 3800,
+ "simboluri_vazute": 7843200,
+ "lot": 16,
+ "lr": 0.001,
+ "samanta": 2,
+ "gata": false,
+ "istoric": [
+  {
+   "pas": 0,
+   "treceri_facute": 0.0,
+   "bpb_proba": 3.881826475309265,
+   "bpb_text_propriu": 3.8491324233769473,
+   "diferenta": 0.03269405193231778,
+   "lr": 1e-05,
+   "sec": 10.9
+  },
+  {
+   "pas": 250,
+   "treceri_facute": 1.053,
+   "bpb_proba": 2.7336864216926533,
+   "bpb_text_propriu": 2.6647441391909066,
+   "diferenta": 0.06894228250174672,
+   "lr": 0.000996403566643042,
+   "sec": 103.2
+  },
+  {
+   "pas": 500,
+   "treceri_facute": 2.105,
+   "bpb_proba": 2.509193849688054,
+   "bpb_text_propriu": 2.340299256368708,
+   "diferenta": 0.16889459331934598,
+   "lr": 0.0009744219854136602,
+   "sec": 215.9
+  },
+  {
+   "pas": 750,
+   "treceri_facute": 3.158,
+   "bpb_proba": 2.3972937629844093,
+   "bpb_text_propriu": 2.1381254291896,
+   "diferenta": 0.2591683337948094,
+   "lr": 0.0009333883040883616,
+   "sec": 307.8
+  },
+  {
+   "pas": 1000,
+   "treceri_facute": 4.211,
+   "bpb_proba": 2.3510404780655025,
+   "bpb_text_propriu": 1.9833959041153124,
+   "diferenta": 0.3676445739501901,
+   "lr": 0.0008751445050120331,
+   "sec": 405.9
+  },
+  {
+   "pas": 1250,
+   "treceri_facute": 5.263,
+   "bpb_proba": 2.3084761025874694,
+   "bpb_text_propriu": 1.8230467631656295,
+   "diferenta": 0.48542933942183986,
+   "lr": 0.0008023051244907685,
+   "sec": 498.6
+  },
+  {
+   "pas": 1500,
+   "treceri_facute": 6.316,
+   "bpb_proba": 2.292531534223352,
+   "bpb_text_propriu": 1.689127034112335,
+   "diferenta": 0.6034045001110171,
+   "lr": 0.0007181398875065649,
+   "sec": 587.4
+  },
+  {
+   "pas": 1750,
+   "treceri_facute": 7.368,
+   "bpb_proba": 2.2978807917591673,
+   "bpb_text_propriu": 1.5460375842392906,
+   "diferenta": 0.7518432075198767,
+   "lr": 0.0006264269313254657,
+   "sec": 676.6
+  },
+  {
+   "pas": 2000,
+   "treceri_facute": 8.421,
+   "bpb_proba": 2.322453810683321,
+   "bpb_text_propriu": 1.409161509828783,
+   "diferenta": 0.9132923008545377,
+   "lr": 0.0005312832067212431,
+   "sec": 770.0
+  },
+  {
+   "pas": 2250,
+   "treceri_facute": 9.474,
+   "bpb_proba": 2.356737928114973,
+   "bpb_text_propriu": 1.2786550830541512,
+   "diferenta": 1.078082845060822,
+   "lr": 0.0004369796700226351,
+   "sec": 857.7
+  },
+  {
+   "pas": 2500,
+   "treceri_facute": 10.526,
+   "bpb_proba": 2.4131400437021964,
+   "bpb_text_propriu": 1.137693135352918,
+   "diferenta": 1.2754469083492783,
+   "lr": 0.00034774956192481815,
+   "sec": 944.5
+  },
+  {
+   "pas": 2750,
+   "treceri_facute": 11.579,
+   "bpb_proba": 2.47272758262131,
+   "bpb_text_propriu": 1.0327401244038592,
+   "diferenta": 1.439987458217451,
+   "lr": 0.00026759837933764774,
+   "sec": 1031.8
+  },
+  {
+   "pas": 3000,
+   "treceri_facute": 12.632,
+   "bpb_proba": 2.5326060201962477,
+   "bpb_text_propriu": 0.9250007776392665,
+   "diferenta": 1.6076052425569811,
+   "lr": 0.00020012407054358273,
+   "sec": 1120.2
+  }
+ ],
+ "fire": 2,
+ "sec_total": 1150.0
+}
