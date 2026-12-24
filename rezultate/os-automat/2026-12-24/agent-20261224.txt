@@ -147,3 +147,32 @@ Nu apar erori sau avertismente. Jurnalul nu arata inca pasii parcursi, viteza sa
 
 **Abateri:** nicio eroare sau avertisment in randurile noi, doar note obisnuite.
 
+2026-12-24 02:49 tura 141
+**Acum:** lista automata e la testul 5 din 6, un test pe placa video de 170.000 de pasi. Raportul se scrie in /usb/auto/raport-20261223-2144.txt. Nu e nicio alta lucrare in coada.
+
+**Cifre:** calculatorul merge de aproximativ 5 ore si 5 minute. Memoria folosita e de circa 7,2 GiB, iar libera de circa 120 GiB. Reteaua e conectata la 100 Mb/s.
+
+**Jurnal:** sunt doar mesaje obisnuite ale placii video, care se repeta la cateva sutimi de secunda. Nu apar erori sau avertismente. Aceste randuri nu dau pasul curent, viteza, pierderile sau temperatura, asa ca acum nu se vede cat a avansat testul.
+
+2026-12-24 03:00 tura 146
+**Ce ruleaza:** lista automata e la pasul 5 din 6, un test pe placa video cu 170.000 de pasi planificati. Jurnalul nu arata inca pasul curent, viteza sau pierderile. Calculatorul e pornit de aproximativ 5 ore si 17 minute.
+
+**Placa video:** temperatura e de 67,7 °C. Merge la viteza maxima (P0), nucleul e la 1920 MHz si memoria la 9501 MHz. Nucleul e ocupat 100%, memoria 74%.
+
+**Putere:** placa consuma in medie 282 W, aproape de limita impusa de 290 W. Ea apare usor franata (cod 0x04), dar nu din cauza caldurii.
+
+**Memoria calculatorului:** sunt folositi aproximativ 7,2 GiB si mai sunt liberi aproximativ 120 GiB. Reteaua e conectata la 100 Mb/s.
+
+**Abateri:** nu apar erori sau avertismente, doar mesaje obisnuite de lucru ale placii video.
+
+2026-12-24 03:12 tura 151
+**Ce ruleaza:** lista automata, pasul 5 din 6: testul placii video, programat la 170.000 de pasi (lot 6). In jurnal nu apar inca pasi facuti, viteza sau pierderi.
+
+**Placa video:** 68 °C, incarcare 100%, memoria placii 72%, nucleu la 1905 MHz, memorie la 9501 MHz, performanta maxima (P0).
+
+**Putere:** 283 W din limita de 290 W. Placa isi reduce putin viteza, dar nu din cauza caldurii. Cel mai probabil e aproape de limita de putere.
+
+**Calculatorul:** pornit de aproximativ 5 ore si 28 de minute. Foloseste 7,2 GB de memorie si are libere aproximativ 120 GB. Reteaua merge (100 Mb/s).
+
+**Abateri:** nicio eroare si niciun avertisment. Testul 5/6 nu s-a terminat inca.
+
