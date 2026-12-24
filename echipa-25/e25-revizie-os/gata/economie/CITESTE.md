@@ -1,0 +1,50 @@
+# `proba` (C-213, U5) — din „CERERE DE PROBĂ” lista pentru stick, verificată
+
+Scrisă de `e25-revizie-os` pentru centru (nota 2026-12-24 19:04). **Doar citește** hub-ul și o clonă a depozitului OS și **tipărește**:
+nu scrie pe stick, nu pornește nimic, nu atinge chei. Python 3, fără biblioteci noi (plus `rustc`, pe care îl cere deja `tools/verifica-rand.py`).
+În `centru/unelte/` o mută doar centrul, după verificare.
+
+## Folosirea
+```
+python3 -I proba.py --hub <clona hub> --os <clona OS> <commit>[:<etichete>] [<commit>[:<etichete>] ...]
+        [--pe <commit de pe stick>] [--ceas N] [--ore-max N] [--reia N] [--raport-pana AAAAMMZZ-HHMM] [--fara-punct] [--permite <cuvânt>]
+```
+- `<commit>`: commit-ul unei linii `CERERE DE PROBĂ:` din `stare/cyber-universe.md`; se ia cea mai nouă versiune a fișierului (din istoria hub-ului) care încă o are.
+- `:<etichete>`: rândurile cerute, cu etichetele cererii (`r,b`, `M,Z`); o cerere fără etichete își numără rândurile `1, 2, …`; fără etichete = toate.
+  `(Z) același + \` --x\`` = rândul primei etichete + cuvintele.
+- `--pe`: versiunea de pe stick; regulile vin din **sursele ei** (`ciclu.rs`, `auto.rs`, `tools/verifica-rand.py` scoase cu `git show`). Implicit: ultima cerere dată.
+- `ceas N`: cel din cerere; dacă cererea nu are, `--ceas` e obligatoriu; un `--ceas` diferit de al cererii = refuz.
+
+## Ce face, în ordine
+1. Rândurile **literă cu literă** din cerere (spațiile duble strânse ca în `verifica-rand.py`; rândurile prescurtate cu `…` nu sunt luate).
+2. Lista: setările (`ceas`, `ore-max`, `reia`), apoi `antrenare punct-513` · rândurile · `antrenare punct-513` (fără, cu `--fara-punct`). LF la fiecare rând.
+3. Fiecare rând judecat de **codul lui `ciclu.rs` / `auto.rs`** al versiunii de pe stick (prin `verifica-rand.py` de acolo); limitele listei din aceleași surse:
+   `ceas` 1–`MAX_MINUTES`, `ore-max` obligatoriu peste `TRAIN_513_STEPS_SHORT` pași, cel mult `MAX_BOARD_TESTS` teste pe placă, `reia` 1–`MAX_RESUMES`.
+4. **Cuvintele oprite** (refuz): `antrenare punct-nou`, `antrenare copiaza-pachet`, `antrenare model-513`, `antrenare roteste`, `ramai`,
+   `--punct-513` fără `--nefinit-unde`. `--permite <cuvânt>` le lasă să treacă, scris `PERMIS DE MÂNĂ` (doar cu o hotărâre a centrului).
+5. **Potrivirea cu pachetul de pe disc** — ce a lipsit la DP: din cel mai nou raport din `rezultate/os-automat/` care spune ce pachet e pe disc
+   (`reteta N are faza pe bucati (K = k)`, `pachetul /disk/antrenare/pachet: reteta N, faza pe bucati X s`, `(fara faza pe bucati)`).
+   `--ferestre-pachet` fără `--faza-bucati` pe un pachet cu bucăți = refuz („va fi REFUZAT pe placă”), invers la fel; un raport mai nou cu
+   `antrenare copiaza-pachet` = refuz (pachetul poate fi altul).
+6. **R10-1:** un rând cu `--nefinit-unde --punct-513` trebuie să fie rândul reluat din punct (cel mai nou raport cu `REIAU de la punctul`) +
+   `--nefinit-unde`; se compară coada rândului de la `--lot-513` (acolo stă ce ține semnătura punctului: pașii, rata, pachetul, fazele).
+7. Tipărește lista între două linii, cu numărul de octeți și sha256 (pentru recitirea de pe stick), apoi **ce rămâne de verificat cu mâna**:
+   versiunea de pe stick, laboratorul LIBER, niciun job Kronos `in_lucru`, rândul din registru, recitirea, pachetul.
+Cod de ieșire: 0 = lista e bună; 1 = refuzată (fiecare motiv tipărit); 2 = unealta n-a putut rula.
+
+## Proba pe date adevărate (`PROBA-AZI.txt`)
+| Cererea | Ce a dat | Ce a scris centrul |
+|---|---|---|
+| DP: `8890844:r,b ca2d946:m,a --ceas 90 --pe ca2d946 --raport-pana 20261224-1755` (ce ar fi spus la 17:55) | lista `ceas 90` · `punct-513` · (r) (b) (m) (a) · `punct-513`, **700 de octeți**; **REFUZAT (4)**: „pe disc reteta 1 are faza pe bucati: randul va fi REFUZAT pe placa” (din raportul `…-1624`) | lista de 700 de octeți (`placa/COADA.md` 17:56); pe placă: `NU A RULAT … faza pe bucati (K = 4)` la toate patru (`REZULTAT.md`) |
+| M-1: `fa2e17d:1 --raport-pana 20261224-1840` | `ceas 120` · `punct-513` · `test-placa --ram-vram --stare-ram` · `punct-513`, 83 de octeți; GATA | aceeași listă (`placa/COADA.md` 18:42) |
+| NaN: `be9219b --ore-max 4 --reia 2` | `ceas 30` · `ore-max 4` · `reia 2` · `punct-513` · rândul Q-25 + `--nefinit-unde` · `punct-513`, 257 de octeți; R10-1 trece (= rândul reluat în `…-1624`); pachetul cu bucăți se potrivește; GATA + NOTA despre `reia` | nota 18:43 / 18:44: lista reluării de la 16:03 (`ore-max 4`, `reia 2`), fără `punct-nou`, `ceas 30`, `punct-513` primul și ultimul |
+Lista NaN nu e încă scrisă de centru în hub: `ore-max 4` și `reia 2` le-am pus după lista de la 16:03 (`placa/COADA.md` 15:56); dacă centrul nu le vrea, le lasă afară.
+
+## Testele pe un hub inventat (`teste/test_proba.py`, ieșirea în `teste/IESIRE.txt`)
+`python3 -I teste/test_proba.py <clona OS> be9219b`: un hub git inventat (două versiuni ale stării, rapoarte inventate), 18 cazuri — etichete,
+„același +”, fără etichete, ceasul, rândul lung fără `ore-max`, `--punct-513` fără / cu `--permite`, pachetul în ambele sensuri, `copiaza-pachet`
+mai nou, `--raport-pana`, R10-1 bun / greșit, cinci teste pe placă, eticheta lipsă, cerere fără rând. **18 / 18 DA.**
+
+## Ce nu face (cu mâna, mai departe)
+Nu vede ce e de fapt pe stick sau pe disc (doar ce spun rapoartele urcate în hub); nu citește `laborator-ocupat.txt` și coada Kronos;
+nu știe dacă o cerere vrea liste separate (ex. M-1 și M-2, „fiecare cu `ceas 120`”): alegi rândurile prin etichete; nu judecă aprobările.

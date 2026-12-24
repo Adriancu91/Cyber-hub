@@ -215,3 +215,17 @@ rămâne hotărârea lui Adrian. Toate zece se aplică pe `fa2e17d0`; în QEMU r
     comandă dată din nou e refuzată („exista si nu e goala”): trebuie alt dosar sau curățat de mână. Mesajul spune „copia ramane ca …”,
     dar nu spune că dosarul întreg trebuie lăsat. În cuvinte: la refuzul „nu e goală”, dacă în ea e un `.incomplet`, motivul să spună
     „copie tăiată de dinainte: alege alt dosar”.
+
+## Trecerea 11 (2026-12-24 19:40) — `note-examene` (nouă) și `pachet` refăcută, pe `be9219b7`
+- `aplica-toate.sh --doar-aplica` pe o clonă curată la `be9219b7`: **toate unsprezece se aplică** (`pachet` … `note-examene`); LG-1 închis
+  (contextul `pachet/legare.diff` e acum pe `be9219b7`). `cargo check --release --bin note-examene` (în `user/`): 0 erori;
+  nucleul `cargo check --release --features qemu-test`: 0 erori. QEMU nu l-am rulat aici (`tools/test.sh note-examene …` rămâne al sesiunii OS).
+- **`note-examene`, al doilea cititor** (ce cere CITESTE-ul integratorului): `mark_sorted` face pașii lui `main()` din
+  `examene/rationament/program/noteaza.py` în ordinea lui (manifestul, suma desfăcutului, itemii, răspunsurile cu id dublu, scurgerile, nota,
+  antetul cu `excluse` = câte grupuri distincte — făcut în crate, `rationament.rs:127`, scrierea, ecranul), afară de NE-2 (răspunsurile sunt
+  citite întregi înaintea verificării id-ului dublu). `mark_context`: scurgerile, sumele (`fisiere`, apoi `desfacute` doar cele care există),
+  `itemi_c1` (lipsă / gol = refuz cod 2), `itemi_c2` (lipsă / fără C2-C3 = refuz, afară de `--doar-c1`), răspunsurile, verificările crate-ului;
+  la `--doar-c1` `nenotate` la capăt. `write_out`: `.part` → sync → recitire → șterge vechiul → redenumire → sync pe dosar; NE-1: două drumuri
+  lasă `.part` (recitirea cu eroare, redenumirea picată). Nimic cu pierdere de date: scrie doar `--iesire`.
+- **Proba independentă:** `proba/fa_cazuri.py` rulat de mine pe o copie (cazurile șterse înainte) → 60 de cazuri `{0: 30, 1: 19, 2: 11}`,
+  `diff -r` cu `tests/disk/note-examene/` și `tests/note-examene/` din legare: identice.

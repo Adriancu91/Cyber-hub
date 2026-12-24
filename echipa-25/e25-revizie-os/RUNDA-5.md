@@ -216,3 +216,38 @@ PREDARE → cyber-universe: trecerea 10 — P6-607 citit: corect la rândul CERE
 0 erori / 45), R10-2, R10-4, R10-5 în cuvinte; proba pe procesor: `cargo run --release` în `reparatii-5/R10-1/test/` = `IESIRE.txt`.
 PREDARE → centru: rândul probei `--nefinit-unde` trebuie să fie rândul Q-25 **cuvânt cu cuvânt** + `--nefinit-unde` (cum e în CERERE);
 lista fără `antrenare punct-nou` și fără `antrenare copiaza-pachet`.
+
+## Trecerea 11 (2026-12-24 19:40) — OS `main` tot la `be9219b7`; legarea nouă `note-examene`; unealta `proba` (C-213)
+Predicția: `PREDICTIE-12.md` (scrisă înainte). Ieșit: 1 DA, 2 DA, 3 NU (cum am prezis: NE-1), 4 DA, 5 DA pentru DP; a doua parte a lui 5
+**NU**: listele unealtei sunt la literă cele ale centrului (DP 700 de octeți, M-1), nicio deosebire.
+**`main`:** niciun commit nou după `be9219b7`; R10-1, R8-1, Z9-1, Z9-2, Z7-3, R4-2, R5-1 tot neaplicate.
+**Nota 18:43, întrebările (2) și (3)** (completează trecerea 10, același drum din `be9219b7`):
+(2) dacă NaN-ul nu apare și rularea trece de 92.000 înainte de `ceas 30`: **nu** se scrie punctul de la 92.000 — `ckpt_at` are `!nf_where`,
+deci niciun `save_with` și niciun model, oricâți pași (sigur). (3) oprire de ceas: rularea e oprită de listă, pe disc nimic nou (probabil:
+oprirea de ceas n-am urmărit-o a doua oară în trecerea asta); tăiere de curent: pe disc nimic nou (sigur, nu se scrie nimic pe disc în rulare);
+cu `reia 2` în listă, la pornirea următoare proba **se reia din același punct 88.000** (punctul e „neterminat”, aceeași semnătură), de cel mult
+2 ori, tot fără nimic scris (probabil: din descrierea lui `reluare.rs` și `auto.rs:184`; `decide` n-am urmărit-o rând cu rând); fără `reia`: INTRERUPT și lista redenumită, pe stick.
+Rândul care dovedește: `puncte de control scrise in aceasta rulare: 0` + `antrenare punct-513` la început și la sfârșit, același sha256.
+
+### (1) Legări: `note-examene` (nouă) și `pachet` (refăcută pe `be9219b7`) → `LEGARI-CITITE.md`, trecerea 11
+Toate unsprezece (fără `memoria`) se aplică în ordine pe `be9219b7` (`aplica-toate.sh --doar-aplica`); **LG-1 închis**. `cargo check` al
+programului `note-examene` și al nucleului cu `qemu-test`: 0 erori. `proba/fa_cazuri.py` refăcut de mine: aceleași 60 de cazuri, la octet.
+Nimic cu pierdere de date (programul scrie doar `--iesire`). NE-1 (sigur, mărunt) și NE-2 (probabil, mărunt) mai jos.
+
+| # | Fișier:rând | Ce se poate întâmpla | Gravitate | Cât de sigur | Reparația |
+|---|---|---|---|---|---|
+| NE-1 | `user/src/bin/note-examene.rs:130`, `134-139` (după legare) | `write_out` șterge `.part` la scrierea scurtă și la sync, dar **nu** când recitirea dă eroare de disc (`read_opt(&part)?` iese direct) și nici când redenumirea pică; la redenumirea picată, vechiul `nota.json` a fost deja șters (`remove(path)`), deci rămâne doar `nota.json.part` și mesajul numește `nota.json`, nu `.part`. Contrazice „o rulare tăiată nu lasă `.part`” din CITESTE. Nota se reface (nimic pierdut din date). | mărunt | sigur (urmărit de două ori) | în cuvinte: eroarea recitirii trecută prin `remove(&part)` ca celelalte; la redenumirea picată, mesajul spune „nota a rămas în `<iesire>.part`”. Proba QEMU: `--iesire` = un dosar existent → azi cod 4, `.part` rămas, mesajul fără `.part`. |
+| NE-2 | `note-examene.rs:230-240`, `273`, `352` | Răspunsurile (`biti.jsonl`) sunt toate traduse în `Raspuns` (cu `biti`, `octeti`) **înainte** de verificarea id-ului dublu; Python verifică întâi id-ul, rând cu rând, și citește `biti` / `octeti` abia la notare. Un rând stricat (fără `biti`) în biți → aici `KeyError` (cod 1), Python `REFUZ: id dublu` sau chiar o notă, dacă rândul e al unui id care nu e în itemi. Doar pe fișiere stricate; biții vin azi din unealta de pe Windows, nu din `desface`. | mărunt | probabil (n-am rulat Python pe un astfel de caz) | în cuvinte: `answers` să ia doar `id` la indexare și `biti` / `octeti` doar pentru id-urile cerute de itemi; sau deosebirea trecută la „mai strict decât Python” în CITESTE. |
+
+### (C-213) Unealta `proba` → `gata/economie/` (`CITESTE.md`, `proba.py`, `PROBA-AZI.txt`, `teste/`)
+Pe cererile de azi dă listele centrului: DP (r)(b)(m)(a) cu `ceas 90` = **700 de octeți, ca lista de la 17:56**, și **refuzate dinainte**
+(„pe disc reteta 1 are faza pe bucati: randul va fi REFUZAT pe placa”, din raportul `…-1624`, adică cu ce era în hub la 17:55); M-1 = lista de la 18:41;
+NaN (`be9219b`) = Q-25 + `--nefinit-unde`, `ceas 30`, `punct-513` primul și ultimul, cu R10-1 verificat. Teste pe un hub inventat: 18 / 18.
+
+### Primele 10, acum (neschimbate de la trecerea 10)
+1. **Z9-1** · 2. **EC1-3** · 3. **Z9-2** · 4. **R4-2** · 5. **EC1-1** · 6. **Z7-3** · 7. **R10-1** · 8. **R6-1** · 9. **DS-1** · 10. **R8-1**.
+(Apoi: R5-3, R5-1, PK-2, R5-2, SC-2, EC1-2, R8-3, R10-2, R6-2, R6-3, R8-4, DS-2, NE-1, SC-1, NR-1, IN-1, DS-3, VP-2, NR-2, NE-2, R10-3, R10-4,
+R10-5, R8-2, VP-1, R5-5, TC-1.)
+
+PREDARE → cyber-universe: trecerea 11 — `note-examene` citit (NE-1, NE-2 în cuvinte); predările trecerii 10 rămân (R10-1 + R10-3 gata de aplicat).
+PREDARE → centru: unealta `proba` în `echipa-25/e25-revizie-os/gata/economie/` (`CITESTE.md`; proba: `PROBA-AZI.txt`, `teste/IESIRE.txt`).

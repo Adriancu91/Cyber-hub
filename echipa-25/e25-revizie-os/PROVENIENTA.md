@@ -71,3 +71,7 @@
   verific numerele câmpurilor. `reparatii-5/verificari-605/` și `reparatii-5/R8-1/` sunt scrise de mine; `recipe_arch` din probă reface regula
   OS-ului (cod al proiectului), cu bibliotecile Cyber-GPU ca dependență (MIT, același autor).
 - Trecerea 10 (24 dec): citit OS `be9219b7` (P6-607) și legările `e25-integrator` (`aduna-pachet`, `aplica-toate.sh`); `reparatii-5/R10-1/` scrise de noi; modelul din `test/` scris de noi după codul citit.
+- Trecerea 11 (24 dec): citit `e25-integrator/legari/note-examene` (și `pachet` refăcut), `examene/rationament/program/noteaza.py` din hub
+  (doar `main()`, ca să compar ordinea pașilor). Unealta `gata/economie/proba.py` și `teste/test_proba.py` scrise de noi, de la zero, Python
+  standard; folosește la rulare `tools/verifica-rand.py` și sursele OS-ului (cod al proiectului), scoase cu `git show` din clona dată, nemodificate.
+  Rapoartele și `stare/cyber-universe.md` citite din hub ca date.

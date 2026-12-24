@@ -1,0 +1,467 @@
+#!/usr/bin/env python3
+"""proba (C-213, U5): from a "CERERE DE PROBA" in the hub, the list for the stick (`auto/teste.txt`), checked.
+
+Written by e25-revizie-os (team 25) for the command centre. It only READS the hub and the OS clone and PRINTS.
+It never writes to the stick, never starts anything, never touches keys.
+
+  python3 proba.py --hub <hub clone> --os <OS clone> <commit>[:<labels>] [<commit>[:<labels>] ...]
+                   [--pe <commit>] [--ceas N] [--ore-max N] [--reia N] [--raport-pana AAAAMMZZ-HHMM]
+                   [--fara-punct] [--permite <word>]
+
+  <commit>            the commit of a "CERERE DE PROBA:" line in stare/cyber-universe.md (7+ hex characters);
+                      the newest version of that file in the hub's history that still has the request is used
+  :<labels>           the rows wanted, comma separated: the request's own labels `(r)`, `(b)`, `(M)` ... or, when the
+                      request has no labels, their order 1, 2, ...; without labels: every row of the request
+  --pe <commit>       the OS version on the stick, whose ciclu.rs judges the rows (default: the last request given)
+  --ceas N            the list's clock in minutes, when the request names none (a request's own `ceas N` wins;
+                      a different --ceas is refused)
+  --ore-max N         the list's limit in hours (required by the OS for a run over 4000 steps)
+  --reia N            resumes after a cut (`reia N`)
+  --raport-pana T     use only the hub's reports up to that time (to replay what the tool would have said then)
+  --fara-punct        without `antrenare punct-513` first and last
+  --permite <word>    lets one stopped word through (printed as PERMIS DE MANA); only with a decision of the centre
+
+Exit code: 0 = the list is ready (the manual checks are still printed); 1 = refused (each reason printed);
+2 = the tool could not run (wrong arguments, request not found, ciclu.rs copy does not build).
+"""
+import hashlib
+import os
+import re
+import subprocess
+import sys
+import tempfile
+
+STOPPED = [
+    # (word in a row, why): the centre's note C-213 (19:04)
+    ("antrenare punct-nou", "muta acordul punctului de control (punctul 88.000 nu are voie sa fie atins)"),
+    ("antrenare copiaza-pachet", "scrie peste pachetul de pe disc (S230 trebuie sa ramana, diagnosticul NaN are nevoie de el)"),
+    ("antrenare model-513", "scrie modelul de pe disc"),
+    ("antrenare roteste", "sterge modele de langa punct (cu cheia lui Adrian)"),
+    ("ramai", "OS-ul nu se mai intoarce singur in Windows"),
+]
+REQ = "CERERE DE PROB"  # the line is "CERERE DE PROBĂ: <commit> — ..."
+STATE = "stare/cyber-universe.md"
+
+
+def die(msg):
+    print("proba: EROARE: " + msg, file=sys.stderr)
+    sys.exit(2)
+
+
+def git(repo, *args, check=True):
+    r = subprocess.run(["git", "-C", repo] + list(args), capture_output=True)
+    if check and r.returncode != 0:
+        die("git %s: %s" % (" ".join(args), r.stderr.decode("utf-8", "replace").strip()[:300]))
+    return r
+
+
+# ------------------------------------------------------------------ the request
+
+def chunks(text):
+    """{commit7: text of its request}: from `CERERE DE PROBĂ: <c>` to the next request, title (`#`) or `GATA DE TEST`."""
+    out = {}
+    starts = [m for m in re.finditer(REQ + r"[ĂA]?:\s*`?([0-9a-f]{7,40})`?", text)]
+    for i, m in enumerate(starts):
+        end = starts[i + 1].start() if i + 1 < len(starts) else len(text)
+        stop = re.search(r"\n(#|GATA DE TEST)", text[m.end():end])
+        if stop:
+            end = m.end() + stop.start()
+        out.setdefault(m.group(1)[:7], text[m.start():end])
+    return out
+
+
+def find_request(hub, commit):
+    """(hub version, text) of the newest state file that has the request of `commit`."""
+    c7 = commit[:7]
+    revs = git(hub, "log", "--format=%H", "-n", "400", "--", STATE).stdout.decode().split()
+    if not revs:
+        die("%s nu are istorie in hub" % STATE)
+    for rev in revs:
+        t = git(hub, "show", "%s:%s" % (rev, STATE), check=False)
+        if t.returncode != 0:
+            continue
+        found = chunks(t.stdout.decode("utf-8", "replace")).get(c7)
+        if found:
+            return rev[:9], found
+    die("nu gasesc `CERERE DE PROBĂ: %s` in ultimele 400 de versiuni ale %s" % (c7, STATE))
+
+
+def rows_of(req):
+    """[(label, row)] in the request's order. A label `(x)` owns the first `test-placa ...` after it; `(Z) același +
+    ` --a --b`` = the first labelled row + the words; rows without a label are numbered 1, 2, ..."""
+    ticks = [(m.start(), m.group(1)) for m in re.finditer(r"`([^`]*)`", req)]
+    labels = [(m.start(), m.group(1)) for m in re.finditer(r"\(([A-Za-z])\)", req)]
+    # backticks inside a label's own parentheses like `(m) memoria ... (`DRUMUL-B.md`: ...)` are not rows
+    out, owned, n = [], set(), 0
+    first_labelled = None
+    for pos, t in ticks:
+        row = " ".join(t.split())
+        before = [l for l in labels if l[0] < pos and l[1] not in owned]
+        label = before[-1][1] if before else None
+        if row.startswith("test-placa"):
+            if any(c in row for c in ("…", "...", "<", "[")):
+                continue  # abbreviated: a note for people
+            if label is None:
+                n += 1
+                label = str(n)
+            owned.add(label)
+            out.append((label, row))
+            if first_labelled is None and not label.isdigit():
+                first_labelled = row
+        elif row.startswith("--") and label is not None and first_labelled is not None:
+            between = req[before[-1][0]:pos]
+            if re.search(r"acela[șs]i\s*\+\s*$", between):
+                owned.add(label)
+                out.append((label, first_labelled + " " + row))
+    return out
+
+
+def clock_of(req):
+    c = sorted(set(re.findall(r"`ceas (\d+)`", req)))
+    return c
+
+
+# ------------------------------------------------------------------ the OS rules (from the candidate's own sources)
+
+def os_sources(osrepo, commit):
+    """A temporary tree with the files verifica-rand.py and the list rules read, at `commit`."""
+    full = git(osrepo, "rev-parse", "--verify", commit + "^{commit}").stdout.decode().strip()
+    d = tempfile.mkdtemp(prefix="proba-os-")
+    files = ["tools/verifica-rand.py", "kernel/src/shell/ciclu.rs", "kernel/src/drivers/gpu_golden.rs",
+             "kernel/src/shell/auto.rs", "kernel/src/shell/arata.rs", "kernel/src/shell/antrenare_pe_stick.rs",
+             "kernel/src/shell/antrenare_copiaza_pachet.rs", "kernel/src/shell/urgenta.rs", "kernel/src/shell/reluare.rs"]
+    for f in files:
+        r = git(osrepo, "show", "%s:%s" % (full, f), check=False)
+        if r.returncode != 0:
+            if f.endswith("verifica-rand.py") or f.endswith("ciclu.rs") or f.endswith("auto.rs"):
+                die("%s nu exista la %s" % (f, full[:9]))
+            continue
+        p = os.path.join(d, f)
+        os.makedirs(os.path.dirname(p), exist_ok=True)
+        with open(p, "wb") as fh:
+            fh.write(r.stdout)
+    return full, d
+
+
+def const(tree, rel, name, default=None):
+    try:
+        with open(os.path.join(tree, rel), encoding="utf-8") as f:
+            m = re.search(r"const %s: (?:u64|usize|u32) = ([\d_]+);" % name, f.read())
+    except OSError:
+        m = None
+    if not m:
+        if default is None:
+            die("constanta %s nu e in %s" % (name, rel))
+        return default
+    return int(m.group(1).replace("_", ""))
+
+
+def check_rows(tree, rows):
+    """{row: (True, '') | (False, why)} by the kernel's own code (tools/verifica-rand.py of the candidate)."""
+    r = subprocess.run([sys.executable, "-I", os.path.join(tree, "tools", "verifica-rand.py")] + rows,
+                       capture_output=True, text=True)
+    if r.returncode not in (0, 1):
+        die("verifica-rand.py (codul lui ciclu.rs) nu a rulat:\n" + (r.stderr or r.stdout)[-1500:])
+    res, last = {}, None
+    for line in r.stdout.splitlines():
+        if line.startswith("PRIMIT   "):
+            last = line[9:]
+            res[last] = (True, "")
+        elif line.startswith("REFUZAT  "):
+            last = line[9:]
+            res[last] = (False, "")
+        elif line.startswith("         motiv: ") and last is not None:
+            res[last] = (False, line[16:])
+    return res
+
+
+# ------------------------------------------------------------------ the package on the disk (from the hub's reports)
+
+def report_names(hub, until):
+    base = os.path.join(hub, "rezultate", "os-automat")
+    out = []
+    for day in sorted(os.listdir(base)) if os.path.isdir(base) else []:
+        dd = os.path.join(base, day)
+        if not os.path.isdir(dd):
+            continue
+        for f in os.listdir(dd):
+            m = re.fullmatch(r"ciclu-auto-(\d{8}-\d{4})\.txt", f)
+            if m and (until is None or m.group(1) <= until):
+                out.append((m.group(1), os.path.join(dd, f)))
+    return sorted(out)
+
+
+def package_on_disk(hub, until):
+    """(stamp, path, 'bucati K' | 'fara bucati', start sha, newer copy?) from the newest report that says it."""
+    reps = report_names(hub, until)
+    found = None
+    for stamp, path in reversed(reps):
+        with open(path, encoding="utf-8", errors="replace") as f:
+            t = f.read()
+        k = None
+        m = re.search(r"reteta (\S+) are faza pe bucati \(K = (\d+)\)", t)
+        if m:
+            k = ("bucati", m.group(1), int(m.group(2)), "")
+        if k is None:
+            m = re.search(r"pachetul /disk/antrenare/pachet: reteta (\S+), faza pe bucati ([\d.]+) s", t)
+            if m:
+                k = ("bucati", m.group(1), None, m.group(2) + " s")
+        if k is None:
+            m = re.search(r"reteta (\S+) nu are faza pe bucati|K 1 = ale retetei (\S+) \(fara faza pe bucati\)", t)
+            if m:
+                k = ("fara", m.group(1) or m.group(2), 1, "")
+        if k is None:
+            continue
+        s = re.search(r"start_f32\.kgr \d+ octeti, SHA-256 ([0-9a-f]{8,})", t)
+        found = (stamp, path, k, s.group(1)[:16] if s else "?")
+        break
+    if found is None:
+        return None
+    newer = []
+    for stamp, path in reps:
+        if stamp <= found[0]:
+            continue
+        with open(path, encoding="utf-8", errors="replace") as f:
+            if re.search(r"== \[\d+/\d+\] antrenare copiaza-pachet", f.read()):
+                newer.append(stamp)
+    return found + (newer,)
+
+
+def package_need(row):
+    """What the row needs of the package: 'bucati' (--faza-bucati), 'fara' (--ferestre-pachet alone) or None."""
+    w = row.split()
+    if "--faza-bucati" in w:
+        return "bucati"
+    if "--ferestre-pachet" in w:
+        return "fara"
+    return None
+
+
+def resumed_row(hub, until):
+    """(stamp, tail from `--lot-513`) of the row of the newest report that resumed from the checkpoint (`REIAU de la
+    punctul`). The report has the row spelled out (`--baza` expanded); its tail carries what the checkpoint's signature
+    holds (steps, rate, package, phases)."""
+    for stamp, path in reversed(report_names(hub, until)):
+        with open(path, encoding="utf-8", errors="replace") as f:
+            t = f.read()
+        if "REIAU de la punctul" not in t:
+            continue
+        m = re.search(r"^in lucru: test-placa .*?(--lot-513 .*?) \(testul pe placa", t, re.M)
+        if m:
+            return stamp, m.group(1)
+    return None
+
+
+def tail(row):
+    i = row.find("--lot-513 ")
+    return row[i:] if i >= 0 else row
+
+
+# ------------------------------------------------------------------ main
+
+def main(argv):
+    hub = osrepo = pe = until = None
+    ceas = ore = reia = None
+    punct = True
+    allow = []
+    wants = []
+    i = 0
+    while i < len(argv):
+        a = argv[i]
+        val = argv[i + 1] if i + 1 < len(argv) else None
+        if a in ("-h", "--help"):
+            print(__doc__)
+            return 0
+        if a in ("--hub", "--os", "--pe", "--ceas", "--ore-max", "--reia", "--raport-pana", "--permite"):
+            if val is None:
+                die("%s cere o valoare" % a)
+            if a == "--hub":
+                hub = val
+            elif a == "--os":
+                osrepo = val
+            elif a == "--pe":
+                pe = val
+            elif a == "--ceas":
+                ceas = val
+            elif a == "--ore-max":
+                ore = val
+            elif a == "--reia":
+                reia = val
+            elif a == "--raport-pana":
+                if not re.fullmatch(r"\d{8}-\d{4}", val):
+                    die("--raport-pana AAAAMMZZ-HHMM")
+                until = val
+            else:
+                allow.append(val)
+            i += 2
+            continue
+        if a == "--fara-punct":
+            punct = False
+            i += 1
+            continue
+        m = re.fullmatch(r"([0-9a-f]{7,40})(?::([A-Za-z0-9,]+))?", a)
+        if not m:
+            die("argument necunoscut: %s" % a)
+        wants.append((m.group(1), [x for x in (m.group(2) or "").split(",") if x]))
+        i += 1
+    if not hub or not osrepo or not wants:
+        print(__doc__)
+        return 2
+    for x, name in ((ceas, "--ceas"), (ore, "--ore-max"), (reia, "--reia")):
+        if x is not None and not x.isdigit():
+            die("%s cere un numar" % name)
+
+    refused = []
+    notes = []
+    # 1. the rows, letter for letter
+    rows, clocks = [], set()
+    print("proba: cererile din hub (%s)" % git(hub, "rev-parse", "--short=9", "HEAD").stdout.decode().strip())
+    for c, labels in wants:
+        ver, req = find_request(hub, c)
+        have = rows_of(req)
+        clocks.update(clock_of(req))
+        title = re.search(r"\*\*(.+?)\*\*", req)
+        print("  %s (din %s la %s): %s" % (c[:7], STATE, ver, title.group(1) if title else "?"))
+        for p in re.findall(r"\(([^()]*pachet[^()]*)\)", req)[:2]:
+            print("    cererea spune despre pachet: (%s)" % " ".join(p.split())[:160])
+        if not have:
+            die("cererea %s nu are niciun rand `test-placa ...` (proba fara lista: nimic de facut aici)" % c[:7])
+        names = [l for l, _ in have]
+        pick = labels or names
+        for l in pick:
+            got = [r for ll, r in have if ll == l]
+            if not got:
+                die("cererea %s nu are randul (%s); are: %s" % (c[:7], l, ", ".join("(%s)" % n for n in names)))
+            rows.append(("%s:%s" % (c[:7], l), got[0]))
+    # 2. the clock
+    if len(clocks) > 1:
+        refused.append("cererile cer ceasuri diferite: %s" % ", ".join("ceas " + x for x in sorted(clocks)))
+    if clocks:
+        rc = sorted(clocks)[0]
+        if ceas is not None and ceas != rc:
+            refused.append("--ceas %s, dar cererea cere `ceas %s`" % (ceas, rc))
+        ceas = rc
+    if ceas is None:
+        die("nicio cerere nu spune `ceas N`: da --ceas N")
+
+    pe = pe or wants[-1][0]
+    full, tree = os_sources(osrepo, pe)
+    print("proba: regulile listei din versiunea de pe stick %s (ciclu.rs, auto.rs, verifica-rand.py de acolo)" % full[:9])
+    max_min = const(tree, "kernel/src/shell/auto.rs", "MAX_MINUTES")
+    max_boards = const(tree, "kernel/src/shell/ciclu.rs", "MAX_BOARD_TESTS")
+    short = const(tree, "kernel/src/shell/ciclu.rs", "TRAIN_513_STEPS_SHORT", 4000)
+    ore_max = const(tree, "kernel/src/shell/urgenta.rs", "ORE_MAX_MAX", 168)
+    max_res = const(tree, "kernel/src/shell/reluare.rs", "MAX_RESUMES", 5)
+
+    # 3. the list
+    settings = ["ceas %s" % ceas]
+    if not 1 <= int(ceas) <= max_min:
+        refused.append("`ceas %s`: minute intre 1 si %d (altfel OS-ul pune ceasul implicit)" % (ceas, max_min))
+    longs = [r for _, r in rows if re.search(r"--pasi-513 (\d+)", r) and int(re.search(r"--pasi-513 (\d+)", r).group(1)) > short]
+    if ore is not None:
+        settings.append("ore-max %s" % ore)
+        if not 1 <= int(ore) <= ore_max:
+            refused.append("`ore-max %s`: ore intre 1 si %d" % (ore, ore_max))
+    elif longs:
+        refused.append("randul are peste %d pasi: OS-ul cere `ore-max N` in lista (da --ore-max N)" % short)
+    if reia is not None:
+        settings.append("reia %s" % reia)
+        if not 1 <= int(reia) <= max_res:
+            refused.append("`reia %s`: intre 1 si %d" % (reia, max_res))
+    commands = [r for _, r in rows]
+    if punct and commands:
+        commands = ["antrenare punct-513"] + commands + ["antrenare punct-513"]
+    lines = settings + commands
+    boards = sum(1 for r in commands if r.startswith("test-placa"))
+    if boards > max_boards:
+        refused.append("lista are %d teste pe placa; OS-ul ruleaza cel mult %d intr-o pornire" % (boards, max_boards))
+
+    # 4. stopped words
+    for l in lines:
+        for w, why in STOPPED:
+            if (l == w or l.startswith(w + " ")) and w not in allow:
+                refused.append("`%s`: cuvant oprit (%s)" % (l, why))
+            elif (l == w or l.startswith(w + " ")):
+                notes.append("PERMIS DE MANA: `%s` (%s)" % (l, why))
+        ws = l.split()
+        if "--punct-513" in ws and "--nefinit-unde" not in ws:
+            if "--punct-513" in allow:
+                notes.append("PERMIS DE MANA: `--punct-513` fara `--nefinit-unde` (randul scrie puncte de control pe disc)")
+            else:
+                refused.append("`%s`: `--punct-513` fara `--nefinit-unde` scrie puncte de control pe disc" % l[:60])
+    if reia is not None and any("--nefinit-unde" in r.split() for r in commands):
+        notes.append("`reia %s` cu `--nefinit-unde`: dupa o pana de curent proba se reia din acelasi punct (nimic scris), de cel mult %s ori" % (reia, reia))
+
+    # 5. each row by the kernel's code
+    judged = check_rows(tree, [l for l in commands])
+    for (lab, r) in rows:
+        ok, why = judged.get(r, (False, "nu a fost judecat"))
+        print("  %-12s %s" % (lab, "PRIMIT de ciclu.rs" if ok else "REFUZAT de ciclu.rs: " + why[:300]))
+        if not ok:
+            refused.append("(%s) refuzat de ciclu.rs la %s: %s" % (lab, full[:9], why[:300]))
+    if punct and commands and not judged.get("antrenare punct-513", (False,))[0]:
+        refused.append("`antrenare punct-513` nu e pe lista alba la %s" % full[:9])
+
+    # 6. the package on the disk
+    pk = package_on_disk(hub, until)
+    needs = [(lab, package_need(r)) for lab, r in rows if package_need(r)]
+    if needs:
+        if pk is None:
+            refused.append("niciun raport din hub nu spune ce pachet e pe disc: verifica-l cu mana inainte")
+        else:
+            stamp, path, k, start, newer = pk
+            kind = "faza pe bucati" + (" (K = %d)" % k[2] if k[2] else "") + (" %s" % k[3] if k[3] else "") if k[0] == "bucati" else "fara faza pe bucati"
+            print("proba: pachetul de pe disc dupa raportul %s: reteta %s, %s, start_f32 %s..." % (os.path.relpath(path, hub), k[1], kind, start))
+            if newer:
+                refused.append("rapoarte mai noi (%s) au `antrenare copiaza-pachet`: pachetul poate fi altul, verifica-l" % ", ".join(newer))
+            for lab, need in needs:
+                if need == "fara" and k[0] == "bucati":
+                    refused.append("(%s): `--ferestre-pachet` fara `--faza-bucati` cere un pachet FARA faza pe bucati; pe disc reteta %s are faza pe bucati: randul va fi REFUZAT pe placa (`NU A RULAT`, nimic trimis)" % (lab, k[1]))
+                if need == "bucati" and k[0] == "fara":
+                    refused.append("(%s): `--faza-bucati` cere un pachet CU faza pe bucati; pe disc reteta %s nu are: randul va fi REFUZAT pe placa" % (lab, k[1]))
+
+    # 6b. R10-1 (e25-revizie-os, RUNDA-5 trecerea 10): a `--nefinit-unde` row must be the cut row word for word + the word,
+    # else it starts from step 1 (the probe lost) or moves the `punct-nou` agreement.
+    for lab, r in rows:
+        ws = r.split()
+        if "--nefinit-unde" not in ws or "--punct-513" not in ws:
+            continue
+        cut = resumed_row(hub, until)
+        mine = tail(" ".join(w for w in ws if w != "--nefinit-unde"))
+        if cut is None:
+            refused.append("(%s): niciun raport din hub nu arata randul reluat din punct (`REIAU de la punctul`): nu pot spune daca semnatura e a punctului" % lab)
+        elif cut[1] != mine:
+            refused.append("(%s): fara `--nefinit-unde`, coada randului (`%s`) nu e cea a randului reluat in %s (`%s`): semnatura punctului difera, proba porneste de la pasul 1 sau muta acordul (R10-1)" % (lab, mine, cut[0], cut[1]))
+        else:
+            print("proba: (%s) = randul reluat in raportul %s + `--nefinit-unde` (coada de la `--lot-513`, R10-1)" % (lab, cut[0]))
+
+    # 7. print
+    text = "".join(l + "\n" for l in lines)
+    data = text.encode("utf-8")
+    print()
+    print("----- teste.txt (inceput; sfarsit de rand LF) -----")
+    sys.stdout.write(text)
+    print("----- teste.txt (sfarsit): %d octeti, sha256 %s -----" % (len(data), hashlib.sha256(data).hexdigest()))
+    for n in notes:
+        print("NOTA: " + n)
+    print()
+    print("De verificat cu mana, in acelasi pas cu scrierea pe stick:")
+    print("  [ ] versiunea de pe stick (D:\\VERSIUNE) = %s" % full[:7])
+    print("  [ ] laboratorul LIBER (laborator-ocupat.txt) si niciun job Kronos `in_lucru` (plan/coada.md al lui Kronos)")
+    print("  [ ] randul din registru (DECIZII.md / placa/COADA.md) scris, cu aprobarea care il acopera")
+    print("  [ ] teste.txt recitit de pe stick: aceiasi %d octeti si acelasi sha256" % len(data))
+    if needs:
+        print("  [ ] pachetul de pe disc e cel de mai sus (niciun `copiaza-pachet` de la ultimul raport din hub)")
+    if refused:
+        print()
+        print("REFUZAT (%d):" % len(refused))
+        for r in refused:
+            print("  - " + r)
+        return 1
+    print()
+    print("GATA: lista e buna dupa regulile de mai sus.")
+    return 0
+
+
+if __name__ == "__main__":
+    sys.exit(main(sys.argv[1:]))

@@ -1,0 +1,136 @@
+#!/usr/bin/env python3
+"""Tests of proba.py on an invented hub (a temporary git repository); the OS rules come from a real OS clone.
+
+  python3 -I test_proba.py <OS clone> [<OS commit> (default be9219b)]
+Prints one line per case and `TOATE TREC` / `PICA: n`. Writes only in a temporary folder, removed at the end.
+"""
+import os
+import shutil
+import subprocess
+import sys
+import tempfile
+
+HERE = os.path.dirname(os.path.abspath(__file__))
+TOOL = os.path.join(os.path.dirname(HERE), "proba.py")
+OS = os.path.abspath(sys.argv[1])
+PE = sys.argv[2] if len(sys.argv) > 2 else "be9219b"
+
+ROW = "test-placa --baza --pas-q8-adunare-2 --viteza-513 --lot-513 6 --pasi-513 20 --rata-kronos --start-pachet --adunare-loturi-4 --ferestre-pachet --zone-comune"
+LONG = "test-placa --baza --pas-q8-adunare-2 --viteza-513 --lot-513 6 --pasi-513 170000 --punct-513 4000 --rata-kronos --start-pachet --adunare-loturi-4 --ferestre-pachet --faza-bucati"
+
+STATE_1 = """# stare inventata
+CERERE DE PROBĂ: aaaaaaa — **proba cu etichete** (aceeași pornire (K-C1 în pachet)). (r) `%s`; (b) `%s --mareste-16`. **Așteptat:** la (b) `marit …`.
+CERERE DE PROBĂ: bbbbbbb — **proba cu același** (M) `%s`; (Z) același + ` --greutati-o-data`.
+CERERE DE PROBĂ: ccccccc — **proba fara etichete**, cu `ceas 30` înainte: `test-placa --ram-vram --stare-ram`, apoi `test-placa --ram-vram --p-comun`.
+CERERE DE PROBĂ: ddddddd — **nefinit**, `ceas 30`, rândul: `%s --nefinit-unde`.
+CERERE DE PROBĂ: eeeeeee — **nefinit gresit**, `ceas 30`, rândul: `%s --nefinit-unde`.
+CERERE DE PROBĂ: fffffff — **punct fara nefinit**: `%s`.
+CERERE DE PROBĂ: 1111111 — **fara rand**. Rând pentru `teste.txt`: niciunul.
+CERERE DE PROBĂ: 2222222 — **cinci** (a) `%s` (b) `%s` (c) `%s` (d) `%s` (e) `%s`
+GATA DE TEST: os-1 — nimic
+## Urmează
+- `test-placa --nu-e-rand`
+""" % (ROW, ROW, ROW, LONG, LONG.replace("170000", "91000"), LONG, ROW, ROW, ROW, ROW, ROW)
+STATE_2 = "# stare noua: cererea aaaaaaa a iesit din fisier\nCERERE DE PROBĂ: 3333333 — **alta** `test-placa --ram-vram --stare-ram` cu `ceas 10`.\n"
+
+REPORT_PHASE = """== test pe placa
+in lucru: test-placa --i9 c135 --tablou-viteza --lot-513 6 --pasi-513 170000 --punct-513 4000 --rata-kronos --start-pachet --adunare-loturi-4 --ferestre-pachet --faza-bucati (testul pe placa nr. 1 in aceasta pornire, cel mult 4; ...)
+antrenare: punctele de control (--punct-513 4000, P6-426): REIAU de la punctul din /disk/antrenare/punct-513/punct.ck (dupa pasul 88000 din 170000)
+antrenare ferestre-bucati: pachetul /disk/antrenare/pachet: reteta 1, faza pe bucati 7296 s (trecerea e dupa ceas)
+startul: reteta 1 (SHA-256 = SHA256SUMS), start_f32.kgr 392361792 octeti, SHA-256 98c154eb04181477aa = SHA256SUMS
+"""
+REPORT_NOPHASE = """== test pe placa
+ferestrele din pachetul Kronos /disk/antrenare/pachet (--ferestre-pachet, P6-435 c): ferestre.bin SHA-256 abc... = SHA256SUMS, 20 pasi x adunare 4 x lot 6 x context 513, K 1 = ale retetei 0 (fara faza pe bucati)
+"""
+REPORT_COPY = "== [1/2] antrenare copiaza-pachet S999\n"
+
+
+def sh(*a, cwd=None):
+    subprocess.run(list(a), cwd=cwd, check=True, capture_output=True)
+
+
+def make_hub(d, reports):
+    sh("git", "init", "-q", d)
+    sh("git", "-C", d, "config", "user.email", "t@t")
+    sh("git", "-C", d, "config", "user.name", "t")
+    os.makedirs(os.path.join(d, "stare"))
+    with open(os.path.join(d, "stare/cyber-universe.md"), "w", encoding="utf-8") as f:
+        f.write(STATE_1)
+    for name, text in reports:
+        p = os.path.join(d, "rezultate/os-automat", name[11:19], name)
+        os.makedirs(os.path.dirname(p), exist_ok=True)
+        with open(p, "w", encoding="utf-8") as f:
+            f.write(text)
+    sh("git", "-C", d, "add", "-A")
+    sh("git", "-C", d, "commit", "-qm", "1")
+    with open(os.path.join(d, "stare/cyber-universe.md"), "w", encoding="utf-8") as f:
+        f.write(STATE_2)
+    sh("git", "-C", d, "commit", "-qam", "2")
+
+
+def run(hub, *args):
+    r = subprocess.run([sys.executable, "-I", TOOL, "--hub", hub, "--os", OS, "--pe", PE] + list(args), capture_output=True, text=True)
+    return r.returncode, r.stdout + r.stderr
+
+
+def listing(out):
+    a = out.split("----- teste.txt (inceput; sfarsit de rand LF) -----\n", 1)
+    return a[1].split("----- teste.txt (sfarsit)", 1)[0] if len(a) == 2 else None
+
+
+def main():
+    tmp = tempfile.mkdtemp(prefix="proba-test-")
+    fails = 0
+    try:
+        h1 = os.path.join(tmp, "hub-faza")
+        make_hub(h1, [("ciclu-auto-20261224-1624.txt", REPORT_PHASE)])
+        h2 = os.path.join(tmp, "hub-fara")
+        make_hub(h2, [("ciclu-auto-20261224-1624.txt", REPORT_PHASE), ("ciclu-auto-20261224-1700.txt", REPORT_NOPHASE)])
+        h3 = os.path.join(tmp, "hub-copie")
+        make_hub(h3, [("ciclu-auto-20261224-1624.txt", REPORT_PHASE), ("ciclu-auto-20261224-1800.txt", REPORT_COPY)])
+
+        def case(name, want_code, args, hub=h1, has=(), lacks=(), exact=None):
+            nonlocal fails
+            code, out = run(hub, *args)
+            ok = code == want_code and all(s in out for s in has) and not any(s in out for s in lacks)
+            if exact is not None:
+                ok = ok and listing(out) == exact
+            print("%-4s %s (cod %d)" % ("DA" if ok else "NU", name, code))
+            if not ok:
+                fails += 1
+                print("     " + out.replace("\n", "\n     ")[-1500:])
+
+        P = "antrenare punct-513\n"
+        case("1 etichete, din istoria hub-ului, fara pachet cerut -> lista exacta", 0, ["aaaaaaa:r", "--ceas", "20"], hub=h2,
+             exact="ceas 20\n" + P + ROW + "\n" + P, has=["K-C1 în pachet", "fara faza pe bucati"])
+        case("2 aceeasi lista pe pachetul cu bucati -> refuz dinainte", 1, ["aaaaaaa:r,b", "--ceas", "20"],
+             has=["va fi REFUZAT pe placa", "(aaaaaaa:b)"])
+        case("3 fara ceas -> eroare", 2, ["aaaaaaa:r"], has=["da --ceas N"])
+        case("4 `(Z) același + ...` = randul (M) + cuvintele", 0, ["bbbbbbb:Z", "--ceas", "20"], hub=h2,
+             exact="ceas 20\n" + P + ROW + " --greutati-o-data\n" + P)
+        case("5 fara etichete: 1, 2; ceasul din cerere", 0, ["ccccccc:2"],
+             exact="ceas 30\n" + P + "test-placa --ram-vram --p-comun\n" + P)
+        case("6 ceasul din cerere bate --ceas diferit", 1, ["ccccccc:1", "--ceas", "60"], has=["dar cererea cere `ceas 30`"])
+        case("7 nefinit = randul reluat + cuvant -> bun", 0, ["ddddddd", "--ore-max", "4", "--reia", "2"],
+             exact="ceas 30\nore-max 4\nreia 2\n" + P + LONG + " --nefinit-unde\n" + P, has=["R10-1", "NOTA: `reia 2`"])
+        case("8 nefinit cu alt --pasi-513 -> refuz R10-1", 1, ["eeeeeee", "--ore-max", "4"], has=["semnatura punctului difera"])
+        case("9 rand lung fara --ore-max -> refuz", 1, ["ddddddd"], has=["cere `ore-max N`"])
+        case("10 --punct-513 fara --nefinit-unde -> refuz", 1, ["fffffff", "--ore-max", "4", "--ceas", "30"], has=["scrie puncte de control pe disc"])
+        case("11 ... cu --permite --punct-513 -> trece, cu nota", 0, ["fffffff", "--ore-max", "4", "--ceas", "30", "--permite", "--punct-513"],
+             has=["PERMIS DE MANA"])
+        case("12 cerere fara rand -> eroare", 2, ["1111111", "--ceas", "10"], has=["niciun rand"])
+        case("13 cinci teste pe placa -> refuz (cel mult 4)", 1, ["2222222", "--ceas", "20"], hub=h2, has=["cel mult 4"])
+        case("14 eticheta lipsa -> eroare cu etichetele cererii", 2, ["aaaaaaa:x", "--ceas", "20"], has=["are: (r), (b)"])
+        case("15 copiaza-pachet intr-un raport mai nou -> refuz", 1, ["aaaaaaa:r", "--ceas", "20"], hub=h3, has=["pachetul poate fi altul"])
+        case("16 --raport-pana inainte de raportul fara bucati -> se vede pachetul cu bucati", 1, ["aaaaaaa:r", "--ceas", "20", "--raport-pana", "20261224-1630"], hub=h2,
+             has=["va fi REFUZAT pe placa"])
+        case("17 --fara-punct", 0, ["ccccccc:1", "--fara-punct"], exact="ceas 30\ntest-placa --ram-vram --stare-ram\n")
+        case("18 randurile din `## Urmează` nu sunt luate", 0, ["3333333"], exact="ceas 10\n" + P + "test-placa --ram-vram --stare-ram\n" + P)
+    finally:
+        shutil.rmtree(tmp, ignore_errors=True)
+    print("TOATE TREC" if fails == 0 else "PICA: %d" % fails)
+    return 1 if fails else 0
+
+
+if __name__ == "__main__":
+    sys.exit(main())

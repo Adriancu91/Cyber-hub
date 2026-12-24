@@ -1,0 +1,88 @@
+# proba.py pe cererile de azi (hub e05397e0c, OS clona be9219b78); SIMULARE: doar citire si tiparire
+
+$ python3 -I proba.py --hub <hub> --os <os> 8890844:r,b ca2d946:m,a --ceas 90 --pe ca2d946 --raport-pana 20261224-1755
+proba: cererile din hub (e05397e0c)
+  8890844 (din stare/cyber-universe.md la 6eca7f3fa): C-210 drumul DP, brațul (b)
+    cererea spune despre pachet: (K-C1 / 1.9 în pachet)
+  ca2d946 (din stare/cyber-universe.md la 6eca7f3fa): C-210 drumul DP, brațul (a) 3 × 8
+    cererea spune despre pachet: (K-C1 / 1.9 în pachet)
+proba: regulile listei din versiunea de pe stick ca2d9466d (ciclu.rs, auto.rs, verifica-rand.py de acolo)
+  8890844:r    PRIMIT de ciclu.rs
+  8890844:b    PRIMIT de ciclu.rs
+  ca2d946:m    PRIMIT de ciclu.rs
+  ca2d946:a    PRIMIT de ciclu.rs
+proba: pachetul de pe disc dupa raportul rezultate/os-automat/2026-12-24/ciclu-auto-20261224-1624.txt: reteta 1, faza pe bucati 7296 s, start_f32 98c154eb04181477...
+
+----- teste.txt (inceput; sfarsit de rand LF) -----
+ceas 90
+antrenare punct-513
+test-placa --baza --pas-q8-adunare-2 --viteza-513 --lot-513 6 --pasi-513 20 --rata-kronos --start-pachet --adunare-loturi-4 --ferestre-pachet --zone-comune
+test-placa --baza --pas-q8-adunare-2 --viteza-513 --lot-513 6 --pasi-513 200 --rata-kronos --start-pachet --adunare-loturi-4 --ferestre-pachet --zone-comune --mareste-16
+test-placa --baza --pas-q8-adunare-2 --viteza-513 --lot-513 3 --pasi-513 20 --rata-kronos --start-pachet --adunare-loturi-8 --ferestre-pachet --zone-comune
+test-placa --baza --pas-q8-adunare-2 --viteza-513 --lot-513 3 --pasi-513 200 --rata-kronos --start-pachet --adunare-loturi-8 --ferestre-pachet --zone-comune --mareste-16
+antrenare punct-513
+----- teste.txt (sfarsit): 700 octeti, sha256 cb02e16cd0882dbe8b39174e5374a1d369aaa5603946bc7c2d73b91be3ff654f -----
+
+De verificat cu mana, in acelasi pas cu scrierea pe stick:
+  [ ] versiunea de pe stick (D:\VERSIUNE) = ca2d946
+  [ ] laboratorul LIBER (laborator-ocupat.txt) si niciun job Kronos `in_lucru` (plan/coada.md al lui Kronos)
+  [ ] randul din registru (DECIZII.md / placa/COADA.md) scris, cu aprobarea care il acopera
+  [ ] teste.txt recitit de pe stick: aceiasi 700 octeti si acelasi sha256
+  [ ] pachetul de pe disc e cel de mai sus (niciun `copiaza-pachet` de la ultimul raport din hub)
+
+REFUZAT (4):
+  - (8890844:r): `--ferestre-pachet` fara `--faza-bucati` cere un pachet FARA faza pe bucati; pe disc reteta 1 are faza pe bucati: randul va fi REFUZAT pe placa (`NU A RULAT`, nimic trimis)
+  - (8890844:b): `--ferestre-pachet` fara `--faza-bucati` cere un pachet FARA faza pe bucati; pe disc reteta 1 are faza pe bucati: randul va fi REFUZAT pe placa (`NU A RULAT`, nimic trimis)
+  - (ca2d946:m): `--ferestre-pachet` fara `--faza-bucati` cere un pachet FARA faza pe bucati; pe disc reteta 1 are faza pe bucati: randul va fi REFUZAT pe placa (`NU A RULAT`, nimic trimis)
+  - (ca2d946:a): `--ferestre-pachet` fara `--faza-bucati` cere un pachet FARA faza pe bucati; pe disc reteta 1 are faza pe bucati: randul va fi REFUZAT pe placa (`NU A RULAT`, nimic trimis)
+(cod 1)
+
+$ python3 -I proba.py --hub <hub> --os <os> fa2e17d:1 --raport-pana 20261224-1840
+proba: cererile din hub (e05397e0c)
+  fa2e17d (din stare/cyber-universe.md la 6eca7f3fa): C-210 M-1 și M-2 reluate cu rânduri `pe parcurs`
+proba: regulile listei din versiunea de pe stick fa2e17d0f (ciclu.rs, auto.rs, verifica-rand.py de acolo)
+  fa2e17d:1    PRIMIT de ciclu.rs
+
+----- teste.txt (inceput; sfarsit de rand LF) -----
+ceas 120
+antrenare punct-513
+test-placa --ram-vram --stare-ram
+antrenare punct-513
+----- teste.txt (sfarsit): 83 octeti, sha256 c941720de52bff870cdbe6268c6ed4b0a5a9e227196620b233178d2fda45f515 -----
+
+De verificat cu mana, in acelasi pas cu scrierea pe stick:
+  [ ] versiunea de pe stick (D:\VERSIUNE) = fa2e17d
+  [ ] laboratorul LIBER (laborator-ocupat.txt) si niciun job Kronos `in_lucru` (plan/coada.md al lui Kronos)
+  [ ] randul din registru (DECIZII.md / placa/COADA.md) scris, cu aprobarea care il acopera
+  [ ] teste.txt recitit de pe stick: aceiasi 83 octeti si acelasi sha256
+
+GATA: lista e buna dupa regulile de mai sus.
+(cod 0)
+
+$ python3 -I proba.py --hub <hub> --os <os> be9219b --ore-max 4 --reia 2
+proba: cererile din hub (e05397e0c)
+  be9219b (din stare/cyber-universe.md la 6eca7f3fa): C-210 unde apare primul nefinit la pasul 90.290
+proba: regulile listei din versiunea de pe stick be9219b78 (ciclu.rs, auto.rs, verifica-rand.py de acolo)
+  be9219b:1    PRIMIT de ciclu.rs
+proba: pachetul de pe disc dupa raportul rezultate/os-automat/2026-12-24/ciclu-auto-20261224-1809.txt: reteta 1, faza pe bucati (K = 4), start_f32 ?...
+proba: (be9219b:1) = randul reluat in raportul 20261224-1624 + `--nefinit-unde` (coada de la `--lot-513`, R10-1)
+
+----- teste.txt (inceput; sfarsit de rand LF) -----
+ceas 30
+ore-max 4
+reia 2
+antrenare punct-513
+test-placa --baza --pas-q8-adunare-2 --viteza-513 --lot-513 6 --pasi-513 170000 --punct-513 4000 --rata-kronos --start-pachet --adunare-loturi-4 --ferestre-pachet --faza-bucati --nefinit-unde
+antrenare punct-513
+----- teste.txt (sfarsit): 257 octeti, sha256 fa1aacc22a701ac74740b90b348b2af3a7755f633b252c216e5257cf0b3a5f3f -----
+NOTA: `reia 2` cu `--nefinit-unde`: dupa o pana de curent proba se reia din acelasi punct (nimic scris), de cel mult 2 ori
+
+De verificat cu mana, in acelasi pas cu scrierea pe stick:
+  [ ] versiunea de pe stick (D:\VERSIUNE) = be9219b
+  [ ] laboratorul LIBER (laborator-ocupat.txt) si niciun job Kronos `in_lucru` (plan/coada.md al lui Kronos)
+  [ ] randul din registru (DECIZII.md / placa/COADA.md) scris, cu aprobarea care il acopera
+  [ ] teste.txt recitit de pe stick: aceiasi 257 octeti si acelasi sha256
+  [ ] pachetul de pe disc e cel de mai sus (niciun `copiaza-pachet` de la ultimul raport din hub)
+
+GATA: lista e buna dupa regulile de mai sus.
+(cod 0)
