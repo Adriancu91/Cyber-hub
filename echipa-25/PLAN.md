@@ -44,3 +44,15 @@
 
 **Sesiune nouă, în afara echipei (nu se închide pe 25 dec):** `telecomanda` — `trig_01KeJzmcjtXW9fdABHFytynV`, `CRON_TZ=Europe/Bucharest 34 * * * *`, Opus (Adrian, 24 dec 02:24 și 02:28; C-211). Pe 25 dec 09:00, odată cu orarul vechi: de rărit la 2 ore (`34 */2 * * *`), dacă Adrian nu spune altfel.
 
+## Valul 2 (aprobat de Adrian pe 24 dec 07:22; `DECIZII.md`) — Echipa 25 lucrează până luni 28 dec, 20:00
+**De ce:** planul e la 35 % cu resetarea gratuită nefolosită (o apasă Adrian pe 25 dec ~09:30) și cu resetarea săptămânală luni 20:00. Locurile înguste sunt placa, laptopul TUF și sesiunea OS — valul 2 pune munca acolo unde nu depinde de ele.
+
+| # | Sesiunea | Ce predă | Cine preia |
+|---|---|---|---|
+| 9 | `e25-integrator` | legările gata de aplicat (diferențe + probe) pentru piesele care așteaptă la sesiunea OS: notele EC-1 în OS, codorul Telecomenzii, pachetul fără Python | sesiunea OS |
+| 10 | `e25-memoria` | unealta „memoria din RAM” (numărările, apoi vecinii) în Rust, cu măsurători; proba vocabularului mare | Kronos + OS |
+| 11 | `e25-sim-c` | lanțul de nopți (R), straturile sărite (E) | centrul → Kronos |
+| 12 | `e25-sim-d` | conversația în răcire (D), Adam-mini (M), ciornele din text (S) | centrul → Kronos |
+
+**Runda nouă pentru cele terminate (notele din `SARCINA.md`, 24 dec 07:30):** `e25-note` (nota R4 în Rust), `e25-pachete` (C1, C4, drumul Wikipediei noi), `e25-revizie-os` (schimbările de după `6a08c8b1`), `e25-revizie-motor` (noaptea M-A față de rețetă; drumul brațului B), `e25-revizie-hub` (fișierele scurtate gata de aplicat).
+**Orare schimbate azi:** toate sesiunile echipei rulează 23–28 dec; Kronos supraveghetor din oră în oră la :15 (înainte: 02:15, 05:15, … din 3 în 3 ore); Suita → OS din oră în oră la :47. **La închidere (luni 28 dec 20:00):** sesiunile echipei oprite; Kronos înapoi la `15 2,5,8,11,14,17,20,23 * * *`; Navigator `17 */3`, Cyber-GPU `5 */2`, Examene `23 */2`, Suita `47 */4`; `telecomanda` rărită la 2 ore; `echipa-25/INCHIDERE.md`.

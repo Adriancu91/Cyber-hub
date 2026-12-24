@@ -1,0 +1,9 @@
+# e25-sim-d — conversația în răcire, Adam-mini, ciornele din text (scrisă de centru, 24 dec 2026)
+
+Regulile: `echipa-25/REGULI.md`, `echipa-25/SIMULARI-COMUN.md`. Mașina comună: `echipa-25/e25-sim-a/cod/` (neschimbată, copiată la tine). **Pragurile sunt cele din fișele cercetașului, copiate neschimbate în `PREDICTIE.md` înaintea oricărei cifre.**
+
+1. **SIM-D, conversația în răcire** (`echipa-25/e25-cercetas/fise/D-conversatia-in-racire.md`): lumea inventată și codul din `echipa-25/e25-cercetas/proba-d/` (citite, copiate la tine; `e25-cercetas` face în paralel proba D2 — nu-i atingi dosarul). Brațele din fișă: (a) întrebările la fel în toată rularea; (b) 2 / 3 din ele în răcire; (c) toate într-o etapă separată după; **4 semințe pe braț** (proba D a arătat zgomot mare între semințe). Prag din fișă: (b) − (a) > 3 × zgomotul și (b) > (c); nota pe text cel mult +1 %. `simD/REZULTAT.md`.
+2. **SIM-A, Adam-mini** (`fise/M-adam-mini.md`): model 4 × 256 cu vocabular 16.384, text românesc scris de oameni, 2.000 de pași, 3 semințe, AdamW față de Adam-mini (împărțirea pe blocuri din fișă), aceeași rată. Fișa cere oracolul din `gpu-compute` (depozitul `Adriancu91/cyber-gpu`, ramura `g0-g2-fundatie`, doar citire); dacă nu-l poți rula, faci proba pe mașina comună și scrii limpede că e pe ea. Prag din fișă: pierderea pe textul ținut deoparte ≤ AdamW + max(0,005; 2 × zgomotul). `simA/REZULTAT.md`.
+3. **SIM-S, ciornele din text** (`fise/S-ciorne-din-text.md`): fără model, doar fișiere. Dacă răspunsurile lui Kronos la EC-1 și conversațiile de antrenare cerute de fișă **nu** sunt într-un depozit public pe care îl poți citi, nu le ceri și nu le refaci: faci proba pe ce ai (răspunsurile modelului mic al tău, rezerva = textul lui de învățare) și scrii că e o probă de înlocuire. Prag din fișă: M ≥ 1,5. `simS/REZULTAT.md`.
+
+**Linia de sosire:** `PREDARE → centru` după fiecare rezultat (cu scriptul de tabel), apoi `GATA`. Nu aștepți centrul între pași.
