@@ -273,3 +273,7 @@ rămâne hotărârea lui Adrian. Toate zece se aplică pe `fa2e17d0`; în QEMU r
   Reparația e în nucleu (`reparatii-5/R16-1/`), nu în legări. **R16-2** mărunt: fără fișier vechi, `.part` e acum șters la redenumirea picată.
 - `.vechi` e și numele folosit de `bucati::write_safe` în nucleu; nu se ciocnesc decât dacă un program din acestea ar scrie peste un fișier ținut
   de `write_safe` (punctul de control, pachetul) — nu e cazul în legări (sigur: căile vin din `--iesire` / `--dest`).
+
+## Trecerea 16 (2026-12-25 00:34) — legările de la 00:09 (R15-1 + R16-2 în `note-r4`, `note-examene`, `construieste-r4`), pe `49ad1288` + R16-1
+- `aplica-toate.sh --fara-qemu --cu-memoria`: **TOATE TREC, 13 legări**, 45 / 116 / 108, `user/` 0 erori, 0 avertismente în cele trei programe.
+- R16-2 închis (sigur); proba de pe Linux dă la mine aceleași cifre. DS-2, DP-1, AP-1, VP-1 recitite: corecte. R17-1 mărunt (`RUNDA-5.md`).

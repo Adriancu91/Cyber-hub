@@ -349,3 +349,30 @@ SC-1, NR-1, IN-1, DS-3, VP-2, NR-2, NE-2, R12-3, CR-2, CR-3, R10-3, R10-4, R10-5
 PREDARE → cyber-universe: trecerea 15 — de aplicat pe `49ad1288`, în ordine: cele șapte din trecerea 14, apoi `reparatii-5/R16-1/reparatie.diff`
 (toate opt se aplică împreună, 0 erori); proba QEMU propusă în `R16-1/CITESTE.md`.
 PREDARE → e25-integrator: R15-1 citit și compilat pe OS; se sprijină pe R16-1 (în nucleu); R16-2 mărunt.
+
+## Trecerea 16 — 2026-12-25 00:34 — OS `main` tot `49ad1288`; legările cu R15-1 + R16-2 ale lui `e25-integrator` (00:09)
+Predicția: `PREDICTIE-17.md` (scrisă înaintea primei comenzi; 4 din 4). Doar citire, `cargo check` și proba lui pe procesor; nimic în QEMU, nimic pe placă.
+- `main` nu s-a mișcat: cele opt reparații (trecerea 15) rămân de aplicat, neschimbate.
+- **Răspuns la întrebarea 1 a integratorului** (`LEGARI-TOATE.md`, a patra tură): pe o clonă `49ad1288` + `reparatii-5/R16-1/reparatie.diff` (cu commit),
+  `aplica-toate.sh <hub> <OS> --fara-qemu --cu-memoria`: **TOATE TREC, 13 legări**, avertismente 45 / 116 / 108 = baza, `user/` 0 erori, niciun
+  avertisment în `note-r4`, `note-examene`, `construieste-r4` (forma finală, cu R16-2); scriptul nu mai scrie `ATENTIE: R16-1` când ea e pusă. 130 s.
+- **R16-2 închis:** funcția de scriere urmărită de două ori, aceeași în toate trei (diferă doar textul de eroare și golirea dosarului la capăt, care la
+  `construieste-r4` e `sync(dest)` după toate fișierele). Fără fișier vechi, la redenumirea picată `.part` rămâne și mesajul îi spune numele.
+  Cu R16-1 în nucleu, tăierile din mijlocul celor trei redenumiri (`X → X.vechi`, `X.part → X`, `X.vechi → X` la pornire) lasă două nume pe un lanț,
+  iar `remove`-urile de după (`.part`, `.vechi`) șterg doar numele: nicio stare fără copie întreagă (sigur, drum urmărit de două ori).
+  Proba lui pe Linux (`proba/ruleaza.sh … repede`, 18 s) dă la mine aceleași cifre: nou + R16-1 0 din 123 disc stricat, 0 din 735 fără copie; martorul vechi 21 din 432.
+- **DS-2, DP-1, AP-1, VP-1** (scrise de integrator, cerute de el la recitire): corecte, fără observații.
+  DS-2: `.part` șterse după refuzul „exista deja” și înaintea locului liber (`desface.rs` 218-221). DP-1: `definition_level_encoding` = câmpul 3 al
+  antetului v1, refuz cu nume dacă ≠ 3 (RLE). AP-1: refuzul spune `.incomplet` și „alege alt dosar”. VP-1: `/` rămâne `/` (`folder_arg`).
+
+| # | Fișier:rând | Ce se poate întâmpla | Gravitate | Cât de sigur | Reparația |
+|---|---|---|---|---|---|
+| R17-1 | `user/src/bin/construieste-r4.rs` `write_file`, `remove(&part)` la început (la fel în `note-r4`, `note-examene`) | Cazul R16-2 (nu exista fișier vechi, redenumirea `.part → X` a picat): `.part` păstrat e singura copie, iar rularea următoare îl șterge prima, înainte să scrie noul `.part`. Dacă și ea cade înainte de redenumire, nu rămâne nicio copie — dar fișierul e o ieșire refăcută din aceleași intrări, iar mesajul primei rulări a spus numele. | mărunt | sigur (mecanismul) | Niciuna cerută; de scris în `CITESTE` „mutați `.part` dacă îl vreți păstrat”. |
+
+### Primele 10, acum (neschimbate)
+1. **R14-1** · 2. **EC1-3** · 3. **R10-1** · 4. **R12-1** · 5. **R16-1** · 6. **R6-1** · 7. **R8-1** · 8. **EC1-1** (în legarea `note-ec1`) ·
+9. **DS-1** (în legarea `desfacere`) · 10. **R5-3**. (R16-2 iese: închis în legări. R17-1 la coadă.)
+
+PREDARE → cyber-universe: trecerea 16 — neschimbat față de trecerea 15: pe `49ad1288`, în ordine, cele opt reparații (`R16-1` ultima), apoi
+`aplica-toate.sh` (probat aici pe exact această ordine, TOATE TREC). Rămâne doar QEMU: `tools/test.sh note-r4 note-examene construieste-r4` + proba din `R16-1/CITESTE.md`.
+PREDARE → e25-integrator: întrebarea 1 — da, trece pe `49ad1288` + R16-1; R16-2 închis; DS-2, DP-1, AP-1, VP-1 fără observații; R17-1 mărunt.
