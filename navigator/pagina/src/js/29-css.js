@@ -2256,6 +2256,8 @@ function undeclare(map, k) {
 /** Is this a property with a value that it takes? */
 const supportsValue = (k, v) => { const n = cssNameOf(k.trim()), t = v.trim(); return n.startsWith('--') ? n.length > 2 && cssParts(t) !== null : KNOWN_CSS.has(n) && t !== '' && !/!/.test(t) && cssTaken(n, t) !== null; };
 /** A condition of @supports; null = not one. */
+/** The rules `@…` that we know (`at-rule()`, CSS Conditional 5, 8.1); `@charset` is no rule. */
+const KNOWN_AT_RULES = new Set('import namespace media supports font-face keyframes page counter-style font-feature-values font-palette-values property layer container scope starting-style view-transition position-try swash annotation ornaments stylistic styleset character-variant historical-forms top-left-corner top-left top-center top-right top-right-corner bottom-left-corner bottom-left bottom-center bottom-right bottom-right-corner left-top left-middle left-bottom right-top right-middle right-bottom'.split(' '));
 function supportsText(t) {
   let i = 0;
   const space = () => { while (/\s/.test(t[i] ?? '')) i++; };
@@ -2266,7 +2268,7 @@ function supportsText(t) {
     if (e < 0 || (f === null && t[i] !== '(')) return null;
     const inside = t.slice(i + (f ? f[0].length : 1), e);
     i = e + 1; space();
-    if (f !== null) { const n = lower(f[1]); return n === 'selector' ? hFull('selector', inside, false, true) !== null : n === 'font-tech' || n === 'font-format' ? /^\s*(?:woff2?|truetype|opentype|features-opentype|variations|color-colrv0)\s*$/i.test(inside) : false; }
+    if (f !== null) { const n = lower(f[1]); return n === 'selector' ? hFull('selector', inside, false, true) !== null : n === 'font-tech' || n === 'font-format' ? /^\s*(?:woff2?|truetype|opentype|features-opentype|variations|color-colrv0)\s*$/i.test(inside) : n === 'at-rule' ? KNOWN_AT_RULES.has(lower(/^\s*@([\w-]+)\s*$/.exec(inside)?.[1] ?? '')) : false; }
     const m = /^\s*(-?-?[\w-]+)\s*:(.*)$/s.exec(inside);
     if (m !== null) return supportsValue(m[1], m[2].replace(/!\s*important\s*$/i, ''));
     const deep = supportsText(inside);

@@ -15,7 +15,8 @@ function cutRules(t) {
     else if (c === ')' || c === ']') depth = Math.max(0, depth - 1);
     else if (c === '{') { if (open < 0 && depth === 0) open = i; depth++; } else if (c === '}') {
       depth = Math.max(0, depth - 1);
-      if (open >= 0 && depth === 0) { out.push([t.slice(start, open).trim(), t.slice(open + 1, i).trim()]); open = -1; start = i + 1; } else if (open < 0) start = i + 1;
+      // (A `}` that closes nothing starts the text again; one inside brackets of a prelude, `@supports ({})`, does not.)
+      if (open >= 0 && depth === 0) { out.push([t.slice(start, open).trim(), t.slice(open + 1, i).trim()]); open = -1; start = i + 1; } else if (open < 0 && depth === 0) start = i + 1;
     } else if (c === ';' && depth === 0) { const h = t.slice(start, i).trim(); if (h) out.push([h, null]); start = i + 1; }
     i++;
   }
@@ -26,6 +27,8 @@ function cutRules(t) {
 const RULE_TYPES = { charset: 2, import: 3, media: 4, 'font-face': 5, page: 6, keyframes: 7, namespace: 10, 'counter-style': 11, supports: 12, 'font-feature-values': 14 };
 const GROUPS = new Set(['media', 'supports', 'container', 'layer', 'scope', 'starting-style']);
 const headRest = (s) => s.head.replace(/^@[\w-]+\s*/, '');
+/** The prelude of `@supports`, with each `at-rule(@name)` written as a name is (its escapes worked out, then those it needs). */
+const supportsHead = (t) => t.replace(/\bat-rule\(\s*@((?:[\w\u0080-\uffff-]|\\[0-9a-f]{1,6}\s?|\\[^\n0-9a-f])+)\s*\)/gi, (_, n) => `at-rule(@${win.CSS.escape(n.replace(/\\([0-9a-f]{1,6})\s?|\\(.)/gi, (_, h, c) => (h ? String.fromCodePoint(Math.min(0x10ffff, parseInt(h, 16) || 0xfffd)) : c)))})`);
 
 /** A rule (or a sheet) is not what was written any more. */
 function ruleTouched(s, sheet = s.sheet) { for (let p = s; p; p = p.parent ? S(p.parent) : null) p.own = undefined; sheetChanged(sheet); }
@@ -261,6 +264,8 @@ function makeRule([head, body], sheet, parent, place = '') {
   s.head = `@${name}${rest === '' ? '' : ` ${rest}`}`;
   if (name === 'media') { const t = mediaText(head.slice(at.length + 1)); s.head = `@media ${t}`; }
   // (A wrong prelude drops the rule: CSS Conditional 5, 7.1.)
+  // (`conditionText` of `@supports` is the text as written, only `at-rule()` is written anew: CSS Conditional 5, 8.2.)
+  if (name === 'supports') s.head = `@supports ${supportsHead(head.slice(at.length + 1).trim())}`;
   if (name === 'container') { const c = hContainerText(head.slice(at.length + 1)); if (c === null || body === null) return null; s.head = `@container ${c[0]}`; s.conditions = c[1]; }
   if (GROUPS.has(name) && body !== null) {
     if (name === 'layer' && /,/.test(rest)) return null;
