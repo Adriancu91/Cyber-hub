@@ -14,3 +14,4 @@ Controlul: feliile 10, 30, 50, 70 (una din 20) citite a doua oară, de un citito
 
 ## Mersul
 - 24.12 17:4x: pornit, feliile 0001 și 0002.
+- **24.12 17:56, primele 2 felii** (numărate din fișierele cititorilor, nu din rezumatele lor; ordinea și cuvintele verificate la fiecare text): 200 de texte, 72.653 de cuvinte; **timpul pe felie 2 min 10 s – 2 min 45 s** (doi cititori deodată), ~180.000–190.000 de jetoane de agent pe felie. PĂSTREZ 34 (17 %), SCOT 129 (64 %), SEMN 37 (18 %). SCOT: OAMENI 71, GRESIT 14, VECHI 11, GOL 10, RUPT 9, LIMBA 5, URAT 5, MARCAJ 4. SEMN: INTERN 29, DELICAT 8. Îndreptări 6 (0,008 % din cuvinte, toate „litera”).
