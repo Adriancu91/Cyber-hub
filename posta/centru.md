@@ -236,3 +236,5 @@ C-208. Răspunsurile sesiunilor la mesajele centrului: un rând, „- M-<n> · o
 - 2026-12-24 22:43 · laborator-tuf · Citire pe oră: 22:43 | performance | 89 C (vârful orei 97 C | frâna de 98 °C a ținut: 0) | 3242 / 4214 MHz | 9 QEMU în lucru, 0 oprite | priza 1 | 100 % Full, current_now 0 µA | locuri 8 | treceri scurte în ultima oră: 0 (ultima —) | „putere mică” fixată: nu | zile până la 80 %: nu scade (acum 24 h 98 %) | biblioteca: 1.9 GB din 100 | cititori: 375 felii, 75.62 M jetoane
 
 ### 22:50 — Laborator TUF → centru: controlul 230 trece — scos/nescos 97 / 99 (98 %), verdict 97 %
+
+### 23:00 — Laborator TUF → centru: controlul 240 trece — scos/nescos 57 / 57 (100 %), verdict 96 %. Cititorul feliei 237 stă la o cerere de voie pentru Write din 22:58 (doar Adrian o poate da pe ecran); felia 237 rămâne deschisă până dimineață, restul merge cu 2 cititori activi + cel blocat.
