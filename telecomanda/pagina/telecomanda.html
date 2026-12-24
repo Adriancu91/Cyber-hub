@@ -977,6 +977,11 @@ const Ecran = (() => {
       }
     }
 
+    // The copied texts, both ways; the files go on. First the ones that wait: else one would start when another ends.
+    lasaTexte(why) {
+      for (const j of [...this.rand, ...this.merg.values()]) if (!j.nume) this.lasa(j, why);
+    }
+
     // The control or the link ended: the OS has already let go of all of them.
     opreste(why) {
       const toate = [...this.merg.values(), ...this.rand];
@@ -1027,6 +1032,8 @@ const Ecran = (() => {
 
   // What a page that only looks may say: nothing of it changes anything in the OS (`doarVedere`, whatever the OS answers).
   const DE_PRIVIT = /^(salut|nume|legari|primit|ritm|viu|cadru-intreg|poza|verifica|stare|gata)( |$)/;
+  // And what goes on beside it while the page is hidden (step T1-c): the files already asked for. No input, no copied text.
+  const FISIERE = /^(pune \d+ fisier|ia \d+ fisier|b|capat|pana|lasa|lista)( |$)/;
 
   // One session over a byte transport. `trimite(bytes)` sends raw bytes; the owner calls `primit(bytes)` with what
   // arrives and gets the events: text(t), salut(ce stie, ms), mod(m), cadru(info), verificat(ok, number), copiere(t),
@@ -1049,6 +1056,7 @@ const Ecran = (() => {
       this.salutat = false;
       this.cerut = false;     // a whole frame was asked for and has not come yet
       this.n = 0;             // the number of the last row of mouse / keys
+      this.tacuta = false;    // the page is hidden: only what keeps the session goes, whoever asks
       this.retinute = null;   // these rows, while they wait for a text to reach the OS (then it is pasted, then they go)
       this.lung = null;       // a long text that goes piece by piece (`pompa`); what comes after it waits in `retinute`
       this.schimb = new Schimb(this);
@@ -1220,13 +1228,15 @@ const Ecran = (() => {
 
     // A command line to the OS (`verifica`, `control`, `stare`, ...).
     rand(line) {
-      if (this.stare !== "sesiune" || line.includes("\n") || (this.doarVedere && !DE_PRIVIT.test(line))) return false;
+      if (this.stare !== "sesiune" || line.includes("\n")) return false;
+      if ((this.doarVedere || this.tacuta) && !DE_PRIVIT.test(line) && (this.doarVedere || !FISIERE.test(line))) return false;
       this.trimite(this.canal.seal(C.utf8(line + "\n")));
       return true;
     }
 
     // A row of mouse / keys / text (PROTOCOL.md section 4). Returns its number, 0 when not connected.
     intrare(fel, rest) {
+      if (this.tacuta) return 0;
       if (this.retinute && !this.doarVedere && this.stare === "sesiune") {
         this.retinute.push(`${fel} ${++this.n}` + (rest === undefined ? "" : " " + rest));
         return this.n;
@@ -1257,7 +1267,7 @@ if (typeof document !== "undefined") (() => {
   let control = false;       // the OS does what the mouse and the keys here say
   // Numbers for the header and for the test (`window.cifre`): never the key, never what is on the screen.
   const cifre = window.cifre = { cadre: [], octeti: [], cost: [], clic: [], taste: [], miscari: [], verificat: [], nou: null, legari: 0, cazut: [], reluat: [],
-    schimb: [], copiat: [], buget: 65536, fereastra: 0, dus: [], texte: [], lista: "", placa: [], poze: [], nestiute: [] };
+    schimb: [], copiat: [], buget: 65536, fereastra: 0, dus: [], texte: [], lista: "", placa: [], poze: [], nestiute: [], intors: [] };
   const tine = (lista, v) => { lista.push(v); if (lista.length > 4000) lista.shift(); };
 
   function stare(text, fel) {
@@ -1309,7 +1319,8 @@ if (typeof document !== "undefined") (() => {
 
   function trimite(line) {
     if (ses && ses.rand(line)) return;
-    mesaj(ses && ses.doarVedere && ses.stare === "sesiune" ? "doar privești: nu trimit nimic în OS" : "nu sunt conectat");
+    const legat = ses && ses.stare === "sesiune";
+    mesaj(legat && ses.tacuta ? "pagina e ascunsă: nu trimit nimic în OS" : legat && ses.doarVedere ? "doar privești: nu trimit nimic în OS" : "nu sunt conectat");
   }
 
   // A confirmation code before anything that changes what the workstation does.
@@ -1593,7 +1604,7 @@ if (typeof document !== "undefined") (() => {
   // Back to the page with the key.
   function inapoi() {
     vreau = false;
-    pierdut = "";
+    pierdut = null;
     cuControl(false);
     clearTimeout(ceasReluare);
     ceasReluare = 0;
@@ -1610,10 +1621,64 @@ if (typeof document !== "undefined") (() => {
 
   // How long the page was not seen, when that is why the link ended (step T1-b): browsers wake a hidden tab once a minute,
   // or not at all, while the OS closes after 30 s without a word. 0 = not that.
-  let ascunsDe = 0, ascunsPana = 0;
+  let ascunsDe = 0, ascunsPana = 0, ascunsCeas = 0, intorsCeas = 0;
+  // The clock of the page may stand while the device sleeps; the one on the wall does not.
+  const catAscunsa = () => (document.hidden ? Math.max(performance.now() - ascunsDe, Date.now() - ascunsCeas) : Math.max(ascunsPana - ascunsDe, intorsCeas - ascunsCeas));
   function ascunsa() {
-    const pana = document.hidden ? performance.now() : ascunsPana;
-    return ascunsDe && performance.now() - pana < 3000 && pana - ascunsDe > 25000 ? pana - ascunsDe : 0;
+    return ascunsDe && (document.hidden || performance.now() - ascunsPana < 3000) && catAscunsa() > 25000 ? catAscunsa() : 0;
+  }
+  function durata(ms) {
+    const s = Math.max(1, Math.round(ms / 1000));
+    return s < 60 ? `${s} s` : s < 3600 ? `${Math.floor(s / 60)} min${s % 60 ? ` ${s % 60} s` : ""}` : cat(s);
+  }
+
+  // Hidden, the page only keeps the session (step T1-c). What is pressed is let go by one last row, `sus`; what still waited to
+  // be written or pasted is thrown away, not put off: nobody would see where it lands. From here on `tacuta` stops every
+  // input, whatever asks for it.
+  let rupt = "", aveaControl = false, intoarceri = 0;
+  function ascunde() {
+    ascunsDe = performance.now();
+    ascunsCeas = Date.now();
+    intoarceri++;
+    const s = ses, dinainte = s && s.tacuta; // hidden again before the gate opened: what was to be said stays
+    if (!dinainte) [rupt, aveaControl] = ["", control];
+    if (!s || dinainte) return;
+    clearTimeout(lipire);
+    lipire = 0;
+    const l = s.lung;
+    if (l) {
+      const tot = l.facut + l.pe_drum + s.retinute.reduce((n, r) => n + semneIn(r), 0);
+      tine(cifre.texte, [false, l.facut]);
+      rupt = `; textul s-a oprit când ai plecat: au intrat ${catIntrat(l)} din ${tot} de semne`;
+    } else if (s.retinute) rupt = "; lipirea începută s-a oprit, nu s-a lipit nimic";
+    s.lung = s.retinute = null;
+    s.schimb.lasaTexte("ai plecat din pagină");
+    asteapta.length = 0;
+    uita();
+    golesteScris();
+    if (poate("mouse") || poate("taste")) s.intrare("sus");
+    s.tacuta = true;
+  }
+
+  // Seen again. First the page says that it was hidden, and for how long; the gate opens only after that is on the screen: the
+  // first `requestAnimationFrame` runs before it is drawn, the second after.
+  function arata() {
+    ascunsPana = performance.now();
+    intorsCeas = Date.now();
+    const s = ses, nr = ++intoarceri;
+    if (!s || !s.tacuta) return;
+    if (s.stare === "sesiune" && aveaControl) {
+      anunta(`pagina a stat ascunsă ${durata(catAscunsa())}; ` + (control ? "în timpul acesta n-a plecat nicio tastă și niciun clic. Ai în continuare controlul" :
+        "între timp controlul s-a încheiat (de ce, scrie la „Comenzi”)") + rupt);
+    }
+    requestAnimationFrame(() => requestAnimationFrame(() => {
+      if (nr !== intoarceri || s !== ses) return;
+      uita();                // what was pressed meanwhile did not go
+      golesteScris();
+      s.tacuta = false;
+      undeMerg();
+      tine(cifre.intors, [ascunsPana, performance.now(), catAscunsa()]);
+    }));
   }
   // Browsers do not slow down the clock of a separate thread (HTML "Web workers"), so while the tab is hidden the sign of
   // life goes at its beat. Not for ever: a forgotten tab would keep the place of another device, and the control.
@@ -1632,17 +1697,21 @@ if (typeof document !== "undefined") (() => {
     fir.onerror = (e) => e.preventDefault();
     fir.onmessage = () => {
       if (!document.hidden || !ses || ses.stare !== "sesiune") return tineAscuns();
-      if (performance.now() - ascunsDe < ASCUNS_MAX || schimba()) return secunda();
+      if (performance.now() - ascunsDe < ASCUNS_MAX) return secunda();
+      if (schimba()) rupt += "; fișierele neterminate s-au oprit";
       ses.rand("gata");      // so that the OS and the relay are free at once
+      ses.schimb.opreste("oprit: pagina a stat ascunsă prea mult");
       ses.inchide("pagina a stat ascunsă");
     };
   }
-  let pierdut = "";          // the control went with the link: what to say when the link is back
+  let pierdut = null;        // the control went with the link: what to say when the link is back
 
   // The link ended. A wrong key or `Închide` ends there; anything else is taken up again, the last picture stays, dimmed.
   function cazut(why, definitiv) {
     const ascuns = ascunsa();
-    if (control) pierdut = ascuns ? "controlul s-a încheiat cât pagina a stat ascunsă; îl ceri din nou de la „Comenzi”" : "controlul s-a încheiat odată cu legătura; îl ceri din nou de la „Comenzi”";
+    // Said when the link is back; only then is it known for how long.
+    if (control) pierdut = ascuns ? () => `pagina a stat ascunsă ${durata(catAscunsa())}, iar controlul s-a încheiat; îl ceri din nou de la „Comenzi”${rupt}` :
+      () => "controlul s-a încheiat odată cu legătura; îl ceri din nou de la „Comenzi”";
     cuControl(false);
     // Only what was connected once is taken up again; a first try that fails says why and stops.
     if (!vreau || !afost || definitiv) {
@@ -1721,8 +1790,8 @@ if (typeof document !== "undefined") (() => {
           deCand = performance.now();
           $("b-reia").hidden = true;
           stare(VEDERE, "bine");
-          if (pierdut) anunta(pierdut);
-          pierdut = "";
+          if (pierdut) anunta(pierdut());
+          pierdut = null;
           if (doar) treazEcran(true);
           // No answer to the greeting in 3 s: an OS from before, the page stays on its frames and rows.
           setTimeout(() => {
@@ -1797,6 +1866,7 @@ if (typeof document !== "undefined") (() => {
         if (ses === s) cazut(why, definitiv);
       },
     });
+    s.tacuta = document.hidden;
     ultimul = performance.now();
     w.onopen = () => {
       deschis = true;
@@ -2499,7 +2569,7 @@ if (typeof document !== "undefined") (() => {
 
   let ultimaCerere = 0;
   async function iaCopiat() {
-    if (!poate("copiere")) return;
+    if (!poate("copiere") || ses.tacuta) return;
     const a = ++ultimaCerere, j = await cere({ spre: false });
     if (a !== ultimaCerere) return; // copied again meanwhile
     if (!j.ok) return mesaj("textul copiat în OS n-a venit: " + j.why);
@@ -2531,6 +2601,7 @@ if (typeof document !== "undefined") (() => {
 
   // Puts a text in the OS's clipboard. Answers whether it is there.
   async function puneCopiat(t) {
+    if (ses.tacuta) return false;
     const octeti = Cripto.utf8(t), s = ses;
     const preaLung = () => anunta(`textul e prea lung: are ${Math.ceil(octeti.length / 1024)} KB, memoria de copiere a OS-ului ține ` +
       `cel mult ${Math.floor(s.incape / 1024)}. N-am trimis nimic; trimite-l ca fișier`);
@@ -2616,13 +2687,16 @@ if (typeof document !== "undefined") (() => {
     const l = ses.lung;
     golesteScris();
     if (!l) return anunta("programul din OS nu mai ia taste: ce ai scris acum n-a intrat tot", true);
-    const restul = ses.retinute.reduce((n, r) => n + semneIn(r), 0), tot = l.facut + l.pe_drum + restul;
+    const tot = l.facut + l.pe_drum + ses.retinute.reduce((n, r) => n + semneIn(r), 0);
     const pleaca = ses.retinute.filter((r) => !/^(t \d+ |k \d+ 1 )/.test(r));
     ses.lung = ses.retinute = null;
     for (const r of pleaca) ses.rand(r);
     tine(cifre.texte, [false, l.facut]);
-    anunta(`textul s-a oprit: programul din OS nu mai ia taste. Au intrat ${l.facut ? `primele ${l.facut}` : "cel mult " + l.pe_drum}${l.facut ? `, cel mult ${l.facut + l.pe_drum}` : ""} din ${tot} de semne`);
+    anunta(`textul s-a oprit: programul din OS nu mai ia taste. Au intrat ${catIntrat(l)} din ${tot} de semne`);
   }
+
+  // Of the last piece the OS has not said whether it was written.
+  const catIntrat = (l) => (l.facut ? `primele ${l.facut}${l.pe_drum ? `, cel mult ${l.facut + l.pe_drum}` : ""}` : "cel mult " + l.pe_drum);
 
   async function lipesteDeAici(t) {
     const s = ses;
@@ -2807,7 +2881,7 @@ if (typeof document !== "undefined") (() => {
     const nou = $("scris").value.normalize("NFC");
     const a = Array.from(scrisVechi), b = Array.from(nou);
     scrisVechi = nou;
-    if (!control) return golesteScris();
+    if (!control || ses.tacuta) return golesteScris();
     let i = 0;
     while (i < a.length && i < b.length && a[i] === b[i]) i++;
     const dus = a.slice(i), literele = dus.filter((c) => c !== GOL).length;
@@ -2831,6 +2905,7 @@ if (typeof document !== "undefined") (() => {
 
   // Text already put together, at most 200 characters in a row; a longer one goes piece by piece.
   function trimiteText(t, lista) {
+    if (ses && ses.tacuta) return;
     const lung = t.length > BUCATA && ses && ses.stie.has("text") && !ses.retinute;
     if (lung) ses.retinute = [];
     for (let i = 0; i < t.length; i += BUCATA) {
@@ -2885,6 +2960,7 @@ if (typeof document !== "undefined") (() => {
     if (!tasteleMerg() || ev.isComposing || ev.key === "Dead") return;
     // The phone's keyboard gives no name of a key: what it does is read from the field (scrisNou).
     if (ev.target === $("scris") && (!ev.code || ev.code === "Unidentified")) return;
+    if (ses.tacuta) return ev.preventDefault(); // seen again a moment ago: the page has not said it yet
     if (!poate("taste")) return tastaVeche(ev);
     const mod = modificatori(ev);
     if (!PENTRU_OS.test(ev.code)) {
@@ -3091,8 +3167,8 @@ if (typeof document !== "undefined") (() => {
     });
     new ResizeObserver(altLoc).observe($("loc"));
     document.addEventListener("visibilitychange", () => {
-      if (document.hidden) ascunsDe = performance.now();
-      else ascunsPana = performance.now();
+      if (document.hidden) ascunde();
+      else arata();
       tineAscuns();
       treaz();
     });
@@ -3165,7 +3241,6 @@ if (typeof document !== "undefined") (() => {
     panza.addEventListener("blur", ridica);
     document.addEventListener("focusin", undeMerg);
     document.addEventListener("focusout", () => setTimeout(undeMerg));
-    document.addEventListener("visibilitychange", () => document.hidden && ridica());
     // Ctrl + W out of habit, for a window of the OS, would close this page.
     window.addEventListener("beforeunload", (e) => control && e.preventDefault());
     // From the icon, with the key kept on this device: nothing to press. The menu of an open icon only changes the address.

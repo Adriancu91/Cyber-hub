@@ -1,5 +1,7 @@
 # Pentru centru: ce trebuie măsurat pe workstation (T6, C-211)
 
+**Pașii, cu ce apasă Adrian și ce se scrie în listă:** `../PROBA-T6.md`. Aici rămân regula și predicțiile.
+
 **De ce:** `PLAN.md` cere ca antrenarea să scadă cu cel mult 1 % cu telecomanda pornită. Nimic din ce am rulat noi nu poate spune asta: în cloud nu e placă, iar pașii de aici tremură mai mult decât pragul.
 **Ce se știe deja (17 dec, C-198 2.4, workstation):** cu codorul vechi, tot ecranul schimbat de 10 ori pe secundă și **fără rețea**, pasul întreg B / A = 1 002 ‰, 144 din 144 de cadre. Pragul era trecut cu bine.
 **Ce a rămas nemăsurat:** codorul nou, trimiterea adevărată prin rețea și cineva care chiar privește.

@@ -10,7 +10,7 @@
 | Ce | Bine înseamnă |
 |---|---|
 | pagina nouă, legată cu control, 5 minute în spatele altei file | aceeași sesiune, controlul a rămas. **Cu OS-ul de azi** (formatul vechi) semnul de viață nu se trimite, deci aici nu se schimbă nimic: scrieți doar cât a ținut |
-| la fel, 11 minute, cu OS-ul care știe `CEC3` | la 10 minute pagina închide ea; la întoarcere se leagă singură și spune că s-a încheiat controlul |
+| la fel, 11 minute, cu OS-ul care știe `CEC3` | la 10 minute pagina închide ea; la întoarcere se leagă singură și spune cât a stat ascunsă și că s-a încheiat controlul |
 | un text de ~1 000 de semne trimis din „Comenzi” într-un program care nu ia taste (OS cu `text` în `SAL`) | intră doar începutul; pagina scrie „textul s-a oprit… au intrat primele … din …” |
 
 Predicția mea: toate trei din prima, încredere 75 %.

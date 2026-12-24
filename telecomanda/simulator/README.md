@@ -20,6 +20,7 @@
 | `proba_t5.py` | proba T5: pagina pusă ca aplicație, „doar privesc”, lista legărilor, semnul |
 | `proba_t6.py` | proba T6: pagina cât lucrează placa |
 | `proba_t1b.py` | proba T1-b: fila ascunsă, într-o fereastră adevărată de Chromium; textul lung; ecranul care își schimbă mărimea |
+| `proba_t1c.py` | proba T1-c: fila ascunsă nu trimite nicio intrare; la întoarcere pagina o spune înainte (`repede`, `fisier`, `fereastra`); cere `--spune` în OS-ul de probă |
 | `proba_azi.py` | proba T2-b: un OS care știe mai puțin (`--taste-azi`, `--memorie`, `--refuza`) și mărirea comodă pe telefon |
 | `proba_t5b.py` | proba T5-b: butoanele grele deoparte, modul scris mereu, trasul dincolo de margine, harta mică |
 | `src/perechi.rs`, `src/bin/patrat.rs` | aparatele și împerecherea OS-ului de probă, cu `../imperechere` (`--impereche`, `--aparate`, `--tastatura`, `--lucru`, `--grabit`); unealta care dă probelor cheile și pătratul |
@@ -342,3 +343,22 @@ Predicțiile: `../predictii/T1b.md`. Pornite de la observațiile reviziei OS-ulu
 **Ce n-a ieșit din prima:** H6 a scos la iveală o greșeală veche a paginii. Într-o fereastră îngustă (390 de pixeli), cu imaginea mărită, primul clic cădea la ~20 de pixeli alături: clicul schimba vorbele din antet, antetul scădea cu un rând și muta imaginea sub mouse. Cât e legată, pagina ține acum antetul pe un singur rând. Tot la proba dintâi, proba număra greșit și cele trei taste apăsate după text.
 **Proba probei:** pagina stricată în 6 feluri; toate prinse.
 **Neprobat aici:** iPhone-ul (Safari oprește de tot o filă ascunsă; acolo rămâne reluarea de la L4), Firefox, un OS adevărat.
+
+## T1-c: fila ascunsă nu trimite nicio intrare (24 dec 2026) — SIMULARE în cloud
+Predicțiile: `../predictii/T1c.md`. Cele două condiții ale centrului din `../COADA.md` (24 dec, 13:32). Judecata se face la OS-ul de probă: el scrie fiecare rând primit, iar proba caută ce vine după `sus`.
+| Nr. | Ce | A ieșit | |
+|---|---|---|---|
+| J1 | pagina de dinainte, cu ceva în curs la ascundere | textul de 3 000 de semne s-a scris **până la capăt** cu fila ascunsă (15 rânduri în fereastra adevărată), lipirea la fel; tastele și butonul ținute se ridicau deja | cum am prezis |
+| J2 | pagina nouă, fereastră adevărată și imitată: taste, buton de mouse, text, lipire | după `sus`, **0 rânduri** de intrare; textul doar începutul, fără găuri; lipirea nu s-a făcut; nimic ținut | DA |
+| J3 | telefon imitat: tras, buton mare ținut, două degete, cuvânt neterminat; lipire prinsă în aceeași clipă; peste ele taste, clicuri și butoane apăsate de un program | 0 rânduri | DA |
+| J4 | OS-ul de dinainte | 0 rânduri; aceleași apăsări, la vedere, trimit zeci | DA |
+| J5 | întoarcerea, cu taste apăsate la fiecare 5 ms | vorba cu durata, la ± 1 s; prima tastă ajunsă în OS e mereu de după desenarea ei; poarta se deschide la 9–26 ms, în fereastra adevărată la 67–74 ms | DA |
+| J6 | clic, tras, taste, atingere după întoarcere | la pixelul cerut | DA |
+| J7 | 8 minute / 11 minute adevărate | aceeași sesiune, imaginea în 26 ms / închisă la 600 s, iar pagina spune „a stat ascunsă 11 min, iar controlul s-a încheiat” | DA |
+| J8 | un fișier încă în drum la limită (limita scurtată la 60 s, doar în probă) | închisă la 60 s; lista: „oprit: pagina a stat ascunsă prea mult”; „Din nou” îl trimite întreg | DA, după o reparație |
+| V | T0-d (`--scurt`), T1–T6, T2 în fereastră adevărată, T1-b (și H3, 13 minute), T5-b, T2-b, împerecherea, decodorul | trec; C11 rămâne NU (6,4 cadre / s), știut | DA |
+
+**Ce n-a ieșit din prima:** la ascundere, un al doilea text copiat, care aștepta la rând, pornea exact când era oprit primul (găsit de J4; reparat). Lista fișierelor spunea „legătura a căzut” în loc de motivul adevărat (J8; reparat). Alte cinci NU-uri au fost ale probei, nu ale paginii: literele trimise la întoarcere confundate cu cele de dinainte, un total greșit, focusul rămas pe un buton, al doilea `sus` pe care îl aduce fereastra adevărată (unul când pierde tastele, unul când e ascunsă), lista citită prea devreme.
+**Schimbat față de T1-b:** la 10 minute se închide și dacă merge un fișier. Cele de sub 10 minute ajung ca înainte (30 MB în fiecare sens, 402 s și 428 s).
+**Proba probei:** pagina stricată în 5 feluri (fără poartă, poarta deschisă prea devreme, fără vorbă, coada păstrată, fără `sus`); toate prinse.
+**Neprobat aici:** iPhone-ul (acolo fila ascunsă e oprită de tot; `sus` pleacă înainte, dar numai telefonul adevărat o poate arăta), un OS adevărat.

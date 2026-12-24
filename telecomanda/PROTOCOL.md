@@ -148,7 +148,8 @@ Pagina trimite cel mult 60 de mișcări pe secundă; schimbările de butoane ple
 - După reluare: salutul din nou, apoi cadru întreg.
 - **[T1]** Pagina **nu** reia singură după o cheie greșită, un `REFUZAT` la salut, un record stricat sau „Închide”: acolo hotărăște omul. Controlul nu se reia niciodată singur: orice sesiune nouă începe cu `MOD vedere`.
 - **[T5]** `TXT OPRIT: <de ce>`, apoi sesiunea închisă = cineva a oprit legătura de la calculator. Pagina arată de ce și **nu** mai reia singură. Orice alt sfârșit e o legătură căzută, pe care pagina o reia.
-- **[T1-b]** Navigatoarele trezesc o filă ascunsă o dată pe minut, deci semnul de viață ar lipsi și OS-ul ar închide. Pagina îl bate atunci de pe un fir separat, cel mult 10 minute (mai mult doar cât merge un fișier); apoi trimite `gata` și închide ea. Pentru OS nu e nimic nou.
+- **[T1-b]** Navigatoarele trezesc o filă ascunsă o dată pe minut, deci semnul de viață ar lipsi și OS-ul ar închide. Pagina îl bate atunci de pe un fir separat, cel mult 10 minute, și dacă merge un fișier; apoi trimite `gata` și închide ea. Pentru OS nu e nimic nou.
+- **[T1-c]** O pagină ascunsă nu trimite nicio intrare. În clipa ascunderii pleacă un `sus`; ce era în coadă (text lung, lipire, taste) se aruncă. Cât e ascunsă trec doar rândurile care țin sesiunea și cele ale fișierelor deja cerute. După întoarcere, prima intrare pleacă abia după ce pagina a arătat că a stat ascunsă și cât.
 - **[T1]** Cele 30 s ale OS-ului contează: cât el ține sesiunea unui telefon dispărut, releul refuză telefonul care revine.
 
 ## 7. Modul și locul cheii

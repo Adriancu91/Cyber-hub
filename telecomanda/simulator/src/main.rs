@@ -23,6 +23,7 @@
 //!               [--grabit N]       the life of the code goes N times faster
 //!               [--lucru FILE]     what the OS works at, and so when control may be given: see `perechi.rs`
 //!               [--vechi]          as today's OS: `CEC2`, no greeting with a version
+//!               [--spune]          prints every row of the page, but the ones that only keep the session
 //!               [--raport FILE]    one line of JSON for each session (numbers and the rows received, never the key)
 
 mod antrenare;
@@ -64,6 +65,7 @@ struct Args {
     memory: u32,
     few_keys: bool,
     refuse: Option<String>,
+    tell: bool,
     old: bool,
     journal: Option<String>,
     sign: bool,
@@ -120,6 +122,7 @@ fn args() -> Res<Args> {
             let (keys, pause) = v.split_once(':').ok_or("--ia-taste N:S")?;
             Ok::<_, Box<dyn std::error::Error>>((keys.parse()?, Duration::from_secs_f64(pause.parse()?)))
         }).transpose()?,
+        tell: all.iter().any(|a| a == "--spune"),
         old: all.iter().any(|a| a == "--vechi"),
         report: get("--raport"),
         journal: get("--jurnal"),
@@ -433,6 +436,10 @@ fn session(a: &Args, first: bool, journal: &mut Journal, board: &mut Board, desk
             let mut f = line.split(' ');
             let word = f.next().unwrap_or("");
             *n.words.entry(word.into()).or_default() += 1;
+            // Every row but the ones that keep the session, as it comes: for the proof of the hidden page.
+            if a.tell && !matches!(word, "viu" | "primit" | "ritm") {
+                println!("os-de-proba: rand {}", line.chars().take(60).collect::<String>());
+            }
             let rest = &line[line.len().min(word.len() + 1)..];
             let mut num = || f.next().and_then(|v| v.parse::<i64>().ok()).unwrap_or(0);
             match word {
