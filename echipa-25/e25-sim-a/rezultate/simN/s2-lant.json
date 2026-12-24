@@ -1,0 +1,65 @@
+{
+ "lucrare": "lant",
+ "nume": "lant",
+ "samanta": 2,
+ "din": 0,
+ "capat": 6840,
+ "forma": null,
+ "T": 3800,
+ "lot": 16,
+ "lr": 0.001,
+ "fire": 1,
+ "gata": false,
+ "istoric": [
+  {
+   "pas": 0,
+   "bpb_proba": 3.881826475309265,
+   "lr_ultim": null,
+   "loss_antr_medie": null,
+   "sec": 7.6
+  },
+  {
+   "pas": 250,
+   "bpb_proba": 2.750251876529249,
+   "lr_ultim": 0.001,
+   "loss_antr_medie": 6.739290765762329,
+   "sec": 158.0
+  },
+  {
+   "pas": 500,
+   "bpb_proba": 2.5013603597104903,
+   "lr_ultim": 0.001,
+   "loss_antr_medie": 5.616818525314331,
+   "sec": 326.6
+  },
+  {
+   "pas": 750,
+   "bpb_proba": 2.3608387465089984,
+   "lr_ultim": 0.001,
+   "loss_antr_medie": 5.207760747909546,
+   "sec": 500.2
+  },
+  {
+   "pas": 1000,
+   "bpb_proba": 2.2901793190551,
+   "lr_ultim": 0.001,
+   "loss_antr_medie": 4.986351320266723,
+   "sec": 666.6
+  },
+  {
+   "pas": 1250,
+   "bpb_proba": 2.2184682270735703,
+   "lr_ultim": 0.001,
+   "loss_antr_medie": 4.832261343002319,
+   "sec": 829.5
+  },
+  {
+   "pas": 1500,
+   "bpb_proba": 2.157322281933343,
+   "lr_ultim": 0.001,
+   "loss_antr_medie": 4.686614471435547,
+   "sec": 1045.4
+  }
+ ],
+ "sec_total": 1100.4
+}
