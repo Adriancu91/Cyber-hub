@@ -92,6 +92,64 @@ pub struct Optiuni {
     pub anonim: bool,
     /// Regulile discuțiilor articolelor (`biblioteca/retete/discutii-articole/RETETA.md` §3, regulile 4–6).
     pub articole: bool,
+    /// Cu `anonim`: numele de căutat în plus față de cele din pagina însăși (de exemplu numele din legăturile tuturor
+    /// paginilor citite; vezi [`nume_globale`]).
+    pub nume_globale: Vec<String>,
+}
+
+/// Numele utilizatorilor spre care duc legături într-un wikitext (normalizate, de cel puțin 3 litere).
+pub fn nume_din_legaturi(w: &str) -> Vec<String> {
+    legaturi_utilizator(&wikitext::fara_comentarii(w)).into_iter().map(|(_, _, n)| n)
+        .filter(|n| n.chars().count() >= 3 && n.chars().any(|c| c.is_alphabetic())).collect()
+}
+
+/// Numele din legăturile tuturor paginilor, fără cele care sunt și cuvinte obișnuite: un nume de un singur cuvânt
+/// care apare scris cu literă mică, ca vorbă, de cel puțin `prag` ori în aceleași pagini („Nord”, „Bine”) nu se caută
+/// în afara paginilor în care are legătură. Întoarce lista și câte nume au fost lăsate deoparte așa.
+pub fn nume_globale(pagini: &[&str], prag: usize) -> (Vec<String>, usize) {
+    let mut toate: alloc::collections::BTreeSet<String> = alloc::collections::BTreeSet::new();
+    for w in pagini {
+        toate.extend(nume_din_legaturi(w));
+    }
+    // cuvintele scrise cu literă mică din pagini, numărate
+    let mici: alloc::collections::BTreeSet<String> = toate.iter().filter(|n| !n.contains(' ')).map(|n| mic(n)).collect();
+    let mut frecv: alloc::collections::BTreeMap<String, usize> = alloc::collections::BTreeMap::new();
+    // doar cuvintele din proză: nu cele lipite de `:` `/` `.` `@` `=` `_` `|` `[` `]` `#` `&` `%` (ținte de legături,
+    // adrese, semnături scrise cu literă mică)
+    let lipit = |c: Option<char>| c.is_some_and(|x| ":/.@=_|[]#&%~".contains(x));
+    for w in pagini {
+        let mut i = 0;
+        let b = w.as_bytes();
+        while i < w.len() {
+            let c0 = w[i..].chars().next().unwrap();
+            if !c0.is_alphanumeric() {
+                i += c0.len_utf8();
+                continue;
+            }
+            let z = w[i..].char_indices().find(|(_, c)| !c.is_alphanumeric()).map(|(k, _)| i + k).unwrap_or(w.len());
+            let cuv = &w[i..z];
+            let _ = b;
+            let mut dupa = w[z..].chars();
+            let d0 = dupa.next();
+            let lipit_dupa = d0.is_some_and(|x| x != '.' && lipit(Some(x)))
+                || (d0 == Some('.') && dupa.next().is_some_and(|x| x.is_alphanumeric()));
+            if c0.is_lowercase() && mici.contains(cuv) && !lipit(w[..i].chars().last()) && !lipit_dupa {
+                *frecv.entry(String::from(cuv)).or_default() += 1;
+            }
+            i = z;
+        }
+    }
+    let mut v = Vec::new();
+    let mut lasate = 0;
+    for n in toate {
+        if !n.contains(' ') && frecv.get(&mic(&n)).copied().unwrap_or(0) >= prag {
+            lasate += 1;
+            continue;
+        }
+        v.push(n);
+    }
+    v.sort_by(|a, b| b.len().cmp(&a.len()).then(a.cmp(b)));
+    (v, lasate)
 }
 
 impl Numaratori {
@@ -918,6 +976,11 @@ pub fn fire_cu(wikitext_pagina: &str, opt: &Optiuni) -> (Vec<Fir>, Numaratori) {
         // numele de căutat în acest fir: ale paginii + bucățile numelor celor care au semnat în fir
         let mut nume_fir = nume.clone();
         if opt.anonim {
+            for n in &opt.nume_globale {
+                if !nume_fir.contains(n) {
+                    nume_fir.push(n.clone());
+                }
+            }
             for n in &nume {
                 let f = fara_diacritice(n);
                 if f != *n && f.chars().count() >= 4 && !nume_fir.contains(&f) {
@@ -936,7 +999,7 @@ pub fn fire_cu(wikitext_pagina: &str, opt: &Optiuni) -> (Vec<Fir>, Numaratori) {
             nume_fir.sort_by(|a, b| b.len().cmp(&a.len()).then(a.cmp(b)));
             nume_fir.dedup();
         }
-        let parti: Vec<String> = nume_fir.iter().filter(|x| !nume.contains(x)).cloned().collect();
+        let parti: Vec<String> = nume_fir.iter().filter(|x| !nume.contains(x) && !opt.nume_globale.contains(x)).cloned().collect();
         let mut replici: Vec<(String, Bruta)> = Vec::new();
         for b in brute {
             if !parti.is_empty() {

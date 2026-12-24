@@ -1,1 +1,1 @@
-ocupat · început 2026-12-24 18:04 · sarcina: runda a șaisprezecea (anonimizeaza, discutii spațiul 1, texte_vechi regula 70 de ani, raft AFARA-automat) · estimat gata: 20:30
+liber · terminat 2026-12-24 19:48 · următorul pas: aștept centrul (runda a șaisprezecea predată: anonimizeaza, discutii --spatiu 1, regula 70, AFARA-automat)

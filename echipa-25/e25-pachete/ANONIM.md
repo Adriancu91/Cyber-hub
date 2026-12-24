@@ -11,6 +11,11 @@ Pornește de la **arhivă**, nu de la `fire.jsonl`:
   `Special:Contribuții/…`) — ca în `DISCUTII.md` regula 5; plus nota „← Acest comentariu nesemnat a fost adăugat de …”
   (șablonul „nesemnat” scris ca text), care e tot o semnătură: se scoate și dă numele;
 - **numele paginii** = toate numele spre care duce o legătură oriunde în pagină (de cel puțin 3 litere);
+- **numele tuturor paginilor citite** (o primă trecere prin arhivă; `discutii::nume_globale`): un om pomenit într-o pagină
+  în care n-a semnat e tot un utilizator. Afară rămân doar numele de un cuvânt care sunt și **cuvinte obișnuite** — scrise cu
+  literă mică, ca vorbă în proză (nu lipite de `:` `/` `@` `=` `|` …), de cel puțin 3 ori în aceleași pagini („Nord”,
+  „Bine”); acelea se caută doar în paginile unde au legătură. (`--doar-numele-paginii` oprește trecerea; la `--spatiu 1`
+  nu se face, fiindcă paginile sunt prea multe pentru memorie.)
 - pentru fiecare: și forma **fără diacritice** („Gikü” → „Giku”, dacă are cel puțin 4 litere) și **bucățile** numelor
   vorbitorilor firului („Andrei” din „Andrei Ionescu”: cuvinte de cel puțin 4 litere, cu literă mare);
 - în text, fiecare loc unde stă un astfel de nume (cuvânt întreg), o legătură spre un utilizator sau un șablon de
@@ -68,7 +73,7 @@ Toate cele 41 de fraze inventate din `tests/anonim.rs` (`frazele_raman_romanesti
 - Predicția (`PREDICTIE.md`, runda a șaisprezecea; era pe cele 5 fluxuri): 100–250 de nume ✓ (128 / 111), ≥ 85 % scoase
   fără urmă ✓ (99 %), ≤ 10 % fire cu `NUME` ✓ (1 %), 0–1 texte cu nume ✓, 1–3 cazuri picate la prima rulare ✓ (o frază;
   trei teste au picat din aceleași două greșeli). Pe arhiva întreagă (fără predicție scrisă înainte pentru ea): 98,7 %
-  scoase fără urmă, 1,6 % fire cu `NUME`.
+  scoase fără urmă, 1,8 % fire cu `NUME`.
 
 - **Arhiva întreagă** (`rowiki-20261201-pages-articles-multistream.xml.bz2`, 859.470.269 o., SHA-256 `5294ee26…`; 302 pagini
   Oracol / Cafenea; **205 s pe un fir**, MĂSURAT). Prima rulare aici a picat (un spațiu de neîntrerupt în fața unui nume:
@@ -79,15 +84,25 @@ Toate cele 41 de fraze inventate din `tests/anonim.rs` (`frazele_raman_romanesti
   `anonim`** (ieșirile vechi ale lui `discutii` rămân la octet aceleași): forma „largă” a datelor și regula (g) —
   resturile de semnătură (2+ nume lipite doar prin spații, paranteze, `•`, `/`) și rândurile numai din nume ies întregi;
   plus adresele de pagină cu nume în ele → `[NUME]`, „@ Nume” cu spațiu, „Dragă Nume Îți…” fără virgulă, „IP-ul Nume”.
-- **Ultima rulare, arhiva întreagă:** 9.269 de fire, 44.058 de răspunsuri (8.264 de fire până în 2022), 53.238 de
-  semnături scoase. Nume scoase: **16.350** — pomeniri cu „interlocutorul” 7.620, adresări 3.127, vocative 2.229,
-  resturi de semnătură 2.103, apoziții 933, după salut 195, formule 143 (grupuri la plural 480); **213 rămase cu `[NUME]`**
-  (1,3 %), **150 de fire din 9.269 (1,6 %) cu semnul `NUME`**; 0 `[utilizator]`, 0 semne rămase. A doua citire de 30 de
-  propoziții (sămânța 1720, din ieșirea finală): **24 bune** (fraza românească, numele dus), 3 la limită („Pentru
-  interlocutor.” la un vot; „L-am creat aici interlocutorul.”), **3 greșite** (o legătură spre o pagină de utilizator
-  scrisă ca text, „Discuție Utilizator: Interlocutorul”; „Interlocutorul P.P.S.:” — o semnătură nerecunoscută; „blogul lui
-  Petru interlocutorul” — prenumele unui om fără legătură, rămas); **3 din cele 30 au încă un nume sau o poreclă fără
-  legătură în pagină** (le prind doar cititorii, cu `NUME`).
+- **A patra trecere** (după a doua citire): un nume pomenit într-o pagină în care omul n-a semnat scăpa, fiindcă lista era
+  doar a paginii → **numele din toate paginile citite** (§1), fără cele care sunt și cuvinte obișnuite (68 lăsate
+  deoparte așa); plus apozițiile „domn”, „d-ul”, „dl.”.
+- **Ultima rulare, arhiva întreagă** (`anonim_numaratori_20261201.json`, doar numere; **465 s pe un fir**, două treceri):
+  9.269 de fire, 44.058 de răspunsuri (8.264 de fire până în 2022), 53.238 de semnături scoase, 2.699 de nume căutate.
+  Nume scoase: **18.672** — pomeniri cu „interlocutorul” 9.362, adresări 3.288, vocative 2.389, resturi de semnătură 2.169,
+  apoziții 1.096, după salut 210, formule 158 (grupuri la plural 558); **243 rămase cu `[NUME]`** (1,3 %), **168 de fire din
+  9.269 (1,8 %) cu semnul `NUME`**; 0 `[utilizator]`, 0 semne rămase.
+- **Verificarea independentă** (un program separat, în Python, culege din nou numele din legăturile celor 302 pagini — 2.787
+  — și le caută în cele 53.327 de texte ieșite): **226 de texte (0,42 %) mai au un nume** care nu e și cuvânt obișnuit (pe
+  cele 5 fluxuri: 1 din 558). Acestea sunt mai ales nume scrise altfel decât în legătură (prescurtate, cu literă mică,
+  poreclă). Cu tot cu numele care sunt și cuvinte obișnuite („Bine”-uri), potrivirile sunt 1.878 — acelea nu le schimbăm.
+- **Cele trei citiri de câte 30 de propoziții cu „interlocutorul”** (sămânțele 1640, 1720, 1745; doar aici, în sesiune):
+  la a doua, 24 bune / 3 la limită / 3 greșite; la a treia (după numele din toate paginile) **20 bune din 27 citibile, 7
+  greșite**: numele globale prind și locuri unde numele e altceva (un titlu de pagină creată, „en: Interlocutorul (classical
+  element)” — un nume de utilizator care e și un cuvânt englezesc), o semnătură cu data fără an rămasă („// interlocutorii /
+  marți, 15 aprilie, 21:46”), „similar interlocutorul” (cazul greșit), o bucată de nume rămasă lângă. **Cinstit: în
+  propozițiile atinse, cam una din patru-cinci nu e încă bună**; numele însă ies (ținta cerută), iar textele cu `NUME` și
+  cele cu semne merg la cititori.
 
 ## 5. Ce nu face (știut)
 - Nu vede **numele fără legătură** în pagină (oameni pomeniți doar cu numele) și nici **poreclele** („Gik” pentru un nume

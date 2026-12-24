@@ -1,0 +1,57 @@
+{
+ "reguli": "pachet_kronos::discutii v1 (DISCUTII.md, reguli scrise de e25-pachete)",
+ "arhive": [
+  {
+   "fisier": "rowiki-20261201-pages-articles-multistream.xml.bz2",
+   "octeti": 859470269,
+   "sha256": "5294ee26b1b493ecd9ec214b1d2ce3fdb16282b09f30c4dfba9bdd1ecc8a095d"
+  }
+ ],
+ "pagini_citite": 1743644,
+ "total": {
+  "fire": 9269,
+  "replici": 44058,
+  "replici_de_la_intrebator": 8645,
+  "perechi": 9050
+ },
+ "pana_in_2022": {
+  "fire": 8264,
+  "replici": 38567,
+  "replici_de_la_intrebator": 7398,
+  "perechi": 8080
+ },
+ "fire_fara_an": 71,
+ "lasate_deoparte": {
+  "sectiuni": 12197,
+  "fara_raspuns": 2889,
+  "fara_intrebare": 39,
+  "replici_goale": 623,
+  "semnaturi_scoase": 53238,
+  "nume_inlocuite": 10302
+ },
+ "anonim": {
+  "reguli": "pachet_kronos::anonim v1 (ANONIM.md, reguli scrise de e25-pachete)",
+  "adresari_scoase": 3288,
+  "dupa_salut_scoase": 210,
+  "formule_scoase": 158,
+  "vocative_scoase": 2389,
+  "pomeniri_inlocuite_cu_cuvant_neutru": 9362,
+  "apozitii_scoase": 1096,
+  "resturi_de_semnatura_scoase": 2169,
+  "nume_cautate_din_toate_paginile": 2699,
+  "nume_lasate_deoparte_fiind_si_cuvinte_obisnuite": 68,
+  "din_ele_grupuri_la_plural": 558,
+  "ramase_cu_semnul_NUME": 243,
+  "fire_cu_semnul_NUME": 168,
+  "bucati_de_nume_ale_vorbitorilor_gasite": 3251
+ },
+ "pagini_luate": 302,
+ "timp_secunde_un_fir_doua_treceri": 465,
+ "verificare_independenta": {
+  "nume_din_legaturile_celor_302_pagini": 2787,
+  "texte": 53327,
+  "texte_cu_un_nume_care_nu_e_si_cuvant_obisnuit": 226,
+  "texte_cu_NUME": 212,
+  "texte_cu_[utilizator]": 0
+ }
+}

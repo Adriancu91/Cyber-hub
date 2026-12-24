@@ -57,6 +57,7 @@ fn frazele_raman_romanesti() {
         ("Dragă {M} Îți mulțumesc pentru răspuns.", "Îți mulțumesc pentru răspuns."),
         ("{M} Oare cine e acest autor?", "Oare cine e acest autor?"),
         ("De o oră, IP-ul {M} își face de cap.", "De o oră, IP-ul își face de cap."),
+        ("Spune-mi, stimate domn {M}, dacă ai auzit.", "Spune-mi, stimate domn, dacă ai auzit."),
         ("(@ {M}: discuția nu e o ceartă.)", "(Discuția nu e o ceartă.)"),
         ("Vezi http://exemplu.ro/index.php?target={M}&ns=6 acolo.", "Vezi http://exemplu.ro/index.php?target=[NUME]&ns=6 acolo."),
         ("Sunt de acord cu\u{a0}{M}.", "Sunt de acord cu\u{a0}interlocutorul."), // spațiu de neîntrerupt (a picat pe arhiva întreagă)
@@ -110,7 +111,7 @@ fn un_fir_intreg_fara_nume() {
          :::Sunt de acord cu Bogdan Inventat, dar și propunerea lui Ana Testescu e bună. Andrei a zis la fel. {SC}\n\
          ::::Salut Corina, Testescu-ul nu e un nume de familie bun. {SB}\n"
     );
-    let o = Optiuni { anonim: true, articole: false };
+    let o = Optiuni { anonim: true, articole: false, ..Default::default() };
     let (f, n) = discutii::fire_cu(&w, &o);
     assert_eq!(f.len(), 1);
     let f = &f[0];
@@ -142,7 +143,7 @@ fn nota_nesemnat_si_numele_fara_diacritice() {
          [[Special:Contribuții/Ionuț Probă|contribuții]]) </small>\n\
          :Depinde de verb. Cum zicea și Ionut Proba mai sus, contextul decide. {SB}\n"
     );
-    let (f, n) = discutii::fire_cu(&w, &Optiuni { anonim: true, articole: false });
+    let (f, n) = discutii::fire_cu(&w, &Optiuni { anonim: true, articole: false, ..Default::default() });
     assert_eq!(f.len(), 1);
     assert_eq!(f[0].intrebare, "Cum se scrie corect „a-și” sau „aș”?");
     assert_eq!(f[0].raspunsuri[0].text, "Depinde de verb. Cum zicea și interlocutorul mai sus, contextul decide.");
@@ -154,15 +155,31 @@ fn datele_largi_ale_semnaturilor() {
     // cu `anonim`, și semnăturile cu luna prescurtată sau cu virgulă după an sunt recunoscute
     let w = "== T ==\nCe e asta? -- [[Utilizator:Ion Probă|Ion Probă]] 14 Dec 2004 22:35 (UTC)\n\
              :E un exemplu. // [[User:Ana Test|Ana]] [[User talk:Ana Test|Test]] / sâmbătă, 17 ianuarie 2009, 15:25 (EET)\n";
-    let (f, n) = discutii::fire_cu(w, &Optiuni { anonim: true, articole: false });
+    let (f, n) = discutii::fire_cu(w, &Optiuni { anonim: true, articole: false, ..Default::default() });
     assert_eq!(n.semnaturi, 2);
     assert_eq!(f[0].an, Some(2004));
     assert_eq!(f[0].intrebare, "Ce e asta?");
     assert_eq!(f[0].raspunsuri[0].text, "E un exemplu.");
     // fără zonă, la capătul rândului
     let w2 = "== T ==\nCe e asta? // [[User:Ana Test|A]][[User talk:Ana Test|T]] 21 decembrie 2007 20:18\n:Un exemplu. -- [[Utilizator:Ion Probă|Ion]] 22 decembrie 2007 10:00 (EET)\n";
-    let (f2, _) = discutii::fire_cu(w2, &Optiuni { anonim: true, articole: false });
+    let (f2, _) = discutii::fire_cu(w2, &Optiuni { anonim: true, articole: false, ..Default::default() });
     assert_eq!(f2[0].intrebare, "Ce e asta?");
     // fără `anonim`, ca înainte (ieșirile vechi rămân aceleași)
     assert_eq!(discutii::fire(w).1.semnaturi, 0);
+}
+
+#[test]
+fn numele_din_toate_paginile() {
+    // „Nord Vest” are legătură doar în pagina A, dar e pomenit și în pagina B; „Bine” e și cuvânt obișnuit (scris cu
+    // literă mică de 3 ori în pagini), deci nu se caută în afara paginii lui
+    let a = "== X ==\nÎntrebare? [[Utilizator:Nord Vest|NV]] 1 martie 2020 10:00 (EET)\n:Da. [[Utilizator:Bine|Bine]] 1 martie 2020 11:00 (EET)\n";
+    // „ion” scris cu literă mică doar în ținte de legături și adrese nu face din „Ion” un cuvânt obișnuit
+    let b = "== Y ==\nE bine așa, bine de tot, bine. Cum zicea Nord Vest, Bine e un nume. [[Utilizator:Ana Test|A]] 2 martie 2020 10:00 (EET)\n:Mersi. [[Utilizator:ion|I]] [[Special:Contribuții/ion|c]] http://exemplu.ro/ion 2 martie 2020 11:00 (EET)\n";
+    let (g, lasate) = discutii::nume_globale(&[a, b], 3);
+    assert!(g.contains(&String::from("Nord Vest")) && !g.contains(&String::from("Bine")), "{:?}", g);
+    assert!(g.contains(&String::from("Ion")), "{:?}", g);
+    assert_eq!(lasate, 1);
+    let o = Optiuni { anonim: true, articole: false, nume_globale: g };
+    let (f, _) = discutii::fire_cu(b, &o);
+    assert_eq!(f[0].intrebare, "E bine așa, bine de tot, bine. Cum zicea interlocutorul, Bine e un nume.");
 }

@@ -39,7 +39,7 @@ fn regulile_pe_pagina_inventata() {
     let t0 = x[a..].find("xml:space=\"preserve\">").unwrap() + a + 21;
     let t1 = x[t0..].find("</text>").unwrap() + t0;
     let w = x[t0..t1].replace("&lt;", "<").replace("&gt;", ">").replace("&quot;", "\"").replace("&amp;", "&");
-    let (f, n) = discutii::fire_cu(&w, &Optiuni { anonim: true, articole: true });
+    let (f, n) = discutii::fire_cu(&w, &Optiuni { anonim: true, articole: true, ..Default::default() });
     let ce: Vec<(usize, &str)> = f.iter().map(|x| (x.nr, x.titlu.as_str())).collect();
     assert_eq!(ce, vec![(1, "Lungimea râului"), (5, "Arhivare")]);
     assert_eq!(f[0].an, Some(2019));

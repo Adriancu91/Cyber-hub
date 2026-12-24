@@ -118,6 +118,6 @@ $R $P/target/release/discutii --spatiu 1 --arhiva $B/discutii-articole/rowiki-20
 | `fire.jsonl`, `perechi.jsonl` (C1, C4), `rafturi.tsv` (C2), `texte.jsonl`, `regula_70.tsv` (C3) | **TUF** |
 | `manifest.json` (C1, cu blocul `anonim`: doar numere), `masura_fire.json`, `numaratori.json` (C2, C4), `manifest.json` (C3, cu `regula_70_de_ani`) | **hub** (doar numere) |
 
-Ce s-a măsurat aici: C1 pe arhiva multistream întreagă (205 s, un fir; 9.269 de fire, 150 cu `NUME` — `ANONIM.md` §4), C2 cu potrivirea `wikipedia_ro.tsv`,
+Ce s-a măsurat aici: C1 pe arhiva multistream întreagă (465 s, un fir, două treceri; 9.269 de fire, 168 cu `NUME` — `ANONIM.md` §4), C2 cu potrivirea `wikipedia_ro.tsv`,
 C3 pe arhiva întreagă (`TEXTE-VECHI.md` §5); C4 doar pe o arhivă inventată (`DISCUTII.md` §8). Verificarea programelor:
 `cargo test --release --offline --test anonim --test discutii --test discutii_articole --test drepturi --test categorii`.

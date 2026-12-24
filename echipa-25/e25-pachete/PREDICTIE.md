@@ -814,3 +814,13 @@ estimate, greșit. Ordinea „predicție → rulare → rezultat” e cea adevă
 ### (4) `raft` cu `AFARA-automat`
 - Test pe potrivirea mică: un articol cu „… create automat” și alte categorii cu raft → pe niciun raft. Pe arhiva întreagă
   (dacă o pot reface aici): **40.000–50.000** de articole cu `AFARA-automat` (CATEGORII.md §4 spunea ~45.000).
+
+### Rezultatele rundei a șaisprezecea, scrise după rulări, 24 dec ~19:50
+- (1) `anonimizeaza`: teste — la prima rulare 1 din 4 teste trecut, o frază picată din 27 ✓ (1–3). Pe 5 fluxuri: 128 de nume ✓,
+  99 % scoase ✓, 1 fir cu `NUME` din 86 ✓, 1 text cu nume ✓, 0 `[utilizator]` ✓. Pe arhiva întreagă (fără predicție):
+  18.672 scoase, 243 `[NUME]`, 168 / 9.269 fire cu `NUME`, 226 de texte din 53.327 mai au un nume (verificare separată);
+  din citiri, cam 1 din 4–5 propoziții atinse nu e încă bună (ANONIM.md §4).
+- (2) `discutii --spatiu 1`: 3 / 3 teste din prima ✓ (0–2 picate).
+- (3) regula celor 70 de ani: anul morții 79 % ✓; intră 71,8 % ✓; nu intră 10,8 % ✗ (prag 10 %; Biblia 1982 = 1.203);
+  neclar 17,4 % ✗ (sub 20 %); traduceri fără traducător 148 + 782 de autori străini = 930 ✗ (300–900); Biblia ✓.
+- (4) `AFARA-automat`: 45.954 ✓ (40.000–50.000).

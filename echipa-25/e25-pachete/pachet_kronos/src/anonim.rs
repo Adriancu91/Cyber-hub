@@ -94,7 +94,7 @@ const APOZITIE: &[&str] = &["utilizatorul", "utilizatoarea", "utilizatorului", "
     "colegul", "colega", "colegului", "colegei", "domnul", "doamna", "domnului", "doamnei", "dl", "d-l", "d-le", "d-lui",
     "d-na", "d-nei", "dna", "domnule", "doamnă", "administratorul", "administratorului", "adminul", "prietenul",
     "prietenului", "autorul", "autorului", "editorul", "editorului", "contribuitorul", "contribuitorului", "ip-ul", "ip-ului",
-    "contul", "contului", "robotul", "robotului", "botul", "botului"];
+    "contul", "contului", "robotul", "robotului", "botul", "botului", "d-ul", "dl.", "dlui", "d-nul", "domn", "doamnă"];
 /// Prepozițiile după care substantivul stă nearticulat („pentru interlocutor”).
 const PREP_NEARTICULAT: &[&str] = &["pentru", "despre", "către", "catre", "la", "pe", "de", "din", "prin", "în", "in",
     "spre", "fără", "fara", "după", "dupa", "între", "intre", "contra", "asupra", "sub", "peste"];

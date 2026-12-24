@@ -110,12 +110,13 @@ fn ruleaza(anonim_implicit: bool) -> Result<(), String> {
     }
     let articole = spatiu == "1";
     let anonim = !a.iter().any(|x| x == "--fara-anonim") && (anonim_implicit || articole || a.iter().any(|x| x == "--anonim"));
-    let opt = discutii::Optiuni { anonim, articole };
+    let mut opt = discutii::Optiuni { anonim, articole, nume_globale: Vec::new() };
     let vii = vii(&a)?;
     if articole && vii.is_none() {
         return Err(String::from("la --spatiu 1 trebuie --vii rafturi.tsv sau --vii-categorii categorii.jsonl (RETETA.md §3.3)"));
     }
     let mut pagini_vii = 0u64;
+    let mut nume_lasate = 0usize;
     let arhive = ia(&a, "--arhiva");
     let iesire = PathBuf::from(ia(&a, "--iesire").pop().ok_or("lipsește --iesire")?);
     if arhive.is_empty() {
@@ -152,6 +153,23 @@ fn ruleaza(anonim_implicit: bool) -> Result<(), String> {
     let mut pagini_luate: Vec<Json> = Vec::new();
     let mut in_arhive: Vec<Json> = Vec::new();
     let mut pagini_citite = 0u64;
+    // cu `anonim`, pe paginile „Wikipedia:”: o primă trecere culege numele din legăturile TUTUROR paginilor luate (un
+    // om pomenit într-o pagină în care n-a semnat e tot un utilizator); ANONIM.md §1
+    if anonim && !articole && !a.iter().any(|x| x == "--doar-numele-paginii") {
+        let mut texte: Vec<String> = Vec::new();
+        for arh in &arhive {
+            comun::pagini_din_arhiva(arh, |p| {
+                if discutii::se_ia(&p.titlu, &p.ns, p.redirect.is_some(), &pref) {
+                    texte.push(p.text.clone());
+                }
+                Ok(())
+            })?;
+        }
+        let t: Vec<&str> = texte.iter().map(|x| x.as_str()).collect();
+        let (v, l) = discutii::nume_globale(&t, 3);
+        opt.nume_globale = v;
+        nume_lasate = l;
+    }
     for arh in &arhive {
         let c = comun::pagini_din_arhiva(arh, |p| {
             if articole {
@@ -263,6 +281,8 @@ fn ruleaza(anonim_implicit: bool) -> Result<(), String> {
         ("pomeniri_inlocuite_cu_cuvant_neutru", Json::Int(k.pomeniri as i64)),
         ("apozitii_scoase", Json::Int(k.apozitii as i64)),
         ("resturi_de_semnatura_scoase", Json::Int(k.resturi_semnatura as i64)),
+        ("nume_cautate_din_toate_paginile", Json::Int(opt.nume_globale.len() as i64)),
+        ("nume_lasate_deoparte_fiind_si_cuvinte_obisnuite", Json::Int(nume_lasate as i64)),
         ("din_ele_grupuri_la_plural", Json::Int(k.grupuri as i64)),
         ("ramase_cu_semnul_NUME", Json::Int(k.ramase as i64)),
         ("fire_cu_semnul_NUME", Json::Int(num.fire_cu_nume as i64)),
