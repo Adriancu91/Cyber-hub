@@ -24,7 +24,7 @@ RECITIT”** = luat din memorie, dintr-o căutare sau din citirea altui agent; n
 | 5.1 forall x | `forallx.openlogicproject.org` | CC BY 4.0; părțile din „Lorain County Remix” și „A Modal Logic Primer” sunt „used with permission” | ✓ (cele două părți se scot) |
 | 8.1 MDN | `mdn/content`, fișierul `LICENSE.md` | textul CC BY-SA 2.5; exemplele de cod de după 20 aug 2010 CC0, **cele de dinainte MIT** (cu numele autorului) | ✓ + îndreptare (MIT pentru exemplele vechi) |
 | 8.2 Rust Book | `rust-lang/book`, fișierul `COPYRIGHT` | „Apache-2.0 sau MIT, la alegere” | ✓ lămurit |
-| 2.2 discuțiile articolelor | `wikitech…/Legacy_content_dumps_sunset`, `dumps.wikimedia.org/rowiki/20261201/` | forma veche nu se mai publică după ianuarie 2027; copia din 1 dec e gata pe server | ✓ + îndreptare (fără „zilele 1–6”, Î8) |
+| 2.2 discuțiile articolelor | `wikitech…/Legacy_content_dumps_sunset`, `dumps.wikimedia.org/rowiki/20261201/`, cererea fișierului însuși (404 cu explicația) | forma veche nu se mai publică după ianuarie 2027; meta-current se poate lua doar în zilele 1–6 ale lunii | ✓ confirmat (Î8) |
 | tot ce scrie „după `examene`” în `NU-SE-POATE.md` | — | — | **DE RECITIT** (sunt respinse, deci nu intră în nicio rețetă oricum) |
 
 ## Regulile comune ale surselor Wikimedia (citite azi)
@@ -38,10 +38,11 @@ RECITIT”** = luat din memorie, dintr-o căutare sau din citirea altui agent; n
 - **Arhivele „pages-articles”** au doar articolele și paginile proiectului, **nu și paginile de discuție** (MĂSURAT pe 4
   arhive mici: niciuna nu are spațiul de nume 1). Discuțiile articolelor sunt doar în „pages-meta-current”, care
   **nu se mai publică după ianuarie 2027**; în locul lui vin „MediaWiki Content File Exports” (pagina
-  `wikitech.wikimedia.org/wiki/Legacy_content_dumps_sunset`, recitită 24 dec 17:3x). **Îndreptare (tura a doua):**
-  regula „doar în zilele 1–6 ale lunii” scrisă în prima tură **n-o găsesc** nici pe pagina aceasta, nici pe
-  `dumps.wikimedia.org/rowiki/20261201/` (citită azi): acolo `pages-meta-current` din 1 dec e „done” și se poate lua
-  acum (990,6 MB, scrie „Deprecated, sunset in January 2027”). Vezi `INTREBARI.md` Î8.
+  `wikitech.wikimedia.org/wiki/Legacy_content_dumps_sunset`, recitită 24 dec). **Fereastra „zilele 1–6” e adevărată,
+  confirmată azi la 17:52:** cererea fișierului `rowiki-20261201-pages-meta-current.xml.bz2` primește „404”, cu textul
+  serverului: fișierele meta-current și meta-history „nu sunt disponibile din ziua 7 a fiecărei luni până la sfârșitul
+  lunii (UTC)”. Pagina copiei îl arată „done”, dar nu se poate lua. (Am scris greșit, la 17:40, că se poate lua acum;
+  îndreptat în aceeași tură, vezi `INTREBARI.md` Î8.)
 - **Unelte:** toate se citesc cu `pachet_kronos` (`bz2`, `xml_wiki`, `wikitext`); fără program nou pentru aducere.
 
 ## Treapta 1 — Limba română
@@ -61,7 +62,7 @@ RECITIT”** = luat din memorie, dintr-o căutare sau din citirea altui agent; n
 | # | sursa | ce e | fel | limba | licența (citită) | mărimea | forma | model / traducere? | starea |
 |---|---|---|---|---|---|---|---|---|---|
 | 2.1 | **Discuțiile Wikipediei RO**: Oracolul + Cafeneaua | întrebări de cultură generală (Oracol) și discuții (Cafenea, mai ales despre Wikipedia) | b, d | ro | CC BY-SA 4.0 + GFDL | 9.230 de fire, 5,80 M simboluri; 6.870 cu răspuns lung (MĂSURAT de Laborator, 24 dec) | deja scoase pe TUF | nu | **adus pe TUF** (preliminar); pasul B5 alege între scoaterea Laboratorului și cea a lui `examene` |
-| 2.2 | **Paginile de discuție ale articolelor** Wikipediei RO (spațiul 1, „Discuție:…”) | oameni care discută conținutul unui articol: surse, greșeli, neclarități — pe toate subiectele | d | ro | CC BY-SA 4.0 + GFDL | arhiva `pages-meta-current` 1.038.715.508 o. față de 796.568.860 la `pages-articles` (SCRIS DE SURSĂ): diferența, ~242 MB comprimat, cuprinde discuțiile **și** paginile utilizatorilor (SOCOTIT; partea discuțiilor nemăsurată) | XML bz2; ultima copie publicată: cea din ianuarie 2027 (copia din 1 dec e pe server acum) | nu | de verificat — **cea mai mare sursă de discuție în română pe care o văd**; atinge date despre oameni → `INTREBARI.md` Î2 |
+| 2.2 | **Paginile de discuție ale articolelor** Wikipediei RO (spațiul 1, „Discuție:…”) | oameni care discută conținutul unui articol: surse, greșeli, neclarități — pe toate subiectele | d | ro | CC BY-SA 4.0 + GFDL | arhiva `pages-meta-current` 1.038.715.508 o. față de 796.568.860 la `pages-articles` (SCRIS DE SURSĂ): diferența, ~242 MB comprimat, cuprinde discuțiile **și** paginile utilizatorilor (SOCOTIT; partea discuțiilor nemăsurată) | XML bz2; se poate lua doar în zilele 1–6 ale lunii (UTC; confirmat 24 dec), ultima copie: ianuarie 2027 | nu | de verificat — **cea mai mare sursă de discuție în română pe care o văd**; atinge date despre oameni → `INTREBARI.md` Î2 |
 | 2.3 | **Wikivoyage RO**, `rowikivoyage-20261201` | ghiduri de călătorie: cum ajungi, ce vezi, sfaturi | a, c | ro | CC BY-SA 4.0 + GFDL | arhiva 1.112.485 o.; 939 de articole, 2,16 M caractere de wikitext (MĂSURAT, SHA-1 `e952d262…`) | XML bz2 | nu se vede | de verificat (mic) |
 | 2.4 | **Wikivoyage EN**, `enwikivoyage-20261201` | aceleași, în engleză, mult mai multe | a, c | en | CC BY-SA 4.0 + GFDL | arhiva 133.409.953 o. (SCRIS DE SURSĂ) | XML bz2 | nu | de verificat |
 | 2.5 | **Wikibooks EN**, `enwikibooks-20261201` | Cookbook (rețete), manuale „cum se face”, Wikijunior (cărți pentru copii) | a, c | en | CC BY-SA 4.0 + GFDL | arhiva 204.304.863 o. (SCRIS DE SURSĂ); Cookbook-ul curat: 1.193 de rețete, 1,02 MB (MĂSURAT de `examene`, copia 2022) | XML bz2 | nu se vede | Cookbook: rețetă gata la `examene`; restul de verificat |
@@ -119,7 +120,7 @@ vine doar din Wikipedia și din cele 34 de pagini de Wikimanuale.
    slab (limba curată, povești, proverbe, dicționar). Licența limpede; aducerea ușoară.
 3. **Paginile de discuție ale articolelor (2.2)** — câștigul cel mai mare pentru conversația în română, dar cere: regulile
    de date personale (ca `DISCUTII.md`; aprobat cu condiții, `HOTARARI.md` Î2). Ultima copie în forma veche e cea din
-   ianuarie 2027; copia din 1 dec 2026 se poate lua chiar acum (Î8). Rețeta trebuie gata înainte de 1 ianuarie.
+   ianuarie 2027, care se poate lua **doar în 1–6 ianuarie** (confirmat azi, Î8). Rețeta trebuie gata înainte de 1 ianuarie.
 4. **Simple English Wikipedia (3.2)**, apoi **Wikivoyage EN (2.4)** și **Wikibooks EN (2.5)** — engleză curată și simplă;
    ~700 MB comprimat împreună (SOCOTIT); întâi după ce româna e pusă pe rafturi.
 5. **UD (1.6)** — mic, util doar pentru gramatică; **Gutenberg (1.7)** — aproape nimic nou.

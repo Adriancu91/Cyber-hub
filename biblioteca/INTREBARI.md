@@ -50,14 +50,12 @@ limbă; copia comunității de pe Internet Archive (2025-12-31) n-are condiția,
 (e în `NU-SE-POATE.md`). E pierderea cea mai mare pentru întrebările-răspuns în engleză pe domenii (treptele 2, 4, 6, 8,
 10) — de spus lui Adrian.
 
-## Î8 (părere, punctul 7) — îndreptare la Î2: nu există „fereastra 1–6”
-În prima tură am scris că discuțiile articolelor se pot lua „doar în zilele 1–6 ale lunii”. **Azi n-am găsit textul
-acesta** nici pe `wikitech.wikimedia.org/wiki/Legacy_content_dumps_sunset`, nici pe pagina copiei
-`dumps.wikimedia.org/rowiki/20261201/`. Ce scrie limpede: forma veche (`pages-meta-current`) **nu se mai publică după
-ianuarie 2027**; copia din 1 dec 2026 e gata pe server (990,6 MB, „done”). **Propun:** (a) rețeta (după condițiile Î2)
-o fac pe copia din **1 dec 2026**, care e pe server acum; Laboratorul o poate aduce oricând, nu doar în 1–6 ianuarie;
-dacă iese și copia din ianuarie 2027, rețeta merge la fel pe ea. (b) Așteptăm copia din ianuarie, cum era planul.
-**Recomand (a)**: mai puțin risc să pierdem forma veche. Greșeala de la prima tură e a mea.
+## Î8 (doar de știut, fără întrebare) — fereastra „zilele 1–6” e adevărată
+La 17:40 am scris aici că n-am găsit regula „doar în zilele 1–6 ale lunii” și că arhiva din 1 dec se poate lua acum.
+**Greșit, îndreptat în aceeași tură (17:53):** cererea fișierului `rowiki-20261201-pages-meta-current.xml.bz2` primește
+„404 Not Found”, iar serverul scrie: fișierele v1 meta-current și meta-history „nu sunt disponibile din ziua 7 a fiecărei
+luni până la sfârșitul lunii (UTC)”. Pagina copiei îl arată „done”, dar nu se poate lua. **Rămâne cum a hotărât centrul la
+Î2:** aducerea în 1–6 ianuarie 2027 (UTC), ultima copie în forma veche; rețeta gata înainte de 1 ianuarie.
 
 ## Î9 (părere, punctele 1, 8 și 3) — actele UE în română (EUR-Lex, DGT-Acquis)
 Licența e limpede (refolosire liberă, și comercială, cu sursa numită). Două lucruri de hotărât: (1) **textul românesc e
