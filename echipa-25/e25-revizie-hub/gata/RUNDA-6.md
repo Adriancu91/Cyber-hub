@@ -1,6 +1,6 @@
 # Runda a șasea (nota centrului 24 dec 09:34) — e25-revizie-hub
 
-Scris 24 dec 2026, 09:41–09:51 (orele din `date`). **Nimic pus în hub**, totul în `gata/`.
+Scris 24 dec 2026, 09:41–09:50 (orele din `date`). **Nimic pus în hub**, totul în `gata/`.
 
 ## (1) `gata/IN-VIGOARE.md` — rândul `- în vigoare:` pentru C-205, C-210, C-211
 Rândurile gata, cu „de ce pleacă” pentru fiecare dintre cele 20 de note, și butonul `gata/pune_in_vigoare.py`. Pe o clonă: `pune_in_vigoare.py --aplica` → `prag_comenzi.py --aplica`: **90.797 → 70.406 de octeți**, 20 de note mutate, copia identică la octet. C-205 (13.369) și C-210 (12.338) rămân peste ținta de 8.000 — ce mai trebuie e în `IN-VIGOARE.md`, la sfârșit.
