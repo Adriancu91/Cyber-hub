@@ -1,6 +1,6 @@
 # Rândul `- în vigoare:` pentru C-205, C-210, C-211 (runda a șasea, nota centrului 24 dec 09:34)
 
-Scris de `e25-revizie-hub`, 24 dec 2026, 09:41–10:05, pe `COMENZI.md` de la 09:40 (90.797 de octeți). **Nimic pus în hub.**
+Scris de `e25-revizie-hub`, 24 dec 2026, 09:41–09:44 (din `date`), pe `COMENZI.md` de la 09:40 (90.797 de octeți). **Nimic pus în hub.**
 Am verificat „făcut / deschis” în `stare/*.md` și în `main`-ul public al OS-ului (`d6a92c8`, 09:20, doar citit). Unde n-am găsit niciun semn că un lucru e făcut, îl las **în vigoare** („n-am găsit semnul”): e mai bine să rămână un rând în plus decât să plece un ordin.
 
 ## Cum pui (o comandă + o verificare)

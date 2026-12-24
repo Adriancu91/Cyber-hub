@@ -166,6 +166,31 @@ INLOCUIRI = [  # (propunerea, fișierul, textul vechi, textul nou, motivul)
      '| D2 | lista celor 15–20 de site-uri care trebuie să meargă | ✓ 15 dec 18:24: 13 site-uri (`DECIZII.md`) |', 'lista a venit pe 15 dec'),
     ('4.1', 'PLAN-OS.md', '| D5 | e-mailul: unealtă proprie sau prin navigator | înainte de 5.6 |',
      '| D5 | e-mailul: unealtă proprie sau prin navigator | ✓ 15 dec 18:24: ambele (unealta proprie în OS + webmail prin navigator) |', 'răspunsul din 15 dec'),
+    # —— runda a șasea (24 dec 09:45): regulile pentru stări; schimbă reguli, deci doar cerute pe nume (--doar 6.1,…) ——
+    ('6.1', 'echipa-25/REGULI.md',
+     '4. Scrie `in-lucru/<ID>.md`: un rând `ocupat · început AAAA-LL-ZZ HH:MM · sarcina: … · estimat gata: HH:MM`; commit + push.',
+     '4. Scrie `in-lucru/<ID>.md`: un rând `ocupat · început AAAA-LL-ZZ HH:MM · sarcina: … · estimat gata: HH:MM`; commit + push. '
+     'Dacă `stare/<ID>.md` are sus `GATA` (pornești pe o notă nouă a centrului), în **același commit** primul rând al stării devine '
+     '`ÎN LUCRU: nota centrului AAAA-LL-ZZ HH:MM` (restul neatins); `GATA` se pune la loc doar la sfârșit (§5).',
+     'e25-cercetas, e25-sim-b și e25-revizie-hub (24 dec, ~09:45) lucrau cu `GATA` sus: `centru/unelte/posta` îi arăta terminați'),
+    ('6.2', 'echipa-25/REGULI.md',
+     'Când toți pașii sunt gata: `GATA` pe primul rând.',
+     'Când toți pașii sunt gata: `GATA` pe primul rând. Orele din `stare`, `jurnal` și `in-lucru` se iau din `TZ=Europe/Bucharest date` '
+     'chiar înaintea commitului, nu se estimează: nu pot trece de ora commitului (`centru/unelte/verifica-stari` le arată).',
+     '24 dec ~09:45: 6 stări din Echipa 25 (și un semn `liber`) scriau ore cu 3–27 de minute după commitul lor'),
+    ('6.3', 'REGULI.md',
+     '1. `stare/<ID>.md` rescris complet după `stare/_SABLON.md`, cel mult 40 de rânduri. Starea nu e jurnal.',
+     '1. `stare/<ID>.md` rescris complet după `stare/_SABLON.md`, cel mult 40 de rânduri. Starea nu e jurnal. '
+     'Ora din `Actualizat` (și din `terminat`, p. 4) se ia din `TZ=Europe/Bucharest date` chiar înaintea commitului: nu se estimează.',
+     'OS (+19 min), Laboratorul (+5), Navigator (+4), suita-os (+4) scriau ora de după commit: centrul citea „la zi” ce nu era încă'),
+    ('6.4', 'stare/_SABLON.md', '(ora României)', '(ora României, din `TZ=Europe/Bucharest date` chiar înaintea commitului)',
+     'șablonul e locul de unde se copiază rândul: acolo se vede regula'),
+    ('6.5', 'centru/unelte/posta',
+     'grep -l "^OPRIT\\|OPRIT:" stare/e25-*.md 2>/dev/null | head -8; grep -l "^GATA" stare/e25-*.md 2>/dev/null | head -8',
+     'grep -l "^OPRIT\\|OPRIT:" stare/e25-*.md 2>/dev/null | head -8\n'
+     'for f in $(grep -l "^GATA" stare/e25-*.md 2>/dev/null | head -8); do i="in-lucru/$(basename "$f")"; '
+     'if grep -q "^ocupat" "$i" 2>/dev/null; then echo "$f — GATA în stare, dar semnul e ocupat: LUCREAZĂ"; else echo "$f"; fi; done',
+     'butonul arăta `GATA` și sesiunile care lucrau deja la o notă nouă (azi: e25-cercetas, e25-note, e25-sim-b)'),
 ]
 
 
@@ -181,7 +206,7 @@ def main():
     if '--doar' in sys.argv:
         doar = set(sys.argv[sys.argv.index('--doar') + 1].split(','))
     # 3.7 schimbă o regulă: se pune doar cerută pe nume (--doar 3.7)
-    OPTIONALE = {'3.7'}
+    OPTIONALE = {'3.7', '6.1', '6.2', '6.3', '6.4', '6.5'}
     fara = set(sys.argv[sys.argv.index('--fara') + 1].split(',')) if '--fara' in sys.argv else set()
     alese = lambda p: ((doar is None and p not in OPTIONALE) or (doar is not None and any(x in doar for x in p.split('+')))) and not any(x in fara for x in p.split('+'))
     noi, sarite, facute = {}, [], []

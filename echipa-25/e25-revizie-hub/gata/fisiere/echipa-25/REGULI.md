@@ -4,9 +4,9 @@ Scrise de centru pe 23 dec 2026, la cererea lui Adrian (16:44): mai multe sesiun
 
 ## 1. Pornirea
 1. Ora: `TZ=Europe/Bucharest date`. După **28 dec 2026, 20:00**: mesajul final „<ID>: închis.” și te oprești, fără commit.
-2. Dacă `in-lucru/<ID>.md` scrie `ocupat` cu începutul sau cu ultimul `reînnoit` mai nou de 3 ore: mesajul final „Altă sesiune <ID> lucrează.”, fără commit. Un lucru mai lung de 2 ore își rescrie rândul cel puțin o dată pe oră: `ocupat · început … · reînnoit AAAA-LL-ZZ HH:MM · …` (ora din `TZ=Europe/Bucharest date`, nu estimată).
+2. Dacă `in-lucru/<ID>.md` scrie `ocupat` cu începutul sau cu ultimul `reînnoit` mai nou de 3 ore: mesajul final „Altă sesiune <ID> lucrează.”, fără commit. **La fel dacă semnul e `ocupat` (oricât de vechi) și sesiunea ta a mai făcut un commit în ultimele 75 de minute** (`git log -1 --since="75 minutes ago" --format=%s -- echipa-25/<ID>/ stare/<ID>.md | grep "^<ID>:"` dă un rând): cealaltă sesiune încă lucrează. Un lucru mai lung de 2 ore își rescrie rândul cel puțin o dată pe oră: `ocupat · început … · reînnoit AAAA-LL-ZZ HH:MM · …` (ora din `TZ=Europe/Bucharest date`, nu estimată).
 3. Dacă `stare/<ID>.md` are sus `GATA` sau `OPRIT:` și la sfârșitul `SARCINA.md` nu e o notă mai nouă a centrului: mesajul final „<ID>: gata.” / „<ID>: oprit, aștept centrul.”, fără commit.
-4. Scrie `in-lucru/<ID>.md`: un rând `ocupat · început AAAA-LL-ZZ HH:MM · sarcina: … · estimat gata: HH:MM`; commit + push.
+4. Scrie `in-lucru/<ID>.md`: un rând `ocupat · început AAAA-LL-ZZ HH:MM · sarcina: … · estimat gata: HH:MM`; commit + push. Dacă `stare/<ID>.md` are sus `GATA` (pornești pe o notă nouă a centrului), în **același commit** primul rând al stării devine `ÎN LUCRU: nota centrului AAAA-LL-ZZ HH:MM` (restul neatins); `GATA` se pune la loc doar la sfârșit (§5).
 5. Citește `SARCINA.md` (cu notele centrului de la sfârșit) și `stare/<ID>.md`. Sesiunile nu au memorie: ce contează stă în hub.
 
 ## 2. Granițele (nu le bate nimic)
@@ -30,6 +30,6 @@ Scrise de centru pe 23 dec 2026, la cererea lui Adrian (16:44): mai multe sesiun
 - **Oprirea de siguranță:** dacă ultimele 3 sesiuni n-au terminat niciun pas, scrii sus în stare „OPRIT: necesită analiza centrului” și nu începi lucru nou.
 
 ## 5. Sfârșitul sesiunii (un singur commit)
-- `stare/<ID>.md`, cel mult 30 de rânduri: data și ora; pasul la care ești; **ce e predat și unde** (căi de fișiere); ce urmează; Blocaje. Când un livrabil e gata: un rând `PREDARE → <cine>: <ce, unde, cum se verifică>`. Când toți pașii sunt gata: `GATA` pe primul rând.
+- `stare/<ID>.md`, cel mult 30 de rânduri: data și ora; pasul la care ești; **ce e predat și unde** (căi de fișiere); ce urmează; Blocaje. Când un livrabil e gata: un rând `PREDARE → <cine>: <ce, unde, cum se verifică>`. Când toți pașii sunt gata: `GATA` pe primul rând. Orele din `stare`, `jurnal` și `in-lucru` se iau din `TZ=Europe/Bucharest date` chiar înaintea commitului, nu se estimează: nu pot trece de ora commitului (`centru/unelte/verifica-stari` le arată).
 - 1–2 rânduri în `jurnal/<ID>.md`. `in-lucru/<ID>.md` → `liber · terminat AAAA-LL-ZZ HH:MM · următorul pas: …`.
 - Mesajul final: 2–4 rânduri în română simplă — pasul făcut, ce e predat, ce urmează. Lui Adrian nu-i ceri nimic: totul trece prin centru.
