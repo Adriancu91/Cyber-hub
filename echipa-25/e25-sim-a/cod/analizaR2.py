@@ -12,7 +12,7 @@ def ia(cale):
     return r if r.get("gata") else None
 
 
-brate = ["a-s1", "a-s2", "f16-s1", "f16-s2", "f4-s1", "f16r-s1"]
+brate = ["a-s1", "a-s2", "f16-s1", "f16-s2", "f4-s1", "f16r-s1", "m-s1"]
 rez = {b: ia("simR2/" + b) for b in brate}
 K = ["bpb_proba", "bpb_proba_felie", "bpb_text_felie", "dif_felie", "dif_wiki"]
 print("braț      proba_wiki  proba_felie  text_felie  dif_felie  dif_wiki")
@@ -44,11 +44,18 @@ if rez["a-s1"] and rez["a-s2"]:
             if len(v) == 2:
                 print(f"  |s1 - s2| la {x} pe {k}: {abs(v[0] - v[1]):.4f}")
 
+# diagnosticul m (nu intră în prag): aceleași poziții ca f16-s1, felia scoasă din pierdere
+if rez.get("m-s1") and rez["f16-s1"] and rez["a-s1"]:
+    fm = {b: rez[b]["istoric"][-1]["bpb_proba"] for b in ["a-s1", "f16-s1", "f4-s1", "m-s1"] if rez.get(b)}
+    print(f"\ndiagnostic (sămânța 1): m - a = {fm['m-s1'] - fm['a-s1']:+.4f} (10 % mai puțin Wikipedia); "
+          f"f16 - m = {fm['f16-s1'] - fm['m-s1']:+.4f} (felia de 16 ori ca atare); "
+          + (f"f4 - m = {fm['f4-s1'] - fm['m-s1']:+.4f}" if "f4-s1" in fm else ""))
+
 # pragul învățării pe de rost: diferența lui b din SIM-R
 bb = [ia("simR/b-s%d" % s) for s in (1, 2)]
 prag = sum(r["istoric"][-1]["diferenta"] for r in bb) / 2
 print(f"\nprag (SIM-R b, media diferenței probă - text propriu la final) = {prag:+.4f}")
-for x in ["a", "f16", "f4", "f16r"]:
+for x in ["a", "f16", "f4", "f16r", "m"]:
     m, n = med(x, "dif_felie")
     if m is not None:
         print(f"  {x:5} diferența feliei = {m:+.4f} ({n} semințe) -> "
