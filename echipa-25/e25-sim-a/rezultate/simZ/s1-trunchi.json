@@ -1,0 +1,58 @@
+{
+ "lucrare": "trunchi",
+ "nume": "trunchi",
+ "samanta": 1,
+ "capat_racire": null,
+ "din": 0,
+ "capat": 2850,
+ "T": 3800,
+ "lot": 16,
+ "lr": 0.001,
+ "fire": 1,
+ "gata": false,
+ "istoric": [
+  {
+   "pas": 0,
+   "bpb_proba": 3.886964407761421,
+   "lr_ultim": null,
+   "loss_antr_medie": null,
+   "sec": 11.8
+  },
+  {
+   "pas": 250,
+   "bpb_proba": 2.7563826515197047,
+   "lr_ultim": 0.001,
+   "loss_antr_medie": 6.737586483001709,
+   "sec": 203.7
+  },
+  {
+   "pas": 500,
+   "bpb_proba": 2.501560633524317,
+   "lr_ultim": 0.001,
+   "loss_antr_medie": 5.601253208160401,
+   "sec": 388.4
+  },
+  {
+   "pas": 750,
+   "bpb_proba": 2.375063568971175,
+   "lr_ultim": 0.001,
+   "loss_antr_medie": 5.209388019561768,
+   "sec": 580.2
+  },
+  {
+   "pas": 1000,
+   "bpb_proba": 2.290029384993438,
+   "lr_ultim": 0.001,
+   "loss_antr_medie": 4.990801502227783,
+   "sec": 753.0
+  },
+  {
+   "pas": 1250,
+   "bpb_proba": 2.2177815202124274,
+   "lr_ultim": 0.001,
+   "loss_antr_medie": 4.823835746765137,
+   "sec": 947.0
+  }
+ ],
+ "sec_total": 1100.6
+}
