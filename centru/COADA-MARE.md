@@ -12,6 +12,7 @@ Scrisă de centru la 19:33, din `COMENZI.md`, stările sesiunilor, `placa/`, coa
 5. Uneltele de economie (C-213): `am-treaba`, `fisa`, `ritm`, șabloane, `proba`, `citeste-raport`.
 6. Biblioteca: rețetele și rafturile (Wikimedia mic, discuțiile articolelor pentru 1–6 ianuarie).
 7. Navigatorul: ce cer site-urile (N3b).
+8. (adăugat 24 dec 21:07) Ideea lui Adrian „bucla” (aceleași straturi trecute de două ori): proba mică SIM-B la `e25-sim-b`, după SIM-8; fișa în `idei/`.
 
 ## II. Coada plăcii — una câte una, în ordinea asta (8)
 1. **Diagnosticul erorii de calcul** (`--nefinit-unde`, `cand-834b`) — gata pregătit; pornește cum se întoarce M-1.
