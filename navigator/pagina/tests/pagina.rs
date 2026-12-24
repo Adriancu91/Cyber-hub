@@ -4401,3 +4401,11 @@ fn container_units_elsewhere() {
         assert_eq!(lines(&mut p), ["60px true 20 10 size 90px"]);
     });
 }
+
+#[test]
+fn conditional_small_things() {
+    // `container-type` in the order of the grammar, an escaped `!` in a name, brackets left open in `CSS.supports`.
+    let mut p = open("<div id=d style='container-type: scroll-state inline-size'></div><script>\
+        console.log(d.style.containerType, CSS.supports('container-name', '\\\\!x'), CSS.supports('selector(::details-content:hover'), CSS.supports('(color: red'))</script>");
+    assert_eq!(lines(&mut p), ["inline-size scroll-state true true true"]);
+}

@@ -1047,7 +1047,9 @@ function containerValue(k, v) {
     const w = l.map(lower);
     if (w.length === 1 && w[0] === 'normal') return undefined;
     if (new Set(w).size !== w.length || w.includes('normal') || (w.includes('size') && w.includes('inline-size'))) return null;
-    return undefined;
+    // (Written in the order of the grammar.)
+    const order = ['size', 'inline-size', 'scroll-state', 'anchored'];
+    return w.every((x) => order.includes(x)) ? order.filter((x) => w.includes(x)).join(' ') : undefined;
   }
   if (l.length === 1 && lower(l[0]) === 'none') return 'none';
   const name = /^(?:--|-?(?:[a-z_\u0080-\uffff]|\\[^\n]))(?:[\w\u0080-\uffff-]|\\[^\n])*$/i;
@@ -2254,7 +2256,7 @@ function undeclare(map, k) {
 // ---- conditions: CSS.supports(text), @supports
 
 /** Is this a property with a value that it takes? */
-const supportsValue = (k, v) => { const n = cssNameOf(k.trim()), t = v.trim(); return n.startsWith('--') ? n.length > 2 && cssParts(t) !== null : KNOWN_CSS.has(n) && t !== '' && !/!/.test(t) && cssTaken(n, t) !== null; };
+const supportsValue = (k, v) => { const n = cssNameOf(k.trim()), t = v.trim(); return n.startsWith('--') ? n.length > 2 && cssParts(t) !== null : KNOWN_CSS.has(n) && t !== '' && !/!/.test(t.replace(/\\[\s\S]/g, '')) && cssTaken(n, t) !== null; };
 /** A condition of @supports; null = not one. */
 /** The rules `@…` that we know (`at-rule()`, CSS Conditional 5, 8.1); `@charset` is no rule. */
 const KNOWN_AT_RULES = new Set('import namespace media supports font-face keyframes page counter-style font-feature-values font-palette-values property layer container scope starting-style view-transition position-try swash annotation ornaments stylistic styleset character-variant historical-forms top-left-corner top-left top-center top-right top-right-corner bottom-left-corner bottom-left bottom-center bottom-right bottom-right-corner left-top left-middle left-bottom right-top right-middle right-bottom'.split(' '));
