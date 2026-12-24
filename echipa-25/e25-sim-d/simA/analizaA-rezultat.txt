@@ -1,0 +1,21 @@
+SIM-A (SIMULARE pe procesor, mașina comună PyTorch, 4 x 256, vocabular 16.384, 2.000 de pași, Wikipedia RO)
+braț | sămânța | nats pe simbol (ținut deoparte) | biți pe octet | pierderea pe lot la capăt | v-uri | stare optimizator (MiB, f32)
+adamw | 1 | 5.33701 | 1.97870 | 5.2895 | 7386624 | 56.4
+adamw | 2 | 5.33111 | 1.97651 | 5.2281 | 7386624 | 56.4
+adamw | 3 | 5.31078 | 1.96898 | 5.2566 | 7386624 | 56.4
+mini | 1 | 5.32507 | 1.97428 | 5.278 | 37536 | 28.3
+mini | 2 | 5.32207 | 1.97316 | 5.2247 | 37536 | 28.3
+mini | 3 | 5.31649 | 1.97109 | 5.2573 | 37536 | 28.3
+
+curba (nats pe simbol, la pașii 0 / 500 / 1000 / 1500 / 2000):
+  adamw1: 9.756 / 6.290 / 5.884 / 5.648 / 5.337
+  adamw2: 9.748 / 6.303 / 5.883 / 5.634 / 5.331
+  adamw3: 9.745 / 6.284 / 5.868 / 5.619 / 5.311
+  mini1: 9.756 / 6.320 / 5.912 / 5.649 / 5.325
+  mini2: 9.748 / 6.343 / 5.901 / 5.659 / 5.322
+  mini3: 9.745 / 6.335 / 5.889 / 5.638 / 5.316
+
+AdamW: media 5.32630 (semințe 3), abaterea standard 0.01376; Adam-mini: media 5.32121 (semințe 3)
+Adam-mini − AdamW = -0.00509; marja = max(0,005; 2 × 0.01376) = 0.02752
+VERDICT: TRECE
+(informativ) pe perechi de semințe, Adam-mini − AdamW: -0.01194 / -0.00904 / +0.00571

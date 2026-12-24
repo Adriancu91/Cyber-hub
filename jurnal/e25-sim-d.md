@@ -1,0 +1,1 @@
+- 2026-12-24 07:47–18:40 · Sesiunea 1: toți cei 3 pași. SIM-D nu trece ((b) 21,5 % față de (a) 24,4 %, nedovedit; amestecul bate etapa separată 7,8 %); SIM-A trece (Adam-mini −0,005 nats, starea −50 %, pe mașina comună); SIM-S (înlocuire) nu trece (dialog M 1,41). GATA.
