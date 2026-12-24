@@ -1,1 +1,1 @@
-liber · terminat 2026-12-24 11:45 · următorul pas: runda 5 (2) memoria din Q-23…Q-25 (după rapoarte), apoi (3) NOAPTEA-A2 partea 2 (~17:20)
+ocupat · început 2026-12-24 12:33 · sarcina: nota 11:42 (M1-BLOCAT.md, NOAPTEA-A2 candidatul/coada) · estimat gata: 13:40
