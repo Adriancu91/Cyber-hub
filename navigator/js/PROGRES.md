@@ -5,7 +5,7 @@ Comanda: `cargo run --release --example test262 -- <copia test262>` (din `naviga
 
 ## Ultima măsurătoare
 2026-12-24 · **48 954 / 48 974 = 100,0 %** · language 23 959 / 23 979 (99,9 %) · built-ins 23 909 / 23 909 (100,0 %) · annexB 1 086 / 1 086 (100,0 %)
-(100,0 % e rotunjit: 99,96 %; 0 căderi, 0 teste peste bugetul de pași; măsurată din nou întreagă în sesiunea 52, după schimbarea de viteză la expresiile regulate; 317 s)
+(100,0 % e rotunjit: 99,96 %; 0 căderi, 0 teste peste bugetul de pași; măsurată din nou întreagă în sesiunea 53, cu motorul neschimbat; 286 s)
 (ce lipsește, 20 de teste: toate cer decoratorii `@nume`, o propunere care nu e în standard)
 Separat, nenumărat: `test/intl402/Temporal` 204 / 2 066 — cele picate cer `Intl` sau alte calendare; dintre cele care țin doar de fusuri pică unul, unde baza IANA 2026f spune altceva decât testul (`CST6CDT`).
 
@@ -144,3 +144,4 @@ Testul vechi de viteză (`--example viteza`, fixat la J4): 1 342 → ≈ 600–8
 | 2026-12-23 | N3b: B6, părțile 173–177 (`border-image-*` / `mask-border-*` în mișcare, `transform-origin` / `perspective-origin` în pixeli, CSS Gaps `*-rule-inset-*`, arborele de probă mai repede, `background-position-x` / `-y`); motorul neschimbat — sesiunea 50 | 48 954 / 48 974 | 100,0 % |
 | 2026-12-24 | N3b: B6, părțile 178–179 (liniile dintre coloane și rânduri ca liste, cu `repeat()`, mișcate și adunate; toate scurtăturile din CSS Gaps); motorul neschimbat — sesiunea 51 | 48 954 / 48 974 | 100,0 % |
 | 2026-12-24 | N3b: B6, partea 181 (viteza expresiilor regulate: căutarea sare peste pozițiile unde potrivirea nu poate începe; `flags` și `exec` ale unui `RegExp` neschimbat luate direct) — sesiunea 52 | 48 954 / 48 974 | 100,0 % |
+| 2026-12-24 | N3b: B6, partea 182 (viteza arborelui de probă la mișcare: foile de stil citite o dată pentru fiecare schimbare; pseudo-elementele și elementele fără treceri nu mai sunt întrebate la fiecare cadru); motorul neschimbat — sesiunea 53 | 48 954 / 48 974 | 100,0 % |

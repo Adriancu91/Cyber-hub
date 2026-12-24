@@ -402,14 +402,26 @@ impl Arbore {
     fn shadow_of(&self, n: Node) -> Option<Node> {
         self.at(n)?.shadow
     }
+    /// `Styles::may_move`, in a picture of the page.
+    fn may_move(&mut self, el: Node) -> bool {
+        let mut s = core::mem::take(&mut self.styles);
+        let v = s.may_move(self, el);
+        self.styles = s;
+        v
+    }
     fn motion_value(&mut self, el: Node, pseudo: &str, property: &str, starting: bool) -> Option<String> {
         self.size_up(el);
         let mut s = core::mem::take(&mut self.styles);
+        // (The sheets are read once for each change, not for each question.)
+        if !s.still {
+            s.keep(self, el, self.version);
+        }
         s.starting = Some(el).filter(|_| starting);
         let animated = core::mem::take(&mut s.animated);
         let v = if pseudo.is_empty() { s.computed(self, el, property) } else { s.pseudo(self, el, pseudo, property) };
         s.starting = None;
         s.animated = animated;
+        s.fresh = false;
         self.styles = s;
         v
     }
@@ -1313,13 +1325,14 @@ impl Pagina for Arbore {
         }
         let mut list = Vec::new();
         let shown = now.shown(doc);
-        let mut names = BTreeSet::new();
+        let (mut names, mut spoken) = (BTreeSet::new(), BTreeSet::new());
         for a in [Some(&mut now), before.as_mut()].into_iter().flatten() {
             let mut styles = core::mem::take(&mut a.styles);
             let mut roots = alloc::vec![doc];
             roots.extend(shown.iter().filter_map(|x| a.shadow_of(*x)));
             for root in roots {
                 styles.names(&**a, root, &mut names);
+                styles.pseudos(&**a, root, &mut spoken);
             }
             a.styles = styles;
         }
@@ -1332,6 +1345,9 @@ impl Pagina for Arbore {
             let kept: BTreeSet<Node> = self.styles.animated.iter().filter(|(_, l)| l.iter().any(|d| d.0 == "display" && d.1 != "none")).map(|(n, _)| *n).collect();
             let seen: BTreeSet<Node> = before.as_mut().map(|b| b.shown(doc).into_iter().filter(|x| kept.contains(x) || b.motion_value(*x, "", "display", false).as_deref() != Some("none")).collect()).unwrap_or_default();
             let moves = |a: &mut Arbore, el: Node, pseudo: &str| {
+                if pseudo.is_empty() && !a.may_move(el) {
+                    return false;
+                }
                 let some = |v: Option<String>| v.is_some_and(|v| v.split(',').any(|t| t.trim().trim_start_matches('-').chars().any(|c| ('1'..='9').contains(&c))));
                 some(a.motion_value(el, pseudo, "transition-duration", false)) || some(a.motion_value(el, pseudo, "transition-delay", false)) || a.motion_value(el, pseudo, "animation-name", false).is_some_and(|v| v != "none")
             };
@@ -1349,6 +1365,10 @@ impl Pagina for Arbore {
                 pseudos.extend(fresh_made.iter().cloned());
                 for pseudo in pseudos.iter().map(String::as_str) {
                     let vt = pseudo.starts_with("::view-transition");
+                    // (A pseudo-element that no rule speaks of has no style that could move.)
+                    if !vt && !pseudo.is_empty() && !spoken.contains(pseudo) {
+                        continue;
+                    }
                     if vt { if !fresh_made.iter().any(|x| x == pseudo) { continue; } } else if !there(&mut now, el, pseudo) {
                         continue;
                     }

@@ -914,7 +914,7 @@ impl Styles {
             let parts = cut(inside, ',');
             let name = parts[0].trim();
             self.deep += 1;
-            let kept = (self.still || self.fresh) && self.animated.is_empty();
+            let kept = (self.still || self.fresh) && self.animated.is_empty() && self.starting.is_none() && !self.said;
             let known = if kept { self.meant.get(&(el, name.to_string())).cloned() } else { None };
             let x = known.or_else(|| {
                 let x = self.look(p, el, name, false);
@@ -949,6 +949,28 @@ impl Styles {
         let d = Rc::new(declarations(&without_comments(t)));
         self.inline.insert(t.to_string(), d.clone());
         d
+    }
+
+    /// Could a transition or an animation of the element itself be said anywhere? No: no rule that it matches and not its
+    /// `style` attribute names one (then they have their first values).
+    pub fn may_move<P: Pagina>(&mut self, p: &P, el: Node) -> bool {
+        if !(self.still || self.fresh) {
+            return true;
+        }
+        let named = |n: &str| n.starts_with("transition") || n.starts_with("animation");
+        if self.found(p, el, "").iter().any(|f| f.1[f.2].decls.iter().any(|d| named(&d.0))) {
+            return true;
+        }
+        !self.forbidden.contains(&el) && attr(p, el, "style").is_some_and(|t| self.inline_of(t).iter().any(|d| named(&d.0)))
+    }
+
+    /// Every pseudo-element that some rule of this tree speaks of.
+    pub fn pseudos<P: Pagina>(&mut self, p: &P, root: Node, out: &mut BTreeSet<String>) {
+        for r in self.sheets(p, root).iter().flat_map(|s| s.iter()).filter(|r| !r.pseudo.is_empty()) {
+            if !out.contains(&r.pseudo) {
+                out.insert(r.pseudo.clone());
+            }
+        }
     }
 
     pub fn names<P: Pagina>(&mut self, p: &P, root: Node, out: &mut BTreeSet<String>) {

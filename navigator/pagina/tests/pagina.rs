@@ -2134,6 +2134,21 @@ fn styled(html: &str) -> Page<Arbore> {
     p
 }
 
+/// The answers about the style that moves are kept while nothing changes: each change is seen at once, a transition
+/// that comes with a class later, and one of a pseudo-element.
+#[test]
+fn motion_answers_follow_each_change() {
+    run(|| {
+        let mut p = styled(
+            "<style>#a { width: 10px } #a.on { transition: width 1s linear } #a.w { width: 50px } #b::before { content: 'x'; width: 0px; transition: width 1s linear } #b.w::before { width: 20px }</style><div id=a></div><div id=b></div><script>\
+             document.addEventListener('transitionrun', (e) => console.log(e.target.id, e.propertyName, e.pseudoElement));\
+             addEventListener('load', () => { getComputedStyle(a).width; a.classList.add('w'); console.log(a.getAnimations().length, getComputedStyle(a).width); a.classList.remove('w'); getComputedStyle(a).width;\
+             a.classList.add('on'); getComputedStyle(a).width; a.classList.add('w'); console.log(a.getAnimations().length); b.classList.add('w'); console.log(document.getAnimations().length) })</script>",
+        );
+        assert_eq!(lines(&mut p), ["0 50px", "1", "2", "a width ", "b width ::before"]);
+    });
+}
+
 /// Transitions and animations of style sheets: they begin when the style changes, turn back from where they are, tell their events
 /// and are animations that scripts can hold.
 #[test]

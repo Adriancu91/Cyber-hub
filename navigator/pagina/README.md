@@ -332,6 +332,11 @@ Model de urmat: `src/arbore.rs` (arborele de probă) și `examples/pagina.rs`.
 - Locurile din `@keyframes` pot fi scrise cu `calc()` (`calc(10%)`, `entry calc(10%)`).
 - `cyber_js` **nu s-a schimbat** în sesiunea asta.
 
+### Sesiunea 53 (24 dec 2026)
+- **Arborele de probă, mai repede la mișcare** (doar `src/arbore.rs` și `src/stil.rs`; nimic nou de legat): întrebările legăturii despre stilul care se mișcă (`motion_style`) citesc foile de stil o singură dată pentru fiecare schimbare din pagină, nu la fiecare întrebare; la fiecare cadru, pseudo-elementele despre care nu vorbește nicio regulă și elementele fără nicio trecere sau animație scrisă (în reguli sau în `style`) nu mai sunt întrebate. **Pentru gazdă:** doar o idee — o întrebare de stil pusă de mai multe ori între două schimbări din pagină să nu refacă tot drumul.
+- O încercare de a ține minte și răspunsurile însele a fost dată înapoi: mai puține instrucțiuni, dar mai încet pe ceas.
+- `cyber_js` **nu s-a schimbat** în sesiunea asta.
+
 ### Sesiunea 52 (24 dec 2026)
 - **`cyber_js` s-a schimbat** (doar viteză, nimic nou de legat): o căutare cu o expresie regulată sare peste pozițiile unde potrivirea nu poate începe (`regex_exec.rs`, `first_units`); `replace` / `match` / `split` / `test` nu mai cheamă `flags` și `exec` când prototipul lui `RegExp` e neschimbat (`regexp_builtins.rs`, `untouched`). Ce vede o pagină rămâne la fel (test262 întreg, la fel).
 - `cyber_pagina` neschimbat în afară de texte.
