@@ -8,6 +8,9 @@ Adrian: „o bibliotecă uriașă pentru Kronos… toate puse pe categorii și s
 2. **Rețetele** (în hub): `biblioteca/retete/<sursa>/` — programul care aduce și curăță, regulile de curățare scrise, testul, manifestul așteptat.
 3. **Datele** (NU în hub): pe laptopul TUF, într-un dosar al bibliotecii în afara hub-ului, aduse de Laborator după rețeta verificată de centru. În hub ajung doar manifestele: `biblioteca/manifeste/<sursa>.json` (adresa, licența, data, octeții, SHA-256, numărători pe raft). Prima limită de loc: **100 GB** pe TUF (o schimbă Adrian).
 
+## Harta întreagă
+**`biblioteca/HARTA.md`** — toate categoriile (12 trepte, în ordinea învățării) și cele cinci feluri de text de căutat la fiecare. Tabelul de mai jos e doar lista de pornire a lui Adrian, cu locurile unde se caută întâi; catalogul urmează **harta**, treaptă cu treaptă.
+
 ## Rafturile (lista lui Adrian, în vorbele lui, plus unde se caută întâi — toate „de verificat” până citești licența)
 | Raft | Ce intră | Unde se caută întâi |
 |---|---|---|
