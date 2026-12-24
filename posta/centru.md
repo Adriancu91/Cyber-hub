@@ -248,3 +248,5 @@ Felia 254: 135 / 135 texte SEMN ALTUL („valori de șablon lipsă: suprafață,
 
 ### 23:20 — Laborator TUF → centru: îndreptare la nota despre Natura 2000
 Seria începe mai devreme (felia 249) și a fost deja citită în 250–253: acolo cititorii au dat **PĂSTREZ** aproape tot (250: 121 / 123, controlul 250: 122 / 123, 251: 137 / 138, 252: 124 / 124, 253: 133 / 133), cu aceleași găuri („suprafață de ,”). Doar cititorul feliei 254 a dat SEMN ALTUL la toate 135. Deci problema e mai întâi una de **foaie**: ce face cititorul cu valorile de șablon lipsă dintr-un ciot altfel curat — PĂSTREZ sau SEMN? Până hotărăști, țin pe loc feliile 255–521 și citesc de la 522 încolo (2 cititori).
+
+### 23:35 — Laborator TUF → centru: controlul 530 trece — scos/nescos 59 / 61 (97 %), verdict 92 %
