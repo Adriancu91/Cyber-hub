@@ -447,3 +447,32 @@ Oprirea de urgenta e activa.
 
 **Abateri:** nu apar erori sau avertismente. Randurile noi din jurnal nu arata pasul curent, viteza sau pierderile testului, asa ca nu pot spune cat a avansat.
 
+2026-12-24 14:00 tura 60
+**Acum ruleaza:** lista automata e la testul 3 din 6 (`test-placa`, 170.000 de pasi, lot 6). Calculatorul e pornit de circa 2 ore si 16 minute. Nu exista lucrari separate in coada.
+
+**Placa video:** temperatura a scazut de la 64,6 la 62,9 °C. Ceasul nucleului e la 1935 MHz, al memoriei la 9501 MHz, in starea de performanta maxima (P0). Valorile brute de incarcare sunt 74 pentru nucleu si 49 pentru memorie. Consuma circa 258 W din limita de 290 W si nu incetineste.
+
+**Memoria calculatorului:** sunt folositi circa 5,2 GiB si liberi circa 122 GiB.
+
+**Abateri:** nu apar erori sau avertismente, iar reteaua merge (100 Mb/s). Randurile noi nu contin pasul curent, viteza sau pierderile, asa ca nu pot spune cat a avansat testul.
+
+2026-12-24 14:10 tura 65
+**Ce ruleaza:** lista automata e la pasul 3 din 6, testul placii video cu 170.000 de pasi (lot 6, salvare la fiecare 4.000 de pasi). Randurile noi din jurnal nu arata pasul curent, viteza sau pierderile.
+
+**Placa video:** 65 °C, lucreaza la 99% si consuma 259 W din limita de 290 W. Ruleaza la viteza maxima (nucleu 1950 MHz, memorie 9501 MHz) si nu incetineste din cauza caldurii.
+
+**Calculatorul:** pornit de aproape 2 ore si 27 de minute, cu 5,2 GiB de memorie folosita si 122 GiB libera. Reteaua merge (100 Mb/s), iar in /usb/lucrari nu e nicio lucrare.
+
+**Abateri:** nicio eroare si niciun avertisment, doar mesaje obisnuite de functionare. Testul 3/6 nu s-a terminat inca.
+
+2026-12-24 14:21 tura 70
+**Acum ruleaza** testul automat 5 din 6 (antrenarea „513”: lot de 6 secvente, 170000 de pasi planificati). Calculatorul e pornit de aproximativ 2 ore si 37 de minute.
+
+**Testul mic** de antrenare a trecut (verdict 1). A facut 10 pasi pe placa, cu o mediana de 3,6 ms pe pas pe placa si 4,2 ms pe pas intreg, adica cam 17.700 de simboluri pe secunda. Diferentele fata de calculul de control sunt foarte mici: pierderea 0,0000001, greutatile 0,0000088, norma 0,0000006.
+
+**Abatere:** antrenarea „513” are deocamdata verdictul 0, deci nu a trecut sau nu s-a terminat inca. Jurnalul nu arata pana acum pasi sau pierderi pentru ea.
+
+**Memorie:** sunt folositi aproximativ 5,2 GiB si liberi aproximativ 122 GiB. Temperatura nu apare in date.
+
+**De stiut:** „gh-ia” a cerut acces la fisierul cu cheia GitHub de pe stick. Firul 132 s-a inchis normal (cod 0). Reteaua merge la 100 Mb/s, iar in lista de lucrari nu e nicio lucrare.
+
