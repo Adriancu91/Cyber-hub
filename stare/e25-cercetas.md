@@ -1,9 +1,9 @@
 # Stare: e25-cercetas (studii pe internet pentru Programul ×10)
-**Actualizat:** 2026-12-24 14:50 (ora României) · sesiunea 11 (cloud, fără placă) — runda a șasea (nota centrului 13:32)
+**Actualizat:** 2026-12-24 14:24 (ora României) · sesiunea 11 (cloud, fără placă) — runda a șasea (nota centrului 13:32)
 
 ## Pasul
 - (1) Fișa M-memoria: **gata**. (2) Proba D3 „câte formulări ajung”: **rulează** (SIMULARE pe procesor, 9 rulări, ~50 min fiecare,
-  estimat gata ~22:00). (3) (c) cu încă 2 semințe: după D3, dacă rămâne timp.
+  estimat gata ~22:30). (3) (c) cu încă 2 semințe: după D3, dacă rămâne timp.
 
 ## Ce e predat și unde
 - `echipa-25/e25-cercetas/fise/M-memoria-cand-modelul-creste.md` — din lucrări publice (Infini-gram, kNN-LM pe GPT-2, RETRO,
