@@ -87,3 +87,20 @@ mână” (cum îl ia un om de pe pagina care îl oferă), nu cu un robot care u
 Din 2023 încoace o parte din lucrări pot fi scrise cu ajutorul unui model, fără să o spună. **Propun:** la arXiv și PMC
 se iau doar lucrările **CC BY / CC BY-SA / CC0 trimise înainte de 1 ianuarie 2023**; cele de după, deloc (nu le putem
 despărți). Variante: (b) și cele noi, cu proba; (c) deloc. **Recomand (a).** Oricum sunt ultimele la rând (treapta 12).
+
+## Î13 (părere, punctele 8 și 9) — articolele Wikipediei „create automat”
+În Wikipedia RO sunt 7 categorii „Articole despre … create automat” (actori și regizori 20.493, sportivi, aeroporturi,
+asteroizi, piloți, academicieni, plus „Articole Wikipedia create automat”) — **45.961 de intrări** (SCRIS în tabelul
+`category` al copiei din 1 dec). Sunt făcute de programe (roboți) din tabele de date, nu de un model de limbă, dar nici
+scrise de un om; unele vor fi fost îndreptate apoi de oameni (din arhivă nu se vede cât). În fișierul de potrivire le-am
+pus semnul `AFARA-automat`. **Propun:** (a) se scot din bibliotecă toate, oricâte alte rafturi ar avea; (b) se țin pe un
+raft separat „articole făcute de programe”, care nu intră implicit în niciun set. **Recomand (a)** (legea: doar text scris
+de oameni), cu numărătoarea scrisă în fișă.
+
+## Î14 (părere, punctul 8) — „Pagini traduse de la Wikipedia în …”
+16 categorii, **28.473 de intrări** (engleză 23.041, franceză 2.212, germană 856 …; SCRIS în tabelul `category`). O parte
+pot fi pe paginile de discuție, nu pe articole (rularea de pe TUF o să arate câte cad pe articole: semnul `SEMN-tradus`).
+Traducerile sunt făcute de voluntari, dar unealta de traducere a Wikipediei poate porni de la o traducere automată (**DE
+RECITIT**: n-am deschis azi pagina uneltei). **Propun:** după rularea de pe TUF, dacă semnul cade pe articole: raft separat
+„traduse de voluntari”, citit întreg de cititori cu codul `MASINA` urmărit anume; dacă 3 din 30 sună a traducere de program,
+tot raftul afară. Variante: (b) toate afară de la început; (c) le lăsăm pe rafturile lor. **Recomand (a).**

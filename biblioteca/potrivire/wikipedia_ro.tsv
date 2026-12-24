@@ -1,0 +1,2416 @@
+# Potrivirea „categorie → raft” pentru Wikipedia RO (pasul B2), scrisă de sesiunea biblioteca, 24 dec 2026.
+# Formatul: echipa-25/e25-pachete/CATEGORII.md §3 (raft<TAB>fel<TAB>valoare[<TAB>adâncime]); programul: pachet_kronos::raft.
+# Rafturile: „tN-nume” = treapta N din biblioteca/HARTA.md. Regulile și criteriile: biblioteca/rafturi/wikipedia-ro.md.
+# Toate numele de categorii de mai jos le-am găsit în tabelul `category` al copiei rowiki-20261201 (SHA-1 ba28fa7d…).
+# 
+# == 1. Categoriile de întreținere: nu pun articolul pe niciun raft (raftul „-” are întâietate, pe categorie) ==
+# Atenție: programul taie spațiile de la capătul valorii, deci „articole de” ar prinde și „articole despre … create automat”: de aceea prefixe întregi.
+-	incepe	articole wikipedia cu
+-	incepe	articole cu 
+-	incepe	articole de clasa
+-	incepe	articole de importanță
+-	incepe	articole de pus
+-	incepe	articole de extins
+-	incepe	articole de curățat
+-	incepe	articole de calitate
+-	incepe	articole de nivel
+-	incepe	articole de corectat
+-	incepe	articole din domeniul
+-	incepe	articole neclasificate
+-	incepe	articole biografice
+-	incepe	articole bazate pe
+-	incepe	articole fără
+-	incepe	articole care
+-	incepe	articole ce
+-	incepe	articole în 
+-	incepe	articole lipsă
+-	incepe	articole pentru
+-	incepe	pagini cu
+-	incepe	pagini ce
+-	incepe	pagini care
+-	incepe	pagini în
+-	incepe	pagini fără
+-	incepe	pagini protejate
+-	incepe	pages 
+-	incepe	cioturi
+-	incepe	wikipedia:
+-	incepe	mentenanță
+-	incepe	fișiere
+-	incepe	imagini
+-	incepe	webarchive
+-	incepe	navigational
+-	incepe	formate
+-	incepe	categorii 
+-	incepe	utilizator
+-	incepe	propuneri
+-	incepe	toate articolele
+-	incepe	toate paginile
+-	incepe	de copiat
+-	incepe	de verificat
+-	incepe	de îmbunătățit
+-	incepe	de șters
+-	incepe	de unificat
+-	incepe	dezambiguizare
+-	incepe	liste de 
+-	incepe	control de autoritate
+-	contine	identificatori
+-	contine	cs1
+-	contine	fără surse
+-	contine	necesită
+-	contine	redirecționări
+# 
+# == 2. Semne (nu sunt rafturi de text: se numără ca centrul să hotărască; vezi rafturi/wikipedia-ro.md §3) ==
+AFARA-automat	contine	create automat
+SEMN-tradus	incepe	pagini traduse de la
+SEMN-in-viata	termina	în viață
+# 
+# == 3. Treapta 1 — limba română; povești, folclor, proverbe ==
+t1-limba	arbore	Limba română	3
+t1-limba	arbore	Gramatică	2
+t1-limba	arbore	Ortografie	1
+t1-povesti-folclor	arbore	Basme	2
+t1-povesti-folclor	arbore	Folclor	2
+t1-povesti-folclor	arbore	Proverbe	1
+# 
+# == 4. Treapta 3 — lumea pe scurt ==
+t3-geografie	arbore	Geografie	3
+t3-geografie	arbore	Geografia României	3
+t3-geografie	arbore	Țări	2
+t3-geografie	arbore	Continente	2
+t3-geografie	arbore	Capitale	2
+t3-locuri	incepe	sate din
+t3-locuri	incepe	comune din
+t3-locuri	incepe	orașe din
+t3-locuri	incepe	localități
+t3-locuri	incepe	localitate
+t3-locuri	incepe	municipii din
+t3-locuri	incepe	râuri din
+t3-locuri	incepe	lacuri din
+t3-istorie	arbore	Istorie	3
+t3-istorie	arbore	Istoria României	3
+t3-natura	arbore	Natură	2
+t3-natura	arbore	Plante	3
+t3-natura	arbore	Animale	3
+t3-natura	incepe	specii descrise
+t3-natura	incepe	specii de 
+t11-literatura	exact	Specii literare
+t11-literatura	incepe	genul 
+t3-oameni	incepe	nașteri în
+t3-oameni	incepe	decese în
+t3-societate	arbore	Societate	2
+t3-societate	arbore	Educație	3
+t3-societate	arbore	Familie	2
+t3-religii-mitologii	arbore	Religie	3
+t3-religii-mitologii	arbore	Mitologie	3
+t3-sport	arbore	Sport	3
+t3-timp-masuri	arbore	Timp	2
+t3-timp-masuri	arbore	Unități de măsură	2
+t3-inventii	arbore	Invenții	2
+t3-inventii	arbore	Inventatori	2
+# 
+# == 5. Treptele 4–5 — matematică; logică și raționament ==
+t4-matematica	arbore	Matematică	4
+t4-matematica	arbore	Algebră	3
+t4-matematica	arbore	Geometrie	3
+t4-matematica	arbore	Aritmetică	3
+t4-matematica	arbore	Analiză matematică	3
+t4-matematica	arbore	Statistică	3
+t4-matematica	arbore	Probabilități	3
+t4-matematica	arbore	Trigonometrie	2
+t5-logica-rationament	arbore	Logică	3
+t5-logica-rationament	arbore	Erori logice	1
+t5-logica-rationament	arbore	Retorică	2
+t5-logica-rationament	arbore	Planificare	2
+t5-logica-rationament	arbore	Raționament	2
+# 
+# == 6. Treapta 6 — științele ==
+t6-fizica	arbore	Fizică	4
+t6-fizica	arbore	Mecanică	3
+t6-fizica	arbore	Termodinamică	3
+t6-chimie	arbore	Chimie	4
+t6-chimie	arbore	Chimie organică	3
+t6-chimie	arbore	Biochimie	3
+t6-biologie	arbore	Biologie	4
+t6-biologie	arbore	Botanică	3
+t6-biologie	arbore	Zoologie	3
+t6-biologie	arbore	Genetică	3
+t6-biologie	arbore	Microbiologie	3
+t6-biologie	arbore	Ecologie	3
+t6-anatomie-fiziologie	arbore	Anatomie	3
+t6-anatomie-fiziologie	arbore	Fiziologie	3
+t6-anatomie-fiziologie	arbore	Corpul uman	3
+t6-pamant-clima	arbore	Geologie	3
+t6-pamant-clima	arbore	Meteorologie	3
+t6-pamant-clima	arbore	Climatologie	3
+t6-pamant-clima	arbore	Vulcani	2
+t6-pamant-clima	arbore	Oceane	2
+t6-astronomie	arbore	Astronomie	3
+t6-astronomie	arbore	Cosmologie	3
+t6-astronomie	incepe	asteroizi
+t6-astronomie	exact	Centura de asteroizi
+t6-stiinta-generala	arbore	Știință	1
+# 
+# == 7. Treapta 8 — calculatoare și programare ==
+t8-informatica	arbore	Informatică	3
+t8-informatica	arbore	Programare	3
+t8-informatica	arbore	Limbaje de programare	3
+t8-informatica	arbore	Algoritmi	3
+t8-informatica	arbore	Calculatoare	3
+t8-informatica	arbore	Rețele de calculatoare	3
+t8-informatica	arbore	Securitate informatică	3
+t8-informatica	arbore	Baze de date	3
+t8-informatica	arbore	Sisteme de operare	3
+t8-informatica	arbore	Software	2
+t8-informatica	arbore	Internet	2
+t8-informatica	arbore	Inteligență artificială	3
+# 
+# == 8. Treapta 9 — societate, drept și bani ==
+t9-drept	arbore	Drept	3
+t9-drept	arbore	Legislație	3
+t9-drept	arbore	Constituții	2
+t9-economie-business	arbore	Economie	3
+t9-economie-business	arbore	Finanțe	3
+t9-economie-business	arbore	Contabilitate	3
+t9-economie-business	arbore	Management	3
+t9-economie-business	arbore	Marketing	3
+t9-economie-business	arbore	Afaceri	2
+t9-economie-business	arbore	Comerț	2
+t9-economie-business	arbore	Economia României	2
+t9-politica-administratie	arbore	Politică	3
+t9-politica-administratie	arbore	Relații internaționale	3
+t9-politica-administratie	arbore	Administrație publică	3
+t9-psihologie-sociologie	arbore	Psihologie	3
+t9-psihologie-sociologie	arbore	Sociologie	3
+t9-psihologie-sociologie	arbore	Pedagogie	3
+t9-psihologie-sociologie	arbore	Emoții	2
+t9-psihologie-sociologie	arbore	Comunicare	2
+t9-filosofie-etica	arbore	Filozofie	3
+t9-filosofie-etica	arbore	Etică	3
+# 
+# == 9. Treapta 10 — meserii și tehnică ==
+t10-medicina	arbore	Medicină	3
+t10-medicina	arbore	Sănătate	3
+t10-medicina	arbore	Boli	3
+t10-medicina	arbore	Medicamente	3
+t10-medicina	arbore	Farmacologie	3
+t10-medicina	arbore	Nutriție	3
+t10-medicina	arbore	Psihiatrie	3
+t10-medicina	arbore	Stomatologie	3
+t10-medicina	arbore	Chirurgie	3
+t10-medicina	arbore	Pediatrie	3
+t10-medicina	arbore	Cardiologie	3
+t10-medicina	arbore	Neurologie	3
+t10-medicina	arbore	Oncologie	3
+t10-medicina	arbore	Boli infecțioase	3
+t10-inginerie	arbore	Inginerie	3
+t10-inginerie	arbore	Tehnologie	2
+t10-inginerie	arbore	Electronică	3
+t10-inginerie	arbore	Electrotehnică	3
+t10-inginerie	arbore	Energie	3
+t10-inginerie	arbore	Construcții	3
+t10-inginerie	arbore	Metalurgie	3
+t10-inginerie	arbore	Materiale	3
+t10-inginerie	arbore	Industrie	2
+t10-inginerie	arbore	Robotică	3
+t10-inginerie	arbore	Telecomunicații	3
+t10-transport-auto	arbore	Transport	3
+t10-transport-auto	arbore	Automobile	3
+t10-transport-auto	arbore	Autovehicule	3
+t10-transport-auto	arbore	Aviație	3
+t10-transport-auto	arbore	Navigație	3
+t10-transport-auto	arbore	Căi ferate	3
+t10-agricultura-hrana	arbore	Agricultură	3
+t10-agricultura-hrana	arbore	Alimentație	3
+t10-agricultura-hrana	arbore	Gastronomie	2
+t10-agricultura-hrana	arbore	Bucătărie	2
+t10-agricultura-hrana	arbore	Industria alimentară	3
+t10-militar	arbore	Arme	3
+t10-militar	arbore	Război	3
+t10-militar	arbore	Războaie	3
+t10-militar	arbore	Armată	3
+# 
+# == 10. Treapta 11 — cultură și creație ==
+t11-literatura	arbore	Literatură	3
+t11-literatura	arbore	Poezie	3
+t11-literatura	arbore	Teatru	3
+t11-literatura	arbore	Scriitori	2
+t11-literatura	arbore	Scriitori români	2
+t11-muzica	arbore	Muzică	3
+t11-muzica	arbore	Muzicieni	2
+t11-muzica	incepe	albume 
+t11-muzica	incepe	cântece 
+t11-film	arbore	Film	3
+t11-film	incepe	filme 
+t11-arta-arhitectura	arbore	Artă	3
+t11-arta-arhitectura	arbore	Arte	2
+t11-arta-arhitectura	arbore	Arhitectură	3
+t11-lingvistica	arbore	Lingvistică	3
+t11-lingvistica	arbore	Limbi	3
+t11-religie-teologie	arbore	Teologie	3
+t11-religie-teologie	arbore	Creștinism	3
+t11-religie-teologie	arbore	Islam	3
+t11-religie-teologie	arbore	Iudaism	3
+t11-religie-teologie	arbore	Budism	3
+t11-jocuri-umor	arbore	Jocuri	3
+t11-jocuri-umor	arbore	Șah	3
+t11-jocuri-umor	arbore	Umor	2
+#
+# == 11. Reguli pe nume (adăugate după proba mică: categoriile care lăsau cele mai multe articole fără raft) ==
+t3-timp-masuri	exact	Zile
+t3-timp-masuri	exact	Ianuarie
+t3-timp-masuri	exact	Februarie
+t3-timp-masuri	exact	Martie
+t3-timp-masuri	exact	Aprilie
+t3-timp-masuri	exact	Mai
+t3-timp-masuri	exact	Iunie
+t3-timp-masuri	exact	Iulie
+t3-timp-masuri	exact	August
+t3-timp-masuri	exact	Septembrie
+t3-timp-masuri	exact	Octombrie
+t3-timp-masuri	exact	Noiembrie
+t3-timp-masuri	exact	Decembrie
+t3-ani	incepe	secolul
+t3-ani	incepe	anii 
+t3-ani	incepe	mileniul
+t3-geografie	incepe	suburbii
+t3-geografie	incepe	districte
+t3-geografie	incepe	raioane
+t3-geografie	incepe	comitate
+t3-geografie	incepe	comitatele
+t3-geografie	incepe	regiunile
+t3-geografie	incepe	regiuni ale
+t3-geografie	incepe	provinciile
+t3-geografie	incepe	provincii 
+t3-geografie	incepe	foste provincii
+t3-geografie	incepe	județele
+t3-geografie	incepe	județe ale
+t3-geografie	incepe	municipiile
+t3-geografie	incepe	capitalele
+t3-geografie	incepe	insule
+t3-geografie	incepe	țări din
+t3-geografie	incepe	țările
+t3-geografie	incepe	state membre
+t3-geografie	incepe	state insulare
+t3-geografie	incepe	republici
+t3-geografie	incepe	munți
+t3-geografie	incepe	munții
+t3-geografie	incepe	fluvii
+t3-geografie	incepe	mări 
+t3-geografie	incepe	deșerturi
+t3-geografie	incepe	peninsule
+t3-geografie	incepe	arhipelaguri
+t3-geografie	incepe	burguri
+t3-geografie	incepe	autorități locale
+t3-locuri	incepe	foste comune
+t3-locuri	incepe	foste sate
+t3-locuri	incepe	comune în
+t3-locuri	incepe	sate în
+t3-locuri	incepe	orașe în
+t3-societate	incepe	drapele
+t3-societate	incepe	imnuri
+t3-societate	incepe	steme
+t3-societate	incepe	sărbători
+t3-societate	incepe	tradiții
+t3-societate	incepe	simboluri naționale
+t3-religii-mitologii	exact	Crăciun
+t3-religii-mitologii	incepe	mitologie
+t3-religii-mitologii	incepe	zei 
+t3-religii-mitologii	incepe	zeițe
+t3-religii-mitologii	incepe	sfinți
+t3-religii-mitologii	incepe	biserici
+t3-religii-mitologii	incepe	mănăstiri
+t9-economie-business	incepe	companii
+t9-economie-business	incepe	bănci
+t9-economie-business	incepe	monede
+t3-sport	incepe	arte marțiale
+t3-sport	incepe	cluburi de
+t3-sport	incepe	echipe naționale
+t3-sport	incepe	fotbaliști
+t3-sport	incepe	jucători de
+t3-sport	incepe	sportivi
+t3-sport	incepe	medaliați
+t3-sport	incepe	jocurile olimpice
+t3-sport	contine	campionatul
+t3-sport	contine	edițiile
+t11-lingvistica	incepe	limbi 
+t11-lingvistica	incepe	termeni 
+t11-lingvistica	incepe	toponime
+t11-lingvistica	incepe	cuvinte 
+t11-lingvistica	incepe	dialecte
+t11-lingvistica	incepe	alfabete
+t3-oameni	incepe	oameni din
+t3-oameni	incepe	politicieni
+t3-oameni	incepe	actori
+t3-oameni	incepe	cântăreți
+t3-oameni	incepe	pictori
+t3-oameni	incepe	regi 
+t3-oameni	incepe	împărați
+t3-oameni	incepe	președinți
+t3-oameni	incepe	scriitori
+t11-film	incepe	seriale
+t6-astronomie	incepe	obiecte 
+t6-astronomie	incepe	galaxii
+t6-astronomie	incepe	stele
+t6-astronomie	incepe	constelații
+t6-astronomie	incepe	planete
+t6-astronomie	incepe	sateliți
+t6-astronomie	incepe	comete
+t3-natura	incepe	mamifere
+t3-natura	incepe	păsări
+t3-natura	incepe	pești
+t3-natura	incepe	reptile
+t3-natura	incepe	amfibieni
+t3-natura	incepe	insecte
+t3-natura	incepe	fluturi
+t3-natura	incepe	arbori
+t3-natura	incepe	flora
+t3-natura	incepe	fauna
+t3-natura	incepe	rase de
+t3-istorie	incepe	istoria
+t3-istorie	incepe	bătălii
+t3-istorie	incepe	dinastii
+t3-istorie	incepe	imperii
+t3-istorie	incepe	state dispărute
+t10-transport-auto	incepe	aeroporturi
+t10-transport-auto	incepe	gări
+t10-transport-auto	incepe	porturi
+t10-transport-auto	incepe	autostrăzi
+t10-transport-auto	incepe	drumuri
+t3-geografie	incepe	județul 
+t3-geografie	incepe	state și teritorii
+-	incepe	eponime
+-	incepe	fondări în
+-	incepe	desființări în
+#
+# == 12. Articolele-an („1721”, „2003”): categoria lor e doar anul; raft separat, fiindcă sunt liste de evenimente ==
+t3-ani	termina	î.hr.
+t3-ani	exact	1
+t3-ani	exact	2
+t3-ani	exact	3
+t3-ani	exact	4
+t3-ani	exact	5
+t3-ani	exact	6
+t3-ani	exact	7
+t3-ani	exact	8
+t3-ani	exact	9
+t3-ani	exact	10
+t3-ani	exact	11
+t3-ani	exact	12
+t3-ani	exact	13
+t3-ani	exact	14
+t3-ani	exact	15
+t3-ani	exact	16
+t3-ani	exact	17
+t3-ani	exact	18
+t3-ani	exact	19
+t3-ani	exact	20
+t3-ani	exact	21
+t3-ani	exact	22
+t3-ani	exact	23
+t3-ani	exact	24
+t3-ani	exact	25
+t3-ani	exact	26
+t3-ani	exact	27
+t3-ani	exact	28
+t3-ani	exact	29
+t3-ani	exact	30
+t3-ani	exact	31
+t3-ani	exact	32
+t3-ani	exact	33
+t3-ani	exact	34
+t3-ani	exact	35
+t3-ani	exact	36
+t3-ani	exact	37
+t3-ani	exact	38
+t3-ani	exact	39
+t3-ani	exact	40
+t3-ani	exact	41
+t3-ani	exact	42
+t3-ani	exact	43
+t3-ani	exact	44
+t3-ani	exact	45
+t3-ani	exact	46
+t3-ani	exact	47
+t3-ani	exact	48
+t3-ani	exact	49
+t3-ani	exact	50
+t3-ani	exact	51
+t3-ani	exact	52
+t3-ani	exact	53
+t3-ani	exact	54
+t3-ani	exact	55
+t3-ani	exact	56
+t3-ani	exact	57
+t3-ani	exact	58
+t3-ani	exact	59
+t3-ani	exact	60
+t3-ani	exact	61
+t3-ani	exact	62
+t3-ani	exact	63
+t3-ani	exact	64
+t3-ani	exact	65
+t3-ani	exact	66
+t3-ani	exact	67
+t3-ani	exact	68
+t3-ani	exact	69
+t3-ani	exact	70
+t3-ani	exact	71
+t3-ani	exact	72
+t3-ani	exact	73
+t3-ani	exact	74
+t3-ani	exact	75
+t3-ani	exact	76
+t3-ani	exact	77
+t3-ani	exact	78
+t3-ani	exact	79
+t3-ani	exact	80
+t3-ani	exact	81
+t3-ani	exact	82
+t3-ani	exact	83
+t3-ani	exact	84
+t3-ani	exact	85
+t3-ani	exact	86
+t3-ani	exact	87
+t3-ani	exact	88
+t3-ani	exact	89
+t3-ani	exact	90
+t3-ani	exact	91
+t3-ani	exact	92
+t3-ani	exact	93
+t3-ani	exact	94
+t3-ani	exact	95
+t3-ani	exact	96
+t3-ani	exact	97
+t3-ani	exact	98
+t3-ani	exact	99
+t3-ani	exact	100
+t3-ani	exact	101
+t3-ani	exact	102
+t3-ani	exact	103
+t3-ani	exact	104
+t3-ani	exact	105
+t3-ani	exact	106
+t3-ani	exact	107
+t3-ani	exact	108
+t3-ani	exact	109
+t3-ani	exact	110
+t3-ani	exact	111
+t3-ani	exact	112
+t3-ani	exact	113
+t3-ani	exact	114
+t3-ani	exact	115
+t3-ani	exact	116
+t3-ani	exact	117
+t3-ani	exact	118
+t3-ani	exact	119
+t3-ani	exact	120
+t3-ani	exact	121
+t3-ani	exact	122
+t3-ani	exact	123
+t3-ani	exact	124
+t3-ani	exact	125
+t3-ani	exact	126
+t3-ani	exact	127
+t3-ani	exact	128
+t3-ani	exact	129
+t3-ani	exact	130
+t3-ani	exact	131
+t3-ani	exact	132
+t3-ani	exact	133
+t3-ani	exact	134
+t3-ani	exact	135
+t3-ani	exact	136
+t3-ani	exact	137
+t3-ani	exact	138
+t3-ani	exact	139
+t3-ani	exact	140
+t3-ani	exact	141
+t3-ani	exact	142
+t3-ani	exact	143
+t3-ani	exact	144
+t3-ani	exact	145
+t3-ani	exact	146
+t3-ani	exact	147
+t3-ani	exact	148
+t3-ani	exact	149
+t3-ani	exact	150
+t3-ani	exact	151
+t3-ani	exact	152
+t3-ani	exact	153
+t3-ani	exact	154
+t3-ani	exact	155
+t3-ani	exact	156
+t3-ani	exact	157
+t3-ani	exact	158
+t3-ani	exact	159
+t3-ani	exact	160
+t3-ani	exact	161
+t3-ani	exact	162
+t3-ani	exact	163
+t3-ani	exact	164
+t3-ani	exact	165
+t3-ani	exact	166
+t3-ani	exact	167
+t3-ani	exact	168
+t3-ani	exact	169
+t3-ani	exact	170
+t3-ani	exact	171
+t3-ani	exact	172
+t3-ani	exact	173
+t3-ani	exact	174
+t3-ani	exact	175
+t3-ani	exact	176
+t3-ani	exact	177
+t3-ani	exact	178
+t3-ani	exact	179
+t3-ani	exact	180
+t3-ani	exact	181
+t3-ani	exact	182
+t3-ani	exact	183
+t3-ani	exact	184
+t3-ani	exact	185
+t3-ani	exact	186
+t3-ani	exact	187
+t3-ani	exact	188
+t3-ani	exact	189
+t3-ani	exact	190
+t3-ani	exact	191
+t3-ani	exact	192
+t3-ani	exact	193
+t3-ani	exact	194
+t3-ani	exact	195
+t3-ani	exact	196
+t3-ani	exact	197
+t3-ani	exact	198
+t3-ani	exact	199
+t3-ani	exact	200
+t3-ani	exact	201
+t3-ani	exact	202
+t3-ani	exact	203
+t3-ani	exact	204
+t3-ani	exact	205
+t3-ani	exact	206
+t3-ani	exact	207
+t3-ani	exact	208
+t3-ani	exact	209
+t3-ani	exact	210
+t3-ani	exact	211
+t3-ani	exact	212
+t3-ani	exact	213
+t3-ani	exact	214
+t3-ani	exact	215
+t3-ani	exact	216
+t3-ani	exact	217
+t3-ani	exact	218
+t3-ani	exact	219
+t3-ani	exact	220
+t3-ani	exact	221
+t3-ani	exact	222
+t3-ani	exact	223
+t3-ani	exact	224
+t3-ani	exact	225
+t3-ani	exact	226
+t3-ani	exact	227
+t3-ani	exact	228
+t3-ani	exact	229
+t3-ani	exact	230
+t3-ani	exact	231
+t3-ani	exact	232
+t3-ani	exact	233
+t3-ani	exact	234
+t3-ani	exact	235
+t3-ani	exact	236
+t3-ani	exact	237
+t3-ani	exact	238
+t3-ani	exact	239
+t3-ani	exact	240
+t3-ani	exact	241
+t3-ani	exact	242
+t3-ani	exact	243
+t3-ani	exact	244
+t3-ani	exact	245
+t3-ani	exact	246
+t3-ani	exact	247
+t3-ani	exact	248
+t3-ani	exact	249
+t3-ani	exact	250
+t3-ani	exact	251
+t3-ani	exact	252
+t3-ani	exact	253
+t3-ani	exact	254
+t3-ani	exact	255
+t3-ani	exact	256
+t3-ani	exact	257
+t3-ani	exact	258
+t3-ani	exact	259
+t3-ani	exact	260
+t3-ani	exact	261
+t3-ani	exact	262
+t3-ani	exact	263
+t3-ani	exact	264
+t3-ani	exact	265
+t3-ani	exact	266
+t3-ani	exact	267
+t3-ani	exact	268
+t3-ani	exact	269
+t3-ani	exact	270
+t3-ani	exact	271
+t3-ani	exact	272
+t3-ani	exact	273
+t3-ani	exact	274
+t3-ani	exact	275
+t3-ani	exact	276
+t3-ani	exact	277
+t3-ani	exact	278
+t3-ani	exact	279
+t3-ani	exact	280
+t3-ani	exact	281
+t3-ani	exact	282
+t3-ani	exact	283
+t3-ani	exact	284
+t3-ani	exact	285
+t3-ani	exact	286
+t3-ani	exact	287
+t3-ani	exact	288
+t3-ani	exact	289
+t3-ani	exact	290
+t3-ani	exact	291
+t3-ani	exact	292
+t3-ani	exact	293
+t3-ani	exact	294
+t3-ani	exact	295
+t3-ani	exact	296
+t3-ani	exact	297
+t3-ani	exact	298
+t3-ani	exact	299
+t3-ani	exact	300
+t3-ani	exact	301
+t3-ani	exact	302
+t3-ani	exact	303
+t3-ani	exact	304
+t3-ani	exact	305
+t3-ani	exact	306
+t3-ani	exact	307
+t3-ani	exact	308
+t3-ani	exact	309
+t3-ani	exact	310
+t3-ani	exact	311
+t3-ani	exact	312
+t3-ani	exact	313
+t3-ani	exact	314
+t3-ani	exact	315
+t3-ani	exact	316
+t3-ani	exact	317
+t3-ani	exact	318
+t3-ani	exact	319
+t3-ani	exact	320
+t3-ani	exact	321
+t3-ani	exact	322
+t3-ani	exact	323
+t3-ani	exact	324
+t3-ani	exact	325
+t3-ani	exact	326
+t3-ani	exact	327
+t3-ani	exact	328
+t3-ani	exact	329
+t3-ani	exact	330
+t3-ani	exact	331
+t3-ani	exact	332
+t3-ani	exact	333
+t3-ani	exact	334
+t3-ani	exact	335
+t3-ani	exact	336
+t3-ani	exact	337
+t3-ani	exact	338
+t3-ani	exact	339
+t3-ani	exact	340
+t3-ani	exact	341
+t3-ani	exact	342
+t3-ani	exact	343
+t3-ani	exact	344
+t3-ani	exact	345
+t3-ani	exact	346
+t3-ani	exact	347
+t3-ani	exact	348
+t3-ani	exact	349
+t3-ani	exact	350
+t3-ani	exact	351
+t3-ani	exact	352
+t3-ani	exact	353
+t3-ani	exact	354
+t3-ani	exact	355
+t3-ani	exact	356
+t3-ani	exact	357
+t3-ani	exact	358
+t3-ani	exact	359
+t3-ani	exact	360
+t3-ani	exact	361
+t3-ani	exact	362
+t3-ani	exact	363
+t3-ani	exact	364
+t3-ani	exact	365
+t3-ani	exact	366
+t3-ani	exact	367
+t3-ani	exact	368
+t3-ani	exact	369
+t3-ani	exact	370
+t3-ani	exact	371
+t3-ani	exact	372
+t3-ani	exact	373
+t3-ani	exact	374
+t3-ani	exact	375
+t3-ani	exact	376
+t3-ani	exact	377
+t3-ani	exact	378
+t3-ani	exact	379
+t3-ani	exact	380
+t3-ani	exact	381
+t3-ani	exact	382
+t3-ani	exact	383
+t3-ani	exact	384
+t3-ani	exact	385
+t3-ani	exact	386
+t3-ani	exact	387
+t3-ani	exact	388
+t3-ani	exact	389
+t3-ani	exact	390
+t3-ani	exact	391
+t3-ani	exact	392
+t3-ani	exact	393
+t3-ani	exact	394
+t3-ani	exact	395
+t3-ani	exact	396
+t3-ani	exact	397
+t3-ani	exact	398
+t3-ani	exact	399
+t3-ani	exact	400
+t3-ani	exact	401
+t3-ani	exact	402
+t3-ani	exact	403
+t3-ani	exact	404
+t3-ani	exact	405
+t3-ani	exact	406
+t3-ani	exact	407
+t3-ani	exact	408
+t3-ani	exact	409
+t3-ani	exact	410
+t3-ani	exact	411
+t3-ani	exact	412
+t3-ani	exact	413
+t3-ani	exact	414
+t3-ani	exact	415
+t3-ani	exact	416
+t3-ani	exact	417
+t3-ani	exact	418
+t3-ani	exact	419
+t3-ani	exact	420
+t3-ani	exact	421
+t3-ani	exact	422
+t3-ani	exact	423
+t3-ani	exact	424
+t3-ani	exact	425
+t3-ani	exact	426
+t3-ani	exact	427
+t3-ani	exact	428
+t3-ani	exact	429
+t3-ani	exact	430
+t3-ani	exact	431
+t3-ani	exact	432
+t3-ani	exact	433
+t3-ani	exact	434
+t3-ani	exact	435
+t3-ani	exact	436
+t3-ani	exact	437
+t3-ani	exact	438
+t3-ani	exact	439
+t3-ani	exact	440
+t3-ani	exact	441
+t3-ani	exact	442
+t3-ani	exact	443
+t3-ani	exact	444
+t3-ani	exact	445
+t3-ani	exact	446
+t3-ani	exact	447
+t3-ani	exact	448
+t3-ani	exact	449
+t3-ani	exact	450
+t3-ani	exact	451
+t3-ani	exact	452
+t3-ani	exact	453
+t3-ani	exact	454
+t3-ani	exact	455
+t3-ani	exact	456
+t3-ani	exact	457
+t3-ani	exact	458
+t3-ani	exact	459
+t3-ani	exact	460
+t3-ani	exact	461
+t3-ani	exact	462
+t3-ani	exact	463
+t3-ani	exact	464
+t3-ani	exact	465
+t3-ani	exact	466
+t3-ani	exact	467
+t3-ani	exact	468
+t3-ani	exact	469
+t3-ani	exact	470
+t3-ani	exact	471
+t3-ani	exact	472
+t3-ani	exact	473
+t3-ani	exact	474
+t3-ani	exact	475
+t3-ani	exact	476
+t3-ani	exact	477
+t3-ani	exact	478
+t3-ani	exact	479
+t3-ani	exact	480
+t3-ani	exact	481
+t3-ani	exact	482
+t3-ani	exact	483
+t3-ani	exact	484
+t3-ani	exact	485
+t3-ani	exact	486
+t3-ani	exact	487
+t3-ani	exact	488
+t3-ani	exact	489
+t3-ani	exact	490
+t3-ani	exact	491
+t3-ani	exact	492
+t3-ani	exact	493
+t3-ani	exact	494
+t3-ani	exact	495
+t3-ani	exact	496
+t3-ani	exact	497
+t3-ani	exact	498
+t3-ani	exact	499
+t3-ani	exact	500
+t3-ani	exact	501
+t3-ani	exact	502
+t3-ani	exact	503
+t3-ani	exact	504
+t3-ani	exact	505
+t3-ani	exact	506
+t3-ani	exact	507
+t3-ani	exact	508
+t3-ani	exact	509
+t3-ani	exact	510
+t3-ani	exact	511
+t3-ani	exact	512
+t3-ani	exact	513
+t3-ani	exact	514
+t3-ani	exact	515
+t3-ani	exact	516
+t3-ani	exact	517
+t3-ani	exact	518
+t3-ani	exact	519
+t3-ani	exact	520
+t3-ani	exact	521
+t3-ani	exact	522
+t3-ani	exact	523
+t3-ani	exact	524
+t3-ani	exact	525
+t3-ani	exact	526
+t3-ani	exact	527
+t3-ani	exact	528
+t3-ani	exact	529
+t3-ani	exact	530
+t3-ani	exact	531
+t3-ani	exact	532
+t3-ani	exact	533
+t3-ani	exact	534
+t3-ani	exact	535
+t3-ani	exact	536
+t3-ani	exact	537
+t3-ani	exact	538
+t3-ani	exact	539
+t3-ani	exact	540
+t3-ani	exact	541
+t3-ani	exact	542
+t3-ani	exact	543
+t3-ani	exact	544
+t3-ani	exact	545
+t3-ani	exact	546
+t3-ani	exact	547
+t3-ani	exact	548
+t3-ani	exact	549
+t3-ani	exact	550
+t3-ani	exact	551
+t3-ani	exact	552
+t3-ani	exact	553
+t3-ani	exact	554
+t3-ani	exact	555
+t3-ani	exact	556
+t3-ani	exact	557
+t3-ani	exact	558
+t3-ani	exact	559
+t3-ani	exact	560
+t3-ani	exact	561
+t3-ani	exact	562
+t3-ani	exact	563
+t3-ani	exact	564
+t3-ani	exact	565
+t3-ani	exact	566
+t3-ani	exact	567
+t3-ani	exact	568
+t3-ani	exact	569
+t3-ani	exact	570
+t3-ani	exact	571
+t3-ani	exact	572
+t3-ani	exact	573
+t3-ani	exact	574
+t3-ani	exact	575
+t3-ani	exact	576
+t3-ani	exact	577
+t3-ani	exact	578
+t3-ani	exact	579
+t3-ani	exact	580
+t3-ani	exact	581
+t3-ani	exact	582
+t3-ani	exact	583
+t3-ani	exact	584
+t3-ani	exact	585
+t3-ani	exact	586
+t3-ani	exact	587
+t3-ani	exact	588
+t3-ani	exact	589
+t3-ani	exact	590
+t3-ani	exact	591
+t3-ani	exact	592
+t3-ani	exact	593
+t3-ani	exact	594
+t3-ani	exact	595
+t3-ani	exact	596
+t3-ani	exact	597
+t3-ani	exact	598
+t3-ani	exact	599
+t3-ani	exact	600
+t3-ani	exact	601
+t3-ani	exact	602
+t3-ani	exact	603
+t3-ani	exact	604
+t3-ani	exact	605
+t3-ani	exact	606
+t3-ani	exact	607
+t3-ani	exact	608
+t3-ani	exact	609
+t3-ani	exact	610
+t3-ani	exact	611
+t3-ani	exact	612
+t3-ani	exact	613
+t3-ani	exact	614
+t3-ani	exact	615
+t3-ani	exact	616
+t3-ani	exact	617
+t3-ani	exact	618
+t3-ani	exact	619
+t3-ani	exact	620
+t3-ani	exact	621
+t3-ani	exact	622
+t3-ani	exact	623
+t3-ani	exact	624
+t3-ani	exact	625
+t3-ani	exact	626
+t3-ani	exact	627
+t3-ani	exact	628
+t3-ani	exact	629
+t3-ani	exact	630
+t3-ani	exact	631
+t3-ani	exact	632
+t3-ani	exact	633
+t3-ani	exact	634
+t3-ani	exact	635
+t3-ani	exact	636
+t3-ani	exact	637
+t3-ani	exact	638
+t3-ani	exact	639
+t3-ani	exact	640
+t3-ani	exact	641
+t3-ani	exact	642
+t3-ani	exact	643
+t3-ani	exact	644
+t3-ani	exact	645
+t3-ani	exact	646
+t3-ani	exact	647
+t3-ani	exact	648
+t3-ani	exact	649
+t3-ani	exact	650
+t3-ani	exact	651
+t3-ani	exact	652
+t3-ani	exact	653
+t3-ani	exact	654
+t3-ani	exact	655
+t3-ani	exact	656
+t3-ani	exact	657
+t3-ani	exact	658
+t3-ani	exact	659
+t3-ani	exact	660
+t3-ani	exact	661
+t3-ani	exact	662
+t3-ani	exact	663
+t3-ani	exact	664
+t3-ani	exact	665
+t3-ani	exact	666
+t3-ani	exact	667
+t3-ani	exact	668
+t3-ani	exact	669
+t3-ani	exact	670
+t3-ani	exact	671
+t3-ani	exact	672
+t3-ani	exact	673
+t3-ani	exact	674
+t3-ani	exact	675
+t3-ani	exact	676
+t3-ani	exact	677
+t3-ani	exact	678
+t3-ani	exact	679
+t3-ani	exact	680
+t3-ani	exact	681
+t3-ani	exact	682
+t3-ani	exact	683
+t3-ani	exact	684
+t3-ani	exact	685
+t3-ani	exact	686
+t3-ani	exact	687
+t3-ani	exact	688
+t3-ani	exact	689
+t3-ani	exact	690
+t3-ani	exact	691
+t3-ani	exact	692
+t3-ani	exact	693
+t3-ani	exact	694
+t3-ani	exact	695
+t3-ani	exact	696
+t3-ani	exact	697
+t3-ani	exact	698
+t3-ani	exact	699
+t3-ani	exact	700
+t3-ani	exact	701
+t3-ani	exact	702
+t3-ani	exact	703
+t3-ani	exact	704
+t3-ani	exact	705
+t3-ani	exact	706
+t3-ani	exact	707
+t3-ani	exact	708
+t3-ani	exact	709
+t3-ani	exact	710
+t3-ani	exact	711
+t3-ani	exact	712
+t3-ani	exact	713
+t3-ani	exact	714
+t3-ani	exact	715
+t3-ani	exact	716
+t3-ani	exact	717
+t3-ani	exact	718
+t3-ani	exact	719
+t3-ani	exact	720
+t3-ani	exact	721
+t3-ani	exact	722
+t3-ani	exact	723
+t3-ani	exact	724
+t3-ani	exact	725
+t3-ani	exact	726
+t3-ani	exact	727
+t3-ani	exact	728
+t3-ani	exact	729
+t3-ani	exact	730
+t3-ani	exact	731
+t3-ani	exact	732
+t3-ani	exact	733
+t3-ani	exact	734
+t3-ani	exact	735
+t3-ani	exact	736
+t3-ani	exact	737
+t3-ani	exact	738
+t3-ani	exact	739
+t3-ani	exact	740
+t3-ani	exact	741
+t3-ani	exact	742
+t3-ani	exact	743
+t3-ani	exact	744
+t3-ani	exact	745
+t3-ani	exact	746
+t3-ani	exact	747
+t3-ani	exact	748
+t3-ani	exact	749
+t3-ani	exact	750
+t3-ani	exact	751
+t3-ani	exact	752
+t3-ani	exact	753
+t3-ani	exact	754
+t3-ani	exact	755
+t3-ani	exact	756
+t3-ani	exact	757
+t3-ani	exact	758
+t3-ani	exact	759
+t3-ani	exact	760
+t3-ani	exact	761
+t3-ani	exact	762
+t3-ani	exact	763
+t3-ani	exact	764
+t3-ani	exact	765
+t3-ani	exact	766
+t3-ani	exact	767
+t3-ani	exact	768
+t3-ani	exact	769
+t3-ani	exact	770
+t3-ani	exact	771
+t3-ani	exact	772
+t3-ani	exact	773
+t3-ani	exact	774
+t3-ani	exact	775
+t3-ani	exact	776
+t3-ani	exact	777
+t3-ani	exact	778
+t3-ani	exact	779
+t3-ani	exact	780
+t3-ani	exact	781
+t3-ani	exact	782
+t3-ani	exact	783
+t3-ani	exact	784
+t3-ani	exact	785
+t3-ani	exact	786
+t3-ani	exact	787
+t3-ani	exact	788
+t3-ani	exact	789
+t3-ani	exact	790
+t3-ani	exact	791
+t3-ani	exact	792
+t3-ani	exact	793
+t3-ani	exact	794
+t3-ani	exact	795
+t3-ani	exact	796
+t3-ani	exact	797
+t3-ani	exact	798
+t3-ani	exact	799
+t3-ani	exact	800
+t3-ani	exact	801
+t3-ani	exact	802
+t3-ani	exact	803
+t3-ani	exact	804
+t3-ani	exact	805
+t3-ani	exact	806
+t3-ani	exact	807
+t3-ani	exact	808
+t3-ani	exact	809
+t3-ani	exact	810
+t3-ani	exact	811
+t3-ani	exact	812
+t3-ani	exact	813
+t3-ani	exact	814
+t3-ani	exact	815
+t3-ani	exact	816
+t3-ani	exact	817
+t3-ani	exact	818
+t3-ani	exact	819
+t3-ani	exact	820
+t3-ani	exact	821
+t3-ani	exact	822
+t3-ani	exact	823
+t3-ani	exact	824
+t3-ani	exact	825
+t3-ani	exact	826
+t3-ani	exact	827
+t3-ani	exact	828
+t3-ani	exact	829
+t3-ani	exact	830
+t3-ani	exact	831
+t3-ani	exact	832
+t3-ani	exact	833
+t3-ani	exact	834
+t3-ani	exact	835
+t3-ani	exact	836
+t3-ani	exact	837
+t3-ani	exact	838
+t3-ani	exact	839
+t3-ani	exact	840
+t3-ani	exact	841
+t3-ani	exact	842
+t3-ani	exact	843
+t3-ani	exact	844
+t3-ani	exact	845
+t3-ani	exact	846
+t3-ani	exact	847
+t3-ani	exact	848
+t3-ani	exact	849
+t3-ani	exact	850
+t3-ani	exact	851
+t3-ani	exact	852
+t3-ani	exact	853
+t3-ani	exact	854
+t3-ani	exact	855
+t3-ani	exact	856
+t3-ani	exact	857
+t3-ani	exact	858
+t3-ani	exact	859
+t3-ani	exact	860
+t3-ani	exact	861
+t3-ani	exact	862
+t3-ani	exact	863
+t3-ani	exact	864
+t3-ani	exact	865
+t3-ani	exact	866
+t3-ani	exact	867
+t3-ani	exact	868
+t3-ani	exact	869
+t3-ani	exact	870
+t3-ani	exact	871
+t3-ani	exact	872
+t3-ani	exact	873
+t3-ani	exact	874
+t3-ani	exact	875
+t3-ani	exact	876
+t3-ani	exact	877
+t3-ani	exact	878
+t3-ani	exact	879
+t3-ani	exact	880
+t3-ani	exact	881
+t3-ani	exact	882
+t3-ani	exact	883
+t3-ani	exact	884
+t3-ani	exact	885
+t3-ani	exact	886
+t3-ani	exact	887
+t3-ani	exact	888
+t3-ani	exact	889
+t3-ani	exact	890
+t3-ani	exact	891
+t3-ani	exact	892
+t3-ani	exact	893
+t3-ani	exact	894
+t3-ani	exact	895
+t3-ani	exact	896
+t3-ani	exact	897
+t3-ani	exact	898
+t3-ani	exact	899
+t3-ani	exact	900
+t3-ani	exact	901
+t3-ani	exact	902
+t3-ani	exact	903
+t3-ani	exact	904
+t3-ani	exact	905
+t3-ani	exact	906
+t3-ani	exact	907
+t3-ani	exact	908
+t3-ani	exact	909
+t3-ani	exact	910
+t3-ani	exact	911
+t3-ani	exact	912
+t3-ani	exact	913
+t3-ani	exact	914
+t3-ani	exact	915
+t3-ani	exact	916
+t3-ani	exact	917
+t3-ani	exact	918
+t3-ani	exact	919
+t3-ani	exact	920
+t3-ani	exact	921
+t3-ani	exact	922
+t3-ani	exact	923
+t3-ani	exact	924
+t3-ani	exact	925
+t3-ani	exact	926
+t3-ani	exact	927
+t3-ani	exact	928
+t3-ani	exact	929
+t3-ani	exact	930
+t3-ani	exact	931
+t3-ani	exact	932
+t3-ani	exact	933
+t3-ani	exact	934
+t3-ani	exact	935
+t3-ani	exact	936
+t3-ani	exact	937
+t3-ani	exact	938
+t3-ani	exact	939
+t3-ani	exact	940
+t3-ani	exact	941
+t3-ani	exact	942
+t3-ani	exact	943
+t3-ani	exact	944
+t3-ani	exact	945
+t3-ani	exact	946
+t3-ani	exact	947
+t3-ani	exact	948
+t3-ani	exact	949
+t3-ani	exact	950
+t3-ani	exact	951
+t3-ani	exact	952
+t3-ani	exact	953
+t3-ani	exact	954
+t3-ani	exact	955
+t3-ani	exact	956
+t3-ani	exact	957
+t3-ani	exact	958
+t3-ani	exact	959
+t3-ani	exact	960
+t3-ani	exact	961
+t3-ani	exact	962
+t3-ani	exact	963
+t3-ani	exact	964
+t3-ani	exact	965
+t3-ani	exact	966
+t3-ani	exact	967
+t3-ani	exact	968
+t3-ani	exact	969
+t3-ani	exact	970
+t3-ani	exact	971
+t3-ani	exact	972
+t3-ani	exact	973
+t3-ani	exact	974
+t3-ani	exact	975
+t3-ani	exact	976
+t3-ani	exact	977
+t3-ani	exact	978
+t3-ani	exact	979
+t3-ani	exact	980
+t3-ani	exact	981
+t3-ani	exact	982
+t3-ani	exact	983
+t3-ani	exact	984
+t3-ani	exact	985
+t3-ani	exact	986
+t3-ani	exact	987
+t3-ani	exact	988
+t3-ani	exact	989
+t3-ani	exact	990
+t3-ani	exact	991
+t3-ani	exact	992
+t3-ani	exact	993
+t3-ani	exact	994
+t3-ani	exact	995
+t3-ani	exact	996
+t3-ani	exact	997
+t3-ani	exact	998
+t3-ani	exact	999
+t3-ani	exact	1000
+t3-ani	exact	1001
+t3-ani	exact	1002
+t3-ani	exact	1003
+t3-ani	exact	1004
+t3-ani	exact	1005
+t3-ani	exact	1006
+t3-ani	exact	1007
+t3-ani	exact	1008
+t3-ani	exact	1009
+t3-ani	exact	1010
+t3-ani	exact	1011
+t3-ani	exact	1012
+t3-ani	exact	1013
+t3-ani	exact	1014
+t3-ani	exact	1015
+t3-ani	exact	1016
+t3-ani	exact	1017
+t3-ani	exact	1018
+t3-ani	exact	1019
+t3-ani	exact	1020
+t3-ani	exact	1021
+t3-ani	exact	1022
+t3-ani	exact	1023
+t3-ani	exact	1024
+t3-ani	exact	1025
+t3-ani	exact	1026
+t3-ani	exact	1027
+t3-ani	exact	1028
+t3-ani	exact	1029
+t3-ani	exact	1030
+t3-ani	exact	1031
+t3-ani	exact	1032
+t3-ani	exact	1033
+t3-ani	exact	1034
+t3-ani	exact	1035
+t3-ani	exact	1036
+t3-ani	exact	1037
+t3-ani	exact	1038
+t3-ani	exact	1039
+t3-ani	exact	1040
+t3-ani	exact	1041
+t3-ani	exact	1042
+t3-ani	exact	1043
+t3-ani	exact	1044
+t3-ani	exact	1045
+t3-ani	exact	1046
+t3-ani	exact	1047
+t3-ani	exact	1048
+t3-ani	exact	1049
+t3-ani	exact	1050
+t3-ani	exact	1051
+t3-ani	exact	1052
+t3-ani	exact	1053
+t3-ani	exact	1054
+t3-ani	exact	1055
+t3-ani	exact	1056
+t3-ani	exact	1057
+t3-ani	exact	1058
+t3-ani	exact	1059
+t3-ani	exact	1060
+t3-ani	exact	1061
+t3-ani	exact	1062
+t3-ani	exact	1063
+t3-ani	exact	1064
+t3-ani	exact	1065
+t3-ani	exact	1066
+t3-ani	exact	1067
+t3-ani	exact	1068
+t3-ani	exact	1069
+t3-ani	exact	1070
+t3-ani	exact	1071
+t3-ani	exact	1072
+t3-ani	exact	1073
+t3-ani	exact	1074
+t3-ani	exact	1075
+t3-ani	exact	1076
+t3-ani	exact	1077
+t3-ani	exact	1078
+t3-ani	exact	1079
+t3-ani	exact	1080
+t3-ani	exact	1081
+t3-ani	exact	1082
+t3-ani	exact	1083
+t3-ani	exact	1084
+t3-ani	exact	1085
+t3-ani	exact	1086
+t3-ani	exact	1087
+t3-ani	exact	1088
+t3-ani	exact	1089
+t3-ani	exact	1090
+t3-ani	exact	1091
+t3-ani	exact	1092
+t3-ani	exact	1093
+t3-ani	exact	1094
+t3-ani	exact	1095
+t3-ani	exact	1096
+t3-ani	exact	1097
+t3-ani	exact	1098
+t3-ani	exact	1099
+t3-ani	exact	1100
+t3-ani	exact	1101
+t3-ani	exact	1102
+t3-ani	exact	1103
+t3-ani	exact	1104
+t3-ani	exact	1105
+t3-ani	exact	1106
+t3-ani	exact	1107
+t3-ani	exact	1108
+t3-ani	exact	1109
+t3-ani	exact	1110
+t3-ani	exact	1111
+t3-ani	exact	1112
+t3-ani	exact	1113
+t3-ani	exact	1114
+t3-ani	exact	1115
+t3-ani	exact	1116
+t3-ani	exact	1117
+t3-ani	exact	1118
+t3-ani	exact	1119
+t3-ani	exact	1120
+t3-ani	exact	1121
+t3-ani	exact	1122
+t3-ani	exact	1123
+t3-ani	exact	1124
+t3-ani	exact	1125
+t3-ani	exact	1126
+t3-ani	exact	1127
+t3-ani	exact	1128
+t3-ani	exact	1129
+t3-ani	exact	1130
+t3-ani	exact	1131
+t3-ani	exact	1132
+t3-ani	exact	1133
+t3-ani	exact	1134
+t3-ani	exact	1135
+t3-ani	exact	1136
+t3-ani	exact	1137
+t3-ani	exact	1138
+t3-ani	exact	1139
+t3-ani	exact	1140
+t3-ani	exact	1141
+t3-ani	exact	1142
+t3-ani	exact	1143
+t3-ani	exact	1144
+t3-ani	exact	1145
+t3-ani	exact	1146
+t3-ani	exact	1147
+t3-ani	exact	1148
+t3-ani	exact	1149
+t3-ani	exact	1150
+t3-ani	exact	1151
+t3-ani	exact	1152
+t3-ani	exact	1153
+t3-ani	exact	1154
+t3-ani	exact	1155
+t3-ani	exact	1156
+t3-ani	exact	1157
+t3-ani	exact	1158
+t3-ani	exact	1159
+t3-ani	exact	1160
+t3-ani	exact	1161
+t3-ani	exact	1162
+t3-ani	exact	1163
+t3-ani	exact	1164
+t3-ani	exact	1165
+t3-ani	exact	1166
+t3-ani	exact	1167
+t3-ani	exact	1168
+t3-ani	exact	1169
+t3-ani	exact	1170
+t3-ani	exact	1171
+t3-ani	exact	1172
+t3-ani	exact	1173
+t3-ani	exact	1174
+t3-ani	exact	1175
+t3-ani	exact	1176
+t3-ani	exact	1177
+t3-ani	exact	1178
+t3-ani	exact	1179
+t3-ani	exact	1180
+t3-ani	exact	1181
+t3-ani	exact	1182
+t3-ani	exact	1183
+t3-ani	exact	1184
+t3-ani	exact	1185
+t3-ani	exact	1186
+t3-ani	exact	1187
+t3-ani	exact	1188
+t3-ani	exact	1189
+t3-ani	exact	1190
+t3-ani	exact	1191
+t3-ani	exact	1192
+t3-ani	exact	1193
+t3-ani	exact	1194
+t3-ani	exact	1195
+t3-ani	exact	1196
+t3-ani	exact	1197
+t3-ani	exact	1198
+t3-ani	exact	1199
+t3-ani	exact	1200
+t3-ani	exact	1201
+t3-ani	exact	1202
+t3-ani	exact	1203
+t3-ani	exact	1204
+t3-ani	exact	1205
+t3-ani	exact	1206
+t3-ani	exact	1207
+t3-ani	exact	1208
+t3-ani	exact	1209
+t3-ani	exact	1210
+t3-ani	exact	1211
+t3-ani	exact	1212
+t3-ani	exact	1213
+t3-ani	exact	1214
+t3-ani	exact	1215
+t3-ani	exact	1216
+t3-ani	exact	1217
+t3-ani	exact	1218
+t3-ani	exact	1219
+t3-ani	exact	1220
+t3-ani	exact	1221
+t3-ani	exact	1222
+t3-ani	exact	1223
+t3-ani	exact	1224
+t3-ani	exact	1225
+t3-ani	exact	1226
+t3-ani	exact	1227
+t3-ani	exact	1228
+t3-ani	exact	1229
+t3-ani	exact	1230
+t3-ani	exact	1231
+t3-ani	exact	1232
+t3-ani	exact	1233
+t3-ani	exact	1234
+t3-ani	exact	1235
+t3-ani	exact	1236
+t3-ani	exact	1237
+t3-ani	exact	1238
+t3-ani	exact	1239
+t3-ani	exact	1240
+t3-ani	exact	1241
+t3-ani	exact	1242
+t3-ani	exact	1243
+t3-ani	exact	1244
+t3-ani	exact	1245
+t3-ani	exact	1246
+t3-ani	exact	1247
+t3-ani	exact	1248
+t3-ani	exact	1249
+t3-ani	exact	1250
+t3-ani	exact	1251
+t3-ani	exact	1252
+t3-ani	exact	1253
+t3-ani	exact	1254
+t3-ani	exact	1255
+t3-ani	exact	1256
+t3-ani	exact	1257
+t3-ani	exact	1258
+t3-ani	exact	1259
+t3-ani	exact	1260
+t3-ani	exact	1261
+t3-ani	exact	1262
+t3-ani	exact	1263
+t3-ani	exact	1264
+t3-ani	exact	1265
+t3-ani	exact	1266
+t3-ani	exact	1267
+t3-ani	exact	1268
+t3-ani	exact	1269
+t3-ani	exact	1270
+t3-ani	exact	1271
+t3-ani	exact	1272
+t3-ani	exact	1273
+t3-ani	exact	1274
+t3-ani	exact	1275
+t3-ani	exact	1276
+t3-ani	exact	1277
+t3-ani	exact	1278
+t3-ani	exact	1279
+t3-ani	exact	1280
+t3-ani	exact	1281
+t3-ani	exact	1282
+t3-ani	exact	1283
+t3-ani	exact	1284
+t3-ani	exact	1285
+t3-ani	exact	1286
+t3-ani	exact	1287
+t3-ani	exact	1288
+t3-ani	exact	1289
+t3-ani	exact	1290
+t3-ani	exact	1291
+t3-ani	exact	1292
+t3-ani	exact	1293
+t3-ani	exact	1294
+t3-ani	exact	1295
+t3-ani	exact	1296
+t3-ani	exact	1297
+t3-ani	exact	1298
+t3-ani	exact	1299
+t3-ani	exact	1300
+t3-ani	exact	1301
+t3-ani	exact	1302
+t3-ani	exact	1303
+t3-ani	exact	1304
+t3-ani	exact	1305
+t3-ani	exact	1306
+t3-ani	exact	1307
+t3-ani	exact	1308
+t3-ani	exact	1309
+t3-ani	exact	1310
+t3-ani	exact	1311
+t3-ani	exact	1312
+t3-ani	exact	1313
+t3-ani	exact	1314
+t3-ani	exact	1315
+t3-ani	exact	1316
+t3-ani	exact	1317
+t3-ani	exact	1318
+t3-ani	exact	1319
+t3-ani	exact	1320
+t3-ani	exact	1321
+t3-ani	exact	1322
+t3-ani	exact	1323
+t3-ani	exact	1324
+t3-ani	exact	1325
+t3-ani	exact	1326
+t3-ani	exact	1327
+t3-ani	exact	1328
+t3-ani	exact	1329
+t3-ani	exact	1330
+t3-ani	exact	1331
+t3-ani	exact	1332
+t3-ani	exact	1333
+t3-ani	exact	1334
+t3-ani	exact	1335
+t3-ani	exact	1336
+t3-ani	exact	1337
+t3-ani	exact	1338
+t3-ani	exact	1339
+t3-ani	exact	1340
+t3-ani	exact	1341
+t3-ani	exact	1342
+t3-ani	exact	1343
+t3-ani	exact	1344
+t3-ani	exact	1345
+t3-ani	exact	1346
+t3-ani	exact	1347
+t3-ani	exact	1348
+t3-ani	exact	1349
+t3-ani	exact	1350
+t3-ani	exact	1351
+t3-ani	exact	1352
+t3-ani	exact	1353
+t3-ani	exact	1354
+t3-ani	exact	1355
+t3-ani	exact	1356
+t3-ani	exact	1357
+t3-ani	exact	1358
+t3-ani	exact	1359
+t3-ani	exact	1360
+t3-ani	exact	1361
+t3-ani	exact	1362
+t3-ani	exact	1363
+t3-ani	exact	1364
+t3-ani	exact	1365
+t3-ani	exact	1366
+t3-ani	exact	1367
+t3-ani	exact	1368
+t3-ani	exact	1369
+t3-ani	exact	1370
+t3-ani	exact	1371
+t3-ani	exact	1372
+t3-ani	exact	1373
+t3-ani	exact	1374
+t3-ani	exact	1375
+t3-ani	exact	1376
+t3-ani	exact	1377
+t3-ani	exact	1378
+t3-ani	exact	1379
+t3-ani	exact	1380
+t3-ani	exact	1381
+t3-ani	exact	1382
+t3-ani	exact	1383
+t3-ani	exact	1384
+t3-ani	exact	1385
+t3-ani	exact	1386
+t3-ani	exact	1387
+t3-ani	exact	1388
+t3-ani	exact	1389
+t3-ani	exact	1390
+t3-ani	exact	1391
+t3-ani	exact	1392
+t3-ani	exact	1393
+t3-ani	exact	1394
+t3-ani	exact	1395
+t3-ani	exact	1396
+t3-ani	exact	1397
+t3-ani	exact	1398
+t3-ani	exact	1399
+t3-ani	exact	1400
+t3-ani	exact	1401
+t3-ani	exact	1402
+t3-ani	exact	1403
+t3-ani	exact	1404
+t3-ani	exact	1405
+t3-ani	exact	1406
+t3-ani	exact	1407
+t3-ani	exact	1408
+t3-ani	exact	1409
+t3-ani	exact	1410
+t3-ani	exact	1411
+t3-ani	exact	1412
+t3-ani	exact	1413
+t3-ani	exact	1414
+t3-ani	exact	1415
+t3-ani	exact	1416
+t3-ani	exact	1417
+t3-ani	exact	1418
+t3-ani	exact	1419
+t3-ani	exact	1420
+t3-ani	exact	1421
+t3-ani	exact	1422
+t3-ani	exact	1423
+t3-ani	exact	1424
+t3-ani	exact	1425
+t3-ani	exact	1426
+t3-ani	exact	1427
+t3-ani	exact	1428
+t3-ani	exact	1429
+t3-ani	exact	1430
+t3-ani	exact	1431
+t3-ani	exact	1432
+t3-ani	exact	1433
+t3-ani	exact	1434
+t3-ani	exact	1435
+t3-ani	exact	1436
+t3-ani	exact	1437
+t3-ani	exact	1438
+t3-ani	exact	1439
+t3-ani	exact	1440
+t3-ani	exact	1441
+t3-ani	exact	1442
+t3-ani	exact	1443
+t3-ani	exact	1444
+t3-ani	exact	1445
+t3-ani	exact	1446
+t3-ani	exact	1447
+t3-ani	exact	1448
+t3-ani	exact	1449
+t3-ani	exact	1450
+t3-ani	exact	1451
+t3-ani	exact	1452
+t3-ani	exact	1453
+t3-ani	exact	1454
+t3-ani	exact	1455
+t3-ani	exact	1456
+t3-ani	exact	1457
+t3-ani	exact	1458
+t3-ani	exact	1459
+t3-ani	exact	1460
+t3-ani	exact	1461
+t3-ani	exact	1462
+t3-ani	exact	1463
+t3-ani	exact	1464
+t3-ani	exact	1465
+t3-ani	exact	1466
+t3-ani	exact	1467
+t3-ani	exact	1468
+t3-ani	exact	1469
+t3-ani	exact	1470
+t3-ani	exact	1471
+t3-ani	exact	1472
+t3-ani	exact	1473
+t3-ani	exact	1474
+t3-ani	exact	1475
+t3-ani	exact	1476
+t3-ani	exact	1477
+t3-ani	exact	1478
+t3-ani	exact	1479
+t3-ani	exact	1480
+t3-ani	exact	1481
+t3-ani	exact	1482
+t3-ani	exact	1483
+t3-ani	exact	1484
+t3-ani	exact	1485
+t3-ani	exact	1486
+t3-ani	exact	1487
+t3-ani	exact	1488
+t3-ani	exact	1489
+t3-ani	exact	1490
+t3-ani	exact	1491
+t3-ani	exact	1492
+t3-ani	exact	1493
+t3-ani	exact	1494
+t3-ani	exact	1495
+t3-ani	exact	1496
+t3-ani	exact	1497
+t3-ani	exact	1498
+t3-ani	exact	1499
+t3-ani	exact	1500
+t3-ani	exact	1501
+t3-ani	exact	1502
+t3-ani	exact	1503
+t3-ani	exact	1504
+t3-ani	exact	1505
+t3-ani	exact	1506
+t3-ani	exact	1507
+t3-ani	exact	1508
+t3-ani	exact	1509
+t3-ani	exact	1510
+t3-ani	exact	1511
+t3-ani	exact	1512
+t3-ani	exact	1513
+t3-ani	exact	1514
+t3-ani	exact	1515
+t3-ani	exact	1516
+t3-ani	exact	1517
+t3-ani	exact	1518
+t3-ani	exact	1519
+t3-ani	exact	1520
+t3-ani	exact	1521
+t3-ani	exact	1522
+t3-ani	exact	1523
+t3-ani	exact	1524
+t3-ani	exact	1525
+t3-ani	exact	1526
+t3-ani	exact	1527
+t3-ani	exact	1528
+t3-ani	exact	1529
+t3-ani	exact	1530
+t3-ani	exact	1531
+t3-ani	exact	1532
+t3-ani	exact	1533
+t3-ani	exact	1534
+t3-ani	exact	1535
+t3-ani	exact	1536
+t3-ani	exact	1537
+t3-ani	exact	1538
+t3-ani	exact	1539
+t3-ani	exact	1540
+t3-ani	exact	1541
+t3-ani	exact	1542
+t3-ani	exact	1543
+t3-ani	exact	1544
+t3-ani	exact	1545
+t3-ani	exact	1546
+t3-ani	exact	1547
+t3-ani	exact	1548
+t3-ani	exact	1549
+t3-ani	exact	1550
+t3-ani	exact	1551
+t3-ani	exact	1552
+t3-ani	exact	1553
+t3-ani	exact	1554
+t3-ani	exact	1555
+t3-ani	exact	1556
+t3-ani	exact	1557
+t3-ani	exact	1558
+t3-ani	exact	1559
+t3-ani	exact	1560
+t3-ani	exact	1561
+t3-ani	exact	1562
+t3-ani	exact	1563
+t3-ani	exact	1564
+t3-ani	exact	1565
+t3-ani	exact	1566
+t3-ani	exact	1567
+t3-ani	exact	1568
+t3-ani	exact	1569
+t3-ani	exact	1570
+t3-ani	exact	1571
+t3-ani	exact	1572
+t3-ani	exact	1573
+t3-ani	exact	1574
+t3-ani	exact	1575
+t3-ani	exact	1576
+t3-ani	exact	1577
+t3-ani	exact	1578
+t3-ani	exact	1579
+t3-ani	exact	1580
+t3-ani	exact	1581
+t3-ani	exact	1582
+t3-ani	exact	1583
+t3-ani	exact	1584
+t3-ani	exact	1585
+t3-ani	exact	1586
+t3-ani	exact	1587
+t3-ani	exact	1588
+t3-ani	exact	1589
+t3-ani	exact	1590
+t3-ani	exact	1591
+t3-ani	exact	1592
+t3-ani	exact	1593
+t3-ani	exact	1594
+t3-ani	exact	1595
+t3-ani	exact	1596
+t3-ani	exact	1597
+t3-ani	exact	1598
+t3-ani	exact	1599
+t3-ani	exact	1600
+t3-ani	exact	1601
+t3-ani	exact	1602
+t3-ani	exact	1603
+t3-ani	exact	1604
+t3-ani	exact	1605
+t3-ani	exact	1606
+t3-ani	exact	1607
+t3-ani	exact	1608
+t3-ani	exact	1609
+t3-ani	exact	1610
+t3-ani	exact	1611
+t3-ani	exact	1612
+t3-ani	exact	1613
+t3-ani	exact	1614
+t3-ani	exact	1615
+t3-ani	exact	1616
+t3-ani	exact	1617
+t3-ani	exact	1618
+t3-ani	exact	1619
+t3-ani	exact	1620
+t3-ani	exact	1621
+t3-ani	exact	1622
+t3-ani	exact	1623
+t3-ani	exact	1624
+t3-ani	exact	1625
+t3-ani	exact	1626
+t3-ani	exact	1627
+t3-ani	exact	1628
+t3-ani	exact	1629
+t3-ani	exact	1630
+t3-ani	exact	1631
+t3-ani	exact	1632
+t3-ani	exact	1633
+t3-ani	exact	1634
+t3-ani	exact	1635
+t3-ani	exact	1636
+t3-ani	exact	1637
+t3-ani	exact	1638
+t3-ani	exact	1639
+t3-ani	exact	1640
+t3-ani	exact	1641
+t3-ani	exact	1642
+t3-ani	exact	1643
+t3-ani	exact	1644
+t3-ani	exact	1645
+t3-ani	exact	1646
+t3-ani	exact	1647
+t3-ani	exact	1648
+t3-ani	exact	1649
+t3-ani	exact	1650
+t3-ani	exact	1651
+t3-ani	exact	1652
+t3-ani	exact	1653
+t3-ani	exact	1654
+t3-ani	exact	1655
+t3-ani	exact	1656
+t3-ani	exact	1657
+t3-ani	exact	1658
+t3-ani	exact	1659
+t3-ani	exact	1660
+t3-ani	exact	1661
+t3-ani	exact	1662
+t3-ani	exact	1663
+t3-ani	exact	1664
+t3-ani	exact	1665
+t3-ani	exact	1666
+t3-ani	exact	1667
+t3-ani	exact	1668
+t3-ani	exact	1669
+t3-ani	exact	1670
+t3-ani	exact	1671
+t3-ani	exact	1672
+t3-ani	exact	1673
+t3-ani	exact	1674
+t3-ani	exact	1675
+t3-ani	exact	1676
+t3-ani	exact	1677
+t3-ani	exact	1678
+t3-ani	exact	1679
+t3-ani	exact	1680
+t3-ani	exact	1681
+t3-ani	exact	1682
+t3-ani	exact	1683
+t3-ani	exact	1684
+t3-ani	exact	1685
+t3-ani	exact	1686
+t3-ani	exact	1687
+t3-ani	exact	1688
+t3-ani	exact	1689
+t3-ani	exact	1690
+t3-ani	exact	1691
+t3-ani	exact	1692
+t3-ani	exact	1693
+t3-ani	exact	1694
+t3-ani	exact	1695
+t3-ani	exact	1696
+t3-ani	exact	1697
+t3-ani	exact	1698
+t3-ani	exact	1699
+t3-ani	exact	1700
+t3-ani	exact	1701
+t3-ani	exact	1702
+t3-ani	exact	1703
+t3-ani	exact	1704
+t3-ani	exact	1705
+t3-ani	exact	1706
+t3-ani	exact	1707
+t3-ani	exact	1708
+t3-ani	exact	1709
+t3-ani	exact	1710
+t3-ani	exact	1711
+t3-ani	exact	1712
+t3-ani	exact	1713
+t3-ani	exact	1714
+t3-ani	exact	1715
+t3-ani	exact	1716
+t3-ani	exact	1717
+t3-ani	exact	1718
+t3-ani	exact	1719
+t3-ani	exact	1720
+t3-ani	exact	1721
+t3-ani	exact	1722
+t3-ani	exact	1723
+t3-ani	exact	1724
+t3-ani	exact	1725
+t3-ani	exact	1726
+t3-ani	exact	1727
+t3-ani	exact	1728
+t3-ani	exact	1729
+t3-ani	exact	1730
+t3-ani	exact	1731
+t3-ani	exact	1732
+t3-ani	exact	1733
+t3-ani	exact	1734
+t3-ani	exact	1735
+t3-ani	exact	1736
+t3-ani	exact	1737
+t3-ani	exact	1738
+t3-ani	exact	1739
+t3-ani	exact	1740
+t3-ani	exact	1741
+t3-ani	exact	1742
+t3-ani	exact	1743
+t3-ani	exact	1744
+t3-ani	exact	1745
+t3-ani	exact	1746
+t3-ani	exact	1747
+t3-ani	exact	1748
+t3-ani	exact	1749
+t3-ani	exact	1750
+t3-ani	exact	1751
+t3-ani	exact	1752
+t3-ani	exact	1753
+t3-ani	exact	1754
+t3-ani	exact	1755
+t3-ani	exact	1756
+t3-ani	exact	1757
+t3-ani	exact	1758
+t3-ani	exact	1759
+t3-ani	exact	1760
+t3-ani	exact	1761
+t3-ani	exact	1762
+t3-ani	exact	1763
+t3-ani	exact	1764
+t3-ani	exact	1765
+t3-ani	exact	1766
+t3-ani	exact	1767
+t3-ani	exact	1768
+t3-ani	exact	1769
+t3-ani	exact	1770
+t3-ani	exact	1771
+t3-ani	exact	1772
+t3-ani	exact	1773
+t3-ani	exact	1774
+t3-ani	exact	1775
+t3-ani	exact	1776
+t3-ani	exact	1777
+t3-ani	exact	1778
+t3-ani	exact	1779
+t3-ani	exact	1780
+t3-ani	exact	1781
+t3-ani	exact	1782
+t3-ani	exact	1783
+t3-ani	exact	1784
+t3-ani	exact	1785
+t3-ani	exact	1786
+t3-ani	exact	1787
+t3-ani	exact	1788
+t3-ani	exact	1789
+t3-ani	exact	1790
+t3-ani	exact	1791
+t3-ani	exact	1792
+t3-ani	exact	1793
+t3-ani	exact	1794
+t3-ani	exact	1795
+t3-ani	exact	1796
+t3-ani	exact	1797
+t3-ani	exact	1798
+t3-ani	exact	1799
+t3-ani	exact	1800
+t3-ani	exact	1801
+t3-ani	exact	1802
+t3-ani	exact	1803
+t3-ani	exact	1804
+t3-ani	exact	1805
+t3-ani	exact	1806
+t3-ani	exact	1807
+t3-ani	exact	1808
+t3-ani	exact	1809
+t3-ani	exact	1810
+t3-ani	exact	1811
+t3-ani	exact	1812
+t3-ani	exact	1813
+t3-ani	exact	1814
+t3-ani	exact	1815
+t3-ani	exact	1816
+t3-ani	exact	1817
+t3-ani	exact	1818
+t3-ani	exact	1819
+t3-ani	exact	1820
+t3-ani	exact	1821
+t3-ani	exact	1822
+t3-ani	exact	1823
+t3-ani	exact	1824
+t3-ani	exact	1825
+t3-ani	exact	1826
+t3-ani	exact	1827
+t3-ani	exact	1828
+t3-ani	exact	1829
+t3-ani	exact	1830
+t3-ani	exact	1831
+t3-ani	exact	1832
+t3-ani	exact	1833
+t3-ani	exact	1834
+t3-ani	exact	1835
+t3-ani	exact	1836
+t3-ani	exact	1837
+t3-ani	exact	1838
+t3-ani	exact	1839
+t3-ani	exact	1840
+t3-ani	exact	1841
+t3-ani	exact	1842
+t3-ani	exact	1843
+t3-ani	exact	1844
+t3-ani	exact	1845
+t3-ani	exact	1846
+t3-ani	exact	1847
+t3-ani	exact	1848
+t3-ani	exact	1849
+t3-ani	exact	1850
+t3-ani	exact	1851
+t3-ani	exact	1852
+t3-ani	exact	1853
+t3-ani	exact	1854
+t3-ani	exact	1855
+t3-ani	exact	1856
+t3-ani	exact	1857
+t3-ani	exact	1858
+t3-ani	exact	1859
+t3-ani	exact	1860
+t3-ani	exact	1861
+t3-ani	exact	1862
+t3-ani	exact	1863
+t3-ani	exact	1864
+t3-ani	exact	1865
+t3-ani	exact	1866
+t3-ani	exact	1867
+t3-ani	exact	1868
+t3-ani	exact	1869
+t3-ani	exact	1870
+t3-ani	exact	1871
+t3-ani	exact	1872
+t3-ani	exact	1873
+t3-ani	exact	1874
+t3-ani	exact	1875
+t3-ani	exact	1876
+t3-ani	exact	1877
+t3-ani	exact	1878
+t3-ani	exact	1879
+t3-ani	exact	1880
+t3-ani	exact	1881
+t3-ani	exact	1882
+t3-ani	exact	1883
+t3-ani	exact	1884
+t3-ani	exact	1885
+t3-ani	exact	1886
+t3-ani	exact	1887
+t3-ani	exact	1888
+t3-ani	exact	1889
+t3-ani	exact	1890
+t3-ani	exact	1891
+t3-ani	exact	1892
+t3-ani	exact	1893
+t3-ani	exact	1894
+t3-ani	exact	1895
+t3-ani	exact	1896
+t3-ani	exact	1897
+t3-ani	exact	1898
+t3-ani	exact	1899
+t3-ani	exact	1900
+t3-ani	exact	1901
+t3-ani	exact	1902
+t3-ani	exact	1903
+t3-ani	exact	1904
+t3-ani	exact	1905
+t3-ani	exact	1906
+t3-ani	exact	1907
+t3-ani	exact	1908
+t3-ani	exact	1909
+t3-ani	exact	1910
+t3-ani	exact	1911
+t3-ani	exact	1912
+t3-ani	exact	1913
+t3-ani	exact	1914
+t3-ani	exact	1915
+t3-ani	exact	1916
+t3-ani	exact	1917
+t3-ani	exact	1918
+t3-ani	exact	1919
+t3-ani	exact	1920
+t3-ani	exact	1921
+t3-ani	exact	1922
+t3-ani	exact	1923
+t3-ani	exact	1924
+t3-ani	exact	1925
+t3-ani	exact	1926
+t3-ani	exact	1927
+t3-ani	exact	1928
+t3-ani	exact	1929
+t3-ani	exact	1930
+t3-ani	exact	1931
+t3-ani	exact	1932
+t3-ani	exact	1933
+t3-ani	exact	1934
+t3-ani	exact	1935
+t3-ani	exact	1936
+t3-ani	exact	1937
+t3-ani	exact	1938
+t3-ani	exact	1939
+t3-ani	exact	1940
+t3-ani	exact	1941
+t3-ani	exact	1942
+t3-ani	exact	1943
+t3-ani	exact	1944
+t3-ani	exact	1945
+t3-ani	exact	1946
+t3-ani	exact	1947
+t3-ani	exact	1948
+t3-ani	exact	1949
+t3-ani	exact	1950
+t3-ani	exact	1951
+t3-ani	exact	1952
+t3-ani	exact	1953
+t3-ani	exact	1954
+t3-ani	exact	1955
+t3-ani	exact	1956
+t3-ani	exact	1957
+t3-ani	exact	1958
+t3-ani	exact	1959
+t3-ani	exact	1960
+t3-ani	exact	1961
+t3-ani	exact	1962
+t3-ani	exact	1963
+t3-ani	exact	1964
+t3-ani	exact	1965
+t3-ani	exact	1966
+t3-ani	exact	1967
+t3-ani	exact	1968
+t3-ani	exact	1969
+t3-ani	exact	1970
+t3-ani	exact	1971
+t3-ani	exact	1972
+t3-ani	exact	1973
+t3-ani	exact	1974
+t3-ani	exact	1975
+t3-ani	exact	1976
+t3-ani	exact	1977
+t3-ani	exact	1978
+t3-ani	exact	1979
+t3-ani	exact	1980
+t3-ani	exact	1981
+t3-ani	exact	1982
+t3-ani	exact	1983
+t3-ani	exact	1984
+t3-ani	exact	1985
+t3-ani	exact	1986
+t3-ani	exact	1987
+t3-ani	exact	1988
+t3-ani	exact	1989
+t3-ani	exact	1990
+t3-ani	exact	1991
+t3-ani	exact	1992
+t3-ani	exact	1993
+t3-ani	exact	1994
+t3-ani	exact	1995
+t3-ani	exact	1996
+t3-ani	exact	1997
+t3-ani	exact	1998
+t3-ani	exact	1999
+t3-ani	exact	2000
+t3-ani	exact	2001
+t3-ani	exact	2002
+t3-ani	exact	2003
+t3-ani	exact	2004
+t3-ani	exact	2005
+t3-ani	exact	2006
+t3-ani	exact	2007
+t3-ani	exact	2008
+t3-ani	exact	2009
+t3-ani	exact	2010
+t3-ani	exact	2011
+t3-ani	exact	2012
+t3-ani	exact	2013
+t3-ani	exact	2014
+t3-ani	exact	2015
+t3-ani	exact	2016
+t3-ani	exact	2017
+t3-ani	exact	2018
+t3-ani	exact	2019
+t3-ani	exact	2020
+t3-ani	exact	2021
+t3-ani	exact	2022
+t3-ani	exact	2023
+t3-ani	exact	2024
+t3-ani	exact	2025
+t3-ani	exact	2026
+t3-ani	exact	2027
+t3-ani	exact	2028
+t3-ani	exact	2029
+t3-ani	exact	2030

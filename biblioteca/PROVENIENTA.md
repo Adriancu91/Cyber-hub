@@ -1,0 +1,9 @@
+# Proveniența programelor și a fișierelor de reguli din `biblioteca/`
+
+| fișier | ce e | scris de | după ce |
+|---|---|---|---|
+| `potrivire/wikipedia_ro.tsv` | potrivirea „categorie → raft” pentru Wikipedia RO (B2) | sesiunea `biblioteca`, 24 dec 2026 | formatul din `echipa-25/e25-pachete/CATEGORII.md` §3; numele de categorii din tabelul public `category` al copiei `rowiki-20261201` |
+| `potrivire/test/ruleaza.sh`, `categorii.jsonl`, `arbore.tsv`, `asteptat.tsv` | proba potrivirii pe 12 articole inventate | sesiunea `biblioteca`, 24 dec 2026 | rulează programul `raft` al lui `e25-pachete` (neschimbat) |
+
+Programele folosite, neschimbate: `echipa-25/e25-pachete/pachet_kronos` (`categorii`, `raft`). Fără cod luat din alte proiecte.
+Martorii în Python (citirea tabelului `category`, tăierea probei la granița unui flux bz2) au rămas în afara hub-ului.
