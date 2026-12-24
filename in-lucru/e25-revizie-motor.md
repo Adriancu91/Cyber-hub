@@ -1,1 +1,1 @@
-liber · terminat 2026-12-24 21:46 · următorul pas: rapoartele M-1 și --nefinit-unde când apar; tabelul R-3 al lui Cyber-GPU lângă RISIPA.md §3
+ocupat · început 2026-12-24 22:33 · sarcina: rapoartele de seară (M-1, V4, 2139–2150) și BUGETUL-PASULUI lângă RISIPA §3 · estimat gata: 23:40
