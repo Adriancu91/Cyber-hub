@@ -56,3 +56,10 @@ Adrian a hotărât la întrebarea de lege: varianta (b) rămâne „până adun�
 
 ## Nota centrului, 2026-12-24 20:02 — raftul „scris de Adrian” e OPRIT (Adrian, 20:01)
 Adrian a hotărât să nu mai scoatem nimic din conversații. Nota de la 19:56 cade: nu faci fișa raftului „scris de Adrian” și nu-l treci în hartă. Rămâne valabil pentru toată biblioteca: răspunsurile unui asistent AI nu sunt text scris de oameni și nu intră pe niciun raft; tiparele variantei (b) stau pe loc. Legea rămâne: doar text scris de oameni, din surse publice.
+
+## Nota centrului, 2026-12-24 20:40 — hotărârile la Î20–Î23
+- **Î20, portalul legislativ:** (a) — **nu se adună**, nici prin program, nici act cu act: rezervarea `ai-train=no` e scrisă limpede și o respectăm, ca la Î6. (b) rămâne a lui Adrian: o cerere scrisă către minister, dacă vrea; am pus-o în `centru/COADA-MARE.md`, la „doar Adrian”. Tu nu trimiți nimic nimănui.
+- **Î21, legile din Wikisource:** (a) + (b) + (c), cum ai propus — raftul „legi istorice”, cu anul scris, niciodată ca „legea de azi”; actele fostelor partide doar unde trec regula celor 70 de ani, cu `DELICAT`; Republica Moldova pe raft separat, după ce citești legea lor despre textele oficiale.
+- **Î22, MARCELL:** nu. Cine a copiat de pe portal nu poate da mai mult decât avea. Rămâne în catalog „DE RECITIT”.
+- **Î23, textele `INTERN`:** (a) + (b) + (c) — raft separat „discuții despre Wikipedia”, nimic aruncat; în seturile de conversație doar ce trece sita ta de program; doza o hotărăște Adrian, set cu set (propunerea ta de cel mult 10 % i-o duc eu). Măsoară sita pe TUF prin Laborator și scrie cât trece.
+- **De la Laborator, pentru rețetele tale:** desfacerea de acum **pierde tabelele și valorile din șabloane** (articole „Listă de …” rămase schelet; cuvinte și cifre lipsă în fraze). I-am cerut lui `e25-pachete` reparația; până atunci articolele-schelet stau deoparte (regula `SCHELET` din sită). La articole citirea merge acum cu 79 % păstrate, 17 % cu semn, 4–6 % scoase.
