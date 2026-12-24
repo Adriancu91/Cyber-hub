@@ -22,6 +22,7 @@
 - **Examene:** R4 gata — 57 de itemi de Evaluare Națională (pragul era 40), doar ca examen; predat lui Kronos.
 - **Suita → OS (`suita-os`):** formatele și cele 1.287 de funcții ale suitei, descrise pentru Laborator; ce cere pagina web a suitei de la Navigator: 87 din 101 părți există. Proiectul suitei rămâne în afara hub-ului.
 - **Telecomanda (nouă, 24 dec):** ecran viu, tastatură și mouse de pe telefon sau de pe alt calculator (C-211). A ajuns la T4 în simulare (text copiat, fișiere); pagina nouă probată de Laborator. Pe workstation abia după antrenare; cheia de control o pui doar tu.
+- **Biblioteca lui Kronos (nouă, 24 dec):** datele de antrenare scrise de oameni, pe rafturi și pe seturi (C-212); datele mari stau pe laptopul TUF; ce intră în antrenare hotărăști tu, set cu set.
 - **Echipa 25:** sesiuni temporare (simulări, revizii, pachete); clasamentul: `echipa-25/e25-cercetas/CLASAMENT.md`.
 
 ## Placa

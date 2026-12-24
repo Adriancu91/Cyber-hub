@@ -15,6 +15,7 @@ Acest repo e centrul comun al proiectelor lui Adrian. Adrian e român și nu pro
 | `examene` | agentul Examene și date: examenele și sursele de date pentru etapele următoare ale lui Kronos (C-209) | cloud, fără placă; totul în hub, `examene/` |
 | `suita-os` | agentul Suita → OS: formatele, lista de funcții și cerințele paginii web a suitei, pentru OS și Navigator (C-209) | cloud; citește depozitul suitei, scrie doar în hub, `suita-os/` |
 | `telecomanda` | agentul Telecomanda: ecran viu, tastatură și mouse pentru OS, de pe telefon și de pe alt calculator (C-211) | cloud, fără placă; totul în hub, `telecomanda/` |
+| `biblioteca` | agentul Biblioteca lui Kronos: datele de antrenare scrise de oameni, pe rafturi și pe seturi (C-212) | cloud, fără placă; în hub, `biblioteca/`; datele mari pe laptopul TUF, aduse de Laborator |
 | `e25-*` | **Echipa 25**: sesiuni temporare (23–28 dec 2026, până luni la 20:00; Adrian, 24 dec 07:22), câte una pe sarcină; planul `echipa-25/PLAN.md` | cloud; scriu doar în hub, `echipa-25/<id>/` |
 | `suita-office` | suita office — **în afara hub-ului** (se conduce din chatul ei) | ThinkPad |
 
@@ -59,6 +60,8 @@ O regulă stă scrisă într-un singur loc. Când o decizie o schimbă, centrul 
 | `telecomanda/CLAUDE.md`, `telecomanda/PLAN.md`, notele centrului din `telecomanda/COADA.md` | regulile, planul și ordinea agentului Telecomanda (C-211) | centrul | — |
 | `telecomanda/` (restul) | protocolul, codorul, pagina, simulatorul, predările | agentul `telecomanda` | fișier ≤ 1 MB |
 | `echipa-25/REGULI.md`, `PLAN.md`, `SIMULARI-COMUN.md`, `<id>/SARCINA.md` | regulile, planul și sarcinile Echipei 25 | centrul | — |
+| `biblioteca/CLAUDE.md`, `biblioteca/PLAN.md`, notele centrului din `biblioteca/COADA.md` | regulile, planul și ordinea agentului Biblioteca (C-212) | centrul | — |
+| `biblioteca/` (restul) | catalogul, harta, fișele de verificare, rețetele, manifestele | agentul `biblioteca` | fișier ≤ 1 MB |
 | `echipa-25/<id>/` (restul), `stare/<id>.md`, `in-lucru/<id>.md`, `jurnal/<id>.md` | lucrul fiecărei sesiuni `e25-*` | sesiunea cu acel id | fișier ≤ 1 MB |
 | `idei/` | un fișier (sau un dosar, pentru o idee cu mai mulți pași) nou pe idee | oricine propune; doar Adrian aprobă | — |
 | `studiu/<data>_<subiect>/` | studiile și judecățile centrului (azi: `studiu/2026-12-23_programul-x10/`, direcția lui Adrian, și `PROBE-1.md`) | centrul | — |
