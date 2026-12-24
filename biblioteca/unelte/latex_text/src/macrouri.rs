@@ -104,6 +104,14 @@ fn argument(b: &[char], i: &mut usize) -> String {
     b[*i - 1..*i].iter().collect()
 }
 
+/// Se termină textul cu numele unei comenzi (`\nume`)?
+fn termina_in_comanda(x: &str) -> bool {
+    let v: Vec<char> = x.chars().collect();
+    let mut j = v.len();
+    while j > 0 && e_litera(v[j - 1]) { j -= 1; }
+    j < v.len() && j > 0 && v[j - 1] == '\\' && (j < 2 || v[j - 2] != '\\')
+}
+
 const MEDII_FORMULA: &[&str] = &["displaymath", "equation", "equation*", "align", "align*", "eqnarray", "eqnarray*", "math"];
 
 impl<'a> D<'a> {
@@ -152,11 +160,20 @@ impl<'a> D<'a> {
     fn desfa(&mut self, s: &str, mut formula: bool, adanc: u32) -> String {
         let b: Vec<char> = s.chars().collect();
         let mut o = String::with_capacity(s.len());
+        // unde s-a închis ultima formulă `$…$` (în `o`); o formulă care se deschide chiar acolo se lipește de ea,
+        // ca să nu iasă `$…$$…$` (care s-ar citi `$$`)
+        let mut capat: Option<usize> = None;
         let mut i = 0;
         while i < b.len() {
             let c = b[i];
             if c == '$' {
-                if i + 1 < b.len() && b[i + 1] == '$' { o.push_str("$$"); i += 2; } else { o.push('$'); i += 1; }
+                if i + 1 < b.len() && b[i + 1] == '$' { o.push_str("$$"); i += 2; capat = None; }
+                else if !formula && capat == Some(o.len()) {
+                    o.pop();
+                    i += 1;
+                    if termina_in_comanda(&o) && i < b.len() && e_litera(b[i]) { o.push(' '); }
+                }
+                else { o.push('$'); i += 1; if formula { capat = Some(o.len()); } }
                 formula = !formula;
                 continue;
             }
@@ -225,13 +242,23 @@ impl<'a> D<'a> {
                 'm' => {
                     let x = self.inlocuieste(mc, &args);
                     let x = self.desfa(&x, true, adanc + 1);
-                    if formula { o.push_str(&x); } else { o.push('$'); o.push_str(&x); o.push('$'); }
+                    if formula {
+                        o.push_str(&x);
+                        // `\neg` urmat de `A` nu trebuie să devină `\negA` (alt nume de comandă)
+                        if termina_in_comanda(&x) && k < b.len() && e_litera(b[k]) { o.push(' '); }
+                    } else {
+                        if capat == Some(o.len()) { o.pop(); } else { o.push('$'); }
+                        o.push_str(&x);
+                        o.push('$');
+                        capat = Some(o.len());
+                    }
                     self.n.desfacute += 1;
                 }
                 _ => {
                     let x = self.inlocuieste(mc, &args);
                     let x = self.desfa(&x, formula, adanc + 1);
                     o.push_str(&x);
+                    if termina_in_comanda(&x) && k < b.len() && e_litera(b[k]) { o.push(' '); }
                     self.n.desfacute += 1;
                 }
             }

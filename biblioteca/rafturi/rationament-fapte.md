@@ -66,6 +66,17 @@ anexa de soluții (chei scurte de răspuns, fără text) și fișa-rezumat (tabe
 octeții sursei (SOCOTIT), sub jumătate. **Proba:** 30 de paragrafe de cel puțin 25 de cuvinte, la întâmplare (sămânța
 20261227), din ieșirea programului. **Predicția:** cel puțin 25 / 30 curate; dacă iese sub 27, raftul nu e gata și scriu
 ce mai trebuie.
+**Rezultatul probei a doua (citită de mine, 30 de paragrafe, 02:12):** **21 / 30 curate** — predicția (cel puțin 25) **a
+căzut**. Cele 9 cu resturi: 7 din cauza mea, în R8 — după `\neg`, `\vee`, `\rightarrow` desfăcute, litera următoare se
+lipea de numele comenzii (`\veeB`, `\negAc`: alt nume, LaTeX stricat) și două formule puse alături dădeau `$…$$…$` (se
+citește ca `$$`); 2 din cauza listelor: textul de după o listă de premise se lipea de ultimul ei rând. Nimic din
+textul autorului (o singură greșeală a lui, „paraphrase it as.”, rămâne cum e). Celelalte 21: explicații limpezi,
+exerciții, formule în LaTeX corect; trimiterile la exemple („sentence 26”) au numărul bun.
+**Îndreptările (prin program, o singură dată):** R8 pune un spațiu între o comandă desfăcută și o literă care urmează și
+lipește formulele alăturate într-una; **R9** (nou, opțional): după o listă (`earg`, `ekey`, `itemize` …) textul începe
+paragraf nou. Verificarea pe cele 9: toate curate acum (0 comenzi lipite, 0 `$$` în afara celor 11 formule mari).
+**Predicția pentru proba a treia (scrisă la 02:20, înainte de rulare; sămânța 20261228, fără cele 30 de mai sus):**
+cel puțin 27 / 30 curate. Sub 27 → raftul rămâne „de lucru” și scriu ce lipsește.
 
 ## 3. Ce n-am putut citi sau ce aștept
 - ***forall x: Calgary*** (Open Logic Project, CC BY 4.0, pe site): `forallx.openlogicproject.org/robots.txt` și

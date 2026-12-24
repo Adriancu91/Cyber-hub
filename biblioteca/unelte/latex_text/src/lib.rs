@@ -11,6 +11,7 @@
 //!   ies, cu numărătoarea.
 //! - **R1b** secțiunile din [`sectiune_afara`] ies întregi; **R6** listele de locuri goale ([`lista_goala`]) ies;
 //! - **R5** un paragraf terminat în `:` urmat direct de un desen scos iese (trimite la ceva ce nu mai e);
+//! - **R9** (opțional) după o listă, textul care urmează începe paragraf nou;
 //! - **R8** (opțional) macrourile proprii ale cărții, după un tabel ([`macrouri`]); mediile ei în plus ies ca la R4;
 //! - **R4b** codul din `\texttt` / `\verb` rămâne literă cu literă; **R7** paragraful-șablon „Important concepts related to …” iese;
 //! Nimic nu se rescrie: textul autorului trece doar prin scoaterea marcajului (comenzi, acolade, spații).
@@ -93,7 +94,15 @@ pub struct Numaratori {
 pub struct Optiuni {
     pub macrouri: Vec<macrouri::Macro>,
     pub medii_afara: Vec<String>,
+    /// mediile-listă ale cărții, în plus față de [`LISTE`] (pentru R9)
+    pub liste: Vec<String>,
+    /// **R9** (opțional): după sfârșitul unei liste, textul care urmează începe un paragraf nou (altfel s-ar lipi de
+    /// ultimul element al listei).
+    pub paragraf_dupa_lista: bool,
 }
+
+/// Mediile-listă (pentru R9); cele ale unei cărți anume se dau în plus, prin `liste`.
+pub const LISTE: &[&str] = &["itemize", "enumerate", "description"];
 
 #[derive(Clone, Debug, PartialEq)]
 pub struct Capitol {
@@ -233,7 +242,7 @@ const MARCA_NOTA: char = '\u{4}';
 const MARCA_NOTA_SF: char = '\u{5}';
 
 /// Trece textul (fără comentarii) prin regulile R0, R4 și scoaterea marcajului; capitolele rămân ca mărci.
-fn desface(s: &str, n: &mut Numaratori, extra: &[String]) -> String {
+fn desface(s: &str, n: &mut Numaratori, extra: &[String], liste: Option<&[String]>) -> String {
     let mut r = Cititor { b: s.chars().collect(), i: 0 };
     let mut o = String::new();
     while r.i < r.b.len() {
@@ -247,7 +256,13 @@ fn desface(s: &str, n: &mut Numaratori, extra: &[String]) -> String {
                         if MEDII_AFARA.contains(&m.as_str()) || extra.iter().any(|x| x == &m) { r.sari_mediu(&m); n.medii_r4 += 1; o.push_str("\n\n"); o.push(MARCA_DESEN); o.push_str("\n\n"); }
                         else { r.sari_rand_gol(); }
                     }
-                    "end" => { let _ = r.grup(); r.sari_rand_gol(); }
+                    "end" => {
+                        let m = r.grup().unwrap_or_default();
+                        r.sari_rand_gol();
+                        if let Some(l) = liste {
+                            if LISTE.contains(&m.as_str()) || l.iter().any(|x| x == &m) { o.push_str("\n\n"); }
+                        }
+                    }
                     "chapter" | "chapter*" => {
                         let t = r.grup().unwrap_or_default();
                         o.push(MARCA_CAPITOL); o.push_str(&simplu(&t)); o.push(MARCA_SFARSIT);
@@ -333,7 +348,7 @@ fn cod_literal(t: &str) -> String {
 /// Un titlu sau un argument scurt: marcajul scos, spațiile strânse, fără rânduri noi.
 fn simplu(t: &str) -> String {
     let mut n = Numaratori::default();
-    let d = desface(t, &mut n, &[]);
+    let d = desface(t, &mut n, &[], None);
     let v: Vec<&str> = d.split_whitespace().collect();
     v.join(" ")
 }
@@ -391,7 +406,7 @@ pub fn scoate_cu(latex: &str, opt: &Optiuni) -> Modul {
         n.exemple_r8 = nm.exemple;
         n.trimiteri_r8 = nm.trimiteri_rezolvate;
     }
-    let d = desface(&t, &mut n, &opt.medii_afara);
+    let d = desface(&t, &mut n, &opt.medii_afara, if opt.paragraf_dupa_lista { Some(&opt.liste) } else { None });
     let mut capitole = Vec::new();
     let are_capitole = d.contains(MARCA_CAPITOL);
     let mut rest = d.as_str();
