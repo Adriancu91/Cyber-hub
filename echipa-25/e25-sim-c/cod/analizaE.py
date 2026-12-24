@@ -31,3 +31,28 @@ for s in (1, 2):
     c2 = d <= 2 * z
     print(f"PLD-s{s}: ajunge la tinta la {'k=%d/20' % ajunge[0] if ajunge else 'niciodata'} -> (1) {'DA' if c1 else 'NU'}; "
           f"la T PLD - B0 = {d:+.4f} -> (2) {'DA' if c2 else 'NU'}; PRAGUL: {'TRECE' if c1 and c2 else 'NU TRECE'}")
+
+# --- în plus, nu intră în prag: viteza mașinii a variat de la un braț la altul (alt ceas pe aceeași mașină),
+# deci compar și la același CALCUL (strat-pași = pași × straturi calculate), care nu depinde de viteza mașinii.
+import bisect
+def curba(v):
+    return [(e["pas"] * (e["straturi_calculate_medie"] if e["pas"] else 0), e["bpb_proba"]) for e in v["istoric"]]
+def la(c, x):
+    xs = [a for a, _ in c]
+    k = bisect.bisect_left(xs, x)
+    if k == 0 or k >= len(c):
+        return None
+    (x0, y0), (x1, y1) = c[k - 1], c[k]
+    return y0 + (y1 - y0) * (x - x0) / (x1 - x0)
+print("\nviteza (s pe pas, media pe brat):", {f"{k[0]}-s{k[1]}": round(v["buget_sec"] / v["pasi"], 3) for k, v in r.items() if v and v["gata"]})
+for s in (1, 2):
+    p = r[("PLD", s)]
+    if not (p and p["gata"]):
+        continue
+    cp = curba(p)
+    for x in [c for c, _ in cp[4::4]]:
+        vb = [la(curba(b), x) for b in (b1, b2)]
+        vp = la(cp, x) if x < cp[-1][0] else cp[-1][1]
+        if None in vb or vp is None:
+            continue
+        print(f"  la {x / 1000:.1f} mii strat-pasi: B0 {sum(vb) / 2:.4f} (s1 {vb[0]:.4f}, s2 {vb[1]:.4f}), PLD-s{s} {vp:.4f}")
