@@ -694,3 +694,21 @@ din uneltele obișnuite ale sistemului (`bzip2` 1.0.8, `xml.etree` din Python 3.
 - Pe cele 9.271 de articole prevăzute au ieșit **doar 2** cazuri cu rezultat (prezisesem 20–60 ✗). Ca proba să aibă ce prinde am
   mărit intrarea (nu pragul): încă 100 MB din aceeași arhivă publică → 65.875 de articole, 30 cu rezultat (24 „film”, 6 „cunoscut”).
 - **Identic din prima** pe toate cele 180 de cazuri (prezisesem 0–1 reparații).
+
+## Runda a paisprezecea (nota centrului 24 dec 14:40)
+- **(1) `aduna_pachet`** — scrisă ÎNAINTE de cod și de probe, 24 dec 15:12. Unealta: `aduna_pachet <vechi> <nou> <iesire>
+  [--minute M] [--forma LxE]`. Regula: `SHA256SUMS` din dosarul nou hotărăște ce intră; un fișier listat se ia din dosarul nou
+  dacă e acolo, altfel din cel vechi; `SHA256SUMS`, `reteta.json` și `start_f32.kgr` trebuie să vină din cel nou (altfel s-ar
+  lua pe tăcute startul vechi de 12 × 768); toate verificările lui `verifica_noapte` se fac **înainte** de a scrie ceva, pe
+  dosarul „închipuit”; ieșirea e un dosar nou sau gol, fișierele scrise cu `create_new`, recitite și comparate, iar la capăt
+  dosarul scris trece încă o dată prin `verifica_noapte`. **Prag:** pe perechile bune, cele 6 fișiere ale ieșirii identice la
+  octet cu sursele lor (`cmp`) și cod 0; pe fiecare pereche stricată cod 1, refuzul așteptat și **nimic scris** (ieșirea nu
+  există după refuz, iar dosarele vechi / nou au aceleași sume ca înainte). Ce cred: 10–14 perechi stricate, toate prinse
+  după 1–2 reparații (cel mai probabil la mesaje sau la ieșirea care există deja și e goală).
+
+### Rezultatul (1) `aduna_pachet`, scris după probă, 24 dec 15:28
+- **16 perechi stricate** (prezisesem 10–14), toate refuzate cu rândul așteptat, cod 1, **nimic scris** (ieșirea nu există după refuz,
+  dosarele vechi / nou cu aceleași sume) — **din prima, fără nicio reparație** (prezisesem 1–2). 3 perechi bune (ieșire nouă,
+  ieșire goală, sume cu „ *” + `FORMAT.md` dat și de Kronos): cele 6 fișiere identice la octet cu pachetul întreg, cod 0.
+- Găsit la o încercare de mână, nu de probe: același dosar dat și ca vechi, și ca nou ajungea la refuz doar prin lipsa startului;
+  acum e un refuz al lui („sunt același dosar”), cu probă.

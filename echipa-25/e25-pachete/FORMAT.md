@@ -785,3 +785,23 @@ tabele refăcute în Rust cu același generator (`Random(1411)`); funcția Krono
 - **Proba** (`tests/personaj.rs`, `proba/valori_personaj.py`): 180 de cazuri din 65.875 de articole Wikipedia RO (cele 111 fluxuri
   ale măsurii + următorii 100 MB ai arhivei din 1 dec 2026), textul tăiat la 2.000 de litere: toate cele 30 cu rezultat
   (24 „film”, 6 „cunoscut”) și 150 fără, identice cu unealta; cu `tip_subiect` „ce”, toate None.
+
+## 37. Pachetul unei nopți din două dosare: `aduna_pachet` (runda a paisprezecea; `pachet_kronos::aduna`)
+`cargo run --release --bin aduna_pachet -- <dosar_vechi> <dosar_nou> <iesire> [--minute 304] [--forma 16x768]` (forma
+implicită: 16 × 768, a brațului B). Pentru S232: vechiul = `S230_A2_v1_t304`, noul = cele 3 fișiere ale lui Kronos.
+- **Ce intră:** exact fișierele din `SHA256SUMS` al dosarului **nou**, plus el însuși. Un fișier se ia din dosarul nou dacă e
+  acolo, altfel din cel vechi. Dosarul nou trebuie să aibă `SHA256SUMS`, `reteta.json`, `start_f32.kgr` (altfel s-ar lua pe
+  tăcute rețeta / startul vechi), nu are subdosare și nu are fișiere nelistate. Fișierele vechi care nu intră rămân neatinse.
+- **Sumele:** fiecare fișier ales are suma cerută de `SHA256SUMS` cel nou; pentru cele luate din dosarul vechi, și suma din
+  `SHA256SUMS` al dosarului vechi (dacă le listează) — altfel „dosarul vechi e stricat”.
+- **Ordinea:** (1) planul, (2) toate verificările lui `verifica_noapte` (§34) pe pachetul „închipuit”, citit din cele două
+  dosare, (3) abia apoi copia: ieșirea e un dosar nou sau gol, care nu e (și nu stă în) dosarele de intrare; fiecare fișier
+  se scrie ca `<nume>.incomplet` cu `create_new`, se recitește, i se compară suma și primește numele adevărat (fără să scrie
+  peste ceva); (4) dosarul scris e judecat încă o dată de pe disc și comparat fișier cu fișier cu planul. Cod 0 = BUN, 1 = REFUZAT.
+  La un refuz în (1) sau (2) nu se scrie nimic; nimic nu se șterge niciodată.
+- **Probe** (`tests/aduna.rs`): vechiul = pachetul bun al lui §34 (2 × 32), „B” = același cu rețeta pe 3 × 32 și start de
+  forma aceea, noul = cele 3 fișiere ale lui B. 3 perechi bune → cele 6 fișiere identice la octet cu pachetul întreg al lui B
+  (și trec `verifica_noapte`); a doua rulare în aceeași ieșire e refuzată. 16 perechi stricate (noul fără start / rețetă /
+  sume, `SHA256SUMS` doar cu fișierele lui Kronos, ferestre vechi altele / stricate, vechiul fără `index.json`, `Thumbs.db` în
+  plus, subdosar, start nou stricat, rețeta veche lângă startul nou, forma implicită 16 × 768, ieșire nevidă, ieșire în dosarul
+  vechi, același dosar dat de două ori, rând stricat în sume): refuzate cu rândul așteptat, cod 1, intrările și ieșirea neschimbate.

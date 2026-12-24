@@ -38,6 +38,7 @@
 extern crate alloc;
 
 pub mod a2;
+pub mod aduna;
 pub mod amestec;
 pub mod blake2b;
 pub mod bpe;
