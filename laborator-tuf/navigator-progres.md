@@ -23,7 +23,7 @@ Navigator: [██████░░░░░░░░░░░░░░] 32,0 %
 
 WPT la commit-ul 77889c948cfa; testele care cer JavaScript, SVG, canvas, iframe contează ca picate.
 
-Mersul barei: 7 dec 23,9 % → 8 dec 32,0 %. (23 dec, P6-TUF-125 pe `wip/tuf-nav-retea`: patru rânduri noi la „Rețea / TLS / HTTP”, cu testul lor — grupa trece de la 4 / 11 la 8 / 11 la următoarea măsurătoare.) Tot câștigul e la CSS (19,1 % → 55,6 %): WPT așezare 3279 → 9055, flex / grid 731 → 2020, animații 106 → 528. Loturile 93–131 sunt în `docs/plans/P6-TUF-93.md` din repo-ul OS.
+Mersul barei: 7 dec 23,9 % → 8 dec 32,0 %. (23 dec, P6-TUF-125 pe `wip/tuf-nav-retea`: patru rânduri noi la „Rețea / TLS / HTTP”, cu testul lor — grupa trece de la 4 / 11 la 8 / 11 la următoarea măsurătoare. 24 dec, P6-TUF-129 pe `wip/tuf-nav-cauta` (`c2d127a`): istoricul întreg, căutarea în pagină și zoomul, cu testul QEMU `navigator-cauta` — „Interfață” trece de la 8 / 12 la 11 / 12 la următoarea măsurătoare; rămâne imprimarea.) Tot câștigul e la CSS (19,1 % → 55,6 %): WPT așezare 3279 → 9055, flex / grid 731 → 2020, animații 106 → 528. Loturile 93–131 sunt în `docs/plans/P6-TUF-93.md` din repo-ul OS.
 
 ## Regulile (fixate o dată, 7 dec 2026)
 - **Grupele și ponderile** (total 100): HTML (parserul) 8, CSS: așezare, flex / grid, animații 22, JavaScript (ECMAScript) 22, DOM / API-uri web: fetch, stocare, cookie-uri, WebSocket, workers 12, Media: imagini, audio, video 6, SVG / canvas 6, Rețea / TLS / HTTP 7, Securitate: izolare, same-origin, CSP 8, Interfață: file, istoric, descărcări, căutare, zoom, imprimare 6, Accesibilitate, extensii / adblock, unelte de dezvoltator 3.
