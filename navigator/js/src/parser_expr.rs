@@ -744,25 +744,26 @@ impl Parser {
 
     fn primary(&mut self) -> R<Expr> {
         let pos = self.tok.start;
-        let tok = self.tok.tok.clone();
-        match tok {
-            Tok::Num { value, legacy } => {
+        match &self.tok.tok {
+            &Tok::Num { value, legacy } => {
                 if legacy && self.f.strict {
                     return self.err("legacy octal literal in strict mode");
                 }
                 self.advance()?;
                 Ok(Expr::Num(value))
             }
-            Tok::BigInt(s) => {
-                self.advance()?;
-                Ok(Expr::BigInt(s))
-            }
-            Tok::Str { value, legacy_escape } => {
+            Tok::BigInt(_) => match self.advance()?.tok {
+                Tok::BigInt(s) => Ok(Expr::BigInt(s)),
+                _ => self.err_at("unexpected token", pos),
+            },
+            &Tok::Str { legacy_escape, .. } => {
                 if legacy_escape && self.f.strict {
                     return self.err("octal escape in strict mode");
                 }
-                self.advance()?;
-                Ok(Expr::Str(value))
+                match self.advance()?.tok {
+                    Tok::Str { value, .. } => Ok(Expr::Str(value)),
+                    _ => self.err_at("unexpected token", pos),
+                }
             }
             Tok::Template { .. } => Ok(Expr::Template(Box::new(self.template(false)?))),
             Tok::P("/") | Tok::P("/=") => {
@@ -786,8 +787,9 @@ impl Parser {
             Tok::P("[") => self.array_literal(),
             Tok::P("{") => self.object_literal(),
             Tok::Ident { name, escaped } => {
-                if !escaped {
-                    match name.as_str() {
+                let name = if *escaped { "" } else { primary_word(name) };
+                {
+                    match name {
                         "this" => {
                             self.advance()?;
                             return Ok(Expr::This);
@@ -848,8 +850,7 @@ impl Parser {
                         _ => {}
                     }
                 }
-                self.check_ident(&name, false, pos)?;
-                self.advance()?;
+                let name = self.checked_ident(false)?;
                 if self.is("=>") && !self.tok.nl_before {
                     // `x => ...`
                     if self.f.strict && (name == "eval" || name == "arguments") {
@@ -1121,30 +1122,29 @@ impl Parser {
     }
 
     pub(crate) fn property_key(&mut self) -> R<PropKey> {
-        let tok = self.tok.tok.clone();
-        Ok(match tok {
-            Tok::Ident { name, .. } => {
-                self.advance()?;
-                PropKey::Ident(name)
-            }
-            Tok::Str { value, legacy_escape } => {
+        let pos = self.tok.start;
+        Ok(match &self.tok.tok {
+            Tok::Ident { .. } => PropKey::Ident(self.ident_name()?),
+            &Tok::Str { legacy_escape, .. } => {
                 if legacy_escape && self.f.strict {
                     return self.err("octal escape in strict mode");
                 }
-                self.advance()?;
-                PropKey::Str(value)
+                match self.advance()?.tok {
+                    Tok::Str { value, .. } => PropKey::Str(value),
+                    _ => return self.err_at("expected property name", pos),
+                }
             }
-            Tok::Num { value, legacy } => {
+            &Tok::Num { value, legacy } => {
                 if legacy && self.f.strict {
                     return self.err("legacy octal literal in strict mode");
                 }
                 self.advance()?;
                 PropKey::Num(value)
             }
-            Tok::BigInt(s) => {
-                self.advance()?;
-                PropKey::BigInt(s)
-            }
+            Tok::BigInt(_) => match self.advance()?.tok {
+                Tok::BigInt(s) => PropKey::BigInt(s),
+                _ => return self.err_at("expected property name", pos),
+            },
             Tok::P("[") => {
                 self.advance()?;
                 let saved = core::mem::replace(&mut self.cover_depth, 0);
@@ -1300,4 +1300,10 @@ fn call_place(callee: &Expr, start: usize) -> u32 {
         Expr::Member { pos, .. } => *pos,
         _ => start as u32,
     }
+}
+
+/// The words `primary` treats apart, as static text ("" for any other word).
+fn primary_word(name: &str) -> &'static str {
+    const WORDS: [&str; 8] = ["this", "null", "true", "false", "function", "class", "async", "let"];
+    WORDS.iter().copied().find(|w| *w == name).unwrap_or("")
 }

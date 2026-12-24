@@ -1305,10 +1305,10 @@ impl Compiler {
         (f.consts.len() - 1) as u32
     }
 
-    fn name(&mut self, s: &str) -> u32 {
-        // One string per name in the whole compilation: equal names are then mostly the same pointer.
+    /// One string per name in the whole compilation: equal names are then mostly the same pointer.
+    fn shared(&mut self, s: &str) -> JsStr {
         let h = crate::hashindex::name_hash(s);
-        let x = match self.strings.1.find(h, |i| self.strings.0.get(i).is_some_and(|x| x.0 == s)).and_then(|i| self.strings.0.get(i)) {
+        match self.strings.1.find(h, |i| self.strings.0.get(i).is_some_and(|x| x.0 == s)).and_then(|i| self.strings.0.get(i)) {
             Some(x) => x.1.clone(),
             None => {
                 let x = JsStr::from_str(s);
@@ -1317,7 +1317,11 @@ impl Compiler {
                 self.strings.0.push((s.into(), x.clone()));
                 x
             }
-        };
+        }
+    }
+
+    fn name(&mut self, s: &str) -> u32 {
+        let x = self.shared(s);
         let f = self.f();
         let h = x.hash();
         if let Some(i) = f.names_at.find(h, |i| matches!(f.consts.get(i), Some(Value::Str(y)) if y.ptr_eq(&x))) {
@@ -1341,13 +1345,13 @@ impl Compiler {
     }
 
     fn pop_scope(&mut self) {
+        let Some(s) = self.f().scopes.pop() else { return };
+        let names = s.bindings.iter().map(|b| (self.shared(&b.name), b.kind, b.slot)).collect();
         let f = self.f();
-        if let Some(s) = f.scopes.pop() {
-            f.popped_info = s.info;
-            if let Some(info) = f.infos.get_mut(s.info as usize) {
-                info.nslots = s.next_slot;
-                info.names = s.bindings.iter().map(|b| (str16(&b.name), b.kind, b.slot)).collect();
-            }
+        f.popped_info = s.info;
+        if let Some(info) = f.infos.get_mut(s.info as usize) {
+            info.nslots = s.next_slot;
+            info.names = names;
         }
     }
 
@@ -1788,7 +1792,7 @@ impl Compiler {
         }
         Ok(Rc::new(FuncTemplate {
             code: RefCell::new(Some(code)),
-            name: str16(&name),
+            name: self.shared(&name),
             length: fn_length(func),
             kind: func.kind,
             is_async: func.is_async,

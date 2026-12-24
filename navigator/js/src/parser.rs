@@ -157,6 +157,15 @@ pub(crate) const RESERVED: [&str; 37] = [
 pub(crate) const STRICT_RESERVED: [&str; 9] =
     ["implements", "interface", "let", "package", "private", "protected", "public", "static", "yield"];
 
+/// The words the statement parser dispatches on, as static text ("" for any other word): no copy of the name.
+fn word(name: &str) -> &'static str {
+    const WORDS: [&str; 22] = [
+        "function", "class", "const", "let", "async", "using", "await", "import", "var", "if", "for", "while", "do",
+        "continue", "break", "return", "with", "switch", "throw", "try", "debugger", "export",
+    ];
+    WORDS.iter().copied().find(|w| *w == name).unwrap_or("")
+}
+
 pub fn parse_program(source: impl Into<Source>, module: bool, max_depth: u32) -> R<Program> {
     let mut p = Parser::new(source, module, max_depth)?;
     p.f.module = module;
@@ -408,23 +417,34 @@ impl Parser {
 
     /// Reads a BindingIdentifier.
     pub(crate) fn binding_ident(&mut self) -> R<String> {
-        let pos = self.tok.start;
-        match &self.tok.tok {
-            Tok::Ident { name, .. } => {
-                let name = name.clone();
-                self.check_ident(&name, true, pos)?;
-                self.advance()?;
-                Ok(name)
-            }
-            _ => self.err("expected identifier"),
+        if !matches!(self.tok.tok, Tok::Ident { .. }) {
+            return self.err("expected identifier");
         }
+        self.checked_ident(true)
+    }
+
+    /// The current token, an identifier, checked as an identifier reference / binding and consumed; its name is
+    /// moved out, not copied.
+    pub(crate) fn checked_ident(&mut self, binding: bool) -> R<String> {
+        let pos = self.tok.start;
+        let Tok::Ident { name, .. } = &mut self.tok.tok else { return self.err("expected identifier") };
+        let name = core::mem::take(name);
+        if self.check_ident(&name, binding, pos).is_err() {
+            // The error message may quote the token: put the name back first, then report it the same way.
+            if let Tok::Ident { name: n, .. } = &mut self.tok.tok {
+                *n = name.clone();
+            }
+            self.check_ident(&name, binding, pos)?;
+        }
+        self.advance()?;
+        Ok(name)
     }
 
     /// Reads an IdentifierName (any word, reserved or not) — after `.`, in property keys, in module names.
     pub(crate) fn ident_name(&mut self) -> R<String> {
-        match &self.tok.tok {
+        match &mut self.tok.tok {
             Tok::Ident { name, .. } => {
-                let n = name.clone();
+                let n = core::mem::take(name);
                 self.advance()?;
                 Ok(n)
             }
@@ -511,12 +531,12 @@ impl Parser {
 
     pub(crate) fn declare_pattern(&mut self, p: &Pattern, kind: DeclKind, pos: usize) -> R<()> {
         let mut names = Vec::new();
-        bound_names(p, &mut names);
+        bound_names_ref(p, &mut names);
         for n in names {
             if kind == DeclKind::Lexical && n == "let" {
                 return self.err_at("'let' cannot be a lexically bound name", pos);
             }
-            self.declare(&n, kind, pos)?;
+            self.declare(n, kind, pos)?;
         }
         Ok(())
     }
@@ -607,8 +627,8 @@ impl Parser {
 
     fn statement_list_item_inner(&mut self) -> R<Stmt> {
         if let Tok::Ident { name, escaped: false } = &self.tok.tok {
-            let name = name.clone();
-            match name.as_str() {
+            let name = word(name);
+            match name {
                 "function" => return self.function_declaration(false, false),
                 "class" => return self.class_declaration(false),
                 "const" => return self.lexical_declaration(VarKind::Const),
@@ -813,8 +833,8 @@ impl Parser {
                 return Ok(Stmt::Empty);
             }
             Tok::Ident { name, escaped: false } => {
-                let name = name.clone();
-                match name.as_str() {
+                let name = word(name);
+                match name {
                     "var" => {
                         self.advance()?;
                         let decls = self.var_declarations(VarKind::Var, false)?;
@@ -939,10 +959,12 @@ impl Parser {
             _ => {}
         }
         // Labelled statement?
-        if let Tok::Ident { name, .. } = &self.tok.tok {
-            let name = name.clone();
-            let next = self.peek()?;
-            if matches!(next.tok, Tok::P(":")) && !RESERVED.contains(&name.as_str()) || matches!(next.tok, Tok::P(":")) && name == "await" {
+        if matches!(self.tok.tok, Tok::Ident { .. }) && matches!(self.peek()?.tok, Tok::P(":")) {
+            let name = match &self.tok.tok {
+                Tok::Ident { name, .. } if !RESERVED.contains(&name.as_str()) || name == "await" => name.clone(),
+                _ => String::new(),
+            };
+            if !name.is_empty() {
                 let pos = self.tok.start;
                 self.check_label(&name, pos)?;
                 if self.labels.iter().any(|(n, _)| *n == name) {
@@ -1271,7 +1293,7 @@ impl Parser {
                     let pos = self.tok.start;
                     let p = self.binding_target()?;
                     let mut names = Vec::new();
-                    bound_names(&p, &mut names);
+                    bound_names_ref(&p, &mut names);
                     for (i, n) in names.iter().enumerate() {
                         if names[..i].contains(n) {
                             return self.err_at("duplicate catch parameter name", pos);
@@ -1424,16 +1446,16 @@ impl Parser {
     pub(crate) fn check_params(&self, params: &[Param], rest: &Option<Pattern>, unique: bool, strict: bool, pos: usize) -> R<()> {
         let mut names = Vec::new();
         for p in params {
-            bound_names(&p.pattern, &mut names);
+            bound_names_ref(&p.pattern, &mut names);
         }
         if let Some(r) = rest {
-            bound_names(r, &mut names);
+            bound_names_ref(r, &mut names);
         }
-        for (i, n) in names.iter().enumerate() {
-            if strict && (n == "eval" || n == "arguments" || STRICT_RESERVED.contains(&n.as_str())) {
+        for (i, &n) in names.iter().enumerate() {
+            if strict && (n == "eval" || n == "arguments" || STRICT_RESERVED.contains(&n)) {
                 return self.err_at("invalid parameter name in strict mode", pos);
             }
-            if unique && names[..i].contains(n) {
+            if unique && names[..i].contains(&n) {
                 return self.err_at("duplicate parameter name", pos);
             }
         }
@@ -2076,6 +2098,30 @@ impl Parser {
 }
 
 /// BoundNames of a pattern.
+/// The same, borrowed (no copies of the names).
+pub(crate) fn bound_names_ref<'a>(p: &'a Pattern, out: &mut Vec<&'a str>) {
+    match p {
+        Pattern::Ident(n) => out.push(n),
+        Pattern::Expr(_) => {}
+        Pattern::Object { props, rest } => {
+            for (_, t, _) in props {
+                bound_names_ref(t, out);
+            }
+            if let Some(r) = rest {
+                bound_names_ref(r, out);
+            }
+        }
+        Pattern::Array { elems, rest } => {
+            for (t, _) in elems.iter().flatten() {
+                bound_names_ref(t, out);
+            }
+            if let Some(r) = rest {
+                bound_names_ref(r, out);
+            }
+        }
+    }
+}
+
 pub(crate) fn bound_names(p: &Pattern, out: &mut Vec<String>) {
     match p {
         Pattern::Ident(n) => out.push(n.clone()),
