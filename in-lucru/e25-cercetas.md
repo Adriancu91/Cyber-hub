@@ -1,1 +1,1 @@
-ocupat · început 2026-12-24 14:15 · reînnoit 2026-12-24 22:40 · sarcina: fișa M + proba D3 · ultimul: f1s3 bucată · estimat gata: 22:00
+liber · terminat 2026-12-24 22:43 · următorul pas: runda a șasea (3) — brațul (c), semințele 3 și 4, informativ

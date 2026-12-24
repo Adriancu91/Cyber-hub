@@ -35,3 +35,6 @@ O rulare care n-o trece se raportează și nu intră în verdict fără să spun
 
 ## Ce a ieșit
 (se scrie după cifre, sub această linie; predicția de mai sus rămâne neschimbată)
+- 2026-12-24 22:45. Verificarea reluării: 4,0081 / 1,7235, ca la D și D2. Paza trece la toate cele 9 rulări.
+- k = 1: 4,21 % (prezis 10 %, 6–16 %) — greșit, sub (a). k = 2: 20,12 % (prezis 22 %) — da. k = 3: 41,74 % (prezis 29 %, 15–45 %) — în interval.
+- Verdict: **ajung 3 formulări, „sigur”** (G(3) = 105 % din G(5); prezis k = 3 cu ~45 %, „sigur” cu ~25 %). Cifrele în `REZULTAT.md`.

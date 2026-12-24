@@ -1,0 +1,28 @@
+k1 s1: memoria 98.8 %  nevăzuți 3.43 %  văzuți 99.4 %  paza da  treceri 124  54.7 min
+k1 s2: memoria 99.4 %  nevăzuți 5.88 %  văzuți 99.3 %  paza da  treceri 124  56.9 min
+k1 s3: memoria 99.3 %  nevăzuți 3.33 %  văzuți 99.5 %  paza da  treceri 124  47.0 min
+k2 s1: memoria 99.7 %  nevăzuți 24.20 %  văzuți 99.5 %  paza da  treceri 62  55.0 min
+k2 s2: memoria 99.1 %  nevăzuți 24.85 %  văzuți 99.3 %  paza da  treceri 62  61.6 min
+k2 s3: memoria 98.9 %  nevăzuți 11.32 %  văzuți 98.9 %  paza da  treceri 62  56.9 min
+k3 s1: memoria 99.5 %  nevăzuți 24.18 %  văzuți 99.5 %  paza da  treceri 42  58.1 min
+k3 s2: memoria 99.8 %  nevăzuți 51.70 %  văzuți 99.4 %  paza da  treceri 42  55.1 min
+k3 s3: memoria 99.9 %  nevăzuți 49.33 %  văzuți 99.4 %  paza da  treceri 42  50.6 min
+k5 s1: memoria 99.9 %  nevăzuți 32.15 %  văzuți 99.4 %  paza da  treceri 25  45.2 min
+k5 s2: memoria 99.9 %  nevăzuți 61.20 %  văzuți 99.6 %  paza da  treceri 25  48.2 min
+k5 s3: memoria 99.6 %  nevăzuți 16.52 %  văzuți 99.2 %  paza da  treceri 25  39.5 min
+k5 s4: memoria 100.0 %  nevăzuți 57.38 %  văzuți 99.6 %  paza da  treceri 25  36.6 min
+k5 s5: memoria 99.9 %  nevăzuți 40.42 %  văzuți 99.4 %  paza da  treceri 25  38.9 min
+k5 s6: memoria 100.0 %  nevăzuți 31.32 %  văzuți 99.5 %  paza da  treceri 25  48.5 min
+
+k = 1: media 4.21 %  (cea mai slabă 3.33, cea mai bună 5.88, 3 semințe)
+k = 2: media 20.12 %  (cea mai slabă 11.32, cea mai bună 24.85, 3 semințe)
+k = 3: media 41.74 %  (cea mai slabă 24.18, cea mai bună 51.70, 3 semințe)
+k = 5: media 39.83 %  (cea mai slabă 16.52, cea mai bună 61.20, 6 semințe)
+k = 5 doar pe semințele 1–3: media 36.62 %
+reper (a), 6 semințe: media 7.70 %
+
+baza: k = 1, media 4.21 %; G(5) = 35.62 puncte; 0,75 × G(5) = 26.71
+valabil (cea mai slabă la 5 = 16.52 > cea mai bună la bază = 5.88): True
+G(2) = 15.91 puncte = 45 % din G(5); trece 0,75: False; cea mai slabă la 2 peste bază: True
+G(3) = 37.52 puncte = 105 % din G(5); trece 0,75: True; cea mai slabă la 3 peste bază: True
+VERDICT: ajung 3 formulări (sigur)
