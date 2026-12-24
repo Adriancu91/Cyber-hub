@@ -1477,6 +1477,13 @@ function anyOrder(name, parts, many = 1, first = 0) {
 const isX = (p) => /^(?:left|right|x-start|x-end)$/i.test(p), isY = (p) => /^(?:top|bottom|y-start|y-end)$/i.test(p), isMiddle = (p) => /^center$/i.test(p);
 const isPlace = (p) => isX(p) || isY(p) || isMiddle(p) || ['len', 'pct', 'math'].includes(cssPart(p)[0]) || cssPart(p)[1] === '0';
 /** One to four parts of a position → [x, y], or null. */
+/** A position written so that it reads back the same: an offset from an edge on one axis wants one on the other too. */
+function placePair(x, y) {
+  const edged = (t) => /^(?:left|right|top|bottom|x-start|x-end|y-start|y-end)\s/i.test(t), bare = (t) => !edged(t) && /^[-+.\d]|^calc\(/i.test(t);
+  if (edged(x) && bare(y)) return `${x} top ${y}`;
+  if (edged(y) && bare(x)) return `left ${x} ${y}`;
+  return `${x} ${y}`;
+}
 function readPosition(l) {
   const t = (p) => { const [k, x] = cssPart(p); return k === 'ident' ? lower(x) : x === '0' ? '0px' : x; }, far = (p) => !isX(p) && !isY(p) && !isMiddle(p);
   if (l.length < 1 || !l.every(isPlace)) return null;
@@ -1789,15 +1796,16 @@ function defineShorthands() {
   // -- position, background
 
   short('background-position', ['background-position-x', 'background-position-y'], (l) => { const p = layersOf(l)?.map(readPosition); return !p || p.includes(null) ? null : [p.map((x) => x[0]).join(', '), p.map((x) => x[1]).join(', ')]; },
-    ([x, y]) => { const a = listOf(x), b = listOf(y); return a.length !== b.length ? '' : a.map((p, i) => `${p} ${b[i]}`).join(', '); });
+    ([x, y]) => { const a = listOf(x), b = listOf(y); return a.length !== b.length ? '' : a.map((p, i) => placePair(p, b[i])).join(', '); });
   const LAYER = ['background-image', 'background-position-x', 'background-position-y', 'background-size', 'background-repeat', 'background-attachment', 'background-origin', 'background-clip'];
+  const CLIP_WORDS = /^(?:border-area|text)$/i;
   short('background', [...LAYER, 'background-color'], (l) => {
     const layers = layersOf(l);
     if (layers === null) return null;
     const cols = LAYER.map(() => []);
     let ink = 'transparent';
     for (const [n, parts] of layers.entries()) {
-      const v = LAYER.map(() => null);
+      const v = LAYER.map(() => null), clips = [];
       let color = null;
       for (let i = 0; i < parts.length; i++) {
         const p = parts[i];
@@ -1812,11 +1820,15 @@ function defineShorthands() {
           continue;
         }
         if (v[4] === null) { const two_ = parts[i + 1] !== undefined ? longhandValue(LAYER[4], `${p} ${parts[i + 1]}`) : null, one = longhandValue(LAYER[4], p); if (two_ !== null && one !== null) { v[4] = two_; i++; continue; } if (one !== null && !WIDE.has(one)) { v[4] = one; continue; } }
+        if (CLIP_WORDS.test(p)) { const w = lower(p); if (clips.includes(w)) return null; clips.push(w); continue; }
         const k = [0, 5, 6, 7].find((j) => v[j] === null && !WIDE.has(lower(p)) && longhandValue(LAYER[j], p) !== null);
         if (k !== undefined) { v[k] = longhandValue(LAYER[k], p); continue; }
         if (color === null && n === layers.length - 1 && !WIDE.has(lower(p))) { color = longhandValue('background-color', p); if (color !== null) { ink = color; continue; } }
         return null;
       }
+      // (`border-area` and `text` are of the clip, with at most one box before them, which is then the origin;
+      // `border-area` alone puts the origin at the border box: CSS Backgrounds 4.)
+      if (clips.length) { if (v[7] !== null) return null; v[7] = clips.length === 2 ? 'border-area text' : clips[0]; if (v[6] === null && clips.includes('border-area')) v[6] = 'border-box'; }
       if (v[6] !== null && v[7] === null) v[7] = v[6];
       LAYER.forEach((name, j) => cols[j].push(v[j] ?? INITIAL.get(name)));
     }
@@ -1827,11 +1839,11 @@ function defineShorthands() {
     return cols[0].map((_, i) => {
       const x = cols.map((c) => c[i]), out = [], d = LAYER.map((k) => INITIAL.get(k));
       if (x[0] !== d[0]) out.push(x[0]);
-      if (x[1] !== d[1] || x[2] !== d[2] || x[3] !== d[3]) out.push(`${x[1]} ${x[2]}`);
+      if (x[1] !== d[1] || x[2] !== d[2] || x[3] !== d[3]) out.push(placePair(x[1], x[2]));
       if (x[3] !== d[3]) out.push(`/ ${x[3]}`);
       if (x[4] !== d[4]) out.push(x[4]);
       if (x[5] !== d[5]) out.push(x[5]);
-      if (x[6] !== d[6] || x[7] !== d[7]) { out.push(x[6]); if (x[7] !== x[6]) out.push(x[7]); }
+      if (/border-area/.test(x[7]) && x[6] === 'border-box') out.push(x[7]); else if (x[6] !== d[6] || x[7] !== d[7]) { out.push(x[6]); if (x[7] !== x[6]) out.push(x[7]); }
       if (i === n - 1 && v[8] !== 'transparent') out.push(v[8]);
       return out.join(' ') || 'none';
     }).join(', ');

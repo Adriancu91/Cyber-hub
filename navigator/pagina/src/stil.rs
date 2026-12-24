@@ -493,17 +493,31 @@ pub(crate) fn declarations(t: &str) -> Vec<Decl> {
             }
             "background" => {
                 let layers = cut(v, ',');
-                let (mut images, mut repeats) = (Vec::new(), Vec::new());
+                let (mut images, mut repeats, mut origins, mut clips) = (Vec::new(), Vec::new(), Vec::new(), Vec::new());
                 for l in &layers {
                     let w: Vec<&str> = cut(l.trim(), ' ').into_iter().filter(|w| !w.is_empty()).collect();
                     images.push(w.iter().copied().find(|w| w.starts_with("url(") || (w.ends_with(')') && (w.contains("gradient(") || w.contains("image-set(")))).unwrap_or("none"));
                     repeats.push(w.iter().copied().find(|w| w.starts_with("repeat") || *w == "no-repeat").unwrap_or("repeat"));
+                    // (One box is both the origin and the clip, two are the origin then the clip; `border-area` and
+                    // `text` are of the clip, and `border-area` puts the origin at the border box: CSS Backgrounds 4.)
+                    let boxes: Vec<&str> = w.iter().copied().filter(|w| matches!(w.to_ascii_lowercase().as_str(), "border-box" | "padding-box" | "content-box")).collect();
+                    let area = w.iter().any(|w| w.eq_ignore_ascii_case("border-area"));
+                    let text = w.iter().any(|w| w.eq_ignore_ascii_case("text"));
+                    origins.push(boxes.first().copied().unwrap_or(if area { "border-box" } else { "padding-box" }).to_string());
+                    clips.push(match (area, text) {
+                        (true, true) => "border-area text".to_string(),
+                        (true, false) => "border-area".to_string(),
+                        (false, true) => "text".to_string(),
+                        _ => boxes.get(1).or(boxes.first()).copied().unwrap_or("border-box").to_string(),
+                    });
                     if core::ptr::eq(l, layers.last().unwrap_or(l)) {
                         add("background-color", w.iter().copied().find(|w| !w.starts_with("url(") && color(w).is_some()).unwrap_or("transparent"));
                     }
                 }
                 add("background-image", &images.join(", "));
                 add("background-repeat", &repeats.join(", "));
+                add("background-origin", &origins.join(", "));
+                add("background-clip", &clips.join(", "));
             }
             _ => {
                 for (a, b) in corner_decls(&k, v).unwrap_or_default() {
