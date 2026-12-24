@@ -42,3 +42,10 @@ bucăți (fișier mic în `rezultate/`). Paza: memoria la (b) ≥ 80 % la capăt
 stocat faptele nici la bugetul lung”, nu „nu merge”. (c) rămâne doar în runda întâi (o sămânță), informativ.
 **Ce cred că iese în runda a doua:** memoria (b) 60–85 %; nota nevăzută (a) 3–8 % (mai mult antrenament nu ajută extragerea),
 (b) 10–40 %; verdict TRECE cu încredere ~50 %.
+
+## Adaos 2 — 2026-12-24 02:50 (tot înaintea oricărei cifre din runda a doua; pragul NU se schimbă)
+- La (a2) paza scrisă de mine („nota pe jumătatea văzută ≥ 80 %”) **nu trece**: 65 % (la (a1) 81 %), deși memoria biografiilor
+  e 86 %. Deci pasul de întrebări (400 de pași) e prea scurt. În runda a doua: **7.200 + 1.200 de pași** (întrebările de 3 ori
+  mai lungi, aceleași la (a) și (b)); bucăți de 1.800 de pași de pregătire, ultima cu întrebările (~17 minute).
+- Ordinea: (a1, b1, a2, b2) ai rundei a doua înaintea lui (c); (c) rămâne doar dacă mai e timp (informativ).
+- Predicția rămâne cea din adaosul întâi; în plus: nota pe jumătatea văzută la (a) ≥ 85 % cu întrebările mai lungi.
