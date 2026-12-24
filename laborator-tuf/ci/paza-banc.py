@@ -46,7 +46,11 @@ MAX_SLOTS, MIN_SLOTS = 8, 2
 LOW_PCT = 98
 OFF_S, DIP_LONG_S, DIPS_PER_H = 60, 30, 10
 FLOOR_PCT = 90          # M-28: at 90 % or less, survival stays until Adrian decides
-MARK = CI / "paza-reper"   # the battery level of the last way out (kept over a restart of the guard)
+MARK = CI / "paza-reper"
+# M-29 (centre, 24 Dec 04:07, until Adrian wakes): after survival the profile is "power-saver", not the one from before;
+# with this file present, one more dip or one more percent lost stops the bench for good (no way out by itself).
+AFTER_PROFILE = "power-saver"
+STRICT = CI / "paza-strict"   # the battery level of the last way out (kept over a restart of the guard)
 DIPS = CI / "paza-baterie.log"
 ROOTS = ("ci-tuf.sh", "candidat-ceas.sh", "examene/r4/program/aduce.py")
 
@@ -162,6 +166,18 @@ def heavy():
     return (out | own) - {os.getpid()}
 
 
+def stopped_heavy():
+    """Heavy processes already frozen (a guard restarted during survival finds them so)."""
+    n = 0
+    for p in heavy():
+        try:
+            if Path(f"/proc/{p}/stat").read_text().rsplit(")", 1)[1].split()[0] == "T":
+                n += 1
+        except (OSError, IndexError):
+            pass
+    return n
+
+
 def signal_all(sig):
     n = 0
     # Twice: a child started between the listing and the signal is caught the second time.
@@ -234,6 +250,11 @@ def main():
     taken = 0       # slots taken by the heat brake: only those are given back
     off_since, off_pct, dips, warned = None, None, [], 0.0
     pct_at_mains = None
+    hold = False    # M-29: stopped for good, no way out by itself
+    if stopped_heavy():
+        frozen_at, mains_since, saved_profile, saved_bright = time.time(), (time.time() if on_mains() else None), AFTER_PROFILE, 30
+        pct_at_mains, low_mark = capacity(), capacity()
+        say(f"pornit in modul de supravietuire: {stopped_heavy()} procese grele gasite oprite")
     while True:
         time.sleep(TICK)
         now = time.time()
@@ -259,6 +280,18 @@ def main():
                       f"{LOW_PCT} % sau după {OFF_S} s fără priză).")
             off_since = None
         long_off = off_since is not None and now - off_since > OFF_S
+        strict_hit = STRICT.exists() and frozen_at is None and (off_since is not None or low)
+        if strict_hit:
+            n = signal_all(signal.SIGSTOP)
+            frozen_at, hold, worst, low_mark, mains_since, pct_at_mains = now, True, c or 0.0, pct, None, pct
+            saved_profile, saved_bright = AFTER_PROFILE, brightness()
+            profile("power-saver")
+            brightness(0)
+            why = "a trecut iar pe baterie" if off_since is not None else f"a pierdut încă un procent (sub {floor} %)"
+            alarm(f"**ALARMĂ {time.strftime('%H:%M')}: laptopul {why}, bateria {battery()} %, pe „putere mică”. "
+                  f"Bancul e OPRIT DE TOT (M-29):** SIGSTOP la {n} procese, ecranul la minimum, fără suspendare; "
+                  f"nu se mai pornește singur — așteaptă hotărârea lui Adrian sau a centrului.")
+            continue
         if frozen_at is None and (long_off or low):
             n = signal_all(signal.SIGSTOP)
             frozen_at, worst, low_mark, mains_since = now, c or 0.0, pct, (now if mains else None)
@@ -290,7 +323,7 @@ def main():
                       f"{CALM_S // 60} minute neîntrerupte, cu bateria care nu mai scade.")
             if pct is not None and pct_at_mains is not None and pct < pct_at_mains:
                 mains_since, pct_at_mains = now, pct       # still falling on mains: the 10 minutes start again
-            if now - mains_since < CALM_S:
+            if hold or now - mains_since < CALM_S:
                 continue
             if pct is not None and pct <= FLOOR_PCT:
                 if low_mark != -1:
@@ -300,17 +333,19 @@ def main():
                 continue
             n = signal_all(signal.SIGCONT)
             if saved_profile:
-                profile(saved_profile)
+                profile(AFTER_PROFILE if AFTER_PROFILE else saved_profile)
             if saved_bright is not None and saved_bright >= 0:
                 brightness(saved_bright)
             # A battery that stays lower on mains (it does not charge above its limit) must not start it again.
             floor = min(LOW_PCT, pct if pct is not None else LOW_PCT)
             MARK.write_text(f"{floor}\n")
             alarm(f"**ALARMA s-a încheiat {time.strftime('%H:%M')}:** {CALM_S // 60} min neîntrerupte pe priză; munca "
-                  f"reluată (SIGCONT la {n} procese) după {(now - frozen_at) / 60:.0f} min, profilul „{saved_profile}”, "
+                  f"reluată (SIGCONT la {n} procese) după {(now - frozen_at) / 60:.0f} min, profilul „{AFTER_PROFILE or saved_profile}”, "
                   f"bateria {battery()} %, procesorul cel mult {worst:.0f} C. Testele oprite la mijloc pot ieși roșii "
                   f"din cauza timpului (nu sunt roșii adevărate).")
             frozen_at, last_change = None, now
+            if AFTER_PROFILE:
+                STRICT.write_text("M-29\n")
             continue
         if pct is not None and pct >= LOW_PCT and floor != LOW_PCT:
             floor = LOW_PCT

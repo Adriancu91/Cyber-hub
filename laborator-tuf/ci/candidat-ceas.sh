@@ -34,7 +34,11 @@ done < <(git -C "$T" log origin/main --since="2 days ago" --grep='[candidat]' --
 [[ -n $sha ]] || exit 0
 # Adrian's decision of 23 Dec 22:05: the candidate is built alone; the CI loop's pass waits (SIGSTOP) while it runs,
 # and goes on after it, whatever the way out (the trap).
-# The bench no longer waits for the candidate: both run together, as before 23 Dec 20:46 (Adrian, 23 Dec 23:42).
+# The centre's safety measure of 24 Dec 04:07 (M-29), as on 23 Dec 22:05 (Adrian): the candidate is built alone. The
+# bench's launchers wait (banc-asteapta.py stop: no new test starts, the running ones end in their time) and go on
+# after it, whatever the way out (the trap); gh-lent lets them go on already during the upload.
+python3 "$HUB/laborator-tuf/ci/banc-asteapta.py" stop
+trap 'python3 "$HUB/laborator-tuf/ci/banc-asteapta.py" cont' EXIT
 short=${sha:0:7}; when=$(date '+%d.%m %H:%M'); t0=$(date +%s)
 echo "[candidat-ceas $(date '+%m-%d %H:%M')] main $short: setul placii"
 CYBER_NET=1 CYBER_CANDIDAT_DIR="$HOME/cyber-candidat" CYBER_CANDIDAT_URL="$URL" nice -n 5 \
