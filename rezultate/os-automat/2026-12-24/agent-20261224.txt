@@ -571,3 +571,14 @@ Acum ruleaza lista automata, pasul final **[6/6] antrenare punct-513**. Calculat
 
 **De urmarit:** sistemul a refuzat 11 scrieri cerute in afara zonei permise, toate la pasul „i8e-golden”. Testul a trecut totusi. In plus, firul 10 s-a oprit fortat (cod -9), iar jurnalul nu spune de ce.
 
+2026-12-24 17:59 tura 1
+**Ce ruleaza:** calculatorul a pornit acum 22 de secunde. Lista automata e la pasul 2 din 6: un test al placii de retea (`test-placa`, 20 de pasi), cu raportul in /usb/auto/raport-20261224-1759.txt. Testul abia a pornit, deci inca nu are pierderi, viteza sau temperatura.
+
+**Memorie:** sunt libere aproximativ 130 GB. Sistemul foloseste doar circa 55 MB.
+
+**Retea:** placa I219-LM merge la 100 Mb/s. Are adresa de la router (DHCP), cu 93 de pachete trimise si 115 primite.
+
+**Discuri:** discul SATA (229 GB, cu scriere) si stick-ul USB (30 GB) sunt montate. Discul NVMe (512 GB) a fost gasit.
+
+**Abateri:** nu sunt erori sau avertismente. La pornire placa de retea a raportat ca un pas intern nu s-a confirmat ("LAN_INIT_DONE nu a venit"), dar legatura functioneaza. Cititorul de carduri e gol si a fost sarit. Sunetul e oprit, cum e setat. Oprirea de urgenta e activa.
+
