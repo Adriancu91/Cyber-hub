@@ -72,7 +72,7 @@ pub fn sha256(parts: &[&[u8]]) -> [u8; 32] {
     out
 }
 
-fn hmac(key: &[u8], parts: &[&[u8]]) -> [u8; 32] {
+pub fn hmac(key: &[u8], parts: &[&[u8]]) -> [u8; 32] {
     let mut k = [0u8; 64];
     if key.len() > 64 { k[..32].copy_from_slice(&sha256(&[key])) } else { k[..key.len()].copy_from_slice(key) }
     let inner = sha256(&[&k.map(|b| b ^ 0x36), &parts.concat()]);
@@ -261,7 +261,7 @@ fn tag(key: &[u8; 32], nonce: &[u8; 12], aad: &[u8], cipher: &[u8]) -> [u8; 16] 
 
 /// One direction of the session: its key and how many records passed.
 pub struct Way {
-    key: [u8; 32],
+    pub key: [u8; 32],
     seq: u64,
 }
 

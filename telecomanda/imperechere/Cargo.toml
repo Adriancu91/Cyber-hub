@@ -1,0 +1,11 @@
+[package]
+name = "cyber_telecomanda_imperechere"
+version = "0.1.0"
+edition = "2024"
+description = "Pairing a phone with a code from the OS's screen, the list of the paired devices, and when control may be given (IMPERECHERE.md). Off until Adrian says yes. no_std + alloc, no outside dependencies."
+
+[dependencies]
+cyber_telecomanda_legari = { path = "../legari" }
+
+[profile.test]
+opt-level = 2
