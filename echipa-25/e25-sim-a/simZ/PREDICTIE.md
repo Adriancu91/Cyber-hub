@@ -1,4 +1,4 @@
-# SIM-Z · Capătul răcirii — PREDICȚIA și regulile, scrise înainte de orice cifră (24 dec 2026, 11:55)
+# SIM-Z · Capătul răcirii — PREDICȚIA și regulile, scrise înainte de orice cifră (24 dec 2026, 11:47)
 
 **SIMULARE pe procesor** (2 nuclee). Sarcina: nota centrului din 24 dec 08:53, punctul (2), reluată la 11:42 ca pasul următor.
 Codul nou: `cod/simZ.py`, `cod/lantZ.sh`, `cod/analizaZ.py` (scrise de noi). Nicio sursă din afară; ideea vine din SIM-N
