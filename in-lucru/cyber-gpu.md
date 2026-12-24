@@ -1,1 +1,1 @@
-liber · terminat 2026-12-24 05:05 (sesiunea 494) · următorul pas: CI pe `896d974` / `e90974f`; VITEZA nr. 5: legarea în OS, apoi proba R-V5a…c (centrul); M-1 / M-2, VITEZA nr. 4, K2, K5: legarea / proba în OS
+ocupat · început 2026-12-24 08:15 · sarcina: C-210 nota 07:44 (noaptea 24 → 25: 16 × 768 la 6 × 4, probele scurte de azi) · estimat gata: 09:45
