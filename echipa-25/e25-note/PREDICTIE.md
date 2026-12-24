@@ -98,3 +98,12 @@ două corecte”): vectorii nu aveau astfel de cazuri; am adăugat cazurile `sin
   sare oricum; (7) C3, condiția „numele n-a apărut mai devreme în țintă”: ținta are cel mult ~500 de octeți până la nume,
   deci orice apariție a lui e și în fereastra „aproape” de 1.000 de octeți (probabil echivalentă; am urmărit drumul o dată).
   Totul e SIMULARE pe procesor.
+
+## Runda R4 (24 dec 2026, 08:30, scrisă ÎNAINTE de orice rulare) — `note_r4/` (noteaza.py + scurgeri.py fără parquet)
+- **Pragul (din nota centrului, nu se schimbă):** ieșire identică la octet cu `noteaza.py` / `scurgeri.py` adevărate pe toți
+  vectorii (fișierul notei, ecranul, codul de ieșire, refuzul / numele excepției), plus `cargo test` verde.
+- **Ce cred că iese:** noteaza: identic din prima la ≥ 95 % din vectori; greșelile probabile: `int()` / `float()` ale lui
+  Python pe texte (`" 1_2 "`, `"inf"`, cifre Unicode), ordinea în care Python ridică excepțiile, `round(…, 6)` la bpb.
+  scurgeri: identic după cel mult 2 reparații; greșelile probabile: `str.lower()` (sigma finală, `İ`), tăierea fișierului .txt
+  în bucăți cu `\r\n` la margine și înlocuirea octeților UTF-8 stricați (`errors="replace"`), ordinea cheilor în `pe_grup`.
+- Ceasul din rândurile de ecran ale lui scurgeri („… s”) nu e determinist: îl compar înlocuit cu `#` (singura excepție).
