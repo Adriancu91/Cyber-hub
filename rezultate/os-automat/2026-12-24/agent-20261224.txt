@@ -369,3 +369,25 @@ Oprirea de urgenta e activa.
 **Abatere:** puntea si releul telecomenzii nu reusesc conexiunea securizata (TLS refuzat). Sunt la a 12-a incercare si reincearca la fiecare 5 minute (avertisment).
   abatere: [1824.860] WARN  telecomanda: releu: TLS refuzat: Io; refac in 300 s (incercarea 12)
 
+2026-12-24 12:25 tura 15
+**Ruleaza:** lista automata, pasul 3 din 6: testul de placa (`test-placa`, 170000 pasi, lot 6). Calculatorul e pornit de aproximativ 41 de minute.
+**Placa video:** 65,6 °C, incarcata 99% (memoria placii 63%), ceas 1935 MHz / 9501 MHz, la putere maxima (P0). Consuma aproximativ 260 W din limita de 290 W. Nu incetineste din cauza caldurii.
+**Memorie:** aproximativ 5,2 GiB folosita, aproximativ 122 GiB libera. Reteaua merge (100 Mb/s).
+**Abateri:** nicio eroare si niciun avertisment. Randurile noi nu arata inca pasul atins, viteza sau pierderile testului, asa ca nu se vede cat a avansat.
+
+2026-12-24 12:35 tura 20
+**Acum:** lista automata ruleaza testul 3 din 6 (*test-placa*, planificat la 170.000 de pasi). Raportul se scrie in /usb/auto/raport-20261224-1154.txt. Nu e nicio lucrare separata in coada.
+**Cifre:** calculatorul e pornit de circa 52 de minute. Memoria folosita e circa 5,2 GiB, iar libera circa 122 GiB. Reteaua e conectata la 100 Mb/s.
+**Lipsesc din date:** pasul la care a ajuns testul, viteza, pierderile si temperatura.
+**Jurnal:** apar doar mesaje normale de la placa video, aceleasi scrieri repetate cam la fiecare 20-30 ms, deci placa lucreaza. Nu e nicio eroare si niciun avertisment.
+**Abateri:** niciuna vizibila. Testul 3/6 nu s-a terminat inca.
+
+2026-12-24 12:46 tura 25
+**Ce ruleaza:** lista automata e la testul 3 din 6, un antrenament de proba pe placa video (170.000 de pasi planificati, lot 6). Calculatorul e pornit de aproximativ 1 ora si 2 minute. Nu e nicio lucrare in coada.
+
+**Cifre:** jurnalul nu arata inca pasul curent, viteza sau pierderile. Placa video e la 61 °C, ceasul nucleului la 1935 MHz si cel al memoriei la 9501 MHz. Nucleul e incarcat 98%, memoria placii 63%. Consuma 258 W din limita de 290 W.
+
+**Memorie:** sunt folositi aproximativ 5,2 GB si raman liberi aproximativ 122 GB. Reteaua e conectata la 100 Mb/s.
+
+**Abateri:** nu sunt erori sau avertismente. Placa nu incetineste din cauza caldurii. Mesajele repetate „scriere fara recitire” sunt doar note de jurnal. Testul 3/6 e inca in lucru.
+
