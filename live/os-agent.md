@@ -1,12 +1,17 @@
 # Agentul de bord — starea live (Cyber Universe OS)
 
-**Actualizat:** 2026-12-24 03:49 (ceasul OS-ului) · tura 10 · fara abateri noi
+**Actualizat:** 2026-12-24 03:51 (ceasul OS-ului) · tura 11 · fara abateri noi
 
-## Rezumatul lui Claude (2026-12-24 03:41; urmatorul la abatere sau la ~10 min)
-**Ce ruleaza:** lista automata executa sarcina 1 din 1, Kronos cu modelul „ultimul-513” pe datele din /usb/antrenare. Raportul se scrie in /usb/auto/raport-20261224-0330.txt.
-**Cifre:** calculatorul e pornit de aproximativ 5 ore si 57 de minute. Memorie libera: circa 120 GiB, folosita circa 7,5 GiB. Datele primite nu arata pasi, viteza, pierderi sau temperatura.
-**Retea:** conectata la 100 Mb/s, fara probleme vizibile.
-**Jurnal:** programul gh-ia a cerut tokenul GitHub, ceea ce e o simpla informare. Firul 229 s-a inchis normal (codul 0). Nu apar erori sau avertismente, iar in /usb/lucrari nu e nicio lucrare.
+## Rezumatul lui Claude (2026-12-24 03:51, acum)
+**Ce ruleaza:** lista automata ruleaza pasul 1 din 1: Kronos cu modelul „ultimul-513”, cu notele in /usb/antrenare. Raportul se scrie in /usb/auto/raport-20261224-0330.txt. In /usb/lucrari nu sunt lucrari.
+
+**Calculatorul:** este pornit de aproximativ 6 ore si 7 minute. Memoria libera este de circa 120 GiB, iar cea folosita de circa 7,5 GiB.
+
+**Reteaua:** functioneaza la 100 Mb/s. Au fost trimise 30.277 de pachete si primite 44.819.
+
+**Lipsesc din date:** pasii, viteza, pierderile si temperatura.
+
+**Jurnal:** nu apar erori sau avertismente. „gh-ia” a cerut cheia GitHub, iar firul 235 s-a terminat normal (cod 0).
 
 ## Abateri noi
 - niciuna
@@ -14,7 +19,7 @@
 ## Cifrele brute (la fiecare 2 min, fara Claude)
 ```
 $ uptime
-pornit de 21924.90 s
+pornit de 22047.81 s
 $ mem
 memorie: libera 123100 MiB, folosita 7829688 KiB (heap 44863 / 7119368 KiB)
 $ lucrare stare
@@ -22,9 +27,9 @@ lucrarile din /usb/lucrari:
   niciuna (fisele: <nume>.txt; vezi docs/LUCRARI.md)
 $ net
   I219-LM  MAC xx:xx:xx:xx:xx:xx
-  pachete trimise 30148, primite 44643
+  pachete trimise 30277, primite 44819
   legatura: da, 100 Mb/s, full duplex; PHY 015400a6 (BMSR 796d); bloc DMA 0x20ae000
-  registre: CTRL 00100240, STATUS 40080443, CTRL_EXT 815a1027, EXTCNF_CTRL 002c0089, PHY_CTRL 0004000c, FWSM 60000040, FEXTNVM 08430a02, FEXTNVM4 20000007, RCTL 04008002, TCTL 000400fa, RDBAL 020ae000, RDBAH 00000000, RDH 00000003, RDT 00000002, TDH 00000004, TDT 00000004 (pasii de pornire: log e1000)
+  registre: CTRL 00100240, STATUS 40080443, CTRL_EXT 815a1027, EXTCNF_CTRL 002c0089, PHY_CTRL 0004000c, FWSM 60000040, FEXTNVM 08430a02, FEXTNVM4 20000007, RCTL 04008002, TCTL 000400fa, RDBAL 020ae000, RDBAH 00000000, RDH 00000013, RDT 00000012, TDH 00000005, TDT 00000005 (pasii de pornire: log e1000)
   IPv4 x.x.x.x  masca x.x.x.x  ruta x.x.x.x  DNS x.x.x.x
 $ lista automata
 in lucru (/usb/auto/raport-20261224-0330.txt); ultimul rand pornit: [1/1] run kronos --model ultimul-513 --note-kronos /usb/antrenare
