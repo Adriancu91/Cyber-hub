@@ -1,0 +1,39 @@
+# Ce nu se poate lua (și de ce)
+
+Scris de sesiunea `biblioteca`, 24 dec 2026. Ca Adrian să vadă ce lipsește din bibliotecă și din ce motiv. Un rând pe
+sursă; „citit” = motivul l-am citit eu în pagina sursei azi; „după `examene`” = l-a citit agentul `examene` (23 dec), cu
+pagina scrisă în `examene/*/SURSE.md`.
+
+## Text scris de un model sau tradus automat
+| sursa | de ce nu | unde e scris |
+|---|---|---|
+| TinyStories (engleză) — **45 % din W2 de azi** | scris de GPT-4 (numele fișierului: `TinyStoriesV2-GPT4-train.txt`) | `LANT-DATE.md` Î13; `CE-AVEM.md` |
+| fabule_ro (`klusai/ds-tf3-ro-3m`) — în W2 | „generate de alt model” | `DATE_surse.md` al lui Kronos |
+| cod_instruct (`self-oss-instruct-sc2`) — în W2 | perechi făcute de StarCoder2 | după `examene` (`cod/SURSE.md`) |
+| OpenLLM-Ro `ro_sft_*`, `ro_gsm8k`, `gsm8k-ro` ș.a. | traduceri automate (adesea din texte scrise de GPT); unele și NC | după `examene` |
+| Subiectele de Bac „transcrise cu un model” (`asandeistefan/…`) | PDF-urile trecute printr-un AI | după `examene` |
+| Seturile „instruct”, „sintetice”, „Magpie”, CoScript, TravelPlanner | generate de modele | după `examene` |
+
+## Licență care nu lasă folosirea, sau nelimpede
+| sursa | de ce nu | unde e scris |
+|---|---|---|
+| **Definițiile de pe dexonline** | definițiile sunt copiate „ad litteram” din dicționare cu autori; proiectul spune că a ales dicționare făcute cu bani publici și că pentru unele a primit voie de la autori — **nu e o licență liberă scrisă pentru fiecare definiție**; datele „în cea mai mare parte” sub GNU GPL (licență de program, nu pe lista noastră pentru text) | citit: `blog.dexonline.ro/?p=838` (articolul din 2020 despre istoria proiectului); pagina de licență de azi n-am găsit-o — dacă centrul vrea, se recitește |
+| **Citatele din Wikicitat** (autori moderni) | puse acolo prin „fair use”; folosite în alt context pot încălca dreptul de autor | citit: `dumps.wikimedia.org/legal.html` (secțiunea „Fair use”) |
+| **Stack Exchange** (întrebări și răspunsuri în engleză: gătit, casă, matematică, fizică, inginerie) | conținutul e CC BY-SA 4.0, dar din iulie 2024 descărcarea oficială cere să accepți că fișierul **nu e pentru antrenarea unui model de limbă**; copia de pe Internet Archive din 2025-12-31 e urcată de altcineva („unofficial replacement”) | citit: `heise.de/-9823083` (citatul condiției, în traducerea lor), `archive.org/details/stackexchange_20251231`; pagina cu condițiile de la Stack Exchange n-am citit-o direct → regula: site care interzice adunarea = nu se ia (`INTREBARI.md` Î6) |
+| wikiHow în română | CC BY-NC-SA (fără folosire comercială) | după `examene` |
+| RoMath | CC BY-NC 4.0, acces cu cont | după `examene` |
+| OpenSubtitles, TED2020 | drepturile filmelor / CC BY-NC-ND | după `examene` |
+| pbinfo.ro, infoarena.ro | drepturi proprii, licență deschisă negăsită | după `examene` |
+| CulturaX `ro` | nicio licență pe fișă, cere acceptarea condițiilor | `DATE_surse.md` al lui Kronos |
+| OpenLLM-Ro fineweb2-ro, Romanian-BabyLM | fără licență clară pe fișă | după `examene` |
+| proScript, DeScript / InScript | licență nescrisă / pagină necitibilă | după `examene` |
+
+## Nu se pot aduna (deocamdată)
+| sursa | de ce | unde e scris |
+|---|---|---|
+| legislatie.just.ro (legile României) | textele oficiale nu au drept de autor (art. 9 din Legea 8/1996, după `examene`), dar serverul a refuzat cererile automate (403) | după `examene`; se reia la pasul B4 |
+| Paginile de discuție ale articolelor Wikipediei, **după ianuarie 2027** | forma de arhivă care le are (`pages-meta-current`) se oprește; vine alta (de verificat atunci) | citit: `wikitech.wikimedia.org/wiki/Legacy_content_dumps_sunset` |
+
+## Sunt examene (doar pentru notare, niciodată pe rafturi)
+Belebele, FLORES-200, Global PIQA, GSM8K **test**, ARC **test**, HumanEval(+), MBPP **test** și copiile lui, subiectele
+oficiale EN și Bac, EC-1, R1, COD-1, PL1/PL2, fișierul de test FineWeb-2 — ale agentului `examene` și ale lui Kronos.

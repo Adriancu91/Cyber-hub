@@ -1,0 +1,69 @@
+# Catalogul bibliotecii (pasul B1, prima trecere: treptele 1–3 din `HARTA.md`)
+
+Scris de sesiunea `biblioteca`, 24 dec 2026. Un rând pe sursă. **Licența e citită de mine în pagina sursei, azi**
+(adresa e în coloană); mărimile sunt SCRISE DE SURSĂ (octeții arhivei din lista serverului) sau MĂSURATE (pe o probă
+adusă aici, în afara hub-ului, cu suma verificată). Starea: `de verificat` → `rețetă gata` → `adus pe TUF` →
+`trecut de Kronos`. Felurile de text: (a) explicație, (b) întrebare cu răspuns, (c) pas cu pas, (d) discuție.
+Ce s-a respins e în `NU-SE-POATE.md`; întrebările pentru centru în `INTREBARI.md`. Treptele 4–12: sesiunile următoare.
+
+## Regulile comune ale surselor Wikimedia (citite azi)
+- **Licența** (`https://dumps.wikimedia.org/legal.html`): textul e sub **CC BY-SA 4.0 + GFDL**; excepții: **Wikiștiri**
+  = **CC BY 2.5** (ce e de dinainte de 25 sep 2005: domeniu public); Wikidata = CC0. Atenție, scris acolo: unele texte
+  sunt incluse prin „fair use” (folosire îngăduită doar în contextul lor) — de aceea la Wikicitat iau doar proverbele.
+  Ce cere: numele sursei („contribuitorii Wikipedia / Wikisource … în română”, cu adresa) și aceeași licență mai departe.
+- **Regulile site-ului** (`https://dumps.wikimedia.org/`, citite azi): se cere un **User-Agent** după politica Wikimedia,
+  **cel mult 3 conexiuni** pe adresă, viteză limitată. `robots.txt` lipsește pe acest server (404). Rețeta pentru TUF
+  trebuie să pună User-Agent-ul proiectului și o singură conexiune.
+- **Arhivele „pages-articles”** au doar articolele și paginile proiectului, **nu și paginile de discuție** (MĂSURAT pe 4
+  arhive mici: niciuna nu are spațiul de nume 1). Discuțiile articolelor sunt doar în „pages-meta-current”, care
+  (scrie pe server) se poate lua **doar în zilele 1–6 ale lunii** și **se oprește după ianuarie 2027**; în locul lui vin
+  „MediaWiki Content File Exports” (pagina `wikitech.wikimedia.org/wiki/Legacy_content_dumps_sunset`, citită azi).
+- **Unelte:** toate se citesc cu `pachet_kronos` (`bz2`, `xml_wiki`, `wikitext`); fără program nou pentru aducere.
+
+## Treapta 1 — Limba română
+
+| # | sursa | ce e | fel | limba | licența (citită) | mărimea | forma | text de model / traducere automată? | starea |
+|---|---|---|---|---|---|---|---|---|---|
+| 1.1 | **Wikisource RO**, copia `rowikisource-20261201` | cărți vechi: basme, povești, fabule, poezie, proză (Creangă, Ispirescu, Eminescu…) | a | ro | CC BY-SA 4.0 + GFDL (legal.html); operele, mai ales domeniu public | arhiva 52.228.608 o. (SCRIS DE SURSĂ); copia din W2 (dec 2023) avea 0,13 GB curățat | XML bz2 | nu (scrise de oameni; transcrieri de voluntari) | de verificat — pasul B3 (ce e nou față de W2, pe autori și genuri) |
+| 1.2 | **Wikționar RO**, `rowiktionary-20261201` | dicționar: definiții, flexiuni, sinonime, etimologii | a | ro (+ intrări pentru alte limbi, explicate în română) | CC BY-SA 4.0 + GFDL (legal.html) | arhiva 27.097.289 o. (SCRIS DE SURSĂ) | XML bz2; multe șabloane | de verificat: unele intrări pot fi puse de roboți din alte dicționare (→ `INTREBARI.md` Î4) | de verificat |
+| 1.3 | **Wikicitat RO**, `rowikiquote-20261201`, **doar paginile de proverbe** | „Proverbe românești” și proverbe din alte limbi | a | ro | CC BY-SA 4.0 + GFDL; **citatele din autori moderni sunt „fair use” → nu se iau** | arhiva 1.216.100 o.; 653 de articole, 1.568.002 caractere de wikitext (MĂSURAT, SHA-1 `48f220b2…` = cel publicat) | XML bz2 | proverbele străine sunt traduse — de cine, nu scrie (Î3) | de verificat |
+| 1.4 | **Wikimanuale RO**, `rowikibooks-20261201` | cărți-manual: „Română” (63 de pagini), „Engleză” (57), „Analiză matematică” (34), „Șah” (19), LaTeX, manuale juridice despre custodie | a, c | ro | CC BY-SA 4.0 + GFDL | arhiva 2.082.981 o.; 841 de articole, 4,81 M caractere de wikitext (MĂSURAT, SHA-1 `fd4ba921…`) | XML bz2 | nu se vede; de citit proba | de verificat (mic; `examene` l-a găsit sărac pentru raționament) |
+| 1.5 | **Tatoeba**, propozițiile române (export săptămânal) | propoziții scurte de zi cu zi, întrebări | a, d | ro | **CC BY 2.0 FR**, cu numele autorului fiecărei propoziții; o parte CC0 (`tatoeba.org/en/terms_of_use`, `/downloads`) | 42.547 de propoziții, 1,65 MB (MĂSURAT de `examene`, export 19 dec) | fișiere TSV pe limbă | posibil: propoziții traduse de oameni din alte limbi; traducerea automată — nescris (de văzut la probă) | adus de `examene` (`conversatie-2`); aici doar catalogat |
+| 1.6 | **Universal Dependencies**: RRT, Nonstandard, ArT | propoziții adnotate gramatical (lemă, parte de vorbire, legături) | a | ro (Nonstandard: texte vechi 1648–1743 și balade; ArT: aromână) | **CC BY-SA 4.0** (`universaldependencies.org/treebanks/ro_rrt`, `…/ro_nonstandard`, `…/ro_art`) | RRT 9.524 propoziții / 218.464 cuvinte; Nonstandard 26.225 / 572.436; ArT 50 / 573 (SCRIS DE SURSĂ) | fișiere CoNLL-U (depozit git) | adnotarea e omenească (lemele RRT puse de program); textul vechi al Noului Testament (1648) a trecut prin OCR | de verificat; mic, de folosit mai ales pentru gramatică |
+| 1.7 | **Project Gutenberg**, cărțile în română | romane și povești vechi | a | ro | textul fără antetul Gutenberg e liber în SUA (`gutenberg.org/policy/license.html`); în România trebuie verificat autor cu autor (70 de ani de la moarte) | 5 cărți (catalogul, MĂSURAT de `examene`), 3 sigur și în Wikisource | text / html | nu | **ultimul**: aproape nimic nou; aducerea doar prin `robot/harvest` cu pauză (`/policy/robot_access`) |
+
+## Treapta 2 — Conversația și viața de zi cu zi
+
+| # | sursa | ce e | fel | limba | licența (citită) | mărimea | forma | model / traducere? | starea |
+|---|---|---|---|---|---|---|---|---|---|
+| 2.1 | **Discuțiile Wikipediei RO**: Oracolul + Cafeneaua | întrebări de cultură generală (Oracol) și discuții (Cafenea, mai ales despre Wikipedia) | b, d | ro | CC BY-SA 4.0 + GFDL | 9.230 de fire, 5,80 M simboluri; 6.870 cu răspuns lung (MĂSURAT de Laborator, 24 dec) | deja scoase pe TUF | nu | **adus pe TUF** (preliminar); pasul B5 alege între scoaterea Laboratorului și cea a lui `examene` |
+| 2.2 | **Paginile de discuție ale articolelor** Wikipediei RO (spațiul 1, „Discuție:…”) | oameni care discută conținutul unui articol: surse, greșeli, neclarități — pe toate subiectele | d | ro | CC BY-SA 4.0 + GFDL | arhiva `pages-meta-current` 1.038.715.508 o. față de 796.568.860 la `pages-articles` (SCRIS DE SURSĂ): diferența, ~242 MB comprimat, cuprinde discuțiile **și** paginile utilizatorilor (SOCOTIT; partea discuțiilor nemăsurată) | XML bz2; doar zilele 1–6 ale lunii, până în ian 2027 | nu | de verificat — **cea mai mare sursă de discuție în română pe care o văd**; atinge date despre oameni → `INTREBARI.md` Î2 |
+| 2.3 | **Wikivoyage RO**, `rowikivoyage-20261201` | ghiduri de călătorie: cum ajungi, ce vezi, sfaturi | a, c | ro | CC BY-SA 4.0 + GFDL | arhiva 1.112.485 o.; 939 de articole, 2,16 M caractere de wikitext (MĂSURAT, SHA-1 `e952d262…`) | XML bz2 | nu se vede | de verificat (mic) |
+| 2.4 | **Wikivoyage EN**, `enwikivoyage-20261201` | aceleași, în engleză, mult mai multe | a, c | en | CC BY-SA 4.0 + GFDL | arhiva 133.409.953 o. (SCRIS DE SURSĂ) | XML bz2 | nu | de verificat |
+| 2.5 | **Wikibooks EN**, `enwikibooks-20261201` | Cookbook (rețete), manuale „cum se face”, Wikijunior (cărți pentru copii) | a, c | en | CC BY-SA 4.0 + GFDL | arhiva 204.304.863 o. (SCRIS DE SURSĂ); Cookbook-ul curat: 1.193 de rețete, 1,02 MB (MĂSURAT de `examene`, copia 2022) | XML bz2 | nu se vede | Cookbook: rețetă gata la `examene`; restul de verificat |
+| 2.6 | **MASSIVE 1.1 ro-RO** | cereri reale către un asistent vocal, **fără răspunsuri** | — | ro | CC BY 4.0 (citit de `examene`) | 16.493 de cereri, 0,63 MB (MĂSURAT de `examene`) | JSONL | localizate de oameni | doar catalogat (nu e conversație; `examene` îl ține pentru examene) |
+
+## Treapta 3 — Lumea, pe scurt
+
+| # | sursa | ce e | fel | limba | licența (citită) | mărimea | forma | model / traducere? | starea |
+|---|---|---|---|---|---|---|---|---|---|
+| 3.1 | **Wikipedia RO**, copia `rowiki-20261201` | enciclopedia: geografie, istorie, natură, corp, societate, arte, oameni | a | ro | CC BY-SA 4.0 + GFDL | 551.002 articole, 1,12 GB de text desfăcut (MĂSURAT de Laborator) | deja pe TUF (`articole.jsonl`) | puțin: unele articole sunt create de roboți din tabele (sate, asteroizi, specii) — de văzut la B2 | **adus pe TUF**; pasul B2 (pe domenii) |
+| 3.2 | **Simple English Wikipedia**, `simplewiki-20261201` | enciclopedia scrisă în engleză simplă (cuvinte și fraze ușoare) | a | en | CC BY-SA 4.0 + GFDL | arhiva 362.253.974 o. (SCRIS DE SURSĂ) | XML bz2 | nu | de verificat — cea mai potrivită „lume pe scurt” în engleză pentru un model mic |
+| 3.3 | **Wikiștiri RO**, `rowikinews-20261201` | știri scrise de voluntari, cu data lor | a | ro | **CC BY 2.5** (legal.html); de dinainte de 25 sep 2005: domeniu public | arhiva 1.880.016 o.; 1.710 articole, 3,12 M caractere de wikitext (MĂSURAT, SHA-1 `75970d6e…`) | XML bz2 | nu | de verificat; fapte datate și politică → eticheta cu anul (Î5) |
+| 3.4 | **Wikivoyage RO / EN** (2.3, 2.4) | geografia de călătorie | a | ro, en | ca mai sus | ca mai sus | — | — | vezi 2.3, 2.4 |
+| 3.5 | **ARC train + validation** | întrebări de știință școlară cu răspuns | b | en | CC BY-SA 4.0 (citit de `examene`) | 4.156 de întrebări, 0,7 MB (MĂSURAT de `examene`) | parquet | nu | rețetă gata la `examene`; doar catalogat (partea de **test** e examen) |
+| 3.6 | **Wikidata** | fapte în tabel (cine, unde, când) | — | toate | CC0 (legal.html) | foarte mare (nemăsurat) | JSON | — | **doar catalogat**: din tabele ar ieși text doar cu șabloane scrise de noi — întrebarea deschisă la Adrian |
+
+## Ordinea în care le-aș aduce (treptele 1–3) și de ce
+1. **Wikipedia RO pe domenii (3.1)** și **discuțiile (2.1)** — sunt deja pe TUF: nu se descarcă nimic, doar se taie și se
+   verifică (B2, B5).
+2. **Pachetul „Wikimedia RO mic”: 1.1 + 1.2 + 1.3 + 1.4 + 2.3 + 3.3** — șase arhive, **~85,6 MB comprimat** (SOCOTIT din
+   octeții de mai sus), aceeași licență, aceleași unelte (`pachet_kronos`), o singură rețetă. Ajută exact unde Kronos e
+   slab (limba curată, povești, proverbe, dicționar). Licența limpede; aducerea ușoară.
+3. **Paginile de discuție ale articolelor (2.2)** — câștigul cel mai mare pentru conversația în română, dar cere: regulile
+   de date personale (ca `DISCUTII.md`), părerea centrului și fereastra zilelor **1–6 ianuarie 2027** (după ianuarie,
+   altă formă de arhivă). Dacă centrul e de acord, rețeta trebuie gata **înainte de 1 ianuarie**.
+4. **Simple English Wikipedia (3.2)**, apoi **Wikivoyage EN (2.4)** și **Wikibooks EN (2.5)** — engleză curată și simplă;
+   ~700 MB comprimat împreună (SOCOTIT); întâi după ce româna e pusă pe rafturi.
+5. **UD (1.6)** — mic, util doar pentru gramatică; **Gutenberg (1.7)** — aproape nimic nou.
+6. **Tatoeba, MASSIVE, ARC** — deja la `examene`; nu se aduc a doua oară.
