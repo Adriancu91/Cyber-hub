@@ -4,7 +4,28 @@ Scris de sesiunea `biblioteca`, 24 dec 2026. Un rând pe sursă. **Licența e ci
 (adresa e în coloană); mărimile sunt SCRISE DE SURSĂ (octeții arhivei din lista serverului) sau MĂSURATE (pe o probă
 adusă aici, în afara hub-ului, cu suma verificată). Starea: `de verificat` → `rețetă gata` → `adus pe TUF` →
 `trecut de Kronos`. Felurile de text: (a) explicație, (b) întrebare cu răspuns, (c) pas cu pas, (d) discuție.
-Ce s-a respins e în `NU-SE-POATE.md`; întrebările pentru centru în `INTREBARI.md`. Treptele 6–12: sesiunile următoare.
+Ce s-a respins e în `NU-SE-POATE.md`; întrebările pentru centru în `INTREBARI.md`; răspunsurile în `HOTARARI.md`.
+Treptele 9–12: la sfârșit (tura a doua, 24 dec seara).
+
+## Recitirea din 24 dec, 17:35–17:55 (tura a doua, cerută de centru la 17:19)
+Fiecare pagină de mai jos am deschis-o eu în această tură (descărcată și citită textul ei, nu din căutare). **„DE
+RECITIT”** = luat din memorie, dintr-o căutare sau din citirea altui agent; nu intră în nicio rețetă până nu e citit.
+| surse | pagina deschisă (24 dec) | ce scrie | rezultat |
+|---|---|---|---|
+| toate Wikimedia (1.1–1.4, 2.1–2.5, 3.1–3.4, 3.6, 4.1, 4.2, 4.5, 5.2, 5.4, 6.2, 7.1) | `dumps.wikimedia.org/legal.html`, `dumps.wikimedia.org/` | text CC BY-SA 4.0 + GFDL; Wikiștiri CC BY 2.5 (înainte de 25 sep 2005: domeniu public); Wikidata CC0; „fair use” pentru unele texte; politica User-Agent, cel mult 3 conexiuni pe adresă | ✓ confirmat |
+| mărimile arhivelor din 1 dec | `dumps.wikimedia.org/<proiect>/20261201/dumpstatus.json` (12 proiecte) | octeții și sumele SHA-1 | ✓ toate cele trecute în tabele sunt aceleași |
+| 1.5 Tatoeba | `tatoeba.org/en/terms_of_use` | licența implicită a propozițiilor: CC BY 2.0 FR, cu numele autorului | ✓ licența; **DE RECITIT**: „o parte CC0” și mărimea (măsurată de `examene`) |
+| 1.6 UD | `universaldependencies.org/treebanks/ro_rrt/`, `…/ro_nonstandard/`, `…/ro_art/` | „License: CC BY-SA 4.0” la toate trei | ✓ licența; **DE RECITIT**: numărul de propoziții și cuvinte |
+| 1.7 Gutenberg | `gutenberg.org/policy/license.html`, `…/policy/robot_access.html`, `robots.txt` | aproape toate cărțile sunt în domeniul public în SUA; site doar pentru oameni, aducerea automată doar prin oglindă sau `wget -w 2` după pagina lor | ✓ |
+| 2.6 MASSIVE | `huggingface.co/datasets/AmazonScience/massive` (README) | `license: cc-by-4.0` | ✓ |
+| 3.5 ARC | `huggingface.co/datasets/allenai/ai2_arc` (README) | `license: cc-by-sa-4.0` | ✓ |
+| 4.4 GSM8K | `huggingface.co/datasets/openai/gsm8k` (README) | `license: mit` | ✓ |
+| 4.3, 6.1 OpenStax | fișierul `LICENSE` din `openstax/osbooks-prealgebra-bundle` (azi, la `77a933c`, la `751be97`) și din depozitele de biologie, chimie, fizică, anatomie | azi CC BY-NC-SA 4.0 peste tot; `77a933c` = CC BY 4.0 | ✓ depozitele; **DE RECITIT**: `help.openstax.org` (pagina se încarcă doar cu JavaScript, n-am putut-o citi), pagina și prefața fiecărei cărți (cerința centrului, Î7) |
+| 5.1 forall x | `forallx.openlogicproject.org` | CC BY 4.0; părțile din „Lorain County Remix” și „A Modal Logic Primer” sunt „used with permission” | ✓ (cele două părți se scot) |
+| 8.1 MDN | `mdn/content`, fișierul `LICENSE.md` | textul CC BY-SA 2.5; exemplele de cod de după 20 aug 2010 CC0, **cele de dinainte MIT** (cu numele autorului) | ✓ + îndreptare (MIT pentru exemplele vechi) |
+| 8.2 Rust Book | `rust-lang/book`, fișierul `COPYRIGHT` | „Apache-2.0 sau MIT, la alegere” | ✓ lămurit |
+| 2.2 discuțiile articolelor | `wikitech…/Legacy_content_dumps_sunset`, `dumps.wikimedia.org/rowiki/20261201/` | forma veche nu se mai publică după ianuarie 2027; copia din 1 dec e gata pe server | ✓ + îndreptare (fără „zilele 1–6”, Î8) |
+| tot ce scrie „după `examene`” în `NU-SE-POATE.md` | — | — | **DE RECITIT** (sunt respinse, deci nu intră în nicio rețetă oricum) |
 
 ## Regulile comune ale surselor Wikimedia (citite azi)
 - **Licența** (`https://dumps.wikimedia.org/legal.html`): textul e sub **CC BY-SA 4.0 + GFDL**; excepții: **Wikiștiri**
@@ -16,8 +37,11 @@ Ce s-a respins e în `NU-SE-POATE.md`; întrebările pentru centru în `INTREBAR
   trebuie să pună User-Agent-ul proiectului și o singură conexiune.
 - **Arhivele „pages-articles”** au doar articolele și paginile proiectului, **nu și paginile de discuție** (MĂSURAT pe 4
   arhive mici: niciuna nu are spațiul de nume 1). Discuțiile articolelor sunt doar în „pages-meta-current”, care
-  (scrie pe server) se poate lua **doar în zilele 1–6 ale lunii** și **se oprește după ianuarie 2027**; în locul lui vin
-  „MediaWiki Content File Exports” (pagina `wikitech.wikimedia.org/wiki/Legacy_content_dumps_sunset`, citită azi).
+  **nu se mai publică după ianuarie 2027**; în locul lui vin „MediaWiki Content File Exports” (pagina
+  `wikitech.wikimedia.org/wiki/Legacy_content_dumps_sunset`, recitită 24 dec 17:3x). **Îndreptare (tura a doua):**
+  regula „doar în zilele 1–6 ale lunii” scrisă în prima tură **n-o găsesc** nici pe pagina aceasta, nici pe
+  `dumps.wikimedia.org/rowiki/20261201/` (citită azi): acolo `pages-meta-current` din 1 dec e „done” și se poate lua
+  acum (990,6 MB, scrie „Deprecated, sunset in January 2027”). Vezi `INTREBARI.md` Î8.
 - **Unelte:** toate se citesc cu `pachet_kronos` (`bz2`, `xml_wiki`, `wikitext`); fără program nou pentru aducere.
 
 ## Treapta 1 — Limba română
@@ -37,7 +61,7 @@ Ce s-a respins e în `NU-SE-POATE.md`; întrebările pentru centru în `INTREBAR
 | # | sursa | ce e | fel | limba | licența (citită) | mărimea | forma | model / traducere? | starea |
 |---|---|---|---|---|---|---|---|---|---|
 | 2.1 | **Discuțiile Wikipediei RO**: Oracolul + Cafeneaua | întrebări de cultură generală (Oracol) și discuții (Cafenea, mai ales despre Wikipedia) | b, d | ro | CC BY-SA 4.0 + GFDL | 9.230 de fire, 5,80 M simboluri; 6.870 cu răspuns lung (MĂSURAT de Laborator, 24 dec) | deja scoase pe TUF | nu | **adus pe TUF** (preliminar); pasul B5 alege între scoaterea Laboratorului și cea a lui `examene` |
-| 2.2 | **Paginile de discuție ale articolelor** Wikipediei RO (spațiul 1, „Discuție:…”) | oameni care discută conținutul unui articol: surse, greșeli, neclarități — pe toate subiectele | d | ro | CC BY-SA 4.0 + GFDL | arhiva `pages-meta-current` 1.038.715.508 o. față de 796.568.860 la `pages-articles` (SCRIS DE SURSĂ): diferența, ~242 MB comprimat, cuprinde discuțiile **și** paginile utilizatorilor (SOCOTIT; partea discuțiilor nemăsurată) | XML bz2; doar zilele 1–6 ale lunii, până în ian 2027 | nu | de verificat — **cea mai mare sursă de discuție în română pe care o văd**; atinge date despre oameni → `INTREBARI.md` Î2 |
+| 2.2 | **Paginile de discuție ale articolelor** Wikipediei RO (spațiul 1, „Discuție:…”) | oameni care discută conținutul unui articol: surse, greșeli, neclarități — pe toate subiectele | d | ro | CC BY-SA 4.0 + GFDL | arhiva `pages-meta-current` 1.038.715.508 o. față de 796.568.860 la `pages-articles` (SCRIS DE SURSĂ): diferența, ~242 MB comprimat, cuprinde discuțiile **și** paginile utilizatorilor (SOCOTIT; partea discuțiilor nemăsurată) | XML bz2; ultima copie publicată: cea din ianuarie 2027 (copia din 1 dec e pe server acum) | nu | de verificat — **cea mai mare sursă de discuție în română pe care o văd**; atinge date despre oameni → `INTREBARI.md` Î2 |
 | 2.3 | **Wikivoyage RO**, `rowikivoyage-20261201` | ghiduri de călătorie: cum ajungi, ce vezi, sfaturi | a, c | ro | CC BY-SA 4.0 + GFDL | arhiva 1.112.485 o.; 939 de articole, 2,16 M caractere de wikitext (MĂSURAT, SHA-1 `e952d262…`) | XML bz2 | nu se vede | de verificat (mic) |
 | 2.4 | **Wikivoyage EN**, `enwikivoyage-20261201` | aceleași, în engleză, mult mai multe | a, c | en | CC BY-SA 4.0 + GFDL | arhiva 133.409.953 o. (SCRIS DE SURSĂ) | XML bz2 | nu | de verificat |
 | 2.5 | **Wikibooks EN**, `enwikibooks-20261201` | Cookbook (rețete), manuale „cum se face”, Wikijunior (cărți pentru copii) | a, c | en | CC BY-SA 4.0 + GFDL | arhiva 204.304.863 o. (SCRIS DE SURSĂ); Cookbook-ul curat: 1.193 de rețete, 1,02 MB (MĂSURAT de `examene`, copia 2022) | XML bz2 | nu se vede | Cookbook: rețetă gata la `examene`; restul de verificat |
@@ -84,8 +108,8 @@ vine doar din Wikipedia și din cele 34 de pagini de Wikimanuale.
 | 6.1 | **Manualele OpenStax de științe**, versiunile CC BY (Biology 2e, Concepts of Biology, Chemistry 2e, Chemistry: Atoms First 2e, University Physics 1–3, Anatomy and Physiology 2e) | manuale de liceu / început de facultate | a, c | en | ca la 4.3: azi CC BY-NC-SA 4.0 (fișierul `LICENSE` din `openstax/osbooks-biology-bundle`, `…-chemistry-bundle`, `…-university-physics-bundle`, `…-anatomy-physiology`, citit azi); înainte CC BY 4.0 — de verificat depozit cu depozit | nemăsurat | Î7 |
 | 6.2 | **Wikiversity EN**, `enwikiversity-20261201` | cursuri și lecții scrise de voluntari | a, c | en | CC BY-SA 4.0 + GFDL | arhiva 116.806.867 o. (SCRIS DE SURSĂ); Wikiversity în română nu există pe server | de verificat (calitate inegală — proba) |
 | 7.1 | **Wikisource EN**, `enwikisource-20261201` | cărți vechi în engleză, documente istorice | a | en | CC BY-SA 4.0 + GFDL; operele, mai ales domeniu public | arhiva 3.453.940.263 o. (SCRIS DE SURSĂ) — **peste 5 GB desfăcut**: aprobarea centrului (punctul 7) | de verificat |
-| 8.1 | **MDN** (documentația web: HTML, CSS, JavaScript), depozitul `mdn/content` | documentație cu exemple | a, c | en | textul **CC BY-SA 2.5**; exemplele de cod puse după 20 aug 2010 **CC0** (`LICENSE.md` din depozit, citit azi) | nemăsurat | de verificat; se ia din git, nu de pe site |
-| 8.2 | **„The Rust Programming Language”**, depozitul `rust-lang/book` | carte de programare cu exemple | a, c | en | MIT și Apache-2.0: depozitul are `LICENSE-MIT` și `LICENSE-APACHE` (citite azi); README-ul nu spune care se aplică — de lămurit la B7 | nemăsurat | de verificat |
+| 8.1 | **MDN** (documentația web: HTML, CSS, JavaScript), depozitul `mdn/content` | documentație cu exemple | a, c | en | textul **CC BY-SA 2.5**; exemplele de cod puse după 20 aug 2010 **CC0**, cele de dinainte **MIT** (`LICENSE.md` din depozit, recitit 24 dec) | nemăsurat | de verificat; se ia din git, nu de pe site |
+| 8.2 | **„The Rust Programming Language”**, depozitul `rust-lang/book` | carte de programare cu exemple | a, c | en | **Apache-2.0 sau MIT, la alegere** (fișierul `COPYRIGHT` din depozit, citit 24 dec) | nemăsurat | de verificat |
 
 ## Ordinea în care le-aș aduce (treptele 1–5) și de ce
 1. **Wikipedia RO pe domenii (3.1)** și **discuțiile (2.1)** — sunt deja pe TUF: nu se descarcă nimic, doar se taie și se
@@ -94,8 +118,8 @@ vine doar din Wikipedia și din cele 34 de pagini de Wikimanuale.
    octeții de mai sus), aceeași licență, aceleași unelte (`pachet_kronos`), o singură rețetă. Ajută exact unde Kronos e
    slab (limba curată, povești, proverbe, dicționar). Licența limpede; aducerea ușoară.
 3. **Paginile de discuție ale articolelor (2.2)** — câștigul cel mai mare pentru conversația în română, dar cere: regulile
-   de date personale (ca `DISCUTII.md`), părerea centrului și fereastra zilelor **1–6 ianuarie 2027** (după ianuarie,
-   altă formă de arhivă). Dacă centrul e de acord, rețeta trebuie gata **înainte de 1 ianuarie**.
+   de date personale (ca `DISCUTII.md`; aprobat cu condiții, `HOTARARI.md` Î2). Ultima copie în forma veche e cea din
+   ianuarie 2027; copia din 1 dec 2026 se poate lua chiar acum (Î8). Rețeta trebuie gata înainte de 1 ianuarie.
 4. **Simple English Wikipedia (3.2)**, apoi **Wikivoyage EN (2.4)** și **Wikibooks EN (2.5)** — engleză curată și simplă;
    ~700 MB comprimat împreună (SOCOTIT); întâi după ce româna e pusă pe rafturi.
 5. **UD (1.6)** — mic, util doar pentru gramatică; **Gutenberg (1.7)** — aproape nimic nou.

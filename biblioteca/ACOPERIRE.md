@@ -39,7 +39,7 @@ amestecului, `CE-AVEM.md`). Wikipedia nu e încă tăiată pe domenii (pasul B2)
 - În **engleză** există bucăți mici, dar curate, pentru (b) și (c) (GSM8K, ARC, Cookbook, MBPP, Exercism — toate la
   `examene`, toate sub 4 MB).
 - Cele mai mari câștiguri pe care le văd acum, în ordine: (1) **Wikipedia tăiată pe domenii** (B2: face din ≈720 MB
-  rafturi pentru treptele 3, 4, 6, 9, 10); (2) **discuțiile articolelor Wikipedia** (Î2; fereastra 1–6 ianuarie);
+  rafturi pentru treptele 3, 4, 6, 9, 10); (2) **discuțiile articolelor Wikipedia** (Î2 aprobat cu condiții; ultima copie în forma veche: ianuarie 2027, vezi Î8);
   (3) **pachetul „Wikimedia RO mic”** (Î1: dicționar, proverbe, cărți, călătorii, știri — ≈86 MB comprimat);
   (4) **manualele OpenStax în versiunea CC BY** (Î7; în engleză, dar acoperă treptele 4, 6 și 10).
 - Golurile care nu se umplu cu ce e liber azi (în română): manuale școlare, culegeri de probleme, legi (până la B4),
