@@ -1,0 +1,4 @@
+reluarea (Adam-mini, 8 x 256, sămânța 9): 40 de pași dintr-o bucată față de 20 + 20 cu starea salvată
+pasul: 40 40
+cea mai mare diferență în greutăți: 0.0
+pierderile pe loturi la fel: True
