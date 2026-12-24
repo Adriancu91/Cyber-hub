@@ -1,23 +1,20 @@
 # Stare: e25-revizie-motor (Echipa 25, temporară)
-**Actualizat:** 2026-12-24 17:38 (ora României) · sesiunea 13 (cloud, fără placă; doar citire de cod și de rapoarte)
+**Actualizat:** 2026-12-24 18:38 (ora României) · sesiunea 14 (cloud, fără placă; doar citire de cod și de rapoarte)
 
-## Rundele 1–5 gata. Notele 16:22 / 16:26 gata. Nota 16:45: (1) și (2) gata.
-0. **`PUNCT-88000.md`** (nou, nota 16:45 (1)): rândurile DP (r), (b), (m), (a) pe `ca2d946` și `--ram-vram --stare-ram` / `--p-comun` pe `fa2e17d` **nu ating** `punct.ck`, acordul, modelele din `punct-513/` sau pachetul — **sigur** (două încuietori: fără `--punct-513` punctele sunt oprite, `ciclu.rs:3977` → `gpu_i14.rs:17964-17975`; ≤ 26.000 de pași = probă, `punct-proba.ck`, fără pază și fără model). Dovada: `antrenare punct-513` primul și ultimul în listă, același sha256. În aceeași listă NU: `punct-nou`, `model-513`, `roteste`, `copiaza-pachet`.
-0b. **`NOAPTEA-B.md` B-0a + B-8** (nota 16:45 (2)): pe `fa2e17d` memoria lui B = rândul `forma din reteta (L5, P6-605): poarta …` (CALCUL ≈ 4.794 MiB, marja ≈ 4.900 → INCAPE, probabil); `LA LIMITA` oprește noaptea (nu e probă).
-1. **Reluarea lui A2** (`NOAPTEA-A2.md` 2c, raportul `1624`): predicția s-a adeverit — NaN iar la 90.290, pierderea 2,7153902; toate cele 913 rânduri `pas-lung` identice la octet (și cele 23 refăcute). **Determinist (sigur):** o reluare neschimbată cade mereu acolo. Punctul 88.000 neatins.
-2. **`PAZA-NAN.md`** (nou): pazele P0–P7 una lângă alta (lotul sărit de mână, pas sărit automat pe procesor / pe placă, scara dinamică, pasul refăcut cu S / 2, cap-atenție-norme pe 32 de biți, S fix după formă, saturare, steag de depășire), cu ce schimbă în matematică, față de Kronos, viteza, codul, sigur / probabil. Plus ce se poate citi de pe placă (a–d) și predicția mea (scrisă înainte).
-   - **Sigur, nou:** (i) când OS vede NaN, `opt_step` a rulat deja și w, m, v sunt NaN în VRAM pe tot modelul (`gnorm.comp:60-62`, `opt_step.comp:95`); discul e curat. (ii) `q8_scale(∞)` = 1,0 (`q8_div.glsl`, urmărit de două ori + emulat): o depășire care intră doar pe 8 biți devine gradient greșit, dar finit (K3). (iii) pragul tăierii din listă depinde de S (`grad_accum.rs:375-376`): o pază care schimbă S trebuie să schimbe și pragul, și 1/(S·n). (iv) S e fix 16.384 pentru orice formă (OS `gpu_i14.rs:16034`).
-   - **Probabil:** S schimbat cu puteri ale lui 2 dă aceiași biți pe 8 biți și pe f16 în afara subnormalelor → P2 / P3 / P5 aproape nu schimbă matematica. La pasul sărit pe procesor (P1), pre-trimiterea pasului următor (`--doua-locuri`) trebuie oprită pe granița pasului, altfel pas tăcut pe greutăți vechi.
-3. **`NOAPTEA-B.md` § NaN la zi:** reluarea fără schimbare nu repară B; marginea la B e pe jumătate (S / rânduri 10,67 față de 5,33, 16 straturi). Propunere: S = 8.192 la B + pas sărit automat, înainte de noapte.
+## Rundele 1–5 gata; notele 16:22 / 16:26 / 16:45 gata. Acum: citirea probelor de diseară.
+0. **`DP-DISEARA.md`** (nou): rândurile DP (r), (b), (m), (a) de la 18:01–18:09 (`ciclu-auto-20261224-1801/1804/1807/1809`) **n-au rulat**, toate patru, cu `NU A RULAT: reteta 1 are faza pe bucati (K = 4)… nimic trimis` (r. 216 / 201 / 202 / 201). Pe disc e S230, iar `--ferestre-pachet` fără `--faza-bucati` refuză K ≠ 1 (`antrenare_mini.rs:1393-1395` pe `ca2d946`). **Sigur.** Punctul 88.000 neatins (nimic trimis). Am greșit „nota mică” din `PUNCT-88000.md`: rândurile nu pot rula pe S230 deloc.
+   - **Propunerea (varianta A):** aceleași 4 rânduri **fără `--ferestre-pachet`**. Datele vin atunci de pe disc, cu sămânța 0 (doar citite), startul din S230, iar mărirea nu cere ferestre (`gpu_i14.rs:15561-15576`). Punctul și pachetul rămân neatinse (sigur). DP-1 / DP-2 / DP-3 își păstrează sensul. Predicția e scrisă înainte (§3).
+   - **Nu:** `--faza-bucati` (cere `--punct-513`, `--mareste-16` e refuzat „nu cu faza pe bucati”, iar faza 1 are doar 128 de poziții) și nici alt pachet pe disc (ar rescrie S230).
+   - **Pentru B (sigur):** pe `ca2d946` mărirea în OS + faza pe bucăți = refuz, deci B pe ferestrele S230 merge doar pe drumul W.
+1. **Rândul `--nefinit-unde` (`be9219b`)** (DP-DISEARA §4): nu scrie niciun punct și niciun model (`ckpt_at` cere `!nf_where`, r. 18455; singurul loc de scriere e r. 20226). **Sigur**, urmărit de două ori. Dovada: rândul `puncte de control scrise in aceasta rulare: 0` + sha256 din `antrenare punct-513` înainte și după.
+2. Rămân valabile: `PUNCT-88000.md` (răspunsul despre punct), `PAZA-NAN.md`, `NOAPTEA-B.md`, `NOAPTEA-A2.md`, `VERIFICA-NOAPTE.md`, `PARITATE-8.md`, `M1-BLOCAT.md`, `B-PORNIRE.md`, `PREDICTIE-MEMORIA.md`.
 
-PREDARE → centru: `PUNCT-88000.md` (răspunsul pentru probele de diseară; se verifică cu sha256 din `antrenare punct-513` la început și la capăt).
-PREDARE → kronos (prin centru): `PAZA-NAN.md` § 2 (tabelul) și § 4 — hotărârea: lot / pas sărit permis? S după formă = aceeași rețetă? Pentru A2: diagnosticul (§3 a, b), apoi P0 sau P3. Se verifică pe rândurile citate.
-PREDARE → cyber-universe (prin centru): `PAZA-NAN.md` § 4 „OS” (opțiunea „sari pasul”, opțiunea pentru S, legarea `--nefinit-unde`, pre-trimiterea la P1, pragul tăierii cu S); `NOAPTEA-B.md` § NaN.
-PREDARE → cyber-gpu (prin centru): `PAZA-NAN.md` §1a, §1b, P1g / P7 și cele două probe de SIMULARE din § 4.
-Rămân valabile: `VERIFICA-NOAPTE.md`, `NOAPTEA-A2.md`, `PARITATE-8.md`, `M1-BLOCAT.md`, `B-PORNIRE.md`, `PREDICTIE-MEMORIA.md`.
+PREDARE → centru: `DP-DISEARA.md` §2 (cele 4 rânduri DP refăcute, fără `--ferestre-pachet`) și §4 (proba `--nefinit-unde` nu atinge punctul). Se verifică pe rândurile din raport citate acolo.
+PREDARE → cyber-universe (prin centru): `DP-DISEARA.md` §1–2: cererea DP de pe `ca2d946` / `8890844` presupune un pachet fără bucăți; cu S230 pe disc trebuie scoase ferestrele (sau OS-ul primește o cale pentru ferestre K = 4 fără faza pe bucăți).
+PREDARE → kronos (prin centru): `PAZA-NAN.md` § 2 și § 4 (neschimbat).
 
 ## Ce urmează
-- Citirea rezultatului `--nefinit-unde` / probei S / 2 când apar (față de predicția din `PAZA-NAN.md` §3).
-- `NOAPTEA-B.md` la zi când intră L2 / L5 sau o pază. Memoria lui 16 × 768 din cifre MĂSURATE după M-1 / M-2.
+- Citirea rândurilor DP refăcute, a probei `--nefinit-unde` și a probei S / 2, când apar, față de predicții (`DP-DISEARA.md` §3, `PAZA-NAN.md` §3).
+- M-1 / M-2 (`fa2e17d`): memoria lui 16 × 768 din cifre MĂSURATE. `NOAPTEA-B.md` la zi la o pază NaN.
 
 ## Blocaje: niciunul.
