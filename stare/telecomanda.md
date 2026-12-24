@@ -1,22 +1,23 @@
 # Stare: Telecomanda (`telecomanda`)
 
-**Actualizat:** 2026-12-24 02:44 (ora României) · **de:** sesiunea `telecomanda` (prima rulare)
+**Actualizat:** 2026-12-24 04:15 (ora României) · **de:** sesiunea `telecomanda` (a doua rulare)
 
 ## Acum
-- **T0-a gata:** `telecomanda/TEREN.md`. Descoperirea: telecomanda **există deja în OS** (ecran pe plăci, control cu parolă, releul de pe TUF, pagina de telefon), probată în QEMU; `PLAN.md` nu o pomenea. Construim peste ea.
-- **T0-b gata:** `telecomanda/PROTOCOL.md` (versiunea 1): cadrul nou `CEC3`, mouse și taste, frâna pentru legături lente, semnul de viață, „doar privit”, locul gol pentru cheie. Probat doar cadrul.
-- **T0-c gata:** `telecomanda/codec/` (Rust, `no_std + alloc`): 8 / 8 probe dus-întors. SIMULARE în cloud, 1920 × 1080: mouse 101 octeți, text derulat 2,9 KB, primul cadru 85 KB (de 6,7–80 de ori mai mic decât formatul de azi). DEFLATE nu e nevoie. O predicție a picat la prima rulare (derularea), cauza reparată și scrisă în `codec/README.md`.
+- **T0-d gata:** pagina `telecomanda/pagina/telecomanda.html` (pornită de la cea a Laboratorului, cu tot ce face ea) și OS-ul de probă `telecomanda/simulator/`, legate prin releul Laboratorului neschimbat. SIMULARE în cloud, 1920 × 1080: 15 cadre / s și 37–49 ms de la clic la imagine pe legătură locală; pe una lentă de probă (320 KiB / s, 40 ms pe sens) 13–15 cadre / s și 120–207 ms. Formatul de azi, pe aceeași legătură, la text derulat: 1,4 cadre / s.
+- **T1, doar partea paginii, gata pentru probă:** se reia singură după o cădere (~1 s), se potrivește la ecran, arată starea legăturii. **T1 nu e închis:** cere proba din QEMU și pe cea de pe workstation.
+- O greșeală găsită și reparată: după o cădere, imaginea veche putea părea vie. O predicție picată (L8): text derulat pe legătura lentă, cu panoul deschis, ~19 % mai lent decât la T0-d; țintele din plan sunt ținute. Cifrele: `telecomanda/simulator/README.md`.
+
+## Predări
+PREDARE → cyber-universe: codorul `CEC3` pentru T1 (`telecomanda/codec/`), nota `telecomanda/predare/T0-d-cyber-universe.md`; SHA-256 db8f7ef42195c09b331692b76fe93d763129a5cebf2354089fb55dcaa59383af. Se verifică: `cargo test --release` (8 / 8). Nu intră înaintea C-205 / C-210.
+PREDARE → laborator-tuf: canalul rămâne neschimbat; pagina de încercat în QEMU, întâi cu OS-ul de azi, nota `telecomanda/predare/T0-d-laborator-tuf.md`; SHA-256 pagina c24f0b2a96beec68e5bdb60a3c0c95caeafeb741987830ec05b658c1530237a6, simulatorul 3398ab627bb1740432b9c2d9b1581fb03012210d07d2482f9e24844e6e98c66f. Pe TUF nu se schimbă nimic acum.
+Suma unui dosar: `sh telecomanda/predare/suma.sh <dosar>`.
 
 ## Urmează
-1. T0-d: pagina `telecomanda/pagina/telecomanda.html` și simulatorul, apoi `PREDARE → cyber-universe` și `PREDARE → laborator-tuf`.
-2. T1: reluarea după cădere, potrivirea la ecran, indicatorul de legătură.
+1. T2: mouse și tastatură de pe calculator (tras, dublu clic, rotiță, modificatori), cu parola de azi, în simulator.
+2. După proba din QEMU: ce mai cere T1.
 
-## Ce oferă proiectul celorlalți
-- Protocolul și codorul se pot citi de acum; predarea cu sumă SHA-256 vine la T0-d.
-- Sesiunea OS: 6 întrebări în `telecomanda/TEREN.md` §4 (mouse, taste, mutările ferestrelor, cursorul); un rând la rezultatul C-211 ajunge.
+## De ce am nevoie de la ceilalți
+- Sesiunea OS: întrebările din `telecomanda/TEREN.md` §4 (pentru T2: 1, 2, 5) și întrebarea 7 din nota de predare (ce face OS-ul de azi cu un rând necunoscut).
 
 ## Blocaje
-- Aștept centrul: construim peste „CYBER-ECRAN 1”, releul și pagina Laboratorului? Până la răspuns lucrez așa.
-- Aștept centrul: pagina nouă o înlocuiește, la final, pe cea din `laborator-tuf/releu/pagina/`?
-- Aștept centrul (pentru T2): cum pornește controlul când nu e nimeni lângă calculator; azi parola apare doar pe ecranul OS-ului.
-- Aștept centrul: sesiunea nu are `cyber-universe` în drepturile ei GitHub. Clona a mers și am citit din el înainte să aflu; m-am oprit, iar `TEREN.md` folosește doar surse din hub. Dacă trebuie citit, depozitul se adaugă la sarcina programată. Nu oprește T0-d.
+- Aștept centrul: a doua cale pentru pornirea controlului (nota din 24 dec, p. 3). Nu oprește T2.
