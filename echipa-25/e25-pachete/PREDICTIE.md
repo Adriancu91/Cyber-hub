@@ -649,3 +649,12 @@ din uneltele obișnuite ale sistemului (`bzip2` 1.0.8, `xml.etree` din Python 3.
   tabelul. Același fișier la octet cu 1 interval și cu 8+ intervale, și cu unirea feliilor din runda 12.
 - **Socoteala pentru 1,45 miliarde de vederi (SOCOTIT, nu măsurat):** tabelul `s3,t` ~3–8 octeți pe vedere → 4–12 GB pe disc;
   15–35 de minute pe un fir cu un buget de 2 GB (~40 de treceri peste șir); fără cele 26–35 GB de felii.
+
+### Rezultatul (1) / (1′), scris după probe, 24 dec 13:20
+- **Identic la octet din prima** (fără nicio reparație; prezisesem 0–2): 6 pachete ale uneltei Kronos × 2 margini × 9 tăieri ×
+  4 bugete, plus 3 șiruri sintetice × K 1–4 × 2 margini × 9 tăieri × 3 bugete, plus programul pe disc. O stricare făcută
+  înadins (ordinea la egalitate din `primele`) pică în ambele probe: testul vede.
+- **Octeții:** `s3,t` 7,36 pe vedere (în 6,5–8,5 ✓); `s2,t` 7,04 (prezisesem 5–6,5 ✗: la V = 16.384, `s2` scoate doar 285 de mii
+  de contexte de lungime 2, pentru că cele mai lungi văzute o dată le scotea deja `s3`).
+- **Timpul:** 0,19–0,32 µs pe vedere (prezisesem 0,5–1: mai repede). **RAM:** bugetul + ~60 MB ✓. **Discul:** 1,11 × tabelul
+  (prezisesem ~2 × la lipire: mai puțin, pentru că fiecare tablou temporar se șterge imediat ce e copiat).

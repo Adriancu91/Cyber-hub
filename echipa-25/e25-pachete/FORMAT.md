@@ -697,3 +697,25 @@ tabele refăcute în Rust cu același generator (`Random(1411)`); funcția Krono
   cu pyarrow din prima**: 442.389 de rânduri, 11.801.874 de octeți, SHA-256 `e8d226b4e32cd75b5eb7c3995b5593cfb08c6f3baaa158f7260ee5f43325e31c`,
   2,5 s; plus 5 fișiere mici scrise de pyarrow 27.0.0 (Snappy + dicționar, fără arhivare + PLAIN, pagini v2, pagini mici și
   5 grupuri, `required`) identice, cel cu o valoare lipsă refuzat, vectori Snappy / RLE / Thrift scriși de mână.
+
+## 33. Tabelul tăiat direct din pachet: `numara_pachet --taiat` (runda a treisprezecea; `pachet_kronos::numara_taiat`; formatul `MEMNUMv2` al lui e25-memoria)
+- **Ce iese:** `tabel.memnum2`, exact fișierul `MEMNUMv2` pe care îl dă `numarari::uneste(<felii>, <taieri>)` peste feliile §31
+  (aceeași numărare a vederilor, aceeași margine, aceleași tăieri), + `manifest.json` (regula, intervalele, intrările,
+  contextele și perechile pe nivel, octeții, sumele, RAM și disc de vârf, secundele). Regula: `-` sau `sL`, `pK`, `t`
+  despărțite de virgulă (ca la unealta lui e25-memoria; `s3,t` = a34 + b, `s2,t` = a234 + b).
+- **De ce se poate fără felii („sigur”, urmărit de două ori și probat):** cheia întoarsă are în biții de sus simbolul cel mai nou
+  al contextului, s[p − 1]; părintele (cheia >> 16) și copiii au același simbol cel mai nou. Pe un interval [a, b) al lui
+  s[p − 1] sunt deci toate intrările contextelor lui, din tot pachetul: totalul folosit de „văzut o dată” e cel întreg, iar
+  `fii` se leagă în interval. Intervalele la rând = ordinea fișierului. Copilul păstrat are mereu părintele păstrat (totalul
+  copilului ≤ totalul părintelui), ca în `uneste`.
+- **Pașii:** (1) o trecere peste șir: unigramele (vederile fiecărei poziții, p ≥ margine) și, pe fiecare simbol c, câte intrări
+  (p, k) cu s[p − 1] = c și cel puțin o fereastră care cuprinde perechea; (2) intervale de simboluri la rând cu cel mult
+  `--ram-mb` × 2^20 / 16 intrări (un simbol mai mare stă singur); (3) pe interval: o trecere care ia intrările lui
+  `(cheie << 64 | următorul << 32 | vederi)`, sortare, adunarea celor egale, tăierea pe context (aceeași regulă și ordine ca
+  FORMAT.md-ul lui e25-memoria), cele 6 tablouri pe nivel scrise în ordine în fișiere temporare; `start[0] = 0` la început,
+  ultimul `fii` la sfârșit; (4) lipirea: antet + `uni` + tablourile cu completarea la 8, SHA-256 din mers, temporarele șterse
+  pe rând.
+- **Memoria:** 16 octeți × intrările celui mai mare interval + ~60 MB; **discul:** tabelul × ~1,11. Nimic nu ține tabelul în RAM.
+- **Probe** (`tests/numara_taiat.rs`): identic la octet cu `numarari::uneste` peste feliile lui `numara` pe cele 6 pachete ale
+  uneltei Kronos (×2 margini × 9 tăieri × 4 bugete: un interval … câte un simbol pe interval) și pe șiruri sintetice (V = 12,
+  K = 1 … 4); treptele și codul lor = `numarari::v2`; programul pe disc (buget 1 MB) = unirea feliilor. Măsura: `MASURA-NUMARA.md`.
