@@ -13,6 +13,8 @@
 4. La următoarea vizită la workstation: BIOS-ul (pornirea singură după o pană de curent + ordinea de pornire), ceasul de pază (probă cu tine lângă), tokenul pentru stick, contul de e-mail pentru OS (pus de tine pe stick). La laptopul TUF: încărcătorul și bateria (restul ți-l spune centrul în chat).
 5. De hotărât când vrei: ideea ta „Data Pool” ca experiment la Kronos (`studiu/2026-12-23_data-pool/`); restul hotărârilor din `studiu/2026-12-22_analiza-intreaga/ANALIZA.md` §5.
 
+**Tot ce e început și neterminat sau pus pe pauză, pe priorități (55 de lucruri, 24 dec 19:3x):** `centru/COADA-MARE.md`.
+
 ## Proiectele, un rând fiecare
 - **Kronos:** în noaptea 23 → 24, brațul A (datele fără textele scrise de alte modele) a trecut în OS: română **1,144** (K-C1: 1,240), cea mai bună de până acum; fabulele și `examen_bpb` au urcat, cum era de așteptat după ce textele acelea au ieșit. Acum notele lui în Windows (S228); apoi proba A-2 „memoria numărată la ieșire”, doar pe procesor. Mărirea la 16 × 768 e aprobată (23 dec 10:40), după regula A / B.
 - **Cyber Universe OS:** mutarea C-203 gata (p. 1–6); toate cele 6 părți ale punții (C-206) sunt în cod și își așteaptă probele; pentru Programul ×10 (C-210): M-1 reparat, M-2 „P comun” și viteza nr. 4 în candidați noi.
