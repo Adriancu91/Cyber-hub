@@ -476,3 +476,32 @@ Oprirea de urgenta e activa.
 
 **De stiut:** „gh-ia” a cerut acces la fisierul cu cheia GitHub de pe stick. Firul 132 s-a inchis normal (cod 0). Reteaua merge la 100 Mb/s, iar in lista de lucrari nu e nicio lucrare.
 
+2026-12-24 14:32 tura 75
+**Ce ruleaza:** lista automata e la pasul 5 din 6, un test pe placa video de 170.000 de pasi (loturi de 6, punct de salvare la 4.000). Raportul se scrie in /usb/auto/raport-20261224-1154.txt.
+
+**Cifre:** calculatorul merge de circa 2 ore si 49 de minute. Memorie folosita aproximativ 7,2 GiB, libera circa 120 GiB. Reteaua e conectata la 100 Mb/s. Jurnalul nou nu arata cate pasi s-au facut, viteza, pierderile sau temperatura.
+
+**Abateri:** nicio eroare si niciun avertisment. Randurile noi sunt doar scrieri repetate in registrele placii video, plus nota „C-55 gpu lant: fereastra cu Adrian (P6-42)” care se tot repeta. Nu e nicio lucrare pusa in coada.
+
+2026-12-24 14:43 tura 80
+**Ce ruleaza:** lista automata e la pasul 5 din 6, un test pe placa video cu 170.000 de pasi (raport: raport-20261224-1154.txt). Calculatorul e pornit de aproximativ 3 ore.
+
+**Placa video:** 67 °C, incarcata 100%, memoria ei 72%. Consuma 280 W, aproape de limita de 290 W. Placa e incetinita de un motiv cu codul 0x4, care nu e caldura.
+
+**Memoria:** sunt folositi aproximativ 7,2 GiB si liberi aproximativ 120 GiB.
+
+**Lipsesc:** jurnalul nu arata inca pasul atins, viteza sau pierderile din test.
+
+**Abateri:** nu sunt erori sau avertismente. Reteaua e conectata (100 Mb/s). Jurnalul contine doar scrieri repetate in placa video.
+
+2026-12-24 14:55 tura 85
+**Acum ruleaza** pasul 5 din 6 al listei automate: testul placii video, programat pentru 170.000 de pasi, lot 6. Calculatorul e pornit de aproximativ 3 ore si 11 minute.
+
+**Placa video:** 65,9 °C, nucleu la 1920 MHz, memorie la 9501 MHz, stare P0. Nucleul e incarcat 100%, memoria 75%. Consuma 279 W din limita de 290 W.
+
+**Incetinire:** placa raporteaza codul 0x4, care nu e termic. Toate citirile au reusit.
+
+**Memoria calculatorului:** 7,2 GiB folositi, 120,5 GiB liberi. Reteaua merge la 100 Mb/s.
+
+**Abateri:** nu apar erori sau avertismente. Randurile noi nu contin pasii facuti, viteza sau pierderile testului, asa ca progresul nu se vede inca.
+
