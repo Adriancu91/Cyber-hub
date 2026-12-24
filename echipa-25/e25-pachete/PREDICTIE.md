@@ -526,3 +526,22 @@ din uneltele obișnuite ale sistemului (`bzip2` 1.0.8, `xml.etree` din Python 3.
   cu pașii separați. Stricarea: o sumă greșită **oprește programul** (predicția spunea „schimbă manifestul”; am ales să
   oprească, fiindcă o arhivă greșită nu trebuie să ajungă în bucată) — pică, cum trebuie.
 - `cargo test`: 84 verzi + 2 la cerere (erau 74 + 1).
+
+## Runda a unsprezecea (nota centrului 24 dec 09:34) — scris ÎNAINTE de probe, 24 dec ~10:15
+- **(1) `reordoneaza` + `verifica`** (unealta Kronos `unelte/pachet_os_a2.py`, `df6b791`), proba pe pachetele S219 mici
+  din `tests/aur/pachet_intreg/pachete/` (făcute de unealta Kronos), cu mai multe praguri / semințe, fără start, cu start
+  KGR1 bun (scris cu `exporta_greutati.scrie`) și cu starturi greșite (altă formă, un NaN, un tensor Q8_0, prag 0 / N).
+  **Prag:** toate fișierele dosarului nou (`ferestre.bin`, `index.json`, `FORMAT.md`, `reteta.json`, `SHA256SUMS`,
+  `start_f32.kgr`) identice la octet cu ale uneltei; refuzurile în aceleași cazuri; `verifica` dă același `ok` și aceleași
+  probleme pe pachetul bun și pe 5 stricări (fereastră schimbată, două ferestre schimbate între ele în coadă, sămânță
+  greșită, `index.json` schimbat, cheie în plus în rețetă). Ce cred: ferestrele, indexul, FORMAT.md identice din prima
+  (sunt copii și permutarea cu `shuffle`, deja dovedit); `reteta.json` poate cere o reparație (ordinea cheilor, calea
+  relativă `_rel`); raportul întreg al lui `verifica` (cu `round(x, 4)` din Python) identic după cel mult 2 reparații.
+
+### Rezultatul (1), scris după probă, 24 dec ~10:20
+- **Identic din prima, tot:** 8 / 8 dosare (toate fișierele, inclusiv `reteta.json` cu `start` / `ordine` / `sha256` și
+  calea relativă), 7 / 7 refuzuri cu același mesaj, 13 / 13 rapoarte `verifica` la octet, 2.871 / 2.871 `round`. Predicția
+  aștepta 1–2 reparații la rețetă și la `round`: n-a fost nevoie. Proba de control: cu sămânța mutată cu 1 sau un spațiu în
+  textul `ordine`, 4 din cele 6 teste pică.
+- Neașteptat (al uneltei, nu al nostru): pe pachetele mici `verifica` spune `ok: false` chiar pe pachetul bun, fiindcă
+  pragul ±0,5 puncte pe grupă e prea strâns pentru câteva sute de ferestre. Pe pachetul adevărat (4 milioane) nu contează.

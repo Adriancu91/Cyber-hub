@@ -21,6 +21,9 @@
 //! - [`wiki_nou`]: bucata nouă de Wikipedia; [`bz2`] (dezarhivarea), [`xml_wiki`] (paginile arhivei) și [`wikitext`]
 //!   (wikitext → text, regulile din `../WIKITEXT.md`): de la arhiva `.xml.bz2` la bucată, fără nimic din afară.
 //!
+//! - [`a2`]: a doua noapte pe ferestre nevăzute (`unelte/pachet_os_a2.py`: `reordoneaza`, `verifica`), cu cititorul
+//!   `KGR1` al startului ([`kgr`]).
+//!
 //! Nu face: `start_f32.kgr` (greutățile de start se trag pe placă, cu generatorul plăcii; vezi `../FORMAT.md` §7, Î5).
 //! Fără `std`, fără dependențe: se poate lega în nucleul OS-ului.
 
@@ -28,6 +31,7 @@
 
 extern crate alloc;
 
+pub mod a2;
 pub mod amestec;
 pub mod blake2b;
 pub mod bucati;
@@ -41,6 +45,7 @@ pub mod generator;
 pub mod harta;
 pub mod json;
 pub mod kfe1;
+pub mod kgr;
 pub mod numere;
 pub mod ortografie;
 pub mod pyjson;

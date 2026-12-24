@@ -607,3 +607,35 @@ identică. Stricări: 3 din 4 pică; `round` naiv nu pică pe aceste 9 fracții 
 - **Ieșiri:** `antrenare.txt`, `validare.txt` (`text\n<|endoftext|>\n`), `manifest.json` (indent 1, cheile în WIKI-NOU.md §3).
 **Proba:** `tests/wiki_nou.rs` (`proba/bucata_wiki_nou.py`, `proba/valori_wiki_nou.py`): manifest identic la octet pe
 161 de articole (153 din arhiva din 1 dec 2026 + 8 scrise de noi); ferestrele identice cu ale uneltei Kronos.
+
+## 28. A doua noapte: `reordoneaza` / `verifica` (runda a unsprezecea; `unelte/pachet_os_a2.py`, Kronos `df6b791`, din cod și măsurat)
+- **Ordinea nouă** = indicii vechi `prag … N−1` în ordinea lor, apoi `0 … prag−1` după `random.Random(samanta).shuffle`
+  (Python 3.12: pentru `i` de la `len−1` la 1, `j = _randbelow(i+1)`, schimbă `i` cu `j`); `0 < prag < N`, altfel
+  „pragul P trebuie să fie între 1 și N−1”. Fiecare fereastră (început `i64` + grupă `u8`) rămâne aceeași; antetul KFE1 și
+  numele grupelor neschimbate. `pachet_kronos::a2::ordine_a2`.
+- **Dosarul nou:** `ferestre.bin` (rescris), `index.json` și `FORMAT.md` (copiați octet cu octet), `start_f32.kgr` (startul
+  dat, copiat neschimbat, sau cel vechi, dacă nu e dat), `reteta.json` = rețeta veche citită cu `json.loads`, cu `start` =
+  obiectul de mai jos (pe locul vechi al cheii), `ordine` = textul „A2: întâi P…N−1, apoi restul (0…P−1) amestecat cu
+  random.Random(S).shuffle; ferestrele din <cale>, neschimbate” (numerele cu punct la mii; `<cale>` relativă la depozitul
+  Kronos, dacă pachetul e în el), `sha256` scos și pus la loc la sfârșit, peste celelalte fișiere în ordinea numelor;
+  scrisă cu `indent=1`, `ensure_ascii=False`; `SHA256SUMS` peste toate (fără el), în ordinea numelor.
+- **`start`** (doar cu `--start`): `fisier`, `din` (calea dată), `sha256_sursa`, `copiat_neschimbat`, `tensori`, `toti_f32`,
+  `toti_finiti`, `marime` („n_straturi × n_emb” din cheile KGR1), `forma_ca_la`, `egal_cu_startul_din_windows: false`,
+  `nota`. Startul e refuzat dacă: pachetul vechi are start și diferă una din cheile `arhitectura, fel, n_straturi, n_capete,
+  n_emb, context, vocabular, cap_legat`, numele / forma / ordinea tensorilor, sau lipsește o cheie `kronos.*`; un tensor nu
+  e F32 (Q8_0) sau are numere nefinite. **KGR1** (`pachet_kronos::kgr`): `KGR1`, `u32` 1, `u64` chei, `u64` tensori; cheie =
+  text (`u64` + UTF-8) + `u32` fel (1 `i64`, 2 `f64`, 3 text); tensor = nume, `u32` dimensiuni, `u64`×d, `u32` fel (0 F32,
+  1 Q8_0), `u64` loc; datele de la următorul multiplu de 32.
+- **`verifica`**: raportul uneltei, cheie cu cheie (`sume`, `ferestre`, `prag`, `antet_la_fel`, `aceeasi_multime`,
+  `coada_intai`, `ordinea_calculata`, `chei_schimbate_reteta`, `start`, `parti_pe_grupe`, `abateri_puncte`, `probleme`,
+  `ok`); părțile pe grupe `round(100·c/n, 4)` și abaterile `round(a − b, 4)` cu rotunjirea lui Python (valoarea exactă, la
+  jumătate spre par: `a2::round_py`); o abatere peste ±0,5 puncte e o problemă. Observat: pe pachete mici (sute de
+  ferestre) abaterile trec mereu de 0,5 puncte, deci `ok` e fals și pe pachetul bun — e regula uneltei, gândită pentru
+  milioane de ferestre.
+- **Programul:** `cargo run --release --bin a2 -- reordoneaza|verifica …` (argumentele uneltei + `--radacina <clona Kronos>`
+  pentru căile relative și `--randuri windows|linux`, implicit `windows` = `\r\n`, ca pachetele de azi).
+**Proba:** `tests/a2.rs` (`proba/valori_a2.py`): 8 dosare × toate fișierele identice la octet (praguri 1, N/2, N−1, sămânță
+mare și negativă, start nou peste start vechi, startul vechi păstrat, pachet în afara depozitului), 7 refuzuri cu același
+mesaj, 13 rapoarte `verifica` identice la octet (pachetul bun cu / fără `--vazute`, 8 stricări), 2.871 de `round(x, 4)`.
+Singura deosebire știută: la refuzul „altă formă”, Python scrie diferențele de formă în ordinea unei mulțimi (alta la fiecare
+pornire); crate-ul le scrie în ordinea tensorilor.
