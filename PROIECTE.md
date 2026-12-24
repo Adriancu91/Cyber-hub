@@ -32,6 +32,11 @@ Istoria până la 8 dec 2026: `arhiva/2026-12-08/PROIECTE.md`. Regulile: `REGULI
 - **Unde e lucrul:** în hub, dosarul `telecomanda/` (protocolul, codorul, pagina, simulatorul). Nu scrie în niciun repo; sesiunea OS îi leagă predările, Laboratorul le probează în QEMU.
 - **Cum se lucrează:** sarcină programată în cloud, fără placă. Regulile: `telecomanda/CLAUDE.md`. Planul: `telecomanda/PLAN.md`. Coada: `telecomanda/COADA.md`.
 
+## Biblioteca lui Kronos (`biblioteca`)
+- **Ce e:** biblioteca de date de antrenare a lui Kronos — surse publice scrise de oameni, pe rafturi (discuții, povești, științe, programare, legi, medicină, mecanică…) și pe seturi (baza + experți). Pornită pe 24 dec 2026 (C-212), la cererea lui Adrian.
+- **Unde e lucrul:** în hub, dosarul `biblioteca/` (catalogul, fișele, rețetele, manifestele). Datele mari stau pe laptopul TUF, în afara hub-ului; le aduce Laboratorul după rețetă.
+- **Cum se lucrează:** sarcină programată în cloud, fără placă. Regulile: `biblioteca/CLAUDE.md`. Planul: `biblioteca/PLAN.md`. Coada: `biblioteca/COADA.md`.
+
 ## Examene și date (`examene`)
 - **Ce e:** agentul care scrie examenele și adună sursele de date publice pentru etapele următoare ale lui Kronos (conversație, context, raționament, planificare, cod). Pornit pe 23 dec 2026 (C-209).
 - **Unde e lucrul:** în hub, dosarul `examene/`. Textele mari nu intră în hub: doar programul care le aduce și manifestul.
@@ -64,5 +69,6 @@ Chatul în care Adrian vorbește despre toate proiectele. Scrie comenzile, deciz
 | suita-os | laborator-tuf + navigator | formatele, funcțiile și cerințele paginii web a suitei | `stare/suita-os.md`, C-209 |
 | examene | kronos | examenele scrise dinainte și sursele de date | `stare/examene.md`, C-209 |
 | telecomanda | cyber-universe + laborator-tuf | protocolul, pagina și simulatorul; OS-ul le leagă, Laboratorul le probează | `stare/telecomanda.md`, C-211 |
+| biblioteca | laborator-tuf + kronos + examene | catalogul și rețetele; Laboratorul aduce datele pe TUF; Kronos le filtrează față de examene; intrarea în antrenare o hotărăște Adrian | `stare/biblioteca.md`, C-212 |
 
 **Ținta comună:** de 5 ori mai repede decât Windows + PyTorch până la aceeași calitate (măsura P = viteza × rețeta × datele): `idei/2026-11-30-centru-tinta-x5.md`.
