@@ -1,0 +1,80 @@
+{
+ "impartire": "test",
+ "prag_mii": -7875,
+ "licente": {
+  "ro": "CC BY-SA 4.0",
+  "en": "CC BY-SA 4.0",
+  "fr": "CC BY-SA 4.0",
+  "de": "CC BY-SA 4.0",
+  "es": "CC BY 4.0",
+  "pt": "CC BY-SA 4.0",
+  "tr": "CC BY-SA 4.0"
+ },
+ "rezultate": {
+  "ro_1_propozitii": {
+   "altceva": 16,
+   "ro": 711,
+   "scurt": 2
+  },
+  "ro_3_propozitii": {
+   "altceva": 1,
+   "ro": 242
+  },
+  "en_1_propozitii": {
+   "altceva": 218,
+   "en": 1542,
+   "ro": 10,
+   "scurt": 307
+  },
+  "en_3_propozitii": {
+   "altceva": 59,
+   "en": 632,
+   "scurt": 1
+  },
+  "fr_1_propozitii": {
+   "altceva": 399,
+   "en": 12,
+   "ro": 3,
+   "scurt": 2
+  },
+  "fr_3_propozitii": {
+   "altceva": 138
+  },
+  "de_1_propozitii": {
+   "altceva": 934,
+   "en": 29,
+   "ro": 3,
+   "scurt": 11
+  },
+  "de_3_propozitii": {
+   "altceva": 324,
+   "en": 1
+  },
+  "es_1_propozitii": {
+   "altceva": 1657,
+   "en": 11,
+   "ro": 30,
+   "scurt": 23
+  },
+  "es_3_propozitii": {
+   "altceva": 573
+  },
+  "pt_1_propozitii": {
+   "altceva": 1111,
+   "en": 12,
+   "ro": 22,
+   "scurt": 22
+  },
+  "pt_3_propozitii": {
+   "altceva": 389
+  },
+  "tr_1_propozitii": {
+   "altceva": 972,
+   "en": 1,
+   "scurt": 6
+  },
+  "tr_3_propozitii": {
+   "altceva": 326
+  }
+ }
+}

@@ -15,8 +15,10 @@ pub mod diacritice;
 pub mod dubluri;
 pub mod forma;
 pub mod jurnal;
+pub mod limba;
 pub mod litere;
 pub mod tabele_cod;
+pub mod tabele_limba;
 
 use alloc::string::String;
 use alloc::vec::Vec;

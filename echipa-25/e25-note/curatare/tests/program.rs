@@ -93,3 +93,16 @@ fn dubluri_cap_la_cap() {
     let o = Command::new(env!("CARGO_BIN_EXE_curata")).arg("--dubluri").arg(d.join("rau.jsonl")).arg(&p).output().unwrap();
     assert_eq!(o.status.code(), Some(2));
 }
+
+#[test]
+fn limba_cap_la_cap() {
+    let d = dosar("e");
+    let t = "{\"id\":\"a\",\"text\":\"Aceasta este o propoziție scrisă în limba română, cu diacritice.\"}\n{\"id\":\"b\",\"text\":\"This is a sentence written in plain English, nothing more.\"}\n{\"id\":\"c\",\"text\":\"scurt\"}\n";
+    std::fs::write(d.join("t.jsonl"), t).unwrap();
+    let p = d.join("r");
+    let st = Command::new(env!("CARGO_BIN_EXE_curata")).arg("--limba").arg(d.join("t.jsonl")).arg(&p).status().unwrap();
+    assert_eq!(st.code(), Some(0));
+    let r = std::fs::read_to_string(format!("{}.limba.jsonl", p.display())).unwrap();
+    let l: Vec<&str> = r.lines().collect();
+    assert!(l[0].contains("\"limba\":\"ro\"") && l[1].contains("\"limba\":\"en\"") && l[2].contains("\"limba\":\"scurt\""), "{}", r);
+}

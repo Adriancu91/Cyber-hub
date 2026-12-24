@@ -17,7 +17,8 @@ const RAND: usize = K / BENZI;
 pub const TAU_MII: u64 = 500;
 const P: u64 = (1 << 61) - 1;
 
-fn mic(c: char) -> char {
+/// Litera mică (ASCII, latin1, românești; sedila → virgulă), la fel la dubluri și la limbă.
+pub fn mic(c: char) -> char {
     let o = c as u32;
     if c.is_ascii_uppercase() || ((0xC0..=0xDE).contains(&o) && o != 0xD7) {
         return char::from_u32(o + 32).unwrap();

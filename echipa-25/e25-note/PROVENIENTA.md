@@ -132,3 +132,10 @@
   Jaccard; MinHash (Broder, 1997) cu benzi (LSH, descris public în manualele de căutare în date mari); FNV-1a pe 64 de biți
   (Fowler, Noll, Vo — domeniu public); SplitMix64 (Steele, Lea, Flood, 2014). Vectorii: `fa_vectori_dubluri.py` (7777),
   pragul: `alege_prag.py` (7676), măsura benzilor: `masura_dubluri.py` (7878); texte din cuvintele scrise de mână de e25-note.
+- **§4 (limba, `curatare/src/limba.rs`, `curatare/martor/limba_martor.py`):** metoda (numărători de trigrame de litere,
+  log-probabilități cu netezire „+0,5”) e publică și scrisă de noi. **Tabelele** `curatare/src/tabele_limba.rs`: numărători
+  făcute din Universal Dependencies **UD_Romanian-RRT** (commit `806266ab`) și **UD_English-EWT** (`491be069`), împărțirea
+  `train`, licența **CC BY-SA 4.0** (atribuire: autorii celor două treebank-uri, vezi README-urile lor; SHA-256 și numărătorile
+  în `curatare/vectori/limba_tabele.json`); tabelele derivate rămân sub CC BY-SA 4.0. Proba: și UD_French-GSD (`7110d466`),
+  UD_German-GSD (`f223fbc3`), UD_Portuguese-Bosque (`036da549`), UD_Turkish-BOUN (`09521f40`) — CC BY-SA 4.0 —, UD_Spanish-AnCora
+  (`3ea1f747`) — CC BY 4.0. Textul lor n-a intrat în hub (nici bucăți); în hub doar cifrele.

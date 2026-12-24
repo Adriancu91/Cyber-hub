@@ -7,7 +7,7 @@ scris separat) o mai scrie o dată; vectorii arată că cele două dau **acelaș
 **Principiul:** se schimbă doar ce e sigur. Ce nu e sigur rămâne cum e și intră în lista cazurilor ambigue (cu motivul),
 ca un om să hotărască. Fiecare schimbare intră în jurnal (`JURNAL-CORECTURI.md`), de unde se poate și întoarce.
 
-Stadiul: **§1 (diacritice și codări), §2 (forma textului) și §3 (dubluri) gata**. §4 limba — urmează (`SARCINA.md`, R7).
+Stadiul: **§1 (diacritice și codări), §2 (forma textului), §3 (dubluri) și §4 (limba) gata**; jurnalul: `JURNAL-CORECTURI.md`.
 Programul rulează §1 apoi §2; `--fara diacritice` sau `--fara forma` oprește o parte.
 
 ## §0. Litere și cuvinte
@@ -98,7 +98,47 @@ măsură, cu `comune / bucățile celui mic`). Pe scurt: „aproape identic” =
 **Ce nu e:** ținerea minte a tuturor textelor păstrate se face în memorie (≈ 8 octeți pe bucată); pentru o sursă de sute de
 mii de articole se rulează pe bucăți (de ex. pe litera titlului) sau se cere o variantă pe disc.
 
+## §4. Limba — `curata --limba TEXTE.jsonl PREFIX`
+Intrarea ca la §3. Ieșirea: `PREFIX.limba.jsonl` (pe fiecare text: `limba`, `litere`, `trigrame`, `ro_mii`, `en_mii`) și
+`PREFIX.limba-rezumat.json`. **Limba** e `ro`, `en`, `altceva` sau `scurt`.
+1. **Normalizare:** literele (§0) făcute mici ca la §3 (și `ş ţ` → `ș ț`); orice șir de semne care nu sunt litere = un
+   spațiu; fără spații la capete. **Sub 10 litere → `scurt`** (nu se ghicește).
+2. **Trigramele:** toate bucățile de câte 3 semne din „ ” + text + „ ”.
+3. **Tabelele** (`src/tabele_limba.rs`, de `unelte/fa_tabele_limba.py`; de unde vin: `vectori/limba_tabele.json`):
+   numărătorile trigramelor din propozițiile (`# text =`) împărțirii `train` din **UD_Romanian-RRT** (8.043 de propoziții) și
+   **UD_English-EWT** (12.544), amândouă **CC BY-SA 4.0**, text scris de oameni; se păstrează trigramele care apar de cel
+   puțin 3 ori (7.198); valoarea = `round(1000 · ln((număr + 0,5) / (total + 0,5 · (7.198 + 1))))`, la fel pentru o trigramă
+   nevăzută cu număr 0. În hub intră **doar numărătorile** (nu text).
+4. **Hotărârea:** sumele `S_ro`, `S_en` pe trigrame; mediile `⌊S / n⌋` (`ro_mii`, `en_mii`). Câștigă `ro` dacă `S_ro > S_en`,
+   altfel `en` (la egalitate `en`); dacă media celui câștigător e **sub −7.875 → `altceva`**.
+
+**Pragul −7.875 — ales pe `dev`** (`unelte/proba_limba.py`, `vectori/limba_prag.json`: cel mai mic număr de greșeli pe
+11.496 de probe `dev` — propoziții și câte 3 propoziții — din ro, en față de fr, de, es, pt, tr), **apoi proba pe `test`**,
+neatins până atunci (`vectori/limba_proba.json`). Surse în plus doar pentru probă: UD_French-GSD, UD_German-GSD,
+UD_Portuguese-Bosque, UD_Turkish-BOUN (CC BY-SA 4.0), UD_Spanish-AnCora (CC BY 4.0); maghiara (NC) și italiana (acord de
+folosire) le-am lăsat deoparte.
+
+| proba `test` (fără „scurt”) | o propoziție | câte 3 propoziții |
+|---|---|---|
+| română → `ro` | **711 / 727 (97,8 %)**; 16 → `altceva` | **242 / 243 (99,6 %)** |
+| engleză → `en` | **1.542 / 1.770 (87,1 %)**; 218 → `altceva`, 10 → `ro` | **632 / 691 (91,5 %)**; 59 → `altceva` |
+| franceză → `altceva` | 399 / 414 (96,4 %); 3 → ro, 12 → en | 138 / 138 |
+| germană → `altceva` | 934 / 966 (96,7 %); 3 → ro, 29 → en | 324 / 325 |
+| spaniolă → `altceva` | 1.657 / 1.698 (97,6 %); 30 → ro, 11 → en | 573 / 573 |
+| portugheză → `altceva` | 1.111 / 1.145 (97,0 %); 22 → ro, 12 → en | 389 / 389 |
+| turcă → `altceva` | 972 / 973 (99,9 %) | 326 / 326 |
+
+**Ce înseamnă pentru bibliotecă:** româna se recunoaște bine (din 3 propoziții, 1 greșeală la 243); engleza din EWT (mesaje,
+recenzii, adrese web) iese des `altceva` — un text englezesc respins ca `altceva` nu se pierde, ci trece la mâna omului.
+Greșeala gravă (o limbă străină luată drept `ro`) e 0 la 3 propoziții și sub 3 % la o propoziție (mai ales spaniolă,
+portugheză). Pragul nu s-a schimbat după `test`.
+
 ## Cifrele (MĂSURAT, 24 dec 2026; SIMULARE pe procesor)
+**§4:** crate = martor la **153 din 153** colecții (`vectori/limba.jsonl.z`, 2.435 de texte: cuvintele noastre, litere la
+întâmplare, majuscule, cazuri găsite prin căutare la prag și la egalitate) și la **10.752 din 10.752** texte `test` UD
+(nesalvate, în afara hub-ului), din prima; mutațiile §4 **9 din 9** (la prima rulare 6 din 9: lipseau textele exact la prag,
+la egalitate peste prag și cu semne la sfârșit; am adăugat vectori găsiți prin căutare).
+
 **§3:** crate = martor la **231 din 231** colecții (`vectori/dubluri.jsonl.z`; 2.229 de texte păstrate, 1.319 identice, 426
 aproape, 624 goale; cu egalitățile, scăpările `\u`, cheile în plus, `\r\n`) din prima, + 5 × 231 nesalvate; mutațiile §3
 **11 din 11** (la prima rulare 10 din 11: egalitatea nu avea vector; am adăugat 6 colecții țintite). Benzile față de

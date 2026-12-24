@@ -266,3 +266,17 @@ două corecte”): vectorii nu aveau astfel de cazuri; am adăugat cazurile `sin
   `curatare/REGULI-CURATARE.md` §3 înainte de crate. Tot din (A), înainte de crate: benzile 16 × 4 ar fi prins o pereche cu
   Jaccard 0,5 doar cu ~64 %, deci am trecut la 32 × 2 (99,99 %). (B) **225 din 225** colecții identice din prima (cu cele 6
   de egalitate adăugate apoi: 231 / 231), peste predicție; mutații 10 / 11 → 11 / 11 după vectorii de egalitate.
+
+## Runda R7 (4) (24 dec 2026, 17:56, scrisă ÎNAINTE de orice probă) — `curatare/` partea 4: ghicirea limbii
+- **Tabelele:** trigrame de litere din `train` al UD_Romanian-RRT și UD_English-EWT (CC BY-SA 4.0; deja făcute — doar
+  numărători). **Pragul „altceva”** (media log-probabilității pe trigramă) se alege pe `dev` (ro, en față de fr, de, es,
+  pt, tr), apoi **proba** pe `test`, neatins până atunci. Pragul nu se mai schimbă după ce văd `test`.
+- **Ce cred că iese pe `test`:** propoziții întregi: ro ↔ en greșite < 0,5 %; ro / en luate drept „altceva” 1–3 %; fr / es /
+  pt luate drept ro sau en 5–15 % (spaniola și portugheza seamănă cu româna la litere), de / tr luate drept ro / en < 5 %. Pe
+  bucăți de 3 propoziții: toate greșelile sub jumătate. Sub 10 litere: „scurt”, nu se ghicește.
+- **Crate = martor:** identic la toți vectorii din prima, cu ≥ 9 / 10 mutații prinse.
+- **Rezultatul (scris după probă; pragul −7.875 ales pe `dev` înainte de `test`):** ro ↔ en greșite: 0 ro → en, 10 en → ro
+  din 1.770 (0,6 %, cât credeam); **ro → `altceva` 2,2 % (în ce credeam), dar en → `altceva` 12,3 % (mult peste 1–3 %)**: EWT
+  are mesaje, recenzii și adrese web; fr / es / pt luate drept ro sau en: 3,6 % / 2,4 % / 3,0 % (sub ce credeam, 5–15 %);
+  de 3,3 %, tr 0,1 %. La 3 propoziții: greșelile scad cum credeam, în afară de en → `altceva` (8,5 %). Crate = martor: 153 / 153
+  + 10.752 / 10.752 texte UD, din prima; mutații 6 / 9 → 9 / 9 după vectorii la margine. Pragul nu s-a schimbat.
