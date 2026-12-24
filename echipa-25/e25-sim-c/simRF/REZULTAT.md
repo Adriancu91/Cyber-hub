@@ -66,6 +66,14 @@ Timpul: +29 % (măsurat pe procesor) × 279 ms (pasul rapid, SOCOTEALA centrului
 - Predicția: gradientele identice — da; c ≈ 16 — da (16,03); timpul +25…+35 % și același la orice k — da (+28,6…+29,1 %);
   „k = 2 eliberează cel mai mult” — da la vârful măsurat (formula ar fi dat k = 1, pe care nu-l prezisesem).
 
+## Legătura cu fișa cercetașului `fise/M-recalcul-selectiv.md` (citită după rulări; n-a schimbat nimic din cele de mai sus)
+- Fișa spune (citit de cercetaș în cod, deci „probabil”) că motorul plăcii are deja refacerea stratului întreg în SIMULARE
+  (`Plan::with_recompute`, aceiași biți) și o refacere doar a probabilităților atenției P, și că la noi P e mare (a·T/d = 8).
+  Modelul nostru mic **nu** ține P (atenția lui PyTorch pe procesor ține doar ieșirea), deci c = 16 e fără P.
+- Dacă motorul ține P (12 capete, T = 512, 32 de biți): c ≈ 24, un strat ține ~216 MiB, iar k = 2 ar elibera ~2.109 MiB la
+  12 × 768 și ~5.074 MiB la 26 × 768 (punctul 5 din `analizaRF.py`). Atunci refacerea doar a lui P (fișa: costul DEDUS ~2–6 %)
+  ar lua ~72 MiB pe strat (~864 MiB la 12 straturi) mult mai ieftin decât +29 %; cele două se pot pune una lângă alta pe placă.
+
 ## Ce nu spune proba
 - c = 16 e ce ține PyTorch pentru blocul nostru. Motorul plăcii poate ține altceva (copii pe 16 biți, matricea atenției, zonele
   lanțului de adunare): **Cyber-GPU trebuie să dea c-ul lui din tabelul zonelor (R-3)**; MiB-ii de mai sus se înmulțesc cu c/16.

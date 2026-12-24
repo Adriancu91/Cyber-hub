@@ -97,3 +97,16 @@ for Lp in (12, 16, 26):
               f"| ≈ {el / 373 * 61.5:.0f} ms |")
 print("\n(279 ms = pasul rapid al nopții, SOCOTEALA centrului din rezultate/2026-12-24-workstation-m1/REZULTAT.md; "
       "procentul de timp e măsurat pe procesor, nu pe placă)")
+
+# 5. aceeași socoteală dacă motorul plăcii ține și probabilitățile atenției P (a · T² pe secvență și pe strat; a = 12 capete,
+#    T = 512, după fișa echipa-25/e25-cercetas/fise/M-recalcul-selectiv.md): c devine c + a · T / d = c + 8
+cP = cc + 12 * 512 / 768
+print(f"\n5. SOCOTEALĂ, varianta „motorul ține și P” (c = {cP:.2f}; un strat ține {cP * up:.1f} MiB; P singur {8 * up:.1f} MiB pe strat)")
+print("| forma | k | ținute la (0), MiB | ținute la (k), MiB | se eliberează, MiB | RAM-ul pentru aceiași MiB |")
+print("|---|---|---|---|---|---|")
+for Lp in (12, 16, 26):
+    tot = Lp * cP * up
+    for k in (1, 2, 4):
+        tk = math.ceil(Lp / k) * up + min(k, Lp) * cP * up
+        el = tot - tk
+        print(f"| {Lp} x 768 | {k} | {tot:,.0f} | {tk:,.0f} | {el:,.0f} | ≈ {el / 373 * 61.5:.0f} ms |")
