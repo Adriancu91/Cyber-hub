@@ -620,6 +620,35 @@ impl Biblioteca {
         (String::new(), String::new())
     }
 
+    /// Câmpurile antetului `{{Titlu|…}}` folosite de regula celor 70 de ani: `autor`, `autor2`, `traducător`, `an`
+    /// (desfăcute) și dacă are `niciunautor` (nevid). Fără antet: totul gol.
+    pub fn antet_drepturi(&self, w: &str) -> (String, String, String, String, bool) {
+        let b = w.as_bytes();
+        let mut i = 0;
+        while i + 1 < b.len() {
+            if b[i] == b'{' && b[i + 1] == b'{' {
+                let Some(z) = capat_format(b, i) else { break };
+                let (nume, parti) = parti_format(&w[i + 2..z - 2]);
+                if self.rezolva(nume.trim()) == "Titlu" {
+                    let curat = |x: Option<String>| x.map(|x| String::from(wikitext::desface(&x)
+                        .trim_matches(|c: char| c.is_whitespace() || c == '\u{200E}' || c == '\u{200F}')))
+                        .unwrap_or_default();
+                    let mut a = curat(cu_nume(&parti, "autor"));
+                    if a.is_empty() {
+                        a = curat(cu_nume(&parti, "override_author"));
+                    }
+                    let niciunul = !curat(cu_nume(&parti, "niciunautor")).is_empty();
+                    return (a, curat(cu_nume(&parti, "autor2")), curat(cu_nume(&parti, "traducător")),
+                        curat(cu_nume(&parti, "an")), niciunul);
+                }
+                i = z;
+                continue;
+            }
+            i += 1;
+        }
+        (String::new(), String::new(), String::new(), String::new(), false)
+    }
+
     /// Formatele de licență din pagină (în ordinea apariției, fiecare o dată).
     pub fn licente_pagina(&self, w: &str) -> Vec<String> {
         let mut v: Vec<String> = Vec::new();

@@ -50,6 +50,7 @@ pub mod categorii;
 pub mod curatare;
 pub mod dictionar;
 pub mod discutii;
+pub mod drepturi;
 pub mod fapte;
 pub mod formulari;
 mod formulari_date;

@@ -8,6 +8,12 @@
 //! ```
 //! Un rând din `texte.jsonl`: `{"id", "title", "autor", "traducator", "licente", "categorii", "ortografie_veche", "text"}`.
 //! `--an <an>` (implicit 2026): anul față de care se citesc paginile `Autor:` cu `{{Copyvio|an}}`.
+//!
+//! Runda a șaisprezecea — regula celor 70 de ani (`../TEXTE-VECHI.md` §5, `pachet_kronos::drepturi`): cu
+//! `--categorylinks <…-categorylinks.sql.gz> --linktarget <…-linktarget.sql.gz>` (tabelele publice ale sitului, din
+//! aceeași zi) fiecare rând are în plus `autor_deces`, `traducator_deces`, `publicare` (`[an, an]` sau `null`), `anonim`,
+//! `traducere`, `regula_70` (`intra` / `nu_intra` / `neclar`) și `motiv_70`; `regula_70.tsv` = id, titlu, verdict, motiv;
+//! în `manifest.json`, tabelul pe verdicte și pe motive. „Neclar” = nu intră (nota centrului, 24 dec 18:01).
 
 mod comun;
 
@@ -18,6 +24,7 @@ use std::path::PathBuf;
 
 use pachet_kronos::json::Json;
 use pachet_kronos::pyjson;
+use pachet_kronos::drepturi;
 use pachet_kronos::texte_vechi::{self, Biblioteca, Urme};
 
 fn ia(a: &[String], nume: &str) -> Option<String> {
@@ -48,6 +55,10 @@ fn main() {
     }
     let mut bib = Biblioteca::default();
     let mut principale: Vec<(String, String, String)> = Vec::new();
+    // regula celor 70 de ani: paginile `Autor:` (titlu normalizat → id), redirecționările lor, paginile de categorie
+    let mut autori_id: BTreeMap<String, u64> = BTreeMap::new();
+    let mut autori_redirect: BTreeMap<String, String> = BTreeMap::new();
+    let mut categorii_id: BTreeMap<u64, String> = BTreeMap::new();
     let mut redirect_principale = 0u64;
     let mut pe_spatii: BTreeMap<String, u64> = BTreeMap::new();
     let c = comun::pagini_din_arhiva(&arh, |p| {
@@ -59,6 +70,20 @@ fn main() {
                 principale.push((p.id.clone(), p.titlu.clone(), p.text.clone()));
             }
         } else {
+            let fara = |t: &str| pachet_kronos::categorii::normalizeaza(t.split_once(':').map(|x| x.1).unwrap_or(t));
+            if p.ns == "102" {
+                match &p.redirect {
+                    Some(r) => {
+                        autori_redirect.insert(fara(&p.titlu), fara(r));
+                    }
+                    None => {
+                        autori_id.insert(fara(&p.titlu), p.id.parse().unwrap_or(0));
+                    }
+                }
+            }
+            if p.ns == "14" {
+                categorii_id.insert(p.id.parse().unwrap_or(0), fara(&p.titlu));
+            }
             bib.adauga(&p.ns, &p.titlu, &p.text, p.redirect.as_deref());
         }
         Ok(())
@@ -68,7 +93,45 @@ fn main() {
             opreste(&format!("{}: suma e {}, nu {}", arh, c.sha256, s));
         }
     }
+    let citeste_sql = |cale: &str| -> Vec<u8> {
+        let b = fs::read(cale).unwrap_or_else(|e| opreste(&format!("{}: {}", cale, e)));
+        if cale.ends_with(".gz") {
+            pachet_kronos::inflate::gzip(&b).unwrap_or_else(|e| opreste(&format!("{}: {}", cale, e)))
+        } else {
+            b
+        }
+    };
+    let cat_sql = match (ia(&a, "--categorylinks"), ia(&a, "--linktarget")) {
+        (Some(c), Some(l)) => {
+            let m = drepturi::categorii_din_sql(&citeste_sql(&c), &citeste_sql(&l)).unwrap_or_else(|e| opreste(&e));
+            Some((m, pyjson::nume_cale(&c), pyjson::nume_cale(&l)))
+        }
+        (None, None) => None,
+        _ => opreste("--categorylinks și --linktarget se dau împreună"),
+    };
+    let gol: Vec<String> = Vec::new();
+    let cats = |id: u64| -> &Vec<String> { cat_sql.as_ref().and_then(|(m, _, _)| m.get(&id)).unwrap_or(&gol) };
+    let nat: std::collections::BTreeSet<String> = categorii_id
+        .iter()
+        .filter(|(id, _)| cats(**id).iter().any(|c| c == "Autori după naționalitate"))
+        .map(|(_, t)| t.clone())
+        .collect();
+    let autor_cats = |nume: &str| -> Option<&Vec<String>> {
+        let mut k = pachet_kronos::categorii::normalizeaza(nume);
+        for _ in 0..4 {
+            match autori_redirect.get(&k) {
+                Some(r) => k = r.clone(),
+                None => break,
+            }
+        }
+        autori_id.get(&k).map(|id| cats(*id))
+    };
+    let mut pe_verdict: BTreeMap<&str, (u64, u64)> = BTreeMap::new();
+    let mut pe_motiv: BTreeMap<&str, u64> = BTreeMap::new();
+    let (mut cu_an_autor, mut cu_pagina_autor) = (0u64, 0u64);
     fs::create_dir_all(&dir).unwrap_or_else(|e| opreste(&e.to_string()));
+    let mut o70 = cat_sql.as_ref().map(|_| BufWriter::new(fs::File::create(dir.join("regula_70.tsv"))
+        .unwrap_or_else(|e| opreste(&e.to_string()))));
     let mut o = BufWriter::new(fs::File::create(dir.join("texte.jsonl")).unwrap_or_else(|e| opreste(&e.to_string())));
 
     let mut afara: BTreeMap<&str, (u64, u64)> = BTreeMap::new(); // motiv → (texte, octeți de wikitext)
@@ -145,6 +208,59 @@ fn main() {
         if !trad.is_empty() {
             cu_traducator += 1;
         }
+        // regula celor 70 de ani
+        let r70 = cat_sql.as_ref().map(|_| {
+            let (a1, a2, tr, an_antet, niciunul) = bib.antet_drepturi(w);
+            let cats_text = cats(id.parse().unwrap_or(0));
+            let anonim_nume = |x: &str| {
+                let m = x.to_lowercase();
+                ["anonim", "anonimă", "anonime", "necunoscut", "autor necunoscut", "anonymous", "popular", "populară",
+                 "folclor", "creație populară", "creaţie populară"].contains(&m.trim())
+            };
+            let mut f = drepturi::Fapte::default();
+            f.anonim = niciunul || anonim_nume(&a1)
+                || cats_text.iter().any(|c| c == "Lucrări anonime" || c == "Autor Neidentificat" || c == "Autor neidentificat");
+            if !f.anonim {
+                for x in [&a1, &a2] {
+                    if !x.is_empty() && !anonim_nume(x) {
+                        f.autori.push(x.clone());
+                        let c = autor_cats(x);
+                        if c.is_some() {
+                            cu_pagina_autor += 1;
+                        }
+                        let d = c.and_then(|c| drepturi::an_deces(c));
+                        if d.is_some() {
+                            cu_an_autor += 1;
+                        }
+                        f.autori_deces.push(d);
+                        if let Some(c) = c {
+                            if c.iter().any(|x| x == "Autori ale căror opere nu sunt în domeniul public") {
+                                f.autor_sub_drepturi = true;
+                            }
+                            let (roman, strain) = drepturi::nationalitati(&nat, c);
+                            if strain && !roman {
+                                f.autor_strain = true;
+                            }
+                        }
+                    }
+                }
+            }
+            f.traducator = tr.clone();
+            if !tr.is_empty() {
+                let c = autor_cats(&tr);
+                f.traducator_deces = c.and_then(|c| drepturi::an_deces(c));
+                f.traducator_sub_drepturi = c.is_some_and(|c| c.iter().any(|x| x == "Autori ale căror opere nu sunt în domeniul public"));
+            }
+            f.traducere = !tr.is_empty() || cats_text.iter().any(|c| c.starts_with("Traduceri"));
+            f.publicare = drepturi::an_publicare(cats_text, &an_antet);
+            f.biblia = titlu == "Biblia" || titlu.starts_with("Biblia/");
+            let (v, m) = drepturi::judeca(&f, an);
+            let e = pe_verdict.entry(v.nume()).or_default();
+            e.0 += 1;
+            e.1 += t.len() as u64;
+            *pe_motiv.entry(m).or_default() += 1;
+            (f, v, m)
+        });
         let v = texte_vechi::ortografie_veche(&t);
         if v {
             veche += 1;
@@ -181,12 +297,48 @@ fn main() {
         }
         s.push(']');
         s.push_str(if v { ", \"ortografie_veche\": true" } else { ", \"ortografie_veche\": false" });
+        if let Some((f, verdict, motiv)) = &r70 {
+            let ani = |x: Option<drepturi::Ani>| match x {
+                Some((p, q)) => format!("[{}, {}]", p, q),
+                None => String::from("null"),
+            };
+            let ad: Vec<String> = f.autori_deces.iter().map(|x| ani(*x)).collect();
+            s.push_str(&format!(", \"autor_deces\": [{}], \"traducator_deces\": {}, \"publicare\": {}, \"anonim\": {}, \
+                \"traducere\": {}, \"regula_70\": \"{}\", \"motiv_70\": \"{}\"", ad.join(", "), ani(f.traducator_deces),
+                ani(f.publicare), f.anonim, f.traducere, verdict.nume(), motiv));
+            if let Some(w70) = o70.as_mut() {
+                let l = format!("{}\t{}\t{}\t{}\n", id, titlu.replace(['\t', '\n'], " "), verdict.nume(), motiv);
+                w70.write_all(l.as_bytes()).unwrap_or_else(|e| opreste(&e.to_string()));
+            }
+        }
         s.push_str(", \"text\": ");
         pyjson::text(&t, &mut s);
         s.push_str("}\n");
         o.write_all(s.as_bytes()).unwrap_or_else(|e| opreste(&e.to_string()));
     }
     o.flush().unwrap_or_else(|e| opreste(&e.to_string()));
+    if let Some(w70) = o70.as_mut() {
+        w70.flush().unwrap_or_else(|e| opreste(&e.to_string()));
+    }
+    let regula = match &cat_sql {
+        None => Json::Nul,
+        Some((m, c, l)) => Json::obiect(vec![
+            ("regula", Json::text("intră dacă autorul (și traducătorul) au murit de peste 70 de ani (moartea + 70 < an), \
+                sau textul e fără nume și publicat acum peste 70 de ani; traducere fără traducător, Biblia 1982 — nu; \
+                neclar = nu intră")),
+            ("categorylinks", Json::Text(c.clone())),
+            ("linktarget", Json::Text(l.clone())),
+            ("pagini_cu_categorii_in_tabel", Json::Int(m.len() as i64)),
+            ("pagini_autor", Json::Int(autori_id.len() as i64)),
+            ("pagini_autor_cu_an_al_mortii", Json::Int(autori_id.values().filter(|id| drepturi::an_deces(cats(**id)).is_some()).count() as i64)),
+            ("nationalitati", Json::Int(nat.len() as i64)),
+            ("autori_scrisi_cu_pagina", Json::Int(cu_pagina_autor as i64)),
+            ("autori_scrisi_cu_an_al_mortii", Json::Int(cu_an_autor as i64)),
+            ("pe_verdict", Json::Obiect(pe_verdict.iter().map(|(k, (n, b))| (String::from(*k), Json::obiect(vec![
+                ("texte", Json::Int(*n as i64)), ("octeti", Json::Int(*b as i64))]))).collect())),
+            ("pe_motiv", Json::Obiect(pe_motiv.iter().map(|(k, n)| (String::from(*k), Json::Int(*n as i64))).collect())),
+        ]),
+    };
     let man = Json::obiect(vec![
         ("reguli", Json::text(texte_vechi::REGULI)),
         ("desfacere", Json::text(pachet_kronos::wikitext::DESFACERE)),
@@ -225,6 +377,7 @@ fn main() {
         ("pagini_scanate_necorectate_cerute", Json::Int(tot.pagini_necorectate as i64)),
         ("scoase", Json::Obiect(afara.into_iter().map(|(k, (n, b))| (String::from(k), Json::obiect(vec![
             ("texte", Json::Int(n as i64)), ("octeti_wikitext", Json::Int(b as i64))]))).collect())),
+        ("regula_70_de_ani", regula),
     ]);
     fs::write(dir.join("manifest.json"), pyjson::scrie_cu_indent(&man, 1) + "\n")
         .unwrap_or_else(|e| opreste(&e.to_string()));

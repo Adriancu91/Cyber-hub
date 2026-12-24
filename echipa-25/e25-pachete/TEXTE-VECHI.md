@@ -76,3 +76,58 @@ octeți de wikitext pe fiecare motiv) și ce s-a pierdut din cele luate (tabele,
   pot trimite pe raftul „legi”.
 - Ce se pierde, pe scurt: tabelele (desfacerea le scoate), textele din formate necunoscute (navigare, note), cele 430 de
   texte cu pagini necorectate, notele de subsol (`<ref>`).
+
+## 5. Regula celor 70 de ani (runda a șaisprezecea; nota centrului 24 dec 18:01, punctul 3)
+Regula centrului (`biblioteca/COADA.md`): **intră doar textele la care și autorul, și traducătorul au murit de peste 70 de
+ani** (moartea + 70 < anul dat cu `--an`, implicit 2026: morți până în 1955 inclusiv), **sau publicate fără nume acum peste
+70 de ani**; traducerea fără traducător scris și Biblia din 1982 — afară; **„neclar” = nu intră**. Codul:
+`pachet_kronos::drepturi`, legat în `texte_vechi` (`--categorylinks … --linktarget …`).
+
+**De unde vin anii.** Arhiva XML nu-i are: 865 din 983 de pagini `Autor:` au doar un format care ia datele din altă bază.
+Situl publică însă, în aceeași zi, tabelul categoriilor (`rowikisource-20261201-categorylinks.sql.gz` +
+`…-linktarget.sql.gz`, 1,4 MB împreună), în care sunt și categoriile puse de formate: „Decese în 1889”, „Decese în anii
+1880”, „Decese în secolul al 19-lea”, „Lucrări din 1865”, „Autori români”, „Autori ale căror opere nu sunt în domeniul
+public”. Le citim cu cititorul nostru de SQL (`drepturi::randuri_sql`).
+
+**Câmpurile noi** din fiecare rând al lui `texte.jsonl`: `autor_deces` (lista anilor morții pentru `autor` și `autor2`, fiecare
+`[cel mai devreme, cel mai târziu]` sau `null`), `traducator_deces`, `publicare` (din „Lucrări din …” și din câmpul `an=` al
+antetului), `anonim` (`niciunautor`, autor „Anonim” / „Necunoscut” / „Popular”, categoriile „Lucrări anonime”, „Autor
+Neidentificat”), `traducere` (un traducător scris sau o categorie „Traduceri …”), `regula_70` (`intra` / `nu_intra` /
+`neclar`), `motiv_70`. Plus `regula_70.tsv` (id, titlu, verdict, motiv) și tabelul din `manifest.json`.
+
+**Ordinea regulilor** (`drepturi::judeca`): Biblia (titlul „Biblia” / „Biblia/…”, ediția 1982) → nu; autor sau traducător
+cu categoria „… nu sunt în domeniul public” → nu; traducere fără traducător → nu; fără nume: publicat acum peste 70 de ani
+→ da, de curând → nu, fără an → neclar; cu autor: oricare autor mort de mai puțin de 70 de ani → nu, fără an al morții (sau
+un deceniu care trece peste 1955) → neclar; autor de altă naționalitate (subcategoriile lui „Autori după naționalitate”,
+fără „Autori români / moldoveni / aromâni …”) și fără traducător → neclar (probabil o traducere nesemnată); traducătorul:
+mort de mai puțin de 70 de ani → nu, fără an → neclar; altfel → **intră**.
+
+**Pe arhiva întreagă din 1 dec 2026** (MĂSURAT, 24 s, aceleași 12.689 de texte luate ca în §3; cele 848 ale autorilor cu
+`{{Copyvio|an}}` erau deja scoase):
+
+| verdict | texte | MB de text |
+|---|---|---|
+| **intră** | **9.112 (71,8 %)** | 101,7 |
+| nu intră | 1.369 (10,8 %) — Biblia 1982: 1.203; traducere fără traducător: 148; autor sub drepturi: 7; fără nume, publicat de curând: 9; autor / traducător mort de mai puțin de 70 de ani: 1 + 1 | 5,6 |
+| neclar (= nu intră) | 2.208 (17,4 %) — fără nume și fără an de publicare: 1.265 (cele mai multe: folclor, colinde, poveștile populare; și 87 de capitole din **Biblia de la București**); autor străin fără traducător: 782; autor fără an al morții: 136; traducător fără an: 25 | 31,6 |
+
+Autorii scriși au pagină `Autor:` la 10.138 de texte; anul morții se știe la **10.081 (79 % din toate textele)**. 858 din
+898 de pagini `Autor:` au anul morții în tabel.
+
+**Proba citită** (24 de verdicte luate la întâmplare, sămânța 1624, câte 8 din fiecare): cele 8 „intră” au autori morți
+între 1887 și 1939 (verdict bun); cele 8 „neclar” sunt texte fără nume și fără an (folclor și un capitol din Biblia de la
+București); cele 8 „nu intră” (fără Biblia 1982) sunt 7 traduceri fără traducător scris (poezii ale unui poet maghiar mort în
+1849, traduse de cineva nenumit) și o rugăciune a unui autor cu opera sub drepturi — toate după regulă.
+
+**De știut pentru `biblioteca`** (hotărârile nu sunt ale mele): (1) **Biblia de la București** (1688) e în arhivă (87 de
+pagini, titlurile „Biblia(Biblia de la București)/…”): iese „neclar” doar fiindcă paginile ei nu au anul publicării; e
+ediția veche pe care centrul a cerut-o pentru religie — dacă `biblioteca` o confirmă, un rând în potrivire (sau `an=1688`)
+o trece. (2) Folclorul (1.265 de texte fără nume și fără an) e o hotărâre de fișă: culegerile sunt vechi, dar anul nu e scris
+în pagină. (3) Cei 782 de „autor străin fără traducător” sunt probabil traduceri nesemnate; câțiva pot fi autori care au
+scris în română (de exemplu din Imperiul Austro-Ungar), dar fără categoria „Autori români” nu se poate ști din tabel.
+
+**Predicția** (`PREDICTIE.md`): anul morții pentru 75–90 % ✓ (79 %); intră 60–75 % ✓ (71,8 %); nu intră 3–10 % ✗ (10,8 %,
+peste prag din cauza Bibliei 1982, pe care o socotisem separat); neclar 20–35 % ✗ (17,4 %); traduceri fără traducător
+300–900 ✗ la margine (148 scrise ca traduceri + 782 de autori străini = 930); Biblia „nu intră” ✓ (cele 1.203 luate).
+**Teste:** `cargo test --release --test drepturi` (3: cititorul SQL, anii din categorii, regula pe 20 de cazuri); la prima
+rulare a picat unul, din vina testului (am scris în șir `\\xc3` în loc de octetul lui).
