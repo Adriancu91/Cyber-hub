@@ -1,0 +1,42 @@
+== ciclu de test din hub: raport Cyber Universe OS ==
+comanda: Q-22 (ciclu-test cand-801k)
+nucleu: cyber-universe 0.1.0 (cyber-gpu f4cc9ec)
+ora: 2026-12-24 05:52:17
+== ciclu-test cand-801k ==
+-- actualizeaza --versiune cand-801k (codul 0)
+actualizeaza: intreb GitHub de versiunea cand-801k (Adriancu91/cyber-universe, cu token)
+actualizeaza: stick-ul are deja cand-801k (nesemnata, pusa de mana), nimic de facut
+
+stick-ul are deja cand-801k: testul porneste acum
+CICLU GATA (cand-801k): REZULTAT: 1 rulate, 0 refuzate, 1727 s; teste pe placa pornite: 2
+-- raportul listei: /usb/auto/raport-20261224-0523.txt
+== bucla automata: raport Cyber Universe OS ==
+lista: /usb/auto/teste.txt
+nucleu: cyber-universe 0.1.0 (cyber-gpu f4cc9ec)
+/usb/VERSIUNE: commit 36dee321e76127b8abdb7cff021e69309abed56a
+pornit: 2026-12-24 05:23:23 · ceasul de siguranta: 20 min
+dupa lista: OS-ul ramane pornit, fara repornire (`ramai`, C-198 3.2)
+oprire de urgenta: activa (hub live/urgenta.md, la ~2 min) · ore-max: -
+
+== [1/1] antrenare model-pe-stick 116964 ==
+== heap inainte: 44803 / 7119368 KiB (limita 8192 MiB) ==
+in lucru: antrenare model-pe-stick 116964 (de la 2026-12-24 05:23:24)
+antrenare model-pe-stick: /usb/kgr-din-os/model_513_pas_116964.kgr: COPIAT SI RECITIT de pe stick, ACEIASI OCTETI (392361792 octeti; SHA-256 98c154eb041814773893ebdd42f81455b412cc83bbea0b3a847d3b2a899208a7; 1725 s)
+antrenare model-pe-stick: GATA: 1 modele bune in /usb/kgr-din-os, 0 nereusite
+gh-ia: /usb/hub/urgenta.md e deja la fel (3520 octeti)
+gh-ia: /usb/hub/urgenta.md e deja la fel (3520 octeti)
+gh-ia: /usb/hub/urgenta.md e deja la fel (3520 octeti)
+gh-ia: /usb/hub/urgenta.md e deja la fel (3520 octeti)
+gh-ia: /usb/hub/urgenta.md e deja la fel (3520 octeti)
+gh-ia: /usb/hub/urgenta.md e deja la fel (3520 octeti)
+gh-ia: /usb/hub/urgenta.md e deja la fel (3520 octeti)
+gh-ia: /usb/hub/urgenta.md e deja la fel (3520 octeti)
+gh-ia: /usb/hub/urgenta.md e deja la fel (3520 octeti)
+gh-ia: /usb/hub/urgenta.md e deja la fel (3520 octeti)
+gh-ia: /usb/hub/urgenta.md e deja la fel (3520 octeti)
+gh-ia: /usb/hub/urgenta.md e deja la fel (3520 octeti)
+gh-ia: /usb/hub/urgenta.md e deja la fel (3520 octeti)
+-- gata in 1726930 ms
+== heap la sfarsitul listei: 44803 / 7119368 KiB (limita 8192 MiB) ==
+
+== REZULTAT: 1 rulate, 0 refuzate, 1727 s; teste pe placa pornite: 2 ==
