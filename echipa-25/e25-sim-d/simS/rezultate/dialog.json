@@ -1,0 +1,42 @@
+{
+ "fel": "dialog",
+ "model": "model-a1.pt",
+ "rezerva_simboluri": 198768,
+ "intrebari": 6000,
+ "corecte_exact": 1862,
+ "simboluri_de_raspuns": 19489,
+ "lungimea_medie": 3.25,
+ "M": {
+  "rezerva": {
+   "M": 1.4061,
+   "pasi": 13860,
+   "simboluri": 19489,
+   "oferita_la": 0.9962,
+   "primite_pe_oferita": 0.8055
+  },
+  "propria": {
+   "M": 1.0004,
+   "pasi": 19482,
+   "simboluri": 19489,
+   "oferita_la": 0.0008,
+   "primite_pe_oferita": 0.4375
+  },
+  "amandoua": {
+   "M": 1.406,
+   "pasi": 13861,
+   "simboluri": 19489,
+   "oferita_la": 0.9964,
+   "primite_pe_oferita": 0.8052
+  }
+ },
+ "exemple": [
+  "Când s-a născut Florin Ursu? Răspuns: ‖  14 august 1977\n",
+  "În ce oraș s-a născut Florin Ursu? Răspuns: ‖  Târgu Mureș\n",
+  "La ce universitate a studiat Florin Ursu? Răspuns: ‖  Institutul Politehnic din Buzău\n",
+  "Ce specializare a urmat Florin Ursu? Răspuns: ‖  fizică\n"
+ ],
+ "sec_generare": 43.9,
+ "sec_index": 0.1,
+ "sec_total": 48.9,
+ "MASURARE": "procesor; text al modelului mic (proba de înlocuire), nu al lui Kronos"
+}
