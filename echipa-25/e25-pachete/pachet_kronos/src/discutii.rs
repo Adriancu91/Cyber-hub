@@ -211,6 +211,10 @@ fn data_la_cu(s: &str, i: usize, larg: bool) -> Option<(usize, u32)> {
             }
         }
     }
+    // forma largă: fără zonă, dacă după oră nu mai urmează text pe rând („… 21 decembrie 2007 20:18”)
+    if larg && !s[j..].split('\n').next().unwrap_or("").chars().take(3).any(|c| c.is_alphanumeric()) {
+        return Some((j, an));
+    }
     None
 }
 

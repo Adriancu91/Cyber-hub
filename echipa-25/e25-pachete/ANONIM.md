@@ -35,7 +35,7 @@ cine, nici bărbat ori femeie, deși e de gen masculin gramatical), și se decli
 m-am gândit: „celălalt utilizator” (lung, cere „celuilalt utilizator”), „cineva” (schimbă sensul: „cum a spus cineva”),
 nimic (strică fraza: „Sunt de acord cu.”). Cuvântul e o constantă (`anonim::NEUTRU`): centrul îl poate schimba.
 
-Toate cele 31 de fraze inventate din `tests/anonim.rs` (`frazele_raman_romanesti`) arată ce iese; de exemplu:
+Toate cele 41 de fraze inventate din `tests/anonim.rs` (`frazele_raman_romanesti`) arată ce iese; de exemplu:
 „Cum au spus Ana și Ion, sursa e veche.” → „Cum au spus interlocutorii, sursa e veche.” · „I-am scris lui Ana și Ion.” →
 „I-am scris interlocutorilor.” · „Salut, Ion! Am o întrebare.” → „Salut! Am o întrebare.” · „Mersi, Ion, pentru ajutor!”
 → „Mersi pentru ajutor!” · „Ai dreptate, Ion.” → „Ai dreptate.” · „Ion are dreptate.” → „Interlocutorul are dreptate.”
@@ -50,7 +50,7 @@ Toate cele 31 de fraze inventate din `tests/anonim.rs` (`frazele_raman_romanesti
   [--sha256-sursa …]` (aceleași argumente ca `discutii`; `RULARE-TUF.md` §C).
 
 ## 4. Proba (24 dec 2026)
-- **Fraze și fire inventate** (`cargo test --release --test anonim`, 5 teste): la prima rulare **1 din 4 teste a trecut**;
+- **Fraze și fire inventate** (`cargo test --release --test anonim`, la sfârșit 6 teste, 41 de fraze): la prima rulare **1 din 4 teste a trecut**;
   din cele 27 de fraze de atunci a picat una („Da, Ion, e corect.” → „Da e corect.”: regula salutului stătea, din
   greșeala mea, sub regula formulei), iar numărătoarea și firul întreg au picat din același loc și din alt lucru: un
   grup „Corina, Testescu-ul” era pus tot sub `[NUME]` (acum doar numele lipit). După reparații: 5 / 5.
@@ -65,9 +65,29 @@ Toate cele 31 de fraze inventate din `tests/anonim.rs` (`frazele_raman_romanesti
 - **Căutarea automată** (toate cele 92 de nume din legăturile celor 17 pagini, ca cuvânt întreg, în cele 558 de texte):
   **1 text cu nume** (același ca în runda a unsprezecea: oameni numiți într-o pagină în care nu au nicio legătură — din
   arhivă nu se poate ști că sunt utilizatori), **0 `[utilizator]`, 0 adrese IP, 0 semne rămase**.
-- Predicția (`PREDICTIE.md`, runda a șaisprezecea): 100–250 de nume ✓ (128 / 111), ≥ 85 % scoase fără urmă ✓ (99 %),
-  ≤ 10 % fire cu `NUME` ✓ (1 %), 0–1 texte cu nume ✓, 1–3 cazuri picate la prima rulare ✓ (o frază; trei teste au picat
-  din aceleași două greșeli).
+- Predicția (`PREDICTIE.md`, runda a șaisprezecea; era pe cele 5 fluxuri): 100–250 de nume ✓ (128 / 111), ≥ 85 % scoase
+  fără urmă ✓ (99 %), ≤ 10 % fire cu `NUME` ✓ (1 %), 0–1 texte cu nume ✓, 1–3 cazuri picate la prima rulare ✓ (o frază;
+  trei teste au picat din aceleași două greșeli). Pe arhiva întreagă (fără predicție scrisă înainte pentru ea): 98,7 %
+  scoase fără urmă, 1,6 % fire cu `NUME`.
+
+- **Arhiva întreagă** (`rowiki-20261201-pages-articles-multistream.xml.bz2`, 859.470.269 o., SHA-256 `5294ee26…`; 302 pagini
+  Oracol / Cafenea; **205 s pe un fir**, MĂSURAT). Prima rulare aici a picat (un spațiu de neîntrerupt în fața unui nume:
+  am tăiat greșit un caracter de 2 octeți) — reparat, cu test. **Citind 30 de propoziții cu „interlocutorul” luate la
+  întâmplare** am găsit încă două lucruri: semnăturile pe care regula 4 din `DISCUTII.md` nu le recunoaște (lună
+  prescurtată „14 Dec 2004”, virgulă după an „17 ianuarie 2009, 15:25”, fără zonă) rămâneau ca „interlocutorul
+  interlocutorul interlocutorul” (601 de ori), și rândurile care sunt doar liste de nume („Nume •”). Reparat **doar cu
+  `anonim`** (ieșirile vechi ale lui `discutii` rămân la octet aceleași): forma „largă” a datelor și regula (g) —
+  resturile de semnătură (2+ nume lipite doar prin spații, paranteze, `•`, `/`) și rândurile numai din nume ies întregi;
+  plus adresele de pagină cu nume în ele → `[NUME]`, „@ Nume” cu spațiu, „Dragă Nume Îți…” fără virgulă, „IP-ul Nume”.
+- **Ultima rulare, arhiva întreagă:** 9.269 de fire, 44.058 de răspunsuri (8.264 de fire până în 2022), 53.238 de
+  semnături scoase. Nume scoase: **16.350** — pomeniri cu „interlocutorul” 7.620, adresări 3.127, vocative 2.229,
+  resturi de semnătură 2.103, apoziții 933, după salut 195, formule 143 (grupuri la plural 480); **213 rămase cu `[NUME]`**
+  (1,3 %), **150 de fire din 9.269 (1,6 %) cu semnul `NUME`**; 0 `[utilizator]`, 0 semne rămase. A doua citire de 30 de
+  propoziții (sămânța 1720, din ieșirea finală): **24 bune** (fraza românească, numele dus), 3 la limită („Pentru
+  interlocutor.” la un vot; „L-am creat aici interlocutorul.”), **3 greșite** (o legătură spre o pagină de utilizator
+  scrisă ca text, „Discuție Utilizator: Interlocutorul”; „Interlocutorul P.P.S.:” — o semnătură nerecunoscută; „blogul lui
+  Petru interlocutorul” — prenumele unui om fără legătură, rămas); **3 din cele 30 au încă un nume sau o poreclă fără
+  legătură în pagină** (le prind doar cititorii, cu `NUME`).
 
 ## 5. Ce nu face (știut)
 - Nu vede **numele fără legătură** în pagină (oameni pomeniți doar cu numele) și nici **poreclele** („Gik” pentru un nume

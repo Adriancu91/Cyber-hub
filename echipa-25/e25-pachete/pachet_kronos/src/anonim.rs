@@ -93,7 +93,8 @@ const FORMULE: &[&str] = &["stimate", "stimată", "stimata", "stimați", "stima�
 const APOZITIE: &[&str] = &["utilizatorul", "utilizatoarea", "utilizatorului", "utilizatoarei", "userul", "userului",
     "colegul", "colega", "colegului", "colegei", "domnul", "doamna", "domnului", "doamnei", "dl", "d-l", "d-le", "d-lui",
     "d-na", "d-nei", "dna", "domnule", "doamnă", "administratorul", "administratorului", "adminul", "prietenul",
-    "prietenului", "autorul", "autorului", "editorul", "editorului", "contribuitorul", "contribuitorului"];
+    "prietenului", "autorul", "autorului", "editorul", "editorului", "contribuitorul", "contribuitorului", "ip-ul", "ip-ului",
+    "contul", "contului", "robotul", "robotului", "botul", "botului"];
 /// Prepozițiile după care substantivul stă nearticulat („pentru interlocutor”).
 const PREP_NEARTICULAT: &[&str] = &["pentru", "despre", "către", "catre", "la", "pe", "de", "din", "prin", "în", "in",
     "spre", "fără", "fara", "după", "dupa", "între", "intre", "contra", "asupra", "sub", "peste"];
@@ -198,7 +199,7 @@ fn lipeste(stanga: &str, dreapta: &str) -> String {
 
 /// Despărțitorii dintre numele unei semnături rămase („Nume (Nume)”, „Nume • Nume”, „Nume / Nume”).
 fn despartitor_semnatura(d: &str) -> bool {
-    !d.is_empty() && !d.contains('\n') && d.chars().all(|c| " \t\u{a0}•·/|()[]-–—~:".contains(c))
+    !d.contains('\n') && d.chars().all(|c| " \t\u{a0}•·/|()[]-–—~:".contains(c))
         && ![", ", ",", " / ", "/"].contains(&d)
 }
 
@@ -295,8 +296,10 @@ fn rand(r: &str, k: &mut Contori) -> String {
         let dr_t = dr.trim_start_matches(' ');
         let punct_dr = dr_t.starts_with([':', ',', '!', '—', '–', '.', ';', '?']) || dr_t.starts_with(" -");
         let dr_gol = dr_t.trim().is_empty();
+        // urmează o propoziție nouă, fără semn („Ion Oare cine e…”, „Dragă Ion Îți mulțumesc”)
+        let dr_majuscula = dr.starts_with(' ') && dr_t.chars().next().is_some_and(|c| c.is_uppercase());
         // (a) adresarea: la începutul rândului (după prefixele scoase deja), urmată de semn sau anunțată cu `@` / ping
-        if st_t.trim_start_matches(['*', '#', ':', ' ', '\t', '(', '[', '„', '"', '«']).is_empty() && (punct_dr || g.adresare || dr_gol) {
+        if st_t.trim_start_matches(['*', '#', ':', ' ', '\t', '(', '[', '„', '"', '«']).is_empty() && (punct_dr || g.adresare || dr_gol || dr_majuscula) {
             k.adresari += g.cate as u64;
             let rest = dr_t.trim_start_matches([':', ',', '!', '—', '–', '-', '.', ';', ' ']);
             s = alloc::format!("{}{}", st, majuscula_la_inceput(rest));
@@ -305,7 +308,7 @@ fn rand(r: &str, k: &mut Contori) -> String {
         // (b') „Stimate Nume,” / „Dragă Nume,”: formula cu tot cu nume
         if let Some((p, w)) = ultimul_cuvant(st_t) {
             let wm = mic(w);
-            if FORMULE.contains(&wm.as_str()) && st_t.len() == p + w.len() && dr_t.starts_with([',', '!', ':']) {
+            if FORMULE.contains(&wm.as_str()) && st_t.len() == p + w.len() && (dr_t.starts_with([',', '!', ':']) || dr_majuscula) {
                 let inainte = &st[..p];
                 if sfarsit_de_propozitie(inainte) || inainte.trim_end().ends_with(',') {
                     k.formule += g.cate as u64;

@@ -53,6 +53,10 @@ fn frazele_raman_romanesti() {
         ("Bună întrebare. {M} ({M})", "Bună întrebare."),
         ("{M} •", ""),
         ("Votez pentru. // {M} {M} {M} /", "Votez pentru."),
+        ("Votez pentru. // {M}{M}{M}", "Votez pentru."),
+        ("Dragă {M} Îți mulțumesc pentru răspuns.", "Îți mulțumesc pentru răspuns."),
+        ("{M} Oare cine e acest autor?", "Oare cine e acest autor?"),
+        ("De o oră, IP-ul {M} își face de cap.", "De o oră, IP-ul își face de cap."),
         ("(@ {M}: discuția nu e o ceartă.)", "(Discuția nu e o ceartă.)"),
         ("Vezi http://exemplu.ro/index.php?target={M}&ns=6 acolo.", "Vezi http://exemplu.ro/index.php?target=[NUME]&ns=6 acolo."),
         ("Sunt de acord cu\u{a0}{M}.", "Sunt de acord cu\u{a0}interlocutorul."), // spațiu de neîntrerupt (a picat pe arhiva întreagă)
@@ -155,6 +159,10 @@ fn datele_largi_ale_semnaturilor() {
     assert_eq!(f[0].an, Some(2004));
     assert_eq!(f[0].intrebare, "Ce e asta?");
     assert_eq!(f[0].raspunsuri[0].text, "E un exemplu.");
+    // fără zonă, la capătul rândului
+    let w2 = "== T ==\nCe e asta? // [[User:Ana Test|A]][[User talk:Ana Test|T]] 21 decembrie 2007 20:18\n:Un exemplu. -- [[Utilizator:Ion Probă|Ion]] 22 decembrie 2007 10:00 (EET)\n";
+    let (f2, _) = discutii::fire_cu(w2, &Optiuni { anonim: true, articole: false });
+    assert_eq!(f2[0].intrebare, "Ce e asta?");
     // fără `anonim`, ca înainte (ieșirile vechi rămân aceleași)
     assert_eq!(discutii::fire(w).1.semnaturi, 0);
 }
