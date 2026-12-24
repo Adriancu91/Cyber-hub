@@ -118,3 +118,33 @@ Potrivirea SHA-256 `0be6a547…` (aceeași), 551.002 articole, proba `potrivire/
 dese categorii fără raft (`rafturi_numaratori.json`: cioturi de muște, păianjeni, geografia Franței, așezări din Ucraina)
 — adaug reguli pentru ele în `potrivire/wikipedia_ro.tsv` (biologie / locuri) și o etichetă „ciot pe specie” pe care
 setul poate să o lase afară; apoi proba de 30 pe rafturile mici, din ieșirea de pe TUF.
+
+## 9. Cioturile Natura 2000 (întrebarea centrului, 25 dec 00:15) — sunt „create automat”?
+**Pe scurt: da, după felul în care au fost făcute; nu, după regula de acum.** Regula `AFARA-automat` (Î13) se uită doar
+la categorii („… create automat”), iar cioturile acestea **n-au nicio astfel de categorie**. Dar au fost puse de un program,
+dintr-un tabel, exact cum spune Î13. **Pe ce mă bazez (MĂSURAT, 25 dec 00:35–00:45, în afara hub-ului):**
+- **Proba:** 10 bucăți bz2 luate la întâmplare (sămânța 20261225) din arhiva `rowiki-20261201-pages-articles-multistream`,
+  partea `p3000001p3420611`, dintre cele 815 bucăți cu id-uri între 3.095.000 și 3.250.000 (zona seriei); 887 de articole.
+  Lângă ele, **jurnalul public de creare a paginilor** din aceeași arhivă (`pages-logging5` și `6`, doar rândurile
+  „create”: titlul, ora, contul; numele conturilor nu le scriu nicăieri). Programul-martor:
+  `retete/wikipedia-ro-automat/martor/natura_creatori.py` (rulat de două ori, aceleași cifre).
+- **500 de articole Natura 2000** (au o categorie „Natura 2000 în <țară>”: Spania, Germania, Suedia, Italia, Bulgaria …):
+  **498 create de un cont de robot** (numele lui se termină în „bot”), toate în **iulie–august 2024**; 1 creat de un om
+  (un sit din România), 1 negăsit în jurnal. **0 din 500 au categoria „… create automat”.** Toate 500 au aceeași formă:
+  aceeași infocasetă, „suprafață de {{dim|…}}”, coordonatele, data declarării și lista speciilor, luate din fișa oficială
+  a sitului (Standard Data Form a Agenției Europene de Mediu, citată în fiecare). **Golul „suprafață de ,” vine de aici:**
+  la desfacere se pierde șablonul `{{dim|…}}` — 500 din 500 îl au chiar după „suprafață de”.
+- **Martorul regulii (celelalte 387 de articole din aceleași bucăți):** cele 194 create de un cont de robot au **toate**
+  categoria „… create automat”; cele 174 create de oameni nu o au niciuna (19 negăsite în jurnal: 6 cu categoria, 13 fără).
+  Deci la celelalte serii categoria și robotul spun același lucru; **seria Natura 2000 e singura excepție găsită** în probă.
+- **Câte sunt în total:** nu le pot număra de aici (indicele arhivei n-are categorii). În probă jumătate din articolele zonei
+  sunt Natura 2000 → cam **40.000 în zona 3.095.000–3.250.000** (SOCOTIT, nesigur); Laboratorul a numărat 24.508 cu golul
+  în `wiki-nou-rest` (MĂSURAT de el). Paginile-listă „Lista siturilor Natura 2000 din …” sunt de alt fel (tabele făcute de
+  un alt robot din baza de fapte), tot program.
+**Ce propun centrului (Aștept centrul, părere):** (a) **regulă nouă, prin program:** articolul cu o categorie
+„Natura 2000 în <țară>”, **afară de „Natura 2000 în România”**, primește `AFARA-automat` (seria e toată de la robot; siturile
+din România au și articole scrise de oameni, din 2022 — pentru ele rămâne regula veche, cu citirea); lista celor 24.508 nu
+se mai întoarce la citit, nici după reparația desfacerii; (b) **mai târziu, pentru toată Wikipedia RO:** un al doilea semn,
+„creat de un cont de robot” (din jurnalul de creare, `pages-logging`, 128 MB, aceeași arhivă — o aducere nouă, deci cu
+„da”-ul lui Adrian), care să prindă și alte serii fără categorie; în proba de azi n-a prins nimic în plus față de (a), deci
+nu e grabă. **Recomand (a) acum.**

@@ -13,8 +13,9 @@ Scris de sesiunea `biblioteca`, 24 dec 2026, 23:35–23:58. Pagina pentru Adrian
   trece la amândouă. Rețeta: `retete/programare-en/RETETA.md` (~12 MB de adus; aprobarea ține acum de Adrian).
 - **Cărțile limbajului Rust** (patru cărți, licențe MIT / Apache-2.0, primite la Î31): **~353.000 de cuvinte** în plus,
   proba **30 / 30**; rețeta `retete/programare-en/RETETA-RUST.md` (~26 MB). Cu ele raftul ajunge la **~958.000 de cuvinte**.
-- O întrebare pentru centru (**Î32**): paginile SICP au un semn „nu le pune în motoarele de căutare”; după mine nu ne
-  oprește, dar întreb.
+- **Î32, răspunsul centrului (25 dec 00:15):** semnul `noindex,follow` al paginilor SICP e doar pentru motoarele de
+  căutare, nu o oprire a cititului. Hotărăsc **licența** (CC BY-SA 4.0, scrisă pe pagina cărții de la MIT Press, citită
+  24 dec) și **`robots.txt`** (lipsă pe `mitp-content-server.mit.edu`, 404, citit 24 dec): amândouă îngăduie aducerea.
 
 ## 2. Regulile de curățare (`unelte/doc_text`, aceleași la fiecare rulare)
 Programul e al nostru (Rust fără dependențe, 20 de teste pe fragmente inventate). Regulile, pe scurt:

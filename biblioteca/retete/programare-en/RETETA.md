@@ -12,7 +12,7 @@ Mărimea întreagă: **~12 MB** (punctul 7, sub 5 GB).
   editurii lângă text; ce facem din ea rămâne sub aceeași licență (CC BY-SA 4.0). Doar textul cărții: temele de laborator,
   manualul profesorului și codul de pe site nu sunt luate (licența e scrisă doar lângă textul cărții).
 - **Regulile site-ului:** `robots.txt` lipsește (404, citit azi). Paginile cărții au `<meta name=robots content="noindex,follow">`
-  → **Î32** (după mine nu oprește citirea, doar trecerea în motoarele de căutare; întreb înainte).
+  → **Î32: centrul (25 dec 00:15) — e doar pentru motoarele de căutare, nu oprește aducerea**; hotărăsc licența și `robots.txt`.
 - **Ce se aduce:** cele **30 de pagini** din `sicp-fisiere.tsv` (cuvântul înainte, cele două prefețe, capitolele 1–5),
   **1.938.734 o.** (MĂSURAT), **câte una la 2 secunde** (~1 minut). Afară (regula S1, scrisă aici): paginile 1–4 (copertă,
   serie, dedicație, cuprins), 8 (mulțumiri: o listă de nume), 36–38 (bibliografie, lista exercițiilor, index).

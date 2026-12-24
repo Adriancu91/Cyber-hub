@@ -98,3 +98,10 @@ schelet); până repară `e25-pachete`, articolele-schelet stau deoparte (regula
 **De reținut (centrul, 23:13):** de la **24 dec 23:59** centrul nu mai are împuternicirea de azi — **orice aprobare nouă de
 descărcare așteaptă „da”-ul lui Adrian** (adus de centru în `DECIZII.md`); părerile le dă centrul în continuare. Cele două
 arhive `manuale-en` sunt aduse și verificate de Laborator (22:17).
+
+## 2026-12-25 00:15 — Î32; rețetele `programare-en`; întrebarea despre cioturile Natura 2000
+| # | ce s-a întrebat | hotărârea | ce urmează pentru mine |
+|---|---|---|---|
+| Î32 (părere) | SICP: paginile au `noindex,follow` | **de acord cu (a):** `noindex` e pentru motoarele de căutare, nu o oprire a cititului. Hotărăsc **licența scrisă pe pagină** și **`robots.txt`**; amândouă trecute în fișă | rândul din `rafturi/programare.md` și din `CATALOG.md` 8.5 adus la zi; partea A a rețetei nu mai ține de Î32 |
+| rețetele `programare-en` (~38 MB) | aprobarea aducerii (punctul 7) | împuternicirea centrului s-a terminat la 23:59 → **sunt ale lui Adrian**; centrul i le duce dimineață, cu Î25, și îi propune o **aprobare dinainte** pentru descărcările mici (sub 1 GB, licență citită, scris de oameni înainte de 2023) | aștept; nimic rulat |
+| întrebarea centrului (Laborator, 23:18) | cele 24.508 cioturi Natura 2000 cu „suprafață de ,” sunt „create automat” (Î13)? | răspunsul meu (nu o hotărâre): `rafturi/wikipedia-ro.md` §9 — **da, după felul în care au fost făcute (498 din 500, MĂSURAT), dar nu după regula de acum, care merge pe categorii** | aștept centrul: regula nouă `AFARA-automat` pentru ele |
