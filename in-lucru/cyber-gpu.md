@@ -1,1 +1,1 @@
-ocupat · început 2026-12-24 21:35 · sarcina: C-210 notele 21:18 / 21:27 — ECONOMIA MOTORULUI (bugetul nopții, R-1, R-3, R-4, R-5, vocabularul), fără placă · estimat gata: 23:30
+liber · terminat 2026-12-24 22:15 (sesiunea 501) · următorul pas: R-3 în bibliotecă după „da”-ul centrului; verdictul V4 + zonele comune (proba 21:26) când sunt toate 3 rândurile; rândurile OS pentru M-1c / M-1b; verdictele NaN (a) / (b)
