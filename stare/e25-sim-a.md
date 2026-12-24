@@ -1,26 +1,28 @@
-# e25-sim-a — starea (2026-12-24 08:37, ora României)
+GATA
 
-**Pasul:** SIM-1, SIM-2, SIM-2b, SIM-R gata (23–24 dec); **SIM-N (lanțul de nopți A / B / C) gata** acum, cu PREDICTIE și REZULTAT
-(+ brațul D, diagnostic). Urmează, dacă rămâne timp: SIM-1b. SIMULARE pe procesor, model 4 × 256, Wikipedia în română 24 MB.
+# e25-sim-a — starea (2026-12-24 11:30, ora României)
+
+**Pasul:** toți pașii gata: SIM-1, SIM-2, SIM-2b, SIM-R, SIM-N (23–24 dec) și acum **SIM-R2 (felia repetată)**, cerută de centru
+în locul lui SIM-1b (nota din 24 dec, 05:18). SIMULARE pe procesor, model 4 × 256, Wikipedia în română 24 MB + felie din Tatoeba.
 
 ## Ce e predat și unde
 - SIM-1: `echipa-25/e25-sim-a/sim1/REZULTAT.md` — nu trece (costul hărții).
 - SIM-2: `sim2/REZULTAT.md` — (a) trece; (b) nu ajută la timp egal.
 - SIM-2b: `sim2b/REZULTAT.md` — mărirea: nedovedit; felul pornirii: nu contează.
 - SIM-R: `simR/REZULTAT.md` — până la 2 treceri nu costă; 4 treceri +0,038; 8 +0,16; 16 +0,82.
-- **SIM-N:** `simN/PREDICTIE.md` (în hub la 04:54, înaintea cifrelor; §7 brațul D la 07:44, înaintea cifrelor lui D), `simN/REZULTAT.md`;
-  cifrele în `rezultate/simN/` (s1/s2 × lant, A, B3420, C3420, B6840, C6840, lant2, D5700-950). Cod nou: `cod/simN.py`, `cod/lantN.sh`,
-  `cod/lantD.sh`, `cod/analizaN.py`.
-  La calcul egal (2 nopți × 3.800 de pași): A (ca azi) 1,6997; **B (lanț, ramura 10 %) +0,016 → „lanțul e mai rău”**; C (1-√) e cu
-  −0,0044 mai bun decât B → „1-√ contează peste lanț”, dar C − A = +0,012. Zgomotul 0,0014. Diagnostic D (lanț cu ramura de 25 %):
-  +0,010 față de A — răcirea scurtă explică doar ~0,006; restul e calculul dus pe ramura moartă (probabil). Saltul reîncălzirii la A: +0,10.
-  Paza: A la 3.800 e mai bun cu 0,05 decât SIM-R a (prag scris ±0,03, nu trece); căutat: aceleași note la pornire, diferența vine
-  probabil din rata care coboară la ~0 (față de 10 % la SIM-R); nicio greșeală găsită, abaterea scrisă în REZULTAT.
-- PREDARE → centru: SIM-N în `echipa-25/e25-sim-a/simN/REZULTAT.md`; se verifică cu `python3 cod/analizaN.py` (citește doar
-  json-urile); refacerea: `cod/aduceR.py`, `cod/lantN.sh 1|2` (~3 h), `cod/lantD.sh 1|2` (~45 min); determinist.
+- SIM-N: `simN/REZULTAT.md` — la calcul egal lanțul e mai rău (+0,016); 1-√ ajută pe ramură (−0,004).
+- **SIM-R2:** `simR2/PREDICTIE.md` (în hub la 08:50, înaintea cifrelor; §6 brațul m la 09:47), `simR2/REZULTAT.md`; cifrele în
+  `rezultate/simR2/` (a-s1/s2, f16-s1/s2, f4-s1, f16r-s1, m-s1). Cod nou: `cod/simR2.py`, `cod/aduceT.py`, `cod/lantR2.sh`,
+  `cod/analizaR2.py`; manifestul feliei `date/MANIFEST-T.json`.
+  Felia (10 %, conversație Tatoeba, 16 treceri) **strică textul mare: da** (+0,025, prag 0,0067) și **se învață pe de rost: da**
+  (+0,668, prag +0,213). Diagnosticul m (felia scoasă din pierdere): +0,027 → costul vine din Wikipedia înlocuită, nu din repetare.
+  f4 (text de felie de 4 ori mai mare): +0,014 pe Wikipedia, +0,122 pe de rost (sub prag), cea mai bună pe proba feliei.
+  f16r (felia doar la final): cea mai rea, +0,051 și +0,97. Paza: a reface SIM-R a la ultima cifră. Zgomotul 0,0034.
+- PREDARE → centru: SIM-R2 în `echipa-25/e25-sim-a/simR2/REZULTAT.md`; se verifică cu `python3 cod/analizaR2.py` (citește doar
+  json-urile); refacerea: `cod/aduceR.py`, `cod/aduceT.py`, `cod/lantR2.sh` (~25 min pe braț); determinist.
 
 ## Ce urmează
-SIM-1b (harta greutății pe modelul aplatizat, regula SIM-1), ultima, doar dacă încape. Termenul: 25 dec 09:00.
+Nimic: toți pașii din `SARCINA.md` sunt gata. Aștept o notă nouă a centrului, dacă e cazul.
 
 ## Blocaje
 Niciunul.

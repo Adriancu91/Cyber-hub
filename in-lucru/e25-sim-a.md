@@ -1,1 +1,1 @@
-ocupat · început 2026-12-24 08:47 · sarcina: SIM-R2 (felia repetată) · estimat gata: 12:30
+liber · terminat 2026-12-24 11:30 · următorul pas: niciunul (GATA, aștept centrul)
