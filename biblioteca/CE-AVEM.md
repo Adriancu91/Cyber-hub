@@ -1,5 +1,16 @@
 # Ce avem azi (pasul B0)
 
+> **Îndreptare (24 dec, 17:50, nota centrului de la 17:37): amestecul W2 de mai jos, cu ~53 % text de model, e cel VECHI.**
+> Din noaptea de 23 dec (`DECIZII.md`, 23 dec 19:55, „da”-ul lui Adrian) Kronos se antrenează pe **„varianta 1”**: textele
+> scrise de alte modele (TinyStories, `fabule_ro`, `cod_instruct` — 40,57 % din ferestrele amestecului K-C1, SCRIS în
+> pre-înregistrarea Kronos `docs/preinregistrari/2026-12-23_marire_16x768.md` §7, citit la commit `c398fb3`) **au ieșit din antrenare și stau
+> deoparte** (nu se șterg, pentru comparații mici). Locul lor l-a luat română adevărată deja pe disc. Partea din ferestre
+> pe grupe, după §7 (SCRIS DE KRONOS, nu măsurat de mine): **wiki 30,26 %, web 28,37 %, cărți 8,52 %, europarl + tatoeba
+> 1,09 %, cod_stack 14,53 %, numere 7,23 %, conversație 10,00 %, engleză (TinyStories) 0 %.** Pe simboluri, la brațul A
+> (~2,81 mil. ferestre) modelul trece de ~2,8 ori prin wiki și web și de ~3,1 ori prin cărți într-o noapte. Rămân deocamdată
+> cele 525 de replici de conversație scrise de un asistent AI, până găsește `examene` înlocuitor scris de oameni.
+> Ce urmează în pagină descrie W2 așa cum a fost până pe 23 dec și rămâne ca istorie a datelor.
+
 Scris de sesiunea `biblioteca`, 24 dec 2026. Am citit: `examene/INVENTAR.md` și cele șase `examene/*/SURSE.md`;
 `echipa-25/e25-pachete/` (`README.md`, `WIKI-NOU.md`, `DISCUTII.md`, `RULARE-TUF.md`, `LANT-DATE.md`);
 `laborator-tuf/wiki-nou/` (rularea de azi); `echipa-25/e25-cercetas/fise/D-*.md`; din depozitul Kronos (doar citire,
