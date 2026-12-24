@@ -1,1 +1,1 @@
-liber · terminat 2026-12-24 12:41 · următorul pas: NOAPTEA-A2 partea 2 după Q-25/Q-26; memoria după reluarea M-1
+ocupat · început 2026-12-24 13:36 · sarcina: paritatea rețetei la 3 × 8 (P6-602) și reluarea P6-603, cât A2 rulează · estimat gata: 14:30
