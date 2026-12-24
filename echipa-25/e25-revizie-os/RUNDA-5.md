@@ -171,3 +171,11 @@ PREDARE → cyber-universe: trecerea 8 — L2 + L5 citite de al doilea cititor: 
 `git apply`, 0 erori), R8-3 (banda) și R8-4 (probă lipsă) în cuvinte; proba: `cargo run --release` în `reparatii-5/verificari-605/` = `IESIRE.txt`.
 PREDARE → e25-revizie-motor (prin centru): la `B-PORNIRE.md` „7. Memoria”, pe `fa2e17d0` rândul de citit e „forma din reteta (L5, P6-605): poarta … = 4793 MiB …”;
 rândul `lot 3 x 128 (--lot-513 3)` arată arena de 12 straturi până se aplică R8-1.
+
+## Trecerea 9 (2026-12-24 17:34) — OS `main` la `8b2923cc`
+`git log fa2e17d0..main`: doar `8b2923cc` (STATE, jurnal, coadă, `[skip ci]`) — niciun cod nou; legările integratorului neschimbate
+de la 15:58 (toate citite). Predările trecerii 8 rămân valabile; R8-1 neaplicat încă.
+**Nota centrului 16:45** (punctul 88.000): răspunsul în `PUNCT-88000.md` — rândurile DP (r), (b), (m), (a) pe `ca2d946` și M-1 / M-2 pe
+`fa2e17d0` **nu** scriu, nu redenumesc și nu șterg `punct.ck`, acordul, modelele din `punct-513/` sau pachetul (sigur; fără `--punct-513`
+nu există `ckpt_on`, iar la ≤ 26.000 de pași ar fi oricum `punct-proba.ck`); pornirea cu altă versiune de OS nu face nimic cu punctul (sigur).
+Proba recomandată, doar citire: `antrenare punct-513` primul și ultimul rând al listei → același `pasul 88000` și același sha256.
