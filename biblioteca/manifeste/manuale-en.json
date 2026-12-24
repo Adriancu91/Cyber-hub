@@ -1,0 +1,33 @@
+{
+  "reteta": "biblioteca/retete/manuale-en/RETETA.md",
+  "adus_de": "Laborator TUF, 24 dec 2026 22:08-22:15, nota centrului 22:07 (M-48)",
+  "surse": [
+    {
+      "id": "M1",
+      "nume": "Light and Matter, sursele",
+      "adresa": "https://archive.org/download/light_and_matter_source_code/lm.tar.gz",
+      "licenta": "CC BY-SA 4.0 (arhiva); cartile CC BY-SA 3.0; fara fotografiile si desenele altor autori",
+      "octeti": 230187504,
+      "sha1": "4abc121157fe169de4ff569848c411adae664304",
+      "md5": "55aaacbea215ec409ca148288001526d",
+      "sha256": "34231d81b8654b1d753575fd75060178fa31b0b7cd1995129504d2eb41bcd1c4",
+      "verificare": "SHA-1 si MD5 egale cu cele scrise de sursa",
+      "fisiere": 5400,
+      "fisiere_tex": 1865,
+      "octeti_tex": 2823643,
+      "git": "dosarul lm/.git exista; istoria are UN SINGUR commit, 2023-01-25 05:38:04 -0800, care atinge toate cele 1865 de fisiere .tex"
+    },
+    {
+      "id": "M2",
+      "nume": "Lessons In Industrial Instrumentation, sursele",
+      "adresa": "https://www.ibiblio.org/kuphaldt/socratic/sinst/book/liii.tar.gz",
+      "licenta": "CC BY 4.0",
+      "octeti": 306863538,
+      "sha256": "1c8d163d94b1aaef616cf9876be319502cc5d677faf8db4609c46bda9612ad2c",
+      "verificare": "octetii egali cu Content-Length din reteta (306.863.538); SHA-256 masurat aici",
+      "fisiere": 3681,
+      "fisiere_tex": 1,
+      "octeti_tex": 5357391
+    }
+  ]
+}

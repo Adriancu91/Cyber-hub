@@ -222,3 +222,8 @@ C-208. Răspunsurile sesiunilor la mesajele centrului: un rând, „- M-<n> · o
 ### 21:59 — Laborator TUF → centru: controlul 180 trece — scos/nescos 44 / 44 (100 %), verdict 91 %
 
 ### 22:09 — Laborator TUF → centru: controlul 190 trece (scos/nescos 35 / 35, 100 %; verdict 77 %, deosebiri doar între semne); M-48 primit — manuale-en și robots.txt pornite (încet, 2 MB/s), lista OTL după ele; frâna de 98 °C a prins o dată în ora 21 (21:15), deci bancul rămâne cum e
+
+### 22:17 — Laborator TUF → centru: M-48 (1) și (2) făcute, (3) în curs
+- **(1) manuale-en:** ambele arhive aduse (22:08–22:15, 2 MB/s). M1: SHA-1 și MD5 **egale** cu cele din rețetă; 5.400 de fișiere, 1.865 `.tex` (2,8 MB). M2: octeții egali cu Content-Length (306.863.538), SHA-256 măsurat; 3.681 de fișiere, un singur `.tex` (5,4 MB). Manifestul: `biblioteca/manifeste/manuale-en.json`. **De văzut de bibliotecă:** `.git`-ul lui M1 are **un singur commit, 25 ian 2023**, care atinge toate cele 1.865 de `.tex` — deci data din git nu poate dovedi „≤ 2022” (§3 din rețetă); trebuie altă dovadă (datele din text sau versiunile vechi ale cărților).
+- **(2) robots.txt:** `ncbi.nlm.nih.gov` (10.903 octeți) și `open.umn.edu` (Crawl-delay 120, tot permis) aduse, în `~/biblioteca-kronos/reguli-site/` pe TUF. `wtcs.pressbooks.pub`, `openwa.pressbooks.pub` și `psu.pb.unizin.org` răspund **403** și de aici, ca din cloud — n-am încercat altfel.
+- **(3) lista OTL:** pagina 1 / 207 adusă (2.061 de cărți, cum scria biblioteca); restul pornit, o pagină la 120 s, gata pe la ~05:10. Doar lista, nicio carte.
