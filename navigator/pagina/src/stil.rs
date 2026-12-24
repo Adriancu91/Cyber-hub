@@ -432,7 +432,8 @@ pub(crate) fn declarations(t: &str) -> Vec<Decl> {
         let mut add = |k: &str, v: &str| out.push((k.to_string(), v.to_string(), important));
         match k.as_str() {
             "margin" | "padding" => {
-                let p: Vec<&str> = v.split_ascii_whitespace().collect();
+                // (A sum stays one value: `calc(1px + 2px)`.)
+                let p: Vec<&str> = cut(v, ' ').into_iter().map(str::trim).filter(|w| !w.is_empty()).collect();
                 let at = |i: usize| p.get(i).or(if i == 3 { p.get(1) } else { p.get(i.saturating_sub(2)) }).or(p.first()).copied().unwrap_or("0");
                 for (i, side) in ["top", "right", "bottom", "left"].iter().enumerate() {
                     add(&format!("{k}-{side}"), at(i));
@@ -977,7 +978,7 @@ impl Styles {
         }
         let mut out = Vec::new();
         self.registering |= t.contains("@property");
-        self.containing |= t.contains("@container");
+        self.containing |= t.contains("@container") || has_cq(t);
         rules(&without_comments(t), &mut out, view);
         self.lively |= [":hover", ":focus", ":active", ":target"].iter().any(|w| t.contains(w));
         let out = Rc::new(out);
@@ -991,6 +992,10 @@ impl Styles {
     /// Has any sheet had `@container`?
     pub fn contains_queries(&self) -> bool {
         self.containing
+    }
+    /// Container units were met somewhere else (a `style` attribute): the sizes of containers are needed from now on.
+    pub fn want_containers(&mut self) {
+        self.containing = true;
     }
     /// Do the container queries around a rule hold for `el`?
     fn allowed<P: Pagina>(&mut self, p: &P, el: Node, r: &Rule) -> bool {
@@ -1503,6 +1508,7 @@ impl Styles {
         if let Some(d) = self.inline.get(t) {
             return d.clone();
         }
+        self.containing |= has_cq(t);
         if self.inline.len() > 4096 {
             self.inline.clear();
         }
@@ -1548,7 +1554,28 @@ impl Styles {
 
     /// `em` and the like as `px`, by the size of the letters of the element.
     /// `angles`: in degrees too (in a `transform`, which is read as a matrix, they keep all their figures).
-    fn in_px<P: Pagina>(&mut self, p: &P, el: Node, v: &str, angles: bool) -> Option<String> {
+    /// A side of the content box of the nearest container that has it (`block` = the height, else the width), else of the window.
+    fn container_side<P: Pagina>(&mut self, p: &P, el: Node, block: bool) -> f64 {
+        let mut at = self.up(p, el);
+        let mut n = 0;
+        while let Some(x) = at {
+            n += 1;
+            if n > 4000 || self.asking > 40 {
+                break;
+            }
+            if let Some(b) = self.boxes.get(&x).copied() {
+                self.asking += 1;
+                let t = self.computed(p, x, "container-type").unwrap_or_default();
+                self.asking -= 1;
+                if t.split_ascii_whitespace().any(|w| w == "size" || (!block && w == "inline-size")) {
+                    return if block { b.1 } else { b.0 };
+                }
+            }
+            at = self.up(p, x);
+        }
+        if block { self.view.1 } else { self.view.0 }
+    }
+    pub(crate) fn in_px<P: Pagina>(&mut self, p: &P, el: Node, v: &str, angles: bool) -> Option<String> {
         let b = v.as_bytes();
         let (mut out, mut from, mut i) = (String::new(), 0, 0);
         let sign = |i: usize| i > 0 && matches!(b[i - 1], b'-' | b'+') && (i < 2 || matches!(b[i - 2], b' ' | b'(' | b','));
@@ -1569,6 +1596,22 @@ impl Styles {
                 "em" => 1.0,
                 "ex" | "ch" => 0.5,
                 "rem" => -1.0,
+                // Of the content box of the nearest size container, else of the small viewport (CSS Conditional 5, 7.6).
+                u if u.len() >= 3 && u[..2].eq_ignore_ascii_case("cq") => {
+                    let t = u[2..].to_ascii_lowercase();
+                    let side = match t.as_str() {
+                        "w" | "i" => self.container_side(p, el, false),
+                        "h" | "b" => self.container_side(p, el, true),
+                        "min" => self.container_side(p, el, false).min(self.container_side(p, el, true)),
+                        "max" => self.container_side(p, el, false).max(self.container_side(p, el, true)),
+                        _ => continue,
+                    };
+                    let n: f64 = v[start..end].parse().ok()?;
+                    out.push_str(&v[from..start]);
+                    out.push_str(&format!("{}px", six(n * side / 100.0)));
+                    from = i;
+                    continue;
+                }
                 // (Always the same: written in the first unit of their kind.)
                 u => {
                     let (k, to) = match u.to_ascii_lowercase().as_str() {
@@ -2420,4 +2463,10 @@ impl<P: Pagina> Ask for Asker<'_, P> {
     fn resolve(&mut self, n: Node, text: &str) -> Option<String> {
         self.s.with_variables(self.p, n, text)
     }
+}
+
+/// Are container units written in it (`10cqw`)?
+pub(crate) fn has_cq(t: &str) -> bool {
+    let b = t.as_bytes();
+    t.match_indices("cq").any(|(i, _)| i > 0 && b[i - 1].is_ascii_digit() && matches!(b.get(i + 2), Some(b'w' | b'h' | b'i' | b'b' | b'm')))
 }

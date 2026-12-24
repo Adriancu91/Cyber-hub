@@ -4174,3 +4174,35 @@ fn registered_invalid() {
         assert_eq!(lines(&mut p), ["[\"42px\",\"\",\"rgb(1, 1, 1)\",\"10px\"] @property --x { syntax: \"<length>\"; inherits: false; initial-value: 0px; }"]);
     });
 }
+
+#[test]
+fn container_queries() {
+    // CSS Conditional 5, 7: `@container` read and written back (a wrong prelude drops the rule), answered by the nearest
+    // container that fits the query (by name and `container-type`), with the size of its content box; `style()`; container units.
+    run(|| {
+        let mut tree = Arbore::new(true);
+        tree.world.url = "https://exemplu.ro/pagina.html".into();
+        tree.world.now_ms = Some(now);
+        (tree.world.styled, tree.world.laid) = (true, true);
+        tree.open(
+            "<style>#o { container: Mare / inline-size; width: 400px; --x: da }
+            #m { container-type: size; width: 200px; height: 100px; padding: 10px }
+            @container (width > 300px) { #a { color: green } }
+            @container Mare (width > 300px) { #b { color: green } }
+            @container (min-width: 300px) or (unknown) { #c { color: red } }
+            @container style(--x: da) and (height: 100px) { #d { color: green } }
+            @container nu-e (width) { #e { color: red } }
+            @container screen and (width) { #f { color: red } }
+            #g { margin-left: 10cqi; margin-top: 10cqb }</style>
+            <div id=o><div id=m><span id=a></span><span id=b></span><span id=c></span><span id=d></span><span id=e></span><span id=g></span></div></div>
+            <script>
+            const c = (id, k) => getComputedStyle(document.getElementById(id)).getPropertyValue(k);
+            const r = document.styleSheets[0].cssRules;
+            console.log(r.length, r[2].conditionText, r[3].containerName, r[3].containerQuery, r[5].conditionText);
+            console.log(c('a', 'color'), c('b', 'color'), c('c', 'color'), c('d', 'color'), c('e', 'color'), c('g', 'margin-left'), c('g', 'margin-top'), c('o', 'container-name'));</script>",
+        );
+        let mut p = Page::new(tree, Limits { max_steps: 100_000_000, ..Limits::default() }).expect("the prelude runs");
+        p.load();
+        assert_eq!(lines(&mut p), ["8 (width > 300px) Mare (width > 300px) style(--x: da) and (height: 100px)", "rgb(0, 0, 0) rgb(0, 128, 0) rgb(0, 0, 0) rgb(0, 128, 0) rgb(0, 0, 0) 20px 10px Mare"]);
+    });
+}

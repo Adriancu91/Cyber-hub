@@ -281,6 +281,15 @@ impl Arbore {
         let mut s = core::mem::take(&mut self.styles);
         s.keep(self, el, self.version);
         let mut p = s.props(self, el);
+        // (Container units, for the boxes: CSS Conditional 5, 7.6.)
+        if p.values().any(|v| crate::stil::has_cq(v)) {
+            s.want_containers();
+            for v in p.values_mut().filter(|v| crate::stil::has_cq(v)) {
+                if let Some(t) = s.in_px(self, el, v, true) {
+                    *v = t;
+                }
+            }
+        }
         s.fresh = false;
         self.styles = s;
         // (Counted in the tree, for the box: CSS Values 5.)
@@ -508,17 +517,9 @@ impl Arbore {
     /// The media queries of a frame ask about the frame: its size has to be known before its styles.
     fn size_up(&mut self, el: Node) {
         let doc = self.owner_document(el);
-        // (Container queries need the sizes of the boxes around; the sheets say whether there are any.)
-        if self.world.laid {
-            if !self.styles.contains_queries() {
-                let mut s = core::mem::take(&mut self.styles);
-                s.keep(self, el, self.version);
-                s.fresh = false;
-                self.styles = s;
-            }
-            if self.styles.contains_queries() {
-                let _ = self.layout(doc);
-            }
+        // (Container queries need the sizes of the boxes around; `computed_style` asks again if the sheets had them only now.)
+        if self.world.laid && self.styles.contains_queries() {
+            let _ = self.layout(doc);
         }
         if doc != 0 && self.world.laid {
             if let Some(v) = self.view_of(doc) {
@@ -1325,11 +1326,16 @@ impl Pagina for Arbore {
             return None;
         }
         self.size_up(el);
+        let asked_before = self.styles.contains_queries();
         let mut styles = core::mem::take(&mut self.styles);
         styles.keep(self, el, self.version);
         let v = styles.pseudo(self, el, pseudo, property);
         styles.fresh = false;
         self.styles = styles;
+        // (Container queries met only now: asked again, with the sizes of the boxes.)
+        if !asked_before && self.styles.contains_queries() && self.world.laid {
+            return self.pseudo_style(el, pseudo, property);
+        }
         v
     }
     fn important(&mut self, el: Node, pseudo: &str, property: &str) -> bool {
@@ -1366,11 +1372,16 @@ impl Pagina for Arbore {
                 return Some(v);
             }
         }
+        let asked_before = self.styles.contains_queries();
         let mut s = core::mem::take(&mut self.styles);
         s.keep(self, el, self.version);
         let v = s.computed(self, el, property);
         s.fresh = false;
         self.styles = s;
+        // (Container queries or units met only now: asked again, with the sizes of the boxes.)
+        if !asked_before && self.styles.contains_queries() && self.world.laid {
+            return self.computed_style(el, property);
+        }
         // (The origins are read in pixels of the box: CSSOM, "resolved value", for `transform-origin` and `perspective-origin`.)
         if matches!(property, "transform-origin" | "perspective-origin") && self.world.laid {
             if let (Some(t), Some((w, h))) = (v.as_deref(), self.box_size(el)) {
