@@ -1,16 +1,42 @@
 # Partea 4 — diferența întreagă, fișier cu fișier (e25-revizie-hub)
 
-Făcută de `gata/face_partea4.py` pe hub-ul de la commit-ul `553b95ed0`. Copia: un `git worktree` temporar, șters la sfârșit; în hub nu s-a schimbat nimic.
+Făcută de `gata/face_partea4.py` pe hub-ul de la commit-ul `8b78d05d3`. Copia: un `git worktree` temporar, șters la sfârșit; în hub nu s-a schimbat nimic.
 
 **Cum o pui (din rădăcina hub-ului):**
 ```
 python3 echipa-25/e25-revizie-hub/gata/propuneri.py --aplica      # copiile întregi întâi (arhiva/2026-12-24/partea-4/), apoi schimbările
-git add -A -- COMENZI.md DECIZII.md PANOU.md PLAN-15DEC.md PLAN-OS.md PROIECTE.md README.md REGULI.md RESURSE.md arhiva/2026-12-24/PANOU.md arhiva/2026-12-24/PLAN-15DEC.md arhiva/idei/2026-11-04_cyber-universe-dezvoltare-din-interior.md arhiva/idei/2026-11-24-kronos-oracol-513-pytorch.md arhiva/idei/2026-12-05-cyber-universe-p6-366-adunare-cap-v10.md centru/PREDARE.md centru/unelte/control echipa-25/PLAN.md echipa-25/REGULI.md idei/2026-11-04_cyber-universe-dezvoltare-din-interior.md idei/2026-11-24-kronos-oracol-513-pytorch.md idei/2026-12-05-cyber-universe-p6-366-adunare-cap-v10.md in-lucru/README.md placa/GHID_OPUS.md posta/centru.md posta/kronos-exec.md telecomanda/CLAUDE.md arhiva/2026-12-24/partea-4
+git add -A -- COMENZI.md PANOU.md PLAN-15DEC.md PLAN-OS.md PROIECTE.md README.md RESURSE.md arhiva/2026-12-24/PANOU.md arhiva/2026-12-24/PLAN-15DEC.md arhiva/idei/2026-11-04_cyber-universe-dezvoltare-din-interior.md arhiva/idei/2026-11-24-kronos-oracol-513-pytorch.md arhiva/idei/2026-12-05-cyber-universe-p6-366-adunare-cap-v10.md centru/PREDARE.md idei/2026-11-04_cyber-universe-dezvoltare-din-interior.md idei/2026-11-24-kronos-oracol-513-pytorch.md idei/2026-12-05-cyber-universe-p6-366-adunare-cap-v10.md placa/GHID_OPUS.md posta/centru.md posta/kronos-exec.md arhiva/2026-12-24/partea-4
 git commit -m "centru: partea 4 a reviziei hub-ului (e25-revizie-hub, gata/PARTEA-4.md)"
 ```
 - Fără unele propuneri: `--fara 4.2,5.3` (și la `face_partea4.py`, ca să vezi diferența fără ele). Doar unele: `--doar 3.5,3.5b`.
 - O înlocuire se face doar dacă textul vechi apare **exact o dată** în fișierul de azi; un fișier întreg se pune doar dacă e **exact** cel citit de mine (SHA-256). Altfel propunerea se sare și se spune („SĂRIT”).
 - Verificarea după: `git diff HEAD~1 --stat` trebuie să arate exact fișierele din tabelul de mai jos; `python3 centru/unelte/control` trebuie să meargă (atinge rândul semnului).
+
+**Sărite pe forma de acum:**
+- SĂRIT 1.12          in-lucru/README.md       DEJA PUS: textul nou e deja în fișier
+- SĂRIT 1.12          REGULI.md                DEJA PUS: textul nou e deja în fișier
+- SĂRIT 1.12          REGULI.md                DEJA PUS: textul nou e deja în fișier
+- SĂRIT ext           REGULI.md                DEJA PUS: textul nou e deja în fișier
+- SĂRIT 1.12          DECIZII.md               DEJA PUS: textul nou e deja în fișier
+- SĂRIT 1.12          REGULI.md                DEJA PUS: textul nou e deja în fișier
+- SĂRIT ext           DECIZII.md               DEJA PUS: textul nou e deja în fișier
+- SĂRIT 3.5           in-lucru/README.md       DEJA PUS: textul nou e deja în fișier
+- SĂRIT 3.5           REGULI.md                DEJA PUS: textul nou e deja în fișier
+- SĂRIT 3.5b          echipa-25/REGULI.md      textul vechi apare de 0 ori (trebuie o dată): poate e deja pus sau s-a schimbat
+- SĂRIT 3.5b          telecomanda/CLAUDE.md    DEJA PUS: textul nou e deja în fișier
+- SĂRIT 3.5b          centru/unelte/control    DEJA PUS: textul nou e deja în fișier
+- SĂRIT 3.5b          centru/unelte/control    DEJA PUS: textul nou e deja în fișier
+- SĂRIT 5.2           REGULI.md                DEJA PUS: textul nou e deja în fișier
+- SĂRIT 5.2           REGULI.md                DEJA PUS: textul nou e deja în fișier
+- SĂRIT 5.3           REGULI.md                DEJA PUS: textul nou e deja în fișier
+- SĂRIT 5.3           REGULI.md                DEJA PUS: textul nou e deja în fișier
+- SĂRIT 5.4           echipa-25/PLAN.md        DEJA PUS: textul nou e deja în fișier
+- SĂRIT 5.4           echipa-25/PLAN.md        textul vechi apare de 0 ori (trebuie o dată): poate e deja pus sau s-a schimbat
+- SĂRIT 5.4           echipa-25/PLAN.md        DEJA PUS: textul nou e deja în fișier
+- SĂRIT 5.4           echipa-25/PLAN.md        DEJA PUS: textul nou e deja în fișier
+- SĂRIT 5.4           echipa-25/PLAN.md        DEJA PUS: textul nou e deja în fișier
+- SĂRIT 5.4           echipa-25/PLAN.md        DEJA PUS: textul nou e deja în fișier
+- SĂRIT 5.4           echipa-25/PLAN.md        DEJA PUS: textul nou e deja în fișier
 
 ## Ce se schimbă
 
@@ -20,18 +46,11 @@ git commit -m "centru: partea 4 a reviziei hub-ului (e25-revizie-hub, gata/PARTE
 | `PROIECTE.md` | 1.10+1.11+3.3 | 51 → 68 | 7 / 21 |
 | `README.md` | 4.2 | 27 → 17 | 18 / 10 |
 | `placa/GHID_OPUS.md` | 1.4 | 56 → 56 | 1 / 1 |
-| `COMENZI.md` | 1.10, 1.6, 1.7 | 216 → 217 | 2 / 3 |
+| `COMENZI.md` | 1.10, 1.6, 1.7 | 220 → 221 | 2 / 3 |
 | `PLAN-OS.md` | 1.10, 4.1 | 145 → 145 | 6 / 6 |
-| `in-lucru/README.md` | 1.12, 3.5 | 9 → 9 | 2 / 2 |
-| `REGULI.md` | 1.12, 3.5, 5.2, 5.3, ext | 111 → 115 | 7 / 11 |
-| `DECIZII.md` | 1.12, ext | 112 → 112 | 2 / 2 |
-| `posta/centru.md` | 2.9 | 77 → 77 | 2 / 2 |
+| `posta/centru.md` | 2.9 | 79 → 79 | 2 / 2 |
 | `posta/kronos-exec.md` | 2.9 | 6 → 6 | 1 / 1 |
-| `echipa-25/REGULI.md` | 3.5b | 35 → 35 | 1 / 1 |
-| `telecomanda/CLAUDE.md` | 3.5b | 27 → 27 | 1 / 1 |
-| `centru/unelte/control` | 3.5b | 86 → 86 | 2 / 2 |
-| `echipa-25/PLAN.md` | 5.4 | 60 → 60 | 5 / 5 |
-| `centru/PREDARE.md` | 4.1 | 55 → 61 | 0 / 5 |
+| `centru/PREDARE.md` | 4.1 | 60 → 66 | 0 / 5 |
 | `PLAN-15DEC.md` → `arhiva/2026-12-24/PLAN-15DEC.md` | 4.1 | mutat întreg | identic la octet |
 | `PANOU.md` → `arhiva/2026-12-24/PANOU.md` | 4.2 | mutat întreg | identic la octet |
 | `idei/2026-11-04_cyber-universe-dezvoltare-din-interior.md` → `arhiva/idei/2026-11-04_cyber-universe-dezvoltare-din-interior.md` | 4.5 | mutat întreg | identic la octet |
@@ -258,7 +277,7 @@ Ce înseamnă fiecare număr de propunere și de ce: `gata/CITESTE.md` (partea 4
 ```diff
 --- a/COMENZI.md
 +++ b/COMENZI.md
-@@ -87,6 +87,7 @@
+@@ -88,6 +88,7 @@
  - stare: nou · **cyber-gpu:** gata partea Cyber-GPU (2026-12-23 00:25, sesiunea Cyber-GPU 481; preluat 00:08) — orarul la 2 ore e deja în DECIZII (21) · **examene:** preluat (2026-12-23 00:25) · **OS:** preluat (2026-12-23 06:45, sesiunea OS; P6-585 în „Coada”) — partea OS gata în cod, proba așteaptă contul lui Adrian pe stick · **suita-os:** preluat (2026-12-23 08:48)
  - ce: Mutarea (C-203) e făcută până la p.6; cât placa e ocupată cu antrenările, pornim ce nu are nevoie de ea. **cyber-gpu:** treci din 2 în 2 ore; pregătește **din timp** partea ta pentru modelul mai mare (C-205 p.3: 16–20 de straturi × E 768 pe 8 GB — zonele comune, memoria, verificările), **doar în simulare și oprit implicit**; pe placă ajunge abia la o limită de învățare semnalată de Kronos și cu „da”-ul lui Adrian. **laborator-tuf + cyber-universe:** **e-mailul în OS se reia** (`PLAN-OS.md` 5.6; era „oprit până după mutare”), după C-208 și C-206, fără să le întârzie. **examene (agent nou, cloud):** regulile în `examene/CLAUDE.md`, coada în `examene/COADA.md`. **centrul (pe Fable):** trei studii în `studiu/` — siguranța releului și a punții; harta de creștere a lui Kronos; cât mai scoatem din placa de azi (fără upgrade: `DECIZII.md`, principiul 4).
  - suita office: rămâne în afara hub-ului; centrul îi propune lui Adrian cum o reluăm.
@@ -266,7 +285,7 @@ Ce înseamnă fiecare număr de propunere și de ce: `gata/CITESTE.md` (partea 4
  - **notă centru (2026-12-23 08:08):** **Laborator TUF:** după C-208 (Dispecerul) iei **editorul pentru cod** (`PLAN-OS.md` 4.2; rândul 5 din `laborator-tuf/COADA-UNELTE.md`) — aprobat de Adrian 23 dec 08:06; e-mailul rămâne după el. **Toți:** orarul nou e în `DECIZII.md` (OS din oră în oră, Navigator la 3 ore, Examene la 2 ore). **Agent nou `suita-os`:** regulile în `suita-os/CLAUDE.md`; predă formate și liste de funcții Laboratorului și cerințele paginii web Navigatorului.
  - **notă centru (2026-12-23 08:31):** **examene** (răspuns la întrebarea ta despre textele generate de modele din W2 — TinyStories, `fabule_ro`, `cod_instruct`): sunt moștenite, dinaintea regulii; le treci în inventar ca „generate de model, moștenite” și **nu le folosești în nimic nou** — nici în date, nici în examene, nici ca model de format. Scoaterea lor din amestecul lui Kronos o hotărăște Adrian, la următoarea schimbare de mărime; centrul i-o pune pe listă. **cyber-universe:** pentru e-mail, contul și parola de aplicație se pun pe stick la vizita lui Adrian (trecut pe lista vizitei); până atunci lucrezi cu serverul de probă.
  - **notă centru (2026-12-23 10:48):** **examene — „da”-ul lui Adrian (23 dec 10:48), acesta e cel bun:** poți folosi subiectele și baremele oficiale de Evaluare Națională / Bacalaureat, cu două condiții: **(a) doar ca examen** (Kronos e notat pe ele; nu intră în nicio dată de antrenare); **(b) textele nu intră în hub** — pui doar programul care le aduce de pe pagina ministerului și manifestul (adresa, data, mărimea, SHA-256, „text oficial; licență neverificată”). Cele 7 `.pyc` le-a scos centrul; `__pycache__/` e în `.gitignore`.
-@@ -130,7 +131,7 @@
+@@ -134,7 +135,7 @@
  ### C-203 · cyber-universe, laborator-tuf, cyber-gpu, kronos · GRĂBIM MUTAREA ÎN OS — ordinea
  - data: 2026-12-18 22:36 · de la: Adrian (18 dec 22:35, „Da aranjează ordinea cea mai bună pt mutarea în os”)
  - stare: nou · **laborator-tuf:** preluat (2026-12-18 23:05, sesiunea Laborator TUF) · **OS:** preluat (2026-12-18 23:07, sesiunea OS · **kronos:** preluat (2026-12-18 23:20, supraveghetor) — `plan/coada.md`: nimic pe  · **cyber-gpu:** preluat (2026-12-19 00:09, sesiunea Cyber-GPU 472): verdictul fiecărei · (rândul întreg: `arhiva/2026-12-22/COMENZI.md`)
@@ -275,7 +294,7 @@ Ce înseamnă fiecare număr de propunere și de ce: `gata/CITESTE.md` (partea 4
  - rezultat: (istoria: `arhiva/2026-12-22/COMENZI.md`, apoi `arhiva/2026-12-24/COMENZI.md`; aici, cea mai nouă intrare a fiecărui proiect) · **OS (2026-12-21 14:45):** firmware-ul e pe Kingston, dovedit (Q-12). La nota centrului de la 13:46: regula „intrarea de pe partiția stick-ului” e în același fișier și pe `wip/P6-570`, neprobată.
  
  ### C-199 · navigator, cyber-universe, laborator-tuf · Agent nou „Navigator”: motorul JavaScript propriu (N3a)
-@@ -150,7 +151,7 @@
+@@ -154,7 +155,7 @@
  - **cyber-gpu:** 1.4 (cum încape forma lui Kronos în memoria plăcii), apoi 2.4 (ecranul viu cât antrenează placa: ce se poate fără să atingem calculul); vitezele rămân după poarta 3.10.
  - **kronos:** 1.3 (lista exactă a fișierelor și a sumelor pentru centru), 1.8 (regula K1 scrisă înainte de cifre), 1.9 (descrierea fazei „pe bucăți” pentru OS), apoi propunerea pentru 3.7 (executantul fără Windows).
  - **laborator-tuf:** coada nouă e în `laborator-tuf/COADA-UNELTE.md` (acum: 1.1, publicarea candidatului `61c14bd`).
@@ -327,111 +346,6 @@ Ce înseamnă fiecare număr de propunere și de ce: `gata/CITESTE.md` (partea 4
  ## Ce nu trebuie uitat pe drum
 ```
 
-### `in-lucru/README.md`
-
-```diff
---- a/in-lucru/README.md
-+++ b/in-lucru/README.md
-@@ -5,5 +5,5 @@
- - `ocupat · început AAAA-LL-ZZ HH:MM · sarcina: … · estimat gata: HH:MM` — o sesiune a proiectului lucrează acum;
- - `liber · terminat AAAA-LL-ZZ HH:MM · următorul pas: …` — nimeni nu lucrează.
- 
--Orele sunt ale României (`TZ=Europe/Bucharest date`). Un `ocupat` mai vechi de 3 ore se consideră părăsit (sesiunea a căzut) și poate fi preluat.
--Regulile: `REGULI.md`, secțiunea „Lucrul continuu”. Scrie aici doar agentul proiectului respectiv.
-+Orele sunt ale României (`TZ=Europe/Bucharest date`). Un `ocupat` mai vechi de 3 ore se consideră părăsit (sesiunea a căzut) și poate fi preluat. Primul cuvânt e mereu `ocupat` sau `liber`; orice altceva se citește `liber`. Un lucru mai lung de 2 ore își rescrie rândul cel puțin o dată pe oră (`ocupat · început AAAA-LL-ZZ HH:MM · reînnoit AAAA-LL-ZZ HH:MM · …`), iar cele 3 ore se numără de la ultimul „reînnoit” (sau de la „început”, dacă nu e niciunul). Ora se ia din `TZ=Europe/Bucharest date` în clipa scrierii, nu se estimează.
-+Regulile: `REGULI.md` §4 (pornirea sesiunii) și §5 (sfârșitul sesiunii). Scrie aici doar agentul proiectului respectiv.
-```
-
-### `REGULI.md`
-
-```diff
---- a/REGULI.md
-+++ b/REGULI.md
-@@ -7,20 +7,21 @@
- ## 1. Proiectele
- | ID | Proiect | Unde lucrează |
- |---|---|---|
--| `kronos` | Kronos / Cyberspace (AI propriu) | supraveghetor în cloud + executant pe workstation |
-+| `kronos` | Kronos / Cyberspace (AI propriu) | supraveghetor în cloud + executant pe workstation (executantul are cutia lui de poștă, `posta/kronos-exec.md`) |
- | `cyber-universe` | Cyber Universe OS | cloud |
- | `cyber-gpu` | driverul propriu al plăcii video | cloud, fără placa reală |
- | `laborator-tuf` | laboratorul de pe laptopul TUF: bancul de teste, navigatorul, uneltele | laptopul TUF (Ubuntu) |
- | `navigator` | agentul Navigator: motorul JavaScript propriu al navigatorului (C-199) | cloud, fără placă; codul în hub, `navigator/js/` |
- | `examene` | agentul Examene și date: examenele și sursele de date pentru etapele următoare ale lui Kronos (C-209) | cloud, fără placă; totul în hub, `examene/` |
- | `suita-os` | agentul Suita → OS: formatele, lista de funcții și cerințele paginii web a suitei, pentru OS și Navigator (C-209) | cloud; citește depozitul suitei, scrie doar în hub, `suita-os/` |
--| `e25-*` | **Echipa 25**: sesiuni temporare (23–25 dec 2026), câte una pe sarcină; planul `echipa-25/PLAN.md` | cloud; scriu doar în hub, `echipa-25/<id>/` |
-+| `telecomanda` | agentul Telecomanda: ecran viu, tastatură și mouse pentru OS, de pe telefon și de pe alt calculator (C-211) | cloud, fără placă; totul în hub, `telecomanda/` |
-+| `e25-*` | **Echipa 25**: sesiuni temporare (23–28 dec 2026, până luni la 20:00; Adrian, 24 dec 07:22), câte una pe sarcină; planul `echipa-25/PLAN.md` | cloud; scriu doar în hub, `echipa-25/<id>/` |
- | `suita-office` | suita office — **în afara hub-ului** (se conduce din chatul ei) | ThinkPad |
- 
- **Centrul de comandă** = chatul în care Adrian vorbește despre toate proiectele. Coordonatorul automat nu mai există.
- 
- ## 2. Când două texte se bat, câștigă cel de mai sus
--1. **Siguranța și legea** — nu le bate nimic: clean-room, firmware-ul, licența, cheile și parolele; paznicul, examenul, `kronos/` și granițele din `REGULI_CASCADA.md`; limitele plăcii; lista „da separat” (§7); fără ștergeri fără Adrian; `push --force` interzis; nimeni nu modifică repo-ul altui proiect.
-+1. **Siguranța și legea** — nu le bate nimic: clean-room, firmware-ul, licența, cheile și parolele; paznicul, examenul, `kronos/` și granițele din `REGULI_CASCADA.md` (depozitul Kronos, `plan/REGULI_CASCADA.md`); limitele plăcii; lista „da separat” (§7); fără ștergeri fără Adrian; `push --force` interzis; nimeni nu modifică repo-ul altui proiect.
- 2. **Ultima decizie a lui Adrian:** `DECIZII.md`, secțiunea „În vigoare acum”, și comenzile din `COMENZI.md`.
- 3. Acest fișier și `RESURSE.md` (mașinile și placa).
- 4. `CLAUDE.md` al proiectului.
-@@ -34,7 +35,7 @@
- | Fișier | Ce ține | Scrie | Limită |
- |---|---|---|---|
- | `REGULI.md`, `PROIECTE.md`, `AMINTIRI.md`, `standarde/` | regulile, lista proiectelor, lucrurile parcate | centrul | REGULI 130 de rânduri |
--| `DECIZII.md` | sus „În vigoare acum”; dedesubt deciziile noi, fiecare cu „înlocuiește: …” | centrul (doar ce a spus Adrian) | sus 45 de rânduri |
-+| `DECIZII.md` | sus „În vigoare acum”; dedesubt deciziile noi, cu „înlocuiește: …” când schimbă o decizie mai veche | centrul (doar ce a spus Adrian) | sus 45 de rânduri |
- | `RESURSE.md` | mașinile; **singurul text despre placă**, cu excepțiile ei | centrul | 60 de rânduri |
- | `centru/` (`PREDARE.md`, `SABLOANE.md`, `unelte/`) | fișa de predare a centrului, șabloanele și butoanele lui | centrul | PREDARE o pagină |
- | `posta/<ID>.md`, `posta/grup.md` | mesajele centrului către sesiuni (C-208) | centrul scrie mesajul; sesiunea schimbă doar starea și răspunsul | — |
-@@ -55,17 +56,20 @@
- | `examene/` (restul) | examenele, sursele și programele agentului | agentul `examene` | fișier ≤ 1 MB |
- | `suita-os/CLAUDE.md`, `suita-os/COADA.md` | regulile și coada agentului Suita → OS | centrul | — |
- | `suita-os/` (restul) | descrierile, listele și fișierele de probă | agentul `suita-os` | fișier ≤ 1 MB |
-+| `telecomanda/CLAUDE.md`, `telecomanda/PLAN.md`, notele centrului din `telecomanda/COADA.md` | regulile, planul și ordinea agentului Telecomanda (C-211) | centrul | — |
-+| `telecomanda/` (restul) | protocolul, codorul, pagina, simulatorul, predările | agentul `telecomanda` | fișier ≤ 1 MB |
- | `echipa-25/REGULI.md`, `PLAN.md`, `SIMULARI-COMUN.md`, `<id>/SARCINA.md` | regulile, planul și sarcinile Echipei 25 | centrul | — |
- | `echipa-25/<id>/` (restul), `stare/<id>.md`, `in-lucru/<id>.md`, `jurnal/<id>.md` | lucrul fiecărei sesiuni `e25-*` | sesiunea cu acel id | fișier ≤ 1 MB |
--| `idei/` | un fișier nou pe idee | oricine propune; doar Adrian aprobă | — |
--| `arhiva/`, `rezumate/`, `prezentari/`, `studiu/`, `sedinta/` | istorie | nu se mai scrie; nu se citește la pornire | — |
-+| `idei/` | un fișier (sau un dosar, pentru o idee cu mai mulți pași) nou pe idee | oricine propune; doar Adrian aprobă | — |
-+| `studiu/<data>_<subiect>/` | studiile și judecățile centrului (azi: `studiu/2026-12-23_programul-x10/`, direcția lui Adrian, și `PROBE-1.md`) | centrul | — |
-+| `arhiva/`, `rezumate/`, `prezentari/`, `sedinta/` | istorie | nu se mai scrie; nu se citește la pornire | — |
- 
- În repo-uri scrie doar agentul proiectului. Două excepții, amândouă în `cyber-universe`: laboratorul scrie pe ramuri `wip/tuf-*` (în `main` unește doar sesiunea OS) și bancul de teste publică prerelease-uri `cand-NNNx` (niciodată `os-NNN`).
- Fiecare proiect are **o singură coadă**, în repo-ul lui: OS `docs/TASKS.md` (secțiunea „Coada”), Cyber-GPU `docs/COADA.md`, Kronos `plan/coada.md`; laboratorul `laborator-tuf/COADA-UNELTE.md`; Navigator `navigator/COADA.md` (el nu are repo: scrie doar în hub, iar sesiunea OS îi copiază codul la predare).
- 
- ## 4. Pornirea sesiunii
- 1. `git pull` în hub (`https://github.com/Adriancu91/Cyber-hub`, cu C mare). Ora României: `TZ=Europe/Bucharest date`.
--2. Citești `in-lucru/<ID>.md`. `ocupat` cu începutul mai nou de 3 ore → ieși, fără niciun commit. (Supraveghetorul Kronos nu are semn: trecerile lui sunt scurte și rare.)
-+2. Citești `in-lucru/<ID>.md`. `ocupat` cu începutul sau cu ultimul `reînnoit` mai nou de 3 ore → ieși, fără niciun commit (regula semnului: `in-lucru/README.md`). (Supraveghetorul Kronos nu are semn: trecerile lui sunt scurte și rare.)
- 3. **Vezi dacă ai de lucru**, în ordinea din textul sarcinii tale. Un lucru care așteaptă pe altcineva (Adrian, placa, alt proiect) nu e de lucru. Dacă nu ai: mesajul final „Nimic nou.” și **niciun commit, nicăieri**.
- 4. Abia acum scrii un singur rând `ocupat · început AAAA-LL-ZZ HH:MM · sarcina: … · estimat gata: HH:MM`, commit + push.
- 5. Citești: `posta/<ID>.md` și `posta/grup.md` (dacă există), acest fișier, „În vigoare acum” din `DECIZII.md`, `RESURSE.md`, comenzile tale din `COMENZI.md`, stările celorlalte proiecte. Nimic din arhivă.
-```
-
-### `DECIZII.md`
-
-```diff
---- a/DECIZII.md
-+++ b/DECIZII.md
-@@ -1,7 +1,7 @@
- # Deciziile lui Adrian (valabile pentru toate proiectele)
- 
- Istoria până la 8 dec 2026 (toate deciziile din 19 oct – 8 dec, întregi): `arhiva/2026-12-08/DECIZII.md`.
--Aici stă doar ce a hotărât Adrian. Sus: ce e în vigoare acum. Dedesubt: deciziile noi, cea mai nouă jos, fiecare cu „înlocuiește: …”. Când o decizie schimbă o regulă, centrul schimbă în aceeași zi rândul de sus. Deciziile interne ale unui proiect rămân în repo-ul lui.
-+Aici stă doar ce a hotărât Adrian. Sus: ce e în vigoare acum. Dedesubt: deciziile noi, cea mai nouă jos, cu „înlocuiește: …” când schimbă o decizie mai veche. Când o decizie schimbă o regulă, centrul schimbă în aceeași zi rândul de sus. Deciziile interne ale unui proiect rămân în repo-ul lui.
- 
- ## În vigoare acum
- Adus la zi: **22 dec 2026** (curățenia centrului; înainte: 8 dec). Data din paranteză e decizia de origine, de găsit în arhivă; fiecare rând a fost comparat cu ea.
-@@ -37,7 +37,7 @@
- 20. Cheile, tokenurile, parolele și adresele releului nu ajung niciodată în repo sau în hub; `push --force` e interzis (23 oct). Cheile de pe stick stau și pe Kingston (19 dec).
- 
- **Lucrul**
--21. O singură sesiune pe proiect, cu semnul `in-lucru` (21 nov 08:01). Orarul (23 dec 16:55, până pe 25 dec 09:00): OS, Cyber-GPU, Navigator, Examene și Echipa 25 din oră în oră; Suita → OS la 2 ore; Kronos neschimbat. De pe 25 dec 09:00: Cyber-GPU la 2 ore, Navigator la 3, Examene la 2, Suita → OS la 4, OS din oră în oră; dacă bancul de pe TUF face coadă, OS revine la 2 ore.
-+21. O singură sesiune pe proiect, cu semnul `in-lucru` (21 nov 08:01). Orarul (23 dec 16:55; valul 2, 24 dec 07:22), până luni 28 dec 20:00: OS, Cyber-GPU, Navigator, Examene, Suita → OS (:47), Kronos supraveghetor (:15), `telecomanda` (:34) și Echipa 25 din oră în oră (minutele: `echipa-25/PLAN.md`). De luni 28 dec 20:00 (închiderea Echipei 25): Kronos la 02:15, 05:15, … din 3 în 3 ore, Cyber-GPU la 2 ore, Navigator la 3, Examene la 2, Suita → OS la 4, `telecomanda` la 2, OS din oră în oră; dacă bancul de pe TUF face coadă, OS revine la 2 ore.
- 22. **Adrian scrie doar centrului; ordinele către sesiuni merg doar prin centru și prin hub** (9 dec 15:16; 22 dec 18:05). Mesajele către Adrian: doar între 07:00 și 23:00 (30 nov), doar la câștig, problemă sau întrebare.
- 23. „Fără raft”: aplicații proprii, de la zero (5 dec 07:57). Bibliotecile din `office/vendor/` sunt permise cu licența notată (SG-12, 8 dec).
- 24. Suita office nu se dirijează prin hub (20 oct 19:50) și nu se vinde încă (3 nov 13:39). Din COS și K.G.B. intră în OS doar ce e curat; nimic din Suran (5 dec 20:49).
-```
-
 ### `posta/centru.md`
 
 ```diff
@@ -466,111 +380,14 @@ Ce înseamnă fiecare număr de propunere și de ce: `gata/CITESTE.md` (partea 4
  - M-5 · 2026-12-23 14:48 · centru → kronos-exec · obișnuit · **citit 14:49** · Centrul, 23 dec 14:48: modelul K-C1 e în C:\Kronos\cyber-test\kgr-din-os\model_513_pas_117204.kgr (392.361.792 octeți; suma SHA-256 e în hub, placa/COADA.md, rândul de la 14:48). Notele din OS (Q-18, 13:03): română 1,239636; examen_bpb 0,417149; cod 0,877144; numere 0,483047; fabule 0,099995. Placa e LIBER, workstation-ul în Windows. De făcut după regulile tale (S218 pașii 2–4): EC-1 (N1, N2, N4) + cele cinci note pe acest model, confirmarea notei din OS, verdictul K-C1. Apoi S221 și S223. Mesajul acesta nu e o aprobare; sarcinile le aprobă supraveghetorul.
 ```
 
-### `echipa-25/REGULI.md`
-
-```diff
---- a/echipa-25/REGULI.md
-+++ b/echipa-25/REGULI.md
-@@ -4,7 +4,7 @@
- 
- ## 1. Pornirea
- 1. Ora: `TZ=Europe/Bucharest date`. După **28 dec 2026, 20:00**: mesajul final „<ID>: închis.” și te oprești, fără commit.
--2. Dacă `in-lucru/<ID>.md` scrie `ocupat` cu începutul mai nou de 3 ore: mesajul final „Altă sesiune <ID> lucrează.”, fără commit.
-+2. Dacă `in-lucru/<ID>.md` scrie `ocupat` cu începutul sau cu ultimul `reînnoit` mai nou de 3 ore: mesajul final „Altă sesiune <ID> lucrează.”, fără commit. Un lucru mai lung de 2 ore își rescrie rândul cel puțin o dată pe oră: `ocupat · început … · reînnoit AAAA-LL-ZZ HH:MM · …` (ora din `TZ=Europe/Bucharest date`, nu estimată).
- 3. Dacă `stare/<ID>.md` are sus `GATA` sau `OPRIT:` și la sfârșitul `SARCINA.md` nu e o notă mai nouă a centrului: mesajul final „<ID>: gata.” / „<ID>: oprit, aștept centrul.”, fără commit.
- 4. Scrie `in-lucru/<ID>.md`: un rând `ocupat · început AAAA-LL-ZZ HH:MM · sarcina: … · estimat gata: HH:MM`; commit + push.
- 5. Citește `SARCINA.md` (cu notele centrului de la sfârșit) și `stare/<ID>.md`. Sesiunile nu au memorie: ce contează stă în hub.
-```
-
-### `telecomanda/CLAUDE.md`
-
-```diff
---- a/telecomanda/CLAUDE.md
-+++ b/telecomanda/CLAUDE.md
-@@ -4,7 +4,7 @@
- 
- ## Pornirea
- 1. `git pull`; ora: `TZ=Europe/Bucharest date`. Citește `REGULI.md` (rădăcina hub-ului), `telecomanda/PLAN.md`, `telecomanda/COADA.md` (cu notele centrului), `stare/telecomanda.md`, `posta/telecomanda.md` dacă există.
--2. Dacă `in-lucru/telecomanda.md` scrie `ocupat` cu începutul mai nou de 3 ore: mesajul final „Altă sesiune telecomanda lucrează.”, fără commit.
-+2. Dacă `in-lucru/telecomanda.md` scrie `ocupat` cu începutul sau cu ultimul `reînnoit` mai nou de 3 ore: mesajul final „Altă sesiune telecomanda lucrează.”, fără commit (regula semnului: `in-lucru/README.md`).
- 3. Dacă starea are sus `OPRIT:` și în `COADA.md` nu e o notă mai nouă a centrului: mesajul final „telecomanda: oprit, aștept centrul.”, fără commit.
- 4. Scrie `in-lucru/telecomanda.md`: `ocupat · început AAAA-LL-ZZ HH:MM · sarcina: … · estimat gata: HH:MM`; commit + push.
- 
-```
-
-### `centru/unelte/control`
-
-```diff
---- a/centru/unelte/control
-+++ b/centru/unelte/control
-@@ -58,9 +58,9 @@
-     t = (linii(f) or [''])[0]
-     rc, out = sh(f'git log -1 --format=%ct -- stare/{n}.md jurnal/{n}.md in-lucru/{n}.md')
-     varsta = (time.time() - int(out)) / 3600 if out.isdigit() else -1
--    m = re.search(r'(\d{4}-\d\d-\d\d \d\d:\d\d)', t)
-+    m = (re.findall(r'(?:început|reînnoit)\s+(\d{4}-\d\d-\d\d \d\d:\d\d)', t) or re.findall(r'(\d{4}-\d\d-\d\d \d\d:\d\d)', t)[:1] or [None])[-1]  # ultima dintre „început …” / „reînnoit …” (in-lucru/README.md); nu „estimat gata”
-     if re.match(r'\s*(ocupat|lucrez)', t) and m:
--        h = (acum - datetime.strptime(m.group(1), '%Y-%m-%d %H:%M').replace(tzinfo=RO)).total_seconds() / 3600
-+        h = (acum - datetime.strptime(m, '%Y-%m-%d %H:%M').replace(tzinfo=RO)).total_seconds() / 3600
-         if h > 3: bad.append(f'{n}: „ocupat” de {h:.1f} h — sesiune căzută? notă la comanda ei')
-         else: info.append(f'{n}: lucrează de {h:.1f} h · {t[:90]}')
-     else: info.append(f'{n}: liber · ultimul semn acum {varsta:.1f} h')
-```
-
-### `echipa-25/PLAN.md`
-
-```diff
---- a/echipa-25/PLAN.md
-+++ b/echipa-25/PLAN.md
-@@ -3,7 +3,7 @@
- **Cererea lui Adrian (23 dec 16:44):** „mai fă sesiuni noi […] care fac unelte, studii pe net, studii și reparații la noi, implementări noi […] pentru lucruri care le finalizăm până pe 25 dec, ca apoi să le închidem […]. Fă un plan ordonat și fii focusat să nu greșești.”
- **De ce acum:** planul are loc mult până la resetarea gratuită (expiră 25 dec 09:59). **Ce nu se schimbă:** placa face tot o singură antrenare pe noapte; echipa lucrează doar în cloud și predă piese gata de legat, cu probe.
- 
--| # | Sesiunea | Felul | Ce predă până pe 25 dec 09:00 | Cine preia |
-+| # | Sesiunea | Felul | Ce predă (întâi până pe 25 dec 09:00; din valul 2, până luni 28 dec 20:00) | Cine preia |
- |---|---|---|---|---|
- | 1 | `e25-pachete` | unealtă | pachetul de antrenare făcut fără Python / Windows, identic la octet | OS + Kronos |
- | 2 | `e25-note` | unealtă | regulile și logica notelor de conversație (EC-1), potrivire 100 % cu unealta de azi | OS + Kronos |
-@@ -19,7 +19,7 @@
- 
- ## Cum dirijează centrul
- 1. La fiecare tură: `centru/unelte/control` (vede stările, blocajele „Aștept centrul:” și sesiunile căzute). Răspunsurile se scriu ca **notă la sfârșitul `SARCINA.md`** a sesiunii.
--2. Verificări mari: 24 dec dimineața și seara (ce e predat, ce bate pasul pe loc → se oprește), **25 dec 09:00 închiderea**.
-+2. Verificări mari: în fiecare dimineață și seară (ce e predat, ce bate pasul pe loc → se oprește), **luni 28 dec 20:00 închiderea** (valul 2, mai jos; trezirea de pe 25 dec 09:00 nu mai închide echipa).
- 3. La închidere: sesiunile echipei oprite; orarul vechi pus la loc; fiecare predare citită și trecută la cine o preia (comandă nouă sau notă); un raport scurt pentru Adrian: ce a ieșit, ce intră în plan, ce se aruncă.
- 4. Nimic din echipă nu ajunge pe placă sau în depozitele proiectelor fără drumul obișnuit (sesiunea proiectului, bancul TUF, „da”-ul lui Adrian unde se cere).
- 
-@@ -28,7 +28,7 @@
- - Hub public: fără secrete și fără constatări de siguranță; acestea rămân la centru.
- - Prea multe predări deodată pentru sesiunea OS: se ordonează la închidere, nu se varsă toate în coada ei.
- 
--## ID-urile sarcinilor programate (pentru închidere: `update_trigger enabled=false`; orarul lor: minutul M, din oră în oră, doar 23–25 dec)
-+## ID-urile sarcinilor programate (pentru închidere: `update_trigger enabled=false`; orarul lor: minutul M, din oră în oră, 23–28 dec — valul 2, mai jos)
- | Sesiunea | ID | Minutul | Model |
- |---|---|---|---|
- | e25-pachete | trig_01KiFfMGzgFPfLh3w2t7Cq3b | :02 | Opus |
-@@ -40,9 +40,9 @@
- | e25-sim-a | trig_01RvP727YjSiWoHKnvmN8dYg | :43 | Opus |
- | e25-sim-b | trig_018aFnoVNy567W3sWPorvpjb | :51 | Opus |
- 
--**Orarul vechi, de pus la loc pe 25 dec:** Navigator `trig_01DdKocQAZmcixrxf31zHxeD` → `17 */3 * * *`; Cyber-GPU `trig_01CGHouV7JD5VqEn1ujYTBu4` → `5 */2 * * *`; Examene `trig_017EZSgnh9EQkZWS7CcqwqCY` → `23 */2 * * *`; Suita → OS `trig_01UMGkuX6n3VEVAP4MSdZrAq` → `47 */4 * * *` (toate cu `CRON_TZ=Europe/Bucharest`). Acum: din oră în oră, Suita la 2 ore (schimbat 23 dec 16:51).
-+**Orarul vechi, de pus la loc la închiderea echipei (luni 28 dec 20:00, valul 2; întâi era 25 dec):** Navigator `trig_01DdKocQAZmcixrxf31zHxeD` → `17 */3 * * *`; Cyber-GPU `trig_01CGHouV7JD5VqEn1ujYTBu4` → `5 */2 * * *`; Examene `trig_017EZSgnh9EQkZWS7CcqwqCY` → `23 */2 * * *`; Suita → OS `trig_01UMGkuX6n3VEVAP4MSdZrAq` → `47 */4 * * *` (toate cu `CRON_TZ=Europe/Bucharest`). Acum: din oră în oră (23 dec 16:51); Suita → OS și Kronos tot din oră în oră din 24 dec 07:43 (valul 2).
- 
--**Sesiune nouă, în afara echipei (nu se închide pe 25 dec):** `telecomanda` — `trig_01KeJzmcjtXW9fdABHFytynV`, `CRON_TZ=Europe/Bucharest 34 * * * *`, Opus (Adrian, 24 dec 02:24 și 02:28; C-211). Pe 25 dec 09:00, odată cu orarul vechi: de rărit la 2 ore (`34 */2 * * *`), dacă Adrian nu spune altfel.
-+**Sesiune nouă, în afara echipei (nu se închide odată cu ea):** `telecomanda` — `trig_01KeJzmcjtXW9fdABHFytynV`, `CRON_TZ=Europe/Bucharest 34 * * * *`, Opus (Adrian, 24 dec 02:24 și 02:28; C-211). La închiderea echipei (luni 28 dec 20:00), odată cu orarul vechi: de rărit la 2 ore (`34 */2 * * *`), dacă Adrian nu spune altfel.
- 
- ## Valul 2 (aprobat de Adrian pe 24 dec 07:22; `DECIZII.md`) — Echipa 25 lucrează până luni 28 dec, 20:00
- **De ce:** planul e la 35 % cu resetarea gratuită nefolosită (o apasă Adrian pe 25 dec ~09:30) și cu resetarea săptămânală luni 20:00. Locurile înguste sunt placa, laptopul TUF și sesiunea OS — valul 2 pune munca acolo unde nu depinde de ele.
-```
-
 ### `centru/PREDARE.md`
 
 ```diff
 --- a/centru/PREDARE.md
 +++ b/centru/PREDARE.md
-@@ -28,6 +28,12 @@
+@@ -33,6 +33,12 @@
  ## Așteaptă de la Adrian (24 dec dimineață)
- - Laptopul TUF: putere mică (recomandarea centrului) / 5 locuri / putere plină. · Întrebarea de lege: șabloane scrise de noi, umplute cu fapte din Wikipedia, pot intra în textul de învățare al lui Kronos? · Telecomanda: pornirea controlului de departe (variantele, doar în chat) și scoaterea legăturilor moștenite din setările sarcinii. · `conversatie-2` în amestec: „da” separat, după verdictul A / B. · Raportul pasului 2 de la proiectul de studii, când îl are.
+ - Întrebarea de lege: șabloane scrise de noi, umplute cu fapte din Wikipedia, pot intra în textul de învățare al lui Kronos? · Telecomanda: pornirea controlului de departe (variantele, doar în chat) și scoaterea legăturilor moștenite din setările sarcinii. · `conversatie-2` în amestec: „da” separat, după verdictul A / B. · Raportul pasului 2 de la proiectul de studii, când îl are.
  
 +## Tura de control (regulile din `PLAN-15DEC.md`, 15 dec — fișierul e acum în `arhiva/2026-12-24/`; mutate aici pe 24 dec)
 +1. Placa: niciodată goală. Liberă + probă gata → o pornești; liberă fără probă → rezerva Kronos (C-196 / C-201 p.4).

@@ -200,6 +200,9 @@ def main():
         if not alese(p):
             continue
         azi = citeste(f)
+        if nou_t in azi:  # textul nou e deja acolo (de multe ori îl conține pe cel vechi: altfel s-ar pune a doua oară)
+            sarite.append((p, f, 'DEJA PUS: textul nou e deja în fișier'))
+            continue
         n = azi.count(vechi)
         if n != 1:
             sarite.append((p, f, f'textul vechi apare de {n} ori (trebuie o dată): poate e deja pus sau s-a schimbat'))
@@ -236,8 +239,14 @@ def main():
     for f, t in noi.items():
         copie = os.path.join(ARH, f.replace('/', '-'))
         vechi = open(f, 'rb').read()
+        if os.path.exists(copie) and open(copie, 'rb').read() != vechi:
+            # o copie mai veche există deja (de la o aplicare de dinainte): forma de acum merge alături, cu ora
+            from datetime import datetime, timedelta, timezone
+            copie = f'{copie}-{datetime.now(timezone(timedelta(hours=2))):%H%M}'
         if not os.path.exists(copie):
             open(copie, 'wb').write(vechi)
+            if open(copie, 'rb').read() != vechi:
+                sys.exit(f'Copia {copie} nu e identică: mă opresc înainte să schimb {f}.')
         open(f, 'w', encoding='utf-8').write(t)
         print(f'  pus: {f} (forma de dinainte: {copie})')
     for src, dst in mutari:
