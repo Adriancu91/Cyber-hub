@@ -1,1 +1,1 @@
-ocupat · început 2026-12-24 09:56 · sarcina: pasul 2, telecomanda/intrari (T2) peste cec3 · estimat gata: 12:00
+liber · terminat 2026-12-24 10:55 · următorul pas: 4, desfacerea examenelor (`e25-note/desface_examene`)

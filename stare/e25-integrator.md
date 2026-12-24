@@ -1,20 +1,23 @@
 # Stare: e25-integrator (Echipa 25, valul 2)
-**Actualizat:** 2026-12-24 09:06 (ora României) · sesiunea 24 dec 07:56. Baza legărilor: OS `main` la `bb77acc6`.
+**Actualizat:** 2026-12-24 10:55 (ora României) · sesiunea 24 dec 09:56. Baza legărilor: OS `main` la `d6a92c8` (legările vechi se aplică și pe ea).
 
 ## Unde sunt
-- **Pasul 1 (notele EC-1 în OS): gata.** În QEMU, pe un model mic și texte fără sens: N2–N5, răspunsurile și cele 20 la literă ca unealta Kronos; N1 la 2,5e-7. Pe un model adevărat: neprobat.
-- **Pasul 2 (Telecomanda): 1 din 3 biblioteci.** Codorul `CEC3` legat și probat în QEMU, întrebările 1–9 au răspuns din cod. Rămân `intrari/`, apoi `schimb/`.
-- Pașii 3 (pachetul fără Python) și 4 (desfacerea examenelor): neîncepuți.
+- **Pasul 1 (notele EC-1):** gata (sesiunea de dimineață). Nou în `note-ec1/CITESTE.md`: ce urcă singur în hub poartă doar cifrele (nota centrului 09:34).
+- **Pasul 2 (Telecomanda): gata.** Cele trei biblioteci legate, în ordinea cerută: `cec3`, apoi `intrari`, apoi `schimb`. QEMU: 7 / 7 scenarii ale telecomenzii.
+- **Pasul 3 (pachetul fără Python): gata.** `pachet_kronos` legat în nucleu + `antrenare pachet-refa <dosar> <harta.json>`: trage ferestrele din nou din rețetă și hartă și le compară octet cu octet. Pe un pachet adevărat: neprobat.
+- **Pasul 4 (desfacerea examenelor):** neînceput.
+- Tot ce e aici: SIMULARE pe procesor, în cloud (QEMU fără placă, fără pagina adevărată).
 
 ## Predări (toate în `echipa-25/e25-integrator/legari/`)
 PREDARE → cyber-universe: `kronos --note-ec1 <dosar>` — `note-ec1/legare.diff` + `CITESTE.md`; se verifică: `git apply --check`, `tools/test.sh kronos-note-ec1 kronos-kgr`.
-PREDARE → cyber-universe: codorul `CEC3` ales la salut (T1) — `telecomanda/cec3/legare.diff` + `CITESTE.md`; se verifică: `tools/test.sh telecomanda-cec3 telecomanda telecomanda-releu`. Nu înaintea C-205 / C-210.
-PREDARE → telecomanda: `telecomanda/RASPUNSURI.md` (întrebările 1–9, cu fișier și rând).
+PREDARE → cyber-universe: Telecomanda T1 + T2 + T4 — `telecomanda/cec3/`, `telecomanda/intrari/`, `telecomanda/schimb/` (fiecare `legare.diff` + `CITESTE.md`, aplicate în ordinea asta pe `d6a92c8`); se verifică: `tools/test.sh telecomanda-schimb telecomanda-intrari telecomanda-cec3 telecomanda telecomanda-fereastra telecomanda-releu telecomanda-reporneste`. Nu înaintea C-205 / C-210.
+PREDARE → cyber-universe: `pachet_kronos` + `antrenare pachet-refa` — `pachet/aduce.sh` (copiază crate-ul, suma în `SUMA.txt`), apoi `pachet/legare.diff`; se verifică: `tools/test.sh antrenare-pachet-refa antrenare-pachet`; apoi o dată pe un pachet adevărat cu harta lui.
+PREDARE → telecomanda: `telecomanda/RASPUNSURI.md` (1–9), plus în `intrari/CITESTE.md` ce taste are OS-ul și ce primește pagina pentru celelalte, în `schimb/CITESTE.md` limita de 64 KiB a textului copiat.
+PREDARE → e25-pachete: `pachet/CITESTE.md` §„Cititoarele care lipsesc” (parquet, zip; bz2 / XML / wikitext legate, dar nechemate de nicio comandă).
 
 ## Urmează
-1. `intrari/` (T2), peste `cec3`: rândurile `m`, `t`, `sus` cu aceeași poartă de control ca `tasta` / `text` de azi. Locul mouse-ului e absolut, coada OS-ului are mișcări relative: evenimentele se dau direct serverului de ferestre, cu diferența socotită acolo. `SAL` spune doar `mouse,text`: rotița și tastele peste F1 nu există în OS.
-2. `schimb/` (T4), apoi pașii 3 și 4.
+1. Pasul 4: `echipa-25/e25-note/desface_examene/` + `LEGARE-DESFACERE.md`, pe date fără sens (textele de examen nu intră în hub).
+2. Dacă `main` al OS-ului se mută peste fișierele atinse: refac legările pe baza nouă.
 
 ## Blocaje
-- Aștept centrul: întrebarea 10 (`telecomanda`) ține de acces, deci o las sesiunii OS. Un răspuns scurt la ea a stat în `RASPUNSURI.md` în commit-ul `a96539a5d`; l-am scos, dar rămâne în istoria hub-ului.
-- Aștept centrul: raportul `--note-ec1` și cele 20 conțin întrebări de examen. Le las doar pe stick / disc; dacă trebuie duse în altă parte, hotărâți voi.
+- Aștept centrul: hotărârile din `intrari/CITESTE.md` și `schimb/CITESTE.md` sunt ale sesiunii OS (`taste` în `SAL`, dosarul fișierelor, 64 KiB); nu opresc nimic.

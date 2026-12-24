@@ -1,0 +1,1234 @@
+diff --git a/kernel/Cargo.lock b/kernel/Cargo.lock
+index 75d3a62..e916f32 100644
+--- a/kernel/Cargo.lock
++++ b/kernel/Cargo.lock
+@@ -35,6 +35,7 @@ dependencies = [
+  "cyber_punte",
+  "cyber_rtl8168",
+  "cyber_telecomanda",
++ "cyber_telecomanda_intrari",
+  "cyber_tls",
+  "gpu-compute",
+  "gpu-core",
+@@ -60,6 +61,10 @@ version = "0.1.0"
+ name = "cyber_telecomanda"
+ version = "0.1.0"
+ 
++[[package]]
++name = "cyber_telecomanda_intrari"
++version = "0.1.0"
++
+ [[package]]
+ name = "cyber_tls"
+ version = "0.1.0"
+diff --git a/kernel/Cargo.toml b/kernel/Cargo.toml
+index b7fd0d9..53c82d8 100644
+--- a/kernel/Cargo.toml
++++ b/kernel/Cargo.toml
+@@ -15,6 +15,8 @@ cyber_json = { path = "../json" }
+ cyber_ecran = { path = "../ecran" }
+ # The remote screen's new frames (CEC3), chosen by the page after the greeting; cyber_ecran (CEC2) stays for the old pages.
+ cyber_telecomanda = { path = "../telecomanda/codec" }
++# Its mouse, key and text rows (T2), read and followed on the OS's side.
++cyber_telecomanda_intrari = { path = "../telecomanda/intrari" }
+ # P6-560 (C-202): the Claude bridge: its tools, their guards, the protocol and the form of the link.
+ cyber_punte = { path = "../punte" }
+ # P6-455 (PLAN-OS 2.3 a): our own TLS 1.3 client in the kernel, the pipe of the remote screen's link to the relay.
+@@ -98,6 +100,8 @@ test-telecomanda-fereastra = ["qemu-test"]
+ test-telecomanda-reporneste = ["qemu-test"]
+ # C-211 (T1): the new frames (CEC3) and an old page next to them, against tools/telecomanda-cec3-test.py.
+ test-telecomanda-cec3 = ["qemu-test"]
++# C-211 (T2): the new mouse, key and text rows on real windows, against tools/telecomanda-intrari-test.py.
++test-telecomanda-intrari = ["qemu-test"]
+ # P6-491 (PLAN-OS 2.3 c): the remote screen through a relay: tools/telecomanda-releu-test.py plays the relay and the phone.
+ test-telecomanda-releu = ["qemu-test"]
+ # P6-560 (C-202 step b): the Claude bridge: tools/punte-test.py plays the relay and claude.ai.
+diff --git a/kernel/src/main.rs b/kernel/src/main.rs
+index 933d5b5..c81609d 100644
+--- a/kernel/src/main.rs
++++ b/kernel/src/main.rs
+@@ -413,6 +413,8 @@ fn run_tests() -> ! {
+     test_telecomanda();
+     #[cfg(feature = "test-telecomanda-cec3")]
+     test_telecomanda_cec3();
++    #[cfg(feature = "test-telecomanda-intrari")]
++    test_telecomanda_intrari();
+     #[cfg(feature = "test-telecomanda-reporneste")]
+     {
+         assert!(net::wait_ready(5000), "test: DHCP nu a dat nicio adresa");
+@@ -4814,6 +4816,82 @@ fn test_telecomanda_cec3() {
+     info!("test: telecomanda-cec3: 3 sesiuni, {} randuri scrise pe ecran OK", line);
+ }
+ 
++/// The remote screen's mouse, key and text rows (C-211, T2) on real windows. tools/telecomanda-intrari-test.py is the page; a
++/// digit it writes to the window in front ends each of its steps.
++#[cfg(feature = "test-telecomanda-intrari")]
++fn test_telecomanda_intrari() {
++    use drivers::keyboard::Key;
++    use net::telecomanda as t;
++    use ui::server::{Event, WindowId};
++    const A: u64 = 77;
++    const B: u64 = 78;
++    let hz = arch::x86_64::apic::HZ;
++    let wa = ui::create_window(A, "Fereastra A", 300, 200).expect("test: fereastra A");
++    let wb = ui::create_window(B, "Fereastra B", 300, 200).expect("test: fereastra B");
++    let next = |owner: u64, id: WindowId| match ui::wait_event(owner, id, 90_000) {
++        Ok(Some(e)) => e,
++        other => panic!("test: niciun eveniment in 90 s: {:?} ({})", other, t::status()),
++    };
++    let at_b = || ui::window_of(B).expect("test: unde e B");
++    // The local mouse moves and no window comes along: nothing stayed held after the page's control.
++    let let_go = |what: &str| {
++        let deadline = arch::x86_64::apic::ticks() + 60 * hz;
++        while t::controlling() || (what == "legatura rupta" && t::watching()) {
++            assert!(arch::x86_64::apic::ticks() < deadline, "test: {}: controlul a ramas", what);
++            sched::sleep_ms(20);
++        }
++        sched::sleep_ms(300);
++        assert!(!ui::holding(), "test: {}: un buton a ramas apasat", what);
++        let before = (at_b(), ui::cursor().unwrap());
++        input::push_mouse(input::MouseEvent { dx: 30, dy: 30, buttons: 0 });
++        sched::sleep_ms(300);
++        assert_eq!(at_b(), before.0, "test: {}: fereastra merge dupa mouse", what);
++        assert_eq!(ui::cursor().unwrap(), (before.1.0 + 30, before.1.1 + 30), "test: {}: mouse-ul de aici", what);
++        info!("test: telecomanda-intrari: {}: nimic nu a ramas apasat", what);
++    };
++    assert!(net::wait_ready(5000), "test: DHCP nu a dat nicio adresa");
++    t::start(t::PORT_DEFAULT).expect("test: telecomanda nu a pornit");
++    let (a, b) = (ui::window_of(A).unwrap(), at_b());
++    info!("test: telecomanda-intrari: ferestrele {} {} {} {}", a.0, a.1, b.0, b.1);
++    // Many moves and a click at once: the click is on the very pixel asked, on A (raised by it).
++    assert_eq!(next(A, wa), Event::Click { x: 5, y: 5, buttons: 1 }, "test: clicul pe A");
++    assert_eq!(ui::cursor(), Some((a.0 + 5, a.1 + 5)), "test: locul mouse-ului");
++    assert_eq!(ui::top_window().map(|w| w.0), Some(A), "test: A trebuia ridicata");
++    info!("test: telecomanda-intrari: clicul a cazut pe pixelul cerut");
++    for k in [Key::Char('A'), Key::Char('@'), Key::Char('a'), Key::Left, Key::Enter, Key::Ctrl('c'), Key::Char('z'), Key::Char('z')] {
++        assert_eq!(next(A, wa), Event::Key(k), "test: tastele");
++    }
++    info!("test: telecomanda-intrari: tastele au ajuns ca de la tastatura OS-ului");
++    // A text and a click elsewhere right after it: the text belongs to the window it was written in.
++    for c in "Bună, ăîșț  1".chars() {
++        assert_eq!(next(A, wa), Event::Key(Key::Char(c)), "test: textul in A");
++    }
++    assert_eq!(next(B, wb), Event::Click { x: 295, y: 195, buttons: 1 }, "test: clicul pe B");
++    info!("test: telecomanda-intrari: textul inaintea clicului, fiecare la fereastra lui");
++    // Dragged by the title: the window stays where it was left, the moves after that do not take it along.
++    assert_eq!(next(B, wb), Event::Key(Key::Char('3')), "test: capatul pasului 3");
++    assert_eq!(at_b(), (b.0 + 123, b.1 + 77), "test: fereastra trasa");
++    info!("test: telecomanda-intrari: fereastra trasa e unde a fost lasata");
++    assert_eq!(next(B, wb), Event::Key(Key::Char('4')), "test: capatul pasului 4");
++    assert_eq!(at_b(), (b.0 + 133, b.1 + 77), "test: `sus` ridica butonul");
++    info!("test: telecomanda-intrari: `sus` a ridicat butonul");
++    // Held while the control stops, then while the link breaks.
++    let_go("vedere");
++    assert_eq!(at_b(), (b.0 + 143, b.1 + 77), "test: trasa pana la `vedere`");
++    let deadline = arch::x86_64::apic::ticks() + 90 * hz;
++    while !t::controlling() {
++        assert!(arch::x86_64::apic::ticks() < deadline, "test: controlul nu a venit a doua oara ({})", t::status());
++        sched::sleep_ms(20);
++    }
++    let_go("legatura rupta");
++    assert_eq!(at_b(), (b.0 + 153, b.1 + 77), "test: trasa pana la ruperea legaturii");
++    assert!(t::stop(), "test: serviciul trebuia sa mearga");
++    for (o, id) in [(B, wb), (A, wa)] {
++        ui::close_window(o, id).expect("test: inchid fereastra");
++    }
++    info!("test: telecomanda-intrari: gata");
++}
++
+ /// The remote screen through the relay (P6-491, PLAN-OS 2.3 c). tools/telecomanda-releu-test.py plays the relay (TLS 1.3
+ /// with the test certificate, reached as 10.0.2.2:18448) and the phone, in order: 409; a link cut; a wrong key; a whole
+ /// session, with a second viewer on the local port refused; a relay gone silent. The OS must call again by itself after
+diff --git a/kernel/src/net/mod.rs b/kernel/src/net/mod.rs
+index 98a7350..4dbd3d0 100644
+--- a/kernel/src/net/mod.rs
++++ b/kernel/src/net/mod.rs
+@@ -14,6 +14,7 @@ pub mod remote_crypto;
+ pub mod sntp;
+ pub mod tcp;
+ mod telecomanda_cadre;
++mod telecomanda_intrari;
+ pub mod telecomanda;
+ pub mod telecomanda_releu;
+ pub mod tls_link;
+diff --git a/kernel/src/net/telecomanda.rs b/kernel/src/net/telecomanda.rs
+index 9c11e61..b337fa4 100644
+--- a/kernel/src/net/telecomanda.rs
++++ b/kernel/src/net/telecomanda.rs
+@@ -43,13 +43,15 @@
+ //! with control on and the board free.
+ //!
+ //! C-211: a page that knows the new frames (`CEC3`, a few times smaller) says `salut 1 cec3` after the greeting; its frames
+-//! and its rows about them are in `telecomanda_cadre.rs`. Without it everything stays as described above.
++//! and its rows about them are in `telecomanda_cadre.rs`. Its mouse, key and text rows (`m`, `k`, `t`, `sus`, only with
++//! control on, like `clic` and `tasta`) are in `telecomanda_intrari.rs`. Without `salut` everything stays as described above.
+ //!
+ //! P6-491 (PLAN-OS 2.3 c): the same session also runs over the link the OS opens to the relay (`telecomanda_releu.rs`).
+ //! The two ways share the key, the count of wrong keys with its pause, and the one session at a time.
+ 
+ use super::remote_crypto::{self, Channel, HELLO_LEN, Hello};
+ use super::telecomanda_cadre::{self as cadre, View};
++use super::telecomanda_intrari::Hand;
+ use super::{tcp, telecomanda_releu as releu};
+ use crate::sched::{self, Mutex};
+ use alloc::{format, string::String, vec::Vec};
+@@ -644,7 +646,12 @@ fn session(pipe: &mut dyn Pipe, ch: &mut Channel, mut inbox: Vec<u8>) -> (u32, u
+                     for b in p {
+                         if b == b'\n' {
+                             match core::str::from_utf8(&line).map(|l| l.trim_end_matches('\r')) {
+-                                Ok(l) if View::row(&mut view, l, now_ms(), &mut answers) => {}
++                                Ok(l) if View::row(&mut view, l, now_ms(), &mut answers) => {
++                                    // A page of the new frames also has the new mouse and text rows.
++                                    if view.is_some() {
++                                        control.hand.get_or_insert_with(Hand::new);
++                                    }
++                                }
+                                 Ok("verifica") => check = true,
+                                 Ok("gata") => return (frames, sent, "clientul a spus gata"),
+                                 Ok(l) => {
+@@ -727,6 +734,12 @@ fn session(pipe: &mut dyn Pipe, ch: &mut Channel, mut inbox: Vec<u8>) -> (u32, u
+                 None => return (frames, sent, "clientul nu mai primeste"),
+             }
+         }
++        // However the control stopped (here, on the OS's keyboard, a busy board): nothing stays held.
++        if !CONTROL.load(Ordering::Acquire) {
++            if let Some(h) = control.hand.as_mut() {
++                h.release();
++            }
++        }
+         let floor = if crate::gfx::framebuffer::paced() { FRAME_MS_PACED } else { FRAME_MS };
+         if let Some(v) = view.as_mut() {
+             if v.silent(now_ms()) {
+@@ -741,10 +754,12 @@ fn session(pipe: &mut dyn Pipe, ch: &mut Channel, mut inbox: Vec<u8>) -> (u32, u
+             }
+             if !hidden && v.free() && now_ms() >= next {
+                 next = now_ms() + v.period(floor);
++                // Taken before the picture: the page measures its delay by it.
++                let hand = control.hand.as_ref().map_or((0, (0, 0)), Hand::last);
+                 let Some((w, h, px)) = crate::gfx::console::capture_rgb() else {
+                     return (frames, sent, "ecranul a disparut");
+                 };
+-                match v.frame(&px, w, h) {
++                match v.frame(&px, w, h, hand, now_ms()) {
+                     Ok(Some(body)) => {
+                         let bytes = body.len();
+                         match send_msg(pipe, ch, body) {
+@@ -817,6 +832,8 @@ struct Control {
+     /// P6-496: `reporneste` was accepted: the session restarts the machine once the answer left.
+     restart: bool,
+     outgoing: Vec<String>,
++    /// The mouse and text rows of a page that said `salut 1 cec3`.
++    hand: Option<Hand>,
+ }
+ 
+ /// P6-460: a file the client sends: its name, size and SHA-256, and what arrived so far.
+@@ -872,6 +889,8 @@ impl Control {
+         let Some((&cmd, args)) = words.split_first() else { return None };
+         // Everything after the first space (`text` keeps its spaces; `parola 1234 5678` is one code).
+         let rest = l.trim_start().split_once(' ').map(|(_, r)| r).unwrap_or("");
++        // The rows of the new pages; for an old one they stay unknown.
++        let new = self.hand.is_some() && matches!(cmd, "m" | "r" | "k" | "t" | "sus");
+         match cmd {
+             "control" => Some(self.ask()),
+             "parola" => Some(self.password(rest)),
+@@ -917,7 +936,7 @@ impl Control {
+                 }
+                 Some(clip_line(cmd, args))
+             }
+-            "tasta" | "text" | "mouse" | "clic" | "atingere" => {
++            _ if new || matches!(cmd, "tasta" | "text" | "mouse" | "clic" | "atingere") => {
+                 if !CONTROL.load(Ordering::Acquire) {
+                     return Some(String::from("TXT CONTROL REFUZAT: intai `control` si `parola <cod>` (acum doar vedere)"));
+                 }
+@@ -926,7 +945,11 @@ impl Control {
+                     crate::info!("telecomanda: control oprit: {} (raman doar vedere)", why);
+                     return Some(format!("TXT CONTROL OPRIT: {} (raman doar vedere)", why));
+                 }
+-                match input(cmd, args, rest) {
++                let done = match self.hand.as_mut() {
++                    Some(h) if new => h.row(l),
++                    _ => input(cmd, args, rest),
++                };
++                match done {
+                     Ok(()) => None,
+                     Err(e) => Some(format!("TXT REFUZAT: {}", e)),
+                 }
+@@ -1044,7 +1067,7 @@ impl Control {
+             self.window = code_window(&code);
+             self.shown_s = CODE_MS / 1000;
+         }
+-        #[cfg(any(feature = "test-telecomanda", feature = "test-telecomanda-reporneste", feature = "test-telecomanda-cec3"))]
++        #[cfg(any(feature = "test-telecomanda", feature = "test-telecomanda-reporneste", feature = "test-telecomanda-cec3", feature = "test-telecomanda-intrari"))]
+         crate::info!("test: telecomanda: parola de test {}", text);
+         crate::info!("telecomanda: control cerut: parola unica afisata pe ecran (nu si in jurnal)");
+         format!("TXT CONTROL: parola unica e pe ecranul OS-ului (valabila {} s): trimite `parola <cod>`", CODE_MS / 1000)
+@@ -1140,7 +1163,7 @@ fn key_named(name: &str) -> Option<crate::drivers::keyboard::Key> {
+ }
+ 
+ /// Waits (at most 1 s) until the key queue has room for `n` more keys.
+-fn room_for_keys(n: usize) -> bool {
++pub(super) fn room_for_keys(n: usize) -> bool {
+     let start = now_ms();
+     while crate::drivers::keyboard::pending() + n > 60 {
+         if now_ms() - start > 1_000 {
+diff --git a/kernel/src/net/telecomanda_cadre.rs b/kernel/src/net/telecomanda_cadre.rs
+index 6c047c2..166d8f6 100644
+--- a/kernel/src/net/telecomanda_cadre.rs
++++ b/kernel/src/net/telecomanda_cadre.rs
+@@ -17,6 +17,8 @@ const AHEAD: u32 = 2;
+ /// Until the page says otherwise (`ritm`).
+ const PER_SECOND: u64 = 15;
+ const BYTES: usize = 65_536;
++/// After a mouse or text row the tiles around the mouse go first for this long (they matter only when the budget cuts).
++const LOOK_MS: u64 = 300;
+ /// A page that is there sends `viu` every 10 s.
+ const SILENT_MS: u64 = 30_000;
+ 
+@@ -29,6 +31,9 @@ pub struct View {
+     /// The last frame sent and the last one the page confirmed.
+     sent: u32,
+     seen: u32,
++    /// The mouse / text row the last frame told.
++    input: u32,
++    look_until: u64,
+     period_ms: u64,
+     budget: usize,
+     heard: u64,
+@@ -59,13 +64,15 @@ impl View {
+                 look_only,
+                 sent: 0,
+                 seen: 0,
++                input: 0,
++                look_until: 0,
+                 period_ms: 1000 / PER_SECOND,
+                 budget: BYTES,
+                 heard: now,
+                 mode: "",
+                 out: Vec::new(),
+             });
+-            answers.push(Vec::from(&b"SAL 1 cec3"[..]));
++            answers.push(format!("SAL 1 cec3 {}", super::telecomanda_intrari::KNOWS).into_bytes());
+             return true;
+         }
+         let Some(v) = view else { return false };
+@@ -121,8 +128,9 @@ impl View {
+         self.period_ms.max(floor_ms)
+     }
+ 
+-    /// The message that brings the page from the frame before to `px` (`w` x `h`). `Ok(None)` = nothing changed.
+-    pub fn frame(&mut self, px: &[u32], w: usize, h: usize) -> Result<Option<&[u8]>, &'static str> {
++    /// The message that brings the page from the frame before to `px` (`w` x `h`). `Ok(None)` = nothing changed. `hand` =
++    /// the number of the last mouse / text row done before the picture was taken, and where the page's mouse was then.
++    pub fn frame(&mut self, px: &[u32], w: usize, h: usize, hand: (u32, (usize, usize)), now: u64) -> Result<Option<&[u8]>, &'static str> {
+         if self.enc.is_none() || self.size != (w, h) {
+             self.enc = Some(Encoder::new(w, h).map_err(|_| "ecran prea mare pentru CEC3")?);
+             self.size = (w, h);
+@@ -130,8 +138,16 @@ impl View {
+         }
+         let Some(enc) = self.enc.as_mut() else { return Ok(None) };
+         self.out.clear();
+-        // No moves told (the encoder finds scrolled text by itself) and no mouse rows yet, so their number stays 0.
+-        match enc.frame(px, w, &[], 0, self.budget, &mut self.out) {
++        let (input, (x, y)) = hand;
++        if input != self.input {
++            self.input = input;
++            self.look_until = now + LOOK_MS;
++        }
++        if now < self.look_until {
++            enc.look_at(x, y);
++        }
++        // No moves told: the encoder finds scrolled text by itself.
++        match enc.frame(px, w, &[], input, self.budget, &mut self.out) {
+             Ok(Some(_)) => {
+                 self.sent = enc.number();
+                 Ok(Some(&self.out))
+diff --git a/kernel/src/net/telecomanda_intrari.rs b/kernel/src/net/telecomanda_intrari.rs
+new file mode 100644
+index 0000000..5262882
+--- /dev/null
++++ b/kernel/src/net/telecomanda_intrari.rs
+@@ -0,0 +1,122 @@
++//! The remote screen's mouse, key and text rows (`m`, `k`, `t`, `sus`; hub `telecomanda/PROTOCOL.md` §4), for a page that greeted with
++//! `salut 1 cec3`. The reader of the rows: `telecomanda/intrari`; here its events go to the desktop.
++//!
++//! Who may send them is decided before, in `telecomanda.rs` (`Control::line`), by the rule of the old rows (`tasta`, `clic`);
++//! this file never looks at it. The OS has no wheel yet, so `SAL ` does not tell `rotita` and `r` is refused; a key it does
++//! not have (Page Up, F2, Alt + a letter...) is refused by its name, so nothing is lost without a word.
++
++use alloc::{format, string::String, vec::Vec};
++use crate::drivers::keyboard::{Key, push_key};
++use cyber_telecomanda_intrari::{ALT, ALT_GR, CTRL, Event, Input, META, SHIFT, us_character};
++
++/// What `SAL ` says this OS can do.
++pub const KNOWS: &str = "mouse,taste,text";
++
++/// What one session's page holds down, and where its mouse is.
++pub struct Hand {
++    input: Input,
++    at: (usize, usize),
++    buttons: u8,
++}
++
++impl Hand {
++    pub fn new() -> Hand {
++        let (w, h) = crate::ui::screen_size().unwrap_or((1, 1));
++        let side = |n: usize| u16::try_from(n).unwrap_or(u16::MAX);
++        Hand { input: Input::new(side(w), side(h)), at: (0, 0), buttons: 0 }
++    }
++
++    /// The number of the last row done (it goes in the frames) and where the page's mouse is.
++    pub fn last(&self) -> (u32, (usize, usize)) {
++        (self.input.last(), self.at)
++    }
++
++    /// Does one row of the page.
++    pub fn row(&mut self, line: &str) -> Result<(), String> {
++        if line.starts_with("r ") {
++            return Err(format!("OS-ul nu are inca rotita (stie: {})", KNOWS));
++        }
++        let mut events = Vec::new();
++        self.input.row(line, &mut events).map_err(|_| String::from("rand gresit"))?;
++        for e in events {
++            match e {
++                Event::Text(t) => t.chars().try_for_each(|c| write(Key::Char(c)))?,
++                Event::Move { x, y } => {
++                    self.at = (x.into(), y.into());
++                    crate::ui::pointer(Some(self.at), self.buttons);
++                }
++                // The bits are the same as in the OS's mouse events: 1 left, 2 right, 4 middle.
++                Event::Button { button, down } => {
++                    self.buttons = if down { self.buttons | button } else { self.buttons & !button };
++                    if !crate::ui::pointer(Some(self.at), self.buttons) && down {
++                        return Err(String::from("desktopul nu ruleaza: mouse-ul are nevoie de cursor"));
++                    }
++                }
++                // The OS knows only presses. `Shift`, `Ctrl`... come as `modifiers` of the others.
++                Event::Key { code, down: true, again, modifiers } if !is_modifier(&code) => match key(&code, modifiers) {
++                    Some(k) => write(k)?,
++                    None if again => {}
++                    None => return Err(format!("OS-ul nu are inca tasta {}{}", held(modifiers), code)),
++                },
++                Event::Key { .. } | Event::Wheel { .. } => {}
++            }
++        }
++        Ok(())
++    }
++
++    /// Lets go of what the page holds, where the cursor is now: the control stopped, or the session ended.
++    pub fn release(&mut self) {
++        self.input.release(&mut Vec::new());
++        if self.buttons != 0 {
++            self.buttons = 0;
++            crate::ui::pointer(None, 0);
++        }
++    }
++}
++
++impl Drop for Hand {
++    fn drop(&mut self) {
++        self.release();
++    }
++}
++
++/// Into the queue of the keyboards, which waits a moment when it is full.
++fn write(k: Key) -> Result<(), String> {
++    if !super::telecomanda::room_for_keys(1) {
++        return Err(String::from("coada tastaturii e plina"));
++    }
++    push_key(k);
++    Ok(())
++}
++
++fn is_modifier(code: &str) -> bool {
++    ["Shift", "Control", "Alt", "Meta"].iter().any(|m| code.strip_prefix(m).is_some_and(|side| matches!(side, "Left" | "Right")))
++}
++
++/// The names of the held modifiers that make a key another one here.
++fn held(modifiers: u8) -> String {
++    [(CTRL, "Ctrl+"), (ALT, "Alt+"), (META, "Meta+"), (ALT_GR, "AltGr+")].iter().filter(|(m, _)| modifiers & m != 0).map(|(_, n)| *n).collect()
++}
++
++/// The OS's key for a place on the US keyboard (the W3C "UI Events code" names), as its own keyboards give it.
++fn key(code: &str, modifiers: u8) -> Option<Key> {
++    if modifiers & (ALT | META | ALT_GR) != 0 {
++        return None;
++    }
++    Some(match code {
++        "Enter" | "NumpadEnter" => Key::Enter,
++        "Backspace" => Key::Backspace,
++        "Tab" => Key::Tab,
++        "Escape" => Key::Escape,
++        "ArrowLeft" => Key::Left,
++        "ArrowRight" => Key::Right,
++        "ArrowUp" => Key::Up,
++        "ArrowDown" => Key::Down,
++        "Home" => Key::Home,
++        "End" => Key::End,
++        "Delete" => Key::Delete,
++        "F1" => Key::F1,
++        _ if modifiers & CTRL != 0 => Key::Ctrl(us_character(code, false).filter(char::is_ascii_lowercase)?),
++        _ => Key::Char(us_character(code, modifiers & SHIFT != 0)?),
++    })
++}
+diff --git a/kernel/src/ui/mod.rs b/kernel/src/ui/mod.rs
+index 30acb58..c2a67b5 100644
+--- a/kernel/src/ui/mod.rs
++++ b/kernel/src/ui/mod.rs
+@@ -190,6 +190,12 @@ pub fn window_of(owner: u64) -> Option<(usize, usize)> {
+     SERVER.lock().as_ref().and_then(|s| s.windows().find(|w| w.owner == owner).map(|w| w.client_origin()))
+ }
+ 
++/// Whether a mouse button or a window is held (for the self-tests).
++#[cfg(feature = "test-telecomanda-intrari")]
++pub fn holding() -> bool {
++    SERVER.lock().as_ref().is_some_and(|s| s.holding())
++}
++
+ /// Owner and content origin of the window in front, the one with the focus (for the self-tests). P6-451: an overlay
+ /// above it does not count.
+ #[cfg(feature = "qemu-test")]
+@@ -221,6 +227,18 @@ pub fn cursor() -> Option<(usize, usize)> {
+     SERVER.lock().as_ref().map(|s| s.cursor())
+ }
+ 
++/// Puts the mouse at an exact place (`None` = leaves it where it is) with these buttons held (bit 0 left, 1 right, 2 middle):
++/// the remote control. `false` = no window server, so no mouse.
++pub fn pointer(to: Option<(usize, usize)>, buttons: u8) -> bool {
++    let mut guard = SERVER.lock();
++    let Some(s) = guard.as_mut() else { return false };
++    s.point(to, buttons);
++    drop(guard);
++    LAST_INPUT.store(crate::arch::x86_64::apic::ticks(), Ordering::Relaxed);
++    EVENTS.wake_all();
++    true
++}
++
+ /// Whether the window server has the screen now (the self-tests, and the live channel, P6-127).
+ pub fn running() -> bool {
+     RUNNING.load(Ordering::Acquire)
+diff --git a/kernel/src/ui/server.rs b/kernel/src/ui/server.rs
+index d9224d9..d918905 100644
+--- a/kernel/src/ui/server.rs
++++ b/kernel/src/ui/server.rs
+@@ -540,6 +540,29 @@ impl Server {
+ 
+     /// Handles every waiting mouse and keyboard event, then updates the screen. Returns whether there was any.
+     pub fn pump(&mut self) -> bool {
++        let any = self.take_input();
++        self.present();
++        any
++    }
++
++    /// The mouse at an exact place (`None` = where the cursor is) with these buttons held: the remote control's rows
++    /// (hub `telecomanda/PROTOCOL.md` §4). What waits in the queues happened before and is handled first, so a text and the
++    /// click after it stay in order, and the distance is counted from where the cursor really is.
++    pub fn point(&mut self, to: Option<(usize, usize)>, buttons: u8) {
++        self.take_input();
++        let (x, y) = to.unwrap_or(self.cursor);
++        let step = |to: usize, from: usize| (to as i64 - from as i64).clamp(i16::MIN.into(), i16::MAX.into()) as i16;
++        self.handle_mouse(MouseEvent { dx: step(x, self.cursor.0), dy: step(y, self.cursor.1), buttons });
++        self.present();
++    }
++
++    /// Whether a mouse button or a window is held (for the self-tests).
++    #[cfg(feature = "test-telecomanda-intrari")]
++    pub fn holding(&self) -> bool {
++        self.buttons != 0 || self.drag.is_some()
++    }
++
++    fn take_input(&mut self) -> bool {
+         let mut any = false;
+         while let Some(e) = input::read_mouse() {
+             self.handle_mouse(e);
+@@ -549,7 +572,6 @@ impl Server {
+             self.handle_key(k);
+             any = true;
+         }
+-        self.present();
+         any
+     }
+ 
+diff --git a/telecomanda/intrari/Cargo.lock b/telecomanda/intrari/Cargo.lock
+new file mode 100644
+index 0000000..db6df0c
+--- /dev/null
++++ b/telecomanda/intrari/Cargo.lock
+@@ -0,0 +1,7 @@
++# This file is automatically @generated by Cargo.
++# It is not intended for manual editing.
++version = 4
++
++[[package]]
++name = "cyber_telecomanda_intrari"
++version = "0.1.0"
+diff --git a/telecomanda/intrari/Cargo.toml b/telecomanda/intrari/Cargo.toml
+new file mode 100644
+index 0000000..a5c8b14
+--- /dev/null
++++ b/telecomanda/intrari/Cargo.toml
+@@ -0,0 +1,10 @@
++[package]
++name = "cyber_telecomanda_intrari"
++version = "0.1.0"
++edition = "2024"
++description = "The remote control's rows of mouse, wheel, keys and text (PROTOCOL.md section 4), read and followed on the OS's side. no_std + alloc, no dependencies."
++
++[dependencies]
++
++[profile.test]
++opt-level = 2
+diff --git a/telecomanda/intrari/src/lib.rs b/telecomanda/intrari/src/lib.rs
+new file mode 100644
+index 0000000..edd7514
+--- /dev/null
++++ b/telecomanda/intrari/src/lib.rs
+@@ -0,0 +1,236 @@
++//! The rows of mouse, wheel, keys and text (step T2), read on the OS's side. Their form: `telecomanda/PROTOCOL.md` §4.
++//!
++//! [`Input`] keeps what the page holds down. A row becomes [`Event`]s for the desktop, in the order in which a real mouse
++//! and keyboard would give them; a row that makes no sense is refused and changes nothing. Whatever way the control ends,
++//! [`Input::release`] gives the events that let go of everything.
++//!
++//! Whether a row may be done at all (`MOD control`) is asked before, by the session: nothing here gives control.
++//!
++//! `no_std` + `alloc`, no dependencies, no `unsafe`, no panic on any row.
++
++#![no_std]
++#![forbid(unsafe_code)]
++
++extern crate alloc;
++
++use alloc::string::String;
++use alloc::vec::Vec;
++
++/// Mouse buttons, as bits.
++pub const LEFT: u8 = 1;
++pub const RIGHT: u8 = 2;
++pub const MIDDLE: u8 = 4;
++/// Modifiers, as bits.
++pub const SHIFT: u8 = 1;
++pub const CTRL: u8 = 2;
++pub const ALT: u8 = 4;
++pub const META: u8 = 8;
++pub const ALT_GR: u8 = 16;
++/// One step of the wheel.
++pub const WHEEL_STEP: i32 = 120;
++/// The most characters in a `t` row.
++pub const MAX_TEXT: usize = 200;
++/// The most keys held at once; one more is refused.
++pub const MAX_KEYS: usize = 16;
++/// The longest key name (W3C "UI Events code": letters and digits only).
++pub const MAX_CODE: usize = 24;
++
++/// What the desktop has to do.
++#[derive(Clone, Debug, PartialEq, Eq)]
++pub enum Event {
++    /// The pointer is at (x, y), always inside the screen.
++    Move { x: u16, y: u16 },
++    /// One button went down or up, where the pointer is.
++    Button { button: u8, down: bool },
++    /// The wheel, where the pointer is; `WHEEL_STEP` = one step, `dy` > 0 = down, `dx` > 0 = to the right.
++    Wheel { dx: i32, dy: i32 },
++    /// A key by its place on the keyboard. `again` = it was down already: the page's own repeat.
++    Key { code: String, down: bool, again: bool, modifiers: u8 },
++    /// Text already made of characters: it goes to the window with the keyboard, whatever is held down.
++    Text(String),
++}
++
++/// Why a row was refused.
++#[derive(Clone, Copy, Debug, PartialEq, Eq)]
++pub enum Error {
++    /// Not a row of §4.
++    Kind,
++    /// A field is missing, is too much, or is not a number in its limits.
++    Form,
++    /// The number is not larger than the one before.
++    Order,
++    /// Too many keys held.
++    Full,
++}
++
++/// What the page holds down, and the number of its last row.
++pub struct Input {
++    size: (u16, u16),
++    last: u32,
++    at: (u16, u16),
++    buttons: u8,
++    keys: Vec<String>,
++}
++
++fn number<T: core::str::FromStr>(field: Option<&str>) -> Result<T, Error> {
++    // `+5` is a number for `parse`, not for the protocol.
++    field.filter(|f| !f.starts_with('+')).and_then(|f| f.parse().ok()).ok_or(Error::Form)
++}
++
++impl Input {
++    /// For a screen of `w` x `h` pixels.
++    pub fn new(w: u16, h: u16) -> Input {
++        Input { size: (w.max(1), h.max(1)), last: 0, at: (0, 0), buttons: 0, keys: Vec::new() }
++    }
++
++    /// The number of the last row done: what a `CEC3` frame carries at byte 8.
++    pub fn last(&self) -> u32 {
++        self.last
++    }
++
++    /// The buttons held now, as bits.
++    pub fn buttons(&self) -> u8 {
++        self.buttons
++    }
++
++    /// The keys held now.
++    pub fn keys(&self) -> &[String] {
++        &self.keys
++    }
++
++    /// Does one row (without its `\n`): appends what the desktop has to do to `out`.
++    pub fn row(&mut self, line: &str, out: &mut Vec<Event>) -> Result<(), Error> {
++        let (kind, rest) = line.split_once(' ').ok_or(Error::Kind)?;
++        if !matches!(kind, "m" | "r" | "k" | "t" | "sus") {
++            return Err(Error::Kind);
++        }
++        let (n, rest) = rest.split_once(' ').map_or((rest, None), |(n, r)| (n, Some(r)));
++        let n: u32 = number(Some(n))?;
++        if n <= self.last {
++            return Err(Error::Order);
++        }
++        if kind == "t" {
++            let text = rest.filter(|t| !t.is_empty()).ok_or(Error::Form)?;
++            if text.chars().count() > MAX_TEXT || text.chars().any(char::is_control) {
++                return Err(Error::Form);
++            }
++            out.push(Event::Text(text.into()));
++        } else {
++            let mut f = rest.into_iter().flat_map(|r| r.split(' '));
++            match kind {
++                "m" => {
++                    let (x, y, b) = (number(f.next())?, number(f.next())?, number(f.next())?);
++                    end(f)?;
++                    if b > LEFT | RIGHT | MIDDLE {
++                        return Err(Error::Form);
++                    }
++                    self.go(x, y, out);
++                    self.press(b, out);
++                }
++                "r" => {
++                    let (x, y, dx, dy) = (number(f.next())?, number(f.next())?, number::<i16>(f.next())?, number::<i16>(f.next())?);
++                    end(f)?;
++                    self.go(x, y, out);
++                    if (dx, dy) != (0, 0) {
++                        out.push(Event::Wheel { dx: dx.into(), dy: dy.into() });
++                    }
++                }
++                "k" => {
++                    let down = match f.next() {
++                        Some("1") => true,
++                        Some("0") => false,
++                        _ => return Err(Error::Form),
++                    };
++                    let code = f.next().unwrap_or("");
++                    let modifiers = number(f.next())?;
++                    end(f)?;
++                    let good = (1..=MAX_CODE).contains(&code.len()) && code.bytes().all(|b| b.is_ascii_alphanumeric());
++                    if !good || modifiers > SHIFT | CTRL | ALT | META | ALT_GR {
++                        return Err(Error::Form);
++                    }
++                    self.key(code, down, modifiers, out)?;
++                }
++                _ => {
++                    end(f)?;
++                    self.release(out);
++                }
++            }
++        }
++        self.last = n;
++        Ok(())
++    }
++
++    fn go(&mut self, x: u16, y: u16, out: &mut Vec<Event>) {
++        let at = (x.min(self.size.0 - 1), y.min(self.size.1 - 1));
++        if at != self.at {
++            self.at = at;
++            out.push(Event::Move { x: at.0, y: at.1 });
++        }
++    }
++
++    fn press(&mut self, buttons: u8, out: &mut Vec<Event>) {
++        for button in [LEFT, RIGHT, MIDDLE] {
++            if (buttons ^ self.buttons) & button != 0 {
++                out.push(Event::Button { button, down: buttons & button != 0 });
++            }
++        }
++        self.buttons = buttons;
++    }
++
++    fn key(&mut self, code: &str, down: bool, modifiers: u8, out: &mut Vec<Event>) -> Result<(), Error> {
++        let held = self.keys.iter().position(|k| k == code);
++        match (down, held) {
++            (true, None) if self.keys.len() == MAX_KEYS => return Err(Error::Full),
++            (true, None) => self.keys.push(code.into()),
++            (false, Some(i)) => {
++                self.keys.remove(i);
++            }
++            // Let go already (by `sus`): nothing to do.
++            (false, None) => return Ok(()),
++            (true, Some(_)) => {}
++        }
++        out.push(Event::Key { code: code.into(), down, again: down && held.is_some(), modifiers });
++        Ok(())
++    }
++
++    /// Lets go of every button and key, the last pressed first. For `sus`, and for the session: at its end and whenever
++    /// the control stops.
++    pub fn release(&mut self, out: &mut Vec<Event>) {
++        self.press(0, out);
++        while let Some(code) = self.keys.pop() {
++            out.push(Event::Key { code, down: false, again: false, modifiers: 0 });
++        }
++    }
++}
++
++fn end<'a>(mut f: impl Iterator<Item = &'a str>) -> Result<(), Error> {
++    f.next().map_or(Ok(()), |_| Err(Error::Form))
++}
++
++/// The character a key gives on the US keyboard: how the OS reads the codes of the `k` rows (PROTOCOL.md §4).
++pub fn us_character(code: &str, shift: bool) -> Option<char> {
++    let pick = |pair: &[u8]| Some(char::from(pair[usize::from(shift)]));
++    if let Some(l) = code.strip_prefix("Key") {
++        let l = l.bytes().next().filter(|b| l.len() == 1 && b.is_ascii_uppercase())?;
++        return pick(&[l.to_ascii_lowercase(), l]);
++    }
++    if let Some(d) = code.strip_prefix("Digit") {
++        let d = d.bytes().next().filter(|b| d.len() == 1 && b.is_ascii_digit())?;
++        return pick(&[d, b")!@#$%^&*("[usize::from(d - b'0')]]);
++    }
++    pick(match code {
++        "Space" => b"  ",
++        "Minus" => b"-_",
++        "Equal" => b"=+",
++        "BracketLeft" => b"[{",
++        "BracketRight" => b"]}",
++        "Backslash" => b"\\|",
++        "Semicolon" => b";:",
++        "Quote" => b"'\"",
++        "Backquote" => b"`~",
++        "Comma" => b",<",
++        "Period" => b".>",
++        "Slash" => b"/?",
++        _ => return None,
++    })
++}
+diff --git a/telecomanda/intrari/tests/randuri.rs b/telecomanda/intrari/tests/randuri.rs
+new file mode 100644
+index 0000000..affa27c
+--- /dev/null
++++ b/telecomanda/intrari/tests/randuri.rs
+@@ -0,0 +1,165 @@
++use cyber_telecomanda_intrari::*;
++
++fn run(i: &mut Input, line: &str) -> Vec<Event> {
++    let mut out = vec![];
++    i.row(line, &mut out).unwrap_or_else(|e| panic!("{line}: {e:?}"));
++    out
++}
++fn key(code: &str, down: bool, again: bool, modifiers: u8) -> Event {
++    Event::Key { code: code.into(), down, again, modifiers }
++}
++
++#[test]
++fn the_click_in_the_document() {
++    let mut i = Input::new(1920, 1080);
++    assert_eq!(run(&mut i, "m 7 300 200 1"), [Event::Move { x: 300, y: 200 }, Event::Button { button: LEFT, down: true }]);
++    assert_eq!(run(&mut i, "m 8 300 200 0"), [Event::Button { button: LEFT, down: false }]);
++    assert_eq!(i.last(), 8);
++}
++
++#[test]
++fn a_drag_ends_where_it_was_let_go_and_stays_on_the_screen() {
++    let mut i = Input::new(800, 600);
++    run(&mut i, "m 1 10 10 1");
++    assert_eq!(run(&mut i, "m 2 50 60 1"), [Event::Move { x: 50, y: 60 }]);
++    // The place first, then the button.
++    assert_eq!(run(&mut i, "m 3 5000 70 0"), [Event::Move { x: 799, y: 70 }, Event::Button { button: LEFT, down: false }]);
++    // Two buttons in one row.
++    assert_eq!(run(&mut i, "m 4 799 70 6").len(), 2);
++}
++
++#[test]
++fn keys_repeat_and_are_let_go_once() {
++    let mut i = Input::new(800, 600);
++    assert_eq!(run(&mut i, "k 1 1 ShiftLeft 1"), [key("ShiftLeft", true, false, SHIFT)]);
++    assert_eq!(run(&mut i, "k 2 1 KeyA 1"), [key("KeyA", true, false, SHIFT)]);
++    assert_eq!(run(&mut i, "k 3 1 KeyA 1"), [key("KeyA", true, true, SHIFT)]);
++    run(&mut i, "m 4 0 0 1");
++    assert_eq!(run(&mut i, "sus 5"), [Event::Button { button: LEFT, down: false }, key("KeyA", false, false, 0), key("ShiftLeft", false, false, 0)]);
++    assert!(i.keys().is_empty() && i.buttons() == 0);
++    assert_eq!(run(&mut i, "k 6 0 KeyA 0"), []);
++}
++
++#[test]
++fn the_wheel_and_the_text() {
++    let mut i = Input::new(800, 600);
++    assert_eq!(run(&mut i, "r 1 5 6 0 -240"), [Event::Move { x: 5, y: 6 }, Event::Wheel { dx: 0, dy: -240 }]);
++    assert_eq!(run(&mut i, "t 2 ăâîșț  două spații"), [Event::Text("ăâîșț  două spații".into())]);
++    assert_eq!(run(&mut i, &format!("t 3 {}", "ț".repeat(200))).len(), 1);
++}
++
++#[test]
++fn a_bad_row_changes_nothing() {
++    let mut i = Input::new(800, 600);
++    run(&mut i, "m 5 10 10 1");
++    run(&mut i, "k 6 1 KeyA 0");
++    let long = format!("t 9 {}", "a".repeat(201));
++    let code = format!("k 9 1 {} 0", "A".repeat(25));
++    for (line, why) in [
++        ("", Error::Kind), ("m", Error::Kind), ("x 9 1", Error::Kind), ("control", Error::Kind), ("m ", Error::Form),
++        ("m 9", Error::Form), ("m 9 1 1", Error::Form), ("m 9 1 1 8", Error::Form), ("m 9 1 1 0 0", Error::Form),
++        ("m 9 -1 1 0", Error::Form), ("m 9 +1 1 0", Error::Form), ("m 9 1  1 0", Error::Form), ("m 9 70000 1 0", Error::Form),
++        ("m 5 1 1 0", Error::Order), ("m 0 1 1 0", Error::Order), ("m 4294967296 1 1 0", Error::Form),
++        ("r 9 1 1 0", Error::Form), ("r 9 1 1 0 40000", Error::Form), ("k 9 2 KeyA 0", Error::Form), ("k 9 1 KeyA", Error::Form),
++        ("k 9 1 KeyA 32", Error::Form), ("k 9 1  0", Error::Form), ("k 9 1 Key-A 0", Error::Form), (&code, Error::Form),
++        ("t 9", Error::Form), ("t 9 ", Error::Form), ("t 9 a\u{1b}b", Error::Form), (&long, Error::Form), ("sus 9 1", Error::Form),
++    ] {
++        let mut out = vec![];
++        assert_eq!(i.row(line, &mut out), Err(why), "{line}");
++        assert!(out.is_empty() && i.last() == 6 && i.buttons() == LEFT && i.keys() == ["KeyA"], "{line}");
++    }
++}
++
++#[test]
++fn no_more_than_sixteen_keys() {
++    let mut i = Input::new(800, 600);
++    for n in 1..=16 {
++        run(&mut i, &format!("k {n} 1 F{n} 0"));
++    }
++    assert_eq!(i.row("k 17 1 F17 0", &mut vec![]), Err(Error::Full));
++    run(&mut i, "k 18 1 F3 0");
++    run(&mut i, "k 19 0 F3 0");
++    run(&mut i, "k 20 1 F17 0");
++}
++
++#[test]
++fn the_us_keyboard_has_95_characters() {
++    let codes = (b'A'..=b'Z').map(|c| format!("Key{}", c as char)).chain((0..10).map(|d| format!("Digit{d}"))).chain(
++        ["Space", "Minus", "Equal", "BracketLeft", "BracketRight", "Backslash", "Semicolon", "Quote", "Backquote", "Comma", "Period", "Slash"]
++            .map(String::from),
++    );
++    let mut all: Vec<char> = codes.flat_map(|c| [us_character(&c, false).unwrap(), us_character(&c, true).unwrap()]).collect();
++    all.sort_unstable();
++    all.dedup();
++    assert_eq!(all, (' '..='~').collect::<Vec<_>>());
++    for c in ["Key", "Keyab", "Keya", "Digit", "DigitA", "Enter", "Digit12", "Keyț"] {
++        assert_eq!(us_character(c, false), None);
++    }
++}
++
++/// M12: a million rows, good ones with bytes changed, cut or added. After each: the held things are exactly what the
++/// events said, and one `release` lets go of them all.
++#[test]
++fn a_million_broken_rows() {
++    let good = ["m 1 300 200 1", "m 2 300 200 0", "r 3 10 20 0 -120", "k 4 1 ShiftLeft 1", "k 5 0 KeyA 16", "t 6 ăb c", "sus 7", "m 8 1919 1079 7"];
++    let mut s = 0x9E37_79B9_7F4A_7C15u64;
++    let mut below = move |n: usize| {
++        s ^= s << 13;
++        s ^= s >> 7;
++        s ^= s << 17;
++        (s >> 16) as usize % n
++    };
++    let mut i = Input::new(1920, 1080);
++    let (mut buttons, mut keys, mut done, mut refused) = (0u8, Vec::<String>::new(), 0, 0);
++    for n in 0..1_000_000u32 {
++        let mut line: Vec<char> = good[below(good.len())].chars().collect();
++        // Mostly the number that is due, so that many rows pass.
++        if below(4) > 0 {
++            let text: String = line.iter().collect();
++            let mut f: Vec<String> = text.split(' ').map(String::from).collect();
++            f[1] = (i.last().saturating_add(1)).to_string();
++            line = f.join(" ").chars().collect();
++        }
++        for _ in 0..below(3) {
++            let at = below(line.len().max(1)).min(line.len());
++            match below(3) {
++                0 if at < line.len() => line[at] = [' ', '0', '9', '-', 'k', 'Z', 'ț', '\0'][below(8)],
++                1 if at < line.len() => { line.remove(at); }
++                _ => line.insert(at, [' ', '1', 'A', '+', '~'][below(5)]),
++            }
++        }
++        // The numbers only grow; start again now and then, as a new session does.
++        if n % 1000 == 0 {
++            i = Input::new(1920, 1080);
++            (buttons, keys) = (0, vec![]);
++        }
++        let before = (i.last(), buttons, keys.clone());
++        let mut out = vec![];
++        let result = i.row(&line.iter().collect::<String>(), &mut out);
++        for e in &out {
++            match e {
++                Event::Move { x, y } => assert!(*x < 1920 && *y < 1080),
++                Event::Button { button, down } => {
++                    assert_eq!(buttons & button != 0, !down);
++                    buttons ^= button;
++                }
++                Event::Key { code, down: true, again, .. } => {
++                    assert_eq!(keys.contains(code), *again);
++                    if !again { keys.push(code.clone()) }
++                }
++                Event::Key { code, .. } => keys.retain(|k| k != code),
++                Event::Text(t) => assert!(!t.is_empty() && !t.chars().any(char::is_control)),
++                Event::Wheel { .. } => {}
++            }
++        }
++        match result {
++            Ok(()) => { done += 1; assert!(i.last() > before.0); }
++            Err(_) => { refused += 1; assert_eq!((i.last(), buttons, keys.clone()), before); }
++        }
++        assert_eq!((i.buttons(), i.keys()), (buttons, &keys[..]));
++    }
++    println!("randuri facute {done}, refuzate {refused}");
++    assert!(done > 100_000 && refused > 100_000);
++    i.release(&mut vec![]);
++    assert!(i.buttons() == 0 && i.keys().is_empty());
++}
+diff --git a/tests/scenarios.txt b/tests/scenarios.txt
+index fb41ce8..99e7ca4 100644
+--- a/tests/scenarios.txt
++++ b/tests/scenarios.txt
+@@ -41,6 +41,7 @@ tcp       | test-tcp         | success | net: DHCP;;tcp: GET /mic.txt -> 33 octe
+ remote    | test-remote      | success | test: remote: criptarea OK;;test: remote: cheia si lista alba OK;;remote: lipseste cheia;;test: remote: astept clientul;;remote: pornire automata (remote.porneste);;remote: pornit pe 10.0.2.15:2323;;remote: cheie gresita de la 10.0.2.2;;remote: pauza 3 s;;refuzat: pauza dupa 3 chei gresite;;remote: sesiune deschisa pentru 10.0.2.2;;remote: record stricat de la client;;remote: sesiune deschisa pentru 10.0.2.2;;remote: comanda: uptime;;remote: comanda: log --sumar;;remote: comanda: timp uptime;;timp: uptime = ;;remote: REFUZAT: timp reboot;;remote: REFUZAT: gpu i6 --scrie;;remote: REFUZAT: reboot;;remote: comanda: cat /disk/remote.cheie;;remote: comanda: remote opreste;;remote: sesiune inchisa;;remote: oprit;;test: remote: serviciul oprit din sesiune;;TEST READY | | disk=remote.img -nic user,model=e1000e,hostfwd=tcp:127.0.0.1:12323-:2323
+ telecomanda | test-telecomanda | success | test: telecomanda: stare si reporneste (refuzat fara control sau cu placa ocupata) OK;;test: telecomanda: parola ascunde ecranul, fereastra parolei OK;;test: telecomanda: placile si cheile separate OK;;telecomanda: lipseste cheia;;test: telecomanda: astept clientul;;telecomanda: pornit pe 10.0.2.15:2324;;telecomanda: cheie gresita de la 10.0.2.2;;telecomanda: pauza 3 s;;refuzat: pauza dupa 3 chei gresite;;telecomanda: sesiune deschisa pentru 10.0.2.2;;telecomanda: primul cadru: ecranul;;telecomanda: verificare ceruta: cadrul;;test: telecomanda: am scris 5 randuri pe ecran;;telecomanda: verificare ceruta: cadrul;;telecomanda: control cerut: parola unica afisata pe ecran;;telecomanda: ecranul ascuns cat parola e pe ecran;;telecomanda: parola de control gresita (1 din 3);;telecomanda: CONTROL PORNIT;;(CONTROL: tastatura si mouse de la distanta);;telecomanda: fisier primit: /disk/primite/proba-telefon.bin (30026 octeti, SHA-256 verificat);;telecomanda: fisier trimis: /disk/primite/proba-telefon.bin;;test: telecomanda: tastele si mouse-ul au ajuns;;test: telecomanda: placa ocupata;;telecomanda: control oprit: ruleaza o comanda pe placa video;;telecomanda: control cerut, refuzat: ruleaza o comanda pe placa video;;test: telecomanda: placa libera;;telecomanda: verificare ceruta: cadrul;;telecomanda: sesiune inchisa;;clientul a spus gata;;telecomanda: oprit;;test: telecomanda: gata;;TEST READY | | disk=telecomanda.img -nic user,model=e1000e,hostfwd=tcp:127.0.0.1:12324-:2324
+ telecomanda-cec3 | test-telecomanda-cec3 | success | telecomanda: pornit pe 10.0.2.15:2324;;telecomanda: sesiune deschisa pentru 10.0.2.2;;telecomanda: primul cadru: ecranul;;telecomanda: verificare ceruta: cadrul;;clientul a spus gata;;telecomanda: sesiune deschisa pentru 10.0.2.2;;telecomanda: primul cadru CEC3: ecranul;;telecomanda: ecranul ascuns cat parola e pe ecran;;telecomanda: CONTROL PORNIT;;clientul a spus gata;;telecomanda: primul cadru CEC3: ecranul;;30 s fara niciun rand de la client;;telecomanda: oprit;;test: telecomanda-cec3: 3 sesiuni;;TEST READY | | timeout=360 disk=telecomanda-cec3.img -nic user,model=e1000e,hostfwd=tcp:127.0.0.1:12324-:2324
++telecomanda-intrari | test-telecomanda-intrari | success | telecomanda: pornit pe 10.0.2.15:2324;;test: telecomanda-intrari: ferestrele;;telecomanda: CONTROL PORNIT;;test: telecomanda-intrari: clicul a cazut pe pixelul cerut;;test: telecomanda-intrari: tastele au ajuns ca de la tastatura OS-ului;;test: telecomanda-intrari: textul inaintea clicului, fiecare la fereastra lui;;test: telecomanda-intrari: fereastra trasa e unde a fost lasata;;test: telecomanda-intrari: `sus` a ridicat butonul;;test: telecomanda-intrari: vedere: nimic nu a ramas apasat;;telecomanda: CONTROL PORNIT;;test: telecomanda-intrari: legatura rupta: nimic nu a ramas apasat;;test: telecomanda-intrari: gata;;TEST READY | | timeout=360 disk=telecomanda-intrari.img -nic user,model=e1000e,hostfwd=tcp:127.0.0.1:12324-:2324
+ telecomanda-reporneste | test-telecomanda-reporneste | reset | telecomanda: pornit pe 10.0.2.15:2324;;telecomanda: CONTROL PORNIT;;telecomanda: repornire ceruta de la distanta, cu control;;telecomanda: clientul a primit raspunsul;;repornesc | | disk=telecomanda-reporneste.img -nic user,model=e1000e,hostfwd=tcp:127.0.0.1:12324-:2324
+ telecomanda-releu | test-telecomanda-releu | success | test: telecomanda: releu: adresa, raspunsul si pauzele OK;;telecomanda: releu: lipseste adresa;;telecomanda: releu porneste (configurat din /disk/telecomanda.releu;;telecomanda: releu: TLS refuzat: certificat refuzat: NameMismatch; refac in 5 s (incercarea 1);;telecomanda: releu: oprit;;test: releu: numele gresit refuzat, oprit in mijlocul pauzei;;telecomanda: releu: pornit singur (telecomanda.releu);;telecomanda: releu: 409 (alt OS tine locul); refac in 5 s (incercarea 1);;telecomanda: releu: legat (DNS ;;telecomanda: releu: cazut (;;telecomanda: releu: PERECHE dupa;;telecomanda: cheie gresita de la releu (1 la rand, 1 in total);;telecomanda: releu: sesiune incheiata; sun din nou in 5 s;;telecomanda: releu: PERECHE dupa;;telecomanda: sesiune deschisa pentru releu;;refuzat: o sesiune merge deja;;telecomanda: verificare ceruta: cadrul;;telecomanda: sesiune inchisa (releu);;clientul a spus gata;;telecomanda: releu: cazut (fara pong 3 s);;telecomanda: releu: legat (DNS ;;telefoane: 2, refaceri: 4;;test: releu: gata;;TEST READY | | timeout=180 disk=telecomanda-releu.img -nic user,model=e1000e,hostfwd=tcp:127.0.0.1:12324-:2324
+ punte | test-punte | success | test: punte: nu porneste fara adresa, fara cheie sau cu o cheie scurta;;test: punte: placa: LIPSESTE fara placa;;punte: pornita de la consola (cheia din /disk/punte.cheie);;punte: 409 (alt OS tine locul); refac in 5 s (incercarea 1);;punte: cheie gresita (dovada releului nu se potriveste), 1 la rand;;punte: cheie gresita (releul nu primeste dovada noastra), 2 la rand;;punte: legata (DNS ;;desktop: puntea Claude pe bara: legata;;punte: coada-opreste · - · gata;;punte: lista-porneste · sha256 ;;REFUZAT: refuzat: lipseste cheia lui Adrian;;auto: lista pornita prin punte;;auto: dupa lista: OS-ul ramane pornit (ramai);;test: punte: lista pornita prin punte a rulat;;test: punte: actualizeaza (C-206 p. 4): candidat refuzat, fara cheia de repornire refuzat, cu ea pornit si oprit curat OK;;PUNTE: captura;;placa lucreaza;;test: punte: cat lucreaza placa, scrierea e refuzata;;prea multe cereri;;punte: legatura a cazut (cerere prea mare);;punte: legata (DNS ;;punte: legatura a cazut (fara pong 3 s);;punte: 3 chei gresite la rand: ma opresc;;punte: oprita;;punte: pornita singura la pornire;;test: punte: pornita singura la pornire, fara comanda;;test: punte: gata;;TEST READY | tests/screens/punte.png@PUNTE: captura | timeout=360 disk=punte.img -nic user,model=e1000e
+diff --git a/tools/after-telecomanda-intrari.sh b/tools/after-telecomanda-intrari.sh
+new file mode 100755
+index 0000000..bf827b5
+--- /dev/null
++++ b/tools/after-telecomanda-intrari.sh
+@@ -0,0 +1,9 @@
++#!/usr/bin/env bash
++# After the scenario `telecomanda-intrari`: the page's side saw every check pass and the key never reached the serial log.
++ROOT="$(cd "$(dirname "$0")/.." && pwd)"
++log="$ROOT/build/telecomanda-intrari.log"
++grep -E '^(OK|ESUAT|CLIENT)' "$log" 2>/dev/null | sed 's/^/[telecomanda-intrari] /'
++grep -q "CLIENT: TOATE VERIFICARILE AU TRECUT" "$log" || { echo "[telecomanda-intrari] ESUAT: clientul nu a vazut tot ce trebuia"; tail -5 "$log"; exit 1; }
++if grep -qF -- "$(cat "$ROOT/build/telecomanda-intrari.cheie")" "$ROOT/build/serial-telecomanda-intrari.log"; then
++    echo "[telecomanda-intrari] ESUAT: cheia apare pe portul serial"; exit 1
++fi
+diff --git a/tools/before-telecomanda-intrari.sh b/tools/before-telecomanda-intrari.sh
+new file mode 100755
+index 0000000..fd2754e
+--- /dev/null
++++ b/tools/before-telecomanda-intrari.sh
+@@ -0,0 +1,10 @@
++#!/usr/bin/env bash
++# Started by tools/test.sh before the scenario `telecomanda-intrari` (C-211, T2): a fresh random key on the test disk (never in
++# the repository), then the page's side (tools/telecomanda-intrari-test.py).
++# asteapta: 20
++set -euo pipefail
++ROOT="$(cd "$(dirname "$0")/.." && pwd)"
++key="$ROOT/build/telecomanda-intrari.cheie"
++python3 -c "import secrets; print(secrets.token_urlsafe(32))" > "$key"
++MTOOLS_SKIP_CHECK=1 mcopy -o -i "$DISK_IMG@@1M" "$key" ::/telecomanda.cheie
++exec python3 "$ROOT/tools/telecomanda-intrari-test.py" "$key" "$ROOT/build/telecomanda-intrari.log" "$ROOT/build/serial-telecomanda-intrari.log.live"
+diff --git a/tools/telecomanda-cec3-test.py b/tools/telecomanda-cec3-test.py
+index 4d08b01..62805a5 100644
+--- a/tools/telecomanda-cec3-test.py
++++ b/tools/telecomanda-cec3-test.py
+@@ -20,6 +20,7 @@ tc = importlib.util.module_from_spec(spec)
+ spec.loader.exec_module(tc)
+ 
+ WHOLE, MORE = 1, 2
++SAL = b"SAL 1 cec3 mouse,taste,text"
+ 
+ 
+ class New(tc.Screen):
+@@ -28,12 +29,13 @@ class New(tc.Screen):
+     def __init__(self):
+         super().__init__()
+         self.number = None
++        self.input = 0  # the last mouse / text row done before the picture
+ 
+     def apply(self, b):
+         """Returns (semne, mutari, placi). Raises ValueError on anything the protocol does not allow."""
+         if b[:4] != b"CEC3":
+             raise ValueError("nu e CEC3")
+-        number, _input, w, h, marks, moves, tiles = struct.unpack_from("<IIHHBBH", b, 4)
++        number, self.input, w, h, marks, moves, tiles = struct.unpack_from("<IIHHBBH", b, 4)
+         at = 20
+         if marks & WHOLE:
+             self.w, self.h, self.px = w, h, [0] * (w * h)
+@@ -205,7 +207,7 @@ def main():
+         check(m is not None and number == scr.number and h == scr.hash(), f"{tag}: copia = ecranul OS-ului dupa cadrul {number}")
+ 
+     m = take(b"")
+-    check(m == b"SAL 1 cec3", f"raspunsul la salut: {m!r}")
++    check(m == SAL, f"raspunsul la salut: {m!r}")
+     m = take(b"")
+     check(m == b"MOD vedere", f"modul de la inceput: {m!r}")
+     take(b"CEC3")
+@@ -261,7 +263,7 @@ def main():
+     # 3. Look only: control refused before the OS shows any password; then silence, and the OS closes the session.
+     ch, scr = connect(20), New()
+     ch.sendall(b"salut 1 cec3 doar-vedere\n")
+-    check(take(b"SAL ") == b"SAL 1 cec3", "doar-vedere: raspunsul la salut")
++    check(take(b"SAL ") == SAL, "doar-vedere: raspunsul la salut")
+     ch.sendall(b"salut 1 cec3\ncontrol\n")
+     m = take(b"TXT ")
+     check(m is not None and b"doar pentru privit" in m, f"doar-vedere: control refuzat, si dupa inca un salut ({m!r})")
+@@ -275,4 +277,5 @@ def main():
+     log.write("CLIENT: TOATE VERIFICARILE AU TRECUT\n" if not bad else f"CLIENT: {len(bad)} VERIFICARI ESUATE\n")
+ 
+ 
+-main()
++if __name__ == "__main__":
++    main()
+diff --git a/tools/telecomanda-intrari-test.py b/tools/telecomanda-intrari-test.py
+new file mode 100644
+index 0000000..1e38242
+--- /dev/null
++++ b/tools/telecomanda-intrari-test.py
+@@ -0,0 +1,141 @@
++#!/usr/bin/env python3
++"""The page's side of the scenario `telecomanda-intrari` (C-211, T2): the mouse, key and text rows of the remote screen (hub
++`telecomanda/PROTOCOL.md` §4) on two real windows of the OS, through QEMU's port forward (127.0.0.1:12324 -> guest 2324).
++The OS's side (`test_telecomanda_intrari` in kernel/src/main.rs) checks what reached the windows; here: the answers, and the
++number of the last row in the frames.
++  telecomanda-intrari-test.py <key file> <log file> <serial log>
++"""
++import importlib.util
++import os
++import sys
++import time
++
++sys.dont_write_bytecode = True
++HERE = os.path.dirname(os.path.abspath(__file__))
++spec = importlib.util.spec_from_file_location("telecomanda_cec3", os.path.join(HERE, "telecomanda-cec3-test.py"))
++c3 = importlib.util.module_from_spec(spec)
++spec.loader.exec_module(c3)
++tc = c3.tc
++
++
++def main():
++    key_file, log_file, serial = sys.argv[1:4]
++    with open(key_file, "rb") as f:
++        key = f.read().strip()
++    log = open(log_file, "w", buffering=1)
++    bad = []
++
++    def check(ok, what):
++        log.write(("OK      " if ok else "ESUAT   ") + what + "\n")
++        if not ok:
++            bad.append(what)
++
++    def said(mark, count=1, wait=60):
++        """What follows `mark` on the serial log, the `count`-th time it is there."""
++        end = time.time() + wait
++        while time.time() < end:
++            with open(serial, errors="replace") as f:
++                found = [row.split(mark, 1)[1].strip() for row in f if mark in row and row.endswith("\n")]
++            if len(found) >= count:
++                return found[count - 1]
++            time.sleep(0.2)
++        check(False, f"pe portul serial lipseste: {mark} ({count})")
++        return ""
++
++    ch = tc.connect("127.0.0.1", 12324, key, 90)
++    check(tc.read_msg(ch).startswith(b"TXT OK"), "salutul OS-ului")
++    scr = c3.New()
++
++    def take(want, wait=30.0):
++        """Messages until one that starts with `want` (or for which it is true); frames go to the copy and are confirmed."""
++        end = time.time() + wait
++        while time.time() < end:
++            try:
++                m = tc.read_msg(ch, max(0.05, min(1.0, end - time.time())))
++            except tc.socket.timeout:
++                continue
++            if m[:4] == b"CEC3":
++                scr.apply(m)
++                ch.sendall(b"primit %d\n" % scr.number)
++            if want(m) if callable(want) else m.startswith(want):
++                return m
++        return None
++
++    n = 0
++
++    def rows(*what):
++        """Rows sent together, numbered: ("m", x, y, buttons), ("k", 1 or 0, code, modifiers), ("t", text), ("sus",)."""
++        nonlocal n
++        out = ""
++        for kind, *rest in what:
++            n += 1
++            out += " ".join([kind, str(n), *map(str, rest)]) + "\n"
++        ch.sendall(out.encode())
++
++    def control(time_):
++        ch.sendall(b"control\n")
++        code = said("test: telecomanda: parola de test ", time_)[:8]
++        ch.sendall(b"parola " + code.encode() + b"\n")
++        check(take(b"MOD control") is not None, f"controlul, a {time_}-a oara")
++
++    # Before `salut` the rows are unknown, as on an old OS; before the control they are refused and change nothing.
++    ch.sendall(b"m 1 5 5 1\n")
++    check(take(b"TXT REFUZAT: cerere necunoscuta") is not None, "fara `salut`: rand necunoscut")
++    ch.sendall(b"salut 1 cec3\n")
++    check(take(b"SAL ") == c3.SAL, "raspunsul la salut")
++    ax, ay, bx, by = map(int, said("test: telecomanda-intrari: ferestrele ").split()[:4])
++    ch.sendall(f"m 1 {ax + 50} {ay + 50} 1\nt 2 x\nk 3 1 KeyA 0\nsus 4\n".encode())
++    for row in ("m", "t", "k", "sus"):
++        check(take(b"TXT ") == "TXT CONTROL REFUZAT: intai `control` si `parola <cod>` (acum doar vedere)".encode(), f"fara control: `{row}` refuzat")
++    control(1)
++
++    # 1. Twenty moves over the whole screen, then a click on A.
++    path = [("m", (i * 397) % 1280, (i * 211) % 800, 0) for i in range(20)]
++    rows(*path, ("m", ax + 5, ay + 5, 1), ("m", ax + 5, ay + 5, 0))
++    said("clicul a cazut pe pixelul cerut")
++    want = n
++    check(take(lambda m: scr.input == want) is not None, f"cadrul spune ultimul rand facut ({scr.input}, asteptat {want})")
++    # Rows that must change nothing.
++    for row, answer in ((f"m {n} 1 1 0", "rand gresit"), (f"m {n + 1} 1 1", "rand gresit"), (f"m {n + 1} 1 1 8", "rand gresit"),
++                        (f"r {n + 1} 1 1 0 120", "OS-ul nu are inca rotita")):
++        ch.sendall(row.encode() + b"\n")
++        m = take(b"TXT ") or b""
++        check(m.decode().startswith("TXT REFUZAT: " + answer), f"`{row}`: {m.decode()!r}")
++
++    # The keys the OS has, as from its own keyboard; one it does not have is named, and nothing is written.
++    k = lambda code, mod=0: [("k", 1, code, mod), ("k", 0, code, mod)]
++    rows(("k", 1, "ShiftLeft", 1), *k("KeyA", 1), *k("Digit2", 1), ("k", 0, "ShiftLeft", 0), *k("KeyA"), *k("ArrowLeft"), *k("NumpadEnter"),
++         ("k", 1, "ControlLeft", 2), *k("KeyC", 2), ("k", 0, "ControlLeft", 0), ("k", 1, "KeyZ", 0), ("k", 1, "KeyZ", 0), ("k", 0, "KeyZ", 0))
++    for code, mod, name in (("PageUp", 0, "PageUp"), ("KeyF", 4, "Alt+KeyF"), ("Digit1", 2, "Ctrl+Digit1")):
++        rows(*k(code, mod))
++        m = take(b"TXT ") or b""
++        check(m.decode() == "TXT REFUZAT: OS-ul nu are inca tasta " + name, f"`{name}`: {m.decode()!r}")
++    # 2. A text for A and at once a click on B.
++    rows(("t", "Bună, ăîșț  1"), ("m", bx + 295, by + 195, 1), ("m", bx + 295, by + 195, 0))
++    said("fiecare la fereastra lui")
++    # 3. B dragged by its title, left there; the mouse goes on.
++    x, y = bx + 50, by - 10
++    rows(("m", x, y, 1), *[("m", x + 123 * i // 15, y + 77 * i // 15, 1) for i in range(1, 16)], ("m", x + 123, y + 77, 0), ("m", x + 200, y + 200, 0), ("t", "3"))
++    said("e unde a fost lasata")
++    # 4. The page loses its window while it holds the button.
++    x, y = x + 123, y + 77
++    rows(("m", x, y, 1), ("m", x + 10, y, 1), ("sus",), ("m", x + 90, y + 90, 0), ("t", "4"))
++    said("`sus` a ridicat butonul")
++    # 5. Back to view only while the button is held.
++    x += 10
++    rows(("m", x, y, 1), ("m", x + 10, y, 1))
++    ch.sendall(b"vedere\n")
++    check(take(b"MOD vedere") is not None, "`vedere` cu butonul tinut")
++    said("vedere: nimic nu a ramas apasat")
++    # 6. The link breaks while the button is held.
++    control(2)
++    x += 10
++    rows(("m", x, y, 1), ("m", x + 10, y, 1))
++    want = n
++    check(take(lambda m: scr.input == want) is not None, "ultimul rand dinaintea ruperii, facut")
++    ch.close()
++    said("legatura rupta: nimic nu a ramas apasat")
++    log.write("CLIENT: TOATE VERIFICARILE AU TRECUT\n" if not bad else f"CLIENT: {len(bad)} VERIFICARI ESUATE\n")
++
++
++main()

@@ -29,6 +29,10 @@ Aceleași căi ca în proiectul Kronos: `docs/conversatie/ec1/MANIFEST.json`, ce
 - **La capăt** verifică din nou sumele și suma modelului, ca unealta.
 - **Pe ecran și în jurnal apar doar cifre**, niciodată întrebări, chei sau răspunsuri. **Raportul JSON și cele 20 le conțin**: rămân pe
   stick / disc, nu se urcă în hub.
+- **Ce urcă singur în hub (nota centrului, 24 dec 09:34):** un raport care pleacă de la sine în `rezultate/os-automat/` (`trimite`, lista automată)
+  poartă **doar cifrele**: N1–N5, numărătorile, sumele SHA-256 (modelului, fișierelor de examen, raportului). **Fără întrebări și fără răspunsuri.**
+  Raportul JSON întreg și cele 20 rămân doar pe stick / disc, unde le ia Kronos. De aceea: `--iesire` / `<dosar>` **nu** în `/usb/raport/`
+  (de acolo `trimite` urcă tot); diferența de acum nu scrie nimic acolo singură.
 - Numele modelului în raport = numele fișierului `.kgr` (unealta din Windows pune numărul experimentului).
 - Cheile și valorile se refolosesc de la un simbol la altul; cu `--examen-verifica` fiecare simbol pornește de la gol, exact ca unealta (mai lent).
 

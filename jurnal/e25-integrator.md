@@ -1,1 +1,2 @@
 - 2026-12-24 09:06 — pasul 1 gata: `kronos --note-ec1` (N1–N5, raportul, cele 20) ca diferență, probat în QEMU față de unealta Kronos neschimbată; pasul 2: `CEC3` lângă `CEC2`, 5 / 5 scenarii, răspunsuri 1–9 pentru `telecomanda`. Urmează `intrari/`.
+- 2026-12-24 10:55 — pasul 2 gata (`intrari` și `schimb` legate peste `cec3`, 7 / 7 scenarii ale telecomenzii în QEMU, două stricături făcute dinadins prinse); pasul 3 gata (`pachet_kronos` în nucleu, `antrenare pachet-refa`: ferestrele pachetelor de aur trase din nou identic, 4 stricate refuzate). Urmează pasul 4.

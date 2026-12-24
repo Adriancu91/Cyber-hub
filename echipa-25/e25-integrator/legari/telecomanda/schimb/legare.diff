@@ -1,0 +1,1542 @@
+diff --git a/kernel/Cargo.lock b/kernel/Cargo.lock
+index e916f32..792b97d 100644
+--- a/kernel/Cargo.lock
++++ b/kernel/Cargo.lock
+@@ -36,6 +36,7 @@ dependencies = [
+  "cyber_rtl8168",
+  "cyber_telecomanda",
+  "cyber_telecomanda_intrari",
++ "cyber_telecomanda_schimb",
+  "cyber_tls",
+  "gpu-compute",
+  "gpu-core",
+@@ -65,6 +66,10 @@ version = "0.1.0"
+ name = "cyber_telecomanda_intrari"
+ version = "0.1.0"
+ 
++[[package]]
++name = "cyber_telecomanda_schimb"
++version = "0.1.0"
++
+ [[package]]
+ name = "cyber_tls"
+ version = "0.1.0"
+diff --git a/kernel/Cargo.toml b/kernel/Cargo.toml
+index 53c82d8..de62d16 100644
+--- a/kernel/Cargo.toml
++++ b/kernel/Cargo.toml
+@@ -17,6 +17,8 @@ cyber_ecran = { path = "../ecran" }
+ cyber_telecomanda = { path = "../telecomanda/codec" }
+ # Its mouse, key and text rows (T2), read and followed on the OS's side.
+ cyber_telecomanda_intrari = { path = "../telecomanda/intrari" }
++# Its copied text and files (T4), the OS's side.
++cyber_telecomanda_schimb = { path = "../telecomanda/schimb" }
+ # P6-560 (C-202): the Claude bridge: its tools, their guards, the protocol and the form of the link.
+ cyber_punte = { path = "../punte" }
+ # P6-455 (PLAN-OS 2.3 a): our own TLS 1.3 client in the kernel, the pipe of the remote screen's link to the relay.
+@@ -102,6 +104,8 @@ test-telecomanda-reporneste = ["qemu-test"]
+ test-telecomanda-cec3 = ["qemu-test"]
+ # C-211 (T2): the new mouse, key and text rows on real windows, against tools/telecomanda-intrari-test.py.
+ test-telecomanda-intrari = ["qemu-test"]
++# C-211 (T4): copied text and files both ways, against tools/telecomanda-schimb-test.py.
++test-telecomanda-schimb = ["qemu-test"]
+ # P6-491 (PLAN-OS 2.3 c): the remote screen through a relay: tools/telecomanda-releu-test.py plays the relay and the phone.
+ test-telecomanda-releu = ["qemu-test"]
+ # P6-560 (C-202 step b): the Claude bridge: tools/punte-test.py plays the relay and claude.ai.
+diff --git a/kernel/src/main.rs b/kernel/src/main.rs
+index c81609d..3406605 100644
+--- a/kernel/src/main.rs
++++ b/kernel/src/main.rs
+@@ -415,6 +415,8 @@ fn run_tests() -> ! {
+     test_telecomanda_cec3();
+     #[cfg(feature = "test-telecomanda-intrari")]
+     test_telecomanda_intrari();
++    #[cfg(feature = "test-telecomanda-schimb")]
++    test_telecomanda_schimb();
+     #[cfg(feature = "test-telecomanda-reporneste")]
+     {
+         assert!(net::wait_ready(5000), "test: DHCP nu a dat nicio adresa");
+@@ -4892,6 +4894,53 @@ fn test_telecomanda_intrari() {
+     info!("test: telecomanda-intrari: gata");
+ }
+ 
++/// The remote screen's copied text and files (C-211, T4). tools/telecomanda-schimb-test.py is the page. Here: a file begun
++/// before a "power cut", a file whose name looks like a secret, a program that copies something; and, each time the control
++/// ends, what is in the folder. The screen changes all the time.
++#[cfg(feature = "test-telecomanda-schimb")]
++fn test_telecomanda_schimb() {
++    use net::telecomanda as t;
++    const DIR: &str = "/disk/primite";
++    fs::create_dirs(DIR).expect("test: dosarul");
++    for name in ["telecomanda.part", "parola-veche.txt"] {
++        let p = alloc::format!("{}/{}", DIR, name);
++        fs::create(&p, fs::Kind::File).and_then(|()| fs::write(&p, 0, b"ceva")).expect("test: fisierele dinainte");
++    }
++    assert!(net::wait_ready(5000), "test: DHCP nu a dat nicio adresa");
++    t::start(t::PORT_DEFAULT).expect("test: telecomanda nu a pornit");
++    let deadline = arch::x86_64::apic::ticks() + 300 * arch::x86_64::apic::HZ;
++    let (mut line, mut had_control, mut copied) = (0, false, false);
++    while t::watching() || !t::status().contains("sesiuni: 1;") {
++        assert!(arch::x86_64::apic::ticks() < deadline, "test: clientul nu a terminat ({})", t::status());
++        gfx::console::_print(format_args!("SCHIMB: rand {} pe ecran\n", line));
++        line += 1;
++        if !copied && ui::clip::get() == "Din pagină: ăîșțâ\n\tal doilea rând".as_bytes() {
++            info!("test: telecomanda-schimb: textul paginii e in memoria de copiere");
++            sched::sleep_ms(2000);
++            ui::clip::set("Din OS: ăîșțâ\nrândul 2".as_bytes()).expect("test: copierea din OS");
++            copied = true;
++        }
++        let has = t::controlling();
++        if had_control && !has {
++            telecomanda_schimb_list(DIR);
++        }
++        had_control = has;
++        sched::sleep_ms(200);
++    }
++    assert!(copied, "test: textul paginii nu a ajuns");
++    telecomanda_schimb_list(DIR);
++    assert!(t::stop(), "test: serviciul trebuia sa mearga");
++    info!("test: telecomanda-schimb: gata, {} randuri scrise pe ecran", line);
++}
++
++#[cfg(feature = "test-telecomanda-schimb")]
++fn telecomanda_schimb_list(dir: &str) {
++    sched::sleep_ms(1000); // the session lets go of a file begun at its next step
++    let mut names: alloc::vec::Vec<_> = fs::list(dir).expect("test: dosarul").into_iter().map(|(n, _)| n).collect();
++    names.sort();
++    info!("test: telecomanda-schimb: in dosar: {}", names.join(" | "));
++}
++
+ /// The remote screen through the relay (P6-491, PLAN-OS 2.3 c). tools/telecomanda-releu-test.py plays the relay (TLS 1.3
+ /// with the test certificate, reached as 10.0.2.2:18448) and the phone, in order: 409; a link cut; a wrong key; a whole
+ /// session, with a second viewer on the local port refused; a relay gone silent. The OS must call again by itself after
+diff --git a/kernel/src/net/mod.rs b/kernel/src/net/mod.rs
+index 4dbd3d0..8b902d4 100644
+--- a/kernel/src/net/mod.rs
++++ b/kernel/src/net/mod.rs
+@@ -15,6 +15,7 @@ pub mod sntp;
+ pub mod tcp;
+ mod telecomanda_cadre;
+ mod telecomanda_intrari;
++mod telecomanda_schimb;
+ pub mod telecomanda;
+ pub mod telecomanda_releu;
+ pub mod tls_link;
+diff --git a/kernel/src/net/telecomanda.rs b/kernel/src/net/telecomanda.rs
+index b337fa4..08f11b2 100644
+--- a/kernel/src/net/telecomanda.rs
++++ b/kernel/src/net/telecomanda.rs
+@@ -44,7 +44,8 @@
+ //!
+ //! C-211: a page that knows the new frames (`CEC3`, a few times smaller) says `salut 1 cec3` after the greeting; its frames
+ //! and its rows about them are in `telecomanda_cadre.rs`. Its mouse, key and text rows (`m`, `k`, `t`, `sus`, only with
+-//! control on, like `clic` and `tasta`) are in `telecomanda_intrari.rs`. Without `salut` everything stays as described above.
++//! control on, like `clic` and `tasta`) are in `telecomanda_intrari.rs`; its copied text and files, by the same rule, in
++//! `telecomanda_schimb.rs`. Without `salut` everything stays as described above.
+ //!
+ //! P6-491 (PLAN-OS 2.3 c): the same session also runs over the link the OS opens to the relay (`telecomanda_releu.rs`).
+ //! The two ways share the key, the count of wrong keys with its pause, and the one session at a time.
+@@ -52,6 +53,7 @@
+ use super::remote_crypto::{self, Channel, HELLO_LEN, Hello};
+ use super::telecomanda_cadre::{self as cadre, View};
+ use super::telecomanda_intrari::Hand;
++use super::telecomanda_schimb::Swap;
+ use super::{tcp, telecomanda_releu as releu};
+ use crate::sched::{self, Mutex};
+ use alloc::{format, string::String, vec::Vec};
+@@ -82,9 +84,9 @@ const FRAME_MS_PACED: u64 = 100;
+ /// P6-460 (PLAN-OS 2.7): files through the remote screen, both ways, only while control is on.
+ /// Where files from the client land (the stick; never the workstation's own disks: those need Adrian's "da").
+ #[cfg(not(feature = "qemu-test"))]
+-const FILES_IN: &str = "/usb/primite";
++pub(super) const FILES_IN: &str = "/usb/primite";
+ #[cfg(feature = "qemu-test")]
+-const FILES_IN: &str = "/disk/primite";
++pub(super) const FILES_IN: &str = "/disk/primite";
+ /// The only folders a file may be sent FROM (what came in, the automatic list's reports, the gpu journals).
+ #[cfg(not(feature = "qemu-test"))]
+ const FILES_OUT: &[&str] = &["/usb/primite/", "/usb/auto/", "/usb/raport/"];
+@@ -739,6 +741,10 @@ fn session(pipe: &mut dyn Pipe, ch: &mut Channel, mut inbox: Vec<u8>) -> (u32, u
+             if let Some(h) = control.hand.as_mut() {
+                 h.release();
+             }
++            if let Some(s) = control.swap.as_mut() {
++                s.release();
++            }
++            control.copied = crate::ui::clip::sets();
+         }
+         let floor = if crate::gfx::framebuffer::paced() { FRAME_MS_PACED } else { FRAME_MS };
+         if let Some(v) = view.as_mut() {
+@@ -809,7 +815,23 @@ fn session(pipe: &mut dyn Pipe, ch: &mut Channel, mut inbox: Vec<u8>) -> (u32, u
+             }
+             drop(px);
+         }
+-        match pipe.recv(50) {
++        // A program of the OS copied something: said without telling what, only to who has the control.
++        let mut out = None;
++        if view.is_some() && control.copied != crate::ui::clip::sets() {
++            control.copied = crate::ui::clip::sets();
++            out = Some(Vec::from(&b"COP "[..]));
++        } else if let Some(s) = control.swap.as_mut().filter(|s| s.ready()) {
++            // One piece of a file between two looks at the screen, so the picture never waits behind it.
++            out = s.next();
++        }
++        let more = out.is_some();
++        if let Some(m) = out {
++            match send_msg(pipe, ch, &m) {
++                Some(n) => sent += n,
++                None => return (frames, sent, "clientul nu mai primeste"),
++            }
++        }
++        match pipe.recv(if more { 1 } else { 50 }) {
+             Ok(d) if d.is_empty() => return (frames, sent, "clientul a inchis"),
+             Ok(d) => inbox.extend_from_slice(&d),
+             Err(true) => {}
+@@ -834,6 +856,10 @@ struct Control {
+     outgoing: Vec<String>,
+     /// The mouse and text rows of a page that said `salut 1 cec3`.
+     hand: Option<Hand>,
++    /// Its copied text and files, from the first such row; and how many times something was copied in the OS, as far as the
++    /// page knows (or did itself).
++    swap: Option<Swap>,
++    copied: u64,
+ }
+ 
+ /// P6-460: a file the client sends: its name, size and SHA-256, and what arrived so far.
+@@ -891,6 +917,7 @@ impl Control {
+         let rest = l.trim_start().split_once(' ').map(|(_, r)| r).unwrap_or("");
+         // The rows of the new pages; for an old one they stay unknown.
+         let new = self.hand.is_some() && matches!(cmd, "m" | "r" | "k" | "t" | "sus");
++        let files = self.hand.is_some() && Swap::knows(cmd);
+         match cmd {
+             "control" => Some(self.ask()),
+             "parola" => Some(self.password(rest)),
+@@ -936,7 +963,7 @@ impl Control {
+                 }
+                 Some(clip_line(cmd, args))
+             }
+-            _ if new || matches!(cmd, "tasta" | "text" | "mouse" | "clic" | "atingere") => {
++            _ if new || files || matches!(cmd, "tasta" | "text" | "mouse" | "clic" | "atingere") => {
+                 if !CONTROL.load(Ordering::Acquire) {
+                     return Some(String::from("TXT CONTROL REFUZAT: intai `control` si `parola <cod>` (acum doar vedere)"));
+                 }
+@@ -945,6 +972,9 @@ impl Control {
+                     crate::info!("telecomanda: control oprit: {} (raman doar vedere)", why);
+                     return Some(format!("TXT CONTROL OPRIT: {} (raman doar vedere)", why));
+                 }
++                if files {
++                    return self.swap_line(cmd, l);
++                }
+                 let done = match self.hand.as_mut() {
+                     Some(h) if new => h.row(l),
+                     _ => input(cmd, args, rest),
+@@ -961,6 +991,19 @@ impl Control {
+         }
+     }
+ 
++    /// A row about copied text or files from a new page (control already checked). At most one answer.
++    fn swap_line(&mut self, cmd: &str, l: &str) -> Option<String> {
++        let mut out = Vec::new();
++        let done = self.swap.get_or_insert_with(Swap::new).row(l, &mut out);
++        if cmd == "capat" {
++            self.copied = crate::ui::clip::sets(); // the page's own text is no news for it
++        }
++        match done {
++            Ok(()) => out.pop().and_then(|m| String::from_utf8(m).ok()),
++            Err(e) => Some(format!("TXT REFUZAT: {}", e)),
++        }
++    }
++
+     /// P6-460: `primeste <nume> <octeti> <sha256>`, `bucata <base64>`, `trimite <cale>` (control already checked).
+     /// `Ok(None)` = nothing to answer yet (a piece of a file in the middle).
+     fn file_line(&mut self, cmd: &str, args: &[&str]) -> Result<Option<String>, String> {
+@@ -1067,7 +1110,7 @@ impl Control {
+             self.window = code_window(&code);
+             self.shown_s = CODE_MS / 1000;
+         }
+-        #[cfg(any(feature = "test-telecomanda", feature = "test-telecomanda-reporneste", feature = "test-telecomanda-cec3", feature = "test-telecomanda-intrari"))]
++        #[cfg(any(feature = "test-telecomanda", feature = "test-telecomanda-reporneste", feature = "test-telecomanda-cec3", feature = "test-telecomanda-intrari", feature = "test-telecomanda-schimb"))]
+         crate::info!("test: telecomanda: parola de test {}", text);
+         crate::info!("telecomanda: control cerut: parola unica afisata pe ecran (nu si in jurnal)");
+         format!("TXT CONTROL: parola unica e pe ecranul OS-ului (valabila {} s): trimite `parola <cod>`", CODE_MS / 1000)
+@@ -1190,7 +1233,7 @@ fn safe_name(name: &str) -> Result<String, String> {
+     Ok(String::from(name))
+ }
+ 
+-fn is_secret(name: &str) -> bool {
++pub(super) fn is_secret(name: &str) -> bool {
+     let low = name.to_ascii_lowercase();
+     SECRET_WORDS.iter().any(|w| low.contains(w))
+ }
+diff --git a/kernel/src/net/telecomanda_intrari.rs b/kernel/src/net/telecomanda_intrari.rs
+index 5262882..65d1b84 100644
+--- a/kernel/src/net/telecomanda_intrari.rs
++++ b/kernel/src/net/telecomanda_intrari.rs
+@@ -10,7 +10,7 @@ use crate::drivers::keyboard::{Key, push_key};
+ use cyber_telecomanda_intrari::{ALT, ALT_GR, CTRL, Event, Input, META, SHIFT, us_character};
+ 
+ /// What `SAL ` says this OS can do.
+-pub const KNOWS: &str = "mouse,taste,text";
++pub const KNOWS: &str = "mouse,taste,text,copiere,fisiere";
+ 
+ /// What one session's page holds down, and where its mouse is.
+ pub struct Hand {
+diff --git a/kernel/src/net/telecomanda_schimb.rs b/kernel/src/net/telecomanda_schimb.rs
+new file mode 100644
+index 0000000..c794e00
+--- /dev/null
++++ b/kernel/src/net/telecomanda_schimb.rs
+@@ -0,0 +1,179 @@
++//! The remote screen's copied text and files (hub `telecomanda/PROTOCOL.md` §10), for a page that greeted with
++//! `salut 1 cec3`. The rows, their limits and their sums: `telecomanda/schimb`; here is what it asks of the OS: the copy
++//! memory (`ui::clip`) and one folder, the one files from afar already land in (`telecomanda::FILES_IN`).
++//!
++//! Who may send the rows is decided before, in `telecomanda.rs` (`Control::line`), by the rule of the old ones (`primeste`,
++//! `copiaza`). The rule about names that look like a secret is also the old one, both ways.
++//!
++//! A file on its way is `telecomanda.part` in that folder until it is whole; it is never listed, and one left by a power cut
++//! is deleted at the first row of the next session with control.
++
++use super::telecomanda::{FILES_IN, is_secret};
++use crate::fs::{self, Kind};
++use crate::ui::clip;
++use alloc::{format, string::String, vec, vec::Vec};
++use cyber_telecomanda_schimb::{Exchange, PIECE_OUT, Store};
++
++const PART: &str = "telecomanda.part";
++/// The disk is written and read in blocks of this size, not at every piece of 3-4 KB.
++const BLOCK: usize = 256 << 10;
++/// Left free on the disk after a file that comes.
++const SPARE: u64 = 16 << 20;
++
++pub struct Swap {
++    rows: Exchange,
++    store: Folder,
++}
++
++impl Swap {
++    pub fn new() -> Swap {
++        let _ = fs::remove(&path(PART));
++        Swap { rows: Exchange::new(), store: Folder::default() }
++    }
++
++    pub fn knows(word: &str) -> bool {
++        Exchange::knows(word)
++    }
++
++    /// Does one row of the page; the answers go to `out`.
++    pub fn row(&mut self, line: &str, out: &mut Vec<Vec<u8>>) -> Result<(), String> {
++        // Refused before the first piece travels: what the OS could not keep at the end.
++        let words: Vec<&str> = line.splitn(5, ' ').collect();
++        let why = match words[..] {
++            ["pune", _, "text", size] if size.parse::<usize>().is_ok_and(|n| n > clip::MAX) => "memoria de copiere a OS-ului tine cel mult 64 KiB",
++            ["pune", _, "fisier", _, name] if is_secret(name) => "numele arata a cheie (cheie, token, permite, parola)",
++            _ => "",
++        };
++        match (why, words.get(1).and_then(|id| id.parse::<u32>().ok())) {
++            (why, Some(id)) if !why.is_empty() => out.push(format!("NUA {} {}", id, why).into_bytes()),
++            _ => self.rows.row(line, &mut self.store, out).map_err(|_| String::from("rand gresit"))?,
++        }
++        Ok(())
++    }
++
++    /// Something waits to go to the page, which has room for it.
++    pub fn ready(&self) -> bool {
++        self.rows.ready()
++    }
++
++    /// The next message of a text or a file that goes to the page.
++    pub fn next(&mut self) -> Option<Vec<u8>> {
++        self.rows.next(&mut self.store)
++    }
++
++    /// The control stopped or the session ended: what was on its way is dropped, a file begun is deleted.
++    pub fn release(&mut self) {
++        self.rows.release(&mut self.store);
++    }
++}
++
++impl Drop for Swap {
++    fn drop(&mut self) {
++        self.release();
++    }
++}
++
++/// The one folder, and the block of the file on its way in each direction.
++#[derive(Default)]
++struct Folder {
++    /// Bytes on the disk already, and the ones not written yet.
++    written: u64,
++    coming: Vec<u8>,
++    /// The file that goes, and the block of it read last (from `at`).
++    going: String,
++    at: u64,
++    block: Vec<u8>,
++}
++
++fn path(name: &str) -> String {
++    format!("{}/{}", FILES_IN, name)
++}
++
++impl Folder {
++    fn write_out(&mut self) -> bool {
++        let done = fs::write(&path(PART), self.written, &self.coming).is_ok_and(|n| n == self.coming.len());
++        self.written += self.coming.len() as u64;
++        self.coming.clear();
++        done
++    }
++}
++
++impl Store for Folder {
++    fn clipboard(&mut self) -> String {
++        String::from_utf8_lossy(&clip::get()).into_owned()
++    }
++
++    fn set_clipboard(&mut self, text: String) {
++        // Never too long: `Swap::row` refused that before.
++        let _ = clip::set(text.as_bytes());
++    }
++
++    /// The file systems here keep no time of a file: the order of the folder, the last put first.
++    fn list(&mut self) -> Vec<(String, u64)> {
++        let all = fs::list(FILES_IN).unwrap_or_default();
++        let files = all.into_iter().rev().filter(|(n, k)| *k == Kind::File && n != PART && !is_secret(n));
++        files.filter_map(|(n, _)| fs::size(&path(&n)).ok().map(|size| (n, size))).collect()
++    }
++
++    fn exists(&mut self, name: &str) -> bool {
++        fs::kind(&path(name)).is_ok()
++    }
++
++    fn open(&mut self, name: &str) -> Option<u64> {
++        let p = path(name);
++        if is_secret(name) || fs::kind(&p) != Ok(Kind::File) {
++            return None;
++        }
++        self.going = p;
++        self.block.clear();
++        fs::size(&self.going).ok()
++    }
++
++    fn read(&mut self, at: u32, buf: &mut [u8]) -> bool {
++        let at = u64::from(at);
++        if at < self.at || at + buf.len() as u64 > self.at + self.block.len() as u64 {
++            self.block.resize(BLOCK.max(PIECE_OUT), 0);
++            let n = fs::read(&self.going, at, &mut self.block).unwrap_or(0);
++            self.block.truncate(n);
++            self.at = at;
++        }
++        let from = (at - self.at) as usize;
++        let Some(bytes) = self.block.get(from..from + buf.len()) else { return false };
++        buf.copy_from_slice(bytes);
++        true
++    }
++
++    fn close(&mut self) {
++        self.block = Vec::new();
++    }
++
++    fn create(&mut self, size: u32) -> bool {
++        let part = path(PART);
++        let room = fs::create_dirs(FILES_IN).is_ok()
++            && fs::space(FILES_IN).is_ok_and(|s| s.is_none_or(|(_, free)| free >= u64::from(size) + SPARE));
++        let _ = fs::remove(&part);
++        (self.written, self.coming) = (0, vec![]);
++        room && fs::create(&part, Kind::File).is_ok()
++    }
++
++    fn write(&mut self, bytes: &[u8]) -> bool {
++        self.coming.extend_from_slice(bytes);
++        self.coming.len() < BLOCK || self.write_out()
++    }
++
++    fn keep(&mut self, name: &str) -> bool {
++        let done = (self.coming.is_empty() || self.write_out()) && !is_secret(name) && fs::rename(&path(PART), &path(name)).is_ok();
++        if done {
++            let _ = fs::flush(FILES_IN);
++            crate::info!("telecomanda: fisier primit: {} ({} octeti)", path(name), self.written);
++        }
++        self.coming = Vec::new();
++        done
++    }
++
++    fn discard(&mut self) {
++        self.coming = Vec::new();
++        let _ = fs::remove(&path(PART));
++        crate::info!("telecomanda: fisierul inceput a fost sters");
++    }
++}
+diff --git a/telecomanda/schimb/.gitignore b/telecomanda/schimb/.gitignore
+new file mode 100644
+index 0000000..2f7896d
+--- /dev/null
++++ b/telecomanda/schimb/.gitignore
+@@ -0,0 +1 @@
++target/
+diff --git a/telecomanda/schimb/Cargo.lock b/telecomanda/schimb/Cargo.lock
+new file mode 100644
+index 0000000..7e92936
+--- /dev/null
++++ b/telecomanda/schimb/Cargo.lock
+@@ -0,0 +1,7 @@
++# This file is automatically @generated by Cargo.
++# It is not intended for manual editing.
++version = 4
++
++[[package]]
++name = "cyber_telecomanda_schimb"
++version = "0.1.0"
+diff --git a/telecomanda/schimb/Cargo.toml b/telecomanda/schimb/Cargo.toml
+new file mode 100644
+index 0000000..61f5a55
+--- /dev/null
++++ b/telecomanda/schimb/Cargo.toml
+@@ -0,0 +1,10 @@
++[package]
++name = "cyber_telecomanda_schimb"
++version = "0.1.0"
++edition = "2024"
++description = "The remote control's copied text and files (PROTOCOL.md section 10), the OS's side. no_std + alloc, no dependencies."
++
++[dependencies]
++
++[profile.test]
++opt-level = 2
+diff --git a/telecomanda/schimb/README.md b/telecomanda/schimb/README.md
+new file mode 100644
+index 0000000..d5b9756
+--- /dev/null
++++ b/telecomanda/schimb/README.md
+@@ -0,0 +1,16 @@
++# schimb — textul copiat și fișierele, partea OS-ului (T4)
++
++**Ce face:** `Exchange` citește rândurile din `../PROTOCOL.md` §10 și scrie răspunsurile. Ce are nevoie de la OS (memoria de copiere, un singur dosar) cere prin trăsătura `Store`.
++**De ce depinde:** de nimic. `no_std + alloc`, fără `unsafe`. Suma o socotește singură.
++**Memoria:** o bucată (cel mult 4 KB) sau un text (cel mult 256 KB). Fișierul nu stă niciodată întreg în memorie.
++
++**Cum se folosește în OS:**
++- la fiecare rând, doar în `MOD control`: `Exchange::knows(cuvânt)`, apoi `row(rând, &mut store, &mut răspunsuri)`; `Err` → `TXT REFUZAT: rand gresit`;
++- între două cadre: `if ready() { next(&mut store) }`, câte o bucată;
++- la ieșirea din control și la orice capăt al sesiunii: `release(&mut store)`;
++- când un program din OS copiază ceva (nu când scrie `set_clipboard`): mesajul `COP `, doar în control.
++
++**Ce garantează lui `Store`:** numele sunt deja verificate (un nume, niciodată o cale); un singur fișier deschis la scris și unul la citit; fiecare `create` se încheie cu `keep` sau `discard`, iar fiecare `open` reușit cu `close`; `keep` primește un nume liber.
++**Ce rămâne al OS-ului:** la pornire, să șteargă un fișier început care a rămas după o pană de curent.
++
++**Cum se verifică:** `cargo test --release` (7 probe, una cu 1 milion de rânduri stricate); fără sistem: `cargo build --release --target x86_64-unknown-none`. Un `Store` întreg, pentru probă: `../simulator/src/dosar.rs`.
+diff --git a/telecomanda/schimb/src/lib.rs b/telecomanda/schimb/src/lib.rs
+new file mode 100644
+index 0000000..42e46d2
+--- /dev/null
++++ b/telecomanda/schimb/src/lib.rs
+@@ -0,0 +1,426 @@
++//! Copied text and files between the page and the OS (step T4), the OS's side. Their form: `telecomanda/PROTOCOL.md` §10.
++//!
++//! [`Exchange`] does the rows; what it needs from the OS (the clipboard, one folder) comes through [`Store`]. The page
++//! asks and decides the pace; the OS only answers, so nothing is kept here but one piece at a time (and a text, at most
++//! [`MAX_TEXT`]). A name that reaches the [`Store`] is always one plain name, never a path. A file begun is either kept
++//! whole, with its sum checked, or discarded: also when the control or the session ends ([`Exchange::release`]).
++//!
++//! Whether a row may be done at all (`MOD control`) is asked before, by the session: nothing here gives control.
++//!
++//! `no_std` + `alloc`, no dependencies, no `unsafe`, no panic on any row.
++
++#![no_std]
++#![forbid(unsafe_code)]
++
++extern crate alloc;
++
++use alloc::format;
++use alloc::string::String;
++use alloc::vec;
++use alloc::vec::Vec;
++
++/// The longest copied text, in bytes.
++pub const MAX_TEXT: u32 = 256 * 1024;
++/// The largest file: the page holds it whole in the phone's memory.
++pub const MAX_FILE: u32 = 64 * 1024 * 1024;
++/// The longest name, in bytes.
++pub const MAX_NAME: usize = 120;
++/// Bytes in a `b` row (base64 makes 4 of 3); the longest such row has 4096 bytes with its end.
++pub const PIECE_IN: usize = 3000;
++/// Bytes in a `BUC ` message: with its heads it fills one record.
++pub const PIECE_OUT: usize = 4080;
++/// The most names in a `LIS `.
++pub const MAX_LIST: usize = 500;
++
++/// What the OS gives. The files are those of one folder, the remote control's own; every name is already checked.
++/// At most one file is being written and at most one is being read at a time.
++pub trait Store {
++    fn clipboard(&mut self) -> String;
++    fn set_clipboard(&mut self, text: String);
++    /// The files of the folder, the newest first.
++    fn list(&mut self) -> Vec<(String, u64)>;
++    fn exists(&mut self, name: &str) -> bool;
++    /// Opens a file for reading; its size.
++    fn open(&mut self, name: &str) -> Option<u64>;
++    /// Fills `buf` with the open file's bytes from `at` on.
++    fn read(&mut self, at: u32, buf: &mut [u8]) -> bool;
++    /// Done with the file opened for reading.
++    fn close(&mut self);
++    /// Begins a file of `size` bytes, under a name of the OS's choice that `list` does not show. `false` = no room.
++    fn create(&mut self, size: u32) -> bool;
++    /// Adds bytes at its end.
++    fn write(&mut self, bytes: &[u8]) -> bool;
++    /// It is whole: gives it its name. Never over another file (`name` did not exist a moment ago).
++    fn keep(&mut self, name: &str) -> bool;
++    /// It will not be whole: deletes it.
++    fn discard(&mut self);
++}
++
++/// Why a row was refused.
++#[derive(Clone, Copy, Debug, PartialEq, Eq)]
++pub enum Error {
++    /// Not a row of §10.
++    Kind,
++    /// A field is missing, is too much, or is not in its limits.
++    Form,
++}
++
++/// Something coming from the page.
++struct In {
++    id: u32,
++    /// `Some` = a text, gathered here; `None` = a file, in the [`Store`].
++    text: Option<Vec<u8>>,
++    name: String,
++    size: u32,
++    at: u32,
++    sum: u64,
++}
++
++/// Something going to the page.
++struct Out {
++    id: u32,
++    text: Option<String>,
++    size: u32,
++    at: u32,
++    /// The page has room up to here.
++    until: u32,
++    sum: u64,
++}
++
++impl Out {
++    fn ready(&self) -> bool {
++        self.at < self.until || self.at == self.size
++    }
++}
++
++/// In each direction at most one text and one file at a time: a copied word does not wait behind a large file.
++#[derive(Default)]
++pub struct Exchange {
++    last: u32,
++    coming: Vec<In>,
++    going: Vec<Out>,
++}
++
++/// The sum of the bytes (FNV-1a, 64 bits, as for the screen): against mistakes, the records are already authenticated.
++pub fn sum(start: u64, bytes: &[u8]) -> u64 {
++    bytes.iter().fold(start, |s, &b| (s ^ u64::from(b)).wrapping_mul(0x100_0000_01b3))
++}
++/// The sum of nothing.
++pub const SUM: u64 = 0xcbf2_9ce4_8422_2325;
++
++/// One plain name, good on every file system the OS writes to.
++pub fn good_name(name: &str) -> bool {
++    !name.is_empty()
++        && name.len() <= MAX_NAME
++        && !name.starts_with(['.', ' '])
++        && !name.ends_with(['.', ' '])
++        && !name.contains(|c: char| c.is_control() || matches!(c, '/' | '\\' | ':' | '*' | '?' | '"' | '<' | '>' | '|'))
++}
++
++/// Text that may be in the clipboard: lines and tabs, no other control characters.
++fn good_text(text: &str) -> bool {
++    !text.contains(|c: char| c.is_control() && c != '\n' && c != '\t')
++}
++
++fn number(field: Option<&str>) -> Result<u32, Error> {
++    // `+5` is a number for `parse`, not for the protocol.
++    field.filter(|f| !f.starts_with('+')).and_then(|f| f.parse().ok()).ok_or(Error::Form)
++}
++
++fn no(id: u32, why: &str, out: &mut Vec<Vec<u8>>) {
++    out.push(format!("NUA {id} {why}").into_bytes());
++}
++
++impl Exchange {
++    pub fn new() -> Exchange {
++        Exchange::default()
++    }
++
++    /// The number of the last thing begun, in either direction.
++    pub fn last(&self) -> u32 {
++        self.last
++    }
++
++    /// Is this row one of §10?
++    pub fn knows(word: &str) -> bool {
++        matches!(word, "lista" | "ia" | "pana" | "pune" | "b" | "capat" | "lasa")
++    }
++
++    /// Does one row (without its `\n`); the messages for the page are added to `out`. A piece, an end or a stop for
++    /// something that is no longer going on is passed over: it was on its way when that ended.
++    pub fn row(&mut self, line: &str, store: &mut impl Store, out: &mut Vec<Vec<u8>>) -> Result<(), Error> {
++        let (word, rest) = line.split_once(' ').unwrap_or((line, ""));
++        let mut f = rest.splitn(if word == "pune" { 4 } else { 3 }, ' ');
++        match word {
++            "lista" if rest.is_empty() => {
++                let mut all = b"LIS ".to_vec();
++                for (name, size) in store.list().into_iter().filter(|(n, _)| good_name(n)).take(MAX_LIST) {
++                    all.extend_from_slice(format!("{size} {name}\n").as_bytes());
++                }
++                out.push(all);
++            }
++            "ia" => {
++                let (id, what, name) = (number(f.next())?, f.next(), f.next());
++                match (what, name) {
++                    (Some("text"), None) => {}
++                    (Some("fisier"), Some(_)) => {}
++                    _ => return Err(Error::Form),
++                }
++                self.new_id(id)?;
++                self.give(id, name, store, out);
++            }
++            "pune" => {
++                let (id, what, size, name) = (number(f.next())?, f.next(), number(f.next())?, f.next());
++                match (what, name) {
++                    (Some("text"), None) => {}
++                    (Some("fisier"), Some(_)) => {}
++                    _ => return Err(Error::Form),
++                }
++                self.new_id(id)?;
++                self.take(id, size, name, store, out);
++            }
++            "pana" => {
++                let (id, until) = (number(f.next())?, number(f.next())?);
++                if f.next().is_some() {
++                    return Err(Error::Form);
++                }
++                if let Some(g) = self.going.iter_mut().find(|g| g.id == id) {
++                    g.until = g.until.max(until.min(g.size));
++                }
++            }
++            "b" => {
++                let (id, at, data) = (number(f.next())?, number(f.next())?, f.next().ok_or(Error::Form)?);
++                let bytes = from_base64(data).filter(|b| (1..=PIECE_IN).contains(&b.len())).ok_or(Error::Form)?;
++                self.piece(id, at, &bytes, store, out);
++            }
++            "capat" => {
++                let (id, sum) = (number(f.next())?, f.next().ok_or(Error::Form)?);
++                if f.next().is_some() || sum.len() != 16 || !sum.bytes().all(|b| matches!(b, b'0'..=b'9' | b'a'..=b'f')) {
++                    return Err(Error::Form);
++                }
++                let sum = u64::from_str_radix(sum, 16).map_err(|_| Error::Form)?;
++                self.whole(id, sum, store, out);
++            }
++            "lasa" => {
++                let id = number(f.next())?;
++                if f.next().is_some() {
++                    return Err(Error::Form);
++                }
++                self.stop(Some(id), store);
++            }
++            _ => return Err(Error::Kind),
++        }
++        Ok(())
++    }
++
++    /// Lets go of everything: when the control stops and at the end of the session, however it ends.
++    pub fn release(&mut self, store: &mut impl Store) {
++        self.stop(None, store);
++    }
++
++    /// Is something waiting to go, with room at the page?
++    pub fn ready(&self) -> bool {
++        self.going.iter().any(Out::ready)
++    }
++
++    /// The next piece for the page, if it has room; of a text before that of a file. Call it between two frames, one piece at a time, so that the picture
++    /// never waits behind a file.
++    pub fn next(&mut self, store: &mut impl Store) -> Option<Vec<u8>> {
++        let g = self.going.iter_mut().filter(|g| g.ready()).min_by_key(|g| g.text.is_none())?;
++        if g.at < g.size {
++            let n = PIECE_OUT.min((g.until - g.at) as usize);
++            let mut m = Vec::with_capacity(12 + n);
++            m.extend_from_slice(b"BUC ");
++            m.extend_from_slice(&g.id.to_le_bytes());
++            m.extend_from_slice(&g.at.to_le_bytes());
++            m.resize(12 + n, 0);
++            match &g.text {
++                Some(t) => m[12..].copy_from_slice(&t.as_bytes()[g.at as usize..g.at as usize + n]),
++                None if store.read(g.at, &mut m[12..]) => {}
++                None => {
++                    let id = g.id;
++                    self.stop(Some(id), store);
++                    return Some(format!("NUA {id} nu am putut citi fisierul").into_bytes());
++                }
++            }
++            g.sum = sum(g.sum, &m[12..]);
++            g.at += n as u32;
++            return Some(m);
++        }
++        let m = format!("SUM {} {:016x}", g.id, g.sum).into_bytes();
++        let id = g.id;
++        self.stop(Some(id), store);
++        Some(m)
++    }
++
++    fn new_id(&mut self, id: u32) -> Result<(), Error> {
++        if id <= self.last {
++            return Err(Error::Form);
++        }
++        self.last = id;
++        Ok(())
++    }
++
++    fn stop(&mut self, id: Option<u32>, store: &mut impl Store) {
++        let named = |i: u32| id.is_none_or(|id| id == i);
++        if self.coming.iter().any(|c| named(c.id) && c.text.is_none()) {
++            store.discard();
++        }
++        self.coming.retain(|c| !named(c.id));
++        if self.going.iter().any(|g| named(g.id) && g.text.is_none()) {
++            store.close();
++        }
++        self.going.retain(|g| !named(g.id));
++    }
++
++    /// `ia`: a text (no name) or a file.
++    fn give(&mut self, id: u32, name: Option<&str>, store: &mut impl Store, out: &mut Vec<Vec<u8>>) {
++        if self.going.iter().any(|g| g.text.is_some() == name.is_none()) {
++            return no(id, "altceva e pe drum spre pagina", out);
++        }
++        let (text, size, limit) = match name {
++            None => {
++                let t = store.clipboard();
++                let n = t.len() as u64;
++                (Some(t), n, MAX_TEXT)
++            }
++            Some(name) if !good_name(name) => return no(id, "nume nepermis", out),
++            Some(name) => match store.open(name) {
++                Some(n) => (None, n, MAX_FILE),
++                None => return no(id, "nu exista", out),
++            },
++        };
++        if size > u64::from(limit) {
++            if text.is_none() {
++                store.close();
++            }
++            return no(id, "prea mare", out);
++        }
++        out.push(format!("INC {id} {size}").into_bytes());
++        self.going.push(Out { id, text, size: size as u32, at: 0, until: 0, sum: SUM });
++    }
++
++    /// `pune`: a text (no name) or a file.
++    fn take(&mut self, id: u32, size: u32, name: Option<&str>, store: &mut impl Store, out: &mut Vec<Vec<u8>>) {
++        if self.coming.iter().any(|c| c.text.is_some() == name.is_none()) {
++            return no(id, "altceva e pe drum spre OS", out);
++        }
++        if name.is_some_and(|n| !good_name(n)) {
++            return no(id, "nume nepermis", out);
++        }
++        if size > if name.is_some() { MAX_FILE } else { MAX_TEXT } {
++            return no(id, "prea mare", out);
++        }
++        if name.is_some() && !store.create(size) {
++            return no(id, "nu e loc pe disc", out);
++        }
++        let text = name.is_none().then(|| Vec::with_capacity(size as usize));
++        self.coming.push(In { id, text, name: name.unwrap_or("").into(), size, at: 0, sum: SUM });
++        out.push(format!("PRI {id} 0").into_bytes());
++    }
++
++    fn piece(&mut self, id: u32, at: u32, bytes: &[u8], store: &mut impl Store, out: &mut Vec<Vec<u8>>) {
++        let Some(c) = self.coming.iter_mut().find(|c| c.id == id) else { return };
++        let why = if at != c.at || bytes.len() > (c.size - c.at) as usize {
++            "bucata nu e la locul ei"
++        } else {
++            let done = match &mut c.text {
++                Some(t) => {
++                    t.extend_from_slice(bytes);
++                    true
++                }
++                None => store.write(bytes),
++            };
++            if done {
++                c.at += bytes.len() as u32;
++                c.sum = sum(c.sum, bytes);
++                out.push(format!("PRI {id} {}", c.at).into_bytes());
++                return;
++            }
++            "nu am putut scrie fisierul"
++        };
++        self.stop(Some(id), store);
++        no(id, why, out);
++    }
++
++    fn whole(&mut self, id: u32, sum: u64, store: &mut impl Store, out: &mut Vec<Vec<u8>>) {
++        let Some(i) = self.coming.iter().position(|c| c.id == id) else { return };
++        let c = &mut self.coming[i];
++        if c.at != c.size || c.sum != sum {
++            self.stop(Some(id), store);
++            return no(id, "nu a ajuns intreg", out);
++        }
++        if let Some(bytes) = c.text.take() {
++            self.coming.remove(i);
++            return match String::from_utf8(bytes).ok().filter(|t| good_text(t)) {
++                Some(t) => {
++                    store.set_clipboard(t);
++                    out.push(format!("GTA {id}").into_bytes());
++                }
++                None => no(id, "nu e text", out),
++            };
++        }
++        match free_name(&c.name, store).filter(|n| store.keep(n)) {
++            Some(name) => {
++                self.coming.remove(i);
++                out.push(format!("GTA {id} {name}").into_bytes());
++            }
++            None => {
++                self.stop(Some(id), store);
++                no(id, "nu am putut pune fisierul in dosar", out);
++            }
++        }
++    }
++}
++
++/// The name, or `name (2).ext`, `name (3).ext`… when it is taken.
++fn free_name(name: &str, store: &mut impl Store) -> Option<String> {
++    if !store.exists(name) {
++        return Some(name.into());
++    }
++    let (stem, ext) = name.split_at(name.rfind('.').filter(|&i| i > 0 && name.len() - i <= 16).unwrap_or(name.len()));
++    (2..1000).find_map(|n| {
++        let mark = format!(" ({n})");
++        let mut stem = stem;
++        while stem.len() + mark.len() + ext.len() > MAX_NAME {
++            stem = &stem[..stem.char_indices().next_back()?.0];
++        }
++        let new = format!("{stem}{mark}{ext}");
++        (good_name(&new) && !store.exists(&new)).then_some(new)
++    })
++}
++
++/// RFC 4648 section 4, with its padding; nothing else is accepted.
++fn from_base64(s: &str) -> Option<Vec<u8>> {
++    let s = s.as_bytes();
++    if s.is_empty() || s.len() % 4 != 0 {
++        return None;
++    }
++    let pad = s.iter().rev().take_while(|&&b| b == b'=').count();
++    if pad > 2 {
++        return None;
++    }
++    let mut out = vec![0; s.len() / 4 * 3];
++    for (four, three) in s.chunks_exact(4).zip(out.chunks_exact_mut(3)) {
++        let mut v = 0u32;
++        for &b in four {
++            v = v << 6
++                | u32::from(match b {
++                    b'A'..=b'Z' => b - b'A',
++                    b'a'..=b'z' => b - b'a' + 26,
++                    b'0'..=b'9' => b - b'0' + 52,
++                    b'+' => 62,
++                    b'/' => 63,
++                    b'=' => 0,
++                    _ => return None,
++                });
++        }
++        three.copy_from_slice(&v.to_be_bytes()[1..]);
++    }
++    // `=` only at the end, and the bits it cuts are zero.
++    if s[..s.len() - pad].contains(&b'=') || out[out.len() - pad..].iter().any(|&b| b != 0) {
++        return None;
++    }
++    out.truncate(out.len() - pad);
++    Some(out)
++}
+diff --git a/telecomanda/schimb/tests/schimb.rs b/telecomanda/schimb/tests/schimb.rs
+new file mode 100644
+index 0000000..5e2110c
+--- /dev/null
++++ b/telecomanda/schimb/tests/schimb.rs
+@@ -0,0 +1,316 @@
++use cyber_telecomanda_schimb::*;
++use std::collections::BTreeMap;
++
++/// A folder and a clipboard in memory, as the OS would give them. It also watches what is asked of it.
++#[derive(Default)]
++struct Os {
++    clip: String,
++    files: BTreeMap<String, Vec<u8>>,
++    part: Option<(u32, Vec<u8>)>,
++    open: Option<Vec<u8>>,
++    full: bool,
++    broken: bool,
++}
++impl Store for Os {
++    fn clipboard(&mut self) -> String {
++        self.clip.clone()
++    }
++    fn set_clipboard(&mut self, text: String) {
++        self.clip = text;
++    }
++    fn list(&mut self) -> Vec<(String, u64)> {
++        self.files.iter().map(|(n, b)| (n.clone(), b.len() as u64)).collect()
++    }
++    fn exists(&mut self, name: &str) -> bool {
++        assert!(good_name(name), "{name:?}");
++        self.files.contains_key(name)
++    }
++    fn open(&mut self, name: &str) -> Option<u64> {
++        assert!(good_name(name) && self.open.is_none(), "{name:?}");
++        self.open = Some(self.files.get(name)?.clone());
++        self.open.as_ref().map(|b| b.len() as u64)
++    }
++    fn read(&mut self, at: u32, buf: &mut [u8]) -> bool {
++        buf.copy_from_slice(&self.open.as_ref().unwrap()[at as usize..][..buf.len()]);
++        !self.broken
++    }
++    fn close(&mut self) {
++        assert!(self.open.take().is_some());
++    }
++    fn create(&mut self, size: u32) -> bool {
++        assert!(self.part.is_none() && size <= MAX_FILE);
++        if !self.full {
++            self.part = Some((size, vec![]));
++        }
++        !self.full
++    }
++    fn write(&mut self, bytes: &[u8]) -> bool {
++        let p = self.part.as_mut().unwrap();
++        p.1.extend_from_slice(bytes);
++        assert!(p.1.len() <= p.0 as usize);
++        !self.broken
++    }
++    fn keep(&mut self, name: &str) -> bool {
++        let (size, bytes) = self.part.take().unwrap();
++        assert!(good_name(name) && bytes.len() == size as usize);
++        assert!(self.files.insert(name.into(), bytes).is_none(), "scris peste {name:?}");
++        true
++    }
++    fn discard(&mut self) {
++        assert!(self.part.take().is_some());
++    }
++}
++
++fn base64(b: &[u8]) -> String {
++    const A: &[u8; 64] = b"ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789+/";
++    b.chunks(3)
++        .flat_map(|c| {
++            let v = (u32::from(c[0]) << 16) | (u32::from(*c.get(1).unwrap_or(&0)) << 8) | u32::from(*c.get(2).unwrap_or(&0));
++            (0..4).map(move |i| if i > c.len() { '=' } else { A[(v >> (18 - 6 * i)) as usize & 63] as char })
++        })
++        .collect()
++}
++fn run(x: &mut Exchange, os: &mut Os, line: &str) -> Vec<String> {
++    let mut out = vec![];
++    x.row(line, os, &mut out).unwrap_or_else(|e| panic!("{line}: {e:?}"));
++    out.into_iter().map(|m| String::from_utf8(m).unwrap()).collect()
++}
++/// Sends `bytes` as the page does; the last answer.
++fn put(x: &mut Exchange, os: &mut Os, id: u32, name: Option<&str>, bytes: &[u8]) -> String {
++    let what = name.map_or(format!("text {}", bytes.len()), |n| format!("fisier {} {n}", bytes.len()));
++    run(x, os, &format!("pune {id} {what}"));
++    for (i, p) in bytes.chunks(PIECE_IN).enumerate() {
++        run(x, os, &format!("b {id} {} {}", i * PIECE_IN, base64(p)));
++    }
++    run(x, os, &format!("capat {id} {:016x}", sum(SUM, bytes))).pop().unwrap_or_default()
++}
++/// Takes a text or a file as the page does.
++fn get(x: &mut Exchange, os: &mut Os, id: u32, what: &str) -> Vec<u8> {
++    let head = run(x, os, &format!("ia {id} {what}")).pop().unwrap();
++    let size: usize = head.strip_prefix(&format!("INC {id} ")).unwrap_or_else(|| panic!("{head}")).parse().unwrap();
++    let mut all = vec![];
++    loop {
++        let Some(m) = x.next(os) else {
++            assert!(!x.ready());
++            run(x, os, &format!("pana {id} {}", all.len() + 10_000));
++            continue;
++        };
++        if let Some(b) = m.strip_prefix(b"BUC ") {
++            assert_eq!((&b[..4], &b[4..8]), (&id.to_le_bytes()[..], &(all.len() as u32).to_le_bytes()[..]));
++            all.extend_from_slice(&b[8..]);
++        } else {
++            assert_eq!(String::from_utf8(m).unwrap(), format!("SUM {id} {:016x}", sum(SUM, &all)));
++            assert_eq!(all.len(), size);
++            return all;
++        }
++    }
++}
++
++#[test]
++fn the_examples_in_the_document() {
++    let (mut x, mut os) = (Exchange::new(), Os::default());
++    assert_eq!(run(&mut x, &mut os, "pune 1 fisier 5 notă.txt"), ["PRI 1 0"]);
++    assert_eq!(run(&mut x, &mut os, "b 1 0 c2FsdXQ="), ["PRI 1 5"]);
++    assert_eq!(run(&mut x, &mut os, "capat 1 bb1c3a0d8ee1950e"), ["GTA 1 notă.txt"]);
++    assert_eq!(os.files["notă.txt"], b"salut");
++    assert_eq!(run(&mut x, &mut os, "lista"), ["LIS 5 notă.txt\n"]);
++    assert_eq!(run(&mut x, &mut os, "ia 2 fisier notă.txt"), ["INC 2 5"]);
++    assert!(x.next(&mut os).is_none());
++    assert_eq!(run(&mut x, &mut os, "pana 2 5"), [""; 0]);
++    assert_eq!(x.next(&mut os).unwrap(), b"BUC \x02\0\0\0\0\0\0\0salut");
++    assert_eq!(x.next(&mut os).unwrap(), b"SUM 2 bb1c3a0d8ee1950e");
++    assert!(!x.ready() && os.open.is_none());
++}
++
++#[test]
++fn text_and_files_come_and_go_whole() {
++    let (mut x, mut os) = (Exchange::new(), Os::default());
++    let mut id = 0;
++    let mut next = || {
++        id += 1;
++        id
++    };
++    for size in [0, 1, 2, 3, 2999, 3000, 3001, 4080, 4081, 1_000_003] {
++        let bytes: Vec<u8> = (0..size).map(|i: usize| (i * i / 7 + i / 251) as u8).collect();
++        let name = format!("fișier {size}.bin");
++        assert_eq!(put(&mut x, &mut os, next(), Some(&name), &bytes), format!("GTA {} {name}", x.last()));
++        assert_eq!(os.files[&name], bytes);
++        assert!(get(&mut x, &mut os, next(), &format!("fisier {name}")) == bytes);
++        assert!(os.part.is_none() && os.open.is_none());
++    }
++    for text in ["", "a", "un rând\nalt rând\tși 🚀 ăâîșț", &"țară\n".repeat(30_000)] {
++        assert_eq!(put(&mut x, &mut os, next(), None, text.as_bytes()), format!("GTA {}", x.last()));
++        assert_eq!(os.clip, text);
++        assert_eq!(get(&mut x, &mut os, next(), "text"), text.as_bytes());
++    }
++}
++
++#[test]
++fn nothing_is_written_over_another_file() {
++    let (mut x, mut os) = (Exchange::new(), Os::default());
++    let long = format!("{}.tar", "ț".repeat(58));
++    let mut id = 0;
++    for (name, want) in [("a.txt", "a.txt"), ("a.txt", "a (2).txt"), ("a.txt", "a (3).txt"), ("fara", "fara"), ("fara", "fara (2)"), (&long, &long)] {
++        id += 1;
++        assert_eq!(put(&mut x, &mut os, id, Some(name), name.as_bytes()), format!("GTA {id} {want}"));
++    }
++    let last = put(&mut x, &mut os, id + 1, Some(&long), b"doi");
++    assert!(last.ends_with("ț (2).tar") && os.files.len() == 7 && os.files.keys().all(|n| good_name(n)));
++}
++
++#[test]
++fn only_plain_names() {
++    let (mut x, mut os) = (Exchange::new(), Os::default());
++    let long = "a".repeat(121);
++    for (i, name) in ["", ".", "..", "../a", "a/b", "a\\b", "c:a", ".ascuns", " a", "a ", "a.", "a\tb", "a\0", "a\u{7f}", "a*", "a?", "a|b", "<a>", "\"", &long].iter().enumerate() {
++        let id = 2 * i as u32;
++        assert!(!good_name(name), "{name:?}");
++        assert_eq!(run(&mut x, &mut os, &format!("pune {} fisier 3 {name}", id + 1)), [format!("NUA {} nume nepermis", id + 1)]);
++        assert_eq!(run(&mut x, &mut os, &format!("ia {} fisier {name}", id + 2)), [format!("NUA {} nume nepermis", id + 2)]);
++    }
++    for name in ["a", "Raport final (2).odt", "ăâîșț 🚀.txt", "a..b", "a - b_c,d;e=f'g&h", &long[1..]] {
++        assert!(good_name(name), "{name:?}");
++    }
++}
++
++#[test]
++fn what_goes_wrong_leaves_nothing_behind() {
++    let (mut x, mut os) = (Exchange::new(), Os::default());
++    os.files.insert("a".into(), vec![7; 9000]);
++    run(&mut x, &mut os, "pune 1 fisier 6 b");
++    assert_eq!(run(&mut x, &mut os, "pune 2 fisier 6 c"), ["NUA 2 altceva e pe drum spre OS"]);
++    run(&mut x, &mut os, "b 1 0 AAAA");
++    assert_eq!(run(&mut x, &mut os, "capat 1 0000000000000000"), ["NUA 1 nu a ajuns intreg"]);
++    assert!(os.part.is_none());
++    // Pieces of something that ended are passed over.
++    assert_eq!(run(&mut x, &mut os, "b 1 3 AAAA"), [""; 0]);
++    run(&mut x, &mut os, "pune 3 fisier 6 b");
++    assert_eq!(run(&mut x, &mut os, "b 3 3 AAAA"), ["NUA 3 bucata nu e la locul ei"]);
++    run(&mut x, &mut os, "pune 4 fisier 2 b");
++    assert_eq!(run(&mut x, &mut os, "b 4 0 AAAA"), ["NUA 4 bucata nu e la locul ei"]);
++    run(&mut x, &mut os, "pune 5 fisier 3 b");
++    run(&mut x, &mut os, "b 5 0 AAAA");
++    assert_eq!(run(&mut x, &mut os, "capat 5 0000000000000000"), ["NUA 5 nu a ajuns intreg"]);
++    run(&mut x, &mut os, "pune 6 fisier 3 b");
++    run(&mut x, &mut os, "lasa 6");
++    assert!(os.part.is_none());
++    os.full = true;
++    assert_eq!(run(&mut x, &mut os, "pune 7 fisier 3 b"), ["NUA 7 nu e loc pe disc"]);
++    os.full = false;
++    assert_eq!(run(&mut x, &mut os, &format!("pune 8 fisier {} b", MAX_FILE + 1)), ["NUA 8 prea mare"]);
++    assert_eq!(run(&mut x, &mut os, &format!("pune 9 text {}", MAX_TEXT + 1)), ["NUA 9 prea mare"]);
++    assert_eq!(run(&mut x, &mut os, "ia 10 fisier nu"), ["NUA 10 nu exista"]);
++    // Not text, or with characters no clipboard should have.
++    os.clip = "vechi".into();
++    for (i, b) in [&b"\xff\xfe"[..], b"a\x1b[0m", b"a\0"].iter().enumerate() {
++        let id = 11 + i as u32;
++        assert_eq!(put(&mut x, &mut os, id, None, b), format!("NUA {id} nu e text"));
++    }
++    assert_eq!(os.clip, "vechi");
++    // The disk gives up on the way.
++    run(&mut x, &mut os, "pune 20 fisier 3 b");
++    run(&mut x, &mut os, "ia 21 fisier a");
++    assert_eq!(run(&mut x, &mut os, "ia 22 fisier a"), ["NUA 22 altceva e pe drum spre pagina"]);
++    // A text does not wait behind a file, in either direction.
++    os.clip = "vechi".into();
++    assert_eq!(get(&mut x, &mut os, 23, "text"), b"vechi");
++    assert_eq!(put(&mut x, &mut os, 24, None, b"nou"), "GTA 24");
++    assert!(os.part.is_some() && os.open.is_some());
++    run(&mut x, &mut os, "pana 21 9000");
++    os.broken = true;
++    assert_eq!(run(&mut x, &mut os, "b 20 0 AAAA"), ["NUA 20 nu am putut scrie fisierul"]);
++    assert_eq!(x.next(&mut os).unwrap(), b"NUA 21 nu am putut citi fisierul");
++    os.broken = false;
++    // The control ends with both on their way.
++    run(&mut x, &mut os, "pune 30 fisier 3 b");
++    run(&mut x, &mut os, "ia 31 fisier a");
++    run(&mut x, &mut os, "pune 32 text 3");
++    run(&mut x, &mut os, "ia 33 text");
++    x.release(&mut os);
++    assert!(os.part.is_none() && os.open.is_none() && !x.ready() && os.files.len() == 1);
++}
++
++#[test]
++fn a_bad_row_changes_nothing() {
++    let (mut x, mut os) = (Exchange::new(), Os::default());
++    run(&mut x, &mut os, "pune 5 fisier 3 b");
++    let big = format!("b 5 0 {}", base64(&[0; 3001]));
++    for (line, why) in [
++        ("", Error::Kind), ("m 1", Error::Kind), ("lista 1", Error::Kind), ("ia", Error::Form), ("ia 6", Error::Form), ("ia 6 dosar", Error::Form),
++        ("ia 6 text a", Error::Form), ("ia 6 fisier", Error::Form), ("ia 5 text", Error::Form), ("ia +6 text", Error::Form), ("ia -1 text", Error::Form),
++        ("pune 6 text", Error::Form), ("pune 6 text 3 a", Error::Form), ("pune 6 fisier 3", Error::Form), ("pune 6 fisier a b", Error::Form),
++        ("pana 5", Error::Form), ("pana 5 1 2", Error::Form), ("b 5 0", Error::Form), ("b 5 0 ", Error::Form), ("b 5 0 AAA", Error::Form),
++        ("b 5 0 A===", Error::Form), ("b 5 0 AA=A", Error::Form), ("b 5 0 AB==", Error::Form), ("b 5 0 AA A", Error::Form), ("b 5 0 AAA-", Error::Form), (&big, Error::Form),
++        ("capat 5", Error::Form), ("capat 5 00", Error::Form), ("capat 5 +000000000000000", Error::Form), ("capat 5 000000000000000A", Error::Form), ("lasa", Error::Form), ("lasa 5 5", Error::Form),
++    ] {
++        let mut out = vec![];
++        assert_eq!(x.row(line, &mut os, &mut out), Err(why), "{line}");
++        assert!(out.is_empty() && x.last() == 5, "{line}");
++    }
++    run(&mut x, &mut os, "b 5 0 AAAA");
++    assert_eq!(run(&mut x, &mut os, &format!("capat 5 {:016x}", sum(SUM, &[0; 3]))), ["GTA 5 b"]);
++}
++
++/// C8: a million rows, good ones with characters changed, cut or added. The checks are in `Os`: no other name than a plain
++/// one, never over a file, one file begun at a time and each of them kept or discarded.
++#[test]
++fn a_million_broken_rows() {
++    let good = ["lista", "ia 1 text", "ia 1 fisier a", "pana 1 9000", "pune 1 text 3", "pune 1 fisier 3 a.b", "pune 1 fisier 0 ../a", "b 1 0 AAAA", "capat 1 d94972186a5a6f1c", "lasa 1"];
++    let mut s = 0x9E37_79B9_7F4A_7C15u64;
++    let mut below = move |n: usize| {
++        s ^= s << 13;
++        s ^= s >> 7;
++        s ^= s << 17;
++        (s >> 16) as usize % n
++    };
++    let (mut x, mut os) = (Exchange::new(), Os::default());
++    let (mut done, mut kept, mut sent) = (0, 0, 0);
++    let end = format!("{:016x}", sum(SUM, &[0; 3]));
++    let (mut up, mut down) = (0, 0);
++    for n in 0..1_000_000u32 {
++        if n % 1000 == 0 {
++            x.release(&mut os);
++            assert!(os.part.is_none() && os.open.is_none());
++            kept += os.files.len().saturating_sub(1);
++            (x, os) = (Exchange::new(), Os::default());
++            os.files.insert("a".into(), vec![1; 9000]);
++        }
++        let mut f: Vec<String> = good[below(good.len())].split(' ').map(String::from).collect();
++        if f.len() > 1 && below(8) > 0 {
++            // The number that is due: a new one to begin, else the one of what is going on in that direction.
++            let id = match f[0].as_str() {
++                "ia" | "pune" => x.last() + 1,
++                "pana" => down,
++                _ => up,
++            };
++            f[1] = id.to_string();
++        }
++        if f[0] == "capat" {
++            f[2] = end.clone();
++        }
++        let mut line: Vec<char> = f.join(" ").chars().collect();
++        for _ in 0..below(5) / 2 {
++            let at = below(line.len().max(1)).min(line.len());
++            match below(3) {
++                0 if at < line.len() => line[at] = [' ', '0', '9', '/', '.', 'Z', 'ț', '\0'][below(8)],
++                1 if at < line.len() => { line.remove(at); }
++                _ => line.insert(at, [' ', '1', 'A', '\\', '='][below(5)]),
++            }
++        }
++        let before = x.last();
++        let mut out = vec![];
++        done += usize::from(x.row(&line.iter().collect::<String>(), &mut os, &mut out).is_ok());
++        if x.last() != before {
++            let (new, what) = (x.last(), if f[0] == "ia" { &mut down } else { &mut up });
++            // Begun, not refused.
++            if out.first().is_some_and(|m| !m.starts_with(b"NUA")) {
++                *what = new;
++            }
++        }
++        for _ in 0..below(3) {
++            sent += usize::from(x.next(&mut os).is_some());
++        }
++    }
++    println!("randuri facute {done}, fisiere pastrate {kept}, bucati trimise {sent}");
++    assert!(done > 300_000 && kept > 1000 && sent > 30_000);
++}
+diff --git a/tests/scenarios.txt b/tests/scenarios.txt
+index 99e7ca4..629bfb6 100644
+--- a/tests/scenarios.txt
++++ b/tests/scenarios.txt
+@@ -42,6 +42,7 @@ remote    | test-remote      | success | test: remote: criptarea OK;;test: remot
+ telecomanda | test-telecomanda | success | test: telecomanda: stare si reporneste (refuzat fara control sau cu placa ocupata) OK;;test: telecomanda: parola ascunde ecranul, fereastra parolei OK;;test: telecomanda: placile si cheile separate OK;;telecomanda: lipseste cheia;;test: telecomanda: astept clientul;;telecomanda: pornit pe 10.0.2.15:2324;;telecomanda: cheie gresita de la 10.0.2.2;;telecomanda: pauza 3 s;;refuzat: pauza dupa 3 chei gresite;;telecomanda: sesiune deschisa pentru 10.0.2.2;;telecomanda: primul cadru: ecranul;;telecomanda: verificare ceruta: cadrul;;test: telecomanda: am scris 5 randuri pe ecran;;telecomanda: verificare ceruta: cadrul;;telecomanda: control cerut: parola unica afisata pe ecran;;telecomanda: ecranul ascuns cat parola e pe ecran;;telecomanda: parola de control gresita (1 din 3);;telecomanda: CONTROL PORNIT;;(CONTROL: tastatura si mouse de la distanta);;telecomanda: fisier primit: /disk/primite/proba-telefon.bin (30026 octeti, SHA-256 verificat);;telecomanda: fisier trimis: /disk/primite/proba-telefon.bin;;test: telecomanda: tastele si mouse-ul au ajuns;;test: telecomanda: placa ocupata;;telecomanda: control oprit: ruleaza o comanda pe placa video;;telecomanda: control cerut, refuzat: ruleaza o comanda pe placa video;;test: telecomanda: placa libera;;telecomanda: verificare ceruta: cadrul;;telecomanda: sesiune inchisa;;clientul a spus gata;;telecomanda: oprit;;test: telecomanda: gata;;TEST READY | | disk=telecomanda.img -nic user,model=e1000e,hostfwd=tcp:127.0.0.1:12324-:2324
+ telecomanda-cec3 | test-telecomanda-cec3 | success | telecomanda: pornit pe 10.0.2.15:2324;;telecomanda: sesiune deschisa pentru 10.0.2.2;;telecomanda: primul cadru: ecranul;;telecomanda: verificare ceruta: cadrul;;clientul a spus gata;;telecomanda: sesiune deschisa pentru 10.0.2.2;;telecomanda: primul cadru CEC3: ecranul;;telecomanda: ecranul ascuns cat parola e pe ecran;;telecomanda: CONTROL PORNIT;;clientul a spus gata;;telecomanda: primul cadru CEC3: ecranul;;30 s fara niciun rand de la client;;telecomanda: oprit;;test: telecomanda-cec3: 3 sesiuni;;TEST READY | | timeout=360 disk=telecomanda-cec3.img -nic user,model=e1000e,hostfwd=tcp:127.0.0.1:12324-:2324
+ telecomanda-intrari | test-telecomanda-intrari | success | telecomanda: pornit pe 10.0.2.15:2324;;test: telecomanda-intrari: ferestrele;;telecomanda: CONTROL PORNIT;;test: telecomanda-intrari: clicul a cazut pe pixelul cerut;;test: telecomanda-intrari: tastele au ajuns ca de la tastatura OS-ului;;test: telecomanda-intrari: textul inaintea clicului, fiecare la fereastra lui;;test: telecomanda-intrari: fereastra trasa e unde a fost lasata;;test: telecomanda-intrari: `sus` a ridicat butonul;;test: telecomanda-intrari: vedere: nimic nu a ramas apasat;;telecomanda: CONTROL PORNIT;;test: telecomanda-intrari: legatura rupta: nimic nu a ramas apasat;;test: telecomanda-intrari: gata;;TEST READY | | timeout=360 disk=telecomanda-intrari.img -nic user,model=e1000e,hostfwd=tcp:127.0.0.1:12324-:2324
++telecomanda-schimb | test-telecomanda-schimb | success | telecomanda: pornit pe 10.0.2.15:2324;;telecomanda: CONTROL PORNIT;;test: telecomanda-schimb: textul paginii e in memoria de copiere;;telecomanda: fisier primit: /disk/primite/;;(600000 octeti);;telecomanda: fisier primit: /disk/primite/;;telecomanda: fisierul inceput a fost sters;;test: telecomanda-schimb: in dosar: ;;telecomanda: CONTROL PORNIT;;telecomanda: fisierul inceput a fost sters;;test: telecomanda-schimb: in dosar: ;;test: telecomanda-schimb: gata;;TEST READY | | timeout=420 disk=telecomanda-schimb.img -nic user,model=e1000e,hostfwd=tcp:127.0.0.1:12324-:2324
+ telecomanda-reporneste | test-telecomanda-reporneste | reset | telecomanda: pornit pe 10.0.2.15:2324;;telecomanda: CONTROL PORNIT;;telecomanda: repornire ceruta de la distanta, cu control;;telecomanda: clientul a primit raspunsul;;repornesc | | disk=telecomanda-reporneste.img -nic user,model=e1000e,hostfwd=tcp:127.0.0.1:12324-:2324
+ telecomanda-releu | test-telecomanda-releu | success | test: telecomanda: releu: adresa, raspunsul si pauzele OK;;telecomanda: releu: lipseste adresa;;telecomanda: releu porneste (configurat din /disk/telecomanda.releu;;telecomanda: releu: TLS refuzat: certificat refuzat: NameMismatch; refac in 5 s (incercarea 1);;telecomanda: releu: oprit;;test: releu: numele gresit refuzat, oprit in mijlocul pauzei;;telecomanda: releu: pornit singur (telecomanda.releu);;telecomanda: releu: 409 (alt OS tine locul); refac in 5 s (incercarea 1);;telecomanda: releu: legat (DNS ;;telecomanda: releu: cazut (;;telecomanda: releu: PERECHE dupa;;telecomanda: cheie gresita de la releu (1 la rand, 1 in total);;telecomanda: releu: sesiune incheiata; sun din nou in 5 s;;telecomanda: releu: PERECHE dupa;;telecomanda: sesiune deschisa pentru releu;;refuzat: o sesiune merge deja;;telecomanda: verificare ceruta: cadrul;;telecomanda: sesiune inchisa (releu);;clientul a spus gata;;telecomanda: releu: cazut (fara pong 3 s);;telecomanda: releu: legat (DNS ;;telefoane: 2, refaceri: 4;;test: releu: gata;;TEST READY | | timeout=180 disk=telecomanda-releu.img -nic user,model=e1000e,hostfwd=tcp:127.0.0.1:12324-:2324
+ punte | test-punte | success | test: punte: nu porneste fara adresa, fara cheie sau cu o cheie scurta;;test: punte: placa: LIPSESTE fara placa;;punte: pornita de la consola (cheia din /disk/punte.cheie);;punte: 409 (alt OS tine locul); refac in 5 s (incercarea 1);;punte: cheie gresita (dovada releului nu se potriveste), 1 la rand;;punte: cheie gresita (releul nu primeste dovada noastra), 2 la rand;;punte: legata (DNS ;;desktop: puntea Claude pe bara: legata;;punte: coada-opreste · - · gata;;punte: lista-porneste · sha256 ;;REFUZAT: refuzat: lipseste cheia lui Adrian;;auto: lista pornita prin punte;;auto: dupa lista: OS-ul ramane pornit (ramai);;test: punte: lista pornita prin punte a rulat;;test: punte: actualizeaza (C-206 p. 4): candidat refuzat, fara cheia de repornire refuzat, cu ea pornit si oprit curat OK;;PUNTE: captura;;placa lucreaza;;test: punte: cat lucreaza placa, scrierea e refuzata;;prea multe cereri;;punte: legatura a cazut (cerere prea mare);;punte: legata (DNS ;;punte: legatura a cazut (fara pong 3 s);;punte: 3 chei gresite la rand: ma opresc;;punte: oprita;;punte: pornita singura la pornire;;test: punte: pornita singura la pornire, fara comanda;;test: punte: gata;;TEST READY | tests/screens/punte.png@PUNTE: captura | timeout=360 disk=punte.img -nic user,model=e1000e
+diff --git a/tools/after-telecomanda-schimb.sh b/tools/after-telecomanda-schimb.sh
+new file mode 100755
+index 0000000..ba3a5a0
+--- /dev/null
++++ b/tools/after-telecomanda-schimb.sh
+@@ -0,0 +1,9 @@
++#!/usr/bin/env bash
++# After the scenario `telecomanda-schimb`: the page's side saw every check pass and the key never reached the serial log.
++ROOT="$(cd "$(dirname "$0")/.." && pwd)"
++log="$ROOT/build/telecomanda-schimb.log"
++grep -E '^(OK|ESUAT|CLIENT)' "$log" 2>/dev/null | sed 's/^/[telecomanda-schimb] /'
++grep -q "CLIENT: TOATE VERIFICARILE AU TRECUT" "$log" || { echo "[telecomanda-schimb] ESUAT: clientul nu a vazut tot ce trebuia"; tail -5 "$log"; exit 1; }
++if grep -qF -- "$(cat "$ROOT/build/telecomanda-schimb.cheie")" "$ROOT/build/serial-telecomanda-schimb.log"; then
++    echo "[telecomanda-schimb] ESUAT: cheia apare pe portul serial"; exit 1
++fi
+diff --git a/tools/before-telecomanda-schimb.sh b/tools/before-telecomanda-schimb.sh
+new file mode 100755
+index 0000000..0b35ac0
+--- /dev/null
++++ b/tools/before-telecomanda-schimb.sh
+@@ -0,0 +1,10 @@
++#!/usr/bin/env bash
++# Started by tools/test.sh before the scenario `telecomanda-schimb` (C-211, T4): a fresh random key on the test disk (never in
++# the repository), then the page's side (tools/telecomanda-schimb-test.py).
++# asteapta: 20
++set -euo pipefail
++ROOT="$(cd "$(dirname "$0")/.." && pwd)"
++key="$ROOT/build/telecomanda-schimb.cheie"
++python3 -c "import secrets; print(secrets.token_urlsafe(32))" > "$key"
++MTOOLS_SKIP_CHECK=1 mcopy -o -i "$DISK_IMG@@1M" "$key" ::/telecomanda.cheie
++exec python3 "$ROOT/tools/telecomanda-schimb-test.py" "$key" "$ROOT/build/telecomanda-schimb.log" "$ROOT/build/serial-telecomanda-schimb.log.live"
+diff --git a/tools/telecomanda-cec3-test.py b/tools/telecomanda-cec3-test.py
+index 62805a5..d07f94e 100644
+--- a/tools/telecomanda-cec3-test.py
++++ b/tools/telecomanda-cec3-test.py
+@@ -20,7 +20,7 @@ tc = importlib.util.module_from_spec(spec)
+ spec.loader.exec_module(tc)
+ 
+ WHOLE, MORE = 1, 2
+-SAL = b"SAL 1 cec3 mouse,taste,text"
++SAL = b"SAL 1 cec3 mouse,taste,text,copiere,fisiere"
+ 
+ 
+ class New(tc.Screen):
+diff --git a/tools/telecomanda-schimb-test.py b/tools/telecomanda-schimb-test.py
+new file mode 100644
+index 0000000..39a3a55
+--- /dev/null
++++ b/tools/telecomanda-schimb-test.py
+@@ -0,0 +1,200 @@
++#!/usr/bin/env python3
++"""The page's side of the scenario `telecomanda-schimb` (C-211, T4): copied text and files both ways (hub
++`telecomanda/PROTOCOL.md` §10), through QEMU's port forward (127.0.0.1:12324 -> guest 2324). Written from the protocol,
++apart from the OS's side; the OS's part of the test is `test_telecomanda_schimb` in kernel/src/main.rs.
++  telecomanda-schimb-test.py <key file> <log file> <serial log>
++"""
++import base64
++import hashlib
++import importlib.util
++import os
++import random
++import struct
++import sys
++import time
++
++sys.dont_write_bytecode = True
++HERE = os.path.dirname(os.path.abspath(__file__))
++spec = importlib.util.spec_from_file_location("telecomanda_cec3", os.path.join(HERE, "telecomanda-cec3-test.py"))
++c3 = importlib.util.module_from_spec(spec)
++spec.loader.exec_module(c3)
++tc = c3.tc
++try:
++    # The same cipher from a library, when there is one: a file through the plain Python one takes minutes.
++    from cryptography.hazmat.primitives.ciphers.aead import ChaCha20Poly1305
++    tc.rc.aead_seal = lambda key, nonce, aad, plain: ChaCha20Poly1305(key).encrypt(nonce, bytes(plain), aad)
++    tc.rc.aead_open = lambda key, nonce, aad, data: ChaCha20Poly1305(key).decrypt(nonce, bytes(data), aad)
++except ImportError:
++    pass
++
++NAME = "notițe ăîșț.bin"
++TEXT = "Din pagină: ăîșțâ\n\tal doilea rând"
++FROM_OS = "Din OS: ăîșțâ\nrândul 2"
++
++
++def fnv(data):
++    s = 0xCBF29CE484222325
++    for b in data:
++        s = (s ^ b) * 0x100000001B3 & 0xFFFFFFFFFFFFFFFF
++    return s
++
++
++def main():
++    key_file, log_file, serial = sys.argv[1:4]
++    with open(key_file, "rb") as f:
++        key = f.read().strip()
++    log = open(log_file, "w", buffering=1)
++    bad = []
++
++    def check(ok, what):
++        log.write(("OK      " if ok else "ESUAT   ") + what + "\n")
++        if not ok:
++            bad.append(what)
++
++    def said(mark, count=1, wait=60):
++        """What follows `mark` on the serial log, the `count`-th time it is there."""
++        end = time.time() + wait
++        while time.time() < end:
++            with open(serial, errors="replace") as f:
++                found = [row.split(mark, 1)[1].strip() for row in f if mark in row and row.endswith("\n")]
++            if len(found) >= count:
++                return found[count - 1]
++            time.sleep(0.2)
++        check(False, f"pe portul serial lipseste: {mark} ({count})")
++        return ""
++
++    ch = tc.connect("127.0.0.1", 12324, key, 90)
++    check(tc.read_msg(ch).startswith(b"TXT OK"), "salutul OS-ului")
++    scr = c3.New()
++    seen = {"CEC3": 0, "COP ": 0}
++
++    def send(row):
++        ch.sendall(row.encode() + b"\n")
++
++    def take(*want, wait=30.0):
++        """The next message that starts with one of `want`; frames go to the copy and are confirmed. None = none came."""
++        end = time.time() + wait
++        while time.time() < end:
++            try:
++                m = tc.read_msg(ch, max(0.05, min(1.0, end - time.time())))
++            except tc.socket.timeout:
++                continue
++            kind = m[:4].decode("latin1")
++            if kind in seen:
++                seen[kind] += 1
++            if kind == "CEC3":
++                scr.apply(m)
++                send(f"primit {scr.number}")
++            if m.startswith(tuple(w.encode() for w in want)):
++                return m
++        return None
++
++    def says(m):
++        return "nimic" if m is None else m.decode()
++
++    def put(n, what, data, upto=None, total=None):
++        """`pune` and the pieces, at most 16 not confirmed. `upto` = stops there, without `capat`."""
++        send(f"pune {n} {what}")
++        sure, at, end = -1, 0, len(data) if upto is None else upto
++        while sure < end:
++            while at < end and at - max(sure, 0) < 16 * 3000:
++                piece = data[at:min(at + 3000, end)]
++                send(f"b {n} {at} {base64.b64encode(piece).decode()}")
++                at += len(piece)
++            m = take(f"PRI {n} ", f"NUA {n} ")
++            if m is None or m[:3] == b"NUA":
++                return says(m)
++            sure = int(m.split()[2])
++        if upto is not None:
++            return "la jumatate"
++        send(f"capat {n} {fnv(data) if total is None else total:016x}")
++        return says(take(f"GTA {n}", f"NUA {n} "))
++
++    def get(n, what):
++        """`ia`: (the bytes, or why not)."""
++        send(f"ia {n} {what}")
++        m = take(f"INC {n} ", f"NUA {n} ")
++        if m is None or m[:3] == b"NUA":
++            return says(m)
++        size, data = int(m.split()[2]), b""
++        while True:
++            send(f"pana {n} {min(size, len(data) + 65536)}")
++            room = min(size, len(data) + 65536)
++            while len(data) < room:
++                m = take("BUC ", f"NUA {n} ")
++                if m is None or m[:3] == b"NUA":
++                    return says(m)
++                number, at = struct.unpack_from("<II", m, 4)
++                if (number, at) != (n, len(data)) or len(m) > 12 + 4080 or at + len(m) - 12 > room:
++                    return f"bucata gresita: {number} {at} {len(m)}"
++                data += m[12:]
++            if len(data) == size:
++                m = take("SUM ")
++                return data if says(m) == f"SUM {n} {fnv(data):016x}" else says(m)
++
++    def control(time_):
++        send("control")
++        code = said("test: telecomanda: parola de test ", time_)[:8]
++        send("parola " + code)
++        check(take("MOD control") is not None, f"controlul, a {time_}-a oara")
++
++    send("salut 1 cec3")
++    check(take("SAL ") == c3.SAL, "raspunsul la salut")
++    for row in ("lista", "ia 1 text", "pune 1 text 3"):
++        send(row)
++        check(says(take("TXT ")).startswith("TXT CONTROL REFUZAT"), f"fara control: `{row}` refuzat")
++    control(1)
++
++    # The folder: the file begun before the "power cut" is gone, the one that looks like a secret is not told or given.
++    send("lista")
++    check(take("LIS ") == b"LIS ", "dosarul: nici fisierul inceput, nici cel cu nume de cheie")
++    check(get(1, "fisier parola-veche.txt") == "NUA 1 nu exista", "un nume care arata a cheie nu pleaca")
++    # Copied text.
++    check(put(2, f"text {len(TEXT.encode())}", TEXT.encode()) == "GTA 2", "un text pus in memoria de copiere")
++    said("textul paginii e in memoria de copiere")
++    check(seen["COP "] == 0, "niciun `COP ` pentru textul paginii")
++    check(take("COP ", wait=20) == b"COP ", "`COP ` cand copiaza OS-ul")
++    check(get(3, "text") == FROM_OS.encode(), "textul copiat in OS, la pagina")
++    check(put(4, "text 65537", b"") == "NUA 4 memoria de copiere a OS-ului tine cel mult 64 KiB", "un text peste 64 KiB: refuzat inainte sa plece")
++    # Files.
++    data = random.Random(4).randbytes(600_000)
++    frames, t0 = seen["CEC3"], time.time()
++    m = put(5, f"fisier {len(data)} {NAME}", data)
++    check(m == "GTA 5 " + NAME, f"un fisier de 600 000 de octeti: {m}")
++    check(seen["CEC3"] > frames, f"cat vine fisierul ecranul merge mai departe ({seen['CEC3'] - frames} cadre in {time.time() - t0:.1f} s)")
++    m = put(6, f"fisier 5 {NAME}", b"salut")
++    second = "notițe ăîșț (2).bin"
++    check(m == "GTA 6 " + second, f"acelasi nume: pus alaturi ({m})")
++    send("lista")
++    m = take("LIS ")
++    check(m is not None and sorted(m[4:].decode().splitlines()) == sorted([f"600000 {NAME}", f"5 {second}"]), "dosarul: cele doua, cu marimile lor")
++    frames, t0 = seen["CEC3"], time.time()
++    back = get(7, "fisier " + NAME)
++    same = isinstance(back, bytes) and hashlib.sha256(back).digest() == hashlib.sha256(data).digest()
++    check(same, "luat inapoi: aceeasi suma SHA-256" if same else f"luat inapoi: {back[:80]!r}")
++    check(seen["CEC3"] > frames, f"cat pleaca fisierul ecranul merge mai departe ({seen['CEC3'] - frames} cadre in {time.time() - t0:.1f} s)")
++    check(get(8, "fisier " + second) == b"salut", "al doilea are continutul lui")
++    # What must be refused.
++    m = put(9, "fisier 5 stricat.txt", b"salut", total=1)
++    check(m == "NUA 9 nu a ajuns intreg", f"o suma gresita: {m}")
++    for n, name in ((10, "telefon.cheie"), (11, "../boot/x"), (12, ".ascuns")):
++        m = put(n, f"fisier 5 {name}", b"salut")
++        check(m.startswith(f"NUA {n} num"), f"`{name}`: {m}")
++    send("pune 12 fisier 5 x.txt")
++    check(says(take("TXT ")) == "TXT REFUZAT: rand gresit", "un numar care nu creste")
++    # Half a file, then back to view only; and the same with the link broken.
++    check(put(13, f"fisier {len(data)} jumatate.bin", data, upto=400_000) == "la jumatate", "un fisier la jumatate, apoi `vedere`")
++    send("vedere")
++    check(take("MOD vedere") is not None, "`vedere`")
++    want = f"notițe ăîșț (2).bin | {NAME} | parola-veche.txt"
++    m = said("telecomanda-schimb: in dosar: ", 1)
++    check(m == want, f"dupa `vedere` nu ramane nimic inceput: {m}")
++    control(2)
++    check(put(14, f"fisier {len(data)} jumatate.bin", data, upto=400_000) == "la jumatate", "un fisier la jumatate, apoi legatura rupta")
++    ch.close()
++    m = said("telecomanda-schimb: in dosar: ", 2)
++    check(m == want, f"dupa ruperea legaturii nu ramane nimic inceput: {m}")
++    log.write("CLIENT: TOATE VERIFICARILE AU TRECUT\n" if not bad else f"CLIENT: {len(bad)} VERIFICARI ESUATE\n")
++
++
++main()

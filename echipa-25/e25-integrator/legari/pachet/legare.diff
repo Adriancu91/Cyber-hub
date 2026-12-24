@@ -1,0 +1,1538 @@
+diff --git a/kernel/Cargo.lock b/kernel/Cargo.lock
+index 5bddbaa..731f810 100644
+--- a/kernel/Cargo.lock
++++ b/kernel/Cargo.lock
+@@ -41,6 +41,7 @@ dependencies = [
+  "gpu-sim",
+  "limine",
+  "nvidia-ga104",
++ "pachet_kronos",
+ ]
+ 
+ [[package]]
+@@ -137,3 +138,7 @@ dependencies = [
+ name = "nvidia-rm570"
+ version = "0.1.0"
+ source = "git+https://github.com/Adriancu91/cyber-gpu?rev=253b531#253b5318772744aafe253f6ee61307e12cb7458e"
++
++[[package]]
++name = "pachet_kronos"
++version = "0.1.0"
+diff --git a/kernel/Cargo.toml b/kernel/Cargo.toml
+index f1474e7..83680a8 100644
+--- a/kernel/Cargo.toml
++++ b/kernel/Cargo.toml
+@@ -30,6 +30,9 @@ nvidia-ga104 = { git = "https://github.com/Adriancu91/cyber-gpu", rev = "253b531
+ gpu-compute = { git = "https://github.com/Adriancu91/cyber-gpu", rev = "253b531" }
+ # SIMULATION only (`gpu identifica --sim` in test builds); never compiled into the kernel people boot.
+ gpu-sim = { git = "https://github.com/Adriancu91/cyber-gpu", rev = "253b531", optional = true }
++# Echipa 25 (step 3): Kronos's training package without Python (hub echipa-25/e25-pachete/pachet_kronos, copied by
++# legari/pachet/aduce.sh): the window draws, KFE1, SHA256SUMS, the recipe's JSON.
++pachet_kronos = { path = "../pachet_kronos" }
+ 
+ [features]
+ # P6-40 (C-52): the TEST STICK for the I6 window with Adrian: `gpu i6 --scrie` may write to the card (Bus Master, GSP
+diff --git a/kernel/src/shell/antrenare_pachet_refa.rs b/kernel/src/shell/antrenare_pachet_refa.rs
+new file mode 100644
+index 0000000..646b1e4
+--- /dev/null
++++ b/kernel/src/shell/antrenare_pachet_refa.rs
+@@ -0,0 +1,149 @@
++//! Pasul 3 al Echipei 25 (hub `echipa-25/e25-integrator/legari/pachet/`): `antrenare pachet-refa <dosar> <harta.json>` —
++//! checks a Kronos package without Python: the window list is drawn again HERE, from `reteta.json` and the map of the
++//! sources, with `pachet_kronos` (hub `echipa-25/e25-pachete/pachet_kronos/`, the same draws as Kronos's
++//! `unelte/pachet_os.py`), and compared byte for byte with the package's `ferestre.bin`. Read only, on the processor.
++//! 1. `SHA256SUMS` (`pachet_kronos::verifica_sume`): `FORMAT.md`, `ferestre.bin`, `reteta.json` listed and equal; the
++//!    other files it lists (`start_f32.kgr`) are named, not read: `antrenare pachet` checks them;
++//! 2. `FORMAT.md` = the tool's fixed text, with `\r\n` (made on Windows) or `\n` (on Linux);
++//! 3. the map: its SHA-256 = the recipe's `date.harta.sha256` when the recipe has it; `verificari.toate_ok`;
++//! 4. `ferestre.bin` parsed (KFE1), its head = the recipe's, every window inside the sequence; then drawn again and
++//!    compared; the recipe's own `sha256` of `FORMAT.md` and `ferestre.bin` checked too.
++//! The verdict is `PACHET REFACUT` or `REFUZAT: <why>`. Next to `antrenare pachet`, which reads the windows with
++//! Cyber-GPU's parser and the start's keys, and stays as it is.
++
++use alloc::format;
++use alloc::string::String;
++use alloc::vec::Vec;
++
++use pachet_kronos::json::{self, Json};
++use pachet_kronos::{Ferestre, Parametri, Randuri, reteta, sha256};
++
++const USAGE: &str = "folosire: antrenare pachet-refa <dosar> <harta.json>   (trage din nou ferestrele pachetului Kronos din reteta si harta, fara Python, si le compara octet cu octet; doar citire, pe procesor)";
++
++pub fn command(args: &[&str]) -> Vec<String> {
++    match args {
++        [d, h] if d.starts_with('/') && h.starts_with('/') => {
++            let mut out = Vec::new();
++            match check(d, h, &mut out) {
++                Ok(()) => out.push(format!("antrenare pachet-refa: {}: PACHET REFACUT", d)),
++                Err(e) => out.push(format!("antrenare pachet-refa: {}: REFUZAT: {}", d, e)),
++            }
++            out
++        }
++        _ => alloc::vec![String::from(USAGE)],
++    }
++}
++
++fn read(path: &str) -> Result<Vec<u8>, String> {
++    crate::fs::read_all(path).map_err(|e| format!("nu pot citi {}: {}", path, e.message()))
++}
++
++fn text(name: &str, b: &[u8]) -> Result<Json, String> {
++    let t = core::str::from_utf8(b).map_err(|_| format!("{} nu e text UTF-8", name))?;
++    json::citeste(t).map_err(|e| format!("{}: {}", name, e))
++}
++
++/// `a.b.c` of a JSON object.
++fn at<'a>(j: &'a Json, path: &[&str]) -> Option<&'a Json> {
++    path.iter().try_fold(j, |j, k| j.cheie(k))
++}
++
++/// A whole number of the recipe; Python may have written it as `16.0`.
++fn whole(j: &Json, path: &[&str]) -> Result<i64, String> {
++    match at(j, path) {
++        Some(Json::Real(x)) if x.is_finite() && *x == (*x as i64) as f64 => Ok(*x as i64),
++        Some(v) => v.ca_i64().ok_or_else(|| format!("reteta.json: {} nu e un intreg", path.join("."))),
++        None => Err(format!("reteta.json: lipseste {}", path.join("."))),
++    }
++}
++
++fn check(d: &str, map_path: &str, out: &mut Vec<String>) -> Result<(), String> {
++    // 1. The sums.
++    let (format_md, windows, recipe) = (read(&format!("{}/FORMAT.md", d))?, read(&format!("{}/ferestre.bin", d))?, read(&format!("{}/reteta.json", d))?);
++    let sums = read(&format!("{}/SHA256SUMS", d))?;
++    let files: [(&str, &[u8]); 3] = [("FORMAT.md", &format_md), ("ferestre.bin", &windows), ("reteta.json", &recipe)];
++    let others = pachet_kronos::verifica_sume(&sums, &files)?;
++    let others = if others.is_empty() { String::new() } else { format!("; necitite aici: {}", others.join(", ")) };
++    out.push(format!("antrenare pachet-refa: sumele SHA-256: FORMAT.md, ferestre.bin, reteta.json la fel ca in SHA256SUMS{}", others));
++    // 2. The fixed text.
++    let lines = if format_md == pachet_kronos::format_md(Randuri::Windows) {
++        "\\r\\n, facut pe Windows"
++    } else if format_md == pachet_kronos::format_md(Randuri::Linux) {
++        "\\n, facut pe Linux"
++    } else {
++        return Err(String::from("FORMAT.md nu e textul uneltei pachet_os"));
++    };
++    out.push(format!("antrenare pachet-refa: FORMAT.md = textul uneltei ({})", lines));
++    // 3. The map.
++    let r = text("reteta.json", &recipe)?;
++    let map_bytes = read(map_path)?;
++    let map_sum = sha256::sha256_hex(&map_bytes);
++    match at(&r, &["date", "harta", "sha256"]).and_then(Json::ca_text) {
++        Some(want) if want != map_sum => return Err(format!("harta are alta suma SHA-256 decat in reteta ({}…, reteta {}…)", &map_sum[..12], &want[..want.len().min(12)])),
++        Some(_) => out.push(format!("antrenare pachet-refa: harta: suma SHA-256 = cea din reteta ({}…)", &map_sum[..12])),
++        None => out.push(format!("antrenare pachet-refa: harta: reteta nu are suma hartii (pachet fara sume de date); harta data are {}…", &map_sum[..12])),
++    }
++    let map = text(map_path, &map_bytes)?;
++    let mix = match at(&r, &["amestec", "text"]) {
++        Some(Json::Text(t)) => Some(t.as_str()),
++        Some(Json::Nul) | None => None,
++        Some(_) => return Err(String::from("reteta.json: amestec.text nu e text")),
++    };
++    let draw = reteta::tragere_din_harta(&map, mix).map_err(|e| format!("harta: {}", e))?;
++    let total = whole(&map, &["simboluri_total"]).map_err(|_| String::from("harta: simboluri_total"))? as u64;
++    // 4. The windows: the same numbers as `pachet_os` takes (`argumente`, `setari_model`, `ferestre.pasi`).
++    let u32_of = |path: &[&str]| -> Result<u32, String> {
++        u32::try_from(whole(&r, path)?).map_err(|_| format!("reteta.json: {} nu incape pe 32 de biti", path.join(".")))
++    };
++    let seed = whole(&r, &["argumente", "samanta"])?;
++    let p = Parametri {
++        samanta: u64::try_from(seed).map_err(|_| String::from("reteta.json: samanta negativa"))?,
++        pasi: u64::try_from(whole(&r, &["ferestre", "pasi"])?).map_err(|_| String::from("reteta.json: ferestre.pasi"))?,
++        adunare: u32_of(&["argumente", "adunare"])?,
++        lot: u32_of(&["argumente", "lot"])?,
++        context: u32_of(&["setari_model", "context"])?,
++        k: u32_of(&["setari_model", "k_bucata"])?,
++    };
++    let read_back = Ferestre::citeste(&windows).map_err(|e| format!("ferestre.bin: {}", e))?;
++    pachet_kronos::verifica_ferestre(&read_back, Some(&p), Some(total)).map_err(|e| format!("ferestre.bin: {}", e))?;
++    out.push(format!(
++        "antrenare pachet-refa: ferestre.bin: {} pasi x adunare {} x lot {}, context {} + K {}, {} ferestre, toate in sirul de {} simboluri",
++        p.pasi,
++        p.adunare,
++        p.lot,
++        p.context,
++        p.k,
++        read_back.inceputuri.len(),
++        total
++    ));
++    let again = pachet_kronos::ferestre(&p, &draw)?;
++    if again.inceputuri != read_back.inceputuri || again.grupe != read_back.grupe {
++        let i = (0..again.inceputuri.len()).find(|&i| again.inceputuri.get(i) != read_back.inceputuri.get(i) || again.grupe.get(i) != read_back.grupe.get(i)).unwrap_or(0);
++        return Err(format!(
++            "ferestrele trase aici nu sunt ale pachetului: prima diferita e fereastra {} (aici {} grupa {}, in pachet {} grupa {})",
++            i,
++            again.inceputuri.get(i).copied().unwrap_or(-1),
++            again.grupe.get(i).copied().unwrap_or(0),
++            read_back.inceputuri.get(i).copied().unwrap_or(-1),
++            read_back.grupe.get(i).copied().unwrap_or(0)
++        ));
++    }
++    if again.scrie()? != windows {
++        return Err(String::from("ferestrele sunt aceleasi, dar ferestre.bin nu e scris octet cu octet ca de unealta"));
++    }
++    for (name, b) in [("FORMAT.md", &format_md), ("ferestre.bin", &windows)] {
++        if let Some(want) = at(&r, &["sha256", name]).and_then(Json::ca_text) {
++            if want != sha256::sha256_hex(b) {
++                return Err(format!("reteta.json: sha256.{} nu e suma fisierului", name));
++            }
++        }
++    }
++    let kind = if mix.is_some() { "pe grupe (amestecul retetei)" } else { "uniform" };
++    out.push(format!(
++        "antrenare pachet-refa: ferestre.bin tras din nou aici, {}, samanta {}: identic octet cu octet ({} octeti)",
++        kind,
++        seed,
++        windows.len()
++    ));
++    Ok(())
++}
+diff --git a/kernel/src/shell/mod.rs b/kernel/src/shell/mod.rs
+index d6840e2..8dbd594 100644
+--- a/kernel/src/shell/mod.rs
++++ b/kernel/src/shell/mod.rs
+@@ -17,6 +17,7 @@ pub mod antrenare_ferestre; // P6-519: the windows of the patch phase
+ pub mod antrenare_kronos;
+ pub mod antrenare_kronos_date;
+ pub mod antrenare_pachet;
++pub mod antrenare_pachet_refa; // Echipa 25, pasul 3: the windows drawn again without Python (pachet_kronos)
+ pub mod antrenare_pe_stick;
+ pub mod antrenare_date_w2;
+ pub mod antrenare_copiaza_date;
+@@ -347,11 +348,13 @@ fn dispatch(line: &str) -> bool {
+             ["kronos-sim", rest @ ..] => antrenare_kronos::command(rest).iter().for_each(|r| out!("{}\n", r)),
+             // P6-381 (C-183 O1 pasul 2a): checks a Kronos start package (sums, recipe, windows, start keys; CPU, read only).
+             ["pachet", rest @ ..] => antrenare_pachet::command(rest).iter().for_each(|r| out!("{}\n", r)),
++            // Echipa 25 (pasul 3): the same package, its windows drawn again here from the recipe and the map, byte for byte.
++            ["pachet-refa", rest @ ..] => antrenare_pachet_refa::command(rest).iter().for_each(|r| out!("{}\n", r)),
+             // P6-383 (C-183 O1 pasul 2b): the W2 data checked against the recipe's `date` sums.
+             ["date-w2", rest @ ..] => antrenare_date_w2::command(rest).iter().for_each(|r| out!("{}\n", r)),
+             // P6-384 (C-183 O1 pasul 3): package + W2 data + the small Kronos run on the real windows, SIMULARE only.
+             ["kronos-date", rest @ ..] => antrenare_kronos_date::command(rest).iter().for_each(|r| out!("{}\n", r)),
+-            _ => out!("folosire: antrenare proba [dosar] [--salveaza <cale>] (pasul de aur al lui Kronos, pe procesor; implicit {} sau {}) | antrenare control <cale> | antrenare date [dosar] [--tokenizer <cale>] [--felie <inceput> <numar>] (datele lui Kronos pe bucati) | antrenare copiaza-date [sursa] (datele lui Kronos de pe stick pe discul propriu, /disk/antrenare/date) | antrenare copiaza-pachet [nume | sursa] (pachetul de pornire Kronos de pe stick, /usb/antrenare/pachet sau /usb/antrenare/pachete/<nume>, pe /disk/antrenare/pachet) | antrenare model-513 [<punct.ck>] [--referinta] (modelul ultimului punct #513 ca KGR1 F32, pentru run kronos --examen) | antrenare model-pe-stick [<pas>...] (modelele #513 de pe disc pe stick, in /usb/kgr-din-os) | antrenare mini [dosar] [--pasi N] [--lot B T] [--samanta s] [--lr x] [--salveaza <cale>] [--din <cale>] (o antrenare mica pe datele lui Kronos, pe procesor) | antrenare reteta <reteta.json> [--ferestre <cale>] | antrenare reteta --proba (reteta pachetului Kronos) | antrenare pachet <dosar> (verifica pachetul de pornire Kronos) | antrenare ferestre-bucati <dosar> [--trecere <pas>] | antrenare ferestre-bucati --proba (ferestrele fazei pe bucati) | antrenare date-w2 <reteta.json> <radacina> (verifica datele W2 cu sumele retetei) | antrenare kronos-date <pachet> <radacina> (pachetul + datele + rularea in mic, SIMULARE)\n", antrenare::DIRS[0], antrenare::DIRS[1]),
++            _ => out!("folosire: antrenare proba [dosar] [--salveaza <cale>] (pasul de aur al lui Kronos, pe procesor; implicit {} sau {}) | antrenare control <cale> | antrenare date [dosar] [--tokenizer <cale>] [--felie <inceput> <numar>] (datele lui Kronos pe bucati) | antrenare copiaza-date [sursa] (datele lui Kronos de pe stick pe discul propriu, /disk/antrenare/date) | antrenare copiaza-pachet [nume | sursa] (pachetul de pornire Kronos de pe stick, /usb/antrenare/pachet sau /usb/antrenare/pachete/<nume>, pe /disk/antrenare/pachet) | antrenare model-513 [<punct.ck>] [--referinta] (modelul ultimului punct #513 ca KGR1 F32, pentru run kronos --examen) | antrenare model-pe-stick [<pas>...] (modelele #513 de pe disc pe stick, in /usb/kgr-din-os) | antrenare mini [dosar] [--pasi N] [--lot B T] [--samanta s] [--lr x] [--salveaza <cale>] [--din <cale>] (o antrenare mica pe datele lui Kronos, pe procesor) | antrenare reteta <reteta.json> [--ferestre <cale>] | antrenare reteta --proba (reteta pachetului Kronos) | antrenare pachet <dosar> (verifica pachetul de pornire Kronos) | antrenare pachet-refa <dosar> <harta.json> (ferestrele pachetului trase din nou, fara Python) | antrenare ferestre-bucati <dosar> [--trecere <pas>] | antrenare ferestre-bucati --proba (ferestrele fazei pe bucati) | antrenare date-w2 <reteta.json> <radacina> (verifica datele W2 cu sumele retetei) | antrenare kronos-date <pachet> <radacina> (pachetul + datele + rularea in mic, SIMULARE)\n", antrenare::DIRS[0], antrenare::DIRS[1]),
+         },
+         "discuri" => {
+             // P6-100 (C-148 point 5): the computer's own disks as seen at start-up (reads only).
+diff --git a/pachet_kronos/README.md b/pachet_kronos/README.md
+new file mode 100644
+index 0000000..10008b0
+--- /dev/null
++++ b/pachet_kronos/README.md
+@@ -0,0 +1,8 @@
++# pachet_kronos
++
++**Ce face:** pachetul de antrenare al lui Kronos fără Python: tragerea ferestrelor (aceleași trageri ca `unelte/pachet_os.py`), `ferestre.bin` (KFE1 v1), `FORMAT.md`, `SHA256SUMS`, JSON-ul rețetei; și restul lanțului de date (tokenizerul W2, bucățile, bz2, XML, wikitext...).
++**De unde:** scris de sesiunea `e25-pachete` a Echipei 25, în hub `echipa-25/e25-pachete/pachet_kronos/` (formatul: `FORMAT.md` de acolo). Aici e doar `Cargo.toml` + `src/` fără `src/bin/`, adus de `echipa-25/e25-integrator/legari/pachet/aduce.sh` cu suma verificată; **testele și datele lor de aur rămân în hub** (câțiva MB).
++**De ce depinde:** de nimic (`no_std + alloc`).
++**Cine îl folosește:** `antrenare pachet-refa <dosar> <harta.json>` (`kernel/src/shell/antrenare_pachet_refa.rs`).
++**Cum se testează:** în hub, `cd echipa-25/e25-pachete/pachet_kronos && cargo test --release`; în OS, scenariul `antrenare-pachet-refa`.
++**Nu se schimbă aici:** o schimbare se face în hub și se aduce din nou cu `aduce.sh`.
+diff --git a/tests/disk/pachet-refa/harta-alta.json b/tests/disk/pachet-refa/harta-alta.json
+new file mode 100644
+index 0000000..e8c4551
+--- /dev/null
++++ b/tests/disk/pachet-refa/harta-alta.json
+@@ -0,0 +1,74 @@
++{
++ "simboluri_total": 5000,
++ "grupe": {
++  "en": {
++   "intervale": [
++    [
++     0,
++     1500
++    ]
++   ],
++   "parte_reala": 0.3
++  },
++  "wiki": {
++   "intervale": [
++    [
++     1500,
++     2500
++    ]
++   ],
++   "parte_reala": 0.2
++  },
++  "web": {
++   "intervale": [
++    [
++     2500,
++     2510
++    ]
++   ],
++   "parte_reala": 0.0
++  },
++  "carti": {
++   "intervale": [
++    [
++     2510,
++     2530
++    ],
++    [
++     2530,
++     2900
++    ]
++   ],
++   "parte_reala": 0.1
++  },
++  "ro_alt": {
++   "intervale": [],
++   "parte_reala": 0.0
++  },
++  "cod": {
++   "intervale": [
++    [
++     2900,
++     2905
++    ],
++    [
++     2905,
++     3999
++    ]
++   ],
++   "parte_reala": 0.3
++  },
++  "numere": {
++   "intervale": [
++    [
++     4000,
++     5000
++    ]
++   ],
++   "parte_reala": 0.1
++  }
++ },
++ "verificari": {
++  "toate_ok": true
++ }
++}
+diff --git a/tests/disk/pachet-refa/harta-amestec.json b/tests/disk/pachet-refa/harta-amestec.json
+new file mode 100644
+index 0000000..364444f
+--- /dev/null
++++ b/tests/disk/pachet-refa/harta-amestec.json
+@@ -0,0 +1,74 @@
++{
++ "simboluri_total": 5000,
++ "grupe": {
++  "en": {
++   "intervale": [
++    [
++     0,
++     1500
++    ]
++   ],
++   "parte_reala": 0.3
++  },
++  "wiki": {
++   "intervale": [
++    [
++     1500,
++     2500
++    ]
++   ],
++   "parte_reala": 0.2
++  },
++  "web": {
++   "intervale": [
++    [
++     2500,
++     2510
++    ]
++   ],
++   "parte_reala": 0.0
++  },
++  "carti": {
++   "intervale": [
++    [
++     2510,
++     2530
++    ],
++    [
++     2530,
++     2900
++    ]
++   ],
++   "parte_reala": 0.1
++  },
++  "ro_alt": {
++   "intervale": [],
++   "parte_reala": 0.0
++  },
++  "cod": {
++   "intervale": [
++    [
++     2900,
++     2905
++    ],
++    [
++     2905,
++     4000
++    ]
++   ],
++   "parte_reala": 0.3
++  },
++  "numere": {
++   "intervale": [
++    [
++     4000,
++     5000
++    ]
++   ],
++   "parte_reala": 0.1
++  }
++ },
++ "verificari": {
++  "toate_ok": true
++ }
++}
+diff --git a/tests/disk/pachet-refa/harta-uniform.json b/tests/disk/pachet-refa/harta-uniform.json
+new file mode 100644
+index 0000000..364444f
+--- /dev/null
++++ b/tests/disk/pachet-refa/harta-uniform.json
+@@ -0,0 +1,74 @@
++{
++ "simboluri_total": 5000,
++ "grupe": {
++  "en": {
++   "intervale": [
++    [
++     0,
++     1500
++    ]
++   ],
++   "parte_reala": 0.3
++  },
++  "wiki": {
++   "intervale": [
++    [
++     1500,
++     2500
++    ]
++   ],
++   "parte_reala": 0.2
++  },
++  "web": {
++   "intervale": [
++    [
++     2500,
++     2510
++    ]
++   ],
++   "parte_reala": 0.0
++  },
++  "carti": {
++   "intervale": [
++    [
++     2510,
++     2530
++    ],
++    [
++     2530,
++     2900
++    ]
++   ],
++   "parte_reala": 0.1
++  },
++  "ro_alt": {
++   "intervale": [],
++   "parte_reala": 0.0
++  },
++  "cod": {
++   "intervale": [
++    [
++     2900,
++     2905
++    ],
++    [
++     2905,
++     4000
++    ]
++   ],
++   "parte_reala": 0.3
++  },
++  "numere": {
++   "intervale": [
++    [
++     4000,
++     5000
++    ]
++   ],
++   "parte_reala": 0.1
++  }
++ },
++ "verificari": {
++  "toate_ok": true
++ }
++}
+diff --git a/tests/disk/pachet-refa/pachete/alta-samanta/FORMAT.md b/tests/disk/pachet-refa/pachete/alta-samanta/FORMAT.md
+new file mode 100644
+index 0000000..b4d245c
+--- /dev/null
++++ b/tests/disk/pachet-refa/pachete/alta-samanta/FORMAT.md
+@@ -0,0 +1,24 @@
++# `ferestre.bin` (KFE1, versiunea 1)
++
++Scris de `unelte/pachet_os.py` (S165). Totul little-endian.
++
++| loc | ce | tip |
++|---|---|---|
++| 0 | `KFE1` | 4 octeți |
++| 4 | versiunea (1) | uint32 |
++| 8 | pași | uint64 |
++| 16 | adunare (loturi pe pas) | uint32 |
++| 20 | lot (ferestre pe lot) | uint32 |
++| 24 | context | uint32 |
++| 28 | K (faza pe bucăți) | uint32 |
++| 32 | numărul de grupe G | uint32 |
++| 36 | G nume: fiecare = uint32 lungimea + octeții UTF-8 | text |
++| apoi | N = pași × adunare × lot începuturi (în simboluri, în șirul W2) | int64 × N |
++| apoi | N grupe (indicele în lista de nume; 255 = fără amestec, tragere uniformă) | uint8 × N |
++
++Fereastra i (i = (pas × adunare + lot_din_pas) × lot + j) începe la `inceput[i]` în șirul de simboluri al datelor W2
++(`lucru/bucati/w2_amestec_be12`, citit ca `ModelTrepte._sirul`) și are:
++- **context + K** simboluri cât bucla e în faza pe bucăți (după CEAS: primele `minute_bucati` minute);
++- **context + 1** simboluri după aceea.
++Începuturile NU depind de fază (aceeași tragere în ambele): doar lungimea ferestrei se schimbă, iar trecerea se face după
++ceas, nu la un pas fix. Pașii rulării de referință pe faze sunt în `reteta.json` → `referinta`.
+diff --git a/tests/disk/pachet-refa/pachete/alta-samanta/SHA256SUMS b/tests/disk/pachet-refa/pachete/alta-samanta/SHA256SUMS
+new file mode 100644
+index 0000000..f172585
+--- /dev/null
++++ b/tests/disk/pachet-refa/pachete/alta-samanta/SHA256SUMS
+@@ -0,0 +1,3 @@
++911b897a1da75a5e3ca059c39de41d52a0d64b39fc8e6a47b28775a34374efaa  FORMAT.md
++c932c610215f518452d6d48335b8b500f13989a1f531ba1830407586d4b070df  ferestre.bin
++9d045f437420ea6c91200115e37726fd500280a9103e17f6825cda9bb411a375  reteta.json
+diff --git a/tests/disk/pachet-refa/pachete/alta-samanta/ferestre.bin b/tests/disk/pachet-refa/pachete/alta-samanta/ferestre.bin
+new file mode 100644
+index 0000000000000000000000000000000000000000..e3bd8a92d76d3386e1a4793e81e3980bbb567bc8
+GIT binary patch
+literal 14133
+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
+
+literal 0
+HcmV?d00001
+
+diff --git a/tests/disk/pachet-refa/pachete/alta-samanta/reteta.json b/tests/disk/pachet-refa/pachete/alta-samanta/reteta.json
+new file mode 100644
+index 0000000..57a550a
+--- /dev/null
++++ b/tests/disk/pachet-refa/pachete/alta-samanta/reteta.json
+@@ -0,0 +1,130 @@
++{
++ "ce_este": "S165 (C-183 A0): rețeta unei antrenări laborator_date, ca să pornească în OS exact ca în Windows",
++ "din_rulare": "/tmp/claude-0/sp/lucru/amestec_mic_r1/rulare",
++ "samanta": 1163,
++ "argumente": {
++  "reteta": 1,
++  "minute": 60.0,
++  "k": 4,
++  "minute_bucati": 1.0,
++  "samanta": 1164,
++  "dispozitiv": "cuda",
++  "iesire": "lucru/laborator/amestec_mic_r1",
++  "straturi": 12,
++  "capete": 12,
++  "n_emb": 768,
++  "context": 16,
++  "lot": 3,
++  "adunare": 8,
++  "rata": 0.0006,
++  "incalzire_minute": 3.0,
++  "racire_minute": 15.0,
++  "secunde_intre_randuri": 60.0,
++  "fara_r1": false,
++  "fara_examene": false,
++  "memorie_max_gb": 5.9,
++  "harta": "/tmp/claude-0/sp/lucru/amestec_mic_r1/harta.json",
++  "amestec": "en=0.25, wiki=0.05,carti=0.2,cod=0.3,numere=0.2",
++  "amestec_2": null,
++  "minut_schimb": null,
++  "martori": false,
++  "ferestre_trepte": null,
++  "qk_norm": false
++ },
++ "comanda_windows": "python -X utf8 unelte/laborator_date.py --reteta 1 --minute-bucati 1.0 --iesire lucru/laborator/amestec_mic_r1 --context 16 --lot 3 --harta /tmp/claude-0/sp/lucru/amestec_mic_r1/harta.json --amestec en=0.25, wiki=0.05,carti=0.2,cod=0.3,numere=0.2",
++ "setari_model": {
++  "n_straturi": 12,
++  "n_capete": 12,
++  "n_emb": 768,
++  "context": 16,
++  "lot": 3,
++  "rata_invatare": 0.0006,
++  "dropout": 0.0,
++  "tokenizer": "bpe",
++  "cale_tokenizer": "date/ws/bpe_16384.json",
++  "dispozitiv": "cuda",
++  "samanta": 1163,
++  "adunare_loturi": 8,
++  "abatere_incorporari": 0.02,
++  "incalzire_secunde": 180.0,
++  "racire_secunde": 900.0,
++  "k_bucata": 4,
++  "minute_bucati": 1.0
++ },
++ "optimizator": {
++  "fel": "AdamW",
++  "beta1": 0.9,
++  "beta2": 0.999,
++  "eps": 1e-08,
++  "scaderea_greutatilor": 0.1,
++  "taierea_gradientului": 1.0,
++  "rata_varf": 0.0006,
++  "rata_dupa_ceas": "încălzire liniară în incalzire_secunde, constantă, răcire liniară la 0 în ultimele racire_secunde ale bugetului (ModelTrepte.rata_dupa_ceas)",
++  "pierderea_pe_pas": "media celor `adunare` loturi (pierderea ÷ adunare, gradientele adunate)"
++ },
++ "precizie": "bf16 cu autocast pe placă (dacă torch.cuda.is_bf16_supported()), greutățile și AdamW în float32",
++ "faze": {
++  "buget_secunde": 3600.0,
++  "bucati_secunde": 60.0,
++  "k_bucata": 4,
++  "lungime_fereastra_bucati": 20,
++  "lungime_fereastra_simboluri": 17,
++  "nota": "faza după ceas; începuturile ferestrelor sunt aceleași în ambele faze"
++ },
++ "amestec": {
++  "text": "en=0.25, wiki=0.05,carti=0.2,cod=0.3,numere=0.2",
++  "ponderi": {
++   "en": 0.25,
++   "wiki": 0.05,
++   "web": 0.0,
++   "carti": 0.2,
++   "ro_alt": 0.0,
++   "cod": 0.3,
++   "numere": 0.2
++  }
++ },
++ "la_sfarsit": {
++  "examene": true,
++  "r1": true,
++  "martori": false,
++  "ce": "laborator_trepte.examene (română curat, examen_bpb) + martori_date.masoara_model"
++ },
++ "ferestre": {
++  "fisier": "ferestre.bin",
++  "pasi": 65,
++  "ferestre": 1560,
++  "pe_grupe": {
++   "en": 339,
++   "wiki": 99,
++   "web": 0,
++   "carti": 332,
++   "ro_alt": 0,
++   "cod": 481,
++   "numere": 309
++  },
++  "rezerva_fata_de_cea_mai_lunga": 1.3
++ },
++ "referinta": {
++  "rulari": [
++   {
++    "dosar": "/tmp/claude-0/sp/lucru/amestec_mic_r1/rulare",
++    "samanta": 1163,
++    "pasi": 50,
++    "pasi_bucati": 0,
++    "pasi_simboluri": 50,
++    "secunde_bucla": 1.0,
++    "versiuni": {
++     "torch": "2.14.1+cpu"
++    }
++   }
++  ],
++  "pasi_max": 50,
++  "rezerva": 1.3,
++  "pasi_ceruti": 65
++ },
++ "start": null,
++ "sha256": {
++  "FORMAT.md": "911b897a1da75a5e3ca059c39de41d52a0d64b39fc8e6a47b28775a34374efaa",
++  "ferestre.bin": "c932c610215f518452d6d48335b8b500f13989a1f531ba1830407586d4b070df"
++ }
++}
+\ No newline at end of file
+diff --git a/tests/disk/pachet-refa/pachete/amestec/FORMAT.md b/tests/disk/pachet-refa/pachete/amestec/FORMAT.md
+new file mode 100644
+index 0000000..b4d245c
+--- /dev/null
++++ b/tests/disk/pachet-refa/pachete/amestec/FORMAT.md
+@@ -0,0 +1,24 @@
++# `ferestre.bin` (KFE1, versiunea 1)
++
++Scris de `unelte/pachet_os.py` (S165). Totul little-endian.
++
++| loc | ce | tip |
++|---|---|---|
++| 0 | `KFE1` | 4 octeți |
++| 4 | versiunea (1) | uint32 |
++| 8 | pași | uint64 |
++| 16 | adunare (loturi pe pas) | uint32 |
++| 20 | lot (ferestre pe lot) | uint32 |
++| 24 | context | uint32 |
++| 28 | K (faza pe bucăți) | uint32 |
++| 32 | numărul de grupe G | uint32 |
++| 36 | G nume: fiecare = uint32 lungimea + octeții UTF-8 | text |
++| apoi | N = pași × adunare × lot începuturi (în simboluri, în șirul W2) | int64 × N |
++| apoi | N grupe (indicele în lista de nume; 255 = fără amestec, tragere uniformă) | uint8 × N |
++
++Fereastra i (i = (pas × adunare + lot_din_pas) × lot + j) începe la `inceput[i]` în șirul de simboluri al datelor W2
++(`lucru/bucati/w2_amestec_be12`, citit ca `ModelTrepte._sirul`) și are:
++- **context + K** simboluri cât bucla e în faza pe bucăți (după CEAS: primele `minute_bucati` minute);
++- **context + 1** simboluri după aceea.
++Începuturile NU depind de fază (aceeași tragere în ambele): doar lungimea ferestrei se schimbă, iar trecerea se face după
++ceas, nu la un pas fix. Pașii rulării de referință pe faze sunt în `reteta.json` → `referinta`.
+diff --git a/tests/disk/pachet-refa/pachete/amestec/SHA256SUMS b/tests/disk/pachet-refa/pachete/amestec/SHA256SUMS
+new file mode 100644
+index 0000000..7fa3a7d
+--- /dev/null
++++ b/tests/disk/pachet-refa/pachete/amestec/SHA256SUMS
+@@ -0,0 +1,3 @@
++911b897a1da75a5e3ca059c39de41d52a0d64b39fc8e6a47b28775a34374efaa  FORMAT.md
++c932c610215f518452d6d48335b8b500f13989a1f531ba1830407586d4b070df  ferestre.bin
++720eee912a6f41359c815ad999296854e43472a80bcaa335f66e910587e2247f  reteta.json
+diff --git a/tests/disk/pachet-refa/pachete/amestec/ferestre.bin b/tests/disk/pachet-refa/pachete/amestec/ferestre.bin
+new file mode 100644
+index 0000000000000000000000000000000000000000..e3bd8a92d76d3386e1a4793e81e3980bbb567bc8
+GIT binary patch
+literal 14133
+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
+
+literal 0
+HcmV?d00001
+
+diff --git a/tests/disk/pachet-refa/pachete/amestec/reteta.json b/tests/disk/pachet-refa/pachete/amestec/reteta.json
+new file mode 100644
+index 0000000..213cabb
+--- /dev/null
++++ b/tests/disk/pachet-refa/pachete/amestec/reteta.json
+@@ -0,0 +1,130 @@
++{
++ "ce_este": "S165 (C-183 A0): rețeta unei antrenări laborator_date, ca să pornească în OS exact ca în Windows",
++ "din_rulare": "/tmp/claude-0/sp/lucru/amestec_mic_r1/rulare",
++ "samanta": 1163,
++ "argumente": {
++  "reteta": 1,
++  "minute": 60.0,
++  "k": 4,
++  "minute_bucati": 1.0,
++  "samanta": 1163,
++  "dispozitiv": "cuda",
++  "iesire": "lucru/laborator/amestec_mic_r1",
++  "straturi": 12,
++  "capete": 12,
++  "n_emb": 768,
++  "context": 16,
++  "lot": 3,
++  "adunare": 8,
++  "rata": 0.0006,
++  "incalzire_minute": 3.0,
++  "racire_minute": 15.0,
++  "secunde_intre_randuri": 60.0,
++  "fara_r1": false,
++  "fara_examene": false,
++  "memorie_max_gb": 5.9,
++  "harta": "/tmp/claude-0/sp/lucru/amestec_mic_r1/harta.json",
++  "amestec": "en=0.25, wiki=0.05,carti=0.2,cod=0.3,numere=0.2",
++  "amestec_2": null,
++  "minut_schimb": null,
++  "martori": false,
++  "ferestre_trepte": null,
++  "qk_norm": false
++ },
++ "comanda_windows": "python -X utf8 unelte/laborator_date.py --reteta 1 --minute-bucati 1.0 --iesire lucru/laborator/amestec_mic_r1 --context 16 --lot 3 --harta /tmp/claude-0/sp/lucru/amestec_mic_r1/harta.json --amestec en=0.25, wiki=0.05,carti=0.2,cod=0.3,numere=0.2",
++ "setari_model": {
++  "n_straturi": 12,
++  "n_capete": 12,
++  "n_emb": 768,
++  "context": 16,
++  "lot": 3,
++  "rata_invatare": 0.0006,
++  "dropout": 0.0,
++  "tokenizer": "bpe",
++  "cale_tokenizer": "date/ws/bpe_16384.json",
++  "dispozitiv": "cuda",
++  "samanta": 1163,
++  "adunare_loturi": 8,
++  "abatere_incorporari": 0.02,
++  "incalzire_secunde": 180.0,
++  "racire_secunde": 900.0,
++  "k_bucata": 4,
++  "minute_bucati": 1.0
++ },
++ "optimizator": {
++  "fel": "AdamW",
++  "beta1": 0.9,
++  "beta2": 0.999,
++  "eps": 1e-08,
++  "scaderea_greutatilor": 0.1,
++  "taierea_gradientului": 1.0,
++  "rata_varf": 0.0006,
++  "rata_dupa_ceas": "încălzire liniară în incalzire_secunde, constantă, răcire liniară la 0 în ultimele racire_secunde ale bugetului (ModelTrepte.rata_dupa_ceas)",
++  "pierderea_pe_pas": "media celor `adunare` loturi (pierderea ÷ adunare, gradientele adunate)"
++ },
++ "precizie": "bf16 cu autocast pe placă (dacă torch.cuda.is_bf16_supported()), greutățile și AdamW în float32",
++ "faze": {
++  "buget_secunde": 3600.0,
++  "bucati_secunde": 60.0,
++  "k_bucata": 4,
++  "lungime_fereastra_bucati": 20,
++  "lungime_fereastra_simboluri": 17,
++  "nota": "faza după ceas; începuturile ferestrelor sunt aceleași în ambele faze"
++ },
++ "amestec": {
++  "text": "en=0.25, wiki=0.05,carti=0.2,cod=0.3,numere=0.2",
++  "ponderi": {
++   "en": 0.25,
++   "wiki": 0.05,
++   "web": 0.0,
++   "carti": 0.2,
++   "ro_alt": 0.0,
++   "cod": 0.3,
++   "numere": 0.2
++  }
++ },
++ "la_sfarsit": {
++  "examene": true,
++  "r1": true,
++  "martori": false,
++  "ce": "laborator_trepte.examene (română curat, examen_bpb) + martori_date.masoara_model"
++ },
++ "ferestre": {
++  "fisier": "ferestre.bin",
++  "pasi": 65,
++  "ferestre": 1560,
++  "pe_grupe": {
++   "en": 339,
++   "wiki": 99,
++   "web": 0,
++   "carti": 332,
++   "ro_alt": 0,
++   "cod": 481,
++   "numere": 309
++  },
++  "rezerva_fata_de_cea_mai_lunga": 1.3
++ },
++ "referinta": {
++  "rulari": [
++   {
++    "dosar": "/tmp/claude-0/sp/lucru/amestec_mic_r1/rulare",
++    "samanta": 1163,
++    "pasi": 50,
++    "pasi_bucati": 0,
++    "pasi_simboluri": 50,
++    "secunde_bucla": 1.0,
++    "versiuni": {
++     "torch": "2.14.1+cpu"
++    }
++   }
++  ],
++  "pasi_max": 50,
++  "rezerva": 1.3,
++  "pasi_ceruti": 65
++ },
++ "start": null,
++ "sha256": {
++  "FORMAT.md": "911b897a1da75a5e3ca059c39de41d52a0d64b39fc8e6a47b28775a34374efaa",
++  "ferestre.bin": "c932c610215f518452d6d48335b8b500f13989a1f531ba1830407586d4b070df"
++ }
++}
+\ No newline at end of file
+diff --git a/tests/disk/pachet-refa/pachete/octet/FORMAT.md b/tests/disk/pachet-refa/pachete/octet/FORMAT.md
+new file mode 100644
+index 0000000..b4d245c
+--- /dev/null
++++ b/tests/disk/pachet-refa/pachete/octet/FORMAT.md
+@@ -0,0 +1,24 @@
++# `ferestre.bin` (KFE1, versiunea 1)
++
++Scris de `unelte/pachet_os.py` (S165). Totul little-endian.
++
++| loc | ce | tip |
++|---|---|---|
++| 0 | `KFE1` | 4 octeți |
++| 4 | versiunea (1) | uint32 |
++| 8 | pași | uint64 |
++| 16 | adunare (loturi pe pas) | uint32 |
++| 20 | lot (ferestre pe lot) | uint32 |
++| 24 | context | uint32 |
++| 28 | K (faza pe bucăți) | uint32 |
++| 32 | numărul de grupe G | uint32 |
++| 36 | G nume: fiecare = uint32 lungimea + octeții UTF-8 | text |
++| apoi | N = pași × adunare × lot începuturi (în simboluri, în șirul W2) | int64 × N |
++| apoi | N grupe (indicele în lista de nume; 255 = fără amestec, tragere uniformă) | uint8 × N |
++
++Fereastra i (i = (pas × adunare + lot_din_pas) × lot + j) începe la `inceput[i]` în șirul de simboluri al datelor W2
++(`lucru/bucati/w2_amestec_be12`, citit ca `ModelTrepte._sirul`) și are:
++- **context + K** simboluri cât bucla e în faza pe bucăți (după CEAS: primele `minute_bucati` minute);
++- **context + 1** simboluri după aceea.
++Începuturile NU depind de fază (aceeași tragere în ambele): doar lungimea ferestrei se schimbă, iar trecerea se face după
++ceas, nu la un pas fix. Pașii rulării de referință pe faze sunt în `reteta.json` → `referinta`.
+diff --git a/tests/disk/pachet-refa/pachete/octet/SHA256SUMS b/tests/disk/pachet-refa/pachete/octet/SHA256SUMS
+new file mode 100644
+index 0000000..7fa3a7d
+--- /dev/null
++++ b/tests/disk/pachet-refa/pachete/octet/SHA256SUMS
+@@ -0,0 +1,3 @@
++911b897a1da75a5e3ca059c39de41d52a0d64b39fc8e6a47b28775a34374efaa  FORMAT.md
++c932c610215f518452d6d48335b8b500f13989a1f531ba1830407586d4b070df  ferestre.bin
++720eee912a6f41359c815ad999296854e43472a80bcaa335f66e910587e2247f  reteta.json
+diff --git a/tests/disk/pachet-refa/pachete/octet/ferestre.bin b/tests/disk/pachet-refa/pachete/octet/ferestre.bin
+new file mode 100644
+index 0000000000000000000000000000000000000000..fc0fc25e865b756daaf4acbb45bdd0ff95adfcdf
+GIT binary patch
+literal 14133
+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
+
+literal 0
+HcmV?d00001
+
+diff --git a/tests/disk/pachet-refa/pachete/octet/reteta.json b/tests/disk/pachet-refa/pachete/octet/reteta.json
+new file mode 100644
+index 0000000..213cabb
+--- /dev/null
++++ b/tests/disk/pachet-refa/pachete/octet/reteta.json
+@@ -0,0 +1,130 @@
++{
++ "ce_este": "S165 (C-183 A0): rețeta unei antrenări laborator_date, ca să pornească în OS exact ca în Windows",
++ "din_rulare": "/tmp/claude-0/sp/lucru/amestec_mic_r1/rulare",
++ "samanta": 1163,
++ "argumente": {
++  "reteta": 1,
++  "minute": 60.0,
++  "k": 4,
++  "minute_bucati": 1.0,
++  "samanta": 1163,
++  "dispozitiv": "cuda",
++  "iesire": "lucru/laborator/amestec_mic_r1",
++  "straturi": 12,
++  "capete": 12,
++  "n_emb": 768,
++  "context": 16,
++  "lot": 3,
++  "adunare": 8,
++  "rata": 0.0006,
++  "incalzire_minute": 3.0,
++  "racire_minute": 15.0,
++  "secunde_intre_randuri": 60.0,
++  "fara_r1": false,
++  "fara_examene": false,
++  "memorie_max_gb": 5.9,
++  "harta": "/tmp/claude-0/sp/lucru/amestec_mic_r1/harta.json",
++  "amestec": "en=0.25, wiki=0.05,carti=0.2,cod=0.3,numere=0.2",
++  "amestec_2": null,
++  "minut_schimb": null,
++  "martori": false,
++  "ferestre_trepte": null,
++  "qk_norm": false
++ },
++ "comanda_windows": "python -X utf8 unelte/laborator_date.py --reteta 1 --minute-bucati 1.0 --iesire lucru/laborator/amestec_mic_r1 --context 16 --lot 3 --harta /tmp/claude-0/sp/lucru/amestec_mic_r1/harta.json --amestec en=0.25, wiki=0.05,carti=0.2,cod=0.3,numere=0.2",
++ "setari_model": {
++  "n_straturi": 12,
++  "n_capete": 12,
++  "n_emb": 768,
++  "context": 16,
++  "lot": 3,
++  "rata_invatare": 0.0006,
++  "dropout": 0.0,
++  "tokenizer": "bpe",
++  "cale_tokenizer": "date/ws/bpe_16384.json",
++  "dispozitiv": "cuda",
++  "samanta": 1163,
++  "adunare_loturi": 8,
++  "abatere_incorporari": 0.02,
++  "incalzire_secunde": 180.0,
++  "racire_secunde": 900.0,
++  "k_bucata": 4,
++  "minute_bucati": 1.0
++ },
++ "optimizator": {
++  "fel": "AdamW",
++  "beta1": 0.9,
++  "beta2": 0.999,
++  "eps": 1e-08,
++  "scaderea_greutatilor": 0.1,
++  "taierea_gradientului": 1.0,
++  "rata_varf": 0.0006,
++  "rata_dupa_ceas": "încălzire liniară în incalzire_secunde, constantă, răcire liniară la 0 în ultimele racire_secunde ale bugetului (ModelTrepte.rata_dupa_ceas)",
++  "pierderea_pe_pas": "media celor `adunare` loturi (pierderea ÷ adunare, gradientele adunate)"
++ },
++ "precizie": "bf16 cu autocast pe placă (dacă torch.cuda.is_bf16_supported()), greutățile și AdamW în float32",
++ "faze": {
++  "buget_secunde": 3600.0,
++  "bucati_secunde": 60.0,
++  "k_bucata": 4,
++  "lungime_fereastra_bucati": 20,
++  "lungime_fereastra_simboluri": 17,
++  "nota": "faza după ceas; începuturile ferestrelor sunt aceleași în ambele faze"
++ },
++ "amestec": {
++  "text": "en=0.25, wiki=0.05,carti=0.2,cod=0.3,numere=0.2",
++  "ponderi": {
++   "en": 0.25,
++   "wiki": 0.05,
++   "web": 0.0,
++   "carti": 0.2,
++   "ro_alt": 0.0,
++   "cod": 0.3,
++   "numere": 0.2
++  }
++ },
++ "la_sfarsit": {
++  "examene": true,
++  "r1": true,
++  "martori": false,
++  "ce": "laborator_trepte.examene (română curat, examen_bpb) + martori_date.masoara_model"
++ },
++ "ferestre": {
++  "fisier": "ferestre.bin",
++  "pasi": 65,
++  "ferestre": 1560,
++  "pe_grupe": {
++   "en": 339,
++   "wiki": 99,
++   "web": 0,
++   "carti": 332,
++   "ro_alt": 0,
++   "cod": 481,
++   "numere": 309
++  },
++  "rezerva_fata_de_cea_mai_lunga": 1.3
++ },
++ "referinta": {
++  "rulari": [
++   {
++    "dosar": "/tmp/claude-0/sp/lucru/amestec_mic_r1/rulare",
++    "samanta": 1163,
++    "pasi": 50,
++    "pasi_bucati": 0,
++    "pasi_simboluri": 50,
++    "secunde_bucla": 1.0,
++    "versiuni": {
++     "torch": "2.14.1+cpu"
++    }
++   }
++  ],
++  "pasi_max": 50,
++  "rezerva": 1.3,
++  "pasi_ceruti": 65
++ },
++ "start": null,
++ "sha256": {
++  "FORMAT.md": "911b897a1da75a5e3ca059c39de41d52a0d64b39fc8e6a47b28775a34374efaa",
++  "ferestre.bin": "c932c610215f518452d6d48335b8b500f13989a1f531ba1830407586d4b070df"
++ }
++}
+\ No newline at end of file
+diff --git a/tests/disk/pachet-refa/pachete/uniform/FORMAT.md b/tests/disk/pachet-refa/pachete/uniform/FORMAT.md
+new file mode 100644
+index 0000000..b4d245c
+--- /dev/null
++++ b/tests/disk/pachet-refa/pachete/uniform/FORMAT.md
+@@ -0,0 +1,24 @@
++# `ferestre.bin` (KFE1, versiunea 1)
++
++Scris de `unelte/pachet_os.py` (S165). Totul little-endian.
++
++| loc | ce | tip |
++|---|---|---|
++| 0 | `KFE1` | 4 octeți |
++| 4 | versiunea (1) | uint32 |
++| 8 | pași | uint64 |
++| 16 | adunare (loturi pe pas) | uint32 |
++| 20 | lot (ferestre pe lot) | uint32 |
++| 24 | context | uint32 |
++| 28 | K (faza pe bucăți) | uint32 |
++| 32 | numărul de grupe G | uint32 |
++| 36 | G nume: fiecare = uint32 lungimea + octeții UTF-8 | text |
++| apoi | N = pași × adunare × lot începuturi (în simboluri, în șirul W2) | int64 × N |
++| apoi | N grupe (indicele în lista de nume; 255 = fără amestec, tragere uniformă) | uint8 × N |
++
++Fereastra i (i = (pas × adunare + lot_din_pas) × lot + j) începe la `inceput[i]` în șirul de simboluri al datelor W2
++(`lucru/bucati/w2_amestec_be12`, citit ca `ModelTrepte._sirul`) și are:
++- **context + K** simboluri cât bucla e în faza pe bucăți (după CEAS: primele `minute_bucati` minute);
++- **context + 1** simboluri după aceea.
++Începuturile NU depind de fază (aceeași tragere în ambele): doar lungimea ferestrei se schimbă, iar trecerea se face după
++ceas, nu la un pas fix. Pașii rulării de referință pe faze sunt în `reteta.json` → `referinta`.
+diff --git a/tests/disk/pachet-refa/pachete/uniform/SHA256SUMS b/tests/disk/pachet-refa/pachete/uniform/SHA256SUMS
+new file mode 100644
+index 0000000..6d3a6d8
+--- /dev/null
++++ b/tests/disk/pachet-refa/pachete/uniform/SHA256SUMS
+@@ -0,0 +1,3 @@
++911b897a1da75a5e3ca059c39de41d52a0d64b39fc8e6a47b28775a34374efaa  FORMAT.md
++41fa5aadb1d4e2c463e77411560582b7291dc76b9aa997fc9c441ab204dba279  ferestre.bin
++0042707f909b075cd977f993062bb427a8d78a6c9bc19075c64e0c58ebd315a6  reteta.json
+diff --git a/tests/disk/pachet-refa/pachete/uniform/ferestre.bin b/tests/disk/pachet-refa/pachete/uniform/ferestre.bin
+new file mode 100644
+index 0000000000000000000000000000000000000000..a70e74805872ee2628a32a877aac5b1b881cdb94
+GIT binary patch
+literal 8517
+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
+Q|Ni{<^WV>Z|M!3Y1C`vG_5c6?
+
+literal 0
+HcmV?d00001
+
+diff --git a/tests/disk/pachet-refa/pachete/uniform/reteta.json b/tests/disk/pachet-refa/pachete/uniform/reteta.json
+new file mode 100644
+index 0000000..a78dbbf
+--- /dev/null
++++ b/tests/disk/pachet-refa/pachete/uniform/reteta.json
+@@ -0,0 +1,122 @@
++{
++ "ce_este": "S165 (C-183 A0): rețeta unei antrenări laborator_date, ca să pornească în OS exact ca în Windows",
++ "din_rulare": "/tmp/claude-0/sp/lucru/uniform_mic_r1/rulare",
++ "samanta": 1163,
++ "argumente": {
++  "reteta": 1,
++  "minute": 60.0,
++  "k": 4,
++  "minute_bucati": 1.0,
++  "samanta": 1163,
++  "dispozitiv": "cuda",
++  "iesire": "lucru/laborator/uniform_mic_r1",
++  "straturi": 12,
++  "capete": 12,
++  "n_emb": 768,
++  "context": 16,
++  "lot": 3,
++  "adunare": 8,
++  "rata": 0.0006,
++  "incalzire_minute": 3.0,
++  "racire_minute": 15.0,
++  "secunde_intre_randuri": 60.0,
++  "fara_r1": false,
++  "fara_examene": false,
++  "memorie_max_gb": 5.9,
++  "harta": "/tmp/claude-0/sp/lucru/uniform_mic_r1/harta.json",
++  "amestec": null,
++  "amestec_2": null,
++  "minut_schimb": null,
++  "martori": false,
++  "ferestre_trepte": null,
++  "qk_norm": false
++ },
++ "comanda_windows": "python -X utf8 unelte/laborator_date.py --reteta 1 --minute-bucati 1.0 --iesire lucru/laborator/uniform_mic_r1 --context 16 --lot 3 --harta /tmp/claude-0/sp/lucru/uniform_mic_r1/harta.json",
++ "setari_model": {
++  "n_straturi": 12,
++  "n_capete": 12,
++  "n_emb": 768,
++  "context": 16,
++  "lot": 3,
++  "rata_invatare": 0.0006,
++  "dropout": 0.0,
++  "tokenizer": "bpe",
++  "cale_tokenizer": "date/ws/bpe_16384.json",
++  "dispozitiv": "cuda",
++  "samanta": 1163,
++  "adunare_loturi": 8,
++  "abatere_incorporari": 0.02,
++  "incalzire_secunde": 180.0,
++  "racire_secunde": 900.0,
++  "k_bucata": 4,
++  "minute_bucati": 1.0
++ },
++ "optimizator": {
++  "fel": "AdamW",
++  "beta1": 0.9,
++  "beta2": 0.999,
++  "eps": 1e-08,
++  "scaderea_greutatilor": 0.1,
++  "taierea_gradientului": 1.0,
++  "rata_varf": 0.0006,
++  "rata_dupa_ceas": "încălzire liniară în incalzire_secunde, constantă, răcire liniară la 0 în ultimele racire_secunde ale bugetului (ModelTrepte.rata_dupa_ceas)",
++  "pierderea_pe_pas": "media celor `adunare` loturi (pierderea ÷ adunare, gradientele adunate)"
++ },
++ "precizie": "bf16 cu autocast pe placă (dacă torch.cuda.is_bf16_supported()), greutățile și AdamW în float32",
++ "faze": {
++  "buget_secunde": 3600.0,
++  "bucati_secunde": 60.0,
++  "k_bucata": 4,
++  "lungime_fereastra_bucati": 20,
++  "lungime_fereastra_simboluri": 17,
++  "nota": "faza după ceas; începuturile ferestrelor sunt aceleași în ambele faze"
++ },
++ "amestec": {
++  "text": null,
++  "ponderi": null
++ },
++ "la_sfarsit": {
++  "examene": true,
++  "r1": true,
++  "martori": false,
++  "ce": "laborator_trepte.examene (română curat, examen_bpb) + martori_date.masoara_model"
++ },
++ "ferestre": {
++  "fisier": "ferestre.bin",
++  "pasi": 39,
++  "ferestre": 936,
++  "pe_grupe": {
++   "en": 0,
++   "wiki": 0,
++   "web": 0,
++   "carti": 0,
++   "ro_alt": 0,
++   "cod": 0,
++   "numere": 0
++  },
++  "rezerva_fata_de_cea_mai_lunga": 1.3
++ },
++ "referinta": {
++  "rulari": [
++   {
++    "dosar": "/tmp/claude-0/sp/lucru/uniform_mic_r1/rulare",
++    "samanta": 1163,
++    "pasi": 30,
++    "pasi_bucati": 0,
++    "pasi_simboluri": 30,
++    "secunde_bucla": 1.0,
++    "versiuni": {
++     "torch": "2.14.1+cpu"
++    }
++   }
++  ],
++  "pasi_max": 30,
++  "rezerva": 1.3,
++  "pasi_ceruti": 39
++ },
++ "start": null,
++ "sha256": {
++  "FORMAT.md": "911b897a1da75a5e3ca059c39de41d52a0d64b39fc8e6a47b28775a34374efaa",
++  "ferestre.bin": "41fa5aadb1d4e2c463e77411560582b7291dc76b9aa997fc9c441ab204dba279"
++ }
++}
+\ No newline at end of file
+diff --git a/tests/scenarios.txt b/tests/scenarios.txt
+index 5928d88..b8985e9 100644
+--- a/tests/scenarios.txt
++++ b/tests/scenarios.txt
+@@ -381,6 +381,7 @@ antrenare-kronos-reluare-bucati | test-gpu-sim | success | TASTATURA: astept tas
+ lucrare-antrenare | test-gpu-sim,test-lucrare-antrenare | success | TASTATURA: astept taste;;lucrare antr: pornita (2 pasi pe tur, 1 tururi;;antrenare kronos-sim: O1-6 punct de control la pasul 10: /disk/la/punct.ck;;antrenare kronos-sim: O1-6 TAIAT dupa pasul 13 (pana de curent simulata);;lucrare antr: INTRERUPTA (pana de curent simulata) in turul 1, pasul 1;;antr: in lucru · tururi terminate 0, pasul urmator 1;;punct de control /disk/la/punct.ck: pasul 10 (faza ;;lucrare antr: RELUATA dupa o intrerupere (reluarea nr. 1): turul 1, pasul 1; 0 pasi facuti inainte;;lucrare antr: pasul se reia de la punctul de control /disk/la/punct.ck (scris de acest pas: nimic -> ;;antrenare kronos-sim: O1-6 reluare: punctul de control /disk/la/punct.ck citit (pasul 10, AdamW t = 10);;antrenare kronos-sim: O1-6 rularea reluata de la pasul 10 a ajuns la pasul 24: modelul SHA-256 03fdea09139f45aa;;lucrare antr: TERMINATA (toate tururile): 1 tururi terminate, 2 pasi facuti;;lucrare vechi: pornita (1 pasi pe tur;;antrenare kronos-sim: O1-6 TAIAT dupa pasul 3 (pana de curent simulata);;lucrare vechi: INTRERUPTA (pana de curent simulata);;lucrare vechi: RELUATA dupa o intrerupere (reluarea nr. 1);;lucrare vechi: punctul de control /disk/la/punct.ck e de dinaintea pasului;;antrenare kronos-sim: O1-6 punct de control la pasul 20: /disk/la/punct.ck;;antrenare kronos-sim: O1-4 modelul KGR1 F32 (476256 octeti, SHA-256 03fdea09139f45aa);;antrenare kronos-sim: O1-5 pe disc: /disk/la/model.kgr;;lucrare vechi: TERMINATA (toate tururile): 1 tururi terminate, 1 pasi facuti;;antrenare punct: /disk/la/punct.ck: pasul 20 (faza ;;doar antetul; verificarea intreaga: antrenare control /disk/la/punct.ck;;TEST READY | | -m 1G timeout=1500 disk=lucrare-antrenare.img keys=l u c r a r e spc a n t r ret asteapta=antr:~INTRERUPTA l u c r a r e spc s t a r e spc a n t r ret asteapta=antr:~in~lucru l u c r a r e spc a n t r ret asteapta=antr:~TERMINATA l u c r a r e spc v e c h i ret asteapta=vechi:~INTRERUPTA l u c r a r e spc v e c h i ret asteapta=vechi:~TERMINATA a n t r e n a r e spc p u n c t spc slash d i s k slash l a slash p u n c t dot c k ret asteapta=antetul t e s t minus g a t a ret
+ antrenare-punct-bucati | test-gpu-sim | success | TASTATURA: astept taste;;antrenare control proba-bucati: punctul A:;;bucati de 128 KiB;;recitit ACEIASI BITI;;pana inainte de prima bucata: citit punctul A INTREG;;pana la jumatatea bucatilor: citit punctul A INTREG;;pana toate bucatile scrise, inainte de index: citit punctul A INTREG;;pana dupa index, inainte de stergerea celor vechi: citit punctul B INTREG;;pana in 4 locuri: de fiecare data un punct intreg;;un octet schimbat in bucata 1: REFUZAT;;bucata 1 lipsa: REFUZAT;;un fisier, un octet stricat dupa scriere: REFUZAT la recitire, punctul vechi ramane INTREG;;bucati -> un fisier;;fara resturi;;antrenare control proba-bucati: TRECE;;TEST READY | | -m 1G timeout=600 disk=disk-punct-bucati.img keys=a n t r e n a r e spc c o n t r o l spc p r o b a minus b u c a t i spc slash d i s k slash p b ret asteapta=bucati:~TRECE t e s t minus g a t a ret
+ antrenare-pachet | test-gpu-sim | success | TASTATURA: astept taste;;antrenare pachet: sumele SHA-256: 4 fisiere la fel ca in SHA256SUMS;;antrenare pachet: reteta 1: buget 2280 s, bucati 912 s (K = 4), adunare 2, lot 12, context 512;;antrenare pachet: ferestre.bin: 1 pasi, 24 ferestre, 7 grupe = ale retetei;;antrenare pachet: start_f32.kgr: 11 chei, kronos_gpt F32, forma retetei, vocabular 32000;;antrenare pachet: proba: pachetul bun PRIMIT;;antrenare pachet: proba: un octet schimbat -> REFUZAT (ferestre.bin: suma SHA-256 diferita;;antrenare pachet: proba: o suma lipsa -> REFUZAT (start_f32.kgr lipseste din SHA256SUMS);;antrenare pachet: proba: ferestrele altei retete -> REFUZAT (ferestre.bin:;;antrenare pachet: proba: startul altei forme -> REFUZAT (start_f32.kgr: n_straturi diferit de reteta;;antrenare pachet: proba: pachete stricate refuzate 4 din 4;;antrenare pachet: proba: pachetul bun scris la loc;;antrenare pachet: proba: TRECE;;antrenare pachet: /disk/pachet-proba: PACHET BUN;;antrenare pachet: /nu: REFUZAT: nu pot citi /nu/SHA256SUMS;;TEST READY | | -m 1G timeout=300 disk=disk-pachet.img keys=a n t r e n a r e spc p a c h e t spc minus minus p r o b a spc slash d i s k slash p a c h e t minus p r o b a ret asteapta=proba:~TRECE a n t r e n a r e spc p a c h e t spc slash d i s k slash p a c h e t minus p r o b a ret asteapta=pachet-proba:~PACHET~BUN a n t r e n a r e spc p a c h e t spc slash n u ret asteapta=/nu:~REFUZAT t e s t minus g a t a ret
++antrenare-pachet-refa | test-shell | success | TASTATURA: astept taste;;antrenare pachet-refa: sumele SHA-256: FORMAT.md, ferestre.bin, reteta.json la fel ca in SHA256SUMS;;antrenare pachet-refa: FORMAT.md = textul uneltei (\n, facut pe Linux);;antrenare pachet-refa: harta: reteta nu are suma hartii;;antrenare pachet-refa: ferestre.bin: 65 pasi x adunare 8 x lot 3, context 16 + K 4, 1560 ferestre;;antrenare pachet-refa: ferestre.bin tras din nou aici, pe grupe (amestecul retetei), samanta 1163: identic octet cu octet (14133 octeti);;antrenare pachet-refa: /disk/pachete/amestec: PACHET REFACUT;;antrenare pachet-refa: ferestre.bin tras din nou aici, uniform, samanta 1163: identic octet cu octet (8517 octeti);;antrenare pachet-refa: /disk/pachete/uniform: PACHET REFACUT;;antrenare pachet-refa: /disk/pachete/alta-samanta: REFUZAT: ferestrele trase aici nu sunt ale pachetului: prima diferita e fereastra 0;;antrenare pachet-refa: /disk/pachete/octet: REFUZAT: ferestre.bin: SHA-256 nu e cel din SHA256SUMS;;antrenare pachet-refa: /disk/pachete/amestec: REFUZAT: ferestrele trase aici nu sunt ale pachetului: prima diferita e fereastra;;antrenare pachet-refa: /nu: REFUZAT: nu pot citi /nu/FORMAT.md;;TEST READY | | -m 1G timeout=300 disk=pachet-refa.img keys=a n t r e n a r e spc p a c h e t minus r e f a spc slash d i s k slash p a c h e t e slash a m e s t e c spc slash d i s k slash h a r t a minus a m e s t e c dot j s o n ret asteapta=amestec:~PACHET~REFACUT a n t r e n a r e spc p a c h e t minus r e f a spc slash d i s k slash p a c h e t e slash u n i f o r m spc slash d i s k slash h a r t a minus u n i f o r m dot j s o n ret asteapta=uniform:~PACHET~REFACUT a n t r e n a r e spc p a c h e t minus r e f a spc slash d i s k slash p a c h e t e slash a l t a minus s a m a n t a spc slash d i s k slash h a r t a minus a m e s t e c dot j s o n ret asteapta=alta-samanta:~REFUZAT a n t r e n a r e spc p a c h e t minus r e f a spc slash d i s k slash p a c h e t e slash o c t e t spc slash d i s k slash h a r t a minus a m e s t e c dot j s o n ret asteapta=octet:~REFUZAT a n t r e n a r e spc p a c h e t minus r e f a spc slash d i s k slash p a c h e t e slash a m e s t e c spc slash d i s k slash h a r t a minus a l t a dot j s o n ret asteapta=amestec:~REFUZAT a n t r e n a r e spc p a c h e t minus r e f a spc slash n u spc slash d i s k slash h a r t a minus a m e s t e c dot j s o n ret asteapta=/nu:~REFUZAT t e s t minus g a t a ret
+ antrenare-date-w2 | test-gpu-sim | success | TASTATURA: astept taste;;antrenare date-w2: lucru/bucati/w2_proba: 4 fisiere, 1057579 octeti, la fel ca in reteta;;antrenare date-w2: harta lucru/laborator/harta_proba.json: suma la fel;;antrenare date-w2: tokenizerul date/ws/bpe_proba.json: suma la fel;;antrenare date-w2: proba: datele bune PRIMITE;;antrenare date-w2: proba: un octet schimbat -> REFUZAT (lucru/bucati/w2_proba/bucata_00000.bin: suma SHA-256 diferita;;antrenare date-w2: proba: o bucata lipsa -> REFUZAT (bucata lucru/bucati/w2_proba/bucata_00002.bin lipseste;;antrenare date-w2: proba: un fisier in plus -> REFUZAT (lucru/bucati/w2_proba: fisier in plus, nu e in reteta: bucata_00003.bin);;antrenare date-w2: proba: alt tokenizer -> REFUZAT (date/ws/bpe_proba.json: suma SHA-256 diferita;;antrenare date-w2: proba: o cale cu .. -> REFUZAT (cale nepermisa: lucru/../bucati/w2_proba);;antrenare date-w2: proba: reteta fara date -> REFUZAT (reteta.json: lipseste blocul date;;antrenare date-w2: proba: date stricate refuzate 6 din 6;;antrenare date-w2: proba: TRECE;;antrenare date-w2: /disk/w2p: DATE BUNE;;antrenare date-w2: /disk/w2p: REFUZAT: nu pot citi /nu.json;;TEST READY | | -m 1G timeout=300 disk=disk-date-w2.img keys=a n t r e n a r e spc d a t e minus w 2 spc minus minus p r o b a spc slash d i s k slash w 2 p ret asteapta=proba:~TRECE a n t r e n a r e spc d a t e minus w 2 spc slash d i s k slash w 2 p slash r e t e t a shift-minus p r o b a dot j s o n spc slash d i s k slash w 2 p ret asteapta=w2p:~DATE a n t r e n a r e spc d a t e minus w 2 spc slash n u dot j s o n spc slash d i s k slash w 2 p ret asteapta=w2p:~REFUZAT t e s t minus g a t a ret
+ antrenare-kronos-date | test-gpu-sim | success | TASTATURA: astept taste;;antrenare kronos-date: D1 pachetul /disk/kd/pachet si D2 datele W2 din /disk/kd: BUNE;;antrenare kronos-date: D3 sirul W2: 9500 simboluri int16 in 3 bucati, tokenizerul retetei; ferestre.bin: 576 ferestre de 516 simboluri, toate in sir;;antrenare kronos-date: D4 primul rand al pasului 1 (bucati): fereastra de la 3994 (grupa en);;antrenare kronos-date: O1-2 bucla: 24 pasi (10 pe bucati, 14 pe simboluri);;oprit: bugetul (normal);;antrenare kronos-date: O1-3 placa simulata fata de oracol pe toata rularea: ACELEASI NUMERE;;recitit ACEIASI BITI (greutati diferite 0), cheile startului pastrate;;antrenare kronos-date: D4 ferestrele reale citite din bucatile W2: 48 randuri, 1644 simboluri, 2 peste granita a doua bucati;;antrenare kronos-date: proba: pachetul si datele bune: rularea TRECE;;antrenare kronos-date: proba: o fereastra dupa capatul sirului -> REFUZAT (fereastra 288 (pasul 13) iese din sirul W2;;antrenare kronos-date: proba: un simbol in afara vocabularului -> REFUZAT (pasul 1: simbolul 300;;antrenare kronos-date: proba: seturi stricate refuzate 2 din 2;;antrenare kronos-date: proba: TRECE;;antrenare kronos-date: O1-2 bucla: 3 pasi (3 pe bucati, 0 pe simboluri);;oprit: paznicul: paznicul de proba la pasul 3;;antrenare kronos-date: O1-5 pe disc: /disk/kd-rulare/model.kgr;;modelul recitit de pe disc ACEIASI BITI;;antrenare kronos-date: TRECE;;antrenare kronos-date: REFUZAT: datele: dosarul bucatilor lucru/bucati/w2_kd lipseste;;TEST READY | | -m 1G timeout=900 disk=disk-kronos-date.img keys=a n t r e n a r e spc k r o n o s minus d a t e spc minus minus p r o b a spc slash d i s k slash k d ret asteapta=proba:~TRECE a n t r e n a r e spc k r o n o s minus d a t e spc slash d i s k slash k d slash p a c h e t spc slash d i s k slash k d spc minus minus p a z n i c minus l a spc 3 spc minus minus d o s a r spc slash d i s k slash k d minus r u l a r e ret asteapta=kronos-date:~TRECE a n t r e n a r e spc k r o n o s minus d a t e spc slash d i s k slash k d slash p a c h e t spc slash n u ret asteapta=kronos-date:~REFUZAT t e s t minus g a t a ret
+ antrenare-kronos-date-reluare | test-gpu-sim | success | TASTATURA: astept taste;;antrenare kronos-date: O1-6 punct de control la pasul 10: /disk/kdr/r-taiat/punct.ck;;antrenare kronos-date: O1-6 TAIAT dupa pasul 13 (pana de curent simulata): fara model si fara rezultat; ultimul punct de control: pasul 10;;antrenare kronos-date: proba-reluare: rularea taiata la 13 (puncte la 5): TRECE;;antrenare kronos-date: O1-6 reluare: punctul de control /disk/kdr/r-taiat/punct.ck citit (pasul 10, AdamW t = 10);;antrenare kronos-date: O1-2 bucla: 24 pasi (10 pe bucati, 14 pe simboluri);;antrenare kronos-date: proba-reluare: reluarea de la ultimul punct: TRECE;;antrenare kronos-date: proba-reluare: modelul reluat = modelul intreg, bit cu bit (SHA-256 b044f7fe366e89b4);;antrenare kronos-date: proba-reluare: ferestre schimbate dupa pana -> reluarea REFUZATA (/disk/kdr/r-taiat/punct.ck: datele s-au schimbat de la punctul de control;;antrenare kronos-date: proba-reluare: TRECE;;folosire: antrenare kronos-date;;TEST READY | | -m 1G timeout=1500 disk=disk-kronos-date-reluare.img keys=a n t r e n a r e spc k r o n o s minus d a t e spc minus minus p r o b a minus r e l u a r e spc slash d i s k slash k d r ret asteapta=proba-reluare:~TRECE a n t r e n a r e spc k r o n o s minus d a t e spc slash d i s k slash k d r slash p a c h e t spc slash d i s k slash k d r spc minus minus r e i a ret t e s t minus g a t a ret
