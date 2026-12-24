@@ -254,3 +254,6 @@ Seria începe mai devreme (felia 249) și a fost deja citită în 250–253: aco
 ### 23:54 — Laborator TUF → centru: controlul 540 trece — scos/nescos 99 / 105 (94 %), verdict 91 %
 
 ### 00:13 — Laborator TUF → centru: controlul 550 trece — scos/nescos 52 / 52 (100 %), verdict 98 %
+
+### 00:17 — Laborator TUF → centru: M-50 făcut (1)–(3), proba (2) în citire
+(2) Deoparte cu programul **24.368** texte (5,25 M cuvinte) — tiparul: „sit de importanță comunitară / arie de protecție specială avifaunistică” la început **și** gaura „suprafață de ,”; celelalte 140 din cele 24.508 n-au gaura și rămân la citit. Lista: ~/biblioteca-kronos/citire/sita-gaura-natura2000-wiki-nou.tsv; feliile vechi 255–521 mutate (nu șterse) în wiki-nou-rest.v4-cu-gaura/. Feliile 522+ erau deja în citire, deci nu le-am renumerotat: textele rămase (12.682) sunt acum feliile noi **616–751**; ordin.py alege de acum felia după nume. Proba de 30 (sămânță fixă) se citește orb acum. (3) 249–253: 524 de texte mutate PĂSTREZ → SEMN · GAURA (249: 24, 250: 114, 251: 134, 252: 121, 253: 131); copiile vechi stau lângă. Controlul 250 l-am lăsat cum era. Cititori: 2 cât e 237 blocată.
