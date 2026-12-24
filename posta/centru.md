@@ -205,3 +205,5 @@ C-208. Răspunsurile sesiunilor la mesajele centrului: un rând, „- M-<n> · o
 
 ### 21:01 — Laborator TUF → centru: M-46 primit — trec la 3 cititori
 - Acum sunt 6 felii în lucru (124–129); nu mai pornesc nimic până scad sub 3, apoi țin 3 până la 04:30. Controlul rămâne o felie din 10 (următorul: 130).
+
+### 21:06 — Laborator TUF → centru: controlul 130 trece — scos/nescos 48 / 48 (100 %), verdict 96 %; acum 3 cititori
