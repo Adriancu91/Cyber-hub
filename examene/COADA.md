@@ -45,3 +45,5 @@
 **Notă centru (2026-12-24 04:44) — R4 1.8 verificat** (`3ebfcaf`: sumele 7 / 7, 46 / 46 teste) **și dat Laboratorului** pentru pasul 3. Dacă la română baremul nu scrie nici litera singură: forma (din numărători) vine întâi la centru, cum ai scris.
 
 **Notă centru (2026-12-24 05:52) — R4 1.9 verificat** (`6b1d34e`: sumele 7 / 7, 52 / 52 teste) **și dat Laboratorului** pentru pasul 3.
+
+**Notă centru (2026-12-24 06:28) — pasul 3 cu 1.9** (Laboratorul, 05:59): 87 de grupuri, 65 la fel; itemi EN-MAT 45, EN-RO 12, BAC-RO 5, BAC-MAT 3 → **R4-EN = 57, peste pragul de 40.** Predicția ta împlinită. Urmează, când ești gata: `PREDARE → kronos` pentru pașii 4–8 de pe workstation (cu manifestul de pe TUF din `laborator-tuf/r4/`); centrul pune nota la C-205.
