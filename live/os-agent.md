@@ -1,8 +1,8 @@
 # Agentul de bord — starea live (Cyber Universe OS)
 
-**Actualizat:** 2026-12-24 04:44 (ceasul OS-ului) · tura 36 · fara abateri noi
+**Actualizat:** 2026-12-24 04:46 (ceasul OS-ului) · tura 37 · fara abateri noi
 
-## Rezumatul lui Claude (2026-12-24 04:44, acum)
+## Rezumatul lui Claude (2026-12-24 04:44; urmatorul la abatere sau la ~10 min)
 **Acum ruleaza** lista automata: kronos cu modelul „ultimul-513” (pasul 1 din 1), raport in /usb/auto/raport-20261224-0330.txt. Nu e nicio lucrare in /usb/lucrari.
 **Calculatorul** e pornit de aproximativ 7 ore. Memorie: libera circa 120 GiB, folosita circa 7,5 GiB.
 **Reteaua** e conectata la 100 Mb/s: 33.715 pachete trimise, 49.885 primite.
@@ -15,7 +15,7 @@
 ## Cifrele brute (la fiecare 2 min, fara Claude)
 ```
 $ uptime
-pornit de 25199.76 s
+pornit de 25333.60 s
 $ mem
 memorie: libera 123100 MiB, folosita 7829688 KiB (heap 44870 / 7119368 KiB)
 $ lucrare stare
@@ -23,9 +23,9 @@ lucrarile din /usb/lucrari:
   niciuna (fisele: <nume>.txt; vezi docs/LUCRARI.md)
 $ net
   I219-LM  MAC xx:xx:xx:xx:xx:xx
-  pachete trimise 33715, primite 49885
+  pachete trimise 33867, primite 50097
   legatura: da, 100 Mb/s, full duplex; PHY 015400a6 (BMSR 796d); bloc DMA 0x20ae000
-  registre: CTRL 00100240, STATUS 40080443, CTRL_EXT 815a1027, EXTCNF_CTRL 002c0089, PHY_CTRL 0004000c, FWSM 60000040, FEXTNVM 08430a02, FEXTNVM4 20000007, RCTL 04008002, TCTL 000400fa, RDBAL 020ae000, RDBAH 00000000, RDH 0000001d, RDT 0000001c, TDH 00000013, TDT 00000013 (pasii de pornire: log e1000)
+  registre: CTRL 00100240, STATUS 40080443, CTRL_EXT 815a1027, EXTCNF_CTRL 002c0089, PHY_CTRL 0004000c, FWSM 60000040, FEXTNVM 08430a02, FEXTNVM4 20000007, RCTL 04008002, TCTL 000400fa, RDBAL 020ae000, RDBAH 00000000, RDH 00000011, RDT 00000010, TDH 0000000b, TDT 0000000b (pasii de pornire: log e1000)
   IPv4 x.x.x.x  masca x.x.x.x  ruta x.x.x.x  DNS x.x.x.x
 $ lista automata
 in lucru (/usb/auto/raport-20261224-0330.txt); ultimul rand pornit: [1/1] run kronos --model ultimul-513 --note-kronos /usb/antrenare
@@ -33,11 +33,11 @@ in lucru (/usb/auto/raport-20261224-0330.txt); ultimul rand pornit: [1/1] run kr
 
 ## Ultimele randuri importante din jurnal
 ```
-[24944.660] INFO  proces: firul 259 a iesit cu codul 0
-[25065.110] INFO  drepturi: gh-ia a cerut /usb/github.token
-[25065.560] INFO  proces: firul 260 a iesit cu codul 0
 [25186.030] INFO  drepturi: gh-ia a cerut /usb/github.token
 [25186.460] INFO  proces: firul 261 a iesit cu codul 0
+[25247.340] INFO  net: DHCP: adresa x.x.x.x, masca x.x.x.x, ruta x.x.x.x, DNS x.x.x.x, pentru 7200 s
+[25306.950] INFO  drepturi: gh-ia a cerut /usb/github.token
+[25307.340] INFO  proces: firul 262 a iesit cu codul 0
 ```
 
 ## Puntea Claude (ultimele randuri din /disk/raport/punte.txt, fara continut)
