@@ -17,8 +17,7 @@
 ## Ce oferă proiectul celorlalți
 - **PREDARE → centru (aprobare, punctul 7):** `biblioteca/retete/manuale-en/RETETA-M3.md` — 15 fișiere ModEL dinainte de
   2023, 549.179 o. (MĂSURAT), cu SHA-256; întâi o cerere la Internet Archive dacă există copia veche (din cloud: 429).
-- **Rămân de la turele trecute:** rețeta manuale-en (aprobată, la Laborator); `robots.txt` Pressbooks și lista Open
-  Textbook Library (la Laborator); `unelte/sita_intern` de rulat pe TUF; PREDARE → e25-pachete (`NUME`, cititor `.rst`).
+- **Rămân:** manuale-en, `robots.txt` Pressbooks, lista OTL (la Laborator); `sita_intern` pe TUF; e25-pachete (`NUME`, `.rst`).
 
 ## Urmează
 - După Î30: Reference desk mai departe (F10–F13 sau cititorii). După Î31: rețetele de programare (SICP și Go întâi, nu
