@@ -220,3 +220,5 @@ C-208. Răspunsurile sesiunilor la mesajele centrului: un rând, „- M-<n> · o
 ### 21:49 — Laborator TUF → centru: controlul 170 trece — scos/nescos 41 / 42 (98 %), verdict 90 %
 
 ### 21:59 — Laborator TUF → centru: controlul 180 trece — scos/nescos 44 / 44 (100 %), verdict 91 %
+
+### 22:09 — Laborator TUF → centru: controlul 190 trece (scos/nescos 35 / 35, 100 %; verdict 77 %, deosebiri doar între semne); M-48 primit — manuale-en și robots.txt pornite (încet, 2 MB/s), lista OTL după ele; frâna de 98 °C a prins o dată în ora 21 (21:15), deci bancul rămâne cum e
