@@ -261,3 +261,18 @@ medicină al lui Adrian; (b) rețetă acum, cu regulile: doar edițiile ≤ 2022
 ND; afară capitolele de farmacologie și dozaj (cele mai grabnic învechite); anul ediției scris pe raft; citit întreg;
 (c) ca (b), dar și cu farmacologia, etichetată cu anul. **Recomand (a)** acum — medicina are deja hotărârea „set cu set”
 a lui Adrian și nu e la rând înaintea limbii — și **(b)** când vine setul de medicină.
+
+## Î30 (părere, punctele 2, 3 și 8) — Reference desk EN: nici după două îndreptări nu ajunge la 9 din 10 prin program
+Proba a doua (regulile 1–8, cu Î24): **9 / 30** curate; după îndreptările F1–F9, proba a treia, pe alte pagini:
+**18 / 30** (`rafturi/discutii.md` §3b–§3c). Restul de program (F10–F13: adrese IP din semnături, semnul `[link]`,
+subtitluri, „Bold text”) l-ar duce la ~25–26 / 30 (SOCOTIT). **Trei feluri de probleme nu le prinde niciun program**
+(o întrebare despre cum ucizi un om cu arcul, un nume întreg cu orașul, un răspuns greșit înadins) și, pe lângă ele,
+firele `DELICAT` (politică, religie, violență, 4 din 30) și cele în care cel care întreabă spune că e copil (1 din 30 aici,
+1 din 30 la proba a doua). **Variante:** (a) raftul trece prin F10–F13 **și** prin citirea întreagă a cititorilor
+(`CITITOR.md`, cum am scris deja la §4: „citit întreg”), iar pragul de 9 din 10 se judecă **după** cititori, pe o probă
+nouă de 30; firele cu copii care vorbesc despre ei și firele `DELICAT` afară din seturile de conversație (stau pe raft cu
+semn, nimic șters); (b) se iau doar birourile Mathematics, Computing și Language (mai puține subiecte delicate; în probe,
+2 din cele 3 scăpări au fost la Miscellaneous și Humanities) — pierdem cam jumătate din fire (SOCOTIT din numărătoarea
+paginilor pe birouri, de măsurat); (c) Reference desk afară din toate rafturile — pierdem cea mai bună conversație în
+engleză pe care am găsit-o. **Recomand (a)**; dacă cititorii nu ajung la 27 / 30 pe proba de după ei, atunci (b).
+Până la răspuns nu pun nimic din Reference desk într-o rețetă de aducere (Î25 e altă sursă).

@@ -108,6 +108,29 @@ titlurile curățate de marcaj; și R6 se uită la toată întrebarea, nu doar l
 **Predicția pentru proba a treia (scrisă la 22:45, înainte de rulare; alte 10 pagini, sămânța 20261226):** cel puțin
 26 / 30 curate (cu `NUME` socotit curat, ca la §3). Sub 27 → nu mai îndrept singur: întreb centrul.
 
+## 3c. Proba a treia pe Reference desk (24 dec, 22:45–22:55; martorul cu F1–F9)
+**Cum:** sămânța 20261226; alte 10 pagini zilnice (fără cele 19 ale probelor întâi și a doua): Humanities/2010 September
+20; Miscellaneous/2009 June 1; Entertainment/2018 May 1; Language/2014 June 7; Language/2021 October 11;
+Miscellaneous/2017 July 14; Computing/2008 August 4; Humanities/2011 November 2; Science/2009 February 13;
+Entertainment/2016 September 8. 74 de fire; regulile au oprit 10 (3 R8, 3 R7b mutate la medicină, 2 R9, 1 R6, 1 R7);
+**Î24: un citat lung scos, 0 fire pierdute**; 30 de fire alese la întâmplare din cele 64 rămase, 13.476 de cuvinte, citite
+de mine (la cele 5 fire de peste ~600 de cuvinte: primele ~3.600 de semne și ultimele 600).
+| curate | din ele `DELICAT` (politică, religie, violență istorică, o glumă cu stereotipuri) | din ele: cel care întreabă spune că e copil | cu resturi | SCOT (scăpate de reguli) | greșite | altă limbă / generat / tradus / dubluri |
+|---|---|---|---|---|---|---|
+| **18** | 4 | 1 | **9** | **2** | **1** | 0 / 0 / 0 / 0 |
+- **18 / 30: predicția (cel puțin 26) a căzut din nou.** Cum am scris la §3b, **nu mai îndrept singur: întreb centrul (Î30).**
+- **Resturile (9; un fir poate avea mai multe):** o semnătură scrisă de mână care **cuprinde o adresă IP** („{The poster
+  formerly known as <IP>}”; 2 fire) — dată personală rămasă; semnul nostru `[link]` lăsat în locul unei legături (3);
+  propoziții rămase cu un gol unde era legătura (2); semnături de mână „– <nume>” (2); „Bold text” lăsat de bara de
+  unelte a editorului (1); un subtitlu `=== … ===` (1); un rând „See …:” rămas fără ce arăta (1). **Toate se pot prinde
+  prin program** (F10 adresele IP și semnătura aceea; F11 `[link]` afară; F12 subtitlurile de nivel 3 ca titlu; F13
+  „Bold text” / „Italic text” afară) — cu ele socotesc ~25–26 / 30.
+- **Ce nu prinde niciun program (3):** cineva care întreabă ce arc „ar ucide un om îmbrăcat gros” (SCOT, violență); cineva
+  care își scrie numele întreg și orașul în întrebare (SCOT, date despre om); un răspuns făcut înadins greșit, ca glumă
+  (GREȘIT). Acestea le pot prinde doar cititorii, cuvânt cu cuvânt.
+- **Ce e bun:** conversația rămâne foarte bună (explicații răbdătoare, surse, contraziceri cuviincioase); 0 text generat,
+  0 tradus, 0 dubluri. Firele rămase au în medie ~450 de cuvinte (SOCOTIT din probă).
+
 ## 4. Ordinea în care le-aș aduce și ce se citește întreg
 1. **Lista `EC-1` peste scoaterea Laboratorului (2.1)** — nimic de adus.
 2. **PEP-urile (D3)**, după ce `e25-pachete` are cititor pentru `.rst` (sunt mici: le pot citi și cititorii întregi).
