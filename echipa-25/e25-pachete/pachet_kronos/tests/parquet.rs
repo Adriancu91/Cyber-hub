@@ -121,3 +121,88 @@ fn w2_adevarat() {
     assert_eq!(o.stdout.len(), 11_801_874);
     assert_eq!(sha256_hex(&o.stdout), "e8d226b4e32cd75b5eb7c3995b5593cfb08c6f3baaa158f7260ee5f43325e31c");
 }
+
+/// Runda a paisprezecea (2): ce îi lipsea cititorului (`e25-note/PARQUET-PENTRU-PACHETE.md`): DELTA_LENGTH_BYTE_ARRAY,
+/// DELTA_BYTE_ARRAY, GZIP, ZSTD. Fișierele le-a scris pyarrow 27.0.0 (`proba/valori_parquet_r14.py`); fiecare coloană
+/// trebuie să fie exact cea din `asteptat_r14.tsv`. BROTLI și LZ4 sunt refuzate cu numele lor.
+#[test]
+fn delta_gzip_zstd_ca_pyarrow() {
+    let t = std::fs::read_to_string(aur().join("asteptat_r14.tsv")).unwrap();
+    let rand: Vec<Vec<&str>> = t.lines().map(|l| l.split('\t').collect()).collect();
+    assert_eq!(rand.len(), 300);
+    let fis = ["gzip_dict", "gzip_plain", "gzip_9_v2", "delta_lungimi", "delta_prefix", "delta_prefix_v2_mici",
+               "zstd_1", "zstd_3", "zstd_19", "zstd_dict_v2", "zstd_delta"];
+    for f in fis {
+        let b = std::fs::read(aur().join(format!("{}.parquet", f))).unwrap();
+        for (i, col) in ["id", "title", "text"].iter().enumerate() {
+            let v = parquet::coloana_text(&b, col).unwrap_or_else(|e| panic!("{} / {}: {}", f, col, e));
+            assert_eq!(v.len(), 300, "{} / {}", f, col);
+            for (k, x) in v.iter().enumerate() {
+                assert_eq!(std::str::from_utf8(x).unwrap(), rand[k][i], "{} / {} rândul {}", f, col, k);
+            }
+        }
+    }
+    for (f, nume) in [("brotli", "BROTLI (4)"), ("lz4", "LZ4 (7)")] {
+        let b = std::fs::read(aur().join(format!("{}.parquet", f))).unwrap();
+        let e = parquet::coloana_text(&b, "title").unwrap_err();
+        assert!(e.contains(nume), "{}: {}", f, e);
+    }
+}
+
+#[test]
+fn delta_binar_cazuri_scrise_de_mana() {
+    // exemplul 1 din „Encodings” (DELTA_BINARY_PACKED): 1 2 3 4 5 → antet 128 4 5 2, delta minimă 1, lățimi 0 0 0 0
+    let d = [0x80, 0x01, 0x04, 0x05, 0x02, 0x02, 0, 0, 0, 0];
+    let (v, k) = parquet::delta_binar(&d).unwrap();
+    assert_eq!((v, k), (vec![1, 2, 3, 4, 5], 10));
+    // o singură valoare: doar antetul
+    assert_eq!(parquet::delta_binar(&[0x80, 0x01, 0x04, 0x01, 0x07]).unwrap(), (vec![-4], 5));
+    // nicio valoare
+    assert_eq!(parquet::delta_binar(&[0x80, 0x01, 0x04, 0x00, 0x00]).unwrap(), (vec![], 5));
+    // stricate: bloc care nu e multiplu de 128, mini-bloc care nu e multiplu de 32, tăiat, lățime peste 64
+    for r in [vec![0x40, 0x01, 0x02, 0x01], vec![0x80, 0x01, 0x05, 0x02, 0x00, 0x00], vec![0x80, 0x01, 0x04, 0x05, 0x02, 0x02, 0, 0],
+              vec![0x80, 0x01, 0x04, 0x05, 0x02, 0x02, 65, 0, 0, 0]] {
+        assert!(parquet::delta_binar(&r).is_err(), "{:?}", r);
+    }
+    // DELTA_BYTE_ARRAY: prefixul mai lung decât valoarea dinainte e refuzat
+    let mut d = vec![0x80, 0x01, 0x04, 0x02, 0x00, 0x0a, 0, 0, 0, 0]; // prefixe 0, 5
+    d.extend_from_slice(&[0x80, 0x01, 0x04, 0x02, 0x02, 0x01, 0, 0, 0, 0]); // sufixe de 1 și 1
+    d.extend_from_slice(b"ab");
+    assert!(parquet::delta_prefix(&d, 2).is_err());
+}
+
+#[test]
+fn gzip_vectori_ai_sistemului() {
+    // `gzip -n -9` și `gzip -1` ai sistemului peste un text al nostru (aici, nu în hub), și doi membri lipiți
+    use pachet_kronos::inflate;
+    let text: Vec<u8> = (0..20000u32).map(|i| b"casa masa drum rau munte "[(i % 25) as usize] ^ (i / 997) as u8 & 1).collect();
+    let tmp = std::env::temp_dir().join(format!("gzip_r14_{}", std::process::id()));
+    std::fs::create_dir_all(&tmp).unwrap();
+    std::fs::write(tmp.join("t"), &text).unwrap();
+    let mut tot = Vec::new();
+    for niv in ["-1", "-6", "-9"] {
+        let o = Command::new("gzip").args(["-c", "-n", niv]).arg(tmp.join("t")).output().unwrap();
+        assert!(o.status.success());
+        assert_eq!(inflate::gzip(&o.stdout).unwrap(), text, "gzip {}", niv);
+        assert_eq!(inflate::zlib_sau_gzip(&o.stdout).unwrap(), text);
+        // cu numele în antet (FNAME)
+        let o2 = Command::new("gzip").args(["-c", niv]).arg(tmp.join("t")).output().unwrap();
+        assert_eq!(inflate::gzip(&o2.stdout).unwrap(), text, "gzip {} cu nume", niv);
+        tot.extend_from_slice(&o.stdout);
+        // tăiat sau cu CRC schimbat: refuzat
+        let c = &o.stdout;
+        for k in [0, 5, 10, c.len() / 2, c.len() - 8, c.len() - 1] {
+            assert!(inflate::gzip(&c[..k]).is_err(), "tăiat la {}", k);
+        }
+        let mut x = c.clone();
+        let n = x.len();
+        x[n - 6] ^= 1;
+        assert_eq!(inflate::gzip(&x).unwrap_err(), "gzip: CRC-32 greșit");
+    }
+    let mut trei = text.clone();
+    trei.extend_from_slice(&text);
+    trei.extend_from_slice(&text);
+    assert_eq!(inflate::gzip(&tot).unwrap(), trei, "trei membri lipiți");
+    assert_eq!(inflate::crc32(b"123456789"), 0xCBF4_3926, "valoarea de control CRC-32");
+    std::fs::remove_dir_all(&tmp).unwrap();
+}

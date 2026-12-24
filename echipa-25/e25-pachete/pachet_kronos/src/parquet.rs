@@ -5,8 +5,10 @@
 //! a protocolului Thrift „compact” și a formatului Snappy („format_description.txt”); fără cod luat de nicăieri.
 //! Ce știe: metadatele de la coada fișierului (Thrift compact), grupurile de rânduri, paginile de dicționar (PLAIN) și de
 //! date v1 / v2, valorile PLAIN și RLE_DICTIONARY / PLAIN_DICTIONARY, nivelurile de definiție (coloane `optional`, fără
-//! repetare), dezarhivarea Snappy sau nimic. Ce nu știe (și refuză cu mesaj): alte arhivări (gzip, zstd, …), coloane
-//! repetate / imbricate, alte tipuri decât BYTE_ARRAY, valori lipsă (null).
+//! repetare), dezarhivarea Snappy sau nimic. Din runda a paisprezecea (`e25-note/PARQUET-PENTRU-PACHETE.md`): și valorile
+//! DELTA_LENGTH_BYTE_ARRAY / DELTA_BYTE_ARRAY (cu DELTA_BINARY_PACKED sub ele), arhivarea GZIP (`crate::inflate`) și ZSTD
+//! (`crate::zstd`, doar desfacerea). Ce nu știe (și refuză cu mesaj): BROTLI, LZ4, LZO, coloane repetate / imbricate,
+//! alte tipuri decât BYTE_ARRAY, valori lipsă (null).
 //! Fără `std`, fără dependențe.
 
 use alloc::format;
@@ -264,6 +266,115 @@ pub fn rle_hibrid(d: &[u8], bw: u32, n: usize) -> Result<Vec<u32>, String> {
     Ok(o)
 }
 
+/// `w` biți (≤ 64) de la bitul `bit`, cel mai puțin semnificativ întâi (ca la bit-packing).
+fn biti_la(b: &[u8], bit: usize, w: usize) -> u64 {
+    let mut v = 0u64;
+    for j in 0..w {
+        let k = bit + j;
+        if b[k / 8] >> (k % 8) & 1 == 1 {
+            v |= 1 << j;
+        }
+    }
+    v
+}
+
+/// DELTA_BINARY_PACKED („Encodings” §5): antetul (mărimea blocului, mini-blocurile pe bloc, câte valori, prima valoare),
+/// apoi blocurile (delta minimă, lățimile mini-blocurilor, mini-blocurile împachetate). Sumele se fac „wrapping”, ca în
+/// specificație. Întoarce valorile și câți octeți s-au citit (mini-blocurile goale de la capăt nu au date).
+pub fn delta_binar(d: &[u8]) -> Result<(Vec<i64>, usize), String> {
+    let mut c = Cititor { d, p: 0 };
+    let bloc = c.varint()? as usize;
+    let mini = c.varint()? as usize;
+    let total = c.varint()? as usize;
+    let mut v = c.zigzag()?;
+    if bloc == 0 || bloc % 128 != 0 || mini == 0 || bloc % mini != 0 || (bloc / mini) % 32 != 0 {
+        return Err(format!("DELTA: bloc de {} cu {} mini-blocuri (nu e după specificație)", bloc, mini));
+    }
+    if total > d.len().saturating_mul(8).saturating_add(1) {
+        return Err(format!("DELTA: {} valori anunțate în {} octeți", total, d.len()));
+    }
+    let per = bloc / mini;
+    let mut o: Vec<i64> = Vec::with_capacity(total);
+    if total > 0 {
+        o.push(v);
+    }
+    while o.len() < total {
+        let min = c.zigzag()?;
+        let lat = d.get(c.p..c.p + mini).ok_or("DELTA: lățimile mini-blocurilor lipsesc")?;
+        c.p += mini;
+        for &w in lat {
+            if o.len() == total {
+                break;
+            }
+            let w = w as usize;
+            if w > 64 {
+                return Err(format!("DELTA: lățime de {} biți", w));
+            }
+            let nb = per * w / 8;
+            let b = d.get(c.p..c.p + nb).ok_or("DELTA: mini-bloc tăiat")?;
+            c.p += nb;
+            for i in 0..per {
+                if o.len() == total {
+                    break;
+                }
+                v = v.wrapping_add(min).wrapping_add(biti_la(b, i * w, w) as i64);
+                o.push(v);
+            }
+        }
+    }
+    Ok((o, c.p))
+}
+
+/// DELTA_LENGTH_BYTE_ARRAY (§6): lungimile cu DELTA_BINARY_PACKED, apoi octeții lipiți. Și câți octeți s-au citit.
+pub fn delta_lungimi(d: &[u8], n: usize) -> Result<(Vec<&[u8]>, usize), String> {
+    let (l, mut p) = delta_binar(d)?;
+    if l.len() != n {
+        return Err(format!("DELTA_LENGTH: {} lungimi, pagina are {} valori", l.len(), n));
+    }
+    let mut o = Vec::with_capacity(n);
+    for x in l {
+        let x = usize::try_from(x).map_err(|_| String::from("DELTA_LENGTH: lungime negativă"))?;
+        o.push(d.get(p..p.checked_add(x).ok_or("DELTA_LENGTH: lungime prea mare")?).ok_or("DELTA_LENGTH: octeții se termină")?);
+        p += x;
+    }
+    Ok((o, p))
+}
+
+/// DELTA_BYTE_ARRAY (§7): lungimile prefixelor comune cu valoarea dinainte (DELTA_BINARY_PACKED), apoi sufixele
+/// (DELTA_LENGTH_BYTE_ARRAY); valoarea = prefixul valorii dinainte + sufixul.
+pub fn delta_prefix(d: &[u8], n: usize) -> Result<Vec<Vec<u8>>, String> {
+    let (pre, k) = delta_binar(d)?;
+    if pre.len() != n {
+        return Err(format!("DELTA_BYTE_ARRAY: {} prefixe, pagina are {} valori", pre.len(), n));
+    }
+    let (suf, _) = delta_lungimi(&d[k..], n)?;
+    let mut o: Vec<Vec<u8>> = Vec::with_capacity(n);
+    let mut prev: Vec<u8> = Vec::new();
+    for (p, s) in pre.into_iter().zip(suf) {
+        let p = usize::try_from(p).ok().filter(|&p| p <= prev.len()).ok_or("DELTA_BYTE_ARRAY: prefix mai lung decât valoarea dinainte")?;
+        let mut v = Vec::with_capacity(p + s.len());
+        v.extend_from_slice(&prev[..p]);
+        v.extend_from_slice(s);
+        prev.clone_from(&v);
+        o.push(v);
+    }
+    Ok(o)
+}
+
+/// Desfacerea unei pagini după `codec` (`CompressionCodec` din `parquet.thrift`).
+pub fn desface_pagina(codec: i64, b: &[u8]) -> Result<Vec<u8>, String> {
+    match codec {
+        0 => Ok(b.to_vec()),
+        1 => snappy(b),
+        2 => crate::inflate::zlib_sau_gzip(b).map_err(String::from),
+        6 => crate::zstd::desface(b).map_err(|e| format!("zstd: {}", e)),
+        3 => Err(String::from("parquet: arhivarea LZO (3) nu e cunoscută")),
+        4 => Err(String::from("parquet: arhivarea BROTLI (4) nu e cunoscută")),
+        5 | 7 => Err(format!("parquet: arhivarea LZ4 ({}) nu e cunoscută", codec)),
+        c => Err(format!("parquet: arhivarea {} nu e cunoscută", c)),
+    }
+}
+
 fn camp_int(t: &T, id: i16, ce: &str) -> Result<i64, String> {
     t.camp(id).and_then(|x| x.int()).ok_or_else(|| format!("parquet: lipsește {}", ce))
 }
@@ -305,9 +416,37 @@ pub fn coloane(f: &[u8]) -> Result<(u64, Vec<String>), String> {
     Ok((rows, nume))
 }
 
+/// De unde se iau octeții fișierului: tot fișierul în memorie, sau doar câteva bucăți ale lui ([`Rar`]).
+pub trait Octeti {
+    /// Octeții de la poziția `p` până la capătul bucății care o conține.
+    fn de_la(&self, p: usize) -> Option<&[u8]>;
+}
+
+impl Octeti for [u8] {
+    fn de_la(&self, p: usize) -> Option<&[u8]> {
+        self.get(p..)
+    }
+}
+
+/// Un fișier din care avem doar câteva bucăți (poziția în fișier, octeții), de ex. luate de pe rețea cu „Range”.
+pub struct Rar<'a> {
+    pub bucati: Vec<(usize, &'a [u8])>,
+}
+
+impl Octeti for Rar<'_> {
+    fn de_la(&self, p: usize) -> Option<&[u8]> {
+        self.bucati.iter().find(|(o, b)| p >= *o && p < o + b.len()).map(|(o, b)| &b[p - o..])
+    }
+}
+
 /// Toate valorile coloanei text (BYTE_ARRAY, `optional` sau `required`, neimbricată) cu numele dat, în ordinea rândurilor.
-pub fn coloana_text<'f>(f: &'f [u8], nume: &str) -> Result<Vec<Vec<u8>>, String> {
-    let m = metadate(f)?;
+pub fn coloana_text(f: &[u8], nume: &str) -> Result<Vec<Vec<u8>>, String> {
+    coloana_text_din(&metadate(f)?, f, nume, None)
+}
+
+/// Ca [`coloana_text`], cu metadatele deja citite, octeții dintr-o sursă oarecare și, dacă se dau, doar grupurile de
+/// rânduri cu numerele acelea (în ordinea fișierului).
+pub fn coloana_text_din<S: Octeti + ?Sized>(m: &T, f: &S, nume: &str, grupuri: Option<&[usize]>) -> Result<Vec<Vec<u8>>, String> {
     // schema: frunza cu numele cerut, direct sub rădăcină
     let schema = m.camp(2).and_then(|x| x.lista()).ok_or("parquet: lipsește schema")?;
     let mut max_def = None;
@@ -328,14 +467,17 @@ pub fn coloana_text<'f>(f: &'f [u8], nume: &str) -> Result<Vec<Vec<u8>>, String>
     }
     let max_def = max_def.ok_or_else(|| format!("parquet: nu există coloana {}", nume))?;
     let mut out: Vec<Vec<u8>> = Vec::new();
-    for rg in m.camp(4).and_then(|x| x.lista()).ok_or("parquet: lipsesc grupurile de rânduri")? {
+    for (ig, rg) in m.camp(4).and_then(|x| x.lista()).ok_or("parquet: lipsesc grupurile de rânduri")?.iter().enumerate() {
+        if grupuri.is_some_and(|g| !g.contains(&ig)) {
+            continue;
+        }
         let cols = rg.camp(1).and_then(|x| x.lista()).ok_or("parquet: grup fără coloane")?;
         let cm = cols.iter().filter_map(|c| c.camp(3)).find(|md| {
             md.camp(3).and_then(|x| x.lista()).map_or(false, |p| p.len() == 1 && p[0].bin() == Some(nume.as_bytes()))
         }).ok_or_else(|| format!("parquet: grup fără coloana {}", nume))?;
         let codec = camp_int(cm, 4, "codec")?;
-        if codec != 0 && codec != 1 {
-            return Err(format!("parquet: arhivarea {} nu e cunoscută (doar nimic / Snappy)", codec));
+        if !matches!(codec, 0 | 1 | 2 | 6) {
+            desface_pagina(codec, &[])?;
         }
         let total = camp_int(cm, 5, "num_values")? as usize;
         let mut poz = camp_int(cm, 9, "data_page_offset")? as usize;
@@ -347,15 +489,15 @@ pub fn coloana_text<'f>(f: &'f [u8], nume: &str) -> Result<Vec<Vec<u8>>, String>
         let mut dict: Vec<Vec<u8>> = Vec::new();
         let mut citite = 0usize;
         while citite < total {
-            let (ph, l) = thrift(f.get(poz..).ok_or("parquet: pagină în afara fișierului")?)?;
+            let (ph, l) = thrift(f.de_la(poz).ok_or("parquet: pagină în afara fișierului")?)?;
             poz += l;
             let tip = camp_int(&ph, 1, "tipul paginii")?;
             let necomp = camp_int(&ph, 2, "uncompressed_page_size")? as usize;
             let comp = camp_int(&ph, 3, "compressed_page_size")? as usize;
-            let brut = f.get(poz..poz + comp).ok_or("parquet: pagină trunchiată")?;
+            let brut = f.de_la(poz).and_then(|b| b.get(..comp)).ok_or("parquet: pagină trunchiată")?;
             poz += comp;
             let desf = |b: &[u8], n: usize| -> Result<Vec<u8>, String> {
-                let o = if codec == 1 { snappy(b)? } else { b.to_vec() };
+                let o = desface_pagina(codec, b)?;
                 if o.len() != n {
                     return Err(String::from("parquet: mărimea paginii desfăcute"));
                 }
@@ -415,6 +557,8 @@ pub fn coloana_text<'f>(f: &'f [u8], nume: &str) -> Result<Vec<Vec<u8>>, String>
                                 out.push(dict.get(i as usize).ok_or("parquet: index în afara dicționarului")?.clone());
                             }
                         }
+                        6 => out.extend(delta_lungimi(&val, n)?.0.into_iter().map(|x| x.to_vec())),
+                        7 => out.extend(delta_prefix(&val, n)?),
                         e => return Err(format!("parquet: codarea valorilor {} nu e cunoscută", e)),
                     }
                     citite += n;

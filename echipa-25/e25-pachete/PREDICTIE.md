@@ -712,3 +712,24 @@ din uneltele obișnuite ale sistemului (`bzip2` 1.0.8, `xml.etree` din Python 3.
   ieșire goală, sume cu „ *” + `FORMAT.md` dat și de Kronos): cele 6 fișiere identice la octet cu pachetul întreg, cod 0.
 - Găsit la o încercare de mână, nu de probe: același dosar dat și ca vechi, și ca nou ajungea la refuz doar prin lipsa startului;
   acum e un refuz al lui („sunt același dosar”), cu probă.
+
+- **(2) Cititorul Parquet, ce lipsea** — scrisă ÎNAINTE de cod (DELTA, gzip, zstd) și de probe, 24 dec 15:50. Bucățile:
+  DELTA_BINARY_PACKED + DELTA_LENGTH_BYTE_ARRAY + DELTA_BYTE_ARRAY scrise după „Encodings”; gzip (RFC 1952) peste Flate-ul
+  lui e25-note (copiat, cu proveniența); zstd doar desfacerea, după RFC 8878. **Probe:** 15 fișiere parquet noi scrise de
+  pyarrow 27.0.0 (`proba/valori_parquet_r14.py`: gzip ×3, DELTA ×3, zstd ×5, brotli, lz4) și 14 cadre zstd ale bibliotecii
+  de referință (`proba/valori_zstd.py`, zstd 1.6.0: niveluri −5…22, fără mărime, cu sumă, RLE, aleator, flux pe blocuri, două
+  cadre + unul de sărit), plus cadre stricate. **Prag:** fiecare coloană citită = ce scrie pyarrow (`asteptat_r14.tsv`), la
+  octet; fiecare cadru zstd = originalul (mărime + SHA-256); BROTLI / LZ4 refuzate cu numele lor; cele stricate refuzate, fără
+  panică. Ce cred: DELTA și gzip trec după 0–1 reparații; zstd după 3–6 reparații (cele mai probabile: ordinea fluxurilor
+  Huffman, citirea FSE de la coadă, repetarea offseturilor când lungimea literală e 0, `Treeless`).
+
+### Rezultatul (2) Parquet, scris după probe, 24 dec 15:24
+- **Toate din prima, fără nicio reparație** (prezisesem 0–1 la DELTA / gzip și **3–6 la zstd** ✗ — prea pesimist): cele 11 fișiere
+  pyarrow noi (gzip ×3, DELTA ×3, zstd ×5) × 3 coloane = rând cu rând ca `asteptat_r14.tsv`; BROTLI / LZ4 refuzate cu numele;
+  cele 14 cadre zstd ale bibliotecii de referință = originalul (mărime + SHA-256); tăieturile → eroare, octeții schimbați → fără
+  panică, iar la cadrele cu sumă niciun alt text primit; gzip la nivelurile 1 / 6 / 9, cu nume, 3 membri lipiți, CRC.
+- **Ce nu prinde proba cu vectori mici** (măsurat cu `/tmp/…/acoperire.py`, nu în hub): literalele RLE într-un bloc comprimat nu
+  apar în niciun vector; Huffman cu 1 flux, 4 fluxuri și „Treeless” apar. De aceea proba pe un fișier adevărat (mai jos).
+- **Proba pe fișierul adevărat** (nu era în predicție, adăugată ca să acopere ce lipsește): FineWeb-2 `ron_Latn/000_00000.parquet`
+  (ZSTD, 4,8 GB; doar coada + 4 grupuri de rânduri aduse): coloanele `text` (4.000 de valori, 16.710.956 octeți) și `url` —
+  **aceeași sumă ca pyarrow** pe amândouă.

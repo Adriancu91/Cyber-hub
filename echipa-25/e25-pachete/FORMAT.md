@@ -805,3 +805,37 @@ implicită: 16 × 768, a brațului B). Pentru S232: vechiul = `S230_A2_v1_t304`,
   sume, `SHA256SUMS` doar cu fișierele lui Kronos, ferestre vechi altele / stricate, vechiul fără `index.json`, `Thumbs.db` în
   plus, subdosar, start nou stricat, rețeta veche lângă startul nou, forma implicită 16 × 768, ieșire nevidă, ieșire în dosarul
   vechi, același dosar dat de două ori, rând stricat în sume): refuzate cu rândul așteptat, cod 1, intrările și ieșirea neschimbate.
+
+## 38. Cititorul Parquet întregit: DELTA, GZIP, ZSTD (runda a paisprezecea; `pachet_kronos::parquet`, `inflate`, `zstd`)
+După `echipa-25/e25-note/PARQUET-PENTRU-PACHETE.md`, în ordinea cerută:
+- **Valorile** `DELTA_LENGTH_BYTE_ARRAY` (6) și `DELTA_BYTE_ARRAY` (7), cu `DELTA_BINARY_PACKED` (5) sub ele (`parquet::delta_binar`,
+  `delta_lungimi`, `delta_prefix`; sumele „wrapping”, mini-blocurile goale de la capăt fără date, prefixul ≤ valoarea dinainte).
+- **GZIP** (2): `inflate::zlib_sau_gzip` — Flate-ul lui e25-note (copiat întocmai, proveniența în `PROVENIENTA.md`) + gzip RFC 1952
+  scris de noi (membri lipiți, FEXTRA / FNAME / FCOMMENT / FHCRC, CRC-32 și ISIZE verificate, strict); zlib primit și el.
+- **ZSTD** (6): `zstd::desface`, doar desfacerea, după RFC 8878: cadre + cadre de sărit, blocuri Raw / RLE / Compressed,
+  literale Raw / RLE / Huffman (1 / 4 fluxuri, greutăți directe sau FSE, Treeless), secvențe (FSE predefinit / RLE / dat /
+  reluat), offseturi repetate, XXH64. Fără dicționare (refuz). Strict: tăiat, biți rămași, offset dinaintea începutului = eroare.
+- **BROTLI (4), LZ4 (5, 7), LZO (3):** refuzate cu numele lor. **Niciun fișier din lanțul nostru nu le cere** (citit din cozile
+  fișierelor publice cu `examples/arhivari_parquet.rs`, doar metadatele, 24 dec):
+
+| fișierul (sursa lanțului, `unelte/descarca_date_ws.py`) | arhivarea | codările |
+|---|---|---|
+| `wikimedia/wikipedia` `20231101.ro/train-0000{0,1}-of-00002` (W2) | SNAPPY | RLE_DICTIONARY, PLAIN, RLE |
+| `wikimedia/wikisource` `20231201.ro/train-00000-of-00001` | SNAPPY | RLE_DICTIONARY, PLAIN, RLE |
+| `HuggingFaceFW/fineweb-2` `data/ron_Latn/train/000_0000{0,1,2}` (4,8 GB fiecare, ~3.150 de grupuri) | **ZSTD** (toate coloanele) | PLAIN, RLE, RLE_DICTIONARY |
+| `klusai/ds-tf3-ro-3m` `data/train-00000-of-00010` (fabule) | SNAPPY | PLAIN, RLE, RLE_DICTIONARY |
+| `bigcode/self-oss-instruct-sc2-exec-filter-50k` `data/train-00000-of-00001` | SNAPPY | PLAIN, RLE, RLE_DICTIONARY |
+| `bigcode/the-stack-dedup` `data/python/data-0000{0,1,2}-of-00144` | necitit: setul cere autentificare (401) | — |
+
+  Deci **ZSTD era cel care lipsea de fapt** (FineWeb-2 = cea mai mare sursă de română); DELTA nu apare azi în lanț (rămâne pentru
+  `scurgeri --antrenare`, unde poate intra orice fișier). `OpenAssistant/oasst2` vine ca `.jsonl.gz`: tot gzip.
+- **Fișierele mari fără să le aducem întregi:** `parquet::Octeti` / `Rar` (bucăți de fișier) + `coloana_text_din(meta, sursa,
+  coloana, grupuri)`; `examples/parquet_rar.rs` + `proba/parquet_rar.py` (pyarrow pe aceleași bucăți).
+- **Probe:** `tests/parquet.rs` (11 fișiere pyarrow 27.0.0 noi × `id` / `title` / `text` = `asteptat_r14.tsv`; DELTA scris de
+  mână + 4 stricate; gzip al sistemului la −1 / −6 / −9, cu nume, 3 membri, tăieturi, CRC; BROTLI / LZ4 refuzate), `tests/zstd.rs`
+  (14 cadre zstd 1.6.0: niveluri −5 … 22, fără mărime, cu sumă, RLE, aleator, flux golit pe 40 de blocuri, 2 cadre + 1 de sărit;
+  tăieturile = eroare; octeți schimbați = fără panică, iar cu sumă fără alt text). **Pe fișierul adevărat (MĂSURAT):** FineWeb-2
+  `000_00000.parquet`, grupurile 0, 1, 1500, 3142: `text` 4.000 de valori / 16.710.956 octeți, SHA-256 (lungime u32 LE + octeți)
+  `4141ae97dc57ece6…`, `url` 304.243 octeți `91a2f07380c302b7…` — **la fel ca pyarrow**; 0,40 s pentru `text` (~41 MB/s pe un fir).
+  SOCOTIT: un fișier FineWeb-2 întreg (~3.143 de grupuri × ~4,2 MB de text) ≈ 13 GB de text ≈ 5–6 minute pe un fir. Azi
+  `coloana_text` ține tot fișierul în memorie; pentru 4,8 GB trebuie citit pe grupuri (`coloana_text_din` cu `Rar`), de legat.

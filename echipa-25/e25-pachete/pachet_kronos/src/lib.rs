@@ -53,6 +53,7 @@ mod formulari_date;
 mod fapte_date;
 pub mod generator;
 pub mod harta;
+pub mod inflate;
 pub mod json;
 pub mod kfe1;
 pub mod kgr;
@@ -83,6 +84,7 @@ pub mod wiki;
 pub mod wiki_nou;
 pub mod wikitext;
 pub mod xml_wiki;
+pub mod zstd;
 
 use alloc::format;
 use alloc::string::String;
