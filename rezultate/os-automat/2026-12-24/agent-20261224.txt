@@ -591,3 +591,9 @@ Acum ruleaza lista automata, pasul final **[6/6] antrenare punct-513**. Calculat
 
 **Calculatorul:** pornit de aproximativ 11 minute. Memorie libera aproximativ 127 GiB, folosita aproximativ 809 MiB. Reteaua e conectata la 100 Mb/s.
 
+2026-12-24 18:44 tura 1
+Calculatorul e pornit de 22 de secunde. Ruleaza testul automat 2 din 3: verificarea memoriei RAM si a placii video (`test-placa --ram-vram --stare-ram`). Nu e nicio lucrare in coada.
+Memorie: aproximativ 128 GB libera, aproximativ 55 MB folosita. Pasi, viteza, pierderi sau temperatura nu apar in datele primite.
+Reteaua merge pe cablu la 100 Mb/s si are adresa luata automat. Discurile (NVMe 512 GB, SSD Kingston 240 GB) si stick-ul USB sunt montate.
+Nu apar erori sau avertismente. La placa de retea, un pas de pornire („LAN_INIT_DONE”) nu a venit, dar legatura functioneaza. Cititorul de carduri e gol si a fost sarit, ceea ce nu e o problema.
+
