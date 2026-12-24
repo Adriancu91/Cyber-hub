@@ -484,3 +484,26 @@ manifest, ferestrele pe texte sub 50 de litere).
   ambele părți se schimbă la fel. Rezultat negativ notat; de aceea testul ferestrelor compară valorile Kronos.
 - Partea 3 (fără prag, doar măsură): sămânța nouă → 0 ferestre la același indice; acoperirea comună a două nopți 0,439
   (teoria 0,437).
+
+## Runda a zecea — bz2, XML, wikitext, capătul (scrisă ÎNAINTE de cod și de probe, 24 dec 09:10)
+Totul e scris de noi, după descrieri publice ale formatelor; nicio unealtă Kronos nu face pașii aceștia, deci aurul vine
+din uneltele obișnuite ale sistemului (`bzip2` 1.0.8, `xml.etree` din Python 3.12) sau din cazuri scrise de mână.
+- **(2a) bz2** (`pachet_kronos::bz2`). **Prag:** ieșirea identică la octet cu `bzcat` pe toți vectorii: fișier gol, un
+  octet, 255 / 256 / 1.000 de octeți la fel (capcanele RLE), text, octeți aleși la întâmplare, nivelurile 1 și 9, mai multe
+  fluxuri lipite (ca arhiva multistream), cele 3 fluxuri Wikipedia ale probei; un octet stricat în date / în CRC trebuie
+  refuzat. Ce cred că iese: identic după 1–2 reparații (riscuri: RUNA/RUNB, `origPtr`, sfârșitul de flux nealiniat).
+- **(2b) XML** (`pachet_kronos::xml_wiki`). **Prag:** pe cele 3 fluxuri, aceleași pagini (titlu, ns, id, redirecționare,
+  text) ca `xml.etree.ElementTree`, în aceeași ordine, + entitățile `&lt; &gt; &amp; &quot; &apos; &#NN; &#xNN;`. Ce cred:
+  identic din prima sau după o reparație (riscul: `\r` și entitățile numerice).
+- **(1) wikitext** (`pachet_kronos::wikitext`, reguli în `WIKITEXT.md`). **Prag:** cazurile scrise de mână (cel puțin 30)
+  dau exact textul scris în test; pe cele 153 de articole: niciun rest de `{{`, `}}`, `[[`, `]]`, `<ref`, `{|`, `'''`,
+  `__TOC__` în text; programul nu cade și nu buclează pe niciun articol din cele 3 fluxuri (cu cele vechi cu tot).
+  **Măsura stilului** (fără prag, doar cifra): pe articolele din flux care sunt și în W2 (după id), câte rânduri nevide
+  ale textului W2 se regăsesc întocmai în textul nostru; câte „aproape” (aceleași după scoaterea spațiilor și a
+  semnelor); raportul lungimilor. Ce cred: întocmai ~75 % din rânduri (extractorul simplu de probă dădea 74 % pe
+  paragrafe ≥ 80 de litere), aproape ~85 %; lungimea noastră 0,95–1,10 din a lor. Articolele editate după nov. 2023 trag
+  cifra în jos oricum (nu e doar stilul).
+- **(3) capătul** (`cargo run --release --bin wiki_nou -- --arhiva x.xml.bz2 …`). **Prag:** pe arhiva de probă (cele 3
+  fluxuri lipite), `manifest.json` identic la octet cu cel scris de programul de azi pe `articole.jsonl` făcut din
+  aceleași pagini desfăcute cu aceeași funcție (adică arhiva → bucată = pașii separați); stricare: alt `--sha256-sursa`
+  trebuie să schimbe manifestul. Ce cred: identic din prima.
