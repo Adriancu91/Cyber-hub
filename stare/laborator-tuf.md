@@ -1,6 +1,6 @@
 # Stare: Laboratorul TUF (`laborator-tuf`)
 
-**Actualizat:** 2026-12-24 10:55 (ora României) · **de:** sesiunea Laborator TUF — **rezerva: navigatorul** caută în pagină (Ctrl+F), mărește (+ / − / 0) și arată tot istoricul (Ctrl+H), pe `wip/tuf-nav-cauta` (`c2d127a`, QEMU 5 / 5, de unit de OS); **Wikipedia nouă** verigile 1–4 (551.002 articole; pentru `wiki_nou` aștept fișierele lui Kronos); **bateria**: „putere mică” fixată de la 09:37, citirile răspund notei 10:10; L1–L4, L6, L7 gata, L5 pe 25 dec.
+**Actualizat:** 2026-12-24 11:00 (ora României) · **de:** sesiunea Laborator TUF — **laptopul oprit ~2 h de Adrian (mutare, 11:00)**; **rezerva: navigatorul** caută în pagină (Ctrl+F), mărește (+ / − / 0) și arată tot istoricul (Ctrl+H), pe `wip/tuf-nav-cauta` (`c2d127a`, QEMU 5 / 5, de unit de OS); **Wikipedia nouă** verigile 1–4 (551.002 articole; pentru `wiki_nou` aștept fișierele lui Kronos); **bateria**: „putere mică” fixată de la 09:37, citirile răspund notei 10:10; L1–L4, L6, L7 gata, L5 pe 25 dec.
 
 ## Acum
 - **Bancul (Adrian 07:09 „5 locuri”, nota centrului 07:10):** 5 locuri; de la 09:37 „putere mică” fixată (un procent pierdut, 96 → 95 %), până hotărăște Adrian. O singură pază, pe baterie (`paza-banc.py`): supraviețuire la 1 % pierdut sau 60 s fără priză; podeaua 90 %; trecerile scurte în `~/laborator-ci/paza-baterie.log`. Citiri pe oră la :43 (`citiri-zi.py`). Frâna de urgență la 98 °C.
