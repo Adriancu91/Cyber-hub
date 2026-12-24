@@ -1,1 +1,1 @@
-liber · terminat 2026-12-24 13:23 · următorul pas: după răspunsurile lui Adrian la IMPERECHERE.md §6, aprinderea împerecherii; altfel ce cer probele din QEMU
+ocupat · început 2026-12-24 13:34 · sarcina: T1-b, cele două condiții ale centrului pentru fila ascunsă, apoi PROBA-T6.md · estimat gata: 14:54
