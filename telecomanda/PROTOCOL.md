@@ -1,0 +1,126 @@
+# Protocolul telecomenzii, versiunea 1 (T0-b)
+
+**Scris de:** sesiunea `telecomanda`, 24 dec 2026. Numerele de aici sunt fixe: o schimbare = versiunea 2.
+**Pe ce stă:** pe plicul „CYBER-ECRAN 1” care există deja în OS, în releu și în pagina de telefon (`TEREN.md` §1): aceleași salut, criptare și lungimi. Versiunea 1 adaugă **un cadru nou (`CEC3`)**, **mouse și taste adevărate** și **frâna pentru legături lente**. Așteaptă confirmarea centrului (`TEREN.md` §5.1).
+**Ce e probat:** doar cadrul `CEC3` (§3), în SIMULARE, cu `codec/`. Restul e formă scrisă, probată de la T0-d înainte.
+
+## 1. Plicul (neschimbat)
+- OS → pagină: **mesaje** = 4 octeți lungime (little-endian) + corp. Primii 4 octeți ai corpului spun felul: `TXT `, `CEC2`, `HSH `, `CLP `, `FIS `, `FIB ` (de azi) și cele noi: `SAL `, `CEC3`, `MOD `, `VIU `, `CUR `.
+- Pagină → OS: **rânduri** de text UTF-8 terminate cu `\n`, cel mult 512 octeți (în afară de `bucata`, ca azi).
+- Toate numerele din cadre sunt little-endian. Culorile se scriu `R G B`, câte un octet.
+
+## 2. Salutul cu versiune
+1. Sesiunea se deschide ca azi; OS-ul trimite primul `TXT `.
+2. Pagina trimite `salut 1 cec3` sau, când vrea doar să privească, `salut 1 cec3 doar-vedere`.
+3. OS-ul răspunde `SAL 1 cec3 <ce știe, despărțit prin virgule>`, din: `mouse`, `rotita`, `taste`, `text`, `copiere`, `fisiere`, `cursor`. Primul cadru de după `SAL ` e un `CEC3` întreg.
+4. Fără `SAL ` în 3 s, OS-ul e unul vechi: pagina rămâne pe `CEC2` și pe rândurile de azi (`atingere`, `text`, `tasta`).
+5. O pagină veche nu trimite `salut`: OS-ul rămâne cu ea pe `CEC2`.
+
+Cu `doar-vedere`, OS-ul nu dă controlul în acea sesiune, orice ar cere pagina.
+
+## 3. Cadrul `CEC3`
+Un cadru duce ecranul paginii de la cadrul dinainte la cel de acum. Ordinea: capul, mutările, plăcile.
+
+### 3.1 Capul (20 de octeți)
+| Octet | Mărime | Ce |
+|---|---|---|
+| 0 | 4 | `CEC3` |
+| 4 | u32 | numărul cadrului: cel dinainte + 1 |
+| 8 | u32 | numărul ultimului rând de mouse / taste (§4) făcut **înainte** să fie luată imaginea; 0 = niciunul |
+| 12 | u16 | lățimea ecranului, 1–8192 |
+| 14 | u16 | înălțimea ecranului, 1–8192 |
+| 16 | u8 | semne: 1 = **cadru întreg** (pagina pornește de la un ecran negru); 2 = **mai urmează** (bugetul s-a terminat, restul vine în cadrele următoare) |
+| 17 | u8 | câte mutări, 0–16 (0 la un cadru întreg) |
+| 18 | u16 | câte plăci |
+
+Un cadru care nu e întreg și nu are numărul așteptat sau mărimea ecranului se refuză; pagina cere `cadru-intreg`.
+Câmpul de la octetul 8 dă **întârzierea de la clic la imagine** pe ceasul paginii, fără să potrivim ceasurile.
+
+### 3.2 Mutările (12 octeți fiecare)
+Șase u16: `sx sy dx dy w h` = dreptunghiul `w × h` de la (`sx`, `sy`) e acum la (`dx`, `dy`). Toate sursele se citesc din ecranul **de dinaintea** cadrului, apoi se scriu în ordine. Folosite la text derulat și la ferestre trase.
+
+### 3.3 Plăcile
+Ecranul e tăiat în plăci de 64 × 64, numerotate pe rânduri de la 0; cele din margine pot fi mai mici. Fiecare placă din cadru:
+- u16 = numărul plăcii;
+- u8 = felul (mai jos), plus `0x80` dacă se trimite doar un dreptunghi din ea;
+- la `0x80`: 4 octeți `x y w-1 h-1`, în interiorul plăcii;
+- pixelii dreptunghiului, rând după rând, în forma felului:
+
+| Fel | Nume | Octeții |
+|---|---|---|
+| 0 | o culoare | `R G B` |
+| 1 | paletă | u8 câte culori (2–16), culorile, apoi indicii pe 1 bit (2 culori), 2 biți (3–4) sau 4 biți (5–16); primul pixel în biții de sus; fiecare rând începe la octet nou |
+| 2 | jetoane | până se umple dreptunghiul, vezi mai jos |
+| 3 | crud | `R G B` pentru fiecare pixel |
+
+Codorul alege felul cel mai scurt.
+
+### 3.4 Jetoanele (felul 2)
+„Stânga” = pixelul scris chiar înainte (negru la început; trece de la un rând la altul). „Sus” = pixelul de pe rândul dinainte al dreptunghiului. Tabela are 64 de culori, toate negre la începutul plăcii; locul unei culori `c` = `0x00RRGGBB` este `(c × 0x9E3779B1 mod 2^32) >> 26`.
+
+| Octet | Ce face |
+|---|---|
+| `00nnnnnn` | repetă pixelul din stânga de n + 1 ori |
+| `01nnnnnn` | copiază n + 1 pixeli de sus (nu pe primul rând) |
+| `10iiiiii` | un pixel cu culoarea i din tabelă |
+| `C0` + `R G B` | un pixel de culoare nouă, pusă și în tabelă la locul ei |
+| `C1` + u16 n | repetă stânga de n ori |
+| `C2` + u16 n | copiază n pixeli de sus |
+| altul | cadru stricat |
+
+### 3.5 Exemple (ecran de 128 × 64; proba `the_examples_in_the_document` le compară cu codorul)
+**A.** Primul cadru: tot ecranul `182838`. Cadru întreg, 2 plăci de o culoare:
+```
+43 45 43 33 01 00 00 00 00 00 00 00 80 00 40 00 01 00 02 00
+00 00 00 18 28 38
+01 00 00 18 28 38
+```
+**B.** După rândul nr. 41 apar 4 puncte albe la (70, 10) și unul sub primul. Placa 1, dreptunghi `6 10`, 4 × 2, paletă de 2 culori:
+```
+43 45 43 33 02 00 00 00 29 00 00 00 80 00 40 00 00 00 01 00
+01 00 81 06 0a 03 01 02 ff ff ff 18 28 38 00 70
+```
+**C.** După rândul nr. 42 punctele s-au mutat la (20, 30). O mutare, apoi locul vechi colorat la loc:
+```
+43 45 43 33 03 00 00 00 2a 00 00 00 80 00 40 00 00 01 01 00
+46 00 0a 00 14 00 1e 00 04 00 02 00
+01 00 80 06 0a 03 01 18 28 38
+```
+
+## 4. Mouse, taste, text (de la T2)
+Fiecare rând are un număr `n`, din 1 în 1, același șir pentru toate felurile.
+| Rândul | Ce |
+|---|---|
+| `m <n> <x> <y> <butoane>` | mouse-ul e la (x, y) în pixelii OS-ului; butoanele apăsate acum: 1 stânga, 2 dreapta, 4 mijloc. Clic = apăsat, apoi ridicat; tras = mai multe `m` cu butonul apăsat; dublu clic = două clicuri, îl judecă OS-ul |
+| `r <n> <x> <y> <dx> <dy>` | rotița; 120 = o treaptă; `dy` pozitiv = în jos |
+| `k <n> <1 sau 0> <cod> <modificatori>` | tastă apăsată / ridicată; codul = numele tastei din standardul W3C „UI Events code” (`KeyA`, `Enter`, `ArrowLeft`, `F5`); modificatori: 1 Shift, 2 Ctrl, 4 Alt, 8 Meta, 16 AltGr |
+| `t <n> <text>` | text gata compus (tastatura telefonului, diacritice), cel mult 200 de caractere, fără caractere de control |
+| `sus <n>` | ridică tot ce e apăsat. Pagina îl trimite când își pierde fereastra; OS-ul îl face singur la capătul sesiunii |
+
+Exemplu, un clic la (300, 200): `m 7 300 200 1`, apoi `m 8 300 200 0`.
+Pagina trimite cel mult 60 de mișcări pe secundă; schimbările de butoane pleacă toate.
+**Atingerea** (T3) nu are rânduri ale ei: pagina o preface în `m` și `r`.
+
+## 5. Ritmul și frâna
+- `primit <numărul cadrului>` — pagina îl trimite după ce a desenat cadrul. OS-ul ține **cel mult 2 cadre neconfirmate**; cât așteaptă, nu face altele, deci pagina primește mereu imaginea cea mai nouă, nu un șir vechi.
+- `ritm <cadre pe secundă> <octeți pe cadru>` — cât cere pagina. Implicit `ritm 15 65536`; `0` la octeți = fără limită. Un cadru trece peste limită cu cel mult o placă (12 295 de octeți).
+- Plafonul OS-ului cât lucrează placa e mereu mai tare decât cererea paginii.
+- `cadru-intreg` — pagina și-a pierdut copia. `verifica` și răspunsul `HSH ` rămân ca azi.
+
+## 6. Semnul de viață și reluarea
+- Pagina trimite `viu <n>` la 10 s; OS-ul răspunde `VIU <n>`.
+- Pagina fără niciun mesaj de 25 s socotește legătura căzută și o reia după 1, 2, 4, 8, apoi din 15 în 15 s.
+- OS-ul fără niciun rând de 30 s închide sesiunea și ridică tot ce era apăsat.
+- După reluare: salutul din nou, apoi cadru întreg.
+
+## 7. Modul și locul cheii
+- `MOD vedere`, `MOD control` sau `MOD ascuns` (ecranul nu se trimite), la început și la fiecare schimbare.
+- Orice sesiune începe cu `MOD vedere`. Rândurile din §4 sunt primite doar în `MOD control`; altfel, răspuns `TXT REFUZAT: …`.
+- **Locul gol pentru cheie:** rândul `dovada …` și mesajul `CER ` sunt păstrate pentru trecerea la control. Forma lor o hotărăște centrul la T2.
+- Ce cere azi „DA” de la tastatura adevărată rămâne așa.
+
+## 8. Cursorul (dacă OS-ul îl poate da separat)
+`CUR ` + u16 x + u16 y + u8 (1 = se vede). Atunci cadrele nu mai au săgeata, iar pagina o desenează singură, fără să aștepte rețeaua.
+
+## 9. Ce nu intră în versiunea 1
+Sunetul, mai multe ecrane, poze cu pierderi (hotărârea la T4, după măsurători), DEFLATE (nu e nevoie: `codec/README.md`).
