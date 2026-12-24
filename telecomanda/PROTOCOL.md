@@ -3,7 +3,7 @@
 **Scris de:** sesiunea `telecomanda`, 24 dec 2026. Numerele de aici sunt fixe: o schimbare = versiunea 2.
 **Pe ce stă:** pe plicul „CYBER-ECRAN 1” care există deja în OS, în releu și în pagina de telefon (`TEREN.md` §1): aceleași salut, criptare și lungimi. Versiunea 1 adaugă **un cadru nou (`CEC3`)**, **mouse și taste adevărate** și **frâna pentru legături lente**.
 Confirmat de centru pe 24 dec, 03:01 (`COADA.md`).
-**Ce e probat, în SIMULARE:** cadrul `CEC3` (§3) cu `codec/`; de la T0-d și salutul (§2), frâna (§5), semnul de viață, `MOD` și rândurile `m`, `k`, `t` cu pagina și OS-ul de probă (`simulator/`). Rândurile marcate **[T0-d]** sunt lămuriri adăugate atunci; niciun număr nu s-a schimbat.
+**Ce e probat, în SIMULARE:** cadrul `CEC3` (§3) cu `codec/`; de la T0-d și salutul (§2), frâna (§5), semnul de viață, `MOD` și rândurile `m`, `k`, `t` cu pagina și OS-ul de probă (`simulator/`); de la T1 și reluarea (§6). Rândurile marcate **[T0-d]** sunt lămuriri adăugate atunci; niciun număr nu s-a schimbat.
 
 ## 1. Plicul (neschimbat)
 - OS → pagină: **mesaje** = 4 octeți lungime (little-endian) + corp. Primii 4 octeți ai corpului spun felul: `TXT `, `CEC2`, `HSH `, `CLP `, `FIS `, `FIB ` (de azi) și cele noi: `SAL `, `CEC3`, `MOD `, `VIU `, `CUR `.
@@ -117,6 +117,8 @@ Pagina trimite cel mult 60 de mișcări pe secundă; schimbările de butoane ple
 - Pagina fără niciun mesaj de 25 s socotește legătura căzută și o reia după 1, 2, 4, 8, apoi din 15 în 15 s.
 - OS-ul fără niciun rând de 30 s închide sesiunea și ridică tot ce era apăsat.
 - După reluare: salutul din nou, apoi cadru întreg.
+- **[T1]** Pagina **nu** reia singură după o cheie greșită, un `REFUZAT` la salut, un record stricat sau „Închide”: acolo hotărăște omul. Controlul nu se reia niciodată singur: orice sesiune nouă începe cu `MOD vedere`.
+- **[T1]** Cele 30 s ale OS-ului contează: cât el ține sesiunea unui telefon dispărut, releul refuză telefonul care revine.
 
 ## 7. Modul și locul cheii
 - `MOD vedere`, `MOD control` sau `MOD ascuns` (ecranul nu se trimite), la început și la fiecare schimbare.

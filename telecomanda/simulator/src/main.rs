@@ -3,6 +3,8 @@
 //!
 //!   os-de-proba --port P --cheie FILE [--scena tot|mouse|scris|derulare|fereastra|poza|liniste] [--ecran 1920x1080]
 //!               [--kib N --ms N]   a slow link: N KiB in a second towards the page, N ms each way
+//!               [--pica S] [--ingheata S] [--pierde N]   once: the link cut after S seconds; nothing sent any more after S
+//!                                  seconds, the link still open; frame N lost on the way
 //!               [--vechi]          as today's OS: `CEC2`, no greeting with a version
 //!               [--raport FILE]    one line of JSON for each session (numbers and the rows received, never the key)
 
@@ -29,6 +31,9 @@ struct Args {
     kib: f64,
     delay: Duration,
     old: bool,
+    cut: Option<f64>,
+    freeze: Option<f64>,
+    lose: Option<u32>,
     report: Option<String>,
 }
 
@@ -44,6 +49,9 @@ fn args() -> Res<Args> {
         size: (w.parse()?, h.parse()?),
         kib: get("--kib").map_or(Ok(0.0), |v| v.parse())?,
         delay: Duration::from_millis(get("--ms").map_or(Ok(0), |v| v.parse())?),
+        cut: get("--pica").map(|v| v.parse()).transpose()?,
+        freeze: get("--ingheata").map(|v| v.parse()).transpose()?,
+        lose: get("--pierde").map(|v| v.parse()).transpose()?,
         old: all.iter().any(|a| a == "--vechi"),
         report: get("--raport"),
     })
@@ -81,6 +89,7 @@ struct Out {
     way: cripto::Way,
     to: Sender<(Instant, Vec<u8>)>,
     waiting: Arc<AtomicUsize>,
+    frozen: bool,
 }
 
 impl Out {
@@ -100,7 +109,7 @@ impl Out {
             }
             let _ = s.shutdown(std::net::Shutdown::Both);
         });
-        Out { way, to, waiting }
+        Out { way, to, waiting, frozen: false }
     }
     fn message(&mut self, body: &[u8]) {
         let mut all = (body.len() as u32).to_le_bytes().to_vec();
@@ -108,7 +117,9 @@ impl Out {
         for p in all.chunks(4096) {
             let r = self.way.seal(p);
             self.waiting.fetch_add(r.len(), Relaxed);
-            let _ = self.to.send((Instant::now(), r));
+            if !self.frozen {
+                let _ = self.to.send((Instant::now(), r));
+            }
         }
     }
     fn text(&mut self, t: &str) {
@@ -125,8 +136,9 @@ struct Numbers {
     rows: Vec<String>,
 }
 
-fn session(a: &Args, mut r: BufReader<TcpStream>) -> Res<Numbers> {
+fn session(a: &Args, first: bool, mut r: BufReader<TcpStream>) -> Res<Numbers> {
     let mut s = r.get_ref().try_clone()?;
+    let raw = s.try_clone()?;
     s.set_read_timeout(Some(Duration::from_secs(15)))?;
     let secret: [u8; 32] = random()?;
     let hello = [&cripto::x25519(&secret, &cripto::BASE)[..], &random::<16>()?].concat();
@@ -173,6 +185,8 @@ fn session(a: &Args, mut r: BufReader<TcpStream>) -> Res<Numbers> {
     let (mut sent, mut acked, mut input) = (0u32, 0u32, 0u32);
     let (mut period, mut budget) = (Duration::from_millis(66), 65536);
     let mut next = start;
+    let mut heard = start;
+    let past = |limit: Option<f64>| first && limit.is_some_and(|s| start.elapsed().as_secs_f64() > s);
     let password = format!("{:06}", u32::from_le_bytes(random()?) % 1_000_000);
     'session: loop {
         let wake = lines.front().map_or(next, |l| l.0.min(next)).max(Instant::now() + Duration::from_micros(200));
@@ -183,6 +197,7 @@ fn session(a: &Args, mut r: BufReader<TcpStream>) -> Res<Numbers> {
         }
         while lines.front().is_some_and(|l| l.0 <= Instant::now()) {
             let line = lines.pop_front().unwrap().1;
+            heard = Instant::now();
             let mut f = line.split(' ');
             let word = f.next().unwrap_or("");
             let rest = &line[line.len().min(word.len() + 1)..];
@@ -253,10 +268,20 @@ fn session(a: &Args, mut r: BufReader<TcpStream>) -> Res<Numbers> {
             }
         }
         let now = Instant::now();
+        if past(a.cut) {
+            println!("os-de-proba: tai legatura");
+            raw.shutdown(std::net::Shutdown::Both)?;
+            break;
+        }
+        if new && heard.elapsed() > Duration::from_secs(30) {
+            println!("os-de-proba: 30 s fara niciun rand, inchid sesiunea");
+            break;
+        }
         // An OS that knows the new greeting waits one second for it before it falls back to `CEC2`.
         if now < next || !new && !a.old && start.elapsed() < Duration::from_secs(1) {
             continue;
         }
+        out.frozen = past(a.freeze);
         // The brake: two frames not yet confirmed, or (today's OS) what the network holds.
         if new && sent.wrapping_sub(acked) >= 2 || !new && out.waiting.load(Relaxed) > 65536 {
             next = now + Duration::from_millis(1);
@@ -284,7 +309,11 @@ fn session(a: &Args, mut r: BufReader<TcpStream>) -> Res<Numbers> {
             if n.frames == 1 {
                 n.first = buf.len();
             }
-            out.message(&buf);
+            if first && a.lose == Some(sent) {
+                println!("os-de-proba: pierd cadrul {sent}");
+            } else {
+                out.message(&buf);
+            }
         }
         next = now + period;
     }
@@ -294,7 +323,7 @@ fn session(a: &Args, mut r: BufReader<TcpStream>) -> Res<Numbers> {
 fn main() -> Res<()> {
     let a = args()?;
     println!("os-de-proba: pornit, scena {}, {} x {}{}", a.scene, a.size.0, a.size.1, if a.old { ", ca OS-ul de azi" } else { "" });
-    loop {
+    for turn in 0.. {
         let r = match wait_for_page(a.port) {
             Ok(r) => r,
             Err(e) => {
@@ -303,7 +332,7 @@ fn main() -> Res<()> {
                 continue;
             }
         };
-        match session(&a, r) {
+        match session(&a, turn == 0, r) {
             Ok(mut n) => {
                 n.ms.sort_by(f64::total_cmp);
                 let line = format!(
@@ -319,4 +348,5 @@ fn main() -> Res<()> {
         }
         std::thread::sleep(Duration::from_millis(300));
     }
+    Ok(())
 }

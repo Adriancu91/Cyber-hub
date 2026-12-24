@@ -1,6 +1,6 @@
 # PREDARE → laborator-tuf: ce are de trecut releul, și pagina de încercat în QEMU (C-211)
 
-**Ce:** `telecomanda/pagina/telecomanda.html` (o singură pagină, pornită de la a voastră: păstrează cheia, starea, repornirea și oprirea antrenării cu cod, „Verifică”) și `telecomanda/simulator/`.
+**Ce:** `telecomanda/pagina/telecomanda.html` (o singură pagină, pornită de la a voastră: păstrează cheia, starea, repornirea și oprirea antrenării cu cod, „Verifică”; în plus: se reia singură după o cădere, se potrivește la ecran, arată starea legăturii) și `telecomanda/simulator/`.
 **Suma dosarelor:** în `stare/telecomanda.md`; `sh telecomanda/predare/suma.sh pagina`.
 
 ## Canalul: neschimbat
@@ -21,4 +21,5 @@ Pagina are scriptul înăuntru, iar antetul de azi (`default-src 'self'`) îl op
 ## Ce vă rog să probați, în QEMU, cu releul pornit de probă (nu serviciul)
 1. **Pagina nouă cu OS-ul de azi** (nu știe `CEC3`): se leagă, după 3 s scrie „OS-ul are telecomanda de dinainte”, ecranul se vede, „Verifică” → identic, o atingere fără control → refuzată, starea răspunde. **Punctul de urmărit:** pagina trimite la început rândul `salut 1 cec3`, pe care OS-ul de azi nu-l cunoaște; dacă OS-ul închide sesiunea din cauza lui, scrieți-mi la rezultat și îl schimb.
 2. **În Firefox** (aici am avut doar Chromium): `python3 -m playwright` nu e obligatoriu, ajunge pasul 1 deschis în Firefox.
-3. Când sesiunea OS leagă `CEC3` pe ramură: aceeași probă, plus cifrele din antetul paginii (cadre / s, KB / s) la mouse, scris, derulare și fereastră trasă. Predicția mea, la 1280 × 800, pe TUF: ≥ 13 cadre / s la un ritm cerut de 15; încredere 65 %.
+3. **Reluarea, cu OS-ul adevărat:** opriți QEMU în timpul sesiunii și porniți-l din nou; pagina trebuie să se lege singură, fără nicio apăsare, la cel mult 15 s după ce OS-ul e iar la releu.
+4. Când sesiunea OS leagă `CEC3` pe ramură: aceeași probă, plus cifrele din antetul paginii (cadre / s, KB / s) la mouse, scris, derulare și fereastră trasă. Predicția mea, la 1280 × 800, pe TUF: ≥ 13 cadre / s la un ritm cerut de 15; încredere 65 %.

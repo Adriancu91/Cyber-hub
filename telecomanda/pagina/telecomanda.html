@@ -7,54 +7,71 @@
 <title>Telecomanda Cyber Universe</title>
 <style>
   :root { color-scheme: dark; --fond: #10141a; --panou: #1b222c; --linie: #39424e; --text: #e6edf3; --slab: #9aa6b4;
-    --accent: #2f7be8; --bine: #4ec98a; --rau: #ff7b72; }
+    --accent: #2f7be8; --bine: #4ec98a; --mediu: #e3b341; --rau: #ff7b72; }
   * { box-sizing: border-box; }
   [hidden] { display: none !important; }
-  body { margin: 0; background: var(--fond); color: var(--text); font: 16px/1.4 system-ui, sans-serif; }
-  header { padding: 8px 12px; background: var(--panou); display: flex; gap: 4px 12px; align-items: baseline; flex-wrap: wrap; }
+  body { margin: 0; height: 100vh; height: 100dvh; display: flex; flex-direction: column; background: var(--fond);
+    color: var(--text); font: 16px/1.4 system-ui, sans-serif; }
+  header { padding: 6px 12px; background: var(--panou); display: flex; gap: 2px 12px; align-items: baseline; flex-wrap: wrap; }
   header b { flex: 1; }
   #stare { font-size: 14px; color: var(--slab); }
-  #stare.bine { color: var(--bine); } #stare.rau { color: var(--rau); }
+  #stare.bine { color: var(--bine); } #stare.mediu { color: var(--mediu); } #stare.rau { color: var(--rau); }
   #cifre { font-size: 13px; color: var(--slab); font-variant-numeric: tabular-nums; }
-  main { padding: 8px; }
-  #intrare { max-width: 420px; margin: 24px auto; display: grid; gap: 10px; }
+  #legatura { font-size: 13px; color: var(--slab); }
+  #legatura::before { content: ""; display: inline-block; width: 9px; height: 9px; border-radius: 50%; margin-right: 5px;
+    background: currentColor; }
+  #legatura.bine { color: var(--bine); } #legatura.mediu { color: var(--mediu); } #legatura.rau { color: var(--rau); }
+  #intrare { width: calc(100% - 24px); max-width: 420px; margin: 24px auto; display: grid; gap: 10px; }
   input[type=password], input[type=text] { width: 100%; padding: 10px; font-size: 16px; border-radius: 8px;
     border: 1px solid var(--linie); background: #0b0f14; color: var(--text); }
-  button { padding: 10px 12px; font-size: 15px; border-radius: 8px; border: 1px solid var(--linie); background: var(--panou);
+  button { padding: 8px 12px; font-size: 15px; border-radius: 8px; border: 1px solid var(--linie); background: var(--panou);
     color: var(--text); min-width: 44px; min-height: 44px; }
   button.principal { background: var(--accent); border-color: var(--accent); color: #fff; }
   button.pericol { border-color: #a5432f; }
   :focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
-  #panza { width: 100%; height: auto; display: block; background: #000; touch-action: manipulation; border-radius: 4px; }
+  #ecran { flex: 1; min-height: 0; display: flex; flex-direction: column; }
+  /* The place of the picture. `margin: auto` keeps it in the middle, and lets it be scrolled when it is larger. */
+  #loc { flex: 1; min-height: 0; overflow: auto; display: flex; background: #000; }
+  #panza { display: block; margin: auto; flex: none; touch-action: manipulation; }
+  #panza.vechi { opacity: .45; }
+  #bara { display: flex; flex-wrap: wrap; gap: 6px; padding: 6px 8px; align-items: center; background: var(--panou); }
+  #ultim { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-size: 13px; color: var(--slab); }
+  #b-gata { margin-left: auto; }
+  @media (max-width: 520px) { #ultim { display: none; } }
+  #comenzi { max-height: 45vh; overflow-y: auto; padding: 0 8px 8px; }
   .rand { display: flex; gap: 6px; flex-wrap: wrap; margin-top: 8px; }
   .rand input { flex: 1; min-width: 140px; }
   #mesaje { margin-top: 8px; font-size: 13px; color: var(--slab); max-height: 7.5em; overflow-y: auto; white-space: pre-wrap; }
   label { font-size: 14px; color: var(--slab); }
+  /* Only the picture: the bars go, one small button stays. */
+  #iesire { position: fixed; top: 8px; right: 8px; opacity: .6; }
+  body.plin header, body.plin #bara, body.plin #comenzi { display: none; }
 </style>
 </head>
 <body>
 <header>
   <b>Telecomanda</b>
   <span id="cifre"></span>
+  <span id="legatura" hidden></span>
   <span id="stare" role="status">neconectat</span>
 </header>
-<main>
-  <section id="intrare">
-    <p>Scrie cheia telecomenzii (aceeași ca în <code>telecomanda.cheie</code> de pe stick). Cheia rămâne doar în acest
-      aparat: releul de pe TUF nu o vede și nu o primește.</p>
-    <input id="cheie" type="password" autocomplete="off" autocapitalize="off" spellcheck="false"
-      aria-label="cheia telecomenzii" placeholder="cheia (16–256 caractere)">
-    <label><input id="tine" type="checkbox"> ține minte cheia pe acest aparat</label>
-    <label><input id="doar" type="checkbox"> doar privesc (fără control în această sesiune)</label>
-    <button id="conecteaza" class="principal">Conectează</button>
-  </section>
-  <section id="ecran" hidden>
-    <canvas id="panza" width="640" height="400" aria-label="ecranul OS-ului"></canvas>
+<section id="intrare">
+  <p>Scrie cheia telecomenzii (aceeași ca în <code>telecomanda.cheie</code> de pe stick). Cheia rămâne doar în acest
+    aparat: releul de pe TUF nu o vede și nu o primește.</p>
+  <input id="cheie" type="password" autocomplete="off" autocapitalize="off" spellcheck="false"
+    aria-label="cheia telecomenzii" placeholder="cheia (16–256 caractere)">
+  <label><input id="tine" type="checkbox"> ține minte cheia pe acest aparat</label>
+  <label><input id="doar" type="checkbox"> doar privesc (fără control în această sesiune)</label>
+  <button id="conecteaza" class="principal">Conectează</button>
+</section>
+<section id="ecran" hidden>
+  <div id="loc"><canvas id="panza" width="640" height="400" aria-label="ecranul OS-ului"></canvas></div>
+  <div id="comenzi" hidden>
     <div class="rand">
       <button id="b-control">Cere control</button>
       <button id="b-vedere">Doar vedere</button>
       <button id="b-verifica">Verifică</button>
-      <button id="b-gata" class="pericol">Închide</button>
+      <button id="b-stare">Starea</button>
     </div>
     <div class="rand" id="r-parola" hidden>
       <input id="parola" type="text" inputmode="numeric" autocomplete="off" aria-label="parola de pe ecranul OS-ului"
@@ -68,13 +85,21 @@
     </div>
     <div class="rand" id="taste"></div>
     <div class="rand">
-      <button id="b-stare">Starea</button>
       <button id="b-antrenare" class="pericol">Oprește antrenarea</button>
       <button id="b-reporneste" class="pericol">Repornește</button>
     </div>
     <div id="mesaje"></div>
-  </section>
-</main>
+  </div>
+  <div id="bara">
+    <button id="b-comenzi" aria-expanded="false" aria-controls="comenzi">Comenzi</button>
+    <button id="b-marime" title="cum se așază ecranul OS-ului în pagină">Încape</button>
+    <button id="b-plin" title="doar ecranul OS-ului">Tot ecranul</button>
+    <span id="ultim"></span>
+    <button id="b-reia" class="principal" hidden>Reia acum</button>
+    <button id="b-gata" class="pericol">Închide</button>
+  </div>
+  <button id="iesire" hidden aria-label="arată din nou barele">✕</button>
+</section>
 <script>
 // ===== 1. CRIPTAREA: laborator-tuf/releu/pagina/cripto.js, octet cu octet (proba o compara). Nu se schimba aici. =====
 // The phone page's cryptography (C-198 2.6, lab side). Written from scratch, from the standards only:
@@ -362,6 +387,8 @@ const Ecran = (() => {
   const MAX_SIDE = 8192;
   const MSG_MAX = 64 * 1024 * 1024;
   const text = (b) => new TextDecoder().decode(b);
+  // An error after which the page must not dial again by itself: a person has to look (a wrong key, above all).
+  const definitiv = (why) => Object.assign(new Error(why), { definitiv: true });
 
   function concat(a, b) {
     const out = new Uint8Array(a.length + b.length);
@@ -413,10 +440,10 @@ const Ecran = (() => {
       let at = 0;
       while (buf.length - at >= 2) {
         const len = (buf[at] << 8) | buf[at + 1];
-        if (len < 16 || len > MAX_PLAIN + 16) throw new Error("record cu lungime greșită");
+        if (len < 16 || len > MAX_PLAIN + 16) throw definitiv("record cu lungime greșită");
         if (buf.length - at < 2 + len) break;
         const p = C.open(this.keys.recv, nonce(this.recvSeq), buf.subarray(at, at + 2), buf.subarray(at + 2, at + 2 + len));
-        if (p === null) throw new Error("record stricat (cheie greșită sau octeți schimbați)");
+        if (p === null) throw definitiv("record stricat (cheie greșită sau octeți schimbați)");
         this.recvSeq++;
         plains.push(p);
         at += 2 + len;
@@ -660,7 +687,7 @@ const Ecran = (() => {
 
   // One session over a byte transport. `trimite(bytes)` sends raw bytes; the owner calls `primit(bytes)` with what
   // arrives and gets the events: text(t), salut(ce stie), mod(m), cadru(info), verificat(ok, number), copiere(t),
-  // viu(n), eroare(why), gata(why).
+  // viu(n), eroare(why), gata(why, definitiv).
   class Sesiune {
     constructor(cheie, doarVedere, trimite, ev) {
       this.cheie = C.utf8(cheie.trim());
@@ -686,10 +713,11 @@ const Ecran = (() => {
       return k.length >= 16 && k.length <= 256 && /^[\x21-\x7e]+$/.test(k);
     }
 
-    inchide(why) {
+    // `definitiv` = the page must not dial again by itself.
+    inchide(why, definitiv) {
       if (this.stare !== "inchis") {
         this.stare = "inchis";
-        this.ev.gata(why);
+        this.ev.gata(why, !!definitiv);
       }
     }
 
@@ -700,7 +728,7 @@ const Ecran = (() => {
         this.pas();
       } catch (e) {
         this.ev.eroare(e.message);
-        this.inchide(e.message);
+        this.inchide(e.message, e.definitiv);
       }
     }
 
@@ -708,16 +736,16 @@ const Ecran = (() => {
       if (this.stare === "salut") {
         const nl = this.buf.indexOf(10);
         if (nl < 0) {
-          if (this.buf.length > 64) throw new Error("nu e telecomanda OS-ului");
+          if (this.buf.length > 64) throw definitiv("nu e telecomanda OS-ului");
           return;
         }
         for (let i = 0; i < GREETING.length; i++) {
-          if (this.buf[i] !== GREETING[i]) throw new Error("nu e telecomanda OS-ului");
+          if (this.buf[i] !== GREETING[i]) throw definitiv("nu e telecomanda OS-ului");
         }
         const rest = text(this.buf.subarray(GREETING.length));
         if (rest.startsWith("REFUZAT")) {
           if (!rest.includes("\n")) return;
-          throw new Error(rest.trim());
+          throw definitiv(rest.trim());
         }
         if (this.buf.length < GREETING.length + HELLO_LEN) return;
         const osHello = this.buf.slice(GREETING.length, GREETING.length + HELLO_LEN);
@@ -727,14 +755,14 @@ const Ecran = (() => {
         const pageHello = concat(C.x25519Base(secret), r.subarray(32, 48));
         const keys = derive(this.cheie, secret, osHello, pageHello);
         secret.fill(0);
-        if (!keys) throw new Error("răspuns ciudat de la OS");
+        if (!keys) throw definitiv("răspuns ciudat de la OS");
         this.canal = new Canal(keys);
         this.trimite(concat(pageHello, this.canal.seal(C.utf8("AUTH"))));
         this.stare = "raspuns";
       }
       if (this.stare === "raspuns") {
         if (this.buf.length < 2) return;
-        if (this.buf[0] === 0x47 && this.buf[1] === 0x52) throw new Error("cheie greșită (GRESIT)");
+        if (this.buf[0] === 0x47 && this.buf[1] === 0x52) throw definitiv("cheie greșită (GRESIT)");
         this.stare = "sesiune";
       }
       if (this.stare === "sesiune") {
@@ -779,7 +807,7 @@ const Ecran = (() => {
         if (/^REPORNESC/.test(t)) this.rand("gata");
       } else if (tip === "SAL ") {
         const [v, format, stie] = text(b.subarray(4)).trim().split(" ");
-        if (v !== "1" || format !== "cec3") throw new Error("OS-ul vorbește altă versiune a telecomenzii");
+        if (v !== "1" || format !== "cec3") throw definitiv("OS-ul vorbește altă versiune a telecomenzii");
         this.nou = true;
         this.stie = new Set((stie || "").split(",").filter(Boolean));
         this.ev.salut(this.stie);
@@ -839,13 +867,17 @@ const Ecran = (() => {
 if (typeof document !== "undefined") (() => {
   const $ = (id) => document.getElementById(id);
   const STORE = "telecomanda.cheie";
-  let ses = null, ws = null, ctx = null, imagine = null, desenat = false, ceas = 0;
+  let ses = null, ws = null, ctx = null, imagine = null, desenat = false;
   let ultimul = 0;           // when the last bytes came
+  // The link: `vreau` = the user wants to be connected; the page dials again by itself until `Închide`.
+  let vreau = false, afost = false, incercari = 0, deCand = 0, ceasReluare = 0, reiaLa = 0;
+  let viu = null, dus = 0;   // the sign of life on its way [number, when]; how long the last one took, ms
+  const PAUZE = [1, 2, 4, 8, 15]; // seconds before each new try, the last one for all that follow
   let info = null;           // the last frame not yet drawn
   let munca = 0;             // ms spent on what came since the last drawing (records, frame)
   const asteapta = [];       // [row number, when it was sent]: clicks whose picture has not come yet
   // Numbers for the header and for the test (`window.cifre`): never the key, never what is on the screen.
-  const cifre = window.cifre = { cadre: [], octeti: [], cost: [], clic: [], verificat: [], nou: null };
+  const cifre = window.cifre = { cadre: [], octeti: [], cost: [], clic: [], verificat: [], nou: null, legari: 0, cazut: [], reluat: [] };
   const tine = (lista, v) => { lista.push(v); if (lista.length > 4000) lista.shift(); };
 
   function stare(text, fel) {
@@ -857,6 +889,7 @@ if (typeof document !== "undefined") (() => {
     const m = $("mesaje");
     const ora = new Date().toLocaleTimeString("ro-RO", { hour: "2-digit", minute: "2-digit", second: "2-digit" });
     m.textContent = (ora + "  " + text + "\n" + m.textContent).slice(0, 4000);
+    $("ultim").textContent = text;
   }
 
   function trimite(line) {
@@ -881,6 +914,12 @@ if (typeof document !== "undefined") (() => {
       p.height = c.h;
       imagine = new ImageData(new Uint8ClampedArray(c.px.buffer), c.w, c.h);
       c.atins = [0, 0, c.w, c.h];
+      aseaza();
+    }
+    // Only a picture of the link that is alive now is shown as such (a drawing asked for just before the fall is not).
+    if (p.classList.contains("vechi") && ses.stare === "sesiune") {
+      p.classList.remove("vechi");
+      if (cifre.cazut.length > cifre.reluat.length) cifre.reluat.push(t);
     }
     const [x0, y0, x1, y1] = c.atins;
     ctx.putImageData(imagine, 0, 0, x0, y0, x1 - x0, y1 - y0);
@@ -896,16 +935,66 @@ if (typeof document !== "undefined") (() => {
     info = null;
   }
 
-  // Once a second: the figures in the header; every 10 s the sign of life; 25 s of silence = the link is dead.
+  // How the OS's screen sits in the page: whole, as wide as the page, or one OS pixel = one pixel of this screen.
+  const MARIMI = ["Încape", "Pe lățime", "Mărime 1:1"];
+  let marime = 0;
+
+  function aseaza() {
+    const p = $("panza"), loc = $("loc");
+    $("b-marime").textContent = MARIMI[marime];
+    // Without the scroll bars of the mode before, else they would take from the place.
+    loc.style.overflow = marime === 0 ? "hidden" : "auto";
+    const incape = Math.min(loc.clientWidth / p.width, loc.clientHeight / p.height);
+    const scara = [incape, loc.clientWidth / p.width, 1 / (window.devicePixelRatio || 1)][marime];
+    p.style.width = p.width * scara + "px";
+    p.style.height = p.height * scara + "px";
+    p.style.imageRendering = scara * (window.devicePixelRatio || 1) >= 2 ? "pixelated" : "auto";
+  }
+
+  function plin(da) {
+    document.body.classList.toggle("plin", da);
+    $("iesire").hidden = !da;
+    // Where the browser has no full screen (some phones), the bars still go.
+    if (da && document.documentElement.requestFullscreen) document.documentElement.requestFullscreen().catch(() => {});
+    if (!da && document.fullscreenElement) document.exitFullscreen().catch(() => {});
+    aseaza();
+  }
+
+  function comenzi(da) {
+    $("comenzi").hidden = !da;
+    $("b-comenzi").setAttribute("aria-expanded", String(da));
+  }
+
+  function legatura(fel, text) {
+    $("legatura").hidden = !fel;
+    $("legatura").className = fel;
+    $("legatura").textContent = text;
+  }
+
+  function semn(acum) {
+    viu = [Math.floor(acum), acum];
+    ses.rand("viu " + viu[0]);
+  }
+
+  // Once a second: the figures and the state of the link; the sign of life; the time until the next try.
   function secunda() {
     const acum = performance.now();
+    if (ceasReluare) stare(`legătura a căzut; reiau în ${Math.max(1, Math.ceil((reiaLa - acum) / 1000))} s`, "mediu");
+    if (!ses || ses.stare !== "sesiune") return;
     const cadre = cifre.cadre.filter((t) => t > acum - 1000).length;
     const octeti = cifre.octeti.filter((o) => o[0] > acum - 1000).reduce((s, o) => s + o[1], 0);
     const clic = cifre.clic.length ? ` · clic ${Math.round(cifre.clic[cifre.clic.length - 1])} ms` : "";
     $("cifre").textContent = `${cadre} cadre/s · ${Math.round(octeti / 1024)} KB/s${clic}`;
-    if (!ses || !ses.nou) return;
-    if (acum - ultimul > 25000) ses.inchide("nu mai vine nimic de la OS");
-    else if (Math.floor(acum / 10000) !== Math.floor((acum - 1000) / 10000)) ses.rand("viu " + Math.floor(acum / 1000));
+    // An OS from before sends nothing while its screen rests: silence says nothing there.
+    if (!ses.nou) return;
+    const liniste = acum - ultimul;
+    if (liniste > 25000) {
+      ses.inchide("nu mai vine nimic de la OS");
+      return;
+    }
+    if (liniste > 12000) legatura("rau", `tăcere de ${Math.floor(liniste / 1000)} s`);
+    else if (dus) legatura(dus <= 150 ? "bine" : dus <= 600 ? "mediu" : "rau", `${dus <= 150 ? "bună" : dus <= 600 ? "înceată" : "slabă"}, ${Math.round(dus)} ms`);
+    if (!viu || acum - viu[1] >= 10000) semn(acum);
   }
 
   function conecteaza() {
@@ -918,17 +1007,91 @@ if (typeof document !== "undefined") (() => {
       if ($("tine").checked) localStorage.setItem(STORE, cheie.trim());
       else localStorage.removeItem(STORE);
     } catch (e) { mesaj("aparatul nu mă lasă să țin minte cheia"); }
+    vreau = true;
+    afost = false;
+    incercari = 0;
+    leaga();
+  }
+
+  // Back to the page with the key.
+  function inapoi() {
+    vreau = false;
+    clearTimeout(ceasReluare);
+    ceasReluare = 0;
+    $("cifre").textContent = "";
+    legatura("", "");
+    $("b-reia").hidden = true;
+    $("r-parola").hidden = true;
+    if (document.body.classList.contains("plin")) plin(false);
+    $("intrare").hidden = false;
+    $("ecran").hidden = true;
+  }
+
+  // The link ended. A wrong key or `Închide` ends there; anything else is taken up again, the last picture stays, dimmed.
+  function cazut(why, definitiv) {
+    // Only what was connected once is taken up again; a first try that fails says why and stops.
+    if (!vreau || !afost || definitiv) {
+      stare("deconectat: " + why, "rau");
+      inapoi();
+      return;
+    }
+    const acum = performance.now();
+    if (deCand && acum - deCand > 10000) incercari = 0; // it had held for a while: start from the short pause
+    if (deCand) {
+      cifre.cazut.push(acum);
+      mesaj("legătura a căzut: " + why);
+    }
+    deCand = 0;
+    $("panza").classList.add("vechi");
+    $("cifre").textContent = "";
+    legatura("", "");
+    $("r-parola").hidden = true;
+    $("b-reia").hidden = false;
+    const pauza = PAUZE[Math.min(incercari++, PAUZE.length - 1)] * 1000;
+    reiaLa = acum + pauza;
+    clearTimeout(ceasReluare);
+    ceasReluare = setTimeout(reia, pauza);
+    secunda();
+  }
+
+  function reia() {
+    // A hidden page waits until it is seen again (visibilitychange calls here).
+    if (!ceasReluare || document.hidden) return;
+    clearTimeout(ceasReluare);
+    ceasReluare = 0;
+    leaga();
+  }
+
+  // The page is seen again, or the network came back: no waiting.
+  function treaz() {
+    if (document.hidden) return;
+    if (ceasReluare) reia();
+    else if (ses && ses.nou && ses.stare === "sesiune") {
+      if (performance.now() - ultimul > 25000) ses.inchide("nu mai vine nimic de la OS");
+      else semn(performance.now());
+    }
+  }
+
+  function leaga() {
     const url = (location.protocol === "https:" ? "wss://" : "ws://") + location.host + "/telefon";
-    stare("mă conectez…");
+    stare(afost ? "mă leg din nou…" : "mă conectez…", afost ? "mediu" : "");
     const w = ws = new WebSocket(url);
     w.binaryType = "arraybuffer";
     asteapta.length = 0;
+    info = null;
+    viu = null;
+    dus = 0;
     cifre.nou = null;
-    const s = ses = new Ecran.Sesiune(cheie, $("doar").checked, (b) => w.readyState === 1 && w.send(b), {
+    cifre.legari++;
+    let deschis = false;
+    const s = ses = new Ecran.Sesiune($("cheie").value, $("doar").checked, (b) => w.readyState === 1 && w.send(b), {
       text: (t) => {
         // The OS's answers, without the `TXT ` in front.
         mesaj(t);
         if (/^OK:/.test(t)) {
+          afost = true;
+          deCand = performance.now();
+          $("b-reia").hidden = true;
           stare("conectat (doar vedere)", "bine");
           // No answer to the greeting in 3 s: an OS from before, the page stays on its frames and rows.
           setTimeout(() => {
@@ -940,11 +1103,18 @@ if (typeof document !== "undefined") (() => {
         }
         if (/^CONTROL OK/.test(t)) stare("conectat, cu control", "bine");
         if (/^VEDERE|^CONTROL OPRIT/.test(t)) stare("conectat (doar vedere)", "bine");
-        if (/^CONTROL:/.test(t)) $("r-parola").hidden = false;
-        // The session has already answered `gata`: the OS restarts at once.
-        if (/^REPORNESC/.test(t)) stare("OS-ul repornește; conectează-te din nou peste un minut", "bine");
+        if (/^CONTROL:/.test(t)) {
+          comenzi(true);
+          $("r-parola").hidden = false;
+          $("parola").focus();
+        }
+        // The session has already answered `gata`: the OS restarts at once, and the page waits for it.
+        if (/^REPORNESC/.test(t)) mesaj("OS-ul repornește; mă leg singur când e gata");
       },
-      salut: () => { cifre.nou = true; },
+      salut: () => {
+        cifre.nou = true;
+        semn(performance.now());
+      },
       mod: (m) => stare({ control: "conectat, cu control", ascuns: "OS-ul ascunde ecranul acum" }[m] || "conectat (doar vedere)", "bine"),
       cadru: (i, octeti) => {
         info = i;
@@ -959,36 +1129,41 @@ if (typeof document !== "undefined") (() => {
         mesaj(ok ? `cadrul ${n}: copia e identică cu ecranul OS-ului` : `cadrul ${n}: copia DIFERĂ`);
       },
       copiere: (t) => mesaj("memoria de copiere a OS-ului: " + t),
-      viu: () => {},
+      viu: (n) => { if (viu && viu[0] === n) dus = performance.now() - viu[1]; },
       eroare: (e) => mesaj("eroare: " + e),
-      gata: (why) => {
-        stare("deconectat: " + why, "rau");
+      gata: (why, definitiv) => {
         try { w.close(); } catch (e) { /* already closed */ }
+        if (ses === s) cazut(why, definitiv);
       },
     });
     ultimul = performance.now();
     w.onopen = () => {
+      deschis = true;
       $("intrare").hidden = true;
       $("ecran").hidden = false;
-      stare("legat la releu, aștept OS-ul…");
-      clearInterval(ceas);
-      ceas = setInterval(secunda, 1000);
+      if (!afost) stare("legat la releu, aștept OS-ul…");
+      aseaza();
     };
     w.onmessage = (e) => {
+      if (ses !== s) return;
       const t = ultimul = performance.now();
       s.primit(new Uint8Array(e.data));
       munca += performance.now() - t;
     };
-    w.onerror = () => stare("releul nu răspunde (OS-ul nu e legat sau altă sesiune merge)", "rau");
-    w.onclose = () => {
-      s.inchide("legătura s-a închis");
-      if (ses !== s) return;
-      clearInterval(ceas);
-      $("cifre").textContent = "";
-      $("intrare").hidden = false;
-      $("ecran").hidden = true;
-      $("r-parola").hidden = true;
-    };
+    w.onclose = () => s.inchide(deschis ? "legătura s-a închis" : "releul nu răspunde (OS-ul nu e legat sau altă sesiune merge)");
+  }
+
+  // `Închide`: the OS closes at `gata`; if it does not answer, the page closes in a second.
+  function inchide() {
+    vreau = false;
+    const s = ses;
+    if (ceasReluare || !s || !s.rand("gata")) {
+      if (s) s.inchide("închis de tine");
+      stare("închis");
+      inapoi();
+      return;
+    }
+    setTimeout(() => s.inchide("închis de tine"), 1000);
   }
 
   // A touch or click on the canvas, in the OS's pixels: pressed and released there (an OS from before: `atingere x y`).
@@ -1054,10 +1229,26 @@ if (typeof document !== "undefined") (() => {
       trimite("parola " + $("parola").value.trim());
       $("parola").value = "";
       $("r-parola").hidden = true;
+      $("parola").blur();
     };
     $("b-vedere").onclick = () => trimite("vedere");
     $("b-verifica").onclick = () => trimite("verifica");
-    $("b-gata").onclick = () => trimite("gata");
+    $("b-gata").onclick = inchide;
+    $("b-reia").onclick = reia;
+    $("b-comenzi").onclick = () => comenzi($("comenzi").hidden);
+    $("b-marime").onclick = () => {
+      marime = (marime + 1) % MARIMI.length;
+      aseaza();
+    };
+    $("b-plin").onclick = () => plin(true);
+    $("iesire").onclick = () => plin(false);
+    document.addEventListener("fullscreenchange", () => {
+      if (!document.fullscreenElement && document.body.classList.contains("plin")) plin(false);
+    });
+    new ResizeObserver(aseaza).observe($("loc"));
+    document.addEventListener("visibilitychange", treaz);
+    window.addEventListener("online", treaz);
+    setInterval(secunda, 1000);
     $("b-text").onclick = scrie;
     $("text").onkeydown = (e) => {
       if (e.key === "Enter") {

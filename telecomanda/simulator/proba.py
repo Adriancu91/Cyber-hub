@@ -110,7 +110,14 @@ def state(page, start, seconds=10):
     until(page, f"document.getElementById('stare').textContent.startsWith({json.dumps(start)})", seconds)
 
 
+def commands(page):
+    """Opens the panel with the buttons."""
+    if page.locator("#comenzi").is_hidden():
+        page.click("#b-comenzi")
+
+
 def control(page, setup):
+    commands(page)
     page.click("#b-control")
     password = setup.os.wait("parola ").split()[-1]
     page.wait_for_selector("#r-parola:not([hidden])")
@@ -154,6 +161,7 @@ def scene(browser, name, link, old=False, clicks=24, picture=None):
                "octeti_cadru": statistics.mean([b for t, b in c["octeti"] if t > t0] or [0]),
                "clic_med": pct(c["clic"], 0.5), "clic_p95": pct(c["clic"], 0.95), "clicuri": len(c["clic"]),
                "cost": pct(c["cost"][1:], 0.5), "cost_primul": c["cost"][0]}
+        commands(page)
         page.click("#b-verifica")
         until(page, "cifre.verificat.length > 0")
         row["identic"] = page.evaluate("cifre.verificat[0]")
@@ -210,6 +218,7 @@ def main():
         page.click("#conecteaza")
         state(page, "conectat (doar vedere)")
         until(page, "cifre.nou === true")
+        commands(page)
         page.click("#b-control")
         until(page, "document.getElementById('mesaje').textContent.includes('REFUZAT')")
         check("doar privit: controlul e refuzat", page.locator("#r-parola").is_hidden())
