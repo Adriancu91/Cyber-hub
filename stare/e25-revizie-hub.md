@@ -1,20 +1,20 @@
 GATA
 # Stare: Echipa 25 — revizia hub-ului (`e25-revizie-hub`)
 
-**Actualizat:** 2026-12-23 19:56 (ora României) · **de:** sesiunea e25-revizie-hub, a treia
+**Actualizat:** 2026-12-24 07:58 (ora României) · **de:** sesiunea e25-revizie-hub, a patra (runda a patra, nota centrului 24 dec 07:30)
 
 ## Acum
-- **Toate cele 5 capitole gata**, în `echipa-25/e25-revizie-hub/RAPORT.md`. Nimic schimbat în afara dosarului meu.
-- Cap. 3 (fișiere vechi / peste limite), cele mai grave: `placa/COADA.md` „Acum” și `ACUM.md` arată K-C1 încă neînceput (3.1, 3.2); 1.1 și 1.5 aplicate doar în `COMENZI` / `DECIZII`, nu și în `RESURSE` / `PROIECTE` (3.3); `PLAN-OS.md` fără stări din 17 dec (3.4); semnul `in-lucru` al Laboratorului nu e semn, al Examenelor trece de 3 ore (3.5).
-- Cap. 4 (dubluri / arhivă): `PLAN-15DEC.md` (întâi 4 reguli de mutat în `centru/PREDARE.md`), `README.md` + `PANOU.md`, `integrare/` vechi, 8 fișiere vechi ale Laboratorului, `idei/` fără regulă de arhivare, amintirea „2 din 4” aproape de condiție.
-- Cap. 5 (igiena): 0 chei, 0 parole. Locurile găsite — doar fișier, rând și fel — sunt în `RAPORT.md` 5.1 (6 rânduri).
+- **Runda a patra gata:** toate cele 4 părți cerute sunt fișiere gata de pus, în `echipa-25/e25-revizie-hub/gata/`. Nimic schimbat în afara dosarului meu.
+- (1) `COMENZI.md` 93,2 KB → **74,6 KiB**, fără nicio notă a centrului de la C-205 / C-210 / C-211 atinsă; (2) `laborator-tuf/COADA-UNELTE.md` 181 → **87** de rânduri, „Coada de acum” și G0–G3 neatinse; (3) `ACUM.md` și „Acum” din `placa/COADA.md` după `centru/PREDARE.md` 07:45; (4) 13 propuneri vechi făcute fișiere sau înlocuiri (+ prelungirea Echipei 25 în REGULI / DECIZII), 15 lăsate centrului, cu motivul.
+- Programele lucrează pe forma de azi a fișierelor (nu pe o copie veche); ce nu se mai potrivește se sare și se spune.
 
 ## Predat
-- PREDARE → centru: `echipa-25/e25-revizie-hub/RAPORT.md`, cap. 1–5 — se verifică deschizând fișierul și rândul numit la fiecare propunere; la cap. 5 centrul caută singur, după fișier, rând și fel. Ce e „probabil” cere o a doua privire.
-- `PREDICTIE.md` (cu „Ieșit” la fiecare capitol), `PROVENIENTA.md`.
+- PREDARE → centru: `echipa-25/e25-revizie-hub/gata/` — întâi `gata/CITESTE.md`; aplicarea: `bash echipa-25/e25-revizie-hub/gata/aplica.sh` (trei commituri: copiile întregi în `arhiva/2026-12-24/`, versiunile scurte, partea 4; fără push; `--fara-4` = doar 1–3). Se verifică cu `--verifica` la cele două programe de scurtare (le rulează și scriptul); probat de două ori pe o clonă a hub-ului, exit 0.
+- `PREDICTIE.md` (rândul R4, cu „Ieșit”), `PROVENIENTA.md`, `RAPORT.md` (capitolele 1–5, neschimbate).
 
 ## Urmează
-- Nimic. Doar dacă centrul lasă o notă nouă la sfârșitul `SARCINA.md` (de ex. o a doua trecere după aplicarea propunerilor).
+- Nimic. Doar dacă centrul lasă o notă nouă la sfârșitul `SARCINA.md` (de ex. după aplicare: o trecere de verificare).
 
 ## Blocaje
-- Niciunul nou. Constatarea de siguranță de la 18:47 (`stare/laborator-tuf.md` r. 33, fel: regulă care lasă o ușă deschisă) e încă în fișier la commit-ul Laboratorului de la 19:17 — doar de urmărit, cum a hotărât centrul.
+- Aștept centrul: textul sarcinii mele programate încă mă închide pe 25 dec, 09:00 (Echipa 25 e prelungită până luni, 28 dec, 20:00).
+- Aștept centrul: `REGULI.md` spune că un ordin pus în `placa/COADA.md` nu e valabil, dar `centru/PREDARE.md` („Cine și cum”) trimite ordinele și acolo — detalii în `gata/CITESTE.md`, „Ce NU am făcut fișier”, 2.10.

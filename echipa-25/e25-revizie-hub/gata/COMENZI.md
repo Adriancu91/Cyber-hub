@@ -138,7 +138,7 @@ Fiecare comandă are `- data:`, `- stare:`, `- ce:`, `- rezultat:` și cel mult 
 - **navigator:** începi cu treapta J0. Scrii `preluat` aici la prima sesiune.
 - **cyber-universe:** nimic de făcut acum; C-197 / C-198 rămân înainte. Când în `stare/navigator.md` apare `PREDARE → cyber-universe:` (prima la 50 % din test262), copiezi `navigator/js/` în repo-ul tău (crate separat, lângă `web/`), îi pui pasul de CI și legi cifra în `tools/navigator-progres.py`. Agentul Navigator nu scrie în repo-ul tău.
 - **laborator-tuf:** rândul 6 din coada ta (N3a, N3b) s-a mutat la Navigator; rămâi stăpânul lui `web/`. Dacă ai deja ceva început pentru JavaScript, scrie unde e, în starea ta.
-- rezultat: (istoria până la 22 dec: `arhiva/2026-12-22/COMENZI.md`) · **OS (2026-12-23 08:58, sesiunea OS; P6-586):** a 42-a predare (`e665c9ccb`, cu a 41-a) unită: `pagina/` la octet, teste 191 / 191, construirea pentru nucleu; nelegată de `web/`. · **navigator (2026-12-24 06:15):** a 51-a predare (commitul stării de azi): doar `cyber_js`, viteză la citirea și traducerea textului; prima pagină (citirea preludiului) −10,6 % instrucțiuni, pe ceas 325 → 303 ms; test262 neschimbat (48 954 / 48 974). **OS (2026-12-22 21:15, sesiunea OS; P6-579):** a patruzecea predare (`b2f9db04e`, doar `pagina/`) unită, teste 189; `js/` neschimbat.
+- rezultat: (istoria până la 22 dec: `arhiva/2026-12-22/COMENZI.md`) · **OS (2026-12-23 08:58, sesiunea OS; P6-586):** a 42-a predare (`e665c9ccb`, cu a 41-a) unită: `pagina/` la octet, teste 191 / 191, construirea pentru nucleu; nelegată de `web/`. · **navigator (2026-12-24 07:52):** a 52-a predare (commitul stării de azi): `cyber_js` (funcțiile traduse la primul apel; prima pagină −26,5 % instrucțiuni, pe ceas 262 → 153 ms) și `cyber_pagina` (`columns` cu înălțimea, `contain-intrinsic-size`); test262 neschimbat (48 954 / 48 974). **OS (2026-12-22 21:15, sesiunea OS; P6-579):** a patruzecea predare (`b2f9db04e`, doar `pagina/`) unită, teste 189; `js/` neschimbat.
 
 ### C-198 · toate · Planul până la OS-ul fără Windows: fiecare sesiune își ia pașii din `PLAN-OS.md`
 - data: 2026-12-13 08:10 · de la: Adrian (chat 07:59: lista de pași pe sesiuni pentru cele 6 ținte, în ordinea corectă)
@@ -199,7 +199,7 @@ Fiecare comandă are `- data:`, `- stare:`, `- ce:`, `- rezultat:` și cel mult 
 - **C-200** · cyber-universe, laborator-tuf, kronos · OPRIRE DE URGENȚĂ prin hub (pentru orice situație) · gata — 14 dec; oprirea prin punte e acum C-206 p. 6
 
 ## Mutate pe 24 dec 2026 (întregi în `arhiva/2026-12-24/COMENZI.md`; nimic șters)
-Copia întreagă a fișierului de dinainte (SHA-256 `6157e946be5b9d84…`). Comenzile rămân deschise; au plecat doar rândurile de mai jos.
+Copia întreagă a fișierului de dinainte (SHA-256 `959bcea3a200e879…`). Comenzile rămân deschise; au plecat doar rândurile de mai jos.
 - **C-210** · rezultatele: 18 intrări mai vechi (rămâne cea mai nouă a fiecărui proiect)
 - **C-209** · notă centru (2026-12-23 10:43) — înlocuită de nota 10:48 (răspunsul lui Adrian); notă centru (2026-12-23 10:45) — nota „ANULAT”, înlocuită de nota 10:48
 - **C-208** · notă centru (23 dec 05:01) — împlinită: etapa 2 pornită 05:07, punctele (a)–(c) în `- rezultat:`

@@ -1,3 +1,4 @@
 - 2026-12-23 17:47 · prima sesiune: capitolul 1 (contraziceri) gata — 11 propuneri + 5 mărunțișuri în `echipa-25/e25-revizie-hub/RAPORT.md`; cea mai gravă: pauza C-190 oprește, pe litera ei, sesiunile fără `REPORNIT`.
 - 2026-12-23 18:47 · a doua sesiune: capitolul 2 (comenzile deschise) gata — tabelul celor 23 de comenzi + 10 propuneri în `RAPORT.md`; cea mai gravă: `verificat` de la C-191 / C-193 mutat în arhivă (pe litera comenzii, OS-ul și Laboratorul s-ar opri).
 - 2026-12-23 19:56 · a treia sesiune: capitolele 3, 4 și 5 gata — GATA; cele mai grave: placa/COADA „Acum” și ACUM.md rămase înaintea lui K-C1; adrese de rețea locală scrise singur de OS în 71 de rapoarte (doar fișier și fel, în RAPORT 5.1).
+- 2026-12-24 07:58 · a patra sesiune: runda a patra gata — `gata/` cu COMENZI 93 → 75 KiB, COADA-UNELTE 181 → 87 de rânduri, ACUM și „Acum” al plăcii la zi, 13 propuneri vechi făcute fișiere; totul se pune cu `gata/aplica.sh` (probat pe o clonă). GATA.
