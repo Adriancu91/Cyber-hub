@@ -577,3 +577,31 @@ din uneltele obișnuite ale sistemului (`bzip2` 1.0.8, `xml.etree` din Python 3.
 - **560 / 560 identice din prima** (280 de tabele × reale / întregi): varianta (a) = funcția Kronos cu `sorted`, varianta (b)
   = funcția Kronos neschimbată. Testul meu scris de mână (lipirile fixe și un tabel de două bucăți) a picat întâi din
   două așteptări greșite ale mele (22 de lipiri fixe ale spațiilor, nu 21; a treia lipire), verificate apoi în Python.
+
+## Runda a douăsprezecea (nota centrului 24 dec 11:16) — scrisă ÎNAINTE de probe, 24 dec 12:20
+
+- **(1a) `numara_pachet` față de unealta Kronos** (`unelte/a2_memoria_numarata.py`, funcția `numara`, S229). Intrarea: pachetele
+  mici făcute cu unealta lui în rundele trecute (`tests/aur/pachet_intreg/pachete/s219_10`, … pe șirurile lor din `bucati/`),
+  toate ferestrele „văzute”, aceeași lungime a ferestrei (context + K) și aceeași margine (pozițiile p < 13 ale șirului nu se
+  numără la S229). Cerem lui `numara` **toate** contextele care apar, ca să numere tot. **Prag (fixat acum):** fiecare număr —
+  unigramele (vederi pe simbol), totalul fiecărui context, fiecare pereche, la k = 1 … 4 — identic cu al lui Kronos, pe
+  toate pachetele; nicio pereche în plus sau lipsă. Ce cred: identic, cel mult o reparație (marginea ferestrei: `s ≤ p − k`
+  față de `s < p − k`).
+- **(1b) Feliile unite = numărarea în memorie.** Aceleași pachete, numărate (i) dintr-o bucată, de un cod scris separat și
+  simplu (fereastră cu fereastră, într-un `BTreeMap`) și (ii) pe felii de 1, 7, 64, 500 de poziții și o felie întreagă,
+  unite cu `numarari::uneste` (crate-ul lui e25-memoria). **Prag:** fișierul `MEMNUMv2` identic la octet în toate cazurile,
+  deschis apoi de `Tabel2::deschide_verificat`. Ce cred: identic din prima (unirea e a lor și e deja probată pe șir simplu).
+- **(1c) Timpul și discul pe o bucată adevărată.** Text Wikipedia RO adevărat (fluxuri din arhiva publică), simbolizat cu
+  tokenizerul W2, ~5–10 milioane de simboluri, ferestre de 516 (context 512 + K 4) trase uniform cât să dea ~1,07 vederi pe
+  simbol (raportul pachetului S225: 1,45 / 1,35 miliarde). Ce cred: ~1 µs pe poziție (numărare + sortare + scriere, pe un
+  fir); feliile pe disc ≈ 25–30 de octeți pe poziție (la k = 1 aproape nimic, la k = 4 aproape fiecare poziție e o pereche
+  nouă în felie); memoria ≈ 20 de octeți pe poziția feliei. Socoteala pentru 1,35 miliarde: **25–50 GB de felii**, 25–60 de
+  minute pe un fir. Asta e doar partea mea (feliile); unirea și tabelul tăiat sunt ale lui e25-memoria.
+- **(2)** `RULARE-TUF.md` nu are probă cu cifre; îl verific rulând fiecare comandă din el pe bucata mică de aici.
+
+### Rezultatul (1), scris după probe, 24 dec
+- **(1a)** identic din prima pe toate cele 6 pachete (unigramele, fiecare pereche, la k = 1 … 4; pe 4 împărțiri în felii). Fără reparații.
+- **(1b)** identic la octet din prima (5 împărțiri în felii × 2 margini × 6 pachete, plus cu tăieri). Testul meu scris de mână
+  (`ferestrele_repetate_…`) a picat întâi dintr-o socoteală greșită a mea (7 în loc de 4 la perechea (3, 0) → 1).
+- **(1c)** `MASURA-NUMARA.md`: 0,48–0,57 µs pe poziție (prezisesem ~1), 19–26 octeți pe poziție pe disc (prezisesem 25–30),
+  42 de octeți pe poziție RAM după o reparație (prezisesem ~20; prima variantă 59). Socoteala: 11–13 minute, 26–35 GB.

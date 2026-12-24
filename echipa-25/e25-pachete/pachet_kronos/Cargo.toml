@@ -14,3 +14,8 @@ path = "src/lib.rs"
 # rex (runda a cincea): proba de aur are 216 tipare x 835 de texte; fără optimizare durează ~2 minute
 [profile.test]
 opt-level = 2
+
+# doar pentru probele lui `numara` (runda a douăsprezecea): unirea feliilor și citirea tabelului, din crate-ul lui
+# e25-memoria (același hub); biblioteca noastră rămâne fără dependențe
+[dev-dependencies]
+numarari = { path = "../../e25-memoria/numarari" }

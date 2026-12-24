@@ -3,5 +3,12 @@
 version = 4
 
 [[package]]
+name = "numarari"
+version = "0.1.0"
+
+[[package]]
 name = "pachet_kronos"
 version = "0.1.0"
+dependencies = [
+ "numarari",
+]

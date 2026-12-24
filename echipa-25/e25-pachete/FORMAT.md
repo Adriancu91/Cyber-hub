@@ -656,3 +656,28 @@ pornire); crate-ul le scrie în ordinea tensorilor.
 **Proba:** `tests/bpe.rs` (`proba/valori_bpe.py`): 560 / 560 de liste de lipiri identice (sumele SHA-256), pe 280 de
 tabele refăcute în Rust cu același generator (`Random(1411)`); funcția Kronos neschimbată dă alte lipiri pe 13 din cele
 280 de tabele reale (ordinea `set`-ului) și pe 0 din cele 280 întregi.
+
+## 31. Memoria numărată din pachet: `numara_pachet` (runda a douăsprezecea; `unelte/a2_memoria_numarata.py`, S229, Kronos `89cabc4`, din cod și măsurat)
+- **Ce se numără (din `numara`, rândurile cu `g0` / `g`; „sigur”, urmărit de două ori și probat):** fereastra văzută care începe
+  la `s` cuprinde `s … s + L − 1`, cu `L = context + K` din antetul lui `ferestre.bin` (516 la nopți; implicitul `--lungime 516`
+  al uneltei). Unigrama de la p: o dată pentru fiecare fereastră cu `p − L < s ≤ p`. Perechea (contextul `p − k … p − 1`,
+  următorul p), k = 1 … 4: o dată pentru fiecare fereastră cu `p − L < s ≤ p − k` (toată perechea înăuntru). Ferestrele „văzute” =
+  primele `--vazute` din `ferestre.bin` (ordinea tragerilor = ordinea pașilor: `vazute = pași × adunare × lot`).
+- **Marginea S229:** `numara` începe de la `max(a, start + 13)`, deci pozițiile **p < 13 ale întregului șir** nu se numără deloc
+  (nici unigrama); testul lui Kronos o scade și el („margine”). La noi: implicit se numără tot; `--margine-s229` o reproduce.
+  Pe pachetul de 360 de ferestre: 22 de vederi din 7.200; pe pachetul mare, neglijabil.
+- **Nu e aceeași netezire ca la `e25-memoria`:** S229 are la nivelul 0 `(c(w) + 1) / (N + V)`, `numarari` are
+  `(uni[y] + α/V) / (N + α)`. Numărările sunt aceleași; prezicerile diferă la contextele necunoscute (de știut când se compară
+  câștigul lui Kronos cu SIM-T). Nu schimb nimic: e doar de notat.
+- **Ieșirea:** felii `MEMFELv1` (formatul lui `e25-memoria`, `echipa-25/e25-memoria/FORMAT.md` „Feliile”), una pe bucată de
+  `--pozitii-felie` poziții ale șirului, + `manifest.json`. **Singura citire nouă:** `a` / `b` din antetul feliei sunt în
+  **vederi** (suma unigramelor de dinainte / până la capătul feliei), nu în poziții; așa `numarari::uneste` (felii la rând de
+  la 0, suma unigramelor = ultimul `b`) le primește neschimbat. Pozițiile șirului fiecărei felii sunt în manifest. `N` din
+  tabelul unit = numărul de vederi (1,45 miliarde la S225), nu de simboluri.
+- **Memoria:** pe felie ~42 de octeți pe poziție (numărătorile începuturilor 8, înregistrările unui nivel 16, felia scrisă
+  19–26, simbolurile 2) + 8 octeți pe fereastră; nu se citește tot șirul, ci doar bucata feliei (și K simboluri dinainte).
+- **Probe** (`tests/numara.rs`): (1a) pe 6 pachete făcute de unealta Kronos (360 / 312 / 180 de ferestre, L = 17 / 20 / 22),
+  toate numărările identice cu `numara` neschimbată (cu toate contextele cerute; `proba/valori_numara.py` →
+  `tests/aur/numara/valori.json`), pe felii de 1, 13, 400 și 100.000 de poziții; (1b) feliile (1, 7, 64, 500, 2^20 de poziții)
+  unite cu `numarari::uneste` = fișierul `MEMNUMv2` al numărării simple fereastră cu fereastră, la octet, cu și fără margine,
+  cu și fără tăieri; o felie stricată e refuzată (`verifica_felie`).

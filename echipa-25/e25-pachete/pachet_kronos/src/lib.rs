@@ -24,6 +24,8 @@
 //! - [`a2`]: a doua noapte pe ferestre nevăzute (`unelte/pachet_os_a2.py`: `reordoneaza`, `verifica`), cu cititorul
 //!   `KGR1` al startului ([`kgr`]).
 //!
+//! - [`numara`]: tabelul „memoriei numărate” (S229) direct din pachet, pe felii `MEMFELv1` (formatul lui `e25-memoria`).
+//!
 //! Nu face: `start_f32.kgr` (greutățile de start se trag pe placă, cu generatorul plăcii; vezi `../FORMAT.md` §7, Î5).
 //! Fără `std`, fără dependențe: se poate lega în nucleul OS-ului.
 
@@ -48,6 +50,7 @@ pub mod harta;
 pub mod json;
 pub mod kfe1;
 pub mod kgr;
+pub mod numara;
 pub mod numere;
 pub mod ortografie;
 pub mod pyjson;
