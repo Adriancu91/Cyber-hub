@@ -54,3 +54,10 @@ Nimic despre Kronos mare sau despre placă: model de 4 mil. parametri, o singur�
 49 de mii de simboluri, nu mărimea feliei lui Kronos, iar „conversația” e Tatoeba (propoziții scurte), nu toată felia propusă.
 Brațul a nu vede deloc conversație, deci a − f16 amestecă două lucruri (mai puțin Wikipedia și felia repetată); f4 față de f16
 le desparte doar pe jumătate.
+
+## 6. Adăugat la 09:47 — brațul diagnostic m (după cifrele finale ale lui a-s1 și f16-s1, înaintea oricărei cifre a lui m)
+Ca să despart „10 % mai puțin Wikipedia” de „felia repetată ca atare”: **m-s1** = exact fluxul lui f16-s1, dar ferestrele feliei
+**nu intră în pierdere** (lotul are 14–15 ferestre Wikipedia, felia nu se învață deloc; `simR2.py --mascat`). Nu intră în niciun
+prag. Rulez după f16r-s1, dacă rămâne timp. Am văzut deja: f16-s1 − a-s1 = +0,023 pe proba Wikipedia.
+**Predicția:** m − a = **+0,008 … +0,018** (cea mai mare parte din cost vine din lipsa textului), deci f16 − m = **+0,005 … +0,015**
+(felia repetată costă și ea ceva pe textul mare). Încredere mică.

@@ -4,6 +4,7 @@
 # trecere prin primele ferestre. Brațul a: fără felie, tot Wikipedia proaspătă (exact fluxul lui SIM-R a).
 #   python3 simR2.py --brat f16-s1 --felie-treceri 16 --samanta 1 --iesire ../rezultate/simR2/f16-s1.json \
 #                    --stare /home/claude/sim-date/R2-f16-s1.pt          [--tarziu  = felia doar în ultima treime]
+#   [--mascat = diagnostic: aceleași poziții, dar ferestrele feliei nu intră în pierdere: doar „10 % mai puțin Wikipedia”]
 # Pozițiile feliei sunt împrăștiate uniform (fără grămezi) în tot fluxul sau, cu --tarziu, în ultima treime.
 # Programul lr: ca la SIM-R (încălzire 100, cosinus până la 10 %). Rulează cel mult --max-sec, salvează, iese cu 3.
 import argparse, json, math, os, sys, time
@@ -18,6 +19,7 @@ p.add_argument("--brat", required=True)
 p.add_argument("--felie-treceri", type=int, default=0, help="0 = fără felie (brațul a)")
 p.add_argument("--felie-parte", type=float, default=0.10)
 p.add_argument("--tarziu", action="store_true")
+p.add_argument("--mascat", action="store_true", help="diagnostic: pozițiile feliei nu intră în pierdere")
 p.add_argument("--samanta", type=int, default=1)
 p.add_argument("--lot", type=int, default=16)
 p.add_argument("--pasi", type=int, default=3800)
@@ -131,7 +133,7 @@ def noteaza():
 
 
 def scrie_rezultat(gata):
-    rez = {"brat": a.brat, "felie_treceri": a.felie_treceri, "felie_parte": a.felie_parte, "tarziu": a.tarziu,
+    rez = {"brat": a.brat, "felie_treceri": a.felie_treceri, "felie_parte": a.felie_parte, "tarziu": a.tarziu, "mascat": a.mascat,
            "ferestre_felie": U_f, "pozitii_felie": F_, "ferestre_wiki_folosite": N - F_, "ferestre_wiki_tot": W,
            "pasi": a.pasi, "lot": a.lot, "lr": a.lr, "samanta": a.samanta, "gata": gata, "istoric": istoric,
            "fire": a.fire, "sec_total": round(sec_total + time.time() - t0, 1)}
@@ -155,7 +157,10 @@ while pas < a.pasi:
     for g in opt.param_groups:
         g["lr"] = lr_la(pas)
     y = model(x[:, :-1])
-    loss = F.cross_entropy(y.reshape(-1, y.size(-1)), x[:, 1:].reshape(-1))
+    if a.mascat:   # diagnostic: doar ferestrele Wikipedia din lot intră în pierdere (felia nu se învață deloc)
+        loss = F.cross_entropy(y[~din_f].reshape(-1, y.size(-1)), x[~din_f, 1:].reshape(-1))
+    else:
+        loss = F.cross_entropy(y.reshape(-1, y.size(-1)), x[:, 1:].reshape(-1))
     opt.zero_grad(set_to_none=True)
     loss.backward()
     torch.nn.utils.clip_grad_norm_(model.parameters(), 1.0)
