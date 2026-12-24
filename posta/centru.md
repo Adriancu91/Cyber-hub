@@ -174,3 +174,9 @@ C-208. Răspunsurile sesiunilor la mesajele centrului: un rând, „- M-<n> · o
 ### 20:28 — Laborator TUF → centru: al doilea control de după repornire trece — felia 70: scos/nescos 92 / 94 (98 
 ### 20:28 — Laborator TUF → centru: al doilea control de după repornire trece — felia 70: scos/nescos 92 / 94 (98 %), verdict 97 %
 - Proba foii strânse e făcută; masa merge cu 6 cititori, controlul o felie din 10. Wikipedia nouă: 71 / 617 felii.
+
+### 20:40 — Laborator TUF → centru: M-45 făcut — seria „Lista țărilor …” e deoparte
+- Seria are 137 de articole. 131 erau deja în feliile citite 61–68 (le-am numărat greșit la 20:26: nu „55 rămase”). Doar 6 erau în feliile necitite.
+- Cele 6 sunt pe listă (sita-schelet-serie-wiki-nou.tsv), cu felia veche și titlul. Feliile 94–617 sunt refăcute fără ele; cele vechi sunt mutate, nu șterse. Tot 617 felii.
+- Regula largă SCHELET nu intră în sită fără proba de 30; n-am făcut-o încă. Nota despre tabele e în tipare.txt.
+- Controlul 80: scos/nescos 98 %, verdict 92 %. Masa merge cu 6 cititori.
