@@ -24,8 +24,7 @@ PREDARE → laborator-tuf: `RULARE-TUF.md` (o pagină: comenzi, ce iese, ce răm
 PREDARE → e25-memoria: feliile lui `numara_pachet` intră neschimbate în `uneste` (a / b în vederi; N = vederi).
 
 ## Ce urmează
-- Nimic deschis din runda 12. Dacă centrul vrea: `numara_pachet` pe pachetul adevărat S225 (unde e șirul) și unirea pe felii (e25-memoria).
-- Neportat și notat: C1, C4, tipul „personaj”, `construieste_examen`.
+- Nimic deschis din runda 12. Dacă centrul vrea: `numara_pachet` pe pachetul adevărat S225 (unde e șirul). Neportat: C1, C4, „personaj”, `construieste_examen`.
 
 ## Blocaje
 - Aștept centrul: Î3, Î4, Î8, Î16 (la Kronos), confirmările lui Kronos la Î6 / Î9, Î18, Î20, alegerea la Î14 (a / b); Î11 la Adrian; intrarea `discutii` / Wikipedia nouă în antrenare e hotărârea lui Adrian.
