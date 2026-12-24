@@ -787,3 +787,30 @@ estimate, greșit. Ordinea „predicție → rulare → rezultat” e cea adevă
 - Dicționar: luate **72.879** ✗ (prezisesem 50.000–65.000: mai multe intrări au măcar o definiție scrisă); definiții scrise
   **110.773** ✗ (85.000–100.000); exemple **5.918** ✓; de formă scoase **34.079** ✓; cu „DEX” la referințe **63.550 din
   98.215** ✓ (cel puțin jumătate) — 81 % din cele luate. Proba de 30 citită: 30 cu definiții scrise, 1 cu un rest `[copac]`.
+
+## Runda a șaisprezecea (nota centrului 24 dec 18:01) — scrisă înainte de orice rulare, 24 dec 18:2x
+
+### (1) `anonimizeaza`, înainte de probă
+- Testele pe fire inventate (adresări, vocative, pomeniri în frază, „lui X”, grupuri „X și Y”, cazuri cu semnul `NUME`):
+  la prima rulare **1–3 cazuri picate** (din regulile mele, nu din date).
+- Pe cele 5 fluxuri (86 de fire): pomenirile de nume prinse (legături, șabloane de mențiune, nume scrise simplu) **100–250**;
+  din ele, **≥ 85 %** puse în frază fără urmă (adresare scoasă, vocativ scos, „interlocutorul”), restul cu semnul `NUME`;
+  fire cu semnul `NUME`: **≤ 10 %**. Căutarea automată a numelor (toate numele din legăturile paginilor): **0 sau 1 text**
+  cu nume rămas (cel știut din runda a unsprezecea: oameni fără legătură în pagină — programul nu-i poate vedea).
+  Niciun `[utilizator]` rămas în ieșire.
+
+### (2) `discutii --spatiu 1`
+- Nicio măsurare posibilă acum (arhiva cu discuțiile articolelor se ia doar în 1–6 ianuarie; `RETETA.md` §1). Doar teste pe
+  pagini inventate, câte unul pe fiecare regulă din `RETETA.md` §3: la prima rulare **0–2 picate**. Predicția pe arhivă
+  rămâne cea din `RETETA.md` §5 (a bibliotecii), nu o schimb.
+
+### (3) `texte_vechi` cu regula celor 70 de ani (anul 2026: intră dacă moartea + 70 < 2026)
+- Anul morții autorului se poate afla (din categoriile „Decese în …” ale paginii `Autor:`, puse de sit din datele lui) pentru
+  **75–90 %** din cele 12.689 de texte luate. Tabelul: **intră 60–75 %**, **nu intră 3–10 %** (pe lângă cele 848 scoase deja
+  pentru `Copyvio`), **neclar 20–35 %** (fără autor cu pagină, fără an, traduceri cu traducător fără an).
+- Traducerile fără traducător scris (pagina e în „Traduceri …” sau autorul e străin, iar `traducător` lipsește): **300–900**.
+- Biblia (1.575 de pagini cu titlul „Biblia…”): toate „nu intră”.
+
+### (4) `raft` cu `AFARA-automat`
+- Test pe potrivirea mică: un articol cu „… create automat” și alte categorii cu raft → pe niciun raft. Pe arhiva întreagă
+  (dacă o pot reface aici): **40.000–50.000** de articole cu `AFARA-automat` (CATEGORII.md §4 spunea ~45.000).
