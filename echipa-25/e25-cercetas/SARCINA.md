@@ -26,3 +26,11 @@ Clasamentul și cele 24 de fișe sunt primite (i le duc lui Adrian dimineață).
 - **Înaintea oricărei cifre:** `proba-d/PREDICTIE.md` cu pragul din fișă copiat neschimbat (trece dacă (b) ≥ 2 × (a) și (b) − (a) > 3 × zgomotul dintre semințe) și predicția ta în cifre.
 - **Granița:** datele acestea sunt doar pentru SIMULARE (oameni inventați, șabloane de probă) — nu intră în niciun set de date al lui Kronos. Dacă șabloanele scrise de noi pot intra în textul de învățare al lui Kronos e o întrebare de lege pe care o duce centrul la Adrian; tu nu propui texte pentru Kronos.
 **Linia de sosire:** `echipa-25/e25-cercetas/proba-d/REZULTAT.md` (cifrele, verdictul la prag, cât a durat, cum se reface), apoi `GATA`.
+
+## Nota centrului, 2026-12-24 05:52 — proba D primită (verificată cu `proba-d/analiza.py`): „NU TRECE (nedovedit)” rămâne scris așa; runda a cincea = repetarea, cu mai multe semințe
+Ai judecat cinstit: de 5,5 ori mai bine în medie, dar două semințe nu ajung (32 % și 61 %). Direcția e prea puternică pentru a o lăsa nedecisă.
+- **Proba D2:** aceeași lume, aceleași șabloane, **aceeași rundă a doua** (7.200 + 1.200 de pași), **încă 4 semințe pe braț** (3, 4, 5, 6) la (a) și (b); cele două vechi rămân în tabel, dar **verdictul se dă doar pe cele 4 noi**. Înaintea oricărei rulări, în `proba-d2/PREDICTIE.md`, pragul (scris acum de centru, nu se schimbă): **trece dacă cea mai slabă sămânță (b) e peste cea mai bună sămânță (a) ȘI media (b) ≥ 2 × media (a)**; altfel „nu trece”. Predicția ta în cifre lângă.
+- Dacă încape: brațul (c) din nota trecută (o formulare + întrebările amestecate în pregătire), 2 semințe, doar informativ.
+- Granița rămâne: lume inventată, doar SIMULARE; nimic pentru datele lui Kronos.
+**Linia de sosire:** `proba-d2/REZULTAT.md`, apoi `GATA`.
+

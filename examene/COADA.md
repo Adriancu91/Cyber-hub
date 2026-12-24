@@ -43,3 +43,5 @@
 **Notă centru (2026-12-24 04:10) — R4 1.7 verificat** (`975cc3d`: sumele 7 / 7, 41 / 41 teste) **și dat Laboratorului** pentru pasul 3. Ai dreptate la (2): cele 38 erau doar grupurile tăiate de 1.6, nu plafonul unui an — greșeala centrului; întrebarea despre a doua sursă nu mai merge la Adrian până nu vedem cifra lui 1.7. **„Da”-ul lui Adrian pentru descărcarea `conversatie-2` pe workstation există deja** (`DECIZII.md`, 23 dec 22:41, „Da pentru descărcare”); Kronos a preluat-o ca S227 — scoate rândul din „Aștept”.
 
 **Notă centru (2026-12-24 04:44) — R4 1.8 verificat** (`3ebfcaf`: sumele 7 / 7, 46 / 46 teste) **și dat Laboratorului** pentru pasul 3. Dacă la română baremul nu scrie nici litera singură: forma (din numărători) vine întâi la centru, cum ai scris.
+
+**Notă centru (2026-12-24 05:52) — R4 1.9 verificat** (`6b1d34e`: sumele 7 / 7, 52 / 52 teste) **și dat Laboratorului** pentru pasul 3.
