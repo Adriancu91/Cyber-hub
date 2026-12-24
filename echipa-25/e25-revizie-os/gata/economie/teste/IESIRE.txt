@@ -15,5 +15,6 @@ DA   14 eticheta lipsa -> eroare cu etichetele cererii (cod 2)
 DA   15 copiaza-pachet intr-un raport mai nou -> refuz (cod 1)
 DA   16 --raport-pana inainte de raportul fara bucati -> se vede pachetul cu bucati (cod 1)
 DA   17 --fara-punct (cod 0)
+DA   19 nefinit + --scara-513 8192 = randul reluat + doua cuvinte -> bun (R12-2) (cod 0)
 DA   18 randurile din `## Urmează` nu sunt luate (cod 0)
 TOATE TREC

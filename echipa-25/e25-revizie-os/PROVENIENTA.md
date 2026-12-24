@@ -75,3 +75,4 @@
   (doar `main()`, ca să compar ordinea pașilor). Unealta `gata/economie/proba.py` și `teste/test_proba.py` scrise de noi, de la zero, Python
   standard; folosește la rulare `tools/verifica-rand.py` și sursele OS-ului (cod al proiectului), scoase cu `git show` din clona dată, nemodificate.
   Rapoartele și `stare/cyber-universe.md` citite din hub ca date.
+- Trecerea 12 (2026-12-24): doar cod citit — OS `main` `638d03c3` / `b04649d1` (P6-608), Cyber-GPU `1951888` (`nefinit.rs`), `examene/r4/program/construieste.py` și legarea `construieste-r4` din hub. Nimic de pe internet; nimic copiat; `scale_513_ok` scrisă de mine după regula descrisă în `probe_scale`.

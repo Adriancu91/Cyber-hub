@@ -1,26 +1,27 @@
-# e25-revizie-os — starea (2026-12-24 19:40, Europe/Bucharest)
+# e25-revizie-os — starea (2026-12-24 20:42, Europe/Bucharest)
 
-**Pasul:** runda a cincea, **trecerea 11 gata** + **C-213 unealta `proba` gata**. OS `main` tot la `be9219b7` (niciun cod nou).
-Doar citire; nimic în depozitul OS, nimic pe placă, nimic în QEMU. Siguranța sărită. Predicția `PREDICTIE-12.md`: 4 DA, 1 NU (NE-1, prezis).
+**Pasul:** runda a cincea, **trecerea 12 gata**. OS `main` = `b04649d1` (P6-608 `638d03c3`: `--scara-513`, Cyber-GPU `1951888`).
+Doar citire; nimic în depozitul OS, nimic pe placă, nimic în QEMU. Siguranța sărită. Predicția `PREDICTIE-13.md` = **abatere: scrisă după probe**.
 
 ## Ce e predat și unde
-- `echipa-25/e25-revizie-os/gata/economie/` — **unealta `proba`** (C-213, U5): `proba.py` (doar citește hub-ul + clona OS, tipărește),
-  `CITESTE.md`, proba pe date adevărate `PROBA-AZI.txt`, teste pe hub inventat `teste/test_proba.py` + `teste/IESIRE.txt` (18 / 18).
-  Pe cererile de azi: DP (r)(b)(m)(a) `ceas 90` = 700 de octeți ca lista centrului de la 17:56 și **refuzate dinainte** (pachetul cu bucăți,
-  din raportul `…-1624`); M-1 = lista de la 18:41; NaN `be9219b` = Q-25 + `--nefinit-unde`, `ceas 30`, `punct-513` primul și ultimul, R10-1 verificat.
-- `RUNDA-5.md` (trecerea 11): nota 18:43 (2) — la 92.000 **nu** se scrie punctul (sigur); (3) curent tăiat: nimic pe disc (sigur); cu `reia 2`
-  proba se reia din 88.000, tot fără scrieri (probabil); oprirea de ceas: nimic pe disc (probabil).
-- `LEGARI-CITITE.md` (trecerea 11): toate 11 legări se aplică pe `be9219b7` (LG-1 închis); `note-examene` citit: 0 erori la `cargo check`,
-  `fa_cazuri.py` refăcut = la octet; NE-1 (`.part` rămas pe două drumuri, sigur, mărunt), NE-2 (ordinea față de Python, probabil, mărunt).
-- Tot neaplicate, se aplică curat pe `be9219b7`: R10-1 (+R10-3), Z9-1, Z9-2, Z7-3, R4-2, R5-1, R8-1 (+R8-2).
+- `echipa-25/e25-revizie-os/RUNDA-5.md`, trecerea 12: rândul (b) `638d03c` (Q-25 + `--nefinit-unde --scara-513 8192`) **nu atinge**
+  `punct-513/` (punct, acord, modele) și nici pachetul — semnătura punctului n-are S, refuzul vine înaintea pazei (sigur).
+  **R12-1 (sigur, blocaj):** `tools/verifica-rand.py` nu mai rulează pe `638d03c3` pentru niciun rând (ciclu.rs cheamă biblioteca) →
+  pașii CI pică, candidatul nu iese verde, centrul nu-și poate verifica rândurile. Reparația: `reparatii-5/R12-1/` (`reparatie.diff`,
+  `CITESTE.md`, `IESIRE.txt`, `test/`): 0 erori / 45; unealta reparată primește (b), refuză formele greșite. R12-3 mărunt (text).
+- `gata/economie/`: unealta `proba` reparată (R12-2: refuza greșit rândul cu `--scara-513`); teste 19 / 19; `PROBA-638d03c.txt` = lista (b),
+  267 de octeți (pe o copie locală cu R12-1; pe `638d03c3` neschimbat unealta se oprește, din cauza R12-1).
+- `LEGARI-CITITE.md`, trecerea 12: LG-2 (contextul `pachet/legare.diff` iar vechi; cu el schimbat, toate 13 trec pe `638d03c3`);
+  `construieste-r4` citit: CR-1 (`.part` rămas pe două drumuri), CR-2, CR-3 mărunte; `fa_cazuri.py` nerefăcut.
+- Tot neaplicate, se aplică pe `b04649d1`: R10-1 (+R10-3), Z9-1, Z9-2, Z7-3, R4-2, R5-1, R8-1 (+R8-2), acum și R12-1.
 
-PREDARE → centru: unealta `proba` în `echipa-25/e25-revizie-os/gata/economie/` (verificare: `python3 -I teste/test_proba.py <clona OS> be9219b`
-= `TOATE TREC`; comenzile din `PROBA-AZI.txt` dau aceleași ieșiri). Lista NaN: `ore-max 4` / `reia 2` puse după lista de la 16:03 — centrul hotărăște.
-PREDARE → cyber-universe: `RUNDA-5.md` trecerea 11 (NE-1, NE-2 în cuvinte); predările trecerii 10 rămân (`reparatii-5/R10-1/`).
+PREDARE → cyber-universe: trecerea 12 — R12-1 gata de aplicat (`reparatii-5/R12-1/`, `git apply`; proba: `IESIRE.txt`, `cargo run --release` în `test/`).
+PREDARE → centru: rândul (b) nu atinge punctul 88.000 (sigur); până intră R12-1, `proba` / `verifica-rand.py` cad pe `638d03c3` (vezi `gata/economie/PROBA-638d03c.txt`).
+PREDARE → e25-integrator (prin centru): LG-2 + CR-1…CR-3 în `LEGARI-CITITE.md`.
 
 ## Ce urmează
-Trecerea 12 (peste ~o oră): `git log be9219b7..main` în OS (`--scara-513`, L3 / L4, K2 / K5 / T5, R10-1 / R8-1 intrate?); legări noi.
-Altfel: doar (1) și oprire.
+Trecerea 13 (peste ~o oră): `git log b04649d1..main` în OS (R12-1 / R10-1 intrate? K2 / K5 / T5, L3 / L4); legări noi; `fa_cazuri.py` al lui `construieste-r4`.
+Predicția înaintea primei comenzi.
 
 ## Blocaje
 Niciunul.

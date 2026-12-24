@@ -1,0 +1,9 @@
+[package]
+name = "r12-1-test"
+version = "0.1.0"
+edition = "2021"
+publish = false
+
+[dependencies]
+# The Cyber-GPU library at the commit P6-608 pins (1951888); a local read-only clone, path given by the reader.
+nvidia-ga104 = { git = "https://github.com/Adriancu91/cyber-gpu", rev = "1951888" }

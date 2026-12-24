@@ -229,3 +229,24 @@ rămâne hotărârea lui Adrian. Toate zece se aplică pe `fa2e17d0`; în QEMU r
   lasă `.part` (recitirea cu eroare, redenumirea picată). Nimic cu pierdere de date: scrie doar `--iesire`.
 - **Proba independentă:** `proba/fa_cazuri.py` rulat de mine pe o copie (cazurile șterse înainte) → 60 de cazuri `{0: 30, 1: 19, 2: 11}`,
   `diff -r` cu `tests/disk/note-examene/` și `tests/note-examene/` din legare: identice.
+
+## Trecerea 12 (2026-12-24 20:45) — `construieste-r4` (nouă), pe OS `main` = `638d03c3`
+- **LG-2 (sigur, mărunt, oprește scriptul):** `aplica-toate.sh … --cu-memoria --doar-aplica` pe o clonă curată la `638d03c3`:
+  `PICA: git apply --check pachet/legare.diff (… kernel/Cargo.lock:137)` — ca LG-1: P6-608 a urcat Cyber-GPU de la `bed4c46` la `1951888`,
+  iar contextul diferenței are rândurile vechi. Pe o copie a hub-ului (nimic scris la integrator), cu doar acele 4 rânduri de context în
+  `1951888`: `aplica-toate.sh --cu-memoria --fara-qemu --fara-avertismente` = **TOATE TREC: 13 legări pe 638d03c3** (testele crate-urilor trec;
+  avertismentele nu le-am comparat, QEMU nu l-am rulat). Reparația (a integratorului): `pachet/legare.diff` refăcut pe `638d03c3`.
+  Fiindcă se repetă la fiecare urcare a bibliotecii: ar ajuta ca `pachet/legare.diff` să nu poarte în context rândurile cu `rev`.
+- **`construieste-r4`, al doilea cititor** (`user/src/bin/construieste-r4.rs`, 165 de rânduri, citit tot), la întrebările integratorului:
+  (a) o eroare a discului la citire nu e luată drept „lipsă”: **DA** — doar `stat == E_NOT_FOUND` dă „lipsă”, orice altă eroare e ținută și
+  raportată cu codul 4 înaintea rezultatului crate-ului (rândurile 41, 115-127); (b) nimic scris la un refuz: **DA** — `text/` și fișierele
+  se fac doar după `Ok` (134-145); (c) `write_file` nu lasă `.part`: **NU**, CR-1; (d) valori străine ale opțiunilor → 2: **DA** (105-107).
+  Proba independentă `proba/fa_cazuri.py` n-am refăcut-o în trecerea asta.
+  - **CR-1 (sigur, mărunt):** `write_file` lasă `.part` când recitirea dă eroare de disc (`read_opt(&part)?`, rândul 84, iese fără ștergere) —
+    ca NE-1; și la redenumirea picată (91-93), **după** ce fișierul vechi a fost șters (88-90): în `D` rămâne doar `<nume>.part`. Fișierele se
+    refac din PDF-uri rulând din nou, deci nimic de neînlocuit. În cuvinte: `.part` șters și pe aceste două drumuri; redenumirea peste vechi fără
+    ștergerea lui înainte, dacă sistemul de fișiere o permite.
+  - **CR-2 (sigur, mărunt):** mai strict decât `argparse` din `construieste.py:629-635`: `--dest=D`, prescurtările (`--de D`) și `-h` sunt primite
+    de Python și refuzate aici cu 2. Nu strică nimic; de spus în `CITESTE`.
+  - **CR-3 (sigur, mărunt):** `--dest ""` devine aici `/` (rândurile 111-112), la Python `Path("")` = dosarul curent.
+    În cuvinte: `--dest` gol = refuz cu 2.

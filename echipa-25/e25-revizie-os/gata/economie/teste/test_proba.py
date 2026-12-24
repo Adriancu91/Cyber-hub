@@ -14,6 +14,8 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 TOOL = os.path.join(os.path.dirname(HERE), "proba.py")
 OS = os.path.abspath(sys.argv[1])
 PE = sys.argv[2] if len(sys.argv) > 2 else "be9219b"
+# R12-2: an OS commit that knows `--scara-513` with a working verifica-rand.py (638d03c3 + R12-1); without it case 19 is skipped.
+PE_SCARA = sys.argv[3] if len(sys.argv) > 3 else None
 
 ROW = "test-placa --baza --pas-q8-adunare-2 --viteza-513 --lot-513 6 --pasi-513 20 --rata-kronos --start-pachet --adunare-loturi-4 --ferestre-pachet --zone-comune"
 LONG = "test-placa --baza --pas-q8-adunare-2 --viteza-513 --lot-513 6 --pasi-513 170000 --punct-513 4000 --rata-kronos --start-pachet --adunare-loturi-4 --ferestre-pachet --faza-bucati"
@@ -25,12 +27,13 @@ CERERE DE PROBĂ: ccccccc — **proba fara etichete**, cu `ceas 30` înainte: `t
 CERERE DE PROBĂ: ddddddd — **nefinit**, `ceas 30`, rândul: `%s --nefinit-unde`.
 CERERE DE PROBĂ: eeeeeee — **nefinit gresit**, `ceas 30`, rândul: `%s --nefinit-unde`.
 CERERE DE PROBĂ: fffffff — **punct fara nefinit**: `%s`.
+CERERE DE PROBĂ: 4444444 — **scara**, `ceas 30`, rândul: `%s --nefinit-unde --scara-513 8192`.
 CERERE DE PROBĂ: 1111111 — **fara rand**. Rând pentru `teste.txt`: niciunul.
 CERERE DE PROBĂ: 2222222 — **cinci** (a) `%s` (b) `%s` (c) `%s` (d) `%s` (e) `%s`
 GATA DE TEST: os-1 — nimic
 ## Urmează
 - `test-placa --nu-e-rand`
-""" % (ROW, ROW, ROW, LONG, LONG.replace("170000", "91000"), LONG, ROW, ROW, ROW, ROW, ROW)
+""" % (ROW, ROW, ROW, LONG, LONG.replace("170000", "91000"), LONG, LONG, ROW, ROW, ROW, ROW, ROW)
 STATE_2 = "# stare noua: cererea aaaaaaa a iesit din fisier\nCERERE DE PROBĂ: 3333333 — **alta** `test-placa --ram-vram --stare-ram` cu `ceas 10`.\n"
 
 REPORT_PHASE = """== test pe placa
@@ -68,8 +71,8 @@ def make_hub(d, reports):
     sh("git", "-C", d, "commit", "-qam", "2")
 
 
-def run(hub, *args):
-    r = subprocess.run([sys.executable, "-I", TOOL, "--hub", hub, "--os", OS, "--pe", PE] + list(args), capture_output=True, text=True)
+def run(hub, *args, pe=None):
+    r = subprocess.run([sys.executable, "-I", TOOL, "--hub", hub, "--os", OS, "--pe", pe or PE] + list(args), capture_output=True, text=True)
     return r.returncode, r.stdout + r.stderr
 
 
@@ -89,9 +92,9 @@ def main():
         h3 = os.path.join(tmp, "hub-copie")
         make_hub(h3, [("ciclu-auto-20261224-1624.txt", REPORT_PHASE), ("ciclu-auto-20261224-1800.txt", REPORT_COPY)])
 
-        def case(name, want_code, args, hub=h1, has=(), lacks=(), exact=None):
+        def case(name, want_code, args, hub=h1, has=(), lacks=(), exact=None, pe=None):
             nonlocal fails
-            code, out = run(hub, *args)
+            code, out = run(hub, *args, pe=pe)
             ok = code == want_code and all(s in out for s in has) and not any(s in out for s in lacks)
             if exact is not None:
                 ok = ok and listing(out) == exact
@@ -125,6 +128,11 @@ def main():
         case("16 --raport-pana inainte de raportul fara bucati -> se vede pachetul cu bucati", 1, ["aaaaaaa:r", "--ceas", "20", "--raport-pana", "20261224-1630"], hub=h2,
              has=["va fi REFUZAT pe placa"])
         case("17 --fara-punct", 0, ["ccccccc:1", "--fara-punct"], exact="ceas 30\ntest-placa --ram-vram --stare-ram\n")
+        if PE_SCARA:
+            case("19 nefinit + --scara-513 8192 = randul reluat + doua cuvinte -> bun (R12-2)", 0, ["4444444", "--ore-max", "4"], pe=PE_SCARA,
+                 exact="ceas 30\nore-max 4\n" + P + LONG + " --nefinit-unde --scara-513 8192\n" + P, has=["R10-1"], lacks=["semnatura punctului difera"])
+        else:
+            print("SARIT 19 (--scara-513: da al treilea argument, un commit OS cu R12-1)")
         case("18 randurile din `## Urmează` nu sunt luate", 0, ["3333333"], exact="ceas 10\n" + P + "test-placa --ram-vram --stare-ram\n" + P)
     finally:
         shutil.rmtree(tmp, ignore_errors=True)

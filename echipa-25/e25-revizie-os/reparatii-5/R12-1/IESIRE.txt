@@ -1,0 +1,23 @@
+== azi, OS main 638d03c3: tools/verifica-rand.py pe un rand vechi din CI (ci.yml:297) si pe randul probei (b)
+verifica-rand: EROARE: codul copiat din ciclu.rs nu se compileaza pe gazda:
+error[E0433]: cannot find module or crate `nvidia_ga104` in this scope
+error[E0433]: cannot find module or crate `nvidia_ga104` in this scope
+cod de iesire: 2
+
+
+== reparat (reparatie.diff peste 638d03c3)
+PRIMIT   test-placa --tablou-viteza --mm-tc --mm-tc-v4 --mm-tc-v5 --mm-tc-v6 --mm-tc-64k --mm-tc-dxdw
+PRIMIT   test-placa --baza --pas-q8-adunare-2 --viteza-513 --lot-513 6 --pasi-513 170000 --punct-513 4000 --rata-kronos --start-pachet --adunare-loturi-4 --ferestre-pachet --faza-bucati --nefinit-unde --scara-513 8192
+REFUZAT  test-placa --baza --pas-q8-adunare-2 --viteza-513 --lot-513 6 --pasi-513 170000 --punct-513 4000 --rata-kronos --start-pachet --adunare-loturi-4 --ferestre-pachet --faza-bucati --nefinit-unde --scara-513 12000
+         motiv: `--scara-513 S` sta doar la sfarsitul randului (ultimele doua cuvinte), imediat dupa `--nefinit-unde`, o singura data; S = o putere a lui 2 intre 1024 si 16384 (azi 16384)
+REFUZAT  test-placa --baza --pas-q8-adunare-2 --viteza-513 --lot-513 6 --pasi-513 170000 --punct-513 4000 --rata-kronos --start-pachet --adunare-loturi-4 --ferestre-pachet --faza-bucati --scara-513 8192
+         motiv: `--scara-513 S` sta doar la sfarsitul randului (ultimele doua cuvinte), imediat dupa `--nefinit-unde`, o singura data; S = o putere a lui 2 intre 1024 si 16384 (azi 16384)
+verifica-rand: 2 primite, 2 refuzate (codul lui ciclu.rs)
+cod de iesire: 1 (1 = doua randuri gresite refuzate, cum trebuie)
+
+== cargo check --release al nucleului reparat: 0 erori, 45 de avertismente (= baza 638d03c3)
+
+== test/ (cargo run --release):
+S primite de biblioteca (0 ... 1 000 000): [1024, 2048, 4096, 8192, 16384]
+diferente intre scale_513_ok si probe_scale: 0
+R12-1: ACEEASI REGULA

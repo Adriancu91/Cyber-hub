@@ -251,3 +251,36 @@ R10-5, R8-2, VP-1, R5-5, TC-1.)
 
 PREDARE → cyber-universe: trecerea 11 — `note-examene` citit (NE-1, NE-2 în cuvinte); predările trecerii 10 rămân (R10-1 + R10-3 gata de aplicat).
 PREDARE → centru: unealta `proba` în `echipa-25/e25-revizie-os/gata/economie/` (`CITESTE.md`; proba: `PROBA-AZI.txt`, `teste/IESIRE.txt`).
+
+## Trecerea 12 (2026-12-24 20:45) — OS `main` = `b04649d1` (P6-608 `638d03c3`, `--scara-513`); legarea nouă `construieste-r4`
+Predicția: `PREDICTIE-13.md` — **abatere: scrisă după probe** (notat acolo); rezultatele de mai jos nu au predicție.
+**Nou în `main`:** `638d03c3` (P6-608: `--scara-513 S`, Cyber-GPU `bed4c46` → `1951888`) și `b04649d1` (doar documente).
+R10-1, R8-1, Z9-1, Z9-2, Z7-3, R4-2, R5-1 tot neaplicate (diferențele lor se aplică în continuare: nu ating ce schimbă P6-608).
+
+**Rândul cererii `638d03c` (proba (b), S = 8192) și punctul 88.000:** nu atinge `punct-513/` (punctul, acordul, modelele) și nici pachetul.
+Semnătura punctului (`ckpt_513_signature` + adaosurile, `gpu_i14.rs:18112-18140`) nu conține S, deci rândul = rândul (a) + două cuvinte reia
+din 88.000 ca (a); `--scara-513` trece pe placă doar împreună cu `--nefinit-unde` (`ciclu.rs` la citire, `board_test` la comutator,
+`gpu_i14.rs:16175` la rulare), iar cu `--nefinit-unde` nu se scrie nimic (trecerile 10–11). Refuzul de la `16175` vine înaintea căutării
+punctului (`18166`) și a pazei, deci un rând greșit nu mută nici acordul. **Sigur** (citit în diferență și în fișier; restul din trecerea 10).
+Ce așteaptă cererea se potrivește cu calculul: 1/(8192·4) = 3,0517578e-5, biții 0x38000000. S ajunge la toate listele, la toate cuvintele
+1/(S·n) și la împărțirea normei (`gpu_i14.rs:20110`, `20218`); nicio altă constantă 16384 în drumul rulării (nici în biblioteca `1951888`).
+
+| # | Fișier:rând | Ce se poate întâmpla | Gravitate | Cât de sigur | Reparația |
+|---|---|---|---|---|---|
+| **R12-1** | `ciclu.rs:307`, `1218` (P6-608); `tools/verifica-rand.py` | `ciclu.rs` cheamă acum biblioteca (`nefinit::probe_scale`); copia lui `verifica-rand.py` n-o are → **nu se mai compilează: codul 2 pentru orice rând**. Pe `be9219b7` același rând e PRIMIT (0). Pică pașii CI `ci.yml:295-309` (candidatul nu iese verde) și centrul nu-și mai poate verifica rândurile (nici cu `proba`). | blocaj | **sigur** (rulat pe ambele versiuni) | `reparatii-5/R12-1/reparatie.diff`: regula în `ciclu.rs` (`scale_513_ok`, legată de bibliotecă în `self_test`) + o linie în unealtă. 0 erori / 45; unealta reparată primește rândul (b), refuză 12000 și forma fără `--nefinit-unde`; `test/`: 0 diferențe față de `probe_scale` pe 0…1.000.000. |
+| **R12-2** | unealta mea `gata/economie/proba.py` (verificarea R10-1) | Pe rândul (b) unealta compara coada rândului **cu** `--scara-513 8192` cu rândul reluat și spunea greșit „semnătura punctului diferă” (R10-1) → refuz. | blocaj (al listei), al meu | **sigur** (cazul 19 pică pe unealta veche, trece pe cea nouă) | Reparat în `proba.py` (cele două cuvinte scoase înainte de comparație, ca `--nefinit-unde`); teste 19 / 19. Cu R12-1 (commit local `6e037e2b`, nepublicat) dă lista cererii: `PROBA-638d03c.txt`. |
+| R12-3 | `ciclu.rs:4627` (`board_test`, textul raportului) | Rândul care descrie pasul mixt spune tot „scara erorii S = 16384 (LOSS_SCALE_513)” și la proba cu `--scara-513`; rândurile din `gpu_i14.rs` spun S cel adevărat. Cine citește doar antetul se înșală. | mărunt (text) | probabil (n-am urmărit dacă antetul apare la rândul cu `--baza`) | În cuvinte: cu `--scara-513`, antetul să spună „S de la --scara-513”. |
+
+### (1) Legări: `construieste-r4` (nouă) → `LEGARI-CITITE.md`, trecerea 12
+LG-2 (sigur, mărunt): pe `638d03c3` lanțul se oprește iar la `pachet/legare.diff` (contextul `Cargo.lock` / `Cargo.toml` cu `bed4c46`);
+cu doar contextul schimbat în `1951888`, **toate 13** se aplică, `cargo check` și testele crate-urilor trec. CR-1 … CR-3 mărunte.
+
+### Primele 10, acum
+1. **Z9-1** · 2. **EC1-3** · 3. **Z9-2** · 4. **R4-2** · 5. **EC1-1** · 6. **Z7-3** · 7. **R10-1** · 8. **R12-1** (nou: unealta rândurilor și CI-ul
+căzute pentru orice rând) · 9. **R6-1** · 10. **DS-1**.
+(Apoi: R8-1, R12-2 (reparat la mine), R5-3, R5-1, PK-2, R5-2, SC-2, EC1-2, LG-2, R8-3, R10-2, R6-2, R6-3, R8-4, DS-2, NE-1, CR-1, SC-1, NR-1, IN-1,
+DS-3, VP-2, NR-2, NE-2, R12-3, CR-2, CR-3, R10-3, R10-4, R10-5, R8-2, VP-1, R5-5, TC-1.)
+
+PREDARE → cyber-universe: trecerea 12 — R12-1 gata de aplicat (`reparatii-5/R12-1/`, `git apply`, 0 erori / 45, `IESIRE.txt`); R12-3 în cuvinte.
+PREDARE → centru: rândul (b) nu atinge punctul 88.000 (sigur); până intră R12-1, `verifica-rand.py` / `proba` nu rulează pe `638d03c3`
+(se verifică pe o copie reparată, ca în `gata/economie/PROBA-638d03c.txt`).

@@ -44,6 +44,13 @@ Lista NaN nu e încă scrisă de centru în hub: `ore-max 4` și `reia 2` le-am 
 `python3 -I teste/test_proba.py <clona OS> be9219b`: un hub git inventat (două versiuni ale stării, rapoarte inventate), 18 cazuri — etichete,
 „același +”, fără etichete, ceasul, rândul lung fără `ore-max`, `--punct-513` fără / cu `--permite`, pachetul în ambele sensuri, `copiaza-pachet`
 mai nou, `--raport-pana`, R10-1 bun / greșit, cinci teste pe placă, eticheta lipsă, cerere fără rând. **18 / 18 DA.**
+Din trecerea 12 (2026-12-24 20:45): cazul 19, rândul cu `--nefinit-unde --scara-513 8192` (R12-2: unealta veche îl refuza greșit pe motivul R10-1).
+`python3 -I teste/test_proba.py <clona OS> be9219b <commit OS cu R12-1>` → **19 / 19 DA** (fără al treilea argument cazul 19 e sărit).
+
+## Cererea `638d03c` (proba (b), `--scara-513`) — `PROBA-638d03c.txt`
+Pe `638d03c3` unealta se oprește cu codul 2: `verifica-rand.py` al acelei versiuni nu se mai compilează (R12-1, `RUNDA-5.md` trecerea 12).
+Cu `--pe` un commit local = `638d03c3` + R12-1 dă lista: `ceas 30` · `ore-max 4` · `punct-513` · rândul Q-25 + `--nefinit-unde --scara-513 8192` ·
+`punct-513`, 267 de octeți, R10-1 trece. Pe stick merge `638d03c3` (sau cel reparat): lista e aceeași, regulile listei sunt aceleași. Atenție: rândul „versiunea de pe stick = 6e037e2” din fișier numește commitul meu local, care nu există în depozit: pe stick se verifică versiunea adevărată.
 
 ## Ce nu face (cu mâna, mai departe)
 Nu vede ce e de fapt pe stick sau pe disc (doar ce spun rapoartele urcate în hub); nu citește `laborator-ocupat.txt` și coada Kronos;

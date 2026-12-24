@@ -427,6 +427,10 @@ def main(argv):
         if "--nefinit-unde" not in ws or "--punct-513" not in ws:
             continue
         cut = resumed_row(hub, until)
+        # R12-2 (P6-608): `--scara-513 S` (the last two words, after `--nefinit-unde`) is not in the checkpoint's signature
+        # either (`ckpt_513_signature` has no S), so it is taken off like `--nefinit-unde` before comparing.
+        if len(ws) >= 2 and ws[-2] == "--scara-513":
+            ws = ws[:-2]
         mine = tail(" ".join(w for w in ws if w != "--nefinit-unde"))
         if cut is None:
             refused.append("(%s): niciun raport din hub nu arata randul reluat din punct (`REIAU de la punctul`): nu pot spune daca semnatura e a punctului" % lab)
