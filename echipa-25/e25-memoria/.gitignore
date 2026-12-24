@@ -1,0 +1,6 @@
+__pycache__/
+target/
+*.pt
+*.tab
+*.f64
+*.npy

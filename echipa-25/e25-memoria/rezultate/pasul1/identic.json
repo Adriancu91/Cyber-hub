@@ -1,0 +1,186 @@
+{
+ "V": 4096,
+ "K": 4,
+ "alfe": [
+  0.5,
+  1.0,
+  2.0
+ ],
+ "texte": {
+  "A_antr_0_1M": {
+   "simboluri": 1000000,
+   "cerere": 60000,
+   "sec_construire_python": 9.25,
+   "rust": {
+    "simboluri": 1000000,
+    "V": 4096,
+    "K": 4,
+    "octeti": 41791592,
+    "secunde_construire": 0.4074,
+    "niveluri": [
+     {
+      "k": 1,
+      "contexte": 4018,
+      "perechi": 226075
+     },
+     {
+      "k": 2,
+      "contexte": 226074,
+      "perechi": 618996
+     },
+     {
+      "k": 3,
+      "contexte": 618995,
+      "perechi": 808425
+     },
+     {
+      "k": 4,
+      "contexte": 808424,
+      "perechi": 888980
+     }
+    ]
+   },
+   "fisier_identic": true,
+   "sha256_fisier": "3cc0c63284410eab6ed140110f33283c96d88811279332dbdbebe1e68c187fb4",
+   "sha256_continut": "1e6511085a4ae5f77d1940a48dd45d516109e22b7cf203b485606f392c654f89",
+   "prob": {
+    "0.5": {
+     "pozitii": 60000,
+     "biti_diferiti": 0
+    },
+    "1.0": {
+     "pozitii": 60000,
+     "biti_diferiti": 0
+    },
+    "2.0": {
+     "pozitii": 60000,
+     "biti_diferiti": 0
+    }
+   },
+   "distributie": {
+    "pozitii": 100,
+    "valori": 409600,
+    "diferite": 0,
+    "suma_max_abatere": 2.220446049250313e-16
+   },
+   "lambda0_exact": true
+  },
+  "B_antr_1.5M_2.5M": {
+   "simboluri": 1000000,
+   "cerere": 60000,
+   "sec_construire_python": 9.47,
+   "rust": {
+    "simboluri": 1000000,
+    "V": 4096,
+    "K": 4,
+    "octeti": 41295472,
+    "secunde_construire": 0.3971,
+    "niveluri": [
+     {
+      "k": 1,
+      "contexte": 3994,
+      "perechi": 219596
+     },
+     {
+      "k": 2,
+      "contexte": 219596,
+      "perechi": 608955
+     },
+     {
+      "k": 3,
+      "contexte": 608954,
+      "perechi": 802732
+     },
+     {
+      "k": 4,
+      "contexte": 802731,
+      "perechi": 887803
+     }
+    ]
+   },
+   "fisier_identic": true,
+   "sha256_fisier": "e56e85f1972bdd42630946c74f3b874f522c41fcc1082af9a084a81b0d6af872",
+   "sha256_continut": "9db4d4a39a4a5f80ae604b0d28e39654f5718ca777c65b38e419457604d7970a",
+   "prob": {
+    "0.5": {
+     "pozitii": 60000,
+     "biti_diferiti": 0
+    },
+    "1.0": {
+     "pozitii": 60000,
+     "biti_diferiti": 0
+    },
+    "2.0": {
+     "pozitii": 60000,
+     "biti_diferiti": 0
+    }
+   },
+   "distributie": {
+    "pozitii": 100,
+    "valori": 409600,
+    "diferite": 0,
+    "suma_max_abatere": 4.440892098500626e-16
+   },
+   "lambda0_exact": true
+  },
+  "C_proba_toata": {
+   "simboluri": 161610,
+   "cerere": 60000,
+   "sec_construire_python": 1.63,
+   "rust": {
+    "simboluri": 161610,
+    "V": 4096,
+    "K": 4,
+    "octeti": 8089592,
+    "secunde_construire": 0.0723,
+    "niveluri": [
+     {
+      "k": 1,
+      "contexte": 3843,
+      "perechi": 67620
+     },
+     {
+      "k": 2,
+      "contexte": 67619,
+      "perechi": 119234
+     },
+     {
+      "k": 3,
+      "contexte": 119233,
+      "perechi": 137489
+     },
+     {
+      "k": 4,
+      "contexte": 137488,
+      "perechi": 146007
+     }
+    ]
+   },
+   "fisier_identic": true,
+   "sha256_fisier": "409e58f2dc2851a229df0c3fe567007309bbd0b32a6db5143c10cacb87b3ceed",
+   "sha256_continut": "7cac071f380211b7a5be48d66151ab87fbd84d6c501f4a94e10c88b1be79d60e",
+   "prob": {
+    "0.5": {
+     "pozitii": 60000,
+     "biti_diferiti": 0
+    },
+    "1.0": {
+     "pozitii": 60000,
+     "biti_diferiti": 0
+    },
+    "2.0": {
+     "pozitii": 60000,
+     "biti_diferiti": 0
+    }
+   },
+   "distributie": {
+    "pozitii": 100,
+    "valori": 409600,
+    "diferite": 0,
+    "suma_max_abatere": 3.3306690738754696e-16
+   },
+   "lambda0_exact": true
+  }
+ },
+ "toate_identice": true
+}

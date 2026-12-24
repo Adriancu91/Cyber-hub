@@ -1,0 +1,26 @@
+{
+ "sursa_sha256": "3caae45c692dfa9b205225d2700ab756922700e522c9824aefeb43a075ce653a",
+ "vocab": 4096,
+ "contopiri": 3840,
+ "sec_vocab": 8.6,
+ "antrenare": {
+  "articole": 2070,
+  "octeti": 8003838,
+  "simboluri": 2593864
+ },
+ "proba": {
+  "articole": 133,
+  "octeti": 500663,
+  "simboluri": 161610
+ },
+ "reglaj": {
+  "articole": 155,
+  "octeti": 500459,
+  "simboluri": 164210
+ },
+ "plus": {
+  "articole": 4234,
+  "octeti": 16023523,
+  "simboluri": 5252660
+ }
+}
