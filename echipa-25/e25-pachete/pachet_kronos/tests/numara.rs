@@ -183,7 +183,7 @@ fn feliile_unite_dau_tabelul_numararii_in_memorie() {
                 let tab = numarari::uneste(&mut surse, numarari::Taieri::NIMIC).unwrap();
                 assert!(tab == asteptat, "{} margine {} felii {}: tabelul diferă", pachet, margine, poz);
                 // și cu tăieri (cele ale lui e25-memoria): tot la fel, oricum ar fi tăiat în felii
-                let t = numarari::Taieri { singur_de_la: 3, primele: 8, trepte: true };
+                let t = numarari::Taieri { singur_de_la: 3, primele: 8, trepte: true, masa: false };
                 let t1 = numarari::uneste(&mut [&f1[..]], t).unwrap();
                 let mut surse: Vec<&[u8]> = f.iter().map(|x| &x.octeti[..]).collect();
                 assert!(numarari::uneste(&mut surse, t).unwrap() == t1);

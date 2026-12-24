@@ -39,6 +39,8 @@ pub struct Kgr {
     /// Cheile în ordinea din fișier, ca valori JSON (`Int`, `Real`, `Text`).
     pub chei: Vec<(String, Json)>,
     pub tensori: Vec<Tensor>,
+    /// Unde începe zona de date (multiplu de 32).
+    pub inceput_date: usize,
 }
 
 struct Cit<'a> {
@@ -67,6 +69,12 @@ impl<'a> Cit<'a> {
 
 impl Kgr {
     pub fn citeste(b: &[u8]) -> Result<Kgr, String> {
+        Kgr::citeste_antet(b, b.len() as u64)
+    }
+
+    /// Doar cheile și tabelul tensorilor: `b` = începutul fișierului (cel puțin până la capătul tabelului),
+    /// `lungime` = mărimea întregului fișier (tensorii sunt verificați față de ea, nu față de `b`).
+    pub fn citeste_antet(b: &[u8], lungime: u64) -> Result<Kgr, String> {
         if b.get(..4) != Some(&MAGIC[..]) {
             return Err(String::from("nu e un fișier KGR1"));
         }
@@ -120,7 +128,7 @@ impl Kgr {
             .ok_or("KGR1: tensor prea mare")?;
             let inceput = (start as u64).checked_add(loc).ok_or("KGR1: loc prea mare")?;
             let sfarsit = inceput.checked_add(lung).ok_or("KGR1: loc prea mare")?;
-            if sfarsit > b.len() as u64 {
+            if sfarsit > lungime {
                 return Err(format!("KGR1: tensorul {} iese din fișier", nume));
             }
             let t = Tensor { nume, forma, fel, loc: (inceput as usize, lung as usize) };
@@ -130,7 +138,7 @@ impl Kgr {
                 tensori.push(t);
             }
         }
-        Ok(Kgr { chei, tensori })
+        Ok(Kgr { chei, tensori, inceput_date: start })
     }
 
     pub fn cheie(&self, k: &str) -> Option<&Json> {

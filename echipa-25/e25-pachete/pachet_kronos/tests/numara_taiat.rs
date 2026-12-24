@@ -31,10 +31,10 @@ fn caz(pachet: &str, sir: &str) -> (Vec<i64>, u64, Vec<u16>) {
 const CAZURI: [(&str, &str); 6] = [("s219_10", "w2conv"), ("s219_12_5", "w2conv"), ("s219_50", "w2conv"),
     ("amestec", "w2_amestec_be12"), ("natural", "w2_amestec_be12"), ("uniform", "w2_amestec_be12")];
 
-const TAIERI: [&str; 9] = ["-", "s3", "t", "s3,t", "s2,t", "p8", "s3,p8,t", "s1,p2", "s4,p1,t"];
+const TAIERI: [&str; 12] = ["-", "s3", "t", "s3,t", "s2,t", "p8", "s3,p8,t", "s1,p2", "s4,p1,t", "p8,m", "s3,p4,t,m", "m"];
 
 fn ale_lor(t: Taieri) -> numarari::Taieri {
-    numarari::Taieri { singur_de_la: t.singur_de_la, primele: t.primele, trepte: t.trepte }
+    numarari::Taieri { singur_de_la: t.singur_de_la, primele: t.primele, trepte: t.trepte, masa: t.masa }
 }
 
 /// Tabelul prin felii (`numara::felii` + `numarari::uneste`).
@@ -64,7 +64,8 @@ fn trepte_ca_la_e25_memoria() {
 
 #[test]
 fn regula_din_text() {
-    assert_eq!(Taieri::din_text("s3,p8,t").unwrap(), Taieri { singur_de_la: 3, primele: 8, trepte: true });
+    assert_eq!(Taieri::din_text("s3,p8,t").unwrap(), Taieri { singur_de_la: 3, primele: 8, trepte: true, masa: false });
+    assert!(Taieri::din_text("p8,m").unwrap().masa);
     assert_eq!(Taieri::din_text("-").unwrap(), Taieri::default());
     for rau in ["s5", "s0", "p0", "x", "t2", "s", ""] {
         assert!(Taieri::din_text(rau).is_err(), "„{}” trebuia refuzat", rau);

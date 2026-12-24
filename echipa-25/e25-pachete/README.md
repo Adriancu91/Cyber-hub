@@ -68,3 +68,7 @@ let pachet = pachet_kronos::reteta::pachet_os(&intrare /* rezultat.json, harta, 
   pachet, pe felii `MEMFELv1` pentru `numarari::uneste` (FORMAT.md §31, `tests/numara.rs`, `MASURA-NUMARA.md`);
   **`w2_id_titlu`** (`pachet_kronos::parquet`, cititorul nostru de Parquet; FORMAT.md §32, `tests/parquet.rs`);
   **`RULARE-TUF.md`** (`wiki_nou` + `discutii` pe arhiva de pe TUF); **`masura_fire`** (DISCUTII.md §7, `tests/masura_fire.rs`).
+- Runda a treisprezecea: **`numara_pachet --taiat <regula>`** — tabelul tăiat `MEMNUMv2` direct din pachet, pe intervale ale
+  ultimului simbol, fără felii, cu RAM ales (`pachet_kronos::numara_taiat`, FORMAT.md §33, `tests/numara_taiat.rs`, măsura în
+  `MASURA-NUMARA.md`); **`verifica_noapte <dosar>`** — e bun pachetul de pus pe stick pentru o noapte (cod 0 / 1;
+  `pachet_kronos::noapte`, FORMAT.md §34, `tests/noapte.rs`).

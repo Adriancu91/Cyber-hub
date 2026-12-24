@@ -658,3 +658,9 @@ din uneltele obișnuite ale sistemului (`bzip2` 1.0.8, `xml.etree` din Python 3.
   de contexte de lungime 2, pentru că cele mai lungi văzute o dată le scotea deja `s3`).
 - **Timpul:** 0,19–0,32 µs pe vedere (prezisesem 0,5–1: mai repede). **RAM:** bugetul + ~60 MB ✓. **Discul:** 1,11 × tabelul
   (prezisesem ~2 × la lipire: mai puțin, pentru că fiecare tablou temporar se șterge imediat ce e copiat).
+
+- **(2) `verifica_noapte`** — **fără predicție scrisă înainte** (greșeala mea: am scris codul și am rulat întâi vectorii, apoi
+  am văzut că lipsea rândul de aici). Nu are prag numeric; ce s-a întâmplat: pe pachetele vechi ale probelor două reguli de-ale
+  mele au fost greșite și le-am reparat după ce le-am văzut: (a) `pe_grupe` nu numără ferestrele uniforme (grupa 255), deci
+  suma e a ferestrelor cu grupă, nu a tuturor; (b) numărul de parametri la 12 × 768 l-am socotit întâi greșit de mână
+  (98.021.328 în loc de 98.032.128); testul l-a prins. Celelalte reguli au trecut neschimbate pe toate pachetele uneltei.

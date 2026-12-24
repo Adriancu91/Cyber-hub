@@ -17,7 +17,7 @@
 //! Regulile tăierii sunt cele scrise în FORMAT.md-ul lui `e25-memoria` (citite de acolo, codul scris de noi):
 //! `singur_de_la` L (contextele de lungime ≥ L cu totalul 1 scoase), `primele` k (urmările după număr descrescător, la
 //! egalitate simbolul mai mic, apoi puse înapoi după simbol), `trepte` (codul pe 8 biți, treapta cea mai apropiată, la
-//! egalitate cea de jos); `tot` = suma numărătorilor păstrate. Proba: același fișier la octet ca `numarari::uneste`
+//! egalitate cea de jos), `masa` (bitul 4: `tot` = totalul dinaintea tăierii „primele”); altfel `tot` = suma păstrată. Proba: același fișier la octet ca `numarari::uneste`
 //! peste feliile lui [`crate::numara`] (`tests/numara_taiat.rs`).
 //!
 //! Fără `std`, fără dependențe.
@@ -62,6 +62,9 @@ pub struct Taieri {
     pub primele: u32,
     /// Numărătorile pe 8 biți, pe trepte.
     pub trepte: bool,
+    /// „c reparat” (bitul 4, e25-memoria 24 dec 12:40): `tot` = totalul tuturor urmărilor de dinaintea tăierii
+    /// „primele” (pe trepte, dacă e cazul), ca masa tăiată să treacă la coborâre.
+    pub masa: bool,
 }
 
 impl Taieri {
@@ -87,15 +90,16 @@ impl Taieri {
                     }
                 }
                 "t" if rest.is_empty() => t.trepte = true,
-                _ => return Err(format!("tăiere necunoscută: „{}” (merg: -, sL, pK, t, despărțite de virgulă)", p)),
+                "m" if rest.is_empty() => t.masa = true,
+                _ => return Err(format!("tăiere necunoscută: „{}” (merg: -, sL, pK, t, m, despărțite de virgulă)", p)),
             }
         }
         Ok(t)
     }
 
-    /// Steagurile din antet: biții 0–2 = `singur_de_la`, bitul 3 = trepte.
+    /// Steagurile din antet: biții 0–2 = `singur_de_la`, bitul 3 = trepte, bitul 4 = masa.
     pub fn steaguri(&self) -> u32 {
-        self.singur_de_la | if self.trepte { 8 } else { 0 }
+        self.singur_de_la | if self.trepte { 8 } else { 0 } | if self.masa { 16 } else { 0 }
     }
 }
 
@@ -530,6 +534,8 @@ impl Stare {
                     fii_pos += 1;
                 }
             }
+            let tot_inainte: u64 = self.buf.iter()
+                .map(|&(_, c)| if t.trepte { TREPTE[cod_treapta(c) as usize] as u64 } else { c as u64 }).sum();
             if t.primele > 0 && self.buf.len() > t.primele as usize {
                 self.buf.sort_unstable_by(|a, b| b.1.cmp(&a.1).then(a.0.cmp(&b.0)));
                 self.buf.truncate(t.primele as usize);
@@ -548,6 +554,7 @@ impl Stare {
                 }
             }
             self.ip[ord - 1] += self.buf.len() as u64;
+            let s = if t.masa { tot_inainte } else { s };
             let s = u32::try_from(s).map_err(|_| String::from("totalul unui context depășește 2^32"))?;
             sim.extend_from_slice(&((rk & 0xffff) as u16).to_le_bytes());
             tot.extend_from_slice(&s.to_le_bytes());

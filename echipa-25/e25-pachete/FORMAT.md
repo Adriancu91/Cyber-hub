@@ -716,6 +716,39 @@ tabele refăcute în Rust cu același generator (`Random(1411)`); funcția Krono
   ultimul `fii` la sfârșit; (4) lipirea: antet + `uni` + tablourile cu completarea la 8, SHA-256 din mers, temporarele șterse
   pe rând.
 - **Memoria:** 16 octeți × intrările celui mai mare interval + ~60 MB; **discul:** tabelul × ~1,11. Nimic nu ține tabelul în RAM.
+- **Steagul `masa`** (bitul 4, adăugat de e25-memoria pe 24 dec la 12:40, „c reparat”; regula `m`): `tot` = totalul tuturor
+  urmărilor de dinaintea tăierii „primele” (pe trepte, dacă e cazul). Luat din FORMAT.md-ul lor în aceeași zi; probat la fel
+  (`p8,m`, `s3,p4,t,m`, `m`).
 - **Probe** (`tests/numara_taiat.rs`): identic la octet cu `numarari::uneste` peste feliile lui `numara` pe cele 6 pachete ale
   uneltei Kronos (×2 margini × 9 tăieri × 4 bugete: un interval … câte un simbol pe interval) și pe șiruri sintetice (V = 12,
   K = 1 … 4); treptele și codul lor = `numarari::v2`; programul pe disc (buget 1 MB) = unirea feliilor. Măsura: `MASURA-NUMARA.md`.
+
+## 34. E bun pachetul de pus pe stick pentru o noapte? `verifica_noapte` (runda a treisprezecea; `pachet_kronos::noapte`)
+`cargo run --release --bin verifica_noapte -- <dosar> [--minute 304] [--forma 12x768]` — doar citire; pe ecran câte un rând
+`bun` pe verificare și câte un rând `REFUZ` pe problemă, apoi `BUN: …` (cod 0) sau `REFUZAT: n motive` (cod 1).
+- **Fișierele:** cele 5 ale nopții (`FORMAT.md`, `ferestre.bin`, `reteta.json`, `start_f32.kgr`, `index.json`, ca la S225 /
+  S230) în dosar și în `SHA256SUMS`; `SHA256SUMS` (rândurile ca la `sha256sum`, „  ” sau „ *”, nume simple, fără repetări,
+  ca `antrenare pachet` al OS-ului) acoperă **toate** fișierele dosarului, nimic în plus, fiecare sumă = cea socotită; fără
+  subdosare. O bucată de șir pusă lângă (ca `bucata_00027.bin`) trebuie să fie și în `SHA256SUMS`, și cu suma din `index.json`.
+- **`index.json` ↔ `ferestre.bin`:** indexul nu e parțial, bucățile la rând și însumate = `simboluri_total`; KFE1 se citește;
+  fiecare fereastră are început ≥ 0 și început + context + K ≤ `simboluri_total`; grupele < G sau 255.
+- **`reteta.json`:** `comanda_windows` (ce citește OS-ul) = comanda refăcută din `argumente` (`reteta::argv_din`, §12), fără
+  `\`; `setari_model` = cea din `argumente`; `faze.buget_secunde` = minute × 60, `bucati_secunde` = minute_bucati × 60
+  (rețeta 1), `k_bucata`, lungimile ferestrelor (context + K, context + 1); antetul KFE1 = rețeta (adunare, lot, context, K:
+  `check_windows` al OS-ului); `ferestre` (`fisier`, `pasi`, `ferestre`, `pe_grupe` numărate în `ferestre.bin` — ferestrele cu
+  grupa 255, trase uniform, nu intră în nicio grupă); `sha256` din rețetă = sumele fișierelor; `sir` (la S219 și urmașii lui)
+  = `index.json`. `--minute M` și `--forma LxE` (12 × 768, 16 × 768) sunt așteptările nopții: rețeta trebuie să le aibă.
+- **Startul:** KGR1, `arhitectura` = `kronos_gpt`, `fel` = `f32`, cheile cerute de OS (`sursa`, `kronos.setari`,
+  `kronos.vocabular`, `kronos.ordine`), forma = rețeta (`check_arch`); tensorii exact ai modelului `_GPT` (`emb_token`,
+  `emb_pozitie`, 12 pe strat, `ln`), F32, la rând; **mărimea = antetul + 4 × parametrii**, cu parametrii =
+  V·E + ctx·E + L·(12E² + 13E) + 2E (probat pe `integrare/kronos/vectori/mic_f32.kgr`: 551.808). La 12 × 768 (V 16.384,
+  context 512): 98.032.128 de parametri = 392.128.512 octeți fără antet (K-C1 are 392.361.792, deci un antet de 233.280 = 32 × 7.290);
+  la 16 × 768: 126.383.616 de parametri = 505.534.464 octeți fără antet. Numerele nefinite din start se numără din mers: 0.
+- **Ce nu verifică:** conținutul lui `FORMAT.md` (diferă de la o unealtă la alta: S219 are alt text), modelul ca model
+  (doar forma și finitudinea), bucățile șirului care nu stau în dosar (sunt pe disc, în dosarul de date).
+- **Probe** (`tests/noapte.rs`): un pachet bun (dosarul `a2/jumatate` al uneltei Kronos, cu rețeta mutată pe 2 × 32 ca unealta
+  și un start de forma aceea) trece, și cu sumele „ *”; 18 pachete stricate fiecare într-un fel (un octet schimbat, un fișier
+  în plus, start nesumat, fără `index.json`, o fereastră care iese din șir, alt lot, comanda schimbată, alte minute, altă formă
+  cerută, start de altă formă / tăiat / mai lung / cu NaN, `pe_grupe` greșit, bugetul din `faze`, un subdosar, un rând stricat
+  în `SHA256SUMS`, index parțial) sunt refuzate cu rândul așteptat și codul 1. Pe pachetele vechi ale probelor de aur, unealta
+  spune ce le lipsește pentru o noapte (startul, indexul, `caz.txt` în plus) și nimic altceva.

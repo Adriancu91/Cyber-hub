@@ -26,6 +26,7 @@
 //!
 //! - [`numara`]: tabelul „memoriei numărate” (S229) direct din pachet, pe felii `MEMFELv1` (formatul lui `e25-memoria`).
 //! - [`numara_taiat`]: același tabel, dar direct tăiat (`MEMNUMv2`), pe intervale ale ultimului simbol, fără felii.
+//! - [`noapte`]: e bun un dosar de pachet de pus pe stick pentru o noapte (programul `verifica_noapte`).
 //! - [`parquet`]: cititorul nostru de Parquet (Thrift compact, Snappy), pentru lista id ⇥ titlu a copiei W2.
 //!
 //! Nu face: `start_f32.kgr` (greutățile de start se trag pe placă, cu generatorul plăcii; vezi `../FORMAT.md` §7, Î5).
@@ -54,6 +55,7 @@ pub mod kfe1;
 pub mod kgr;
 pub mod numara;
 pub mod numara_taiat;
+pub mod noapte;
 pub mod numere;
 pub mod ortografie;
 pub mod parquet;
