@@ -64,8 +64,11 @@ if F_:
     assert e_felie.sum() == F_
 # fluxul: (sursa, fereastra)
 ord_w = np.random.default_rng([a.samanta, 0]).permutation(U_w)[:N - F_]
+# SIM-R3 (24 dec): când F_ nu se împarte exact la treceri, ultimele F_ − treceri·U_f poziții vin dintr-o amestecare în plus
+# (ex. f3: 3 × 2.026 = 6.078, plus 2); când se împarte exact, fluxul e identic cu cel de la SIM-R2.
+_nt = -(-F_ // U_f) if F_ else 0
 ord_f = (np.concatenate([np.random.default_rng([a.samanta, 1000 + t]).permutation(U_f)
-                         for t in range(a.felie_treceri)]) if F_ else np.zeros(0, dtype=np.int64))
+                         for t in range(_nt)])[:F_] if F_ else np.zeros(0, dtype=np.int64))
 flux_idx = np.zeros(N, dtype=np.int64)
 flux_idx[~e_felie] = ord_w
 flux_idx[e_felie] = ord_f
