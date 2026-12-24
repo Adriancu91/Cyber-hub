@@ -789,6 +789,8 @@ function computedValue(el, k) {
     // (CSSOM, "resolved value": the origins in pixels of the box, also while they move.)
     else if (k === 'transform-origin' || k === 'perspective-origin') { const [w, h] = unbentSize(el); v = originPx(v, w, h) ?? v; }
     else if (IMAGE_PROPS.has(k) && /gradient\(/i.test(v)) v = imagesComputed(el, v);
+    else if ((k === 'box-shadow' || k === 'text-shadow') && v !== 'none') v = shadowComputed(el, v, k === 'box-shadow') ?? v;
+    else if (k === 'background-clip') v = longhandValue(k, v) ?? v;
     else if (POSITION_PROPS.has(k)) v = placesComputed(k, v) ?? v;
     // (A shape that cannot be read is no declaration: what is left is the first value, as when nothing else is said.)
     else if ((k === 'clip-path' || k === 'shape-outside' || k === 'offset-path') && v.includes('(') && !v.includes('url(')) { const c = shapedValue(k, v); v = c === null ? 'none' : shapeComputed(c !== undefined && /^shape\(/i.test(c) ? c : v, k) ?? v; }
@@ -2057,6 +2059,32 @@ function shapeComputed(v, k) {
   } else return null;
   return p.length === 2 ? (i === 0 ? `${out} ${p[1]}` : `${out} ${p[0]}`) : out;
 }
+/** A colour [r, g, b, a] (0 to 1) as `rgb()` or `rgba()`. */
+function rgbText([r, g, b, a]) { const x = [r, g, b].map((v) => Math.min(255, Math.round(Math.max(0, Math.min(1, v)) * 255))); return a >= 1 ? `rgb(${x.join(', ')})` : `rgba(${x.join(', ')}, ${+Math.max(0, a).toFixed(3)})`; }
+/** Shadows as computed (CSS Backgrounds 3): the colour first, worked out; every length said; `inset` last. */
+function shadowComputed(el, v, box) {
+  const layers = layersOf(cssParts(v) ?? []);
+  if (layers === null) return null;
+  const said = hCColor(hStyle(el.id, 'color') ?? 'black', 0, 0, 0, 1), cur = said ? said.slice(0, 4) : [0, 0, 0, 1];
+  const out = [];
+  for (const l of layers) {
+    let color = null, inset = false;
+    const sizes = [];
+    for (const p of l) {
+      if (box && lower(p) === 'inset') { inset = true; continue; }
+      const [type, text] = cssPart(p);
+      if (type === 'len' || type === 'math' || p === '0') { sizes.push(p === '0' ? '0px' : text); continue; }
+      const c = hCColor(p, ...cur);
+      if (c === null || color !== null) return null;
+      color = /^(?:#[\da-f]+|[a-z]+|(?:rgba?|hsla?|hwb)\(.*\))$/i.test(p) ? rgbText(c) : p;
+    }
+    const most = box ? 4 : 3;
+    if (sizes.length < 2 || sizes.length > most) return null;
+    while (sizes.length < most) sizes.push('0px');
+    out.push([color ?? rgbText(cur), ...sizes, ...(inset ? ['inset'] : [])].join(' '));
+  }
+  return out.join(', ');
+}
 /** The properties that take images (and so gradients). */
 const IMAGE_PROPS = new Set(['background-image', 'mask-image', 'mask', 'border-image-source', 'mask-border-source', 'shape-outside', 'list-style-image']);
 const GRADIENT_FN = /^(?:repeating-)?(linear|radial|conic)-gradient\(/i;
@@ -2072,7 +2100,6 @@ function gradientComputed(el, f) {
   const said = hCColor(hStyle(el.id, 'color') ?? 'black', 0, 0, 0, 1), cur = said ? said.slice(0, 4) : [0, 0, 0, 1];
   const OLD = /^(?:#[\da-f]+|[a-z]+|(?:rgba?|hsla?|hwb)\(.*\))$/i, NOT = /^(?:to|at|from|in|circle|ellipse|closest-side|closest-corner|farthest-side|farthest-corner|left|right|top|bottom|center|x-start|x-end|y-start|y-end|none|shorter|longer|increasing|decreasing|hue)$/i;
   const colorOf_ = (p) => { if (NOT.test(p) || /^[-+.\d]/.test(p)) return null; const c = hCColor(p, ...cur); return c === null ? null : OLD.test(p) ? rgbText(c) : p; };
-  const rgbText = ([r, g, b, a]) => { const x = [r, g, b].map((v) => Math.min(255, Math.round(Math.max(0, Math.min(1, v)) * 255))); return a >= 1 ? `rgb(${x.join(', ')})` : `rgba(${x.join(', ')}, ${+Math.max(0, a).toFixed(3)})`; };
   const fontPx = () => parseFloat(styleAsNow(el, 'font-size')) || 16;
   const linePx = () => { const h = lower(styleAsNow(el, 'line-height')); return /px$/.test(h) ? parseFloat(h) : /^[\d.]+$/.test(h) ? +h * fontPx() : 1.2 * fontPx(); };
   const deg = (t) => { const x = /^([+-]?(?:\d+\.?\d*|\.\d+)(?:e[+-]?\d+)?)(deg|rad|grad|turn)$/i.exec(t); return x === null ? t : `${+(+x[1] * { deg: 1, rad: 180 / Math.PI, grad: 0.9, turn: 360 }[lower(x[2])]).toPrecision(6)}deg`; };

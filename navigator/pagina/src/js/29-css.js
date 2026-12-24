@@ -708,7 +708,7 @@ function shadowText(parts, most, inset) {
     const sizes = [];
     for (const p of l) {
       const [type, text] = cssPart(p), c = type === 'ident' || type === 'colorfn' || p[0] === '#' ? cssColor(p) : null;
-      if (c !== null) { if (color !== '' || (sizes.length > 0 && sizes.end)) return null; color = c; if (sizes.length) sizes.end = true; } else if (inset && type === 'ident' && lower(text) === 'inset') { if (inside !== '') return null; inside = 'inset'; if (sizes.length) sizes.end = true; } else if (type === 'len' || type === 'math' || text === '0') { if (sizes.end) return null; sizes.push(text === '0' ? '0px' : text); } else return null;
+      if (c !== null) { if (color !== '') return null; color = c; if (sizes.length) sizes.end = true; } else if (inset && type === 'ident' && lower(text) === 'inset') { if (inside !== '') return null; inside = 'inset'; if (sizes.length) sizes.end = true; } else if (type === 'len' || (type === 'math' && !text.includes('%')) || text === '0') { if (sizes.end) return null; sizes.push(text === '0' ? '0px' : text); } else return null;
     }
     if (sizes.length < 2 || sizes.length > most || /^-/.test(sizes[2] ?? '')) return null;
     out.push([color, ...sizes, inside].filter((x) => x !== '').join(' '));
@@ -1063,6 +1063,8 @@ function longhandValue(k, v) {
   if (k === 'translate') for (const x of out) for (const i of [2, 1]) if (x.length === i + 1 && x[i] === '0px') x.pop();
   if (k === 'rotate' && out[0].length === 1 && /^[-\d.]+$/.test(out[0][0])) return null;
   if (k === 'stroke-dasharray') return out.flat().join(', ');
+  // (`border-area` and `text` only go together, in this order: CSS Backgrounds 4.)
+  if (k === 'background-clip') for (const x of out) if (x.length === 2) { if (!(x.includes('text') && x.includes('border-area'))) return null; x.splice(0, 2, 'border-area', 'text'); }
   // (`[ <number> | <percentage> ]{1,4} && fill?`: the numbers as few as say the same, then `fill`: CSS Backgrounds 3.)
   if (k === 'border-image-slice' || k === 'mask-border-slice') {
     const x = out[0], at = x.indexOf('fill');
