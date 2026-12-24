@@ -1,0 +1,13 @@
+# e25-sim-c — proveniența
+
+- **Codul comun** (`cod/model.py`, `cod/bpe.py`, `cod/aduce.py`, `cod/aduceR.py`) e al lui e25-sim-a, copiat neschimbat (cum cere `SARCINA.md`).
+- **Cod nou, scris de noi pe 24 dec 2026:** `cod/simL.py`, `cod/lantL.sh`, `cod/analizaL.py` (SIM-L), `cod/mediaL.py` (media punctelor),
+  `cod/simE.py` (SIM-E). Fără cod copiat sau tradus.
+- **Idei din fișele cercetașului** (le-a citit el, nu această sesiune; le folosesc doar cum sunt descrise în fișe):
+  lanțul de nopți și răcirea 1-√ (`fise/R-lant-nopti.md`, Hägele și alții, arXiv 2405.18392); media punctelor
+  (`fise/R-media-punctelor.md`, Sanyal și alții, arXiv 2306.03241); straturile sărite progresiv (`fise/E-straturi-sarite.md`,
+  Zhang și He, arXiv 2010.13369) — numerele θ̄ = 0,5 și γ = 100 / pași, din fișă. Programul WSD (încălzire, vârf, răcire) e idee publică.
+- **Text:** Wikipedia în română, instantaneul 2023-11-01, setul public `wikimedia/wikipedia`, fișierul `20231101.ro/train/0000.parquet`,
+  CC BY-SA 4.0; SHA-256 `3caae45c…653a`, 272.311.539 octeți (aceleași ca în `e25-sim-a/date/MANIFEST.json`); 24 MB de antrenare,
+  aduși de `cod/aduceR.py`. Textul nu e în hub.
+- Niciun alt AI ca profesor sau judecător; notele sunt biți pe octet pe text scris de oameni.
