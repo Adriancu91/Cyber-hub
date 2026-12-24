@@ -326,3 +326,26 @@ NE-2, R12-3, CR-2, CR-3, R10-3, R10-4, R10-5, R8-2, VP-1, R5-5, TC-1.)
 PREDARE → cyber-universe: trecerea 14 — P6-609 verificat (cele patru reparații întregi); de aplicat, în ordine, pe `49ad1288`:
 `reparatii-5/R10-1/reparatie.diff`, `R10-1/reparatie-R10-3.diff`, `R14-1/reparatie-peste-R10-1.diff`, `R12-1/reparatie.diff`,
 `R5-1/reparatie.diff`, `R8-1/reparatie.diff`, `R8-1/reparatie-R8-2.diff` (`git apply`; 0 erori, avertismentele bazei).
+
+## Trecerea 15 — 2026-12-24 23:38 — OS `main` tot `49ad1288`; reparația R15-1 a lui `e25-integrator` (23:08)
+Predicția: `PREDICTIE-16.md` (scrisă înaintea primei comenzi). Doar citire, `cargo check` și un model pe procesor; nimic în QEMU, nimic pe placă.
+- `main` nu s-a mișcat: cele 7 reparații ale mele rămân de aplicat, neschimbate (trecerea 14).
+- **Legările (22:55) + R15-1:** `aplica-toate.sh --fara-qemu --cu-memoria` pe `49ad1288`: TOATE TREC, 13 legări; apoi
+  `legari/reparatii/R15-1/reparatie.diff` se aplică și `cargo check --release` în `user/` dă **0 erori, niciun avertisment** în cele trei
+  programe (ce integratorul n-a putut rula). Proba lui pe Linux (`repede`) dă la mine aceleași cifre ca la el. Logica R15-1 urmărită de două ori: o copie întreagă după fiecare pas, **dacă o redenumire e
+  întreagă sau deloc** — exact presupunerea probei ei. Pe discul OS-ului nu e așa:
+
+| # | Fișier:rând | Ce se poate întâmpla | Gravitate | Cât de sigur | Reparația |
+|---|---|---|---|---|---|
+| R16-1 | `kernel/src/fs/fat32.rs:991-1012` (`remove`), cu `rename` 1016-1050; în `user/`: `note-r4.rs`, `note-examene.rs`, `construieste-r4.rs` (`remove(&part)` primul) | Tăiere de curent între cele două goliri ale lui `rename(X.part → X)` → un fișier cu două nume. Rularea următoare face `remove(X.part)`, care eliberează **și** datele lui `X`; apoi fișierul nou le reia, iar `remove(X)` eliberează lanțul celui nou. Model: legările de azi **3 din 29** stări rele (`X` pe aceleași clustere cu un fișier scris după), cu R15-1 **3 din 34** (`X` spre clustere libere). Pe același disc poate atinge și alt fișier (de exemplu un raport). E mecanismul Z9-3, pe un drum nou; nucleul se apără doar în `recover` (Z9-1). | pierdere de date, rară (fereastra unei redenumiri) | sigur pentru mecanism (urmărit de două ori + model); probabil pentru atingerea altui fișier pe placă (depinde de ordinea alocării) | `reparatii-5/R16-1/reparatie.diff`: `remove` nu eliberează lanțul când alt nume de fișier din același dosar are același prim cluster. 0 erori, 45 / 116 / 108; testul `R16-1/test/` pică azi, trece reparat (`IESIRE.txt`). |
+| R16-2 | `legari/reparatii/R15-1/reparatie.diff`, `if n < 0 {` după `rename(&part, path)` (toate trei) | Fără fișier vechi (`there < 0`), dacă redenumirea `.part → X` pică, `.part` (întreg, recitit) e acum **șters**; înainte rămânea, cu numele spus. Se reface rulând din nou; mesajul nu mai spune unde e. | mărunt | sigur | În cuvinte: păstrat `.part` și mesajul vechi când `there < 0`, ori scris în `CITESTE` că s-a schimbat. |
+
+### Primele 10, acum
+1. **R14-1** · 2. **EC1-3** · 3. **R10-1** · 4. **R12-1** · 5. **R16-1** (nou) · 6. **R6-1** · 7. **R8-1** · 8. **EC1-1** (în legarea `note-ec1`) ·
+9. **DS-1** (în legarea `desfacere`) · 10. **R5-3**.
+(Apoi: R5-1, PK-2, R5-2, SC-2, EC1-2, R8-3, R10-2, R6-2, R6-3, R8-4, DS-2, NE-1, CR-1, R15-1 (reparat de integrator, se sprijină pe R16-1), R16-2,
+SC-1, NR-1, IN-1, DS-3, VP-2, NR-2, NE-2, R12-3, CR-2, CR-3, R10-3, R10-4, R10-5, R8-2, VP-1, R5-5, TC-1.)
+
+PREDARE → cyber-universe: trecerea 15 — de aplicat pe `49ad1288`, în ordine: cele șapte din trecerea 14, apoi `reparatii-5/R16-1/reparatie.diff`
+(toate opt se aplică împreună, 0 erori); proba QEMU propusă în `R16-1/CITESTE.md`.
+PREDARE → e25-integrator: R15-1 citit și compilat pe OS; se sprijină pe R16-1 (în nucleu); R16-2 mărunt.

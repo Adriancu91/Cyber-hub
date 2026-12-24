@@ -1,0 +1,6 @@
+== R16-1: o taiere de curent oriunde in prima rulare, apoi o rulare intreaga si un fisier nou (disc in ordine)
+  scrierea: legarile de azi  remove: azi          3 din 29 stari rele  (de exemplu taiere dupa scrierea 23 din 28: note.txt: impartit cu raport.txt)
+  scrierea: legarile de azi  remove: cu R16-1     0 din 29 stari rele
+  scrierea: cu R15-1         remove: azi          3 din 34 stari rele  (de exemplu taiere dupa scrierea 22 din 33: note.txt: arata spre clustere libere)
+  scrierea: cu R15-1         remove: cu R16-1     0 din 34 stari rele
+R16-1: azi pica = true, cu reparatia merge = true -> TRECE

@@ -262,3 +262,14 @@ rămâne hotărârea lui Adrian. Toate zece se aplică pe `fa2e17d0`; în QEMU r
   `.part` se reface din examen). **CR-1 / NE-1 / note-r4:** `.part` nu mai rămâne pe drumurile de eroare; rămâne doar după ștergerea vechiului
   + redenumire picată, dar R15-1: rularea următoare îl șterge prima (mărunt, `RUNDA-5.md`). **CR-3, AP-1, VP-1:** citite, fără observații.
 - `sync(dest)` la sfârșitul lui `construieste-r4` golește tot discul (`fs::flush` → `fs.flush()`), deci prinde și fișierele din `text/`.
+
+## Trecerea 15 (2026-12-24 23:38) — legările de la 22:55 și `reparatii/R15-1/` (23:08), pe OS `main` = `49ad1288`
+- `aplica-toate.sh <hub> <OS> --fara-qemu --cu-memoria --fara-avertismente` pe o clonă curată: **TOATE TREC, 13 legări** (testele crate-urilor
+  0 pică). QEMU nu l-am rulat.
+- `R15-1/reparatie.diff` peste ele: se aplică; `cargo check --release` în `user/` 0 erori, niciun avertisment în `note-r4`, `note-examene`,
+  `construieste-r4` (pasul pe care `CITESTE`-ul ei îl lasă deschis). QEMU (`tools/test.sh note-r4 note-examene construieste-r4`) rămâne de rulat.
+- Logica citită de două ori: corectă pentru o redenumire întreagă sau deloc. **R16-1** (`RUNDA-5.md`): pe FAT-ul OS-ului o redenumire tăiată
+  lasă două nume pe aceleași date, iar `remove(&part)` de la începutul rulării următoare le eliberează — și în legările de azi, și cu R15-1.
+  Reparația e în nucleu (`reparatii-5/R16-1/`), nu în legări. **R16-2** mărunt: fără fișier vechi, `.part` e acum șters la redenumirea picată.
+- `.vechi` e și numele folosit de `bucati::write_safe` în nucleu; nu se ciocnesc decât dacă un program din acestea ar scrie peste un fișier ținut
+  de `write_safe` (punctul de control, pachetul) — nu e cazul în legări (sigur: căile vin din `--iesire` / `--dest`).
