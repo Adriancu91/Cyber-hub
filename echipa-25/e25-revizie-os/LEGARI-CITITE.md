@@ -153,3 +153,48 @@ cel mult 70 MiB); limita de 64 MiB e acoperită de mărimile 64 MiB și 64 MiB +
 
 PREDARE → cyber-universe: această secțiune; `verifica-pachet` și `note-r4` se pot aplica așa (VP-1, VP-2, NR-1, NR-2 mărunte). Proba:
 `cargo run --release` în `reparatii-5/verificari-vp/` (= `IESIRE.txt`); în QEMU rămân cele din `CITESTE.md`-urile integratorului.
+
+---
+# Trecerea 8 — 2026-12-24 16:36–16:42 · OS `main` `fa2e17d0` · legările noi `desface-parquet` și `memoria` (hub `af3441afe`)
+
+## Se aplică și se compilează pe `main`-ul de acum
+Pe o copie curată a lui `fa2e17d0` (cu `pachet/aduce.sh` → `pachet_kronos` `ff2a2d8e…`), toate zece, în ordinea integratorului (pachet, cec3,
+intrari, schimb, note-ec1, desfacere, verifica-pachet, note-r4, desface-parquet, memoria): `git apply` da la toate (doar avertismente de
+spații în datele de probă). `cargo check --release`: nucleul 0 erori / 44 de avertismente (= baza), programele (`user/`) 0 erori.
+P6-604 / P6-605 / P6-606 nu se bat cu nicio legare.
+
+## `desface-parquet` (`desface context … --parquet <fișier>`) — citit tot `user/src/desface_parquet.rs` (310 rânduri) și `from_parquet` din `desface.rs`
+Numerele câmpurilor Thrift verificate unul câte unul față de `parquet.thrift` public (apache/parquet-format, deschis azi): `SchemaElement`
+1 / 3 / 4 / 5, `PageHeader` 1 / 2 / 3 / 5 / 7 / 8, `DataPageHeader` 1 / 2, `DictionaryPageHeader` 1 / 2, `DataPageHeaderV2` 1 / 4 / 5 / 6 / 7
+(cu „comprimat” implicit adevărat), `ColumnMetaData` 3 / 4 / 5 / 7 / 9 / 11, `RowGroup` 1 / 3, `FileMetaData` 2 / 3 / 4; codurile
+PLAIN 0, PLAIN_DICTIONARY 2, RLE_DICTIONARY 8, SNAPPY 1, ZSTD 6, paginile 0 / 1 / 2 / 3, BYTE_ARRAY 6. **Toate se potrivesc. Sigur.**
+- **`values`:** pagina v1 = nivelurile (lungime pe 4 octeți + RLE de lățime 1, corect pentru `optional`) și valorile, comprimate împreună;
+  v2 = nivelurile necomprimate în față, valorile comprimate pe `uncompressed − dl`; o valoare lipsă = `None`, valorile prezente numărate
+  din niveluri; indicii din dicționar verificați (`index in afara dictionarului`). Mai multe valori decât rânduri = refuz; o pagină cu 0
+  valori nu blochează bucla (ajunge la capătul bucății → eroare Thrift). Lățimea 0 a indicilor (dicționar de o valoare) e luată de `rle_hibrid`. **Sigur.**
+- **`documents`:** coada `PAR1` și lungimea metadatelor verificate înainte de alocare; fiecare bucată citită doar dacă e înaintea
+  metadatelor; `id`-urile întâi, textul doar la un grup cu rând cerut; potrivirea pe rând merge în ordine (rândurile vin crescător), un rând
+  cerut fără text = refuz; numărul rândurilor din grupuri = cel din metadate. **Sigur.**
+- **`from_parquet`:** suma întregului fișier înaintea oricărei citiri; erorile discului ținute în afara cititorului și date mai departe ca
+  atare; fișierul închis pe toate drumurile. Fișierul e deschis a doua oară după sumă (nimeni altcineva nu scrie pe stick în timpul
+  `desface`; sumele fiecărui document le verifică oricum `desface_examene`). **Sigur.**
+
+| # | Fișier:rând (după legare) | Ce | Gravitate | Cât de sigur | Ce |
+|---|---|---|---|---|---|
+| DP-1 | `desface_parquet.rs:152-154` | Pagina v1 presupune nivelurile codate RLE (cu lungime în față). Codarea veche BIT_PACKED (4) a nivelurilor nu e citită din antet; un fișier așa ar da o eroare de niveluri, nu texte greșite. FineWeb-2 nu o folosește. | mărunt | probabil | în cuvinte: refuz cu nume dacă `definition_level_encoding` ≠ 3 (RLE). |
+| DP-2 | `desface_parquet.rs:274` | Un `id` care apare de două ori în fișier dă două rânduri în `found`; ce face crate-ul cu dubluri nu e probat (la Python ar fi la fel de nedefinit). FineWeb-2 are `id`-uri unice. | mărunt | probabil | nimic acum. |
+
+## `memoria` (`kronos --memoria <tabel>`, PREGĂTITĂ, NELEGATĂ) — citit tot `user/src/kronos_memoria.rs` (106 rânduri) și ramurile din `kronos.rs`
+- **Fără steag nu se schimbă nimic:** `memory` rămâne `None` (tabelul se deschide doar cu `--memoria`), iar alegerea e `None => kgr::argmax(&logits)`,
+  aceeași funcție ca înainte. `--memoria-lambda` / `-alfa` fără `--memoria` = refuz; `--memoria` cu examene, note, `--gpu`, conversație etc. = refuz. **Sigur.**
+- **`pick`:** softmax în f64 față de maximul logiților, contextul = ultimii K din `seen` (textul dat + ce a ieșit: `seen.push(next)` la r. 2758),
+  alegerea = primul cel mai mare (ca `kgr::argmax`, care tot primul îl ține, `kgr.rs:1912-1920`); numărătoarea „altfel decât greedy” are aceeași
+  regulă la egalitate. La λ = 0 alegerea e a modelului: exp e crescătoare, iar împărțirea la sumă nu poate face egali doi logiți diferiți
+  la precizia f32 → f64. **Sigur** (pentru logiți finiți; cu un logit NaN ambele drumuri aleg altceva, dar atunci modelul e stricat oricum).
+- Nimic de reparat în cod. Ce rămâne e al centrului / lui Adrian, scris cinstit de integrator: tabelul citit întreg în RAM (până la ~10,7 GB),
+  viteza pe Kronos, și SIM-G (la alegerea greedy memoria duce la recitare).
+
+**Nimic cu pierdere de date și nimic care să oprească o noapte** (niciuna nu atinge antrenarea).
+
+PREDARE → cyber-universe: trecerea 8 — `desface-parquet` se poate aplica așa (DP-1, DP-2 mărunte); `memoria` e corectă ca diff, legarea
+rămâne hotărârea lui Adrian. Toate zece se aplică pe `fa2e17d0`; în QEMU rămân probele din `CITESTE.md`-urile integratorului.

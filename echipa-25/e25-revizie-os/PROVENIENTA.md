@@ -64,3 +64,9 @@
   `user/src/heap.rs`, `net/telecomanda.rs`), legările hub `4fee336f7` (`desfacere/legare.diff`: `user/src/bin/desface.rs`, crate-ul
   `desface_examene`; `intrari`, `schimb`, `pachet/aduce.sh`). `reparatii-5/DS-1/` și testul DS-1 din `reparatii-5/teste/` sunt scrise de mine.
 - Trecerea 7 (24 dec): `reparatii-5/verificari-vp/` scris de noi; `sum` și `start_head` luate din legarea `verifica-pachet` a lui `e25-integrator` (cod al proiectului), cu discul și suma înlocuite; nicio sursă din afară.
+- Trecerea 8 (24 dec): citite OS `main` `fa2e17d0` (`drivers/gpu_i14.rs` P6-604 / P6-605, `shell/antrenare_mini.rs`, `shell/auto.rs`, `gfx/console.rs`,
+  `gfx/font.rs`, `log.rs`, `drivers/gpu_i6.rs`), Cyber-GPU `253b531` (`gpu-compute/src/run_recipe.rs`, `nvidia-ga104/src/model_mare.rs`, `train_step.rs`),
+  hub `e25-integrator/legari/desface-parquet`, `memoria` (`af3441afe`), `e25-revizie-motor/B-PORNIRE.md`, `DRUMUL-B.md`. Specificația publică
+  `parquet.thrift` (https://github.com/apache/parquet-format, `src/main/thrift/parquet.thrift`, ramura `master`, Apache-2.0), deschisă azi doar ca să
+  verific numerele câmpurilor. `reparatii-5/verificari-605/` și `reparatii-5/R8-1/` sunt scrise de mine; `recipe_arch` din probă reface regula
+  OS-ului (cod al proiectului), cu bibliotecile Cyber-GPU ca dependență (MIT, același autor).

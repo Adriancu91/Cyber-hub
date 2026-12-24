@@ -1,0 +1,25 @@
+reteta A (implicit 12 straturi)              DA  asteptat Some(12), iese Some(12)
+--straturi 12 scris                          DA  asteptat Some(12), iese Some(12)
+--straturi 16 (B, drumul W)                  DA  asteptat Some(16), iese Some(16)
+--straturi 16 apoi 12 (ultima castiga)       DA  asteptat Some(12), iese Some(12)
+--straturi 20 refuzat                        DA  asteptat None, iese None
+--straturi 24 refuzat                        DA  asteptat None, iese None
+--capete 16 refuzat                          DA  asteptat None, iese None
+--n-emb 1024 refuzat                         DA  asteptat None, iese None
+--context 1024 refuzat                       DA  asteptat None, iese None
+optiune necunoscuta refuzata                 DA  asteptat None, iese None
+fara --reteta refuzat                        DA  
+P6-208 lot 3 x 128 (faza pe bucati): 12 < 16 cu >= 15 % DA  randul de azi: arena 1807 MiB + zona 868 KiB; al modelului de 16: 2321 MiB + 1148 KiB (lipsesc 514 MiB, 22 %)
+P6-208 lot 3 x 512 (faza pe simboluri): 12 < 16 cu >= 15 % DA  randul de azi: arena 3092 MiB + zona 868 KiB; al modelului de 16: 3957 MiB + 1148 KiB (lipsesc 865 MiB, 22 %)
+reper                                        --  poarta L5 la 16 x 768, 3 x 8, zone comune: 4793 MiB (arena 3957, acc 482, zonele 354)
+P6-606 banda (cursorul pe ultimul rand)      --  dupa 0 randuri pe ecran: 28 / 28 px din inaltimea titlului
+P6-606 banda (cursorul pe ultimul rand)      --  dupa 1 randuri pe ecran: 26 / 28 px din inaltimea titlului
+P6-606 banda (cursorul pe ultimul rand)      --  dupa 2 randuri pe ecran: 4 / 28 px din inaltimea titlului
+P6-606 banda (cursorul pe ultimul rand)      --  dupa 3 randuri pe ecran: 0 / 28 px din inaltimea titlului
+P6-606 banda (cursorul pe ultimul rand)      --  dupa 4 randuri pe ecran: 0 / 28 px din inaltimea titlului
+P6-606 banda (cursorul pe ultimul rand)      --  dupa 5 randuri pe ecran: 0 / 28 px din inaltimea titlului
+P6-606 banda (cursorul pe ultimul rand)      --  dupa 6 randuri pe ecran: 0 / 28 px din inaltimea titlului
+P6-606 banda (cursorul pe ultimul rand)      --  dupa 7 randuri pe ecran: 0 / 28 px din inaltimea titlului
+P6-606 banda (cursorul pe ultimul rand)      --  dupa 8 randuri pe ecran: 0 / 28 px din inaltimea titlului
+P6-606: titlul dispare dupa cel mult 3 randuri DA  dispare la 3 randuri; banda are 128 px = 5.8 randuri
+TOATE DA

@@ -1,0 +1,9 @@
+[package]
+name = "verificari_605"
+version = "0.1.0"
+edition = "2021"
+
+# Bibliotecile Cyber-GPU la commitul pe care il foloseste nucleul OS la fa2e17d0 (kernel/Cargo.toml: rev 253b531).
+[dependencies]
+gpu-compute = { git = "https://github.com/Adriancu91/cyber-gpu", rev = "253b531" }
+nvidia-ga104 = { git = "https://github.com/Adriancu91/cyber-gpu", rev = "253b531" }

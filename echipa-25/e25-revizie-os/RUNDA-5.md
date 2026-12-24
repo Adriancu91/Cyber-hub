@@ -131,3 +131,43 @@ Predicția: `PREDICTIE-9.md` (4 / 4 DA). Brațul B (L2, L5), K2 / K5, T5: nimic 
 
 PREDARE → cyber-universe: trecerea 7 — `verifica-pachet` și `note-r4` citite de al doilea cititor, se pot aplica așa (`LEGARI-CITITE.md`, trecerea 7);
 proba: `cargo run --release` în `reparatii-5/verificari-vp/` = `IESIRE.txt`.
+
+## Trecerea 8 — 2026-12-24 16:28–16:45 · OS `main` **`fa2e17d0`** (de la `4022d32b`: P6-604, **P6-605 = brațul B L2 + L5**, P6-606; `8b2923cc` documente)
+Predicția: `PREDICTIE-10.md` (4 / 4 DA). Proba pe procesor: `reparatii-5/verificari-605/` (bibliotecile Cyber-GPU `253b531`, ca nucleul; `IESIRE.txt`, TOATE DA).
+
+### (2) Brațul B: L2 (forma din rețetă) și L5 (poarta) — citit tot diff-ul (`gpu_i14.rs` +132, `antrenare_mini.rs` +69)
+**Bine făcut, sigur (drum urmărit de două ori):**
+- `recipe_arch_513` citește forma cu același cititor strict ca restul pachetului (`KronosArgs::from_command`: opțiune necunoscută = refuz,
+  ultima valoare câștigă, `--reteta` obligatoriu). Proba cu cititorul adevărat: 11 / 11 (12, 16 luate; 20, 24, alte capete, alt E, alt context,
+  `--straturi=16`, fără `--reteta` refuzate). `reteta.json` verificată față de `SHA256SUMS` înainte, ca în `package_start_513`.
+- Toți cei de după iau `a` cel nou: `package_start_513` (cere rețeta = `a`, apoi `start_params_513` cheile `n_straturi` … = `a`), ferestrele
+  (`a.ctx`), planul, arena, oracolul, Z4-2 (din `plan0.n_params`), semnătura punctelor („straturi 16”: un punct de 12 nu se reia), modelul scos
+  (`arch_of_signature`, generic). Nicio altă folosire a lui `train::M513` pe drumul nopții (căutat în tot nucleul).
+- 16 straturi fără `--zone-comune` = refuz înainte de orice; `--mareste-16` peste o rețetă de 16 = refuz.
+- **L5:** poarta `model_mare::budget` + `preflight` rulează la `board && pkg_start && 16 straturi`, înainte de `map_vram`, pe liberul MĂSURAT;
+  `NU INCAPE` = refuz, `LA LIMITA` doar la probă. La 16 × 768, 3 × 8, zone comune: **4.793 MiB** (proba; = cifra Cyber-GPU 4.794). Bugetul
+  e pe contextul 512 și în faza pe bucăți (128 de poziții): acolo e mai mare decât arena fazei 1, deci poarta judecă din faza 1 forma fazei 2
+  (mai mare la A de 2,2 ori) — prudent, bine.
+
+| # | Fișier:rând (`fa2e17d0`) | Ce se poate întâmpla | Gravitate | Cât de sigur | Reparația |
+|---|---|---|---|---|---|
+| **R8-1** | `gpu_i14.rs:15441-15490` (planul la r. 15454) față de `15566` | Verificarea `--lot-513 N` (P6-208) face planul arenei pe `a` **înainte** ca L2 să-l facă de 16 straturi. La B rândul „lot 3 x 128 (--lot-513 3): arena … incap” arată arena modelului de 12: **1.807 MiB în loc de 2.321** (faza 2: 3.092 în loc de 3.957; −22 %, proba). E rândul pe care îl citește foaia B, „7. Memoria” (`e25-revizie-motor/B-PORNIRE.md`). Nu strică nimic: poarta L5 și `batch_fits` văd 16 straturi. | mărunt (citire greșită a memoriei, chiar în noaptea B) | **sigur** (cod de două ori + proba) | `reparatii-5/R8-1/reparatie.diff`: blocul L2 mutat înaintea verificării `--lot-513`. Se aplică pe `fa2e17d0`; nucleul 0 erori / 44 (= baza), build-ul de test 0 erori. Până se aplică: la B, memoria se citește din rândul „forma din reteta (L5, P6-605): poarta …”, nu din rândul `lot`. |
+| R8-2 | `antrenare_mini.rs:1180` | Rândul startului scrie „196 tensori = forma #513 si a retetei” la un model de 16 straturi. | mărunt (text) | sigur | `reparatii-5/R8-1/reparatie-R8-2.diff`: „= forma retetei (16 straturi)” / „(12 straturi, #513)”. 0 erori. |
+| R8-3 | `shell/auto.rs:70-73`, `gfx/console.rs:369-401`, `log.rs:130` | Banda P6-606 e desenată peste ecran, iar consola derulează tot ecranul (`scroll_up`) cu 22 px la fiecare rând nou când cursorul e jos (după pornire ecranul e plin). Primul rând după bandă e chiar al ei („ecran: randul mare … pus”, `info!` pe ecran); proba: titlul „PLACA VIDEO LUCREAZĂ” are 28 / 28 px la 0 rânduri, 26 la 1, **4 la 2, 0 la 3**. Dacă placa „îngheață” monitorul după 2–3 rânduri (de ex. „auto: [i/n] …” și primul `pe parcurs`), imaginea rămasă nu mai are titlul. | mărunt (scopul benzii, nu datele) | mecanismul: sigur; că ecranul e plin și câte rânduri vin până îngheață: probabil | în cuvinte: (1) `info!` înaintea desenului; (2) cât lucrează placa, consola derulează doar sub bandă (o zonă de derulare care începe la înălțimea benzii, 128 px) sau banda se redesenează după fiecare derulare. Proba QEMU: `screendump` după primul `pe parcurs` al lui `auto-placa`, pixeli roșii în y 20–48. |
+| R8-4 | `antrenare_mini.rs:1213-1231`, `gpu_i14.rs:15571-15586` | `package_arch_513` (citirea din fișiere, sumele, refuzul „cere zonele comune”) rulează **doar pe placă**: în QEMU se încearcă numai `recipe_arch_513` pe rețete din memorie. Prima rulare a acestor rânduri va fi noaptea B (și orice rulare `--start-pachet` de 12, care trece acum tot pe aici). Riscul e mic: aceleași căutări ca `package_start_513`, care a rulat de 3 ori pe placă. | mărunt (lipsă de probă) | probabil | în cuvinte: `package_arch_513` împărțit într-o funcție pură (octeții lui `SHA256SUMS` și ai rețetei → formă / refuz) încercată în SIMULARE și cu o sumă greșită și cu 16 straturi fără zone comune. |
+
+**P6-604 (M-1 / M-2 `pe parcurs`):** citit; nimic greșit. `GenHold` ține doar rândurile jurnalului gpu, nu raportul listei (`gpu_i6.rs:85-108`),
+deci rândurile `pe parcurs` ajung pe stick pe loc; rutina e scoasă și la erori (rezultatul e păstrat, nu `?`); proba nu împinge ceasul (`progress` nu-l atinge).
+**K2 / K5, T5:** nimic nou în `main`. **Tot neaplicate, dar se aplică curat pe `fa2e17d0`:** Z9-1, Z9-2, Z7-3, R4-2, R5-1 (`git apply --check`; DS-1 după `desfacere`).
+
+### (1) Legări: `desface-parquet` și `memoria` (noi) → `LEGARI-CITITE.md`, trecerea 8. Toate zece se aplică în ordine pe `fa2e17d0` și se compilează. Nimic cu pierdere de date.
+
+### Primele 10, acum
+1. **Z9-1** · 2. **EC1-3** · 3. **Z9-2** · 4. **R4-2** · 5. **EC1-1** · 6. **Z7-3** · 7. **R6-1** · 8. **DS-1** · 9. **R8-1** (rândul de memorie al lui B
+socotit pe 12 straturi; reparația gata) · 10. **R5-3**. (Apoi: R5-1, PK-2, R5-2, SC-2, EC1-2, R8-3, R6-2, R6-3, R8-4, DS-2, SC-1, NR-1, IN-1, DS-3,
+VP-2, NR-2, R8-2, VP-1, R5-5, TC-1.)
+
+PREDARE → cyber-universe: trecerea 8 — L2 + L5 citite de al doilea cititor: corecte pentru noaptea B; R8-1 + R8-2 (`reparatii-5/R8-1/`,
+`git apply`, 0 erori), R8-3 (banda) și R8-4 (probă lipsă) în cuvinte; proba: `cargo run --release` în `reparatii-5/verificari-605/` = `IESIRE.txt`.
+PREDARE → e25-revizie-motor (prin centru): la `B-PORNIRE.md` „7. Memoria”, pe `fa2e17d0` rândul de citit e „forma din reteta (L5, P6-605): poarta … = 4793 MiB …”;
+rândul `lot 3 x 128 (--lot-513 3)` arată arena de 12 straturi până se aplică R8-1.
