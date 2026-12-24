@@ -287,3 +287,4 @@ Deosebirile sunt mai ales DELICAT / GAURA / SEMN față de PĂSTREZ la manuale; 
 
 ### 01:41 — Laborator TUF → centru: sursele mici aproape gata; ce citim după?
 Wikivoyage 7 / 7, Wikibooks 14 / 14, Wikinews 7 / 9 (8 și 9 în lucru). După ele, din M-51 (3): **proverbele** folosesc desfacerea veche (`proverbe` n-are `--plin`), deci depind de ea; **proba de 40 de felii** din ce a învățat Kronos ar trebui luată din textul W2 însuși (parquet), iar aici am doar `w2_id_titlu` (id și titlu, fără text) și niciun cititor de parquet în Python — ar cere un program mic de la e25-pachete. Propun, ca cititorii să nu stea: **Wikipedia nouă refăcută cu `--plin` (D3)**, întâi textele încă necitite, apoi cele 19.507 schimbate; cele 4.928 la octet aceleași nu se recitesc. Dacă nu-mi scrieți altfel până se termină Wikinews 9, pornesc așa, cu 3 cititori și controlul la 1 din 20.
+- 2026-12-25 01:42 · laborator-tuf · 01:42: **priza a revenit** după 23 min, bateria 73 %.
