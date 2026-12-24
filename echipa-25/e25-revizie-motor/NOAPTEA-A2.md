@@ -46,4 +46,23 @@ Doar citire de cod și de rapoarte (cloud, fără placă). Partea 2 (citirea rap
 - Tăierea: la 1,000, aproape niciun pas tăiat după pasul 10 (ca la noaptea 1, 0,1 %).
 
 ## Partea 2 — citirea rapoartelor (după capătul lui A2)
-*(de scris de sesiunea care vede raportul lui Q-25 (antrenarea) și al lui Q-26 (notarea))*
+### 2a. Faza 1 (pe bucăți) — raportul `rezultate/os-automat/2026-12-24/ciclu-auto-20261224-1418.txt` („`1418` r. N”), citit 24 dec 14:43
+Partea 1 de mai sus e neschimbată. Lipsesc încă: raportul fazei 2, raportul listei Q-25 (rândurile 1, 7, 8 ale foii, `copiaza-pachet`, semnătura) și Q-26 (notele).
+| # (foaia) | Ce | Rândul | MĂSURAT la A2 | Noaptea 1 | Verdict |
+|---|---|---|---|---|---|
+| 2 | Startul | r. 291 | `start_f32.kgr 392361792 octeti, SHA-256 98c154eb04181477... = SHA256SUMS`, 148 tensori, sursa „antrenat in OS: #513 pe placa, 116964 pasi …” | — | ✓ (sigur) |
+| 3 | AdamW gol, `t` de la 1 | r. 331, 340 | „pornesc de la pasul 1”; pasul 1 rata 0 | la fel | ✓. **A2-5 confirmat:** punctul nopții 1 era pe disc și **n-a fost reluat** („e al altui rand … dupa bucati 4”, r. 331); semnătura diferă doar prin faza punctului — gardul real a fost `antrenare punct-nou` (pe 801k nu e amprenta datelor) |
+| 4 | Rețeta | r. 288-289 | vârf 6e-4, încălzire 912 s, răcire 4.560 s, buget 18.240 s; bucăți 7.296 s | la fel | ✓ |
+| 5 | Rata | r. 344, 2210 | pasul 2 **4,489809e-5** (ceasul ~68,2 s: D1, ca noaptea 1 cu 4,498e-5); vârful la pasul **9.016**; la capătul fazei 6e-4 | vârful ~9.000 | ✓ (A2-3 / D1 rămâne, cum am prezis) |
+| 6 | Tăierea | r. 2237 | „la 1,000 pe media celor 4 micro-loturi …; check_clip: DA” | la fel | ✓ |
+| 9 | Trecerea la simboluri | r. 2209 | ultimul pas pe bucăți **77.139**, ceasul 7.296,4 s; primul pe simboluri 77.140, `inceput[1851336]` = 24 × 77.139 | 77.163 | ✓ (predicția: ~77.100 ± 300) |
+| — | Pasul | r. 1402 | media **93,700 ms**, mediana 92,754 ms (pașii 2…77.139) | 93,667 / 92,637 | la fel (același candidat) |
+| — | Punctele | r. 2211 | 20 de puncte, 990,8 s scoși din ceas | — | ✓ |
+| 11 | Totul finit | r. 2273 | „toate pierderile si normele numere: DA”; niciun „NaN” / „nefinit” în raport | — | ✓ (pentru faza 1) |
+| A2-4 | Pierderea la pasul 1 | r. 340, 2272 | **7,3962** („model antrenat”, nu pornire de la zero) | 7,6508 | ✓ (predicția 7,3–7,9) |
+| — | Media pașilor 1–500 | r. 2207 | **5,7108** | 5,7704 | **✗ față de predicția mea (5,0–5,6):** mai mică decât la noaptea 1 doar cu 0,06. Ferestrele nevăzute cântăresc mai mult decât credeam. Rezultat negativ, scris ca atare |
+| — | Ultimul sfert al fazei | r. 2206 | 4,91799 (pașii 57.856–77.139) | 4,94037 | A2 cu ~0,02 mai jos (alte texte, deci doar orientativ) |
+| A2-1 | Capătul nevăzutelor (pasul 52.796) | r. 2207, ferestrele de 500 | 52.501–53.000: 4,9298 → 53.001–53.500: 4,9030; vecinii între 4,90 și 4,94 | — | **nicio treaptă peste zgomot** (sub ~0,03). Trecerea pe ferestre deja văzute nu se vede în pierderea pe bucăți; A2-1 rămâne valabil (calculul: sigur), dar efectul lui e mic aici |
+- **Pentru B (`NOAPTEA-B.md`):** reperele lui A2 de folosit sunt cele de mai sus: pasul 1 7,3962 (B-2), media 1–4000 = 5,1902 (B-9), pasul mediu 93,700 ms (B-12).
+- **Ce urmează (2b):** faza 2 (pașii totali în banda 111.116–122.812; predicția 116.900 ± 400, deci faza 2 ~39.760), oprirea la buget, rândul 7 (grupele), semnătura
+  și `copiaza-pachet` din raportul listei, apoi notele Q-26.

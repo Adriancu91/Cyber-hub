@@ -95,3 +95,15 @@ Doar citire și socoteli. Nu am scris și nu am copiat cod. Nu am folosit nicio 
   `q8_train.rs` (Product::Dw: scările pe coloană; need), `tools/nak/q8_div.glsl` (q8_round, q8_scale).
 - **Hub:** `echipa-25/e25-revizie-os/RUNDA-5.md` (trecerea 4, ca să nu repet), `stare/cyber-universe.md`, `B-PORNIRE.md` (al meu).
 - **Q8-COL:** `sim-q8-coloane/q8col.py`, scris de noi după regula de rotunjire de mai sus; numere aleatoare din numpy (Gauss, Student 3), fără text și fără model; numpy (BSD).
+
+## Sesiunea 10 (24 dec 2026, 14:33–14:46): `VERIFICA-NOAPTE.md`, `NOAPTEA-B.md`, `NOAPTEA-A2.md` partea 2a
+- **Hub:** `echipa-25/e25-pachete/pachet_kronos/src/noapte.rs`, `src/bin/verifica_noapte.rs`, `src/reteta.rs` (argv_din), `FORMAT.md` §34 (la `52e381e5f`);
+  `rezultate/os-automat/2026-12-24/ciclu-auto-20261224-1418.txt` (faza 1 a lui A2), `ciclu-20261224-0325.txt` (rândurile „pe parcurs” ale nopții 1);
+  `integrare/cyber-gpu/C-210/raspuns_C-210_nota0744_B16.md`; ale mele: `B-PORNIRE.md`, `NOAPTEA-MA.md`, `PREDICTIE-MEMORIA.md`, `PARITATE-8.md`.
+- **OS** (citire; `cand-801k` = `36dee321` și `main` = `4022d32b`): `shell/antrenare_copiaza_pachet.rs`, `shell/antrenare_pachet.rs`, `shell/antrenare_reteta.rs` (comanda_windows),
+  `shell/antrenare_mini.rs` (1116-1184 startul, 1241-1265 window_starts_513, 1303-1410 datele și amprenta), `shell/antrenare_ferestre.rs` (43-48, 152-197),
+  `shell/date_bucati.rs` (151-192), `drivers/gpu_i14.rs` (15255-15300 forma plăcii, 15405-15440 K-ul rețetei, 15470-15600 startul și mărirea, 17960-18025 și 22172-22186 semnătura).
+- **Cyber-GPU** (citire; `253b531` și `f4cc9ec`, ramura `g0-g2-fundatie` la `9caf7db`): `crates/gpu-compute/src/run_recipe.rs` (from_command, check_windows, check_arch),
+  `kgr1.rs` (read_f32, params_for, KRONOS_BACK_KEYS), `kfe1.rs` (începuturi negative refuzate), `q8.rs`; `tools/nak/q8_div.glsl` (q8_scale), `q8_wscale.comp`.
+- **Kronos** (citire, `cyberspace` la `8130fd8`): `plan/coada.md` S232 (r. 226-243), `docs/preinregistrari/2026-12-23_marire_16x768.md` (r. 30-80).
+- Nimic rulat în afară de `grep` / `awk` pe rapoarte; cifrele „DEDUS” / „CALCUL” sunt socoteli scrise în fișiere, cu formula.
