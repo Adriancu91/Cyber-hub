@@ -40,13 +40,20 @@ def mem_paza(r):   # adaosul 1: la (c), memoria de la pasul 3.600, unde există
     return (i["memorie"]["exact"] if i else r["memorie"]["exact"])
 
 
+def seminte_paza(b):   # la (c): doar semințele cu măsurătoarea de la pasul 3.600 (c1 n-o are), dacă există vreuna
+    ss = [s for s in range(1, 5) if (b, s) in R]
+    if b == "c" and any(inainte(R[(b, s)]) for s in ss):
+        ss = [s for s in ss if inainte(R[(b, s)])]
+    return ss
+
+
 paza = {b: all(mem_paza(R[(b, s)]) >= 0.80 and R[(b, s)]["nota_invatare"]["exact"] >= 0.80
-               for s in range(1, 5) if (b, s) in R) for b in "abc"}
+               for s in seminte_paza(b)) for b in "abc"}
 for b in "abc":
     if note[b]:
         sd = st.stdev(note[b]) if len(note[b]) > 1 else float("nan")
         print(f"({b}) semințe {len(note[b])}: nota medie {st.mean(note[b]):.2f} %, abaterea standard {sd:.2f} p., "
-              f"plaja {max(note[b]) - min(note[b]):.2f} p.; text mediu {st.mean(text[b]):.5f}; paza {'DA' if paza[b] else 'NU'}")
+              f"plaja {max(note[b]) - min(note[b]):.2f} p.; text mediu {st.mean(text[b]):.5f}; paza {'DA' if paza[b] else 'NU'} (pe semințele {seminte_paza(b)})")
 if len(note["a"]) >= 2 and len(note["b"]) >= 2 and note["c"]:
     ma, mb, mc = st.mean(note["a"]), st.mean(note["b"]), st.mean(note["c"])
     zg = max(st.stdev(note["a"]), st.stdev(note["b"]))
