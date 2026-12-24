@@ -76,3 +76,14 @@ schelet); până repară `e25-pachete`, articolele-schelet stau deoparte (regula
 | # | ce s-a întrebat | hotărârea | ce urmează pentru mine |
 |---|---|---|---|
 | Î23 (doza) | cât din raftul „discuții despre Wikipedia” intră în seturile de conversație | **Adrian, 20:59: „da propunerea de 10%”** (`DECIZII.md`, 24 dec 21:00) → **cel mult 10 % din simbolurile unui set de conversație**, și doar firele care trec sita `sita_intern` | la fișa fiecărui set de conversație (B9): partea „discuții despre Wikipedia” socotită în simboluri, ≤ 10 % |
+
+## 2026-12-24 22:07 — rețeta manuale-en aprobată; răspunsurile la Î24–Î29
+| # | ce s-a întrebat | hotărârea | ce urmează pentru mine |
+|---|---|---|---|
+| rețeta `manuale-en` | M1 + M2, ~537 MB (punctul 7) | **APROBATĂ** de centru, în locul lui Adrian (împuternicirea 24 dec 07:22); dată Laboratorului, prioritate mică. Tot Laboratorul citește `robots.txt` la site-urile Pressbooks și lista Open Textbook Library (207 cereri la 120 s). Nicio carte adusă fără rețetă aprobată. | manifestul vine de la Laborator (`manifeste/manuale-en.json`) |
+| Î24 (părere) | Reference desk: citatele lungi din alte site-uri sau cărți | **citatul lung se scoate din fir; dacă firul nu mai are înțeles fără el, iese tot firul.** Citatele scurte (una–două propoziții, cu sursa spusă) rămân. Se numără firele pierdute. | regula 5 din `rafturi/discutii.md` §3 schimbată după asta; proba a doua |
+| Î25 (aprobare) | discuțiile articolelor Wikipediei EN, 20,9 GB, 1–6 ianuarie | **nu hotărăște centrul; e a lui Adrian**, are timp până la 1 ianuarie (i-o duce centrul pe 25 dec, cu recomandarea mea) | pregătesc rețeta, **fără s-o rulez** |
+| Î26 (părere) | dialogurile EN | **Taskmaster-1 doar partea scrisă de oameni**; partea vorbită doar dacă transcrierea e făcută de oameni (Taskmaster-2: dacă e de program, afară). **QuAC: da**, raft separat „dialog scris la comandă”, doză mică. **MultiWOZ: abia după ce recitesc licența.** | recitesc licența MultiWOZ |
+| Î27 | — | de acord cu propunerea mea: **doar catalogat** | — |
+| Î28 (părere) | manualele schimbate după 2023 (ModEL, Open RN) | **copia dinainte de 2023 unde există; altfel doar modulele neschimbate după 31 dec 2022** | lista modulelor ModEL cu „Last update” ≤ 2022 + proba a doua pe ele |
+| Î29 (părere) | Open RN (medicină) | de acord: **doar catalogat** (ca la Î11: sfaturile medicale nu intră acum) | — |
