@@ -65,7 +65,7 @@ def examen_mic(n_grup=None, n_bac=None, pasaje=0.5, scurt=False, acelasi=False) 
         an = R.choice([2023, 2024, 2025, 2026])
         ses = R.choice(["examen", "simulare", "model"])
         if acelasi:
-            parte, an, ses = PARTI_EN[0], 2025, "examen"
+            parte, an, ses = R.choice(PARTI_EN), [2026, 2025][gi % 2], "examen"
         g = f"{parte}-{an}-{ses[:3]}-{gi:02d}"
         enunt = text(1, 2) if scurt else text()
         pas = (text(1, 3) if scurt else text(6, 16)) if R.random() < pasaje else ""
@@ -92,8 +92,10 @@ def biti_pentru(itemi: list[dict]) -> list[dict]:
     for r in itemi:
         o = len(r["raspuns"].encode("utf-8"))
         x = R.random()
-        if x < 0.25:
-            b = float(R.randint(0, 40) * o)            # egalități pe octet
+        if x < 0.18:
+            b = float(R.randint(0, 3) * o)             # egalități pe octet
+        elif x < 0.25:                                   # aproape egalități (sub și peste pragul de 1e-12)
+            b = float(R.randint(1, 3) * o) * (1 + R.choice([1e-15, 4e-14, -3e-14, 2e-13, -2e-12, 1e-11]))
         elif x < 0.35:
             b = R.randint(0, 200)                        # întreg
         elif x < 0.4:
@@ -112,9 +114,25 @@ def strica_nota(itemi, biti, sc, man_ok):
                                    "fara_excluse_cheie", "excluse_text", "trei_variante", "doua_corecte",
                                    "raspuns_gol", "parte_necunoscuta", "id_fara_v", "id_v_rau", "fara_corect",
                                    "excluse_grup", "id_unicode", "excluse_dict", "ramase_zero_real", "biti_str_bun",
-                                   "fara_raspunsuri", "rand_rau", "fara_conditie", "doar_bac", "egal_parti"])
+                                   "fara_raspunsuri", "rand_rau", "fara_conditie", "doar_bac", "egal_parti",
+                                   "multe_lipsa", "multe_lipsa", "amestec", "amestec"])
     man = {"desfacute": {"itemi_r4.jsonl": {"sha256": None, "randuri": len(itemi)}}} if man_ok else None
-    if fel == "lipsa_id" and biti:
+    if fel == "multe_lipsa" and len(biti) > 5:
+        for _ in range(R.randint(5, min(8, len(biti)))):
+            biti.pop(R.randrange(len(biti)))
+    elif fel == "multe_lipsa":
+        for k in range(R.randint(5, 8)):
+            biti.append({"id": f"ZZ-{k}-v1", "biti": 1.0, "octeti": 1})
+    elif fel == "amestec":
+        bac = [r for r in itemi if r["conditie"] == "biti"]
+        en = sorted({r["examen"] for r in itemi if r["conditie"] == "alegere"})
+        if bac and en:
+            R.choice(bac)["examen"] = R.choice(en + ["R4-EN"])
+        elif en:
+            itemi.append({"id": "X-b-v0", "examen": R.choice(en), "grup": "X-b", "conditie": "biti", "raspuns": "abc",
+                          "corect": True, "an": 2025, "sesiune": "examen"})
+            biti.append({"id": "X-b-v0", "biti": 7.5, "octeti": 3})
+    elif fel == "lipsa_id" and biti:
         biti.pop(R.randrange(len(biti)))
     elif fel == "id_in_plus":
         biti.append({"id": f"ZZ-{R.randint(0, 9)}-v1", "biti": 1.0, "octeti": 1})
@@ -177,7 +195,7 @@ def strica_nota(itemi, biti, sc, man_ok):
         g = [r for r in itemi if r["conditie"] == "alegere"]
         if g:
             x = R.choice(g)
-            nou = x["id"].rsplit("-v", 1)[0] + "-v" + (R.choice(["x", "1.0", ""]) if fel == "id_v_rau"
+            nou = x["id"].rsplit("-v", 1)[0] + "-v" + (R.choice(["x", "1.0", "", "1__0", "_1", "1_"]) if fel == "id_v_rau"
                                                        else R.choice(["٣", " 2 ", "1_0", "+3", "07"]))
             for b in biti:
                 if b["id"] == x["id"]:
@@ -299,11 +317,17 @@ def bucata_din(t: str) -> str:
     return t[a:a + R.randint(50, min(len(t) - a, 160))]
 
 
-def antrenare(itemi: list[dict], fel: str) -> bytes | str:
+def antrenare(itemi: list[dict], fel: str):
     intr, pas, _m = scurgeri.texte_examen(itemi)
+    if fel == "jsonl_taiat":
+        lungi = [x for x in intr.values() if len(x) > 60 and " " in x[20:-20]]
+        if lungi:
+            x = R.choice(lungi)
+            k = x.index(" ", 20)
+            return (json.dumps({"text": x[:k]}, ensure_ascii=False) + "\n" + json.dumps({"text": x[k + 1:]}) + "\n"), k
     surse = list(intr.values()) + list(pas.values())
     parti = []
-    for _ in range(R.randint(2, 7)):
+    for _ in range(R.randint(2, 10)):
         if surse and R.random() < 0.85:
             s = R.choice(surse)
             parti.append(variaza(s if R.random() < 0.4 else bucata_din(s)))
@@ -326,11 +350,19 @@ def antrenare(itemi: list[dict], fel: str) -> bytes | str:
 
 
 def caz_scurgeri(i: int) -> dict:
-    itemi = examen_mic(n_grup=R.randint(1, 5), n_bac=R.randint(0, 3), pasaje=0.6, acelasi=R.random() < 0.35)
+    acelasi = R.random() < 0.35
+    itemi = examen_mic(n_grup=R.randint(4, 6) if acelasi else R.randint(1, 5), n_bac=R.randint(0, 3), pasaje=0.6,
+                       acelasi=acelasi)
     baza = json.loads(json.dumps(itemi))
     fel = R.choice(["bun"] * 10 + ["fara_fisier", "data_rea", "data_saptamana", "an_text", "an_rau", "examen_fara_liniuta",
                                    "fara_itemi", "an_lista", "prompt_fara_intrebare", "raspuns_int", "parquet",
-                                   "data_veche", "data_noua", "fara_sesiune", "an_real", "gol"])
+                                   "data_veche", "data_noua", "fara_sesiune", "an_real", "gol",
+                                   "jumatate", "jumatate", "jsonl_taiat", "jsonl_taiat", "jsonl_taiat", "granita", "granita",
+                                   "doi_ani", "doi_ani", "doi_ani", "text_fara_intrebare", "text_fara_intrebare",
+                                   "saptamana_53", "saptamana_53", "granita_model", "granita_model"])
+    if fel == "doi_ani":
+        itemi = examen_mic(n_grup=R.randint(4, 6), n_bac=R.randint(0, 2), pasaje=0.3, acelasi=True)
+        baza = json.loads(json.dumps(itemi))
     if fel == "an_text":
         for r in itemi:
             r["an"] = str(r["an"])
@@ -351,6 +383,17 @@ def caz_scurgeri(i: int) -> dict:
             for r in itemi:
                 if r["grup"] == x["grup"]:
                     r["prompt"] = R.choice(["Text: fără întrebare " + text(), "altceva " + text(), "Întrebare: " + text()])
+    elif fel == "text_fara_intrebare":
+        g = [r for r in itemi if r["conditie"] == "alegere"]
+        if g:
+            x = R.choice(g)
+            nou = "Text: " + text(6, 14)
+            for r in itemi:
+                if r["grup"] == x["grup"]:
+                    r["prompt"] = nou
+    elif fel == "granita_model":
+        for r in itemi:
+            r["an"], r["sesiune"] = 2025, R.choice(["model", "model", "simulare", "examen"])
     elif fel == "raspuns_int":
         R.choice(itemi)["raspuns"] = 7
     elif fel == "fara_sesiune":
@@ -362,10 +405,35 @@ def caz_scurgeri(i: int) -> dict:
     if fel != "fara_itemi":
         fisiere["dest/itemi_r4.jsonl"] = jsonl(itemi)
     nume = []
+    taiat = None
+    if fel == "jumatate":
+        g = [r for r in itemi if r["conditie"] == "alegere"]
+        if g:
+            pas = "".join(R.choice("abcdefgh") for _ in range(51))
+            for r in itemi:
+                if r["grup"] == g[0]["grup"]:
+                    r["prompt"] = f"Text: {pas}\nÎntrebare: {r['grup']}\nRăspuns:"
+            fisiere["jumatate.txt"] = "alt text\n" + pas[:50] + "\nsfârșit"
+            nume.append("jumatate.txt")
+            fisiere["dest/itemi_r4.jsonl"] = jsonl(itemi)
+    if fel == "doi_ani":
+        intr = list(scurgeri.texte_examen(itemi)[0].values())
+        R.shuffle(intr)
+        fisiere["toate.txt"] = "\n".join(variaza(x) for x in intr)
+        nume.append("toate.txt")
     for k in range(R.randint(1, 3)):
         tip = R.choice(["txt", "txt", "jsonl", "fara"])
         n = {"txt": f"antrenare{k}.txt", "jsonl": f"conv{k}.jsonl", "fara": f"date{k}"}[tip]
-        fisiere[n] = antrenare(baza, "jsonl" if tip == "jsonl" else "txt") if baza else b"nimic"
+        try:
+            sursa = itemi if itemi else baza
+            assert all(isinstance(x, str) for x in scurgeri.texte_examen(sursa)[0].values())
+        except Exception:  # noqa: BLE001
+            sursa = baza
+        cont = antrenare(sursa, "jsonl_taiat" if fel == "jsonl_taiat" and tip == "jsonl" else
+                         ("jsonl" if tip == "jsonl" else "txt")) if sursa else b"nimic"
+        if isinstance(cont, tuple):
+            cont, taiat = cont
+        fisiere[n] = cont
         nume.append(R.choice([n, "./" + n, "date//" + n]) if R.random() < 0.15 else n)
         if nume[-1].startswith("date//"):
             fisiere["date/" + n] = fisiere.pop(n)
@@ -376,16 +444,27 @@ def caz_scurgeri(i: int) -> dict:
         fisiere["x.parquet"] = b"PAR1"
     argv = ["--dest", "dest", "--antrenare", *nume, "--iesire", "s.json"]
     if fel == "data_rea":
-        argv += ["--data-surse", R.choice(["2024-13-01", "azi", "2024-4-30", "2023-02-29"])]
+        argv += ["--data-surse", R.choice(["2024-13-01", "azi", "2024-4-30", "2023-02-29", "2024-W53", "2024-W00"])]
     elif fel == "data_saptamana":
-        argv += ["--data-surse", R.choice(["2024-W18-2", "2025W01", "20250101"])]
+        argv += ["--data-surse", R.choice(["2024-W18-2", "2025W01", "20250101", "2020-W53-7", "2026-W53-4"])]
+    elif fel in ("jumatate", "jsonl_taiat"):
+        argv += ["--data-surse", "2000-01-01"]
+    elif fel == "saptamana_53":
+        argv += ["--data-surse", R.choice(["2024-W53", "2026-W53-4", "2020-W53", "2021-W53-1", "2032-W53-1", "2026W537"])]
+    elif fel == "granita_model":
+        argv += ["--data-surse", R.choice(["2024-09-15", "2024-09-30", "2024-10-01", "2025-02-28", "2025-03-01"])]
+    elif fel == "granita":
+        argv += ["--data-surse", R.choice(["2024-09-15", "2025-09-15", "2024-06-01", "2025-03-01", "2025-02-15",
+                                            "2024-10-01", "2025-05-31"])]
     elif fel == "data_veche":
         argv += ["--data-surse", "2000-01-01"]
     elif fel == "data_noua":
         argv += ["--data-surse", "2030-01-01"]
     elif R.random() < 0.3:
         argv += ["--data-surse", R.choice(["2024-04-30", "2025-06-01", "2023-10-01"])]
-    if R.random() < 0.7:
+    if taiat is not None:
+        argv += ["--caractere", str(taiat)]
+    elif R.random() < 0.7:
         argv += ["--caractere", str(R.choice([1, 7, 49, 50, 51, 64, 100, 333, 0, -1]))]
     py = ruleaza(scurgeri.main, fisiere, argv, "s.json")
     return {"nume": f"scurgeri-{i:03d}-{fel}", "program": "scurgeri", "fisiere": codifica(fisiere), "argv": argv,
