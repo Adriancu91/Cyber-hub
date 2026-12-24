@@ -81,6 +81,9 @@ def regula(nume):
     r = re.fullmatch(r"b:k(\d)m(\d+)", nume)
     if r:
         return "b", {"k": int(r.group(1)), "m": int(r.group(2))}
+    r = re.fullmatch(r"c(\d)b:k(\d)m(\d+)", nume)       # în plus (nu în PREDICTIE): (c) și (b) împreună
+    if r:
+        return "cb", {"n": int(r.group(1)), "k": int(r.group(2)), "m": int(r.group(3))}
     r = re.fullmatch(r"c(\d)", nume)
     if r:
         return "c", {"n": int(r.group(1))}
@@ -106,7 +109,7 @@ def genereaza(nume, temp, sam_trageri):
                     lam = par["lam0"] * (1.0 - pmax[b])
                 elif fel == "at":
                     lam = a.lam if pmax[b] < par["tau"] else 0.0
-                elif fel == "b":
+                elif fel in ("b", "cb"):
                     c = np.ascontiguousarray(s[b, -K:].astype(np.uint16))
                     unic[b] = lib.nm2_urmare_unica(H, c.ctypes.data_as(U16), K, par["k"])
                     lam = 0.0 if r[b] >= par["m"] else a.lam
@@ -116,7 +119,7 @@ def genereaza(nume, temp, sam_trageri):
                 lam_sum += lam
                 if lam > 0.0:
                     pornit += 1
-                    n = par["n"] if fel == "c" else K
+                    n = par["n"] if fel in ("c", "cb") else K
                     c = np.ascontiguousarray(s[b, -n:].astype(np.uint16))
                     lib.nm2_distributie(H, c.ctypes.data_as(U16), n, a.alfa, pt_ptr)
                     pm[b] = (1.0 - lam) * pm[b] + lam * pt
@@ -128,7 +131,7 @@ def genereaza(nume, temp, sam_trageri):
             cs = np.cumsum(q, 1)
             y = np.array([min(int(np.searchsorted(cs[b], rng[b].random() * cs[b, -1], side="right")), V - 1)
                           for b in range(B)])
-        if fel == "b":
+        if fel in ("b", "cb"):
             r = np.where((unic >= 0) & (unic == y), r + 1, 0)
         seq = torch.cat([seq, torch.from_numpy(y.astype(np.int64))[:, None]], 1)
     g = seq[:, a.inceput:].numpy().astype(np.uint16)
@@ -139,6 +142,8 @@ for nume in a.brate.split(","):
     for mod in a.moduri.split(","):
         temp = 0.0 if mod == "argmax" else float(mod[1:])
         et = "%s-v%d-s%d-%s-%s-t%d" % (a.set, V, a.samanta, nume.replace(":", ""), mod, a.trageri)
+        if nume != "oprit" and a.lam != 0.4:   # în plus: alt λ₀
+            et += "-lam%g" % a.lam
         fj = os.path.join(a.rez, "gen-" + et + ".json")
         if os.path.exists(fj):
             continue

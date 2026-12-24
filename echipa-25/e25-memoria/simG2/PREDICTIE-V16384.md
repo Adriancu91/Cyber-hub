@@ -16,3 +16,7 @@
 
 ## Ce nu va spune
 Același model mic; vocabularul de 16.384 e învățat pe doar 3 MB de text, deci nu e vocabularul lui Kronos, ci doar aceeași mărime. Fără reglaj la 16.384, o frână care nu trece aici poate trece cu alți parametri.
+
+## Adaosul de la 17:20 (scris după verdictul de la 4.096 și ÎNAINTEA oricărei generări la 16.384)
+- După regula de mai sus, **„cea mai bună frână” = `c2`** (la 4.096 nicio frână n-a atins ținta; `c2` are a1 cel mai mic la argmax, 10,94).
+- **Braț de confirmare în plus:** `c2 + b:k4m1` (contextul de 2 la tabel și frâna de recitare k = 4, m = 1, cu semnul din tabelul de 4), doar la argmax, ambele semințe. La 4.096 a ieșit bine doar ca idee de după verdict (`REZULTAT.md`, „În plus”); aici se judecă **după același prag**, ca probă scrisă dinainte. Cred: a1 +25–40 %, a2 „nedovedit”, repetări jos → „nu strică” la limită; dacă a1 trece de o treime, spun „nu se confirmă”.

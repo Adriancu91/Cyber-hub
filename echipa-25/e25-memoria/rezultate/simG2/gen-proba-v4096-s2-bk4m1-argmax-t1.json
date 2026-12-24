@@ -1,0 +1,28 @@
+{
+ "eticheta": "proba-v4096-s2-bk4m1-argmax-t1",
+ "set": "proba",
+ "vocab": 4096,
+ "samanta_model": 2,
+ "brat": "b:k4m1",
+ "regula": [
+  "b",
+  {
+   "k": 4,
+   "m": 1
+  }
+ ],
+ "temp": 0.0,
+ "samanta_trageri": 1,
+ "alfa": 4.0,
+ "lambda0": 0.4,
+ "raspunsuri": 200,
+ "simboluri": 96,
+ "ferestre": "i*6, i<200",
+ "sha256_tabel": "4183eb2be287708e1047f94df26901c876cd31251283a006ceb12cf02ba4dfc5",
+ "sha256_iesire": "a1e357a3c9d1d93e505366f83c1ca8bb9b55cc8a62c17f926bfca169aa239020",
+ "sec": 295.4,
+ "torch": "2.16.0+cpu",
+ "fire": 2,
+ "parte_pasi_cu_memoria": 0.8503125,
+ "lambda_mediu": 0.3401249999999189
+}

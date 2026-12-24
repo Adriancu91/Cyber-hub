@@ -1,0 +1,27 @@
+{
+ "eticheta": "proba-v4096-s2-c3-T0.8-t1",
+ "set": "proba",
+ "vocab": 4096,
+ "samanta_model": 2,
+ "brat": "c3",
+ "regula": [
+  "c",
+  {
+   "n": 3
+  }
+ ],
+ "temp": 0.8,
+ "samanta_trageri": 1,
+ "alfa": 4.0,
+ "lambda0": 0.4,
+ "raspunsuri": 200,
+ "simboluri": 96,
+ "ferestre": "i*6, i<200",
+ "sha256_tabel": "4183eb2be287708e1047f94df26901c876cd31251283a006ceb12cf02ba4dfc5",
+ "sha256_iesire": "e2c2945f0bd5c0c452fa30973d796a99cde2267ad2b7589cdc99a00a0ec4afab",
+ "sec": 360.8,
+ "torch": "2.16.0+cpu",
+ "fire": 2,
+ "parte_pasi_cu_memoria": 1.0,
+ "lambda_mediu": 0.3999999999998644
+}
