@@ -2541,6 +2541,9 @@ impl<P: Pagina> Ask for Asker<'_, P> {
     fn resolve(&mut self, n: Node, text: &str) -> Option<String> {
         self.s.with_variables(self.p, n, text)
     }
+    fn registered(&mut self, n: Node, name: &str) -> Option<(String, Option<String>)> {
+        self.s.registration(self.p, n, name).map(|r| (r.syntax.clone(), r.initial.clone()))
+    }
     fn viewport(&mut self, n: Node) -> Option<(f64, f64)> {
         Some(self.s.views.get(&self.p.owner_document(n)).copied().unwrap_or(self.s.view))
     }

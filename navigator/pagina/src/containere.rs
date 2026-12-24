@@ -24,6 +24,10 @@ pub trait Ask {
     fn size(&mut self, n: Node) -> Option<(f64, f64)>;
     /// A value with its `var()` worked out for an element.
     fn resolve(&mut self, n: Node, text: &str) -> Option<String>;
+    /// How a custom property is registered for the element's document: (syntax, initial value); `None` = it is not.
+    fn registered(&mut self, _n: Node, _name: &str) -> Option<(String, Option<String>)> {
+        None
+    }
     /// The small viewport of the element's document (for `vw` … and for `cq*` with no container above); `None` = not known.
     fn viewport(&mut self, _n: Node) -> Option<(f64, f64)> {
         None
@@ -294,7 +298,9 @@ fn value_fits(name: &str, v: &str) -> bool {
     let w = v.to_ascii_lowercase();
     match name {
         "orientation" => w == "portrait" || w == "landscape",
-        "aspect-ratio" => ratio(&w).is_some(),
+        "aspect-ratio" => ratio(&w).is_some() || w.contains("var("),
+        // (Worked out on the container, when it is asked.)
+        _ if w.contains("var(") => true,
         _ => match amount(&w, &PLAIN) {
             Some(Val { k: Kind::Length, .. }) => true,
             Some(Val { n, k: Kind::Number }) => n == 0.0 && !w.ends_with(')'),
@@ -546,7 +552,7 @@ impl Q {
                 }
                 v
             }
-            Q::Size(f) => f.holds(c),
+            Q::Size(f) => f.holds(x, a, c),
             Q::Style(s) => Some(s.holds(x, a, c)),
             // (Nothing here scrolls, sticks or snaps.)
             Q::Scroll(_, w) => Some(w.as_deref() == Some("none")),
@@ -561,7 +567,7 @@ struct Box_ {
     letters: Letters,
 }
 impl Feature {
-    fn holds(&self, c: &Box_) -> Option<bool> {
+    fn holds(&self, x: Node, a: &mut dyn Ask, c: &Box_) -> Option<bool> {
         let (w, h) = c.size?;
         let (inline, block) = if c.vertical { (h, w) } else { (w, h) };
         let own = match self.name.as_str() {
@@ -582,7 +588,11 @@ impl Feature {
             return Some(own != 0.0 && !own.is_nan());
         }
         let near = |a: f64, b: f64| a == b || (a - b).abs() < 1e-9 * (1.0 + a.abs());
-        let one = |(op, v): &(&'static str, String)| -> Option<bool> {
+        let mut one = |(op, v): &(&'static str, String)| -> Option<bool> {
+            let v = if v.to_ascii_lowercase().contains("var(") { a.resolve(x, v)? } else { v.clone() };
+            if self.name != "aspect-ratio" && !value_fits(&self.name, &v) {
+                return None;
+            }
             let n = if self.name == "aspect-ratio" { ratio(&v.to_ascii_lowercase())? } else { amount(&v.to_ascii_lowercase(), &c.letters)?.n };
             Some(match match (*op, self.side) { (":", "min-") => ">=", (":", "max-") => "<=", (op, _) => op } {
                 "<" => own < n && !near(own, n),
@@ -592,27 +602,71 @@ impl Feature {
                 _ => near(own, n),
             })
         };
-        let l = self.left.as_ref().map_or(Some(true), one)?;
-        let r = self.right.as_ref().map_or(Some(true), one)?;
+        let l = match &self.left { Some(v) => one(v)?, None => true };
+        let r = match &self.right { Some(v) => one(v)?, None => true };
         Some(l && r)
     }
+}
+/// Two values of a registered custom property, the same once computed for the container?
+fn same(syntax: &str, x: &str, y: &str, c: &Box_) -> bool {
+    let s = syntax.to_ascii_lowercase();
+    let numeric = ["<length", "<number", "<integer", "<percentage", "<angle", "<time", "<resolution"].iter().any(|k| s.contains(k));
+    if numeric {
+        if let (Some(p), Some(q)) = (amount(&x.to_ascii_lowercase(), &c.letters), amount(&y.to_ascii_lowercase(), &c.letters)) {
+            let zero = |v: &Val| v.k == Kind::Number && v.n == 0.0;
+            let kinds = p.k == q.k || (zero(&p) && q.k == Kind::Length) || (zero(&q) && p.k == Kind::Length);
+            return kinds && (p.n == q.n || (p.n - q.n).abs() < 1e-6 * (1.0 + p.n.abs()));
+        }
+    }
+    if s.contains("<color>") {
+        let black = [0.0, 0.0, 0.0, 1.0];
+        if let (Some((p, _)), Some((q, _))) = (crate::culoare::oklab(x, black), crate::culoare::oklab(y, black)) {
+            return p.iter().zip(q.iter()).all(|(a, b)| (a - b).abs() < 1e-5);
+        }
+    }
+    spaced(x) == spaced(y)
 }
 impl StyleFeature {
     fn holds(&self, x: Node, a: &mut dyn Ask, c: &Box_) -> bool {
         match self {
-            StyleFeature::Has(n) => a.value(x, n).is_some(),
+            StyleFeature::Has(n) => match a.registered(x, n) {
+                // (A registered property is there when it is not its initial value.)
+                Some((syntax, initial)) => match (a.value(x, n), initial) {
+                    (Some(o), Some(i)) => !same(&syntax, &o, &i, c),
+                    (o, i) => o.is_some() != i.is_some(),
+                },
+                None => a.value(x, n).is_some(),
+            },
+            StyleFeature::Is(n, v) if a.registered(x, n).is_some() => {
+                // Compared as computed values, in the syntax of the registration (CSS Conditional 5, 7.4).
+                let Some((syntax, initial)) = a.registered(x, n) else { return false };
+                let own = a.value(x, n).or_else(|| initial.clone());
+                let want = match v.trim().to_ascii_lowercase().as_str() {
+                    "initial" => initial,
+                    "inherit" => a.up(x).and_then(|u| a.value(u, n)),
+                    "unset" => initial,
+                    _ if v.contains("var(") => a.resolve(x, v),
+                    _ => Some(v.clone()),
+                };
+                match (own, want) {
+                    (Some(o), Some(w)) => same(&syntax, &o, &w, c),
+                    (None, None) => true,
+                    _ => false,
+                }
+            }
             StyleFeature::Is(n, v) => {
-                let own = a.value(x, n).map(|v| spaced(&v));
+                // (The text as it is: spaces inside are not collapsed.)
+                let own = a.value(x, n).map(|v| v.trim().to_string());
                 // (The words of the cascade: what the container has from them.)
                 match v.trim().to_ascii_lowercase().as_str() {
                     "initial" => return own.is_none(),
                     "inherit" | "unset" => {
-                        let up = a.up(x).and_then(|u| a.value(u, n)).map(|v| spaced(&v));
+                        let up = a.up(x).and_then(|u| a.value(u, n)).map(|v| v.trim().to_string());
                         return own == up;
                     }
                     _ => {}
                 }
-                let want = if v.contains("var(") { a.resolve(x, v).map(|v| spaced(&v)) } else { Some(spaced(v)) };
+                let want = if v.contains("var(") { a.resolve(x, v).map(|v| v.trim().to_string()) } else { Some(v.trim().to_string()) };
                 match (own, want) {
                     (Some(o), Some(w)) => o == w,
                     (None, Some(w)) => w.is_empty(),
@@ -664,7 +718,9 @@ impl Condition {
             let axes = if v { (size.1, true) } else { size };
             if named && self.query.as_ref().is_none_or(|q| q.fits(axes, scroll)) {
                 let Some(q) = &self.query else { return true };
-                let letters = self.letters(x, v, a);
+                // (`vi`, `cqi` … in the writing mode of the container, whatever kind it is.)
+                let down = v || (!size.0 && a.value(x, "writing-mode").is_some_and(|w| w.starts_with("vertical") || w.starts_with("sideways") || w.starts_with("tb")));
+                let letters = self.letters(x, down, a);
                 let c = Box_ { size: if size.0 { a.size(x) } else { None }, vertical: v, letters };
                 return q.holds(x, a, &c) == Some(true);
             }

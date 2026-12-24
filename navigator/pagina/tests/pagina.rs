@@ -4235,3 +4235,32 @@ fn container_query_units() {
         assert_eq!(lines(&mut p), ["rgb(0, 128, 0) rgb(0, 128, 0) rgb(0, 128, 0) 3px 3px 3px"]);
     });
 }
+
+#[test]
+fn container_style_registered() {
+    // CSS Conditional 5, 7.4: `style()` with a registered property compares computed values (`0.5em` = `10px` with letters of
+    // 20px, `initial` = the initial value, `style(--x)` = not the initial value); an unregistered one compares the text as it
+    // is; `var()` in a size feature is worked out on the container.
+    run(|| {
+        let mut tree = Arbore::new(true);
+        tree.world.url = "https://exemplu.ro/pagina.html".into();
+        tree.world.now_ms = Some(now);
+        (tree.world.styled, tree.world.laid) = (true, true);
+        tree.open(
+            "<style>@property --l { syntax: '<length>'; inherits: false; initial-value: 10px }
+            #o { font-size: 20px; container-type: inline-size; width: 200px; --w: 100px } #m { --l: 0.5em; --s: a  b }
+            @container style(--l: 10px) { #a { color: green } }
+            @container style(--l: initial) { #b { color: green } }
+            @container not style(--l) { #c { color: green } }
+            @container style(--s: a b) { #d { color: red } }
+            @container (width > var(--w)) { #e { color: green } }</style>
+            <div id=o><div id=m><span id=a></span><span id=b></span><span id=c></span><span id=d></span></div><span id=e></span></div>
+            <script>
+            const c = (id) => getComputedStyle(document.getElementById(id)).color;
+            console.log(c('a'), c('b'), c('c'), c('d'), c('e'));</script>",
+        );
+        let mut p = Page::new(tree, Limits { max_steps: 100_000_000, ..Limits::default() }).expect("the prelude runs");
+        p.load();
+        assert_eq!(lines(&mut p), ["rgb(0, 128, 0) rgb(0, 128, 0) rgb(0, 128, 0) rgb(0, 0, 0) rgb(0, 128, 0)"]);
+    });
+}
