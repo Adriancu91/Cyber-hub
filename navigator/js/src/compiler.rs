@@ -389,13 +389,35 @@ pub struct FuncTemplate {
     pub is_generator: bool,
     pub strict: bool,
     pub is_arrow: bool,
-    /// The function uses `arguments`.
-    pub uses_arguments: bool,
-    /// Slot of the `arguments` binding in the function scope.
-    pub arguments_slot: Option<u32>,
     pub simple_params: bool,
     pub nparams: u32,
     pub ast: Rc<Function>,
+    /// Not compiled yet: what the compiler saw around the function where it is written (`code` is None until
+    /// the first call, see `compile_lazy`).
+    pub lazy: RefCell<Option<Rc<Lazy>>>,
+}
+
+/// The compiler's view of a function being compiled, frozen where a lazily compiled function is written.
+struct OuterFn {
+    scopes: Vec<Rc<CScope>>,
+    has_eval: bool,
+    strict: bool,
+    is_eval: bool,
+    module: Option<u32>,
+    is_arrow: bool,
+    global: bool,
+    is_method: bool,
+    is_derived_ctor: bool,
+    is_field: bool,
+}
+
+/// What a function compiled at its first call needs from the place it is written in.
+pub struct Lazy {
+    /// The enclosing functions, outermost first.
+    outer: Vec<Rc<OuterFn>>,
+    is_fn_expr: bool,
+    referrer: Option<String>,
+    strings: Rc<RefCell<Strings>>,
 }
 
 impl core::fmt::Debug for FuncTemplate {
@@ -453,6 +475,7 @@ impl Code {
     }
 }
 
+#[derive(Clone)]
 struct Binding {
     name: String,
     slot: u32,
@@ -468,6 +491,8 @@ struct CScope {
     /// Where each name is in `bindings`, once there are many; `indexed` = how many of them it knows.
     index: crate::hashindex::HashIndex,
     indexed: usize,
+    /// A copy without the hidden slots, shared by the lazy functions written here (None after a change).
+    frozen: Option<Rc<CScope>>,
 }
 
 impl CScope {
@@ -482,6 +507,9 @@ impl CScope {
 
     /// After a binding was added.
     fn added(&mut self) {
+        if self.bindings.last().is_some_and(|b| b.kind != BKind::Hidden) {
+            self.frozen = None;
+        }
         if self.bindings.len() < 12 {
             return;
         }
@@ -493,6 +521,19 @@ impl CScope {
             }
         }
         self.indexed = self.bindings.len();
+    }
+
+    /// The names of this scope as they are now (hidden slots left out: they are never looked up by name).
+    fn freeze(&mut self) -> Rc<CScope> {
+        if let Some(f) = &self.frozen {
+            return f.clone();
+        }
+        let bindings = self.bindings.iter().filter(|b| b.kind != BKind::Hidden).cloned().collect();
+        let mut c = CScope { bindings, has_env: self.has_env, is_with: self.is_with, info: self.info, next_slot: self.next_slot, index: Default::default(), indexed: 0, frozen: None };
+        c.added();
+        let r = Rc::new(c);
+        self.frozen = Some(r.clone());
+        r
     }
 }
 
@@ -564,10 +605,14 @@ struct FnState {
 
 pub struct CompileError(pub String);
 
+/// The names of a compilation, one string each: (text, string) and where each text is.
+type Strings = (Vec<(String, JsStr)>, crate::hashindex::HashIndex);
+
 pub struct Compiler {
     fns: Vec<FnState>,
     /// The names of the compilation, one string each.
-    strings: (Vec<(String, JsStr)>, crate::hashindex::HashIndex),
+    /// (Shared with the lazy functions of the compilation, so that a name is the same string everywhere.)
+    strings: Rc<RefCell<Strings>>,
     /// Pending jumps of optional chains: (function depth, op index).
     chain: Vec<(usize, usize)>,
     /// Set just before compiling a named function expression: its name gets a binding inside it.
@@ -581,6 +626,8 @@ pub struct Compiler {
     next_module: Option<(Vec<(String, bool)>, u32)>,
     /// Name of the script or module being compiled (the referrer of `import()`).
     pub referrer: Option<String>,
+    /// Compiling a lazy function: the functions around it, outermost first (they come before `fns`).
+    outer: Vec<Rc<OuterFn>>,
 }
 
 type CR<T> = Result<T, CompileError>;
@@ -1248,7 +1295,24 @@ pub fn simple_params(f: &Function) -> bool {
 
 impl Compiler {
     pub fn new() -> Self {
-        Compiler { fns: Vec::new(), strings: Default::default(), chain: Vec::new(), next_is_fn_expr: false, next_default_ctor: false, next_field_name: None, next_module: None, referrer: None }
+        Compiler { fns: Vec::new(), strings: Default::default(), chain: Vec::new(), next_is_fn_expr: false, next_default_ctor: false, next_field_name: None, next_module: None, referrer: None, outer: Vec::new() }
+    }
+
+    /// Compiles a lazy function (its first call); the code is kept in the template.
+    pub fn compile_lazy(t: &FuncTemplate) -> CR<Rc<Code>> {
+        if let Some(c) = &*t.code.borrow() {
+            return Ok(c.clone());
+        }
+        let Some(lazy) = t.lazy.borrow().clone() else { return unsupported("function has no code") };
+        let mut c = Compiler::new();
+        c.outer = lazy.outer.clone();
+        c.referrer = lazy.referrer.clone();
+        c.next_is_fn_expr = lazy.is_fn_expr;
+        c.strings = lazy.strings.clone();
+        let code = c.function_code(&t.ast)?;
+        *t.code.borrow_mut() = Some(code.clone());
+        *t.lazy.borrow_mut() = None;
+        Ok(code)
     }
 
     fn f(&mut self) -> &mut FnState {
@@ -1308,13 +1372,15 @@ impl Compiler {
     /// One string per name in the whole compilation: equal names are then mostly the same pointer.
     fn shared(&mut self, s: &str) -> JsStr {
         let h = crate::hashindex::name_hash(s);
-        match self.strings.1.find(h, |i| self.strings.0.get(i).is_some_and(|x| x.0 == s)).and_then(|i| self.strings.0.get(i)) {
+        let mut t = self.strings.borrow_mut();
+        let t = &mut *t;
+        match t.1.find(h, |i| t.0.get(i).is_some_and(|x| x.0 == s)).and_then(|i| t.0.get(i)) {
             Some(x) => x.1.clone(),
             None => {
                 let x = JsStr::from_str(s);
                 x.hash();
-                self.strings.1.insert(h, self.strings.0.len());
-                self.strings.0.push((s.into(), x.clone()));
+                t.1.insert(h, t.0.len());
+                t.0.push((s.into(), x.clone()));
                 x
             }
         }
@@ -1341,7 +1407,7 @@ impl Compiler {
         let var_scope = first && !f.global && !f.is_eval;
         f.infos.push(ScopeInfo { names: Vec::new(), nslots: 0, has_this, var_scope });
         let info = (f.infos.len() - 1) as u32;
-        f.scopes.push(CScope { bindings: Vec::new(), has_env, is_with, info, next_slot: 0, index: Default::default(), indexed: 0 });
+        f.scopes.push(CScope { bindings: Vec::new(), has_env, is_with, info, next_slot: 0, index: Default::default(), indexed: 0, frozen: None });
     }
 
     fn pop_scope(&mut self) {
@@ -1386,8 +1452,11 @@ impl Compiler {
         let Some(sc) = f.scopes.get_mut(n.saturating_sub(1)) else { return 0 };
         if kind != BKind::Hidden {
             if let Some(b) = sc.find(name, crate::hashindex::name_hash(name)).and_then(|i| sc.bindings.get_mut(i)) {
-                if kind != BKind::Var && kind != BKind::Param {
+                if kind != BKind::Var && kind != BKind::Param && b.kind != kind {
                     b.kind = kind;
+                    let slot = b.slot;
+                    sc.frozen = None;
+                    return slot;
                 }
                 return b.slot;
             }
@@ -1448,12 +1517,29 @@ impl Compiler {
                 return None;
             }
         }
+        for f in self.outer.iter().rev() {
+            for sc in f.scopes.iter().rev() {
+                if sc.is_with {
+                    return None;
+                }
+                if let Some(b) = sc.find(name, hash).and_then(|i| sc.bindings.get(i)) {
+                    return Some((hops, b.slot, b.kind));
+                }
+                if sc.has_env {
+                    hops += 1;
+                }
+            }
+            if (f.has_eval && !f.strict) || f.is_eval {
+                return None;
+            }
+        }
         None
     }
 
     /// Can only the global environment have this unresolved name (no `with`, no eval in between)?
     fn only_global(&self) -> bool {
         !self.fns.iter().any(|f| (f.has_eval && !f.strict) || f.is_eval || f.scopes.iter().any(|s| s.is_with))
+            && !self.outer.iter().any(|f| (f.has_eval && !f.strict) || f.is_eval || f.scopes.iter().any(|s| s.is_with))
     }
 
     /// Pushes the reference of an unresolved name (constant `k`).
@@ -1765,7 +1851,8 @@ impl Compiler {
         Ok((f.funcs.len() - 1) as u32)
     }
 
-    fn compile_function(&mut self, func: &Rc<Function>, name_override: Option<&str>) -> CR<Rc<FuncTemplate>> {
+    /// Compiles the body of a function into its own code.
+    fn function_code(&mut self, func: &Rc<Function>) -> CR<Rc<Code>> {
         let is_arrow = func.kind == FnKind::Arrow;
         let mut st = FnState::new(func.strict, is_arrow, false);
         st.src = func.text.clone();
@@ -1776,22 +1863,61 @@ impl Compiler {
         st.is_derived_ctor = func.kind == FnKind::DerivedConstructor;
         st.is_field = func.kind == FnKind::ClassField;
         self.fns.push(st);
-        let r = self.function_body(func);
-        let uses_arguments = self.f().uses_arguments;
-        let arguments_slot = self.f().arguments_slot;
-        let code = match r {
-            Ok(()) => self.finish_fn(),
+        match self.function_body(func) {
+            Ok(()) => Ok(self.finish_fn()),
             Err(e) => {
                 self.fns.pop();
-                return Err(e);
+                Err(e)
             }
+        }
+    }
+
+    /// Can this function be compiled at its first call? Its body must need nothing from the compiler but what
+    /// `lazy_here` keeps: not a class constructor or field (they are made together with the class) or a module
+    /// body. (Arrows find `this`, `arguments` and `super` of the function around them in the frozen scopes.)
+    fn can_wait(&self, func: &Function) -> bool {
+        matches!(func.kind, FnKind::Normal | FnKind::Arrow | FnKind::Method | FnKind::Getter | FnKind::Setter)
+            && !self.next_default_ctor
+            && self.next_field_name.is_none()
+            && self.next_module.is_none()
+            && !self.fns.is_empty()
+    }
+
+    /// What a lazy function written here will need: the functions around it as they are now.
+    fn lazy_here(&mut self) -> Lazy {
+        let mut outer = self.outer.clone();
+        for f in self.fns.iter_mut() {
+            let scopes = f.scopes.iter_mut().map(|s| s.freeze()).collect();
+            outer.push(Rc::new(OuterFn {
+                scopes,
+                has_eval: f.has_eval,
+                strict: f.strict,
+                is_eval: f.is_eval,
+                module: f.module,
+                is_arrow: f.is_arrow,
+                global: f.global,
+                is_method: f.is_method,
+                is_derived_ctor: f.is_derived_ctor,
+                is_field: f.is_field,
+            }));
+        }
+        let is_fn_expr = core::mem::replace(&mut self.next_is_fn_expr, false);
+        Lazy { outer, is_fn_expr, referrer: self.referrer.clone(), strings: self.strings.clone() }
+    }
+
+    fn compile_function(&mut self, func: &Rc<Function>, name_override: Option<&str>) -> CR<Rc<FuncTemplate>> {
+        let is_arrow = func.kind == FnKind::Arrow;
+        let (code, lazy) = if self.can_wait(func) {
+            (None, Some(Rc::new(self.lazy_here())))
+        } else {
+            (Some(self.function_code(func)?), None)
         };
         let mut name = name_override.map(|s| s.to_string()).or_else(|| func.name.clone()).unwrap_or_default();
         if name == "*default*" {
             name = "default".into();
         }
         Ok(Rc::new(FuncTemplate {
-            code: RefCell::new(Some(code)),
+            code: RefCell::new(code),
             name: self.shared(&name),
             length: fn_length(func),
             kind: func.kind,
@@ -1799,11 +1925,10 @@ impl Compiler {
             is_generator: func.is_generator,
             strict: func.strict,
             is_arrow,
-            uses_arguments,
-            arguments_slot,
             simple_params: simple_params(func),
             nparams: func.params.len() as u32,
             ast: func.clone(),
+            lazy: RefCell::new(lazy),
         }))
     }
 
@@ -3487,7 +3612,7 @@ impl Compiler {
                     self.emit(Op::NewTargetDynamic);
                 }
             },
-            Expr::ImportMeta => match self.fns.iter().rev().find_map(|f| f.module) {
+            Expr::ImportMeta => match self.fns.iter().rev().find_map(|f| f.module).or_else(|| self.outer.iter().rev().find_map(|f| f.module)) {
                 Some(m) => {
                     self.emit(Op::ImportMeta(m));
                 }
@@ -3679,7 +3804,7 @@ impl Compiler {
     }
 
     fn in_with(&mut self) -> bool {
-        self.fns.iter().any(|f| f.scopes.iter().any(|s| s.is_with))
+        self.fns.iter().any(|f| f.scopes.iter().any(|s| s.is_with)) || self.outer.iter().any(|f| f.scopes.iter().any(|s| s.is_with))
     }
 
     // Optional chains: jumps to the end of the whole chain, collected on a side stack.
@@ -3767,7 +3892,7 @@ impl Compiler {
                 let h = self.here();
                 self.patch(done, h);
             }
-            Expr::Ident(n) if self.resolve(n).is_none() && (self.in_with() || self.fns.iter().any(|f| f.is_eval)) => {
+            Expr::Ident(n) if self.resolve(n).is_none() && (self.in_with() || self.fns.iter().any(|f| f.is_eval) || self.outer.iter().any(|f| f.is_eval)) => {
                 // Inside `with`, the object holding the name is the `this` of the call.
                 let strict = self.f().strict;
                 let k = self.name(n);
@@ -3841,6 +3966,22 @@ impl Compiler {
                 let _ = n;
             }
         }
+        for f in self.outer.iter().rev() {
+            if f.global {
+                return Err(CompileError("global".into()));
+            }
+            if f.is_eval {
+                return Err(CompileError("eval".into()));
+            }
+            for (i, sc) in f.scopes.iter().enumerate().rev() {
+                if i == 0 && !f.is_arrow {
+                    return Ok(hops);
+                }
+                if sc.has_env {
+                    hops += 1;
+                }
+            }
+        }
         Err(CompileError("no function".into()))
     }
 
@@ -3899,26 +4040,28 @@ impl Compiler {
         }
         // The nearest non-arrow function decides new.target / super / arguments.
         let mut global = true;
-        for f in self.fns.iter().rev() {
-            if f.is_arrow {
+        let here = self.fns.iter().rev().map(|f| (f.is_arrow, f.is_eval, f.global, f.is_method, f.is_derived_ctor, f.is_field));
+        let around = self.outer.iter().rev().map(|f| (f.is_arrow, f.is_eval, f.global, f.is_method, f.is_derived_ctor, f.is_field));
+        for (is_arrow, is_eval, f_global, is_method, is_derived_ctor, is_field) in here.chain(around) {
+            if is_arrow {
                 continue;
             }
-            if f.is_eval {
+            if is_eval {
                 // Nested eval: inherits nothing statically; allow what the runtime context allows.
                 global = false;
                 flags |= 4 | 8;
                 break;
             }
-            if !f.global {
+            if !f_global {
                 global = false;
                 flags |= 4;
-                if f.is_method {
+                if is_method {
                     flags |= 8;
                 }
-                if f.is_derived_ctor {
+                if is_derived_ctor {
                     flags |= 16;
                 }
-                if f.is_field {
+                if is_field {
                     flags |= 32;
                 }
             }
@@ -4469,6 +4612,20 @@ impl Compiler {
             }
             if f.is_eval {
                 // Eval code: the name is looked up in the environments at run time.
+                let k = self.konst(Value::str(&key));
+                return Ok((u32::MAX, k));
+            }
+        }
+        for f in self.outer.iter().rev() {
+            for sc in f.scopes.iter().rev() {
+                if let Some(b) = sc.bindings.iter().find(|b| b.name == key && b.kind == BKind::Private) {
+                    return Ok((hops, b.slot));
+                }
+                if sc.has_env {
+                    hops += 1;
+                }
+            }
+            if f.is_eval {
                 let k = self.konst(Value::str(&key));
                 return Ok((u32::MAX, k));
             }
