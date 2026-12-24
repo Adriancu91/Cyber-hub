@@ -68,6 +68,46 @@ afară (`RUPT`); (7) firele de la birourile Science / Humanities cu cuvinte de m
 **Predicția pentru proba a doua (scrisă acum):** cu regulile 1–8, cel puțin 24 din 30 curate; dacă iese sub 27, mai
 îndrept o dată, apoi întreb centrul.
 
+## 3b. Proba a doua pe Reference desk (24 dec, 22:35–22:45; după Î24)
+**Ce s-a schimbat după Î24 (centrul, 22:07):** regula 5 nu mai scoate tot firul: **citatul lung (peste 50 de cuvinte sau
+peste două propoziții, în `blockquote` / șabloanele de citat / între ghilimele / după „says:”) se scoate din fir**, cu
+rândul care îl anunță; **firul iese doar dacă rămâne fără înțeles** (sub 60 de cuvinte sau citatul mai lung decât restul).
+Citatele scurte rămân. **Cum:** sămânța 20261225; 10 pagini zilnice noi dintre cele 36.154 de până în 2022 (MĂSURAT, fără
+paginile probei întâi), aduse ca bucăți bz2 din `enwiki-20261201`, în afara hub-ului; 68 de fire; martorul
+`retete/discutii-en/martor/curata_proba2.py` (regulile 1–8, cu 5 nou); 30 de fire alese la întâmplare dintre cele 47 care
+au trecut regulile; 11.312 cuvinte, citite toate. **Paginile (Î15 c):** Mathematics/2017 March 2; Computing/2008 November
+26; Entertainment/2013 April 21; Computing/2010 December 29; Mathematics/2014 August 19; Entertainment/2010 December 11;
+Miscellaneous/2008 August 19; Language/2015 October 31; Language/2013 March 15; Science/2006 June 9.
+
+**Regulile au oprit (MĂSURAT, din 68):** 16 fără al doilea vorbitor sau fără răspuns de 20 de cuvinte (R8), 10 „rupte” (R6),
+1 medical (R7). **Î24:** un singur citat lung scos (dintr-un dicționar), **0 fire pierdute din cauza lui**.
+
+| curate | curate, cu un nume de voluntar rămas în frază (`NUME`) | cu resturi | SCOT (scăpate de reguli) | altă limbă | bănuială de text generat / tradus | dubluri |
+|---|---|---|---|---|---|---|
+| **8** | **1** | **19** | **2** | 0 | 0 | 0 |
+- **9 / 30 curate: predicția (cel puțin 24) a căzut.** Vina e a martorului, nu a firelor: regulile 1–3 erau scrise prea
+  îngust. Resturile: „Preceding unsigned comment added by” lăsat de șablonul de semnătură (4), semne la capăt de rând
+  după semnătura scoasă (`←`, `—`, `--`, `¦`, `(`; 8), semnături scrise de mână („--Anonymous, 05:37 UTC, …”; 2),
+  `&mdash;` codat de două ori (1), virgule și puncte rămase în gol după un nume sau o legătură scoasă (3), **un text de
+  matematică stricat** (`a < b` luat drept etichetă HTML și tăiat; 1), un rând „says this:” rămas fără citat (1).
+- **SCOT:** un fir cu glume sexuale (adulți) și un fir de medicină (fiziologia tiroidei: explicație, nu sfat, dar
+  medicina are setul ei). Încă unul (o insultă de vandal) era printre cele oprite de R6.
+- **De știut:** un fir e al unui elev sub 18 ani care își spune necazul (fără nume, fără loc) — l-am lăsat, dar e de
+  felul punctului 2; un fir e despre Wikipedia însăși (`INTERN`, Î23).
+
+**Îndreptările F1–F9, scrise după proba a doua (o singură dată, cum am spus la §3):** F1 „Preceding unsigned comment
+added by” și restul rândului afară; F2 semnele de la capăt de rând (`←`, `→`, `—`, `--`, `¦`, `+`, `(`) afară după o
+semnătură scoasă; F3 semnăturile de mână „-- <nume>, <oră> UTC” afară; F4 se scot **doar etichetele HTML cunoscute**
+(`<` din formule rămâne); F5 virgula sau punctul rămase în gol se lipesc **doar acolo unde programul a scos ceva**
+(textul omului nu se atinge: „I hate you !” rămâne cu spațiul lui); F6 rândul terminat în „:” dinaintea unui citat scos
+afară; F7 (R7b) firele de la Science / Humanities / Miscellaneous cu cuvinte de boli și diagnostice **mutate pe raftul
+medicinei** (catalogat, neintrat, Î11 / Î29), nu aruncate; F8 (R9) firele cu cuvinte sexuale sau jigniri afară; F9
+titlurile curățate de marcaj; și R6 se uită la toată întrebarea, nu doar la primul ei rând (oprea greșit 6 fire).
+**Verificarea pe aceleași 30 (nu ține loc de probă):** 3 ies prin regulile noi (1 R9, 2 R7b), 24 curate, 2 cu resturi
+(un rest de căsuță de căutare, o propoziție rămasă fără legătura ei), 1 `INTERN`.
+**Predicția pentru proba a treia (scrisă la 22:45, înainte de rulare; alte 10 pagini, sămânța 20261226):** cel puțin
+26 / 30 curate (cu `NUME` socotit curat, ca la §3). Sub 27 → nu mai îndrept singur: întreb centrul.
+
 ## 4. Ordinea în care le-aș aduce și ce se citește întreg
 1. **Lista `EC-1` peste scoaterea Laboratorului (2.1)** — nimic de adus.
 2. **PEP-urile (D3)**, după ce `e25-pachete` are cititor pentru `.rst` (sunt mici: le pot citi și cititorii întregi).
