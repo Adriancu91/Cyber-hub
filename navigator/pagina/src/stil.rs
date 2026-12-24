@@ -106,6 +106,8 @@ pub(crate) struct Styles {
     registering: bool,
     /// Some sheet has had `@container`: only then are containers asked.
     containing: bool,
+    /// Container units of a pseudo-element: its element may be the container.
+    cq_itself: bool,
     /// The sizes of the content boxes of elements, from the last layout (for container queries).
     pub boxes: BTreeMap<Node, (f64, f64)>,
     /// How many container queries are being answered one inside the other.
@@ -1302,7 +1304,21 @@ impl Styles {
         }
         match best.map(|b| b.1) {
             // (Counted in the tree as the element it is of: CSS Values 5.)
-            Some(v) if v != "inherit" && v != "unset" => Some(value(property, tree_counted(p, el, v).as_deref().unwrap_or(v))),
+            Some(v) if v != "inherit" && v != "unset" => {
+                let mut v = tree_counted(p, el, v).unwrap_or_else(|| v.to_string());
+                // (Container units from the element's own box on: CSS Conditional 5, 7.6.)
+                if has_cq(&v) && !property.starts_with("--") {
+                    self.want_containers();
+                    let v2 = v.clone();
+                    self.cq_itself = true;
+                    let t = self.in_px(p, el, &v2, property != "transform");
+                    self.cq_itself = false;
+                    if let Some(t) = t {
+                        v = t;
+                    }
+                }
+                Some(value(property, &v))
+            }
             _ if !any => None,
             None if !INHERITED.contains(&property) && !property.starts_with("--") => if property == "display" { Some("inline".into()) } else { initial(p, el, property) },
             _ => self.computed(p, el, property),
@@ -1555,8 +1571,8 @@ impl Styles {
     /// `em` and the like as `px`, by the size of the letters of the element.
     /// `angles`: in degrees too (in a `transform`, which is read as a matrix, they keep all their figures).
     /// A side of the content box of the nearest container that has it (`block` = the height, else the width), else of the window.
-    fn container_side<P: Pagina>(&mut self, p: &P, el: Node, block: bool) -> f64 {
-        let mut at = self.up(p, el);
+    fn container_side<P: Pagina>(&mut self, p: &P, el: Node, block: bool, itself: bool) -> f64 {
+        let mut at = if itself { Some(el) } else { self.up(p, el) };
         let mut n = 0;
         while let Some(x) = at {
             n += 1;
@@ -1566,16 +1582,55 @@ impl Styles {
             if let Some(b) = self.boxes.get(&x).copied() {
                 self.asking += 1;
                 let t = self.computed(p, x, "container-type").unwrap_or_default();
+                // (`inline-size` contains the inline axis of the container itself.)
+                let down = t.contains("inline-size") && self.vertical(p, x);
                 self.asking -= 1;
-                if t.split_ascii_whitespace().any(|w| w == "size" || (!block && w == "inline-size")) {
+                if t.split_ascii_whitespace().any(|w| w == "size" || (block == down && w == "inline-size")) {
                     return if block { b.1 } else { b.0 };
                 }
             }
             at = self.up(p, x);
         }
-        if block { self.view.1 } else { self.view.0 }
+        // (The window of the element's own document.)
+        let view = self.views.get(&p.owner_document(el)).copied().unwrap_or(self.view);
+        if block { view.1 } else { view.0 }
+    }
+    /// The height of a line of an element, in px (`normal` as our layout has it).
+    fn line_px<P: Pagina>(&mut self, p: &P, el: Node) -> Option<f64> {
+        if self.asking > 40 {
+            return None;
+        }
+        self.asking += 1;
+        let size = self.look(p, el, "font-size", false).and_then(|f| f.trim_end_matches("px").parse::<f64>().ok());
+        let line = self.look(p, el, "line-height", false);
+        self.asking -= 1;
+        let size = size?;
+        let l = line.unwrap_or_default();
+        let l = l.trim();
+        Some(if let Some(x) = l.strip_suffix("px").and_then(|t| t.parse::<f64>().ok()) {
+            x
+        } else if let Some(x) = l.strip_suffix('%').and_then(|t| t.parse::<f64>().ok()) {
+            x * size / 100.0
+        } else if let Ok(x) = l.parse::<f64>() {
+            x * size
+        } else if l.is_empty() || l == "normal" {
+            size * 1.15
+        } else {
+            return None;
+        })
+    }
+    /// Is the element written top to bottom?
+    fn vertical<P: Pagina>(&mut self, p: &P, el: Node) -> bool {
+        if self.asking > 40 {
+            return false;
+        }
+        self.asking += 1;
+        let w = self.computed(p, el, "writing-mode").unwrap_or_default();
+        self.asking -= 1;
+        w.starts_with("vertical") || w.starts_with("sideways") || w.starts_with("tb")
     }
     pub(crate) fn in_px<P: Pagina>(&mut self, p: &P, el: Node, v: &str, angles: bool) -> Option<String> {
+        let itself = core::mem::take(&mut self.cq_itself);
         let b = v.as_bytes();
         let (mut out, mut from, mut i) = (String::new(), 0, 0);
         let sign = |i: usize| i > 0 && matches!(b[i - 1], b'-' | b'+') && (i < 2 || matches!(b[i - 2], b' ' | b'(' | b','));
@@ -1596,14 +1651,37 @@ impl Styles {
                 "em" => 1.0,
                 "ex" | "ch" => 0.5,
                 "rem" => -1.0,
+                // (No ideographs to measure: 1em, CSS Values 4, 6.1.1.)
+                "ic" => 1.0,
+                "cap" => 0.7,
+                "rex" | "rch" => -0.5,
+                "ric" => -1.0,
+                "rcap" => -0.7,
+                // The height of a line, of the element or of the root.
+                u @ ("lh" | "rlh") => {
+                    let mut of = el;
+                    while let Some(up) = self.up(p, of).filter(|_| u == "rlh") {
+                        of = up;
+                    }
+                    let Some(line) = self.line_px(p, of) else { continue };
+                    let n: f64 = v[start..end].parse().ok()?;
+                    out.push_str(&v[from..start]);
+                    out.push_str(&format!("{}px", six(n * line)));
+                    from = i;
+                    continue;
+                }
                 // Of the content box of the nearest size container, else of the small viewport (CSS Conditional 5, 7.6).
                 u if u.len() >= 3 && u[..2].eq_ignore_ascii_case("cq") => {
                     let t = u[2..].to_ascii_lowercase();
+                    // (The logical ones in the writing mode of the element.)
+                    let down = matches!(t.as_str(), "i" | "b") && self.vertical(p, el);
                     let side = match t.as_str() {
-                        "w" | "i" => self.container_side(p, el, false),
-                        "h" | "b" => self.container_side(p, el, true),
-                        "min" => self.container_side(p, el, false).min(self.container_side(p, el, true)),
-                        "max" => self.container_side(p, el, false).max(self.container_side(p, el, true)),
+                        "w" => self.container_side(p, el, false, itself),
+                        "h" => self.container_side(p, el, true, itself),
+                        "i" => self.container_side(p, el, down, itself),
+                        "b" => self.container_side(p, el, !down, itself),
+                        "min" => self.container_side(p, el, false, itself).min(self.container_side(p, el, true, itself)),
+                        "max" => self.container_side(p, el, false, itself).max(self.container_side(p, el, true, itself)),
                         _ => continue,
                     };
                     let n: f64 = v[start..end].parse().ok()?;
@@ -2463,8 +2541,22 @@ impl<P: Pagina> Ask for Asker<'_, P> {
     fn resolve(&mut self, n: Node, text: &str) -> Option<String> {
         self.s.with_variables(self.p, n, text)
     }
+    fn viewport(&mut self, n: Node) -> Option<(f64, f64)> {
+        Some(self.s.views.get(&self.p.owner_document(n)).copied().unwrap_or(self.s.view))
+    }
 }
 
+/// Are units of the root's letters or of lines written in it (`2rlh`, `1lh`, `3rex`)?
+pub(crate) fn has_line_units(t: &str) -> bool {
+    let b = t.as_bytes();
+    ["lh", "rex", "rch", "ric", "rcap", "ic"].iter().any(|u| t.match_indices(u).any(|(i, _)| {
+        let mut j = i;
+        if *u == "lh" && j > 0 && b[j - 1] == b'r' {
+            j -= 1;
+        }
+        j > 0 && (b[j - 1].is_ascii_digit() || b[j - 1] == b'.') && !b.get(i + u.len()).is_some_and(|c| c.is_ascii_alphanumeric())
+    }))
+}
 /// Are container units written in it (`10cqw`)?
 pub(crate) fn has_cq(t: &str) -> bool {
     let b = t.as_bytes();

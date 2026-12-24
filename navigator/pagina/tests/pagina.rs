@@ -4206,3 +4206,32 @@ fn container_queries() {
         assert_eq!(lines(&mut p), ["8 (width > 300px) Mare (width > 300px) style(--x: da) and (height: 100px)", "rgb(0, 0, 0) rgb(0, 128, 0) rgb(0, 0, 0) rgb(0, 128, 0) rgb(0, 0, 0) 20px 10px Mare"]);
     });
 }
+
+#[test]
+fn container_query_units() {
+    // CSS Conditional 5, 7.6: in a query, `rem` … by the root's letters, `lh` by the container's line, `cq*` by the containers
+    // above the one asked (else the window); `cqi` / `cqb` in the writing mode of the element; a pseudo-element's own element
+    // may be its container.
+    run(|| {
+        let mut tree = Arbore::new(true);
+        tree.world.url = "https://exemplu.ro/pagina.html".into();
+        tree.world.now_ms = Some(now);
+        (tree.world.styled, tree.world.laid) = (true, true);
+        tree.open(
+            "<style>:root { font-size: 10px } .s { container-type: size } .i { container-type: inline-size }
+            #p { width: 300px; height: 80px } #c { width: 30px; height: 30px; line-height: 3px }
+            @container (width = 3rem) { #a { color: green } }
+            @container (width = 10cqw) { #b { color: green } }
+            @container (width = 10lh) { #d { color: green } }
+            #e { margin-left: 10cqi; margin-top: 10cqb; writing-mode: vertical-rl }
+            #c::before { content: 'x'; font-size: 10cqw }</style>
+            <div id=p class=i><div id=c class=s><span id=a></span><span id=b></span><span id=d></span><span id=e></span></div></div>
+            <script>
+            const c = (id, k, x) => getComputedStyle(document.getElementById(id), x).getPropertyValue(k);
+            console.log(c('a', 'color'), c('b', 'color'), c('d', 'color'), c('e', 'margin-left'), c('e', 'margin-top'), c('c', 'font-size', '::before'));</script>",
+        );
+        let mut p = Page::new(tree, Limits { max_steps: 100_000_000, ..Limits::default() }).expect("the prelude runs");
+        p.load();
+        assert_eq!(lines(&mut p), ["rgb(0, 128, 0) rgb(0, 128, 0) rgb(0, 128, 0) 3px 3px 3px"]);
+    });
+}

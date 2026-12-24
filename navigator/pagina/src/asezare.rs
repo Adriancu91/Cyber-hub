@@ -186,7 +186,7 @@ pub fn length(v: &str, em: f64, of: Option<f64>, view: (f64, f64)) -> Option<f64
         "rem" => 16.0,
         "ch" | "ex" => em / 2.0,
         "cap" => em * 0.7,
-        "ic" => em / 2.0,
+        "ic" => em,
         "rlh" => 16.0 * 1.15,
         "lh" => em * 1.15,
         "%" => of? / 100.0,

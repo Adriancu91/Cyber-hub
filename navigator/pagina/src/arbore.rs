@@ -190,7 +190,7 @@ pub struct Arbore {
     homes: BTreeMap<Node, Node>,
     /// Counts the changes; the layouts made, with the count they are good for.
     version: u64,
-    layouts: BTreeMap<Node, (u64, Rc<Layout>)>,
+    layouts: BTreeMap<Node, (u64, Rc<Layout>, bool)>,
     /// The page as it was when `css_motion` was asked about a document: now, and the time before.
     moments: BTreeMap<Node, (u64, Box<Arbore>, Option<Box<Arbore>>)>,
     /// What the frames show; the sizes of the pictures.
@@ -285,6 +285,14 @@ impl Arbore {
         if p.values().any(|v| crate::stil::has_cq(v)) {
             s.want_containers();
             for v in p.values_mut().filter(|v| crate::stil::has_cq(v)) {
+                if let Some(t) = s.in_px(self, el, v, true) {
+                    *v = t;
+                }
+            }
+        }
+        // (The letters of the root and the heights of lines, which the layout does not know.)
+        for (k, v) in p.iter_mut() {
+            if !matches!(k.as_str(), "font-size" | "line-height" | "font") && !k.starts_with("--") && crate::stil::has_line_units(v) {
                 if let Some(t) = s.in_px(self, el, v, true) {
                     *v = t;
                 }
@@ -443,8 +451,10 @@ impl Arbore {
     /// The layout of a document, made again when something has changed.
     fn layout(&mut self, doc: Node) -> Option<Rc<Layout>> {
         let view = self.view_of(doc)?;
-        if let Some((v, l)) = self.layouts.get(&doc) {
-            if *v == self.version && l.view == view {
+        let queried = self.styles.contains_queries();
+        // (One made before container queries were met has no sizes of containers.)
+        if let Some((v, l, q)) = self.layouts.get(&doc) {
+            if *v == self.version && l.view == view && (*q || !queried) {
                 return Some(l.clone());
             }
         }
@@ -468,7 +478,7 @@ impl Arbore {
             }
         }
         self.version = was;
-        self.layouts.insert(doc, (was, l.clone()));
+        self.layouts.insert(doc, (was, l.clone(), self.styles.contains_queries()));
         // Nothing stays scrolled past its end.
         let mut kept = core::mem::take(&mut self.world.scroll);
         for (el, at) in kept.iter_mut().filter(|s| s.0.map_or(doc == 0, |e| self.owner_document(e) == doc)) {
@@ -1364,6 +1374,7 @@ impl Pagina for Arbore {
                 return self.computed_style(el, &ph);
             }
         }
+        let asked_before = self.styles.contains_queries();
         self.size_up(el);
         // (What an animation says as it is; but a size that is no length is worked out.)
         let own = self.styles.animated.get(&el).is_some_and(|l| l.iter().any(|d| d.0 == property && (!matches!(property, "width" | "height") || (d.1.ends_with("px") && !d.1.contains('(')))));
@@ -1372,7 +1383,6 @@ impl Pagina for Arbore {
                 return Some(v);
             }
         }
-        let asked_before = self.styles.contains_queries();
         let mut s = core::mem::take(&mut self.styles);
         s.keep(self, el, self.version);
         let v = s.computed(self, el, property);

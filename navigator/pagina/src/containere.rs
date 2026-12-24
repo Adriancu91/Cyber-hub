@@ -24,6 +24,10 @@ pub trait Ask {
     fn size(&mut self, n: Node) -> Option<(f64, f64)>;
     /// A value with its `var()` worked out for an element.
     fn resolve(&mut self, n: Node, text: &str) -> Option<String>;
+    /// The small viewport of the element's document (for `vw` … and for `cq*` with no container above); `None` = not known.
+    fn viewport(&mut self, _n: Node) -> Option<(f64, f64)> {
+        None
+    }
 }
 
 /// One `<container-condition>`: a name, a query, or both.
@@ -31,6 +35,26 @@ pub trait Ask {
 pub struct Condition {
     pub name: String,
     query: Option<Q>,
+    /// The query has units of the root's letters, of the containers above or of the window.
+    needs: Needs,
+}
+#[derive(Debug, Clone, Copy, Default)]
+struct Needs {
+    root: bool,
+    above: bool,
+}
+fn needs(q: &Option<Q>) -> Needs {
+    let Some(q) = q else { return Needs::default() };
+    let t = q.text().to_ascii_lowercase();
+    let b = t.as_bytes();
+    // (A unit follows a figure or a dot.)
+    let after = |w: &str| t.match_indices(w).any(|(i, _)| i > 0 && (b[i - 1].is_ascii_digit() || b[i - 1] == b'.'));
+    // (In `style()` the values of properties come in too, with any unit.)
+    let styled = t.contains("style(");
+    Needs {
+        root: styled || ["rem", "rex", "rch", "ric", "rcap", "rlh"].iter().any(|w| after(w)),
+        above: styled || ["cq", "v", "sv", "lv", "dv"].iter().any(|w| after(w)),
+    }
 }
 #[derive(Debug, Clone, Copy, PartialEq)]
 enum Mode {
@@ -115,10 +139,11 @@ fn condition(t: &str) -> Option<Condition> {
                 return None;
             }
             let query = if l.len() > 1 { Some(query(&l[1..], Mode::Container)?) } else { None };
-            return Some(Condition { name: w.to_string(), query });
+            return Some(Condition { name: w.to_string(), needs: needs(&query), query });
         }
     }
-    Some(Condition { name: String::new(), query: Some(query(&l, Mode::Container)?) })
+    let query = Some(query(&l, Mode::Container)?);
+    Some(Condition { name: String::new(), needs: needs(&query), query })
 }
 /// `not <in-parens>`, or `<in-parens>` joined by only `and` or only `or`.
 fn query(l: &[Part], mode: Mode) -> Option<Q> {
@@ -183,20 +208,55 @@ fn leaf(t: &str, mode: Mode) -> Option<Q> {
 fn spaced(t: &str) -> String {
     t.split_ascii_whitespace().collect::<Vec<_>>().join(" ")
 }
-/// Lengths in a query, with the letters of a box of 16px (to see whether a value is a length).
-fn unit(u: &str, em: f64, rem: f64) -> Option<Val> {
+/// What the lengths of a query are measured by: the letters of the container and of the root, the sides of the containers
+/// above it (for `cq*`) and of the window.
+#[derive(Debug, Clone, Copy)]
+struct Letters {
+    em: f64,
+    rem: f64,
+    lh: f64,
+    rlh: f64,
+    /// Width and height for `cqw` / `cqh`.
+    cq: (f64, f64),
+    view: (f64, f64),
+    /// The container is written top to bottom (its inline axis is the height).
+    vertical: bool,
+}
+/// (To see whether a value is a length: a box of 16px.)
+const PLAIN: Letters = Letters { em: 16.0, rem: 16.0, lh: 16.0 * 1.15, rlh: 16.0 * 1.15, cq: (100.0, 100.0), view: (100.0, 100.0), vertical: false };
+/// Lengths in a query.
+fn unit(u: &str, c: &Letters) -> Option<Val> {
     let px = |n: f64| Some(Val { n, k: Kind::Length });
+    let (em, rem) = (c.em, c.rem);
+    let (iw, ih) = if c.vertical { (c.cq.1, c.cq.0) } else { c.cq };
+    let (vw, vh) = c.view;
     match u {
         "px" => px(1.0),
         // (The letters as the layout of our own page tree has them.)
         "em" => px(em),
         "rem" => px(rem),
-        "ex" | "ch" | "ic" => px(em / 2.0),
-        "rex" | "rch" | "ric" => px(rem / 2.0),
+        "ex" | "ch" => px(em / 2.0),
+        "rex" | "rch" => px(rem / 2.0),
+        // (No ideographs to measure: 1em.)
+        "ic" => px(em),
+        "ric" => px(rem),
         "cap" => px(em * 0.7),
         "rcap" => px(rem * 0.7),
-        "lh" => px(em * 1.15),
-        "rlh" => px(rem * 1.15),
+        "lh" => px(c.lh),
+        "rlh" => px(c.rlh),
+        // (Of the containers above the one asked, in its writing mode: CSS Conditional 5, 7.6.)
+        "cqw" => px(c.cq.0 / 100.0),
+        "cqh" => px(c.cq.1 / 100.0),
+        "cqi" => px(iw / 100.0),
+        "cqb" => px(ih / 100.0),
+        "cqmin" => px(c.cq.0.min(c.cq.1) / 100.0),
+        "cqmax" => px(c.cq.0.max(c.cq.1) / 100.0),
+        "vw" | "svw" | "lvw" | "dvw" => px(vw / 100.0),
+        "vh" | "svh" | "lvh" | "dvh" => px(vh / 100.0),
+        "vi" | "svi" | "lvi" | "dvi" => px(if c.vertical { vh } else { vw } / 100.0),
+        "vb" | "svb" | "lvb" | "dvb" => px(if c.vertical { vw } else { vh } / 100.0),
+        "vmin" | "svmin" | "lvmin" | "dvmin" => px(vw.min(vh) / 100.0),
+        "vmax" | "svmax" | "lvmax" | "dvmax" => px(vw.max(vh) / 100.0),
         "in" => px(96.0),
         "cm" => px(96.0 / 2.54),
         "mm" => px(9.6 / 2.54),
@@ -217,9 +277,9 @@ fn unit(u: &str, em: f64, rem: f64) -> Option<Val> {
     }
 }
 /// A number with its unit, or a calculation, worked out.
-fn amount(t: &str, em: f64, rem: f64) -> Option<Val> {
+fn amount(t: &str, c: &Letters) -> Option<Val> {
     let t = t.trim();
-    let u = |w: &str| unit(w, em, rem);
+    let u = |w: &str| unit(w, c);
     let mut p = Sums { t, i: 0, unit: &u, word: &|_| None, deep: 0 };
     let v = if t.ends_with(')') { p.one()? } else { p.plain()? };
     p.space();
@@ -235,7 +295,7 @@ fn value_fits(name: &str, v: &str) -> bool {
     match name {
         "orientation" => w == "portrait" || w == "landscape",
         "aspect-ratio" => ratio(&w).is_some(),
-        _ => match amount(&w, 16.0, 16.0) {
+        _ => match amount(&w, &PLAIN) {
             Some(Val { k: Kind::Length, .. }) => true,
             Some(Val { n, k: Kind::Number }) => n == 0.0 && !w.ends_with(')'),
             _ => false,
@@ -251,7 +311,7 @@ fn ratio(w: &str) -> Option<f64> {
         '/' if d == 0 => cut = Some(i),
         _ => {}
     });
-    let one = |t: &str| match amount(t, 16.0, 16.0)? {
+    let one = |t: &str| match amount(t, &PLAIN)? {
         Val { n, k: Kind::Number } if n >= 0.0 || t.trim().ends_with(')') => Some(n.max(0.0)),
         _ => None,
     };
@@ -498,8 +558,7 @@ struct Box_ {
     /// Width and height of its content box.
     size: Option<(f64, f64)>,
     vertical: bool,
-    em: f64,
-    rem: f64,
+    letters: Letters,
 }
 impl Feature {
     fn holds(&self, c: &Box_) -> Option<bool> {
@@ -524,7 +583,7 @@ impl Feature {
         }
         let near = |a: f64, b: f64| a == b || (a - b).abs() < 1e-9 * (1.0 + a.abs());
         let one = |(op, v): &(&'static str, String)| -> Option<bool> {
-            let n = if self.name == "aspect-ratio" { ratio(&v.to_ascii_lowercase())? } else { amount(&v.to_ascii_lowercase(), c.em, c.rem)?.n };
+            let n = if self.name == "aspect-ratio" { ratio(&v.to_ascii_lowercase())? } else { amount(&v.to_ascii_lowercase(), &c.letters)?.n };
             Some(match match (*op, self.side) { (":", "min-") => ">=", (":", "max-") => "<=", (op, _) => op } {
                 "<" => own < n && !near(own, n),
                 "<=" => own <= n || near(own, n),
@@ -565,7 +624,7 @@ impl StyleFeature {
                 let mut vals = Vec::new();
                 for v in l {
                     let t = if v.starts_with("--") && name_end(v) == v.len() { a.value(x, v) } else if v.contains("var(") { a.resolve(x, v) } else { Some(v.clone()) };
-                    let Some(n) = t.and_then(|t| amount(&t.to_ascii_lowercase(), c.em, c.rem)) else { return false };
+                    let Some(n) = t.and_then(|t| amount(&t.to_ascii_lowercase(), &c.letters)) else { return false };
                     vals.push(n);
                 }
                 // (A zero without a unit goes with a length: `0 = 0px`.)
@@ -605,13 +664,73 @@ impl Condition {
             let axes = if v { (size.1, true) } else { size };
             if named && self.query.as_ref().is_none_or(|q| q.fits(axes, scroll)) {
                 let Some(q) = &self.query else { return true };
-                let em = a.value(x, "font-size").and_then(|f| f.strip_suffix("px").and_then(|n| n.parse().ok())).unwrap_or(16.0);
-                let c = Box_ { size: if size.0 { a.size(x) } else { None }, vertical: v, em, rem: 16.0 };
+                let letters = self.letters(x, v, a);
+                let c = Box_ { size: if size.0 { a.size(x) } else { None }, vertical: v, letters };
                 return q.holds(x, a, &c) == Some(true);
             }
             at = a.up(x);
         }
         false
+    }
+}
+impl Condition {
+    /// What the lengths of the query are measured by, for the container `x`.
+    fn letters(&self, x: Node, vertical: bool, a: &mut dyn Ask) -> Letters {
+        let em = px(a.value(x, "font-size")).unwrap_or(16.0);
+        let lh = line(a, x, em);
+        let mut c = Letters { em, rem: 16.0, lh, rlh: 16.0 * 1.15, cq: (f64::NAN, f64::NAN), view: (f64::NAN, f64::NAN), vertical };
+        if self.needs.root {
+            let (mut root, mut n) = (x, 0);
+            while let Some(u) = a.up(root).filter(|_| n < 4000) {
+                root = u;
+                n += 1;
+            }
+            c.rem = px(a.value(root, "font-size")).unwrap_or(16.0);
+            c.rlh = line(a, root, c.rem);
+        }
+        if self.needs.above {
+            let view = a.viewport(x).unwrap_or((f64::NAN, f64::NAN));
+            c.view = view;
+            let (mut w, mut h) = (None, None);
+            let (mut at, mut n) = (a.up(x), 0);
+            while let Some(y) = at.filter(|_| n < 4000 && (w.is_none() || h.is_none())) {
+                n += 1;
+                let kind = a.value(y, "container-type").unwrap_or_default().to_ascii_lowercase();
+                let both = kind.split_ascii_whitespace().any(|k| k == "size");
+                if both || kind.split_ascii_whitespace().any(|k| k == "inline-size") {
+                    let down = !both && a.value(y, "writing-mode").is_some_and(|m| m.starts_with("vertical") || m.starts_with("sideways") || m.starts_with("tb"));
+                    if let Some(s) = a.size(y) {
+                        if w.is_none() && (both || !down) {
+                            w = Some(s.0);
+                        }
+                        if h.is_none() && (both || down) {
+                            h = Some(s.1);
+                        }
+                    }
+                }
+                at = a.up(y);
+            }
+            c.cq = (w.unwrap_or(view.0), h.unwrap_or(view.1));
+        }
+        c
+    }
+}
+fn px(v: Option<String>) -> Option<f64> {
+    v?.trim().strip_suffix("px")?.parse().ok()
+}
+/// The height of a line of an element, in px.
+fn line(a: &mut dyn Ask, n: Node, em: f64) -> f64 {
+    let v = a.value(n, "line-height").unwrap_or_default();
+    let v = v.trim();
+    if let Some(p) = v.strip_suffix("px").and_then(|t| t.parse::<f64>().ok()) {
+        return p;
+    }
+    if let Some(p) = v.strip_suffix('%').and_then(|t| t.parse::<f64>().ok()) {
+        return p * em / 100.0;
+    }
+    match v.parse::<f64>() {
+        Ok(k) => k * em,
+        _ => em * 1.15,
     }
 }
 /// All of a list (the conditions of one rule) and those of the rules around it.
