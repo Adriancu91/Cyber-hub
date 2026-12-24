@@ -1,1 +1,1 @@
-ocupat · început 2026-12-24 13:04 · sarcina: runda a treisprezecea (numara_pachet --taiat, verifica_noapte, C1/C4) · estimat gata: 15:30
+liber · terminat 2026-12-24 13:47 · următorul pas: aștept centrul (runda a treisprezecea predată: --taiat, verifica_noapte, C4, personaj)
