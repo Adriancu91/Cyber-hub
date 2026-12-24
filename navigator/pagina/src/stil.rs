@@ -108,6 +108,8 @@ pub(crate) struct Styles {
     containing: bool,
     /// Container units of a pseudo-element: its element may be the container.
     cq_itself: bool,
+    /// How far scroll-state containers can still scroll (top, right, bottom, left), from the last layout.
+    pub scrollers: BTreeMap<Node, [f64; 4]>,
     /// The sizes of the content boxes of elements, from the last layout (for container queries).
     pub boxes: BTreeMap<Node, (f64, f64)>,
     /// How many container queries are being answered one inside the other.
@@ -2540,6 +2542,9 @@ impl<P: Pagina> Ask for Asker<'_, P> {
     }
     fn resolve(&mut self, n: Node, text: &str) -> Option<String> {
         self.s.with_variables(self.p, n, text)
+    }
+    fn scrolling(&mut self, n: Node) -> Option<[f64; 4]> {
+        self.s.scrollers.get(&n).copied()
     }
     fn registered(&mut self, n: Node, name: &str) -> Option<(String, Option<String>)> {
         self.s.registration(self.p, n, name).map(|r| (r.syntax.clone(), r.initial.clone()))

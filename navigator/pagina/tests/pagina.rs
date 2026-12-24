@@ -4264,3 +4264,29 @@ fn container_style_registered() {
         assert_eq!(lines(&mut p), ["rgb(0, 128, 0) rgb(0, 128, 0) rgb(0, 128, 0) rgb(0, 0, 0) rgb(0, 128, 0)"]);
     });
 }
+
+#[test]
+fn container_scrollable() {
+    // CSS Conditional 5, 7.5: `scroll-state(scrollable: …)` by how far the container can still scroll, after the layout and
+    // after each scroll; `overflow: hidden` is no scrolling for the user.
+    run(|| {
+        let mut tree = Arbore::new(true);
+        tree.world.url = "https://exemplu.ro/pagina.html".into();
+        tree.world.now_ms = Some(now);
+        (tree.world.styled, tree.world.laid) = (true, true);
+        tree.open(
+            "<style>.s { container-type: scroll-state; overflow: auto; width: 100px; height: 50px } .h { overflow: hidden }
+            .s > div { height: 200px } span { --t: no; --b: no }
+            @container scroll-state(scrollable: top) { span { --t: yes } }
+            @container scroll-state(scrollable: block-end) { span { --b: yes } }</style>
+            <div id=s class=s><div><span id=a></span></div></div><div class='s h'><div><span id=h></span></div></div>
+            <script>
+            const c = (id) => { const s = getComputedStyle(document.getElementById(id)); return s.getPropertyValue('--t') + s.getPropertyValue('--b'); };
+            const before = c('a'); document.getElementById('s').scrollTop = 150;
+            console.log(before, c('a'), c('h'));</script>",
+        );
+        let mut p = Page::new(tree, Limits { max_steps: 100_000_000, ..Limits::default() }).expect("the prelude runs");
+        p.load();
+        assert_eq!(lines(&mut p), ["noyes yesno nono"]);
+    });
+}

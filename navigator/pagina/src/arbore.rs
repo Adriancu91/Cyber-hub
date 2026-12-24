@@ -464,9 +464,10 @@ impl Arbore {
         // (Container queries ask for the sizes of boxes, and their answers can change them: laid out again, a few times at most.)
         if self.styles.contains_queries() {
             for _ in 0..3 {
+                let scrolled = self.styles.scrollers.clone();
                 let sizes = self.container_sizes(&l);
                 let old: BTreeMap<Node, (f64, f64)> = self.styles.boxes.iter().filter(|b| self.owner_document(*b.0) == doc || (doc == 0 && *b.0 == 0)).map(|(k, v)| (*k, *v)).collect();
-                if sizes == old {
+                if sizes == old && scrolled == self.styles.scrollers {
                     break;
                 }
                 let mut boxes = core::mem::take(&mut self.styles.boxes);
@@ -494,7 +495,7 @@ impl Arbore {
     }
     /// The content boxes of the elements that are size containers (CSS Conditional 5, 7.2).
     fn container_sizes(&mut self, l: &Layout) -> BTreeMap<Node, (f64, f64)> {
-        let mut out = BTreeMap::new();
+        let (mut out, mut scrollers) = (BTreeMap::new(), BTreeMap::new());
         let mut s = core::mem::take(&mut self.styles);
         for (n, p) in &l.places {
             // (Only a box that can be contained: no inline box, no SVG element inside an `<svg>`.)
@@ -502,11 +503,33 @@ impl Arbore {
                 continue;
             }
             s.keep(self, *n, self.version);
-            if s.computed(self, *n, "container-type").is_some_and(|t| t.contains("size")) {
+            let kind = s.computed(self, *n, "container-type").unwrap_or_default();
+            if kind.contains("size") {
                 let i = p.inner();
                 out.insert(*n, ((i.w - p.padding[1] - p.padding[3]).max(0.0), (i.h - p.padding[0] - p.padding[2]).max(0.0)));
             }
+            // (How far a scroll-state container can still scroll, to each side: CSS Conditional 5, 7.5.)
+            if kind.contains("scroll-state") {
+                if p.scrolls {
+                    let (x, y) = self.scroll(Some(*n));
+                    let i = p.inner();
+                    let mut left = [y, (p.extent.0 - i.w - x).max(0.0), (p.extent.1 - i.h - y).max(0.0), x];
+                    // (`hidden` scrolls only for scripts: the user cannot.)
+                    let shut = |s: &mut crate::stil::Styles, k: &str| s.computed(self, *n, k).is_some_and(|v| v == "hidden" || v == "clip");
+                    if shut(&mut s, "overflow-x") {
+                        (left[1], left[3]) = (0.0, 0.0);
+                    }
+                    if shut(&mut s, "overflow-y") {
+                        (left[0], left[2]) = (0.0, 0.0);
+                    }
+                    scrollers.insert(*n, left);
+                } else {
+                    scrollers.insert(*n, [0.0; 4]);
+                }
+            }
         }
+        s.scrollers.retain(|k, _| !l.places.contains_key(k));
+        s.scrollers.extend(scrollers);
         s.fresh = false;
         self.styles = s;
         out
@@ -933,6 +956,21 @@ impl Pagina for Arbore {
             let (x, y) = (x.min(most.0 - view.0).max(0.0), y.min(most.1 - view.1).max(0.0));
             if (x, y) != (0.0, 0.0) {
                 self.world.scroll.push((el, (x, y)));
+            }
+            // (A scroll-state container answers its queries by where it is now.)
+            if let Some(e) = el {
+                let mut now = [y, (most.0 - view.0 - x).max(0.0), (most.1 - view.1 - y).max(0.0), x];
+                let mut st = core::mem::take(&mut self.styles);
+                for (k, (i, j)) in [("overflow-x", (1, 3)), ("overflow-y", (0, 2))] {
+                    if st.computed(self, e, k).is_some_and(|v| v == "hidden" || v == "clip") {
+                        (now[i], now[j]) = (0.0, 0.0);
+                    }
+                }
+                self.styles = st;
+                if self.styles.scrollers.get(&e).is_some_and(|w| *w != now) {
+                    self.styles.scrollers.insert(e, now);
+                    self.styles.anew();
+                }
             }
         }
     }

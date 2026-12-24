@@ -24,6 +24,10 @@ pub trait Ask {
     fn size(&mut self, n: Node) -> Option<(f64, f64)>;
     /// A value with its `var()` worked out for an element.
     fn resolve(&mut self, n: Node, text: &str) -> Option<String>;
+    /// How far a scroll container can still scroll: (top, right, bottom, left) in px; `None` = not known (or no box).
+    fn scrolling(&mut self, _n: Node) -> Option<[f64; 4]> {
+        None
+    }
     /// How a custom property is registered for the element's document: (syntax, initial value); `None` = it is not.
     fn registered(&mut self, _n: Node, _name: &str) -> Option<(String, Option<String>)> {
         None
@@ -554,7 +558,38 @@ impl Q {
             }
             Q::Size(f) => f.holds(x, a, c),
             Q::Style(s) => Some(s.holds(x, a, c)),
-            // (Nothing here scrolls, sticks or snaps.)
+            Q::Scroll(name, w) if name == "scrollable" => {
+                let Some(left) = a.scrolling(x) else { return Some(w.as_deref() == Some("none")) };
+                let can = |i: usize| left[i] >= 0.5;
+                let any = (0..4).any(can);
+                let Some(w) = w.as_deref() else { return Some(any) };
+                let mode = a.value(x, "writing-mode").unwrap_or_default();
+                let rtl = a.value(x, "direction").is_some_and(|d| d == "rtl");
+                // (Logical sides as physical ones: 0 top, 1 right, 2 bottom, 3 left.)
+                let (bs, be, is, ie) = match mode.as_str() {
+                    "vertical-rl" | "sideways-rl" | "tb" | "tb-rl" => (1, 3, if rtl { 2 } else { 0 }, if rtl { 0 } else { 2 }),
+                    "vertical-lr" => (3, 1, if rtl { 2 } else { 0 }, if rtl { 0 } else { 2 }),
+                    "sideways-lr" => (3, 1, if rtl { 0 } else { 2 }, if rtl { 2 } else { 0 }),
+                    _ => (0, 2, if rtl { 1 } else { 3 }, if rtl { 3 } else { 1 }),
+                };
+                Some(match w {
+                    "none" => !any,
+                    "top" => can(0),
+                    "right" => can(1),
+                    "bottom" => can(2),
+                    "left" => can(3),
+                    "x" => can(1) || can(3),
+                    "y" => can(0) || can(2),
+                    "block-start" => can(bs),
+                    "block-end" => can(be),
+                    "inline-start" => can(is),
+                    "inline-end" => can(ie),
+                    "block" => can(bs) || can(be),
+                    "inline" => can(is) || can(ie),
+                    _ => false,
+                })
+            }
+            // (Nothing here sticks or snaps, and nothing remembers where it scrolled.)
             Q::Scroll(_, w) => Some(w.as_deref() == Some("none")),
         }
     }
