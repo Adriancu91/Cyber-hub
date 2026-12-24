@@ -1,0 +1,96 @@
+{
+ "brat": "adamw",
+ "samanta": 1,
+ "pasi": 2000,
+ "lot": 16,
+ "lr": 0.001,
+ "fereastra": 128,
+ "vocab": 16384,
+ "ferestre_proba": 997,
+ "final": {
+  "pas": 2000,
+  "pierdere_lot": 5.2895,
+  "nats_pe_simbol": 5.33701,
+  "biti_pe_octet": 1.9787,
+  "rata": 0.000102,
+  "sec": 946.1
+ },
+ "greutati": 7386624,
+ "v_numere": 7386624,
+ "stare_optimizator_octeti_f32": 59092992,
+ "istoric": [
+  {
+   "pas": 0,
+   "nats_pe_simbol": 9.75599,
+   "biti_pe_octet": 3.61705,
+   "sec": 21.0
+  },
+  {
+   "pas": 250,
+   "pierdere_lot": 7.516,
+   "nats_pe_simbol": 6.70704,
+   "biti_pe_octet": 2.48664,
+   "rata": 0.001,
+   "sec": 272.7
+  },
+  {
+   "pas": 500,
+   "pierdere_lot": 6.4844,
+   "nats_pe_simbol": 6.29014,
+   "biti_pe_octet": 2.33208,
+   "rata": 0.001,
+   "sec": 515.8
+  },
+  {
+   "pas": 750,
+   "pierdere_lot": 6.1456,
+   "nats_pe_simbol": 6.06335,
+   "biti_pe_octet": 2.248,
+   "rata": 0.001,
+   "sec": 746.9
+  },
+  {
+   "pas": 1000,
+   "pierdere_lot": 5.9226,
+   "nats_pe_simbol": 5.88402,
+   "biti_pe_octet": 2.18151,
+   "rata": 0.001,
+   "sec": 995.2
+  },
+  {
+   "pas": 1250,
+   "pierdere_lot": 5.7707,
+   "nats_pe_simbol": 5.73944,
+   "biti_pe_octet": 2.1279,
+   "rata": 0.001,
+   "sec": 243.4
+  },
+  {
+   "pas": 1500,
+   "pierdere_lot": 5.6074,
+   "nats_pe_simbol": 5.6477,
+   "biti_pe_octet": 2.09389,
+   "rata": 0.001,
+   "sec": 469.5
+  },
+  {
+   "pas": 1750,
+   "pierdere_lot": 5.4416,
+   "nats_pe_simbol": 5.47525,
+   "biti_pe_octet": 2.02995,
+   "rata": 0.000552,
+   "sec": 716.3
+  },
+  {
+   "pas": 2000,
+   "pierdere_lot": 5.2895,
+   "nats_pe_simbol": 5.33701,
+   "biti_pe_octet": 1.9787,
+   "rata": 0.000102,
+   "sec": 946.1
+  }
+ ],
+ "sec_ultima_bucata": 946.1,
+ "fire": 2,
+ "SIMULARE": "procesor, mașina comună PyTorch (nu oracolul gpu-compute)"
+}
