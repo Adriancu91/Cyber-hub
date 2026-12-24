@@ -24,6 +24,8 @@ p.add_argument("--vocab", type=int, default=4096)
 p.add_argument("--date", default="/home/claude/proba-d-date")
 p.add_argument("--fire", type=int, default=2)
 p.add_argument("--iesire", required=True)
+p.add_argument("--bucata", type=int, default=0, help="(runda a doua) câți pași de pregătire într-o bucată; 0 = tot")
+p.add_argument("--stare", default="", help="(runda a doua) fișierul local cu starea între bucăți (nu intră în hub)")
 a = p.parse_args()
 torch.set_num_threads(a.fire)
 torch.manual_seed(a.samanta)
@@ -91,7 +93,15 @@ istoric, pas_total = [], a.pasi_pre + a.pasi_qa
 pasi_faza1 = pas_total if a.brat == "c" else a.pasi_pre
 gen, treceri = flux_pre(), 0
 suma, n_s = 0.0, 0
-for pas in range(pasi_faza1):
+start = 0
+if a.stare and os.path.exists(a.stare):
+    st = torch.load(a.stare)
+    model.load_state_dict(st["model"]); opt.load_state_dict(st["opt"])
+    start, istoric = st["pas"], st["istoric"]
+    for _ in range(start * a.lot):   # fluxul e hotărât de sămânță: îl derulăm până unde a rămas
+        _, treceri = next(gen)
+stop = min(pasi_faza1, start + a.bucata) if a.bucata else pasi_faza1
+for pas in range(start, stop):
     lr = a.lr * min(1.0, (pas + 1) / 100) * (0.1 + 0.9 * 0.5 * (1 + math.cos(math.pi * pas / pasi_faza1)))
     for g in opt.param_groups:
         g["lr"] = lr
@@ -147,6 +157,13 @@ def memorie(oameni):
 
 
 memorie_dupa_pregatire = memorie(prb[:500])
+if stop < pasi_faza1:   # bucată neterminată: starea local, memoria în hub, și gata
+    torch.save({"model": model.state_dict(), "opt": opt.state_dict(), "pas": stop, "istoric": istoric}, a.stare)
+    json.dump({"brat": a.brat, "samanta": a.samanta, "bucata_pana_la_pas": stop, "din": pasi_faza1,
+               "memorie": memorie_dupa_pregatire, "istoric": istoric, "sec_bucata": round(time.time() - t0, 1)},
+              open(a.iesire.replace(".json", f"-pas{stop}.json"), "w"), indent=1)
+    print(json.dumps({"bucata": stop, "memorie": memorie_dupa_pregatire}), flush=True)
+    sys.exit(0)
 print(json.dumps({"memorie_proba_dupa_pregatire": memorie_dupa_pregatire}), flush=True)
 
 if a.brat in "ab":
