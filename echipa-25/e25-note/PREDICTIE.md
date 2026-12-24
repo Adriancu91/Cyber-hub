@@ -147,3 +147,27 @@ două corecte”): vectorii nu aveau astfel de cazuri; am adăugat cazurile `sin
   (4) numărătoarea copiilor rădăcinii — săritul subarborilor ajunge oricum la capătul schemei exact atunci.
 - **A doua probă** (altă sămânță, 3535, 240 de cazuri, nesalvată): identică toată, fără nicio reparație în plus.
 - Totul e SIMULARE pe procesor (pyarrow scrie fișierele, crate-ul le citește); nimic pe placă.
+
+## Runda R5 (2) (24 dec 2026, 13:45, scrisă ÎNAINTE de orice rulare) — `pdf_text_r4/` (textul „propriu” al lui `pdftext.py`)
+- **Pragul (din nota centrului, nu se schimbă):** pe PDF-urile de probă făcute de program (text simplu, două coloane,
+  diacritice, fonturi cu tabel ToUnicode, pagini goale; plus Type0, Symbol, `/Differences`, `/Form`, imagini în flux,
+  Flate tăiat / stricat, RC4, fluxuri de obiecte, pagini fără arbore) crate-ul dă **același text la octet** ca
+  `citeste_pdf` adevărat, sau aceeași oprire (`PdfNecitit` cu același mesaj / aceeași excepție Python); `cargo test` verde.
+  Limitele declarate dinainte (`Eroare::Nesuportat`): surogate Unicode singure, întregi peste 128 de biți, `bytes()` /
+  `str()` pe valori ciudate din `/Encrypt` și din mesaje, `/W` care nu e listă, `/Differences` ca șir, poziții negative în
+  `/ObjStm` — se numără separat.
+- **Ce cred că iese din prima:** pe probele „curate” ≥ 85 % identice; pe probele stricate la întâmplare (octeți schimbați,
+  jetoane aruncate în conținut) ≥ 70 %. Greșelile probabile: desfacerea Flate pe fluxuri stricate (ce prinde zlib și ce nu),
+  sortarea rândurilor (`round(y, 1)`), citirea numerelor (`float()` / `int()` ale lui Python), ToUnicode cu `bfrange`,
+  ordinea în care Python ține obiectele, căutarea imaginilor `BI … ID … EI`, ce excepții înghite interpretorul.
+- **Rezultatul (scris după rulare):** **600 din 600** identice din prima (deci peste predicția de 85 % / 70 %); niciuna
+  dintre greșelile pe care le credeam probabile nu a apărut pe PDF-uri. Unde am găsit diferențe a fost în probele mai
+  grele, făcute după: (1) desfacerea Flate pe 6.000 de fluxuri stricate: **5.997 din 6.000** la prima rulare — zlib, când
+  codul lungimilor nu are niciun cod, citește fiecare lungime ca 0 (câte un bit) și se oprește abia mai târziu, iar la un
+  cod incomplet se oprește după un bit; reparat → 6.000 / 6.000, apoi 20.000 / 20.000 pe altă sămânță; (2) 3.000 de PDF-uri
+  stricate tare: **2.997 din 3.000** — `/W` ca dicționar (o limită declarată de mine) dă în Python `KeyError`; făcut ca în
+  Python → 3.000 / 3.000. Pragul nu s-a schimbat.
+- **Proba de mutație** (30 de greșeli pe regulile lui Python): la început **22 din 30**; cele 8 scăpate erau ciudățenii
+  pe care vectorii nu le atingeau (jetonul în plus al lui `_privire`, `true` ca întreg, `/R`, cheile repetate, ordinea
+  obiectelor, capetele de rând dinaintea lui `endstream`, transportul la `bfrange`, `XBI`); am întărit **vectorii** cu
+  cazuri țintite → **30 din 30**.

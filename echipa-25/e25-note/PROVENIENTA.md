@@ -83,3 +83,14 @@
 - **Vectorii** `vectori/r4_parquet_*.json`: scriși de `vectori/fa_vectori_parquet.py` (`random.Random(3434)`), din bucăți
   inventate de noi, fișierele .parquet scrise de pyarrow 27.0.0 (biblioteca Apache Arrow, licența Apache-2.0, instalată din
   PyPI doar pentru probă; nu intră în crate). Niciun subiect real; nu sunt date de antrenare și nici examen.
+## Runda R5 (2) (24 dec 2026) — `pdf_text_r4/`
+- **Regulile**: citite din hub, `examene/r4/program/pdftext.py` (commit `975cc3da6`, pdftext 1.7), doar citire; codul
+  Rust e scris de noi după ele (`LEGARE-PDF.md`, `PDF-TEXT-R4.md`). Sintaxa PDF după standardul public ISO 32000-1
+  (PDF 1.7); Flate după RFC 1950 și RFC 1951, cu regulile de margine măsurate la `zlib` din Python 3.12; MD5 după RFC 1321
+  (constantele verificate prin probele RC4, care cer MD5 exact ca `hashlib`); RC4 după descrierea publică.
+- **Tabelele** (`pdf_text_r4/src/tabele.rs`): scrise de `unelte/gen_pdf_tabele.py` din `pdftext.py` (`_GLIFE`, `_CIFRE`,
+  `_SYMBOL`, `_PAD`) și din Python 3.12 (cp1252 cu înlocuire, `str.isspace`), nu din memorie.
+- **Vectorii** `vectori/pdf_r4_*.tsv` (`fa_vectori_pdf.py`, `random.Random(3636)`) și `vectori/zlib_r4.tsv`
+  (`fa_vectori_zlib.py`, 3838): PDF-uri și fluxuri scrise de programele noastre, cu cuvinte inventate; verdictele le dă
+  `citeste_pdf` / `zlib` adevărat. Niciun subiect real; nu sunt date de antrenare și nici examen.
+- `unelte/capteaza_pdf_teste.py`: rulează testele lui `test_r4.py` neschimbate, doar ca să vadă PDF-urile lor (de probă).
