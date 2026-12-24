@@ -6,5 +6,8 @@ Contorul îl vede doar Adrian (pagina „Usage”); centrul trece aici fiecare c
 |---|---|---|---|---|
 | 24 dec 07:13 | 35 % | — | — | (prima citire din tabel; săptămâna a început luni 21 dec 20:00) |
 | 24 dec 18:37 | 56 % | 33 % | +21 % în 11,4 h = **1,8 % pe oră** | centrul pe Fable (treziri la 30 min), 12 sesiuni Echipa 25 din oră în oră, sesiunile de bază, Laboratorul; cititorii doar din 17:40 (2 deodată) |
+| 24 dec 20:58 | 70 % | 38 % | +14 % în 2,35 h = **~6 % pe oră** | cititorii (2 → 4 din 18:35 → 6 din 18:52, cu două opriri de ~25 min; ~34 M de jetoane între 18:29 și 20:28), centrul pe Fable cu multe ture, Echipa 25 și sesiunile de bază ca înainte, plus lucrul lui Adrian în proiectul lui de idei (cât, nu știm) |
+
+**Socoteala de la 21:00 (estimare, nu măsurătoare):** rămân 30 % pentru 8 ore până la resetarea de la ~05:00, adică cel mult ~3,7 % pe oră. Fără cititori mergem cu ~2 % pe oră; 6 cititori ar adăuga ~3–4 % pe oră → planul s-ar termina pe la 02:00–03:00. De aceea cititorii coboară la 3 (~1,5–2 % pe oră).
 
 De adăugat la fiecare citire: câți cititori au mers și jetoanele lor (din `laborator-tuf/biblioteca/citire.md`), ca să aflăm cât costă un cititor în procente.

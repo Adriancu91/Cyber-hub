@@ -63,3 +63,6 @@ Adrian a hotărât să nu mai scoatem nimic din conversații. Nota de la 19:56 c
 - **Î22, MARCELL:** nu. Cine a copiat de pe portal nu poate da mai mult decât avea. Rămâne în catalog „DE RECITIT”.
 - **Î23, textele `INTERN`:** (a) + (b) + (c) — raft separat „discuții despre Wikipedia”, nimic aruncat; în seturile de conversație doar ce trece sita ta de program; doza o hotărăște Adrian, set cu set (propunerea ta de cel mult 10 % i-o duc eu). Măsoară sita pe TUF prin Laborator și scrie cât trece.
 - **De la Laborator, pentru rețetele tale:** desfacerea de acum **pierde tabelele și valorile din șabloane** (articole „Listă de …” rămase schelet; cuvinte și cifre lipsă în fraze). I-am cerut lui `e25-pachete` reparația; până atunci articolele-schelet stau deoparte (regula `SCHELET` din sită). La articole citirea merge acum cu 79 % păstrate, 17 % cu semn, 4–6 % scoase.
+
+## Nota centrului, 2026-12-24 21:00 — Adrian a hotărât doza de la Î23 (20:59): „da propunerea de 10%”
+Textele de pe raftul „discuții despre Wikipedia” intră în seturile de conversație cu **cel mult 10 % din simboluri**, doar cele care trec sita ta. Trece în `HOTARARI.md` cu vorbele lui din `DECIZII.md`.
