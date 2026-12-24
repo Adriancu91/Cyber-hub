@@ -1,1 +1,1 @@
-liber · terminat 2026-12-24 19:05 (sesiunea 499) · următorul pas: verdictele probelor (a) `be9219b` și (b) `--scara-513 8192` (după legarea în OS); garda scării la Kronos; M-1 / M-2, VITEZA nr. 5 / 4, K2, K5: legarea / proba în OS
+ocupat · început 2026-12-24 21:07 · sarcina: verdictul M-1 (cand-834a, nota centrului 20:53) + cele 61,5 ms · estimat gata: 22:30
