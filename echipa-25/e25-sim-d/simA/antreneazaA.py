@@ -24,6 +24,8 @@ p.add_argument("--date", default="/home/claude/simA-date")
 p.add_argument("--fire", type=int, default=2)
 p.add_argument("--evaluari", type=int, default=250)
 p.add_argument("--iesire", required=True)
+p.add_argument("--bucata", type=int, default=0, help="câți pași într-o bucată; 0 = tot")
+p.add_argument("--stare", default="", help="starea între bucăți (local, nu în hub)")
 p.add_argument("--salveaza", default="", help="(pentru SIM-S) greutățile finale, local, nu în hub")
 a = p.parse_args()
 torch.set_num_threads(a.fire)
@@ -68,9 +70,17 @@ def nota():
     return {"nats_pe_simbol": round(tot / n, 5), "biti_pe_octet": round(tot / math.log(2) / oct_p, 5)}
 
 
-istoric = [{"pas": 0, **nota(), "sec": round(time.time() - t0, 1)}]
+start = 0
+if a.stare and os.path.exists(a.stare):
+    st = torch.load(a.stare, weights_only=False)
+    model.load_state_dict(st["model"]); opt.load_state_dict(st["opt"])
+    gen.bit_generator.state = st["rng_np"]
+    start, istoric = st["pas"], st["istoric"]
+else:
+    istoric = [{"pas": 0, **nota(), "sec": round(time.time() - t0, 1)}]
+stop = min(a.pasi, start + a.bucata) if a.bucata else a.pasi
 suma = n_s = 0
-for pas in range(a.pasi):
+for pas in range(start, stop):
     for g in opt.param_groups:
         g["lr"] = rata(pas)
     s = gen.integers(0, N - FER - 1, size=a.lot)
@@ -90,14 +100,21 @@ for pas in range(a.pasi):
         print(json.dumps(istoric[-1]), flush=True)
         suma = n_s = 0
 
+if stop < a.pasi:   # bucată neterminată: starea local, un fișier mic în hub, și gata
+    torch.save({"model": model.state_dict(), "opt": opt.state_dict(), "rng_np": gen.bit_generator.state,
+                "pas": stop, "istoric": istoric}, a.stare)
+    json.dump({"brat": a.brat, "samanta": a.samanta, "bucata_pana_la_pas": stop, "istoric": istoric,
+               "sec_bucata": round(time.time() - t0, 1)}, open(a.iesire.replace(".json", f"-pas{stop}.json"), "w"), indent=1)
+    print("bucata", stop, flush=True)
+    sys.exit(0)
 if a.salveaza:
     torch.save(model.state_dict(), a.salveaza)
 n_par = sum(q.numel() for q in model.parameters())
 v_nr = n_par if a.brat == "adamw" else opt.numere_v()
 rez = {"brat": a.brat, "samanta": a.samanta, "pasi": a.pasi, "lot": a.lot, "lr": a.lr, "fereastra": FER, "vocab": V,
        "ferestre_proba": NPROBA, "final": istoric[-1], "greutati": n_par, "v_numere": v_nr,
-       "stare_optimizator_octeti_f32": 4 * (n_par + v_nr), "istoric": istoric, "sec_total": round(time.time() - t0, 1),
+       "stare_optimizator_octeti_f32": 4 * (n_par + v_nr), "istoric": istoric, "sec_ultima_bucata": round(time.time() - t0, 1),
        "fire": a.fire, "SIMULARE": "procesor, mașina comună PyTorch (nu oracolul gpu-compute)"}
 os.makedirs(os.path.dirname(os.path.abspath(a.iesire)), exist_ok=True)
 json.dump(rez, open(a.iesire, "w"), indent=1, ensure_ascii=False)
-print(json.dumps({k: rez[k] for k in ("brat", "samanta", "final", "v_numere", "sec_total")}), flush=True)
+print(json.dumps({k: rez[k] for k in ("brat", "samanta", "final", "v_numere", "sec_ultima_bucata")}), flush=True)
