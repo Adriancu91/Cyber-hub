@@ -176,3 +176,21 @@ Nu apar erori sau avertismente. Jurnalul nu arata inca pasii parcursi, viteza sa
 
 **Abateri:** nicio eroare si niciun avertisment. Testul 5/6 nu s-a terminat inca.
 
+2026-12-24 03:23 tura 156
+**Acum ruleaza** lista automata, pasul 5 din 6: un test pe placa video de 170.000 de pasi, lot 6, punct de control la fiecare 4.000 de pasi. Calculatorul e pornit de circa 5 ore si 39 de minute.
+
+**Cifre:** jurnalul nu arata inca pasul atins, viteza, pierderile sau temperatura. Memoria e in regula: aproximativ 7,2 GiB folositi si 120 GiB liberi.
+
+**Jurnal:** apar doar mesaje obisnuite de la placa video, acelasi ciclu repetat cam la fiecare 20 ms. Nota despre „sonerie fara recitire” e informativa, nu e o eroare.
+
+**Abateri:** nicio eroare si niciun avertisment. Reteaua merge, la 100 Mb/s. Nu e nicio lucrare in coada, iar testul curent nu s-a terminat inca.
+
+2026-12-24 03:25 tura 1
+**Ce ruleaza:** lista automata e in lucru, la ultimul pas (6 din 6, antrenare punct-513). Calculatorul e pornit de aproximativ 5 ore si 41 de minute.
+
+**Testul placii video (nr. 2):** toti cei 17 pasi au trecut (3.511.101 scrieri). Rapoartele au fost trimise cu succes in hub.
+
+**Abateri:** sistemul a blocat 11 scrieri cerute in afara zonei permise, toate la pasul i8e-golden. Firul 28 a fost oprit fortat (cod -9).
+
+**Cifre:** memoria folosita e de aproximativ 7 GiB, iar cea libera de aproximativ 120 GiB. Reteaua merge la 100 Mb/s. Pentru antrenare nu apar inca pasi, viteza, pierderi sau temperatura.
+
