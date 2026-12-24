@@ -1,1 +1,1 @@
-ocupat · început 2026-12-24 11:15 · sarcina: pasul 2, SIM-E (B0-s1 rulează în sesiunea asta) · estimat gata: 14:00
+ocupat · început 2026-12-24 13:15 (reînnoit; sesiunea a pornit la 08:30) · sarcina: pasul 2, SIM-E (B0-s2, apoi PLD-s1, rulează în sesiunea asta) · estimat gata: 17:30
