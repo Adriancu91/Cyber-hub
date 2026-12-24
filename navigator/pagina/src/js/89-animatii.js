@@ -983,7 +983,7 @@ const Eff = (o) => { const s = S(o); if (!s.effect) throw new TypeError('Illegal
 idl(AnimationEffect);
 
 const SIDES = ['top', 'right', 'bottom', 'left'], LONG = { margin: SIDES.map((x) => `margin-${x}`), padding: SIDES.map((x) => `padding-${x}`), inset: SIDES, 'border-width': SIDES.map((x) => `border-${x}-width`), 'border-color': SIDES.map((x) => `border-${x}-color`) };
-const NOT_ANIMATED = /^(?:animation|transition|(?:will-change|contain|direction|text-combine-upright|text-orientation|unicode-bidi|writing-mode)$)/, MORE_NAMES = new Set(['border-image-width', 'stroke', 'stroke-width', 'stroke-dashoffset', 'fill', 'fill-opacity', 'backdrop-filter', 'translate', 'scale', 'rotate', 'offset-distance', 'offset-path', 'perspective', 'text-decoration-color', 'caret-color', 'outline-color', 'outline-width', 'outline-offset', 'text-shadow', 'background-position-x', 'background-position-y',
+const NOT_ANIMATED = /^(?:animation|transition|(?:will-change|contain|container|container-name|container-type|direction|text-combine-upright|text-orientation|unicode-bidi|writing-mode)$)/, MORE_NAMES = new Set(['border-image-width', 'stroke', 'stroke-width', 'stroke-dashoffset', 'fill', 'fill-opacity', 'backdrop-filter', 'translate', 'scale', 'rotate', 'offset-distance', 'offset-path', 'perspective', 'text-decoration-color', 'caret-color', 'outline-color', 'outline-width', 'outline-offset', 'text-shadow', 'background-position-x', 'background-position-y',
   ...['top', 'right', 'bottom', 'left'].flatMap((x) => [`border-${x}-color`, `border-${x}-width`, `border-${x}-style`]), 'border-top-left-radius', 'border-top-right-radius', 'border-bottom-left-radius', 'border-bottom-right-radius']);
 /** The CSS name of a member of a keyframe; null = it names no property that can be animated. */
 function animatedName(k) {
@@ -1162,6 +1162,8 @@ function computedOne(el, prop, v, base) {
   if (prop.startsWith('--')) return described(prop) === null ? v : computedOwn(el, prop, v);
   // (An address is computed whole, against the document: keyframes of a script have no sheet of their own.)
   if (/\burl\(/i.test(v)) return v.replace(/\burl\(\s*(?:"([^"\n]*)"|'([^'\n]*)'|([^"'()\s]+))\s*\)/gi, (all, x, y, z) => { const u = x ?? y ?? z; if (u === '' || u[0] === '#') return all; const full = /^[a-z][a-z\d+.-]*:/i.test(u) ? u : docResolve(u, docState(el)); return full ? `url("${full}")` : all; });
+  // (Container units by the containers around the element now: CSS Conditional 5, 7.6.)
+  if (/\dcq(?:[whib]|min|max)\b/i.test(v)) { const t = hInPx(el.id, v, !/^transform/.test(prop)); if (t !== null) v = t; }
   if (!/\d(?:r?em|r?ex|r?ch|r?lh|v[wh]|vmin|vmax)\b/i.test(v)) return /\bcalc\(/i.test(v) ? worked(v) : v;
   const size = (x) => parseFloat(x === null ? '16' : styleOf(x, 'font-size')) || 16;
   // (The font size itself is measured with that of the parent.)

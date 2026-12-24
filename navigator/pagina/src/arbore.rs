@@ -540,7 +540,10 @@ impl Arbore {
             }
             s.keep(self, *n, self.version);
             let kind = s.computed(self, *n, "container-type").unwrap_or_default();
-            if kind.contains("size") {
+            // (Size containment has no effect on the boxes of tables and their parts, nor on ruby: CSS Containment 2, 3.1.)
+            let shown = s.computed(self, *n, "display").unwrap_or_default();
+            let eligible = !(shown.contains("table") || shown.starts_with("ruby"));
+            if kind.contains("size") && eligible {
                 let i = p.inner();
                 out.insert(*n, ((i.w - p.padding[1] - p.padding[3]).max(0.0), (i.h - p.padding[0] - p.padding[2]).max(0.0)));
             }
@@ -1050,6 +1053,19 @@ impl Pagina for Arbore {
                 }
             }
         }
+    }
+    fn in_px(&mut self, el: Node, value: &str, angles: bool) -> Option<String> {
+        if !self.world.styled {
+            return None;
+        }
+        self.styles.want_containers();
+        self.size_up(el);
+        let mut s = core::mem::take(&mut self.styles);
+        s.keep(self, el, self.version);
+        let v = s.in_px(self, el, value, angles);
+        s.fresh = false;
+        self.styles = s;
+        v
     }
     fn container_matches(&mut self, el: Node, query: &str) -> Option<bool> {
         if !self.world.styled {

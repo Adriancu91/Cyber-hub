@@ -4376,3 +4376,28 @@ fn match_container() {
         assert_eq!(lines(&mut p), ["(width > 100px), (width < 50px) true false false SyntaxError"]);
     });
 }
+
+#[test]
+fn container_units_elsewhere() {
+    // CSS Conditional 5, 7.6: container units in animations (by the containers now), in `@media` (as the small viewport)
+    // and in SVG lengths; `container-type` is not animated.
+    run(|| {
+        let mut tree = Arbore::new(true);
+        tree.world.url = "https://exemplu.ro/pagina.html".into();
+        tree.world.now_ms = Some(now);
+        (tree.world.styled, tree.world.laid) = (true, true);
+        tree.open(
+            "<style>#c { container-type: size; width: 200px; height: 100px } #a { position: relative }</style>
+            <div id=c><div id=a></div><svg><rect id=r width='10cqw' height='10cqh'/></svg></div>
+            <script>
+            const a = document.getElementById('a'), r = document.getElementById('r');
+            const x = a.animate({ top: ['20cqw', '40cqw'], containerType: ['normal', 'normal'] }, 1000); x.pause(); x.currentTime = 500;
+            const out = [getComputedStyle(a).top, matchMedia('(width: 100cqw)').matches, r.width.baseVal.value, r.height.baseVal.value, getComputedStyle(document.getElementById('c')).containerType];
+            document.getElementById('c').style.width = '300px'; out.push(getComputedStyle(a).top);
+            console.log(out.join(' '));</script>",
+        );
+        let mut p = Page::new(tree, Limits { max_steps: 100_000_000, ..Limits::default() }).expect("the prelude runs");
+        p.load();
+        assert_eq!(lines(&mut p), ["60px true 20 10 size 90px"]);
+    });
+}

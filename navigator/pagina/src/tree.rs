@@ -835,6 +835,12 @@ pub trait Pagina {
     fn container_matches(&mut self, _el: Node, _query: &str) -> Option<bool> {
         None
     }
+    /// A value with its container units (`cqw` …, CSS Conditional 5, 7.6) worked out in px for `el` (also the letters of
+    /// the root and the lines); `angles` = angles in `deg` too. For the values that animations reach. `None` = not known
+    /// (model: `Arbore::in_px`, with `Styles::in_px`).
+    fn in_px(&mut self, _el: Node, _value: &str, _angles: bool) -> Option<String> {
+        None
+    }
     /// Something a script changed has to be drawn.
     fn redraw(&mut self) {}
 
