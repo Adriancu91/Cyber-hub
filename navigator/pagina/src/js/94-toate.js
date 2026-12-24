@@ -236,6 +236,8 @@ describedOf = (k, el = undefined) => {
 computedOwn = (el, k, said) => {
   const r = describedOf(k, el);
   if (r === undefined) return said;
+  // ("": the page engine says that it is the guaranteed-invalid value.)
+  if (said === '') return '';
   let v = said === null || said === undefined || asciiTrim(said) === '' ? null : asciiTrim(said);
   if (v !== null && r.kinds !== null) v = ofKind(r.kinds, v);
   if (v === null) return r.kinds === null ? r.start ?? '' : r.start === undefined ? '' : ownComputed(r.kinds, r.start, el, true);
@@ -249,19 +251,19 @@ computedOwn = (el, k, said) => {
 oDefine(CSS, 'registerProperty', { value: function registerProperty(definition) {
   if (arguments.length < 1) few(1, arguments.length);
   const d = dict(definition);
-  if (d.name === undefined || d.inherits === undefined) throw new TypeError('name and inherits are required');
+  if (d.name === undefined) throw new TypeError('A name is required');
   const name = str(d.name), syntax = d.syntax === undefined ? '*' : str(d.syntax), own = (S(document).described ??= new Map());
   if (!/^--./.test(name)) fail('SyntaxError', `'${name}' is not the name of a custom property`);
   if (own.has(name)) fail('InvalidModificationError', `'${name}' is described already`);
   const kinds = kindsIn(syntax);
   if (kinds === undefined) fail('SyntaxError', `'${syntax}' is not a syntax`);
   let start = d.initialValue === undefined ? undefined : asciiTrim(str(d.initialValue));
-  if (start === undefined && kinds !== null) fail('SyntaxError', 'An initial value is needed');
   if (start !== undefined && kinds !== null) { const v = /\bvar\(|\d(?:r?em|r?ex|r?ch|r?lh|cq\w+)\b/i.test(start) ? null : ofKind(kinds, start); if (v === null) fail('SyntaxError', `'${start}' is not of this kind`); start = v; }
-  own.set(name, { kinds, start, inherits: !!d.inherits });
+  const inherits = d.inherits === undefined ? true : !!d.inherits;
+  own.set(name, { kinds, start, inherits });
   // (The page engine puts the initial value in other values as it is computed.)
   const top = document.documentElement, worked = start !== undefined && kinds !== null && top !== null ? ownComputed(kinds, start, S(top), true) : start;
-  hRegisterProperty(S(document).id, name, syntax, !!d.inherits, worked ?? null);
+  hRegisterProperty(S(document).id, name, syntax, inherits, worked ?? null);
 }, writable: true, enumerable: true, configurable: true });
 
 // ---- how many arguments a function says it needs (Web IDL 3.7.7): those that can be left out do not count

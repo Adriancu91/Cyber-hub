@@ -364,6 +364,8 @@ function ruleText(s, whole = false) {
   if (s.type === 3) return `@import url(${cssString(s.url)})${s.layer === null ? '' : s.layer === '' ? ' layer' : ` layer(${s.layer})`}${s.supports === null ? '' : ` supports(${s.supports})`}${s.mediaText ? ` ${s.mediaText}` : ''};`;
   if (s.type === 10) return `@namespace ${s.prefix ? `${CSS.escape(s.prefix)} ` : ''}url(${cssString(s.uri)});`;
   if (s.vt) return viewRuleText(s.vt);
+  // (`@property`: its three descriptors in the order of the standard, the ones left out as they count.)
+  if (s.self instanceof CSSPropertyRule) { const m = styleMap(s.decl), v = m.get('initial-value')?.[0]; return `${s.head} { syntax: ${cssString(propertySyntax(m))}; inherits: ${propertyInherits(m)}; ${v === undefined ? '' : `initial-value: ${v}; `}}`; }
   if (s.decl) { const d = [styleText(s.decl), ...inner()].filter(Boolean).join(' '); return `${s.head} { ${d}${d ? ' ' : ''}}`; }
   if (s.self instanceof CSSGroupingRule || s.type === 7) return `${s.head}${s.type === 7 ? ' { ' : ' {'}\n${inner().map((x) => `  ${x}\n`).join('')}}`;
   return s.raw === null ? `${s.head};` : `${s.head} { ${s.raw} }`;

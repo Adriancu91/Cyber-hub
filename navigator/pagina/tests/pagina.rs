@@ -4148,3 +4148,29 @@ fn registered_computed() {
         assert_eq!(lines(&mut p), ["150px | 6 | scale(3) | 13vw | 96px | 102.4px"]);
     });
 }
+
+#[test]
+fn registered_invalid() {
+    // CSS Properties and Values API 1, 2.4 and 4: a `var()` that does not work in a registered property is `unset` (with `*`, the
+    // guaranteed-invalid value); `inherits` and `initialValue` may be left out; a colour that is no colour is `unset`.
+    run(|| {
+        let mut tree = Arbore::new(true);
+        tree.world.url = "https://exemplu.ro/pagina.html".into();
+        tree.world.now_ms = Some(now);
+        (tree.world.styled, tree.world.laid) = (true, true);
+        tree.open(
+            "<style>#o { color: rgb(1, 1, 1); --l: 42px; --a: 42px } #i { --l: var(--nu); --a: var(--nu); --c: url(x); color: var(--c); --n: red; width: var(--n, 10px) }
+            @property --x { syntax: '<length>'; inherits: false; initial-value: 0px }</style>
+            <div id=o><div id=i></div></div>
+            <script>
+            CSS.registerProperty({ name: '--l', syntax: '<length>' });
+            CSS.registerProperty({ name: '--a', syntax: '*', initialValue: '0px' });
+            CSS.registerProperty({ name: '--n', syntax: '<length>', inherits: false });
+            const c = getComputedStyle(document.getElementById('i'));
+            console.log(JSON.stringify(['--l', '--a', 'color', 'width'].map((k) => c.getPropertyValue(k))), document.styleSheets[0].cssRules[2].cssText);</script>",
+        );
+        let mut p = Page::new(tree, Limits { max_steps: 100_000_000, ..Limits::default() }).expect("the prelude runs");
+        p.load();
+        assert_eq!(lines(&mut p), ["[\"42px\",\"\",\"rgb(1, 1, 1)\",\"10px\"] @property --x { syntax: \"<length>\"; inherits: false; initial-value: 0px; }"]);
+    });
+}

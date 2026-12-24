@@ -1643,10 +1643,14 @@ impl Styles {
                         self.resolving.pop();
                         match r {
                             Some(v) => Some(v),
+                            // (Registered with a syntax, it is `unset`: CSS Properties and Values API 1, 2.4.)
+                            None if reg.as_ref().is_some_and(|r| syntax_parts(&r.syntax).is_some_and(|l| !l.is_empty())) => Some("unset".into()),
                             None => return Some(INVALID.into()),
                         }
                     }
-                    Some(v) => Some(self.with_variables(p, x, &v).unwrap_or_else(|| "unset".into())),
+                    // (What is left must be of the property, else the declaration is invalid at computed-value time: CSS Variables 1,
+                    // 3.1. Here only what plainly is no colour is told apart.)
+                    Some(v) => Some(self.with_variables(p, x, &v).filter(|v| !(asked == "color" || asked.ends_with("-color")) || !plainly_no_color(v)).unwrap_or_else(|| "unset".into())),
                     None => None,
                 };
                 let full = match full.as_deref().and_then(|v| v.strip_prefix('\u{1}')) {
@@ -2348,4 +2352,11 @@ fn registered_rule(name: &str, body: &str) -> Option<Rc<Registered>> {
         }
     }
     Some(Rc::new(Registered { name: name.to_string(), syntax, inherits, initial }))
+}
+
+/// A value that cannot be a colour: a number, a length, a string, an address.
+fn plainly_no_color(v: &str) -> bool {
+    let v = v.trim();
+    let l = v.to_ascii_lowercase();
+    v.starts_with(|c: char| c.is_ascii_digit() || matches!(c, '"' | '\'' | '.' | '+')) || l.starts_with("url(") || l.starts_with("src(") || l.contains("gradient(")
 }
