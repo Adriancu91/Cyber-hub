@@ -20,6 +20,17 @@ struct Rule {
     decls: Rc<Vec<Decl>>,
     /// Of `@starting-style`.
     starting: bool,
+    /// An `@property` rule (it matches no element).
+    registered: Option<Rc<Registered>>,
+}
+/// A custom property described by `@property` or by `CSS.registerProperty` (CSS Properties and Values API 1, 3 and 4).
+#[derive(Debug)]
+pub(crate) struct Registered {
+    pub name: String,
+    /// As written, without quotes; "*" = any value.
+    pub syntax: String,
+    pub inherits: bool,
+    pub initial: Option<String>,
 }
 /// What a selector speaks of, when it crosses the edge of a shadow tree (CSS Scoping 3.2, CSS Shadow Parts 3).
 #[derive(PartialEq)]
@@ -86,6 +97,10 @@ pub(crate) struct Styles {
     pub transitions: BTreeMap<Node, (Vec<(String, Vec<String>, bool, bool)>, String)>,
     /// `style` attributes already cut into their declarations, by their text (the same text is asked for again and again).
     inline: BTreeMap<String, Rc<Vec<Decl>>>,
+    /// `CSS.registerProperty`, for each document: they win over `@property`.
+    pub scripted: BTreeMap<(Node, String), Rc<Registered>>,
+    /// Some sheet has had `@property` (or a script has registered): only then are registrations looked for.
+    registering: bool,
 }
 
 /// Cuts at `at` outside quotes, brackets and comments; with `blocks`, `{…}` counts as a bracket.
@@ -849,6 +864,12 @@ fn rules_in(t: &str, above: &str, starting: bool, out: &mut Vec<Rule>, depth: u3
                 t.push('}');
                 rules_in(&t, "", starting || start, out, depth + 1, view, spaces);
             }
+        } else if let Some(name) = head.strip_prefix("@property") {
+            if let (Some(r), Ok(l)) = (registered_rule(name, body), selectors::read(":not(*)", spaces, false, false)) {
+                for on in l.each() {
+                    out.push(Rule { weight: on.weight(), on, place: Place::Here, pseudo: "\u{1}".into(), decls: Rc::default(), starting, registered: Some(r.clone()) });
+                }
+            }
         } else if !head.starts_with('@') {
             let full;
             let head = if above.is_empty() {
@@ -876,7 +897,7 @@ fn rules_in(t: &str, above: &str, starting: bool, out: &mut Vec<Rule>, depth: u3
                     if own.iter().any(|t| !t.after.is_empty()) {
                         pseudo.push_str(":only-child");
                     }
-                    out.push(Rule { weight: on.weight(), on, place, pseudo, decls: decls.clone(), starting });
+                    out.push(Rule { weight: on.weight(), on, place, pseudo, decls: decls.clone(), starting, registered: None });
                 }
             }
             if !more.is_empty() {
@@ -930,6 +951,7 @@ impl Styles {
             return x.1.clone();
         }
         let mut out = Vec::new();
+        self.registering |= t.contains("@property");
         rules(&without_comments(t), &mut out, view);
         self.lively |= [":hover", ":focus", ":active", ":target"].iter().any(|w| t.contains(w));
         let out = Rc::new(out);
@@ -938,6 +960,38 @@ impl Styles {
         }
         self.parsed.push((t.to_string(), out.clone()));
         out
+    }
+
+    /// Has anything been registered (a quick answer for the pages that have nothing)?
+    pub fn registers(&self) -> bool {
+        self.registering
+    }
+    /// `CSS.registerProperty` in the document `doc`.
+    pub fn register(&mut self, doc: Node, r: Registered) {
+        self.registering = true;
+        self.scripted.insert((doc, r.name.clone()), Rc::new(r));
+    }
+    /// How a custom property is registered in the document of `x` (CSS Properties and Values API 1, 2.1): by a script, else
+    /// by the last `@property` for it in the sheets of the document and of its shadow trees.
+    pub fn registration<P: Pagina>(&mut self, p: &P, x: Node, name: &str) -> Option<Rc<Registered>> {
+        if !self.registering || !name.starts_with("--") {
+            return None;
+        }
+        let doc = if p.kind(x) == Some(NodeKind::Document) { x } else { p.owner_document(x) };
+        if let Some(r) = self.scripted.get(&(doc, name.to_string())) {
+            return Some(r.clone());
+        }
+        let mut trees = alloc::vec![doc];
+        trees.extend(self.roots.keys().copied().filter(|r| p.owner_document(*r) == doc));
+        let mut best = None;
+        for root in trees {
+            for s in self.sheets(p, root).iter() {
+                for r in s.iter().filter_map(|r| r.registered.as_ref()).filter(|r| r.name == name) {
+                    best = Some(r.clone());
+                }
+            }
+        }
+        best
     }
 
     /// The sheets of the tree with this root, in order.
@@ -1532,6 +1586,14 @@ impl Styles {
         self.look(p, el, property, true).map(|v| if v == INVALID { String::new() } else { v })
     }
     fn look<P: Pagina>(&mut self, p: &P, el: Node, property: &str, base: bool) -> Option<String> {
+        let reg = self.registration(p, el, property);
+        // (A registered custom property starts with its initial value, else with nothing: the guaranteed-invalid value.)
+        let init = |p: &P, x: Node| -> Option<String> {
+            match &reg {
+                Some(r) => r.initial.clone(),
+                None => initial(p, x, property),
+            }
+        };
         let mut at = Some(el);
         let mut asked = property.to_string();
         let mut above = false;
@@ -1565,7 +1627,7 @@ impl Styles {
                     best = Some((w, &d.1));
                 }
             }
-            let inherits = INHERITED.contains(&asked.as_str()) || asked.starts_with("--");
+            let inherits = INHERITED.contains(&asked.as_str()) || (asked.starts_with("--") && reg.as_ref().is_none_or(|r| r.inherits));
             // (`revert-layer`, also when the variables leave it: what is said under it counts. The layers are not told
             // apart here, so "under" is what is weaker.)
             let full = loop {
@@ -1629,10 +1691,16 @@ impl Styles {
             };
             // (`sibling-index()` and `sibling-count()` are numbers in the computed value, of the element that says them: CSS Values 5.)
             let counted = full.as_deref().or(best.map(|b| b.1)).and_then(|v| tree_counted(p, x, v));
-            match counted.as_deref().or(full.as_deref()).or(best.map(|b| b.1)) {
-                Some("initial") => return initial(p, x, property),
+            let said = counted.as_deref().or(full.as_deref()).or(best.map(|b| b.1));
+            // (A value that is not of the registered kind is invalid at computed-value time: as `unset`.)
+            let said = match (&reg, said) {
+                (Some(r), Some(v)) if !is_wide(v) && !fits(&r.syntax, v, false) => Some("unset"),
+                _ => said,
+            };
+            match said {
+                Some("initial") => return init(p, x),
                 // (No sheet of the browser is known here: going back to it is going back to nothing said.)
-                Some("unset" | "revert" | "revert-layer") if !inherits => return initial(p, x, property),
+                Some("unset" | "revert" | "revert-layer") if !inherits => return init(p, x),
                 Some("revert" | "revert-layer") => {}
                 Some(v) if v.eq_ignore_ascii_case("inherit") || (asked == "color" && v.eq_ignore_ascii_case("currentcolor")) || (inherits && v.eq_ignore_ascii_case("unset")) => {}
                 Some(v) if self.said && v.eq_ignore_ascii_case("currentcolor") => return Some("currentcolor".into()),
@@ -1681,15 +1749,15 @@ impl Styles {
                     return Some(value(property, &v));
                 }
                 None if inherits => {}
-                None if above => return initial(p, x, property),
+                None if above => return init(p, x),
                 // (The sheet of the browser names the element of a transition "root": CSS View Transitions 2, as in Chromium.)
                 None if property == "view-transition-name" && self.transitions.contains_key(&el) => return Some("root".into()),
-                None => return initial(p, el, property),
+                None => return init(p, el),
             }
             at = self.up(p, x);
             above = true;
         }
-        initial(p, el, property)
+        init(p, el)
     }
 }
 
@@ -2080,4 +2148,204 @@ pub(crate) fn axis_computed(v: &str) -> Option<String> {
         }
     }
     Some(out.join(", "))
+}
+
+// ---- registered custom properties (CSS Properties and Values API 1)
+
+/// `initial`, `inherit`, `unset`, `revert`, `revert-layer`.
+fn is_wide(v: &str) -> bool {
+    matches!(v.trim().to_ascii_lowercase().as_str(), "initial" | "inherit" | "unset" | "revert" | "revert-layer")
+}
+const SYNTAX_TYPES: &[&str] = &["length", "number", "percentage", "length-percentage", "color", "image", "url", "integer", "angle", "time", "resolution", "transform-function", "transform-list", "custom-ident", "string"];
+fn is_ident(w: &str) -> bool {
+    let b = w.as_bytes();
+    let start = |c: u8| c.is_ascii_alphabetic() || c == b'_' || c >= 0x80;
+    let first = match b {
+        [b'-', b'-', ..] => 2,
+        [b'-', c, ..] if start(*c) => 1,
+        [c, ..] if start(*c) => 0,
+        _ => return false,
+    };
+    b.len() > first.max(1) - 1 && b[first..].iter().all(|c| c.is_ascii_alphanumeric() || matches!(c, b'_' | b'-') || *c >= 0x80) && !(first == 2 && b.len() == 2)
+}
+/// The components of a syntax (`<length> | auto | <color>#`): (a type or a word, its multiplier); `None` = not a syntax,
+/// `Some(empty)` = `*`.
+fn syntax_parts(s: &str) -> Option<Vec<(String, bool, char)>> {
+    let s = s.trim_matches([' ', '\t', '\n', '\r', '\u{c}']);
+    if s == "*" {
+        return Some(Vec::new());
+    }
+    let mut out = Vec::new();
+    for one in s.split('|') {
+        let one = one.trim_matches([' ', '\t', '\n', '\r', '\u{c}']);
+        let (body, many) = match one.as_bytes().last() {
+            Some(b'+') => (&one[..one.len() - 1], '+'),
+            Some(b'#') => (&one[..one.len() - 1], '#'),
+            _ => (one, ' '),
+        };
+        if let Some(name) = body.strip_prefix('<').and_then(|b| b.strip_suffix('>')) {
+            if !SYNTAX_TYPES.contains(&name) || (name == "transform-list" && many != ' ') {
+                return None;
+            }
+            out.push((name.to_string(), true, many));
+        } else {
+            if !is_ident(body) || is_wide(body) || body.eq_ignore_ascii_case("default") {
+                return None;
+            }
+            out.push((body.to_string(), false, many));
+        }
+    }
+    Some(out)
+}
+/// The value cut into its parts at the top level: by spaces, and `,` as a part of its own.
+fn value_parts(v: &str) -> Vec<&str> {
+    let (b, mut out, mut depth, mut start, mut i) = (v.as_bytes(), Vec::new(), 0i32, None::<usize>, 0);
+    while i < b.len() {
+        let c = b[i];
+        if depth == 0 && (c.is_ascii_whitespace() || c == b',') {
+            if let Some(s) = start.take() {
+                out.push(&v[s..i]);
+            }
+            if c == b',' {
+                out.push(",");
+            }
+            i += 1;
+            continue;
+        }
+        start.get_or_insert(i);
+        match c {
+            b'(' => depth += 1,
+            b')' => depth -= 1,
+            b'"' | b'\'' => {
+                i += 1;
+                while i < b.len() && b[i] != c {
+                    i += if b[i] == b'\\' { 2 } else { 1 };
+                }
+            }
+            b'\\' => i += 1,
+            _ => {}
+        }
+        i += 1;
+    }
+    if let Some(s) = start {
+        out.push(&v[s.min(v.len())..]);
+    }
+    out
+}
+/// A number and what follows it: `12.5px` → (12.5, "px").
+fn dimension(t: &str) -> Option<(f64, &str)> {
+    let b = t.as_bytes();
+    let mut i = usize::from(matches!(b.first(), Some(b'+' | b'-')));
+    let digits = |i: &mut usize| { let s = *i; while *i < b.len() && b[*i].is_ascii_digit() { *i += 1; } *i > s };
+    let whole = digits(&mut i);
+    let part = if b.get(i) == Some(&b'.') { i += 1; digits(&mut i) } else { false };
+    if !whole && !part {
+        return None;
+    }
+    if matches!(b.get(i), Some(b'e' | b'E')) && b.get(i + 1).is_some_and(|c| c.is_ascii_digit() || ((*c == b'+' || *c == b'-') && b.get(i + 2).is_some_and(u8::is_ascii_digit))) {
+        i += 2;
+        digits(&mut i);
+    }
+    Some((t[..i].parse().ok()?, &t[i..]))
+}
+const ABSOLUTE: &[&str] = &["px", "cm", "mm", "q", "in", "pt", "pc"];
+const VIEWPORT: &[&str] = &["vw", "vh", "vi", "vb", "vmin", "vmax", "svw", "svh", "svi", "svb", "svmin", "svmax", "lvw", "lvh", "lvi", "lvb", "lvmin", "lvmax", "dvw", "dvh", "dvi", "dvb", "dvmin", "dvmax"];
+const RELATIVE: &[&str] = &["em", "rem", "ex", "rex", "ch", "rch", "cap", "rcap", "ic", "ric", "lh", "rlh", "cqw", "cqh", "cqi", "cqb", "cqmin", "cqmax"];
+/// Has the value lengths that depend on the font or on a container (not "computationally independent")?
+fn relative(v: &str) -> bool {
+    let b = v.as_bytes();
+    (0..b.len()).any(|i| {
+        if !b[i].is_ascii_digit() || b.get(i + 1).is_some_and(u8::is_ascii_digit) {
+            return false;
+        }
+        let rest = &v[i + 1..];
+        let n = rest.bytes().take_while(u8::is_ascii_alphabetic).count();
+        n > 0 && RELATIVE.iter().any(|u| rest[..n].eq_ignore_ascii_case(u))
+    })
+}
+const MATH: &[&str] = &["calc(", "min(", "max(", "clamp(", "round(", "mod(", "rem(", "abs(", "sign(", "sin(", "cos(", "tan(", "asin(", "acos(", "atan(", "atan2(", "pow(", "sqrt(", "hypot(", "log(", "exp(", "sibling-index(", "sibling-count(", "progress("];
+const TRANSFORMS: &[&str] = &["matrix", "matrix3d", "translate", "translatex", "translatey", "translatez", "translate3d", "scale", "scalex", "scaley", "scalez", "scale3d", "rotate", "rotatex", "rotatey", "rotatez", "rotate3d", "skew", "skewx", "skewy", "perspective"];
+/// Is one part of a value of this type?
+fn part_of(kind: &str, w: &str) -> bool {
+    let l = w.to_ascii_lowercase();
+    let math = MATH.iter().any(|f| l.starts_with(f)) && l.ends_with(')');
+    let unit = |units: &[&str]| dimension(w).is_some_and(|(_, u)| units.iter().any(|x| u.eq_ignore_ascii_case(x)));
+    let length = || unit(ABSOLUTE) || unit(VIEWPORT) || unit(RELATIVE) || dimension(w).is_some_and(|(n, u)| u.is_empty() && n == 0.0);
+    match kind {
+        "length" => length() || math,
+        "percentage" => unit(&["%"]) || math,
+        "length-percentage" => length() || unit(&["%"]) || math,
+        "number" => dimension(w).is_some_and(|(_, u)| u.is_empty()) || math,
+        "integer" => (dimension(w).is_some_and(|(_, u)| u.is_empty()) && !w.contains(['.', 'e', 'E'])) || math,
+        "angle" => unit(&["deg", "grad", "rad", "turn"]) || math,
+        "time" => unit(&["s", "ms"]) || math,
+        "resolution" => unit(&["dppx", "dpi", "dpcm", "x"]) || math,
+        "color" => matches!(l.as_str(), "currentcolor" | "transparent") || crate::culoare::computed(w).is_some(),
+        "url" => (l.starts_with("url(") || l.starts_with("src(")) && l.ends_with(')'),
+        "image" => (l.starts_with("url(") || l.contains("gradient(") || l.starts_with("image(") || l.starts_with("image-set(") || l.starts_with("cross-fade(") || l.starts_with("element(")) && l.ends_with(')'),
+        "string" => w.len() >= 2 && (w.starts_with('"') && w.ends_with('"') || w.starts_with('\'') && w.ends_with('\'')),
+        "custom-ident" => is_ident(w) && !is_wide(w) && !l.eq_ignore_ascii_case("default"),
+        "transform-function" | "transform-list" => l.find('(').is_some_and(|i| TRANSFORMS.contains(&&l[..i]) && l.ends_with(')')),
+        _ => false,
+    }
+}
+/// Is the value of the syntax (`independent` = also without `var()` and lengths of the font: an `initial-value`)?
+pub(crate) fn fits(syntax: &str, v: &str, independent: bool) -> bool {
+    let Some(parts) = syntax_parts(syntax) else { return true };
+    let lower = v.to_ascii_lowercase();
+    if independent && (lower.contains("var(") || lower.contains("attr(") || lower.contains("env(")) {
+        return false;
+    }
+    if parts.is_empty() {
+        return true;
+    }
+    if independent && relative(v) {
+        return false;
+    }
+    let l = value_parts(v.trim());
+    if l.is_empty() {
+        return false;
+    }
+    parts.iter().any(|(name, typed, many)| {
+        let one = |w: &str| if *typed { part_of(name, w) } else { w == name };
+        match (many, name.as_str()) {
+            (_, "transform-list") | ('+', _) => l.iter().all(|w| *w != "," && one(w)),
+            ('#', _) => l.len() % 2 == 1 && l.iter().enumerate().all(|(i, w)| if i % 2 == 1 { *w == "," } else { *w != "," && one(w) }),
+            _ => l.len() == 1 && one(l[0]),
+        }
+    })
+}
+/// An `@property` rule (`name` = what follows `@property`), or `None` when it is not valid (CSS Properties and Values API 1, 3).
+fn registered_rule(name: &str, body: &str) -> Option<Rc<Registered>> {
+    let name = name.trim();
+    if !name.starts_with("--") || !is_ident(name) {
+        return None;
+    }
+    let (mut syntax, mut inherits, mut initial) = (String::from("*"), true, None);
+    for d in cut(body, ';') {
+        let Some((k, v)) = d.split_once(':') else { continue };
+        let (k, v) = (k.trim().to_ascii_lowercase(), v.trim());
+        match k.as_str() {
+            // (A syntax that is not one, or not a string, is left out: then it is `*`.)
+            "syntax" => {
+                let q = v.as_bytes().first().copied();
+                if let Some(s) = v.strip_prefix(['"', '\'']).and_then(|s| s.strip_suffix(q.map_or('"', char::from))).filter(|_| v.len() >= 2) {
+                    if syntax_parts(s).is_some() {
+                        syntax = s.to_string();
+                    }
+                }
+            }
+            "inherits" if v.eq_ignore_ascii_case("true") => inherits = true,
+            "inherits" if v.eq_ignore_ascii_case("false") => inherits = false,
+            // (Empty: a space, CSS Properties and Values API 1, 3.3.)
+            "initial-value" => initial = Some(if v.is_empty() { String::from(" ") } else { v.to_string() }),
+            _ => {}
+        }
+    }
+    if let Some(v) = &initial {
+        if !fits(&syntax, v, true) {
+            return None;
+        }
+    }
+    Some(Rc::new(Registered { name: name.to_string(), syntax, inherits, initial }))
 }

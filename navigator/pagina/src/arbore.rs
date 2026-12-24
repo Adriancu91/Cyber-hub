@@ -1242,6 +1242,21 @@ impl Pagina for Arbore {
         });
         self.styles.transitions.insert(scope, (l.collect(), css.to_string()));
     }
+    fn register_property(&mut self, doc: Node, name: &str, syntax: &str, inherits: bool, initial: Option<&str>) {
+        self.version += 1;
+        self.styles.register(doc, crate::stil::Registered { name: name.into(), syntax: syntax.into(), inherits, initial: initial.map(String::from) });
+    }
+    fn registration(&mut self, el: Node, name: &str) -> Option<(String, bool, Option<String>)> {
+        if !self.styles.registers() || !self.world.styled {
+            return None;
+        }
+        let mut styles = core::mem::take(&mut self.styles);
+        styles.keep(self, el, self.version);
+        let r = styles.registration(self, el, name);
+        styles.fresh = false;
+        self.styles = styles;
+        r.map(|r| (r.syntax.clone(), r.inherits, r.initial.clone()))
+    }
     fn forbid_style(&mut self, el: Node, forbidden: bool) {
         self.version += 1;
         self.styles.forbidden.retain(|x| *x != el);

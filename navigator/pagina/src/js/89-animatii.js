@@ -548,7 +548,7 @@ const asStyled = (prop, t) => ((prop === 'offset-path' || prop === 'clip-path' |
 const mixValues = (prop, a, b, k) => { a = asStyled(prop, a); b = asStyled(prop, b); const v = smooth(prop, a, b, k); return v === null || v === undefined ? jump(prop, a, b, k) : k < 0 || k > 1 ? notLess(prop, v) : v; };
 /** A custom property that a script has described moves like a property of its kind. */
 const LIKE = { length: 'left', percentage: 'left', 'length-percentage': 'left', color: 'color', integer: 'z-index', 'transform-function': 'transform', 'transform-list': 'transform' };
-const described = (prop) => S(document).described?.get(prop)?.kinds ?? null;
+const described = (prop) => describedOf(prop)?.kinds ?? null;
 function ownBetween(prop, a, b, k, how = undefined) {
   const kinds = described(prop);
   if (kinds === null) return null;

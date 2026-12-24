@@ -813,6 +813,8 @@ const styleAsNow = (el, k) => el.animated?.(el, k).get(k) ?? hStyle(el.id, k) ??
 const SIZED_NOW = new Set(['width', 'height', 'line-height']);
 /** (94-toate.js) */
 let computedOwn = (el, k, said) => said;
+/** How a custom property is registered (CSS Properties and Values API): undefined = it is not. */
+let describedOf = (k) => S(document).described?.get(k);
 function computedText(el, k) {
   // (What the element says itself only if the page engine knows nothing of it; `unset` or `inherit` with nothing above is nothing.)
   if (k.startsWith('--')) return computedOwn(el, k, treeCounted(el, el.animated?.(el, k).get(k)) ?? hStyle(el.id, k) ?? (el.style ? [styleMap(el.style).get(k)?.[0]].find((v) => v !== undefined && !WIDE.has(lower(asciiTrim(v)))) : undefined)) ?? '';

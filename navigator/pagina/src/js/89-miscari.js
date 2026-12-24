@@ -80,7 +80,7 @@ function transitionsOf(r) {
   };
 }
 /** Can it go from one value to the other? */
-const goes = (prop, a, b, m) => a !== b && K.animatedName(camel(prop)) !== null && (m.discrete ? true : (!prop.startsWith('--') || S(document).described?.has(prop)) && K.smooth(prop, a, b, 0.5) !== null && !(SIZED_.test(prop) && (!/\d/.test(a) || !/\d/.test(b))));
+const goes = (prop, a, b, m) => a !== b && K.animatedName(camel(prop)) !== null && (m.discrete ? true : (!prop.startsWith('--') || describedOf(prop) !== undefined) && K.smooth(prop, a, b, 0.5) !== null && !(SIZED_.test(prop) && (!/\d/.test(a) || !/\d/.test(b))));
 const SIZED_ = /^(?:width|height|top|right|bottom|left|min-|max-|margin|padding)/;
 const LINEAR = parseEasing('linear');
 const frameOf = (offset, values) => ({ offset, easing: 'linear', ease: LINEAR, composite: 'auto', values });

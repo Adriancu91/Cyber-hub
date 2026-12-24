@@ -177,14 +177,45 @@ function ofKind(kinds, v) {
 }
 CSS_.own ??= new Map();
 /** A custom property that a script has described, as an element has it: `said` = what the page engine answers. */
+/** Colours, angles, times and resolutions of a registered property as computed: `rgb()`, `deg`, `s`, `dppx` (CSS Values 4). */
+const UNIT_ = { turn: [360, 'deg'], rad: [180 / Math.PI, 'deg'], grad: [0.9, 'deg'], ms: [0.001, 's'], dpi: [1 / 96, 'dppx'], dpcm: [2.54 / 96, 'dppx'], x: [1, 'dppx'] };
+function ownComputed(kinds, v) {
+  const has = (k) => kinds.some((t) => t.kind === k);
+  if (!has('color') && !has('angle') && !has('time') && !has('resolution')) return v;
+  const one = (p) => {
+    if (has('color') && /^(?:#|[a-z-]+$|(?:rgba?|hsla?|hwb)\()/i.test(p) && !/^(?:currentcolor|inherit)$/i.test(p)) { const c = hCColor(p, 0, 0, 0, 1); if (c) { const n = c.slice(0, 3).map((x) => Math.min(255, Math.round(Math.max(0, Math.min(1, x)) * 255 + 1e-3))).join(', '); return c[3] >= 1 ? `rgb(${n})` : `rgba(${n}, ${+Math.max(0, c[3]).toFixed(3)})`; } }
+    const m = /^([+-]?(?:\d+\.?\d*|\.\d+)(?:e[+-]?\d+)?)(turn|rad|grad|ms|dpi|dpcm|x)$/i.exec(p), u = m && lower(m[2]);
+    if (m && ((has('angle') && (u === 'turn' || u === 'rad' || u === 'grad')) || (has('time') && u === 'ms') || (has('resolution') && (u === 'dpi' || u === 'dpcm' || u === 'x')))) return `${+(m[1] * UNIT_[u][0]).toFixed(6)}${UNIT_[u][1]}`;
+    return p;
+  };
+  const comma = v.includes(','), out = [];
+  let d = 0, from = 0;
+  for (let i = 0; i <= v.length; i++) { const c = v[i]; if (c === '(') d++; else if (c === ')') d--; else if ((i === v.length || c === (comma ? ',' : ' ')) && d === 0) { const x = asciiTrim(v.slice(from, i)); if (x !== '') out.push(one(x)); from = i + 1; } }
+  return out.join(comma ? ', ' : ' ');
+}
+const REGISTERED_ = new Map();
+/** By a script, else by the last `@property` of the sheets (which the page engine reads): "syntax\0inherits\0initial". */
+describedOf = (k) => {
+  const own = S(document).described?.get(k);
+  if (own !== undefined || !k.startsWith('--')) return own;
+  const t = hRegistration(S(document).id, k);
+  if (typeof t !== 'string') return undefined;
+  let r = REGISTERED_.get(t);
+  if (r === undefined) {
+    const [syntax, inherits, start] = t.split('\0'), kinds = kindsIn(syntax) ?? null;
+    r = { kinds, start: start === undefined || kinds === null ? start : ofKind(kinds, start) ?? start, inherits: inherits === '1' };
+    REGISTERED_.set(t, r);
+  }
+  return r;
+};
 computedOwn = (el, k, said) => {
-  const r = S(document).described?.get(k);
+  const r = describedOf(k);
   if (r === undefined) return said;
   let v = said === null || said === undefined || asciiTrim(said) === '' ? null : asciiTrim(said);
   if (v !== null && r.kinds !== null) v = ofKind(r.kinds, v);
-  if (v === null) return r.start ?? '';
+  if (v === null) return r.kinds === null ? r.start ?? '' : r.start === undefined ? '' : ownComputed(r.kinds, r.start);
   if (r.kinds === null) return v;
-  return v.replace(/([+-]?(?:\d+\.?\d*|\.\d+))(r?em)\b/g, (_, n, u) => `${+(n * (parseFloat(hStyle(u === 'em' ? el.id : S(el.self.ownerDocument.documentElement).id, 'font-size')) || 16)).toFixed(4)}px`);
+  return ownComputed(r.kinds, v).replace(/([+-]?(?:\d+\.?\d*|\.\d+))(r?em)\b/g, (_, n, u) => `${+(n * (parseFloat(hStyle(u === 'em' ? el.id : S(el.self.ownerDocument.documentElement).id, 'font-size')) || 16)).toFixed(4)}px`);
 };
 oDefine(CSS, 'registerProperty', { value: function registerProperty(definition) {
   if (arguments.length < 1) few(1, arguments.length);
@@ -199,6 +230,7 @@ oDefine(CSS, 'registerProperty', { value: function registerProperty(definition) 
   if (start === undefined && kinds !== null) fail('SyntaxError', 'An initial value is needed');
   if (start !== undefined && kinds !== null) { const v = /\bvar\(|\d(?:r?em|r?ex|r?ch|r?lh|cq\w+)\b/i.test(start) ? null : ofKind(kinds, start); if (v === null) fail('SyntaxError', `'${start}' is not of this kind`); start = v; }
   own.set(name, { kinds, start, inherits: !!d.inherits });
+  hRegisterProperty(S(document).id, name, syntax, !!d.inherits, start ?? null);
 }, writable: true, enumerable: true, configurable: true });
 
 // ---- how many arguments a function says it needs (Web IDL 3.7.7): those that can be left out do not count

@@ -133,10 +133,13 @@ const DESCRIBED = (name, keys) => {
   return idl(C, { name });
 };
 const CSSCounterStyleRule = DESCRIBED('CSSCounterStyleRule', ['system', 'symbols', 'negative', 'prefix', 'suffix', 'range', 'pad', 'fallback', 'speak-as', 'additive-symbols'].map((k) => [k.replace(/-([a-z])/g, (_, c) => upper(c)), k]));
+/** The descriptors of `@property` as they count (CSS Properties and Values API 1, 3): a wrong `syntax` is `*`, a wrong `inherits` is true. */
+const propertySyntax = (m) => { const v = declaredValue(m, 'syntax') ?? ''; return /^(?:"[^]*"|'[^]*')$/.test(v) && v.length > 1 && kindsIn(unquoted(v)) !== undefined ? unquoted(v) : '*'; };
+const propertyInherits = (m) => lower(declaredValue(m, 'inherits') ?? '') !== 'false';
 class CSSPropertyRule extends CSSRule {
   get name() { return headRest(S(this)); }
-  get syntax() { return unquoted(declaredValue(styleMap(S(this).decl), 'syntax') || '""'); }
-  get inherits() { return declaredValue(styleMap(S(this).decl), 'inherits') === 'true'; }
+  get syntax() { return propertySyntax(styleMap(S(this).decl)); }
+  get inherits() { return propertyInherits(styleMap(S(this).decl)); }
   get initialValue() { return styleMap(S(this).decl).get('initial-value')?.[0] ?? null; }
 }
 idl(CSSPropertyRule);
@@ -299,6 +302,12 @@ function makeRule([head, body], sheet, parent, place = '') {
     is(described[0]);
     s.decl = declarations(name === 'page' ? parts.filter((p) => p[1] === null && !p[0].startsWith('@')).map((p) => p[0]).join('; ') : body, { descriptors: true, C: described[1] ?? CSSStyleDeclaration });
     if (name === 'page') s.rules = parts.filter((p) => p[1] !== null).map((r) => makeRule(r, sheet, s.self, 'page')).filter(Boolean);
+    // (`@property`: a custom property's name, and an initial value of its kind that needs nothing else to be worked out.)
+    if (name === 'property') {
+      if (!/^--(?:[\w\u0080-\uffff-]|\\.)+$/.test(rest)) return null;
+      const m = styleMap(s.decl), start = m.get('initial-value')?.[0], kinds = kindsIn(propertySyntax(m));
+      if (start !== undefined && (/\b(?:var|attr|env)\(/i.test(start) || (kinds !== null && (/\d(?:r?em|r?ex|r?ch|r?cap|r?ic|r?lh|cq\w+)\b/i.test(start) || ofKind(kinds, start) === null)))) return null;
+    }
     return s;
   }
   // A rule that we do not know stays only when it has a block: the page engine may know it.

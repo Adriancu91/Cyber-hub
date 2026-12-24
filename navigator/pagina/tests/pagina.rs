@@ -4093,3 +4093,34 @@ fn flow_keywords() {
         assert_eq!(lines(&mut p), ["vertical-rl sideways digits 2 sideways digits 2", "digits 3 none"]);
     });
 }
+
+#[test]
+fn at_property() {
+    // CSS Properties and Values API 1: `@property` from a sheet — a wrong `syntax` is `*`, a wrong `initial-value` drops the
+    // rule; `inherits: false` is not inherited and starts with its initial value, as computed; a script's registration wins.
+    run(|| {
+        let mut tree = Arbore::new(true);
+        tree.world.url = "https://exemplu.ro/pagina.html".into();
+        tree.world.now_ms = Some(now);
+        (tree.world.styled, tree.world.laid) = (true, true);
+        tree.open(
+            "<style>@property --a { syntax: '<length>'; inherits: false; initial-value: 4px }
+            @property --c { syntax: '<color>'; inherits: true; initial-value: green }
+            @property --d { syntax: '<angle>'; inherits: false; initial-value: 1turn }
+            @property --bad { syntax: '<length>'; inherits: false; initial-value: 3em }
+            @property --s { syntax: <length>; inherits: maybe; initial-value: x }
+            #o { --a: 9px; --c: blue; --bad: 1px } #i { width: var(--a) }</style>
+            <div id=o><div id=i></div></div>
+            <script>
+            const c = (id, k) => getComputedStyle(document.getElementById(id)).getPropertyValue(k);
+            const r = document.styleSheets[0].cssRules;
+            console.log(r.length, r[3].syntax, r[3].inherits, r[3].initialValue);
+            console.log(c('o', '--a'), c('i', '--a'), c('i', 'width'), c('i', '--c'), c('i', '--d'), c('i', '--bad'));
+            CSS.registerProperty({ name: '--d', syntax: '<time>', inherits: false, initialValue: '1000ms' });
+            console.log(c('i', '--d'));</script>",
+        );
+        let mut p = Page::new(tree, Limits { max_steps: 100_000_000, ..Limits::default() }).expect("the prelude runs");
+        p.load();
+        assert_eq!(lines(&mut p), ["6 * true x", "9px 4px 4px rgb(0, 0, 255) 360deg 1px", "1s"]);
+    });
+}

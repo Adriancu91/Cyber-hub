@@ -610,6 +610,16 @@ pub trait Pagina {
     fn important(&mut self, _el: Node, _pseudo: &str, _property: &str) -> bool {
         false
     }
+    /// `CSS.registerProperty` in the document `doc` (CSS Properties and Values API 1, 4): from now on the custom property `name`
+    /// is of the kind `syntax` ("*" = any; the bridge has checked it and `initial`), inherits or not, and starts with `initial`
+    /// (`None` = the guaranteed-invalid value). It wins over the `@property` rules of the sheets, which the page engine reads
+    /// itself, with the same meaning (the last valid one, of the document or of a shadow tree in it, counts).
+    fn register_property(&mut self, _doc: Node, _name: &str, _syntax: &str, _inherits: bool, _initial: Option<&str>) {}
+    /// How the custom property `name` is registered in the document of `el`, by a script or by `@property`: (syntax, inherits,
+    /// initial value). `None` = it is not.
+    fn registration(&mut self, _el: Node, _name: &str) -> Option<(String, bool, Option<String>)> {
+        None
+    }
     /// What the animations written in SVG (`<animate>`, `<animateTransform>`, `<animateMotion>`) make of an attribute in this
     /// moment (`width` = "12.5", `transform` = "matrix(…) rotate(3)"): the element is drawn with it, though `attr` goes on
     /// giving the old one; `None` = none any more. Properties of CSS come through `set_animated_style`.
