@@ -1,1 +1,1 @@
-liber · terminat 2026-12-24 15:38 · următorul pas: aștept centrul (runda a paisprezecea predată: aduna_pachet, parquet zstd/gzip/DELTA, verifica_noapte la zi)
+ocupat · început 2026-12-24 17:05 · sarcina: runda a cincisprezecea (categorii + raft, cititorul textelor vechi, proverbe, dicționar) · estimat gata: 19:30
