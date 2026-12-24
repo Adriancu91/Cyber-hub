@@ -348,3 +348,21 @@ două corecte”): vectorii nu aveau astfel de cazuri; am adăugat cazurile `sin
   credeam); **granițe de paragraf „ca la PDF” lipite greșit 5,7 %** (credeam 2–5 %: puțin peste). Crate = martor 397 / 397 +
   5 × 421 din prima (peste predicție); mutații 10 / 15 la prima rulare (sub predicție: lipseau vectorii țintiți), apoi 15 / 15.
 
+
+## Runda R8 (4) (24 dec 2026, 20:57, scrisă ÎNAINTE de orice probă) — se poate recunoaște `INTERN` prin program?
+- **Ce măsor:** pe exemple **inventate de mine** (replici de discuție, nu texte din surse): câte texte despre treburile
+  dinăuntrul unei enciclopedii deschise recunoaște un program din (a) cuvinte de lucru ale site-ului (articol, pagină,
+  administrator, ștergere, format, categorie, redirecționare, notabilitate, surse, vandalism, blocare…) și (b) legături spre
+  spații de nume (`Wikipedia:`, `WP:`, `Utilizator:`, `Format:`, `Special:`, `Categorie:`…), semnături, `[[ ]]`, `{{ }}`.
+  Și câte texte despre subiect (istorie, limbă, geografie) ar lua greșit drept `INTERN`, cu **capcane** puse dinadins
+  („articolul 5 din lege”, „pagina 12 a cărții”, „administratorul blocului”, „ștergerea datoriilor”).
+- **Cred:** legăturile spre spații de nume prind ~50–60 % din `INTERN` aproape fără greșeli (sub 5 % din celelalte); cu
+  cuvintele de lucru, ~80–85 % prinse, dar capcanele cad în ~30–50 % din cazuri; deci propunerea va fi un **SEMN** (nu
+  scoatere) „`INTERN` probabil” pe legături + cel puțin două cuvinte de lucru diferite, iar măsura adevărată trebuie făcută pe
+  TUF, față de verdictele cititorilor (3.263 + 1.382 `INTERN`), doar cu numere în hub.
+- **Rezultatul (scris după):** pe exemplele mele: legăturile au prins doar 6 / 32 (credeam 50–60 %: am scris puține
+  legături), fără greșeli; ≥ 2 cuvinte de lucru 29 / 32, 0 / 32 subiecte, **capcane 1 / 14** (credeam 30–50 %: am greșit în
+  bine). **Ce n-am prevăzut:** pe 1.512 texte românești adevărate (UD), ≥ 2 cuvinte de lucru ar fi luat drept `INTERN`
+  **54 % din RRT** — exemplele inventate sunt prea ușoare. Densitatea (≥ 8 la sută) scoate greșelile pe UD (0), dar e aleasă
+  după ce am văzut UD. Propunerea a rămas cum credeam: SEMN, nu scoatere, și măsura adevărată pe TUF (`curatare/INTERN.md`).
+

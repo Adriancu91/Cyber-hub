@@ -147,6 +147,10 @@
   (lățimea din lungimile rândurilor, rândul „plin”, retragerea și rândul scurt ca semne de paragraf) e scrisă de noi din ce se
   știe public despre ruperea lacomă a rândurilor; nicio implementare a altcuiva. Proba: `alege_prag_lipire.py` (1818 / 2828),
   vectorii: `fa_vectori_lipire.py` (6161); texte din propozițiile scrise de mână de e25-note.
+- **`INTERN` (măsurătoarea, `curatare/unelte/masura_intern.py`, `curatare/INTERN.md`, runda R8):** lista de spații de
+  nume vine din forma publică a legăturilor de wiki; cuvintele de lucru le-am scris eu. Exemplele (`exemple_intern.py`): 78 de
+  replici **inventate de e25-note** (nicio sursă). Proba pe text adevărat: UD_Romanian-RRT și -Nonstandard (CC BY-SA 4.0), în
+  afara hub-ului (9393).
 - **§5 (sita, `curatare/src/sita.rs`, `curatare/martor/sita_martor.py`, runda R8):** regulile vin din ce au scris laboratorul
   și cititorii bibliotecii (`laborator-tuf/biblioteca/citire.md`, `biblioteca/CITITOR.md`, nota centrului din 24 dec 18:33) și
   din sintaxa publică a marcajului de wiki și HTML (entitățile, etichetele); scrise de noi. Proba (`proba_sita.py`, 9191 / 9292):

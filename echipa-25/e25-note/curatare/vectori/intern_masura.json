@@ -1,0 +1,54 @@
+{
+ "exemple": {
+  "intern": 32,
+  "subiect": 32,
+  "capcana": 14
+ },
+ "pe_regula": {
+  "a: legături / marcaj": {
+   "INTERN_prinse": 6,
+   "subiect_luate_drept_INTERN": 0,
+   "capcane_cazute": 0
+  },
+  "b1: ≥ 1 cuvânt de lucru": {
+   "INTERN_prinse": 30,
+   "subiect_luate_drept_INTERN": 0,
+   "capcane_cazute": 14
+  },
+  "b2: ≥ 2 cuvinte de lucru": {
+   "INTERN_prinse": 29,
+   "subiect_luate_drept_INTERN": 0,
+   "capcane_cazute": 1
+  },
+  "b3: ≥ 3 cuvinte de lucru": {
+   "INTERN_prinse": 18,
+   "subiect_luate_drept_INTERN": 0,
+   "capcane_cazute": 0
+  },
+  "a sau b2": {
+   "INTERN_prinse": 30,
+   "subiect_luate_drept_INTERN": 0,
+   "capcane_cazute": 1
+  },
+  "a sau b3": {
+   "INTERN_prinse": 19,
+   "subiect_luate_drept_INTERN": 0,
+   "capcane_cazute": 0
+  },
+  "c5: ≥ 2 rădăcini și ≥ 5 la suta de cuvinte": {
+   "INTERN_prinse": 29,
+   "subiect_luate_drept_INTERN": 0,
+   "capcane_cazute": 1
+  },
+  "c8: ≥ 2 rădăcini și ≥ 8 la suta de cuvinte": {
+   "INTERN_prinse": 29,
+   "subiect_luate_drept_INTERN": 0,
+   "capcane_cazute": 1
+  },
+  "a sau c8": {
+   "INTERN_prinse": 30,
+   "subiect_luate_drept_INTERN": 0,
+   "capcane_cazute": 1
+  }
+ }
+}
