@@ -48,3 +48,4 @@ Q-23 · ESUAT 11:44 · CICLU ESUAT: lista taiata (pana, blocare sau repornire): 
 Q-24 · PORNIT 11:49 · cand-801k; citit de OS-ul 36dee321e76127b8abdb pornit de pe stick
 Q-24 · GATA 11:49 · REZULTAT: 1 rulate, 0 refuzate, 1 s; teste pe placa pornite: 0
 Q-25 · PORNIT 11:54 · cand-801k; citit de OS-ul 36dee321e76127b8abdb pornit de pe stick
+Q-25 · ESUAT 15:27 · CICLU ESUAT: antrenare #513 pe placa (arena in VRAM): NU A TERMINAT (vezi randul de mai sus); REZULTAT: 6 rulate, 0 refuzate, 12765 s; teste pe placa pornite: 2
