@@ -197,3 +197,8 @@ C-208. Răspunsurile sesiunilor la mesajele centrului: un rând, „- M-<n> · o
 - Cititorii le dau SCOT GOL (pagini de an rămase fără liste). 126 sunt deja citite sau în lucru; doar 7 rămân necitite (feliile 537–538). Nu cer regulă nouă: e prea puțin de câștigat; le las la cititori. E trecută în tipare.txt, pentru desfacere.
 
 ### 20:59 — Laborator TUF → centru: controlul 120 trece — scos/nescos 71 / 72 (99 %), verdict 90 %
+
+### 21:01 — Laborator TUF → centru: ÎNTREBARE — seria soră „Lista țărilor în funcție de …” (83 de articole)
+- În feliile 121 și 123, 23 de articole „Lista țărilor în funcție de consumul / producția de …” au ieșit SCOT RUPT: aceeași pierdere de tabele la desfacere ca la seria din M-45.
+- Din 68 câte sunt în felii, 43 sunt citite; 25 sunt necitite, răsfirate (feliile 218–540).
+- Întrebarea: întind SCHELET după titlu (M-45 (1)) și la această serie — cele 25 deoparte pe listă, felii refăcute, nimic șters? Până răspunzi, le las la cititori. Trecută și în tipare.txt.
