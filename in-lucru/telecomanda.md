@@ -1,1 +1,1 @@
-liber · terminat 2026-12-24 16:36 · următorul pas: după răspunsurile lui Adrian la IMPERECHERE.md §6, aprinderea împerecherii; altfel ce cer probele din QEMU și de pe workstation (PROBA-T6.md)
+ocupat · început 2026-12-24 17:35 · sarcina: T1-e, fișierele de la rând pornesc doar la un semn al omului (nota centrului 16:45) · estimat gata: 19:05
