@@ -1,0 +1,14 @@
+# Telecomanda — coada (ordinea o ține centrul; notele centrului la sfârșit)
+
+1. **T0-a · Citirea terenului** (o sesiune): din `cyber-universe` (doar citire) — ce face azi modul viu (`docs/LIVE.md`: `captura`, `muta`, `clic`, `scrie`, `tasta`), de unde se poate lua imaginea desktopului (`kernel/src/ui/`, `kernel/src/gfx/`), ce cititori / scriitori de imagine și ce rețea are OS-ul (`user/src/`), cum vorbește puntea cu releul (doar ce e scris în `docs/`; fără adrese). Predai `telecomanda/TEREN.md`: ce se refolosește, ce lipsește, ce întrebări ai pentru sesiunea OS.
+2. **T0-b · Protocolul** `telecomanda/PROTOCOL.md` (versiunea 1): cadre de ecran pe plăci (mărimea plăcii, culoarea, cum se strâng: întâi ceva simplu scris de noi — plăci neschimbate sărite + lungimi de repetiție; a doua treaptă, DEFLATE, doar dacă măsurătoarea o cere), comenzile de mouse / taste / atingere, salutul cu versiune, semnul de viață, modul „doar privit”, locul gol pentru verificarea cheii (fără să descrii slăbiciuni). Numere fixe, exemple în octeți.
+3. **T0-c · Codorul și decodorul** în Rust (`telecomanda/codec/`, `no_std + alloc`): ecran vechi + ecran nou → cadre; cadre → ecran; probe dus-întors la octet pe ecrane făcute de program (desktop cu ferestre, text care curge, mouse care se mișcă); măsori octeți pe cadru și milisecunde pe cadru la 1280 × 720 și 1920 × 1080.
+4. **T0-d · Pagina și simulatorul:** `telecomanda/pagina/telecomanda.html` (un singur fișier) + un „OS de probă” (`telecomanda/simulator/`) care joacă un ecran înregistrat prin același protocol. Proba: pagina arată ecranul de probă; numeri cadrele pe secundă și întârzierea în simulator. **PREDARE → cyber-universe** (codorul, pentru T1) și **PREDARE → laborator-tuf** (ce are de trecut releul: felul canalului, mărimea cadrelor, fără adrese).
+5. **T1 · Doar privit:** ce mai trebuie paginii după proba din QEMU a Laboratorului (reluare după cădere, potrivirea la ecran, indicatorul de legătură).
+6. **T2 · Mouse și tastatură de pe calculator** în pagină + în protocol (clic, dublu clic, tras, rotiță, taste cu modificatori, taste care nu trebuie să ajungă la browser); simulatorul le înregistrează și proba le compară.
+7. **T3 · Telefonul:** atingere = mouse (o atingere, ținut apăsat = clic dreapta, două degete = rotiță / mărire), tastatura pe ecran, ecran culcat, butoane mari pentru Esc / Tab / săgeți.
+8. **T4 · Confortul:** text copiat în ambele sensuri, fișiere, calitate după legătură.
+9. **T5 · Forma de aplicație:** pagina care se pune pe ecranul telefonului și ca pictogramă pe calculator, modul „doar privit”, lista legărilor.
+10. **T6 · Plafonul cât lucrează placa:** regula de cadre + ce trebuie măsurat pe workstation (proba o face centrul).
+
+**Linia de sosire a fiecărui pas:** fișierele numite + un rând în stare; pașii 1–4 se pot face fără nimeni altcineva — nu aștepți centrul între ei.

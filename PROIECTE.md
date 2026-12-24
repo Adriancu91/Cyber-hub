@@ -27,6 +27,11 @@ Istoria până la 8 dec 2026: `arhiva/2026-12-08/PROIECTE.md`. Regulile: `REGULI
 - **Unde e lucrul:** în hub, dosarul `navigator/` (codul în `navigator/js/`, crate-ul `cyber_js`). Nu scrie în niciun repo; sesiunea OS îi copiază codul la predare.
 - **Cum se lucrează:** sarcină programată în cloud, fără placă. Regulile: `navigator/CLAUDE.md`. Coada: `navigator/COADA.md`.
 
+## Telecomanda (`telecomanda`)
+- **Ce e:** controlul de la distanță al lui Cyber Universe OS — ecran viu, tastatură și mouse, de pe telefon și de pe alt calculator, doar prin rețeaua privată a lui Adrian. Pornit pe 24 dec 2026 (C-211).
+- **Unde e lucrul:** în hub, dosarul `telecomanda/` (protocolul, codorul, pagina, simulatorul). Nu scrie în niciun repo; sesiunea OS îi leagă predările, Laboratorul le probează în QEMU.
+- **Cum se lucrează:** sarcină programată în cloud, fără placă. Regulile: `telecomanda/CLAUDE.md`. Planul: `telecomanda/PLAN.md`. Coada: `telecomanda/COADA.md`.
+
 ## Suita office (`suita-office`) — în afara hub-ului
 - **Ce e:** suita proprie de aplicații office (Cyber Office Studio). Lucrează pe ThinkPad; Adrian o conduce direct, din chatul ei.
 - **În hub:** nu primește comenzi și nu se dirijează de aici. Adormită în hub din 6 nov 2026 (ultima veste în `stare/suita-office.md`).
