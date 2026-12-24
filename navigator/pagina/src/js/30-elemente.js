@@ -788,6 +788,7 @@ function computedValue(el, k) {
     else if (k === 'paint-order' && v !== 'normal') v = longhandValue(k, v) ?? 'normal';
     // (CSSOM, "resolved value": the origins in pixels of the box, also while they move.)
     else if (k === 'transform-origin' || k === 'perspective-origin') { const [w, h] = unbentSize(el); v = originPx(v, w, h) ?? v; }
+    else if (IMAGE_PROPS.has(k) && /gradient\(/i.test(v)) v = imagesComputed(el, v);
     else if (POSITION_PROPS.has(k)) v = placesComputed(k, v) ?? v;
     // (A shape that cannot be read is no declaration: what is left is the first value, as when nothing else is said.)
     else if ((k === 'clip-path' || k === 'shape-outside' || k === 'offset-path') && v.includes('(') && !v.includes('url(')) { const c = shapedValue(k, v); v = c === null ? 'none' : shapeComputed(c !== undefined && /^shape\(/i.test(c) ? c : v, k) ?? v; }
@@ -825,6 +826,8 @@ function computedText(el, k) {
   // (What the element itself says, if the page engine does not know the property.)
   if (s === undefined) { const own = el.style ? styleMap(el.style).get(k)?.[0] : undefined; return own && !WIDE.has(lower(own)) && !HAS_VAR.test(own) ? own : startValue(el, k); }
   const l = s.parts.map((p) => (/^(?:transition|animation)$/.test(k) ? motionStyle(el, p, hStyle(el.id, p)) : el.animated?.(el, p).get(p) ?? hStyle(el.id, p) ?? (startValue(el, p) || INITIAL.get(p)) ?? '')).map((x, i) => (x.includes('(') && HAS_MATH.test(x) ? mathInside(x, true, s.parts[i]) ?? x : x));
+  // (The gradients of images are as computed.)
+  s.parts.forEach((p, i) => { if (IMAGE_PROPS.has(p) && /gradient\(/i.test(l[i])) l[i] = imagesComputed(el, l[i]); });
   // (The shapes of the corners are each a `superellipse()`.)
   if (k.startsWith('corner')) s.parts.forEach((p, i) => { if (CORNER_SHAPE.test(p)) l[i] = cornerShapeComputed(l[i]); });
   if (k === 'text-decoration') { const i = s.parts.indexOf('text-decoration-color'); if (i >= 0 && l[i] === hStyle(el.id, 'color')) l[i] = 'currentcolor'; }
@@ -2053,6 +2056,61 @@ function shapeComputed(v, k) {
     out = `path(${g.length === 2 ? `${g[0].join(' ')}, ` : ''}"${pathText(absolutePath(steps))}")`;
   } else return null;
   return p.length === 2 ? (i === 0 ? `${out} ${p[1]}` : `${out} ${p[0]}`) : out;
+}
+/** The properties that take images (and so gradients). */
+const IMAGE_PROPS = new Set(['background-image', 'mask-image', 'mask', 'border-image-source', 'mask-border-source', 'shape-outside', 'list-style-image']);
+const GRADIENT_FN = /^(?:repeating-)?(linear|radial|conic)-gradient\(/i;
+/** A list of images with their gradients as computed (CSS Images 3 and 4): what is not a gradient stays as it is. */
+function imagesComputed(el, v) {
+  const items = layersOf(cssParts(v) ?? []);
+  if (items === null) return v;
+  return items.map((it) => it.map((p) => (GRADIENT_FN.test(p) && p.endsWith(')') ? gradientComputed(el, p) ?? p : p)).join(' ')).join(', ');
+}
+function gradientComputed(el, f) {
+  const m = GRADIENT_FN.exec(f), kind = lower(m[1]), args = layersOf(cssParts(f.slice(m[0].length, -1)) ?? []);
+  if (args === null) return null;
+  const said = hCColor(hStyle(el.id, 'color') ?? 'black', 0, 0, 0, 1), cur = said ? said.slice(0, 4) : [0, 0, 0, 1];
+  const OLD = /^(?:#[\da-f]+|[a-z]+|(?:rgba?|hsla?|hwb)\(.*\))$/i, NOT = /^(?:to|at|from|in|circle|ellipse|closest-side|closest-corner|farthest-side|farthest-corner|left|right|top|bottom|center|x-start|x-end|y-start|y-end|none|shorter|longer|increasing|decreasing|hue)$/i;
+  const colorOf_ = (p) => { if (NOT.test(p) || /^[-+.\d]/.test(p)) return null; const c = hCColor(p, ...cur); return c === null ? null : OLD.test(p) ? rgbText(c) : p; };
+  const rgbText = ([r, g, b, a]) => { const x = [r, g, b].map((v) => Math.min(255, Math.round(Math.max(0, Math.min(1, v)) * 255))); return a >= 1 ? `rgb(${x.join(', ')})` : `rgba(${x.join(', ')}, ${+Math.max(0, a).toFixed(3)})`; };
+  const fontPx = () => parseFloat(styleAsNow(el, 'font-size')) || 16;
+  const linePx = () => { const h = lower(styleAsNow(el, 'line-height')); return /px$/.test(h) ? parseFloat(h) : /^[\d.]+$/.test(h) ? +h * fontPx() : 1.2 * fontPx(); };
+  const deg = (t) => { const x = /^([+-]?(?:\d+\.?\d*|\.\d+)(?:e[+-]?\d+)?)(deg|rad|grad|turn)$/i.exec(t); return x === null ? t : `${+(+x[1] * { deg: 1, rad: 180 / Math.PI, grad: 0.9, turn: 360 }[lower(x[2])]).toPrecision(6)}deg`; };
+  // (A length as computed: `0` with its unit, em and rem in pixels.)
+  const len = (t, positive) => {
+    if (t === '0') return '0px';
+    let out = t.replace(/([+-]?(?:\d+\.?\d*|\.\d+)(?:e[+-]?\d+)?)(r?em|lh)\b/gi, (_, n, u) => `${+(+n * (lower(u) === 'rem' ? 16 : lower(u) === 'lh' ? linePx() : fontPx())).toPrecision(6)}px`);
+    if (/^calc\(/i.test(out)) { const q = lpSum(out); if (q !== null) out = lpSumSaid(q); }
+    return positive && /^-[\d.]/.test(out) ? '0px' : deg(out);
+  };
+  // (A position: across, then down, each worked out; the words as percentages.)
+  const AXIS = { left: '0%', top: '0%', center: '50%', right: '100%', bottom: '100%' };
+  const place = (q) => { const l = q.map((x) => len(x)), t = placeSaid(l); if (t !== null) return t; const xy = readPosition(l); return xy === null ? l.join(' ') : xy.map((x) => AXIS[lower(x)] ?? x).join(' '); };
+  let head = null, stops = args;
+  if (!args[0].some((p) => colorOf_(p) !== null)) { head = args[0]; stops = args.slice(1); }
+  const out = [];
+  if (head !== null) {
+    const at = head.findIndex((p) => lower(p) === 'at'), into = head.findIndex((p) => lower(p) === 'in');
+    const space = into < 0 ? [] : head.slice(into, at > into ? at : undefined);
+    const main = head.filter((p, i) => !(into >= 0 && i >= into && (at < into || i < at))), a = main.findIndex((p) => lower(p) === 'at');
+    const before = a < 0 ? main : main.slice(0, a), where = a < 0 ? null : place(main.slice(a + 1));
+    const words = [];
+    if (kind === 'linear') {
+      if (before.length && lower(before[0]) === 'to') { const sides = before.slice(1).map(lower); words.push(`to ${[...sides.filter((x) => x === 'left' || x === 'right'), ...sides.filter((x) => x !== 'left' && x !== 'right')].join(' ')}`); } else words.push(...before.map((x) => deg(x)));
+    } else if (kind === 'radial') {
+      const shape = before.find((p) => /^(?:circle|ellipse)$/i.test(p)), size = before.filter((p) => !/^(?:circle|ellipse)$/i.test(p)), word = size.length === 1 && /^[a-z-]+$/i.test(size[0]) ? lower(size[0]) : null;
+      if (word !== null) { if (word !== 'farthest-corner' || (shape && lower(shape) === 'circle')) words.push(...(shape && lower(shape) === 'circle' ? ['circle'] : []), ...(word === 'farthest-corner' ? [] : [word])); } else if (size.length) words.push(...size.map((x) => len(x, true))); else if (shape && lower(shape) === 'circle') words.push('circle');
+    } else {
+      const from = before.findIndex((p) => lower(p) === 'from');
+      if (from >= 0) { const t = deg(before[from + 1] ?? ''); if (!/^[+-]?0(?:\.0*)?deg$/.test(t)) words.push(`from ${t}`); }
+    }
+    if (where !== null && where !== '50% 50%') words.push(`at ${where}`);
+    if (space.length) words.push(space.map(lower).join(' '));
+    if (words.length) out.push(words.join(' '));
+  }
+  // (A colour with two places is two stops.)
+  for (const s of stops) { const c = s.map((p) => colorOf_(p)), t = s.map((p, i) => c[i] ?? len(p)), at = c.findIndex((x) => x !== null); if (at >= 0 && t.length === 3) { const rest = t.filter((x, i) => i !== at); out.push(`${t[at]} ${rest[0]}`, `${t[at]} ${rest[1]}`); } else out.push(t.join(' ')); }
+  return `${f.slice(0, m[0].length).toLowerCase()}${out.join(', ')})`;
 }
 /** A position as computed: across, then down, the words as percentages; null = not one. */
 function placeSaid(parts) {
