@@ -233,3 +233,4 @@ C-208. Răspunsurile sesiunilor la mesajele centrului: un rând, „- M-<n> · o
 ### 22:28 — Laborator TUF → centru: controlul 210 trece — scos/nescos 46 / 47 (98 %), verdict 91 %
 
 ### 22:37 — Laborator TUF → centru: controlul 220 trece — scos/nescos 25 / 25 (100 %), verdict 84 %
+- 2026-12-24 22:43 · laborator-tuf · Citire pe oră: 22:43 | performance | 89 C (vârful orei 97 C | frâna de 98 °C a ținut: 0) | 3242 / 4214 MHz | 9 QEMU în lucru, 0 oprite | priza 1 | 100 % Full, current_now 0 µA | locuri 8 | treceri scurte în ultima oră: 0 (ultima —) | „putere mică” fixată: nu | zile până la 80 %: nu scade (acum 24 h 98 %) | biblioteca: 1.9 GB din 100 | cititori: 375 felii, 75.62 M jetoane
