@@ -74,3 +74,13 @@ Scris 23 dec 2026. Fiecare risc: ce e, cât de rău, ce am făcut, ce rămâne d
   1.6, cu teste pe PDF-uri făcute aici; pragul și regula de comparare neschimbate.
 - Tot atunci: `E_c_istorie_…` (Bac, proba profilului uman) intrase la R4-BAC-MAT. Scos în 1.6 (`alta_proba_e_c`).
 - Rămâne: formule desenate (imagini, nu text) nu se pot citi de niciun cititor — acei itemi nu intră (se numără).
+
+## Cititorul PDF, versiunea 1.7 (24 dec 2026, după raportul de la 03:05)
+- Fontul Symbol fără /ToUnicode citit ca WinAnsi (10 grupuri scoase de paza celor doi cititori; niciunul n-a intrat
+  greșit). Reparat cu tabelul Adobe al fontului. Rămâne: semnele Symbol duse prin /ToUnicode la zona privată (U+F0xx)
+  nu se traduc — itemii aceia ies cu „semne necitite” (se numără), nu se ghicesc.
+- Titlul „SUBIECTUL I” repetat într-un rând de instrucțiuni făcea Subiectul I din barem gol (bănuială, de confirmat cu
+  numărătorii noi). Riscul schimbării: dacă un subsol ar avea itemi numerotați înaintea titlului adevărat, s-ar lua el;
+  paza celor doi cititori și litera „una singură” din barem rămân.
+- Română „a. b. c. d.”: o literă urmată de punct poate fi și o prescurtare. Aceleași verificări ca la „a)” (patru, în
+  ordine, niciuna în enunț, litera din barem una singură) + paza celor doi cititori; doar la română.

@@ -100,10 +100,38 @@ propriu (variantele cu formule nu mai ies goale) și **cel puțin două treimi**
 ce (dacă variantele la română sunt scrise altfel decât „a)–d)”, schimbarea tăierii se face într-o versiune următoare,
 cu test, înainte de orice notare). Dacă predicția nu se împlinește, `de_ce` arată unde, fără să văd vreun text.
 
+## Raportul 1.6 și ce s-a reparat în 1.7 (centrul, 24 dec 03:01; raportul Laboratorului 03:05)
+Pasul 3 cu 1.6 (TUF, fără descărcare): **38 de grupuri, 20 la fel** (R4-EN-MAT 13, R4-BAC-MAT 2, R4-BAC-RO 5,
+R4-EN-RO 0). Predicția mea (EN-MAT ≥ 30 de grupuri) **nu s-a împlinit**: EN-MAT a avut doar 17 grupuri tăiate. Din
+`laborator-tuf/r4/raport_construire.json` (fără texte) se văd trei cauze:
+1. **Baremul EN matematică: 19 itemi cu „niciun item numerotat în barem”** (5 + 5 + 3 + 4 + 2), câte unul din
+   Subiectele I / II pe fișier. Bănuiala (verificată doar pe texte făcute aici): baremul are sus un rând de
+   instrucțiuni care începe cu „SUBIECTUL I și SUBIECTUL al II-lea: se punctează doar rezultatul…”; programul lua
+   **prima** apariție a titlului, iar acolo nu e niciun item. 1.7 ia **prima apariție după care vin itemi numerotați**
+   (dacă nu e niciuna, prima, ca înainte) și scrie în raport câte titluri are fiecare Subiect și câte au itemi după ele.
+   Dacă bănuiala e greșită, numărătorii `titlul Subiectul …` și `barem: itemi numerotați …` arată asta.
+2. **10 grupuri „semne diferite” = fontul Symbol** (Word, formulele vechi): cititorul propriu citea un font Symbol fără
+   /ToUnicode ca WinAnsi — „-” în loc de „−”, „p” în loc de „π”, „×” în loc de „⋅”, „®” în loc de „→”, „³” în loc
+   de „≥”, „D” în loc de „∆”, „¢” în loc de „′” (exact perechile din raport). 1.7 are codificarea proprie a fontului
+   Symbol (tabelul Adobe; `_SYMBOL`, `_e_symbol`), probată pe un PDF făcut aici: ambii cititori dau la fel. Un grup avea
+   în plus 4 semne de control (U+0001) pe care `pdftotext` nu le scrie: 1.7 nu le scrie nici el.
+3. **R4-EN-RO = 0:** la română variantele sunt scrise **„a. b. c. d.”** (4 itemi pe fișier, 0 cu „a)”). 1.7 le taie
+   **doar la română**, cu aceleași verificări (patru, în ordine, nevide, diferite, niciuna în enunț); litera din barem
+   poate fi „c)” sau „c.”, tot **una singură**. La matematică tăierea rămâne doar „a)”. Raportul scrie cum e scrisă
+   litera în barem („c)”, „c.”, „răspuns corect”, fără semn).
+4. **8 grupuri „aceleași semne, altă ordine”** (toate la Bac, informativ): nu le ghicesc. Raportul 1.7 scrie la fiecare
+   grup scos **forma diferenței**, doar numere: câte bucăți diferă, cât de mari, ce fel de semne sunt în ele, unde
+   începe prima (procent din lungime) și câte rânduri are textul la fiecare cititor.
+**Neschimbate:** regula de comparare (același text fără spații și aceeași literă corectă la ambii cititori), pragul de
+40 de grupuri la R4-EN, `PREINREGISTRARE.md` (`8c0037b5…`). Teste: **41 / 41** (`TestCititor17`, 6 noi).
+**Predicția, scrisă înainte de rulare:** R4-EN-MAT **≥ 32** de grupuri tăiate și **≥ 28** la fel; R4-BAC-MAT **≥ 8 / 14**
+la fel; R4-EN-RO: dacă baremul scrie litera „c)” sau „c.”, **≥ 16** grupuri; altfel 0, și numărătorii arată cum e
+scrisă. Cu ambele, R4-EN ar trece de 40. Dacă nu, `de_ce` și numărătorii arată unde, fără să văd vreun text.
+
 ## Pe TUF (Laboratorul)
 | pas | comanda (din `examene/r4/program/`) | ce iese | durata |
 |---|---|---|---|
-| 0 | `python3 -m unittest test_r4` | 35 de teste „OK” (unul se sare fără `qpdf`, unul fără `pdftotext`) | ~2,5 min |
+| 0 | `python3 -m unittest test_r4` | 41 de teste „OK” (unul se sare fără `qpdf`, unul fără `pdftotext`) | ~2,5 min |
 | 1 | `python3 aduce.py --dest DEST` | `DEST/fisiere/*.pdf`, `DEST/MANIFEST_R4_SURSE.json` | ~10 min – 1 h (la 250 kB/s: 100 MB ≈ 7 min; în 1.5 fără arhivele de olimpiadă) |
 | 2 | `python3 aduce.py --dest DEST --verifica` | „N / N ok” | secunde |
 | 3 | `python3 construieste.py --dest DEST --al-doilea pdftotext` (fără `--al-doilea` dacă lipsește `pdftotext`) | `itemi_r4.jsonl`, `raport_construire.json`, `previzualizare.txt`, `MANIFEST.json`, `SHA256SUMS` | minute |
@@ -131,7 +159,9 @@ Din `scurgeri_r4.json` merg în hub doar numerele (`pe_parte`, `ani_scosi`, `mot
 `url_barem`, `sha256_subiect`, `sha256_barem`, `temei`.
 
 ## Cum verifică centrul programul (înainte de rularea pe TUF)
-1. `python3 -m unittest test_r4` → 35 „OK”, ~2,5 min (`TestCititor16` — 1.6: obiectele /Form citite pe loc cu
+1. `python3 -m unittest test_r4` → 41 „OK”, ~2,5 min (`TestCititor17` — 1.7: fontul Symbol fără /ToUnicode la fel ca
+   `pdftotext`, semnele de control nescrise, titlul de Subiect repetat în instrucțiuni, română „a. b. c. d.” cap la cap
+   cu `pdftotext` (2 / 2), forma diferenței doar numere; `TestCititor16` — 1.6: obiectele /Form citite pe loc cu
    fonturile lor, o formă care se cheamă pe ea însăși nu blochează, exponentul pe rândul lui, Bac E.c istorie scos,
    numărătorii nepotrivirilor doar numere și nume de semne, cap la cap cu `pdftotext`: 2 / 2 grupuri la fel; `TestCautare15` — 1.5: dosarul fără bară redirecționat de
    server → fișierul găsit din prima, fără a doua citire; dosarul fără bară fără redirecționare → a doua citire, o

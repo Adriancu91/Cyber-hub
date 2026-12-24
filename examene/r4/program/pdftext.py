@@ -457,6 +457,38 @@ def _glifa(nume: str) -> str | None:
         return chr(int(m.group(1), 16))
     return None
 
+# Codificarea proprie a fontului Symbol (Adobe, „Symbol Encoding”, anexa D a specificației PDF; valorile Unicode după
+# lista de glife Adobe, prima valoare — ca la pdftotext). 1.7: la rularea din 24 dec 03:05, 10 grupuri se despărțeau
+# fiindcă un font Symbol fără /ToUnicode era citit ca WinAnsi: „-” în loc de „−”, „p” în loc de „π”, „×” în loc de „⋅”,
+# „®” în loc de „→”, „³” în loc de „≥”, „D” în loc de „∆”, „¢” în loc de „′”.
+_SYMBOL = {0x20: " ", 0x21: "!", 0x22: "\u2200", 0x23: "#", 0x24: "\u2203", 0x25: "%", 0x26: "&", 0x27: "\u220b",
+           0x28: "(", 0x29: ")", 0x2A: "\u2217", 0x2B: "+", 0x2C: ",", 0x2D: "\u2212", 0x2E: ".", 0x2F: "/",
+           0x3A: ":", 0x3B: ";", 0x3C: "<", 0x3D: "=", 0x3E: ">", 0x3F: "?", 0x40: "\u2245", 0x5B: "[",
+           0x5C: "\u2234", 0x5D: "]", 0x5E: "\u22a5", 0x5F: "_", 0x60: "\uf8e5", 0x7B: "{", 0x7C: "|", 0x7D: "}",
+           0x7E: "\u223c"}
+_SYMBOL.update({0x30 + k: str(k) for k in range(10)})
+_SYMBOL.update(zip(range(0x41, 0x5B), "\u0391\u0392\u03a7\u2206\u0395\u03a6\u0393\u0397\u0399\u03d1\u039a\u039b\u039c\u039d"
+                                      "\u039f\u03a0\u0398\u03a1\u03a3\u03a4\u03a5\u03c2\u2126\u039e\u03a8\u0396"))
+_SYMBOL.update(zip(range(0x61, 0x7B), "\u03b1\u03b2\u03c7\u03b4\u03b5\u03c6\u03b3\u03b7\u03b9\u03d5\u03ba\u03bb\u00b5\u03bd"
+                                      "\u03bf\u03c0\u03b8\u03c1\u03c3\u03c4\u03c5\u03d6\u03c9\u03be\u03c8\u03b6"))
+_SYMBOL.update(zip(range(0xA0, 0xF0), "\u20ac\u03d2\u2032\u2264\u2044\u221e\u0192\u2663\u2666\u2665\u2660\u2194\u2190\u2191"
+                                      "\u2192\u2193\u00b0\u00b1\u2033\u2265\u00d7\u221d\u2202\u2022\u00f7\u2260\u2261\u2248"
+                                      "\u2026\uf8e6\uf8e7\u21b5\u2135\u2111\u211c\u2118\u2297\u2295\u2205\u2229\u222a\u2283"
+                                      "\u2287\u2284\u2282\u2286\u2208\u2209\u2220\u2207\uf6da\uf6d9\uf6db\u220f\u221a\u22c5"
+                                      "\u00ac\u2227\u2228\u21d4\u21d0\u21d1\u21d2\u21d3\u25ca\u2329\uf8e8\uf8e9\uf8ea\u2211"
+                                      "\uf8eb\uf8ec\uf8ed\uf8ee\uf8ef\uf8f0\uf8f1\uf8f2\uf8f3\uf8f4"))
+_SYMBOL.update(zip(range(0xF1, 0xFF), "\u232a\u222b\u2320\uf8f5\u2321\uf8f6\uf8f7\uf8f8\uf8f9\uf8fa\uf8fb\uf8fc\uf8fd\uf8fe"))
+
+
+def _e_symbol(nume: object) -> bool:
+    """Fontul Symbol (și copiile lui încorporate, „ABCDEF+Symbol”, „SymbolMT”)."""
+    return isinstance(nume, str) and bool(re.fullmatch(r"(?:[A-Z]{6}\+)?Symbol(?:MT)?(?:,.*|-.*)?", str(nume)))
+
+
+def _semn_de_control(t: str) -> bool:
+    """Un cod care iese ca semn de control (U+0000–U+001F, U+007F) nu e literă: pdftotext nu-l scrie (1.7)."""
+    return bool(t) and all((ord(c) < 0x20 and c not in "\t\n\f\r") or ord(c) == 0x7F for c in t)
+
 
 class Font:
     def __init__(self, doc: Document, dic: dict, nr: int | None):
@@ -507,6 +539,9 @@ class Font:
             elif self.latimi:
                 v = sorted(self.latimi.values())
                 self.latime_implicita = v[len(v) // 2]
+        if sub != "Type0" and _e_symbol(doc.rezolva(dic.get("BaseFont"))) and (
+                enc is None or (isinstance(enc, dict) and enc.get("BaseEncoding") is None)):
+            self.baza.update(_SYMBOL)       # 1.7: codificarea proprie a fontului Symbol (Differences o pot schimba)
         if isinstance(enc, dict):
             dif = doc.rezolva(enc.get("Differences")) or []
             cod = 0
@@ -661,7 +696,7 @@ def _interpreteaza(date: bytes, res: dict, doc: Document, ctm: list, bucati: lis
             dx = (w * marime + tc + (tw if c == 32 and not (font and font.doi_octeti) else 0.0)) * tz
             tm = _inm([1, 0, 0, 1, dx, 0], tm)
             x2, _y2, _h = pozitie()
-            if text:
+            if text and not _semn_de_control(text):
                 bucati.append([x, y, x2, h, text])
 
     def muta(m) -> None:

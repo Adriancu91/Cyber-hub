@@ -816,7 +816,7 @@ class TestCititor16(unittest.TestCase):
             self.assertEqual((v["grupuri"], v["la_fel"], v["scoase_nepotrivire"]), (2, 2, []))
             self.assertEqual(r["itemi_pe_parte"], {"R4-EN-MAT": 2})
             self.assertEqual(r["scoase_bac_e_c_istorie"], 2)
-            self.assertEqual(r["versiune"], "1.6")
+            self.assertEqual(r["versiune"], cz.VERSIUNE)
             num = r["fisiere"][0]["numarate"]
             self.assertEqual(num["itemi numerotați în Subiectul I"], 2)
             self.assertEqual(num["semne „a) b) c) d)” (Subiectul I)"], 2)
@@ -848,6 +848,159 @@ class TestCititor16(unittest.TestCase):
         self.assertEqual(cz.de_ce_fara_litera(s, 2), "mai multe litere la item")
         self.assertEqual(cz.de_ce_fara_litera(s, 3), "nicio literă a)–d) la item")
         self.assertEqual(cz.de_ce_fara_litera(s, 7), "itemul nu e găsit în barem")
+
+
+def pdf_cu_symbol(flux: bytes) -> bytes:
+    """Un PDF de o pagină, scris de mână: /F1 Courier (WinAnsi) și /F2 **Symbol fără /Encoding și fără /ToUnicode** —
+    cum pune Word semnele −, π, ⋅, →, ≥ în formulele vechi. Lățimile scrise (600), ca ambii cititori să socotească la
+    fel unde se termină fiecare literă."""
+    latimi = b"/FirstChar 32 /LastChar 255 /Widths [" + b" ".join([b"600"] * 224) + b"]"
+    ob = {1: b"<< /Type /Catalog /Pages 2 0 R >>", 2: b"<< /Type /Pages /Kids [3 0 R] /Count 1 >>",
+          3: b"<< /Type /Page /Parent 2 0 R /MediaBox [0 0 595 842] /Contents 4 0 R /Resources << /Font << /F1 5 0 R "
+             b"/F2 6 0 R >> >> >>",
+          4: b"<< /Length %d >>\nstream\n" % len(flux) + flux + b"\nendstream",
+          5: b"<< /Type /Font /Subtype /Type1 /BaseFont /Courier /Encoding /WinAnsiEncoding " + latimi + b" >>",
+          6: b"<< /Type /Font /Subtype /Type1 /BaseFont /Symbol " + latimi + b" >>"}
+    out = bytearray(b"%PDF-1.4\n")
+    poz = {}
+    for i in sorted(ob):
+        poz[i] = len(out)
+        out += b"%d 0 obj\n" % i + ob[i] + b"\nendobj\n"
+    n = max(ob) + 1
+    x = len(out)
+    out += b"xref\n0 %d\n0000000000 65535 f \n" % n
+    for i in range(1, n):
+        out += b"%010d 00000 n \n" % poz[i]
+    out += b"trailer\n<< /Size %d /Root 1 0 R >>\nstartxref\n%d\n%%%%EOF\n" % (n, x)
+    return bytes(out)
+
+
+# Probe de tăiere făcute de mână (nu itemi de examen): un barem EN cu rândul de instrucțiuni „SUBIECTUL I și
+# SUBIECTUL al II-lea: …” înaintea tabelelor, și un subiect / barem de română cu variantele „a. b. c. d.”.
+BAREM_CU_INSTRUCTIUNI = ["BAREM DE EVALUARE ȘI DE NOTARE", "SUBIECTUL I și SUBIECTUL al II-lea:",
+                         "• Se punctează doar rezultatul, astfel: fie punctajul maxim, fie 0 puncte.",
+                         "SUBIECTUL al III-lea", "• Pentru orice soluție corectă se acordă punctajul.",
+                         "SUBIECTUL I (30 de puncte)", "1. c) 5p", "2. a) 5p", "3. b) 5p",
+                         "SUBIECTUL al II-lea (30 de puncte)", "1. d) 5p",
+                         "SUBIECTUL al III-lea (30 de puncte)", "1. ceva 2p"]
+SUBIECT_RO = ["SUBIECTUL I (60 de puncte)", "Citește textul de probă de mai jos.",
+              "Acesta este un text de probă pentru cititor,", "scris de mână doar pentru test, destul de lung.",
+              "A.", "1. Alege varianta corectă pentru întrebarea de probă unu.",
+              "a. prima variantă", "b. a doua variantă", "c. a treia variantă", "d. a patra variantă",
+              "2. Alege varianta corectă pentru întrebarea de probă doi.",
+              "a. alfa;", "b. beta;", "c. gama;", "d. delta.",
+              "3. Scrie un enunț de probă fără variante.",
+              "SUBIECTUL al II-lea (30 de puncte)", "Scrie o compunere de probă."]
+BAREM_RO = ["SUBIECTUL I (60 de puncte)", "A.", "1. Răspuns corect: c. 2p", "2. b) 2p", "3. orice enunț 2p",
+            "SUBIECTUL al II-lea (30 de puncte)", "Compunerea: 30p"]
+
+
+class TestCititor17(unittest.TestCase):
+    """Versiunea 1.7 (raportul din 24 dec 03:05: 38 de grupuri, 20 la fel; EN română 0 itemi): fontul Symbol fără
+    /ToUnicode, semnele de control, titlul de Subiect repetat într-un rând de instrucțiuni, variantele „a. b. c. d.” la
+    română, forma diferențelor dintre cititori (doar numere)."""
+
+    def test_symbol_fara_tounicode(self):
+        f = b"BT /F1 11 Tf 1 0 0 1 50 800 Tm (x ) Tj /F2 11 Tf <2D70D7AEB344A2> Tj /F1 11 Tf ( 1) Tj ET\n"
+        with tempfile.TemporaryDirectory() as d:
+            c = Path(d) / "a.pdf"
+            c.write_bytes(pdf_cu_symbol(f))
+            t, _ = pdftext.text_pdf(c, "propriu")
+            self.assertEqual(t.strip(), "x −π⋅→≥∆′ 1")                  # 1.6 dădea „x -p×®³D¢ 1”
+            if shutil.which("pdftotext"):
+                t2, _ = pdftext.text_pdf(c, "pdftotext")
+                self.assertEqual(t2.split(), t.split())
+        self.assertTrue(pdftext._e_symbol("ABCDEF+Symbol"))
+        self.assertTrue(pdftext._e_symbol("SymbolMT"))
+        self.assertFalse(pdftext._e_symbol("Times-Roman"))
+
+    def test_semnele_de_control_nu_se_scriu(self):
+        f = b"BT /F1 11 Tf 1 0 0 1 50 800 Tm (ab\x01\x01cd) Tj ET\n"
+        with tempfile.TemporaryDirectory() as d:
+            c = Path(d) / "a.pdf"
+            c.write_bytes(pdf_cu_symbol(f))
+            t, _ = pdftext.text_pdf(c, "propriu")
+            self.assertNotIn("\x01", t)
+            self.assertEqual(t.replace(" ", "").strip(), "abcd")
+        self.assertTrue(pdftext._semn_de_control("\x01"))
+        self.assertFalse(pdftext._semn_de_control("a"))
+        self.assertFalse(pdftext._semn_de_control(" "))
+
+    def test_titlul_repetat_in_instructiuni(self):
+        text = cz.curata("\n".join(BAREM_CU_INSTRUCTIUNI))
+        s = cz.sectiuni(text)
+        self.assertEqual(cz.litera_din_barem(s["I"], 1), "c")            # 1.6: None („niciun item numerotat”)
+        self.assertEqual(cz.litera_din_barem(s["I"], 3), "b")
+        self.assertEqual(cz.litera_din_barem(s["II"], 1), "d")
+        t = cz.titluri(text)
+        self.assertEqual(t["titlul Subiectul I"], 2)
+        self.assertEqual(t["titlul Subiectul I, cu itemi după el"], 1)
+        # fără itemi nicăieri: rămâne prima apariție, ca înainte
+        self.assertIn("Se punctează", cz.sectiuni(cz.curata("SUBIECTUL I\nSe punctează\nSUBIECTUL I\nNimic"))["I"])
+        # subiectul obișnuit (un singur titlu pe Subiect) nu se schimbă
+        sub = cz.sectiuni(cz.curata("\n".join(SUBIECT_MAT)))
+        self.assertEqual(len(cz.itemi_numerotati(sub["I"])[1]), 3)
+
+    def test_romana_a_punct(self):
+        r = cz.taie_variante("Alege varianta de probă.\na. prima variantă\nb. a doua\nc. a treia\nd. a patra\n",
+                             cz._VARIANTA_PUNCT)
+        self.assertEqual(r, ("Alege varianta de probă.", ["prima variantă", "a doua", "a treia", "a patra"]))
+        # implicit (matematica) „a.” nu e variantă
+        self.assertEqual(cz.taie_variante("Alege varianta de probă.\na. unu\nb. doi\nc. trei\nd. patru"),
+                         "fără variante a)–d)")
+        # litera urmată de punct în mijlocul unui cuvânt sau a unei prescurtări nu e variantă
+        self.assertEqual(cz.taie_variante("Enunț de probă cu cuvântul etc. și ceva.", cz._VARIANTA_PUNCT),
+                         "fără variante a)–d)")
+        s = cz.sectiuni(cz.curata("\n".join(BAREM_RO)))["I"]
+        ambele = (cz._VARIANTA, cz._VARIANTA_PUNCT)
+        self.assertEqual(cz.litera_din_barem(s, 1, ambele), "c")
+        self.assertEqual(cz.litera_din_barem(s, 2, ambele), "b")
+        self.assertIsNone(cz.litera_din_barem(s, 1))                     # matematica: doar „c)”
+        self.assertEqual(cz.fel_barem("Răspuns corect: c. 2p"), ["„c.”", "„răspuns corect”"])
+
+    def test_forma_diferentei_doar_numere(self):
+        g = [{"id": "g-v0", "prompt": "Enunț:\nx2 + 1\nRezolvare:\n", "raspuns": "rândul unu", "corect": None}]
+        h = [{"id": "g-v0", "prompt": "Enunț:\n2\nx + 1\nRezolvare:\n", "raspuns": "rândul unu", "corect": None}]
+        r = cz.de_ce_nepotrivire(g, h)
+        self.assertEqual(r["fel"], "aceleași semne, altă ordine")
+        self.assertEqual((r["randuri_1"], r["randuri_2"]), (4, 5))
+        self.assertGreaterEqual(r["bucati_diferite"], 1)
+        self.assertTrue(all(isinstance(x, int) for x in r["marimi_bucati"]))
+        self.assertIsInstance(r["prima_diferenta_procent"], int)
+        self.assertTrue(set(r["semne_in_bucati_la_primul"]) <= {"cifre", "semne matematice", "alte semne",
+                                                               "litere fără diacritice",
+                                                               "litere cu diacritice sau alte alfabete"})
+
+    def _dosar_ro(self, d: Path) -> None:
+        (d / "fisiere").mkdir()
+        fis = []
+        for nume, randuri, fel in (("EN_VIII_2026_Limba_si_literatura_romana_var_03.pdf", SUBIECT_RO, "subiect"),
+                                   ("EN_VIII_2026_Limba_si_literatura_romana_bar_03.pdf", BAREM_RO, "barem")):
+            fara = str.maketrans("șțăȘȚĂ", "staSTA")              # fontul de probă e WinAnsi (fără ș, ț, ă)
+            fl = b"".join(_rand(50, 800 - 18 * k, r.translate(fara)) for k, r in enumerate(randuri))
+            c = d / "fisiere" / nume
+            c.write_bytes(pdf_cu_forme(fl))
+            fis.append({"url": "http://subiecte.edu.ro/2026/x/" + nume, "nume": nume, "examen": "EN",
+                        "proba": "romana", "sesiune": "examen", "fel": fel, "an": 2026,
+                        "octeti": c.stat().st_size, "sha256": sha256_fisier(c), "fisier_local": "fisiere/" + nume})
+        (d / "MANIFEST_R4_SURSE.json").write_text(json.dumps({"fisiere": fis}), encoding="utf-8")
+
+    @unittest.skipUnless(shutil.which("pdftotext"), "pdftotext lipsește")
+    def test_cap_la_cap_romana_cu_ambii_cititori(self):
+        with tempfile.TemporaryDirectory() as d:
+            dest = Path(d)
+            self._dosar_ro(dest)
+            r = cz.construieste(dest, "propriu", "pdftotext")
+            v = r["verificare_al_doilea_cititor"]
+            self.assertEqual((v["grupuri"], v["la_fel"], v["scoase_nepotrivire"]), (2, 2, []))
+            self.assertEqual(r["itemi_pe_parte"], {"R4-EN-RO": 2})
+            num = r["fisiere"][0]["numarate"]
+            self.assertEqual(num["română: variante tăiate după „a. b. c. d.”"], 2)
+            self.assertEqual(num["barem: litera scrisă „c.”"], 1)
+            itemi = [json.loads(x) for x in (dest / cz.ITEMI).read_text(encoding="utf-8").splitlines()]
+            corecte = {x["grup"]: x["raspuns"] for x in itemi if x["corect"]}
+            self.assertEqual(sorted(corecte.values()), [" a treia varianta", " beta;"])
+            self.assertTrue(all(x["pasaj"] and x["prompt"].startswith("Text: ") for x in itemi))
 
 
 if __name__ == "__main__":

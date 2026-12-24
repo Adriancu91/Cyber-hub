@@ -12,7 +12,8 @@ Intră: `MANIFEST_R4_SURSE.json` + PDF-urile din `--dest/fisiere/`. Iese, tot î
 Părțile (fixate în `PREINREGISTRARE.md`, înainte de orice cifră):
 - **R4-EN-MAT**: EN VIII matematică, Subiectele I și II — itemi cu variantele a)–d) din subiect; varianta corectă =
   litera din barem. Se notează alegerea (biți pe variantă, ca la RAT-1).
-- **R4-EN-RO**: EN VIII română — doar itemii cu variantele a)–d) din subiect și o singură literă la acel item în barem;
+- **R4-EN-RO**: EN VIII română — doar itemii cu variantele a)–d) din subiect (scrise „a)” sau, de la 1.7, „a.”) și o
+  singură literă la acel item în barem;
   promptul are în față textul (textele) de la începutul subiectului.
 - **R4-BAC-MAT** (informativ): Bac E.c, Subiectul I — biți pe octet pe rezolvarea din barem (fără punctaje),
   cu enunțul în față.
@@ -24,6 +25,7 @@ nu a intrat. Nimic nu e completat, ghicit sau rescris: textul e cel din PDF, nor
 from __future__ import annotations
 
 import argparse
+import difflib
 import json
 import re
 import sys
@@ -36,7 +38,7 @@ from comun import (DATA_REGULII, TEMEI, alta_proba_e_c, cheie_pereche, normalize
                    sha256_fisier)
 from pdftext import PdfNecitit, text_pdf  # noqa: E402
 
-VERSIUNE = "1.6"
+VERSIUNE = "1.7"
 ITEMI = "itemi_r4.jsonl"
 MANIFEST_SURSE = "MANIFEST_R4_SURSE.json"
 LITERE = "abcd"
@@ -48,6 +50,9 @@ _SUBSOL = re.compile(r"(?i)^(?:pagina\s+\d+\s+din\s+\d+|probă\s+scrisă.*|evalu
                      r"model|\d+\s*/\s*\d+|•\s*toate\s+subiectele.*|•\s*timpul\s+de\s+lucru.*|•\s*se\s+acordă.*)$")
 _ITEM = re.compile(r"(?m)^\s*(?:\(?\d+\s*p(?:uncte)?\)?\s+)?(\d{1,2})\.\s+(?=\S)")
 _VARIANTA = re.compile(r"(?<![0-9A-Za-zĂÂÎȘȚăâîșț])([a-d])\)\s*")
+# 1.7, DOAR la română (EN VIII): variantele sunt scrise „a. b. c. d.” (raportul din 24 dec 03:05: 4 itemi pe fișier,
+# 0 cu „a)”). Litera, punctul, apoi un spațiu sau capăt de rând; nu după o literă, o cifră sau alt punct.
+_VARIANTA_PUNCT = re.compile(r"(?<![0-9A-Za-zĂÂÎȘȚăâîșț.])([a-d])\.(?:[ \t]+|\n\s*|$)")
 _PUNCTAJ = re.compile(r"(?<![0-9A-Za-z])\d+\s*p(?:uncte)?\b\.?")
 
 
@@ -56,15 +61,39 @@ def curata(text: str) -> str:
     return "\n".join(rand)
 
 
-def sectiuni(text: str) -> dict[str, str]:
-    """„I” / „II” / „III” → textul acelei secțiuni (de la titlu până la titlul următor)."""
+def _toate_sectiunile(text: str) -> list[tuple[str, str]]:
     poz = [(m.start(), m.end(), (m.group(1) or m.group(2)).upper()) for m in _SUBIECT.finditer(text)]
+    return [(nume, text[b: poz[k + 1][0] if k + 1 < len(poz) else len(text)]) for k, (_a, b, nume) in enumerate(poz)]
+
+
+def sectiuni(text: str) -> dict[str, str]:
+    """„I” / „II” / „III” → textul acelei secțiuni (de la titlu până la titlul următor).
+
+    Un titlu poate apărea de mai multe ori (în subsol, sau într-un rând de instrucțiuni ca „SUBIECTUL I și SUBIECTUL
+    al II-lea: se punctează doar rezultatul …”, cum au baremele EN). Se ia **prima apariție după care vin itemi
+    numerotați** (1., 2., …); dacă nicio apariție nu are itemi, prima (1.7: înainte se lua mereu prima, iar la baremele
+    EN matematică Subiectul I ieșea gol — „niciun item numerotat în barem” la 19 itemi)."""
     rez: dict[str, str] = {}
-    for k, (a, b, nume) in enumerate(poz):
-        sf = poz[k + 1][0] if k + 1 < len(poz) else len(text)
-        if nume not in rez:                 # prima apariție (titlurile se repetă uneori în subsol)
-            rez[nume] = text[b:sf]
+    cu_itemi: set[str] = set()
+    for nume, bucata in _toate_sectiunile(text):
+        if nume in cu_itemi:
+            continue
+        if itemi_numerotati(bucata)[1]:
+            rez[nume] = bucata
+            cu_itemi.add(nume)
+        elif nume not in rez:
+            rez[nume] = bucata
     return rez
+
+
+def titluri(text: str) -> Counter:
+    """Doar pentru raport (1.7): de câte ori apare titlul fiecărui Subiect și câte apariții au itemi după ele."""
+    c: Counter = Counter()
+    for nume, bucata in _toate_sectiunile(text):
+        c[f"titlul Subiectul {nume}"] += 1
+        if itemi_numerotati(bucata)[1]:
+            c[f"titlul Subiectul {nume}, cu itemi după el"] += 1
+    return c
 
 
 def itemi_numerotati(sect: str) -> tuple[str, list[tuple[int, str]]]:
@@ -89,9 +118,9 @@ def _un_rand(t: str) -> str:
     return " ".join(_PUNCTAJ.sub(" ", t).split())
 
 
-def taie_variante(item: str) -> tuple[str, list[str]] | str:
-    """(enunț, [a, b, c, d]) sau motivul pentru care itemul nu intră."""
-    m = list(_VARIANTA.finditer(item))
+def taie_variante(item: str, tipar: re.Pattern = _VARIANTA) -> tuple[str, list[str]] | str:
+    """(enunț, [a, b, c, d]) sau motivul pentru care itemul nu intră. `tipar`: „a)” (implicit) sau „a.” (română)."""
+    m = list(tipar.finditer(item))
     if not m:
         return "fără variante a)–d)"
     # ultima apariție a fiecărei litere, în ordine a < b < c < d
@@ -123,24 +152,43 @@ def taie_variante(item: str) -> tuple[str, list[str]] | str:
     return enunt, var
 
 
-def litera_din_barem(sect_barem: str, numar: int) -> str | None:
-    """Litera de la itemul `numar` din barem, doar dacă e una singură (altfel None)."""
+def _litere(t: str, tipare: tuple) -> set[str]:
+    return {x.group(1) for tp in tipare for x in tp.finditer(t)}
+
+
+def litera_din_barem(sect_barem: str, numar: int, tipare: tuple = (_VARIANTA,)) -> str | None:
+    """Litera de la itemul `numar` din barem, doar dacă e una singură (altfel None). La română (1.7) litera poate fi
+    scrisă „c)” sau „c.” — tot una singură trebuie să fie, cu oricare din semne."""
     _ina, itemi = itemi_numerotati(sect_barem)
     for n, t in itemi:
         if n == numar:
-            litere = {x.group(1) for x in _VARIANTA.finditer(t)}
+            litere = _litere(t, tipare)
             return litere.pop() if len(litere) == 1 else None
     return None
 
 
-def de_ce_fara_litera(sect_barem: str, numar: int) -> str:
+def de_ce_fara_litera(sect_barem: str, numar: int, tipare: tuple = (_VARIANTA,)) -> str:
     """Doar pentru raport (1.6): de ce `litera_din_barem` a dat None."""
     _ina, itemi = itemi_numerotati(sect_barem)
     for n, t in itemi:
         if n == numar:
-            k = len({x.group(1) for x in _VARIANTA.finditer(t)})
+            k = len(_litere(t, tipare))
             return "nicio literă a)–d) la item" if k == 0 else "mai multe litere la item"
     return "itemul nu e găsit în barem" if itemi else "niciun item numerotat în barem"
+
+
+def fel_barem(t: str) -> list[str]:
+    """Doar pentru raport (1.7): cum e scrisă litera la un item din barem (fără texte)."""
+    rez = []
+    if _VARIANTA.search(t):
+        rez.append("„c)”")
+    if _VARIANTA_PUNCT.search(t):
+        rez.append("„c.”")
+    if re.search(r"(?i)r[ăa]spuns(?:ul)?\s+corect", t):
+        rez.append("„răspuns corect”")
+    if not rez:
+        rez.append("fără literă cu semn")
+    return rez
 
 
 # Semnele de variantă pe care le numărăm la raport (1.6), ca să se vadă fără texte cum sunt scrise variantele la
@@ -191,21 +239,32 @@ def itemi_alegere(doc_id: str, examen: str, subiect: str, barem: str, meta: dict
             continue
         inainte, itemi = itemi_numerotati(s_sub[sect])
         raport["numarate"][f"itemi numerotați în Subiectul {sect}"] += len(itemi)
+        _ib, itemi_b = itemi_numerotati(s_bar[sect])
+        raport["numarate"][f"barem: itemi numerotați în Subiectul {sect}"] += len(itemi_b)
         pasaj = pasaj_romana(inainte) if examen == "R4-EN-RO" else ""
+        tipare = (_VARIANTA, _VARIANTA_PUNCT) if examen == "R4-EN-RO" else (_VARIANTA,)
         for n, t in itemi:
             for fel in semne_variante(t):
                 raport["numarate"][f"semne „{fel}” (Subiectul {sect})"] += 1
             tv = taie_variante(t)
+            if examen == "R4-EN-RO" and tv == "fără variante a)–d)":
+                tv = taie_variante(t, _VARIANTA_PUNCT)          # 1.7: la română variantele sunt „a. b. c. d.”
+                if not isinstance(tv, str):
+                    raport["numarate"]["română: variante tăiate după „a. b. c. d.”"] += 1
             if isinstance(tv, str):
                 if examen == "R4-EN-MAT" or tv != "fără variante a)–d)":
                     raport["motive"][tv] += 1
                 else:
                     raport["numarate"]["română: itemi fără a)–d) (nu sunt cu alegere)"] += 1
                 continue
-            lit = litera_din_barem(s_bar[sect], n)
+            for nb, tb in itemi_b:
+                if nb == n:
+                    for fel in fel_barem(tb):
+                        raport["numarate"][f"barem: litera scrisă {fel}"] += 1
+            lit = litera_din_barem(s_bar[sect], n, tipare)
             if lit is None:
                 raport["motive"]["litera din barem lipsește sau nu e una singură"] += 1
-                raport["numarate"]["barem: " + de_ce_fara_litera(s_bar[sect], n)] += 1
+                raport["numarate"]["barem: " + de_ce_fara_litera(s_bar[sect], n, tipare)] += 1
                 continue
             enunt, var = tv
             grup = f"{doc_id}-s{sect}-{n:02d}"
@@ -296,6 +355,8 @@ def _itemi(dest: Path, man: dict, extractor: str, scrie_text: bool) -> tuple[lis
                 "sha256_subiect": sub["sha256"], "sha256_barem": bar["sha256"], "temei": TEMEI}
         raport = {"subiect": sub["nume"], "barem": bar["nume"], "examen": ex, "intrati": 0, "motive": Counter(),
                   "numarate": Counter(), "extractor": folosit[sub["sha256"]]}
+        raport["numarate"].update(titluri(texte[sub["sha256"]]))
+        raport["numarate"].update({"barem: " + k: v for k, v in titluri(texte[bar["sha256"]]).items()})
         fn = itemi_alegere if ex in ("R4-EN-MAT", "R4-EN-RO") else itemi_biti
         itemi += fn(doc_id, ex, texte[sub["sha256"]], texte[bar["sha256"]], meta, raport)
         raport["motive"] = dict(raport["motive"])
@@ -356,7 +417,27 @@ def de_ce_nepotrivire(g1: list[dict], g2: list[dict]) -> dict:
             "unde": dict(sorted(parti.items())), "lungime_1": len(t1), "lungime_2": len(t2),
             "doar_la_primul": dict(sorted(fel1.items())), "doar_la_al_doilea": dict(sorted(fel2.items())),
             "semne_doar_la_primul": {_nume_semn(c): n for c, n in doar1.most_common(6)},
-            "semne_doar_la_al_doilea": {_nume_semn(c): n for c, n in doar2.most_common(6)}}
+            "semne_doar_la_al_doilea": {_nume_semn(c): n for c, n in doar2.most_common(6)},
+            **forma_diferentei(d1, d2, t1, t2)}
+
+
+def forma_diferentei(d1: dict, d2: dict, t1: str, t2: str) -> dict:
+    """Doar numere (1.7): cum arată locurile unde cei doi cititori nu dau la fel — câte bucăți, cât de mari, ce fel de
+    semne sunt în ele, unde începe prima (în procente din lungime) și câte rânduri are textul la fiecare cititor.
+    Așa se vede, fără texte, dacă e un exponent mutat, o fracție, un rând rupt în două sau o coloană."""
+    sm = difflib.SequenceMatcher(None, t1, t2, autojunk=False)
+    bucati = [op for op in sm.get_opcodes() if op[0] != "equal"]
+    fel = Counter()
+    for _tag, a1, a2, _b1, _b2 in bucati:
+        for c in t1[a1:a2]:
+            fel[_fel_semn(c)] += 1
+    def randuri(d: dict) -> int:
+        return sum(len([r for r in (d[k]["prompt"] + d[k]["raspuns"]).split("\n") if r.strip()]) for k in sorted(d))
+    return {"bucati_diferite": len(bucati),
+            "marimi_bucati": sorted((max(a2 - a1, b2 - b1) for _t, a1, a2, b1, b2 in bucati), reverse=True)[:10],
+            "semne_in_bucati_la_primul": dict(sorted(fel.items())),
+            "prima_diferenta_procent": round(100 * bucati[0][1] / max(len(t1), 1)) if bucati else None,
+            "randuri_1": randuri(d1), "randuri_2": randuri(d2)}
 
 
 def construieste(dest: Path, extractor: str, al_doilea: str | None = None) -> dict:
