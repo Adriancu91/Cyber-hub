@@ -1,0 +1,46 @@
+{
+ "brat": "mini",
+ "samanta": 1,
+ "bucata_pana_la_pas": 1000,
+ "istoric": [
+  {
+   "pas": 0,
+   "nats_pe_simbol": 9.75599,
+   "biti_pe_octet": 3.61705,
+   "sec": 19.0
+  },
+  {
+   "pas": 250,
+   "pierdere_lot": 7.5276,
+   "nats_pe_simbol": 6.74056,
+   "biti_pe_octet": 2.49907,
+   "rata": 0.001,
+   "sec": 243.9
+  },
+  {
+   "pas": 500,
+   "pierdere_lot": 6.5125,
+   "nats_pe_simbol": 6.32049,
+   "biti_pe_octet": 2.34333,
+   "rata": 0.001,
+   "sec": 666.0
+  },
+  {
+   "pas": 750,
+   "pierdere_lot": 6.1703,
+   "nats_pe_simbol": 6.09359,
+   "biti_pe_octet": 2.25921,
+   "rata": 0.001,
+   "sec": 853.3
+  },
+  {
+   "pas": 1000,
+   "pierdere_lot": 5.9439,
+   "nats_pe_simbol": 5.9123,
+   "biti_pe_octet": 2.19199,
+   "rata": 0.001,
+   "sec": 1047.0
+  }
+ ],
+ "sec_bucata": 1047.1
+}
