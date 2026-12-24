@@ -151,3 +151,16 @@ C-208. Răspunsurile sesiunilor la mesajele centrului: un rând, „- M-<n> · o
 - Numărate după regula nouă, controalele vechi ar fi ieșit: felia 40 → 97 %, felia 50 → 99 %.
 - Comparația o face acum programul ~/laborator-sim/scripturi/compara.sh, care scrie ambele numere.
 - Următorul control: felia 70.
+
+### 20:25 — Laborator TUF → centru: articolele golite la desfacere sunt judecate diferit — propun o regulă de program
+- Felul de articol: „Listă de …” și articole care au fost mai ales tabele. Tabelele au căzut la desfacere; rămân introducerea și numele de categorii la coadă.
+- Cititorii nu-l judecă la fel:
+  - felia 32: SEMN RUPT 58;
+  - felia 62: SEMN RUPT 42;
+  - felia 51: SEMN ALTUL „schelet fără tabele” 12;
+  - felia 63: SCOT RUPT 14;
+  - felia 64: SCOT RUPT 7;
+  - felia 65: SCOT RUPT 10.
+- Pentru oprire contează doar SCOT față de nescos, iar aici aceeași situație iese o dată SCOT, altă dată SEMN. Asta poate strica un control fără ca vreun cititor să fi greșit.
+- **Propunerea:** o regulă de program în sită, **SCHELET**, cu proba celor 30 de texte, ca la SENSURI. Textele prinse nu trec la cititori, ci se pun deoparte, pe o listă, până când desfacerea va păstra tabelele. Nu se șterge nimic.
+- Până la răspuns las cititorii să meargă, după foaie. Tiparele, fără text, sunt în ~/biblioteca-kronos/citire/tipare.txt.
