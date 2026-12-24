@@ -1,0 +1,2198 @@
+diff --git a/kernel/Cargo.toml b/kernel/Cargo.toml
+index 5d11f5e0..3cf753ff 100644
+--- a/kernel/Cargo.toml
++++ b/kernel/Cargo.toml
+@@ -274,6 +274,8 @@ test-cauta = ["qemu-test"]
+ test-cautare-globala = ["qemu-test"]
+ # Echipa 25: /bin/desface (Kronos's new exams unpacked without Python) on small invented exams (scenario disk=desface.img).
+ test-desface = ["qemu-test"]
++# Echipa 25: /bin/desface context --parquet (the C2 / C3 texts straight from small invented parquet files, disk=desface-parquet.img).
++test-desface-parquet = ["qemu-test"]
+ test-setari-mutare = ["qemu-test"]
+ test-musafir = ["qemu-test"]
+ test-descarca = ["qemu-test"]
+diff --git a/kernel/src/main.rs b/kernel/src/main.rs
+index 85753bc5..e7edf4f5 100644
+--- a/kernel/src/main.rs
++++ b/kernel/src/main.rs
+@@ -852,6 +852,9 @@ fn run_tests() -> ! {
+     #[cfg(feature = "test-desface")]
+     tests::desface::run();
+ 
++    #[cfg(feature = "test-desface-parquet")]
++    tests::desface_parquet::run();
++
+     #[cfg(feature = "test-kronos-calc")]
+     tests::kronos::run();
+ 
+diff --git a/kernel/src/tests/desface_parquet.rs b/kernel/src/tests/desface_parquet.rs
+new file mode 100644
+index 00000000..61464597
+--- /dev/null
++++ b/kernel/src/tests/desface_parquet.rs
+@@ -0,0 +1,46 @@
++//! `desface context … --parquet` (the C2 / C3 texts straight from the FineWeb-2 parquet file) on small invented parquet
++//! files written by pyarrow (tests/disk/desface-parquet): zstd with v1 pages and a dictionary, Snappy with v2 pages, then
++//! the refusals, which must leave no unpacked file behind. `tools/after-desface-parquet.sh` compares the files written with
++//! those of Kronos's own `construieste.py`. Every frame must come back.
++
++use crate::mem::frame;
++
++fn desface(args: &[&str]) -> i64 {
++    let mut all = alloc::vec!["desface"];
++    all.extend_from_slice(args);
++    let id = crate::proc::spawn_path("/bin/desface", &all).expect("desface nu porneste");
++    crate::proc::wait(id)
++}
++
++pub fn run() {
++    let before = frame::free_frames();
++    crate::fs::create_dirs("/disk/dp/gata").expect("test: /disk/dp/gata");
++    crate::fs::create_dirs("/disk/dp/rele").expect("test: /disk/dp/rele");
++    for case in ["zstd", "v2"] {
++        let exam = alloc::format!("/disk/dp/{}", case);
++        let code = desface(&["context", &exam, &alloc::format!("/disk/dp/gata/{}", case), "--parquet", &alloc::format!("{}/fw.parquet", exam)]);
++        assert!(code == 0, "desface: context --parquet {} a esuat (cod {})", case, code);
++    }
++    let refused: [(&str, &[&str], i64); 7] = [
++        ("arhivare necunoscuta (gzip)", &["context", "/disk/dp/gzip", "/disk/dp/rele", "--parquet", "/disk/dp/gzip/fw.parquet"], 3),
++        ("alta suma a fisierului", &["context", "/disk/dp/zstd", "/disk/dp/rele", "--parquet", "/disk/dp/v2/fw.parquet"], 3),
++        ("un document lipsa", &["context", "/disk/dp/lipsa", "/disk/dp/rele", "--parquet", "/disk/dp/lipsa/fw.parquet"], 3),
++        ("un document fara text", &["context", "/disk/dp/gol", "/disk/dp/rele", "--parquet", "/disk/dp/gol/fw.parquet"], 3),
++        ("--parquet la cod", &["cod", "/disk/dp/zstd", "/disk/dp/rele", "--parquet", "/disk/dp/zstd/fw.parquet"], 2),
++        ("--texte si --parquet", &["context", "/disk/dp/zstd", "/disk/dp/rele", "--texte", "/disk/dp/zstd/fw.parquet", "--parquet", "/disk/dp/zstd/fw.parquet"], 2),
++        ("parquet lipsa", &["context", "/disk/dp/zstd", "/disk/dp/rele", "--parquet", "/disk/dp/nu-exista.parquet"], 4),
++    ];
++    for (what, args, want) in refused {
++        let code = desface(args);
++        assert!(code == want, "desface: {}: cod {}, astept {}", what, code, want);
++    }
++    let left = crate::fs::list("/disk/dp/rele").expect("test: /disk/dp/rele").len();
++    assert!(left == 0, "desface: refuzurile au lasat {} fisiere", left);
++
++    while crate::sched::alive() > 1 {
++        crate::sched::sleep_ms(10);
++    }
++    let after = frame::free_frames();
++    assert!(after == before, "desface: cadre pierdute ({} -> {})", before, after);
++    crate::info!("test: desface-parquet: C2 / C3 din parquet fara Python OK");
++}
+diff --git a/kernel/src/tests/mod.rs b/kernel/src/tests/mod.rs
+index abedb74c..bceb8a74 100644
+--- a/kernel/src/tests/mod.rs
++++ b/kernel/src/tests/mod.rs
+@@ -12,6 +12,8 @@ pub mod smp;
+ pub mod memory;
+ #[cfg(feature = "test-desface")]
+ pub mod desface;
++#[cfg(feature = "test-desface-parquet")]
++pub mod desface_parquet;
+ #[cfg(feature = "test-threads")]
+ pub mod threads;
+ #[cfg(feature = "test-kronos-calc")]
+diff --git a/tests/desface-parquet/SUME.txt b/tests/desface-parquet/SUME.txt
+new file mode 100644
+index 00000000..cc27bbd9
+--- /dev/null
++++ b/tests/desface-parquet/SUME.txt
+@@ -0,0 +1,4 @@
++16da66e4c7d048bb15dc2df2615cf3d87dddce2d2fb843559612af190aec7676  zstd/itemi_c1.jsonl
++e0a391f4355975617f14927fecab4e6a1f18e0a3fcd27586c4b0a1b760a017c2  zstd/itemi_c2.jsonl
++16da66e4c7d048bb15dc2df2615cf3d87dddce2d2fb843559612af190aec7676  v2/itemi_c1.jsonl
++e0a391f4355975617f14927fecab4e6a1f18e0a3fcd27586c4b0a1b760a017c2  v2/itemi_c2.jsonl
+diff --git a/tests/disk/desface-parquet/dp/gol/MANIFEST.json b/tests/disk/desface-parquet/dp/gol/MANIFEST.json
+new file mode 100644
+index 00000000..044fb3af
+--- /dev/null
++++ b/tests/disk/desface-parquet/dp/gol/MANIFEST.json
+@@ -0,0 +1,29 @@
++{
++ "nume": "proba fara sens",
++ "fisiere": {
++  "c1_pasaje.jsonl": {
++   "sha256": "a5d664ffa74a49ed87b7ede4807f7fbb797bb7d7e9447a2ebccb17dcfb169e92",
++   "octeti": 6491
++  },
++  "c1_intrebari.jsonl": {
++   "sha256": "9ec676ae18fba0322709235b6e7f29425f08785cfe0671ceb329abf084d86036",
++   "octeti": 375
++  },
++  "c2_documente.json": {
++   "sha256": "c6bbeb3717aa5f946bf53a3410d2af756da3ec320bec28db7a071c59855b80bf",
++   "octeti": 309
++  }
++ },
++ "desfacute": {
++  "itemi_c1.jsonl": {
++   "sha256": "16da66e4c7d048bb15dc2df2615cf3d87dddce2d2fb843559612af190aec7676",
++   "octeti": 174822,
++   "randuri": 60
++  },
++  "itemi_c2.jsonl": {
++   "sha256": "e0a391f4355975617f14927fecab4e6a1f18e0a3fcd27586c4b0a1b760a017c2",
++   "octeti": 84814,
++   "randuri": 15
++  }
++ }
++}
+diff --git a/tests/disk/desface-parquet/dp/gol/c1_intrebari.jsonl b/tests/disk/desface-parquet/dp/gol/c1_intrebari.jsonl
+new file mode 100644
+index 00000000..a099e1e0
+--- /dev/null
++++ b/tests/disk/desface-parquet/dp/gol/c1_intrebari.jsonl
+@@ -0,0 +1,3 @@
++{"id": "q50-0", "pasaj": "p50-9", "intrebare": "​ 😀", "variante": [". ȘTEFAN <>", "= = ", "<>", "ﬁ"], "corect": 0}
++{"id": "q50-1", "pasaj": "p50-5", "intrebare": "<>  ", "variante": ["\t măr", ",", "țară 5", "\r"], "corect": 2}
++{"id": "q50-2", "pasaj": "p50-1", "intrebare": "[] 12 țară \\", "variante": ["\r", "de \r", "१२", "x \u001f"], "corect": 0}
+diff --git a/tests/disk/desface-parquet/dp/gol/c1_pasaje.jsonl b/tests/disk/desface-parquet/dp/gol/c1_pasaje.jsonl
+new file mode 100644
+index 00000000..0ba030be
+--- /dev/null
++++ b/tests/disk/desface-parquet/dp/gol/c1_pasaje.jsonl
+@@ -0,0 +1,12 @@
++{"id": "p50-0", "link_original": "L4", "text": "\u200b \u00eenger \ufb01 \u015ftiu \u00a0 \u00e9 m\u0103r . \u00e9 \u021bar\u0103 c\u00e2ine \u001c . m\u0103r \u0967\u0968 1,200 \u0218TEFAN - \n \u0663 \u0163igan {} [] \u015ftiu \u2028 x \u0162ar\u0103 \u0162ar\u0103 \u00a0 \t m\u0103r \n \u00a0 \u007f \u015ftiu $ 3.5 \u0163igan \n - \u0663 p\u00e2ine m\u0103r \u00e9 c\u00e2ine = \n \u2003 \u0162ar\u0103 [] \ud835\udfd8 3.5 \u021bar\u0103 \u2028 \t . \u00a0 \ud83d\ude00 5 \u00e9 . <> \u001c \" \t \u0219coal\u0103 p\u00e2ine x    \u001c \ud83d\ude00 \u00a0"}
++{"id": "p50-1", "link_original": "L2", "text": "- \r   \u2028 \u2003 \\ \u00e9 \u00e9 de -    a \u001f \u00e9 \ud83d\ude00 \ud83d\ude00 x p\u00e2ine de \u007f {} , \u015ftiu \u00e9 \u0219coal\u0103 de - \u0663 . \u0218TEFAN \ud83d\ude00 \u0219coal\u0103 \\ , ' - \ufb01 \n \ud835\udfd8 {} \u00e9 {} \ud83d\ude00 \u0001 \n \u007f \u00e9 \ud835\udfd8 \u0163igan 1,200    \u0163igan m\u0103r \u0967\u0968 \u00a0 $ \u021bar\u0103 \u200b de $ \u001c a \\ 12 \u015ftiu de 1,200 \u0663 \u200b \u0218TEFAN \u001f \u0162ar\u0103 \u0162ar\u0103 c\u00e2ine    - <> [] \ufb01 \n = = \\ a 1,200 \u00e9 1,200 12"}
++{"id": "p50-2", "link_original": "L2", "text": "\u007f \u2003   \u0967\u0968 - \u0218TEFAN . \u0163igan \" a = . {} \u001f \u007f 3.5 \u00e9 \u00eenger <> \u021bar\u0103 - 12 \u00eenger \u00eenger \ufb01 1,200 \ud83d\ude00 \u00a0 <>    \r de = \t ' \u2003 - \u00e9 \u200b \u001f \u0162ar\u0103 1,200 \u0219coal\u0103 \r a c\u00e2ine \\ 1,200 p\u00e2ine x \u001c \u0163igan 3.5 $ a \u021bar\u0103 \r \\ \u015ftiu \u015ftiu \u2003 \u0219coal\u0103 a \\ \u0218TEFAN \ufb01 \u200b \u00e9 x [] \u001c \\ \r \\ \u00e9 \u021bar\u0103 a \u00a0 \u015ftiu \u001c \ufb01"}
++{"id": "p50-3", "link_original": "L2", "text": "\t ana , \u0001 \ud835\udfd8 \t \u007f   . \u015ftiu , \u007f \u2028 {} \ud83d\ude00    \\ \u00e9 \u001c p\u00e2ine \u021bar\u0103 \u0967\u0968 x \u0162ar\u0103 - c\u00e2ine \\ \u0663 \t \ufb01 = \u0218TEFAN \u001c 1,200 ana   - \u2003 m\u0103r .   \u001f \" m\u0103r = \u0218TEFAN de \u0162ar\u0103 1,200 \u0967\u0968    a \u200b 3.5 12 - \ufb01 . \u015ftiu \ud83d\ude00 <> \" \u00eenger 3.5 \u0162ar\u0103 \u2028 \u007f \u007f . {} \t ana <> - $ \ud835\udfd8 x \t 3.5 x \u0218TEFAN \r \u0967\u0968 = \u001f 12 p\u00e2ine p\u00e2ine \t \u0001 \u021bar\u0103 \u00eenger \u0967\u0968 {} de \t \u0218TEFAN \n \" \\"}
++{"id": "p50-4", "link_original": "L1", "text": "\u015ftiu \u0219coal\u0103 = ' <> \u0967\u0968 <> $ \u0967\u0968 \u0663 3.5 ana \ud83d\ude00 ana \u0162ar\u0103 5 \u021bar\u0103 1,200 \u200b \ud835\udfd8 de x \t \u2028 \u015ftiu - c\u00e2ine 12 \u021bar\u0103 \ud835\udfd8 12 \u0162ar\u0103 \u00eenger \u001c ana p\u00e2ine   [] \u2028 \u0162ar\u0103 a \t \u0218TEFAN 3.5   = p\u00e2ine p\u00e2ine \ud83d\ude00 3.5 p\u00e2ine \r \u0001 m\u0103r \r \u2003 \ud835\udfd8 \u015ftiu a \u021bar\u0103 \u001f \ud83d\ude00 [] \u2028   \u021bar\u0103 \ud835\udfd8 \u0663 \u0967\u0968 \" 1,200 \u200b $ \ud83d\ude00 \ud83d\ude00 \u001f = \u2003 m\u0103r <> \\ \u001c      \" {} $ \ud835\udfd8 <> 12 \u00eenger <> \u021bar\u0103 \ufb01 m\u0103r \u0163igan \u0163igan    \u0163igan   \u001c   \n \u0001 12 = m\u0103r \u015ftiu \u00e9 c\u00e2ine \ud83d\ude00 m\u0103r"}
++{"id": "p50-5", "link_original": "L0", "text": ", \u0163igan \ud83d\ude00 a $    \u015ftiu        \n \ud83d\ude00 \ud835\udfd8 , x \u0218TEFAN . , - - \u015ftiu \u00e9 3.5 $ a ana \u001c - \u2028 \r 12 \u001c a ' <> \ufb01 \u00a0 \u0001 . \u0219coal\u0103    p\u00e2ine , \t \u00eenger ."}
++{"id": "p50-6", "link_original": "L2", "text": "\u0163igan \ud835\udfd8 \u007f \u021bar\u0103 c\u00e2ine <> \n \u0162ar\u0103 \u2028 12 \u0162ar\u0103 ' \ufb01 de 1,200 \u0163igan \u0967\u0968 1,200 \u0162ar\u0103 \u00a0 p\u00e2ine \u007f c\u00e2ine = \u0162ar\u0103    3.5 [] a \r \u007f ana   \ud835\udfd8 de \ud83d\ude00 \u0663 \t 1,200 $ m\u0103r \u007f 3.5 \u0663 1,200 \u0663 x m\u0103r \u001c \u0967\u0968 \u2028 \u001f c\u00e2ine - 12 - $ p\u00e2ine ana \t \u001f [] \u00eenger \u200b \n \r \u00e9 = \u015ftiu \ud83d\ude00 de \u021bar\u0103 \r = \u2028 \u00eenger \u00a0 \u00eenger de \u00e9 = a \u2003 ana \ufb01 [] = 3.5 \ud83d\ude00 \u00eenger []"}
++{"id": "p50-7", "link_original": "L0", "text": "\u015ftiu \u2003 \u2028 \ufb01 \t de \u00a0 <> \ufb01 $ \u2003 \ufb01 \" \u0967\u0968 \u015ftiu \u200b = , \u00e9 \ufb01 p\u00e2ine de 1,200 c\u00e2ine \u0162ar\u0103 , 12 \u200b \u0967\u0968 \u001c $ 3.5 \u2028 . \u001c \u00a0 \u00e9 \u007f x \u007f \u2003 5 p\u00e2ine , \u021bar\u0103 12 [] [] p\u00e2ine \u0162ar\u0103 \u0219coal\u0103 \u00a0 ' , \ud835\udfd8 \u2003 {} x de p\u00e2ine , \u2003 a \u021bar\u0103 p\u00e2ine \\ 1,200 a \ud835\udfd8 1,200 c\u00e2ine \u0219coal\u0103 \r . c\u00e2ine   \u00eenger \u0001 \u0967\u0968 \ud835\udfd8 \" $ {} x \u2003 \u021bar\u0103 m\u0103r \u001c \u00eenger ana c\u00e2ine \u0001 = . 12 \u015ftiu \t \u001c \u001c \u021bar\u0103 \u0219coal\u0103 de \u001c ana \u2003 {} \u007f a \ud835\udfd8 1,200 \u0001 \u0162ar\u0103 \u2028 a \u00e9 \u021bar\u0103"}
++{"id": "p50-8", "link_original": "L4", "text": "c\u00e2ine \ud83d\ude00 \u200b \u007f $ \ufb01 \u0219coal\u0103 \u001c \u00eenger <> \u0967\u0968 \u0219coal\u0103 <> $ $ \u007f {} 3.5 - [] m\u0103r \ud835\udfd8 [] m\u0103r"}
++{"id": "p50-9", "link_original": "L3", "text": "\ud83d\ude00 <> \u0162ar\u0103 \u2028 \u0001 \u00a0 \ud83d\ude00 \ud83d\ude00 \u0218TEFAN c\u00e2ine 1,200 , \u0162ar\u0103 \u0001 $ m\u0103r \u0663 $ \u0163igan x 1,200 \u021bar\u0103 \u0163igan \u0162ar\u0103 = 1,200 \n 1,200 5 \u00eenger = m\u0103r \ud835\udfd8 . \u007f \u001f 1,200 \t \u2028 \t \n \" \u007f m\u0103r 5 \u0219coal\u0103 \u2028 \n <> , \u0218TEFAN \u015ftiu \u0001 5 \ud83d\ude00 \u001c ana \u0663 \u001f \u0163igan , \u2028 c\u00e2ine \u0163igan x [] \u0001 \u00a0 \u00eenger ' \u0967\u0968 \u00e9"}
++{"id": "p50-10", "link_original": "L4", "text": "a \u007f \u015ftiu   \u0218TEFAN x ' \u00eenger {} \u0001 \u015ftiu 1,200 - \ufb01 []   - a [] 12 = \n a \u0967\u0968 a \u0219coal\u0103 \u001f ana \u00a0 \u00eenger \u0219coal\u0103 \u0163igan p\u00e2ine \u2028 $ p\u00e2ine $ \u021bar\u0103 \u015ftiu \u007f - ,"}
++{"id": "p50-11", "link_original": "L1", "text": "\u00eenger m\u0103r de [] . \u0162ar\u0103   ana <> \t 12 x x \u00a0 3.5 \u0663 \r [] p\u00e2ine \u200b 1,200 \u2003 \u0162ar\u0103 \u00eenger \u2028 \u0163igan \u0967\u0968 \u0001 {} \ud83d\ude00 \ud83d\ude00 ana \u0218TEFAN \t \u001c 1,200 \u007f , \u0219coal\u0103 ana 12 \ud835\udfd8"}
+diff --git a/tests/disk/desface-parquet/dp/gol/c2_documente.json b/tests/disk/desface-parquet/dp/gol/c2_documente.json
+new file mode 100644
+index 00000000..cc83f866
+--- /dev/null
++++ b/tests/disk/desface-parquet/dp/gol/c2_documente.json
+@@ -0,0 +1,17 @@
++{
++ "sha256_parquet": "64f2f7da11a71acce9f7d0ec43924e04efb431fb436464c8d45785a273f239f8",
++ "documente": [
++  {
++   "id": "doc-50-0",
++   "sha256": "4a7f71b8d2e98fb6d7caf86b2625071c3183b2fb5b394aeffa8c96ef031e25f7"
++  },
++  {
++   "id": "doc-50-1",
++   "sha256": "65cc723e55cb3afa409bbc148aa90323198d415a771898430ee1bb9a783c8efc"
++  },
++  {
++   "id": "doc-50-2",
++   "sha256": "3474c7fefbfc4d7db7157d2c4ddd65013c8c178a24e8372b8935b212041a8e1d"
++  }
++ ]
++}
+diff --git a/tests/disk/desface-parquet/dp/gol/fw.parquet b/tests/disk/desface-parquet/dp/gol/fw.parquet
+new file mode 100644
+index 0000000000000000000000000000000000000000..f03d7a843b3d1df952850e1ec423617a7956a2b6
+GIT binary patch
+literal 13240
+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
+NfCeQ1=%V!n{|hYLR`dV>
+
+literal 0
+HcmV?d00001
+
+diff --git a/tests/disk/desface-parquet/dp/gzip/MANIFEST.json b/tests/disk/desface-parquet/dp/gzip/MANIFEST.json
+new file mode 100644
+index 00000000..044fb3af
+--- /dev/null
++++ b/tests/disk/desface-parquet/dp/gzip/MANIFEST.json
+@@ -0,0 +1,29 @@
++{
++ "nume": "proba fara sens",
++ "fisiere": {
++  "c1_pasaje.jsonl": {
++   "sha256": "a5d664ffa74a49ed87b7ede4807f7fbb797bb7d7e9447a2ebccb17dcfb169e92",
++   "octeti": 6491
++  },
++  "c1_intrebari.jsonl": {
++   "sha256": "9ec676ae18fba0322709235b6e7f29425f08785cfe0671ceb329abf084d86036",
++   "octeti": 375
++  },
++  "c2_documente.json": {
++   "sha256": "c6bbeb3717aa5f946bf53a3410d2af756da3ec320bec28db7a071c59855b80bf",
++   "octeti": 309
++  }
++ },
++ "desfacute": {
++  "itemi_c1.jsonl": {
++   "sha256": "16da66e4c7d048bb15dc2df2615cf3d87dddce2d2fb843559612af190aec7676",
++   "octeti": 174822,
++   "randuri": 60
++  },
++  "itemi_c2.jsonl": {
++   "sha256": "e0a391f4355975617f14927fecab4e6a1f18e0a3fcd27586c4b0a1b760a017c2",
++   "octeti": 84814,
++   "randuri": 15
++  }
++ }
++}
+diff --git a/tests/disk/desface-parquet/dp/gzip/c1_intrebari.jsonl b/tests/disk/desface-parquet/dp/gzip/c1_intrebari.jsonl
+new file mode 100644
+index 00000000..a099e1e0
+--- /dev/null
++++ b/tests/disk/desface-parquet/dp/gzip/c1_intrebari.jsonl
+@@ -0,0 +1,3 @@
++{"id": "q50-0", "pasaj": "p50-9", "intrebare": "​ 😀", "variante": [". ȘTEFAN <>", "= = ", "<>", "ﬁ"], "corect": 0}
++{"id": "q50-1", "pasaj": "p50-5", "intrebare": "<>  ", "variante": ["\t măr", ",", "țară 5", "\r"], "corect": 2}
++{"id": "q50-2", "pasaj": "p50-1", "intrebare": "[] 12 țară \\", "variante": ["\r", "de \r", "१२", "x \u001f"], "corect": 0}
+diff --git a/tests/disk/desface-parquet/dp/gzip/c1_pasaje.jsonl b/tests/disk/desface-parquet/dp/gzip/c1_pasaje.jsonl
+new file mode 100644
+index 00000000..0ba030be
+--- /dev/null
++++ b/tests/disk/desface-parquet/dp/gzip/c1_pasaje.jsonl
+@@ -0,0 +1,12 @@
++{"id": "p50-0", "link_original": "L4", "text": "\u200b \u00eenger \ufb01 \u015ftiu \u00a0 \u00e9 m\u0103r . \u00e9 \u021bar\u0103 c\u00e2ine \u001c . m\u0103r \u0967\u0968 1,200 \u0218TEFAN - \n \u0663 \u0163igan {} [] \u015ftiu \u2028 x \u0162ar\u0103 \u0162ar\u0103 \u00a0 \t m\u0103r \n \u00a0 \u007f \u015ftiu $ 3.5 \u0163igan \n - \u0663 p\u00e2ine m\u0103r \u00e9 c\u00e2ine = \n \u2003 \u0162ar\u0103 [] \ud835\udfd8 3.5 \u021bar\u0103 \u2028 \t . \u00a0 \ud83d\ude00 5 \u00e9 . <> \u001c \" \t \u0219coal\u0103 p\u00e2ine x    \u001c \ud83d\ude00 \u00a0"}
++{"id": "p50-1", "link_original": "L2", "text": "- \r   \u2028 \u2003 \\ \u00e9 \u00e9 de -    a \u001f \u00e9 \ud83d\ude00 \ud83d\ude00 x p\u00e2ine de \u007f {} , \u015ftiu \u00e9 \u0219coal\u0103 de - \u0663 . \u0218TEFAN \ud83d\ude00 \u0219coal\u0103 \\ , ' - \ufb01 \n \ud835\udfd8 {} \u00e9 {} \ud83d\ude00 \u0001 \n \u007f \u00e9 \ud835\udfd8 \u0163igan 1,200    \u0163igan m\u0103r \u0967\u0968 \u00a0 $ \u021bar\u0103 \u200b de $ \u001c a \\ 12 \u015ftiu de 1,200 \u0663 \u200b \u0218TEFAN \u001f \u0162ar\u0103 \u0162ar\u0103 c\u00e2ine    - <> [] \ufb01 \n = = \\ a 1,200 \u00e9 1,200 12"}
++{"id": "p50-2", "link_original": "L2", "text": "\u007f \u2003   \u0967\u0968 - \u0218TEFAN . \u0163igan \" a = . {} \u001f \u007f 3.5 \u00e9 \u00eenger <> \u021bar\u0103 - 12 \u00eenger \u00eenger \ufb01 1,200 \ud83d\ude00 \u00a0 <>    \r de = \t ' \u2003 - \u00e9 \u200b \u001f \u0162ar\u0103 1,200 \u0219coal\u0103 \r a c\u00e2ine \\ 1,200 p\u00e2ine x \u001c \u0163igan 3.5 $ a \u021bar\u0103 \r \\ \u015ftiu \u015ftiu \u2003 \u0219coal\u0103 a \\ \u0218TEFAN \ufb01 \u200b \u00e9 x [] \u001c \\ \r \\ \u00e9 \u021bar\u0103 a \u00a0 \u015ftiu \u001c \ufb01"}
++{"id": "p50-3", "link_original": "L2", "text": "\t ana , \u0001 \ud835\udfd8 \t \u007f   . \u015ftiu , \u007f \u2028 {} \ud83d\ude00    \\ \u00e9 \u001c p\u00e2ine \u021bar\u0103 \u0967\u0968 x \u0162ar\u0103 - c\u00e2ine \\ \u0663 \t \ufb01 = \u0218TEFAN \u001c 1,200 ana   - \u2003 m\u0103r .   \u001f \" m\u0103r = \u0218TEFAN de \u0162ar\u0103 1,200 \u0967\u0968    a \u200b 3.5 12 - \ufb01 . \u015ftiu \ud83d\ude00 <> \" \u00eenger 3.5 \u0162ar\u0103 \u2028 \u007f \u007f . {} \t ana <> - $ \ud835\udfd8 x \t 3.5 x \u0218TEFAN \r \u0967\u0968 = \u001f 12 p\u00e2ine p\u00e2ine \t \u0001 \u021bar\u0103 \u00eenger \u0967\u0968 {} de \t \u0218TEFAN \n \" \\"}
++{"id": "p50-4", "link_original": "L1", "text": "\u015ftiu \u0219coal\u0103 = ' <> \u0967\u0968 <> $ \u0967\u0968 \u0663 3.5 ana \ud83d\ude00 ana \u0162ar\u0103 5 \u021bar\u0103 1,200 \u200b \ud835\udfd8 de x \t \u2028 \u015ftiu - c\u00e2ine 12 \u021bar\u0103 \ud835\udfd8 12 \u0162ar\u0103 \u00eenger \u001c ana p\u00e2ine   [] \u2028 \u0162ar\u0103 a \t \u0218TEFAN 3.5   = p\u00e2ine p\u00e2ine \ud83d\ude00 3.5 p\u00e2ine \r \u0001 m\u0103r \r \u2003 \ud835\udfd8 \u015ftiu a \u021bar\u0103 \u001f \ud83d\ude00 [] \u2028   \u021bar\u0103 \ud835\udfd8 \u0663 \u0967\u0968 \" 1,200 \u200b $ \ud83d\ude00 \ud83d\ude00 \u001f = \u2003 m\u0103r <> \\ \u001c      \" {} $ \ud835\udfd8 <> 12 \u00eenger <> \u021bar\u0103 \ufb01 m\u0103r \u0163igan \u0163igan    \u0163igan   \u001c   \n \u0001 12 = m\u0103r \u015ftiu \u00e9 c\u00e2ine \ud83d\ude00 m\u0103r"}
++{"id": "p50-5", "link_original": "L0", "text": ", \u0163igan \ud83d\ude00 a $    \u015ftiu        \n \ud83d\ude00 \ud835\udfd8 , x \u0218TEFAN . , - - \u015ftiu \u00e9 3.5 $ a ana \u001c - \u2028 \r 12 \u001c a ' <> \ufb01 \u00a0 \u0001 . \u0219coal\u0103    p\u00e2ine , \t \u00eenger ."}
++{"id": "p50-6", "link_original": "L2", "text": "\u0163igan \ud835\udfd8 \u007f \u021bar\u0103 c\u00e2ine <> \n \u0162ar\u0103 \u2028 12 \u0162ar\u0103 ' \ufb01 de 1,200 \u0163igan \u0967\u0968 1,200 \u0162ar\u0103 \u00a0 p\u00e2ine \u007f c\u00e2ine = \u0162ar\u0103    3.5 [] a \r \u007f ana   \ud835\udfd8 de \ud83d\ude00 \u0663 \t 1,200 $ m\u0103r \u007f 3.5 \u0663 1,200 \u0663 x m\u0103r \u001c \u0967\u0968 \u2028 \u001f c\u00e2ine - 12 - $ p\u00e2ine ana \t \u001f [] \u00eenger \u200b \n \r \u00e9 = \u015ftiu \ud83d\ude00 de \u021bar\u0103 \r = \u2028 \u00eenger \u00a0 \u00eenger de \u00e9 = a \u2003 ana \ufb01 [] = 3.5 \ud83d\ude00 \u00eenger []"}
++{"id": "p50-7", "link_original": "L0", "text": "\u015ftiu \u2003 \u2028 \ufb01 \t de \u00a0 <> \ufb01 $ \u2003 \ufb01 \" \u0967\u0968 \u015ftiu \u200b = , \u00e9 \ufb01 p\u00e2ine de 1,200 c\u00e2ine \u0162ar\u0103 , 12 \u200b \u0967\u0968 \u001c $ 3.5 \u2028 . \u001c \u00a0 \u00e9 \u007f x \u007f \u2003 5 p\u00e2ine , \u021bar\u0103 12 [] [] p\u00e2ine \u0162ar\u0103 \u0219coal\u0103 \u00a0 ' , \ud835\udfd8 \u2003 {} x de p\u00e2ine , \u2003 a \u021bar\u0103 p\u00e2ine \\ 1,200 a \ud835\udfd8 1,200 c\u00e2ine \u0219coal\u0103 \r . c\u00e2ine   \u00eenger \u0001 \u0967\u0968 \ud835\udfd8 \" $ {} x \u2003 \u021bar\u0103 m\u0103r \u001c \u00eenger ana c\u00e2ine \u0001 = . 12 \u015ftiu \t \u001c \u001c \u021bar\u0103 \u0219coal\u0103 de \u001c ana \u2003 {} \u007f a \ud835\udfd8 1,200 \u0001 \u0162ar\u0103 \u2028 a \u00e9 \u021bar\u0103"}
++{"id": "p50-8", "link_original": "L4", "text": "c\u00e2ine \ud83d\ude00 \u200b \u007f $ \ufb01 \u0219coal\u0103 \u001c \u00eenger <> \u0967\u0968 \u0219coal\u0103 <> $ $ \u007f {} 3.5 - [] m\u0103r \ud835\udfd8 [] m\u0103r"}
++{"id": "p50-9", "link_original": "L3", "text": "\ud83d\ude00 <> \u0162ar\u0103 \u2028 \u0001 \u00a0 \ud83d\ude00 \ud83d\ude00 \u0218TEFAN c\u00e2ine 1,200 , \u0162ar\u0103 \u0001 $ m\u0103r \u0663 $ \u0163igan x 1,200 \u021bar\u0103 \u0163igan \u0162ar\u0103 = 1,200 \n 1,200 5 \u00eenger = m\u0103r \ud835\udfd8 . \u007f \u001f 1,200 \t \u2028 \t \n \" \u007f m\u0103r 5 \u0219coal\u0103 \u2028 \n <> , \u0218TEFAN \u015ftiu \u0001 5 \ud83d\ude00 \u001c ana \u0663 \u001f \u0163igan , \u2028 c\u00e2ine \u0163igan x [] \u0001 \u00a0 \u00eenger ' \u0967\u0968 \u00e9"}
++{"id": "p50-10", "link_original": "L4", "text": "a \u007f \u015ftiu   \u0218TEFAN x ' \u00eenger {} \u0001 \u015ftiu 1,200 - \ufb01 []   - a [] 12 = \n a \u0967\u0968 a \u0219coal\u0103 \u001f ana \u00a0 \u00eenger \u0219coal\u0103 \u0163igan p\u00e2ine \u2028 $ p\u00e2ine $ \u021bar\u0103 \u015ftiu \u007f - ,"}
++{"id": "p50-11", "link_original": "L1", "text": "\u00eenger m\u0103r de [] . \u0162ar\u0103   ana <> \t 12 x x \u00a0 3.5 \u0663 \r [] p\u00e2ine \u200b 1,200 \u2003 \u0162ar\u0103 \u00eenger \u2028 \u0163igan \u0967\u0968 \u0001 {} \ud83d\ude00 \ud83d\ude00 ana \u0218TEFAN \t \u001c 1,200 \u007f , \u0219coal\u0103 ana 12 \ud835\udfd8"}
+diff --git a/tests/disk/desface-parquet/dp/gzip/c2_documente.json b/tests/disk/desface-parquet/dp/gzip/c2_documente.json
+new file mode 100644
+index 00000000..628425b4
+--- /dev/null
++++ b/tests/disk/desface-parquet/dp/gzip/c2_documente.json
+@@ -0,0 +1,17 @@
++{
++ "sha256_parquet": "fae47cfd461fea1cc7427a649bf1add796d65a1f7ba8325e206406e417ab5636",
++ "documente": [
++  {
++   "id": "doc-50-0",
++   "sha256": "4a7f71b8d2e98fb6d7caf86b2625071c3183b2fb5b394aeffa8c96ef031e25f7"
++  },
++  {
++   "id": "doc-50-1",
++   "sha256": "65cc723e55cb3afa409bbc148aa90323198d415a771898430ee1bb9a783c8efc"
++  },
++  {
++   "id": "doc-50-2",
++   "sha256": "3474c7fefbfc4d7db7157d2c4ddd65013c8c178a24e8372b8935b212041a8e1d"
++  }
++ ]
++}
+diff --git a/tests/disk/desface-parquet/dp/gzip/fw.parquet b/tests/disk/desface-parquet/dp/gzip/fw.parquet
+new file mode 100644
+index 0000000000000000000000000000000000000000..33c6203438926731db2f80426567781e9c47f159
+GIT binary patch
+literal 17479
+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
+XU}9jxeZ;?i{{zsX0RVDf1?K+)_S)fQ
+
+literal 0
+HcmV?d00001
+
+diff --git a/tests/disk/desface-parquet/dp/lipsa/MANIFEST.json b/tests/disk/desface-parquet/dp/lipsa/MANIFEST.json
+new file mode 100644
+index 00000000..044fb3af
+--- /dev/null
++++ b/tests/disk/desface-parquet/dp/lipsa/MANIFEST.json
+@@ -0,0 +1,29 @@
++{
++ "nume": "proba fara sens",
++ "fisiere": {
++  "c1_pasaje.jsonl": {
++   "sha256": "a5d664ffa74a49ed87b7ede4807f7fbb797bb7d7e9447a2ebccb17dcfb169e92",
++   "octeti": 6491
++  },
++  "c1_intrebari.jsonl": {
++   "sha256": "9ec676ae18fba0322709235b6e7f29425f08785cfe0671ceb329abf084d86036",
++   "octeti": 375
++  },
++  "c2_documente.json": {
++   "sha256": "c6bbeb3717aa5f946bf53a3410d2af756da3ec320bec28db7a071c59855b80bf",
++   "octeti": 309
++  }
++ },
++ "desfacute": {
++  "itemi_c1.jsonl": {
++   "sha256": "16da66e4c7d048bb15dc2df2615cf3d87dddce2d2fb843559612af190aec7676",
++   "octeti": 174822,
++   "randuri": 60
++  },
++  "itemi_c2.jsonl": {
++   "sha256": "e0a391f4355975617f14927fecab4e6a1f18e0a3fcd27586c4b0a1b760a017c2",
++   "octeti": 84814,
++   "randuri": 15
++  }
++ }
++}
+diff --git a/tests/disk/desface-parquet/dp/lipsa/c1_intrebari.jsonl b/tests/disk/desface-parquet/dp/lipsa/c1_intrebari.jsonl
+new file mode 100644
+index 00000000..a099e1e0
+--- /dev/null
++++ b/tests/disk/desface-parquet/dp/lipsa/c1_intrebari.jsonl
+@@ -0,0 +1,3 @@
++{"id": "q50-0", "pasaj": "p50-9", "intrebare": "​ 😀", "variante": [". ȘTEFAN <>", "= = ", "<>", "ﬁ"], "corect": 0}
++{"id": "q50-1", "pasaj": "p50-5", "intrebare": "<>  ", "variante": ["\t măr", ",", "țară 5", "\r"], "corect": 2}
++{"id": "q50-2", "pasaj": "p50-1", "intrebare": "[] 12 țară \\", "variante": ["\r", "de \r", "१२", "x \u001f"], "corect": 0}
+diff --git a/tests/disk/desface-parquet/dp/lipsa/c1_pasaje.jsonl b/tests/disk/desface-parquet/dp/lipsa/c1_pasaje.jsonl
+new file mode 100644
+index 00000000..0ba030be
+--- /dev/null
++++ b/tests/disk/desface-parquet/dp/lipsa/c1_pasaje.jsonl
+@@ -0,0 +1,12 @@
++{"id": "p50-0", "link_original": "L4", "text": "\u200b \u00eenger \ufb01 \u015ftiu \u00a0 \u00e9 m\u0103r . \u00e9 \u021bar\u0103 c\u00e2ine \u001c . m\u0103r \u0967\u0968 1,200 \u0218TEFAN - \n \u0663 \u0163igan {} [] \u015ftiu \u2028 x \u0162ar\u0103 \u0162ar\u0103 \u00a0 \t m\u0103r \n \u00a0 \u007f \u015ftiu $ 3.5 \u0163igan \n - \u0663 p\u00e2ine m\u0103r \u00e9 c\u00e2ine = \n \u2003 \u0162ar\u0103 [] \ud835\udfd8 3.5 \u021bar\u0103 \u2028 \t . \u00a0 \ud83d\ude00 5 \u00e9 . <> \u001c \" \t \u0219coal\u0103 p\u00e2ine x    \u001c \ud83d\ude00 \u00a0"}
++{"id": "p50-1", "link_original": "L2", "text": "- \r   \u2028 \u2003 \\ \u00e9 \u00e9 de -    a \u001f \u00e9 \ud83d\ude00 \ud83d\ude00 x p\u00e2ine de \u007f {} , \u015ftiu \u00e9 \u0219coal\u0103 de - \u0663 . \u0218TEFAN \ud83d\ude00 \u0219coal\u0103 \\ , ' - \ufb01 \n \ud835\udfd8 {} \u00e9 {} \ud83d\ude00 \u0001 \n \u007f \u00e9 \ud835\udfd8 \u0163igan 1,200    \u0163igan m\u0103r \u0967\u0968 \u00a0 $ \u021bar\u0103 \u200b de $ \u001c a \\ 12 \u015ftiu de 1,200 \u0663 \u200b \u0218TEFAN \u001f \u0162ar\u0103 \u0162ar\u0103 c\u00e2ine    - <> [] \ufb01 \n = = \\ a 1,200 \u00e9 1,200 12"}
++{"id": "p50-2", "link_original": "L2", "text": "\u007f \u2003   \u0967\u0968 - \u0218TEFAN . \u0163igan \" a = . {} \u001f \u007f 3.5 \u00e9 \u00eenger <> \u021bar\u0103 - 12 \u00eenger \u00eenger \ufb01 1,200 \ud83d\ude00 \u00a0 <>    \r de = \t ' \u2003 - \u00e9 \u200b \u001f \u0162ar\u0103 1,200 \u0219coal\u0103 \r a c\u00e2ine \\ 1,200 p\u00e2ine x \u001c \u0163igan 3.5 $ a \u021bar\u0103 \r \\ \u015ftiu \u015ftiu \u2003 \u0219coal\u0103 a \\ \u0218TEFAN \ufb01 \u200b \u00e9 x [] \u001c \\ \r \\ \u00e9 \u021bar\u0103 a \u00a0 \u015ftiu \u001c \ufb01"}
++{"id": "p50-3", "link_original": "L2", "text": "\t ana , \u0001 \ud835\udfd8 \t \u007f   . \u015ftiu , \u007f \u2028 {} \ud83d\ude00    \\ \u00e9 \u001c p\u00e2ine \u021bar\u0103 \u0967\u0968 x \u0162ar\u0103 - c\u00e2ine \\ \u0663 \t \ufb01 = \u0218TEFAN \u001c 1,200 ana   - \u2003 m\u0103r .   \u001f \" m\u0103r = \u0218TEFAN de \u0162ar\u0103 1,200 \u0967\u0968    a \u200b 3.5 12 - \ufb01 . \u015ftiu \ud83d\ude00 <> \" \u00eenger 3.5 \u0162ar\u0103 \u2028 \u007f \u007f . {} \t ana <> - $ \ud835\udfd8 x \t 3.5 x \u0218TEFAN \r \u0967\u0968 = \u001f 12 p\u00e2ine p\u00e2ine \t \u0001 \u021bar\u0103 \u00eenger \u0967\u0968 {} de \t \u0218TEFAN \n \" \\"}
++{"id": "p50-4", "link_original": "L1", "text": "\u015ftiu \u0219coal\u0103 = ' <> \u0967\u0968 <> $ \u0967\u0968 \u0663 3.5 ana \ud83d\ude00 ana \u0162ar\u0103 5 \u021bar\u0103 1,200 \u200b \ud835\udfd8 de x \t \u2028 \u015ftiu - c\u00e2ine 12 \u021bar\u0103 \ud835\udfd8 12 \u0162ar\u0103 \u00eenger \u001c ana p\u00e2ine   [] \u2028 \u0162ar\u0103 a \t \u0218TEFAN 3.5   = p\u00e2ine p\u00e2ine \ud83d\ude00 3.5 p\u00e2ine \r \u0001 m\u0103r \r \u2003 \ud835\udfd8 \u015ftiu a \u021bar\u0103 \u001f \ud83d\ude00 [] \u2028   \u021bar\u0103 \ud835\udfd8 \u0663 \u0967\u0968 \" 1,200 \u200b $ \ud83d\ude00 \ud83d\ude00 \u001f = \u2003 m\u0103r <> \\ \u001c      \" {} $ \ud835\udfd8 <> 12 \u00eenger <> \u021bar\u0103 \ufb01 m\u0103r \u0163igan \u0163igan    \u0163igan   \u001c   \n \u0001 12 = m\u0103r \u015ftiu \u00e9 c\u00e2ine \ud83d\ude00 m\u0103r"}
++{"id": "p50-5", "link_original": "L0", "text": ", \u0163igan \ud83d\ude00 a $    \u015ftiu        \n \ud83d\ude00 \ud835\udfd8 , x \u0218TEFAN . , - - \u015ftiu \u00e9 3.5 $ a ana \u001c - \u2028 \r 12 \u001c a ' <> \ufb01 \u00a0 \u0001 . \u0219coal\u0103    p\u00e2ine , \t \u00eenger ."}
++{"id": "p50-6", "link_original": "L2", "text": "\u0163igan \ud835\udfd8 \u007f \u021bar\u0103 c\u00e2ine <> \n \u0162ar\u0103 \u2028 12 \u0162ar\u0103 ' \ufb01 de 1,200 \u0163igan \u0967\u0968 1,200 \u0162ar\u0103 \u00a0 p\u00e2ine \u007f c\u00e2ine = \u0162ar\u0103    3.5 [] a \r \u007f ana   \ud835\udfd8 de \ud83d\ude00 \u0663 \t 1,200 $ m\u0103r \u007f 3.5 \u0663 1,200 \u0663 x m\u0103r \u001c \u0967\u0968 \u2028 \u001f c\u00e2ine - 12 - $ p\u00e2ine ana \t \u001f [] \u00eenger \u200b \n \r \u00e9 = \u015ftiu \ud83d\ude00 de \u021bar\u0103 \r = \u2028 \u00eenger \u00a0 \u00eenger de \u00e9 = a \u2003 ana \ufb01 [] = 3.5 \ud83d\ude00 \u00eenger []"}
++{"id": "p50-7", "link_original": "L0", "text": "\u015ftiu \u2003 \u2028 \ufb01 \t de \u00a0 <> \ufb01 $ \u2003 \ufb01 \" \u0967\u0968 \u015ftiu \u200b = , \u00e9 \ufb01 p\u00e2ine de 1,200 c\u00e2ine \u0162ar\u0103 , 12 \u200b \u0967\u0968 \u001c $ 3.5 \u2028 . \u001c \u00a0 \u00e9 \u007f x \u007f \u2003 5 p\u00e2ine , \u021bar\u0103 12 [] [] p\u00e2ine \u0162ar\u0103 \u0219coal\u0103 \u00a0 ' , \ud835\udfd8 \u2003 {} x de p\u00e2ine , \u2003 a \u021bar\u0103 p\u00e2ine \\ 1,200 a \ud835\udfd8 1,200 c\u00e2ine \u0219coal\u0103 \r . c\u00e2ine   \u00eenger \u0001 \u0967\u0968 \ud835\udfd8 \" $ {} x \u2003 \u021bar\u0103 m\u0103r \u001c \u00eenger ana c\u00e2ine \u0001 = . 12 \u015ftiu \t \u001c \u001c \u021bar\u0103 \u0219coal\u0103 de \u001c ana \u2003 {} \u007f a \ud835\udfd8 1,200 \u0001 \u0162ar\u0103 \u2028 a \u00e9 \u021bar\u0103"}
++{"id": "p50-8", "link_original": "L4", "text": "c\u00e2ine \ud83d\ude00 \u200b \u007f $ \ufb01 \u0219coal\u0103 \u001c \u00eenger <> \u0967\u0968 \u0219coal\u0103 <> $ $ \u007f {} 3.5 - [] m\u0103r \ud835\udfd8 [] m\u0103r"}
++{"id": "p50-9", "link_original": "L3", "text": "\ud83d\ude00 <> \u0162ar\u0103 \u2028 \u0001 \u00a0 \ud83d\ude00 \ud83d\ude00 \u0218TEFAN c\u00e2ine 1,200 , \u0162ar\u0103 \u0001 $ m\u0103r \u0663 $ \u0163igan x 1,200 \u021bar\u0103 \u0163igan \u0162ar\u0103 = 1,200 \n 1,200 5 \u00eenger = m\u0103r \ud835\udfd8 . \u007f \u001f 1,200 \t \u2028 \t \n \" \u007f m\u0103r 5 \u0219coal\u0103 \u2028 \n <> , \u0218TEFAN \u015ftiu \u0001 5 \ud83d\ude00 \u001c ana \u0663 \u001f \u0163igan , \u2028 c\u00e2ine \u0163igan x [] \u0001 \u00a0 \u00eenger ' \u0967\u0968 \u00e9"}
++{"id": "p50-10", "link_original": "L4", "text": "a \u007f \u015ftiu   \u0218TEFAN x ' \u00eenger {} \u0001 \u015ftiu 1,200 - \ufb01 []   - a [] 12 = \n a \u0967\u0968 a \u0219coal\u0103 \u001f ana \u00a0 \u00eenger \u0219coal\u0103 \u0163igan p\u00e2ine \u2028 $ p\u00e2ine $ \u021bar\u0103 \u015ftiu \u007f - ,"}
++{"id": "p50-11", "link_original": "L1", "text": "\u00eenger m\u0103r de [] . \u0162ar\u0103   ana <> \t 12 x x \u00a0 3.5 \u0663 \r [] p\u00e2ine \u200b 1,200 \u2003 \u0162ar\u0103 \u00eenger \u2028 \u0163igan \u0967\u0968 \u0001 {} \ud83d\ude00 \ud83d\ude00 ana \u0218TEFAN \t \u001c 1,200 \u007f , \u0219coal\u0103 ana 12 \ud835\udfd8"}
+diff --git a/tests/disk/desface-parquet/dp/lipsa/c2_documente.json b/tests/disk/desface-parquet/dp/lipsa/c2_documente.json
+new file mode 100644
+index 00000000..d2975d11
+--- /dev/null
++++ b/tests/disk/desface-parquet/dp/lipsa/c2_documente.json
+@@ -0,0 +1,17 @@
++{
++ "sha256_parquet": "58d2caca6337cdfbb8aab9add3d7da368c1f19b4358ec4f2d47d08bc0f9c0c01",
++ "documente": [
++  {
++   "id": "doc-50-0",
++   "sha256": "4a7f71b8d2e98fb6d7caf86b2625071c3183b2fb5b394aeffa8c96ef031e25f7"
++  },
++  {
++   "id": "doc-50-1",
++   "sha256": "65cc723e55cb3afa409bbc148aa90323198d415a771898430ee1bb9a783c8efc"
++  },
++  {
++   "id": "doc-50-2",
++   "sha256": "3474c7fefbfc4d7db7157d2c4ddd65013c8c178a24e8372b8935b212041a8e1d"
++  }
++ ]
++}
+diff --git a/tests/disk/desface-parquet/dp/lipsa/fw.parquet b/tests/disk/desface-parquet/dp/lipsa/fw.parquet
+new file mode 100644
+index 0000000000000000000000000000000000000000..1aff941f8818910fb1217314cd161bc250bd4e5f
+GIT binary patch
+literal 17766
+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%0ANl624Mb4
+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
+
+literal 0
+HcmV?d00001
+
+diff --git a/tests/disk/desface-parquet/dp/v2/MANIFEST.json b/tests/disk/desface-parquet/dp/v2/MANIFEST.json
+new file mode 100644
+index 00000000..044fb3af
+--- /dev/null
++++ b/tests/disk/desface-parquet/dp/v2/MANIFEST.json
+@@ -0,0 +1,29 @@
++{
++ "nume": "proba fara sens",
++ "fisiere": {
++  "c1_pasaje.jsonl": {
++   "sha256": "a5d664ffa74a49ed87b7ede4807f7fbb797bb7d7e9447a2ebccb17dcfb169e92",
++   "octeti": 6491
++  },
++  "c1_intrebari.jsonl": {
++   "sha256": "9ec676ae18fba0322709235b6e7f29425f08785cfe0671ceb329abf084d86036",
++   "octeti": 375
++  },
++  "c2_documente.json": {
++   "sha256": "c6bbeb3717aa5f946bf53a3410d2af756da3ec320bec28db7a071c59855b80bf",
++   "octeti": 309
++  }
++ },
++ "desfacute": {
++  "itemi_c1.jsonl": {
++   "sha256": "16da66e4c7d048bb15dc2df2615cf3d87dddce2d2fb843559612af190aec7676",
++   "octeti": 174822,
++   "randuri": 60
++  },
++  "itemi_c2.jsonl": {
++   "sha256": "e0a391f4355975617f14927fecab4e6a1f18e0a3fcd27586c4b0a1b760a017c2",
++   "octeti": 84814,
++   "randuri": 15
++  }
++ }
++}
+diff --git a/tests/disk/desface-parquet/dp/v2/c1_intrebari.jsonl b/tests/disk/desface-parquet/dp/v2/c1_intrebari.jsonl
+new file mode 100644
+index 00000000..a099e1e0
+--- /dev/null
++++ b/tests/disk/desface-parquet/dp/v2/c1_intrebari.jsonl
+@@ -0,0 +1,3 @@
++{"id": "q50-0", "pasaj": "p50-9", "intrebare": "​ 😀", "variante": [". ȘTEFAN <>", "= = ", "<>", "ﬁ"], "corect": 0}
++{"id": "q50-1", "pasaj": "p50-5", "intrebare": "<>  ", "variante": ["\t măr", ",", "țară 5", "\r"], "corect": 2}
++{"id": "q50-2", "pasaj": "p50-1", "intrebare": "[] 12 țară \\", "variante": ["\r", "de \r", "१२", "x \u001f"], "corect": 0}
+diff --git a/tests/disk/desface-parquet/dp/v2/c1_pasaje.jsonl b/tests/disk/desface-parquet/dp/v2/c1_pasaje.jsonl
+new file mode 100644
+index 00000000..0ba030be
+--- /dev/null
++++ b/tests/disk/desface-parquet/dp/v2/c1_pasaje.jsonl
+@@ -0,0 +1,12 @@
++{"id": "p50-0", "link_original": "L4", "text": "\u200b \u00eenger \ufb01 \u015ftiu \u00a0 \u00e9 m\u0103r . \u00e9 \u021bar\u0103 c\u00e2ine \u001c . m\u0103r \u0967\u0968 1,200 \u0218TEFAN - \n \u0663 \u0163igan {} [] \u015ftiu \u2028 x \u0162ar\u0103 \u0162ar\u0103 \u00a0 \t m\u0103r \n \u00a0 \u007f \u015ftiu $ 3.5 \u0163igan \n - \u0663 p\u00e2ine m\u0103r \u00e9 c\u00e2ine = \n \u2003 \u0162ar\u0103 [] \ud835\udfd8 3.5 \u021bar\u0103 \u2028 \t . \u00a0 \ud83d\ude00 5 \u00e9 . <> \u001c \" \t \u0219coal\u0103 p\u00e2ine x    \u001c \ud83d\ude00 \u00a0"}
++{"id": "p50-1", "link_original": "L2", "text": "- \r   \u2028 \u2003 \\ \u00e9 \u00e9 de -    a \u001f \u00e9 \ud83d\ude00 \ud83d\ude00 x p\u00e2ine de \u007f {} , \u015ftiu \u00e9 \u0219coal\u0103 de - \u0663 . \u0218TEFAN \ud83d\ude00 \u0219coal\u0103 \\ , ' - \ufb01 \n \ud835\udfd8 {} \u00e9 {} \ud83d\ude00 \u0001 \n \u007f \u00e9 \ud835\udfd8 \u0163igan 1,200    \u0163igan m\u0103r \u0967\u0968 \u00a0 $ \u021bar\u0103 \u200b de $ \u001c a \\ 12 \u015ftiu de 1,200 \u0663 \u200b \u0218TEFAN \u001f \u0162ar\u0103 \u0162ar\u0103 c\u00e2ine    - <> [] \ufb01 \n = = \\ a 1,200 \u00e9 1,200 12"}
++{"id": "p50-2", "link_original": "L2", "text": "\u007f \u2003   \u0967\u0968 - \u0218TEFAN . \u0163igan \" a = . {} \u001f \u007f 3.5 \u00e9 \u00eenger <> \u021bar\u0103 - 12 \u00eenger \u00eenger \ufb01 1,200 \ud83d\ude00 \u00a0 <>    \r de = \t ' \u2003 - \u00e9 \u200b \u001f \u0162ar\u0103 1,200 \u0219coal\u0103 \r a c\u00e2ine \\ 1,200 p\u00e2ine x \u001c \u0163igan 3.5 $ a \u021bar\u0103 \r \\ \u015ftiu \u015ftiu \u2003 \u0219coal\u0103 a \\ \u0218TEFAN \ufb01 \u200b \u00e9 x [] \u001c \\ \r \\ \u00e9 \u021bar\u0103 a \u00a0 \u015ftiu \u001c \ufb01"}
++{"id": "p50-3", "link_original": "L2", "text": "\t ana , \u0001 \ud835\udfd8 \t \u007f   . \u015ftiu , \u007f \u2028 {} \ud83d\ude00    \\ \u00e9 \u001c p\u00e2ine \u021bar\u0103 \u0967\u0968 x \u0162ar\u0103 - c\u00e2ine \\ \u0663 \t \ufb01 = \u0218TEFAN \u001c 1,200 ana   - \u2003 m\u0103r .   \u001f \" m\u0103r = \u0218TEFAN de \u0162ar\u0103 1,200 \u0967\u0968    a \u200b 3.5 12 - \ufb01 . \u015ftiu \ud83d\ude00 <> \" \u00eenger 3.5 \u0162ar\u0103 \u2028 \u007f \u007f . {} \t ana <> - $ \ud835\udfd8 x \t 3.5 x \u0218TEFAN \r \u0967\u0968 = \u001f 12 p\u00e2ine p\u00e2ine \t \u0001 \u021bar\u0103 \u00eenger \u0967\u0968 {} de \t \u0218TEFAN \n \" \\"}
++{"id": "p50-4", "link_original": "L1", "text": "\u015ftiu \u0219coal\u0103 = ' <> \u0967\u0968 <> $ \u0967\u0968 \u0663 3.5 ana \ud83d\ude00 ana \u0162ar\u0103 5 \u021bar\u0103 1,200 \u200b \ud835\udfd8 de x \t \u2028 \u015ftiu - c\u00e2ine 12 \u021bar\u0103 \ud835\udfd8 12 \u0162ar\u0103 \u00eenger \u001c ana p\u00e2ine   [] \u2028 \u0162ar\u0103 a \t \u0218TEFAN 3.5   = p\u00e2ine p\u00e2ine \ud83d\ude00 3.5 p\u00e2ine \r \u0001 m\u0103r \r \u2003 \ud835\udfd8 \u015ftiu a \u021bar\u0103 \u001f \ud83d\ude00 [] \u2028   \u021bar\u0103 \ud835\udfd8 \u0663 \u0967\u0968 \" 1,200 \u200b $ \ud83d\ude00 \ud83d\ude00 \u001f = \u2003 m\u0103r <> \\ \u001c      \" {} $ \ud835\udfd8 <> 12 \u00eenger <> \u021bar\u0103 \ufb01 m\u0103r \u0163igan \u0163igan    \u0163igan   \u001c   \n \u0001 12 = m\u0103r \u015ftiu \u00e9 c\u00e2ine \ud83d\ude00 m\u0103r"}
++{"id": "p50-5", "link_original": "L0", "text": ", \u0163igan \ud83d\ude00 a $    \u015ftiu        \n \ud83d\ude00 \ud835\udfd8 , x \u0218TEFAN . , - - \u015ftiu \u00e9 3.5 $ a ana \u001c - \u2028 \r 12 \u001c a ' <> \ufb01 \u00a0 \u0001 . \u0219coal\u0103    p\u00e2ine , \t \u00eenger ."}
++{"id": "p50-6", "link_original": "L2", "text": "\u0163igan \ud835\udfd8 \u007f \u021bar\u0103 c\u00e2ine <> \n \u0162ar\u0103 \u2028 12 \u0162ar\u0103 ' \ufb01 de 1,200 \u0163igan \u0967\u0968 1,200 \u0162ar\u0103 \u00a0 p\u00e2ine \u007f c\u00e2ine = \u0162ar\u0103    3.5 [] a \r \u007f ana   \ud835\udfd8 de \ud83d\ude00 \u0663 \t 1,200 $ m\u0103r \u007f 3.5 \u0663 1,200 \u0663 x m\u0103r \u001c \u0967\u0968 \u2028 \u001f c\u00e2ine - 12 - $ p\u00e2ine ana \t \u001f [] \u00eenger \u200b \n \r \u00e9 = \u015ftiu \ud83d\ude00 de \u021bar\u0103 \r = \u2028 \u00eenger \u00a0 \u00eenger de \u00e9 = a \u2003 ana \ufb01 [] = 3.5 \ud83d\ude00 \u00eenger []"}
++{"id": "p50-7", "link_original": "L0", "text": "\u015ftiu \u2003 \u2028 \ufb01 \t de \u00a0 <> \ufb01 $ \u2003 \ufb01 \" \u0967\u0968 \u015ftiu \u200b = , \u00e9 \ufb01 p\u00e2ine de 1,200 c\u00e2ine \u0162ar\u0103 , 12 \u200b \u0967\u0968 \u001c $ 3.5 \u2028 . \u001c \u00a0 \u00e9 \u007f x \u007f \u2003 5 p\u00e2ine , \u021bar\u0103 12 [] [] p\u00e2ine \u0162ar\u0103 \u0219coal\u0103 \u00a0 ' , \ud835\udfd8 \u2003 {} x de p\u00e2ine , \u2003 a \u021bar\u0103 p\u00e2ine \\ 1,200 a \ud835\udfd8 1,200 c\u00e2ine \u0219coal\u0103 \r . c\u00e2ine   \u00eenger \u0001 \u0967\u0968 \ud835\udfd8 \" $ {} x \u2003 \u021bar\u0103 m\u0103r \u001c \u00eenger ana c\u00e2ine \u0001 = . 12 \u015ftiu \t \u001c \u001c \u021bar\u0103 \u0219coal\u0103 de \u001c ana \u2003 {} \u007f a \ud835\udfd8 1,200 \u0001 \u0162ar\u0103 \u2028 a \u00e9 \u021bar\u0103"}
++{"id": "p50-8", "link_original": "L4", "text": "c\u00e2ine \ud83d\ude00 \u200b \u007f $ \ufb01 \u0219coal\u0103 \u001c \u00eenger <> \u0967\u0968 \u0219coal\u0103 <> $ $ \u007f {} 3.5 - [] m\u0103r \ud835\udfd8 [] m\u0103r"}
++{"id": "p50-9", "link_original": "L3", "text": "\ud83d\ude00 <> \u0162ar\u0103 \u2028 \u0001 \u00a0 \ud83d\ude00 \ud83d\ude00 \u0218TEFAN c\u00e2ine 1,200 , \u0162ar\u0103 \u0001 $ m\u0103r \u0663 $ \u0163igan x 1,200 \u021bar\u0103 \u0163igan \u0162ar\u0103 = 1,200 \n 1,200 5 \u00eenger = m\u0103r \ud835\udfd8 . \u007f \u001f 1,200 \t \u2028 \t \n \" \u007f m\u0103r 5 \u0219coal\u0103 \u2028 \n <> , \u0218TEFAN \u015ftiu \u0001 5 \ud83d\ude00 \u001c ana \u0663 \u001f \u0163igan , \u2028 c\u00e2ine \u0163igan x [] \u0001 \u00a0 \u00eenger ' \u0967\u0968 \u00e9"}
++{"id": "p50-10", "link_original": "L4", "text": "a \u007f \u015ftiu   \u0218TEFAN x ' \u00eenger {} \u0001 \u015ftiu 1,200 - \ufb01 []   - a [] 12 = \n a \u0967\u0968 a \u0219coal\u0103 \u001f ana \u00a0 \u00eenger \u0219coal\u0103 \u0163igan p\u00e2ine \u2028 $ p\u00e2ine $ \u021bar\u0103 \u015ftiu \u007f - ,"}
++{"id": "p50-11", "link_original": "L1", "text": "\u00eenger m\u0103r de [] . \u0162ar\u0103   ana <> \t 12 x x \u00a0 3.5 \u0663 \r [] p\u00e2ine \u200b 1,200 \u2003 \u0162ar\u0103 \u00eenger \u2028 \u0163igan \u0967\u0968 \u0001 {} \ud83d\ude00 \ud83d\ude00 ana \u0218TEFAN \t \u001c 1,200 \u007f , \u0219coal\u0103 ana 12 \ud835\udfd8"}
+diff --git a/tests/disk/desface-parquet/dp/v2/c2_documente.json b/tests/disk/desface-parquet/dp/v2/c2_documente.json
+new file mode 100644
+index 00000000..ee20d18a
+--- /dev/null
++++ b/tests/disk/desface-parquet/dp/v2/c2_documente.json
+@@ -0,0 +1,17 @@
++{
++ "sha256_parquet": "0c0f2e27e1c9da09535c905d337f802adbaf784420d4141e745c2188ce0aff8c",
++ "documente": [
++  {
++   "id": "doc-50-0",
++   "sha256": "4a7f71b8d2e98fb6d7caf86b2625071c3183b2fb5b394aeffa8c96ef031e25f7"
++  },
++  {
++   "id": "doc-50-1",
++   "sha256": "65cc723e55cb3afa409bbc148aa90323198d415a771898430ee1bb9a783c8efc"
++  },
++  {
++   "id": "doc-50-2",
++   "sha256": "3474c7fefbfc4d7db7157d2c4ddd65013c8c178a24e8372b8935b212041a8e1d"
++  }
++ ]
++}
+diff --git a/tests/disk/desface-parquet/dp/v2/fw.parquet b/tests/disk/desface-parquet/dp/v2/fw.parquet
+new file mode 100644
+index 0000000000000000000000000000000000000000..badbf5f0c944b83f62affe97336f6f70b631c4a2
+GIT binary patch
+literal 21575
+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
+F{|`Kdx}*RA
+
+literal 0
+HcmV?d00001
+
+diff --git a/tests/disk/desface-parquet/dp/zstd/MANIFEST.json b/tests/disk/desface-parquet/dp/zstd/MANIFEST.json
+new file mode 100644
+index 00000000..044fb3af
+--- /dev/null
++++ b/tests/disk/desface-parquet/dp/zstd/MANIFEST.json
+@@ -0,0 +1,29 @@
++{
++ "nume": "proba fara sens",
++ "fisiere": {
++  "c1_pasaje.jsonl": {
++   "sha256": "a5d664ffa74a49ed87b7ede4807f7fbb797bb7d7e9447a2ebccb17dcfb169e92",
++   "octeti": 6491
++  },
++  "c1_intrebari.jsonl": {
++   "sha256": "9ec676ae18fba0322709235b6e7f29425f08785cfe0671ceb329abf084d86036",
++   "octeti": 375
++  },
++  "c2_documente.json": {
++   "sha256": "c6bbeb3717aa5f946bf53a3410d2af756da3ec320bec28db7a071c59855b80bf",
++   "octeti": 309
++  }
++ },
++ "desfacute": {
++  "itemi_c1.jsonl": {
++   "sha256": "16da66e4c7d048bb15dc2df2615cf3d87dddce2d2fb843559612af190aec7676",
++   "octeti": 174822,
++   "randuri": 60
++  },
++  "itemi_c2.jsonl": {
++   "sha256": "e0a391f4355975617f14927fecab4e6a1f18e0a3fcd27586c4b0a1b760a017c2",
++   "octeti": 84814,
++   "randuri": 15
++  }
++ }
++}
+diff --git a/tests/disk/desface-parquet/dp/zstd/c1_intrebari.jsonl b/tests/disk/desface-parquet/dp/zstd/c1_intrebari.jsonl
+new file mode 100644
+index 00000000..a099e1e0
+--- /dev/null
++++ b/tests/disk/desface-parquet/dp/zstd/c1_intrebari.jsonl
+@@ -0,0 +1,3 @@
++{"id": "q50-0", "pasaj": "p50-9", "intrebare": "​ 😀", "variante": [". ȘTEFAN <>", "= = ", "<>", "ﬁ"], "corect": 0}
++{"id": "q50-1", "pasaj": "p50-5", "intrebare": "<>  ", "variante": ["\t măr", ",", "țară 5", "\r"], "corect": 2}
++{"id": "q50-2", "pasaj": "p50-1", "intrebare": "[] 12 țară \\", "variante": ["\r", "de \r", "१२", "x \u001f"], "corect": 0}
+diff --git a/tests/disk/desface-parquet/dp/zstd/c1_pasaje.jsonl b/tests/disk/desface-parquet/dp/zstd/c1_pasaje.jsonl
+new file mode 100644
+index 00000000..0ba030be
+--- /dev/null
++++ b/tests/disk/desface-parquet/dp/zstd/c1_pasaje.jsonl
+@@ -0,0 +1,12 @@
++{"id": "p50-0", "link_original": "L4", "text": "\u200b \u00eenger \ufb01 \u015ftiu \u00a0 \u00e9 m\u0103r . \u00e9 \u021bar\u0103 c\u00e2ine \u001c . m\u0103r \u0967\u0968 1,200 \u0218TEFAN - \n \u0663 \u0163igan {} [] \u015ftiu \u2028 x \u0162ar\u0103 \u0162ar\u0103 \u00a0 \t m\u0103r \n \u00a0 \u007f \u015ftiu $ 3.5 \u0163igan \n - \u0663 p\u00e2ine m\u0103r \u00e9 c\u00e2ine = \n \u2003 \u0162ar\u0103 [] \ud835\udfd8 3.5 \u021bar\u0103 \u2028 \t . \u00a0 \ud83d\ude00 5 \u00e9 . <> \u001c \" \t \u0219coal\u0103 p\u00e2ine x    \u001c \ud83d\ude00 \u00a0"}
++{"id": "p50-1", "link_original": "L2", "text": "- \r   \u2028 \u2003 \\ \u00e9 \u00e9 de -    a \u001f \u00e9 \ud83d\ude00 \ud83d\ude00 x p\u00e2ine de \u007f {} , \u015ftiu \u00e9 \u0219coal\u0103 de - \u0663 . \u0218TEFAN \ud83d\ude00 \u0219coal\u0103 \\ , ' - \ufb01 \n \ud835\udfd8 {} \u00e9 {} \ud83d\ude00 \u0001 \n \u007f \u00e9 \ud835\udfd8 \u0163igan 1,200    \u0163igan m\u0103r \u0967\u0968 \u00a0 $ \u021bar\u0103 \u200b de $ \u001c a \\ 12 \u015ftiu de 1,200 \u0663 \u200b \u0218TEFAN \u001f \u0162ar\u0103 \u0162ar\u0103 c\u00e2ine    - <> [] \ufb01 \n = = \\ a 1,200 \u00e9 1,200 12"}
++{"id": "p50-2", "link_original": "L2", "text": "\u007f \u2003   \u0967\u0968 - \u0218TEFAN . \u0163igan \" a = . {} \u001f \u007f 3.5 \u00e9 \u00eenger <> \u021bar\u0103 - 12 \u00eenger \u00eenger \ufb01 1,200 \ud83d\ude00 \u00a0 <>    \r de = \t ' \u2003 - \u00e9 \u200b \u001f \u0162ar\u0103 1,200 \u0219coal\u0103 \r a c\u00e2ine \\ 1,200 p\u00e2ine x \u001c \u0163igan 3.5 $ a \u021bar\u0103 \r \\ \u015ftiu \u015ftiu \u2003 \u0219coal\u0103 a \\ \u0218TEFAN \ufb01 \u200b \u00e9 x [] \u001c \\ \r \\ \u00e9 \u021bar\u0103 a \u00a0 \u015ftiu \u001c \ufb01"}
++{"id": "p50-3", "link_original": "L2", "text": "\t ana , \u0001 \ud835\udfd8 \t \u007f   . \u015ftiu , \u007f \u2028 {} \ud83d\ude00    \\ \u00e9 \u001c p\u00e2ine \u021bar\u0103 \u0967\u0968 x \u0162ar\u0103 - c\u00e2ine \\ \u0663 \t \ufb01 = \u0218TEFAN \u001c 1,200 ana   - \u2003 m\u0103r .   \u001f \" m\u0103r = \u0218TEFAN de \u0162ar\u0103 1,200 \u0967\u0968    a \u200b 3.5 12 - \ufb01 . \u015ftiu \ud83d\ude00 <> \" \u00eenger 3.5 \u0162ar\u0103 \u2028 \u007f \u007f . {} \t ana <> - $ \ud835\udfd8 x \t 3.5 x \u0218TEFAN \r \u0967\u0968 = \u001f 12 p\u00e2ine p\u00e2ine \t \u0001 \u021bar\u0103 \u00eenger \u0967\u0968 {} de \t \u0218TEFAN \n \" \\"}
++{"id": "p50-4", "link_original": "L1", "text": "\u015ftiu \u0219coal\u0103 = ' <> \u0967\u0968 <> $ \u0967\u0968 \u0663 3.5 ana \ud83d\ude00 ana \u0162ar\u0103 5 \u021bar\u0103 1,200 \u200b \ud835\udfd8 de x \t \u2028 \u015ftiu - c\u00e2ine 12 \u021bar\u0103 \ud835\udfd8 12 \u0162ar\u0103 \u00eenger \u001c ana p\u00e2ine   [] \u2028 \u0162ar\u0103 a \t \u0218TEFAN 3.5   = p\u00e2ine p\u00e2ine \ud83d\ude00 3.5 p\u00e2ine \r \u0001 m\u0103r \r \u2003 \ud835\udfd8 \u015ftiu a \u021bar\u0103 \u001f \ud83d\ude00 [] \u2028   \u021bar\u0103 \ud835\udfd8 \u0663 \u0967\u0968 \" 1,200 \u200b $ \ud83d\ude00 \ud83d\ude00 \u001f = \u2003 m\u0103r <> \\ \u001c      \" {} $ \ud835\udfd8 <> 12 \u00eenger <> \u021bar\u0103 \ufb01 m\u0103r \u0163igan \u0163igan    \u0163igan   \u001c   \n \u0001 12 = m\u0103r \u015ftiu \u00e9 c\u00e2ine \ud83d\ude00 m\u0103r"}
++{"id": "p50-5", "link_original": "L0", "text": ", \u0163igan \ud83d\ude00 a $    \u015ftiu        \n \ud83d\ude00 \ud835\udfd8 , x \u0218TEFAN . , - - \u015ftiu \u00e9 3.5 $ a ana \u001c - \u2028 \r 12 \u001c a ' <> \ufb01 \u00a0 \u0001 . \u0219coal\u0103    p\u00e2ine , \t \u00eenger ."}
++{"id": "p50-6", "link_original": "L2", "text": "\u0163igan \ud835\udfd8 \u007f \u021bar\u0103 c\u00e2ine <> \n \u0162ar\u0103 \u2028 12 \u0162ar\u0103 ' \ufb01 de 1,200 \u0163igan \u0967\u0968 1,200 \u0162ar\u0103 \u00a0 p\u00e2ine \u007f c\u00e2ine = \u0162ar\u0103    3.5 [] a \r \u007f ana   \ud835\udfd8 de \ud83d\ude00 \u0663 \t 1,200 $ m\u0103r \u007f 3.5 \u0663 1,200 \u0663 x m\u0103r \u001c \u0967\u0968 \u2028 \u001f c\u00e2ine - 12 - $ p\u00e2ine ana \t \u001f [] \u00eenger \u200b \n \r \u00e9 = \u015ftiu \ud83d\ude00 de \u021bar\u0103 \r = \u2028 \u00eenger \u00a0 \u00eenger de \u00e9 = a \u2003 ana \ufb01 [] = 3.5 \ud83d\ude00 \u00eenger []"}
++{"id": "p50-7", "link_original": "L0", "text": "\u015ftiu \u2003 \u2028 \ufb01 \t de \u00a0 <> \ufb01 $ \u2003 \ufb01 \" \u0967\u0968 \u015ftiu \u200b = , \u00e9 \ufb01 p\u00e2ine de 1,200 c\u00e2ine \u0162ar\u0103 , 12 \u200b \u0967\u0968 \u001c $ 3.5 \u2028 . \u001c \u00a0 \u00e9 \u007f x \u007f \u2003 5 p\u00e2ine , \u021bar\u0103 12 [] [] p\u00e2ine \u0162ar\u0103 \u0219coal\u0103 \u00a0 ' , \ud835\udfd8 \u2003 {} x de p\u00e2ine , \u2003 a \u021bar\u0103 p\u00e2ine \\ 1,200 a \ud835\udfd8 1,200 c\u00e2ine \u0219coal\u0103 \r . c\u00e2ine   \u00eenger \u0001 \u0967\u0968 \ud835\udfd8 \" $ {} x \u2003 \u021bar\u0103 m\u0103r \u001c \u00eenger ana c\u00e2ine \u0001 = . 12 \u015ftiu \t \u001c \u001c \u021bar\u0103 \u0219coal\u0103 de \u001c ana \u2003 {} \u007f a \ud835\udfd8 1,200 \u0001 \u0162ar\u0103 \u2028 a \u00e9 \u021bar\u0103"}
++{"id": "p50-8", "link_original": "L4", "text": "c\u00e2ine \ud83d\ude00 \u200b \u007f $ \ufb01 \u0219coal\u0103 \u001c \u00eenger <> \u0967\u0968 \u0219coal\u0103 <> $ $ \u007f {} 3.5 - [] m\u0103r \ud835\udfd8 [] m\u0103r"}
++{"id": "p50-9", "link_original": "L3", "text": "\ud83d\ude00 <> \u0162ar\u0103 \u2028 \u0001 \u00a0 \ud83d\ude00 \ud83d\ude00 \u0218TEFAN c\u00e2ine 1,200 , \u0162ar\u0103 \u0001 $ m\u0103r \u0663 $ \u0163igan x 1,200 \u021bar\u0103 \u0163igan \u0162ar\u0103 = 1,200 \n 1,200 5 \u00eenger = m\u0103r \ud835\udfd8 . \u007f \u001f 1,200 \t \u2028 \t \n \" \u007f m\u0103r 5 \u0219coal\u0103 \u2028 \n <> , \u0218TEFAN \u015ftiu \u0001 5 \ud83d\ude00 \u001c ana \u0663 \u001f \u0163igan , \u2028 c\u00e2ine \u0163igan x [] \u0001 \u00a0 \u00eenger ' \u0967\u0968 \u00e9"}
++{"id": "p50-10", "link_original": "L4", "text": "a \u007f \u015ftiu   \u0218TEFAN x ' \u00eenger {} \u0001 \u015ftiu 1,200 - \ufb01 []   - a [] 12 = \n a \u0967\u0968 a \u0219coal\u0103 \u001f ana \u00a0 \u00eenger \u0219coal\u0103 \u0163igan p\u00e2ine \u2028 $ p\u00e2ine $ \u021bar\u0103 \u015ftiu \u007f - ,"}
++{"id": "p50-11", "link_original": "L1", "text": "\u00eenger m\u0103r de [] . \u0162ar\u0103   ana <> \t 12 x x \u00a0 3.5 \u0663 \r [] p\u00e2ine \u200b 1,200 \u2003 \u0162ar\u0103 \u00eenger \u2028 \u0163igan \u0967\u0968 \u0001 {} \ud83d\ude00 \ud83d\ude00 ana \u0218TEFAN \t \u001c 1,200 \u007f , \u0219coal\u0103 ana 12 \ud835\udfd8"}
+diff --git a/tests/disk/desface-parquet/dp/zstd/c2_documente.json b/tests/disk/desface-parquet/dp/zstd/c2_documente.json
+new file mode 100644
+index 00000000..2df0cf61
+--- /dev/null
++++ b/tests/disk/desface-parquet/dp/zstd/c2_documente.json
+@@ -0,0 +1,17 @@
++{
++ "sha256_parquet": "c9f01dd38f9f738cc50bf2aadcde4d8cb24aad80cae881e91ec01996f095d8c1",
++ "documente": [
++  {
++   "id": "doc-50-0",
++   "sha256": "4a7f71b8d2e98fb6d7caf86b2625071c3183b2fb5b394aeffa8c96ef031e25f7"
++  },
++  {
++   "id": "doc-50-1",
++   "sha256": "65cc723e55cb3afa409bbc148aa90323198d415a771898430ee1bb9a783c8efc"
++  },
++  {
++   "id": "doc-50-2",
++   "sha256": "3474c7fefbfc4d7db7157d2c4ddd65013c8c178a24e8372b8935b212041a8e1d"
++  }
++ ]
++}
+diff --git a/tests/disk/desface-parquet/dp/zstd/fw.parquet b/tests/disk/desface-parquet/dp/zstd/fw.parquet
+new file mode 100644
+index 0000000000000000000000000000000000000000..8f31b1e09602ed47a5a581459336dc835f22e2c1
+GIT binary patch
+literal 18566
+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
+
+literal 0
+HcmV?d00001
+
+diff --git a/tests/scenarios.txt b/tests/scenarios.txt
+index 20a370bc..c4322afb 100644
+--- a/tests/scenarios.txt
++++ b/tests/scenarios.txt
+@@ -99,6 +99,7 @@ putere | test-putere | success | putere: profil echilibrat (implicit);;putere:
+ cauta | test-cauta | success | cauta: index de nume: ;;cauta: "cozonac" in nume: 2 rezultate;;cauta:   /disk/muzica/cantec-cozonac.wav (player);;cauta:   /disk/documente/reteta-cozonac.md (editor);;cauta: index de nume din /tmp/index-cauta.txt;;cauta:   /disk/poze/vacanta-mare.png (imagini);;cauta:   /disk/documente/ (dosar);;cauta: index de continut: ;;cauta:   /disk/documente/scrisoare-mama.txt (editor): "vin acasă de Crăciun, cu trenul de seară.";;cauta: "cozonac" in continut: 2 rezultate;;cauta:   /disk/cod/main.rs (editor): "// cozonac de proba";;cauta: "cozonac pufos" in continut: 1 rezultate;;cauta:   /disk/documente/reteta-cozonac.md (editor): "Cozonacul iese pufos dacă aluatul crește de două ori.";;cauta: "zzzz": nimic;;test: cauta din terminal OK;;lansator: caut "cozonac" in fisiere;;cauta: "cozonac" in nume: 2 rezultate, primul /disk/muzica/cantec-cozonac.wav;;cauta: "cozonac" in continut: 2 rezultate, primul;;CAUTA: captura;;test: cauta OK;;TEST READY | tests/screens/cauta.png@CAUTA: captura | disk=cauta.img
+ cautare-globala | test-cautare-globala | success | cauta: index de nume: ;;lansator: cautare globala: ;;fisiere in index;;lansator: "cozonac": niciun program;;lansator: "cozonac": setari 0; manual 0; fisiere 2 (primul /disk/muzica/cantec-cozonac.wav);;lansator: pornesc /bin/editor "/disk/documente/reteta-cozonac.md";;lansator: "aranjament": setari 1 (prima Tastatura);;lansator: pornesc /bin/settings "Tastatura";;settings: cautare "Tastatura": ;;primul Tastatura (Ceas si limba);;lansator: "scurtaturi": setari 0; manual 1 (prima taste);;lansator: pornesc /bin/ajutor "pagina taste";;ajutor: pagina taste;;lansator: "craciun": nimic;;lansator: pornesc /bin/cauta "craciun";;lansator: "fisiere": ;;CAUTARE: captura;;test: cautare globala OK;;TEST READY | tests/screens/cautare-globala.png@CAUTARE: captura | disk=cauta.img
+ desface | test-desface | success | desface: itemi_rat.jsonl: 31 randuri, 6576 octeti, sha256 16a9c1f55f73030dede98530d0065feb2473869cc9587b9c08b21222e3576935;;desface: rationament: DESFACUT in /disk/desface/gata/rationament: sumele = MANIFEST.json, recitite de pe disc la fel;;desface: itemi_plan.jsonl: 28 randuri, 19082 octeti, sha256 5c80165d42122129ae0e48eb5cde0664e58bd716e68219a75614e4f880d2d295;;desface: planificare: DESFACUT;;desface: itemi_cod.jsonl: 18 randuri, 4873 octeti, sha256 97d139b95ecdb7e29f3bd8dca9a6dc295a0b0b27c208ffb10e7c6815f906a196;;desface: generare_cod.jsonl: 6 randuri, 1101 octeti, sha256 08fc02579ef1ddd7a35e75024660cf3d544a3455883cb4526b48607da886bdbd;;desface: cod: DESFACUT;;desface: itemi_c1.jsonl: 60 randuri, 174822 octeti, sha256 16da66e4c7d048bb15dc2df2615cf3d87dddce2d2fb843559612af190aec7676;;desface: itemi_c2.jsonl: 15 randuri, 84814 octeti, sha256 e0a391f4355975617f14927fecab4e6a1f18e0a3fcd27586c4b0a1b760a017c2;;desface: context: DESFACUT in /disk/desface/gata/context:;;desface: context: DESFACUT in /disk/desface/gata/doar-c1:;;itemi_cod.jsonl exista deja: nu scriu peste el;;de acolo rapoartele urca in hub;;--texte merge doar la context;;MANIFEST.json nu are itemi_plan.jsonl la `desfacute`;;r2_gsm8k.jsonl lipse;;un fisier desfacut nu are suma din MANIFEST.json;;/disk/desface/nu-exista/MANIFEST.json: ;;test: desface: examenele desfacute fara Python OK;;TEST READY | | disk=desface.img timeout=300
++desface-parquet | test-desface-parquet | success | desface: parquet: 14 randuri in 4 grupuri, suma c9f01dd38f9f738cc50bf2aadcde4d8cb24aad80cae881e91ec01996f095d8c1; 3 din 3 documente gasite;;desface: itemi_c2.jsonl: 15 randuri, 84814 octeti, sha256 e0a391f4355975617f14927fecab4e6a1f18e0a3fcd27586c4b0a1b760a017c2;;desface: context: DESFACUT in /disk/dp/gata/zstd:;;desface: parquet: 14 randuri in 4 grupuri, suma 0c0f2e27e1c9da09535c905d337f802adbaf784420d4141e745c2188ce0aff8c; 3 din 3 documente gasite;;desface: context: DESFACUT in /disk/dp/gata/v2:;;arhivarea 2 nu e cunoscuta;;suma lui /disk/dp/v2/fw.parquet nu e c9f01dd38f9f738cc50bf2aadcde4d8cb24aad80cae881e91ec01996f095d8c1;;desface: parquet: 13 randuri in 4 grupuri;; 2 din 3 documente gasite;;documentul doc-50-1 lips;;documentul doc-50-2 nu are text;;--texte merge doar la context; --parquet la fel;;folosire: desface;;nu-exista.parquet: nu exista;;test: desface-parquet: C2 / C3 din parquet fara Python OK;;TEST READY | | disk=desface-parquet.img timeout=300
+ note-r4 | test-note-r4 | success | note-r4 caz nota-001-doar_bac: cod 0;;note-r4 caz parquet-000-bun: cod 0;;test: note-r4: 40 cazuri cu codul lui Python OK;;TEST READY | | disk=note-r4.img timeout=900
+ setari-mutare | test-setari-mutare | success | settings: export: ;;chei si poza de profil in /disk/export.txt;;test: setari mutare: export ;;fara secrete;;settings: verifica: /disk/export.txt verificat (SHA-256 bun;;cu poza de profil;;settings: verifica:   tema: intunecat -> luminos;;settings: import: importat in /disk/config/settings.toml; cele vechi in /disk/config/settings.toml.inainte-import;;test: setari mutare: import OK;;settings: import: refuzat: verificarea SHA-256 nu se potriveste;;settings: import: refuzat: nu e un export de setari;;test: setari mutare: refuzurile OK;;settings: exportat: ;;in /disk/setari-cyber.txt;;settings: import: /disk/setari-cyber.txt verificat (SHA-256 bun;;apasa Sigur?;;MUTARE: captura;;settings: import: importat in;;test: setari mutare OK;;TEST READY | tests/screens/setari-mutare.png@MUTARE: captura | disk=mutare.img
+ musafir | test-musafir | success | musafir: MOD MUSAFIR pornit (testul musafir);;fs: FAT32;;montat la /usb (are cyber.rw, dar modul musafir nu scrie);;acasa: datele tale stau pe /acasa (mod musafir;;test: musafir: acasa = memoria (/acasa);;test: musafir: 8 scrieri prin fisiere pe /disk si /usb, toate refuzate (doar citire);;test: musafir: scriere direct prin driver pe ;;discuri: toate refuzate;;test: musafir: in memorie (/acasa) se scrie normal;;gh-trimite: mod musafir: nimic nu se trimite;;test: musafir: seiful nu se deschide, nimic nu se trimite;;test: musafir OK;;TEST READY | | disk=musafir.img stick=musafir-stick.img
+diff --git a/tools/after-desface-parquet.sh b/tools/after-desface-parquet.sh
+new file mode 100755
+index 00000000..3c5841f8
+--- /dev/null
++++ b/tools/after-desface-parquet.sh
+@@ -0,0 +1,19 @@
++#!/usr/bin/env bash
++# After scenario `desface-parquet`: the files unpacked from the invented parquet files (argument: the disk image) have the
++# sums of those made by Kronos's own `construieste.py` (tests/desface-parquet/SUME.txt), the refusals left nothing, and no
++# text of a document was printed.
++set -uo pipefail
++IMG="$1"
++ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
++TMP="$(mktemp -d)"; trap 'rm -rf "$TMP"' EXIT
++export MTOOLS_SKIP_CHECK=1 PATH="$PATH:/usr/sbin:/sbin"
++fail() { echo "[after-desface-parquet] EȘUAT: $*"; exit 1; }
++
++dd if="$IMG" of="$TMP/part.img" bs=1M skip=1 count=38 status=none || fail "nu pot extrage partiția"
++fsck.fat -n "$TMP/part.img" > "$TMP/fsck.txt" 2>&1 || { cat "$TMP/fsck.txt"; fail "fsck.fat găsește erori"; }
++mcopy -n -s -i "$IMG@@1M" ::/dp/gata ::/dp/rele "$TMP/" || fail "lipsesc fișierele desfăcute"
++( cd "$TMP/gata" && sha256sum --quiet -c "$ROOT/tests/desface-parquet/SUME.txt" ) || fail "alte fișiere decât cele ale lui Python"
++[[ "$(find "$TMP/gata" -type f | wc -l)" == 4 ]] || fail "alte fișiere în plus: $(find "$TMP/gata" -type f)"
++[[ -z "$(find "$TMP/rele" -type f)" ]] || fail "refuzurile au lăsat fișiere"
++if grep -a 'desface: ' "$ROOT/build/serial-desface-parquet.log" | grep -aq 'umplutura'; then fail "un text a ajuns pe ecran"; fi
++echo "[after-desface-parquet] OK: 4 fișiere = Python, refuzurile n-au lăsat nimic"
+diff --git a/user/Cargo.toml b/user/Cargo.toml
+index 16687585..8b8a4a4e 100644
+--- a/user/Cargo.toml
++++ b/user/Cargo.toml
+@@ -24,6 +24,11 @@ path = "desface_examene"
+ [dependencies.note_r4]
+ path = "note_r4"
+ 
++# The parquet pieces (Thrift, metadata, RLE, Snappy) of team 25's reader, for `desface context --parquet` (hub
++# echipa-25/e25-pachete/pachet_kronos; the same copy as the kernel's, ../pachet_kronos).
++[dependencies.pachet_kronos]
++path = "../pachet_kronos"
++
+ [lib]
+ path = "src/lib.rs"
+ 
+diff --git a/user/src/bin/desface.rs b/user/src/bin/desface.rs
+index c52f4836..913558bc 100644
+--- a/user/src/bin/desface.rs
++++ b/user/src/bin/desface.rs
+@@ -1,4 +1,4 @@
+-//! `desface <rationament|planificare|context|cod> <dosarul EXAMEN> <dosarul de iesire> [--texte <id-text.jsonl>]`:
++//! `desface <rationament|planificare|context|cod> <dosarul EXAMEN> <dosarul de iesire> [--texte <id-text.jsonl> | --parquet <fisier>]`:
+ //! the unpacked files of Kronos's new exams (what `examene/<exam>/program/construieste.py` of the hub makes), without
+ //! Python. The rules are in the crate `desface_examene` (user/desface_examene); this file gives it the disk.
+ //!
+@@ -8,6 +8,9 @@
+ //!
+ //! `--texte` (context only): lines `{"id": …, "text": …}` taken out of the FineWeb-2 parquet file, for `itemi_c2.jsonl`; the
+ //! crate checks the sum of every document it uses. Without it only `itemi_c1.jsonl` is made.
++//! `--parquet` (context only, instead of `--texte`): the FineWeb-2 parquet file itself (`test/000_00000.parquet`); its
++//! SHA-256 must be the `sha256_parquet` of `c2_documente.json` (for the real exam the same as `alege_fineweb.SHA256_PARQUET`),
++//! then the texts of the documents are read from it here (`desface_parquet.rs`), one group of rows at a time.
+ //!
+ //! The texts of the exams are never printed: the program's lines may end up in public reports.
+ #![no_std]
+@@ -25,10 +28,24 @@ use cyber_user::{error_text, println};
+ use desface_examene::json::{self, V};
+ use desface_examene::{Disc, Eroare, Rezultat, cod, context, planificare, rationament};
+ 
++#[path = "../desface_parquet.rs"]
++mod desface_parquet;
++/// Zstandard (RFC 8878), the OS's own (the browser's), for the parquet pages: included, not copied.
++#[path = "../../../pagina/src/zstd.rs"]
++#[allow(dead_code)]
++mod zstd;
++
+ cyber_user::entry!(main);
+ cyber_user::heap_mare!(4 * 1024 * 1024);
+ 
+-const USAGE: &str = "folosire: desface <rationament|planificare|context|cod> <dosarul EXAMEN> <dosarul de iesire> [--texte <id-text.jsonl>]";
++const USAGE: &str = "folosire: desface <rationament|planificare|context|cod> <dosarul EXAMEN> <dosarul de iesire> [--texte <id-text.jsonl> | --parquet <fisier>]";
++
++/// Where the texts of C2 / C3 come from.
++#[derive(Clone, Copy)]
++enum Texts<'a> {
++    Lines(&'a str),
++    Parquet(&'a str),
++}
+ /// Rows are written to the disk in pieces of about this size.
+ const PIECE: usize = 256 * 1024;
+ 
+@@ -156,7 +173,7 @@ fn goes_to_the_hub(dir: &str) -> bool {
+     parts.next().is_some_and(|p| p.eq_ignore_ascii_case("raport"))
+ }
+ 
+-fn run(exam: &str, dir: &str, out_dir: &str, texts: Option<&str>) -> R<()> {
++fn run(exam: &str, dir: &str, out_dir: &str, texts: Option<Texts>) -> R<()> {
+     let names: &[&str] = match exam {
+         "rationament" => &["itemi_rat.jsonl"],
+         "planificare" => &["itemi_plan.jsonl"],
+@@ -166,7 +183,7 @@ fn run(exam: &str, dir: &str, out_dir: &str, texts: Option<&str>) -> R<()> {
+         _ => return Err((2, format!("examen necunoscut: {}", exam))),
+     };
+     if texts.is_some() && exam != "context" {
+-        return Err((2, String::from("--texte merge doar la context")));
++        return Err((2, String::from("--texte merge doar la context; --parquet la fel")));
+     }
+     if goes_to_the_hub(out_dir) {
+         return Err((2, format!("{}: de acolo rapoartele urca in hub; fisierele desfacute contin textele examenului", out_dir)));
+@@ -195,7 +212,8 @@ fn run(exam: &str, dir: &str, out_dir: &str, texts: Option<&str>) -> R<()> {
+     }
+     let texts: Option<Vec<(String, String)>> = match texts {
+         None => None,
+-        Some(path) => {
++        Some(Texts::Parquet(path)) => Some(from_parquet(dir, path)?),
++        Some(Texts::Lines(path)) => {
+             let field = |r: &V, k: &str| r.cheie(k).and_then(|v| v.text().map(String::from));
+             let rows = json::citeste_jsonl(&read_all(path)?).map_err(exam_error)?;
+             Some(rows.iter().map(|r| Ok((field(r, "id")?, field(r, "text")?))).collect::<Result<_, Eroare>>().map_err(exam_error)?)
+@@ -232,6 +250,63 @@ fn run(exam: &str, dir: &str, out_dir: &str, texts: Option<&str>) -> R<()> {
+     done
+ }
+ 
++/// The SHA-256 of a whole file, in hex.
++fn sum_of(path: &str) -> R<String> {
++    let mut sha = Sha256::new();
++    read_pieces(path, &mut |p| sha.update(p))?;
++    let mut s = [0u8; 32];
++    sha.finish_into(&mut s);
++    Ok(s.iter().map(|b| format!("{:02x}", b)).collect())
++}
++
++/// `--parquet`: the file is checked at its sum (the one `c2_documente.json` names) before anything is read from it, then
++/// the (id, text) of the documents of `c2_documente.json` are taken out of it. Only names and numbers are printed.
++fn from_parquet(dir: &str, path: &str) -> R<Vec<(String, String)>> {
++    let docs = json::citeste(&read_all(&format!("{}/c2_documente.json", dir))?).map_err(exam_error)?;
++    let want_sum = docs.cheie("sha256_parquet").and_then(|s| s.text().map(String::from)).map_err(|_| (3, String::from("c2_documente.json nu are sha256_parquet")))?;
++    let mut wanted: Vec<String> = Vec::new();
++    for d in docs.cheie("documente").and_then(|l| l.lista()).map_err(exam_error)? {
++        wanted.push(d.cheie("id").and_then(|i| i.text().map(String::from)).map_err(exam_error)?);
++    }
++    let len = cyber_user::stat(path);
++    if len < 0 {
++        return Err(disk(path, len));
++    }
++    let sum = sum_of(path)?;
++    if sum != want_sum {
++        return Err((3, format!("suma lui {} nu e {} (e {})", path, want_sum, sum)));
++    }
++    let fd = cyber_user::open(path);
++    if fd < 0 {
++        return Err(disk(path, fd));
++    }
++    let mut failed: Option<(i64, String)> = None;
++    let mut read_at = |at: u64, buf: &mut [u8]| -> Result<(), String> {
++        if cyber_user::seek(fd, at as i64, 0) != at as i64 {
++            failed = Some(disk(path, -1));
++            return Err(String::from("disc"));
++        }
++        let mut got = 0;
++        while got < buf.len() {
++            let n = cyber_user::read(fd, &mut buf[got..]);
++            if n <= 0 {
++                failed = Some(disk(path, if n < 0 { n } else { -1 }));
++                return Err(String::from("disc"));
++            }
++            got += n as usize;
++        }
++        Ok(())
++    };
++    let read = desface_parquet::documents(len as u64, &mut read_at, &wanted);
++    cyber_user::close(fd);
++    if let Some(e) = failed {
++        return Err(e);
++    }
++    let read = read.map_err(|e| (3, format!("{}: {}", path, e)))?;
++    println!("desface: parquet: {} randuri in {} grupuri, suma {}; {} din {} documente gasite", read.rows, read.groups, sum, read.found.len(), wanted.len());
++    Ok(read.found)
++}
++
+ /// The files made against the manifest and against the disk; the good ones get their names.
+ fn keep(out: &Out, r: &Rezultat, names: &[&str], manifest: &V) -> R<()> {
+     // Shown even when the crate refuses below: which sum came out helps to find why.
+@@ -285,7 +360,8 @@ fn main() -> i64 {
+     let args: Vec<&str> = cyber_user::args().skip(1).collect();
+     let (exam, dir, out, texts) = match args[..] {
+         [e, d, o] if !e.starts_with('-') => (e, d, o, None),
+-        [e, d, o, "--texte", t] => (e, d, o, Some(t)),
++        [e, d, o, "--texte", t] => (e, d, o, Some(Texts::Lines(t))),
++        [e, d, o, "--parquet", p] => (e, d, o, Some(Texts::Parquet(p))),
+         _ => {
+             println!("{}", USAGE);
+             return 2;
+diff --git a/user/src/desface_parquet.rs b/user/src/desface_parquet.rs
+new file mode 100644
+index 00000000..eb8d3d3c
+--- /dev/null
++++ b/user/src/desface_parquet.rs
+@@ -0,0 +1,310 @@
++//! `desface context … --parquet <file>`: the texts of the C2 / C3 documents straight from the FineWeb-2 parquet file, as
++//! `alege_fineweb.citeste_parquet` (pyarrow) gives them to `construieste.py`, without Python and without the whole file in
++//! memory: one group of rows at a time, only the columns `id` and `text`, only the rows whose `id` is asked for.
++//!
++//! The parquet pieces (Thrift compact, the file's metadata, the RLE / bit-packed hybrid, Snappy) are those of
++//! `pachet_kronos::parquet` (e25-pachete). That reader takes the whole file and knows no zstd; the FineWeb-2 file is zstd
++//! (codec 6) on every column, so the pages are walked here, after the public "File Format" and "Encodings" of Apache
++//! Parquet, and zstd is undone by the OS's own `pagina/src/zstd.rs` (RFC 8878, the browser's; included by path, not copied).
++//! What it refuses, with a message: another codec, repeated or nested columns, a type other than BYTE_ARRAY, a missing text
++//! in a row that is asked for, a value that is not UTF-8. A missing `id` is no row asked for (pyarrow gives `None`).
++//! Written by us; nothing taken from another implementation.
++
++use alloc::format;
++use alloc::string::String;
++use alloc::vec::Vec;
++
++use pachet_kronos::parquet::{self as pq, T};
++
++use crate::zstd::Unzstd;
++
++/// What was read: the rows of the file, its groups, and the (id, text) of the rows asked for, in the file's order.
++pub struct Read {
++    pub rows: u64,
++    pub groups: usize,
++    pub found: Vec<(String, String)>,
++}
++
++type Res<T> = Result<T, String>;
++
++fn int(t: &T, id: i16, what: &str) -> Res<i64> {
++    t.camp(id).and_then(|x| x.int()).ok_or_else(|| format!("parquet: lipseste {}", what))
++}
++
++/// The leaf `name` right under the root of the schema (the subtrees of structures are skipped, as pyarrow does):
++/// its highest definition level (0 = `required`, 1 = `optional`).
++fn column(schema: &[T], name: &str) -> Res<u32> {
++    let mut i = 1;
++    let mut found = None;
++    while i < schema.len() {
++        let s = &schema[i];
++        let children = s.camp(5).and_then(|x| x.int()).unwrap_or(0);
++        if children > 0 {
++            // skip the whole subtree
++            let mut left = children;
++            i += 1;
++            while left > 0 && i < schema.len() {
++                left += schema[i].camp(5).and_then(|x| x.int()).unwrap_or(0) - 1;
++                i += 1;
++            }
++            continue;
++        }
++        if s.camp(4).and_then(|x| x.bin()) == Some(name.as_bytes()) {
++            if s.camp(1).and_then(|x| x.int()) != Some(6) {
++                return Err(format!("parquet: {} nu e BYTE_ARRAY", name));
++            }
++            found = Some(match s.camp(3).and_then(|x| x.int()).unwrap_or(0) {
++                0 => 0,
++                1 => 1,
++                _ => return Err(format!("parquet: {} e repetata (nu stiu)", name)),
++            });
++        }
++        i += 1;
++    }
++    found.ok_or_else(|| format!("parquet: nu exista coloana {}", name))
++}
++
++/// `n` PLAIN BYTE_ARRAY values (u32 LE length, bytes): where each one is in `d`.
++fn plain(d: &[u8], n: usize) -> Res<Vec<(usize, usize)>> {
++    let mut o = Vec::with_capacity(n);
++    let mut p = 0usize;
++    for _ in 0..n {
++        let l = d.get(p..p + 4).map(|b| u32::from_le_bytes([b[0], b[1], b[2], b[3]]) as usize).ok_or("parquet: PLAIN trunchiat")?;
++        p += 4;
++        if d.len() - p < l {
++            return Err(String::from("parquet: PLAIN trunchiat"));
++        }
++        o.push((p, l));
++        p += l;
++    }
++    Ok(o)
++}
++
++/// A page undone: nothing, Snappy or zstd; it must have exactly `n` bytes.
++fn undo(codec: i64, b: &[u8], n: usize) -> Res<Vec<u8>> {
++    let o = match codec {
++        0 => b.to_vec(),
++        1 => pq::snappy(b)?,
++        6 => {
++            let mut u = Unzstd::new();
++            let mut o = Vec::with_capacity(n);
++            let (p, good) = u.add(b);
++            if !good {
++                return Err(String::from("parquet: zstd stricat"));
++            }
++            o.extend_from_slice(&p);
++            while u.more && o.len() <= n {
++                let (p, good) = u.add(&[]);
++                if !good {
++                    return Err(String::from("parquet: zstd stricat"));
++                }
++                o.extend_from_slice(&p);
++            }
++            if !u.ended() {
++                return Err(String::from("parquet: zstd nu se termina in pagina"));
++            }
++            o
++        }
++        c => return Err(format!("parquet: arhivarea {} nu e cunoscuta (doar nimic / Snappy / zstd)", c)),
++    };
++    if o.len() != n {
++        return Err(String::from("parquet: marimea paginii desfacute"));
++    }
++    Ok(o)
++}
++
++/// Every value of one column chunk, in the order of the rows: `each(row, Some(bytes))`, or `None` for a missing value.
++/// Returns how many values there were.
++fn values(chunk: &[u8], codec: i64, total: usize, max_def: u32, each: &mut dyn FnMut(usize, Option<&[u8]>) -> Res<()>) -> Res<usize> {
++    let mut at = 0usize;
++    let mut dict: Option<(Vec<u8>, Vec<(usize, usize)>)> = None;
++    let mut row = 0usize;
++    while row < total {
++        let (ph, l) = pq::thrift(chunk.get(at..).ok_or("parquet: pagina in afara bucatii")?)?;
++        at += l;
++        let kind = int(&ph, 1, "tipul paginii")?;
++        let plain_size = int(&ph, 2, "uncompressed_page_size")?.max(0) as usize;
++        let size = int(&ph, 3, "compressed_page_size")?.max(0) as usize;
++        let raw = chunk.get(at..at.checked_add(size).ok_or("parquet: pagina")?).ok_or("parquet: pagina trunchiata")?;
++        at += size;
++        // (values, their encoding, the definition levels: None = all there)
++        let (n, enc, defs, vals): (usize, i64, Option<Vec<u32>>, Vec<u8>) = match kind {
++            2 => {
++                let dh = ph.camp(7).ok_or("parquet: pagina de dictionar fara antet")?;
++                let n = int(dh, 1, "num_values (dictionar)")?.max(0) as usize;
++                let enc = dh.camp(2).and_then(|x| x.int()).unwrap_or(0);
++                if enc != 0 && enc != 2 {
++                    return Err(format!("parquet: dictionar codat {}", enc));
++                }
++                let d = undo(codec, raw, plain_size)?;
++                let at = plain(&d, n)?;
++                dict = Some((d, at));
++                continue;
++            }
++            0 => {
++                let dh = ph.camp(5).ok_or("parquet: pagina de date fara antet")?;
++                let n = int(dh, 1, "num_values")?.max(0) as usize;
++                let enc = int(dh, 2, "encoding")?;
++                let d = undo(codec, raw, plain_size)?;
++                if max_def == 0 {
++                    (n, enc, None, d)
++                } else {
++                    let dl = d.get(..4).map(|b| u32::from_le_bytes([b[0], b[1], b[2], b[3]]) as usize).ok_or("parquet: nivelurile")?;
++                    let lv = pq::rle_hibrid(d.get(4..4usize.saturating_add(dl)).ok_or("parquet: nivelurile")?, 1, n)?;
++                    (n, enc, Some(lv), d[4 + dl..].to_vec())
++                }
++            }
++            3 => {
++                let dh = ph.camp(8).ok_or("parquet: pagina v2 fara antet")?;
++                let n = int(dh, 1, "num_values")?.max(0) as usize;
++                let enc = int(dh, 4, "encoding")?;
++                let dl = int(dh, 5, "definition_levels_byte_length")?.max(0) as usize;
++                if int(dh, 6, "repetition_levels_byte_length")? != 0 {
++                    return Err(String::from("parquet: niveluri de repetare (nu stiu)"));
++                }
++                let packed = !matches!(dh.camp(7), Some(T::Bool(false)));
++                let lv = if max_def == 0 { None } else { Some(pq::rle_hibrid(raw.get(..dl).ok_or("parquet: nivelurile")?, 1, n)?) };
++                let rest = raw.get(dl..).ok_or("parquet: nivelurile")?;
++                let v = if packed { undo(codec, rest, plain_size.checked_sub(dl).ok_or("parquet: nivelurile")?)? } else { rest.to_vec() };
++                (n, enc, lv, v)
++            }
++            _ => continue, // index pages
++        };
++        if n > total - row {
++            return Err(String::from("parquet: mai multe valori decat randuri"));
++        }
++        let there = defs.as_ref().map_or(n, |d| d.iter().filter(|&&x| x == max_def).count());
++        // where each value that is there lies: in `vals` (PLAIN) or in the dictionary
++        let (from, places): (&[u8], Vec<(usize, usize)>) = match enc {
++            0 => (&vals, plain(&vals, there)?),
++            2 | 8 if there == 0 => (&vals, Vec::new()),
++            2 | 8 => {
++                let (d, at) = dict.as_ref().ok_or("parquet: valori din dictionar fara dictionar")?;
++                let bw = *vals.first().ok_or("parquet: latimea indicilor")? as u32;
++                let mut p = Vec::with_capacity(there);
++                for i in pq::rle_hibrid(&vals[1..], bw, there)? {
++                    p.push(*at.get(i as usize).ok_or("parquet: index in afara dictionarului")?);
++                }
++                (d.as_slice(), p)
++            }
++            e => return Err(format!("parquet: codarea valorilor {} nu e cunoscuta", e)),
++        };
++        let mut next = places.iter();
++        for i in 0..n {
++            let here = defs.as_ref().is_none_or(|d| d[i] == max_def);
++            let v = if here {
++                let &(p, l) = next.next().ok_or("parquet: valori")?;
++                Some(&from[p..p + l])
++            } else {
++                None
++            };
++            each(row + i, v)?;
++        }
++        row += n;
++    }
++    Ok(row)
++}
++
++/// The chunk of column `name` in a group of rows: (where it begins, how long, codec, values).
++fn chunk_of(group: &T, name: &str) -> Res<(u64, usize, i64, usize)> {
++    let cols = group.camp(1).and_then(|x| x.lista()).ok_or("parquet: grup fara coloane")?;
++    let md = cols
++        .iter()
++        .filter_map(|c| c.camp(3))
++        .find(|md| md.camp(3).and_then(|x| x.lista()).is_some_and(|p| p.len() == 1 && p[0].bin() == Some(name.as_bytes())))
++        .ok_or_else(|| format!("parquet: grup fara coloana {}", name))?;
++    let codec = int(md, 4, "codec")?;
++    let total = int(md, 5, "num_values")?.max(0) as usize;
++    let mut begin = int(md, 9, "data_page_offset")?;
++    if let Some(d) = md.camp(11).and_then(|x| x.int()).filter(|&d| d > 0) {
++        begin = begin.min(d);
++    }
++    let size = int(md, 7, "total_compressed_size")?;
++    if begin < 4 || size < 0 {
++        return Err(format!("parquet: bucata coloanei {}", name));
++    }
++    Ok((begin as u64, size as usize, codec, total))
++}
++
++/// Reads the file (of `len` bytes; `read_at(where, buffer)` fills the whole buffer) and gives the texts of the rows whose
++/// `id` is in `wanted`.
++pub fn documents(len: u64, read_at: &mut dyn FnMut(u64, &mut [u8]) -> Res<()>, wanted: &[String]) -> Res<Read> {
++    let mut tail = [0u8; 8];
++    let mut head = [0u8; 4];
++    if len < 12 {
++        return Err(String::from("nu e un fisier parquet (PAR1)"));
++    }
++    read_at(0, &mut head)?;
++    read_at(len - 8, &mut tail)?;
++    if &head != b"PAR1" || &tail[4..] != b"PAR1" {
++        return Err(String::from("nu e un fisier parquet (PAR1)"));
++    }
++    let meta_len = u32::from_le_bytes([tail[0], tail[1], tail[2], tail[3]]) as u64;
++    if meta_len + 12 > len {
++        return Err(String::from("parquet: lungimea metadatelor"));
++    }
++    let mut meta = alloc::vec![0u8; meta_len as usize];
++    read_at(len - 8 - meta_len, &mut meta)?;
++    let m = pq::thrift(&meta)?.0;
++    let schema = m.camp(2).and_then(|x| x.lista()).ok_or("parquet: lipseste schema")?;
++    let (id_def, text_def) = (column(schema, "id")?, column(schema, "text")?);
++    let rows = int(&m, 3, "num_rows")?.max(0) as u64;
++    let groups = m.camp(4).and_then(|x| x.lista()).ok_or("parquet: lipsesc grupurile de randuri")?;
++    let mut read = Read { rows, groups: groups.len(), found: Vec::new() };
++    let mut counted = 0u64;
++    let mut load = |at: u64, n: usize| -> Res<Vec<u8>> {
++        if at.checked_add(n as u64).is_none_or(|e| e > len - 8 - meta_len) {
++            return Err(String::from("parquet: bucata in afara fisierului"));
++        }
++        let mut b = alloc::vec![0u8; n];
++        read_at(at, &mut b)?;
++        Ok(b)
++    };
++    for g in groups {
++        let in_group = int(g, 3, "num_rows (grup)")?.max(0) as usize;
++        // the ids first: the texts are read only when the group has a row asked for
++        let (at, n, codec, total) = chunk_of(g, "id")?;
++        if total != in_group {
++            return Err(String::from("parquet: coloana id nu are cate valori are grupul"));
++        }
++        let mut asked: Vec<(usize, String)> = Vec::new();
++        let got = values(&load(at, n)?, codec, total, id_def, &mut |row, v| {
++            if let Some(v) = v {
++                let id = core::str::from_utf8(v).map_err(|_| String::from("parquet: un id nu e UTF-8"))?;
++                if wanted.iter().any(|w| w == id) {
++                    asked.push((row, String::from(id)));
++                }
++            }
++            Ok(())
++        })?;
++        if got != in_group {
++            return Err(String::from("parquet: coloana id e scurta"));
++        }
++        counted += in_group as u64;
++        if asked.is_empty() {
++            continue;
++        }
++        let (at, n, codec, total) = chunk_of(g, "text")?;
++        if total != in_group {
++            return Err(String::from("parquet: coloana text nu are cate valori are grupul"));
++        }
++        let mut next = 0usize;
++        let found = &mut read.found;
++        values(&load(at, n)?, codec, total, text_def, &mut |row, v| {
++            if next < asked.len() && asked[next].0 == row {
++                let v = v.ok_or_else(|| format!("parquet: documentul {} nu are text", asked[next].1))?;
++                let t = core::str::from_utf8(v).map_err(|_| format!("parquet: textul documentului {} nu e UTF-8", asked[next].1))?;
++                found.push((core::mem::take(&mut asked[next].1), String::from(t)));
++                next += 1;
++            }
++            Ok(())
++        })?;
++        if next != asked.len() {
++            return Err(String::from("parquet: coloana text e scurta"));
++        }
++    }
++    if counted != rows {
++        return Err(format!("parquet: grupurile au {} randuri, metadatele spun {}", counted, rows));
++    }
++    Ok(read)
++}

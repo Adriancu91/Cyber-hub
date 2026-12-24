@@ -9,3 +9,8 @@ Runda nouă (24 dec, după nota centrului de 13:32): `verifica-pachet` leagă `p
 de `legari/verifica-pachet/proba/fa_pachete` din dosarul `a2/jumatate` al probelor de aur `e25-pachete` (făcut cu unealta Kronos), cu modelul mutat pe 2 × 16 și un start
 inventat (numere fără sens). `note-r4` leagă `echipa-25/e25-note/note_r4` (commit `a00a4b36`); datele de probă sunt cazurile vectorilor `e25-note/vectori/r4_*_1.json`
 („date inventate”, răspunsurile programelor Python neschimbate din `examene/r4/program/`). Niciun text de examen adevărat; nicio sursă din afara proiectului.
+`desface-parquet` (runda nouă, (3)): citirea pe grupuri din `user/src/desface_parquet.rs` e scrisă de noi după specificația publică Apache Parquet
+(„File Format”, „Encodings”, `parquet.thrift`), peste `pachet_kronos::parquet` (Thrift, RLE, Snappy; `e25-pachete`, commit `52e381e5f`);
+zstd = `pagina/src/zstd.rs` din depozitul OS (Navigator, RFC 8878), inclus cu `#[path]`, necopiat. Datele de probă: fișiere parquet mici scrise
+de pyarrow 27.0.0 (`legari/desface-parquet/proba/fa_parquet.py`) din cele patru rânduri inventate ale probei `desface` + umplutură inventată.
+Fișierul FineWeb-2 adevărat (ODC-By 1.0, `examene/context/MANIFEST_SURSE.json`) doar descărcat și citit în cloud; nimic din el în hub sau în diferență.
