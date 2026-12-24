@@ -46,6 +46,7 @@ Când: pică o poartă și trebuie ales alt drum; două predicții la rând rata
 - Un push al cărui ultim commit are `[skip ci]` nu pornește CI-ul; un push nou pe `main` anulează CI-ul aflat în lucru.
 - GitHub păstrează doar ultimele 5 Release-uri, iar `candidat.sh` doar ultimii 3 candidați: versiunea unei probe în așteptare se trece în `docs/RELEASES_PASTRATE.md` (os-616 și os-620 s-au pierdut așa).
 - Un bilet rămas după o repornire ține placa blocată ore întregi: se verifică la fiecare predare; nu se șterge pe ghicite.
+- Înaintea unei probe cu `--start-pachet` / `--ferestre-pachet`: ce pachet e pe discul OS-ului și dacă rândul i se potrivește (rețetă cu faze pe bucăți → rândul cere `--faza-bucati`, iar cu ea mărirea se refuză); altfel rândul e refuzat curat și proba nu măsoară nimic (24 dec, probele DP: 4 rânduri, 11 minute pierdute; `rezultate/2026-12-24-workstation-dp/REZULTAT.md`).
 - `urmatorul-test.txt` se pune doar cu `auto\teste.txt` proaspăt scris și verificat: o probă pornită fără rânduri ține calculatorul în OS, fără raport.
 - Noaptea: o singură antrenare Kronos, aleasă până la 17:15 (`RESURSE.md`, „Placa”); fără ea, workstation-ul stă în Windows pentru rezerva C-196 — pe 6→7 dec, lăsat în OS fără sarcină, s-a pierdut o noapte întreagă.
 - Diferențele sub 0,5 ms se judecă doar față de martorul din aceeași pornire. Aceeași formă cu timpi diferiți = starea plăcii, nu programul.
