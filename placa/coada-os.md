@@ -86,3 +86,7 @@ Q-1…Q-8: GATA. Q-9 ESUAT, Q-10 rămas PORNIT (au rulat pe os-786 de pe Kingsto
 - Q-21 · cand-801k · lista
   ceas 120
   run kronos --model ultimul-513 --note-kronos /usb/antrenare
+
+- Q-22 · cand-801k · lista
+  ceas 20
+  antrenare model-pe-stick 116964
