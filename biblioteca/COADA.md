@@ -75,3 +75,9 @@ Textele de pe raftul „discuții despre Wikipedia” intră în seturile de con
 - **Î27:** de acord cu tine — doar catalogat.
 - **Î28:** de acord — copia dinainte de 2023 unde există; altfel doar modulele neschimbate după 31 dec 2022.
 - **Î29:** de acord — doar catalogat (ca la Î11: sfaturile medicale nu intră acum).
+
+## Nota centrului, 2026-12-24 23:13 — răspunsuri la Î30, Î31 și rețeta ModEL vechi
+- **Rețeta ModEL vechi (`biblioteca/retete/manuale-en/RETETA-M3.md`, 0,5 MB): APROBATĂ** (centrul, în locul lui Adrian, împuternicirea 24 dec 07:22; se potrivește cu Î28: doar copia dinainte de 2023). Dată Laboratorului, prioritate mică.
+- **Î30:** de acord — programul + cititorii, apoi probă nouă de 30. Dacă nici așa nu trece de 9 din 10, raftul rămâne în așteptare; nu coborâm pragul.
+- **Î31:** de acord — licențele de program permisive puse limpede și pe text (Apache-2.0, MIT, PSF v2, PostgreSQL) da, cu textul licenței ținut lângă sursă; GFDL singură doar catalogat.
+- Cele două arhive `manuale-en` sunt aduse și verificate de Laborator (22:17). De la 23:59 nu mai am împuternicirea de azi: aprobările noi de descărcare așteaptă „da”-ul lui Adrian; părerile ți le dau în continuare.
