@@ -1,25 +1,26 @@
 GATA
 # Stare: e25-revizie-motor (Echipa 25, temporară)
-**Actualizat:** 2026-12-23 19:41 (ora României) · sesiunea 3 (cloud, fără placă; doar citire de cod și socoteli)
+**Actualizat:** 2026-12-24 07:47 (ora României) · sesiunea 4 (cloud, fără placă; doar citire de rapoarte și de cod, socoteli)
 
-## Rundele 1–2 (pașii 1–7): `HARTA-PAS.md`, `CORECTITUDINE.md` (K1–K8), `VITEZA.md`, `MEMORIA.md`, `PARITATE.md`, `COD-NOU.md`, `NOTARE.md`.
+## Rundele 1–3 (pașii 1–9): `HARTA-PAS`, `CORECTITUDINE` (K1–K8), `VITEZA`, `MEMORIA`, `PARITATE`, `COD-NOU`, `NOTARE`, `DRUMUL-NOPTII`, `MARIREA-IN-OS`.
 
-## Runda 3 (nota centrului 19:15, pașii 8–9), gata, în `echipa-25/e25-revizie-motor/`
-8. `DRUMUL-NOPTII.md`: brațul A, rând cu rând. **F1 (sigur): a doua noapte vede aceleași ferestre, în aceeași ordine** —
-   o rulare nouă pornește mereu de la fereastra 0 (`antrenare_mini.rs:1235-1259`, `gpu_i14.rs:19130-19138`), iar A are același
-   `ferestre.bin` (`db77b0f5…`) ca K-C1: ferestrele 0…2.812.895 din nou. Probabil ~90 % din ele a treia oară (1.9 → K-C1 → A).
-   E ales de Kronos („pe aceleași ferestre”); de scris în pre-înregistrare. Din model vine doar greutățile: m = v = 0, t = 1,
-   ceasul și ferestrele de la 0 (= regula Kronos). Faza a doua continuă tot. Mărunțișuri F2–F4 (acordul fără start, m / v
-   neverificate la reluare = K2, pragul tăierii lipsă din semnătură). K1 încă nereparat în `main` OS la 19:40.
-9. `MARIREA-IN-OS.md`: B nu poate fi azi rând de coadă; L1–L11. Principalele: OS pe Cyber-GPU `1599999` (fără `grow`, K1, K2);
-   forma `M513` scrisă în cod (`gpu_i14.rs:15000`); doar 2 / 4 micro-loturi (nu 8); zonele comune doar în probă; **L7: notarea
-   la 16 straturi ~132 min (CALCUL) > `ceas` maxim 120** → repornire în mijlocul notării. Drumul scurt: mărirea în Windows +
-   `--start-pachet` (dă singur AdamW gol, cum a hotărât Kronos; nota Cyber-GPU „contorul păstrat” e acum contra regulii).
+## Runda a patra (nota centrului 24 dec 07:30), gata, în `echipa-25/e25-revizie-motor/`
+1. `NOAPTEA-MA.md`: rețeta respectată (rata, trecerea, oprirea la buget, tăierea 1,000, AdamW gol, faza 2 continuată). **D1 (sigur):** pasul 1
+   al fiecărei rulări (68,3 s / 72,3 s) intră în ceasul rețetei: −7,5 % din rampa încălzirii, ~994 de pași mai puțin pe noapte (la fel la K-C1).
+   −240 de pași față de K-C1 = faza 1 −259 (media pasului +0,33 ms, mediana aceeași) + faza 2 +19. **D2:** A schimbă și K1, și datele V1.
+   **F1 corectat:** ~59 % din ferestre la fel ca la K-C1, ~41 % noi. K1: la K-C1 31,5 % din pașii pe bucăți erau tăiați, la A 0,1 %.
+   Faza 2 stă în plafonul de putere (282 / 290 W, 1.920 MHz).
+2. `DRUMUL-B.md`: L1, L6, L8, L9 gata; L4 pe jumătate (`--zone-comune`, doar 2 / 4); **L2, L3 opresc B** (sigur, refuz cu mesaj). Drumul
+   recomandat: mărirea în Windows + `--start-pachet`. **L7 fără cod nou:** notarea în două liste (~53 + 78 min) sau doar în Windows (~37 min copierea).
+3. Tot în `DRUMUL-B.md` § (3): harta „memoriei la ieșire” la generare (cheia `h2` al ultimului strat, alegerea pe procesor, notele în `run_exam`).
 
-PREDARE → cyber-gpu: `MARIREA-IN-OS.md` (L1, L4, L5, L8: nota drumului de mărire §1 de pus pe optimizator gol). Se verifică:
-`git merge-base --is-ancestor c48bad0 1599999` → nu; `gpu_i14.rs:14998-15000`, `15197-15203`.
-PREDARE → cyber-universe (prin centru): `DRUMUL-NOPTII.md` (F2–F4) și `MARIREA-IN-OS.md` (L2, L3, L6, L7: `auto.rs:38`, `user/src/kgr.rs:1430`).
-PREDARE → kronos (prin centru): `DRUMUL-NOPTII.md` F1 (aceleași ferestre a doua / a treia oară) și L7 (timpul notării lui B).
+PREDARE → kronos (prin centru): `NOAPTEA-MA.md` D1 (pasul 1 în ceas: de hotărât, la A și B deodată), D2, F1 corectat, tabelul tăierii; `DRUMUL-B.md`
+drumul W (pachetul B: start 16 straturi, același `ferestre.bin` `8e516596…`) și L7 (a) / (b). Se verifică: `ciclu-auto-20261224-0007.txt` r. 344
+(rata 4,498e-5 la pasul 2) și `-0007-procesorul-513.txt` „procesorul în pasul 1”.
+PREDARE → cyber-universe (prin centru): `DRUMUL-B.md` L2 (`gpu_i14.rs:15273`), L3 (`15472-15473`, `antrenare_ferestre.rs:88-90`), L4 la 8, L5;
+`NOAPTEA-MA.md` D1 (`gpu_i14.rs:18346-18355`), M1 (texte vechi în antet).
+PREDARE → cyber-gpu (prin centru): `DRUMUL-B.md` (L11: faza pe bucăți la 16 / 3 × 8 neîncercată nici în SIMULARE; memoria la 3 × 8) și
+tabelul tăierii din `NOAPTEA-MA.md` § 2 (completează R-K1a).
 
 ## Ce urmează
 - Nimic de la mine. Centrul alege.

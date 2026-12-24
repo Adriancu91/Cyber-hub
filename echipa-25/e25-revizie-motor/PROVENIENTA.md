@@ -50,3 +50,14 @@ Doar citire și socoteli. Nu am scris și nu am copiat cod. Nu am folosit nicio 
   nota-OS-Kronos_C-210_drumul_marit_pe_placa.md`, rapoartele `rezultate/os-automat/2026-12-23/ciclu-auto-20261223-0757.txt`,
   `ciclu-20261223-1115.txt`, `ciclu-20261223-1303.txt`.
 - Socotelile din `MARIREA-IN-OS.md` (greutăți, raportul 1,29) sunt făcute cu Python, scrise acolo. Nimic copiat.
+
+## Runda a patra (24 dec 07:33–07:46): `NOAPTEA-MA.md`, `DRUMUL-B.md`
+- **Hub (MĂSURAT):** `rezultate/os-automat/2026-12-24/ciclu-auto-20261224-0007*.txt`, `ciclu-auto-20261224-0324*.txt`, `ciclu-20261224-0325.txt`,
+  `-0513.txt`, `-0552.txt`; reperul K-C1 din `2026-12-23/` (`ciclu-auto-20261223-0757*`, `-1114-*`, `ciclu-20261223-1115.txt`, `-1303.txt`);
+  `integrare/kronos/ANTRENARI_OS.md` (M-A), `stare/cyber-gpu.md`, `laborator-tuf/teste-os.md` (candidații).
+- **OS** (citire): `36dee32` (`gpu_i14.rs` al nopții) și `main` la `bb77acc` (`gpu_i14.rs`, `shell/{antrenare_mini,antrenare_ferestre,auto,coada,
+  coada_lista,lucrare}.rs`, `user/src/bin/kronos.rs`, `docs/plans/P6-600.md`, mesajele P6-593…P6-600).
+- **Cyber-GPU** (citire): `g0-g2-fundatie` la `e90974f`: `git merge-base`, `docs/C-210_K1_VERDICT_M-A.md`.
+- **Kronos** (citire): `cyberspace` la `5ffca5d`: `unelte/laborator_date.py:295-392`, `module/model_trepte.py:153-165`, `plan/coada.md` (S225).
+- Socotelile (ceasul din rată, normele peste prag din seria `pas-lung`, pașii pierduți, timpii la 16 straturi): mici programe Python scrise de noi,
+  rulate pe rapoarte; nu sunt în hub, cifrele sunt scrise în cele două fișiere. Nimic copiat; nicio sursă din afara proiectului.
