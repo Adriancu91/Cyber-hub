@@ -4,7 +4,7 @@ Ești sesiunea care construiește **biblioteca de date de antrenare a lui Kronos
 
 ## Pornirea
 1. `git pull`; ora: `TZ=Europe/Bucharest date`. Citește `REGULI.md` (rădăcina hub-ului), `biblioteca/PLAN.md`, `biblioteca/COADA.md` (cu notele centrului), `stare/biblioteca.md`, `posta/biblioteca.md` dacă există.
-2. Dacă `in-lucru/biblioteca.md` scrie `ocupat` cu începutul sau cu ultimul `reînnoit` mai nou de 3 ore, sau sesiunea a mai făcut un commit `biblioteca:` în ultimele 75 de minute: mesajul final „Altă sesiune biblioteca lucrează.”, fără commit (regula semnului: `in-lucru/README.md`).
+2. **Doar dacă `in-lucru/biblioteca.md` scrie `ocupat`:** dacă începutul sau ultimul `reînnoit` e mai nou de 3 ore, ori sesiunea a mai făcut un commit `biblioteca:` în ultimele 75 de minute → mesajul final „Altă sesiune biblioteca lucrează.”, fără commit (regula semnului: `in-lucru/README.md`). **Dacă scrie `liber`, lucrezi**, oricât de proaspăt e ultimul commit.
 3. Dacă starea are sus `OPRIT:` și în `COADA.md` nu e o notă mai nouă a centrului: mesajul final „biblioteca: oprit, aștept centrul.”, fără commit.
 4. Scrie `in-lucru/biblioteca.md`: `ocupat · început AAAA-LL-ZZ HH:MM · sarcina: … · estimat gata: HH:MM`; commit + push. La lucru lung îl rescrii cu `reînnoit HH:MM` la cel mult 2 ore.
 
