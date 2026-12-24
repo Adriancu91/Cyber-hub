@@ -1,0 +1,29 @@
+A  punctul 88.000 (36dee32, fara amprenta), randul Q-25 + --nefinit-unde
+   azi:     refuzat punctul de pe disc e fara amprenta datelor (scris inainte de K5): nu se reia, rularea porneste de la pasul 1
+   reparat: PRIMIT 
+B  acelasi punct, randul Q-25 FARA --nefinit-unde (o rulare care scrie)
+   azi:     refuzat punctul de pe disc e fara amprenta datelor (scris inainte de K5): nu se reia, rularea porneste de la pasul 1
+   reparat: refuzat punctul de pe disc e fara amprenta datelor (scris inainte de K5): nu se reia, rularea porneste de la pasul 1
+C  punct vechi al altui rand, cu --nefinit-unde
+   azi:     refuzat punctul de pe disc e al altui rand (vocabular 16384 E 768; pasi 170000; lot 6 x 512; ferestre pachet; dupa bucati 4)
+   reparat: refuzat punctul de pe disc e al altui rand (vocabular 16384 E 768; pasi 170000; lot 6 x 512; ferestre pachet; dupa bucati 4)
+D  punct vechi = capatul fazei pe bucati, cu --nefinit-unde
+   azi:     refuzat punctul de pe disc e al altui rand (vocabular 16384 E 768; pasi 170000; lot 6 x 128; ferestre pachet; bucati 4)
+   reparat: refuzat punctul de pe disc e al altui rand (vocabular 16384 E 768; pasi 170000; lot 6 x 128; ferestre pachet; bucati 4)
+E  punct vechi cu acelasi text dar oprit la buget, cu --nefinit-unde
+   azi:     refuzat punctul de pe disc e fara amprenta datelor (scris inainte de K5): nu se reia, rularea porneste de la pasul 1
+   reparat: refuzat punctul de pe disc e fara amprenta datelor (scris inainte de K5): nu se reia, rularea porneste de la pasul 1
+F  punct cu amprenta, aceleasi date, fara --nefinit-unde
+   azi:     PRIMIT 
+   reparat: PRIMIT 
+G  punct cu amprenta, alte date, cu --nefinit-unde
+   azi:     refuzat punctul de pe disc e al aceluiasi rand pe alte date (ferestre 427648d9c1aa01dc..., index 55366757ec1f712e...; acum 47644a8465a7d006..., 55366757ec1f712e...): nu se reia
+   reparat: refuzat punctul de pe disc e al aceluiasi rand pe alte date (ferestre 427648d9c1aa01dc..., index 55366757ec1f712e...; acum 47644a8465a7d006..., 55366757ec1f712e...): nu se reia
+H  capatul fazei pe bucati cu amprenta -> simboluri, fara --nefinit-unde
+   azi:     PRIMIT 
+   reparat: PRIMIT 
+
+abateri fata de asteptare: azi 0 (asteptat 0: azi se comporta cum e scris), reparat 0
+cazul A azi: punctul de pe disc e fara amprenta datelor (scris inainte de K5): nu se reia, rularea porneste de la pasul 1
+cazul A reparat: PRIMIT
+exit 0

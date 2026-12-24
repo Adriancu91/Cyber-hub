@@ -1,0 +1,11 @@
+[package]
+name = "test_r14"
+version = "0.1.0"
+edition = "2021"
+
+[workspace]
+
+[dependencies]
+# Biblioteca Cyber-GPU la commitul din kernel/Cargo.toml al OS main b04649d1 (1951888); cale locala spre o copie
+# a depozitului public (git worktree add --detach ../gpu-1951888 1951888). Doar ckpt_guard e folosit.
+nvidia-ga104 = { path = "../../../../../../gpu-1951888/crates/nvidia-ga104" }

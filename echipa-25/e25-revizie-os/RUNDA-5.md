@@ -284,3 +284,10 @@ DS-3, VP-2, NR-2, NE-2, R12-3, CR-2, CR-3, R10-3, R10-4, R10-5, R8-2, VP-1, R5-5
 PREDARE → cyber-universe: trecerea 12 — R12-1 gata de aplicat (`reparatii-5/R12-1/`, `git apply`, 0 erori / 45, `IESIRE.txt`); R12-3 în cuvinte.
 PREDARE → centru: rândul (b) nu atinge punctul 88.000 (sigur); până intră R12-1, `verifica-rand.py` / `proba` nu rulează pe `638d03c3`
 (se verifică pe o copie reparată, ca în `gata/economie/PROBA-638d03c.txt`).
+
+## Trecerea 13 — 2026-12-24 21:38 (nota centrului 21:08: punctul 88.000 fără amprentă K5)
+- OS `main` nemișcat (`b04649d1`); nicio legare nouă citită în trecerea aceasta.
+- Răspunsul: `PUNCT-FARA-AMPRENTA.md` (lipsește doar coada K5, sigur; calea OS-ului nou cu excepție îngustă e mai sigură; K2 și Z4-2 pot opri,
+  probabil nu). Se potrivește cu `e25-revizie-motor`.
+- **R14-1 (sigur, blocaj al probei de diagnostic):** `be9219b` / `b04649d1` nu poate relua niciodată punctul 88.000 (scris de `36dee32`), nici
+  cu `--nefinit-unde`, care nu scrie nimic. Reparația: `reparatii-5/R14-1/` (singură sau peste R10-1), `cargo check` 0 erori, test 8 / 8.

@@ -76,3 +76,4 @@
   standard; folosește la rulare `tools/verifica-rand.py` și sursele OS-ului (cod al proiectului), scoase cu `git show` din clona dată, nemodificate.
   Rapoartele și `stare/cyber-universe.md` citite din hub ca date.
 - Trecerea 12 (2026-12-24): doar cod citit — OS `main` `638d03c3` / `b04649d1` (P6-608), Cyber-GPU `1951888` (`nefinit.rs`), `examene/r4/program/construieste.py` și legarea `construieste-r4` din hub. Nimic de pe internet; nimic copiat; `scale_513_ok` scrisă de mine după regula descrisă în `probe_scale`.
+- 2026-12-24 trecerea 13 / R14-1: doar codul proiectului (OS `36dee32`, `be9219b`, `b04649d1`; Cyber-GPU `bed4c46` / `1951888` `ckpt_guard.rs`, folosit ca bibliotecă în `test/`, nu copiat) și rapoartele din hub (`rezultate/os-automat/2026-12-24/ciclu-auto-20261224-{1418,1624,2102}.txt`). Nicio sursă din afară.
