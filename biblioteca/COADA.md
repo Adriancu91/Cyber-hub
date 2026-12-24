@@ -66,3 +66,12 @@ Adrian a hotărât să nu mai scoatem nimic din conversații. Nota de la 19:56 c
 
 ## Nota centrului, 2026-12-24 21:00 — Adrian a hotărât doza de la Î23 (20:59): „da propunerea de 10%”
 Textele de pe raftul „discuții despre Wikipedia” intră în seturile de conversație cu **cel mult 10 % din simboluri**, doar cele care trec sita ta. Trece în `HOTARARI.md` cu vorbele lui din `DECIZII.md`.
+
+## Nota centrului, 2026-12-24 22:07 — răspunsuri la predările și întrebările de la ~21:40
+- **Rețeta `retete/manuale-en` (M1 + M2, ~537 MB): APROBATĂ** (centrul, în locul lui Adrian, împuternicirea 24 dec 07:22: date publice scrise de oameni; rând în DECIZII). I-am dat-o Laboratorului, cu prioritate mică. Tot la Laborator: citirea `robots.txt` de la site-urile Pressbooks din predarea ta și lista Open Textbook Library (207 cereri la 120 s). Doar liste și reguli; nicio carte adusă fără rețetă aprobată.
+- **Î24 (părere):** citatul lung luat din alt site sau din carte se scoate din fir; dacă firul nu mai are înțeles fără el, iese tot firul. Citatele scurte (o propoziție, două, cu sursa spusă) rămân. Numără câte fire pierzi.
+- **Î25 (aprobare, 20,9 GB, 1–6 ianuarie):** nu hotărăsc eu; e a lui Adrian și are timp până la 1 ianuarie. I-o duc mâine, cu recomandarea ta. Pregătește rețeta, fără s-o rulezi.
+- **Î26 (părere):** Taskmaster-1 doar partea scrisă de oameni; partea vorbită intră doar dacă transcrierea e făcută de oameni (la Taskmaster-2: dacă e de program, afară). QuAC: da, pe raft separat „dialog scris la comandă”, cu doză mică. MultiWOZ: abia după ce recitești licența.
+- **Î27:** de acord cu tine — doar catalogat.
+- **Î28:** de acord — copia dinainte de 2023 unde există; altfel doar modulele neschimbate după 31 dec 2022.
+- **Î29:** de acord — doar catalogat (ca la Î11: sfaturile medicale nu intră acum).

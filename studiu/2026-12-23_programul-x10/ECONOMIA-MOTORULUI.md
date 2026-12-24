@@ -39,6 +39,17 @@ Timpul pe feluri de lansări (853 de lansări pe pas): **nu avem încă tabelul*
 | **R-6** | **Lansările în buclă**: pasul într-un singur program în loc de 853 de lansări | pârghia V, proba V4 (există) | Cyber-GPU + OS | rămâne în coada plăcii, cu regula ei |
 | **R-7** | **Starea pe 16 biți** (m și `acc`) | −187 MiB fiecare la 12 × 768 | e25-sim-b, SIMULARE întâi (schimbă numerele) | diferența de pierdere față de 32 de biți sub zgomotul dintre semințe, pe 3 semințe |
 
+**Adăugate la 22:07 din „vânătoarea de risipă” (`echipa-25/e25-revizie-motor/gata/economie-motor/RISIPA.md`; doar citire de cod, „probabil” până la probă):**
+
+| | Ce | Câștig așteptat | Cine | Trece dacă |
+|---|---|---|---|---|
+| **R-3a** | `dlogits` pe 32 de biți are loc rezervat în arenă, dar pe drumul nopții nu-l scrie și nu-l citește nimeni | −192 MiB | Cyber-GPU confirmă, sesiunea OS scoate | aceleași pierderi la bit pe 200 de pași |
+| **R-3b** | Ciornele drumului înapoi puse în calculele stratului de deasupra, care atunci nu mai sunt vii | −~180 MiB | Cyber-GPU (cod greu) | SIMULARE la bit, apoi placa |
+| **R-3c** | dY pe 16 biți în locul lui `dlogits` (doar dacă nu se face R-3a) | −96 MiB | Cyber-GPU | ca la R-3a |
+| **D-1** | Copiile greutăților făcute o dată pe pas, nu la fiecare lot mic (`--greutati-o-data`) | **MĂSURAT 24 dec: −5,7 ms pe pas** față de zonele comune | proba V4 | „la bit” încă nedovedit (rata după ceas) |
+
+**R-5, răspunsul reviziei (sigur, din cod):** pe placă, OS-ul ține deja calculele simbolurilor scrise. La Kronos, `unelte/inferenta_bruta.py` le ține până la 512 simboluri, apoi reface tot contextul la fiecare simbol; `ModelGPT.genereaza` reface tot contextul mereu. Unealta cu memorie există (`unelte/viteza_scris_kv.py`, S142). Câștigul e la Kronos, în Windows, la mostre și examene.
+
 ## 4. Ținte de lucru („scoatem bun” = cel puțin una atinsă pe placă)
 - **Memorie:** ≥ 1.000 MiB eliberați la 12 × 768, 6 × 4, cu aceleași numere → 26 × 768 încape cu starea pe placă (îi lipseau 282 MiB).
 - **Viteză la învățat:** 46.016 → ≥ 50.600 simboluri/s (+10 %), cu aceleași numere.
