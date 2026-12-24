@@ -1,14 +1,15 @@
 # Stare: Cyber-GPU (`cyber-gpu`)
-**Actualizat:** 2026-12-24 03:25 (ora României) · **de:** sesiunea Cyber-GPU 493 (cloud, fără placă) — CI roșu pe `a94799b` reparat (`896d974`)
+**Actualizat:** 2026-12-24 08:15 (ora României) · **de:** sesiunea Cyber-GPU 495 (cloud, fără placă) — răspunsul la nota centrului 07:44 (C-210)
 
 ## Acum
-- **K1 pe placă (MĂSURAT, M-A faza întâi, `cand-801k` = OS `36dee32`, raportul `ciclu-auto-20261224-0007`): R-K1a DA** — tăierea la 1,000 pe media celor 4 micro-loturi,
-  `check_clip: DA`, jurnalul x1000 = 1000 (predicția 95 %, împlinită); **R-K1b NEDECIS** (K-C1 a pornit din alt model, `c014…` ≠ `cf92…`). `4d5e237`, T508 3/3; `integrare/cyber-gpu/C-210/verdict_C-210_K1_M-A.md`.
+- **Nota 07:44 (CALCUL, T511 1/1, `ec9ead9`; `integrare/cyber-gpu/C-210/raspuns_C-210_nota0744_B16.md`): 16 × 768 la 6 × 4 pe `cand-801m`: NU** (L2: doar 12 straturi; fără zone comune lipsesc ~1 193 MiB).
+  Cu `--zone-comune` (`cand-801n`) **LA LIMITĂ +201 MiB** la 7 372 liberi; ÎNCAPE cu P comun (+1 281), fără `acc` (+635), 3 × 8 (+2 322). Probele de azi: M-1, M-2 (doar 801n), V4 + zonele comune (801n); K3 nu. Stick-ul: `cand-801n`.
+- **K1 pe placă (MĂSURAT, `cand-801k`, `ciclu-auto-20261224-0007` + faza a doua `…-0324`): R-K1a DA** (tăierea 1,000 pe media celor 4, `check_clip: DA`, 95 % împlinită); **R-K1b NEDECIS** (alt start); `integrare/cyber-gpu/C-210/verdict_C-210_K1_M-A.md`.
 - **VITEZA nr. 5 (SIMULARE / CALCUL, T505–T510; predicțiile înainte, ultima `2edbf4c`): planul fără `acc` e întreg** — `g` ține suma, `tab` (48 MiB) doar tabelul de simboluri: **−325,96 MiB**;
   pasul (4b) `finish_no_g` + paza `check_no_g`: pasul întreg n = 4, 3 pași, 12 loturi, `cap + -wqa -cst -pmax` **la bit** cu azi (T510a); #513: 48 dW + `colsum_tab`, 146 de semne (T510b). `e90974f`.
 - **M-1 / M-2 (SIMULARE / CALCUL, T504 8/8, `253b531`):** starea peste 4 GiB merge în bibliotecă (limita e în OS); `admit`, `gate` („NU INCAPE”); **M-2 „P comun”:**
   +618 MiB la 7 372 măsurați, aceiași biți → 26 × 768 la 3 × 8 fără nimic în RAM. **G-1a TRECE** (Δ 0, prezis 85 %). **VITEZA nr. 4**, **K2 / K5 / K3**: la legare.
-- **Lanțul implicit** (MĂSURAT): `--pas-q8` cu `-wq`, A1, `-wqa`, `-cst`, `-pmax`. **Martorul** os-630 (lot 6, date reale): **70,334 ms = 43 675 simb/s**; 6 × 4: **273,3 ms**. Recordul: doar `placa/record.json`. **C-210 (SIMULARE, oprit implicit):** M-1 p. 1 (T498), G-1 (T499), drumul de mărire (T500); C-209 (T497), C-206 p. 5 (T496). **Nopți: 7 din 7 bune** (3.8; nu 3.10). CI: verde până la `4d5e237`; `a94799b` roșu (clippy 1.100) reparat în `896d974` (în lucru); `e90974f` la rând.
+- **Lanțul implicit** (MĂSURAT): `--pas-q8` cu `-wq`, A1, `-wqa`, `-cst`, `-pmax`. **Martorul** os-630 (lot 6, date reale): **70,334 ms = 43 675 simb/s**; 6 × 4: **273,3 ms**. Recordul: doar `placa/record.json`. **C-210 (SIMULARE, oprit implicit):** M-1 p. 1 (T498), G-1 (T499), drumul de mărire (T500); C-209 (T497), C-206 p. 5 (T496). **Nopți: 7 din 7 bune** (3.8; nu 3.10). CI: verde până la `e90974f`; `ec9ead9` (doar un test) în lucru.
 
 ## Predări deschise (copii la octet: `integrare/cyber-gpu/C-198/` … `C-209/`, `C-210/`)
 | Către | Ce | Nota | Commit | Nou pentru placă | Predicția și regula |
@@ -34,7 +35,6 @@
 Parcate [SG-8, SG-12]: C-180, „maximele” 2b, a doua coadă, `-wsf` / `-wsu`, Adam bf16, reglorul, GA106. P7: nefăcut. F7: după mutare.
 
 ## Ce urmează și ce aștept
-- **M-1 / M-2:** legarea în OS, proba M-1 reluată și proba M-2 (centrul) → verdictele cu `PROBE-1.md` și `judge_p_only_probe`. **VITEZA nr. 4, K2, K5:** legarea în OS.
-- **La noi:** coada liberă. **VITEZA nr. 5:** legarea în OS, apoi proba R-V5a…c (centrul) → verdictul cu regula scrisă în sesiunea 492.
-- **Drumul de mărire:** legarea în OS, apoi proba DP (centrul) → verdictul DP; abia apoi brațul B al lui S222. **C-206 p. 5:** legarea, apoi P1–P3. **C-205 p. 3, C-209:** 16 × 768 are „da” (10:40); peste el: alt „da”.
+- **M-1 / M-2:** legarea în OS, proba M-1 reluată și proba M-2 (centrul) → verdictele cu `PROBE-1.md` și `judge_p_only_probe`. **VITEZA nr. 4, K2, K5:** legarea în OS. **Drumul de mărire:** legarea în OS, apoi proba DP (centrul) → verdictul DP; abia apoi brațul B al lui S222. **C-206 p. 5:** legarea, apoi P1–P3. **C-205 p. 3, C-209:** 16 × 768 are „da” (10:40); peste el: alt „da”.
+- **La noi:** coada liberă (nota 07:44 gata). **Liberul MĂSURAT din proba M-1** → cifra 16 × 768: LA LIMITĂ la 7 171 … 7 683 MiB, ÎNCAPE peste. **VITEZA nr. 5:** legarea în OS, apoi proba R-V5a…c (centrul) → verdictul cu regula scrisă în sesiunea 492.
 - **Aștept:** primul E10 pe placă (N4); vitezele, după poarta 3.10. **De la centru:** tag-ul `stabil-2026-12-08` pe `89632df`. **Blocaje:** niciuna la mine.
