@@ -99,3 +99,8 @@ let pachet = pachet_kronos::reteta::pachet_os(&intrare /* rezultat.json, harta, 
   noastre; șabloanele necunoscute din fraze → `[…]`, numărate; `SCHELET` pentru articolele rămase fără text), cu
   `desface --plin` și `wiki_nou --plin`; `desface` de azi (forma W2) neschimbat la octet. Măsura pe arhiva întreagă și
   proba pe 30 de articole: **`TABELE-SABLOANE.md`** (programul `masura_sabloane`, `examples/proba30.rs`, `tests/plin.rs`).
+- Runda 18: **`verdicte_ramase`** (ce texte citite au rămas la octet aceleași după `--plin`, după id, doar cu amprente;
+  `pachet_kronos::verdicte`), **`goluri_tipare`** (câte texte mai au goluri, pe tipare date din fișier), **`pricini_goluri`**
+  (de ce rămâne fiecare `[…]`: felul paginii „Format:” a șablonului); Natura 2000 după `--plin` și foaia pentru Kronos:
+  **`RAMASE.md`**, **`PENTRU-KRONOS-PLIN.md`**, `tests/ramase.rs`, `RULARE-TUF.md` §E; numerele în `ramase_20261201.json` și
+  `pricini_goluri_20261201.json`.

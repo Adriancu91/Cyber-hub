@@ -1,0 +1,371 @@
+{
+ "arhiva": "rowiki-20261201-pages-articles-multistream.xml.bz2",
+ "sha256": "5294ee26b1b493ecd9ec214b1d2ce3fdb16282b09f30c4dfba9bdd1ecc8a095d",
+ "vechi": "desface (forma W2)",
+ "nou": "desface --plin (pachet_kronos::plin v1)",
+ "toata_arhiva": {
+  "texte_vechi": 551002,
+  "ids_diferite": 551002,
+  "randuri_nou": 551002,
+  "ACELASI": 236225,
+  "ACELASI-CURAT": 169,
+  "SCHIMBAT": 314608,
+  "LIPSA": 0,
+  "verdict_ramane": 236394,
+  "de_recitit": 314608,
+  "schimbate_cu_goluri": 156146,
+  "schimbate_fara_goluri": 158462,
+  "goluri_in_schimbate": 865749
+ },
+ "natura2000_cu_gaura": {
+  "texte_vechi": 25925,
+  "ids_diferite": 25925,
+  "randuri_nou": 551002,
+  "ACELASI": 0,
+  "ACELASI-CURAT": 0,
+  "SCHIMBAT": 25925,
+  "LIPSA": 0,
+  "verdict_ramane": 0,
+  "de_recitit": 25925,
+  "schimbate_cu_goluri": 4,
+  "schimbate_fara_goluri": 25921,
+  "goluri_in_schimbate": 6
+ },
+ "fara_id_in_w2": {
+  "texte": 109840,
+  "ACELASI": 9769,
+  "ACELASI-CURAT": 29,
+  "SCHIMBAT": 100042,
+  "cu_goluri_dupa": 65776
+ },
+ "goluri_tipare_toata_arhiva": {
+  "tipare": [
+   "suprafata-gol",
+   "suprafata-gol-2",
+   "coordonate-gol",
+   "coordonate-gol-2",
+   "procent-gol",
+   "paranteze-goale",
+   "paranteze-spatiu",
+   "paranteza-virgula",
+   "paranteza-punct-virgula",
+   "este-o-gol",
+   "este-un-gol",
+   "locuitori-gol",
+   "de-gol-virgula",
+   "din-gol"
+  ],
+  "fisiere": [
+   {
+    "fisier": "w2.jsonl",
+    "texte": 551002,
+    "alese": 551002,
+    "cu_tipar": 118135,
+    "cu_gol_marcat": 292,
+    "goluri_marcate": 532,
+    "cu_tipar_sau_gol_marcat": 118316,
+    "pe_tipar": {
+     "suprafata-gol": [
+      26008,
+      26021
+     ],
+     "suprafata-gol-2": [
+      1846,
+      1869
+     ],
+     "coordonate-gol": [
+      25959,
+      25959
+     ],
+     "coordonate-gol-2": [
+      27,
+      34
+     ],
+     "procent-gol": [
+      2,
+      4
+     ],
+     "paranteze-goale": [
+      77043,
+      87658
+     ],
+     "paranteze-spatiu": [
+      247,
+      329
+     ],
+     "paranteza-virgula": [
+      2385,
+      3530
+     ],
+     "paranteza-punct-virgula": [
+      1865,
+      2006
+     ],
+     "este-o-gol": [
+      1361,
+      1370
+     ],
+     "este-un-gol": [
+      597,
+      618
+     ],
+     "locuitori-gol": [
+      9682,
+      9683
+     ],
+     "de-gol-virgula": [
+      28622,
+      30048
+     ],
+     "din-gol": [
+      3305,
+      4420
+     ]
+    }
+   },
+   {
+    "fisier": "plin.jsonl",
+    "texte": 551002,
+    "alese": 551002,
+    "cu_tipar": 3178,
+    "cu_gol_marcat": 156282,
+    "goluri_marcate": 880039,
+    "cu_tipar_sau_gol_marcat": 158385,
+    "pe_tipar": {
+     "suprafata-gol": [
+      0,
+      0
+     ],
+     "suprafata-gol-2": [
+      0,
+      0
+     ],
+     "coordonate-gol": [
+      0,
+      0
+     ],
+     "coordonate-gol-2": [
+      2,
+      5
+     ],
+     "procent-gol": [
+      0,
+      0
+     ],
+     "paranteze-goale": [
+      642,
+      1354
+     ],
+     "paranteze-spatiu": [
+      85,
+      149
+     ],
+     "paranteza-virgula": [
+      55,
+      72
+     ],
+     "paranteza-punct-virgula": [
+      7,
+      9
+     ],
+     "este-o-gol": [
+      162,
+      164
+     ],
+     "este-un-gol": [
+      138,
+      141
+     ],
+     "locuitori-gol": [
+      7,
+      7
+     ],
+     "de-gol-virgula": [
+      375,
+      457
+     ],
+     "din-gol": [
+      1826,
+      2299
+     ]
+    }
+   }
+  ]
+ },
+ "goluri_tipare_natura2000": {
+  "tipare": [
+   "suprafata-gol",
+   "suprafata-gol-2",
+   "coordonate-gol",
+   "coordonate-gol-2",
+   "procent-gol",
+   "paranteze-goale",
+   "paranteze-spatiu",
+   "paranteza-virgula",
+   "paranteza-punct-virgula",
+   "este-o-gol",
+   "este-un-gol",
+   "locuitori-gol",
+   "de-gol-virgula",
+   "din-gol"
+  ],
+  "fisiere": [
+   {
+    "fisier": "w2.jsonl",
+    "texte": 551002,
+    "alese": 25925,
+    "cu_tipar": 25925,
+    "cu_gol_marcat": 0,
+    "goluri_marcate": 0,
+    "cu_tipar_sau_gol_marcat": 25925,
+    "pe_tipar": {
+     "suprafata-gol": [
+      25925,
+      25925
+     ],
+     "suprafata-gol-2": [
+      0,
+      0
+     ],
+     "coordonate-gol": [
+      25914,
+      25914
+     ],
+     "coordonate-gol-2": [
+      6,
+      6
+     ],
+     "procent-gol": [
+      0,
+      0
+     ],
+     "paranteze-goale": [
+      88,
+      88
+     ],
+     "paranteze-spatiu": [
+      0,
+      0
+     ],
+     "paranteza-virgula": [
+      0,
+      0
+     ],
+     "paranteza-punct-virgula": [
+      0,
+      0
+     ],
+     "este-o-gol": [
+      0,
+      0
+     ],
+     "este-un-gol": [
+      0,
+      0
+     ],
+     "locuitori-gol": [
+      0,
+      0
+     ],
+     "de-gol-virgula": [
+      25925,
+      25925
+     ],
+     "din-gol": [
+      2,
+      2
+     ]
+    }
+   },
+   {
+    "fisier": "plin.jsonl",
+    "texte": 551002,
+    "alese": 25925,
+    "cu_tipar": 88,
+    "cu_gol_marcat": 4,
+    "goluri_marcate": 6,
+    "cu_tipar_sau_gol_marcat": 92,
+    "pe_tipar": {
+     "suprafata-gol": [
+      0,
+      0
+     ],
+     "suprafata-gol-2": [
+      0,
+      0
+     ],
+     "coordonate-gol": [
+      0,
+      0
+     ],
+     "coordonate-gol-2": [
+      0,
+      0
+     ],
+     "procent-gol": [
+      0,
+      0
+     ],
+     "paranteze-goale": [
+      88,
+      88
+     ],
+     "paranteze-spatiu": [
+      0,
+      0
+     ],
+     "paranteza-virgula": [
+      0,
+      0
+     ],
+     "paranteza-punct-virgula": [
+      0,
+      0
+     ],
+     "este-o-gol": [
+      0,
+      0
+     ],
+     "este-un-gol": [
+      0,
+      0
+     ],
+     "locuitori-gol": [
+      0,
+      0
+     ],
+     "de-gol-virgula": [
+      0,
+      0
+     ],
+     "din-gol": [
+      0,
+      0
+     ]
+    }
+   }
+  ]
+ },
+ "wiki_nou": {
+  "wn_azi": {
+   "desfacere": "pachet_kronos::wikitext v1",
+   "texte_antrenare": 103081,
+   "texte_validare": 1032,
+   "octeti_antrenare": 205225719,
+   "simboluri_antrenare": 62580603,
+   "simboluri_validare": 543618,
+   "prea_scurte": 5550,
+   "stricate": 27
+  },
+  "wn_plin": {
+   "desfacere": "pachet_kronos::plin v1 (TABELE-SABLOANE.md, peste wikitext v1)",
+   "texte_antrenare": 103363,
+   "texte_validare": 1037,
+   "octeti_antrenare": 225756112,
+   "simboluri_antrenare": 71949169,
+   "simboluri_validare": 732014,
+   "prea_scurte": 4554,
+   "stricate": 736
+  }
+ }
+}

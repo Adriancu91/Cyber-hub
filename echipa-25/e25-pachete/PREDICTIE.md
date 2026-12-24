@@ -850,3 +850,30 @@ Tabelele și valorile din șabloane pierdute la desfacere. Arhiva: `rowiki-20261
 - (2) Golurile cu text pierdut: **−67,7 %** ✓ (60–80 %). Teste: **3 din 10 picate** la prima rulare ✓ (0–3; plus încă una
   ieșită după reparare, tot o așteptare a mea). Proba de 30: **27 mai bune, 3 la fel, 0 mai rele** ✓. `desface` neschimbat: ✓
   (toate testele vechi verzi).
+
+## Runda 18 (nota centrului 25 dec 00:56) — scrisă 25 dec 01:10, înaintea oricărei rulări
+Aceeași arhivă (`rowiki-20261201-pages-articles-multistream.xml.bz2`, adusă din nou în sesiune). `tipare.txt` al
+Laboratorului nu e în hub (stă pe TUF): numărătorul primește tiparele dintr-un fișier; aici îl rulez cu o listă scrisă de
+mine din ce a descris Laboratorul în poștă (fără text de articol).
+### (1) `verdicte_ramase`
+- Pe toată arhiva, cu „vechi” = `desface` (forma W2) și „nou” = `desface --plin`: **exact 236.225 la octet aceleași**
+  (551.002 − 314.777 schimbate din runda 17) și 314.777 schimbate; 0 lipsă.
+### (2) Natura 2000 („suprafață de ,”)
+- Cioturile SCI / SPA cu gaura, găsite de mine după aceeași regulă ca la Laborator: **22.000–26.000** (Laboratorul: 24.368
+  pe `wiki-nou-rest`, care e doar o parte a arhivei; eu caut în toată).
+- Gaura vine dintr-un șablon de unități / numere scris în articol (de aceea lipsește și valoarea, și unitatea): după
+  `--plin`, **cel puțin 80 %** ies cu valoarea („suprafață de 1.234 ha”); restul cu `[…]`. Sunt **95–100 %** „schimbate”.
+### (3) Restul golurilor din fraze (362.705 după `--plin`)
+- Primele 10 pricini fac **≥ 70 %** din ele; cele mai multe sunt valori luate la afișare din Wikidata (Date înlănțuite,
+  Date biografice, Este, Listă de la Wikidata, Introducere așezare). Se pot recupera sigur, fără să ghicim, **cel mult 3
+  din cele 10**.
+### (4) numărătorul „câte texte mai au goluri”, pe tiparele mele
+- Textele cu cel puțin un tipar scad cu **≥ 60 %** de la `desface` la `desface --plin`.
+### Rezultatele rundei 18, scrise după rulări, 25 dec ~01:40
+- (1) Pe toată arhiva: **236.225 la octet aceleași** ✓ (exact), 314.608 schimbate + 169 la fel doar după curățare (nu le
+  prevăzusem: 314.777 = 314.608 + 169); 0 lipsă ✓.
+- (2) Cioturi cu gaura: **25.925** ✓ (22.000–26.000). Pricina: `{{dim|…|ha}}` scris în articol ✓; după `--plin` **100 %** cu
+  valoarea ✓ (≥ 80 %); 100 % schimbate ✓. Nu prevăzusem cele 88 cu „()” (legătura `[[Cod:SCI:…]]`).
+- (3) Primele 10 fac **64,1 %** ✗ (≥ 70 %); cele mai multe din Wikidata ✓; recuperabile sigur dintre cele 10: **1** (`#if:`) ✓
+  (≤ 3).
+- (4) Texte cu tipar: **118.135 → 3.178 (−97,3 %)** ✓ (≥ 60 %).

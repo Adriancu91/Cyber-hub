@@ -39,6 +39,8 @@ pub struct Desfacut {
     pub goluri_tabel: usize,
     /// numele șabloanelor din goluri, în ordine
     pub nume_goluri: Vec<String>,
+    /// pentru fiecare nume din [`Desfacut::nume_goluri`]: golul e într-o celulă de tabel (runda 18, pricinile)
+    pub goluri_in_tabel: Vec<bool>,
     /// tabele desfăcute în rânduri / tabele lăsate deoparte (cu alt tabel înăuntru)
     pub tabele: usize,
     pub tabele_complexe: usize,
@@ -659,6 +661,7 @@ struct Stare {
     goluri_tabel: usize,
     in_tabel: usize,
     nume_goluri: Vec<String>,
+    goluri_in_tabel: Vec<bool>,
     tabele: usize,
     tabele_complexe: usize,
     randuri_tabel: usize,
@@ -738,6 +741,7 @@ fn sabloane_plin(s: &str, st: &mut Stare, adanc: usize, in_text: bool) -> String
                             _ if in_rand => {
                                 st.goluri += 1;
                                 st.goluri_tabel += (st.in_tabel > 0) as usize;
+                                st.goluri_in_tabel.push(st.in_tabel > 0);
                                 st.nume_goluri.push(n);
                                 o.push_str(GOL);
                             }
@@ -747,6 +751,7 @@ fn sabloane_plin(s: &str, st: &mut Stare, adanc: usize, in_text: bool) -> String
                     None if in_rand => {
                         st.goluri += 1;
                         st.goluri_tabel += (st.in_tabel > 0) as usize;
+                        st.goluri_in_tabel.push(st.in_tabel > 0);
                         st.nume_goluri.push(n);
                         o.push_str(GOL);
                     }
@@ -1042,6 +1047,7 @@ pub fn desface_plin(w: &str) -> Desfacut {
         goluri_tabel: st.goluri_tabel.min(st.goluri),
         text,
         nume_goluri: st.nume_goluri,
+        goluri_in_tabel: st.goluri_in_tabel,
         tabele: st.tabele,
         tabele_complexe: st.tabele_complexe,
         randuri_tabel: st.randuri_tabel,

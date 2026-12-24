@@ -143,3 +143,23 @@ $R $P/target/release/desface --plin $A > $B/articole_plin_20261201.jsonl
 Cititorii: un rând cu `"goluri": N > 0` are în text `[…]` în locul unui șablon pe care programul nu l-a putut desface sigur
 (de obicei date luate din Wikidata: primarul, populația, datele de naștere); `SCHELET` = un tabel cu alt tabel înăuntru, iar
 fără el rămân sub 300 de litere. Regula `SCHELET` din sită se poate muta pe acest semn.
+
+## E. Runda 18 (25 dec 2026): ce verdicte rămân, câte goluri mai sunt, de ce (`RAMASE.md`)
+Aceleași variabile. `F` = dosarul feliilor citite (`citire/<sursa>/`), `N` = `$B/articole_plin_20261201.jsonl` (din D2).
+```sh
+cd $P && git -C $H pull --ff-only && cargo build --release --offline --bin verdicte_ramase --bin goluri_tipare --bin pricini_goluri
+cargo test --release --offline --test ramase --test plin          # trebuie: 4 + 13 verzi
+# E1. ce nu se mai recitește (MĂSURAT aici: toată arhiva ca „vechi” 2 min, 259 MB; 25.925 de texte 6 s, 13 MB)
+$P/target/release/verdicte_ramase --nou $N --vechi $F/felie_*.jsonl --verdicte $F/verdicte_* --lista $F/ramase.tsv > $F/ramase.json
+#     ramase.tsv: id ⇥ ACELASI | ACELASI-CURAT | SCHIMBAT | LIPSA ⇥ câte […] are textul nou ⇥ verdictul ⇥ codul
+#     (dacă feliile au textul în alt câmp decât "text": --camp <nume>)
+# E2. câte texte mai au goluri, pe tiparele tale (un tipar pe rând, căutat întocmai; @nume = un tipar scris în program)
+$P/target/release/goluri_tipare --tipare ~/biblioteca-kronos/citire/tipare.txt $D/articole.jsonl $N > $D/goluri_tipare.json
+#     doar o listă (de ex. Natura 2000): --ids <lista.tsv>, sau --doar "<subșir>" --doar-inceput 400 [--scrie potrivite.jsonl]
+# E3. (doar dacă se vrea din nou) pricinile golurilor rămase, cu felul paginii „Format:” (~3,5 min)
+$R $P/target/release/pricini_goluri $A --top 60 > $D/pricini_goluri.json
+```
+| ieșire | unde |
+|---|---|
+| `ramase.tsv`, `potrivite.jsonl` (au id-uri și text) | **TUF** |
+| `ramase.json`, `goluri_tipare.json`, `pricini_goluri.json` (doar numere și nume de șabloane / tipare) | **hub** |

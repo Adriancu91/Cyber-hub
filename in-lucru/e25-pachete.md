@@ -1,1 +1,1 @@
-ocupat · început 2026-12-25 01:05 · sarcina: runda 18 (verdicte rămase, Natura 2000 după --plin, pricinile golurilor, PENTRU-KRONOS-PLIN.md) · estimat gata: 03:30
+liber · terminat 2026-12-25 01:42 · următorul pas: aștept centrul (runda 18 predată: RAMASE.md, PENTRU-KRONOS-PLIN.md)
