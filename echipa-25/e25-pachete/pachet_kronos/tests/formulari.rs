@@ -131,3 +131,82 @@ fn interzise_intoarse() {
     assert!(!r.contains(&(4, 12, String::from("scadere"))));
     assert_eq!(r.len(), 3);
 }
+
+// --- runda a noua: `antrenare_info.json` (`proba/valori_formulari_info.py`) ----------------------------------------
+
+const KGR: &[u8] = include_bytes!("../../../../integrare/kronos/vectori/mic_f32.kgr");
+
+const NOTA4: &str = "S131: ca S129 (formulari3: aceleași șabloane, sociale, interdicții, înmulțirea 800), cu DOAR \
+perechile „din text” ale lui #651 (r2, fără scurgeri) puse de 3 ori: chat × 5 + calcule × 4 + r2 × 3; \
+random.Random(1131) pentru tot (generare și amestec).";
+const NOTA3: &str = "S129: ca S127 (formulari2: aceleași șabloane, sociale, interdicții), cu înmulțirea 500 → 800 și \
+perechile „din text” ale lui #651 (r2, fără scurgeri) puse de 2 ori: chat × 5 + calcule × 4 + r2 × 2; \
+random.Random(1129) pentru tot (generare și amestec).";
+
+/// Octeții examenelor de probă, cum îi scrie proba (`json.dumps(..., ensure_ascii=False)`).
+fn examene_proba(p: Option<&Json>) -> [String; 3] {
+    let gol = Json::Lista(vec![]);
+    let (chat, calc, form) = match p {
+        Some(p) => (p.cheie("ex_chat").unwrap().clone(), p.cheie("ex_calc").unwrap().clone(),
+                    p.cheie("ex_form_tot").unwrap().clone()),
+        None => (gol.clone(), gol, json::citeste(r#"{"sabloane_calcule": {}, "perechi": []}"#).unwrap()),
+    };
+    let ob = |v: Json| pyjson::scrie_pe_rand(&Json::obiect(vec![("perechi", v)]));
+    [sha256_hex(ob(chat).as_bytes()), sha256_hex(ob(calc).as_bytes()), sha256_hex(pyjson::scrie_pe_rand(&form).as_bytes())]
+}
+
+fn secunde(info: &str) -> i64 {
+    json::citeste(info).unwrap().cheie("secunde").unwrap().ca_i64().unwrap()
+}
+
+#[test]
+fn antrenare_info_ca_unealta() {
+    let f = Fapte::nou();
+    let tok = pachet_kronos::tokenizer::Tokenizer::din_kgr1(KGR).unwrap();
+    let s116 = fs::read_to_string(dosar().join("s116.jsonl")).unwrap();
+    let r2 = fs::read(dosar().join("r2.jsonl")).unwrap();
+    let p = json::citeste(&fs::read_to_string(dosar().join("filtru_proba.json")).unwrap()).unwrap();
+    let proba = filtru_proba(&f);
+    let gol = FiltruExamene::gol();
+    let variante: [(&str, &FiltruExamene, Option<&Json>, i128, usize, &str, i128, &str); 3] = [
+        ("gol", &gol, None, formulari::SAMANTA_FORMULARI4, formulari::ORI_R2_6, "6", 1311, NOTA4),
+        ("proba", &proba, Some(&p), formulari::SAMANTA_FORMULARI4, formulari::ORI_R2_6, "6", 1311, NOTA4),
+        ("proba_s129", &proba, Some(&p), 1129, 2, "5", 1291, NOTA3),
+    ];
+    for (nume, filtru, ex, samanta, ori_r2, sufix, s_ex, nota) in variante {
+        let asteptat = fs::read_to_string(dosar().join(format!("info_{}.json", nume))).unwrap();
+        let x = IntrareAmestec { s116: &s116, r2: &r2, filtru, samanta, ori_r2, sufix_id: sufix };
+        let o = formulari::pas_amestec(&f, &x).unwrap();
+        let [sc, sk, sf] = examene_proba(ex);
+        let (sha_s116, sha_r2) = (sha256_hex(s116.as_bytes()), sha256_hex(&r2));
+        let xi = formulari::IntrareInfo {
+            nota, samanta_exemple: s_ex, ori_r2,
+            sha_s116: &sha_s116, sha_r2: &sha_r2,
+            sha_examen_chat: &sc, sha_examen_calcule: &sk, sha_examen_formulari: &sf,
+            secunde: secunde(&asteptat),
+        };
+        let (info, curat) = formulari::antrenare_info(&f, &tok, filtru, &o, &xi).unwrap();
+        assert!(curat, "varianta {}", nume);
+        if info != asteptat {
+            for (i, (a, b)) in info.lines().zip(asteptat.lines()).enumerate() {
+                assert_eq!(a, b, "varianta {}, rândul {}", nume, i + 1);
+            }
+        }
+        assert_eq!(info, asteptat, "varianta {}", nume);
+    }
+}
+
+#[test]
+fn verificarea_finala_gaseste_scurgerile() {
+    // fișierul variantei „gol” are scurgeri față de filtrul de probă: numărătorile uneltei, nu doar zerouri
+    let f = Fapte::nou();
+    let s116 = fs::read_to_string(dosar().join("s116.jsonl")).unwrap();
+    let r2 = fs::read(dosar().join("r2.jsonl")).unwrap();
+    let gol = FiltruExamene::gol();
+    let x = IntrareAmestec { s116: &s116, r2: &r2, filtru: &gol, samanta: formulari::SAMANTA_FORMULARI4,
+                             ori_r2: formulari::ORI_R2_6, sufix_id: "6" };
+    let o = formulari::pas_amestec(&f, &x).unwrap();
+    let (fin, curat) = formulari::verificare_finala(&f, &filtru_proba(&f), &o.antrenare).unwrap();
+    assert!(!curat);
+    assert_eq!(pyjson::scrie(&fin), fs::read_to_string(dosar().join("final_gol_cu_proba.json")).unwrap());
+}

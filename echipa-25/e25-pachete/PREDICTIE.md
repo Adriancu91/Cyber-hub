@@ -434,3 +434,28 @@ Ce cred că iese: identic după cel mult două reparații (riscuri: `str.splitli
   după formă: notat); (2) fără perechile întoarse — pică 2 teste; (3) r2 × 2 — pică pasul; (4) plafonul după `k % 2` —
   pică pasul. **Toate 4 pică.**
 - Ce nu acoperă proba (notat): examenele adevărate (proba aceea e a lui Kronos), `antrenare_info.json`, verificarea finală.
+
+## Runda a noua (nota centrului 24 dec 07:30), partea 1 — `antrenare_info.json` al lui C3, scrisă ÎNAINTE de cod și de probă (08:2x)
+Ce portez din `_pas_amestec_s129` (Kronos `9850665`): tot dicționarul `info` — `nota`, numărătorile, `pe_operatie`
+(`Counter`, în ordinea primei apariții), fracțiile cu `round(x, 4)`, simbolurile (`numar_simboluri`: `intrebarea(q, text)`
++ `raspunsul(r)` codificate cu tokenizerul W2), `scoase_pentru_scurgeri`, **verificarea finală pe fișierul scris** (bucăți
+de 6 / 8 din toate examenele, cele 4 numărători `scurgeri_calcule`, cele 4 `scurgeri_formulari`, „nu scrie în text”),
+`exemple_random_<s>` (`Random(1311 / 1291).sample(calc, 20)`), sumele SHA-256 (antrenare + intrările: s116, r2 și cele
+trei examene, ca octeți dați) și `secunde` (ceasul: dat din afară). Scrierea: `json.dumps(..., ensure_ascii=False, indent=1)`.
+Proba: `proba/valori_formulari_info.py` rulează aceiași pași neschimbați, pe aceleași 3 variante ca în runda a opta
+(gol, filtrul de probă, `formulari3`), și păstrează cele 3 fișiere `antrenare_info.json`.
+**Pragul:** cele 3 fișiere identice la octet (cu `secunde` luat din fișierul Python, singurul câmp de ceas).
+Stricări care trebuie să pice: (1) `round` făcut ca `(x × 10⁴).round() / 10⁴`; (2) `pe_operatie` în ordinea alfabetică;
+(3) simbolurile din r2 fără `text` în față; (4) `sample` cu altă sămânță.
+Ce cred că iese: identic după cel mult o reparație (riscuri: `round` pe egalități, ordinea cheilor, verificarea finală
+cu b8 pe toate textele examenelor).
+
+### Rezultatul părții 1 (scris după probă, 08:3x)
+- **Identic din prima:** cele 3 `antrenare_info.json` (8.836 / 9.223 / 9.404 octeți) identice la octet; verificarea
+  finală pe un fișier cu scurgeri (varianta „gol” față de filtrul de probă) dă aceleași 11 numărători ca unealta.
+  Predicția spunea „după cel mult o reparație”: a ieșit mai bine. Pragul nu s-a schimbat.
+- Stricările: (2) ordinea alfabetică — pică; (3) r2 fără `text` — pică; (4) altă sămânță — pică. **(1) `round` naiv NU
+  pică**: pe cele 9 fracții ale probei rotunjirea naivă dă același număr (nicio fracție nu e lângă o egalitate). Rezultat
+  negativ notat; `round_python` are proba lui în `tests/amestec.rs` (valori scoase din Python).
+- C1 și C4: C1 citește examenele vechi și face un set „ascuns” (LANT-DATE §9, Î11), C4 nu e în Git (Î10): nu se pot porta
+  fără examene / fără cod. Rămân la Kronos.

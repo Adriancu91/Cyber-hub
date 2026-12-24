@@ -7,8 +7,9 @@
 //! în `formulari_date.rs`.
 //!
 //! **Examenele nu sunt aici** (nota centrului 23:39, Î16): tot ce vine din ele intră ca [`FiltruExamene`], mulțimi gata
-//! făcute (Kronos le face pe mașina lui cu [`FiltruExamene::din_examene`], din fișierele lui). Nu face nici
-//! `antrenare_info.json` (cere sumele examenelor și numărarea simbolurilor) și nici verificarea finală pe bucăți de 8.
+//! făcute (Kronos le face pe mașina lui cu [`FiltruExamene::din_examene`], din fișierele lui). Din runda a noua face și
+//! `antrenare_info.json` ([`antrenare_info`]: numărarea simbolurilor, verificarea finală pe fișierul scris, exemplele),
+//! cu sumele SHA-256 ale examenelor date ca text (le calculează Kronos pe fișierele lui).
 
 use alloc::collections::BTreeSet;
 use alloc::format;
@@ -24,6 +25,7 @@ use crate::json::Json;
 use crate::pyjson;
 use crate::pyrandom::PyRandom;
 use crate::text_py::{cuvinte, mici, strip};
+use crate::tokenizer::Tokenizer;
 use crate::wiki::bucati;
 
 /// (a, b, operația): o pereche de numere interzisă.
@@ -277,6 +279,12 @@ pub struct FiltruExamene {
     pub triplete_calcule: BTreeSet<Triplet>,
     /// `bucati_examene_s127([ex_form, ex_calc, ex_chat])` (6 cuvinte).
     pub b6_toate: BTreeSet<String>,
+    /// Pentru verificarea finală din `antrenare_info.json` (runda a noua): `bucati_examen(examen_chat)` și bucățile de 8
+    /// ale întrebărilor de calcule, separat (`scurgeri_calcule` le numără separat), și
+    /// `bucati_examene_s127([ex_form, ex_calc, ex_chat], 8)`.
+    pub b8_chat: BTreeSet<String>,
+    pub b8_calc: BTreeSet<String>,
+    pub b8_toate: BTreeSet<String>,
 }
 
 fn camp<'a>(p: &'a Json, k: &str) -> &'a str {
@@ -371,6 +379,7 @@ impl FiltruExamene {
         for p in ex_chat {
             for c in ["intrebare", "raspuns_asteptat", "text_sursa"] {
                 r.b8_chat_calcule.extend(bucati(camp(p, c), 8));
+                r.b8_chat.extend(bucati(camp(p, c), 8));
             }
             let parte = camp_cerut(p, "parte")?;
             if parte == "a" || parte == "b" {
@@ -380,6 +389,7 @@ impl FiltruExamene {
         for p in ex_calc {
             let q = camp_cerut(p, "intrebare")?;
             r.b8_chat_calcule.extend(bucati(q, 8));
+            r.b8_calc.extend(bucati(q, 8));
             r.q_calcule.insert(mici_strans(q));
             r.triplete_calcule.insert(triplet(p, "a", "b", "operatie")?);
         }
@@ -389,6 +399,7 @@ impl FiltruExamene {
                 texte_din_json(p, &mut t);
                 for x in t {
                     r.b6_toate.extend(bucati(x, BUCATA_S127));
+                    r.b8_toate.extend(bucati(x, 8));
                 }
             }
         }
@@ -667,6 +678,12 @@ pub struct IesireAmestec {
     pub perechi_calcule_n: usize,
     pub perechi_din_text: usize,
     pub perechi_total: usize,
+    /// Listele de după scoaterea scurgerilor (pentru `antrenare_info.json`): chat (cu sociale), calcule, r2 citit.
+    pub chat: Vec<Json>,
+    pub calc: Vec<Json>,
+    pub vechi: Vec<Json>,
+    /// `Counter(p["tip"] for p in calc)`, în ordinea primei apariții.
+    pub pe_operatie: Vec<(String, usize)>,
 }
 
 fn obiect(p: Vec<(String, Json)>) -> Json {
@@ -728,11 +745,20 @@ pub fn pas_amestec(f: &Fapte, x: &IntrareAmestec) -> Result<IesireAmestec, Strin
     let rau_r2 = x.filtru.cu_scurgeri(f, &vechi)?;
     let vechi_randuri: Vec<&str> =
         vechi_randuri.into_iter().enumerate().filter(|(i, _)| !rau_r2.contains(i)).map(|(_, r)| r).collect();
+    let vechi = scoate(vechi, &rau_r2);
     let nu_scrie = chat.iter().chain(calc.iter()).filter(|p| f.norm(camp(p, "raspuns")).starts_with("nu scrie in text")).count();
     if nu_scrie > 0 {
         return Err(format!("„Nu scrie în text.” în chat: {}", nu_scrie));
     }
     let trei = calc.iter().filter(|p| matches!(camp(p, "tip"), "adunare" | "scadere" | "impartire")).count();
+    let mut pe_operatie: Vec<(String, usize)> = Vec::new();
+    for p in &calc {
+        let t = camp(p, "tip");
+        match pe_operatie.iter_mut().find(|(k, _)| k == t) {
+            Some(x) => x.1 += 1,
+            None => pe_operatie.push((String::from(t), 1)),
+        }
+    }
     if 3 * trei < 2 * calc.len() {
         return Err(String::from("adunare + scădere + împărțire sub 2/3"));
     }
@@ -775,5 +801,204 @@ pub fn pas_amestec(f: &Fapte, x: &IntrareAmestec) -> Result<IesireAmestec, Strin
         perechi_calcule_n: calc.len(),
         perechi_din_text: vechi_randuri.len(),
         perechi_total: randuri.len(),
+        chat,
+        calc,
+        vechi,
+        pe_operatie,
     })
+}
+
+// --- runda a noua: `antrenare_info.json` --------------------------------------------------------------------------
+
+/// `module.model_conversatie.intrebarea(text, context)`.
+fn intrebarea_cu(text: &str, context: &str) -> String {
+    let c = strip(context);
+    if c.is_empty() {
+        intrebarea(text)
+    } else {
+        format!("Text: {}\n{}", c, intrebarea(text))
+    }
+}
+
+/// `numar_simboluri(perechi, tok)`: simbolurile întrebării (cu `text` în față, dacă e) + ale răspunsului
+/// (`raspunsul(r)` = `" " + r.strip() + "\n<|endoftext|>\n"`).
+pub fn numar_simboluri(perechi: &[Json], tok: &Tokenizer) -> Result<usize, String> {
+    let mut n = 0;
+    for p in perechi {
+        let q = intrebarea_cu(camp_cerut(p, "intrebare")?, camp(p, "text"));
+        let r = format!(" {}\n<|endoftext|>\n", strip(camp_cerut(p, "raspuns")?));
+        n += tok.codifica(&q).len() + tok.codifica(&r).len();
+    }
+    Ok(n)
+}
+
+fn nr(n: usize) -> Json {
+    Json::Int(n as i64)
+}
+
+fn bucati_pereche(p: &Json) -> Result<BTreeSet<String>, String> {
+    let mut b = bucati(camp_cerut(p, "intrebare")?, 8);
+    b.extend(bucati(camp_cerut(p, "raspuns")?, 8));
+    Ok(b)
+}
+
+/// Verificarea finală a lui `_pas_amestec_s129`, pe textul scris (`antrenare.jsonl`, citit rând cu rând înapoi):
+/// `bucati_de_6`, `bucati_de_8`, `examen_chat_si_calcule` (`scurgeri_calcule`), `examen_formulari`
+/// (`scurgeri_formulari`), `nu_scrie_in_text_in_chat`. Întoarce obiectul și dacă e curat (toate 0).
+pub fn verificare_finala(f: &Fapte, filtru: &FiltruExamene, antrenare: &str) -> Result<(Json, bool), String> {
+    let mut scris = Vec::new();
+    for r in splitlines(antrenare) {
+        if !strip(r).is_empty() {
+            scris.push(crate::json::citeste(r)?);
+        }
+    }
+    let atinge = |b: &BTreeSet<String>, cu: &BTreeSet<String>| b.iter().any(|x| cu.contains(x));
+    let (mut b6, mut b8) = (0, 0);
+    let (mut c_chat, mut c_calc, mut c_q, mut c_tr) = (0, 0, 0, 0);
+    let (mut f8, mut f6, mut fq, mut ftr) = (0, 0, 0, 0);
+    let mut nu_scrie = 0;
+    for p in &scris {
+        let campuri = [camp(p, "intrebare"), camp(p, "raspuns"), camp(p, "text")];
+        if campuri.iter().any(|t| atinge(&bucati(t, BUCATA_S127), &filtru.b6_toate)) {
+            b6 += 1;
+        }
+        if campuri.iter().any(|t| atinge(&bucati(t, 8), &filtru.b8_toate)) {
+            b8 += 1;
+        }
+        // scurgeri_calcule (cere p["intrebare"], p["raspuns"])
+        let bp = bucati_pereche(p)?;
+        if atinge(&bp, &filtru.b8_chat) {
+            c_chat += 1;
+        }
+        if atinge(&bp, &filtru.b8_calc) {
+            c_calc += 1;
+        }
+        let u = ultima(camp_cerut(p, "intrebare")?);
+        if filtru.q_chat.contains(&f.norm(u)) || filtru.q_calcule.contains(&mici_strans(u)) {
+            c_q += 1;
+        }
+        let calcul = camp(p, "fel") == "chat_calcul";
+        if calcul && filtru.triplete_calcule.contains(&triplet_pereche(p)?) {
+            c_tr += 1;
+        }
+        // scurgeri_formulari
+        if campuri.iter().any(|t| atinge(&bucati(t, 8), &filtru.b8_formulari)) {
+            f8 += 1;
+        }
+        if campuri.iter().any(|t| atinge(&bucati(t, 6), &filtru.b6_formulari)) {
+            f6 += 1;
+        }
+        if filtru.q_formulari.contains(&f.norm(ultima(campuri[0]))) {
+            fq += 1;
+        }
+        if calcul && filtru.triplete_formulari.contains(&triplet_pereche(p)?) {
+            ftr += 1;
+        }
+        if camp(p, "fel").starts_with("chat") && f.norm(camp_cerut(p, "raspuns")?).starts_with("nu scrie in text") {
+            nu_scrie += 1;
+        }
+    }
+    let curat = b6 + b8 + c_chat + c_calc + c_q + c_tr + f8 + f6 + fq + ftr + nu_scrie == 0;
+    let o = Json::obiect(vec![
+        ("bucati_de_6", nr(b6)),
+        ("bucati_de_8", nr(b8)),
+        ("examen_chat_si_calcule", Json::obiect(vec![
+            ("bucata_de_8_din_examen_chat", nr(c_chat)),
+            ("bucata_de_8_din_examen_calcule", nr(c_calc)),
+            ("intrebare_identica_cu_examenul", nr(c_q)),
+            ("pereche_de_numere_din_examen_calcule", nr(c_tr)),
+        ])),
+        ("examen_formulari", Json::obiect(vec![
+            ("bucata_de_8", nr(f8)),
+            ("bucata_de_6", nr(f6)),
+            ("intrebare_identica", nr(fq)),
+            ("pereche_de_numere", nr(ftr)),
+        ])),
+        ("nu_scrie_in_text_in_chat", nr(nu_scrie)),
+    ]);
+    Ok((o, curat))
+}
+
+/// Ce mai trebuie pentru `antrenare_info.json`, în afară de ieșirea pasului.
+pub struct IntrareInfo<'a> {
+    /// `nota` pasului (textul din `pas_formulari4` / `pas_formulari3`).
+    pub nota: &'a str,
+    /// 1311 la `formulari4`, 1291 la `formulari3`.
+    pub samanta_exemple: i128,
+    pub ori_r2: usize,
+    /// SHA-256 (hex) ale intrărilor: s116, r2, `examen_chat.json`, `examen_calcule.json`, `examen_formulari.json`.
+    pub sha_s116: &'a str,
+    pub sha_r2: &'a str,
+    pub sha_examen_chat: &'a str,
+    pub sha_examen_calcule: &'a str,
+    pub sha_examen_formulari: &'a str,
+    /// `round(time.time() - t0)`: singurul câmp de ceas, dat din afară.
+    pub secunde: i64,
+}
+
+/// `antrenare_info.json` al pasului (`json.dumps(info, ensure_ascii=False, indent=1)`, fără rând nou la sfârșit) și
+/// dacă verificarea finală e curată (altfel unealta iese cu 1, după ce a scris fișierul).
+pub fn antrenare_info(f: &Fapte, tok: &Tokenizer, filtru: &FiltruExamene, o: &IesireAmestec, x: &IntrareInfo)
+                      -> Result<(String, bool), String> {
+    let (s_chat, s_calc, s_vechi) =
+        (numar_simboluri(&o.chat, tok)?, numar_simboluri(&o.calc, tok)?, numar_simboluri(&o.vechi, tok)?);
+    let total_chat = s_chat * ORI_CHAT5 + s_calc * ORI_CALCULE5;
+    let total_text = s_vechi * x.ori_r2;
+    if o.calc.is_empty() || total_chat + total_text == 0 {
+        return Err(String::from("împărțire la zero (ca ZeroDivisionError în unealtă)"));
+    }
+    let trei: usize = o
+        .pe_operatie
+        .iter()
+        .filter(|(k, _)| matches!(k.as_str(), "adunare" | "scadere" | "impartire"))
+        .map(|(_, n)| n)
+        .sum();
+    let fr = |a: usize, b: usize| Json::Real(crate::amestec::round_python(a as f64 / b as f64, 4));
+    let (final_, curat) = verificare_finala(f, filtru, &o.antrenare)?;
+    let mut rng = PyRandom::new(x.samanta_exemple);
+    let exemple: Vec<Json> =
+        rng.sample(o.calc.len() as u64, 20)?.into_iter().map(|i| o.calc[i as usize].clone()).collect();
+    let cheie_exemple = format!("exemple_random_{}", x.samanta_exemple);
+    let sociale = o.chat.iter().filter(|p| camp(p, "fel") == "chat_social").count();
+    let info = Json::obiect(vec![
+        ("nota", Json::text(x.nota)),
+        ("sabloane_pe_operatie", Json::Obiect(o.sabloane_pe_operatie.iter().map(|(k, n)| (k.clone(), nr(*n))).collect())),
+        ("sabloane_scoase_fiindca_sunt_in_examene", Json::Lista(o.sabloane_scoase.iter().map(|s| Json::text(s)).collect())),
+        ("perechi_chat", nr(o.chat.len())),
+        ("din_care_sociale", nr(sociale)),
+        ("ori_chat", nr(ORI_CHAT5)),
+        ("perechi_calcule", nr(o.calc.len())),
+        ("pe_operatie", Json::Obiect(o.pe_operatie.iter().map(|(k, n)| (k.clone(), nr(*n))).collect())),
+        ("fractie_adunare_scadere_impartire", fr(trei, o.calc.len())),
+        ("ori_calcule", nr(ORI_CALCULE5)),
+        ("perechi_din_text", nr(o.vechi.len())),
+        ("ori_din_text", nr(x.ori_r2)),
+        ("perechi_total", nr(o.perechi_total)),
+        ("simboluri", Json::obiect(vec![
+            ("chat_o_data", nr(s_chat)),
+            ("calcule_o_data", nr(s_calc)),
+            ("din_text_o_data", nr(s_vechi)),
+            ("chat_total", nr(total_chat)),
+            ("din_text_total", nr(total_text)),
+        ])),
+        ("fractie_calcule_din_chat", fr(s_calc * ORI_CALCULE5, total_chat)),
+        ("fractie_chat_din_tot", fr(total_chat, total_chat + total_text)),
+        ("scoase_pentru_scurgeri", Json::obiect(vec![
+            ("chat", nr(o.scoase[0])),
+            ("calcule", nr(o.scoase[1])),
+            ("r2", nr(o.scoase[2])),
+        ])),
+        ("verificare_finala_pe_tot_fisierul", final_),
+        (cheie_exemple.as_str(), Json::Lista(exemple)),
+        ("sha256", Json::obiect(vec![
+            ("antrenare", Json::text(&crate::sha256::sha256_hex(o.antrenare.as_bytes()))),
+            ("perechi_chat_s116", Json::text(x.sha_s116)),
+            ("r2", Json::text(x.sha_r2)),
+            ("examen_chat", Json::text(x.sha_examen_chat)),
+            ("examen_calcule", Json::text(x.sha_examen_calcule)),
+            ("examen_formulari", Json::text(x.sha_examen_formulari)),
+        ])),
+        ("secunde", Json::Int(x.secunde)),
+    ]);
+    Ok((pyjson::scrie(&info), curat))
 }

@@ -574,3 +574,26 @@ ieșirile generatorului (`tests/aur/formulari/filtru_proba.json`), cu `unelte.ex
 șabloane identice (15 liste: S124 47 / 45 / 81 / 44, S127 341 / 334 / 129 / 284, 7 intenții sociale), formele pe 12 texte rare identice și cele trei fișiere
 identice la octet pe toate trei variantele (20.620 / 20.538 / 20.484 de rânduri; scoase 8 + 3 + 10 și 8 + 4 + 10). 4
 stricări de probă pică (`PREDICTIE.md`).
+
+## 26. `antrenare_info.json` al lui C3 (runda a noua; `_pas_amestec_s129`, rândurile 1416–1457, Kronos `9850665`, din cod și măsurat)
+- **Scris:** `json.dumps(info, ensure_ascii=False, indent=1)`, fără rând nou la sfârșit (`_scrie_json`, 269–271). Cheile, în
+  ordine: `nota`, `sabloane_pe_operatie`, `sabloane_scoase_fiindca_sunt_in_examene`, `perechi_chat`, `din_care_sociale`,
+  `ori_chat` (5), `perechi_calcule`, `pe_operatie` (`Counter` pe `tip`, în ordinea primei apariții), `fractie_adunare_scadere_impartire`,
+  `ori_calcule` (4), `perechi_din_text`, `ori_din_text`, `perechi_total`, `simboluri` {`chat_o_data`, `calcule_o_data`,
+  `din_text_o_data`, `chat_total` = chat × 5 + calcule × 4, `din_text_total` = r2 × ori}, `fractie_calcule_din_chat`,
+  `fractie_chat_din_tot`, `scoase_pentru_scurgeri` {chat, calcule, r2}, `verificare_finala_pe_tot_fisierul`,
+  `exemple_random_<1311 | 1291>` (`Random(s).sample(calc, 20)`, perechile întregi), `sha256` {antrenare, perechi_chat_s116,
+  r2, examen_chat, examen_calcule, examen_formulari}, `secunde` (ceasul). Fracțiile: `round(a / b, 4)` (rotunjire exactă).
+- **Simbolurile** (`numar_simboluri`, 551–555): pentru fiecare pereche, simbolurile lui `intrebarea(q, text)` (cu
+  `"Text: " + text.strip() + "\n"` în față dacă are `text`) + ale lui `" " + raspuns.strip() + "\n<|endoftext|>\n"`, cu
+  tokenizerul W2. r2 se numără după scoaterea scurgerilor, din rândurile citite.
+- **Verificarea finală** (pe `antrenare.jsonl` citit înapoi): `bucati_de_6` / `bucati_de_8` (bucăți comune cu TOATE textele
+  celor trei examene, în întrebare / răspuns / text), `examen_chat_si_calcule` (4 numărători din `scurgeri_calcule`, cu
+  bucățile de 8 ale examenului de chat și ale întrebărilor de calcule separat), `examen_formulari` (4 din
+  `scurgeri_formulari`), `nu_scrie_in_text_in_chat`. Dacă una nu e 0, unealta scrie fișierul și iese cu 1.
+- **Crate-ul:** `formulari::antrenare_info` (+ `verificare_finala`, `numar_simboluri`); `FiltruExamene` are acum și
+  `b8_chat`, `b8_calc`, `b8_toate`. Sumele examenelor (și ale s116 / r2) intră ca text: le calculează Kronos pe fișierele lui.
+**Proba** (`tests/formulari.rs`, `proba/valori_formulari_info.py`): cele 3 variante ale rundei a opta → cele 3
+`antrenare_info.json` **identice la octet din prima** (cu `secunde` luat din fișierul uneltei); plus verificarea finală pe
+fișierul variantei „gol” față de filtrul de probă (numărători ne-nule: 110 / 63 / 21 / 0 / 16 / 8 / 30 / 58 / 24 / 4 / 0),
+identică. Stricări: 3 din 4 pică; `round` naiv nu pică pe aceste 9 fracții (`round_python` e dovedit în `tests/amestec.rs`).
