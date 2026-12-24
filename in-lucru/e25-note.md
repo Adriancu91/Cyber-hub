@@ -1,1 +1,1 @@
-liber · terminat 2026-12-24 15:44 · următorul pas: niciunul (GATA, aștept o notă nouă a centrului)
+ocupat · început 2026-12-24 17:11 · sarcina: R7 crate curatare/ (diacritice, forma, dubluri, limba, jurnal) · estimat gata: 19:30
