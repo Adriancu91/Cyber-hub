@@ -1,6 +1,6 @@
 # Fișa centrului (predare) — o pagină, citită PRIMA după orice pierdere de context
 
-**Actualizat:** 2026-12-24 06:30 · de centru. Regulă: maxim o pagină; fiecare rând are data; istoria stă în git și în `placa/COADA.md`, nu aici.
+**Actualizat:** 2026-12-24 07:45 · de centru. Regulă: maxim o pagină; fiecare rând are data; istoria stă în git și în `placa/COADA.md`, nu aici.
 
 **După pierderea contextului sau pe Opus: citește `centru/JUDECATA.md` (cum hotărăști) și rulează `centru/unelte/stare` (face și `control`). Lucrurile grele se strâng în `centru/PENTRU_FABLE.md`.**
 
@@ -10,6 +10,10 @@
 - Treziri ale centrului: din ~2 h ziua, 3 h noaptea, plus una pentru fiecare rezultat așteptat. Niciodată fără o trezire în așteptare.
 
 ## Acum (24 dec, 06:30) — cele de mai jos înlocuiesc tot ce era aici; amănuntele în `placa/COADA.md`, `DECIZII.md`, `studiu/2026-12-23_programul-x10/PROBE-1.md`
+- **ÎMPUTERNICIREA DE AZI (Adrian, 24 dec 07:22, `DECIZII.md`): centrul hotărăște în locul lui toată ziua de 24 dec** (el conduce, răspunde greu). Granițele sunt scrise în `DECIZII.md` la același rând: NU chei / parole, NU repornirea TUF sau a releului, NU ștergeri, NU legile proiectului, NU peste 16 × 768, NU oprirea unei rulări Kronos. Fiecare hotărâre luată așa = rând în `DECIZII.md` „centrul, în locul lui Adrian (împuternicirea 24 dec 07:22)” + raport seara. Lui Adrian azi: doar alarme adevărate și un rezumat seara. Posibil: trece pe la workstation (anunță el) și adaugă un laptop nou diseară.
+- **VALUL 2 (aprobat 07:22): Echipa 25 până LUNI 28 dec 20:00** — 4 sesiuni noi (`e25-integrator`, `e25-memoria`, `e25-sim-c`, `e25-sim-d`), runda nouă la cele 5 terminate, Kronos și Suita → OS din oră în oră; ID-urile și orarele de pus la loc: `echipa-25/PLAN.md` (sfârșit). **Trezirea veche de pe 25 dec 09:00 NU mai închide echipa**: atunci doar îi amintesc lui Adrian să apese resetarea gratuită (~09:30, expiră 09:59). Închiderea: luni 28 dec ~19:30 (trezire pusă).
+- **Hotărârea lui Adrian despre laptop (07:09): „5 locuri”** — „performance” cu bancul pe 5 locuri, paza pe baterie armată; dacă mai pierde un procent sau trec de 10 treceri pe oră → singur pe „putere mică” + ALARMĂ. Limita Dispecerului către Laborator (30 pe zi) a fost atinsă la 07:10: ordinele merg doar prin nota de sus din `laborator-tuf/COADA-UNELTE.md` până se eliberează.
+- **A-2 „memoria numărată la ieșire” pe Kronos** („da” Adrian 07:07): cererea în `idei/2026-12-23-adrian-memoria-numarata/PASUL-3-KRONOS.md`, nota la C-210; doar procesor, după S228.
 - **DIRECȚIA lui Adrian (23 dec 09:02): `studiu/2026-12-23_programul-x10/PROGRAM.md`** („Programul ×10”); mărirea la 16 × 768 aprobată (23 dec 10:40) cu regula A / B (S222 la Kronos).
 - **Noaptea 23 → 24 (M-A, brațul A pe datele V1 = fără textele scrise de alte modele, K1 reparat, `cand-801k`): GATA.** 116.964 de pași, TRECE; note din OS: **română 1,144051** (K-C1 1,239636), cod 0,884885, numere 0,482244, fabule 0,844168 și examen_bpb 1,509128 (urcă: texte scoase). **Modelul e la Kronos** (`C:\Kronos\cyber-test\kgr-din-os\model_513_pas_116964.kgr`, SHA-256 `98c154eb…899208a7`); Kronos pune S228 (EC-1 + cinci note). Workstation în **Windows** din 06:00, executantul lucrează (S223…). Stick = `cand-801k`. Următorul rând de coadă: **Q-23**; următoarea urgență: **14**.
 - **Pe placă, de făcut (cu plan, ziua):** stickul pe `cand-801m` (reparația M-1) → proba M-1 din nou; M-2 „P comun”; K3 (≤ 1 min); proba `copiaza` prin punte (singură, ziua); G-1 pe placă și brațul B (16 × 768) după ce Kronos / Cyber-GPU lămuresc memoria; proba ecranului viu („CYBER-ECRAN 1”, C-189) pe workstation.
