@@ -49,3 +49,8 @@ care nu atinge `fs/`, `reluare.rs`, `randuri.rs`); diff-urile lor se aplică în
 
 PREDARE → cyber-universe: `RUNDA-5.md` (trecerea 1) + `LEGARI-CITITE.md` + `reparatii-5/CITESTE.md`; se verifică cu `git apply --check`
 (R5-1 pe `d6a92c82`; EC1-1-2 pe `d6a92c82` + `note-ec1/legare.diff`) și `cargo run --release` în `reparatii-5/teste/` (= `IESIRE-TESTE.txt`).
+
+## Trecerea 2 — 2026-12-24 10:28
+- OS `main` tot la **`d6a92c82`** (`git log d6a92c82..origin/main` gol): nimic din brațul B (L2–L5), nici K2 / K5 / T5.
+- Legările lui `e25-integrator`: neschimbate de la trecerea 1 (`note-ec1`, `telecomanda/cec3`); `intrari/` și `schimb/` încă nu există.
+- Deci, după nota centrului: doar (1), fără nimic nou de citit; primele 10 de mai sus rămân valabile, diff-urile se aplică tot pe `d6a92c82`.
