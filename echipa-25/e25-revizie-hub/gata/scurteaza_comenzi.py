@@ -10,6 +10,7 @@ Scris de noi, de la zero. Se rulează din rădăcina hub-ului.
 Ce mută (totul rămâne întreg în arhiva/2026-12-24/COMENZI.md):
   R1. în fiecare `- rezultat:` cu mai multe intrări `**<proiect> (<data>)…`: rămâne cea mai nouă intrare a fiecărui proiect;
   R2. notele centrului răspunse sau înlocuite (lista NOTE_MUTATE, cu motivul);
+  R1b. rezultatele tăiate pe 22 dec la jumătate de frază (fără nimic din 20 dec încoace): doar trimiterea la arhive;
   R3. rânduri vechi de istorie ale proiectelor (lista ISTORIE), înlocuite cu un rând scurt.
 Ce NU atinge: titlurile, `- data:`, `- stare:`, `- ce:`, cozile, notele centrului de la C-205, C-210, C-211.
 """
@@ -44,6 +45,11 @@ ISTORIE = [
     ('C-193', '- rezultat: curățenia gata:', 'rezultatul curățeniei (8 dec), cu nr. 2 și nr. 3 într-un rând',
      '- rezultat: curățenia (8 dec), nr. 2 = N2 predat (9 dec 19:40) și nr. 3 = bancul de candidați (10 dec 22:40) gata — cele trei rânduri întregi în `arhiva/2026-12-24/COMENZI.md`.'),
 ]
+
+# R1b: rezultate tăiate pe 22 dec la jumătatea unei fraze, fără nimic mai nou de 19 dec
+FRAGMENT = '- rezultat: (istoria până la 22 dec: `arhiva/2026-12-22/COMENZI.md`) …'
+FRAGMENT_NOU = ('- rezultat: rezultatele vechi (până la 19 dec) sunt întregi în `arhiva/2026-12-22/COMENZI.md` și '
+                '`arhiva/2026-12-24/COMENZI.md`; ce e deschis acum spune rândul `- stare:`.')
 
 INTRARE = re.compile(r' · (?=\*\*[^*\n]{1,60}?\((?:20\d\d-\d\d-\d\d|\d\d:\d\d))')
 DATA = re.compile(r'^\*\*([^*(]{1,60}?)\s*\((20\d\d-\d\d-\d\d \d\d:\d\d|\d\d:\d\d)')
@@ -110,6 +116,10 @@ def scurteaza(text):
                     nou = nou.replace('{ULTIM}', seg[-1].strip() if len(seg) > 1 else '—')
                 jurnal.append((cmd, 'istorie', ist[2], 'în loc, un rând scurt', [l]))
                 iesire.append(nou)
+                continue
+            if l.startswith(FRAGMENT) and not re.search(r'2026-12-(2\d|3\d)|\b(2\d|3\d) dec', l[len(FRAGMENT):]):
+                jurnal.append((cmd, 'istorie', 'rezultatul rămas la jumătate de frază (8–15 dec)', 'în loc, trimiterea la arhive', [l]))
+                iesire.append(FRAGMENT_NOU)
                 continue
             nou, mutate = scurteaza_rezultat(l)
             if mutate:

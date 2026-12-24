@@ -1,13 +1,15 @@
 #!/usr/bin/env bash
 # Runda a patra a reviziei hub-ului (e25-revizie-hub, 24 dec 2026): pune părțile 1–3 cu o singură comandă.
-# Se rulează din rădăcina hub-ului:  bash echipa-25/e25-revizie-hub/gata/aplica.sh
-# Face două commituri (REGULI §9: întâi copiile întregi, apoi versiunile scurte). Nu împinge: `git push` îl dai tu.
+# Se rulează din rădăcina hub-ului:  bash echipa-25/e25-revizie-hub/gata/aplica.sh [--fara-4]
+# Face trei commituri (REGULI §9: întâi copiile întregi, apoi versiunile scurte; apoi partea 4, propunerile rămase).
+# Cu --fara-4 se opresc după al doilea. Nu împinge: `git push` îl dai tu.
 # Se oprește la prima problemă; nimic nu se șterge.
 set -euo pipefail
 G=echipa-25/e25-revizie-hub/gata
 A=arhiva/2026-12-24
 [ -f COMENZI.md ] && [ -d "$G" ] || { echo "Rulează din rădăcina hub-ului."; exit 1; }
-[ -z "$(git status --porcelain -- COMENZI.md ACUM.md placa/COADA.md laborator-tuf/COADA-UNELTE.md $A)" ] \
+FARA4=0; [ "${1:-}" = "--fara-4" ] && FARA4=1
+[ -z "$(git status --porcelain -- COMENZI.md ACUM.md placa/COADA.md laborator-tuf/COADA-UNELTE.md RESURSE.md PROIECTE.md REGULI.md DECIZII.md PLAN-OS.md placa/GHID_OPUS.md in-lucru/README.md posta/centru.md posta/kronos-exec.md $A)" ] \
   || { echo "Fișierele au schimbări necomise: întâi commit sau git stash."; exit 1; }
 
 # Formele pe care le-am citit (24 dec 07:50). Dacă s-au schimbat, ACUM / „Acum” nu se pun (le refac pe forma nouă).
@@ -49,5 +51,11 @@ python3 $G/scurteaza_coada_unelte.py --verifica
 wc -c COMENZI.md; wc -l laborator-tuf/COADA-UNELTE.md ACUM.md placa/COADA.md
 git add COMENZI.md laborator-tuf/COADA-UNELTE.md ACUM.md placa/COADA.md "$A"
 git commit -q -m "centru: COMENZI sub 80 KB, COADA-UNELTE sub 100 de randuri, ACUM si placa/COADA la zi (propunerea e25-revizie-hub, gata/CITESTE.md)"
-git log --oneline -2
-echo "Gata. Verifică cu ochii: git show --stat HEAD; apoi git push."
+if [ $FARA4 = 0 ]; then
+  echo "== 4. propunerile rămase (partea 4)"
+  python3 $G/propuneri.py --aplica
+  git add -A RESURSE.md PROIECTE.md REGULI.md DECIZII.md PLAN-OS.md placa/GHID_OPUS.md in-lucru/README.md posta/centru.md posta/kronos-exec.md COMENZI.md "$A"
+  git commit -q -m "centru: propunerile ramase ale reviziei hub-ului (1.4, 1.6, 1.7, 1.10-1.12, 2.9, 3.3; e25-revizie-hub, gata/CITESTE.md)"
+fi
+git log --oneline -3
+echo "Gata. Verifică cu ochii: git show --stat HEAD~1 HEAD; apoi git push."

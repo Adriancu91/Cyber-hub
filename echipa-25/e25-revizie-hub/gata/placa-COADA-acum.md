@@ -1,4 +1,4 @@
-## Acum (24 dec, 08:00)
+## Acum (24 dec, 07:50)
 | Cine | Lucrarea | Stare |
 |---|---|---|
 | Kronos (Windows) | **S228**: notele brațului A pe procesor (EC-1 + cinci note, `model_513_pas_116964.kgr`); apoi A-2 „memoria numărată la ieșire” (doar procesor) | workstation în Windows din ~06:00; executantul lucrează |

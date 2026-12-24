@@ -1,6 +1,6 @@
 # ACUM — unde suntem
 
-**Actualizat:** 2026-12-24 08:00 · **de:** centrul de comandă (după `centru/PREDARE.md` 07:45 și `DECIZII.md`) · Amănuntele: `stare/`, `COMENZI.md`. Versiunea de până azi: `arhiva/2026-12-24/ACUM.md`.
+**Actualizat:** 2026-12-24 07:50 · **de:** centrul de comandă (după `centru/PREDARE.md` 07:45 și `DECIZII.md`) · Amănuntele: `stare/`, `COMENZI.md`. Versiunea de până azi: `arhiva/2026-12-24/ACUM.md`.
 
 ## Azi, 24 dec
 - Centrul hotărăște în locul tău toată ziua (tu, 07:22), în granițele din `DECIZII.md`: fără chei sau parole, fără repornirea laptopului TUF sau a releului, fără ștergeri, fără schimbarea legilor proiectului, nimic peste 16 × 768, nicio rulare Kronos oprită. Fiecare hotărâre luată așa e un rând în `DECIZII.md`; seara primești rezumatul, până atunci doar alarme adevărate.
