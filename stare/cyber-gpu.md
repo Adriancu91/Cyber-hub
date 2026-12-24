@@ -1,5 +1,5 @@
 # Stare: Cyber-GPU (`cyber-gpu`)
-**Actualizat:** 2026-12-24 02:35 (ora României) · **de:** sesiunea Cyber-GPU 492 (cloud, fără placă) — VITEZA nr. 5 pasul (4a): varianta A aleasă (CALCUL)
+**Actualizat:** 2026-12-24 03:45 (ora României) · **de:** sesiunea Cyber-GPU 493 (cloud, fără placă) — CI roșu pe `a94799b` reparat (`896d974`)
 
 ## Acum
 - **K1 pe placă (MĂSURAT, M-A faza întâi, `cand-801k` = OS `36dee32`, raportul `ciclu-auto-20261224-0007`): R-K1a DA** — tăierea la 1,000 pe media celor 4 micro-loturi,
@@ -9,7 +9,7 @@
 - **M-1 / M-2 (SIMULARE / CALCUL, T504 8/8, `253b531`):** starea peste 4 GiB merge în bibliotecă (limita e în OS); `admit`, `gate` („NU INCAPE”); **M-2 „P comun”:**
   +618 MiB la 7 372 măsurați, aceiași biți → 26 × 768 la 3 × 8 fără nimic în RAM. **G-1a TRECE** (Δ 0, prezis 85 %). **VITEZA nr. 4**, **K2 / K5 / K3**: la legare.
 - **Lanțul implicit** (MĂSURAT): `--pas-q8` cu `-wq`, A1, `-wqa`, `-cst`, `-pmax`. **Martorul** os-630 (lot 6, date reale): **70,334 ms = 43 675 simb/s**; 6 × 4: **273,3 ms**. Recordul: doar `placa/record.json`.
-- **C-210 (SIMULARE, oprit implicit):** M-1 p. 1 (T498), G-1 (T499), drumul de mărire (T500); C-209 (T497), C-206 p. 5 (T496). **Nopți: 7 din 7 bune** (3.8; nu 3.10). CI: verde până la `e163d45`; `fcab36c` … `a94799b` în lucru / la rând (~3 h pe rulare).
+- **C-210 (SIMULARE, oprit implicit):** M-1 p. 1 (T498), G-1 (T499), drumul de mărire (T500); C-209 (T497), C-206 p. 5 (T496). **Nopți: 7 din 7 bune** (3.8; nu 3.10). CI: verde până la `e163d45`; **`a94799b` roșu** (Rust 1.100, regulă nouă clippy) → reparat în `896d974` (o linie, biți neschimbați), la rând; `fcab36c` … `4d5e237` în lucru.
 
 ## Predări deschise (copii la octet: `integrare/cyber-gpu/C-198/` … `C-209/`, `C-210/`)
 | Către | Ce | Nota | Commit | Nou pentru placă | Predicția și regula |

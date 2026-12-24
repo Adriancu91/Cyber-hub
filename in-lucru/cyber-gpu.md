@@ -1,1 +1,1 @@
-ocupat · început 2026-12-24 03:08 · sarcina: CI roșu pe a94799b (clippy chunks_exact_to_as_chunks, Rust 1.100) · estimat gata: 04:00
+liber · terminat 2026-12-24 03:45 (sesiunea 493) · următorul pas: CI pe `896d974`; COADA nr. 21b pasul (4b) („adună” la finish_* pe cele 146 de semne, SIMULAREA pasului întreg, apoi nota OS + cererea de probă); M-1 / M-2, VITEZA nr. 4, K2, K5: legarea / proba în OS
