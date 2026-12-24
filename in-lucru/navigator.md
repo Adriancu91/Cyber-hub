@@ -1,1 +1,1 @@
-liber · terminat 2026-12-24 21:45 · următorul pas: N3b, B6 — scroll-state mai departe (conținutul din ::before/::after, derularea din dreapta, scrolled), apoi @supports în arborele de probă, ::part și containerele, cq* în animații
+ocupat · început 2026-12-24 22:23 · sarcina: N3b, B6 — scroll-state mai departe (::before/::after, derularea din dreapta, scrolled) · estimat gata: 00:40
