@@ -1,0 +1,51 @@
+# e25-revizie-os — runda a cincea (o trecere pe oră, până luni)
+
+**Doar citire de cod + `cargo check` + teste pe procesor.** Nimic în depozitul OS, nimic pe placă, nimic în QEMU. Siguranța sărită.
+„Sigur” = drum urmărit de două ori; altfel „probabil”. Predicția, scrisă înainte: `PREDICTIE-5.md`.
+
+## Trecerea 1 — 24 dec 2026, 09:28–10:00 · OS `main` `d6a92c82` (de la `bb77acc6`: P6-601 + documente)
+
+### (1) Legările lui `e25-integrator` → `LEGARI-CITITE.md`
+Amândouă se aplică și se compilează pe `d6a92c82`, singure și împreună. Cele mai importante: **EC1-3** (notarea EC-1 într-o listă:
+un ceas de cel mult 120 min pe toată lista, nimic nu-l împinge, totul se scrie la capăt → la depășire nu rămâne nimic; mecanism sigur,
+depășirea probabilă) și **EC1-1** (cele 20 scrise înaintea verificărilor de la capăt: raportul următor poate numi răspunsurile altei
+rulări; sigur, reparat). Codorul `CEC3`: nimic de reparat în OS; TC-1 (pagina în fundal) de probat.
+
+### (2) Drumul brațului B (`DRUMUL-B.md`)
+**L2, L3 (8 micro-loturi), L4 la 8, L5 — niciun commit în `main`.** Ce a intrat e o piesă a drumului **O** (mărirea în OS): P6-601.
+`docs/plans/P6-601.md` anunță P6-602 (`--adunare-loturi-8`) ca următorul. Nimic de citit pentru W încă.
+
+### (3) Ce mai e nou: P6-601 `--mareste-16` (`88908448`)
+Citit tot diff-ul (`gpu_i14.rs` +137, `ciclu.rs`, `mod.rs`, `gpu_tur.rs`) și `model_mare` din Cyber-GPU `253b531`. Bine făcut, pe scurt:
+refuzurile înainte de orice mapare; harta „printre” = cea a uneltei Kronos S221 (straturi noi după 2, 5, 8, 11 numărate de la 0,
+copii cu `out_proj` și `mlp.2` la zero — `unelte/mareste_model.py` la `df6b791`); semnătura punctelor are „marit 12 -> 16 printre”,
+deci un punct mărit nu se amestecă cu unul de 12 sau cu unul din pachetul W; reluarea după tăiere reface mărirea pe start și ia punctul
+(potrivire pe semnătură + startul pachetului); `judge_grow_probe(r, a, b)` chemat cu rularea pe locul lui (a) — corect; liberul DP-2 e
+măsurat după **ultima** mapare (`map_vram` nu mai apare după r. ~17800; sigur); pierderile reluate vin cu tot istoricul (r. 18306),
+deci „pasul 1” e pasul 1 și după o reluare.
+
+| # | Fișier:rând (`d6a92c82`) | Ce se poate întâmpla | Gravitate | Cât de sigur | Reparația |
+|---|---|---|---|---|---|
+| **R5-1** | `gpu_i14.rs:20482` | `ciclu.rs:1118-1132` primește `--zone-comune --mareste-16` și **fără** `--adunare-loturi-4` (cere doar `--pas-q8-adunare-2`), adică adunarea 2. Rândul DP scrie atunci „bratul (a) 3 x 8” și judecă DP-4 față de 411 ms: un rând care nu e un braț al probei apare ca brațul (a). Cu P6-602 (8 micro-loturi) eticheta „(a)” ar fi bună doar la 8. | mărunt (citire greșită a probei) | **sigur** (ciclu + gpu, de două ori) | `reparatii-5/R5-1/reparatie.diff`: 4 → (b), 8 → (a), altfel „-” și DP-4 „-”. Compilează (44 de avertismente). Test: `reparatii-5/teste` (azi pică, reparat trece). |
+| **R5-2** | `gpu_i14.rs:15563` | `--mareste-16` refuză faza pe bucăți („nu cu faza pe bucati”). Drumul O nu poate face noaptea în doi pași (bucăți, apoi ferestre) și nici proba L11 la 16 straturi. Nu e o greșeală, e o margine a planului: dacă noaptea B trebuie să aibă faza pe bucăți, rămâne doar drumul W. | blocaj al planului (nu al codului) | **sigur** | de hotărât de centru: B pe O = doar faza pe simboluri; altfel W. |
+| **R5-3** | `gpu_i14.rs:15582-15594` | Suma SHA-256 a greutăților mărite e peste **șirul tensorilor** (f32 LE, ordinea OS-ului). Kronos S221 dă sume de **fișiere** (`.pt`, `.kgr`) și a mărit alt model (S214), nu startul pachetului. Verificarea (7) din `DRUMUL-B.md` („greutățile mărite în OS = cele ale uneltei Kronos, la octet”) nu se poate face cu sumele de azi. | mărunt (o verificare care nu se poate face) | sigur că sumele sunt de alt fel; probabil că nimeni n-a calculat încă suma comparabilă | în cuvinte: Kronos mărește **același** `start_f32.kgr` și scrie suma aceluiași șir (tensorii F32 LE, în ordinea KGR1), sau OS-ul scrie modelul mărit ca `.kgr` F32 și se compară fișierele. |
+| R5-4 | `gpu_i14.rs:15574-15624` | Mărirea (≈ 482 MiB alocați și copiați, apoi SHA-256 pe 126 de milioane de valori, câte 4 octeți pe apel) se face **înainte** de împingerea ceasului de după citirea startului; în RAM stau deodată vechiul model (~340 MiB) și cel mărit. Cu ceasul de 5 min și heap-ul de 8 GiB e foarte probabil în regulă. | mărunt | probabil (CALCUL: câteva secunde) | nimic acum; dacă proba arată timp mare între rânduri: împingerea ceasului mutată după mărire. |
+| R5-5 | `antrenare_model513.rs:461-473` + `gpu_i14.rs` (cheile startului) | Modelul scos după o rulare mărită are 16 straturi, dar `start` = cheile pachetului de 12 (A). Verificarea W (1) „startul din raport = `start_f32.kgr` B” ar citi startul lui A la un model de 16. Semnătura spune „marit”, deci se poate deosebi. | mărunt | probabil | rândul modelului să spună „start: <pachetul A>, marit 12 -> 16”. |
+
+**Ce nu s-a schimbat de la runda a patra:** Z9-1, Z9-2, Z7-3, R4-1, R4-2 tot **neaplicate** (`main` s-a mișcat doar cu P6-601,
+care nu atinge `fs/`, `reluare.rs`, `randuri.rs`); diff-urile lor se aplică încă pe `d6a92c82` (`git apply --check`, verificat la fiecare din cele cinci).
+
+### Primele 10, acum (gravitate, apoi siguranță)
+1. **Z9-1** — `recover` după o redenumire tăiată șterge ambele versiuni ale punctului (runda a doua; neaplicat; `reparatii/Z9-1/`).
+2. **R4-1** — după K5, reluarea fazei pe simboluri refuzată „ambele faze sunt gata” (`reparatii-4/R4-1/`; neaplicat).
+3. **EC1-3** — notarea EC-1 într-o listă: un ceas pe toată lista, nimic salvat până la capăt (sigur ca mecanism; fără diff).
+4. **Z9-2** — FAT: redenumirea tăiată (`reparatii/Z9-2/`; neaplicat).
+5. **R4-2** — fișierul „pe parcurs” rămas legat de o rulare oprită (`reparatii-4/R4-2/`; neaplicat).
+6. **EC1-1** — cele 20 ale altei rulări numite în raport (`reparatii-5/EC1-1-2/`).
+7. **Z7-3** — tampoanele mari: panică în loc de eroare, lista pierdută (`reparatii/Z7-3/`; neaplicat).
+8. **R5-2** — `--mareste-16` fără faza pe bucăți: B pe drumul O = doar simboluri (hotărâre de plan).
+9. **R5-3** — suma greutăților mărite nu se poate compara cu Kronos.
+10. **R5-1** — rândul DP la adunarea 2 etichetat „(a) 3 x 8” (`reparatii-5/R5-1/`). (Apoi: EC1-2, R5-5, TC-1.)
+
+PREDARE → cyber-universe: `RUNDA-5.md` (trecerea 1) + `LEGARI-CITITE.md` + `reparatii-5/CITESTE.md`; se verifică cu `git apply --check`
+(R5-1 pe `d6a92c82`; EC1-1-2 pe `d6a92c82` + `note-ec1/legare.diff`) și `cargo run --release` în `reparatii-5/teste/` (= `IESIRE-TESTE.txt`).

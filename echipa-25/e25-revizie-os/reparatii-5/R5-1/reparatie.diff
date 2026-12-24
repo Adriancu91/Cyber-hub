@@ -1,0 +1,21 @@
+diff --git a/kernel/src/drivers/gpu_i14.rs b/kernel/src/drivers/gpu_i14.rs
+index 7c85e884..83f3a864 100644
+--- a/kernel/src/drivers/gpu_i14.rs
++++ b/kernel/src/drivers/gpu_i14.rs
+@@ -20479,9 +20479,14 @@ fn train_513_resident<V: Mmio + ?Sized, K: Clock + ?Sized>(
+         // The rule's DP-2 / DP-3 read on this run (`judge_grow_probe` with the run in the place of (a), (r) missing); DP-4
+         // against the arm's own DEDUS step (6 x 4: 356 ms, 3 x 8: 411 ms).
+         let j = mm::judge_grow_probe(&none, &run, None);
+-        let (arm, centre) = if acc_n == 4 { ("(b) 6 x 4", mm::DP4_STEP_6X4_MS) } else { ("(a) 3 x 8", mm::DP4_STEP_3X8_MS) };
++        // Only 6 x 4 and 3 x 8 are arms of the probe; another accumulation (2 today) has no step of its own to compare.
++        let (arm, centre) = match acc_n {
++            4 => ("(b) 6 x 4", mm::DP4_STEP_6X4_MS),
++            8 => ("(a) 3 x 8", mm::DP4_STEP_3X8_MS),
++            _ => ("- (nu e un brat al probei)", f64::NAN),
++        };
+         let ms = host_med as f64 / 1000.0;
+-        let dp4 = if (ms - centre).abs() <= mm::DP4_BAND * centre { mm::Answer::Yes } else { mm::Answer::No };
++        let dp4 = if centre.is_nan() { mm::Answer::NotApplicable } else if (ms - centre).abs() <= mm::DP4_BAND * centre { mm::Answer::Yes } else { mm::Answer::No };
+         let word = |x: mm::Answer| match x { mm::Answer::Yes => "DA", mm::Answer::No => "NU", mm::Answer::Undecided => "NEDECIS", mm::Answer::NotApplicable => "-" };
+         let (dp1, dp2, dp3) = (mm::Answer::Undecided, j.dp2, j.dp3);
+         lines.push(format!(

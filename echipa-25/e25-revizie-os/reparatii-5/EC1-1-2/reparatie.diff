@@ -1,0 +1,48 @@
+diff --git a/user/src/ec1.rs b/user/src/ec1.rs
+index 7781c9a8..1fbc3cc6 100644
+--- a/user/src/ec1.rs
++++ b/user/src/ec1.rs
+@@ -229,6 +229,11 @@ fn notes(m: &mut Model, tok: &Tokenizer, path: &str, sum: &str, dir: &str, repor
+     let file = path.rsplit('/').next().unwrap_or(path);
+     let name = file.strip_suffix(".kgr").unwrap_or(file);
+     let report = report.map_or_else(|| alloc::format!("{}/{}/note_{}.json", dir, DIR, name), String::from);
++    // An empty report is only the left-over of the place test below, cut before its `remove`: not a run.
++    if cyber_user::stat(&report) == 0 {
++        cyber_user::remove(&report);
++        println!("kronos: EC-1: {} era gol (proba locului, taiata): sters", report);
++    }
+     if cyber_user::stat(&report) >= 0 {
+         return Err((2, alloc::format!("{} exista deja: EC-1 nu se ruleaza a doua oara pe acelasi fisier", report)));
+     }
+@@ -320,17 +325,25 @@ fn notes(m: &mut Model, tok: &Tokenizer, path: &str, sum: &str, dir: &str, repor
+     let twenty = note_ec1::cale_douazeci(name, false);
+     let twenty_path = alloc::format!("{}/{}", dir, twenty);
+     let chosen = note_ec1::alege_20(&results[0], &results[2]).ok_or((1, String::from("sub 20 de raspunsuri la N2 + N4")))?;
+-    if cyber_user::stat(&twenty_path) < 0 {
+-        write_new(&twenty_path, note_ec1::tabel_20(name, &chosen).as_bytes())?;
+-        println!("kronos: EC-1: cele 20 de raspunsuri: {}", twenty_path);
+-    } else {
+-        println!("kronos: EC-1: {} exista deja: nu scriu peste el", twenty_path);
+-    }
++    // The checks first: a run that fails them leaves no file of the 20 behind for the next run's report to name.
+     check_sums(dir, &listed)?;
+     let after = hex(&read_prefix_sha(path, 0).map_err(unread)?.1);
+     if after != sum {
+         return Err((3, alloc::format!("{}: suma modelului s-a schimbat in timpul notarii", path)));
+     }
++    let table = note_ec1::tabel_20(name, &chosen);
++    let twenty = if cyber_user::stat(&twenty_path) < 0 {
++        write_new(&twenty_path, table.as_bytes())?;
++        println!("kronos: EC-1: cele 20 de raspunsuri: {}", twenty_path);
++        twenty
++    } else if read_all(&twenty_path).map_err(unread)? == table.as_bytes() {
++        println!("kronos: EC-1: {} exista deja: nu scriu peste el (aceleasi 20 de raspunsuri)", twenty_path);
++        twenty
++    } else {
++        // Another run's 20: kept, and this report does not claim them (its own answers are all in the report).
++        println!("kronos: EC-1: {} exista deja: nu scriu peste el; are ALTE raspunsuri decat rularea aceasta, raportul nu il numeste", twenty_path);
++        String::new()
++    };
+     took.total = seconds(start);
+     let head = Antet {
+         model: name.into(),
