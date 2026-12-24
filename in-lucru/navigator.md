@@ -1,1 +1,1 @@
-liber · terminat 2026-12-24 16:05 · următorul pas: N3b, B6 — @property din foaie, @container cu sibling-index(), valorile invalide la calcul; apoi if() și attr() din CSS Values 5
+ocupat · început 2026-12-24 16:23 · sarcina: N3b, B6 — @property din foaie, @container, valorile invalide la calcul (CSS) · estimat gata: 19:00
