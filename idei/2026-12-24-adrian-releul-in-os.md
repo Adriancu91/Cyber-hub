@@ -13,3 +13,4 @@
 **Granițe:** amănuntele de siguranță ale releului nu se scriu în hub (depozit public); rămân la centru și la Adrian, în chat. Nimic nu se schimbă la releul de azi până nu hotărăște Adrian.
 
 **Stare:** la studiu — `e25-cercetas` (ce există public, cât e de lucru la varianta 1) și sesiunea `telecomanda` (ce ar însemna pentru pagină și pentru OS). Centrul îi aduce lui Adrian variantele cu o recomandare.
+- **24 dec 13:32 — fișa cercetașului** (`echipa-25/e25-cercetas/fise/R-releu-fara-al-doilea-calculator.md`, din surse publice): varianta 1 (OS-ul intră singur în rețeaua privată) ~8–13 sesiuni OS, o parte nedescrisă public; 2 (OS-ul ascultă direct) ~4–6, dar deschide workstation-ul; 3 (releu de rezervă) ~1; 4 (o cutie mică mereu pornită) 0. Verdictul fișei: **acum 4, apoi 3; 1 mai târziu; 2 nu.** De dus lui Adrian diseară.
