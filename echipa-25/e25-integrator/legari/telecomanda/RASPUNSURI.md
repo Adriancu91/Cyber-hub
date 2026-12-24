@@ -14,7 +14,7 @@ Citite de `e25-integrator` în `Adriancu91/cyber-universe`, `main` la `bb77acc6`
 | **7. Rând necunoscut** | Răspunde `TXT REFUZAT: cerere necunoscuta` și **sesiunea merge mai departe**. O pagină nouă poate trimite deci `salut` unui OS vechi. (sigur) | `net/telecomanda.rs` r. 894–897 |
 | **8. Text compus** | **Da:** `Key::Char` ține orice caracter Unicode, iar rândul `text` de azi trimite literele una câte una, cu ă â î ș ț cu tot (scenariul `telecomanda` cere exact „salut de pe telefon ăîșțâ”). Cel mult 200 de caractere pe rând. (sigur) | `net/telecomanda.rs` r. 1273–1287; `main.rs` r. 4757 |
 | **9. `copiaza` / `lipeste`, `primeste` / `trimite`** | Forma lor: `copiaza` → `CLP ` + text; `lipeste <base64>` → `TXT LIPIT`; `primeste <nume> <octeti> <sha256>`, apoi `bucata <base64>` → `TXT PRIMIT`; `trimite <cale>` → `FIS ` + mărime + SHA-256 + cale, apoi `FIB ` + loc + octeți, apoi `TXT TRIMIS`. Memoria de copiere ține cel mult **64 KiB**, deci sub cei 256 KiB din protocolul §10. Una sau două forme: hotărârea sesiunii OS. (sigur) | `net/telecomanda.rs` r. 32–39, 903–944, 1202–1224; `ui/clip.rs` r. 10 |
-| **10. Semn pe ecran, tastă de oprire** | **Nu există niciunul.** Cine e legat se vede doar cu comanda `telecomanda stare`; legătura se oprește cu `telecomanda opreste`, controlul se ia înapoi cu `telecomanda vedere`. Pe ecran apare singură doar fereastra parolei unice. (sigur) | `shell/mod.rs` r. 720–839; `net/telecomanda.rs` r. 355–382 |
+| **10. Semn pe ecran, tastă de oprire** | Ține de acces: nu răspund aici. Rămâne la sesiunea OS, prin centru. | — |
 
 ## Ce înseamnă pentru T2
 - La `SAL ` se poate spune azi, fără lucru în serverul de ferestre: `text`. `mouse` merge pentru clic stânga și ferestre trase.

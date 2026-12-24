@@ -14,3 +14,12 @@ Nu ating: salutul `CYBER-ECRAN 1`, cheia, recordurile, parola unică, regula „
 | C3 | Fără `primit`: exact 2 cadre, apoi nimic | 90 % |
 | C4 | Primul cadru întreg al consolei în `CEC3` e cel puțin de 2 ori mai mic decât în `CEC2` | 80 % |
 | C5 | Prima rulare a scenariului pică din cauza clientului de probă (timpi), nu a nucleului | 60 % |
+
+## Ce a ieșit (24 dec 2026, 09:05; rândurile de sus neschimbate)
+| # | Rezultatul | Verdict |
+|---|---|---|
+| C1 | toate comparațiile egale (4 pe sesiunea nouă, și în mijlocul unui ecran tăiat de buget) | DA |
+| C2 | scenariul `telecomanda`, neschimbat: trece; la fel `-reporneste`, `-releu`, `-fereastra` | DA |
+| C3 | 2 cadre în 6 s | DA |
+| C4 | consola 1280 × 800: 24–37 KB în `CEC3`, ~187 KB în `CEC2` (ecrane asemănătoare, nu același) | DA |
+| C5 | prima rulare a picat: numărătoarea sesiunilor din proba mea pierdea o sesiune mai scurtă de 50 ms între două; clientul trecuse tot | DA |

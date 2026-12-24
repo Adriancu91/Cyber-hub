@@ -1,0 +1,2126 @@
+diff --git a/kernel/Cargo.lock b/kernel/Cargo.lock
+index 5bddbaaa..75d3a62c 100644
+--- a/kernel/Cargo.lock
++++ b/kernel/Cargo.lock
+@@ -34,6 +34,7 @@ dependencies = [
+  "cyber_json",
+  "cyber_punte",
+  "cyber_rtl8168",
++ "cyber_telecomanda",
+  "cyber_tls",
+  "gpu-compute",
+  "gpu-core",
+@@ -55,6 +56,10 @@ dependencies = [
+ name = "cyber_rtl8168"
+ version = "0.1.0"
+ 
++[[package]]
++name = "cyber_telecomanda"
++version = "0.1.0"
++
+ [[package]]
+ name = "cyber_tls"
+ version = "0.1.0"
+diff --git a/kernel/Cargo.toml b/kernel/Cargo.toml
+index f1474e72..b7fd0d9d 100644
+--- a/kernel/Cargo.toml
++++ b/kernel/Cargo.toml
+@@ -13,6 +13,8 @@ cyber_crypto = { path = "../crypto" }
+ cyber_json = { path = "../json" }
+ # P6-399 (C-189): the remote screen's tiles (only the changed 64x64 tiles travel).
+ cyber_ecran = { path = "../ecran" }
++# The remote screen's new frames (CEC3), chosen by the page after the greeting; cyber_ecran (CEC2) stays for the old pages.
++cyber_telecomanda = { path = "../telecomanda/codec" }
+ # P6-560 (C-202): the Claude bridge: its tools, their guards, the protocol and the form of the link.
+ cyber_punte = { path = "../punte" }
+ # P6-455 (PLAN-OS 2.3 a): our own TLS 1.3 client in the kernel, the pipe of the remote screen's link to the relay.
+@@ -94,6 +96,8 @@ test-telecomanda = ["qemu-test"]
+ test-telecomanda-fereastra = ["qemu-test"]
+ # P6-496 (PLAN-OS 2.6): `stare` and `reporneste` against tools/telecomanda-reporneste-test.py; the machine must restart.
+ test-telecomanda-reporneste = ["qemu-test"]
++# C-211 (T1): the new frames (CEC3) and an old page next to them, against tools/telecomanda-cec3-test.py.
++test-telecomanda-cec3 = ["qemu-test"]
+ # P6-491 (PLAN-OS 2.3 c): the remote screen through a relay: tools/telecomanda-releu-test.py plays the relay and the phone.
+ test-telecomanda-releu = ["qemu-test"]
+ # P6-560 (C-202 step b): the Claude bridge: tools/punte-test.py plays the relay and claude.ai.
+diff --git a/kernel/src/main.rs b/kernel/src/main.rs
+index 366965d7..933d5b56 100644
+--- a/kernel/src/main.rs
++++ b/kernel/src/main.rs
+@@ -411,6 +411,8 @@ fn run_tests() -> ! {
+     test_remote();
+     #[cfg(feature = "test-telecomanda")]
+     test_telecomanda();
++    #[cfg(feature = "test-telecomanda-cec3")]
++    test_telecomanda_cec3();
+     #[cfg(feature = "test-telecomanda-reporneste")]
+     {
+         assert!(net::wait_ready(5000), "test: DHCP nu a dat nicio adresa");
+@@ -4788,6 +4790,30 @@ fn test_telecomanda() {
+     info!("test: telecomanda: gata; {}", t::status());
+ }
+ 
++/// The remote screen's new frames (C-211, T1). tools/telecomanda-cec3-test.py is the page: three sessions, one after another.
++/// Here only the screen changes all the time (a line of text every 0.7 s; at the bottom the text also scrolls).
++#[cfg(feature = "test-telecomanda-cec3")]
++fn test_telecomanda_cec3() {
++    use net::telecomanda as t;
++    assert!(net::wait_ready(5000), "test: DHCP nu a dat nicio adresa");
++    t::start(t::PORT_DEFAULT).expect("test: telecomanda nu a pornit");
++    let deadline = arch::x86_64::apic::ticks() + 300 * arch::x86_64::apic::HZ;
++    let mut line = 0;
++    while t::watching() || !t::status().contains("sesiuni: 3;") {
++        assert!(arch::x86_64::apic::ticks() < deadline, "test: clientul nu a terminat ({})", t::status());
++        gfx::console::_print(format_args!("CEC3: rand {} pe ecran, abcdefghijklmnopqrstuvwxyz\n", line));
++        line += 1;
++        sched::sleep_ms(700);
++    }
++    assert!(!t::controlling(), "test: controlul a ramas pornit dupa sesiune");
++    assert!(t::stop(), "test: serviciul trebuia sa mearga");
++    while t::running() {
++        assert!(arch::x86_64::apic::ticks() < deadline, "test: serviciul nu s-a oprit");
++        sched::sleep_ms(50);
++    }
++    info!("test: telecomanda-cec3: 3 sesiuni, {} randuri scrise pe ecran OK", line);
++}
++
+ /// The remote screen through the relay (P6-491, PLAN-OS 2.3 c). tools/telecomanda-releu-test.py plays the relay (TLS 1.3
+ /// with the test certificate, reached as 10.0.2.2:18448) and the phone, in order: 409; a link cut; a wrong key; a whole
+ /// session, with a second viewer on the local port refused; a relay gone silent. The OS must call again by itself after
+diff --git a/kernel/src/net/mod.rs b/kernel/src/net/mod.rs
+index 3591320d..98a73502 100644
+--- a/kernel/src/net/mod.rs
++++ b/kernel/src/net/mod.rs
+@@ -13,6 +13,7 @@ pub mod remote;
+ pub mod remote_crypto;
+ pub mod sntp;
+ pub mod tcp;
++mod telecomanda_cadre;
+ pub mod telecomanda;
+ pub mod telecomanda_releu;
+ pub mod tls_link;
+diff --git a/kernel/src/net/telecomanda.rs b/kernel/src/net/telecomanda.rs
+index 454a7b57..9c11e611 100644
+--- a/kernel/src/net/telecomanda.rs
++++ b/kernel/src/net/telecomanda.rs
+@@ -42,10 +42,14 @@
+ //! `reporneste` -> `TXT REPORNESC`, the client's `gata` (or at most 5 s, P6-509), the disks flushed, the restart: only
+ //! with control on and the board free.
+ //!
++//! C-211: a page that knows the new frames (`CEC3`, a few times smaller) says `salut 1 cec3` after the greeting; its frames
++//! and its rows about them are in `telecomanda_cadre.rs`. Without it everything stays as described above.
++//!
+ //! P6-491 (PLAN-OS 2.3 c): the same session also runs over the link the OS opens to the relay (`telecomanda_releu.rs`).
+ //! The two ways share the key, the count of wrong keys with its pause, and the one session at a time.
+ 
+ use super::remote_crypto::{self, Channel, HELLO_LEN, Hello};
++use super::telecomanda_cadre::{self as cadre, View};
+ use super::{tcp, telecomanda_releu as releu};
+ use crate::sched::{self, Mutex};
+ use alloc::{format, string::String, vec::Vec};
+@@ -601,7 +605,9 @@ fn session(pipe: &mut dyn Pipe, ch: &mut Channel, mut inbox: Vec<u8>) -> (u32, u
+     let mut tracker: Option<Tracker> = None;
+     let mut size = (0usize, 0usize);
+     let started = now_ms();
+-    let mut next = 0u64;
++    // The new frames, once the page asked for them; until then it has a moment to ask before the first old frame.
++    let mut view: Option<View> = None;
++    let mut next = started + cadre::GREET_MS;
+     let mut line = Vec::new();
+     let mut control = Control::default();
+     let mut hidden = false;
+@@ -631,21 +637,22 @@ fn session(pipe: &mut dyn Pipe, ch: &mut Channel, mut inbox: Vec<u8>) -> (u32, u
+         }
+         // What the client asked for.
+         let mut check = false;
+-        let mut answers: Vec<String> = Vec::new();
++        let mut answers: Vec<Vec<u8>> = Vec::new();
+         loop {
+             match ch.open(&mut inbox) {
+                 Ok(Some(p)) => {
+                     for b in p {
+                         if b == b'\n' {
+                             match core::str::from_utf8(&line).map(|l| l.trim_end_matches('\r')) {
++                                Ok(l) if View::row(&mut view, l, now_ms(), &mut answers) => {}
+                                 Ok("verifica") => check = true,
+                                 Ok("gata") => return (frames, sent, "clientul a spus gata"),
+                                 Ok(l) => {
+                                     if let Some(a) = control.line(l) {
+-                                        answers.push(a);
++                                        answers.push(a.into_bytes());
+                                     }
+                                 }
+-                                Err(_) => answers.push(String::from("TXT REFUZAT: randul nu e UTF-8")),
++                                Err(_) => answers.push(Vec::from(&b"TXT REFUZAT: randul nu e UTF-8"[..])),
+                             }
+                             line.clear();
+                         } else if line.len() < LINE_MAX {
+@@ -661,7 +668,7 @@ fn session(pipe: &mut dyn Pipe, ch: &mut Channel, mut inbox: Vec<u8>) -> (u32, u
+             }
+         }
+         for a in answers {
+-            match send_msg(pipe, ch, a.as_bytes()) {
++            match send_msg(pipe, ch, &a) {
+                 Some(n) => sent += n,
+                 None => return (frames, sent, "clientul nu mai primeste"),
+             }
+@@ -720,8 +727,41 @@ fn session(pipe: &mut dyn Pipe, ch: &mut Channel, mut inbox: Vec<u8>) -> (u32, u
+                 None => return (frames, sent, "clientul nu mai primeste"),
+             }
+         }
+-        if !hidden && (check || now_ms() >= next) {
+-            next = now_ms() + if crate::gfx::framebuffer::paced() { FRAME_MS_PACED } else { FRAME_MS };
++        let floor = if crate::gfx::framebuffer::paced() { FRAME_MS_PACED } else { FRAME_MS };
++        if let Some(v) = view.as_mut() {
++            if v.silent(now_ms()) {
++                return (frames, sent, "30 s fara niciun rand de la client");
++            }
++            if let Some(m) = v.mode(hidden, CONTROL.load(Ordering::Acquire)) {
++                match send_msg(pipe, ch, m.as_bytes()) {
++                    Some(n) => sent += n,
++                    None => return (frames, sent, "clientul nu mai primeste"),
++                }
++                next = now_ms();
++            }
++            if !hidden && v.free() && now_ms() >= next {
++                next = now_ms() + v.period(floor);
++                let Some((w, h, px)) = crate::gfx::console::capture_rgb() else {
++                    return (frames, sent, "ecranul a disparut");
++                };
++                match v.frame(&px, w, h) {
++                    Ok(Some(body)) => {
++                        let bytes = body.len();
++                        match send_msg(pipe, ch, body) {
++                            Some(n) => sent += n,
++                            None => return (frames, sent, "clientul nu mai primeste"),
++                        }
++                        frames += 1;
++                        if frames == 1 {
++                            crate::info!("telecomanda: primul cadru CEC3: ecranul {}x{}, {} octeti", w, h, bytes);
++                        }
++                    }
++                    Ok(None) => {}
++                    Err(why) => return (frames, sent, why),
++                }
++            }
++        } else if !hidden && (check || now_ms() >= next) {
++            next = now_ms() + floor;
+             let Some((w, h, px)) = crate::gfx::console::capture_rgb() else {
+                 return (frames, sent, "ecranul a disparut");
+             };
+@@ -1004,7 +1044,7 @@ impl Control {
+             self.window = code_window(&code);
+             self.shown_s = CODE_MS / 1000;
+         }
+-        #[cfg(any(feature = "test-telecomanda", feature = "test-telecomanda-reporneste"))]
++        #[cfg(any(feature = "test-telecomanda", feature = "test-telecomanda-reporneste", feature = "test-telecomanda-cec3"))]
+         crate::info!("test: telecomanda: parola de test {}", text);
+         crate::info!("telecomanda: control cerut: parola unica afisata pe ecran (nu si in jurnal)");
+         format!("TXT CONTROL: parola unica e pe ecranul OS-ului (valabila {} s): trimite `parola <cod>`", CODE_MS / 1000)
+diff --git a/kernel/src/net/telecomanda_cadre.rs b/kernel/src/net/telecomanda_cadre.rs
+new file mode 100644
+index 00000000..6c047c2e
+--- /dev/null
++++ b/kernel/src/net/telecomanda_cadre.rs
+@@ -0,0 +1,143 @@
++//! The remote screen's new frames (`CEC3`, hub `telecomanda/PROTOCOL.md` §2, §3, §5-§7; the encoder: `telecomanda/codec`),
++//! next to the old ones (`cyber_ecran`, `CEC2`), which stay for the old pages.
++//!
++//! A page that knows them says so after the greeting: `salut 1 cec3` (or `salut 1 cec3 doar-vedere`: no control in this
++//! session, whatever it asks later). From then on [`View`] answers the rows of the new frames and holds the brake: at most
++//! [`AHEAD`] frames the page has not confirmed, at most as many a second and as many bytes each as the page asked, never
++//! more often than the OS's own limit. This file only decides about frames: the key, the records, the one-time password
++//! and who has control stay in `telecomanda.rs`; control is only read here (to tell the page), never given.
++
++use alloc::{format, string::String, vec::Vec};
++use cyber_telecomanda::Encoder;
++
++/// How long a new session waits for `salut` before the first old frame (a whole screen the new page could not use).
++pub const GREET_MS: u64 = 1_000;
++/// Frames on their way that the page has not confirmed; at this many no new one is made, so nothing old waits in a queue.
++const AHEAD: u32 = 2;
++/// Until the page says otherwise (`ritm`).
++const PER_SECOND: u64 = 15;
++const BYTES: usize = 65_536;
++/// A page that is there sends `viu` every 10 s.
++const SILENT_MS: u64 = 30_000;
++
++/// The new frames of one session.
++pub struct View {
++    enc: Option<Encoder>,
++    size: (usize, usize),
++    /// `doar-vedere`: control is refused for the whole session.
++    look_only: bool,
++    /// The last frame sent and the last one the page confirmed.
++    sent: u32,
++    seen: u32,
++    period_ms: u64,
++    budget: usize,
++    heard: u64,
++    /// The last `MOD ` told.
++    mode: &'static str,
++    out: Vec<u8>,
++}
++
++impl View {
++    /// A row of the page, before the others look at it. `true` = it was for the new frames (its answers are in `answers`).
++    /// Before `salut` every row goes on as it always did.
++    pub fn row(view: &mut Option<View>, row: &str, now: u64, answers: &mut Vec<Vec<u8>>) -> bool {
++        if let Some(v) = view {
++            v.heard = now;
++        }
++        let words: Vec<&str> = row.split_whitespace().collect();
++        let look_only = match words[..] {
++            ["salut", "1", "cec3"] => Some(false),
++            ["salut", "1", "cec3", "doar-vedere"] => Some(true),
++            _ => None,
++        };
++        if let Some(look_only) = look_only {
++            // A second `salut` starts the frames again, but never takes back `doar-vedere`.
++            let look_only = look_only || view.as_ref().is_some_and(|v| v.look_only);
++            *view = Some(View {
++                enc: None,
++                size: (0, 0),
++                look_only,
++                sent: 0,
++                seen: 0,
++                period_ms: 1000 / PER_SECOND,
++                budget: BYTES,
++                heard: now,
++                mode: "",
++                out: Vec::new(),
++            });
++            answers.push(Vec::from(&b"SAL 1 cec3"[..]));
++            return true;
++        }
++        let Some(v) = view else { return false };
++        match words[..] {
++            ["primit", n] => {
++                if let Ok(n) = n.parse::<u32>() {
++                    v.seen = v.seen.max(n.min(v.sent));
++                }
++            }
++            ["ritm", frames, bytes] => match (frames.parse::<u64>(), bytes.parse::<usize>()) {
++                (Ok(f), Ok(b)) if f > 0 => (v.period_ms, v.budget) = (1000 / f.min(1000), b),
++                _ => answers.push(Vec::from(&b"TXT REFUZAT: folosire: ritm <cadre pe secunda> <octeti pe cadru>"[..])),
++            },
++            ["cadru-intreg"] => {
++                if let Some(e) = v.enc.as_mut() {
++                    e.reset();
++                }
++            }
++            ["verifica"] => {
++                let (number, sum) = v.enc.as_ref().map_or((0, 0), Encoder::sent);
++                let mut body = Vec::from(&b"HSH "[..]);
++                body.extend_from_slice(&number.to_le_bytes());
++                body.extend_from_slice(&sum.to_le_bytes());
++                answers.push(body);
++            }
++            ["viu", n] => answers.push(format!("VIU {}", n).into_bytes()),
++            ["control" | "parola", ..] if v.look_only => {
++                answers.push(Vec::from(&b"TXT CONTROL REFUZAT: sesiunea e doar pentru privit (`salut 1 cec3 doar-vedere`)"[..]));
++            }
++            _ => return false,
++        }
++        true
++    }
++
++    /// `MOD ...` when what the page may do changed (and once at the start).
++    pub fn mode(&mut self, hidden: bool, control: bool) -> Option<String> {
++        let now = if hidden { "MOD ascuns" } else if control { "MOD control" } else { "MOD vedere" };
++        (core::mem::replace(&mut self.mode, now) != now).then(|| String::from(now))
++    }
++
++    /// Nothing at all from the page for too long.
++    pub fn silent(&self, now: u64) -> bool {
++        now.saturating_sub(self.heard) > SILENT_MS
++    }
++
++    /// Whether another frame may leave now.
++    pub fn free(&self) -> bool {
++        self.sent.wrapping_sub(self.seen) < AHEAD
++    }
++
++    /// Time to the next look at the screen; `floor_ms` = the OS's own limit, always the stronger one.
++    pub fn period(&self, floor_ms: u64) -> u64 {
++        self.period_ms.max(floor_ms)
++    }
++
++    /// The message that brings the page from the frame before to `px` (`w` x `h`). `Ok(None)` = nothing changed.
++    pub fn frame(&mut self, px: &[u32], w: usize, h: usize) -> Result<Option<&[u8]>, &'static str> {
++        if self.enc.is_none() || self.size != (w, h) {
++            self.enc = Some(Encoder::new(w, h).map_err(|_| "ecran prea mare pentru CEC3")?);
++            self.size = (w, h);
++            (self.sent, self.seen) = (0, 0);
++        }
++        let Some(enc) = self.enc.as_mut() else { return Ok(None) };
++        self.out.clear();
++        // No moves told (the encoder finds scrolled text by itself) and no mouse rows yet, so their number stays 0.
++        match enc.frame(px, w, &[], 0, self.budget, &mut self.out) {
++            Ok(Some(_)) => {
++                self.sent = enc.number();
++                Ok(Some(&self.out))
++            }
++            Ok(None) => Ok(None),
++            Err(_) => Err("codorul CEC3 a refuzat ecranul"),
++        }
++    }
++}
+diff --git a/telecomanda/codec/.gitignore b/telecomanda/codec/.gitignore
+new file mode 100644
+index 00000000..2f7896d1
+--- /dev/null
++++ b/telecomanda/codec/.gitignore
+@@ -0,0 +1 @@
++target/
+diff --git a/telecomanda/codec/Cargo.lock b/telecomanda/codec/Cargo.lock
+new file mode 100644
+index 00000000..9669b3e9
+--- /dev/null
++++ b/telecomanda/codec/Cargo.lock
+@@ -0,0 +1,7 @@
++# This file is automatically @generated by Cargo.
++# It is not intended for manual editing.
++version = 4
++
++[[package]]
++name = "cyber_telecomanda"
++version = "0.1.0"
+diff --git a/telecomanda/codec/Cargo.toml b/telecomanda/codec/Cargo.toml
+new file mode 100644
+index 00000000..f9bda8d1
+--- /dev/null
++++ b/telecomanda/codec/Cargo.toml
+@@ -0,0 +1,13 @@
++[package]
++name = "cyber_telecomanda"
++version = "0.1.0"
++edition = "2024"
++description = "The remote control's screen codec (CEC3): changed parts of the screen only, moved areas, small tiles. no_std + alloc, no dependencies."
++
++[dependencies]
++
++[profile.release]
++opt-level = 3
++
++[profile.test]
++opt-level = 2
+diff --git a/telecomanda/codec/README.md b/telecomanda/codec/README.md
+new file mode 100644
+index 00000000..d15dbecb
+--- /dev/null
++++ b/telecomanda/codec/README.md
+@@ -0,0 +1,56 @@
++# codec — codorul și decodorul `CEC3` (T0-c)
++
++**Ce face:** `Encoder` ține minte ce ecran are pagina și scrie doar ce s-a schimbat; `Screen` reface ecranul. Forma octeților: `../PROTOCOL.md` §3.
++**Nou de la T4:** `look_at(x, y)` = la cadrul următor, bucățile de lângă locul acela pleacă primele; contează doar când bugetul taie cadrul. Octeții de mai jos ies la fel ca înainte.
++**De ce depinde:** de nimic. `no_std + alloc`, fără `unsafe`.
++**Cum se folosește în OS:** un `Encoder::new(lățime, înălțime)` pe sesiune, apoi `frame(pixeli, pas, mutări, ultimul rând făcut, buget, &mut octeți)` la fiecare cadru. `Ok(None)` = nimic de trimis. Mutările sunt doar indicii: una greșită costă octeți, nu strică imaginea.
++**Memoria:** o copie a ecranului (8,3 MB la 1920 × 1080).
++**Cum se verifică:** `cargo test --release` (9 probe); fără sistem: `cargo build --release --target x86_64-unknown-none`; cifrele: `cargo run --release --example masura`.
++
++## Rezultatele (24 dec 2026) — SIMULARE în cloud
++Un fir, procesor virtual de 2,1 GHz, ecrane făcute de program. **Nu** sunt cifre din OS sau de pe workstation. Octeții ies la fel la fiecare rulare; timpii sunt din 3 rulări.
++
++| Scena, 1920 × 1080 | octeți pe cadru `CEC3` | `CEC2` (azi) | de câte ori mai mic | codor, ms (median pe rulare) |
++|---|---|---|---|---|
++| primul cadru | 85 111 | 566 366 | 6,7 | 6,1–7,7 |
++| mouse | 101 | 3 177 | 31 | 0,7 |
++| o literă scrisă | 29 | 1 599 | 55 | 0,7 |
++| text derulat | 2 897 | 232 356 | 80 | 4,2–5,2 |
++| fereastră trasă, cu indiciu | 405 | 65 459 | 162 | 0,9–1,4 |
++| fereastră trasă, fără indiciu | 8 112 | 65 459 | 8,1 | 2,2–2,7 |
++| meniu deschis / închis | 3 327 | 22 678 | 6,8 | 1,3–1,7 |
++| poză nouă, 640 × 480 | 312 707 | 1 334 305 | 4,3 | 3,9–5,3 |
++| tot ecranul zgomot | 6 222 350 | 8 303 090 | 1,3 | 21,5–30,1 |
++
++| Scena, 1280 × 720 | octeți pe cadru `CEC3` | `CEC2` (azi) | codor, ms (prima rulare) |
++|---|---|---|---|
++| primul cadru | 36 955 | 252 410 | 2,2 |
++| mouse | 98 | 3 490 | 0,3 |
++| o literă scrisă | 49 | 3 397 | 0,3 |
++| text derulat | 1 838 | 114 984 | 1,5 |
++| fereastră trasă, cu / fără indiciu | 291 / 5 197 | 41 932 | 0,4 / 1,0 |
++| poză nouă, 640 × 480 | 303 141 | 1 321 202 | 4,7 |
++| tot ecranul zgomot | 2 765 540 | 3 690 500 | 7,8 |
++
++## Față de predicții (`../predictii/T0-c.md`, scrise înainte)
++| Nr. | Cifra | Verdict |
++|---|---|---|
++| P1 dus-întors la octet | 0 diferențe, în toate probele | DA |
++| P2 primul cadru | 83 KiB, de 6,7 ori mai mic | DA |
++| P3 mouse | 101 octeți | DA |
++| P4 o literă | 29 de octeți | DA |
++| P5 text derulat | **prima rulare: 33 001 de octeți, de 7,0 ori mai mic → NU**; după reparație: 2 897, de 80 de ori | NU, apoi DA |
++| P6 fereastră trasă | 405 cu indiciu, 8 112 fără | DA |
++| P7 timpul, cadru obișnuit (mouse, literă) | cel mult 1,24 ms în cele 3 rulări de după reparație | DA |
++| P8 timpul, cel mai rău | cel mult 30,9 ms | DA |
++
++**Ce a fost cu P5:** căutarea derulării compara rânduri de pixeli unul câte unul. La litere mărite de 2 ori fiecare rând e dublu, deci niciunul nu era „unic” și derularea nu era găsită. Acum compară blocuri de 12 rânduri; proba `scrolled_text_is_found` o păzește.
++
++**Judecata, după regula scrisă înainte:**
++- `CEC3` merge mai departe: P1 = DA, iar scenele obișnuite sunt toate de cel puțin 6,7 ori mai mici decât `CEC2` (cerut: 2).
++- **DEFLATE nu se adaugă.** Pragul era 32 KiB (32 768) pe cadru; cea mai grea scenă obișnuită are 8 112. La prima rulare derularea trecea pragul cu puțin (33 001), din cauza greșelii de mai sus.
++
++## Ce nu spun cifrele
++- Timpul nu include criptarea și luarea imaginii. Nu se compară cu cele 62 ms de pe workstation (altă mașină, altă sarcină); comparația dreaptă e aceeași probă (`--ecran-ab`) cu codorul nou.
++- Ecranele sunt inventate. Un ecran adevărat, cu litere netezite sau poze, poate cere mai mult.
++- Pozele rămân grele: 313 KB = ~1 s pe legătura de 320 KiB / s măsurată de Laborator (CALCUL). Bugetul pe cadru le trimite pe bucăți; altceva se hotărăște la T4.
+diff --git a/telecomanda/codec/examples/ecrane/mod.rs b/telecomanda/codec/examples/ecrane/mod.rs
+new file mode 100644
+index 00000000..cbf34d62
+--- /dev/null
++++ b/telecomanda/codec/examples/ecrane/mod.rs
+@@ -0,0 +1,193 @@
++//! Screens made by a program, for the tests and the measurement: a desktop with windows, text and a pointer. The letters
++//! are not a font: shapes of 5 x 7 points drawn from each letter's number, as dense as real ones.
++#![allow(dead_code)]
++
++use cyber_telecomanda::Move;
++
++pub struct Rng(pub u64);
++impl Rng {
++    pub fn next(&mut self) -> u64 {
++        self.0 ^= self.0 << 13;
++        self.0 ^= self.0 >> 7;
++        self.0 ^= self.0 << 17;
++        self.0
++    }
++    pub fn below(&mut self, n: usize) -> usize {
++        (self.next() % n as u64) as usize
++    }
++}
++
++pub struct Picture {
++    pub w: usize,
++    pub h: usize,
++    pub px: Vec<u32>,
++}
++
++impl Picture {
++    pub fn new(w: usize, h: usize, c: u32) -> Picture {
++        Picture { w, h, px: vec![c; w * h] }
++    }
++    pub fn fill(&mut self, x: usize, y: usize, w: usize, h: usize, c: u32) {
++        for r in y..(y + h).min(self.h) {
++            self.px[r * self.w + x.min(self.w)..r * self.w + (x + w).min(self.w)].fill(c);
++        }
++    }
++    pub fn text(&mut self, x: usize, y: usize, s: &str, c: u32, k: usize) {
++        for (i, ch) in s.chars().enumerate() {
++            if ch == ' ' {
++                continue;
++            }
++            let shape = (ch as u64 + 7).wrapping_mul(0x9E37_79B9_7F4A_7C15) ^ 0x5bd1_e995_1234_5678;
++            for p in 0..35 {
++                if shape >> p & 1 != 0 && shape >> (p + 13) & 3 != 0 {
++                    self.fill(x + i * 6 * k + p % 5 * k, y + p / 5 * k, k, k, c);
++                }
++            }
++        }
++    }
++    fn draw(&mut self, x: usize, y: usize, from: &Picture) {
++        for r in 0..from.h.min(self.h.saturating_sub(y)) {
++            let n = from.w.min(self.w.saturating_sub(x));
++            self.px[(y + r) * self.w + x..][..n].copy_from_slice(&from.px[r * from.w..][..n]);
++        }
++    }
++}
++
++pub struct Window {
++    pub x: usize,
++    pub y: usize,
++    pub pic: Picture,
++}
++
++pub struct Desktop {
++    pub w: usize,
++    pub h: usize,
++    pub windows: Vec<Window>,
++    pub pointer: (usize, usize),
++    pub rng: Rng,
++}
++
++const WORDS: [&str; 16] =
++    ["cargo", "build", "ecran", "placa", "pasul", "0x00ff", "gata", "test:", "OK", "nucleu", "memorie", "12.345", "retea", "fereastra", "->", "stare"];
++pub const LINE: usize = 22;
++
++pub fn words(rng: &mut Rng, letters: usize) -> String {
++    let mut s = String::new();
++    while s.len() < letters {
++        s.push_str(WORDS[rng.below(16)]);
++        s.push(' ');
++    }
++    s.truncate(letters);
++    s
++}
++
++fn window(w: usize, h: usize, bg: u32, title: &str) -> Picture {
++    let mut p = Picture::new(w, h, bg);
++    p.fill(0, 0, w, 22, 0x2070C0);
++    p.text(8, 7, title, 0xFFFFFF, 1);
++    p.fill(w - 19, 3, 16, 16, 0xC03838);
++    p
++}
++
++/// A photo-like picture: smooth colors with a little noise.
++pub fn photo(w: usize, h: usize, rng: &mut Rng) -> Picture {
++    let (a, b) = (rng.below(200) + 40, rng.below(200) + 40);
++    let mut p = Picture::new(w, h, 0);
++    for y in 0..h {
++        for x in 0..w {
++            let n = rng.below(7);
++            let v = |k: usize| ((x * a / w + y * b / h + k + n) % 256) as u32;
++            p.px[y * w + x] = v(0) << 16 | v(40) << 8 | v(90);
++        }
++    }
++    p
++}
++
++impl Desktop {
++    /// Windows 0 = terminal, 1 = editor, 2 = files.
++    pub fn new(w: usize, h: usize) -> Desktop {
++        let mut rng = Rng(0x1234_5678_9abc_def1);
++        let mut term = window(w / 2, h * 6 / 10, 0x101418, "Terminal");
++        for l in 0..(term.h - 30) / LINE {
++            let n = 20 + rng.below(term.w / 12 - 24);
++            term.text(8, 28 + l * LINE, &words(&mut rng, n), 0xC8D0D8, 2);
++        }
++        let mut edit = window(w * 4 / 10, h / 2, 0xF0F0F0, "Editor");
++        for l in 0..(edit.h - 60) / 12 {
++            let n = 10 + rng.below(edit.w / 6 - 14);
++            edit.text(8, 28 + l * 12, &words(&mut rng, n), 0x202020, 1);
++        }
++        let mut files = window(w * 3 / 10, h * 4 / 10, 0xF0F0F0, "Fisiere");
++        for l in 0..(files.h - 30) / 24 {
++            files.fill(8, 28 + l * 24, 18, 18, 0x404040 + rng.below(0xA0A0A0) as u32);
++            files.text(34, 34 + l * 24, &words(&mut rng, 24), 0x202020, 1);
++        }
++        let windows = vec![
++            Window { x: w / 30, y: h / 20, pic: term },
++            Window { x: w * 55 / 100, y: h / 12, pic: edit },
++            Window { x: w * 6 / 10, y: h * 55 / 100, pic: files },
++        ];
++        Desktop { w, h, windows, pointer: (w / 2, h / 2), rng }
++    }
++
++    /// The terminal goes up `lines` lines, new text comes at the bottom.
++    pub fn scroll(&mut self, lines: usize) {
++        for _ in 0..lines {
++            let t = &mut self.windows[0].pic;
++            let (w, h) = (t.w, t.h);
++            let rows = (h - 30) / LINE;
++            t.px.copy_within((28 + LINE) * w..(28 + rows * LINE) * w, 28 * w);
++            t.fill(0, 28 + (rows - 1) * LINE, w, LINE, 0x101418);
++            let n = 20 + self.rng.below(w / 12 - 24);
++            let s = words(&mut self.rng, n);
++            self.windows[0].pic.text(8, 28 + (rows - 1) * LINE, &s, 0xC8D0D8, 2);
++        }
++    }
++
++    /// Drags window `i`; the hint the window server would give.
++    pub fn drag(&mut self, i: usize, dx: isize, dy: isize) -> Move {
++        let win = &mut self.windows[i];
++        let (sx, sy) = (win.x, win.y);
++        win.x = (sx as isize + dx).clamp(0, (self.w - win.pic.w) as isize) as usize;
++        win.y = (sy as isize + dy).clamp(0, (self.h - win.pic.h) as isize) as usize;
++        self.pointer = (win.x + 60, win.y + 10);
++        Move { sx: sx as u16, sy: sy as u16, dx: win.x as u16, dy: win.y as u16, w: win.pic.w as u16, h: win.pic.h as u16 }
++    }
++
++    pub fn show(&self) -> Vec<u32> {
++        let mut s = Picture::new(self.w, self.h, 0x182838);
++        s.fill(0, self.h - 32, self.w, 32, 0x202830);
++        s.text(12, self.h - 22, "Meniu   Terminal   Editor   Fisiere", 0xE0E8F0, 1);
++        for win in &self.windows {
++            s.draw(win.x, win.y, &win.pic);
++        }
++        for r in 0..16 {
++            for c in 0..=r.min(10) {
++                let (x, y) = (self.pointer.0 + c, self.pointer.1 + r);
++                if x < self.w && y < self.h {
++                    s.px[y * self.w + x] = if c == 0 || c == r.min(10) { 0 } else { 0xFFFFFF };
++                }
++            }
++        }
++        s.px
++    }
++}
++
++/// How many bytes today's `CEC2` frame has for the change from `old` to `new` (`None` = the first frame): 20, then for each
++/// changed 64 x 64 tile 17 + the smaller of 4 bytes a pixel and 4 + 6 bytes a run of one color.
++pub fn cec2_bytes(old: Option<&[u32]>, new: &[u32], w: usize, h: usize) -> usize {
++    let mut n = 20;
++    for ty in (0..h).step_by(64) {
++        for tx in (0..w).step_by(64) {
++            let (tw, th) = (64.min(w - tx), 64.min(h - ty));
++            let row = |p: &'_ [u32], y: usize| p[y * w + tx..y * w + tx + tw].to_vec();
++            if old.is_some_and(|o| (ty..ty + th).all(|y| row(o, y) == row(new, y))) {
++                continue;
++            }
++            let all: Vec<u32> = (ty..ty + th).flat_map(|y| row(new, y)).collect();
++            let runs = 1 + all.windows(2).filter(|p| p[0] != p[1]).count();
++            n += 17 + (4 * all.len()).min(4 + 6 * runs);
++        }
++    }
++    n
++}
+diff --git a/telecomanda/codec/examples/masura.rs b/telecomanda/codec/examples/masura.rs
+new file mode 100644
+index 00000000..4475f852
+--- /dev/null
++++ b/telecomanda/codec/examples/masura.rs
+@@ -0,0 +1,131 @@
++//! The measurement of step T0-c: bytes and milliseconds a frame, `CEC3` beside today's `CEC2` (bytes only).
++//! `cargo run --release --example masura`
++
++mod ecrane;
++
++use cyber_telecomanda::{Encoder, Move, Screen};
++use ecrane::{Desktop, cec2_bytes, photo};
++use std::time::Instant;
++
++/// Bytes of `CEC3`, bytes of `CEC2`, encoder ms, decoder ms.
++type Row = (usize, usize, f64, f64);
++
++struct Scene {
++    enc: Encoder,
++    out: Screen,
++    old: Vec<u32>,
++    rows: Vec<Row>,
++}
++
++impl Scene {
++    fn new(d: &Desktop) -> Scene {
++        let mut s = Scene { enc: Encoder::new(d.w, d.h).unwrap(), out: Screen::new(), old: vec![], rows: vec![] };
++        s.step(d.w, d.h, d.show(), &[]);
++        s
++    }
++    fn step(&mut self, w: usize, h: usize, px: Vec<u32>, hints: &[Move]) {
++        let mut buf = Vec::new();
++        let t = Instant::now();
++        let sent = self.enc.frame(&px, w, hints, 0, 0, &mut buf).unwrap();
++        let enc = t.elapsed().as_secs_f64() * 1e3;
++        let t = Instant::now();
++        if sent.is_some() {
++            self.out.apply(&buf).unwrap();
++        }
++        let dec = t.elapsed().as_secs_f64() * 1e3;
++        assert!(self.out.pixels == px, "DIFERA");
++        let old = (!self.old.is_empty()).then_some(&self.old[..]);
++        self.rows.push((buf.len(), cec2_bytes(old, &px, w, h), enc, dec));
++        self.old = px;
++    }
++    /// Without the first frame, unless `first`.
++    fn print(self, name: &str, first: bool) {
++        let rows = if first { &self.rows[..1] } else { &self.rows[1..] };
++        let n = rows.len();
++        let mean = |f: &dyn Fn(&Row) -> f64| rows.iter().map(f).sum::<f64>() / n as f64;
++        let mut enc: Vec<f64> = rows.iter().map(|r| r.2).collect();
++        enc.sort_by(f64::total_cmp);
++        let (a, b) = (mean(&|r| r.0 as f64), mean(&|r| r.1 as f64));
++        println!(
++            "| {name} | {n} | {a:.0} | {} | {b:.0} | {:.1} | {:.2} | {:.2} | {:.2} |",
++            rows.iter().map(|r| r.0).max().unwrap(), b / a, enc[n / 2], enc[n - 1], mean(&|r| r.3)
++        );
++    }
++}
++
++fn main() {
++    for (w, h) in [(1280, 720), (1920, 1080)] {
++        println!("\n### {w} x {h}\n");
++        println!("| Scena | cadre | octeti CEC3 (media) | cel mai mare | octeti CEC2 (media) | de cate ori mai mic | codor ms (median) | codor ms (max) | decodor ms (media) |");
++        println!("|---|---|---|---|---|---|---|---|---|");
++        for _ in 0..3 { drop(Scene::new(&Desktop::new(w, h))); } // warm
++        Scene::new(&Desktop::new(w, h)).print("primul cadru", true);
++
++        let mut d = Desktop::new(w, h);
++        let mut s = Scene::new(&d);
++        for i in 0..120 {
++            d.pointer = (w / 10 + i * w / 160, h / 5 + i * h / 300 + d.rng.below(6));
++            s.step(w, h, d.show(), &[]);
++        }
++        s.print("mouse", false);
++
++        let mut d = Desktop::new(w, h);
++        let mut s = Scene::new(&d);
++        for i in 0..100 {
++            let (x, y) = (8 + i % 60 * 6, d.windows[1].pic.h - 40 + i / 60 * 12);
++            let c = char::from(b'a' + (i % 26) as u8).to_string();
++            d.windows[1].pic.text(x, y, &c, 0x202020, 1);
++            s.step(w, h, d.show(), &[]);
++        }
++        s.print("o litera scrisa", false);
++
++        let mut d = Desktop::new(w, h);
++        let mut s = Scene::new(&d);
++        for i in 0..60 {
++            d.scroll(1 + i % 3);
++            s.step(w, h, d.show(), &[]);
++        }
++        s.print("text derulat", false);
++
++        for hinted in [true, false] {
++            let mut d = Desktop::new(w, h);
++            let mut s = Scene::new(&d);
++            for i in 0..60 {
++                let m = d.drag(2, if i < 30 { -11 } else { 9 }, if i % 20 < 10 { -6 } else { 7 });
++                s.step(w, h, d.show(), if hinted { std::slice::from_ref(&m) } else { &[] });
++            }
++            s.print(if hinted { "fereastra trasa, cu indiciu" } else { "fereastra trasa, fara indiciu" }, false);
++        }
++
++        let mut d = Desktop::new(w, h);
++        let mut s = Scene::new(&d);
++        for i in 0..20 {
++            let mut px = d.show();
++            if i % 2 == 0 {
++                let mut m = ecrane::Picture::new(260, 340, 0x283038);
++                (0..14).for_each(|l| m.text(16, 12 + l * 23, &ecrane::words(&mut d.rng, 24), 0xE0E8F0, 1));
++                for r in 0..340 { px[(h - 372 + r) * w + 4..][..260].copy_from_slice(&m.px[r * 260..][..260]); }
++            }
++            s.step(w, h, px, &[]);
++        }
++        s.print("meniu deschis / inchis", false);
++
++        let mut d = Desktop::new(w, h);
++        let mut s = Scene::new(&d);
++        for _ in 0..10 {
++            let p = photo(640, 480, &mut d.rng);
++            let mut px = d.show();
++            for r in 0..480 { px[(r + 100) * w + 300..][..640].copy_from_slice(&p.px[r * 640..][..640]); }
++            s.step(w, h, px, &[]);
++        }
++        s.print("poza noua, 640 x 480", false);
++
++        let mut d = Desktop::new(w, h);
++        let mut s = Scene::new(&d);
++        for _ in 0..10 {
++            let px = (0..w * h).map(|_| d.rng.next() as u32 & 0xFF_FFFF).collect();
++            s.step(w, h, px, &[]);
++        }
++        s.print("tot ecranul zgomot (cel mai rau)", false);
++    }
++}
+diff --git a/telecomanda/codec/src/decode.rs b/telecomanda/codec/src/decode.rs
+new file mode 100644
+index 00000000..6072858e
+--- /dev/null
++++ b/telecomanda/codec/src/decode.rs
+@@ -0,0 +1,110 @@
++//! The other side: `CEC3` frames to a picture. The page does the same steps in JavaScript.
++
++use crate::tile::{self, Reader};
++use crate::{Error, KEY, MAGIC, MAX_MOVES, MAX_SIDE, MORE, Move, PART, TILE, apply_moves, screen_hash};
++use alloc::vec::Vec;
++
++/// What a frame said about itself.
++#[derive(Clone, Copy, Debug, PartialEq, Eq)]
++pub struct Info {
++    pub number: u32,
++    /// The number of the last mouse or key message that was done before the picture was taken (0 = none).
++    pub input: u32,
++    pub key: bool,
++    pub more: bool,
++    pub moves: usize,
++    pub tiles: usize,
++}
++
++/// A copy of the OS's screen.
++#[derive(Default)]
++pub struct Screen {
++    pub width: usize,
++    pub height: usize,
++    pub pixels: Vec<u32>,
++    number: u32,
++    ready: bool,
++}
++
++impl Screen {
++    pub fn new() -> Screen {
++        Screen::default()
++    }
++
++    pub fn hash(&self) -> u64 {
++        screen_hash(&self.pixels, self.width, self.height)
++    }
++
++    /// Paints one frame. After an error the copy is no longer good: only a whole frame ([`KEY`]) is taken next.
++    pub fn apply(&mut self, frame: &[u8]) -> Result<Info, Error> {
++        let done = self.paint(frame);
++        self.ready = done.is_ok();
++        done
++    }
++
++    fn paint(&mut self, frame: &[u8]) -> Result<Info, Error> {
++        let mut r = Reader { data: frame };
++        if r.take(4)? != MAGIC {
++            return Err(Error::Magic);
++        }
++        let (number, input) = (r.u32()?, r.u32()?);
++        let (w, h) = (r.u16()? as usize, r.u16()? as usize);
++        let (flags, moves, tiles) = (r.u8()?, r.u8()? as usize, r.u16()? as usize);
++        if w == 0 || h == 0 || w > MAX_SIDE || h > MAX_SIDE || flags & !(KEY | MORE) != 0 || moves > MAX_MOVES {
++            return Err(Error::Bounds);
++        }
++        let key = flags & KEY != 0;
++        if key {
++            if moves > 0 {
++                return Err(Error::Bounds);
++            }
++            (self.width, self.height) = (w, h);
++            self.pixels.clear();
++            self.pixels.resize(w * h, 0);
++        } else if !self.ready || (w, h) != (self.width, self.height) || number != self.number.wrapping_add(1) {
++            return Err(Error::Order);
++        }
++        self.number = number;
++
++        let mut list = Vec::with_capacity(moves);
++        for _ in 0..moves {
++            let (sx, sy, dx, dy) = (r.u16()?, r.u16()?, r.u16()?, r.u16()?);
++            let m = Move { sx, sy, dx, dy, w: r.u16()?, h: r.u16()? };
++            if !m.inside(w, h) {
++                return Err(Error::Bounds);
++            }
++            list.push(m);
++        }
++        apply_moves(&mut self.pixels, w, &list);
++
++        let (cols, rows) = (w.div_ceil(TILE), h.div_ceil(TILE));
++        let mut px = Vec::with_capacity(TILE * TILE);
++        for _ in 0..tiles {
++            let at = r.u16()? as usize;
++            if at >= cols * rows {
++                return Err(Error::Bounds);
++            }
++            let (tx, ty) = (at % cols * TILE, at / cols * TILE);
++            let (tw, th) = (TILE.min(w - tx), TILE.min(h - ty));
++            let kind = r.u8()?;
++            let (x, y, pw, ph) = if kind & PART != 0 {
++                let b = r.take(4)?;
++                (b[0] as usize, b[1] as usize, b[2] as usize + 1, b[3] as usize + 1)
++            } else {
++                (0, 0, tw, th)
++            };
++            if x + pw > tw || y + ph > th {
++                return Err(Error::Bounds);
++            }
++            tile::decode(kind & !PART, pw, ph, &mut r, &mut px)?;
++            for (i, row) in px.chunks(pw).enumerate() {
++                let to = (ty + y + i) * w + tx + x;
++                self.pixels[to..to + pw].copy_from_slice(row);
++            }
++        }
++        if !r.data.is_empty() {
++            return Err(Error::Length);
++        }
++        Ok(Info { number, input, key, more: flags & MORE != 0, moves, tiles })
++    }
++}
+diff --git a/telecomanda/codec/src/encode.rs b/telecomanda/codec/src/encode.rs
+new file mode 100644
+index 00000000..60d021b6
+--- /dev/null
++++ b/telecomanda/codec/src/encode.rs
+@@ -0,0 +1,247 @@
++//! The OS's side: pictures to `CEC3` frames.
++
++use crate::{Error, HEAD, KEY, MAGIC, MAX_MOVES, MAX_SIDE, MORE, Move, PART, TILE, apply_moves, screen_hash, tile};
++use alloc::{vec, vec::Vec};
++
++/// Scrolled text is looked for when at least this many tiles changed.
++const SCROLL_TILES: usize = 6;
++/// The fewest rows and columns worth a move.
++const SCROLL_ROWS: usize = 24;
++const SCROLL_COLS: usize = 96;
++/// Rows compared together when looking for the shift.
++const BLOCK: usize = 12;
++
++/// What one frame held.
++#[derive(Clone, Copy, Debug, Default, PartialEq, Eq)]
++pub struct Stats {
++    pub moves: usize,
++    pub tiles: usize,
++    pub bytes: usize,
++    /// The budget ended first: call again (with the same or a newer picture) for the rest.
++    pub more: bool,
++}
++
++/// Remembers the picture the other side has.
++pub struct Encoder {
++    w: usize,
++    h: usize,
++    sent: Vec<u32>,
++    number: u32,
++    key: bool,
++    /// The tile to start from (after a frame cut by its budget: where it stopped, so no part of the screen starves).
++    from: usize,
++    /// The place the user looks at now, for the next frame only.
++    look: Option<(usize, usize)>,
++    /// The budget ended inside that place: the next frame goes on with the rest of the screen.
++    held: bool,
++}
++
++/// A rectangle: x, y, one past the right, one past the bottom.
++type Area = (usize, usize, usize, usize);
++
++impl Encoder {
++    /// For a `w` x `h` screen. The first frame is a whole one.
++    pub fn new(w: usize, h: usize) -> Result<Encoder, Error> {
++        if w == 0 || h == 0 || w > MAX_SIDE || h > MAX_SIDE {
++            return Err(Error::Bounds);
++        }
++        Ok(Encoder { w, h, sent: vec![0; w * h], number: 0, key: true, from: 0, look: None, held: false })
++    }
++
++    /// The next frame is a whole one (a new viewer, or one that lost its copy).
++    pub fn reset(&mut self) {
++        self.key = true;
++    }
++
++    /// In the next frame the tiles around (x, y) go first: where the user has just clicked or writes. It matters only when
++    /// the budget cuts the frame. For one frame; and a film under the mouse gets at most every second one, so that it does
++    /// not hold back the rest of the screen.
++    pub fn look_at(&mut self, x: usize, y: usize) {
++        self.look = Some((x / TILE, y / TILE));
++    }
++
++    /// The number of the last frame.
++    pub fn number(&self) -> u32 {
++        self.number
++    }
++
++    /// The number of the last frame and the sum of the picture the other side has after it: the answer to `verifica`
++    /// (`HSH `), right also when the budget cut that frame.
++    pub fn sent(&self) -> (u32, u64) {
++        (self.number, screen_hash(&self.sent, self.w, self.h))
++    }
++
++    /// Puts the frame that turns the other side's picture into `px` (`stride` pixels a row) in `out` (cleared first).
++    /// `hints` = areas the window server knows it moved; `input` = the last mouse or key message done; `budget` = about
++    /// how many bytes the frame may have (0 = no limit). `Ok(None)` = nothing changed, nothing to send.
++    pub fn frame(&mut self, px: &[u32], stride: usize, hints: &[Move], input: u32, budget: usize, out: &mut Vec<u8>) -> Result<Option<Stats>, Error> {
++        out.clear();
++        let (w, h) = (self.w, self.h);
++        if stride < w || px.len() < stride * (h - 1) + w {
++            return Err(Error::Bounds);
++        }
++        let key = self.key;
++        let mut moves: Vec<Move> = Vec::new();
++        if key {
++            self.sent.fill(0);
++            self.from = 0;
++        } else {
++            moves.extend(hints.iter().filter(|m| m.inside(w, h)).take(MAX_MOVES));
++            apply_moves(&mut self.sent, w, &moves);
++        }
++        let mut changed = self.changed(px, stride);
++        if !key && moves.is_empty() && changed.len() >= SCROLL_TILES {
++            moves = self.scrolled(px, stride, &changed);
++            if !moves.is_empty() {
++                apply_moves(&mut self.sent, w, &moves);
++                changed = self.changed(px, stride);
++            }
++        }
++        if changed.is_empty() && moves.is_empty() && !key {
++            return Ok(None);
++        }
++        out.resize(HEAD, 0);
++        for m in &moves {
++            for v in [m.sx, m.sy, m.dx, m.dy, m.w, m.h] {
++                out.extend_from_slice(&v.to_le_bytes());
++            }
++        }
++
++        let cols = w.div_ceil(TILE);
++        let first = changed.partition_point(|&(at, _)| at < self.from);
++        changed.rotate_left(first);
++        // Around the place looked at: its tile, then the eight others.
++        let look = self.look.take().filter(|_| !self.held);
++        let far = |at: usize| look.map_or(2, |(x, y)| (at % cols).abs_diff(x).max((at / cols).abs_diff(y)).min(2));
++        changed.sort_by_key(|&(at, _)| far(at));
++        let mut tiles = 0;
++        let mut cut = None;
++        let mut part = Vec::with_capacity(TILE * TILE);
++        for &(at, (x0, y0, x1, y1)) in &changed {
++            if budget > 0 && tiles > 0 && out.len() >= budget {
++                cut = Some(at);
++                break;
++            }
++            let (tx, ty) = (at % cols * TILE, at / cols * TILE);
++            part.clear();
++            for y in y0..y1 {
++                let row = &px[y * stride + x0..y * stride + x1];
++                part.extend(row.iter().map(|p| p & 0xFF_FFFF));
++                self.sent[y * w + x0..y * w + x1].copy_from_slice(&part[part.len() - row.len()..]);
++            }
++            out.extend_from_slice(&(at as u16).to_le_bytes());
++            let whole = (x0, y0) == (tx, ty) && x1 == w.min(tx + TILE) && y1 == h.min(ty + TILE);
++            let kind_at = out.len();
++            out.push(0);
++            if !whole {
++                out.extend_from_slice(&[(x0 - tx) as u8, (y0 - ty) as u8, (x1 - x0 - 1) as u8, (y1 - y0 - 1) as u8]);
++            }
++            out[kind_at] = tile::encode(&part, x1 - x0, out) | if whole { 0 } else { PART };
++            tiles += 1;
++        }
++        self.held = cut.is_some_and(|at| far(at) < 2);
++        if !self.held {
++            self.from = cut.unwrap_or(0);
++        }
++        self.key = false;
++        self.number = self.number.wrapping_add(1);
++
++        let flags = if key { KEY } else { 0 } | if cut.is_some() { MORE } else { 0 };
++        out[..4].copy_from_slice(&MAGIC);
++        out[4..8].copy_from_slice(&self.number.to_le_bytes());
++        out[8..12].copy_from_slice(&input.to_le_bytes());
++        out[12..14].copy_from_slice(&(w as u16).to_le_bytes());
++        out[14..16].copy_from_slice(&(h as u16).to_le_bytes());
++        out[16] = flags;
++        out[17] = moves.len() as u8;
++        out[18..20].copy_from_slice(&(tiles as u16).to_le_bytes());
++        Ok(Some(Stats { moves: moves.len(), tiles, bytes: out.len(), more: cut.is_some() }))
++    }
++
++    /// The tiles that differ from what was sent, in order, each with the smallest rectangle that holds the differences.
++    fn changed(&self, px: &[u32], stride: usize) -> Vec<(usize, Area)> {
++        let w = self.w;
++        let cols = w.div_ceil(TILE);
++        let mut found = Vec::new();
++        let mut band: Vec<Option<Area>> = vec![None; cols];
++        for ty in (0..self.h).step_by(TILE) {
++            for y in ty..self.h.min(ty + TILE) {
++                let (new, old) = (&px[y * stride..y * stride + w], &self.sent[y * w..y * w + w]);
++                if new == old {
++                    continue;
++                }
++                for (tx, (n, o)) in new.chunks(TILE).zip(old.chunks(TILE)).enumerate() {
++                    if n == o {
++                        continue;
++                    }
++                    let differs = |(a, b): (&u32, &u32)| (a ^ b) & 0xFF_FFFF != 0;
++                    let Some(l) = n.iter().zip(o).position(differs) else { continue };
++                    let r = n.iter().zip(o).rposition(differs).unwrap_or(l) + 1;
++                    let (l, r) = (tx * TILE + l, tx * TILE + r);
++                    band[tx] = Some(match band[tx] {
++                        Some((x0, y0, x1, _)) => (x0.min(l), y0, x1.max(r), y + 1),
++                        None => (l, y, r, y + 1),
++                    });
++                }
++            }
++            for (tx, slot) in band.iter_mut().enumerate() {
++                if let Some(a) = slot.take() {
++                    found.push((ty / TILE * cols + tx, a));
++                }
++            }
++        }
++        found
++    }
++
++    /// Text scrolled up or down inside the changed area: the shift most rows agree on, then the runs of rows it explains.
++    fn scrolled(&self, px: &[u32], stride: usize, changed: &[(usize, Area)]) -> Vec<Move> {
++        let w = self.w;
++        let (x0, y0, x1, y1) = changed.iter().fold((usize::MAX, usize::MAX, 0, 0), |a, &(_, b)| {
++            (a.0.min(b.0), a.1.min(b.1), a.2.max(b.2), a.3.max(b.3))
++        });
++        if x1 - x0 < SCROLL_COLS || y1 - y0 < 2 * SCROLL_ROWS {
++            return Vec::new();
++        }
++        let sum = |row: &[u32]| row.iter().fold(0u64, |s, &p| (s ^ u64::from(p & 0xFF_FFFF)).wrapping_mul(0x9E37_79B9_7F4A_7C15).rotate_left(23));
++        let flat = |row: &[u32]| row.iter().all(|p| *p == row[0]);
++        let new = |y: usize| &px[y * stride + x0..y * stride + x1];
++        let old = |y: usize| &self.sent[y * w + x0..y * w + x1];
++        // A row alone says little (letters drawn twice as large make every row a double), so a vote is a block of rows.
++        let blocks = |row: &dyn Fn(usize) -> u64, flat: &dyn Fn(usize) -> bool| -> Vec<(u64, usize)> {
++            let sums: Vec<u64> = (y0..y1).map(row).collect();
++            let block = |i: usize| sums[i..i + BLOCK].iter().fold(0u64, |s, &r| (s.rotate_left(9) ^ r).wrapping_mul(0x9E37_79B9_7F4A_7C15));
++            (0..sums.len() + 1 - BLOCK).filter(|&i| !flat(y0 + i)).map(|i| (block(i), y0 + i)).collect()
++        };
++        let mut seen = blocks(&|y| sum(old(y)), &|y| flat(old(y)));
++        seen.sort_unstable();
++        // A block found in several places says nothing about the shift: only blocks met once vote.
++        let span = y1 - y0;
++        let mut votes = vec![0u32; 2 * span + 1];
++        for (s, y) in blocks(&|y| sum(new(y)), &|y| flat(new(y))) {
++            let i = seen.partition_point(|&(k, _)| k < s);
++            if seen.get(i).is_some_and(|&(k, _)| k == s) && seen.get(i + 1).is_none_or(|&(k, _)| k != s) {
++                votes[seen[i].1 + span - y] += 1;
++            }
++        }
++        votes[span] = 0; // rows that did not move
++        let Some((best, _)) = votes.iter().enumerate().max_by_key(|&(_, n)| *n).filter(|&(_, n)| *n >= 8) else { return Vec::new() };
++        let mut moves = Vec::new();
++        let mut run: Option<usize> = None;
++        for y in y0..=y1 {
++            let source = (y + best).checked_sub(span).filter(|s| (y0..y1).contains(s));
++            let same = y < y1 && source.is_some_and(|s| new(y) == old(s));
++            match (same, run) {
++                (true, None) => run = Some(y),
++                (false, Some(top)) => {
++                    if y - top >= SCROLL_ROWS && moves.len() < MAX_MOVES {
++                        let from = top + best - span;
++                        moves.push(Move { sx: x0 as u16, sy: from as u16, dx: x0 as u16, dy: top as u16, w: (x1 - x0) as u16, h: (y - top) as u16 });
++                    }
++                    run = None;
++                }
++                _ => {}
++            }
++        }
++        moves
++    }
++}
+diff --git a/telecomanda/codec/src/lib.rs b/telecomanda/codec/src/lib.rs
+new file mode 100644
+index 00000000..67ac08f5
+--- /dev/null
++++ b/telecomanda/codec/src/lib.rs
+@@ -0,0 +1,109 @@
++//! The remote control's screen codec, `CEC3` (step T0-c). The form of the bytes: `telecomanda/PROTOCOL.md`, section 3.
++//!
++//! [`Encoder`] keeps the picture the other side has. For a new picture it first looks for areas that only moved (a hint
++//! from the window server, or text scrolled up or down, found here), then sends, tile by tile (64 x 64), only the
++//! rectangle that still differs. So a wrong hint costs bytes, never a wrong picture. [`Screen`] is the other side.
++//!
++//! `no_std` + `alloc`, no dependencies, no `unsafe`. Pixels are `0x00RRGGBB`; the top byte is dropped.
++
++#![no_std]
++#![forbid(unsafe_code)]
++
++extern crate alloc;
++
++mod decode;
++mod encode;
++mod tile;
++
++pub use decode::{Info, Screen};
++pub use encode::{Encoder, Stats};
++
++/// First bytes of every frame.
++pub const MAGIC: [u8; 4] = *b"CEC3";
++/// Tile side, in pixels.
++pub const TILE: usize = 64;
++/// The longest screen side.
++pub const MAX_SIDE: usize = 8192;
++/// Bytes of the frame's head.
++pub const HEAD: usize = 20;
++/// The most moves in a frame.
++pub const MAX_MOVES: usize = 16;
++
++/// Flag: the frame does not lean on the one before (the other side starts from a black screen).
++pub const KEY: u8 = 1;
++/// Flag: the byte budget ended before the changes did; the rest comes in the next frames.
++pub const MORE: u8 = 2;
++
++/// The kinds of tile.
++pub const SOLID: u8 = 0;
++pub const PALETTE: u8 = 1;
++pub const TOKENS: u8 = 2;
++pub const RAW: u8 = 3;
++/// Added to the kind when the tile record covers only a rectangle of the tile.
++pub const PART: u8 = 0x80;
++
++/// An area that moved: the `w` x `h` pixels at (`sx`, `sy`) of the picture before are now at (`dx`, `dy`).
++#[derive(Clone, Copy, Debug, PartialEq, Eq)]
++pub struct Move {
++    pub sx: u16,
++    pub sy: u16,
++    pub dx: u16,
++    pub dy: u16,
++    pub w: u16,
++    pub h: u16,
++}
++
++impl Move {
++    fn inside(&self, w: usize, h: usize) -> bool {
++        let (mw, mh) = (self.w as usize, self.h as usize);
++        let fits = |x: u16, y: u16| x as usize + mw <= w && y as usize + mh <= h;
++        mw > 0 && mh > 0 && fits(self.sx, self.sy) && fits(self.dx, self.dy)
++    }
++}
++
++/// Why a frame or a picture was refused.
++#[derive(Clone, Copy, Debug, PartialEq, Eq)]
++pub enum Error {
++    /// Not a `CEC3` frame.
++    Magic,
++    /// The frame ends too early, or has bytes left over.
++    Length,
++    /// A size, a move or a tile outside its limits.
++    Bounds,
++    /// A tile's bytes do not make sense.
++    Tile,
++    /// The frame before this one is missing: a whole one (`cadru-intreg`) must be asked for.
++    Order,
++}
++
++/// Does the moves on `px` (`w` pixels a row): every source is read from the picture before any of them.
++fn apply_moves(px: &mut [u32], w: usize, moves: &[Move]) {
++    use alloc::vec::Vec;
++    let mut kept: Vec<u32> = Vec::with_capacity(moves.iter().map(|m| m.w as usize * m.h as usize).sum());
++    for m in moves {
++        for r in 0..m.h as usize {
++            let at = (m.sy as usize + r) * w + m.sx as usize;
++            kept.extend_from_slice(&px[at..at + m.w as usize]);
++        }
++    }
++    let mut from = 0;
++    for m in moves {
++        for r in 0..m.h as usize {
++            let at = (m.dy as usize + r) * w + m.dx as usize;
++            px[at..at + m.w as usize].copy_from_slice(&kept[from..from + m.w as usize]);
++            from += m.w as usize;
++        }
++    }
++}
++
++/// FNV-1a (64 bits) over the size and every pixel's 4 bytes, little-endian: the same sum as the one the OS gives today
++/// after `verifica` (`HSH `), so both sides can check that the copy is exact.
++pub fn screen_hash(px: &[u32], w: usize, h: usize) -> u64 {
++    let mut s: u64 = 0xcbf2_9ce4_8422_2325 ^ ((w as u64) << 32 | h as u64);
++    for p in px {
++        for b in (p & 0xFF_FFFF).to_le_bytes() {
++            s = (s ^ u64::from(b)).wrapping_mul(0x0000_0100_0000_01b3);
++        }
++    }
++    s
++}
+diff --git a/telecomanda/codec/src/tile.rs b/telecomanda/codec/src/tile.rs
+new file mode 100644
+index 00000000..95e2349b
+--- /dev/null
++++ b/telecomanda/codec/src/tile.rs
+@@ -0,0 +1,245 @@
++//! One rectangle of at most 64 x 64 pixels to bytes and back. `PROTOCOL.md` 3.3.
++
++use crate::{Error, PALETTE, RAW, SOLID, TILE, TOKENS};
++use alloc::vec::Vec;
++
++/// The most colors of a `PALETTE` tile.
++const PALETTE_MAX: usize = 16;
++
++/// Token bytes: the top two bits say what, the low six how many (minus one) or which color.
++const LEFT: u8 = 0x00;
++const ABOVE: u8 = 0x40;
++const KNOWN: u8 = 0x80;
++const NEW: u8 = 0xC0;
++const LONG_LEFT: u8 = 0xC1;
++const LONG_ABOVE: u8 = 0xC2;
++
++/// The place of a color in the table of 64 recent colors (both sides compute it the same way).
++#[inline]
++fn slot(c: u32) -> usize {
++    (c.wrapping_mul(0x9E37_79B1) >> 26) as usize
++}
++
++fn put_rgb(out: &mut Vec<u8>, c: u32) {
++    out.extend_from_slice(&[(c >> 16) as u8, (c >> 8) as u8, c as u8]);
++}
++
++/// Bits of one palette index.
++fn bits_for(colors: usize) -> usize {
++    match colors {
++        0..=2 => 1,
++        3..=4 => 2,
++        _ => 4,
++    }
++}
++
++/// The colors of `px` in the order they appear, or `None` past [`PALETTE_MAX`].
++fn palette(px: &[u32]) -> Option<([u32; PALETTE_MAX], usize)> {
++    let mut colors = [0u32; PALETTE_MAX];
++    let mut n = 0;
++    let mut last = None;
++    for &p in px {
++        if last == Some(p) {
++            continue;
++        }
++        last = Some(p);
++        if !colors[..n].contains(&p) {
++            if n == PALETTE_MAX {
++                return None;
++            }
++            colors[n] = p;
++            n += 1;
++        }
++    }
++    Some((colors, n))
++}
++
++/// Writes `px` (`w` pixels a row, row after row) after `out`, in its shortest form. Returns the kind.
++pub fn encode(px: &[u32], w: usize, out: &mut Vec<u8>) -> u8 {
++    let raw = px.len() * 3;
++    let pal = palette(px);
++    if let Some((c, 1)) = pal {
++        put_rgb(out, c[0]);
++        return SOLID;
++    }
++    let h = px.len() / w;
++    let packed = pal.map(|(_, n)| 1 + 3 * n + (w * bits_for(n)).div_ceil(8) * h).filter(|&n| n < raw);
++    let limit = packed.unwrap_or(raw);
++    let start = out.len();
++    if tokens(px, w, out, limit) {
++        return TOKENS;
++    }
++    out.truncate(start);
++    if let (Some(_), Some((colors, n))) = (packed, pal) {
++        out.push(n as u8);
++        colors[..n].iter().for_each(|&c| put_rgb(out, c));
++        let bits = bits_for(n);
++        for row in px.chunks(w) {
++            let (mut byte, mut have) = (0u8, 0);
++            for p in row {
++                let i = colors[..n].iter().position(|c| c == p).unwrap_or(0) as u8;
++                byte = byte << bits | i;
++                have += bits;
++                if have == 8 {
++                    out.push(byte);
++                    (byte, have) = (0, 0);
++                }
++            }
++            if have > 0 {
++                out.push(byte << (8 - have));
++            }
++        }
++        return PALETTE;
++    }
++    px.iter().for_each(|&p| put_rgb(out, p));
++    RAW
++}
++
++fn put_run(out: &mut Vec<u8>, short: u8, long: u8, n: usize) {
++    if n <= 64 {
++        out.push(short | (n - 1) as u8);
++    } else {
++        out.push(long);
++        out.extend_from_slice(&(n as u16).to_le_bytes());
++    }
++}
++
++/// The token form; `false` when it would not be shorter than `limit` bytes (what was written must be dropped).
++fn tokens(px: &[u32], w: usize, out: &mut Vec<u8>, limit: usize) -> bool {
++    let end = out.len() + limit;
++    let mut table = [0u32; 64];
++    let mut i = 0;
++    while i < px.len() {
++        if out.len() + 4 >= end {
++            return false;
++        }
++        let before = if i == 0 { 0 } else { px[i - 1] };
++        let left = px[i..].iter().take_while(|&&p| p == before).count();
++        let above = if i < w { 0 } else { px[i..].iter().zip(&px[i - w..]).take_while(|(a, b)| a == b).count() };
++        if above > left {
++            put_run(out, ABOVE, LONG_ABOVE, above);
++            i += above;
++        } else if left > 0 {
++            put_run(out, LEFT, LONG_LEFT, left);
++            i += left;
++        } else {
++            let (c, s) = (px[i], slot(px[i]));
++            if table[s] == c {
++                out.push(KNOWN | s as u8);
++            } else {
++                table[s] = c;
++                out.push(NEW);
++                put_rgb(out, c);
++            }
++            i += 1;
++        }
++    }
++    out.len() < end
++}
++
++/// The bytes of a frame, read from the front.
++pub struct Reader<'a> {
++    pub data: &'a [u8],
++}
++
++impl<'a> Reader<'a> {
++    pub fn take(&mut self, n: usize) -> Result<&'a [u8], Error> {
++        let (a, b) = self.data.split_at_checked(n).ok_or(Error::Length)?;
++        self.data = b;
++        Ok(a)
++    }
++    pub fn u8(&mut self) -> Result<u8, Error> {
++        Ok(self.take(1)?[0])
++    }
++    pub fn u16(&mut self) -> Result<u16, Error> {
++        let b = self.take(2)?;
++        Ok(u16::from_le_bytes([b[0], b[1]]))
++    }
++    pub fn u32(&mut self) -> Result<u32, Error> {
++        let b = self.take(4)?;
++        Ok(u32::from_le_bytes([b[0], b[1], b[2], b[3]]))
++    }
++    fn rgb(&mut self) -> Result<u32, Error> {
++        let b = self.take(3)?;
++        Ok(u32::from(b[0]) << 16 | u32::from(b[1]) << 8 | u32::from(b[2]))
++    }
++}
++
++/// Reads a `w` x `h` rectangle of the given kind into `px` (cleared first).
++pub fn decode(kind: u8, w: usize, h: usize, r: &mut Reader, px: &mut Vec<u32>) -> Result<(), Error> {
++    debug_assert!(w <= TILE && h <= TILE);
++    let count = w * h;
++    px.clear();
++    match kind {
++        SOLID => px.resize(count, r.rgb()?),
++        PALETTE => {
++            let n = r.u8()? as usize;
++            if !(2..=PALETTE_MAX).contains(&n) {
++                return Err(Error::Tile);
++            }
++            let mut colors = [0u32; PALETTE_MAX];
++            for c in &mut colors[..n] {
++                *c = r.rgb()?;
++            }
++            let bits = bits_for(n);
++            let mask = (1u8 << bits) - 1;
++            for _ in 0..h {
++                let row = r.take((w * bits).div_ceil(8))?;
++                for x in 0..w {
++                    let at = x * bits;
++                    let i = (row[at / 8] >> (8 - bits - at % 8) & mask) as usize;
++                    if i >= n {
++                        return Err(Error::Tile);
++                    }
++                    px.push(colors[i]);
++                }
++            }
++        }
++        TOKENS => {
++            let mut table = [0u32; 64];
++            while px.len() < count {
++                let t = r.u8()?;
++                let few = (t & 63) as usize + 1;
++                match t {
++                    0x00..=0x3F => left(px, few, count)?,
++                    0x40..=0x7F => above(px, few, count, w)?,
++                    0x80..=0xBF => px.push(table[few - 1]),
++                    NEW => {
++                        let c = r.rgb()?;
++                        table[slot(c)] = c;
++                        px.push(c);
++                    }
++                    LONG_LEFT => left(px, r.u16()? as usize, count)?,
++                    LONG_ABOVE => above(px, r.u16()? as usize, count, w)?,
++                    _ => return Err(Error::Tile),
++                }
++            }
++        }
++        RAW => {
++            for b in r.take(count * 3)?.chunks_exact(3) {
++                px.push(u32::from(b[0]) << 16 | u32::from(b[1]) << 8 | u32::from(b[2]));
++            }
++        }
++        _ => return Err(Error::Tile),
++    }
++    Ok(())
++}
++
++fn left(px: &mut Vec<u32>, n: usize, count: usize) -> Result<(), Error> {
++    if n == 0 || n > count - px.len() {
++        return Err(Error::Tile);
++    }
++    let c = px.last().copied().unwrap_or(0);
++    px.resize(px.len() + n, c);
++    Ok(())
++}
++
++fn above(px: &mut Vec<u32>, n: usize, count: usize, w: usize) -> Result<(), Error> {
++    if n == 0 || n > count - px.len() || px.len() < w {
++        return Err(Error::Tile);
++    }
++    for _ in 0..n {
++        px.push(px[px.len() - w]);
++    }
++    Ok(())
++}
+diff --git a/telecomanda/codec/tests/dus_intors.rs b/telecomanda/codec/tests/dus_intors.rs
+new file mode 100644
+index 00000000..e2ea67af
+--- /dev/null
++++ b/telecomanda/codec/tests/dus_intors.rs
+@@ -0,0 +1,253 @@
++//! The screen comes back to the byte, whatever the hints and the budget; broken frames are refused, never a panic.
++
++#[path = "../examples/ecrane/mod.rs"]
++mod ecrane;
++
++use cyber_telecomanda::{Encoder, Error, Move, Screen, screen_hash};
++use ecrane::{Desktop, Rng, photo};
++
++struct Pair {
++    enc: Encoder,
++    out: Screen,
++    buf: Vec<u8>,
++    w: usize,
++    h: usize,
++}
++
++impl Pair {
++    fn new(w: usize, h: usize) -> Pair {
++        Pair { enc: Encoder::new(w, h).unwrap(), out: Screen::new(), buf: Vec::new(), w, h }
++    }
++    fn step(&mut self, px: &[u32], hints: &[Move]) {
++        if self.enc.frame(px, self.w, hints, 7, 0, &mut self.buf).unwrap().is_some() {
++            assert_eq!(self.out.apply(&self.buf).unwrap().input, 7);
++        }
++        assert!(self.out.pixels == px, "ecranul refacut difera");
++        assert_eq!(self.out.hash(), screen_hash(px, self.w, self.h));
++    }
++}
++
++#[test]
++fn a_day_on_the_desktop() {
++    for (w, h) in [(1280, 720), (1920, 1080), (1366, 768)] {
++        let mut d = Desktop::new(w, h);
++        let mut p = Pair::new(w, h);
++        p.step(&d.show(), &[]);
++        for i in 0..60 {
++            let mut hints = vec![];
++            match i % 4 {
++                0 => d.scroll(1 + i % 3),
++                1 => hints.push(d.drag(i % 3, 17, -9)),
++                2 => d.pointer = (d.rng.below(w), d.rng.below(h)),
++                _ => {
++                    let pic = photo(200, 150, &mut d.rng);
++                    let at = d.windows[1].pic.w * 40 + 10;
++                    for r in 0..150 {
++                        let w1 = d.windows[1].pic.w;
++                        d.windows[1].pic.px[at + r * w1..][..200].copy_from_slice(&pic.px[r * 200..][..200]);
++                    }
++                }
++            }
++            p.step(&d.show(), &hints);
++        }
++    }
++}
++
++/// Scrolled text goes as a move, with letters drawn once and twice as large, up and down.
++#[test]
++fn scrolled_text_is_found() {
++    let (w, h) = (1280, 720);
++    let mut d = Desktop::new(w, h);
++    let (before, _) = (d.show(), d.scroll(2));
++    let after = d.show();
++    for (a, b) in [(&before, &after), (&after, &before)] {
++        let mut p = Pair::new(w, h);
++        p.step(a, &[]);
++        let s = p.enc.frame(b, w, &[], 0, 0, &mut p.buf).unwrap().unwrap();
++        p.out.apply(&p.buf).unwrap();
++        assert!(p.out.pixels == *b);
++        assert!(s.moves > 0 && s.bytes < 12_000, "derularea nu e gasita: {s:?}");
++    }
++}
++
++#[test]
++fn random_pictures_and_lying_hints() {
++    let mut r = Rng(99);
++    for _ in 0..200 {
++        let (w, h) = (1 + r.below(300), 1 + r.below(200));
++        let mut p = Pair::new(w, h);
++        let colors = 1 + r.below(40);
++        let mut px = vec![0u32; w * h];
++        for _ in 0..6 {
++            for _ in 0..r.below(8) {
++                let (x, y) = (r.below(w), r.below(h));
++                let (bw, bh, noise) = (1 + r.below(w - x), 1 + r.below(h - y), r.below(3) == 0);
++                let c = (r.below(colors) as u32).wrapping_mul(0x31415);
++                for yy in y..y + bh {
++                    for xx in x..x + bw {
++                        px[yy * w + xx] = if noise { r.next() as u32 & 0xFF_FFFF } else { c & 0xFF_FFFF };
++                    }
++                }
++            }
++            let hints: Vec<Move> = (0..r.below(20)).map(|_| Move {
++                sx: r.below(320) as u16, sy: r.below(220) as u16, dx: r.below(320) as u16, dy: r.below(220) as u16,
++                w: r.below(200) as u16, h: r.below(150) as u16,
++            }).collect();
++            p.step(&px, &hints);
++        }
++    }
++}
++
++#[test]
++fn the_budget_cuts_and_everything_still_arrives() {
++    let (w, h) = (1280, 720);
++    let mut d = Desktop::new(w, h);
++    let mut p = Pair::new(w, h);
++    let mut frames = 0;
++    for turn in 0..5 {
++        d.scroll(2);
++        d.pointer = (100 * turn, 50 * turn);
++        let mut px = d.show();
++        // A new picture in the middle: far past the budget, whatever moved.
++        let pic = photo(300, 200, &mut d.rng);
++        for r in 0..200 {
++            px[(r + 200) * w + 400..][..300].copy_from_slice(&pic.px[r * 300..][..300]);
++        }
++        while let Some(s) = p.enc.frame(&px, w, &[], 0, 8 << 10, &mut p.buf).unwrap() {
++            // At most one tile past the budget.
++            assert!(s.bytes < (8 << 10) + 64 * 64 * 3 + 7);
++            assert_eq!(p.out.apply(&p.buf).unwrap().more, s.more);
++            assert_eq!(p.enc.sent(), (p.enc.number(), p.out.hash()));
++            frames += 1;
++            if !s.more {
++                break;
++            }
++        }
++        assert!(p.out.pixels == px);
++    }
++    assert!(frames > 10);
++}
++
++#[test]
++fn a_picture_that_never_rests_starves_no_tile() {
++    let (w, h) = (640, 384);
++    let mut r = Rng(5);
++    let mut p = Pair::new(w, h);
++    let mut seen = vec![false; w * h];
++    for _ in 0..40 {
++        let px: Vec<u32> = (0..w * h).map(|_| r.next() as u32 & 0xFF_FFFF | 1).collect();
++        p.enc.frame(&px, w, &[], 0, 32 << 10, &mut p.buf).unwrap().unwrap();
++        p.out.apply(&p.buf).unwrap();
++        p.out.pixels.iter().zip(&mut seen).for_each(|(c, s)| *s |= *c != 0);
++    }
++    assert!(seen.iter().all(|s| *s), "o placa n-a mai ajuns la rand");
++}
++
++/// T4: with a small budget, what is around the place looked at comes in the first frame; and even when everything changes
++/// all the time and the user looks at the same place all the time, no other tile starves.
++#[test]
++fn the_place_looked_at_comes_first_and_starves_nobody() {
++    let (w, h) = (1280, 720);
++    let mut rng = Rng(5);
++    let mut noise = |px: &mut [u32], from: usize| px[from..].iter_mut().for_each(|p| *p = rng.next() as u32 & 0xFF_FFFF);
++    let mut p = Pair::new(w, h);
++    let mut px = vec![0x182838u32; w * h];
++    p.step(&px, &[]);
++    for (x, y) in [(0, 0), (700, 400), (1279, 719), (5, 700)] {
++        noise(&mut px, 0);
++        p.enc.look_at(x, y);
++        p.enc.frame(&px, w, &[], 0, 8192, &mut p.buf).unwrap();
++        p.out.apply(&p.buf).unwrap();
++        let (tx, ty) = (x / 64 * 64, y / 64 * 64);
++        assert!((ty..h.min(ty + 64)).all(|r| p.out.pixels[r * w + tx..][..64.min(w - tx)] == px[r * w + tx..][..64.min(w - tx)]));
++        p.enc.frame(&px, w, &[], 0, 0, &mut p.buf).unwrap();
++        p.out.apply(&p.buf).unwrap();
++    }
++    let before = p.out.pixels.clone();
++    for _ in 0..2 * 20 * 12 + 2 {
++        noise(&mut px, 0);
++        p.enc.look_at(700, 400);
++        p.enc.frame(&px, w, &[], 0, 1, &mut p.buf).unwrap();
++        p.out.apply(&p.buf).unwrap();
++    }
++    for ty in (0..h).step_by(64) {
++        for tx in (0..w).step_by(64) {
++            assert!(before[ty * w + tx..][..8] != p.out.pixels[ty * w + tx..][..8], "placa {tx} {ty} a ramas in urma");
++        }
++    }
++}
++
++#[test]
++fn a_lost_frame_asks_for_a_whole_one() {
++    let (w, h) = (200, 100);
++    let mut p = Pair::new(w, h);
++    let mut px = vec![5; w * h];
++    p.step(&px, &[]);
++    px[0] = 9;
++    p.enc.frame(&px, w, &[], 0, 0, &mut p.buf).unwrap(); // lost
++    px[1] = 9;
++    p.enc.frame(&px, w, &[], 0, 0, &mut p.buf).unwrap();
++    assert_eq!(p.out.apply(&p.buf), Err(Error::Order));
++    p.enc.reset();
++    p.step(&px, &[]);
++    assert_eq!(p.enc.frame(&px, w, &[], 0, 0, &mut p.buf), Ok(None));
++}
++
++#[test]
++fn broken_frames_never_panic() {
++    let (w, h) = (320, 200);
++    let mut r = Rng(3);
++    let d = Desktop::new(640, 400);
++    let big = d.show();
++    let px: Vec<u32> = (0..h).flat_map(|y| big[(y + 60) * 640 + 30..][..w].to_vec()).collect();
++    let mut p = Pair::new(w, h);
++    p.enc.frame(&px, w, &[], 0, 0, &mut p.buf).unwrap();
++    let good = p.buf.clone();
++    let mut refused = 0;
++    for n in 0..good.len() {
++        assert!(Screen::new().apply(&good[..n]).is_err(), "cadru taiat primit");
++    }
++    for _ in 0..20_000 {
++        let mut b = good.clone();
++        for _ in 0..1 + r.below(4) {
++            // Not the size: a big one is allowed, and only makes the test slow.
++            let at = r.below(b.len());
++            if !(12..16).contains(&at) {
++                b[at] = r.next() as u8;
++            }
++        }
++        refused += Screen::new().apply(&b).is_err() as u32;
++    }
++    assert!(refused > 1000);
++}
++
++/// The examples of `PROTOCOL.md` 3.5: if this fails, the document must change too.
++#[test]
++fn the_examples_in_the_document() {
++    let hex = |b: &[u8]| b.iter().map(|x| format!("{x:02x}")).collect::<Vec<_>>().join(" ");
++    let (w, h) = (128, 64);
++    let mut e = Encoder::new(w, h).unwrap();
++    let mut out = Vec::new();
++    let mut px = vec![0x182838; w * h];
++    e.frame(&px, w, &[], 0, 0, &mut out).unwrap();
++    let a = hex(&out);
++    for x in 70..74 {
++        px[10 * w + x] = 0xFFFFFF;
++    }
++    px[11 * w + 70] = 0xFFFFFF;
++    e.frame(&px, w, &[], 41, 0, &mut out).unwrap();
++    let b = hex(&out);
++    let mut moved = vec![0x182838; w * h];
++    for x in 20..24 {
++        moved[30 * w + x] = 0xFFFFFF;
++    }
++    moved[31 * w + 20] = 0xFFFFFF;
++    let hint = [Move { sx: 70, sy: 10, dx: 20, dy: 30, w: 4, h: 2 }];
++    e.frame(&moved, w, &hint, 42, 0, &mut out).unwrap();
++    let c = hex(&out);
++    let doc = std::fs::read_to_string(concat!(env!("CARGO_MANIFEST_DIR"), "/../PROTOCOL.md")).unwrap().split_whitespace().collect::<Vec<_>>().join(" ");
++    println!("A: {a}\nB: {b}\nC: {c}");
++    for (name, x) in [("A", a), ("B", b), ("C", c)] {
++        assert!(doc.contains(&x), "exemplul {name} nu e in PROTOCOL.md: {x}");
++    }
++}
+diff --git a/tests/scenarios.txt b/tests/scenarios.txt
+index 4265ca4d..01af968a 100644
+--- a/tests/scenarios.txt
++++ b/tests/scenarios.txt
+@@ -40,6 +40,7 @@ dns       | test-dns         | success | net: DHCP;;net: DNS: test.cyber -> 10.1
+ tcp       | test-tcp         | success | net: DHCP;;tcp: GET /mic.txt -> 33 octeti, text corect;;tcp: test: segmentul primit;;tcp: GET /mare.bin -> 200000 octeti corecti;;tcp: test: segmentul;;tcp: cererea pierduta a fost retrimisa;;tcp: port inchis -> conexiune refuzata (corect);;TEST READY |
+ remote    | test-remote      | success | test: remote: criptarea OK;;test: remote: cheia si lista alba OK;;remote: lipseste cheia;;test: remote: astept clientul;;remote: pornire automata (remote.porneste);;remote: pornit pe 10.0.2.15:2323;;remote: cheie gresita de la 10.0.2.2;;remote: pauza 3 s;;refuzat: pauza dupa 3 chei gresite;;remote: sesiune deschisa pentru 10.0.2.2;;remote: record stricat de la client;;remote: sesiune deschisa pentru 10.0.2.2;;remote: comanda: uptime;;remote: comanda: log --sumar;;remote: comanda: timp uptime;;timp: uptime = ;;remote: REFUZAT: timp reboot;;remote: REFUZAT: gpu i6 --scrie;;remote: REFUZAT: reboot;;remote: comanda: cat /disk/remote.cheie;;remote: comanda: remote opreste;;remote: sesiune inchisa;;remote: oprit;;test: remote: serviciul oprit din sesiune;;TEST READY | | disk=remote.img -nic user,model=e1000e,hostfwd=tcp:127.0.0.1:12323-:2323
+ telecomanda | test-telecomanda | success | test: telecomanda: stare si reporneste (refuzat fara control sau cu placa ocupata) OK;;test: telecomanda: parola ascunde ecranul, fereastra parolei OK;;test: telecomanda: placile si cheile separate OK;;telecomanda: lipseste cheia;;test: telecomanda: astept clientul;;telecomanda: pornit pe 10.0.2.15:2324;;telecomanda: cheie gresita de la 10.0.2.2;;telecomanda: pauza 3 s;;refuzat: pauza dupa 3 chei gresite;;telecomanda: sesiune deschisa pentru 10.0.2.2;;telecomanda: primul cadru: ecranul;;telecomanda: verificare ceruta: cadrul;;test: telecomanda: am scris 5 randuri pe ecran;;telecomanda: verificare ceruta: cadrul;;telecomanda: control cerut: parola unica afisata pe ecran;;telecomanda: ecranul ascuns cat parola e pe ecran;;telecomanda: parola de control gresita (1 din 3);;telecomanda: CONTROL PORNIT;;(CONTROL: tastatura si mouse de la distanta);;telecomanda: fisier primit: /disk/primite/proba-telefon.bin (30026 octeti, SHA-256 verificat);;telecomanda: fisier trimis: /disk/primite/proba-telefon.bin;;test: telecomanda: tastele si mouse-ul au ajuns;;test: telecomanda: placa ocupata;;telecomanda: control oprit: ruleaza o comanda pe placa video;;telecomanda: control cerut, refuzat: ruleaza o comanda pe placa video;;test: telecomanda: placa libera;;telecomanda: verificare ceruta: cadrul;;telecomanda: sesiune inchisa;;clientul a spus gata;;telecomanda: oprit;;test: telecomanda: gata;;TEST READY | | disk=telecomanda.img -nic user,model=e1000e,hostfwd=tcp:127.0.0.1:12324-:2324
++telecomanda-cec3 | test-telecomanda-cec3 | success | telecomanda: pornit pe 10.0.2.15:2324;;telecomanda: sesiune deschisa pentru 10.0.2.2;;telecomanda: primul cadru: ecranul;;telecomanda: verificare ceruta: cadrul;;clientul a spus gata;;telecomanda: sesiune deschisa pentru 10.0.2.2;;telecomanda: primul cadru CEC3: ecranul;;telecomanda: ecranul ascuns cat parola e pe ecran;;telecomanda: CONTROL PORNIT;;clientul a spus gata;;telecomanda: primul cadru CEC3: ecranul;;30 s fara niciun rand de la client;;telecomanda: oprit;;test: telecomanda-cec3: 3 sesiuni;;TEST READY | | timeout=360 disk=telecomanda-cec3.img -nic user,model=e1000e,hostfwd=tcp:127.0.0.1:12324-:2324
+ telecomanda-reporneste | test-telecomanda-reporneste | reset | telecomanda: pornit pe 10.0.2.15:2324;;telecomanda: CONTROL PORNIT;;telecomanda: repornire ceruta de la distanta, cu control;;telecomanda: clientul a primit raspunsul;;repornesc | | disk=telecomanda-reporneste.img -nic user,model=e1000e,hostfwd=tcp:127.0.0.1:12324-:2324
+ telecomanda-releu | test-telecomanda-releu | success | test: telecomanda: releu: adresa, raspunsul si pauzele OK;;telecomanda: releu: lipseste adresa;;telecomanda: releu porneste (configurat din /disk/telecomanda.releu;;telecomanda: releu: TLS refuzat: certificat refuzat: NameMismatch; refac in 5 s (incercarea 1);;telecomanda: releu: oprit;;test: releu: numele gresit refuzat, oprit in mijlocul pauzei;;telecomanda: releu: pornit singur (telecomanda.releu);;telecomanda: releu: 409 (alt OS tine locul); refac in 5 s (incercarea 1);;telecomanda: releu: legat (DNS ;;telecomanda: releu: cazut (;;telecomanda: releu: PERECHE dupa;;telecomanda: cheie gresita de la releu (1 la rand, 1 in total);;telecomanda: releu: sesiune incheiata; sun din nou in 5 s;;telecomanda: releu: PERECHE dupa;;telecomanda: sesiune deschisa pentru releu;;refuzat: o sesiune merge deja;;telecomanda: verificare ceruta: cadrul;;telecomanda: sesiune inchisa (releu);;clientul a spus gata;;telecomanda: releu: cazut (fara pong 3 s);;telecomanda: releu: legat (DNS ;;telefoane: 2, refaceri: 4;;test: releu: gata;;TEST READY | | timeout=180 disk=telecomanda-releu.img -nic user,model=e1000e,hostfwd=tcp:127.0.0.1:12324-:2324
+ punte | test-punte | success | test: punte: nu porneste fara adresa, fara cheie sau cu o cheie scurta;;test: punte: placa: LIPSESTE fara placa;;punte: pornita de la consola (cheia din /disk/punte.cheie);;punte: 409 (alt OS tine locul); refac in 5 s (incercarea 1);;punte: cheie gresita (dovada releului nu se potriveste), 1 la rand;;punte: cheie gresita (releul nu primeste dovada noastra), 2 la rand;;punte: legata (DNS ;;desktop: puntea Claude pe bara: legata;;punte: coada-opreste · - · gata;;punte: lista-porneste · sha256 ;;REFUZAT: refuzat: lipseste cheia lui Adrian;;auto: lista pornita prin punte;;auto: dupa lista: OS-ul ramane pornit (ramai);;test: punte: lista pornita prin punte a rulat;;test: punte: actualizeaza (C-206 p. 4): candidat refuzat, fara cheia de repornire refuzat, cu ea pornit si oprit curat OK;;PUNTE: captura;;placa lucreaza;;test: punte: cat lucreaza placa, scrierea e refuzata;;prea multe cereri;;punte: legatura a cazut (cerere prea mare);;punte: legata (DNS ;;punte: legatura a cazut (fara pong 3 s);;punte: 3 chei gresite la rand: ma opresc;;punte: oprita;;punte: pornita singura la pornire;;test: punte: pornita singura la pornire, fara comanda;;test: punte: gata;;TEST READY | tests/screens/punte.png@PUNTE: captura | timeout=360 disk=punte.img -nic user,model=e1000e
+diff --git a/tools/after-telecomanda-cec3.sh b/tools/after-telecomanda-cec3.sh
+new file mode 100755
+index 00000000..9a76a886
+--- /dev/null
++++ b/tools/after-telecomanda-cec3.sh
+@@ -0,0 +1,9 @@
++#!/usr/bin/env bash
++# After the scenario `telecomanda-cec3`: the page's side saw every check pass and the key never reached the serial log.
++ROOT="$(cd "$(dirname "$0")/.." && pwd)"
++log="$ROOT/build/telecomanda-cec3.log"
++grep -E '^(OK|ESUAT|CLIENT)' "$log" 2>/dev/null | sed 's/^/[telecomanda-cec3] /'
++grep -q "CLIENT: TOATE VERIFICARILE AU TRECUT" "$log" || { echo "[telecomanda-cec3] ESUAT: clientul nu a vazut tot ce trebuia"; tail -5 "$log"; exit 1; }
++if grep -qF -- "$(cat "$ROOT/build/telecomanda-cec3.cheie")" "$ROOT/build/serial-telecomanda-cec3.log"; then
++    echo "[telecomanda-cec3] ESUAT: cheia apare pe portul serial"; exit 1
++fi
+diff --git a/tools/before-telecomanda-cec3.sh b/tools/before-telecomanda-cec3.sh
+new file mode 100755
+index 00000000..6b058cd1
+--- /dev/null
++++ b/tools/before-telecomanda-cec3.sh
+@@ -0,0 +1,10 @@
++#!/usr/bin/env bash
++# Started by tools/test.sh before the scenario `telecomanda-cec3` (C-211, T1): a fresh random key on the test disk (never in
++# the repository), then the page's side (tools/telecomanda-cec3-test.py).
++# asteapta: 20
++set -euo pipefail
++ROOT="$(cd "$(dirname "$0")/.." && pwd)"
++key="$ROOT/build/telecomanda-cec3.cheie"
++python3 -c "import secrets; print(secrets.token_urlsafe(32))" > "$key"
++MTOOLS_SKIP_CHECK=1 mcopy -o -i "$DISK_IMG@@1M" "$key" ::/telecomanda.cheie
++exec python3 "$ROOT/tools/telecomanda-cec3-test.py" "$key" "$ROOT/build/telecomanda-cec3.log" "$ROOT/build/serial-telecomanda-cec3.log.live"
+diff --git a/tools/telecomanda-cec3-test.py b/tools/telecomanda-cec3-test.py
+new file mode 100644
+index 00000000..4d08b01f
+--- /dev/null
++++ b/tools/telecomanda-cec3-test.py
+@@ -0,0 +1,278 @@
++#!/usr/bin/env python3
++"""The page's side of the scenario `telecomanda-cec3` (C-211, T1): the new frames of the remote screen, through QEMU's port
++forward (127.0.0.1:12324 -> guest 2324). The reader of `CEC3` here is written from the protocol (hub
++`telecomanda/PROTOCOL.md` §3), apart from the OS's encoder, so the two check each other.
++  telecomanda-cec3-test.py <key file> <log file> <serial log>
++Three sessions: an old page (no `salut`: `CEC2`, as always); a new one (`SAL`, `MOD`, whole and partial frames, `verifica`,
++the brake, the budget, `cadru-intreg`, `viu`, hidden while the password is up, control); one with `doar-vedere`, which
++then says nothing until the OS closes it.
++"""
++import importlib.util
++import os
++import struct
++import sys
++import time
++
++sys.dont_write_bytecode = True
++HERE = os.path.dirname(os.path.abspath(__file__))
++spec = importlib.util.spec_from_file_location("telecomanda_client", os.path.join(HERE, "telecomanda-client.py"))
++tc = importlib.util.module_from_spec(spec)
++spec.loader.exec_module(tc)
++
++WHOLE, MORE = 1, 2
++
++
++class New(tc.Screen):
++    """The copy of the screen kept from `CEC3` frames."""
++
++    def __init__(self):
++        super().__init__()
++        self.number = None
++
++    def apply(self, b):
++        """Returns (semne, mutari, placi). Raises ValueError on anything the protocol does not allow."""
++        if b[:4] != b"CEC3":
++            raise ValueError("nu e CEC3")
++        number, _input, w, h, marks, moves, tiles = struct.unpack_from("<IIHHBBH", b, 4)
++        at = 20
++        if marks & WHOLE:
++            self.w, self.h, self.px = w, h, [0] * (w * h)
++            if moves:
++                raise ValueError("mutari intr-un cadru intreg")
++        elif (w, h) != (self.w, self.h) or number != self.number + 1:
++            raise ValueError(f"cadrul {number} dupa {self.number}, ecran {w}x{h}")
++        self.number = number
++        if moves > 16:
++            raise ValueError("prea multe mutari")
++        jobs = []
++        for _ in range(moves):
++            sx, sy, dx, dy, mw, mh = struct.unpack_from("<6H", b, at)
++            at += 12
++            if sx + mw > w or dx + mw > w or sy + mh > h or dy + mh > h:
++                raise ValueError("mutare in afara ecranului")
++            jobs.append((dx, dy, mw, [self.px[(sy + r) * w + sx:(sy + r) * w + sx + mw] for r in range(mh)]))
++        for dx, dy, mw, rows in jobs:
++            for r, row in enumerate(rows):
++                self.px[(dy + r) * w + dx:(dy + r) * w + dx + mw] = row
++        cols = -(-w // 64)
++        for _ in range(tiles):
++            index, kind = struct.unpack_from("<HB", b, at)
++            at += 3
++            x, y = index % cols * 64, index // cols * 64
++            tw, th = min(64, w - x), min(64, h - y)
++            if y >= h:
++                raise ValueError("placa in afara ecranului")
++            if kind & 0x80:
++                px, py, pw, ph = b[at], b[at + 1], b[at + 2] + 1, b[at + 3] + 1
++                at += 4
++                if px + pw > tw or py + ph > th:
++                    raise ValueError("dreptunghi in afara placii")
++                x, y, tw, th = x + px, y + py, pw, ph
++            pix, at = self.tile(kind & 0x7F, tw, th, b, at)
++            for r in range(th):
++                self.px[(y + r) * w + x:(y + r) * w + x + tw] = pix[r * tw:(r + 1) * tw]
++        if at != len(b):
++            raise ValueError("octeti in plus")
++        return marks, moves, tiles
++
++    @staticmethod
++    def tile(kind, w, h, b, at):
++        def color(i):
++            return b[i] << 16 | b[i + 1] << 8 | b[i + 2]
++
++        n = w * h
++        if kind == 0:
++            return [color(at)] * n, at + 3
++        if kind == 3:
++            return [color(at + 3 * i) for i in range(n)], at + 3 * n
++        if kind == 1:
++            count = b[at]
++            if not 2 <= count <= 16:
++                raise ValueError("paleta")
++            colors = [color(at + 1 + 3 * i) for i in range(count)]
++            at += 1 + 3 * count
++            bits = 1 if count == 2 else 2 if count <= 4 else 4
++            line = (w * bits + 7) // 8
++            out = []
++            for r in range(h):
++                for i in range(w):
++                    byte = b[at + r * line + i * bits // 8]
++                    out.append(colors[byte >> (8 - bits - i * bits % 8) & (1 << bits) - 1])
++            return out, at + line * h
++        if kind != 2:
++            raise ValueError("fel de placa necunoscut")
++        out, table = [], [0] * 64
++        while len(out) < n:
++            t = b[at]
++            at += 1
++            left = out[-1] if out else 0
++            if t < 0x40 or t == 0xC1:
++                run = t + 1 if t < 0x40 else struct.unpack_from("<H", b, at)[0]
++                at += 0 if t < 0x40 else 2
++                out += [left] * run
++            elif t < 0x80 or t == 0xC2:
++                run = (t & 0x3F) + 1 if t < 0x80 else struct.unpack_from("<H", b, at)[0]
++                at += 0 if t < 0x80 else 2
++                if len(out) < w:
++                    raise ValueError("copie de sus pe primul rand")
++                for _ in range(run):
++                    out.append(out[-w])
++            elif t < 0xC0:
++                out.append(table[t & 0x3F])
++            elif t == 0xC0:
++                c = color(at)
++                at += 3
++                table[(c * 0x9E3779B1 & 0xFFFFFFFF) >> 26] = c
++                out.append(c)
++            else:
++                raise ValueError("jeton necunoscut")
++        if len(out) != n:
++            raise ValueError("jetoane peste marginea placii")
++        return out, at
++
++
++def main():
++    key_file, log_file, serial = sys.argv[1:4]
++    with open(key_file, "rb") as f:
++        key = f.read().strip()
++    log = open(log_file, "w", buffering=1)
++    bad = []
++
++    def check(ok, what):
++        log.write(("OK      " if ok else "ESUAT   ") + what + "\n")
++        if not ok:
++            bad.append(what)
++
++    def connect(wait):
++        ch = tc.connect("127.0.0.1", 12324, key, wait)
++        check(tc.read_msg(ch).startswith(b"TXT OK"), "salutul OS-ului")
++        return ch
++
++    # 1. An old page: the first message is a whole CEC2, after the moment left for `salut`.
++    ch = connect(90)
++    m, old = tc.read_msg(ch, 60), tc.Screen()
++    check(m[:4] == b"CEC2", f"pagina veche: primul mesaj {m[:4]!r}")
++    old.apply(m)
++    ch.sendall(b"viu 1\nverifica\n")
++    refused = same = False
++    while not same:
++        m = tc.read_msg(ch, 30)
++        if m[:4] == b"CEC2":
++            old.apply(m)
++        elif m.startswith(b"HSH "):
++            same = struct.unpack("<Q", m[8:16])[0] == old.hash()
++            break
++        elif m.startswith(b"TXT REFUZAT: cerere necunoscuta"):
++            refused = True
++    check(refused, "pagina veche: randurile noi raman necunoscute")
++    check(same, "pagina veche: copia = ecranul OS-ului")
++    first_old = len(old.px)
++    ch.sendall(b"gata\n")
++    ch.close()
++
++    # 2. A new page.
++    ch = connect(20)
++    ch.sendall(b"salut 1 cec3\n")
++    scr = New()
++    state = {"confirm": True, "marks": [], "bytes": []}
++
++    def take(want, wait=30.0):
++        """Messages until one that starts with `want`; frames meanwhile go to the copy and are confirmed. None = none came."""
++        end = time.time() + wait
++        while time.time() < end:
++            try:
++                m = tc.read_msg(ch, max(0.05, min(1.0, end - time.time())))
++            except tc.socket.timeout:
++                continue
++            if m[:4] == b"CEC2":
++                check(False, "CEC2 dupa `salut`")
++            if m[:4] == b"CEC3":
++                marks, moves, tiles = scr.apply(m)
++                state["marks"].append(marks)
++                state["bytes"].append(len(m))
++                log.write(f"cadrul {scr.number}: semne {marks}, {moves} mutari, {tiles} placi, {len(m)} octeti\n")
++                if state["confirm"]:
++                    ch.sendall(b"primit %d\n" % scr.number)
++            if m.startswith(want):
++                return m
++        return None
++
++    def same(tag):
++        """The copy is the OS's one after the frame the answer names."""
++        ch.sendall(b"verifica\n")
++        m = take(b"HSH ")
++        number, h = struct.unpack("<IQ", m[4:16]) if m else (0, 0)
++        check(m is not None and number == scr.number and h == scr.hash(), f"{tag}: copia = ecranul OS-ului dupa cadrul {number}")
++
++    m = take(b"")
++    check(m == b"SAL 1 cec3", f"raspunsul la salut: {m!r}")
++    m = take(b"")
++    check(m == b"MOD vedere", f"modul de la inceput: {m!r}")
++    take(b"CEC3")
++    check(state["marks"][:1] == [WHOLE] and len(scr.px) == first_old, f"primul CEC3 e intreg ({scr.w}x{scr.h}, {state['bytes'][:1]} octeti)")
++    same("dupa primul cadru")
++    # The OS writes on its screen all the time: only what changed comes.
++    for _ in range(4):
++        take(b"CEC3")
++    check(not any(k & WHOLE for k in state["marks"][1:]) and max(state["bytes"][1:]) < state["bytes"][0], "cadrele urmatoare au doar ce s-a schimbat")
++    same("dupa cadrele mici")
++    # The brake: nothing confirmed = at most two frames on their way, whatever changes on the screen.
++    take(b"\0", 1.0)
++    state["confirm"], before = False, len(state["marks"])
++    take(b"\0", 6.0)
++    check(len(state["marks"]) - before == 2, f"fara `primit`: {len(state['marks']) - before} cadre in 6 s (asteptat 2)")
++    state["confirm"] = True
++    ch.sendall(b"primit %d\n" % scr.number)
++    check(take(b"CEC3", 10) is not None, "dupa `primit` cadrele vin din nou")
++    ch.sendall(b"viu 7\n")
++    check(take(b"VIU ") == b"VIU 7", "semnul de viata")
++    # The budget: a whole screen in pieces of about 1 KiB; the sum is right in the middle too.
++    ch.sendall(b"ritm 15 1024\ncadru-intreg\n")
++    state["marks"].clear(), state["bytes"].clear()
++    while not (state["marks"] and state["marks"][0] & WHOLE):
++        state["marks"].clear(), state["bytes"].clear()
++        if take(b"CEC3") is None:
++            break
++    check(bool(state["marks"]) and state["marks"][0] == WHOLE | MORE, f"cadrul intreg taiat de buget: semne {state['marks'][:1]}")
++    same("in mijlocul unui ecran taiat")
++    check(max(state["bytes"]) <= 1024 + 12295, f"cel mult o placa peste buget ({max(state['bytes'])} octeti)")
++    ch.sendall(b"ritm 15 65536\n")
++    # While the one-time password is on the OS's screen nothing of the screen leaves.
++    ch.sendall(b"control\n")
++    check(take(b"MOD ") == b"MOD ascuns", "parola pe ecran: MOD ascuns")
++    count = len(state["marks"])
++    take(b"\0", 3.0)
++    check(len(state["marks"]) == count, "niciun cadru cat parola e pe ecran")
++    code, end = "", time.time() + 20
++    while time.time() < end and not code:
++        with open(serial, errors="replace") as f:
++            for row in f:
++                if "test: telecomanda: parola de test " in row:
++                    code = row.split("parola de test ", 1)[1].strip()[:8]
++        time.sleep(0.3)
++    ch.sendall(b"parola " + code.encode() + b"\n")
++    check(take(b"MOD ") == b"MOD control", "parola buna: MOD control")
++    ch.sendall(b"vedere\n")
++    check(take(b"MOD ") == b"MOD vedere", "`vedere`: MOD vedere")
++    same("dupa control")
++    ch.sendall(b"gata\n")
++    ch.close()
++
++    # 3. Look only: control refused before the OS shows any password; then silence, and the OS closes the session.
++    ch, scr = connect(20), New()
++    ch.sendall(b"salut 1 cec3 doar-vedere\n")
++    check(take(b"SAL ") == b"SAL 1 cec3", "doar-vedere: raspunsul la salut")
++    ch.sendall(b"salut 1 cec3\ncontrol\n")
++    m = take(b"TXT ")
++    check(m is not None and b"doar pentru privit" in m, f"doar-vedere: control refuzat, si dupa inca un salut ({m!r})")
++    state["confirm"], t0, closed = False, time.time(), False
++    try:
++        while time.time() < t0 + 60:
++            take(b"\0", 1.0)
++    except (ConnectionError, OSError):
++        closed = True
++    check(closed and time.time() - t0 > 20, f"tacere: OS-ul inchide sesiunea dupa {time.time() - t0:.0f} s")
++    log.write("CLIENT: TOATE VERIFICARILE AU TRECUT\n" if not bad else f"CLIENT: {len(bad)} VERIFICARI ESUATE\n")
++
++
++main()

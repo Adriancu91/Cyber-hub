@@ -1,0 +1,1 @@
+- 2026-12-24 09:06 — pasul 1 gata: `kronos --note-ec1` (N1–N5, raportul, cele 20) ca diferență, probat în QEMU față de unealta Kronos neschimbată; pasul 2: `CEC3` lângă `CEC2`, 5 / 5 scenarii, răspunsuri 1–9 pentru `telecomanda`. Urmează `intrari/`.
