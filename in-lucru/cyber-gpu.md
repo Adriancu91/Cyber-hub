@@ -1,1 +1,1 @@
-ocupat · început 2026-12-24 18:08 · sarcina: C-210 nota 18:01 — CERERE DE PROBĂ pentru NaN-ul lui A2 (rândurile de diagnostic) · estimat gata: 19:30
+liber · terminat 2026-12-24 19:05 (sesiunea 499) · următorul pas: verdictele probelor (a) `be9219b` și (b) `--scara-513 8192` (după legarea în OS); garda scării la Kronos; M-1 / M-2, VITEZA nr. 5 / 4, K2, K5: legarea / proba în OS
