@@ -1,3 +1,57 @@
+# SIM-5 · Felurile de mărire 4 → 8 — REZULTAT
+
+**Varianta (2), bugetul lung (2026-12-24 07:35, ora României): rulată întreagă; ambele praguri ale fișelor PICĂ — rămâne regula de azi (Gz).**
+Varianta (1) (oprită la pază, 23 dec) e păstrată neschimbată mai jos, cu cifrele ei.
+
+**SIMULARE pe procesor** (2 nuclee, în cloud), model mic, Wikipedia RO (CC BY-SA 4.0). Condițiile și pragurile: `PREDICTIE.md` (neschimbate);
+bugetul și paza variantei 2: `PREDICTIE-2.md` (scris înaintea cifrelor). Cifrele: `rezultate/sim5/v2/*.json`; se refac cu `python3 cod/raport5b.py`
+(din `echipa-25/e25-sim-b/`); rularea: `cod/lant5b.sh`. L8-s2 a fost rulat de a doua sesiune e25-sim-b (`cod/lant5b-invers.sh`, aceleași comenzi;
+pe ambele mașini baza de 300 de pași și L8-s1 au ieșit identice la bit).
+
+## Paza liniei de bază (varianta 2) — TRECE
+- Nota scade lin la toate brațele (cea mai mare urcare între două note: +0,007).
+- **L8-s1 e sub S4-s1 la 3.000 (−0,007), 3.500 (−0,011) și 4.000 (−0,017)**; la 4.020: 1,9404 (S4 nu are notă la 4.020; marja de 0,005 cerută
+  am verificat-o la 4.000, ultima notă comună — scris în `cod/paza5b.py` înainte de rulare).
+- Baza de 300 de pași reface S4-s1 la bit (2,662644); L8-s1 reface la bit vechiul L8-s1 (2,1945 la 1.500, 1,9989 la 3.000).
+
+## Tabelul la T = 7.200 de pași mici (biți pe octet pe proba nevăzută, 640 de ferestre; mai mic = mai bine)
+| braț | pași cu 8 straturi | la T | imediat după mărire | +100 de pași după mărire |
+|---|---|---|---|---|
+| L8-s1 (8 × 256 de la zero) | 4.020 | 1,9404 | — | — |
+| L8-s2 | 4.020 | 1,9344 | — | — |
+| **Gz** (regula de azi: copie cu ieșirile la zero, printre) | 300 mici + 3.852 | **1,9139** | 2,6626 (+0,0000) | 2,5773 |
+| Gs (stivă întreagă) | 300 mici + 3.852 | 1,9155 | 2,7737 (**+0,1110**) | 2,5832 |
+| Gsr (stivă + rampă, φ = 150) | 300 mici + 3.852 | 1,9191 | 2,6626 (+0,0000) | 2,5774 |
+| S4-s1 (4 × 256, martor fără prag) | — | ~1,88 (1,8872 la 7.000; 1,8757 la 7.500) | — | — |
+
+Zgomotul |L8-s1 − L8-s2| = 0,0060 → 2 × zgomotul = 0,0121. Media L8 = 1,9374.
+
+## Verdictul după pragurile fișelor (neschimbate)
+- **Stivă (Gs): PICĂ.** Gs e mai bun decât L8 cu 0,022 (peste 2 × zgomotul), dar **nu e mai bun decât Gz** (+0,0016, în zgomot) → rămâne regula de azi.
+  Cât strică mărirea la Gs: +0,111 biți pe octet imediat, refăcut în ~25 de pași.
+- **Stivă + rampă (Gsr): (a) TRECE** (nota după mărire = cea dinainte, exact), **(b) PICĂ**: Gsr nu e mai slab decât Gs peste 2 × zgomotul (+0,0036),
+  dar nu e mai bun decât Gz (+0,0051, adică puțin mai slab, în zgomot).
+- Fără prag: toate trei felurile de mărire sunt mai bune decât 8 × 256 de la zero cu ~0,02 (de ~3,5 ori zgomotul), dar **niciunul nu-l ajunge pe
+  4 × 256 lăsat mic** la același timp (~1,88): la bugetul acesta, modelul mic rămâne cel mai bun.
+
+## Față de ce am crezut (`PREDICTIE-2.md`)
+- L8 la 4.020: am prezis 1,945–1,965 → 1,934–1,940 (puțin mai bine). Zgomotul: prezis 0,002–0,008 → 0,006 (potrivit).
+- Gs: am prezis un salt de +0,3 … +1,5 și Gs mai bun decât Gz cu 0,003–0,015 → saltul a fost doar +0,11, iar Gs **nu** e mai bun decât Gz. **Greșit.**
+- Șansele: Gs ~30 %, Gsr (b) ~25 % → ambele au picat. Gz „cam ca L8 (±0,01)” → greșit: Gz e mai bun decât L8 cu 0,024.
+
+## Ce n-a mers / limite
+- O singură sămânță la brațele mărite (ca în fișe); diferențele dintre Gz, Gs și Gsr (0,002–0,005) sunt toate sub zgomotul măsurat la L8.
+- Bucățile au durat 10–17 minute; mașina din cloud și-a schimbat viteza pe drum (0,42–0,57 s pe pas mare). Bugetele sunt în pași, deci viteza nu schimbă cifrele.
+- Reluarea unui model mărit din bucăți: verificată la bit pe Gz (24 de pași dintr-o dată = 12 + 12); la Gsr rampa se termină în prima bucată (150 < 1.284), după care blocul cu rampă e la fel ca unul obișnuit.
+
+## Ce nu spune proba
+Nimic despre placă sau Kronos (12 → 24 de straturi, alte mărimi, ore de antrenare); o singură sămânță la brațele mărite; lr constant, fără răcire.
+Spune doar că, la acest model mic și la acest buget, nici stiva, nici stiva cu rampă nu bat regula de azi.
+
+---
+
+# Varianta (1) — păstrată neschimbată (23 dec)
+
 # SIM-5 · Felurile de mărire 4 → 8 — REZULTAT: **oprit la paza liniei de bază** (2026-12-23 ~21:50)
 
 **SIMULARE pe procesor** (2 nuclee), model mic, Wikipedia RO (CC BY-SA 4.0). Condițiile și pragurile: `PREDICTIE.md`.
