@@ -1,1 +1,1 @@
-liber · terminat 2026-12-24 23:08 · următorul pas: R15-1 în QEMU și în legări, apoi (4) pe main nou — amândouă cer depozitul OS
+ocupat · început 2026-12-24 23:56 · sarcina: R15-1 pusă în cele trei legări (din hub, fără depozitul OS), după citirea lui e25-revizie-os; R16-2 · estimat gata: 01:15
