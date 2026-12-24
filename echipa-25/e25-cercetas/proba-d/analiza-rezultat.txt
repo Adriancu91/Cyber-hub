@@ -1,0 +1,16 @@
+
+== runda întâi: 2.400 + 400 de pași ==
+a1: memoria 86.15 %  nevăzuți 4.08 %  văzuți 81.38 %  pe atribut (nevăzuți) data 0.0 univ 6.5 oras 3.3 spec 3.1 firma 7.4 oras_f 4.2  14.7 min în total
+a2: memoria 85.86 %  nevăzuți 4.47 %  văzuți 65.20 %  pe atribut (nevăzuți) data 0.0 univ 10.7 oras 3.4 spec 5.1 firma 4.8 oras_f 2.8  17.2 min în total
+b1: memoria 21.75 %  nevăzuți 4.47 %  văzuți 33.93 %  pe atribut (nevăzuți) data 0.0 univ 3.8 oras 2.6 spec 5.9 firma 7.0 oras_f 7.5  17.0 min în total
+b2: memoria 29.15 %  nevăzuți 3.65 %  văzuți 48.83 %  pe atribut (nevăzuți) data 0.0 univ 5.5 oras 3.8 spec 4.6 firma 3.3 oras_f 4.7  24.6 min în total
+(a) 4.28 %  (b) 4.06 %  zgomot 0.82 p.  (b)/(a) 0.95  (b)-(a) -0.22 p.  3×zgomot 2.46 p.
+(b) ≥ 2×(a): False;  (b)−(a) > 3×zgomot: False  →  NU TRECE
+
+== runda a doua: 7.200 + 1.200 de pași ==
+a1: memoria 100.00 %  nevăzuți 10.38 %  văzuți 99.45 %  pe atribut (nevăzuți) data 0.7 univ 17.6 oras 6.2 spec 9.3 firma 23.8 oras_f 4.7  43.0 min în total
+a2: memoria 99.96 %  nevăzuți 6.67 %  văzuți 99.20 %  pe atribut (nevăzuți) data 0.3 univ 18.8 oras 3.4 spec 7.9 firma 6.0 oras_f 3.6  46.1 min în total
+b1: memoria 99.93 %  nevăzuți 32.15 %  văzuți 99.42 %  pe atribut (nevăzuți) data 23.3 univ 27.3 oras 33.1 spec 48.2 firma 35.5 oras_f 25.5  45.2 min în total
+b2: memoria 99.85 %  nevăzuți 61.20 %  văzuți 99.62 %  pe atribut (nevăzuți) data 14.6 univ 62.4 oras 65.9 spec 72.5 firma 83.3 oras_f 68.5  48.2 min în total
+(a) 8.53 %  (b) 46.67 %  zgomot 29.05 p.  (b)/(a) 5.48  (b)-(a) 38.15 p.  3×zgomot 87.15 p.
+(b) ≥ 2×(a): True;  (b)−(a) > 3×zgomot: False  →  NU TRECE

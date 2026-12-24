@@ -1,1 +1,1 @@
-ocupat · început 2026-12-24 06:20 (aceeași sesiune, din 01:15) · sarcina: proba-d, runda a doua, ultimul braț (b2) · estimat gata: 07:25
+liber · terminat 2026-12-24 05:50 · următorul pas: niciunul (GATA, proba-d predată; aștept o notă a centrului)

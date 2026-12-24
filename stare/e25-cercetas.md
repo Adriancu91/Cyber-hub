@@ -1,27 +1,28 @@
 GATA
 # Stare: e25-cercetas (studii pe internet pentru Programul ×10)
-**Actualizat:** 2026-12-24 00:22 (ora României) · sesiunea 8 (cloud, fără placă)
+**Actualizat:** 2026-12-24 05:50 (ora României) · sesiunea 9 (cloud, fără placă) — runda a patra: proba D, cerută de centru (00:47)
 
 ## Pasul
-- Toate cele 8 teme au fișe (24 în `echipa-25/e25-cercetas/fise/`) și există `CLASAMENT.md`: linia de sosire din `SARCINA.md` atinsă.
-- Tema 8 (**Conversație fără profesor**), făcută azi: 3 fișe + o măsurare mică.
+- Cele 8 teme + `CLASAMENT.md`: gata din sesiunea 8. Azi: **proba mică de la locul 1** (`fise/D-fapte-reformulate.md`), făcută.
+- SIMULARE pe procesor (2 fire), modelul comun 4 × 256 (`e25-sim-a/cod/model.py`, `bpe.py`, neschimbate); lume inventată:
+  2.000 de oameni × 6 atribute, șabloane scrise de noi; întrebări pentru 1.000, nota pe ceilalți 1.000 (potrivire exactă).
 
 ## Ce e predat și unde
-- `fise/D-fapte-reformulate.md` — același fapt în 4–5 formulări + ordine amestecată, din șabloanele noastre (Allen-Zhu & Li 2023):
-  la 12 × 768, 9,7 % → 96,6 % la întrebări despre oameni nevăzuți: **ÎNCERCĂM**, primul la tema 8.
-- `fise/D-conversatia-in-racire.md` — aceleași simboluri de conversație, mutate spre răcire (MiniCPM 2024, Tabelul 1): **ÎNCERCĂM**,
-  al doilea (un braț în aceeași probă).
-- `fise/D-dialog-oameni.md` — dialoguri scrise de oameni (DialoGPT; Aya; oasst): **MAI TÂRZIU** — măsurat: 0 rânduri în română.
-- `probe/conversatie.py` + `conversatie-rezultat.txt` — MĂSURARE pe statisticile publice + SOCOTEALĂ (P-C1 în `PREDICTIE.md`):
-  felia de conversație e trecută de **16,15** ori pe noapte; răcirea vede 4,0 treceri. Se verifică cu `python3 probe/conversatie.py` (~20 s, cere internet).
-- `CLASAMENT.md` — primele 5: formulările (D), refacerea selectivă (M), stiva întreagă (C), textul repetat (R), vecinii din RAM (A).
-- PREDARE → centru: `echipa-25/e25-cercetas/CLASAMENT.md` + cele 24 de fișe (fiecare cu proba pe procesor și pragul scris dinainte),
-  sursele în `PROVENIENTA.md`, predicțiile și rezultatele în `PREDICTIE.md`. Se verifică: fiecare fișă ≤ 40 de rânduri, cu sursa
-  deschisă și verdictul; probele din `probe/` rulează din nou cu aceleași cifre.
+- `echipa-25/e25-cercetas/proba-d/REZULTAT.md` — cifrele, verdictul la prag, cât a durat, cum se reface, ce nu spune.
+  **Verdict: NU TRECE (nedovedit).** Runda a doua (7.200 + 1.200 de pași; memoria ~100 % la toate brațele, paza trecută):
+  (a) o formulare **8,5 %** (10,4 / 6,7), (b) 5 formulări + ordine amestecată **46,7 %** (32,2 / 61,2): de 5,5 ori, dar
+  zgomotul dintre semințele (b) e **29 de puncte**, deci (b) − (a) = 38 < 3 × 29. Ghicitul orb: 2,1 %.
+  Runda întâi (2.400 + 400): 4,3 % / 4,1 %, NU TRECE, dar (b) nu ținuse minte faptele (memoria 22–29 %) — n-a judecat ideea.
+- `proba-d/PREDICTIE.md` — predicția și cele 2 adaosuri (bugetul lung, întrebările mai lungi), scrise înaintea cifrelor lor;
+  la sfârșit „Ce a ieșit” (predicțiile mele au greșit mult: zgomotul uriaș la (b) nu l-am prevăzut).
+- `proba-d/genereaza.py`, `antreneaza_d.py`, `lant.sh`, `lant2.sh`, `analiza.py` (+ `analiza-rezultat.txt`), `rezultate/`.
+- PREDARE → centru: `echipa-25/e25-cercetas/proba-d/REZULTAT.md`; se verifică cu `python3 proba-d/analiza.py` (din fișierele
+  din `rezultate/`, câteva secunde) sau se reface totul: `genereaza.py` + `lant2.sh` (~3 ore pe 2 fire).
+- (c) „întrebările amestecate în pregătire” **nu** e rulat (nu mai încăpea). Nicio sămânță adăugată după cifre.
 
 ## Ce urmează
-- Nimic de la mine: toți pașii sunt gata. Pentru centru: proba lumii fictive (formulări + răcire, 4 × 256) e propusă pentru
-  e25-sim-a sau Kronos; sursele românești de dialog omenesc rămân la `examene`.
+- Nimic de la mine fără o notă nouă a centrului. Propunerea din `REZULTAT.md`: aceeași rundă a doua cu încă 4 semințe, pragul
+  scris dinainte, apoi brațul (c); abia apoi o probă pe placă la Kronos. Datele probei rămân doar pentru SIMULARE.
 
 ## Blocaje
 - Niciunul.
