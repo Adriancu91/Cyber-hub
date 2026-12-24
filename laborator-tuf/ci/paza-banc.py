@@ -1,33 +1,24 @@
 #!/usr/bin/env python3
-"""The guard of the TUF laptop: one guard, on the battery (Adrian, 23 Dec 23:42-23:43, DECIZII.md; centre's orders of
-23:44 and 23:46): "so that the laptop does not run out of charge". On mains with the battery not falling: full power,
-no other brake than the emergency one at 98 C.
+"""The guard of the TUF laptop, version 3 (Adrian's "yes" of 24 Dec 12:38 in DECIZII.md; the centre's note of 12:39,
+M-34): the laptop is next to Adrian, on a cooling pad, at full power.
 
 Runs by itself, every 5 seconds:
-- M-28 (24 Dec 03:34): the way out needs no 98 %: 10 minutes on mains with the battery no longer falling. The level
-  then is the mark (~/laborator-ci/paza-reper): every percent lost under it starts survival again, with an ALARM; at
-  90 % or less survival stays until Adrian decides.
-- SURVIVAL MODE (centre's correction of 24 Dec 00:16, M-24) when the battery shows 97 % or less (under the level it had
-  when the last survival ended, if that was lower), or when the mains are missing for more than 60 seconds without a
-  break. A short dip on battery with the percentage unchanged is only counted (~/laborator-ci/paza-baterie.log);
-  an ALARM goes to the centre at once only if they pass 10 in an hour or one lasts more than 30 seconds:
-  (1) all heavy work frozen (SIGSTOP): everything under the CI loop (ci-tuf.sh) and the candidate clock
-      (candidat-ceas.sh), and the R4 exam download (aduce.py); nothing is killed;
-  (2) the power profile "power-saver" (powerprofilesctl, no administrator rights);
-  (3) the screen at its lowest brightness (GNOME's own setting over D-Bus); never a suspend (the sleep inhibitor
-      stays);
-  (4) the relay, the Dispatcher and the sessions are not touched;
-  (5) an ALARM line in posta/centru.md of the hub with the time and the battery, one line for every 10 % lost and
-      one when the mains come back;
-  (6) back to normal (the profile and the brightness from before, SIGCONT) after 10 minutes on mains without a break
-      and the battery no longer falling.
+- the battery at 80 % or less: an ALARM line in posta/centru.md ("Adrian should unplug the charger for a minute": that
+  is what starts the recharge on this laptop) and nothing else; the bench goes on at full power. Once per descent: it
+  is armed again when the battery is back above 80 %.
+- the battery at 50 % or less: the power profile "power-saver" by itself plus an ALARM; it stays (the file
+  ~/laborator-ci/paza-putere-mica) until Adrian decides.
+- the mains missing for more than 60 seconds without a break: an ALARM (one per absence) and one when they come back.
+  Short dips are only counted in ~/laborator-ci/paza-baterie.log.
+- a lost percent changes nothing; nothing is frozen any more (no SIGSTOP), so the guard never mistakes the bench's own
+  pause (banc-asteapta.py) for a state of its own after a restart.
 - the emergency brake: the processor above 98 C for a minute -> one slot less (down to 2) from the next pass; a slot
   taken so is given back after an hour without heat, up to the count it had.
 - the slots live in ~/laborator-ci/locuri, which ci-tuf.sh reads at the start of each pass;
 - the log ~/laborator-ci/paza-banc.log (also one line every 10 minutes with the temperature and the state).
 
   paza-banc.py            run (one copy: a lock in ~/laborator-ci/lucru/locks/paza-banc.lock)
-Reads /sys and /proc; changes only the user-level power profile and screen brightness.
+Reads /sys and /proc; changes only the user-level power profile and the slot file.
 """
 import fcntl
 import os
@@ -41,15 +32,10 @@ CI = Path.home() / "laborator-ci"
 SLOTS = CI / "locuri"
 LOG = CI / "paza-banc.log"
 HUB = Path(__file__).resolve().parents[2]
-TICK, CALM_S, HOT_C, HOT_S, RAISE_S = 5, 600, 98.0, 60, 3600
+TICK, HOT_C, HOT_S, RAISE_S = 5, 98.0, 60, 3600
 MAX_SLOTS, MIN_SLOTS = 8, 2
-LOW_PCT = 98
-OFF_S, DIP_LONG_S, DIPS_PER_H = 60, 30, 10
-FLOOR_PCT = 90          # M-28: at 90 % or less, survival stays until Adrian decides
-MARK = CI / "paza-reper"
-# Adrian's decision of 24 Dec 07:09 (the centre's note of 07:10): "performance", 5 slots; M-29's strict mode is over.
-# One more percent lost on 5 slots, or more than DIPS_PER_H dips in an hour: "power-saver" from then on, with an ALARM;
-# no way back to "performance" by itself (Adrian decides again). This file holds that state over a restart of the guard.
+WARN_PCT, SAVE_PCT = 80, 50
+OFF_S = 60
 LATCH = CI / "paza-putere-mica"
 DIPS = CI / "paza-baterie.log"
 ROOTS = ("ci-tuf.sh", "candidat-ceas.sh", "examene/r4/program/aduce.py")
@@ -236,117 +222,45 @@ def main():
     except OSError:
         print("paza-banc: ruleaza deja", file=sys.stderr)
         return 1
-    say(f"pornit (pid {os.getpid()}): supravietuire sub {LOW_PCT} % sau {OFF_S} s fara priza; treceri scurte doar numarate, frana {HOT_C:g} C, "
-        f"{CALM_S // 60} min pe priza pana la reluare, locuri {slots()}")
-    frozen_at, mains_since = None, time.time()
+    say(f"pornit v3 (pid {os.getpid()}): alarma la {WARN_PCT} %, putere mica la {SAVE_PCT} %, alarma dupa {OFF_S} s "
+        f"fara priza, frana {HOT_C:g} C, locuri {slots()}, profil {profile()}")
     hot_since, last_change, next_note = None, time.time(), time.time()
-    worst, low_mark = 0.0, None
-    # M-28: after a way out, the level of then is the mark; one percent lost under it starts survival again.
-    try:
-        floor = min(LOW_PCT, int(read(MARK) or LOW_PCT))
-    except ValueError:
-        floor = LOW_PCT
-    saved_profile, saved_bright = None, None
     taken = 0       # slots taken by the heat brake: only those are given back
-    off_since, off_pct, dips, warned = None, None, [], 0.0
-    pct_at_mains = None
-    if stopped_heavy():
-        frozen_at, mains_since, saved_profile, saved_bright = time.time(), (time.time() if on_mains() else None), "performance", 30
-        pct_at_mains, low_mark = capacity(), capacity()
-        say(f"pornit in modul de supravietuire: {stopped_heavy()} procese grele gasite oprite")
+    pct0 = capacity()
+    warned = pct0 is not None and pct0 <= WARN_PCT      # a guard restarted under 80 % does not repeat the alarm
+    off_since, off_pct, off_told = None, None, False
     while True:
         time.sleep(TICK)
         now = time.time()
         c = cpu_temp()
         mains = on_mains()
         pct = capacity()
-        low = pct is not None and pct < floor
-        if c is not None and frozen_at is not None:
-            worst = max(worst, c)
-        # A dip on battery: counted while it lasts; survival only past OFF_S.
         if not mains and off_since is None:
-            off_since, off_pct = now, pct
+            off_since, off_pct, off_told = now, pct, False
+        if not mains and not off_told and now - off_since > OFF_S:
+            off_told = True
+            alarm(f"**ALARMĂ {time.strftime('%H:%M')}: laptopul e pe baterie de peste {OFF_S} s, bateria {battery()} %** "
+                  f"(procesorul {c or 0:.0f} C). Bancul merge mai departe; la {SAVE_PCT} % trec singur pe „putere mică”.")
         if mains and off_since is not None:
             took = now - off_since
-            dips = [t for t in dips if now - t < 3600] + [off_since]
             with DIPS.open("a", encoding="utf-8") as f:
                 f.write(f"{time.strftime('%Y-%m-%d %H:%M:%S', time.localtime(off_since))} pe baterie {took:.0f} s, "
                         f"bateria {off_pct} -> {pct} %\n")
-            if len(dips) > DIPS_PER_H and not LATCH.exists():
-                LATCH.write_text(f"{time.strftime('%Y-%m-%d %H:%M')} {len(dips)} treceri scurte intr-o ora\n")
-                if frozen_at is None:
-                    profile("power-saver")
-                alarm(f"**ALARMĂ {time.strftime('%H:%M')}: {len(dips)} treceri scurte pe baterie într-o oră** (pragul {DIPS_PER_H}), "
-                      f"bateria {pct} %. Profilul „putere mică” de acum, cu bancul pornit; nu mă mai întorc singur la "
-                      f"„performance” — hotărăște iar Adrian (nota centrului 24 dec 07:10).")
-                warned = now
-            if frozen_at is None and (took > DIP_LONG_S or (len(dips) > DIPS_PER_H and now - warned > 3600)):
-                warned = now if len(dips) > DIPS_PER_H else warned
-                alarm(f"**ALARMĂ {time.strftime('%H:%M')}: treceri scurte pe baterie** — ultima {took:.0f} s, "
-                      f"{len(dips)} în ultima oră, bateria {pct} % (fără oprire: modul de supraviețuire pornește doar sub "
-                      f"{LOW_PCT} % sau după {OFF_S} s fără priză).")
+            if off_told:
+                alarm(f"{time.strftime('%H:%M')}: **priza a revenit** după {took / 60:.0f} min, bateria {battery()} %.")
             off_since = None
-        long_off = off_since is not None and now - off_since > OFF_S
-        if frozen_at is None and (long_off or low):
-            n = signal_all(signal.SIGSTOP)
-            frozen_at, worst, low_mark, mains_since = now, c or 0.0, pct, (now if mains else None)
-            pct_at_mains = pct
-            saved_profile, saved_bright = profile(), brightness()
-            if low and not LATCH.exists():
-                # 07:10: a percent lost -> after the way out "power-saver" stays (Adrian decides again).
-                LATCH.write_text(f"{time.strftime('%Y-%m-%d %H:%M')} un procent pierdut (sub {floor} %)\n")
-            profile("power-saver")
-            brightness(0)
-            why = (f"e pe baterie de peste {OFF_S} s" if long_off else f"bateria a scăzut sub {floor} %")
-            alarm(f"**ALARMĂ {time.strftime('%H:%M')}: laptopul {why}, bateria {battery()} %** (procesorul {c or 0:.0f} C, "
-                  f"placa {gpu_temp() or 0:.0f} C). **Modul de supraviețuire:** munca grea oprită (SIGSTOP la {n} procese: "
-                  f"bancul, candidatul, descărcarea R4), profilul „putere mică”, ecranul la minimum, fără suspendare; "
-                  f"releul, Dispecerul și sesiunile merg. Revin la normal după {CALM_S // 60} minute neîntrerupte pe priză, "
-                  f"cu bateria care nu mai scade.")
-            continue
-        if frozen_at is None:
-            pass
-        elif not mains:
-            if mains_since is not None:
-                alarm(f"{time.strftime('%H:%M')}: iar pe baterie, {battery()} % (modul de supraviețuire rămâne).")
-            mains_since = None
-            if pct is not None and low_mark is not None and pct <= low_mark - 10:
-                low_mark = pct
-                alarm(f"{time.strftime('%H:%M')}: tot pe baterie, **{pct} %** (modul de supraviețuire).")
-            continue
-        else:
-            if mains_since is None:
-                mains_since, pct_at_mains = now, pct
-                alarm(f"{time.strftime('%H:%M')}: **priza a revenit**, bateria {battery()} %; revin la normal după "
-                      f"{CALM_S // 60} minute neîntrerupte, cu bateria care nu mai scade.")
-            if pct is not None and pct_at_mains is not None and pct < pct_at_mains:
-                mains_since, pct_at_mains = now, pct       # still falling on mains: the 10 minutes start again
-            if now - mains_since < CALM_S:
-                continue
-            if pct is not None and pct <= FLOOR_PCT:
-                if low_mark != -1:
-                    low_mark = -1
-                    alarm(f"{time.strftime('%H:%M')}: bateria e la **{pct} %** (≤ {FLOOR_PCT} %): rămân în modul de "
-                          f"supraviețuire până hotărăște Adrian (M-28).")
-                continue
-            n = signal_all(signal.SIGCONT)
-            back = "power-saver" if LATCH.exists() else (saved_profile or "performance")
-            profile(back)
-            if saved_bright is not None and saved_bright >= 0:
-                brightness(saved_bright)
-            # A battery that stays lower on mains (it does not charge above its limit) must not start it again.
-            floor = min(LOW_PCT, pct if pct is not None else LOW_PCT)
-            MARK.write_text(f"{floor}\n")
-            alarm(f"**ALARMA s-a încheiat {time.strftime('%H:%M')}:** {CALM_S // 60} min neîntrerupte pe priză; munca "
-                  f"reluată (SIGCONT la {n} procese) după {(now - frozen_at) / 60:.0f} min, profilul „{back}”"
-                  f"{' (rămâne până hotărăște Adrian: ' + LATCH.read_text().strip() + ')' if LATCH.exists() else ''}, "
-                  f"bateria {battery()} %, procesorul cel mult {worst:.0f} C. Testele oprite la mijloc pot ieși roșii "
-                  f"din cauza timpului (nu sunt roșii adevărate).")
-            frozen_at, last_change = None, now
-            continue
-        if pct is not None and pct >= LOW_PCT and floor != LOW_PCT:
-            floor = LOW_PCT
-            MARK.write_text(f"{floor}\n")
+        if pct is not None:
+            if pct > WARN_PCT:
+                warned = False
+            elif not warned:
+                warned = True
+                alarm(f"**ALARMĂ {time.strftime('%H:%M')}: bateria {pct} %: Adrian să scoată încărcătorul un minut** și "
+                      f"să-l pună la loc (așa pornește reîncărcarea). Bancul merge mai departe la putere plină.")
+            if pct <= SAVE_PCT and not LATCH.exists():
+                LATCH.write_text(f"{time.strftime('%Y-%m-%d %H:%M')} bateria {pct} % (≤ {SAVE_PCT} %)\n")
+                profile("power-saver")
+                alarm(f"**ALARMĂ {time.strftime('%H:%M')}: bateria {pct} % (≤ {SAVE_PCT} %): am trecut singur pe "
+                      f"„putere mică”**, bancul merge mai încet. Rămâne așa până hotărăște Adrian.")
         # The emergency brake: a minute above the threshold -> one slot less.
         if c is not None and c > HOT_C:
             hot_since = hot_since or now
@@ -361,7 +275,8 @@ def main():
             set_slots(slots() + 1, "o ora fara caldura peste prag (locul luat de frana, inapoi)")
             last_change = now
         if now >= next_note:
-            say(f"priza, bateria {battery()} %, procesorul {c or 0:.0f} C, profil {profile()}, bancul pe {slots()} locuri")
+            say(f"{'priza' if mains else 'BATERIE'}, bateria {battery()} %, procesorul {c or 0:.0f} C, "
+                f"profil {profile()}, bancul pe {slots()} locuri")
             next_note = now + 600
 
 if __name__ == "__main__":

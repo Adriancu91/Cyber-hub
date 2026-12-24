@@ -1,9 +1,9 @@
 # Stare: Laboratorul TUF (`laborator-tuf`)
 
-**Actualizat:** 2026-12-24 11:00 (ora României) · **de:** sesiunea Laborator TUF — **laptopul oprit ~2 h de Adrian (mutare, 11:00)**; **rezerva: navigatorul** caută în pagină (Ctrl+F), mărește (+ / − / 0) și arată tot istoricul (Ctrl+H), pe `wip/tuf-nav-cauta` (`c2d127a`, QEMU 5 / 5, de unit de OS); **Wikipedia nouă** verigile 1–4 (551.002 articole; pentru `wiki_nou` aștept fișierele lui Kronos); **bateria**: „putere mică” fixată de la 09:37, citirile răspund notei 10:10; L1–L4, L6, L7 gata, L5 pe 25 dec.
+Actualizat: 2026-12-24 14:23 (ora României) · de: Laborator TUF
 
 ## Acum
-- **Bancul (Adrian 07:09 „5 locuri”, nota centrului 07:10):** 5 locuri; de la 09:37 „putere mică” fixată (un procent pierdut, 96 → 95 %), până hotărăște Adrian. O singură pază, pe baterie (`paza-banc.py`): supraviețuire la 1 % pierdut sau 60 s fără priză; podeaua 90 %; trecerile scurte în `~/laborator-ci/paza-baterie.log`. Citiri pe oră la :43 (`citiri-zi.py`). Frâna de urgență la 98 °C.
+- **Bancul (Adrian 12:38 „da”, nota centrului 12:39, M-34):** putere plină („performance”), 8 locuri, laptopul pe masa de răcire. Paza v3 pe baterie (`paza-banc.py`): 80 % = ALARMĂ, 50 % = „putere mică” singur + ALARMĂ, priza lipsă > 60 s = ALARMĂ; nu mai oprește nimic. Citiri pe oră la :43 (`citiri-zi.py`, cu „zile până la 80 %”). Frâna de urgență la 98 °C.
 - **Bucla #97** sare acum ramurile `wip/*` unite în `main` sau neatinse de 2 zile (`ci/alege-ramura.sh`): pe 20 dec pierdea câte 2 h 20 min pe ramuri vechi de e-mail.
 - **C-203:** băncile 3.4 / 3.5 unite în `main` (stick, SATA, NVMe, 126 MiB, `--kingston`: trec). `cand-766c` publicat după un HTTP 408; `candidat-ceas.sh` reia singur încărcarea.
 - **E-mailul** e unit în `main` complet (până la agrafa din listă, P6-TUF-115 + P6-547); **oprit până după mutare** (C-203).
@@ -35,5 +35,5 @@
 
 ## Blocaje / nevoie de Adrian
 - Doar Adrian: Wi-Fi pasul 6 („DA” + firmware). Cheia de semnare: **făcută** (22 dec ~10:10); pentru proba e-mailului pe un cont adevărat, o parolă de aplicație pusă de el pe stick.
-- Aștept Adrian: un „da” nou pentru simulările pe placa video (PASUL-1b stă). Paza bancului ține doar cât rulează procesul ei (nu pornește singură după o repornire). Trezirile programate țin doar cât sesiunea e deschisă.
+- Aștept Adrian: un „da” nou pentru simulările pe placa video (PASUL-1b stă). După o repornire NU pornesc singure: paza bancului (`paza-banc.py`), citirile pe oră (`citiri-zi.py`) și curierul (`posta.py paza`, Monitorul sesiunii). Trezirile programate țin doar cât sesiunea e deschisă.
 - L4 gata: `diapozitive` și `diapozitive-editare` trec în QEMU (24 dec 07:18); ramura `wip/tuf-pptx-edit` așteaptă unirea de OS.

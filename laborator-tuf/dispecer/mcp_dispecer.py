@@ -64,7 +64,7 @@ WAKEABLE = ["kronos-exec", "laborator-tuf"]
 POSTA_IDS = ["centru"] + BOXES
 COMMAND_INSTRUCTIONS = ("Dispecerul (comenzi), C-208: doar centrul trimite. `trimite` scrie mesajul în hub (posta/<sesiune>.md) "
                         "și abia apoi îl dă curierului; `trezeste` cere unei sesiuni să-și citească poșta; `posta` arată cutiile. "
-                        "Paze: listă fixă de sesiuni, cel mult 6 mesaje pe oră și 30 pe zi pe sesiune, 1.500 de caractere, "
+                        "Paze: listă fixă de sesiuni, cel mult 6 mesaje pe oră pe sesiune, 1.500 de caractere, "
                         "fără chei sau adrese. Un mesaj nu e o aprobare: aprobările stau doar în DECIZII.md.")
 COMMAND_TOOLS = [
     {"name": "trimite", "title": "Trimite un mesaj unei sesiuni",

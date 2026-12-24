@@ -6,6 +6,7 @@ every guard of C-208 §10, and the new read tools on the real hub (read only).
     python3 proba-dispecer2.py          one line per check; exit code 0 = all passed"""
 import importlib.util
 import json
+import time
 import os
 import subprocess
 import sys
@@ -176,6 +177,13 @@ def run(pub, phone, public, bare, state):
     # (5) at most 6 an hour per box (the wake-up above counts too).
     results = [call(pub, ctok, "trimite", {"sesiune": "navigator", "text": f"Proba C-208 nr {i}"})[2] for i in range(7)]
     check(results[:6] == [False] * 6 and results[6] is True, f"limita: 6 mesaje pe oră către o sesiune, al 7-lea refuzat ({results})")
+    # (5b) Adrian, 24 Dec 12:54: no limit per day: 40 earlier sends to one box in the last 23 hours (5 an hour, all
+    # older than an hour) do not stop the next one.
+    with open(os.path.join(state, "livrari.jsonl"), "a") as f:
+        for i in range(40):
+            f.write(json.dumps({"op": "trimite", "catre": "grup", "t": time.time() - 3700 - i * 1950}) + "\n")
+    ok_day = call(pub, ctok, "trimite", {"sesiune": "grup", "text": "Proba C-208 dupa 40 pe zi"})[2] is False
+    check(ok_day, "fără limită pe zi: al 41-lea mesaj din 24 h către o sesiune trece (6 pe oră rămân)")
 
     # (6) two at once: the lock gives distinct numbers, both land.
     outs = []

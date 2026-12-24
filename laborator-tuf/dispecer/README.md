@@ -93,7 +93,7 @@ Aprobată de Adrian pe 22 dec 22:54. Schița: §3.2–3.3, §10 (pazele), §11.
 
 ### Pazele (C-208 §10, fiecare probată)
 - Sesiunile sunt pe o listă fixă: `cyber-universe`, `kronos`, `kronos-exec`, `navigator`, `cyber-gpu`, `laborator-tuf`, `grup`.
-- Cel mult 6 mesaje pe oră și 30 pe zi pe sesiune. Trezirile se numără și ele.
+- Cel mult 6 mesaje pe oră pe sesiune; trezirile se numără și ele. Limita de 30 pe zi a scos-o Adrian pe 24 dec 12:54 (`DECIZII.md`).
 - Cel mult 1.500 de caractere. Se refuză orice seamănă cu o cheie, un token, o parolă, un IP sau o adresă `.ts.net`.
 - Același `M-<n>` nu se livrează de două ori. Curierul pune doar `livrat` sau `nelivrat`; `citit` și `făcut` le pune numai sesiunea.
 - Când Kronos e în antrenare, executantul primește doar mesaje urgente.

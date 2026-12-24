@@ -41,7 +41,8 @@ BOXES = {
     "navigator": {"mesaj": None}, "cyber-gpu": {"mesaj": None}, "laborator-tuf": {"mesaj": "(laboratorul)"},
     "grup": {"mesaj": None},
 }
-PER_HOUR, PER_DAY, MAX_TEXT = 6, 30, 1500
+# Adrian, 24 Dec 12:54 (DECIZII.md): no limit per day any more; the 6 an hour stay.
+PER_HOUR, MAX_TEXT = 6, 1500
 SECRET = re.compile(r"(\.ts\.net|\b\d{1,3}(\.\d{1,3}){3}\b|gh[pousr]_[A-Za-z0-9]{20,}|github_pat_|sk-[A-Za-z0-9_-]{16,}"
                     r"|-----BEGIN|\b[A-Fa-f0-9]{40,}\b|\b[A-Za-z0-9_-]{48,}\b|parol[aă]\s*[:=])", re.I)
 ROW = re.compile(r"^- (M-(\d+)) · (\d{4}-\d\d-\d\d \d\d:\d\d) · (\S+) → (\S+) · (\w+) · \*\*(\w+)([^*]*)\*\*")
@@ -98,11 +99,8 @@ def note(entry):
 def check_rate(box, t):
     sent = [e for e in ledger() if e.get("op") in ("trimite", "trezeste") and e.get("catre") == box]
     hour = sum(1 for e in sent if t - e["t"] < 3600)
-    day = sum(1 for e in sent if t - e["t"] < 86400)
     if hour >= PER_HOUR:
         raise Refused(f"limita: {PER_HOUR} mesaje pe oră către {box} (are {hour}); mai încearcă peste un timp")
-    if day >= PER_DAY:
-        raise Refused(f"limita: {PER_DAY} mesaje pe zi către {box} (are {day})")
 
 
 def clean_text(text):
