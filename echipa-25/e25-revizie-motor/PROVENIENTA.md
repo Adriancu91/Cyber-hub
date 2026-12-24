@@ -87,3 +87,11 @@ Doar citire și socoteli. Nu am scris și nu am copiat cod. Nu am folosit nicio 
 - **Cyber-GPU** (citire, `253b531`): `crates/nvidia-ga104/src/vram_window.rs`, `train_step.rs` (batch_uploads).
 - **Hub:** `rezultate/os-automat/2026-12-24/ciclu-20261224-1144.txt`, `ciclu-20261224-1149.txt`, `agent-20261224.txt`, `gpu-jurnal-594.txt` (distanța dintre rânduri, socotită cu awk), `gpu-jurnal-596.txt`;
   `placa/coada-os.md`, `placa/coada-os-stare.md`, `placa/coada-os-amanate.md`.
+
+## Sesiunea 9 (24 dec 2026, 13:32–13:45): PARITATE-8, proba-jucărie Q8-COL
+- **OS** (citire, `main` la `4022d32b`; commitul `ca2d9466` P6-602): `kernel/src/drivers/gpu_i14.rs` (acc_n, check_clip, rândurile pierderii și normei, semnătura punctului, ordinea pregătire / oracol),
+  `gpu_tur.rs`, `shell/mod.rs`, `shell/antrenare_mini.rs` (window_starts_513, Loturi513, RECENT_513), `shell/antrenare_ferestre.rs` (Bucati513).
+- **Cyber-GPU** (citire, `g0-g2-fundatie` la `9caf7db`): `crates/nvidia-ga104/src/grad_accum.rs` (opt_scale, mixed_uploads, check_clip, clip_threshold), `train_step.rs` (xent: S / n; LOSS_SCALE_513),
+  `q8_train.rs` (Product::Dw: scările pe coloană; need), `tools/nak/q8_div.glsl` (q8_round, q8_scale).
+- **Hub:** `echipa-25/e25-revizie-os/RUNDA-5.md` (trecerea 4, ca să nu repet), `stare/cyber-universe.md`, `B-PORNIRE.md` (al meu).
+- **Q8-COL:** `sim-q8-coloane/q8col.py`, scris de noi după regula de rotunjire de mai sus; numere aleatoare din numpy (Gauss, Student 3), fără text și fără model; numpy (BSD).

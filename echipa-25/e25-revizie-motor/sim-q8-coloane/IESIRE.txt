@@ -1,0 +1,24 @@
+gauss    samanta 1  12 x 2 (Kronos)  eroarea relativa 1.25919%
+gauss    samanta 1  6 x 4 (A2)       eroarea relativa 1.20437%
+gauss    samanta 1  3 x 8 (B)        eroarea relativa 1.14636%
+gauss    samanta 1  3 x 8 fata de 6 x 4: -4.82%
+gauss    samanta 2  12 x 2 (Kronos)  eroarea relativa 1.25553%
+gauss    samanta 2  6 x 4 (A2)       eroarea relativa 1.20113%
+gauss    samanta 2  3 x 8 (B)        eroarea relativa 1.14425%
+gauss    samanta 2  3 x 8 fata de 6 x 4: -4.74%
+gauss    samanta 3  12 x 2 (Kronos)  eroarea relativa 1.26435%
+gauss    samanta 3  6 x 4 (A2)       eroarea relativa 1.20607%
+gauss    samanta 3  3 x 8 (B)        eroarea relativa 1.14827%
+gauss    samanta 3  3 x 8 fata de 6 x 4: -4.79%
+student3 samanta 1  12 x 2 (Kronos)  eroarea relativa 7.11797%
+student3 samanta 1  6 x 4 (A2)       eroarea relativa 5.62289%
+student3 samanta 1  3 x 8 (B)        eroarea relativa 4.43031%
+student3 samanta 1  3 x 8 fata de 6 x 4: -21.21%
+student3 samanta 2  12 x 2 (Kronos)  eroarea relativa 7.19771%
+student3 samanta 2  6 x 4 (A2)       eroarea relativa 5.72714%
+student3 samanta 2  3 x 8 (B)        eroarea relativa 4.53330%
+student3 samanta 2  3 x 8 fata de 6 x 4: -20.85%
+student3 samanta 3  12 x 2 (Kronos)  eroarea relativa 7.21857%
+student3 samanta 3  6 x 4 (A2)       eroarea relativa 5.72899%
+student3 samanta 3  3 x 8 (B)        eroarea relativa 4.56075%
+student3 samanta 3  3 x 8 fata de 6 x 4: -20.39%

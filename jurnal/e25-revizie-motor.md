@@ -6,3 +6,4 @@
 - 2026-12-24 11:11: nota 10:10: B-PORNIRE pe perechea (a) (verificarea 3 față de semnătura lui A2; DP pe S230 = dovada la octet a măririi; dosarul B pe stick cu 6 fișiere); PREDICTIE-MEMORIA scrisă înaintea probelor; (2)–(3) așteaptă cifrele.
 - 2026-12-24 11:45 · sesiunea 7: `NOAPTEA-A2.md` partea 1 (înaintea cifrelor): foaia de citire a lui A2, A2-1 nevăzutele doar în faza pe bucăți, A2-2 alt candidat OS decât noaptea 1; memoria (2) tot așteaptă Q-23.
 - 2026-12-24 12:47 · sesiunea 8: nota 11:42: `M1-BLOCAT.md` (M-1 tace prin construcție, fără „pe parcurs” și fără împingerea ceasului; probabil lent, nu înțepenit; ecranul la distanță probabil fără legătură) și `NOAPTEA-A2.md` / `B-PORNIRE.md` îndreptate (A2 = Q-25 pe 801k, fără amprenta datelor).
+- 2026-12-24 13:45 · sesiunea 9: `PARITATE-8.md` (rețeta la 3 × 8 la fel ca Kronos; diferit doar scara pe coloană a rotunjirii lui dW, Q8-COL: −5 % / −21 % eroare la B față de A2) — a doua diferență a perechii B / A2.
