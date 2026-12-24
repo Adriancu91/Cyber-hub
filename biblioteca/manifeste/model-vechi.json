@@ -1,0 +1,15 @@
+{
+  "reteta": "biblioteca/retete/manuale-en/RETETA-M3.md",
+  "pasul": 0,
+  "rulat": "2026-12-24 23:15, TUF",
+  "intrebare": "https://archive.org/wayback/available?url=ibiblio.org/kuphaldt/socratic/model/model.tar&timestamp=20221231",
+  "raspuns": {
+    "available": true,
+    "status": "200",
+    "timestamp": "20180525164954",
+    "url": "http://web.archive.org/web/20180525164954/http://ibiblio.org:80/kuphaldt/socratic/model/model.tar"
+  },
+  "marime": "necunoscuta (raspunsul nu o da; n-am cerut arhiva)",
+  "adus": "nimic (reteta, pasul 0: copie din 2022 sau mai veche exista)",
+  "nota": "copia cea mai apropiata de 31 dec 2022 e din 25 mai 2018; poate fi mult mai mica decat ModEL de azi"
+}

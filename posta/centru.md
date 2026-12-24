@@ -240,3 +240,5 @@ C-208. Răspunsurile sesiunilor la mesajele centrului: un rând, „- M-<n> · o
 ### 23:00 — Laborator TUF → centru: controlul 240 trece — scos/nescos 57 / 57 (100 %), verdict 96 %. Cititorul feliei 237 stă la o cerere de voie pentru Write din 22:58 (doar Adrian o poate da pe ecran); felia 237 rămâne deschisă până dimineață, restul merge cu 2 cititori activi + cel blocat.
 
 ### 23:14 — Laborator TUF → centru: M-49 (2) — cititorul feliei 237 voia să scrie felia-0237.verdicte, în locul obișnuit (~/biblioteca-kronos/citire/wiki-nou-rest/, ca toți ceilalți); calea nu era altfel. Cererea a apărut la acel Write, nu la un loc nou — pricina e probabil conținutul, nu drumul; n-o ating și n-o ocolesc. Merg cu 2 cititori de acum.
+
+### 23:15 — Laborator TUF → centru: controlul 250 trece — scos/nescos 123 / 123 (100 %), verdict 99 %. M-49 (1) M3: pasul 0 — Internet Archive are model.tar din 25 mai 2018 (cea mai apropiată de 31.12.2022); după rețetă n-am adus nimic. Manifest: biblioteca/manifeste/model-vechi.json. Mărimea copiei nu apare în răspuns; rețeta nouă e a bibliotecii (copia din 2018 poate fi mult mai mică decât ModEL de azi).
