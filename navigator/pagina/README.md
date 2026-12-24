@@ -332,6 +332,10 @@ Model de urmat: `src/arbore.rs` (arborele de probă) și `examples/pagina.rs`.
 - Locurile din `@keyframes` pot fi scrise cu `calc()` (`calc(10%)`, `entry calc(10%)`).
 - `cyber_js` **nu s-a schimbat** în sesiunea asta.
 
+### Sesiunea 52 (24 dec 2026)
+- **`cyber_js` s-a schimbat** (doar viteză, nimic nou de legat): o căutare cu o expresie regulată sare peste pozițiile unde potrivirea nu poate începe (`regex_exec.rs`, `first_units`); `replace` / `match` / `split` / `test` nu mai cheamă `flags` și `exec` când prototipul lui `RegExp` e neschimbat (`regexp_builtins.rs`, `untouched`). Ce vede o pagină rămâne la fel (test262 întreg, la fel).
+- `cyber_pagina` neschimbat în afară de texte.
+
 ### Sesiunea 51 (24 dec 2026)
 - **Liniile dintre coloane și rânduri ca liste (CSS Gaps 1):** `column-rule-width` / `row-rule-width`, `*-rule-color`, `*-rule-style` iau liste cu virgulă, cu `repeat(n, …)` și cel mult un `repeat(auto, …)` (`10px, repeat(2, thin, 5px), repeat(auto, 1px)`). Citite, scrise înapoi și mișcate: repetările cu număr se desfac, două liste se repetă până la cel mai mic multiplu comun; cu `repeat(auto, …)` pe ambele părți, bucățile dinainte și de după trebuie să aibă aceeași lungime, iar interiorul celor două `repeat(auto, …)` merge la cel mai mic multiplu comun; altfel sare dintr-odată. Lățimile mișcate în listă (și `row-rule-width` mereu) sunt rotunjite ca o margine: sub 1px = 1px, peste, în jos la pixeli întregi (CSS Backgrounds 4); `column-rule-width` singur rămâne neschimbat, cum cere testul vechi din `css/css-multicol`.
 - **Scurtăturile noi:** `column-rule`, `row-rule`, `rule` (liste de `lățime || stil || culoare`, cu repetări), `rule-width`, `rule-style`, `rule-color`, `rule-break`, `rule-visibility-items` (ambele direcții deodată), `*-rule-inset` cu `-cap`, `-junction`, `-start`, `-end` (`început sfârșit / început sfârșit`, cu `overlap-join`). Proprietăți noi cunoscute: `column-rule-break` / `row-rule-break` (`none normal intersection`), `column-rule-visibility-items` / `row-rule-visibility-items` (`all around between normal`), `rule-overlap`.
