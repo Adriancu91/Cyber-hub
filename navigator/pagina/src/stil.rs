@@ -79,6 +79,9 @@ pub(crate) struct Styles {
     meant: BTreeMap<(Node, String), String>,
     /// How many `var()` stand in one another now.
     deep: u32,
+    /// The custom properties being worked out now, and from which of them on all are in a cycle (CSS Variables 1, 2.3).
+    resolving: Vec<(Node, String)>,
+    cycle: Option<usize>,
     /// `Pagina::set_view_transition`: for each element that has one, its names with their classes, and the dynamic sheet.
     pub transitions: BTreeMap<Node, (Vec<(String, Vec<String>, bool, bool)>, String)>,
     /// `style` attributes already cut into their declarations, by their text (the same text is asked for again and again).
@@ -387,9 +390,11 @@ pub(crate) fn declarations(t: &str) -> Vec<Decl> {
             Some((v, w)) if w.trim().eq_ignore_ascii_case("important") => (v.trim(), true),
             _ => (v.trim(), false),
         };
-        if v.is_empty() || k.is_empty() || k.contains(|c: char| c.is_whitespace() || c == '{') {
+        // (A custom property may be empty: CSS Variables 1, 2.)
+        if (v.is_empty() && !k.starts_with("--")) || k.is_empty() || k.contains(|c: char| c.is_whitespace() || c == '{') {
             continue;
         }
+        let start = out.len();
         let mut add = |k: &str, v: &str| out.push((k.to_string(), v.to_string(), important));
         match k.as_str() {
             "margin" | "padding" => {
@@ -696,12 +701,26 @@ pub(crate) fn declarations(t: &str) -> Vec<Decl> {
                 }
             }
         }
+        // (A shorthand with a variable is taken apart when the variables are known: CSS Variables 1, 3.2.)
+        if !k.starts_with("--") && v.as_bytes().windows(4).any(|w| w.eq_ignore_ascii_case(b"var(")) {
+            for d in out[start..].iter_mut().filter(|d| d.0 != k && !d.1.starts_with('\u{1}')) {
+                d.1 = format!("\u{2}{k}\u{2}{v}");
+            }
+        }
         // A colour that is none is not a declaration.
         if !(matches!(k.as_str(), "color" | "background-color") && color(v).is_none() && !matches!(v.to_ascii_lowercase().as_str(), "inherit" | "initial" | "unset") && !v.contains('(')) {
-            add(&k, v);
+            out.push((k.to_string(), v.to_string(), important));
         }
     }
     out
+}
+
+/// What a shorthand taken apart later (`"\u{2}margin\u{2}1px 2px"`, its variables known now) says of `longhand`
+/// (or of `alias`, the logical one that stands for it); `None` = the shorthand is not valid so.
+fn later_part(v: &str, longhand: &str, alias: &str) -> Option<Option<String>> {
+    let (k, rest) = v.strip_prefix('\u{2}')?.split_once('\u{2}')?;
+    let l = declarations(&format!("{k}:{rest}"));
+    Some(l.into_iter().find(|d| (d.0 == longhand || d.0 == alias) && !d.1.starts_with('\u{2}')).map(|d| d.1))
 }
 
 /// The declarations of a block, and what is nested in it.
@@ -1237,26 +1256,63 @@ impl Styles {
         if self.deep > 12 {
             return None;
         }
-        let (mut out, mut rest) = (String::new(), v);
+        let (mut out, mut rest, mut failed) = (String::new(), v, false);
         while let Some(i) = rest.find("var(") {
             out.push_str(&rest[..i]);
             let inside = cut(&rest[i + 4..], ')')[0];
+            let next = rest[i + 4..].get(inside.len() + 1..).unwrap_or("");
             let parts = cut(inside, ',');
             let name = parts[0].trim();
+            // (One that is being worked out already: all from it on are in a cycle, and none of them takes a fallback.
+            // The other references are still followed, for the cycles they may close.)
+            if let Some(at) = self.resolving.iter().position(|r| r.0 == el && r.1 == name) {
+                self.cycle = Some(self.cycle.map_or(at, |c| c.min(at)));
+                failed = true;
+                rest = next;
+                continue;
+            }
             self.deep += 1;
             let kept = (self.still || self.fresh) && self.animated.is_empty() && self.starting.is_none() && !self.said;
             let known = if kept { self.meant.get(&(el, name.to_string())).cloned() } else { None };
             let x = known.or_else(|| {
-                let x = self.look(p, el, name, false);
+                let x = self.look(p, el, name, false).filter(|x| x != INVALID);
                 if let Some(x) = x.as_ref().filter(|_| kept) {
                     self.meant.insert((el, name.to_string()), x.clone());
                 }
                 x
             });
-            let x = x.or_else(|| parts.get(1).and_then(|_| self.with_variables(p, el, inside[parts[0].len() + 1..].trim())));
+            // (A fallback that is one `{}` block is what is inside it: CSS Values 5, "arbitrary substitution".)
+            let fallback = |f: &str| -> String {
+                let f = f.trim();
+                match f.strip_prefix('{').and_then(|t| t.strip_suffix('}')) {
+                    Some(t) if cut(&f[1..], '}').len() == 2 && cut(&f[1..], '}')[1].is_empty() => t.trim().to_string(),
+                    _ => f.to_string(),
+                }
+            };
+            let x = if self.cycle.is_some_and(|c| c < self.resolving.len()) { None } else { x.or_else(|| parts.get(1).and_then(|_| self.with_variables(p, el, &fallback(&inside[parts[0].len() + 1..])))) };
             self.deep -= 1;
-            out.push_str(&x?);
-            rest = rest[i + 4..].get(inside.len() + 1..).unwrap_or("");
+            // (What comes in is tokens of its own: it never makes one with what stands beside it, CSS Variables 1, 3.)
+            let word = |c: Option<char>| c.is_some_and(|c| c.is_alphanumeric() || matches!(c, '-' | '_' | '.' | '%') || !c.is_ascii());
+            match x {
+                Some(x) if !failed => {
+                    if word(out.chars().last()) && word(x.chars().next()) {
+                        out.push(' ');
+                    }
+                    out.push_str(&x);
+                    if word(out.chars().last()) && word(next.chars().next()) && !next.starts_with("var(") {
+                        out.push(' ');
+                    }
+                }
+                _ => failed = true,
+            }
+            // (A value grown too long by its variables is not valid: CSS Variables 1, 3.3, "a UA-defined limit".)
+            if out.len() > 1 << 20 {
+                return None;
+            }
+            rest = next;
+        }
+        if failed {
+            return None;
         }
         out.push_str(rest);
         Some(out)
@@ -1394,7 +1450,7 @@ impl Styles {
         if property == "outline-style" && self.pointed.visible && self.pointed.at == Some(el) && !self.found(p, el, property, "").iter().any(|f| f.1[f.2].decls.iter().any(|d| d.0 == property)) && !attr(p, el, "style").is_some_and(|t| t.contains("outline")) {
             return Some("auto".into());
         }
-        self.look(p, el, property, true)
+        self.look(p, el, property, true).map(|v| if v == INVALID { String::new() } else { v })
     }
     fn look<P: Pagina>(&mut self, p: &P, el: Node, property: &str, base: bool) -> Option<String> {
         let mut at = Some(el);
@@ -1431,10 +1487,66 @@ impl Styles {
                 }
             }
             let inherits = INHERITED.contains(&asked.as_str()) || asked.starts_with("--");
-            let full = best.as_ref().filter(|b| b.1.contains("var(")).map(|b| b.1.to_string()).map(|v| self.with_variables(p, x, &v).unwrap_or_else(|| "unset".into()));
-            let full = match full.as_deref().and_then(|v| v.strip_prefix('\u{1}')) {
-                Some(v) => motion(asked.starts_with("transition"), v).into_iter().find(|m| m.0 == asked).map(|m| m.1),
-                None => full,
+            // (`revert-layer`, also when the variables leave it: what is said under it counts. The layers are not told
+            // apart here, so "under" is what is weaker.)
+            let full = loop {
+                let full = best.as_ref().filter(|b| b.1.contains("var(")).map(|b| b.1.to_string());
+                let full = match full {
+                    // (A custom property that cannot be worked out is the guaranteed-invalid value: CSS Variables 1, 3.3.)
+                    Some(v) if asked.starts_with("--") => {
+                        self.resolving.push((x, asked.clone()));
+                        let r = self.with_variables(p, x, &v);
+                        if self.cycle.is_some_and(|c| c + 1 >= self.resolving.len()) {
+                            self.cycle = None;
+                        }
+                        self.resolving.pop();
+                        match r {
+                            Some(v) => Some(v),
+                            None => return Some(INVALID.into()),
+                        }
+                    }
+                    Some(v) => Some(self.with_variables(p, x, &v).unwrap_or_else(|| "unset".into())),
+                    None => None,
+                };
+                let full = match full.as_deref().and_then(|v| v.strip_prefix('\u{1}')) {
+                    Some(v) => motion(asked.starts_with("transition"), v).into_iter().find(|m| m.0 == asked).map(|m| m.1),
+                    None => full,
+                };
+                // (A keyword of the cascade left alone by the variables is that keyword: CSS Variables 2.)
+                let full = full.map(|v| if asked.starts_with("--") && matches!(v.trim().to_ascii_lowercase().as_str(), "initial" | "inherit" | "unset" | "revert" | "revert-layer") { v.trim().to_ascii_lowercase() } else { v });
+                let full = match full.as_deref().and_then(|v| later_part(v, &asked, alias)) {
+                    Some(part) => Some(part.unwrap_or_else(|| "unset".into())),
+                    None => full,
+                };
+                let back = full.as_deref().or(best.map(|b| b.1)).is_some_and(|v| v.trim().eq_ignore_ascii_case("revert-layer"));
+                if let Some((bound, at)) = best.filter(|_| back) {
+                    // (Weaker, or as strong and said before it.)
+                    let (mut under, mut before): (Option<((bool, bool, (u32, u32, u32)), &str)>, bool) = (None, true);
+                    for (from, r) in found.iter().map(|f| (f.0, &f.1[f.2])) {
+                        if r.starting && self.starting != Some(x) {
+                            continue;
+                        }
+                        for d in r.decls.iter().filter(|d| d.0 == asked || d.0 == alias) {
+                            let w = (d.2, false, strength(from, d.2));
+                            before &= !core::ptr::eq(d.1.as_str(), at);
+                            if (w < bound || (w == bound && before)) && under.as_ref().is_none_or(|b| w >= b.0) {
+                                under = Some((w, &d.1));
+                            }
+                        }
+                    }
+                    for d in inline.iter().filter(|d| d.0 == asked || d.0 == alias) {
+                        let w = (d.2, true, (0, 0, 0));
+                        before &= !core::ptr::eq(d.1.as_str(), at);
+                        if (w < bound || (w == bound && before)) && under.as_ref().is_none_or(|b| w >= b.0) {
+                            under = Some((w, &d.1));
+                        }
+                    }
+                    if under.is_some() {
+                        best = under;
+                        continue;
+                    }
+                }
+                break full;
             };
             // (`sibling-index()` and `sibling-count()` are numbers in the computed value, of the element that says them: CSS Values 5.)
             let counted = full.as_deref().or(best.map(|b| b.1)).and_then(|v| tree_counted(p, x, v));
@@ -1602,6 +1714,9 @@ fn gap_list(property: &str, v: &str) -> Option<String> {
 /// `v` with `sibling-index()` and `sibling-count()` said as the numbers they are for `x`: its place among the elements
 /// of its parent, from 1, and how many they are (CSS Values 5, "tree counting"). `None` when `v` has neither.
 pub(crate) fn tree_counted<P: Pagina>(p: &P, x: Node, v: &str) -> Option<String> {
+    if !v.as_bytes().windows(8).any(|w| w.eq_ignore_ascii_case(b"sibling-")) {
+        return None;
+    }
     let low = v.to_ascii_lowercase();
     if !low.contains("sibling-index(") && !low.contains("sibling-count(") {
         return None;
@@ -1643,6 +1758,9 @@ pub(crate) fn tree_counted<P: Pagina>(p: &P, x: Node, v: &str) -> Option<String>
     }
     Some(out)
 }
+
+/// The guaranteed-invalid value of a custom property, as `look` says it (CSS Variables 1, 2.2); outside it is "".
+const INVALID: &str = "\u{3}";
 
 fn value(property: &str, v: &str) -> String {
     if let Some(t) = gap_list(property, v) {

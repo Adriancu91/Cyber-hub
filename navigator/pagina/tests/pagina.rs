@@ -4043,3 +4043,29 @@ fn tree_counting() {
         assert_eq!(lines(&mut p), ["30px 4 30 400px", "\"\" sibling-index() calc(360deg * sibling-index()) 9px", "20px 3 20 300px"]);
     });
 }
+
+#[test]
+fn variables_later() {
+    // CSS Variables 1–2: a shorthand with `var()` is taken apart when its variables are known; a cycle makes its custom
+    // properties invalid (no fallback for them); `revert-layer` left by the variables rolls back; `{}` around a fallback.
+    run(|| {
+        let mut tree = Arbore::new(true);
+        tree.world.url = "https://exemplu.ro/pagina.html".into();
+        tree.world.now_ms = Some(now);
+        (tree.world.styled, tree.world.laid) = (true, true);
+        tree.open(
+            "<style>#a { --m: 3px 5px 7px 11px; margin: var(--m) }
+            #b { --x: var(--y, z); --y: var(--x); --w: var(--x, ok); --e: ; color: var(--no, {rgb(1, 2, 3)}) }
+            #c { --e: ; --q: aa; --q: var(--e) revert-layer; --n: 20; width: calc(var(--n)px + 1px) }</style>
+            <div id=a></div><div id=b></div><div id=c></div>
+            <script>
+            const c = (id) => getComputedStyle(document.getElementById(id));
+            console.log(c('a').marginLeft, c('a').marginTop, c('a').marginBottom);
+            console.log(JSON.stringify([c('b').getPropertyValue('--x'), c('b').getPropertyValue('--y'), c('b').getPropertyValue('--w')]), c('b').color);
+            console.log(c('c').getPropertyValue('--q'));</script>",
+        );
+        let mut p = Page::new(tree, Limits { max_steps: 100_000_000, ..Limits::default() }).expect("the prelude runs");
+        p.load();
+        assert_eq!(lines(&mut p), ["11px 3px 7px", "[\"\",\"\",\"ok\"] rgb(1, 2, 3)", "aa"]);
+    });
+}

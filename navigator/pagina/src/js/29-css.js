@@ -2061,10 +2061,26 @@ function cssTaken(k, v) {
 const PLAIN_NUMBER = /^-?(?:0|[1-9]\d*)(?:\.\d{0,5}[1-9])?(px|%|em|rem|vh|vw|s|ms|deg)?$/;
 const PLAIN_FUNCTIONS = /^(?:(?:translate(?:3d|[XYZ])?|scale(?:3d|[XYZ])?|rotate(?:3d|[XYZ])?|skew[XY]?|matrix(?:3d)?)\(-?\d+(?:\.\d{1,6})?(?:px|%|em|deg)?(?:, -?\d+(?:\.\d{1,6})?(?:px|%|em|deg)?)*\)(?: (?=[a-z])|$))+$/;
 const HAS_VAR = /(?:^|[^\w-])(?:var|env|attr|if|inherit|--[\w-]+)\(/i;
+/** Outside a custom property, a `{}` block may only be a whole fallback of a substitution (`var(--x, {a, b})`): CSS Values 5. */
+function wholeBlocks(v) {
+  let q = '';
+  for (let i = 0; i < v.length; i++) {
+    const c = v[i];
+    if (c === '\\') { i++; continue; }
+    if (q) { if (c === q) q = ''; continue; }
+    if (c === '"' || c === "'") { q = c; continue; }
+    if (c !== '{') continue;
+    let d = 0, j = i;
+    for (; j < v.length; j++) { if (v[j] === '{') d++; else if (v[j] === '}' && --d === 0) break; }
+    if (!/,\s*$/.test(v.slice(0, i)) || !/^\s*\)/.test(v.slice(j + 1))) return false;
+    i = j;
+  }
+  return true;
+}
 function readCssValue(k, v) {
   if (k.startsWith('--')) return v;
   const s = SHORTHANDS.get(k), l = lower(v);
-  if (v.includes('(') && HAS_VAR.test(v)) { if (cssParts(v) === null) return null; return s ? s.parts.map((p) => [p, '', k, v]) : v; }
+  if (v.includes('(') && HAS_VAR.test(v)) { if (cssParts(v) === null || !wholeBlocks(v)) return null; return s ? s.parts.map((p) => [p, '', k, v]) : v; }
   if (s === undefined) return k === 'all' ? (WIDE.has(l) ? l : null) : k === 'font-family' ? (WIDE.has(l) ? l : fontFamily(cssParts(v) ?? [])) : longhandValue(k, v);
   if (WIDE.has(l)) return s.parts.map((p) => [p, l]);
   if (k === 'font' && /^(?:caption|icon|menu|message-box|small-caption|status-bar|-apple-system[\w-]*)$/.test(l)) return s.parts.map((p) => [p, '', k, l]);
