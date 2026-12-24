@@ -1,0 +1,41 @@
+{
+ "fel": "wiki",
+ "model": "model-adamw1.pt",
+ "rezerva_simboluri": 4112517,
+ "inceputuri": 200,
+ "simboluri_de_raspuns": 16000,
+ "lungimea_medie": 80.0,
+ "M": {
+  "rezerva": {
+   "M": 1.3907,
+   "pasi": 11505,
+   "simboluri": 16000,
+   "oferita_la": 0.9869,
+   "primite_pe_oferita": 0.401
+  },
+  "propria": {
+   "M": 2.37,
+   "pasi": 6751,
+   "simboluri": 16000,
+   "oferita_la": 0.374,
+   "primite_pe_oferita": 3.7192
+  },
+  "amandoua": {
+   "M": 2.6416,
+   "pasi": 6057,
+   "simboluri": 16000,
+   "oferita_la": 0.9898,
+   "primite_pe_oferita": 1.6831
+  }
+ },
+ "exemple": [
+  " Lennestadt în Nordrhein-Westf ‖ , în limba română, care se află în limba română.\n\nÎn anul 1792, în limba română a fost un sat în județul Iași, în județul Cluj-Napoca, România.\n\nÎn anul 2008, în anul 2008, în anul 2008, în anul 2008, în anul 2008, în anul 2008, în 2008, în 2008, în 2008, în 2008, în 2008, în 2008,",
+  "PR, 11 noiembrie - 16 noiembrie 1968\n Al VI- ‖ I-I-I-I-I-I-I-I-I-X-X-X-X-X-X-X-X-X-X-X-X-X-X-X-X-X-X-X-X-X-X-X-X-X-X-X-X-X-X-X-",
+  " Calvados. Până în 2016, a fost capitala ‖  orașului, în anul 1791, în anul 1791, în anul 1791, în anul 1717, în anul 1717, în anul 1717, în anul 1717, în anul 1717, în anul 1717, în anul 1717, în anul 1717, în anul 1717, în anul 1717, în anul 1717, în anul 1717, în anul 17",
+  ", la concluzia că cuvântul sanscrit parayati „ ‖ pru” și „pârg” și „a” și „a” „a” „a” „a” „a” „a” „„a” „„a” „„„„„„„„„„„„„„„„„„„„„„„„„„„„„„„„„„„„„„„„"
+ ],
+ "sec_generare": 192.6,
+ "sec_index": 3.0,
+ "sec_total": 204.8,
+ "MASURARE": "procesor; text al modelului mic (proba de înlocuire), nu al lui Kronos"
+}

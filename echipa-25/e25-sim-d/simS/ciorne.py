@@ -49,13 +49,18 @@ class Rezerva:
             if hi <= lo:
                 continue
             cand = poz[lo:min(hi, lo + 4 * CAP)]
-            bune = [int(p) for p in cand if np.array_equal(self.s[p - n:p], q)][:CAP]
-            if bune:
+            ok = np.ones(len(cand), dtype=bool)          # verificarea simbolurilor (dispersia poate avea ciocniri)
+            for k in range(n):
+                ok &= self.s[cand - n + k] == q[k]
+            bune = cand[ok][:CAP]
+            if len(bune):
                 return n, bune
         return 0, None
 
 
 def ciorna(sursa, poz, limita):
+    if isinstance(sursa, np.ndarray):
+        return ciorna_np(sursa, np.asarray(poz)[:CAP], limita)
     out, P = [], list(poz)[:CAP]
     for d in range(GAMMA):
         c = {}
@@ -68,6 +73,22 @@ def ciorna(sursa, poz, limita):
         w = max(c, key=c.get)
         out.append(w)
         P = [p for p in P if p + d < limita and int(sursa[p + d]) == w]
+    return out
+
+
+def ciorna_np(sursa, P, limita):
+    """La fel ca `ciorna`, cu numpy (pentru rezerva mare); la egalitate câștigă valoarea întâlnită prima, ca acolo."""
+    out = []
+    for d in range(GAMMA):
+        P = P[P + d < limita]
+        if len(P) == 0:
+            break
+        v = sursa[P + d]
+        u, prim, c = np.unique(v, return_index=True, return_counts=True)
+        sus = c == c.max()
+        w = int(u[sus][np.argmin(prim[sus])])
+        out.append(w)
+        P = P[v == w]
     return out
 
 
@@ -95,7 +116,7 @@ def mers(intrare, raspuns, rez, fel):
         dr = []
         if fel == "amandoua" and pp and np_ >= nr:
             dr = ciorna(text, pp, t)
-        elif pr:
+        elif pr is not None:
             dr = ciorna(rez.s, pr, len(rez.s))
         elif pp:
             dr = ciorna(text, pp, t)
