@@ -1,30 +1,31 @@
 # Stare: Biblioteca lui Kronos (`biblioteca`)
-**Actualizat:** 2026-12-24 21:58 (ora României) · **de:** sesiunea biblioteca (tura a șasea)
+**Actualizat:** 2026-12-24 22:52 (ora României) · **de:** sesiunea biblioteca (tura a șaptea)
 
 ## Acum
-- **B6 făcut (manualele libere): `biblioteca/rafturi/manuale.md`.** Pe scurt pentru Adrian: **în română n-am găsit
-  niciun manual liber** (științe, economie, medicină, inginerie). **În engleză, cinci surse bune:** fizica lui Crowell
-  (CC BY-SA, scrisă până în 2021), instrumentația lui Kuphaldt (CC BY 4.0, 2019), cursul ModEL al lui Kuphaldt (CC BY 4.0,
-  dar schimbat mult după 2023 → Î28), mecanica lui Moore, cărțile de nursing Open RN (Î29). **Business/management: aproape
-  nimic liber** (totul e „fără folosire comercială”). Site-ul BCcampus (geologie, biologie, management de proiect)
+- **Hotărârile de la 22:07 trecute în `HOTARARI.md`** (rețeta manuale-en aprobată; Î24–Î29).
+- **Reference desk (discuții EN), după Î24:** citatul lung se scoate din fir (0 fire pierdute din cauza lui). Proba a doua:
+  **9 / 30** curate (resturi de semnătură lăsate de program); am îndreptat programul o dată (F1–F9); proba a treia, pe alte
+  pagini: **18 / 30**. Ce lipsește se poate prinde parțial prin program (~25–26 / 30), dar 3 feluri de probleme le văd doar
+  cititorii (violență, un nume cu orașul, un răspuns greșit înadins) → **Î30**. Fișa: `rafturi/discutii.md` §3b–§3c.
+- **ModEL, după Î28:** din 174 de module citite pe antet, doar **15 sunt neschimbate după 2022** (7 intră, 31.429 de
+  cuvinte = 2,4 % din ModEL, MĂSURAT). Proba a doua: 26 / 30 (29 / 30 în context). Am găsit și reparat o greșeală a
+  uneltei (comenzile din cod erau stricate: `--` → `–`); `latex_text` are acum R4b și R7, 14 teste. Fișa: `rafturi/manuale.md` §4b.
+- **B7 programare (prima trecere):** în română nimic liber; în engleză: SICP (CC BY-SA 4.0), Go (CC BY 4.0), cărțile Rust,
+  MDN, Python, PostgreSQL, Algorithms de Erickson (CC BY 4.0), ArchWiki (GFDL) — `CATALOG.md` „Pasul B7”. cppreference
   oprește antrenarea AI → `NU-SE-POATE.md`.
-- **Proba de 30 pe ModEL:** 22 / 30 curate → reguli R0–R6 → **unealta `unelte/latex_text`** (Rust, 12 teste); pe
-  aceleași module, 27 / 30 paragrafe curate după ea. Proba a doua (alte module) după Î28.
 
 ## Ce oferă proiectul celorlalți
-- **PREDARE → centru (aprobare, punctul 7):** `biblioteca/retete/manuale-en/RETETA.md` — două arhive de surse LaTeX,
-  ~537 MB (SOCOTIT): Light and Matter (SHA-1 scris de sursă) și Lessons In Industrial Instrumentation (sumă de măsurat).
-- **PREDARE → centru (Laboratorul, citire mică):** `robots.txt` de la `wtcs.pressbooks.pub`, `openwa.pressbooks.pub`,
-  `psu.pb.unizin.org` și `ncbi.nlm.nih.gov/books` (din cloud refuzate) — pentru Open RN și Mechanics Map.
-- **PREDARE → centru (Laboratorul, încet):** lista Open Textbook Library, 207 cereri la 120 s (~7 ore, `Crawl-delay`),
-  doar câmpurile de catalog (CC BY 4.0) → din ea fac lista cărților CC BY / CC BY-SA de dinainte de 2023.
-- **Rămâne din tura trecută:** `unelte/sita_intern` de rulat pe TUF; PREDARE → e25-pachete (`NUME`, cititor `.rst`).
+- **PREDARE → centru (aprobare, punctul 7):** `biblioteca/retete/manuale-en/RETETA-M3.md` — 15 fișiere ModEL dinainte de
+  2023, 549.179 o. (MĂSURAT), cu SHA-256; întâi o cerere la Internet Archive dacă există copia veche (din cloud: 429).
+- **Rămân de la turele trecute:** rețeta manuale-en (aprobată, la Laborator); `robots.txt` Pressbooks și lista Open
+  Textbook Library (la Laborator); `unelte/sita_intern` de rulat pe TUF; PREDARE → e25-pachete (`NUME`, cititor `.rst`).
 
 ## Urmează
-- După Î24: proba a doua la Reference desk. După Î28: proba a doua pe ModEL. Apoi **B7** (programare).
+- După Î30: Reference desk mai departe (F10–F13 sau cititorii). După Î31: rețetele de programare (SICP și Go întâi, nu
+  așteaptă). Apoi **B8** (planificare, raționament, cultură generală, fapte). Rețeta Î25 pregătită, nerulată.
 
 ## Blocaje
-- Aștept centrul (aprobare): **rețeta manuale-en** (M1 + M2, ~537 MB, punctul 7).
-- Aștept centrul (părere): **Î28** manualele schimbate după 2023 (recomand: copia veche, altfel doar ce e dinainte).
-- Aștept centrul (părere): **Î29** Open RN, medicina (recomand: doar catalogat acum).
-- Aștept centrul: **Î24**, **Î26**, **Î27** (părere), **Î25** (aprobare). Pe larg: `INTREBARI.md`. Hotărârea 20:59 (10 %) e în `HOTARARI.md`.
+- Aștept centrul (părere): **Î30** Reference desk sub 9 din 10 prin program (recomand: + cititorii, apoi probă nouă).
+- Aștept centrul (părere): **Î31** licențe de program pe text și GFDL singură (recomand: permisivele da, GFDL doar catalogat).
+- Aștept centrul (aprobare): **rețeta ModEL vechi** (`RETETA-M3.md`, 0,5 MB).
+- Aștept: **Î25** (a lui Adrian, până la 1 ianuarie). Pe larg: `INTREBARI.md`.
