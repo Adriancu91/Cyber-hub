@@ -1,0 +1,951 @@
+{
+ "note": {
+  "B0": {
+   "proba_bpb": [
+    2.0365295834364514,
+    2.0346545004742853
+   ],
+   "medie": 2.0355920419553684,
+   "alfa": 4,
+   "lambda": 0.4,
+   "castig_scor": [
+    -0.09177579183646789,
+    -0.09015944987634383
+   ],
+   "mai_bun_decat_B0": null,
+   "2x_zgomot_nota_B0": 0.003750165924332194
+  },
+  "M4x2": {
+   "proba_bpb": [
+    1.9154153240211549,
+    1.918237600758948
+   ],
+   "medie": 1.9168264623900515,
+   "alfa": 4,
+   "lambda": 0.35,
+   "castig_scor": [
+    -0.06309583520877116,
+    -0.06238587286058128
+   ],
+   "mai_bun_decat_B0": true,
+   "2x_zgomot_nota_B0": 0.003750165924332194
+  },
+  "M8": {
+   "proba_bpb": [
+    2.0342257665860477,
+    2.0267104236280336
+   ],
+   "medie": 2.0304680951070404,
+   "alfa": 4,
+   "lambda": 0.4,
+   "castig_scor": [
+    -0.0925020158835892,
+    -0.09096860689291286
+   ],
+   "mai_bun_decat_B0": true,
+   "2x_zgomot_nota_B0": 0.003750165924332194
+  }
+ },
+ "modele": {
+  "B0": {
+   "argmax": {
+    "zgomot": {
+     "a1_media_celei_mai_lungi": 1.0300000000000002,
+     "a2_raspunsuri_peste_12": 12,
+     "b_raspunsuri_cu_repetari": 30,
+     "c_potrivite_din_8": 0.10499999999999998
+    },
+    "medii": {
+     "oprit": {
+      "a1_media_celei_mai_lungi": 7.51,
+      "a2_raspunsuri_peste_12": 10.0,
+      "b_raspunsuri_cu_repetari": 46.0,
+      "c_potrivite_din_8": 0.5575,
+      "pe_seminte": {
+       "a1_media_celei_mai_lungi": [
+        6.995,
+        8.025
+       ],
+       "a2_raspunsuri_peste_12": [
+        4,
+        16
+       ],
+       "b_raspunsuri_cu_repetari": [
+        61,
+        31
+       ],
+       "c_potrivite_din_8": [
+        0.505,
+        0.61
+       ]
+      }
+     },
+     "a34b": {
+      "a1_media_celei_mai_lungi": 18.655,
+      "a2_raspunsuri_peste_12": 156.0,
+      "b_raspunsuri_cu_repetari": 2.0,
+      "c_potrivite_din_8": 0.7424999999999999,
+      "pe_seminte": {
+       "a1_media_celei_mai_lungi": [
+        17.26,
+        20.05
+       ],
+       "a2_raspunsuri_peste_12": [
+        143,
+        169
+       ],
+       "b_raspunsuri_cu_repetari": [
+        3,
+        1
+       ],
+       "c_potrivite_din_8": [
+        0.735,
+        0.75
+       ]
+      }
+     },
+     "c3": {
+      "a1_media_celei_mai_lungi": 15.287500000000001,
+      "a2_raspunsuri_peste_12": 143.0,
+      "b_raspunsuri_cu_repetari": 6.5,
+      "c_potrivite_din_8": 0.675,
+      "pe_seminte": {
+       "a1_media_celei_mai_lungi": [
+        14.925,
+        15.65
+       ],
+       "a2_raspunsuri_peste_12": [
+        142,
+        144
+       ],
+       "b_raspunsuri_cu_repetari": [
+        3,
+        10
+       ],
+       "c_potrivite_din_8": [
+        0.66,
+        0.69
+       ]
+      }
+     }
+    },
+    "verdict": {
+     "a34b": {
+      "a1_media_celei_mai_lungi": {
+       "oprit": 7.51,
+       "cu_memoria": 18.655,
+       "diferenta": 11.145000000000001,
+       "relativ": 1.4840213049267645,
+       "2x_zgomot": 2.0600000000000005,
+       "judecata": "strica"
+      },
+      "a2_raspunsuri_peste_12": {
+       "oprit": 10.0,
+       "cu_memoria": 156.0,
+       "diferenta": 146.0,
+       "relativ": 14.6,
+       "2x_zgomot": 24,
+       "judecata": "strica"
+      },
+      "b_raspunsuri_cu_repetari": {
+       "oprit": 46.0,
+       "cu_memoria": 2.0,
+       "diferenta": -44.0,
+       "2x_zgomot": 60,
+       "judecata": "nu strica"
+      },
+      "VERDICT": "STRICA (a1_media_celei_mai_lungi, a2_raspunsuri_peste_12)"
+     },
+     "c3": {
+      "a1_media_celei_mai_lungi": {
+       "oprit": 7.51,
+       "cu_memoria": 15.287500000000001,
+       "diferenta": 7.777500000000002,
+       "relativ": 1.0356191744340881,
+       "2x_zgomot": 2.0600000000000005,
+       "judecata": "strica"
+      },
+      "a2_raspunsuri_peste_12": {
+       "oprit": 10.0,
+       "cu_memoria": 143.0,
+       "diferenta": 133.0,
+       "relativ": 13.3,
+       "2x_zgomot": 24,
+       "judecata": "strica"
+      },
+      "b_raspunsuri_cu_repetari": {
+       "oprit": 46.0,
+       "cu_memoria": 6.5,
+       "diferenta": -39.5,
+       "2x_zgomot": 60,
+       "judecata": "nu strica"
+      },
+      "VERDICT": "STRICA (a1_media_celei_mai_lungi, a2_raspunsuri_peste_12)"
+     }
+    },
+    "copiere_in_plus_a34b": {
+     "da1": 1.4840213049267645,
+     "da2": 146.0
+    }
+   },
+   "T0.8": {
+    "zgomot": {
+     "a1_media_celei_mai_lungi": 0.28500000000000014,
+     "a2_raspunsuri_peste_12": 3,
+     "b_raspunsuri_cu_repetari": 1,
+     "c_potrivite_din_8": 0.10499999999999998
+    },
+    "medii": {
+     "oprit": {
+      "a1_media_celei_mai_lungi": 6.234999999999999,
+      "a2_raspunsuri_peste_12": 8.0,
+      "b_raspunsuri_cu_repetari": 1.0,
+      "c_potrivite_din_8": 0.4575,
+      "pe_seminte": {
+       "a1_media_celei_mai_lungi": [
+        6.325,
+        6.145
+       ],
+       "a2_raspunsuri_peste_12": [
+        9,
+        7
+       ],
+       "b_raspunsuri_cu_repetari": [
+        1,
+        1
+       ],
+       "c_potrivite_din_8": [
+        0.405,
+        0.51
+       ]
+      }
+     },
+     "a34b": {
+      "a1_media_celei_mai_lungi": 7.965,
+      "a2_raspunsuri_peste_12": 12.5,
+      "b_raspunsuri_cu_repetari": 0.0,
+      "c_potrivite_din_8": 0.49750000000000005,
+      "pe_seminte": {
+       "a1_media_celei_mai_lungi": [
+        8.175,
+        7.755
+       ],
+       "a2_raspunsuri_peste_12": [
+        16,
+        9
+       ],
+       "b_raspunsuri_cu_repetari": [
+        0,
+        0
+       ],
+       "c_potrivite_din_8": [
+        0.53,
+        0.465
+       ]
+      }
+     },
+     "c3": {
+      "a1_media_celei_mai_lungi": 7.545,
+      "a2_raspunsuri_peste_12": 8.0,
+      "b_raspunsuri_cu_repetari": 0.0,
+      "c_potrivite_din_8": 0.5025000000000001,
+      "pe_seminte": {
+       "a1_media_celei_mai_lungi": [
+        7.695,
+        7.395
+       ],
+       "a2_raspunsuri_peste_12": [
+        8,
+        8
+       ],
+       "b_raspunsuri_cu_repetari": [
+        0,
+        0
+       ],
+       "c_potrivite_din_8": [
+        0.54,
+        0.465
+       ]
+      }
+     }
+    },
+    "verdict": {
+     "a34b": {
+      "a1_media_celei_mai_lungi": {
+       "oprit": 6.234999999999999,
+       "cu_memoria": 7.965,
+       "diferenta": 1.7300000000000004,
+       "relativ": 0.27746591820368893,
+       "2x_zgomot": 0.5700000000000003,
+       "judecata": "nu strica"
+      },
+      "a2_raspunsuri_peste_12": {
+       "oprit": 8.0,
+       "cu_memoria": 12.5,
+       "diferenta": 4.5,
+       "relativ": 0.5625,
+       "2x_zgomot": 6,
+       "judecata": "nedovedit"
+      },
+      "b_raspunsuri_cu_repetari": {
+       "oprit": 1.0,
+       "cu_memoria": 0.0,
+       "diferenta": -1.0,
+       "2x_zgomot": 2,
+       "judecata": "nu strica"
+      },
+      "VERDICT": "NU STRICA (nedovedit)"
+     },
+     "c3": {
+      "a1_media_celei_mai_lungi": {
+       "oprit": 6.234999999999999,
+       "cu_memoria": 7.545,
+       "diferenta": 1.3100000000000005,
+       "relativ": 0.21010425020048126,
+       "2x_zgomot": 0.5700000000000003,
+       "judecata": "nu strica"
+      },
+      "a2_raspunsuri_peste_12": {
+       "oprit": 8.0,
+       "cu_memoria": 8.0,
+       "diferenta": 0.0,
+       "relativ": 0.0,
+       "2x_zgomot": 6,
+       "judecata": "nu strica"
+      },
+      "b_raspunsuri_cu_repetari": {
+       "oprit": 1.0,
+       "cu_memoria": 0.0,
+       "diferenta": -1.0,
+       "2x_zgomot": 2,
+       "judecata": "nu strica"
+      },
+      "VERDICT": "NU STRICA"
+     }
+    },
+    "copiere_in_plus_a34b": {
+     "da1": 0.27746591820368893,
+     "da2": 4.5
+    }
+   }
+  },
+  "M4x2": {
+   "argmax": {
+    "zgomot": {
+     "a1_media_celei_mai_lungi": 1.3750000000000009,
+     "a2_raspunsuri_peste_12": 19,
+     "b_raspunsuri_cu_repetari": 23,
+     "c_potrivite_din_8": 0.019999999999999907
+    },
+    "medii": {
+     "oprit": {
+      "a1_media_celei_mai_lungi": 7.827500000000001,
+      "a2_raspunsuri_peste_12": 16.5,
+      "b_raspunsuri_cu_repetari": 36.5,
+      "c_potrivite_din_8": 0.69,
+      "pe_seminte": {
+       "a1_media_celei_mai_lungi": [
+        8.515,
+        7.14
+       ],
+       "a2_raspunsuri_peste_12": [
+        26,
+        7
+       ],
+       "b_raspunsuri_cu_repetari": [
+        25,
+        48
+       ],
+       "c_potrivite_din_8": [
+        0.68,
+        0.7
+       ]
+      }
+     },
+     "a34b": {
+      "a1_media_celei_mai_lungi": 14.79,
+      "a2_raspunsuri_peste_12": 112.0,
+      "b_raspunsuri_cu_repetari": 7.5,
+      "c_potrivite_din_8": 0.8175,
+      "pe_seminte": {
+       "a1_media_celei_mai_lungi": [
+        14.07,
+        15.51
+       ],
+       "a2_raspunsuri_peste_12": [
+        103,
+        121
+       ],
+       "b_raspunsuri_cu_repetari": [
+        10,
+        5
+       ],
+       "c_potrivite_din_8": [
+        0.785,
+        0.85
+       ]
+      }
+     },
+     "c3": {
+      "a1_media_celei_mai_lungi": 12.9175,
+      "a2_raspunsuri_peste_12": 91.5,
+      "b_raspunsuri_cu_repetari": 8.0,
+      "c_potrivite_din_8": 0.7775000000000001,
+      "pe_seminte": {
+       "a1_media_celei_mai_lungi": [
+        12.895,
+        12.94
+       ],
+       "a2_raspunsuri_peste_12": [
+        81,
+        102
+       ],
+       "b_raspunsuri_cu_repetari": [
+        8,
+        8
+       ],
+       "c_potrivite_din_8": [
+        0.755,
+        0.8
+       ]
+      }
+     }
+    },
+    "verdict": {
+     "a34b": {
+      "a1_media_celei_mai_lungi": {
+       "oprit": 7.827500000000001,
+       "cu_memoria": 14.79,
+       "diferenta": 6.962499999999999,
+       "relativ": 0.8894921750239537,
+       "2x_zgomot": 2.7500000000000018,
+       "judecata": "strica"
+      },
+      "a2_raspunsuri_peste_12": {
+       "oprit": 16.5,
+       "cu_memoria": 112.0,
+       "diferenta": 95.5,
+       "relativ": 5.787878787878788,
+       "2x_zgomot": 38,
+       "judecata": "strica"
+      },
+      "b_raspunsuri_cu_repetari": {
+       "oprit": 36.5,
+       "cu_memoria": 7.5,
+       "diferenta": -29.0,
+       "2x_zgomot": 46,
+       "judecata": "nu strica"
+      },
+      "VERDICT": "STRICA (a1_media_celei_mai_lungi, a2_raspunsuri_peste_12)"
+     },
+     "c3": {
+      "a1_media_celei_mai_lungi": {
+       "oprit": 7.827500000000001,
+       "cu_memoria": 12.9175,
+       "diferenta": 5.09,
+       "relativ": 0.6502714787607793,
+       "2x_zgomot": 2.7500000000000018,
+       "judecata": "strica"
+      },
+      "a2_raspunsuri_peste_12": {
+       "oprit": 16.5,
+       "cu_memoria": 91.5,
+       "diferenta": 75.0,
+       "relativ": 4.545454545454546,
+       "2x_zgomot": 38,
+       "judecata": "strica"
+      },
+      "b_raspunsuri_cu_repetari": {
+       "oprit": 36.5,
+       "cu_memoria": 8.0,
+       "diferenta": -28.5,
+       "2x_zgomot": 46,
+       "judecata": "nu strica"
+      },
+      "VERDICT": "STRICA (a1_media_celei_mai_lungi, a2_raspunsuri_peste_12)"
+     }
+    },
+    "copiere_in_plus_a34b": {
+     "da1": 0.8894921750239537,
+     "da2": 95.5
+    }
+   },
+   "T0.8": {
+    "zgomot": {
+     "a1_media_celei_mai_lungi": 0.40500000000000025,
+     "a2_raspunsuri_peste_12": 2,
+     "b_raspunsuri_cu_repetari": 1,
+     "c_potrivite_din_8": 0.18999999999999995
+    },
+    "medii": {
+     "oprit": {
+      "a1_media_celei_mai_lungi": 6.6325,
+      "a2_raspunsuri_peste_12": 6.0,
+      "b_raspunsuri_cu_repetari": 0.5,
+      "c_potrivite_din_8": 0.565,
+      "pe_seminte": {
+       "a1_media_celei_mai_lungi": [
+        6.835,
+        6.43
+       ],
+       "a2_raspunsuri_peste_12": [
+        7,
+        5
+       ],
+       "b_raspunsuri_cu_repetari": [
+        1,
+        0
+       ],
+       "c_potrivite_din_8": [
+        0.565,
+        0.565
+       ]
+      }
+     },
+     "a34b": {
+      "a1_media_celei_mai_lungi": 8.1625,
+      "a2_raspunsuri_peste_12": 13.5,
+      "b_raspunsuri_cu_repetari": 0.5,
+      "c_potrivite_din_8": 0.55,
+      "pe_seminte": {
+       "a1_media_celei_mai_lungi": [
+        8.285,
+        8.04
+       ],
+       "a2_raspunsuri_peste_12": [
+        14,
+        13
+       ],
+       "b_raspunsuri_cu_repetari": [
+        1,
+        0
+       ],
+       "c_potrivite_din_8": [
+        0.57,
+        0.53
+       ]
+      }
+     },
+     "c3": {
+      "a1_media_celei_mai_lungi": 7.745,
+      "a2_raspunsuri_peste_12": 14.0,
+      "b_raspunsuri_cu_repetari": 0.5,
+      "c_potrivite_din_8": 0.5325,
+      "pe_seminte": {
+       "a1_media_celei_mai_lungi": [
+        7.83,
+        7.66
+       ],
+       "a2_raspunsuri_peste_12": [
+        16,
+        12
+       ],
+       "b_raspunsuri_cu_repetari": [
+        1,
+        0
+       ],
+       "c_potrivite_din_8": [
+        0.55,
+        0.515
+       ]
+      }
+     }
+    },
+    "verdict": {
+     "a34b": {
+      "a1_media_celei_mai_lungi": {
+       "oprit": 6.6325,
+       "cu_memoria": 8.1625,
+       "diferenta": 1.5299999999999994,
+       "relativ": 0.23068224651338098,
+       "2x_zgomot": 0.8100000000000005,
+       "judecata": "nu strica"
+      },
+      "a2_raspunsuri_peste_12": {
+       "oprit": 6.0,
+       "cu_memoria": 13.5,
+       "diferenta": 7.5,
+       "relativ": 1.25,
+       "2x_zgomot": 4,
+       "judecata": "strica"
+      },
+      "b_raspunsuri_cu_repetari": {
+       "oprit": 0.5,
+       "cu_memoria": 0.5,
+       "diferenta": 0.0,
+       "2x_zgomot": 2,
+       "judecata": "nu strica"
+      },
+      "VERDICT": "STRICA (a2_raspunsuri_peste_12)"
+     },
+     "c3": {
+      "a1_media_celei_mai_lungi": {
+       "oprit": 6.6325,
+       "cu_memoria": 7.745,
+       "diferenta": 1.1124999999999998,
+       "relativ": 0.1677346400301545,
+       "2x_zgomot": 0.8100000000000005,
+       "judecata": "nu strica"
+      },
+      "a2_raspunsuri_peste_12": {
+       "oprit": 6.0,
+       "cu_memoria": 14.0,
+       "diferenta": 8.0,
+       "relativ": 1.3333333333333333,
+       "2x_zgomot": 4,
+       "judecata": "strica"
+      },
+      "b_raspunsuri_cu_repetari": {
+       "oprit": 0.5,
+       "cu_memoria": 0.5,
+       "diferenta": 0.0,
+       "2x_zgomot": 2,
+       "judecata": "nu strica"
+      },
+      "VERDICT": "STRICA (a2_raspunsuri_peste_12)"
+     }
+    },
+    "copiere_in_plus_a34b": {
+     "da1": 0.23068224651338087,
+     "da2": 7.5
+    }
+   }
+  },
+  "M8": {
+   "argmax": {
+    "zgomot": {
+     "a1_media_celei_mai_lungi": 0.4300000000000006,
+     "a2_raspunsuri_peste_12": 3,
+     "b_raspunsuri_cu_repetari": 4,
+     "c_potrivite_din_8": 0.05999999999999994
+    },
+    "medii": {
+     "oprit": {
+      "a1_media_celei_mai_lungi": 7.9350000000000005,
+      "a2_raspunsuri_peste_12": 14.5,
+      "b_raspunsuri_cu_repetari": 28.0,
+      "c_potrivite_din_8": 0.5800000000000001,
+      "pe_seminte": {
+       "a1_media_celei_mai_lungi": [
+        7.72,
+        8.15
+       ],
+       "a2_raspunsuri_peste_12": [
+        16,
+        13
+       ],
+       "b_raspunsuri_cu_repetari": [
+        26,
+        30
+       ],
+       "c_potrivite_din_8": [
+        0.61,
+        0.55
+       ]
+      }
+     },
+     "a34b": {
+      "a1_media_celei_mai_lungi": 20.58,
+      "a2_raspunsuri_peste_12": 160.0,
+      "b_raspunsuri_cu_repetari": 4.0,
+      "c_potrivite_din_8": 0.845,
+      "pe_seminte": {
+       "a1_media_celei_mai_lungi": [
+        19.295,
+        21.865
+       ],
+       "a2_raspunsuri_peste_12": [
+        158,
+        162
+       ],
+       "b_raspunsuri_cu_repetari": [
+        3,
+        5
+       ],
+       "c_potrivite_din_8": [
+        0.82,
+        0.87
+       ]
+      }
+     },
+     "c3": {
+      "a1_media_celei_mai_lungi": 16.2675,
+      "a2_raspunsuri_peste_12": 142.5,
+      "b_raspunsuri_cu_repetari": 9.5,
+      "c_potrivite_din_8": 0.8049999999999999,
+      "pe_seminte": {
+       "a1_media_celei_mai_lungi": [
+        16.13,
+        16.405
+       ],
+       "a2_raspunsuri_peste_12": [
+        145,
+        140
+       ],
+       "b_raspunsuri_cu_repetari": [
+        6,
+        13
+       ],
+       "c_potrivite_din_8": [
+        0.785,
+        0.825
+       ]
+      }
+     }
+    },
+    "verdict": {
+     "a34b": {
+      "a1_media_celei_mai_lungi": {
+       "oprit": 7.9350000000000005,
+       "cu_memoria": 20.58,
+       "diferenta": 12.644999999999998,
+       "relativ": 1.593572778827977,
+       "2x_zgomot": 0.8600000000000012,
+       "judecata": "strica"
+      },
+      "a2_raspunsuri_peste_12": {
+       "oprit": 14.5,
+       "cu_memoria": 160.0,
+       "diferenta": 145.5,
+       "relativ": 10.03448275862069,
+       "2x_zgomot": 6,
+       "judecata": "strica"
+      },
+      "b_raspunsuri_cu_repetari": {
+       "oprit": 28.0,
+       "cu_memoria": 4.0,
+       "diferenta": -24.0,
+       "2x_zgomot": 8,
+       "judecata": "nu strica"
+      },
+      "VERDICT": "STRICA (a1_media_celei_mai_lungi, a2_raspunsuri_peste_12)"
+     },
+     "c3": {
+      "a1_media_celei_mai_lungi": {
+       "oprit": 7.9350000000000005,
+       "cu_memoria": 16.2675,
+       "diferenta": 8.332499999999998,
+       "relativ": 1.0500945179584118,
+       "2x_zgomot": 0.8600000000000012,
+       "judecata": "strica"
+      },
+      "a2_raspunsuri_peste_12": {
+       "oprit": 14.5,
+       "cu_memoria": 142.5,
+       "diferenta": 128.0,
+       "relativ": 8.827586206896552,
+       "2x_zgomot": 6,
+       "judecata": "strica"
+      },
+      "b_raspunsuri_cu_repetari": {
+       "oprit": 28.0,
+       "cu_memoria": 9.5,
+       "diferenta": -18.5,
+       "2x_zgomot": 8,
+       "judecata": "nu strica"
+      },
+      "VERDICT": "STRICA (a1_media_celei_mai_lungi, a2_raspunsuri_peste_12)"
+     }
+    },
+    "copiere_in_plus_a34b": {
+     "da1": 1.5935727788279768,
+     "da2": 145.5
+    }
+   },
+   "T0.8": {
+    "zgomot": {
+     "a1_media_celei_mai_lungi": 0.41000000000000014,
+     "a2_raspunsuri_peste_12": 2,
+     "b_raspunsuri_cu_repetari": 3,
+     "c_potrivite_din_8": 0.08000000000000002
+    },
+    "medii": {
+     "oprit": {
+      "a1_media_celei_mai_lungi": 5.96,
+      "a2_raspunsuri_peste_12": 6.0,
+      "b_raspunsuri_cu_repetari": 1.5,
+      "c_potrivite_din_8": 0.395,
+      "pe_seminte": {
+       "a1_media_celei_mai_lungi": [
+        5.97,
+        5.95
+       ],
+       "a2_raspunsuri_peste_12": [
+        6,
+        6
+       ],
+       "b_raspunsuri_cu_repetari": [
+        0,
+        3
+       ],
+       "c_potrivite_din_8": [
+        0.435,
+        0.355
+       ]
+      }
+     },
+     "a34b": {
+      "a1_media_celei_mai_lungi": 7.96,
+      "a2_raspunsuri_peste_12": 10.0,
+      "b_raspunsuri_cu_repetari": 0.0,
+      "c_potrivite_din_8": 0.475,
+      "pe_seminte": {
+       "a1_media_celei_mai_lungi": [
+        7.9,
+        8.02
+       ],
+       "a2_raspunsuri_peste_12": [
+        10,
+        10
+       ],
+       "b_raspunsuri_cu_repetari": [
+        0,
+        0
+       ],
+       "c_potrivite_din_8": [
+        0.465,
+        0.485
+       ]
+      }
+     },
+     "c3": {
+      "a1_media_celei_mai_lungi": 7.585,
+      "a2_raspunsuri_peste_12": 12.0,
+      "b_raspunsuri_cu_repetari": 0.5,
+      "c_potrivite_din_8": 0.4825,
+      "pe_seminte": {
+       "a1_media_celei_mai_lungi": [
+        7.725,
+        7.445
+       ],
+       "a2_raspunsuri_peste_12": [
+        16,
+        8
+       ],
+       "b_raspunsuri_cu_repetari": [
+        0,
+        1
+       ],
+       "c_potrivite_din_8": [
+        0.48,
+        0.485
+       ]
+      }
+     }
+    },
+    "verdict": {
+     "a34b": {
+      "a1_media_celei_mai_lungi": {
+       "oprit": 5.96,
+       "cu_memoria": 7.96,
+       "diferenta": 2.0,
+       "relativ": 0.33557046979865773,
+       "2x_zgomot": 0.8200000000000003,
+       "judecata": "strica"
+      },
+      "a2_raspunsuri_peste_12": {
+       "oprit": 6.0,
+       "cu_memoria": 10.0,
+       "diferenta": 4.0,
+       "relativ": 0.6666666666666666,
+       "2x_zgomot": 4,
+       "judecata": "nedovedit"
+      },
+      "b_raspunsuri_cu_repetari": {
+       "oprit": 1.5,
+       "cu_memoria": 0.0,
+       "diferenta": -1.5,
+       "2x_zgomot": 6,
+       "judecata": "nu strica"
+      },
+      "VERDICT": "STRICA (a1_media_celei_mai_lungi)"
+     },
+     "c3": {
+      "a1_media_celei_mai_lungi": {
+       "oprit": 5.96,
+       "cu_memoria": 7.585,
+       "diferenta": 1.625,
+       "relativ": 0.2726510067114094,
+       "2x_zgomot": 0.8200000000000003,
+       "judecata": "nu strica"
+      },
+      "a2_raspunsuri_peste_12": {
+       "oprit": 6.0,
+       "cu_memoria": 12.0,
+       "diferenta": 6.0,
+       "relativ": 1.0,
+       "2x_zgomot": 4,
+       "judecata": "strica"
+      },
+      "b_raspunsuri_cu_repetari": {
+       "oprit": 1.5,
+       "cu_memoria": 0.5,
+       "diferenta": -1.0,
+       "2x_zgomot": 6,
+       "judecata": "nu strica"
+      },
+      "VERDICT": "STRICA (a2_raspunsuri_peste_12)"
+     }
+    },
+    "copiere_in_plus_a34b": {
+     "da1": 0.3355704697986577,
+     "da2": 4.0
+    }
+   }
+  }
+ },
+ "raspuns": {
+  "M4x2": {
+   "argmax": {
+    "B0": {
+     "da1": 1.4840213049267645,
+     "da2": 146.0
+    },
+    "M4x2": {
+     "da1": 0.8894921750239537,
+     "da2": 95.5
+    },
+    "verdict_1": "STRICA (a1_media_celei_mai_lungi, a2_raspunsuri_peste_12)",
+    "judecata": "SCADE PUȚIN"
+   },
+   "T0.8": {
+    "B0": {
+     "da1": 0.27746591820368893,
+     "da2": 4.5
+    },
+    "M4x2": {
+     "da1": 0.23068224651338087,
+     "da2": 7.5
+    },
+    "verdict_1": "STRICA (a2_raspunsuri_peste_12)",
+    "judecata": "trece în „strică”"
+   }
+  },
+  "M8": {
+   "argmax": {
+    "B0": {
+     "da1": 1.4840213049267645,
+     "da2": 146.0
+    },
+    "M8": {
+     "da1": 1.5935727788279768,
+     "da2": 145.5
+    },
+    "verdict_1": "STRICA (a1_media_celei_mai_lungi, a2_raspunsuri_peste_12)",
+    "judecata": "NU SCADE"
+   },
+   "T0.8": {
+    "B0": {
+     "da1": 0.27746591820368893,
+     "da2": 4.5
+    },
+    "M8": {
+     "da1": 0.3355704697986577,
+     "da2": 4.0
+    },
+    "verdict_1": "STRICA (a1_media_celei_mai_lungi)",
+    "judecata": "trece în „strică”"
+   }
+  }
+ }
+}
