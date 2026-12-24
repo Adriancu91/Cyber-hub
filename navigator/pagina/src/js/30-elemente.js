@@ -789,6 +789,7 @@ function computedValue(el, k) {
     // (CSSOM, "resolved value": the origins in pixels of the box, also while they move.)
     else if (k === 'transform-origin' || k === 'perspective-origin') { const [w, h] = unbentSize(el); v = originPx(v, w, h) ?? v; }
     else if (POSITION_PROPS.has(k)) v = placesComputed(k, v) ?? v;
+    else if ((k === 'clip-path' || k === 'shape-outside' || k === 'offset-path') && v.includes('(') && !v.includes('url(')) v = shapeComputed(v, k) ?? v;
     else if (k === 'offset-rotate') { const l = lower(v).trim().split(/\s+/); if (l[0] === 'reverse' && (l.length === 1 || /^-?[\d.]+(?:e[+-]?\d+)?deg$/.test(l[1]))) v = `auto ${+((l.length === 1 ? 0 : parseFloat(l[1])) + 180).toFixed(6)}deg`; }
     else if (k === 'd' && v.startsWith('path(')) { const s = absolutePath(pathSteps(unquoted(v.slice(5, -1).trim()))); v = s.length === 0 ? 'none' : `path("${pathText(s)}")`; }
     // (An address as it was written: the page engine may leave it so.)
@@ -1998,6 +1999,51 @@ function placesComputed(k, v) {
     out.push(a.join(' '));
   }
   return out.join(', ');
+}
+/** A length, a percentage or a sum of both (`calc(1% + 2px)`) as [px, %, written with %]; null = something else. */
+function lpSum(t) {
+  const one = (x) => { const m = /^([+-]?(?:\d+\.?\d*|\.\d+)(?:e[+-]?\d+)?)(px|%)?$/i.exec(x); return m === null || (m[2] === undefined && +m[1] !== 0) ? null : m[2] === '%' ? [0, +m[1], true] : [+m[1], 0, false]; };
+  const s = one(t) ?? (/^calc\(\s*\S+\s*\)$/i.test(t) ? one(t.slice(5, -1).trim()) : null);
+  if (s !== null) return s;
+  const m = /^calc\(\s*(\S+)\s+([+-])\s+(\S+)\s*\)$/i.exec(t);
+  if (m === null) return null;
+  const a = one(m[1]), b = one(m[3]), k = m[2] === '-' ? -1 : 1;
+  return a === null || b === null ? null : [a[0] + k * b[0], a[1] + k * b[1], a[2] || b[2]];
+}
+const lpSumSaid = ([px, pct, cent]) => { const n = (x) => +x.toFixed(4) + 0; if (px === 0) return cent ? `${n(pct)}%` : '0px'; if (pct === 0 && !cent) return `${n(px)}px`; return `calc(${n(pct)}% ${px < 0 ? '-' : '+'} ${n(Math.abs(px))}px)`; };
+/** A shape of `clip-path`, `shape-outside`, `offset-path` as computed (CSS Shapes 1, 3.1.1): the place in percentages,
+ * no radius below 0, `rect()` and `xywh()` as `inset()`. null = left as the page engine says it. */
+function shapeComputed(v, k) {
+  const p = cssParts(v);
+  if (p === null || p.length === 0 || p.length > 2) return null;
+  const i = p.findIndex((x) => /^[a-z-]+\(/i.test(x));
+  if (i < 0) return null;
+  const f = p[i], name = lower(f.slice(0, f.indexOf('('))), inner = cssParts(f.slice(name.length + 1, -1));
+  if (inner === null) return null;
+  let out = null;
+  const roundAt = inner.findIndex((x) => lower(x) === 'round'), round = roundAt < 0 ? '' : ` ${inner.slice(roundAt).join(' ')}`, box = roundAt < 0 ? inner : inner.slice(0, roundAt);
+  if (name === 'rect' || name === 'xywh') {
+    const l = box.map((x) => (lower(x) === 'auto' ? 'auto' : lpSum(x)));
+    if (l.length !== 4 || l.includes(null)) return null;
+    const from = (x) => (x === 'auto' ? [0, 0, true] : [-x[0], 100 - x[1], true]), side = (x) => (x === 'auto' ? [0, 0, true] : x);
+    const sides = name === 'rect' ? [side(l[0]), from(l[1]), from(l[2]), side(l[3])] : [l[1], [-(l[0][0] + l[2][0]), 100 - l[0][1] - l[2][1], true], [-(l[1][0] + l[3][0]), 100 - l[1][1] - l[3][1], true], l[0]];
+    const t = sides.map(lpSumSaid), n = t[3] !== t[1] ? 4 : t[2] !== t[0] ? 3 : t[1] !== t[0] ? 2 : 1;
+    out = `inset(${t.slice(0, n).join(' ')}${round})`;
+  } else if (name === 'circle' || name === 'ellipse' || name === 'ray') {
+    const at = inner.findIndex((x) => lower(x) === 'at');
+    const head = (at < 0 ? inner : inner.slice(0, at)).map((x) => { const q = lpSum(x); return q !== null && name !== 'ray' && q[1] === 0 && q[0] < 0 ? '0px' : q !== null && /^calc\(/i.test(x) ? lpSumSaid(q) : x; });
+    let place = '';
+    if (at >= 0) { const xy = readPosition(inner.slice(at + 1)); if (xy === null) return null; const a = xy.map((t) => axisPart(cssParts(t) ?? [])).map((t) => { const q = t === null ? null : lpSum(t); return q === null ? t : lpSumSaid(q); }); if (a.includes(null)) return null; place = ` at ${a.join(' ')}`; }
+    out = `${name}(${head.join(' ')}${place})`.replace('( at', '(at');
+  } else if (name === 'path' && k === 'shape-outside') {
+    // (Each step from the corner of the box, as for `d`.)
+    const g = layersOf(inner), last = g?.at(-1);
+    if (!last || last.length !== 1 || !/^["']/.test(last[0])) return null;
+    const steps = pathSteps(unquoted(last[0]));
+    if (steps.length === 0) return null;
+    out = `path(${g.length === 2 ? `${g[0].join(' ')}, ` : ''}"${pathText(absolutePath(steps))}")`;
+  } else return null;
+  return p.length === 2 ? (i === 0 ? `${out} ${p[1]}` : `${out} ${p[0]}`) : out;
 }
 /** A point of the box (`transform-origin`, `perspective-origin`) as computed: across, then down, words as percentages. null = not such. */
 function originComputed(v) {

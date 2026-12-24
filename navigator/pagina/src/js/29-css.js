@@ -1424,6 +1424,33 @@ function defineShorthands() {
   anyOrder('text-decoration', ['text-decoration-line', 'text-decoration-thickness', 'text-decoration-style', 'text-decoration-color'], 4);
   anyOrder('text-emphasis', ['text-emphasis-color', 'text-emphasis-style'], 3, 1);
   // CSS Multicol 2: `<'column-width'> || <'column-count'> [ / <'column-height'> ]?`; a bare 0 is a width (a count is at least 1).
+  // `offset` (CSS Motion 1): `[ <'offset-position'>? [ <'offset-path'> [ <'offset-distance'> || <'offset-rotate'> ]? ]? ]! [ / <'offset-anchor'> ]?`.
+  short('offset', ['offset-position', 'offset-path', 'offset-distance', 'offset-rotate', 'offset-anchor'], (l) => {
+    if (l.some((p) => WIDE.has(lower(p)) || p === ',')) return null;
+    const cut = l.indexOf('/'), head = cut < 0 ? l : l.slice(0, cut), tail = cut < 0 ? [] : l.slice(cut + 1);
+    if (cut >= 0 && (tail.length === 0 || tail.includes('/'))) return null;
+    const anchor = cut < 0 ? 'auto' : longhandValue('offset-anchor', tail.join(' '));
+    if (anchor === null || head.length === 0) return null;
+    const pathStart = (p) => /^(?:none|content-box|padding-box|border-box|fill-box|stroke-box|view-box)$/i.test(p) || (/^[a-z-]+\(/i.test(p) && !MATH.test(p));
+    const at = head.findIndex(pathStart), lead = at < 0 ? head : head.slice(0, at);
+    const place = lead.length === 0 ? 'normal' : longhandValue('offset-position', lead.join(' '));
+    if (place === null) return null;
+    if (at < 0) return [place, 'none', '0px', 'auto', anchor];
+    // The path: a shape or a box, or both.
+    let n = 1;
+    if (at + 1 < head.length && pathStart(head[at + 1]) && longhandValue('offset-path', `${head[at]} ${head[at + 1]}`) !== null) n = 2;
+    const path = longhandValue('offset-path', head.slice(at, at + n).join(' '));
+    if (path === null) return null;
+    const rest = head.slice(at + n), d = rest.findIndex((p) => longhandValue('offset-distance', p) !== null);
+    const distance = d < 0 ? '0px' : longhandValue('offset-distance', rest[d]), turn = d < 0 ? rest : [...rest.slice(0, d), ...rest.slice(d + 1)];
+    if (turn.length > 2 || (d > 0 && d < rest.length - 1 && turn.length === 2)) return null;
+    const rotate = turn.length === 0 ? 'auto' : longhandValue('offset-rotate', turn.join(' '));
+    return rotate === null ? null : [place, path, distance, rotate, anchor];
+  }, ([place, path, distance, rotate, anchor]) => {
+    const moved = !/^0(?:px)?$/.test(distance), turned = !/^auto(?: 0(?:deg|rad|grad|turn))?$/.test(rotate);
+    const l = [...(place !== 'normal' ? [place] : []), ...(path !== 'none' || moved || turned || place === 'normal' ? [path] : []), ...(moved ? [distance] : []), ...(turned ? [rotate] : [])];
+    return `${l.join(' ')}${anchor !== 'auto' ? ` / ${anchor}` : ''}`;
+  });
   short('columns', ['column-width', 'column-count', 'column-height'], (l) => {
     const at = l.indexOf('/'), head = at < 0 ? l : l.slice(0, at), tail = at < 0 ? [] : l.slice(at + 1);
     if (head.length < 1 || head.length > 2 || (at >= 0 && tail.length !== 1) || l.some((p) => WIDE.has(lower(p)))) return null;
