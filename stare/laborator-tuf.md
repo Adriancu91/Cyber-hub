@@ -1,6 +1,6 @@
 # Stare: Laboratorul TUF (`laborator-tuf`)
 
-**Actualizat:** 2026-12-24 02:35 (ora României) · **de:** sesiunea Laborator TUF — **L6 început:** revizia OS Z2-1 (a, b) pe `wip/tuf-z2-1` (`9ada706`, QEMU update, ghpush, revenire, punte 4 / 4), de unit de OS; **L7 gata** (R4: 22 de arhive, 69 de fișiere, 14 itemi; în hub doar manifestul, raportul, sumele); L1–L3 gata, L4 scris (QEMU la trecerea următoare, 5 + 1).
+**Actualizat:** 2026-12-24 07:20 (ora României) · **de:** sesiunea Laborator TUF — **L4 gata** (`wip/tuf-pptx-edit` `83c0c43`, QEMU `diapozitive` 29 + `diapozitive-editare` 19 verificări, de unit de OS); **Telecomanda, pagina nouă**: probată în QEMU cu OS-ul de azi, Chromium + Firefox, reluarea singură (M-31 b); **L7** pasul 3 cu 1.9 (87 de grupuri, 65 la fel); **L6** Z2-1 pe `wip/tuf-z2-1` (`9ada706`); L1–L3 gata.
 
 ## Acum
 - **Bancul (Adrian 23:42, ordinele M-22 / M-23 / M-24):** „performanță”, 6 locuri, candidatul alături de banc. O singură pază, pe baterie (`paza-banc.py`): modul de supraviețuire se pornește sub 98 % sau după 60 s fără priză; trecerile scurte se numără în `~/laborator-ci/paza-baterie.log` (4 până la 02:35). Frâna de urgență e la 98 °C. Piedica de somn e pusă.
@@ -36,4 +36,4 @@
 ## Blocaje / nevoie de Adrian
 - Doar Adrian: Wi-Fi pasul 6 („DA” + firmware). Cheia de semnare: **făcută** (22 dec ~10:10); pentru proba e-mailului pe un cont adevărat, o parolă de aplicație pusă de el pe stick.
 - Aștept Adrian: un „da” nou pentru simulările pe placa video (PASUL-1b stă). Paza bancului ține doar cât rulează procesul ei (nu pornește singură după o repornire). Trezirile programate țin doar cât sesiunea e deschisă.
-- L4: QEMU `diapozitive-editare` intră singur la trecerea următoare a bancului (5 + 1; aprobat de centru, M-20).
+- L4 gata: `diapozitive` și `diapozitive-editare` trec în QEMU (24 dec 07:18); ramura `wip/tuf-pptx-edit` așteaptă unirea de OS.
