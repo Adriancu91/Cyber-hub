@@ -1,0 +1,34 @@
+diff --git a/kernel/src/drivers/gpu_i14.rs b/kernel/src/drivers/gpu_i14.rs
+index d81d5a1d..62ad3949 100644
+--- a/kernel/src/drivers/gpu_i14.rs
++++ b/kernel/src/drivers/gpu_i14.rs
+@@ -15303,6 +15303,10 @@ fn train_513_resident<V: Mmio + ?Sized, K: Clock + ?Sized>(
+     // processor's oracle runs every step); `long` = asked, so the per-step lines thin out and the series come after.
+     let steps_ask = super::gpu_tur::TRAIN_513_STEPS.load(core::sync::atomic::Ordering::SeqCst);
+     let long = steps_ask != 0;
++    // R4-2 (e25-revizie-os): the rows-so-far file (Z5-1) of an earlier run of this power-on is not this run's.
++    if long {
++        crate::shell::randuri::new_run();
++    }
+     let steps = if !long { steps } else if board { steps_ask } else { steps_ask.min(SIM_STEPS_513_MAX) };
+     let label = if board { "placa" } else { "SIMULARE" };
+     let tag = if board { "antrenare #513 pe placa (arena in VRAM)" } else { "antrenare #513 pe placa (arena in VRAM; SIMULARE pe modelul mic)" };
+diff --git a/kernel/src/shell/randuri.rs b/kernel/src/shell/randuri.rs
+index ee7364da..bfcfb7ee 100644
+--- a/kernel/src/shell/randuri.rs
++++ b/kernel/src/shell/randuri.rs
+@@ -207,6 +207,14 @@ pub fn draft(board: bool, lines: &[String]) -> Option<String> {
+     }
+ }
+ 
++/// R4-2 (e25-revizie-os): a new long run begins: the file of the rows so far of a run before it in this power-on is let
++/// go (that run returned an error before its `save`, so `DRAFT` still named it). Its file stays on the own disk and
++/// `copy_pending` takes it to the stick at the next list; before, the new run went on in that file from the old run's
++/// row count (its first rows never written) and its `save` removed the file, with the old run's rows in it.
++pub fn new_run() {
++    DRAFT.lock().take();
++}
++
+ /// Z5-1, test builds: the file of the rows so far of the run going on now and its rows (None = no such file).
+ #[cfg(feature = "test-auto")]
+ pub(super) fn draft_now() -> Option<(String, usize)> {

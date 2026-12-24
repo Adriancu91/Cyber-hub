@@ -44,3 +44,11 @@
   `kernel/src/mem/heap.rs` (drumul `null`), `gpu-core` `error.rs` din dependențe (doar tipul `OutOfMemory { requested: u64 }`).
   Reparațiile și testele (`reparatii/teste/`) sunt scrise de mine, după logica acelui cod; nimic copiat din alte proiecte.
   Unelte: Rust nightly (`cargo check`, ținta `x86_64-unknown-none`) și Rust stabil pentru teste; fără dependențe externe.
+
+## Runda a patra (24 dec 2026)
+- Citit, doar pentru citire: `Adriancu91/cyber-universe` `main` la `bb77acc6` (commiturile după `6a08c8b1`: P6-593 … P6-600,
+  P6-TUF-121 … 124), mai ales `kernel/src/shell/{reluare,randuri,auto}.rs`, `kernel/src/drivers/gpu_i14.rs`, `kernel/src/fs/bucati.rs`,
+  `user/src/bin/{documente,pdf}.rs`; `Adriancu91/cyber-gpu` la `253b531` (ce folosește OS-ul): `crates/nvidia-ga104/src/ckpt_guard.rs`
+  (`with_data`, `data_of`, `resume_data_verdict`, `write_target`). Hub: `echipa-25/e25-revizie-motor/DRUMUL-NOPTII.md` (F2–F4).
+- Reparațiile `reparatii-4/` și testele `reparatii-4/teste/` sunt scrise de mine, după logica acelui cod; nimic copiat din alte
+  proiecte. Unelte: Rust nightly 2026-12-23 (`cargo check`, `x86_64-unknown-none`), Rust stabil pentru teste; fără dependențe.

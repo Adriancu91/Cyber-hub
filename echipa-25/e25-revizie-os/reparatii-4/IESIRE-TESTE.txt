@@ -1,0 +1,13 @@
+== R4-1: rândul --faza-bucati reluat după o tăiere în faza pe simboluri (amprenta K5)
+  punctul de pe disc: faza pe simboluri, pasul 300 din 400, cu amprenta
+  azi:     faza BUCATI (punctul de pe disc nu e al unei faze pe bucati incheiate); randul --faza-bucati REFUZAT: ambele faze sunt gata; nimic trimis
+  reparat: faza SIMBOLURI (punctul de pe disc e din faza pe simboluri, neterminata); REIAU dupa pasul 300
+  rândul 2 al nopții (capătul fazei pe bucăți): azi „faza SIMBOLURI (punctul de pe disc e capatul fazei pe bucati); REIAU dupa pasul 200”, reparat „faza SIMBOLURI (punctul de pe disc e capatul fazei pe bucati); REIAU dupa pasul 200”
+  cele 8 cazuri fără amprentă ale testului de pornire, azi și reparat: la fel, corecte
+  cele 5 cazuri cu amprentă (adăugate în testul de pornire): corecte azi 4 / 5, reparat 5 / 5
+  R4-1: TRECE (azi pică, reparat merge)
+== R4-2: două rulări lungi în aceeași pornire; prima se oprește cu o eroare înainte de `save`
+  azi:     rândurile rulării 1 pe disc: 0 (din 2000 scrise pe parcurs); rulării 2 în fișierul ei pe parcurs la al 3-lea punct: 1000 din 3000; fișiere: 1
+  reparat: rândurile rulării 1 pe disc: 2000 (din 2000 scrise pe parcurs); rulării 2 în fișierul ei pe parcurs la al 3-lea punct: 3000 din 3000; fișiere: 2
+  R4-2: TRECE (azi pică, reparat merge)
+== TOATE TREC
