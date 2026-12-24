@@ -182,6 +182,89 @@ fn motion(transition: bool, v: &str) -> Vec<(&'static str, String)> {
     of.iter().zip(out).map(|(x, l)| (x.0, l.join(", "))).collect()
 }
 
+/// CSS Borders 4: the corners of a side, in the order its shorthands give them.
+fn side_corners(side: &str) -> Option<[&'static str; 2]> {
+    Some(match side {
+        "top" => ["top-left", "top-right"],
+        "right" => ["top-right", "bottom-right"],
+        "bottom" => ["bottom-left", "bottom-right"],
+        "left" => ["top-left", "bottom-left"],
+        "block-start" => ["start-start", "start-end"],
+        "block-end" => ["end-start", "end-end"],
+        "inline-start" => ["start-start", "end-start"],
+        "inline-end" => ["start-end", "end-end"],
+        _ => return None,
+    })
+}
+const FOUR_CORNERS: [&str; 4] = ["top-left", "top-right", "bottom-right", "bottom-left"];
+const ONE_CORNERS: [&str; 8] = ["top-left", "top-right", "bottom-right", "bottom-left", "start-start", "start-end", "end-start", "end-end"];
+/// A shorthand of the corners: (its corners, does it set shapes, does it set radii); None = not one.
+pub(crate) fn corner_shorthand(k: &str) -> Option<(Vec<&'static str>, bool, bool)> {
+    match k {
+        "corner-shape" => return Some((FOUR_CORNERS.to_vec(), true, false)),
+        "corner" => return Some((FOUR_CORNERS.to_vec(), true, true)),
+        _ => {}
+    }
+    if let Some(side) = k.strip_prefix("border-").and_then(|r| r.strip_suffix("-radius")) {
+        return side_corners(side).map(|c| (c.to_vec(), false, true));
+    }
+    let r = k.strip_prefix("corner-")?;
+    if let Some(side) = r.strip_suffix("-shape") {
+        return side_corners(side).map(|c| (c.to_vec(), true, false));
+    }
+    if let Some(c) = side_corners(r) {
+        return Some((c.to_vec(), true, true));
+    }
+    ONE_CORNERS.iter().find(|c| **c == r).map(|c| (alloc::vec![*c], true, true))
+}
+fn is_corner_shape(w: &str) -> bool {
+    let l = w.to_ascii_lowercase();
+    matches!(l.as_str(), "round" | "scoop" | "bevel" | "notch" | "square" | "squircle") || l.starts_with("superellipse(")
+}
+/// The value of corner `i` of `n` (1, 2 or 4), copied as `border-radius` copies them.
+fn spread<'a>(p: &[&'a str], n: usize, i: usize) -> &'a str {
+    let x = if n == 4 { p.get(i).or(if i == 3 { p.get(1) } else { p.get(i.saturating_sub(2)) }) } else { p.get(i) };
+    x.or(p.first()).copied().unwrap_or("0")
+}
+/// The longhands set by a shorthand of the corners (its value already checked by the bridge).
+fn corner_decls(k: &str, v: &str) -> Option<Vec<(String, String)>> {
+    let (corners, shapes, radii) = corner_shorthand(k)?;
+    let t = v.replace('/', " / ");
+    let words: Vec<&str> = cut(&t, ' ').into_iter().map(str::trim).filter(|w| !w.is_empty()).collect();
+    let mut out = Vec::new();
+    if let [w] = words[..] {
+        if matches!(w.to_ascii_lowercase().as_str(), "inherit" | "initial" | "unset" | "revert" | "revert-layer") {
+            for c in &corners {
+                if shapes { out.push((format!("corner-{c}-shape"), w.to_string())); }
+                if radii { out.push((format!("border-{c}-radius"), w.to_string())); }
+            }
+            return Some(out);
+        }
+    }
+    let (s, r): (Vec<&str>, Vec<&str>) = words.iter().partition(|w| shapes && is_corner_shape(w));
+    let n = corners.len();
+    for (i, c) in corners.iter().enumerate() {
+        if shapes {
+            out.push((format!("corner-{c}-shape"), if s.is_empty() { "round".to_string() } else { spread(&s, n, i).to_string() }));
+        }
+    }
+    if radii {
+        let at = r.iter().position(|w| *w == "/");
+        let (mut a, mut b) = match at { Some(i) => (&r[..i], Some(&r[i + 1..])), None => (&r[..], None) };
+        // (One corner also takes `across down` without the slash.)
+        if n == 1 && b.is_none() && a.len() == 2 {
+            b = Some(&a[1..]);
+            a = &a[..1];
+        }
+        for (i, c) in corners.iter().enumerate() {
+            let x = if a.is_empty() { "0px" } else { spread(a, n, i) };
+            let y = b.filter(|b| !b.is_empty()).map_or(x, |b| spread(b, n, i));
+            out.push((format!("border-{c}-radius"), if x == y { x.to_string() } else { format!("{x} {y}") }));
+        }
+    }
+    Some(out)
+}
+
 pub(crate) fn declarations(t: &str) -> Vec<Decl> {
     let mut out = Vec::new();
     for d in cut(t, ';') {
@@ -422,7 +505,11 @@ pub(crate) fn declarations(t: &str) -> Vec<Decl> {
                 add("background-image", &images.join(", "));
                 add("background-repeat", &repeats.join(", "));
             }
-            _ => {}
+            _ => {
+                for (a, b) in corner_decls(&k, v).unwrap_or_default() {
+                    add(&a, &b);
+                }
+            }
         }
         // A colour that is none is not a declaration.
         if !(matches!(k.as_str(), "color" | "background-color") && color(v).is_none() && !matches!(v.to_ascii_lowercase().as_str(), "inherit" | "initial" | "unset") && !v.contains('(')) {
@@ -1069,6 +1156,7 @@ impl Styles {
         // (Shorthands of the rules in gaps are put together by the bridge, from their lists.)
         if matches!(property, "column-rule" | "row-rule" | "rule" | "rule-width" | "rule-style" | "rule-color" | "rule-break" | "rule-visibility-items")
             || property.contains("rule-inset") && !property.ends_with("-cap-start") && !property.ends_with("-cap-end") && !property.ends_with("-junction-start") && !property.ends_with("-junction-end")
+            || corner_shorthand(property).is_some()
         {
             return None;
         }

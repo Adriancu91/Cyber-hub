@@ -3942,3 +3942,31 @@ fn prelude_read_on_skips() {
     let (whole, skipped) = cyber_js::parser::check_lazy_reading(&cyber_pagina::prelude(), Limits::default().max_nesting).expect("the same tree");
     assert!(skipped * 3 < whole, "skipped {skipped} of {whole}");
 }
+
+#[test]
+fn corner_shapes() {
+    // CSS Borders 4: `corner-*-shape` and the shorthands of the corners, read and written back.
+    run(|| {
+        let mut p = open(
+            "<div id=d></div><script>
+            const d = document.getElementById('d'), s = d.style;
+            s.corner = '10px 20px / 5px bevel'; console.log(s.corner, s.cornerTopRightShape, s.borderTopRightRadius);
+            s.cssText = 'corner-top: round 10% / 2rem'; console.log(s.cornerTop, s.cornerTopLeftShape);
+            s.cssText = 'corner-shape: superellipse(.5) scoop superellipse(.5) scoop'; console.log(s.cornerShape, s.cornerBottomLeftShape);
+            s.cssText = 'corner-top-left: 10px / 5px notch'; console.log(s.cornerTopLeft, s.borderTopLeftRadius);
+            s.cssText = 'border-left-radius: 1px 2% / 3px'; console.log(s.borderLeftRadius, s.borderBottomLeftRadius);
+            s.cssText = ''; for (const v of ['auto', 'round 10px round', 'superellipse(1 2)', '10px / bevel']) { s.corner = v; s.cornerShape = v; } console.log(s.cssText === '');</script>",
+        );
+        assert_eq!(
+            lines(&mut p),
+            [
+                "bevel 10px 20px / 5px bevel 20px 5px",
+                "10% / 2rem round",
+                "superellipse(0.5) scoop scoop",
+                "notch 10px 5px 10px 5px",
+                "1px 2% / 3px 2% 3px",
+                "true"
+            ]
+        );
+    });
+}

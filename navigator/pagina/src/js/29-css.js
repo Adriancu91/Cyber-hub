@@ -30,7 +30,7 @@ function defineGrammar() {
   says(`color background-color ${[...BOX_SIDES, ...FLOWS].map((f) => `border-${f}-color`).join(' ')} text-decoration-color text-emphasis-color column-rule-color row-rule-color flood-color lighting-color stop-color -webkit-text-fill-color -webkit-text-stroke-color -webkit-tap-highlight-color`, 'color');
   says('outline-color caret-color accent-color', 'auto color');
   says('border-top-left-radius border-top-right-radius border-bottom-right-radius border-bottom-left-radius border-start-start-radius border-start-end-radius border-end-start-radius border-end-end-radius', 'len+ pct+ {1,2}');
-  says('corner-top-left-shape corner-top-right-shape corner-bottom-right-shape corner-bottom-left-shape', 'any');
+  says('corner-top-left-shape corner-top-right-shape corner-bottom-right-shape corner-bottom-left-shape corner-start-start-shape corner-start-end-shape corner-end-start-shape corner-end-end-shape', 'any');
   says('opacity fill-opacity stroke-opacity stop-opacity flood-opacity shape-image-threshold', 'num pct');
   says('z-index', 'auto int');
   says('order', 'int');
@@ -884,6 +884,32 @@ function gapRuleWrite([w, s, c]) {
   return out.join(', ');
 }
 const INTRINSIC = /^contain-intrinsic-(?:width|height|block-size|inline-size)$/;
+/** CSS Borders 4: the shape of a corner, `<corner-shape-value>`; each word is a `superellipse()`. */
+const CORNER_SHAPE = /^corner-(?:top|bottom|start|end)-(?:left|right|start|end)-shape$/;
+const CORNER_WORDS = { round: '1', scoop: '-1', bevel: '0', notch: '-infinity', square: 'infinity', squircle: '2' };
+/** One shape as it is written back (the word itself, the number of `superellipse()` as a number); null = not one. */
+function cornerShapeValue(v) {
+  const l = cssParts(v);
+  if (l === null || l.length !== 1) return null;
+  const t = l[0], w = lower(t);
+  if (Object.hasOwn(CORNER_WORDS, w)) return w;
+  const m = /^superellipse\(([\s\S]*)\)$/i.exec(t);
+  if (m === null) return null;
+  const a = cssParts(m[1]);
+  if (a === null || a.length !== 1) return null;
+  const x = lower(a[0]);
+  if (x === 'infinity' || x === '-infinity') return `superellipse(${x})`;
+  const [type, text] = cssPart(a[0]);
+  if (type === 'num') return `superellipse(${text})`;
+  if (type !== 'math') return null;
+  const n = readNumber(a[0]), kinds = n ? numberWords(n) : [];
+  return kinds.length === 1 && kinds[0] === 'num' ? `superellipse(${text})` : null;
+}
+/** The computed shape: always a `superellipse()`. */
+function cornerShapeComputed(v) {
+  const w = lower(v.trim());
+  return Object.hasOwn(CORNER_WORDS, w) ? `superellipse(${CORNER_WORDS[w]})` : v;
+}
 /** CSS Sizing 4: `auto? [ none | <length [0,∞]> ]` (no percentages), or null. */
 function intrinsicValue(l) {
   if (l.length < 1 || l.length > 2 || (l.length === 2 && lower(l[0]) !== 'auto')) return null;
@@ -903,6 +929,7 @@ function longhandValue(k, v) {
   if (k === 'cursor' && /^-?[a-z-]+$/.test(l) && !CURSORS.has(l)) return null;
   if (k in TRANSITION_NAME_WORDS) return transitionNameValue(k, v);
   if (k === 'animation-range-start' || k === 'animation-range-end') return cssRangeValue(k, v);
+  if (CORNER_SHAPE.test(k)) return /\b(?:var|env)\(/i.test(v) ? anyValue(k, v) : cornerShapeValue(v);
   if (INTRINSIC.test(k)) { const l = cssParts(v); return l === null ? null : intrinsicValue(l); }
   if (g === null || g.any) return k === 'aspect-ratio' ? ratioText(anyValue(k, v)) : anyValue(k, v);
   const parts = cssParts(v);
@@ -1370,6 +1397,52 @@ function defineShorthands() {
     short('border-radius', R, (l) => { const i = l.indexOf('/'), a = box(i < 0 ? l : l.slice(0, i)), b = i < 0 ? a : box(l.slice(i + 1)); return a && b && a.map((x, j) => (x === b[j] ? x : `${x} ${b[j]}`)); },
       (v) => { const p = v.map((x) => cssParts(x)), a = tell(p.map((x) => x[0])), b = tell(p.map((x) => x[1] ?? x[0])); return a === b ? a : `${a} / ${b}`; });
   }
+  {
+    // CSS Borders 4: the shapes of the corners (`corner-*-shape`), the radii of a side (`border-<side>-radius`), and
+    // both together for all the corners (`corner`), a side (`corner-<side>`) or one corner (`corner-<corner>`).
+    const FOUR = ['top-left', 'top-right', 'bottom-right', 'bottom-left'], ONE = [...FOUR, 'start-start', 'start-end', 'end-start', 'end-end'];
+    const SIDES = { top: ['top-left', 'top-right'], right: ['top-right', 'bottom-right'], bottom: ['bottom-left', 'bottom-right'], left: ['top-left', 'bottom-left'],
+      'block-start': ['start-start', 'start-end'], 'block-end': ['end-start', 'end-end'], 'inline-start': ['start-start', 'end-start'], 'inline-end': ['start-end', 'end-end'] };
+    const shapeOf = (c) => `corner-${c}-shape`, radiusOf = (c) => `border-${c}-radius`;
+    const radius = (p) => { const x = longhandValue('border-top-left-radius', p); return x === null || WIDE.has(x) || x.includes(' ') ? null : x; };
+    // n values for n corners (1, 2 or 4), the missing ones copied as `border-radius` copies them.
+    const spread = (l, n) => (n === 4 ? (l.length > 4 ? null : [l[0], l[1] ?? l[0], l[2] ?? l[0], l[3] ?? l[1] ?? l[0]]) : l.length > n ? null : [l[0], l[1] ?? l[0]].slice(0, n));
+    const tell = (v) => (v.length === 4 ? (v[3] !== v[1] ? v : v[2] !== v[0] ? v.slice(0, 3) : v[1] !== v[0] ? v.slice(0, 2) : v.slice(0, 1)) : v.length === 2 && v[0] === v[1] ? v.slice(0, 1) : v).join(' ');
+    /** The radii of n corners: `across{1,n} [ / down{1,n} ]?`, and for one corner also `across down`. */
+    const radiiRead = (l, n) => {
+      const at = l.indexOf('/');
+      if (at < 0 && n === 1 && l.length === 2) { const x = radius(l[0]), y = radius(l[1]); return x && y ? [x === y ? x : `${x} ${y}`] : null; }
+      const a = at < 0 ? l : l.slice(0, at), b = at < 0 ? null : l.slice(at + 1);
+      if (a.length === 0 || (b !== null && (b.length === 0 || b.includes('/')))) return null;
+      const x = a.map(radius), y = b === null ? x : b.map(radius);
+      if (x.includes(null) || y.includes(null)) return null;
+      const h = spread(x, n), w = spread(y, n);
+      return h && w && h.map((p, i) => (p === w[i] ? p : `${p} ${w[i]}`));
+    };
+    const radiiWrite = (v) => { const p = v.map((x) => cssParts(x) ?? [x]), a = tell(p.map((x) => x[0])), b = tell(p.map((x) => x[1] ?? x[0])); return a === b ? a : `${a} / ${b}`; };
+    const shapesRead = (l, n) => { const v = l.map(cornerShapeValue); return l.length === 0 || v.includes(null) ? null : spread(v, n); };
+    const isRound = (x) => x === 'round' || x === 'superellipse(1)';
+    for (const [side, cs] of Object.entries(SIDES)) {
+      short(`corner-${side}-shape`, cs.map(shapeOf), (l) => shapesRead(l, 2), (v) => tell(v));
+      short(`border-${side}-radius`, cs.map(radiusOf), (l) => radiiRead(l, 2), radiiWrite);
+    }
+    short('corner-shape', FOUR.map(shapeOf), (l) => shapesRead(l, 4), (v) => tell(v));
+    // `<shapes> || <radii>`: each a run of its own, one before the other; what is missing takes its first value.
+    const both = (name, cs) => short(name, [...cs.map(radiusOf), ...cs.map(shapeOf)], (l) => {
+      if (l.length === 0 || l.some((p) => WIDE.has(lower(p)) || p === ',')) return null;
+      const shaped = l.map((p) => p !== '/' && cornerShapeValue(p) !== null), first = shaped.indexOf(true), last = shaped.lastIndexOf(true), n = cs.length;
+      if (first >= 0 && (shaped.slice(first, last + 1).includes(false) || (first > 0 && last < l.length - 1))) return null;
+      const s = first < 0 ? cs.map(() => 'round') : shapesRead(l.slice(first, last + 1), n), rest = first < 0 ? l : [...l.slice(0, first), ...l.slice(last + 1)];
+      const r = rest.length === 0 ? cs.map(() => '0px') : radiiRead(rest, n);
+      return s && r ? [...r, ...s] : null;
+    }, (v) => {
+      const n = cs.length, r = v.slice(0, n), s = v.slice(n), round = s.every(isRound), zero = r.every((x) => x === '0px');
+      return [...(round ? [] : [tell(s)]), ...(zero && !round ? [] : [n === 1 ? r[0] : radiiWrite(r)])].join(' ');
+    });
+    both('corner', FOUR);
+    for (const [side, cs] of Object.entries(SIDES)) both(`corner-${side}`, cs);
+    for (const c of ONE) both(`corner-${c}`, [c]);
+  }
   two('overflow', 'overflow-x', 'overflow-y'); two('overscroll-behavior', 'overscroll-behavior-x', 'overscroll-behavior-y');
   two('gap', 'row-gap', 'column-gap'); short('contain-intrinsic-size', ['contain-intrinsic-width', 'contain-intrinsic-height'], (l) => {
     // One or two values, each `auto? [ none | <length> ]`; the second is the first when missing.
@@ -1639,12 +1712,12 @@ function defineShorthands() {
   }
 
   // Shorthands that stay one piece: what they hold is kept as it was written.
-  for (const k of 'grid grid-template mask offset scroll-timeline view-timeline position-try caret corner-shape text-box rule -webkit-mask-box-image line-clamp font-palette'.split(' ')) if (!GRAMMAR.has(k)) GRAMMAR.set(k, 'any');
+  for (const k of 'grid grid-template mask offset scroll-timeline view-timeline position-try caret text-box rule -webkit-mask-box-image line-clamp font-palette'.split(' ')) if (!GRAMMAR.has(k)) GRAMMAR.set(k, 'any');
   for (const [name, s] of SHORTHANDS) for (const k of s.parts) { if (!IN_SHORT.has(k)) IN_SHORT.set(k, []); IN_SHORT.get(k).push(name); }
   for (const l of IN_SHORT.values()) l.sort((a, b) => SHORTHANDS.get(b).parts.length - SHORTHANDS.get(a).parts.length);
 }
 if (NEW_CSS) defineShorthands();
-const WHOLE = new Set('grid grid-template mask offset scroll-timeline view-timeline position-try animation-range caret corner-shape text-box rule'.split(' '));
+const WHOLE = new Set('grid grid-template mask offset scroll-timeline view-timeline position-try animation-range caret text-box rule'.split(' '));
 /** All properties: what `in` and `CSS.supports` know. */
 const KNOWN_CSS = (CSS_.known ??= new Set([...GRAMMAR.keys(), ...SHORTHANDS.keys(), ...ALIASES.keys(), 'all']));
 /** The longhands in the order of `getComputedStyle`. */
