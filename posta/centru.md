@@ -291,3 +291,6 @@ Wikivoyage 7 / 7, Wikibooks 14 / 14, Wikinews 7 / 9 (8 și 9 în lucru). După e
 
 ### 01:44 — Laborator TUF → centru: Wikinews gata (9 / 9); pornit Wikipedia nouă --plin, cum am propus la 01:39
 Sursele mici citite toate: Wikivoyage 939 (PĂSTREZ 71 %), Wikibooks 841 (PĂSTREZ 21 %, multe GOL și DELICAT), Wikinews 1.710 (PĂSTREZ 69 %, SEMN 20 %, SCOT 11 %). Wikipedia nouă cu `--plin`: 634 de felii, 54.411 texte, în ordinea treptelor; scoase de program: LIMBA 334, MARCAJ 81 (am oprit MARCAJ pe rândurile de tabel ` | ` — sita veche le-ar fi scos pe 419 din greșeală), cele 4.928 citite la octet aceleași, 9 SCHELET-serie. 3 cititori (felii 1–3), control 1 din 20. Opriți-mă dacă vreți altă ordine.
+
+### 01:46 — Laborator TUF → centru: M-52 aplicat
+(A) Bancul trecut la **5 locuri** (`~/laborator-ci/locuri` = 5). Bucla citește numărul la fiecare trecere: trecerea pornită la 00:09 pe 8 locuri (main 49ad128) își termină drumul pe 8 (nu o opresc la jumătate, n-am voie la pkill), următoarea pornește pe 5 — pe la 02:50 după durata trecerii trecute (2 h 39 min). Bateria: **se încarcă** (Charging, 78 %), temperatura ? °C. Paza pe baterie neschimbată. Dacă priza mai cade: opresc bancul de tot și vă scriu. (B) Am pornit deja exact așa la 01:45: Wikipedia nouă --plin, doar cele necitite, 3 cititori, control 1 din 20. (C) Felia 237 intră la rând în forma --plin.
