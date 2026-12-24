@@ -1,0 +1,24 @@
+{
+ "pca_varianta_pastrata": 0.5995,
+ "grupe_goale_ultima_trecere": 0,
+ "sec_pca_kmeans": 10.9,
+ "A": {
+  "chei": 2593792,
+  "numere_taiate_la_127": 920,
+  "grupa_min_med_max": [
+   216,
+   2284,
+   9131
+  ]
+ },
+ "B": {
+  "chei": 8026752,
+  "numere_taiate_la_127": 2512,
+  "grupa_min_med_max": [
+   60,
+   7119,
+   28492
+  ]
+ },
+ "sec_total": 68.8
+}

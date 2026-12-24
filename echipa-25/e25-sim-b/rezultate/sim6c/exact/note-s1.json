@@ -1,0 +1,88 @@
+{
+ "samanta": 1,
+ "pozitii_proba": 20480,
+ "pozitii_reglaj": 6144,
+ "fara_magazie_proba_640": 1.840312546673637,
+ "procente": {
+  "tot": 100.0,
+  "context_vazut": 4.99,
+  "context_nevazut": 95.01,
+  "vazut_in_A_sau_B": 8.33,
+  "nevazut_nicaieri": 91.67
+ },
+ "fara_magazie": {
+  "tot": 1.8427700392127757,
+  "context_vazut": 1.0577530840719642,
+  "context_nevazut": 1.880130861303971,
+  "vazut_in_A_sau_B": 1.4521803717747646,
+  "nevazut_nicaieri": 1.8739561933356075
+ },
+ "reglaj_fara_magazie": 1.8243043015095122,
+ "a_doar_A": {
+  "ales_pe_reglaj": {
+   "k": 256,
+   "tau_ori_mediana": 0.25,
+   "tau": 17.597469329833984,
+   "lambda": 0.4,
+   "reglaj_bpb": 1.7158222288125327,
+   "largiri_grila": [],
+   "la_margine": [
+    "k = 256"
+   ]
+  },
+  "proba": {
+   "tot": 1.7182414417752632,
+   "context_vazut": 0.6035324521786093,
+   "context_nevazut": 1.7712930911327038,
+   "vazut_in_A_sau_B": 1.082332781786897,
+   "nevazut_nicaieri": 1.7690147907184668
+  },
+  "paza_lambda0_identic": true,
+  "mediana_d1_reglaj": 70.38987731933594,
+  "acord_vecin1_proba_procent": 27.83,
+  "castig_procent": {
+   "tot": -6.758,
+   "context_vazut": -42.942,
+   "context_nevazut": -5.789,
+   "vazut_in_A_sau_B": -25.468,
+   "nevazut_nicaieri": -5.6
+  }
+ },
+ "b_A_plus_B": {
+  "ales_pe_reglaj": {
+   "k": 256,
+   "tau_ori_mediana": 0.25,
+   "tau": 14.677322387695312,
+   "lambda": 0.5,
+   "reglaj_bpb": 1.5928407113785072,
+   "largiri_grila": [],
+   "la_margine": [
+    "k = 256"
+   ]
+  },
+  "proba": {
+   "tot": 1.5715678889595623,
+   "context_vazut": 0.4810409331312874,
+   "context_nevazut": 1.6234686578735844,
+   "vazut_in_A_sau_B": 0.5872010393362224,
+   "nevazut_nicaieri": 1.6501634557269071
+  },
+  "paza_lambda0_identic": true,
+  "mediana_d1_reglaj": 58.70928955078125,
+  "acord_vecin1_proba_procent": 33.49,
+  "castig_procent": {
+   "tot": -14.717,
+   "context_vazut": -54.522,
+   "context_nevazut": -13.651,
+   "vazut_in_A_sau_B": -59.564,
+   "nevazut_nicaieri": -11.942
+  }
+ },
+ "cost": {
+  "pozitii_magazie_A": 2593792,
+  "pozitii_magazie_A_plus_B": 10620544,
+  "GB_A": 1.33,
+  "GB_A_plus_B": 5.44,
+  "ms_pe_pozitie_cautare_A_plus_B_k256": 48.7
+ }
+}
