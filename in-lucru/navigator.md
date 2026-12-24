@@ -1,1 +1,1 @@
-liber · terminat 2026-12-24 13:57 · următorul pas: N3b, B6 — trecerile care își mută latura la schimbarea lui direction, scurtăturile logice cu var() în animații, mișcarea formelor de colț; apoi citirea mai ușoară a scripturilor site-urilor
+ocupat · început 2026-12-24 14:24 · sarcina: N3b, B6 — CSS: trecerile cu latura mutată la schimbarea lui direction, scurtăturile logice cu var() în animații, apoi următorul lot de CSS · estimat gata: 17:00
