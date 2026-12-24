@@ -1,18 +1,20 @@
 {
  "extractor_cerut": "propriu",
- "perechi": 34,
+ "versiune": "1.6",
+ "perechi": 31,
+ "scoase_bac_e_c_istorie": 6,
  "fara_pereche": [
   "Proba_A_limba_romana_oral_model_2026.pdf"
  ],
  "itemi_pe_parte": {
-  "R4-BAC-MAT": 3,
+  "R4-BAC-MAT": 2,
   "R4-BAC-RO": 5,
-  "R4-EN-MAT": 6
+  "R4-EN-MAT": 13
  },
  "verificare_al_doilea_cititor": {
   "al_doilea_cititor": "pdftotext",
-  "grupuri": 36,
-  "la_fel": 14,
+  "grupuri": 38,
+  "la_fel": 20,
   "scoase_nepotrivire": [
    "r4-bac-2026-examen-e-a-romana-real-tehn-2026-01-sI",
    "r4-bac-2026-examen-e-c-matematica-m-mate-info-2026-04-lro-sI",
@@ -24,35 +26,379 @@
    "r4-bac-2026-model-e-c-matematica-m-mate-info-2026-model-sI",
    "r4-bac-2026-model-e-c-matematica-m-pedagogic-2026-model-sI",
    "r4-bac-2026-model-e-c-matematica-m-st-nat-2026-model-sI",
-   "r4-bac-2026-model-e-c-matematica-m-tehnologic-2026-model-sI",
    "r4-bac-2026-simulare-e-a-romana-real-tehn-2026-simulare-sI",
    "r4-bac-2026-simulare-e-c-matematica-m-mate-info-2026-simulare-lro-sI",
    "r4-bac-2026-simulare-e-c-matematica-m-pedagogic-2026-simulare-lro-sI",
-   "r4-bac-2026-simulare-e-c-matematica-m-st-nat-2026-simulare-lro-sI",
    "r4-bac-2026-simulare-e-c-matematica-m-tehnologic-2026-simulare-lro-sI",
-   "r4-en-2026-examen-enviii-matematica-2026-01-lro-sII-03",
    "r4-en-2026-examen-enviii-matematica-2026-01-lro-sII-04",
-   "r4-en-2026-examen-enviii-matematica-2026-01-lro-sII-06",
    "r4-en-2026-examen-enviii-matematica-2026-05-lro-sII-01",
    "r4-en-2026-examen-enviii-matematica-2026-05-lro-sII-04",
    "r4-en-2026-examen-enviii-matematica-2026-05-lro-sII-06"
-  ]
+  ],
+  "de_ce_pe_scurt": {
+   "aceleași semne, altă ordine": 8,
+   "semne diferite": 10
+  },
+  "de_ce": {
+   "r4-bac-2026-examen-e-a-romana-real-tehn-2026-01-sI": {
+    "fel": "aceleași semne, altă ordine",
+    "unde": {
+     "variantă": 1
+    },
+    "lungime_1": 2815,
+    "lungime_2": 2815,
+    "doar_la_primul": {},
+    "doar_la_al_doilea": {},
+    "semne_doar_la_primul": {},
+    "semne_doar_la_al_doilea": {}
+   },
+   "r4-bac-2026-examen-e-c-matematica-m-mate-info-2026-04-lro-sI": {
+    "fel": "semne diferite",
+    "unde": {
+     "enunț (sau textul de citit)": 1,
+     "variantă": 1
+    },
+    "lungime_1": 1040,
+    "lungime_2": 1042,
+    "doar_la_primul": {
+     "alte semne": 17,
+     "cifre": 1,
+     "litere cu diacritice sau alte alfabete": 1,
+     "litere fără diacritice": 4,
+     "semne matematice": 3
+    },
+    "doar_la_al_doilea": {
+     "cifre": 2,
+     "litere cu diacritice sau alte alfabete": 6,
+     "semne matematice": 20
+    },
+    "semne_doar_la_primul": {
+     "U+002D HYPHEN-MINUS": 13,
+     "U+0070 LATIN SMALL LETTER P": 4,
+     "U+00D7 MULTIPLICATION SIGN": 3,
+     "U+00AE REGISTERED SIGN": 2,
+     "U+00B3 SUPERSCRIPT THREE": 1,
+     "U+00EE LATIN SMALL LETTER I WITH CIRCUMFLEX": 1
+    },
+    "semne_doar_la_al_doilea": {
+     "U+2212 MINUS SIGN": 13,
+     "U+03C0 GREEK SMALL LETTER PI": 6,
+     "U+22C5 DOT OPERATOR": 3,
+     "U+2192 RIGHTWARDS ARROW": 2,
+     "U+0033 DIGIT THREE": 1,
+     "U+0031 DIGIT ONE": 1
+    }
+   },
+   "r4-bac-2026-examen-e-c-matematica-m-pedagogic-2026-04-lro-sI": {
+    "fel": "semne diferite",
+    "unde": {
+     "enunț (sau textul de citit)": 1,
+     "variantă": 1
+    },
+    "lungime_1": 968,
+    "lungime_2": 968,
+    "doar_la_primul": {
+     "alte semne": 7,
+     "cifre": 1,
+     "litere fără diacritice": 1
+    },
+    "doar_la_al_doilea": {
+     "semne matematice": 9
+    },
+    "semne_doar_la_primul": {
+     "U+002D HYPHEN-MINUS": 6,
+     "U+0064 LATIN SMALL LETTER D": 1,
+     "U+00B3 SUPERSCRIPT THREE": 1,
+     "U+00AE REGISTERED SIGN": 1
+    },
+    "semne_doar_la_al_doilea": {
+     "U+2212 MINUS SIGN": 6,
+     "U+2265 GREATER-THAN OR EQUAL TO": 1,
+     "U+2192 RIGHTWARDS ARROW": 1,
+     "U+2206 INCREMENT": 1
+    }
+   },
+   "r4-bac-2026-examen-e-c-matematica-m-st-nat-2026-04-lro-sI": {
+    "fel": "semne diferite",
+    "unde": {
+     "enunț (sau textul de citit)": 1,
+     "variantă": 1
+    },
+    "lungime_1": 1076,
+    "lungime_2": 1076,
+    "doar_la_primul": {
+     "alte semne": 10,
+     "litere fără diacritice": 2
+    },
+    "doar_la_al_doilea": {
+     "litere cu diacritice sau alte alfabete": 2,
+     "semne matematice": 10
+    },
+    "semne_doar_la_primul": {
+     "U+002D HYPHEN-MINUS": 9,
+     "U+0070 LATIN SMALL LETTER P": 2,
+     "U+00AE REGISTERED SIGN": 1
+    },
+    "semne_doar_la_al_doilea": {
+     "U+2212 MINUS SIGN": 9,
+     "U+03C0 GREEK SMALL LETTER PI": 2,
+     "U+2192 RIGHTWARDS ARROW": 1
+    }
+   },
+   "r4-bac-2026-examen-e-c-matematica-m-st-nat-2026-05-lro-sI": {
+    "fel": "semne diferite",
+    "unde": {
+     "enunț (sau textul de citit)": 1,
+     "variantă": 1
+    },
+    "lungime_1": 955,
+    "lungime_2": 955,
+    "doar_la_primul": {
+     "alte semne": 16,
+     "semne matematice": 5
+    },
+    "doar_la_al_doilea": {
+     "semne matematice": 21
+    },
+    "semne_doar_la_primul": {
+     "U+002D HYPHEN-MINUS": 15,
+     "U+00D7 MULTIPLICATION SIGN": 5,
+     "U+00AE REGISTERED SIGN": 1
+    },
+    "semne_doar_la_al_doilea": {
+     "U+2212 MINUS SIGN": 15,
+     "U+22C5 DOT OPERATOR": 5,
+     "U+2192 RIGHTWARDS ARROW": 1
+    }
+   },
+   "r4-bac-2026-examen-e-c-matematica-m-tehnologic-2026-04-lro-sI": {
+    "fel": "semne diferite",
+    "unde": {
+     "enunț (sau textul de citit)": 1,
+     "variantă": 1
+    },
+    "lungime_1": 694,
+    "lungime_2": 694,
+    "doar_la_primul": {
+     "alte semne": 9,
+     "litere fără diacritice": 1,
+     "semne matematice": 7
+    },
+    "doar_la_al_doilea": {
+     "semne matematice": 17
+    },
+    "semne_doar_la_primul": {
+     "U+002D HYPHEN-MINUS": 8,
+     "U+00D7 MULTIPLICATION SIGN": 7,
+     "U+0064 LATIN SMALL LETTER D": 1,
+     "U+00AE REGISTERED SIGN": 1
+    },
+    "semne_doar_la_al_doilea": {
+     "U+2212 MINUS SIGN": 8,
+     "U+22C5 DOT OPERATOR": 7,
+     "U+2192 RIGHTWARDS ARROW": 1,
+     "U+2206 INCREMENT": 1
+    }
+   },
+   "r4-bac-2026-examen-e-c-matematica-m-tehnologic-2026-05-lro-sI": {
+    "fel": "semne diferite",
+    "unde": {
+     "enunț (sau textul de citit)": 1,
+     "variantă": 1
+    },
+    "lungime_1": 807,
+    "lungime_2": 807,
+    "doar_la_primul": {
+     "alte semne": 4,
+     "semne matematice": 5
+    },
+    "doar_la_al_doilea": {
+     "semne matematice": 9
+    },
+    "semne_doar_la_primul": {
+     "U+00D7 MULTIPLICATION SIGN": 5,
+     "U+002D HYPHEN-MINUS": 3,
+     "U+00AE REGISTERED SIGN": 1
+    },
+    "semne_doar_la_al_doilea": {
+     "U+22C5 DOT OPERATOR": 5,
+     "U+2212 MINUS SIGN": 3,
+     "U+2192 RIGHTWARDS ARROW": 1
+    }
+   },
+   "r4-bac-2026-model-e-c-matematica-m-mate-info-2026-model-sI": {
+    "fel": "aceleași semne, altă ordine",
+    "unde": {
+     "variantă": 1
+    },
+    "lungime_1": 1255,
+    "lungime_2": 1255,
+    "doar_la_primul": {},
+    "doar_la_al_doilea": {},
+    "semne_doar_la_primul": {},
+    "semne_doar_la_al_doilea": {}
+   },
+   "r4-bac-2026-model-e-c-matematica-m-pedagogic-2026-model-sI": {
+    "fel": "aceleași semne, altă ordine",
+    "unde": {
+     "enunț (sau textul de citit)": 1,
+     "variantă": 1
+    },
+    "lungime_1": 782,
+    "lungime_2": 782,
+    "doar_la_primul": {},
+    "doar_la_al_doilea": {},
+    "semne_doar_la_primul": {},
+    "semne_doar_la_al_doilea": {}
+   },
+   "r4-bac-2026-model-e-c-matematica-m-st-nat-2026-model-sI": {
+    "fel": "aceleași semne, altă ordine",
+    "unde": {
+     "enunț (sau textul de citit)": 1,
+     "variantă": 1
+    },
+    "lungime_1": 1184,
+    "lungime_2": 1184,
+    "doar_la_primul": {},
+    "doar_la_al_doilea": {},
+    "semne_doar_la_primul": {},
+    "semne_doar_la_al_doilea": {}
+   },
+   "r4-bac-2026-simulare-e-a-romana-real-tehn-2026-simulare-sI": {
+    "fel": "aceleași semne, altă ordine",
+    "unde": {
+     "variantă": 1
+    },
+    "lungime_1": 2463,
+    "lungime_2": 2463,
+    "doar_la_primul": {},
+    "doar_la_al_doilea": {},
+    "semne_doar_la_primul": {},
+    "semne_doar_la_al_doilea": {}
+   },
+   "r4-bac-2026-simulare-e-c-matematica-m-mate-info-2026-simulare-lro-sI": {
+    "fel": "aceleași semne, altă ordine",
+    "unde": {
+     "variantă": 1
+    },
+    "lungime_1": 1319,
+    "lungime_2": 1319,
+    "doar_la_primul": {},
+    "doar_la_al_doilea": {},
+    "semne_doar_la_primul": {},
+    "semne_doar_la_al_doilea": {}
+   },
+   "r4-bac-2026-simulare-e-c-matematica-m-pedagogic-2026-simulare-lro-sI": {
+    "fel": "aceleași semne, altă ordine",
+    "unde": {
+     "variantă": 1
+    },
+    "lungime_1": 1073,
+    "lungime_2": 1073,
+    "doar_la_primul": {},
+    "doar_la_al_doilea": {},
+    "semne_doar_la_primul": {},
+    "semne_doar_la_al_doilea": {}
+   },
+   "r4-bac-2026-simulare-e-c-matematica-m-tehnologic-2026-simulare-lro-sI": {
+    "fel": "aceleași semne, altă ordine",
+    "unde": {
+     "variantă": 1
+    },
+    "lungime_1": 958,
+    "lungime_2": 958,
+    "doar_la_primul": {},
+    "doar_la_al_doilea": {},
+    "semne_doar_la_primul": {},
+    "semne_doar_la_al_doilea": {}
+   },
+   "r4-en-2026-examen-enviii-matematica-2026-01-lro-sII-04": {
+    "fel": "semne diferite",
+    "unde": {
+     "enunț (sau textul de citit)": 4
+    },
+    "lungime_1": 643,
+    "lungime_2": 643,
+    "doar_la_primul": {
+     "semne matematice": 4
+    },
+    "doar_la_al_doilea": {
+     "semne matematice": 4
+    },
+    "semne_doar_la_primul": {
+     "U+00D7 MULTIPLICATION SIGN": 4
+    },
+    "semne_doar_la_al_doilea": {
+     "U+22C5 DOT OPERATOR": 4
+    }
+   },
+   "r4-en-2026-examen-enviii-matematica-2026-05-lro-sII-01": {
+    "fel": "semne diferite",
+    "unde": {
+     "enunț (sau textul de citit)": 4
+    },
+    "lungime_1": 604,
+    "lungime_2": 604,
+    "doar_la_primul": {
+     "semne matematice": 4
+    },
+    "doar_la_al_doilea": {
+     "semne matematice": 4
+    },
+    "semne_doar_la_primul": {
+     "U+00D7 MULTIPLICATION SIGN": 4
+    },
+    "semne_doar_la_al_doilea": {
+     "U+22C5 DOT OPERATOR": 4
+    }
+   },
+   "r4-en-2026-examen-enviii-matematica-2026-05-lro-sII-04": {
+    "fel": "semne diferite",
+    "unde": {
+     "enunț (sau textul de citit)": 4
+    },
+    "lungime_1": 588,
+    "lungime_2": 584,
+    "doar_la_primul": {
+     "alte semne": 4
+    },
+    "doar_la_al_doilea": {},
+    "semne_doar_la_primul": {
+     "U+0001 ?": 4
+    },
+    "semne_doar_la_al_doilea": {}
+   },
+   "r4-en-2026-examen-enviii-matematica-2026-05-lro-sII-06": {
+    "fel": "semne diferite",
+    "unde": {
+     "enunț (sau textul de citit)": 4
+    },
+    "lungime_1": 460,
+    "lungime_2": 460,
+    "doar_la_primul": {
+     "alte semne": 24
+    },
+    "doar_la_al_doilea": {
+     "alte semne": 24
+    },
+    "semne_doar_la_primul": {
+     "U+00A2 CENT SIGN": 24
+    },
+    "semne_doar_la_al_doilea": {
+     "U+2032 PRIME": 24
+    }
+   }
+  },
+  "grupuri_doar_la_al_doilea": 0
  },
  "fisiere": [
-  {
-   "subiect": "E_c_istorie_2026_var_04_LRO.pdf",
-   "barem": "E_c_istorie_2026_bar_04_LRO.pdf",
-   "examen": "R4-BAC-MAT",
-   "intrati": 1,
-   "motive": {},
-   "extractor": "propriu"
-  },
   {
    "subiect": "E_c_matematica_M_mate-info_2026_var_04_LRO.pdf",
    "barem": "E_c_matematica_M_mate-info_2026_bar_04_LRO.pdf",
    "examen": "R4-BAC-MAT",
    "intrati": 1,
    "motive": {},
+   "numarate": {},
    "extractor": "propriu"
   },
   {
@@ -61,6 +407,7 @@
    "examen": "R4-BAC-MAT",
    "intrati": 1,
    "motive": {},
+   "numarate": {},
    "extractor": "propriu"
   },
   {
@@ -69,6 +416,7 @@
    "examen": "R4-BAC-MAT",
    "intrati": 1,
    "motive": {},
+   "numarate": {},
    "extractor": "propriu"
   },
   {
@@ -77,6 +425,7 @@
    "examen": "R4-BAC-MAT",
    "intrati": 1,
    "motive": {},
+   "numarate": {},
    "extractor": "propriu"
   },
   {
@@ -85,6 +434,7 @@
    "examen": "R4-BAC-MAT",
    "intrati": 1,
    "motive": {},
+   "numarate": {},
    "extractor": "propriu"
   },
   {
@@ -93,14 +443,7 @@
    "examen": "R4-BAC-MAT",
    "intrati": 1,
    "motive": {},
-   "extractor": "propriu"
-  },
-  {
-   "subiect": "E_c_istorie_2026_var_model.pdf",
-   "barem": "E_c_istorie_2026_bar_model.pdf",
-   "examen": "R4-BAC-MAT",
-   "intrati": 1,
-   "motive": {},
+   "numarate": {},
    "extractor": "propriu"
   },
   {
@@ -109,6 +452,7 @@
    "examen": "R4-BAC-MAT",
    "intrati": 1,
    "motive": {},
+   "numarate": {},
    "extractor": "propriu"
   },
   {
@@ -117,6 +461,7 @@
    "examen": "R4-BAC-MAT",
    "intrati": 1,
    "motive": {},
+   "numarate": {},
    "extractor": "propriu"
   },
   {
@@ -125,6 +470,7 @@
    "examen": "R4-BAC-MAT",
    "intrati": 1,
    "motive": {},
+   "numarate": {},
    "extractor": "propriu"
   },
   {
@@ -133,14 +479,7 @@
    "examen": "R4-BAC-MAT",
    "intrati": 1,
    "motive": {},
-   "extractor": "propriu"
-  },
-  {
-   "subiect": "E_c_istorie_2026_var_simulare_LRO.pdf",
-   "barem": "E_c_istorie_2026_bar_simulare_LRO.pdf",
-   "examen": "R4-BAC-MAT",
-   "intrati": 1,
-   "motive": {},
+   "numarate": {},
    "extractor": "propriu"
   },
   {
@@ -149,6 +488,7 @@
    "examen": "R4-BAC-MAT",
    "intrati": 1,
    "motive": {},
+   "numarate": {},
    "extractor": "propriu"
   },
   {
@@ -157,6 +497,7 @@
    "examen": "R4-BAC-MAT",
    "intrati": 1,
    "motive": {},
+   "numarate": {},
    "extractor": "propriu"
   },
   {
@@ -165,6 +506,7 @@
    "examen": "R4-BAC-MAT",
    "intrati": 1,
    "motive": {},
+   "numarate": {},
    "extractor": "propriu"
   },
   {
@@ -173,6 +515,7 @@
    "examen": "R4-BAC-MAT",
    "intrati": 1,
    "motive": {},
+   "numarate": {},
    "extractor": "propriu"
   },
   {
@@ -181,6 +524,7 @@
    "examen": "R4-BAC-RO",
    "intrati": 1,
    "motive": {},
+   "numarate": {},
    "extractor": "propriu"
   },
   {
@@ -189,6 +533,7 @@
    "examen": "R4-BAC-RO",
    "intrati": 1,
    "motive": {},
+   "numarate": {},
    "extractor": "propriu"
   },
   {
@@ -197,6 +542,7 @@
    "examen": "R4-BAC-RO",
    "intrati": 1,
    "motive": {},
+   "numarate": {},
    "extractor": "propriu"
   },
   {
@@ -205,6 +551,7 @@
    "examen": "R4-BAC-RO",
    "intrati": 1,
    "motive": {},
+   "numarate": {},
    "extractor": "propriu"
   },
   {
@@ -213,6 +560,7 @@
    "examen": "R4-BAC-RO",
    "intrati": 1,
    "motive": {},
+   "numarate": {},
    "extractor": "propriu"
   },
   {
@@ -221,6 +569,7 @@
    "examen": "R4-BAC-RO",
    "intrati": 1,
    "motive": {},
+   "numarate": {},
    "extractor": "propriu"
   },
   {
@@ -229,6 +578,7 @@
    "examen": "R4-BAC-RO",
    "intrati": 1,
    "motive": {},
+   "numarate": {},
    "extractor": "propriu"
   },
   {
@@ -239,6 +589,13 @@
    "motive": {
     "litera din barem lipsește sau nu e una singură": 5,
     "nu are toate cele patru variante": 1
+   },
+   "numarate": {
+    "barem: niciun item numerotat în barem": 5,
+    "itemi numerotați în Subiectul I": 6,
+    "itemi numerotați în Subiectul II": 6,
+    "semne „a) b) c) d)” (Subiectul I)": 5,
+    "semne „a) b) c) d)” (Subiectul II)": 6
    },
    "extractor": "propriu"
   },
@@ -251,17 +608,32 @@
     "litera din barem lipsește sau nu e una singură": 5,
     "nu are toate cele patru variante": 1
    },
+   "numarate": {
+    "barem: niciun item numerotat în barem": 5,
+    "itemi numerotați în Subiectul I": 6,
+    "itemi numerotați în Subiectul II": 6,
+    "semne „a) b) c) d)” (Subiectul I)": 5,
+    "semne „a) b) c) d)” (Subiectul II)": 6
+   },
    "extractor": "propriu"
   },
   {
    "subiect": "EN_VIII_2026_Matematica_var_model.pdf",
    "barem": "EN_VIII_2026_Matematica_bar_model.pdf",
    "examen": "R4-EN-MAT",
-   "intrati": 0,
+   "intrati": 1,
    "motive": {
-    "variantă goală (probabil formulă sau desen)": 10,
-    "litera din barem lipsește sau nu e una singură": 1,
-    "nu are toate cele patru variante": 1
+    "semne necitite în enunț": 5,
+    "litera din barem lipsește sau nu e una singură": 3,
+    "nu are toate cele patru variante": 1,
+    "semne necitite în variantă": 2
+   },
+   "numarate": {
+    "barem: niciun item numerotat în barem": 3,
+    "itemi numerotați în Subiectul I": 6,
+    "itemi numerotați în Subiectul II": 6,
+    "semne „a) b) c) d)” (Subiectul I)": 5,
+    "semne „a) b) c) d)” (Subiectul II)": 6
    },
    "extractor": "propriu"
   },
@@ -269,12 +641,19 @@
    "subiect": "EN_VIII_Matematica_2026_Var_Simulare_2_LRO.pdf",
    "barem": "EN_VIII_Matematica_2026_Bar_Simulare_2_LRO.pdf",
    "examen": "R4-EN-MAT",
-   "intrati": 0,
+   "intrati": 2,
    "motive": {
-    "variantă goală (probabil formulă sau desen)": 9,
-    "variante identice după tăiere": 1,
-    "litera din barem lipsește sau nu e una singură": 1,
-    "nu are toate cele patru variante": 1
+    "litera din barem lipsește sau nu e una singură": 4,
+    "variantă goală (probabil formulă sau desen)": 1,
+    "nu are toate cele patru variante": 1,
+    "semne necitite în variantă": 4
+   },
+   "numarate": {
+    "barem: niciun item numerotat în barem": 4,
+    "itemi numerotați în Subiectul I": 6,
+    "itemi numerotați în Subiectul II": 6,
+    "semne „a) b) c) d)” (Subiectul I)": 5,
+    "semne „a) b) c) d)” (Subiectul II)": 6
    },
    "extractor": "propriu"
   },
@@ -282,11 +661,21 @@
    "subiect": "ENVIII_Matematica_2026_Var_Simulare_LRO.pdf",
    "barem": "ENVIII_Matematica_2026_Bar_Simulare_LRO.pdf",
    "examen": "R4-EN-MAT",
-   "intrati": 0,
+   "intrati": 2,
    "motive": {
-    "variantă goală (probabil formulă sau desen)": 10,
-    "litera din barem lipsește sau nu e una singură": 1,
+    "litera din barem lipsește sau nu e una singură": 2,
+    "semne necitite în variantă": 4,
+    "semne necitite în enunț": 2,
+    "variantă goală (probabil formulă sau desen)": 1,
     "nu are toate cele patru variante": 1
+   },
+   "numarate": {
+    "barem: niciun item numerotat în barem": 2,
+    "itemi numerotați în Subiectul I": 6,
+    "itemi numerotați în Subiectul II": 6,
+    "semne „a) b) c) d)” (Subiectul I)": 5,
+    "semne „a) b) c) d)” (Subiectul II)": 6,
+    "semne „adevărat / fals” (Subiectul I)": 1
    },
    "extractor": "propriu"
   },
@@ -296,6 +685,13 @@
    "examen": "R4-EN-RO",
    "intrati": 0,
    "motive": {},
+   "numarate": {
+    "itemi numerotați în Subiectul I": 9,
+    "itemi numerotați în Subiectul II": 0,
+    "română: itemi fără a)–d) (nu sunt cu alegere)": 9,
+    "semne „a. b. c. d.” (Subiectul I)": 4,
+    "semne „adevărat / fals” (Subiectul I)": 1
+   },
    "extractor": "propriu"
   },
   {
@@ -304,6 +700,13 @@
    "examen": "R4-EN-RO",
    "intrati": 0,
    "motive": {},
+   "numarate": {
+    "itemi numerotați în Subiectul I": 9,
+    "itemi numerotați în Subiectul II": 0,
+    "română: itemi fără a)–d) (nu sunt cu alegere)": 9,
+    "semne „a. b. c. d.” (Subiectul I)": 4,
+    "semne „adevărat / fals” (Subiectul I)": 1
+   },
    "extractor": "propriu"
   },
   {
@@ -312,6 +715,13 @@
    "examen": "R4-EN-RO",
    "intrati": 0,
    "motive": {},
+   "numarate": {
+    "itemi numerotați în Subiectul I": 9,
+    "itemi numerotați în Subiectul II": 0,
+    "română: itemi fără a)–d) (nu sunt cu alegere)": 9,
+    "semne „a. b. c. d.” (Subiectul I)": 4,
+    "semne „adevărat / fals” (Subiectul I)": 1
+   },
    "extractor": "propriu"
   },
   {
@@ -320,6 +730,13 @@
    "examen": "R4-EN-RO",
    "intrati": 0,
    "motive": {},
+   "numarate": {
+    "itemi numerotați în Subiectul I": 9,
+    "itemi numerotați în Subiectul II": 0,
+    "română: itemi fără a)–d) (nu sunt cu alegere)": 9,
+    "semne „a. b. c. d.” (Subiectul I)": 4,
+    "semne „adevărat / fals” (Subiectul I)": 1
+   },
    "extractor": "propriu"
   },
   {
@@ -328,6 +745,13 @@
    "examen": "R4-EN-RO",
    "intrati": 0,
    "motive": {},
+   "numarate": {
+    "itemi numerotați în Subiectul I": 9,
+    "itemi numerotați în Subiectul II": 0,
+    "română: itemi fără a)–d) (nu sunt cu alegere)": 9,
+    "semne „a. b. c. d.” (Subiectul I)": 4,
+    "semne „adevărat / fals” (Subiectul I)": 1
+   },
    "extractor": "propriu"
   }
  ]
