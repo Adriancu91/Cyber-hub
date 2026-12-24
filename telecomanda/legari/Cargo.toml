@@ -1,0 +1,10 @@
+[package]
+name = "cyber_telecomanda_legari"
+version = "0.1.0"
+edition = "2024"
+description = "The list of the remote control's sessions (PROTOCOL.md section 11), the OS's side. no_std + alloc, no dependencies."
+
+[dependencies]
+
+[profile.test]
+opt-level = 2

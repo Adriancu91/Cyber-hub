@@ -17,7 +17,8 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, os.path.join(HERE, "..", "..", "laborator-tuf", "releu"))
 import releu  # noqa: E402
 
-PAGE = os.path.join(HERE, "..", "pagina", "telecomanda.html")
+# TELECOMANDA_PAGINA: another file in its place, for the proofs that spoil the page.
+PAGE = os.environ.get("TELECOMANDA_PAGINA") or os.path.join(HERE, "..", "pagina", "telecomanda.html")
 
 
 def headers(body):
@@ -27,7 +28,7 @@ def headers(body):
             f"Content-Length: {len(body)}\r\nCache-Control: no-store\r\nX-Frame-Options: DENY\r\n"
             "Referrer-Policy: no-referrer\r\n"
             f"Content-Security-Policy: default-src 'none'; script-src {marks}; style-src 'unsafe-inline'; "
-            "connect-src 'self' ws: wss:; img-src 'self' data:; base-uri 'none'; form-action 'none'; "
+            "connect-src 'self' ws: wss:; img-src 'self' data:; manifest-src data:; base-uri 'none'; form-action 'none'; "
             "frame-ancestors 'none'\r\nConnection: close\r\n\r\n").encode()
 
 

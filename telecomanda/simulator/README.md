@@ -5,16 +5,17 @@
 
 | Fișierul | Ce face |
 |---|---|
-| `src/main.rs` | sesiunea din partea OS-ului: salut, `CEC3` sau `CEC2` (`--vechi`), frâna, controlul cu parolă, rândurile de mouse / taste / text; o legătură lentă de probă (`--kib`, `--ms`); stricăciuni la cerere (`--pica`, `--ingheata`, `--pierde`, `--tremur`); de la T4 legătura lentă în ambele sensuri, `--repede`, `--plafon`, `--stie`, `--dosar`, `--copie` |
+| `src/main.rs` | sesiunea din partea OS-ului: salut, `CEC3` sau `CEC2` (`--vechi`), frâna, controlul cu parolă, rândurile de mouse / taste / text; o legătură lentă de probă (`--kib`, `--ms`); stricăciuni la cerere (`--pica`, `--ingheata`, `--pierde`, `--tremur`); de la T4 legătura lentă în ambele sensuri, `--repede`, `--plafon`, `--stie`, `--dosar`, `--copie`; de la T5 `--jurnal` (lista legărilor, cu `../legari`), `--semn`, `--opreste` |
 | `src/dosar.rs` | dosarul și memoria de copiere ale OS-ului de probă, pentru `../schimb` |
 | `src/scena.rs` | ecranul mișcat de program; de la T2 și ce fac mouse-ul și tastele: fereastra se trage, textul se derulează, literele apar |
 | `src/cripto.rs` | criptarea din partea OS-ului, **doar pentru probă** (cea adevărată e în OS și nu se schimbă) |
 | `src/bin/vectori.rs`, `proba-decodor.mjs` | același șir de cadre, bune și stricate, prin decodorul din Rust și prin cel din pagină |
-| `releu_proba.py` | releul Laboratorului + pagina nouă, cu antetul de care are nevoie |
+| `releu_proba.py` | releul Laboratorului + pagina nouă, cu antetul de care are nevoie; `TELECOMANDA_PAGINA` = altă pagină în locul ei, stricată anume |
 | `proba.py` | proba T0-d, în navigator |
 | `proba_t2.py` | proba T2: mouse, rotiță, taste; și într-o fereastră adevărată de navigator, cu taste apăsate la nivelul sistemului |
 | `proba_t3.py` | proba T3: telefonul imitat (degete, tastatura telefonului, ecran culcat) |
 | `proba_t4.py` | proba T4: text copiat, fișiere, cadre după legătură |
+| `proba_t5.py` | proba T5: pagina pusă ca aplicație, „doar privesc”, lista legărilor, semnul |
 | `proba_t1.py` | proba T1, partea paginii: reluarea, potrivirea la ecran, clicul la pixel |
 
 **Cum se rulează** (cere `cargo`, `node`, Python cu `playwright` și Chromium):
@@ -26,6 +27,7 @@ python3 proba_t1.py                                              # ~2 minute
 python3 proba_t2.py fara-ecran                                   # ~1 minut
 python3 proba_t3.py                                              # ~3 minute; --doar <parte> pentru una singură
 python3 proba_t4.py                                              # ~4 minute; la fel
+xvfb-run -a -s "-screen 0 1280x1024x24" python3 proba_t5.py     # ~2 minute; cere Xvfb și Chromium-ul întreg
 xvfb-run -a -s "-screen 0 1280x1024x24" python3 proba_t2.py navigator   # ~2 minute; cere și Xvfb, setxkbmap, libXtst
 ```
 
@@ -186,3 +188,32 @@ xvfb-run -a -s "-screen 0 1280x1024x24" python3 proba_t2.py navigator   # ~2 min
 
 **Neprobat aici:** Firefox și Safari (acolo copierea fără clic e refuzată des: cazul C4), un telefon adevărat, un disc plin sau încet, OS-ul.
 **Știut:** un fișier oprit la mijloc se ia de la capăt („Din nou”), nu de unde a rămas; cel mult 64 MB, pentru că pagina îl ține în memorie; dosarele nu se trimit, doar fișiere.
+
+## T5, partea paginii (24 dec 2026) — SIMULARE în cloud
+**Nu e tot T5:** etapa se închide când Adrian o folosește o zi fără terminal; semnul și jurnalul adevărate le face OS-ul. Predicțiile: `../predictii/T5.md`.
+**Ce e nou în pagină:** pictograma și punerea ca aplicație, legarea singură de acolo, „doar privesc” întreg, „Legările”, oprirea de la calculator, cele trei observații ale Laboratorului.
+
+| Nr. | Ce | Cifra | Verdict |
+|---|---|---|---|
+| F1 | descrierea aplicației, din pagină, sub antetul de siguranță | 0 piedici; fără ea, Chromium o spune | DA |
+| F2 | pictograma, 180, 192 și 512 pixeli | desenul la cel mult 35 % din latură față de mijloc (limita 40 %) | DA |
+| F3 | pusă ca aplicație în Chromium, pornită de acolo | fereastra ei: 32 de pixeli în jurul paginii, în navigator 87 | DA |
+| F4 | deschisă de pe pictogramă, cu cheia ținută minte | prima imagine în 134–180 ms (local), nicio apăsare; „Închide” rămâne închis; fără cheie, o cere | DA |
+| F5 | „doar privesc”: toate butoanele, și cele ascunse, taste, mouse, degete, text, lipire, fișier; OS nou și de dinainte | 0 rânduri în afara celor de privit, în toate 4; fără bifă, aceleași gesturi trimit 12 feluri de rânduri | DA |
+| F6 | ținut minte, scris în antet; ieșirea | o apăsare, 1,0–1,1 s, apoi controlul se poate cere | DA |
+| F7 | lista după 6 legări și 3 chei greșite | toate, în ordine, la ≤ 2 s; numele rămâne text | DA |
+| F8 | `legari/`: 1 milion de rânduri stricate; fișierul tăiat la fiecare octet | nicio cădere, mărimea mărginită, 8 / 8 | DA |
+| F9 | oprit de la calculator / legătura tăiată | nu mai sună / se leagă singură | DA |
+| F10 | semnul OS-ului de probă | la control și înapoi: 0,03–0,10 s; apare odată cu prima imagine | DA |
+| F11 | observațiile Laboratorului | reparate | DA |
+| F12 | telefonul imitat, 3 mărimi, și ca aplicație | totul încape, butoane ≥ 44 pixeli | DA |
+| F13 | probele T0-d (`--scurt`), T1, T2 (amândouă), T3, T4, decodorul; OS-ul de dinainte | trec; C11 rămâne NU (6,4 cadre / s), ca la T4 | DA |
+
+**Judecata, după regula scrisă înainte:** partea paginii din T5 e gata pentru proba Laboratorului.
+
+**Ce n-a ieșit din prima (toate în probă, niciuna în pagină):** F3 a dat NU de două ori: Chromium, pus să instaleze prin protocolul lui de depanare, deschide pagina ca filă până i se cere fereastră, iar mărimea ferestrei era una imitată. F7 aștepta 7 legări, erau 6. F12 imita greșit „aplicația”. În `legari/` au fost două greșeli adevărate, reparate înainte de predare: rândul scris după o pană se lipea de jumătatea rămasă (găsită la recitire); apoi jumătatea părea un rând întreg (găsită de proba cu fișierul tăiat).
+**Proba probei:** am stricat pagina în 9 feluri; toate au fost prinse.
+**O probă veche schimbată:** `proba.py` apăsa „Cere control” în „doar privesc”; butonul nu mai e acolo. Că OS-ul de probă refuză controlul și atunci se probează acum în F5, cu o pagină căreia i s-a scos paza.
+
+**Neprobat aici:** un telefon adevărat; Safari și Firefox; dialogul navigatorului de la „Pune pictograma” (proba instalează prin protocolul de depanare); dispariția semnului e citită din jurnalul OS-ului de probă, nu de pe un ecran; ecranul care nu se stinge e probat doar cu un înlocuitor.
+**Știut:** aplicația întreagă cere o adresă `https`; de la una `http` simplă telefonul pune cel mult o scurtătură. Când releul nu răspunde, aplicația deschisă arată pagina de eroare a navigatorului: un ecran propriu ar cere un al doilea fișier.

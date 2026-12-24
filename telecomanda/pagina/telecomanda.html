@@ -5,6 +5,15 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, interactive-widget=resizes-content">
 <meta name="referrer" content="no-referrer">
 <title>Telecomanda Cyber Universe</title>
+<!-- The page as an application (step T5): the script makes the manifest from these. The pictures: pictograma.py -->
+<link id="manifest" rel="manifest">
+<link rel="icon" sizes="192x192" href="data:image/png;base64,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">
+<link rel="icon" sizes="512x512" href="data:image/png;base64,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">
+<link rel="apple-touch-icon" sizes="180x180" href="data:image/png;base64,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">
+<meta name="theme-color" content="#1b222c">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Telecomanda">
 <style>
   :root { color-scheme: dark; --fond: #10141a; --panou: #1b222c; --linie: #39424e; --text: #e6edf3; --slab: #9aa6b4;
     --accent: #2f7be8; --bine: #4ec98a; --mediu: #e3b341; --rau: #ff7b72; }
@@ -43,6 +52,13 @@
   #ultim { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-size: 13px; color: var(--slab); }
   #b-gata { margin-left: auto; }
   @media (max-width: 520px) { #ultim { display: none; } }
+  /* Only looking: what would do nothing is not shown. */
+  body:not(.privesc) .privit, body.privesc .cu-control { display: none; }
+  #legari { list-style: none; margin: 0; padding: 0; font-size: 14px; }
+  #legari li { padding: 6px 0; border-bottom: 1px solid var(--linie); overflow-wrap: anywhere; }
+  #legari .acum { color: var(--bine); } #legari .gresit { color: var(--rau); }
+  #intrare summary { min-height: 44px; display: flex; align-items: center; color: var(--slab); cursor: pointer; }
+  #intrare ul { margin: 0; padding-left: 20px; font-size: 14px; color: var(--slab); }
   #comenzi { max-height: 45vh; overflow-y: auto; padding: 0 8px 8px; }
   .rand { display: flex; gap: 6px; flex-wrap: wrap; margin-top: 8px; }
   .rand input { flex: 1; min-width: 140px; }
@@ -110,31 +126,47 @@
   <span id="stare" role="status">neconectat</span>
 </header>
 <section id="intrare">
-  <p>Scrie cheia telecomenzii (aceeași ca în <code>telecomanda.cheie</code> de pe stick). Cheia rămâne doar în acest
+  <p>Scrie cheia telecomenzii: cea din fișierul „telecomanda.cheie” de pe stick. Cheia rămâne doar în acest
     aparat: releul de pe TUF nu o vede și nu o primește.</p>
   <input id="cheie" type="password" autocomplete="off" autocapitalize="off" spellcheck="false"
     aria-label="cheia telecomenzii" placeholder="cheia (16–256 caractere)">
   <label><input id="tine" type="checkbox"> ține minte cheia pe acest aparat</label>
-  <label><input id="doar" type="checkbox"> doar privesc (fără control în această sesiune)</label>
+  <label><input id="doar" type="checkbox"> doar privesc (de aici nu se poate schimba nimic în OS)</label>
+  <label>numele acestui aparat în lista legărilor
+    <input id="nume" type="text" maxlength="40" autocomplete="off" spellcheck="false"></label>
   <button id="conecteaza" class="principal">Conectează</button>
+  <button id="b-pictograma" hidden>Pune pictograma pe acest aparat</button>
+  <details id="cum-pictograma">
+    <summary>Cum pun pictograma pe ecran?</summary>
+    <ul>
+      <li>Pe telefon cu Android: meniul navigatorului, apoi „Adaugă pe ecranul de pornire” sau „Instalează”.</li>
+      <li>Pe iPhone: butonul de trimitere din navigator, apoi „Adaugă pe ecranul principal”. Acolo cheia se scrie încă o dată.</li>
+      <li>Pe calculator: semnul de instalare din bara cu adresa, dacă navigatorul îl are.</li>
+      <li>Cu cheia ținută minte, telecomanda deschisă de pe pictogramă se leagă singură.</li>
+    </ul>
+  </details>
 </section>
 <section id="ecran" hidden>
   <div id="loc"><canvas id="panza" width="640" height="400" tabindex="0" aria-label="ecranul OS-ului"></canvas></div>
   <div id="comenzi" hidden>
-    <p id="ajutor">O atingere = clic. Ținut apăsat = clic dreapta; ținut și mișcat = tras. Două degete împreună = rotița;
+    <p class="privit">Doar privești: nimic din ce faci aici nu ajunge în OS. Pe telefon, ecranul se mărește cu două degete.</p>
+    <p id="ajutor" class="cu-control">O atingere = clic. Ținut apăsat = clic dreapta; ținut și mișcat = tras. Două degete împreună = rotița;
       depărtate = mărire. Ecranul mărit se plimbă cu un deget.</p>
     <div class="rand">
-      <button id="b-control">Cere control</button>
-      <button id="b-vedere">Doar vedere</button>
+      <button id="b-control" class="cu-control">Cere control</button>
+      <button id="b-vedere" class="cu-control">Doar vedere</button>
+      <button id="b-iese" class="privit" title="te leagă din nou, apoi poți cere controlul">Vreau și control</button>
       <button id="b-verifica">Verifică</button>
       <button id="b-stare">Starea</button>
+      <button id="b-legari" aria-expanded="false" aria-controls="legari" hidden>Legările</button>
     </div>
+    <ul id="legari" hidden></ul>
     <div class="rand" id="r-parola" hidden>
       <input id="parola" type="text" inputmode="numeric" autocomplete="off" aria-label="parola de pe ecranul OS-ului"
         placeholder="parola de pe ecranul OS-ului">
       <button id="b-parola" class="principal">Trimite parola</button>
     </div>
-    <div class="rand">
+    <div class="rand cu-control">
       <input id="text" type="text" autocomplete="off" autocapitalize="off" spellcheck="false" aria-label="text de scris"
         placeholder="text de scris">
       <button id="b-text">Scrie</button>
@@ -157,8 +189,8 @@
       <ul id="dosar" hidden></ul>
     </div>
     <div class="rand" id="lipite" hidden role="group" aria-label="taste ținute pentru următoarea tastă"></div>
-    <div class="rand" id="taste"></div>
-    <div class="rand">
+    <div class="rand cu-control" id="taste"></div>
+    <div class="rand cu-control">
       <button id="b-antrenare" class="pericol">Oprește antrenarea</button>
       <button id="b-reporneste" class="pericol">Repornește</button>
     </div>
@@ -915,9 +947,12 @@ const Ecran = (() => {
   Schimb.TEXT = 256 * 1024;
   Schimb.FISIER = 64 * 1024 * 1024;
 
+  // What a page that only looks may say: nothing of it changes anything in the OS (`doarVedere`, whatever the OS answers).
+  const DE_PRIVIT = /^(salut|nume|legari|primit|ritm|viu|cadru-intreg|verifica|stare|gata)( |$)/;
+
   // One session over a byte transport. `trimite(bytes)` sends raw bytes; the owner calls `primit(bytes)` with what
   // arrives and gets the events: text(t), salut(ce stie, ms), mod(m), cadru(info), verificat(ok, number), copiere(t),
-  // copiat(), viu(n), eroare(why), gata(why, definitiv).
+  // copiat(), viu(n), legari(text), eroare(why), gata(why, definitiv).
   class Sesiune {
     constructor(cheie, doarVedere, trimite, ev) {
       this.cheie = C.utf8(cheie.trim());
@@ -1036,6 +1071,8 @@ const Ecran = (() => {
           this.salutat = performance.now();
           this.rand("salut 1 cec3" + (this.doarVedere ? " doar-vedere" : ""));
         }
+        // Someone at the computer stopped the link: the page does not come back by itself.
+        if (/^OPRIT/.test(t)) throw definitiv("oprit de la calculator");
         // P6-509: the OS waits for `gata` (at most 5 s) before it restarts; answering at once makes it restart now.
         if (/^REPORNESC/.test(t)) this.rand("gata");
       } else if (tip === "SAL ") {
@@ -1046,6 +1083,8 @@ const Ecran = (() => {
         this.ev.salut(this.stie, performance.now() - this.salutat);
       } else if (tip === "MOD ") {
         this.ev.mod(text(b.subarray(4)).trim());
+      } else if (tip === "LEG ") {
+        this.ev.legari(text(b.subarray(4)));
       } else if (tip === "VIU ") {
         this.ev.viu(Number(text(b.subarray(4))));
       } else if (tip === "CEC3") {
@@ -1086,14 +1125,14 @@ const Ecran = (() => {
 
     // A command line to the OS (`verifica`, `control`, `stare`, ...).
     rand(line) {
-      if (this.stare !== "sesiune" || line.includes("\n")) return false;
+      if (this.stare !== "sesiune" || line.includes("\n") || (this.doarVedere && !DE_PRIVIT.test(line))) return false;
       this.trimite(this.canal.seal(C.utf8(line + "\n")));
       return true;
     }
 
     // A row of mouse / keys / text (PROTOCOL.md section 4). Returns its number, 0 when not connected.
     intrare(fel, rest) {
-      if (this.retinute && this.stare === "sesiune") {
+      if (this.retinute && !this.doarVedere && this.stare === "sesiune") {
         this.retinute.push(`${fel} ${++this.n}` + (rest === undefined ? "" : " " + rest));
         return this.n;
       }
@@ -1107,7 +1146,8 @@ const Ecran = (() => {
 // ===== 3. PAGINA =====
 if (typeof document !== "undefined") (() => {
   const $ = (id) => document.getElementById(id);
-  const STORE = "telecomanda.cheie";
+  const STORE = "telecomanda.cheie", STORE_NUME = "telecomanda.nume", STORE_DOAR = "telecomanda.doar";
+  const DOAR = "#doar-privit"; // the address of the second entry of the icon's menu
   let ses = null, ws = null, ctx = null, imagine = null, desenat = false;
   let ultimul = 0;           // when the last bytes came
   // The link: `vreau` = the user wants to be connected; the page dials again by itself until `Închide`.
@@ -1120,7 +1160,7 @@ if (typeof document !== "undefined") (() => {
   let control = false;       // the OS does what the mouse and the keys here say
   // Numbers for the header and for the test (`window.cifre`): never the key, never what is on the screen.
   const cifre = window.cifre = { cadre: [], octeti: [], cost: [], clic: [], taste: [], miscari: [], verificat: [], nou: null, legari: 0, cazut: [], reluat: [],
-    schimb: [], copiat: [], buget: 65536, fereastra: 0, dus: [] };
+    schimb: [], copiat: [], buget: 65536, fereastra: 0, dus: [], lista: "" };
   const tine = (lista, v) => { lista.push(v); if (lista.length > 4000) lista.shift(); };
 
   function stare(text, fel) {
@@ -1136,7 +1176,8 @@ if (typeof document !== "undefined") (() => {
   }
 
   function trimite(line) {
-    if (!ses || !ses.rand(line)) mesaj("nu sunt conectat");
+    if (ses && ses.rand(line)) return;
+    mesaj(ses && ses.doarVedere && ses.stare === "sesiune" ? "doar privești: nu trimit nimic în OS" : "nu sunt conectat");
   }
 
   // A confirmation code before anything that changes what the workstation does.
@@ -1304,6 +1345,8 @@ if (typeof document !== "undefined") (() => {
     ses.rand("ritm 15 " + linie.buget);
   }
 
+  const desenatCandva = () => ses.copie.w > 0;
+
   // Once a second: the figures and the state of the link; the sign of life; the time until the next try.
   function secunda() {
     const acum = performance.now();
@@ -1312,7 +1355,8 @@ if (typeof document !== "undefined") (() => {
     const cadre = cifre.cadre.filter((t) => t > acum - 1000).length;
     const octeti = cifre.octeti.filter((o) => o[0] > acum - 1000).reduce((s, o) => s + o[1], 0);
     const clic = cifre.clic.length ? ` · clic ${Math.round(cifre.clic[cifre.clic.length - 1])} ms` : "";
-    $("cifre").textContent = `${cadre} cadre/s · ${Math.round(octeti / 1024)} KB/s${clic}`;
+    // Nothing comes while nothing changes there: that is not a link that stands.
+    $("cifre").textContent = (cadre || !desenatCandva() ? `${cadre} cadre/s · ${Math.round(octeti / 1024)} KB/s` : "ecran nemișcat") + clic;
     // An OS from before sends nothing while its screen rests: silence says nothing there.
     if (!ses.nou) return;
     const liniste = acum - ultimul;
@@ -1334,6 +1378,9 @@ if (typeof document !== "undefined") (() => {
     try {
       if ($("tine").checked) localStorage.setItem(STORE, cheie.trim());
       else localStorage.removeItem(STORE);
+      localStorage.setItem(STORE_NUME, $("nume").value.trim());
+      // Not when it was the icon's menu that asked for it: that is for once.
+      if (location.hash !== DOAR) localStorage.setItem(STORE_DOAR, $("doar").checked ? "1" : "");
     } catch (e) { mesaj("aparatul nu mă lasă să țin minte cheia"); }
     vreau = true;
     afost = false;
@@ -1354,7 +1401,8 @@ if (typeof document !== "undefined") (() => {
     if (document.body.classList.contains("plin")) plin(false);
     $("intrare").hidden = false;
     $("ecran").hidden = true;
-    document.body.classList.remove("legat");
+    document.body.classList.remove("legat", "privesc");
+    treazEcran(false);
   }
 
   // The link ended. A wrong key or `Închide` ends there; anything else is taken up again, the last picture stays, dimmed.
@@ -1370,7 +1418,7 @@ if (typeof document !== "undefined") (() => {
     if (deCand && acum - deCand > 10000) incercari = 0; // it had held for a while: start from the short pause
     if (deCand) {
       cifre.cazut.push(acum);
-      mesaj("legătura a căzut: " + why);
+      mesaj(/^mă leg/.test(why) ? why : "legătura a căzut: " + why);
     }
     deCand = 0;
     $("panza").classList.add("vechi");
@@ -1414,16 +1462,27 @@ if (typeof document !== "undefined") (() => {
     dus = 0;
     cifre.nou = null;
     cifre.legari++;
-    let deschis = false;
-    const s = ses = new Ecran.Sesiune($("cheie").value, $("doar").checked, (b) => w.readyState === 1 && w.send(b), {
+    let deschis = false, refuzat = false;
+    const doar = $("doar").checked;
+    const VEDERE = doar ? "conectat, doar privești" : "conectat (doar vedere)";
+    document.body.classList.toggle("privesc", doar);
+    $("b-legari").hidden = true;
+    aratLegari(false);
+    const s = ses = new Ecran.Sesiune($("cheie").value, doar, (b) => w.readyState === 1 && w.send(b), {
       text: (t) => {
+        // An OS from before does not know the greeting: the page says so by itself, in 3 s.
+        if (!refuzat && s.salutat && !s.nou && /^REFUZAT: (cerere necunoscuta|rand necunoscut)/.test(t)) {
+          refuzat = true;
+          return;
+        }
         // The OS's answers, without the `TXT ` in front.
         mesaj(t);
         if (/^OK:/.test(t)) {
           afost = true;
           deCand = performance.now();
           $("b-reia").hidden = true;
-          stare("conectat (doar vedere)", "bine");
+          stare(VEDERE, "bine");
+          if (doar) treazEcran(true);
           // No answer to the greeting in 3 s: an OS from before, the page stays on its frames and rows.
           setTimeout(() => {
             if (ses === s && !s.nou && s.stare === "sesiune") {
@@ -1435,7 +1494,7 @@ if (typeof document !== "undefined") (() => {
         if (/^CONTROL OK/.test(t)) cuControl(true);
         if (/^VEDERE|^CONTROL OPRIT/.test(t)) {
           cuControl(false);
-          stare("conectat (doar vedere)", "bine");
+          stare(VEDERE, "bine");
         }
         if (/^CONTROL:/.test(t)) {
           comenzi(true);
@@ -1449,13 +1508,18 @@ if (typeof document !== "undefined") (() => {
         cifre.nou = true;
         // The answer to the greeting comes before any picture: the time of the empty link.
         Object.assign(linie, { gol: ms, spus: CADRU, grele: 0 });
+        if (stie.has("legari")) {
+          $("b-legari").hidden = false;
+          const nume = $("nume").value.replace(/\s+/g, " ").trim();
+          if (nume) s.rand("nume " + nume);
+        }
         ritm();              // what the link could carry before it fell
         semn(performance.now());
       },
       copiat: copiatInOS,
       mod: (m) => {
         cuControl(m === "control");
-        if (!control) stare(m === "ascuns" ? "OS-ul ascunde ecranul acum" : "conectat (doar vedere)", "bine");
+        if (!control) stare(m === "ascuns" ? "OS-ul ascunde ecranul acum" : VEDERE, "bine");
       },
       cadru: (i, octeti) => {
         info = i;
@@ -1472,6 +1536,7 @@ if (typeof document !== "undefined") (() => {
       },
       copiere: (t) => mesaj("memoria de copiere a OS-ului: " + t),
       viu: raspunsViu,
+      legari: listaLegari,
       eroare: (e) => mesaj("eroare: " + e),
       gata: (why, definitiv) => {
         try { w.close(); } catch (e) { /* already closed */ }
@@ -1494,6 +1559,82 @@ if (typeof document !== "undefined") (() => {
       munca += performance.now() - t;
     };
     w.onclose = () => s.inchide(deschis ? "legătura s-a închis" : "releul nu răspunde (OS-ul nu e legat sau altă sesiune merge)");
+  }
+
+  // ----- The page as an application (step T5) -----
+
+  // The manifest (W3C "Web Application Manifest") is made here, because it wants the whole address, which only the relay knows;
+  // the browser keeps the page a single file. The icon's menu has a second entry, that only looks.
+  function manifest() {
+    const adresa = location.href.split("#")[0];
+    const icons = [...document.querySelectorAll('link[rel="icon"]')].map((l) => ({ src: l.href, sizes: l.sizes.value, type: "image/png", purpose: "any maskable" }));
+    $("manifest").href = "data:application/manifest+json;charset=utf-8," + encodeURIComponent(JSON.stringify({
+      id: adresa, start_url: adresa, scope: adresa, name: "Telecomanda Cyber Universe", short_name: "Telecomanda", lang: "ro",
+      description: "Ecranul, mouse-ul și tastatura lui Cyber Universe OS", display: "standalone", background_color: "#10141a", theme_color: "#1b222c",
+      icons, shortcuts: [{ name: "Doar privesc", url: adresa + DOAR, icons: icons.slice(0, 1) }],
+    }));
+  }
+
+  const eAplicatie = () => window.matchMedia("(display-mode: standalone)").matches || navigator.standalone === true;
+
+  // The phone's screen does not go dark while one only looks (W3C "Screen Wake Lock"; not on a plain http:// address).
+  let veghe = null, vreauVeghe = false;
+  async function treazEcran(da) {
+    vreauVeghe = da;
+    try {
+      if (!da && veghe) await veghe.release();
+      if (da && navigator.wakeLock && !document.hidden && (!veghe || veghe.released)) {
+        veghe = await navigator.wakeLock.request("screen");
+        if (!vreauVeghe) await veghe.release();
+      }
+    } catch (e) { /* the phone saves its battery */ }
+  }
+
+  // The other way of being connected (only looking or not): the OS wants a new greeting for it.
+  function alegeDoar(da) {
+    $("doar").checked = da;
+    if (!ses || ses.stare !== "sesiune") return ceasReluare ? reia() : undefined;
+    ses.rand("gata");
+    incercari = 0;
+    ses.inchide(da ? "mă leg doar ca să privesc" : "mă leg din nou, ca să poți cere controlul");
+  }
+
+  // ----- Who was connected (step T5, PROTOCOL.md section 11): the OS keeps the list, the page only shows it -----
+  function aratLegari(da) {
+    $("legari").hidden = !da;
+    $("b-legari").setAttribute("aria-expanded", String(da));
+    if (da) trimite("legari");
+  }
+
+  const cat = (s) => (s < 60 ? `${s} s` : s < 3600 ? `${Math.round(s / 60)} min` : `${Math.floor(s / 3600)} h ${Math.floor(s / 60) % 60} min`);
+  const SFARSIT = { acum: "acum", om: "închis din pagină", cazut: "legătura a căzut", oprit: "oprit de la calculator", pana: "OS-ul s-a oprit brusc" };
+
+  function listaLegari(text) {
+    cifre.lista = text;
+    const [acum, ...randuri] = text.split("\n").filter(Boolean);
+    const data = (s) => new Date(s * 1000).toLocaleString("ro-RO", { day: "numeric", month: "short", hour: "2-digit", minute: "2-digit" });
+    const ora = (s) => new Date(s * 1000).toLocaleTimeString("ro-RO", { hour: "2-digit", minute: "2-digit" });
+    const lista = randuri.map((rand) => {
+      const [fel, ...c] = rand.split(" "), li = document.createElement("li");
+      if (fel === "x") {
+        const [de, pana, n] = c.map(Number);
+        li.className = "gresit";
+        li.textContent = `${data(de)}${pana - de >= 60 ? "–" + ora(pana) : ""} · cheie greșită${n > 1 ? `, de ${n} ori` : ""}`;
+      } else if (fel === "s") {
+        const [de, tinut, control, cum] = c, nume = c.slice(4).join(" ") || "fără nume";
+        if (cum === "acum") li.className = "acum";
+        const lung = cum === "pana" ? (Number(tinut) ? `cel puțin ${cat(Number(tinut))}` : "nu se știe cât") : cat(Number(tinut));
+        li.textContent = `${data(de)} · ${nume} · ${lung} · ${Number(control) ? `cu control ${cat(Number(control))}` : "a privit"} · ${SFARSIT[cum] || cum}`;
+      }
+      return li;
+    }).filter((li) => li.textContent);
+    const ceas = Math.round((Number(acum) - Date.now() / 1000) / 60);
+    if (Math.abs(ceas) >= 2) {
+      const li = document.createElement("li");
+      li.textContent = `Ceasul OS-ului e cu ${cat(Math.abs(ceas) * 60)} ${ceas > 0 ? "înainte" : "în urmă"} față de acest aparat; orele de mai jos sunt ale lui.`;
+      lista.unshift(li);
+    }
+    $("legari").replaceChildren(...lista);
   }
 
   // `Închide`: the OS closes at `gata`; if it does not answer, the page closes in a second.
@@ -1646,7 +1787,7 @@ if (typeof document !== "undefined") (() => {
 
   // Pressed and released there. Without control the OS refuses it, and says so.
   function clicVechi(x, y) {
-    if (!ses.stie.has("mouse")) return trimite(`atingere ${x} ${y}`);
+    if (ses.doarVedere || !ses.stie.has("mouse")) return trimite(`atingere ${x} ${y}`);
     const n = ses.intrare("m", `${x} ${y} 1`);
     if (n) asteapta.push([n, performance.now(), cifre.clic]);
     ses.intrare("m", `${x} ${y} 0`);
@@ -2343,6 +2484,36 @@ if (typeof document !== "undefined") (() => {
       $("cheie").value = tinuta;
       $("tine").checked = true;
     }
+    $("nume").value = window.matchMedia("(pointer: coarse)").matches ? "telefon" : "calculator";
+    try {
+      $("nume").value = localStorage.getItem(STORE_NUME) || $("nume").value;
+      $("doar").checked = localStorage.getItem(STORE_DOAR) === "1";
+    } catch (e) { /* no storage here */ }
+    manifest();
+    if (eAplicatie()) $("cum-pictograma").hidden = true;
+    let pune = null;           // the browser is ready to put the icon
+    window.addEventListener("beforeinstallprompt", (e) => {
+      e.preventDefault();
+      pune = e;
+      $("b-pictograma").hidden = false;
+      $("cum-pictograma").hidden = true;
+    });
+    window.addEventListener("appinstalled", () => {
+      $("b-pictograma").hidden = true;
+      stare("pictograma e pusă", "bine");
+    });
+    $("b-pictograma").onclick = () => {
+      $("b-pictograma").hidden = true;
+      pune.prompt();
+    };
+    $("b-iese").onclick = () => {
+      // The address must not ask for it again at the next start of the page.
+      if (location.hash === DOAR) history.replaceState(null, "", location.pathname + location.search);
+      try { localStorage.setItem(STORE_DOAR, ""); } catch (e) { /* no storage here */ }
+      alegeDoar(false);
+    };
+    $("b-legari").onclick = () => aratLegari($("legari").hidden);
+    document.addEventListener("visibilitychange", () => !document.hidden && vreauVeghe && treazEcran(true));
     $("conecteaza").onclick = conecteaza;
     $("cheie").onkeydown = (e) => e.key === "Enter" && conecteaza();
     const panza = $("panza");
@@ -2479,6 +2650,18 @@ if (typeof document !== "undefined") (() => {
     document.addEventListener("visibilitychange", () => document.hidden && ridica());
     // Ctrl + W out of habit, for a window of the OS, would close this page.
     window.addEventListener("beforeunload", (e) => control && e.preventDefault());
+    // From the icon, with the key kept on this device: nothing to press. The menu of an open icon only changes the address.
+    const dinMeniu = () => {
+      if (location.hash !== DOAR || $("doar").checked) return;
+      if (vreau) alegeDoar(true);
+      else $("doar").checked = true;
+    };
+    dinMeniu();
+    window.addEventListener("hashchange", () => {
+      dinMeniu();
+      if (!vreau && eAplicatie() && $("cheie").value) conecteaza();
+    });
+    if (eAplicatie() && tinuta) conecteaza();
   });
 })();
 </script>

@@ -7,6 +7,9 @@
 //!               [--plafon N]       at most N frames in a second, whatever the page asks (as while the GPU works)
 //!               [--stie LIST]      the words of `SAL `, instead of all
 //!               [--dosar DIR]      the folder of the files; [--copie FILE] = what Ctrl + C copies here
+//!               [--jurnal FILE]    the list of the sessions is kept there from one start to the next
+//!               [--semn]           the sign on the screen while a page is connected (blue: it looks, red: it has control)
+//!               [--opreste S]      once: stopped from the computer after S seconds
 //!               [--tremur N]       every row of the page late by 0 to N ms more, at random, still in order
 //!               [--pica S] [--ingheata S] [--pierde N]   once: the link cut after S seconds; nothing sent any more after S
 //!                                  seconds, the link still open; frame N lost on the way
@@ -20,6 +23,7 @@ mod scena;
 
 use cyber_telecomanda::Encoder;
 use cyber_telecomanda_intrari::{CTRL, Event, Input};
+use cyber_telecomanda_legari::{End, Log};
 use cyber_telecomanda_schimb::Exchange;
 use std::collections::VecDeque;
 use std::io::{BufRead, BufReader, Read, Write};
@@ -27,7 +31,7 @@ use std::net::TcpStream;
 use std::sync::Arc;
 use std::sync::atomic::{AtomicUsize, Ordering::Relaxed};
 use std::sync::mpsc::{RecvTimeoutError, Sender, channel};
-use std::time::{Duration, Instant};
+use std::time::{Duration, Instant, SystemTime, UNIX_EPOCH};
 
 type Res<T> = Result<T, Box<dyn std::error::Error>>;
 
@@ -45,6 +49,9 @@ struct Args {
     folder: std::path::PathBuf,
     copy: Option<String>,
     old: bool,
+    journal: Option<String>,
+    sign: bool,
+    stop: Option<f64>,
     cut: Option<f64>,
     freeze: Option<f64>,
     lose: Option<u32>,
@@ -64,7 +71,7 @@ fn args() -> Res<Args> {
         kib: get("--kib").map_or(Ok(0.0), |v| v.parse())?,
         fast_after: get("--repede").map(|v| v.parse()).transpose()?,
         cap: get("--plafon").map_or(Ok(30), |v| v.parse())?,
-        knows: get("--stie").unwrap_or("mouse,rotita,text,taste,copiere,fisiere".into()),
+        knows: get("--stie").unwrap_or("mouse,rotita,text,taste,copiere,fisiere,legari".into()),
         folder: get("--dosar").unwrap_or(".".into()).into(),
         copy: get("--copie"),
         delay: Duration::from_millis(get("--ms").map_or(Ok(0), |v| v.parse())?),
@@ -74,6 +81,9 @@ fn args() -> Res<Args> {
         lose: get("--pierde").map(|v| v.parse()).transpose()?,
         old: all.iter().any(|a| a == "--vechi"),
         report: get("--raport"),
+        journal: get("--jurnal"),
+        sign: all.iter().any(|a| a == "--semn"),
+        stop: get("--opreste").map(|v| v.parse()).transpose()?,
     })
 }
 
@@ -170,12 +180,53 @@ struct Numbers {
     first: usize,
     ms: Vec<f64>,
     rows: Vec<String>,
+    /// Every word a row of the page began with, whatever came of it.
+    words: std::collections::BTreeMap<String, usize>,
     /// What the desktop did with them, and what was written in it.
     facts: Vec<String>,
     typed: String,
 }
 
-fn session(a: &Args, first: bool, mut r: BufReader<TcpStream>) -> Res<Numbers> {
+/// Seconds since 1970, as the list of the sessions wants them.
+fn clock() -> u64 {
+    SystemTime::now().duration_since(UNIX_EPOCH).map_or(0, |d| d.as_secs())
+}
+
+/// The list of the sessions, its file, and the sign on the screen.
+struct Journal {
+    log: Log,
+    file: Option<String>,
+    said: String,
+}
+
+impl Journal {
+    fn open(file: Option<String>) -> Journal {
+        let old = file.as_ref().and_then(|f| std::fs::read(f).ok()).unwrap_or_default();
+        Journal { log: Log::read(&String::from_utf8_lossy(&old)), file, said: String::new() }
+    }
+    fn add(&mut self, lines: Option<String>) {
+        if let (Some(f), Some(l)) = (&self.file, lines) {
+            let _ = std::fs::OpenOptions::new().create(true).append(true).open(f).and_then(|mut f| f.write_all(l.as_bytes()));
+        }
+        if self.log.long() && let Some(f) = &self.file {
+            let new = format!("{f}.nou");
+            let _ = std::fs::write(&new, self.log.whole()).and_then(|()| std::fs::rename(&new, f));
+        }
+        self.sign();
+    }
+    /// The colour of the sign now; says it on the terminal when it changes.
+    fn sign(&mut self) -> Option<u32> {
+        let sign = self.log.sign(clock());
+        let text = sign.as_ref().map_or("(nimic)", |s| &s.text);
+        if text != self.said {
+            println!("os-de-proba: semn: {text}");
+            self.said = text.into();
+        }
+        sign.map(|s| if s.control { 0xD0432F } else { 0x2F7BE8 })
+    }
+}
+
+fn session(a: &Args, first: bool, journal: &mut Journal, end: &mut End, mut r: BufReader<TcpStream>) -> Res<Numbers> {
     let mut s = r.get_ref().try_clone()?;
     let raw = s.try_clone()?;
     s.set_read_timeout(Some(Duration::from_secs(15)))?;
@@ -194,6 +245,8 @@ fn session(a: &Args, first: bool, mut r: BufReader<TcpStream>) -> Res<Numbers> {
     };
     if !record().is_ok_and(|p| p == b"AUTH") {
         s.write_all(b"GRESIT\n")?;
+        let line = journal.log.refused(clock());
+        journal.add(line);
         return Err("cheie gresita".into());
     }
     s.set_read_timeout(None)?;
@@ -219,6 +272,8 @@ fn session(a: &Args, first: bool, mut r: BufReader<TcpStream>) -> Res<Numbers> {
 
     let mut out = Out::new(to_page, s, Link::new(a, start), delay);
     out.text("OK: OS-ul de proba (ecranul e facut de un program)");
+    let line = journal.log.begin(clock());
+    journal.add(Some(line));
     let (w, h) = a.size;
     let mut scene = scena::Scene::new(&a.scene, w, h);
     let mut enc = Encoder::new(w, h).map_err(|e| format!("{e:?}"))?;
@@ -252,6 +307,7 @@ fn session(a: &Args, first: bool, mut r: BufReader<TcpStream>) -> Res<Numbers> {
             heard = Instant::now();
             let mut f = line.split(' ');
             let word = f.next().unwrap_or("");
+            *n.words.entry(word.into()).or_default() += 1;
             let rest = &line[line.len().min(word.len() + 1)..];
             let mut num = || f.next().and_then(|v| v.parse::<i64>().ok()).unwrap_or(0);
             match word {
@@ -270,6 +326,11 @@ fn session(a: &Args, first: bool, mut r: BufReader<TcpStream>) -> Res<Numbers> {
                     enc.reset();
                     old.clear();
                 }
+                "nume" if new => {
+                    let line = journal.log.name(rest);
+                    journal.add(line);
+                }
+                "legari" if new => out.message(&journal.log.message(clock())),
                 "viu" if new => out.message(format!("VIU {rest}").as_bytes()),
                 "verifica" => {
                     let (number, sum) = if new { enc.sent() } else { (old_number, cyber_telecomanda::screen_hash(&old, w, h)) };
@@ -282,12 +343,16 @@ fn session(a: &Args, first: bool, mut r: BufReader<TcpStream>) -> Res<Numbers> {
                 }
                 "parola" if !locked && rest == password => {
                     control = true;
+                    let line = journal.log.control(clock(), true);
+                    journal.add(line);
                     out.text("CONTROL OK");
                     if new { out.message(b"MOD control") }
                 }
                 "parola" => out.text("REFUZAT: parola gresita"),
                 "vedere" => {
                     control = false;
+                    let line = journal.log.control(clock(), false);
+                    journal.add(line);
                     hands.release(&mut events);
                     exchange.release(&mut folder);
                     out.text("VEDERE: controlul e oprit");
@@ -322,7 +387,10 @@ fn session(a: &Args, first: bool, mut r: BufReader<TcpStream>) -> Res<Numbers> {
                 "stare" => out.text(&format!("STARE: OS de proba, merge de {} s, scena {}", start.elapsed().as_secs(), a.scene)),
                 "opreste-antrenarea" if control => out.text("ANTRENARE: nu ruleaza nimic (OS de proba)"),
                 "reporneste" if control => out.text("REPORNESC: OS-ul de proba inchide sesiunea"),
-                "gata" => break 'session,
+                "gata" => {
+                    *end = End::User;
+                    break 'session;
+                }
                 _ => out.text("REFUZAT: rand necunoscut"),
             }
             for e in events.drain(..) {
@@ -356,6 +424,12 @@ fn session(a: &Args, first: bool, mut r: BufReader<TcpStream>) -> Res<Numbers> {
             raw.shutdown(std::net::Shutdown::Both)?;
             break;
         }
+        if past(a.stop) {
+            // The page must not come back by itself.
+            out.text("OPRIT: de la calculator");
+            *end = End::Stopped;
+            break;
+        }
         if new && heard.elapsed() > Duration::from_secs(30) {
             println!("os-de-proba: 30 s fara niciun rand, inchid sesiunea");
             break;
@@ -375,6 +449,11 @@ fn session(a: &Args, first: bool, mut r: BufReader<TcpStream>) -> Res<Numbers> {
             steps += 1;
         }
         let moved = scene.draw();
+        if a.sign && let Some(color) = journal.sign() {
+            for r in 0..16 {
+                scene.picture[r * w + w / 2 - 80..][..160].fill(color);
+            }
+        }
         let t = Instant::now();
         let mut buf = Vec::new();
         if new {
@@ -426,6 +505,7 @@ fn json(s: &str) -> String {
 fn main() -> Res<()> {
     let a = args()?;
     println!("os-de-proba: pornit, scena {}, {} x {}{}", a.scene, a.size.0, a.size.1, if a.old { ", ca OS-ul de azi" } else { "" });
+    let mut journal = Journal::open(a.journal.clone());
     for turn in 0.. {
         let r = match wait_for_page(a.port) {
             Ok(r) => r,
@@ -435,12 +515,16 @@ fn main() -> Res<()> {
                 continue;
             }
         };
-        match session(&a, turn == 0, r) {
+        let mut end = End::Lost;
+        let done = session(&a, turn == 0, &mut journal, &mut end, r);
+        let line = journal.log.end(clock(), end);
+        journal.add(line);
+        match done {
             Ok(mut n) => {
                 n.ms.sort_by(f64::total_cmp);
                 let line = format!(
-                    "{{\"scena\":\"{}\",\"cadre\":{},\"octeti\":{},\"primul\":{},\"codor_ms\":{:.2},\"randuri\":{:?},\"fapte\":{:?},\"text\":\"{}\"}}",
-                    a.scene, n.frames, n.bytes, n.first, n.ms.get(n.ms.len() / 2).unwrap_or(&0.0), n.rows, n.facts, json(&n.typed)
+                    "{{\"scena\":\"{}\",\"cadre\":{},\"octeti\":{},\"primul\":{},\"codor_ms\":{:.2},\"randuri\":{:?},\"cuvinte\":{:?},\"fapte\":{:?},\"text\":\"{}\"}}",
+                    a.scene, n.frames, n.bytes, n.first, n.ms.get(n.ms.len() / 2).unwrap_or(&0.0), n.rows, n.words, n.facts, json(&n.typed)
                 );
                 println!("os-de-proba: sesiune gata, {} cadre, {} octeti", n.frames, n.bytes);
                 if let Some(f) = &a.report {

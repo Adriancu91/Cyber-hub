@@ -3,23 +3,24 @@
 **Scris de:** sesiunea `telecomanda`, 24 dec 2026. Numerele de aici sunt fixe: o schimbare = versiunea 2.
 **Pe ce stă:** pe plicul „CYBER-ECRAN 1” care există deja în OS, în releu și în pagina de telefon (`TEREN.md` §1): aceleași salut, criptare și lungimi. Versiunea 1 adaugă **un cadru nou (`CEC3`)**, **mouse și taste adevărate** și **frâna pentru legături lente**.
 Confirmat de centru pe 24 dec, 03:01 (`COADA.md`).
-**Ce e probat, în SIMULARE:** cadrul `CEC3` (§3) cu `codec/`; de la T0-d și salutul (§2), frâna (§5), semnul de viață, `MOD` și rândurile `m`, `k`, `t` cu pagina și OS-ul de probă (`simulator/`); de la T1 și reluarea (§6); de la T2 tot §4, cu `intrari/`; de la T4 §10, cu `schimb/`. Rândurile marcate **[T0-d]**, **[T1]**, **[T2]**, **[T3]**, **[T4]** sunt lămuriri adăugate atunci; niciun număr nu s-a schimbat.
+**Ce e probat, în SIMULARE:** cadrul `CEC3` (§3) cu `codec/`; de la T0-d și salutul (§2), frâna (§5), semnul de viață, `MOD` și rândurile `m`, `k`, `t` cu pagina și OS-ul de probă (`simulator/`); de la T1 și reluarea (§6); de la T2 tot §4, cu `intrari/`; de la T4 §10, cu `schimb/`; de la T5 §11, cu `legari/`. Rândurile marcate **[T0-d]**, **[T1]**, **[T2]**, **[T3]**, **[T4]**, **[T5]** sunt lămuriri adăugate atunci; niciun număr nu s-a schimbat.
 
 ## 1. Plicul (neschimbat)
-- OS → pagină: **mesaje** = 4 octeți lungime (little-endian) + corp. Primii 4 octeți ai corpului spun felul: `TXT `, `CEC2`, `HSH `, `CLP `, `FIS `, `FIB ` (de azi) și cele noi: `SAL `, `CEC3`, `MOD `, `VIU `, `CUR `, iar pentru §10 `COP `, `INC `, `BUC `, `SUM `, `PRI `, `GTA `, `NUA `, `LIS `.
+- OS → pagină: **mesaje** = 4 octeți lungime (little-endian) + corp. Primii 4 octeți ai corpului spun felul: `TXT `, `CEC2`, `HSH `, `CLP `, `FIS `, `FIB ` (de azi) și cele noi: `SAL `, `CEC3`, `MOD `, `VIU `, `CUR `, iar pentru §10 `COP `, `INC `, `BUC `, `SUM `, `PRI `, `GTA `, `NUA `, `LIS `, iar pentru §11 `LEG `.
 - Pagină → OS: **rânduri** de text UTF-8 terminate cu `\n`, cel mult 512 octeți (în afară de `bucata`, ca azi, și de rândul `b` din §10: cel mult 4096).
 - Toate numerele din cadre sunt little-endian. Culorile se scriu `R G B`, câte un octet.
 
 ## 2. Salutul cu versiune
 1. Sesiunea se deschide ca azi; OS-ul trimite primul `TXT `.
 2. Pagina trimite `salut 1 cec3` sau, când vrea doar să privească, `salut 1 cec3 doar-vedere`.
-3. OS-ul răspunde `SAL 1 cec3 <ce știe, despărțit prin virgule>`, din: `mouse`, `rotita`, `taste`, `text`, `copiere`, `fisiere`, `cursor`. Primul cadru de după `SAL ` e un `CEC3` întreg.
+3. OS-ul răspunde `SAL 1 cec3 <ce știe, despărțit prin virgule>`, din: `mouse`, `rotita`, `taste`, `text`, `copiere`, `fisiere`, `cursor`, `legari`. Primul cadru de după `SAL ` e un `CEC3` întreg.
 4. Fără `SAL ` în 3 s, OS-ul e unul vechi: pagina rămâne pe `CEC2` și pe rândurile de azi (`atingere`, `text`, `tasta`).
 5. O pagină veche nu trimite `salut`: OS-ul rămâne cu ea pe `CEC2`.
 6. **[T0-d]** OS-ul așteaptă salutul cel mult 1 s după `TXT OK`, înainte de primul `CEC2` (altfel ar trimite degeaba un ecran întreg în formatul vechi). Un salut venit mai târziu e bun și el: OS-ul trece atunci pe `CEC3`, cu un cadru întreg.
 7. **[T0-d]** Corpul e text: `SAL 1 cec3 mouse,text,taste`. Ce nu e în listă pagina trimite cu rândurile de azi (`atingere`, `text`, `tasta`), deci la T1 OS-ul poate răspunde doar `SAL 1 cec3`.
 
 Cu `doar-vedere`, OS-ul nu dă controlul în acea sesiune, orice ar cere pagina.
+**[T5]** Nici pagina nu mai trimite atunci altceva decât `salut`, `nume`, `legari`, `primit`, `ritm`, `viu`, `cadru-intreg`, `verifica`, `stare`, `gata`, oricare ar fi OS-ul. Ca să iasă din acest mod, închide sesiunea (`gata`) și se leagă din nou, fără `doar-vedere`.
 
 ## 3. Cadrul `CEC3`
 Un cadru duce ecranul paginii de la cadrul dinainte la cel de acum. Ordinea: capul, mutările, plăcile.
@@ -138,6 +139,7 @@ Pagina trimite cel mult 60 de mișcări pe secundă; schimbările de butoane ple
 - OS-ul fără niciun rând de 30 s închide sesiunea și ridică tot ce era apăsat.
 - După reluare: salutul din nou, apoi cadru întreg.
 - **[T1]** Pagina **nu** reia singură după o cheie greșită, un `REFUZAT` la salut, un record stricat sau „Închide”: acolo hotărăște omul. Controlul nu se reia niciodată singur: orice sesiune nouă începe cu `MOD vedere`.
+- **[T5]** `TXT OPRIT: <de ce>`, apoi sesiunea închisă = cineva a oprit legătura de la calculator. Pagina arată de ce și **nu** mai reia singură. Orice alt sfârșit e o legătură căzută, pe care pagina o reia.
 - **[T1]** Cele 30 s ale OS-ului contează: cât el ține sesiunea unui telefon dispărut, releul refuză telefonul care revine.
 
 ## 7. Modul și locul cheii
@@ -200,4 +202,32 @@ capat 1 bb1c3a0d8ee1950e      →  GTA 1 notă.txt
 ia 2 fisier notă.txt          →  INC 2 5
 pana 2 5                      →  BUC  02 00 00 00  00 00 00 00  "salut"
                                  SUM 2 bb1c3a0d8ee1950e
+```
+
+## 11. Lista legărilor și semnul [T5]
+Doar dacă OS-ul a spus la salut `legari`. Partea OS-ului e gata scrisă: `legari/` (Rust, `no_std + alloc`). Merge și fără control, și în `doar-vedere`: nu schimbă nimic.
+
+| Rândul paginii | Ce | Răspunsul |
+|---|---|---|
+| `nume <text>` | cum se cheamă aparatul, o dată, imediat după `SAL ` | — |
+| `legari` | cere lista | `LEG ` |
+
+**Numele** îl scrie omul în pagină (la început „telefon” sau „calculator”). OS-ul păstrează cel mult 40 de semne, fără semne ascunse și fără cele care întorc textul. Numai primul din sesiune contează. Numele e o vorbă a paginii, nu o dovadă: dovada e cheia.
+
+**`LEG ` + text:** pe primul rând ora OS-ului; apoi, cele mai noi sus, cel mult 80 de legări și 20 de grupuri de chei greșite. Orele sunt secunde de la 1970, UTC; duratele sunt în secunde.
+| Rândul | Ce |
+|---|---|
+| `s <de la> <cât> <cât cu control> <cum> <nume>` | o legare; `cum`: `acum` (merge încă), `om` (închisă din pagină), `cazut`, `oprit` (de la calculator), `pana` (OS-ul s-a oprit brusc: durata e cel puțin atât) |
+| `x <de la> <până la> <câte>` | încercări cu o cheie greșită, la mai puțin de o oră una de alta |
+
+Pagina **nu** poate șterge sau schimba lista. Cine încearcă multe chei nu poate scoate legările din listă și nu umple discul.
+
+**Semnul de pe ecranul OS-ului:** cât timp e cineva legat, `Log::sign` dă textul („telefon privește de 3 min”, „telefon are controlul”) și dacă e control. Se vede peste toate ferestrele, și de cine privește de departe.
+
+Exemplu (proba `the_example_in_the_document`):
+```
+LEG 3030
+s 3000 30 0 acum calculator
+x 2000 2009 3
+s 1000 300 120 om telefon
 ```
