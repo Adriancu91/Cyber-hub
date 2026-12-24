@@ -1,0 +1,43 @@
+{
+ "brat": "S4",
+ "samanta": 1,
+ "straturi_final": 4,
+ "pasi_dupa_pornire": 300,
+ "pas_final": 300,
+ "lr": 0.001,
+ "lot": 16,
+ "phi": null,
+ "marire": null,
+ "sec_pe_pas_antrenare": 0.2602,
+ "sec_total": 91.8,
+ "final": 2.662643986903101,
+ "istoric": [
+  {
+   "pas": 0,
+   "bpb": 3.886964407761421
+  },
+  {
+   "pas": 25,
+   "bpb": 3.5590584598798842,
+   "pierdere_lot": 7.692678451538086,
+   "sec": 10.4
+  },
+  {
+   "pas": 50,
+   "bpb": 3.295301589885305,
+   "pierdere_lot": 7.007989406585693,
+   "sec": 20.2
+  },
+  {
+   "pas": 150,
+   "bpb": 2.8915753379783804,
+   "pierdere_lot": 6.306497573852539,
+   "sec": 49.8
+  },
+  {
+   "pas": 300,
+   "bpb": 2.662643986903101,
+   "pierdere_lot": 5.67953634262085
+  }
+ ]
+}
