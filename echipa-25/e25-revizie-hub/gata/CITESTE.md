@@ -1,5 +1,7 @@
 # gata/ — runda a patra a reviziei hub-ului (nota centrului 24 dec 07:30)
 
+**Tura de la 18:01 (24 dec 18:41–18:55):** `gata/TURA-1801.md` (ce pleacă, de ce, numerele), `gata/tura_1801.py` + `gata/tura_1801.amprente.json`, `gata/TURA-1801.diff`. `DECIZII.md` „noi” 86 → 76 (11 rânduri făcute / înlocuite / anulate în arhivă, ziua de azi întreagă), `PROBE-1.md` 38.080 → 16.057 octeți (pe pârghii, cu cuprins), `posta` și `control` cred commitul, nu textul; regula `GATA` + orele din `date` în `echipa-25/REGULI.md`. Verificare: rularea fără `--aplica` = 0 rânduri „SĂRIT”.
+
 **Runda a șaptea (24 dec 11:39–11:45):** `gata/BUTOANE.md` (comenzile de copiere a `prag_comenzi.py` + `verifica_stari.py` în `centru/unelte/`, cu butoanele bash `gata/butoane/prag-comenzi` și `verifica-stari`, și cele 2 rânduri pentru `centru/SABLOANE.md`; probat pe o clonă), `gata/STARE-REZULTAT.md` (rândurile scurte `- stare:` / `- rezultat:` la C-210 și C-205 + notele pentru proiecte; opțional `pune_stare_rezultat.py --aplica`, cu paza „rândul neschimbat de la 11:40”). `verifica_stari.py` are acum și capcana `SEMN` (semnul `ocupat` nereînnoit).
 
 **Runda a șasea (24 dec 09:41–09:50):** `gata/IN-VIGOARE.md` (rândul `- în vigoare:` la C-205 / C-210 / C-211, cu `pune_in_vigoare.py`, întâi el, apoi `prag_comenzi.py --aplica`), `gata/PARTEA-4.md` refăcută (9 + 5; `propuneri.py` nu mai pune de două ori ce e deja pus), `gata/RUNDA-6.md` (trecerea prin stări, butonul `verifica_stari.py`, regulile 6.1–6.5 opționale).

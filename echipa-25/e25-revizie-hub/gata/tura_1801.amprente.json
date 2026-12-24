@@ -1,0 +1,290 @@
+{
+ "decizii": {
+  "- 2026-12-19 05:21 —": {
+   "h": "c5e7c1f6bbf73f86",
+   "de_ce": "făcută: repornirea din 19 dec s-a făcut (proba cozii, cand-766a); workstation-ul e acum pe OS permanent (principiul 15)",
+   "rand_azi": 53
+  },
+  "- 2026-12-22 19:07 ·": {
+   "h": "2097f1490f866d70",
+   "de_ce": "făcută: releul repornit cu `--dispecer` (C-207 etapa 1); repornit din nou cu etapa 2 la 23 dec 00:23",
+   "rand_azi": 66
+  },
+  "- 2026-12-22 23:23 ·": {
+   "h": "1375ebeaeec23cac",
+   "de_ce": "făcută: sarcina `examene` creată la 23:23; orarul ei de acum e în „În vigoare acum” p. 21",
+   "rand_azi": 70
+  },
+  "- 2026-12-23 00:23 ·": {
+   "h": "efdaec754c42b4e2",
+   "de_ce": "făcută: repornirea releului cu etapa 2 a Dispecerului („acum”, 23 dec 00:23); etapele aprobate rămân în rândurile de 18:08 și 22:56 și în p. 26",
+   "rand_azi": 74
+  },
+  "- 2026-12-23 08:13 ·": {
+   "h": "bf6ecfc1a4d68336",
+   "de_ce": "făcută: sarcina „Suita office → OS” creată la 08:12; orarul ei de acum e în p. 21",
+   "rand_azi": 79
+  },
+  "- 2026-12-23 10:45 ·": {
+   "h": "e72c8679a24caa5f",
+   "de_ce": "anulat chiar de centru (10:47); înlocuit de rândul de 10:48, care rămâne",
+   "rand_azi": 84
+  },
+  "- 2026-12-23 11:33 ·": {
+   "h": "2fb9cd7adf31d322",
+   "de_ce": "făcută: fișierele `.pyc` scoase la 11:33; `.gitignore` le ține afară",
+   "rand_azi": 86
+  },
+  "- 2026-12-23 13:55 ·": {
+   "h": "1a67992e9cb52ad8",
+   "de_ce": "făcută: urgența 12 (`reporneste`, 23 dec 13:54); urgențele sunt în `live/urgenta.md`",
+   "rand_azi": 87
+  },
+  "- 2026-12-23 20:44 ·": {
+   "h": "bba2cf554e4d16a2",
+   "de_ce": "înlocuită: proba „8 locuri fără turbo” a fost înlocuită de 21:09, apoi de 22:05, 23:42 și 24 dec 12:39; paza „sub 98 %” e spusă din nou, întreagă, în rândul de 23:42 (care rămâne) și schimbată la 24 dec 12:39",
+   "rand_azi": 99
+  },
+  "- 2026-12-23 21:10 ·": {
+   "h": "b50a5464d403ec7a",
+   "de_ce": "înlocuită: „echilibrat” e înlocuit de 22:05 (scris în rândul de 22:05)",
+   "rand_azi": 100
+  },
+  "- 2026-12-23 22:05 ·": {
+   "h": "2f00872992711542",
+   "de_ce": "înlocuită: „putere mică permanent” e înlocuit de 23:42 („Înlocuiește hotărârea de la 22:05”); ce „rămâne” din ea e spus din nou la 23:42",
+   "rand_azi": 101
+  }
+ },
+ "probe": {
+  "titlu67": "993e3b48c43cc383",
+  "pre_inregistrare_1_66": "b22c29665614be23",
+  "randuri": {
+   "d6ffe4e9782fef06": {
+    "grup": "aici",
+    "rand_azi": 79,
+    "inceput": "- **BRAȚUL A pe datele V1, pe placă (M-A, Q-20 / Q-21, 24 dec 05:13):*"
+   },
+   "4b7ee2ed06bd5c88": {
+    "grup": "aici",
+    "rand_azi": 84,
+    "inceput": "- **Brațul A, notele de conversație (Kronos S228, 24 dec 07:30):** N1 "
+   },
+   "e072b35bfe9e7fd8": {
+    "grup": "aici",
+    "rand_azi": 85,
+    "inceput": "- **A-1 pe placă-fără-placă (Kronos S223, 24 dec 06:35; pragurile din "
+   },
+   "1f793ac4fe9c0deb": {
+    "grup": "aici",
+    "rand_azi": 95,
+    "inceput": "- **De ce a tăcut M-1 o oră (e25-revizie-motor, `M1-BLOCAT.md`, 24 dec"
+   },
+   "2247b6e931d0df89": {
+    "grup": "aici",
+    "rand_azi": 102,
+    "inceput": "- **A2, faza 1 (pe bucăți), citită de e25-revizie-motor din raportul O"
+   },
+   "7bfeb35141d93e9e": {
+    "grup": "aici",
+    "rand_azi": 103,
+    "inceput": "- **A2 (a doua noapte a brațului A, pe placă, `cand-801k`): NEVALIDĂ —"
+   },
+   "81cf237b0a4533e1": {
+    "grup": "aici",
+    "rand_azi": 110,
+    "inceput": "- **Punctul 88.000 față de probele de seară (e25-revizie-motor și e25-"
+   },
+   "b0608ae00ab3b2ff": {
+    "grup": "aici",
+    "rand_azi": 111,
+    "inceput": "- **Fișa pazelor împotriva NaN-ului (e25-revizie-motor, `PAZA-NAN.md`,"
+   },
+   "45ebea5192de2082": {
+    "grup": "A",
+    "rand_azi": 71,
+    "inceput": "- **Cititul unui pasaj dat (pârghia A), `echipa-25/e25-sim-b/sim3/` și"
+   },
+   "708897b1d5f6ac84": {
+    "grup": "A",
+    "rand_azi": 75,
+    "inceput": "- **Vecinii din RAM la 4 × 256 (SIM-6, `echipa-25/e25-sim-b/sim6/REZUL"
+   },
+   "c8b8c7e8337d2e3a": {
+    "grup": "A",
+    "rand_azi": 76,
+    "inceput": "- **„Memoria numărată”, pasul 1 (proiectul de studii al lui Adrian; `i"
+   },
+   "af2617005c2bd169": {
+    "grup": "A",
+    "rand_azi": 77,
+    "inceput": "- **Vecinii din RAM pe un model de 4 ori mai antrenat (SIM-6b, `echipa"
+   },
+   "47a9769018f44d4d": {
+    "grup": "A",
+    "rand_azi": 80,
+    "inceput": "- **Același fapt în mai multe formulări (proba D, `echipa-25/e25-cerce"
+   },
+   "1bf7546ef5dd9d27": {
+    "grup": "A",
+    "rand_azi": 81,
+    "inceput": "- **„Memoria numărată”, pasul 2 — tabelul la IEȘIRE (`idei/2026-12-23-"
+   },
+   "f62d0381677f2099": {
+    "grup": "A",
+    "rand_azi": 82,
+    "inceput": "- **Costul căutării la vecinii din RAM (SIM-6c, `echipa-25/e25-sim-b/s"
+   },
+   "341fb7bf09ab2082": {
+    "grup": "A",
+    "rand_azi": 87,
+    "inceput": "- **„Memoria numărată”, pasul 1 în Rust (e25-memoria, 24 dec; verifica"
+   },
+   "e72da48591f35e5f": {
+    "grup": "A",
+    "rand_azi": 88,
+    "inceput": "- **A-2 „memoria numărată la ieșire” pe Kronos (ideea lui Adrian, pasu"
+   },
+   "8843660d96106898": {
+    "grup": "A",
+    "rand_azi": 91,
+    "inceput": "- **„Memoria numărată” la vocabular mare (e25-memoria SIM-M1, 24 dec; "
+   },
+   "bb90be083f1fe483": {
+    "grup": "A",
+    "rand_azi": 93,
+    "inceput": "- **SIM-T „tabelul tăiat” (e25-memoria, 24 dec; SIMULARE; verificat de"
+   },
+   "2c10414342abfc01": {
+    "grup": "A",
+    "rand_azi": 96,
+    "inceput": "- **Proba D2 „fapte spuse în mai multe feluri” (e25-cercetas, 24 dec; "
+   },
+   "193200bbabc5ac00": {
+    "grup": "A",
+    "rand_azi": 97,
+    "inceput": "- **SIM-G „ce face memoria numărată cu textul scris de model” (e25-mem"
+   },
+   "bc6de406bbf65e22": {
+    "grup": "A",
+    "rand_azi": 100,
+    "inceput": "- **Studiu, nu probă — „memoria numărată când modelul crește” (e25-cer"
+   },
+   "40acbde63a561a6d": {
+    "grup": "A",
+    "rand_azi": 104,
+    "inceput": "- **SIM-7 „memoria ca rezervă de fapte” (e25-sim-b, 24 dec; SIMULARE 4"
+   },
+   "c55b0a25e642fe95": {
+    "grup": "A",
+    "rand_azi": 108,
+    "inceput": "- **SIM-G2 „memoria care nu recită” (e25-memoria, 24 dec; SIMULARE 4 ×"
+   },
+   "9266d7f9f090a4eb": {
+    "grup": "M",
+    "rand_azi": 69,
+    "inceput": "- **Mărit din mers, `sim2/REZULTAT.md`:** mărirea păstrează ieșirile ("
+   },
+   "b2e348aeddb48333": {
+    "grup": "M",
+    "rand_azi": 73,
+    "inceput": "- **Felurile de mărire (SIM-5):** oprit la paza liniei de bază — 8 × 2"
+   },
+   "8b687cf20cda9794": {
+    "grup": "M",
+    "rand_azi": 74,
+    "inceput": "- **Mărit din mers în regim saturat (SIM-2b, `echipa-25/e25-sim-a/sim2"
+   },
+   "5a308f89bc3c8fc1": {
+    "grup": "M",
+    "rand_azi": 83,
+    "inceput": "- **Felurile de mărire, la buget lung (SIM-5 varianta 2, `echipa-25/e2"
+   },
+   "a4c4882e7c167944": {
+    "grup": "R",
+    "rand_azi": 70,
+    "inceput": "- **Paritatea rețetei, `echipa-25/e25-revizie-motor/PARITATE.md`:** di"
+   },
+   "9f47184f228eac87": {
+    "grup": "R",
+    "rand_azi": 78,
+    "inceput": "- **Cât costă textul repetat (SIM-R, `echipa-25/e25-sim-a/simR/REZULTA"
+   },
+   "058a106ab3103af4": {
+    "grup": "R",
+    "rand_azi": 86,
+    "inceput": "- **SIM-N (e25-sim-a, 24 dec; SIMULARE, model 4 × 256, două nopți a câ"
+   },
+   "b31bae7c7dcaac00": {
+    "grup": "R",
+    "rand_azi": 89,
+    "inceput": "- **SIM-L (e25-sim-c, 24 dec; SIMULARE, 4 × 256; verificat de centru c"
+   },
+   "45369006672e5028": {
+    "grup": "R",
+    "rand_azi": 90,
+    "inceput": "- **Media punctelor (e25-sim-c, pasul 3):** media a 5 puncte de pe pal"
+   },
+   "d4aae957e50ae391": {
+    "grup": "R",
+    "rand_azi": 92,
+    "inceput": "- **SIM-R2 (e25-sim-a, 24 dec; SIMULARE, 4 × 256; verificat de centru "
+   },
+   "d2460601c6622d82": {
+    "grup": "R",
+    "rand_azi": 105,
+    "inceput": "- **SIM-D „conversația strânsă în răcire” (e25-sim-d, 24 dec; SIMULARE"
+   },
+   "715f43ed5a74ad26": {
+    "grup": "R",
+    "rand_azi": 107,
+    "inceput": "- **SIM-Z „capătul răcirii” și SIM-R3 „cât text de conversație” (e25-s"
+   },
+   "e8bf673db4ecb710": {
+    "grup": "E",
+    "rand_azi": 68,
+    "inceput": "- **Harta greutății (pârghia E), `echipa-25/e25-sim-a/sim1/REZULTAT.md"
+   },
+   "167c859a46bb26e6": {
+    "grup": "E",
+    "rand_azi": 72,
+    "inceput": "- **Ieșirea ieftină (pârghia E), `sim4/`: nu trece** (+15,7 % mai slab"
+   },
+   "484086cf69f88104": {
+    "grup": "E",
+    "rand_azi": 109,
+    "inceput": "- **SIM-E „straturile sărite” (e25-sim-c, 24 dec; SIMULARE 8 × 256, ti"
+   },
+   "ef4debd1d9f6bda1": {
+    "grup": "UNELTE",
+    "rand_azi": 94,
+    "inceput": "- **`numara_pachet` + cititorul nostru de Parquet (e25-pachete, runda "
+   },
+   "f0df2e0e3fcbab44": {
+    "grup": "UNELTE",
+    "rand_azi": 98,
+    "inceput": "- **Tabelul tăiat direct din pachet + `verifica_noapte` (e25-pachete, "
+   },
+   "238ea7f561a693d1": {
+    "grup": "UNELTE",
+    "rand_azi": 99,
+    "inceput": "- **Notarea fără Python, încă trei verigi (e25-note, R5, 24 dec; verif"
+   },
+   "58f8065e309fb39d": {
+    "grup": "UNELTE",
+    "rand_azi": 101,
+    "inceput": "- **Date noi scrise de oameni, scoase fără Python pe TUF (Laboratorul "
+   },
+   "aee899608e9f4ec4": {
+    "grup": "UNELTE",
+    "rand_azi": 106,
+    "inceput": "- **Unelte, verificate de centru (`--test aduna --test noapte --test z"
+   },
+   "2238e519f56ab284": {
+    "grup": "UNELTE",
+    "rand_azi": 112,
+    "inceput": "- **Citirea cuvânt cu cuvânt, primele numere (Laborator, 24 dec ~17:50"
+   }
+  }
+ }
+}
