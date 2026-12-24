@@ -1,0 +1,412 @@
+{
+ "adevarat": {
+  "a1_media_celei_mai_lungi": 8.55,
+  "a2_raspunsuri_peste_12": 18,
+  "a_mediana": 7.0,
+  "a_max": 58,
+  "b_raspunsuri_cu_repetari": 1,
+  "b_parte_simboluri_in_bucle": 0.0008333333333333333
+ },
+ "moduri": {
+  "argmax": {
+   "zgomot": {
+    "a1_media_celei_mai_lungi": 1.0300000000000002,
+    "a2_raspunsuri_peste_12": 12,
+    "a_mediana": 1.0,
+    "a_max": 13,
+    "b_raspunsuri_cu_repetari": 30,
+    "b_parte_simboluri_in_bucle": 0.04104166666666666,
+    "c_potrivite_din_8": 0.10499999999999998,
+    "c_inceput_potrivit_exact": 0.02999999999999997
+   },
+   "medii": {
+    "oprit": {
+     "a1_media_celei_mai_lungi": 7.51,
+     "a2_raspunsuri_peste_12": 10.0,
+     "a_mediana": 6.5,
+     "a_max": 30.5,
+     "b_raspunsuri_cu_repetari": 46.0,
+     "b_parte_simboluri_in_bucle": 0.09276041666666668,
+     "c_potrivite_din_8": 0.5575,
+     "c_inceput_potrivit_exact": 0.395,
+     "pe_seminte": {
+      "a1_media_celei_mai_lungi": [
+       6.995,
+       8.025
+      ],
+      "a2_raspunsuri_peste_12": [
+       4,
+       16
+      ],
+      "a_mediana": [
+       6.0,
+       7.0
+      ],
+      "a_max": [
+       37,
+       24
+      ],
+      "b_raspunsuri_cu_repetari": [
+       61,
+       31
+      ],
+      "b_parte_simboluri_in_bucle": [
+       0.11328125,
+       0.07223958333333334
+      ],
+      "c_potrivite_din_8": [
+       0.505,
+       0.61
+      ],
+      "c_inceput_potrivit_exact": [
+       0.38,
+       0.41
+      ]
+     }
+    },
+    "v1": {
+     "a1_media_celei_mai_lungi": 18.785,
+     "a2_raspunsuri_peste_12": 168.0,
+     "a_mediana": 17.0,
+     "a_max": 77.5,
+     "b_raspunsuri_cu_repetari": 1.5,
+     "b_parte_simboluri_in_bucle": 0.004140625,
+     "c_potrivite_din_8": 0.7675000000000001,
+     "c_inceput_potrivit_exact": 0.615,
+     "pe_seminte": {
+      "a1_media_celei_mai_lungi": [
+       18.045,
+       19.525
+      ],
+      "a2_raspunsuri_peste_12": [
+       158,
+       178
+      ],
+      "a_mediana": [
+       16.0,
+       18.0
+      ],
+      "a_max": [
+       83,
+       72
+      ],
+      "b_raspunsuri_cu_repetari": [
+       3,
+       0
+      ],
+      "b_parte_simboluri_in_bucle": [
+       0.00828125,
+       0.0
+      ],
+      "c_potrivite_din_8": [
+       0.775,
+       0.76
+      ],
+      "c_inceput_potrivit_exact": [
+       0.605,
+       0.625
+      ]
+     }
+    },
+    "a34b": {
+     "a1_media_celei_mai_lungi": 18.655,
+     "a2_raspunsuri_peste_12": 156.0,
+     "a_mediana": 16.5,
+     "a_max": 77.5,
+     "b_raspunsuri_cu_repetari": 2.0,
+     "b_parte_simboluri_in_bucle": 0.003125,
+     "c_potrivite_din_8": 0.7424999999999999,
+     "c_inceput_potrivit_exact": 0.6125,
+     "pe_seminte": {
+      "a1_media_celei_mai_lungi": [
+       17.26,
+       20.05
+      ],
+      "a2_raspunsuri_peste_12": [
+       143,
+       169
+      ],
+      "a_mediana": [
+       15.0,
+       18.0
+      ],
+      "a_max": [
+       83,
+       72
+      ],
+      "b_raspunsuri_cu_repetari": [
+       3,
+       1
+      ],
+      "b_parte_simboluri_in_bucle": [
+       0.0020833333333333333,
+       0.004166666666666667
+      ],
+      "c_potrivite_din_8": [
+       0.735,
+       0.75
+      ],
+      "c_inceput_potrivit_exact": [
+       0.595,
+       0.63
+      ]
+     }
+    }
+   },
+   "verdict": {
+    "v1": {
+     "a1_media_celei_mai_lungi": {
+      "oprit": 7.51,
+      "cu_memoria": 18.785,
+      "diferenta": 11.275,
+      "relativ": 1.5013315579227697,
+      "2x_zgomot": 2.0600000000000005,
+      "judecata": "strica"
+     },
+     "a2_raspunsuri_peste_12": {
+      "oprit": 10.0,
+      "cu_memoria": 168.0,
+      "diferenta": 158.0,
+      "relativ": 15.8,
+      "2x_zgomot": 24,
+      "judecata": "strica"
+     },
+     "b_raspunsuri_cu_repetari": {
+      "oprit": 46.0,
+      "cu_memoria": 1.5,
+      "diferenta": -44.5,
+      "2x_zgomot": 60,
+      "judecata": "nu strica"
+     },
+     "VERDICT": "STRICA (a1_media_celei_mai_lungi, a2_raspunsuri_peste_12)"
+    },
+    "a34b": {
+     "a1_media_celei_mai_lungi": {
+      "oprit": 7.51,
+      "cu_memoria": 18.655,
+      "diferenta": 11.145000000000001,
+      "relativ": 1.4840213049267645,
+      "2x_zgomot": 2.0600000000000005,
+      "judecata": "strica"
+     },
+     "a2_raspunsuri_peste_12": {
+      "oprit": 10.0,
+      "cu_memoria": 156.0,
+      "diferenta": 146.0,
+      "relativ": 14.6,
+      "2x_zgomot": 24,
+      "judecata": "strica"
+     },
+     "b_raspunsuri_cu_repetari": {
+      "oprit": 46.0,
+      "cu_memoria": 2.0,
+      "diferenta": -44.0,
+      "2x_zgomot": 60,
+      "judecata": "nu strica"
+     },
+     "VERDICT": "STRICA (a1_media_celei_mai_lungi, a2_raspunsuri_peste_12)"
+    }
+   }
+  },
+  "T0.8": {
+   "zgomot": {
+    "a1_media_celei_mai_lungi": 0.28500000000000014,
+    "a2_raspunsuri_peste_12": 3,
+    "a_mediana": 0.0,
+    "a_max": 0,
+    "b_raspunsuri_cu_repetari": 1,
+    "b_parte_simboluri_in_bucle": 0.0032291666666666666,
+    "c_potrivite_din_8": 0.10499999999999998,
+    "c_inceput_potrivit_exact": 0.07
+   },
+   "medii": {
+    "oprit": {
+     "a1_media_celei_mai_lungi": 6.234999999999999,
+     "a2_raspunsuri_peste_12": 8.0,
+     "a_mediana": 6.0,
+     "a_max": 17.0,
+     "b_raspunsuri_cu_repetari": 1.0,
+     "b_parte_simboluri_in_bucle": 0.0025520833333333333,
+     "c_potrivite_din_8": 0.4575,
+     "c_inceput_potrivit_exact": 0.29500000000000004,
+     "pe_seminte": {
+      "a1_media_celei_mai_lungi": [
+       6.325,
+       6.145
+      ],
+      "a2_raspunsuri_peste_12": [
+       9,
+       7
+      ],
+      "a_mediana": [
+       6.0,
+       6.0
+      ],
+      "a_max": [
+       17,
+       17
+      ],
+      "b_raspunsuri_cu_repetari": [
+       1,
+       1
+      ],
+      "b_parte_simboluri_in_bucle": [
+       0.0009375,
+       0.004166666666666667
+      ],
+      "c_potrivite_din_8": [
+       0.405,
+       0.51
+      ],
+      "c_inceput_potrivit_exact": [
+       0.26,
+       0.33
+      ]
+     }
+    },
+    "v1": {
+     "a1_media_celei_mai_lungi": 8.335,
+     "a2_raspunsuri_peste_12": 11.0,
+     "a_mediana": 8.0,
+     "a_max": 24.5,
+     "b_raspunsuri_cu_repetari": 0.0,
+     "b_parte_simboluri_in_bucle": 0.0,
+     "c_potrivite_din_8": 0.52,
+     "c_inceput_potrivit_exact": 0.39249999999999996,
+     "pe_seminte": {
+      "a1_media_celei_mai_lungi": [
+       8.525,
+       8.145
+      ],
+      "a2_raspunsuri_peste_12": [
+       14,
+       8
+      ],
+      "a_mediana": [
+       8.0,
+       8.0
+      ],
+      "a_max": [
+       31,
+       18
+      ],
+      "b_raspunsuri_cu_repetari": [
+       0,
+       0
+      ],
+      "b_parte_simboluri_in_bucle": [
+       0.0,
+       0.0
+      ],
+      "c_potrivite_din_8": [
+       0.555,
+       0.485
+      ],
+      "c_inceput_potrivit_exact": [
+       0.425,
+       0.36
+      ]
+     }
+    },
+    "a34b": {
+     "a1_media_celei_mai_lungi": 7.965,
+     "a2_raspunsuri_peste_12": 12.5,
+     "a_mediana": 7.0,
+     "a_max": 18.5,
+     "b_raspunsuri_cu_repetari": 0.0,
+     "b_parte_simboluri_in_bucle": 0.0,
+     "c_potrivite_din_8": 0.49750000000000005,
+     "c_inceput_potrivit_exact": 0.38249999999999995,
+     "pe_seminte": {
+      "a1_media_celei_mai_lungi": [
+       8.175,
+       7.755
+      ],
+      "a2_raspunsuri_peste_12": [
+       16,
+       9
+      ],
+      "a_mediana": [
+       7.0,
+       7.0
+      ],
+      "a_max": [
+       20,
+       17
+      ],
+      "b_raspunsuri_cu_repetari": [
+       0,
+       0
+      ],
+      "b_parte_simboluri_in_bucle": [
+       0.0,
+       0.0
+      ],
+      "c_potrivite_din_8": [
+       0.53,
+       0.465
+      ],
+      "c_inceput_potrivit_exact": [
+       0.41,
+       0.355
+      ]
+     }
+    }
+   },
+   "verdict": {
+    "v1": {
+     "a1_media_celei_mai_lungi": {
+      "oprit": 6.234999999999999,
+      "cu_memoria": 8.335,
+      "diferenta": 2.1000000000000014,
+      "relativ": 0.33680834001603877,
+      "2x_zgomot": 0.5700000000000003,
+      "judecata": "strica"
+     },
+     "a2_raspunsuri_peste_12": {
+      "oprit": 8.0,
+      "cu_memoria": 11.0,
+      "diferenta": 3.0,
+      "relativ": 0.375,
+      "2x_zgomot": 6,
+      "judecata": "nedovedit"
+     },
+     "b_raspunsuri_cu_repetari": {
+      "oprit": 1.0,
+      "cu_memoria": 0.0,
+      "diferenta": -1.0,
+      "2x_zgomot": 2,
+      "judecata": "nu strica"
+     },
+     "VERDICT": "STRICA (a1_media_celei_mai_lungi)"
+    },
+    "a34b": {
+     "a1_media_celei_mai_lungi": {
+      "oprit": 6.234999999999999,
+      "cu_memoria": 7.965,
+      "diferenta": 1.7300000000000004,
+      "relativ": 0.27746591820368893,
+      "2x_zgomot": 0.5700000000000003,
+      "judecata": "nu strica"
+     },
+     "a2_raspunsuri_peste_12": {
+      "oprit": 8.0,
+      "cu_memoria": 12.5,
+      "diferenta": 4.5,
+      "relativ": 0.5625,
+      "2x_zgomot": 6,
+      "judecata": "nedovedit"
+     },
+     "b_raspunsuri_cu_repetari": {
+      "oprit": 1.0,
+      "cu_memoria": 0.0,
+      "diferenta": -1.0,
+      "2x_zgomot": 2,
+      "judecata": "nu strica"
+     },
+     "VERDICT": "NU STRICA (o creștere de peste o treime, dar sub 2 × zgomotul: nedovedit)"
+    }
+   }
+  }
+ }
+}

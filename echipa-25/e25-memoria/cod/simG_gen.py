@@ -93,6 +93,8 @@ BRATE = [("oprit", None, 0.0, 1), ("v1", "v1", 0.0, 1), ("a34b", "a34b", 0.0, 1)
          ("oprit", None, a.temp, 2)]
 for nume, tabel, temp, st in BRATE:
     eticheta = "s%d-%s-%s-t%d" % (a.samanta, nume, "argmax" if temp == 0 else "T%g" % temp, st)
+    if tabel is not None and a.lam != 0.4:  # în plus (nu în verdict): alt λ la generare
+        eticheta += "-lam%g" % a.lam
     if a.brate != "toate" and eticheta not in a.brate.split(","):
         continue
     fo = os.path.join(a.iesiri, eticheta + ".npy")

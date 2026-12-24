@@ -1,23 +1,22 @@
 GATA
 # Stare: e25-memoria (Echipa 25, valul 2)
-**Actualizat:** 2026-12-24 12:18 (ora României). Pașii 1–4 și SIM-T (notele centrului de 09:36 și 11:16) sunt făcuți. Totul e SIMULARE pe procesor.
+**Actualizat:** 2026-12-24 13:53 (ora României). Pașii 1–4, SIM-T, apoi SIM-G și „c reparat” (nota centrului de 12:20, punctele 1–3) sunt făcuți. Totul e SIMULARE pe procesor.
 
 ## Ce e predat și unde (în `echipa-25/e25-memoria/`)
-- Pașii 1–4 (ieri dimineață, neschimbați): `REZULTAT-PASUL-1.md`, `simM1/REZULTAT.md` (16.384: rămâne, −9,35 %), `REZULTAT-PASUL-3.md` (generarea: <4 % viteză), `sim4/REZULTAT.md` (numărări + vecini: se suprapun).
-- **SIM-T:** `simT/REZULTAT.md` (predicția: `simT/PREDICTIE.md`, urcată înaintea măsurătorilor). Verdictul după regula scrisă: (e) = a34 + b = **8,53 octeți pe simbol cu 96,0 % din câștig → „NU ÎNCAPE”, la limită** (pragul: sub 8 cu ≥ 80 %). În plus: a234 + b = 7,29 o. / 93,3 %; la textul de 3 ori mai mare a34 + b = 7,20 o. / 97,3 %. Numărătorile pe 8 biți nu pierd nimic; v2 fără tăieri = v1 la bit, cu 30,5 în loc de 36,3 octeți.
-- **(f) felii:** construirea pe bucăți + unirea în două treceri dă același fișier la octet; unirea ține ≈ tabelul + 7–23 MB (`rezultate/simT/felii.json`). La 1,35 miliarde: PRESUPUS 3–8 octeți pe simbol (4–11 GB RAM), ~40–60 GB de disc pentru felii.
-- Crate-ul `numarari/`: v2 în `src/v2.rs` (`construieste2`, `Tabel2`, `felie`, `felie_la`, `uneste`, `Sursa`), no_std + alloc, zero dependențe; `cargo test --release` = 9 teste. Formatul v2 și formatul feliilor: `FORMAT.md`. Oracolul: `oracol/numarari_ref2.py`, `oracol/compara2.py` (3 texte × 8 tăieri, toate identice: `rezultate/simT/identic2.json`).
-- PREDARE → kronos: tabelul tăiat (`numarari/` v2, `FORMAT.md`, `simT/REZULTAT.md`). Se verifică: `cargo test --release` în `numarari/`, apoi `oracol/compara2.py <date> <unealta> <iesire>`.
-- PREDARE → e25-pachete: formatul feliilor `MEMFELv1` și al tabelului `MEMNUMv2` în `FORMAT.md`; scriitorul de felii `felie_la`, cititorul prin `Sursa` (exemplu pe fișiere: `numarari/examples/unealta.rs`, comenzile `felii` și `uneste`).
-- PREDARE → centru: `simT/REZULTAT.md` (verdictul, tabelul, ce e presupus la 1,35 miliarde). Cifrele brute în `rezultate/simT/`.
+- Mai vechi, neschimbate: `REZULTAT-PASUL-1.md`, `simM1/REZULTAT.md`, `REZULTAT-PASUL-3.md`, `sim4/REZULTAT.md`, `simT/REZULTAT.md`.
+- **SIM-G:** `simG/REZULTAT.md` (predicția: `simG/PREDICTIE.md`, urcată înaintea generărilor). Verdictul după prag, pe tabelul tăiat a34 + b: **la argmax STRICĂ** (copiere: bucata medie din A 7,5 → 18,7 simboluri; răspunsuri cu bucată > 12: 10 → 156 din 200); **la temperatura 0,8 NU STRICĂ** (+28 %, sub o treime; a2 în zgomot). Tabelul întreg strică și la 0,8, la limită (+33,7 %). Repetările aproape dispar (46 → 2), potrivirea cu textul adevărat crește. În plus: și λ = 0,1 copiază peste o treime la argmax. Cifrele: `rezultate/simG/`.
+- **c reparat:** `simT/REZULTAT-CM.md` (predicția `simT/PREDICTIE-CM.md`). Steagul nou `masa` (bitul 4 din v2): păstrat 74,8 → 77,7 % (c4), 83,0 → 85,5 % (c8), 88,7 → 91,2 % (c16). a34 + b + cm8 = 7,48 o. / 80,5 % („încape”, la limită), a34 + b + cm16 = 7,80 / 86,7 %; **a234 + b din SIM-T (7,29 / 93,3 %) rămâne cea mai bună**. Rust = oracolul la bit (`rezultate/simT/identic3.json`), `cargo test --release` = 10 din 10. Cifrele: `rezultate/simT/eval-cm.json`.
+- PREDARE → centru: `simG/REZULTAT.md` (verdictul înaintea legării: la argmax memoria duce la recitarea textului de învățare; la 0,8 nu strică) și `simT/REZULTAT-CM.md`. Se verifică: `rezultate/simG/verdict.json` refăcut cu `cod/simG_verdict.py rezultate/simG/masuri.json <iesire>`.
+- PREDARE → kronos: aceeași probă, de repetat pe modelul mare înainte de legare (generare argmax vs. temperatură, cu și fără tabel); codul `cod/simG_gen.py`, `simG_mas.py`. Tabelul de propus rămâne `s2,t` (sau `s3,t`); `m` (masa) e opțional, nu aduce mult.
+- **FORMAT.md stabil pentru e25-pachete** (punctul 3): `MEMFELv1` (feliile) neschimbat; `MEMNUMv2` are acum bitul 4 (`masa`, opțional): un cititor care nu-l știe trebuie să refuze fișierele cu el; cele fără el se citesc exact ca înainte. Nu mai schimb formatul fără o notă a centrului.
 
-## Ce n-a mers (scris și în rezultat)
-- Unirea ținea întâi ~2,7 × tabelul în RAM; refăcută în două treceri înaintea cifrelor finale.
-- Tăierea „primele k” pierde mult (75–89 %) din cauza formulei alese (totalul = suma urmărilor păstrate); o formulă care lasă masa tăiată coborârii e neîncercată.
-- Timpii au zgomot ±30 % pe container.
+## Ce n-a mers
+- Prima rulare a măsurilor a prins doar brațele gata la pornire (restul, în rulări următoare, aceleași fișiere după SHA-256).
+- „c reparat” a crescut câștigul mult mai puțin decât credeam (2,5–3 puncte, nu 10–20).
+- Verificarea finală „v2 = v1” din simT_eval.py a căzut în containerul nou (fișierul v1 nerefăcut); nu ține de variantele noi.
 
 ## Ce urmează
-- Nimic din SARCINA. Dacă centrul vrea: „primele k” cu masa tăiată păstrată pentru coborâre; SIM-T la vocabularul 16.384; unirea pe trepte (felii unite câte 8) ca să scadă discul.
+- Nimic din SARCINA. Dacă centrul vrea: λ dependent de context la generare (de ex. memoria doar când modelul e nesigur) și proba la vocabularul 16.384.
 
 ## Blocaje
 - Niciunul.

@@ -1,0 +1,21 @@
+{
+ "eticheta": "s1-a34b-argmax-t1-lam0.2",
+ "samanta_model": 1,
+ "tabel": "a34b",
+ "temp": 0.0,
+ "samanta_trageri": 1,
+ "alfa": 4.0,
+ "lambda": 0.2,
+ "raspunsuri": 200,
+ "simboluri": 96,
+ "ferestre_proba": [
+  0,
+  6,
+  12,
+  "..."
+ ],
+ "sha256_iesire": "137eca1f3b8099a3c59eb33fa59d03d7ac3b54b2b9b6fd9fc64f7c82c226a97f",
+ "sec": 193.2,
+ "torch": "2.16.0+cpu",
+ "fire": 1
+}
