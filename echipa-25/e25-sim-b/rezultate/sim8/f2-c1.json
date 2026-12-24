@@ -1,0 +1,56 @@
+{
+ "chei": 202590,
+ "GB_chei_f32": 0.207,
+ "mediana_d1_reglaj": 68.2718,
+ "ales": {
+  "k": 256,
+  "tau_rel": 0.25,
+  "lambda": 1.0
+ },
+ "largit": true,
+ "reglaj_exact_ales": 0.2575,
+ "reglaj_cel_mai_bun_pe_lambda": {
+  "0.0": 0.0158,
+  "0.05": 0.0167,
+  "0.1": 0.0192,
+  "0.2": 0.0342,
+  "0.3": 0.0642,
+  "0.4": 0.1175,
+  "0.5": 0.2483,
+  "0.6": 0.2483,
+  "0.7": 0.2508,
+  "0.8": 0.255,
+  "0.9": 0.2567,
+  "1.0": 0.2575
+ },
+ "proba_cu_memorie": {
+  "exact": 0.2625,
+  "pe_atribut": {
+   "spec": 0.197,
+   "firma": 0.318,
+   "oras_f": 0.127,
+   "data": 0.419,
+   "univ": 0.332,
+   "oras": 0.182
+  }
+ },
+ "proba_fara_memorie": {
+  "exact": 0.0162,
+  "pe_atribut": {
+   "spec": 0.024,
+   "firma": 0.008,
+   "oras_f": 0.024,
+   "data": 0.0,
+   "univ": 0.024,
+   "oras": 0.017
+  }
+ },
+ "oameni_in_memorie": 2200,
+ "memorie": "la proba si reglaj: alt sablon pe fiecare propozitie + ordinea amestecata",
+ "sec": 170.9,
+ "brat": "c",
+ "model_brat": "c",
+ "samanta": 1,
+ "SIMULARE": "procesor, model 4 x 256",
+ "proba_test": 0
+}
