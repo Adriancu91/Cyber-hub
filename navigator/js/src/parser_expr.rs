@@ -1304,6 +1304,15 @@ fn call_place(callee: &Expr, start: usize) -> u32 {
 
 /// The words `primary` treats apart, as static text ("" for any other word).
 fn primary_word(name: &str) -> &'static str {
-    const WORDS: [&str; 8] = ["this", "null", "true", "false", "function", "class", "async", "let"];
-    WORDS.iter().copied().find(|w| *w == name).unwrap_or("")
+    match name {
+        "this" => "this",
+        "null" => "null",
+        "true" => "true",
+        "false" => "false",
+        "function" => "function",
+        "class" => "class",
+        "async" => "async",
+        "let" => "let",
+        _ => "",
+    }
 }

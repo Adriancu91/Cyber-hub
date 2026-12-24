@@ -1,1 +1,1 @@
-ocupat · început 2026-12-24 05:23 · sarcina: N3b, B6 — pornirea paginii (citirea și traducerea preludiului) · estimat gata: 06:20
+liber · terminat 2026-12-24 06:16 · următorul pas: N3b, B6 — traducerea funcțiilor abia la primul apel (pornirea paginii, pasul mare), apoi background-position în scurtătură, contain-intrinsic-size, columns

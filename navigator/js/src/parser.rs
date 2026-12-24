@@ -157,13 +157,43 @@ pub(crate) const RESERVED: [&str; 37] = [
 pub(crate) const STRICT_RESERVED: [&str; 9] =
     ["implements", "interface", "let", "package", "private", "protected", "public", "static", "yield"];
 
+/// `RESERVED.contains(name)` (a `match`: the compiler finds the word by its length first, much faster than a search of the list).
+fn is_reserved(name: &str) -> bool {
+    matches!(name, "await" | "break" | "case" | "catch" | "class" | "const" | "continue" | "debugger" | "default" | "delete" | "do" | "else" | "enum" | "export" | "extends" | "false" | "finally" | "for" | "function" | "if" | "import" | "in" | "instanceof" | "new" | "null" | "return" | "super" | "switch" | "this" | "throw" | "true" | "try" | "typeof" | "var" | "void" | "while" | "with")
+}
+
+/// `STRICT_RESERVED.contains(name)` (a `match`: the compiler finds the word by its length first, much faster than a search of the list).
+fn is_strict_reserved(name: &str) -> bool {
+    matches!(name, "implements" | "interface" | "let" | "package" | "private" | "protected" | "public" | "static" | "yield")
+}
+
 /// The words the statement parser dispatches on, as static text ("" for any other word): no copy of the name.
 fn word(name: &str) -> &'static str {
-    const WORDS: [&str; 22] = [
-        "function", "class", "const", "let", "async", "using", "await", "import", "var", "if", "for", "while", "do",
-        "continue", "break", "return", "with", "switch", "throw", "try", "debugger", "export",
-    ];
-    WORDS.iter().copied().find(|w| *w == name).unwrap_or("")
+    match name {
+        "function" => "function",
+        "class" => "class",
+        "const" => "const",
+        "let" => "let",
+        "async" => "async",
+        "using" => "using",
+        "await" => "await",
+        "import" => "import",
+        "var" => "var",
+        "if" => "if",
+        "for" => "for",
+        "while" => "while",
+        "do" => "do",
+        "continue" => "continue",
+        "break" => "break",
+        "return" => "return",
+        "with" => "with",
+        "switch" => "switch",
+        "throw" => "throw",
+        "try" => "try",
+        "debugger" => "debugger",
+        "export" => "export",
+        _ => "",
+    }
 }
 
 pub fn parse_program(source: impl Into<Source>, module: bool, max_depth: u32) -> R<Program> {
@@ -391,10 +421,10 @@ impl Parser {
             self.await_ident.push(pos);
             return Ok(());
         }
-        if RESERVED.contains(&name) {
+        if is_reserved(name) {
             return self.err_at("reserved word used as identifier", pos);
         }
-        if self.f.strict && STRICT_RESERVED.contains(&name) {
+        if self.f.strict && is_strict_reserved(name) {
             return self.err_at("reserved word in strict mode", pos);
         }
         if binding && self.f.strict && (name == "eval" || name == "arguments") {
