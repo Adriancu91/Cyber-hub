@@ -1,0 +1,253 @@
+{
+ "brat": "a",
+ "samanta": 3,
+ "bucata_pana_la_pas": 2400,
+ "din": 4800,
+ "memorie": {
+  "exact": 0.2033,
+  "n": 2701
+ },
+ "istoric": [
+  {
+   "pas": 100,
+   "rata": 0.000417,
+   "pierdere_bio": 4.979,
+   "pierdere_raspuns": 4.7312,
+   "randuri_qa_100": 400,
+   "treceri_bio": 2,
+   "treceri_qa": 1,
+   "sec": 30.3
+  },
+  {
+   "pas": 200,
+   "rata": 0.000833,
+   "pierdere_bio": 2.1371,
+   "pierdere_raspuns": 2.1086,
+   "randuri_qa_100": 400,
+   "treceri_bio": 3,
+   "treceri_qa": 2,
+   "sec": 63.8
+  },
+  {
+   "pas": 300,
+   "rata": 0.001,
+   "pierdere_bio": 1.6905,
+   "pierdere_raspuns": 1.7096,
+   "randuri_qa_100": 400,
+   "treceri_bio": 4,
+   "treceri_qa": 2,
+   "sec": 98.9
+  },
+  {
+   "pas": 400,
+   "rata": 0.001,
+   "pierdere_bio": 1.5947,
+   "pierdere_raspuns": 1.6467,
+   "randuri_qa_100": 400,
+   "treceri_bio": 6,
+   "treceri_qa": 3,
+   "sec": 138.4
+  },
+  {
+   "pas": 500,
+   "rata": 0.001,
+   "pierdere_bio": 1.2156,
+   "pierdere_raspuns": 1.6428,
+   "randuri_qa_100": 400,
+   "treceri_bio": 7,
+   "treceri_qa": 4,
+   "sec": 176.4
+  },
+  {
+   "pas": 600,
+   "rata": 0.001,
+   "pierdere_bio": 0.9722,
+   "pierdere_raspuns": 1.6092,
+   "randuri_qa_100": 400,
+   "treceri_bio": 8,
+   "treceri_qa": 4,
+   "sec": 210.7
+  },
+  {
+   "pas": 700,
+   "rata": 0.001,
+   "pierdere_bio": 0.9317,
+   "pierdere_raspuns": 1.6073,
+   "randuri_qa_100": 400,
+   "treceri_bio": 9,
+   "treceri_qa": 5,
+   "sec": 248.5
+  },
+  {
+   "pas": 800,
+   "rata": 0.001,
+   "pierdere_bio": 0.8859,
+   "pierdere_raspuns": 1.6152,
+   "randuri_qa_100": 400,
+   "treceri_bio": 11,
+   "treceri_qa": 6,
+   "sec": 290.6
+  },
+  {
+   "pas": 900,
+   "rata": 0.001,
+   "pierdere_bio": 0.8626,
+   "pierdere_raspuns": 1.6033,
+   "randuri_qa_100": 400,
+   "treceri_bio": 12,
+   "treceri_qa": 6,
+   "sec": 340.2
+  },
+  {
+   "pas": 1000,
+   "rata": 0.001,
+   "pierdere_bio": 0.8537,
+   "pierdere_raspuns": 1.5806,
+   "randuri_qa_100": 400,
+   "treceri_bio": 13,
+   "treceri_qa": 7,
+   "sec": 390.6
+  },
+  {
+   "pas": 1100,
+   "rata": 0.001,
+   "pierdere_bio": 0.8459,
+   "pierdere_raspuns": 1.6146,
+   "randuri_qa_100": 400,
+   "treceri_bio": 15,
+   "treceri_qa": 7,
+   "sec": 437.7
+  },
+  {
+   "pas": 1200,
+   "rata": 0.001,
+   "pierdere_bio": 0.84,
+   "pierdere_raspuns": 1.5989,
+   "randuri_qa_100": 400,
+   "treceri_bio": 16,
+   "treceri_qa": 8,
+   "sec": 479.3
+  },
+  {
+   "pas": 1300,
+   "rata": 0.001,
+   "pierdere_bio": 0.8367,
+   "pierdere_raspuns": 1.583,
+   "randuri_qa_100": 400,
+   "treceri_bio": 17,
+   "treceri_qa": 9,
+   "sec": 527.9
+  },
+  {
+   "pas": 1400,
+   "rata": 0.001,
+   "pierdere_bio": 0.833,
+   "pierdere_raspuns": 1.5795,
+   "randuri_qa_100": 400,
+   "treceri_bio": 18,
+   "treceri_qa": 9,
+   "sec": 576.8
+  },
+  {
+   "pas": 1500,
+   "rata": 0.001,
+   "pierdere_bio": 0.826,
+   "pierdere_raspuns": 1.5706,
+   "randuri_qa_100": 400,
+   "treceri_bio": 20,
+   "treceri_qa": 10,
+   "sec": 626.5
+  },
+  {
+   "pas": 1600,
+   "rata": 0.001,
+   "pierdere_bio": 0.8196,
+   "pierdere_raspuns": 1.5582,
+   "randuri_qa_100": 400,
+   "treceri_bio": 21,
+   "treceri_qa": 11,
+   "sec": 666.1
+  },
+  {
+   "pas": 1700,
+   "rata": 0.001,
+   "pierdere_bio": 0.8168,
+   "pierdere_raspuns": 1.5262,
+   "randuri_qa_100": 400,
+   "treceri_bio": 22,
+   "treceri_qa": 11,
+   "sec": 716.2
+  },
+  {
+   "pas": 1800,
+   "rata": 0.001,
+   "pierdere_bio": 0.8123,
+   "pierdere_raspuns": 1.5332,
+   "randuri_qa_100": 400,
+   "treceri_bio": 24,
+   "treceri_qa": 12,
+   "sec": 761.3
+  },
+  {
+   "pas": 1900,
+   "rata": 0.001,
+   "pierdere_bio": 0.803,
+   "pierdere_raspuns": 1.533,
+   "randuri_qa_100": 400,
+   "treceri_bio": 25,
+   "treceri_qa": 12,
+   "sec": 812.1
+  },
+  {
+   "pas": 2000,
+   "rata": 0.001,
+   "pierdere_bio": 0.7983,
+   "pierdere_raspuns": 1.4767,
+   "randuri_qa_100": 400,
+   "treceri_bio": 26,
+   "treceri_qa": 13,
+   "sec": 863.0
+  },
+  {
+   "pas": 2100,
+   "rata": 0.001,
+   "pierdere_bio": 0.7956,
+   "pierdere_raspuns": 1.4861,
+   "randuri_qa_100": 400,
+   "treceri_bio": 27,
+   "treceri_qa": 14,
+   "sec": 911.8
+  },
+  {
+   "pas": 2200,
+   "rata": 0.001,
+   "pierdere_bio": 0.782,
+   "pierdere_raspuns": 1.4519,
+   "randuri_qa_100": 400,
+   "treceri_bio": 29,
+   "treceri_qa": 14,
+   "sec": 960.2
+  },
+  {
+   "pas": 2300,
+   "rata": 0.001,
+   "pierdere_bio": 0.7822,
+   "pierdere_raspuns": 1.4266,
+   "randuri_qa_100": 400,
+   "treceri_bio": 30,
+   "treceri_qa": 15,
+   "sec": 1009.8
+  },
+  {
+   "pas": 2400,
+   "rata": 0.001,
+   "pierdere_bio": 0.7716,
+   "pierdere_raspuns": 1.4112,
+   "randuri_qa_100": 400,
+   "treceri_bio": 31,
+   "treceri_qa": 16,
+   "sec": 1054.5
+  }
+ ],
+ "sec_bucata": 1136.9
+}
