@@ -14,3 +14,7 @@
 - **SIM-T / SIM-MA (24 dec, seara):** `cod/simT.py` e copia noastră a lui `cod/simL.py`, cu două brațe noi (A3, Ap3) și puncte salvate
   în răcire; `cod/mediaA.py`, `cod/analizaMA.py`, `cod/analizaT.py`, `cod/lantT.sh` scrise de noi. Media uniformă a greutăților e idee
   publică (aceeași ca la SIM-M). Același text, același manifest.
+- **SIM-RF (24 dec, noaptea):** `cod/simRF.py`, `cod/analizaRF.py`, `cod/lantRF.sh` scrise de noi. Refacerea calculelor la drumul
+  înapoi (a ține doar intrarea fiecărei bucăți de straturi și a reface restul) e idee publică, cunoscută; funcția `Bucata` e scrisă
+  de noi, nu e cea gata din bibliotecă. Memoria: `saved_tensors_hooks` (PyTorch) pentru calculele ținute, `mallinfo2` (glibc)
+  citit după fiecare operație pentru vârf. Textul: `cod/aduce.py` (8 MB), același manifest și același SHA-256.

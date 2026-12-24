@@ -1,0 +1,34 @@
+{
+ "k": 3,
+ "forma": "12 x 256, fereastra 128, lot 8",
+ "N_simboluri": 1024,
+ "loturi": [
+  {
+   "pierdere_hex": "4105d254",
+   "pierdere": 8.363849639892578,
+   "tinute_straturi_octeti": 0,
+   "tinute_rest_octeti": 23094340,
+   "malloc_dupa_inainte_octeti": 38690672,
+   "varf_peste_baza_octeti": 80835728
+  },
+  {
+   "pierdere_hex": "4105be8f",
+   "pierdere": 8.359023094177246,
+   "tinute_straturi_octeti": 0,
+   "tinute_rest_octeti": 23094340,
+   "malloc_dupa_inainte_octeti": 23092352,
+   "varf_peste_baza_octeti": 65219280
+  },
+  {
+   "pierdere_hex": "4105bc76",
+   "pierdere": 8.358510971069336,
+   "tinute_straturi_octeti": 0,
+   "tinute_rest_octeti": 23094340,
+   "malloc_dupa_inainte_octeti": 23092368,
+   "varf_peste_baza_octeti": 65220160
+  }
+ ],
+ "gradiente_identice_la_bit": true,
+ "abatere_maxima": 0.0,
+ "tensori_comparati": 444
+}
