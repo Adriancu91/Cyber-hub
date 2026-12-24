@@ -1,6 +1,6 @@
 # Stare: Laboratorul TUF (`laborator-tuf`)
 
-Actualizat: 2026-12-24 15:58 (ora României) · de: Laborator TUF
+Actualizat: 2026-12-24 17:50 (ora României) · de: Laborator TUF
 
 ## Acum
 - **Bancul (Adrian 12:38 „da”, nota centrului 12:39, M-34):** putere plină („performance”), 8 locuri, laptopul pe masa de răcire. Paza v3 pe baterie (`paza-banc.py`): 80 % = ALARMĂ, 50 % = „putere mică” singur + ALARMĂ, priza lipsă > 60 s = ALARMĂ; nu mai oprește nimic. Citiri pe oră la :43 (`citiri-zi.py`, cu „zile până la 80 %”). Frâna de urgență la 98 °C.

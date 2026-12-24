@@ -92,3 +92,4 @@ Istoria până la 8 dec 2026: `arhiva/2026-12-08/laborator-tuf/raport.md`.
 - 2026-12-24 14:23 · M-34 aplicat: putere plină, 8 locuri, paza v3 (80 % / 50 % / priza 60 s, fără oprire), citiri cu „zile până la 80 %”, curierul repornit; Dispecerul fără limita pe zi (Adrian 12:54), proba 31 / 31, fără repornirea releului.
 - 2026-12-24 15:02 · M-35: paza numără frâna și vârful pe minut (ALARMĂ peste 3 pe oră); RULARE-TUF.md întreg (103.081 texte noi, 62,58 M simboluri; 9.230 fire de discuții), doar numerele în hub; Telecomanda T1-b rândul 1 trece (5 min ascunsă, controlul rămas); rândurile 2–3 așteaptă CEC3 în main.
 - 2026-12-24 15:58 · C-212: dosarul bibliotecii pregătit (100 GB, nimic adus), rândul „biblioteca” în citirile pe oră.
+- 2026-12-24 17:50 · M-36: citirea cuvânt cu cuvânt pornită (82 de felii de discuții, 2 cititori); pauza bancului reparată (oprea o sub-coajă cu lacătul porturilor; candidatul fa2e17d a așteptat ~95 min, apoi bun 11 / 11).

@@ -32,7 +32,10 @@ def schedulers():
     no new build, while the tests already running finish within their own time limits. Freezing those tests too (the
     first version, 23 Dec 22:34) made 7 of them fail on time when they went on: their clock had kept going."""
     P = procs()
-    return [p for p in tree() if "/tools/candidat.sh" in P.get(p, (0, ""))[1]]
+    # Only the launcher itself, not its subshells: a subshell runs one test and may hold the `ports` lock; frozen as it
+    # was about to exit (24 Dec 15:44), it kept the lock and the board candidate waited for it for 1 h 40 min.
+    return [p for p in tree() if "/tools/candidat.sh" in P.get(p, (0, ""))[1]
+            and "/tools/candidat.sh" not in P.get(P[p][0], (0, ""))[1]]
 
 
 sig = signal.SIGSTOP if sys.argv[1] == "stop" else signal.SIGCONT
