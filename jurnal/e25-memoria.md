@@ -2,3 +2,4 @@
 - 2026-12-24 11:22–12:18: SIM-T (a–f) făcut. Formatul v2 tăiat + felii (identic cu oracolul); a34 + b = 8,53 o./simbol cu 96 % din câștig (pragul 8: nu încape, la limită); a234 + b 7,29 o. / 93 %; unirea pe felii ține ≈ tabelul în RAM.
 - 2026-12-24 12:21–13:53: SIM-G (memoria la generare): la argmax strică (copiază din textul numărat: răspunsuri cu bucată > 12 de la 10 la 156 din 200), la temperatura 0,8 nu strică; repetările aproape dispar. c reparat (steagul masa): +2,5–3 puncte, a234 + b rămâne cea mai bună; FORMAT.md stabil.
 - 2026-12-24 14:21–17:18: SIM-G2 la 4.096: nicio frână scrisă dinainte nu oprește recitarea la argmax (cea mai bună, c2: a1 +46 %); la 0,8 toate nu strică; c2 + frâna (b), ca idee de după verdict, ar trece; PENTRU-KRONOS.md scris. 16.384 rulează.
+- 2026-12-24 17:20–19:25: SIM-G2 la 16.384: memoria strică mai tare (și la 0,8: +42 %); c2 + frâna (b) nu se confirmă (a2); PENTRU-KRONOS.md completat. SIM-G2 gata.

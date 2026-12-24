@@ -1,0 +1,186 @@
+{
+ "tabel_sha256": "6f5b95d5bf84d8a5332055d6cfae83cbd941263251b19ca1fede58e6a357b08c",
+ "alfa": 4.0,
+ "seturi": {
+  "reglaj": {
+   "octeti_tinte": 496267.0,
+   "pozitii": 130688,
+   "s1": {
+    "oprit": {
+     "bpb": 2.0583892682951146,
+     "lambda_mediu": 0.0,
+     "parte_cu_memoria": 0.0,
+     "castig": 0.0
+    },
+    "a34b": {
+     "bpb": 1.8583358161668144,
+     "lambda_mediu": 0.4000000000000001,
+     "parte_cu_memoria": 1.0,
+     "castig": -0.09718931944004783,
+     "pastrat_din_a34b": 1.0
+    },
+    "ap0.4": {
+     "bpb": 1.8614515707588948,
+     "lambda_mediu": 0.32146086361358317,
+     "parte_cu_memoria": 1.0,
+     "castig": -0.09567563364695142,
+     "pastrat_din_a34b": 0.9844253895199859
+    },
+    "ap0.8": {
+     "bpb": 1.8994198487314546,
+     "lambda_mediu": 0.6429217272271663,
+     "parte_cu_memoria": 1.0,
+     "castig": -0.07723000795438861,
+     "pastrat_din_a34b": 0.7946347232324092
+    },
+    "at0.3": {
+     "bpb": 1.8814004881875943,
+     "lambda_mediu": 0.3237695886385896,
+     "parte_cu_memoria": 0.8094239715964741,
+     "castig": -0.08598411526606597,
+     "pastrat_din_a34b": 0.8847074530561572
+    },
+    "at0.5": {
+     "bpb": 1.8667909989642757,
+     "lambda_mediu": 0.36404566601371213,
+     "parte_cu_memoria": 0.9101141650342801,
+     "castig": -0.09308164994929868,
+     "pastrat_din_a34b": 0.957735381681698
+    }
+   },
+   "s2": {
+    "oprit": {
+     "bpb": 2.054000277228432,
+     "lambda_mediu": 0.0,
+     "parte_cu_memoria": 0.0,
+     "castig": 0.0
+    },
+    "a34b": {
+     "bpb": 1.8548440403942152,
+     "lambda_mediu": 0.4000000000000001,
+     "parte_cu_memoria": 1.0,
+     "castig": -0.09696018011397178,
+     "pastrat_din_a34b": 1.0
+    },
+    "ap0.4": {
+     "bpb": 1.8580101344720668,
+     "lambda_mediu": 0.3202891745412081,
+     "parte_cu_memoria": 1.0,
+     "castig": -0.09541875185178883,
+     "pastrat_din_a34b": 0.9841024608208124
+    },
+    "ap0.8": {
+     "bpb": 1.8967545914847848,
+     "lambda_mediu": 0.6405783490824162,
+     "parte_cu_memoria": 1.0,
+     "castig": -0.07655582498548974,
+     "pastrat_din_a34b": 0.7895594345586223
+    },
+    "at0.3": {
+     "bpb": 1.8780251872297926,
+     "lambda_mediu": 0.3211159402546523,
+     "parte_cu_memoria": 0.8027898506366308,
+     "castig": -0.08567432631318417,
+     "pastrat_din_a34b": 0.8836032091986457
+    },
+    "at0.5": {
+     "bpb": 1.863875502585606,
+     "lambda_mediu": 0.3632468168462292,
+     "parte_cu_memoria": 0.908117042115573,
+     "castig": -0.09256316892973904,
+     "pastrat_din_a34b": 0.9546513715314443
+    }
+   }
+  },
+  "proba": {
+   "octeti_tinte": 496356.0,
+   "pozitii": 129152,
+   "s1": {
+    "oprit": {
+     "bpb": 2.0480236409642507,
+     "lambda_mediu": 0.0,
+     "parte_cu_memoria": 0.0,
+     "castig": 0.0
+    },
+    "a34b": {
+     "bpb": 1.8629305527386095,
+     "lambda_mediu": 0.4,
+     "parte_cu_memoria": 1.0,
+     "castig": -0.09037644123018795,
+     "pastrat_din_a34b": 1.0
+    },
+    "ap0.4": {
+     "bpb": 1.865799316859334,
+     "lambda_mediu": 0.3208085118385642,
+     "parte_cu_memoria": 1.0,
+     "castig": -0.08897569366881031,
+     "pastrat_din_a34b": 0.984500965712846
+    },
+    "ap0.8": {
+     "bpb": 1.9072919952389351,
+     "lambda_mediu": 0.6416170236771284,
+     "parte_cu_memoria": 1.0,
+     "castig": -0.06871583067227505,
+     "pastrat_din_a34b": 0.7603290164663208
+    },
+    "at0.3": {
+     "bpb": 1.885891517249527,
+     "lambda_mediu": 0.32386954905847376,
+     "parte_cu_memoria": 0.8096738726461843,
+     "castig": -0.07916516219431369,
+     "pastrat_din_a34b": 0.8759490982022711
+    },
+    "at0.5": {
+     "bpb": 1.871287931555941,
+     "lambda_mediu": 0.36384724975223,
+     "parte_cu_memoria": 0.9096181243805749,
+     "castig": -0.086295736959901,
+     "pastrat_din_a34b": 0.9548476990824032
+    }
+   },
+   "s2": {
+    "oprit": {
+     "bpb": 2.045925357746076,
+     "lambda_mediu": 0.0,
+     "parte_cu_memoria": 0.0,
+     "castig": 0.0
+    },
+    "a34b": {
+     "bpb": 1.8576035280793661,
+     "lambda_mediu": 0.4,
+     "parte_cu_memoria": 1.0,
+     "castig": -0.09204726308987987,
+     "pastrat_din_a34b": 1.0
+    },
+    "ap0.4": {
+     "bpb": 1.8594512952043667,
+     "lambda_mediu": 0.318998329542757,
+     "parte_cu_memoria": 1.0,
+     "castig": -0.0911441181545064,
+     "pastrat_din_a34b": 0.9901882478081767
+    },
+    "ap0.8": {
+     "bpb": 1.9007204755878195,
+     "lambda_mediu": 0.637996659085514,
+     "parte_cu_memoria": 1.0,
+     "castig": -0.07097271736160671,
+     "pastrat_din_a34b": 0.7710464709016405
+    },
+    "at0.3": {
+     "bpb": 1.878366744945838,
+     "lambda_mediu": 0.32120911793855306,
+     "parte_cu_memoria": 0.8030227948463825,
+     "castig": -0.08189869301235464,
+     "pastrat_din_a34b": 0.8897460963329716
+    },
+    "at0.5": {
+     "bpb": 1.8649744763773553,
+     "lambda_mediu": 0.3617102329038653,
+     "parte_cu_memoria": 0.904275582259663,
+     "castig": -0.0884445176279881,
+     "pastrat_din_a34b": 0.9608598306896551
+    }
+   }
+  }
+ }
+}

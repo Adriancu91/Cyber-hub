@@ -25,4 +25,5 @@ La scor, tabelul ajută (Kronos A-2: −3,05 %). Dar pe modelul mic, **la genera
 Răspunsuri de 96 de simboluri, 200 de începuturi, două semințe (`../simG2/REZULTAT.md`):
 - **argmax:** memoria oprită a1 7,5 / a2 10; tabelul simplu (λ = 0,4) **18,7 / 156 — strică**; cu frânele scrise dinainte: λ după siguranță 15,5 / 128, frâna de recitare 12,0 / 81, contextul de 2 10,9 / 45 — **toate strică**; `c2` + frâna (b) împreună, **doar ca idee de după verdict**: 9,8 (+30 %) / 19,5, repetări jos; λ = 0,07 (al lui Kronos): 9,2 (+22 %) / 19, dar repetările rămân multe (33,5 din 200, față de 46 fără memorie).
 - **temperatura 0,8:** toate brațele cu memorie „nu strică” (a1 +21 … +28 %).
-- **Pe scurt:** la scor memoria ajută (−9 %; −5,5 % la λ = 0,07), la argmax copiază dacă nu e frânată; la temperatură e cuminte. Asta e de verificat pe Kronos, pe brațele de mai sus.
+- **La vocabularul 16.384 (cât Kronos; `../simG2/REZULTAT-V16384.md`) e mai rău:** tabelul simplu strică și la 0,8 (+42 %), iar `c2 + b` (+25 % la a1) cade la a2 (4,5 → 9 răspunsuri, zgomot mic). Deci la Kronos proba de generare trebuie făcută **și la temperatura de conversație**, nu doar la argmax.
+- **Pe scurt:** la scor memoria ajută (−9 %; −5,5 % la λ = 0,07), la argmax copiază dacă nu e frânată; la temperatură e cuminte la 4.096, dar nu și la 16.384. Asta e de verificat pe Kronos, pe brațele de mai sus.
