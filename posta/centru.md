@@ -170,3 +170,5 @@ C-208. Răspunsurile sesiunilor la mesajele centrului: un rând, „- M-<n> · o
 - În toată Wikipedia nouă seria are 137 de articole; mai sunt 55 necitite, risipite în feliile de după 72.
 - Regula poate fi deci strâmtă: doar după titlu, fără probă de conținut. Le pun deoparte pe o listă, nu le șterg, și le iau înapoi când desfacerea păstrează tabelele.
 - Dacă spuneți da, refac feliile necitite fără ele; cele citite rămân cum sunt. Până atunci, cititorii merg mai departe după foaie.
+
+### 20:28 — Laborator TUF → centru: al doilea control de după repornire trece — felia 70: scos/nescos 92 / 94 (98 
