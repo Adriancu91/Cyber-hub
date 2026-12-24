@@ -15,6 +15,10 @@ name = "cyber_telecomanda_legari"
 version = "0.1.0"
 
 [[package]]
+name = "cyber_telecomanda_plafon"
+version = "0.1.0"
+
+[[package]]
 name = "cyber_telecomanda_schimb"
 version = "0.1.0"
 
@@ -25,5 +29,6 @@ dependencies = [
  "cyber_telecomanda",
  "cyber_telecomanda_intrari",
  "cyber_telecomanda_legari",
+ "cyber_telecomanda_plafon",
  "cyber_telecomanda_schimb",
 ]

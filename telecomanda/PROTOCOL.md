@@ -3,24 +3,24 @@
 **Scris de:** sesiunea `telecomanda`, 24 dec 2026. Numerele de aici sunt fixe: o schimbare = versiunea 2.
 **Pe ce stă:** pe plicul „CYBER-ECRAN 1” care există deja în OS, în releu și în pagina de telefon (`TEREN.md` §1): aceleași salut, criptare și lungimi. Versiunea 1 adaugă **un cadru nou (`CEC3`)**, **mouse și taste adevărate** și **frâna pentru legături lente**.
 Confirmat de centru pe 24 dec, 03:01 (`COADA.md`).
-**Ce e probat, în SIMULARE:** cadrul `CEC3` (§3) cu `codec/`; de la T0-d și salutul (§2), frâna (§5), semnul de viață, `MOD` și rândurile `m`, `k`, `t` cu pagina și OS-ul de probă (`simulator/`); de la T1 și reluarea (§6); de la T2 tot §4, cu `intrari/`; de la T4 §10, cu `schimb/`; de la T5 §11, cu `legari/`. Rândurile marcate **[T0-d]**, **[T1]**, **[T2]**, **[T3]**, **[T4]**, **[T5]** sunt lămuriri adăugate atunci; niciun număr nu s-a schimbat.
+**Ce e probat, în SIMULARE:** cadrul `CEC3` (§3) cu `codec/`; de la T0-d și salutul (§2), frâna (§5), semnul de viață, `MOD` și rândurile `m`, `k`, `t` cu pagina și OS-ul de probă (`simulator/`); de la T1 și reluarea (§6); de la T2 tot §4, cu `intrari/`; de la T4 §10, cu `schimb/`; de la T5 §11, cu `legari/`; de la T6 §12, cu `plafon/`. Rândurile marcate **[T0-d]**, **[T1]**, **[T2]**, **[T3]**, **[T4]**, **[T5]**, **[T6]** sunt lămuriri adăugate atunci; niciun număr nu s-a schimbat.
 
 ## 1. Plicul (neschimbat)
-- OS → pagină: **mesaje** = 4 octeți lungime (little-endian) + corp. Primii 4 octeți ai corpului spun felul: `TXT `, `CEC2`, `HSH `, `CLP `, `FIS `, `FIB ` (de azi) și cele noi: `SAL `, `CEC3`, `MOD `, `VIU `, `CUR `, iar pentru §10 `COP `, `INC `, `BUC `, `SUM `, `PRI `, `GTA `, `NUA `, `LIS `, iar pentru §11 `LEG `.
+- OS → pagină: **mesaje** = 4 octeți lungime (little-endian) + corp. Primii 4 octeți ai corpului spun felul: `TXT `, `CEC2`, `HSH `, `CLP `, `FIS `, `FIB ` (de azi) și cele noi: `SAL `, `CEC3`, `MOD `, `VIU `, `CUR `, iar pentru §10 `COP `, `INC `, `BUC `, `SUM `, `PRI `, `GTA `, `NUA `, `LIS `, pentru §11 `LEG `, iar pentru §12 `PLC `.
 - Pagină → OS: **rânduri** de text UTF-8 terminate cu `\n`, cel mult 512 octeți (în afară de `bucata`, ca azi, și de rândul `b` din §10: cel mult 4096).
 - Toate numerele din cadre sunt little-endian. Culorile se scriu `R G B`, câte un octet.
 
 ## 2. Salutul cu versiune
 1. Sesiunea se deschide ca azi; OS-ul trimite primul `TXT `.
 2. Pagina trimite `salut 1 cec3` sau, când vrea doar să privească, `salut 1 cec3 doar-vedere`.
-3. OS-ul răspunde `SAL 1 cec3 <ce știe, despărțit prin virgule>`, din: `mouse`, `rotita`, `taste`, `text`, `copiere`, `fisiere`, `cursor`, `legari`. Primul cadru de după `SAL ` e un `CEC3` întreg.
+3. OS-ul răspunde `SAL 1 cec3 <ce știe, despărțit prin virgule>`, din: `mouse`, `rotita`, `taste`, `text`, `copiere`, `fisiere`, `cursor`, `legari`, `placa`. Primul cadru de după `SAL ` e un `CEC3` întreg.
 4. Fără `SAL ` în 3 s, OS-ul e unul vechi: pagina rămâne pe `CEC2` și pe rândurile de azi (`atingere`, `text`, `tasta`).
 5. O pagină veche nu trimite `salut`: OS-ul rămâne cu ea pe `CEC2`.
 6. **[T0-d]** OS-ul așteaptă salutul cel mult 1 s după `TXT OK`, înainte de primul `CEC2` (altfel ar trimite degeaba un ecran întreg în formatul vechi). Un salut venit mai târziu e bun și el: OS-ul trece atunci pe `CEC3`, cu un cadru întreg.
 7. **[T0-d]** Corpul e text: `SAL 1 cec3 mouse,text,taste`. Ce nu e în listă pagina trimite cu rândurile de azi (`atingere`, `text`, `tasta`), deci la T1 OS-ul poate răspunde doar `SAL 1 cec3`.
 
 Cu `doar-vedere`, OS-ul nu dă controlul în acea sesiune, orice ar cere pagina.
-**[T5]** Nici pagina nu mai trimite atunci altceva decât `salut`, `nume`, `legari`, `primit`, `ritm`, `viu`, `cadru-intreg`, `verifica`, `stare`, `gata`, oricare ar fi OS-ul. Ca să iasă din acest mod, închide sesiunea (`gata`) și se leagă din nou, fără `doar-vedere`.
+**[T5]** Nici pagina nu mai trimite atunci altceva decât `salut`, `nume`, `legari`, `primit`, `ritm`, `viu`, `cadru-intreg`, `poza` (**[T6]**), `verifica`, `stare`, `gata`, oricare ar fi OS-ul. Ca să iasă din acest mod, închide sesiunea (`gata`) și se leagă din nou, fără `doar-vedere`.
 
 ## 3. Cadrul `CEC3`
 Un cadru duce ecranul paginii de la cadrul dinainte la cel de acum. Ordinea: capul, mutările, plăcile.
@@ -130,7 +130,7 @@ Pagina trimite cel mult 60 de mișcări pe secundă; schimbările de butoane ple
   - **[T0-d]** `primit N` confirmă toate cadrele până la N. Un cadru pe care pagina nu l-a putut folosi e confirmat și el, după `cadru-intreg`, ca OS-ul să nu rămână pe loc.
   - **[T0-d]** O pagină ascunsă (alt tab, telefon blocat) nu desenează, deci nu confirmă: OS-ul se oprește singur după 2 cadre.
 - `ritm <cadre pe secundă> <octeți pe cadru>` — cât cere pagina. Implicit `ritm 15 65536`; `0` la octeți = fără limită. Un cadru trece peste limită cu cel mult o placă (12 295 de octeți).
-- Plafonul OS-ului cât lucrează placa e mereu mai tare decât cererea paginii.
+- Plafonul OS-ului cât lucrează placa e mereu mai tare decât cererea paginii (**[T6]** regula întreagă: §12).
 - `cadru-intreg` — pagina și-a pierdut copia. `verifica` și răspunsul `HSH ` rămân ca azi. **[T0-d]** Cu `CEC3`, `HSH ` duce numărul ultimului cadru trimis și suma ecranului pe care pagina trebuie să-l aibă după el, și când bugetul l-a tăiat (`Encoder::sent`).
 
 ## 6. Semnul de viață și reluarea
@@ -231,3 +231,29 @@ s 3000 30 0 acum calculator
 x 2000 2009 3
 s 1000 300 120 om telefon
 ```
+
+## 12. Cât lucrează placa [T6]
+Partea OS-ului e gata scrisă: `plafon/` (Rust, `no_std + alloc`). Regula merge și cu o pagină veche; mesajele doar dacă OS-ul a spus la salut `placa`.
+
+### 12.1 Regula
+- Placa liberă: niciun plafon de aici.
+- Placa lucrează: cel mult **10 cadre / s**, iar cadrele iau cel mult **o jumătate de nucleu** (după un cadru de 80 ms, următorul începe la 160 ms de la începutul lui).
+- **OS-ul măsoară singur** cât costă cadrele antrenarea. Un pas e de unul din trei feluri: a prins un cadru; a venit la mai puțin de 200 ms după unul; liniștit. Costul = cât sunt mai lungi primele două feluri (mediane) față de pașii liniștiți, fiecare după cât de des vine.
+- Judecata: după 50 de pași cu cadre (sau 400 de pași, cu cel puțin 10), față de ultimii 25 liniștiți. Dacă nu sunt destui, **o pauză** până se strâng 25 (~2–7 s). Peste **0,8 %** de două ori la rând, a doua oară față de alți pași liniștiți: o treaptă mai jos, **10 → 5 → 2 → oprit**. (`PLAN.md` cere cel mult 1 %; 0,2 sunt rezerva.)
+- **Oprit:** niciun cadru de la sine. La `poza` și la o legare nouă pleacă un singur ecran întreg, cel mult unul la 10 s.
+- După 30 de minute, o încercare cu o treaptă mai sus. În zadar = data viitoare așteaptă dublu, cel mult 8 ore.
+- Placa liberă mai mult de 10 minute: lucrul următor pornește de la prima treaptă. O pauză mai scurtă păstrează treapta.
+- Fără pași de măsurat (alt lucru pe placă decât o antrenare): rămâne plafonul de 10.
+
+### 12.2 Mesajul și rândul
+`PLC <ce> <cadre pe secundă>`, după `SAL ` și la fiecare schimbare:
+| Mesajul | Ce |
+|---|---|
+| `PLC liber 0` | placa nu lucrează |
+| `PLC lucreaza 10` | cel mult atâtea cadre pe secundă (10, 5 sau 2) |
+| `PLC masoara 0` | pauza scurtă |
+| `PLC oprit 0` | ecranul e oprit |
+
+`poza` — pagina cere un ecran întreg acum. OS-ul trimite un cadru întreg (`cadru-intreg` e cuprins). Cerut prea devreme, vine când îi vine rândul. Merge și în `doar-vedere`.
+
+Pagina nu arată niciodată imaginea oprită ca și cum ar fi vie: o stinge, sau scrie lângă ea ora pozei. Când se iese din `oprit`, cere `cadru-intreg`.

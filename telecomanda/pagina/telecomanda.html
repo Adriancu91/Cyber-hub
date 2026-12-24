@@ -41,13 +41,18 @@
   :focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
   /* With control the header says where the keys go; a frame would cover the edge of the OS's screen. */
   body.control #panza:focus-visible { outline: none; }
-  #ecran { flex: 1; min-height: 0; display: flex; flex-direction: column; }
+  #ecran { flex: 1; min-height: 0; display: flex; flex-direction: column; position: relative; }
   /* The place of the picture. `margin: auto` keeps it in the middle, and lets it be scrolled when it is larger. */
   #loc { flex: 1; min-height: 0; overflow: auto; display: flex; background: #000; }
   /* The fingers are read by the page (step T3): the browser must not scroll, enlarge or select by itself here. */
   #loc, #panza { touch-action: none; user-select: none; -webkit-user-select: none; -webkit-touch-callout: none; }
   #panza { display: block; margin: auto; flex: none; }
-  #panza.vechi { opacity: .45; }
+  #panza.vechi, #panza.oprit { opacity: .45; }
+  /* While the GPU works and the picture stands (step T6): over the picture, so that nothing moves under the finger. */
+  #placa { position: absolute; top: 8px; left: 50%; transform: translateX(-50%); z-index: 1; width: max-content; max-width: calc(100% - 16px);
+    display: flex; gap: 4px 10px; align-items: center; justify-content: center; flex-wrap: wrap; padding: 6px 12px; border-radius: 8px;
+    border: 1px solid var(--linie); background: var(--panou); font-size: 14px; pointer-events: none; }
+  #placa button { pointer-events: auto; }
   #bara { display: flex; flex-wrap: wrap; gap: 6px; padding: 6px 8px; align-items: center; background: var(--panou); }
   #ultim { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-size: 13px; color: var(--slab); }
   #b-gata { margin-left: auto; }
@@ -106,6 +111,7 @@
     body.deget.legat #cifre, .deget.legat #ultim { display: none; }
     body.deget.legat #stare { flex-basis: 100%; font-size: 13px; }
     .deget.legat #loc { grid-area: 1 / 1 / -1 / 2; }
+    .deget.legat:not(.plin) #placa { grid-area: 1 / 1 / -1 / 2; position: relative; left: 0; transform: none; align-self: start; justify-self: center; }
     .deget.legat #comenzi { grid-area: 1 / 1 / -1 / 2; align-self: end; max-height: 100%; background: var(--fond); z-index: 1; }
     .deget.legat #rapide { grid-area: 2 / 2; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 4px; align-content: start;
       overflow: hidden auto; padding: 4px 6px; }
@@ -148,6 +154,7 @@
 </section>
 <section id="ecran" hidden>
   <div id="loc"><canvas id="panza" width="640" height="400" tabindex="0" aria-label="ecranul OS-ului"></canvas></div>
+  <div id="placa" role="status" hidden><span id="placa-text"></span><button id="b-poza">O poză acum</button></div>
   <div id="comenzi" hidden>
     <p class="privit">Doar privești: nimic din ce faci aici nu ajunge în OS. Pe telefon, ecranul se mărește cu două degete.</p>
     <p id="ajutor" class="cu-control">O atingere = clic. Ținut apăsat = clic dreapta; ținut și mișcat = tras. Două degete împreună = rotița;
@@ -948,11 +955,11 @@ const Ecran = (() => {
   Schimb.FISIER = 64 * 1024 * 1024;
 
   // What a page that only looks may say: nothing of it changes anything in the OS (`doarVedere`, whatever the OS answers).
-  const DE_PRIVIT = /^(salut|nume|legari|primit|ritm|viu|cadru-intreg|verifica|stare|gata)( |$)/;
+  const DE_PRIVIT = /^(salut|nume|legari|primit|ritm|viu|cadru-intreg|poza|verifica|stare|gata)( |$)/;
 
   // One session over a byte transport. `trimite(bytes)` sends raw bytes; the owner calls `primit(bytes)` with what
   // arrives and gets the events: text(t), salut(ce stie, ms), mod(m), cadru(info), verificat(ok, number), copiere(t),
-  // copiat(), viu(n), legari(text), eroare(why), gata(why, definitiv).
+  // copiat(), viu(n), legari(text), placa(word, frames), eroare(why), gata(why, definitiv).
   class Sesiune {
     constructor(cheie, doarVedere, trimite, ev) {
       this.cheie = C.utf8(cheie.trim());
@@ -1085,6 +1092,9 @@ const Ecran = (() => {
         this.ev.mod(text(b.subarray(4)).trim());
       } else if (tip === "LEG ") {
         this.ev.legari(text(b.subarray(4)));
+      } else if (tip === "PLC ") {
+        const [ce, cadre] = text(b.subarray(4)).trim().split(" ");
+        this.ev.placa(ce, Number(cadre) || 0);
       } else if (tip === "VIU ") {
         this.ev.viu(Number(text(b.subarray(4))));
       } else if (tip === "CEC3") {
@@ -1160,7 +1170,7 @@ if (typeof document !== "undefined") (() => {
   let control = false;       // the OS does what the mouse and the keys here say
   // Numbers for the header and for the test (`window.cifre`): never the key, never what is on the screen.
   const cifre = window.cifre = { cadre: [], octeti: [], cost: [], clic: [], taste: [], miscari: [], verificat: [], nou: null, legari: 0, cazut: [], reluat: [],
-    schimb: [], copiat: [], buget: 65536, fereastra: 0, dus: [], lista: "" };
+    schimb: [], copiat: [], buget: 65536, fereastra: 0, dus: [], lista: "", placa: [], poze: [] };
   const tine = (lista, v) => { lista.push(v); if (lista.length > 4000) lista.shift(); };
 
   function stare(text, fel) {
@@ -1185,6 +1195,56 @@ if (typeof document !== "undefined") (() => {
     const cod = String(1000 + (crypto.getRandomValues(new Uint16Array(1))[0] % 9000));
     const raspuns = window.prompt(`${ce}\nScrie ${cod} ca să confirmi:`);
     return raspuns !== null && raspuns.trim() === cod;
+  }
+
+  // ----- While the GPU works (step T6) -----
+  // The OS makes fewer frames then, and none at all when they cost the training too much; the page says which, and does not
+  // show a picture that stands as if it were alive.
+  const placa = { ce: "", cadre: 0, noua: false, cand: "", ceas: 0 };
+
+  function aratPlaca(ce, cadre) {
+    const inainte = placa.ce;
+    Object.assign(placa, { ce, cadre, noua: false, cand: "" });
+    clearTimeout(placa.ceas);
+    $("b-poza").disabled = false;
+    $("panza").classList.toggle("oprit", ce === "oprit");
+    if (ce) tine(cifre.placa, [performance.now(), ce, cadre]);
+    if (ce !== inainte) {
+      if (ce === "lucreaza" && inainte !== "masoara") mesaj(`placa video lucrează: cel mult ${cadre} cadre pe secundă, ca antrenarea să nu încetinească`);
+      if (ce === "oprit") mesaj("ecranul încetinea antrenarea: e oprit cât lucrează placa video; OS-ul mai încearcă din când în când");
+      if (ce === "liber" && inainte) mesaj("placa video a terminat: ecranul merge din nou întreg");
+      // What changed meanwhile comes by itself; what did not would stay dimmed or half.
+      if (inainte === "oprit" && ce) ses.rand("cadru-intreg");
+    }
+    textPlaca();
+  }
+
+  function textPlaca() {
+    $("placa").hidden = placa.ce !== "oprit" && placa.ce !== "masoara";
+    $("b-poza").hidden = placa.ce !== "oprit";
+    $("placa-text").textContent = placa.ce === "masoara" ? "măsor antrenarea o clipă" :
+      placa.cand ? `poză de la ${placa.cand}; ecran oprit` : "ecran oprit: placa video lucrează";
+  }
+
+  function cerePoza() {
+    if (placa.ce !== "oprit") return;
+    ses.rand("poza");
+    $("b-poza").disabled = true;
+    peEcran();
+    // The OS gives one in ten seconds; one asked for earlier comes when its time does.
+    clearTimeout(placa.ceas);
+    placa.ceas = setTimeout(() => { $("b-poza").disabled = false; }, 15000);
+  }
+
+  // A picture that came while the frames are stopped: how old it is stands next to it.
+  function pozaDesenata() {
+    placa.noua = false;
+    $("panza").classList.remove("oprit");
+    placa.cand = new Date().toLocaleTimeString("ro-RO", { hour: "2-digit", minute: "2-digit", second: "2-digit" });
+    tine(cifre.poze, performance.now());
+    clearTimeout(placa.ceas);
+    $("b-poza").disabled = false;
+    textPlaca();
   }
 
   function deseneaza() {
@@ -1212,6 +1272,7 @@ if (typeof document !== "undefined") (() => {
     tine(cifre.cost, munca + acum - t);
     munca = 0;
     tine(cifre.cadre, acum);
+    if (placa.noua && info && !info.more) pozaDesenata();
     if (info && ses.nou) {
       ses.rand("primit " + info.number);
       while (asteapta.length && asteapta[0][0] <= info.input) {
@@ -1356,7 +1417,8 @@ if (typeof document !== "undefined") (() => {
     const octeti = cifre.octeti.filter((o) => o[0] > acum - 1000).reduce((s, o) => s + o[1], 0);
     const clic = cifre.clic.length ? ` · clic ${Math.round(cifre.clic[cifre.clic.length - 1])} ms` : "";
     // Nothing comes while nothing changes there: that is not a link that stands.
-    $("cifre").textContent = (cadre || !desenatCandva() ? `${cadre} cadre/s · ${Math.round(octeti / 1024)} KB/s` : "ecran nemișcat") + clic;
+    $("cifre").textContent = (cadre || !desenatCandva() ? `${cadre} cadre/s · ${Math.round(octeti / 1024)} KB/s` : placa.ce === "oprit" ? "ecran oprit" : placa.ce === "masoara" ? "măsor antrenarea" : "ecran nemișcat") +
+      (placa.ce === "lucreaza" ? ` · placa lucrează, cel mult ${placa.cadre}` : "") + clic;
     // An OS from before sends nothing while its screen rests: silence says nothing there.
     if (!ses.nou) return;
     const liniste = acum - ultimul;
@@ -1422,6 +1484,7 @@ if (typeof document !== "undefined") (() => {
     }
     deCand = 0;
     $("panza").classList.add("vechi");
+    aratPlaca("", 0);
     $("cifre").textContent = "";
     legatura("", "");
     $("r-parola").hidden = true;
@@ -1468,6 +1531,7 @@ if (typeof document !== "undefined") (() => {
     document.body.classList.toggle("privesc", doar);
     $("b-legari").hidden = true;
     aratLegari(false);
+    aratPlaca("", 0);
     const s = ses = new Ecran.Sesiune($("cheie").value, doar, (b) => w.readyState === 1 && w.send(b), {
       text: (t) => {
         // An OS from before does not know the greeting: the page says so by itself, in 3 s.
@@ -1523,6 +1587,7 @@ if (typeof document !== "undefined") (() => {
       },
       cadru: (i, octeti) => {
         info = i;
+        placa.noua = placa.ce === "oprit";
         tine(cifre.octeti, [performance.now(), octeti]);
         if (i.more || octeti > linie.buget / 2) linie.grele++;
         if (!desenat) {
@@ -1537,6 +1602,7 @@ if (typeof document !== "undefined") (() => {
       copiere: (t) => mesaj("memoria de copiere a OS-ului: " + t),
       viu: raspunsViu,
       legari: listaLegari,
+      placa: aratPlaca,
       eroare: (e) => mesaj("eroare: " + e),
       gata: (why, definitiv) => {
         try { w.close(); } catch (e) { /* already closed */ }
@@ -2564,6 +2630,7 @@ if (typeof document !== "undefined") (() => {
       $("parola").blur();
     };
     $("b-vedere").onclick = () => trimite("vedere");
+    $("b-poza").onclick = cerePoza;
     $("b-verifica").onclick = () => trimite("verifica");
     $("b-gata").onclick = inchide;
     $("b-reia").onclick = reia;

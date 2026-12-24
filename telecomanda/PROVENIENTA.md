@@ -24,5 +24,6 @@ Tot codul din `telecomanda/` e scris de la zero de sesiunea `telecomanda`. Făr�
 | Pictograma și descrierea aplicației (T5) | W3C „Web Application Manifest” (și `maskable`), HTML (`link rel=icon`); desenul e făcut aici de `pagina/pictograma.py`; PNG: ISO/IEC 15948, DEFLATE din Python |
 | Ecranul care nu se stinge cât privești (T5) | W3C „Screen Wake Lock API” |
 | Lista legărilor (`legari/`, T5) | după `PROTOCOL.md` §11, gândită aici; semnele ascunse: Unicode, proprietatea Default_Ignorable_Code_Point |
+| Plafonul cât lucrează placa (`plafon/`, T6) | după `PROTOCOL.md` §12, gândit aici; pragul și blocurile de câte 50 de pași pornesc de la regula C-198 2.4 (Cyber-GPU, în hub); mediana pe feluri de pași: statistică de manual |
 | Proba cu telefonul imitat | protocolul de depanare al navigatorului (degete, compunere), doar pentru probă |
 | Proba cu taste adevărate | extensia XTEST a ecranului X11 (biblioteca din sistem, doar pentru probă) |

@@ -13,3 +13,4 @@ cyber_telecomanda = { path = "../codec" }
 cyber_telecomanda_intrari = { path = "../intrari" }
 cyber_telecomanda_schimb = { path = "../schimb" }
 cyber_telecomanda_legari = { path = "../legari" }
+cyber_telecomanda_plafon = { path = "../plafon" }

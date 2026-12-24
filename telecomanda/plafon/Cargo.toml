@@ -1,0 +1,10 @@
+[package]
+name = "cyber_telecomanda_plafon"
+version = "0.1.0"
+edition = "2024"
+description = "How many frames the remote control may make while the GPU works (PROTOCOL.md section 12), the OS's side. no_std + alloc, no dependencies."
+
+[dependencies]
+
+[profile.test]
+opt-level = 2

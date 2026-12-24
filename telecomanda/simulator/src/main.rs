@@ -10,12 +10,14 @@
 //!               [--jurnal FILE]    the list of the sessions is kept there from one start to the next
 //!               [--semn]           the sign on the screen while a page is connected (blue: it looks, red: it has control)
 //!               [--opreste S]      once: stopped from the computer after S seconds
+//!               [--placa FILE]     the GPU at work, as the file says it: see `antrenare.rs`
 //!               [--tremur N]       every row of the page late by 0 to N ms more, at random, still in order
 //!               [--pica S] [--ingheata S] [--pierde N]   once: the link cut after S seconds; nothing sent any more after S
 //!                                  seconds, the link still open; frame N lost on the way
 //!               [--vechi]          as today's OS: `CEC2`, no greeting with a version
 //!               [--raport FILE]    one line of JSON for each session (numbers and the rows received, never the key)
 
+mod antrenare;
 mod cec2;
 mod cripto;
 mod dosar;
@@ -24,6 +26,7 @@ mod scena;
 use cyber_telecomanda::Encoder;
 use cyber_telecomanda_intrari::{CTRL, Event, Input};
 use cyber_telecomanda_legari::{End, Log};
+use cyber_telecomanda_plafon::Guard;
 use cyber_telecomanda_schimb::Exchange;
 use std::collections::VecDeque;
 use std::io::{BufRead, BufReader, Read, Write};
@@ -52,6 +55,7 @@ struct Args {
     journal: Option<String>,
     sign: bool,
     stop: Option<f64>,
+    board: Option<String>,
     cut: Option<f64>,
     freeze: Option<f64>,
     lose: Option<u32>,
@@ -71,7 +75,7 @@ fn args() -> Res<Args> {
         kib: get("--kib").map_or(Ok(0.0), |v| v.parse())?,
         fast_after: get("--repede").map(|v| v.parse()).transpose()?,
         cap: get("--plafon").map_or(Ok(30), |v| v.parse())?,
-        knows: get("--stie").unwrap_or("mouse,rotita,text,taste,copiere,fisiere,legari".into()),
+        knows: get("--stie").unwrap_or("mouse,rotita,text,taste,copiere,fisiere,legari,placa".into()),
         folder: get("--dosar").unwrap_or(".".into()).into(),
         copy: get("--copie"),
         delay: Duration::from_millis(get("--ms").map_or(Ok(0), |v| v.parse())?),
@@ -84,6 +88,7 @@ fn args() -> Res<Args> {
         journal: get("--jurnal"),
         sign: all.iter().any(|a| a == "--semn"),
         stop: get("--opreste").map(|v| v.parse()).transpose()?,
+        board: get("--placa"),
     })
 }
 
@@ -226,7 +231,13 @@ impl Journal {
     }
 }
 
-fn session(a: &Args, first: bool, journal: &mut Journal, end: &mut End, mut r: BufReader<TcpStream>) -> Res<Numbers> {
+/// The GPU's work, and what it lets the remote control do; both live longer than a session.
+struct Board {
+    guard: Guard,
+    training: Option<antrenare::Training>,
+}
+
+fn session(a: &Args, first: bool, journal: &mut Journal, board: &mut Board, end: &mut End, mut r: BufReader<TcpStream>) -> Res<Numbers> {
     let mut s = r.get_ref().try_clone()?;
     let raw = s.try_clone()?;
     s.set_read_timeout(Some(Duration::from_secs(15)))?;
@@ -290,6 +301,11 @@ fn session(a: &Args, first: bool, journal: &mut Journal, end: &mut End, mut r: B
     // Where the user has just clicked or written: there the next frames begin.
     let mut look: Option<(Instant, usize, usize)> = None;
     let (mut period, mut budget) = (Duration::from_secs_f64(1.0 / f64::from(a.cap.min(15))), 65536);
+    let mut said = None;
+    if let Some(t) = &board.training {
+        t.tell(&mut board.guard);
+        board.guard.ask();
+    }
     let mut next = start;
     let mut heard = start;
     let past = |limit: Option<f64>| first && limit.is_some_and(|s| start.elapsed().as_secs_f64() > s);
@@ -316,6 +332,7 @@ fn session(a: &Args, first: bool, journal: &mut Journal, end: &mut End, mut r: B
                     out.message(format!("SAL 1 cec3 {}", a.knows).as_bytes());
                     out.message(b"MOD vedere");
                     enc.reset();
+                    said = None;
                 }
                 "primit" if new => acked = num() as u32,
                 "ritm" if new => {
@@ -325,6 +342,11 @@ fn session(a: &Args, first: bool, journal: &mut Journal, end: &mut End, mut r: B
                 "cadru-intreg" => {
                     enc.reset();
                     old.clear();
+                }
+                // A picture now, although the frames are stopped while the GPU works.
+                "poza" if new && a.knows.contains("placa") => {
+                    enc.reset();
+                    board.guard.ask();
                 }
                 "nume" if new => {
                     let line = journal.log.name(rest);
@@ -434,6 +456,15 @@ fn session(a: &Args, first: bool, journal: &mut Journal, end: &mut End, mut r: B
             println!("os-de-proba: 30 s fara niciun rand, inchid sesiunea");
             break;
         }
+        if let Some(t) = &board.training {
+            t.tell(&mut board.guard);
+            let state = board.guard.state();
+            if said != Some(state) && new && a.knows.contains("placa") {
+                said = Some(state);
+                out.message(&state.message());
+                println!("os-de-proba: placa: {state:?} {:?}", board.guard.verdict());
+            }
+        }
         // An OS that knows the new greeting waits one second for it before it falls back to `CEC2`.
         if now < next || !new && !a.old && start.elapsed() < Duration::from_secs(1) {
             continue;
@@ -441,6 +472,10 @@ fn session(a: &Args, first: bool, journal: &mut Journal, end: &mut End, mut r: B
         out.frozen = past(a.freeze);
         // The brake: two frames not yet confirmed, or (today's OS) what the network holds.
         if new && sent.wrapping_sub(acked) >= 2 || !new && out.waiting.load(Relaxed) > 65536 {
+            next = now + Duration::from_millis(1);
+            continue;
+        }
+        if !board.guard.start(antrenare::now()) {
             next = now + Duration::from_millis(1);
             continue;
         }
@@ -456,11 +491,13 @@ fn session(a: &Args, first: bool, journal: &mut Journal, end: &mut End, mut r: B
         }
         let t = Instant::now();
         let mut buf = Vec::new();
+        let mut more = false;
         if new {
             if let Some((_, x, y)) = look.filter(|l| l.0.elapsed() < Duration::from_millis(300)) {
                 enc.look_at(x, y);
             }
-            enc.frame(&scene.picture, w, moved.as_slice(), hands.last(), budget, &mut buf).map_err(|e| format!("{e:?}"))?;
+            let made = enc.frame(&scene.picture, w, moved.as_slice(), hands.last(), budget, &mut buf).map_err(|e| format!("{e:?}"))?;
+            more = made.is_some_and(|s| s.more);
             sent = enc.number();
         } else if let Some(b) = cec2::frame(&old, &scene.picture, w, h, old_number + 1) {
             old_number += 1;
@@ -479,6 +516,10 @@ fn session(a: &Args, first: bool, journal: &mut Journal, end: &mut End, mut r: B
             } else {
                 out.message(&buf);
             }
+        }
+        board.guard.done(antrenare::now(), !buf.is_empty(), more);
+        if let (Some(t), false) = (&board.training, buf.is_empty()) {
+            t.frame();
         }
         next = now + period;
     }
@@ -506,6 +547,7 @@ fn main() -> Res<()> {
     let a = args()?;
     println!("os-de-proba: pornit, scena {}, {} x {}{}", a.scene, a.size.0, a.size.1, if a.old { ", ca OS-ul de azi" } else { "" });
     let mut journal = Journal::open(a.journal.clone());
+    let mut board = Board { guard: Guard::new(), training: a.board.clone().map(antrenare::Training::start) };
     for turn in 0.. {
         let r = match wait_for_page(a.port) {
             Ok(r) => r,
@@ -516,7 +558,7 @@ fn main() -> Res<()> {
             }
         };
         let mut end = End::Lost;
-        let done = session(&a, turn == 0, &mut journal, &mut end, r);
+        let done = session(&a, turn == 0, &mut journal, &mut board, &mut end, r);
         let line = journal.log.end(clock(), end);
         journal.add(line);
         match done {

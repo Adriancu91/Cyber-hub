@@ -5,7 +5,9 @@
 
 | Fișierul | Ce face |
 |---|---|
-| `src/main.rs` | sesiunea din partea OS-ului: salut, `CEC3` sau `CEC2` (`--vechi`), frâna, controlul cu parolă, rândurile de mouse / taste / text; o legătură lentă de probă (`--kib`, `--ms`); stricăciuni la cerere (`--pica`, `--ingheata`, `--pierde`, `--tremur`); de la T4 legătura lentă în ambele sensuri, `--repede`, `--plafon`, `--stie`, `--dosar`, `--copie`; de la T5 `--jurnal` (lista legărilor, cu `../legari`), `--semn`, `--opreste` |
+| `src/main.rs` | sesiunea din partea OS-ului: salut, `CEC3` sau `CEC2` (`--vechi`), frâna, controlul cu parolă, rândurile de mouse / taste / text; o legătură lentă de probă (`--kib`, `--ms`); stricăciuni la cerere (`--pica`, `--ingheata`, `--pierde`, `--tremur`); de la T4 legătura lentă în ambele sensuri, `--repede`, `--plafon`, `--stie`, `--dosar`, `--copie`; de la T5 `--jurnal` (lista legărilor, cu `../legari`), `--semn`, `--opreste`; de la T6 `--placa` (o „antrenare” pe procesor, cu `../plafon`) |
+| `src/antrenare.rs` | „antrenarea” de probă: un fir care face pași adevărați pe procesor și spune cât a ținut fiecare; un fișier îi spune când începe, cât e un pas și cât să-l strice, anume, fiecare cadru |
+| `src/bin/ab.rs` | cât costă codorul și criptarea o astfel de antrenare, pe calculatorul pe care rulează (blocuri A / B, ca la C-198 2.4) |
 | `src/dosar.rs` | dosarul și memoria de copiere ale OS-ului de probă, pentru `../schimb` |
 | `src/scena.rs` | ecranul mișcat de program; de la T2 și ce fac mouse-ul și tastele: fereastra se trage, textul se derulează, literele apar |
 | `src/cripto.rs` | criptarea din partea OS-ului, **doar pentru probă** (cea adevărată e în OS și nu se schimbă) |
@@ -16,6 +18,7 @@
 | `proba_t3.py` | proba T3: telefonul imitat (degete, tastatura telefonului, ecran culcat) |
 | `proba_t4.py` | proba T4: text copiat, fișiere, cadre după legătură |
 | `proba_t5.py` | proba T5: pagina pusă ca aplicație, „doar privesc”, lista legărilor, semnul |
+| `proba_t6.py` | proba T6: pagina cât lucrează placa |
 | `proba_t1.py` | proba T1, partea paginii: reluarea, potrivirea la ecran, clicul la pixel |
 
 **Cum se rulează** (cere `cargo`, `node`, Python cu `playwright` și Chromium):
@@ -27,6 +30,8 @@ python3 proba_t1.py                                              # ~2 minute
 python3 proba_t2.py fara-ecran                                   # ~1 minut
 python3 proba_t3.py                                              # ~3 minute; --doar <parte> pentru una singură
 python3 proba_t4.py                                              # ~4 minute; la fel
+python3 proba_t6.py                                              # ~6 minute
+./target/release/ab                                              # ~30 de secunde, cu calculatorul liber
 xvfb-run -a -s "-screen 0 1280x1024x24" python3 proba_t5.py     # ~2 minute; cere Xvfb și Chromium-ul întreg
 xvfb-run -a -s "-screen 0 1280x1024x24" python3 proba_t2.py navigator   # ~2 minute; cere și Xvfb, setxkbmap, libXtst
 ```
@@ -217,3 +222,44 @@ xvfb-run -a -s "-screen 0 1280x1024x24" python3 proba_t2.py navigator   # ~2 min
 
 **Neprobat aici:** un telefon adevărat; Safari și Firefox; dialogul navigatorului de la „Pune pictograma” (proba instalează prin protocolul de depanare); dispariția semnului e citită din jurnalul OS-ului de probă, nu de pe un ecran; ecranul care nu se stinge e probat doar cu un înlocuitor.
 **Știut:** aplicația întreagă cere o adresă `https`; de la una `http` simplă telefonul pune cel mult o scurtătură. Când releul nu răspunde, aplicația deschisă arată pagina de eroare a navigatorului: un ecran propriu ar cere un al doilea fișier.
+
+## T6, partea noastră (24 dec 2026) — SIMULARE în cloud
+**Nu e tot T6:** cât costă telecomanda antrenarea adevărată spune doar proba centrului, pe workstation (`../predare/T6-centru.md`). Aici nu e nicio placă. Predicțiile: `../predictii/T6.md`.
+**Ce e nou:** biblioteca `../plafon/`; în pagină: „placa lucrează, cel mult 10” în antet, mesajul de peste imagine când ecranul e oprit sau se măsoară, „O poză acum” cu ora pozei.
+
+| Nr. | Ce | Cifra | Verdict |
+|---|---|---|---|
+| G1 | 20 de nopți inventate, fără pagubă | 0 coborâri; pauzele cel mult 1,4 % din timp | DA |
+| G2 | pagubă de 3 %, 10 %, 50 % | prima coborâre după cel mult 160 de pași; antrenarea pierde cel mult 0,48 % | DA |
+| G3 | pagubă întreagă de 0,5 % / 2 % | coboară 0 din 10 / 10 din 10 | DA |
+| G4 | 402 salturi de viteză ale antrenării însăși | 0 coborâri greșite | DA |
+| G5 | zgomot mare, 20 de nopți | 1 noapte cu o coborâre greșită | DA, la limită |
+| G6 | 1 milion de chemări la întâmplare | nicio cădere, niciodată peste treaptă | DA |
+| G7 | în pagină: începe, lucrează, se termină | aflat în 0,03–0,07 s; 10,0 cadre / s cât lucrează, 15,0 înainte și după; clic, 2 rulări: mediana 54 și 69 ms, p95 100 și 652 ms (la a doua, clicuri căzute, cred, într-o pauză de măsurat) | DA |
+| G8 | în pagină, cu pagubă făcută anume | 10 → 5 → 2 → oprit în ~50 s; „O poză acum” în 0,16–0,20 s, copia identică; imaginea oprită e stinsă sau are ora ei; la sfârșit ecranul merge singur | DA |
+| G9 | blocuri A / B pe acest calculator | B / A = 994, 995, 997 ‰; fără limită de octeți, tot ecranul: 1 008 ‰ | DA pe hârtie, **dar nu dovedește nimic**: blocurile fără ecran diferă între ele cu până la 7 %, mult peste prag |
+| G10 | un OS fără `placa`; probele T0-d (`--scurt`), T1–T5, decodorul | trec toate; C11 rămâne NU (6,4 cadre / s), ca la T4. Întâi F5 a picat: vezi mai jos | DA, după o reparație |
+
+**Judecata, după regula scrisă înainte:** partea noastră din T6 e gata de predat.
+
+**Ce n-a ieșit din prima:**
+- Prima formă a regulii compara pașii cu cadru cu cei dintre două cadre. O pagubă care ține și între cadre ar fi scăpat. Acum un pas e „liniștit” abia la 200 ms după ultimul cadru, iar o probă în plus (3 % și între cadre) o păzește.
+- Tot atunci, pașii de dinainte să se lege cineva intrau în socoteală și micșorau paguba primului bloc. Reparat.
+- O probă număra greșit cadrele imediat după o coborâre de treaptă; greșeala era în probă.
+- F5 (proba de la T5) a găsit că pagina trimitea `poza` și unui OS care nu știe de ea, dacă butonul ascuns era apăsat de program. Reparat: `poza` pleacă doar cât ecranul e oprit. După acest rând s-au rulat din nou T5 și T6 întregi; T0-d – T4 și decodorul sunt de dinaintea lui.
+
+**Proba probei:** am stricat pagina în 4 feluri și OS-ul de probă într-unul (nu-l mai întreabă pe `plafon/`); toate au fost prinse.
+
+**Neprobat aici:** placa, antrenarea adevărată, zgomotul ei peste o noapte (al nostru e luat din 11 pași scriși într-un raport), un telefon adevărat.
+**Știut:** legat din nou cât ecranul e oprit, prima poză poate veni după până la 10 s; până atunci imaginea e neagră. O pauză de măsurat ține 25 de pași: ~2 s la pași de 70 ms, ~7 s la pași de 271 ms.
+
+## C11, încă o încercare (24 dec 2026) — SIMULARE: rămâne NU
+Predicția: `../predictii/C11.md`. **Codorul rămâne neschimbat.** Încercat pe o copie: o placă mai mare decât bugetul se taie în felii. Câte 3 rulări, 100 KiB / s, 80 ms pe sens, poze una după alta:
+| | cadre / s | urma clicului, mediana | octeți |
+|---|---|---|---|
+| codorul de azi | 6,3 – 6,5 | 397 – 402 ms | 78 – 81 KiB / s |
+| cu plăci tăiate | 6,3 – 6,7 | 376 – 404 ms | 77 – 81 KiB / s |
+
+K1 = NU (cerut 7), deci schimbarea nu intră. K3 și K4 = DA. K2: octeții aproape la fel. K5: probele codorului trec; decodorul din pagină nu s-a mai rulat pe copie, fiindcă K1 hotărâse deja.
+**De ce greșea socoteala mea:** nu placa ține numărul de cadre jos, ci drumul. OS-ul ține cel mult 2 cadre neconfirmate, iar un dus-întors are 160 ms; pagina alege singură cadre de 10–12 KB, nu de 8. Și cu o coadă de două ori mai scurtă (30 ms în loc de 60, câte 2 rulări, doar de curiozitate) ies 6,7–7,2 cu plăci tăiate și 6,5–6,7 fără.
+**Ce ar mai fi:** 3 cadre neconfirmate pe legături cu drum lung; e un număr fix al protocolului, deci hotărârea e a centrului. Părerea mea: nu merită; e vorba doar de poze schimbate fără oprire pe o legătură de 3 ori mai slabă decât cea măsurată pe TUF.
