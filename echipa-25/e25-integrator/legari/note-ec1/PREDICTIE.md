@@ -16,3 +16,15 @@ Niciun fișier al drumului DP / #513 la care lucrează acum sesiunea OS (`gpu_i1
 | P5 | Refolosirea cheilor / valorilor între simboluri dă aceleași răspunsuri ca pornirea de la gol la fiecare simbol | 90 % (două logituri aproape egale ar putea schimba un simbol) |
 
 **Ce cred că pică la prima încercare:** memoria (P4) și ceva mărunt în scenariu (limita de timp ori numele de fișiere pe FAT).
+
+## Ce a ieșit (24 dec 2026, 08:42; rândurile de sus neschimbate)
+| # | Rezultatul | Verdict |
+|---|---|---|
+| P1 | 0 erori; nucleul 44 / 116 / 108, programele 12, ca baza | DA |
+| P2 | 0 diferențe la N2–N5, la răspunsuri și la cele 20 | DA |
+| P3 | cel mult 2,5e-7 | DA |
+| P4 | fără tăiere programul cade la N5, cu o listă de 615.020 de rânduri | DA |
+| P5 | aceleași răspunsuri cu și fără refolosire, pe modelul mic (54 de răspunsuri) | DA, doar pe atât |
+
+**Unde am greșit:** credeam că pică prima rulare din scenariu; a trecut din prima. Fișiere: tot 4 + unul nou în plus (`ec1_date.rs`, despărțit
+ca să se poată testa pe gazdă) și `office/kgb-proba/Cargo.lock`, pe care îl schimbă singură construirea imaginii.
