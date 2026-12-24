@@ -1,26 +1,26 @@
 # Stare: Navigator (`navigator`)
 
-**Actualizat:** 2026-12-24 07:52 (ora României) · **de:** agentul Navigator, sesiunea 55
+**Actualizat:** 2026-12-24 09:50 (ora României) · **de:** agentul Navigator, sesiunea 56
 
-**test262: 100,0 %** (rotunjit; exact 48 954 / 48 974 = 99,96 %, neschimbat, măsurat întreg de două ori după schimbare) · language **99,9 %** · built-ins **100,0 %** · annexB **100,0 %** · 0 căderi ale motorului
-**Treapta:** N3b, lotul B6 (ce cer site-urile): partea 184 (pornirea paginii, pasul mare) și partea 185 (CSS: `columns`, `contain-intrinsic-size`); ambele ținte atinse
-**Pornirea paginii:** prima pagină **−26,5 % instrucțiuni** (1,545 → 1,136 miliarde; ținta era −15 %); pe ceas, cel mai bun din șase, **262 → 153 ms**. Paginile următoare: aceleași instrucțiuni (~20 ms). Amănunte în `navigator/pagina/PROGRES.md`.
+**test262: 100,0 %** (rotunjit; exact 48 954 / 48 974 = 99,96 %, neschimbat, măsurat întreg după schimbare) · language **99,9 %** · built-ins **100,0 %** · annexB **100,0 %** · 0 căderi ale motorului
+**Treapta:** N3b, lotul B6 (ce cer site-urile): părțile 186 (pornirea paginii), 187 (`<position>`), 188 (formele de bază), 189 (scurtătura `offset`); țintele 186–188 atinse; la 189 ținta n-am scris-o înainte (greșeala mea, notată în `PROGRES.md`)
+**Pornirea paginii:** prima pagină **−41 % instrucțiuni** (1,137 → 0,672 miliarde; ținta era −20 %); pe ceas ~150 → ~100 ms. Paginile următoare: la fel. Amănunte în `navigator/pagina/PROGRES.md`.
 
-PREDARE → cyber-universe: a cincizeci și doua: **`cyber_js` s-a schimbat** (funcțiile se traduc la primul apel: `src/compiler.rs`, `src/vm.rs`; doar viteză, ce vede o pagină e la fel) și **`cyber_pagina`** (`src/js/29-css.js`, `src/stil.rs`). Commit-ul din hub: cel al stării de azi (`navigator: stare 2026-12-24`, după `407f53ca7`). Construire, în fiecare dosar: `cargo build --release --lib --target x86_64-unknown-none` (merge la amândouă); teste proprii: `cargo test --release` (55 la `js`, 194 la `pagina`, toate verzi). test262: 48 954 / 48 974, cu `cargo run --release --example test262 -- <copia test262>`. **De la gazdă, nou:** `column-height` cunoscut (început `auto`), `columns` desfăcut în trei, `contain-intrinsic-size` desfăcut în două (`auto` lipit de valoarea care urmează), fără răspuns al gazdei pentru aceste scurtături. Rămân obligatorii cele de la predările dinainte: scurtăturile CSS Gaps desfăcute de gazdă și listele calculate (a 48-a), originile în pixeli la `getComputedStyle`, `mask-border-*`, `*-rule-inset-*` (a 47-a), forma scurtă a lui `translate` / `scale` / `rotate` și unghiurile întregi în `transform` (a 46-a), lățimea calculată a liniilor fără 0 (a 45-a), `Pagina::important` (a 44-a), `cookies::From::Nobody`, numele `site^pagina` la stocare (a 27-a), `appearance: base-select` (a 30-a), `set_view_transition` (a 40-a), poza veche la trecerea între pagini, `visible(u32::MAX)` (a 41-a), `oklab()` în stilul animat (a 42-a), `animation-duration: auto` și elementul ținut de trecerea lui `display` (a 43-a). De citit: „Sesiunea 55” din `navigator/pagina/README.md`. Nimic nou pentru placă.
+PREDARE → cyber-universe: a cincizeci și treia: **`cyber_js` s-a schimbat** (corpurile funcțiilor din preludiu se sar la citire și se citesc la primul apel: `src/lexer.rs`, `src/parser.rs`, `src/ast.rs`, `src/compiler.rs`, `src/lib.rs`; doar viteză, ce vede o pagină e la fel; scripturile site-urilor se citesc ca înainte) și **`cyber_pagina`** (`src/js/29-css.js`, `30-elemente.js`, `34-svg.js`, `89-animatii.js`, `src/bridge.rs`, `src/lib.rs`, testul nou `prelude_read_on_skips`). Commit-ul din hub: cel al stării de azi (`navigator: stare 2026-12-24`, după `d6b1d380f`). Construire, în fiecare dosar: `cargo build --release --lib --target x86_64-unknown-none` (merge la amândouă); teste proprii: `cargo test --release` (55 la `js`, 195 la `pagina`, toate verzi). test262: 48 954 / 48 974, cu `cargo run --release --example test262 -- <copia test262>`. **De la gazdă, nou:** scurtătura `offset` desfăcută în cele cinci proprietăți `offset-*`, fără răspuns al gazdei pentru ea; `half-border-box` cunoscut la `clip-path` și `shape-outside`. Rămân obligatorii cele de la predările dinainte (a 52-a: `column-height`, `columns`, `contain-intrinsic-size`; a 48-a și mai vechi: vezi `navigator/pagina/README.md`). De citit: „Sesiunea 56” din `navigator/pagina/README.md`. Nimic nou pentru placă.
 
 ## Acum
-- **Funcțiile se traduc la primul apel:** până acum motorul traducea în codul lui toate funcțiile unui script, chiar și pe cele nechemate niciodată; acum doar pe cele chemate (pe prima pagină, câteva sute din miile preludiului). Rezultatul e același: traducătorul ține minte numele din jurul fiecărei funcții. Setul de viteză al motorului: la fel.
-- **CSS:** `columns` cu înălțimea coloanelor după `/`, `column-span: auto`, `contain-intrinsic-*` după standardul nou. `css/css-multicol` 48 → 51 / 98, `css/css-sizing` 63 → 65 / 225, niciun fișier nou picat.
+- **Preludiul citit pe sărite:** motorul nu mai citește la pornire corpurile miilor de funcții ale preludiului (codul nostru); le sare, numărând acoladele, și le citește abia la primul apel. Un test nou cere ca preludiul citit așa să dea exact același rezultat ca citit întreg.
+- **CSS:** pozițiile (`background-position`, `offset-anchor` …) calculate în procente; formele `clip-path`, `shape-outside`, `offset-path` verificate și scrise ca în celelalte navigatoare; scurtătura `offset`. Cinci dosare de teste WPT: 296 → **362 / 571** fișiere, niciunul nou picat.
 
 ## Urmează
-- Pornirea: citirea textului preludiului e acum două treimi din prima pagină; o citire mai ușoară a corpurilor de funcții (doar verificate până la primul apel) e un lot mare, cu țintă scrisă înainte.
-- `background-position` cu cuvinte în scurtătură, `corner-shape`, `offset-path`; pseudo-elementul `::column`.
+- Pornirea: citirea scripturilor site-urilor e acum partea mare; o citire mai ușoară și pentru ele cere o verificare a corpurilor fără arborele întreg (lot mare, cu țintă scrisă înainte).
+- CSS: `shape()` (CSS Shapes 2), `corner-shape`, pseudo-elementul `::column`.
 
 ## Ce oferă proiectul celorlalți
 - `cyber_js` și `cyber_pagina` (vezi PREDARE). Separat, gata de folosit: `zstd`, Brotli, gzip / deflate, analizorul de selectori, matematica exactă, arborele pentru cititorul de ecran, culorile (și în Oklab), `@media`, criptarea, adresele web, cookie-urile, fusurile orare.
 
 ## De ce are nevoie de la ceilalți
-- **cyber-universe:** la unire, cele de mai sus (scurtăturile `columns`, `contain-intrinsic-size`, CSS Gaps desfăcute de gazdă, plus cele rămase de la predările dinainte). Pentru filme, cine scrie decodarea?
+- **cyber-universe:** la unire, cele de mai sus (scurtătura `offset`, `half-border-box`, plus cele rămase de la predările dinainte). Pentru filme, cine scrie decodarea?
 
 ## Blocaje / nevoie de Adrian
 - Cheile de acces și intrarea cu alt cont: Adrian a spus **NU deocamdată** (DECIZII 23 dec 00:35, punctul 7); nu lucrez la ele.

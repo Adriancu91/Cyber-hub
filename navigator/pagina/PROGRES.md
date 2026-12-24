@@ -10,7 +10,25 @@ Planul și pragurile: `navigator/js/docs/PLAN-N3b.md` (aprobat de centru, C-199,
 - Comanda, din `navigator/pagina/`: `cargo run --release --example wpt -- <copia WPT> dom/nodes`.
 - Pragurile: B1 = `dom/nodes` ≥ 50 %; B2 = `dom/events` ≥ 50 %.
 
-## Ultima măsurătoare (24 dec 2026, sesiunea 55)
+## Ultima măsurătoare (24 dec 2026, sesiunea 56)
+Loturile și țintele (rândurile lor în „Loturile”; țintele 186–188 scrise înainte de cod):
+- **Partea 186, pornirea paginii (preludiul citit pe sărite):** pe `pornire 0` cel puțin −20 % instrucțiuni. **Atinsă: −41,2 % (1,137 → 0,669 miliarde).**
+- **Partea 187, `<position>` calculat și `offset-rotate`:** din 10 fișiere, cel puțin 7. **Atinsă: 10 din 10.**
+- **Partea 188, formele de bază și `ray()`:** din 21 de fișiere, cel puțin 8. **Atinsă: 10.**
+- **Partea 189, scurtătura `offset` și formele calculate** (ținta nescrisă înainte, greșeala mea): +12 fișiere, niciunul nou picat.
+
+| Ce | Început de sesiune | Acum |
+|---|---|---|
+| instrucțiuni, prima pagină (`valgrind`) | 1 137 milioane | **672 milioane** (669 după partea 186; preludiul a crescut puțin apoi) |
+| din ele, citirea preludiului | ~761 milioane | ~360 milioane (din care săritul corpurilor ~165) |
+| prima pagină pe ceas, cea mai bună din mai multe (mașina sare mult azi) | ~150 ms | **~100 ms** |
+| paginile următoare, instrucțiuni (`valgrind`, zece pagini) | 1 549 milioane | 1 545 milioane (la fel) |
+| `css/motion` + `css/css-shapes` + `css/css-masking/parsing` + `css/css-backgrounds` + `css/cssom` (fără server) | 296 / 571 | **362 / 571** |
+| test262 | 48 954 / 48 974 | 48 954 / 48 974 (la fel) |
+
+**Ce s-a schimbat în `cyber_js` (doar viteză):** corpurile funcțiilor din preludiu (codul nostru) nu se mai citesc la pornire: se sar, cu acoladele numărate, și se citesc la primul apel. Scripturile site-urilor se citesc întregi, ca înainte (acolo erorile timpurii trebuie găsite la citire). Siguranța: testul `prelude_read_on_skips` citește preludiul și întreg, și pe sărite, și cere același arbore.
+
+## Măsurătoarea dinainte (24 dec 2026, sesiunea 55)
 Lotul și ținta (rândul lui în „Loturile”; ținta scrisă înainte de cod, după o măsurătoare cu `valgrind`):
 - **Partea 184, pornirea paginii, pasul mare (funcțiile traduse la primul apel):** pe `pornire 0` cel puțin −15 % instrucțiuni; paginile următoare nu încetinesc cu peste 5 %; test262 neschimbat; testele proprii verzi. **Atinsă: −26,5 % instrucțiuni (1,545 → 1,136 miliarde).**
 
