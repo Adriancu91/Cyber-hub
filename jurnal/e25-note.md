@@ -5,3 +5,4 @@
 - 2026-12-24 08:50: runda R4 gata: note_r4 (noteaza.py, scurgeri.py fără parquet, comun.py) identic la octet cu Python pe 460/460 vectori + 10.000 de probe; LEGARE-R4.md, LEGARE-PDF.md; PREDARE → cyber-universe și → kronos. GATA.
 - 2026-12-24 14:04: runda R5 gata: .parquet în note_r4 (691/691), pdf_text_r4 (600/600 + 5.000 nesalvate, mutații 30/30), NOTARE-IN-OS.md; PREDARE → cyber-universe, e25-pachete, e25-integrator, kronos. GATA.
 - 2026-12-24 15:44: runda R6 gata: construieste_r4 (construieste.py al lui R4, 520/520 + 6.000 nesalvate, mutații 29/30 + 1 echivalentă), biti_item (338/338 față de oracol, ferestrele ca la Kronos, mutații 10/10), BITI-PE-ITEM.md; PREDARE → cyber-universe, kronos, e25-integrator. GATA.
+- 2026-12-24 18:10: runda R7 gata: crate-ul curatare (diacritice și codări, forma textului, dubluri, limba, jurnalul de corecturi cu întoarcere), identic cu martorul pe toți vectorii, mutații 59/60 (+1 echivalentă); PREDARE → biblioteca, centru. GATA.

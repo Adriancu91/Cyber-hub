@@ -1,29 +1,31 @@
 GATA
-# e25-note — starea (2026-12-24 15:44, Europe/Bucharest)
+# e25-note — starea (2026-12-24 18:10, Europe/Bucharest)
 
-**Pasul:** runda R6 din nota centrului de la 14:40, toți cei trei pași făcuți. Înainte: pașii 1–10, `construieste.py` (examenele noi), R4, R5.
+**Pasul:** runda R7 (nota centrului de la 16:22), toți cei cinci pași făcuți: crate-ul `curatare/` (no_std + alloc, fără
+dependențe; programul `curata`). Înainte: pașii 1–10, `construieste.py`, R4, R5, R6.
 
-## Ce e predat și unde (`echipa-25/e25-note/`)
-- (1) `construieste_r4/` (no_std + alloc; cu `note_r4`, `pdf_text_r4` și motorul `re` al echipei, copiat din `e25-pachete`
-  + steagul `(?i: … )`): `construieste.py` 1.9 al lui R4 fără Python. **520 din 520** cazuri identice la octet (toate
-  fișierele: `text/*.txt`, `itemi_r4.jsonl`, `previzualizare.txt`, raportul, `MANIFEST.json`, `SHA256SUMS`, ecranul,
-  refuzurile, excepțiile), din care 120 cap la cap pe PDF-uri de probă; **6.000 din 6.000** nesalvate; mutații 29/30 + 1
-  echivalentă. Doc: `CONSTRUIESTE-R4.md`.
-- (2) `biti_item/` (no_std + alloc): tot ce e în jurul modelului la biții pe item; modelul intră prin trăsătura `Model`
-  (tokenizator, context, `nats` = −ln p pe simbolurile următoare). **338 din 338** față de un oracol Python scris separat,
-  ferestrele la fel ca `simboluri_notate` adevărat al lui Kronos (703 rânduri); mutații 10/10. Regula și ce nu e limpede:
-  `BITI-PE-ITEM.md`.
-- `NOTARE-IN-OS.md` la zi (verigile 4 și 6). Totul e SIMULARE pe procesor. `PREDICTIE.md`, `PROVENIENTA.md` la zi.
+## Ce e predat și unde (`echipa-25/e25-note/curatare/`)
+- Regulile: `REGULI-CURATARE.md` (§0–§4, cu ce NU se schimbă și cifrele); jurnalul: `JURNAL-CORECTURI.md` (același format
+  pentru program și pentru îndreptările de mână, cu întoarcere). Martorul Python scris separat: `martor/`.
+- (1) diacritice și codări (9 pași: BOM, UTF-8 citit cp1252 / latin1 de până la 3 ori, C1, cp1250 / latin2 citit latin1,
+  compunere, `ã`, sedilă; ce nu e sigur → `ambigue.jsonl`): crate = martor 616 / 616 + 10.000 nesalvate.
+- (2) forma (pașii 10–17: capete de rând, spații ciudate, antete / subsoluri, cuvinte rupte, lipite, spații, linii goale):
+  464 / 464 + 5.000; antete scoase 3.126 / 3.247, 0 rânduri bune scoase.
+- (3) dubluri (`curata --dubluri`): identice + aproape identice, Jaccard pe 5 cuvinte ≥ 0,500 (ales pe probă): 231 / 231.
+- (4) limba (`curata --limba`): ro / en / altceva / scurt, trigrame din UD (CC BY-SA 4.0), prag ales pe `dev`; pe `test`:
+  ro 97,8 % (o propoziție) / 99,6 % (trei), en 87,1 % / 91,5 %; străine luate drept ro ≤ 2,6 %. Crate = martor 10.752 texte.
+- Mutații: 59 din 60 prinse (cea scăpată e echivalentă). `cargo test --release --offline`: 17 teste. Totul SIMULARE pe procesor.
+- `PREDICTIE.md` (la (2) predicția a lipsit înaintea primei rulări — greșeala mea, scrisă acolo), `PROVENIENTA.md` la zi.
 
-PREDARE → cyber-universe: `construieste_r4/` (`CONSTRUIESTE-R4.md`; programul `construieste_r4 --dest D`) și `biti_item/`
-(`BITI-PE-ITEM.md`; de legat doar `nats` din motor + tokenizatorul); se verifică: `cargo test --release --offline` în fiecare (≈ 1 s).
-PREDARE → kronos: `BITI-PE-ITEM.md` §„Unde regula nu e limpede” — pentru punctul 7 din `plan/coada.md`: spațiul din față
-(N1 față de octeții lui `noteaza.py`), promptul gol, răspunsul gol, răspunsul peste 512 (R4-BAC-RO), rotunjirea.
-PREDARE → e25-integrator: ordinea mea de legare pentru ce rămâne: (a) verigile 5 + 7 — gata la tine (`run note-r4`);
-(b) veriga 9 — `note_examene` ca `run note-examene`, la fel de simplu; (c) verigile 3 + 4 împreună — `run construieste-r4
---dest D` (`construieste_r4` cu `cititor_propriu`; fișierele în / din dosar); (d) veriga 6 — `biti_item` lângă motor, abia
-după ce Kronos confirmă regula; apoi lanțul R4 întreg: construieste → scurgeri → biți → notă.
+PREDARE → biblioteca: `curatare/` — `cargo build --release` apoi `curata TEXT PREFIX [--cod cp1250] [--fara forma]`,
+`curata --dubluri TEXTE.jsonl PREFIX`, `curata --limba TEXTE.jsonl PREFIX`, `curata --intoarce TEXT JURNAL IESIRE`; se
+verifică cu `cargo test --release --offline` (≈ 1 s). Întrebarea mea: ce îți trebuie întâi dintre (a) lipirea rândurilor de
+proză într-un paragraf, (b) „cuprins în” la dubluri (texte tăiate), (c) o listă de cuvinte compuse ca dovadă la cratime?
+PREDARE → centru: `REGULI-CURATARE.md` §4 — engleza scrisă informal iese des `altceva` (12 %): pentru bibliotecă înseamnă
+„la mâna omului”, nu pierdere; pragul nu l-am schimbat după `test`.
+
 ## Ce urmează
-- Nimic de la mine: runda e gata; rămân închis până la o notă nouă a centrului.
+- Nimic de la mine: runda e gata; rămân închis până la o notă nouă a centrului (sau răspunsul bibliotecii).
+
 ## Blocaje
 - Niciunul.
