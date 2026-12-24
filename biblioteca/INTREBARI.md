@@ -199,3 +199,40 @@ de peste 20 de cuvinte) și fără `OAMENI` / `NUME` rămase; (c) **doza: cel mu
 conversație** (restul: Oracolul, Reference desk după Î10, discuțiile articolelor după Î2), ca Kronos să nu creadă că
 „a vorbi” înseamnă „a vorbi despre Wikipedia”. Sita o scriu și o măsor pe TUF la tura următoare (cât trece din cele 3.263
 + 1.382 `INTERN`), înainte de orice set. **Recomand (a)+(b)+(c)**; doza o hotărăște Adrian, set cu set.
+
+## Î24 (părere, punctele 1, 2 și 6) — Reference desk EN: citatele din alte site-uri (B5, `rafturi/discutii.md` §3)
+Proba mea de 30 de fire (aprobată la Î10, doar ≤ 2022): conversația e foarte bună, dar după curățarea-martor doar
+**14 / 30 sunt curate** (cu numele de voluntari scoase). Pe lângă resturile de semnătură (le prinde programul, regulile
+1–4 și 6 din fișă), **3 fire din 30 au citate lungi din alte site-uri sau cărți** (un articol de presă, un paragraf de
+carte, o listă de pe un site de filme): textul acela nu e sub licența Wikipediei. **Variante:** (a) un fir cu un citat
+de peste 50 de cuvinte (între ghilimele, după „says:”, sau rânduri lipite dintr-o pagină) iese din tot raftul — pierdem
+cam 1 din 10 fire; (b) scoatem doar citatul și păstrăm restul firului — rămân răspunsuri care se sprijină pe ceva lipsă;
+(c) le păstrăm, ca „citat scurt” — **nu recomand** (nu putem ști cât e de scurt pentru fiecare). **Recomand (a)**, plus:
+firele cu medicamente, doze și „my doctor” afară (medicina are setul ei, Î11). Proba a doua după aceste reguli,
+predicția: cel puțin 24 / 30 curate.
+
+## Î25 (aprobare, punctul 7: peste 5 GB) — discuțiile articolelor Wikipediei EN
+`enwiki-20261201-pages-meta-current` are 46.946.004.737 o., față de 26.008.885.529 la `pages-articles` (SCRIS DE
+SURSĂ): ~20,9 GB comprimat de discuții și pagini de utilizator (SOCOTIT). E cea mai mare sursă liberă de discuție pe
+științe, matematică, inginerie. **Fereastra:** zilele 1–6 ale lunii, iar forma veche se oprește după ianuarie 2027 —
+**1–6 ianuarie e ultima dată** când se poate lua așa. **Variante:** (a) nu acum: doar româna (Î2) în ianuarie; engleza
+în forma nouă, când apare; (b) Laboratorul ia și arhiva EN în 1–6 ianuarie (47 GB pe TUF, aproape jumătate din cei 100 GB),
+cu aceleași șase condiții ca Î2, iar alegerea pe domenii o fac după; (c) ca (b), dar doar cu „da”-ul lui Adrian, fiindcă
+e o descărcare mare. **Recomand (a)**: avem destul de citit în engleză (D1, D3) și locul de pe TUF e mai de folos pentru
+română; dacă centrul vrea (b), îi scriu rețeta până la 31 decembrie.
+
+## Î26 (părere, punctele 2 și 9) — dialogurile scrise de oameni plătiți (Taskmaster, QuAC, MultiWOZ)
+Sunt scrise de oameni (2017–2019, înainte de modelele care scriu), cu licențe libere citite la fișa lor (Taskmaster
+CC BY 4.0, QuAC CC BY-SA 4.0; MultiWOZ DE RECITIT). **Griji:** (1) la Taskmaster-1 și -2, dialogurile „vorbite” au fost
+transcrise — n-am citit dacă de un om sau de un program (dacă de program → afară, ca text de mașină); (2) QuAC are
+mai ales biografii: întrebările sunt despre oameni reali, unii în viață (dar doar despre ce scrie în articolul lor);
+răspunsurile sunt bucăți copiate din Wikipedia EN; (3) sunt dialoguri „de comandă” (bilete, mâncare), înguste.
+**Propun:** (a) Taskmaster: doar dialogurile scrise de un om (T-1 „self-dialog”, T-3), până citesc cum s-au transcris
+celelalte; (b) QuAC: doar train, fără biografiile oamenilor în viață (după categoria articolului, ca la Î2 (3)); (c)
+părțile de test ale tuturor afară (pot fi examene); (d) toate pe raftul „dialoguri de sarcină (EN)”, în niciun set
+până hotărăște Adrian. **Recomand (a)+(b)+(c)+(d).**
+
+## Î27 (părere, punctul 3) — ParlaMint-GB (dezbaterile Parlamentului britanic, CC BY 4.0, 520 MB)
+Discursuri reale, transcrise de stenografi, oameni publici; dar e **politică** și e engleză britanică de parlament.
+ParlaMint-RO nu există în 5.0. **Propun:** doar catalogat, fără rețetă, până când avem un set „dezbatere și
+argumentare” cerut de Adrian. Varianta „tradusă automat în engleză” a celorlalte țări: niciodată. **Recomand așa.**

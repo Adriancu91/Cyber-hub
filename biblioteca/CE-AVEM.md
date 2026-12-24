@@ -11,6 +11,10 @@
 > cele 525 de replici de conversație scrise de un asistent AI, până găsește `examene` înlocuitor scris de oameni.
 > Ce urmează în pagină descrie W2 așa cum a fost până pe 23 dec și rămâne ca istorie a datelor.
 
+> **De ținut minte în toată biblioteca (centrul, 24 dec 19:55 și 20:02; Adrian, 20:01):** răspunsurile unui asistent AI
+> din orice conversație **nu sunt text scris de oameni** și nu intră pe niciun raft. Raftul „scris de Adrian” a fost
+> propus și oprit în aceeași seară: nu se scoate nimic din conversații.
+
 Scris de sesiunea `biblioteca`, 24 dec 2026. Am citit: `examene/INVENTAR.md` și cele șase `examene/*/SURSE.md`;
 `echipa-25/e25-pachete/` (`README.md`, `WIKI-NOU.md`, `DISCUTII.md`, `RULARE-TUF.md`, `LANT-DATE.md`);
 `laborator-tuf/wiki-nou/` (rularea de azi); `echipa-25/e25-cercetas/fise/D-*.md`; din depozitul Kronos (doar citire,

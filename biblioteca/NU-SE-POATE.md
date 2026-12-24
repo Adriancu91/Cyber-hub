@@ -41,6 +41,8 @@ pagina scrisă în `examene/*/SURSE.md`.
 | sursa | de ce | unde e scris |
 |---|---|---|
 | legislatie.just.ro (legile României) | textele oficiale nu au drept de autor (art. 9 din Legea 8/1996, după `examene`), dar serverul a refuzat cererile automate (403) | după `examene`; se reia la pasul B4 |
+| **ParlaMint-RO** (dezbaterile Parlamentului României, CC BY 4.0) | nu există în ParlaMint 5.0 (29 de corpusuri, fără RO); în 3.0 doar taxonomii, lipsă în 4.0–4.1 (după `examene`) | citit 24 dec: lista fișierelor din `hdl.handle.net/11356/2004` |
+| **PEP-urile fără paragraf de licență** (de ex. 211, 217) | nu scriu nicio licență | proba B5, 24 dec (`rafturi/discutii.md` D3) |
 | Paginile de discuție ale articolelor Wikipediei, **după ianuarie 2027** | forma de arhivă care le are (`pages-meta-current`) se oprește; vine alta (de verificat atunci) | citit: `wikitech.wikimedia.org/wiki/Legacy_content_dumps_sunset` |
 
 ## Sunt examene (doar pentru notare, niciodată pe rafturi)

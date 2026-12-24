@@ -54,3 +54,20 @@ limbii) le scrie `e25-note` (`echipa-25/e25-note/curatare/`) — îi spun prin `
 
 **Ce au arătat cititorii (de știut):** controlul pe discuții 91–98 %; modelele mai ușoare au picat proba (8 / 88 și 81 %),
 deci citirea rămâne pe modelul tare; sita de program a trecut (29 / 30).
+
+## 2026-12-24 19:55 și 20:02 — raftul „scris de Adrian”: propus, apoi OPRIT (Adrian, 20:01)
+- 19:55: raft nou cerut de Adrian; **20:02: oprit** — nu se mai scoate nimic din conversații, nu se face fișa, nu intră în hartă.
+- **Rămâne valabil pentru toată biblioteca:** răspunsurile unui asistent AI **nu sunt text scris de oameni** și nu intră pe
+  niciun raft; tiparele variantei (b) stau pe loc. Legea: doar text scris de oameni, din surse publice. (Trecut și în `CE-AVEM.md`.)
+
+## 2026-12-24 20:40 — răspunsurile la Î20–Î23
+| # | ce s-a întrebat | hotărârea | ce urmează pentru mine |
+|---|---|---|---|
+| Î20 | portalul legislativ (`ai-train=no`) | **(a): nu se adună**, nici prin program, nici act cu act. (b), cererea către minister, e doar a lui Adrian (`centru/COADA-MARE.md`); eu nu trimit nimic | — |
+| Î21 | legile din Wikisource | **(a)+(b)+(c):** raftul „legi istorice”, cu anul scris, niciodată „legea de azi”; actele fostelor partide doar unde trec regula celor 70 de ani, cu `DELICAT`; Republica Moldova pe raft separat | citesc legea Moldovei despre textele oficiale; regulile noi din `rafturi/legi.md` §4 |
+| Î22 | MARCELL | **nu** (cine a copiat de pe portal nu poate da mai mult decât avea); rămâne „DE RECITIT” în catalog | — |
+| Î23 | textele `INTERN` | **(a)+(b)+(c):** raft separat „discuții despre Wikipedia”, nimic aruncat; în seturile de conversație doar ce trece sita mea de program; doza o hotărăște Adrian (propunerea de 10 % o duce centrul) | scriu sita și o măsor pe TUF prin Laborator: cât trece |
+
+**De la Laborator (20:40):** desfacerea de acum pierde tabelele și valorile din șabloane (articole „Listă de …” rămase
+schelet); până repară `e25-pachete`, articolele-schelet stau deoparte (regula `SCHELET`). La articole citirea păstrează
+79 %, 17 % cu semn, 4–6 % scoase.

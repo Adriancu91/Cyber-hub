@@ -1,0 +1,85 @@
+# Fișa raftului „discuții” (pasul B5: dincolo de cele 9.230 de fire din Wikipedia RO)
+
+Scris de sesiunea `biblioteca`, 24 dec 2026, 20:35–22:00. Fiecare pagină de licență de mai jos am deschis-o eu în această
+tură (textul descărcat și citit, nu din căutare); ce n-am putut citi e scris „DE RECITIT”. Probele le-am adus doar ca
+bucăți mici, în afara hub-ului; în hub nu e niciun text din surse — doar titluri de pagini, numere de secțiuni și cifre.
+Programele de probă (martori Python, doar pentru probă): `biblioteca/retete/discutii-en/martor/`.
+
+## 1. Ce avem deja (treapta 2, română)
+- **Oracolul + Cafeneaua** (catalog 2.1): pe TUF, două scoateri. (a) a Laboratorului: 9.230 de fire, citite toate de
+  cititori (`laborator-tuf/biblioteca/citire.md`: la firele lungi PĂSTREZ 12 %, SCOT 24 %, SEMN 64 %, aproape tot
+  `INTERN`); (b) a lui `examene` (`examene/conversatie-2/`): 358 + 5.308 fire **după ce a scos tot ce atinge examenul EC-1**.
+  **Propunerea mea pentru alegere:** rămânem pe scoaterea (a), fiindcă pe ea s-au scris verdictele cititorilor, dar
+  **lista de scos a lui `examene` (`SUPRAPUNERE_EC1.json`) se aplică și ei**, înainte de orice set — examenele nu intră
+  niciodată. Raftul „discuții despre Wikipedia” (Î23, hotărât 20:40) se face din cele cu `INTERN`.
+- **Discuțiile articolelor RO** (2.2): rețeta e gata (`retete/discutii-articole/`), aducerea în 1–6 ianuarie 2027 (Î2).
+- **Teatrul din Wikisource RO** (deja pe TUF, B3: 28 de piese, Caragiale și alții): e **dialog scris de oameni, în
+  română, în domeniul public** — felul (d) pentru treapta 2, pe care nu-l socotisem. Se ia din raftul B3, cu regula celor
+  70 de ani; în setul de conversație doar dacă vrea Adrian (e limbă de scenă, veche de peste un secol).
+- **ParlaMint-RO** (dezbaterile Parlamentului): **nu există în ParlaMint 5.0** — am citit lista fișierelor din depozitul
+  CLARIN.SI (`hdl.handle.net/11356/2004`, 29 de corpusuri, fără RO), ca `examene` la 3.0–4.1. Rămâne gol.
+- **Pe scurt: discuție liberă în română dincolo de Wikipedia n-am găsit.** Golul rămâne scris în `ACOPERIRE.md`.
+
+## 2. Surse noi, în engleză (citite azi)
+| # | sursa | ce e | licența (pagina citită) | mărimea | date despre oameni / alte griji |
+|---|---|---|---|---|---|
+| D1 | **Reference desk EN, arhivele** (catalog 9.7) | întrebări de oameni, răspunsuri de voluntari, 7 birouri | CC BY-SA 4.0 + GFDL (`dumps.wikimedia.org/legal.html`); `en.wikipedia.org/robots.txt` (citit, SHA-256 `be5b5eed…`) **oprește programele pe `/w/` și `/api/`** → se ia doar din arhivă (dumps), nu din site | **41.413 pagini de arhivă**, din care **36.180 până în 2022** (MĂSURAT: indicii arhivei `enwiki-20261201-pages-articles-multistream`, citiți în flux, nepăstrați); pe birouri: Humanities 6.885, Science 6.630, Language 6.089, Miscellaneous 5.903, Computing 5.752, Entertainment 5.326, Mathematics 4.822. Pe o probă de 10 pagini: 16,4 KB de marcaj pe pagină → **~590 MB marcaj, ~430 MB text după curățare** (SOCOTIT, probă mică) | semnături, IP-uri, nume în text; citate lungi din alte site-uri; sfaturi medicale (vezi §3) |
+| D2 | **Discuțiile articolelor Wikipediei EN** (spațiul 1) | discuții despre conținut, pe toate subiectele, și cele de științe, matematică, inginerie | ca D1 | `pages-meta-current` = 46.946.004.737 o. față de 26.008.885.529 la `pages-articles` (SCRIS DE SURSĂ, `dumpstatus.json` 20261201) → diferența, **~20,9 GB comprimat**, are discuțiile și paginile utilizatorilor (SOCOTIT) | peste 5 GB → **Î25**; forma veche se oprește după ianuarie 2027 |
+| D3 | **Python PEP-urile** (catalog 12.4) | propuneri de proiectare cu motivul, obiecțiile și ideile respinse | fiecare PEP are paragraful lui „Copyright”; PEP 1 cere „domeniul public sau CC0-1.0” (`peps.python.org/pep-0001/`, citit); `peps.python.org/robots.txt` nu există (404); lista `peps.python.org/api/peps.json` | **750 de PEP-uri, 603 făcute înainte de 2023** (MĂSURAT din listă); proba de 30: ~2.700 de cuvinte pe PEP → **~1,6 mil. cuvinte** în cele 603 (SOCOTIT) | **proba de 30: 28 au „public domain” / CC0, 2 n-au niciun paragraf de licență** (211, 217) → afară |
+| D4 | **Taskmaster-1, -2, -3** (Google) | dialoguri pentru o sarcină (comenzi, bilete, rezervări): T-1 13.215 (scrise de un om pentru ambele părți + vorbite între doi oameni), T-2 17.289 (vorbite între doi oameni), T-3 23.757 (scrise de un om) — SCRIS DE SURSĂ | „Creative Commons Attribution 4.0” (fișa setului pe Hugging Face, a organizației lor: `huggingface.co/datasets/google-research-datasets/taskmaster1`, `…2`, `…3`, README, „Licensing Information”). Depozitul lor de pe GitHub **nu l-am putut citi** (sesiunea nu are voie pe alte depozite) → **DE RECITIT** | nemăsurat | oameni plătiți să scrie; dialogurile „vorbite” au fost transcrise — **de om sau de program, n-am citit** → DE RECITIT; părțile de test afară |
+| D5 | **QuAC** (2018) | 13.594 de dialoguri, 98.407 întrebări: un om întreabă, altul răspunde cu bucăți din Wikipedia | „distributed under the CC BY-SA 4.0 license” (`quac.ai`, citit) | train 68.114.819 o., val 8.929.167 o. (SCRIS DE SURSĂ, antetele fișierelor, 2018) | răspunsurile sunt **text copiat din Wikipedia EN** (se suprapun cu ea); **cele mai multe secțiuni sunt despre oameni** (biografii) → punctul 2, **Î26** |
+| D6 | **MultiWOZ** | ~10.000 de dialoguri de turism între doi oameni | **DE RECITIT**: pagina proiectului e pe GitHub (necitibil aici); copia de pe Hugging Face (`pfb30/multi_woz_v22`) e a altcuiva și scrie Apache-2.0 | nemăsurat | nu intră în nicio rețetă până nu citesc pagina lor |
+| D7 | **ParlaMint-GB** (dezbaterile Parlamentului britanic) | discursuri reale, transcrise de stenografi | CC BY 4.0 (`hdl.handle.net/11356/2004`, citit); varianta „tradusă automat în engleză” a celorlalte țări **nu se ia** | 520,04 MB arhiva (SCRIS DE SURSĂ) | politică (punctul 3); oamenii sunt parlamentari (oameni publici) → doar catalogat, **Î27** |
+
+## 3. Proba de 30 pe Reference desk (citită de mine, cuvânt cu cuvânt)
+**Cum:** sămânța 20261224; 10 pagini de arhivă alese la întâmplare dintre cele 36.180 de până în 2022, aduse din arhiva
+`enwiki-20261201` doar ca bucățile lor bz2 (după index, ~4 MB fiecare, în afara hub-ului); împărțite pe fire după
+titlurile `== … ==` (33 de fire); 30 alese la întâmplare; trecute prin curățarea-martor (semnături, mărci de timp,
+șabloane, legături → text, etichete HTML); 19.343 de cuvinte. **În hub doar titlul paginii și secțiunea (Î15 c):**
+Science/2006 August 12 §1, 2, 3, 4, 6, 7, 8; Science/2017 February 16 §1, 2, 3, 4; Language/2007 March 23 §1, 2, 3, 4,
+5, 6; Language/2009 July 13 §1, 2, 3, 4, 5; Language/2013 October 2 §1; Language/2021 August 27 §1, 2;
+Humanities/2010 December 17 §1, 2, 3; Entertainment/2020 September 17 §1; Entertainment/2021 August 1 §1.
+
+**Numărătoarea (după curățarea-martor; un fir = un loc):**
+| curate | curate, doar cu un nume de utilizator în text (`NUME`) | cu resturi | SCOT | altă limbă | bănuială de text generat / tradus | dubluri |
+|---|---|---|---|---|---|---|
+| **10** | **4** | **11** | **3** | 0 | 0 | 0 |
+- **Curate: 14 din 30 după anonimizare (47 %) → departe de 9 din 10: raftul NU e gata.** Conversația e foarte bună
+  (răbdare, surse, „nu știu, dar…”, mulțumiri, contraziceri cuviincioase); necazul e curățarea.
+- **Resturi (11):** semne lăsate de semnături (`←`, `+`, „Anonymous” cu data, rămășițe de „aka ()”);
+  legături tăiate pe jumătate (`[http://… this`); un desen ASCII de 30 de rânduri; un fir lipit de altul; un fir care
+  începe cu o legătură scoasă („This is bonkers.” — fără ce arăta); **3 fire cu citate lungi din alte site-uri sau
+  cărți** (un articol de presă copiat din memoria unui motor de căutare, un paragraf dintr-o carte din 2010, o listă de
+  filme scoasă de pe un site cu drepturi) — **licență amestecată**: textul acela nu e al Wikipediei → **Î24**.
+- **SCOT (3):** un fir care trimite la un site de droguri și o „substanță de cercetare” (sfat care poate face rău);
+  un fir despre două persoane particulare găsite pe internet, cu numele lor (`OAMENI`); un fir despre medicamentele cu
+  opioide ale soțului cuiva, cu boala lui (`OAMENI` + sfat medical).
+- **De știut:** 7 din 30 pomenesc în text pe alți voluntari pe nume — semnăturile le scoate
+  programul, dar numele din frază nu → programul `NUME` al lui `e25-pachete` trebuie să ia numele din semnăturile
+  aceleiași pagini și să le caute în text. 3 fire `DELICAT` (un atac terorist ipotetic, un cuvânt de jignire discutat
+  ca vorbă, o glumă cu un avion prăbușit).
+**Regulile noi (de scris în rețetă, înainte de proba a doua):** (1) semnăturile scoase cu tot cu ce urmează până la
+capătul rândului (și `←`, `+`, „Anonymous, <dată>”); (2) rândul de un singur cuvânt care e numele din semnătură → scos;
+(3) legăturile rupte → scoase; (4) blocurile de rânduri care încep cu spațiu (desene, cod) → scoase din firele care nu
+sunt la Computing; (5) **un fir cu un citat de peste 50 de cuvinte între ghilimele sau după „says:” / „writes:” → afară
+din tot raftul** (nu putem ști al cui e), după Î24; (6) un fir al cărui prim rând se sprijină pe o legătură scoasă →
+afară (`RUPT`); (7) firele de la birourile Science / Humanities cu cuvinte de medicamente, doze, „my doctor” → afară
+(medicina are setul ei, Î11); (8) condițiile Î2 / Î10 (doi vorbitori, un răspuns de peste 20 de cuvinte, ≤ 2022).
+**Predicția pentru proba a doua (scrisă acum):** cu regulile 1–8, cel puțin 24 din 30 curate; dacă iese sub 27, mai
+îndrept o dată, apoi întreb centrul.
+
+## 4. Ordinea în care le-aș aduce și ce se citește întreg
+1. **Lista `EC-1` peste scoaterea Laboratorului (2.1)** — nimic de adus.
+2. **PEP-urile (D3)**, după ce `e25-pachete` are cititor pentru `.rst` (sunt mici: le pot citi și cititorii întregi).
+   Licența e limpede la 28 din 30; regula „fără paragraf → afară” e scrisă.
+3. **Reference desk (D1)**, după Î24 și proba a doua — vine din arhiva `pages-articles` EN (26 GB): **nu o aduce
+   nimeni întreagă**; propun ca Laboratorul să ia doar bucățile bz2 ale celor 41.413 pagini, după lista de mai sus
+   (~4 MB pe bucată, multe pagini într-o bucată; mărimea exactă o măsor la rețetă). Citit întreg de cititori.
+4. **Taskmaster (D4)**, după ce recitesc pagina lor (licența și cum s-au transcris dialogurile vorbite).
+5. **QuAC (D5)**, după Î26. **MultiWOZ (D6)** după ce citesc pagina lor. **ParlaMint-GB (D7)** și **discuțiile EN (D2)**
+   doar dacă hotărăște centrul (Î27, Î25).
+
+## 5. Ce n-am găsit / ce rămâne gol
+- Română: nicio arhivă liberă de întrebări-răspunsuri sau de dialog în afara proiectelor Wikimedia și a teatrului vechi.
+- Engleză, pe domenii (programare, matematică, fizică, inginerie): Stack Exchange rămâne afară (Î6), ProofWiki afară
+  (`ai-train=no`); ce rămâne sunt birourile Mathematics / Science / Computing din D1 și PEP-urile.
