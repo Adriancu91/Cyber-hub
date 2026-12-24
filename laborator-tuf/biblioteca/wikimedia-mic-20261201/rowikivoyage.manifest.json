@@ -1,0 +1,14 @@
+{
+ "proiect": "rowikivoyage",
+ "fisier": "rowikivoyage-20261201-pages-articles-multistream.xml.bz2",
+ "sursa": "https://dumps.wikimedia.org/rowikivoyage/20261201/",
+ "octeti": 1212533,
+ "sha256": "1e1410efee31eb5b21879d939614aada8a1cc266ca2057e1c85cfd6c2c4bd4ff",
+ "sha1_verificat": true,
+ "pagini": 2268,
+ "articole": 939,
+ "articole_jsonl": 939,
+ "simboluri_text": 1568308,
+ "pas": "doar desface (RETETA.md §3.1); nimic scos inca, nimic trecut mai departe (§3.2)",
+ "comanda": "C-212 / nota centrului 24.12 19:14"
+}

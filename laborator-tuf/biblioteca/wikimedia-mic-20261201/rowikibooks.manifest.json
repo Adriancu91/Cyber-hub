@@ -1,0 +1,14 @@
+{
+ "proiect": "rowikibooks",
+ "fisier": "rowikibooks-20261201-pages-articles-multistream.xml.bz2",
+ "sursa": "https://dumps.wikimedia.org/rowikibooks/20261201/",
+ "octeti": 2169579,
+ "sha256": "cd550c19e036f87d7786e21967fcc8b6519cb2214bb2855af428f5f421f71fae",
+ "sha1_verificat": true,
+ "pagini": 2693,
+ "articole": 841,
+ "articole_jsonl": 841,
+ "simboluri_text": 3297152,
+ "pas": "doar desface (RETETA.md §3.1); nimic scos inca, nimic trecut mai departe (§3.2)",
+ "comanda": "C-212 / nota centrului 24.12 19:14"
+}
