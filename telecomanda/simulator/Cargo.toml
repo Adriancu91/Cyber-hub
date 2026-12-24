@@ -16,3 +16,4 @@ cyber_telecomanda_legari = { path = "../legari" }
 cyber_telecomanda_plafon = { path = "../plafon" }
 cyber_telecomanda_imperechere = { path = "../imperechere" }
 cyber_telecomanda_avertizare = { path = "../avertizare" }
+cyber_telecomanda_cod = { path = "../cod" }

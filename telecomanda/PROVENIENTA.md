@@ -31,6 +31,7 @@ Tot codul din `telecomanda/` e scris de la zero de sesiunea `telecomanda`. Făr�
 | Proba cu taste adevărate | extensia XTEST a ecranului X11 (biblioteca din sistem, doar pentru probă) |
 | Propunerea de împerechere (`IMPERECHERE.md`) | gândită aici; HMAC: RFC 2104, HKDF: RFC 5869; pătratul de scanat: ISO/IEC 18004 (doar mărimile, socotite); purtarea iPhone-ului: paginile WebKit numite acolo |
 | Împerecherea (`imperechere/` și pagina, oprită) | după `IMPERECHERE.md` și `PROTOCOL.md` §13, de aici; PBKDF2: RFC 8018, HKDF: RFC 5869, HMAC: RFC 2104 (funcția o dă OS-ul); alfabetul fără litere care se încurcă: idee veche și publică |
-| Controlul cu avertizare (`avertizare/` și pagina, oprit) | după `CONTROL-CU-AVERTIZARE.md` și `PROTOCOL.md` §14, gândite aici; fereastra: elementul `dialog` din HTML; „ține apăsat ca să confirmi”: idee veche și publică |
+| Codul de control (`cod/` și pagina, oprit) | după `PROTOCOL.md` §15, gândit aici; PBKDF2: RFC 8018, HMAC: RFC 2104 (funcția o dă OS-ul); suma din probă, socotită separat cu biblioteca limbajului Python; câmpul: HTML (`autocomplete`) |
+| Controlul cu avertizare (`avertizare/` și pagina) | după `CONTROL-CU-AVERTIZARE.md` și `PROTOCOL.md` §14, gândite aici; fereastra: elementul `dialog` din HTML; „ține apăsat ca să confirmi”: idee veche și publică |
 | Pătratul de scanat (`imperechere/src/qr.rs`) | ISO/IEC 18004, scris de la zero după standard (mărimile 1–9, nivelul M); corecția Reed–Solomon: matematică de manual |
 | Citirea pătratului în probă | un pachet Python străin, instalat doar pentru `proba_patrat.py`; nu face parte din proiect |

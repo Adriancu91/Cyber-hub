@@ -1,0 +1,10 @@
+[package]
+name = "cyber_telecomanda_cod"
+version = "0.1.0"
+edition = "2024"
+description = "A code of the user's own that control from afar asks for, besides everything it asks for today (PROTOCOL.md section 15). Off until Adrian says yes. no_std + alloc, no dependencies."
+
+[dependencies]
+
+[profile.test]
+opt-level = 2

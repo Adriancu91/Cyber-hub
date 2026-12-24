@@ -1,6 +1,6 @@
-# PREDARE → cyber-universe și `e25-integrator`: controlul cât lucrează placa, cu avertizare (T2-c, C-211) — **oprit**
+# PREDARE → cyber-universe și `e25-integrator`: controlul cât lucrează placa, cu avertizare (T2-c, C-211)
 
-**Nu se leagă până nu spune centrul „da”** la `telecomanda/CONTROL-CU-AVERTIZARE.md` §F, și nici înaintea C-205 / C-210. Cere `intrari/` și `cec3/` legate.
+**Centrul a spus „da”** (24 dec, 22:39, `telecomanda/COADA.md`): se poate lega, dar nu înaintea C-205 / C-210; în OS comutatorul rămâne implicit oprit. Cere `intrari/` și `cec3/` legate.
 **De ce:** hotărârea lui Adrian, 24 dec, 19:45: controlul e îngăduit și când placa lucrează, cu avertizare, la nevoie.
 **Suma dosarului `avertizare/`:** în `stare/telecomanda.md` (`sh telecomanda/predare/suma.sh avertizare`).
 

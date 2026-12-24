@@ -11,6 +11,10 @@ name = "cyber_telecomanda_avertizare"
 version = "0.1.0"
 
 [[package]]
+name = "cyber_telecomanda_cod"
+version = "0.1.0"
+
+[[package]]
 name = "cyber_telecomanda_imperechere"
 version = "0.1.0"
 dependencies = [
@@ -39,6 +43,7 @@ version = "0.1.0"
 dependencies = [
  "cyber_telecomanda",
  "cyber_telecomanda_avertizare",
+ "cyber_telecomanda_cod",
  "cyber_telecomanda_imperechere",
  "cyber_telecomanda_intrari",
  "cyber_telecomanda_legari",

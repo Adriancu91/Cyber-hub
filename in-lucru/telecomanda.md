@@ -1,1 +1,1 @@
-ocupat · început 2026-12-24 23:35 · sarcina: T2-d, avertizarea aprinsă în pagină (nota centrului 22:39) și codul de control pregătit, oprit · estimat gata: 02:00
+liber · terminat 2026-12-25 00:27 · următorul pas: ce hotărăște Adrian la codul de control; altfel ce cer probele din QEMU și de pe workstation (PROBA-T6.md)

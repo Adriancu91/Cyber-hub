@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
-"""Control while the GPU works: the warning, the second yes, the end by itself, the lines for the list's report. The page has
-`AVERTIZARE = true` only here: as it is handed over, it is off (W2). `cargo build --release`, then:
+"""Control while the GPU works: the warning, the second yes, the end by itself, the lines for the list's report. The page is
+the one that is handed over, with `AVERTIZARE = true` (step T2-d); only W2 also takes one with it off. `cargo build --release`, then:
 
   python3 proba_t2c.py [--doar oprita|vazut|apasat|taste|comenzi|singur|rand|raport|fisiere] [--poze DIR]
 
@@ -27,12 +27,13 @@ OPEN = "document.getElementById('intreb').open"
 UP, LYING = {"width": 390, "height": 844}, {"width": 844, "height": 390}
 
 
-def switched_on():
+def switched(old, new):
+    """Another page, with one word of it changed."""
     text = open(PAGE, encoding="utf-8").read()
-    assert text.count("const AVERTIZARE = false;") == 1
+    assert text.count(old) == 1
     path = os.path.join(tempfile.mkdtemp(prefix="telecomanda-avertizare-"), "telecomanda.html")
     with open(path, "w", encoding="utf-8") as f:
-        f.write(text.replace("const AVERTIZARE = false;", "const AVERTIZARE = true;"))
+        f.write(text.replace(old, new))
     return path
 
 
@@ -43,7 +44,7 @@ class Busy:
         self.dir = tempfile.mkdtemp(prefix="telecomanda-lista-")
         self.file, self.list = os.path.join(self.dir, "rulare"), os.path.join(self.dir, "raport")
         self.now(running)
-        os.environ["TELECOMANDA_PAGINA"] = ON if page_on else PAGE
+        os.environ["TELECOMANDA_PAGINA"] = PAGE if page_on else OFF
         self.s = Setup("--scena", "liniste", "--rulare", self.file, "--raport-lista", self.list, *(["--avertizare"] if on else []), *args)
         size = phone or {"width": 1280, "height": 900}
         self.context = browser.new_context(viewport=size, **({"device_scale_factor": 2, "is_mobile": True, "has_touch": True} if phone else {}))
@@ -52,7 +53,7 @@ class Busy:
         self.page.on("pageerror", lambda e: self.errors.append(str(e)))
         connect(self.page, self.s)
         state(self.page, "conectat")
-        until(self.page, "cifre.nou && cifre.cadre.length > 0")
+        until(self.page, ("cifre.nou === false" if "--vechi" in args else "cifre.nou") + " && cifre.cadre.length > 0")
         if take:
             self.take()
 
@@ -121,7 +122,7 @@ def orders(r):
 
 
 def off(browser, pictures):
-    # As handed over: the page off, the OS on; the page on, the OS off; both off.
+    # The page off, the OS on; as handed over, the OS off; both off.
     for page_on, on in [(False, True), (True, False), (False, False)]:
         b = Busy(browser, on=on, page_on=page_on, take=False)
         b.ask()
@@ -131,6 +132,16 @@ def off(browser, pictures):
         new = [w for w in r["cuvinte"] if w in ("stiu", "da", "nu")]
         check(f"W2 pagina {'aprinsa' if page_on else 'oprita'}, OS-ul {'pornit' if on else 'oprit'}: refuzat, ca azi; nimic nou",
               "refuzat" in said and "randul 3 din 6" in said and not opened and not new and b.lines() == [], said)
+    # The page as handed over, with today's OS: its frames, its rows (A2 of step T2-d).
+    b = Busy(browser, TRAINING, "--vechi", "--spune", on=False, take=False)
+    lines, put = [], b.s.os.lines.put
+    b.s.os.lines.put = lambda ln: (lines.append(ln), put(ln))
+    b.ask()
+    until(b.page, "!document.getElementById('vorba').hidden")
+    said, opened = shown(b.page), b.page.evaluate(OPEN)
+    b.end()
+    asked = [ln for ln in lines if ln.startswith("os-de-proba: rand control")]
+    check("A2 pagina aprinsa, OS-ul de azi (CEC2): refuzat, ca azi; randul „control” neschimbat", "randul 3 din 6" in said and not opened and asked == ["os-de-proba: rand control"], asked)
     b = Busy(browser, "liber", on=False, page_on=False)
     b.page.keyboard.press("Escape")
     r = b.end()
@@ -445,13 +456,13 @@ def files(browser, pictures):
 
 
 def main():
-    global ON
+    global OFF
     ap = argparse.ArgumentParser()
     parts = {"oprita": off, "vazut": seen, "apasat": pressed, "taste": dangerous, "comenzi": stopping, "singur": alone, "rand": another, "raport": report, "fisiere": files}
     ap.add_argument("--doar", choices=list(parts))
     ap.add_argument("--poze")
     a = ap.parse_args()
-    ON = switched_on()
+    OFF = switched("const AVERTIZARE = true;", "const AVERTIZARE = false;")
     if a.poze:
         os.makedirs(a.poze, exist_ok=True)
     with sync_playwright() as p:

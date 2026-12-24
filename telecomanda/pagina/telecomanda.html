@@ -235,6 +235,12 @@
       <button id="b-legari" aria-expanded="false" aria-controls="legari" hidden>Legările</button>
     </div>
     <ul id="legari" hidden></ul>
+    <div class="rand" id="r-codul" hidden>
+      <input id="codul" type="password" autocomplete="one-time-code" autocapitalize="off" spellcheck="false" maxlength="48" aria-label="codul tău de control"
+        placeholder="codul tău de control">
+      <button id="b-codul" class="principal">Trimite codul</button>
+      <span id="codul-text"></span>
+    </div>
     <div class="rand" id="r-parola" hidden>
       <input id="parola" type="text" inputmode="numeric" autocomplete="off" aria-label="parola de pe ecranul OS-ului"
         placeholder="parola de pe ecranul OS-ului">
@@ -1104,7 +1110,7 @@ const Ecran = (() => {
 
   // One session over a byte transport. `trimite(bytes)` sends raw bytes; the owner calls `primit(bytes)` with what
   // arrives and gets the events: text(t), salut(ce stie, ms), mod(m), cadru(info), verificat(ok, number), copiere(t),
-  // copiat(), nestiuta(key, modifiers), avertizare(number, seconds, fields), intreaba(number, seconds, kind, what), viu(n), legari(text), placa(word, frames), eroare(why), gata(why, definitiv).
+  // copiat(), nestiuta(key, modifiers), avertizare(number, seconds, fields), cod(left), intreaba(number, seconds, kind, what), viu(n), legari(text), placa(word, frames), eroare(why), gata(why, definitiv).
   class Sesiune {
     constructor(cheie, doarVedere, trimite, ev) {
       this.cheie = C.utf8(cheie.trim());
@@ -1258,6 +1264,8 @@ const Ecran = (() => {
       } else if (tip === "AVZ ") {
         const [cap, ...randuri] = text(b.subarray(4)).split("\n"), [nr, s] = cap.split(" ").map(Number);
         this.ev.avertizare(nr, s || 0, Object.fromEntries(randuri.map((r) => [r.split(" ", 1)[0], r.slice(r.indexOf(" ") + 1)])));
+      } else if (tip === "COD ") {
+        this.ev.cod(Number(text(b.subarray(4))) || 0);
       } else if (tip === "INT ") {
         const [, nr, s, fel, ce] = /^(\d+) (\d+) (\S+) ?(.*)$/s.exec(text(b.subarray(4))) || [];
         if (nr) this.ev.intreaba(Number(nr), Number(s), fel, ce);
@@ -1329,8 +1337,11 @@ if (typeof document !== "undefined") (() => {
   const STORE = "telecomanda.cheie", STORE_NUME = "telecomanda.nume", STORE_DOAR = "telecomanda.doar";
   // Pairing with a code from the monitor (telecomanda/IMPERECHERE.md). Off until Adrian says yes and the OS has its side.
   const IMPERECHERE = false;
-  // Control while the GPU works, with a warning (telecomanda/CONTROL-CU-AVERTIZARE.md). Off until the OS has its side and the center says so.
-  const AVERTIZARE = false;
+  // Control while the GPU works, with a warning (telecomanda/CONTROL-CU-AVERTIZARE.md). It shows only with an OS that says
+  // `avertizare` in its greeting, and that is switched on at the computer's own keyboard.
+  const AVERTIZARE = true;
+  // A code of the user's own that control asks for too (telecomanda/PROTOCOL.md section 15). Off until Adrian says yes.
+  const COD_CONTROL = false;
   const DOAR = "#doar-privit"; // the address of the second entry of the icon's menu
   let ses = null, ws = null, ctx = null, imagine = null, desenat = false;
   let ultimul = 0;           // when the last bytes came
@@ -1344,7 +1355,7 @@ if (typeof document !== "undefined") (() => {
   let control = false;       // the OS does what the mouse and the keys here say
   // Numbers for the header and for the test (`window.cifre`): never the key, never what is on the screen.
   const cifre = window.cifre = { cadre: [], octeti: [], cost: [], clic: [], taste: [], miscari: [], verificat: [], nou: null, legari: 0, cazut: [], reluat: [],
-    schimb: [], copiat: [], buget: 65536, fereastra: 0, dus: [], texte: [], lista: "", placa: [], poze: [], nestiute: [], intors: [], intrebari: [] };
+    schimb: [], copiat: [], buget: 65536, fereastra: 0, dus: [], texte: [], lista: "", placa: [], poze: [], nestiute: [], intors: [], intrebari: [], coduri: [] };
   const tine = (lista, v) => { lista.push(v); if (lista.length > 4000) lista.shift(); };
 
   function stare(text, fel) {
@@ -1508,6 +1519,39 @@ if (typeof document !== "undefined") (() => {
     const [cod, mod] = ce.split(" "), nume = fel === "tasta" ? numeTasta(cod, Number(mod)) : "comanda";
     aratIntrebare({ fel: "int", nr, secunde, ce: nume }, `${fel === "tasta" ? nume : "Comanda asta"} poate opri ce lucrează placa`, fel === "tasta" ? randul(lucru || {}) : ce,
       [lucru && pierderea(lucru)], fel === "tasta" ? "trimite " + nume : "rulează comanda");
+  }
+
+  // ----- The control code (PROTOCOL.md section 15) -----
+  // Never kept, never in the messages; the field is empty as soon as it is not asked for, or not looked at.
+  let coduri = 0;            // how many were sent since the last question
+  function cereCodul(mai) {
+    if (!COD_CONTROL || control) return;
+    tine(cifre.coduri, mai);
+    $("codul-text").textContent = (coduri ? "nu e bun; " : "") + (mai === 1 ? "mai ai o singură încercare" : `mai ai ${mai} încercări`);
+    coduri = 0;
+    comenzi(true);
+    $("r-codul").hidden = false;
+    $("codul").focus();
+  }
+  function ascundeCodul() {
+    $("codul").value = "";
+    $("r-codul").hidden = true;
+  }
+  function trimiteCodul() {
+    const cod = $("codul").value.trim();
+    if (!cod) return;
+    coduri = 1;
+    ascundeCodul();
+    $("codul").blur();
+    trimite("cod " + cod);
+  }
+
+  // What the page can ask for besides the control itself, said only to an OS that knows it.
+  function cereControl() {
+    const stie = (cuvant) => !!ses && ses.stie.has(cuvant);
+    coduri = 0;
+    ascundeCodul();
+    trimite("control" + (AVERTIZARE && stie("avertizare") ? " avertizare" : "") + (COD_CONTROL && stie("cod") ? " cod" : ""));
   }
 
   function trimite(line) {
@@ -1806,6 +1850,7 @@ if (typeof document !== "undefined") (() => {
     legatura("", "");
     $("b-reia").hidden = true;
     $("r-parola").hidden = true;
+    ascundeCodul();
     if (document.body.classList.contains("plin")) plin(false);
     $("intrare").hidden = false;
     $("ecran").hidden = true;
@@ -1838,6 +1883,7 @@ if (typeof document !== "undefined") (() => {
     ascunsCeas = Date.now();
     intoarceri++;
     lasa();
+    $("codul").value = "";
     const s = ses, dinainte = s && s.tacuta; // hidden again before the gate opened: what was to be said stays
     if (!dinainte) [rupt, aveaControl, lasate] = ["", control, s ? s.schimb.fisiere() : []];
     if (s) s.schimb.tine();
@@ -1974,6 +2020,7 @@ if (typeof document !== "undefined") (() => {
     $("cifre").textContent = "";
     legatura("", "");
     $("r-parola").hidden = true;
+    ascundeCodul();
     $("b-reia").hidden = false;
     const pauza = PAUZE[Math.min(incercari++, PAUZE.length - 1)] * 1000;
     reiaLa = acum + pauza;
@@ -2058,6 +2105,7 @@ if (typeof document !== "undefined") (() => {
         if (/^CONTROL REFUZAT/.test(t)) {
           const deCe = t.replace(/^CONTROL REFUZAT:?\s*/, "").trim();
           lucru = null;
+          ascundeCodul();
           anunta("control refuzat de OS" + (deCe ? ": " + deCe : ""), true);
           stare("doar vedere; control refuzat", "mediu");
         }
@@ -2084,6 +2132,7 @@ if (typeof document !== "undefined") (() => {
       copiat: copiatInOS,
       nestiuta,
       avertizare,
+      cod: cereCodul,
       intreaba,
       mod: (m) => {
         cuControl(m === "control");
@@ -3402,7 +3451,9 @@ if (typeof document !== "undefined") (() => {
     for (const fel of ["contextmenu", "mousedown", "mouseup", "auxclick"]) {
       panza.addEventListener(fel, (e) => poate("mouse") && e.preventDefault());
     }
-    $("b-control").onclick = () => trimite(AVERTIZARE && ses && ses.stie.has("avertizare") ? "control avertizare" : "control");
+    $("b-control").onclick = cereControl;
+    $("b-codul").onclick = trimiteCodul;
+    $("codul").onkeydown = (e) => { if (e.key === "Enter") trimiteCodul(); };
     $("b-renunt").onclick = () => raspunde(false);
     $("intreb").addEventListener("cancel", (e) => { // Esc, or `back` on a phone
       e.preventDefault();

@@ -1,7 +1,7 @@
 # Controlul cât lucrează placa, cu avertizare — propunere
 
 **Scris de:** sesiunea `telecomanda`, 24 dec 2026, la nota centrului de la 19:46 (hotărârea lui Adrian de la 19:45: controlul merge și când placa nu e liberă, cu o avertizare, doar la nevoie).
-**Starea:** construit și probat în simulator, **oprit** în amândouă locurile (pagina: `AVERTIZARE = false`; OS-ul: nu spune `avertizare` la salut). În OS intră doar prin sesiunea OS, cu probă în QEMU. Legarea rămâne cea de azi, cu cheia de azi.
+**Starea:** „da” de la centru la 1, 2 și 3 din §F (24 dec, 22:39). Probat în simulator; **în pagină e aprins** (T2-d), dar nu se vede nimic până când OS-ul are partea lui și comutatorul pornit. În OS intră doar prin sesiunea OS, cu probă în QEMU. Legarea rămâne cea de azi, cu cheia de azi.
 
 ## Pe scurt
 1. Ceri controlul → pagina îți arată **ce rulează, de când și ce se poate strica**. Primești tastatura doar dacă **ții apăsat 1,5 secunde** pe „știu, vreau controlul”.
@@ -67,7 +67,7 @@ Codul OS-ului nu e în drepturile acestei sesiuni, deci **n-am citit eu codul**:
 
 **Fără el lângă calculator se poate azi:** privitul, prin rețeaua privată, în orice pornire. **Nu se poate:** controlul, din cauza ultimului rând. Cu avertizarea făcută, rămâne singura piedică. Cum pornește controlul când nu e nimeni acolo e hotărârea rezervată lui Adrian și centrului, în chat (nota de la 03:01); n-am scris aici o cale.
 
-**Piedica ieftină cerută de centru, fără să schimbe felul de legare:** cheia de azi rămâne pentru legare și privit, iar controlul cere **în plus un cod al lui Adrian**, pus de el la tastatura calculatorului și păzit ca fișierul cheii. Telefonul nu-l ține minte. După câteva coduri greșite, controlul rămâne închis până îl deschide cineva de la calculator. Pentru legarea de azi nu se schimbă niciun octet. Nu e construită: așteaptă un „da”.
+**Piedica ieftină cerută de centru, fără să schimbe felul de legare:** cheia de azi rămâne pentru legare și privit, iar controlul cere **în plus un cod al lui Adrian**, pus de el la tastatura calculatorului și păzit ca fișierul cheii. Telefonul nu-l ține minte. După câteva coduri greșite, controlul rămâne închis până îl deschide cineva de la calculator. Pentru legarea de azi nu se schimbă niciun octet. E pregătită, **oprită și nelegată** (`cod/`, `PROTOCOL.md` §15): hotărârea e a lui Adrian.
 
 ## E. Ce cere de la sesiunea OS
 Pașii, unul câte unul: `avertizare/README.md`; forma pe fir: `PROTOCOL.md` §14; nota: `predare/T2c-cyber-universe.md`. Întrebările:
@@ -76,12 +76,12 @@ Pașii, unul câte unul: `avertizare/README.md`; forma pe fir: `PROTOCOL.md` §1
 3. Ce comenzi din Terminal opresc, repornesc sau pornesc ceva pe placă? Lista lor o știe doar OS-ul.
 4. Se poate opri o comandă din Terminal înainte să ruleze, ca să întrebe? Dacă nu: refuzată prima dată, făcută dacă e scrisă din nou după „da”.
 
-## F. Ce are de hotărât centrul (sau Adrian)
-| Nr. | Întrebarea | Propunerea mea |
-|---|---|---|
-| 1 | Avertizarea și piedicile, așa cum sunt? | da |
-| 2 | „Repornește” rămâne refuzată cât lucrează placa? | da |
-| 3 | Fișierele așteaptă placa liberă? | da |
-| 4 | Codul de control, în plus față de cheie? | da |
+## F. Hotărârile
+| Nr. | Întrebarea | Propunerea mea | Răspunsul centrului, 24 dec, 22:39 |
+|---|---|---|---|
+| 1 | Avertizarea și piedicile, așa cum sunt? | da | **da** |
+| 2 | „Repornește” rămâne refuzată cât lucrează placa? | da | **da** |
+| 3 | Fișierele așteaptă placa liberă? | da | **da** |
+| 4 | Codul de control, în plus față de cheie? | da | o hotărăște Adrian; până atunci pregătit, oprit și nelegat |
 
-**Probele:** `predictii/T2c.md`, `simulator/README.md` („T2-c”). Totul **SIMULARE în cloud**.
+**Probele:** `predictii/T2c.md`, `predictii/T2d.md`, `simulator/README.md` („T2-c”, „T2-d”). Totul **SIMULARE în cloud**.

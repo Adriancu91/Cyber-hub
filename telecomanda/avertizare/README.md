@@ -1,6 +1,6 @@
 # avertizare — controlul cât lucrează placa, partea OS-ului (T2-c)
 
-**Oprită:** `Guard::new(false)` refuză ca azi. Se pornește doar după „da”-ul adus de centru și cu comutatorul pus de Adrian la tastatura calculatorului (`../CONTROL-CU-AVERTIZARE.md`).
+**Starea:** „da” de la centru (24 dec, 22:39); o leagă sesiunea OS. Implicit rămâne oprită: `Guard::new(false)` refuză ca azi, până pune Adrian comutatorul la tastatura calculatorului (`../CONTROL-CU-AVERTIZARE.md`).
 **Ce face:** spune când se dă controlul peste un rând care rulează, ține pe loc Esc, Ctrl + C și comenzile de oprire până la încă un „da”, încheie controlul după 5 minute, dă rândurile pentru raportul listei.
 **De ce depinde:** de nimic. `no_std + alloc`, fără `unsafe`. Nu dă ea controlul: parola și poarta de azi rămân ale OS-ului.
 

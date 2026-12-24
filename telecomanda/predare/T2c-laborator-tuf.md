@@ -1,5 +1,7 @@
 # PREDARE → laborator-tuf: pagina cu avertizarea, stinsă (T2-c, C-211)
 
+> **Înlocuită de `T2d-laborator-tuf.md`** (24 dec): avertizarea e acum aprinsă în pagină.
+
 **Ce:** aceeași pagină, `telecomanda/pagina/telecomanda.html`, mai nouă. **Înlocuiește** pagina din notele dinainte. Suma: în `stare/telecomanda.md`.
 **Pe TUF nu se schimbă nimic acum.** Releul și antetul rămân. Partea nouă e stinsă (`AVERTIZARE = false`): pagina se poartă ca aceea din T1-e.
 

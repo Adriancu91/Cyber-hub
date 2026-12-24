@@ -3,7 +3,7 @@
 **Scris de:** sesiunea `telecomanda`, 24 dec 2026. Numerele de aici sunt fixe: o schimbare = versiunea 2.
 **Pe ce stă:** pe plicul „CYBER-ECRAN 1” care există deja în OS, în releu și în pagina de telefon (`TEREN.md` §1): aceleași salut, criptare și lungimi. Versiunea 1 adaugă **un cadru nou (`CEC3`)**, **mouse și taste adevărate** și **frâna pentru legături lente**.
 Confirmat de centru pe 24 dec, 03:01 (`COADA.md`).
-**Ce e probat, în SIMULARE:** cadrul `CEC3` (§3) cu `codec/`; de la T0-d și salutul (§2), frâna (§5), semnul de viață, `MOD` și rândurile `m`, `k`, `t` cu pagina și OS-ul de probă (`simulator/`); de la T1 și reluarea (§6); de la T2 tot §4, cu `intrari/`; de la T4 §10, cu `schimb/`; de la T5 §11, cu `legari/`; de la T6 §12, cu `plafon/`; §13, **oprit** până la „da”-ul lui Adrian, cu `imperechere/`; de la T2-c §14, **oprit** și el, cu `avertizare/`; `NUT `, `dreapta` și limita textului copiat (**[T2-b]**: adăugate după răspunsurile integratorului din codul OS-ului) cu `simulator/proba_azi.py`. Rândurile marcate **[T0-d]**, **[T1]**, **[T2]**, **[T3]**, **[T4]**, **[T5]**, **[T6]** sunt lămuriri adăugate atunci; niciun număr nu s-a schimbat.
+**Ce e probat, în SIMULARE:** cadrul `CEC3` (§3) cu `codec/`; de la T0-d și salutul (§2), frâna (§5), semnul de viață, `MOD` și rândurile `m`, `k`, `t` cu pagina și OS-ul de probă (`simulator/`); de la T1 și reluarea (§6); de la T2 tot §4, cu `intrari/`; de la T4 §10, cu `schimb/`; de la T5 §11, cu `legari/`; de la T6 §12, cu `plafon/`; §13, **oprit** până la „da”-ul lui Adrian, cu `imperechere/`; de la T2-c §14, cu `avertizare/`; de la T2-d §15, **oprit și nelegat**, cu `cod/`; `NUT `, `dreapta` și limita textului copiat (**[T2-b]**: adăugate după răspunsurile integratorului din codul OS-ului) cu `simulator/proba_azi.py`. Rândurile marcate **[T0-d]**, **[T1]**, **[T2]**, **[T3]**, **[T4]**, **[T5]**, **[T6]** sunt lămuriri adăugate atunci; niciun număr nu s-a schimbat.
 
 ## 1. Plicul (neschimbat)
 - OS → pagină: **mesaje** = 4 octeți lungime (little-endian) + corp. Primii 4 octeți ai corpului spun felul: `TXT `, `CEC2`, `HSH `, `CLP `, `FIS `, `FIB ` (de azi) și cele noi: `SAL `, `CEC3`, `MOD `, `VIU `, `CUR `, iar pentru §10 `COP `, `INC `, `BUC `, `SUM `, `PRI `, `GTA `, `NUA `, `LIS `, pentru §11 `LEG `, iar pentru §12 `PLC `; pentru §4 și `NUT ` (**[T2-b]**), pentru §13 `IMP `, iar pentru §14 `AVZ ` și `INT `.
@@ -301,8 +301,8 @@ Un cod mort nu mai e încercat la salut, deci răspunsul e cel de la o cheie gre
 - Un aparat scos cât e legat: `TXT OPRIT: aparatul a fost scos`, apoi sesiunea închisă (§6).
 - Controlul: `imperechere/src/control.rs`, după tabelul din `IMPERECHERE.md` §4; refuzul vine ca `TXT CONTROL REFUZAT: <de ce>`.
 
-## 14. Controlul cât lucrează placa, cu avertizare [T2-c] — **oprit**, așteaptă centrul
-Ce și de ce: `CONTROL-CU-AVERTIZARE.md`. Partea OS-ului e gata scrisă: `avertizare/` (Rust, `no_std + alloc`); în pagină e scrisă și ea, dar stinsă (`AVERTIZARE = false`). Doar dacă OS-ul a spus la salut `avertizare`; atunci spune și `mouse`, `taste`, `text`.
+## 14. Controlul cât lucrează placa, cu avertizare [T2-c] — „da” de la centru (24 dec, 22:39), așteaptă sesiunea OS
+Ce și de ce: `CONTROL-CU-AVERTIZARE.md`. Partea OS-ului e gata scrisă: `avertizare/` (Rust, `no_std + alloc`); în pagină e aprinsă de la T2-d. Se vede doar dacă OS-ul a spus la salut `avertizare`; atunci spune și `mouse`, `taste`, `text`.
 
 ### 14.1 Rândurile paginii
 | Rândul | Ce |
@@ -351,4 +351,25 @@ control avertizare        →  AVZ 1 60
 stiu 1                    →  TXT CONTROL: … (parola, ca azi)
 k 9 1 Escape 0            →  INT 2 30 tasta Escape 0
 da 2                      →  (Esc, o dată)
+```
+
+## 15. Codul de control [T2-d] — **oprit și nelegat**, hotărârea e a lui Adrian
+Un cod pus de Adrian la tastatura calculatorului, cerut **în plus** față de tot ce cere azi controlul. Biblioteca: `cod/`; în pagină e stins (`COD_CONTROL = false`). Doar dacă OS-ul a spus la salut `cod`. Salutul, cheia și privitul nu se schimbă cu niciun octet.
+
+| Rândul / mesajul | Ce |
+|---|---|
+| pagina: `control cod`, `control avertizare cod` | pagina știe să ceară codul. Fără cuvântul `cod`, un OS care are un cod pus refuză, cu motivul |
+| OS: `COD <n>` | scrie codul; mai sunt `n` încercări (1–5). Vine după avertizare și înainte de parolă; din nou după un cod greșit, cu `n` mai mic |
+| pagina: `cod <textul>` | codul, așa cum l-a scris omul: 6–32 de litere și cifre; majusculele, spațiile și liniuțele nu contează |
+
+- Cod bun: urmează parola, ca azi (`TXT CONTROL: …`). E bun 3 minute și pentru un singur control; la următorul se cere din nou.
+- `n` greșeli la rând = 5: `TXT CONTROL REFUZAT: codul de control e inchis; se deschide de la tastatura calculatorului`. Rămâne așa și după o repornire. Privitul merge.
+- Ce nu poate fi un cod (prea scurt, alte semne) nu se numără. 3 minute fără răspuns: `cere din nou controlul`.
+- Pagina nu ține minte codul și nu-l scrie în mesaje; OS-ul nu-l scrie în niciun jurnal.
+
+Exemplu (proba `the_example_in_the_document`):
+```
+control avertizare cod    →  COD 5            (placa e liberă: fără avertizare)
+cod casa42 galben         →  COD 4
+cod casa42 verde          →  TXT CONTROL: …   (parola, ca azi)
 ```

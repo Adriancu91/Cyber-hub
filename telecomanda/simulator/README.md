@@ -23,7 +23,8 @@
 | `proba_t1c.py` | proba T1-c: fila ascunsă nu trimite nicio intrare; la întoarcere pagina o spune înainte (`repede`, `fisier`, `fereastra`); cere `--spune` în OS-ul de probă |
 | `proba_t1d.py` | proba T1-d: fișierul început se termină și cu fila ascunsă, fără control; nimic nou nu pornește (cu limitele scurtate; `fereastra` = cele 10 minute adevărate) |
 | `proba_t1e.py` | proba T1-e: fișierele rămase la rând pornesc doar când omul apasă |
-| `src/rulare.rs`, `proba_t2c.py` | lista care „lucrează” (`--rulare`, `--raport-lista`, `--avertizare`, cu `../avertizare`) și proba T2-c: controlul cu avertizare, cu pagina aprinsă doar aici (`--doar taste` pentru o singură parte; `--poze <dosar>`) |
+| `src/rulare.rs`, `proba_t2c.py` | lista care „lucrează” (`--rulare`, `--raport-lista`, `--avertizare`, cu `../avertizare`) și proba T2-c: controlul cu avertizare, cu pagina așa cum se predă (`--doar taste` pentru o singură parte; `--poze <dosar>`) |
+| `src/cod.rs`, `proba_cod.py` | codul de control (`--cod`, `--tastatura`, cu `../cod`) și proba lui, cu pagina aprinsă doar aici |
 | `proba_azi.py` | proba T2-b: un OS care știe mai puțin (`--taste-azi`, `--memorie`, `--refuza`) și mărirea comodă pe telefon |
 | `proba_t5b.py` | proba T5-b: butoanele grele deoparte, modul scris mereu, trasul dincolo de margine, harta mică |
 | `src/perechi.rs`, `src/bin/patrat.rs` | aparatele și împerecherea OS-ului de probă, cu `../imperechere` (`--impereche`, `--aparate`, `--tastatura`, `--lucru`, `--grabit`); unealta care dă probelor cheile și pătratul |
@@ -47,6 +48,7 @@ python3 proba_t1d.py                                             # ~6 minute; --
 python3 proba_t1e.py                                             # ~6 minute; --doar r5 pentru una singură; --poze <dosar>
 python3 proba_imperechere.py                                     # ~2 minute
 python3 proba_t2c.py                                             # ~4 minute
+python3 proba_cod.py                                             # ~1 minut; --doar urme pentru una singură
 pip install zxing-cpp numpy pillow && python3 proba_patrat.py    # câteva secunde; și proba dinainte îl cere
 ./target/release/ab                                              # ~30 de secunde, cu calculatorul liber
 xvfb-run -a -s "-screen 0 1280x1024x24" python3 proba_t5.py     # ~2 minute; cere Xvfb și Chromium-ul întreg
@@ -428,3 +430,22 @@ Predicțiile: `../predictii/T2c.md`; propunerea: `../CONTROL-CU-AVERTIZARE.md`. 
 **Proba probei:** biblioteca stricată în 5 feluri (fără oprire la alt rând, parola fără „știu”, Esc fără întrebare, răspuns târziu la fiecare dintre cele două avertizări): toate prinse. Pagina stricată în 6 feluri (apăsare prea scurtă, „da” la primul Enter, „Renunț” care confirmă, întrebarea care nu se închide, antetul fără roșu, avertizarea cerută și cu pagina stinsă): toate prinse.
 **NU-ul din T1-c (J5, fereastra adevărată):** la întoarcere poarta tastelor s-a deschis la 101 ms, iar limita e 100. Rulat apoi pe amândouă paginile: cea nouă, 4 din 27 peste limită, mediana 74 ms; cea de dinainte, 2 din 26, mediana 63 ms. Limita tremură și fără schimbarea de azi; o încetinire de ~10 ms nu pot s-o exclud. Ce apără proba (nicio tastă înainte să se vadă vorba) a ieșit bine în toate cele 9 rulări citite întreg; la celelalte am citit doar timpul porții
 **Neprobat aici:** ce face OS-ul adevărat cu Esc și cu tastele în mijlocul unei antrenări; raportul și ceasul lui; telefonul adevărat.
+
+## T2-d: avertizarea aprinsă; codul de control, pregătit și oprit (24–25 dec 2026) — SIMULARE în cloud
+Predicțiile: `../predictii/T2d.md`. Avertizarea: „da” de la centru, 24 dec, 22:39; pagina probată e **chiar cea care se predă**. Codul de control: hotărârea e a lui Adrian; e aprins doar în probă și nu e legat nicăieri în OS.
+| Nr. | Ce | A ieșit | |
+|---|---|---|---|
+| A1 | T2-c din nou, cu pagina aprinsă | W2–W10 trec, fără altă schimbare în avertizare | DA |
+| A2 | pagina aprinsă cu un OS care nu știe avertizarea și cu OS-ul de azi (`CEC2`) | refuzat, ca azi; rândul trimis e tot `control`; nicio fereastră | DA |
+| K1 | biblioteca, un milion de lucruri în orice ordine | 0 „da” fără codul pus; niciodată a șasea încercare; greșelile scrise rămân după o repornire (49 710 reporniri) | DA |
+| K2 | o încercare de cod | 67–94 ms, patru rulări ale bibliotecii; 71–84 ms în OS-ul de probă | DA, la limită |
+| K3 | codul oprit în pagină, în OS, în amândouă; niciun cod pus | nimic nou pe fir; OS cu cod și pagina stinsă: refuzat, cu motivul | DA |
+| K4 | câmpul pe telefon (390 × 844, 360 × 640, culcat) și pe calculator | se vede fără derulare, 44 pixeli | DA |
+| K5 | cod bun, greșit, 5 greșite, repornire, deschidere de la calculator, alt cod pus între timp, fișier stricat | parola ca azi; spune câte mai sunt; închis, cu motivul, și după repornire; merge din nou după deschidere; fișier stricat = închis | DA |
+| K6 | cu avertizarea | avertizare → cod → parolă; parola nu apare pe monitor înainte de cod; rând nou al listei: „cere din nou” | DA |
+| K7 | controlul cerut din nou | iar codul | DA |
+| K8 | codul, căutat în pagină, în ce ține minte navigatorul, în tot ce scriu OS-ul de probă și releul | nicăieri | DA |
+| V | T0-d (`--scurt`), T1, T1-b – T1-e, T2 (și în fereastră adevărată), T2-b, T3–T6, T5-b, împerecherea, decodorul | trec; C11 rămâne NU (6,5 cadre / s), știut. Probele lungi din T1-b și T1-d (8–15 minute) nu s-au rulat din nou |
+
+**Proba probei:** biblioteca stricată în 9 feluri și pagina în 5: toate prinse.
+**Neprobat aici:** OS-ul adevărat, QEMU; dacă tastatura telefonului adevărat propune să țină minte codul.

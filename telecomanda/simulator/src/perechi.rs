@@ -21,6 +21,8 @@ pub struct Desk {
     say: Vec<String>,
     begun: Instant,
     hurry: u64,
+    /// The control code: see `cod.rs`.
+    pub code: crate::cod::Code,
 }
 
 pub type Shared = Arc<Mutex<Desk>>;
@@ -71,6 +73,7 @@ impl Desk {
                 self.devices.set_control(id, f.get(2) == Some(&"da"));
                 self.write();
             }
+            "cod" => self.code.pressed(line.split_once(' ').map_or("", |l| l.1)),
             _ => {}
         }
     }
@@ -95,6 +98,7 @@ pub fn start(a: &Args) -> Shared {
         say: Vec::new(),
         begun: Instant::now(),
         hurry: a.hurry,
+        code: crate::cod::Code::open(a.code.clone()),
     };
     if a.pair.is_some() {
         desk.new_code();
