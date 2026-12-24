@@ -1,0 +1,18 @@
+# SIM-G2, punctul (2): aceeași probă la vocabularul 16.384 — predicția și regula (scrise ÎNAINTEA rulării la 16.384)
+
+`e25-memoria`, 24 dec 2026, ~14:40, înaintea oricărei generări la 16.384 și înaintea verdictului de la 4.096 (reglajul de la 4.096 încă rula). **SIMULARE pe procesor.**
+
+## Ce se rulează
+- Datele de 16.384 din SIM-M1 (același text, același BPE, `rezultate/MANIFEST-v16384.json`; paza: manifestul refăcut identic). Modelele B0 16.384 sămânța 1 și 2 (două treceri prin A), reantrenate; paza: notele identice la bit cu `rezultate/simM1/B0-v16384-s*.json`.
+- Tabelul tăiat `a34 + b` (`s3,t`) numărat pe A la 16.384; α = 4, λ₀ = 0,4 (cele alese pe reglaj la SIM-M1 pentru 16.384; nu le reglez aici).
+- **Brațele (cererea centrului: doar trei):** memoria oprită / `a34 + b` simplu / **cea mai bună frână de la 4.096**, cu **aceiași parametri** (fără reglaj nou la 16.384; dacă la Kronos s-ar lega, parametrii se aleg pe reglajul lui). „Cea mai bună” = regula scrisă acum: dintre frânele care la 4.096 ating ținta la argmax (NU STRICĂ + repetările cel mult jumătate din oprit), cea cu cel mai mic a1 la argmax; dacă niciuna nu atinge ținta, cea cu cel mai mic a1 la argmax (și o spun).
+- Argmax și 0,8; două semințe ale modelului; la 0,8 și `oprit` cu tragerile 2 (pentru zgomot). Aceleași 200 de începuturi (fereastra `i · 6`; la 16.384 ferestrele de 129 de simboluri acoperă mai mult text).
+- Măsurile, zgomotul și pragul: exact ca SIM-G / SIM-G2 la 4.096.
+
+## Ce cred că iese
+- **`a34 + b` simplu la argmax strică și la 16.384**, la fel de tare sau mai tare: simbolurile mai lungi fac contextul de 4 mai „unic” (mai multe contexte cu o singură urmare), deci recitarea pornește mai ușor. Cred a1 +120–180 %, a2 de la ~10 la ~120–170.
+- **Frâna** păstrează la 16.384 cam aceeași scădere a copierii ca la 4.096 (dacă la 4.096 a ajuns la țintă, cred că ajunge și aici, poate „nedovedit” la a2).
+- La 0,8: `a34 + b` simplu cu aceeași creștere ca la 4.096 (~+25–35 % la a1), deci la limită; frâna sub prag.
+
+## Ce nu va spune
+Același model mic; vocabularul de 16.384 e învățat pe doar 3 MB de text, deci nu e vocabularul lui Kronos, ci doar aceeași mărime. Fără reglaj la 16.384, o frână care nu trece aici poate trece cu alți parametri.
