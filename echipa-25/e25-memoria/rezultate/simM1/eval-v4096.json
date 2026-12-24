@@ -1,0 +1,245 @@
+{
+ "vocab": 4096,
+ "fereastra": 129,
+ "tinte_proba": 160256,
+ "tinte_reglaj": 162816,
+ "octeti_proba": 496502.0,
+ "octeti_reglaj": 496199.0,
+ "tabele": {
+  "T1": {
+   "simboluri": 2593864,
+   "V": 4096,
+   "K": 4,
+   "octeti": 94201040,
+   "secunde_construire": 1.0044,
+   "niveluri": [
+    {
+     "k": 1,
+     "contexte": 4035,
+     "perechi": 380562
+    },
+    {
+     "k": 2,
+     "contexte": 380562,
+     "perechi": 1342240
+    },
+    {
+     "k": 3,
+     "contexte": 1342240,
+     "perechi": 1947417
+    },
+    {
+     "k": 4,
+     "contexte": 1947417,
+     "perechi": 2229183
+    }
+   ]
+  },
+  "T2": {
+   "simboluri": 7846524,
+   "V": 4096,
+   "K": 4,
+   "octeti": 236810272,
+   "secunde_construire": 2.734,
+   "niveluri": [
+    {
+     "k": 1,
+     "contexte": 4043,
+     "perechi": 666911
+    },
+    {
+     "k": 2,
+     "contexte": 666911,
+     "perechi": 3143714
+    },
+    {
+     "k": 3,
+     "contexte": 3143713,
+     "perechi": 5224621
+    },
+    {
+     "k": 4,
+     "contexte": 5224620,
+     "perechi": 6325605
+    }
+   ]
+  }
+ },
+ "parte_vazut": 0.022925818690095846,
+ "parte_categorii": {
+  "continuare": 0.5127545926517572,
+  "inceput_cuvant": 0.32912340255591055,
+  "nume": 0.11404877196485623,
+  "cifre": 0.044073232827476036
+ },
+ "seminte": {
+  "1": {
+   "B0_proba": 2.0365295834364514,
+   "B0_reglaj": 2.0511383714379043,
+   "T1": {
+    "alfa": 4,
+    "lambda": 0.4,
+    "grila_largita": false,
+    "la_margine_dupa_largire": false,
+    "reglaj_bpb": 1.8445625827211514,
+    "proba_bpb": 1.8418679972660787,
+    "castig": -0.0955849538124065,
+    "tabel_singur_proba_bpb": 2.407058038493235,
+    "lambda0_identic_B0": true,
+    "categorii": {
+     "continuare": {
+      "castig": -0.18399804816309517,
+      "parte_din_castig": 0.8100498228716341
+     },
+     "inceput_cuvant": {
+      "castig": -0.031519273298384,
+      "parte_din_castig": 0.12941795714945104
+     },
+     "nume": {
+      "castig": -0.036503498605885976,
+      "parte_din_castig": 0.053525502678849216
+     },
+     "cifre": {
+      "castig": -0.014384546643593787,
+      "parte_din_castig": 0.007006717300065671
+     }
+    },
+    "vazut": {
+     "castig": -0.600089179905365
+    },
+    "nevazut": {
+     "castig": -0.08799577761699595
+    },
+    "biti_B0_vazut_nevazut": [
+     14985.0149569975,
+     996155.9962783676
+    ]
+   },
+   "T2": {
+    "alfa": 8,
+    "lambda": 0.55,
+    "grila_largita": true,
+    "la_margine_dupa_largire": false,
+    "reglaj_bpb": 1.7393876492228952,
+    "proba_bpb": 1.7463053999492169,
+    "castig": -0.14250919105113546,
+    "tabel_singur_proba_bpb": 2.11347279976002,
+    "lambda0_identic_B0": true,
+    "categorii": {
+     "continuare": {
+      "castig": -0.2618743475583626,
+      "parte_din_castig": 0.7732824137509403
+     },
+     "inceput_cuvant": {
+      "castig": -0.05413997893523692,
+      "parte_din_castig": 0.14910186871928655
+     },
+     "nume": {
+      "castig": -0.06318521919069287,
+      "parte_din_castig": 0.062142456971379836
+     },
+     "cifre": {
+      "castig": -0.04736055275047202,
+      "parte_din_castig": 0.015473260558393239
+     }
+    },
+    "vazut": {
+     "castig": -0.6521098409527153
+    },
+    "nevazut": {
+     "castig": -0.13484335016938587
+    },
+    "biti_B0_vazut_nevazut": [
+     14985.0149569975,
+     996155.9962783676
+    ]
+   }
+  },
+  "2": {
+   "B0_proba": 2.0346545004742853,
+   "B0_reglaj": 2.0506969353162807,
+   "T1": {
+    "alfa": 4,
+    "lambda": 0.4,
+    "grila_largita": false,
+    "la_margine_dupa_largire": false,
+    "reglaj_bpb": 1.845275512190144,
+    "proba_bpb": 1.8435377372035833,
+    "castig": -0.09393081883246124,
+    "tabel_singur_proba_bpb": 2.407058038493235,
+    "lambda0_identic_B0": true,
+    "categorii": {
+     "continuare": {
+      "castig": -0.18015070323375826,
+      "parte_din_castig": 0.802338846717701
+     },
+     "inceput_cuvant": {
+      "castig": -0.03215154960387523,
+      "parte_din_castig": 0.13464366247722528
+     },
+     "nume": {
+      "castig": -0.033596641147620177,
+      "parte_din_castig": 0.04985288113687909
+     },
+     "cifre": {
+      "castig": -0.025278764179763935,
+      "parte_din_castig": 0.013164609668194684
+     }
+    },
+    "vazut": {
+     "castig": -0.582300757451481
+    },
+    "nevazut": {
+     "castig": -0.08705539400281048
+    },
+    "biti_B0_vazut_nevazut": [
+     14024.610077658841,
+     996185.4187168247
+    ]
+   },
+   "T2": {
+    "alfa": 8,
+    "lambda": 0.55,
+    "grila_largita": true,
+    "la_margine_dupa_largire": false,
+    "reglaj_bpb": 1.7404804655686414,
+    "proba_bpb": 1.7470870122613011,
+    "castig": -0.14133480064843984,
+    "tabel_singur_proba_bpb": 2.11347279976002,
+    "lambda0_identic_B0": true,
+    "categorii": {
+     "continuare": {
+      "castig": -0.2576864304472586,
+      "parte_din_castig": 0.7627327691078007
+     },
+     "inceput_cuvant": {
+      "castig": -0.05523939288887281,
+      "parte_din_castig": 0.1537417787703773
+     },
+     "nume": {
+      "castig": -0.05926976359386127,
+      "parte_din_castig": 0.0584502797988602
+     },
+     "cifre": {
+      "castig": -0.07244906423165809,
+      "parte_din_castig": 0.025075172322961838
+     }
+    },
+    "vazut": {
+     "castig": -0.6346492211331405
+    },
+    "nevazut": {
+     "castig": -0.1343897658557246
+    },
+    "biti_B0_vazut_nevazut": [
+     14024.610077658841,
+     996185.4187168247
+    ]
+   }
+  }
+ },
+ "zgomot_B0": 0.0009211486995031244,
+ "castig_mediu_T1": -0.09475788632243387,
+ "castig_mediu_T2": -0.14192199584978765,
+ "sec": 44.9
+}

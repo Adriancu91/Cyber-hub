@@ -1,0 +1,59 @@
+{
+ "vocab": 4096,
+ "samanta": 1,
+ "alfa": 4,
+ "lambda": 0.4,
+ "fire": 2,
+ "raspunsuri": 20,
+ "simboluri_inceput": 32,
+ "simboluri_generate": 96,
+ "octeti_tabel": 94201040,
+ "RAM_kb_citire_fisier": 91996,
+ "RAM_kb_deschidere": 152,
+ "ms_deschidere_cu_sha": 646.4607440011605,
+ "doar_model": {
+  "simboluri_pe_secunda": 136.28556603861313,
+  "ms_model_pe_simbol": 7.325623906753739,
+  "us_tabel_pe_simbol": 0.0,
+  "us_amestec_argmax_pe_simbol": 0.0
+ },
+ "cu_memoria": {
+  "simboluri_pe_secunda": 136.05540474783035,
+  "ms_model_pe_simbol": 7.21608043594794,
+  "us_tabel_pe_simbol": 101.35255623329915,
+  "us_amestec_argmax_pe_simbol": 29.5937525966868
+ },
+ "doar_model_2": {
+  "simboluri_pe_secunda": 135.88692126364356,
+  "ms_model_pe_simbol": 7.347421511981148,
+  "us_tabel_pe_simbol": 0.0,
+  "us_amestec_argmax_pe_simbol": 0.0
+ },
+ "partea_memoriei_din_timpul_cu_memoria": 0.01781595304809813,
+ "doar_model_repetat_identic": true,
+ "simboluri_diferite_cu_memoria": 1878,
+ "primul_simbol_diferit": [
+  0,
+  1,
+  0,
+  3,
+  1,
+  1,
+  2,
+  0,
+  2,
+  0,
+  0,
+  1,
+  1,
+  0,
+  0,
+  0,
+  1,
+  1,
+  1,
+  0
+ ],
+ "pierdere_viteza": 0.00022661293655112935,
+ "zgomot_viteza_model": 0.002929353946983334
+}

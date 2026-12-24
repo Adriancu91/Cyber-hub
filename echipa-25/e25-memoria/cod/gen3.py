@@ -86,21 +86,28 @@ rez = {"vocab": V, "samanta": a.samanta, "alfa": ALFA, "lambda": LAM, "fire": a.
        "octeti_tabel": len(date_tab), "RAM_kb_citire_fisier": rss1 - rss0, "RAM_kb_deschidere": rss2 - rss1,
        "ms_deschidere_cu_sha": sec_desch * 1e3}
 genereaza(proba[:a.inceput], LAM)  # încălzire
-for nume, lam in (("doar_model", 0.0), ("cu_memoria", LAM), ("doar_model_2", 0.0)):
-    tot, tm, tt, tx, out = 0.0, 0.0, 0.0, 0.0, []
-    for s in starturi:
+# brațele pe rând la fiecare răspuns (nu unul după altul), ca viteza schimbătoare a mașinii din cloud
+# să cadă la fel pe toate
+BRATE = (("doar_model", 0.0), ("cu_memoria", LAM), ("doar_model_2", 0.0))
+acc = {nume: [0.0, 0.0, 0.0, 0.0, []] for nume, _ in BRATE}
+for s in starturi:
+    for nume, lam in BRATE:
         t = time.perf_counter()
         g, a1, a2, a3 = genereaza(proba[s:s + a.inceput], lam)
-        tot += time.perf_counter() - t
-        tm += a1; tt += a2; tx += a3
-        out.append(g)
-    n = a.raspunsuri * a.lungime
+        x = acc[nume]
+        x[0] += time.perf_counter() - t; x[1] += a1; x[2] += a2; x[3] += a3; x[4].append(g)
+n = a.raspunsuri * a.lungime
+for nume, _ in BRATE:
+    tot, tm, tt, tx, out = acc[nume]
     rez[nume] = {"simboluri_pe_secunda": n / tot, "ms_model_pe_simbol": tm / n * 1e3,
                  "us_tabel_pe_simbol": tt / n * 1e6, "us_amestec_argmax_pe_simbol": tx / n * 1e6}
     rez[nume + "_iesiri"] = out
+c = rez["cu_memoria"]
+rez["partea_memoriei_din_timpul_cu_memoria"] = (c["us_tabel_pe_simbol"] + c["us_amestec_argmax_pe_simbol"]) / 1e3 / (1e3 / c["simboluri_pe_secunda"])
 dm = rez.pop("doar_model_iesiri"); cm = rez.pop("cu_memoria_iesiri"); d2 = rez.pop("doar_model_2_iesiri")
 rez["doar_model_repetat_identic"] = dm == d2
 rez["simboluri_diferite_cu_memoria"] = sum(x != y for g1, g2 in zip(dm, cm) for x, y in zip(g1, g2))
+rez["primul_simbol_diferit"] = [next((i for i, (x, y) in enumerate(zip(g1, g2)) if x != y), None) for g1, g2 in zip(dm, cm)]
 v_ref = (rez["doar_model"]["simboluri_pe_secunda"] + rez["doar_model_2"]["simboluri_pe_secunda"]) / 2
 rez["pierdere_viteza"] = 1 - rez["cu_memoria"]["simboluri_pe_secunda"] / v_ref
 rez["zgomot_viteza_model"] = abs(rez["doar_model"]["simboluri_pe_secunda"] - rez["doar_model_2"]["simboluri_pe_secunda"]) / v_ref
