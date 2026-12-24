@@ -126,7 +126,12 @@ fn mic(s: &str) -> String {
 }
 
 /// O dată de semnătură care începe la octetul `i` din `s`: `ZZ luna AAAA HH:MM (ZONA)`; întoarce (sfârșitul, anul).
-fn data_la(s: &str, i: usize) -> Option<(usize, u32)> {
+/// Prescurtările lunilor primite doar în forma „largă” (cu `anonim`): „14 Dec 2004 22:35 (UTC)”, „3 ian. 2008 …”.
+const LUNI_SCURTE: &[&str] = &["ian", "feb", "mar", "apr", "iun", "iul", "aug", "sep", "sept", "oct", "noi", "nov", "dec",
+    "jan", "jun", "jul"];
+
+/// Ca [`data_la`]; `larg` primește și lunile prescurtate și o virgulă după an („17 ianuarie 2009, 15:25 (EET)”).
+fn data_la_cu(s: &str, i: usize, larg: bool) -> Option<(usize, u32)> {
     let b = s.as_bytes();
     let cifre = |mut j: usize, min: usize, max: usize| -> Option<(usize, u32)> {
         let st = j;
@@ -149,12 +154,24 @@ fn data_la(s: &str, i: usize) -> Option<(usize, u32)> {
         return None;
     }
     let rest = &s[j + 1..];
-    let luna = LUNI.iter().find(|l| rest.len() > l.len() && rest.get(..l.len()).is_some_and(|x| x.eq_ignore_ascii_case(l)))?;
-    let j = j + 1 + luna.len();
+    let potriveste = |l: &&str| rest.len() > l.len() && rest.get(..l.len()).is_some_and(|x| x.eq_ignore_ascii_case(l))
+        && (rest.as_bytes()[l.len()] == b' ' || (larg && rest.as_bytes()[l.len()] == b'.'));
+    let luna = match LUNI.iter().find(|l| potriveste(l)) {
+        Some(l) => *l,
+        None if larg => *LUNI_SCURTE.iter().find(|l| potriveste(l))?,
+        None => return None,
+    };
+    let mut j = j + 1 + luna.len();
+    if larg && b.get(j) == Some(&b'.') {
+        j += 1;
+    }
     if b.get(j) != Some(&b' ') {
         return None;
     }
-    let (j, an) = cifre(j + 1, 4, 4)?;
+    let (mut j, an) = cifre(j + 1, 4, 4)?;
+    if larg && b.get(j) == Some(&b',') {
+        j += 1;
+    }
     if b.get(j) != Some(&b' ') {
         return None;
     }
@@ -217,11 +234,16 @@ fn cu_ziua(r: &str, d0: usize) -> usize {
 
 /// Toate datele de semnătură din `s`: (început, sfârșit, anul).
 pub fn date_semnatura(s: &str) -> Vec<(usize, usize, u32)> {
+    date_semnatura_cu(s, false)
+}
+
+/// Ca [`date_semnatura`], cu forma „largă” a datelor (vezi [`data_la_cu`]).
+pub fn date_semnatura_cu(s: &str, larg: bool) -> Vec<(usize, usize, u32)> {
     let mut v = Vec::new();
     let mut i = 0;
     while i < s.len() {
         if s.as_bytes()[i].is_ascii_digit() {
-            if let Some((j, an)) = data_la(s, i) {
+            if let Some((j, an)) = data_la_cu(s, i, larg) {
                 v.push((i, j, an));
                 i = j;
                 continue;
@@ -360,8 +382,8 @@ struct Bruta {
 }
 
 /// Scoate semnăturile dintr-un rând: (rândul fără ele, numele ultimului semnatar, anul ultimei date, câte semnături).
-fn fara_semnaturi(r: &str) -> (String, Option<String>, Option<u32>, u64) {
-    let date = date_semnatura(r);
+fn fara_semnaturi(r: &str, larg: bool) -> (String, Option<String>, Option<u32>, u64) {
+    let date = date_semnatura_cu(r, larg);
     if date.is_empty() {
         return (String::from(r), None, None, 0);
     }
@@ -798,7 +820,7 @@ pub fn fire_cu(wikitext_pagina: &str, opt: &Optiuni) -> (Vec<Fir>, Numaratori) {
                 continue;
             }
             let ad = adancime(r);
-            let (fara, mut nume, an, mut ns) = fara_semnaturi(r);
+            let (fara, mut nume, an, mut ns) = fara_semnaturi(r, opt.anonim);
             // nota „Acest comentariu nesemnat a fost adăugat de …” (șablonul „nesemnat” scris ca text): e o semnătură
             let fara = if opt.anonim {
                 match nota_nesemnat(&fara) {

@@ -73,3 +73,16 @@ UTF-8, un rând pe regulă, câmpurile despărțite de TAB, `#` la început = co
   are 365.566 și 365.301 de articole sunt pe 2+ rafturi: arborele categoriilor se amestecă repede (Fizică → … → aproape
   orice). **Recomandarea mea:** adâncime ≤ 4 și multe rădăcini exacte, nu puține și adânci; `numaratori.json` arată care
   categorii lasă cele mai multe articole fără raft.
+
+## 5. `AFARA-automat` și `SEMN-in-viata` (runda a șaisprezecea; nota centrului 24 dec 18:01, punctul 4)
+- `rafturi.tsv` are acum **a patra coloană, semnele**: `AFARA-automat` (o categorie a articolului conține „create automat” /
+  „generat(e) automat”) și `SEMN-in-viata` (o categorie se termină în „în viață”). **Un articol cu `AFARA-automat` nu ajunge pe
+  niciun raft**, oricâte alte categorii cu raft are; rândul lui rămâne în `rafturi.tsv` (lista păstrată, cum cere `COADA.md`
+  Î13). `numaratori.json` are `semne` și `afara_automat_care_ar_fi_avut_raft`; `fara_raft` nu le mai numără pe ele.
+- Pe arhiva întreagă, cu potrivirea lui `biblioteca` (`biblioteca/potrivire/wikipedia_ro.tsv`, 2.387 de reguli, SHA-256
+  `0be6a547…`), MĂSURAT: **45.954 de articole `AFARA-automat`** (toate 45.954 ar fi avut altfel un raft), **24.798
+  `SEMN-in-viata`**, 82.514 fără raft (în afara celor automate), 154.102 pe 2+ rafturi. Predicția: 40.000–50.000 ✓.
+- Pentru `biblioteca`: potrivirea ei folosește `SEMN-in-viata` ca nume de raft (24.355 de articole); coloana a patra o dă
+  acum direct, din toate categoriile (24.798), și `discutii --spatiu 1 --vii rafturi.tsv` o citește de acolo.
+- Testul: `tests/categorii.rs`, `afara_automat_si_in_viata` (un asteroid „create automat” cu o categorie de fizică → pe niciun
+  raft; un om în viață → raftul lui + semnul).

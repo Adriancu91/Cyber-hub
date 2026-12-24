@@ -87,3 +87,10 @@ let pachet = pachet_kronos::reteta::pachet_os(&intrare /* rezultat.json, harta, 
   formă; `pachet_kronos::proverbe`, `pachet_kronos::dictionar`, **`PROVERBE-DICTIONAR.md`**, `tests/proverbe_dictionar.rs`);
   `RULARE-TUF.md` §B. Toate patru rulate pe arhivele întregi din 1 dec 2026.
 
+- Runda a șaisprezecea: **`anonimizeaza`** — numele de utilizator scoase din firele de discuții pornind de la arhivă (vorbitorii
+  din semnături), cu fraza pusă la loc fără nume și fără `[utilizator]`; unde nu se poate, `[NUME]` și semnul `NUME`
+  (`pachet_kronos::anonim`, **`ANONIM.md`**, `tests/anonim.rs`); **`discutii --spatiu 1`** — discuțiile articolelor cu regulile
+  din `biblioteca/retete/discutii-articole/RETETA.md` §3 (`DISCUTII.md` §8, `tests/discutii_articole.rs`); **`texte_vechi`
+  cu regula celor 70 de ani** — anii morții și ai publicării din tabelul public al categoriilor sitului, verdictul „intră / nu
+  intră / neclar” (`pachet_kronos::drepturi`, `TEXTE-VECHI.md` §5, `tests/drepturi.rs`); **`raft`** cu `AFARA-automat` (pe
+  niciun raft) și `SEMN-in-viata` în a patra coloană (`tests/categorii.rs`); `RULARE-TUF.md` §C.

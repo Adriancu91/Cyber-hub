@@ -89,3 +89,35 @@ Ce înseamnă: ieșirile sunt **materie primă pentru rafturi**, nu rafturi gata
 hotărârile (Î1–Î5, Biblia din 1982, „DEX '98” la 81 % din dicționar — `PROVERBE-DICTIONAR.md` §3) sunt ale lui `biblioteca`
 și ale centrului. Verificarea programelor: `cargo test --release --offline --test categorii --test texte_vechi
 --test proverbe_dictionar`.
+
+## C. Runda a șaisprezecea (24 dec 2026): numele scoase, discuțiile articolelor, regula celor 70 de ani, `AFARA-automat`
+Aceleași variabile ca mai sus (`H`, `P`, `A`, `S`, `D`, `R`, `K`) și `B=~/biblioteca-kronos`. Timpii sunt MĂSURAȚI aici.
+```sh
+cd $P && git -C $H pull --ff-only && cargo build --release --offline --bin anonimizeaza --bin discutii --bin texte_vechi --bin raft --bin masura_fire
+# C1. firele Oracol / Cafenea din nou, cu numele scoase (în loc de [utilizator]; ANONIM.md) — apoi cititorii recitesc doar
+#     firele care aveau NUME / OAMENI; firele noi au "semne": ["NUME"] unde un nume n-a putut ieși
+$R $P/target/release/anonimizeaza --arhiva $A --sha256-sursa $S --tokenizer $K --iesire $D/discutii_anonim_20261201
+$P/target/release/masura_fire $D/discutii_anonim_20261201/fire.jsonl --tokenizer $K > $D/discutii_anonim_20261201/masura_fire.json
+# C2. rafturile din nou (rafturi.tsv are acum a patra coloană: AFARA-automat / SEMN-in-viata); 2 s
+$R $P/target/release/raft --categorii $B/categorii_20261201/categorii.jsonl --arbore $B/categorii_20261201/arbore.tsv \
+   --potrivire $H/biblioteca/potrivire/wikipedia_ro.tsv --iesire $B/rafturi_20261224
+# C3. textele vechi cu regula celor 70 de ani: cele două tabele publice ale sitului (1,4 MB), apoi programul (24 s)
+for t in categorylinks linktarget; do curl -s -o $B/rowikisource-20261201-$t.sql.gz \
+   https://dumps.wikimedia.org/rowikisource/20261201/rowikisource-20261201-$t.sql.gz; done
+sha1sum $B/rowikisource-20261201-*.sql.gz   # 7a3bbab00952154402a9964cd5a273a0ab83dc2a (categorylinks, 808.239 o.)
+                                            # df21a1a32e5d23e7062db5e306db4544fae32cb2 (linktarget, 589.988 o.)
+$R $P/target/release/texte_vechi --arhiva $B/rowikisource-20261201.xml.bz2 --iesire $B/texte_vechi_70_20261201 \
+   --sha256-sursa 485baae8a7a304f26dcf425deeb3045830cf598d0996b556271d226fc1c3b93c \
+   --categorylinks $B/rowikisource-20261201-categorylinks.sql.gz --linktarget $B/rowikisource-20261201-linktarget.sql.gz
+# C4. ABIA ÎN 1–6 IANUARIE 2027 (RETETA.md §1–§2 ale lui biblioteca, după nota centrului de aducere): discuțiile articolelor
+$R $P/target/release/discutii --spatiu 1 --arhiva $B/discutii-articole/rowiki-20270101-pages-meta-current.xml.bz2 \
+   --vii $B/rafturi_20261224/rafturi.tsv --tokenizer $K --iesire $B/discutii-articole/fire_20270101
+```
+| ieșire | unde |
+|---|---|
+| `fire.jsonl`, `perechi.jsonl` (C1, C4), `rafturi.tsv` (C2), `texte.jsonl`, `regula_70.tsv` (C3) | **TUF** |
+| `manifest.json` (C1, cu blocul `anonim`: doar numere), `masura_fire.json`, `numaratori.json` (C2, C4), `manifest.json` (C3, cu `regula_70_de_ani`) | **hub** (doar numere) |
+
+Ce s-a măsurat aici: C1 pe arhiva multistream întreagă (`ANONIM.md` §4 și mai jos), C2 cu potrivirea `wikipedia_ro.tsv`,
+C3 pe arhiva întreagă (`TEXTE-VECHI.md` §5); C4 doar pe o arhivă inventată (`DISCUTII.md` §8). Verificarea programelor:
+`cargo test --release --offline --test anonim --test discutii --test discutii_articole --test drepturi --test categorii`.

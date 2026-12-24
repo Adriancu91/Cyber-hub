@@ -41,6 +41,9 @@ pub struct Contori {
     pub pomeniri: u64,
     /// (f) apoziția („utilizatorul Nume”): numele scos, substantivul rămas.
     pub apozitii: u64,
+    /// (g) resturi de semnătură: un rând numai din nume și semne („Nume • Nume”), sau 2+ nume lipite doar cu spații,
+    /// paranteze, `•`, `/` („Nume (Nume)”): scoase întregi.
+    pub resturi_semnatura: u64,
     /// Din cele de mai sus: grupuri de 2+ nume („Ana și Ion”) puse la plural.
     pub grupuri: u64,
     /// (e) nu s-a putut: [`SEMN_NUME`] rămas în text.
@@ -55,11 +58,12 @@ impl Contori {
         self.vocative += o.vocative;
         self.pomeniri += o.pomeniri;
         self.apozitii += o.apozitii;
+        self.resturi_semnatura += o.resturi_semnatura;
         self.grupuri += o.grupuri;
         self.ramase += o.ramase;
     }
     pub fn scoase(&self) -> u64 {
-        self.adresari + self.dupa_salut + self.formule + self.vocative + self.pomeniri + self.apozitii
+        self.adresari + self.dupa_salut + self.formule + self.vocative + self.pomeniri + self.apozitii + self.resturi_semnatura
     }
 }
 
@@ -183,7 +187,7 @@ fn lipeste(stanga: &str, dreapta: &str) -> String {
     let st = stanga.trim_end_matches(' ');
     let dr = dreapta.trim_start_matches(' ');
     let mut o = String::from(st);
-    let fara_spatiu = st.is_empty() || st.ends_with(['\n', '(', '„', '"', '«']) || dr.is_empty()
+    let fara_spatiu = st.is_empty() || st.ends_with(['\n', '(', '„', '"', '«']) || st.ends_with(char::is_whitespace) || dr.is_empty()
         || dr.starts_with([',', '.', '!', '?', ';', ':', ')', '”', '»', '\n']);
     if !fara_spatiu {
         o.push(' ');
@@ -192,8 +196,60 @@ fn lipeste(stanga: &str, dreapta: &str) -> String {
     o
 }
 
+/// Despărțitorii dintre numele unei semnături rămase („Nume (Nume)”, „Nume • Nume”, „Nume / Nume”).
+fn despartitor_semnatura(d: &str) -> bool {
+    !d.is_empty() && !d.contains('\n') && d.chars().all(|c| " \t\u{a0}•·/|()[]-–—~:".contains(c))
+        && ![", ", ",", " / ", "/"].contains(&d)
+}
+
+/// (g) Șirurile de 2+ semne lipite doar prin [`despartitor_semnatura`]: scoase cu tot cu despărțitori.
+fn fara_resturi_semnatura(r: &str, k: &mut Contori) -> String {
+    let poz: Vec<(usize, usize)> = r.char_indices().filter(|(_, c)| e_marca(*c)).map(|(i, c)| (i, i + c.len_utf8())).collect();
+    let mut o = String::with_capacity(r.len());
+    let mut de_la = 0;
+    let mut i = 0;
+    while i < poz.len() {
+        let mut j = i;
+        while j + 1 < poz.len() && despartitor_semnatura(&r[poz[j].1..poz[j + 1].0]) {
+            j += 1;
+        }
+        if j > i {
+            k.resturi_semnatura += (j - i + 1) as u64;
+            o.push_str(&r[de_la..poz[i].0]);
+            // și parantezele / semnele lipite la capăt („… (Nume)” → „…”)
+            let mut z = poz[j].1;
+            while let Some(c) = r[z..].chars().next() {
+                if ")]•·|/ ".contains(c) {
+                    z += c.len_utf8();
+                } else {
+                    break;
+                }
+            }
+            while o.ends_with(['(', '[', ' ', '•', '/', '-', '—', '–', '~']) {
+                o.pop();
+            }
+            if !o.is_empty() && z < r.len() && !o.ends_with(char::is_whitespace) {
+                o.push(' ');
+            }
+            de_la = z;
+        }
+        i = j + 1;
+    }
+    o.push_str(&r[de_la..]);
+    o
+}
+
 /// Un rând: semnele scoase după reguli.
 fn rand(r: &str, k: &mut Contori) -> String {
+    // (g) un rând numai din nume și semne („Nume •”, „# Nume”): iese întreg
+    if !r.chars().any(|c| c.is_alphanumeric()) {
+        k.resturi_semnatura += r.chars().filter(|c| e_marca(*c)).count() as u64;
+        return String::new();
+    }
+    let r = &fara_resturi_semnatura(r, k);
+    if !r.chars().any(|c| c.is_alphanumeric()) {
+        return String::new();
+    }
     let mut s = String::from(r);
     // de la dreapta la stânga, ca pozițiile grupurilor din stânga să rămână bune
     loop {
@@ -207,7 +263,12 @@ fn rand(r: &str, k: &mut Contori) -> String {
         // (e) lipit de o literă sau de o cratimă cu literă („Nume-ul”, „Nume-a”): nu se poate
         let lipit_dr = dr.chars().next().is_some_and(|c| c.is_alphanumeric() || c == '_')
             || (dr.starts_with(['-', '\'']) && dr[1..].chars().next().is_some_and(|c| c.is_alphabetic()));
-        let lipit_st = st.chars().last().is_some_and(|c| c.is_alphanumeric() || c == '_');
+        // într-o adresă de pagină („…&target=Nume&…”, „http://…/Nume”): nu se poate
+        let jeton_st = &st[st.char_indices().rev().find(|(_, c)| c.is_whitespace()).map(|(x, c)| x + c.len_utf8()).unwrap_or(0)..];
+        let jeton_dr = &dr[..dr.find(char::is_whitespace).unwrap_or(dr.len())];
+        let in_adresa = ["://", "index.php", "www.", "&", "%", "="].iter().any(|x| jeton_st.contains(x))
+            || (jeton_dr.contains('&') || jeton_dr.contains("%2") || jeton_dr.starts_with('/')) && !jeton_dr.starts_with("/ ");
+        let lipit_st = in_adresa || st.chars().last().is_some_and(|c| c.is_alphanumeric() || c == '_');
         if lipit_dr || lipit_st {
             // doar semnul lipit devine [`SEMN_NUME`]; celelalte din grup se judecă la rândul lor
             let (a, b) = if lipit_dr && g.cate > 1 {
@@ -223,12 +284,19 @@ fn rand(r: &str, k: &mut Contori) -> String {
             s = alloc::format!("{}{}{}", &s[..a], SEMN_NUME, &s[b..]);
             continue;
         }
+        // „@ Nume” (cu spațiu după `@`): adresare
+        if st.trim_end_matches(' ').ends_with('@') {
+            let fara = String::from(st.trim_end_matches(' ').trim_end_matches('@'));
+            let rest = alloc::format!("{}{}", MARCA_ADRESARE, &s[g.a + s[g.a..].chars().next().unwrap().len_utf8()..]);
+            s = alloc::format!("{}{}", fara, rest);
+            continue;
+        }
         let st_t = st.trim_end_matches(' ');
         let dr_t = dr.trim_start_matches(' ');
         let punct_dr = dr_t.starts_with([':', ',', '!', '—', '–', '.', ';', '?']) || dr_t.starts_with(" -");
         let dr_gol = dr_t.trim().is_empty();
         // (a) adresarea: la începutul rândului (după prefixele scoase deja), urmată de semn sau anunțată cu `@` / ping
-        if st_t.trim_start_matches(['*', '#', ':', ' ', '\t']).is_empty() && (punct_dr || g.adresare || dr_gol) {
+        if st_t.trim_start_matches(['*', '#', ':', ' ', '\t', '(', '[', '„', '"', '«']).is_empty() && (punct_dr || g.adresare || dr_gol) {
             k.adresari += g.cate as u64;
             let rest = dr_t.trim_start_matches([':', ',', '!', '—', '–', '-', '.', ';', ' ']);
             s = alloc::format!("{}{}", st, majuscula_la_inceput(rest));

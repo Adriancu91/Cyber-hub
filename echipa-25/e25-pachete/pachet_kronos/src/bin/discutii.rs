@@ -262,6 +262,7 @@ fn ruleaza(anonim_implicit: bool) -> Result<(), String> {
         ("vocative_scoase", Json::Int(k.vocative as i64)),
         ("pomeniri_inlocuite_cu_cuvant_neutru", Json::Int(k.pomeniri as i64)),
         ("apozitii_scoase", Json::Int(k.apozitii as i64)),
+        ("resturi_de_semnatura_scoase", Json::Int(k.resturi_semnatura as i64)),
         ("din_ele_grupuri_la_plural", Json::Int(k.grupuri as i64)),
         ("ramase_cu_semnul_NUME", Json::Int(k.ramase as i64)),
         ("fire_cu_semnul_NUME", Json::Int(num.fire_cu_nume as i64)),

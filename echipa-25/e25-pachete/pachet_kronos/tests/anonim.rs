@@ -49,13 +49,20 @@ fn frazele_raman_romanesti() {
         // la început, urmat de virgulă: e o adresare către doi (am greșit întâi așteptarea, nu programul)
         ("{M} si {M}, pe baza informațiilor de la dvs.", "Pe baza informațiilor de la dvs."),
         ("Domnul {M} a spus altceva.", "Domnul a spus altceva."),
+        // (g) resturi de semnătură și alte forme văzute pe arhiva întreagă (ANONIM.md §4, a treia rulare)
+        ("Bună întrebare. {M} ({M})", "Bună întrebare."),
+        ("{M} •", ""),
+        ("Votez pentru. // {M} {M} {M} /", "Votez pentru."),
+        ("(@ {M}: discuția nu e o ceartă.)", "(Discuția nu e o ceartă.)"),
+        ("Vezi http://exemplu.ro/index.php?target={M}&ns=6 acolo.", "Vezi http://exemplu.ro/index.php?target=[NUME]&ns=6 acolo."),
+        ("Sunt de acord cu\u{a0}{M}.", "Sunt de acord cu\u{a0}interlocutorul."), // spațiu de neîntrerupt (a picat pe arhiva întreagă)
         // fără semne: neschimbat
         ("Un text fără nume, cu „ghilimele”, ok.", "Un text fără nume, cu „ghilimele”, ok."),
     ];
     let mut gresite = Vec::new();
     for (c, a) in cazuri {
         let (o, k) = an(c);
-        if o != *a || k.ramase != 0 {
+        if o != *a || (k.ramase != 0 && !a.contains(SEMN_NUME)) {
             gresite.push(format!("{:?} → {:?} (așteptat {:?})", c, o, a));
         }
     }
@@ -136,4 +143,18 @@ fn nota_nesemnat_si_numele_fara_diacritice() {
     assert_eq!(f[0].intrebare, "Cum se scrie corect „a-și” sau „aș”?");
     assert_eq!(f[0].raspunsuri[0].text, "Depinde de verb. Cum zicea și interlocutorul mai sus, contextul decide.");
     assert_eq!(n.semnaturi, 2);
+}
+
+#[test]
+fn datele_largi_ale_semnaturilor() {
+    // cu `anonim`, și semnăturile cu luna prescurtată sau cu virgulă după an sunt recunoscute
+    let w = "== T ==\nCe e asta? -- [[Utilizator:Ion Probă|Ion Probă]] 14 Dec 2004 22:35 (UTC)\n\
+             :E un exemplu. // [[User:Ana Test|Ana]] [[User talk:Ana Test|Test]] / sâmbătă, 17 ianuarie 2009, 15:25 (EET)\n";
+    let (f, n) = discutii::fire_cu(w, &Optiuni { anonim: true, articole: false });
+    assert_eq!(n.semnaturi, 2);
+    assert_eq!(f[0].an, Some(2004));
+    assert_eq!(f[0].intrebare, "Ce e asta?");
+    assert_eq!(f[0].raspunsuri[0].text, "E un exemplu.");
+    // fără `anonim`, ca înainte (ieșirile vechi rămân aceleași)
+    assert_eq!(discutii::fire(w).1.semnaturi, 0);
 }
