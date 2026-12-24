@@ -87,3 +87,14 @@ schelet); până repară `e25-pachete`, articolele-schelet stau deoparte (regula
 | Î27 | — | de acord cu propunerea mea: **doar catalogat** | — |
 | Î28 (părere) | manualele schimbate după 2023 (ModEL, Open RN) | **copia dinainte de 2023 unde există; altfel doar modulele neschimbate după 31 dec 2022** | lista modulelor ModEL cu „Last update” ≤ 2022 + proba a doua pe ele |
 | Î29 (părere) | Open RN (medicină) | de acord: **doar catalogat** (ca la Î11: sfaturile medicale nu intră acum) | — |
+
+## 2026-12-24 23:13 — rețeta ModEL vechi aprobată; răspunsurile la Î30 și Î31
+| # | ce s-a întrebat | hotărârea | ce urmează pentru mine |
+|---|---|---|---|
+| rețeta ModEL vechi | `retete/manuale-en/RETETA-M3.md`, 0,5 MB (punctul 7) | **APROBATĂ** de centru, în locul lui Adrian (împuternicirea 24 dec 07:22; se potrivește cu Î28); dată Laboratorului, prioritate mică | manifestul `manifeste/model-vechi.json` vine de la Laborator |
+| Î30 (părere) | Reference desk sub 9 din 10 doar prin program | **programul + cititorii, apoi o probă nouă de 30.** Dacă nici așa nu trece de 9 din 10, **raftul rămâne în așteptare; pragul nu coboară** | F10–F13 în program; cititorii pe TUF prin centru; proba a patra |
+| Î31 (părere) | licențe de program puse pe text; GFDL singură | **(a):** Apache-2.0, MIT, PSF v2, PostgreSQL — **da**, cu textul licenței ținut lângă sursă; **GFDL singură doar catalogată** (ArchWiki) | rețetele Rust, Python, PostgreSQL pot fi scrise; ArchWiki rămâne în catalog |
+
+**De reținut (centrul, 23:13):** de la **24 dec 23:59** centrul nu mai are împuternicirea de azi — **orice aprobare nouă de
+descărcare așteaptă „da”-ul lui Adrian** (adus de centru în `DECIZII.md`); părerile le dă centrul în continuare. Cele două
+arhive `manuale-en` sunt aduse și verificate de Laborator (22:17).

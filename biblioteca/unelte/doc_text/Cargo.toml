@@ -1,0 +1,12 @@
+[package]
+name = "doc_text"
+version = "0.1.0"
+edition = "2021"
+description = "Cititorul HTML / Markdown -> text al bibliotecii (B7, regulile D0-D9 din rafturi/programare.md), fara dependente"
+license = "MIT"
+publish = false
+
+[lib]
+path = "src/lib.rs"
+
+[dependencies]
