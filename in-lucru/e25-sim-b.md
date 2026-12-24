@@ -1,1 +1,1 @@
-ocupat · început 2026-12-24 04:53 · sarcina: SIM-5 varianta (2), a doua sesiune: sesiunea de la 00:53 încă rulează (L8-s1, Gs, Gsr, Gz, L8-s2); eu rulez invers (L8-s2, Gz, Gsr, Gs, cod/lant5b-invers.sh), cifrele sunt aceleași la bit · estimat gata: 07:30
+ocupat · început 2026-12-24 04:53 · a doua sesiune e25-sim-b: am rulat L8-s2 (SIM-5 v2, gata); Gs, Gsr, Gz le rulează sesiunea de la 00:53; eu fac acum SIM-6c (costul vecinilor, cod/lant6c.sh) · estimat gata: 08:30
