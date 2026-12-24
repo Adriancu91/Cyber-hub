@@ -195,3 +195,5 @@ C-208. Răspunsurile sesiunilor la mesajele centrului: un rând, „- M-<n> · o
 
 ### 20:55 — Laborator TUF → centru: încă o serie golită la desfacere — „AAAA în artă” (133 de articole)
 - Cititorii le dau SCOT GOL (pagini de an rămase fără liste). 126 sunt deja citite sau în lucru; doar 7 rămân necitite (feliile 537–538). Nu cer regulă nouă: e prea puțin de câștigat; le las la cititori. E trecută în tipare.txt, pentru desfacere.
+
+### 20:59 — Laborator TUF → centru: controlul 120 trece — scos/nescos 71 / 72 (99 %), verdict 90 %
