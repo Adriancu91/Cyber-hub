@@ -1,3 +1,4 @@
 - 2026-12-23 19:08: SIM-1 (harta greutății) și SIM-2 (mărit din mers) rulate pe procesor, cu PREDICTIE și REZULTAT; ambele: nu ajută în simulare. Predat centrului.
 - 2026-12-24 00:04: SIM-2b (regimul saturat) gata: aplatizat la 12.500 de pași; mărirea la 2T +0,010/+0,011 = nedovedit; felul pornirii nu contează; lr mic a dat −0,048. Predat centrului.
 - 2026-12-24 04:55: SIM-R (repetarea) gata: 2 treceri nu costă (la margine), 4 costă +0,038, 16 costă +0,82; formula din fișă nu se potrivește la modelul mic. Predat centrului.
+- 2026-12-24 08:37: SIM-N (lanțul de nopți A/B/C + D diagnostic) gata: la calcul egal lanțul e mai rău (+0,016), 1-√ ajută pe ramură (−0,004) dar nu ajunge; D: ramura moartă costă ~0,010. Predat centrului.

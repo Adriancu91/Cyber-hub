@@ -1,1 +1,1 @@
-ocupat · început 2026-12-24 04:48 · sarcina: lanțul de nopți A/B/C (fise/R-lant-nopti.md) · estimat gata: 09:30
+liber · terminat 2026-12-24 08:37 · următorul pas: SIM-1b (doar dacă încape)
