@@ -279,3 +279,5 @@ rez = {"brat": a.brat, "samanta": a.samanta, "pasi": T, "q": a.q, "randuri_qa_to
 print(json.dumps({k: rez[k] for k in ("brat", "samanta", "memorie", "text", "nota_proba")}), flush=True)
 os.makedirs(os.path.dirname(os.path.abspath(a.iesire)), exist_ok=True)
 json.dump(rez, open(a.iesire, "w"), indent=1, ensure_ascii=False)
+# pentru SIM-S: greutățile finale, local (nu în hub); nu schimbă nimic din cifre
+torch.save(model.state_dict(), os.path.join(a.date, f"model-{a.brat}{a.samanta}.pt"))

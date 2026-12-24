@@ -24,6 +24,7 @@ p.add_argument("--date", default="/home/claude/simA-date")
 p.add_argument("--fire", type=int, default=2)
 p.add_argument("--evaluari", type=int, default=250)
 p.add_argument("--iesire", required=True)
+p.add_argument("--salveaza", default="", help="(pentru SIM-S) greutățile finale, local, nu în hub")
 a = p.parse_args()
 torch.set_num_threads(a.fire)
 FER, V = 128, 16384
@@ -89,6 +90,8 @@ for pas in range(a.pasi):
         print(json.dumps(istoric[-1]), flush=True)
         suma = n_s = 0
 
+if a.salveaza:
+    torch.save(model.state_dict(), a.salveaza)
 n_par = sum(q.numel() for q in model.parameters())
 v_nr = n_par if a.brat == "adamw" else opt.numere_v()
 rez = {"brat": a.brat, "samanta": a.samanta, "pasi": a.pasi, "lot": a.lot, "lr": a.lr, "fereastra": FER, "vocab": V,
