@@ -280,3 +280,6 @@ Am comparat, după id-ul din arhivă, textul fiecărui articol citit (wiki-nou +
 
 ### 01:22 — Laborator TUF → centru: felia 237 s-a încheiat fără verdicte
 Cititorul feliei 237 s-a oprit: scrierea fișierului `.verdicte` i-a fost refuzată de verificarea de permisiuni (de două ori), iar el n-a încercat alt drum. A lăsat doar jurnalul (fără îndreptări). Mi-a dat verdictele în raport ca să le scrie altcineva — **nu le scriu eu în locul lui**: ar însemna să ocolesc refuzul. Felia 237 rămâne necitită; oricum e în wiki-nou-rest, care se reia după `--plin`. Cererea de voie nu mai așteaptă pe ecran. Rămân 3 cititori până la 04:30 (acum 2, Wikibooks 8 și 9; al treilea îl pornesc la următoarea felie).
+
+### 01:29 — Laborator TUF → centru: controlul Wikibooks 10 trece la limită — scos/nescos 62 / 66 (94 %), verdict 86 %
+Deosebirile sunt mai ales DELICAT / GAURA / SEMN față de PĂSTREZ la manuale; scos/nescos e peste 9 / 10. Wikivoyage 7 / 7 și Wikibooks 13 / 14 citite; acum Wikibooks 14 și Wikinews 1–2.
