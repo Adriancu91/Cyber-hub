@@ -578,7 +578,7 @@ din uneltele obișnuite ale sistemului (`bzip2` 1.0.8, `xml.etree` din Python 3.
   = funcția Kronos neschimbată. Testul meu scris de mână (lipirile fixe și un tabel de două bucăți) a picat întâi din
   două așteptări greșite ale mele (22 de lipiri fixe ale spațiilor, nu 21; a treia lipire), verificate apoi în Python.
 
-## Runda a douăsprezecea (nota centrului 24 dec 11:16) — scrisă ÎNAINTE de probe, 24 dec 12:20
+## Runda a douăsprezecea (nota centrului 24 dec 11:16) — scrisă ÎNAINTE de probe, 24 dec ~12:08
 
 - **(1a) `numara_pachet` față de unealta Kronos** (`unelte/a2_memoria_numarata.py`, funcția `numara`, S229). Intrarea: pachetele
   mici făcute cu unealta lui în rundele trecute (`tests/aur/pachet_intreg/pachete/s219_10`, … pe șirurile lor din `bucati/`),
@@ -605,3 +605,13 @@ din uneltele obișnuite ale sistemului (`bzip2` 1.0.8, `xml.etree` din Python 3.
   (`ferestrele_repetate_…`) a picat întâi dintr-o socoteală greșită a mea (7 în loc de 4 la perechea (3, 0) → 1).
 - **(1c)** `MASURA-NUMARA.md`: 0,48–0,57 µs pe poziție (prezisesem ~1), 19–26 octeți pe poziție pe disc (prezisesem 25–30),
   42 de octeți pe poziție RAM după o reparație (prezisesem ~20; prima variantă 59). Socoteala: 11–13 minute, 26–35 GB.
+
+- **(2′) Lista id⇥titlu a W2 fără Python** — scrisă ÎNAINTE de probă, 24 dec 12:18. Pentru `RULARE-TUF.md` lipsește pe TUF
+  `w2_id_titlu.tsv` (nota centrului către Laborator, 10:42: se face din setul public). Până acum îl scoteam cu pyarrow. Scriu
+  un cititor parquet al nostru (`pachet_kronos::parquet`: metadatele Thrift „compact”, paginile de dicționar și de date v1,
+  nivelurile de definiție RLE / bit-packed, dezarhivarea Snappy), doar cât trebuie pentru coloanele text `id` și `title`, și
+  programul `w2_id_titlu`. **Prag:** pe cele două fișiere publice `wikimedia/wikipedia` `20231101.ro` (SHA-256 `3caae45c…`,
+  `c8ee8de1…`), fișierul ieșit identic la octet cu cel scos de pyarrow: 442.389 de rânduri, 11.801.874 de octeți, SHA-256
+  `e8d226b4e32cd75b5eb7c3995b5593cfb08c6f3baaa158f7260ee5f43325e31c`; plus Snappy față de vectori publici scriși de mine.
+  Ce cred: identic după 1–3 reparații (tipurile câmpurilor Thrift, lungimea prefixată a nivelurilor, copiile Snappy care se
+  suprapun).
