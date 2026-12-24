@@ -416,3 +416,34 @@ Oprirea de urgenta e activa.
 
 **Abateri:** nu apar erori sau avertismente, toate randurile sunt informative. Testul este inca in lucru.
 
+2026-12-24 13:28 tura 45
+**Ce ruleaza:** lista automata, pasul 3 din 6: testul pe placa video (plan: 170000 pasi, salvare la fiecare 4000). Calculatorul e pornit de aproximativ 1 h 44 min. Fise de lucru in asteptare: niciuna.
+
+**Placa video:** 65 °C, nucleu ocupat 99%, memorie ocupata 62%, ceas 1935 MHz (memorie 9501 MHz). Consuma 259 W din limita de 290 W, la viteza maxima (P0), fara incetinire termica.
+
+**Memoria calculatorului:** aproximativ 5,2 GiB folosite, aproximativ 122 GiB libere. Reteaua e conectata la 100 Mb/s.
+
+**Abateri:** nicio eroare sau avertisment. Jurnalul nu arata inca numarul de pasi facuti, viteza sau pierderile pentru acest test.
+
+2026-12-24 13:39 tura 50
+**Ce ruleaza:** lista automata e la testul 3 din 6 (test pe placa video, 170.000 de pasi planificati). Calculatorul e pornit de aproximativ 1 ora si 55 de minute. Nu este nicio lucrare separata in coada.
+
+**Pasi, viteza, pierderi:** randurile noi din jurnal nu arata pasul curent, viteza sau pierderile. Contin doar scrieri tehnice catre placa video.
+
+**Placa video:** 64,75 °C, nucleu la 1935 MHz, memorie la 9501 MHz, regim de performanta maxima (P0). Incarcarea bruta este 99 la nucleu si 63 la memorie. Consuma aproximativ 259 W din limita de 290 W.
+
+**Memoria calculatorului:** aproximativ 5,2 GiB folositi, aproximativ 122 GiB liberi. Reteaua este conectata (100 Mb/s).
+
+**Abateri:** nu exista erori sau avertismente. Placa nu este incetinita din cauza caldurii, iar toate citirile au reusit.
+
+2026-12-24 13:49 tura 55
+**Ce ruleaza:** lista automata e la testul 3 din 6 (test-placa, 170000 de pasi in total). Nu ruleaza nicio alta lucrare. Calculatorul e pornit de circa 2 ore si 5 minute.
+
+**Placa video:** 64,8 °C, fara incetinire din cauza caldurii, incarcare bruta 99 (nucleu) si 66 (memorie). Consuma in medie 258,6 W din limita de 290 W. Nucleul merge la 1935 MHz, memoria la 9501 MHz, in starea de performanta maxima (P0).
+
+**Memoria calculatorului:** libera circa 122,5 GiB, folosita circa 5,2 GiB.
+
+**Reteaua:** functioneaza, legatura la 100 Mb/s.
+
+**Abateri:** nu apar erori sau avertismente. Randurile noi din jurnal nu arata pasul curent, viteza sau pierderile testului, asa ca nu pot spune cat a avansat.
+
