@@ -404,8 +404,7 @@ fn scrie(v: &V, r: &mut String) -> Result<(), Eroare> {
         V::Int(n) => {
             let _ = write!(r, "{}", n);
         }
-        // Numerele cu virgulă nu apar în rândurile desfăcute (nu le scriem ca `repr(float)` aici).
-        V::Real(_) => return Err(Eroare::Python("nesuportat: număr cu virgulă în ieșire")),
+        V::Real(x) => r.push_str(&crate::pyfmt::repr_float(*x)),
         V::Text(s) => scrie_text(s, r),
         V::Lista(l) => {
             r.push('[');

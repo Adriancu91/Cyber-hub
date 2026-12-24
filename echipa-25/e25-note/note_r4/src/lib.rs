@@ -13,6 +13,7 @@
 extern crate alloc;
 
 pub mod clase;
+pub mod comun;
 pub mod conv;
 pub mod data;
 pub mod json;
@@ -23,6 +24,7 @@ pub mod pyfmt;
 pub mod radical;
 pub mod scurgeri;
 pub mod sha256;
+pub mod tabele_comun;
 pub mod text;
 
 use alloc::string::String;
