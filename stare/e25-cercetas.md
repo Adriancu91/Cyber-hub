@@ -16,6 +16,9 @@
 - `proba-d3/PREDICTIE.md` (scrisă înaintea rulărilor, commit 14:16, cu pragul meu), `proba-d3/lant4.sh`; rezultatele în
   `proba-d3/rezultate/` pe măsură ce vin. Verificarea reluării: pierderea la pașii 100 / 200 = 4,0081 / 1,7235, ca la D și D2.
 
+- **Parțial (20:02), D3:** k = 2 media 20,1 % (11,3–24,9), k = 3 media 41,7 % (24,2–51,7), k = 5 (din D/D2) 39,8 %.
+  Cu (a) ca bază provizorie: „ajung 3 formulări”. Verdictul adevărat cere brațul 1 (rulează, ~3 h). Nimic definitiv încă.
+
 ## Ce urmează
 - D3 până la capăt (întâi 2 și 3 formulări, apoi 1), apoi `proba-d3/REZULTAT.md` și `analiza.py`.
 
