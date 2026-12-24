@@ -1,0 +1,20 @@
+== semințele 1–2 (proba D, runda a doua; nu intră în verdict) ==
+a1: memoria 100.0 %  nevăzuți 10.38 %  văzuți 99.5 %  pe atribut (nevăzuți) data 0.7 univ 17.6 oras 6.2 spec 9.3 firma 23.8 oras_f 4.7  43.0 min 
+a2: memoria 100.0 %  nevăzuți 6.67 %  văzuți 99.2 %  pe atribut (nevăzuți) data 0.3 univ 18.8 oras 3.4 spec 7.9 firma 6.0 oras_f 3.6  46.1 min 
+b1: memoria 99.9 %  nevăzuți 32.15 %  văzuți 99.4 %  pe atribut (nevăzuți) data 23.3 univ 27.3 oras 33.1 spec 48.2 firma 35.5 oras_f 25.5  45.2 min 
+b2: memoria 99.9 %  nevăzuți 61.20 %  văzuți 99.6 %  pe atribut (nevăzuți) data 14.6 univ 62.4 oras 65.9 spec 72.5 firma 83.3 oras_f 68.5  48.2 min 
+== semințele 3–6 (proba D2; verdictul) ==
+a3: memoria 100.0 %  nevăzuți 6.27 %  văzuți 99.5 %  pe atribut (nevăzuți) data 0.4 univ 16.0 oras 4.6 spec 7.8 firma 3.9 oras_f 4.9  36.9 min 
+a4: memoria 100.0 %  nevăzuți 8.63 %  văzuți 99.1 %  pe atribut (nevăzuți) data 1.0 univ 21.2 oras 5.1 spec 8.9 firma 12.1 oras_f 3.5  36.3 min 
+a5: memoria 100.0 %  nevăzuți 7.62 %  văzuți 99.3 %  pe atribut (nevăzuți) data 0.7 univ 17.2 oras 5.2 spec 8.8 firma 9.6 oras_f 4.2  40.8 min 
+a6: memoria 100.0 %  nevăzuți 6.60 %  văzuți 99.2 %  pe atribut (nevăzuți) data 0.3 univ 7.9 oras 6.5 spec 8.9 firma 12.7 oras_f 3.3  48.6 min 
+b3: memoria 99.6 %  nevăzuți 16.52 %  văzuți 99.2 %  pe atribut (nevăzuți) data 18.7 univ 17.0 oras 21.1 spec 23.0 firma 4.3 oras_f 15.0  39.5 min 
+b4: memoria 100.0 %  nevăzuți 57.38 %  văzuți 99.6 %  pe atribut (nevăzuți) data 41.1 univ 35.1 oras 56.0 spec 70.4 firma 84.4 oras_f 57.3  36.6 min 
+b5: memoria 99.9 %  nevăzuți 40.42 %  văzuți 99.4 %  pe atribut (nevăzuți) data 38.6 univ 36.6 oras 44.7 spec 28.9 firma 74.8 oras_f 18.9  38.9 min 
+b6: memoria 100.0 %  nevăzuți 31.32 %  văzuți 99.5 %  pe atribut (nevăzuți) data 3.2 univ 28.2 oras 47.7 spec 51.2 firma 31.0 oras_f 26.6  48.5 min 
+== (c), informativ ==
+
+(a) media 7.28 %  (cea mai bună 8.63, cea mai slabă 6.27)
+(b) media 36.41 %  (cea mai bună 57.38, cea mai slabă 16.52);  (b)/(a) 5.00
+cea mai slabă (b) > cea mai bună (a): True;  media (b) ≥ 2 × media (a): True  →  TRECE
+(doar informativ, toate 6 semințele: (a) media 7.70 %, (b) media 39.83 %, min (b) 16.52 > max (a) 10.38: True)
