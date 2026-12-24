@@ -543,7 +543,9 @@ function shadowBetween(a, b, k, n = 3, add = false) {
   }
   return out.length === 0 ? 'none' : out.join(', ');
 }
-const mixValues = (prop, a, b, k) => { const v = smooth(prop, a, b, k); return v === null || v === undefined ? jump(prop, a, b, k) : k < 0 || k > 1 ? notLess(prop, v) : v; };
+/** (A shape or a ray is said as in the style, also the value under the animation: a ray without its usual size.) */
+const asStyled = (prop, t) => ((prop === 'offset-path' || prop === 'clip-path' || prop === 'shape-outside') && typeof t === 'string' && t.includes('(') ? longhandValue(prop, t) || t : t);
+const mixValues = (prop, a, b, k) => { a = asStyled(prop, a); b = asStyled(prop, b); const v = smooth(prop, a, b, k); return v === null || v === undefined ? jump(prop, a, b, k) : k < 0 || k > 1 ? notLess(prop, v) : v; };
 /** A custom property that a script has described moves like a property of its kind. */
 const LIKE = { length: 'left', percentage: 'left', 'length-percentage': 'left', color: 'color', integer: 'z-index', 'transform-function': 'transform', 'transform-list': 'transform' };
 const described = (prop) => S(document).described?.get(prop)?.kinds ?? null;
@@ -1119,7 +1121,9 @@ const SIZE_WORDS = { 'xx-small': 9, 'x-small': 10, small: 13, medium: 16, large:
 const notLess = (prop, v) => { if (!v.startsWith('-')) return v; const w = grammarOf(prop)?.words; return w?.has('len+') && !w.has('len') && /^-[\d.]+(?:e[+-]?\d+)?px$/i.test(v) ? '0px' : v; };
 /** A value of a keyframe as a computed one: lengths in px, `inherit` and the like as what they mean for the element. */
 function computedOf(el, prop, v, base) {
-  const x = computedOne(el, prop, v, base);
+  let x = computedOne(el, prop, v, base);
+  // (A shape or a ray is said as in the style: a ray without its usual size, a path in double quotes.)
+  x = asStyled(prop, x);
   // (Both ways of `border-spacing` are said, even when they are the same.)
   if (prop === 'border-spacing' && typeof x === 'string' && /^\S+$/.test(asciiTrim(x)) && /\d/.test(x)) return `${asciiTrim(x)} ${asciiTrim(x)}`;
   return x;

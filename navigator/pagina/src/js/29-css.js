@@ -898,6 +898,7 @@ function longhandValue(k, v) {
   if (GAP_LIST.test(k)) { const x = gapListValue(k, v); if (x !== undefined) return x; }
   const g = grammarOf(k);
   if (POSITIONED.has(k)) return placeValue(k, l, v);
+  if (k === 'clip-path' || k === 'shape-outside' || k === 'offset-path') { const x = shapedValue(k, v); if (x !== undefined) return x; }
   if (k === 'box-shadow' || k === 'text-shadow') { const s = l === 'none' ? null : cssParts(v); return s === null ? (l === 'none' ? l : null) : /\b(?:var|env)\(/.test(l) ? anyValue(k, v) : shadowText(s, k === 'box-shadow' ? 4 : 3, k === 'box-shadow'); }
   if (k === 'cursor' && /^-?[a-z-]+$/.test(l) && !CURSORS.has(l)) return null;
   if (k in TRANSITION_NAME_WORDS) return transitionNameValue(k, v);
@@ -947,6 +948,120 @@ function longhandValue(k, v) {
   if (k === 'background-size' || k === 'mask-size') for (const x of out) if (x.length === 1 && /^[-+.\dc]/.test(x[0]) && x[0] !== 'cover' && x[0] !== 'contain') x.push('auto');
   if (g.most === 2) for (const x of out) if (x[0] === x[1] && /radius$|^(?:background|mask)-(?:size|repeat)$/.test(k) && (x[0] === 'auto' || !k.endsWith('-size'))) x.pop();
   return out.map((x) => x.join(' ')).join(', ');
+}
+/** `clip-path`, `shape-outside`, `offset-path` with a basic shape, `ray()` or a box (CSS Shapes 1 and 2, CSS Masking,
+ * CSS Motion): checked by the grammar of the shape and written as the other browsers write it, the box after the shape
+ * and left out when it is the usual one. undefined = not a value read here (an address, an image, `shape()`, `var()`). */
+function shapedValue(k, v) {
+  const p = cssParts(v);
+  if (p === null || p.length === 0 || p.length > 2 || p.some((x) => /\b(?:var|env|attr)\(/i.test(x))) return undefined;
+  const boxes = k === 'offset-path' ? ['content-box', 'padding-box', 'border-box', 'fill-box', 'stroke-box', 'view-box'] : k === 'clip-path' ? ['content-box', 'padding-box', 'border-box', 'margin-box', 'half-border-box', 'fill-box', 'stroke-box', 'view-box'] : ['content-box', 'padding-box', 'border-box', 'margin-box', 'half-border-box'];
+  const usual = k === 'shape-outside' ? 'margin-box' : 'border-box';
+  let shape = null, box = null;
+  for (const x of p) {
+    const [type, text] = cssPart(x);
+    if (type === 'ident') { const w = lower(text); if (p.length === 1 && w === 'none') return undefined; if (box !== null || !boxes.includes(w)) return null; box = w; continue; }
+    if (type !== 'fn' || shape !== null) return type === 'url' || type === 'image' ? undefined : null;
+    shape = x;
+  }
+  if (shape === null) return box;
+  const name = lower(shape.slice(0, shape.indexOf('(')));
+  if (name === 'shape') return undefined;
+  if (name === 'ray' && k !== 'offset-path') return null;
+  const inner = cssParts(shape.slice(name.length + 1, -1));
+  if (inner === null) return null;
+  const t = basicShape(name, inner, k);
+  if (t === undefined) return undefined;
+  return t === null ? null : box === null || box === usual ? t : `${t} ${box}`;
+}
+/** One basic shape (its name and the parts inside it), as it is written back; null = wrong, undefined = not known here. */
+function basicShape(name, l, k) {
+  const lp = (x, positive) => { if (x === undefined) return null; const [type, text] = cssPart(x); if (x === '0') return '0px'; if (type === 'len' || type === 'pct') return positive && text[0] === '-' ? null : text; return type === 'math' && !/(?:deg|rad|turn|grad)\b/.test(text) ? text : null; };
+  const word = (x) => (x !== undefined && cssPart(x)[0] === 'ident' ? lower(x) : null);
+  const at = (rest) => { if (rest.length === 0 || rest.length === 3 || rest.length > 4) return null; const xy = readPosition(rest); return xy === null ? null : xy.join(' '); };
+  const fewest = (a) => { const x = [...a]; if (x.length === 4 && x[3] === x[1]) x.pop(); if (x.length === 3 && x[2] === x[0]) x.pop(); if (x.length === 2 && x[1] === x[0]) x.pop(); return x; };
+  // `round <'border-radius'>`: '' = nothing to say, null = wrong.
+  const rounded = (r) => {
+    if (r.length === 0) return null;
+    const cut = r.indexOf('/'), a = cut < 0 ? r : r.slice(0, cut), b = cut < 0 ? a : r.slice(cut + 1);
+    if (a.length < 1 || a.length > 4 || b.length < 1 || b.length > 4 || b.includes('/')) return null;
+    const x = a.map((y) => lp(y, true)), y = b.map((z) => lp(z, true));
+    if (x.includes(null) || y.includes(null)) return null;
+    const full = (q) => [q[0], q[1] ?? q[0], q[2] ?? q[0], q[3] ?? q[1] ?? q[0]];
+    const fx = full(x), fy = full(y);
+    if ([...fx, ...fy].every((z) => /^0(?:px|%)?$/.test(z) || z === '0px')) return '';
+    const sx = fewest(fx), sy = fewest(fy);
+    return ` round ${sx.join(' ')}${fy.join() === fx.join() ? '' : ` / ${sy.join(' ')}`}`;
+  };
+  const split = (word_) => { const i = l.findIndex((x) => word(x) === word_); return i < 0 ? [l, null] : [l.slice(0, i), l.slice(i + 1)]; };
+  if (l.includes(',') && !['polygon', 'path'].includes(name)) return null;
+  switch (name) {
+    case 'inset': {
+      const [a, r] = split('round'), x = a.map((y) => lp(y, false));
+      if (x.length < 1 || x.length > 4 || x.includes(null)) return null;
+      const round = r === null ? '' : rounded(r);
+      return round === null ? null : `inset(${fewest([x[0], x[1] ?? x[0], x[2] ?? x[0], x[3] ?? x[1] ?? x[0]]).join(' ')}${round})`;
+    }
+    case 'xywh':
+    case 'rect': {
+      const [a, r] = split('round'), x = a.map((y, i) => (name === 'rect' && word(y) === 'auto' ? 'auto' : lp(y, name === 'xywh' && i > 1)));
+      if (x.length !== 4 || x.includes(null)) return null;
+      const round = r === null ? '' : rounded(r);
+      return round === null ? null : `${name}(${x.join(' ')}${round})`;
+    }
+    case 'circle':
+    case 'ellipse': {
+      const [a, r] = split('at'), most = name === 'circle' ? 1 : 2;
+      if (a.length > most) return null;
+      const sizes = a.map((x) => (['closest-side', 'farthest-side'].includes(word(x)) ? word(x) : lp(x, true)));
+      if (sizes.includes(null)) return null;
+      const place = r === null ? '' : at(r);
+      if (place === null) return null;
+      const said = sizes.every((x) => x === 'closest-side') ? [] : sizes;
+      return `${name}(${[...said, ...(place === '' ? [] : [`at ${place}`])].join(' ')})`;
+    }
+    case 'polygon': {
+      const g = layersOf(l);
+      if (g === null) return null;
+      let head = [];
+      if (g[0].length > 0 && word(g[0][0]) !== null) {
+        const h = g.shift();
+        let i = 0;
+        if (['nonzero', 'evenodd'].includes(word(h[0]))) { if (word(h[0]) === 'evenodd') head.push('evenodd'); i = 1; }
+        if (word(h[i]) === 'round') { const [type, text] = cssPart(h[i + 1] ?? ''); if (!((type === 'len' && text[0] !== '-') || h[i + 1] === '0' || type === 'math')) return null; if (!/^0(?:px)?$/.test(h[i + 1])) head.push(`round ${text}`); i += 2; }
+        if (i !== h.length || i === 0) return null;
+      }
+      if (g.length === 0) return null;
+      const points = g.map((q) => (q.length === 2 ? [lp(q[0], false), lp(q[1], false)] : [null]));
+      if (points.some((q) => q.includes(null))) return null;
+      return `polygon(${[...(head.length ? [head.join(' ')] : []), ...points.map((q) => q.join(' '))].join(', ')})`;
+    }
+    case 'path': {
+      const g = layersOf(l);
+      if (g === null || g.length > 2 || g.some((q) => q.length !== 1)) return null;
+      let rule = '';
+      if (g.length === 2) { const w = word(g[0][0]); if (k === 'offset-path' || !['nonzero', 'evenodd'].includes(w)) return null; if (w === 'evenodd') rule = 'evenodd, '; }
+      const [type, text] = cssPart(g.at(-1)[0]);
+      if (type !== 'string') return null;
+      const steps = pathSteps(unquoted(text));
+      if (steps.length === 0 || !steps.whole) return null;
+      return `path(${rule}"${pathText(steps)}")`;
+    }
+    case 'ray': {
+      let angle = null, size = null, contain = false, place = null;
+      for (let i = 0; i < l.length; i++) {
+        const [type, text] = cssPart(l[i]), w = word(l[i]);
+        if (type === 'angle' || (type === 'math' && /(?:deg|rad|turn|grad)\b/.test(text))) { if (angle !== null) return null; angle = text; continue; }
+        if (['closest-side', 'closest-corner', 'farthest-side', 'farthest-corner', 'sides'].includes(w)) { if (size !== null) return null; size = w; continue; }
+        if (w === 'contain') { if (contain) return null; contain = true; continue; }
+        if (w === 'at' && place === null) { let j = i + 1; while (j < l.length && j - i <= 4 && isPlace(l[j])) j++; place = at(l.slice(i + 1, j)); if (place === null) return null; i = j - 1; continue; }
+        return null;
+      }
+      if (angle === null) return null;
+      return `ray(${[angle, ...(size !== null && size !== 'closest-side' ? [size] : []), ...(contain ? ['contain'] : []), ...(place !== null ? [`at ${place}`] : [])].join(' ')})`;
+    }
+  }
+  return undefined;
 }
 /** `animation-range-start` / `-end` (CSS Animations 2): `[ normal | <length-percentage> | <timeline-range-name> <length-percentage>? ]#`. */
 const CSS_RANGE_NAMES = new Set(['cover', 'contain', 'entry', 'exit', 'entry-crossing', 'exit-crossing']);

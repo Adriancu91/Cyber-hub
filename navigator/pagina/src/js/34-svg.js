@@ -894,7 +894,7 @@ function pathSteps(d) {
   const skip = (comma) => { wsp.lastIndex = i; wsp.exec(d); i = wsp.lastIndex; if (comma && d[i] === ',') { i++; wsp.lastIndex = i; wsp.exec(d); i = wsp.lastIndex; return true; } return false; };
   for (;;) {
     const comma = skip(command !== '' && command !== 'Z' && command !== 'z');
-    if (i >= d.length) return out;
+    if (i >= d.length) { out.whole = true; return out; }
     const c = d[i];
     if (/[a-zA-Z]/.test(c)) { if (comma || !Object.hasOwn(PATH_COUNTS, c.toUpperCase())) return out; command = c; i++; skip(false); } else if (command === '' || command === 'Z' || command === 'z') return out;
     if (out.length === 0 && command !== 'M' && command !== 'm') return out;
