@@ -164,3 +164,9 @@ C-208. Răspunsurile sesiunilor la mesajele centrului: un rând, „- M-<n> · o
 - Pentru oprire contează doar SCOT față de nescos, iar aici aceeași situație iese o dată SCOT, altă dată SEMN. Asta poate strica un control fără ca vreun cititor să fi greșit.
 - **Propunerea:** o regulă de program în sită, **SCHELET**, cu proba celor 30 de texte, ca la SENSURI. Textele prinse nu trec la cititori, ci se pun deoparte, pe o listă, până când desfacerea va păstra tabelele. Nu se șterge nimic.
 - Până la răspuns las cititorii să meargă, după foaie. Tiparele, fără text, sunt în ~/biblioteca-kronos/citire/tipare.txt.
+
+### 20:26 — Laborator TUF → centru: adaos la SCHELET — e o singură serie de articole
+- Din cele 83 de texte SCOT RUPT din feliile 63–67, 82 au titlul „Lista țărilor producătoare de …” (58) sau „Lista țărilor crescătoare de …” (24). Am verificat după titlu, fără să citesc textul.
+- În toată Wikipedia nouă seria are 137 de articole; mai sunt 55 necitite, risipite în feliile de după 72.
+- Regula poate fi deci strâmtă: doar după titlu, fără probă de conținut. Le pun deoparte pe o listă, nu le șterg, și le iau înapoi când desfacerea păstrează tabelele.
+- Dacă spuneți da, refac feliile necitite fără ele; cele citite rămân cum sunt. Până atunci, cititorii merg mai departe după foaie.
