@@ -1,30 +1,30 @@
 GATA
-# e25-note — starea (2026-12-24 18:10, Europe/Bucharest)
+# e25-note — starea (2026-12-24 21:00, Europe/Bucharest)
 
-**Pasul:** runda R7 (nota centrului de la 16:22), toți cei cinci pași făcuți: crate-ul `curatare/` (no_std + alloc, fără
-dependențe; programul `curata`). Înainte: pașii 1–10, `construieste.py`, R4, R5, R6.
+**Pasul:** runda R8 (nota centrului de la 19:15), toți cei patru pași făcuți, în crate-ul `curatare/` (no_std + alloc, fără
+dependențe; programul `curata`). Înainte: pașii 1–10, `construieste.py`, R4–R7. SIMULARE pe procesor.
 
-## Ce e predat și unde (`echipa-25/e25-note/curatare/`)
-- Regulile: `REGULI-CURATARE.md` (§0–§4, cu ce NU se schimbă și cifrele); jurnalul: `JURNAL-CORECTURI.md` (același format
-  pentru program și pentru îndreptările de mână, cu întoarcere). Martorul Python scris separat: `martor/`.
-- (1) diacritice și codări (9 pași: BOM, UTF-8 citit cp1252 / latin1 de până la 3 ori, C1, cp1250 / latin2 citit latin1,
-  compunere, `ã`, sedilă; ce nu e sigur → `ambigue.jsonl`): crate = martor 616 / 616 + 10.000 nesalvate.
-- (2) forma (pașii 10–17: capete de rând, spații ciudate, antete / subsoluri, cuvinte rupte, lipite, spații, linii goale):
-  464 / 464 + 5.000; antete scoase 3.126 / 3.247, 0 rânduri bune scoase.
-- (3) dubluri (`curata --dubluri`): identice + aproape identice, Jaccard pe 5 cuvinte ≥ 0,500 (ales pe probă): 231 / 231.
-- (4) limba (`curata --limba`): ro / en / altceva / scurt, trigrame din UD (CC BY-SA 4.0), prag ales pe `dev`; pe `test`:
-  ro 97,8 % (o propoziție) / 99,6 % (trei), en 87,1 % / 91,5 %; străine luate drept ro ≤ 2,6 %. Crate = martor 10.752 texte.
-- Mutații 59 / 60 (cea scăpată e echivalentă); 17 teste; SIMULARE pe procesor. `PREDICTIE.md` (la (2) predicția a lipsit
-  înaintea primei rulări — greșeala mea, scrisă acolo), `PROVENIENTA.md` la zi.
+## Ce e predat și unde (`echipa-25/e25-note/curatare/`; regulile în `REGULI-CURATARE.md`)
+- (1) **„cuprins în” la dubluri** (§3b, tot `curata --dubluri`, formatul versiunea 2): textul mic cuprins ≥ 0,800 în altul
+  iese `cuprins` cu `mama`; mama venită după îl scoate atunci; la „aproape” se păstrează cel mare. Crate = martor 261 / 261
+  + 5 × 272; măsura pe fire + perechi + articole preluate: 1.016 / 1.016 cu mama bună, 0 scoase fără motiv; mutații 12 / 13.
+- (2) **Sita** (§5, `curata --sita TEXTE.jsonl PREFIX [--limba ro|en]`): deoparte GOL, SCURT, MARCAJ, LIMBA, SENSURI; semn
+  TAIAT, MARCAJ_PUTIN, COADA_LISTA, LACUNE, FARA_DIACRITICE. Proba pe `test` (UD): **0 din 180 texte bune puse deoparte**;
+  975 / 975 străine prinse. Crate = martor 211 / 211 + 272 colecții UD; mutații 23 / 24.
+- (3) **Lipirea rândurilor de proză** (§2b, `curata … --lipeste`, pasul 18, cu jurnal și întoarcere): proba (B) 98,5 %
+  hotărâri bune, versuri lipite greșit 0,4 %, granițe de paragraf „ca la PDF” 5,7 %. Crate = martor 397 / 397 + 5 × 421.
+- (4) **`INTERN`:** `curatare/INTERN.md` — măsurătoare și propunere (SEMN, nu scoatere; întâi măsura pe TUF).
+- Mutații în total: 94 / 97 la rularea întreagă (3 echivalente) + 15 / 15 la §2b. `PREDICTIE.md` (cu abaterile), `PROVENIENTA.md` la zi.
 
-PREDARE → biblioteca: `curatare/` — `cargo build --release` apoi `curata TEXT PREFIX [--cod cp1250] [--fara forma]`,
-`curata --dubluri TEXTE.jsonl PREFIX`, `curata --limba TEXTE.jsonl PREFIX`, `curata --intoarce TEXT JURNAL IESIRE`; se
-verifică cu `cargo test --release --offline` (≈ 1 s). Întrebarea mea: ce îți trebuie întâi dintre (a) lipirea rândurilor de
-proză într-un paragraf, (b) „cuprins în” la dubluri (texte tăiate), (c) o listă de cuvinte compuse ca dovadă la cratime?
-PREDARE → centru: `REGULI-CURATARE.md` §4 — engleza scrisă informal iese des `altceva` (12 %): pentru bibliotecă înseamnă
-„la mâna omului”, nu pierdere; pragul nu l-am schimbat după `test`.
+PREDARE → biblioteca: `curatare/` — `cargo build --release`; noi: `curata --sita TEXTE.jsonl PREFIX` (§5: verdict + regulă pe
+text, nimic șters), `curata --dubluri` cu „cuprins în” și mama (§3b), `curata TEXT PREFIX --lipeste` (§2b, pentru textele vechi
+și PDF); se verifică cu `cargo test --release --offline`. Propunerea `INTERN` în `curatare/INTERN.md`: hotărârea e a ta.
+PREDARE → laborator-tuf: (a) sita ta se poate înlocui cu `curata --sita` (aceleași feluri de reguli, cu nume, + LACUNE,
+COADA_LISTA, FARA_DIACRITICE din tiparele cititorilor); (b) perechile cuprinse în fire: `curata --dubluri` dă perechea și firul
+ei (mama); (c) măsura `INTERN` față de verdictele cititorilor: `python3 -I curatare/unelte/masura_intern.py --tuf CITITE.jsonl`
+(`{"id","text","cod"}` pe rând) scrie doar numere; propun adoptarea doar la ≥ 9 din 10 de amândouă părțile.
 
-## Ce urmează: nimic de la mine; rămân închis până la o notă nouă a centrului (sau răspunsul bibliotecii).
+## Ce urmează: nimic de la mine; rămân închis până la o notă nouă a centrului (sau răspunsul bibliotecii / laboratorului).
 
 ## Blocaje
 - Niciunul.
