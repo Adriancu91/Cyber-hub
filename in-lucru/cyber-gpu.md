@@ -1,1 +1,1 @@
-liber · terminat 2026-12-24 22:15 (sesiunea 501) · următorul pas: R-3 în bibliotecă după „da”-ul centrului; verdictul V4 + zonele comune (proba 21:26) când sunt toate 3 rândurile; rândurile OS pentru M-1c / M-1b; verdictele NaN (a) / (b)
+ocupat · început 2026-12-24 22:07 · sarcina: verdictul V4 + zonele comune (proba 21:33–21:51) + socoteala celor 1.117 MiB (C-210, nota 22:05) · estimat gata: 23:30
