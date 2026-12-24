@@ -1,0 +1,86 @@
+{
+ "brat": "c",
+ "model_brat": "c",
+ "samanta": 3,
+ "memorie_tot_textul": {
+  "chei": 202581,
+  "GB_chei_f32": 0.207,
+  "mediana_d1_reglaj": 47.7771,
+  "ales": {
+   "k": 4,
+   "tau_rel": 0.25,
+   "lambda": 0.8
+  },
+  "largit": false,
+  "reglaj_exact_ales": 0.2958,
+  "reglaj_exact_lambda0": 0.0192,
+  "proba_lacom_cu_memorie": {
+   "exact": 0.3008,
+   "pe_atribut": {
+    "spec": 0.442,
+    "firma": 0.346,
+    "oras_f": 0.31,
+    "data": 0.006,
+    "univ": 0.425,
+    "oras": 0.276
+   }
+  },
+  "proba_lacom_lambda0": {
+   "exact": 0.0187,
+   "pe_atribut": {
+    "spec": 0.025,
+    "firma": 0.01,
+    "oras_f": 0.027,
+    "data": 0.0,
+    "univ": 0.025,
+    "oras": 0.025
+   }
+  },
+  "proba_lacom_fara_memorie": {
+   "exact": 0.0187,
+   "pe_atribut": {
+    "spec": 0.025,
+    "firma": 0.01,
+    "oras_f": 0.027,
+    "data": 0.0,
+    "univ": 0.025,
+    "oras": 0.025
+   }
+  },
+  "paza_lambda0_identic": true,
+  "proba_cu_prefix": {
+   "lambda0": 0.0187,
+   "ales": 0.3008
+  },
+  "acelasi_om_printre_vecini_primul_simbol": {
+   "reglaj": {
+    "k1": 0.7975,
+    "k8": 0.9258,
+    "k64": 0.9975
+   },
+   "proba": {
+    "k1": 0.8258,
+    "k8": 0.9032,
+    "k64": 0.9032
+   }
+  },
+  "reglaj_cel_mai_bun_pe_lambda": {
+   "0.0": 0.0192,
+   "0.05": 0.0208,
+   "0.1": 0.0208,
+   "0.2": 0.0325,
+   "0.3": 0.0842,
+   "0.4": 0.1575,
+   "0.5": 0.295,
+   "0.6": 0.295,
+   "0.7": 0.295,
+   "0.8": 0.2958,
+   "0.9": 0.295,
+   "1.0": 0.295
+  },
+  "sec": 267.0
+ },
+ "sec_total": 267.1,
+ "fire": 2,
+ "SIMULARE": "procesor, model 4 x 256"
+}
