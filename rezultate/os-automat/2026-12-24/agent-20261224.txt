@@ -85,3 +85,30 @@ Nu apar erori sau avertismente. Jurnalul nu arata inca pasii parcursi, viteza sa
 
 **Jurnalul:** contine doar mesaje obisnuite de la placa video, care se repeta (scrieri in registre, „soneria” canalului de lucru). Apare des si nota „C-55 gpu lant: fereastra cu Adrian (P6-42)”. Nu sunt erori si nici avertismente.
 
+2026-12-24 01:43 tura 111
+**Acum:** lista automata e la testul 5 din 6 (test-placa, 170000 de pasi). Jurnalul nu arata inca pasul curent, viteza sau pierderile. Nu e nicio lucrare in /usb/lucrari.
+
+**Placa video:** are 61,5 °C, nucleul ruleaza la 1935 MHz si memoria la 9501 MHz, la performanta maxima (P0). Nucleul e incarcat 99%, memoria 74%.
+
+**Putere:** placa consuma in medie 279 W, aproape de limita de 290 W. Placa raporteaza o incetinire (cod 0x4) care nu e de la temperatura. Probabil vine de la limita de putere.
+
+**Calculatorul:** e pornit de aproximativ 3 h 59 min. Memoria folosita e de 7,2 GiB, iar libera de aproximativ 120 GiB. Reteaua e conectata la 100 Mb/s.
+
+**Abateri:** nu apare nicio eroare sau avertisment, iar toate citirile placii au reusit.
+
+2026-12-24 01:54 tura 116
+**Acum ruleaza:** lista automata, pasul 5 din 6: testul pe placa video, programat pentru 170.000 de pasi. Testul e inca in curs. Nu exista lucrari separate pornite.
+
+**Cifre:** calculatorul merge de aproximativ 4 ore si 10 minute. Memoria folosita este de circa 7,2 GB, iar cea libera de circa 120 GB. Reteaua e conectata la 100 Mb/s. Jurnalul nu arata inca pasii parcursi, viteza, pierderile sau temperatura.
+
+**Jurnalul:** contine doar mesaje obisnuite (INFO), in care placa video repeta acelasi ciclu de lucru. Apare des nota „C-55 gpu lant: fereastra cu Adrian (P6-42)”, tot ca simpla informare.
+
+**Abateri:** nu apar erori sau avertismente.
+
+2026-12-24 02:05 tura 121
+- **Ce ruleaza:** lista automata e la pasul 5 din 6, un test pe placa video de 170.000 de pasi. Raportul se scrie in /usb/auto/raport-20261223-2144.txt. Nu e nicio lucrare separata pornita.
+- **Pasi, viteza, pierderi, temperatura:** randurile noi nu le arata. Contin doar scrieri repetate in registrele placii video, la cateva sutimi de secunda distanta, deci testul lucreaza.
+- **Memoria:** sunt folositi aproximativ 7,2 GiB si liberi aproximativ 120 GiB.
+- **Calculatorul:** merge de aproximativ 4 ore si 21 de minute. Reteaua e conectata la 100 Mb/s.
+- **Abateri:** nu apar erori sau avertismente, doar mesaje informative. Testul 5/6 nu s-a terminat inca, iar pasul 6 urmeaza.
+
