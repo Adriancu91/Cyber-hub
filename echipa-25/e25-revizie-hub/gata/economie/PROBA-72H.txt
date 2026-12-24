@@ -1,0 +1,25 @@
+Proba am-treaba: 21 Dec 19:40 → 24 Dec 19:40 (ora României), hub 97a39640
+sesiunea           porniri TREABA+lucrat TREABA+nimic NIMIC-ocupat NIMIC+nimic RATATE
+biblioteca               5             4            1            0           0      0
+cyber-gpu               50            22           28            0           0      0
+cyber-universe          72            34           20           18           0      0
+e25-cercetas            27            11            0           16           0      0
+e25-integrator          12             7            0            5           0      0
+e25-memoria             12             4            0            8           0      0
+e25-note                27             8            2            1          16      0
+e25-pachete             27            14            2            3           8      0
+e25-revizie-hub         27            11           13            0           3      0
+e25-revizie-motor       27            15            1            0          11      0
+e25-revizie-os          27            14            1            1          11      0
+e25-sim-a               26             6            0           20           0      0
+e25-sim-b               26             6            1           19           0      0
+e25-sim-c               12             2            0           10           0      0
+e25-sim-d               12             1            1           10           0      0
+examene                 36            16           18            2           0      0
+kronos                  32            28            4            0           0      0
+navigator               42            21            6           15           0      0
+suita-os                22             7           12            0           3      0
+telecomanda             18            12            2            4           0      0
+TOTAL                  539           243          112          132          52      0
+Porniri care ar fi fost NIMIC: 184 din 539 (34 %); dintre ele, 52 fără niciun semn ocupat.
+RATATE (NIMIC, dar sesiunea a lucrat): 0
