@@ -47,7 +47,7 @@ Când: pică o poartă și trebuie ales alt drum; două predicții la rând rata
 - GitHub păstrează doar ultimele 5 Release-uri, iar `candidat.sh` doar ultimii 3 candidați: versiunea unei probe în așteptare se trece în `docs/RELEASES_PASTRATE.md` (os-616 și os-620 s-au pierdut așa).
 - Un bilet rămas după o repornire ține placa blocată ore întregi: se verifică la fiecare predare; nu se șterge pe ghicite.
 - `urmatorul-test.txt` se pune doar cu `auto\teste.txt` proaspăt scris și verificat: o probă pornită fără rânduri ține calculatorul în OS, fără raport.
-- Kronos lucrează în Windows: workstation-ul lăsat în OS peste noapte i-a pierdut o noapte întreagă (6→7 dec).
+- Noaptea: o singură antrenare Kronos, aleasă până la 17:15 (`RESURSE.md`, „Placa”); fără ea, workstation-ul stă în Windows pentru rezerva C-196 — pe 6→7 dec, lăsat în OS fără sarcină, s-a pierdut o noapte întreagă.
 - Diferențele sub 0,5 ms se judecă doar față de martorul din aceeași pornire. Aceeași formă cu timpi diferiți = starea plăcii, nu programul.
 - Recordul e doar pasul întreg, cu aceleași numere ca oracolul; o înmulțire rapidă nu înseamnă pas rapid.
 - O probă scurtă nu alege rețeta pentru un timp lung: se compară doar rulări întregi, la același buget.

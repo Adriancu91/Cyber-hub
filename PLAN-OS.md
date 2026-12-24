@@ -108,7 +108,7 @@ Laboratorul și agentul Navigator scriu, sesiunea OS unește. Bara măsurată: 3
 | 5.5 | laborator | scanarea, dacă imprimanta e multifuncțională | 5.4 | o pagină scanată |
 | 5.6 | laborator | e-mail (D5: unealtă proprie simplă sau prin navigator, după N3b) | D5 | citit și trimis un mesaj |
 | 5.7 | OS + laborator + centrul | **ziua uneltelor pe workstation:** toate uneltele desktopului încercate pe calculatorul adevărat (sunet, USB, ecran) | 2.8 | lista cu ✓ / ✗, fiecare ✗ devine sarcină |
-| 5.8 | suita office | rămâne oprită; dă doar fișierele de probă și lista de funcții | — | — |
+| 5.8 | suita office (`suita-os`) | proiectul suitei rămâne în afara hub-ului; agentul `suita-os` dă formatele, fișierele de probă și lista de funcții (pentru 5.1–5.3) și cerințele paginii web (pentru N3b) | — | `suita-os/COADA.md` |
 
 ## Etapa 6 — Fără Windows
 | Nr. | Cine | Pasul | Gata când |
@@ -126,19 +126,19 @@ Laboratorul și agentul Navigator scriu, sesiunea OS unește. Bara măsurată: 3
 - **Kronos:** 1.3 → 1.8 → 1.9 (rețeta „pe bucăți” descrisă pentru OS, pragurile) → 3.7 (executantul fără Windows) → după 3.10: rețete noi, Kronos mai mare. Până la 3.10 ține rezerva C-196 în ferestrele libere.
 - **Laboratorul TUF:** mereu bancul și candidații (1.1 acum) → 2.2 → 2.6 → 4.3 → 4.2 → 5.1 → 5.2 → 5.3 → 5.4 (partea lui) → N-rețea → N4 → 5.6 → N5 → 5.5. Navigatorul se lucrează în loturi mari între celelalte.
 - **Navigator (agent nou, C-199):** N3a (treptele J0 → J5 din `navigator/COADA.md`, predări la 50 / 75 / 90 % din test262) → N3b, la nota centrului.
-- **Suita office:** oprită (5.8).
+- **Suita → OS (`suita-os`):** formatele → funcțiile → cerințele paginii (5.8, `suita-os/COADA.md`).
 - **Centrul:** probele (1.2, 1.6, 1.7, 2.8, 3.4, 3.10), deciziile lui Adrian trecute în hub, 3.9, 6.1, starea acestui plan.
 
 ## Decizii care îl așteaptă pe Adrian
 | | Ce | Când e nevoie |
 |---|---|---|
-| D0 | noaptea repetată în OS (pasul 1.2) | acum |
-| DK | „da” pentru pachetul S181 pe disc (1.3); marja K1 (0,0062 sau 0,0082) | acum |
+| D0 | noaptea repetată în OS (pasul 1.2) | ✓ 13 dec 08:15 (`DECIZII.md`) |
+| DK | „da” pentru pachetul S181 pe disc (1.3); marja K1 (0,0062 sau 0,0082) | ✓ 13 dec 08:15 (`DECIZII.md`) |
 | D1 | drumul telecomenzii — **ALES 13 dec 21:31: A** (releu prin TUF: OS-ul sună el spre adresa publică Tailscale Funnel a TUF, un singur port; telefonul intră prin Tailscale; criptarea rămâne între OS și pagină). La vizită se hotărăște rezerva: **(B)** un port în routerul de la workstation sau **(C)** o cutie mică cu Tailscale în rețeaua workstation-ului (fără nimic public) | rezerva: la vizită |
-| D2 | lista celor 15–20 de site-uri care trebuie să meargă | până la N3b |
+| D2 | lista celor 15–20 de site-uri care trebuie să meargă | ✓ 15 dec 18:24: 13 site-uri (`DECIZII.md`) |
 | D3 | construirea OS-ului în OS (compilatorul în OS) | după Etapa 4 |
 | D4 | modelul imprimantei (și dacă scanează) | înainte de 5.4 |
-| D5 | e-mailul: unealtă proprie sau prin navigator | înainte de 5.6 |
+| D5 | e-mailul: unealtă proprie sau prin navigator | ✓ 15 dec 18:24: ambele (unealta proprie în OS + webmail prin navigator) |
 | vizita | BIOS (pornirea, pana de curent), cheia reală de semnare, „da” pentru OS-ul pe SSD | Etapa 3 |
 
 ## Ce nu trebuie uitat pe drum
