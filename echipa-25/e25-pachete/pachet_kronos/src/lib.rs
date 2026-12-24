@@ -25,6 +25,7 @@
 //!   `KGR1` al startului ([`kgr`]).
 //!
 //! - [`numara`]: tabelul „memoriei numărate” (S229) direct din pachet, pe felii `MEMFELv1` (formatul lui `e25-memoria`).
+//! - [`parquet`]: cititorul nostru de Parquet (Thrift compact, Snappy), pentru lista id ⇥ titlu a copiei W2.
 //!
 //! Nu face: `start_f32.kgr` (greutățile de start se trag pe placă, cu generatorul plăcii; vezi `../FORMAT.md` §7, Î5).
 //! Fără `std`, fără dependențe: se poate lega în nucleul OS-ului.
@@ -53,6 +54,7 @@ pub mod kgr;
 pub mod numara;
 pub mod numere;
 pub mod ortografie;
+pub mod parquet;
 pub mod pyjson;
 pub mod pyrandom;
 pub mod reteta;

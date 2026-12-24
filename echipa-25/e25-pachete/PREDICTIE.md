@@ -615,3 +615,8 @@ din uneltele obișnuite ale sistemului (`bzip2` 1.0.8, `xml.etree` din Python 3.
   `e8d226b4e32cd75b5eb7c3995b5593cfb08c6f3baaa158f7260ee5f43325e31c`; plus Snappy față de vectori publici scriși de mine.
   Ce cred: identic după 1–3 reparații (tipurile câmpurilor Thrift, lungimea prefixată a nivelurilor, copiile Snappy care se
   suprapun).
+
+### Rezultatul (2′), scris după probă, 24 dec
+- **Identic la octet din prima** pe cele două fișiere W2 (442.389 de rânduri, 11.801.874 de octeți, `e8d226b4…`, 2,5 s), fără
+  nicio reparație a cititorului (prezisesem 1–3). Pe fișierele mici: toate identice. Singura greșeală: un vector Snappy scris de
+  mână de mine (eticheta literalului: 0x08 înseamnă 3 octeți, nu 2) — reparat în test.

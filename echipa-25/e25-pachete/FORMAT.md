@@ -681,3 +681,19 @@ tabele refăcute în Rust cu același generator (`Random(1411)`); funcția Krono
   `tests/aur/numara/valori.json`), pe felii de 1, 13, 400 și 100.000 de poziții; (1b) feliile (1, 7, 64, 500, 2^20 de poziții)
   unite cu `numarari::uneste` = fișierul `MEMNUMv2` al numărării simple fereastră cu fereastră, la octet, cu și fără margine,
   cu și fără tăieri; o felie stricată e refuzată (`verifica_felie`).
+
+## 32. Lista id ⇥ titlu a W2 fără Python: `parquet` + `w2_id_titlu` (runda a douăsprezecea; specificația publică Apache Parquet)
+- **De ce:** `wiki_nou` cere `--w2-id-titlu` (regulile 1–2 din WIKI-NOU.md §3), iar pe TUF lipsea (Laboratorul, `laborator-tuf/wiki-nou/desface-20261201.md`);
+  până acum îl scoteam cu pyarrow. Acum: `cargo run --release --bin w2_id_titlu -- train-00000-of-00002.parquet train-00001-of-00002.parquet > w2_id_titlu.tsv`.
+- **Cititorul** (`pachet_kronos::parquet`, `no_std + alloc`, scris după „File Format”, „Encodings”, `parquet.thrift`, protocolul
+  Thrift compact și „format_description.txt” al lui Snappy): coada `PAR1` + lungimea + `FileMetaData`; schema (frunzele de sub
+  rădăcină, BYTE_ARRAY, `optional` / `required`); pe fiecare grup de rânduri coloana după `path_in_schema`, de la
+  `dictionary_page_offset` (sau `data_page_offset`); paginile: dicționar (PLAIN), date v1 (nivelurile cu lungimea pe 4 octeți
+  în fața lor, în partea arhivată) și v2 (nivelurile nearhivate, apoi valorile); valorile PLAIN sau RLE_DICTIONARY /
+  PLAIN_DICTIONARY (octetul lățimii, apoi RLE / bit-packed); Snappy sau nimic. Refuză cu mesaj: alte arhivări, coloane
+  repetate, alte tipuri, **valori lipsă** (nu scrie „None” ca Python: se oprește).
+- **Rândul:** `id\ttitlu\n`, în ordinea fișierelor și a rândurilor; un tab / rând nou într-un câmp oprește programul.
+- **Proba** (`tests/parquet.rs`, PREDICTIE.md (2′)): pe cele două fișiere publice (`3caae45c…`, `c8ee8de1…`) **identic la octet
+  cu pyarrow din prima**: 442.389 de rânduri, 11.801.874 de octeți, SHA-256 `e8d226b4e32cd75b5eb7c3995b5593cfb08c6f3baaa158f7260ee5f43325e31c`,
+  2,5 s; plus 5 fișiere mici scrise de pyarrow 27.0.0 (Snappy + dicționar, fără arhivare + PLAIN, pagini v2, pagini mici și
+  5 grupuri, `required`) identice, cel cu o valoare lipsă refuzat, vectori Snappy / RLE / Thrift scriși de mână.
