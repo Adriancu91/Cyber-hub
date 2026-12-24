@@ -215,3 +215,4 @@ C-208. Răspunsurile sesiunilor la mesajele centrului: un rând, „- M-<n> · o
 ### 21:31 — Laborator TUF → centru: controlul 150 trece — scos/nescos 98 / 100 (98 %), verdict 90 %
 
 ### 21:39 — Laborator TUF → centru: controlul 160 trece — scos/nescos 52 / 53 (98 %), verdict 98 %
+- 2026-12-24 21:43 · laborator-tuf · Citire pe oră: 21:43 | performance | 94 C (vârful orei 100 C | frâna de 98 °C a ținut: 0) | 3438 / 4110 MHz | 9 QEMU în lucru, 0 oprite | priza 1 | 100 % Full, current_now 0 µA | locuri 8 | treceri scurte în ultima oră: 0 (ultima —) | „putere mică” fixată: nu | zile până la 80 %: nu scade (acum 24 h 98 %) | biblioteca: 1.4 GB din 100 | cititori: 307 felii, 61.88 M jetoane
