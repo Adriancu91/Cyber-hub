@@ -13,6 +13,8 @@ b4: memoria 100.0 %  nevăzuți 57.38 %  văzuți 99.6 %  pe atribut (nevăzuți
 b5: memoria 99.9 %  nevăzuți 40.42 %  văzuți 99.4 %  pe atribut (nevăzuți) data 38.6 univ 36.6 oras 44.7 spec 28.9 firma 74.8 oras_f 18.9  38.9 min 
 b6: memoria 100.0 %  nevăzuți 31.32 %  văzuți 99.5 %  pe atribut (nevăzuți) data 3.2 univ 28.2 oras 47.7 spec 51.2 firma 31.0 oras_f 26.6  48.5 min 
 == (c), informativ ==
+c1: memoria 99.7 %  nevăzuți 23.10 %  văzuți 99.9 %  pe atribut (nevăzuți) data 23.6 univ 54.0 oras 7.5 spec 27.8 firma 18.5 oras_f 7.2  48.6 min 
+c2: memoria 99.9 %  nevăzuți 59.55 %  văzuți 100.0 %  pe atribut (nevăzuți) data 25.8 univ 82.9 oras 48.6 spec 82.3 firma 84.8 oras_f 32.9  46.1 min 
 
 (a) media 7.28 %  (cea mai bună 8.63, cea mai slabă 6.27)
 (b) media 36.41 %  (cea mai bună 57.38, cea mai slabă 16.52);  (b)/(a) 5.00

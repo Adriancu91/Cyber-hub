@@ -1,28 +1,28 @@
 GATA
 # Stare: e25-cercetas (studii pe internet pentru Programul ×10)
-**Actualizat:** 2026-12-24 05:50 (ora României) · sesiunea 9 (cloud, fără placă) — runda a patra: proba D, cerută de centru (00:47)
+**Actualizat:** 2026-12-24 13:27 (ora României) · sesiunea 10 (cloud, fără placă) — runda a cincea: proba D2 + fișa R-releu
 
 ## Pasul
-- Cele 8 teme + `CLASAMENT.md`: gata din sesiunea 8. Azi: **proba mică de la locul 1** (`fise/D-fapte-reformulate.md`), făcută.
-- SIMULARE pe procesor (2 fire), modelul comun 4 × 256 (`e25-sim-a/cod/model.py`, `bpe.py`, neschimbate); lume inventată:
-  2.000 de oameni × 6 atribute, șabloane scrise de noi; întrebări pentru 1.000, nota pe ceilalți 1.000 (potrivire exactă).
+- Proba D2 (nota centrului 05:52): făcută, cu brațul (c). Fișa R-releu (nota centrului 10:15): făcută. Nimic altceva cerut.
 
 ## Ce e predat și unde
-- `echipa-25/e25-cercetas/proba-d/REZULTAT.md` — cifrele, verdictul la prag, cât a durat, cum se reface, ce nu spune.
-  **Verdict: NU TRECE (nedovedit).** Runda a doua (7.200 + 1.200 de pași; memoria ~100 % la toate brațele, paza trecută):
-  (a) o formulare **8,5 %** (10,4 / 6,7), (b) 5 formulări + ordine amestecată **46,7 %** (32,2 / 61,2): de 5,5 ori, dar
-  zgomotul dintre semințele (b) e **29 de puncte**, deci (b) − (a) = 38 < 3 × 29. Ghicitul orb: 2,1 %.
-  Runda întâi (2.400 + 400): 4,3 % / 4,1 %, NU TRECE, dar (b) nu ținuse minte faptele (memoria 22–29 %) — n-a judecat ideea.
-- `proba-d/PREDICTIE.md` — predicția și cele 2 adaosuri (bugetul lung, întrebările mai lungi), scrise înaintea cifrelor lor;
-  la sfârșit „Ce a ieșit” (predicțiile mele au greșit mult: zgomotul uriaș la (b) nu l-am prevăzut).
-- `proba-d/genereaza.py`, `antreneaza_d.py`, `lant.sh`, `lant2.sh`, `analiza.py` (+ `analiza-rezultat.txt`), `rezultate/`.
-- PREDARE → centru: `echipa-25/e25-cercetas/proba-d/REZULTAT.md`; se verifică cu `python3 proba-d/analiza.py` (din fișierele
-  din `rezultate/`, câteva secunde) sau se reface totul: `genereaza.py` + `lant2.sh` (~3 ore pe 2 fire).
-- (c) „întrebările amestecate în pregătire” **nu** e rulat (nu mai încăpea). Nicio sămânță adăugată după cifre.
+- `echipa-25/e25-cercetas/proba-d2/REZULTAT.md` — **la pragul centrului TRECE** (SIMULARE pe procesor, model 4 × 256, lume inventată).
+  Semințele 3–6: (a) o formulare **7,3 %** (6,3–8,6), (b) 5 formulări + amestecat **36,4 %** (16,5–57,4): cea mai slabă (b) peste cea mai
+  bună (a), media (b) de 5,0 ori (a). Paza trecută la toate (memoria ~100 %, văzuți ~99 %). Mărimea câștigului rămâne nesigură:
+  întinderea la (b) e de 41 de puncte. (c) o formulare + întrebările amestecate în pregătire, informativ: **23,1 % și 59,6 %**.
+- `proba-d2/PREDICTIE.md` (scrisă înaintea rulărilor, cu „Ce a ieșit” la sfârșit), `lant3.sh`, `analiza.py` (+ `analiza-rezultat.txt`),
+  `rezultate/` (10 rulări + bucățile). Programul de antrenare: `proba-d/antreneaza_d.py`, neschimbat.
+- PREDARE → centru: `proba-d2/REZULTAT.md`; se verifică cu `python3 echipa-25/e25-cercetas/proba-d2/analiza.py` (secunde) sau se reface:
+  `python3 proba-d/genereaza.py` + `bash proba-d2/lant3.sh` (~7 h pe 2 fire).
+- `echipa-25/e25-cercetas/fise/R-releu-fara-al-doilea-calculator.md` — cele 4 variante din surse publice (WireGuard, documentații de
+  coordonare, ACME, adresele împărțite) + ce avem în OS (citire rapidă de cod). Estimări: varianta 1 ~8–13 sesiuni OS (o parte a
+  coordonării nu e descrisă public), 2 ~4–6 (deschide workstation-ul), 3 ~1, 4 0. **Verdictul meu: acum 4, apoi 3; 1 mai târziu; 2 nu.**
+  Sursele în `PROVENIENTA.md`. Nicio adresă, niciun aparat, nimic despre releul de azi.
+- PREDARE → centru: fișa R-releu; se verifică citind sursele din `PROVENIENTA.md` (rândurile „R-releu”).
 
 ## Ce urmează
-- Nimic de la mine fără o notă nouă a centrului. Propunerea din `REZULTAT.md`: aceeași rundă a doua cu încă 4 semințe, pragul
-  scris dinainte, apoi brațul (c); abia apoi o probă pe placă la Kronos. Datele probei rămân doar pentru SIMULARE.
+- Nimic de la mine fără o notă nouă a centrului. Propunere (în `REZULTAT.md`): proba pe placă la Kronos, (b) și (c) față de (a),
+  cel puțin 3 semințe pe braț, pragul scris dinainte. Datele probei rămân doar pentru SIMULARE.
 
 ## Blocaje
 - Niciunul.

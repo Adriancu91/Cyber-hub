@@ -25,3 +25,9 @@ aceeași cu cea scrisă în `proba-d/rezultate/runda2/a1-pas1800.json` (aceeași
 - verdictul la prag: **TRECE**, cu încredere ~80 %. Cel mai probabil eșec: o sămânță (b) care „nu găsește” extragerea și
   rămâne sub ~13 % (de aceea pragul cu cea mai slabă sămânță e partea grea, nu raportul de 2 ori).
 - (c), dacă rulează: **15–35 %** (între (a) și (b)).
+
+## Ce a ieșit (2026-12-24 13:25; scris după cifre, predicția de mai sus neschimbată; cifrele în `REZULTAT.md`)
+- Verificarea reluării: pierderea la pașii 100 / 200 = 4,0081 / 1,7235, aceeași cu proba D. Paza trece la toate cele 8 rulări.
+- (a) media 7,3 % (prezis ~8 %) — da; cea mai bună 8,6 % (prezis 10–13 %) — puțin sub.
+- (b) media 36,4 % (prezis ~45 %, 30–60 %) — da, jos; cea mai slabă 16,5 % (prezis 25–35 %) — sub; întinderea 41 p. (prezis 20–35) — mai mare.
+- Verdict **TRECE** (prezis TRECE ~80 %) — da. (c): 23,1 % și 59,6 % (prezis 15–35 %) — greșit, mai sus.

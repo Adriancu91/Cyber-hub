@@ -1,6 +1,6 @@
 # Proba D2 — formulările, repetate cu încă 4 semințe (SIMULARE pe procesor, model 4 × 256) — REZULTAT
 
-**Pe scurt (2026-12-24 11:55): la pragul centrului TRECE.** Pe semințele noi 3–6, cele 5 formulări + ordinea amestecată dau în
+**Pe scurt (2026-12-24 11:55; (c) adăugat la 13:25): la pragul centrului TRECE.** Pe semințele noi 3–6, cele 5 formulări + ordinea amestecată dau în
 medie **36,4 %** față de **7,3 %** cu o formulare (de **5,0 ori**), iar cea mai slabă sămânță (b) (**16,5 %**) e peste cea mai
 bună sămânță (a) (**8,6 %**). Ambele jumătăți ale pragului sunt îndeplinite. Cu toate 6 semințele (doar informativ): (a) 7,7 %,
 (b) 39,8 %; și aici cea mai slabă (b), 16,5 %, e peste cea mai bună (a), 10,4 %.
@@ -43,7 +43,7 @@ a ținut minte biografia văzută (500 de oameni, ~2.700 de fapte). „Văzuți�
 - **Ce n-a mers / ce nu știm:** de ce o sămânță (b) „găsește” extragerea mult mai bine decât alta, la aceeași memorie finală.
   b3 (cea mai slabă) a ținut minte și cel mai încet (60 % la 3.600 de pași), dar b4 (cea mai bună) n-a fost cea mai rapidă (71 %),
   deci nu e o legătură simplă. N-am căutat cauza (n-a cerut-o proba).
-- **Cât a durat:** 8 rulări, ~5 h 26 min (06:21–11:47), pe rând, 2 fire. Înainte: verificarea reluării (100 de pași din a1,
+- **Cât a durat:** 8 rulări, ~5 h 26 min (06:21–11:47), pe rând, 2 fire; cu (c) ~7 h (până la 13:23). Înainte: verificarea reluării (100 de pași din a1,
   pierderea 4,0081 / 1,7235 la pașii 100 / 200, **aceeași** cu cea din proba D).
 
 ## Față de predicție (`PREDICTIE.md`)
@@ -53,7 +53,21 @@ a ținut minte biografia văzută (500 de oameni, ~2.700 de fapte). „Văzuți�
   Eșecul de care mă temeam (o sămânță (b) sub ~13 %) n-a venit, dar b3 a fost aproape.
 
 ## Brațul (c) — o formulare + întrebările amestecate în pregătire (informativ, semințele 1 și 2)
-În lucru la scrierea acestui fișier; cifrele se adaugă mai jos când ies (aceleași 8.400 de pași în total).
+Același total de 8.400 de pași, toți într-o singură fază (biografiile + întrebările jumătății „învățare”, amestecate); fără pragul
+lui, doar ca să se vadă. Rulat 11:47–13:23.
+| braț | sămânța | memoria | nota nevăzută | văzuți | cât a durat |
+|---|---|---|---|---|---|
+| (c) o formulare + întrebări amestecate | 1 | 99,7 % | **23,10 %** | 99,9 % | 48,6 min |
+| (c) o formulare + întrebări amestecate | 2 | 99,9 % | **59,55 %** | 100,0 % | 46,1 min |
+- Media (c) **41,3 %**: cam cât (b) (36–40 %) și mult peste (a) (7–8 %), tot cu o întindere mare între semințe (36 de puncte).
+  Deci, la noi, **și doar amestecarea întrebărilor în pregătire** (cu o singură formulare) scoate faptele la oameni nevăzuți.
+  Pe atribute, (c) urcă mai ales la universitate (54–83 %) și specializare; orașul nașterii rămâne jos la c1 (7,5 %).
+- Predicția mea pentru (c) era 15–35 %: **greșit**, a ieșit mai sus. Cu 2 semințe nu se poate spune dacă (c) e mai bun sau mai slab
+  decât (b); se poate spune doar că amândouă sunt de multe ori peste (a).
+
+## Ce ar urma (propunere pentru centru, nu fac nimic fără notă)
+- Proba pe placă la Kronos, cu pragul scris dinainte: (b) și (c) față de (a), cel puțin 3 semințe pe braț (zgomotul e mare).
+- Separat, de ce variază atât de mult semințele la (b) și (c) (de pildă rata la pasul de întrebări); asta n-am încercat.
 
 ## Ce nu spune proba
 - Nimic despre Kronos sau despre placă: model de ~35 de ori mai mic decât cel din lucrare, 2.000 de oameni, 5 formulări pe
