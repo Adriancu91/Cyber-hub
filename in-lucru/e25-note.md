@@ -1,1 +1,1 @@
-liber · terminat 2026-12-24 18:10 · următorul pas: niciunul (GATA, aștept o notă nouă a centrului sau răspunsul bibliotecii)
+ocupat · început 2026-12-24 20:12 · sarcina: R8 (cuprins în la dubluri, regulile sitei, lipirea rândurilor, măsurătoare INTERN) · estimat gata: 23:30
