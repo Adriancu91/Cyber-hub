@@ -12,7 +12,8 @@ Scrisă de centru la 19:33, din `COMENZI.md`, stările sesiunilor, `placa/`, coa
 5. Uneltele de economie (C-213): `am-treaba`, `fisa`, `ritm`, șabloane, `proba`, `citeste-raport`.
 6. Biblioteca: rețetele și rafturile (Wikimedia mic, discuțiile articolelor pentru 1–6 ianuarie).
 7. Navigatorul: ce cer site-urile (N3b).
-8. (adăugat 24 dec 21:07) Ideea lui Adrian „bucla” (aceleași straturi trecute de două ori): proba mică SIM-B la `e25-sim-b`, după SIM-8; fișa în `idei/`.
+8. (adăugat 24 dec 21:07; **mutat de Adrian la 21:14 DUPĂ economia motorului**) Ideea lui Adrian „bucla”: proba mică SIM-B la `e25-sim-b` — stă în coadă până e atinsă o țintă din `ECONOMIA-MOTORULUI.md`; fișa în `idei/`.
+9. (adăugat 24 dec 21:18) **Economia motorului — „bucle și refolosire de calcule”** (Adrian 21:14): `studiu/2026-12-23_programul-x10/ECONOMIA-MOTORULUI.md`. Merge fără placă: tabelul bugetului (Cyber-GPU, C-210), „vânătoarea de risipă” (e25-revizie-motor), R-7 pe 16 biți (e25-sim-b), R-2 Adam-mini (e25-sim-d). Pe placă, la rând: R-1 (cele 4 loturi mici în buclă pe aceleași zone, până la ~1.117 MiB) când vine „CERERE DE PROBĂ” de la sesiunea OS.
 
 ## II. Coada plăcii — una câte una, în ordinea asta (8)
 1. **Diagnosticul erorii de calcul** (`--nefinit-unde`, `cand-834b`) — gata pregătit; pornește cum se întoarce M-1.
