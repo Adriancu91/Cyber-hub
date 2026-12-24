@@ -1,20 +1,20 @@
 # Stare: Navigator (`navigator`)
 
-**Actualizat:** 2026-12-24 02:28 (ora României) · **de:** agentul Navigator, sesiunea 52
+**Actualizat:** 2026-12-24 04:55 (ora României) · **de:** agentul Navigator, sesiunea 53
 
-**test262: 100,0 %** (rotunjit; exact 48 954 / 48 974 = 99,96 %, neschimbat, măsurat întreg după schimbare) · language **99,9 %** · built-ins **100,0 %** · annexB **100,0 %** · 0 căderi ale motorului
-**Treapta:** N3b, lotul B6 (ce cer site-urile): partea 181 (viteza expresiilor regulate); ținta atinsă
-**Teste WPT, pe fișiere, cu serverul local:** cele 359 de fișiere care probează mișcarea fiecărei proprietăți **167 → 175 din 359** (programul de la început rulat azi, în aceleași condiții), fișiere oprite de ceas 53 → 36, niciun fișier nou picat (amănunte în `navigator/pagina/PROGRES.md`)
+**test262: 100,0 %** (rotunjit; exact 48 954 / 48 974 = 99,96 %, neschimbat, măsurat întreg) · language **99,9 %** · built-ins **100,0 %** · annexB **100,0 %** · 0 căderi ale motorului
+**Treapta:** N3b, lotul B6 (ce cer site-urile): partea 182 (viteza arborelui de probă la mișcare); ținta atinsă
+**Teste WPT, pe fișiere, cu serverul local:** cele 359 de fișiere care probează mișcarea fiecărei proprietăți **174 → 179 din 359** (programul de la început rulat azi, în aceleași condiții), fișiere oprite de ceas 24 → 14, niciun fișier nou picat din cauza codului (amănunte în `navigator/pagina/PROGRES.md`)
 
-PREDARE → cyber-universe: a patruzeci și noua: **`cyber_js` s-a schimbat** (doar viteză la expresiile regulate: `regex_exec.rs`, `regexp_builtins.rs`); `cyber_pagina` doar texte. Commit-ul din hub: `40a62ecab`. Construire, în fiecare dosar: `cargo build --release --lib --target x86_64-unknown-none` (merge la amândouă); teste proprii: `cargo test --release` (55 la `js`, 193 la `pagina`, toate verzi). test262: 48 954 / 48 974, cu `cargo run --release --example test262 -- <copia test262>`. **Merită:** paginile cu multe `replace` / `split` / `test` merg mai repede, fără nimic de legat nou. Rămân obligatorii cele de la predările dinainte: scurtăturile CSS Gaps desfăcute de gazdă și listele calculate (a 48-a), originile în pixeli la `getComputedStyle`, `mask-border-*`, `*-rule-inset-*` (a 47-a), forma scurtă a lui `translate` / `scale` / `rotate` și unghiurile întregi în `transform` (a 46-a), lățimea calculată a liniilor fără 0 (a 45-a), `Pagina::important` (a 44-a), `cookies::From::Nobody`, numele `site^pagina` la stocare (a 27-a), `appearance: base-select` (a 30-a), `set_view_transition` (a 40-a), poza veche la trecerea între pagini, `visible(u32::MAX)` (a 41-a), `oklab()` în stilul animat (a 42-a), `animation-duration: auto` și elementul ținut de trecerea lui `display` (a 43-a). De citit: „Sesiunea 52” din `navigator/pagina/README.md`. Nimic nou pentru placă.
+PREDARE → cyber-universe: a cincizecea: **`cyber_js` nu s-a schimbat**; `cyber_pagina` doar în arborele de probă și în stilurile lui (`src/arbore.rs`, `src/stil.rs`) plus un test nou. Commit-ul din hub: `c2ae44db2`. Construire, în fiecare dosar: `cargo build --release --lib --target x86_64-unknown-none` (merge la amândouă); teste proprii: `cargo test --release` (55 la `js`, 194 la `pagina`, toate verzi). test262: 48 954 / 48 974, cu `cargo run --release --example test262 -- <copia test262>`. Nimic nou de legat; doar o idee pentru gazdă: o întrebare de stil pusă de mai multe ori între două schimbări din pagină să nu refacă tot drumul. Rămân obligatorii cele de la predările dinainte: scurtăturile CSS Gaps desfăcute de gazdă și listele calculate (a 48-a), originile în pixeli la `getComputedStyle`, `mask-border-*`, `*-rule-inset-*` (a 47-a), forma scurtă a lui `translate` / `scale` / `rotate` și unghiurile întregi în `transform` (a 46-a), lățimea calculată a liniilor fără 0 (a 45-a), `Pagina::important` (a 44-a), `cookies::From::Nobody`, numele `site^pagina` la stocare (a 27-a), `appearance: base-select` (a 30-a), `set_view_transition` (a 40-a), poza veche la trecerea între pagini, `visible(u32::MAX)` (a 41-a), `oklab()` în stilul animat (a 42-a), `animation-duration: auto` și elementul ținut de trecerea lui `display` (a 43-a). De citit: „Sesiunea 53” din `navigator/pagina/README.md`. Nimic nou pentru placă.
 
 ## Acum
-- **Căutarea cu expresii regulate sare peste pozițiile imposibile:** motorul află o dată, din programul expresiei, cu ce caractere poate începe o potrivire (și dacă `^` o leagă de început) și nu mai încearcă în rest.
-- **`replace`, `match`, `split`, `test` nu mai cheamă `flags` și `exec`** când nimeni nu a schimbat prototipul lui `RegExp`; răspunsul e același, luat direct (pe un fișier mare, doar `flags` era 4,6 % din timp).
-- Opt fișiere de mișcare trec în plus, toate pentru că acum se termină la timp; un test propriu nou (`regexp_search_skips_and_shortcuts`).
+- **Foile de stil citite o dată pentru fiecare schimbare din pagină,** nu la fiecare întrebare a legăturii despre stilul care se mișcă (pe un fișier mare erau 64 680 de citiri).
+- **La fiecare cadru** nu mai sunt întrebate pseudo-elementele despre care nu vorbește nicio regulă și nici elementele fără nicio trecere sau animație scrisă: −12 % instrucțiuni pe un fișier mare, măsurătoarea întreagă 7 min 12 s → 6 min 9 s.
+- O încercare de a ține minte și răspunsurile a fost dată înapoi (mai puține instrucțiuni, dar mai încet pe ceas). Test propriu nou: `motion_answers_follow_each_change`.
 
 ## Urmează
-- Restul vitezei: arborele de probă recitește foile de stil după fiecare schimbare din pagină (~24 % din timp pe un fișier mare), pornirea paginii (~7 % acolo, peste 50 % pe fișierele mici: citirea și traducerea preludiului de 2,7 MB).
+- Pornirea paginii: citirea și traducerea preludiului de 2,7 MB (~7 % pe fișierele mari, peste 50 % pe cele mici).
 - `background-position` cu cuvinte în scurtătură, `contain-intrinsic-size`, `columns`, `corner-shape`, `offset-path`.
 
 ## Ce oferă proiectul celorlalți
