@@ -1323,7 +1323,8 @@ impl Styles {
                 }
                 Some(value(property, &v))
             }
-            _ if !any => None,
+            // (A custom property inherits into a pseudo-element that no rule speaks of, too.)
+            _ if !any && !(property.starts_with("--") && matches!(pseudo, "::before" | "::after" | "::marker")) => None,
             None if !INHERITED.contains(&property) && !property.starts_with("--") => if property == "display" { Some("inline".into()) } else { initial(p, el, property) },
             _ => self.computed(p, el, property),
         }

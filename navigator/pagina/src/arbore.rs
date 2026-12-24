@@ -282,6 +282,21 @@ impl Arbore {
         self.styles = s;
         found
     }
+    /// The width and height asked for an `::before` / `::after` box that is a block in the flow (with content), as written;
+    /// `None` = there is none such. (The layout here counts them only in what a scroll container can scroll.)
+    pub(crate) fn pseudo_block(&mut self, el: Node, which: &str) -> Option<(String, String)> {
+        let mut s = core::mem::take(&mut self.styles);
+        let mut ask = |k: &str| s.pseudo(&*self, el, which, k).unwrap_or_default();
+        let content = ask("content");
+        let display = ask("display");
+        let position = ask("position");
+        let out = (!matches!(content.as_str(), "" | "none" | "normal")
+            && matches!(display.as_str(), "block" | "flex" | "grid" | "list-item" | "table" | "flow-root")
+            && !matches!(position.as_str(), "absolute" | "fixed"))
+        .then(|| (ask("width"), ask("height")));
+        self.styles = s;
+        out
+    }
     pub(crate) fn all_props(&mut self, el: Node) -> BTreeMap<String, String> {
         let mut s = core::mem::take(&mut self.styles);
         s.keep(self, el, self.version);
@@ -531,7 +546,21 @@ impl Arbore {
             }
             // (How far a scroll-state container can still scroll, to each side: CSS Conditional 5, 7.5.)
             if kind.contains("scroll-state") {
-                if p.scrolls {
+                let doc = self.owner_document(*n);
+                if self.parent_element(doc) == Some(*n) {
+                    // (The root: what the window, or the frame, can still scroll; its `overflow` is the window's.)
+                    let (x, y) = self.scroll(if doc == 0 { None } else { Some(doc) });
+                    let (most, view) = (l.extent, l.view);
+                    let mut left = [y, (most.0 - view.0 - x).max(0.0), (most.1 - view.1 - y).max(0.0), x];
+                    let shut = |s: &mut crate::stil::Styles, k: &str| s.computed(self, *n, k).is_some_and(|v| v == "hidden" || v == "clip");
+                    if shut(&mut s, "overflow-x") {
+                        (left[1], left[3]) = (0.0, 0.0);
+                    }
+                    if shut(&mut s, "overflow-y") {
+                        (left[0], left[2]) = (0.0, 0.0);
+                    }
+                    scrollers.insert(*n, left);
+                } else if p.scrolls {
                     let i = p.inner();
                     let (x, y) = self.scroll(Some(*n));
                     let mode = s.computed(self, *n, "writing-mode").unwrap_or_default();
@@ -1000,8 +1029,12 @@ impl Pagina for Arbore {
             if (x, y) != (0.0, 0.0) {
                 self.world.scroll.push((el, (x, y)));
             }
-            // (A scroll-state container answers its queries by where it is now.)
-            if let Some(e) = el {
+            // (A scroll-state container answers its queries by where it is now; the window's is the root.)
+            let e = match el {
+                Some(e) if e != doc => Some(e),
+                _ => self.parent_element(doc),
+            };
+            if let Some(e) = e {
                 let (x, y) = (if f.0 { x + (most.0 - view.0).max(0.0) } else { x }, if f.1 { y + (most.1 - view.1).max(0.0) } else { y });
                 let mut now = [y, (most.0 - view.0 - x).max(0.0), (most.1 - view.1 - y).max(0.0), x];
                 let mut st = core::mem::take(&mut self.styles);

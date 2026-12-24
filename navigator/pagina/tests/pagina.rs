@@ -4323,3 +4323,31 @@ fn container_scrolled() {
         assert_eq!(lines(&mut p), ["none none top top bottom 450 -150 end -500"]);
     });
 }
+
+#[test]
+fn container_scrollable_more() {
+    // CSS Conditional 5, 7.5: an `::after` block with content is scrolled too; the root answers for the window.
+    run(|| {
+        let mut tree = Arbore::new(true);
+        tree.world.url = "https://exemplu.ro/pagina.html".into();
+        tree.world.now_ms = Some(now);
+        (tree.world.styled, tree.world.laid) = (true, true);
+        tree.open(
+            "<style>:root { container-type: scroll-state } body { margin: 0 } #s { height: 5000px }
+            .s { container-type: scroll-state; overflow: auto; width: 100px; height: 100px } .s::after { content: ' '; display: block; height: 1000px }
+            span { --b: no; --t: no } #r { --b: no; --t: no }
+            @container scroll-state(scrollable: bottom) { span, #r { --b: yes } }
+            @container scroll-state(scrollable: top) { span, #r { --t: yes } }</style>
+            <div id=s><div class=s><span id=a></span></div><p id=r></p></div>
+            <script>
+            const v = (id) => { const s = getComputedStyle(document.getElementById(id)); return s.getPropertyValue('--t') + s.getPropertyValue('--b'); };
+            onload = () => console.log(v('a'), v('r'));</script>",
+        );
+        let mut p = Page::new(tree, Limits { max_steps: 100_000_000, ..Limits::default() }).expect("the prelude runs");
+        p.load();
+        assert_eq!(lines(&mut p), ["noyes noyes"]);
+        p.page_mut().set_scroll(None, 0.0, 100.0);
+        p.run_script("console.log(scrollY, v('r'))", "t").unwrap();
+        assert_eq!(lines(&mut p), ["100 yesyes"]);
+    });
+}

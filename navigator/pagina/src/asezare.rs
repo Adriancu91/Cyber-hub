@@ -682,6 +682,19 @@ impl Work<'_> {
             q.rects[0].h = h;
             q.extent = ((w - b[1] - b[3]).max(0.0), (h - b[0] - b[2]).max(high_in + p[0] + p[2]));
         }
+        // (The `::before` and `::after` blocks are not laid out here; what a scroller can scroll counts them, below the rest.)
+        if scrolls {
+            let (mut wide_, mut high_) = (0.0f64, 0.0);
+            for which in ["::before", "::after"] {
+                if let Some((pw, ph)) = self.t.pseudo_block(el, which) {
+                    wide_ = wide_.max(length(&pw, s.size, Some(cw), self.view).unwrap_or(0.0));
+                    high_ += length(&ph, s.size, None, self.view).unwrap_or(0.0);
+                }
+            }
+            if let Some((_, q)) = self.out.get_mut(first).filter(|_| wide_ > 0.0 || high_ > 0.0) {
+                q.extent = (q.extent.0.max(wide_ + p[1] + p[3]), q.extent.1.max(high_in + high_ + p[0] + p[2]));
+            }
+        }
         if &*s.name == "select" && self.t.is_open(el) {
             // The list that the page draws (`::picker(select)`), under its button, over everything.
             let over = Around { up: None, fixed: around.fixed, order: alloc::vec![(i32::MAX, self.count)] };
