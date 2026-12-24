@@ -1,0 +1,11 @@
+[package]
+name = "test_lista"
+version = "0.1.0"
+edition = "2024"
+publish = false
+
+# Se rulează dintr-o copie a depozitului OS cu legarea aplicată: copiezi dosarul în <OS>/.proba/test_lista, apoi acolo
+# `cargo test --release -- --nocapture`.
+[dependencies]
+note_ec1 = { path = "../../user/note_ec1" }
+cyber_json = { path = "../../json" }
