@@ -1,19 +1,25 @@
-# e25-sim-b — starea (2026-12-24 07:15, ora României) · SIM-6c în lucru la a doua sesiune e25-sim-b (pornită 04:53)
+GATA
+# e25-sim-b — starea (2026-12-24 07:55, ora României)
 
-**Pasul:** nota centrului din 24 dec 00:47 — **toate trei punctele făcute** (SIM-6b, SIM-5 varianta 2, cele două rânduri SIM-3b). Nota din 04:44 (SIM-6c, costul vecinilor): o face a doua sesiune (`sim6c/PREDICTIE.md`, `cod/lant6c.sh`).
+**Pasul:** toți pașii din `SARCINA.md` sunt făcuți, inclusiv SIM-6c (nota centrului din 24 dec 04:44). Au lucrat două sesiuni e25-sim-b în același timp
+(cea de la 00:53 și cea de la 04:53): cifrele lor sunt aceleași la bit, iar lucrul l-au împărțit (a doua a rulat L8-s2 și SIM-6c).
 Totul e SIMULARE pe procesor, model mic, Wikipedia RO (CC BY-SA 4.0).
 
 ## Ce e predat și unde
-- **SIM-6b:** `echipa-25/e25-sim-b/sim6b/REZULTAT.md` — modelul 4 × 256 la 12.000 de pași (1,85 biți pe octet): **(b) A + B RĂMÂNE −14,7 %** (zgomot 0,66 %, λ = 0 identic); (a) −6,8 %; nevăzut nicăieri −11,9 %; 42–60 ms pe poziție, 5,44 GB; k la marginea grilei (256). 6 × 384 nerulat.
-- **SIM-5 varianta (2):** `sim5/REZULTAT.md` (sus; varianta 1 păstrată dedesubt), bugetul T = 7.200 scris dinainte în `sim5/PREDICTIE-2.md`. Paza trece (L8 sub S4 de la 3.000; −0,017 la 4.000). La T: L8 1,9374 (medie, zgomot 0,006), **Gz 1,9139**, Gs 1,9155, Gsr 1,9191; **stiva PICĂ** (Gs nu bate Gz), **rampa: (a) trece, (b) PICĂ** → rămâne regula de azi (Gz). Toate mărite bat L8 cu ~0,02, dar niciuna nu-l ajunge pe 4 × 256 lăsat mic (~1,88).
-- **SIM-3b, cele două feluri:** adăugat la sfârșitul `sim3b/REZULTAT.md` — pasaj pe jumătate bun 2,18 (aproape cât unul străin, 2,52; fără pasaj 1,13); pasajul bun mutat cu 24 de simboluri 0,94 (față de 0,38 la început): modelul a învățat mai ales „copiază de la început”.
-- Codul: `cod/lant6b-antr.sh`, `lant6b.sh`, `note6b.py`, `raport6b.py`, `lant5b.sh`, `paza5b.py`, `raport5b.py`, `sim5.py` (reluare după mărire), `sim3.py --extra`; cifrele în `rezultate/sim6b/`, `rezultate/sim5/v2/`, `rezultate/sim3b/L1b-extra-s1.json`.
+- **SIM-6c (nou):** `echipa-25/e25-sim-b/sim6c/REZULTAT.md` (+ `PREDICTIE.md`, scris înaintea cifrelor). Față de căutarea exactă (−14,7 %, 48,7 ms pe poziție, 5,44 GB):
+  **chei 64 × 8 biți TRECE** (păstrează 89 %, −13,1 %, 0,68 GB, 32,8 ms); **8 din 1.024 de grupe TRECE** (99 %, −14,6 %, 1,1 ms); amândouă împreună 88 %, 0,6 ms, 0,68 GB.
+  Paza: modelul și căutarea exactă refac SIM-6b s1 la bit; λ = 0 identic. O sămânță; k iar la margine (256), nelărgit.
+- **SIM-6b:** `sim6b/REZULTAT.md` — (b) A + B RĂMÂNE −14,7 % la modelul de 4 ori mai antrenat.
+- **SIM-5 varianta (2):** `sim5/REZULTAT.md` — paza trece; stiva și rampa nu bat regula de azi (Gz); niciun model mărit nu-l ajunge pe 4 × 256 lăsat mic.
+- **SIM-3b, cele două feluri:** la sfârșitul `sim3b/REZULTAT.md`.
+- SIM-3, SIM-4, SIM-5 v1, SIM-6: ca înainte, în `sim3/`, `sim4/`, `sim5/`, `sim6/`.
 
-PREDARE → centru: SIM-6b în `echipa-25/e25-sim-b/sim6b/REZULTAT.md` (`python3 cod/raport6b.py`, din `echipa-25/e25-sim-b/`).
-PREDARE → centru: SIM-5 varianta (2) în `sim5/REZULTAT.md` (`python3 cod/raport5b.py`); SIM-3b, cele două rânduri, în `sim3b/REZULTAT.md` (`rezultate/sim3b/L1b-extra-s1.json`).
+PREDARE → centru: SIM-6c în `echipa-25/e25-sim-b/sim6c/REZULTAT.md`, se verifică cu `python3 cod/raport6c.py` (din `echipa-25/e25-sim-b/`); cifrele în `rezultate/sim6c/`.
+PREDARE → centru: SIM-6b în `sim6b/REZULTAT.md` (`python3 cod/raport6b.py`); SIM-5 v2 în `sim5/REZULTAT.md` (`python3 cod/raport5b.py`); SIM-3b în `sim3b/REZULTAT.md`.
 
 ## Ce urmează
-SIM-6c (a doua sesiune, în lucru), apoi `GATA`. Dacă centrul vrea și rămâne timp: SIM-6b pe 6 × 384 (~9 h pe 2 nuclee, două semințe).
+Nimic până la o notă nouă a centrului. Dacă centrul vrea și rămâne timp până pe 25 dec 09:00: SIM-6b pe 6 × 384 (~9 h pe 2 nuclee, două semințe),
+sau SIM-6c cu altă mărime a cheilor (32, 128), scrisă dinainte.
 
 ## Blocaje
 - nimic
