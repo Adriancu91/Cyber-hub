@@ -386,3 +386,125 @@ fn v5_tabel_din_piese_cu_randuri_din_alt_sablon_ramane_ca_la_v4() {
     assert!(d.piese_refuzate);
     assert_eq!(d.text, "Text.");
 }
+
+// --- v6 (nota centrului 25 dec 22:01, eșantionul v4: „valoare / bucată dublată”) ---
+
+#[test]
+fn v6_elementul_repetat_din_enumerare_iese() {
+    // lista de habitate a siturilor din Italia: același nume de două ori în sursă
+    let w = "Situl conține 4 habitate naturale: ''Păduri de fag din Apenini cu Taxus'', ''Pajiști uscate pe substraturi calcaroase (Festuco-Brometalia)'', ''Peșteri inaccesibile publicului larg'', ''Pajiști uscate pe substraturi calcaroase (Festuco-Brometalia)''.";
+    let d = desface_plin(w);
+    assert_eq!(d.text, "Situl conține 4 habitate naturale: Păduri de fag din Apenini cu Taxus, Pajiști uscate pe substraturi calcaroase (Festuco-Brometalia), Peșteri inaccesibile publicului larg.");
+    assert_eq!(d.repetari.enumerari, 1);
+    // elementele scurte (sub 4 cuvinte) rămân: „roșu, alb, roșu” poate fi adevărat
+    assert_eq!(desface_plin("Culorile: roșu, alb, roșu, albastru.").text, "Culorile: roșu, alb, roșu, albastru.");
+}
+
+#[test]
+fn v6_bucata_lipita_de_ea_insasi_iese() {
+    // `{{ISBN|x}}` urmat de același ISBN scris de mână, cu spațiu de nedespărțire
+    let w = "* Carte. 2007. {{ISBN|978-80-86078-67-0}}[[International Standard Book Number|ISBN]]&nbsp;[[Special:BookSources/978-80-86078-67-0|978-80-86078-67-0]]";
+    let d = desface_plin(w);
+    assert_eq!(d.text, "Carte. 2007. ISBN 978-80-86078-67-0");
+    assert_eq!(d.repetari.lipite, 1);
+    // „S S” cu spațiu, S cu cel puțin patru cuvinte diferite
+    assert_eq!(desface_plin("A fost numit Consiliul Național de Gestiune Consiliul Național de Gestiune al Apelor.").text, "A fost numit Consiliul Național de Gestiune al Apelor.");
+    // două cuvinte fără cifră: rămâne (poate fi un nume adevărat)
+    assert_eq!(desface_plin("A fost numit Consiliul Național Consiliul Național.").repetari.lipite, 0);
+    // repetările scurte (sub 12 litere) rămân: nume adevărate
+    assert_eq!(desface_plin("Filmul ''La La Land'' și piesa ''Bang Bang''.").text, "Filmul La La Land și piesa Bang Bang.");
+    // celulele de tabel nu se ating
+    assert_eq!(desface_plin("{|\n! A !! B\n|-\n| Universitatea Babeș || Universitatea Babeș\n|}").text, "A | B\nUniversitatea Babeș | Universitatea Babeș");
+}
+
+#[test]
+fn v6_categoria_scrisa_de_doua_ori_se_afiseaza_o_data() {
+    // aceeași categorie (o dată cu numele englez al spațiului, o dată cu cheie de ordonare) scrisă de două ori în sursă
+    let w = "[[Category:Articles with hCards]]\n[[Categorie:Articles_with hCards|Ana]]\n'''Ana''' este cântăreață.\n[[Categorie:Cântăreți]]";
+    let d = desface_plin(w);
+    assert_eq!(d.text, "Articles with hCards\nAna este cântăreață.\nCântăreți");
+    assert_eq!(d.repetari.categorii, 1);
+    // `[[:Categorie:X]]` e o legătură, nu o categorie: rămâne
+    assert_eq!(desface_plin("Vezi [[:Categorie:Râuri]] și [[:Categorie:Râuri]].").text, "Vezi Categorie:Râuri și Categorie:Râuri.");
+}
+
+#[test]
+fn v6_randurile_repetate_raman() {
+    // refrenul unei poezii / al unui imn și piesele cu același nume pe un disc sunt adevărate: rămân
+    let w = "<poem>\nCântă-n zori o ciocârlie lină.\nCântă-n zori o ciocârlie lină.\n</poem>";
+    let d = desface_plin(w);
+    assert_eq!(d.text.matches("Cântă-n zori o ciocârlie lină.").count(), 2);
+    assert_eq!(d.repetari, Default::default());
+}
+
+#[test]
+fn v6_randurile_cu_goluri_nu_se_ating() {
+    // un rând cu `[…]` nu iese și nu se scurtează (ordinea și numărul golurilor rămân)
+    let w = "Rând cu {{Șablon necunoscut}} gol, foarte lung aici.\nRând cu {{Șablon necunoscut}} gol, foarte lung aici.";
+    let d = desface_plin(w);
+    assert_eq!(d.text.matches(GOL).count(), 2);
+    assert_eq!(d.repetari, Default::default());
+}
+
+#[test]
+fn v6_capul_intins_peste_coloane_se_scrie_o_data() {
+    // „Clasament” peste 6 coloane, cu alt rând de cap sub el: o dată, cu „:”, nu în fața fiecărei coloane
+    let w = "{|\n! rowspan=2 | Ani\n! colspan=4 | Clasament\n|-\n! Câștigător !! Puncte !! Locul 2 !! Puncte\n|-\n| 1930 || Italia || 11 || Austria || 10\n|}";
+    assert_eq!(desface_plin(w).text, "Ani | Clasament: Câștigător | Puncte | Locul 2 | Puncte\n1930 | Italia | 11 | Austria | 10");
+    // peste 2 coloane rămâne ca la v4 („Încasări Statele Unite | Încasări Extern”)
+    let w2 = "{|\n! rowspan=2 | Film\n! colspan=2 | Încasări\n|-\n! Statele Unite !! Extern\n|-\n| X || 1 || 2\n|}";
+    assert_eq!(desface_plin(w2).text, "Film | Încasări Statele Unite | Încasări Extern\nX | 1 | 2");
+}
+
+#[test]
+fn v6_echipa_nationala_cu_steag() {
+    // `{{fb|X}}` afișează steagul și numele echipei (țara); cheia de țară trece prin „Country data …”
+    let w = "{|\n! Ani !! Câștigător\n|-\n| 1930 || '''{{fb|Italia|1861}}'''\n|-\n| 1932 || {{fb|AUT}}\n|}";
+    assert_eq!(desface_plin(w).text, "Ani | Câștigător\n1930 | Italia\n1932 | Austria");
+    assert_eq!(desface_plin("Locul doi: {{fb|ROU|name=România U21}}.").text, "Locul doi: România U21.");
+    // cheie necunoscută: gol, ca până acum
+    assert_eq!(desface_plin("Locul doi: {{fb|QQQX}}.").text, alloc_gol("Locul doi: ", "."));
+    assert_eq!(desface_plin("{{FlagIOCteam|ROU|2016}} a câștigat.").text, "România (ROU) a câștigat.");
+}
+
+fn alloc_gol(a: &str, b: &str) -> String {
+    format!("{}{}{}", a, GOL, b)
+}
+
+#[test]
+fn v6_atributul_nowrap_nu_ajunge_in_text() {
+    let w = "{|\n! An !! Pilot\n|-\n| 1951\n|nowrap|{{flagicon|ARG}} [[Juan Manuel Fangio]]\n|-\n| 1982\n| NOWRAP | [[Keke Rosberg]]\n|}";
+    assert_eq!(desface_plin(w).text, "An | Pilot\n1951 | Juan Manuel Fangio\n1982 | Keke Rosberg");
+}
+
+#[test]
+fn v6_exponentul_si_nobreak() {
+    assert_eq!(desface_plin("O sală de 5&nbsp;000&nbsp;m{{s|2}}.").text, "O sală de 5\u{a0}000\u{a0}m2.");
+    assert_eq!(desface_plin("Câștigătoarea {{nobreak|[[Liga I|Ligii]]}}.").text, "Câștigătoarea Ligii.");
+}
+
+#[test]
+fn v6_capul_intins_cu_coloane_fara_nume_ramane_ca_la_v4() {
+    // sub „Clasament” sunt doar steaguri (imagini): coloanele n-au alt nume, deci fiecare rămâne „Clasament”, ca la v4
+    let w = "{|\n! rowspan=2 | An\n! colspan=3 | Clasament\n|-\n! [[Fișier:A.svg|20px]] !! [[Fișier:B.svg|20px]] !! [[Fișier:C.svg|20px]]\n|-\n| 1994 || 1 || 2 || 3\n|}";
+    assert_eq!(desface_plin(w).text, "An | Clasament | Clasament | Clasament\n1994 | 1 | 2 | 3");
+}
+
+#[test]
+fn v6_repetarile_adevarate_raman() {
+    // subspeciile, numele și înșiruirile de rudenie se repetă cu adevărat
+    for t in [
+        "România clocește subspecia Nucifraga caryocatactes caryocatactes.",
+        "Consul în 539: Flavius Strategius Apio Strategius Apio.",
+        "John Wark = tatăl tatălui mamei tatălui mamei mamei prințului.",
+        "De la gradul de locotenent la gradul de locotenent-major după doi ani.",
+    ] {
+        assert_eq!(desface_plin(t).text, t);
+    }
+    // înșiruire de perechi (premiu, om): repetarea premiului e adevărată
+    let p = "Nominalizări: cel mai bun actor tânăr într-un film dramatic, Andrew Knott, cel mai bun actor tânăr într-un film dramatic, Heydon Prowse.";
+    assert_eq!(desface_plin(p).text, p);
+    // a doua copie a unei bucăți lungi cu patru cuvinte diferite iese
+    assert_eq!(desface_plin("Totul e la latitudinea ministerului de interne. la latitudinea ministerului de interne.").text, "Totul e la latitudinea ministerului de interne.");
+    assert_eq!(desface_plin("Piesa Acrylic Impasto Techniques Now Acrylic Impasto Techniques Now apare.").text, "Piesa Acrylic Impasto Techniques Now apare.");
+}

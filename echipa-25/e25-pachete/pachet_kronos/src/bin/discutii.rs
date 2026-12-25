@@ -110,7 +110,32 @@ fn ruleaza(anonim_implicit: bool) -> Result<(), String> {
     }
     let articole = spatiu == "1";
     let anonim = !a.iter().any(|x| x == "--fara-anonim") && (anonim_implicit || articole || a.iter().any(|x| x == "--anonim"));
-    let mut opt = discutii::Optiuni { anonim, articole, nume_globale: Vec::new() };
+    // `--desfacere plin` (cu `--formule gol|latex`, `--cod pastrat|scos`): textul scris e al desfacerii pline; ce intră
+    // se hotărăște tot pe cea veche (id-urile firelor rămân aceleași). Implicit: `vechi` (ieșirea de azi, la octet).
+    let desfacere = match ia(&a, "--desfacere").pop().as_deref() {
+        None | Some("vechi") => None,
+        Some("plin") => {
+            let formule = match ia(&a, "--formule").pop() {
+                None => pachet_kronos::plin::Formule::Gol,
+                Some(v) => pachet_kronos::plin::Formule::din(&v).ok_or("--formule cere `gol` sau `latex`")?,
+            };
+            let cod = match ia(&a, "--cod").pop().as_deref() {
+                None | Some("scos") => false,
+                Some("pastrat") => true,
+                Some(_) => return Err(String::from("--cod cere `pastrat` sau `scos`")),
+            };
+            Some(pachet_kronos::plin::Optiuni { formule, cod })
+        }
+        Some(_) => return Err(String::from("--desfacere cere `plin` sau `vechi`")),
+    };
+    if desfacere.is_none() && (!ia(&a, "--formule").is_empty() || !ia(&a, "--cod").is_empty()) {
+        return Err(String::from("--formule / --cod merg doar cu --desfacere plin"));
+    }
+    let desf_text: &str = match desfacere {
+        None => pachet_kronos::wikitext::DESFACERE,
+        Some(o) => pachet_kronos::plin::desfacere_plin_opt(o),
+    };
+    let mut opt = discutii::Optiuni { anonim, articole, nume_globale: Vec::new(), desfacere };
     let vii = vii(&a)?;
     if articole && vii.is_none() {
         return Err(String::from("la --spatiu 1 trebuie --vii rafturi.tsv sau --vii-categorii categorii.jsonl (RETETA.md §3.3)"));
@@ -303,7 +328,7 @@ fn ruleaza(anonim_implicit: bool) -> Result<(), String> {
         let numar = Json::obiect(vec![
             ("reguli", Json::text(discutii::REGULI)),
             ("reteta", Json::text("biblioteca/retete/discutii-articole/RETETA.md §3")),
-            ("desfacere", Json::text(pachet_kronos::wikitext::DESFACERE)),
+            ("desfacere", Json::text(desf_text)),
             ("arhive", Json::Lista(in_arhive)),
             ("pagini_citite", Json::Int(pagini_citite as i64)),
             ("pagini_luate", Json::Int(pagini_luate.len() as i64)),
@@ -322,6 +347,13 @@ fn ruleaza(anonim_implicit: bool) -> Result<(), String> {
             ("anonim", if anonim { bloc_anonim } else { Json::Nul }),
             ("sha256", Json::obiect(vec![("fire.jsonl", Json::Text(sha_f.clone()))])),
         ]);
+        let numar = match numar {
+            Json::Obiect(mut o) if desfacere.is_some() => {
+                o.push((String::from("replici_goale_doar_pe_plin_lasate_cu_textul_vechi"), Json::Int(num.replici_plin_goale as i64)));
+                Json::Obiect(o)
+            }
+            m => m,
+        };
         let m = pyjson::scrie(&numar);
         let _ = fs::remove_file(iesire.join("perechi.jsonl"));
         fs::write(iesire.join("numaratori.json"), m.as_bytes()).map_err(|e| e.to_string())?;
@@ -330,7 +362,7 @@ fn ruleaza(anonim_implicit: bool) -> Result<(), String> {
     }
     let manifest = Json::obiect(vec![
         ("reguli", Json::text(discutii::REGULI)),
-        ("desfacere", Json::text(pachet_kronos::wikitext::DESFACERE)),
+        ("desfacere", Json::text(desf_text)),
         ("arhive", Json::Lista(in_arhive)),
         ("prefixe", Json::Lista(prefixe.iter().map(|p| Json::text(p)).collect())),
         ("pagini_citite", Json::Int(pagini_citite as i64)),
@@ -354,6 +386,15 @@ fn ruleaza(anonim_implicit: bool) -> Result<(), String> {
     let manifest = match manifest {
         Json::Obiect(mut o) if anonim => {
             o.push((String::from("anonim"), bloc_anonim));
+            Json::Obiect(o)
+        }
+        m => m,
+    };
+    // cu `--desfacere plin`: câte replici ar fi fost goale pe desfacerea plină (rămân cu textul vechi); fără opțiune
+    // manifestul rămâne la octet cel de azi
+    let manifest = match manifest {
+        Json::Obiect(mut o) if desfacere.is_some() => {
+            o.push((String::from("replici_goale_doar_pe_plin_lasate_cu_textul_vechi"), Json::Int(num.replici_plin_goale as i64)));
             Json::Obiect(o)
         }
         m => m,

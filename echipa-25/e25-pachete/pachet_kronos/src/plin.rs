@@ -20,13 +20,13 @@ use crate::wikitext;
 pub use crate::plin_piese::tara;
 
 /// Ce scriu programele la `desfacere` când folosesc desfacerea plină.
-pub const DESFACERE_PLIN: &str = "pachet_kronos::plin v5 (TABELE-SABLOANE.md, peste wikitext v1; formule: gol)";
+pub const DESFACERE_PLIN: &str = "pachet_kronos::plin v6 (TABELE-SABLOANE.md, peste wikitext v1; formule: gol)";
 
 /// Ce scriu programele la `desfacere` pentru felul de formule ales (`--formule gol|latex`, nota centrului 25 dec 03:41).
 pub fn desfacere_plin(f: Formule) -> &'static str {
     match f {
         Formule::Gol => DESFACERE_PLIN,
-        Formule::Latex => "pachet_kronos::plin v5 (TABELE-SABLOANE.md, peste wikitext v1; formule: latex)",
+        Formule::Latex => "pachet_kronos::plin v6 (TABELE-SABLOANE.md, peste wikitext v1; formule: latex)",
     }
 }
 
@@ -57,8 +57,8 @@ impl Formule {
 pub fn desfacere_plin_opt(o: Optiuni) -> &'static str {
     match (o.formule, o.cod) {
         (f, false) => desfacere_plin(f),
-        (Formule::Gol, true) => "pachet_kronos::plin v5 (TABELE-SABLOANE.md, peste wikitext v1; formule: gol; cod: pastrat)",
-        (Formule::Latex, true) => "pachet_kronos::plin v5 (TABELE-SABLOANE.md, peste wikitext v1; formule: latex; cod: pastrat)",
+        (Formule::Gol, true) => "pachet_kronos::plin v6 (TABELE-SABLOANE.md, peste wikitext v1; formule: gol; cod: pastrat)",
+        (Formule::Latex, true) => "pachet_kronos::plin v6 (TABELE-SABLOANE.md, peste wikitext v1; formule: latex; cod: pastrat)",
     }
 }
 
@@ -116,6 +116,8 @@ pub struct Desfacut {
     pub piese_refuzate: bool,
     pub resturi_tabel: usize,
     pub steaguri: usize,
+    /// v6: repetările exacte scoase (`plin_repetari`)
+    pub repetari: crate::plin_repetari::Repetari,
 }
 
 #[derive(Clone, Copy, Debug, PartialEq, Eq)]
@@ -579,6 +581,17 @@ fn r_flag(p: &Parametri) -> Option<String> {
     // `{{Drapel|X|name=Y}}` afișează Y (v3; v2 scria X și ieșea „Palestina Palestina” lângă `{{sort|Palestina|}}`)
     numit(p, "name").or_else(|| param(p, 1))
 }
+fn r_fb(p: &Parametri) -> Option<String> {
+    numit(p, "name").or_else(|| tara(&param(p, 1)?).map(String::from))
+}
+fn r_fbu(p: &Parametri) -> Option<String> {
+    numit(p, "name").or_else(|| tara(&param(p, 2)?).map(String::from))
+}
+fn r_flagiocteam(p: &Parametri) -> Option<String> {
+    let c = param(p, 1)?;
+    let n = numit(p, "name").or_else(|| tara(&c).map(String::from))?;
+    Some(alloc::format!("{} ({})", n, c))
+}
 fn r_coord(p: &Parametri) -> Option<String> {
     // {{coord|45|N|25|E}}, {{coord|45|30|N|25|10|E}}, {{coord|45|30|10|N|…}}; zecimal {{coord|45.5|25.1}}
     let mut o = String::new();
@@ -675,9 +688,16 @@ pub fn regula(n: &str) -> Option<Regula> {
         "Lang" => r_lang,
         "Langx" => r_langx,
         "Mvar" | "Math" | "Small" | "Nowrap" | "Nobr" | "Trim" | "Yes2" | "Big" | "Sub" | "Sup" | "Abbr" | "Nowrap begin" => r_p1,
+        // v6 (eșantionul v4: „exponentul de la m² a ajuns […]”): `{{s|2}}` = `<sup>2</sup>`; `{{nobreak|…}}` = `nowrap`
+        "S" | "Nobreak" => r_p1,
         // v5: `Drapel` (ținta lui `Flag`) afișează `[[alias|name]]`, cu `name` = `name=` sau primul parametru (v4: nimic)
         "Flag" | "Flagcountry" | "Steag" | "Drapel" => r_flag,
         "Flagathlete" => r_p1,
+        // v6: echipa națională / țara cu steag (`{{fb|Italia}}`, `{{fb|ITA}}`, `{{FlagIOC|ROU|2016}}`): numele țării din
+        // paginile „Country data …” (ca la `{{flagicon}}`), sau `name=`; o cheie necunoscută rămâne gol
+        "Fb" | "Fb-rt" | "FlagIOC" => r_fb,
+        "Fbu" => r_fbu,
+        "FlagIOCteam" => r_flagiocteam,
         "ISBN" => r_isbn,
         "Plural" => r_plural,
         "Nihongo" => r_nihongo,
@@ -915,6 +935,12 @@ fn celula(x: &str) -> (&str, &str) {
     if p.len() >= 2 {
         let a = p[0];
         if !a.contains("[[") && !a.contains("{{") && (a.contains('=') || a.trim().is_empty()) {
+            return (a, &x[a.len() + 1..]);
+        }
+        // v6 (eșantionul v4, „rest de șablon în celulele tabelelor”: `|nowrap|{{flagicon|ARG}} [[X]]`): atributul fără
+        // valoare `nowrap` e tot o listă de atribute
+        let mic = a.trim().to_ascii_lowercase();
+        if !a.contains("[[") && !a.contains("{{") && !mic.is_empty() && mic.split_whitespace().all(|w| w == "nowrap") {
             return (a, &x[a.len() + 1..]);
         }
         // v4: partea dinainte e doar un șablon (`| {{culori partide/PSD}} | &nbsp;`): analizorul îl desface înaintea
@@ -1301,13 +1327,31 @@ fn tabel(t: &str, st: &mut Stare, adanc: usize) -> Option<String> {
                     if !plina[col] {
                         continue;
                     }
-                    let mut t: Vec<&str> = Vec::new();
+                    let mut t: Vec<String> = Vec::new();
                     let mut cheie = Vec::new();
                     for (ri, rr) in grila[k..j].iter().enumerate() {
                         if let Some((ci, c)) = rr.iter().enumerate().find(|(_, c)| c.col <= col && col < c.col + c.cs) {
                             cheie.push((ri, if c.purtata { usize::MAX } else { ci }));
-                            if !c.text.is_empty() && t.last() != Some(&c.text.as_str()) {
-                                t.push(&c.text);
+                            // v6 (eșantionul v4, „capul de coloană repetat ca prefix la fiecare coloană”): o celulă de
+                            // cap întinsă peste cel puțin 3 coloane, cu alt rând de cap sub ea, se scrie o dată, cu „:”,
+                            // în fața primei coloane pline („Ani | Clasament: Câștigător | Puncte | Locul 2 …”)
+                            // (doar dacă rândurile de cap de sub ea au text în coloana aceasta; altfel ca la v4)
+                            let jos = grila[k + ri + 1..j].iter().any(|rj| {
+                                rj.iter().any(|d| d.col <= col && col < d.col + d.cs && d.cs < c.cs && !d.text.is_empty())
+                            });
+                            if c.cs >= 3 && ri + 1 < j - k && jos {
+                                let prima = (c.col..c.col + c.cs).find(|&x| x < plina.len() && plina[x]);
+                                if prima != Some(col) || c.text.is_empty() {
+                                    continue;
+                                }
+                                let x = alloc::format!("{}:", c.text);
+                                if t.last() != Some(&x) {
+                                    t.push(x);
+                                }
+                                continue;
+                            }
+                            if !c.text.is_empty() && t.last().map(|x| x.as_str()) != Some(c.text.as_str()) {
+                                t.push(c.text.clone());
                             }
                         }
                     }
@@ -1701,6 +1745,9 @@ pub fn desface_plin_opt(w: &str, opt: Optiuni) -> Desfacut {
         w
     };
     let t = wikitext::fara_comentarii(w0);
+    // v6: aceeași categorie scrisă de două ori se afișează o dată (regula 1 din `plin_repetari`)
+    let mut categorii_dublate = 0;
+    let t = crate::plin_repetari::fara_categorii_dublate(&t, &mut categorii_dublate);
     let t = wikitext::literal(&t);
     let t = formule(&t, fel);
     let t = wikitext::fara_scoase(&t);
@@ -1727,6 +1774,9 @@ pub fn desface_plin_opt(w: &str, opt: Optiuni) -> Desfacut {
         text
     };
     st.goluri = st.goluri.saturating_sub(singure);
+    // v6: repetările exacte (rândul repetat, bucata lipită de ea însăși, elementul repetat dintr-o enumerare) ies
+    let (text, mut repetari) = crate::plin_repetari::fara_repetari(&text);
+    repetari.categorii = categorii_dublate;
     let goluri_sabloane = text.matches(GOL).count().min(st.goluri);
     // formulele: se numără semnele rămase (cele din șabloanele / tabelele scoase au dispărut cu ele), apoi se pun în text
     let mut formule_math = 0;
@@ -1802,6 +1852,7 @@ pub fn desface_plin_opt(w: &str, opt: Optiuni) -> Desfacut {
         piese_refuzate: puse.refuzat,
         resturi_tabel,
         steaguri: st.steaguri,
+        repetari,
     }
 }
 

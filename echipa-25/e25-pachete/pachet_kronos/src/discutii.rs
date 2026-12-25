@@ -83,6 +83,8 @@ pub struct Numaratori {
     /// Fire lăsate deoparte: un singur vorbitor; niciun răspuns de peste 20 de cuvinte al altcuiva.
     pub fire_un_vorbitor: u64,
     pub fire_fara_raspuns_lung: u64,
+    /// Cu `--desfacere plin`: replici goale pe desfacerea plină, dar nu pe cea veche (rămân cu textul vechi).
+    pub replici_plin_goale: u64,
 }
 
 /// Cum se citesc firele.
@@ -95,6 +97,10 @@ pub struct Optiuni {
     /// Cu `anonim`: numele de căutat în plus față de cele din pagina însăși (de exemplu numele din legăturile tuturor
     /// paginilor citite; vezi [`nume_globale`]).
     pub nume_globale: Vec<String>,
+    /// `--desfacere plin` (cererea bibliotecii, `retete/conversatie-ro/RETETA.md` §v0.1): textul replicilor și al
+    /// titlurilor se desface cu [`crate::plin`] (cu formulele și codul alese). Ce replică / fir intră se hotărăște tot
+    /// pe desfacerea veche, ca id-urile firelor să rămână aceleași ca fără opțiune. `None` = desfacerea veche (ca azi).
+    pub desfacere: Option<crate::plin::Optiuni>,
 }
 
 /// Numele utilizatorilor spre care duc legături într-un wikitext (normalizate, de cel puțin 3 litere).
@@ -171,6 +177,7 @@ impl Numaratori {
         self.replici_scurte += n.replici_scurte;
         self.fire_un_vorbitor += n.fire_un_vorbitor;
         self.fire_fara_raspuns_lung += n.fire_fara_raspuns_lung;
+        self.replici_plin_goale += n.replici_plin_goale;
     }
 }
 
@@ -566,8 +573,19 @@ fn curata(randuri: &[String], nume: &[String], inlocuite: &mut u64) -> String {
     curata_cu(randuri, nume, inlocuite, None)
 }
 
+/// Ca [`curata_cu`], cu desfacerea aleasă (`None` = cea veche, [`wikitext::desface`]).
+fn curata_desf(randuri: &[String], nume: &[String], inlocuite: &mut u64, anonim: Option<&mut crate::anonim::Contori>,
+    desf: Option<crate::plin::Optiuni>) -> String {
+    curata_gen(randuri, nume, inlocuite, anonim, desf)
+}
+
 /// Ca [`curata`]; cu `anonim`, numele devin semnele lui [`crate::anonim`] și fraza e pusă la loc fără ele.
 fn curata_cu(randuri: &[String], nume: &[String], inlocuite: &mut u64, anonim: Option<&mut crate::anonim::Contori>) -> String {
+    curata_gen(randuri, nume, inlocuite, anonim, None)
+}
+
+fn curata_gen(randuri: &[String], nume: &[String], inlocuite: &mut u64, anonim: Option<&mut crate::anonim::Contori>,
+    desf: Option<crate::plin::Optiuni>) -> String {
     let (loc, loc_at) = if anonim.is_some() {
         (String::from(crate::anonim::MARCA), String::from(crate::anonim::MARCA_ADRESARE))
     } else {
@@ -593,7 +611,10 @@ fn curata_cu(randuri: &[String], nume: &[String], inlocuite: &mut u64, anonim: O
         t.push_str(&mentiuni(&fara, &loc_at));
         t.push('\n');
     }
-    let d = wikitext::desface(&t);
+    let d = match desf {
+        None => wikitext::desface(&t),
+        Some(o) => crate::plin::desface_plin_opt(&t, o).text,
+    };
     // rândurile goale din interior rămân câte unul; spațiile de la capete dispar
     let mut o = String::new();
     for r in d.split('\n') {
@@ -1001,6 +1022,7 @@ pub fn fire_cu(wikitext_pagina: &str, opt: &Optiuni) -> (Vec<Fir>, Numaratori) {
         }
         let parti: Vec<String> = nume_fir.iter().filter(|x| !nume.contains(x) && !opt.nume_globale.contains(x)).cloned().collect();
         let mut replici: Vec<(String, Bruta)> = Vec::new();
+        let mut cuv_vechi: Vec<usize> = Vec::new();
         for b in brute {
             if !parti.is_empty() {
                 // câte bucăți de nume sunt în textul brut al replicii (fără legăturile spre utilizatori)
@@ -1016,19 +1038,46 @@ pub fn fire_cu(wikitext_pagina: &str, opt: &Optiuni) -> (Vec<Fir>, Numaratori) {
                     let _ = inlocuieste_nume_cu(&x, &parti, &mut num.parti_nume, "", "");
                 }
             }
-            let t = if opt.anonim {
-                curata_cu(&b.randuri, &nume_fir, &mut num.nume_inlocuite, Some(&mut num.anonim))
+            // `v`: textul pe desfacerea veche (hotărăște ce intră); `t`: textul scris (cel plin, cu `--desfacere plin`)
+            let (v, t) = if opt.desfacere.is_some() {
+                let (mut i0, mut a0) = (0u64, crate::anonim::Contori::default());
+                let v = if opt.anonim {
+                    curata_cu(&b.randuri, &nume_fir, &mut i0, Some(&mut a0))
+                } else {
+                    curata(&b.randuri, &nume, &mut i0)
+                };
+                if v.is_empty() || (opt.articole && cuvinte(&v) < 3) {
+                    (v.clone(), v)
+                } else {
+                    let p = if opt.anonim {
+                        curata_desf(&b.randuri, &nume_fir, &mut num.nume_inlocuite, Some(&mut num.anonim), opt.desfacere)
+                    } else {
+                        curata_desf(&b.randuri, &nume, &mut num.nume_inlocuite, None, opt.desfacere)
+                    };
+                    if p.is_empty() {
+                        num.replici_plin_goale += 1;
+                        (v.clone(), v)
+                    } else {
+                        (v, p)
+                    }
+                }
             } else {
-                curata(&b.randuri, &nume, &mut num.nume_inlocuite)
+                let t = if opt.anonim {
+                    curata_cu(&b.randuri, &nume_fir, &mut num.nume_inlocuite, Some(&mut num.anonim))
+                } else {
+                    curata(&b.randuri, &nume, &mut num.nume_inlocuite)
+                };
+                (t.clone(), t)
             };
-            if t.is_empty() {
+            if v.is_empty() {
                 num.replici_goale += 1;
                 continue;
             }
-            if opt.articole && cuvinte(&t) < 3 {
+            if opt.articole && cuvinte(&v) < 3 {
                 num.replici_scurte += 1;
                 continue;
             }
+            cuv_vechi.push(cuvinte(&v));
             replici.push((t, b));
         }
         if replici.is_empty() {
@@ -1045,7 +1094,7 @@ pub fn fire_cu(wikitext_pagina: &str, opt: &Optiuni) -> (Vec<Fir>, Numaratori) {
                 continue;
             }
             let cine = replici[0].1.nume.clone();
-            if !replici[1..].iter().any(|(t, b)| !(cine.is_some() && b.nume == cine) && cuvinte(t) > 20) {
+            if !replici[1..].iter().zip(&cuv_vechi[1..]).any(|((_, b), c)| !(cine.is_some() && b.nume == cine) && *c > 20) {
                 num.fire_fara_raspuns_lung += 1;
                 continue;
             }
@@ -1068,9 +1117,9 @@ pub fn fire_cu(wikitext_pagina: &str, opt: &Optiuni) -> (Vec<Fir>, Numaratori) {
             })
             .collect();
         let titlu = if opt.anonim {
-            curata_cu(&[titlu], &nume_fir, &mut num.nume_inlocuite, Some(&mut num.anonim))
+            curata_desf(&[titlu], &nume_fir, &mut num.nume_inlocuite, Some(&mut num.anonim), opt.desfacere)
         } else {
-            curata(&[titlu], &nume, &mut num.nume_inlocuite)
+            curata_desf(&[titlu], &nume, &mut num.nume_inlocuite, None, opt.desfacere)
         };
         let mut semne = Vec::new();
         if opt.anonim

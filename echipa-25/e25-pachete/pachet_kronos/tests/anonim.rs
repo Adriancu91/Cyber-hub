@@ -179,7 +179,7 @@ fn numele_din_toate_paginile() {
     assert!(g.contains(&String::from("Nord Vest")) && !g.contains(&String::from("Bine")), "{:?}", g);
     assert!(g.contains(&String::from("Ion")), "{:?}", g);
     assert_eq!(lasate, 1);
-    let o = Optiuni { anonim: true, articole: false, nume_globale: g };
+    let o = Optiuni { anonim: true, articole: false, nume_globale: g, desfacere: None };
     let (f, _) = discutii::fire_cu(b, &o);
     assert_eq!(f[0].intrebare, "E bine așa, bine de tot, bine. Cum zicea interlocutorul, Bine e un nume.");
 }

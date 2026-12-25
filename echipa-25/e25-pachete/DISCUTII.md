@@ -123,3 +123,15 @@ aruncate pe fiecare regulă, replicile scoase, semnăturile, numele scoase pe re
 **Proba:** `cargo test --release --test discutii_articole` (3 teste, pe o arhivă inventată făcută de
 `proba/fa_discutii_articole.py`, câte un fir pe fiecare regulă; toate au trecut din prima). Nimic măsurat pe discuții
 adevărate: arhiva se ia abia în 1–6 ianuarie 2027 (`RETETA.md` §1).
+
+## 9. `--desfacere plin` (25 dec 2026, cererea bibliotecii prin nota centrului 22:01; `biblioteca/retete/conversatie-ro/RETETA.md` §v0.1)
+`discutii --desfacere plin [--formule gol|latex] [--cod pastrat|scos]` (și `anonimizeaza`, același cod): textul titlurilor
+și al replicilor se desface cu `pachet_kronos::plin` (`TABELE-SABLOANE.md`, `FORMULE.md`, `COD.md`), în loc de
+`wikitext v1`. **Ce fir și ce replică intră se hotărăște tot pe desfacerea veche** (replica goală, sub 3 cuvinte, „răspuns de
+peste 20 de cuvinte”), ca id-urile firelor și numărul replicilor să rămână aceleași ca fără opțiune; dacă o replică ar fi
+goală doar pe desfacerea plină, rămâne cu textul vechi și e numărată (`replici_goale_doar_pe_plin_lasate_cu_textul_vechi`).
+Fără opțiune, ieșirea e la octet cea de azi (`fire.jsonl` `0255dbad…`, aceeași sumă ca în manifestul Laboratorului de pe 24 dec).
+MĂSURAT pe arhiva 20261201 (multistream, `5294ee26…`), cu `--formule latex --cod pastrat`: 9.230 / 9.230 de fire, id-uri
+identice, același număr de replici în fiecare fir; **2.131 de fire** (23,1 %) au alt text (3.265 din 62.367 de texte);
+`[…]` 9 → **4.070**, în 1.888 de fire (șabloanele care dispăreau fără urmă sunt acum vizibile); 52 de formule LaTeX, 125 de
+blocuri de cod; cuvinte 3.339.708 → 3.347.066; 1 replică goală doar pe plin. Test: `tests/discutii.rs` `desfacerea_plina_pastreaza_firele`.

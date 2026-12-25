@@ -6,21 +6,21 @@ rămâne de hotărât (§5). Ce e `--plin`: `TABELE-SABLOANE.md`; ce rămâne ma
 Totul e SIMULARE pe procesor. MĂSURAT = rulat aici, pe arhiva `rowiki-20261201-pages-articles.xml.bz2` (SHA-256 `94929cf0…`)
 și pe cele două parquet publice W2 (`3caae45c…`, `c8ee8de1…`).
 
-## 0. De la ce versiune (notele centrului 25 dec 10:06 și 11:55) — **doar `pachet_kronos::plin v4`**
-Pachetul se face cu `desface --plin` / `wiki_nou --plin` / `w2_plin` de la **v4** (crate-ul din hub de la 25 dec, sesiunea
-a douăzeci și patra; câmpul `desfacere` din manifeste trebuie să scrie `pachet_kronos::plin v4`). **v2 și v3 nu pleacă.**
-v3 a închis dublările „în în” / „Palestina Palestina” (`SEMNE.md` §1–§2); v4 închide ce au găsit cititorii în lista M-61
-(`SEMNE.md` §5): celulele `&nbsp;` ale casetelor și ale consiliilor, rândul „rowspan singur” scris de două ori, capul pe două
-rânduri scris de două ori, tabelele de așezare (stema, listele pe coloane), despărțitorul dintre perechi. Din primele 20 de
-„dublări” ale cititorilor, 10 sunt scrise așa în sursă: nu le repară nicio desfacere. Ce n-a reparat nici v4 (tabele deschise
-de șabloane, codurile din imagini, țara din steag): `SEMNE.md` §3. Cifrele de la §2 sunt ale lui v2 / v3 (diferența de octeți
-v2 → v3 sub 0,02 %; v3 → v4 pe toată arhiva: `semne_plin_v4_20261201.json`); bucata B **se face din nou cu v4** înainte de pachet.
-
-**Nou, 25 dec 19:45 — `plin v5`** (`SEMNE.md` §6): casetele de succesiune, tabelele deschise de șabloane, țara din steag;
-1,40 % din articole au alt text, `[…]` neschimbat (+0,006 %), marcajul de tabel rămas în text 151.097 → 90 de rânduri. Nota
-centrului (17:17) spune că A′ și B se fac cu **v4**; dacă le faci cu v5, manifestul scrie `pachet_kronos::plin v5` și ambele
-brațe (A′ și B) trebuie făcute cu aceeași versiune. Hotărârea e a ta / a centrului. **Atenție:** hub-ul de acum face v5;
-pentru v4 se ia crate-ul de la commitul `18951c02b` (25 dec 15:04): `git -C <hub> worktree add --detach ../hub-v4 18951c02b`.
+## 0. De la ce versiune — **cea care trece măsura Laboratorului, nu v4** (nota centrului 25 dec 22:01)
+**Regula de acum:** bucata B (și martorul A′, cu aceeași versiune) se face din versiunea desfacerii pline care **trece
+măsura**: aceleași 12 felii (sămânța 20261227, 573 de texte) recitite întregi de un cititor, **sub 5 % texte cu STRICAT**.
+v4 nu trece (17,1 % texte cu STRICAT, 108 rânduri; `laborator-tuf/biblioteca/stricat-esantion-v4.md`). Câmpul `desfacere`
+din manifest spune versiunea; A′ și B trebuie să scrie **aceeași**.
+| versiune | commit în hub | `desface --plin` pe arhiva 20261201 (SHA-256) | măsura (texte cu STRICAT) |
+|---|---|---|---|
+| v4 | `18951c02b` | `1d9eeb39…` | **17,1 %** (Laboratorul, M-65) — nu pleacă |
+| v5 | `d346e2388` (25 dec 19:47) | `8fb5e950…` | schimbă doar 3 din cele 573 de texte față de v4: practic tot 17,1 % — nu pleacă |
+| v6 | 25 dec 2026, sesiunea a douăzeci și opta (`SEMNE.md` §7) | `7836acbd…` | **de măsurat** (Laboratorul, `RULARE-TUF.md` §O); socoteala mea: §7.4 din `SEMNE.md` |
+Cum se ia o versiune veche: `git -C <hub> worktree add --detach ../hub-vN <commit>`, apoi `cargo build --release --offline`
+acolo. Ce a reparat fiecare: v3 / v4 `SEMNE.md` §1–§5; v5 §6 (casetele de succesiune, tabelele deschise de șabloane, țara din
+steag); v6 §7 (repetările exacte, capul întins peste coloane, echipele naționale `{{fb}}`, `nowrap|`, `{{s|2}}`). **Din cele
+20 de „dublări” ale eșantionului, 18 sunt scrise așa în sursă**: v6 le scoate doar când copia e identică (§7.1); restul
+stricăciunilor din eșantion („altele” 44, tabelele fără cap ale autostrăzilor) nu le atinge nicio versiune de până acum.
 
 ## 1. Un pachet are două bucăți de Wikipedia
 - **(a) `wikipedia_ro` din W2** — ce ai învățat deja: 200.326 de texte, N = 522.949.142 octeți, **157.033.886 de simboluri**

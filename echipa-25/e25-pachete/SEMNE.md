@@ -129,3 +129,56 @@ Versiunea: `desfacere` = `pachet_kronos::plin v5 …`; `desface --plin` → SHA-
   `#tag:ref`, `anchorencode`). E cea mai mare bucată rămasă (~75.000 de rânduri doar în primele șase șabloane-rând), dar fiecare șablon trebuie citit.
 - Steagul lângă alt text („{{flagicon|FRA}} [[Paris]]”): dispare ca până acum (numele țării ar dubla des: „Bulgaria Bulgaria”).
 - 90 de rânduri de marcaj rămân (tabele deschise de șabloane nepuse, `{{!}}}`); tabelele în tabel (casetele de participanți) rămân `SCHELET` / lipsă.
+
+## 7. `plin v6` — dublarea din eșantionul v4 (nota centrului 25 dec 22:01)
+Lista Laboratorului: `laborator-tuf/biblioteca/stricat-esantion-v4.md` (47 de titluri, fără text). Am citit sursa fiecăruia
+(wikitext lângă ieșirea v5) din arhiva publică `rowiki-20261201-pages-articles-multistream.xml.bz2` (`5294ee26…`). Cod:
+`src/plin_repetari.rs` (nou, scris de noi) și câteva reguli în `src/plin.rs`. Cifrele: `semne_plin_v6_20261201.json`;
+predicția: `PREDICTIE.md` (~23:05). SIMULARE pe procesor.
+### 7.0 Răspunsul limpede: v5 **nu** atinge dublarea
+Pe eșantion v5 schimbă 3 din 573 de texte (Laboratorul, `de_citit_v5_sumar.json`: `lista_semne.dublat` 0). Pricina: din cele
+20 de „dublări” arătate, **18 sunt scrise așa în sursă** — 16 liste de habitate ale siturilor Natura 2000 din Italia (roboții
+care le-au scris au dat același nume românesc la două habitate diferite), un ISBN scris și cu `{{ISBN}}`, și de mână lângă el
+(Karel Ančerl), o frază lăsată în engleză lângă nota ei tradusă (Roger Sweet); una e o categorie scrisă de două ori în sursă
+(Brunette); **una singură e făcută de desfacere** (Cupa Internațională: capul „Clasament” pus în fața a 6 coloane).
+### 7.1 Ce face v6 (câte un test în `tests/plin.rs`, `v6_*`, 12 noi)
+| felul (eșantionul v4) | pricina | reparația v6 |
+|---|---|---|
+| element repetat într-o enumerare (habitatele) | sursa | într-o enumerare care începe după „: ”, cu **toate** elementele de ≥ 3 cuvinte și cel puțin 4 elemente, al doilea element identic (≥ 4 cuvinte, ≥ 25 de litere) iese; numărul scris în frază („9 habitate”) rămâne cum e în sursă |
+| bucată lipită de ea însăși („ISBN xISBN x”, „este o specie de  este o specie de”) | sursa | „S S” / „SS” în afara tabelelor → „S”, doar dacă S are o cifră și ≥ 2 cuvinte **sau** ≥ 4 cuvinte diferite; marginea de cuvânt ține cont de cratimă („…de locotenent-major” rămâne) |
+| categoria de două ori | sursa | a doua legătură spre aceeași categorie iese din wikitext (pagina o afișează o dată) |
+| capul întins repetat la fiecare coloană | desfacerea | celula de cap peste ≥ 3 coloane, cu nume sub ea: o dată, cu „:” („Ani \| Clasament: Câștigător \| Puncte …”); fără nume sub ea (steaguri): ca la v4 |
+| (găsite în aceleași articole) `{{fb\|X}}`, `{{fb-rt}}`, `{{fbu}}`, `{{FlagIOC}}`, `{{FlagIOCteam}}` erau `[…]` | desfacerea | numele țării din paginile „Country data …” (ca `{{flagicon}}` la v5) sau `name=`; cheie necunoscută → `[…]` ca înainte |
+| „rest de șablon în celule” (Marele Premiu ×4, Supercupa) | desfacerea | atributul fără valoare `nowrap\|` e atribut, nu text |
+| exponentul `m²` ajuns `[…]` (St. Jakobshalle) | desfacerea | `{{s\|2}}` (= `<sup>`) și `{{nobreak\|…}}` desfăcute |
+**Încercat și lăsat (cinstit):** prima formă a regulilor scotea și rândul identic cu cel de dinainte, și orice bucată
+repetată de ≥ 12 litere. Pe arhivă am citit exemplele: rândul repetat e adevărat în poezii și imnuri, în liste de piese și
+în tabelele de episoade; bucata scurtă e adevărată în subspecii („Anas platyrhynchos platyrhynchos”), nume
+(„Strategius Apio Strategius Apio”), rudenii („tatălui mamei tatălui mamei”), perechi „premiu, om, premiu, om”. Regulile de
+mai sus sunt cele strânse după asta; cele patru feluri au teste că rămân (`v6_randurile_repetate_raman`, `v6_repetarile_adevarate_raman`).
+### 7.2 Ce acoperă v6 din lista eșantionului (citit de mine, de recitit de Laborator)
+- **Dublare: 19 din cele 20** arătate (toate 16 siturile, Karel Ančerl, Brunette, Cupa Internațională); rămâne Roger Sweet
+  (fraza engleză și nota română spun același lucru în cuvinte diferite: nu e o copie).
+- Rest de marcaj: **5 din 13** (Marele Premiu al Elveției / Luxemburgului / Pacificului / Suediei, Supercupa României 2023);
+  celelalte 8 sunt în sursă (`{{ill-wd| Q…||…]]` stricat, `*` fără rând nou, apostrofi, trimiteri lipite).
+- Celulă goală: **1 din 6** (St. Jakobshalle); Cupa Internațională are acum și țările (`{{fb}}`). Tabelele fără cap (8
+  autostrăzi, DD-WRT): **0** — codurile sunt imagini / `<span>`, ca la v5.
+- Pe titluri: **25 din 47** de articole au alt text în v6.
+### 7.3 MĂSURAT pe toată arhiva (551.002 articole), v5 → v6
+| semn | v5 | v6 |
+|---|---|---|
+| articole cu alt text | — | **6.487** (1,18 %) |
+| `[…]` (`semne`) | 914.286 | **846.679** (−7,39 %: mai ales `{{fb}}` și `{{FlagIOC}}`) |
+| categorii scrise de două ori, scoase / articole | — | 670 / 460 |
+| bucăți lipite de ele însele, scoase / articole | — | 1.055 / 777 |
+| elemente repetate din enumerări, scoase / articole | — | 102 / 93 |
+| `semne`: dublări „X X” | 71.499 | 71.447 |
+| `semne`: rânduri care încep cu o celulă goală / celule goale în mijloc | 25.530 / 179.179 | 25.530 / 179.180 |
+Versiunea: `desfacere` = `pachet_kronos::plin v6 …`; pe arhiva 20261201, `desface --plin` → SHA-256 `7836acbd…`
+(v5 `8fb5e950…` neschimbat, refăcut aici). Timpul: ~4 min v5, ~6 min v6 (aici, un fir; repetările costă ~40 %).
+### 7.4 Ce aștept de la măsura Laboratorului (SOCOTIT, nu măsurat)
+Pe eșantion: 98 de texte cu STRICAT (17,1 %). Dacă cele 25 de texte din listă pe care v6 le schimbă ies curate, rămân ~73
+(**~12,7 %**) — **ținta de 5 % nu e atinsă de v6**. Ce lipsește: felul „altele” (38–44 de rânduri) nu e în listă pe titluri,
+deci nu i-am putut citi sursa; și 18 din 20 de „dublări” sunt greșeli ale sursei, pe care le scot doar când sunt copii
+exacte. Dacă cititorii notează greșelile sursei ca `SURSA` (nu `STRICAT`, ca la §K / §M din `RULARE-TUF.md`), cifra de
+comparat cu 5 % e alta — hotărârea e a centrului.

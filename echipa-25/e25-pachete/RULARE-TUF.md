@@ -330,3 +330,28 @@ rămâne dacă lista e curată.
 |---|---|
 | `de_citit_v4b/*` (`.de_citit.txt`, `.valori.tsv`, `rezumat.tsv`) | TUF |
 | `de_citit_v4b_sumar.json` (doar numere) | **hub** |
+
+## O. Desfacerea plină v6 + `discutii --desfacere plin` (25 dec 2026, nota centrului 22:01; `SEMNE.md` §7, `DISCUTII.md` §9)
+Aceleași variabile ca la E (`A`, `D`, `P`, `R`, `H`). v6 schimbă **1,18 %** din articole (repetările exacte din sursă,
+capul întins peste coloane, `{{fb}}` / `{{FlagIOC}}`, `nowrap|`, `{{s|2}}`); ~6 min.
+```sh
+cd $P && git -C $H pull --ff-only && cargo build --release --offline --bin desface --bin semne_stricaciuni --bin fraze_noi --bin discutii
+cargo test --release --offline --test plin --test discutii          # trebuie: 52 + 7 verzi (1 la cerere)
+# O1. articolele cu v6; pe arhiva 20261201 trebuie: sha256 v5 8fb5e950… (neschimbat), v6 7836acbd…; „goluri” 914286 → 846679
+$R $P/target/release/desface --plin $A > $D/articole_plin_v6.jsonl
+$R $P/target/release/semne_stricaciuni $D/articole_plin_v5.jsonl $D/articole_plin_v6.jsonl > $D/semne_v6.json
+# O2. măsura versiunii (nota 22:01): aceleași 12 felii (sămânța 20261227, 573 de texte) recitite ÎNTREGI pe v6
+#     — sau, ca să nu recitești tot: doar frazele schimbate între v4 și v6 (cele 3 + ~25 de texte schimbate de v5 / v6):
+$R $P/target/release/fraze_noi --nou $D/articole_plin_v6.jsonl --vechi <cele 12 felii v4 citite> \
+   --iesire $F/de_citit_v6 > $F/de_citit_v6_sumar.json
+# O3. pentru biblioteca (RETETA conversatie-ro §v0.1): firele cu desfacerea plină, aceleași id-uri ca pe 24 dec (~2,5 min)
+$R $P/target/release/discutii --arhiva $A --sha256-sursa $S --desfacere plin --formule latex --cod pastrat --iesire $D/fire_plin
+# trebuie (MĂSURAT aici pe aceeași arhivă, multistream): 9.230 de fire, id-uri identice cu fire.jsonl de pe 24 dec
+# (0255dbad…), fire.jsonl plin 6b7a13d0…; în manifest "desfacere": "pachet_kronos::plin v6 (…; formule: latex; cod: pastrat)"
+```
+Cititorii: textele la octet aceleași nu se recitesc. Ce e scris greșit **în sursă** (lista de habitate cu un nume de două ori
+când copiile nu sunt identice, `{{ill-wd| Q…||…]]` stricat în wikitext) primește `SURSA`, nu `STRICAT`, ca la §K / §M.
+| ieșire | unde |
+|---|---|
+| `articole_plin_v6.jsonl`, `de_citit_v6/*`, `fire_plin/*` | TUF |
+| `semne_v6.json`, `de_citit_v6_sumar.json`, `fire_plin/manifest.json` (doar numere și sume) | **hub** |

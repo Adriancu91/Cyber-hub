@@ -146,3 +146,11 @@ let pachet = pachet_kronos::reteta::pachet_os(&intrare /* rezultat.json, harta, 
   afara W2 38,6 % → **18,6 %** de citit (88,6 % din rest = rânduri de tabel noi); felii W2 învățate 43,2 % → 35,1 %. Cifrele
   de 104–107 % ale Laboratorului nu vin din desfacere (`c76ae37` = azi, la octet): sumarul are acum
   `procent_fraze_vechi_regasite_intocmai` ca să se vadă. `tests/fraze.rs` (12; 5 noi), `RULARE-TUF.md` §N, `fraze_v2_20261201.json`.
+- **Nota 22:01 — `plin v6` + `discutii --desfacere plin`** (`SEMNE.md` §7, `DISCUTII.md` §9): v5 **nu** atinge dublarea
+  din eșantion (18 din 20 de „dublări” sunt în sursă). v6 (`src/plin_repetari.rs`): elementul repetat dintr-o enumerare,
+  bucata lipită de ea însăși, categoria scrisă de două ori — doar copii exacte, cu praguri strânse după ce am citit
+  exemplele de pe arhivă; plus capul întins peste ≥ 3 coloane scris o dată, `{{fb}}` / `{{FlagIOC}}` → țara, `nowrap|`,
+  `{{s|2}}`, `{{nobreak}}`. Arhiva: 6.487 articole schimbate (1,18 %), `[…]` −7,39 %; 19 din 20 de dublări din listă și 25 din
+  47 de articole atinse; `desface --plin` → `7836acbd…`. `discutii --desfacere plin --formule latex --cod pastrat`: 9.230 / 9.230
+  de fire cu id-urile de pe 24 dec, 2.131 cu alt text. `tests/plin.rs` (`v6_*`, 11 noi), `tests/discutii.rs` (+1),
+  `RULARE-TUF.md` §O, `PENTRU-KRONOS-PLIN.md` §0 (B din versiunea care trece măsura), `semne_plin_v6_20261201.json`.

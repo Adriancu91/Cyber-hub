@@ -92,6 +92,7 @@ pub mod wiki_nou;
 pub mod plin;
 pub mod plin_date;
 pub mod plin_piese;
+pub mod plin_repetari;
 pub mod semne;
 pub mod verdicte;
 pub mod fraze;

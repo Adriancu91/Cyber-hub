@@ -1079,3 +1079,32 @@ Laboratorului”: articolele din afara W2, `desface` față de `desface --plin` 
 - v2 pe (A): **35,05 %** ✗ (prezis 50–85 %: au trecut în listă mai multe decât credeam); pe (B): **18,60 %** ✓ (18–26 %).
 - Lista: mediana **2** cuvinte ✓; `dublat` 369 din 341.408 = 0,1 % ✓; `marcaj` 228 = 0,07 % ✓.
 - Cifra Laboratorului: nu vine din desfacere (`c76ae37` = azi, la octet); pe (C, plin v1 → v4) 40,2 % → 31,2 %. Rămâne de aflat din feliile lor.
+
+## 25 dec ~23:05 — nota centrului 22:01: „dublarea” în eșantionul v4, `plin v6`, `discutii --desfacere plin`
+Scrisă după ce am citit sursa celor 47 de articole din `laborator-tuf/biblioteca/stricat-esantion-v4.md` (wikitext lângă
+ieșirea v5) și după ce am scris codul v6, **înaintea** rulării pe arhivă și a testelor. Cinstit: `discutii --desfacere plin`
+l-am rulat (pe v5) înainte de rândul acesta, ca să verific că id-urile rămân; cifrele lui nu sunt prezise.
+- v5 atinge dublarea din eșantion? **Nu** (Laboratorul: v5 schimbă 3 din 573 de texte, `lista_semne.dublat` 0); din cele 20 de
+  „dublări” din listă, **18 sunt scrise așa în sursă** (16 liste de habitate ale siturilor din Italia, ISBN-ul, Roger Sweet),
+  1 e categoria `Category:` scrisă de două ori în sursă, 1 e făcută de desfacere (capul „Clasament” pus în fața a 6 coloane).
+- v6 pe cele 47 de articole: **18 din cele 20 de dublări** din listă dispar (nu Roger Sweet, unde fraza engleză și nota
+  română spun același lucru în cuvinte diferite; ISBN-ul da).
+- Testele noi `v6_*`: **toate verzi din prima, cu cel mult o reparație**; cele 251 vechi rămân verzi, afară de cele care
+  verifică textul `plin v5` scris în versiune (le aduc la v6).
+- Arhiva întreagă, v5 → v6: **8.000–20.000** de articole cu alt text; rânduri repetate scoase 2.000–6.000, bucăți lipite
+  1.000–5.000, elemente repetate din enumerări 3.000–8.000 (siturile Natura 2000 din Italia sunt ~2.300); `[…]` **−4 … −9 %**
+  (`Fb` 28 mii și `FlagIOC` 43 mii de locuri devin nume de țări; o parte au chei necunoscute).
+- Pe eșantionul celor 573 de texte (dacă îl reface Laboratorul cu v6): STRICAT **17,1 % → 11–13 %**; ținta de 5 % **nu** o
+  atinge v6 singur: „altele” (44) și tabelele fără cap (9, autostrăzile: codurile sunt imagini) rămân.
+### Rezultatele, scrise după rulări, 25 dec 23:59 (`SEMNE.md` §7, `semne_plin_v6_20261201.json`)
+- v5 nu atinge dublarea: ✓ (18 din 20 în sursă, cum am scris; 1 categorie, 1 a desfacerii).
+- v6, dublări din listă: **19 din 20** ✗ (prezis 18: am uitat că și Brunette, categoria, iese cu regula ei).
+- Testele: prima rulare a celor noi — **1 picat**, din așteptarea mea greșită (un spațiu la început de rând), nu din cod ✓
+  (cel mult o reparație); vechile: au picat doar cele două care verifică textul „plin v5” ✓. Apoi, după ce am strâns
+  regulile, încă **2 picate** tot din așteptări de-ale mele. La sfârșit 263 verzi + 4 la cerere.
+- Arhiva v5 → v6: articole cu alt text **6.487** ✗ (prezis 8.000–20.000); bucăți lipite **1.055** ✓ (1.000–5.000); elemente
+  din enumerări **102** ✗ (prezis 3.000–8.000: am socotit toate siturile din Italia, dar doar ~100 au un nume de două ori;
+  și pragul „toate elementele de ≥ 3 cuvinte” l-am pus după ce am văzut perechile „premiu, om”); rânduri repetate: regula
+  am **scos-o** după ce am văzut exemplele (poezii, piese, episoade), deci prezicerea 2.000–6.000 nu se mai poate judeca;
+  categorii de două ori 670 (neprezis); `[…]` **−7,39 %** ✓ (−4 … −9 %).
+- Eșantionul (11–13 % STRICAT): de măsurat de Laborator; socoteala mea §7.4: ~12,7 %.

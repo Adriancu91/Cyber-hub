@@ -163,3 +163,26 @@ fn cele_cinci_fluxuri() {
     assert!(!fire.contains("[[Utilizator:") && !fire.contains("[[User:"));
     let _ = std::fs::remove_dir_all(&tmp);
 }
+
+/// `--desfacere plin` (cererea bibliotecii, nota centrului 25 dec 22:01): textul din desfacerea plină (formule LaTeX, cod
+/// păstrat), dar aceleași fire și aceleași replici ca fără opțiune — ce intră se hotărăște pe desfacerea veche.
+#[test]
+fn desfacerea_plina_pastreaza_firele() {
+    use pachet_kronos::plin::{Formule, Optiuni as OptPlin};
+    let w = format!(
+        "== Formula ==\nCum scriu {{{{f|Formular ștergere}}}} și <math>a^2+b^2</math> aici?{}\n: Așa: <code>x = 1</code>. {}\n:: {{{{Șablon gol}}}}{}\n== Altul ==\nO întrebare fără răspuns.{}\n",
+        SEMN_A, SEMN_B, SEMN_A, SEMN_B
+    );
+    let vechi = discutii::fire_cu(&w, &discutii::Optiuni::default()).0;
+    let o = discutii::Optiuni { desfacere: Some(OptPlin { formule: Formule::Latex, cod: true }), ..Default::default() };
+    let (plin, n) = discutii::fire_cu(&w, &o);
+    // aceleași fire (numărul secțiunii e id-ul), aceleași replici, în aceeași ordine
+    assert_eq!(vechi.iter().map(|f| f.nr).collect::<Vec<_>>(), plin.iter().map(|f| f.nr).collect::<Vec<_>>());
+    assert_eq!(vechi[0].raspunsuri.len(), plin[0].raspunsuri.len());
+    assert_eq!(vechi[0].intrebare, "Cum scriu  și  aici?");
+    assert_eq!(plin[0].intrebare, "Cum scriu […] și \\(a^2+b^2\\) aici?");
+    assert_eq!(texte(&plin[0])[0].0, "Așa: `x = 1`.");
+    // replica doar cu un șablon: goală pe desfacerea veche → afară în amândouă
+    assert_eq!(plin[0].raspunsuri.len(), 1);
+    assert_eq!(n.replici_plin_goale, 0);
+}

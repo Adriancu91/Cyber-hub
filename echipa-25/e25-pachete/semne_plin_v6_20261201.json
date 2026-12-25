@@ -1,0 +1,90 @@
+{
+ "unealta": "pachet_kronos plin v6 (SEMNE.md §7); semne_stricaciuni + examples/masura_v6 + diferența la octet v5 → v6",
+ "arhiva": "rowiki-20261201-pages-articles-multistream.xml.bz2 (SHA-256 5294ee26…; aceleași texte ca 94929cf0…)",
+ "semne": [
+  {
+   "fisier": "plin_v5.jsonl",
+   "sha256": "8fb5e950a43b4fabdf6afe82f94777252674dfd13ce3cc0083cb6093a20cc39d",
+   "texte": 551002,
+   "texte_cu_semne": 33547,
+   "texte_cu_dublari": 26563,
+   "dublari": 71499,
+   "in_in": 174,
+   "rand_incepe_gol": 25530,
+   "celula_goala": 179179,
+   "goluri": 914286
+  },
+  {
+   "fisier": "plin_v6.jsonl",
+   "sha256": "7836acbde3cc023b39eda3dd6dcf97ce5b7cb0434d35d38bf12bd1df5ab57b22",
+   "texte": 551002,
+   "texte_cu_semne": 33521,
+   "texte_cu_dublari": 26533,
+   "dublari": 71447,
+   "in_in": 174,
+   "rand_incepe_gol": 25530,
+   "celula_goala": 179180,
+   "goluri": 846679
+  }
+ ],
+ "articole_cu_alt_text_v5_v6": 6487,
+ "goluri_in_articolele_schimbate": [
+  219600,
+  153858
+ ],
+ "octeti_in_articolele_schimbate": [
+  56934399,
+  56680662
+ ],
+ "repetari_scoase": {
+  "toata_arhiva": {
+   "articole": 551002,
+   "categorii_dublate": 670,
+   "articole_categorii": 460,
+   "bucati_lipite": 1055,
+   "articole_lipite": 777,
+   "elemente_enumerare": 102,
+   "articole_enumerare": 93,
+   "articole_cu_oricare": 1325
+  },
+  "lista": {
+   "articole": 47,
+   "categorii_dublate": 1,
+   "articole_categorii": 1,
+   "bucati_lipite": 6,
+   "articole_lipite": 6,
+   "elemente_enumerare": 11,
+   "articole_enumerare": 11,
+   "articole_cu_oricare": 18
+  }
+ },
+ "lista_esantion_v4_47_de_articole": {
+  "articole_cu_alt_text": 25,
+  "dublari_din_primele_20_atinse": 19
+ },
+ "discutii_desfacere_plin": {
+  "fire": [
+   9230,
+   9230
+  ],
+  "id_uri_identice": true,
+  "replici_pe_fir_identice": true,
+  "texte": 62367,
+  "texte_schimbate": 3265,
+  "fire_schimbate": 2131,
+  "cuvinte": [
+   3339708,
+   3347066
+  ],
+  "goluri": [
+   9,
+   4070
+  ],
+  "fire_cu_gol_plin": 1888,
+  "formule_latex": 52,
+  "blocuri_cod": 125,
+  "fire_jsonl_sha256": "6b7a13d0f5196ce33a074294b0a76e54d6bbd6c5b0ef56e15d4498575846d726",
+  "fire_vechi_sha256_ca_pe_24_dec": "0255dbadd4ed2625c94c599cb181b6569fa6aa7326cf5408db9ba73eeac14090",
+  "replici_goale_doar_pe_plin": 1
+ }
+}
