@@ -178,3 +178,20 @@ poate strica un fișier străin după o pană. Celelalte legări: neschimbate.
 
 `telecomanda/schimb` (oprită, doar citit): un fișier primit poate rămâne și el gol dacă pana cade exact la redenumire; de văzut când se reia legarea.
 P6-612 (`8da513c`, `--rata-pe-pas`) nu l-am probat cu legările: `stare/cyber-universe.md` îl dă drept candidat; e pe drumul antrenării, pe care legările nu-l ating (probabil).
+
+## A zecea tură (25 dec, 06:55–07:10, doar din hub, fără depozitul OS): nicio legare schimbată
+**Ordinea de acum, pe `767590ae` (P6-612):** aceeași — R5-1, R8-1, R8-2, R16-1 (`e25-revizie-os/reparatii-5/`), commit, apoi `aplica-toate.sh`. Opțional, separat: R22-3 al revizorului.
+
+| Ce | Rezultat | Cine |
+|---|---|---|
+| lanțul de patru + 12 legări (forma turei 9, fără `memoria`), `aplica-toate.sh --fara-qemu`, pe `767590ae` | **`TOATE TREC`**, 45 / 116 / 108 = baza, `user/` 0 erori, 123 s | `e25-revizie-os`, trecerea 22 (nu eu) |
+| `note-ec1` și `desfacere` din tura 9, citite de al doilea cititor | corecte, nimic de reparat (`desfacere`: „probabil”, citită o dată) | `e25-revizie-os` |
+| crate-urile legate din hub (`e25-note`, `e25-pachete`, `e25-memoria`, `telecomanda`) de la tura 9 | niciun fișier schimbat; `codec` și `intrari` au sumele predate; `schimb` tot în forma T1-d, oprită | eu |
+| fișierele atinse de cele patru reparații și de R22-3, față de cele atinse de legări | niciunul comun | eu |
+| QEMU pe forma turei 9 | **nu, de nimeni**. De rulat: `tools/test.sh kronos-note-ec1 kronos-kgr desface desface-parquet` | sesiunea OS |
+
+DS-3, NR-2, DP-2, EC1-4, EC1-5 (mărunte sau lente, nicio pierdere de date) rămân dinadins: o schimbare acum ar strica forma abia probată pe `767590ae`, iar aici nu o pot compila pe OS.
+
+**`telecomanda/avertizare` (T2-c): nelegată.** Mi-a fost predată și mie, cu „da”-ul centrului din 24 dec 22:39, dar nu e în lista de mai sus: atinge salutul și cine are controlul, pe care sarcina mea
+le oprește, și cere codul OS-ului. Întrebarea e la centru. Suma e cea predată (`9b134bf4…`), 7 / 7 teste trec aici (rulare fără predicție scrisă). Dacă o leagă cineva, vine după `cec3` și `intrari`, iar
+sesiunea OS răspunde întâi la cele patru întrebări din `telecomanda/CONTROL-CU-AVERTIZARE.md` §E.
