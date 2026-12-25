@@ -52,7 +52,7 @@ Timpul pe feluri de lansări (853 de lansări pe pas): **nu avem încă tabelul*
 
 | | Ce | Câștig așteptat | Cine | Trece dacă |
 |---|---|---|---|---|
-| **R-8** | **„Triunghiul împăturit”**: P al atenției ținut doar pe jumătatea de sub diagonală (256 × 513 în loc de 512 × 512) | −432 MiB la 12 straturi, −936 la 26, la bit (CALCUL al studiului, neverificat) | Cyber-GPU: întâi doar socoteala și costul adresării | aceleași pierderi la bit, pas ± 1 %. **Nu se adună** cu R-4 și cu „P comun” (aceeași zonă P, 864 MiB): Cyber-GPU spune care rămâne |
+| **R-8** | **„Triunghiul împăturit”**: P al atenției ținut doar pe jumătatea de sub diagonală | **CALCUL Cyber-GPU (508, 25 dec 14:45): −378 MiB la 12 straturi, −504 la 16, −819 la 26, ~0 ms (PRESUPUS)**, pe plăci 256 × 576 (forma 256 × 513 din fișă nu se așază la 16 octeți); 3 programe noi | Cyber-GPU → SIMULARE la bit → sesiunea OS → placa | aceleași pierderi la bit, pas ± 1 %. Nu se adună cu „P comun”; Cyber-GPU: triunghiul înaintea lui |
 | **SIM-RSF-0 / -1** | **„Rădăcina și forma”**: o poziție pe cuvânt = rădăcină + formă, dicționarul scrie literele | PRESUPUS: text mai mult pe pas, P mai mic; preț: Kronos de la zero | Pasul 0 (numărat): Kronos (P0-a) + e25-sim-d; Pasul 1 (simulare): e25-sim-d | pragurile din fișă §4; trecerea la Kronos = hotărârea lui Adrian (C-89 rămâne parcată) |
 | **SIM-DI** | **„Dicționarul la ieșire”**: arbore de cuvinte care coboară probabilitatea cuvintelor inexistente, fără reantrenare | PRESUPUS mic; poate cuprins deja în memoria numărată | e25-sim-d, după rezultatul S240 | ≥ 3 % biți pe octet și ≥ 1 % peste tabelul numărat |
 
