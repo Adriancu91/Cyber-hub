@@ -1,1 +1,1 @@
-ocupat · început 2026-12-25 08:36 · sarcina: predările e25-integrator / e25-revizie-os pe 767590ae (R5-1, R8-1, R8-2, R16-1 + legările) · estimat gata: 10:40
+liber · terminat 2026-12-25 10:15 · următorul pas: paza NaN după verdictul Cyber-GPU + regula Kronos S239 (nota 07:51); scenariile legărilor în tests/durate-ci.txt; verificat CI pe 722c034 (gh run list)
