@@ -76,3 +76,37 @@ câștigată:** cu zonele de azi programele folosesc doar primele 56,25 % din fi
 128 de registre pentru cel înainte și refuzul dacă vreun alt program al atenției (`attn_fwd_tc`, `attn_back_tile0_tc`, `_v4`, `attn_p*`) mai
 atinge P. Abia atunci predarea către OS, cu proba (pierderi + norme la bit 200 de pași; liberul +378 ± 4 MiB la 12 straturi; pasul ± 1 %).
 Pe placă nu s-a încercat nimic; nicio cifră de aici nu e MĂSURATĂ.
+
+## 5. Pasul 1b (sesiunea 512): programele lanțului de NOAPTE, nu ale lui `-pmax2` — predicțiile, scrise ÎNAINTEA codului
+
+**Ce am găsit la începutul pasului 2 (citit, sigur):** rândul nopții și martorul rulează `--pas-q8-pmax` (`finish_pmax`, doar produsele), nu
+`--pas-q8-pmax2`: în rapoartele de azi (`rezultate/os-automat/2026-12-25/ciclu-auto-*`) atenția apare ca `attn_fwd_tc`,
+`attn_back_tile_tc16_v4`, `attn_back_tile0_tc_v5`; niciun `_pm` de atenție. `-pmax2` e închis (os-596). Deci două din cele trei programe ale
+pasului 1 (`attn_fwd_tc_pm_fold`, `attn_back_tile_tc16_v4_pm_fold`) sunt variantele lui `-pmax2`, nu ale lanțului implicit — greșeala mea din
+511 („programele lanțului implicit”). Al treilea (`attn_back_tile0_tc_v5_fold`) e bun. Ce trebuie pentru lanțul implicit: aceleași surse cu
+`-DFOLD` **fără** `-DPMAX`: `attn_fwd_tc_fold` și `attn_back_tile_tc16_v4_fold`. Cele două `_pm_fold` rămân (oprite, pentru `-pmax2`).
+
+| # | Ce | Regula (DA dacă) | Predicția |
+|---|---|---|---|
+| R8T-9 | `attn_fwd_tc.comp -DFOLD` și `attn_back_tile_tc16_v4.comp -DFOLD` compilate (Mesa 26.3.1, SM 8.6); sursele fără `-DFOLD` | `attn_fwd_tc` `ce2b2f22…` și `attn_back_tile_tc16_v4` `b19c8451…` ies identice din aceleași surse | DA, 95 % |
+| R8T-10 | Listările `_fold` față de cele de azi (`attn_fwd_tc`, `attn_back_tile_tc16_v4`) | același număr de `hmma`, `ldsm`, `bar.sync`, `mufu`, citiri și scrieri globale, aceleași `.b128`; 0 memorie locală, 0 vărsări; aceeași memorie partajată | DA, 85 % |
+| R8T-11 | Registrele | `attn_fwd_tc_fold` ≤ 128 și tot 2 blocuri pe SM (≤ 128); `attn_back_tile_tc16_v4_fold` ≤ 72 (QMD-ul de azi bun) | DA, 75 % |
+| R8T-12 | SIMULARE, înainte: modelul `attn_fwd_tc_fold` față de `attn_fwd_tc`, aceleași forme ca R8T-5 (și #513 B 1, H 12) | `att` la bit; P împăturit = P de azi pe plăcile `kt ≤ rt`; nimic scris în afara zonei împăturite | DA, 90 % |
+| R8T-13 | SIMULARE, înapoi: `attn_back_tile0_tc_v5_fold` → `attn_back_tile_tc16_v4_fold` față de `v5` → `tc16_v4` cu P întreg | dS și `dqkv` la bit | DA, 90 % |
+| R8T-14 | Refuzurile modelelor noi | T nemultiplu de 64, zona peste qkv / att / dS / dqkv, adrese nealiniate → refuzat, nimic scris | DA, 90 % |
+
+Pasul 2 (planul + legarea în lista împachetată) se face pe aceste programe; legarea pe `-pmax2` doar dacă cineva o cere.
+
+### 5.1 Rezultatul pasului 1b (sesiunea 512; T524, `crates/nvidia-ga104/tests/sim_c210_r8_triunghi_noapte.rs`, 4 / 4 PASS)
+
+| # | Cifrele | Verdict |
+|---|---|---|
+| R8T-9 | `attn_fwd_tc` `ce2b2f22…` și `attn_back_tile_tc16_v4` `b19c8451…` recompilate din aceleași surse: octeți neschimbați (și `attn_fwd_tc_pm_fold` `62ba1a4c…` iese la fel ca în 511) | **DA** |
+| R8T-10 | aceleași `hmma`, `ldsm`, `ffma`, `bar.sync`, `mufu`, citiri / scrieri globale, `.b128`; 0 memorie locală, 0 vărsări; aceeași memorie partajată; argumentele doar la 0x700… (T524a) | **DA** |
+| R8T-11 | `attn_fwd_tc_fold` **128** de registre (azi 120; QMD propriu, tot 2 blocuri pe SM), `attn_back_tile_tc16_v4_fold` **64** (azi 72: QMD-ul de azi bun) | **DA** |
+| R8T-12 | SIMULARE B 1–2, T 64 / 128 / 192 / 256, H 1–2 și #513 (B 1, T 512, C 768, H 12): `att` la bit; P împăturit = P de azi pe plăcile `kt ≤ rt`; golurile și după zonă neatinse | **DA** |
+| R8T-13 | SIMULARE, același set: înainte → dS (`tile0_v5_fold`) → dqkv (`tc16_v4_fold`) = lanțul de azi la bit (dS, `dqkv`) | **DA** |
+| R8T-14 | T 100, zona peste `att`, `p` + 4, zona peste dS → refuzat, nimic scris; celălalt mod → lansarea se termină, nimic scris; zona de lucru a modelului goală | **DA** |
+
+Programele: `attn_fwd_tc_fold` `b12b875ddfee8c71…` (19 872 B), `attn_back_tile_tc16_v4_fold` `924589fc8da4fef8…` (16 832 B). Cele trei ale nopții sunt acum:
+`attn_fwd_tc_fold`, `attn_back_tile0_tc_v5_fold`, `attn_back_tile_tc16_v4_fold`. Pe placă nu s-a încercat nimic; nicio cifră de aici nu e MĂSURATĂ.
