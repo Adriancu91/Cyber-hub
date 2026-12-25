@@ -1,0 +1,246 @@
+{
+ "ce": "w2_plin pe rowiki-20261201-pages-articles.xml.bz2 (SHA-256 94929cf0...) + cele doua parquet W2; doar numere si sume (PENTRU-KRONOS-PLIN.md §2)",
+ "masurat": "2026-12-25, e25-pachete, SIMULARE pe procesor",
+ "bratele": {
+  "B_texte": {
+   "ce": "bucata wikipedia_ro cu aceleasi articole ca W2, textul desfacut din nou (w2_plin, PENTRU-KRONOS-PLIN.md)",
+   "surse_w2": [
+    {
+     "fisier": "train-00000-of-00002.parquet",
+     "octeti": 272311539,
+     "sha256": "3caae45c692dfa9b205225d2700ab756922700e522c9824aefeb43a075ce653a"
+    },
+    {
+     "fisier": "train-00001-of-00002.parquet",
+     "octeti": 194625841,
+     "sha256": "c8ee8de1caeac0abd6895db203c740fec4e699f54a3734239a4ec23bceaad565"
+    }
+   ],
+   "articole": {
+    "fisier": "articole_plin.jsonl (desface --plin)",
+    "sha256": "3060e4473f9a201aeb88fa9e2fad735e19cd5a0246c597002a06d67b7aa83aa0",
+    "randuri": 551002
+   },
+   "buget": "texte",
+   "impartire": "veche",
+   "lipsa": "veche (textul W2 pastrat)",
+   "invatat": {
+    "octeti": 522949142,
+    "texte": 200326,
+    "sha256": "d37b44eee83d7c5ec7bd17cfa845967a7a6f87b30e12e486aa67641b6b09ce35",
+    "simboluri": 157033886,
+    "octeti_doriti": 522949285
+   },
+   "w2": {
+    "randuri": 442389,
+    "antrenare_vazute": 200326,
+    "antrenare_nevazute": 77031,
+    "validare": 2748,
+    "afara": 162284
+   },
+   "lipsa_din_arhiva": 983,
+   "lipsa_pastrate_cu_textul_w2": 983,
+   "antrenare_text_la_fel_cu_w2": 41111,
+   "antrenare_text_schimbat": 153402,
+   "noi_prea_scurte": 3974,
+   "noi_stricate": 1892,
+   "noi_duplicate": 1,
+   "afara_in_w2_dar_ar_trece_acum": 17547,
+   "antrenare": {
+    "texte": 194513,
+    "din_cele_vazute": 194513,
+    "octeti": 607823862,
+    "sha256": "ec2b3f17ffa288f89c97e0009a0208ecc2475a59f4f4bada53e5b72ca9ff84be",
+    "simboluri": 186789101,
+    "texte_cu_goluri": 35076,
+    "goluri": 254928,
+    "schelet": 68
+   },
+   "validare": {
+    "texte": 2694,
+    "octeti": 8083856,
+    "sha256": "066bf0cafa08af7d959dbb4ae47fa1be77eb5ae21c866cc9b204925f16f056a1"
+   }
+  },
+  "A_prim_texte": {
+   "ce": "bucata wikipedia_ro cu aceleasi articole ca W2, textul desfacut din nou (w2_plin, PENTRU-KRONOS-PLIN.md)",
+   "surse_w2": [
+    {
+     "fisier": "train-00000-of-00002.parquet",
+     "octeti": 272311539,
+     "sha256": "3caae45c692dfa9b205225d2700ab756922700e522c9824aefeb43a075ce653a"
+    },
+    {
+     "fisier": "train-00001-of-00002.parquet",
+     "octeti": 194625841,
+     "sha256": "c8ee8de1caeac0abd6895db203c740fec4e699f54a3734239a4ec23bceaad565"
+    }
+   ],
+   "articole": {
+    "fisier": "articole_azi.jsonl (desface)",
+    "sha256": "2815edc20b614423771c089365284712308022f454d4631d548f47dc73ab9faf",
+    "randuri": 551002
+   },
+   "buget": "texte",
+   "impartire": "veche",
+   "lipsa": "veche (textul W2 pastrat)",
+   "invatat": {
+    "octeti": 522949142,
+    "texte": 200326,
+    "sha256": "d37b44eee83d7c5ec7bd17cfa845967a7a6f87b30e12e486aa67641b6b09ce35",
+    "simboluri": 157033886,
+    "octeti_doriti": 522949285
+   },
+   "w2": {
+    "randuri": 442389,
+    "antrenare_vazute": 200326,
+    "antrenare_nevazute": 77031,
+    "validare": 2748,
+    "afara": 162284
+   },
+   "lipsa_din_arhiva": 983,
+   "lipsa_pastrate_cu_textul_w2": 983,
+   "antrenare_text_la_fel_cu_w2": 57476,
+   "antrenare_text_schimbat": 137132,
+   "noi_prea_scurte": 5730,
+   "noi_stricate": 32,
+   "noi_duplicate": 2,
+   "afara_in_w2_dar_ar_trece_acum": 13495,
+   "antrenare": {
+    "texte": 194608,
+    "din_cele_vazute": 194608,
+    "octeti": 565268873,
+    "sha256": "91cd4bed695afc51076fe734a66d55b0374151467a2df65e7a9dd28d16820cde",
+    "simboluri": 168060638,
+    "texte_cu_goluri": 0,
+    "goluri": 0,
+    "schelet": 0
+   },
+   "validare": {
+    "texte": 2702,
+    "octeti": 7188671,
+    "sha256": "7527af2b2553d31d4f824b6f5cb38a8958b948b412c4b8fd11d4ae8b44d90724"
+   }
+  },
+  "B_octeti": {
+   "ce": "bucata wikipedia_ro cu aceleasi articole ca W2, textul desfacut din nou (w2_plin, PENTRU-KRONOS-PLIN.md)",
+   "surse_w2": [
+    {
+     "fisier": "train-00000-of-00002.parquet",
+     "octeti": 272311539,
+     "sha256": "3caae45c692dfa9b205225d2700ab756922700e522c9824aefeb43a075ce653a"
+    },
+    {
+     "fisier": "train-00001-of-00002.parquet",
+     "octeti": 194625841,
+     "sha256": "c8ee8de1caeac0abd6895db203c740fec4e699f54a3734239a4ec23bceaad565"
+    }
+   ],
+   "articole": {
+    "fisier": "articole_plin.jsonl (desface --plin)",
+    "sha256": "3060e4473f9a201aeb88fa9e2fad735e19cd5a0246c597002a06d67b7aa83aa0",
+    "randuri": 551002
+   },
+   "buget": "octeti",
+   "impartire": "veche",
+   "lipsa": "veche (textul W2 pastrat)",
+   "invatat": {
+    "octeti": 522949142,
+    "texte": 200326,
+    "sha256": "d37b44eee83d7c5ec7bd17cfa845967a7a6f87b30e12e486aa67641b6b09ce35",
+    "simboluri": 157033886,
+    "octeti_doriti": 522949285
+   },
+   "w2": {
+    "randuri": 442389,
+    "antrenare_vazute": 200326,
+    "antrenare_nevazute": 77031,
+    "validare": 2748,
+    "afara": 162284
+   },
+   "lipsa_din_arhiva": 983,
+   "lipsa_pastrate_cu_textul_w2": 983,
+   "antrenare_text_la_fel_cu_w2": 27348,
+   "antrenare_text_schimbat": 103797,
+   "noi_prea_scurte": 4052,
+   "noi_stricate": 3040,
+   "noi_duplicate": 1,
+   "afara_in_w2_dar_ar_trece_acum": 17547,
+   "antrenare": {
+    "texte": 131145,
+    "din_cele_vazute": 131145,
+    "octeti": 522942029,
+    "sha256": "c8ee7cfcdbbb518c563aa39ae5e647b8aba8a2522b700a5b46a5f63436eca804",
+    "simboluri": 159788164,
+    "texte_cu_goluri": 29847,
+    "goluri": 209067,
+    "schelet": 43
+   },
+   "validare": {
+    "texte": 2694,
+    "octeti": 8083856,
+    "sha256": "066bf0cafa08af7d959dbb4ae47fa1be77eb5ae21c866cc9b204925f16f056a1"
+   }
+  },
+  "A_prim_octeti": {
+   "ce": "bucata wikipedia_ro cu aceleasi articole ca W2, textul desfacut din nou (w2_plin, PENTRU-KRONOS-PLIN.md)",
+   "surse_w2": [
+    {
+     "fisier": "train-00000-of-00002.parquet",
+     "octeti": 272311539,
+     "sha256": "3caae45c692dfa9b205225d2700ab756922700e522c9824aefeb43a075ce653a"
+    },
+    {
+     "fisier": "train-00001-of-00002.parquet",
+     "octeti": 194625841,
+     "sha256": "c8ee8de1caeac0abd6895db203c740fec4e699f54a3734239a4ec23bceaad565"
+    }
+   ],
+   "articole": {
+    "fisier": "articole_azi.jsonl (desface)",
+    "sha256": "2815edc20b614423771c089365284712308022f454d4631d548f47dc73ab9faf",
+    "randuri": 551002
+   },
+   "buget": "octeti",
+   "impartire": "veche",
+   "lipsa": "veche (textul W2 pastrat)",
+   "invatat": {
+    "octeti": 522949142,
+    "texte": 200326,
+    "sha256": "d37b44eee83d7c5ec7bd17cfa845967a7a6f87b30e12e486aa67641b6b09ce35",
+    "simboluri": 157033886,
+    "octeti_doriti": 522949285
+   },
+   "w2": {
+    "randuri": 442389,
+    "antrenare_vazute": 200326,
+    "antrenare_nevazute": 77031,
+    "validare": 2748,
+    "afara": 162284
+   },
+   "lipsa_din_arhiva": 983,
+   "lipsa_pastrate_cu_textul_w2": 983,
+   "antrenare_text_la_fel_cu_w2": 43455,
+   "antrenare_text_schimbat": 103074,
+   "noi_prea_scurte": 5845,
+   "noi_stricate": 49,
+   "noi_duplicate": 2,
+   "afara_in_w2_dar_ar_trece_acum": 13495,
+   "antrenare": {
+    "texte": 146529,
+    "din_cele_vazute": 146529,
+    "octeti": 522948768,
+    "sha256": "b1e15270e61af9280e171017cb480c3abc33c7115eddbacca287ece06b7bd9d9",
+    "simboluri": 155396182,
+    "texte_cu_goluri": 0,
+    "goluri": 0,
+    "schelet": 0
+   },
+   "validare": {
+    "texte": 2702,
+    "octeti": 7188671,
+    "sha256": "7527af2b2553d31d4f824b6f5cb38a8958b948b412c4b8fd11d4ae8b44d90724"
+   }
+  }
+ }
+}

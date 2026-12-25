@@ -935,3 +935,34 @@ Ce știu dinainte (din depozitul public al lui Kronos, `plan/coada.md` S237): `o
 - Textele învățate: **200.326** ✗ (180.000–200.000: cu 326 peste); feliile **1.815** ✓ (1.700–1.950).
 - Numărătorile curățării la fel ca azi-noapte ✓.
 - Testele noi: **0 picate** la prima rulare ✓ (0–2); toată suita: 204 verzi + 4 la cerere.
+
+## Nota centrului 25 dec 09:47 — bucata W2 a unui pachet nou, reparată (`w2_plin`), scrisă 25 dec 10:09, înainte de rulare
+Drumul R1: aceleași articole W2 (după id, în ordinea W2), cu textul din arhiva `rowiki-20261201` desfăcut `--plin`;
+împărțirea antrenare / validare **ca în W2** (`--impartire veche`); bugetul = aceleași texte pe care le-a văzut Kronos (N).
+Ce cred că iese (MĂSURAT apoi pe arhiva întreagă + cele două parquet publice):
+- Cu articolele **neschimbate** (textul W2 dat înapoi ca „reparat”), `w2_plin` scrie la octet bucata văzută, SHA-256
+  `d37b44ee…` (test pe proba mică + rularea mare).
+- Din cele 200.326 de id-uri văzute, lipsesc ca articol în arhiva din 2026 (șterse / făcute redirecționări): **0,5–2 %**.
+- Dintre cele prezente, textul reparat diferă de cel W2: **90–99 %** (revizii noi din 2023 + altă desfacere).
+- Octeții bucății reparate față de N = 522.949.142: **+15–30 %** (articole mai lungi în 2026 + `--plin` ~+10 %).
+- Cu bugetul în octeți (`--buget octeti`, D = 522.949.285, ca amestecul de azi): **150.000–180.000** de texte (din 200.326).
+- Texte cu cel puțin un `[…]` în bucata reparată: **50–65 %**.
+- Texte care la reparare cad la curățare (prea scurte / stricate / dubluri): **0,5–3 %**.
+- Cele 158.105 texte W2 aruncate ca prea scurte, care ar trece acum de 300 de litere: **10.000–30.000** (nu intră cu `veche`).
+- Testele noi: **0–2 picate** la prima rulare.
+- (adăugat 10:13, tot înainte de rulare) Brațul de control A′ = aceleași id-uri, arhiva 2026, desfacerea **de azi** (fără
+  `--plin`): textul identic cu W2 la **15–40 %** din cele văzute; la `--plin` (B) identic la **1–10 %**; octeții B față de
+  A′: **+8–12 %**.
+### Rezultatele, scrise după rulări, 25 dec 10:50 (`w2_plin_20261201.json`)
+- Neschimbat → la octet bucata văzută: în teste ✓ (ambele împărțiri, ambele bugete); pe datele mari programul a găsit singur
+  suma `d37b44ee…` a părții văzute ✓.
+- Lipsă din arhiva 2026: **983 = 0,49 %** ✗ (0,5–2 %, puțin sub).
+- Text reparat diferit de W2: **78,9 %** ✗ (90–99 %: 21,1 % din articole ies la octet ca în W2 și cu `--plin` — cele fără
+  tabele și șabloane de valori, neschimbate din 2023).
+- Octeți B față de N: **+16,23 %** ✓ (15–30 %).
+- Bugetul în octeți: **131.145** de texte ✗ (150.000–180.000: primele articole din W2 au crescut cel mai mult).
+- Texte cu `[…]`: **18,0 %** ✗ (50–65 %: cifra mea venea de la articolele noi, cioturi cu valori din Wikidata; W2 are mai multe
+  articole scrise de mână).
+- Cad la curățare: **2,93 %** ✓ (0,5–3 %). Aruncate în W2 care ar trece acum: **17.547** ✓ (10.000–30.000).
+- A′: identic cu W2 **29,5 %** ✓ (15–40 %); B identic **21,1 %** ✗ (1–10 %); octeți B / A′ **+7,53 %** ✗ (8–12 %, puțin sub).
+- Teste: **2 picate** la prima rulare (numărătoarea „la fel” lua și validarea) ✓ (0–2), apoi 5 / 5; toată suita: 209 verzi + 4 la cerere.

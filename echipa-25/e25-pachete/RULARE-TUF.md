@@ -218,3 +218,22 @@ Dacă N nu cade exact pe sfârșitul unui text (sau `inceputul(…, D)` nu dă N
 |---|---|
 | `w2_wikipedia_invatat.txt`, `felia-*.jsonl`, `felii.tsv` (au text sau id-uri) | **TUF** |
 | `w2-proba-40-invatat/manifest.json` (doar numere și sume) | **hub** |
+
+## I. Bucata W2 reparată pentru pachetele noi (25 dec 2026, nota centrului 09:47; `PENTRU-KRONOS-PLIN.md` §2)
+Doar dacă o cere centrul / Kronos (bucata se face la Kronos, din aceleași fișiere publice). ~5 min + ~10 min pe braț, ~4 GB RAM.
+```sh
+cd $P && git -C $H pull --ff-only && cargo build --release --offline --bin desface --bin w2_plin
+cargo test --release --offline --test w2_plin                  # trebuie: 5 verzi
+$R $P/target/release/desface --plin $A > $D/articole_plin_v2.jsonl     # B (dacă există deja de la G1, se refolosește)
+$R $P/target/release/desface $A > $D/articole_azi.jsonl                # A′ (brațul de control: desfacerea de azi)
+for b in plin_v2:B azi:A2; do
+  $R $P/target/release/w2_plin --parquet $D/train-00000-of-00002.parquet --parquet $D/train-00001-of-00002.parquet \
+     --articole $D/articole_${b%%:*}.jsonl --octeti-invatati 522949142 --octeti-doriti 522949285 --tokenizer $K \
+     --iesire $D/w2_plin_${b##*:}
+done
+grep -A3 '"invatat"' $D/w2_plin_B/manifest.json   # sha256 trebuie d37b44ee… (partea văzută a W2, verificată de program)
+```
+| ieșire | unde |
+|---|---|
+| `antrenare.txt`, `validare.txt`, `lipsa.tsv`, `articole_*.jsonl` (text / id-uri) | **TUF** |
+| `w2_plin_*/manifest.json` (doar numere și sume) | **hub** |

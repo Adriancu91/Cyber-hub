@@ -115,3 +115,7 @@ let pachet = pachet_kronos::reteta::pachet_os(&intrare /* rezultat.json, harta, 
   pe un text (altfel refuz), `--octeti-doriti` verificat cu `amestec::inceputul`, `--scrie-invatat` (bucata însăși);
   `Taietura` în `pachet_kronos::proba_felii`, `tests/proba_w2.rs` (8): `RAMASE.md` §8, `RULARE-TUF.md` §H, numerele în
   `invatat_w2_20231101.json` (200.326 de texte, SHA-256 `d37b44ee…`).
+- Nota 09:47 (Adrian: pachetele noi cu textul reparat): **`w2_plin`** — bucata `wikipedia_ro` a unui pachet nou cu
+  **aceleași articole ca W2** (după id, în ordinea W2, împărțirea antrenare / validare ca în W2), textul desfăcut din nou
+  (`desface --plin`, sau fără, pentru brațul de control); `--buget texte|octeti`, `--lipsa veche|scoate`, `--tokenizer`;
+  `tests/w2_plin.rs` (5): **`PENTRU-KRONOS-PLIN.md`** §2, `RULARE-TUF.md` §I, numerele în `w2_plin_20261201.json`.
