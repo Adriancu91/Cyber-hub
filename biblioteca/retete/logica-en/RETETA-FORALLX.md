@@ -1,6 +1,6 @@
 # Rețeta `logica-en` L1: manualul de logică *forall x* (P.D. Magnus, v1.40), din sursa LaTeX
 
-Scrisă de sesiunea `biblioteca`, 25 dec 2026, 02:35. Fișa: `rafturi/rationament-fapte.md` §2–§2b. În hub nu e niciun
+Scrisă de sesiunea `biblioteca`, 25 dec 2026, 02:00. Fișa: `rafturi/rationament-fapte.md` §2–§2b. În hub nu e niciun
 text din carte: doar adrese, sume și numărători. **Aprobarea e a lui Adrian** (sursă nouă de adus, punctul 7; e mică:
 0,35 MB, scrisă de un om înainte de 2023, cu licență citită — intră în aprobarea dinainte propusă de centru la 00:15, dacă
 Adrian o dă). **Declararea raftului „gata” e a centrului** (punctul 8).

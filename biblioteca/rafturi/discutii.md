@@ -153,7 +153,7 @@ program (SCOT 2, GREȘIT 1). Socotit: **~25 / 30 după program** (SOCOTIT, ca la
 aprobarea e a lui Adrian); (2) programul de curățare în Rust (regulile R1–R9, F1–F15, cu `NUME`), cu martorul Python
 alături; (3) cititorii, întreg (cum scrie la §4); (4) **proba a patra**, pe 10 pagini noi (sămânța 20261228), după cititori.
 
-## 3e. Programul de curățare în Rust: `unelte/curata_refdesk/` (25 dec, 01:36–01:55)
+## 3e. Programul de curățare în Rust: `unelte/curata_refdesk/` (25 dec, 01:36–01:50)
 **Ce e:** pasul (2) de la §3d. Rust, biblioteca `no_std + alloc`, fără dependențe; programul cu `std` doar citește și scrie
 fișiere. Face **exact** ce face martorul `curata_proba3.py` + `curata_proba4.py`: regulile R1–R9, F1–F15, R10 și `NUME`
 (numele din semnăturile paginii înlocuite cu `<NUME>` în tot firul; F14 pentru semnăturile de mână). Ca să nu rescriu

@@ -43,7 +43,7 @@ F1–F15, `NUME`) vine într-un program Rust separat, apoi cititorii, apoi proba
 Nu curăță și nu pune nimic pe raft. Paginile brute au semnături, nume de utilizator și adrese IP: rămân doar pe TUF,
 până trec prin programul de curățare și prin cititori (Î2, Î10, Î15).
 
-## Pasul 2, după aducere: curățarea pe TUF (programul `unelte/curata_refdesk/`, 25 dec, 01:55)
+## Pasul 2, după aducere: curățarea pe TUF (programul `unelte/curata_refdesk/`, 25 dec, 01:50)
 Fără nicio descărcare: programul nostru peste `refdesk-2022.jsonl` adus la pasul 1. Rândurile trebuie să aibă câmpurile
 **`titlu`** (ex. `Wikipedia:Reference desk/Archives/Science/2006 August 12`) și **`text`** = conținutul lui `<text>`
 **exact cum e în XML** (cu `&lt;`, `&amp;` … neschimbate: programul le desface de două ori, ca martorul).

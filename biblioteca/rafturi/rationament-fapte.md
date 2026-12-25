@@ -10,7 +10,7 @@ sume și numărători. Ce am adus la probă a stat doar în afara hub-ului.
   nicio descărcare: e un program al nostru rulat peste arhiva care e deja pe TUF.
 - **Logica (raționamentul):** manualul liber *forall x* (P.D. Magnus, CC BY 4.0, ~44.500 de cuvinte) e greu de curățat:
   era plin de simboluri desenate cu comenzi proprii (prima trecere: 11 din 30 curate). Cu tabelul simbolurilor și
-  demonstrațiile desenate scoase: **29 din 30** (proba a treia, 25 dec 02:25); rețeta e gata, aștept aprobarea. Celălalt manual, *forall x: Calgary*, are pe
+  demonstrațiile desenate scoase: **29 din 30** (proba a treia, 25 dec 01:59); rețeta e gata, aștept aprobarea. Celălalt manual, *forall x: Calgary*, are pe
   site o oprire pentru roboții de antrenare AI → întreb centrul (**Î34**).
 - **Engleza simplă:** *Simple English Wikipedia* (articole scrise anume cu cuvinte puține) — arhiva are 392 MB; doar
   catalogată (aducere nouă = „da”-ul lui Adrian).
@@ -56,7 +56,7 @@ sume și numărători. Ce am adus la probă a stat doar în afara hub-ului.
   `forallx.sty`); demonstrațiile desenate afară, cu paragraful care le anunță (ca R5); trimiterile `\ref` la exemple
   înlocuite cu numărul exemplului. Apoi proba a doua. **Nu intră pe raft până nu trece de 27 / 30.**
 
-### 2b. Proba a doua (25 dec, 02:05–): R8 (macrourile cărții) + demonstrațiile afară + trimiterile rezolvate
+### 2b. Proba a doua (25 dec, 01:52–01:59): R8 (macrourile cărții) + demonstrațiile afară + trimiterile rezolvate
 **Ce s-a schimbat (scris înainte de rulare):** `latex_text` are regula nouă **R8**: macrourile proprii ale cărții, desfăcute
 după tabelul `retete/logica-en/forallx-macrouri.tsv`, scris de mine din `forallx.sty` (31 de rânduri: simbolurile logice →
 LaTeX obișnuit cu același semn, literele „script”, exemplele numerotate `\ex` → „N.” cu numărătoarea pe capitol, `\ref` la
@@ -66,7 +66,7 @@ anexa de soluții (chei scurte de răspuns, fără text) și fișa-rezumat (tabe
 octeții sursei (SOCOTIT), sub jumătate. **Proba:** 30 de paragrafe de cel puțin 25 de cuvinte, la întâmplare (sămânța
 20261227), din ieșirea programului. **Predicția:** cel puțin 25 / 30 curate; dacă iese sub 27, raftul nu e gata și scriu
 ce mai trebuie.
-**Rezultatul probei a doua (citită de mine, 30 de paragrafe, 02:12):** **21 / 30 curate** — predicția (cel puțin 25) **a
+**Rezultatul probei a doua (citită de mine, 30 de paragrafe, 01:56):** **21 / 30 curate** — predicția (cel puțin 25) **a
 căzut**. Cele 9 cu resturi: 7 din cauza mea, în R8 — după `\neg`, `\vee`, `\rightarrow` desfăcute, litera următoare se
 lipea de numele comenzii (`\veeB`, `\negAc`: alt nume, LaTeX stricat) și două formule puse alături dădeau `$…$$…$` (se
 citește ca `$$`); 2 din cauza listelor: textul de după o listă de premise se lipea de ultimul ei rând. Nimic din
@@ -75,9 +75,9 @@ exerciții, formule în LaTeX corect; trimiterile la exemple („sentence 26”)
 **Îndreptările (prin program, o singură dată):** R8 pune un spațiu între o comandă desfăcută și o literă care urmează și
 lipește formulele alăturate într-una; **R9** (nou, opțional): după o listă (`earg`, `ekey`, `itemize` …) textul începe
 paragraf nou. Verificarea pe cele 9: toate curate acum (0 comenzi lipite, 0 `$$` în afara celor 11 formule mari).
-**Predicția pentru proba a treia (scrisă la 02:20, înainte de rulare; sămânța 20261228, fără cele 30 de mai sus):**
+**Predicția pentru proba a treia (scrisă la 01:57, înainte de rulare; sămânța 20261228, fără cele 30 de mai sus):**
 cel puțin 27 / 30 curate. Sub 27 → raftul rămâne „de lucru” și scriu ce lipsește.
-**Rezultatul probei a treia (citită de mine, 30 de paragrafe noi, 02:25):** **29 / 30 curate — predicția (cel puțin 27) a
+**Rezultatul probei a treia (citită de mine, 30 de paragrafe noi, 01:58):** **29 / 30 curate — predicția (cel puțin 27) a
 ținut.** Paragrafele: explicații (adevăr, validitate, cuantificatori, modele), exerciții cu liste de propoziții sau de
 formule, chei de simbolizare („Ax: $x$ is an alligator.”); formulele în LaTeX corect, exemplele cu numărul lor.
 Singurul rest: o definiție scrisă ca formulă mare (`\begin{displaymath}…\end{displaymath}` cu un tabel de cazuri),

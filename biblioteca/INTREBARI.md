@@ -319,3 +319,13 @@ citim strict, ca oprire doar pentru acel robot: o aducem o singură dată, din d
 autorilor (doar Adrian, dacă vrea). **Recomand (a):** e mai strict și se potrivește cu cum am făcut până acum; avem
 oricum celălalt *forall x* (P.D. Magnus, CC BY 4.0, fără nicio oprire pe site). La fel aș face cu orice alt site care
 oprește pe nume roboții de antrenare AI (o regulă pentru toată biblioteca: „R-AI”).
+
+## Î35 (aprobare, punctele 7 și 8) — *forall x* (P.D. Magnus): aducerea pe TUF și raftul „logică (en)” gata
+Rețeta `retete/logica-en/RETETA-FORALLX.md`: 9 fișiere LaTeX din depozitul public al cărții, la un commit fix, **345.272 o.**
+(MĂSURAT), cu sumele SHA-256; licența CC BY 4.0 citită pe pagina cărții și în prefață; scrisă de un om, ultima versiune
+din 2017. Curățarea e programul nostru (`latex_text` cu R8 + R4c + R9 și tabelul macrourilor scris de mine), fără altă
+descărcare. **Proba a treia: 29 / 30 curate** (singurul rest îndreptat prin program și verificat). **Cer:** (1) aducerea
+(e a lui Adrian; intră în aprobarea dinainte pentru descărcările mici, dacă o dă); (2) raftul „logică (en)” socotit
+**gata** după aducere și după ce Laboratorul vede cifrele așteptate (39.799 de cuvinte). **Variante:** (a) da la amândouă;
+(b) da la aducere, „gata” abia după cititori; (c) nu acum. **Recomand (a):** cartea e mică, curată, fără date personale,
+iar proba a ținut pragul de 9 din 10.
