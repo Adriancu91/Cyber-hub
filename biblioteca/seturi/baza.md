@@ -1,0 +1,27 @@
+# Setul „baza” — română + raționament + discuții (propunere; B9, prima trecere, 25 dec 2026)
+
+Pentru modelul de bază: întâi limba română și raționamentul (`PLAN.md`, `HARTA.md` treptele 1–5). Toate celelalte
+seturi pornesc de aici.
+
+## Din ce e făcut
+| parte | raftul / sursa | limba | mărimea (unitatea, cum) | starea |
+|---|---|---|---|---|
+| română de azi | Wikipedia RO nouă (`wiki_nou`, 1 dec 2026) | ro | 103.363 texte, 225.756.112 o., 71.949.169 simboluri (MĂSURAT, manifestul de pe TUF) | pe TUF, citire în curs |
+| | Wikisource RO, cărți vechi (B3) | ro | 9.112 texte, 101,7 MB după regula celor 70 de ani (MĂSURAT, `rafturi/wikisource-ro.md`); programul de pe TUF a luat 12.689 (138.878.556 o., MĂSURAT) înainte de regulă | pe TUF |
+| | Wikicitat, proverbe românești | ro | 1.145 de proverbe pe pagina „Proverbe românești” (MĂSURAT pe TUF) | pe TUF |
+| | Wikimanuale, Wikivoyage, Wikiștiri | ro | 841 + 939 + 1.710 articole; 3.297.152 + 1.568.308 + 2.032.642 simboluri (MĂSURAT pe TUF, doar desfăcute) | pe TUF; Wikiștiri doar pe raftul „știri vechi” (Î5), nu implicit |
+| | „t3-vitale” (cele 989 de articole de bază) | ro | 989 de titluri (MĂSURAT); cuvinte nemăsurate | rețetă (`rafturi/rationament-fapte.md` §1) |
+| raționament | Wikipedia RO, raftul `t5-logica-rationament` | ro | 2.694 de articole (MĂSURAT pe TUF) | pe TUF |
+| | *forall x* (P.D. Magnus) | en | 39.799 de cuvinte (MĂSURAT) | rețetă, Î35 |
+| | cărțile vechi de logică și gândire (Gutenberg) | en | 2.633.478 de cuvinte; 2.480.797 fără cele 3 culegeri de ghicitori (MĂSURAT) | rețetă, Î36 |
+| discuții | discuțiile Wikipediei RO (Oracol, Cafenea) | ro | 6.870 de fire, 5,49 mil. simboluri (MĂSURAT de Laborator, preliminar) | pe TUF; „discuții despre Wikipedia” cel mult 10 % din simboluri (Adrian, 24 dec 20:59) |
+| | discuțiile articolelor Wikipediei RO | ro | nemăsurat | rețetă; aducere 1–6 ianuarie (Î2) |
+| | Reference desk EN (≤ 2022) | en | 36.172 de pagini; ~128.000 de fire, ~55 mil. cuvinte (SOCOTIT din proba de 60 de pagini) | rețetă (aprobarea lui Adrian) |
+| | PEP-urile Python (≤ 2022, CC0 / domeniu public) | en | 603 PEP-uri, ~1,6 mil. cuvinte (SOCOTIT) | catalog / probă 28/30 |
+
+## Ce lipsește
+- **Româna pentru raționament și conversație:** în română n-am găsit manuale de logică, culegeri de probleme rezolvate sau
+  discuții libere în afara Wikipediei (`ACOPERIRE.md`). Partea de raționament e azi **aproape toată în engleză**.
+- **Mărimea în cuvinte a rafturilor Wikipediei** (de măsurat pe TUF).
+- **Dicționarul:** Wikționarul RO nu se poate (`NU-SE-POATE.md`); de căutat dicționare vechi cu autori morți de 70 de ani.
+- Conversația de zi cu zi scrisă de oameni (sfaturi, dialog): aproape 0 în română.
