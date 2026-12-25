@@ -91,7 +91,9 @@ def rows_of(req):
     ` --a --b`` = the first labelled row + the words; `(Z) același cu ` --a` înainte de ` --y`` = the first labelled
     row with the words right before its ending ` --y` (R22-2); rows without a label are numbered 1, 2, ..."""
     ticks = [(m.start(), m.group(1)) for m in re.finditer(r"`([^`]*)`", req)]
-    labels = [(m.start(), m.group(1)) for m in re.finditer(r"\(([A-Za-z])\)", req)]
+    # R24-1 (P6-613's request): a label may carry a dash and letters / digits, `(Z-R3)`, `(O-R3)`; before, only one letter
+    # was a label, so `(Z-R3) același cu ...` was not seen and its row was dropped without a word.
+    labels = [(m.start(), m.group(1)) for m in re.finditer(r"\(([A-Za-z](?:-[A-Za-z0-9]+)?)\)", req)]
     # backticks inside a label's own parentheses like `(m) memoria ... (`DRUMUL-B.md`: ...)` are not rows
     out, owned, n = [], set(), 0
     first_labelled = None
@@ -109,7 +111,11 @@ def rows_of(req):
             out.append((label, row))
             if first_labelled is None and not label.isdigit():
                 first_labelled = row
-        elif row.startswith("--") and label is not None and first_labelled is not None:
+        elif row.startswith("--") and (label is None or first_labelled is None):
+            # R24-1: words after `același cu` / `același +` that no label owns would be a row lost in silence: stop.
+            if re.search(r"acela[șs]i\s*(?:\+|cu)\s*$", req[:pos]):
+                die("cererea: `%s` dupa `același` nu are o eticheta (X) a lui (sau eticheta e deja folosita); scrie randul de mana" % row)
+        elif row.startswith("--"):
             between = req[before[-1][0]:pos]
             if re.search(r"acela[șs]i\s*\+\s*$", between):
                 owned.add(label)

@@ -528,3 +528,33 @@ PREDARE → centru: unealta `proba` reparată (R22-1, R22-2); pe `8da513c` dă l
   Nimic nou de adăugat la ce are centrul de citit în raport (`placa/COADA.md`, 04:37).
 - Fără predicție: singura verificare a fost `git diff --stat`, nu o probă. Nicio constatare nouă; primele 10 și predarea trecerii 22 rămân valabile, neschimbate.
 - Regula nouă a lui Adrian (`REGULI.md` §5b, C-214) citită: mesajul final e „Raportat centrului.”; tot ce am de spus stă aici și în `stare/e25-revizie-os.md`.
+
+## Trecerea 24 — 2026-12-25 08:28–08:41 — OS `main` = `017a301b` (P6-613 `3c7a01ab`: `--fara-zone-moarte` + RP-1); legările neschimbate
+Predicția: `PREDICTIE-24.md` (scrisă înaintea citirii codului). Doar citire, rulări pe procesor, `cargo check`; nimic în QEMU, nimic pe placă. Siguranța sărită.
+- **P6-613 citit întreg** (`ciclu.rs`, `gpu_tur.rs`, `shell/mod.rs`, `gpu_i14.rs`, biblioteca Cyber-GPU `d52979c` `dead_zones.rs`). Cuvântul e primit doar imediat după
+  `--zone-comune [--greutati-o-data]`, niciodată cu `--mareste-16`; ordinea în care îl scoate `board_test` (rata → scara → nefinit → mărește → zone moarte → zone comune)
+  e inversul celei în care îl scrie `board_command_form`: **sigur**. Steagul `TRAIN_513_DEAD_ZONES_OUT` se pune la fiecare rând și se stinge la capăt, ca celelalte: nu se moștenește.
+  `--baza` aduce GELU' lipit, iar `--pas-q8` aduce implicit `--pas-q8-v10` + `--pas-q8-cap` (P6-316 / P6-319) → pe placă rândul Z-R3 trece de refuzurile de la pornire (probabil: restul îl hotărăște `check`).
+- **Rândurile cererii `3c7a01a` (Z, Z-R3) nu ating punctul 88.000, acordul, modelele sau pachetul — sigur.** P6-613 nu adaugă nicio scriere (rândurile noi: doar RAM și raport);
+  fără `--punct-513` nu se scrie punct sau model (trecerea 22). **Cine a scris ce citește proba:** pachetul S230 (pus de `copiaza-pachet`), citit de `--start-pachet` și `--rata-kronos`,
+  ca la M / Z / O; punctul nu e citit deloc; fără `--ferestre-pachet`, paza fazei pe bucăți nu e pe drum.
+- **RP-1:** sumele SHA-256 ale pierderilor și normelor, apoi ale greutăților citite pe bucăți (fără copie în RAM); dacă o copie a greutăților nu se termină, `stopped` e pus și rândul nu apare (corect).
+- **Lanțul de patru + legările pe `017a301b`:** R5-1, R8-1, R8-2, R16-1 se aplică; `aplica-toate.sh --fara-qemu`: **TOATE TREC, 12 legări**, 45 / 116 / 108 = baza, 144 s. R22-3 și R24-2 se aplică peste ele.
+
+| # | Fișier:rând | Ce se poate întâmpla | Gravitate | Cât de sigur | Reparația |
+|---|---|---|---|---|---|
+| R24-1 | `gata/economie/proba.py` (`rows_of`, unealta mea) | Eticheta `(Z-R3)` nu era citită ca etichetă (doar o literă): pe cererea `3c7a01a` unealta scotea lista **doar cu (Z)** și spunea „GATA” — proba R-3 s-ar fi pierdut (Z fără martor). | lent (un loc de probă pierdut) | sigur (testul 21: pică azi, trece reparat) | reparat: `(X-Y)` e etichetă; cuvintele de după „același cu / +” fără etichetă opresc unealta (testul 22). **22 / 22 trec.** |
+| R24-2 | `kernel/src/drivers/gpu_i14.rs` r. ~19798 și ~20642 | Cu `--doua-locuri` (în `--baza`) `check` rulează și pe lista pasului 2, pregătită după ce pasul 1 a fost trimis. Un refuz acolo scrie tot „NU A RULAT, nimic trimis”. Nicio pierdere de date. | mărunt | sigur (drumul `prepare(k + 1)` urmărit de două ori) | `reparatii-5/R24-2/reparatie.diff` (15 rânduri): la lista pasului 2 textul spune „OPRIT … pasul 1 a rulat”; la pasul 1 textul e cel de azi. `cargo check` 0 erori, avertismente = baza. |
+
+Rămâne „probabil”, nedovedit nici aici, nici în QEMU (sesiunea OS o spune singură): dacă toate QMD-urile pasului cad în zonele adunate pentru `check` (copiile prin RAM, `acc = g`); altfel refuz curat la pasul 1.
+
+**Lista pentru cererea `3c7a01a` (Z, Z-R3), scoasă de `proba` reparată:** `ceas 30` · `antrenare punct-513` · Z · Z-R3 · `antrenare punct-513`, LF, **373 de octeți,
+sha256 `065d006863d9937832b3005f6e253928ceab1ddff209fd9bae4c55af82c8908a`**; ambele PRIMIT de `ciclu.rs` din `3c7a01ab` (`gata/economie/PROBA-3c7a01a.txt`).
+
+### Primele 10, acum (neschimbate la vârf)
+1. **EC1-3** · 2. **R16-1** · 3. **R6-1** · 4. **R8-1** · 5. **EC1-1** · 6. **DS-1** · 7. **R5-3** · 8. **R5-1** · 9. **R8-2** · 10. **R22-3**.
+(R24-2, R17-1, R18-1, R19-1 la coadă; R24-1 închis în unealtă.)
+
+PREDARE → cyber-universe: pe `017a301b`, în ordine: `R5-1/reparatie.diff`, `R8-1/reparatie.diff`, `R8-1/reparatie-R8-2.diff`, `R16-1/reparatie.diff` (sub
+`echipa-25/e25-revizie-os/reparatii-5/`), apoi `e25-integrator/legari/aplica-toate.sh` (probat aici, TOATE TREC); opționale: `R22-3/reparatie.diff`, `R24-2/reparatie.diff`.
+PREDARE → centru: unealta `proba` reparată (R24-1); pe `3c7a01a` dă lista de mai sus, cu ambele rânduri. Z și Z-R3 nu ating punctul 88.000 (sigur).

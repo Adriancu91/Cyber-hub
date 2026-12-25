@@ -1,0 +1,22 @@
+proba: cererile din hub (903b62f2f)
+  3c7a01a (din stare/cyber-universe.md la 6bb061e82): C-210 R-3: `dlogits` + `dwide` scoase din arenă
+    cererea spune despre pachet: (fără `--ferestre-pachet`, fără `--punct-513`; pachetul S230 doar citit)
+proba: regulile listei din versiunea de pe stick 3c7a01ab1 (ciclu.rs, auto.rs, verifica-rand.py de acolo)
+  3c7a01a:Z    PRIMIT de ciclu.rs
+  3c7a01a:Z-R3 PRIMIT de ciclu.rs
+
+----- teste.txt (inceput; sfarsit de rand LF) -----
+ceas 30
+antrenare punct-513
+test-placa --baza --pas-q8-adunare-2 --viteza-513 --lot-513 6 --pasi-513 200 --rata-kronos --start-pachet --adunare-loturi-4 --zone-comune --rata-pe-pas
+test-placa --baza --pas-q8-adunare-2 --viteza-513 --lot-513 6 --pasi-513 200 --rata-kronos --start-pachet --adunare-loturi-4 --zone-comune --fara-zone-moarte --rata-pe-pas
+antrenare punct-513
+----- teste.txt (sfarsit): 373 octeti, sha256 065d006863d9937832b3005f6e253928ceab1ddff209fd9bae4c55af82c8908a -----
+
+De verificat cu mana, in acelasi pas cu scrierea pe stick:
+  [ ] versiunea de pe stick (D:\VERSIUNE) = 3c7a01a
+  [ ] laboratorul LIBER (laborator-ocupat.txt) si niciun job Kronos `in_lucru` (plan/coada.md al lui Kronos)
+  [ ] randul din registru (DECIZII.md / placa/COADA.md) scris, cu aprobarea care il acopera
+  [ ] teste.txt recitit de pe stick: aceiasi 373 octeti si acelasi sha256
+
+GATA: lista e buna dupa regulile de mai sus.

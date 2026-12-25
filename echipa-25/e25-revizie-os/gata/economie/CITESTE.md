@@ -59,4 +59,5 @@ nu știe dacă o cerere vrea liste separate (ex. M-1 și M-2, „fiecare cu `cea
 ## Trecerea 22 (2026-12-25): două reparații
 - **R22-1:** de la P6-610 (`432463b0`) `verifica-rand.py` citește `kernel/Cargo.toml`; `proba` îl copiază acum (cu `Cargo.lock`). Fără el, pe orice OS de azi totul ieșea „nu a fost judecat”.
 - **R22-2:** cererile de forma „(Z) același cu `X` înainte de `Y`” (cererea `8da513c`) sunt citite: X se pune înaintea capătului Y al rândului de bază.
-- Testele: `python3 -I teste/test_proba.py <OS> be9219b 8da513c4 8da513c4` → **20 / 20 trec** (`teste/IESIRE.txt`). Pe cererea adevărată: `PROBA-8da513c.txt`.
+- Testele: `python3 -I teste/test_proba.py <OS> be9219b 8da513c4 8da513c4 3c7a01ab` → **22 / 22 trec** (`teste/IESIRE.txt`). Pe cererile adevărate: `PROBA-8da513c.txt`, `PROBA-3c7a01a.txt`.
+- R24-1 (25 dec, trecerea 24): o etichetă cu cratimă, `(Z-R3)`, nu era văzută; rândul ei se pierdea fără niciun cuvânt și lista ieșea „GATA” doar cu (Z). Acum `(X-Y)` e etichetă, iar cuvintele de după „același cu / același +” pe care nu le ia nicio etichetă opresc unealta (cod 2), în loc să fie sărite (testele 21, 22).

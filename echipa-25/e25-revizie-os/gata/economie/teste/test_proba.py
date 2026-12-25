@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Tests of proba.py on an invented hub (a temporary git repository); the OS rules come from a real OS clone.
 
-  python3 -I test_proba.py <OS clone> [<OS commit> (default be9219b)]
+  python3 -I test_proba.py <OS clone> [<OS commit> (default be9219b)] [<scara> <rata> <r3>]
 Prints one line per case and `TOATE TREC` / `PICA: n`. Writes only in a temporary folder, removed at the end.
 """
 import os
@@ -18,6 +18,8 @@ PE = sys.argv[2] if len(sys.argv) > 2 else "be9219b"
 PE_SCARA = sys.argv[3] if len(sys.argv) > 3 else None
 # R22-2: an OS commit that knows `--rata-pe-pas` (8da513c4, P6-612); without it case 20 is skipped.
 PE_RATA = sys.argv[4] if len(sys.argv) > 4 else None
+# R24-1: an OS commit that knows `--fara-zone-moarte` (3c7a01ab, P6-613); without it cases 21, 22 are skipped.
+PE_R3 = sys.argv[5] if len(sys.argv) > 5 else None
 RATA = "test-placa --baza --pas-q8-adunare-2 --viteza-513 --lot-513 6 --pasi-513 200 --rata-kronos --start-pachet --adunare-loturi-4"
 
 ROW = "test-placa --baza --pas-q8-adunare-2 --viteza-513 --lot-513 6 --pasi-513 20 --rata-kronos --start-pachet --adunare-loturi-4 --ferestre-pachet --zone-comune"
@@ -32,12 +34,14 @@ CERERE DE PROBĂ: eeeeeee — **nefinit gresit**, `ceas 30`, rândul: `%s --nefi
 CERERE DE PROBĂ: fffffff — **punct fara nefinit**: `%s`.
 CERERE DE PROBĂ: 4444444 — **scara**, `ceas 30`, rândul: `%s --nefinit-unde --scara-513 8192`.
 CERERE DE PROBĂ: 5555555 — **rata pe pas**, fiecare cu `ceas 30` înainte: (M) `%s --rata-pe-pas`; (Z) același cu ` --zone-comune` înainte de ` --rata-pe-pas`; (O) același cu ` --zone-comune --greutati-o-data` înainte de ` --rata-pe-pas` (toate trei: PRIMIT). **Așteptat:** `rata pe pas …`.
+CERERE DE PROBĂ: 6666666 — **R-3** Două rânduri, fiecare cu `ceas 30` înainte: (Z) `%s --zone-comune --rata-pe-pas`; (Z-R3) același cu ` --fara-zone-moarte` înainte de ` --rata-pe-pas` (amândouă PRIMIT; opțional O / O-R3 cu ` --greutati-o-data` după `--zone-comune`). **Așteptat:** `R-3 …`.
+CERERE DE PROBĂ: 7777777 — **eticheta necunoscuta**, `ceas 30`: (Z) `%s --zone-comune --rata-pe-pas`; (Z R3) același cu ` --fara-zone-moarte` înainte de ` --rata-pe-pas`.
 CERERE DE PROBĂ: 1111111 — **fara rand**. Rând pentru `teste.txt`: niciunul.
 CERERE DE PROBĂ: 2222222 — **cinci** (a) `%s` (b) `%s` (c) `%s` (d) `%s` (e) `%s`
 GATA DE TEST: os-1 — nimic
 ## Urmează
 - `test-placa --nu-e-rand`
-""" % (ROW, ROW, ROW, LONG, LONG.replace("170000", "91000"), LONG, LONG, RATA, ROW, ROW, ROW, ROW, ROW)
+""" % (ROW, ROW, ROW, LONG, LONG.replace("170000", "91000"), LONG, LONG, RATA, RATA, RATA, ROW, ROW, ROW, ROW, ROW)
 STATE_2 = "# stare noua: cererea aaaaaaa a iesit din fisier\nCERERE DE PROBĂ: 3333333 — **alta** `test-placa --ram-vram --stare-ram` cu `ceas 10`.\n"
 
 REPORT_PHASE = """== test pe placa
@@ -142,6 +146,13 @@ def main():
                  exact="ceas 30\n" + P + RATA + " --rata-pe-pas\n" + RATA + " --zone-comune --rata-pe-pas\n" + RATA + " --zone-comune --greutati-o-data --rata-pe-pas\n" + P)
         else:
             print("SARIT 20 (--rata-pe-pas: da al patrulea argument, un commit OS cu P6-612)")
+        if PE_R3:
+            case("21 eticheta cu cratima `(Z-R3) același cu ...` = randul (Z) cu cuvantul inaintea ultimului (R24-1)", 0, ["6666666"], pe=PE_R3,
+                 exact="ceas 30\n" + P + RATA + " --zone-comune --rata-pe-pas\n" + RATA + " --zone-comune --fara-zone-moarte --rata-pe-pas\n" + P)
+            case("22 `același ...` fara eticheta recunoscuta -> eroare, nu un rand pierdut in tacere (R24-1)", 2, ["7777777"], pe=PE_R3,
+                 has=["acela"])
+        else:
+            print("SARIT 21, 22 (--fara-zone-moarte: da al cincilea argument, un commit OS cu P6-613)")
         case("18 randurile din `## Urmează` nu sunt luate", 0, ["3333333"], exact="ceas 10\n" + P + "test-placa --ram-vram --stare-ram\n" + P)
     finally:
         shutil.rmtree(tmp, ignore_errors=True)
