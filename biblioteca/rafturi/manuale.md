@@ -135,7 +135,7 @@ modulelor vechi care **nu** au fost în proba întâi (6 module), citite de mine
 **Unealta:** cititorul LaTeX → text e scris (`biblioteca/unelte/latex_text/`, §4). Pe M1 și M2 n-a fost încă încercat
 (au alte obiceiuri LaTeX: Crowell scrie cu macro-uri proprii); după aducere, o rulare și o probă de 30 pe fiecare.
 
-## 7. Manualele FAA (catalog 10.2) — licența citită, măsurare, trei probe (25 dec, 06:35–07:40)
+## 7. Manualele FAA (catalog 10.2) — licența citită, măsurare, trei probe (25 dec, 06:35–06:42)
 **Pe scurt, pentru Adrian:** manualele de zbor și de întreținere ale autorității americane de aviație (FAA) sunt bune
 la citit (proba a treia: 27 din 30 curate), scrise de oameni, multe dinainte de 2023, și ar umple puțin golul
 „mecanică, tehnică”. **Dar licența nu e limpede pentru noi:** în SUA lucrările guvernului american n-au drept de autor,

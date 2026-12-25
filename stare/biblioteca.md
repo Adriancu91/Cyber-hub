@@ -1,30 +1,28 @@
 # Stare: Biblioteca lui Kronos (`biblioteca`)
-**Actualizat:** 2026-12-25 05:53 (ora României) · **de:** sesiunea biblioteca (tura a paisprezecea)
+**Actualizat:** 2026-12-25 06:47 (ora României) · **de:** sesiunea biblioteca (tura a cincisprezecea)
 
 ## Acum
-- **Dialogurile în engleză scrise la comandă (B5, gata):** **MultiWOZ 2.0** — licența MIT citită, 10.438 de dialoguri
-  măsurate; regulile MW0–MW6 (afară validarea și testul autorilor, cele copiate din șablonul sarcinii, cele rupte la
-  capăt, rândurile de tabel lipite, dublurile) → **7.473 de dialoguri, 1.362.213 cuvinte**. Probele citite: 23 → 29 → 29
-  din 30. Unealtă nouă `unelte/dialog_woz` (Rust), la octet cu martorul pe tot setul. Rețeta: `retete/dialog-en/RETETA-WOZ.md`
-  (o arhivă de 14 MB). Fișa: `rafturi/discutii.md` §7.
-- **Taskmaster:** TM-1 scris (7.708, CC BY 4.0) e bun la citit (27/30), dar **23 % din dialoguri au telefoane, adrese,
-  e-mailuri sau carduri** care pot fi adevărate → Î40. TM-1 vorbit și TM-2: transcriere de program („I need a tuna”
-  pentru *tune-up*), 15/30 curate → `NU-SE-POATE.md`. TM-3 (~5 mil. cuvinte): jumătate pe replici date gata → Î41. §8.
+- **Manualele FAA (catalog 10.2, B6 a doua trecere):** manuale americane de zbor, greutate și centraj, elicoptere, risc.
+  22 de fișiere măsurate (1,6 GB PDF; 16 dinainte de 2023, 1,03 GB); proba citită: 15 → 19 → **27/30** cu regulile
+  FA0–FA11 (martorul `retete/faa-en/`); ~0,7–1,6 mil. cuvinte (SOCOTIT). **Licența nu e limpede pentru noi:** legea SUA
+  le lasă libere doar în SUA (raportul de lângă lege, citit pe govinfo); două cărți făcute cu firme private → **Î42**.
+  Cărțile de mecanic de aviație sunt doar în ediția 2023. Fișa: `rafturi/manuale.md` §7.
+- **Gutenberg în engleză (11.2):** în catalogul lor, 62.013 cărți; **36.096 trec regula celor 70 de ani** și tăietura
+  2022 (MĂSURAT). `retete/gutenberg-en/NUMARATOARE-EN.md`.
 
 ## Ce oferă proiectul celorlalți
-- **PREDARE → centru (aprobare, a lui Adrian; Î39):** `retete/dialog-en/RETETA-WOZ.md` — 1 fișier, 13.990.982 o., SHA-256 și
-  ieșirea așteptată la octet (`dialoguri.jsonl` 10.117.704 o.), ~2 s pe TUF.
-- **PREDARE → examene:** MultiWOZ — listele de validare și de test ale autorilor (2.000 de dialoguri) nu intră niciodată
-  în bibliotecă (MW0); dacă vreți să-l folosiți ca examen, partea aceea e curată de antrenare.
+- **PREDARE → centru (aprobare, a lui Adrian; Î39):** `retete/dialog-en/RETETA-WOZ.md` (MultiWOZ, 14 MB).
 - **PREDARE → centru (aprobare, încă):** Î35–Î38 (*forall x*, cărțile vechi de logică, Boole, Rouse Ball), `programare-en`,
   `RETETA-REFDESK`; fără descărcare: B2 cu potrivirea nouă, măsurarea în cuvinte a rafturilor Wikipediei (B9).
+- **PREDARE → examene:** MultiWOZ — listele de validare și test ale autorilor nu intră în bibliotecă (MW0).
 
 ## Urmează
-- După Î40 / Î41: rețeta Taskmaster (TM-1 scris, TM-3 ales) cu proba de 30 pe ce rămâne. După Î38 b: G13n în G1.
-  Reference desk (proba a patra) după aducere; B9 a doua trecere cu cuvintele de pe TUF.
+- După Î42: FAA → `NU-SE-POATE.md` sau un cititor PDF al nostru (Rust) și rețeta. După Î40 / Î41: rețeta Taskmaster.
+  După Î38 b: G13n în G1. Reference desk după aducere; B9 a doua trecere cu cuvintele de pe TUF.
+- Fără întrebare: Gutenberg EN pe rafturi (după subiectele din catalog) pentru treptele 6, 7, 11.
 
 ## Blocaje
 - Aștept centrul (aprobare): **Î39** (MultiWOZ), **Î35–Î38**, rețetele `programare-en`, `RETETA-REFDESK`.
-- Aștept centrul (părere): **Î40** (Taskmaster-1: date despre oameni, recomand regula strictă), **Î41** (TM-3: șabloane,
-  recomand (1)), **Î39 a–b**, **Î38 b**, **Î37 a–c**, **Î38 a**, **Î33**, **Î34**. Aștept: **Î25** (a lui Adrian, până la
-  1 ianuarie). Pe larg: `INTREBARI.md`.
+- Aștept centrul (părere): **Î42** (FAA: licența în afara SUA, recomand să hotărască Adrian, ca la Î7), **Î40**, **Î41**,
+  **Î39 a–b**, **Î38 b**, **Î37 a–c**, **Î38 a**, **Î33**, **Î34**. Aștept: **Î25** (a lui Adrian, până la 1 ianuarie).
+  Pe larg: `INTREBARI.md`.

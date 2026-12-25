@@ -1,4 +1,4 @@
-# Project Gutenberg în engleză: câte cărți trec regula celor 70 de ani (catalog 11.2; 25 dec 2026, 06:45–06:55)
+# Project Gutenberg în engleză: câte cărți trec regula celor 70 de ani (catalog 11.2; 25 dec 2026, 06:43–06:45)
 
 Scris de sesiunea `biblioteca`. Doar numărători din catalog; nicio carte adusă. **Pentru Adrian, pe scurt:** din cele
 62.013 cărți în engleză ale bibliotecii Gutenberg, **36.096** au toți autorii (și traducătorii, editorii, prefațatorii)
