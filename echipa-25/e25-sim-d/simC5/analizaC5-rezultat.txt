@@ -1,0 +1,38 @@
+SIM-C5 „combinațiile” — SIMULARE pe procesor, model mic 4 × 256 (bucla doar dacă B4 a trecut)
+
+Proba 1 — la bit (200 de pași, sămânța 1): pierderea fiecărui pas și amprenta greutăților
+  S4, tot textul: R = 0 la bit: DA (pași diferiți: 0 din 200; amprente 15bc8ce926bc / 15bc8ce926bc) — martorul (refacerea mea e corectă)
+  S4, tot textul: MR = M la bit: DA (pași diferiți: 0 din 200; amprente ccd56337f5fd / ccd56337f5fd) — pragul (refacerea nu se mănâncă cu 16 biții)
+  S4, tot textul: M = 0 la bit: NU (pași diferiți: 193 din 200; amprente ccd56337f5fd / 15bc8ce926bc) — doar ca să se vadă că 16 biții schimbă numerele
+  S4, tot textul: la scrierea pe f16 (M; MR): infinite m 0; 0 · acc 0; 0 · cel mai mare |acc| 0.225; 0.225
+  → proba 1 (S4, tot textul): TRECE
+  bucla L, felia: R = 0 la bit: DA (pași diferiți: 0 din 200; amprente 78d20bfd2879 / 78d20bfd2879) — martorul (refacerea mea e corectă)
+  bucla L, felia: MR = M la bit: DA (pași diferiți: 0 din 200; amprente a49966833830 / a49966833830) — pragul (refacerea nu se mănâncă cu 16 biții)
+  bucla L, felia: M = 0 la bit: NU (pași diferiți: 193 din 200; amprente a49966833830 / 78d20bfd2879) — doar ca să se vadă că 16 biții schimbă numerele
+  bucla L, felia: la scrierea pe f16 (M; MR): infinite m 0; 0 · acc 0; 0 · cel mai mare |acc| 12.4; 12.4
+  → proba 1 (bucla L, felia): TRECE
+
+Proba 2 — memoria (S4, lot mic de 4 × 128; starea după formulă, activările ținute măsurate):
+| braț | starea | activări | împreună | economia față de (0) |
+|---|---|---|---|---|
+| (0) | 84,82 MB | 43,08 MB | 127,90 MB | 0,00 MB |
+| M | 67,85 MB | 43,08 MB | 110,94 MB | 16,96 MB |
+| R | 84,82 MB | 10,51 MB | 95,33 MB | 32,57 MB |
+| MR | 67,85 MB | 10,51 MB | 78,37 MB | 49,53 MB |
+  economia MR / (economia M + economia R) = 1.0000 (prag ≥ 0,95) → SE ADUNĂ
+
+Proba 3 — timpul (S4, 40 runde intercalate, mediana rapoartelor față de (0); sferturile):
+  M: +33,1 % (+23,2 % … +45,6 %); sec/pas mediana 0.527
+  R: +25,2 % (+15,3 % … +40,8 %); sec/pas mediana 0.497
+  MR: +54,7 % (+46,6 % … +69,2 %); sec/pas mediana 0.607
+  (0): sec/pas mediana 0.391
+  MR +54,7 % ≤ M + R + 5 puncte = +63,2 % → SE ADUNĂ
+
+Proba 3 — timpul (bucla L, 40 runde intercalate, mediana rapoartelor față de (0); sferturile):
+  M: +20,7 % (+18,9 % … +22,4 %); sec/pas mediana 0.460
+  R: +24,0 % (+22,9 % … +26,4 %); sec/pas mediana 0.472
+  MR: +44,2 % (+41,7 % … +46,8 %); sec/pas mediana 0.548
+  (0): sec/pas mediana 0.379
+  MR +44,2 % ≤ M + R + 5 puncte = +49,7 % → SE ADUNĂ
+
+Proba 4 — LM față de L (B2): media LM − media L = +0.0120; zgomotul L 0.0254; infinite 0 → TRECE

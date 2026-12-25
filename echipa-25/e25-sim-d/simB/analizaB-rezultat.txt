@@ -11,13 +11,14 @@ Paza: S4-s1 cea mai mare urcare din 100 în 100 = -0,0139 (prag 0,02); abaterea 
 | B2 L „bucla” | felia × 16 | 1500 | 2,9437; 2,9243; 2,9183 | 2,9287 | 0,0254 |
 | B2 (a) S4, același calcul | felia | 2068 | 3,4710; 3,4413; 3,4447 | 3,4523 | 0,0297 |
 | B2 (b) S6 nelegat | felia | 1500 | 2,9380; 2,9498; 2,9404 | 2,9427 | 0,0119 |
+| B4 L272 (lățimea câștigată) | felia | 1345 | 2,8582; 2,8773; 2,8563 | 2,8639 | 0,0209 |
 (B1 S4-s2 / s3: din e25-sim-b/rezultate/simM16/v0-s2/s3.json, după regula de refolosire din PREDICTIE.md, dacă nu sunt rulate aici)
 
 Verdictele (pragurile din PREDICTIE.md):
 B1: J2 − S4 = +0,0334; 2 × zgomotul S4 = 0,0067 → PICĂ
 B2 (a): S4@2068 − L = +0,5236; trebuie > 2 × zgomotul S4@2068 = 0,0593 → TRECE
 B2 (b): S6 − L = +0,0140; trebuie > 2 × zgomotul S6 = 0,0237 → PICĂ
-B4: incomplet (S6: 3 semințe, L272: 0 semințe)
+B4: S6 − L272 = +0,0788; trebuie > 2 × zgomotul S6 = 0,0237 → TRECE
 B3: nota fără buclă 2.1684270280637317, cu bucla (porți 0) 2.1684270280637317; logits identice la bit: True → TRECE; gradientul porților la 0: -0.000924, -0.0108
 
 Pe drum (media semințelor existente):
@@ -25,6 +26,7 @@ Pe drum (media semințelor existente):
   B2-L: 375: 2,7401; 750: 2,6545; 1125: 2,7237; 1500: 2,9287  · cea mai mare urcare din 100 în 100 până la 300: -0,0984 · după: +0,0682
   B2-S4: 375: 2,6910; 750: 2,6514; 1125: 2,7681; 1500: 3,0069; 2068: 3,4523  · cea mai mare urcare din 100 în 100 până la 300: -0,1095 · după: +0,0936
   B2-S6: 375: 2,7338; 750: 2,6568; 1125: 2,7313; 1500: 2,9427  · cea mai mare urcare din 100 în 100 până la 300: -0,0925 · după: +0,0734
+  B4-L272: 375: 2,7339; 750: 2,6562; 1125: 2,7376; 1345: 2,8639  · cea mai mare urcare din 100 în 100 până la 300: -0,0945 · după: +0,0734
 
 Norma gradientului înainte de tăiere, pe bloc unic (media pașilor 500…capăt, media semințelor); cea mai mare |g| văzută:
   B1-S4: blocuri 0,7441 / 0,1359 / 0,1274 / 0,1278 · max |g| 0,2254 · sec/pas 0,4247 · cea mai mare normă (blocurile, fără pasul 1) pe semințe: 1.02 la pasul 1250
@@ -32,9 +34,11 @@ Norma gradientului înainte de tăiere, pe bloc unic (media pașilor 500…capă
   B2-L: blocuri 1,1413 / 0,3319 / 0,3466 / 0,2111 · max |g| 12,3787 · sec/pas 0,5627 · cea mai mare normă (blocurile, fără pasul 1) pe semințe: 121.00 la pasul 50; 10.31 la pasul 50; 3.39 la pasul 50
   B2-S4: blocuri 1,5353 / 0,3982 / 0,3775 / 0,3546 · max |g| 3,8631 · sec/pas 0,4237 · cea mai mare normă (blocurile, fără pasul 1) pe semințe: 2.56 la pasul 1800; 46.33 la pasul 50; 2.50 la pasul 1750
   B2-S6: blocuri 1,1387 / 0,2096 / 0,2136 / 0,2116 / 0,2056 / 0,2007 · max |g| 0,2408 · sec/pas 0,6210 · cea mai mare normă (blocurile, fără pasul 1) pe semințe: 1.91 la pasul 1500; 1.93 la pasul 1500; 1.78 la pasul 1500
+  B4-L272: blocuri 1,0728 / 0,3032 / 0,3136 / 0,1899 · max |g| 0,2436 · sec/pas 0,6116 · cea mai mare normă (blocurile, fără pasul 1) pe semințe: 1.65 la pasul 1300; 1.63 la pasul 1300; 1.71 la pasul 1300
 
 În plus, fără prag (nu schimbă verdictele): cea mai bună notă de pe drum, media semințelor (pasul la care a fost, pe semințe):
   B2-L: 2,6456 (pașii 750, 700, 800)
   B2-S4: 2,6463 (pașii 600, 750, 600)
   B2-S6: 2,6528 (pașii 800, 700, 900)
+  B4-L272: 2,6505 (pașii 800, 700, 700)
   B2-S4 la pasul 1.500 (aceiași pași ca L, calcul mai mic): 3,0069

@@ -1,1 +1,1 @@
-ocupat · început 2026-12-25 18:48 · reînnoit 2026-12-25 19:40 · sarcina: SIM-B B4 (gata) + SIM-C5 combinațiile (proba 4 pe buclă rulează) · estimat gata: 21:05
+liber · terminat 2026-12-25 20:38 · următorul pas: nimic fără notă nouă a centrului (SIM-DI așteaptă hotărârea; costul în echipa-25/e25-sim-d/simDI/COST.md)
