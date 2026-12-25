@@ -243,3 +243,25 @@ Memoria: libera aproximativ 130.700 MiB, folosita doar 58 MiB. Temperatura nu es
 Reteaua merge: legatura la 100 Mb/s, adresa primita prin DHCP. Discurile (NVMe, SATA, stick-ul /usb) sunt montate, iar mouse-ul si tastatura merg.
 Abateri: nu exista erori sau avertismente. Placa de retea a semnalat ca „LAN_INIT_DONE nu a venit”, dar legatura a pornit normal. Cititorul de carduri e gol si a fost sarit, ceea ce nu e o eroare. Testul 2/3 este in desfasurare.
 
+2026-12-25 19:55 tura 6
+**Ce ruleaza:** lista automata, testul 2 din 3 (test pe placa video, 13000 de pasi, lot 6). Calculatorul e pornit de circa 11 minute. Nu sunt lucrari in asteptare.
+
+**Pasi si pierderi:** jurnalul nu arata inca niciun pas sau pierdere, deci nu stim cat a avansat testul.
+
+**Placa video:** 66,8 °C, nucleul la 1935 MHz si incarcat 100%, memoria placii la 9501 MHz si incarcata 71%. Consuma in medie 280 W din limita de 290 W.
+
+**Abateri:** placa raporteaza un motiv de incetinire (cod 0x4) care nu e de la caldura. Altfel nu sunt erori sau avertismente, iar placa a raspuns la toate citirile.
+
+**Memorie si retea:** sunt folositi circa 7,8 GB, iar circa 120 GB sunt liberi. Reteaua e conectata la 100 Mb/s.
+
+2026-12-25 20:02 tura 1
+**Acum:** lista automata ruleaza pasul 3 din 3, „antrenare punct-513”. Jurnalul nu are inca cifre de la antrenare: nici pasi, nici viteza, nici pierderi. Nici temperatura nu apare. Calculatorul e pornit de aproximativ 18,5 minute.
+
+**Testul placii video (nr. 1) a reusit:** toti cei 17 pasi au trecut, cu 214.763 scrieri. Cele 16 simboluri calculate pe placa au fost comparate cu procesorul. Rapoartele au ajuns in hub fara eroare.
+
+**Memoria:** sunt folositi circa 7,6 GiB, iar liberi raman circa 120 GiB. Reteaua merge la 100 Mb/s.
+
+**Abateri:**
+- Firul 9 a fost oprit fortat (cod -9) la 1113,6 s. Jurnalul nu spune ce era.
+- La pasul „i8e-golden”, sistemul a blocat 11 scrieri cerute in afara zonei permise. Lantul a trecut totusi.
+
