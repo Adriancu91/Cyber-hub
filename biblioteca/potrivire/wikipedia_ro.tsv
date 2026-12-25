@@ -61,6 +61,35 @@
 # 
 # == 2. Semne (nu sunt rafturi de text: se numără ca centrul să hotărască; vezi rafturi/wikipedia-ro.md §3) ==
 AFARA-automat	contine	create automat
+# Seria de cioturi Natura 2000 puse de un robot în iulie–august 2024, fără categoria „… create automat” (rafturi/wikipedia-ro.md §9;
+# nota centrului 25 dec 02:36). Toate „Natura 2000 în <țară>” din tabelul category al copiei 20261201, AFARĂ de România
+# (are și articole scrise de oameni) și Canada (o pagină, alt fel). 26 de categorii, 25.595 de pagini (SCRIS în tabel).
+AFARA-automat	exact	Natura 2000 în Austria
+AFARA-automat	exact	Natura 2000 în Belgia
+AFARA-automat	exact	Natura 2000 în Bulgaria
+AFARA-automat	exact	Natura 2000 în Cipru
+AFARA-automat	exact	Natura 2000 în Croația
+AFARA-automat	exact	Natura 2000 în Danemarca
+AFARA-automat	exact	Natura 2000 în Estonia
+AFARA-automat	exact	Natura 2000 în Finlanda
+AFARA-automat	exact	Natura 2000 în Franța
+AFARA-automat	exact	Natura 2000 în Germania
+AFARA-automat	exact	Natura 2000 în Grecia
+AFARA-automat	exact	Natura 2000 în Irlanda
+AFARA-automat	exact	Natura 2000 în Italia
+AFARA-automat	exact	Natura 2000 în Letonia
+AFARA-automat	exact	Natura 2000 în Lituania
+AFARA-automat	exact	Natura 2000 în Luxemburg
+AFARA-automat	exact	Natura 2000 în Malta
+AFARA-automat	exact	Natura 2000 în Polonia
+AFARA-automat	exact	Natura 2000 în Portugalia
+AFARA-automat	exact	Natura 2000 în Republica Cehă
+AFARA-automat	exact	Natura 2000 în Slovacia
+AFARA-automat	exact	Natura 2000 în Slovenia
+AFARA-automat	exact	Natura 2000 în Spania
+AFARA-automat	exact	Natura 2000 în Suedia
+AFARA-automat	exact	Natura 2000 în Ungaria
+AFARA-automat	exact	Natura 2000 în Țările de Jos
 SEMN-tradus	incepe	pagini traduse de la
 SEMN-in-viata	termina	în viață
 # 

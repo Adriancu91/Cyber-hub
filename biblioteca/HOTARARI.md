@@ -105,3 +105,11 @@ arhive `manuale-en` sunt aduse și verificate de Laborator (22:17).
 | Î32 (părere) | SICP: paginile au `noindex,follow` | **de acord cu (a):** `noindex` e pentru motoarele de căutare, nu o oprire a cititului. Hotărăsc **licența scrisă pe pagină** și **`robots.txt`**; amândouă trecute în fișă | rândul din `rafturi/programare.md` și din `CATALOG.md` 8.5 adus la zi; partea A a rețetei nu mai ține de Î32 |
 | rețetele `programare-en` (~38 MB) | aprobarea aducerii (punctul 7) | împuternicirea centrului s-a terminat la 23:59 → **sunt ale lui Adrian**; centrul i le duce dimineață, cu Î25, și îi propune o **aprobare dinainte** pentru descărcările mici (sub 1 GB, licență citită, scris de oameni înainte de 2023) | aștept; nimic rulat |
 | întrebarea centrului (Laborator, 23:18) | cele 24.508 cioturi Natura 2000 cu „suprafață de ,” sunt „create automat” (Î13)? | răspunsul meu (nu o hotărâre): `rafturi/wikipedia-ro.md` §9 — **da, după felul în care au fost făcute (498 din 500, MĂSURAT), dar nu după regula de acum, care merge pe categorii** | aștept centrul: regula nouă `AFARA-automat` pentru ele |
+
+## 2026-12-25 02:36 — peste noapte
+| # | ce s-a întrebat | hotărârea | ce urmează pentru mine |
+|---|---|---|---|
+| Î35, `programare-en`, D1 Reference desk | aprobările de descărcare | **ale lui Adrian**; centrul i le duce dimineață, cu propunerea unei aprobări dinainte pentru descărcările mici; pasul 2 din `RETETA-REFDESK` merge la Laborator de cum e adus D1 | nimic de rulat; lucrez mai departe |
+| Natura 2000 (§9 din `rafturi/wikipedia-ro.md`) | sunt „create automat”? | **dacă am dovada (cine le-a făcut, câte într-o zi) → `AFARA-automat` după Î13**, cu scris pe ce m-am bazat | **făcut (25 dec 03:05):** dovada = jurnalul public de creare din aceeași arhivă (498 din 500 de la un cont de robot, iulie–august 2024) și categoriile făcute la rând (id-uri 2.570.908–2.570.933); 26 de categorii în `potrivire/wikipedia_ro.tsv`, fără România și Canada (`rafturi/wikipedia-ro.md` §9b) |
+| Î33 și celelalte păreri | — | centrul le citește dimineață; nu mă opresc din pricina lor | — |
+| de știut | — | Laboratorul desface acum totul cu `--plin`; pe textele care mai au `[…]` programul pune `GAURA` | — |

@@ -12,7 +12,8 @@ pe fiecare raft și citirea cuvânt cu cuvânt (`CITITOR.md`) vin după rularea 
 ## 2. Regula de împărțire (scrisă înainte de rularea mare)
 - **Programul:** `pachet_kronos::categorii` + `pachet_kronos::raft` (ale lui `e25-pachete`, neschimbate; regulile lor în
   `CATEGORII.md`). **Fișierul meu de potrivire:** `biblioteca/potrivire/wikipedia_ro.tsv` — 2.387 de reguli, SHA-256
-  `0be6a547b7bfcfc98137bb8e66d4fa9232b4a7c1e98f4b14b8bb6ce59e2a05db`. Toate rădăcinile (`arbore`, `exact`) le-am găsit în
+  `0be6a547b7bfcfc98137bb8e66d4fa9232b4a7c1e98f4b14b8bb6ce59e2a05db` (rularea B2 din 24 dec); **din 25 dec 03:05: 2.413
+  reguli, SHA-256 `fdc52ada7fa4263b384ae5a3e793efe64f37ebf147a9a8d389f39e2eb759cc5d`** (+26 reguli Natura 2000, §9b). Toate rădăcinile (`arbore`, `exact`) le-am găsit în
   tabelul `category` al aceleiași copii (`rowiki-20261201-category.sql.gz`, 2.917.725 o., SHA-1 `ba28fa7d…` = cel publicat).
 - **Rafturile** = treptele din `HARTA.md`: `t1-limba`, `t1-povesti-folclor`, `t3-geografie`, `t3-locuri`, `t3-istorie`,
   `t3-ani`, `t3-natura`, `t3-oameni`, `t3-societate`, `t3-religii-mitologii`, `t3-sport`, `t3-timp-masuri`, `t3-inventii`,
@@ -148,3 +149,19 @@ se mai întoarce la citit, nici după reparația desfacerii; (b) **mai târziu, 
 „creat de un cont de robot” (din jurnalul de creare, `pages-logging`, 128 MB, aceeași arhivă — o aducere nouă, deci cu
 „da”-ul lui Adrian), care să prindă și alte serii fără categorie; în proba de azi n-a prins nimic în plus față de (a), deci
 nu e grabă. **Recomand (a) acum.**
+
+### 9b. Ce am făcut după nota centrului (25 dec 02:36)
+- **Regula (a) e scrisă** în `potrivire/wikipedia_ro.tsv`: 26 de rânduri `AFARA-automat exact Natura 2000 în <țară>`, toate
+  categoriile „Natura 2000 în …” din tabelul `category` al copiei 20261201 (`rowiki-20261201-category.sql.gz`, adus din nou
+  azi, 2.917.725 o., SHA-256 `0589ee24…95fb`), **afară de „Natura 2000 în România”** (613 pagini; are și articole scrise de
+  oameni) și „Natura 2000 în Canada” (1 pagină, alt fel). Cele 26 au id-uri la rând (2.570.908–2.570.933: făcute împreună,
+  ca seria) și **25.595 de pagini** (SCRIS în tabel). **Predicția pentru rularea de pe TUF:** între 24.500 și 25.600 de
+  articole noi cu `AFARA-automat`.
+- **De știut (pentru Laborator și `e25-pachete`):** programul `raft` de azi pune semnul `AFARA-automat` (coloana a patra,
+  „semne”) **doar după numele categoriei** (`raft::e_automat`, „… create automat”); regulile mele din fișier pun
+  `AFARA-automat` ca **raft** (coloana a treia), lângă celelalte rafturi ale articolului. Am verificat pe două articole
+  inventate (în afara probei oficiale): „Natura 2000 în Spania” + „Orașe din Polonia” → `AFARA-automat,t3-locuri`, semne
+  goale; „Natura 2000 în România” + același → `t3-locuri`. Deci, până se schimbă programul, **la tăiere se scot și
+  articolele care au raftul `AFARA-automat` în coloana a treia**. Am cerut prin centru (`stare/biblioteca.md`, PREDARE).
+- **Proba oficială a potrivirii** (`potrivire/test/ruleaza.sh`, 12 articole inventate) **trece** cu fișierul nou: același
+  rezultat ca cu cel vechi. `asteptat.tsv` l-am adus la forma nouă a programului (coloana „semne”, 24 dec 18:24).
