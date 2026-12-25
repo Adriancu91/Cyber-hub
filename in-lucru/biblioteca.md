@@ -1,1 +1,1 @@
-ocupat · început 2026-12-25 10:36 · sarcina: HOTARARI (nota 09:47), primul set de conversație în română (întâietatea româna) · estimat gata: 12:30
+liber · terminat 2026-12-25 10:46 · următorul pas: proba de 30 pe set.jsonl după rularea pe TUF; v1 (anonimizeaza + NUME); apoi rafturile RO mici spre „baza”
