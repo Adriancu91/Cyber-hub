@@ -1,1 +1,1 @@
-liber · terminat 2026-12-25 07:43 · următorul pas: citirea probei (b) `--scara-513 8192` după `CITIRE-AB.md` §3 și a sha256 al punctului din raportul listei (a); proba M / Z / O când apare
+ocupat · început 2026-12-25 08:33 · sarcina: citirea probelor noi (b) --scara-513 / M-Z-O / R-3, dupa ce a aparut in rezultate · estimat gata: 09:30
