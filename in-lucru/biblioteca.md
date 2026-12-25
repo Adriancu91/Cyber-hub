@@ -1,1 +1,1 @@
-liber · terminat 2026-12-25 04:52 · următorul pas: G13n în RETETA-RATIUNE după răspunsul la Î38 b; Reference desk după aducere; B9 a doua trecere
+ocupat · început 2026-12-25 05:40 · sarcina: B5 dialogurile EN scrise la comandă (MultiWOZ D6, Taskmaster D4): licența, măsurarea, proba de 30, regulile, rețeta · estimat gata: 07:40
