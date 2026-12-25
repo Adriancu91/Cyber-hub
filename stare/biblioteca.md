@@ -19,14 +19,12 @@
 - **PREDARE → examene:** pasul 3 al rețetei — `suprapunere.py` (al vostru) pe `candidati/set.jsonl` (formă `id` + `text`),
   ca lista EC-1 să fie pe id-urile Laboratorului (cele din `SUPRAPUNERE_EC1.json` au alt fel de id-uri). Fără el setul
   nu se predă.
-- Rămase de la tura trecută: MultiWOZ, `programare-en`, *forall x*, cărțile vechi, D1 Reference desk — aprobate de Adrian
-  (09:47), la Laborator prin centru.
+- Rămase: MultiWOZ, `programare-en`, *forall x*, cărțile vechi, D1 — aprobate de Adrian (09:47), la Laborator.
 
 ## Urmează
 - După rularea pe TUF: proba de 30 citită pe `set.jsonl`, apoi „Aștept centrul (aprobare): set gata”. v1: `anonimizeaza`
   + recitirea `NUME`; discuțiile articolelor (1–6 ianuarie).
 - Apoi tot româna: rafturile Wikimedia RO mici spre setul „baza”; Gutenberg EN (G0c, felii) doar după.
-
 ## Blocaje
 - Aștept centrul (părere): **Î44** — îndreptările pe textele sub 100 de cuvinte (recomand: textul rămâne, fără
   îndreptare); și Î43, Î42, Î40, Î41, Î39 a–b, Î38 b, Î37 a–c, Î33, Î34. Pe larg: `biblioteca/INTREBARI.md`.
