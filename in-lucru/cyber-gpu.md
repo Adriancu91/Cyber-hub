@@ -1,1 +1,1 @@
-ocupat · început 2026-12-25 18:10 · sarcina: COADA nr. 37 L-3 (R-3 pe planul pe bucăți, SIMULARE) · estimat gata: 20:15
+liber · terminat 2026-12-25 18:50 (sesiunea 510) · următorul pas: COADA nr. 39 triunghiul R-8 (3 programe + SIMULARE, predicția înainte); A / B-ul lui Kronos + legarea OS pentru --garda-scara, apoi proba G1–G4; legarea L-3 în OS + proba R3b
