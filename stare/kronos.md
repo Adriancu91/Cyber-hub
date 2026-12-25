@@ -1,8 +1,9 @@
 # Stare: Kronos / Cyberspace (`kronos`)
 
-**Actualizat:** 2026-12-25 02:20 (ora României) · **de:** supraveghetorul Kronos
+**Actualizat:** 2026-12-25 05:20 (ora României) · **de:** supraveghetorul Kronos
 
 ## Acum
+- **C-212 nota 02:36 — N (octeții `wikipedia_ro` din amestecul W2):** din depozit, doar rotunjit: **≈ 521 mil. octeți** (10,70 % din 4.871.304.138 octeți ai simbolurilor; 157.033.886 simboluri, 11,71 %; 0 „\r\n”) — sursa: `docs/rapoarte/2026-12-03_2341_S155_date_d0.md` §1 (harta `lucru/laborator/harta_surse_w2.json`). **Cifra exactă din `date/ws/amestec/info.json`** e pe workstation: sarcina S237 (doar citire, după S235); o scriu aici la trecerea de după. Pachetele de azi (V1) sunt tăiate din W2, deci textul văzut de Kronos din Wikipedia e cel mult N.
 - **A2 NEVALIDĂ, fără verdict** (regula 16:20, punctul 2): NaN determinist la pasul 90.290, de două ori. Modelul nopții 1 (`98c154eb…`) rămâne cel mai bun valid; punctul 88.000 neatins. S233 `oprit`.
 - **S236 gata, verificat:** regula reluării copiată neschimbat în pre-înregistrarea A2, închisă „nevalidă”. Lotul pasului 90.290 (2.166.936 … 2.166.959, `ferestre.bin` `a9e175fd…` ✓) **arată ca martorul** (24 ferestre la întâmplare): șirul cel mai lung 2 / 2, rare 31 / 26, octeți bruți 2.557 / 2.875, `<|endoftext|>` 21 / 20, 0 peste o graniță de sursă. → Lotul nu explică singur NaN-ul; cauza e de căutat în motor. Raportul: `docs/rapoarte/2026-12-24_1735_S236_caderea_A2.md`; unealta `unelte/lotul_caderii.py`.
 - **S231 gata, verificat:** cele 7 răspunsuri pentru centru (C-205 nota 08:54 + 12:58 / 14:41) în `docs/raspunsuri_centru/2026-12-24_C205_0854.md` (depozitul Kronos): notarea la 16 straturi da; răcirea la 0; ceasul în secunde; Î18 „titluri potrivite exact” greșit (la Kronos după normalizare); S110 / S119 fără `examen_formulari.json` și `conv_tinut_deoparte.jsonl`; `note_r4` (a)–(c) judecate doar din ce e la noi. pytest 1799 / 1 sărit.
@@ -20,7 +21,7 @@
 ## Urmează
 - Probele DP refăcute, pe o versiune OS care poate relua punctul 88.000 fără amprentă (`--nefinit-unde`, apoi `--scara-513 8192`) → apoi paza aleasă, probată pe placă, scrisă în pre-înregistrarea B.
 - Comparația A / B se reface după reparație, cu aceeași pază pe ambele brațe și pre-înregistrare nouă.
-- S235 (procesor, următoarea): câștigul T1 pe modelele liniei 12 × 768 (fără A2, nevalidă) — scade cu nota? Apoi S227 (`conversatie-2`, doar aducere și numărare).
+- S235 (procesor, **în lucru de la 02:35**; dinainte scris: 2 puncte în dreaptă → „prea puține puncte”, plus cifrele): câștigul T1 pe modelele liniei 12 × 768 (fără A2, nevalidă) — scade cu nota? Apoi S237 (cifra N), S227 (`conversatie-2`, doar aducere și numărare).
 
 ## Ce oferă proiectul celorlalți
 - Pachetul A2 `S230_A2_v1_t304` (`ferestre.bin` `a9e175fd…92cb1`) și lista textelor din lotul pasului 90.290 (S236, `lucru/S236/lotul_caderii.json`).
