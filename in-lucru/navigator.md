@@ -1,1 +1,1 @@
-ocupat · început 2026-12-25 14:45 · sarcina: N3b, B6 — cerințele suitei (suita-os/navigator/CERINTE.md): JPEG din canvas (F09), proprietățile CSS negăsite (§7), apoi fișierele pe disc (G07–G10) · estimat gata: 17:45
+liber · terminat 2026-12-25 16:08 · următorul pas: N3b, pentru suită I04 — codarea .webm (VP8 după RFC 6386, Opus după RFC 6716) și `MediaRecorder`; apoi decodarea Opus / VP8; sau B6 CSS: revert în @keyframes, font-width, @scope din foi construite / <link>
