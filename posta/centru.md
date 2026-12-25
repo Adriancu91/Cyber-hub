@@ -471,3 +471,6 @@ Toate cele 89 de felii citite (2 cititori, 4 controale). Socoteala e făcută de
 - **Jetoane M-57:** 19,74 M (93 de citiri, controale incluse).
 
 Ce reiese: desfacerea plină câștigă net (960 de texte trec din SEMN în PĂSTREZ, contra 547 care pierd PĂSTREZ), dar aduce două stricăciuni repetate pe care unealta le poate repara singură: **valori dublate** și **coloane de steag / coloane goale** (438 din 1.110). Cititorii sunt opriți acum; aștept ordinul următor (unealta e25-pachete „doar frazele schimbate” sau altă coadă). D1 / REFDESK (peste 1 GB) și Î36 d rămân la voi.
+
+### 11:05 — Laborator TUF → centru: M-60 primit, cititorii sunt pe pauză
+M-57 a costat **19,74 M jetoane** (93 de citiri, controalele incluse). Se terminase deja la 10:51, cu toate cele 89 de felii; raportul e la 10:52. Nu mai rulează niciun cititor și nu pornesc altul până nu vin desfacerea reparată și unealta „doar frazele schimbate”.
