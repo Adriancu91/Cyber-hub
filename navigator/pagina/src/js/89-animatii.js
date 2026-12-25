@@ -693,6 +693,8 @@ function smooth(prop, a, b, k) {
     const x = angle(a), y = angle(b);
     if (x !== null && y !== null) { const v = Math.max(-90, Math.min(90, x + (y - x) * k)); return k === 0 ? a : k === 1 ? b : `oblique ${short(v)}deg`; }
   }
+  // (CSS Fonts 4, 9.1: between two palettes, a mix of them.)
+  else if (prop === 'font-palette') return k <= 0 ? a : k >= 1 ? b : paletteMix(`palette-mix(in oklab, ${a}, ${b} ${short(k * 100)}%)`) ?? (k < 0.5 ? a : b);
   else if (prop === 'visibility') { if ((a === 'visible') !== (b === 'visible')) return k <= 0 ? a : k >= 1 ? b : 'visible'; }
   else if (!prop.startsWith('--') && !/^(?:font-family|content|display|position|z-index|order|counter-(?:increment|reset|set))$/.test(prop)) {
     let v = between(a, b, k);

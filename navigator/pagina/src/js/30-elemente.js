@@ -811,7 +811,7 @@ function computedValue(el, k) {
     // (An address as it was written: the page engine may leave it so.)
     else if (v.includes('url(') && !k.startsWith('--')) v = addressesComputed(el, v);
   }
- if (k.endsWith('opacity') && typeof v === 'string' && /^[+-]?[\d.]+%?$/.test(v)) return numText(inGrammar(k, grammarOf(k)?.words, readNumber(v))); if (typeof v === 'string' && v.includes('(') && !k.startsWith('--') && HAS_MATH.test(v)) { v = mathInside(v, true, SHORTHANDS.has(k) ? '' : k) ?? v; if (k.startsWith('animation-range')) v = computedMotion(k, v); if (k === 'font-weight' && /^[+-]?[\d.]+(?:e[+-]?\d+)?$/i.test(v)) v = `${+Math.min(1000, Math.max(1, +v)).toPrecision(6)}`; } return v; }
+ if (k.endsWith('opacity') && typeof v === 'string' && /^[+-]?[\d.]+%?$/.test(v)) return numText(inGrammar(k, grammarOf(k)?.words, readNumber(v))); if (typeof v === 'string' && v.includes('(') && !k.startsWith('--') && HAS_MATH.test(v)) { v = mathInside(v, true, SHORTHANDS.has(k) ? '' : k) ?? v; if (k.startsWith('animation-range')) v = computedMotion(k, v); if (k === 'font-weight' && /^[+-]?[\d.]+(?:e[+-]?\d+)?$/i.test(v)) v = `${+Math.min(1000, Math.max(1, +v)).toPrecision(6)}`; if (k === 'font-palette' && /^palette-mix\(/i.test(v)) v = paletteMix(v) ?? v; } return v; }
 const styleAsNow = (el, k) => el.animated?.(el, k).get(k) ?? hStyle(el.id, k) ?? '';
 const SIZED_NOW = new Set(['width', 'height', 'line-height']);
 /** (94-toate.js) */

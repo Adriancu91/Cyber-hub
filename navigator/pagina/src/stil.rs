@@ -690,6 +690,13 @@ pub(crate) fn declarations(t: &str) -> Vec<Decl> {
                     }
                 }
             }
+            "font-synthesis" | "font-variant" => {
+                if let Some(l) = font_parts(&k, v) {
+                    for (k, x) in l {
+                        add(k, &x);
+                    }
+                }
+            }
             "mask" => {
                 // CSS Masking 1: layers of `image position [/ size] repeat origin clip composite mode`, in any order
                 // (the bridge has checked them); `mask-border` goes back to its first values.
@@ -781,6 +788,58 @@ pub(crate) fn declarations(t: &str) -> Vec<Decl> {
     out
 }
 
+const SYNTHESIS: [&str; 4] = ["font-synthesis-weight", "font-synthesis-style", "font-synthesis-small-caps", "font-synthesis-position"];
+const VARIANT: [&str; 7] = ["font-variant-ligatures", "font-variant-caps", "font-variant-alternates", "font-variant-numeric", "font-variant-east-asian", "font-variant-position", "font-variant-emoji"];
+/// The longhands of `font-synthesis` and `font-variant` (CSS Fonts 4, 3.8 and 6.11); what is wrong sets nothing.
+fn font_parts(k: &str, v: &str) -> Option<Vec<(&'static str, String)>> {
+    let names: &[&'static str] = if k == "font-synthesis" { &SYNTHESIS } else { &VARIANT };
+    if is_wide(v) || crate::inlocuire::substitutes(v) {
+        return Some(names.iter().map(|n| (*n, v.to_string())).collect());
+    }
+    let words: Vec<String> = cut(v, ' ').into_iter().map(str::trim).filter(|w| !w.is_empty()).map(|w| if w.contains('(') { w.to_string() } else { w.to_ascii_lowercase() }).collect();
+    if k == "font-synthesis" {
+        let mut out = ["none"; 4];
+        if !(words.len() == 1 && words[0] == "none") {
+            for w in &words {
+                let (i, x) = match w.as_str() {
+                    "weight" => (0, "auto"),
+                    "style" => (1, "auto"),
+                    "oblique-only" => (1, "oblique-only"),
+                    "small-caps" => (2, "auto"),
+                    "position" => (3, "auto"),
+                    _ => return None,
+                };
+                if out[i] != "none" {
+                    return None;
+                }
+                out[i] = x;
+            }
+        }
+        return Some(names.iter().zip(out).map(|(n, x)| (*n, x.to_string())).collect());
+    }
+    let mut out: Vec<Vec<String>> = alloc::vec![Vec::new(); 7];
+    if words.len() == 1 && (words[0] == "normal" || words[0] == "none") {
+        out[0].push(words[0].clone());
+    } else {
+        for w in &words {
+            let low = w.to_ascii_lowercase();
+            let fun = low.split('(').next().unwrap_or("");
+            let i = match low.as_str() {
+                "common-ligatures" | "no-common-ligatures" | "discretionary-ligatures" | "no-discretionary-ligatures" | "historical-ligatures" | "no-historical-ligatures" | "contextual" | "no-contextual" => 0,
+                "small-caps" | "all-small-caps" | "petite-caps" | "all-petite-caps" | "unicase" | "titling-caps" => 1,
+                "historical-forms" => 2,
+                _ if low.ends_with(')') && matches!(fun, "stylistic" | "styleset" | "character-variant" | "swash" | "ornaments" | "annotation") => 2,
+                "lining-nums" | "oldstyle-nums" | "proportional-nums" | "tabular-nums" | "diagonal-fractions" | "stacked-fractions" | "ordinal" | "slashed-zero" => 3,
+                "jis78" | "jis83" | "jis90" | "jis04" | "simplified" | "traditional" | "full-width" | "proportional-width" | "ruby" => 4,
+                "sub" | "super" => 5,
+                "text" | "emoji" | "unicode" => 6,
+                _ => return None,
+            };
+            out[i].push(w.clone());
+        }
+    }
+    Some(names.iter().zip(out).map(|(n, l)| (*n, if l.is_empty() { "normal".to_string() } else { l.join(" ") })).collect())
+}
 /// `writing-mode`, `text-orientation`, `text-combine-upright` as computed (CSS Writing Modes 4: the values of SVG 1.1 are
 /// the new ones, `sideways-right` is `sideways`, `digits` takes 2 to 4 and is `digits 2` alone). `None` = another property,
 /// a keyword of the cascade or a variable; `Some(None)` = not valid.
@@ -1274,6 +1333,7 @@ fn font_computed(property: &str, v: &str) -> Option<String> {
             }
             .into(),
         ),
+        "font-palette" if t.len() > 12 && t[..12].eq_ignore_ascii_case("palette-mix(") => palette_mix(t),
         "font-feature-settings" | "font-variation-settings" if t.starts_with(['"', '\'']) && !t.contains('(') => {
             let mut l: Vec<(String, String)> = Vec::new();
             for item in cut(t, ',') {
@@ -1289,6 +1349,59 @@ fn font_computed(property: &str, v: &str) -> Option<String> {
         }
         _ => None,
     }
+}
+/// `palette-mix()` as computed (CSS Fonts 4, 9.3): `in oklab` and `shorter hue` are not said, the missing percentages share
+/// what is left, two halves or one whole are not said.
+fn palette_mix(t: &str) -> Option<String> {
+    let inner = t.get(12..)?.strip_suffix(')')?;
+    let mut parts = cut(inner, ',').into_iter().map(str::trim).peekable();
+    let mut how = String::new();
+    if let Some(first) = parts.peek() {
+        let w: Vec<String> = cut(first, ' ').into_iter().map(str::trim).filter(|x| !x.is_empty()).map(|x| x.to_ascii_lowercase()).collect();
+        if w.first().is_some_and(|x| x == "in") {
+            parts.next();
+            let mut w = w[1..].to_vec();
+            if w.first().is_some_and(|x| x == "xyz") {
+                w[0] = "xyz-d65".into();
+            }
+            if w.get(1).is_some_and(|x| x == "shorter") {
+                w.truncate(1);
+            }
+            if w.first().is_some_and(|x| x != "oklab") {
+                how = format!("in {}, ", w.join(" "));
+            }
+        }
+    }
+    let mut all: Vec<(String, Option<String>)> = Vec::new();
+    for item in parts {
+        let words: Vec<&str> = cut(item, ' ').into_iter().map(str::trim).filter(|x| !x.is_empty()).collect();
+        let at = words.iter().position(|w| w.ends_with('%') || w.to_ascii_lowercase().starts_with("calc("));
+        let name = match (words.len(), at) {
+            (1, None) => words[0],
+            (2, Some(i)) => words[1 - i],
+            _ => return None,
+        };
+        let name = if name.len() > 12 && name[..12].eq_ignore_ascii_case("palette-mix(") { palette_mix(name)? } else { name.to_string() };
+        all.push((name, at.map(|i| words[i].to_string())));
+    }
+    if all.iter().all(|x| x.1.as_ref().is_none_or(|p| p.strip_suffix('%').is_some_and(|n| n.parse::<f64>().is_ok()))) {
+        let pct = |p: &Option<String>| p.as_ref().and_then(|p| p.strip_suffix('%')?.parse::<f64>().ok());
+        let sum: f64 = all.iter().filter_map(|x| pct(&x.1)).sum();
+        let open = all.iter().filter(|x| x.1.is_none()).count();
+        if open > 0 && open < all.len() {
+            let each = format!("{}%", fmt_num((100.0 - sum).max(0.0) / open as f64));
+            for x in all.iter_mut().filter(|x| x.1.is_none()) {
+                x.1 = Some(each.clone());
+            }
+        }
+        if all.len() == 2 && all.iter().all(|x| pct(&x.1) == Some(50.0)) || all.len() == 1 && pct(&all[0].1) == Some(100.0) {
+            for x in all.iter_mut() {
+                x.1 = None;
+            }
+        }
+    }
+    let l: Vec<String> = all.into_iter().map(|(n, p)| match p { Some(p) => format!("{n} {p}"), None => n }).collect();
+    Some(format!("palette-mix({how}{})", l.join(", ")))
 }
 /// The element of a document.
 fn element_of<P: Pagina>(p: &P, doc: Node) -> Option<Node> {
@@ -1390,6 +1503,8 @@ const INHERITED: &[&str] = &[
     // (Also inherited, CSS 2 and the CSS modules: what the tests of animations ask for.)
     "border-spacing", "border-collapse", "caption-side", "empty-cells", "quotes", "tab-size", "orphans", "widows", "hyphens", "list-style-position", "list-style-image",
     "font-stretch", "font-size-adjust", "font-variation-settings", "font-feature-settings", "font-kerning", "accent-color", "caret-color", "text-underline-offset",
+    "font-language-override", "font-optical-sizing", "font-synthesis-weight", "font-synthesis-style", "font-synthesis-small-caps", "font-synthesis-position",
+    "font-variant-alternates", "font-variant-caps", "font-variant-east-asian", "font-variant-emoji", "font-variant-ligatures", "font-variant-numeric", "font-variant-position", "font-palette",
     "text-decoration-skip-ink", "text-align-last", "word-break", "overflow-wrap", "line-break", "hyphenate-character", "text-emphasis-color", "color-scheme"];
 
 impl Styles {

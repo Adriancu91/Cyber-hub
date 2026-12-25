@@ -190,7 +190,8 @@ function defineGrammar() {
   says('path-length', 'none len+');
   says('font-language-override', 'normal string');
   says('font-palette', 'normal light dark ident fn');
-  says('font-synthesis-weight font-synthesis-style font-synthesis-small-caps', 'auto none oblique-only');
+  says('font-synthesis-weight font-synthesis-small-caps font-synthesis-position', 'auto none');
+  says('font-synthesis-style', 'auto none oblique-only');
   says('forced-color-adjust', 'auto none preserve-parent-color');
   says('grid-auto-columns grid-auto-rows', 'auto min-content max-content len+ pct+ fr+ fn {1,99}');
   says('grid-auto-flow', 'normal row column dense {1,2}');
@@ -1184,10 +1185,51 @@ function fontValue(k, v) {
   }
   if (k === 'font-palette') {
     if (l.length === 1 && l[0] === '--') return '--';
-    if (l.length !== 1 || typed[0][0] !== 'ident') return typed.length === 1 && typed[0][0] === 'fn' && /^palette-mix\(/i.test(l[0]) ? undefined : null;
+    if (l.length !== 1 || typed[0][0] !== 'ident') return typed.length === 1 && /^palette-mix\(/i.test(l[0]) && l[0].endsWith(')') ? paletteMix(l[0]) : null;
     return ['normal', 'light', 'dark'].includes(alone) ? alone : /^--/.test(l[0]) ? l[0] : null;
   }
   return undefined;
+}
+const MIX_RECT = new Set(['srgb', 'srgb-linear', 'display-p3', 'display-p3-linear', 'a98-rgb', 'prophoto-rgb', 'rec2020', 'lab', 'oklab', 'xyz', 'xyz-d50', 'xyz-d65']), MIX_POLAR = new Set(['hsl', 'hwb', 'lch', 'oklch']);
+/** `palette-mix()` as it is written back (CSS Fonts 4, 9.3; like `color-mix()`), or null when it is not one. */
+function paletteMix(t) {
+  const inner = t.slice(t.indexOf('(') + 1, -1), list = layersOf(cssParts(inner) ?? []);
+  if (list === null || list.length === 0 || list[0].length === 0) return null;
+  let how = [];
+  if (lower(list[0][0]) === 'in') {
+    const w = list.shift().slice(1).map(lower);
+    if (w.length === 0 || list.length === 0) return null;
+    if (w[0] === 'xyz') w[0] = 'xyz-d65';
+    if (MIX_RECT.has(w[0])) { if (w.length !== 1) return null; }
+    else if (MIX_POLAR.has(w[0])) { if (w.length === 3 ? w[2] !== 'hue' || !['shorter', 'longer', 'increasing', 'decreasing'].includes(w[1]) : w.length !== 1) return null; if (w[1] === 'shorter') w.length = 1; }
+    else return null;
+    how = w;
+  }
+  const all = [];
+  for (const x of list) {
+    if (x.length > 2) return null;
+    const kinds = x.map(cssPart), at = kinds.findIndex(([k]) => k === 'pct' || k === 'math');
+    if (x.length === 2 && at < 0) return null;
+    const name = x.length === 2 ? x[1 - at] : x[0], lw = lower(name);
+    const palette = /^palette-mix\(/i.test(name) && name.endsWith(')') ? paletteMix(name) : ['normal', 'light', 'dark'].includes(lw) ? lw : /^--/.test(name) && cssPart(name)[0] === 'ident' ? name : null;
+    if (palette === null) return null;
+    let p = null;
+    if (at >= 0) {
+      const [k, v] = kinds[at];
+      if (k === 'pct') { const n = parseFloat(v); if (!(n >= 0 && n <= 100)) return null; p = v; } else if (k === 'math') p = v; else return null;
+    }
+    all.push([palette, p]);
+  }
+  mixPercents(all);
+  return `palette-mix(${how.length && how[0] !== 'oklab' ? `in ${how.join(' ')}, ` : ''}${all.map(([c, p]) => (p === null ? c : `${c} ${p}`)).join(', ')})`;
+}
+/** The percentages of a mix as they are written back: the missing ones share what is left; two halves, or one whole, are not said. */
+function mixPercents(all) {
+  if (!all.every((x) => x[1] === null || !x[1].includes('('))) return;
+  const sum = all.reduce((a, x) => a + (x[1] === null ? 0 : parseFloat(x[1])), 0), open = all.filter((x) => x[1] === null).length;
+  if (open > 0 && open < all.length) for (const x of all) x[1] ??= `${cssNumber(`${Math.max(0, 100 - sum) / open}`)}%`;
+  if (all.length === 2 && all.every((x) => parseFloat(x[1]) === 50)) for (const x of all) x[1] = null;
+  if (all.length === 1 && parseFloat(all[0][1]) === 100) all[0][1] = null;
 }
 /** A name of a family of several words may not hold a generic one (`cursive serif`): CSS Fonts 4, 4.1. */
 function familyWords(l) {
@@ -1747,6 +1789,42 @@ function faceValue(k, v) {
   }
   return anyValue(k, v);
 }
+// ---- the descriptors of `@font-palette-values` (CSS Fonts 4, 9.2)
+
+const PALETTE_DESCRIPTORS = new Set(['font-family', 'base-palette', 'override-colors']);
+/** A colour that needs nothing of an element: not `currentcolor`, a system colour or `light-dark()` (CSS Color 5, `<absolute-color-base>`). */
+const absoluteColor = (t) => { const c = cssColor(t); return c === null || /\b(?:currentcolor|light-dark)\b/i.test(t) || (t.match(/-?[a-z][\w-]*/gi) ?? []).some((w) => SYSTEM_COLORS.has(lower(w))) ? null : c; };
+/** The value of a descriptor of `@font-palette-values` as it is written back, or null when it is wrong (or not one of them). */
+function paletteValue(k, v) {
+  const parts = cssParts(v);
+  if (!PALETTE_DESCRIPTORS.has(k) || parts === null || parts.length === 0) return null;
+  const whole = (t) => { const [x, n] = cssPart(t); return x === 'num' && /^\+?\d+$/.test(t) ? n : null; };
+  switch (k) {
+    case 'font-family': {
+      const l = layersOf(parts);
+      if (l === null || l.some((n) => n.length === 1 && cssPart(n[0])[0] === 'ident' && GENERIC.has(lower(n[0])) || n.some((x) => cssPart(x)[0] === 'fn'))) return null;
+      return fontFamily(parts);
+    }
+    case 'base-palette': {
+      if (parts.length !== 1) return null;
+      const w = lower(parts[0]);
+      return w === 'light' || w === 'dark' ? w : whole(parts[0]);
+    }
+    case 'override-colors': {
+      const l = layersOf(parts);
+      if (l === null) return null;
+      const out = [];
+      for (const x of l) {
+        if (x.length !== 2) return null;
+        const n = whole(x[0]), c = absoluteColor(x[1]);
+        if (n === null || c === null) return null;
+        out.push(`${n} ${c}`);
+      }
+      return out.join(', ');
+    }
+  }
+  return null;
+}
 const ZERO_IS_LENGTH = new Set('border-spacing outline-offset text-underline-offset perspective-origin transform-origin object-position mask-position grid-template-columns grid-template-rows'.split(' '));
 
 // ---- shorthands
@@ -2095,7 +2173,14 @@ function defineShorthands() {
     lines('grid-row', ['grid-row-start', 'grid-row-end']); lines('grid-column', ['grid-column-start', 'grid-column-end']); lines('grid-area', ['grid-row-start', 'grid-column-start', 'grid-row-end', 'grid-column-end']);
   }
   short('container', ['container-name', 'container-type'], (l) => { const i = l.indexOf('/'); if (l.length === 0 || i === 0 || i === l.length - 1 || l.indexOf('/', i + 1) >= 0) return null; const n = longhandValue('container-name', (i < 0 ? l : l.slice(0, i)).join(' ')), t = i < 0 ? 'normal' : longhandValue('container-type', l.slice(i + 1).join(' ')); return n === null || t === null || WIDE.has(n) || WIDE.has(t) ? null : [n, t]; }, ([n, t]) => (t === 'normal' ? n : `${n} / ${t}`));
-  short('font-synthesis', ['font-synthesis-weight', 'font-synthesis-style', 'font-synthesis-small-caps'], (l) => { const w = l.map(lower); if (w.length === 1 && w[0] === 'none') return ['none', 'none', 'none']; return w.length && w.every((x, i) => ['weight', 'style', 'small-caps'].includes(x) && w.indexOf(x) === i) ? ['weight', 'style', 'small-caps'].map((x) => (w.includes(x) ? 'auto' : 'none')) : null; }, (v) => ['weight', 'style', 'small-caps'].filter((x, i) => v[i] === 'auto').join(' ') || 'none');
+  // (CSS Fonts 4, 3.8: `none | [weight || [style | oblique-only] || small-caps || position]`; what is not said is `none`.)
+  short('font-synthesis', ['font-synthesis-weight', 'font-synthesis-style', 'font-synthesis-small-caps', 'font-synthesis-position'], (l) => {
+    const w = l.map(lower);
+    if (w.length === 1 && w[0] === 'none') return ['none', 'none', 'none', 'none'];
+    const out = ['none', 'none', 'none', 'none'], at = { weight: 0, style: 1, 'oblique-only': 1, 'small-caps': 2, position: 3 };
+    for (const x of w) { const i = Object.hasOwn(at, x) ? at[x] : -1; if (i < 0 || out[i] !== 'none') return null; out[i] = x === 'oblique-only' ? x : 'auto'; }
+    return w.length ? out : null;
+  }, (v) => { if (v.some((x, i) => x !== 'none' && x !== 'auto' && !(i === 1 && x === 'oblique-only'))) return ''; return ['weight', v[1] === 'oblique-only' ? 'oblique-only' : 'style', 'small-caps', 'position'].filter((x, i) => v[i] !== 'none').join(' ') || 'none'; });
   {
     const C = new Map([['normal', ['collapse', 'wrap']], ['pre', ['preserve', 'nowrap']], ['pre-wrap', ['preserve', 'wrap']], ['pre-line', ['preserve-breaks', 'wrap']], ['nowrap', ['collapse', 'nowrap']]]), P = ['white-space-collapse', 'text-wrap-mode'];
     short('white-space', P, (l) => (l.length === 1 && C.get(lower(l[0]))) || (l.length && (() => { const got = [null, null]; for (const p of l) { const i = P.findIndex((k, j) => got[j] === null && longhandValue(k, p) !== null); if (i < 0) return null; got[i] = lower(p); } return [got[0] ?? 'collapse', got[1] ?? 'wrap']; })()) || null,
@@ -2359,7 +2444,7 @@ function readDeclarations(t, descriptors = false) {
     // (Of no element, a descriptor has no place in a tree to count: CSS Values 5, "tree counting".)
     if ((descriptors === true || descriptors === 'font-face') && /(?:^|[^\w-])sibling-(?:index|count)\(/i.test(v.replace(/"(?:[^"\\]|\\.)*"|'(?:[^'\\]|\\.)*'/g, '""'))) return;
     // (A keyframe takes no `!important` and of the animation properties only how it goes on and how it adds up: CSS Animations 1, 3.)
-    if (descriptors === 'keyframe') { if (important || (/^animation(?:-|$)/.test(k) && k !== 'animation-timing-function' && k !== 'animation-composition')) return; } else if (descriptors === 'font-face' && FACE_DESCRIPTORS.has(k)) { const x = faceValue(k, v); if (x !== null) { map.delete(k); map.set(k, [x, false]); } return; } else if (descriptors && (DESCRIPTORS.has(k) || !KNOWN_CSS.has(k))) { const x = anyValue(k, v); if (x !== null) { map.delete(k); map.set(k, [x, false]); } return; }
+    if (descriptors === 'keyframe') { if (important || (/^animation(?:-|$)/.test(k) && k !== 'animation-timing-function' && k !== 'animation-composition')) return; } else if (descriptors === 'font-face' && FACE_DESCRIPTORS.has(k)) { const x = faceValue(k, v); if (x !== null) { map.delete(k); map.set(k, [x, false]); } return; } else if (descriptors === 'palette') { const x = WIDE.has(lower(v)) || important ? null : paletteValue(k, v); if (x !== null) { map.delete(k); map.set(k, [x, false]); } return; } else if (descriptors && (DESCRIPTORS.has(k) || !KNOWN_CSS.has(k))) { const x = anyValue(k, v); if (x !== null) { map.delete(k); map.set(k, [x, false]); } return; }
     declare(map, k, v, important, true);
   };
   for (let i = 0; i < t.length; i++) {

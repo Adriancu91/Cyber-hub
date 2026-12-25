@@ -174,7 +174,7 @@ class CSSPropertyRule extends CSSRule {
   get initialValue() { return styleMap(S(this).decl).get('initial-value')?.[0] ?? null; }
 }
 idl(CSSPropertyRule);
-class CSSFontPaletteValuesRule extends CSSRule { get name() { return headRest(S(this)); } get fontFamily() { return declaredValue(styleMap(S(this).decl), 'font-family'); } get basePalette() { return declaredValue(styleMap(S(this).decl), 'base-palette'); } get overrideColors() { return declaredValue(styleMap(S(this).decl), 'override-colors'); } }
+class CSSFontPaletteValuesRule extends CSSRule { get name() { return cssUnescape(headRest(S(this))); } get fontFamily() { return declaredValue(styleMap(S(this).decl), 'font-family'); } get basePalette() { return declaredValue(styleMap(S(this).decl), 'base-palette'); } get overrideColors() { return declaredValue(styleMap(S(this).decl), 'override-colors'); } }
 idl(CSSFontPaletteValuesRule);
 // ---- `@view-transition` (CSS View Transitions 2, 3.1): a page opts in to transitions between its documents.
 class CSSViewTransitionRule extends CSSRule {
@@ -375,10 +375,12 @@ function makeRule([head, body], sheet, parent, place = '') {
   const described = { 'font-face': [CSSFontFaceRule, CSSFontFaceDescriptors], page: [CSSPageRule, CSSPageDescriptors], 'counter-style': [CSSCounterStyleRule], property: [CSSPropertyRule], 'font-palette-values': [CSSFontPaletteValuesRule] }[name];
   if (described !== undefined) {
     if (body === null) return null;
+    // (One `<dashed-ident>`; `--` is one too.)
+    if (name === 'font-palette-values' && !/^--(?:[\w\u0080-\uffff-]|\\.)*$/.test(rest)) return null;
     if (name === 'page') { const t = pageSelector(rest); if (t === null) return null; s.head = `@page${t ? ` ${t}` : ''}`; }
     const parts = cutRules(body);
     is(described[0]);
-    s.decl = declarations(name === 'page' ? parts.filter((p) => p[1] === null && !p[0].startsWith('@')).map((p) => p[0]).join('; ') : body, { descriptors: name === 'font-face' ? 'font-face' : true, C: described[1] ?? CSSStyleDeclaration });
+    s.decl = declarations(name === 'page' ? parts.filter((p) => p[1] === null && !p[0].startsWith('@')).map((p) => p[0]).join('; ') : body, { descriptors: name === 'font-face' ? 'font-face' : name === 'font-palette-values' ? 'palette' : true, C: described[1] ?? CSSStyleDeclaration });
     if (name === 'page') s.rules = parts.filter((p) => p[1] !== null).map((r) => makeRule(r, sheet, s.self, 'page')).filter(Boolean);
     // (`@property`: a custom property's name, and an initial value of its kind that needs nothing else to be worked out.)
     if (name === 'property') {
