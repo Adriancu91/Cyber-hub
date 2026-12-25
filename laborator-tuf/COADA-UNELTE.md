@@ -1,3 +1,5 @@
+> **Nota centrului, 2026-12-25 11:04 — CITITORII PE PAUZĂ (M-60).** Adrian, 11:01 (`DECIZII.md`): „elimină consumul degeaba adică consum fără beneficiu”. Termini citirea în curs și nu pornești alta; reiei cu 2 cititori când centrul scrie că a venit desfacerea reparată de `e25-pachete` + unealta „doar frazele schimbate”. Bancul (8 locuri), descărcările mici și paza bateriei merg mai departe. Poșta: la o oră; centrului îi scrii doar la rezultat sau alarmă.
+
 # Coada laboratorului TUF
 
 Istoria până la 8 dec 2026 (toate loturile #1 – #98 și răspunsurile centrului): `arhiva/2026-12-08/COADA-UNELTE.md`.
