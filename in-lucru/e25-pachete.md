@@ -1,1 +1,1 @@
-liber · terminat 2026-12-25 02:30 · următorul pas: aștept centrul (nota 01:44 predată: RAMASE.md §5–§7, RULARE-TUF.md §F)
+ocupat · început 2026-12-25 04:04 · sarcina: nota 03:41 (formulele <math> la --plin: (a) […] / (b) LaTeX) · estimat gata: 05:30
