@@ -1,6 +1,6 @@
 # Agentul de bord — starea live (Cyber Universe OS)
 
-**Actualizat:** 2026-12-25 11:31 (ceasul OS-ului) · tura 9 · fara abateri noi
+**Actualizat:** 2026-12-25 11:33 (ceasul OS-ului) · tura 10 · fara abateri noi
 
 ## Rezumatul lui Claude (2026-12-25 11:25; urmatorul la abatere sau la ~10 min)
 **Ce ruleaza:** lista automata e la pasul 3 din 6, un test pe placa video cu 200 de pasi. Calculatorul e pornit de circa 11 minute.
@@ -19,17 +19,17 @@
 ## Cifrele brute (la fiecare 2 min, fara Claude)
 ```
 $ uptime
-pornit de 1051.10 s
+pornit de 1179.52 s
 $ mem
-memorie: libera 123400 MiB, folosita 7522448 KiB (heap 286040 / 7090516 KiB)
+memorie: libera 123400 MiB, folosita 7522448 KiB (heap 2424621 / 7090516 KiB)
 $ lucrare stare
 lucrarile din /usb/lucrari:
   niciuna (fisele: <nume>.txt; vezi docs/LUCRARI.md)
 $ net
   I219-LM  MAC xx:xx:xx:xx:xx:xx
-  pachete trimise 4699, primite 4956
+  pachete trimise 4791, primite 5104
   legatura: da, 100 Mb/s, full duplex; PHY 015400a6 (BMSR 796d); bloc DMA 0x21ae000
-  registre: CTRL 00100240, STATUS 40080443, CTRL_EXT 815a1027, EXTCNF_CTRL 002c0089, PHY_CTRL 0004000c, FWSM 60000040, FEXTNVM 08430a02, FEXTNVM4 20000007, RCTL 04008002, TCTL 000400fa, RDBAL 021ae000, RDBAH 00000000, RDH 0000001c, RDT 0000001b, TDH 0000001b, TDT 0000001b (pasii de pornire: log e1000)
+  registre: CTRL 00100240, STATUS 40080443, CTRL_EXT 815a1027, EXTCNF_CTRL 002c0089, PHY_CTRL 0004000c, FWSM 60000040, FEXTNVM 08430a02, FEXTNVM4 20000007, RCTL 04008002, TCTL 000400fa, RDBAL 021ae000, RDBAH 00000000, RDH 00000010, RDT 0000000f, TDH 00000017, TDT 00000017 (pasii de pornire: log e1000)
   IPv4 x.x.x.x  masca x.x.x.x  ruta x.x.x.x  DNS x.x.x.x
 $ lista automata
 in lucru (/usb/auto/raport-20261225-1114.txt); ultimul rand pornit: [5/6] test-placa --baza --pas-q8-adunare-2 --viteza-513 --lot-513 6 --pasi-513 200 --rata-kronos --start-pachet --adunare-loturi-4 --zone-comune --fara-zone-moarte --rata-pe-pas
@@ -37,7 +37,11 @@ in lucru (/usb/auto/raport-20261225-1114.txt); ultimul rand pornit: [5/6] test-p
 
 ## Ultimele randuri importante din jurnal
 ```
-[1050.900] INFO  gpu: jurnal: valoare kt antrenare-mini urcarea arenei o data (us, placa) = 0x00000959
+[1183.820] INFO  gpu: jurnal: bar0 w 0x001700: 0x00013c40 <- 0x00013c50 => 0x00013c50
+[1184.160] INFO  gpu: jurnal: bar0 w 0x001700: 0x00013c50 <- 0x00013c60 => 0x00013c60
+[1184.520] INFO  gpu: jurnal: bar0 w 0x001700: 0x00013c60 <- 0x00013c70 => 0x00013c70
+[1184.860] INFO  gpu: jurnal: bar0 w 0x001700: 0x00013c70 <- 0x00013c80 => 0x00013c80
+[1185.220] INFO  gpu: jurnal: bar0 w 0x001700: 0x00013c80 <- 0x00013c90 => 0x00013c90
 ```
 
 ## Puntea Claude (ultimele randuri din /disk/raport/punte.txt, fara continut)
