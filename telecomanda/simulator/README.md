@@ -24,6 +24,7 @@
 | `proba_t1d.py` | proba T1-d: fișierul început se termină și cu fila ascunsă, fără control; nimic nou nu pornește (cu limitele scurtate; `fereastra` = cele 10 minute adevărate) |
 | `proba_t1e.py` | proba T1-e: fișierele rămase la rând pornesc doar când omul apasă |
 | `src/rulare.rs`, `proba_t2c.py` | lista care „lucrează” (`--rulare`, `--raport-lista`, `--avertizare`, cu `../avertizare`) și proba T2-c: controlul cu avertizare, cu pagina așa cum se predă (`--doar taste` pentru o singură parte; `--poze <dosar>`) |
+| `proba_t2e.py` | proba T2-e: avertizarea și fila ascunsă, împreună (`fereastra` = 6 minute adevărate) |
 | `src/cod.rs`, `proba_cod.py` | codul de control (`--cod`, `--tastatura`, cu `../cod`) și proba lui, cu pagina aprinsă doar aici |
 | `proba_azi.py` | proba T2-b: un OS care știe mai puțin (`--taste-azi`, `--memorie`, `--refuza`) și mărirea comodă pe telefon |
 | `proba_t5b.py` | proba T5-b: butoanele grele deoparte, modul scris mereu, trasul dincolo de margine, harta mică |
@@ -48,12 +49,14 @@ python3 proba_t1d.py                                             # ~6 minute; --
 python3 proba_t1e.py                                             # ~6 minute; --doar r5 pentru una singură; --poze <dosar>
 python3 proba_imperechere.py                                     # ~2 minute
 python3 proba_t2c.py                                             # ~4 minute
+python3 proba_t2e.py                                             # ~4 minute; --doar s2 pentru una singură; --poze <dosar>
 python3 proba_cod.py                                             # ~1 minut; --doar urme pentru una singură
 pip install zxing-cpp numpy pillow && python3 proba_patrat.py    # câteva secunde; și proba dinainte îl cere
 ./target/release/ab                                              # ~30 de secunde, cu calculatorul liber
 xvfb-run -a -s "-screen 0 1280x1024x24" python3 proba_t5.py     # ~2 minute; cere Xvfb și Chromium-ul întreg
 xvfb-run -a python3 proba_t1b.py fundal --minute 8              # 8 minute; și 11; și fundal-fisiere --minute 13
 xvfb-run -a python3 proba_t1d.py fereastra                       # ~15 minute
+xvfb-run -a python3 proba_t2e.py fereastra                       # ~7 minute
 xvfb-run -a -s "-screen 0 1280x1024x24" python3 proba_t2.py navigator   # ~2 minute; cere și Xvfb, setxkbmap, libXtst
 ```
 
@@ -449,3 +452,26 @@ Predicțiile: `../predictii/T2d.md`. Avertizarea: „da” de la centru, 24 dec,
 
 **Proba probei:** biblioteca stricată în 9 feluri și pagina în 5: toate prinse.
 **Neprobat aici:** OS-ul adevărat, QEMU; dacă tastatura telefonului adevărat propune să țină minte codul.
+
+## T2-e: avertizarea și fila ascunsă, împreună; probele lungi din nou (25 dec 2026) — SIMULARE în cloud
+Predicțiile: `../predictii/T2e.md`. Două goluri rămase după T2-d, nu un pas nou al cozii. S1 cu ceasul OS-ului de probă grăbit de 10 ori, restul cu cifrele adevărate; cifrele sunt de pe pagina care se predă.
+| Nr. | Ce | A ieșit | |
+|---|---|---|---|
+| S1 | control cu placa ocupată, fila ascunsă 5 minute | OS-ul de probă îl încheie la 296 s (± 10 s, din cauza ceasului grăbit), sesiunea rămâne; nicio intrare; pagina spune cât și ce s-a întâmplat | DA |
+| S2 | alt rând al listei cât e ascunsă, întoarcere după 27 s (calculator, telefon în picioare, mic, culcat) | **pagina de dinainte: vorba „a stat ascunsă” rămânea în spatele ferestrei, cum spunea predicția**; acum scrie în fereastră, totul încape fără derulare; nimic nu trece până la „știu” | DA, după reparație |
+| S3 | la fel, întoarcere după 64 s | controlul încheiat, fereastra închisă, vorba se vede | DA |
+| S4 | Esc întrebat, apoi fila ascunsă 8 s și 34 s | 8 s: la fel ca S2; 34 s: Esc n-a plecat, iar pagina de dinainte **nu o spunea**; acum „n-a plecat Esc: n-ai răspuns la timp” | DA, după reparație |
+| S5 | „da” ținut apăsat la ascundere; butoane apăsate de un program | niciun răspuns plecat; pe pagina de dinainte întrebarea dispărea, acum rămâne | DA, după reparație |
+| S6 | avertizarea cerută, încă fără control, ascunsă 10 s | se poate răspunde mai departe; niciun control de la sine | DA |
+| S7 | placa se eliberează cât e ascunsă | controlul rămâne, nicio fereastră, Esc merge fără întrebare | DA |
+| S8 | întrebarea vine la o clipă după întoarcere | vorba se citește și atunci; la o întrebare de mai târziu nu mai apare | DA |
+| L1 | fereastră adevărată, ascunsă 8 minute | aceeași sesiune, controlul rămâne, imaginea în 11 ms, copia identică | DA |
+| L2 | ascunsă 11 minute | închisă de pagină la 10 minute, legată din nou fără control | DA |
+| L3 | 30 MB în fiecare sens, ascunsă 13 minute | întregi, 402 s și 429 s | DA |
+| L4 | cele 10 minute adevărate, 48 MB și 45 MB | controlul încheiat la 600 s; fișierele întregi la 792 s și 808 s; sesiunea închisă la 810 s | DA |
+| L5 | fereastră adevărată, placa ocupată, ascunsă 6 minute | controlul încheiat la 299 s, sesiunea ține, vorba o spune | DA |
+| V | T0-d (`--scurt`), T1–T6, T2 în fereastră adevărată, T1-b – T1-e (T1-c și în fereastră), T2-b – T2-d, T5-b, împerecherea, decodorul | trec, unele cu probele lungi alături; C11 rămâne NU (6,3 cadre / s), știut | DA |
+
+**Ce n-a ieșit din prima:** prima reparație scria în vorbă „Răspunde întâi la întrebare”, iar vorba rămânea pe ecran și după răspuns; scoasă, apoi toate probele, și cele lungi, luate de la capăt. Două NU-uri au fost ale probei: apăsa ea însăși taste cât ținea butonul, iar orice tastă ridicată oprește ținerea (0 din 8 cu tastele ei, 8 din 8 fără).
+**Proba probei:** pagina stricată în 5 feluri (fără vorba în fereastră, deschisă deja sau venită după; răspunsuri lăsate să plece cât e ascunsă; Esc nespus; „ai în continuare controlul” peste o întrebare). Ultima a scăpat la început: proba nu se uita la vorba din spatele ferestrei; întărită, le prinde pe toate.
+**Neprobat aici:** iPhone-ul, unde fila ascunsă e oprită de tot; un OS adevărat; QEMU.

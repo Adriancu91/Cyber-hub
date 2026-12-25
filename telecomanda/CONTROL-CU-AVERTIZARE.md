@@ -24,6 +24,7 @@
 - O atingere din greșeală nu ajunge: butonul se umple cât îl ții și contează doar plin. Enter din reflex înseamnă „Renunț”.
 - „Știu” e bun **doar pentru rândul acela**. Dacă lista trece la alt rând, tastatura se oprește și avertizarea apare din nou; fără răspuns, controlul se încheie în 60 s.
 - Cât ai controlul și placa lucrează, antetul e **roșu**: „ai controlul, placa lucrează”.
+- Dacă fereastra te așteaptă când te întorci dintr-o altă aplicație, scrie în ea și cât a stat pagina ascunsă (T2-e).
 
 ## B. Piedicile
 | Piedica | Cum e făcută |
@@ -84,4 +85,4 @@ Pașii, unul câte unul: `avertizare/README.md`; forma pe fir: `PROTOCOL.md` §1
 | 3 | Fișierele așteaptă placa liberă? | da | **da** |
 | 4 | Codul de control, în plus față de cheie? | da | o hotărăște Adrian; până atunci pregătit, oprit și nelegat |
 
-**Probele:** `predictii/T2c.md`, `predictii/T2d.md`, `simulator/README.md` („T2-c”, „T2-d”). Totul **SIMULARE în cloud**.
+**Probele:** `predictii/T2c.md`, `predictii/T2d.md`, `predictii/T2e.md`, `simulator/README.md` („T2-c” – „T2-e”). Totul **SIMULARE în cloud**.

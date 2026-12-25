@@ -71,6 +71,7 @@
   #intreb::backdrop { background: rgb(0 0 0 / .65); }
   #intreb b { font-size: 18px; }
   #intreb p { margin: 6px 0; overflow-wrap: anywhere; }
+  #intreb-ascuns { padding: 4px 8px; border-left: 3px solid var(--mediu); font-size: 14px; }
   #intreb-ce { max-height: 4.2em; overflow: hidden; color: var(--slab); font-size: 14px; }
   #intreb ul { margin: 6px 0 12px; padding-left: 20px; font-size: 15px; }
   #intreb .doua { display: flex; gap: 14px; flex-wrap: wrap; }
@@ -296,6 +297,7 @@
   <div id="harta" aria-hidden="true" hidden><div></div></div>
   <dialog id="intreb" aria-labelledby="intreb-titlu">
     <b id="intreb-titlu"></b>
+    <p id="intreb-ascuns" hidden></p>
     <p id="intreb-ce"></p>
     <ul id="intreb-lista"></ul>
     <div class="doua"><button id="b-renunt">Renunț</button><button id="b-tine"></button></div>
@@ -1444,13 +1446,23 @@ if (typeof document !== "undefined") (() => {
     $("intreb-lista").replaceChildren(...lista.filter(Boolean).map((t) => Object.assign(document.createElement("li"), { textContent: t })));
     $("b-tine").textContent = "Ține apăsat: " + buton;
     ceasIntreb();
+    spuneAscunsa();
     if (!$("intreb").open) $("intreb").showModal();
     // An `Enter` or a space out of habit must not say yes.
     $("b-renunt").focus();
   }
 
+  // The window with the question covers `vorba`: that the page was hidden is then said in it (step T2-e), when it was open at
+  // the return or came right after.
+  function spuneAscunsa() {
+    if (!intreb || !aveaControl || document.hidden || performance.now() - ascunsPana > 6000) return;
+    $("intreb-ascuns").textContent = `Pagina a stat ascunsă ${durata(catAscunsa())}; în timpul acesta n-a plecat nimic.`;
+    $("intreb-ascuns").hidden = false;
+  }
+
   function ascundeIntrebarea() {
     lasa();
+    $("intreb-ascuns").hidden = true;
     intreb = null;
     if (ses) ses.pauza = false;
     if ($("intreb").open) $("intreb").close();
@@ -1469,7 +1481,7 @@ if (typeof document !== "undefined") (() => {
 
   function raspunde(da, why) {
     const q = intreb;
-    if (!q) return;
+    if (!q || (ses.tacuta && !why)) return; // hidden: only the time that runs out closes it
     tine(cifre.intrebari, [performance.now(), da ? "da" : "nu", q.nr]);
     ascundeIntrebarea();
     ses.rand((da ? (q.fel === "avz" ? "stiu " : "da ") : "nu ") + q.nr);
@@ -1477,12 +1489,13 @@ if (typeof document !== "undefined") (() => {
     if (q.fel === "avz") {
       if (!control) lucru = null;
       mesaj((why ? why + ": " : "") + (control ? "dau controlul înapoi" : "nu mai cer controlul"));
-    } else anunta(`${why ? why + ": " : ""}n-am trimis ${q.ce}`);
+    } else if (ses.tacuta) rupt += `; n-a plecat ${q.ce}: n-ai răspuns la timp`; // said at the return
+    else anunta(`${why ? why + ": " : ""}n-am trimis ${q.ce}`);
   }
 
   // The button counts only when held down until it is full.
   function tineApasat() {
-    if (apasatDe || !intreb) return;
+    if (apasatDe || !intreb || ses.tacuta) return;
     $("b-tine").classList.add("plin");
     apasatDe = setTimeout(() => raspunde(true), APASAT);
   }
@@ -1940,10 +1953,12 @@ if (typeof document !== "undefined") (() => {
     const s = ses, nr = ++intoarceri;
     aratRamase();
     if (!s || !s.tacuta) return;
+    ceasIntreb();              // its time may have run out while the clock of the page stood
     if (s.stare === "sesiune" && (aveaControl || lasate.length)) {
-      anunta(`pagina a stat ascunsă ${durata(catAscunsa())}` + (control ? "; în timpul acesta n-a plecat nicio tastă și niciun clic. Ai în continuare controlul" : !aveaControl ? "" :
+      anunta(`pagina a stat ascunsă ${durata(catAscunsa())}` + (control ? "; în timpul acesta n-a plecat nicio tastă și niciun clic" + (intreb ? "" : ". Ai în continuare controlul") : !aveaControl ? "" :
         s.termina ? `; după ${durata(ASCUNS_MAX)} controlul s-a încheiat, îl ceri din nou de la „Comenzi”` : "; între timp controlul s-a încheiat (de ce, scrie la „Comenzi”)") +
         rupt + despreFisiere());
+      spuneAscunsa();
     }
     requestAnimationFrame(() => requestAnimationFrame(() => {
       if (nr !== intoarceri || s !== ses) return;
