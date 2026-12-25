@@ -40,6 +40,10 @@ azi încoace → **nu intră** (s-ar putea să fie revizuit după 2022) și se s
 `latex_text --iesire <dosar> --sursa ModEL --licenta "CC BY 4.0, Tony R. Kuphaldt" mod_*.latex`.
 **Predicția (scrisă acum, din rularea mea pe aceleași fișiere):** 7 module intră, 8 ies ca prea scurte (R3, sub 1.000
 de cuvinte), 31.429 de cuvinte; `numaratori.json` → `biblioteca/manifeste/model-vechi.json`, cu sumele.
+**Notă (25 dec, 03:50):** pasul 1 n-a mai fost nevoie (pasul 0 a găsit o copie din 2018, `manifeste/model-vechi.json`). Rulat azi din nou
+pe aceleași 15 fișiere (sumele bune): cu `latex_text` de acum ies **31.649 de cuvinte** (MĂSURAT); diferența față de 31.429 vine
+din schimbările făcute în `latex_text` după scrierea rețetei, înainte de tura de la 03:36 (programul de la 03:05 dă tot
+31.649; tura de la 03:36 a schimbat doar „Thevenin” → „Thévenin”), nu din fișiere. Dacă pasul 1 se face vreodată, cifra de așteptat e 31.649.
 
 ## 3. Ce intră în hub
 Doar manifestul (adresele, licența, data, octeții, SHA-256, numărătorile). Textul rămâne pe TUF. Pe raft intră abia

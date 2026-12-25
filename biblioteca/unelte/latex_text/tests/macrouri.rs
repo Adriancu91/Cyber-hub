@@ -76,4 +76,6 @@ fn r8_argument_optional_si_formula_goala() {
     assert_eq!(desfa("vezi \\GrEq[f]{(\\zeta)}.", &m, &mut n), "vezi $(\\zeta)$.");
     assert_eq!(desfa("x \\PadTo{\\text{y}}{}z", &m, &mut n), "x z");
     assert_eq!(desfa("\\Unde[aici] gata", &m, &mut n), "[aici] gata");
+    let m = citeste("PageSep\t1\tt\t\n").unwrap();
+    assert_eq!(desfa("of only\n\\PageSep{2}\na part\n\nNou.", &m, &mut n), "of only\na part\n\nNou.");
 }

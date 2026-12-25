@@ -117,7 +117,7 @@ proba a șasea (paragrafe scurte): 27 din 30.
   (de ex. Russell și Whitehead, *Principia mathematica*; Gilbreth; Hazlitt; traducerea Edghill a *Categoriilor*;
   culegerile de cuvinte încrucișate), 6 cu anul morții nescris (de ex. Lozo, *Sequential Problem Solving*, n. 1941),
   6 fără niciun an, 1 anonimă, 3 puse după 2022 (Jevons, *The Principles of Science*; Markun; Swinburne — **Î36**).
-  4 alese au doar TeX / PDF (Boole, Rouse Ball): rămân pentru `latex_text`.
+  4 alese au doar TeX / PDF (Boole, Rouse Ball): două (Boole) sunt în §4d; Rouse Ball rămâne pentru G3, 69512 iese.
 - **Cititorul:** `unelte/gutenberg_text` (Rust, fără dependențe, 5 teste pe fragmente inventate), regulile G0–G15
   scrise în capul programului și mai jos. Toată proba de 39 de cărți trece în ~1 s (MĂSURAT).
 
@@ -161,3 +161,47 @@ jurnalul pe TUF; în hub doar numărătoarea.
   nou; în lista titlurilor Wikisource RO (`rowikisource-20261201-all-titles-in-ns0`, 19.217 titluri, MĂSURAT) singurul
   titlu de logică e un curs universitar din 1929–1930 — autorul și cine l-a notat nu le-am citit; de verificat la B3
   (regula celor 70 de ani). API-ul Wikisource nu l-am folosit: `robots.txt` lor oprește `/w/`.
+
+## 4d. Cele două cărți ale lui Boole, din LaTeX — `retete/gutenberg-en/RETETA-BOOLE-TEX.md`
+Scris 25 dec, 03:36–04:00. **Pe scurt, pentru Adrian:** cărțile cu care a început logica de azi a calculatoarelor:
+George Boole, *The Mathematical Analysis of Logic* (1847) și *An Investigation of the Laws of Thought* (1854). Le-au
+transcris voluntarii în LaTeX (sunt pline de formule), de aceea n-au intrat în §4. **148.128 de cuvinte** (MĂSURAT),
+1,16 MB de adus. Probele: 27 → 29 → **30 / 30** (paragrafe lungi) și **30 / 30** (scurte).
+- **Licența și regulile site-ului:** ca la §4 (în rețetă). Boole a murit în 1864.
+- **Afară (MĂSURAT):** *The Calculus of Logic* (69512) — formulele sunt imagini, textul rămâne cu goluri; Rouse Ball
+  (26839) — se poate, dar cere o tură a lui (rețeta G3).
+- **Cititorul:** `unelte/latex_text`, cu regula nouă **R10** (`--gutenberg`) și cu tabelele macrourilor scrise de mine din
+  capul fiecărui fișier (`retete/logica-en/boole-*.tsv`). Formulele rămân în LaTeX, ca la *forall x*.
+
+### 4d-a. Regulile noi (aceleași la fiecare rulare)
+**R10** doar textul dintre `*** START OF` și `*** END OF` (după scoaterea comentariilor TeX — la 36884 primul `START`
+e într-un comentariu); rândurile de pagină ale corectorilor (`---File: 001.png---`) afară; paragraful cu transliterare
+grecească (`\textgreek{…}`) sau cu un citat grecesc scris cu literele formulelor (`\varsigma`, accente pe litere
+grecești) afară, ca G7e; nota voluntarilor (pomenește „Distributed Proofreaders”, „transcriber” sau site-ul) afară;
+`\[ … \]` păstrată ca `$$ … $$`. **Îndreptări generale în `latex_text`** (le folosesc toate cărțile): capetele de rând
+CR LF (fără ele paragrafele se lipeau); `\chapter[scurt]{lung}` își ia titlul; capitolul „Contents” iese (R1);
+`\setcounter{…}{…}` are două argumente; `\\[2pt]` își pierde spațiul; notele de subsol trec prin aceleași reguli ca
+textul (formulele mari păstrate, mediile scoase); `\ae`, `\oe`, `\ss` și accentele `\`{a}`, `\'e` … devin litere;
+la R8: argument opțional (`o1`, `#0`), macroul de formulă gol nu lasă `$$`, macroul fără text singur pe rând nu face
+paragraf nou, mediile AMS (`alignat*`, `gather*` …) sunt formule. 25 de teste pe fragmente inventate.
+**Ce a schimbat la rețetele vechi (MĂSURAT, rulate azi din nou):** *forall x* — 39.799 → **39.790** de cuvinte, doar
+resturi de marcaj scoase (titlul `[Other symbolic notation]`, cuvintele `OLDeargnum`, `enumi`, `Example` rămase din
+`\setcounter`); ModEL (M3) — același număr de cuvinte, un singur loc schimbat („Thevenin” → „Thévenin”).
+**Ce n-am îndreptat (rar, scris aici cinstit):** la 36884 cele 2 paranteze scrise `\(` `\)` (autorul le cere drepte)
+se pierd; `\Uproman`, `\Cube` sunt ale lui Rouse Ball (G3).
+
+### 4d-b. Probele (citite de mine)
+| proba | regulile | sămânța | curate | resturile |
+|---|---|---|---|---|
+| 1 (lungi) | R10 fără îndreptările de mai jos | 20270104 | **27 / 30** | un citat grecesc în literele formulelor; un `0` din `\setcounter`; un paragraf rupt de `\PageSep{2}` |
+| 2 (lungi) | + greaca în formule, `\setcounter`, macroul gol pe rând | 20270105 | **29 / 30** | „phnomena” (`\ae` pierdut) |
+| 3 (lungi) | + `\ae`, accentele | 20270106 (+ 1 din 20270107, în locul unei dubluri cu proba 1) | **30 / 30** — predicția (≥ 28, scrisă la 03:52) a ținut | — |
+| 4 (scurte, < 25 cuv.) | ca la 3 | 20270108 | **30 / 30** | titluri, formule singure pe rând, fraze scurte |
+Numărătoarea pe felurile din `CLAUDE.md` (proba 3): curate 30; cu resturi 0; altă limbă 0 (latina și italiana din
+note sunt citatele autorului); bănuială de text generat sau tradus automat 0; dubluri 0; greșite sau învechite: 0 de
+semnalat — e logică și probabilitate din 1854; capitolele de la sfârșit despre probabilitatea hotărârilor juraților și
+despre „natura științei” sunt ale vremii lor (Î37 b). **De știut:** capitolul XIII al cărții din 1854 analizează
+logic argumentele lui Clarke și Spinoza despre existența lui Dumnezeu — subiect delicat (punctul 3), Î37 (a).
+**Îndreptările voluntarilor:** în 36884 voluntarii au îndreptat greșelile de tipar ale ediției (`\Typo`, 25 de locuri),
+au adus scrierea la una singură (`\Chg`, 9) și au pus semne de punctuație lipsă (`\Add`, 105) — tabelul ia forma
+îndreptată de ei (Î37 c). Îndreptări de-ale mele: 0.

@@ -173,3 +173,10 @@ fn capetele_de_rand_crlf() {
     let m = scoate("Primul paragraf\r\naici.\r\n\r\nAl doilea.\r\n");
     assert_eq!(m.capitole[0].paragrafe, vec!["Primul paragraf aici.".to_string(), "Al doilea.".to_string()]);
 }
+
+/// 25 dec 2026: literele legate și accentele scrise cu comenzi.
+#[test]
+fn accentele_si_literele_legate() {
+    let m = scoate("Cyclop\\ae dia, ph\\ae nomena, citt\\`{a}, caf\\'e, na\\\"{\\i}ve.");
+    assert_eq!(m.capitole[0].paragrafe, vec!["Cyclopædia, phænomena, città, café, naïve.".to_string()]);
+}

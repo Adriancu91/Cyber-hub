@@ -283,6 +283,12 @@ pub fn nota_voluntari(p: &str) -> bool {
     m.contains("distributed proofreaders") || m.contains("transcriber") || m.contains("project gutenberg")
 }
 
+/// R10: text grecesc scris cu literele grecești ale formulelor (`\acute{\omega}\varsigma …`): sigma de la sfârșit de
+/// cuvânt (`\varsigma`) sau accentele puse pe litere grecești nu apar în formulele cărților noastre, doar în citatele grecești.
+pub fn greaca_in_formula(p: &str) -> bool {
+    p.contains("\\varsigma") || p.contains("\\acute{\\") || p.contains("\\grave{\\") || p.contains("\\tilde{\\")
+}
+
 /// R10: formula mare `\[ … \]` se scrie `$$ … $$` (același înțeles în LaTeX), ca s-o păstreze regula R4; `\\[2pt]`
 /// (rând nou cu spațiu) rămâne cum e.
 pub fn formula_mare_dolari(t: &str) -> String {
@@ -368,11 +374,25 @@ fn desface(s: &str, n: &mut Numaratori, extra: &[String], liste: Option<&[String
                     "\\" => { o.push('\n'); let _ = r.optional(); }
                     "&" | "%" | "$" | "#" | "_" | "{" | "}" => o.push_str(&nume),
                     "ldots" | "dots" => o.push('…'),
+                    // literele legate și accentele scrise cu comenzi (25 dec 2026; până atunci litera se pierdea)
+                    "ae" | "AE" | "oe" | "OE" | "ss" => {
+                        o.push(match nume.as_str() { "ae" => 'æ', "AE" => 'Æ', "oe" => 'œ', "OE" => 'Œ', _ => 'ß' });
+                        r.sari_spatii();
+                    }
+                    "`" | "'" | "^" | "\"" | "~" => {
+                        let l = if r.i < r.b.len() && r.b[r.i] == '{' { r.grup().unwrap_or_default() }
+                            else if r.i < r.b.len() { let c = r.b[r.i]; r.i += 1; String::from(c) } else { String::new() };
+                        o.push_str(&accent(nume.chars().next().unwrap_or(' '), &l));
+                    }
                     "copyright" => o.push('©'),
                     " " => o.push(' '),
                     "par" => o.push_str("\n\n"),
                     x if CU_LUNGIME.contains(&x) => r.sari_lungime(),
-                    x if ARG_AFARA.contains(&x) => { let _ = r.optional(); let _ = r.grup(); }
+                    x if ARG_AFARA.contains(&x) => {
+                        let _ = r.optional(); let _ = r.grup();
+                        // `\setcounter{equation}{0}`: două argumente (25 dec 2026)
+                        if x == "setcounter" || x == "addtocounter" { let _ = r.grup(); }
+                    }
                     _ => { r.sari_spatii(); let _ = r.optional(); }
                 }
             }
@@ -403,6 +423,27 @@ fn desface(s: &str, n: &mut Numaratori, extra: &[String], liste: Option<&[String
         }
     }
     o
+}
+
+/// Litera cu accentul scris cu o comandă TeX (`\`{a}` → „à”): formele gata făcute pentru literele obișnuite, altfel
+/// litera urmată de semnul de accent (Unicode, „combining”).
+pub fn accent(a: char, l: &str) -> String {
+    const T: &[(char, &str, &str)] = &[
+        ('`', "aeiouAEIOU", "àèìòùÀÈÌÒÙ"), ('\'', "aeiouyAEIOUY", "áéíóúýÁÉÍÓÚÝ"), ('^', "aeiouAEIOU", "âêîôûÂÊÎÔÛ"),
+        ('"', "aeiouyAEIOU", "äëïöüÿÄËÏÖÜ"), ('~', "anoANO", "ãñõÃÑÕ"),
+    ];
+    let l = l.trim();
+    let l = if l == "\\i" { "i" } else { l };
+    let mut c = l.chars();
+    let (Some(x), None) = (c.next(), c.next()) else { return String::from(l) };
+    let x = if x == 'ı' { 'i' } else { x };
+    for (s, din, in_) in T {
+        if *s == a {
+            if let Some(k) = din.chars().position(|y| y == x) { return in_.chars().nth(k).map(String::from).unwrap_or_default(); }
+        }
+    }
+    let semn = match a { '`' => '\u{300}', '\'' => '\u{301}', '^' => '\u{302}', '~' => '\u{303}', _ => '\u{308}' };
+    let mut o = String::from(x); o.push(semn); o
 }
 
 /// R4b: textul unui `\texttt{…}`: doar caracterele scăpate (`\_`, `\%`, `\&`, `\#`, `\$`, `\{`, `\}`) se desfac;
@@ -532,6 +573,7 @@ fn filtreaza_r3(v: Vec<String>, n: &mut Numaratori, g: bool) -> Vec<String> {
         if sablon_concepte(&p) { n.paragrafe_r7 += 1; continue; }
         if p.contains(MARCA_GREACA) { n.greaca_r10 += 1; continue; }
         if g && nota_voluntari(&p) { n.voluntari_r10 += 1; continue; }
+        if g && greaca_in_formula(&p) { n.greaca_r10 += 1; continue; }
         o.push(p);
     }
     o

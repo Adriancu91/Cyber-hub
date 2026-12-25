@@ -326,7 +326,8 @@ Rețeta `retete/logica-en/RETETA-FORALLX.md`: 9 fișiere LaTeX din depozitul pub
 din 2017. Curățarea e programul nostru (`latex_text` cu R8 + R4c + R9 și tabelul macrourilor scris de mine), fără altă
 descărcare. **Proba a treia: 29 / 30 curate** (singurul rest îndreptat prin program și verificat). **Cer:** (1) aducerea
 (e a lui Adrian; intră în aprobarea dinainte pentru descărcările mici, dacă o dă); (2) raftul „logică (en)” socotit
-**gata** după aducere și după ce Laboratorul vede cifrele așteptate (39.799 de cuvinte). **Variante:** (a) da la amândouă;
+**gata** după aducere și după ce Laboratorul vede cifrele așteptate (39.799 de cuvinte; **din 25 dec 03:50: 39.790**,
+fiindcă `latex_text` scoate acum 9 cuvinte de marcaj rămase — `rafturi/rationament-fapte.md` §4d-a). **Variante:** (a) da la amândouă;
 (b) da la aducere, „gata” abia după cititori; (c) nu acum. **Recomand (a):** cartea e mică, curată, fără date personale,
 iar proba a ținut pragul de 9 din 10.
 
@@ -349,3 +350,21 @@ Probele citite: 28/30 (paragrafe lungi), 27/30 (scurte). **Cer patru lucruri:**
   peste 70 de ani, cu autori care trimiteau ghicitori la ziar); (2) le scoatem (152.681 de cuvinte, 5,8 %, MĂSURAT);
   (3) scoatem doar ghicitorile cu „By …”. **Recomand (2)** până răspunde centrul — e mai strict; rețeta le are, dar
   Laboratorul le poate lăsa afară dintr-o listă (cifrele fără ele: 2.480.797 de cuvinte, MĂSURAT).
+
+## Î37 (aprobare + păreri, punctele 3, 4, 5, 7) — cele două cărți ale lui Boole, din LaTeX (Project Gutenberg, engleză)
+Rețeta `retete/gutenberg-en/RETETA-BOOLE-TEX.md`: **2 fișiere, 1,16 MB** (MĂSURAT, cu SHA-256), din aceeași oglindă ca G1;
+curățate cu `latex_text` (regula nouă R10) → **148.128 de cuvinte**. Probele citite: 30/30 (lungi, a treia probă) și
+30/30 (scurte). **Cer:**
+- **aducerea pe TUF** (a lui Adrian: sursă nouă, punctul 7; foarte mică; Boole a murit în 1864 — intră în aprobarea
+  dinainte pentru descărcările mici, dacă o dă);
+- **(a) religia ca subiect al unei analize logice (punctul 3):** capitolul XIII al cărții din 1854 („Clarke and Spinoza”,
+  10.251 de cuvinte, MĂSURAT) pune în ecuații argumentele lor despre existența lui Dumnezeu, ca
+  exercițiu de logică; nu predică nimic. **Variante:** (1) rămâne, cu semnul `DELICAT` pe capitol; (2) capitolul afară.
+  **Recomand (1):** e chiar felul de raționament pe care îl vrem (premise → concluzie), iar Platon și Bacon sunt deja în G1;
+- **(b) fapte vechi (punctul 4):** capitolele despre probabilitatea hotărârilor juraților și despre statistici (1854) au
+  cifrele și ipotezele vremii. **Recomand** ca la Î36 (b): se iau, cu anul cărții scris în `texte.jsonl`;
+- **(c) îndreptările voluntarilor (punctul 5):** la 36884 voluntarii au îndreptat 25 de greșeli de tipar, au adus 9
+  scrieri la una și au pus 105 semne de punctuație (fiecare marcată în sursă, deci se poate alege). **Variante:**
+  (1) forma îndreptată de ei (cum e acum); (2) forma tipărită în 1847 (o schimbare de o literă în tabel: `#2` → `#1`).
+  **Recomand (1):** sunt îndreptări de om, mărunte, scrise deschis; nu le-am făcut eu;
+- **„gata”** pentru amândouă (punctul 8), după aducere și după ce Laboratorul vede cifrele așteptate.

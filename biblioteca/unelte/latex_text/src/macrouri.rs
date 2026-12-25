@@ -297,6 +297,12 @@ impl<'a> D<'a> {
                 _ => {
                     let x = self.inlocuieste(mc, &args, &opt);
                     let x = self.desfa(&x, formula, adanc + 1);
+                    // un macrou fără text singur pe rândul lui (`\PageSep{2}`) nu face rând gol, deci nici paragraf nou
+                    // (25 dec 2026)
+                    if x.is_empty() && (o.ends_with('\n') || o.is_empty()) {
+                        while k < b.len() && (b[k] == ' ' || b[k] == '\t') { k += 1; }
+                        if k < b.len() && b[k] == '\n' { k += 1; }
+                    }
                     o.push_str(&x);
                     if termina_in_comanda(&x) && k < b.len() && e_litera(b[k]) { o.push(' '); }
                     self.n.desfacute += 1;

@@ -39,7 +39,8 @@ cd biblioteca/unelte/latex_text && cargo build --release && cargo test --release
   --sursa forallx-1.40 --licenta "CC BY 4.0, P.D. Magnus, forall x (fecundity.com/logic); marcajul scos" \
   <dosar>/forallx-ch1-intro.tex … <dosar>/forallx-app-notation.tex
 ```
-**Așteptat (MĂSURAT aici, aceleași fișiere, commitul `latex_text` din această sesiune):** 7 module, **39.799 de cuvinte**,
+**Așteptat (MĂSURAT aici, aceleași fișiere; îndreptat 25 dec 03:50 după schimbările din `latex_text`, `rafturi/rationament-fapte.md`
+§4d-a — înainte: 39.799):** 7 module, **39.790 de cuvinte**,
 6 paragrafe-șablon scoase (R2), 103 medii scoase (demonstrații, tabele), 69 de paragrafe care anunțau o demonstrație
 scoase (R5), 4.243 de macrouri desfăcute, 79 de exemple numerotate, 170 de trimiteri rezolvate. Altă cifră → mă uit
 înainte de orice. În hub vine doar `numaratori.json`, ca `biblioteca/manifeste/forallx-1.40.json`.
