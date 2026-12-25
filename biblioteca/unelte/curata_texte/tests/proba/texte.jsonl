@@ -1,0 +1,4 @@
+{"id": 1, "title": "Unu", "autor": "Cineva", "regula_70": "intra", "categorii": ["x"], "text": "Aşa e ţara mea, cu dealuri şi cu văi. \nAcasă."}
+{"id": 2, "title": "Doi", "autor": "Altcineva", "regula_70": "intra", "categorii": [], "text": "Le petit chat dort sur la chaise près de la fenêtre. Nous sommes allés au marché avec nos voisins pour acheter des légumes frais. Il pleuvait beaucoup, mais personne ne voulait rentrer à la maison avant le dîner."}
+{"id": 3, "title": "Trei", "regula_70": "nu_intra", "text": "Un text care nu trece regula celor 70 de ani."}
+{"id": 4, "title": "Patru", "autor": "Cineva", "regula_70": "intra", "text": "Râul curge lin pe sub sălcii bătrâne, iar noi stăm pe mal."}

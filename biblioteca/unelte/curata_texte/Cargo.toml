@@ -1,0 +1,14 @@
+[package]
+name = "curata_texte"
+version = "0.1.0"
+edition = "2021"
+description = "Ruleaza regulile curatare (e25-note, REGULI-CURATARE.md §1, §2, §2b) pe fiecare text dintr-un JSONL; doar unelte de-ale noastre"
+license = "MIT"
+publish = false
+
+[lib]
+path = "src/lib.rs"
+
+[dependencies]
+curatare = { path = "../../../echipa-25/e25-note/curatare" }
+aduna_set = { path = "../aduna_set" }
