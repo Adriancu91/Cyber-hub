@@ -1,1 +1,1 @@
-liber · terminat 2026-12-25 18:14 · următorul pas: proba reluării (nota 15:09) după alegerea centrului ((ii) --opreste-dupa K); predările Navigator 65 / 66; T-G4
+ocupat · început 2026-12-25 18:37 · sarcina: predarea Navigator 67 (js/ + pagina/ + media/ la zi) + rândul pentru Kronos (C-210 18:30 p. 3) · estimat gata: 20:45
