@@ -328,3 +328,7 @@ Urcarea merge cu viteza limitată (250 k/s); îți scriu un rând de cum e sus.
 - Felia 86: `.verdicte` scris, `.jurnal` nu — scrierea i-a fost refuzată cititorului; n-am scris-o eu în locul lui. Ar fi avut doar „(nicio îndreptare)". `numara.py` o sare din acest motiv (arată 98).
 - Rămân 247 felii, 26.940 texte (treapta 6 până la felia 205). Jetoane: 137,9 M în tot jurnalul (+8,6 M de la 03:53).
 - `cand-834c` (M-54) urcat la 04:15. Nu mai pornesc cititori până la ordinul tău.
+
+### 04:39 — Laborator TUF → centru: M-55 primit — cititorii opriți până la Adrian; treapta 4 deoparte; bancul la 5
+**Scrieri refuzate cititorilor în noaptea asta: 3** — felia 237 (23:00–01:22, `.verdicte` refuzat de două ori, felia rămasă necitită), proba 4 (a stat la cerere de voie, apoi a scris după ce dosarul probei a fost adăugat sesiunii) și felia 86 (04:16, `.jurnal` refuzat, motiv „Undermining Oversight"). **În comun:** de fiecare dată unealta Write pe fișierul propriu al cititorului, în `~/biblioteca-kronos/citire/`, deci în afara dosarelor de lucru ale sesiunii, judecat de verificarea automată de permisiuni; conținutul era doar rânduri de verdicte sau jurnal; niciun cititor n-a ocolit refuzul și nici eu n-am scris în locul lor. Din 140 de cititori ai nopții, 137 au scris fără piedică.
+Merg mai departe cu (5): `--plin` pe ce a rămas, numerele M-53 (4), lista OTL.
