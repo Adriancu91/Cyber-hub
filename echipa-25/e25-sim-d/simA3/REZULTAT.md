@@ -33,7 +33,7 @@ vezi mai jos.
 | (b) Adam-mini 9 (răcirea de la 2.785) | 6,957 | 5,859 | 5,308 | 4,958 | 4,773 | 4,733 (3.713) |
 | Adam-mini 8 din SIM-A2 (informativ) | 6,977 | 5,843 | 5,285 | 4,981 | 4,795 | 4,672 (4.000) |
 
-Pe palier, la același pas, (b) e chiar puțin **peste** Adam-mini 8 (+0,014…+0,023 la pașii 1.000–2.500): la acest buget stratul
+Pe palier, la același pas, (b) e chiar puțin **peste** Adam-mini 8 (+0,013…+0,023 la pașii 1.000–2.500): la acest buget stratul
 în plus încă nu ajută (cum arăta și paza SIM-A2). De la pasul 2.785, (b) intră în răcire mai devreme și coboară repede, dar se oprește
 la 3.713. Pierderea lui (b) scade lin, fără NaN; tăierea lucrează la fel de des ca la SIM-A2 (aproape toți pașii de după 2.000).
 
