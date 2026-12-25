@@ -107,3 +107,20 @@ fn json_scris_si_citit_inapoi() {
     assert_eq!(o, "\"a\\\"b\\\\c\\nd\\u0001ș\"");
     assert_eq!(json::citeste(&o).unwrap(), json::Val::Sir("a\"b\\c\nd\u{1}ș".into()));
 }
+
+#[test]
+fn randurile_de_rezumat_si_jurnalele_goale() {
+    use aduna_set::{e_jurnal_gol, e_rezumat, lasa_neindreptat};
+    assert!(e_rezumat("REZUMAT · 82 texte · 40.120 cuvinte"));
+    assert!(e_rezumat("Rezumat felie 3 | PĂSTREZ 10"));
+    assert!(!e_rezumat("1#1 · 200 · PĂSTREZ · - · 0"));
+    assert!(e_jurnal_gol("(nicio îndreptare)"));
+    assert!(e_jurnal_gol("5#1 · (nicio îndreptare)"));
+    assert!(e_jurnal_gol("Nicio indreptare."));
+    assert!(!e_jurnal_gol("1#1 · 3 · sti · știi · diacritice"));
+    assert!(!e_jurnal_gol("1#1 · 3 · nicio îndreptare"));
+    // Î44 (b): o singură îndreptare, sub 100 de cuvinte
+    assert!(lasa_neindreptat(1, 99));
+    assert!(!lasa_neindreptat(1, 100));
+    assert!(!lasa_neindreptat(2, 50));
+}

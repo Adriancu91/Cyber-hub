@@ -14,7 +14,7 @@
 //! Ieșirea: `set.jsonl` (`id`, `parte` A/B, `text`), `afara.tsv` (id, motiv, cuvinte — fără text), `numaratori.json`
 //! (doar numere). Cod de ieșire 0; 1 la o eroare de citire; 3 dacă îndreptările trec de 1 % din cuvintele setului.
 use aduna_set::{
-    alege_b, amprenta, aplica, json, loc, numar_cuvinte, peste_unu_la_suta, rand_jurnal, rand_verdict, Indreptare, Loc,
+    alege_b, amprenta, aplica, e_jurnal_gol, e_rezumat, json, lasa_neindreptat, loc, numar_cuvinte, peste_unu_la_suta, rand_jurnal, rand_verdict, Indreptare, Loc,
     Nepotrivire, Verdict,
 };
 use std::collections::{BTreeMap, HashMap, HashSet};
@@ -91,10 +91,14 @@ fn main() {
 
     // verdictele (ultimul câștigă)
     let mut verdicte: HashMap<String, (usize, Verdict)> = HashMap::new();
-    let (mut rv, mut rv_rele) = (0usize, 0usize);
+    let (mut rv, mut rv_rele, mut rv_rezumat) = (0usize, 0usize, 0usize);
     for f in &verd {
         for r in randuri(f) {
             if r.trim().is_empty() {
+                continue;
+            }
+            if e_rezumat(&r) {
+                rv_rezumat += 1;
                 continue;
             }
             match rand_verdict(&r) {
@@ -109,10 +113,14 @@ fn main() {
     // jurnalul
     let mut jurnal: HashMap<String, Vec<Indreptare>> = HashMap::new();
     let mut jurnal_stricat: HashSet<String> = HashSet::new();
-    let (mut rj, mut rj_rele) = (0usize, 0usize);
+    let (mut rj, mut rj_rele, mut rj_gol) = (0usize, 0usize, 0usize);
     for f in &jur {
         for r in randuri(f) {
             if r.trim().is_empty() {
+                continue;
+            }
+            if e_jurnal_gol(&r) {
+                rj_gol += 1;
                 continue;
             }
             match rand_jurnal(&r) {
@@ -187,6 +195,7 @@ fn main() {
     let mut cand: Vec<Candidat> = Vec::new();
     let (mut texte, mut rc_rele, mut dubluri, mut cuv_altfel) = (0usize, 0usize, 0usize, 0usize);
     let (mut ind_texte, mut ind_cuv, mut ind_randuri) = (0usize, 0usize, 0usize);
+    let (mut lasate_texte, mut lasate_cuv) = (0usize, 0usize);
     let mut cu_verdict: HashSet<String> = HashSet::new();
     for f in &citit {
         for r in randuri(f) {
@@ -251,13 +260,20 @@ fn main() {
                 match aplica(&text, js) {
                     Ok((o, at)) => {
                         if peste_unu_la_suta(at, n) {
-                            scoate(&mut afara, &id, "INDREPTARI_PESTE_1", n);
-                            continue;
+                            if lasa_neindreptat(js.len(), n) {
+                                // Î44 (b): rămâne cum l-a scris omul
+                                lasate_texte += 1;
+                                lasate_cuv += n;
+                            } else {
+                                scoate(&mut afara, &id, "INDREPTARI_PESTE_1", n);
+                                continue;
+                            }
+                        } else {
+                            ind_texte += 1;
+                            ind_cuv += at;
+                            ind_randuri += js.len();
+                            text = o;
                         }
-                        ind_texte += 1;
-                        ind_cuv += at;
-                        ind_randuri += js.len();
-                        text = o;
                     }
                     Err(e) => {
                         let m = match e {
@@ -313,13 +329,13 @@ fn main() {
     }
     mot.push('}');
     let js = format!(
-        "{{\n  \"program\": \"aduna_set 0.1.0\",\n  \"doza_b_procente_din_cuvinte\": {},\n  \"saminta\": {},\n  \"texte_citite\": {},\n  \"randuri_citit_stricate\": {},\n  \"dubluri_de_id\": {},\n  \"randuri_verdict\": {},\n  \"randuri_verdict_stricate\": {},\n  \"verdicte_fara_text\": {},\n  \"cuvinte_altfel_decat_la_cititor\": {},\n  \"randuri_jurnal\": {},\n  \"randuri_jurnal_stricate\": {},\n  \"randuri_noi_stricate\": {},\n  \"examene_pe_lista\": {},\n  \"set\": {{\"A\": {{\"texte\": {}, \"cuvinte\": {}}}, \"B\": {{\"texte\": {}, \"cuvinte\": {}}}, \"cuvinte\": {}, \"b_la_suta_din_cuvinte\": {:.3}}},\n  \"indreptari\": {{\"texte_atinse\": {}, \"randuri\": {}, \"cuvinte_atinse\": {}, \"la_suta_din_set\": {:.4}, \"peste_1_la_suta_la_raft\": {}}},\n  \"afara\": {}\n}}\n",
-        doza, saminta, texte, rc_rele, dubluri, rv, rv_rele, verdicte_fara_text, cuv_altfel, rj, rj_rele, rn_rele,
+        "{{\n  \"program\": \"aduna_set 0.2.0\",\n  \"doza_b_procente_din_cuvinte\": {},\n  \"saminta\": {},\n  \"texte_citite\": {},\n  \"randuri_citit_stricate\": {},\n  \"dubluri_de_id\": {},\n  \"randuri_verdict\": {},\n  \"randuri_verdict_stricate\": {},\n  \"randuri_rezumat\": {},\n  \"verdicte_fara_text\": {},\n  \"cuvinte_altfel_decat_la_cititor\": {},\n  \"randuri_jurnal\": {},\n  \"randuri_jurnal_stricate\": {},\n  \"randuri_jurnal_fara_indreptari\": {},\n  \"randuri_noi_stricate\": {},\n  \"examene_pe_lista\": {},\n  \"set\": {{\"A\": {{\"texte\": {}, \"cuvinte\": {}}}, \"B\": {{\"texte\": {}, \"cuvinte\": {}}}, \"cuvinte\": {}, \"b_la_suta_din_cuvinte\": {:.3}}},\n  \"indreptari\": {{\"texte_atinse\": {}, \"randuri\": {}, \"cuvinte_atinse\": {}, \"la_suta_din_set\": {:.4}, \"peste_1_la_suta_la_raft\": {}}},\n  \"lasate_neindreptate_i44b\": {{\"texte\": {}, \"cuvinte\": {}}},\n  \"afara\": {}\n}}\n",
+        doza, saminta, texte, rc_rele, dubluri, rv, rv_rele, rv_rezumat, verdicte_fara_text, cuv_altfel, rj, rj_rele, rj_gol, rn_rele,
         examene.len(), na, a_cuv, nb, b_cuv, tot,
         if tot > 0 { b_cuv as f64 * 100.0 / tot as f64 } else { 0.0 },
         ind_texte, ind_randuri, ind_cuv,
         if tot > 0 { ind_cuv as f64 * 100.0 / tot as f64 } else { 0.0 },
-        peste, mot
+        peste, lasate_texte, lasate_cuv, mot
     );
     std::fs::write(format!("{}/numaratori.json", iesire), js).expect("numaratori.json");
     if peste {

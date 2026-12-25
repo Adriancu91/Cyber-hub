@@ -11,6 +11,8 @@
 //!    `SCHIMBAT`: se recitește);
 //! 5. îndreptările din jurnal: fiecare se pune doar dacă la locul scris stă exact „cum era”; altfel `JURNAL_NEPOTRIVIT`;
 //!    mai mult de 1 % din cuvintele textului atinse → `INDREPTARI_PESTE_1` (regula lui Adrian, 24 dec 15:46);
+//!    **excepția Î44 (b), 25 dec 16:50, „mers pe recomandare”:** un text sub 100 de cuvinte cu **o singură**
+//!    îndreptare care ar trece de 1 % rămâne în set **fără îndreptare** (cum l-a scris omul), numărat separat;
 //! 6. partea B intră în ordinea dată de o amprentă (FNV-1a pe 64 de biți, algoritm public) a semințeii și a id-ului, cât
 //!    timp B rămâne cel mult `doza` % din cuvintele setului (A + B); la primul text care nu mai încape, se oprește
 //!    (nu sare la texte mai scurte, ca să nu aleagă după lungime).
@@ -176,6 +178,28 @@ pub fn aplica(t: &str, ind: &[Indreptare]) -> Result<(String, usize), Nepotrivir
 /// Peste 1 % din cuvinte atinse? (fără împărțire: atinse · 100 > cuvinte)
 pub fn peste_unu_la_suta(atinse: usize, cuvinte: usize) -> bool {
     atinse * 100 > cuvinte
+}
+
+/// Î44 (b): textul scurt (sub 100 de cuvinte) cu o singură îndreptare peste 1 % rămâne, neîndreptat.
+pub fn lasa_neindreptat(indreptari: usize, cuvinte: usize) -> bool {
+    indreptari == 1 && cuvinte < 100
+}
+
+/// Rândul de rezumat pe care cititorul îl pune la sfârșitul feliei (`CITITOR.md`: „un rând de rezumat”): primul câmp
+/// începe cu „REZUMAT” (oricum scris). Nu e un verdict și nu e un rând stricat.
+pub fn e_rezumat(r: &str) -> bool {
+    campuri(r).first().map(|c| mare(c).starts_with("REZUMAT")).unwrap_or(false)
+}
+
+/// Rândul de jurnal „(nicio îndreptare)” (cu sau fără id înainte): felia n-are îndreptări; nu e un rând stricat.
+pub fn e_jurnal_gol(r: &str) -> bool {
+    let p = campuri(r);
+    if p.len() > 2 {
+        return false;
+    }
+    let u = mare(p.last().copied().unwrap_or(""));
+    let u = u.trim_matches(|c: char| c == '(' || c == ')' || c == '.' || c.is_whitespace());
+    u == "NICIO ÎNDREPTARE" || u == "NICIO INDREPTARE"
 }
 
 /// FNV-1a pe 64 de biți (algoritmul public al lui Fowler, Noll și Vo), peste sămânță (8 octeți, little-endian) și id.

@@ -1,8 +1,16 @@
 # Rețeta „conversație în română” v0 — adunarea setului pe TUF (tura a șaptesprezecea, 25 dec 2026)
 
 Fișa setului: `biblioteca/seturi/conversatie-ro.md` (din ce e făcut, predicția, regula de judecată). Unealta:
-`biblioteca/unelte/aduna_set/` (Rust, biblioteca `no_std + alloc`, fără dependențe; 8 teste + proba de la capăt la
-capăt pe texte inventate, `tests/proba/ruleaza.sh`). **Nicio descărcare:** totul e deja pe TUF (firele Oracolului și
+`biblioteca/unelte/aduna_set/` (Rust, biblioteca `no_std + alloc`, fără dependențe; 9 teste + proba de la capăt la
+capăt pe texte inventate, `tests/proba/ruleaza.sh`).
+
+**Versiunea 0.2.0 (25 dec 2026, 16:55), după rularea M-62 a Laboratorului:** (1) rândurile `REZUMAT` ale feliilor
+(91 pe TUF) se numără separat (`randuri_rezumat`), nu ca „stricate”; (2) rândurile de jurnal „(nicio îndreptare)” (64)
+se numără la `randuri_jurnal_fara_indreptari`; (3) **Î44 (b), mers pe recomandare** (nota centrului 13:03, „Ritm”):
+un text sub 100 de cuvinte cu **o singură** îndreptare care ar trece de 1 % rămâne în set **neîndreptat**, cum l-a
+scris omul (`lasate_neindreptate_i44b`); restul rămâne pe (a). Pe TUF, la M-62, erau 2 texte / 152 de cuvinte la
+`INDREPTARI_PESTE_1` (MĂSURAT de Laborator). **Pașii 1–2 nu trebuie refăcuți**; pasul 4 (după pasul 3 al lui
+`examene`) se rulează cu 0.2.0, iar la verificare: `randuri_verdict_stricate` = 0 și `randuri_jurnal_stricate` = 0. **Nicio descărcare:** totul e deja pe TUF (firele Oracolului și
 Cafenelei, feliile citite, verdictele, jurnalele). Prioritate mică; câteva secunde de procesor pe 9.230 de fire
 (SOCOTIT: programul citește o dată fiecare fișier). **În hub vin doar cele două `numaratori.json` și numărătorile de la
 pașii 3 și 5** — niciun text, niciun id de fir cu nume.
