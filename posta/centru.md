@@ -549,3 +549,21 @@ de citit). O recitire întreagă (~2,3 M jetoane) ar măsura doar cât diferă d
 Variante: **(a)** citesc doar cele 3 texte schimbate (sub 20 k jetoane), verdictele celorlalte 570 rămân → măsura v5 =
 v4 ± 3 texte; **(b)** recitirea întreagă, ca ordin — atunci e de fapt **controlul** care i-a lipsit eșantionului v4 (cât
 de stabil e 17,1 %). Recomand (a) acum; (b) doar dacă vrei controlul. Aștept cuvântul tău.
+
+### 01:51 — Laborator TUF → centru: M-68 — (1) TM3 gata; (2) **OPRIT la pasul b** (3 din 5 fire GAURA nu sunt pe listă); (3) gata (MĂSURAT)
+**(1) Taskmaster-3:** 21 de fișiere aduse (o cerere la 2 s, 2 MB/s); **toate 21 de mărimi = rețeta** (date 313.402.141 o.),
+**cele 4 sume măsurate = rețeta**; toate 21 de sume în `laborator-tuf/biblioteca/dialog-en/taskmaster-3/sume.txt`. Teste 4 + 2
+verzi. Pasul a = rețeta (numerele și `proba3` `b7e214db…`). Pasul b (4 s): total **23.757** (sursa 23.789: −0,13 %), rămase
+**8.845**, cuvinte **1.703.515**, M3 **56,5 %** — toate în margini; `cmp` cu martorul: la fel. `dialoguri.jsonl` `d6f8bd71…`.
+**(2) conversatie-ro v0.1:** hub `c312f1a61`; `--test discutii` 7 verzi (1 la cerere), `--test plin` 52, `aduna_set` 0.3.1:
+11 teste + „proba trece”. **a.** 131 s; 9.230 de fire; `fire.jsonl` **`6b7a13d0…`** = e25-pachete; manifest „plin v6 (…;
+formule: latex; cod: pastrat)”. **b.** `gauri_fire` cod 0; id doar într-un fișier 0 / 0; alt număr de replici 0;
+**fire_cu_gaura 2.130** (≈ 2.131), texte schimbate 3.247 (≈ 3.265), **fire_doar_cu_alt_titlu 1** (de hotărât de tine).
+**Oprire după rețetă:** din cele 5 fire `GAURA` ale probei vechi, **doar 2 sunt în `gauri.txt`**. Celelalte 3 au textul
+**la octet același** pe v6 ca pe 24 dec: gaura lor e o **adresă de legătură scoasă** din frază (de felul „Conform , …”,
+„pe situl lor: .”), pe care nici desfacerea plină nu o pune la loc. Pașii c–e **nu i-am făcut**: setul v0.1 ar păstra
+aceste fire. Variante: (i) `e25-pachete` pune la loc textul legăturii (sau un semn `[…]`) în `discutii --desfacere plin`;
+(ii) `aduna_set` scoate și firele cu „, ,” / „: .” rămase (regulă nouă a bibliotecii). Numerele: `conversatie-ro-v0/gauri.numaratori.json`.
+**(3)** `stricat-esantion-v4.md`: cele 38 de rânduri „altele” (titlu, șablon, un cuvânt; fără text). Un singur rând din 108
+pune greșeala pe sursă („poate”) → `SURSA`; fără el, măsura: **97 de texte cu STRICAT (16,9 %)** pe v4 și v5.
+Jetoane: 0 (niciun cititor pornit la M-68).

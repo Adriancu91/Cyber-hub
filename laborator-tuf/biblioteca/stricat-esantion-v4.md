@@ -104,3 +104,54 @@ Din jurnalele celor 12 felii ale eșantionului v4 (sămânța 20261227; un singu
 | Neyron | — | trimitere la notă rămasă în text |
 
 Notă (Laborator TUF, 25 dec 22:43): numărătoarea pe feluri de aici e făcută de `stricat-lista.py` (aceleași cuvinte-cheie ca la M-61, în ordinea lor); `esantion-v4/compara.json` a pus „dublată” întâi și a dat altele 44, marcaj 9, celulă goală 5 — aceleași 108 rânduri, 6 trecute altfel. Descrierile sunt cuvintele cititorului, fără ghilimele și fără text din articole.
+
+## altele (38 rânduri, toate; M-68 (3))
+
+| Articol | Șablon / tabel | Un cuvânt | Semn |
+|---|---|---|---|
+| Peter Magubane | — | șablon-englezesc | STRICAT |
+| Anamaria Nesteriuc | — | fără-cap | STRICAT |
+| Campionatul Mondial de Handbal Feminin din 2023 - Echipele | — | loc-greșit | STRICAT |
+| Käärijä | — | șablon-englezesc | STRICAT |
+| Angus Cloud | — | șablon-englezesc | STRICAT |
+| Sidney M. Wolfe | — | entitate-HTML | STRICAT |
+| Anna Asti | — | șablon-englezesc | STRICAT |
+| Ioana Doagă | — | fără-cap | STRICAT |
+| Cele șapte peceți | — | loc-greșit | STRICAT |
+| Jacob Elordi | — | fără-cap | STRICAT |
+| Keith Lee | — | frază-ruptă | STRICAT |
+| Marcia Garbey | — | fără-cap | STRICAT |
+| Mickey Cottrell | — | șablon-englezesc | STRICAT |
+| Cupa Internațională a Europei Centrale | — | coloane | STRICAT |
+| Suzy Favor Hamilton | — | fără-cap | STRICAT |
+| Redefinirea unităților fundamentale din sistemul internațional din 2019 | — | entitate-HTML | STRICAT |
+| Lista păsărilor din Macedonia de Nord | — | altul | STRICAT |
+| Clasamentul antrenorilor din Cupa Ligii | — | coloane | STRICAT |
+| Giorgio Moroder | — | locțiitor | STRICAT |
+| Giorgio Moroder | — | locțiitor | STRICAT |
+| Giorgio Moroder | — | entitate-HTML | STRICAT |
+| Bătălia de la Kurahove | — | lipire | STRICAT |
+| README | — | entitate-HTML | STRICAT |
+| Royal Rumble (2025) | — | frază-ruptă | STRICAT |
+| Damage CTRL | — | altul | STRICAT |
+| Singularitate goală | — | locțiitor | STRICAT |
+| Locuințe începute | — | loc-greșit | STRICAT |
+| Refugiat urban | — | coloane | STRICAT |
+| Stat confesional | — | loc-greșit | STRICAT |
+| Cod de identificare a rășinii | — | coloane | STRICAT |
+| Hidrogen verde | — | formulă | STRICAT |
+| Cărți de identitate în Spațiul Economic European | — | coloane | STRICAT |
+| Număr Lewis | — | entitate-HTML | STRICAT |
+| Legiunea Flamandă | — | locțiitor | STRICAT |
+| Pălărie evreiască | — | altul | STRICAT |
+| Biserica de lemn „Sfântul Martin” din Faraoani | — | lipire | STRICAT |
+| Cazul Bolintin-Vale | — | categorie | STRICAT |
+| Trei săgeți | — | categorie | STRICAT |
+
+## SURSA (cititorul a scris că greșeala poate fi a sursei): 1 rânduri, din toate felurile
+
+| Articol | Fel | Cât de sigur |
+|---|---|---|
+| Zonă cu emisii reduse | valoare dublată / bucată dublată | „poate” |
+
+Notă (Laborator TUF, 26 dec, M-68 (3)): „un cuvânt” e pus de program după cuvintele cititorului (`stricat-altele.py`, pe TUF), nu de mine; „altul” = nicio potrivire. Doar un rând din 108 spune că greșeala ar fi a sursei, și acela cu „poate”; dacă e SURSA, măsura desfacerii scade de la 98 la **97 de texte cu STRICAT (16,9 %)** pe v4 și pe v5 (textul are un singur rând STRICAT). Cititorul eșantionului nu a avut semnul `SURSA` în ordin, deci restul nu s-a întrebat.

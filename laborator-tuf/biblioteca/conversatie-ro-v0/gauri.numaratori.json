@@ -1,0 +1,19 @@
+{
+  "program": "gauri_fire (aduna_set 0.3.1)",
+  "randuri_stricate": {"vechi": 0, "plin": 0},
+  "id_doar_vechi": 0,
+  "id_doar_plin": 0,
+  "fire": 9230,
+  "texte": 53137,
+  "cuvinte_vechi": 3308016,
+  "fire_cu_gaura": 2130,
+  "la_suta_din_fire": 23.08,
+  "texte_schimbate": 3247,
+  "cuvinte_vechi_in_firele_cu_gaura": 1275440,
+  "la_suta_din_cuvinte": 38.56,
+  "fire_cu_alt_numar_de_replici": 0,
+  "fire_cu_goluri_ramase_in_plin": 1886,
+  "goluri_ramase_in_plin": 4044,
+  "fire_cu_alt_titlu": 18,
+  "fire_doar_cu_alt_titlu": 1
+}
