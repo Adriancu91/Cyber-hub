@@ -48,3 +48,12 @@ SIM-A2 și trebuie să fi trecut înainte de orice cifră A3.
   pentru un model aproape dublu).
 - Ce nu va spune: la Kronos (12 × 768, activările mari) un strat costă mult mai multă memorie de activări decât aici
   (`../simA/PENTRU-CYBER-GPU.md` §2), deci „cât încape” acolo e ~1 strat, nu 6.
+
+## Adaos 1 — 2026-12-25 03:45 (pragul, brațele și predicția NU se schimbă; nicio cifră a lui (b) văzută)
+Prima măsurare a ceasului (03:13–03:40, `rezultate/ceas-1-nevalid.json`) **nu e valabilă**: cât a măsurat AdamW 8 × 256, mașina nu
+era liberă (am scris și am trimis în hub rezultatul SIM-A2 în paralel), iar semnul se vede în cifre: AdamW **9** × 256 ieșea mai
+rapid decât AdamW 8 × 256 (0,813 față de 0,833 s pe pas), ceea ce nu se poate la același cod. Am oprit lanțul după ~6 minute din
+prima rulare (b) (sămânța 1, oprită fără să-i citesc jurnalul; jurnalul păstrat local) și refac măsurarea **la fel** (`ceas.py`,
+neschimbat), de data asta fără nimic altceva pe mașină. Regula pentru cifrele noi, scrisă acum: dacă și a doua măsurare dă un
+model mai mare mai rapid decât unul mai mic cu același optimizator, scriu zgomotul ceasului în rezultat și verdictul rămâne pe
+ceasul măsurat, cum cere nota.
