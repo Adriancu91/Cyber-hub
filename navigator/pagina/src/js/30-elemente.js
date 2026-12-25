@@ -811,7 +811,17 @@ function computedValue(el, k) {
     // (An address as it was written: the page engine may leave it so.)
     else if (v.includes('url(') && !k.startsWith('--')) v = addressesComputed(el, v);
   }
- if (k.endsWith('opacity') && typeof v === 'string' && /^[+-]?[\d.]+%?$/.test(v)) return numText(inGrammar(k, grammarOf(k)?.words, readNumber(v))); if (typeof v === 'string' && v.includes('(') && !k.startsWith('--') && HAS_MATH.test(v)) { v = mathInside(v, true, SHORTHANDS.has(k) ? '' : k) ?? v; if (k.startsWith('animation-range')) v = computedMotion(k, v); if (k === 'font-weight' && /^[+-]?[\d.]+(?:e[+-]?\d+)?$/i.test(v)) v = `${+Math.min(1000, Math.max(1, +v)).toPrecision(6)}`; if (k === 'font-palette' && /^palette-mix\(/i.test(v)) v = paletteMix(v) ?? v; } return v; }
+ if (k.endsWith('opacity') && typeof v === 'string' && /^[+-]?[\d.]+%?$/.test(v)) return numText(inGrammar(k, grammarOf(k)?.words, readNumber(v))); if (typeof v === 'string' && v.includes('(') && !k.startsWith('--') && HAS_MATH.test(v)) { v = mathInside(v, true, SHORTHANDS.has(k) ? '' : k) ?? v; if (k.startsWith('animation-range')) v = computedMotion(k, v); if (k === 'font-weight' && /^[+-]?[\d.]+(?:e[+-]?\d+)?$/i.test(v)) v = `${+Math.min(1000, Math.max(1, +v)).toPrecision(6)}`; if (k === 'font-palette' && /^palette-mix\(/i.test(v)) v = paletteMix(v) ?? v; if (k === 'font-style') v = obliqueHeld(v); if (k === 'font-feature-settings' || k === 'font-variation-settings') v = tagsInOrder(k, v); } return v; }
+/** `oblique` with its angle between -90deg and 90deg, `oblique 0deg` = `normal` (CSS Fonts 4, 2.4), after a sum is worked out. */
+const obliqueHeld = (v) => { const m = /^oblique\s+([+-]?[\d.]+(?:e[+-]?\d+)?)deg$/i.exec(v); if (m === null) return v; const d = Math.max(-90, Math.min(90, +m[1])); return d === 0 ? 'normal' : `oblique ${+d.toFixed(6)}deg`; };
+/** The tags of `font-feature-settings` / `font-variation-settings` as computed: once each (the last), in order, `1` not said. */
+function tagsInOrder(k, v) {
+  const l = layersOf(cssParts(v) ?? []);
+  if (l === null || l.some((x) => x.length > 2 || !/^["']/.test(x[0]))) return v;
+  const m = new Map();
+  for (const [t, n] of l) { const tag = unquoted(t); m.delete(tag); m.set(tag, n === undefined || (n === '1' && k === 'font-feature-settings') ? '' : ` ${n}`); }
+  return [...m].sort((a, b) => (a[0] < b[0] ? -1 : a[0] > b[0] ? 1 : 0)).map(([t, n]) => `${cssString(t)}${n}`).join(', ');
+}
 const styleAsNow = (el, k) => el.animated?.(el, k).get(k) ?? hStyle(el.id, k) ?? '';
 const SIZED_NOW = new Set(['width', 'height', 'line-height']);
 /** (94-toate.js) */

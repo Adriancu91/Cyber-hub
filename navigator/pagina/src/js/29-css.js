@@ -1164,7 +1164,7 @@ function fontValue(k, v) {
     if (l.length !== 1) return null;
     if (['normal', 'bold', 'bolder', 'lighter'].includes(alone)) return alone;
     const [t, n] = typed[0];
-    if (t === 'num') return +n >= 1 && +n <= 1000 ? n : null;
+    if (t === 'num') return +l[0] >= 1 && +l[0] <= 1000 ? n : null;
     return t === 'math' && mathOf(n)?.[1] === '' ? n : undefined;
   }
   if (k === 'font-style') {
@@ -1180,7 +1180,7 @@ function fontValue(k, v) {
     let i = 0, basis = 'ex-height';
     if (l.length === 2) { if (!bases.includes(word(0))) return null; basis = word(0); i = 1; } else if (l.length !== 1) return null;
     const [t, n] = typed[i], w = word(i);
-    const amount = w === 'from-font' ? w : t === 'num' && +n >= 0 ? n : t === 'math' && mathOf(n)?.[1] === '' ? n : null;
+    const amount = w === 'from-font' ? w : t === 'num' && +n >= 0 ? n : fontNumber([t, n]);
     return amount === null ? null : basis === 'ex-height' ? amount : `${basis} ${amount}`;
   }
   if (k === 'font-palette') {
@@ -2307,6 +2307,9 @@ function defineShorthands() {
     for (const p of l) { if (/^(?:normal|none)$/i.test(p) || WIDE.has(lower(p))) return null; const i = VARIANTS.findIndex((k) => longhandValue(k, p) !== null), x = i < 0 ? null : longhandValue(VARIANTS[i], `${got[i]} ${p}`); if (x === null) return null; got[i] = x; }
     return l.length ? got.map((x) => x || 'normal') : null;
   }, (v) => (v.every((x) => x === 'normal') ? 'normal' : v[0] === 'none' ? (v.slice(1).every((x) => x === 'normal') ? 'none' : '') : v.filter((x) => x !== 'normal').join(' ')));
+  // (In `font` a width is a keyword: a percentage that is one is written as it, CSS Fonts 4, 2.8.)
+  const STRETCH_WORDS = { 50: 'ultra-condensed', 62.5: 'extra-condensed', 75: 'condensed', 87.5: 'semi-condensed', 100: 'normal', 112.5: 'semi-expanded', 125: 'expanded', 150: 'extra-expanded', 200: 'ultra-expanded' };
+  const stretchWord = (t) => { if (/^[a-z-]+$/i.test(t)) return t; const m = /^(?:calc\(\s*)?([\d.]+)%(?:\s*\))?$/i.exec(t); return m === null || (m[0].startsWith('calc') !== m[0].endsWith(')')) ? null : STRETCH_WORDS[+m[1]] ?? null; };
   const FONT_RESET = ['font-size-adjust', 'font-kerning', 'font-optical-sizing', 'font-feature-settings', 'font-language-override', 'font-variation-settings'];
   const FONT_PARTS = ['font-style', ...VARIANTS, 'font-weight', 'font-stretch', 'font-size', 'line-height', 'font-family', ...FONT_RESET];
   short('font', FONT_PARTS, (l) => {
@@ -2328,8 +2331,8 @@ function defineShorthands() {
     return FONT_PARTS.map((k) => v.get(k) ?? INITIAL.get(k));
   }, (v) => {
     const at = (k) => v[FONT_PARTS.indexOf(k)];
-    if (FONT_RESET.some((k) => at(k) !== INITIAL.get(k)) || VARIANTS.some((k) => at(k) !== 'normal' && !(k === 'font-variant-caps' && at(k) === 'small-caps')) || /%/.test(at('font-stretch'))) return '';
-    const out = ['font-style', 'font-variant-caps', 'font-weight', 'font-stretch'].map(at).filter((x) => x !== 'normal');
+    if (FONT_RESET.some((k) => at(k) !== INITIAL.get(k)) || VARIANTS.some((k) => at(k) !== 'normal' && !(k === 'font-variant-caps' && at(k) === 'small-caps')) || stretchWord(at('font-stretch')) === null) return '';
+    const out = ['font-style', 'font-variant-caps', 'font-weight', 'font-stretch'].map((k) => (k === 'font-stretch' ? stretchWord(at(k)) : at(k))).filter((x) => x !== 'normal');
     out.push(at('font-size'));
     if (at('line-height') !== 'normal') out.push('/', at('line-height'));
     return [...out, at('font-family')].join(' ');
@@ -2420,7 +2423,7 @@ function readCssValue(k, v) {
   if (v.includes('(') && HAS_VAR.test(v)) { if (cssParts(v) === null || !wholeBlocks(v)) return null; return s ? s.parts.map((p) => [p, '', k, v]) : v; }
   if (s === undefined) return k === 'all' ? (WIDE.has(l) ? l : null) : k === 'font-family' ? (WIDE.has(l) ? l : familyWords(cssParts(v) ?? [])) : longhandValue(k, v);
   if (WIDE.has(l)) return s.parts.map((p) => [p, l]);
-  if (k === 'font' && /^(?:caption|icon|menu|message-box|small-caption|status-bar|-apple-system[\w-]*)$/.test(l)) return s.parts.map((p) => [p, '', k, l]);
+  if (k === 'font' && /^(?:caption|icon|menu|message-box|small-caption|status-bar|-apple-system[\w-]*)$/.test(l)) return s.parts.map((p) => (/^font-variant-/.test(p) ? [p, '', k, l, 'normal'] : [p, '', k, l]));
   const parts = cssParts(v), got = parts && parts.length ? s.read(parts, v) : null;
   return got === null || got.includes(null) || got.includes(undefined) ? null : s.parts.map((p, i) => [p, got[i]]);
 }
@@ -2495,7 +2498,7 @@ function declare(map, k, v, important, last = false) {
     return put(k, [x, important]);
   }
   let changed = false;
-  for (const p of x) changed = put(p[0], p.length > 2 ? [p[1], important, p[2], p[3]] : [p[1], important]) || changed;
+  for (const p of x) changed = put(p[0], p.length > 4 ? [p[1], important, p[2], p[3], p[4]] : p.length > 2 ? [p[1], important, p[2], p[3]] : [p[1], important]) || changed;
   return changed;
 }
 const flowNames = new Map();
@@ -2515,6 +2518,8 @@ function declaredValue(map, k) {
   return shorthandText(k, s, s.parts.map((p) => map.get(p) ?? wide)) ?? '';
 }
 function shorthandText(k, s, list) {
+  // (A part that a system font sets to a known value, `font: menu` for `font-variant-*`, is that value for other shorthands.)
+  if (list.some((e) => e?.[4] && e[2] !== k)) list = list.map((e) => (e?.[4] && e[2] !== k ? [e[4], e[1]] : e));
   const a = list[0];
   if (a === undefined || list.some((e) => e === undefined || e[1] !== a[1])) return null;
   if (a[2] !== undefined || list.some((e) => e[2] !== undefined)) return list.every((e) => e[2] === k && e[3] === a[3]) ? a[3] : null;

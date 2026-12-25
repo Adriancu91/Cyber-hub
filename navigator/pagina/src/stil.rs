@@ -1342,6 +1342,12 @@ fn font_computed(property: &str, v: &str) -> Option<String> {
                 let end = item[1..].find(q)? + 1;
                 let (tag, rest) = (&item[1..end], item[end + 1..].trim());
                 l.retain(|x| x.0 != tag);
+                // (`1` and `on` are not said, `off` is `0`: the shortest form.)
+                let rest = match rest.to_ascii_lowercase().as_str() {
+                    "1" | "on" if property == "font-feature-settings" => "",
+                    "off" if property == "font-feature-settings" => "0",
+                    _ => rest,
+                };
                 l.push((tag.to_string(), rest.to_string()));
             }
             l.sort();
