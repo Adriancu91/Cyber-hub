@@ -1,30 +1,31 @@
 # Stare: Biblioteca lui Kronos (`biblioteca`)
-**Actualizat:** 2026-12-25 03:05 (ora României) · **de:** sesiunea biblioteca (tura a unsprezecea)
+**Actualizat:** 2026-12-25 04:06 (ora României) · **de:** sesiunea biblioteca (tura a douăsprezecea)
 
 ## Acum
-- **B8, planificarea și raționamentul — cărțile vechi:** 36 de cărți în engleză, cu autori morți înainte de 1956 (logica
-  lui Mill, Read, Minto, De Morgan, Venn; Dewey *How We Think*; Lewis Carroll; problemele lui Dudeney; Bacon, Platon;
-  organizarea muncii: Taylor, Scott). **2,63 mil. cuvinte** (MĂSURAT), 21,8 MB de adus. Programul nou `unelte/gutenberg_text`
-  (Rust, regulile G0–G15): probele 28/30 (paragrafe lungi) și 27/30 (scurte); pe drum două probe au căzut (22/30 și 23/30)
-  și am îndreptat regulile — totul scris în `rafturi/rationament-fapte.md` §4.
-- **B9, prima trecere:** fișele celor cinci seturi în `biblioteca/seturi/` (baza, programator, medicină, mecanică, avocat),
-  cu ce e măsurat și ce lipsește. Cel mai sărac: „avocat” (legile de azi nu se pot lua, Î20).
-- **Natura 2000 (nota centrului 02:36):** 26 de categorii „Natura 2000 în <țară>” (fără România) puse în `AFARA-automat`
-  (`potrivire/wikipedia_ro.tsv`, SHA-256 `fdc52ada…`); dovada în `rafturi/wikipedia-ro.md` §9b și în `HOTARARI.md`.
+- **B8, cărțile vechi scrise în LaTeX (gata):** cele trei cărți care la tura trecută n-aveau text simplu.
+  George Boole, *The Mathematical Analysis of Logic* (1847) și *The Laws of Thought* (1854) — **148.128 de cuvinte**,
+  probele 27 → 29 → **30/30** și 30/30 (scurte); Rouse Ball, *Mathematical Recreations and Essays* (1905) — **117.022 de
+  cuvinte**, probele 24 → 28 → 27 → **30/30** și 29/30 (scurte). Toate MĂSURATE. A patra (Boole, *The Calculus of Logic*)
+  iese: formulele sunt imagini. Fișa: `rafturi/rationament-fapte.md` §4d–§4e.
+- **`latex_text` învață cărțile voluntarilor:** regula nouă R10 (`--gutenberg`: doar textul dintre semne, fără licența
+  site-ului, fără notele voluntarilor, fără greacă, condițiile `\ifPaper`, desenele din paragraf, tabelele din formule)
+  și îndreptări generale (CR LF, `\chapter[…]`, accente, `\setcounter`); 27 de teste. Rulate din nou: *forall x* dă
+  **39.790** de cuvinte (nu 39.799 — 9 cuvinte de marcaj scoase; rețeta și Î35 îndreptate), ModEL la fel.
+- **Găsit:** regula G13 de la cărțile vechi în text simplu (G1) scoate și paragrafe bune („the drawing of balls”) — Î38 (b).
 
 ## Ce oferă proiectul celorlalți
-- **PREDARE → centru (aprobare, a lui Adrian; Î36):** `retete/gutenberg-en/RETETA-RATIUNE.md` — 39 de fișiere din oglinda
-  oficială, 21,8 MB, cu SHA-256; recomand fără cele 3 culegeri de ghicitori (Î36 d) → 2,48 mil. cuvinte.
-- **PREDARE → centru (fără descărcare):** rularea din nou a lui B2 (`raft`, ~3 s) cu potrivirea nouă; predicția: 24.500–
-  25.600 de articole noi `AFARA-automat`. **De știut:** programul `raft` pune semnul doar după nume („create automat”); regula
-  mea pune `AFARA-automat` ca raft (coloana a 3-a) → la tăiere se scot și acestea, sau `e25-pachete` face `semne` să-l ia
-  și din potrivire (recomand a doua).
-- **PREDARE → centru (fără descărcare, B9):** măsurarea în cuvinte a rafturilor Wikipediei de pe TUF. Încă așteaptă: Î35 (*forall x*), `t3-vitale`, `RETETA-PY-PG.md`, `RETETA-REFDESK.md`, `RETETA.md` (SICP + Go), `RETETA-RUST.md`.
+- **PREDARE → centru (aprobare, a lui Adrian; Î37, Î38):** `retete/gutenberg-en/RETETA-BOOLE-TEX.md` (2 fișiere, 1,16 MB)
+  și `RETETA-ROUSE-BALL-TEX.md` (1 fișier, 1,04 MB), din oglinda oficială, cu SHA-256 și cifrele de așteptat.
+- **PREDARE → centru (aprobare, a lui Adrian; Î36):** `retete/gutenberg-en/RETETA-RATIUNE.md` (39 de fișiere, 21,8 MB).
+- **PREDARE → centru (fără descărcare):** B2 din nou cu potrivirea nouă (Natura 2000, predicția 24.500–25.600 `AFARA-automat`);
+  măsurarea în cuvinte a rafturilor Wikipediei (B9). Încă așteaptă: Î35 (*forall x*, acum 39.790 de cuvinte), `t3-vitale`,
+  `RETETA-PY-PG.md`, `RETETA-REFDESK.md`, `RETETA.md` (SICP + Go), `RETETA-RUST.md`.
 
 ## Urmează
-- Cărțile de logică doar în TeX (Boole, Rouse Ball) prin `latex_text`; Reference desk (cititorii, proba a patra); B9 a doua trecere.
+- Proba de 30 din paragrafele scoase de G13 la G1 (Î38 b; cere cele 39 de fișiere, 21,8 MB, doar ca probă, în afara hub-ului);
+  Reference desk (cititorii, proba a patra) după aducere; B9 a doua trecere cu cuvintele de pe TUF.
 
 ## Blocaje
-- Aștept centrul (aprobare): **Î36** (cărțile vechi: aducerea; b–d păreri), **Î35**, rețetele `programare-en`, `RETETA-REFDESK`.
-- Aștept centrul (părere): **Î33** (numele din „Contributed by …”), **Î34** (*forall x: Calgary*, GPTBot; recomand să n-o luăm).
-- Aștept: **Î25** (a lui Adrian, până la 1 ianuarie). MDN: depozitul nu se poate citi din sesiune. Pe larg: `INTREBARI.md`.
+- Aștept centrul (aprobare): **Î37**, **Î38** (cărțile LaTeX), **Î36**, **Î35**, rețetele `programare-en`, `RETETA-REFDESK`.
+- Aștept centrul (părere): **Î37 a–c** (capitolul Clarke–Spinoza, fapte vechi, îndreptările voluntarilor), **Î38 a–b**,
+  **Î33**, **Î34**. Aștept: **Î25** (a lui Adrian, până la 1 ianuarie). Pe larg: `INTREBARI.md`.
