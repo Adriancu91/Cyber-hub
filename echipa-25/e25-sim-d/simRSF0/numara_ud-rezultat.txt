@@ -1,0 +1,23 @@
+UD_Romanian-RRT (CC BY-SA 4.0), commit 806266ab; SHA-256 train 15c7a90a45f8 test 32a2f7b9fc82
+cuvânt = cuvânt sintactic (fără rândurile cu interval), fără PUNCT; acoperirea „pe train” = pe textul din care s-a numărat
+dev b81e3848e9e9
+măsura                                             studiul UPOS+FEATS · ca în tex UPOS+FEATS · literă mi      XPOS · ca în text     XPOS · literă mică C: XPOS·mic·literă·dev C: XPOS·text·literă·de
+cuvinte_train                                       158141                 161418                 161418                 161418                 161418                 158162                 158162
+cuvinte_test                                         28443                  14243                  14243                  14243                  14243                  28447                  28447
+forme                                                27841                  30919                  28571                  30919                  28571                  27883                  30231
+leme                                                 14967                  15822                  15726                  15822                  15726                  15030                  15126
+top4000_forme_pe_train                                76.1                  73.79                  75.74                  73.79                  75.74                  76.10                  74.11
+top4000_leme_pe_train                                 89.8                  89.16                  89.22                  89.16                  89.22                  89.79                  89.73
+top4000_forme_pe_test                                                       70.20                  72.39                  70.20                  72.39                  72.54                  70.37
+top4000_leme_pe_test                                                        86.44                  86.48                  86.44                  86.48                  87.09                  87.04
+top8000_forme_pe_train                                84.8                  82.67                  84.50                  82.67                  84.50                  84.78                  82.98
+top8000_leme_pe_train                                 95.6                  95.15                  95.21                  95.15                  95.21                  95.56                  95.49
+top8000_forme_pe_test                                                       77.44                  79.34                  77.44                  79.34                  79.34                  77.38
+top8000_leme_pe_test                                                        91.58                  91.66                  91.58                  91.66                  91.87                  91.77
+test_forma_nevazuta_%                                10.83                  12.07                  10.78                  12.07                  10.78                  10.81                  12.19
+test_lema_nevazuta_%                                  5.49                   5.74                   5.66                   5.74                   5.66                   5.48                   5.56
+din_formele_nevazute_lema_cunoscuta_%                 51.3                  54.28                  49.41                  54.28                  49.41                  51.32                  56.27
+etichete                                               445                    519                    519                    447                    447                    446                    446
+etichete_pentru_99%                                    207                    231                    231                    208                    208                    208                    208
+cuvinte_train_forma_ambigua_%                         38.8                  45.16                  46.73                  37.06                  38.83                  38.75                  36.95
+cuvinte_train_lema+eticheta_mai_multe_forme_%         8.62                  54.06                   8.19                  54.41                   8.48                   8.59                  55.47

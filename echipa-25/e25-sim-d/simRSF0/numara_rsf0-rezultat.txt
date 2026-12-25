@@ -1,0 +1,44 @@
+SIM-RSF-0 — P0-b / P0-c / P0-d (numărat pe procesor; verdictul pe UNIRE = D1 ∪ D2 ∪ D3)
+mărimi: {'wiki_articole': 1304, 'bpe_articole': 1640, 'tatoeba_propozitii': 27516, 'reddit_texte': 26517} | forme în dicționare: {'D1': 2043206, 'D2': 51921, 'D3': 30919, 'UNIRE': 2052943}
+
+== wiki: 5.002.919 octeți
+  cuvinte 673.377
+  UNIRE acoperire  90.33 %   poziții/cuvânt 1.1994   rezervă  9.67 % (3.05 buc.)
+  D1    acoperire  89.37 %   poziții/cuvânt 1.2045   rezervă 10.63 % (2.92 buc.)
+  D2    acoperire  37.78 %   poziții/cuvânt 1.4708   rezervă 62.22 % (1.76 buc.)
+  D3    acoperire  76.33 %   poziții/cuvânt 1.3864   rezervă 23.67 % (2.59 buc.)
+  rezerva după fel (UNIRE, % din cuvinte): {'Mare': 7.11, 'TOT': 0.44, 'mic': 2.04, 'amestec': 0.07}
+  semne (UNIRE, % din cuvinte): {'Mare': 4.62, 'fd': 0.27, 'TOT': 0.25, 'sedila': 0.0}; din bucăți cu cratimă 0.11 %
+  BPE-ul nostru 16.384 singur (NU e P0-a): 1.5389 simboluri/cuvânt
+  tot textul: BPE 1.304.520 poziții · rădăcină+formă 1.072.650 poziții · raport 1.216× · octeți/poziție 3.84 → 4.66
+  P0-d refăcut identic octet cu octet: True
+
+== C1_tatoeba: 1.029.243 octeți
+  cuvinte 173.119
+  UNIRE acoperire  99.61 %   poziții/cuvânt 1.0176   rezervă  0.39 % (3.27 buc.)
+  D1    acoperire  99.46 %   poziții/cuvânt 1.0133   rezervă  0.54 % (3.45 buc.)
+  D2    acoperire  52.89 %   poziții/cuvânt 1.2643   rezervă 47.11 % (1.56 buc.)
+  D3    acoperire  91.92 %   poziții/cuvânt 1.1625   rezervă  8.08 % (2.63 buc.)
+  rezerva după fel (UNIRE, % din cuvinte): {'Mare': 0.24, 'mic': 0.13, 'TOT': 0.01, 'amestec': 0.0}
+  semne (UNIRE, % din cuvinte): {'Mare': 2.6, 'sedila': 0.98, 'fd': 0.08, 'TOT': 0.0}; din bucăți cu cratimă 0.89 %
+  BPE-ul nostru 16.384 singur (NU e P0-a): 1.4516 simboluri/cuvânt
+  tot textul: BPE 310.681 poziții · rădăcină+formă 235.560 poziții · raport 1.319× · octeți/poziție 3.31 → 4.37
+  P0-d refăcut identic octet cu octet: True
+
+== C2_reddit: 13.242.687 octeți
+  cuvinte 2.204.853
+  UNIRE acoperire  94.81 %   poziții/cuvânt 1.0954   rezervă  5.19 % (2.84 buc.)
+  D1    acoperire  94.44 %   poziții/cuvânt 1.0971   rezervă  5.56 % (2.75 buc.)
+  D2    acoperire  45.70 %   poziții/cuvânt 1.3462   rezervă 54.30 % (1.64 buc.)
+  D3    acoperire  84.90 %   poziții/cuvânt 1.2403   rezervă 15.10 % (2.59 buc.)
+  rezerva după fel (UNIRE, % din cuvinte): {'mic': 3.2, 'TOT': 0.56, 'Mare': 1.4, 'amestec': 0.03}
+  semne (UNIRE, % din cuvinte): {'fd': 9.3, 'Mare': 2.73, 'TOT': 0.26, 'sedila': 0.18}; din bucăți cu cratimă 0.00 %
+  BPE-ul nostru 16.384 singur (NU e P0-a): 1.5002 simboluri/cuvânt
+  tot textul: BPE 3.843.661 poziții · rădăcină+formă 2.950.787 poziții · raport 1.303× · octeți/poziție 3.45 → 4.49
+  P0-d refăcut identic octet cu octet: True
+
+P0-b (Wikipedia): acoperire 90.33 % (prag ≥ 90) → DA; poziții/cuvânt 1.1994 (prag ≤ 1,15) → NU; P0-b NU TRECE
+P0-c (C1_tatoeba): acoperire 99.61 %, poziții/cuvânt 1.0176
+P0-c (C2_reddit): acoperire 94.81 %, poziții/cuvânt 1.0954
+P0-d: TRECE (100 % pe toate feliile)
+(timp 127.2 s)

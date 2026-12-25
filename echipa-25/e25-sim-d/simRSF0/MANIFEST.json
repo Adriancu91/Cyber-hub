@@ -1,0 +1,33 @@
+{
+ "nota": "Fișierele NU stau în hub; le aduce aduce_rsf0.sh. În hub intră doar numărători.",
+ "fisiere": [
+  {"cale": "wiki-ro-0000.parquet", "sursa": "https://huggingface.co/datasets/wikimedia/wikipedia/resolve/refs%2Fconvert%2Fparquet/20231101.ro/train/0000.parquet",
+   "licenta": "CC BY-SA 4.0 (Wikipedia în română, instantaneul 2023-11-01)", "marime": 272311539,
+   "sha256": "3caae45c692dfa9b205225d2700ab756922700e522c9824aefeb43a075ce653a"},
+  {"cale": "tatoeba_ron.tsv", "sursa": "huggingface.co/datasets/loretoparisi/tatoeba-sentences @ af87ac82, sentences.csv, rândurile ron",
+   "licenta": "CC BY 2.0 FR (Tatoeba; fișa oglinzii: cc-by-2-0)", "marime": 1139308, "randuri": 27516,
+   "sha256": "8d1f36acc9a1a1ed13c11ca820a1913e74c73b721880188636b76d5e725adb71"},
+  {"cale": "reddit.csv", "sursa": "huggingface.co/datasets/roship-profiling/reddit_authorship_profiling_romanian @ 3381ccaf",
+   "licenta": "CC BY-NC 4.0 (din fișa setului); doar numărat, nimic redistribuit", "marime": 14283010, "texte": 26517,
+   "sha256": "238f367a97f63ef0be81535b40d4430a3de80fa294f9e8930328ce24d3fd4aff"},
+  {"cale": "ro_RO.dic", "sursa": "https://raw.githubusercontent.com/LibreOffice/dictionaries/master/ro/ro_RO.dic (rospell, lista 3.3.10)",
+   "licenta": "GPL 2.0 / LGPL 2.1 / MPL 1.1 (tri-licență, scrisă în capul ro_RO.aff); folosit sub LGPL 2.1 / MPL 1.1", "marime": 2202394,
+   "sha256": "c26a9356f598a0ae89e7be650f6bdd9ba70acce66b41d7ab14c0c68639b6ed33"},
+  {"cale": "ro_RO.aff", "sursa": "https://raw.githubusercontent.com/LibreOffice/dictionaries/master/ro/ro_RO.aff",
+   "licenta": "la fel ca ro_RO.dic", "marime": 55195,
+   "sha256": "0c83a02f0ac5202c068e60e1aef5ce99e13d7f6c92ae8e68ca8b9e06829edfd1"},
+  {"cale": "ron/ron", "sursa": "https://github.com/unimorph/ron @ 0910e785", "licenta": "CC BY-SA 3.0 (README)", "marime": 2990521,
+   "sha256": "0c007e572cacf37b0e538f024cea9e630cc17669c4faa7a5054655530871fd22"},
+  {"cale": "ud/ro_rrt-ud-train.conllu", "sursa": "https://github.com/UniversalDependencies/UD_Romanian-RRT @ 806266ab", "licenta": "CC BY-SA 4.0",
+   "marime": 14603210, "sha256": "15c7a90a45f8a7ae809c09f6ec9cf2250bf4cf323cf0cbfcda7cfc4dbac4ea19"},
+  {"cale": "ud/ro_rrt-ud-dev.conllu", "sursa": "la fel", "licenta": "CC BY-SA 4.0", "marime": 1351435,
+   "sha256": "b81e3848e9e9fb06afd32867a8795208edc3305df981aedc361c8273dc84a3bf"},
+  {"cale": "ud/ro_rrt-ud-test.conllu", "sursa": "la fel", "licenta": "CC BY-SA 4.0", "marime": 1290796,
+   "sha256": "32a2f7b9fc82c1e82d9959ce8c5ec7b7840f725177aa06b497b51f6834801989"}
+ ],
+ "nefolosite": [
+  {"ce": "RoLEX (github.com/adrianastan/rolex @ bcdce3ce)", "de_ce": "README-ul și depozitul nu scriu nicio licență"},
+  {"ce": "dexonline", "de_ce": "pagina de descărcare răspunde 403 din nor"},
+  {"ce": "Human-Convs/Bluesky-Romanian-Multi-Turn-Conversations", "de_ce": "fără licență în fișa setului"}
+ ]
+}
