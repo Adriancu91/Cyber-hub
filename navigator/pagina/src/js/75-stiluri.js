@@ -325,7 +325,8 @@ function makeRule([head, body], sheet, parent, place = '') {
     // (`@starting-style` has nothing before its block: CSS Transitions 2.)
     if (name === 'starting-style' && rest !== '') return null;
     is(ruleClasses[name]);
-    if (place === 'style') nestedBody(s, body, declarations); else inside('group');
+    // (`@scope` holds declarations too, as a style rule does: CSS Cascade 6, 2.5.4.)
+    if (place === 'style' || name === 'scope') nestedBody(s, body, declarations); else inside('group');
     return s;
   }
   if (name === 'layer') { if (!/^[^\s,]+(?:\s*,\s*[^\s,]+)*$/.test(rest)) return null; s.statement = true; is(CSSLayerStatementRule); return s; }
@@ -437,7 +438,7 @@ function ruleText(s, whole = false) {
 /** Are the rules in it those that were read? */
 const sameRules = (s) => s.count === undefined || s.count === s.rules.length;
 function insertRule(s, text, index, sheet, parent) {
-  const l = cutRules(text), r = l[0], kind = parent === null ? '' : s.type === 1 || s.self instanceof CSSStyleRule || hasStyleAbove(s) ? 'style' : s.type === 6 ? 'page' : 'group';
+  const l = cutRules(text), r = l[0], kind = parent === null ? '' : s.type === 1 || s.self instanceof CSSStyleRule || hasStyleAbove(s) || /^@scope\b/i.test(s.head ?? '') ? 'style' : s.type === 6 ? 'page' : 'group';
   const bad = () => fail('SyntaxError', `Failed to parse the rule '${text}'.`), rules = rulesIn(s);
   if (kind === 'style' && l.length && l.every((p) => p[1] === null && !p[0].startsWith('@'))) {
     if (index > rules.length) fail('IndexSizeError', `The index provided (${index}) is larger than the maximum index (${rules.length}).`);
