@@ -130,4 +130,15 @@ for n in ("B1-S4", "B1-J2", "B2-L", "B2-S4", "B2-S6", "B4-L272"):
     scrie("  %s: blocuri %s · max |g| %s · sec/pas %s" % (n, " / ".join(g(x) for x in med), g(mx),
           g(st.mean(r["sec_pe_pas_antrenare"] for r in rs.values()))))
 
+# ---- în plus, fără prag: cea mai bună notă de pe drum (din 100 în 100) și S4 pe felie la pasul 1.500 (aceiași pași ca L)
+scrie("\nÎn plus, fără prag (nu schimbă verdictele): cea mai bună notă de pe drum, media semințelor (pasul la care a fost, pe semințe):")
+for n in ("B2-L", "B2-S4", "B2-S6", "B4-L272"):
+    rs = brat(n)
+    if rs:
+        mins = [min((h["bpb"], h["pas"]) for h in r["istoric"] if "bpb" in h and h["pas"] > 0) for r in rs.values()]
+        scrie("  %s: %s (pașii %s)" % (n, g(st.mean(m[0] for m in mins)), ", ".join(str(m[1]) for m in mins)))
+rs = brat("B2-S4")
+if rs:
+    scrie("  B2-S4 la pasul 1.500 (aceiași pași ca L, calcul mai mic): %s" % g(st.mean(nota_la(r, 1500) for r in rs.values())))
+
 open(os.path.join(AICI, "analizaB-rezultat.txt"), "w").write("\n".join(iesire) + "\n")
