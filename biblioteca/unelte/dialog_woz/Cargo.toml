@@ -1,0 +1,15 @@
+[package]
+name = "dialog_woz"
+version = "0.1.0"
+edition = "2021"
+description = "Dialogurile MultiWOZ 2.0 (regulile MW0-MW6), la fel ca martorul Python, fara dependente"
+license = "MIT"
+publish = false
+
+[lib]
+path = "src/lib.rs"
+
+[dependencies]
+
+[profile.release]
+debug = false

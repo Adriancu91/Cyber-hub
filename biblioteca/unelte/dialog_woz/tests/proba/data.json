@@ -1,0 +1,22 @@
+{
+ "T05.json": {"goal": {"message": ["You need <span class='emphasis'>lodging</span> that costs little. Ask for the phone."]},
+  "log": [{"text": "Hello,  I want\ta cheap place\nto sleep."}, {"text": "The Blue Inn is cheap. Anything else?"},
+          {"text": "No, thanks!"}, {"text": "Have a nice day."}]},
+ "T01.json": {"goal": {"message": "Find a museum. Make sure you get the address of the museum and the entrance fee."},
+  "log": [{"text": "Find a museum. Make sure you get the address of the museum and the entrance fee."},
+          {"text": "It is on Long Road. Goodbye."}]},
+ "T02.json": {"goal": {"message": []},
+  "log": [{"text": "I need a train on Monday."}, {"text": "Where are you going?"}]},
+ "T03.json": {"goal": {"message": []},
+  "log": [{"text": "I need a train."}, {"text": "trainID departure leaveAt arriveBy TR1 north 10:00 11:00 goodbye"}]},
+ "T04.json": {"goal": {"message": ["You need <span class='emphasis'>lodging</span> that costs little. Ask for the phone."]},
+  "log": [{"text": "Hello, I want a cheap place to sleep."}, {"text": "The Blue Inn is cheap. Anything else?"},
+          {"text": "No,   thanks!"}, {"text": "Have a nice day."}]},
+ "T06.json": {"goal": {},
+  "log": [{"text": "Is there a pool?"}, {"text": "Yes, \"Kings\" pool \u0008 is open."},
+          {"text": "Perfect, thank you"}, {"text": "Sure."}]},
+ "T07.json": {"goal": {},
+  "log": [{"text": "Thanks, but can you also book it?"}, {"text": "Done."}]},
+ "T08.json": {"goal": {}, "log": [{"text": "Where is it?"}, {"text": "Welcome to town."}]},
+ "TV1.json": {"goal": {}, "log": [{"text": "Hi"}, {"text": "Bye"}]}
+}
