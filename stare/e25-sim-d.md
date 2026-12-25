@@ -1,6 +1,6 @@
 GATA
 # Stare: e25-sim-d (Echipa 25, valul 2) — runda din nota centrului 24 dec 19:15: toate trei gata
-**Actualizat:** 2026-12-25 07:45 (ora României) · de e25-sim-d (sesiunea 2, pornită 24 dec 19:47). Totul SIMULARE pe procesor.
+**Actualizat:** 2026-12-25 13:07 (ora României) · de e25-sim-d (sesiunea 2, pornită 24 dec 19:47). Totul SIMULARE pe procesor.
 
 ## Ce e predat și unde
 - **SIM-A2 (8 × 256, 4.000 de pași, rețeta lui Kronos) — NU TRECE.** `echipa-25/e25-sim-d/simA2/REZULTAT.md`. Adam-mini 4,6724 față
@@ -16,10 +16,14 @@ GATA
   cu un mod nou + un program `v_bloc`; ~1 strat în plus la 12 × 768 (DEDUS).
 - PREDARE → centru: PENTRU-CYBER-GPU, `simA/PENTRU-CYBER-GPU.md`, socoteala: `python3 simA/memorie_cyber_gpu.py`.
 
-## Ce urmează (informativ, nu schimbă verdictele)
-- În lucru: (c) Adam-mini 14 × 256 la SIM-A3; la SIM-A2 vârful dublu 1,2e-3 și β2 = 0,95 (sămânța 1, ambele brațe), cifrele în
-  `simA2/rezultate/informativ/` și `simA3/rezultate/`; se adaugă în REZULTAT-uri când sunt gata. Dacă sesiunea se oprește, o sesiune
-  nouă repornește `simA3/lantA3.sh`, `simA2/lantA2b.sh`, `simA2/lantA2c.sh` (rulările întrerupte reîncep de la capăt).
+## Brațele informative (gata; nu schimbă verdictele)
+- SIM-A3 (c) Adam-mini 14 × 256 (cât încape în aceeași memorie): 4,998, cu +0,346 peste AdamW 8 → mult mai rău (`simA3/REZULTAT.md`).
+- SIM-A2, sămânța 1 (`simA2/rezultate/informativ/tabel.txt`): vârf dublu 1,2e-3 stabil și mai bun la ambele (AdamW 4,582), distanța
+  Adam-mini +0,037; cu β2 = 0,95 distanța dispare (+0,001), dar ambele mult mai slabe (4,97) → pierderea vine cu β2 = 0,999 (un semn).
+
+## Ce urmează
+- Nimic din sarcină. Propunere (doar dacă o cere centrul): SIM-A2 cu loturi mai mari (tăierea rară, ca la Kronos) și 3 semințe la
+  vârful dublu, ca să se vadă dacă distanța lui Adam-mini ține și în regimul lui Kronos.
 
 ## Blocaje
 - Niciunul.

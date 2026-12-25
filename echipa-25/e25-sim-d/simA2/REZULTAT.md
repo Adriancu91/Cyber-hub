@@ -46,8 +46,19 @@ diferența de la +0,030 la +0,018. La SIM-A (4 × 256, 2.000 de pași) diferenț
   palier sunt tăiați **77–83 % din pași** (după pasul 2.000, aproape toți). Cu loturi de 2.048 de simboluri, zgomotul gradientului
   ține norma peste 1. La Kronos (24 de ferestre × 512 pe pas) normele nopții 23 dec au fost 0,35–0,44, deci acolo tăierea e rară:
   **aici rețeta nu e în același regim** — o deosebire importantă față de Kronos.
-- „Cere altă rată?”: proba nu răspunde singură. Brațul informativ la vârf dublu (1,2e-3, sămânța 1, ambele) rulează după SIM-A3
-  (`rezultate/informativ/`), apoi unul cu β2 = 0,95 (vezi mai jos). Se adaugă aici când sunt gata; nu schimbă verdictul.
+- **„Cere altă rată?” — brațele informative (sămânța 1, nu intră în verdict; `rezultate/informativ/tabel.txt`):**
+
+  | varianta (8 × 256, 4.000 de pași) | AdamW | Adam-mini | Adam-mini − AdamW |
+  |---|---|---|---|
+  | rețeta (6e-4, β2 0,999) | 4,6517 | 4,6767 | +0,025 |
+  | vârf dublu 1,2e-3 | **4,5820** | 4,6186 | +0,037 |
+  | β2 = 0,95 (ca la SIM-A) | 4,9741 | 4,9752 | **+0,001** |
+
+  La vârf dublu amândouă rămân stabile (niciun NaN, nota scade lin) și **amândouă câștigă mult** (AdamW −0,070): la acest model mic
+  și cu loturi mici, 6e-4 e sub rata cea mai bună, deci rata potrivită de aici nu se mută la Kronos. Distanța lui Adam-mini nu se
+  închide, ci crește (+0,037). Cu β2 = 0,95 distanța **dispare** (+0,001, sub zgomotul de 0,0025), dar ambele învață mult mai prost
+  (+0,32): bănuiala de mai jos se întărește — **pierderea lui Adam-mini vine împreună cu β2 = 0,999** (v-ul pe bloc, lent) —, dar
+  la o singură sămânță e doar un semn, nu o dovadă.
 
 ## Față de predicție
 - AdamW 4,85–5,15 → **4,654**: mai bun decât am crezut (**nu**). Zgomotul 0,004–0,02 → 0,0025 (**nu**, mai mic).
@@ -62,7 +73,7 @@ diferența de la +0,030 la +0,018. La SIM-A (4 × 256, 2.000 de pași) diferenț
   **scăderea pe toate greutățile** (SIM-A: fără poziții, abateri, LayerNorm), vârful **6e-4** (SIM-A: 1e-3), adunarea pe 4 micro-loturi
   și răcirea până la 0. Deci „trece la SIM-A, nu trece la SIM-A2” **nu se poate pune doar pe mărime**. Bănuiala mea (nemăsurată):
   β2 = 0,999 face v-ul pe bloc lent, iar Adam-mini împarte același v la tot rândul. Diagnosticul: brațul informativ cu β2 = 0,95
-  (`lantA2c.sh`, adăugat **după** verdict, nu intră în el).
+  (`lantA2c.sh`, adăugat **după** verdict, nu intră în el): distanța dispare acolo (tabelul de mai sus).
 - Fereastra de notare 1–250 cuprinde și încălzirea (200 de pași): am scos-o din socoteala palierului (`analizaA2.py`), după prima citire.
 
 ## Ce nu spune proba

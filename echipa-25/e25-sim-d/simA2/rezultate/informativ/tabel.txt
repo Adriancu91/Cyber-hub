@@ -1,0 +1,4 @@
+SIM-A2 informativ, sămânța 1, 8 × 256, 4.000 de pași (nats pe simbol pe proba nevăzută; nu intră în verdict)
+rețeta (6e-4, β2 0,999)    AdamW 4.65173 | Adam-mini 4.67671 | Adam-mini − AdamW +0.0250 | NaN False
+vârf dublu 1,2e-3          AdamW 4.58195 | Adam-mini 4.61855 | Adam-mini − AdamW +0.0366 | NaN False
+β2 0,95                    AdamW 4.97405 | Adam-mini 4.97518 | Adam-mini − AdamW +0.0011 | NaN False

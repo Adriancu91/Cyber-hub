@@ -51,6 +51,8 @@ la 3.713. Pierderea lui (b) scade lin, fără NaN; tăierea lucrează la fel de 
   bugetul ar fi fost apropiat.
 - Prima rulare (b) a pornit de două ori și a fost oprită după câteva minute (o dată cu 4.110, o dată cu 4.280 de pași), fără să-i fi
   citit jurnalul; cifrele de mai sus sunt doar din rulările cu 3.713 pași.
+- Pe 25 dec ~07:35 sesiunea a fost repornită și lanțurile oprite; (c) a reluat din starea salvată la pasul 951 (reluarea dă aceleași
+  greutăți, `../simA2/verifica_reluare.txt`).
 
 ## Față de predicție
 - Ceasul: am prezis ~3.600–3.700 de pași pentru (b) → 3.713 **da** (dar din calcul, nu din ceasul măsurat). (c): 2.700–2.900 → 2.732 **da**.

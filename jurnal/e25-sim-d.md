@@ -1,2 +1,3 @@
 - 2026-12-24 07:47–18:40 · Sesiunea 1: toți cei 3 pași. SIM-D nu trece ((b) 21,5 % față de (a) 24,4 %, nedovedit; amestecul bate etapa separată 7,8 %); SIM-A trece (Adam-mini −0,005 nats, starea −50 %, pe mașina comună); SIM-S (înlocuire) nu trece (dialog M 1,41). GATA.
 - 2026-12-24 19:47–2026-12-25 07:45 · Sesiunea 2 (nota 19:15): SIM-A2 nu trece (Adam-mini +0,018 la 8 × 256 cu rețeta lui Kronos; stabil la 6e-4); SIM-A3: un strat în plus cu Adam-mini e mai rău la același calcul (+0,0785); PENTRU-CYBER-GPU gata (373 / 481 MiB eliberați). Brațele informative încă rulează.
+- 2026-12-25 13:07 · Sesiunea 2, capăt: brațele informative gata ((c) 14 × 256 +0,346; vârf dublu: ambele mai bune, distanța +0,037; β2 0,95: distanța +0,001). GATA.
