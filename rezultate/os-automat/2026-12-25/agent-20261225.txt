@@ -206,3 +206,34 @@ Cititorul de carduri e gol si a fost sarit, ceea ce e normal. Oprirea de urgenta
 
 **Abateri:** nicio eroare si niciun avertisment. Placa raporteaza un motiv de incetinire (cod 0x4), dar nu este de la temperatura. Reteaua merge (100 Mb/s).
 
+2026-12-25 19:16 tura 21
+**Ruleaza acum:** lista automata, testul 2 din 3: test pe placa video cu 13.000 de pasi, lot 6, salvare la fiecare 1.000 de pasi. Raportul se scrie in /usb/auto/raport-20261225-1833.txt.
+
+**Cifre:** calculatorul e pornit de aproximativ 42 de minute. Memoria e ocupata putin: 6,3 GiB folositi si 121 GiB liberi. Reteaua merge la 100 Mb/s. Nu e nicio lucrare in /usb/lucrari.
+
+**Lipsesc:** randurile noi nu arata pasul curent, viteza, pierderile sau temperatura. Contin doar scrieri repetate in registrele placii video, la fiecare 20–40 ms.
+
+**Abateri:** nu apare nicio eroare si niciun avertisment, toate randurile sunt informative. Se repeta doua note: „fereastra cu Adrian (P6-42)” si „soneria canalului de lucru: scriere fara recitire”. Testul 2/3 nu s-a terminat inca.
+
+2026-12-25 19:27 tura 26
+**Acum ruleaza** lista automata, testul 2 din 3: `test-placa` pe placa video, planificat la 13.000 de pasi, lot 6. Raportul se scrie in `/usb/auto/raport-20261225-1833.txt`. Nu sunt alte lucrari in asteptare.
+
+**Pornit de** aproximativ 53 de minute.
+
+**Memoria:** libera 124.255 MiB, folosita circa 6,3 GiB (heap 1,5 din 5,9 GiB). Reteaua merge (100 Mb/s).
+
+**Jurnalul nou** contine doar scrieri repetate in registrele placii video, de cateva ori pe secunda. Nu arata pasi, viteza, pierderi sau temperatura, deci progresul testului nu se vede de aici.
+
+**Abateri:** nicio eroare si niciun avertisment, doar mesaje informative.
+
+2026-12-25 19:35 tura 1
+**Acum:** lista automata ruleaza testul 2 din 3 pe placa video (antrenare de proba, 13.000 de pasi). In jurnal nu apar inca pasi, viteza, pierderi sau temperatura pentru el.
+
+**Testul 1 s-a terminat bine:** toti cei 17 pasi au trecut (942.761 scrieri), iar 16 rezultate de pe placa s-au potrivit cu procesorul. Rapoartele au fost trimise pe GitHub.
+
+**Abateri:**
+- Sistemul a blocat 11 scrieri cerute in afara zonei permise, toate la pasul „i8e-golden”. Testul a trecut totusi.
+- Firul 9 s-a oprit cu codul -9 (oprit fortat). Jurnalul nu spune care program era.
+
+**Calculatorul:** pornit de circa 1 ora si 2 minute, memorie folosita circa 6,1 GiB, libera circa 121 GiB. Reteaua merge la 100 Mb/s.
+
