@@ -76,6 +76,8 @@ Timpul pe feluri de lansări (853 de lansări pe pas): **nu avem încă tabelul*
 
 **25 dec 14:58 — cele trei economii într-un singur rând, cu puncte de control scrise: 2.252 MiB liberi, 268,4 ms pe pas (−1,6 %), 1.600 de pași, punctul A2 neatins.** Reluarea după o întrerupere încă neprobată (ceasul nu a tăiat). Pentru noapte lipsesc: proba reluării, L-3 / `--faza-bucati`, paza NaN.
 
+**25 dec 20:02 — RELUAREA PROBATĂ:** rândul cu cele trei economii, oprit la pasul 10.628 și reluat din punct, a ajuns la 13.000 din 13.000; 2.252 MiB liberi, ~269 ms pe pas. Pentru noapte lipsesc doar: economiile pe `--faza-bucati` (L-3) și hotărârea lui Kronos pentru eroarea de calcul (paza sau S = 8192; proba (b) a trecut: 88.000 → 97.927).
+
 **Ordinea de aici (centrul):** (1) rânduri M / Z / O cu rată fixă → dovada la bit; (2) R-3 partea sigură (192 + 36 MiB) → sesiunea OS → probă; (3) `--zone-comune --greutati-o-data` + R-3 în rândul nopții; (4) R-4; (5) cu toate adunate, brațul B (16 × 768) încape în forma nopții cu starea pe placă — hotărârea rămâne a regulii lui Kronos și a pazei NaN.
 
 ## 4. Ținte de lucru („scoatem bun” = cel puțin una atinsă pe placă)
