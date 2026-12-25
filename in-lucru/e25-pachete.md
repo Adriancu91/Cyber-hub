@@ -1,1 +1,1 @@
-liber · terminat 2026-12-25 08:21 · următorul pas: aștept centrul (nota 07:12 predată: RAMASE.md §8, RULARE-TUF.md §H)
+ocupat · început 2026-12-25 10:05 · sarcina: nota 09:47 — PENTRU-KRONOS-PLIN.md (pachet nou cu --plin, ferestre, A/B) · estimat gata: 11:30
