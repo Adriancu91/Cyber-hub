@@ -1164,5 +1164,71 @@ class TestCititor19(unittest.TestCase):
         self.assertNotIn("indicarea", " ".join(c))
 
 
+class TestGrupuriScoase110(unittest.TestCase):
+    """Versiunea 1.10 (nota centrului 25 dec 16:30: R4 pe workstation, unde poate lipsi `pdftotext`): `--grupuri-scoase`
+    scoate exact grupurile scoase de paza celor doi cititori pe altă mașină; tăierea neschimbată."""
+
+    def _dosar(self, d: Path) -> Path:
+        (d / "fisiere").mkdir()
+        fis = []
+        for nume, rand, fel in (("ENVIII_Matematica_2025_Test_01_LRO.pdf", SUBIECT_MAT, "subiect"),
+                                ("ENVIII_Matematica_2025_bar_01_LRO.pdf", BAREM_MAT, "barem")):
+            c = d / "fisiere" / nume
+            c.write_bytes(pdf_simplu(rand))
+            fis.append({"url": "https://subiecte.edu.ro/2025/evaluarenationala/" + nume, "nume": nume,
+                        "examen": "EN", "proba": "matematica", "sesiune": "examen", "fel": fel, "an": 2025,
+                        "octeti": c.stat().st_size, "sha256": sha256_fisier(c), "fisier_local": "fisiere/" + nume})
+        (d / "MANIFEST_R4_SURSE.json").write_text(json.dumps({"fisiere": fis}), encoding="utf-8")
+        return d
+
+    def _raport(self, d: Path, lista, **extra) -> Path:
+        v = {"al_doilea_cititor": "pdftotext", "grupuri": 3, "la_fel": 3 - len(lista), "scoase_nepotrivire": lista}
+        v.update(extra)
+        c = d / "raport_tuf.json"
+        c.write_text(json.dumps({"versiune": "1.9", "verificare_al_doilea_cititor": v}), encoding="utf-8")
+        return c
+
+    def test_scoate_exact_grupurile_din_raport(self):
+        with tempfile.TemporaryDirectory() as d1, tempfile.TemporaryDirectory() as d2:
+            a, b = self._dosar(Path(d1)), self._dosar(Path(d2))
+            cz.construieste(a, "propriu")
+            toti = (a / cz.ITEMI).read_text(encoding="utf-8").splitlines()
+            g2 = sorted({json.loads(x)["grup"] for x in toti if json.loads(x)["grup"].endswith("sI-02")})
+            self.assertEqual(len(g2), 1)
+            r = cz.construieste(b, "propriu", grupuri_scoase=self._raport(Path(d1), g2))
+            fara = [x for x in toti if json.loads(x)["grup"] not in g2]
+            self.assertEqual((b / cz.ITEMI).read_text(encoding="utf-8").splitlines(), fara)   # aceiași itemi, la octet
+            v = r["verificare_al_doilea_cititor"]
+            self.assertEqual((v["grupuri"], v["la_fel"], v["scoase_nepotrivire"], v["pe_lista_negasite"]), (3, 2, g2, []))
+            self.assertEqual((v["al_doilea_cititor"], v["al_doilea_cititor_acolo"], v["versiune_acolo"]),
+                             (None, "pdftotext", "1.9"))
+            m = json.loads((b / "MANIFEST.json").read_text(encoding="utf-8"))
+            self.assertEqual(m["grupuri_scoase_din"]["la_fel_acolo"], 2)
+            self.assertNotIn("grupuri_scoase_din", json.loads((a / "MANIFEST.json").read_text(encoding="utf-8")))
+
+    def test_grup_negasit_se_numara(self):
+        with tempfile.TemporaryDirectory() as d:
+            b = self._dosar(Path(d))
+            r = cz.construieste(b, "propriu", grupuri_scoase=self._raport(Path(d), ["r4-alt-grup-sI-09"]))
+            v = r["verificare_al_doilea_cititor"]
+            self.assertEqual((v["la_fel"], v["scoase_nepotrivire"], v["pe_lista_negasite"]), (3, [], ["r4-alt-grup-sI-09"]))
+
+    def test_refuzuri(self):
+        with tempfile.TemporaryDirectory() as d:
+            b = self._dosar(Path(d))
+            fara = Path(d) / "fara.json"
+            fara.write_text(json.dumps({"versiune": "1.9", "verificare_al_doilea_cititor": None}), encoding="utf-8")
+            for rau in (fara, self._raport(Path(d), ["x", "x"]), self._raport(Path(d), "nu-e-lista"),
+                        Path(d) / "lipsa.json"):
+                with self.assertRaises(SystemExit):
+                    cz.construieste(b, "propriu", grupuri_scoase=rau)
+            with self.assertRaises(SystemExit):
+                cz.construieste(b, "propriu", "pdftotext", self._raport(Path(d), []))
+            self.assertFalse((b / cz.ITEMI).exists())          # nimic scris la refuz
+            rez = subprocess.run([sys.executable, "-I", str(Path(cz.__file__)), "--dest", str(b), "--al-doilea",
+                                  "pdftotext", "--grupuri-scoase", str(fara)], capture_output=True, text=True)
+            self.assertEqual(rez.returncode, 2)                # argparse: cele două nu merg împreună
+
+
 if __name__ == "__main__":
     unittest.main()

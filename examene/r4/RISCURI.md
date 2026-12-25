@@ -106,3 +106,10 @@ Scris 23 dec 2026. Fiecare risc: ce e, cât de rău, ce am făcut, ce rămâne d
 - **Română: 3 itemi pe document** (5 documente). Dacă itemii unui document stau pe același text de citit (n-am văzut
   textele), cei 12 nu sunt independenți și intervalul real e mai larg decât arată numărul de itemi.
 
+
+## Versiunea 1.10 (25 dec 2026): paza luată de pe TUF pe workstation
+- `--grupuri-scoase` nu mai rulează al doilea cititor pe workstation: se bizuie pe paza de pe TUF. Riscul: pe Windows
+  cititorul propriu ar da alt text decât pe TUF. Paza lui: suma `itemi_r4.jsonl` trebuie să fie **la octet** cea de pe
+  TUF (`9fb6a110…66f5`) și „rămân 65 (acolo 65)”; altă sumă = stop, fără notare (`PREINREGISTRARE.md` §3, adaosul).
+- Raportul TUF din hub poartă doar nume de grupuri și numere (nimic din texte); suma lui e scrisă în `MANIFEST.json`
+  (`grupuri_scoase_din.sha256_raport`), ca să se vadă după ce listă s-a tăiat.
