@@ -4555,3 +4555,42 @@ fn font_shorthand() {
         "oblique 30deg 500 condensed 20px / 30px \"A B\", serif | 16px | 13px system-ui",
     ]);
 }
+
+#[test]
+fn palette_mix_and_values() {
+    // CSS Fonts 4, 9.2–9.3: `palette-mix()` written back with the percentages filled in, as computed and between two
+    // palettes in a transition; `@font-palette-values` keeps only right descriptors of absolute colours.
+    let mut p = styled("<style>@font-palette-values --p { font-family: a, serif; font-family: b; base-palette: \"x\"; base-palette: 2;\
+        override-colors: 0 currentcolor; override-colors: 1 #123; font-weight: 4 } @font-palette-values A { }</style>\
+        <i id=a style='font-palette: palette-mix(in oklab, 30% light, dark)'></i><i id=b style='font-palette: palette-mix(in srgb, dark calc(50%), light)'></i>\
+        <i id=c style='font-palette: palette-mix(in oklab, dark 150%, light)'></i><script>\
+        const r = document.styleSheets[0].cssRules, c = (x) => document.getElementById(x);\
+        console.log([r.length, r[0].fontFamily, r[0].basePalette, r[0].overrideColors, r[0].cssText.includes('font-weight')].join(' | '));\
+        console.log([c('a').style.fontPalette, getComputedStyle(c('b')).fontPalette, c('c').style.fontPalette].join(' | '))</script>");
+    assert_eq!(lines(&mut p), ["1 | b | 2 | 1 rgb(17, 34, 51) | false", "palette-mix(light 30%, dark 70%) | palette-mix(in srgb, dark, light) | "]);
+}
+
+#[test]
+fn font_synthesis_parts() {
+    // CSS Fonts 4, 3.8: the shorthand from its four longhands (`oblique-only`, `position`), and all of them inherited.
+    let mut p = styled("<div id=d style='font-synthesis: position oblique-only; font-variant: small-caps ordinal'><i id=a></i></div><script>\
+        const d = document.getElementById('d'), a = getComputedStyle(document.getElementById('a'));\
+        console.log([d.style.fontSynthesis, d.style.fontSynthesisWeight, d.style.fontSynthesisStyle, a.fontSynthesis, a.fontSynthesisPosition, a.fontVariantCaps, a.fontVariantNumeric].join(' | '))</script>");
+    assert_eq!(lines(&mut p), ["oblique-only position | none | oblique-only | oblique-only position | auto | small-caps | ordinal"]);
+}
+
+#[test]
+fn font_feature_values() {
+    // CSS Fonts 4, 6.9: the blocks merged in their fixed order, names at their first place with their last value, what is
+    // wrong left out; the maps are live and always the same objects.
+    let mut p = styled("<style>@font-feature-values Ex { @styleset { b: 1 2; a: -1; c: 3; b: 4; } font-display: swap; @swash { x: 1 2; y: 5; }\
+        @blah { z: 1 } } @font-feature-value X { }</style><script>\
+        const r = document.styleSheets[0].cssRules;\
+        console.log([r.length, r[0].cssText, r[0].styleset === r[0].styleset, [...r[0].styleset.keys()].join()].join(' | '));\
+        r[0].swash.set('q', [7]); r[0].styleset.delete('b');\
+        console.log(r[0].cssText)</script>");
+    assert_eq!(lines(&mut p), [
+        "1 | @font-feature-values Ex { font-display: swap; @swash { y: 5; } @styleset { b: 4; c: 3; } } | true | b,c",
+        "@font-feature-values Ex { font-display: swap; @swash { y: 5; q: 7; } @styleset { c: 3; } }",
+    ]);
+}

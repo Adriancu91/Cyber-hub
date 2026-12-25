@@ -176,6 +176,83 @@ class CSSPropertyRule extends CSSRule {
 idl(CSSPropertyRule);
 class CSSFontPaletteValuesRule extends CSSRule { get name() { return cssUnescape(headRest(S(this))); } get fontFamily() { return declaredValue(styleMap(S(this).decl), 'font-family'); } get basePalette() { return declaredValue(styleMap(S(this).decl), 'base-palette'); } get overrideColors() { return declaredValue(styleMap(S(this).decl), 'override-colors'); } }
 idl(CSSFontPaletteValuesRule);
+// ---- `@font-feature-values` (CSS Fonts 4, 6.9): names for the numbers of a font's alternate glyphs.
+/** [block, attribute, least, most values], in the order they are written back. */
+const FEATURE_BLOCKS = [['swash', 'swash', 1, 1], ['stylistic', 'stylistic', 1, 1], ['ornaments', 'ornaments', 1, 1], ['annotation', 'annotation', 1, 1], ['character-variant', 'characterVariant', 1, 2], ['styleset', 'styleset', 1, Infinity], ['historical-forms', 'historicalForms', 1, 1]];
+/** One identifier, with its escapes undone, or null (`complex blah`, `123blah`, `"blah"` are not). */
+function featureName(t) {
+  t = t.trim();
+  let i = 0, out = '';
+  const start = /^(?:-?(?:[a-zA-Z_\u0080-\uffff]|\\[^\n])|--)/.exec(t);
+  if (start === null) return null;
+  while (i < t.length) {
+    const c = t[i];
+    if (c === '\\') { const h = /^\\([0-9a-fA-F]{1,6})[ \t\n]?/.exec(t.slice(i, i + 8)); if (h) { const n = parseInt(h[1], 16); out += n === 0 || n > 0x10ffff || (n >= 0xd800 && n <= 0xdfff) ? '\ufffd' : String.fromCodePoint(n); i += h[0].length; continue; } if (i + 1 >= t.length || t[i + 1] === '\n') return null; out += t[i + 1]; i += 2; continue; }
+    if (!/[\w\u0080-\uffff-]/.test(c)) return null;
+    out += c; i++;
+  }
+  return out === '' ? null : out;
+}
+/** The families before the block: names, not generic ones (CSS Fonts 4, 6.9.1); null = the rule is wrong. */
+function featureFamilies(t) {
+  const parts = cssParts(t) ?? [], l = parts.length ? layersOf(parts) : null;
+  if (l === null || l.some((n) => n.some((x) => { const [k, w] = cssPart(x); return k === 'fn' || (k === 'ident' && (w.startsWith('--') || (n.length === 1 && GENERIC.has(lower(w))))); }))) return null;
+  return fontFamily(parts);
+}
+/** What a rule holds: `font-display` and a map per block, names in the order they first came, the last value of each. */
+function featureValuesOf(body) {
+  const out = { display: null, maps: Object.fromEntries(FEATURE_BLOCKS.map((b) => [b[1], new Map()])) };
+  for (const [h, b] of cutRules(body ?? '')) {
+    if (b === null) {
+      const c = h.indexOf(':');
+      if (c > 0 && lower(h.slice(0, c).trim()) === 'font-display') { const v = lower(h.slice(c + 1).trim()); if (/^(?:auto|block|swap|fallback|optional)$/.test(v)) out.display = v; }
+      continue;
+    }
+    const kind = FEATURE_BLOCKS.find((x) => /^@[\w-]+$/.test(h) && lower(h.slice(1)) === x[0]);
+    if (kind === undefined) continue;
+    const map = out.maps[kind[1]];
+    for (const [d, inner] of cutRules(b)) {
+      if (inner !== null) continue;
+      let c = -1;
+      for (let i = 0; i < d.length && c < 0; i++) if (d[i] === '\\') i++; else if (d[i] === ':') c = i;
+      if (c <= 0) continue;
+      const name = featureName(d.slice(0, c)), words = d.slice(c + 1).trim().split(/\s+/).filter(Boolean);
+      if (name === null || words.length < kind[2] || words.length > kind[3] || !words.every((w) => /^\d+$/.test(w))) continue;
+      map.set(name, words.map((w) => +w));
+    }
+  }
+  return out;
+}
+function featureValuesText(s) {
+  const f = s.ffv, parts = f.display === null ? [] : [`font-display: ${f.display};`];
+  for (const [block, attr] of FEATURE_BLOCKS) { const m = f.maps[attr]; if (m.size) parts.push(`@${block} { ${[...m].map(([k, v]) => `${CSS.escape(k)}: ${v.join(' ')};`).join(' ')} }`); }
+  return `${s.head} { ${parts.join(' ')}${parts.length ? ' ' : ''}}`;
+}
+class CSSFontFeatureValuesMap {
+  constructor() { illegal(); }
+  get(key) { if (arguments.length < 1) few(1, arguments.length); const v = S(this).map.get(str(key)); return v === undefined ? undefined : [...v]; }
+  has(key) { if (arguments.length < 1) few(1, arguments.length); return S(this).map.has(str(key)); }
+  set(key, values) {
+    if (arguments.length < 2) few(2, arguments.length);
+    const k = str(key), l = typeof values === 'object' && values !== null && typeof values[Symbol.iterator] === 'function' ? Array.from(values, (x) => CONVERT.ulong(x)) : [CONVERT.ulong(values)];
+    const map = S(this).map; map.set(k, l); return this;
+  }
+  delete(key) { if (arguments.length < 1) few(1, arguments.length); return S(this).map.delete(str(key)); }
+  clear() { S(this).map.clear(); }
+  get size() { return S(this).map.size; }
+  entries() { return S(this).map.entries(); }
+  keys() { return S(this).map.keys(); }
+  values() { return S(this).map.values(); }
+  forEach(callback, thisArg = undefined) { if (typeof callback !== 'function') throw new TypeError('not a function'); for (const [k, v] of S(this).map) callback.call(thisArg, v, k, this); }
+}
+oDefine(CSSFontFeatureValuesMap.prototype, Symbol.iterator, { value: CSSFontFeatureValuesMap.prototype.entries, writable: true, configurable: true });
+idl(CSSFontFeatureValuesMap);
+class CSSFontFeatureValuesRule extends CSSRule {
+  get fontFamily() { return S(this).head.replace(/^@font-feature-values\s*/, ''); }
+  set fontFamily(v) { const s = S(this), f = featureFamilies(str(v)); if (f !== null) s.head = `@font-feature-values ${f}`; }
+}
+for (const [, attr] of FEATURE_BLOCKS) oDefine(CSSFontFeatureValuesRule.prototype, attr, { ...oGetDesc({ get [attr]() { const s = S(this); return ((s.ffvMaps ??= {})[attr] ??= brand(oCreate(CSSFontFeatureValuesMap.prototype), { map: s.ffv.maps[attr] })); } }, attr), enumerable: true, configurable: true });
+idl(CSSFontFeatureValuesRule);
 // ---- `@view-transition` (CSS View Transitions 2, 3.1): a page opts in to transitions between its documents.
 class CSSViewTransitionRule extends CSSRule {
   get navigation() { return S(this).vt.navigation ?? ''; }
@@ -370,6 +447,7 @@ function makeRule([head, body], sheet, parent, place = '') {
     return s;
   }
   if (name === 'charset' || name === 'invalid') return null;
+  if (name === 'font-feature-values') { const f = body === null ? null : featureFamilies(rest); if (f === null) return null; s.head = `@font-feature-values ${f}`; s.ffv = featureValuesOf(body); is(CSSFontFeatureValuesRule); return s; }
   if (name === 'view-transition') { if (body === null || rest !== '' || place === 'keyframes' || place === 'page' || place === 'style') return null; s.vt = viewRuleOf(body); is(CSSViewTransitionRule); return s; }
   if (place === 'page' && PAGE_BOXES.test(name) && body !== null) { s.type = 9; s.decl = declarations(body, { C: CSSStyleDeclaration }); is(CSSMarginRule); return s; }
   const described = { 'font-face': [CSSFontFaceRule, CSSFontFaceDescriptors], page: [CSSPageRule, CSSPageDescriptors], 'counter-style': [CSSCounterStyleRule], property: [CSSPropertyRule], 'font-palette-values': [CSSFontPaletteValuesRule] }[name];
@@ -390,8 +468,8 @@ function makeRule([head, body], sheet, parent, place = '') {
     }
     return s;
   }
-  // A rule that we do not know stays only when it has a block: the page engine may know it.
-  if (body === null) return null;
+  // A rule that we do not know stays only when it has a block and a name that is one: the page engine may know it.
+  if (body === null || !KNOWN_AT_RULES.has(name)) return null;
   s.raw = tidyCss(body); is(CSSRule);
   return s;
 }
@@ -444,6 +522,7 @@ function ruleText(s, whole = false) {
   if (s.type === 3) return `@import url(${cssString(s.url)})${s.layer === null ? '' : s.layer === '' ? ' layer' : ` layer(${s.layer})`}${s.scope === null || s.scope === undefined ? '' : ` scope(${s.scope})`}${s.supports === null ? '' : ` supports(${s.supports})`}${s.mediaText ? ` ${s.mediaText}` : ''};`;
   if (s.type === 10) return `@namespace ${s.prefix ? `${CSS.escape(s.prefix)} ` : ''}url(${cssString(s.uri)});`;
   if (s.vt) return viewRuleText(s.vt);
+  if (s.ffv) return featureValuesText(s);
   // (`@property`: its three descriptors in the order of the standard, the ones left out as they count.)
   if (s.self instanceof CSSPropertyRule) { const m = styleMap(s.decl), v = m.get('initial-value')?.[0]; return `${s.head} { syntax: ${cssString(propertySyntax(m))}; inherits: ${propertyInherits(m)}; ${v === undefined ? '' : `initial-value: ${v}; `}}`; }
   if (s.decl) { const d = [styleText(s.decl), ...inner()].filter(Boolean).join(' '); return `${s.head} { ${d}${d ? ' ' : ''}}`; }
