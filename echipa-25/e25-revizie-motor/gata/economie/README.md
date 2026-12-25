@@ -21,3 +21,11 @@ a rulat / `NU A RULAT` / `REFUZAT` / `ÎNTRERUPT` / oprit la NaN (motivul **cuv�
 
 ## Testele
 `python3 teste/teste.py` — 17 verificări pe un hub inventat (`teste/hub-inventat/`, toate cifrele inventate): refuz, NU A RULAT, întrerupt, NaN, marit, REIAU, `nefinit`, puncte 0, sha256 la fel / DIFERIT, rândurile din paranteze sărite. Proba pe date adevărate: `PROBA.md` (predicția în `PREDICTIE.md`, scrisă înainte).
+
+## `compara_pas_lung.py` (sesiunea 23, 25 dec)
+Pune față în față rândurile `pas-lung` a două rapoarte #513 pe un interval: câte comune, câte identice ca text, primul / ultimul rând diferit,
+cea mai mare abatere, rândul NaN al fiecăruia. Cod 0 = IDENTICE, 1 = DIFERITE, 2 = eroare. Folosit de `../../CITIRE-AB.md` (probele (a) / (b)).
+```
+python3 …/compara_pas_lung.py rezultate/os-automat/2026-12-24/ciclu-auto-20261224-1624.txt <raportul probei> --de-la 88001
+```
+Teste: 6 verificări noi în `teste/teste.py` (rapoarte inventate în `teste/pas-lung-inventat/`). Pe date adevărate: `1526` față de `1624` → 23 / 23 IDENTICE.

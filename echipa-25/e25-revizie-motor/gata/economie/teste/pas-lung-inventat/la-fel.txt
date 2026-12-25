@@ -1,0 +1,13 @@
+# raport inventat pentru teste (toate cifrele inventate)
+kronos: lant: gpu0: kronos --gpu: antrenare #513 pe placa (arena in VRAM): pas-lung 100: pierderea 2.000014 norma 0.000100
+kronos: lant: gpu0: kronos --gpu: antrenare #513 pe placa (arena in VRAM): pas-lung 200: pierderea 2.000028 norma 0.000200
+kronos: lant: gpu0: kronos --gpu: antrenare #513 pe placa (arena in VRAM): pas-lung 300: pierderea 2.000042 norma 0.000300
+kronos: lant: gpu0: kronos --gpu: antrenare #513 pe placa (arena in VRAM): pas-lung 400: pierderea 2.000057 norma 0.000400
+kronos: lant: gpu0: kronos --gpu: antrenare #513 pe placa (arena in VRAM): pas-lung 500: pierderea 2.000071 norma 0.000500
+kronos: lant: gpu0: kronos --gpu: antrenare #513 pe placa (arena in VRAM): pas-lung 600: pierderea 2.000085 norma 0.000600
+kronos: lant: gpu0: kronos --gpu: antrenare #513 pe placa (arena in VRAM): pas-lung 700: pierderea 2.000100 norma 0.000700
+kronos: lant: gpu0: kronos --gpu: antrenare #513 pe placa (arena in VRAM): pas-lung 800: pierderea 2.000114 norma 0.000800
+kronos: lant: gpu0: kronos --gpu: antrenare #513 pe placa (arena in VRAM): pas-lung 900: pierderea 2.000128 norma 0.000900
+kronos: lant: gpu0: kronos --gpu: antrenare #513 pe placa (arena in VRAM): pas-lung 1000: pierderea 2.000142 norma 0.000003
+kronos: lant: gpu0: kronos --gpu: antrenare #513 pe placa (arena in VRAM): pas-lung 1050: pierderea 2.500000 norma 0.500000
+kronos: lant: gpu0: kronos --gpu: antrenare #513 pe placa (arena in VRAM): pasul 1051: pierderea 2.7000000 / norma gradientului NaN nu e un numar (scara S prea mare?); proba oprita, fara reincercare

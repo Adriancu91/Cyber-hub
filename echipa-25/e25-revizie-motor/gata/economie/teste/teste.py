@@ -36,5 +36,23 @@ ok("REIAU: `#513: punctele de control" in o and "dupa pasul 100" in o, "rândul 
 ok("rândul `puncte de control scrise in aceasta rulare`: 0" in o, "rândul cu punctele scrise = 0")
 ok("nefinit: `antrenare #513: unde e primul nefinit" in o, "rândul `unde e primul nefinit`")
 ok("media 273000 µs" in o, "viteza din media pasului când lipsește rândul de viteză")
+
+# compara-pas-lung (sesiunea 23): rapoarte inventate în teste/pas-lung-inventat/
+C = os.path.join(D, "..", "compara_pas_lung.py")
+L = os.path.join(D, "pas-lung-inventat")
+def runc(*a):
+    p = subprocess.run([sys.executable, "-I", C, *a], capture_output=True, text=True)
+    return p.returncode, p.stdout
+c, o = runc(os.path.join(L, "martor.txt"), os.path.join(L, "la-fel.txt"))
+ok(c == 0 and "REZULTAT: IDENTICE" in o and "randuri comune: 11" in o, "compara-pas-lung: aceleași rânduri → IDENTICE, cod 0")
+ok("proba: NaN la pasul 1051, pierderea 2.7000000" in o, "compara-pas-lung: rândul NaN citit")
+c, o = runc(os.path.join(L, "martor.txt"), os.path.join(L, "deriva.txt"))
+ok(c == 1 and "REZULTAT: DIFERITE de la pasul 600" in o, "compara-pas-lung: primul rând diferit, cod 1")
+ok("doar in proba: 1 randuri (primul 1100" in o and "proba: niciun rand `nu e un numar`" in o, "compara-pas-lung: rândul în plus și lipsa NaN")
+c, o = runc(os.path.join(L, "martor.txt"), os.path.join(L, "deriva.txt"), "--pana-la", "500")
+ok(c == 0 and "randuri comune: 5" in o, "compara-pas-lung: intervalul tăiat cu --pana-la")
+c, o = runc(os.path.join(L, "martor.txt"), os.path.join(L, "deriva.txt"), "--de-la", "5000")
+ok(c == 2 and "niciun rand `pas-lung` comun" in o, "compara-pas-lung: niciun pas comun → cod 2")
+
 print("REZULTAT:", "toate trec" if not fail else "%d picate" % fail)
 sys.exit(1 if fail else 0)
