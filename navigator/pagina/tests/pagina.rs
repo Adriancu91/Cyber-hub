@@ -4510,3 +4510,33 @@ fn font_longhands() {
         "400 | \"hist\", \"tnum\" | 75%",
     ]);
 }
+
+#[test]
+fn imports_in_place() {
+    // `@import` when the page engine brings files itself: read at once and put in place with `scope()`, `layer()` and the
+    // conditions; a named layer whose sheet did not come is still in the order; `load` on `<style>` (a sheet that is not there
+    // is only missing); `@supports` tests.
+    let mut p = styled("<style>@import url(data:text/css,b%7Bcolor:green%7D) scope((.s)); \
+        @import url('data:text/css,i{z-index:2}') layer(A) (min-width: 1px); @import url(nu.css) layer(B); \
+        @import url('data:text/css,i{top:1px}') (max-width: 1px); @import url('data:text/css,i{left:2px}') supports(display: block !important); \
+        @layer B { i { order: 1 } } @layer A { i { order: 2 } }</style>\
+        <div class=s><b id=b1></b></div><b id=b2></b><i id=i></i><script>\
+        const c = (x) => getComputedStyle(document.getElementById(x));\
+        const s = document.createElement('style'); s.textContent = '@import url(nu.css);'; s.onload = () => console.log('load'); s.onerror = () => console.log('error'); document.head.append(s);\
+        console.log([c('b1').color, c('b2').color, c('i').zIndex, c('i').order, c('i').top, c('i').left].join(' '))</script>");
+    assert_eq!(lines(&mut p), ["rgb(0, 128, 0) rgb(0, 0, 0) 2 1 auto 2px", "load"]);
+}
+
+#[test]
+fn font_face_descriptors() {
+    // CSS Fonts 4: the descriptors of `@font-face`, what may be said and how it is written back; a wrong source of `src` is left out.
+    let mut p = styled("<style id=s>@font-face { font-family: A; src: local(two  idents), url(x.ttf) format(opentype) tech(color-COLRv0, variations), \
+        url(y.ttf) tech(xyzzy), url(z.ttf) format(\"woff2\"); font-weight: 500 500; font-style: oblique 0deg 10deg; font-stretch: auto; \
+        size-adjust: -1%; ascent-override: 90%; font-display: swap }</style><script>\
+        const r = s.sheet.cssRules[0].style; r.fontWeight = 'lighter'; console.log(r.cssText); r.fontWeight = '1000.5'; r.fontStyle = 'oblique 20deg 20deg'; r.fontWeight = 'bold 100';\
+        console.log([r.fontWeight, r.fontStyle].join(' | '))</script>");
+    assert_eq!(lines(&mut p), [
+        "font-family: A; src: local(\"two idents\"), url(\"x.ttf\") format(opentype) tech(color-colrv0, variations), url(\"z.ttf\") format(\"woff2\"); font-weight: 500; font-style: oblique 0deg 10deg; font-stretch: auto; ascent-override: 90%; font-display: swap;",
+        "bold 100 | oblique 20deg",
+    ]);
+}

@@ -1653,6 +1653,91 @@ function anyValue(k, v) {
   }
   return out;
 }
+// ---- the descriptors of `@font-face` (CSS Fonts 4, 4.1–4.11)
+
+const FACE_DESCRIPTORS = new Set('src font-weight font-style font-stretch size-adjust ascent-override descent-override line-gap-override font-display'.split(' '));
+const FONT_FORMATS = new Set('collection embedded-opentype opentype svg truetype woff woff2'.split(' '));
+const FONT_TECHS = new Set('features-opentype features-aat features-graphite color-colrv0 color-colrv1 color-svg color-sbix color-cbdt variations variations-avarv2 palettes incremental'.split(' '));
+const GOOD_URL = /^url\(\s*(?:"(?:[^"\\\n]|\\.)*"|'(?:[^'\\\n]|\\.)*'|(?:[^\s"'()\\]|\\[^\n])*)\s*\)$/is;
+/** The text of a string or a name without its escapes (CSS Syntax 3, 4.3.7). */
+const cssUnescape = (t) => t.replace(/\\([0-9a-f]{1,6})[ \t\n]?|\\(\n)|\\(.)/gis, (_, h, n, c) => (h ? String.fromCodePoint(parseInt(h, 16) === 0 || parseInt(h, 16) > 0x10ffff || (parseInt(h, 16) >= 0xd800 && parseInt(h, 16) <= 0xdfff) ? 0xfffd : parseInt(h, 16)) : n ? '' : c));
+/** One source of `src`: `url() [format()]? [tech()]?` or `local(<family-name>)`; null = it is dropped. */
+function faceSource(l) {
+  if (l.length === 0) return null;
+  const first = l[0];
+  if (/^local\(/i.test(first)) {
+    if (l.length !== 1 || !first.endsWith(')')) return null;
+    const inner = cssParts(first.slice(first.indexOf('(') + 1, -1)) ?? [];
+    if (inner.length === 0 || inner.includes(',')) return null;
+    const t = inner.map(cssPart);
+    if (t.length === 1 && t[0][0] === 'string') return `local(${t[0][1]})`;
+    if (!t.every((x) => x[0] === 'ident') || (t.length === 1 && (WIDE.has(lower(t[0][1])) || lower(t[0][1]) === 'default'))) return null;
+    // (Written back as a string: CSSOM 1, "serialize a local()".)
+    return `local(${cssString(t.map((x) => cssUnescape(x[1])).join(' '))})`;
+  }
+  if (!/^url\(/i.test(first) || !GOOD_URL.test(first)) return null;
+  const u = /^url\(\s*(?:"((?:[^"\\]|\\.)*)"|'((?:[^'\\]|\\.)*)'|(.*?))\s*\)$/is.exec(first);
+  let out = `url(${cssString(cssUnescape(u[1] ?? u[2] ?? u[3]))})`, i = 1;
+  const fn = (name) => (i < l.length && new RegExp(`^${name}\\(`, 'i').test(l[i]) && l[i].endsWith(')') ? (cssParts(l[i++].slice(name.length + 1, -1)) ?? []) : undefined);
+  const f = fn('format');
+  if (f !== undefined) {
+    if (f.length !== 1) return null;
+    const [k, x] = cssPart(f[0]);
+    if (k === 'string') { if (unquoted(x) === '') return null; out += ` format(${x})`; } else if (k === 'ident' && FONT_FORMATS.has(lower(x))) out += ` format(${lower(x)})`; else return null;
+  }
+  const t = fn('tech');
+  if (t !== undefined) {
+    const words = [];
+    for (let j = 0; j < t.length; j++) {
+      if (j % 2 === 1) { if (t[j] !== ',') return null; continue; }
+      if (cssPart(t[j])[0] !== 'ident' || !FONT_TECHS.has(lower(t[j]))) return null;
+      words.push(lower(t[j]));
+    }
+    if (words.length === 0 || t.length % 2 === 0) return null;
+    out += ` tech(${words.join(', ')})`;
+  }
+  return i === l.length ? out : null;
+}
+/** A number of `font-weight` in `@font-face`: `normal`, `bold` or 1–1000 (`calc()` as it is). */
+function faceWeight(p) {
+  const x = longhandValue('font-weight', p), [k] = cssPart(p);
+  if (x === null || WIDE.has(x) || x === 'lighter' || x === 'bolder' || (k === 'num' && !(parseFloat(p) >= 1 && parseFloat(p) <= 1000))) return null;
+  return x;
+}
+/** The value of a descriptor of `@font-face` as it is written back, or null when it is wrong. */
+function faceValue(k, v) {
+  const parts = cssParts(v);
+  if (parts === null || parts.length === 0) return null;
+  const one = parts.length === 1 ? lower(parts[0]) : null;
+  if (WIDE.has(one)) return null;
+  const range = (f) => { if (one === 'auto') return 'auto'; if (parts.length > 2 || parts.includes(',')) return null; const l = parts.map(f); return l.some((x) => x === null) ? null : l[1] === undefined || l[0] === l[1] ? l[0] : `${l[0]} ${l[1]}`; };
+  const percent = (p) => { const [t, x] = cssPart(p); return (t === 'pct' && !x.startsWith('-')) || (t === 'math' && /%/.test(x) && longhandValue('font-stretch', p) !== null) ? x : null; };
+  switch (k) {
+    case 'src': {
+      const out = [];
+      let cur = [];
+      for (const p of [...parts, ',']) { if (p === ',') { const x = faceSource(cur); if (x !== null) out.push(x); cur = []; } else cur.push(p); }
+      return out.length ? out.join(', ') : null;
+    }
+    case 'font-weight': return range(faceWeight);
+    case 'font-stretch': return range((p) => { const x = longhandValue('font-stretch', p); return x === null || WIDE.has(x) || (cssPart(p)[0] === 'pct' && p.startsWith('-')) ? null : x; });
+    case 'font-style': {
+      if (one === 'auto' || one === 'normal' || one === 'italic') return one;
+      if (lower(parts[0]) !== 'oblique' || parts.length > 3 || parts.includes(',')) return null;
+      if (parts.length === 1) return 'oblique';
+      const a = parts.slice(1).map((p) => { const x = longhandValue('font-style', `oblique ${p}`); return x === null ? null : x === 'normal' ? '0deg' : x.replace(/^oblique\s+/i, ''); });
+      if (a.some((x) => x === null)) return null;
+      const zero = (x) => /^0(?:deg|rad|grad|turn)$/.test(x);
+      if (a.length === 1 || a[0] === a[1]) return zero(a[0]) ? 'normal' : `oblique ${a[0]}`;
+      return `oblique ${a[0]} ${a[1]}`;
+    }
+    case 'size-adjust': return parts.length === 1 ? percent(parts[0]) : null;
+    case 'ascent-override': case 'descent-override': case 'line-gap-override':
+      return parts.length === 1 ? (one === 'normal' ? 'normal' : percent(parts[0])) : null;
+    case 'font-display': return /^(?:auto|block|swap|fallback|optional)$/.test(one ?? '') ? one : null;
+  }
+  return anyValue(k, v);
+}
 const ZERO_IS_LENGTH = new Set('border-spacing outline-offset text-underline-offset perspective-origin transform-origin object-position mask-position grid-template-columns grid-template-rows'.split(' '));
 
 // ---- shorthands
@@ -2263,9 +2348,9 @@ function readDeclarations(t, descriptors = false) {
     if (v === '' && !k.startsWith('--')) return;
     if (!/^(?:-?[a-z_]|--|\\)/i.test(k) || /[\s(){}]/.test(k.replace(/\\./g, ''))) return;
     // (Of no element, a descriptor has no place in a tree to count: CSS Values 5, "tree counting".)
-    if (descriptors === true && /(?:^|[^\w-])sibling-(?:index|count)\(/i.test(v.replace(/"(?:[^"\\]|\\.)*"|'(?:[^'\\]|\\.)*'/g, '""'))) return;
+    if ((descriptors === true || descriptors === 'font-face') && /(?:^|[^\w-])sibling-(?:index|count)\(/i.test(v.replace(/"(?:[^"\\]|\\.)*"|'(?:[^'\\]|\\.)*'/g, '""'))) return;
     // (A keyframe takes no `!important` and of the animation properties only how it goes on and how it adds up: CSS Animations 1, 3.)
-    if (descriptors === 'keyframe') { if (important || (/^animation(?:-|$)/.test(k) && k !== 'animation-timing-function' && k !== 'animation-composition')) return; } else if (descriptors && (DESCRIPTORS.has(k) || !KNOWN_CSS.has(k))) { const x = anyValue(k, v); if (x !== null) { map.delete(k); map.set(k, [x, false]); } return; }
+    if (descriptors === 'keyframe') { if (important || (/^animation(?:-|$)/.test(k) && k !== 'animation-timing-function' && k !== 'animation-composition')) return; } else if (descriptors === 'font-face' && FACE_DESCRIPTORS.has(k)) { const x = faceValue(k, v); if (x !== null) { map.delete(k); map.set(k, [x, false]); } return; } else if (descriptors && (DESCRIPTORS.has(k) || !KNOWN_CSS.has(k))) { const x = anyValue(k, v); if (x !== null) { map.delete(k); map.set(k, [x, false]); } return; }
     declare(map, k, v, important, true);
   };
   for (let i = 0; i < t.length; i++) {

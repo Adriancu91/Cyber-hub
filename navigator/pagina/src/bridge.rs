@@ -523,10 +523,10 @@ impl<P: Pagina + 'static> Bridge<P> {
             return 0;
         }
         let deep = p.first_child(c).is_some() || p.local_name(c) == "template";
-        let (shadows, policed) = (&self.shadows, self.policed);
+        let (shadows, policed, all) = (&self.shadows, self.policed, p.requests_all());
         let starts = |p: &P, x: Node| {
             let name = p.local_name(x);
-            matches!(name, "selectedcontent" | "script" | "iframe" | "frame" | "details" | "dialog" | "link" | "meta" | "object" | "embed" | "image" | "video" | "audio" | "source" | "track" | "animate" | "set" | "animateTransform" | "animateMotion") || (name == "input" && attr(p, x, "type").is_some_and(|t| t.eq_ignore_ascii_case("image"))) || (policed && under_policy(p, x)) || (custom && name.contains('-')) || shadows.contains_key(&x)
+            (!all && name == "style") || matches!(name, "selectedcontent" | "script" | "iframe" | "frame" | "details" | "dialog" | "link" | "meta" | "object" | "embed" | "image" | "video" | "audio" | "source" | "track" | "animate" | "set" | "animateTransform" | "animateMotion") || (name == "input" && attr(p, x, "type").is_some_and(|t| t.eq_ignore_ascii_case("image"))) || (policed && under_policy(p, x)) || (custom && name.contains('-')) || shadows.contains_key(&x)
         };
         let mut look = false;
         if kind == Some(NodeKind::Element) && (deep || starts(p, c)) {
@@ -836,6 +836,8 @@ impl<P: Pagina + 'static> Bridge<P> {
             new.retain(|&n| {
                 p.kind(n) == Some(NodeKind::Element)
                     && (matches!(p.local_name(n), "iframe" | "frame" | "animate" | "set" | "animateTransform" | "animateMotion")
+                        // (Without `requests_all` the prelude reads what a `<style>` imports.)
+                        || (!all && p.local_name(n) == "style")
                         || (mirrors && matches!(p.local_name(n), "option" | "selectedcontent"))
                         || (policed && (p.local_name(n) == "meta" || under_policy(p, n)))
                         || (all && matches!(p.local_name(n), "img" | "link" | "object" | "embed" | "video" | "audio" | "source" | "track" | "input" | "image"))

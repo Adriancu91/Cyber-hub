@@ -744,6 +744,7 @@ function setStyle(s, k, value, p) {
   if (v === '' && value !== '' && k.startsWith('--')) v = ' ';
   if (v === '') { if (undeclare(styleMap(s), k)) writeStyle(s); return; }
   if (p !== '' && p !== 'important') return;
+  if (s.descriptors === 'font-face' && FACE_DESCRIPTORS.has(k)) { const x = faceValue(k, v); if (x !== null) { styleMap(s).set(k, [x, false]); writeStyle(s); } return; }
   if (s.descriptors && !KNOWN_CSS.has(k) && DESCRIPTORS.has(k)) { const x = anyValue(k, v); if (x !== null) { styleMap(s).set(k, [x, false]); writeStyle(s); } return; }
   if (declare(styleMap(s), k, v, p === 'important')) writeStyle(s);
 }

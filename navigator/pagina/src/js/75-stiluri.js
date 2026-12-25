@@ -337,6 +337,16 @@ function makeRule([head, body], sheet, parent, place = '') {
     s.url = p[0]; s.layer = null; s.supports = null;
     const m = /^layer(?:\(\s*([\w\u0080-\uffff.-]+)\s*\))?(?=\s|$)/i.exec(more);
     if (m !== null) { s.layer = m[1] ?? ''; more = more.slice(m[0].length).trim(); }
+    // `scope(<start>)`, `scope(<start> to <end>)`, `scope()` (CSS Cascade 6, 2.5); a wrong one makes the whole rule wrong.
+    s.scope = null;
+    if (/^scope\(/i.test(more)) {
+      let d = 0, i = 5;
+      for (; i < more.length; i++) if (more[i] === '(') d++; else if (more[i] === ')' && --d === 0) break;
+      if (i >= more.length) return null;
+      const inside = more.slice(6, i).trim(), h = inside === '' ? '@scope' : scopeHead(inside, sheet);
+      if (h === null) return null;
+      s.scope = h.slice(6).trim(); more = more.slice(i + 1).trim();
+    }
     const c = /^supports\(/i.exec(more);
     if (c !== null) { let d = 0, i = 8; for (; i < more.length; i++) if (more[i] === '(') d++; else if (more[i] === ')' && --d === 0) break; s.supports = tidyCss(more.slice(9, i)); more = more.slice(i + 1).trim(); }
     s.mediaText = mediaText(more);
@@ -365,7 +375,7 @@ function makeRule([head, body], sheet, parent, place = '') {
     if (name === 'page') { const t = pageSelector(rest); if (t === null) return null; s.head = `@page${t ? ` ${t}` : ''}`; }
     const parts = cutRules(body);
     is(described[0]);
-    s.decl = declarations(name === 'page' ? parts.filter((p) => p[1] === null && !p[0].startsWith('@')).map((p) => p[0]).join('; ') : body, { descriptors: true, C: described[1] ?? CSSStyleDeclaration });
+    s.decl = declarations(name === 'page' ? parts.filter((p) => p[1] === null && !p[0].startsWith('@')).map((p) => p[0]).join('; ') : body, { descriptors: name === 'font-face' ? 'font-face' : true, C: described[1] ?? CSSStyleDeclaration });
     if (name === 'page') s.rules = parts.filter((p) => p[1] !== null).map((r) => makeRule(r, sheet, s.self, 'page')).filter(Boolean);
     // (`@property`: a custom property's name, and an initial value of its kind that needs nothing else to be worked out.)
     if (name === 'property') {
@@ -426,7 +436,7 @@ function ruleText(s, whole = false) {
   if (s.loose) return styleText(s.decl);
   if (s.type === 1) { const d = styleText(s.decl), n = inner(); return n.length ? `${s.head} {\n${d ? `  ${d}\n` : ''}${n.map((x) => `  ${x}`).join('\n')}\n}` : `${s.head} { ${d}${d ? ' ' : ''}}`; }
   if (s.type === 3) { const t = whole === true ? importedText(s) : null; if (t !== null) return t; }
-  if (s.type === 3) return `@import url(${cssString(s.url)})${s.layer === null ? '' : s.layer === '' ? ' layer' : ` layer(${s.layer})`}${s.supports === null ? '' : ` supports(${s.supports})`}${s.mediaText ? ` ${s.mediaText}` : ''};`;
+  if (s.type === 3) return `@import url(${cssString(s.url)})${s.layer === null ? '' : s.layer === '' ? ' layer' : ` layer(${s.layer})`}${s.scope === null || s.scope === undefined ? '' : ` scope(${s.scope})`}${s.supports === null ? '' : ` supports(${s.supports})`}${s.mediaText ? ` ${s.mediaText}` : ''};`;
   if (s.type === 10) return `@namespace ${s.prefix ? `${CSS.escape(s.prefix)} ` : ''}url(${cssString(s.uri)});`;
   if (s.vt) return viewRuleText(s.vt);
   // (`@property`: its three descriptors in the order of the standard, the ones left out as they count.)
@@ -540,6 +550,7 @@ function sheetChanged(s) {
     const { owner } = s, missing = ALL && !s.foreign && !owner.importStop && s.rules.some((r) => r.type === 3 && !importsOf(r)?.has(docResolve(r.url, docState(owner)) ?? ''));
     owner.sheetSent = true; hSheet(owner.id, text());
     // (A script has put an `@import` there.)
+    if (!ALL && !s.foreign && connected(owner) && s.rules.some((r) => r.type === 3 && !importsOf(r)?.has(docResolve(r.url, docState(owner)) ?? ''))) { importsNow(owner, s.rules.filter((r) => r.type === 3).map((r) => ruleText(r)).join('\n'), s.href ?? baseUrl(docState(owner))); hSheet(owner.id, text()); }
     if (missing && connected(owner)) owner.importStop = bringImports(owner, s.rules.filter((r) => r.type === 3).map((r) => ruleText(r)).join('\n'), s.href ?? baseUrl(docState(owner)), () => { owner.importStop = undefined; if (owner.sheet === s.self) hSheet(owner.id, text()); });
   } else for (const root of s.users) adoptedChanged(root);
 }
@@ -677,11 +688,15 @@ function wholeSheet(text, base, got, above = []) {
 }
 function inPlace(r, url, got, above) {
   const x = url === null || above.includes(url) || above.length > 16 ? undefined : got.get(url);
-  if (!x || x.text === null) return '';
-  let t = wholeUrls(wholeSheet(x.text.replace(/^\s*@charset[^;]*;/i, ''), x.url, got, [...above, url]), x.url);
+  // A named layer is in the order even when its sheet did not come, under the same conditions (CSS Cascade 5, 2.4.1).
+  if ((!x || x.text === null) && !r.layer) return '';
+  let t = !x || x.text === null ? '' : wholeUrls(wholeSheet(x.text.replace(/^\s*@charset[^;]*;/i, ''), x.url, got, [...above, url]), x.url);
+  if (r.scope !== null && r.scope !== undefined && t !== '') t = `@scope${r.scope ? ` ${r.scope}` : ''} {\n${t}\n}`;
+  // (The layer is in the order only where the conditions hold.)
+  if (r.layer !== null) t = `@layer${r.layer ? ` ${r.layer}` : ''} {\n${t}\n}`;
   if (r.mediaText) t = `@media ${r.mediaText} {\n${t}\n}`;
   if (r.supports !== null) t = `@supports ${/^\s*(?:\(|not\b|selector\()/i.test(r.supports) ? r.supports : `(${r.supports})`} {\n${t}\n}`;
-  return r.layer === null ? t : `@layer${r.layer ? ` ${r.layer}` : ''} {\n${t}\n}`;
+  return t;
 }
 /** The same for a rule of a sheet that scripts have changed; null = it was not brought here. */
 function importedText(r) {
@@ -720,6 +735,29 @@ function bringImports(s, text, base, done) {
   end();
   return () => { over = true; for (const f of stops) f?.(); };
 }
+/** The same when the page engine brings files itself (not `requests_all`): each one is read at once through `Pagina::load`.
+ *  Gives whether all of them came. */
+function importsNow(s, text, base) {
+  const got = (s.imports ??= new Map()), d = docState(s);
+  let ok = true;
+  const look = (t, from, above) => {
+    if (!IMPORTS.test(t)) return;
+    for (const [, r] of sheetHead(t)[0]) {
+      if (r === null) continue;
+      const url = from === null ? null : hResolve(r.url, from);
+      if (url === null) { ok = false; continue; }
+      if (above.includes(url) || above.length > 16 || got.size > 300) continue;
+      if (got.has(url)) { if (got.get(url).failed) ok = false; continue; }
+      // (What did not come at all is only missing; what came, but is not CSS, is an error: CSS Cascade 5, 2.1.)
+      const f = hLoadScript(url), foreign = !/^(?:data|blob):/.test(url) && originOfUrl(url) !== originText(d), type = f === null ? '' : lower(f[0].split(';')[0].trim());
+      const t = f === null || (type !== '' && type !== 'text/css' && (foreign || !hQuirks(d.id))) ? null : f[1], x = { text: t, url, foreign, failed: t === null };
+      got.set(url, x);
+      if (t === null) { if (f !== null) ok = false; } else look(t, url, [...above, url]);
+    }
+  };
+  look(text, base, [base]);
+  return ok;
+}
 /** The text of a file that should be a sheet; null = it is not one. */
 function sheetAsText(x, d, charset) {
   const m = typeOf(x.headers), same = originOfUrl(x.url) === originText(d);
@@ -746,8 +784,16 @@ function styleLoads(s, byParser = false) {
       return;
     }
   }
-  if (s.styleTask || s.ns !== HTML || !connected(s) || !docState(s).view || !['', 'text/css'].includes(lower(hAttr(s.id, 'type') ?? ''))) return;
+  if (s.ns !== HTML || !connected(s) || !docState(s).view || !['', 'text/css'].includes(lower(hAttr(s.id, 'type') ?? ''))) return;
+  // (The page engine brings files itself: what this sheet imports is read now.)
+  if (!ALL && !s.styleStopped) {
+    const text = childText(s), base = baseUrl(docState(s));
+    s.imports = undefined;
+    s.importsOk = true;
+    if (IMPORTS.test(text) && sheetHead(text)[0].some((x) => x[1] !== null)) { s.importsOk = importsNow(s, text, base); s.sheetSent = true; hSheet(s.id, wholeSheet(text, base, s.imports)); }
+  }
+  if (s.styleTask) return;
   s.styleTask = true;
   const go = holdLoad(s);
-  addTimer(() => { s.styleTask = false; if (connected(s) && !s.styleStopped) dispatch(s, s.self, makeEvent(Event, 'load')); go(); }, 0, false, []);
+  addTimer(() => { s.styleTask = false; if (connected(s) && !s.styleStopped) dispatch(s, s.self, makeEvent(Event, s.importsOk === false ? 'error' : 'load')); go(); }, 0, false, []);
 }

@@ -438,8 +438,15 @@ fn declaration(t: &str) -> Option<(&str, &str)> {
     let rest = t[n..].trim_start_matches(|c: char| c.is_ascii_whitespace());
     (n > 0 && rest.starts_with(':')).then(|| (&t[..n], rest[1..].trim_matches(|c: char| c.is_ascii_whitespace())))
 }
+const FONT_KINDS: [&str; 7] = ["woff", "woff2", "truetype", "opentype", "features-opentype", "variations", "color-colrv0"];
+const AT_RULES: [&str; 17] = ["import", "namespace", "media", "supports", "font-face", "keyframes", "page", "counter-style", "font-feature-values", "font-palette-values", "property", "layer", "container", "scope", "starting-style", "view-transition", "position-try"];
 fn declared(k: &str, v: &str, known: &dyn Fn(&str) -> bool) -> bool {
     let k = k.to_ascii_lowercase();
+    // `!important` may end the value (CSS Conditional 3, 6.1).
+    let v = match v.rsplit_once('!') {
+        Some((x, w)) if w.trim_matches(|c: char| c.is_ascii_whitespace()).eq_ignore_ascii_case("important") => x.trim_end_matches(|c: char| c.is_ascii_whitespace()),
+        _ => v,
+    };
     if v.is_empty() || !well_formed(v) {
         return false;
     }
@@ -480,6 +487,9 @@ fn supports_expr(t: &str, known: &dyn Fn(&str) -> bool, depth: u32) -> Option<bo
         let inside = w[i + 1..].strip_suffix(')')?;
         Some(match name.as_str() {
             "selector" => crate::selectors::read(inside, &crate::selectors::Namespaces::default(), false, false).is_ok(),
+            // (The same ones that `CSS.supports` says yes to.)
+            "font-tech" | "font-format" => FONT_KINDS.iter().any(|k| inside.trim_matches(|c: char| c.is_ascii_whitespace()).eq_ignore_ascii_case(k)),
+            "at-rule" => inside.trim_matches(|c: char| c.is_ascii_whitespace()).strip_prefix('@').is_some_and(|n| AT_RULES.iter().any(|k| n.eq_ignore_ascii_case(k))),
             _ => false,
         })
     };
