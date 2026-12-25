@@ -61,14 +61,16 @@ Timpul pe feluri de lansări (853 de lansări pe pas): **nu avem încă tabelul*
 ## 3b. Starea la 24 dec 22:39 — după bugetul lui Cyber-GPU (`integrare/cyber-gpu/C-210/BUGETUL-PASULUI_economia_motorului.md`, `160283d`) și verdictul V4 (`verdict_C-210_V4_zone_comune.md`, `5ff9c7e`)
 | | Câștig | Fel | Starea |
 |---|---|---|---|
-| R-1 zonele comune | **1.117 MiB** | MĂSURAT pe placă | DA; „la bit pe 200 de pași” NEDECIS (rata după ceas) → rânduri cu rată fixă |
-| D-1 greutățile o dată | **−5,7 ms** față de zonele comune (−3,5 ms față de azi) | MĂSURAT | DA; aceeași dovadă la bit lipsește |
-| R-3 zone nefolosite sau refolosite | **~390 MiB, 0 ms** (`dlogits` 192 nescris — sigur; `dwide` 36 neatins — sigur; zonele înapoi 162 în locul lui `logits` — probabil) | CALCUL (lista de 487 de comenzi) | de predat sesiunii OS, cu proba |
+| R-1 zonele comune | **1.120 MiB** (25 dec; 1.117 la 24 dec) | MĂSURAT pe placă | **DA, și LA BIT pe 200 de pași** (25 dec 11:14–11:36, `rezultate/2026-12-25-workstation-r3/REZULTAT.md`); +2,0 ms pe pas singure |
+| D-1 greutățile o dată | **−5,5 ms** față de zonele comune (**−3,5 ms față de azi**) | MĂSURAT | **DA, LA BIT** (25 dec). În rândul nopții abia după R25-1 (reluarea) |
+| R-3 zone nefolosite sau refolosite | **228 MiB MĂSURAT, 0 ms, LA BIT** (`dlogits` + `dwide`, 25 dec); restul de ~162 (zonele înapoi în locul lui `logits`) rămâne „probabil” | MĂSURAT / CALCUL | DA pe rulare fără bucăți; pe rândul nopții lipsește L-3 (planurile de bucăți) |
 | R-4 refac în loc să țin | **−432 MiB / +9 ms** la 12 straturi; −936 / +20 la 26; de 6–9 ori mai ieftin pe MiB decât RAM-ul | CALCUL | după R-3; SIM-RF (e25-sim-c) măsoară pe procesor |
 | R-5 la răspuns | pe placă se ține deja (36 MiB); câștigul e la motorul lui Kronos din Windows | CITIT | întrebat Kronos |
 | R-6 | pasul are **1.964** de lansări, nu 853; rămân V4 / V5 | CALCUL | — |
 
 **Ce cumpără memoria (Cyber-GPU, CALCUL / DEDUS):** cu zonele comune, 16 × 768 la 6 × 4 cu starea pe placă e LA LIMITĂ (+283 MiB); cu R-3 +673; cu „P comun” +1.363. 26 × 768 încape doar la 3 × 8 cu „P comun” (+700, ~644 ms pe pas). Un lot de 12 × 2 ar fi ~7,7 % mai rapid pe simbol, dar nu încape fără „P comun” + R-3 (net ~2–3 %).
+
+**25 dec 11:36 — adunat pe placă: 1.348 MiB eliberați față de azi (904 → 2.252 MiB liberi după arenă), aceiași biți pe 200 de pași, pasul −1,3 % cu „greutățile o dată”.** Lipsesc pentru noapte: R25-1 și L-3.
 
 **Ordinea de aici (centrul):** (1) rânduri M / Z / O cu rată fixă → dovada la bit; (2) R-3 partea sigură (192 + 36 MiB) → sesiunea OS → probă; (3) `--zone-comune --greutati-o-data` + R-3 în rândul nopții; (4) R-4; (5) cu toate adunate, brațul B (16 × 768) încape în forma nopții cu starea pe placă — hotărârea rămâne a regulii lui Kronos și a pazei NaN.
 
