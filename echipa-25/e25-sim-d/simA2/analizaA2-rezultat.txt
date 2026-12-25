@@ -1,0 +1,49 @@
+adamw 8×256 s1: 4.65173 nats/simbol. 1.72464 biți/octet. v 10.545.664; palier: tăiați 77.2 %. normă max 2.212. salt max 0.576. nota urcă cel mult -0.0413. NaN False
+adamw 8×256 s2: 4.65669 nats/simbol. 1.72647 biți/octet. v 10.545.664; palier: tăiați 79.4 %. normă max 1.969. salt max 0.481. nota urcă cel mult -0.0433. NaN False
+adamw 8×256 s3: 4.65408 nats/simbol. 1.72551 biți/octet. v 10.545.664; palier: tăiați 77.5 %. normă max 1.726. salt max 0.528. nota urcă cel mult -0.0411. NaN False
+ mini 8×256 s1: 4.67671 nats/simbol. 1.73390 biți/octet. v 58.048; palier: tăiați 79.9 %. normă max 2.212. salt max 0.569. nota urcă cel mult -0.0431. NaN False
+ mini 8×256 s2: 4.67291 nats/simbol. 1.73249 biți/octet. v 58.048; palier: tăiați 83.2 %. normă max 2.230. salt max 0.496. nota urcă cel mult -0.0475. NaN False
+ mini 8×256 s3: 4.66758 nats/simbol. 1.73051 biți/octet. v 58.048; palier: tăiați 77.8 %. normă max 1.693. salt max 0.529. nota urcă cel mult -0.0428. NaN False
+
+Paza mărimilor (AdamW, sămânța 1): pasul | 4×256 | 8×256
+      0 | 9.7560 | 9.7483
+    250 | 6.8912 | 6.9281
+    500 | 6.2765 | 6.3209
+    750 | 5.9585 | 6.0264
+   1000 | 5.7341 | 5.8191
+   1250 | 5.5614 | 5.6478
+   1500 | 5.4236 | 5.4965
+   1750 | 5.3094 | 5.3664
+   2000 | 5.2141 | 5.2523
+   2250 | 5.1497 | 5.1686
+   2500 | 5.0566 | 5.0715
+   2750 | 5.0035 | 5.0191
+   3000 | 4.9593 | 4.9567
+   3250 | 4.8792 | 4.8709
+   3500 | 4.7812 | 4.7692
+   3750 | 4.7054 | 4.6931
+   4000 | 4.6656 | 4.6517
+  8×256 sub 4×256 la capăt: True
+
+AdamW: media 4.65417, abaterea 0.00248 (n=3); Adam-mini: media 4.67240 (n=3)
+Adam-mini − AdamW = +0.01823; marja = max(0,005; 2 × 0.00248) = 0.00500 → NU TRECE
+pe perechi: s1 +0.0250 / s2 +0.0162 / s3 +0.0135
+
+Curba (media semințelor): pasul | AdamW | Adam-mini
+      0 | 9.7499 | 9.7499
+    250 | 6.9220 | 6.9771
+    500 | 6.3272 | 6.3687
+    750 | 6.0397 | 6.0713
+   1000 | 5.8151 | 5.8427
+   1250 | 5.6433 | 5.6733
+   1500 | 5.4905 | 5.5254
+   1750 | 5.3603 | 5.3966
+   2000 | 5.2526 | 5.2848
+   2250 | 5.1608 | 5.1920
+   2500 | 5.0788 | 5.1088
+   2750 | 5.0112 | 5.0382
+   3000 | 4.9515 | 4.9812
+   3250 | 4.8626 | 4.8895
+   3500 | 4.7700 | 4.7954
+   3750 | 4.6961 | 4.7168
+   4000 | 4.6542 | 4.6724

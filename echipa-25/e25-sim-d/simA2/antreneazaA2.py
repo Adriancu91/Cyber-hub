@@ -30,6 +30,7 @@ p.add_argument("--secunde", type=float, default=0, help="bugetul în secunde de 
 p.add_argument("--micro", type=int, default=4, help="micro-loturi adunate pe pas")
 p.add_argument("--ferestre", type=int, default=4, help="ferestre pe micro-lot")
 p.add_argument("--lr", type=float, default=6e-4)
+p.add_argument("--beta2", type=float, default=0.999, help="doar pentru brațele informative; rețeta: 0,999")
 p.add_argument("--date", default="/home/claude/simA2-date")
 p.add_argument("--fire", type=int, default=2)
 p.add_argument("--evaluari", type=int, default=250, help="la câți pași (--ceas pasi)")
@@ -57,9 +58,9 @@ torch.manual_seed(a.samanta)
 gen = np.random.default_rng(a.samanta)
 model = Model(vocab=V, d=256, straturi=a.straturi, capete=4, fereastra=FER)
 if a.brat == "adamw":
-    opt = torch.optim.AdamW(model.parameters(), lr=a.lr, betas=(0.9, 0.999), eps=1e-8, weight_decay=0.1)
+    opt = torch.optim.AdamW(model.parameters(), lr=a.lr, betas=(0.9, a.beta2), eps=1e-8, weight_decay=0.1)
 else:
-    opt = AdamMini(model, a.lr, betas=(0.9, 0.999), eps=1e-8, wd=0.1)
+    opt = AdamMini(model, a.lr, betas=(0.9, a.beta2), eps=1e-8, wd=0.1)
     for g in opt.param_groups:      # ca la Kronos: scăderea pe toate greutățile
         g["weight_decay"] = 0.1
 bugetul = a.pasi if a.ceas == "pasi" else a.secunde
@@ -161,7 +162,7 @@ if not terminat:   # bucată neterminată: starea local, un fișier mic în hub
     print("bucata", pas, round(ceas_sec, 1), flush=True)
     sys.exit(0)
 rez = {"brat": a.brat, "straturi": a.straturi, "samanta": a.samanta, "ceas": a.ceas, "buget": bugetul, "pasi_facuti": pas,
-       "ceas_sec": round(ceas_sec, 1), "micro": a.micro, "ferestre_pe_micro": a.ferestre, "lr_varf": a.lr,
+       "ceas_sec": round(ceas_sec, 1), "beta2": a.beta2, "micro": a.micro, "ferestre_pe_micro": a.ferestre, "lr_varf": a.lr,
        "fereastra": FER, "vocab": V, "ferestre_proba": NPROBA, "final": istoric[-1], "greutati": n_par, "v_numere": v_nr,
        "memorie_greutati_plus_stare_f32_octeti": 4 * (n_par + n_par + v_nr), "istoric": istoric, "fire": a.fire,
        "SIMULARE": "procesor, mașina comună PyTorch (nu placa, nu oracolul gpu-compute)"}
