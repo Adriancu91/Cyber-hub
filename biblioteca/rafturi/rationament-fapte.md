@@ -117,7 +117,7 @@ proba a șasea (paragrafe scurte): 27 din 30.
   (de ex. Russell și Whitehead, *Principia mathematica*; Gilbreth; Hazlitt; traducerea Edghill a *Categoriilor*;
   culegerile de cuvinte încrucișate), 6 cu anul morții nescris (de ex. Lozo, *Sequential Problem Solving*, n. 1941),
   6 fără niciun an, 1 anonimă, 3 puse după 2022 (Jevons, *The Principles of Science*; Markun; Swinburne — **Î36**).
-  4 alese au doar TeX / PDF (Boole, Rouse Ball): două (Boole) sunt în §4d; Rouse Ball rămâne pentru G3, 69512 iese.
+  4 alese au doar TeX / PDF (Boole, Rouse Ball): două (Boole) sunt în §4d, Rouse Ball în §4e, 69512 iese.
 - **Cititorul:** `unelte/gutenberg_text` (Rust, fără dependențe, 5 teste pe fragmente inventate), regulile G0–G15
   scrise în capul programului și mai jos. Toată proba de 39 de cărți trece în ~1 s (MĂSURAT).
 
@@ -168,8 +168,8 @@ George Boole, *The Mathematical Analysis of Logic* (1847) și *An Investigation 
 transcris voluntarii în LaTeX (sunt pline de formule), de aceea n-au intrat în §4. **148.128 de cuvinte** (MĂSURAT),
 1,16 MB de adus. Probele: 27 → 29 → **30 / 30** (paragrafe lungi) și **30 / 30** (scurte).
 - **Licența și regulile site-ului:** ca la §4 (în rețetă). Boole a murit în 1864.
-- **Afară (MĂSURAT):** *The Calculus of Logic* (69512) — formulele sunt imagini, textul rămâne cu goluri; Rouse Ball
-  (26839) — se poate, dar cere o tură a lui (rețeta G3).
+- **Afară (MĂSURAT):** *The Calculus of Logic* (69512) — formulele sunt imagini, textul rămâne cu goluri. Rouse Ball
+  (26839) are rețeta lui, §4e.
 - **Cititorul:** `unelte/latex_text`, cu regula nouă **R10** (`--gutenberg`) și cu tabelele macrourilor scrise de mine din
   capul fiecărui fișier (`retete/logica-en/boole-*.tsv`). Formulele rămân în LaTeX, ca la *forall x*.
 
@@ -205,3 +205,33 @@ logic argumentele lui Clarke și Spinoza despre existența lui Dumnezeu — subi
 **Îndreptările voluntarilor:** în 36884 voluntarii au îndreptat greșelile de tipar ale ediției (`\Typo`, 25 de locuri),
 au adus scrierea la una singură (`\Chg`, 9) și au pus semne de punctuație lipsă (`\Add`, 105) — tabelul ia forma
 îndreptată de ei (Î37 c). Îndreptări de-ale mele: 0.
+
+## 4e. Rouse Ball, *Mathematical Recreations and Essays* (1905), din LaTeX — `retete/gutenberg-en/RETETA-ROUSE-BALL-TEX.md`
+Scris 25 dec, 03:57–04:10. **Pe scurt, pentru Adrian:** o carte clasică de jocuri și probleme de matematică (pătrate
+magice, drumul calului pe tablă, cărți de joc, cifruri) și de eseuri (problemele vechi ale geometriei, istoria
+examenelor de la Cambridge, spațiul cu patru dimensiuni, timpul, materia). **117.022 de cuvinte** (MĂSURAT), 1,04 MB de
+adus. Probele: 24 → 28 → 27 → **30 / 30** (lungi) și **29 / 30** (scurte).
+- **Regulile noi în `latex_text`** (le folosesc doar cărțile cu R10; Boole iese la fel, octet cu octet, MĂSURAT):
+  condițiile cărții (`\newif\ifPaper` + `\Papertrue` din antet → ramura bună a fiecărui `\ifPaper … \else … \fi`);
+  **R4d** — un desen plutitor din mijlocul unui paragraf iese fără să rupă paragraful (ca în TeX); **R4e** — un tabel de
+  text așezat într-o formulă mare (`$$\vbox{\begin{tabular}…}$$`, sau cu `\def` înăuntru) iese ca tabel; paragraful care
+  trimite la o diagramă („the annexed diagram”, „Diagram”) iese — regula G13 de la G1, **dar doar cu „diagram(s)”**;
+  capitolul „Advertisements” iese (R1; reclamele editurii, prinse după rândul tipografului). Generale: `\section[…][…]{…}`
+  își ia titlul; forma cu stea a unui macrou din tabel (`\ssection*`). 27 de teste.
+- **De știut despre G13 de la G1 (`gutenberg_text`):** la Boole cuvintele lui G13 ar fi scos 10 paragrafe bune („in
+  illustration of these remarks”, „the drawing of balls from an urn” — tragerea bilelor, nu un desen). G1 are cărți de
+  probabilitate (Venn, *The Logic of Chance*) unde „drawing” e la fel: e posibil ca o parte din cele 939 de paragrafe
+  scoase de G13 acolo să fie bune. Nu schimb G1 fără probă: Î38 (b).
+
+### 4e-a. Probele (citite de mine)
+| proba | regulile | sămânța | curate | resturile |
+|---|---|---|---|---|
+| 1 | R10 + tabelul | 20270109 | **24 / 30** | 2 titluri cu `[…][…]` rămase; 3 paragrafe rupte de desene (R4d); un tabel de mutări într-o formulă (R4e) |
+| 2 | + `\section[…]`, R4d, R4e (o dublură înlocuită: 20270112) | 20270110 | **28 / 30** | un paragraf care descrie „diagramele din coloana din mijloc”; un tabel `\vbox` în formulă |
+| 3 | ca la 2 (o dublură înlocuită: 20270113) | 20270111 | **27 / 30** — predicția (≥ 27, 04:01) a ținut | 2 paragrafe care trimit la „the annexed diagram” / „the diagram”; unul la „the solution given above” (un desen) |
+| 4 | + trimiterile la diagrame (două dubluri înlocuite: 20270115) | 20270114 | **30 / 30** — predicția (≥ 27, 04:02) a ținut | — |
+| 5 (scurte, < 25 cuv.) | ca la 4 | 20270116 | **29 / 30** | o bucată „As an example of a recreation” rămasă fără restul frazei |
+Numărătoarea pe felurile din `CLAUDE.md` (proba 4): curate 30; cu resturi 0; altă limbă 0 (titlurile franceze și latine
+ale lucrărilor citate sunt ale autorului); bănuială de text generat sau tradus automat 0; dubluri 0; greșite sau
+învechite: de semnalat — **eseul despre astrologie** (îl descrie ca istorie, nu-l susține) și **ipotezele despre materie
+și eter** din 1905 (fizica dinainte de relativitate și de cuantică): Î38 (a). Îndreptări de-ale mele: 0.

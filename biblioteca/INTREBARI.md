@@ -368,3 +368,16 @@ curățate cu `latex_text` (regula nouă R10) → **148.128 de cuvinte**. Probel
   (1) forma îndreptată de ei (cum e acum); (2) forma tipărită în 1847 (o schimbare de o literă în tabel: `#2` → `#1`).
   **Recomand (1):** sunt îndreptări de om, mărunte, scrise deschis; nu le-am făcut eu;
 - **„gata”** pentru amândouă (punctul 8), după aducere și după ce Laboratorul vede cifrele așteptate.
+
+## Î38 (aprobare + păreri, punctele 4, 7, 8) — Rouse Ball, *Mathematical Recreations and Essays* (1905), din LaTeX
+Rețeta `retete/gutenberg-en/RETETA-ROUSE-BALL-TEX.md`: **1 fișier, 1,04 MB** (MĂSURAT, cu SHA-256), din aceeași oglindă;
+curățat cu `latex_text` → **117.022 de cuvinte**. Probele: a patra 30/30 (lungi), 29/30 (scurte). **Cer:**
+- **aducerea pe TUF** (a lui Adrian: sursă nouă, punctul 7; autorul mort în 1925);
+- **(a) fapte vechi (punctul 4):** eseul despre astrologie (istoria ei, spusă de un matematician care nu crede în ea) și
+  capitolul despre materie și eter (fizica din 1905, dinainte de relativitate). **Variante:** (1) se iau, cu anul cărții
+  scris; (2) cele două capitole afară. **Recomand (1)**, ca la Î36 (b) și Î37 (b): e o carte veche, iar anul o spune;
+- **(b) regula G13 de la G1** (cărțile vechi în text simplu) pare să scoată și paragrafe bune („the drawing of balls”,
+  „in illustration of”). **Propun:** în tura următoare, o probă de 30 din cele 939 de paragrafe scoase de G13 la G1; dacă
+  peste 3 sunt bune, G13 rămâne doar cu „diagram(s)”, ca aici, și cifrele din `RETETA-RATIUNE.md` se refac. Până atunci
+  nu schimb nimic în G1. **Cer doar părerea** (e o regulă de alegere: punctul 6);
+- **„gata”** (punctul 8), după aducere și după ce Laboratorul vede cifrele așteptate.

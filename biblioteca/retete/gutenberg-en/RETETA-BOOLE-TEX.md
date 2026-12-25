@@ -14,7 +14,8 @@ scrisă de un om mort în 1864). **„Gata” e a centrului** (punctul 8). Într
   textul dintre semne și scoate notele voluntarilor). În fișiere nu e semnul „posted with permission” (singura potrivire e
   chiar textul licenței care îl pomenește). **Regula noastră pentru România** (centrul, 24 dec 18:01): autorul a murit de
   peste 70 de ani — **George Boole, 1815–1864** (SCRIS DE SURSĂ, catalogul lor, ca la G1). Puse pe site: 15114 pe
-  19 iul 2017 (ediția LaTeX), 36884 pe 28 iul 2011 (SCRIS DE SURSĂ, antetul) — înainte de tăietura din 31 dec 2022.
+  16 feb 2005 (catalogul; antetul fișierului LaTeX scrie 19 iul 2017), 36884 pe 28 iul 2011 (SCRIS DE SURSĂ) — înainte
+  de tăietura din 31 dec 2022.
 - **Regulile site-ului:** `gutenberg.org/policy/robot_access.html` (recitită azi): situl e doar pentru oameni, programele
   doar prin oglinzi. Cele două fișiere le-am luat **din oglinda fundației lor, `gutenberg.pglaf.org`** (`robots.txt`
   lipsă — 404, recitit azi), câte o cerere la 2 secunde, ca la G1.
@@ -29,8 +30,8 @@ the Laws of Thought*, 1854). **Afară, cu motivul (MĂSURAT azi):**
   April 1, 2023”. Nu se aduce.
 - **26839** (Rouse Ball, *Mathematical Recreations and Essays*, ed. a 4-a, 1905; autorul mort în 1925 — trece regula): se
   poate, dar sursa e scrisă cu trucuri adânci de TeX (condiții `\ifPaper … \fi`, macrouri cu argumente între paranteze
-  `\Cube(f; c; …)`, pătrate magice cu `&` schimbat, 162 de definiții). **Rămâne pentru o tură următoare** (rețeta G3),
-  cu o probă proprie; până atunci nu se aduce.
+  `\Cube(f; c; …)`, pătrate magice cu `&` schimbat, 162 de definiții) — de aceea are rețeta și proba ei, G3:
+  `RETETA-ROUSE-BALL-TEX.md` (scrisă în aceeași tură, după reguli noi în `latex_text`).
 
 ## Ce se aduce (2 fișiere, 1.160.864 o. — MĂSURAT, aduse aici pe 25 dec din oglindă)
 Adresa: `https://gutenberg.pglaf.org/<cifrele numărului, fără ultima, ca dosare>/<număr>/<număr>-t/<număr>-t.tex`
