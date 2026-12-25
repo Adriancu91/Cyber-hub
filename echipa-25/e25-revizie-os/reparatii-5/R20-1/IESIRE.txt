@@ -1,0 +1,3 @@
+Proba A (reluari dupa taieri, scrieri rupte, octeti stricati): 300 / 300 la fel ca rularea fara taieri
+Proba B, cheia de azi (model, manifest, lista, mod): 0 / 50 note = motorul nou; rezultate luate din rularea veche, in medie 185; raspunsuri ale motorului vechi in nota, in medie 185
+Proba B, cheia + versiunea motorului (R20-1): 50 / 50 note = motorul nou; rezultate luate din rularea veche, in medie 0; raspunsuri ale motorului vechi in nota, in medie 0

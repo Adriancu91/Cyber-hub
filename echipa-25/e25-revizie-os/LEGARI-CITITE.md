@@ -286,3 +286,19 @@ rămâne hotărârea lui Adrian. Toate zece se aplică pe `fa2e17d0`; în QEMU r
 ## Trecerea 19 (2026-12-25 03:38) — pe OS `432463b0` (P6-610) + cele șapte reparații (fără R12-1)
 - Legările neschimbate de la 01:35. `aplica-toate.sh --fara-qemu --cu-memoria`: **TOATE TREC, 13 legări**, 45 / 116 / 108, `user/` 0 erori, 105 s.
 - `R16-1-qemu/proba.diff` se aplică peste lanț. Nimic nou de citit.
+
+## Trecerea 20 (2026-12-25 04:40) — al doilea cititor pentru EC1-3 (`note-ec1/legare.diff`, forma din tura 6, 03:31), pe `09b9240d`
+- `legare.diff` se aplică pe `09b9240d` (un singur avertisment de spațiu la capătul unui fișier). Citite `user/src/ec1_reluare.rs` (tot) și
+  drumul din `ec1.rs` (r. 240–398: proba locului, `.part`, cheia, `known` / `add` în `urmatorul` / `nati`, `flush` la capătul notelor, `rename` → `sync` → `remove`).
+- **Corect (sigur, urmărit de două ori + model pe procesor, 300 / 300):** locul fiecărui rezultat (`at` = `count` cât se reia), `from` din capul fișierului,
+  trunchierea la primul rezultat care nu se potrivește, rândurile rupte (`chunks_exact`), un fișier fără cap întreg (ignorat). Cache-ul motorului
+  rămâne în pas cu `seen` peste rezultatele luate din jurnal (niciunul nu le atinge). O eroare a motorului nu intră în jurnal, iar răspunsul fals `0`
+  de după ea e prins de suma de control la reluare (fereastra diferă). `sync` golește tot discul (`fs::flush` → `fs.flush()`), deci și numele dat de `rename`
+  înainte să se șteargă jurnalul (sigur).
+- **R20-1 (rezultat greșit tăcut, rar; mecanism sigur):** cheia nu are motorul: după un OS nou pe stick, același rând ia răspunsurile motorului vechi.
+  Reparația: `reparatii-5/R20-1/` (amprenta surselor în `build.rs`, un rând în cheie), probată pe procesor (pică azi 0 / 50, trece 50 / 50), `cargo check` 0 erori, 12 avertismente = baza.
+- **R20-2 (mărunt, sigur):** o tăiere între `rename` + `sync` și `journal.remove()` lasă `.partial`-urile pentru totdeauna: rularea următoare iese la „exista deja”
+  (r. 251) înainte de `Journal::open`. Conțin răspunsuri (ca numere de simboluri). Reparația în cuvinte: la „exista deja”, un rând care spune că `.partial`-urile de
+  lângă raport sunt ale rulării care l-a scris și se pot șterge (sau ștergerea lor, dacă biblioteca programelor are listarea dosarului).
+- Neprobat (lipsește un test, nu e o constatare): memoria jurnalului la o reluare pe lista adevărată de 615.020 de rânduri (~80.000 de rezultate ≈ 1,3 MB în fișiere +
+  ~1,3–2,6 MB în `old`, peste cei 9,5 MB ai listei, în 32 MiB). Probabil încape; o rulare reluată în QEMU cu lista mare ar spune-o.

@@ -432,3 +432,31 @@ Predicția: `PREDICTIE-20.md` (scrisă înaintea primei comenzi; 3 din 4 — R12
 
 PREDARE → cyber-universe: pe `432463b0`, în ordine, cele **șapte** reparații de mai sus (fără R12-1, de prisos după P6-610), apoi `aplica-toate.sh`
 (probat aici pe exact această ordine, TOATE TREC). Dacă R14-1 intră în `main` prin P6-611, al treilea fișier din listă se sare. R19-1 opțional.
+
+## Trecerea 20 — 2026-12-25 04:28–04:40 — OS `main` = `09b9240d` (P6-611 `39556887`: R14-1 + R10-1 + R10-3); EC1-3 al lui `e25-integrator`
+Predicția: `PREDICTIE-21.md` (scrisă înaintea primei comenzi; (5) adăugată înainte să citesc `ec1_reluare.rs`; 5 din 5). Doar citire, rulări pe procesor, `cargo check`; nimic în QEMU, nimic pe placă.
+- **P6-611 = reparațiile mele, la octet (sigur, rulat):** `432463b0` + `R10-1/reparatie.diff` + `R10-1/reparatie-R10-3.diff` + `R14-1/reparatie-peste-R10-1.diff`
+  dă `kernel/` identic cu `39556887`. Restul: scenariul `-513-nefinit` refăcut în trei rulări (refuz fără punct, pană după pasul 3, reluare din 2 cu NaN la 3 și 0 puncte),
+  cum cere R10-1. Cazul R14-1 (punct fără amprentă) e doar în proba de sine de la `boot`, cum l-am scris. Cele trei ies din lanț.
+- **Lanțul rămas, patru:** `R5-1/reparatie.diff`, `R8-1/reparatie.diff`, `R8-1/reparatie-R8-2.diff`, `R16-1/reparatie.diff` pe `09b9240d`: se aplică; apoi
+  `aplica-toate.sh --fara-qemu --cu-memoria`: **TOATE TREC, 13 legări**, 45 / 116 / 108 = baza, `user/` 0 erori (12 avertismente), 111 s — la fel ca tura 7 a integratorului.
+- **CEREREA DE PROBĂ `3955688`, „cine a scris punctul și ce cere cel care îl citește”:** scris de `36dee32` (fără amprenta K5). Cititorul (`ckpt_513_find` cu `nf_where`)
+  cere: punctul fără amprentă, semnătura lui = cea a rândului de azi fără amprentă, același start, fără `oprit`, plus pasul, mărimile, K2 și locul pe disc (Z4-2).
+  Rândul cererii = rândul `be9219b` neschimbat, iar refuzul de la 21:02 a ieșit din ramura „fără amprentă, restul egal” → semnătura se potrivește (**sigur**, ca în
+  `PUNCT-FARA-AMPRENTA.md`). **Proba (b) `--scara-513 8192` pe același punct (sigur, citit de două ori):** semnătura (`ckpt_513_signature` + adaosurile de la r. 18140–18187)
+  nu are S, iar `--scara-513` e primit doar cu `--nefinit-unde` (r. 16206) → același punct e primit și la (b), tot fără nicio scriere. Rămân „probabil”: K2 și Z4-2 (~1,7 GiB).
+- **EC1-3 (`note-ec1/legare.diff`), al doilea cititor:** logica reluării corectă (sigur; model pe procesor 300 / 300 cu tăieri, scrieri rupte și biți stricați), vezi
+  `LEGARI-CITITE.md`. Două constatări:
+
+| # | Fișier:rând | Ce se poate întâmpla | Gravitate | Cât de sigur | Reparația |
+|---|---|---|---|---|---|
+| R20-1 | `user/src/ec1.rs` r. 286 (cheia `of`) → `ec1_reluare.rs` `Journal::open` | Notarea tăiată de ceas pe OS-ul A; pe stick vine OS-ul B cu alt `kgr.rs` / alt `gpu-compute`; același rând ia toate răspunsurile lui A din jurnal (cheia are doar modelul, manifestul, lista și modul) → nota amestecă două motoare, cu un singur semn: „reluata: N rezultate”. Ștergerea de mână a `.partial`-urilor nu o face nicio listă. | rezultat greșit tăcut (rar) | mecanism sigur; cât de des schimbă un motor nou un răspuns: probabil rar | `reparatii-5/R20-1/`: amprenta surselor programelor + `Cargo.lock` în `build.rs`, un rând `motor <amprenta>` în cheie. Model: azi 0 / 50, reparat 50 / 50. `cargo check` 0 erori, 12 = baza; se aplică și peste lanț + 13 legări. |
+| R20-2 | `user/src/ec1.rs` r. 251 și 396 | O tăiere între `rename` + `sync` și `journal.remove()` lasă `.partial`-urile (cu răspunsuri, ca numere de simboluri) lângă raport pentru totdeauna: rularea următoare iese la „exista deja” înainte să deschidă jurnalul. | mărunt | sigur | Un rând la „exista deja” care le numește ca de șters (sau ștergerea lor, dacă biblioteca are listarea dosarului). |
+
+### Primele 10, acum
+1. **EC1-3** (acum cu reluare în legare; rămâne „nu împinge ceasul” — a se pune singur într-o listă cu `ceas 120`) · 2. **R16-1** · 3. **R6-1** · 4. **R8-1** · 5. **EC1-1** · 6. **DS-1** · 7. **R5-3** · 8. **R5-1** · 9. **R20-1** · 10. **R8-2**.
+(R14-1 și R10-1 ies: în `main` prin P6-611. R17-1, R18-1, R19-1, R20-2 la coadă.)
+
+PREDARE → cyber-universe: pe `09b9240d`, în ordine, cele **patru** rămase (`R5-1`, `R8-1`, `R8-1/reparatie-R8-2.diff`, `R16-1`, sub `echipa-25/e25-revizie-os/reparatii-5/`), apoi
+`aplica-toate.sh` (probat aici, TOATE TREC); după `note-ec1/legare.diff`, `reparatii-5/R20-1/reparatie.diff` (`git apply`; proba: `tools/test.sh kronos-note-ec1`).
+PREDARE → e25-integrator: EC1-3 citit — corect; R20-1 cu reparația peste legare, R20-2 mărunt (`LEGARI-CITITE.md`, trecerea 20).
