@@ -78,6 +78,11 @@ fn strength(at: (u32, (u32, u32, u32)), important: bool) -> (u32, u32, u32) {
 fn place(tree: u32, layer: u32, near: u32) -> u32 {
     (tree * 10_000 + layer) * 64 + near
 }
+/// The tree and the rank of the layer of a declaration's weight (what `strength` put together).
+fn layer_of(w: &(bool, bool, (u32, u32, u32))) -> (u32, u32) {
+    let level = w.2.0 / 1000;
+    if w.0 { (2 - (level / 10_000).min(2), UNLAYERED.saturating_sub(level % 10_000)) } else { (level / 10_000, level % 10_000) }
+}
 /// The rank of what is in no cascade layer.
 const UNLAYERED: u32 = 9_999;
 fn rank(ranks: &BTreeMap<Rc<str>, u32>, layer: &Rc<str>) -> u32 {
@@ -788,6 +793,11 @@ pub(crate) fn declarations(t: &str) -> Vec<Decl> {
     out
 }
 
+/// Does a declaration of `name` say `asked` (or the logical `alias` of it)? `all` says every property but `direction`,
+/// `unicode-bidi` and the custom ones (CSS Cascade 4, 3.2).
+fn said_by(name: &str, asked: &str, alias: &str) -> bool {
+    name == asked || name == alias || (name == "all" && !asked.starts_with("--") && !matches!(asked, "direction" | "unicode-bidi"))
+}
 const SYNTHESIS: [&str; 4] = ["font-synthesis-weight", "font-synthesis-style", "font-synthesis-small-caps", "font-synthesis-position"];
 const VARIANT: [&str; 7] = ["font-variant-ligatures", "font-variant-caps", "font-variant-alternates", "font-variant-numeric", "font-variant-east-asian", "font-variant-position", "font-variant-emoji"];
 /// The longhands of `font-synthesis` and `font-variant` (CSS Fonts 4, 3.8 and 6.11); what is wrong sets nothing.
@@ -1870,7 +1880,7 @@ impl Styles {
             return l.clone();
         }
         let every = self.still || self.fresh;
-        let l = Rc::new(self.matching(p, el, &|r: &Rule| r.pseudo.is_empty() && (every || r.decls.iter().any(|d| d.0 == asked || d.0 == alias))));
+        let l = Rc::new(self.matching(p, el, &|r: &Rule| r.pseudo.is_empty() && (every || r.decls.iter().any(|d| said_by(&d.0, &asked, alias)))));
         if every {
             self.found.insert(el, l.clone());
         }
@@ -2634,7 +2644,7 @@ impl Styles {
                 if r.starting && self.starting != Some(x) {
                     continue;
                 }
-                for d in r.decls.iter().filter(|d| d.0 == asked || d.0 == alias) {
+                for d in r.decls.iter().filter(|d| said_by(&d.0, &asked, alias)) {
                     let w = (d.2, false, strength(from, d.2));
                     if best.as_ref().is_none_or(|b| w >= b.0) {
                         best = Some((w, &d.1));
@@ -2642,7 +2652,7 @@ impl Styles {
                 }
             }
             let inline = if self.forbidden.contains(&x) { Rc::default() } else { attr(p, x, "style").map(|t| self.inline_of(t)).unwrap_or_default() };
-            for d in inline.iter().filter(|d| d.0 == asked || d.0 == alias) {
+            for d in inline.iter().filter(|d| said_by(&d.0, &asked, alias)) {
                 let w = (d.2, true, (0, 0, 0));
                 if best.as_ref().is_none_or(|b| w >= b.0) {
                     best = Some((w, &d.1));
@@ -2707,27 +2717,33 @@ impl Styles {
                 // (`revert-rule`: as if the style rule that says it were not there, CSS Cascade 5, 7.3.5. The `style`
                 // attribute counts as one rule.)
                 let back_rule = full.as_deref().or(best.map(|b| b.1)).is_some_and(|v| v.trim().eq_ignore_ascii_case("revert-rule"));
-                if let Some((_, at)) = best.filter(|_| back_rule) {
+                if let Some((bound, at)) = best.filter(|_| back_rule) {
                     let own = found.iter().map(|f| &f.1[f.2]).find(|r| r.decls.iter().any(|d| core::ptr::eq(d.1.as_str(), at))).map(|r| Rc::as_ptr(&r.decls));
                     let own = own.or_else(|| inline.iter().any(|d| core::ptr::eq(d.1.as_str(), at)).then(|| Rc::as_ptr(&inline)));
                     let Some(own) = own else { break None };
+                    // (Only this rule is left out, and only what comes before it in the cascade counts: a `revert-layer`
+                    // that sends back to it again is a cycle, as `unset`.)
+                    gone.clear();
                     gone.push(own);
                     let mut under: Option<((bool, bool, (u32, u32, u32)), &str)> = None;
+                    let mut before = true;
                     for (from, r) in found.iter().map(|f| (f.0, &f.1[f.2])) {
-                        if r.starting && self.starting != Some(x) || gone.contains(&Rc::as_ptr(&r.decls)) {
+                        if r.starting && self.starting != Some(x) {
                             continue;
                         }
-                        for d in r.decls.iter().filter(|d| d.0 == asked || d.0 == alias) {
+                        let skip = gone.contains(&Rc::as_ptr(&r.decls));
+                        for d in r.decls.iter().filter(|d| said_by(&d.0, &asked, alias)) {
                             let w = (d.2, false, strength(from, d.2));
-                            if under.as_ref().is_none_or(|b| w >= b.0) {
+                            before &= !core::ptr::eq(d.1.as_str(), at);
+                            if !skip && (w < bound || (w == bound && before)) && under.as_ref().is_none_or(|b| w >= b.0) {
                                 under = Some((w, &d.1));
                             }
                         }
                     }
                     if !gone.contains(&Rc::as_ptr(&inline)) {
-                        for d in inline.iter().filter(|d| d.0 == asked || d.0 == alias) {
+                        for d in inline.iter().filter(|d| said_by(&d.0, &asked, alias)) {
                             let w = (d.2, true, (0, 0, 0));
-                            if under.as_ref().is_none_or(|b| w >= b.0) {
+                            if w < bound && under.as_ref().is_none_or(|b| w >= b.0) {
                                 under = Some((w, &d.1));
                             }
                         }
@@ -2747,17 +2763,20 @@ impl Styles {
                         if r.starting && self.starting != Some(x) {
                             continue;
                         }
-                        for d in r.decls.iter().filter(|d| d.0 == asked || d.0 == alias) {
+                        for d in r.decls.iter().filter(|d| said_by(&d.0, &asked, alias)) {
                             let w = (d.2, false, strength(from, d.2));
                             before &= !core::ptr::eq(d.1.as_str(), at);
-                            // (From a layer below, or of another importance.)
+                            // (From a layer below, or of another importance; a layer below of the same tree also with
+                            // `!important`, which only comes up when what was over it has been reverted.)
                             let below = bound.1 || w.0 != bound.0 || w.2.0 / 1000 < bound.2.0 / 1000;
-                            if below && (w < bound || (w == bound && before)) && under.as_ref().is_none_or(|b| w >= b.0) {
+                            let (lw, lb) = (layer_of(&w), layer_of(&bound));
+                            let lower = !bound.1 && w.0 != bound.0 && lw.0 == lb.0 && lw.1 < lb.1;
+                            if (lower || below && (w < bound || (w == bound && before))) && under.as_ref().is_none_or(|b| w >= b.0) {
                                 under = Some((w, &d.1));
                             }
                         }
                     }
-                    for d in inline.iter().filter(|d| d.0 == asked || d.0 == alias) {
+                    for d in inline.iter().filter(|d| said_by(&d.0, &asked, alias)) {
                         let w = (d.2, true, (0, 0, 0));
                         before &= !core::ptr::eq(d.1.as_str(), at);
                         if (w < bound || (w == bound && before)) && under.as_ref().is_none_or(|b| w >= b.0) {

@@ -4594,3 +4594,18 @@ fn font_feature_values() {
         "@font-feature-values Ex { font-display: swap; @swash { y: 5; q: 7; } @styleset { c: 3; } }",
     ]);
 }
+
+#[test]
+fn fonts_and_reverts() {
+    // CSS Fonts 4: `font-feature-settings` computed short, `font-style` held after a sum, a width in `font` as a keyword.
+    // CSS Cascade 5: `all: revert`, `revert-rule` to what is under it, a cycle with `revert-layer` as `unset`.
+    let mut p = styled("<style>div { display: inline } .r { all: revert } #f { font-feature-settings: \"vert\" 1, \"aalt\" off }\
+        @layer { #c { color: green } } @layer { #c { color: red } #c { color: revert-layer } } @layer { #c { color: revert-rule } }\
+        @layer a { #y { color: revert-rule !important } } @layer b { #y { color: revert-layer } }</style>\
+        <div id=r class=r></div><i id=f style='font-style: oblique calc(6 * 20deg)'></i><b id=c></b><p style='color: blue'><b id=y></b></p><script>\
+        const c = (x) => getComputedStyle(document.getElementById(x)), s = document.getElementById('f').style;\
+        s.fontStretch = '62.5%'; s.fontSize = '10px'; s.fontFamily = 'serif';\
+        console.log([c('r').display, c('f').fontFeatureSettings, c('f').fontStyle, c('c').color, c('y').color].join(' | '));\
+        console.log(s.font)</script>");
+    assert_eq!(lines(&mut p), ["block | \"aalt\" 0, \"vert\" | oblique 90deg | rgb(0, 128, 0) | rgb(0, 0, 255)", ""]);
+}

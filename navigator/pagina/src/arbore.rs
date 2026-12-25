@@ -662,6 +662,10 @@ impl Arbore {
         let doc = self.owner_document(el);
         if property.starts_with("overflow") {
             let p = self.all_props(el);
+            // (A keyword of the cascade is worked out by the cascade: `inherit` on the root is `visible`.)
+            if p.get(property).is_some_and(|v| matches!(v.trim().to_ascii_lowercase().as_str(), "inherit" | "initial" | "unset" | "revert" | "revert-layer" | "revert-rule")) {
+                return None;
+            }
             return Some(p.get(property).cloned().unwrap_or_else(|| crate::stil::initial(self, el, property).unwrap_or_else(|| "visible".into())));
         }
         let l = self.layout(doc)?;

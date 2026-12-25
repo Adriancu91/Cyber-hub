@@ -2519,7 +2519,8 @@ function declaredValue(map, k) {
 }
 function shorthandText(k, s, list) {
   // (A part that a system font sets to a known value, `font: menu` for `font-variant-*`, is that value for other shorthands.)
-  if (list.some((e) => e?.[4] && e[2] !== k)) list = list.map((e) => (e?.[4] && e[2] !== k ? [e[4], e[1]] : e));
+  // (Only when another part is said apart: alone they still wait for the font, CSSOM.)
+  if (list.some((e) => e?.[4] && e[2] !== k) && list.some((e) => e !== undefined && e[2] === undefined)) list = list.map((e) => (e?.[4] && e[2] !== k ? [e[4], e[1]] : e));
   const a = list[0];
   if (a === undefined || list.some((e) => e === undefined || e[1] !== a[1])) return null;
   if (a[2] !== undefined || list.some((e) => e[2] !== undefined)) return list.every((e) => e[2] === k && e[3] === a[3]) ? a[3] : null;
