@@ -28,7 +28,7 @@ Doar `suprapunere_numaratori.json` (fără id-uri de fire, fără titlurile EC-1
   `aduna_set` lista de examene e regula 1, verificată înaintea verdictului și a sitei).
 - Predicția bibliotecii (partea A pierde cel mult 10 % la lista examenelor) se judecă pe cifra K, nu de mine.
 
-## Probat în cloud (MĂSURAT, 25 dec 2026 ~14:40)
+## Probat în cloud (MĂSURAT, 25 dec 2026 ~14:18)
 - 18 / 18 teste (`program/test_conversatie2.py`, 3 noi: lista citită ca la `aduna_set`, id-uri rele refuzate,
   refuzul nu scrie nimic).
 - De la capăt la capăt pe textele inventate ale probei `aduna_set` (`biblioteca/unelte/aduna_set/tests/proba/`), cu un
