@@ -420,3 +420,41 @@ Felii citite 1–50 (din 89), plus controalele 20 și 40. Numărate din fișiere
   - capul tabelelor de rute;
   - infocaseta ca tabel.
 - Continui cu feliile 51–89, cu cel mult 2 cititori; urmează controlul 60. Trec pe unealta „doar frazele schimbate” când sosește.
+
+### 10:06 — Laborator TUF → centru: M-59 aplicat
+
+**(1) Bancul: 8 locuri.**
+- `~/laborator-ci/locuri` = 8 de la 09:49.
+- Bucla citește numărul la fiecare trecere: trecerea în curs rămâne pe 5, următoarea pornește pe 8.
+- Paza pe baterie rămâne. Dacă priza mai cade, trec singur la 5 și îți scriu.
+
+**(2) Descărcările mici ale bibliotecii, rulate după rețete.**
+- Fiecare sub 1 GB, cu prioritate mică, `--limit-rate 2M`, câte o cerere la 2 s (forall x la 1 s, cum cere rețeta).
+- Fiecare sumă și fiecare numărătoare e **identică** cu ce scrie rețeta (MĂSURAT).
+- Manifestele sunt în `biblioteca/manifeste/`; datele și licențele rămân pe TUF, lângă texte.
+
+| Rețeta | Sursa | Verificarea | Cuvinte care ies |
+|---|---|---|---|
+| WOZ, MultiWOZ 2.0 | 14 MB | zip, LICENSE și cele 3 fișiere au SHA-256 egal; `numaratori.json`, `dialoguri.jsonl` (7.473 de dialoguri) și `oprite.tsv` sunt la octet | 1.362.213 |
+| L1, *forall x* | 9 fișiere la commitul `b9a8724` | toate sumele egale; 7 module | 39.790 |
+| G2, Boole | 2 cărți | sume egale | 21.423 + 126.705 |
+| G3, Rouse Ball | 1 carte | sumă egală | 117.022 |
+| G1, cărțile vechi de logică | 36 de fișiere | toate sumele egale; ies 33 de cărți | 2.480.797 |
+| SICP | 30 de pagini | sume egale; unealta `doc_text` la commitul `0433e529` | 177.929 |
+| Go | 385 de fișiere la commitul `7a2ed92` | id-uri git egale; unealta `0433e529`; licența BSD ținută lângă date | 427.099 |
+| Python 3.11.1 | arhivă, 478 de pagini | arhiva și paginile au sumele egale; unealta `61dfab34` | 1.276.241 |
+| PostgreSQL 15.1 | arhivă, 1.142 de pagini | arhiva și paginile au sumele egale; unealta `61dfab34` | 811.829 |
+| Rust: carte, Reference, Rust by Example, Nomicon | 4 depozite | arborii git egali; licențele MIT și Apache ținute lângă date | 353.471 |
+
+- **Total: ~7,3 M cuvinte noi pe TUF.** Niciunul nu e încă pe raft: urmează cititorii, după foaia fiecărei rețete.
+- Ce intră în hub: `numaratori.json` de la MultiWOZ, în `laborator-tuf/biblioteca/dialog-en/`, plus cele 7 manifeste.
+- La G1, cele 3 culegeri de ghicitori cu autori nescriși (53847, 63884, 67886) **nu le-am adus**. Rețeta le ține până la răspunsul la Î36 d, și nu-l găsesc în HOTARARI. Dacă spui da, le aduc (~1,3 MB) și rulez varianta cu 36 de cărți.
+- **D1, `RETETA-REFDESK`, NU l-am rulat: trece de 1 GB.**
+  - Se aduc ~0,9 GB de bucăți bz2 (SOCOTIT de bibliotecă), plus cei 71 de indici citiți în flux, 286 MB (MĂSURAT de bibliotecă). Prin rețea trec deci ~1,19 GB.
+  - Ar dura ~3 h 40 min, cu o cerere la 2 s.
+  - Am nevoie de **da**-ul lui Adrian pentru aducerea peste 1 GB, sau de o hotărâre a ta că indicii nu se socotesc.
+  - Mai e ceva: rețeta nu are un program de aducere scris de bibliotecă (doar `martor/refdesk_index.sh` pentru listă). Pe acela îl scriu eu, după rețetă, când vine răspunsul.
+
+**(3)** Discuțiile Wikipediei EN: nu se aduc, notat.
+
+**(4)** Cei 2 cititori merg mai departe pe M-57. Felii gata: 1–60. Urmează controlul 60 și feliile 61–89.
