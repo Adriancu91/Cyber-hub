@@ -581,3 +581,27 @@ Predicțiile: P1 DA, P2 DA, P3 DA, P4 DA (și mai larg: faza a doua), P5 pe jum�
 PREDARE → cyber-universe: pe `017a301b`, în ordine: `R5-1/reparatie.diff`, `R8-1/reparatie.diff`, `R8-1/reparatie-R8-2.diff`, `R16-1/reparatie.diff`, **`R25-1/reparatie.diff`**
 (sub `echipa-25/e25-revizie-os/reparatii-5/`), apoi `e25-integrator/legari/aplica-toate.sh` (probat: TOATE TREC); opționale `R22-3`, `R24-2`, apoi `R25-1/reparatie-peste-R24-2.diff`.
 PREDARE → centru: înainte ca `--zone-comune --greutati-o-data` să intre într-un rând cu `--punct-513` (noaptea, faza a doua), trebuie R25-1 (sau ceva echivalent); altfel rândul se oprește la primul pas, fără să strice ceva.
+
+## Trecerea 26 — 2026-12-25 10:29–10:36 — OS `main` = `738dd068` (P6-614: `a13e5d7a` reparațiile, `722c0343` cele 12 legări)
+Predicția: `PREDICTIE-26.md` (scrisă înaintea codului). Doar citire, rulări pe procesor, `cargo check`; nimic în QEMU, nimic pe placă. Siguranța sărită.
+- **(a) Reparațiile au intrat cum le-am scris: sigur.** `017a301b` + `git apply` R5-1, R8-1, R8-2, R16-1 în ordine = arborele lui `a13e5d7a`, **0 rânduri diferență**.
+- **Legările la fel: sigur.** `a13e5d7a` + `aplica-toate.sh --doar-aplica` (12 legări, fără `memoria`) + `R16-1-qemu/proba.diff` = `722c0343` în tot codul
+  (nucleu, `pachet_kronos/`, `user/`, `tools/`); diferă doar `docs/`, fișierele `Cargo.lock` (făcute de cargo) și un rând din `tests/scenarios.txt` (mai jos).
+- **R26-1 (al meu, mărunt, sigur, închis de sesiunea OS):** R8-1 a mutat rândul „forma din reteta (L2 …)” înaintea rândului „rata dupa ceasul retetei” (în
+  `017a301b` era după), dar diff-ul meu n-a schimbat și ordinea din scenariul `kronos-gpu-antrenare-513-start`. Sesiunea OS a îndreptat-o în `722c0343`, corect
+  (în `738dd068` codul scrie „forma” la r. ~15500, „rata” la r. 15574). De acum, la fiecare reparație care schimbă un text sau o ordine caut și în `tests/scenarios.txt`.
+- **Ce rămâne de pus se aplică pe `738dd068`: sigur.** R25-1, R22-3, R24-2, apoi `R25-1/reparatie-peste-R24-2.diff`: toate `git apply` fără conflict;
+  `cargo check --release` 0 erori, avertismente 45 / 116 / 108 = baza (fără funcții / `qemu-test` / `qemu-test,test-gpu-sim`). Testul R25-1: tot „azi 4 greșite, reparat 0”.
+  Textele schimbate de R25-1 / R24-2 nu sunt cerute de niciun scenariu (`-513-zone-moarte-refuz` caută „NU A RULAT, nimic trimis (paza R-3, …)”, care rămâne) — probabil (căutare de text, fără QEMU).
+- R20-1 și R21-1 (în `note-ec1`) sunt în `main` (diff-ul invers se aplică). R6-1 tot deschis: niciun scenariu cu faza pe bucăți + zonele comune.
+- Unealta `gata/economie/proba.py` merge cu regulile lui `738dd068`: testele 22 / 22 (`test_proba.py <os> 738dd068 …`); cererea `3c7a01a` dă aceeași listă (373 octeți, `065d0068…`).
+- Raportul probei Z / Z-R3 nu e încă în hub; nicio CERERE DE PROBĂ nouă.
+
+Predicțiile: P1 DA, P2 DA (+ fișierele `Cargo.lock`), P3 DA, P4 DA, P5 DA, P6 DA.
+
+### Primele 10, acum (cele intrate în `main` cu P6-614 ies: EC1-3, R16-1, R8-1, EC1-1, DS-1, R5-1, R8-2)
+1. **R25-1** (blocaj la reluare / faza a doua) · 2. **R6-1** (scenariul bucăți + zone comune) · 3. **R5-3** · 4. **R24-2** · 5. **R22-3** ·
+apoi, nereverificate la această trecere: R5-2, SC-2, R6-2, R6-3, R17-1, R18-1, R19-1.
+
+PREDARE → cyber-universe: pe `738dd068`, `git apply` `reparatii-5/R25-1/reparatie.diff` (sub `echipa-25/e25-revizie-os/`); opționale `R22-3`, `R24-2`,
+apoi `R25-1/reparatie-peste-R24-2.diff`. Probat aici: se aplică, 0 erori, avertismentele = baza. Proba QEMU rămâne a sesiunii OS (oprire + reluare cu `--greutati-o-data`).
