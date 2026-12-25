@@ -1,0 +1,14 @@
+{
+ "proba": "SIM-B B3",
+ "stare": "S4-s1.pt",
+ "nota_fara_bucla": 2.1684270280637317,
+ "nota_cu_bucla_porti_0": 2.1684270280637317,
+ "logits_identice_la_bit": true,
+ "abaterea_maxima_logits": 0.0,
+ "identic": true,
+ "trece": true,
+ "gradient_porti_la_0": [
+  -0.0009242533706128597,
+  -0.010837633162736893
+ ]
+}

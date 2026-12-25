@@ -49,19 +49,22 @@ mb = Cubucla(baza).eval()
 
 
 @torch.no_grad()
-def nota_si_logits(cu):
-    tot, L = 0.0, []
-    for i in range(0, NPROBA, 64):
-        x = X_p[i:i + 64]
-        y = mb(x[:, :-1], cu_bucla=cu) if cu is not None else baza(x[:, :-1])
-        L.append(y)
-        tot += F.cross_entropy(y.reshape(-1, y.size(-1)), x[:, 1:].reshape(-1), reduction="sum").item()
-    return tot / math.log(2) / oct_p, torch.cat(L)
+def compara():
+    """nota fără buclă, nota cu bucla (porți 0) și compararea logits, bucată cu bucată (fără să țină tot în memorie)"""
+    t0, t1, egal, mx = 0.0, 0.0, True, 0.0
+    for i in range(0, NPROBA, 16):
+        x = X_p[i:i + 16]
+        y0 = baza(x[:, :-1])
+        y1 = mb(x[:, :-1], cu_bucla=True)
+        egal = egal and bool(torch.equal(y0, y1))
+        mx = max(mx, float((y0 - y1).abs().max()))
+        t0 += F.cross_entropy(y0.reshape(-1, y0.size(-1)), x[:, 1:].reshape(-1), reduction="sum").item()
+        t1 += F.cross_entropy(y1.reshape(-1, y1.size(-1)), x[:, 1:].reshape(-1), reduction="sum").item()
+    return t0 / math.log(2) / oct_p, t1 / math.log(2) / oct_p, egal, mx
 
 
-n0, l0 = nota_si_logits(None)        # modelul echipei, neatins
-n1, l1 = nota_si_logits(True)        # cu bucla adăugată, porțile la 0
-identic = bool(torch.equal(l0, l1)) and n0 == n1
+n0, n1, egal, mx = compara()
+identic = egal and n0 == n1
 # gradientul porților la 0, pe un lot de antrenare (sămânța 1, 16 ferestre)
 gen = np.random.default_rng(1)
 s = gen.integers(0, antr.numel() - FER - 1, size=16)
@@ -70,7 +73,7 @@ mb.train()
 y = mb(x[:, :-1], cu_bucla=True)
 F.cross_entropy(y.reshape(-1, y.size(-1)), x[:, 1:].reshape(-1)).backward()
 rez = {"proba": "SIM-B B3", "stare": os.path.basename(stare), "nota_fara_bucla": n0, "nota_cu_bucla_porti_0": n1,
-       "logits_identice_la_bit": bool(torch.equal(l0, l1)), "abaterea_maxima_logits": float((l0 - l1).abs().max()),
+       "logits_identice_la_bit": egal, "abaterea_maxima_logits": mx,
        "identic": identic, "trece": identic, "gradient_porti_la_0": [float(g) for g in mb.porti.grad]}
 print(json.dumps(rez, indent=1))
 json.dump(rez, open(iesire, "w"), indent=1)
