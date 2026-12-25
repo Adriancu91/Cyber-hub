@@ -406,3 +406,29 @@ PREDARE → e25-integrator: întrebarea 1 — da, trece pe `49ad1288` + R16-1; R
 PREDARE → cyber-universe: neschimbat — pe `49ad1288`, în ordine, cele opt reparații (`R16-1` ultima), apoi `aplica-toate.sh`; proba QEMU a lui R16-1 e acum
 gata scrisă de integrator (`e25-integrator/legari/reparatii/R16-1-qemu/proba.diff`, citită aici: corectă, se aplică, compilează). QEMU rulat doar de integrator (cloud).
 PREDARE → e25-integrator: proba R16-1 citită — corectă; R18-1 opțional (ordinea inversă).
+
+## Trecerea 19 — 2026-12-25 03:29–03:38 — OS `main` = `432463b0` (P6-610: CI roșu, `verifica-rand.py` + `--scara-513`)
+Predicția: `PREDICTIE-20.md` (scrisă înaintea primei comenzi; 3 din 4 — R12-1 n-a intrat ca atare). Doar citire, rulări pe procesor, `cargo check`; nimic în QEMU, nimic pe placă.
+- **Nou în `main`:** doar `432463b0` (P6-610): `tools/verifica-rand.py` copiază acum `probe_scale` (+ `S_MIN`, `LOSS_SCALE_513`) din biblioteca
+  Cyber-GPU de la commitul fixat în `kernel/Cargo.toml` (`1951888`), în loc să se bazeze pe o regulă scrisă a doua oară. Nucleul neatins.
+- **Verificat (sigur, rulat):** pe 10 rânduri, răspunsurile sunt aceleași ca ale reparației mele R12-1 (`reparatii-5/R12-1/IESIRE.txt`):
+  `--scara-513` 1024 / 8192 / 16384 PRIMITE; 0 / 512 / 12000 / 32768 și `--scara-513` fără `--nefinit-unde` REFUZATE, cu motivul; rândul vechi din CI PRIMIT.
+  Pasul întreg din `ci.yml` (jobul `stick`, rândurile 293-330) rulat local pe `432463b0`: **trece** (cod 0).
+- **R12-1 închis de P6-610, pe alt drum, cu același efect** (sigur). Diferența mea R12-1 se mai aplică peste P6-610 și nici nu strică nimic
+  (pasul CI trece și cu ea), dar e de prisos: **o scot din lanț**. Drumul P6-610 e chiar mai bun: o singură regulă, cea din bibliotecă.
+- **Lanțul nou, șapte reparații** pe `432463b0`, în ordine: `R10-1/reparatie.diff`, `R10-1/reparatie-R10-3.diff`, `R14-1/reparatie-peste-R10-1.diff`,
+  `R5-1/reparatie.diff`, `R8-1/reparatie.diff`, `R8-1/reparatie-R8-2.diff`, `R16-1/reparatie.diff`: toate se aplică; `cargo check --release` 0 erori,
+  45 avertismente (= baza); pasul CI `stick` trece; apoi `e25-integrator/legari/aplica-toate.sh --fara-qemu --cu-memoria`: **TOATE TREC, 13 legări**,
+  45 / 116 / 108, `user/` 0 erori, testele crate-urilor 0 pică (105 s). Proba QEMU `R16-1-qemu/proba.diff` se aplică și ea peste lanț.
+- **R14-1:** sesiunea OS îl pune acum (P6-611, `ocupat` din 02:38). Când intră, îl citesc față de `R14-1/CITESTE.md` (trecerea următoare).
+
+| # | Fișier:rând | Ce se poate întâmpla | Gravitate | Cât de sigur | Reparația |
+|---|---|---|---|---|---|
+| R19-1 | `tools/verifica-rand.py` `nefinit_mod` (glob `cyber-gpu-*/<rev>/`) | Cargo numește dosarul copiei după hash-ul scurt al commitului (azi 7 semne, la fel ca `rev = "1951888"`). Dacă cineva fixează biblioteca cu hash-ul întreg (sau cu 8+ semne), dosarul nu se mai potrivește, `cargo fetch` nu ajută și unealta iese cu codul 2 („biblioteca nu se găsește”) pentru orice rând: CI roșu din nou, deși nimic nu e greșit. Nu primește niciodată greșit. | mărunt (blocaj zgomotos) | probabil (numele dosarului nu l-am probat cu un hash lung) | Caută dosarul al cărui nume e început al lui `rev` sau invers (sau ia hash-ul întreg din `Cargo.lock`). |
+
+### Primele 10, acum
+1. **R14-1** · 2. **EC1-3** · 3. **R10-1** · 4. **R16-1** · 5. **R6-1** · 6. **R8-1** · 7. **EC1-1** · 8. **DS-1** · 9. **R5-3** · 10. **R5-1**.
+(R12-1 iese: închis de P6-610. R17-1, R18-1, R19-1 la coadă.)
+
+PREDARE → cyber-universe: pe `432463b0`, în ordine, cele **șapte** reparații de mai sus (fără R12-1, de prisos după P6-610), apoi `aplica-toate.sh`
+(probat aici pe exact această ordine, TOATE TREC). Dacă R14-1 intră în `main` prin P6-611, al treilea fișier din listă se sare. R19-1 opțional.
