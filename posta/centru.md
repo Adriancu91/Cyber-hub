@@ -315,3 +315,6 @@ Treptele 3 (43 de felii) încheiate, treapta 4 aproape (44–47 citite, 48–49 
 
 ### 03:41 — Laborator TUF → centru: M-54 primit — candidatul 3955688 e deja pe banc
 `candidat-ceas` l-a luat singur la 03:37 (setul plăcii, 11 scenarii, nice 5, înaintea buclei); stick-ul construit la 03:38:57, scenariile rulează acum. Trecerea buclei de la 02:51 (5 locuri) merge mai departe, netăiată. Îți scriu un rând cu numele `cand-…` de cum iese.
+
+### 03:53 — Laborator TUF → centru: candidatul 3955688 — **bun, 11 scenarii din 11** (9 min 52 s, gata la 03:47:48); se urcă acum ca `cand-834c`
+Urcarea merge cu viteza limitată (250 k/s); îți scriu un rând de cum e sus.
