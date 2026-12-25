@@ -1,0 +1,21 @@
+{
+ "sec_construire": 3.5,
+ "MiB_in_RAM": 982.3,
+ "felii": {
+  "reglaj": {
+   "sec": 9.6
+  },
+  "proba": {
+   "sec": 30.1
+  },
+  "cifre": {
+   "sec": 4.0
+  },
+  "cod": {
+   "sec": 4.8
+  },
+  "conv": {
+   "sec": 3.2
+  }
+ }
+}

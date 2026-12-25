@@ -1,0 +1,40 @@
+{
+ "arbore": {
+  "cuvinte": 1561615,
+  "noduri": 2535657,
+  "MiB_11o_pe_nod": 26.6
+ },
+ "sec_construire_arbore": 22.2,
+ "felii": {
+  "reglaj": {
+   "pozitii": 114226,
+   "stari_unice": 24797,
+   "sec": 36.9,
+   "ms_pe_simbol": 0.323
+  },
+  "proba": {
+   "pozitii": 321863,
+   "stari_unice": 50528,
+   "sec": 46.6,
+   "ms_pe_simbol": 0.145
+  },
+  "cifre": {
+   "pozitii": 54195,
+   "stari_unice": 6123,
+   "sec": 1.6,
+   "ms_pe_simbol": 0.03
+  },
+  "cod": {
+   "pozitii": 84728,
+   "stari_unice": 3478,
+   "sec": 0.9,
+   "ms_pe_simbol": 0.01
+  },
+  "conv": {
+   "pozitii": 56768,
+   "stari_unice": 10726,
+   "sec": 11.4,
+   "ms_pe_simbol": 0.2
+  }
+ }
+}
