@@ -4,6 +4,7 @@ Scrise de `laborator-tuf/ci/ci-tuf.sh`: build + toate scenariile QEMU, pe vârfu
 
 | Când | Ramura | Commit | Rezultat | Ce a picat | Durata |
 |---|---|---|---|---|---|
+| 25.12 00:09 | `main` | `49ad128` | **roșu** (461 trecute) | CANDIDAT PICAT: 49ad128 — verifica-rand (dupa 162 min 1 s) | 2 h 42 min |
 | 24.12 21:29 | `main` | `b04649d` | **roșu** (461 trecute) | CANDIDAT PICAT: b04649d — verifica-rand (dupa 159 min 16 s) | 2 h 39 min |
 | 24.12 18:37 | `main` | `be9219b` | **verde** (460 scenarii) | — | 2 h 52 min |
 | 24.12 20:15 | `main` [candidat] | `638d03c` | **candidat picat** (11 trecute) | CANDIDAT PICAT: 638d03c — verifica-rand (dupa 10 min 58 s) | 10 min |
