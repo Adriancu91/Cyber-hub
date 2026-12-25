@@ -101,3 +101,63 @@ curat, celelalte 29 au rămas literă cu literă la fel; în toată cartea s-au 
   documentațiile de programare (B7). Altceva liber și scris de oameni n-am găsit în prima trecere. wikiHow e deja în
   `NU-SE-POATE.md` (fără folosire comercială); pagina lor `wikiHow:Creative-Commons` (citită azi) mai scrie că textul
   utilizatorilor nu mai e dat sub licența Creative Commons — rămâne afară.
+
+## 4. Cărțile vechi de logică, gândire, probleme și organizarea muncii (engleză) — `retete/gutenberg-en/RETETA-RATIUNE.md`
+Scris 25 dec, 02:37–03:00. **Pe scurt, pentru Adrian:** 36 de cărți vechi (autori morți înainte de 1956): manuale de
+logică (Mill, Carveth Read, Minto, Bosanquet, De Morgan, Venn), *How We Think* al lui Dewey (cum se gândește o
+problemă), Lewis Carroll (*The Game of Logic*, *Symbolic Logic*, *A Tangled Tale*), cărțile de probleme ale lui Dudeney
+și culegerile de ghicitori, Bacon, dialogurile lui Platon despre argumentare (traducerea Jowett), Schopenhauer despre
+cum se poartă o dispută, și **organizarea muncii** (Taylor, *The Principles of Scientific Management*; Scott, despre
+eficiența în afaceri). **2,63 milioane de cuvinte** (MĂSURAT), 21,8 MB de adus. Proba a patra (paragrafe lungi): 28 din 30 curate;
+proba a șasea (paragrafe scurte): 27 din 30.
+- **Licența și regulile site-ului:** în rețetă (§ „Sursa”). Pe scurt: domeniu public; licența lor cere doar să scoatem
+  numele site-ului; programele lor se iau doar din oglinzi — am luat din oglinda fundației lor, la 2 secunde una.
+- **Ales:** după subiectele puse de bibliotecari în catalog (nu după gustul meu), cu regula celor 70 de ani pentru
+  toți oamenii cărții și tăietura „pus pe site până la 31 dec 2022”. **Afară (26, MĂSURAT):** 10 cu un om mort după 1955
+  (de ex. Russell și Whitehead, *Principia mathematica*; Gilbreth; Hazlitt; traducerea Edghill a *Categoriilor*;
+  culegerile de cuvinte încrucișate), 6 cu anul morții nescris (de ex. Lozo, *Sequential Problem Solving*, n. 1941),
+  6 fără niciun an, 1 anonimă, 3 puse după 2022 (Jevons, *The Principles of Science*; Markun; Swinburne — **Î36**).
+  4 alese au doar TeX / PDF (Boole, Rouse Ball): rămân pentru `latex_text`.
+- **Cititorul:** `unelte/gutenberg_text` (Rust, fără dependențe, 5 teste pe fragmente inventate), regulile G0–G15
+  scrise în capul programului și mai jos. Toată proba de 39 de cărți trece în ~1 s (MĂSURAT).
+
+### 4a. Regulile (aceleași la fiecare rulare)
+G0 codarea (UTF-8 / Latin-1, `\r\n`); G0b ghilimelele vechi ` `` ''` → `"`; G1 doar textul dintre semnele site-ului;
+G2 blocurile voluntarilor și ale site-ului afară (nume, adrese, „scanned by”); G3 rândurile lipite în paragrafe
+(versurile rămân pe rânduri); G4 tabelele afară; G5 `_înclinat_` → cuvântul; G6 despărțitoarele afară; G7 desenele
+afară, notele `[Footnote N: …]` / `[12] …` / `66.] …` rămân fără etichetă, semnele de notă `[12]` scoase, G7e
+paragrafele cu transliterări `[Greek: …]` afară, G7f parantezele rupte; G8 cuprinsurile și indicii afară; G9 paragrafele
+repetate afară, G9b cărțile care sunt altă ediție a unei cărți dinainte afară (amprente de 5 cuvinte); G10 cărțile sub
+2.000 de cuvinte afară; G11 spațiile; G12 paragraful care anunță un tabel sau un desen scos afară; G13 / G13b
+paragraful care trimite la un desen afară; G14 semnele de pagină `<p 37>` scoase (cu lipirea cuvântului rupt); G7g notele de pe margine `[Sidenote: …]` devin
+paragrafe scurte (titlurile autorului); G8c de la titlul `INDEX` de la sfârșit până la capăt, afară (indicele și
+reclamele editurii); G15 paragrafele scurte fără text afară (rând de indice, număr singur, „By G. …”, bucată începută cu
+literă mică). Nimic nu se rescrie.
+
+### 4b. Probele (citite de mine; paragrafe de cel puțin 25 de cuvinte; fiecare probă fără paragrafele celor de dinainte)
+| proba | regulile | sămânța | curate | resturile |
+|---|---|---|---|---|
+| 1 | G0–G11, G9b | 20261229 | **26 / 30** | o frază tăiată înaintea unui tabel scos; ghilimele vechi ` `` ''`; o trimitere la un desen; o etichetă `[141]` |
+| 2 | + G0b, G7d, G12, G13 | 20261230 | **27 / 30** | trei trimiteri la desene („the simple figure given above”, „this compartment”, „Biliteral Diagram”) |
+| 3 | + G13b | 20261231 | **22 / 30** — predicția (≥ 27) a căzut | 2 transliterări `[Greek: …]`, 2 semne de pagină `<p 37>`, un indice, un ` [1]` cu spațiu, o etichetă `66.]`, o paranteză ruptă |
+| 4 | + G7c b, G7d', G7e, G7f, G8b, G14 | 20270101 | **28 / 30** — predicția (≥ 27, hotărâtă la 02:51, înainte de tragere) a ținut | un șir de litere dintr-o dezlegare (tabel neprins), un paragraf care anunță o listă de mutări |
+| 5 (scurte, < 25 cuv.) | ca la 4 | 20270102 | **23 / 30** | rânduri de indice și de cuprins, un număr singur, „By G. …”, o bucată de după un desen |
+| 6 (scurte) | + G7g, G8c, G15 | 20270103 | **27 / 30** (predicția ≥ 27 a ținut) | două reclame ale editurii (cartea lui Scott), o trimitere `*** Idem, pp. 328-9.` |
+De ce două probe pentru cele scurte: primele patru luau doar paragrafe de 25+ cuvinte, iar așa nu se vedeau indicii și
+cele 1.193 de note `[Sidenote: …]` rămase (le-am găsit numărând marcajul rămas, nu din probă). Paragrafele scurte sunt
+~6 % din cuvinte (MĂSURAT).
+Numărătoarea pe felurile din `CLAUDE.md` (proba 4): curate 28; cu resturi 2; altă limbă 0 (citatele latine ale lui Bacon
+sunt ale lui); bănuială de text generat sau tradus automat 0; dubluri 0; greșite sau învechite: 0 de semnalat (sunt
+cărți vechi: psihologia lui Scott din 1911 sau cifrele de muncă ale lui Taylor sunt ale vremii lor — **Î36 (b)**).
+Greșelile mărunte de transcriere văzute: „pare Reason” (în loc de „Pure”), o ghilimea lipsă — de îndreptat la 1 %, cu
+jurnalul pe TUF; în hub doar numărătoarea.
+
+### 4c. Planificarea — ce am găsit și ce lipsește
+- **Organizarea muncii, pași, eficiență:** Taylor și Scott (în rețetă). **Rezolvarea pas cu pas:** Dewey, *How We
+  Think* (analiza unui gând în cinci pași, exemple din viața de zi cu zi) și cărțile de probleme cu dezlegări (Dudeney,
+  Carroll). Rețetele de bucătărie (Cookbook) rămân la `examene`.
+- **Golul rămâne:** planuri de proiect, liste de verificare, luarea deciziilor scrise azi, cu licență liberă — n-am găsit
+  încă (din ce știu, nerecitit azi: un manual liber de management de proiect e la BCcampus, care are `ai-train=no` — DE RECITIT). În română: nimic
+  nou; în lista titlurilor Wikisource RO (`rowikisource-20261201-all-titles-in-ns0`, 19.217 titluri, MĂSURAT) singurul
+  titlu de logică e un curs universitar din 1929–1930 — autorul și cine l-a notat nu le-am citit; de verificat la B3
+  (regula celor 70 de ani). API-ul Wikisource nu l-am folosit: `robots.txt` lor oprește `/w/`.

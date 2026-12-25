@@ -1,0 +1,12 @@
+[package]
+name = "gutenberg_text"
+version = "0.1.0"
+edition = "2021"
+description = "Cititorul cartilor vechi in text simplu (Project Gutenberg) -> paragrafe curate, regulile G0-G11 din rafturi/rationament-fapte.md §4; fara dependente"
+license = "MIT"
+publish = false
+
+[lib]
+path = "src/lib.rs"
+
+[dependencies]

@@ -329,3 +329,23 @@ descărcare. **Proba a treia: 29 / 30 curate** (singurul rest îndreptat prin pr
 **gata** după aducere și după ce Laboratorul vede cifrele așteptate (39.799 de cuvinte). **Variante:** (a) da la amândouă;
 (b) da la aducere, „gata” abia după cititori; (c) nu acum. **Recomand (a):** cartea e mică, curată, fără date personale,
 iar proba a ținut pragul de 9 din 10.
+
+## Î36 (aprobare + părere, punctele 1, 4, 7) — cărțile vechi de logică și gândire (Project Gutenberg, engleză)
+Rețeta `retete/gutenberg-en/RETETA-RATIUNE.md`: **39 de fișiere, 21,8 MB** (MĂSURAT, cu SHA-256), din oglinda oficială a
+site-ului, câte unul la 2 secunde; curățate cu programul nostru `gutenberg_text` → **36 de cărți, 2.633.478 de cuvinte**.
+Probele citite: 28/30 (paragrafe lungi), 27/30 (scurte). **Cer patru lucruri:**
+- **(a) aducerea pe TUF** (a lui Adrian: sursă nouă, punctul 7; mică, scrisă de oameni, toți autorii morți înainte de
+  1956 — intră în aprobarea dinainte pentru descărcările mici, dacă o dă).
+- **(b) fapte vechi (punctul 4):** sunt cărți de dinainte de 1956; nicio sfat medical sau juridic, dar psihologia lui Scott
+  (1911) sau cifrele de muncă ale lui Taylor sunt ale vremii lor. **Recomand:** se iau; pe fiecare carte, în `texte.jsonl`,
+  anul morții autorului (din catalog), ca Adrian și Kronos să știe că e carte veche; nicio carte scoasă pentru asta.
+- **(c) cele 3 cărți puse pe site după 2022** (Jevons, *The Principles of Science*; Markun; Swinburne — autori morți de mult):
+  tăietura „după 2022” era pentru textul scris de modele; aici textul e vechi, doar transcrierea e nouă (și ea s-ar putea
+  să fi trecut printr-un program de citit literele). **Variante:** (1) afară, ca până acum (strict); (2) înăuntru, cu proba
+  de 30 pe ele. **Recomand (1)** acum: pierdem puțin, iar Jevons are alte cărți puse înainte de 2023, de căutat.
+- **(d) trei culegeri de ghicitori adunate de un editor** (Pearson, două cărți, 63884 și 67886; Stearns, 53847): unele
+  ghicitori au alt autor, scris doar ca „By G. …”, fără anii lui. Editorii au murit în 1916 și 1895, cărțile au peste
+  100 de ani, dar regula noastră cere anii **fiecărui** autor. **Variante:** (1) le luăm (operă colectivă, publicată acum
+  peste 70 de ani, cu autori care trimiteau ghicitori la ziar); (2) le scoatem (152.681 de cuvinte, 5,8 %, MĂSURAT);
+  (3) scoatem doar ghicitorile cu „By …”. **Recomand (2)** până răspunde centrul — e mai strict; rețeta le are, dar
+  Laboratorul le poate lăsa afară dintr-o listă (cifrele fără ele: 2.480.797 de cuvinte, MĂSURAT).
