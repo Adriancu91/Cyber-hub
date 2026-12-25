@@ -1,1 +1,1 @@
-ocupat · început 2026-12-25 11:27 · sarcina: citirea probei M / Z / O + R-3 (cand-834e) față de PREDICTIE-RATA-PAS.md și R3a · estimat gata: 12:40
+liber · terminat 2026-12-25 11:42 · următorul pas: sha256 al punctului din raport-20261225-1114 (P5), proba (b) --scara-513, legarea --garda-scara față de GR + GG
