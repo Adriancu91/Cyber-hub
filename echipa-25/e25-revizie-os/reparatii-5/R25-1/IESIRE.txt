@@ -1,0 +1,17 @@
+  azi      (a) R-3, rulare noua de la pasul 1                   pasi    200 refuz None                                                       check 1 DA true vechi false  BINE
+  reparat  (a) R-3, rulare noua de la pasul 1                   pasi    200 refuz None                                                       check 1 DA true vechi false  BINE
+  azi      (b) R-3, reluare din 88.000                          pasi    200 refuz None                                                       check 0 DA false vechi false  GRESIT
+  reparat  (b) R-3, reluare din 88.000                          pasi    200 refuz None                                                       check 1 DA true vechi false  BINE
+  azi      (c) R-3 + --doua-locuri, rulare noua                 pasi    200 refuz None                                                       check 2 DA true vechi false  BINE
+  reparat  (c) R-3 + --doua-locuri, rulare noua                 pasi    200 refuz None                                                       check 2 DA true vechi false  BINE
+  azi      (d) R-3 + --doua-locuri, reluare din 88.000          pasi    200 refuz None                                                       check 0 DA false vechi false  GRESIT
+  reparat  (d) R-3 + --doua-locuri, reluare din 88.000          pasi    200 refuz None                                                       check 2 DA true vechi false  BINE
+  azi      (e) --greutati-o-data, rulare noua                   pasi    200 refuz None                                                       check 0 DA false vechi false  BINE
+  reparat  (e) --greutati-o-data, rulare noua                   pasi    200 refuz None                                                       check 0 DA false vechi false  BINE
+  azi      (f) --greutati-o-data, reluare (sau faza a doua)     pasi      0 refuz Some("NU A RULAT: greutati o data: lipsesc semnele copiilor") check 0 DA false vechi false  GRESIT
+  reparat  (f) --greutati-o-data, reluare (sau faza a doua)     pasi  78000 refuz None                                                       check 0 DA false vechi false  BINE
+  azi      (g) --pas-v10-opt, rulare noua                       pasi    200 refuz None                                                       check 0 DA false vechi false  BINE
+  reparat  (g) --pas-v10-opt, rulare noua                       pasi    200 refuz None                                                       check 0 DA false vechi false  BINE
+  azi      (h) --pas-v10-opt, reluare                           pasi   4000 refuz None                                                       check 0 DA false vechi true  GRESIT
+  reparat  (h) --pas-v10-opt, reluare                           pasi   4000 refuz None                                                       check 0 DA false vechi false  BINE
+R25-1: azi 4 gresite, reparat 0 gresite

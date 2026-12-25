@@ -558,3 +558,26 @@ sha256 `065d006863d9937832b3005f6e253928ceab1ddff209fd9bae4c55af82c8908a`**; amb
 PREDARE → cyber-universe: pe `017a301b`, în ordine: `R5-1/reparatie.diff`, `R8-1/reparatie.diff`, `R8-1/reparatie-R8-2.diff`, `R16-1/reparatie.diff` (sub
 `echipa-25/e25-revizie-os/reparatii-5/`), apoi `e25-integrator/legari/aplica-toate.sh` (probat aici, TOATE TREC); opționale: `R22-3/reparatie.diff`, `R24-2/reparatie.diff`.
 PREDARE → centru: unealta `proba` reparată (R24-1); pe `3c7a01a` dă lista de mai sus, cu ambele rânduri. Z și Z-R3 nu ating punctul 88.000 (sigur).
+
+## Trecerea 25 — 2026-12-25 09:29–09:45 — OS `main` tot `017a301b`; al doilea cititor pentru L-1 / L-3 (`e25-revizie-motor`, `R3-LEGAT-OS.md`)
+Predicția: `PREDICTIE-25.md` (scrisă înaintea codului). Doar citire, rulări pe procesor, `cargo check`; nimic în QEMU, nimic pe placă. Siguranța sărită.
+Legările integratorului neschimbate de la 06:57; biblioteca legată de OS tot `d52979c` (verificarea `dl < dw` a sesiunii Cyber-GPU 505 nu e încă în OS; azi fără efect).
+- **L-1 confirmat, independent: sigur.** `k` e pasul din toată antrenarea, bucla pornește de la `start = r.done`; `dead_now = k < 1 / 2` nu e adevărat la nicio reluare.
+- **Aceeași formă, mai grav (nou, sigur):** cu `--greutati-o-data`, profilul și masca copiilor se fac doar la `k == 0` → **orice reluare și orice rând de fază a doua
+  se oprește la primul pas** („lipsesc semnele copiilor”). Contează când `--zone-comune --greutati-o-data` intră în rândul nopții (C-210 22:05): azi ar opri noaptea.
+- **L-3 confirmat: sigur** (`patch_k > 0 || after_k > 0` refuză `--fara-zone-moarte`): R-3 nu poate intra azi în rândul nopții.
+- Probabil: `--pas-v10-opt` reluat nu trimite lista de pornire (copiile f16); azi pe niciun rând.
+
+| # | Fișier:rând | Ce se poate întâmpla | Gravitate | Cât de sigur | Reparația |
+|---|---|---|---|---|---|
+| R25-1 | `gpu_i14.rs` `prepare` (28 × `k == 0`, `dead_now` r. 19531), `run_steps` r. 20076 / 20096, rândul r. 16237 | (a) `--greutati-o-data` + reluare / faza a doua → „NU A RULAT” la primul pas (noaptea pierdută); (b) `--fara-zone-moarte` reluat → `check` sărit, rândul spune „verificata”; (c) `--pas-v10-opt` reluat → copiile f16 netrimise | blocaj (a); mărunt (b); probabil pierdere (c), neatinsă azi | sigur (a, b); probabil (c) | `reparatii-5/R25-1/`: `k == 0` → `k == start`, `dead_now` cu `start +`, rândul „va fi verificata”; rulare nouă = același cod. Test: azi 4 greșite, reparat 0; `cargo check` 0 erori, 45 / 116 / 108; 12 legări TREC. |
+
+Predicțiile: P1 DA, P2 DA, P3 DA, P4 DA (și mai larg: faza a doua), P5 pe jumătate (compilează, 0 erori; dar 35 de rânduri schimbate, nu ≤ 30), P6 DA.
+
+### Primele 10, acum
+1. **EC1-3** · 2. **R16-1** · 3. **R6-1** · 4. **R8-1** · 5. **R25-1** (nou) · 6. **EC1-1** · 7. **DS-1** · 8. **R5-3** · 9. **R5-1** · 10. **R8-2**.
+(R22-3, R24-2, R17-1, R18-1, R19-1 la coadă.)
+
+PREDARE → cyber-universe: pe `017a301b`, în ordine: `R5-1/reparatie.diff`, `R8-1/reparatie.diff`, `R8-1/reparatie-R8-2.diff`, `R16-1/reparatie.diff`, **`R25-1/reparatie.diff`**
+(sub `echipa-25/e25-revizie-os/reparatii-5/`), apoi `e25-integrator/legari/aplica-toate.sh` (probat: TOATE TREC); opționale `R22-3`, `R24-2`, apoi `R25-1/reparatie-peste-R24-2.diff`.
+PREDARE → centru: înainte ca `--zone-comune --greutati-o-data` să intre într-un rând cu `--punct-513` (noaptea, faza a doua), trebuie R25-1 (sau ceva echivalent); altfel rândul se oprește la primul pas, fără să strice ceva.

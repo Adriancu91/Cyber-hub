@@ -1,0 +1,22 @@
+diff --git a/kernel/src/drivers/gpu_i14.rs b/kernel/src/drivers/gpu_i14.rs
+index a4a96af1..2b954edd 100644
+--- a/kernel/src/drivers/gpu_i14.rs
++++ b/kernel/src/drivers/gpu_i14.rs
+@@ -19806,7 +19806,7 @@ fn train_513_resident<V: Mmio + ?Sized, K: Clock + ?Sized>(
+                     let d = plan0.dead_zones().ok_or(bad("antrenare-513: R-3: planul nu are zonele moarte scoase"))?;
+                     let refuse = |why: String| -> GpuError {
+                         *dead_refused.borrow_mut() = Some((why, k));
+-                        if k == 0 {
++                        if k == start {
+                             bad("antrenare-513: NU A RULAT: R-3: dead_zones::check a refuzat lista; nimic trimis")
+                         } else {
+                             bad("antrenare-513: OPRIT: R-3: dead_zones::check a refuzat lista pasului 2 (pasul 1 era trimis)")
+@@ -20653,7 +20653,7 @@ fn train_513_resident<V: Mmio + ?Sized, K: Clock + ?Sized>(
+     let steps_r = run_steps();
+     // P6-613 (R-3): a refusal of `dead_zones::check` comes with its own line (the QMD, the place, the word).
+     if let Some((why, at)) = dead_refused.borrow_mut().take() {
+-        if at == 0 {
++        if at == start {
+             lines.push(format!("{}: kronos --gpu: {}: {}; NU A RULAT, nimic trimis (paza R-3, --fara-zone-moarte)", p, tag, why));
+         } else {
+             lines.push(format!("{}: kronos --gpu: {}: {}; OPRIT la lista pasului {} (al doilea loc de lot): pasul 1 a rulat cu lista lui verificata, din pasul {} nu s-a trimis nimic (paza R-3, --fara-zone-moarte)", p, tag, why, at + 1, at + 1));
