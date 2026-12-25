@@ -790,6 +790,22 @@ impl<P: Pagina + 'static> Bridge<P> {
                 },
                 _ => V::Null,
             },
+            // A recorder's file (MediaRecorder): the start of a WebM with one VP8 track of [1] x [2].
+            "webm" => V::Bytes(cyber_media::webm::header(&[cyber_media::webm::Track::Vp8 { w: num(a, 1) as u32, h: num(a, 2) as u32 }])),
+            // Then a cluster: [1] = for each frame (time in ms, key frame, length) as f64 LE, [2] = the frames one after another.
+            "webm cluster" => {
+                let (idx, data) = (bytes(a, 1), bytes(a, 2));
+                let mut blocks = Vec::new();
+                let mut at = 0usize;
+                for e in idx.chunks_exact(24) {
+                    let f = |i: usize| f64::from_le_bytes(e[i * 8..i * 8 + 8].try_into().unwrap_or([0; 8]));
+                    let len = f(2).max(0.0) as usize;
+                    let Some(d) = data.get(at..at.saturating_add(len)) else { break };
+                    at += len;
+                    blocks.push(cyber_media::webm::Block { track: 1, time_ms: f(0).max(0.0) as u64, key: f(1) != 0.0, data: d });
+                }
+                V::Bytes(cyber_media::webm::clusters(&blocks, 5_000))
+            }
             // A film in pieces: a new reader (its type) → its number, or null.
             "feed" => match crate::media::Feed::new(text(a, 1)) {
                 Some(f) => {
@@ -2526,6 +2542,10 @@ fn draw(d: &mut Drawings, op: Op, n: u32, a: &[V]) -> V {
         Op::cPng => {
             if c.picture.px.is_empty() {
                 return V::Null;
+            }
+            // [1] = 2: one VP8 key frame of quality [2] (MediaRecorder).
+            if num(a, 1) == 2.0 {
+                return desen::vp8(&c.picture, num(a, 2)).map_or(V::Null, V::Bytes);
             }
             if num(a, 1) == 1.0 {
                 if let Some(j) = desen::jpeg(&c.picture, num(a, 2)) {
