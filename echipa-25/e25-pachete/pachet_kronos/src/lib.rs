@@ -90,6 +90,7 @@ pub mod unicode_sus;
 pub mod wiki;
 pub mod wiki_nou;
 pub mod plin;
+pub mod semne;
 pub mod verdicte;
 pub mod fraze;
 pub mod proba_felii;

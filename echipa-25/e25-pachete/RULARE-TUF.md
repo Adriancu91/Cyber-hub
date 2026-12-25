@@ -237,3 +237,18 @@ grep -A3 '"invatat"' $D/w2_plin_B/manifest.json   # sha256 trebuie d37b44ee… (
 |---|---|
 | `antrenare.txt`, `validare.txt`, `lipsa.tsv`, `articole_*.jsonl` (text / id-uri) | **TUF** |
 | `w2_plin_*/manifest.json` (doar numere și sume) | **hub** |
+
+## J. Desfacerea plină v3 (25 dec 2026, nota centrului 10:06; `SEMNE.md`)
+Tot ce s-a desfăcut cu `--plin` v2 se reface cu v3 înainte să plece la Kronos (doar 0,84 % din articole se schimbă). ~6 min.
+```sh
+cd $P && git -C $H pull --ff-only && cargo build --release --offline --bin desface --bin semne_stricaciuni
+cargo test --release --offline --test plin                    # trebuie: 20 verzi
+$R $P/target/release/desface --plin $A > $D/articole_plin_v3.jsonl
+$R $P/target/release/semne_stricaciuni $D/articole_plin_v2.jsonl $D/articole_plin_v3.jsonl > $D/semne_v3.json
+# pe arhiva 20261201 trebuie: sha256 v3 cdde49a2…, „in_in” 1765 → 174, „rand_incepe_gol” 35224 → 25408
+$R $P/target/release/fraze_noi --nou $D/articole_plin_v3.jsonl --vechi <felii v2> --iesire <dosar gol>   # cititorii: doar ce s-a schimbat
+```
+| ieșire | unde |
+|---|---|
+| `articole_plin_v3.jsonl` | TUF |
+| `semne_v3.json` (doar numere) | **hub** |

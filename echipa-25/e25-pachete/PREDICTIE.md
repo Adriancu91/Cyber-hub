@@ -966,3 +966,23 @@ Ce cred că iese (MĂSURAT apoi pe arhiva întreagă + cele două parquet public
 - Cad la curățare: **2,93 %** ✓ (0,5–3 %). Aruncate în W2 care ar trece acum: **17.547** ✓ (10.000–30.000).
 - A′: identic cu W2 **29,5 %** ✓ (15–40 %); B identic **21,1 %** ✗ (1–10 %); octeți B / A′ **+7,53 %** ✗ (8–12 %, puțin sub).
 - Teste: **2 picate** la prima rulare (numărătoarea „la fel” lua și validarea) ✓ (0–2), apoi 5 / 5; toată suita: 209 verzi + 4 la cerere.
+
+## Nota centrului 25 dec 10:06 — stricăciunile noi ale desfacerii pline (plin v3), scrisă 25 dec ~11:21 (ora din `date` la 11:25), ÎNAINTE de rulări
+Pe arhiva `rowiki-20261201-pages-articles.xml.bz2` (551.002 articole), v2 față de v3; semnele mecanice (scriptul de căutare,
+nu cititorii): „X X” noi față de desfacerea de azi; rânduri de tabel care încep cu o celulă goală („ | …”); rânduri cu
+o celulă goală în mijloc („… |  | …”).
+- Dublările noi „în în” (v2: 1.735 „în în” în tot textul, cu greșelile din sursă): scad cu **≥ 90 %** în v3.
+- Dublările noi de toate felurile (față de azi): scad cu **40–70 %**.
+- Rânduri care încep cu o celulă goală (v2: 187.107): scad cu **40–70 %**.
+- Rânduri cu celulă goală în mijloc (v2: 182.314): scad cu **15–35 %** (multe sunt goale și în sursă: le lăsăm).
+- Articole al căror text se schimbă de la v2 la v3: **3–8 %**.
+- Testele: din cele 13 ale lui `plin`, **1** pică (așteptarea veche „în germană” la `langx`), restul trec.
+### Rezultatele, scrise după rulări, 25 dec 11:37 (`semne_plin_v3_20261201.json`)
+- „în în” în toată arhiva: 1.765 → **174 (−90,1 %)** ✓ (≥ 90 %, la limită); în bucata W2 reparată: 961 → 22 (−97,7 %).
+- Dublările noi față de azi: 7.819 → **5.173 (−33,8 %)** ✗ (40–70 %): cele rămase sunt mai ales nume adevărate din tabelele
+  care acum apar („Bang Bang”, „Go Go”, „La La”), nu stricăciuni — semnul mecanic numără și textul bun.
+- Rânduri care încep cu o celulă goală: 35.224 → **25.408 (−27,9 %)** ✗ (40–70 %; scriptul meu de căutare număra 187.107 pentru
+  că lua și rândurile „| …”, alt semn; cifra Rust e cea bună).
+- Celule goale în mijloc: 189.477 → **179.716 (−5,2 %)** ✗ (15–35 %): aproape toate sunt goale și în sursă.
+- Articole schimbate v2 → v3: **4.649 = 0,84 %** ✗ (3–8 %).
+- Teste: **1** picat la prima rulare (așteptarea veche `langx`) ✓; apoi 20 / 20 la `plin`, toată suita 216 verzi + 4 la cerere.

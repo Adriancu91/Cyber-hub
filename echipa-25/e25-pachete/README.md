@@ -119,3 +119,7 @@ let pachet = pachet_kronos::reteta::pachet_os(&intrare /* rezultat.json, harta, 
   **aceleași articole ca W2** (după id, în ordinea W2, împărțirea antrenare / validare ca în W2), textul desfăcut din nou
   (`desface --plin`, sau fără, pentru brațul de control); `--buget texte|octeti`, `--lipsa veche|scoate`, `--tokenizer`;
   `tests/w2_plin.rs` (5): **`PENTRU-KRONOS-PLIN.md`** §2, `RULARE-TUF.md` §I, numerele în `w2_plin_20261201.json`.
+- Nota 10:06 (stricăciunile noi ale `--plin`, Laboratorul M-57): **`plin v3`** — `langx` fără „în” dublat, `sort` cu text
+  gol, `Flag` cu `name=`, coloanele goale (steag, stemă, semne) scoase și sub rânduri de titlu / cap; programul
+  **`semne_stricaciuni`** (`pachet_kronos::semne`: dublări, „în în”, celule goale, `[…]`); `tests/plin.rs` (`v3_*`, 7 noi):
+  **`SEMNE.md`**, `PENTRU-KRONOS-PLIN.md` §0, `RULARE-TUF.md` §J, numerele în `semne_plin_v3_20261201.json`.

@@ -1,0 +1,17 @@
+{
+ "ce": "semnele mecanice ale stricaciunilor desfacerii pline (SEMNE.md), plin v2 fata de v3; SIMULARE pe procesor, doar numere",
+ "sursa": "rowiki-20261201-pages-articles.xml.bz2, 796568860 o., sha256 94929cf0156ff4557458b07cdac36185df4e56d353734d462ff8dd224b5291a2, CC BY-SA 4.0 + GFDL",
+ "w2": "wikimedia/wikipedia 20231101.ro (b04c8d1ceb), train-00000/00001-of-00002.parquet (3caae45c..., c8ee8de1...)",
+ "arhiva_intreaga_551002_articole": {
+  "azi (desface, forma W2)": {"texte_cu_dublari": 53503, "dublari": 96316, "in_in": 405, "rand_incepe_gol": 70, "celula_goala": 0, "goluri": 532},
+  "plin v2": {"sha256": "3060e4473f9a201aeb88fa9e2fad735e19cd5a0246c597002a06d67b7aa83aa0", "texte_cu_dublari": 27874, "dublari": 75462, "in_in": 1765, "rand_incepe_gol": 35224, "celula_goala": 189477, "goluri": 945076},
+  "plin v3": {"sha256": "cdde49a2a9c88d29be2fdf95ee83225f0bbd624e28b680200adcdd60d581fda9", "texte_cu_dublari": 26642, "dublari": 72810, "in_in": 174, "rand_incepe_gol": 25408, "celula_goala": 179716, "goluri": 944276},
+  "dublari_noi_fata_de_azi": {"v2": {"articole": 3171, "dublari": 7819}, "v3": {"articole": 1887, "dublari": 5173}},
+  "articole_schimbate_v2_v3": 4649
+ },
+ "bucata_w2_reparata_B (w2_plin --octeti-invatati 522949142 --octeti-doriti 522949285, --buget texte)": {
+  "plin v2": {"antrenare_sha256": "ec2b3f17ffa288f89c97e0009a0208ecc2475a59f4f4bada53e5b72ca9ff84be", "texte": 194513, "octeti": 607823862, "texte_cu_semne": 10720, "dublari": 15262, "in_in": 961, "rand_incepe_gol": 10756, "celula_goala": 29032, "goluri": 260675},
+  "plin v3": {"antrenare_sha256": "bf76a8a2cf39cfcb04b32b356888c388cf4ba8e255a13fb3392ed6b220c5213b", "texte": 194514, "octeti": 607715576, "texte_cu_semne": 9843, "dublari": 14156, "in_in": 22, "rand_incepe_gol": 7361, "celula_goala": 25464, "goluri": 260512},
+  "invatat_sha256": "d37b44eee83d7c5ec7bd17cfa845967a7a6f87b30e12e486aa67641b6b09ce35"
+ }
+}

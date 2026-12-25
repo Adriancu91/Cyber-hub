@@ -18,13 +18,13 @@ use alloc::vec::Vec;
 use crate::wikitext;
 
 /// Ce scriu programele la `desfacere` când folosesc desfacerea plină.
-pub const DESFACERE_PLIN: &str = "pachet_kronos::plin v2 (TABELE-SABLOANE.md, peste wikitext v1; formule: gol)";
+pub const DESFACERE_PLIN: &str = "pachet_kronos::plin v3 (TABELE-SABLOANE.md, peste wikitext v1; formule: gol)";
 
 /// Ce scriu programele la `desfacere` pentru felul de formule ales (`--formule gol|latex`, nota centrului 25 dec 03:41).
 pub fn desfacere_plin(f: Formule) -> &'static str {
     match f {
         Formule::Gol => DESFACERE_PLIN,
-        Formule::Latex => "pachet_kronos::plin v2 (TABELE-SABLOANE.md, peste wikitext v1; formule: latex)",
+        Formule::Latex => "pachet_kronos::plin v3 (TABELE-SABLOANE.md, peste wikitext v1; formule: latex)",
     }
 }
 
@@ -495,8 +495,16 @@ fn r_lang(p: &Parametri) -> Option<String> {
     param(p, 2).or_else(|| numit(p, "text"))
 }
 fn r_langx(p: &Parametri) -> Option<String> {
+    // v3: ca `{{hu|…}}` (același modul): „<limba> <text>”, fără „în” — „în” îl scriu autorii înaintea șablonului
+    // („în {{langx|hu|Szörényvár}}”); v2 punea „în” și ieșea „în în maghiară” (Laboratorul, M-57). Al treilea
+    // parametru (sau `translit=`): „, transliterat: …”.
     let l = limba(&param(p, 1)?)?;
-    Some(alloc::format!("în {} {}", l, param(p, 2).or_else(|| numit(p, "text"))?))
+    let mut o = alloc::format!("{} {}", l, param(p, 2).or_else(|| numit(p, "text"))?);
+    if let Some(t) = param(p, 3).or_else(|| numit(p, "translit")) {
+        o.push_str(", transliterat: ");
+        o.push_str(&t);
+    }
+    Some(o)
 }
 fn r_isbn(p: &Parametri) -> Option<String> {
     Some(alloc::format!("ISBN {}", param(p, 1)?))
@@ -526,7 +534,8 @@ fn r_codlmi(p: &Parametri) -> Option<String> {
     Some(alloc::format!("{} {}", param(p, 2).unwrap_or_else(|| String::from("cod LMI")), param(p, 1)?))
 }
 fn r_flag(p: &Parametri) -> Option<String> {
-    param(p, 1)
+    // `{{Drapel|X|name=Y}}` afișează Y (v3; v2 scria X și ieșea „Palestina Palestina” lângă `{{sort|Palestina|}}`)
+    numit(p, "name").or_else(|| param(p, 1))
 }
 fn r_coord(p: &Parametri) -> Option<String> {
     // {{coord|45|N|25|E}}, {{coord|45|30|N|25|10|E}}, {{coord|45|30|10|N|…}}; zecimal {{coord|45.5|25.1}}
@@ -672,8 +681,13 @@ pub fn regula(n: &str) -> Option<Regula> {
     Some(Regula::Text(r))
 }
 fn r_sort(p: &Parametri) -> Option<String> {
-    // `{{sort|cheie|text}}`: se vede textul; fără text, cheia
-    param(p, 2).or_else(|| param(p, 1))
+    // `{{sort|cheie|text}}`: se vede textul; fără al doilea parametru, cheia. Un al doilea parametru scris, dar gol
+    // (`{{sort|Palestina|}}`), afișează nimic (pagina șablonului: `{{{2|[[{{{1}}}]]}}}`) — v2 scria cheia și dubla
+    // textul de după („Palestina Palestina”, „GLOBAL GLOBAL”; Laboratorul, M-57).
+    match p.n(2) {
+        Some(t) => Some(String::from(t.trim())),
+        None => param(p, 1),
+    }
 }
 fn r_spatiu(_: &Parametri) -> Option<String> {
     Some(String::from(" "))
@@ -879,8 +893,8 @@ fn tabel(t: &str, st: &mut Stare, adanc: usize) -> Option<String> {
     };
     // rândurile tabelului, cu celulele brute (atribute, conținut)
     let mut titlu: Option<String> = None;
-    let mut randuri: Vec<Vec<String>> = Vec::new(); // celule brute
-    let mut curent: Vec<String> = Vec::new();
+    let mut randuri: Vec<Vec<(String, bool)>> = Vec::new(); // celule brute, (conținut, e celulă de cap `!`)
+    let mut curent: Vec<(String, bool)> = Vec::new();
     // un tabel înăuntru (pe nivelul de sus al corpului) → nu desfacem
     for bu in bucati(corp) {
         if bu.fel == Fel::Tabel {
@@ -924,17 +938,17 @@ fn tabel(t: &str, st: &mut Stare, adanc: usize) -> Option<String> {
             ultima = None;
         } else if let Some(x) = rt.strip_prefix('!') {
             for c in imparte(x, "!!").into_iter().flat_map(|y| imparte(y, "||")) {
-                curent.push(String::from(c));
+                curent.push((String::from(c), true));
             }
             ultima = Some(curent.len() - 1);
         } else if let Some(x) = rt.strip_prefix('|') {
             for c in imparte(x, "||") {
-                curent.push(String::from(c));
+                curent.push((String::from(c), false));
             }
             ultima = Some(curent.len() - 1);
         } else if let Some(u) = ultima {
-            curent[u].push('\n');
-            curent[u].push_str(&r);
+            curent[u].0.push('\n');
+            curent[u].0.push_str(&r);
         } else if let Some(tl) = titlu.as_mut() {
             tl.push('\n');
             tl.push_str(&r);
@@ -943,8 +957,10 @@ fn tabel(t: &str, st: &mut Stare, adanc: usize) -> Option<String> {
     if !curent.is_empty() {
         randuri.push(curent);
     }
-    // grila: rowspan umplut în jos, colspan sărit
-    let mut purtate: Vec<(usize, usize, String)> = Vec::new(); // (coloana, rânduri rămase, text)
+    // grila: rowspan umplut în jos, colspan sărit. Celula: (coloana, câte coloane, text, e de cap, e purtată de un
+    // rowspan de mai sus)
+    type Cel = (usize, usize, String, bool, bool);
+    let mut purtate: Vec<(usize, usize, String, bool)> = Vec::new(); // (coloana, rânduri rămase, text, de cap)
     let mut iesire: Vec<String> = Vec::new();
     if let Some(tl) = titlu {
         let t = text_celula(&tl, st, adanc);
@@ -952,18 +968,18 @@ fn tabel(t: &str, st: &mut Stare, adanc: usize) -> Option<String> {
             iesire.push(t);
         }
     }
-    let mut grila: Vec<Vec<(usize, usize, String)>> = Vec::new(); // (coloana, câte coloane, text)
+    let mut grila: Vec<Vec<Cel>> = Vec::new();
     for rand in randuri {
-        let mut celule: Vec<(usize, usize, String)> = Vec::new();
+        let mut celule: Vec<Cel> = Vec::new();
         let mut col = 0;
-        let pune_purtate = |col: &mut usize, celule: &mut Vec<(usize, usize, String)>, purtate: &mut Vec<(usize, usize, String)>| {
+        let pune_purtate = |col: &mut usize, celule: &mut Vec<Cel>, purtate: &mut Vec<(usize, usize, String, bool)>| {
             while let Some(p) = purtate.iter_mut().find(|p| p.0 == *col && p.1 > 0) {
-                celule.push((*col, 1, p.2.clone()));
+                celule.push((*col, 1, p.2.clone(), p.3, true));
                 p.1 -= 1;
                 *col += 1;
             }
         };
-        for c in rand {
+        for (c, cap) in rand {
             pune_purtate(&mut col, &mut celule, &mut purtate);
             let (attr, cont) = celula(&c);
             let mut text = text_celula(cont, st, adanc);
@@ -974,9 +990,9 @@ fn tabel(t: &str, st: &mut Stare, adanc: usize) -> Option<String> {
             let rs = atribut_numar(attr, "rowspan");
             let cs = atribut_numar(attr, "colspan");
             if rs > 1 {
-                purtate.push((col, rs - 1, text.clone()));
+                purtate.push((col, rs - 1, text.clone(), cap));
             }
-            celule.push((col, cs, text));
+            celule.push((col, cs, text, cap, false));
             col += cs;
         }
         // purtatele de după ultima celulă
@@ -989,15 +1005,21 @@ fn tabel(t: &str, st: &mut Stare, adanc: usize) -> Option<String> {
         purtate.retain(|p| p.1 > 0);
         grila.push(celule);
     }
-    // coloanele goale în toate rândurile de sub primul (stemă, steag, imagine) ies cu totul, și din capul de tabel
+    // coloanele goale (stemă, steag, imagine) ies cu totul, și din capul de tabel. v3 (Laboratorul, M-57: „coloană
+    // goală / steag pierdut”, „infocasetă ca tabel cu coloana din mijloc goală”): o coloană e plină doar dacă are text
+    // într-o celulă de date a ei — nu în rândurile de cap (toate celulele `!`), nu într-o celulă întinsă peste mai
+    // multe coloane (titlurile `colspan` de deasupra tabelelor de ieșiri), nu într-o copie purtată de un `rowspan` din cap.
+    // v2 sărea doar primul rând, așa că un al doilea rând de titlu (sau de cap) ținea toate coloanele „pline”.
     let coloane = grila.iter().flatten().map(|c| c.0 + c.1).max().unwrap_or(0);
-    let mut plina = alloc::vec![grila.len() < 2; coloane];
-    for r in grila.iter().skip(1) {
+    let de_date = |r: &Vec<Cel>| {
+        let proprii: Vec<&Cel> = r.iter().filter(|c| !c.4).collect();
+        !proprii.is_empty() && !proprii.iter().all(|c| c.3) && !(proprii.len() == 1 && proprii[0].1 > 1)
+    };
+    let mut plina = alloc::vec![!grila.iter().any(de_date); coloane];
+    for r in grila.iter().filter(|r| de_date(r)) {
         for c in r {
-            if !c.2.is_empty() {
-                for k in c.0..c.0 + c.1 {
-                    plina[k] = true;
-                }
+            if !c.2.is_empty() && c.1 == 1 && !(c.4 && c.3) {
+                plina[c.0] = true;
             }
         }
     }

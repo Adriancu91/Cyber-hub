@@ -56,7 +56,7 @@ fn sabloane_de_valori() {
         ("Orașul (în {{hu|Kolozsvár}}) e mare.", "Orașul (în maghiară Kolozsvár) e mare."),
         ("Numele ({{lang-en|Big Town}}) vine din engleză.", "Numele (engleză Big Town) vine din engleză."),
         ("Cuvântul {{lang|la|ab urbe}} e latinesc.", "Cuvântul ab urbe e latinesc."),
-        ("Numit {{langx|de|Hermannstadt}} pe vremuri.", "Numit în germană Hermannstadt pe vremuri."),
+        ("Numit în {{langx|de|Hermannstadt}} pe vremuri.", "Numit în germană Hermannstadt pe vremuri."),
         ("Partidul {{Ill-wd|Q123|3=RPR}} a câștigat.", "Partidul RPR a câștigat."),
         // (așteptarea mea dintâi, `{{ill|en|The Book|Cartea}}` → „Cartea”, era greșită: al 4-lea parametru e textul afișat)
         ("Romanul {{ill|en|Cartea|The Book}} a apărut.", "Romanul Cartea a apărut."),
@@ -143,4 +143,66 @@ fn sabloane_din_celule() {
     assert_eq!((d.goluri, d.goluri_tabel), (0, 0));
     let d = desface_plin("{|\n| {{Necunoscut|x}} || b\n|}\nText cu {{Altul}} aici.");
     assert_eq!((d.goluri, d.goluri_tabel), (2, 1));
+}
+
+// ---- v3 (nota centrului 25 dec 10:06, Laboratorul M-57): stricăciunile aduse de v2. Articole inventate de noi. ----
+
+#[test]
+fn v3_fara_in_in_la_langx() {
+    // „în” e al autorului; șablonul scrie doar limba (ca `{{hu|…}}`, același modul)
+    let d = desface_plin("Orașul (în {{langx|hu|Szörényvár}}, în {{langx|de|Turm Severin}}) e vechi.");
+    assert_eq!(d.text, "Orașul (în maghiară Szörényvár, în germană Turm Severin) e vechi.");
+    let d = desface_plin("Numele, în {{langx|ru|Москва|Moskva}}, e vechi.");
+    assert_eq!(d.text, "Numele, în rusă Москва, transliterat: Moskva, e vechi.");
+}
+
+#[test]
+fn v3_sort_cu_text_gol_si_drapel_cu_nume() {
+    // `{{sort|cheie|}}` nu afișează nimic; `{{Flag|X|name=Y}}` afișează Y — fără „Palestina Palestina”
+    let w = "{|\n! Țara !! Imn\n|-\n! {{sort|Palestina|}} {{Flag|Palestina|name=Statul Palestina}}\n| Fida'i\n|-\n| {{sort|Zambia}} || Lumbanyeni\n|}";
+    assert_eq!(desface_plin(w).text, "Țara | Imn\nStatul Palestina | Fida'i\nZambia | Lumbanyeni");
+    let w = "{|\n! Regiune !! 2016\n|-\n| {{sort|GLOBAL|}}[[Organizația Națiunilor Unite|GLOBAL]] || 12\n|}";
+    assert_eq!(desface_plin(w).text, "Regiune | 2016\nGLOBAL | 12");
+}
+
+#[test]
+fn v3_coloana_de_steag_goala_iese_si_sub_doua_randuri_de_cap() {
+    // capul pe două rânduri (rowspan în cap): coloanele steag / stemă, goale în toate rândurile de date, ies
+    let w = "{| class=\"wikitable\"\n! rowspan=\"2\" | Drapel !! rowspan=\"2\" | Stemă !! rowspan=\"2\" | Țara !! colspan=\"2\" | Date\n|-\n! Suprafață !! Populație\n|-\n| {{flagicon|ALB}} || [[Fișier:Stema.svg|20px]] || [[Albania]] || 28.748 || 2.876.591\n|-\n| {{flagicon|AND}} || [[Fișier:Stema2.svg|20px]] || [[Andorra]] || 468 || 77.281\n|}";
+    assert_eq!(desface_plin(w).text, "Țara | Date\nȚara | Suprafață | Populație\nAlbania | 28.748 | 2.876.591\nAndorra | 468 | 77.281");
+}
+
+#[test]
+fn v3_tabel_de_iesiri_cu_titluri_colspan() {
+    // tabelele de ieșiri: două rânduri de titlu `colspan` deasupra; coloana de semne (imagini) și cea de coduri
+    // (imagini) goale în toate rândurile de date → ies; rândurile nu mai încep cu o celulă goală
+    let w = "{| border=\"1\"\n|-\n|colspan=\"4\"|'''Ieșiri (Nord)'''\n|-\n|colspan=\"4\"|'''București – Pitești'''\n|-\n|[[File:Semn.png|15px|Exit]]\n|km 11\n|[[Centura București]]\n|deschis 1972\n|-\n|[[File:Semn2.png|15px|Bridge]]\n|km 35\n|[[Râul Argeș]]\n|\n|}";
+    assert_eq!(desface_plin(w).text, "Ieșiri (Nord)\nBucurești – Pitești\nkm 11 | Centura București | deschis 1972\nkm 35 | Râul Argeș");
+}
+
+#[test]
+fn v3_infocaseta_ca_tabel_fara_coloana_din_mijloc_goala() {
+    // titlu întins pe 3 coloane, apoi „eticheta | steag | valoare”: coloana steagului iese
+    let w = "{| style=\"float:right\"\n|-\n| colspan=\"3\" | '''Satul X'''\n|-\n| Țară || {{flagicon|ROU}} || [[România]]\n|-\n| Județ || [[Fișier:Stema.svg|15px]] || [[Județul Cluj|Cluj]]\n|}";
+    assert_eq!(desface_plin(w).text, "Satul X\nȚară | România\nJudeț | Cluj");
+}
+
+#[test]
+fn v3_coloana_plina_doar_in_primul_rand_de_date_ramane() {
+    // v2 sărea mereu primul rând; un tabel fără cap pierdea valoarea singură din primul rând
+    let w = "{|\n| A || 1\n|-\n| B ||\n|-\n| C ||\n|}";
+    assert_eq!(desface_plin(w).text, "A | 1\nB\nC");
+    // coloana de cap pe rânduri (`!` la început de rând de date) rămâne
+    let w = "{|\n! Scor\n| 16 / 100\n|-\n! Loc\n| 169\n|}";
+    assert_eq!(desface_plin(w).text, "Scor | 16 / 100\nLoc | 169");
+}
+
+#[test]
+fn v3_semne_mecanice() {
+    use pachet_kronos::semne::semne;
+    let s = semne("Orașul (în în maghiară X) și și-a.\n | km 10 | A\nB |  | C\nPalestina Palestina | 1996 [ … ] […]\n12 12 a a");
+    assert_eq!((s.dublari, s.in_in, s.rand_incepe_gol, s.celula_goala, s.goluri), (3, 1, 1, 1, 1));
+    // „și și-a” e o dublare de cuvânt (așa e numărată și greșeala din sursă); cifrele și literele singure nu
+    let s = semne("Palestina Palestina\nși și-a");
+    assert_eq!(s.dublari, 2);
 }

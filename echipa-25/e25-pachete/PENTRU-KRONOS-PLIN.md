@@ -6,13 +6,23 @@ rămâne de hotărât (§5). Ce e `--plin`: `TABELE-SABLOANE.md`; ce rămâne ma
 Totul e SIMULARE pe procesor. MĂSURAT = rulat aici, pe arhiva `rowiki-20261201-pages-articles.xml.bz2` (SHA-256 `94929cf0…`)
 și pe cele două parquet publice W2 (`3caae45c…`, `c8ee8de1…`).
 
+## 0. De la ce versiune (nota centrului 25 dec 10:06) — **doar `pachet_kronos::plin v3`**
+Pachetul se face cu `desface --plin` / `wiki_nou --plin` / `w2_plin` de la **v3** (crate-ul din hub de la 25 dec 11:39; câmpul
+`desfacere` din manifeste trebuie să scrie `pachet_kronos::plin v3`). **v2 nu pleacă**: aducea dublări noi („în în maghiară”,
+„Palestina Palestina”) și coloane goale în tabele (`SEMNE.md` §1). Cât a rămas, MĂSURAT pe bucata (a) reparată (B, mai jos), v2 → v3:
+„în în” 961 → **22**, rânduri de tabel care încep cu o celulă goală 10.756 → **7.361**, celule goale în mijloc 29.032 → 25.464
+(cele mai multe goale și în sursă), dublări „X X” 15.262 → 14.156 (cu nume adevărate și greșeli din sursă). Ce n-a reparat
+v3 (tabele deschise de șabloane, codurile din imagini, țara din steag): `SEMNE.md` §3. Cifrele mai jos sunt ale lui v2;
+pentru v3, bucata B: **194.514 texte, 607.715.576 octeți** (−0,02 %), `antrenare.txt` SHA-256 `bf76a8a2…`, aceeași parte
+văzută (`d37b44ee…`); simbolurile nu le-am numărat din nou (diferența de octeți e sub 0,02 %).
+
 ## 1. Un pachet are două bucăți de Wikipedia
 - **(a) `wikipedia_ro` din W2** — ce ai învățat deja: 200.326 de texte, N = 522.949.142 octeți, **157.033.886 de simboluri**
   (MĂSURAT, tokenizerul W2), SHA-256 `d37b44ee…` (`RAMASE.md` §8). E text turtit de altă unealtă: Laboratorul a găsit fraze
   ciuntite în **48,5 %** din el (proba de 40 de felii, 08:23). **Nu se poate repara din copia W2** (șablonul nu mai e acolo):
   se ia din nou din wikitext. Unealta nouă: `w2_plin` (§2).
 - **(b) `wiki_nou`** — articolele care nu sunt în W2: deja cu `--plin` (`wiki_nou --plin …`, ca în `WIKI-NOU.md`; manifestul
-  scrie `pachet_kronos::plin v2`): +14,97 % simboluri față de desfacerea veche, 103.363 de texte de antrenare.
+  trebuie să scrie `pachet_kronos::plin v3`; cifrele de aici sunt ale lui v2): +14,97 % simboluri față de desfacerea veche, 103.363 de texte de antrenare.
 
 ## 2. Bucata (a) reparată: `w2_plin` (nou azi, 5 teste)
 ```sh

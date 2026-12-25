@@ -1,1 +1,1 @@
-ocupat · început 2026-12-25 11:04 · sarcina: nota 10:06 — stricăciunile noi ale desfacerii pline (steag gol, dublare, cap tabel rute, infocasetă) + PENTRU-KRONOS-PLIN.md · estimat gata: 12:30
+liber · terminat 2026-12-25 11:39 · următorul pas: aștept centrul (nota 10:06 predată: plin v3, SEMNE.md, PENTRU-KRONOS-PLIN.md §0)
