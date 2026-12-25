@@ -10,7 +10,7 @@ def ia(f):
 
 ceas = ia(os.path.join(AICI, "rezultate", "ceas.json"))
 if ceas:
-    print("Ceasul (s pe pas):", ceas["s_pe_pas"], "\nPașii la același ceas:", ceas["pasi"],
+    print("Ceasul (mediana s pe pas, runde alternate):", ceas["s_pe_pas_mediana"], "\nPaza ceasului:", ceas["paza_adamw9_nu_e_mai_rapid"], "→ bugetul din", ceas["bugetul_din"], "\nPașii:", ceas["pasi"],
           "\nRaportul calculului față de 8 straturi:", ceas["raport_calcul_fata_de_8"])
 A, B = {}, {}
 for s in (1, 2, 3):

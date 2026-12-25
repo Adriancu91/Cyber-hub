@@ -1,0 +1,14 @@
+Ceasul (mediana s pe pas, runde alternate): {'adamw8': 0.744, 'mini9': 0.71, 'adamw9': 0.73, 'mini14': 1.014} 
+Paza ceasului: False → bugetul din raportul calculului (paza n-a trecut) 
+Pașii: {'adamw8': 4000, 'mini9': 3713, 'adamw9': 3713, 'mini14': 2732} 
+Raportul calculului față de 8 straturi: {'8': 1.0, '9': 1.0774, '14': 1.4643}
+(a) AdamW 8 s1: 4000 pași, 4.65173 nats/simbol, 1.72464 biți/octet, greutăți + stare 120.7 MiB
+(b) Adam-mini 9 s1: 3713 pași, 4.72798 nats/simbol, 1.75291 biți/octet, greutăți + stare 86.7 MiB
+(a) AdamW 8 s2: 4000 pași, 4.65669 nats/simbol, 1.72647 biți/octet, greutăți + stare 120.7 MiB
+(b) Adam-mini 9 s2: 3713 pași, 4.74122 nats/simbol, 1.75781 biți/octet, greutăți + stare 86.7 MiB
+(a) AdamW 8 s3: 4000 pași, 4.65408 nats/simbol, 1.72551 biți/octet, greutăți + stare 120.7 MiB
+(b) Adam-mini 9 s3: 3713 pași, 4.72881 nats/simbol, 1.75321 biți/octet, greutăți + stare 86.7 MiB
+
+(a) media 4.65417, abaterea 0.00248; (b) media 4.73267
+(b) − (a) = +0.07850; marja = 0.00500 → (b) MAI RĂU
+pe perechi: s1 +0.0762 / s2 +0.0845 / s3 +0.0747
