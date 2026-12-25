@@ -1,1 +1,1 @@
-ocupat · început 2026-12-25 02:38 · sarcina: CI roșu pe main (P6-610, gata) + C-210 nota 21:08 / 01:44 — R14-1, punctul 88.000 fără amprentă primit doar cu --nefinit-unde, candidat + CERERE DE PROBĂ · estimat gata: 05:00
+liber · terminat 2026-12-25 04:00 · următorul pas: verificat CI pe 3955688 (gh run list); C-210 nota 22:39 (1) rândurile M / Z / O cu rată fixă, apoi R-3 partea sigură (d52979c)
