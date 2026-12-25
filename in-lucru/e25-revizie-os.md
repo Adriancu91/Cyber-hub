@@ -1,1 +1,1 @@
-ocupat · început 2026-12-25 20:12 · sarcina: nota centrului 18:30 (proba pazei, cererea 0bdc50d) + trecerea 30 · estimat gata: 21:30
+liber · terminat 2026-12-25 20:25 · următorul pas: runda a cincea, trecerea 31 (raportul probei pazei; OS main după b9451173; legări noi)

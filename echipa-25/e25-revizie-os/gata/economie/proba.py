@@ -260,19 +260,43 @@ def package_need(row):
     return None
 
 
-def resumed_row(hub, until):
+def resumed_row(hub, until, probe=None):
     """(stamp, tail from `--lot-513`) of the row of the newest report that resumed from the checkpoint (`REIAU de la
     punctul`). The report has the row spelled out (`--baza` expanded); its tail carries what the checkpoint's signature
-    holds (steps, rate, package, phases)."""
+    holds (steps, rate, package, phases). R30-1 (e25-revizie-os, trecerea 30): `probe` = True / False takes only a report
+    that resumed from `punct-proba.ck` / `punct.ck` (gpu_i14.rs ckpt_513_place: a row of at most
+    TRAIN_513_STEPS_NO_CKPT_MAX steps keeps its checkpoints in `punct-proba.ck`), so a probe resumed on the same evening
+    does not stand for the night's checkpoint."""
     for stamp, path in reversed(report_names(hub, until)):
         with open(path, encoding="utf-8", errors="replace") as f:
             t = f.read()
         if "REIAU de la punctul" not in t:
             continue
+        if probe is not None:
+            fm = re.search(r"REIAU de la punctul din (\S+)", t)
+            if fm is None or fm.group(1).endswith("punct-proba.ck") != probe:
+                continue
         m = re.search(r"^in lucru: test-placa .*?(--lot-513 .*?) \(testul pe placa", t, re.M)
         if m:
             return stamp, m.group(1)
     return None
+
+
+def sig_words(row):
+    """R30-1: the row without the words that are not in the checkpoint's signature (gpu_i14.rs ckpt_513_signature):
+    `--nefinit-unde`, `--scara-513 S` (R12-2) and `--garda-scara` (P6-616: the guard's S goes into the checkpoint as its
+    own key `scara`, GG-4, not into the signature)."""
+    ws = row.split()
+    out = []
+    i = 0
+    while i < len(ws):
+        if ws[i] == "--scara-513":
+            i += 2
+            continue
+        if ws[i] not in ("--nefinit-unde", "--garda-scara"):
+            out.append(ws[i])
+        i += 1
+    return " ".join(out)
 
 
 def tail(row):
@@ -376,6 +400,7 @@ def main(argv):
     short = const(tree, "kernel/src/shell/ciclu.rs", "TRAIN_513_STEPS_SHORT", 4000)
     ore_max = const(tree, "kernel/src/shell/urgenta.rs", "ORE_MAX_MAX", 168)
     max_res = const(tree, "kernel/src/shell/reluare.rs", "MAX_RESUMES", 5)
+    no_ckpt_max = const(tree, "kernel/src/shell/ciclu.rs", "TRAIN_513_STEPS_NO_CKPT_MAX", 26000)
 
     # 3. the list
     settings = ["ceas %s" % ceas]
@@ -433,9 +458,15 @@ def main(argv):
                 continue
             # The board, 25 Dec 14:39 (c579448): ~0.27 s a step at 12 x 768, lot 6 x 4; ~54 s a checkpoint of 1,121 MiB;
             # ~5 min before the first step. An estimate only: the point is whether the limit falls inside the row.
-            per_step = 0.27 + 54.0 / every
+            # R30-2: a `--nefinit-unde` row writes no checkpoint (gpu_i14.rs ckpt_at: `!nf_where`), so no checkpoint time,
+            # and the cut leaves nothing to resume: a second list starts again from the checkpoint the row resumed from.
+            nf = "--nefinit-unde" in ws
+            per_step = 0.27 + (0.0 if nf else 54.0 / every)
             secs = steps * per_step + 300
-            if secs > int(ore) * 3600:
+            if secs > int(ore) * 3600 and nf:
+                notes.append("`ore-max %s` va TAIA randul `%s...` dupa ~%d pasi (numarati de la pasul de pornire; la un rand reluat, de la punct; pe placa, 25 dec, proba (b): 88.000 -> 97.927 intr-o ora) (oprirea de urgenta nivelul 1, lista INCHISA si redenumita); cu `--nefinit-unde` NU se scrie niciun punct de control: pe disc ramane punctul de la care s-a reluat, iar o a doua lista ar porni iar de la el, nu de unde s-a oprit; ultimul `antrenare punct-513` din lista nu ruleaza (R29-1, R30-2)"
+                             % (ore, r[:40], max(0, int((int(ore) * 3600 - 300) / per_step))))
+            elif secs > int(ore) * 3600:
                 notes.append("`ore-max %s` va TAIA randul `%s...` pe la pasul ~%d din %d (oprirea de urgenta nivelul 1: punctul de control scris, lista INCHISA si redenumita, repornire); `reia N` nu-l reia: restul ruleaza doar dintr-o a doua lista cu ACELASI rand, litera cu litera (raportul spune `REIAU de la punctul ... dupa pasul K`, nu `== RELUARE`) (R29-1)"
                              % (ore, r[:40], max(0, int((int(ore) * 3600 - 300) / per_step)), steps))
     if reia is not None and any("--nefinit-unde" in r.split() for r in commands):
@@ -475,12 +506,15 @@ def main(argv):
         ws = r.split()
         if "--nefinit-unde" not in ws or "--punct-513" not in ws:
             continue
-        cut = resumed_row(hub, until)
-        # R12-2 (P6-608): `--scara-513 S` (the last two words, after `--nefinit-unde`) is not in the checkpoint's signature
-        # either (`ckpt_513_signature` has no S), so it is taken off like `--nefinit-unde` before comparing.
-        if len(ws) >= 2 and ws[-2] == "--scara-513":
-            ws = ws[:-2]
-        mine = tail(" ".join(w for w in ws if w != "--nefinit-unde"))
+        try:
+            probe = int(ws[ws.index("--pasi-513") + 1]) <= no_ckpt_max
+        except (ValueError, IndexError):
+            probe = None
+        cut = resumed_row(hub, until, probe)
+        # R12-2 / R30-1: the words that are not in the checkpoint's signature are taken off both rows before comparing.
+        mine = tail(sig_words(r))
+        if cut is not None:
+            cut = (cut[0], tail(sig_words(cut[1])))
         if cut is None:
             refused.append("(%s): niciun raport din hub nu arata randul reluat din punct (`REIAU de la punctul`): nu pot spune daca semnatura e a punctului" % lab)
         elif cut[1] != mine:

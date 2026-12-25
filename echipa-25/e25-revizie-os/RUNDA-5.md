@@ -713,3 +713,16 @@ Predicțiile: Q1 NU (punctul terminat e rescris de la pasul 1), Q2 DA (niciun cu
 1. **R29-1** (reluarea se probează doar cu a doua listă) · 2. **R6-1** · 3. **R5-3** · apoi R5-2, SC-2, R6-2, R6-3, R17-1, R18-1, R19-1.
 
 PREDARE → centru: propunerea de probă a reluării, mai sus (`gata/economie/PROBA-TAIERE-ore-max.txt`).
+
+## Trecerea 30 — 2026-12-25 ~20:30 (OS `main` = `b9451173`; nota centrului 18:30, cererea `0bdc50d`)
+Predicția: `PREDICTIE-30.md` (G1–G5), scrisă înaintea citirii.
+**Răspunsul la nota 18:30:** `GARDA-0bdc50d.md`. Pe scurt, toate **sigur**: (1) rândul cu `--garda-scara --nefinit-unde` nu scrie, nu mută și nu șterge nimic în `punct-513/` (pornire, refacere, `ore-max`, capăt); (2) pasul refăcut pornește din aceleași w, m, v (tăietura chiar înaintea lui `opt_step`, singurul care le scrie; `acc` și `res[0]` sunt suprascrise la fiecare pas); (3) cuvântul 1/(S·n) e rescris, citit înapoi și verificat cu lista la fiecare schimbare a lui S, în jos și în sus; (4) lista `gata/economie/PROBA-0bdc50d.txt`, `ore-max 1` e de ajuns (G1–G4 cer ~2.400 de pași) și dă în plus urcarea înapoi a lui S pe la 92.290.
+**Proba reluării (lista 1 de la 18:33, lista 2 de la 19:43, `cand-834f`):** tăiată la pasul 10.628 (în intervalul ~10.200–11.400 din trecerea 29), reluată de lista a doua (`REIAU … punct-proba.ck (dupa pasul 10628 din 13000 …)`), cum spunea R29-1.
+**R30-1 (unealta `proba`, sigur, reparat):** după proba reluării, unealta compara rândul nopții cu raportul reluat din `punct-proba.ck` și refuza lista pazei; acum alege raportul reluat din același fișier de punct și scoate `--nefinit-unde`, `--scara-513 S`, `--garda-scara` de pe ambele rânduri. **R30-2 (sigur, reparat):** nota `ore-max` pentru un rând `--nefinit-unde` nu mai spune „punctul de control scris”. Testele: **29 / 29** pe `0bdc50d1`; 27 și 29 pică pe unealta veche.
+**Restul lui `main`:** P6-617 (Navigator: `js/`, `pagina/`, `media/`) nu atinge nucleul de antrenare; P6-618 = Z7-4 al meu (`kronos verify` rând cu rând, `user/src/bin/kronos.rs`): citit, corect, nimic cu pierdere de date.
+Predicțiile: G1 DA, G2 DA (fără al doilea risc: `acc` e rescris de micro-lotul 0), G3 DA, G4 DA (~97.500–97.900), G5 DA.
+
+### Primele 10, acum
+1. **R6-1** · 2. **R5-3** · apoi R5-2, SC-2, R6-2, R6-3, R17-1, R18-1, R19-1, R30-1 (închis aici). R29-1 închis de proba reluării.
+
+PREDARE → centru: `GARDA-0bdc50d.md` (nota 18:30: „nu atinge — sigur”, w / m / v neatinse la refacere, cuvântul citit înapoi la fiecare schimbare) + lista `gata/economie/PROBA-0bdc50d.txt`.

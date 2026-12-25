@@ -20,6 +20,8 @@ PE_SCARA = sys.argv[3] if len(sys.argv) > 3 else None
 PE_RATA = sys.argv[4] if len(sys.argv) > 4 else None
 # R24-1: an OS commit that knows `--fara-zone-moarte` (3c7a01ab, P6-613); without it cases 21, 22 are skipped.
 PE_R3 = sys.argv[5] if len(sys.argv) > 5 else None
+# R30-1: an OS commit that knows `--garda-scara` (0bdc50d1, P6-616); without it case 29 is skipped.
+PE_GARDA = sys.argv[6] if len(sys.argv) > 6 else None
 RATA = "test-placa --baza --pas-q8-adunare-2 --viteza-513 --lot-513 6 --pasi-513 200 --rata-kronos --start-pachet --adunare-loturi-4"
 
 ROW = "test-placa --baza --pas-q8-adunare-2 --viteza-513 --lot-513 6 --pasi-513 20 --rata-kronos --start-pachet --adunare-loturi-4 --ferestre-pachet --zone-comune"
@@ -36,12 +38,13 @@ CERERE DE PROBĂ: 4444444 — **scara**, `ceas 30`, rândul: `%s --nefinit-unde 
 CERERE DE PROBĂ: 5555555 — **rata pe pas**, fiecare cu `ceas 30` înainte: (M) `%s --rata-pe-pas`; (Z) același cu ` --zone-comune` înainte de ` --rata-pe-pas`; (O) același cu ` --zone-comune --greutati-o-data` înainte de ` --rata-pe-pas` (toate trei: PRIMIT). **Așteptat:** `rata pe pas …`.
 CERERE DE PROBĂ: 6666666 — **R-3** Două rânduri, fiecare cu `ceas 30` înainte: (Z) `%s --zone-comune --rata-pe-pas`; (Z-R3) același cu ` --fara-zone-moarte` înainte de ` --rata-pe-pas` (amândouă PRIMIT; opțional O / O-R3 cu ` --greutati-o-data` după `--zone-comune`). **Așteptat:** `R-3 …`.
 CERERE DE PROBĂ: 7777777 — **eticheta necunoscuta**, `ceas 30`: (Z) `%s --zone-comune --rata-pe-pas`; (Z R3) același cu ` --fara-zone-moarte` înainte de ` --rata-pe-pas`.
+CERERE DE PROBĂ: 9999999 — **garda**, `ceas 30`, rândul: `%s --garda-scara --nefinit-unde`.
 CERERE DE PROBĂ: 1111111 — **fara rand**. Rând pentru `teste.txt`: niciunul.
 CERERE DE PROBĂ: 2222222 — **cinci** (a) `%s` (b) `%s` (c) `%s` (d) `%s` (e) `%s`
 GATA DE TEST: os-1 — nimic
 ## Urmează
 - `test-placa --nu-e-rand`
-""" % (ROW, ROW, ROW, LONG, LONG.replace("170000", "91000"), LONG, LONG, RATA, RATA, RATA, ROW, ROW, ROW, ROW, ROW)
+""" % (ROW, ROW, ROW, LONG, LONG.replace("170000", "91000"), LONG, LONG, RATA, RATA, RATA, LONG, ROW, ROW, ROW, ROW, ROW)
 STATE_2 = "# stare noua: cererea aaaaaaa a iesit din fisier\nCERERE DE PROBĂ: 3333333 — **alta** `test-placa --ram-vram --stare-ram` cu `ceas 10`.\n"
 
 REPORT_PHASE = """== test pe placa
@@ -54,6 +57,13 @@ REPORT_NOPHASE = """== test pe placa
 ferestrele din pachetul Kronos /disk/antrenare/pachet (--ferestre-pachet, P6-435 c): ferestre.bin SHA-256 abc... = SHA256SUMS, 20 pasi x adunare 4 x lot 6 x context 513, K 1 = ale retetei 0 (fara faza pe bucati)
 """
 REPORT_COPY = "== [1/2] antrenare copiaza-pachet S999\n"
+# R30-1: as the hub on 25 Dec 20:01: the newest resumed report is a PROBE resumed from punct-proba.ck (13.000 steps), and the
+# report before it resumed the night's punct.ck with `--nefinit-unde --scara-513 8192` spelled out in its row.
+REPORT_PROBE = """== test pe placa
+in lucru: test-placa --i9 c135 --tablou-viteza --lot-513 6 --pasi-513 13000 --punct-513 1000 --rata-kronos --start-pachet --adunare-loturi-4 --zone-comune --greutati-o-data --fara-zone-moarte (testul pe placa nr. 1 in aceasta pornire, cel mult 4; ...)
+antrenare: punctele de control (--punct-513 1000, P6-426): REIAU de la punctul din /disk/antrenare/punct-513/punct-proba.ck (dupa pasul 10628 din 13000, pierderea 9.703992)
+"""
+REPORT_B = REPORT_PHASE.replace("--faza-bucati (testul", "--faza-bucati --nefinit-unde --scara-513 8192 (testul")
 
 
 def sh(*a, cwd=None):
@@ -100,6 +110,9 @@ def main():
         h3 = os.path.join(tmp, "hub-copie")
         make_hub(h3, [("ciclu-auto-20261224-1624.txt", REPORT_PHASE), ("ciclu-auto-20261224-1800.txt", REPORT_COPY)])
 
+        h4 = os.path.join(tmp, "hub-proba-reluata")
+        make_hub(h4, [("ciclu-auto-20261225-1819.txt", REPORT_B), ("ciclu-auto-20261225-2001.txt", REPORT_PROBE)])
+
         def case(name, want_code, args, hub=h1, has=(), lacks=(), exact=None, pe=None):
             nonlocal fails
             code, out = run(hub, *args, pe=pe)
@@ -135,6 +148,16 @@ def main():
         # R29-1: `ore-max` shorter than the row = the level-1 stop closes the list; the rest needs a second list.
         case("26 `ore-max 1` pe un rand de 170.000 de pasi: nota ca lista se inchide si reia doar a doua lista (R29-1)", 0,
              ["fffffff", "--ore-max", "1", "--ceas", "30", "--permite", "--punct-513"], has=["va TAIA", "a doua lista", "(R29-1)"])
+        # R30-1: the night's row is compared with the report that resumed punct.ck, not with a probe resumed from punct-proba.ck,
+        # and the words outside the signature (`--nefinit-unde`, `--scara-513 S`) are taken off the report's row as well.
+        case("27 nefinit dupa o proba reluata din punct-proba.ck: se compara cu raportul lui punct.ck (R30-1)", 0, ["ddddddd", "--ore-max", "4"], hub=h4,
+             exact="ceas 30\nore-max 4\n" + P + LONG + " --nefinit-unde\n" + P, has=["randul reluat in raportul 20261225-1819"], lacks=["semnatura punctului difera"])
+        case("28 ... si un rand cu alti pasi tot e refuzat (R30-1 nu slabeste R10-1)", 1, ["eeeeeee", "--ore-max", "4"], hub=h4, has=["semnatura punctului difera", "20261225-1819"])
+        if PE_GARDA:
+            case("29 `--garda-scara --nefinit-unde` = randul reluat + doua cuvinte; `ore-max 1`: niciun punct scris (R30-1, R30-2)", 0, ["9999999", "--ore-max", "1"], hub=h4, pe=PE_GARDA,
+                 exact="ceas 30\nore-max 1\n" + P + LONG + " --garda-scara --nefinit-unde\n" + P, has=["R10-1", "NU se scrie niciun punct de control", "(R29-1, R30-2)"], lacks=["semnatura punctului difera", "punctul de control scris"])
+        else:
+            print("SARIT 29 (--garda-scara: da al saselea argument, un commit OS cu P6-616)")
         case("12 cerere fara rand -> eroare", 2, ["1111111", "--ceas", "10"], has=["niciun rand"])
         case("13 cinci teste pe placa -> refuz (cel mult 4)", 1, ["2222222", "--ceas", "20"], hub=h2, has=["cel mult 4"])
         case("14 eticheta lipsa -> eroare cu etichetele cererii", 2, ["aaaaaaa:x", "--ceas", "20"], has=["are: (r), (b)"])
