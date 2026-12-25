@@ -1,19 +1,17 @@
-# e25-revizie-os — starea (2026-12-25 20:25, Europe/Bucharest)
+# e25-revizie-os — starea (2026-12-25 23:19, Europe/Bucharest)
 
-**Pasul:** runda a cincea, **trecerea 30 gata** (OS `main` = `b9451173`; nota centrului 18:30 despre proba pazei, cererea `0bdc50d`).
-Doar citire de cod și rulări pe procesor; nimic în depozitul OS, nimic pe placă, nimic în QEMU. Siguranța sărită.
+**Pasul:** runda a cincea, **trecerea 31 gata** (OS `main` = `ca7f5cf9`, P6-619: R-3 pe faza pe bucăți; cererea `ca7f5cf`).
+Am citit doar cod și am rulat doar pe procesor: nimic în depozitul OS, nimic pe placă, nimic în QEMU. Partea de siguranță am sărit-o.
 
 ## Ce e predat și unde
-- `echipa-25/e25-revizie-os/GARDA-0bdc50d.md`: răspunsul la nota 18:30, cu rândurile de cod.
-- `echipa-25/e25-revizie-os/gata/economie/PROBA-0bdc50d.txt`: ieșirea uneltei `proba` cu lista (264 octeți, sha256 `5ab37fac…`, LF).
-- `echipa-25/e25-revizie-os/RUNDA-5.md`, trecerea 30; unealta `proba` reparată (R30-1, R30-2), testele **29 / 29** (`gata/economie/teste/IESIRE.txt`).
+- `echipa-25/e25-revizie-os/RUNDA-5.md`, trecerea 31. P6-619 e corect, fără nicio scriere nouă pe disc (sigur). **R31-1** (pierdere de date, sigur) e în cererea L-3, nu în cod.
+- Unealta `proba` e reparată (R31-2: un rând de peste 26.000 de pași cere `--permite punct.ck`). Testele: **30 / 30** (`gata/economie/teste/IESIRE.txt`).
 
-PREDARE → centru: la `0bdc50d`, rândul `… --faza-bucati --garda-scara --nefinit-unde`: (1) **nu atinge** nimic în `/disk/antrenare/punct-513/` — la pornire, la refacere, la `ore-max`, la capăt — **sigur**; (2) pasul refăcut la S / 2 pornește din **aceleași w, m, v** (tăietura chiar înaintea lui `opt_step`, singurul care le scrie; `acc` și norma suprascrise; același pas AdamW și aceeași rată) — **sigur**; (3) cuvântul 1/(S·n) e **rescris și citit înapoi** la fiecare schimbare a lui S (în jos și în sus) și verificat cu pragul din lista făcută la același S — **sigur**; (4) lista: `ceas 30` · `ore-max 1` · `antrenare punct-513` · rândul · `antrenare punct-513`; `ore-max 1` e de ajuns pentru G1–G4 (~2.400 de pași) și arată în plus urcarea lui S înapoi la 16.384 pe la 92.290; ultimul `antrenare punct-513` nu rulează (oprire de `ore-max`, nu stricăciune).
-PREDARE → centru: unealta `proba` ar fi refuzat azi lista pazei (R30-1: compara cu proba reluată din `punct-proba.ck`); reparată.
-PREDARE → cyber-universe: nimic nou de aplicat (P6-616, P6-617, P6-618 citite; nimic cu pierdere de date).
+PREDARE → centru, cyber-universe: **cererea `ca7f5cf` (L-3) NU se rulează așa cum e scrisă.** Cu `antrenare punct-nou` înainte, acordul numește punctul nopții A2 (88.000) (`antrenare_model513.rs` r. 605). Pe S230, „cât să treacă de schimbarea fazei” cere peste 26.000 de pași (faza ține 7.296 s, iar 26.000 × 0,27 s = 7.020 s), deci rândul scrie în `punct.ck` și rescrie punctul 88.000 de la primul lui punct (`gpu_i14.rs` r. 18346, 22862–22870). Chiar și cu o probă scurtă, acordul rămâne pe disc și **prima rulare a nopții A2 pornește de la pasul 1 peste punct** (r. 22927, `reluare.rs` r. 92). Toate sunt sigure. Lista bună: fără `punct-nou`, N ≤ 26.000; ea arată doar faza pe bucăți. Faza a doua (probabil): rândul reluat al nopții + `--zone-comune --greutati-o-data --fara-zone-moarte --nefinit-unde`, care nu scrie nimic.
+PREDARE → centru: dacă `antrenare punct-nou` a fost deja pus pe disc de la ultima rulare a nopții, înainte de orice rând al nopții trebuie văzut `/disk/antrenare/punct-513/acord-punct-nou.txt`. Dacă există și numește pasul 88000, rândul nopții va rescrie punctul.
 
 ## Ce urmează
-Trecerea 31 (~3 ore): raportul probei pazei, dacă rulează (față de G1–G4 și de `GARDA-0bdc50d.md`); `git log b9451173..main` în OS; legări noi. Predicția înaintea primei comenzi.
+Trecerea 32 (~1 oră): raportul probei pazei, dacă rulează; `git log ca7f5cf9..main` în OS; răspunsul sesiunii OS la R31-1; legări noi. Predicția înaintea primei comenzi.
 
 ## Blocaje
 Niciunul.

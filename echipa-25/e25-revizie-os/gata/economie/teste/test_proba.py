@@ -140,14 +140,17 @@ def main():
         case("8 nefinit cu alt --pasi-513 -> refuz R10-1", 1, ["eeeeeee", "--ore-max", "4"], has=["semnatura punctului difera"])
         case("9 rand lung fara --ore-max -> refuz", 1, ["ddddddd"], has=["cere `ore-max N`"])
         case("10 --punct-513 fara --nefinit-unde -> refuz", 1, ["fffffff", "--ore-max", "4", "--ceas", "30"], has=["scrie puncte de control pe disc"])
-        case("11 ... cu --permite --punct-513 -> trece, cu nota", 0, ["fffffff", "--ore-max", "4", "--ceas", "30", "--permite", "--punct-513"],
-             has=["PERMIS DE MANA"])
+        case("11 ... cu --permite --punct-513 --permite punct.ck -> trece, cu nota", 0, ["fffffff", "--ore-max", "4", "--ceas", "30", "--permite", "--punct-513", "--permite", "punct.ck"],
+             has=["PERMIS DE MANA", "NU e proba"])
+        # R31-2: over 26.000 steps the row writes punct.ck (the night's point): `--permite --punct-513` alone does not lift it.
+        case("30 rand de 170.000 de pasi cu --punct-513 si doar --permite --punct-513 -> refuz: scrie in punct.ck (R31-2)", 1,
+             ["fffffff", "--ore-max", "4", "--ceas", "30", "--permite", "--punct-513"], has=["NU e proba", "punct.ck", "(R31-2)"])
         # R28-1: `reia` with a checkpoint row says that the list's clock does not cut a working board test.
         case("25 `reia` cu --punct-513: nota ca `ceas N` nu taie un test-placa care face pasi (R28-1)", 0,
-             ["fffffff", "--ore-max", "4", "--ceas", "30", "--reia", "1", "--permite", "--punct-513"], has=["NU taie un test-placa"])
+             ["fffffff", "--ore-max", "4", "--ceas", "30", "--reia", "1", "--permite", "--punct-513", "--permite", "punct.ck"], has=["NU taie un test-placa"])
         # R29-1: `ore-max` shorter than the row = the level-1 stop closes the list; the rest needs a second list.
         case("26 `ore-max 1` pe un rand de 170.000 de pasi: nota ca lista se inchide si reia doar a doua lista (R29-1)", 0,
-             ["fffffff", "--ore-max", "1", "--ceas", "30", "--permite", "--punct-513"], has=["va TAIA", "a doua lista", "(R29-1)"])
+             ["fffffff", "--ore-max", "1", "--ceas", "30", "--permite", "--punct-513", "--permite", "punct.ck"], has=["va TAIA", "a doua lista", "(R29-1)"])
         # R30-1: the night's row is compared with the report that resumed punct.ck, not with a probe resumed from punct-proba.ck,
         # and the words outside the signature (`--nefinit-unde`, `--scara-513 S`) are taken off the report's row as well.
         case("27 nefinit dupa o proba reluata din punct-proba.ck: se compara cu raportul lui punct.ck (R30-1)", 0, ["ddddddd", "--ore-max", "4"], hub=h4,

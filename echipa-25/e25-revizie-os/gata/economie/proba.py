@@ -438,6 +438,18 @@ def main(argv):
                 notes.append("PERMIS DE MANA: `--punct-513` fara `--nefinit-unde` (randul scrie puncte de control pe disc)")
             else:
                 refused.append("`%s`: `--punct-513` fara `--nefinit-unde` scrie puncte de control pe disc" % l[:60])
+            # R31-2 (e25-revizie-os, trecerea 31): over TRAIN_513_PROBE_MAX steps the row is not a probe: its checkpoints go
+            # to punct.ck itself (gpu_i14.rs ckpt_513_place / ckpt_513_path_for), the night's point. `--permite --punct-513`
+            # does not lift this; only `--permite punct.ck` (a decision of the centre that the night's point may go).
+            try:
+                n_steps = int(ws[ws.index("--pasi-513") + 1])
+            except (ValueError, IndexError):
+                n_steps = None
+            if n_steps is not None and n_steps > no_ckpt_max:
+                if "punct.ck" in allow:
+                    notes.append("PERMIS DE MANA: `--pasi-513 %d` > %d: NU e proba, punctele se scriu in punct.ck (R31-2)" % (n_steps, no_ckpt_max))
+                else:
+                    refused.append("`%s`: `--pasi-513 %d` > %d = NU e proba: punctele merg in /disk/antrenare/punct-513/punct.ck, punctul noptii (cu un acord `punct-nou` pe disc se pierde la primul punct; fara, randul e refuzat pe placa) (R31-2)" % (l[:60], n_steps, no_ckpt_max))
     # R28-1 (e25-revizie-os, trecerea 28): `reia N` works only after a real cut; the list's `ceas N` never cuts a board test
     # that makes steps (auto.rs board_start pushes it to 20 min, gpu_i14.rs every step to 5 min ahead).
     if reia is not None and any(r.startswith("test-placa") and "--punct-513" in r.split() for r in commands):
