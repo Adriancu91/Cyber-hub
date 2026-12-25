@@ -1,0 +1,14 @@
+--- a/user/src/ec1.rs
++++ b/user/src/ec1.rs
+@@ -375,6 +375,11 @@
+         return Err((3, alloc::format!("{}: suma modelului s-a schimbat in timpul notarii", path)));
+     }
+     let table = note_ec1::tabel_20(name, &chosen);
++    // R21-1 (e25-revizie-os): an empty file of the 20 is what a rename cut right after its new entry left (fat32 writes the
++    // name first, the size after; the whole file is still the `.part`): it is written again.
++    if cyber_user::stat(&twenty_path) == 0 {
++        cyber_user::remove(&twenty_path);
++    }
+     let twenty = if cyber_user::stat(&twenty_path) < 0 {
+         write_whole(&twenty_path, table.as_bytes())?;
+         println!("kronos: EC-1: cele 20 de raspunsuri: {}", twenty_path);

@@ -302,3 +302,17 @@ rămâne hotărârea lui Adrian. Toate zece se aplică pe `fa2e17d0`; în QEMU r
   lângă raport sunt ale rulării care l-a scris și se pot șterge (sau ștergerea lor, dacă biblioteca programelor are listarea dosarului).
 - Neprobat (lipsește un test, nu e o constatare): memoria jurnalului la o reluare pe lista adevărată de 615.020 de rânduri (~80.000 de rezultate ≈ 1,3 MB în fișiere +
   ~1,3–2,6 MB în `old`, peste cei 9,5 MB ai listei, în 32 MiB). Probabil încape; o rulare reluată în QEMU cu lista mare ar spune-o.
+
+## Trecerea 21 (2026-12-25 05:45) — `note-ec1/legare.diff` în forma turei 8 (05:11: R20-1, R20-2, `write_whole`), pe `09b9240d` + lanțul de patru
+- **R20-1 intrat la octet (sigur, rulat):** rândurile `+` din `user/build.rs` și rândul cheii din `ec1.rs` = `reparatii-5/R20-1/reparatie.diff` (`diff` gol).
+  **R20-2:** rândul „exista deja” numește acum `<raport>.*.partial` ca de șters — corect (jurnalul are exact forma aceasta de nume).
+- **Aplicarea:** R5-1, R8-1, R8-2, R16-1, apoi `aplica-toate.sh --fara-qemu`: **TOATE TREC, 12 legări**, 45 / 116 / 108 = baza, `user/` 0 erori (12), testele crate-urilor trec,
+  185 s; `memoria/legare.diff` se aplică peste (`--check`).
+- **`write_whole` (citit de două ori):** `.part` vechi șters, `write_new` (golește discul la capăt), `rename`, `sync` (= tot discul). Drumul obișnuit e corect (sigur).
+  Nicio cale a lui `ec1.rs` nu șterge `<x>.part` cât timp există `<x>`: la raport, „exista deja” oprește înainte; la cele 20, `write_whole` e chemat doar când lipsesc.
+  Deci chiar o redenumire tăiată cu „două nume” nu pierde nimic **cu R16-1 pus întâi**.
+- **R21-1 (mărunt, mecanism sigur):** redenumirea din `fat32.rs` scrie întâi numele nou **cu 0 octeți**; tăiată acolo la cele 20 → la rularea următoare cele 20 sunt
+  „altele” (goale) și rămân goale pentru totdeauna. Proba integratorului nu are starea asta (redenumirea ei e dintr-o bucată); lărgită (`reparatii-5/R21-1/proba-fat32.diff`):
+  azi 4.607 / 4.608 (1 gol), reparat 4.608 / 4.608. Reparația: `reparatii-5/R21-1/reparatie.diff` (5 rânduri: un fișier al celor 20 gol se șterge și se scrie din nou).
+- **Întrebarea 2 a integratorului (R16-1 înaintea legărilor):** da. Fără R16-1, ramura „era gol (proba locului, taiata): sters” a raportului, după aceeași tăiere, eliberează
+  lanțul pe care `.part` îl mai folosește, iar ștergerea lui `.part` de după îl eliberează a doua oară (probabil fără urmări, dacă nimeni nu scrie între cele două ștergeri).

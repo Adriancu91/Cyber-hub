@@ -1,0 +1,64 @@
+diff -ru a/cyber_user/src/lib.rs b/cyber_user/src/lib.rs
+--- a/test_reluare/cyber_user/src/lib.rs	2026-12-25 05:42:21.058625326 +0200
++++ b/test_reluare/cyber_user/src/lib.rs	2026-12-25 05:42:21.065518113 +0200
+@@ -98,7 +98,28 @@
+ pub fn sync(p: &str) -> i64 {
+     change(|d| match d.files.get_mut(p) { Some(f) => { f.1 = f.0.len(); 0 } None => -2 })
+ }
++/// e25-revizie-os (trecerea 21): with FAT32_RENAME=1 a cut rename can also stop the way fat32.rs's does: the new entry written
++/// with size 0 (stage 1) or the new entry whole and the old one not yet freed (stage 2); one file under two names. Removing one
++/// of the names keeps the data of the other (R16-1 applied first), so two copies in the map stand for it.
+ pub fn rename(a: &str, b: &str) -> i64 {
++    if std::env::var("FAT32_RENAME").is_ok_and(|v| v == "1") {
++        let r = with(|d| {
++            if d.tick() {
++                if !d.files.contains_key(b) {
++                    match d.random(4) {
++                        0 => {}
++                        1 => { if let Some(f) = d.files.remove(a) { d.files.insert(b.into(), f); } }
++                        2 => { if d.files.contains_key(a) { d.files.insert(b.into(), (Vec::new(), 0)); d.log.push(format!("TAIETURA-1 {b}")); } }
++                        _ => { if let Some(f) = d.files.get(a).cloned() { d.files.insert(b.into(), f); d.log.push(format!("TAIETURA-2 {b}")); } }
++                    }
++                }
++                None
++            } else {
++                Some(if d.files.contains_key(b) { -17 } else { match d.files.remove(a) { Some(f) => { d.files.insert(b.into(), f); 0 } None => -2 } })
++            }
++        });
++        return r.unwrap_or_else(|| std::panic::panic_any(Cut));
++    }
+     change(|d| {
+         if d.files.contains_key(b) { return -17; }
+         match d.files.remove(a) { Some(f) => { d.files.insert(b.into(), f); 0 } None => -2 }
+diff -ru a/main.rs b/main.rs
+--- a/test_reluare/src/main.rs	2026-12-25 05:42:21.061483488 +0200
++++ b/test_reluare/src/main.rs	2026-12-25 05:42:21.067451699 +0200
+@@ -184,6 +184,7 @@
+     if mode == "taieri" {
+         println!("rularea neintrerupta: {changes} schimbari pe disc, {asked} intrebari la motor");
+         let (mut same, mut saved, mut named, mut runs, mut late, mut spoiled) = (0, 0u64, 0, 0, 0, 0);
++        let (mut good, mut empty20, mut part_left) = (0u32, 0u32, 0u32);
+         // with `--examen-verifica` (every token from an empty cache) every fifth change: much slower
+         for (from_zero, step) in [(false, 1), (true, 5)] {
+             for cut in (1..=changes).step_by(step) {
+@@ -226,6 +227,10 @@
+                         }
+                     }
+                     same += (report(&d) == want && twenty(&d) == want20 && !d.files.contains_key(&format!("{REPORT}.part"))) as u32;
++                    // e25-revizie-os (trecerea 21): what the report and the 20 say, apart from a `.part` left next to a whole file
++                    good += (report(&d) == want && twenty(&d) == want20) as u32;
++                    empty20 += twenty(&d).is_empty() as u32;
++                    part_left += d.files.keys().any(|n| n.ends_with(".part")) as u32;
+                     saved += (calculated < 2 * asked) as u64;
+                 }
+             }
+@@ -233,7 +238,8 @@
+         println!("taieri: {same} / {runs} rapoarte si cele 20 = rularea neintrerupta (biti intorsi in jurnal: {spoiled})");
+         println!("raport gata cand s-a taiat: {late}, din care cu .partial ramase, numite la refuz: {named}");
+         println!("mai putin de doua rulari intregi de calcul: {saved} / {runs}");
+-        std::process::exit((same != runs) as i32);
++        println!("trecerea 21: raport + cele 20 = rularea neintrerupta: {good} / {runs}; cele 20 goale la capat: {empty20}; un .part ramas langa fisierul intreg: {part_left}");
++        std::process::exit((good != runs) as i32);
+     }
+     if mode == "lasa" {
+         // leaves cut disks for the other program

@@ -460,3 +460,26 @@ Predicția: `PREDICTIE-21.md` (scrisă înaintea primei comenzi; (5) adăugată 
 PREDARE → cyber-universe: pe `09b9240d`, în ordine, cele **patru** rămase (`R5-1`, `R8-1`, `R8-1/reparatie-R8-2.diff`, `R16-1`, sub `echipa-25/e25-revizie-os/reparatii-5/`), apoi
 `aplica-toate.sh` (probat aici, TOATE TREC); după `note-ec1/legare.diff`, `reparatii-5/R20-1/reparatie.diff` (`git apply`; proba: `tools/test.sh kronos-note-ec1`).
 PREDARE → e25-integrator: EC1-3 citit — corect; R20-1 cu reparația peste legare, R20-2 mărunt (`LEGARI-CITITE.md`, trecerea 20).
+
+## Trecerea 21 — 2026-12-25 05:29–05:45 — OS `main` tot `09b9240d`; `note-ec1` în forma turei 8 a lui `e25-integrator`
+Predicția: `PREDICTIE-22.md` (scrisă înaintea primei comenzi; 5 din 5). Doar citire, rulări pe procesor, `cargo check`; nimic în QEMU, nimic pe placă.
+- **`main` nemișcat** (`git log 09b9240d..main` gol). `stare/cyber-universe.md` tot cea de la 04:00; nicio CERERE DE PROBĂ nouă.
+- **Lanțul de patru + legările pe `09b9240d`:** R5-1, R8-1, R8-2, R16-1 se aplică; `aplica-toate.sh --fara-qemu`: **TOATE TREC, 12 legări** (cu `note-ec1` nou),
+  45 / 116 / 108 = baza, `user/` 0 erori (12 avertismente); `memoria` se aplică peste (`--check`).
+- **R20-1 în `note-ec1`, la octet** (sigur); R20-2 corect. `write_whole` corect pe drumul obișnuit (sigur). Proba integratorului refăcută aici: 4.608 / 4.608.
+- **O constatare nouă** (detalii: `LEGARI-CITITE.md`, trecerea 21):
+
+| # | Fișier:rând | Ce se poate întâmpla | Gravitate | Cât de sigur | Reparația |
+|---|---|---|---|---|---|
+| R21-1 | `user/src/ec1.rs` (legarea, r. ~378, `stat(&twenty_path) < 0`) + `kernel/src/fs/fat32.rs` `rename` (`add_entry` cu mărimea 0, apoi `update_entry`) | O tăiere de curent între cele două scrieri ale redenumirii `20_raspunsuri_<m>.md.part` → `…md` lasă numele nou cu 0 octeți. Rularea următoare îl vede „existent, cu ALTE răspunsuri”, nu-l mai scrie, raportul iese fără `douazeci`; fișierul rămâne gol pentru totdeauna. Nicio notă pierdută (toate sunt în raport). | mărunt (rar) | mecanism sigur (proba de sine Z9-1 (2) a OS-ului arată starea; drumul din `ec1.rs` urmărit de două ori) | `reparatii-5/R21-1/`: un fișier al celor 20 gol se șterge și se scrie din nou (5 rânduri). Probă pe procesor: azi 4.607 / 4.608 (1 gol), reparat 4.608 / 4.608; `cargo check` 0 erori, 12 = baza. **Cere R16-1 întâi.** |
+
+### Primele 10, acum (neschimbate la vârf; R20-1 iese: în legare)
+1. **EC1-3** (rămâne „nu împinge ceasul”: singur într-o listă cu `ceas 120`) · 2. **R16-1** (acum și condiția lui R21-1 și a ramurii „era gol” din `note-ec1`) · 3. **R6-1** · 4. **R8-1** ·
+5. **EC1-1** · 6. **DS-1** · 7. **R5-3** · 8. **R5-1** · 9. **R8-2** · 10. **R21-1**.
+(R17-1, R18-1, R19-1 la coadă; R20-2 închis în legare.)
+
+PREDARE → cyber-universe: pe `09b9240d`, în ordine: `R5-1/reparatie.diff`, `R8-1/reparatie.diff`, `R8-1/reparatie-R8-2.diff`, `R16-1/reparatie.diff` (sub
+`echipa-25/e25-revizie-os/reparatii-5/`), apoi `e25-integrator/legari/aplica-toate.sh` (probat aici, TOATE TREC); după legări, opțional `reparatii-5/R21-1/reparatie.diff`
+(proba: `tools/test.sh kronos-note-ec1`). `R20-1/reparatie.diff` **nu** se mai pune separat (e în `note-ec1`).
+PREDARE → e25-integrator: `note-ec1` tura 8 citit — R20-1 la octet, `write_whole` corect; R21-1 (cele 20 goale după o redenumire tăiată) cu reparația și
+lărgirea probei voastre (`reparatii-5/R21-1/proba-fat32.diff`); întrebarea 2: R16-1 întâi, da.

@@ -1,0 +1,23 @@
+# Ieșirea probei R21-1 (e25-revizie-os, trecerea 21, 2026-12-25 05:35–05:41). SIMULARE pe procesor, în cloud.
+# Proba integratorului (note-ec1/proba/test_reluare, tura 8) + proba-fat32.diff; ec1.rs din legare.diff (tura 8), CYBER_USER_SRC_FNV=aaaa.
+# Comanda: [FAT32_RENAME=1] ./test_reluare taieri <W>/tests/disk/note-ec1/ec1 - 1
+
+## 1. ec1.rs de azi, redenumire ca azi în proba (dintr-o bucată) — martorul integratorului, refăcut
+rularea neintrerupta: 640 schimbari pe disc, 2434 intrebari la motor
+taieri: 4608 / 4608 rapoarte si cele 20 = rularea neintrerupta (biti intorsi in jurnal: 2782)
+trecerea 21: raport + cele 20 = rularea neintrerupta: 4608 / 4608; cele 20 goale la capat: 0; un .part ramas langa fisierul intreg: 0
+
+## 2. ec1.rs de azi, FAT32_RENAME=1 (redenumirea tăiată ca în fat32.rs: și „numele nou cu 0 octeți” și „două nume”) -> PICĂ
+taieri: 4604 / 4608 rapoarte si cele 20 = rularea neintrerupta (biti intorsi in jurnal: 2782)
+trecerea 21: raport + cele 20 = rularea neintrerupta: 4607 / 4608; cele 20 goale la capat: 1; un .part ramas langa fisierul intreg: 9
+
+## 3. ec1.rs + reparatie.diff, FAT32_RENAME=1 -> TRECE
+taieri: 4605 / 4608 rapoarte si cele 20 = rularea neintrerupta (biti intorsi in jurnal: 2782)
+trecerea 21: raport + cele 20 = rularea neintrerupta: 4608 / 4608; cele 20 goale la capat: 0; un .part ramas langa fisierul intreg: 8
+
+## 4. ec1.rs + reparatie.diff, redenumire dintr-o bucată (nimic stricat)
+trecerea 21: raport + cele 20 = rularea neintrerupta: 4608 / 4608; cele 20 goale la capat: 0; un .part ramas langa fisierul intreg: 0
+
+# Rândul „taieri: …” al integratorului numără și un `.part` rămas lângă raportul întreg ca greșeală; rândul „trecerea 21” nu
+# (un `.part` cu același conținut, cu R16-1 pus întâi, se șterge fără să atingă fișierul întreg).
+# cargo check --release al programelor (user/) cu reparația, pe 09b9240d + lanțul de patru + 12 legări: 0 erori, 12 avertismente = baza.
