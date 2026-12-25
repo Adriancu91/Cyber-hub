@@ -74,6 +74,8 @@ Timpul pe feluri de lansări (853 de lansări pe pas): **nu avem încă tabelul*
 
 **25 dec 13:02 — închise prin măsurătoare:** R-2 (Adam-mini: SIM-A2 NU TRECE, SIM-A3 mai rău) și legarea memoriei numărate (Kronos S240: „nu se pornește”; rămâne în cod, oprită). **Verdictele Cyber-GPU la proba de la 11:14 (507): R-V4a DA, R-V4b DA, R3a-1 DA, R3a-2 DA.** R25-1 reparat de sesiunea OS în `c579448` (P6-615).
 
+**25 dec 14:58 — cele trei economii într-un singur rând, cu puncte de control scrise: 2.252 MiB liberi, 268,4 ms pe pas (−1,6 %), 1.600 de pași, punctul A2 neatins.** Reluarea după o întrerupere încă neprobată (ceasul nu a tăiat). Pentru noapte lipsesc: proba reluării, L-3 / `--faza-bucati`, paza NaN.
+
 **Ordinea de aici (centrul):** (1) rânduri M / Z / O cu rată fixă → dovada la bit; (2) R-3 partea sigură (192 + 36 MiB) → sesiunea OS → probă; (3) `--zone-comune --greutati-o-data` + R-3 în rândul nopții; (4) R-4; (5) cu toate adunate, brațul B (16 × 768) încape în forma nopții cu starea pe placă — hotărârea rămâne a regulii lui Kronos și a pazei NaN.
 
 ## 4. Ținte de lucru („scoatem bun” = cel puțin una atinsă pe placă)
