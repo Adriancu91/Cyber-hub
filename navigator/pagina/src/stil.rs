@@ -1521,7 +1521,9 @@ const INHERITED: &[&str] = &[
     "font-stretch", "font-size-adjust", "font-variation-settings", "font-feature-settings", "font-kerning", "accent-color", "caret-color", "text-underline-offset",
     "font-language-override", "font-optical-sizing", "font-synthesis-weight", "font-synthesis-style", "font-synthesis-small-caps", "font-synthesis-position",
     "font-variant-alternates", "font-variant-caps", "font-variant-east-asian", "font-variant-emoji", "font-variant-ligatures", "font-variant-numeric", "font-variant-position", "font-palette",
-    "text-decoration-skip-ink", "text-align-last", "word-break", "overflow-wrap", "line-break", "hyphenate-character", "text-emphasis-color", "color-scheme"];
+    "text-decoration-skip-ink", "text-align-last", "word-break", "overflow-wrap", "line-break", "hyphenate-character", "text-emphasis-color", "color-scheme",
+    // (MathML Core, 3.2–3.4.)
+    "math-depth", "math-style", "math-shift"];
 
 impl Styles {
     fn sheet(&mut self, t: &str, view: (f64, f64)) -> Rc<Vec<Rule>> {
@@ -2464,6 +2466,68 @@ impl Styles {
         let view = self.views.get(&p.owner_document(el)).copied().unwrap_or(self.view);
         if block { view.1 } else { view.0 }
     }
+    /// A font size worked out to px (CSS Fonts 4, 2.5; CSS Values 4, 6.1.1 and 10): `em`, `%` and the other units of the
+    /// letters are of the parent's font, `lh` of the parent's line, `rem` and the other root units of the root (on the root
+    /// itself, of the initial font), the window's units of its document's window.
+    fn font_px<P: Pagina>(&mut self, p: &P, el: Node, v: &str) -> Option<f64> {
+        let w = v.trim().to_ascii_lowercase();
+        if self.asking > 40 || w.is_empty() || w.contains("var(") || w.contains("cq") {
+            return None;
+        }
+        self.asking += 1;
+        let parent = self.up(p, el);
+        let size_of = |s: &mut Self, x: Node| s.look(p, x, "font-size", false).and_then(|t| t.trim_end_matches("px").parse::<f64>().ok());
+        let up = parent.and_then(|u| size_of(self, u)).unwrap_or(16.0);
+        let line = if w.contains("lh") { parent.and_then(|u| self.line_px(p, u)) } else { None }.unwrap_or(up * 1.15);
+        let mut root = el;
+        while let Some(u) = self.up(p, root) {
+            root = u;
+        }
+        let rooted = ["rem", "rex", "rch", "ric", "rcap", "rlh"].iter().any(|u| w.contains(u));
+        let (rsize, rline) = if root == el || !rooted {
+            (16.0, 16.0 * 1.15)
+        } else {
+            let r = size_of(self, root).unwrap_or(16.0);
+            (r, if w.contains("rlh") { self.line_px(p, root).unwrap_or(r * 1.15) } else { r * 1.15 })
+        };
+        self.asking -= 1;
+        let view = self.views.get(&p.owner_document(el)).copied().unwrap_or(self.view);
+        let unit = |u: &str| -> Option<crate::socoteli::Val> {
+            let n = match u {
+                "px" => 1.0,
+                "cm" => 96.0 / 2.54,
+                "mm" => 9.6 / 2.54,
+                "q" => 2.4 / 2.54,
+                "in" => 96.0,
+                "pt" => 4.0 / 3.0,
+                "pc" => 16.0,
+                "em" | "ic" => up,
+                "ex" | "ch" => up * 0.5,
+                "cap" => up * 0.7,
+                "%" => up / 100.0,
+                "lh" => line,
+                "rem" | "ric" => rsize,
+                "rex" | "rch" => rsize * 0.5,
+                "rcap" => rsize * 0.7,
+                "rlh" => rline,
+                _ => {
+                    let t = u.strip_prefix(['s', 'l', 'd']).filter(|t| t.starts_with('v')).unwrap_or(u);
+                    match t {
+                        "vw" | "vi" => view.0 / 100.0,
+                        "vh" | "vb" => view.1 / 100.0,
+                        "vmin" => view.0.min(view.1) / 100.0,
+                        "vmax" => view.0.max(view.1) / 100.0,
+                        _ => return None,
+                    }
+                }
+            };
+            Some(crate::socoteli::Val { n, k: crate::socoteli::Kind::Length })
+        };
+        let mut s = crate::socoteli::Sums { t: &w, i: 0, unit: &unit, word: &|_| None, deep: 0 };
+        let r = if w.ends_with(')') { s.one()? } else { s.plain()? };
+        s.space();
+        (s.i == w.len() && r.k == crate::socoteli::Kind::Length && r.n.is_finite()).then_some(r.n)
+    }
     /// The height of a line of an element, in px (`normal` as our layout has it).
     fn line_px<P: Pagina>(&mut self, p: &P, el: Node) -> Option<f64> {
         if self.asking > 40 {
@@ -2629,7 +2693,13 @@ impl Styles {
         let mut asked = property.to_string();
         let mut above = false;
         while let Some(x) = at.filter(|x| p.kind(*x) == Some(NodeKind::Element)) {
-            let given = if p.namespace(x) == SVG_NS && !matches!(p.local_name(x), "animate" | "set" | "animateTransform" | "animateMotion") && FROM_ATTRS.contains(&asked.as_str()) { attr(p, x, &asked).map(|v| v.trim().to_string()).filter(|v| !v.is_empty()) } else { None };
+            let given = if p.namespace(x) == SVG_NS && !matches!(p.local_name(x), "animate" | "set" | "animateTransform" | "animateMotion") && FROM_ATTRS.contains(&asked.as_str()) {
+                attr(p, x, &asked).map(|v| v.trim().to_string()).filter(|v| !v.is_empty())
+            } else if asked == "font-size" && p.namespace(x) == HTML_NS && p.local_name(x) == "font" {
+                attr(p, x, "size").and_then(|v| legacy_font_size(&v)).map(String::from)
+            } else {
+                None
+            };
             let mut best: Option<((bool, bool, (u32, u32, u32)), &str)> = given.as_deref().map(|v| ((false, false, (0, 0, 0)), v));
             if !self.still && !self.animated.is_empty() && !(base && x == el && asked == property) {
                 if let Some(d) = self.animated.get(&x).and_then(|l| l.iter().find(|d| d.0 == asked)) {
@@ -2822,10 +2892,29 @@ impl Styles {
                         _ => (1.0, false),
                     };
                     if !rest {
-                        return Some(if let Some(k) = v.strip_suffix("rem").and_then(n) { format!("{}px", k * 16.0) } else if let Some(k) = n(v) { format!("{k}px") } else { value(property, v) });
+                        // (Sizes of the root, of lines, of the window and calculations: worked out to px, never below zero.)
+                        if let Some(px) = self.font_px(p, x, v) {
+                            return Some(format!("{}px", six(if px > 0.0 { px } else { 0.0 })));
+                        }
+                        return Some(if let Some(k) = n(v) { format!("{k}px") } else { value(property, v) });
                     }
                     let up = self.up(p, x).and_then(|u| self.look(p, u, "font-size", false));
                     return Some(format!("{}px", k * up.and_then(|t| n(t.trim_end_matches("px"))).unwrap_or(16.0)));
+                }
+                // (MathML Core, 3.3: a whole number, of the parent's or by itself.)
+                Some(v) if asked == "math-depth" => {
+                    let w = v.trim().to_ascii_lowercase();
+                    let up = self.up(p, x);
+                    let parent = up.and_then(|u| self.look(p, u, "math-depth", false)).and_then(|t| t.parse::<i64>().ok()).unwrap_or(0);
+                    let n = if w == "auto-add" {
+                        Some(parent + i64::from(up.and_then(|u| self.look(p, u, "math-style", false)).is_some_and(|t| t == "compact")))
+                    } else if let Some(inner) = w.strip_prefix("add(").and_then(|r| r.strip_suffix(')')) {
+                        whole_number(inner).map(|k| parent.saturating_add(k))
+                    } else {
+                        whole_number(&w)
+                    };
+                    // (A wrong value in a `style` attribute is not a declaration: what is inherited stays.)
+                    return Some(n.unwrap_or(parent).to_string());
                 }
                 // (Of the letters of what is above it, or a step up or down from its weight.)
                 Some(v) if asked == "line-height" && v.ends_with('%') => {
@@ -2860,6 +2949,40 @@ impl Styles {
         }
         init(p, el)
     }
+}
+
+/// A whole number, or a calculation of numbers rounded to the nearest one (CSS Values 4, 10.9); None = it is not one.
+fn whole_number(t: &str) -> Option<i64> {
+    let t = t.trim();
+    // (Written plainly it must be whole: `3.14` is wrong, `calc(3.14)` is rounded.)
+    if !t.ends_with(')') {
+        return t.strip_prefix('+').unwrap_or(t).parse::<i64>().ok();
+    }
+    let mut s = crate::socoteli::Sums { t, i: 0, unit: &|_| None, word: &|_| None, deep: 0 };
+    let r = s.one()?;
+    s.space();
+    if s.i != t.len() || r.k != crate::socoteli::Kind::Number || !r.n.is_finite() {
+        return None;
+    }
+    let n = cyber_js::numbers::floor(r.n + 0.5);
+    Some(if n > 1e15 { 1_000_000_000_000_000 } else if n < -1e15 { -1_000_000_000_000_000 } else { n as i64 })
+}
+
+/// The size of `<font size>` as a keyword (HTML 15.3.5, the rules for parsing a legacy font size).
+fn legacy_font_size(v: &str) -> Option<&'static str> {
+    let t = v.trim_start_matches([' ', '\t', '\n', '\x0c', '\r']);
+    let (way, t) = match t.as_bytes().first() {
+        Some(b'+') => (1, &t[1..]),
+        Some(b'-') => (-1, &t[1..]),
+        _ => (0, t),
+    };
+    let d = t.bytes().take_while(u8::is_ascii_digit).count();
+    if d == 0 {
+        return None;
+    }
+    let n: i64 = t[..d.min(9)].parse().ok()?;
+    let n = match way { 1 => 3 + n, -1 => 3 - n, _ => n }.clamp(1, 7);
+    Some(["x-small", "small", "medium", "large", "x-large", "xx-large", "xxx-large"][(n - 1) as usize])
 }
 
 /// Six figures, as numbers are written back; whole numbers stay whole.
@@ -3153,6 +3276,8 @@ pub(crate) fn initial<P: Pagina>(p: &P, el: Node, property: &str) -> Option<Stri
             "pointer-events" => "auto",
             "stop-color" | "flood-color" => "rgb(0, 0, 0)",
             "lighting-color" => "rgb(255, 255, 255)",
+            // (As computed: a width is a percentage, CSS Fonts 4, 2.3.)
+            "font-stretch" | "font-width" => "100%",
             // (HTML 15.3: the places around paragraphs, titles and lists.)
             "margin-top" | "margin-bottom" if p.namespace(el) == HTML_NS => match name {
                 "p" | "dl" | "ul" | "ol" | "menu" | "blockquote" | "figure" | "pre" | "h4" => "16px",

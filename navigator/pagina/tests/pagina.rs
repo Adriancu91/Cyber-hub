@@ -4609,3 +4609,41 @@ fn fonts_and_reverts() {
         console.log(s.font)</script>");
     assert_eq!(lines(&mut p), ["block | \"aalt\" 0, \"vert\" | oblique 90deg | rgb(0, 128, 0) | rgb(0, 0, 255)", ""]);
 }
+
+#[test]
+fn font_sizes_worked_out() {
+    // CSS Fonts 4, 2.5: a sum in `font-size` is worked out in px (of the parent, of the root, never below zero);
+    // HTML 15.3.5: `<font size>`.
+    let mut p = styled("<style>:root { font-size: 12px; line-height: 20px } #a { font-size: 40px }</style>\
+        <div id=a><i id=b style='font-size: calc(30% + 40px)'></i><i id=c style='font-size: calc(10px - 0.5em)'></i>\
+        <i id=d style='font-size: calc(sign(1rem - 1px) * 2rem)'></i><i id=e style='font-size: 1lh'></i></div>\
+        <font id=f size=+2></font><font id=g size=1></font><font id=h size=x></font><script>\
+        const c = (x) => getComputedStyle(document.getElementById(x)).fontSize;\
+        console.log(['b', 'c', 'd', 'e', 'f', 'g', 'h'].map(c).join(' '))</script>");
+    assert_eq!(lines(&mut p), ["52px 0px 24px 20px 24px 10px 12px"]);
+}
+
+#[test]
+fn font_names_and_moving_letters() {
+    // CSS Fonts 4, 4.1: reserved words inside a name of several words; an unknown function is no name.
+    // In animations: values held within their ranges, ends with `sign()` worked out, widths as percentages.
+    let mut p = styled("<div id=t></div><div style='font-stretch: ultra-expanded'><div id=u></div></div><script>\
+        const t = document.getElementById('t'), s = t.style, c = getComputedStyle(t);\
+        s.fontFamily = 'initial bongo'; const a = s.fontFamily; s.fontFamily = 'simple()'; console.log(a + ' | ' + s.fontFamily);\
+        const go = (el, k, f, at) => { const x = el.animate(f, 1000); x.pause(); x.currentTime = at; const v = getComputedStyle(el)[k]; x.cancel(); return v; };\
+        const u = document.getElementById('u');\
+        s.fontWeight = '700'; console.log([go(t, 'fontWeight', [{ fontWeight: '500', composite: 'add' }, { fontWeight: '500', composite: 'add' }], 500),\
+          go(t, 'fontStyle', { fontStyle: ['oblique -90deg', 'oblique 90deg'] }, 500), go(t, 'fontStretch', { fontStretch: ['100%', 'calc(sign(20rem - 20px) * 180%)'] }, 500),\
+          go(u, 'fontStretch', { fontStretch: ['initial', 'inherit'] }, 300)].join(' | '))</script>");
+    assert_eq!(lines(&mut p), ["initial bongo | initial bongo", "1000 | normal | 140% | 130%"]);
+}
+
+#[test]
+fn math_depth_and_style() {
+    // MathML Core, 3.3–3.4: both inherited; `math-depth` a whole number, by itself or from the parent's.
+    let mut p = styled("<div style='math-depth: 5; math-style: compact'><i id=a></i><i id=b style='math-depth: auto-add'></i>\
+        <i id=c style='math-depth: add(-15)'></i><i id=d style='math-depth: 3.14'></i><i id=e style='math-depth: add(calc(3*4 - 5))'></i></div><script>\
+        const c = (x) => getComputedStyle(document.getElementById(x));\
+        console.log(['a', 'b', 'c', 'd', 'e'].map((x) => c(x).mathDepth).join(' ') + ' ' + c('a').mathStyle)</script>");
+    assert_eq!(lines(&mut p), ["5 6 -10 5 12 compact"]);
+}

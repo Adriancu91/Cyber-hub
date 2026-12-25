@@ -145,7 +145,9 @@ function worked(v) {
     let d = 0, k = i + j + 4;
     for (; k < v.length; k++) if (v[k] === '(') d++; else if (v[k] === ')' && --d === 0) break;
     const c = v.slice(i + j, k + 1), l = linearOf(c);
-    out += v.slice(i, i + j) + (l === null ? c : linearText(l));
+    // (A whole value that is not a plain sum, `calc(sign(320px - 20px) * 180%)`, is worked out when it comes to one number.)
+    const m = l === null && c === asciiTrim(v) ? mathText(c, true) : null;
+    out += v.slice(i, i + j) + (l !== null ? linearText(l) : m !== null && !m.includes('(') ? m : c);
     i = k + 1;
   }
 }
@@ -545,7 +547,16 @@ function shadowBetween(a, b, k, n = 3, add = false) {
 }
 /** (A shape or a ray is said as in the style, also the value under the animation: a ray without its usual size.) */
 const asStyled = (prop, t) => ((prop === 'offset-path' || prop === 'clip-path' || prop === 'shape-outside') && typeof t === 'string' && t.includes('(') ? longhandValue(prop, t) || t : t);
-const mixValues = (prop, a, b, k) => { a = asStyled(prop, a); b = asStyled(prop, b); const v = smooth(prop, a, b, k); return v === null || v === undefined ? jump(prop, a, b, k) : k < 0 || k > 1 ? notLess(prop, v) : v; };
+const mixValues = (prop, a, b, k) => { a = asStyled(prop, a); b = asStyled(prop, b); const v = smooth(prop, a, b, k); return v === null || v === undefined ? jump(prop, a, b, k) : k < 0 || k > 1 ? held(prop, notLess(prop, v)) : v; };
+/** What the property allows, after a mix or a sum that went past its ends (CSS Fonts 4: a weight from 1 to 1000, a width
+ * and an adjustment of the size not below zero). */
+function held(prop, v) {
+  if (typeof v !== 'string') return v;
+  if (prop === 'font-weight' && NUMBER.test(v)) return short(Math.max(1, Math.min(1000, +v)));
+  if ((prop === 'font-stretch' || prop === 'font-width') && /^-[\d.]+(?:e[+-]?\d+)?%$/i.test(v)) return '0%';
+  if (prop === 'font-size-adjust') return v.replace(/(^|\s)-[\d.]+(?:e[+-]?\d+)?$/i, '$10');
+  return v;
+}
 /** A custom property that a script has described moves like a property of its kind. */
 const LIKE = { length: 'left', percentage: 'left', 'length-percentage': 'left', color: 'color', integer: 'z-index', 'transform-function': 'transform', 'transform-list': 'transform' };
 const described = (prop) => describedOf(prop)?.kinds ?? null;
@@ -691,7 +702,7 @@ function smooth(prop, a, b, k) {
     // (CSS Fonts 4: `normal` moves as `oblique 0deg`, `oblique` alone is 14deg; `italic` only jumps.)
     const angle = (t) => { const w = lower(asciiTrim(t)); if (w === 'normal') return 0; const m = /^oblique(?:\s+([+-]?(?:\d+\.?\d*|\.\d+))deg)?$/.exec(w); return m === null ? null : m[1] === undefined ? 14 : +m[1]; };
     const x = angle(a), y = angle(b);
-    if (x !== null && y !== null) { const v = Math.max(-90, Math.min(90, x + (y - x) * k)); return k === 0 ? a : k === 1 ? b : `oblique ${short(v)}deg`; }
+    if (x !== null && y !== null) { const v = Math.max(-90, Math.min(90, x + (y - x) * k)); return k === 0 ? a : k === 1 ? b : v === 0 ? 'normal' : `oblique ${short(v)}deg`; }
   }
   // (CSS Fonts 4, 9.1: between two palettes, a mix of them.)
   else if (prop === 'font-palette') return k <= 0 ? a : k >= 1 ? b : paletteMix(`palette-mix(in oklab, ${a}, ${b} ${short(k * 100)}%)`) ?? (k < 0.5 ? a : b);
@@ -772,7 +783,7 @@ function onTop(prop, under, v, how = 'add') {
   }
   if (prop === 'translate' || prop === 'scale' || prop === 'rotate') return under === '' ? v : ownTransformBetween(prop, under, v, 0, true, how) ?? v;
   if (prop === 'transform' || prop === 'filter' || prop === 'backdrop-filter') return under === 'none' || under === '' ? v : v === 'none' ? under : `${under} ${v}`;
-  return under === '' ? v : between(under, v, 0, true) ?? v;
+  return under === '' ? v : held(prop, between(under, v, 0, true) ?? v);
 }
 
 // ---- timelines
@@ -1139,6 +1150,7 @@ function computedOf(el, prop, v, base) {
   if (prop === 'border-spacing' && typeof x === 'string' && /^\S+$/.test(asciiTrim(x)) && /\d/.test(x)) return `${asciiTrim(x)} ${asciiTrim(x)}`;
   return x;
 }
+const STRETCHED = { 'ultra-condensed': '50%', 'extra-condensed': '62.5%', condensed: '75%', 'semi-condensed': '87.5%', normal: '100%', 'semi-expanded': '112.5%', expanded: '125%', 'extra-expanded': '150%', 'ultra-expanded': '200%' };
 function computedOne(el, prop, v, base) {
   if (/\bvar\(/i.test(v)) { v = withVariables(el, v, null); if (v === null) return base(); }
   v = treeCounted(el, v);
@@ -1154,6 +1166,8 @@ function computedOne(el, prop, v, base) {
   if (word === 'revert' || word === 'revert-layer' || word === 'revert-rule') return base();
   if (prop === 'transform-origin' || prop === 'perspective-origin') { if (word === 'initial' || word === 'unset') return '50% 50%'; const o = originComputed(v); if (o !== null) v = o; }
   if (/^(?:background|mask)-position-[xy]$/.test(prop) && /[a-z]{3}/i.test(v) && !/\(/.test(v)) { const o = axisComputed(v); if (o !== null) v = o; }
+  // (A width is computed as a percentage: CSS Fonts 4, 2.3.)
+  if (prop === 'font-stretch' || prop === 'font-width') { const x = STRETCHED[word === 'initial' || word === 'unset' ? 'normal' : word]; if (x !== undefined) return x; }
   if (word === 'initial' || word === 'unset') { const x = FIRST[prop] ?? INITIAL.get(prop) ?? firstWord(el, prop); if (x !== undefined) return x; }
   if (word === 'currentcolor') { if (prop !== 'color') return styleOf(el, 'color'); const p = hParent(el.id); return p === null || hKind(p) !== ELEMENT ? 'rgb(0, 0, 0)' : styleOf(S(wrap(p)), 'color'); }
   // (`ex-height` is the basis when none is said: CSS Fonts 5.)

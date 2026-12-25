@@ -1231,15 +1231,31 @@ function mixPercents(all) {
   if (all.length === 2 && all.every((x) => parseFloat(x[1]) === 50)) for (const x of all) x[1] = null;
   if (all.length === 1 && parseFloat(all[0][1]) === 100) all[0][1] = null;
 }
-/** A name of a family of several words may not hold a generic one (`cursive serif`): CSS Fonts 4, 4.1. */
+/** `math-depth` (MathML Core, 3.3): `auto-add`, `add(<integer>)` or an `<integer>` (a calculation of numbers is one); null = wrong. */
+function mathDepthValue(v) {
+  const t = asciiTrim(v), w = lower(t);
+  if (w === 'auto-add') return w;
+  const whole = (x) => {
+    x = asciiTrim(x);
+    if (/^[+-]?\d+$/.test(x)) return `${+x}`;
+    if (!MATH.test(x)) return null;
+    const n = readNumber(x), ty = n ? numType(n) : null;
+    return ty !== null && Object.keys(ty).every((k) => k === 'hint') && Object.keys(ty).length === 0 ? mathText(x) : null;
+  };
+  const add = /^add\(([\s\S]*)\)$/i.exec(t);
+  if (add) { const l = cssParts(add[1]); if (l === null || l.includes(',')) return null; const n = whole(add[1]); return n === null ? null : `add(${n})`; }
+  return whole(t);
+}
+/** A name of a family of several words may not hold a generic one (`cursive serif`): CSS Fonts 4, 4.1. (The reserved words may: `initial bongo`.) */
 function familyWords(l) {
-  for (const n of layersOf(l) ?? []) if (n.length > 1 && n.some((x) => cssPart(x)[0] === 'ident' && (GENERIC.has(lower(x)) || WIDE.has(lower(x)) || lower(x) === 'default'))) return null;
+  for (const n of layersOf(l) ?? []) if (n.length > 1 && n.some((x) => cssPart(x)[0] === 'ident' && GENERIC.has(lower(x)))) return null;
   return fontFamily(l);
 }
 function longhandValue(k, v) {
   const l = lower(v);
   if (WIDE.has(l)) return l;
   if (FONT_READ.has(k) && !/\b(?:var|env|attr|if|inherit|random|random-item)\(/i.test(v)) { const x = fontValue(k, v); if (x !== undefined) return x; }
+  if (k === 'math-depth' && !/\b(?:var|env|attr|if|inherit|random|random-item)\(/i.test(v)) return mathDepthValue(v);
   if (ZERO_KEPT.has(k) && !keepingZero && !/\b(?:var|env)\(/i.test(v)) { keepingZero = true; let x; try { x = longhandValue(k, v); } finally { keepingZero = false; } return x === null ? null : zeroKept(k, v, x); }
   if (GAP_LIST.test(k)) { const x = gapListValue(k, v); if (x !== undefined) return x; }
   if ((k === 'container-type' || k === 'container-name') && !/\b(?:var|env)\(/i.test(v)) { const x = containerValue(k, v); if (x !== undefined) return x; }
@@ -1897,7 +1913,7 @@ function fontFamily(l) {
   const out = [];
   for (const n of names) {
     const t = n.map(cssPart);
-    if (t.length === 1 && t[0][0] === 'string') out.push(familyText(unquoted(t[0][1]))); else if (t.length === 1 && t[0][0] === 'fn') out.push(t[0][1]); else if (t.every((x) => x[0] === 'ident')) { if (t.length === 1 && (WIDE.has(lower(t[0][1])) || lower(t[0][1]) === 'default')) return null; const w = t.map((x) => x[1]).join(' '); out.push(GENERIC.has(lower(w)) ? lower(w) : w); } else return null;
+    if (t.length === 1 && t[0][0] === 'string') out.push(familyText(unquoted(t[0][1]))); else if (t.length === 1 && t[0][0] === 'fn' && /^(?:generic|var|env|attr|if)\(/i.test(t[0][1])) out.push(t[0][1]); else if (t.every((x) => x[0] === 'ident')) { if (t.length === 1 && (WIDE.has(lower(t[0][1])) || lower(t[0][1]) === 'default')) return null; const w = t.map((x) => x[1]).join(' '); out.push(GENERIC.has(lower(w)) ? lower(w) : w); } else return null;
   }
   return out.join(', ');
 }
