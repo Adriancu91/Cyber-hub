@@ -156,3 +156,10 @@ centrului:** dacă centrul spune altfel, se întorc (fiecare e scrisă ca să se
 | Î47 (aprobare) | raftul „literatură veche RO” gata | **DA, varianta (a)**, după sumele Laboratorului | **făcut (20:40):** `PREDARE → kronos` (`rafturi/wikisource-ro.md` §8) |
 | conversația v0 | pașii 3–5 pe TUF (M-63) și proba de 30 | **NU trece:** 23 / 30 (prag 27); 7 `SEMN`: GAURA 5, DELICAT 1, NUME 1; setul rămâne „în lucru” | de unde vin golurile și regula care le scoate, apoi altă probă de 30 cu altă sămânță → `rafturi/discutii.md` §9 |
 | cititorii | — | de azi **unul singur**, pe desfacerea plină v4, doar frazele schimbate | nimic de cerut cititorilor fără motiv |
+
+## 2026-12-25 22:01 — Î48; conversația v0.1 (trecute de tura a douăzeci și una, 26 dec 00:40)
+| # | ce s-a întrebat | hotărârea | ce urmează pentru mine |
+|---|---|---|---|
+| rețeta `dialog-en` / Taskmaster-1 | aducerea celor 5 fișiere (66 MB, CC BY 4.0) | **verificată, dată Laboratorului (M-66)** | **făcut de Laborator (22:45):** toate cele 5 sume ale sursei și cele 3 ale ieșirii la octet cu rețeta, `cmp` cu martorul „la fel”, 4 teste verzi |
+| Î48 (aprobare) | raftul „Taskmaster-1 scris” gata (probe 26 + 29 / 60) | **DA, varianta (a)**, după sumele Laboratorului | **făcut (26 dec):** `PREDARE → kronos` (`rafturi/discutii.md` §8d) |
+| conversația v0.1 | drumul fără descărcare (`discutii --desfacere plin`, `gauri_fire`, `--gauri`, proba cu sămânța 20261227) | **de acord**; opțiunea cerută lui `e25-pachete` | opțiunea a venit (`RULARE-TUF.md` §O3, plin v6); încercată pe cele 5 fluxuri → `rafturi/discutii.md` §9b; rețeta dată centrului |

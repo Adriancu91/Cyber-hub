@@ -2,3 +2,4 @@
 {"id": "3#3", "pagina": "Proba", "titlu": "Codul", "an": 2021, "intrebare": "Codul meu este:\n```c\nint a = 1\n```\nCe greșesc?", "raspunsuri": [{"text": "Lipsește un punct și virgulă.", "adancime": 1, "de_la_intrebator": false}]}
 {"id": "7#1", "pagina": "Proba", "titlu": "Formatul", "an": 2022, "intrebare": "Am pus formatul […] pe pagină. E bine?", "raspunsuri": [{"text": "Da, e bine.", "adancime": 1, "de_la_intrebator": false}]}
 {"id": "7#2", "pagina": "Proba", "titlu": "Replica", "an": 2022, "intrebare": "Unde găsesc lista?", "raspunsuri": [{"text": "Aici.", "adancime": 1, "de_la_intrebator": false}, {"text": "Și în arhivă.", "adancime": 2, "de_la_intrebator": false}]}
+{"id": "9#1", "pagina": "Proba", "titlu": "Steagul […]", "an": 2023, "intrebare": "E bine pus?", "raspunsuri": [{"text": "Da.", "adancime": 1, "de_la_intrebator": false}]}
