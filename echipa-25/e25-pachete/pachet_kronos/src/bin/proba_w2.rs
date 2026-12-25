@@ -4,14 +4,21 @@
 //!
 //! ```text
 //! proba_w2 --parquet train-00000-of-00002.parquet --parquet train-00001-of-00002.parquet --samanta <S> --iesire <dosar gol>
-//!          [--felii 40] [--cuvinte 40000] [--fara afara.tsv] [--octeti-invatati N [--crlf]] [--brut]
+//!          [--felii 40] [--cuvinte 40000] [--fara afara.tsv] [--octeti-invatati N [--crlf] [--octeti-doriti D] [--scrie-invatat F]] [--brut]
 //! ```
 //! 1. Rândurile, în ordinea fișierelor date (unealta lui Kronos le ia în ordinea `sorted`), trec prin aceeași curățare ca
 //!    `wikipedia_ro` (`pachet_kronos::curatare`: normalizare, prea scurte, stricate, dubluri, validarea 1 %). Rămân doar
 //!    textele din `antrenare` — ce a văzut Kronos. `--brut`: textul din parquet așa cum e, fără curățare.
 //! 2. `--octeti-invatati N`: doar începutul lui `antrenare.txt` până la N octeți (amestecul W2 ia **începutul** fiecărei
 //!    surse; N îl dă `info.json` al amestecului), un text numărându-se cu tot cu `\n<|endoftext|>\n` (`--crlf`: fiecare
-//!    `\n` = 2 octeți, ca fișierele scrise pe Windows). Fără N: toată antrenarea.
+//!    `\n` = 2 octeți, ca fișierele scrise pe Windows). Fără N: toată antrenarea. **N trebuie să cadă exact pe sfârșitul
+//!    unui text** (altfel nu e tăietura amestecului: programul refuză, cod 1, fără să scrie nimic, și spune dacă N ar cădea
+//!    exact în celălalt fel de rânduri). Manifestul primește `invatat`: textele, octeții, SHA-256 al bucății (aceeași sumă ca
+//!    a octeților `wikipedia_ro` din `antrenare.txt` al amestecului, dacă copia publică + curățarea noastră dau aceiași
+//!    octeți), primul și ultimul id. `--octeti-doriti D` (`info.json` → `octeti_doriti`): se verifică și cu funcția
+//!    amestecului (`amestec::inceputul(antrenarea, D)`), care trebuie să dea exact N octeți. `--scrie-invatat F`: bucata
+//!    însăși (cei N octeți, ca în `antrenare.txt`), într-un fișier nou (nu scrie peste unul care există), ca alte numărători
+//!    să se facă pe exact textul văzut.
 //! 3. `--fara`: id-urile din prima coloană (de ex. articolele cu `AFARA-automat`) nu intră în felii.
 //! 4. Feliile: texte întregi, fiecare de cel puțin `--cuvinte` cuvinte (`len(text.split())`); se trag `--felii` cu
 //!    `random.Random(S).sample(range(n), k)`.
@@ -25,8 +32,9 @@ use std::path::PathBuf;
 
 use pachet_kronos::curatare::{self, Curatare, Rezultat, SEPARATOR};
 use pachet_kronos::json::Json;
-use pachet_kronos::sha256::sha256_hex;
-use pachet_kronos::{parquet, proba_felii, pyjson};
+use pachet_kronos::proba_felii::Taietura;
+use pachet_kronos::sha256::{hex, sha256_hex, Sha256};
+use pachet_kronos::{amestec, parquet, proba_felii, pyjson};
 
 struct Text {
     id: String,
@@ -43,7 +51,7 @@ fn ruleaza() -> Result<(), String> {
     let a: Vec<String> = std::env::args().skip(1).collect();
     let (mut pq, mut samanta, mut ies, mut k, mut tinta, mut fara, mut octeti_inv) =
         (Vec::new(), None, None, 40u64, 40_000usize, None, None);
-    let (mut crlf, mut brut) = (false, false);
+    let (mut crlf, mut brut, mut doriti, mut scrie_inv) = (false, false, None, None::<PathBuf>);
     let mut i = 0;
     while i < a.len() {
         match a[i].as_str() {
@@ -69,12 +77,31 @@ fn ruleaza() -> Result<(), String> {
             "--cuvinte" => tinta = nr(&v)? as usize,
             "--fara" => fara = Some(v),
             "--octeti-invatati" => octeti_inv = Some(nr(&v)?),
+            "--octeti-doriti" => doriti = Some(nr(&v)?),
+            "--scrie-invatat" => scrie_inv = Some(PathBuf::from(v)),
             x => return Err(format!("argument necunoscut: {}", x)),
         }
         i += 2;
     }
     if pq.is_empty() {
         return Err(String::from("lipsește --parquet"));
+    }
+    if (crlf || doriti.is_some() || scrie_inv.is_some()) && octeti_inv.is_none() {
+        return Err(String::from("--crlf, --octeti-doriti și --scrie-invatat merg doar cu --octeti-invatati N"));
+    }
+    if let Some(f) = &scrie_inv {
+        if f.exists() {
+            return Err(format!("{} există deja: nu scriu peste el", f.display()));
+        }
+    }
+    // bucata scrisă întâi sub alt nume și redenumită doar dacă tăietura e bună (altfel se șterge)
+    let scrie_tmp = scrie_inv.as_ref().map(|f| { let mut t = f.clone().into_os_string(); t.push(".partial"); PathBuf::from(t) });
+    let mut f_inv = match &scrie_tmp {
+        Some(t) => Some(std::io::BufWriter::new(std::fs::File::create(t).map_err(|e| format!("{}: {}", t.display(), e))?)),
+        None => None,
+    };
+    if brut && octeti_inv.is_some() {
+        return Err(String::from("--octeti-invatati nu merge cu --brut (N numără textul curățat)"));
     }
     let samanta = samanta.ok_or("lipsește --samanta (se scrie și în citire.md)")?;
     let ies = ies.ok_or("lipsește --iesire")?;
@@ -92,7 +119,13 @@ fn ruleaza() -> Result<(), String> {
     let mut cur = Curatare::noua(sursa);
     let mut surse = Vec::new();
     let mut texte: Vec<Text> = Vec::new();
-    let (mut octeti_antr, mut oprit_la_n, mut scoase_fara, mut randuri) = (0u64, false, 0u64, 0u64);
+    let (mut octeti_antr, mut scoase_fara, mut randuri) = (0u64, 0u64, 0u64);
+    let mut tai = Taietura::default();
+    let mut suma = Sha256::new();
+    let (mut primul_id, mut ultimul_id, mut primul_neinvatat) = (None::<String>, None::<String>, None::<String>);
+    // pentru `--octeti-doriti`: antrenarea (în felul ales) până la primul text care trece de D, ca s-o taie `inceputul`
+    let mut inceput: Vec<u8> = Vec::new();
+    let mut inceput_gata = false;
     for f in &pq {
         let d = std::fs::read(f).map_err(|e| format!("{}: {}", f, e))?;
         surse.push(Json::obiect(vec![("fisier", Json::Text(pyjson::nume_cale(f))), ("octeti", Json::Int(d.len() as i64)),
@@ -114,15 +147,44 @@ fn ruleaza() -> Result<(), String> {
             } else {
                 match cur.adauga(&curatare::din_coloane(&[&tx])) {
                     Some(Rezultat::Antrenare(o)) => {
-                        let lung = o.len() as u64 + if crlf { o.iter().filter(|&&c| c == b'\n').count() as u64 } else { 0 };
-                        octeti_antr += lung;
+                        let nl = o.iter().filter(|&&c| c == b'\n').count() as u64;
+                        octeti_antr += o.len() as u64 + if crlf { nl } else { 0 };
                         if let Some(n) = octeti_inv {
-                            if octeti_antr > n {
-                                oprit_la_n = true;
+                            let forma = || -> Vec<u8> {
+                                if !crlf {
+                                    return o.clone();
+                                }
+                                let mut v = Vec::with_capacity(o.len() + nl as usize);
+                                for &c in &o {
+                                    if c == b'\n' {
+                                        v.push(b'\r');
+                                    }
+                                    v.push(c);
+                                }
+                                v
+                            };
+                            let intra = tai.adauga(n, o.len() as u64, nl, crlf);
+                            if let Some(d) = doriti {
+                                if !inceput_gata {
+                                    inceput.extend_from_slice(&forma());
+                                    inceput_gata = inceput.len() as u64 > d;
+                                }
                             }
-                        }
-                        if oprit_la_n {
-                            continue;
+                            if !intra {
+                                if primul_neinvatat.is_none() {
+                                    primul_neinvatat = Some(id.clone());
+                                }
+                                continue;
+                            }
+                            let b = forma();
+                            suma.actualizeaza(&b);
+                            if let Some(w) = f_inv.as_mut() {
+                                w.write_all(&b).map_err(|e| e.to_string())?;
+                            }
+                            if primul_id.is_none() {
+                                primul_id = Some(id.clone());
+                            }
+                            ultimul_id = Some(id.clone());
                         }
                         let s = utf8(o, f)?;
                         let fin = s.len() - SEPARATOR.len() - 2;
@@ -138,6 +200,21 @@ fn ruleaza() -> Result<(), String> {
             let cuvinte = text.split_whitespace().count();
             texte.push(Text { id, titlu: ti, text, cuvinte });
         }
+    }
+    // tăietura: N trebuie să cadă exact pe sfârșitul unui text
+    let mut invatat = None;
+    if let Some(w) = f_inv.take() {
+        w.into_inner().map_err(|e| e.to_string())?.sync_all().map_err(|e| e.to_string())?;
+    }
+    let r = taietura(octeti_inv, crlf, doriti, &tai, &mut suma, primul_id, ultimul_id, primul_neinvatat, &inceput);
+    drop(inceput);
+    match (&r, &scrie_tmp, &scrie_inv) {
+        (Ok(_), Some(t), Some(f)) => std::fs::rename(t, f).map_err(|e| format!("{}: {}", f.display(), e))?,
+        (Err(_), Some(t), _) => { let _ = std::fs::remove_file(t); }
+        _ => {}
+    }
+    if let Some(j) = r? {
+        invatat = Some(j);
     }
     // 2. feliile și tragerea
     let cuv: Vec<usize> = texte.iter().map(|t| t.cuvinte).collect();
@@ -194,6 +271,9 @@ fn ruleaza() -> Result<(), String> {
             ("octeti_antrenare", Json::Int(octeti_antr as i64))])));
         man.push(("octeti_invatati", match octeti_inv { Some(x) => Json::Int(x as i64), None => Json::text("toată antrenarea") }));
         man.push(("crlf", Json::Bool(crlf)));
+        if let Some(j) = invatat {
+            man.push(("invatat", j));
+        }
     }
     man.extend(vec![
         ("scoase_fara", Json::Int(scoase_fara as i64)),
@@ -213,6 +293,41 @@ fn ruleaza() -> Result<(), String> {
     let _ = writeln!(e, "proba_w2: {} rânduri · {} texte în {} felii · trase {} felii: {} texte, {} cuvinte",
         randuri, texte.len(), n, sortate.len(), tot_texte, tot_cuv);
     Ok(())
+}
+
+#[allow(clippy::too_many_arguments)]
+fn taietura(octeti_inv: Option<u64>, crlf: bool, doriti: Option<u64>, tai: &Taietura, suma: &mut Sha256,
+            primul_id: Option<String>, ultimul_id: Option<String>, primul_neinvatat: Option<String>, inceput: &[u8])
+            -> Result<Option<Json>, String> {
+    let mut invatat = None;
+    if let Some(n) = octeti_inv {
+        if !tai.exacta(n, crlf) {
+            let celalalt = if crlf { tai.exact_lf } else { tai.exact_crlf };
+            return Err(format!("N = {} nu cade pe sfârșitul niciunui text {} (cel mai aproape: {} o., următorul text se termină la {}){}: \
+                nu e tăietura amestecului, nu scriu nimic", n, if crlf { "cu --crlf" } else { "fără --crlf" }, tai.octeti,
+                tai.granita_urmatoare.map_or(String::from("— (nu mai vine niciunul)"), |g| g.to_string()),
+                if celalalt { if crlf { "; FĂRĂ --crlf cade exact" } else { "; CU --crlf cade exact" } } else { "" }));
+        }
+        let suma_hex = hex(&std::mem::take(suma).termina());
+        let mut c = vec![("texte", Json::Int(tai.texte as i64)), ("octeti", Json::Int(tai.octeti as i64)),
+            ("granita_exacta", Json::Bool(true)),
+            ("n_cade_exact", Json::obiect(vec![("lf", Json::Bool(tai.exact_lf)), ("crlf", Json::Bool(tai.exact_crlf))])),
+            ("sha256", Json::Text(suma_hex.clone())),
+            ("primul_id", primul_id.map_or(Json::Nul, Json::Text)), ("ultimul_id", ultimul_id.map_or(Json::Nul, Json::Text)),
+            ("primul_id_neinvatat", primul_neinvatat.map_or(Json::Nul, Json::Text)),
+            ("granita_urmatoare", tai.granita_urmatoare.map_or(Json::Nul, |g| Json::Int(g as i64)))];
+        if let Some(d) = doriti {
+            let t = amestec::inceputul(inceput, d as usize);
+            let bun = t.len() as u64 == n && tai.la_fel_cu_doriti(n, d) && sha256_hex(&t) == suma_hex;
+            if !bun {
+                return Err(format!("amestec::inceputul(antrenarea, {}) dă {} o., nu N = {}: nu scriu nimic", d, t.len(), n));
+            }
+            c.push(("octeti_doriti", Json::Int(d as i64)));
+            c.push(("inceputul_doriti", Json::text("amestec::inceputul(antrenarea, octeti_doriti) = N octeți, aceeași sumă")));
+        }
+        invatat = Some(Json::obiect(c));
+    }
+    Ok(invatat)
 }
 
 fn main() {

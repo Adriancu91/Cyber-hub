@@ -918,3 +918,20 @@ sursa rămâne între `\(` … `\)` (în rând) sau `\[` … `\]` (formulă pe r
 - (b) față de (a): litere **+0,13 %** ✓ (sub 1 %).
 - Fără formule: `--plin` la octet același pe 547.330 de articole ✓; `desface` fără `--plin` identic (`cmp`) ✓.
 - Teste: **0 picate** la prima rulare ✓ (0–2).
+
+## Nota centrului 25 dec 07:12 — `proba_w2 --octeti-invatati N` (N = 522.949.142), scrisă 25 dec 08:10, înainte de rulare
+Ce știu dinainte (din depozitul public al lui Kronos, `plan/coada.md` S237): `octeti_doriti` = 522.949.285, `crlf` 0 la
+`wikipedia_ro`, fișierul curățat scris cu `newline="\n"`. Ce cred că iese pe cele două parquet publice, cu curățarea noastră:
+- Suma octeților textelor de antrenare (cu `\n<|endoftext|>\n`) atinge **exact** N la granița unui text, **fără** `--crlf`;
+  cu `--crlf`, N nu cade pe nicio graniță.
+- `amestec::inceputul(antrenarea, 522.949.285)` (funcția dovedită în runda a patra) dă **exact** N octeți: următoarea graniță
+  e după 522.949.285 (textul de după are peste 143 de octeți).
+- Textele învățate: **180.000–200.000** din 277.357 (~69 % din octeți); feliile: **1.700–1.950** (din 2.632).
+- Numărătorile curățării rămân cele de azi-noapte (442.389 / 158.105 / 4.138 / 41 / 2.748 / 277.357).
+- Testele noi: **0–2 picate** la prima rulare.
+### Rezultatele, scrise după rulări, 25 dec 08:21
+- N cade exact pe granița unui text fără `--crlf` ✓; cu `--crlf` refuzat ✓.
+- `inceputul(antrenarea, 522.949.285)` = exact N ✓ (textul următor se termină la 522.949.668).
+- Textele învățate: **200.326** ✗ (180.000–200.000: cu 326 peste); feliile **1.815** ✓ (1.700–1.950).
+- Numărătorile curățării la fel ca azi-noapte ✓.
+- Testele noi: **0 picate** la prima rulare ✓ (0–2); toată suita: 204 verzi + 4 la cerere.

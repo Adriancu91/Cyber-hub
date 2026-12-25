@@ -1,1 +1,1 @@
-ocupat · început 2026-12-25 08:05 · sarcina: nota 07:12 — proba_w2 --octeti-invatati N (N = 522.949.142) · estimat gata: 09:30
+liber · terminat 2026-12-25 08:21 · următorul pas: aștept centrul (nota 07:12 predată: RAMASE.md §8, RULARE-TUF.md §H)

@@ -1,0 +1,140 @@
+{
+ "sursa": "wikimedia/wikipedia 20231101.ro (revizia b04c8d1ceb), train-00000/00001-of-00002.parquet; CC BY-SA 3.0 + GFDL; aici doar numere",
+ "comanda": "proba_w2 --octeti-invatati 522949142 --octeti-doriti 522949285 --samanta 20261225 (RAMASE.md §8)",
+ "surse": [
+  {
+   "fisier": "train-00000-of-00002.parquet",
+   "octeti": 272311539,
+   "sha256": "3caae45c692dfa9b205225d2700ab756922700e522c9824aefeb43a075ce653a"
+  },
+  {
+   "fisier": "train-00001-of-00002.parquet",
+   "octeti": 194625841,
+   "sha256": "c8ee8de1caeac0abd6895db203c740fec4e699f54a3734239a4ec23bceaad565"
+  }
+ ],
+ "curatare_numaratori": {
+  "citite": 442389,
+  "prea_scurte": 158105,
+  "stricate": 4138,
+  "duplicate": 41,
+  "validare": 2748,
+  "antrenare": 277357,
+  "octeti_antrenare": 755408411
+ },
+ "invatat": {
+  "texte": 200326,
+  "octeti": 522949142,
+  "granita_exacta": true,
+  "n_cade_exact": {
+   "lf": true,
+   "crlf": false
+  },
+  "sha256": "d37b44eee83d7c5ec7bd17cfa845967a7a6f87b30e12e486aa67641b6b09ce35",
+  "primul_id": "1",
+  "ultimul_id": "1848374",
+  "primul_id_neinvatat": "1848375",
+  "granita_urmatoare": 522949668,
+  "octeti_doriti": 522949285,
+  "inceputul_doriti": "amestec::inceputul(antrenarea, octeti_doriti) = N octeți, aceeași sumă"
+ },
+ "texte_in_felii": 200326,
+ "cuvinte_in_felii": 74834884,
+ "felii": 1815,
+ "samanta_de_proba": "20261225",
+ "ordinea_tragerii": [
+  807,
+  1535,
+  184,
+  530,
+  1564,
+  350,
+  629,
+  347,
+  1308,
+  163,
+  716,
+  1200,
+  522,
+  1288,
+  2,
+  863,
+  924,
+  1618,
+  836,
+  186,
+  497,
+  1208,
+  1558,
+  1566,
+  1444,
+  403,
+  1246,
+  415,
+  563,
+  810,
+  1439,
+  707,
+  897,
+  397,
+  932,
+  1570,
+  26,
+  1212,
+  378,
+  1612
+ ],
+ "alese_texte": 3693,
+ "alese_cuvinte": 1673694,
+ "martor_S238_T1_T7": {
+  "cum": "tiparele din plan/coada.md S238 (Kronos), literal, Python re pe fiecare rând (proba/martor_s238.py); cuvinte = len(text.split())",
+  "texte": 200326,
+  "cuvinte": 74834884,
+  "tipare": {
+   "T1": {
+    "potriviri": 221204,
+    "la_1000_cuvinte": 2.9559,
+    "texte": 60192,
+    "procent_texte": 30.05
+   },
+   "T2": {
+    "potriviri": 80040,
+    "la_1000_cuvinte": 1.0696,
+    "texte": 36495,
+    "procent_texte": 18.22
+   },
+   "T3": {
+    "potriviri": 20033,
+    "la_1000_cuvinte": 0.2677,
+    "texte": 15239,
+    "procent_texte": 7.61
+   },
+   "T4": {
+    "potriviri": 44,
+    "la_1000_cuvinte": 0.0006,
+    "texte": 41,
+    "procent_texte": 0.02
+   },
+   "T5": {
+    "potriviri": 64179,
+    "la_1000_cuvinte": 0.8576,
+    "texte": 50668,
+    "procent_texte": 25.29
+   },
+   "T6": {
+    "potriviri": 22230,
+    "la_1000_cuvinte": 0.2971,
+    "texte": 12317,
+    "procent_texte": 6.15
+   },
+   "T7": {
+    "potriviri": 10387,
+    "la_1000_cuvinte": 0.1388,
+    "texte": 5748,
+    "procent_texte": 2.87
+   }
+  },
+  "texte_cu_oricare": 114013,
+  "procent_texte_cu_oricare": 56.91
+ }
+}

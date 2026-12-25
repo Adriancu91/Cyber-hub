@@ -111,3 +111,7 @@ let pachet = pachet_kronos::reteta::pachet_os(&intrare /* rezultat.json, harta, 
 - Runda 18, formulele (nota 03:41): **`--formule gol|latex`** la `desface --plin` / `wiki_nou --plin` (`<math>`, `<chem>`:
   (a) `[…]`, implicit, sau (b) sursa LaTeX între `\(` … `\)` / `\[` … `\]`; `plin v2`), programul `formule_masura`, `tests/formule.rs`:
   **`FORMULE.md`** (66.465 de formule în 3.770 de articole; numerele în `formule_20261201.json`).
+- Nota 07:12: **`proba_w2 --octeti-invatati N`** doar din textul văzut de Kronos (N = 522.949.142): N trebuie să cadă exact
+  pe un text (altfel refuz), `--octeti-doriti` verificat cu `amestec::inceputul`, `--scrie-invatat` (bucata însăși);
+  `Taietura` în `pachet_kronos::proba_felii`, `tests/proba_w2.rs` (8): `RAMASE.md` §8, `RULARE-TUF.md` §H, numerele în
+  `invatat_w2_20231101.json` (200.326 de texte, SHA-256 `d37b44ee…`).

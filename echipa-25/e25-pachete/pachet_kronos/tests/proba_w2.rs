@@ -97,3 +97,160 @@ fn programul_fara_ids_si_curatarea() {
     }
     std::fs::remove_dir_all(&dir).unwrap();
 }
+
+// --- nota centrului 25 dec 07:12: `--octeti-invatati N` trebuie să cadă exact pe tăietura amestecului -------------------
+
+#[test]
+fn taietura_pe_lungimi() {
+    use pachet_kronos::proba_felii::Taietura;
+    // trei texte de 10, 20, 30 de octeți, cu 2, 3, 4 rânduri; n = 30 (exact după al doilea, fără crlf)
+    let mut t = Taietura::default();
+    let intra: Vec<bool> = [(10, 2), (20, 3), (30, 4)].iter().map(|&(l, r)| t.adauga(30, l, r, false)).collect();
+    assert_eq!(intra, vec![true, true, false]);
+    assert!(t.exacta(30, false) && !t.exacta(30, true) && t.exact_lf && !t.exact_crlf);
+    assert_eq!((t.texte, t.octeti, t.granita_urmatoare), (2, 30, Some(60)));
+    assert!(t.la_fel_cu_doriti(30, 30) && t.la_fel_cu_doriti(30, 59) && !t.la_fel_cu_doriti(30, 60) && !t.la_fel_cu_doriti(30, 29));
+    // aceleași texte cu crlf: sumele 12, 35, 69; n = 35 cade exact doar cu crlf
+    let mut t = Taietura::default();
+    for &(l, r) in &[(10, 2), (20, 3), (30, 4)] {
+        t.adauga(35, l, r, true);
+    }
+    assert!(t.exacta(35, true) && !t.exact_lf && (t.texte, t.octeti) == (2, 35));
+    // n în mijlocul unui text: nu e exact
+    let mut t = Taietura::default();
+    for &(l, r) in &[(10, 2), (20, 3)] {
+        t.adauga(25, l, r, false);
+    }
+    assert!(!t.exacta(25, false) && (t.texte, t.octeti, t.granita_urmatoare) == (1, 10, Some(30)));
+    // n după toate textele (sursa luată întreagă): nu e exact dacă nu e chiar suma, nicio graniță următoare
+    let mut t = Taietura::default();
+    t.adauga(100, 10, 2, false);
+    assert!(!t.exacta(100, false) && t.granita_urmatoare.is_none() && !t.la_fel_cu_doriti(10, 100));
+}
+
+/// Antrenarea `wikipedia_ro` a parquet-ului de probă, făcută cu `curatare::curata` (dovedită la octet cu unealta lui
+/// Kronos în runda a treia), și sfârșiturile textelor ei.
+fn antrenarea_probei() -> (std::path::PathBuf, Vec<u8>, Vec<usize>) {
+    use pachet_kronos::{curatare, parquet};
+    let pq = Path::new(env!("CARGO_MANIFEST_DIR")).join("tests/aur/parquet/gzip_plain.parquet");
+    let d = std::fs::read(&pq).unwrap();
+    let tx: Vec<String> = parquet::coloana_text(&d, "text").unwrap().into_iter().map(|b| String::from_utf8(b).unwrap()).collect();
+    let brute: Vec<String> = tx.iter().map(|t| curatare::din_coloane(&[t])).collect();
+    let r: Vec<&str> = brute.iter().map(|s| s.as_str()).collect();
+    let (a, _, n) = curatare::curata(curatare::sursa("wikipedia_ro").unwrap(), &r);
+    assert_eq!(n.texte_antrenare, 166);
+    let sep = b"\n<|endoftext|>\n";
+    let granite: Vec<usize> = (sep.len()..=a.len()).filter(|&i| &a[i - sep.len()..i] == sep).collect();
+    assert_eq!(granite.len(), 166);
+    (pq, a, granite)
+}
+
+fn cu_n(pq: &Path, extra: &[&str], nume: &str) -> (std::process::Output, std::path::PathBuf) {
+    let ies = std::env::temp_dir().join(format!("proba_w2_n_{}_{}", nume, std::process::id()));
+    let _ = std::fs::remove_dir_all(&ies);
+    std::fs::create_dir_all(&ies).unwrap();
+    let o = Command::new(env!("CARGO_BIN_EXE_proba_w2")).arg("--parquet").arg(pq)
+        .args(["--samanta", "3", "--felii", "2", "--cuvinte", "500"]).args(extra).arg("--iesire").arg(ies.join("p"))
+        .output().unwrap();
+    (o, ies)
+}
+
+#[test]
+fn octeti_invatati_exact() {
+    use pachet_kronos::{amestec, sha256::sha256_hex};
+    let (pq, a, g) = antrenarea_probei();
+    let n = g[99]; // după al 100-lea text
+    let d = n + (g[100] - n) / 2; // „octeții doriți”: între N și sfârșitul textului 101
+    assert_eq!(amestec::inceputul(&a, d).len(), n);
+    let (o, ies) = cu_n(&pq, &["--octeti-invatati", &n.to_string(), "--octeti-doriti", &d.to_string(), "--scrie-invatat",
+        ies_cale("bucata").to_str().unwrap()], "bun");
+    assert!(o.status.success(), "{}", String::from_utf8_lossy(&o.stderr));
+    let bucata = std::fs::read(ies_cale("bucata")).unwrap();
+    assert_eq!(bucata, &a[..n]);
+    let m = std::fs::read_to_string(ies.join("p/manifest.json")).unwrap();
+    for x in [format!("\"octeti_invatati\": {},", n), String::from("\"texte\": 100,"), format!("\"octeti\": {},", n),
+              String::from("\"lf\": true,"), String::from("\"crlf\": false"), format!("\"sha256\": \"{}\"", sha256_hex(&a[..n])),
+              format!("\"granita_urmatoare\": {},", g[100]), format!("\"octeti_doriti\": {},", d),
+              String::from("\"texte_in_felii\": 100,")] {
+        assert!(m.contains(&x), "{} lipsește din\n{}", x, m);
+    }
+    // a doua oară cu același fișier de bucată: refuzat, fără să atingă nimic
+    let (o2, ies2) = cu_n(&pq, &["--octeti-invatati", &n.to_string(), "--scrie-invatat", ies_cale("bucata").to_str().unwrap()], "dublu");
+    assert_eq!(o2.status.code(), Some(1));
+    assert!(!ies2.join("p").exists());
+    assert_eq!(std::fs::read(ies_cale("bucata")).unwrap(), bucata);
+    std::fs::remove_file(ies_cale("bucata")).unwrap();
+    for x in [ies, ies2] {
+        std::fs::remove_dir_all(x).unwrap();
+    }
+}
+
+fn ies_cale(nume: &str) -> std::path::PathBuf {
+    std::env::temp_dir().join(format!("proba_w2_{}_{}.txt", nume, std::process::id()))
+}
+
+#[test]
+fn octeti_invatati_crlf() {
+    let (pq, a, g) = antrenarea_probei();
+    // sfârșitul textului 50 numărat cu `\n` = 2 octeți
+    let n = g[49] + a[..g[49]].iter().filter(|&&c| c == b'\n').count();
+    let f = ies_cale("crlf");
+    let _ = std::fs::remove_file(&f);
+    let (o, ies) = cu_n(&pq, &["--octeti-invatati", &n.to_string(), "--crlf", "--scrie-invatat", f.to_str().unwrap()], "crlf");
+    assert!(o.status.success(), "{}", String::from_utf8_lossy(&o.stderr));
+    let mut asteptat = Vec::new();
+    for &c in &a[..g[49]] {
+        if c == b'\n' {
+            asteptat.push(b'\r');
+        }
+        asteptat.push(c);
+    }
+    assert_eq!(std::fs::read(&f).unwrap(), asteptat);
+    let m = std::fs::read_to_string(ies.join("p/manifest.json")).unwrap();
+    assert!(m.contains("\"texte\": 50,") && m.contains("\"crlf\": true"), "{}", m);
+    // același N fără --crlf: refuzat (N nu cade pe nicio graniță fără crlf), și spune că ar cădea cu --crlf
+    let (o2, ies2) = cu_n(&pq, &["--octeti-invatati", &n.to_string()], "crlf_lipsa");
+    assert_eq!(o2.status.code(), Some(1));
+    assert!(String::from_utf8_lossy(&o2.stderr).contains("CU --crlf cade exact"), "{}", String::from_utf8_lossy(&o2.stderr));
+    assert!(!ies2.join("p").exists());
+    std::fs::remove_file(&f).unwrap();
+    for x in [ies, ies2] {
+        std::fs::remove_dir_all(x).unwrap();
+    }
+}
+
+#[test]
+fn octeti_invatati_refuzuri() {
+    let (pq, a, g) = antrenarea_probei();
+    let f = ies_cale("refuz");
+    let _ = std::fs::remove_file(&f);
+    let cazuri: Vec<(Vec<String>, &str)> = vec![
+        // în mijlocul unui text
+        (vec!["--octeti-invatati".into(), (g[9] + 1).to_string(), "--scrie-invatat".into(), f.to_str().unwrap().into()],
+         "nu cade pe sfârșitul"),
+        // octeții doriți după următoarea graniță: amestecul ar fi tăiat mai târziu
+        (vec!["--octeti-invatati".into(), g[9].to_string(), "--octeti-doriti".into(), g[10].to_string(), "--scrie-invatat".into(),
+              f.to_str().unwrap().into()], "amestec::inceputul"),
+        // octeții doriți înaintea lui N
+        (vec!["--octeti-invatati".into(), g[9].to_string(), "--octeti-doriti".into(), (g[9] - 1).to_string()], "amestec::inceputul"),
+        // N după toată antrenarea (nu e o tăietură)
+        (vec!["--octeti-invatati".into(), (a.len() + 7).to_string()], "nu cade pe sfârșitul"),
+        // fără N
+        (vec!["--crlf".into()], "merg doar cu --octeti-invatati"),
+        (vec!["--octeti-doriti".into(), "5".into()], "merg doar cu --octeti-invatati"),
+        (vec!["--octeti-invatati".into(), g[9].to_string(), "--brut".into()], "nu merge cu --brut"),
+    ];
+    for (i, (extra, mesaj)) in cazuri.iter().enumerate() {
+        let e: Vec<&str> = extra.iter().map(|s| s.as_str()).collect();
+        let (o, ies) = cu_n(&pq, &e, &format!("refuz{}", i));
+        assert_eq!(o.status.code(), Some(1), "cazul {}", i);
+        let err = String::from_utf8_lossy(&o.stderr);
+        assert!(err.contains(mesaj), "cazul {}: {}", i, err);
+        assert!(!ies.join("p").exists(), "cazul {}: a scris dosarul", i);
+        assert!(!f.exists(), "cazul {}: a lăsat bucata", i);
+        let mut pf = f.clone().into_os_string();
+        pf.push(".partial");
+        assert!(!Path::new(&pf).exists(), "cazul {}: a lăsat bucata parțială", i);
+        std::fs::remove_dir_all(ies).unwrap();
+    }
+}

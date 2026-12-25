@@ -149,3 +149,25 @@ proba_w2 --parquet train-00000-of-00002.parquet --parquet train-00001-of-00002.p
   (N = octeții `wikipedia_ro` din `info.json` al amestecului, `--crlf` dacă fișierul a fost scris pe Windows) feliile vin doar
   din ce a văzut. Numărătorile curățării de mai sus ar trebui să fie aceleași cu ale lui `date/ws/curat/wikipedia_ro/info.json`
   al lui Kronos — de verificat de el (nu sunt în hub).
+
+## 8. `proba_w2 --octeti-invatati N` — doar textul pe care l-a învățat Kronos (nota centrului 25 dec 07:12)
+N = **522.949.142** (Kronos S237: `info.json` → `surse.wikipedia_ro.octeti`; `octeti_doriti` = 522.949.285; `crlf` 0).
+- **Ce s-a schimbat:** N trebuie să cadă **exact** pe sfârșitul unui text, altfel programul refuză (cod 1, nimic scris) și
+  spune dacă ar cădea exact în celălalt fel de rânduri (`\n` / `\r\n`). `--octeti-doriti D` verifică și cu funcția
+  amestecului (`amestec::inceputul(antrenarea, D)`, dovedită în runda a patra), care trebuie să dea exact N octeți și aceeași
+  sumă. Manifestul primește `invatat` (texte, octeți, SHA-256 al bucății, primul / ultimul id, granița următoare).
+  `--scrie-invatat F` scrie bucata însăși (cei N octeți, în forma din `antrenare.txt`). Teste: `tests/proba_w2.rs` 8 (4 noi:
+  tăietura pe lungimi, N exact cu bucata la octet egală cu `curatare::curata`, `--crlf`, 7 refuzuri).
+- **MĂSURAT** pe cele două parquet publice (SHA-256 `3caae45c…`, `c8ee8de1…`), cu curățarea noastră (70 s):
+  - N cade **exact** pe granița unui text **fără** `--crlf` (cu `--crlf`: refuzat, cel mai aproape 522.946.887);
+    `inceputul(antrenarea, 522.949.285)` dă **exact** 522.949.142 (textul următor se termină la 522.949.668).
+  - Bucata învățată: **200.326 de texte** (din 277.357 de antrenare; id 1 … 1.848.374), **74.834.884 de cuvinte**,
+    SHA-256 **`d37b44eee83d7c5ec7bd17cfa845967a7a6f87b30e12e486aa67641b6b09ce35`** (aceeași cu `sha256sum` pe fișierul scris).
+  - Feliile: **1.815** (din 2.632); cu sămânța de probă 20261225, cele 40 trase: 3.693 de texte, 1.673.694 de cuvinte.
+- **Ce se poate verifica acum la Kronos (S238):** SHA-256 al octeților 2.241.211.236 … 2.764.160.378 din `antrenare.txt` al
+  amestecului. **Dacă e `d37b44ee…`**, copia publică + curățarea noastră dau la octet textul văzut, iar Laboratorul citește
+  chiar ce a învățat Kronos. Dacă nu, diferența e în curățare sau în copie (de căutat cu primul id care diferă).
+- **Martor pentru S238** (tiparele T1–T7 din sarcina lui Kronos, scrise literal, Python `re` pe fiecare rând, pe bucata
+  refăcută; `invatat_w2_20231101.json`): T1 221.204 potriviri (30,05 % din texte), T2 80.040 (18,22 %), T3 20.033 (7,61 %),
+  T4 44 (0,02 %), T5 64.179 (25,29 %), T6 22.230 (6,15 %), T7 10.387 (2,87 %); cel puțin un tipar: **114.013 texte (56,91 %)**.
+  Pe aceeași bucată, S238 trebuie să dea aceleași cifre (dacă T6 e citit la fel: l-am luat exact cum e scris).

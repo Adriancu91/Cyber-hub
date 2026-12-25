@@ -168,7 +168,7 @@ $R $P/target/release/pricini_goluri $A --top 60 > $D/pricini_goluri.json
 Aceleași variabile ca la E (`F`, `N`, `D`, `P`). Toate trei au rulat aici pe arhivele întregi (timpii în `RAMASE.md`).
 ```sh
 cd $P && git -C $H pull --ff-only && cargo build --release --offline --bin fraze_noi --bin proverbe --bin proba_w2
-cargo test --release --offline --test fraze --test proverbe_dictionar --test proba_w2     # trebuie: 7 + 6 + 4 verzi
+cargo test --release --offline --test fraze --test proverbe_dictionar --test proba_w2     # trebuie: 7 + 6 + 8 verzi
 # F1. pentru fiecare felie citită: doar frazele noi / schimbate, cu o frază de context (feliile întregi: secunde)
 $P/target/release/fraze_noi --nou $N --vechi $F/felie_0001.jsonl [--vechi …] --ids $F/plin-schimbate-wiki-nou.tsv \
    --iesire $F/de_citit > $F/de_citit_sumar.json
@@ -200,3 +200,21 @@ $P/target/release/formule_masura $A --exemple 3 > $D/formule.json
 |---|---|
 | `articole_plin_v2.jsonl`, `articole_plin_latex.jsonl` (au text) | **TUF** |
 | `formule.json` (doar numere) | **hub** |
+
+## H. Proba W2 doar din ce a învățat Kronos (25 dec 2026, nota centrului 07:12; `RAMASE.md` §8)
+Aceleași variabile ca la E (`D` = dosarul cu cele două parquet de la pasul 1, `P`). N și D din `info.json` al amestecului W2
+(Kronos, S237): N = `surse.wikipedia_ro.octeti`, D = `octeti_doriti`. Fișierul curățat e scris cu `\n` (`crlf` 0): **fără `--crlf`**.
+```sh
+cd $P && git -C $H pull --ff-only && cargo build --release --offline --bin proba_w2
+cargo test --release --offline --test proba_w2                 # trebuie: 8 verzi
+# H1. feliile doar din cei 522.949.142 de octeți văzuți (+ bucata însăși, pentru alte numărători; ~70 s, ~1,5 GB RAM)
+$P/target/release/proba_w2 --parquet $D/train-00000-of-00002.parquet --parquet $D/train-00001-of-00002.parquet \
+   --samanta <S> [--fara <lista AFARA-automat>] --octeti-invatati 522949142 --octeti-doriti 522949285 \
+   --scrie-invatat $D/w2_wikipedia_invatat.txt --iesire ~/biblioteca-kronos/citire/w2-proba-40-invatat
+sha256sum $D/w2_wikipedia_invatat.txt   # trebuie: d37b44eee83d7c5ec7bd17cfa845967a7a6f87b30e12e486aa67641b6b09ce35 (522.949.142 o.)
+```
+Dacă N nu cade exact pe sfârșitul unui text (sau `inceputul(…, D)` nu dă N), programul refuză cu cod 1 și nu scrie nimic.
+| ieșire | unde |
+|---|---|
+| `w2_wikipedia_invatat.txt`, `felia-*.jsonl`, `felii.tsv` (au text sau id-uri) | **TUF** |
+| `w2-proba-40-invatat/manifest.json` (doar numere și sume) | **hub** |
