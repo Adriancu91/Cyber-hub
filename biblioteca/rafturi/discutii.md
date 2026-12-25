@@ -6,6 +6,7 @@ bucăți mici, în afara hub-ului; în hub nu e niciun text din surse — doar t
 Programele de probă (martori Python, doar pentru probă): `biblioteca/retete/discutii-en/martor/`.
 
 ## 1. Ce avem deja (treapta 2, română)
+- **Setul care iese din ele (25 dec):** `seturi/conversatie-ro.md`, unealta `unelte/aduna_set`.
 - **Oracolul + Cafeneaua** (catalog 2.1): pe TUF, două scoateri. (a) a Laboratorului: 9.230 de fire, citite toate de
   cititori (`laborator-tuf/biblioteca/citire.md`: la firele lungi PĂSTREZ 12 %, SCOT 24 %, SEMN 64 %, aproape tot
   `INTERN`); (b) a lui `examene` (`examene/conversatie-2/`): 358 + 5.308 fire **după ce a scos tot ce atinge examenul EC-1**.
@@ -18,6 +19,8 @@ Programele de probă (martori Python, doar pentru probă): `biblioteca/retete/di
   70 de ani; în setul de conversație doar dacă vrea Adrian (e limbă de scenă, veche de peste un secol).
 - **ParlaMint-RO** (dezbaterile Parlamentului): **nu există în ParlaMint 5.0** — am citit lista fișierelor din depozitul
   CLARIN.SI (`hdl.handle.net/11356/2004`, 29 de corpusuri, fără RO), ca `examene` la 3.0–4.1. Rămâne gol.
+- **Căutat din nou 25 dec (tura 17):** OpenAssistant în română (200 de mesaje, 2023), traducerea lui automată, ROBINTASC
+  (NC-ND), OIIC (fără română, NC) — toate în `NU-SE-POATE.md`.
 - **Pe scurt: discuție liberă în română dincolo de Wikipedia n-am găsit.** Golul rămâne scris în `ACOPERIRE.md`.
 
 ## 2. Surse noi, în engleză (citite azi)

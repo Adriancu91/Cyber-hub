@@ -25,7 +25,7 @@ lui Adrian, 24 dec 15:46). Numărătoarea în manifest.
 Wikisource (28 de piese, dialog de scenă de peste un secol) → doar dacă vrea Adrian; Wikivoyage RO (sfaturi, nu
 conversație) și Tatoeba (propoziții, deja în datele lui Kronos) → setul „baza”, nu aici.
 
-## 2. Predicția (scrisă înainte de orice rulare, 25 dec 10:55)
+## 2. Predicția (scrisă înainte de orice rulare, 25 dec ~10:40, înaintea programului)
 Numerele de pornire (MĂSURAT de cititori, `laborator-tuf/biblioteca/citire.md`, cu recitirea `OAMENI` din 19:29 adunată
 de mine): **PĂSTREZ 1.095** fire (838 lungi + 257 din rest), **SEMN · INTERN 4.658** (3.276 + 1.382), **SEMN · NUME
 1.161** (1.045 + 116), SEMN · DELICAT 245, SCOT 2.071 — 9.230 în total (SOCOTIT din numărătorile lor; se potrivesc).
@@ -47,7 +47,7 @@ Program de-al nostru, peste fișiere deja pe TUF: **nicio descărcare**. Pe larg
 verdictele + jurnalul + ieșirea sitei + lista examenelor → `set.jsonl` (doar textele intrate, cu partea lor), `afara.tsv`
 (id și motiv, fără text) și `numaratori.json` (doar numere — singurul fișier care vine în hub).
 
-**Proba uneltei (25 dec, 11:10–11:25, MĂSURAT):** 8 teste pe rânduri inventate au trecut din prima rulare; proba de la
+**Proba uneltei (25 dec, ~10:41–10:43, MĂSURAT):** 8 teste pe rânduri inventate au trecut din prima rulare; proba de la
 capăt la capăt (15 rânduri inventate: fiecare regulă o dată, o felie de control, o recitire, un rând stricat) a picat
 întâi pe un singur rând — **greșeala era în datele mele de probă** (am scris în jurnal cuvântul 7 în loc de 6), iar
 programul a spus corect `JURNAL_NEPOTRIVIT`; după îndreptarea jurnalului trece. Pe date adevărate nu e rulat (sunt pe TUF).
