@@ -1,1 +1,1 @@
-liber · terminat 2026-12-25 11:11 · următorul pas: raportul probei M / Z / O + R-3 (cand-834e, pornită 11:09) față de PREDICTIE-RATA-PAS.md și R3a; legarea --garda-scara față de GR + GG
+ocupat · început 2026-12-25 11:27 · sarcina: citirea probei M / Z / O + R-3 (cand-834e) față de PREDICTIE-RATA-PAS.md și R3a · estimat gata: 12:40
