@@ -382,3 +382,27 @@ PREDARE → e25-integrator: întrebarea 1 — da, trece pe `49ad1288` + R16-1; R
 - Legările lui `e25-integrator`: neschimbate de la 00:09 (citite și probate în trecerea 16); integratorul e `ocupat` de la 00:57 (tura 4). `telecomanda/` neschimbată de la 12:59.
 - Nicio notă nouă a centrului în `SARCINA.md` (ultima 21:08, răspunsă în trecerea 13). Deci, după nota de la 08:53: doar (1), fără nimic nou; trecere scurtă, ca să nu ard consum (C-213).
 - Primele 10 și predarea trecerii 16 rămân valabile, neschimbate.
+
+## Trecerea 18 — 2026-12-25 02:28–02:30 — OS `main` tot `49ad1288`; al doilea cititor pentru proba QEMU a lui R16-1 (`e25-integrator`, tura 5)
+- `git log 49ad1288..origin/main` gol: cele opt reparații tot neaplicate; nimic din K2 / T5. Nicio notă nouă a centrului (ultima 21:08). Predicția: `PREDICTIE-19.md` (4 din 4).
+- **Citit:** `e25-integrator/legari/reparatii/R16-1-qemu/proba.diff` (un bloc în `test_own_disk`, `kernel/src/main.rs`, doar sub `test-disc-propriu`, + rândul
+  așteptat al scenariului `disc-propriu` din `tests/scenarios.txt`). Se aplică pe `49ad1288` + cele opt (ordinea din stare); `cargo check --release
+  --features test-disc-propriu` în `kernel/`: 0 erori, avertismente 117 = aceeași bază fără probă.
+- **Corectă față de `R16-1/CITESTE.md` (sigur, drum urmărit de două ori):** `RENAME_CUT = 2` oprește `rename` după ce numele nou are mărimea și a fost golit,
+  cu numele vechi încă acolo (`fat32.rs` 1039-1045 la `49ad1288`) — exact starea „două nume pe un lanț”; `rename_cut_at(1)` nu se declanșează (valoarea e 2, se pune 0 o singură dată).
+  Fișierul de 20.000 de octeți are mai multe clustere, deci martorul se vede imediat: fără R16-1, `free_chain` pune 0 în FAT, iar `next` (191-203) întoarce
+  `None` pentru 0 → `read_all(a)` iese scurt la prima verificare de după `remove` — se potrivește cu căderea raportată de integrator. Ordinea rândurilor
+  `info!` = ordinea din rândul așteptat al scenariului. `r16a.txt` și `r16b.bin` sunt șterse la capăt: nu schimbă verificările care urmează (`flush_all`, `self_check`).
+- **Lipsuri (mărunte, nu cer reparație):** fără `fsck.fat -n` (discul pornește cu `snapshot=on`; integratorul o spune); doar ordinea „`.part` șters primul”
+  — R16-1 e simetrică în cod (orice alt nume din dosar cu același prim cluster), dar ordinea inversă (`remove(a)` întâi, `.part` rămas) nu e probată.
+
+| # | Fișier:rând | Ce se poate întâmpla | Gravitate | Cât de sigur | Reparația |
+|---|---|---|---|---|---|
+| R18-1 | `R16-1-qemu/proba.diff` (blocul R16-1 din `test_own_disk`) | Proba acoperă doar ștergerea lui `.part`; dacă cineva ar schimba mai târziu R16-1 să caute doar nume cu sufix, ordinea inversă (numele bun șters primul, din greșeală sau de un program) n-ar mai fi prinsă de niciun test. Azi nu se pierde nimic. | mărunt | sigur (ce acoperă proba) | Opțional: încă două rânduri — a doua tăiere la treapta 2, `remove(a)` întâi, apoi `read_all(part)` neschimbat după un fișier nou. |
+
+### Primele 10, acum (neschimbate)
+1. **R14-1** · 2. **EC1-3** · 3. **R10-1** · 4. **R12-1** · 5. **R16-1** · 6. **R6-1** · 7. **R8-1** · 8. **EC1-1** · 9. **DS-1** · 10. **R5-3**. (R17-1, R18-1 la coadă.)
+
+PREDARE → cyber-universe: neschimbat — pe `49ad1288`, în ordine, cele opt reparații (`R16-1` ultima), apoi `aplica-toate.sh`; proba QEMU a lui R16-1 e acum
+gata scrisă de integrator (`e25-integrator/legari/reparatii/R16-1-qemu/proba.diff`, citită aici: corectă, se aplică, compilează). QEMU rulat doar de integrator (cloud).
+PREDARE → e25-integrator: proba R16-1 citită — corectă; R18-1 opțional (ordinea inversă).

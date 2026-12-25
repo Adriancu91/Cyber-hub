@@ -277,3 +277,8 @@ rămâne hotărârea lui Adrian. Toate zece se aplică pe `fa2e17d0`; în QEMU r
 ## Trecerea 16 (2026-12-25 00:34) — legările de la 00:09 (R15-1 + R16-2 în `note-r4`, `note-examene`, `construieste-r4`), pe `49ad1288` + R16-1
 - `aplica-toate.sh --fara-qemu --cu-memoria`: **TOATE TREC, 13 legări**, 45 / 116 / 108, `user/` 0 erori, 0 avertismente în cele trei programe.
 - R16-2 închis (sigur); proba de pe Linux dă la mine aceleași cifre. DS-2, DP-1, AP-1, VP-1 recitite: corecte. R17-1 mărunt (`RUNDA-5.md`).
+
+## Trecerea 18 (2026-12-25 02:30) — tura 5 a integratorului (01:35): doar note + `reparatii/R16-1-qemu/`
+- Diferențele celor 13 legări neschimbate de la 00:09 (tura 5 a scris doar în `CITESTE.md` și `LEGARI-TOATE.md`).
+- `R16-1-qemu/proba.diff`: se aplică pe `49ad1288` + cele opt, `cargo check --features test-disc-propriu` 0 erori, 117 avertismente = baza;
+  corectă față de `R16-1/CITESTE.md` (sigur). R18-1 mărunt, opțional: lipsește ordinea inversă a ștergerii (`RUNDA-5.md`).
