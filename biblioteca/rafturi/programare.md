@@ -82,6 +82,9 @@ pentru Python 2.x–3.10 și funcțiile scrise „deprecated” descriu lucruri 
   (1,2 % din documentația Python; MĂSURAT) — numele publice ale celor care au scris codul, ca mulțumire. Nu sunt date
   private, dar sunt nume de oameni (punctul 2) → **Î33**. Notele de versiune PostgreSQL (aceleași nume pe fiecare rând)
   sunt deja afară (regula S1).
+  **25 dec 17:00 — Î33 (a), „mers pe recomandare”:** regula P3 (`doc_text --fara-atribuiri`) scoate **2.278** de paranteze
+  (15.132 de cuvinte; măsurat pe HTML, de aici diferența față de 2.259 numărate pe text), rămân ~25 de nume în alte forme;
+  rularea din nou pe TUF: `retete/programare-en/RETETA-PY-PG.md` §C.
 - Subiecte delicate (punctul 3): niciunul în probe. PostgreSQL are capitole de securitate (parole, criptare) — tehnice. Blogul Go are o postare despre pandemie (2020) — fără sfaturi medicale.
 
 ## 5. Ordinea de citire pentru cititori

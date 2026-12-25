@@ -136,7 +136,7 @@ arhive `manuale-en` sunt aduse și verificate de Laborator (22:17).
 centrului:** dacă centrul spune altfel, se întorc (fiecare e scrisă ca să se poată întoarce: o listă, un semn, o opțiune).
 | # | ce am ales (varianta din `INTREBARI.md`) | ce s-a schimbat |
 |---|---|---|
-| Î33 | (a) — parantezele „(Contributed by …)” din documentația Python se scot prin program (regula P3), cu numărătoarea | **făcut (17:20):** P3 în `doc_text` (`--fara-atribuiri`, 27 de teste, martorul la fel: 2.278 de paranteze, 15.132 de cuvinte); rularea din nou pe TUF: `retete/programare-en/RETETA-PY-PG.md` §C |
+| Î33 | (a) — parantezele „(Contributed by …)” din documentația Python se scot prin program (regula P3), cu numărătoarea | **făcut (17:00):** P3 în `doc_text` (`--fara-atribuiri`, 27 de teste, martorul la fel: 2.278 de paranteze, 15.132 de cuvinte); rularea din nou pe TUF: `retete/programare-en/RETETA-PY-PG.md` §C |
 | Î34 | (a) — *forall x: Calgary* **nu se ia** (`robots.txt` oprește pe nume un robot de antrenare AI); regula pentru toată biblioteca: **R-AI** = un site care oprește pe nume roboții de antrenare AI e citit ca „nu pentru antrenare” | rând în `NU-SE-POATE.md` |
 | Î36 c, d | (1) cele 3 cărți puse pe site după 2022 afară; (2) cele 3 culegeri de ghicitori (Pearson, Stearns) afară | așa a rulat deja Laboratorul (M-59: 33 de cărți, 2.480.797 de cuvinte); rânduri în `NU-SE-POATE.md` |
 | Î37 a, b, c | (a1) capitolul XIII din Boole rămâne, cu semnul `DELICAT`; (b) faptele vechi se iau, cu anul cărții; (c) forma îndreptată de voluntari | nimic de rulat (așa e rețeta G2) |

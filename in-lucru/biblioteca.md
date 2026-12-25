@@ -1,1 +1,1 @@
-ocupat · început 2026-12-25 16:38 · sarcina: HOTARARI (13:03), PREDARE → kronos Wikivoyage, aduna_set (rândurile REZUMAT), Wikisource RO cu curatare (lipirea rândurilor) spre „baza” · estimat gata: 19:30
+liber · terminat 2026-12-25 17:05 · următorul pas: după răspunsul la Î47 PREDARE → kronos (literatură veche RO); rețetele Taskmaster-1 / proba Taskmaster-3; setul conversație după pasul 3 al lui examene
