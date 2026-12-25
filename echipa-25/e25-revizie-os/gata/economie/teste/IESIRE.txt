@@ -19,5 +19,7 @@ DA   19 nefinit + --scara-513 8192 = randul reluat + doua cuvinte -> bun (R12-2)
 DA   20 `(Z) același cu ` --x` înainte de ` --y`` = randul (M) cu cuvintele puse inaintea ultimului (R22-2) (cod 0)
 DA   21 eticheta cu cratima `(Z-R3) același cu ...` = randul (Z) cu cuvantul inaintea ultimului (R24-1) (cod 0)
 DA   22 `același ...` fara eticheta recunoscuta -> eroare, nu un rand pierdut in tacere (R24-1) (cod 2)
+DA   23 eticheta cu cratima pe linia de comanda: `6666666:Z-R3` = doar randul (Z-R3) (R27-1) (cod 0)
+DA   24 doua cereri intr-o lista: M / Z / O + Z-R3 = patru randuri, in ordine (R27-1) (cod 0)
 DA   18 randurile din `## Urmează` nu sunt luate (cod 0)
 TOATE TREC

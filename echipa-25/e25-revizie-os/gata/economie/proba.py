@@ -322,7 +322,8 @@ def main(argv):
             punct = False
             i += 1
             continue
-        m = re.fullmatch(r"([0-9a-f]{7,40})(?::([A-Za-z0-9,]+))?", a)
+        # R27-1: a label may carry a dash, `3c7a01a:Z-R3` (R24-1 reads `(Z-R3)` in the request); before, it was refused here.
+        m = re.fullmatch(r"([0-9a-f]{7,40})(?::([A-Za-z0-9,-]+))?", a)
         if not m:
             die("argument necunoscut: %s" % a)
         wants.append((m.group(1), [x for x in (m.group(2) or "").split(",") if x]))

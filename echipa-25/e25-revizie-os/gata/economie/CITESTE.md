@@ -61,3 +61,7 @@ nu știe dacă o cerere vrea liste separate (ex. M-1 și M-2, „fiecare cu `cea
 - **R22-2:** cererile de forma „(Z) același cu `X` înainte de `Y`” (cererea `8da513c`) sunt citite: X se pune înaintea capătului Y al rândului de bază.
 - Testele: `python3 -I teste/test_proba.py <OS> be9219b 8da513c4 8da513c4 3c7a01ab` → **22 / 22 trec** (`teste/IESIRE.txt`). Pe cererile adevărate: `PROBA-8da513c.txt`, `PROBA-3c7a01a.txt`.
 - R24-1 (25 dec, trecerea 24): o etichetă cu cratimă, `(Z-R3)`, nu era văzută; rândul ei se pierdea fără niciun cuvânt și lista ieșea „GATA” doar cu (Z). Acum `(X-Y)` e etichetă, iar cuvintele de după „același cu / același +” pe care nu le ia nicio etichetă opresc unealta (cod 2), în loc să fie sărite (testele 21, 22).
+## Trecerea 27 (2026-12-25): R27-1
+- **R27-1:** pe linia de comandă o etichetă cu cratimă (`3c7a01a:Z-R3`) era refuzată („argument necunoscut”), deși R24-1 o citea în cerere: un singur rând (Z-R3) nu se putea alege, iar lista „M / Z / O + R-3” (două cereri) nu se putea scoate. Acum `<commit>:Z-R3` merge.
+- Testele: `python3 -I teste/test_proba.py <OS> 738dd068 738dd068 738dd068 738dd068` → **24 / 24** (23 și 24 noi; amândouă picau înainte cu „argument necunoscut”). Lista probei pornite la 11:09: `PROBA-834e.txt` (`8da513c:M,Z,O 3c7a01a:Z-R3 --pe 3c7a01a`, 683 octeți, `60dfd93e…`).
+- Atenție: pe un calculator nou `verifica-rand.py` cere biblioteca Cyber-GPU din `~/.cargo` (`cargo fetch --manifest-path kernel/Cargo.toml` în clona OS); fără ea toate cazurile ies „nu a rulat”.

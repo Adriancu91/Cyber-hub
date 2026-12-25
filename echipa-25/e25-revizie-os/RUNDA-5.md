@@ -605,3 +605,23 @@ apoi, nereverificate la această trecere: R5-2, SC-2, R6-2, R6-3, R17-1, R18-1, 
 
 PREDARE → cyber-universe: pe `738dd068`, `git apply` `reparatii-5/R25-1/reparatie.diff` (sub `echipa-25/e25-revizie-os/`); opționale `R22-3`, `R24-2`,
 apoi `R25-1/reparatie-peste-R24-2.diff`. Probat aici: se aplică, 0 erori, avertismentele = baza. Proba QEMU rămâne a sesiunii OS (oprire + reluare cu `--greutati-o-data`).
+
+## Trecerea 27 — 2026-12-25 11:11–11:17 — OS `main` tot `738dd068`; proba M / Z / O + R-3 pornită pe placă la 11:09 (`cand-834e`)
+Predicția: `PREDICTIE-27.md` (scrisă înaintea rulărilor). Doar citire și rulări pe procesor; nimic în QEMU, nimic pe placă. Siguranța sărită.
+- `main` nemișcat, legările lui `e25-integrator` neschimbate de la 06:57: nimic nou de citit acolo. R25-1 tot nepus.
+- **Codul de pe `cand-834e` = `3c7a01ab` (citit la trecerea 24), la octet: sigur** (`git diff 3c7a01ab cand-834e` gol).
+- **Cele 4 rânduri ale probei (M, Z, O, Z-R3) nu ating punctul 88.000, acordul, modelele sau pachetul: sigur.** `--rata-pe-pas` e primit doar cu `ckpt_every = 0`
+  și fără `--nefinit-unde` (`gpu_i14.rs` r. 18243–18250: altfel „NU A RULAT, nimic trimis”), deci fără reluare: `start = 0` (r. 18363). Drumul urmărit a doua oară (după trecerile 22, 24).
+- **Rândul (O) cu `--greutati-o-data` nu e atins de R25-1: sigur.** Blocajul R25-1 cere `start > 0` (reluare / faza a doua); aici `start = 0`, deci `k == 0` e chiar primul pas.
+- **R27-1 (unealta mea `proba`, mărunt, sigur, reparat):** `3c7a01a:Z-R3` era refuzat pe linia de comandă (cratima lipsea din expresie), deci lista
+  „M / Z / O + Z-R3” nu se putea scoate cu unealta. Reparat (`gata/economie/proba.py`, un caracter); testele 23, 24 noi: azi picau, acum **24 / 24**.
+  Lista probei de acum, scoasă cu unealta: `gata/economie/PROBA-834e.txt` — `ceas 30` · `punct-513` · M · Z · O · Z-R3 · `punct-513`, LF, **683 octeți, `60dfd93e…`**,
+  toate 4 PRIMIT de `ciclu.rs` din `3c7a01ab`. Centrul o poate pune lângă `D:\auto\teste.txt` (dacă sha256 diferă, diferă rândurile sau ordinea).
+
+Predicțiile: P1 DA, P2 DA, P3 DA, P4 DA.
+
+### Primele 10, acum (neschimbate)
+1. **R25-1** (blocaj la reluare / faza a doua) · 2. **R6-1** · 3. **R5-3** · 4. **R24-2** · 5. **R22-3** · apoi R5-2, SC-2, R6-2, R6-3, R17-1, R18-1, R19-1, R27-1 (reparat în unealtă).
+
+PREDARE → cyber-universe: neschimbată — pe `738dd068`, `git apply` `reparatii-5/R25-1/reparatie.diff`; opționale `R22-3`, `R24-2`, apoi `R25-1/reparatie-peste-R24-2.diff`.
+PREDARE → centru: `gata/economie/PROBA-834e.txt` = lista probei pornite la 11:09, ca martor; unealta `proba` acceptă acum etichete cu cratimă (`<commit>:Z-R3`).

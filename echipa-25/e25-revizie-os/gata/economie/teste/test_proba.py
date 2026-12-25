@@ -151,8 +151,15 @@ def main():
                  exact="ceas 30\n" + P + RATA + " --zone-comune --rata-pe-pas\n" + RATA + " --zone-comune --fara-zone-moarte --rata-pe-pas\n" + P)
             case("22 `același ...` fara eticheta recunoscuta -> eroare, nu un rand pierdut in tacere (R24-1)", 2, ["7777777"], pe=PE_R3,
                  has=["acela"])
+            # R27-1: the centre runs M / Z / O (8da513c) and Z-R3 (3c7a01a) in one list; a label with a dash was refused on the
+            # command line (`argument necunoscut: 3c7a01a:Z-R3`), so one row of a request could not be picked alone.
+            case("23 eticheta cu cratima pe linia de comanda: `6666666:Z-R3` = doar randul (Z-R3) (R27-1)", 0, ["6666666:Z-R3"], pe=PE_R3,
+                 exact="ceas 30\n" + P + RATA + " --zone-comune --fara-zone-moarte --rata-pe-pas\n" + P)
+            case("24 doua cereri intr-o lista: M / Z / O + Z-R3 = patru randuri, in ordine (R27-1)", 0, ["5555555:M,Z,O", "6666666:Z-R3"], pe=PE_R3,
+                 exact="ceas 30\n" + P + RATA + " --rata-pe-pas\n" + RATA + " --zone-comune --rata-pe-pas\n" + RATA
+                 + " --zone-comune --greutati-o-data --rata-pe-pas\n" + RATA + " --zone-comune --fara-zone-moarte --rata-pe-pas\n" + P)
         else:
-            print("SARIT 21, 22 (--fara-zone-moarte: da al cincilea argument, un commit OS cu P6-613)")
+            print("SARIT 21 … 24 (--fara-zone-moarte: da al cincilea argument, un commit OS cu P6-613)")
         case("18 randurile din `## Urmează` nu sunt luate", 0, ["3333333"], exact="ceas 10\n" + P + "test-placa --ram-vram --stare-ram\n" + P)
     finally:
         shutil.rmtree(tmp, ignore_errors=True)
