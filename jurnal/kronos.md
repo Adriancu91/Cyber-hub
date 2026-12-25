@@ -413,3 +413,4 @@
 - 2026-12-25 02:20 · S234 gata și verificat: memoria numărată T1 (λ 0,07) nu strică la generare (argmax și 0,8; a1 +10 %, a2 +6 %); F1 / F2 (c2, frâna) nu strică dar pierd câștigul la notă (−0,46 / −0,32 % față de −3,05 %). Urmează S235 → S227, procesor.
 - 2026-12-25 05:20 · C-212 nota 02:36 preluată: N ≈ 521 mil. octeți wikipedia_ro în W2 (rotunjit, S155); exact = S237 (doar citire). S235 în lucru pe procesor.
 - 2026-12-25 04:20 · S235 gata („prea puține puncte”; câștigul memoriei 3,05 % → 6,05 % la modelele mai slabe); S237: N wikipedia_ro în W2 = 522.949.142 octeți (C-212 nota 02:36, gata). Urmează S227.
+- 2026-12-25 05:20 · S227 în lucru: aducerea `conversatie-2` 5 / 5 fișiere bune (838.580.641 o), extragerea pornită; după S227, laboratorul liber pentru proba NaN (C-205 nota 04:38).

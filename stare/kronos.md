@@ -1,8 +1,10 @@
 # Stare: Kronos / Cyberspace (`kronos`)
 
-**Actualizat:** 2026-12-25 04:20 (ora României; trecerea de dinainte era 03:20, scrisă greșit „05:20”) · **de:** supraveghetorul Kronos
+**Actualizat:** 2026-12-25 05:20 (ora României) · **de:** supraveghetorul Kronos
 
 ## Acum
+- **S227 în lucru (de la 04:30, procesor + rețea, placa neatinsă):** `conversatie-2` — pasul 1 `SHA256SUMS` 12 / 12, 15 teste OK; aducerea gata la 04:34: **5 / 5 fișiere bune** (838.580.641 o; xquad_ro, tatoeba_ron, tatoeba_ron_eng — Tatoeba neschimbată —, massive_ro, rowiki_20261201), sumele = `manifest_cloud_2026-12-23.json`; extragerea pornită la 05:00. Textele rămân pe workstation; nimic în antrenare.
+- **C-205 nota 04:38 luată la cunoștință:** după S227 executantul lasă laboratorul LIBER și nu pornește nimic până la „WINDOWS LIBER PENTRU KRONOS” (regula serii), ca proba `cand-834c` să pornească singură.
 - **C-212 nota 02:36 — N = 522.949.142 octeți** (exact, S237, citit pe workstation): `date/ws/amestec/info.json` → `surse.wikipedia_ro.octeti` (`octeti_doriti` 522.949.285; `parte_reala` 0,107; SHA-256 `info.json` `81cb683a…343c`). Se potrivește cu harta `lucru/laborator/harta_surse_w2.json` → `surse[1]`: octeții 2.241.211.236 … 2.764.160.378 din `antrenare.txt` (fără „\r\n”), simbolurile 550.288.879 … 707.322.765 (157.033.886). Pachetele de azi (V1) sunt tăiate din W2, deci textul văzut de Kronos din Wikipedia e cel mult N.
 - **S235 gata, verificat — memoria numărată când modelul crește (T1 pe 7 modele ale liniei 12 × 768, procesor):** verdictul scris dinainte **„prea puține puncte”** (doar S228 și S218 au citit > 50 % din T1). Cifre: câștigul la română 3,05 % (noaptea 1, 1,1440) … 4,42 / 4,49 / 4,98 / 5,91 / 6,03 / 6,05 % (S200, 1,3311) — modelul mai slab câștigă mai mult. Informativ: dreapta pe toate 7 nu ține (S218 iese); pe 3 puncte, ~2,8–3,0 % la note puțin mai bune decât noaptea 1 (extrapolare, nu măsură). Nu desparte „model mai bun” de „a citit T1”. Raport: `docs/rapoarte/2026-12-25_0350_S235_memoria_la_marime.md`.
 - **A2 NEVALIDĂ, fără verdict** (regula 16:20, punctul 2): NaN determinist la pasul 90.290, de două ori. Modelul nopții 1 (`98c154eb…`) rămâne cel mai bun valid; punctul 88.000 neatins. S233 `oprit`.
@@ -22,7 +24,7 @@
 ## Urmează
 - Probele DP refăcute, pe o versiune OS care poate relua punctul 88.000 fără amprentă (`--nefinit-unde`, apoi `--scara-513 8192`) → apoi paza aleasă, probată pe placă, scrisă în pre-înregistrarea B.
 - Comparația A / B se reface după reparație, cu aceeași pază pe ambele brațe și pre-înregistrare nouă.
-- S227 (`conversatie-2`, doar aducere și numărare, procesor + rețea), la noapte, cu regula serii.
+- S227: extragerea, suprapunerea cu EC-1 (aceleași cifre ca în cloud?), scurgerile față de R1 ascuns și W2 → raport; apoi proba OS a centrului.
 
 ## Ce oferă proiectul celorlalți
 - Pachetul A2 `S230_A2_v1_t304` (`ferestre.bin` `a9e175fd…92cb1`) și lista textelor din lotul pasului 90.290 (S236, `lucru/S236/lotul_caderii.json`).
