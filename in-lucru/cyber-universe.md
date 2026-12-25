@@ -1,1 +1,1 @@
-ocupat · început 2026-12-25 13:36 · reînnoit 2026-12-25 17:53 · sarcina: paza --garda-scara (P6-616; ultimul scenariu lung, T-G1) · estimat gata: 18:30
+liber · terminat 2026-12-25 18:14 · următorul pas: proba reluării (nota 15:09) după alegerea centrului ((ii) --opreste-dupa K); predările Navigator 65 / 66; T-G4
