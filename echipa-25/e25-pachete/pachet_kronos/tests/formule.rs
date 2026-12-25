@@ -98,7 +98,7 @@ fn fara_formule_neschimbat_si_desface_de_azi_neatins() {
 #[test]
 fn numele_desfacerii_in_manifest() {
     assert_eq!(desfacere_plin(Formule::Gol), DESFACERE_PLIN);
-    assert!(DESFACERE_PLIN.starts_with("pachet_kronos::plin v3") && DESFACERE_PLIN.ends_with("formule: gol)"));
+    assert!(DESFACERE_PLIN.starts_with("pachet_kronos::plin v4") && DESFACERE_PLIN.ends_with("formule: gol)"));
     assert!(desfacere_plin(Formule::Latex).ends_with("formule: latex)"));
     assert_eq!(Formule::din("latex"), Some(Formule::Latex));
     assert_eq!(Formule::din("LaTeX"), None);

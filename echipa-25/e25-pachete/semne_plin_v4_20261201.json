@@ -1,0 +1,76 @@
+{
+ "ce": "plin v3 -> v4 pe toata arhiva (nota centrului 25 dec 11:55, lista M-61); doar numere, niciun text",
+ "arhiva": {
+  "fisier": "rowiki-20261201-pages-articles-multistream.xml.bz2",
+  "sha256": "5294ee26b1b493ecd9ec214b1d2ce3fdb16282b09f30c4dfba9bdd1ecc8a095d",
+  "articole": 551002
+ },
+ "desfacere": "pachet_kronos::plin v4 (TABELE-SABLOANE.md, peste wikitext v1; formule: gol)",
+ "semne_stricaciuni": [
+  {
+   "fisier": "v3.jsonl",
+   "sha256": "cdde49a2a9c88d29be2fdf95ee83225f0bbd624e28b680200adcdd60d581fda9",
+   "texte": 551002,
+   "texte_cu_semne": 33545,
+   "texte_cu_dublari": 26642,
+   "dublari": 72810,
+   "in_in": 174,
+   "rand_incepe_gol": 25408,
+   "celula_goala": 179716,
+   "goluri": 944276
+  },
+  {
+   "fisier": "v4.jsonl",
+   "sha256": "1d9eeb3963ecb840abdd2831a066643cf0490b417e3a37c036a6eab66a16cd3d",
+   "texte": 551002,
+   "texte_cu_semne": 33449,
+   "texte_cu_dublari": 26576,
+   "dublari": 71875,
+   "in_in": 174,
+   "rand_incepe_gol": 25318,
+   "celula_goala": 179748,
+   "goluri": 914227
+  }
+ ],
+ "cautare_in_plus": {
+  "script": "cautare de lucru (Python, doar numarare)",
+  "randuri_cu_celula_doar_spatii": {
+   "v3": 18663,
+   "v4": 444,
+   "articole_v3": 2805,
+   "articole_v4": 26
+  },
+  "randuri_rowspan_singur": {
+   "v3": 3746,
+   "v4": 240,
+   "articole_v3": 339,
+   "articole_v4": 43
+  }
+ },
+ "articole_schimbate_v3_v4": 20048,
+ "lista_m61": {
+  "articole": 152,
+  "schimbate_v4": 112,
+  "pe_feluri_schimbate": {
+   "valoare dublata": "9/20",
+   "steag / coloana goala": "19/20",
+   "tabel fara cap": "17/20",
+   "infocaseta ca tabel": "20/20",
+   "lista impartita cu |": "20/20",
+   "valoare mutata": "11/18",
+   "rand / celula goala": "11/20",
+   "rest de marcaj": "9/20"
+  },
+  "dublare_primele_20": {
+   "reparate": 5,
+   "cap_dublu_reparat": 1,
+   "scrise_asa_in_sursa": 10,
+   "lasat_intentionat_rowspan": 1,
+   "negasite": 3
+  },
+  "steag_primele_20": {
+   "reparate": 19,
+   "goale_si_in_sursa": 1
+  }
+ }
+}

@@ -169,7 +169,8 @@ fn v3_sort_cu_text_gol_si_drapel_cu_nume() {
 fn v3_coloana_de_steag_goala_iese_si_sub_doua_randuri_de_cap() {
     // capul pe două rânduri (rowspan în cap): coloanele steag / stemă, goale în toate rândurile de date, ies
     let w = "{| class=\"wikitable\"\n! rowspan=\"2\" | Drapel !! rowspan=\"2\" | Stemă !! rowspan=\"2\" | Țara !! colspan=\"2\" | Date\n|-\n! Suprafață !! Populație\n|-\n| {{flagicon|ALB}} || [[Fișier:Stema.svg|20px]] || [[Albania]] || 28.748 || 2.876.591\n|-\n| {{flagicon|AND}} || [[Fișier:Stema2.svg|20px]] || [[Andorra]] || 468 || 77.281\n|}";
-    assert_eq!(desface_plin(w).text, "Țara | Date\nȚara | Suprafață | Populație\nAlbania | 28.748 | 2.876.591\nAndorra | 468 | 77.281");
+    // v4: capul pe două rânduri iese pe unul singur (v3 îl scria de două ori: „Țara | Date” și „Țara | Suprafață | …”)
+    assert_eq!(desface_plin(w).text, "Țara | Date Suprafață | Date Populație\nAlbania | 28.748 | 2.876.591\nAndorra | 468 | 77.281");
 }
 
 #[test]
@@ -205,4 +206,96 @@ fn v3_semne_mecanice() {
     // „și și-a” e o dublare de cuvânt (așa e numărată și greșeala din sursă); cifrele și literele singure nu
     let s = semne("Palestina Palestina\nși și-a");
     assert_eq!(s.dublari, 2);
+}
+
+// v4 (nota centrului 25 dec 11:55, lista cititorilor M-61): câte un test pentru fiecare pricină găsită
+
+#[test]
+fn v4_celula_doar_cu_nbsp_e_goala() {
+    // caseta de început a unui turneu: coloana `&nbsp;` de despărțire iese; valoarea `colspan` rămâne
+    let w = "{|\n!Campioană:\n|&nbsp;\n|colspan=\"9\"|'''{{flagicon|USA}} [[Ana Pop]]'''\n|-\n!Finalistă:\n|&nbsp;\n|colspan=\"9\"|{{flagicon|CHN}} [[Ioana Ion]]\n|}";
+    assert_eq!(desface_plin(w).text, "Campioană: | Ana Pop\nFinalistă: | Ioana Ion");
+    // consiliul comunal: coloana de culoare a partidului și cele patru de „componență” (doar `&nbsp;` colorat) ies
+    let w = "{|\n! &nbsp;\n! Partid\n! Consilieri\n! colspan=\"4\" | Componență\n|-\n| bgcolor=\"#F5FF27\" | &nbsp;\n| [[Partidul Unu]]\n| '''4'''\n| bgcolor=\"#F5FF27\" | &nbsp;\n| bgcolor=\"#F5FF27\" | &nbsp;\n| &nbsp;\n| &nbsp;\n|-\n| bgcolor=\"#000\" | &#160;\n| [[Partidul Doi]]\n| '''1'''\n| &nbsp;\n| &nbsp;\n| &nbsp;\n| &nbsp;\n|}";
+    assert_eq!(desface_plin(w).text, "Partid | Consilieri\nPartidul Unu | 4\nPartidul Doi | 1");
+}
+
+#[test]
+fn v4_randul_doar_cu_rowspan_nu_mai_iese_singur() {
+    // „celula dublată pe rând separat”: rândul cu `rowspan=2` singur, apoi rândul cu restul celulelor
+    let w = "{|\n! Sezon\n! Echipă\n! Goluri\n|-\n|rowspan=2|[[Liga 2016-2017|2016-17]]\n|-\n|[[Fișier:Steag.svg|17px]] [[Echipa A]]\n|19\n|-\n|rowspan=2|2017-18\n|-\n|[[Echipa B]]\n|18\n|}";
+    assert_eq!(desface_plin(w).text, "Sezon | Echipă | Goluri\n2016-17 | Echipa A | 19\n2017-18 | Echipa B | 18");
+    // un rând `rowspan` cu alte celule rămâne cum era
+    let w = "{|\n|rowspan=2|A || 1\n|-\n| 2\n|}";
+    assert_eq!(desface_plin(w).text, "A | 1\nA | 2");
+}
+
+#[test]
+fn v4_capul_pe_doua_randuri_iese_o_data() {
+    let w = "{|\n! rowspan=\"2\" | Film\n! colspan=\"2\" | Încasări\n! rowspan=\"2\" | Buget\n|-\n! SUA\n! Extern\n|-\n| ''[[Filmul unu]]''\n| $111\n| $99\n| $40\n|}";
+    assert_eq!(desface_plin(w).text, "Film | Încasări SUA | Încasări Extern | Buget\nFilmul unu | $111 | $99 | $40");
+    // un singur rând de cap: neschimbat
+    let w = "{|\n! A !! B\n|-\n| 1 || 2\n|}";
+    assert_eq!(desface_plin(w).text, "A | B\n1 | 2");
+}
+
+#[test]
+fn v4_tabelul_de_asezare_cu_o_coloana_iese_ca_text() {
+    // rândul de stemă: imaginea (coloană goală) + numele și descrierea pe paragrafe
+    let w = "Început.\n{|class=\"wikitable\"\n|-valign=\"top\"\n|align=\"right\"|[[Imagine:Blazon X.svg|left|130px]]\n|width=\"100%\"|'''Orașul X'''\n\n* Stema orașului X se descrie astfel: argint.\n|}\nSfârșit.";
+    assert_eq!(desface_plin(w).text, "Început.\n\nOrașul X\n\n Stema orașului X se descrie astfel: argint.\n\nSfârșit.");
+}
+
+#[test]
+fn v4_br_si_listele_din_celula_cu_virgula() {
+    // perechile de jucători: `<br>` între nume → „, ”; steagurile scoase nu mai lasă spații duble
+    let w = "{|\n! Echipa 1 !! Scor\n|-\n| '''[[Ana Pop]] {{flagicon|ROU}}<br />[[Ion Ion]]''' {{flagicon|ROU}} || 2–0\n|}";
+    assert_eq!(desface_plin(w).text, "Echipa 1 | Scor\nAna Pop, Ion Ion | 2–0");
+    // după punctuație sau înaintea unei continuări: spațiu, ca în v3
+    let w = "{|\n! A !! B !! C\n|-\n| Text.<br>Altul || Ana<br>(1901) || Ion<br>a doua linie\n|}";
+    assert_eq!(desface_plin(w).text, "A | B | C\nText. Altul | Ana (1901) | Ion a doua linie");
+}
+
+#[test]
+fn v4_imaginea_cu_apostrofuri_ramase_e_celula_goala() {
+    // găsit la măsura pe arhivă (prima rulare v4): `[[File:…]]'''` lăsa coloana de imagini „plină”, iar rândurile
+    // începeau cu o celulă goală; cu v3 ieșea bine, cu v4 trebuie la fel
+    let w = "{|\n! Imagine !! Nume\n|-\n|[[File:A.jpg|150px]]\n| Pilonul\n|-\n| style=\"text-align:center;\" |[[File:B.jpg|150px]]'''\n| Coșul\n|}";
+    assert_eq!(desface_plin(w).text, "Nume\nPilonul\nCoșul");
+}
+
+#[test]
+fn v4_lista_pusa_pe_doua_coloane_iese_ca_lista() {
+    // un singur rând, fără cap: două coloane de listă → o singură listă, fără ` | ` la mijloc
+    let w = ";Subdistricte\n{|\n| valign=\"top\" |\n* [[Dongshan, Anhui|Dongshan]]\n* [[Huaibin]]\n| valign=\"top\" |\n* [[Chaoyang]]\n* [[Quanshan]]\n|}\nDupă.";
+    assert_eq!(desface_plin(w).text, "Subdistricte\n\n Dongshan\n Huaibin\n Chaoyang\n Quanshan\n\nDupă.");
+}
+
+#[test]
+fn v4_ill_cu_bara_scrisa_ca_sablon() {
+    // `{{ill|en|Țintă{{!}}Text|…}}`: se vede doar textul (v3 scria „Țintă|Text”)
+    let d = desface_plin("A fost subordonat {{ill|en|Corpul 78 Armată (Wehrmacht){{!}}Corpului 78 Armată|LXXVIII Army Corps}} german.");
+    assert_eq!(d.text, "A fost subordonat Corpului 78 Armată german.");
+}
+
+#[test]
+fn v4_sabloanele_de_culoare_afiseaza_textul() {
+    // titlul casetei de turneu: `[[Turneul|{{white|Turneul}}]]` (v3: rândul de titlu ieșea gol și dispărea)
+    let w = "{|\n!colspan=\"12\"|<big>[[Turneul 2024|{{white|Turneul 2024}}]]</big>\n|-\n!Campion:\n|&nbsp;\n|colspan=\"9\"|[[Ana Pop]]\n|}";
+    assert_eq!(desface_plin(w).text, "Turneul 2024\nCampion: | Ana Pop");
+    assert_eq!(desface_plin("Text {{color|red|roșu}} aici.").text, "Text roșu aici.");
+}
+
+#[test]
+fn v4_totalul_colspan_nu_umple_coloana_steagului() {
+    // găsit la măsura pe arhivă: „colspan=2 | Total” peste coloanele steag + stemă nu le face pline în celelalte rânduri
+    let w = "{|\n! Steag !! Stemă !! Nume !! Suprafață\n|-\n| {{flagicon|ALB}} || [[File:A.svg|20px]] || [[Albania]] || 28.748\n|-\n| colspan=\"2\" | Total\n| 50\n| 10.180.000\n|}";
+    assert_eq!(desface_plin(w).text, "Nume | Suprafață\nAlbania | 28.748\nTotal | 50 | 10.180.000");
+}
+
+#[test]
+fn v4_sablonul_de_culoare_inainte_de_bara_e_atribut() {
+    // `| {{Culori/PSD}} | &nbsp;`: șablonul dă culoarea celulei; celula e goală, coloana iese
+    let w = "{|\n! &nbsp;&nbsp;\n! Partid\n! Președinți\n|-\n| {{Politica/culori/PSD}}  | &nbsp;\n| [[Partidul Unu]] (PU)\n| '''17'''\n|}";
+    assert_eq!(desface_plin(w).text, "Partid | Președinți\nPartidul Unu (PU) | 17");
 }

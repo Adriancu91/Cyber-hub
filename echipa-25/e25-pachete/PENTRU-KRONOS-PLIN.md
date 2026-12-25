@@ -1,20 +1,20 @@
 # PENTRU KRONOS — pachetele noi cu textul Wikipediei reparat (`--plin`) (e25-pachete, 25 dec 2026, după „1 da” al lui Adrian, 09:47)
 
 Hotărârea (DECIZII, 25 dec 09:47): pachetele noi se fac cu textul reparat, prin A / B-ul tău între pachetul de azi și cel
-reparat. Foaia spune: **cum se face bucata** (§1–§2), **ce se schimbă la ferestre** (§3), **cum compari cinstit** (§4) și ce
+reparat (din nota centrului 11:55: trei brațe, W2 · A′ · B, la același buget de octeți, §4). Foaia spune: **cum se face bucata** (§1–§2), **ce se schimbă la ferestre** (§3), **cum compari cinstit** (§4) și ce
 rămâne de hotărât (§5). Ce e `--plin`: `TABELE-SABLOANE.md`; ce rămâne marcat `[…]`: `RAMASE.md` §3; formulele: `FORMULE.md`.
 Totul e SIMULARE pe procesor. MĂSURAT = rulat aici, pe arhiva `rowiki-20261201-pages-articles.xml.bz2` (SHA-256 `94929cf0…`)
 și pe cele două parquet publice W2 (`3caae45c…`, `c8ee8de1…`).
 
-## 0. De la ce versiune (nota centrului 25 dec 10:06) — **doar `pachet_kronos::plin v3`**
-Pachetul se face cu `desface --plin` / `wiki_nou --plin` / `w2_plin` de la **v3** (crate-ul din hub de la 25 dec 11:39; câmpul
-`desfacere` din manifeste trebuie să scrie `pachet_kronos::plin v3`). **v2 nu pleacă**: aducea dublări noi („în în maghiară”,
-„Palestina Palestina”) și coloane goale în tabele (`SEMNE.md` §1). Cât a rămas, MĂSURAT pe bucata (a) reparată (B, mai jos), v2 → v3:
-„în în” 961 → **22**, rânduri de tabel care încep cu o celulă goală 10.756 → **7.361**, celule goale în mijloc 29.032 → 25.464
-(cele mai multe goale și în sursă), dublări „X X” 15.262 → 14.156 (cu nume adevărate și greșeli din sursă). Ce n-a reparat
-v3 (tabele deschise de șabloane, codurile din imagini, țara din steag): `SEMNE.md` §3. Cifrele mai jos sunt ale lui v2;
-pentru v3, bucata B: **194.514 texte, 607.715.576 octeți** (−0,02 %), `antrenare.txt` SHA-256 `bf76a8a2…`, aceeași parte
-văzută (`d37b44ee…`); simbolurile nu le-am numărat din nou (diferența de octeți e sub 0,02 %).
+## 0. De la ce versiune (notele centrului 25 dec 10:06 și 11:55) — **doar `pachet_kronos::plin v4`**
+Pachetul se face cu `desface --plin` / `wiki_nou --plin` / `w2_plin` de la **v4** (crate-ul din hub de la 25 dec, sesiunea
+a douăzeci și patra; câmpul `desfacere` din manifeste trebuie să scrie `pachet_kronos::plin v4`). **v2 și v3 nu pleacă.**
+v3 a închis dublările „în în” / „Palestina Palestina” (`SEMNE.md` §1–§2); v4 închide ce au găsit cititorii în lista M-61
+(`SEMNE.md` §5): celulele `&nbsp;` ale casetelor și ale consiliilor, rândul „rowspan singur” scris de două ori, capul pe două
+rânduri scris de două ori, tabelele de așezare (stema, listele pe coloane), despărțitorul dintre perechi. Din primele 20 de
+„dublări” ale cititorilor, 10 sunt scrise așa în sursă: nu le repară nicio desfacere. Ce n-a reparat nici v4 (tabele deschise
+de șabloane, codurile din imagini, țara din steag): `SEMNE.md` §3. Cifrele de la §2 sunt ale lui v2 / v3 (diferența de octeți
+v2 → v3 sub 0,02 %; v3 → v4 pe toată arhiva: `semne_plin_v4_20261201.json`); bucata B **se face din nou cu v4** înainte de pachet.
 
 ## 1. Un pachet are două bucăți de Wikipedia
 - **(a) `wikipedia_ro` din W2** — ce ai învățat deja: 200.326 de texte, N = 522.949.142 octeți, **157.033.886 de simboluri**
@@ -77,23 +77,29 @@ cu W2 mult mai mult decât A′ (29,5 % texte identice).
 - **Ponderile:** cu `--amestec natural`, ponderea fiecărei grupe e `parte_reala` din hartă, deci **crește singură** partea
   Wikipediei. Pentru A / B dă ponderile **scrise** (`g=v,…`), aceleași în ambele brațe; altfel compari și alt amestec.
 - `--buget octeti` ține octeții lui A (aceeași parte din amestecul W2), dar cu **o treime mai puține articole** (131.145 în
-  loc de 200.326) și +1,8 % simboluri; `--buget texte` ține articolele, cu +16 % octeți. Propunerea mea pentru A / B:
-  `--buget texte` cu ponderile scrise (aceleași articole, aceeași parte a Wikipediei în ferestre), ca singura diferență
-  să fie textul.
+  loc de 200.326) și +1,8 % simboluri; `--buget texte` ține articolele, cu +16 % octeți. Propunerea de acum (nota
+  centrului 11:55, §4): **`--buget octeti`** pentru toate brațele, cu ponderile scrise; `--buget texte` doar ca braț în plus.
 
-## 4. Compararea cinstită A / B (de scris de tine înainte, cum cere centrul: aceeași rețetă, același buget, aceleași note)
-1. **Brațele:** A = pachetul de azi; B = același pachet cu bucățile (a) și (b) reparate. Dacă vrei să știi cât e repararea și
-   cât e textul din 2026: și **A′** (bucata (a) din 2026, desfacerea de azi). A′ → B = doar repararea; A → A′ = textul din 2026 desfăcut
-   cu unealta noastră (reviziile noi + altă desfacere decât W2, nu doar reviziile).
+## 4. Compararea cinstită (nota centrului 25 dec 11:55): **trei brațe, același buget de octeți**
+1. **Brațele**, toate cu bucata (a) la **același buget de octeți** D = 522.949.285 (`w2_plin --buget octeti`, partea Wikipediei
+   din amestec ca azi), restul pachetului la octet același:
+   - **W2** = pachetul de azi (textul W2 din 2023, desfăcut de altă unealtă): 200.326 de texte;
+   - **A′** = aceleași id-uri, revizia din 2026, **desfacerea de azi** (fără `--plin`): 146.529 de texte, 155.396.182 simboluri (§2);
+   - **B** = aceleași id-uri, revizia din 2026, **`--plin` v4**: **131.307 texte, 522.948.981 o., 159.767.688 simboluri**, 29.791 cu `[…]`
+     (MĂSURAT cu v4, `w2_plin_v4_20261201.json`; `antrenare.txt` SHA-256 `4a1bcac4…`, validare 2.696 de texte, `c13c1265…`).
+   **A′ → B = doar repararea** (aceleași revizii, aceeași unealtă de citire a arhivei); **W2 → A′ = vârsta reviziilor** (+ felul
+   de desfacere al W2 față de al nostru). Drumul exact R2 (istoricul) nu trebuie pentru asta (nota centrului 11:55); rămâne
+   scris la §2, de cerut doar dacă arăți că fără el nu poți judeca.
 2. **Același tot:** rețeta (straturi, lățime, `lot`, `adunare`, pași, minute), startul, sămânța ferestrelor, **ponderile
-   scrise**, restul surselor la octet aceleași. `verifica_noapte` pe fiecare braț.
-3. **Aceeași validare pentru toți:** măsoară fiecare model pe **toate** mulțimile: W2 validare (textul vechi), validarea lui
-   A′ și a lui B (aceleași ~2.700 de articole, cu `--impartire veche`), celelalte surse, examenele tale. Nicio mulțime nu e a
-   unui singur braț.
-4. **Aceeași unitate:** pe texte diferite, pierderea se compară pe **literă** (biți / caracter), nu pe simbol (B are 3,25
-   octeți pe simbol, A 3,33).
-5. **Semințe:** cel puțin două pe braț; o diferență sub împrăștierea dintre semințe = „nu se vede”, nu „B e mai bun”.
-6. Golurile: un braț C = B fără textele cu `[…]` (sau fără frazele cu `[…]`) arată dacă semnul ajută sau încurcă.
+   scrise** (`g=v,…`, aceleași în toate trei), restul surselor la octet aceleași. `verifica_noapte` pe fiecare braț.
+3. **Aceeași validare pentru toți:** fiecare model pe **toate** mulțimile: validarea W2 (textul vechi), validarea lui A′ și a lui
+   B (aceleași ~2.700 de articole, `--impartire veche`), celelalte surse, examenele tale. Nicio mulțime nu e a unui singur braț.
+4. **Aceeași unitate:** pierderea pe **literă** (biți / caracter), nu pe simbol (texte diferite, tokenizare diferită).
+5. **Semințe:** cel puțin două pe braț; o diferență sub împrăștierea dintre semințe = „nu se vede”.
+6. Cu același buget de octeți, B are **mai puține articole** decât A′ (131.307 față de 146.529: texte mai lungi): dacă B câștigă,
+   câștigă cu mai puține articole; dacă vrei „aceleași articole”, al patrulea braț B-texte (`--buget texte`, v4: 194.568 de texte,
+   607.767.986 o., 186.758.131 simboluri, `874c11bf…`) — dar atunci B are +16 % octeți.
+7. Golurile: un braț C = B fără textele cu `[…]` arată dacă semnul ajută sau încurcă (opțional).
 
 ## 5. Ce rămâne de hotărât (al tău / al lui Adrian)
 R1 (azi, fără descărcări noi) sau R2 (exact, cere „da” + lucru); `--buget texte` sau `octeti`; `--lipsa veche` sau

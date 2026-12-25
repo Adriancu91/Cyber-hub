@@ -252,3 +252,21 @@ $R $P/target/release/fraze_noi --nou $D/articole_plin_v3.jsonl --vechi <felii v2
 |---|---|
 | `articole_plin_v3.jsonl` | TUF |
 | `semne_v3.json` (doar numere) | **hub** |
+
+## K. Desfacerea plină v4 (25 dec 2026, nota centrului 11:55, lista M-61; `SEMNE.md` §5)
+Tot ce s-a desfăcut cu `--plin` v2 / v3 se reface cu v4 înainte să plece la Kronos (3,64 % din articole se schimbă față de v3). ~5 min.
+```sh
+cd $P && git -C $H pull --ff-only && cargo build --release --offline --bin desface --bin semne_stricaciuni --bin fraze_noi
+cargo test --release --offline --test plin                    # trebuie: 31 verzi
+$R $P/target/release/desface --plin $A > $D/articole_plin_v4.jsonl
+$R $P/target/release/semne_stricaciuni $D/articole_plin_v3.jsonl $D/articole_plin_v4.jsonl > $D/semne_v4.json
+# pe arhiva 20261201 trebuie: sha256 v3 cdde49a2…, v4 1d9eeb39…; „rand_incepe_gol” 25408 → 25318, „goluri” 944276 → 914227
+$R $P/target/release/fraze_noi --nou $D/articole_plin_v4.jsonl --vechi <felii v3> --iesire <dosar gol>   # cititorii: doar ce s-a schimbat
+```
+Pentru cititori: din cele 1.110 rânduri STRICAT ale M-57, recitiți întâi felurile „steag / coloană goală”, „infocasetă ca
+tabel”, „listă împărțită cu |”, „valoare dublată” (rândul „rowspan” și capul dublu) cu `fraze_noi`; o „dublare” care e scrisă
+așa și în wikitext (`SEMNE.md` §5.2: 10 din primele 20) e greșeala sursei, nu a desfacerii — semnul de pus: `SURSA`, nu `STRICAT`.
+| ieșire | unde |
+|---|---|
+| `articole_plin_v4.jsonl` | TUF |
+| `semne_v4.json` (doar numere) | **hub** |

@@ -18,13 +18,13 @@ use alloc::vec::Vec;
 use crate::wikitext;
 
 /// Ce scriu programele la `desfacere` când folosesc desfacerea plină.
-pub const DESFACERE_PLIN: &str = "pachet_kronos::plin v3 (TABELE-SABLOANE.md, peste wikitext v1; formule: gol)";
+pub const DESFACERE_PLIN: &str = "pachet_kronos::plin v4 (TABELE-SABLOANE.md, peste wikitext v1; formule: gol)";
 
 /// Ce scriu programele la `desfacere` pentru felul de formule ales (`--formule gol|latex`, nota centrului 25 dec 03:41).
 pub fn desfacere_plin(f: Formule) -> &'static str {
     match f {
         Formule::Gol => DESFACERE_PLIN,
-        Formule::Latex => "pachet_kronos::plin v3 (TABELE-SABLOANE.md, peste wikitext v1; formule: latex)",
+        Formule::Latex => "pachet_kronos::plin v4 (TABELE-SABLOANE.md, peste wikitext v1; formule: latex)",
     }
 }
 
@@ -425,7 +425,17 @@ fn r_ill_wd(p: &Parametri) -> Option<String> {
     numit(p, "3").or_else(|| numit(p, "text")).or_else(|| p.poz.get(2).map(|x| String::from(x.trim())).filter(|x| !x.is_empty()))
 }
 fn r_ill(p: &Parametri) -> Option<String> {
-    param(p, 4).or_else(|| param(p, 2))
+    // v4 (M-57, „rest de legătură cu bară, textul legăturii dublat”): `{{ill|en|Țintă{{!}}Text afișat|…}}` — titlul
+    // local poate purta textul de afișat după `{{!}}`, ca o legătură `[[Țintă|Text]]`: se vede doar textul
+    param(p, 4).or_else(|| param(p, 2)).map(|t| dupa_bara(&t))
+}
+
+/// Partea de după ultimul `{{!}}` (bara scrisă ca șablon), dacă e.
+fn dupa_bara(t: &str) -> String {
+    match t.rfind("{{!}}") {
+        Some(k) if !t[k + 5..].trim().is_empty() => String::from(t[k + 5..].trim()),
+        _ => String::from(t),
+    }
 }
 fn r_data(p: &Parametri) -> Option<String> {
     let a = param(p, 1)?;
@@ -660,6 +670,9 @@ pub fn regula(n: &str) -> Option<Regula> {
         "Dts" => r_data,
         "Percentage bar" => r_procent,
         "Limba" => r_limba,
+        // v4 (M-57, „titlul casetei lipsește”): șabloanele de culoare a textului afișează textul
+        "White" | "Black" | "Alb" | "Negru" => r_p1,
+        "Color" | "Colour" | "Culoare" | "Font color" => r_p2,
         _ => {
             // `{{hu|…}}`, `{{gr|…}}`: „în maghiară …”; `{{lang-en|…}}`: „engleză …”
             let mic: String = n.chars().flat_map(|c| c.to_lowercase()).collect();
@@ -823,6 +836,22 @@ fn atribut_numar(attr: &str, nume: &str) -> usize {
     d.parse::<usize>().ok().filter(|&n| (1..=500).contains(&n)).unwrap_or(1)
 }
 
+/// Textul e doar unul sau mai multe șabloane `{{…}}` (și spații)?
+fn doar_sabloane(a: &str) -> bool {
+    let t = a.trim();
+    if !t.starts_with("{{") {
+        return false;
+    }
+    let mut rest = String::from(t);
+    for b in bucati(t).iter().rev() {
+        if b.fel != Fel::Sablon {
+            return false;
+        }
+        rest.replace_range(b.a..b.z, "");
+    }
+    rest.trim().is_empty()
+}
+
 /// O celulă: (atributele, conținutul). Atributele sunt partea dinaintea unui `|` singur de pe nivelul de sus, dacă nu
 /// conține legături sau șabloane.
 fn celula(x: &str) -> (&str, &str) {
@@ -832,20 +861,73 @@ fn celula(x: &str) -> (&str, &str) {
         if !a.contains("[[") && !a.contains("{{") && (a.contains('=') || a.trim().is_empty()) {
             return (a, &x[a.len() + 1..]);
         }
+        // v4: partea dinainte e doar un șablon (`| {{culori partide/PSD}} | &nbsp;`): analizorul îl desface înaintea
+        // tabelului, deci e tot o listă de atribute (culoarea celulei), nu text
+        if doar_sabloane(a) && !x[a.len() + 1..].trim().is_empty() {
+            return ("", &x[a.len() + 1..]);
+        }
     }
     ("", x)
 }
 
 /// Textul unei celule: șabloanele desfăcute, `<br>` → spațiu, rândurile lipite (fără semnele de listă de la început).
 fn text_celula(c: &str, st: &mut Stare, adanc: usize) -> String {
-    let t = sabloane_plin(c, st, adanc + 1, true);
+    turteste(&sabloane_plin(c, st, adanc + 1, true))
+}
+
+/// O celulă care are doar spații, `&nbsp;` și rudele lui (v4: Laboratorul, M-57 — „caseta de început cu o coloană goală”,
+/// „celule goale în plus” la consiliile comunelor: celulele `| &nbsp;` de despărțire sau de culoare a partidului).
+fn doar_spatii(t: &str) -> bool {
+    let mut r = String::from(t);
+    for e in ["&nbsp;", "&#160;", "&#xa0;", "&#xA0;", "&ensp;", "&emsp;", "&thinsp;", "&zwj;", "&zwnj;"] {
+        r = r.replace(e, "");
+    }
+    // apostrofurile singure (bold / cursiv rămas fără text, `[[Fișier:…]]'''`) nu sunt text
+    r.chars().all(|c| c.is_whitespace() || matches!(c, '\'' | '\u{a0}' | '\u{200b}' | '\u{2002}' | '\u{2003}' | '\u{2009}'))
+}
+
+/// Textul unei celule păstrat pe paragrafe (v4, tabelul de așezare cu o singură coloană plină): `<br>` → rând nou,
+/// liniile orizontale scoase, semnele de listă lăsate pentru pașii de după.
+fn bloc_celula(t: &str) -> String {
+    let mut o = String::with_capacity(t.len());
+    let m: Vec<u8> = t.bytes().map(|b| b.to_ascii_lowercase()).collect();
+    let mut i = 0;
+    while i < t.len() {
+        if m[i..].starts_with(b"<br") && matches!(m.get(i + 3), Some(b' ' | b'/' | b'>')) {
+            if let Some(k) = t[i..].find('>') {
+                o.push('\n');
+                i += k + 1;
+                continue;
+            }
+        }
+        let c = t[i..].chars().next().unwrap();
+        o.push(c);
+        i += c.len_utf8();
+    }
+    let r: Vec<&str> = o
+        .split('\n')
+        .map(|r| r.trim())
+        .filter(|r| !(r.len() >= 4 && r.bytes().all(|c| c == b'-')))
+        .collect();
+    String::from(r.join("\n").trim())
+}
+
+/// Semnul temporar pentru un `<br>` dintr-o celulă (zona privată), ca la lipire să se știe că acolo era o despărțire.
+const F_BR: char = '\u{F010B}';
+
+/// Rândurile unei celule lipite pe un rând. v4 (M-57, „perechile nu au despărțitor”, „listele din celule lipite”): după
+/// un `<br>` sau între elementele unei liste din celulă vine `, ` (dacă bucata de dinainte nu se termină deja cu un semn
+/// de punctuație și dacă cea de după începe cu literă mare, cifră sau ghilimele); un rând care doar continuă textul se lipește cu un spațiu, ca în v3. Spațiile duble rămase după un
+/// steag scos se strâng; spațiul de lângă apostrofurile de la margini (`'''␣Coco Gauff'''`) iese.
+fn turteste(t: &str) -> String {
     let mut fara_br = String::with_capacity(t.len());
     let m: Vec<u8> = t.bytes().map(|b| b.to_ascii_lowercase()).collect();
     let mut i = 0;
     while i < t.len() {
         if m[i..].starts_with(b"<br") && matches!(m.get(i + 3), Some(b' ' | b'/' | b'>')) {
             if let Some(k) = t[i..].find('>') {
-                fara_br.push(' ');
+                fara_br.push('\n');
+                fara_br.push(F_BR);
                 i += k + 1;
                 continue;
             }
@@ -856,22 +938,92 @@ fn text_celula(c: &str, st: &mut Stare, adanc: usize) -> String {
     }
     let mut o = String::new();
     for r in fara_br.split('\n') {
-        let r = r.trim();
+        let dupa_br = r.starts_with(F_BR);
+        let r = fara_imagini_in_fata(r.trim_start_matches(F_BR)).trim();
         if r.len() >= 4 && r.bytes().all(|c| c == b'-') {
             continue; // linia orizontală
         }
         // semnele de listă de la începutul unui rând din celulă, doar dacă după ele mai e ceva („#” singur rămâne)
         let fara = r.trim_start_matches(['*', '#', ':', ';']).trim();
+        let lista = !fara.is_empty() && fara.len() < r.len() && r.starts_with(['*', '#']);
         let r = if fara.is_empty() { r } else { fara };
         if r.is_empty() {
             continue;
         }
         if !o.is_empty() {
-            o.push(' ');
+            let ultim = o.trim_end_matches(['\'', ' ']).chars().last();
+            let punct = ultim.is_some_and(|c| matches!(c, '.' | ',' | ';' | ':' | '!' | '?' | '–' | '-' | '(' | '/' | '|'));
+            // doar înaintea unei bucăți care începe ca un element nou (literă mare, cifră, ghilimele), nu ca o continuare
+            // („Ana<br>(1901)”, „Ion<br>a doua linie” rămân cu spațiu)
+            let nou = r.trim_start_matches(['\'', '[', ' ']).chars().next().is_some_and(|c| c.is_uppercase() || c.is_ascii_digit() || c == '„' || c == '"');
+            if (dupa_br || lista) && !punct && nou {
+                o.push_str(", ");
+            } else {
+                o.push(' ');
+            }
         }
         o.push_str(r);
     }
-    o
+    strange_spatii(&o)
+}
+
+/// O imagine (steag, stemă) la începutul unei bucăți de celulă iese aici (v4), ca să nu lase un spațiu sau o virgulă în
+/// față după pasul legăturilor.
+fn fara_imagini_in_fata(t: &str) -> &str {
+    let mut o = t.trim_start();
+    loop {
+        let m: String = o.chars().take(12).flat_map(|c| c.to_lowercase()).collect();
+        if !["[[fișier:", "[[file:", "[[imagine:", "[[image:"].iter().any(|p| m.starts_with(p)) {
+            return o;
+        }
+        let b = o.as_bytes();
+        let (mut ad, mut k) = (0i32, 0);
+        while k + 1 < b.len() {
+            if b[k] == b'[' && b[k + 1] == b'[' {
+                ad += 1;
+                k += 2;
+            } else if b[k] == b']' && b[k + 1] == b']' {
+                ad -= 1;
+                k += 2;
+                if ad == 0 {
+                    break;
+                }
+            } else {
+                k += 1;
+            }
+        }
+        if ad != 0 {
+            return o;
+        }
+        o = o[k..].trim_start();
+    }
+}
+
+/// Spațiile duble → unul; spațiul dintre apostrofurile de la începutul / sfârșitul celulei și text iese.
+fn strange_spatii(t: &str) -> String {
+    let mut o = String::with_capacity(t.len());
+    let mut sp = false;
+    for c in t.chars() {
+        if c == ' ' {
+            if !sp {
+                o.push(' ');
+            }
+            sp = true;
+        } else {
+            sp = false;
+            o.push(c);
+        }
+    }
+    let mut o = String::from(fara_imagini_in_fata(&o));
+    let ap = o.len() - o.trim_start_matches('\'').len();
+    if ap >= 2 && o[ap..].starts_with(' ') {
+        o.remove(ap);
+    }
+    let ap = o.len() - o.trim_end_matches('\'').len();
+    if ap >= 2 && o[..o.len() - ap].ends_with(' ') {
+        o.remove(o.len() - ap - 1);
+    }
+    String::from(o.trim())
 }
 
 /// Un semn de la începutul unui rând de tabel care ar fi luat drept semn de listă sau de titlu: ferit (zona privată).
@@ -957,11 +1109,22 @@ fn tabel(t: &str, st: &mut Stare, adanc: usize) -> Option<String> {
     if !curent.is_empty() {
         randuri.push(curent);
     }
-    // grila: rowspan umplut în jos, colspan sărit. Celula: (coloana, câte coloane, text, e de cap, e purtată de un
-    // rowspan de mai sus)
-    type Cel = (usize, usize, String, bool, bool);
+    // grila: rowspan umplut în jos, colspan sărit
+    #[derive(Clone)]
+    struct Cel {
+        col: usize,
+        cs: usize,
+        /// câte rânduri ține (`rowspan`); 1 la copiile purtate
+        rs: usize,
+        text: String,
+        /// textul pe paragrafe (v4, tabelul cu o singură coloană plină)
+        bloc: String,
+        cap: bool,
+        purtata: bool,
+    }
     let mut purtate: Vec<(usize, usize, String, bool)> = Vec::new(); // (coloana, rânduri rămase, text, de cap)
     let mut iesire: Vec<String> = Vec::new();
+    let are_titlu = titlu.is_some();
     if let Some(tl) = titlu {
         let t = text_celula(&tl, st, adanc);
         if !t.is_empty() {
@@ -974,7 +1137,7 @@ fn tabel(t: &str, st: &mut Stare, adanc: usize) -> Option<String> {
         let mut col = 0;
         let pune_purtate = |col: &mut usize, celule: &mut Vec<Cel>, purtate: &mut Vec<(usize, usize, String, bool)>| {
             while let Some(p) = purtate.iter_mut().find(|p| p.0 == *col && p.1 > 0) {
-                celule.push((*col, 1, p.2.clone(), p.3, true));
+                celule.push(Cel { col: *col, cs: 1, rs: 1, text: p.2.clone(), bloc: p.2.clone(), cap: p.3, purtata: true });
                 p.1 -= 1;
                 *col += 1;
             }
@@ -982,17 +1145,20 @@ fn tabel(t: &str, st: &mut Stare, adanc: usize) -> Option<String> {
         for (c, cap) in rand {
             pune_purtate(&mut col, &mut celule, &mut purtate);
             let (attr, cont) = celula(&c);
-            let mut text = text_celula(cont, st, adanc);
-            // o celulă care după desfacere nu mai are nimic (doar o imagine, un steag) e goală
-            if text.contains(['[', '{', '<']) && wikitext::desface(&text).trim().is_empty() {
+            let desfacut = sabloane_plin(cont, st, adanc + 1, true);
+            let mut text = turteste(&desfacut);
+            let mut bloc = bloc_celula(&desfacut);
+            // o celulă care după desfacere nu mai are nimic (doar o imagine, un steag, un `&nbsp;`) e goală
+            if doar_spatii(&text) || (text.contains(['[', '{', '<', '&']) && doar_spatii(&wikitext::desface(&text))) {
                 text.clear();
+                bloc.clear();
             }
             let rs = atribut_numar(attr, "rowspan");
             let cs = atribut_numar(attr, "colspan");
             if rs > 1 {
                 purtate.push((col, rs - 1, text.clone(), cap));
             }
-            celule.push((col, cs, text, cap, false));
+            celule.push(Cel { col, cs, rs, text, bloc, cap, purtata: false });
             col += cs;
         }
         // purtatele de după ultima celulă
@@ -1010,28 +1176,114 @@ fn tabel(t: &str, st: &mut Stare, adanc: usize) -> Option<String> {
     // într-o celulă de date a ei — nu în rândurile de cap (toate celulele `!`), nu într-o celulă întinsă peste mai
     // multe coloane (titlurile `colspan` de deasupra tabelelor de ieșiri), nu într-o copie purtată de un `rowspan` din cap.
     // v2 sărea doar primul rând, așa că un al doilea rând de titlu (sau de cap) ținea toate coloanele „pline”.
-    let coloane = grila.iter().flatten().map(|c| c.0 + c.1).max().unwrap_or(0);
+    let coloane = grila.iter().flatten().map(|c| c.col + c.cs).max().unwrap_or(0);
     let de_date = |r: &Vec<Cel>| {
-        let proprii: Vec<&Cel> = r.iter().filter(|c| !c.4).collect();
-        !proprii.is_empty() && !proprii.iter().all(|c| c.3) && !(proprii.len() == 1 && proprii[0].1 > 1)
+        let proprii: Vec<&Cel> = r.iter().filter(|c| !c.purtata).collect();
+        !proprii.is_empty() && !proprii.iter().all(|c| c.cap) && !(proprii.len() == 1 && proprii[0].cs > 1)
     };
     let mut plina = alloc::vec![!grila.iter().any(de_date); coloane];
     for r in grila.iter().filter(|r| de_date(r)) {
         for c in r {
-            if !c.2.is_empty() && c.1 == 1 && !(c.4 && c.3) {
-                plina[c.0] = true;
+            if !c.text.is_empty() && c.cs == 1 && !(c.purtata && c.cap) {
+                plina[c.col] = true;
             }
         }
     }
-    for r in grila {
+    // v4: o celulă de date întinsă peste coloane (`colspan`) pe care nicio celulă simplă nu le face pline („Campioană: |
+    // &nbsp; | colspan=9 | Nume”, „colspan=2 | Total” peste coloanele steag + stemă) rămâne în rândul ei, fără să facă
+    // pline coloanele acelea în celelalte rânduri
+    let vizibila = |c: &Cel| (c.col..c.col + c.cs).any(|k| plina[k]) || (c.cs > 1 && !c.text.is_empty() && !c.cap && !c.purtata);
+    let pline = plina.iter().filter(|&&p| p).count();
+    // v4: tabel de așezare = o singură coloană plină, sau un singur rând fără nicio celulă de cap și fără titlu, cu cel puțin
+    // o celulă pe mai multe rânduri (listele puse pe coloane: M-57, „lista spartă în două coloane”) → celulele ies ca text,
+    // pe paragrafe
+    // celulele `colspan` care se văd doar prin regula de mai sus țin și ele o coloană
+    let extra = grila.iter().flatten().any(|c| !(c.col..c.col + c.cs).any(|k| plina[k]) && vizibila(c));
+    let asezare = (pline == 1 && !extra)
+        || (!are_titlu && grila.len() == 1 && grila[0].iter().all(|c| !c.cap) && grila[0].iter().any(|c| c.bloc.contains('\n')));
+    // v4: un rând de cap = toate celulele lui (și cele purtate) sunt `!`, cel puțin două
+    let e_cap = |r: &Vec<Cel>| r.len() >= 2 && r.iter().all(|c| c.cap);
+    let mut k = 0;
+    while k < grila.len() {
+        let r = &grila[k];
+        // v4 (M-57, „cap de tabel dublat”): capul pe mai multe rânduri (`rowspan` / `colspan` în cap) iese pe un singur
+        // rând: pentru fiecare coloană, textele de sus în jos, fără repetarea aceleiași celule
+        // („Film | Data lansării | Încasări Statele Unite | Încasări Extern | Încasări Global | Buget”)
+        if e_cap(r) && pline > 1 {
+            let mut j = k;
+            while j < grila.len() && e_cap(&grila[j]) {
+                j += 1;
+            }
+            if j - k >= 2 {
+                // pentru fiecare coloană: (textul unit, cheia celulelor din care vine)
+                let mut cols: Vec<(String, Vec<(usize, usize)>)> = Vec::new();
+                for col in 0..coloane {
+                    if !plina[col] {
+                        continue;
+                    }
+                    let mut t: Vec<&str> = Vec::new();
+                    let mut cheie = Vec::new();
+                    for (ri, rr) in grila[k..j].iter().enumerate() {
+                        if let Some((ci, c)) = rr.iter().enumerate().find(|(_, c)| c.col <= col && col < c.col + c.cs) {
+                            cheie.push((ri, if c.purtata { usize::MAX } else { ci }));
+                            if !c.text.is_empty() && t.last() != Some(&c.text.as_str()) {
+                                t.push(&c.text);
+                            }
+                        }
+                    }
+                    let text = t.join(" ");
+                    if cols.last().is_some_and(|x| x.1 == cheie && x.0 == text) {
+                        continue; // aceeași celulă întinsă peste coloane
+                    }
+                    cols.push((text, cheie));
+                }
+                let mut texte: Vec<String> = cols.into_iter().map(|x| x.0).collect();
+                while texte.last().is_some_and(|x| x.is_empty()) {
+                    texte.pop();
+                }
+                if !texte.iter().all(|x| x.is_empty()) {
+                    let mut linie = texte.join(CELULE);
+                    fereste_inceput(&mut linie);
+                    iesire.push(linie);
+                }
+                k = j;
+                continue;
+            }
+        }
+        // v4 (M-57, „celula dublată pe rând separat”): un rând doar cu celule `rowspan` (fără altele) nu se mai scrie
+        // singur, dacă rândul de sub el are celule proprii: copiile purtate apar acolo
+        let proprii: Vec<&Cel> = r.iter().filter(|c| !c.purtata).collect();
+        if !proprii.is_empty()
+            && proprii.len() == r.len()
+            && proprii.iter().all(|c| c.rs > 1)
+            && grila.get(k + 1).is_some_and(|u| u.iter().any(|c| !c.purtata) && u.iter().filter(|c| c.purtata).count() >= proprii.len())
+        {
+            k += 1;
+            continue;
+        }
+        // v4 (M-57, „rândul de stemă: numele lipit de descriere”, „lista spartă în două coloane”): tabelul de așezare
+        // iese ca text obișnuit, cu paragrafele celulelor păstrate
+        if asezare {
+            let texte: Vec<String> = r
+                .iter()
+                .filter(|c| vizibila(c) && !c.bloc.is_empty())
+                .map(|c| c.bloc.clone())
+                .collect();
+            if !texte.is_empty() {
+                iesire.push(texte.join("\n"));
+            }
+            k += 1;
+            continue;
+        }
         let mut texte: Vec<String> = r
-            .into_iter()
-            .filter(|c| (c.0..c.0 + c.1).any(|k| plina[k]))
-            .map(|c| c.2)
+            .iter()
+            .filter(|c| vizibila(c))
+            .map(|c| c.text.clone())
             .collect();
         while texte.last().is_some_and(|x| x.is_empty()) {
             texte.pop();
         }
+        k += 1;
         if texte.iter().all(|x| x.is_empty()) {
             continue;
         }

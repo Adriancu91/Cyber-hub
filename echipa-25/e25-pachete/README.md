@@ -123,3 +123,10 @@ let pachet = pachet_kronos::reteta::pachet_os(&intrare /* rezultat.json, harta, 
   gol, `Flag` cu `name=`, coloanele goale (steag, stemă, semne) scoase și sub rânduri de titlu / cap; programul
   **`semne_stricaciuni`** (`pachet_kronos::semne`: dublări, „în în”, celule goale, `[…]`); `tests/plin.rs` (`v3_*`, 7 noi):
   **`SEMNE.md`**, `PENTRU-KRONOS-PLIN.md` §0, `RULARE-TUF.md` §J, numerele în `semne_plin_v3_20261201.json`.
+- Nota 11:55 (lista cititorilor M-61, `laborator-tuf/biblioteca/stricat-m57.md`): **`plin v4`** — celulele doar cu
+  `&nbsp;` / spații / apostrofuri goale (și un șablon singur înaintea barei = atribut), rândul „rowspan singur” nescris de
+  două ori, capul pe mai multe rânduri unit într-unul, tabelele de așezare (stemă, liste pe coloane) ca text, `, ` între
+  elementele unei celule (`<br>`, listă), `{{ill|…{{!}}Text}}`, șabloanele de culoare a textului, celulele `colspan` peste
+  coloane goale păstrate fără să le umple; `tests/plin.rs` (`v4_*`, 11 noi): **`SEMNE.md` §5** (verdictele pe exemplele
+  cititorilor), `PENTRU-KRONOS-PLIN.md` §0 + §4 (trei brațe W2 · A′ · B la același buget de octeți), `RULARE-TUF.md` §K,
+  numerele în `semne_plin_v4_20261201.json` și (brațul B din nou, ambele bugete) `w2_plin_v4_20261201.json`. Unealta de lucru `examples/plin_un.rs` (un articol pe intrare → textul plin).

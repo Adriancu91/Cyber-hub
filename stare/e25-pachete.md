@@ -1,28 +1,27 @@
 GATA
 # Stare: e25-pachete (pachetul de antrenare Kronos, lanțul din fața lui și cititoarele bibliotecii, fără Python și fără Windows)
-**Actualizat:** 2026-12-25 11:39 (ora României) · a douăzeci și treia sesiune (nota centrului 25 dec 10:06, stricăciunile noi ale `--plin`). Totul e SIMULARE pe procesor.
+**Actualizat:** 2026-12-25 13:57 (ora României) · a douăzeci și patra sesiune (nota centrului 25 dec 11:55, lista cititorilor M-61). Totul e SIMULARE pe procesor.
 
 ## Ce e predat și unde (`echipa-25/e25-pachete/`, crate-ul `pachet_kronos/`)
-- Rundele 1–18 și nota 09:47 (README.md): pachetul, lanțul W2, `wiki_nou`, `discutii`, `numara(_taiat)`, `verifica_noapte`,
-  `aduna_pachet`, Parquet/zstd, cititoarele bibliotecii, `anonimizeaza`, `--plin`, `fraze_noi`, formulele, `proba_w2`, `w2_plin`.
-- **Nota 10:06 — `plin v3`** (`SEMNE.md`): `langx` fără „în” dublat (după modulul public al șablonului), `sort` cu text gol →
-  nimic, `Flag … name=`, coloanele goale (steag, stemă, semne de ieșire, mijlocul infocasetelor-tabel) scoase și sub rânduri
-  de titlu `colspan` / de cap. Program nou **`semne_stricaciuni`**. MĂSURAT pe bucata W2 reparată (B): „în în” 961 → 22,
-  rânduri care încep cu celulă goală 10.756 → 7.361, celule goale în mijloc 29.032 → 25.464 (mai ales goale și în sursă);
-  pe toată arhiva se schimbă 0,84 % din articole. `semne_plin_v3_20261201.json`.
-- `PENTRU-KRONOS-PLIN.md` §0: pachetul doar de la `pachet_kronos::plin v3`; v2 nu pleacă.
-- `cargo test --release --offline`: **216 verzi** + 4 doar la cerere.
+- Rundele 1–18, notele 09:47 și 10:06 (README.md): pachetul, lanțul W2, `wiki_nou`, `discutii`, `numara(_taiat)`, `verifica_noapte`,
+  `aduna_pachet`, Parquet/zstd, cititoarele bibliotecii, `anonimizeaza`, `--plin` v3, `fraze_noi`, formulele, `proba_w2`, `w2_plin`.
+- **Nota 11:55 — `plin v4`** (`SEMNE.md` §5): citite cu ochii toate cele 152 de articole ale listei (sursa lângă ieșire). Reparate:
+  celulele doar `&nbsp;` (casete de turneu, consilii), rândul „rowspan singur” scris de două ori, capul pe două rânduri dublat,
+  tabelele de așezare (stema, listele pe coloane) ca text, `, ` între elementele celulelor, `{{ill|…{{!}}Text}}`, `{{white}}` / `{{color}}`.
+  MĂSURAT pe arhivă: rânduri cu celulă de spații 18.663 → **444**, „rowspan singur” 3.746 → **240**, `[…]` −3,2 %, 3,64 % articole schimbate.
+  Din primele 20 de „dublări”: 5 (+1) reparate, **10 scrise așa în sursă**, 1 lăsată (rowspan adevărat), 3 negăsite; steag: 19 / 20.
+- `PENTRU-KRONOS-PLIN.md` §0 (doar v4) și **§4: trei brațe W2 · A′ · B la același buget de octeți** (A′ → B = repararea, W2 → A′ = vârsta).
+  Brațul B făcut din nou cu v4 (`w2_plin_v4_20261201.json`): buget de octeți **131.307 texte, 159.767.688 simboluri** (`4a1bcac4…`); buget de texte 194.568 / 607.767.986 o.
+- `cargo test --release --offline`: **227 verzi** + 4 doar la cerere (`tests/plin.rs`: 31, din care 11 noi `v4_*`).
 
-PREDARE → laborator-tuf: `RULARE-TUF.md` §J — `desface --plin` v3 pe tot ce s-a desfăcut cu v2, `semne_stricaciuni` (pe 20261201: v3 `cdde49a2…`, „in_in” 1765 → 174), apoi `fraze_noi` v3 față de v2 ca cititorii să recitească doar ce s-a schimbat și să spună ce parte din cele 1.110 STRICAT a rămas; verificare `cargo test --release --offline --test plin` (20).
-PREDARE → kronos (prin centru): `PENTRU-KRONOS-PLIN.md` §0 (versiunea v3, ce a rămas, B = 194.514 texte / 607.715.576 o.) + `SEMNE.md` §3 (ce n-a reparat v3); restul foii ca la nota 09:47.
-PREDARE → laborator-tuf / kronos: rămân valabile §E–§I din `RULARE-TUF.md` și predările de la nota 09:47 (`w2_plin`, `proba_w2 --octeti-invatati`, `d37b44ee…`).
+PREDARE → laborator-tuf: `RULARE-TUF.md` §K — `desface --plin` v4 (pe 20261201: `1d9eeb39…`), `semne_stricaciuni` v3 → v4, apoi `fraze_noi` v4 față de v3 pentru cititori; o „dublare” scrisă așa și în wikitext se notează `SURSA`, nu `STRICAT` (`SEMNE.md` §5.2). Verificare: `cargo test --release --offline --test plin` (31).
+PREDARE → kronos (prin centru): `PENTRU-KRONOS-PLIN.md` §0 (v4) + §4 (W2 · A′ · B, același buget de octeți, ponderi scrise, aceeași validare pentru toate, pierdere pe literă, ≥ 2 semințe).
+PREDARE → laborator-tuf / kronos: rămân valabile §E–§J din `RULARE-TUF.md` și predările de la notele 09:47 / 10:06.
 
 ## Ce urmează (propunere)
-- `plin v4`: tabelele deschise de șabloane (`{{S-start}}` …), țara din `{{flagicon}}` (din paginile „Country data” ale arhivei);
-  codurile de drum din textul imaginilor doar dacă hotărăște centrul / Kronos (aduc și etichete fără rost).
-- Drumul exact R2 (istoricul + LZMA), dacă îl aleg Kronos / Adrian.
+- `plin v5`: tabelele deschise de șabloane (`{{S-start}}` …), țara din `{{flagicon}}` (paginile „Country data”); celelalte feluri ale
+  listei M-61 („rest de marcaj”, „valoare mutată”) după ce cititorii recitesc pe v4.
+- Codurile de drum din imagini (autostrăzile): doar dacă hotărăsc centrul / Kronos.
 
 ## Blocaje
-- Aștept centrul: exemplele cititorilor M-57 (rândurile STRICAT, fără texte mari) ar arăta ce parte din cele 1.110 acoperă v3; acum am doar semnele mecanice.
-- Aștept centrul: drumul exact R2 cere descărcarea istoricului (2,61 GiB `.7z`), peste 1 GB → „da”-ul lui Adrian.
-- Rămân: Î3, Î4, Î8, Î16 (Kronos), confirmările Î6 / Î9, Î18, Î20, alegerea la Î14; Î11 la Adrian.
+- Rămân: Î3, Î4, Î8, Î16 (Kronos), confirmările Î6 / Î9, Î18, Î20, alegerea la Î14; Î11 la Adrian. R2 (istoricul): oprit, nota 11:55.

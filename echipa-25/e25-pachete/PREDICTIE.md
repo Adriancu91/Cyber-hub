@@ -986,3 +986,40 @@ o celulă goală în mijloc („… |  | …”).
 - Celule goale în mijloc: 189.477 → **179.716 (−5,2 %)** ✗ (15–35 %): aproape toate sunt goale și în sursă.
 - Articole schimbate v2 → v3: **4.649 = 0,84 %** ✗ (3–8 %).
 - Teste: **1** picat la prima rulare (așteptarea veche `langx`) ✓; apoi 20 / 20 la `plin`, toată suita 216 verzi + 4 la cerere.
+
+## Nota centrului 25 dec 11:55 — lista cititorilor M-61 (`laborator-tuf/biblioteca/stricat-m57.md`), plin v4, scrisă 25 dec 13:00 (ora din `date`), ÎNAINTE de rulări
+Citite cu ochii, pe arhiva `rowiki-20261201-pages-articles-multistream.xml.bz2` (SHA-256 `5294ee26…`), cele 152 de articole
+din listă (sursa + ieșirea v3). Patru pricini găsite, de reparat în v4: (1) celula doar cu `&nbsp;` socotită plină (casetele
+de turneu, consiliile comunelor din Moldova); (2) un rând de tabel doar cu celule `rowspan`, scris o dată singur și apoi
+încă o dată ca primă celulă a rândului de sub el („celula dublată pe rând separat”); (3) capul pe două rânduri
+(`rowspan` / `colspan` în cap) scris de două ori; (4) tabelul de așezare (stema: imagine + text) rămas cu o singură coloană,
+turtit pe un rând („numele lipit de descriere”). Măsura de bază pe v3 (scriptul de căutare, nu cititorii): 18.663 de rânduri
+de tabel cu o celulă doar din spații / `&nbsp;` în 2.805 articole; 3.746 de rânduri „rowspan singur” în 339 de articole.
+- Rânduri cu celulă doar de spații: 18.663 → **≤ 1.000** (−95 % sau mai mult).
+- Rânduri „rowspan singur”: 3.746 → **≤ 300**.
+- Rânduri care încep cu o celulă goală (`semne`, v3: 25.408): scad cu **5–20 %**; celule goale în mijloc (v3: 179.716): **0–10 %**.
+- Articole schimbate v3 → v4: **1–3 %**.
+- Din cele 152 de articole ale listei: **35–60** au alt text în v4; dintre cele 232 + 207 rânduri STRICAT (dublare + steag),
+  după felul descris de cititori, cele 4 pricini acoperă **30–50 %**; o parte din „dublări” e greșeala sursei (de ex. „lui William
+  Camden lui William Camden”, „este situat la coordonatele este situat la coordonatele” scrise așa în wikitext).
+- Teste: cele 20 ale lui `plin` trec și după schimbare (niciunul nu are `&nbsp;`, `rowspan` singur sau cap dublu).
+### Rezultatele, scrise după rulări, 25 dec 13:45 (`semne_plin_v4_20261201.json`)
+- Rânduri cu celulă doar de spații: 18.663 → **444 (−97,6 %)** ✓ (≤ 1.000; prima rulare, fără regula „șablon înaintea barei”: 1.582 ✗).
+- Rânduri „rowspan singur”: 3.746 → **240** ✓ (≤ 300).
+- Rânduri care încep cu o celulă goală: 25.408 → **25.318 (−0,4 %)** ✗ (5–20 %: v4 strânge spațiile din față, iar semnul le
+  numără acum; vezi `SEMNE.md` §5.3). Celule goale în mijloc: **+0,02 %** ✗ (0–10 % în jos; practic neschimbat).
+- Articole schimbate v3 → v4: **20.048 = 3,64 %** ✗ (1–3 %: virgula dintre elementele celulelor atinge multe tabele).
+- Din cele 152 ale listei: **112** schimbate ✗ (35–60). Din primele 20 + 20 (dublare + steag): 5 (+1) + 19 reparate = ~62 % ✗
+  (30–50 %); 10 din 20 „dublări” sunt scrise așa în sursă ✓ (am prezis „o parte”).
+- Teste: **1 picat** la prima rulare ✗ (am prezis 0): `v3_coloana_de_steag…` avea scris în așteptare chiar capul dublat; așteptarea
+  schimbată. La măsură au ieșit două stricăciuni noi ale lui v4 (imaginea urmată de `'''`, `colspan=2 | Total` peste steag +
+  stemă), reparate cu test înaintea cifrelor de mai sus. Toată suita: 227 verzi + 4 la cerere.
+
+## Nota centrului 11:55 (2) — brațul B din nou cu v4 (`w2_plin`, `--buget octeti` și `--buget texte`), scrisă 25 dec 13:47, ÎNAINTE de rulări
+Pe cele două parquet W2 (`3caae45c…`, `c8ee8de1…`) și `articole_plin_v4` (`1d9eeb39…`); cifrele lui v2 la §2 din `PENTRU-KRONOS-PLIN.md`.
+- `--buget octeti` (D = 522.949.285): texte de antrenare **130.000–132.500** (v2: 131.145); simboluri **159,0–160,5 M** (v2: 159,79 M);
+  texte cu `[…]` **27.000–29.800** (v2: 29.847; v4 scoate golurile șabloanelor de culoare din celule).
+- `--buget texte`: octeți **606–610 M** (v2: 607,82 M; v3: 607,72 M); texte 194.400–194.600; partea văzută tot `d37b44ee…`.
+### Rezultatele, scrise după rulări, 25 dec 14:00 (`w2_plin_v4_20261201.json`)
+- `--buget octeti`: **131.307** texte ✓ (130.000–132.500), **159.767.688** simboluri ✓ (159,0–160,5 M), **29.791** cu `[…]` ✓ (la limită).
+- `--buget texte`: **607.767.986** o. ✓ (606–610 M), **194.568** texte ✓; partea văzută `d37b44ee…` ✓ (în ambele manifeste).

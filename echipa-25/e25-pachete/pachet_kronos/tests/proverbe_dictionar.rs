@@ -99,7 +99,7 @@ fn programul_proverbe_plin() {
     assert_eq!(j.lines().count(), 5);
     assert!(j.lines().all(|r| r.contains(", \"goluri\": ")));
     let m = fs::read_to_string(tmp.join("manifest.json")).unwrap();
-    for x in ["\"proverbe\": 5,", "\"goluri\": ", "\"proverbe_cu_goluri\": ", "pachet_kronos::plin v3"] {
+    for x in ["\"proverbe\": 5,", "\"goluri\": ", "\"proverbe_cu_goluri\": ", "pachet_kronos::plin v4"] {
         assert!(m.contains(x), "{} lipsește din\n{}", x, m);
     }
     let _ = fs::remove_dir_all(&tmp);
