@@ -25,6 +25,9 @@ function cutRules(t) {
   return out;
 }
 const RULE_TYPES = { charset: 2, import: 3, media: 4, 'font-face': 5, page: 6, keyframes: 7, namespace: 10, 'counter-style': 11, supports: 12, 'font-feature-values': 14 };
+/** A name of a cascade layer: identifiers joined by `.`, no spaces (CSS Cascade 5, 6.4.2). */
+const LAYER_WORD = /^(?:--|-?(?:[a-zA-Z_\u0080-\uffff]|\\[\s\S]))(?:[\w\u0080-\uffff-]|\\[\s\S])*$/;
+const layerNameOk = (t) => t.split('.').every((w) => w !== '--' && LAYER_WORD.test(w) && !WIDE.has(lower(w)) && lower(w) !== 'default');
 const GROUPS = new Set(['media', 'supports', 'container', 'layer', 'scope', 'starting-style']);
 const headRest = (s) => s.head.replace(/^@[\w-]+\s*/, '');
 /** Walks rules with the cascade layer each one is in (CSS Cascade 5, 6.4): `visit(rule, layer)` for each rule that is not
@@ -321,7 +324,7 @@ function makeRule([head, body], sheet, parent, place = '') {
   if (name === 'container') { const c = hContainerText(head.slice(at.length + 1)); if (c === null || body === null) return null; s.head = `@container ${c[0]}`; s.conditions = c[1]; }
   if (name === 'scope') { const h = scopeHead(rest, sheet); if (h === null) return null; s.head = h; }
   if (GROUPS.has(name) && body !== null) {
-    if (name === 'layer' && /,/.test(rest)) return null;
+    if (name === 'layer' && (/,/.test(rest) || (rest !== '' && !layerNameOk(rest)))) return null;
     // (`@starting-style` has nothing before its block: CSS Transitions 2.)
     if (name === 'starting-style' && rest !== '') return null;
     is(ruleClasses[name]);
@@ -329,14 +332,14 @@ function makeRule([head, body], sheet, parent, place = '') {
     if (place === 'style' || name === 'scope') nestedBody(s, body, declarations); else inside('group');
     return s;
   }
-  if (name === 'layer') { if (!/^[^\s,]+(?:\s*,\s*[^\s,]+)*$/.test(rest)) return null; s.statement = true; is(CSSLayerStatementRule); return s; }
+  if (name === 'layer') { if (!/^[^\s,]+(?:\s*,\s*[^\s,]+)*$/.test(rest) || !rest.split(',').every((n) => layerNameOk(n.trim()))) return null; s.statement = true; is(CSSLayerStatementRule); return s; }
   if (name === 'import') {
     const p = body === null && place === '' ? urlHead(head.slice(at.length + 1).trim()) : null;
     if (p === null) return null;
     let more = p[1].trim();
     s.url = p[0]; s.layer = null; s.supports = null;
     const m = /^layer(?:\(\s*([\w\u0080-\uffff.-]+)\s*\))?(?=\s|$)/i.exec(more);
-    if (m !== null) { s.layer = m[1] ?? ''; more = more.slice(m[0].length).trim(); }
+    if (m !== null) { if (m[1] !== undefined && !layerNameOk(m[1])) return null; s.layer = m[1] ?? ''; more = more.slice(m[0].length).trim(); }
     // `scope(<start>)`, `scope(<start> to <end>)`, `scope()` (CSS Cascade 6, 2.5); a wrong one makes the whole rule wrong.
     s.scope = null;
     if (/^scope\(/i.test(more)) {

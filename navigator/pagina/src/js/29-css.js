@@ -1658,6 +1658,7 @@ function anyValue(k, v) {
 const FACE_DESCRIPTORS = new Set('src font-weight font-style font-stretch size-adjust ascent-override descent-override line-gap-override font-display'.split(' '));
 const FONT_FORMATS = new Set('collection embedded-opentype opentype svg truetype woff woff2'.split(' '));
 const FONT_TECHS = new Set('features-opentype features-aat features-graphite color-colrv0 color-colrv1 color-svg color-sbix color-cbdt variations variations-avarv2 palettes incremental'.split(' '));
+const URL_MODIFIER = /^(?:cross-origin\(\s*(?:anonymous|use-credentials)\s*\)|integrity\(\s*(?:"[^"]*"|'[^']*')\s*\)|referrer-policy\(\s*[\w-]+\s*\))$/i;
 const GOOD_URL = /^url\(\s*(?:"(?:[^"\\\n]|\\.)*"|'(?:[^'\\\n]|\\.)*'|(?:[^\s"'()\\]|\\[^\n])*)\s*\)$/is;
 /** The text of a string or a name without its escapes (CSS Syntax 3, 4.3.7). */
 const cssUnescape = (t) => t.replace(/\\([0-9a-f]{1,6})[ \t\n]?|\\(\n)|\\(.)/gis, (_, h, n, c) => (h ? String.fromCodePoint(parseInt(h, 16) === 0 || parseInt(h, 16) > 0x10ffff || (parseInt(h, 16) >= 0xd800 && parseInt(h, 16) <= 0xdfff) ? 0xfffd : parseInt(h, 16)) : n ? '' : c));
@@ -1675,9 +1676,17 @@ function faceSource(l) {
     // (Written back as a string: CSSOM 1, "serialize a local()".)
     return `local(${cssString(t.map((x) => cssUnescape(x[1])).join(' '))})`;
   }
-  if (!/^url\(/i.test(first) || !GOOD_URL.test(first)) return null;
-  const u = /^url\(\s*(?:"((?:[^"\\]|\\.)*)"|'((?:[^'\\]|\\.)*)'|(.*?))\s*\)$/is.exec(first);
-  let out = `url(${cssString(cssUnescape(u[1] ?? u[2] ?? u[3]))})`, i = 1;
+  // (After a string, the modifiers of the request: CSS Values 5, 4.5.4.)
+  const m = /^url\(\s*("(?:[^"\\\n]|\\.)*"|'(?:[^'\\\n]|\\.)*')\s+(.*?)\s*\)$/is.exec(first);
+  let mods = '';
+  if (m !== null) {
+    const l = cssParts(m[2]) ?? [];
+    const kinds = l.map((x) => lower(x.slice(0, x.indexOf('('))));
+    if (l.length === 0 || !l.every((x) => URL_MODIFIER.test(x)) || new Set(kinds).size !== kinds.length) return null;
+    mods = ` ${l.map((x) => tidyCss(x)).join(' ')}`;
+  } else if (!/^url\(/i.test(first) || !GOOD_URL.test(first)) return null;
+  const u = m !== null ? [null, m[1].slice(1, -1)] : /^url\(\s*(?:"((?:[^"\\]|\\.)*)"|'((?:[^'\\]|\\.)*)'|(.*?))\s*\)$/is.exec(first);
+  let out = `url(${cssString(cssUnescape(u[1] ?? u[2] ?? u[3]))}${mods})`, i = 1;
   const fn = (name) => (i < l.length && new RegExp(`^${name}\\(`, 'i').test(l[i]) && l[i].endsWith(')') ? (cssParts(l[i++].slice(name.length + 1, -1)) ?? []) : undefined);
   const f = fn('format');
   if (f !== undefined) {
@@ -2222,7 +2231,7 @@ function defineShorthands() {
       const p = l[i], k = lower(p);
       if (k === 'normal') continue;
       if (longhandValue('font-size', p) !== null && !WIDE.has(k) && !(cssPart(p)[0] === 'num' && +p !== 0)) break;
-      if (!v.has('font-style') && longhandValue('font-style', p) !== null && cssPart(p)[0] === 'ident') { let s = k; if (k === 'oblique' && cssPart(l[i + 1] ?? '')[0] === 'angle') s += ` ${cssPart(l[++i])[1]}`; v.set('font-style', s); } else if (!v.has('font-variant-caps') && k === 'small-caps') v.set('font-variant-caps', k);
+      if (!v.has('font-style') && longhandValue('font-style', p) !== null && cssPart(p)[0] === 'ident') { let s = k; if (k === 'oblique' && cssPart(l[i + 1] ?? '')[0] === 'angle') { if (longhandValue('font-style', `oblique ${l[i + 1]}`) === null) return null; s += ` ${cssPart(l[++i])[1]}`; } v.set('font-style', s); } else if (!v.has('font-variant-caps') && k === 'small-caps') v.set('font-variant-caps', k);
       else if (!v.has('font-weight') && longhandValue('font-weight', p) !== null) v.set('font-weight', longhandValue('font-weight', p)); else if (!v.has('font-stretch') && cssPart(p)[0] === 'ident' && longhandValue('font-stretch', p) !== null) v.set('font-stretch', k); else return null;
     }
     if (i > 4 || l[i] === undefined) return null;

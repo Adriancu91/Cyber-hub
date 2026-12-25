@@ -683,28 +683,12 @@ pub(crate) fn declarations(t: &str) -> Vec<Decl> {
                 }
             }
             "font" => {
-                // style weight size/line-height family
-                let mut rest = v;
-                let sized = |w: &str| w.starts_with(|c: char| c.is_ascii_digit() || c == '.');
-                let (mut style, mut weight) = ("normal", "400");
-                while let Some((w, r)) = rest.split_once(char::is_whitespace) {
-                    if sized(w) && !(w.len() == 3 && w.ends_with("00") && sized(r.trim_start())) {
-                        let (size, line) = w.split_once('/').unwrap_or((w, "normal"));
-                        add("font-size", size);
-                        add("line-height", line);
-                        add("font-family", r.trim());
-                        break;
+                // CSS Fonts 4, 2.8: what is wrong sets nothing.
+                if let Some(l) = font_longhands(v) {
+                    for (k, x) in l {
+                        add(k, &x);
                     }
-                    match w {
-                        "italic" | "oblique" => style = w,
-                        "bold" => weight = "700",
-                        w if sized(w) => weight = w,
-                        _ => {}
-                    }
-                    rest = r.trim_start();
                 }
-                add("font-style", style);
-                add("font-weight", weight);
             }
             "mask" => {
                 // CSS Masking 1: layers of `image position [/ size] repeat origin clip composite mode`, in any order
@@ -1119,6 +1103,135 @@ fn font_style_ok(v: &str) -> bool {
         [a, b] => a == "oblique" && (["deg", "grad", "rad", "turn"].iter().any(|u| b.strip_suffix(u).is_some_and(|n| n.parse::<f64>().is_ok())) || b.contains('(')),
         _ => false,
     }
+}
+/// The longhands of the shorthand `font` (CSS Fonts 4, 2.8), those it sets back to their first values included; None = it is wrong.
+fn font_longhands(v: &str) -> Option<Vec<(&'static str, String)>> {
+    // (A `/` is a word of its own, also when it is written next to a size.)
+    let mut words: Vec<&str> = Vec::new();
+    for w in cut(v, ' ').into_iter().map(str::trim).filter(|w| !w.is_empty()) {
+        let mut rest = w;
+        while let Some(i) = slash_at(rest) {
+            if i > 0 {
+                words.push(&rest[..i]);
+            }
+            words.push("/");
+            rest = &rest[i + 1..];
+        }
+        if !rest.is_empty() {
+            words.push(rest);
+        }
+    }
+    let low = |w: &str| w.to_ascii_lowercase();
+    let math = |w: &str| MATH.iter().any(|f| low(w).starts_with(f)) && w.ends_with(')');
+    // (`calc()` with a unit is a size; without one, a weight.)
+    let unitless = |w: &str| !w.bytes().enumerate().any(|(i, c)| (c.is_ascii_alphabetic() || c == b'%') && w.as_bytes().get(i.wrapping_sub(1)).is_some_and(|b| b.is_ascii_digit() || *b == b'.'));
+    const SYSTEM: [&str; 6] = ["caption", "icon", "menu", "message-box", "small-caption", "status-bar"];
+    const WIDTHS: [&str; 8] = ["ultra-condensed", "extra-condensed", "condensed", "semi-condensed", "semi-expanded", "expanded", "extra-expanded", "ultra-expanded"];
+    const SIZES: [&str; 11] = ["xx-small", "x-small", "small", "medium", "large", "x-large", "xx-large", "xxx-large", "larger", "smaller", "math"];
+    let (mut style, mut caps, mut weight, mut width): (Option<String>, Option<&str>, Option<String>, Option<&str>) = (None, None, None, None);
+    let (size, line, family);
+    if let [one] = words.as_slice() {
+        if SYSTEM.contains(&low(one).as_str()) {
+            // (The fonts of the system: those of the interface here.)
+            (size, line, family) = ("13px".to_string(), "normal".to_string(), "system-ui".to_string());
+            return Some(font_all(None, None, None, None, size, line, family));
+        }
+    }
+    let mut i = 0;
+    let mut before = 0;
+    loop {
+        let w = *words.get(i)?;
+        let l = low(w);
+        let size_like = SIZES.contains(&l.as_str()) || dimension(w).is_some_and(|(n, u)| n >= 0.0 && (u == "%" || ABSOLUTE.iter().chain(VIEWPORT).chain(RELATIVE).any(|x| u.eq_ignore_ascii_case(x)) || (u.is_empty() && n == 0.0))) || (math(w) && !unitless(w));
+        if size_like {
+            break;
+        }
+        before += 1;
+        if before > 4 || is_wide_keyword(&l) {
+            return None;
+        }
+        match l.as_str() {
+            "normal" => {}
+            "italic" if style.is_none() => style = Some("italic".into()),
+            "oblique" if style.is_none() => {
+                // (An angle may follow, between -90deg and 90deg.)
+                let a = words.get(i + 1).copied().filter(|a| part_of("angle", a) && !(math(a) && unitless(a)));
+                match a {
+                    Some(a) => {
+                        if let Some((n, _)) = dimension(a).filter(|(_, u)| u.eq_ignore_ascii_case("deg")) {
+                            if !(-90.0..=90.0).contains(&n) {
+                                return None;
+                            }
+                        }
+                        style = Some(format!("oblique {a}"));
+                        i += 1;
+                    }
+                    None => style = Some("oblique".into()),
+                }
+            }
+            "small-caps" if caps.is_none() => caps = Some("small-caps"),
+            "bold" | "bolder" | "lighter" if weight.is_none() => weight = Some(l.clone()),
+            _ if weight.is_none() && (dimension(w).is_some_and(|(n, u)| u.is_empty() && (1.0..=1000.0).contains(&n)) || (math(w) && unitless(w))) => weight = Some(w.to_string()),
+            _ if width.is_none() && WIDTHS.contains(&l.as_str()) => width = WIDTHS.iter().find(|x| **x == l).copied(),
+            _ => return None,
+        }
+        i += 1;
+    }
+    size = words[i].to_string();
+    i += 1;
+    if words.get(i) == Some(&"/") {
+        let h = *words.get(i + 1)?;
+        let ok = h.eq_ignore_ascii_case("normal") || dimension(h).is_some_and(|(n, u)| n >= 0.0 && (u.is_empty() || u == "%" || ABSOLUTE.iter().chain(VIEWPORT).chain(RELATIVE).any(|x| u.eq_ignore_ascii_case(x)))) || math(h);
+        if !ok {
+            return None;
+        }
+        line = h.to_string();
+        i += 2;
+    } else {
+        line = "normal".into();
+    }
+    let rest = &words[i..];
+    if rest.is_empty() || rest.iter().any(|w| is_wide_keyword(&low(w)) || *w == "/") || rest[0].starts_with(',') || rest[rest.len() - 1].ends_with(',') {
+        return None;
+    }
+    family = rest.join(" ");
+    Some(font_all(style, caps, weight, width, size, line, family))
+}
+/// Where a `/` stands in a word, out of brackets and quotes.
+fn slash_at(w: &str) -> Option<usize> {
+    let (mut depth, mut quote) = (0i32, None);
+    for (i, c) in w.char_indices() {
+        match (quote, c) {
+            (Some(q), c) if c == q => quote = None,
+            (Some(_), _) => {}
+            (None, '"' | '\'') => quote = Some(c),
+            (None, '(') => depth += 1,
+            (None, ')') => depth -= 1,
+            (None, '/') if depth == 0 => return Some(i),
+            _ => {}
+        }
+    }
+    None
+}
+#[allow(clippy::too_many_arguments)]
+fn font_all(style: Option<String>, caps: Option<&str>, weight: Option<String>, width: Option<&str>, size: String, line: String, family: String) -> Vec<(&'static str, String)> {
+    let mut out = alloc::vec![
+        ("font-style", style.unwrap_or_else(|| "normal".into())),
+        ("font-variant-caps", caps.unwrap_or("normal").into()),
+        ("font-weight", weight.unwrap_or_else(|| "normal".into())),
+        ("font-stretch", width.unwrap_or("normal").into()),
+        ("font-size", size),
+        ("line-height", line),
+        ("font-family", family),
+    ];
+    for (k, x) in [
+        ("font-variant-ligatures", "normal"), ("font-variant-numeric", "normal"), ("font-variant-east-asian", "normal"), ("font-variant-alternates", "normal"),
+        ("font-variant-position", "normal"), ("font-variant-emoji", "normal"), ("font-size-adjust", "none"), ("font-kerning", "auto"), ("font-feature-settings", "normal"),
+        ("font-variation-settings", "normal"), ("font-language-override", "normal"), ("font-optical-sizing", "auto"),
+    ] {
+        out.push((k, x.into()));
+    }
+    out
 }
 /// A number written short (six decimals at most).
 fn fmt_num(n: f64) -> String {

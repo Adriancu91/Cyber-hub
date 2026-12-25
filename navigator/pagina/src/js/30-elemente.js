@@ -781,6 +781,7 @@ function pseudoValue(s, k) {
   return l.includes('') ? '' : x.write(l);
 }
 /** (What the page engine leaves as a calculation is worked out here.) */
+const WIDTH_NAMES = { '50%': 'ultra-condensed', '62.5%': 'extra-condensed', '75%': 'condensed', '87.5%': 'semi-condensed', '100%': 'normal', '112.5%': 'semi-expanded', '125%': 'expanded', '150%': 'extra-expanded', '200%': 'ultra-expanded' };
 function computedValue(el, k) {
   let v = computedText(el, k);
   // (While an element has a transition of its own, it keeps its names to itself: CSS View Transitions 2.)
@@ -810,7 +811,7 @@ function computedValue(el, k) {
     // (An address as it was written: the page engine may leave it so.)
     else if (v.includes('url(') && !k.startsWith('--')) v = addressesComputed(el, v);
   }
- if (k.endsWith('opacity') && typeof v === 'string' && /^[+-]?[\d.]+%?$/.test(v)) return numText(inGrammar(k, grammarOf(k)?.words, readNumber(v))); if (typeof v === 'string' && v.includes('(') && !k.startsWith('--') && HAS_MATH.test(v)) { v = mathInside(v, true, SHORTHANDS.has(k) ? '' : k) ?? v; if (k.startsWith('animation-range')) v = computedMotion(k, v); } return v; }
+ if (k.endsWith('opacity') && typeof v === 'string' && /^[+-]?[\d.]+%?$/.test(v)) return numText(inGrammar(k, grammarOf(k)?.words, readNumber(v))); if (typeof v === 'string' && v.includes('(') && !k.startsWith('--') && HAS_MATH.test(v)) { v = mathInside(v, true, SHORTHANDS.has(k) ? '' : k) ?? v; if (k.startsWith('animation-range')) v = computedMotion(k, v); if (k === 'font-weight' && /^[+-]?[\d.]+(?:e[+-]?\d+)?$/i.test(v)) v = `${+Math.min(1000, Math.max(1, +v)).toPrecision(6)}`; } return v; }
 const styleAsNow = (el, k) => el.animated?.(el, k).get(k) ?? hStyle(el.id, k) ?? '';
 const SIZED_NOW = new Set(['width', 'height', 'line-height']);
 /** (94-toate.js) */
@@ -827,7 +828,7 @@ function computedText(el, k) {
   // (`animation` and `transition` are put together from their longhands, as they are resolved.)
   // (A shorthand with a longhand that moves now is put together from its longhands, as they are now.)
   const short = moved === undefined && el.animated !== undefined && SHORTHANDS.get(k)?.parts.some((p) => el.animated(el, p).has(p));
-  const v = k === 'animation' || k === 'transition' || short ? null : moved ?? el.smilCss?.get(k) ?? (el.smil?.has(k) ? shapeStyle(el, k) : null) ?? hStyle(el.id, k) ?? (el.ns === SVG ? shapeStyle(el, k) : null);
+  const v = k === 'animation' || k === 'transition' || k === 'font' || short ? null : moved ?? el.smilCss?.get(k) ?? (el.smil?.has(k) ? shapeStyle(el, k) : null) ?? hStyle(el.id, k) ?? (el.ns === SVG ? shapeStyle(el, k) : null);
   if (/^(?:transition|animation)-/.test(k)) return motionStyle(el, k, v);
   if (el.ns === SVG && (k === 'width' || k === 'height') && DRAWN_SIZE.has(el.local) && v !== null && v !== undefined && !/^[\d.]+px$/.test(v) && rendered(el) && !svgHidden(el)) return drawnSize(el, k, v);
   if (el.ns === SVG && k === 'transform' && (v === null || v === undefined || v === 'none')) { const t = hAttr(el.id, TRANSFORM_ATTR[el.local] ?? 'transform'), l = t === null || (el.style && styleMap(el.style).has('transform')) ? null : transformsOf(t); if (l !== null && l.length > 0) return `matrix(${l.reduce((a, r) => mulMatrix(a, r.m), SAME_MATRIX).map((n) => `${+n.toPrecision(6) + 0}`).join(', ')})`; }
@@ -837,6 +838,8 @@ function computedText(el, k) {
   const s = SHORTHANDS.get(k);
   // (What the element itself says, if the page engine does not know the property.)
   if (s === undefined) { const own = el.style ? styleMap(el.style).get(k)?.[0] : undefined; return own && !WIDE.has(lower(own)) && !HAS_VAR.test(own) ? own : startValue(el, k); }
+  // (`font` from the longhands as computed; a width that has a name is said by it: CSS Fonts 4, 2.8.)
+  if (k === 'font') return s.write(s.parts.map((p) => { const x = computedValue(el, p); return p === 'font-stretch' ? WIDTH_NAMES[x] ?? x : p === 'font-weight' && x === '400' ? 'normal' : x; }));
   const l = s.parts.map((p) => (/^(?:transition|animation)$/.test(k) ? motionStyle(el, p, hStyle(el.id, p)) : el.animated?.(el, p).get(p) ?? hStyle(el.id, p) ?? (startValue(el, p) || INITIAL.get(p)) ?? '')).map((x, i) => (x.includes('(') && HAS_MATH.test(x) ? mathInside(x, true, s.parts[i]) ?? x : x));
   // (The gradients of images are as computed.)
   s.parts.forEach((p, i) => { if (IMAGE_PROPS.has(p) && /gradient\(/i.test(l[i])) l[i] = imagesComputed(el, l[i]); });

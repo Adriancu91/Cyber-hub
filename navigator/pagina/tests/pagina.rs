@@ -4540,3 +4540,18 @@ fn font_face_descriptors() {
         "bold 100 | oblique 20deg",
     ]);
 }
+
+#[test]
+fn font_shorthand() {
+    // CSS Fonts 4, 2.8: `font` taken apart in the cascade (what is wrong sets nothing), the longhands it sets back, the fonts of the
+    // system, and `getComputedStyle().font` put together from the computed longhands.
+    let mut p = styled("<div id=d style='font-variant-ligatures: none'><i id=a style='font: oblique 30deg calc(200 + 300) condensed 20px/1.5 \"A B\", serif'></i>\
+        <i id=b style='font: 0.9 24px x'></i><i id=c style='font: menu'></i></div><script>\
+        const c = (x) => getComputedStyle(document.getElementById(x));\
+        console.log([c('a').fontStyle, c('a').fontWeight, c('a').fontStretch, c('a').fontSize, c('a').lineHeight, c('a').fontFamily, c('a').fontVariantLigatures].join(' | '));\
+        console.log([c('a').font, c('b').fontSize, c('c').font].join(' | '))</script>");
+    assert_eq!(lines(&mut p), [
+        "oblique 30deg | 500 | 75% | 20px | 30px | \"A B\", serif | normal",
+        "oblique 30deg 500 condensed 20px / 30px \"A B\", serif | 16px | 13px system-ui",
+    ]);
+}
