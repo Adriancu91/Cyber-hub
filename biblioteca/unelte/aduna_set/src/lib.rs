@@ -17,6 +17,10 @@
 //!    timp B rămâne cel mult `doza` % din cuvintele setului (A + B); la primul text care nu mai încape, se oprește
 //!    (nu sare la texte mai scurte, ca să nu aleagă după lungime).
 //! Programul nu scrie niciun text nou: doar textele citite, cu îndreptările cititorilor.
+//!
+//! **0.3.0 (tura a douăzecea, 25 dec 2026 seara):** regula 1b, `GAURA_DESFACERE` — id-ul e pe lista scrisă de
+//! `gauri_fire` (firele la care desfacerea veche a pierdut ceva față de desfacerea plină); vine după `EXAMEN`, înaintea
+//! verdictului (cititorii din 24 dec n-aveau codul `GAURA`, deci verdictul lor nu spune nimic despre găuri).
 #![no_std]
 extern crate alloc;
 use alloc::string::String;
@@ -242,8 +246,16 @@ pub enum Loc {
 
 /// Regulile 1–3 pentru un text: lista de examene, verdictul, sita.
 pub fn loc(examen: bool, verdict: Option<&Verdict>, sita: Option<&str>) -> Loc {
+    loc_cu_gauri(examen, false, verdict, sita)
+}
+
+/// Regulile 1, 1b, 2, 3: lista de examene, lista găurilor de desfacere (`gauri_fire`), verdictul, sita.
+pub fn loc_cu_gauri(examen: bool, gaura: bool, verdict: Option<&Verdict>, sita: Option<&str>) -> Loc {
     if examen {
         return Loc::Afara(String::from("EXAMEN"));
+    }
+    if gaura {
+        return Loc::Afara(String::from("GAURA_DESFACERE"));
     }
     match verdict {
         None => Loc::Afara(String::from("NECITIT")),
@@ -257,4 +269,57 @@ pub fn loc(examen: bool, verdict: Option<&Verdict>, sita: Option<&str>) -> Loc {
         Some(Verdict::Semn(c)) if c == "NUME" => Loc::Afara(String::from("NUME_DE_RECITIT")),
         Some(Verdict::Semn(c)) => Loc::Afara(alloc::format!("SEMN_{}", if c.is_empty() { "FARA_COD" } else { c })),
     }
+}
+
+/// Textele unui fir din `fire.jsonl` (al programului `discutii`): întrebarea, apoi textul fiecărui răspuns, în ordine.
+/// `None` dacă rândul nu are forma aceea.
+pub fn texte_fir(v: &json::Val) -> Option<Vec<&str>> {
+    let mut o = Vec::new();
+    o.push(v.camp("intrebare")?.sir()?);
+    match v.camp("raspunsuri")? {
+        json::Val::Lista(l) => {
+            for r in l {
+                o.push(r.camp("text")?.sir()?);
+            }
+        }
+        _ => return None,
+    }
+    Some(o)
+}
+
+/// Ce s-a schimbat la un fir între desfacerea veche și cea plină.
+#[derive(Clone, Debug, Default, PartialEq, Eq)]
+pub struct Deosebire {
+    /// câte texte (întrebarea sau un răspuns) diferă
+    pub texte: usize,
+    /// firul are alt număr de texte (o replică a apărut sau a dispărut)
+    pub alt_numar: bool,
+    /// câte semne `[…]` (golul pus de desfacerea plină) au rămas în firul plin
+    pub goluri_ramase: usize,
+}
+
+impl Deosebire {
+    pub fn schimbat(&self) -> bool {
+        self.texte > 0 || self.alt_numar
+    }
+}
+
+/// Semnul golului lăsat de desfacerea plină (`pachet_kronos::plin::GOL`).
+pub const GOL: &str = "[…]";
+
+/// Regula găurii (0.3.0): un fir e „cu gaură” dacă **oricare** din textele lui diferă, la octet, între desfacerea veche
+/// (cea citită) și desfacerea plină a aceleiași pagini: tot ce adaugă desfacerea plină (cod, formule, valori de șablon,
+/// semnul `[…]`) e ceva ce lipsea din textul citit. Nimic nu se ghicește din text.
+pub fn deosebire(vechi: &[&str], plin: &[&str]) -> Deosebire {
+    let mut d = Deosebire { alt_numar: vechi.len() != plin.len(), ..Deosebire::default() };
+    for (a, b) in vechi.iter().zip(plin.iter()) {
+        if a != b {
+            d.texte += 1;
+        }
+    }
+    if vechi.len() != plin.len() {
+        d.texte += vechi.len().abs_diff(plin.len());
+    }
+    d.goluri_ramase = plin.iter().map(|t| t.matches(GOL).count()).sum();
+    d
 }

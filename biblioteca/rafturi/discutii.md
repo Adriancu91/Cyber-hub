@@ -307,3 +307,64 @@ dialogurile cu o rostire copiată din instrucțiuni → pe eșantion rămân **1
 (39 %)**; pe toate 20 (SOCOTIT) ~2,0 milioane de cuvinte. Telefoane, e-mailuri, carduri: 77 de dialoguri din 3.563.
 Proba de 30 (sămânța 20261225) e trasă; am citit 4 — firești, dar două din scenarii „predefinite” — o citesc întreagă
 după răspuns, pe ce rămâne.
+
+## 9. Golurile din setul „conversație în română” v0 (tura a douăzecea, 25 dec 2026, 20:40–21:30)
+**De ce:** proba de 30 a Laboratorului pe `set.jsonl` (M-64, 18:56) a dat 23 / 30 curate (prag 27); **5 din cele 7 au
+`SEMN · GAURA`** („bucăți lipsă din text”). Nota centrului (19:41): de unde vin golurile — sita sau sursa — și o regulă
+care le scoate.
+
+**Răspunsul: nici sita, nici sursa — desfacerea veche.** Pe pași:
+- `sita_intern` și `aduna_set` doar aleg (id-uri pe liste, verdicte, doză); singura schimbare de text e îndreptarea
+  cuvânt cu cuvânt din jurnal. Nu pot face goluri.
+- Wikitext-ul paginilor e întreg. Firele au fost scoase pe 24 dec cu `discutii` (`e25-pachete/DISCUTII.md`), care
+  desface fiecare replică cu **`wikitext::desface`, desfacerea veche**: șabloanele, `<math>`, codul din `<source>` /
+  `<syntaxhighlight>` și legăturile externe fără etichetă **dispar fără urmă** (aceeași pricină ca la Wikipedia, 62 % din
+  articole, nota centrului 25 dec 00:56). Desfacerea plină (`--plin`) a apărut abia după, iar `discutii` nu o folosește.
+- **Cititorii au citit firele pe 24 dec, înainte de codul `GAURA`** (`CITITOR.md`, 25 dec 00:15). Un fir cu gol era
+  atunci PĂSTREZ; proba de azi, cu foaia nouă, îl vede `GAURA`. De aceea verdictul vechi nu ajută aici.
+
+**Măsurat (MĂSURAT aici, în afara hub-ului):** cele 5 fluxuri de probă ale lui `discutii` (`e25-pachete/proba/
+aduce_discutii.sh`, sumele la fel; 86 de fire, 556 de texte, 28.415 cuvinte) scoase de trei ori, cu o copie a lui
+`pachet_kronos` (de la `a4300d0d8`) în care am schimbat **doar** desfacerea din `discutii`: (1) veche — **la octet cu
+ieșirea neschimbată** (`cd916452…`), (2) plină cu formulele ca `[…]`, (3) plină cu formulele ca LaTeX și codul păstrat
+(`--formule latex --cod pastrat`). Copia nu intră în hub; programul e al lui `e25-pachete`.
+| comparația veche ↔ plină (3) | fire | la sută |
+|---|---|---|
+| fire cu cel puțin un text schimbat (= ceva pierdut la desfacerea veche) | **17 / 86** | **19,8 % din fire, 45,3 % din cuvinte** |
+| din ele, cu golul umplut de desfacerea plină (cod, formule, valori) | 6 | — |
+| din ele, cu `[…]` rămas și în plină | 11 (23 de `[…]`) | — |
+Pe ce se pierde, din cele 17 (citite toate față de wikitext): **numele unui format scris de om** (`{{f|redenumește}}`,
+„marcat cu `{{nc}}`”) 6 fire — cel mai des, mai ales în Cafenea; **cod** 3 (C++, JavaScript, CSS); **formule** 3 (nabla,
+entalpia, o adunare scrisă cu `\overline`); valori de șablon (`formatnum`, `mdash`) 2; steag, legătură interlingvistică,
+legătură prin șablon 3. Proporția bate cu proba Laboratorului: 5 / 30 = 17 %.
+**Euristica nu merge:** regula `LACUNE` a sitei (`e25-note`, §5: ≥ 3 urme și ≥ 5 la mie) prinde **0 din 17**; cu o singură
+urmă ar semna 15 fire, din care doar 9 cu gol adevărat și ar scăpa 8 (codul și formulele pierdute nu lasă urme în text).
+**Nici comparația nu prinde tot:** legăturile externe fără etichetă (`[http://…]`, 8 în cele 5 pagini) dispar și în
+desfacerea plină („Vezi, totuși:  și .”) — rămân de prins de cititor.
+
+**Regula (scrisă înainte de rularea pe TUF): `GAURA_DESFACERE`.** Un fir iese din set dacă **oricare** din textele lui
+(întrebarea, un răspuns) diferă la octet între desfacerea veche (cea citită) și desfacerea plină a aceleiași arhive, cu
+aceleași opțiuni. Tot ce adaugă desfacerea plină era ceva ce lipsea din textul citit; nimic nu se ghicește din text.
+Unealta: `unelte/aduna_set` **0.3.0** — programul nou `gauri_fire` (lista de id-uri + numere) și opțiunea `aduna_set
+--gauri` (regula 1b, după `EXAMEN`, înaintea verdictului). Teste: 11 verzi + proba de la capăt la capăt lărgită („proba
+trece”); pe cele 5 fluxuri: 17 fire, iar comparația ieșirii vechi cu ea însăși: 0.
+
+**Predicția pentru TUF (scrisă acum, înaintea rulării):** pe cele 9.230 de fire, `gauri_fire` pune pe listă **12–28 %**
+din fire și **30–55 %** din cuvinte; partea A a lui v0 (863 de texte / 143.603 cuvinte) pierde **15–30 % din texte**;
+**toate cele 5 fire `GAURA` din proba de 30 sunt pe listă**. **Regula de judecată:** dacă lista are sub 5 % din fire sau
+lipsește din ea măcar unul din cele 5 → explicația mea e greșită sau incompletă: nu se predă nimic, scriu centrului.
+Apoi **proba nouă de 30, sămânța 20261227**, pe setul fără găuri; trebuie ≥ 27 / 30. (Din proba veche, fără cele 5 GAURA,
+rămân 23 / 25 curate = 92 %: pragul se poate atinge, dar la limită — NUME și DELICAT rămân.)
+
+**Ce cere (prin centru):**
+- **PREDARE → e25-pachete:** în `discutii`, opțiunea `--desfacere plin` (cu `--formule latex` și `--cod pastrat` ale lui
+  `desface`), oprită implicit (ieșirea de azi rămâne la octet): în `discutii.rs`, textul replicii trece prin `wikitext::desface`
+  într-un singur loc (`curata_cu`; celălalt apel e doar pentru recunoașterea notelor de mutare), care devine
+  `plin::desface_plin_opt` — așa am măsurat. Pe lângă: `{{f|X}}` / `{{tl|X}}` →
+  `{{X}}` (cum le arată pagina), `{{ill2|A|…}}` → `A`, `[http://… ]` fără etichetă → adresa. Fără ele, firele cu nume de
+  formate rămân cu `[…]` și nu se pot întoarce la citit.
+- **PREDARE → centru (fără descărcare):** după ce `e25-pachete` dă opțiunea, Laboratorul rulează `discutii --desfacere
+  plin` pe aceeași arhivă (`rowiki-20261201`, deja pe TUF), apoi `gauri_fire` și pasul 4 cu `--gauri`
+  (`retete/conversatie-ro/RETETA.md` §„v0.1”), apoi proba de 30 cu sămânța 20261227.
+- **Pentru v1:** firele de pe listă **fără `[…]` în forma plină** (în probă 6 din 17) se pot întoarce la citit în forma
+  plină și adăuga; cele cu `[…]` așteaptă reparațiile de mai sus.

@@ -1,6 +1,6 @@
 //! ```text
 //! aduna_set --citit felie_0001.jsonl [--citit …] [--camp text] --verdicte verdicte_0001 [--verdicte …]
-//!           [--jurnal jurnal_0001 …] [--sita sita.tsv] [--examene lista.txt …] [--nou texte_noi.jsonl]
+//!           [--jurnal jurnal_0001 …] [--sita sita.tsv] [--examene lista.txt …] [--gauri gauri.txt …] [--nou texte_noi.jsonl]
 //!           [--doza 10] [--saminta 20261225] --iesire <dosar gol>
 //! ```
 //! - `--citit`: textele **așa cum le-au citit cititorii** (JSONL, `id` + textul în câmpul `--camp`, implicit `text`).
@@ -10,11 +10,13 @@
 //! - `--jurnal`: îndreptările cititorilor (`id · al câtelea cuvânt · cum era · cum e · felul`).
 //! - `--sita`: `sita.tsv` scris de `sita_intern` (id, motiv, …). Fără el, partea B rămâne goală.
 //! - `--examene`: liste de id-uri de scos (primul câmp al fiecărui rând; rândurile cu `#` la început se sar).
+//! - `--gauri` (0.3.0): liste de id-uri scrise de `gauri_fire` — firele la care desfacerea veche a pierdut ceva; ies cu
+//!   `GAURA_DESFACERE` (regula 1b), înaintea verdictului.
 //! - `--nou`: textele după anonimizare, în aceeași formă (opțional; în v0 nu se dă).
 //! Ieșirea: `set.jsonl` (`id`, `parte` A/B, `text`), `afara.tsv` (id, motiv, cuvinte — fără text), `numaratori.json`
 //! (doar numere). Cod de ieșire 0; 1 la o eroare de citire; 3 dacă îndreptările trec de 1 % din cuvintele setului.
 use aduna_set::{
-    alege_b, amprenta, aplica, e_jurnal_gol, e_rezumat, json, lasa_neindreptat, loc, numar_cuvinte, peste_unu_la_suta, rand_jurnal, rand_verdict, Indreptare, Loc,
+    alege_b, amprenta, aplica, e_jurnal_gol, e_rezumat, json, lasa_neindreptat, loc_cu_gauri, numar_cuvinte, peste_unu_la_suta, rand_jurnal, rand_verdict, Indreptare, Loc,
     Nepotrivire, Verdict,
 };
 use std::collections::{BTreeMap, HashMap, HashSet};
@@ -55,6 +57,7 @@ struct Candidat {
 fn main() {
     let a: Vec<String> = std::env::args().skip(1).collect();
     let (mut citit, mut verd, mut jur, mut exam) = (Vec::new(), Vec::new(), Vec::new(), Vec::new());
+    let mut gau: Vec<String> = Vec::new();
     let (mut sita, mut nou, mut iesire) = (None, None, None);
     let mut camp = String::from("text");
     let mut doza = 10usize;
@@ -70,6 +73,7 @@ fn main() {
             "--verdicte" => verd.push(v),
             "--jurnal" => jur.push(v),
             "--examene" => exam.push(v),
+            "--gauri" => gau.push(v),
             "--sita" => sita = Some(v),
             "--nou" => nou = Some(v),
             "--iesire" => iesire = Some(v),
@@ -84,7 +88,7 @@ fn main() {
         i += 2;
     }
     if citit.is_empty() || verd.is_empty() || iesire.is_none() || doza > 100 {
-        eprintln!("folosire: aduna_set --citit f.jsonl … --verdicte v … [--jurnal j …] [--sita sita.tsv] [--examene l …] [--nou n.jsonl] [--doza 10] [--saminta N] --iesire dosar");
+        eprintln!("folosire: aduna_set --citit f.jsonl … --verdicte v … [--jurnal j …] [--sita sita.tsv] [--examene l …] [--gauri g …] [--nou n.jsonl] [--doza 10] [--saminta N] --iesire dosar");
         std::process::exit(2);
     }
     let iesire = iesire.unwrap();
@@ -163,6 +167,18 @@ fn main() {
             }
         }
     }
+    // găurile desfacerii (regula 1b, 0.3.0): același fel de listă ca examenele
+    let mut gauri: HashSet<String> = HashSet::new();
+    for f in &gau {
+        for r in randuri(f) {
+            let t = r.trim();
+            if t.is_empty() || t.starts_with('#') {
+                continue;
+            }
+            gauri.insert(t.split(|c: char| c == '\t' || c == '·' || c == '|').next().unwrap_or("").trim().to_string());
+        }
+    }
+    gauri.remove("");
     // textele noi (după anonimizare)
     let mut noi: Option<HashMap<String, String>> = None;
     let mut rn_rele = 0usize;
@@ -233,7 +249,7 @@ fn main() {
                     cuv_altfel += 1;
                 }
             }
-            let l = loc(examene.contains(&id), v.map(|x| &x.1), sita_m.get(&id).map(|s| s.as_str()));
+            let l = loc_cu_gauri(examene.contains(&id), gauri.contains(&id), v.map(|x| &x.1), sita_m.get(&id).map(|s| s.as_str()));
             if let Loc::Afara(m) = &l {
                 scoate(&mut afara, &id, m, n);
                 continue;
@@ -329,9 +345,9 @@ fn main() {
     }
     mot.push('}');
     let js = format!(
-        "{{\n  \"program\": \"aduna_set 0.2.0\",\n  \"doza_b_procente_din_cuvinte\": {},\n  \"saminta\": {},\n  \"texte_citite\": {},\n  \"randuri_citit_stricate\": {},\n  \"dubluri_de_id\": {},\n  \"randuri_verdict\": {},\n  \"randuri_verdict_stricate\": {},\n  \"randuri_rezumat\": {},\n  \"verdicte_fara_text\": {},\n  \"cuvinte_altfel_decat_la_cititor\": {},\n  \"randuri_jurnal\": {},\n  \"randuri_jurnal_stricate\": {},\n  \"randuri_jurnal_fara_indreptari\": {},\n  \"randuri_noi_stricate\": {},\n  \"examene_pe_lista\": {},\n  \"set\": {{\"A\": {{\"texte\": {}, \"cuvinte\": {}}}, \"B\": {{\"texte\": {}, \"cuvinte\": {}}}, \"cuvinte\": {}, \"b_la_suta_din_cuvinte\": {:.3}}},\n  \"indreptari\": {{\"texte_atinse\": {}, \"randuri\": {}, \"cuvinte_atinse\": {}, \"la_suta_din_set\": {:.4}, \"peste_1_la_suta_la_raft\": {}}},\n  \"lasate_neindreptate_i44b\": {{\"texte\": {}, \"cuvinte\": {}}},\n  \"afara\": {}\n}}\n",
+        "{{\n  \"program\": \"aduna_set 0.3.0\",\n  \"doza_b_procente_din_cuvinte\": {},\n  \"saminta\": {},\n  \"texte_citite\": {},\n  \"randuri_citit_stricate\": {},\n  \"dubluri_de_id\": {},\n  \"randuri_verdict\": {},\n  \"randuri_verdict_stricate\": {},\n  \"randuri_rezumat\": {},\n  \"verdicte_fara_text\": {},\n  \"cuvinte_altfel_decat_la_cititor\": {},\n  \"randuri_jurnal\": {},\n  \"randuri_jurnal_stricate\": {},\n  \"randuri_jurnal_fara_indreptari\": {},\n  \"randuri_noi_stricate\": {},\n  \"examene_pe_lista\": {},\n  \"gauri_pe_lista\": {},\n  \"set\": {{\"A\": {{\"texte\": {}, \"cuvinte\": {}}}, \"B\": {{\"texte\": {}, \"cuvinte\": {}}}, \"cuvinte\": {}, \"b_la_suta_din_cuvinte\": {:.3}}},\n  \"indreptari\": {{\"texte_atinse\": {}, \"randuri\": {}, \"cuvinte_atinse\": {}, \"la_suta_din_set\": {:.4}, \"peste_1_la_suta_la_raft\": {}}},\n  \"lasate_neindreptate_i44b\": {{\"texte\": {}, \"cuvinte\": {}}},\n  \"afara\": {}\n}}\n",
         doza, saminta, texte, rc_rele, dubluri, rv, rv_rele, rv_rezumat, verdicte_fara_text, cuv_altfel, rj, rj_rele, rj_gol, rn_rele,
-        examene.len(), na, a_cuv, nb, b_cuv, tot,
+        examene.len(), gauri.len(), na, a_cuv, nb, b_cuv, tot,
         if tot > 0 { b_cuv as f64 * 100.0 / tot as f64 } else { 0.0 },
         ind_texte, ind_randuri, ind_cuv,
         if tot > 0 { ind_cuv as f64 * 100.0 / tot as f64 } else { 0.0 },

@@ -124,3 +124,37 @@ fn randurile_de_rezumat_si_jurnalele_goale() {
     assert!(!lasa_neindreptat(1, 100));
     assert!(!lasa_neindreptat(2, 50));
 }
+
+#[test]
+fn regula_gaurii_0_3_0() {
+    // același fir: nicio gaură
+    let d = deosebire(&["Întreb ceva?", "Răspuns."], &["Întreb ceva?", "Răspuns."]);
+    assert!(!d.schimbat());
+    assert_eq!(d, Deosebire::default());
+    // cod pierdut la desfacerea veche: un text diferă
+    let d = deosebire(&["Codul este:\nCe greșesc?", "Așa."], &["Codul este:\n```\nx\n```\nCe greșesc?", "Așa."]);
+    assert_eq!((d.texte, d.alt_numar, d.goluri_ramase), (1, false, 0));
+    // golul rămas în desfacerea plină se numără
+    let d = deosebire(&["Am pus  aici."], &["Am pus […] aici, […]."]);
+    assert_eq!((d.texte, d.goluri_ramase), (1, 2));
+    // o replică în plus: alt număr de texte
+    let d = deosebire(&["Q", "R1"], &["Q", "R1", "R2"]);
+    assert!(d.schimbat() && d.alt_numar);
+    assert_eq!(d.texte, 1);
+    // regula 1b vine după EXAMEN și înaintea verdictului
+    assert_eq!(loc_cu_gauri(true, true, Some(&Verdict::Pastrez), None), Loc::Afara("EXAMEN".into()));
+    assert_eq!(loc_cu_gauri(false, true, Some(&Verdict::Pastrez), None), Loc::Afara("GAURA_DESFACERE".into()));
+    assert_eq!(loc_cu_gauri(false, true, None, None), Loc::Afara("GAURA_DESFACERE".into()));
+    assert_eq!(loc_cu_gauri(false, false, Some(&Verdict::Pastrez), None), Loc::A);
+    assert_eq!(loc(false, Some(&Verdict::Pastrez), None), Loc::A);
+}
+
+#[test]
+fn textele_unui_fir() {
+    let v = json::citeste(r#"{"id": "1#2", "intrebare": "Q?", "raspunsuri": [{"text": "a", "adancime": 1}, {"text": "b"}]}"#).unwrap();
+    assert_eq!(texte_fir(&v), Some(vec!["Q?", "a", "b"]));
+    let v = json::citeste(r#"{"id": "1#2", "intrebare": "Q?"}"#).unwrap();
+    assert_eq!(texte_fir(&v), None);
+    let v = json::citeste(r#"{"id": "1#2", "intrebare": "Q?", "raspunsuri": [{"nu_text": 1}]}"#).unwrap();
+    assert_eq!(texte_fir(&v), None);
+}

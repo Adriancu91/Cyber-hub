@@ -58,3 +58,9 @@ programul a spus corect `JURNAL_NEPOTRIVIT`; după îndreptarea jurnalului trece
 - **Felul:** firele sunt mai ales întrebări de cultură generală (Oracol) și vorbă despre Wikipedia (Cafenea).
 - **Măsura în simboluri:** programul măsoară în cuvinte; simbolurile le numără Laboratorul pe cele două fișiere ieșite
   (A și B separat), ca să se vadă dacă B rămâne ≤ 10 % și în simboluri (regula lui Adrian e în simboluri).
+
+## 5. Starea (25 dec 2026 seara)
+- **v0 (M-63):** A 863 texte / 143.603 cuvinte, B 67 / 15.913 (9,976 % din cuvinte, 9,513 % din simboluri). **Proba de 30
+  NU trece** (23 / 30; GAURA 5, DELICAT 1, NUME 1). Pricina golurilor: desfacerea veche a lui `discutii` (nu sita, nu
+  sursa) — `rafturi/discutii.md` §9. **v0.1** = v0 fără firele cu găuri (`aduna_set` 0.3.0, `--gauri`), după opțiunea
+  `discutii --desfacere plin` a lui `e25-pachete`; rețeta §„v0.1”. Socotit din probă: A pierde 15–30 % din texte.

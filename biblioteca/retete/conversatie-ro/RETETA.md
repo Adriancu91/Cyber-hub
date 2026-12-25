@@ -65,6 +65,28 @@ până B ≤ 10 % în simboluri. Se scrie în hub doza folosită.
   pentru centru (punctul 8), nu o hotărâre a mea.
 - `afara.tsv` rămâne pe TUF (are id-uri de fire; fără text).
 
+## v0.1 — fără găurile desfacerii (25 dec 2026 seara; `rafturi/discutii.md` §9)
+Proba de 30 a lui v0 a picat (23 / 30; 5 `GAURA`): firele citite pe 24 dec au fost desfăcute cu desfacerea veche, care
+pierde fără urmă șabloanele, formulele și codul. **Așteaptă** opțiunea `discutii --desfacere plin` a lui `e25-pachete`
+(cerută prin centru). **Nicio descărcare** (arhiva `rowiki-20261201` e pe TUF); câteva minute de procesor.
+```sh
+P=<hub>/echipa-25/e25-pachete/pachet_kronos; B=<hub>/biblioteca/unelte; D=<dosarul setului v0>; V=<dosarul fire.jsonl de pe 24 dec>
+(cd $B/aduna_set && cargo build --release --offline && sh tests/proba/ruleaza.sh)          # „proba trece” (0.3.0)
+# a. aceeași arhivă, aceleași opțiuni ca pe 24 dec, doar desfacerea plină (formule LaTeX, cod păstrat)
+$P/target/release/discutii --arhiva <aceeași arhivă> --sha256-sursa <aceeași sumă> --desfacere plin     --formule latex --cod pastrat --iesire $D/fire_plin
+# b. lista găurilor: firele cu cel puțin un text altfel decât cel citit
+$B/aduna_set/target/release/gauri_fire --vechi $V/fire.jsonl --plin $D/fire_plin/fire.jsonl --iesire $D/gauri
+# c. setul din nou: ca pasul 4, plus --gauri
+$B/aduna_set/target/release/aduna_set --citit <feliile> --verdicte <aceleași> --jurnal <jurnalele> \
+    --sita $D/sita/sita.tsv --examene $D/examene_ids.txt --gauri $D/gauri/gauri.txt --doza 10 --saminta 20261225 --iesire $D/set-v01
+# d. simbolurile A și B (ca pasul 5); e. proba de 30, sămânța 20261227, pe set-v01/set.jsonl (un cititor, CITITOR.md)
+```
+**Cum se verifică:** `gauri_fire` cod 0 (4 = un id doar într-un fișier: altă arhivă sau alte opțiuni → oprire);
+`id_doar_vechi` = `id_doar_plin` = 0; `fire` = 9.230; în `set-v01/numaratori.json`: `gauri_pe_lista` = `fire_cu_gaura`;
+**cele 5 fire `GAURA` ale probei vechi sunt toate în `gauri.txt`** (dacă nu, oprire și scris centrului). Predicția și
+regula de judecată: `rafturi/discutii.md` §9. În hub vin `gauri/numaratori.json`, `set-v01/numaratori.json`, simbolurile
+și numărătoarea probei; `gauri.txt` rămâne pe TUF (id-uri de fire).
+
 ## Ce urmează (v1)
 - `anonimizeaza` (`echipa-25/e25-pachete/ANONIM.md`, `RULARE-TUF.md` §C) pe aceeași arhivă → firele `SEMN · NUME`
   (1.161, SOCOTIT din `citire.md`) recitite pe forma anonimizată → setul refăcut cu `--nou` (doar textele la octet
