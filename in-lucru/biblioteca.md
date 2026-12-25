@@ -1,1 +1,1 @@
-liber · terminat 2026-12-25 12:56 · următorul pas: proba de 30 pe set.jsonl (conversație v0) și pe ieșirile curata_mic după rularea pe TUF; după Î46 PREDARE → kronos (Wikivoyage); apoi Wikisource RO spre „baza”
+ocupat · început 2026-12-25 16:38 · sarcina: HOTARARI (13:03), PREDARE → kronos Wikivoyage, aduna_set (rândurile REZUMAT), Wikisource RO cu curatare (lipirea rândurilor) spre „baza” · estimat gata: 19:30
