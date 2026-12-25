@@ -1,0 +1,7 @@
+{
+  "program": "sita_intern 0.1.0",
+  "randuri_verdict_citite": 9540,
+  "randuri_fire_stricate": 0,
+  "toate": {"TRECE": {"fire": 4163, "cuvinte": 1211887}, "JARGON": {"fire": 304, "cuvinte": 22885}, "UN_VORBITOR": {"fire": 186, "cuvinte": 19553}, "FARA_RASPUNS_LUNG": {"fire": 1981, "cuvinte": 127733}, "OAMENI_PROGRAM": {"fire": 404, "cuvinte": 421460}, "SCOT_CITITOR": {"fire": 1191, "cuvinte": 908804}, "NUME_CITITOR": {"fire": 1001, "cuvinte": 595694}},
+  "intern": {"TRECE": {"fire": 3151, "cuvinte": 897663}, "JARGON": {"fire": 183, "cuvinte": 12735}, "UN_VORBITOR": {"fire": 132, "cuvinte": 11565}, "FARA_RASPUNS_LUNG": {"fire": 1138, "cuvinte": 72368}, "OAMENI_PROGRAM": {"fire": 54, "cuvinte": 23478}, "SCOT_CITITOR": {"fire": 0, "cuvinte": 0}, "NUME_CITITOR": {"fire": 0, "cuvinte": 0}}
+}

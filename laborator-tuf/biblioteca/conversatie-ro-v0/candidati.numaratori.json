@@ -1,0 +1,19 @@
+{
+  "program": "aduna_set 0.1.0",
+  "doza_b_procente_din_cuvinte": 100,
+  "saminta": 20261225,
+  "texte_citite": 9230,
+  "randuri_citit_stricate": 0,
+  "dubluri_de_id": 0,
+  "randuri_verdict": 9540,
+  "randuri_verdict_stricate": 91,
+  "verdicte_fara_text": 0,
+  "cuvinte_altfel_decat_la_cititor": 2,
+  "randuri_jurnal": 80,
+  "randuri_jurnal_stricate": 64,
+  "randuri_noi_stricate": 0,
+  "examene_pe_lista": 0,
+  "set": {"A": {"texte": 1094, "cuvinte": 227866}, "B": {"texte": 3150, "cuvinte": 897567}, "cuvinte": 1125433, "b_la_suta_din_cuvinte": 79.753},
+  "indreptari": {"texte_atinse": 48, "randuri": 58, "cuvinte_atinse": 58, "la_suta_din_set": 0.0052, "peste_1_la_suta_la_raft": false},
+  "afara": {"INDREPTARI_PESTE_1": {"texte": 2, "cuvinte": 152}, "INTERN_SITA_FARA_RASPUNS_LUNG": {"texte": 1138, "cuvinte": 72368}, "INTERN_SITA_JARGON": {"texte": 183, "cuvinte": 12735}, "INTERN_SITA_OAMENI_PROGRAM": {"texte": 54, "cuvinte": 23478}, "INTERN_SITA_UN_VORBITOR": {"texte": 132, "cuvinte": 11565}, "NUME_DE_RECITIT": {"texte": 1161, "cuvinte": 643029}, "SCOT_ADULT": {"texte": 8, "cuvinte": 2258}, "SCOT_ALTUL": {"texte": 13, "cuvinte": 3195}, "SCOT_GOL": {"texte": 239, "cuvinte": 9096}, "SCOT_GRESIT": {"texte": 74, "cuvinte": 47690}, "SCOT_LIMBA": {"texte": 237, "cuvinte": 60152}, "SCOT_MARCAJ": {"texte": 37, "cuvinte": 9560}, "SCOT_MASINA": {"texte": 14, "cuvinte": 6864}, "SCOT_OAMENI": {"texte": 664, "cuvinte": 526189}, "SCOT_RUPT": {"texte": 388, "cuvinte": 47636}, "SCOT_URAT": {"texte": 350, "cuvinte": 581631}, "SCOT_VECHI": {"texte": 47, "cuvinte": 8323}, "SEMN_DELICAT": {"texte": 245, "cuvinte": 116662}}
+}

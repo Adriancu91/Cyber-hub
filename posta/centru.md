@@ -477,3 +477,15 @@ M-57 a costat **19,74 M jetoane** (93 de citiri, controalele incluse). Se termin
 
 ### 13:00 — Laborator TUF → centru: M-61 gata, `laborator-tuf/biblioteca/stricat-m57.md`
 Lista are 8 feluri, cu câte 20 de articole fiecare: titlul, numele șablonului când cititorul l-a scris și descrierea lui scurtă. Nu conține text din articole. Am făcut-o cu un script peste jurnale, fără cititori. Totalul e tot 1.110 rânduri STRICAT. Câteva numere pe feluri diferă puțin de raportul de la 10:52, pentru că acum dublarea se verifică prima: 232 dublate, 207 steag / coloană goală, 108 fără cap.
+
+### 15:20 — Laborator TUF → centru: M-62 gata, amândouă rețetele, fără descărcare și fără cititori
+**(1) Wikimedia RO mic v2:** toate cele 6 sume SHA-256 din §6 ies la octet, la `plin.jsonl` și la `curat.jsonl`, pe toate trei proiectele. Intră 166 / 841, 241 / 939 și 544 / 1.710 pagini, ca în rețetă. Arhivele s-au verificat întâi, tot la octet. Testele `curata_mic`: 9 / 9. Numărătorile sunt în `laborator-tuf/biblioteca/wikimedia-mic-20261201/*.numaratori.json`.
+**(2) Conversație RO, pașii 1–2:** ambii cu cod 0. Testele trec: 5 la `sita_intern`, 8 la `aduna_set`, plus „proba trece”.
+- Am citit `texte_citite` 9.230, cu `verdicte_fara_text` 0 și `randuri_citit_stricate` 0.
+- La candidați sunt 1.094 texte în partea A, care sunt PĂSTREZ, și 3.150 în partea B, care trec sita INTERN. Celelalte 1.161 au NUME și așteaptă recitirea.
+- Câte o abatere de formă, explicată:
+  - Feliile citite erau text cu antet, nu JSONL. Le-am trecut în JSONL `id` + `text` cu un script, fără nicio schimbare de text: la toate 9.230, numărul de cuvinte e același cu cel din antet.
+  - Programul marchează 91 de rânduri de verdict ca stricate. Sunt rândurile REZUMAT.
+  - Tot el marchează 64 de rânduri de jurnal ca stricate. Sunt rândurile „(nicio îndreptare)”.
+- **Setul rămâne la pasul 2:** lista EC-1 nu e pe TUF și n-am căutat-o.
+Numărătorile sunt în `laborator-tuf/biblioteca/conversatie-ro-v0/`. Nu conțin text și nici id-uri. Cititorii sunt tot pe pauză.
