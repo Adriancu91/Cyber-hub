@@ -1011,6 +1011,51 @@ pub trait Pagina {
     /// (`cookies::Jar::clear_site`), the answers remembered for it (`cache::Cache::clear_site`; the text = `Request::partition`).
     /// What it has kept itself (storage, databases, files) is removed through the functions below.
     fn clear_site(&mut self, _url: &str, _cookies: bool, _cache: Option<&str>) {}
+    /// Does the person have files here that pages may open when they choose them (File System Access)? `false` = the
+    /// pickers (`showOpenFilePicker` …) are not there, and pages keep what they open in the browser.
+    fn has_disk(&self) -> bool {
+        false
+    }
+    /// The system's Open / Save / Folder window. `kind`: 0 open (one or, with `multiple`, more files), 1 save (the file is
+    /// made, empty, if it is not there), 2 a folder. `accept`: "description|mime .ext .ext,mime .ext;…" (may be empty);
+    /// `suggested`: the name offered for saving; `start`: where to begin — a path, `:documents` (`:desktop`, `:downloads`,
+    /// `:music`, `:pictures`, `:videos`) or empty. The answer: the chosen paths, cut at '/'; `None` = the person gave up.
+    fn pick_files(&mut self, _kind: u8, _multiple: bool, _accept: &str, _suggested: &str, _start: &str) -> Option<Vec<String>> {
+        None
+    }
+    /// What is at a path: 0 nothing, 1 a file, 2 a folder.
+    fn disk_kind(&mut self, _path: &str) -> u8 {
+        0
+    }
+    /// The names in a folder and whether each is a folder.
+    fn disk_list(&mut self, _path: &str) -> Option<Vec<(String, bool)>> {
+        None
+    }
+    /// A file's bytes and when it last changed (ms since 1970).
+    fn disk_read(&mut self, _path: &str) -> Option<(Vec<u8>, f64)> {
+        None
+    }
+    /// The file now holds these bytes (it is there already).
+    fn disk_write(&mut self, _path: &str, _bytes: &[u8]) -> bool {
+        false
+    }
+    /// Makes an empty file or folder (its folder is there).
+    fn disk_make(&mut self, _path: &str, _folder: bool) -> bool {
+        false
+    }
+    /// Removes a file or a folder (with what is in it only if `recursive`).
+    fn disk_remove(&mut self, _path: &str, _recursive: bool) -> bool {
+        false
+    }
+    /// Moves or renames (nothing is at `to`).
+    fn disk_rename(&mut self, _from: &str, _to: &str) -> bool {
+        false
+    }
+    /// The page asks to read (or with `write`, also to change) what is at a path, after the person did something; the host
+    /// asks the person. `true` = allowed.
+    fn disk_allow(&mut self, _path: &str, _write: bool) -> bool {
+        false
+    }
     /// What a site has kept with `indexedDB`: the entries whose name begins with `prefix`, in any order. `None` =
     /// this page engine keeps nothing (databases then last as long as the page).
     fn database(&mut self, _origin: &str, _prefix: &str) -> Option<Vec<(String, Vec<u8>)>> {

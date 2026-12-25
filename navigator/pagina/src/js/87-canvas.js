@@ -12,13 +12,13 @@ lazy('DOMQuad DOMPointReadOnly DOMPoint DOMMatrixReadOnly DOMMatrix WebKitCSSMat
 // (A picture whose elements are never drawn on still has a file.)
 mixin([G.HTMLCanvasElement], {
   getContext(contextId, options = null) { const s = E(this), k = canvasKit(); if (arguments.length < 1) few(1, arguments.length); return k.contextOf(s, k.Context2D, contextId, options); },
-  toDataURL(type = undefined, quality = undefined) { const b = canvasKit().canvasFile(E(this)); return b === null ? 'data:,' : `data:image/png;base64,${b.toBase64()}`; },
+  toDataURL(type = undefined, quality = undefined) { const b = canvasKit().canvasFile(E(this), type, quality); return b === null ? 'data:,' : `data:${b.type};base64,${b.bytes.toBase64()}`; },
   toBlob(callback, type = undefined, quality = undefined) {
     const s = E(this);
     if (arguments.length < 1) few(1, arguments.length);
     if (typeof callback !== 'function') throw new TypeError('not a function');
-    const b = canvasKit().canvasFile(s);
-    addTimer(() => { rApply(callback, undefined, [b === null ? null : brand(oCreate(Blob.prototype), { blob: true, bytes: b, type: 'image/png' })]); }, 0, false, []);
+    const b = canvasKit().canvasFile(s, type, quality);
+    addTimer(() => { rApply(callback, undefined, [b === null ? null : brand(oCreate(Blob.prototype), { blob: true, bytes: b.bytes, type: b.type })]); }, 0, false, []);
   },
   transferControlToOffscreen() {
     const s = E(this);
@@ -840,13 +840,19 @@ function newRenderer(s, options) {
   if (s.k === ELEMENT) hCShow(number, s.id);
   return brand(oCreate(ImageBitmapRenderingContext.prototype), { canvas: s });
 }
-/** The file with what is on a canvas: always PNG, the only type that every browser has to know. */
-function canvasFile(s) {
+/** The file with what is on a canvas, `{ bytes, type }`: JPEG when asked (the type compared without ASCII case), with the
+ *  quality if it is a number from 0 to 1 (else 0.92); every other type is PNG, the one every browser has to know. */
+function canvasFile(s, type = undefined, quality = undefined) {
+  const t = type === undefined ? 'image/png' : `${type}`.replace(/[A-Z]+/g, (c) => c.toLowerCase());
   const [w, h] = canvasSize(s);
   if (s.drawing?.tainted) fail('SecurityError', 'The canvas has pictures of another site');
   if (w === 0 || h === 0) return null;
+  if (t === 'image/jpeg') {
+    const b = hCPng(drawingOf(s), 1, typeof quality === 'number' && quality >= 0 && quality <= 1 ? quality : 0.92);
+    return b === null ? null : { bytes: new Uint8Array(b[0]), type: b[1] ? 'image/jpeg' : 'image/png' };
+  }
   const b = hCPng(drawingOf(s));
-  return b === null ? null : new Uint8Array(b);
+  return b === null ? null : { bytes: new Uint8Array(b), type: 'image/png' };
 }
 class CanvasRenderingContext2D { constructor() { illegal(); } get canvas() { return C(this).canvas.self; } }
 if (!frame?.worker) { contextMixin(CanvasRenderingContext2D); idl(CanvasRenderingContext2D); }
@@ -888,9 +894,10 @@ class OffscreenCanvas extends EventTarget {
     const s = O(this);
     dict(options);
     if (s.detached) fail('InvalidStateError', 'The canvas was given away');
-    const b = canvasFile(s);
+    const quality = options?.quality === undefined ? undefined : +options.quality, type = options?.type === undefined ? undefined : `${options.type}`;
+    const b = canvasFile(s, type, quality);
     if (b === null) fail('IndexSizeError', 'The canvas has no size');
-    return brand(oCreate(Blob.prototype), { blob: true, bytes: b, type: 'image/png' });
+    return brand(oCreate(Blob.prototype), { blob: true, bytes: b.bytes, type: b.type });
   }
 }
 idl(OffscreenCanvas);

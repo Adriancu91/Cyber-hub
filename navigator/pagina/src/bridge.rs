@@ -91,6 +91,7 @@ const PRELUDE: &[&str] = &[
     include_str!("js/87-sursa-media.js"),
     include_str!("js/87-fereastruica.js"),
     include_str!("js/93-marunte.js"),
+    include_str!("js/93-disc.js"),
     include_str!("js/93-omul.js"),
     include_str!("js/93-tipar.js"),
     include_str!("js/93-aude.js"),
@@ -129,7 +130,7 @@ macro_rules! ops {
 ops!(
     kind, parent, first, last, next, prev, owner, name, data, setData, ids, create, newDoc, insert, remove, adopt, attr, attrNs, attrs, setAttr,
     removeAttr, query, matches, byTag, byClass, byAttr, contains, order, text, content, shadow, parseFragment, parseDoc, children, kids, firstByAttr, named, childCount, log, now,
-    url, resolve, index, on, isHtml, quirks, html, xml, validName, pseudoAttrs, rects, style, viewport, scroll, setScroll, redraw, forget, loadText, rootOf, elements, hit, byTags, watch, target, urlParse, urlSet, utf8, decode, began, pageEncoding, decodePart, encodeText, encoding, percentDecode, percentBytes, hash, crypto, pack, request, cancel, requestNow, stored, store, cookies, setCookie, navigate, historyChanged, historyGo, historyOthers, random, sheet, sheetText, image, socketOpen, socketSend, socketClose, getAttr, inHtml, leaf, blobKeep, blobDrop, importRule, importHash, animated, loadsFonts, addFont, dropFont, localFont, cNew, cDrop, cReset, cEmpty, cShow, cSave, cRestore, cMatrix, cPaint, cSet, cDash, cShadow, cFilter, cPath, cFill, cStroke, cClip, cRect, cHit, cDraw, cRead, cWrite, cSnap, cPicture, cNode, cDecode, cColor, cPng, cText, gl, glNames, glNew, glWork, glExtensions, glPicture, sound, media, trace, animatedAttr, expectedHash, like, looseNodes, dropNodes, nowLoose, marks, field, focus, loadScript, database, setDatabase, dropDatabase,
+    url, resolve, index, on, isHtml, quirks, html, xml, validName, pseudoAttrs, rects, style, viewport, scroll, setScroll, redraw, forget, loadText, rootOf, elements, hit, byTags, watch, target, urlParse, urlSet, utf8, decode, began, pageEncoding, decodePart, encodeText, encoding, percentDecode, percentBytes, hash, crypto, pack, request, cancel, requestNow, stored, store, cookies, setCookie, navigate, historyChanged, historyGo, historyOthers, random, sheet, sheetText, image, socketOpen, socketSend, socketClose, getAttr, inHtml, leaf, blobKeep, blobDrop, importRule, importHash, animated, loadsFonts, addFont, dropFont, localFont, cNew, cDrop, cReset, cEmpty, cShow, cSave, cRestore, cMatrix, cPaint, cSet, cDash, cShadow, cFilter, cPath, cFill, cStroke, cClip, cRect, cHit, cDraw, cRead, cWrite, cSnap, cPicture, cNode, cDecode, cColor, cPng, cText, gl, glNames, glNew, glWork, glExtensions, glPicture, sound, media, trace, animatedAttr, expectedHash, like, looseNodes, dropNodes, nowLoose, marks, field, focus, loadScript, database, setDatabase, dropDatabase, disk,
     mediaTexts, containerText, mediaMatches, motion, motionStyle, animatedPseudo, place, pour, setText, putAttr, up, active, clone, size, custom, light, htmlShadow, write, openDoc, closeDoc, closest, tokens, script, frame, worker, stopDoc, endDoc, told, marked, topLayer, full, hitIn, textRects, scrollSize, frameShows, clip, setClip, site, openTab, tabShows, closeTab, all, got, gotHead, gotBytes, gotEnd, hold, letGo, due, showImage, referrer, headers, policed, forbidStyle, underPolicy, scriptLine, withHandlers, sheetWaits, nodesIn, hostOf, cleanRules, cleanParse, cleanPage, cleanOpen, cleanMore, cleanDrop, services, paintable, clearSite, pseudoStyle, pseudoRects, viewTransition, imageDensity, formOf, work, customName, madeCustom, doubled, moduleUrl, important, registerProperty, registration, containerMatches, inPx,
 );
 
@@ -266,6 +267,32 @@ fn bytes(args: &[V], i: usize) -> &[u8] {
 }
 
 /// In the order the prelude expects (`HREF`, `ORIGIN` …).
+/// The host's disk, for File System Access (93-disc.js): [0] says which question.
+fn disk<P: Pagina>(p: &mut P, a: &[V]) -> V {
+    match num(a, 0) as u8 {
+        0 => V::Bool(p.has_disk()),
+        1 => match p.pick_files(num(a, 1) as u8, flag(a, 2), text(a, 3), text(a, 4), text(a, 5)) {
+            Some(l) => V::List(l.into_iter().map(V::String).collect()),
+            None => V::Null,
+        },
+        2 => V::Number(p.disk_kind(text(a, 1)).min(2) as f64),
+        3 => match p.disk_list(text(a, 1)) {
+            Some(l) => V::List(l.into_iter().flat_map(|(n, d)| [V::String(n), V::Bool(d)]).collect()),
+            None => V::Null,
+        },
+        4 => match p.disk_read(text(a, 1)) {
+            Some((b, t)) => V::List(alloc::vec![V::Bytes(b), V::Number(t)]),
+            None => V::Null,
+        },
+        5 => V::Bool(p.disk_write(text(a, 1), bytes(a, 2))),
+        6 => V::Bool(p.disk_make(text(a, 1), flag(a, 2))),
+        7 => V::Bool(p.disk_remove(text(a, 1), flag(a, 2))),
+        8 => V::Bool(p.disk_rename(text(a, 1), text(a, 2))),
+        9 => V::Bool(p.disk_allow(text(a, 1), flag(a, 2))),
+        _ => V::Undefined,
+    }
+}
+
 fn url_parts(u: &Url) -> V {
     let search = u.query.as_deref().filter(|q| !q.is_empty()).map_or_else(String::new, |q| format!("?{q}"));
     let hash = u.fragment.as_deref().filter(|f| !f.is_empty()).map_or_else(String::new, |f| format!("#{f}"));
@@ -1757,6 +1784,7 @@ impl<P: Pagina + 'static> Bridge<P> {
                 p.set_database(text(a, 0), text(a, 1), value);
                 V::Undefined
             }
+            Op::disk => disk(p, a),
             Op::dropDatabase => {
                 p.drop_database(text(a, 0), text(a, 1));
                 V::Undefined
@@ -2493,7 +2521,19 @@ fn draw(d: &mut Drawings, op: Op, n: u32, a: &[V]) -> V {
             let p = c.picture.part(int(1), int(2), side(3), side(4));
             return p.map_or(V::Null, |p| V::Number(d.keep(p) as f64));
         }
-        Op::cPng => return if c.picture.px.is_empty() { V::Null } else { V::Bytes(desen::png(&c.picture)) },
+        // [1] = 1: JPEG of quality [2] (then a list: the bytes and whether they are JPEG).
+        Op::cPng => {
+            if c.picture.px.is_empty() {
+                return V::Null;
+            }
+            if num(a, 1) == 1.0 {
+                if let Some(j) = desen::jpeg(&c.picture, num(a, 2)) {
+                    return V::List(alloc::vec![V::Bytes(j), V::Bool(true)]);
+                }
+                return V::List(alloc::vec![V::Bytes(desen::png(&c.picture)), V::Bool(false)]);
+            }
+            return V::Bytes(desen::png(&c.picture));
+        }
         _ => {}
     }
     V::Number(c.worked())
@@ -2603,7 +2643,7 @@ impl<P: Pagina> Bridge<P> {
         let p = &mut self.page;
         match op {
             Op::cNode => p.picture_of(n).and_then(|(w, h, b)| Picture::new(w, h, &b)).map_or(V::Null, |x| V::Number(self.drawings.keep(x) as f64)),
-            Op::cDecode => match p.decode_picture(text(a, 0), bytes(a, 1)).and_then(|(w, h, b)| Picture::new(w, h, &b)) {
+            Op::cDecode => match p.decode_picture(text(a, 0), bytes(a, 1)).and_then(|(w, h, b)| Picture::new(w, h, &b)).or_else(|| desen::own_picture(bytes(a, 1))) {
                 Some(x) => {
                     let (w, h) = (x.w as f64, x.h as f64);
                     V::List(alloc::vec![V::Number(self.drawings.keep(x) as f64), V::Number(w), V::Number(h)])

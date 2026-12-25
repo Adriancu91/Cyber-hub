@@ -136,6 +136,9 @@ pub struct World {
     pub exchange: Option<fn(&Request) -> Option<Response>>,
     /// Decodes pictures (type, bytes) → width, height, pixels; what the images show is then kept.
     pub decode: Option<fn(&str, &[u8]) -> Option<(u32, u32, Vec<u8>)>>,
+    /// `Some` = the person has a disk (File System Access): path → the bytes of a file, or `None` for a folder. The system's
+    /// windows here choose by themselves: a folder = `Calculator`; open = the files right in it; save = `Calculator/<name>`.
+    pub disk: Option<alloc::collections::BTreeMap<String, Option<Vec<u8>>>>,
     pub shown: alloc::collections::BTreeMap<Node, Vec<u8>>,
     /// Letters for `<canvas>`: what `Pagina::text_shape` is asked.
     pub letters: Option<Letters>,
@@ -809,6 +812,90 @@ impl Pagina for Arbore {
     }
     fn field_checked(&self, el: Node) -> Option<bool> {
         self.at(el).and_then(|i| i.checked)
+    }
+    fn has_disk(&self) -> bool {
+        self.world.disk.is_some()
+    }
+    fn pick_files(&mut self, kind: u8, multiple: bool, _accept: &str, suggested: &str, _start: &str) -> Option<Vec<String>> {
+        let d = self.world.disk.as_mut()?;
+        d.entry("Calculator".into()).or_insert(None);
+        match kind {
+            0 => {
+                let l: Vec<String> = d.iter().filter(|(k, v)| v.is_some() && k.strip_prefix("Calculator/").is_some_and(|r| !r.contains('/'))).map(|(k, _)| k.clone()).collect();
+                if l.is_empty() { None } else { Some(if multiple { l } else { l[..1].to_vec() }) }
+            }
+            1 => {
+                let p = format!("Calculator/{}", if suggested.is_empty() || suggested.contains('/') { "fisier" } else { suggested });
+                d.entry(p.clone()).or_insert(Some(Vec::new()));
+                Some(alloc::vec![p])
+            }
+            _ => Some(alloc::vec!["Calculator".into()]),
+        }
+    }
+    fn disk_kind(&mut self, path: &str) -> u8 {
+        match self.world.disk.as_ref().and_then(|d| d.get(path)) {
+            Some(Some(_)) => 1,
+            Some(None) => 2,
+            None => 0,
+        }
+    }
+    fn disk_list(&mut self, path: &str) -> Option<Vec<(String, bool)>> {
+        let d = self.world.disk.as_ref()?;
+        if !matches!(d.get(path), Some(None)) {
+            return None;
+        }
+        let pre = format!("{path}/");
+        Some(d.iter().filter_map(|(k, v)| k.strip_prefix(pre.as_str()).filter(|r| !r.contains('/')).map(|r| (r.to_string(), v.is_none()))).collect())
+    }
+    fn disk_read(&mut self, path: &str) -> Option<(Vec<u8>, f64)> {
+        let b = self.world.disk.as_ref()?.get(path)?.clone()?;
+        Some((b, 1_700_000_000_000.0))
+    }
+    fn disk_write(&mut self, path: &str, bytes: &[u8]) -> bool {
+        match self.world.disk.as_mut().and_then(|d| d.get_mut(path)) {
+            Some(Some(b)) => {
+                *b = bytes.to_vec();
+                true
+            }
+            _ => false,
+        }
+    }
+    fn disk_make(&mut self, path: &str, folder: bool) -> bool {
+        let Some(d) = self.world.disk.as_mut() else { return false };
+        let up = path.rsplit_once('/').map_or("", |x| x.0);
+        if !matches!(d.get(up), Some(None)) || d.contains_key(path) {
+            return false;
+        }
+        d.insert(path.into(), if folder { None } else { Some(Vec::new()) });
+        true
+    }
+    fn disk_remove(&mut self, path: &str, recursive: bool) -> bool {
+        let Some(d) = self.world.disk.as_mut() else { return false };
+        let pre = format!("{path}/");
+        let inside: Vec<String> = d.keys().filter(|k| k.starts_with(pre.as_str())).cloned().collect();
+        if !inside.is_empty() && !recursive {
+            return false;
+        }
+        for k in inside {
+            d.remove(&k);
+        }
+        d.remove(path).is_some()
+    }
+    fn disk_rename(&mut self, from: &str, to: &str) -> bool {
+        let Some(d) = self.world.disk.as_mut() else { return false };
+        let pre = format!("{from}/");
+        let moved: Vec<String> = d.keys().filter(|k| *k == from || k.starts_with(pre.as_str())).cloned().collect();
+        if moved.is_empty() || d.contains_key(to) {
+            return false;
+        }
+        for k in moved {
+            let v = d.remove(&k).unwrap_or(None);
+            d.insert(format!("{to}{}", &k[from.len()..]), v);
+        }
+        true
+    }
+    fn disk_allow(&mut self, _path: &str, _write: bool) -> bool {
+        self.world.disk.is_some()
     }
     fn database(&mut self, origin: &str, prefix: &str) -> Option<Vec<(String, Vec<u8>)>> {
         Some(self.world.databases.iter().filter(|(k, _)| k.0 == origin && k.1.starts_with(prefix)).map(|(k, v)| (k.1.clone(), v.clone())).collect())
@@ -1758,7 +1845,7 @@ impl Pagina for Arbore {
         self.sizes.remove(&el);
         let mut size = image_size(bytes);
         if let Some(decode) = self.world.decode {
-            if matches!(bytes, [0x89, b'P', ..] | [b'G', b'I', b'F', ..]) {
+            if matches!(bytes, [0x89, b'P', ..] | [b'G', b'I', b'F', ..] | [0xff, 0xd8, 0xff, ..]) {
                 let (w, h, _) = decode(content_type, bytes)?;
                 self.world.shown.insert(el, bytes.to_vec());
                 size = Some((w as f64, h as f64));

@@ -657,6 +657,8 @@ fn one(t: &str) {
     tree.world.services = server();
     // (`PROGRES.md` says how many tests pass only because of this.)
     tree.world.decode = Some(png::decode);
+    // A disk in memory, so that the pickers of File System Access are there.
+    tree.world.disk = Some(Default::default());
     tree.world.letters = Some(cyber_pagina::arbore::Letters { add: litere::add, drop: litere::drop, shape: litere::shape });
     tree.world.styled = std::env::var_os("NOSTYLE").is_none();
     // (The same: `NOLAYOUT=1` measures without it.)

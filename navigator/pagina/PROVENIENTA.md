@@ -5,6 +5,8 @@ Aceleași reguli ca la motor (`navigator/CLAUDE.md` §3): scriem după standarde
 
 | Data | Ce | Sursa | Licență | Ce am luat |
 |---|---|---|---|---|
+| 2026-12-25 | `src/js/93-disc.js` (mânerele, parcurgerea, scrisul, mutarea, fișierele site-ului), mânerele în `structuredClone` / `indexedDB` | WHATWG File System (fs.spec.whatwg.org), WICG File System Access (`showOpenFilePicker` …, permisiunile); textele nu au fost deschise în sesiune, scris din cunoașterea lor publică și verificat cu WPT `fs/`, `file-system-access/` | CC BY 4.0 (WHATWG), W3C Community (WICG) | algoritmii, în forma noastră |
+| 2026-12-25 | `toDataURL` / `toBlob` / `convertToBlob` cu `image/jpeg` (`src/js/87-canvas.js`) | WHATWG HTML 4.12.5 („serialization of a bitmap as a file”: tipul fără a ține seama de litere ASCII, calitatea 0–1, pus pe negru) | CC BY 4.0 | regulile |
 | 2026-12-15 | nodurile, evenimentele, `AbortController`, intervalele, `MutationObserver` (`src/js/10`, `20`, `30`, `40`, `50`) | WHATWG DOM | CC BY 4.0 | algoritmii, scriși în forma noastră |
 | 2026-12-15 | elementele HTML, scripturile, cadrele, timerele, stocarea, elementele proprii (`src/js/30`, `40`, `60`, `90`) | WHATWG HTML; Web IDL pentru forma obiectelor | CC BY 4.0 | algoritmii |
 | 2026-12-15 | mouse, degete, tastatură (`src/js/95`) | W3C UI Events, Pointer Events, Touch Events | W3C | ordinea evenimentelor |

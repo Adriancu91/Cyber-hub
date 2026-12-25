@@ -13,6 +13,7 @@ use alloc::vec::Vec;
 
 mod bits;
 pub mod flac;
+pub mod jpeg;
 mod num;
 pub mod ogg;
 pub mod vorbis;
