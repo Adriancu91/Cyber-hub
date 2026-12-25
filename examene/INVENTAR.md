@@ -64,3 +64,14 @@ din șabloane scrise de proiect, nu din surse publice; etapa „cod” va avea n
   `examene/CLAUDE.md` le respinge pentru ce aduc eu; pentru datele vechi decide centrul (întrebare la Blocaje).
 - EC-1 N2–N4 și examenul de cod vin din **șabloane scrise de proiect**, nu din surse publice; examenele mele nu le copiază.
 - `examen_conversatie.py` folosește Qwen ca judecător — nu se folosește în nimic din ce predau.
+
+## 6. Ținute deoparte de alții, pentru examene viitoare (adăugat 25 dec 2026)
+
+Biblioteca (`stare/biblioteca.md`, `PREDARE → examene`) scoate din rafturi listele de validare și test ale autorilor,
+ca să rămână curate pentru notare. Azi nu le folosește niciun examen al meu; nimic adus, nimic în hub.
+- **MultiWOZ 2.0** (dialoguri de turism scrise de doi oameni, engleză; licența MIT a depozitului autorilor, citită de
+  bibliotecă, `biblioteca/CATALOG.md` 2.10): regula **MW0** — 2.000 de dialoguri (validare + test), 395.167 cuvinte
+  (MĂSURAT de bibliotecă, `biblioteca/rafturi/discutii.md` §7). Pe raft rămân 7.473.
+- **Taskmaster TM-1 scris** (aceeași regulă, `biblioteca/rafturi/discutii.md` §8): dev 770 + test 770, afară.
+- Dacă o etapă le cere (dialog cu scop, planificare pe pași): licența se recitește la sursă, iar scurgerea față de raftul
+  de antrenare se măsoară cu cifra scrisă (potriviri = 0), ca la celelalte examene. Până atunci rămân doar o rezervă.
