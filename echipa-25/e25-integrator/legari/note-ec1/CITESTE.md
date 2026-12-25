@@ -85,7 +85,8 @@ pe disc la 30 de secunde și la capătul fiecărei note. A doua rulare **cu acee
 - **Jurnalul conține răspunsuri** (ca numere de simboluri): rămâne pe stick / disc, ca raportul; nu se urcă în hub.
 
 **Ce NU face:** nu împinge ceasul listei (`ceas`, cel mult 120 min) și nu repune singur rândul în listă. Dacă ceasul taie notarea, puneți **același rând** în lista
-următoare. Nu știe nici de versiunea OS-ului: după o schimbare a motorului (`kgr.rs`) între cele două rulări, ștergeți fișierele `.partial`.
+următoare. De versiunea
+motorului știe acum (R20-1, mai jos): după un OS cu alte programe, notarea pornește de la capăt, nu amestecă.
 
 | Proba (QEMU, fără KVM) | Rezultat |
 |---|---|
@@ -98,3 +99,27 @@ Proba nouă a trecut de două ori (a doua oară pe diferența finală), martorul
 
 Neprobat: o pană adevărată de curent (în QEMU programul e omorât, discul nu), un disc plin, durata pe workstation. Scenariul are acum `timeout=1200`.
 Predicția: `PREDICTIE-EC1-3.md`. **Pentru `e25-revizie-os`:** de recitit `user/src/ec1_reluare.rs` și cele câteva rânduri din `ec1.rs`.
+
+## Motorul în cheia jurnalului, cele 20 scrise întregi (R20-1, R20-2, 25 dec, tura a opta)
+Diferența din dosar conține acum și reparația `e25-revizie-os/reparatii-5/R20-1/`: **nu se mai aplică separat** (s-ar bate).
+- **R20-1:** `user/build.rs` face o amprentă a surselor programelor și a lui `Cargo.lock`, iar jurnalul o are în cheie. Reluarea pe un OS cu altă amprentă
+  calculează tot din nou. Preț: orice schimbare într-un program din `user/src/` strică reluarea, nu doar una a motorului.
+- **R20-2:** la „exista deja”, rândul spune că `<raport>.*.partial`, dacă au rămas, nu mai folosesc și se pot șterge. Nu le șterge singur. **După R20-1 pot rămâne mai des**:
+  jurnalul altui motor nu mai e văzut, deci nici șters. Conțin răspunsuri: nu se urcă în hub.
+- **Găsit de proba nouă, reparat:** o pană chiar cât se scria fișierul celor 20 îl lăsa rupt sau gol; rularea reluată îl lua drept „al altei rulări”, îl păstra așa, iar
+  raportul nu mai numea cele 20. Acum și ele se scriu ca `.part` și primesc numele abia întregi, ca raportul (`write_whole`).
+
+**Proba** (`proba/test_reluare/`, `bash ruleaza.sh <dosar gol>`, ~2 minute, doar Linux): `ec1.rs`, `ec1_date.rs`, `ec1_reluare.rs` și `note_ec1` luate din `legare.diff`,
+neschimbate, peste un disc în memorie care pierde curentul la o schimbare aleasă și un motor inventat. SIMULARE pe procesor; din OS nu rulează nimic.
+
+| Proba | Rezultat |
+|---|---|
+| tăiat la fiecare din cele 640 de schimbări pe disc (cu `--examen-verifica`: la fiecare a cincea), de câte 6 ori; unele tăiate de mai multe ori, unele cu un bit întors în jurnal | **4.608 / 4.608** rapoarte și fișiere ale celor 20 = rularea neîntreruptă. Înainte de `write_whole`: 4.574 / 4.596 |
+| 633 de discuri tăiate, reluate cu același motor | 633 / 633, 630 cu rezultate din jurnal |
+| aceleași, cu alt motor și aceeași amprentă (= cheia veche; martorul) | doar 3 / 633 sunt notele motorului nou: **pică**, cum trebuie |
+| aceleași, cu alt motor și altă amprentă (R20-1) | 633 / 633 notele motorului nou, 0 din jurnalul vechi. La 4, cele 20 erau scrise deja de motorul vechi: păstrate, raportul nu le numește |
+| tăiat după ce raportul avea nume | 36 de cazuri: raportul întreg, a doua rulare iese cu 2; la 29 rămăseseră `.partial` |
+| amprenta din `user/build.rs`, pe un dosar mic | se schimbă la un rând nou în `kgr.rs`, la un fișier nou și la altă versiune a unei dependențe; revine la fel când sursa revine |
+
+**Neprobat pe forma de acum:** `git apply` pe OS, `cargo check` al `user/` și QEMU — tura asta nu a folosit depozitul OS. R20-1 singur are `cargo check` la `e25-revizie-os`;
+R20-2 și `write_whole` au fost compilate doar pe Linux, peste înlocuitori. **De făcut de sesiunea OS:** `tools/test.sh kronos-note-ec1`. Predicția: `PREDICTIE-R20.md`.

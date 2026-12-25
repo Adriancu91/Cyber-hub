@@ -38,3 +38,5 @@ Tabelele de probă: făcute de `legari/memoria/proba/fa_tabele` cu același crat
 
 - `legari/reparatii/R15-1/` (24 dec): scris de noi, după constatarea `e25-revizie-os` (`RUNDA-5.md`, trecerea 14); fără surse de pe internet, fără dependențe externe.
 - R16-2 (25 dec): scris aici, după observația `e25-revizie-os` (trecerea 15). Discul simulat cu lanțuri și două nume (`proba/cyber_user/`): scris aici, după descrierea din `reparatii-5/R16-1/CITESTE.md`, fără cod luat de acolo.
+- `legari/note-ec1/proba/test_reluare/` (25 dec): scris aici, fără dependențe externe; SHA-256 din înlocuitor după FIPS 180-4 (constantele calculate, verificat pe „abc”). R20-1 din `legare.diff`: codul lui `e25-revizie-os`
+  (`reparatii-5/R20-1/`), neschimbat. `write_whole` și R20-2: scrise aici.

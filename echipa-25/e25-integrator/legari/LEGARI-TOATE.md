@@ -149,3 +149,13 @@ P6-610 schimbă doar `tools/verifica-rand.py` și două documente. Rămâne a vo
 | QEMU: `lansator`, `desface`, `kronos-note-ec1` | 3 / 3 trec la prima rulare; celelalte 17 nu le-am rulat din nou (P6-611 atinge doar drumul de antrenare pe placă, pe care nicio legare nu-l atinge) |
 
 **Pe `09b9240d`, ordinea pentru voi:** R5-1, R8-1, R8-2, R16-1 (cu commit), apoi `aplica-toate.sh`. Întrebarea 1: da, pe `09b9240d`. Întrebarea 2 rămâne a voastră.
+
+## A opta tură (25 dec, 04:56–05:15, doar din hub, fără depozitul OS): R20-1, R20-2 și cele 20 scrise întregi
+**Ce s-a schimbat pentru voi:** doar `note-ec1/legare.diff` (`user/src/ec1.rs`, și `user/build.rs`, nou în legare). `reparatii-5/R20-1/` **nu se mai aplică separat**. Ordinea din a șaptea tură
+rămâne: R5-1, R8-1, R8-2, R16-1 (cu commit), apoi `aplica-toate.sh`.
+
+| Proba | Rezultat |
+|---|---|
+| codul notării din diferență, pe Linux, peste un disc simulat, tăiat la fiecare schimbare (`note-ec1/proba/test_reluare/`) | 4.608 / 4.608 = rularea neîntreruptă; a găsit și un defect (cele 20 rămâneau rupte), reparat |
+| jurnalul altui motor | cheia veche: 3 / 633 note bune; cheia nouă: 633 / 633 |
+| `aplica-toate.sh`, `cargo check`, QEMU pe forma asta | **nu** — rândurile din turele 6–7 pentru `kronos-note-ec1` sunt pe forma dinainte. De rulat: `tools/test.sh kronos-note-ec1` |

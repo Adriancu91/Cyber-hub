@@ -1,0 +1,18 @@
+# The resume of `kronos --note-ec1` (EC1-3, R20-1, R20-2) on the host: the real files of legare.diff over small stand-ins.
+# Not for the OS. Run it with ruleaza.sh, which puts the sources of the binding in ../user.
+[package]
+name = "test_reluare"
+version = "0.0.0"
+edition = "2021"
+publish = false
+
+[dependencies]
+cyber_user = { path = "cyber_user" }
+cyber_crypto = { path = "cyber_crypto" }
+cyber_json = { path = "cyber_json" }
+note_ec1 = { path = "../user/note_ec1" }
+
+[profile.release]
+debug-assertions = true
+
+[workspace]

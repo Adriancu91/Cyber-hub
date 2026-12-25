@@ -1548,6 +1548,42 @@ index 979cc0a1..11d7ff98 100644
  # P6-TUF-92: our own web engine (HTML5, CSS, layout, fonts, painting) for /bin/navigator.
  cyber_web = { path = "../web" }
  # P6-19 (C-16): Kronos operators and the CPU reference backend from Cyber-GPU (MIT, same author), pinned to one commit.
+diff --git a/user/build.rs b/user/build.rs
+index 10354f05..ecb1d72b 100644
+--- a/user/build.rs
++++ b/user/build.rs
+@@ -3,4 +3,31 @@ fn main() {
+     let dir = std::env::var("CARGO_MANIFEST_DIR").unwrap();
+     println!("cargo:rustc-link-arg-bins=-T{dir}/user.ld");
+     println!("cargo:rerun-if-changed=user.ld");
++    // R20-1 (e25-revizie-os): a fingerprint of what the programs' results come from (our sources, the crate's own crates and the
++    // pinned commits in Cargo.lock), so that a journal of `kronos --note-ec1` (EC1-3) is not resumed by another engine.
++    let mut files = Vec::new();
++    for sub in ["src", "note_ec1/src"] {
++        walk(&std::path::Path::new(&dir).join(sub), &mut files);
++        println!("cargo:rerun-if-changed={sub}");
++    }
++    files.push(std::path::Path::new(&dir).join("Cargo.lock"));
++    println!("cargo:rerun-if-changed=Cargo.lock");
++    files.sort();
++    let mut h = 0xcbf2_9ce4_8422_2325u64;
++    for f in &files {
++        let rel = f.strip_prefix(&dir).unwrap_or(f).to_string_lossy().into_owned();
++        for b in rel.bytes().chain([0u8]).chain(std::fs::read(f).unwrap_or_default()).chain([0u8]) {
++            h = (h ^ b as u64).wrapping_mul(0x100_0000_01b3);
++        }
++    }
++    println!("cargo:rustc-env=CYBER_USER_SRC_FNV={h:016x}");
++}
++
++fn walk(at: &std::path::Path, out: &mut Vec<std::path::PathBuf>) {
++    if let Ok(rd) = std::fs::read_dir(at) {
++        for e in rd.flatten() {
++            let p = e.path();
++            if p.is_dir() { walk(&p, out) } else if p.extension().is_some_and(|x| x == "rs") { out.push(p) }
++        }
++    }
+ }
 diff --git a/user/note_ec1/CITESTE.md b/user/note_ec1/CITESTE.md
 new file mode 100644
 index 00000000..80a9267c
@@ -8063,10 +8099,10 @@ index 541e9c77..49c55994 100644
          let n = if o.n != 32 { o.n } else { SUMMARY_TOKENS }; // 32 = the default of --n: a summary gets more
 diff --git a/user/src/ec1.rs b/user/src/ec1.rs
 new file mode 100644
-index 00000000..96d54991
+index 00000000..27314c2b
 --- /dev/null
 +++ b/user/src/ec1.rs
-@@ -0,0 +1,398 @@
+@@ -0,0 +1,408 @@
 +//! `kronos --model <m.kgr> --note-ec1 <dosar>`: Kronos's conversation exam EC-1 (notes N1-N5) in the OS, on the processor.
 +//!
 +//! The rules of the notes are in the crate `note_ec1` (user/note_ec1, only linked here); this file gives it the engine
@@ -8270,6 +8306,21 @@ index 00000000..96d54991
 +    if s < 0 { Err(fail(s)) } else { Ok(()) }
 +}
 +
++/// The same for a file that others read: it gets its name only when it is whole. A `.part` is what a cut run left.
++fn write_whole(path: &str, data: &[u8]) -> R<()> {
++    let part = alloc::format!("{}.part", path);
++    if cyber_user::stat(&part) >= 0 {
++        cyber_user::remove(&part);
++    }
++    write_new(&part, data)?;
++    let named = cyber_user::rename(&part, path);
++    if named < 0 {
++        return Err((4, alloc::format!("{}: {}; fisierul intreg e {}", path, cyber_user::error_text(named), part)));
++    }
++    let synced = cyber_user::sync(path);
++    if synced < 0 { Err((4, alloc::format!("{}: {}", path, cyber_user::error_text(synced)))) } else { Ok(()) }
++}
++
 +/// Whether the tokenizer inside the model says the same as the exam's file (the texts of the two may be laid out differently).
 +fn same_tokenizer(inside: &str, file: &str) -> bool {
 +    match (cyber_json::parse(inside), cyber_json::parse(file)) {
@@ -8318,8 +8369,10 @@ index 00000000..96d54991
 +        cyber_user::remove(&report);
 +        println!("kronos: EC-1: {} era gol (proba locului, taiata): sters", report);
 +    }
++    // R20-2: a run cut after the report got its name leaves its journal, one of another engine (R20-1) stays too: the
++    // line names them.
 +    if cyber_user::stat(&report) >= 0 {
-+        return Err((2, alloc::format!("{} exista deja: EC-1 nu se ruleaza a doua oara pe acelasi fisier", report)));
++        return Err((2, alloc::format!("{0} exista deja: EC-1 nu se ruleaza a doua oara pe acelasi fisier; {0}.*.partial, daca au ramas langa el, sunt ale unor rulari oprite: nu mai folosesc, se pot sterge", report)));
 +    }
 +    // Everything that can refuse does so now, before the long part: the sums, the texts, a place that can be written.
 +    let manifest = text(&alloc::format!("{}/{}", dir, MANIFEST))?;
@@ -8346,13 +8399,14 @@ index 00000000..96d54991
 +    );
 +    write_new(&report, b"")?;
 +    cyber_user::remove(&report);
-+    // The report gets its name only when it is whole; a `.part` without a report is what a cut run left of it.
++    // A `.part` without a report is what a cut run left of it (`write_whole`).
 +    let part = alloc::format!("{}.part", report);
 +    if cyber_user::stat(&part) >= 0 {
 +        cyber_user::remove(&part);
 +    }
 +
-+    let of = [sum, manifest_sum.as_str(), list_sum.as_str(), if from_zero { "de la gol" } else { "cu cache" }];
++    // R20-1 (e25-revizie-os): the engine too (our sources and the pinned crates, `build.rs`): a journal of another OS is not resumed.
++    let of = [sum, manifest_sum.as_str(), list_sum.as_str(), if from_zero { "de la gol" } else { "cu cache" }, concat!("motor ", env!("CYBER_USER_SRC_FNV"))];
 +    let journal = Journal::open(&report, &of, now_ms());
 +    let mut e = Engine { m, tok, seen: Vec::new(), from_zero, journal, error: None };
 +    let seconds = |t: u64| (now_ms() - t) as f64 / 1000.0;
@@ -8427,7 +8481,7 @@ index 00000000..96d54991
 +    }
 +    let table = note_ec1::tabel_20(name, &chosen);
 +    let twenty = if cyber_user::stat(&twenty_path) < 0 {
-+        write_new(&twenty_path, table.as_bytes())?;
++        write_whole(&twenty_path, table.as_bytes())?;
 +        println!("kronos: EC-1: cele 20 de raspunsuri: {}", twenty_path);
 +        twenty
 +    } else if read_all(&twenty_path).map_err(unread)? == table.as_bytes() {
@@ -8452,15 +8506,7 @@ index 00000000..96d54991
 +        douazeci: twenty,
 +    };
 +    let all = Note { n1: &n1, n2: &n2, n3: &n3, n4: &n4, n5: &n5, rezultate_n2: &results[0], rezultate_n3: &results[1], rezultate_n4: &results[2] };
-+    write_new(&part, note_ec1::raport_json(&head, &all, &took).as_bytes())?;
-+    let named = cyber_user::rename(&part, &report);
-+    if named < 0 {
-+        return Err((4, alloc::format!("{}: {}; raportul intreg e in {}", report, cyber_user::error_text(named), part)));
-+    }
-+    let synced = cyber_user::sync(&report);
-+    if synced < 0 {
-+        return Err((4, alloc::format!("{}: {}", report, cyber_user::error_text(synced))));
-+    }
++    write_whole(&report, note_ec1::raport_json(&head, &all, &took).as_bytes())?;
 +    println!("kronos: EC-1: raportul: {} ({:.1} s in total)", report, took.total);
 +    e.journal.remove();
 +    Ok(())

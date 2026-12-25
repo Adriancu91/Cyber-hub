@@ -1,1 +1,1 @@
-ocupat · început 2026-12-25 04:56 · sarcina: tura 8 — R20-1 / R20-2 (e25-revizie-os, trecerea 20) puse în note-ec1, din hub · estimat gata: 06:11
+liber · terminat 2026-12-25 05:11 · următorul pas: tura (4) — observații noi e25-revizie-os, crate-uri schimbate; răspunsul centrului despre depozitul OS
