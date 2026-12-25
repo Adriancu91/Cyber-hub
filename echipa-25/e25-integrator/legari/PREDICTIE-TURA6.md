@@ -14,3 +14,7 @@ Rulez cele 15 scenarii care nu au mai fost rulate după R15-1 / R16-2 (tura a ci
 | timpul celor 15 | 60–80 de minute (60 %) |
 
 Un scenariu picat îl rulez din nou singur o dată; amândouă rezultatele se scriu.
+
+## Ce a ieșit (scris după)
+`aplica-toate.sh`: cum am prezis. 15 / 15 la prima rulare; niciunul din întârziere. Timpul: 54 de minute (am prezis 60–80: nu). `kronos-note-ec1`, `kronos-kgr`, `kronos-memoria`
+și cele cinci de după au rulat pe forma cu EC1-3, scrisă în aceeași tură.

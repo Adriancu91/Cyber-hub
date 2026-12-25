@@ -30,7 +30,7 @@ Coloana „nucleu” = ce fișiere ale nucleului atinge legarea în afară de pr
 | 2 | `telecomanda/cec3/` | codorul `CEC3` lângă `CEC2`, ales la salut (`salut 1 cec3`) | `net/telecomanda.rs`, `net/telecomanda_cadre.rs` (nou), `net/mod.rs`, `main.rs` (proba) | salutul, cheia, criptarea, `CEC2`, parola unică | `telecomanda-cec3`, `telecomanda`, `telecomanda-fereastra`, `telecomanda-releu`, `telecomanda-reporneste` | ~12 min (toate 5) |
 | 3 | `telecomanda/intrari/` | mouse, taste, text de la distanță (`m` / `k` / `t` / `sus`), doar cu control | `net/telecomanda*.rs`, `net/telecomanda_intrari.rs` (nou), `ui/mod.rs`, `ui/server.rs`, `main.rs` (proba) | parola, cine are control, criptarea, rândurile vechi | `telecomanda-intrari` | ~5 min |
 | 4 | `telecomanda/schimb/` | text copiat și fișiere în ambele sensuri | `net/telecomanda.rs`, `net/telecomanda_schimb.rs` (nou), `net/telecomanda_intrari.rs` (1 rând), `main.rs` (proba) | `copiaza` / `lipeste` / `primeste` de azi, regula numelor-cheie | `telecomanda-schimb` | ~5 min |
-| 5 | `note-ec1/` | `run kronos … --note-ec1 <dosar>`: notele EC-1 (N1–N5, raportul, cele 20) ca unealta Kronos | `main.rs` (proba) | motorul, tokenizerul, `--examen`, antrenarea | `kronos-note-ec1`, `kronos-kgr` | ~12 min |
+| 5 | `note-ec1/` | `run kronos … --note-ec1 <dosar>`: notele EC-1 (N1–N5, raportul, cele 20) ca unealta Kronos; o rulare oprită se reia (EC1-3) | `main.rs` (proba) | motorul, tokenizerul, `--examen`, antrenarea | `kronos-note-ec1`, `kronos-kgr` | ~12 min |
 | 6 | `desfacere/` | `run desface …`: examenele desfăcute fără Python, la octet | `main.rs` (proba) | `kronos`, lista albă a modului automat | `desface`, `lansator` | ~4 min |
 | 7 | `verifica-pachet/` | `antrenare verifica-pachet [nume\|dosar] …`: e bun pachetul pentru o noapte? | `shell/antrenare_verifica_pachet.rs` (nou), `shell/mod.rs` | `antrenare pachet`, `copiaza-pachet`, lista albă | `verifica-pachet` | ~2 min |
 | 8 | `note-r4/` | `run note-r4 noteaza\|scurgeri …`: nota R4 fără Python (și .parquet) | `main.rs` (proba) | `kronos`, `desface`, lista albă | `note-r4` | ~2 min |
@@ -121,3 +121,19 @@ Totul pe o clonă a mea, nimic urcat în depozitul OS. Predicția: `PREDICTIE-TU
 
 Nu am rulat din nou celelalte 15 scenarii ale lui `aplica-toate.sh` (telecomanda, pachetele, `kronos-*`) pe forma de acum: ultima lor rulare e cea dinaintea lui R15-1 (mai sus).
 Întrebarea 1 (`--fara-qemu` pe `main`-ul vostru) are răspuns de la `e25-revizie-os` și de aici pentru `49ad1288`; rămâne doar dacă `main` se mișcă. Întrebarea 2 rămâne a voastră.
+
+## A șasea tură (25 dec, 01:56–03:10, bazele `49ad1288` și `432463b0`): celelalte 15 scenarii și EC1-3
+Tot pe clone ale mele, QEMU fără KVM, câte un scenariu odată. Predicțiile: `PREDICTIE-TURA6.md`, `note-ec1/PREDICTIE-EC1-3.md`.
+
+**Ce s-a schimbat pentru voi:** doar `note-ec1/legare.diff`. O notare EC-1 oprită la mijloc (ceasul listei, pană de curent) nu mai pierde tot: **același rând** pus din nou
+continuă de unde a rămas (EC1-3, locul 2 la `e25-revizie-os`). Nimic nou în nucleu în afară de probă. `memoria`: doar un rând de context. Vezi `note-ec1/CITESTE.md`.
+
+| Proba | Rezultat |
+|---|---|
+| 8 reparații ale revizorului + 13 legări, `aplica-toate.sh --fara-qemu --cu-memoria`, pe `49ad1288` și pe `432463b0` (P6-610) | **`TOATE TREC`** la amândouă, avertismente 45 / 116 / 108 = baza |
+| QEMU pe `49ad1288`: `telecomanda`, `-cec3`, `-intrari`, `-schimb`, `-reporneste`, `-releu`, `-fereastra` | 7 / 7 trec la prima rulare |
+| QEMU pe `49ad1288`, cu EC1-3: `kronos-note-ec1` (747 s cu construirea), `kronos-kgr` (118 verificări), `kronos-memoria`, `desface-parquet`, `verifica-pachet`, `aduna-pachet`, `antrenare-pachet-refa`, `antrenare-pachet` | 8 / 8 trec la prima rulare |
+| martorul EC1-3: proba nouă cu programul vechi | pică (nu există jurnal) |
+
+Cu cele 5 din tura a cincea, **toate cele 20 de scenarii ale lui `aplica-toate.sh` au trecut pe forma cu R15-1 + R16-2 + R16-1**. Pe `432463b0` QEMU nu l-am rulat:
+P6-610 schimbă doar `tools/verifica-rand.py` și două documente. Rămâne a voastră întrebarea 2 (R16-1 înaintea legărilor).

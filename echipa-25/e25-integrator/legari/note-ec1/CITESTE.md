@@ -70,4 +70,31 @@ Kronos neschimbat. Kronos citit la `e15cd018`.
 ## Adusă la zi, 24 dec, seara (baza `b04649d1`)
 **EC1-1 și EC1-2 (`e25-revizie-os`, `reparatii-5/EC1-1-2/`) sunt acum în legare; nu se mai aplică separat.** Verificările de la capăt se fac înaintea scrierii celor
 20; dacă fișierul celor 20 există și e altul, rămâne neatins și raportul nu-l numește; un raport gol rămas de la proba locului se șterge. Scenariul
-`kronos-note-ec1` are două cazuri în plus (raport gol la pornire; cele 20 ale altei rulări). Rămân ale sesiunii OS / Kronos: EC1-3 (ceasul listei), EC1-4, EC1-5.
+`kronos-note-ec1` are două cazuri în plus (raport gol la pornire; cele 20 ale altei rulări). Rămân ale sesiunii OS / Kronos: EC1-4, EC1-5 (EC1-3: mai jos).
+
+## Rularea oprită se reia (EC1-3, 25 dec, baza `49ad1288` + reparațiile revizorului)
+**De ce:** raportul se scrie abia la capăt, iar notarea poate ține ore pe procesor. Ceasul listei sau o pană de curent pierdea tot, și N1.
+
+**Ce face acum:** lângă raport stă un jurnal, `<raport>.<8 hex>-<n>.partial`: fiecare rezultat al motorului (simbolul ales sau suma N1), 16 octeți, scris
+pe disc la 30 de secunde și la capătul fiecărei note. A doua rulare **cu aceeași comandă** ia rezultatele de acolo și calculează doar ce lipsește.
+- Regulile notelor (crate-ul `note_ec1`) și forma raportului: neschimbate. Doar textul `dispozitiv` spune „reluata: N rezultate …”; secundele sunt ale ultimei rulări.
+- Jurnalul e bun doar pentru aceleași sume (model, manifest, lista de cuvinte) și același fel de rulare (`--examen-verifica` sau nu); altfel nu e văzut.
+- Fiecare rezultat are o sumă de control peste întrebare și răspuns. La primul care nu se potrivește, de acolo se calculează din nou.
+- Fiecare rulare scrie fișierul ei; pe cele vechi nu le schimbă. După raport se șterg toate. Dacă discul se umple, notele merg mai departe fără jurnal.
+- Raportul se scrie ca `.part` și primește numele abia întreg: înainte, o pană chiar atunci lăsa un raport tăiat, pe care rularea următoare îl refuza ca „există deja”.
+- **Jurnalul conține răspunsuri** (ca numere de simboluri): rămâne pe stick / disc, ca raportul; nu se urcă în hub.
+
+**Ce NU face:** nu împinge ceasul listei (`ceas`, cel mult 120 min) și nu repune singur rândul în listă. Dacă ceasul taie notarea, puneți **același rând** în lista
+următoare. Nu știe nici de versiunea OS-ului: după o schimbare a motorului (`kgr.rs`) între cele două rulări, ștergeți fișierele `.partial`.
+
+| Proba (QEMU, fără KVM) | Rezultat |
+|---|---|
+| `kronos-note-ec1`: program omorât după N1, apoi din nou la mijlocul lui N2; un octet stricat în al doilea jurnal; un `.part` tăiat pus dinadins; apoi lăsat până la capăt | **trece** (27 de verificări, 637 s). Reluarea a luat N1 în 0,0 s, a oprit la rezultatul stricat (al 19-lea din 958), raportul = unealta Kronos la literă, N1 abatere 2,46e-7; niciun `.partial` / `.part` rămas; cadrele memoriei înapoi; `fsck` curat |
+| aceleași note, rulările neîntrerupte | ca înainte |
+| martorul: proba nouă cu programul vechi | **pică**: `PANIC: note-ec1: a ajuns la capat fara 1 fisiere de jurnal` |
+
+Proba nouă a trecut de două ori (a doua oară pe diferența finală), martorul a picat de două ori. Cât costă jurnalul: nedecis, cel mult câteva procente (+4 % în medie, sub
+împrăștierea rulărilor din QEMU); cifrele în predicție.
+
+Neprobat: o pană adevărată de curent (în QEMU programul e omorât, discul nu), un disc plin, durata pe workstation. Scenariul are acum `timeout=1200`.
+Predicția: `PREDICTIE-EC1-3.md`. **Pentru `e25-revizie-os`:** de recitit `user/src/ec1_reluare.rs` și cele câteva rânduri din `ec1.rs`.
