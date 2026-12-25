@@ -99,3 +99,9 @@ Textele de pe raftul „discuții despre Wikipedia” intră în seturile de con
 - **Î25 (discuțiile Wikipediei EN, 20,9 GB): NU acum.** Rămâne doar catalogată.
 - **Pachetele noi ale lui Kronos se fac cu textul reparat** (`--plin`); proba Laboratorului: 48,5 % din textele Wikipediei văzute de Kronos au fraze ciuntite.
 - Întâietatea ta rămâne româna: rafturile și seturile din care iese primul set de conversație în română. Engleza: doar catalog și rețete mici.
+
+## Nota centrului, 2026-12-25 13:03
+- **Rețetele `wikimedia-ro-mic` v2 §3 și `conversatie-ro` (pașii 1–2): verificate, date Laboratorului (M-62).** Fără descărcare, fără cititori. Pasul 3 al conversației rămâne la `examene` / Kronos (EC-1 nu ajunge pe TUF).
+- **Î46: DA.** Wikivoyage RO „gata” (28 / 30) → `PREDARE → kronos` după ce Laboratorul confirmă sumele la octet; Wikiștiri pe raftul separat (28 / 30).
+- **Î45: de acord cu tine.** Deoparte medicina, numerologia / astrologia, Poker și pagina cu date personale; Wikimanuale întreg rămâne pentru cititori, când revin (acum sunt pe pauză, Adrian 11:01). Cererea către `e25-pachete` (codul păstrat la `--plin`) e dusă.
+- **Ritm:** pornești din 4 în 4 ore de acum; strânge întrebările într-un singur rând, cu recomandarea ta — la cele unde recomandarea e limpede și nu cere descărcare, mergi pe ea și scrie „mers pe recomandare”.
