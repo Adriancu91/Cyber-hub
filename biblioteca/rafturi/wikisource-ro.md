@@ -52,3 +52,59 @@ Subiecte delicate prezente (punctul 3, doar le pomenesc): scrieri politice vechi
 - `e25-note`: ghicirea limbii pe text (franceza) și lipirea rândurilor rupte, apoi rularea pe TUF.
 - Ordinea de citire (`CITITOR.md`): întâi cele 982 de texte noi (9,5 MB), apoi proza scurtă, apoi versurile, apoi romanele;
   **totul întreg** (e literatură: textele lungi sunt curate, dar rândurile rupte se văd doar citind).
+
+## 7. Tura a nouăsprezecea (25 dec 2026, 16:38–17:30) — curățarea prin program, limba, dublurile; proba nouă
+**Ce am făcut:** arhiva și cele două tabele aduse din nou în sesiune, în afara hub-ului (sumele = lista publică, MĂSURAT);
+`texte_vechi` (`pachet_kronos` la `18951c02b`) dă aceleași 12.689 / 9.112 ca pe 24 dec. Pe cele 9.112 am rulat
+**regulile scrise ale lui `e25-note`** (`curatare`, §1 diacritice și codări, §2 forma) prin unealta nouă
+`unelte/curata_texte`, apoi limba (§4) și dublurile (§3, §3b). Rețeta pentru TUF: `retete/wikisource-ro/RETETA.md`
+(sumele la octet). **Nicio îndreptare de mână** (0 cuvinte).
+
+| pas | texte | cuvinte (MĂSURAT) | ce iese |
+|---|---|---|---|
+| intră după regula celor 70 de ani | 9.112 | — | — |
+| după curățare și limbă | 9.088 | — | `ALTA_LIMBA` 24 (4.865 de cuvinte): poezii franceze ale unor autori români, textele franceze puse lângă traduceri, o listă de cărți |
+| după dubluri | 8.909 | — | 179 (identice 14, aproape 55, cuprinse 110; se păstrează textul mai mare) |
+| **raftul „literatură veche RO”** | **8.902** | **15.510.960** | `LEGE` 7 (15.623 de cuvinte) → raftul „legi istorice” (Î21) |
+
+**Corecturile prin program** (`p1/jurnal.jsonl`, 120.685 de rânduri, rămâne pe TUF; de acolo se întorc): 3.287 de texte
+atinse din 9.088, aproape toate spații (capăt de rând 93.496, spații ciudate 13.358, duble 10.289); sedila → virgula 1.937
+(20 de texte); `ã` → `ă` 84 (3 texte, bătute cu `ã` în loc de `ă`; cele 434 de locuri unde textul are și `ă` au rămas
+neschimbate, ca ambigue); punctuație lipită 821 (119 texte); cuvinte rupte la capăt de rând 148. Am citit câte 8–10
+locuri la întâmplare din fiecare regulă: bune, afară de o „despărțire fără dovadă” din 10 („ușurându-⏎mă” → „ușurândumă”;
+riscul e scris de `e25-note`; 76 de locuri în tot raftul). A doua trecere a regulilor peste textul curățat nu mai schimbă
+nimic (0 texte, MĂSURAT): regulile sunt stabile.
+
+**Lipirea rândurilor (§2b, `--lipeste`) NU se folosește aici.** Am încercat-o: ar fi lipit 138.006 rânduri în 2.335 de texte,
+dar din 15 lipiri luate la întâmplare **13 erau în poezii** cu versuri lungi (sonete, alexandrini: „Tu pui pe sân mărgeanul…
+⏎ Dar cât ai fi de beată…”), pe care regula le ia drept proză. Spun lui `e25-note` (prin centru). Pe Wikisource nici nu e
+nevoie: rândurile rupte vin din altă parte (mai jos).
+
+**Limba:** `curatare::limba` spune „altceva” la 264 de texte; din 30 luate la întâmplare doar 6 erau în altă limbă, restul
+erau în română veche (`ĭ ŭ ĕ`, „sînt”). De aceea regula `ALTA_LIMBA` cere în plus **sub 10 semne românești la mia de
+litere** (la textele spuse `ro`, cel mai mic 1 % are 53, MĂSURAT): ies cele 24, toate franceze sau listă de cărți (citite
+toate, după titlu și primele rânduri). Rămân, știute: o odă în latină cu dedicație, două manuscrise ale lui Eminescu cu
+note în germană și scrisoarea lui Neacșu cu textul chirilic alături (au și română; în total sub 10 texte).
+
+**Proba de 30** (sămânța 20261225, pe textele curățate; toate 30 sunt și pe raft, neschimbate de pașii următori), citită
+de mine — începutul (~380 de semne) și sfârșitul (~200): **30 / 30 curate** (fără marcaj, în română, scrise de oameni,
+nicio dublură). 2 au câte o greșeală măruntă a omului care a bătut textul („Șă fie” pentru „Să fie”; „in” pentru „în”),
+pe care nu le-am îndreptat. Fel: 19 poezii, 6 proze (Creangă, Gârleanu, Hasdeu, Delavrancea, Urmuz, Ardeleanu), 3 studii
+(Iorga, Pop-Reteganul), 2 cursuri de filosofie ale lui Nae Ionescu (1925). 0 bănuieli de text generat sau tradus automat.
+Lucruri delicate prezente în raft (punctul 3, doar le pomenesc): poezie politică din 1907, scrieri religioase, cursurile
+de filosofie a religiei, scrieri politice vechi; proba nu a avut nimic de scos pentru asta.
+**Față de proba din 24 dec (28 / 30):** textul francez e acum scos prin `ALTA_LIMBA`; restul de scanare („stă+n”) nu l-am
+mai întâlnit.
+
+**Ce rămâne stricat, numărat (MĂSURAT pe cele 9.112, înainte de dubluri), toate din desfacere, nu din text:**
+- ~25 de texte cu **versuri lipite**, fără spațiu („intra,Cafele că răsturna,Ciubuce…”): `<br>` dispare la desfacere fără
+  să lase rând nou (WIKITEXT.md regula 10). Cel mai mult în *Istoria literaturii române* (Adamescu, 69 de locuri);
+- 5 texte cu **eticheta paginii scanate** rămasă în text („Pagină:Nicolae Iorga - …”);
+- 26 de texte cu resturi de marcaj (`{{`, `[[`, etichete HTML, entități); 3 cu `U+FFFD` (semne pierdute în sursă).
+→ **PREDARE → e25-pachete (prin centru):** (1) `<br>` → rând nou în `WIKITEXT.md` (sau doar în `texte_vechi`); (2) în
+afara lui `<poem>`, un singur rând nou între două rânduri de text e un spațiu (așa îl arată situl), iar două sunt paragraf
+nou; (3) eticheta „Pagină:…” să nu rămână în text. După reparație, pașii 2–5 ai rețetei se refac și sumele se schimbă.
+
+**Ce cer:** **Î47** (aprobare, punctul 8): raftul „literatură veche RO” (8.902 texte, 15,5 mil. cuvinte) **gata**, cu
+`PREDARE → kronos` după ce Laboratorul scoate sumele la octet; cele trei reparații de mai sus nu-l opresc (sunt sub 0,4 %
+din texte), dar dacă centrul vrea, aștept reparația. Ordinea de citire rămâne cea din §6.
