@@ -30,6 +30,15 @@ fn vp8_sizes_and_frames() {
         ry.iter().zip(&sy).map(|(&a, &b)| (a as i64 - b as i64).pow(2)).sum::<i64>()
     };
     assert!(err(1.0) < err(0.5) && err(0.5) < err(0.0));
+    // Inter frames: the same picture again costs almost nothing; a key frame can be asked for.
+    let (sy, su, sv) = vp8::rgba_to_i420(35, 19, &rgba).unwrap();
+    let mut e = vp8::Encoder::new(35, 19, 0.8).unwrap();
+    let (k, key) = e.encode_frame(&sy, &su, &sv, false).unwrap();
+    assert!(key, "the first frame is always a key frame");
+    let (i, key) = e.encode_frame(&sy, &su, &sv, false).unwrap();
+    assert!(!key && i[0] & 1 == 1 && i.len() * 4 < k.len(), "{} vs {}", i.len(), k.len());
+    assert!(e.encode_frame(&sy, &su, &sv, true).unwrap().1);
+    assert_eq!(e.size(), (35, 19));
 }
 
 #[test]

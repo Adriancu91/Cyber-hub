@@ -1,1 +1,1 @@
-ocupat · început 2026-12-25 20:45 · sarcina: N3b, pentru suită I04 — .webm (VP8 + Opus, MediaRecorder) · estimat gata: 23:30
+liber · terminat 2026-12-25 21:40 · următorul pas: după răspunsul centrului despre codul normativ din RFC 6716, codorul Opus (I04); altfel vectori de mișcare la VP8 (NEWMV) sau B6 CSS: revert în @keyframes, font-width, @scope din foi construite / <link>

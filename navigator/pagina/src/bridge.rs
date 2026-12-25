@@ -2469,6 +2469,31 @@ fn draw(d: &mut Drawings, op: Op, n: u32, a: &[V]) -> V {
                 None => V::Null,
             };
         }
+        // MediaRecorder: [1] = 2, a VP8 frame of quality [2] for recorder [3] (a key frame if [4], or when the
+        // canvas changed size) → [the frame, is it a key frame]; [1] = 3, recorder [3] has stopped.
+        Op::cPng if num(a, 1) >= 2.0 => {
+            let r = num(a, 3) as u32;
+            if num(a, 1) != 2.0 {
+                d.films.remove(&r);
+                return V::Null;
+            }
+            let Some(c) = d.canvases.get(&n) else { return V::Null };
+            let p = &c.picture;
+            if p.px.is_empty() {
+                return V::Null;
+            }
+            let fresh = d.films.get(&r).is_none_or(|e| e.size() != (p.w as u32, p.h as u32));
+            if fresh {
+                let Some(e) = cyber_media::vp8::Encoder::new(p.w as u32, p.h as u32, num(a, 2) as f32) else { return V::Null };
+                d.films.insert(r, e);
+            }
+            let rgba: Vec<u8> = p.px.iter().flat_map(|v| [v[0], v[1], v[2], 255]).collect();
+            let Some(e) = d.films.get_mut(&r) else { return V::Null };
+            return match e.encode_rgba_frame(&rgba, flag(a, 4) || fresh) {
+                Some((b, key)) => V::List(alloc::vec![V::Bytes(b), V::Bool(key)]),
+                None => V::Null,
+            };
+        }
         Op::cPath => return d.path(n, num(a, 1) as u8, a.get(2..).unwrap_or(&[])),
         Op::cPaint => {
             let p = d.paint_from(a);
@@ -2542,10 +2567,6 @@ fn draw(d: &mut Drawings, op: Op, n: u32, a: &[V]) -> V {
         Op::cPng => {
             if c.picture.px.is_empty() {
                 return V::Null;
-            }
-            // [1] = 2: one VP8 key frame of quality [2] (MediaRecorder).
-            if num(a, 1) == 2.0 {
-                return desen::vp8(&c.picture, num(a, 2)).map_or(V::Null, V::Bytes);
             }
             if num(a, 1) == 1.0 {
                 if let Some(j) = desen::jpeg(&c.picture, num(a, 2)) {

@@ -11,7 +11,7 @@
     const st = c.captureStream(30);
     let e0 = ''; try { new MediaRecorder(st, { mimeType: 'audio/webm' }); } catch (e) { e0 = e.name; }
     check(e0 === 'NotSupportedError', 'unknown type refused');
-    const r = new MediaRecorder(st);
+    const r = new MediaRecorder(st, { videoKeyFrameIntervalCount: 1 });
     check(r.state === 'inactive' && r.mimeType === '' && r.stream === st, 'made');
     let e1 = ''; try { r.pause(); } catch (e) { e1 = e.name; }
     check(e1 === 'InvalidStateError', 'pause before start');

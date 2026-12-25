@@ -126,7 +126,7 @@ function recFlush(r, upto = Infinity) {
   if (frames.length) {
     const idx = new Float64Array(frames.length * 3), data = new Uint8Array(frames.reduce((n, f) => n + f.bytes.length, 0));
     let at = 0;
-    frames.forEach((f, i) => { idx[i * 3] = f.t; idx[i * 3 + 1] = 1; idx[i * 3 + 2] = f.bytes.length; data.set(f.bytes, at); at += f.bytes.length; });
+    frames.forEach((f, i) => { idx[i * 3] = f.t; idx[i * 3 + 1] = f.key ? 1 : 0; idx[i * 3 + 2] = f.bytes.length; data.set(f.bytes, at); at += f.bytes.length; });
     parts.push(new Uint8Array(hMedia('webm cluster', idx.buffer, data.buffer)));
   }
   const all = new Uint8Array(parts.reduce((n, p) => n + p.length, 0));
@@ -144,8 +144,13 @@ function recSnap(s, last = false) {
     if (!st.canvasEl || st.state !== 'live') continue;
     const gap = st.rate > 0 ? 1000 / st.rate : 1000 / 60;
     if (s.last !== null && t - s.last < (last ? 1 : gap - 0.5)) return;
-    const f = st.enabled ? canvasKit().canvasFilm(S(st.canvasEl), s.quality) : null;
-    if (f !== null) { s.frames.push({ t: Math.max(0, Math.round(t)), ...f }); s.last = t; s.w ??= f.w; s.h ??= f.h; }
+    // A key frame every 2 s, or as often as the page asked (in time or in frames).
+    const key = s.lastKey === null || (s.keyCount !== undefined ? s.sinceKey + 1 >= s.keyCount : t - s.lastKey >= (s.keyTime ?? 2000));
+    const f = st.enabled ? canvasKit().canvasFilm(S(st.canvasEl), s.quality, s.recId, key) : null;
+    if (f !== null) {
+      s.frames.push({ t: Math.max(0, Math.round(t)), ...f }); s.last = t;
+      if (f.key) { s.lastKey = t; s.sinceKey = 0; } else s.sinceKey++;
+    }
     return; // (One picture track is written.)
   }
 }
@@ -154,6 +159,7 @@ function recStop(r, error) {
   if (s.state === 'inactive') return;
   if (s.state === 'recording' && s.stream.active) recSnap(s, true); // (what is on the canvas when it stops)
   s.state = 'inactive'; s.round++;
+  canvasKit().canvasFilm(null, 0, s.recId);
   addTimer(() => { if (error) dispatch(s, r, makeEvent(win.ErrorEvent, 'error', { error: new DOMException(error, 'InvalidModificationError'), message: error })); recFlush(r); recFire(r, 'stop'); }, 0, false, []);
 }
 class MediaRecorder extends EventTarget {
@@ -168,7 +174,8 @@ class MediaRecorder extends EventTarget {
     if (keyTime !== undefined && keyCount !== undefined) fail('NotSupportedError', 'Give the distance between key frames in time or in frames, not both');
     if (recordType(type) === null) fail('NotSupportedError', `'${type}' cannot be written here: only video/webm with VP8, without sound`);
     super();
-    Object.assign(S(this), { recorder: true, stream, mimeType: type, state: 'inactive', video, audio, round: 0 });
+    const pos = (v) => (v === undefined ? undefined : Math.max(Math.trunc(+v) >>> 0, 1));
+    Object.assign(S(this), { recorder: true, recId: (X.recorders = (X.recorders ?? 0) + 1), stream, mimeType: type, state: 'inactive', video, audio, round: 0, keyTime: pos(keyTime), keyCount: pos(keyCount) });
   }
   get stream() { return Rec_(this).stream; } get mimeType() { return Rec_(this).mimeType; } get state() { return Rec_(this).state; }
   get videoBitsPerSecond() { return Rec_(this).video; } get audioBitsPerSecond() { return Rec_(this).audio; } get audioBitrateMode() { Rec_(this); return 'variable'; }
@@ -183,7 +190,7 @@ class MediaRecorder extends EventTarget {
     if (s.mimeType === '') s.mimeType = 'video/webm;codecs=vp8';
     // About 0.8 at 2.5 Mbit/s, lower for fewer bits, never below 0.3.
     s.quality = Math.min(0.95, Math.max(0.3, 0.55 + Math.log2(Math.max(s.video, 1) / 2500000) * 0.1 + 0.25));
-    Object.assign(s, { tracks: s.stream.getTracks(), state: 'recording', began: hNow(), pausedFor: 0, pausedAt: 0, sent: 0, last: null, frames: [], started: false, w: undefined, h: undefined });
+    Object.assign(s, { tracks: s.stream.getTracks(), state: 'recording', began: hNow(), pausedFor: 0, pausedAt: 0, sent: 0, last: null, lastKey: null, sinceKey: 0, frames: [], started: false });
     const round = ++s.round;
     const took = () => {
       if (s.round !== round || s.state === 'inactive') return;

@@ -1836,6 +1836,8 @@ pub struct Drawings {
     pub gls: BTreeMap<u32, alloc::boxed::Box<crate::webgl::Gl>>,
     /// The paths of SVG elements measured last, by their text.
     pub traces: Vec<(alloc::string::String, Path, Option<crate::traseu::Measured>)>,
+    /// The VP8 encoders of the recorders filming canvases (MediaRecorder), by recorder.
+    pub films: BTreeMap<u32, cyber_media::vp8::Encoder>,
     last: u32,
 }
 
@@ -1856,14 +1858,6 @@ impl Drawings {
 pub fn jpeg(p: &Picture, quality: f64) -> Option<Vec<u8>> {
     let rgb: Vec<u8> = p.px.iter().flat_map(|v| [v[0], v[1], v[2]]).collect();
     cyber_media::jpeg::encode(p.w, p.h, &rgb, quality)
-}
-
-/// One VP8 key frame (`cyber_media::vp8`) of the picture put on black, for a recording of the canvas.
-#[inline(never)]
-pub fn vp8(p: &Picture, quality: f64) -> Option<Vec<u8>> {
-    let mut e = cyber_media::vp8::Encoder::new(p.w as u32, p.h as u32, quality as f32)?;
-    let rgba: Vec<u8> = p.px.iter().flat_map(|v| [v[0], v[1], v[2], 255]).collect();
-    e.encode_rgba(&rgba)
 }
 
 /// A picture of a file this engine decodes itself (JPEG); `None` = the host's.

@@ -889,12 +889,14 @@ function canvasFile(s, type = undefined, quality = undefined) {
   const b = hCPng(drawingOf(s));
   return b === null ? null : { bytes: new Uint8Array(b), type: 'image/png' };
 }
-/** One VP8 key frame of what is on a canvas, `{ bytes, w, h }`, for MediaRecorder; null when it has no size. */
-function canvasFilm(s, quality) {
+/** One VP8 frame of what is on a canvas for recorder `id`, `{ bytes, key, w, h }` (a key frame when `key`, or the first,
+ *  or after a change of size), for MediaRecorder; null when it has no size. `canvasFilm(null, 0, id)` forgets the recorder. */
+function canvasFilm(s, quality, id, key = false) {
+  if (s === null) { hCPng(0, 3, 0, id); return null; }
   const [w, h] = canvasSize(s);
   if (w === 0 || h === 0 || s.drawing?.tainted) return null;
-  const b = hCPng(drawingOf(s), 2, quality);
-  return b === null ? null : { bytes: new Uint8Array(b), w, h };
+  const b = hCPng(drawingOf(s), 2, quality, id, key);
+  return b === null ? null : { bytes: new Uint8Array(b[0]), key: b[1], w, h };
 }
 class CanvasRenderingContext2D { constructor() { illegal(); } get canvas() { return C(this).canvas.self; } }
 if (!frame?.worker) { contextMixin(CanvasRenderingContext2D); idl(CanvasRenderingContext2D); }

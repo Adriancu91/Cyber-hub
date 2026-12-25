@@ -24,6 +24,22 @@ const CAT_PROBS: [&[u8]; 6] = [
 ];
 const CAT_BASE: [i32; 6] = [5, 7, 11, 19, 35, 67];
 const MAX_LEVEL: i32 = 2048;
+/// `vp8_mode_contexts[cnt][0]` of RFC 6386 16.3: the chance of ZEROMV given the census of zero vectors.
+const MODE_CONTEXTS: [u8; 6] = [7, 14, 135, 60, 159, 234];
+/// The update flags' probabilities of the motion vector contexts (17.2), row then column.
+const MV_UPDATE_PROBS: [[u8; 19]; 2] = [
+    [237, 246, 253, 253, 254, 254, 254, 254, 254, 254, 254, 254, 254, 254, 250, 250, 252, 254, 254],
+    [231, 243, 245, 253, 254, 254, 254, 254, 254, 254, 254, 254, 254, 254, 251, 251, 254, 254, 254],
+];
+
+fn write_uv(e: &mut BoolEncoder, m: Mode, p: [u8; 3]) {
+    match m {
+        Mode::Dc => e.bool(p[0], false),
+        Mode::V => (e.bool(p[0], true), e.bool(p[1], false)).1,
+        Mode::H => (e.bool(p[0], true), e.bool(p[1], true), e.bool(p[2], false)).2,
+        Mode::Tm => (e.bool(p[0], true), e.bool(p[1], true), e.bool(p[2], true)).2,
+    }
+}
 
 /// The boolean entropy encoder of RFC 6386, section 7.
 struct BoolEncoder {
@@ -335,7 +351,7 @@ fn modes(x: usize, y: usize) -> &'static [Mode] {
     }
 }
 
-fn best_mode(src: &Plane, rec: &Plane, x: usize, y: usize, n: usize) -> (Mode, Vec<i32>) {
+fn best_mode(src: &Plane, rec: &Plane, x: usize, y: usize, n: usize) -> (Mode, Vec<i32>, u64) {
     let e = edges(rec, x, y, n);
     let mut best = (Mode::Dc, Vec::new(), u64::MAX);
     let mut pred = vec![0i32; n * n];
@@ -351,7 +367,7 @@ fn best_mode(src: &Plane, rec: &Plane, x: usize, y: usize, n: usize) -> (Mode, V
             best = (m, pred.clone(), sad);
         }
     }
-    (best.0, best.1)
+    best
 }
 
 /// Quantized coefficients of one macroblock, in raster order inside each block.
@@ -368,6 +384,15 @@ impl Coded {
             && self.y.iter().all(|b| b[1..].iter().all(|&c| c == 0))
             && self.u.iter().chain(self.v.iter()).all(|b| b.iter().all(|&c| c == 0))
     }
+}
+
+/// One way of coding a macroblock: coefficients, their rough cost in bits, the reconstruction.
+struct MbCode {
+    c: Coded,
+    cost: u32,
+    ry: Vec<u8>,
+    ru: Vec<u8>,
+    rv: Vec<u8>,
 }
 
 /// Above / left "has coefficients" flags: 4 luma, 2 U, 2 V, 1 Y2.
@@ -457,6 +482,8 @@ pub struct Encoder {
     q: usize,
     rec: [Plane; 3],
     basis: [[f64; 4]; 4],
+    /// A frame was encoded, so the next may be predicted from it.
+    has_prev: bool,
 }
 
 impl Encoder {
@@ -470,7 +497,7 @@ impl Encoder {
         let (w, h) = (w as usize, h as usize);
         let (mbw, mbh) = (w.div_ceil(16), h.div_ceil(16));
         let p = |n: usize| Plane { w: mbw * n, px: vec![0; mbw * n * mbh * n] };
-        Some(Encoder { w, h, mbw, mbh, q: q.min(127), rec: [p(16), p(8), p(8)], basis: basis() })
+        Some(Encoder { w, h, mbw, mbh, q: q.min(127), rec: [p(16), p(8), p(8)], basis: basis(), has_prev: false })
     }
 
     /// The quantizer index in use (0 = finest, 127 = coarsest).
@@ -478,9 +505,16 @@ impl Encoder {
         self.q as u8
     }
 
-    /// Encodes one frame given as I420 planes (`w x h` luma, `ceil(w/2) x ceil(h/2)` chroma, no padding).
+    /// Encodes one key frame given as I420 planes (`w x h` luma, `ceil(w/2) x ceil(h/2)` chroma, no padding).
     /// `None` if a plane is too short.
     pub fn encode(&mut self, y: &[u8], u: &[u8], v: &[u8]) -> Option<Vec<u8>> {
+        self.encode_frame(y, u, v, true).map(|f| f.0)
+    }
+
+    /// Encodes one frame; unless `key` (or it is the first), it is predicted from the frame before: each
+    /// macroblock is either that one's copy (with a residue, or skipped) or predicted inside the frame.
+    /// Gives the frame and whether it is a key frame.
+    pub fn encode_frame(&mut self, y: &[u8], u: &[u8], v: &[u8], key: bool) -> Option<(Vec<u8>, bool)> {
         let (cw, ch) = (self.w.div_ceil(2), self.h.div_ceil(2));
         if y.len() < self.w * self.h || u.len() < cw * ch || v.len() < cw * ch {
             return None;
@@ -490,16 +524,19 @@ impl Encoder {
             Plane::padded(u, cw, ch, cw, self.mbw * 8, self.mbh * 8),
             Plane::padded(v, cw, ch, cw, self.mbw * 8, self.mbh * 8),
         ];
+        let key = key || !self.has_prev;
+        let prev = if key { None } else { Some(self.rec.clone()) };
+        self.has_prev = false; // (until this frame is whole)
         let f = Factors::of(self.q);
         let mut tokens = BoolEncoder::new();
         let mut above = vec![Ctx::default(); self.mbw];
-        let mut heads: Vec<(Mode, Mode, bool)> = Vec::with_capacity(self.mbw * self.mbh);
+        let mut heads: Vec<(Option<(Mode, Mode)>, bool)> = Vec::with_capacity(self.mbw * self.mbh);
         for my in 0..self.mbh {
             let mut left = Ctx::default();
             for mx in 0..self.mbw {
-                let (ym, uvm, c) = self.code_mb(&src, &f, mx, my);
+                let (modes, c) = self.code_mb(&src, &f, mx, my, prev.as_ref());
                 let skip = c.empty();
-                heads.push((ym, uvm, skip));
+                heads.push((modes, skip));
                 let a = &mut above[mx];
                 if skip {
                     *a = Ctx::default();
@@ -532,8 +569,10 @@ impl Encoder {
         }
         // The first partition: the frame header (9.2-9.11), then each macroblock's header (19.3).
         let mut e = BoolEncoder::new();
-        e.literal(1, 0); // color space: YUV
-        e.literal(1, 0); // the decoder clamps
+        if key {
+            e.literal(1, 0); // color space: YUV
+            e.literal(1, 0); // the decoder clamps
+        }
         e.literal(1, 0); // no segmentation
         e.literal(1, 0); // normal loop filter type
         e.literal(6, 0); // loop filter level 0: off
@@ -544,28 +583,81 @@ impl Encoder {
         for _ in 0..5 {
             e.literal(1, 0); // no quantizer deltas
         }
+        if !key {
+            e.literal(1, 0); // golden frame kept
+            e.literal(1, 0); // altref frame kept
+            e.literal(2, 0); // nothing copied to the golden frame
+            e.literal(2, 0); // nor to the altref frame
+            e.literal(1, 0); // sign bias of the golden frame
+            e.literal(1, 0); // and of the altref frame
+        }
         e.literal(1, 1); // refresh entropy probabilities
+        if !key {
+            e.literal(1, 1); // this frame becomes the last frame
+        }
         for &p in COEFF_UPDATE_PROBS.iter() {
             e.bool(p, false); // default token probabilities
         }
-        let coded = heads.iter().filter(|h| !h.2).count();
-        let prob_skip_false = ((coded * 256) / heads.len().max(1)).clamp(1, 255) as u8;
+        let n = heads.len().max(1);
+        let chance = |k: usize| ((k * 256) / n).clamp(1, 255) as u8;
+        let prob_skip_false = chance(heads.iter().filter(|h| !h.1).count());
+        let prob_intra = chance(heads.iter().filter(|h| h.0.is_some()).count());
         e.literal(1, 1); // macroblocks may be skipped
         e.literal(8, prob_skip_false as u32);
-        for &(ym, uvm, skip) in &heads {
+        if !key {
+            e.literal(8, prob_intra as u32);
+            e.literal(8, 255); // prob_last: always the last frame
+            e.literal(8, 128); // prob_gf (unused)
+            e.literal(1, 0); // default intra 16x16 mode probabilities
+            e.literal(1, 0); // and chroma ones
+            for &p in MV_UPDATE_PROBS.iter().flatten() {
+                e.bool(p, false); // default motion vector probabilities
+            }
+        }
+        for (i, &(modes, skip)) in heads.iter().enumerate() {
             e.bool(prob_skip_false, skip);
-            e.bool(145, true); // not B_PRED
-            match ym {
-                Mode::Dc => (e.bool(156, false), e.bool(163, false)),
-                Mode::V => (e.bool(156, false), e.bool(163, true)),
-                Mode::H => (e.bool(156, true), e.bool(128, false)),
-                Mode::Tm => (e.bool(156, true), e.bool(128, true)),
-            };
-            match uvm {
-                Mode::Dc => e.bool(142, false),
-                Mode::V => (e.bool(142, true), e.bool(114, false)).1,
-                Mode::H => (e.bool(142, true), e.bool(114, true), e.bool(183, false)).2,
-                Mode::Tm => (e.bool(142, true), e.bool(114, true), e.bool(183, true)).2,
+            if key {
+                let (ym, uvm) = modes.unwrap_or((Mode::Dc, Mode::Dc));
+                e.bool(145, true); // not B_PRED
+                match ym {
+                    Mode::Dc => (e.bool(156, false), e.bool(163, false)),
+                    Mode::V => (e.bool(156, false), e.bool(163, true)),
+                    Mode::H => (e.bool(156, true), e.bool(128, false)),
+                    Mode::Tm => (e.bool(156, true), e.bool(128, true)),
+                };
+                write_uv(&mut e, uvm, [142, 114, 183]);
+                continue;
+            }
+            match modes {
+                None => {
+                    // Inter, from the last frame, with the zero motion vector (16.3: the census of the
+                    // neighbours inside the frame that are inter, all of them with zero vectors).
+                    let (mx, my) = (i % self.mbw, i / self.mbw);
+                    let inter = |x: usize, y: usize| heads.get(y * self.mbw + x).is_some_and(|h| h.0.is_none());
+                    let mut cnt = 0;
+                    if my > 0 && inter(mx, my - 1) {
+                        cnt += 2;
+                    }
+                    if mx > 0 && inter(mx - 1, my) {
+                        cnt += 2;
+                    }
+                    if mx > 0 && my > 0 && inter(mx - 1, my - 1) {
+                        cnt += 1;
+                    }
+                    e.bool(prob_intra, true);
+                    e.bool(255, false); // the last frame
+                    e.bool(MODE_CONTEXTS[cnt], false); // ZEROMV
+                }
+                Some((ym, uvm)) => {
+                    e.bool(prob_intra, false);
+                    match ym {
+                        Mode::Dc => e.bool(112, false),
+                        Mode::V => (e.bool(112, true), e.bool(86, false), e.bool(140, false)).2,
+                        Mode::H => (e.bool(112, true), e.bool(86, false), e.bool(140, true)).2,
+                        Mode::Tm => (e.bool(112, true), e.bool(86, true), e.bool(37, false)).2,
+                    }
+                    write_uv(&mut e, uvm, [162, 101, 204]);
+                }
             }
         }
         let first = e.finish();
@@ -574,30 +666,77 @@ impl Encoder {
             return None;
         }
         let mut out = Vec::with_capacity(10 + first.len() + second.len());
-        let tag = (1u32 << 4) | ((first.len() as u32) << 5); // key frame (0), version 0, shown
+        let tag = (!key as u32) | (1u32 << 4) | ((first.len() as u32) << 5); // key frame = 0, version 0, shown
         out.extend_from_slice(&tag.to_le_bytes()[..3]);
-        out.extend_from_slice(&[0x9d, 0x01, 0x2a]);
-        out.extend_from_slice(&(self.w as u16).to_le_bytes());
-        out.extend_from_slice(&(self.h as u16).to_le_bytes());
+        if key {
+            out.extend_from_slice(&[0x9d, 0x01, 0x2a]);
+            out.extend_from_slice(&(self.w as u16).to_le_bytes());
+            out.extend_from_slice(&(self.h as u16).to_le_bytes());
+        }
         out.extend_from_slice(&first);
         out.extend_from_slice(&second);
-        Some(out)
+        self.has_prev = true;
+        Some((out, key))
     }
 
     /// Chooses the modes of a macroblock, quantizes its residue and writes its reconstruction.
-    fn code_mb(&mut self, src: &[Plane; 3], f: &Factors, mx: usize, my: usize) -> (Mode, Mode, Coded) {
+    /// `prev` = the frame before, for an inter frame; the modes are `None` for a macroblock copied from it.
+    /// Intra and copy are both coded, and the one with fewer coefficients to write is kept.
+    fn code_mb(&mut self, src: &[Plane; 3], f: &Factors, mx: usize, my: usize, prev: Option<&[Plane; 3]>) -> (Option<(Mode, Mode)>, Coded) {
+        let (x0, y0) = (mx * 16, my * 16);
+        let (cx, cy) = (mx * 8, my * 8);
+        let (ym, ypred, _) = best_mode(&src[0], &self.rec[0], x0, y0, 16);
+        let (um, upred, _) = best_mode(&src[1], &self.rec[1], cx, cy, 8);
+        let (vm, _, _) = best_mode(&src[2], &self.rec[2], cx, cy, 8);
+        let uvm = if um == vm { um } else { self.pick_uv(src, cx, cy) };
+        let chroma_pred = |plane: usize| -> Vec<i32> {
+            if plane == 1 && uvm == um {
+                return upred.clone();
+            }
+            let e = edges(&self.rec[plane], cx, cy, 8);
+            let mut p = vec![0i32; 64];
+            predict(&e, uvm, 8, &mut p);
+            p
+        };
+        let intra = self.code_with(src, f, mx, my, &ypred, &chroma_pred(1), &chroma_pred(2));
+        let mut best = (Some((ym, uvm)), intra);
+        if let Some(prev) = prev {
+            let copy = |p: &Plane, x0: usize, y0: usize, n: usize| -> Vec<i32> {
+                (0..n * n).map(|i| p.at(x0 + i % n, y0 + i / n) as i32).collect()
+            };
+            let inter = self.code_with(src, f, mx, my, &copy(&prev[0], x0, y0, 16), &copy(&prev[1], cx, cy, 8), &copy(&prev[2], cx, cy, 8));
+            // (The intra modes cost a few bits more to name.)
+            if inter.cost <= best.1.cost + 6 {
+                best = (None, inter);
+            }
+        }
+        let (modes, m) = best;
+        for (plane, (rec, x, y, n)) in [(&m.ry[..], x0, y0, 16), (&m.ru[..], cx, cy, 8), (&m.rv[..], cx, cy, 8)].into_iter().enumerate() {
+            let pw = self.rec[plane].w;
+            for i in 0..n * n {
+                if let Some(p) = self.rec[plane].px.get_mut((y + i / n) * pw + x + i % n) {
+                    *p = rec[i];
+                }
+            }
+        }
+        (modes, m.c)
+    }
+
+    /// The residue of a macroblock against the given predictions: its coefficients, a guess of their cost in
+    /// bits, and the reconstruction a decoder makes.
+    fn code_with(&self, src: &[Plane; 3], f: &Factors, mx: usize, my: usize, yp: &[i32], up: &[i32], vp: &[i32]) -> MbCode {
         let mut c = Coded { y2: [0; 16], y: [[0; 16]; 16], u: [[0; 16]; 4], v: [[0; 16]; 4] };
+        let mut out = MbCode { c: Coded { y2: [0; 16], y: [[0; 16]; 16], u: [[0; 16]; 4], v: [[0; 16]; 4] }, cost: 0, ry: vec![0; 256], ru: vec![0; 64], rv: vec![0; 64] };
         // Luma, 16x16, with the DC values through the Walsh-Hadamard block.
         let (x0, y0) = (mx * 16, my * 16);
-        let (ym, pred) = best_mode(&src[0], &self.rec[0], x0, y0, 16);
         let mut ac = [[0.0f64; 16]; 16];
         let mut dc = [0.0f64; 16];
         for b in 0..16 {
-            let (bx, by) = (x0 + (b % 4) * 4, y0 + (b / 4) * 4);
+            let (bx, by) = ((b % 4) * 4, (b / 4) * 4);
             let mut res = [0i32; 16];
             for i in 0..16 {
                 let (px, py) = (bx + i % 4, by + i / 4);
-                res[i] = src[0].at(px, py) as i32 - pred[(py - y0) * 16 + (px - x0)];
+                res[i] = src[0].at(x0 + px, y0 + py) as i32 - yp[py * 16 + px];
             }
             ac[b] = fdct(&self.basis, &res);
             dc[b] = ac[b][0];
@@ -618,36 +757,21 @@ impl Encoder {
                 d[i] = c.y[b][i] * f.y1[1];
             }
             let r = idct(&d);
-            let (bx, by) = (x0 + (b % 4) * 4, y0 + (b / 4) * 4);
-            let pw = self.rec[0].w;
+            let (bx, by) = ((b % 4) * 4, (b / 4) * 4);
             for i in 0..16 {
-                let (px, py) = (bx + i % 4, by + i / 4);
-                let v = (pred[(py - y0) * 16 + (px - x0)] + r[i]).clamp(0, 255) as u8;
-                if let Some(p) = self.rec[0].px.get_mut(py * pw + px) {
-                    *p = v;
-                }
+                let at = (by + i / 4) * 16 + bx + i % 4;
+                out.ry[at] = (yp[at] + r[i]).clamp(0, 255) as u8;
             }
         }
-        // Chroma, 8x8: one mode for both planes, chosen on their summed error.
+        // Chroma, 8x8.
         let (x0, y0) = (mx * 8, my * 8);
-        let (um, upred) = best_mode(&src[1], &self.rec[1], x0, y0, 8);
-        let (vm, _) = best_mode(&src[2], &self.rec[2], x0, y0, 8);
-        let uvm = if um == vm { um } else { self.pick_uv(src, x0, y0) };
-        for plane in 1..3 {
-            let pred = if plane == 1 && uvm == um {
-                upred.clone()
-            } else {
-                let e = edges(&self.rec[plane], x0, y0, 8);
-                let mut p = vec![0i32; 64];
-                predict(&e, uvm, 8, &mut p);
-                p
-            };
+        for (plane, pred) in [(1usize, up), (2, vp)] {
             for b in 0..4 {
-                let (bx, by) = (x0 + (b % 2) * 4, y0 + (b / 2) * 4);
+                let (bx, by) = ((b % 2) * 4, (b / 2) * 4);
                 let mut res = [0i32; 16];
                 for i in 0..16 {
                     let (px, py) = (bx + i % 4, by + i / 4);
-                    res[i] = src[plane].at(px, py) as i32 - pred[(py - y0) * 8 + (px - x0)];
+                    res[i] = src[plane].at(x0 + px, y0 + py) as i32 - pred[py * 8 + px];
                 }
                 let co = fdct(&self.basis, &res);
                 let mut q = [0i32; 16];
@@ -658,13 +782,10 @@ impl Encoder {
                     d[i] = q[i] * step;
                 }
                 let r = idct(&d);
-                let pw = self.rec[plane].w;
+                let rec = if plane == 1 { &mut out.ru } else { &mut out.rv };
                 for i in 0..16 {
-                    let (px, py) = (bx + i % 4, by + i / 4);
-                    let v = (pred[(py - y0) * 8 + (px - x0)] + r[i]).clamp(0, 255) as u8;
-                    if let Some(p) = self.rec[plane].px.get_mut(py * pw + px) {
-                        *p = v;
-                    }
+                    let at = (by + i / 4) * 8 + bx + i % 4;
+                    rec[at] = (pred[at] + r[i]).clamp(0, 255) as u8;
                 }
                 if plane == 1 {
                     c.u[b] = q;
@@ -673,7 +794,12 @@ impl Encoder {
                 }
             }
         }
-        (ym, uvm, c)
+        let bits = |q: &i32| if *q == 0 { 0 } else { 3 + 2 * (32 - (q.unsigned_abs()).leading_zeros()) };
+        out.cost = c.y2.iter().map(bits).sum::<u32>()
+            + c.y.iter().map(|b| b[1..].iter().map(bits).sum::<u32>()).sum::<u32>()
+            + c.u.iter().chain(c.v.iter()).map(|b| b.iter().map(bits).sum::<u32>()).sum::<u32>();
+        out.c = c;
+        out
     }
 
     fn pick_uv(&self, src: &[Plane; 3], x0: usize, y0: usize) -> Mode {
@@ -701,6 +827,17 @@ impl Encoder {
     pub fn encode_rgba(&mut self, rgba: &[u8]) -> Option<Vec<u8>> {
         let (y, u, v) = rgba_to_i420(self.w, self.h, rgba)?;
         self.encode(&y, &u, &v)
+    }
+
+    /// Encodes one frame of `w x h` RGBA pixels (alpha ignored), like [`Encoder::encode_frame`].
+    pub fn encode_rgba_frame(&mut self, rgba: &[u8], key: bool) -> Option<(Vec<u8>, bool)> {
+        let (y, u, v) = rgba_to_i420(self.w, self.h, rgba)?;
+        self.encode_frame(&y, &u, &v, key)
+    }
+
+    /// The frame size, `(w, h)`.
+    pub fn size(&self) -> (u32, u32) {
+        (self.w as u32, self.h as u32)
     }
 
     /// What a decoder shows for the last frame: I420 planes, `w x h` and `ceil(w/2) x ceil(h/2)`.
