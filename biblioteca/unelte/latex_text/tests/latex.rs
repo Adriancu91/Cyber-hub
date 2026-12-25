@@ -180,3 +180,29 @@ fn accentele_si_literele_legate() {
     let m = scoate("Cyclop\\ae dia, ph\\ae nomena, citt\\`{a}, caf\\'e, na\\\"{\\i}ve.");
     assert_eq!(m.capitole[0].paragrafe, vec!["Cyclopædia, phænomena, città, café, naïve.".to_string()]);
 }
+
+/// R10 (25 dec 2026): condițiile proprii ale cărții (`\\newif\\ifPaper \\Papertrue`) își aleg ramura.
+#[test]
+fn r10_conditiile_cartii() {
+    let t = "\\newif\\ifPaper\n\\Papertrue\n\\newif\\ifScurt\n*** START OF X ***\n\\chapter{A}\nUnu \\ifPaper hartie\\else ecran\\fi{} doi \\ifScurt scurt\\fi trei \\ifnum1=1 \\ifPaper p\\fi\\fi.\n*** END OF X ***\n";
+    let opt = Optiuni { gutenberg: true, ..Default::default() };
+    let m = scoate_cu(t, &opt);
+    assert_eq!(m.capitole[0].paragrafe, vec!["Unu hartie doi trei 1=1 p.".to_string()]);
+    assert_eq!(m.numar.conditii_r10, 3);
+}
+
+/// R4d și titlurile cu argumente opționale (25 dec 2026).
+#[test]
+fn r4d_desenul_din_paragraf_si_sectiunea_cu_optionale() {
+    let opt = Optiuni { gutenberg: true, ..Default::default() };
+    let m = scoate_cu("\\chapter{A}\n\\section[Scurt][Antet]{Titlul lung}\nPrimul rand\n\\begin{figure}\\includegraphics{x}\\end{figure}\ncontinua aici.\n\nAltul:\n\n\\begin{figure}\\includegraphics{y}\\end{figure}\n\nUltimul.\n", &opt);
+    assert_eq!(m.capitole[0].paragrafe, vec!["Titlul lung".to_string(), "Primul rand continua aici.".to_string(), "Ultimul.".to_string()]);
+    assert_eq!(m.numar.plutitoare_r4d, 1);
+    assert_eq!(m.numar.paragrafe_r5, 1);
+    let m = scoate_cu("Scriem asa:\n\n$$ \\vbox{\\begin{tabular}{cc} p & r \\end{tabular}} $$\n\nIar $$x=1$$ ramane.\n", &opt);
+    assert_eq!(m.capitole[0].paragrafe, vec!["Iar $$x=1$$ ramane.".to_string()]);
+    assert_eq!(m.numar.tabele_r4e, 1);
+    let m = scoate_cu("Place the pawns as in the annexed diagram.\n\nThe Biliteral Diagram shows it.\n\nA diagram of mine is fine.\n", &opt);
+    assert_eq!(m.capitole[0].paragrafe, vec!["A diagram of mine is fine.".to_string()]);
+    assert_eq!(m.numar.desen_r10, 2);
+}

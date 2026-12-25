@@ -36,7 +36,7 @@ pub const CAPITOLE_AFARA: &[&str] = &[
     "historical references", "version history", "references", "tools used", "animations",
     "creative commons license", "instructional philosophy", "problem-solving strategies",
     // 25 dec 2026 (cărțile vechi): cuprinsul și indicele
-    "contents", "contents.", "table of contents", "index", "index.",
+    "contents", "contents.", "table of contents", "index", "index.", "advertisements",
 ];
 
 /// R1: secțiunile care ies întregi (până la secțiunea sau capitolul următor): sfaturile pentru profesori (liste de
@@ -101,6 +101,13 @@ pub struct Numaratori {
     pub pagini_r10: u32,
     pub greaca_r10: u32,
     pub voluntari_r10: u32,
+    pub conditii_r10: u32,
+    /// R4d: câte desene plutitoare din mijlocul unui paragraf au ieșit fără să-l rupă.
+    pub plutitoare_r4d: u32,
+    /// R4e: câte tabele de text din formule mari au ieșit.
+    pub tabele_r4e: u32,
+    /// R10: câte paragrafe care trimiteau la un desen au ieșit.
+    pub desen_r10: u32,
 }
 
 /// Ce se schimbă pentru o carte anume: macrourile ei (R8) și mediile ei care ies întregi, ca desenele (R4).
@@ -252,6 +259,23 @@ impl Cititor {
     }
 }
 
+/// R4d: mediile „plutitoare” (TeX le așază unde are loc, nu unde sunt scrise).
+const PLUTITOARE: &[&str] = &["figure", "figure*", "table", "table*", "wrapfigure"];
+
+/// R4d: mediul plutitor `m` (al cărui `\begin{m}` tocmai a fost citit) e în mijlocul unui paragraf: textul de dinainte nu
+/// se termină cu rând gol, iar după `\end{m}` nu urmează rând gol.
+fn plutitoare_in_paragraf(o: &str, r: &Cititor, m: &str) -> bool {
+    let inainte = o.trim_end_matches(|c| c == ' ' || c == '\t');
+    if inainte.is_empty() || inainte.ends_with("\n\n") { return false; }
+    let mut c = Cititor { b: r.b.clone(), i: r.i };
+    c.sari_mediu(m);
+    let dupa: String = c.b[c.i..c.b.len().min(c.i + 200)].iter().collect();
+    let dupa = dupa.trim_start_matches(|c| c == ' ' || c == '\t');
+    let dupa = dupa.strip_prefix('\n').unwrap_or(dupa);
+    let dupa = dupa.trim_start_matches(|c| c == ' ' || c == '\t');
+    !(dupa.is_empty() || dupa.starts_with('\n'))
+}
+
 const MARCA_CAPITOL: char = '\u{1}';
 const MARCA_SFARSIT: char = '\u{2}';
 const MARCA_DESEN: char = '\u{3}';
@@ -274,7 +298,78 @@ pub fn taie_gutenberg(t: &str, n: &mut Numaratori) -> String {
         if r.contains("---File: ") { n.pagini_r10 += 1; continue; }
         o.push_str(r);
     }
+    let o = conditii(&o, &valori_newif(&t[..a]), n);
     formula_mare_dolari(&o)
+}
+
+/// R10: valorile condițiilor proprii ale cărții, din antet: `\newif\ifPaper` urmat de `\Papertrue` / `\Paperfalse`
+/// (ultima scrisă câștigă, ca în TeX).
+pub fn valori_newif(antet: &str) -> Vec<(String, bool)> {
+    let mut v: Vec<(String, bool)> = Vec::new();
+    let mut rest = antet;
+    while let Some(k) = rest.find("\\newif\\if") {
+        let dupa = &rest[k + 9..];
+        let nume: String = dupa.chars().take_while(|c| c.is_ascii_alphabetic() || *c == '@').collect();
+        if !nume.is_empty() && !v.iter().any(|x| x.0 == nume) { v.push((nume, false)); }
+        rest = dupa;
+    }
+    for (nume, val) in v.iter_mut() {
+        for (sem, b) in [("true", true), ("false", false)] {
+            let cauta = alloc::format!("\\{}{}", nume, sem);
+            let mut r = antet;
+            while let Some(k) = r.find(&cauta) {
+                let dupa = &r[k + cauta.len()..];
+                if !dupa.starts_with(|c: char| c.is_ascii_alphabetic()) { *val = b; }
+                r = dupa;
+            }
+        }
+    }
+    v
+}
+
+/// Comenzile care încep cu `\if` dar nu se închid cu `\fi` (din pachetele LaTeX).
+const IF_FARA_FI: &[&str] = &["ifthenelse", "iftoggle", "ifbool", "ifdefstring", "ifstrequal", "ifcsdef", "ifdef", "ifundef"];
+
+/// R10: `\ifPaper A\else B\fi` al unei condiții din [`valori_newif`] → ramura bună (A dacă e adevărată, altfel B);
+/// celelalte `\if…` (ale lui TeX) rămân cum sunt, dar se numără ca să se găsească `\fi`-ul potrivit.
+pub fn conditii(t: &str, val: &[(String, bool)], n: &mut Numaratori) -> String {
+    if val.is_empty() { return String::from(t); }
+    let b: Vec<char> = t.chars().collect();
+    let mut o = String::with_capacity(t.len());
+    // stiva: Some((ramura activă acum)) pentru condițiile cunoscute, None pentru celelalte
+    let mut stiva: Vec<Option<bool>> = Vec::new();
+    let activ = |s: &Vec<Option<bool>>| s.iter().all(|x| x.unwrap_or(true));
+    let mut i = 0;
+    while i < b.len() {
+        if b[i] == '\\' && i + 1 < b.len() && (b[i + 1].is_ascii_alphabetic() || b[i + 1] == '@') {
+            let mut j = i + 1;
+            while j < b.len() && (b[j].is_ascii_alphabetic() || b[j] == '@') { j += 1; }
+            let nume: String = b[i + 1..j].iter().collect();
+            let cunoscut = nume.strip_prefix("if").and_then(|x| val.iter().find(|v| v.0 == x)).map(|v| v.1);
+            if let Some(v) = cunoscut {
+                stiva.push(Some(v)); n.conditii_r10 += 1;
+                i = j; while i < b.len() && (b[i] == ' ' || b[i] == '\t') { i += 1; }
+                continue;
+            }
+            if nume.starts_with("if") && !IF_FARA_FI.contains(&nume.as_str()) { stiva.push(None); }
+            else if nume == "else" {
+                if let Some(Some(v)) = stiva.last().copied() {
+                    *stiva.last_mut().unwrap() = Some(!v);
+                    i = j; while i < b.len() && (b[i] == ' ' || b[i] == '\t') { i += 1; }
+                    continue;
+                }
+            } else if nume == "fi" {
+                if let Some(Some(_)) = stiva.last().copied() { stiva.pop(); i = j; continue; }
+                stiva.pop();
+            }
+            if activ(&stiva) { o.extend(b[i..j].iter()); }
+            i = j;
+            continue;
+        }
+        if activ(&stiva) { o.push(b[i]); }
+        i += 1;
+    }
+    o
 }
 
 /// R10: o notă scrisă de voluntarii care au transcris cartea (nu de autor) iese: o pomenesc pe ei sau transcrierea.
@@ -287,6 +382,19 @@ pub fn nota_voluntari(p: &str) -> bool {
 /// cuvânt (`\varsigma`) sau accentele puse pe litere grecești nu apar în formulele cărților noastre, doar în citatele grecești.
 pub fn greaca_in_formula(p: &str) -> bool {
     p.contains("\\varsigma") || p.contains("\\acute{\\") || p.contains("\\grave{\\") || p.contains("\\tilde{\\")
+}
+
+/// R10: paragraful care trimite la un desen scos (`the diagram`, `in the annexed diagram`, „Diagram” cu literă mare)
+/// iese — regula G13 / G13b de la `gutenberg_text`, dar **doar cu „diagram(s)”**: la Boole „in illustration of” și „the
+/// drawing of balls” (tragerea bilelor din urnă) nu sunt desene, iar cuvintele acelea ar fi scos 10 paragrafe bune.
+pub fn trimite_la_desen(p: &str) -> bool {
+    const DESEN: &[&str] = &["diagram", "diagrams"];
+    const ARATA: &[&str] = &["the", "this", "these", "our", "accompanying", "annexed", "above", "below", "following", "former", "preceding", "next", "in", "see"];
+    let w: Vec<String> = p.split(|c: char| !c.is_alphabetic()).filter(|x| !x.is_empty()).map(|x| x.to_lowercase()).collect();
+    for i in 1..w.len() {
+        if DESEN.contains(&w[i].as_str()) && ARATA.contains(&w[i - 1].as_str()) { return true; }
+    }
+    p.split(|c: char| !c.is_alphabetic()).any(|x| x == "Diagram" || x == "Diagrams")
 }
 
 /// R10: formula mare `\[ … \]` se scrie `$$ … $$` (același înțeles în LaTeX), ca s-o păstreze regula R4; `\\[2pt]`
@@ -307,7 +415,7 @@ pub fn formula_mare_dolari(t: &str) -> String {
 }
 
 /// Trece textul (fără comentarii) prin regulile R0, R4 și scoaterea marcajului; capitolele rămân ca mărci.
-fn desface(s: &str, n: &mut Numaratori, extra: &[String], liste: Option<&[String]>, formula: &[String]) -> String {
+fn desface(s: &str, n: &mut Numaratori, extra: &[String], liste: Option<&[String]>, formula: &[String], g: bool) -> String {
     let mut r = Cititor { b: s.chars().collect(), i: 0 };
     let mut o = String::new();
     while r.i < r.b.len() {
@@ -325,6 +433,10 @@ fn desface(s: &str, n: &mut Numaratori, extra: &[String], liste: Option<&[String
                             let corp: String = r.b[st..r.i].iter().collect();
                             o.push_str("\\begin{"); o.push_str(&m); o.push('}'); o.push_str(&corp);
                             n.formule += 1;
+                        } else if g && PLUTITOARE.contains(&m.as_str()) && plutitoare_in_paragraf(&o, &r, &m) {
+                            // R4d (doar cu R10; 25 dec 2026): un desen „plutitor” pus în mijlocul unui paragraf (fără rând gol nici înainte,
+                            // nici după) iese fără să rupă paragraful — în TeX nici nu-l rupe
+                            r.sari_mediu(&m); n.medii_r4 += 1; n.plutitoare_r4d += 1; o.push(' ');
                         } else if MEDII_AFARA.contains(&m.as_str()) || extra.iter().any(|x| x == &m) { r.sari_mediu(&m); n.medii_r4 += 1; o.push_str("\n\n"); o.push(MARCA_DESEN); o.push_str("\n\n"); }
                         else { r.sari_rand_gol(); }
                     }
@@ -343,13 +455,17 @@ fn desface(s: &str, n: &mut Numaratori, extra: &[String], liste: Option<&[String
                         o.push(MARCA_CAPITOL); o.push_str(&simplu(&t)); o.push(MARCA_SFARSIT);
                     }
                     "section" | "section*" | "subsection" | "subsection*" | "subsubsection" | "subsubsection*" | "paragraph" => {
+                        // `\section[cuprins][antet]{titlu}`: argumentele opționale ies (25 dec 2026)
+                        let scurt = { r.sari_spatii(); r.optional() };
+                        if scurt.is_some() { r.sari_spatii(); let _ = r.optional(); }
                         let t = r.grup().unwrap_or_default();
+                        let t = if simplu(&t).is_empty() { scurt.unwrap_or_default() } else { t };
                         o.push_str("\n\n"); o.push(MARCA_SECT); o.push_str(&simplu(&t)); o.push_str("\n\n");
                     }
                     "footnote" => {
                         // 25 dec 2026: nota trece prin aceleași reguli ca textul (formulele mari păstrate, mediile scoase)
                         let t = r.grup().unwrap_or_default();
-                        let d = desface(&t, n, extra, None, formula);
+                        let d = desface(&t, n, extra, None, formula, g);
                         let d: String = d.chars().filter(|&c| c != MARCA_DESEN).collect();
                         let v: Vec<&str> = d.split_whitespace().collect();
                         o.push(MARCA_NOTA); o.push_str(&v.join(" ")); o.push(MARCA_NOTA_SF);
@@ -411,6 +527,9 @@ fn desface(s: &str, n: &mut Numaratori, extra: &[String], liste: Option<&[String
                 }
                 let f: String = r.b[st..r.i.min(r.b.len())].iter().collect();
                 if f.contains("\\includegraphics") { n.medii_r4 += 1; o.push_str("\n\n"); o.push(MARCA_DESEN); o.push_str("\n\n"); }
+                // R4e (doar cu R10; 25 dec 2026): un tabel de text așezat într-o formulă mare (`$$\vbox{\begin{tabular}…}$$`,
+                // sau cu `\def` înăuntru, ca să-și schimbe așezarea) e tabel, nu formulă: iese ca la R4
+                else if g && dublu && (f.contains("\\begin{tabular}") || f.contains("\\def")) { n.medii_r4 += 1; n.tabele_r4e += 1; o.push_str("\n\n"); o.push(MARCA_DESEN); o.push_str("\n\n"); }
                 else { n.formule += 1; o.push_str(&f); }
             }
             '{' | '}' => { r.i += 1; }
@@ -465,7 +584,7 @@ fn cod_literal(t: &str) -> String {
 /// Un titlu sau un argument scurt: marcajul scos, spațiile strânse, fără rânduri noi.
 fn simplu(t: &str) -> String {
     let mut n = Numaratori::default();
-    let d = desface(t, &mut n, &[], None, &[]);
+    let d = desface(t, &mut n, &[], None, &[], false);
     let v: Vec<&str> = d.split_whitespace().collect();
     v.join(" ")
 }
@@ -526,7 +645,7 @@ pub fn scoate_cu(latex: &str, opt: &Optiuni) -> Modul {
         n.exemple_r8 = nm.exemple;
         n.trimiteri_r8 = nm.trimiteri_rezolvate;
     }
-    let d = desface(&t, &mut n, &opt.medii_afara, if opt.paragraf_dupa_lista { Some(&opt.liste) } else { None }, &opt.medii_formula);
+    let d = desface(&t, &mut n, &opt.medii_afara, if opt.paragraf_dupa_lista { Some(&opt.liste) } else { None }, &opt.medii_formula, opt.gutenberg);
     let mut capitole = Vec::new();
     let are_capitole = d.contains(MARCA_CAPITOL);
     let mut rest = d.as_str();
@@ -574,6 +693,7 @@ fn filtreaza_r3(v: Vec<String>, n: &mut Numaratori, g: bool) -> Vec<String> {
         if p.contains(MARCA_GREACA) { n.greaca_r10 += 1; continue; }
         if g && nota_voluntari(&p) { n.voluntari_r10 += 1; continue; }
         if g && greaca_in_formula(&p) { n.greaca_r10 += 1; continue; }
+        if g && trimite_la_desen(&p) { n.desen_r10 += 1; continue; }
         o.push(p);
     }
     o

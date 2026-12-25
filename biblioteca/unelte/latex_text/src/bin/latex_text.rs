@@ -72,11 +72,11 @@ fn main() {
     let (mut intra, mut prea_scurte, mut cuv_intra) = (0u32, 0u32, 0usize);
     let (mut r0, mut r1, mut r1b, mut r3, mut r4, mut r5, mut r6, mut r7, mut formule) = (0u32, 0u32, 0u32, 0u32, 0u32, 0u32, 0u32, 0u32, 0u32);
     let (mut r8m, mut r8e, mut r8t) = (0u32, 0u32, 0u32);
-    let (mut r10o, mut r10p, mut r10g, mut r10v) = (0u32, 0u32, 0u32, 0u32);
+    let (mut r10o, mut r10p, mut r10g, mut r10v, mut r10c, mut r4d, mut r4e, mut r10d) = (0u32, 0u32, 0u32, 0u32, 0u32, 0u32, 0u32, 0u32);
     for (m, id) in module.iter().zip(ids.iter()) {
         r0 += m.numar.intrari_r0; r1 += m.numar.capitole_r1; r3 += m.numar.paragrafe_r3;
         r4 += m.numar.medii_r4; r5 += m.numar.paragrafe_r5; r1b += m.numar.sectiuni_r1; r6 += m.numar.paragrafe_r6; r7 += m.numar.paragrafe_r7; formule += m.numar.formule;
-        r10o += m.numar.octeti_r10; r10p += m.numar.pagini_r10; r10g += m.numar.greaca_r10; r10v += m.numar.voluntari_r10;
+        r10o += m.numar.octeti_r10; r10p += m.numar.pagini_r10; r10g += m.numar.greaca_r10; r10v += m.numar.voluntari_r10; r10c += m.numar.conditii_r10; r4d += m.numar.plutitoare_r4d; r4e += m.numar.tabele_r4e; r10d += m.numar.desen_r10;
         r8m += m.numar.macrouri_r8; r8e += m.numar.exemple_r8; r8t += m.numar.trimiteri_r8;
         let c = m.cuvinte();
         if c < min_cuv { prea_scurte += 1; continue; }
@@ -87,7 +87,7 @@ fn main() {
     let num = format!(
         "{{\"sursa\":{},\"fisiere\":{},\"necitite\":{},\"module_intra\":{},\"module_prea_scurte_r3\":{},\"cuvinte_inainte_r2\":{},\"cuvinte_intra\":{},\"r0_intrari_nedesfacute\":{},\"r1_capitole_scoase\":{},\"r2_paragrafe_sablon_scoase\":{},\"r2_prag\":{},\"r3_paragrafe_neterminate\":{},\"r3_min_cuvinte\":{},\"r4_medii_scoase\":{},\"r4_formule_pastrate\":{},\"r5_paragrafe_spre_desen_scoase\":{},\"r1b_sectiuni_scoase\":{},\"r6_liste_goale_scoase\":{},\"r7_sablon_concepte_scoase\":{},\"r8_macrouri_desfacute\":{},\"r8_exemple\":{},\"r8_trimiteri_rezolvate\":{},\"medii_afara_in_plus\":{}{}}}\n",
         json_sir(&sursa), fisiere.len(), necitite, intra, prea_scurte, cuv_inainte, cuv_intra, r0, r1, r2, prag, r3, min_cuv, r4, formule, r5, r1b, r6, r7, r8m, r8e, r8t, json_sir(&opt.medii_afara.join(",")),
-        if opt.gutenberg { format!(",\"r10_octeti_afara_semne\":{},\"r10_randuri_pagina\":{},\"r10_paragrafe_greaca\":{},\"r10_note_voluntari\":{}", r10o, r10p, r10g, r10v) } else { String::new() });
+        if opt.gutenberg { format!(",\"r10_octeti_afara_semne\":{},\"r10_randuri_pagina\":{},\"r10_paragrafe_greaca\":{},\"r10_note_voluntari\":{},\"r10_conditii\":{},\"r4d_desene_din_paragraf\":{},\"r4e_tabele_din_formule\":{},\"r10_trimiteri_la_desen\":{}", r10o, r10p, r10g, r10v, r10c, r4d, r4e, r10d) } else { String::new() });
     fs::write(Path::new(&iesire).join("numaratori.json"), &num).expect("numaratori.json");
     print!("{num}");
 }

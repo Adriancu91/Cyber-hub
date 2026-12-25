@@ -243,6 +243,8 @@ impl<'a> D<'a> {
                 }
             };
             let mut k = j;
+            // forma cu stea a unui macrou din tabel (`\ssection*{…}`): steaua nu e argument (25 dec 2026)
+            if k < b.len() && b[k] == '*' && mc.argumente > 0 { k += 1; }
             let mut opt = String::new();
             if mc.optional {
                 let mut q = k;

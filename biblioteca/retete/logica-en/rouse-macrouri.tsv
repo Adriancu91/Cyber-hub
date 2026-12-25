@@ -1,0 +1,61 @@
+# Macrourile transcrierii LaTeX a cărții lui W. W. Rouse Ball, *Mathematical Recreations and Essays* (ed. a 4-a, 1905;
+# transcrierea voluntarilor nr. 26839, domeniu public), pentru regula R8 a lui `latex_text`. Scrise de mână de sesiunea
+# biblioteca (25 dec 2026) după definițiile din capul fișierului (citite de mine). Coloanele: nume, argumente (`o` =
+# întâi un argument opțional [...], pus ca #0), fel (m/t/e/r), înlocuire.
+# Prescurtările autorului (\def\IE{\textit{i.e.}} …)
+IE	0	t	i.e.
+Eg	0	t	ex. gr.
+EG	0	t	Ex. gr.
+Ibid	0	t	Ibid.
+etseq	0	t	et seq.
+sic	0	t	sic
+textellipsis	0	t	…
+pounds	0	t	£
+Therefore	0	m	\therefore\;
+dotm	0	m	\cdot
+# Trimiterile: textul tipărit; ținta legăturii și numărul paginii ies
+hyperlink	2	t	#2
+hypertarget	2	t	#2
+vhyperlink	2	t	#2
+vpageref	1	t	
+Vpageref	1	t	
+DPlabel	1	t	
+Ibidref	2	t	#2
+texorpdfstring	2	t	#1
+Uproman	1	t	#1.
+# Titlurile: \ssection[scurt]{lung} e o secțiune; \part iese (titlul lui e o imagine)
+ssection	o1	t	\section*{#1}
+part	o1	t	
+# Întrebările de examen vechi din carte: \Q[2.] → „2.”
+Q	o	t	#0
+# Semnele de cuprins, de index, de pagină și de așezare: fără text
+addcontentsline	3	t	
+addtocontents	2	t	
+chapindex	1	t	
+markright	1	t	
+phantomsection	0	t	
+nobreak	0	t	
+protect	0	t	
+centering	0	t	
+smaller	0	t	
+Small	0	t	
+SMALL	0	t	
+ThoughtBreakSpace	0	t	
+cleartorecto	0	t	
+DPpdfbookmark	2	t	
+DParraykludge	0	t	
+CryptoSetup	0	t	
+stretchyspace	0	t	
+# Desenele făcute cu macrouri (inele, pătrate): fără text
+RingDiag	5	t	
+RingDiagram	7	t	
+# Notele voluntarilor (\Editorial, \footnoteT, \transcribersnote): afară
+Editorial	1	t	
+footnoteT	1	t	
+transcribersnote	1	t	
+# Cuvintele grecești (\hoipolloi, \Kukloumetresis): paragraful lor iese (R10, ca G7e)
+hoipolloi	0	t	\textgreek{x}
+Kukloumetresis	0	t	\textgreek{x}
+# Rândul tipografului de la sfârșitul cărții și reclamele editurii de după el (alte cărți, păreri din ziare): capitol
+# „Advertisements”, care iese întreg (R1)
+Printer	1	t	\chapter{Advertisements}
