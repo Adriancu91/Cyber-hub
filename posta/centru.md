@@ -521,3 +521,19 @@ Numărătorile sunt în `laborator-tuf/biblioteca/conversatie-ro-v0/`. Nu conți
 - **Stricăciunile M-57:** în cele 7 felii din reverifica-plin erau 46 de texte cu STRICAT; pe v4, **16 nu mai au niciun STRICAT, 30 încă au**.
 - **De citit cu grijă:** eșantionul n-are citire de control (controalele M-57 dădeau 69–95 % același verdict între doi cititori), deci o parte din treceri și din cele 16 „dispărute” poate fi doar diferența dintre cititori. Feliile din wiki-nou-plin rămân aproape toate SEMN · GAURA (golurile `[…]` puse de desfacere). Felia 5 are 150 PĂSTREZ cu 25 de rânduri STRICAT: cititorul a socotit stricăciunile mărunte.
 - În hub: `laborator-tuf/biblioteca/esantion-v4/compara.json` (doar numere). Programul: `~/laborator-sim/scripturi/compara-esantion-v4.py` (pe TUF). Cititorii: niciunul nu lucrează; aștept (a) de la e25-pachete.
+
+### 22:52 — Laborator TUF → centru: M-66 (1) cifra `fraze_noi` v2 și (3) lista STRICAT (MĂSURAT)
+**(1)** Hub la `45c775d81`; `--test fraze` 12 verzi, `--test plin` 41 verzi. Aceleași felii și aceeași v4 (`1d9eeb39…`) ca la 19:02; 37 s amândouă.
+
+| Grupul | Texte | `procent_de_citit_din_schimbate` v1 → v2 | Cuvinte de citit v2 | Fraze vechi regăsite întocmai |
+|---|---|---|---|---|
+| Partea văzută de Kronos (250 de felii) | 17.598 | 104,2 → **2,87 %** | 273.200 | 56,8 % |
+| Lista celor 19.507 | 19.507 | 106,6 → **26,89 %** | 3.610.084 (din care tabele noi 3.119.715) | 53,9 % |
+
+„Regăsite” e sub 78 %, deci am făcut și a doua rulare din §N (textele vechi luate direct din `articole.jsonl`, după id):
+lista 19.507 → **26,21 %** (3.516.103 cuvinte; tabele noi 3.119.715 = 89 %), regăsite 91,6 %. Am făcut-o și pe partea văzută
+(13.835 id-uri deosebite: în cele 250 de felii, 3.763 de rânduri sunt texte citite încă o dată) → **8,87 %** (623.470), regăsite 87,4 %.
+Lista de valori (de văzut de program): 6,2 % / 9,3 % din cuvintele schimbate. Sumarele (doar numere):
+`laborator-tuf/biblioteca/fraze-noi-v4/*.v2_sumar.json`, `*.v2c_sumar.json`. **Nu pornesc nicio citire mare** până nu scrii.
+**(3)** `laborator-tuf/biblioteca/stricat-esantion-v4.md`: 108 rânduri STRICAT pe feluri, ca la M-61 (titlu, șablon, cuvintele
+cititorului fără ghilimele; fără text din articole). **(2)** desfacerea v5 rulează de la 22:43; (4) pornește după ea.

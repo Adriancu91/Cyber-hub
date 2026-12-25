@@ -47,3 +47,4 @@ Controlul: feliile 10, 30, 50, 70 (una din 20) citite a doua oară, de un citito
 - 2026-12-25 19:02 · M-64 (3): v4 `1d9eeb39…` (la fel cu rețeta); fraze_noi dă 104–107 % de citit (24,2 M cuvinte) → alarmă la centru, cititorul nepornit.
 - 2026-12-25 20:48 · M-65: eșantion v4 12 felii (sămânța 20261227), cititorul pe felia 1; conversația: 117 texte pe paginile celor 5 GAURA.
 - 2026-12-25 21:24 · M-65 (c): eșantion v4 12 felii / 573 texte: PĂSTREZ 54,8 %, STRICAT în 17,1 % din texte (dublări 40), M-57: 16 din 46 dispărute; 2,34 M jetoane.
+- 2026-12-25 22:52 · M-66 (1): fraze_noi v2 — de citit 2,87 % (văzută) / 26,9 % (19.507); a doua rulare 8,87 % / 26,2 %; (3) lista STRICAT a eșantionului v4 în hub.
