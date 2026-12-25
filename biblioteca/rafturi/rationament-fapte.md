@@ -9,8 +9,8 @@ sume și numărători. Ce am adus la probă a stat doar în afara hub-ului.
   **989** în copia de pe TUF. Propun un raft mic, **„t3-vitale”**, ales după lista lor — nu după gustul nostru. Nu cere
   nicio descărcare: e un program al nostru rulat peste arhiva care e deja pe TUF.
 - **Logica (raționamentul):** manualul liber *forall x* (P.D. Magnus, CC BY 4.0, ~44.500 de cuvinte) e greu de curățat:
-  e plin de simboluri desenate cu comenzi proprii; după prima trecere, doar **11 din 30** de bucăți ies curate. Trebuie un
-  tabel al simbolurilor (ca la SICP) și scoaterea demonstrațiilor desenate. Celălalt manual, *forall x: Calgary*, are pe
+  era plin de simboluri desenate cu comenzi proprii (prima trecere: 11 din 30 curate). Cu tabelul simbolurilor și
+  demonstrațiile desenate scoase: **29 din 30** (proba a treia, 25 dec 02:25); rețeta e gata, aștept aprobarea. Celălalt manual, *forall x: Calgary*, are pe
   site o oprire pentru roboții de antrenare AI → întreb centrul (**Î34**).
 - **Engleza simplă:** *Simple English Wikipedia* (articole scrise anume cu cuvinte puține) — arhiva are 392 MB; doar
   catalogată (aducere nouă = „da”-ul lui Adrian).
@@ -77,6 +77,15 @@ lipește formulele alăturate într-una; **R9** (nou, opțional): după o listă
 paragraf nou. Verificarea pe cele 9: toate curate acum (0 comenzi lipite, 0 `$$` în afara celor 11 formule mari).
 **Predicția pentru proba a treia (scrisă la 02:20, înainte de rulare; sămânța 20261228, fără cele 30 de mai sus):**
 cel puțin 27 / 30 curate. Sub 27 → raftul rămâne „de lucru” și scriu ce lipsește.
+**Rezultatul probei a treia (citită de mine, 30 de paragrafe noi, 02:25):** **29 / 30 curate — predicția (cel puțin 27) a
+ținut.** Paragrafele: explicații (adevăr, validitate, cuantificatori, modele), exerciții cu liste de propoziții sau de
+formule, chei de simbolizare („Ax: $x$ is an alligator.”); formulele în LaTeX corect, exemplele cu numărul lor.
+Singurul rest: o definiție scrisă ca formulă mare (`\begin{displaymath}…\end{displaymath}` cu un tabel de cazuri),
+pe care `latex_text` o strica (nu știa decât `$…$` și `$$…$$`). **Îndreptat prin R4c** (opțional: mediile de formulă
+date rămân întregi, în LaTeX) și textul din `\mbox{…}` rămâne text chiar în formulă; verificat: paragraful acela e
+curat, celelalte 29 au rămas literă cu literă la fel; în toată cartea s-au îndreptat așa 40 de paragrafe.
+**Ce e predat:** rețeta `retete/logica-en/RETETA-FORALLX.md` (9 fișiere, 345.272 o., commitul fix, sumele SHA-256) →
+`PREDARE → centru` (aprobarea aducerii e a lui Adrian; „gata” e a centrului). Raftul: „logică (en)”, treapta 5.
 
 ## 3. Ce n-am putut citi sau ce aștept
 - ***forall x: Calgary*** (Open Logic Project, CC BY 4.0, pe site): `forallx.openlogicproject.org/robots.txt` și
