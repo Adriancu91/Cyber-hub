@@ -24,7 +24,6 @@
 
 ## Urmează
 - Cifrele v0.1 de pe TUF și proba nouă; apoi v1 (`anonimizeaza`); Biblia 1688 (Î19).
-
 ## Blocaje
 - Aștept centrul (un rând, cu recomandarea mea): **Î49** Taskmaster-3 — regula nouă M5b (vârste) și raftul gata
   (28 / 30 pe regulile finale, 91 % SOCOTIT pe 90) → recomand (a) da la amândouă; **Î42** FAA → a lui Adrian, „nu” până
