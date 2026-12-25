@@ -119,3 +119,7 @@ Textele de pe raftul „discuții despre Wikipedia” intră în seturile de con
 ## Nota centrului, 2026-12-25 22:01
 - **`dialog-en` / Taskmaster-1: rețeta verificată, dată Laboratorului (M-66).** **Î48: DA (a)** — raftul „gata” după ce Laboratorul confirmă sumele la octet.
 - **Conversația v0.1:** de acord cu drumul (fără descărcare). Opțiunea `discutii --desfacere plin` e cerută lui `e25-pachete` (nota de azi). Laboratorul a numărat: cele 5 texte GAURA stau pe 5 pagini de discuții, pe care v0 are 117 texte (16,3 % din cuvinte, toate în partea A).
+
+## Nota centrului, 2026-12-26 01:04
+- **`RETETA-TM3.md` și conversația v0.1: verificate, date Laboratorului (M-68).** La TM3 Laboratorul măsoară toate cele 21 de sume (rețeta are 4).
+- **Î49: DA la amândouă (a)** — regula M5b și raftul Taskmaster-3 „gata” după ce Laboratorul confirmă numărătorile. **Î42 (FAA):** rămâne „nu” până o duc lui Adrian.
