@@ -625,3 +625,51 @@ Predicțiile: P1 DA, P2 DA, P3 DA, P4 DA.
 
 PREDARE → cyber-universe: neschimbată — pe `738dd068`, `git apply` `reparatii-5/R25-1/reparatie.diff`; opționale `R22-3`, `R24-2`, apoi `R25-1/reparatie-peste-R24-2.diff`.
 PREDARE → centru: `gata/economie/PROBA-834e.txt` = lista probei pornite la 11:09, ca martor; unealta `proba` acceptă acum etichete cu cratimă (`<commit>:Z-R3`).
+
+## Trecerea 28 — 2026-12-25 14:12–14:35 — întrebarea centrului 13:03 (cererea `c579448`: O + R-3 cu `--punct-513 200`, `reia 1`, `ceas 9`)
+Predicția: `PREDICTIE-28.md` (scrisă înaintea citirii). Doar citire de cod pe `c579448` și rulări pe procesor; nimic în QEMU, nimic pe placă. Siguranța sărită.
+Fiecare „sigur” = drumul urmărit de două ori (o dată căutând toate scrierile, o dată condiția care le deschide).
+
+**(1) Poate rândul să scrie, mute, redenumească sau șteargă `punct.ck`? NU — sigur.**
+- Rândul are 1.600 ≤ 26.000 de pași → `probe = true` (`gpu_i14.rs` r. 18194; `TRAIN_513_PROBE_MAX` = 26.000 pe placă, `gpu_tur.rs` r. 750–753; doar build-ul de test îl schimbă).
+- Singurul loc care alege fișierul rulării: `ckpt_513_place(board, probe)` (r. 18195) → `punct-proba.ck`. Tot ce scrie rularea folosește acest `ckpt_path`:
+  căutarea (r. 18269), scrierea punctului (`write_target` + `save_with`, r. 20494–20495; `.nefinit` la K2 = `punct-proba.ck.nefinit`).
+  În `punct_control::save_inner` și `fs::bucati` toate numele vin din calea dată (`.nou`, `.vechi`, `.g<N>.000`, r. 290–291 / 116–121): nimic nu se uită în dosar după alt nume.
+- Paza care mută acordul (`ckpt_513_guard`) se cheamă doar pentru `!probe` (r. 18321–18325); `ckpt_513_row_done` doar `!probe` (r. 18312); modelul de la capăt doar `!probe` (r. 20478).
+- Pornire, eroare, capăt, oprire de urgență: aceleași căi. `antrenare punct-513` (primul și ultimul rând) citește doar capul și suma lui `punct.ck` (`antrenare_model513.rs` r. 727–750, `head` nu repară nimic, `punct_control.rs` r. 601–602).
+- Diferența `738dd068 → c579448` în nucleu = doar R25-1/R22-3/R24-2 (`gpu_i14.rs`, nicio operație pe disc).
+
+**(2) `reia 1` reia din `punct-proba.ck`, nu din `punct.ck` — sigur** (dacă are loc o reluare, vezi R28-1). La pornire `reluare::point_on_disk` citește capul de la
+`ckpt_513_path_for(1600)` = `punct-proba.ck` (`reluare.rs` r. 153–156; testul de la r. 333–336); rularea reluată caută tot acolo (r. 18195, 18269).
+
+**(3) Un `punct-proba.ck` mai vechi, cu altă semnătură: nimic stricat — sigur.** `ckpt_513_find` îl refuză („al altui rand”, r. 22732–22750; rândul n-are
+`--ferestre-pachet`, deci fără K5), proba pornește de la pasul 1 („proba: punctele ei stau separat, punct.ck neatins”) și îl scrie peste el la pasul 200.
+O tăiere înainte de pasul 200 → la pornire „al altui rand; randul taiat nu apucase sa scrie unul”, lista nu se reia (INTRERUPT curat).
+Cu **aceeași** semnătură și neterminat ar fi reluat de la el, nu de la pasul 1 (semnătura nu are `--zone-comune / --greutati-o-data / --fara-zone-moarte`,
+r. 22673–22684); în hub nu e nicio rulare de 1.600 de pași, deci **probabil** nu e cazul. Locul pe disc nu e o problemă: ultima măsură 216.227 MiB liberi
+(`rezultate/os-automat/2026-12-25/ciclu-auto-20261225-0737.txt`; „1,7 GiB” din cererea `3955688` era ce cere rularea, nu ce e liber).
+
+**(4) `punct-proba.ck` rămas după probă nu încurcă reluarea nopții A2 — sigur.** Rândul A2 (170.000 > 26.000) e „rulare care contează”: `punct.ck` la scriere,
+la căutare și la reluarea după pană (r. 18195, `reluare.rs` r. 155). Nici paza, nici `antrenare punct-513` nu se uită la `punct-proba.ck`.
+
+**(5) R25-1 e intrat la octet — sigur.** Pe `738dd068` am aplicat `reparatii-5/R25-1/reparatie.diff`, `R22-3`, `R24-2`, `R25-1/reparatie-peste-R24-2.diff`:
+`git diff c579448 -- kernel` = **gol**. Restul diferenței: `docs/`, o literă în `tests/scenarios.txt` (`-513-rata-pas` cere „1.1 s”, cum scrie predarea), `boot.png`.
+
+**R28-1 (sigur, „probă pierdută”, nu stricăciune): `ceas 9` NU taie rândul, deci reluarea nu se probează.** Ceasul listei doar se împinge înainte, niciodată înapoi
+(`auto.rs` r. 1126–1134 `keep_alive`): pornirea unui test pe placă îl pune la +20 min (`board_start`, r. 763–765, `BOARD_TEST_MS` r. 819), iar fiecare pas
+și fiecare punct de control la +5 min (`gpu_i14.rs` r. 20552, 20647, `STEP_SAFETY_MS` r. 22121). Rândul ține ~18 min (pornirea ~4,8 min ca la proba de la 11:14;
+1.600 × ~0,27 s = 7,2 min; 8 puncte × ~48 s = 6,4 min, cât a scris un punct de 1.121 MiB pe 21 dec) și face progres tot timpul → nu e tăiat;
+`reia 1` rămâne nefolosit, rândul „== RELUARE 1 din 1” nu apare și R25-1 la reluare (`k == start > 0`) nu e atins. Dovada de pe placă: lista de la 11:14
+(fără `ceas`, deci 10 min) a rulat 1.365 s fără tăiere, iar raportul ei scrie „ceasul de siguranta al listei impins dupa fiecare pas”.
+`ore-max` nu ajută (cel puțin o oră). **Cum se poate proba reluarea:** (a) o tăiere de mână (reset) după rândul „punct de control dupa pasul 400”, cu `reia 1` —
+cere omul de lângă calculator; sau (b) două liste: în prima, oprirea de urgență nivelul 1 (proba C-206 p. 6) după pasul 400 — punctul acelei opriri **nu** e marcat
+terminat (r. 18760–18762, 20473), deci a doua listă, cu **același** rând, îl reia singură din `punct-proba.ck` (fără `reia`) — **probabil**, n-am urmărit tot drumul
+opririi de urgență. Pentru proba de azi, fără tăiere: P-2 (R-3 `check … DA` la capăt) și P-3 (`punct.ck` neatins) se pot citi; P-1 nu.
+Unealta `proba` spune acum asta singură (NOTA R28-1, `gata/economie/`, testele 25 / 25); lista cererii: `gata/economie/PROBA-c579448.txt` (247 octeți, `4a69535a…`).
+
+Predicțiile: P1 DA, P2 DA, P3 DA, P4 DA, P5 DA. Ce n-am prezis: R28-1.
+
+### Primele 10, acum
+1. **R28-1** (proba de reluare nu se face cu `ceas`) · 2. **R6-1** · 3. **R5-3** · apoi R5-2, SC-2, R6-2, R6-3, R17-1, R18-1, R19-1 (R25-1, R22-3, R24-2 intrate în `c579448`).
+
+PREDARE → centru: răspunsul la nota 13:03, mai sus; pe scurt în `stare/e25-revizie-os.md`.

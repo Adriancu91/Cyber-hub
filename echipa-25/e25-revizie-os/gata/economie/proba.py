@@ -413,6 +413,10 @@ def main(argv):
                 notes.append("PERMIS DE MANA: `--punct-513` fara `--nefinit-unde` (randul scrie puncte de control pe disc)")
             else:
                 refused.append("`%s`: `--punct-513` fara `--nefinit-unde` scrie puncte de control pe disc" % l[:60])
+    # R28-1 (e25-revizie-os, trecerea 28): `reia N` works only after a real cut; the list's `ceas N` never cuts a board test
+    # that makes steps (auto.rs board_start pushes it to 20 min, gpu_i14.rs every step to 5 min ahead).
+    if reia is not None and any(r.startswith("test-placa") and "--punct-513" in r.split() for r in commands):
+        notes.append("`reia %s`: se reia doar dupa o taiere adevarata (curent, reset de mana); `ceas N` NU taie un test-placa care face pasi (fiecare test impinge ceasul la 20 min, fiecare pas la 5 min: auto.rs BOARD_TEST_MS, gpu_i14.rs STEP_SAFETY_MS)" % reia)
     if reia is not None and any("--nefinit-unde" in r.split() for r in commands):
         notes.append("`reia %s` cu `--nefinit-unde`: dupa o pana de curent proba se reia din acelasi punct (nimic scris), de cel mult %s ori" % (reia, reia))
 

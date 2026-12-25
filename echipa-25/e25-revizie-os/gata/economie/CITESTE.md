@@ -65,3 +65,7 @@ nu știe dacă o cerere vrea liste separate (ex. M-1 și M-2, „fiecare cu `cea
 - **R27-1:** pe linia de comandă o etichetă cu cratimă (`3c7a01a:Z-R3`) era refuzată („argument necunoscut”), deși R24-1 o citea în cerere: un singur rând (Z-R3) nu se putea alege, iar lista „M / Z / O + R-3” (două cereri) nu se putea scoate. Acum `<commit>:Z-R3` merge.
 - Testele: `python3 -I teste/test_proba.py <OS> 738dd068 738dd068 738dd068 738dd068` → **24 / 24** (23 și 24 noi; amândouă picau înainte cu „argument necunoscut”). Lista probei pornite la 11:09: `PROBA-834e.txt` (`8da513c:M,Z,O 3c7a01a:Z-R3 --pe 3c7a01a`, 683 octeți, `60dfd93e…`).
 - Atenție: pe un calculator nou `verifica-rand.py` cere biblioteca Cyber-GPU din `~/.cargo` (`cargo fetch --manifest-path kernel/Cargo.toml` în clona OS); fără ea toate cazurile ies „nu a rulat”.
+
+## Trecerea 28 (2026-12-25): R28-1
+- **R28-1:** o listă cu `reia N` și un rând cu `--punct-513` primește acum o NOTĂ: `reia` lucrează doar după o tăiere adevărată (curent, reset de mână); `ceas N` nu taie un `test-placa` care face pași (fiecare test împinge ceasul listei la 20 min, fiecare pas la 5 min). Cererea `c579448` se baza pe o tăiere de ceas care nu vine.
+- Testele: `python3 -I teste/test_proba.py <OS> c579448 c579448 c579448 c579448` → **25 / 25** (25 nou; pe unealta de ieri pică). Lista cererii: `PROBA-c579448.txt` (`c579448 --pe c579448 --reia 1 --permite --punct-513`, 247 octeți, `4a69535a…`).

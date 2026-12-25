@@ -1,0 +1,5 @@
+ceas 9
+reia 1
+antrenare punct-513
+test-placa --baza --pas-q8-adunare-2 --viteza-513 --lot-513 6 --pasi-513 1600 --punct-513 200 --rata-kronos --start-pachet --adunare-loturi-4 --zone-comune --greutati-o-data --fara-zone-moarte
+antrenare punct-513
