@@ -92,3 +92,14 @@ Abatere: firul 9 s-a oprit fortat (cod -9), iar jurnalul nu spune ce era.
 
 **Calculatorul:** pornit de circa 19 minute, foloseste circa 5,1 GiB de memorie si are libera circa 122 GiB. Reteaua e conectata la 100 Mb/s. Temperatura nu apare in date.
 
+2026-12-25 17:19 tura 1
+**Ce ruleaza:** calculatorul a pornit acum ~23 de secunde. Lista automata e la pasul 2 din 3: testul pe placa (`test-placa`), cu 170.000 de pasi planificati. Inca nu exista cifre de progres: pasi facuti, viteza si pierderi lipsesc din jurnal.
+
+**Cifre:** memoria libera e ~130.686 MiB, iar sistemul foloseste doar ~57 MiB. Reteaua merge la 100 Mb/s. Temperatura nu apare in date. Nu sunt lucrari in coada.
+
+**Abateri:** nu apare nicio eroare sau avertisment. Doua lucruri de notat:
+- placa de retea a raportat ca un pas de pornire („LAN_INIT_DONE”) nu a venit, dar legatura functioneaza;
+- driverul ei e testat doar pe simulare, nu pe acest tip de calculator.
+
+Cititorul de carduri e gol si a fost sarit, ceea ce e normal. Oprirea de urgenta e activa.
+
