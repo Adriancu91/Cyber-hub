@@ -1,0 +1,25 @@
+{
+  "program": "curata_texte 0.2.0",
+  "lipire_randuri": false,
+  "filtru": "",
+  "texte_sarite_de_filtru": 0,
+  "texte": 8902,
+  "texte_schimbate": 0,
+  "caractere_intrare": 91681174,
+  "caractere_iesire": 91681174,
+  "semne_pierdute_U+FFFD": 10,
+  "reguli": {},
+  "ambigue": {
+    "cratimă la capăt de rând urmată de literă mare": 33,
+    "cuvânt cu litere străine": 1,
+    "fără semne sigure de UTF-8 citit greșit": 8,
+    "secvență UTF-8 ruptă": 91,
+    "semn de control C1 fără pereche în cp1252": 1,
+    "text cu litere turcești": 3,
+    "textul are și ă: ã poate fi străin": 429,
+    "textul are și ș cu virgulă: ş poate fi străin": 13
+  },
+  "afara": {
+    "SCOS_DIN_LISTA": {"texte": 186, "cuvinte": 396303}
+  }
+}

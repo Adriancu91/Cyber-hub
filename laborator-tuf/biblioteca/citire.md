@@ -43,3 +43,4 @@ Controlul: feliile 10, 30, 50, 70 (una din 20) citite a doua oară, de un citito
 - 12:47 — cititori pe pauză (M-60); M-57 încheiată 89 / 89 (19,74 M jetoane). M-61: lista stricăciunilor pe feluri pentru e25-pachete, făcută cu un script (`biblioteca/stricat-m57.md`). Bancul: trecerea de la 09:58 rulează încă, pe 8 locuri.
 - 14:53 — cititori pe pauză. M-62: Wikimedia RO mic v2 (sumele la octet) și conversație RO pașii 1–2 (9.230 citite, candidați A 1.094 / B 3.150) făcute doar cu procesorul. Bancul: trecerea 12:50 (main e96a8e5, 475 de scenarii, 8 locuri).
 - 2026-12-25 17:01 · M-63: conversatie-ro v0 pașii 3–5 făcuți (771 scoase la examene; set 930 texte, B 9,51 % din simboluri, doza 10); cititorii pe pauză.
+- 2026-12-25 18:56 · M-64: proba de 30 conversatie-ro 23/30 (sub 27: GAURA 5, DELICAT 1, NUME 1); Wikisource v1 sumele la fel cu rețeta; desfacerea plină v4 pornită; cititul repornește cu un cititor.

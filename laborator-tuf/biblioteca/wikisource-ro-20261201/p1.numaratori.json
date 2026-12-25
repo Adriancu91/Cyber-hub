@@ -1,0 +1,39 @@
+{
+  "program": "curata_texte 0.2.0",
+  "lipire_randuri": false,
+  "filtru": "regula_70=intra",
+  "texte_sarite_de_filtru": 3577,
+  "texte": 9088,
+  "texte_schimbate": 3287,
+  "caractere_intrare": 94164472,
+  "caractere_iesire": 94052897,
+  "semne_pierdute_U+FFFD": 10,
+  "reguli": {
+    "cod.bom": {"schimbari": 3, "texte": 3},
+    "cod.c1_citit_latin1": {"schimbari": 143, "texte": 34},
+    "cod.latin2_citit_latin1": {"schimbari": 6, "texte": 2},
+    "diacritice.sedila": {"schimbari": 1937, "texte": 20},
+    "diacritice.tilda": {"schimbari": 84, "texte": 3},
+    "forma.despartire": {"schimbari": 20, "texte": 12},
+    "forma.despartire_cratima": {"schimbari": 52, "texte": 13},
+    "forma.despartire_fara_dovada": {"schimbari": 76, "texte": 37},
+    "forma.linii_goale": {"schimbari": 400, "texte": 10},
+    "forma.lipite": {"schimbari": 821, "texte": 119},
+    "forma.spatii_capat": {"schimbari": 93496, "texte": 2860},
+    "forma.spatii_multiple": {"schimbari": 10289, "texte": 659},
+    "forma.spatii_speciale": {"schimbari": 13358, "texte": 211}
+  },
+  "ambigue": {
+    "cratimă la capăt de rând urmată de literă mare": 35,
+    "cuvânt cu litere străine": 1,
+    "fără semne sigure de UTF-8 citit greșit": 8,
+    "secvență UTF-8 ruptă": 93,
+    "semn de control C1 fără pereche în cp1252": 2,
+    "text cu litere turcești": 3,
+    "textul are și ă: ã poate fi străin": 434,
+    "textul are și ș cu virgulă: ş poate fi străin": 13
+  },
+  "afara": {
+    "ALTA_LIMBA": {"texte": 24, "cuvinte": 4865}
+  }
+}

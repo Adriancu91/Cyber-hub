@@ -1,0 +1,19 @@
+{
+ "format": "curatare-dubluri",
+ "versiune": 2,
+ "documente": 9088,
+ "pastrate": 8909,
+ "identice": 14,
+ "aproape": 55,
+ "cuprinse": 110,
+ "goale": 0,
+ "prag_jaccard_mii": 500,
+ "prag_cuprindere_mii": 800,
+ "cuvinte_minime_cuprins": 20,
+ "cuvinte_pe_bucata": 5,
+ "amprente": 64,
+ "benzi": 32,
+ "plafon_cautare": 64,
+ "comparatii": 206,
+ "comparatii_cuprins": 84
+}
