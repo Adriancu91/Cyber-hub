@@ -187,5 +187,45 @@ class TestSuprapunere(unittest.TestCase):
         self.assertEqual((r["formule_neluate_in_seama"], r["scoase"]), (2, 0))
 
 
+    def test_lista_pentru_aduna_set(self):
+        surse = {"set": [
+            {"id": "12#3", "parte": "A", "text": "Am fost în Venezuela anul trecut."},
+            {"id": "12#4", "parte": "A", "text": "Ploaia cade încet peste dealuri."},
+            {"id": "40#1", "parte": "B", "text": "Ploaia cade încet peste dealurile din Golful Mexic."},
+        ]}
+        self.assertEqual(suprapunere.verifica_id_uri(surse), [])
+        rez = suprapunere.masoara(self.EC1, surse)
+        with tempfile.TemporaryDirectory() as d:
+            n = suprapunere.scrie_ids_scoase(Path(d) / "examene_ids.txt", rez)
+            randuri = (Path(d) / "examene_ids.txt").read_text("utf-8").splitlines()
+        self.assertEqual(n, 2)
+        # aduna_set: primul câmp al fiecărui rând, rândurile cu `#` la început se sar
+        citite = [r.split("\t")[0].strip() for r in randuri if r.strip() and not r.strip().startswith("#")]
+        self.assertEqual(citite, ["12#3", "40#1"])
+        numere = suprapunere.doar_numere(rez)["surse"]["set"]
+        self.assertNotIn("id_scoase", numere)
+        self.assertNotIn("titluri_cele_mai_dese", numere)
+        self.assertEqual((numere["scoase"], numere["raman"]), (2, 1))
+
+    def test_id_uri_care_nu_trec_refuzate(self):
+        rele = {"set": [{"text": "fără id"}, {"id": "#5", "text": "x"}, {"id": "a\tb", "text": "x"},
+                        {"id": "c", "text": "x"}, {"id": "c", "text": "y"}, {"id": " d", "text": "x"}]}
+        self.assertEqual(len(suprapunere.verifica_id_uri(rele)), 5)
+
+    def test_main_refuza_fara_sa_scrie(self):
+        with tempfile.TemporaryDirectory() as d:
+            d = Path(d)
+            (d / "set.jsonl").write_text(json.dumps({"text": "fără id"}) + "\n", "utf-8")
+            vechi = suprapunere.incarca_ec1
+            suprapunere.incarca_ec1 = lambda dosar: self.EC1
+            try:
+                cod = suprapunere.main(["--ec1", str(d), "--surse", str(d / "set.jsonl"), "--iesire",
+                                        str(d / "s.json"), "--ids-scoase", str(d / "ids.txt")])
+            finally:
+                suprapunere.incarca_ec1 = vechi
+            self.assertEqual(cod, 2)
+            self.assertFalse((d / "s.json").exists() or (d / "ids.txt").exists())
+
+
 if __name__ == "__main__":
     unittest.main()

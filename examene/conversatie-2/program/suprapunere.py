@@ -14,6 +14,15 @@ Trei măsuri, fiecare pe înregistrare (un rând JSONL al unei surse):
 Regula de scoatere (scrisă înainte de cifre): o înregistrare cu oricare din cele trei potriviri se scoate.
 Bucățile de 6 cuvinte care apar în ≥ 20 de înregistrări ale aceleiași surse sunt formule obișnuite ale limbii
 („care este numele lui …”) și nu se numără — câte au fost scrie în ieșire.
+
+Pentru rețeta bibliotecii `conversatie-ro` (pasul 3, pe TUF; versiunea 1.1, 25 dec 2026):
+    python suprapunere.py --ec1 <cyberspace>/docs/conversatie --surse $D/candidati/set.jsonl \
+        --iesire $D/suprapunere.json --ids-scoase $D/examene_ids.txt --numaratori $D/suprapunere_numaratori.json
+`--ids-scoase` scrie id-urile scoase, unul pe rând, în forma pe care o citește `aduna_set --examene` (primul câmp;
+rândurile cu `#` la început se sar). Refuză (cod 2, nimic scris) dacă o înregistrare scoasă n-are id, dacă un id
+începe cu `#` sau conține tab, `·`, `|` ori capăt de rând (`aduna_set` l-ar tăia sau sări) sau dacă două înregistrări
+au același id. `--numaratori` scrie aceeași ieșire fără id-uri și fără titlurile EC-1 găsite — doar numere, pentru hub.
+Regula de scoatere nu se schimbă.
 """
 
 from __future__ import annotations
@@ -181,16 +190,74 @@ def masoara(ec1: dict, surse: dict[str, list[dict]]) -> dict:
     return rezultat
 
 
+_INTERZIS_IN_ID = ("\t", "·", "|", "\n", "\r")
+
+
+def verifica_id_uri(surse: dict[str, list[dict]]) -> list[str]:
+    """Id-urile trebuie să treacă neatinse prin cititorul de listă al `aduna_set` (primul câmp, `#` = comentariu)."""
+    greseli, vazute = [], {}
+    for nume, randuri in surse.items():
+        for i, r in enumerate(randuri, 1):
+            idv = r.get("id")
+            if not isinstance(idv, str) or not idv.strip():
+                greseli.append(f"{nume} rândul {i}: fără id")
+                continue
+            if idv != idv.strip() or idv.startswith("#") or any(c in idv for c in _INTERZIS_IN_ID):
+                greseli.append(f"{nume} rândul {i}: id-ul nu se poate scrie pe listă (spații la capete, `#` la început "
+                               "sau tab / · / | / capăt de rând)")
+                continue
+            if idv in vazute:
+                greseli.append(f"{nume} rândul {i}: același id ca {vazute[idv]}")
+                continue
+            vazute[idv] = f"{nume} rândul {i}"
+    return greseli
+
+
+def scrie_ids_scoase(cale: Path, rez: dict) -> int:
+    ids = []
+    for s in rez["surse"].values():
+        ids += s["id_scoase"]
+    cale = Path(cale)
+    cale.parent.mkdir(parents=True, exist_ok=True)
+    with cale.open("w", encoding="utf-8", newline="\n") as f:
+        f.write(f"# scoase de examene/conversatie-2/program/suprapunere.py (EC-1): {len(ids)}\n")
+        for i in ids:
+            f.write(i + "\n")
+    return len(ids)
+
+
+def doar_numere(rez: dict) -> dict:
+    """Ieșirea fără id-uri de înregistrări și fără titlurile EC-1 găsite: poate intra în hub."""
+    out = {k: v for k, v in rez.items() if k != "surse"}
+    out["surse"] = {n: {k: v for k, v in s.items() if k not in ("id_scoase", "titluri_cele_mai_dese")}
+                    for n, s in rez["surse"].items()}
+    return out
+
+
 def main(argv=None) -> int:
     p = argparse.ArgumentParser()
     p.add_argument("--ec1", type=Path, required=True, help="dosarul docs/conversatie din cyberspace")
     p.add_argument("--surse", type=Path, nargs="+", required=True)
     p.add_argument("--iesire", type=Path, required=True)
+    p.add_argument("--ids-scoase", type=Path, help="lista id-urilor scoase, pentru `aduna_set --examene`")
+    p.add_argument("--numaratori", type=Path, help="ieșirea fără id-uri și fără titluri (doar numere, pentru hub)")
     a = p.parse_args(argv)
     ec1 = incarca_ec1(a.ec1)
     surse = {f.stem: citeste_jsonl(f) for f in a.surse}
+    if a.ids_scoase:
+        greseli = verifica_id_uri(surse)
+        if greseli:
+            for g in greseli[:20]:
+                print("REFUZ:", g, file=sys.stderr)
+            print(f"REFUZ: {len(greseli)} probleme cu id-urile; nimic scris", file=sys.stderr)
+            return 2
     rez = masoara(ec1, surse)
     a.iesire.write_text(json.dumps(rez, ensure_ascii=False, indent=1), "utf-8")
+    if a.ids_scoase:
+        n = scrie_ids_scoase(a.ids_scoase, rez)
+        print(f"{a.ids_scoase}: {n} id-uri scoase")
+    if a.numaratori:
+        a.numaratori.write_text(json.dumps(doar_numere(rez), ensure_ascii=False, indent=1), "utf-8")
     for n, s in rez["surse"].items():
         print(f"{n}: {s['inregistrari']} înregistrări; 6 cuv. {s['cu_6_cuvinte']}, 50 lit. {s['cu_50_litere']}, "
               f"titluri {s['cu_titlu_deoparte']}, subiecte {s['cu_subiect_ec1']} → scoase {s['scoase']}, rămân {s['raman']}")
