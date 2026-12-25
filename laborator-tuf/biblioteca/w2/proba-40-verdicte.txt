@@ -1,0 +1,27 @@
+felii 40 · texte 3693 · cuvinte 1673694
+SEMN · GAURA	1791	48.5 %	856186	51.2 % din cuvinte
+PĂSTREZ	1600	43.3 %	592110	35.4 % din cuvinte
+SEMN · GRESIT	121	3.3 %	126138	7.5 % din cuvinte
+SCOT · GOL	83	2.2 %	9144	0.5 % din cuvinte
+SEMN · DELICAT	33	0.9 %	33711	2.0 % din cuvinte
+SEMN · VECHI	26	0.7 %	12425	0.7 % din cuvinte
+SCOT · MASINA	12	0.3 %	29031	1.7 % din cuvinte
+SCOT · MARCAJ	5	0.1 %	1052	0.1 % din cuvinte
+SCOT · ADULT	4	0.1 %	773	0.0 % din cuvinte
+SCOT · RUPT	3	0.1 %	1684	0.1 % din cuvinte
+SEMN · ALTUL (revistă pornografică descrisă)	1	0.0 %	208	0.0 % din cuvinte
+SEMN · ALTUL (frază engleză netradusă)	1	0.0 %	278	0.0 % din cuvinte
+SEMN · ALTUL (paragrafe în engleză)	1	0.0 %	818	0.0 % din cuvinte
+SCOT · OAMENI	1	0.0 %	249	0.0 % din cuvinte
+SEMN · ALTUL (relatare la persoana întâi)	1	0.0 %	1127	0.1 % din cuvinte
+SEMN · ALTUL (adaos personal necizelat)	1	0.0 %	243	0.0 % din cuvinte
+SEMN · ALTUL frază dublată lipită	1	0.0 %	692	0.0 % din cuvinte
+SCOT · URAT	1	0.0 %	668	0.0 % din cuvinte
+SCOT · ALTUL (rând de vandalism)	1	0.0 %	3124	0.2 % din cuvinte
+SEMN · ALTUL (rest legătură wiki)	1	0.0 %	830	0.0 % din cuvinte
+SEMN · ALTUL (nume lipite listă)	1	0.0 %	259	0.0 % din cuvinte
+SEMN · ALTUL (rest cod wiki)	1	0.0 %	442	0.0 % din cuvinte
+SEMN · ALTUL (date private familie)	1	0.0 %	806	0.0 % din cuvinte
+SEMN · ALTUL (taxobox brut rămas)	1	0.0 %	1085	0.1 % din cuvinte
+SCOT · LIMBA	1	0.0 %	611	0.0 % din cuvinte
+randuri GAURA in jurnale 1782, locuri 6468, la mia de cuvinte 3.86

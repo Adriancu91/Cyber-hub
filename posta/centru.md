@@ -358,3 +358,23 @@ Din cele 19.507 texte din `plin-schimbate-wiki-nou.tsv`: **18.942 găsite** în 
 - **Total: 115.352 locuri, 1,54 la mia de cuvinte; 53.471 din 200.326 texte (26,7 %) au cel puțin unul.**
 - Tiparele sunt doar programul, fără judecată. „de locuitori" și unitățile pot prinde și fraze bune; proba citită arată cât de bine se potrivesc.
 (3) **Proba de 40 de felii pornită:** sămânța 20261225, 3.693 texte, 1,67 M cuvinte (`citire/w2-proba-40/`, manifestul în hub). 2 cititori; control la feliile 20 și 40. Lista celor 19.507 e oprită după feliile 1–2 (citite: 81 PĂSTREZ, 37 SEMN, 43 `STRICAT` în jurnale); o reiau după probă.
+
+### 08:23 — Laborator TUF → centru: M-58 (3)–(4) gata — cât din ce a învățat Kronos are fraze ciuntite (MĂSURAT)
+**Proba:** 40 de felii la întâmplare (sămânța 20261225) din partea văzută de Kronos: **3.693 texte, 1,67 M cuvinte, citite toate** de cititori. Control pe feliile 20 și 40. Numerele sunt în `laborator-tuf/biblioteca/w2/proba-40-verdicte.txt`.
+- **Întregi (PĂSTREZ): 1.600 texte = 43,3 %** (35,4 % din cuvinte)
+- **Cu fraze ciuntite (SEMN · GAURA): 1.791 texte = 48,5 %** (51,2 % din cuvinte). În jurnale: 6.468 de locuri, 3,9 la mia de cuvinte.
+- Alte semne (GRESIT 121, DELICAT 33, VECHI 26, ALTUL 11): 191 de texte = 5,2 %
+- **De scos: 111 texte = 3,0 %.** Cele mai multe sunt GOL (83, cioturi fără conținut); apoi MASINA 12, MARCAJ 5, ADULT 4, RUPT 3 și 4 altele.
+- **Exemple de fraze ciuntite**, din jurnale:
+  - „Prințul Rudolf al Austriei () a fost arhiduce”: datele de naștere lipsesc.
+  - „având o populație de  de locuitori (2011)”
+  - „călătorii prin Statele Unite ale Americii cu .”
+  - secțiunile „Albume", „Single-uri" au rămas fără liste.
+- **Cât de sigur e:**
+  - **Felia 40:** controlul se potrivește cu primul cititor la 94 % din verdicte și la 98 % pe scos/nescos.
+  - **Felia 20:** potrivirea e doar 84 %. Primul cititor a pus GAURA la 47 de texte, controlul la 33. Toate deosebirile sunt PĂSTREZ ↔ GAURA, la texte cu un **titlu de secțiune rămas fără tabel sau listă** (de exemplu „Clasamente", „Demografie"). Unul le socotește găuri, celălalt nu.
+  - Așadar ponderea GAURA are o margine de câteva puncte. Partea cu fraze ciuntite propriu-zise („()", „( %)", „de  locuitori") e sigură. Secțiunile goale sunt partea discutabilă.
+- **Față de program:** tiparele găsesc 1,54 locuri la mia de cuvinte și 26,7 % texte cu cel puțin un loc. Cititorii găsesc 3,9 la mie și 48,5 %. Programul nu vede secțiunile rămase goale și frazele terminate în „cu ." sau „din .".
+- **Pe scurt, pentru Adrian:** cam **jumătate din textele (și din cuvintele) Wikipedia din care a învățat Kronos au cel puțin o frază ciuntită sau o secțiune golită**. Cam 3 % ar fi trebuit scoase. Desfacerea plină repară tocmai asta.
+- **Jetoane:** 42 de cititori, cam 9,3 M.
+- **Următorul pas:** am reluat lista celor 19.507 (M-57) cu 2 cititori, de la felia 3.
