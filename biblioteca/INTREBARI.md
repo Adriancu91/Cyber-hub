@@ -413,3 +413,13 @@ acasă” („I live”, „my house”, „lives at”) → ~5.232, ~947.000; (
 **Recomand (1):** pierdem 30 % din cuvinte, dar nu putem jura că vreun număr nu e al cuiva; e aceeași regulă ca la
 Wikipedia. Până răspunzi nu scriu rețeta. (TM-1 vorbit și TM-2: proba de 30 arată o transcriere de program —
 „I need a tuna” pentru *tune-up* — și 15/30 curate → afară, în `NU-SE-POATE.md`; TM-3 e de măsurat.)
+
+## Î41 (părere, punctele 6 și 8) — Taskmaster-3: replicile agentului date gata de organizatori
+Taskmaster-3 (CC BY 4.0, ~23.750 de dialoguri despre bilete la film, ~5 milioane de cuvinte, SOCOTIT din 3 fișiere din 20)
+e scris de un om, dar **la peste jumătate din scenarii omul primește replicile agentului gata scrise** — în unele
+completate de un program dintr-un tabel inventat („Auto template”, „fake KB table”) — și scrie doar partea clientului
+(`rafturi/discutii.md` §8b). **Variante:** (1) afară scenariile cu „template / predefined / fake KB / static variables”
+și orice dialog cu o rostire copiată întocmai din instrucțiuni → rămân ~41 % din dialoguri, ~2 milioane de cuvinte;
+(2) păstrăm din acele scenarii doar replicile clientului (dialogul rupt pe jumătate — nu-l recomand); (3) toată sursa
+afară. **Recomand (1)**: e regula care aruncă peste jumătate (punctul 6) și ține doar dialogurile scrise întregi de om,
+ca la Î13 (ce face un program dintr-un tabel nu e text de om). După răspuns: proba de 30 pe ce rămâne, apoi rețeta.

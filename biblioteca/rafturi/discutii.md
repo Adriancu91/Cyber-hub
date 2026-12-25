@@ -187,7 +187,7 @@ punctul 2); dacă se vor pierde prea multe fire de la Computing, o îndreptare a
 3. **Reference desk (D1)**, după Î24 și proba a doua — vine din arhiva `pages-articles` EN (26 GB): **nu o aduce
    nimeni întreagă**; propun ca Laboratorul să ia doar bucățile bz2 ale celor 41.413 pagini, după lista de mai sus
    (~4 MB pe bucată, multe pagini într-o bucată; mărimea exactă o măsor la rețetă). Citit întreg de cititori.
-4. **Taskmaster (D4)**: TM-1 scris după Î40 (§8); TM-1 vorbit și TM-2 afară (transcriere de program, proba 15/30); TM-3 de măsurat.
+4. **Taskmaster (D4)**: TM-1 scris după Î40 (§8); TM-1 vorbit și TM-2 afară (transcriere de program, proba 15/30); TM-3 după Î41 (§8b).
 5. **MultiWOZ (D6)**: rețeta W1 gata (§7, Î39). **QuAC (D5)**, după Î26. **ParlaMint-GB (D7)** și **discuțiile EN (D2)**
    doar dacă hotărăște centrul (Î27, Î25).
 
@@ -214,7 +214,7 @@ firele și pe cele `INTERN`) — în hub vine doar `numaratori.json`.
 20 % trecute → sita e prea aspră, o îndrept; peste 80 % → prea slabă (la proba mea de 30, ~9 din 25 erau doar jargon),
 o îndrept. În ambele cazuri, proba de 30 citită de mine pe cele trecute: cel puțin 27 din 30 să fie schimburi bune.
 
-## 7. MultiWOZ 2.0 (D6) — rețeta W1 (25 dec 2026, 05:36–06:10)
+## 7. MultiWOZ 2.0 (D6) — rețeta W1 (25 dec 2026, 05:36–05:49)
 **Licența:** `LICENSE` din depozitul autorilor (`github.com/budzianowski/multiwoz`, citit azi; SHA-256 `d84d5c02…`) =
 MIT, „Copyright (c) 2019 Paweł Budzianowski”; `README`: „human-human written conversations” (Wizard-of-Oz, 2018) și
 „released … under the MIT License”. Ca la Î31: licență de program pusă limpede pe tot depozitul, cu datele → da, cu
@@ -263,7 +263,7 @@ copiate din șablon scăpau); îndreptat înainte de probele de mai jos.
 `5810689c7e9f3e3a0290471f6e7973314133218d0e292e9ad2780083fda20e43`; ~2 s. Rețeta: `retete/dialog-en/RETETA-WOZ.md`.
 **Raftul:** „dialog scris la comandă (en)” (Î26: cu QuAC; doză mică). **Nu e „gata”** până nu răspunde centrul (Î39).
 
-## 8. Taskmaster-1, dialogurile scrise (D4) — probat, oprit la date despre oameni (25 dec 2026, 06:10–06:25)
+## 8. Taskmaster-1, dialogurile scrise (D4) — probat, oprit la date despre oameni (25 dec 2026, 05:46–05:50)
 **Licența:** `README`-urile depozitului `github.com/google-research-datasets/Taskmaster` (citite azi; fișier `LICENSE`
 nu există, 404): TM-1, TM-2, TM-3 „made available under the Creative Commons Attribution 4.0 License” (Google LLC, cu
 numele autorilor). Atribuirea: numele lor și trimiterea la licență.
@@ -276,7 +276,7 @@ MĂSURAT; citită): **15 / 30 curate**; restul cu semne `(deleted)`, replici ame
 2 cu nume întreg și telefon spuse de om, și **greșeli de auz tipice unui program** („I need a tuna” pentru *tune-up*,
 „lotte” pentru *latte*, nume de localuri stâlcite) — un om care transcrie n-ar fi scris așa. Deci transcrierea pare
 de program, apoi îndreptată → **TM-1 vorbit și TM-2 afară** (Î26; `NU-SE-POATE.md`). TM-3 (23.757,
-scrise de un om) are și dialoguri „parțial completate” date de organizatori → de măsurat într-o tură viitoare.
+scrise de un om) are și dialoguri „parțial completate” date de organizatori → măsurat în §8b (Î41).
 **Mărimea TM-1 scris (MĂSURAT; `self-dialogs.json` 65.748.638 o., SHA-256 `1e590ed0…698dd858d`):** 7.708 dialoguri;
 împărțirea autorilor: antrenare 6.168 (1.156.312 cuvinte), dev 770, test 770 (afară, ca MW0); 15 seturi de
 instrucțiuni (pizza, cafea, mașina la service, taxi, film, restaurant); 0 dubluri.
@@ -291,3 +291,16 @@ telefon, un card de 16 cifre fără tipar), iar oamenii care au scris au fost ru
 deosebi → **Î40 (punctul 2)**: nicio rețetă până la răspuns. Ce ar rămâne (SOCOTIT): fără contact, nume și adrese
 **4.561 de dialoguri, ~820.000 de cuvinte**; fără contact și nume, cu adresele doar când nu sunt „de acasă”
 **5.232, ~947.000**.
+
+### 8b. Taskmaster-3 (filme, scris de un om; 25 dec, 05:51–05:55) — măsurat pe 3 din cele 20 de fișiere
+Fișierele `TM-3-2020/data/data_00.json … data_19.json` (~15,8 MB fiecare, cu etichete; adus doar 00, 01, 19, în afara
+hub-ului). Pe ele (MĂSURAT): 3.563 de dialoguri, 753.585 de cuvinte (~212 pe dialog), 43 de scenarii; pe toate 20
+(SOCOTIT): ~23.750 de dialoguri (sursa scrie 23.757), ~5,0 milioane de cuvinte. **Grija:** multe scenarii nu sunt
+scrise liber: „Auto template …”, „… with fake KB table”, „… predefined values”, „static variables” — omul primește
+replicile agentului gata scrise (sau completate de un program din tabelul unei baze de date inventate) și scrie doar
+replicile clientului; 1.319 dialoguri din 3.563 au cel puțin o rostire de 4+ cuvinte copiată întocmai din instrucțiuni.
+**Regula propusă (Î41):** afară scenariile cu „template / predefined / fake KB / static variables” în nume și
+dialogurile cu o rostire copiată din instrucțiuni → pe eșantion rămân **1.470 de dialoguri (41 %), 293.674 de cuvinte
+(39 %)**; pe toate 20 (SOCOTIT) ~2,0 milioane de cuvinte. Telefoane, e-mailuri, carduri: 77 de dialoguri din 3.563.
+Proba de 30 (sămânța 20261225) e trasă; am citit 4 — firești, dar două din scenarii „predefinite” — o citesc întreagă
+după răspuns, pe ce rămâne.

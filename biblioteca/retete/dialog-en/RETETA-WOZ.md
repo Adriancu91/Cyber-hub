@@ -1,6 +1,6 @@
 # Rețeta `dialog-en` W1: MultiWOZ 2.0 — dialoguri de turism scrise de doi oameni (engleză)
 
-Scrisă de sesiunea `biblioteca`, 25 dec 2026, 06:20. Fișa de verificare: `rafturi/discutii.md` §7 (licența, regulile,
+Scrisă de sesiunea `biblioteca`, 25 dec 2026, 05:48. Fișa de verificare: `rafturi/discutii.md` §7 (licența, regulile,
 cele trei probe citite). **Aprobarea aducerii e a lui Adrian** (sursă nouă pe TUF, punctul 7; mică): **Î39**.
 În hub nu e niciun text din sursă: doar adrese, sume, numărători și numele dialogurilor din probe.
 
