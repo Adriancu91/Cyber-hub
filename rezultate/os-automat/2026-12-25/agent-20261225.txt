@@ -27,3 +27,10 @@
 - Sistemul a blocat 11 scrieri ale placii video care incercau sa iasa din zona permisa, toate la pasul „i8e-golden”. Testul a trecut totusi.
 - Firul 9 s-a incheiat cu codul -9, adica a fost oprit fortat. Din date nu reiese ce rula pe acel fir.
 
+2026-12-25 11:14 tura 1
+Calculatorul e pornit de 22 de secunde. Ruleaza o lista automata, acum la pasul 2 din 6: un test al placii (200 de pasi). Raportul se scrie in /usb/auto/raport-20261225-1114.txt.
+
+Inca nu exista cifre de pasi facuti, viteza sau pierderi, iar temperatura nu apare in date. Memorie: aproape toata libera (circa 130 GB), sistemul foloseste circa 55 MB.
+
+Reteaua merge (cablu, 100 Mb/s, adresa primita), iar discurile si stick-ul sunt montate. Nu sunt erori sau avertismente. Doua lucruri de stiut, dar care nu sunt probleme: placa de retea a raportat la pornire un semnal intarziat (LAN_INIT_DONE), iar cititorul de carduri e gol. Testul din lista e inca neterminat.
+
