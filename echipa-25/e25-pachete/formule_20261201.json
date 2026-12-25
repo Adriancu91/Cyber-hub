@@ -1,0 +1,20 @@
+{
+  "arhiva": "rowiki-20261201-pages-articles-multistream.xml.bz2",
+  "sha256": "5294ee26b1b493ecd9ec214b1d2ce3fdb16282b09f30c4dfba9bdd1ecc8a095d",
+  "articole": 551002,
+  "articole_cu_formule": 3770,
+  "etichete_math": 66465,
+  "etichete_chem_ce": 431,
+  "formule_ramase_in_text_math": 64605,
+  "formule_ramase_in_text_chem": 427,
+  "formule_pe_randul_lor": 17717,
+  "goluri_fara_formule": 865754,
+  "goluri_cu_formule_gol": 930786,
+  "texte_cu_goluri_fara_formule": 156144,
+  "texte_cu_goluri_cu_formule_gol": 158812,
+  "litere_gol": 869071323,
+  "litere_latex": 870170254,
+  "octeti_gol": 1219889828,
+  "octeti_latex": 1222061503,
+  "articole_aceleasi_numaratori_in_cele_doua_feluri": 3770
+}

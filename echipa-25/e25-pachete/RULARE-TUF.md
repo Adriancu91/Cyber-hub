@@ -183,3 +183,20 @@ $P/target/release/proba_w2 --parquet $D/train-00000-of-00002.parquet --parquet $
 |---|---|
 | `de_citit/*.de_citit.txt`, `rezumat.tsv`, `proverbe_plin/proverbe.jsonl`, `felia-*.jsonl`, `felii.tsv` (au text sau id-uri) | **TUF** |
 | `de_citit_sumar.json`, `proverbe_plin/manifest.json`, `w2-proba-40/manifest.json` (doar numere și sume) | **hub** |
+
+## G. Formulele (25 dec 2026, nota centrului 03:41; `FORMULE.md`)
+Aceleași variabile ca la E (`A` = arhiva, `D`, `P`). `--plin` are acum `--formule gol` implicit: formula lasă `[…]` (nu mai
+dispare fără urmă); manifestul scrie `pachet_kronos::plin v2 (…; formule: gol)`. Se schimbă doar articolele cu formule (3.672).
+```sh
+cd $P && git -C $H pull --ff-only && cargo build --release --offline --bin desface --bin wiki_nou --bin formule_masura
+cargo test --release --offline --test formule --test plin       # trebuie: 10 + 13 verzi
+# G1. treapta de matematică și fizică din nou, cu golul vizibil (implicit) sau cu sursa LaTeX (de probă)
+$P/target/release/desface --plin $A > $D/articole_plin_v2.jsonl
+$P/target/release/desface --plin --formule latex $A > $D/articole_plin_latex.jsonl
+# G2. (doar dacă se vrea din nou) numărătorile formulelor + exemple pe ecran (~5 min)
+$P/target/release/formule_masura $A --exemple 3 > $D/formule.json
+```
+| ieșire | unde |
+|---|---|
+| `articole_plin_v2.jsonl`, `articole_plin_latex.jsonl` (au text) | **TUF** |
+| `formule.json` (doar numere) | **hub** |

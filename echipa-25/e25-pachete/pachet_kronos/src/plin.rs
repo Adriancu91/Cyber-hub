@@ -18,7 +18,37 @@ use alloc::vec::Vec;
 use crate::wikitext;
 
 /// Ce scriu programele la `desfacere` când folosesc desfacerea plină.
-pub const DESFACERE_PLIN: &str = "pachet_kronos::plin v1 (TABELE-SABLOANE.md, peste wikitext v1)";
+pub const DESFACERE_PLIN: &str = "pachet_kronos::plin v2 (TABELE-SABLOANE.md, peste wikitext v1; formule: gol)";
+
+/// Ce scriu programele la `desfacere` pentru felul de formule ales (`--formule gol|latex`, nota centrului 25 dec 03:41).
+pub fn desfacere_plin(f: Formule) -> &'static str {
+    match f {
+        Formule::Gol => DESFACERE_PLIN,
+        Formule::Latex => "pachet_kronos::plin v2 (TABELE-SABLOANE.md, peste wikitext v1; formule: latex)",
+    }
+}
+
+/// Ce se face cu formulele `<math>` (și `<chem>` / `<ce>`), care în desfacerea de azi dispar fără urmă (`../FORMULE.md`).
+#[derive(Clone, Copy, Debug, Default, PartialEq, Eq)]
+pub enum Formule {
+    /// (a), implicit: în locul formulei rămâne [`GOL`], numărat ca orice gol (numele golului: `<math>` / `<chem>`).
+    #[default]
+    Gol,
+    /// (b): sursa LaTeX rămâne în text, între `\(` … `\)` (în rând) sau `\[` … `\]` (formulă pe rândul ei sau
+    /// `display="block"`); `<chem>X</chem>` / `<ce>X</ce>` → `\(\ce{X}\)`. Spațiile din formulă: câte unul.
+    Latex,
+}
+
+impl Formule {
+    /// `gol` / `latex` (opțiunea `--formule` a programelor).
+    pub fn din(s: &str) -> Option<Formule> {
+        match s {
+            "gol" => Some(Formule::Gol),
+            "latex" => Some(Formule::Latex),
+            _ => None,
+        }
+    }
+}
 
 /// Semnul pus în locul unui șablon necunoscut din mijlocul unui rând de text.
 pub const GOL: &str = "[…]";
@@ -50,6 +80,10 @@ pub struct Desfacut {
     pub sabloane_desfacute: usize,
     /// articol care rămâne doar cu introducerea și categoriile (un tabel nedesfăcut, sub 300 de litere de text)
     pub schelet: bool,
+    /// formulele rămase în text (ca [`GOL`] sau ca LaTeX): `<math>`, `<chem>` / `<ce>`, și câte dintre ele pe rândul lor
+    pub formule_math: usize,
+    pub formule_chem: usize,
+    pub formule_bloc: usize,
 }
 
 #[derive(Clone, Copy, Debug, PartialEq, Eq)]
@@ -1015,11 +1049,106 @@ fn litere_categorii(w: &str) -> usize {
 /// Pragul de litere sub care un articol cu un tabel nedesfăcut e `SCHELET`.
 pub const PRAG_SCHELET: usize = 300;
 
-/// Wikitext → text, desfacerea plină (`../TABELE-SABLOANE.md`).
+/// Etichetele de formule (nota centrului 25 dec 03:41): `<math>`, iar `<chem>` / `<ce>` (formule chimice) la fel.
+pub const FORMULE: &[&str] = &["math", "chem", "ce"];
+
+// Semnele puse temporar în locul formulelor (zona privată, în afara celor 128 de semne ferite de `wikitext`), ca pașii
+// de după să nu le atingă și ca un rând rămas doar cu o formulă să nu fie luat drept rând de șablon.
+const F_GOL_MATH: char = '\u{F0102}';
+const F_GOL_CHEM: char = '\u{F0103}';
+const F_RAND_A: char = '\u{F0104}';
+const F_RAND_Z: char = '\u{F0105}';
+const F_BLOC_A: char = '\u{F0106}';
+const F_BLOC_Z: char = '\u{F0107}';
+const F_RAND_A_CHEM: char = '\u{F0108}';
+const F_BLOC_A_CHEM: char = '\u{F0109}';
+/// pus înaintea unui gol de formulă care stătea pe rândul ei (doar pentru numărare; dispare la sfârșit)
+const F_BLOC_SEMN: char = '\u{F010A}';
+
+/// Formula de la `a` la `dz` stă singură pe rândul ei (înainte doar spații / `:` de indentare, după doar spații și
+/// semne de punctuație)?
+fn singura_pe_rand(s: &str, a: usize, dz: usize) -> bool {
+    let inceput = s[..a].rfind('\n').map_or(0, |k| k + 1);
+    let sfarsit = s[dz..].find('\n').map_or(s.len(), |k| dz + k);
+    s[inceput..a].chars().all(|c| c.is_whitespace() || c == ':')
+        && s[dz..sfarsit].chars().all(|c| c.is_whitespace() || matches!(c, '.' | ',' | ';' | ':'))
+}
+
+/// Pasul 3a (înaintea pasului 3 din `wikitext`): formulele `<math>` / `<chem>` / `<ce>` → semnele temporare de mai sus,
+/// după felul ales. Una goală sau închisă singură (`<math/>`) dispare; una neînchisă rămâne pentru pasul 3 (ca azi).
+fn formule(s: &str, fel: Formule) -> String {
+    let m = wikitext::mic(s);
+    let b = s.as_bytes();
+    let mut o = String::with_capacity(s.len());
+    let mut i = 0;
+    let mut j = 0;
+    while let Some(a) = wikitext::gaseste(&m, b"<", j) {
+        let Some(nume) = FORMULE.iter().find(|n| wikitext::e_deschidere(&m, a, n.as_bytes())) else {
+            j = a + 1;
+            continue;
+        };
+        let Some((dupa, singur)) = wikitext::capat_eticheta(b, a) else {
+            j = a + 1;
+            continue;
+        };
+        if singur {
+            o.push_str(&s[i..a]);
+            i = dupa;
+            j = i;
+            continue;
+        }
+        let Some((z, dz)) = wikitext::inchidere(&m, nume.as_bytes(), dupa) else {
+            j = a + 1;
+            continue;
+        };
+        o.push_str(&s[i..a]);
+        i = dz;
+        j = i;
+        let sursa: Vec<&str> = s[dupa..z].split_whitespace().collect();
+        if sursa.is_empty() {
+            continue;
+        }
+        let chem = *nume != "math";
+        let atribute: String = String::from_utf8_lossy(&m[a..dupa]).replace(['"', '\''], "");
+        let bloc = atribute.contains("display=block") || singura_pe_rand(s, a, dz);
+        match fel {
+            Formule::Gol => {
+                if bloc {
+                    o.push(F_BLOC_SEMN);
+                }
+                o.push(if chem { F_GOL_CHEM } else { F_GOL_MATH });
+            }
+            Formule::Latex => {
+                o.push(match (bloc, chem) {
+                    (true, false) => F_BLOC_A,
+                    (false, false) => F_RAND_A,
+                    (true, true) => F_BLOC_A_CHEM,
+                    (false, true) => F_RAND_A_CHEM,
+                });
+                let mut x = sursa.join(" ");
+                if chem {
+                    x = alloc::format!("\\ce{{{}}}", x);
+                }
+                wikitext::fereste(&x, &mut o);
+                o.push(if bloc { F_BLOC_Z } else { F_RAND_Z });
+            }
+        }
+    }
+    o.push_str(&s[i..]);
+    o
+}
+
+/// Wikitext → text, desfacerea plină (`../TABELE-SABLOANE.md`), cu formulele ca [`GOL`] (felul implicit, (a)).
 pub fn desface_plin(w: &str) -> Desfacut {
+    desface_plin_cu(w, Formule::Gol)
+}
+
+/// Wikitext → text, desfacerea plină, cu felul de formule ales (`../FORMULE.md`).
+pub fn desface_plin_cu(w: &str, fel: Formule) -> Desfacut {
     let mut st = Stare::default();
     let t = wikitext::fara_comentarii(w);
     let t = wikitext::literal(&t);
+    let t = formule(&t, fel);
     let t = wikitext::fara_scoase(&t);
     let t = sabloane_plin(&t, &mut st, 0, false);
     let t = wikitext::fara_legaturi(&t);
@@ -1040,10 +1169,49 @@ pub fn desface_plin(w: &str) -> Desfacut {
         text
     };
     st.goluri = st.goluri.saturating_sub(singure);
+    let goluri_sabloane = text.matches(GOL).count().min(st.goluri);
+    // formulele: se numără semnele rămase (cele din șabloanele / tabelele scoase au dispărut cu ele), apoi se pun în text
+    let mut formule_math = 0;
+    let mut formule_chem = 0;
+    let mut formule_bloc = 0;
+    let mut gata = String::with_capacity(text.len());
+    for c in text.chars() {
+        match c {
+            F_GOL_MATH | F_GOL_CHEM => {
+                if c == F_GOL_MATH {
+                    formule_math += 1;
+                    st.nume_goluri.push(String::from("<math>"));
+                } else {
+                    formule_chem += 1;
+                    st.nume_goluri.push(String::from("<chem>"));
+                }
+                st.goluri_in_tabel.push(false);
+                gata.push_str(GOL);
+            }
+            F_BLOC_SEMN => formule_bloc += 1,
+            F_RAND_A | F_BLOC_A | F_RAND_A_CHEM | F_BLOC_A_CHEM => {
+                let bloc = c == F_BLOC_A || c == F_BLOC_A_CHEM;
+                if c == F_RAND_A_CHEM || c == F_BLOC_A_CHEM {
+                    formule_chem += 1;
+                } else {
+                    formule_math += 1;
+                }
+                if bloc {
+                    formule_bloc += 1;
+                }
+                gata.push_str(if bloc { "\\[" } else { "\\(" });
+            }
+            F_RAND_Z => gata.push_str("\\)"),
+            F_BLOC_Z => gata.push_str("\\]"),
+            _ => gata.push(c),
+        }
+    }
+    let text = gata;
+    let goluri_formule = if fel == Formule::Gol { formule_math + formule_chem } else { 0 };
     let corp = litere(&text).saturating_sub(litere_categorii(w));
     let schelet = st.tabele_complexe > 0 && corp < PRAG_SCHELET;
     Desfacut {
-        goluri: text.matches(GOL).count().min(st.goluri),
+        goluri: goluri_sabloane + goluri_formule,
         goluri_tabel: st.goluri_tabel.min(st.goluri),
         text,
         nume_goluri: st.nume_goluri,
@@ -1053,6 +1221,9 @@ pub fn desface_plin(w: &str) -> Desfacut {
         randuri_tabel: st.randuri_tabel,
         sabloane_desfacute: st.sabloane_desfacute,
         schelet,
+        formule_math,
+        formule_chem,
+        formule_bloc,
     }
 }
 

@@ -899,3 +899,22 @@ Proba: „vechi” = `desface` (forma de azi), „nou” = `desface --plin`, pe 
   necuvânt), plus unul la `proba_w2` (dosarul testului se suprapunea cu al altui test — greșeala testului).
 - (2) 1.894 ✓; schimbate **0** ✓ (sub 5 %); `[…]` **0** ✓ (sub 50). Fără `--plin` neschimbat ✓.
 - (3) **2.632** de felii ✓ (2.500–4.000); cele 40: **1.636.430** de cuvinte ✓ (1,6–1,7 M); tragerea = Python ✓.
+
+## Runda 18, formulele (nota centrului 25 dec 03:41) — scrisă 25 dec 04:12, înaintea oricărei rulări
+Aceeași arhivă (`rowiki-20261201-…`), adusă din nou în sesiune. Formulă = `<math>…</math>` (și, numărate separat,
+`<chem>` / `<ce>`, care azi dispar la fel). (a) `--formule gol` (implicit): în loc rămâne `[…]`; (b) `--formule latex`:
+sursa rămâne între `\(` … `\)` (în rând) sau `\[` … `\]` (formulă pe rândul ei / `display="block"`).
+- Formule `<math>` în spațiul principal: **60.000–150.000**, în **8.000–20.000** de articole; `<chem>`/`<ce>`: **sub 3.000**.
+- Dintre ele, pe rândul lor (bloc): **30–50 %**.
+- Cu (a), golurile `[…]` din toată arhiva cresc cu **40–100 %** (azi ~1,0–1,5 M? — nu știu cifra exactă; o scriu după rulare).
+- Cu (b), literele textului desfăcut cresc cu **sub 1 %** pe toată arhiva.
+- Fără formule în articol, ieșirea `--plin` rămâne la octet aceeași (test); `desface` fără `--plin` neschimbat la octet.
+- Testele scrise de mine: **0–2 picate** la prima rulare.
+### Rezultatele, scrise după rulări, 25 dec 04:29
+- Formule `<math>`: **66.465** în wikitext (64.605 rămase în text) ✓ (60.000–150.000), dar în doar **3.770** de articole ✗
+  (8.000–20.000: sunt mai puține articole, cu mai multe formule fiecare). `<chem>`/`<ce>`: **431** ✓ (sub 3.000).
+- Pe rândul lor: **27,2 %** ✗ (30–50 %).
+- Golurile cresc cu **+7,5 %** (865.754 → 930.786) ✗ (40–100 %: cifra de azi era mult mai mare decât credeam).
+- (b) față de (a): litere **+0,13 %** ✓ (sub 1 %).
+- Fără formule: `--plin` la octet același pe 547.330 de articole ✓; `desface` fără `--plin` identic (`cmp`) ✓.
+- Teste: **0 picate** la prima rulare ✓ (0–2).

@@ -12,7 +12,9 @@ wiki_nou --plin --arhiva rowiki-20261201-pages-articles.xml.bz2 --sha256-sursa <
 # sau în doi pași, același rezultat: desface --plin <arhiva> > articole_plin.jsonl ; wiki_nou --articole articole_plin.jsonl …
 ```
 Manifestul scrie `"desfacere": "pachet_kronos::plin v1 (TABELE-SABLOANE.md, peste wikitext v1)"`, deci se vede din fișier
-cu ce desfacere e făcută bucata. Mai departe nimic nou: simbolurile, bucățile, `index.json`, ferestrele și `reteta.json`
+cu ce desfacere e făcută bucata. **Din 25 dec 04:30: `plin v2`** — formulele `<math>` / `<chem>` lasă `[…]` (`--formule gol`,
+implicit) sau sursa LaTeX (`--formule latex`); doar cele 3.672 de articole cu formule se schimbă (`FORMULE.md`). Felul îl
+hotărăști tu cu Adrian. Mai departe nimic nou: simbolurile, bucățile, `index.json`, ferestrele și `reteta.json`
 se fac cu aceleași unelte ca azi; `verifica_noapte` înainte de stick.
 
 ## 2. Ce se schimbă (MĂSURAT aici, fără filtrele tale: fără deoparte / ferit / W2 curat; doar lista id ⇥ titlu publică)

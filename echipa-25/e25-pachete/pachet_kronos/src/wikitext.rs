@@ -59,7 +59,7 @@ const ENTITATI: &[(&str, char)] = &[
 const FERITE: &str = "[]{}'<>=*#:;|&_-~";
 const ZONA: u32 = 0xF_0000;
 
-fn fereste(s: &str, o: &mut String) {
+pub(crate) fn fereste(s: &str, o: &mut String) {
     for c in s.chars() {
         if FERITE.contains(c) {
             o.push(char::from_u32(ZONA + c as u32).unwrap());
@@ -83,11 +83,11 @@ pub fn pune_la_loc(s: &str) -> String {
         .collect()
 }
 
-fn mic(s: &str) -> Vec<u8> {
+pub(crate) fn mic(s: &str) -> Vec<u8> {
     s.bytes().map(|b| b.to_ascii_lowercase()).collect()
 }
 
-fn gaseste(h: &[u8], ac: &[u8], de_la: usize) -> Option<usize> {
+pub(crate) fn gaseste(h: &[u8], ac: &[u8], de_la: usize) -> Option<usize> {
     if ac.is_empty() || h.len() < ac.len() || de_la > h.len() - ac.len() {
         return None;
     }
@@ -111,7 +111,7 @@ pub fn fara_comentarii(s: &str) -> String {
 }
 
 /// Capătul etichetei care începe la `a` (`<nume…>`): poziția de după `>` și dacă e închisă singură (`/>`).
-fn capat_eticheta(b: &[u8], a: usize) -> Option<(usize, bool)> {
+pub(crate) fn capat_eticheta(b: &[u8], a: usize) -> Option<(usize, bool)> {
     let mut i = a + 1;
     let mut ghilimea = 0u8;
     while i < b.len() {
@@ -136,7 +136,7 @@ fn capat_eticheta(b: &[u8], a: usize) -> Option<(usize, bool)> {
 }
 
 /// `<nume` la poziția `a`, urmat de spațiu, `>` sau `/` (nu `<numeX`).
-fn e_deschidere(m: &[u8], a: usize, nume: &[u8]) -> bool {
+pub(crate) fn e_deschidere(m: &[u8], a: usize, nume: &[u8]) -> bool {
     m.len() > a + 1 + nume.len()
         && m[a] == b'<'
         && &m[a + 1..a + 1 + nume.len()] == nume
@@ -144,7 +144,7 @@ fn e_deschidere(m: &[u8], a: usize, nume: &[u8]) -> bool {
 }
 
 /// Găsește `</nume>` (cu spații înainte de `>`) de la `de_la`; întoarce (început, după sfârșit).
-fn inchidere(m: &[u8], nume: &[u8], de_la: usize) -> Option<(usize, usize)> {
+pub(crate) fn inchidere(m: &[u8], nume: &[u8], de_la: usize) -> Option<(usize, usize)> {
     let mut i = de_la;
     loop {
         let a = gaseste(m, b"</", i)?;

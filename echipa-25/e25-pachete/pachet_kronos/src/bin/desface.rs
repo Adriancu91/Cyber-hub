@@ -6,6 +6,8 @@
 //! desface <arhiva.xml.bz2> [<arhiva2.xml.bz2> ...] > articole.jsonl     (--wikitext: textul nedesfăcut, pentru probe)
 //! desface --plin <arhiva.xml.bz2> ... > articole.jsonl   (desfacerea plină, `pachet_kronos::plin`: tabelele în rânduri,
 //!                                                         șabloanele de valori desfăcute, `goluri` și `semne` pe rând)
+//! desface --plin --formule gol|latex ...   (formulele `<math>` / `<chem>`: `gol` = `[…]`, implicit; `latex` = sursa
+//!                                           între `\(` … `\)` / `\[` … `\]`; `../FORMULE.md`)
 //! ```
 //! Fiecare rând: `{"id": "...", "title": "...", "text": "..."}` (ca `json.dumps(…, ensure_ascii=False)`), în ordinea
 //! arhivei. Pe ecranul de erori: câte pagini, câte articole, suma fiecărei arhive.
@@ -22,6 +24,18 @@ fn main() {
     let brut = a.iter().any(|x| x == "--wikitext");
     let plin = a.iter().any(|x| x == "--plin");
     a.retain(|x| x != "--wikitext" && x != "--plin");
+    let mut formule = pachet_kronos::plin::Formule::Gol;
+    if let Some(k) = a.iter().position(|x| x == "--formule") {
+        let v = if k + 1 < a.len() { a.remove(k + 1) } else { String::new() };
+        a.remove(k);
+        formule = match pachet_kronos::plin::Formule::din(&v) {
+            Some(f) => f,
+            None => {
+                eprintln!("desface: --formule cere `gol` sau `latex`");
+                std::process::exit(2)
+            }
+        };
+    }
     if a.is_empty() {
         eprintln!("desface <arhiva.xml.bz2> ... > articole.jsonl");
         std::process::exit(2);
@@ -31,7 +45,7 @@ fn main() {
     for f in &a {
         let r = comun::articole_din_arhiva(f, |p| {
             if plin {
-                let d = pachet_kronos::plin::desface_plin(&p.text);
+                let d = pachet_kronos::plin::desface_plin_cu(&p.text, formule);
                 return o.write_all(pachet_kronos::plin::rand_jsonl_plin(&p.id, &p.titlu, &d).as_bytes()).map_err(|e| e.to_string());
             }
             let t = if brut { p.text.clone() } else { wikitext::desface(&p.text) };

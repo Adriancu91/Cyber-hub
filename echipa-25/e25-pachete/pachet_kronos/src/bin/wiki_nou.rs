@@ -74,9 +74,14 @@ fn ruleaza() -> Result<(), String> {
         None => return Err(String::from("lipsește --sursa")),
     };
     let sha_dat = ia("--sha256-sursa").into_iter().next();
+    // `--formule gol|latex` (nota centrului 25 dec 03:41, `../FORMULE.md`): doar cu `--plin`; implicit `gol`
+    let formule = match ia("--formule").into_iter().next() {
+        None => pachet_kronos::plin::Formule::Gol,
+        Some(x) => pachet_kronos::plin::Formule::din(&x).ok_or_else(|| String::from("--formule cere `gol` sau `latex`"))?,
+    };
     let desfacere = match ia("--desfacere").into_iter().next() {
         Some(x) => x,
-        None if !arhive.is_empty() && plin => String::from(pachet_kronos::plin::DESFACERE_PLIN),
+        None if !arhive.is_empty() && plin => String::from(pachet_kronos::plin::desfacere_plin(formule)),
         None if !arhive.is_empty() => String::from(wikitext::DESFACERE),
         None => return Err(String::from("lipsește --desfacere")),
     };
@@ -197,7 +202,7 @@ fn ruleaza() -> Result<(), String> {
         let mut sume = Vec::new();
         for a in &arhive {
             let c = comun::articole_din_arhiva(a, |p| {
-                let t = if plin { pachet_kronos::plin::desface_plin(&p.text).text } else { wikitext::desface(&p.text) };
+                let t = if plin { pachet_kronos::plin::desface_plin_cu(&p.text, formule).text } else { wikitext::desface(&p.text) };
                 let rand = rand_jsonl(&p.id, &p.titlu, &t);
                 hart.actualizeaza(rand.as_bytes());
                 if let Some(f) = fart.as_mut() {

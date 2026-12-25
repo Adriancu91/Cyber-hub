@@ -108,3 +108,6 @@ let pachet = pachet_kronos::reteta::pachet_os(&intrare /* rezultat.json, harta, 
   rezumat și economia de cuvinte; `pachet_kronos::fraze`, `tests/fraze.rs`), **`proverbe --plin`** (`tests/proverbe_dictionar.rs`)
   și **`proba_w2`** (40 de felii trase din textul W2 curățat, direct din parquet; `pachet_kronos::proba_felii`,
   `tests/proba_w2.rs`): `RAMASE.md` §5–§7, `RULARE-TUF.md` §F, numerele în `ramase_fraze_20261201.json`.
+- Runda 18, formulele (nota 03:41): **`--formule gol|latex`** la `desface --plin` / `wiki_nou --plin` (`<math>`, `<chem>`:
+  (a) `[…]`, implicit, sau (b) sursa LaTeX între `\(` … `\)` / `\[` … `\]`; `plin v2`), programul `formule_masura`, `tests/formule.rs`:
+  **`FORMULE.md`** (66.465 de formule în 3.770 de articole; numerele în `formule_20261201.json`).
