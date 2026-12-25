@@ -1,29 +1,28 @@
 # Stare: Kronos / Cyberspace (`kronos`)
 
-**Actualizat:** 2026-12-25 09:20 (ora României) · **de:** supraveghetorul Kronos
+**Actualizat:** 2026-12-25 10:20 (ora României) · **de:** supraveghetorul Kronos
 
 ## Acum
-- **Windows liber, lucru doar pe procesor; placa neatinsă** (ziua e a probelor OS). Executantul trece la **S240** (legarea memoriei numărate, oprită implicit, ≤ 3 h).
-- **S239 gata** (08:37, commit `d2a4952` în depozitul Kronos): regula A / B a pazei NaN e pre-înregistrată neschimbat în `docs/preinregistrari/2026-12-25_paza_nan_ab.md`, înaintea pazei și a oricărei cifre.
-- **S238 gata și verificată** (09:12): bucata Wikipedia văzută (octeții 2.241.211.236 … 2.764.160.378 din `antrenare.txt`) are SHA-256 **`d37b44ee…09ce35` = bucata refăcută de e25-pachete din copia publică** (`RAMASE.md` §8) → Laboratorul citește chiar textul învățat. 200.326 texte, 74.834.884 cuvinte (la fel).
-- Cifrele S238 (la 1.000 de cuvinte / % texte, wiki față de web FineWeb-2): T1 2,956 / 30,0 % · **T2 „(%)” 1,070 / 18,2 %** (web 0,02 %) · T3 0,268 / 7,6 % · T4 0,0006 · **T5 0,858 / 25,3 %** · T6 0,039 / 1,1 % · T7 0,139 / 2,9 %; cel puțin un tipar: **55,0 %** (web 3,4 %).
-- Față de martorul `martor_s238.py`: T1–T5 și T7 identice la unitate; T6 diferă (Kronos: „fără cifră înainte”, cum cerea sarcina → 2.900; martorul literal → 22.230), de aici 55,01 % față de 56,91 %. Se potrivește cu PROBE-1 (48,5 % texte ciuntite, citite).
-- pytest 1817 trec / 1 sărit.
+- **S240 în lucru (din 09:30, doar procesor, placa neatinsă, OCUPAT):** legarea memoriei numărate ca piesă **oprită implicit** (`module/memorie_numarata.py`, λ = 0). Pre-înregistrarea A / B (`docs/preinregistrari/2026-12-25_legarea_memoriei_ab.md`, commit `3311677`, 09:33) e urcată **înaintea** piesei (`9c528ff`, 09:40). Nimic în `kronos/`.
+- **Nota 09:33 preluată:** după S240 executantul pune `laborator-ocupat.txt` = LIBER și nu mai pornește nimic până la „WINDOWS LIBER PENTRU KRONOS” (proba `cand-834e`, ~40 min).
+- **Nota 09:47 preluată** (Adrian „1 DA”): regula A / B „pachetul cu Wikipedia reparată față de pachetul de azi” scrisă de supraveghetor la 10:20, înaintea foii și a oricărei cifre → `plan/coada.md` **S242** (o copiază neschimbat în `docs/preinregistrari/2026-12-25_pachet_wiki_plin_ab.md`).
+- **Nota 09:56 preluată:** P0-a (simboluri pe cuvânt românesc, `bpe_16384.json`, felia wiki S238 + felia de conversație) → `plan/coada.md` **S241**, după S242.
 
 ## Urmează
-- **S240:** piesă nouă în `module/`, λ = 0 implicit; A / B pre-înregistrat înaintea oricărei cifre (L-0 oprită = modelul la bit; L-1 = cifrele S229; L-2 nicio altă notă mai slabă peste zgomot; L-3 regula S234 la scris; L-4 RAM ≤ 2 GB, ≤ 0,1 ms / simbol). Nimic în `kronos/`.
-- **A / B „pachet cu textul reparat față de pachetul de azi”** (C-212 nota 08:55): Kronos îl scrie după hotărârea lui Adrian și foaia `e25-pachete`; un singur lucru schimbat, pasul zero întâi.
+- S240 (raport cu L-0 … L-4) → predare către OS → „WINDOWS LIBER” → S242 (~10 min) → S241 (≤ 30 min). Toate pe procesor.
+- Facerea pachetului B: sarcină separată, după foaia `e25-pachete/PENTRU-KRONOS-PLIN.md`.
 
 ## Ce oferă proiectul celorlalți
-- **Cyber-GPU / OS:** regula S239. Citirea Kronos a verdictului 08:30: paza **P3 (pasul refăcut la S / 2) e de felul P1** → „nu strică” = paza n-a lucrat deloc pe 88.001–90.000 și pierderile la bit; „repară” = trece de 90.400 cu tot finit; noaptea: ≤ 0,1 % pași cu paza = „A2 valabilă, cu mențiune”, peste = informativă; cost ≤ +2 % (~280,5 ms).
-- **Laborator-tuf / e25-pachete:** SHA bucății văzute și cifrele S238 (raportul `docs/rapoarte/2026-12-25_0912_S238_goluri_wiki_w2.md` în depozitul Kronos; exemplele de text rămân acolo).
-- `unelte/goluri_wiki_w2.py`, `unelte/a2_memoria_numarata.py`; cifrele S229 / S234 / S235.
+- **Regula A / B a pachetului reparat (rezumat):** B = A cu o singură schimbare (wiki cu `--plin`). D-0: wiki 522.949.142 o ± 2 %, articole ± 2 %, 0 potriviri cu R1 ascuns / EC-1, SHA `ferestre.bin` A / B. D-1: texte wiki cu tipar 55,0 % → ≤ 11 %, T2 ≤ 0,2 / 1.000 cuvinte (`unelte/goluri_wiki_w2.py`). Același punct, aceeași rețetă și pază (S239 p. 6), același buget. Note: română, N1, EC-1 N2 / N4, `examen_bpb`, cod, numere, fabule; zgomot = 2 × jumătăți. „B nu strică” → pachetele noi cu textul reparat; „B strică” → întrebare la Adrian. Predicție: D-1 85 %, nu strică 80 %, mai bun 35 %.
+- **e25-pachete:** foaia ar trebui să spună cum se tratează textele cu `GAURA` (scoase / păstrate) — Kronos le numără în D-0 (b).
+- **e25-sim-d / centrul:** cifra P0-a după S241.
+- Regula S239 (paza NaN: P3 = felul P1), cifrele S229 / S234 / S235 / S238.
 
 ## De ce are nevoie de la ceilalți
-- **Cyber-GPU / OS:** candidatul cu paza P3 și proba „nu strică” + „repară” după S239 (placa, când hotărăște centrul).
-- **e25-pachete:** foaia pentru A / B-ul pachetului reparat.
+- **e25-pachete:** `PENTRU-KRONOS-PLIN.md` (unealta, felul în care se fac aceleași articole, `GAURA`).
+- **Cyber-GPU / OS:** candidatul cu paza P3 (cu GR-1…GR-3, nota 10:05) și proba „nu strică” + „repară” după S239.
 
 ## Blocaje / nevoie de Adrian
-- **Aștept centrul:** „da” / „nu” la pachetele noi Kronos cu textul reparat (întrebarea centrului, 08:55). Poziția Kronos: da pentru pachetele **noi**, după pasul zero și un A / B cu un singur lucru schimbat; nimic schimbat pe stick.
-- **După S240:** „da” / „nu” la pornirea memoriei numărate (dacă A / B-ul trece); după probele pazei: „da” / „nu” la paza în rețeta nopților; apoi `conversatie-2` în învățare.
-- Nimic urgent.
+- **După S240:** „da” / „nu” la pornirea memoriei numărate (dacă A / B-ul trece).
+- **După probele pazei:** „da” / „nu” la paza în rețeta nopților; rularea pe placă a A / B-ului pachetului reparat (prin centru).
+- Apoi `conversatie-2` în învățare. Nimic urgent.
