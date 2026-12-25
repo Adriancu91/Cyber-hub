@@ -1,1 +1,1 @@
-ocupat · început 2026-12-25 22:38 · sarcina: C-210 nota 20:41 — repararea pazei --garda-scara (proba 0bdc50d refuzată la pornire), candidat nou + cerere · estimat gata: 00:40
+liber · terminat 2026-12-25 23:40 · următorul pas: (ii) paza pe două locuri doar dacă Kronos alege paza; T-G4 (QEMU lung); restul „Primele 10” (Z4-2 p. 2, Z5-2)
