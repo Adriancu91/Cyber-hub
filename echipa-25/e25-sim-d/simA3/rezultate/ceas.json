@@ -1,0 +1,53 @@
+{
+ "metoda": "5 runde alternate x 50 de pasi pe brat (samanta 9), mediana s pe pas, secunde de antrenare fara notare, 2 fire",
+ "s_pe_pas_runde": {
+  "adamw8": [
+   0.82,
+   0.782,
+   0.662,
+   0.646,
+   0.744
+  ],
+  "mini9": [
+   0.732,
+   0.71,
+   0.756,
+   0.678,
+   0.662
+  ],
+  "adamw9": [
+   0.716,
+   0.932,
+   0.772,
+   0.706,
+   0.73
+  ],
+  "mini14": [
+   1.09,
+   1.014,
+   1.014,
+   1.132,
+   0.91
+  ]
+ },
+ "s_pe_pas_mediana": {
+  "adamw8": 0.744,
+  "mini9": 0.71,
+  "adamw9": 0.73,
+  "mini14": 1.014
+ },
+ "paza_adamw9_nu_e_mai_rapid": false,
+ "bugetul_din": "raportul calculului (paza n-a trecut)",
+ "pasi": {
+  "adamw8": 4000,
+  "mini9": 3713,
+  "adamw9": 3713,
+  "mini14": 2732
+ },
+ "raport_calcul_fata_de_8": {
+  "8": 1.0,
+  "9": 1.0774,
+  "14": 1.4643
+ },
+ "SIMULARE": "procesor; raportul vitezelor tine si de implementarea PyTorch a optimizatorilor"
+}
