@@ -19,12 +19,10 @@
   25.600 de articole noi `AFARA-automat`. **De știut:** programul `raft` pune semnul doar după nume („create automat”); regula
   mea pune `AFARA-automat` ca raft (coloana a 3-a) → la tăiere se scot și acestea, sau `e25-pachete` face `semne` să-l ia
   și din potrivire (recomand a doua).
-- **PREDARE → centru (fără descărcare, pentru B9):** măsurarea în cuvinte a rafturilor Wikipediei de pe TUF.
-- Încă așteaptă: Î35 (*forall x*), `t3-vitale`, `RETETA-PY-PG.md`, `RETETA-REFDESK.md`, `RETETA.md` (SICP + Go), `RETETA-RUST.md`.
+- **PREDARE → centru (fără descărcare, B9):** măsurarea în cuvinte a rafturilor Wikipediei de pe TUF. Încă așteaptă: Î35 (*forall x*), `t3-vitale`, `RETETA-PY-PG.md`, `RETETA-REFDESK.md`, `RETETA.md` (SICP + Go), `RETETA-RUST.md`.
 
 ## Urmează
-- Cărțile de logică doar în TeX (Boole, Rouse Ball) prin `latex_text`; alte ediții Jevons dinainte de 2023.
-- Reference desk: cititorii pe TUF, apoi proba a patra; B9 a doua trecere cu cuvintele măsurate.
+- Cărțile de logică doar în TeX (Boole, Rouse Ball) prin `latex_text`; Reference desk (cititorii, proba a patra); B9 a doua trecere.
 
 ## Blocaje
 - Aștept centrul (aprobare): **Î36** (cărțile vechi: aducerea; b–d păreri), **Î35**, rețetele `programare-en`, `RETETA-REFDESK`.
