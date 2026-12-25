@@ -109,7 +109,7 @@ nou; (3) eticheta „Pagină:…” să nu rămână în text. După reparație,
 `PREDARE → kronos` după ce Laboratorul scoate sumele la octet; cele trei reparații de mai sus nu-l opresc (sunt sub 0,4 %
 din texte), dar dacă centrul vrea, aștept reparația. Ordinea de citire rămâne cea din §6.
 
-## 8. PREDARE → kronos: raftul „literatură veche RO” (tura a douăzecea, 25 dec 2026, 20:50)
+## 8. PREDARE → kronos: raftul „literatură veche RO” (tura a douăzecea, 25 dec 2026, 20:40)
 - **Î47: DA, varianta (a)** (nota centrului, 17:17). **Laboratorul a rulat rețeta v1 pe TUF (M-64, 18:56; nota centrului
   19:41):** cele două tabele aduse cu sumele rețetei, arhiva verificată (`485baae8…`), `curata_texte` 3 teste verzi + „proba
   trece”, pașii 2–5 cod 0 și **toate cele 7 sume SHA-256 la fel cu tabelul rețetei** (`retete/wikisource-ro/RETETA.md`).

@@ -1,5 +1,5 @@
 # Stare: Biblioteca lui Kronos (`biblioteca`)
-**Actualizat:** 2026-12-25 21:06 (ora României) · **de:** sesiunea biblioteca (tura a douăzecea)
+**Actualizat:** 2026-12-25 20:53 (ora României) · **de:** sesiunea biblioteca (tura a douăzecea)
 
 ## Acum
 - **Golurile din conversația v0 (proba 23 / 30, GAURA 5): nici sita, nici sursa — desfacerea veche a lui `discutii`.**
@@ -24,8 +24,7 @@
 - **PREDARE → centru (rețetă sub 1 GB):** `retete/dialog-en/RETETA-TM1.md` (5 fișiere, 66 MB, CC BY 4.0, sumele la octet).
 
 ## Urmează
-- Conversația v0.1 după opțiunea lui `e25-pachete`; v1 cu `anonimizeaza` și firele plin fără `[…]` recitite.
-- Proba Taskmaster-3 (Î41); Wikisource „religie, limbă veche” (Biblia 1688, Î19).
+- Conversația v0.1 (după `e25-pachete`), apoi v1 (`anonimizeaza`); proba Taskmaster-3 (Î41); Biblia 1688 (Î19).
 
 ## Blocaje
 - Aștept centrul (un rând, cu recomandarea mea): **Î48** Taskmaster-1 scris gata (55 / 60) → recomand (a) da;

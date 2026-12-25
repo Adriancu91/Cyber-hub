@@ -308,7 +308,7 @@ dialogurile cu o rostire copiată din instrucțiuni → pe eșantion rămân **1
 Proba de 30 (sămânța 20261225) e trasă; am citit 4 — firești, dar două din scenarii „predefinite” — o citesc întreagă
 după răspuns, pe ce rămâne.
 
-### 8c. Taskmaster-1 scris: regulile TM0–TM8, unealta, două probe (tura a douăzecea, 25 dec 2026, 20:44–21:00)
+### 8c. Taskmaster-1 scris: regulile TM0–TM8, unealta, două probe (tura a douăzecea, 25 dec 2026, 20:44–20:50)
 **Hotărârea:** Î40 (1), „strict”, mers pe recomandare (`HOTARARI.md`, 16:58). **Am recitit azi** `TM-1-2019/README.md`
 din depozitul autorilor (prin `raw.githubusercontent.com`; 8.046 o., SHA-256 `05e1bc05…6002446`): „made available under
 the Creative Commons Attribution 4.0 License”, cu numele celor 7 autori (Google LLC). Fișierele aduse din nou, în afara
@@ -344,7 +344,7 @@ cu greșeli de om (mulți vorbitori nenativi: „cupon”, „enjine”); 0 băn
 Recomand **da**, dar hotărârea e a centrului: prima probă singură e sub prag. Rețeta (sub 1 GB, licența citită):
 `retete/dialog-en/RETETA-TM1.md` → `PREDARE → centru`.
 
-## 9. Golurile din setul „conversație în română” v0 (tura a douăzecea, 25 dec 2026, 20:40–21:30)
+## 9. Golurile din setul „conversație în română” v0 (tura a douăzecea, 25 dec 2026, 20:37–20:47)
 **De ce:** proba de 30 a Laboratorului pe `set.jsonl` (M-64, 18:56) a dat 23 / 30 curate (prag 27); **5 din cele 7 au
 `SEMN · GAURA`** („bucăți lipsă din text”). Nota centrului (19:41): de unde vin golurile — sita sau sursa — și o regulă
 care le scoate.

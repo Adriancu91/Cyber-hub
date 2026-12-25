@@ -1,6 +1,6 @@
 # Rețeta `dialog-en` W2: Taskmaster-1, dialogurile scrise de un om (engleză)
 
-Scrisă de sesiunea `biblioteca`, 25 dec 2026, 21:00. Fișa de verificare: `rafturi/discutii.md` §8 și §8c (licența,
+Scrisă de sesiunea `biblioteca`, 25 dec 2026, 20:50. Fișa de verificare: `rafturi/discutii.md` §8 și §8c (licența,
 regulile TM0–TM8, cele două probe citite). **Descărcare sub 1 GB, de text public scris de oameni, cu licența citită →
 aprobată dinainte** (`HOTARARI.md`, 25 dec 09:47): `PREDARE → centru (rețetă sub 1 GB)`. Raftul **nu e declarat
 „gata”**: întrebarea Î48. În hub nu e niciun text din sursă: doar adrese, sume și numărători.

@@ -142,7 +142,7 @@ centrului:** dacă centrul spune altfel, se întorc (fiecare e scrisă ca să se
 | Î37 a, b, c | (a1) capitolul XIII din Boole rămâne, cu semnul `DELICAT`; (b) faptele vechi se iau, cu anul cărții; (c) forma îndreptată de voluntari | nimic de rulat (așa e rețeta G2) |
 | Î38 a, b | (a1) eseul despre astrologie și capitolul despre eter rămân, cu anul cărții; (b1) **G13n** (`--g13-strans`) | G1 trebuie rulat din nou pe TUF cu `--g13-strans` (fără descărcare; așteptat 2.670.218 − ghicitorile = de măsurat) → `PREDARE → centru` |
 | Î39 a, b | (a) listele de validare și test ale autorilor rămân afară (MW0); (b1) jocurile de rol cu poliția și spitalul rămân, citite primele | nimic de rulat (așa a rulat M-59) |
-| Î40 | (1) strict: afară orice dialog Taskmaster-1 scris cu telefon, e-mail, card, nume spus sau adresă de stradă | rețeta TM-1 (sub 1 GB) — **scrisă (25 dec 21:00):** `retete/dialog-en/RETETA-TM1.md`, 4.295 de dialoguri; „gata” → Î48 |
+| Î40 | (1) strict: afară orice dialog Taskmaster-1 scris cu telefon, e-mail, card, nume spus sau adresă de stradă | rețeta TM-1 (sub 1 GB) — **scrisă (25 dec 20:50):** `retete/dialog-en/RETETA-TM1.md`, 4.295 de dialoguri; „gata” → Î48 |
 | Î41 | (1) afară scenariile Taskmaster-3 cu replici date gata („template / predefined / fake KB / static variables”) și dialogurile cu rostiri copiate din instrucțiuni | proba de 30 pe ce rămâne, apoi rețeta — **de făcut** |
 | Î43 a–d | (a1) cele 316 cărți cu semne afară acum; (b) știința veche se ia, cu anul morții autorului, niciodată ca „știința de azi”; (c) raft separat „religie (en, vechi)”, în niciun set până hotărăște Adrian; Bibliile fără traducători scriși afară; (d) revistele de umor (`-- Periodicals`) afară până la o probă de 30 de glume | `rafturi/gutenberg-en.md` — nicio rețetă încă |
 | Î44 | (b) — textul sub 100 de cuvinte cu o singură îndreptare peste 1 % rămâne neîndreptat | `aduna_set` 0.2.0 (16:55) |
@@ -153,6 +153,6 @@ centrului:** dacă centrul spune altfel, se întorc (fiecare e scrisă ca să se
 | # | ce s-a întrebat | hotărârea | ce urmează pentru mine |
 |---|---|---|---|
 | rețeta `wikisource-ro` v1 | aducerea celor 2 tabele (1,4 MB) și pașii | **verificată, dată Laboratorului (M-64)**; în hub doar numărătorile | **făcut de Laborator (18:56):** cele 7 sume la octet, 8.902 texte |
-| Î47 (aprobare) | raftul „literatură veche RO” gata | **DA, varianta (a)**, după sumele Laboratorului | **făcut (20:50):** `PREDARE → kronos` (`rafturi/wikisource-ro.md` §8) |
+| Î47 (aprobare) | raftul „literatură veche RO” gata | **DA, varianta (a)**, după sumele Laboratorului | **făcut (20:40):** `PREDARE → kronos` (`rafturi/wikisource-ro.md` §8) |
 | conversația v0 | pașii 3–5 pe TUF (M-63) și proba de 30 | **NU trece:** 23 / 30 (prag 27); 7 `SEMN`: GAURA 5, DELICAT 1, NUME 1; setul rămâne „în lucru” | de unde vin golurile și regula care le scoate, apoi altă probă de 30 cu altă sămânță → `rafturi/discutii.md` §9 |
 | cititorii | — | de azi **unul singur**, pe desfacerea plină v4, doar frazele schimbate | nimic de cerut cititorilor fără motiv |
