@@ -166,3 +166,10 @@ Cititorul de carduri e gol si a fost sarit, ceea ce e normal. Oprirea de urgenta
 **Abateri:** sistemul a blocat 11 scrieri cerute in afara zonei permise (la pasul i8e-golden), iar un proces (firul 9) a fost oprit fortat (cod -9).
 **Calculatorul:** pornit de aproximativ o ora, memorie folosita circa 6,4 GiB, libera circa 121 GiB, retea legata la 100 Mb/s. Nu am date despre temperatura.
 
+2026-12-25 18:34 tura 1
+**Acum ruleaza:** lista automata, pasul 2 din 3: un test pe placa video, programat pentru 13000 de pasi. Calculatorul a pornit acum 22 de secunde, deci testul abia a inceput.
+
+**Cifre:** jurnalul nu arata inca pasi facuti, viteza sau pierderi, iar temperatura nu apare. Memorie: aproape toata e libera (circa 130 GB); sistemul foloseste doar 57 MB.
+
+**Abateri:** nicio eroare si niciun avertisment. Placa de retea arata un mesaj ciudat la pornire („LAN_INIT_DONE nu a venit”), dar internetul merge (100 Mb/s, pachetele trimise si primite sunt egale). Cititorul de carduri gol a fost sarit, ceea ce e normal. Testul nu s-a terminat inca.
+
