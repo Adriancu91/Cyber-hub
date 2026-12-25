@@ -1,1 +1,1 @@
-ocupat · început 2026-12-25 20:20 · sarcina: R4 (pasul 7) — regulile de tăiere 1.7–1.9 în PREINREGISTRARE.md §3 (nota centrului 14:36 (c)) + pasul pentru executantul Kronos (nota 16:30 (b)) · estimat gata: 21:30
+liber · terminat 2026-12-25 20:26 · următorul pas: aștept verificarea centrului pentru R4 1.10 și cifrele S245 (pașii 4–6 pe workstation); pasul 6 doar dacă Kronos îl cere

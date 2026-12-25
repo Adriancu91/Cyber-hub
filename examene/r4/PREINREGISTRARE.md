@@ -6,7 +6,7 @@ cifre (`DECIZII.md`, principiul 27). Pragurile de „crește” sunt doar propus
 supraveghetorul Kronos în pre-înregistrarea lui, tot înainte de cifre. Programele: `program/`, sumele lor în
 `EXAMEN/SHA256SUMS_PROGRAME`.
 
-**Adaos 25 dec 2026 (~20:40), tot ÎNAINTEA martorului** (nota centrului la C-209, 25 dec 14:36 (c)): §3 primește regulile de
+**Adaos 25 dec 2026 (~20:20), tot ÎNAINTEA martorului** (nota centrului la C-209, 25 dec 14:36 (c)): §3 primește regulile de
 tăiere 1.7–1.9 și opțiunea 1.10 pentru workstation; §6 spune ce sume trebuie să iasă la fel. Până azi **niciun model nu a
 fost notat pe R4** și nu s-a văzut niciun text de examen; singurele cifre văzute sunt numărătorii tăierii (rulările de
 pe TUF, 24 dec: 87 de grupuri tăiate, 65 la fel, R4-EN = 57). Fiecare regulă de mai jos a fost scrisă în cod, cu test și

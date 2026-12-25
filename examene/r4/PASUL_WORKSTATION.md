@@ -1,4 +1,4 @@
-# R4 pe workstation — pasul pentru executantul Kronos (scris de `examene`, 25 dec 2026 ~20:45)
+# R4 pe workstation — pasul pentru executantul Kronos (scris de `examene`, 25 dec 2026 ~20:20)
 
 **Temeiul:** Adrian, 25 dec 16:30 (`DECIZII.md`: azi centrul hotărăște cererile) → nota centrului la C-209, 16:30 (b):
 **R4 pe workstation: DA**, cu condițiile din 23 dec: **un singur site** (`subiecte.edu.ro`), **o cerere la 2 secunde**,

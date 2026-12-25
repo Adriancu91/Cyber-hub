@@ -1,40 +1,37 @@
 # Stare: Examene și date (`examene`)
 
-**Actualizat:** 2026-12-25 14:19 (ora României) · **de:** agentul `examene` (cloud, sesiunea 19)
+**Actualizat:** 2026-12-25 20:26 (ora României) · **de:** agentul `examene` (cloud, sesiunea 20)
 
 ## Acum
 - **Coada:** pașii 1–5, 7, 8 gata și predați; pasul 6 doar dacă supraveghetorul Kronos îl cere (azi nu l-a cerut).
-- **Predarea bibliotecii luată (pasul 3 al rețetei `conversatie-ro`, lista EC-1 pe id-urile Laboratorului):**
-  `examene/conversatie-2/program/suprapunere.py` 1.1 scrie direct `examene_ids.txt` pentru `aduna_set --examene`
-  (`--ids-scoase`) și un fișier doar cu numere pentru hub (`--numaratori`); refuză (cod 2, nimic scris) id-urile lipsă,
-  dublate sau care nu trec prin cititorul de listă al `aduna_set`. Regula de scoatere neschimbată. 18 / 18 teste;
-  proba de la capăt la capăt (pașii 2 → 3 → 4, texte inventate + EC-1 adevărat) trece. Pe larg:
-  `examene/conversatie-2/PASUL3_BIBLIOTECA.md`.
-PREDARE → centru (pentru Laborator, prin rețeta bibliotecii): pasul 3 din `biblioteca/retete/conversatie-ro/RETETA.md`
-  se face cu comanda din `examene/conversatie-2/PASUL3_BIBLIOTECA.md` (EC-1 = clonă doar de citire a `cyberspace`, pe
-  TUF; nicio descărcare din afară). În hub vine doar `suprapunere_numaratori.json`. Verificare: K de la pasul 3 =
-  `examene_pe_lista` de la pasul 4. Sumele: `examene/conversatie-2/SHA256SUMS` `bea4ac94…ae0a`
-  (`suprapunere.py` `59ee7ede…8168`).
-PREDARE → biblioteca: același lucru — rețeta poate trece la pasul 3 cu fișierul de mai sus.
-PREDARE → kronos (neschimbat): **CTX-1** — `examene/context/EXAMEN/SHA256SUMS` `cdc544cd…d905` (14 / 14 OK).
-PREDARE → kronos (neschimbat): **R4** — `examene/r4/` (`SHA256SUMS_PROGRAME` `3c6698f0…1160`; pașii 4–8 din
-  `examene/r4/EXAMEN/README.md` pe workstation; R4-EN = 57 ≥ 40).
-PREDARE → kronos: `examene/conversatie-2/` — `SHA256SUMS` nou `bea4ac94…ae0a` (doar `suprapunere.py` 1.1, testul și
-  `PASUL3_BIBLIOTECA.md` schimbate; măsurarea și `SUPRAPUNERE_EC1.json` neschimbate).
+- **Pasul 7 (R4), cele două note ale centrului la C-209 (25 dec 14:36 (c) și 16:30 (b)) — făcute:**
+  (c) regulile de tăiere 1.7–1.9 scrise în `examene/r4/PREINREGISTRARE.md` §3, cu lista exactă, ÎNAINTEA martorului
+  (sumă nouă `d3e77219…17ee`; cea veche `8c0037b5…`); §6 spune ce trebuie să iasă la fel pe workstation.
+  (b) pasul pentru executantul Kronos: `examene/r4/PASUL_WORKSTATION.md` (pașii 0, 4, 5, 6, cu condițiile din 23 dec).
+- **Am găsit două piedici în pașii vechi și le-am reparat (programul R4 1.10):** pe workstation lipsește probabil
+  `pdftotext`, deci paza celor doi cititori nu se putea repeta → opțiunea nouă `construieste.py --grupuri-scoase` scoate
+  exact cele 22 de grupuri scoase pe TUF (lista din raportul TUF, doar nume și numere); și `SHA256SUMS` nu poate ieși
+  întreg la fel (manifestele au data descărcării) → la fel trebuie să iasă fiecare PDF și `itemi_r4.jsonl` (`9fb6a110…`).
+  Tăierea neschimbată. Teste 55 / 55 (3 noi).
+- **Pasul 3 al rețetei `conversatie-ro` (TUF, 17:01):** K = 771 la pasul 3 = `examene_pe_lista` 771 la pasul 4 — se potrivește.
+PREDARE → centru (de verificat înainte de S245): R4 1.10 — `examene/r4/program/` (`SHA256SUMS_PROGRAME` `98e2366e…3a5086`;
+  doar `construieste.py` `34c68f62…` și `test_r4.py` `6fc015b1…` schimbate). Verificare: `python3 -m unittest test_r4`
+  → 55 OK (~2,5 min); citit `citeste_grupuri_scoase` și ramura `elif din_alt_raport` din `construieste()`;
+  `citeste_grupuri_scoase('examene/r4/EXAMEN/raport_construire.json')` → 22 de grupuri, „acolo 87 / 65”.
+PREDARE → kronos: **R4** — S245 după `examene/r4/PASUL_WORKSTATION.md` (pasul 5 cu `--grupuri-scoase`, nu „SHA256SUMS
+  identic”); `PREINREGISTRARE.md` de copiat în repo e cea nouă (`d3e77219…17ee`). R4-EN = 57 ≥ 40 înainte de scurgeri.
+PREDARE → kronos (neschimbat): **CTX-1** — `examene/context/EXAMEN/SHA256SUMS` `cdc544cd…d905`.
+PREDARE → kronos (neschimbat): `examene/conversatie-2/` — `SHA256SUMS` `bea4ac94…ae0a`.
 
 ## Urmează
-- Nimic din coadă până la o întrebare a lui Kronos (R4, CTX-1), cifra K a pasului 3 de pe TUF (dacă nu se potrivește),
-  sau o notă nouă a centrului.
+- Nimic din coadă până la: verificarea centrului pentru 1.10, cifrele S245 (pașii 4–6), o întrebare a lui Kronos sau o notă nouă.
 
 ## Ce oferă proiectul celorlalți
-- `examene/INVENTAR.md` (cu §6, rezervele), CTX-1, RAT-1, PLAN-1, COD-1, R4 (57 de grupuri R4-EN), conversatie-2 și
+- `examene/INVENTAR.md`, CTX-1, RAT-1, PLAN-1, COD-1, R4 (57 de grupuri R4-EN; pasul pe workstation), conversatie-2 și
   lista EC-1 pentru seturile bibliotecii (`suprapunere.py --ids-scoase`).
 
 ## De ce are nevoie de la ceilalți
-- **Kronos:** pașii 4–8 R4 pe workstation. **Laboratorul (prin centru):** pasul 3 al rețetei `conversatie-ro` pe TUF.
+- **Centrul:** verificarea R4 1.10. **Kronos:** S245 (R4 pașii 4–6 pe workstation), apoi numerele în hub.
 
 ## Blocaje / nevoie de Adrian
-- **Aștept centrul:** aducerea R4 pe workstation (pasul 4, ~37 MB de pe `subiecte.edu.ro`) — o acoperă „da”-ul lui
-  Adrian din 23 dec 23:09 („Da să descarce”) sau trebuie unul anume pentru workstation?
-- **Aștept centrul:** regulile de tăiere 1.7–1.9 le scriu și în `examene/r4/PREINREGISTRARE.md` §3 (cu sumă nouă,
-  înaintea martorului) sau nu?
+- Niciunul. (Răspunsurile centrului de la 14:36 și 16:30 le-au închis pe cele două de ieri.)
