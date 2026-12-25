@@ -442,3 +442,20 @@ care s-au schimbat. Recomand: se iau cu anul ediției scris pe raft, niciodată 
 **(d) cărțile de mecanic (AMT General / Airframe / Powerplant) sunt doar în ediția 2023** pe site. După Î28 nu se iau
 (copia dinainte de 2023 nu e acolo). Recomand să rămână afară; dacă vreți, caut o ediție 2018 pe o pagină oficială.
 Pentru orice rețetă e nevoie apoi de un cititor PDF al nostru (Rust, o unealtă mare); nu-l încep până la răspuns.
+
+## Î43 (părere, punctele 3, 4 și 6) — Gutenberg EN pe rafturi: subiectele delicate, știința veche, religia
+Fișa: `rafturi/gutenberg-en.md`. Din 36.096 de cărți, 24.022 cad pe treptele 6, 7, 11 (MĂSURAT). Patru lucruri:
+- **(a) semnele (316 cărți, deoparte):** 267 cu subiecte despre rase, rasism, sclavie, frenologie și 49 despre educație
+  sexuală, contracepție, „sexual …” (MĂSURAT). Printre ele sunt și cărți bune (amintirile foștilor sclavi, cărțile
+  aboliționiștilor), și cărți care apără rasismul. Catalogul nu spune de partea cui e cartea. **Variante:** (1) toate afară;
+  (2) le citesc eu titlul și subiectele, una câte una, și scot ce apără rasismul sau sclavia (alegere de om, scrisă în listă,
+  cu motivul); (3) intră toate, cu semnul pe raft. **Recomand (1) acum** (strict, pierdem 0,9 %), (2) mai târziu, dacă
+  vreți raftul de istorie a sclaviei. Am scos deja, fără întrebare, 33 de cărți: 8 pentru adulți (erotic, obscen),
+  25 de ură (literatură antisemită, „apărarea sclaviei”, Ku Klux Klan, eugenie) — spun doar că există.
+- **(b) știința veche (treapta 6, 1.246 de cărți):** în proba de 30, 4 cărți au idei depășite. **Recomand** ca la Î36 b:
+  se iau, cu anul morții autorului lângă fiecare carte (e deja în listă), niciodată în setul de bază ca „știința de azi”.
+- **(c) religia (1.840 de cărți, clasele BL–BX):** predici, istoria bisericilor, comentarii la Biblie; și Biblii în
+  engleză, la care traducătorii nu sunt scriși în catalog. **Recomand:** raft separat „religie (en, vechi)”, în niciun set
+  până hotărăște Adrian, ca la Î19; Bibliile fără traducători scriși, afară (regula e25-p 3), afară de una veche, cu anul citit.
+- **(d) umorul anilor '20** (revistele „Whiz Bang”, 1919–1923, pe raftul t11-jocuri-umor): glume care pot fi grosolane sau
+  rasiste. **Recomand:** le scot pe toate revistele de umor (`-- Periodicals` în subiect) până citesc o probă de 30 de glume.

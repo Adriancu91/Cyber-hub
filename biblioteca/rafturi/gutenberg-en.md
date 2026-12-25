@@ -1,0 +1,91 @@
+# Fișa „Gutenberg EN pe rafturi” (catalog 11.2, cu 9.6; treptele 6, 7, 11)
+
+Scris de sesiunea `biblioteca`, 25 dec 2026, 08:36–09:30 (tura a șaisprezecea). Pagina pentru Adrian e §1; restul e pentru
+centru. **Raftul nu e „gata”**: e doar împărțirea pe rafturi după catalog, cu probele de așezare și o probă mică de text.
+Nicio carte adusă pe TUF; în hub nu e niciun text din cărți (doar numere, clase, subiecte, cifre).
+
+## 1. Pe scurt, pentru Adrian
+- Din cele **36.096** de cărți în engleză care trec regula celor 70 de ani (`retete/gutenberg-en/NUMARATOARE-EN.md`),
+  **24.022** cad pe treptele 6, 7 și 11 (MĂSURAT): științe **1.246**, scris și limba engleză **183**, cultură și creație
+  **22.593** (din ele 18.432 de cărți de literatură). Restul sunt pe alte trepte (istorie, geografie, drept, tehnică…),
+  pentru pașii lor.
+- **Mărimea (SOCOTIT dintr-o probă de 36 de cărți aduse și curățate):** științe ~80 mil. cuvinte, scris ~12 mil.,
+  literatură ~1,3 miliarde, restul treptei 11 ~0,2 miliarde. Adică **cam de 2–3 ori tot textul românesc pe care îl avem**:
+  engleza veche e cea mai mare rezervă de text scris de oameni pe care o putem lua. E peste 5 GB, deci aducerea cere centrul.
+- Cărțile **sunt vechi** (autorii morți până în 1955): știința din ele e a vremii lor (în proba de științe, 4 din 30
+  au idei depășite). Propun ca fiecare carte să poarte anul morții autorului (e deja în listă).
+- **Scoase:** 33 pentru adulți sau de ură (MĂSURAT), 886 de traduceri la care catalogul nu scrie traducătorul (regula
+  noastră). **Puse deoparte până răspunde centrul:** 316 despre rase, sclavie și sex — pot fi și bune, și urâte (**Î43**).
+
+## 2. Licența și regulile site-ului
+- Ca la 5.7 (`RETETA-RATIUNE.md`): cărțile sunt în domeniul public în SUA; licența din fișiere (§1.C, §1.E.2) cere doar să
+  scoatem trimiterile la marca lor — le scoate `gutenberg_text` (G1). Pentru noi, în afara SUA: regula celor 70 de ani pentru
+  **toți** oamenii cărții, din catalog (SCRIS DE SURSĂ).
+- Catalogul: `https://www.gutenberg.org/cache/epub/feeds/pg_catalog.csv`, adus azi, 08:35: **21.303.820 o.**, SHA-256
+  `585d9527f0e569be358c8941a811431c62794e22773bbb8088c1c464073c2841` (MĂSURAT; același cu cel numărat la 06:43).
+  Pagina lor de cataloage îl dă pentru programe; `robots.txt` oprește doar căutarea (citite azi la 06:4x, tura trecută).
+- Cărțile de probă (36): din oglinda oficială `gutenberg.pglaf.org`, câte o cerere la 2 secunde (ca în `RETETA-RATIUNE.md`).
+
+## 3. Regula de așezare (scrisă înainte de numărătoarea finală; schimbată doar după probele de mai jos)
+Programul-martor `retete/gutenberg-en/rafturi_en.py` + potrivirea `potrivire/gutenberg_en.tsv` (toate regulile, cu motivul).
+1. Intră doar cărțile care trec regula celor 70 de ani și sunt puse pe site până la 31 dec 2022 (ca `numara_en.py`:
+   ies tot **36.096** — MĂSURAT, aceeași cifră, deci aceeași regulă).
+2. **Afară / semn** după subiectele bibliotecarilor (LCSH): conținut pentru adulți, de ură (§5); subiecte delicate → semn.
+3. **Traducerile:** o carte dintr-o literatură străină (clasele PA, PG, PH, PJ, PK, PL, PQ, PT, sau subiect „Translations
+   into English”) fără traducător scris în catalog → afară (HOTARARI, e25-p 3).
+4. **Treapta 7, scrisul:** subiectul **începe** cu: letter writing, rhetoric, composition, style, report writing, authorship,
+   public speaking, oratory, elocution, debates, journalism — și nu e roman, istorie, izvoare, anecdote sau umor.
+5. **Clasa de bibliotecă** (LoCC, pusă de bibliotecarii lor): prima clasă a cărții care are rând în potrivire; o subclasă
+   nescrisă se ia după litera ei (DA → D). Literatura (P*) se împarte după formă (umor, copii, teatru, poezie, proză, alte).
+   La clasele de limbi mici (PB–PM), o carte fără „language” în subiecte e literatură tradusă (proba 11).
+
+## 4. Cât e pe fiecare raft (MĂSURAT în catalog; cuvintele SOCOTIT)
+| raft | cărți | | raft | cărți |
+|---|---|---|---|---|
+| t6-biologie | 723 | | t11-literatura-proza | 9.862 |
+| t6-stiinta-generala | 124 | | t11-literatura-copii | 3.151 |
+| t6-pamant-clima | 110 | | t11-literatura-alte (eseuri, scrisori, critică) | 1.919 |
+| t6-astronomie | 106 | | t11-literatura-poezie | 1.483 |
+| t6-fizica | 86 | | t11-literatura-teatru | 729 |
+| t6-anatomie-fiziologie | 52 | | t11-literatura-tradusa (proză 808, alte 238, poezie 136, teatru 106) | 1.288 |
+| t6-chimie | 45 | | t11-religie-teologie (**Î43 c**) | 1.840 |
+| **treapta 6** | **1.246** | | t11-jocuri-umor | 788 |
+| t7-limba-engleza (gramatici, dicționare, abecedare) | 112 | | t11-arta-arhitectura | 667 |
+| t7-scris-retorica | 71 | | t11-filosofi-clasici | 436 |
+| **treapta 7** | **183** | | t11-muzica | 249 |
+| | | | t11-povesti-folclor | 135 |
+| | | | t11-lingvistica | 46 |
+| | | | **treapta 11** | **22.593** |
+Celelalte (doar numărate, pentru pașii lor): t3 7.016 · t9 1.602 · t10 1.148 · t2 188 · t4 64 · t5 21 · reviste vechi deoparte
+610 · fără raft (clasa Z: cărți despre cărți, tipar; AZ, AS, AM) 190 · afară 919 · semn 316. Total **36.096**.
+Lista (doar numere: `Text#`, raft, anul morții): `manifeste/gutenberg-en-rafturi.tsv` (26.057 de rânduri: treptele 6, 7,
+11, afară, semn). Lista întreagă (toate treptele, 36.096) se reface pe TUF cu același program: SHA-256
+`6dc04860349a57a9c7cbd707c0a5ec0b096acc3260f0a214e54bfe63041d0e8c` (MĂSURAT).
+
+**Cuvintele (SOCOTIT):** proba de 36 de cărți (luate la întâmplare pe grupe, sămânța 20261225): 35 au text simplu, 33 trec
+de `gutenberg_text` (1 fără semnele de început/sfârșit, 1 sub 2.000 de cuvinte), **2.289.967 de cuvinte păstrate**
+(MĂSURAT). Media pe carte: științe 67.771 (10 cărți), scris 71.755 (4), literatură 77.804 (13), restul treptei 11 52.294 (6).
+Înmulțit cu cărțile și cu 33/36: **treapta 6 ~77 mil., treapta 7 ~12 mil., literatura ~1,31 miliarde, restul treptei 11
+~0,20 miliarde de cuvinte** — grosier (probe mici, cărți foarte inegale: de la 3.100 la 153.901 de cuvinte).
+
+## 5. Probele citite de mine
+**A. Așezarea (titlu, clasă, subiecte; e raftul potrivit?)** — 30 de cărți la întâmplare pe raft:
+| proba | rezultat | ce era greșit | ce am schimbat |
+|---|---|---|---|
+| treapta 6 | **30/30** pe raftul bun | 2 sunt vieți de oameni de știință (Darwin, Huxley), nu știință; **4 cu idei depășite** (Pământul gol pe dinăuntru, „urmele Creatorului” contra evoluției, culorile lui Goethe, *Micrographia* din 1665) | nimic (vezi Î43 b) |
+| treapta 7, proba 1 | **24/30** | „authorship” prindea cearta despre cine a scris piesele lui Shakespeare, romane despre scriitori, o biografie, discursurile lui Lincoln | „conține” → „începe cu”, fără romane |
+| treapta 7, proba 2 | **25/30** | scrisorile familiei Paston (sec. XV, izvoare de istorie: 4), o carte de critică | fără „-- history / -- sources / -- anecdotes” |
+| treapta 7, proba 3 | **28/30** | o culegere de povestiri umoristice, amintiri cu povestiri; după probă am mai văzut un roman pentru copii | fără „-- humor”, fără „juvenile fiction” |
+| treapta 11 | **39/40** | memoriile lui Mistral (tradus din provensală, clasa PC) la lingvistică | PB–PM fără „language” → literatură tradusă |
+
+**B. Textul (30 de paragrafe la întâmplare din cele 33 de cărți curățate):** **26 curate**, 4 cu resturi (două trimiteri
+de bibliografie, un titlu „ILLUSTRATIONS”, un rând de tipografie „NEW HAVEN:”), 0 altă limbă, 0 bănuială de text generat
+sau tradus automat, 0 dubluri, 0 greșite. **26/30 e sub 9/10** → raftul nu e gata. Regula de încercat data viitoare (în
+`gutenberg_text`, cu proba repetată): paragraful scurt care e doar un titlu cu majuscule, un loc de tipar urmat de „:” sau o
+trimitere „Vol. … p. …” iese. Nu o scriu acum: atinge unealta și cere martorul ei.
+
+## 6. Ce rămâne
+- **Î43** (părerea centrului): semnele (rase, sclavie, sex), vechimea științei, religia, revistele de umor din anii '20.
+- Regula de la §5 B în `gutenberg_text` și proba a doua; apoi rețeta de aducere pe TUF (peste 5 GB → aprobare, punctul 7),
+  în felii: întâi treapta 6 și 7 (mici), apoi literatura.
+- Ordinea de citire pentru cititori: treapta 7 întreagă (183 de cărți), treapta 6 întreagă; literatura doar pe probă.

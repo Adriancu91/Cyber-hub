@@ -1,0 +1,162 @@
+# Potrivirea „clasa de bibliotecă / subiect → raft” pentru Project Gutenberg în engleză (catalog 11.2), scrisă de sesiunea biblioteca, 25 dec 2026.
+# Programul: biblioteca/retete/gutenberg-en/rafturi_en.py (martor Python, rulat o dată peste pg_catalog.csv). Fișa: biblioteca/rafturi/gutenberg-en.md.
+# Rafturile: „tN-nume” = treapta N din biblioteca/HARTA.md (aceleași nume ca în wikipedia_ro.tsv unde există).
+# Felurile (coloana 2):
+#   afara    = subiectul (un rând din „Subjects”, fără deosebire de litere mari) conține valoarea → cartea iese (raftul din col. 1 = motivul);
+#   semn     = la fel, dar cartea nu iese: primește un semn și stă deoparte până răspunde centrul;
+#   scris    = subiectul ÎNCEPE cu valoarea și nu are „fiction (și juvenile fiction) / -- history / -- sources / -- anecdotes / -- humor” → raftul de scris al treptei 7 (are întâietate față de clasă);
+#   forma    = doar pentru cărțile de literatură (clasa P*, afară de P, PE și limbile de mai jos): forma după subiect, în ordinea rândurilor;
+#   clasa    = clasa de bibliotecă (coloana „LoCC”, scrisă de bibliotecarii lor) → raft. Se ia PRIMA clasă a cărții care are rând aici.
+# Clasele „LoCC” sunt ale sistemului public de clasificare al Bibliotecii Congresului SUA; în catalogul Gutenberg au două litere.
+#
+# == 1. Afară (punctul 3 din CLAUDE.md: conținut pentru adulți, de ură; doar se numără) ==
+AFARA-adulti	afara	erotic
+AFARA-adulti	afara	pornograph
+AFARA-adulti	afara	obscene
+AFARA-ura	afara	antisemitic literature
+AFARA-ura	afara	slavery -- justification
+AFARA-ura	afara	ku klux klan
+AFARA-ura	afara	eugenics
+AFARA-ura	afara	white supremacy
+#
+# == 2. Semn (stau deoparte până la părerea centrului: Î43) ==
+SEMN-rasa	semn	race relations
+SEMN-rasa	semn	racism
+SEMN-rasa	semn	black race
+SEMN-rasa	semn	slavery
+SEMN-rasa	semn	phrenology
+SEMN-sex	semn	sex instruction
+SEMN-sex	semn	sexual
+SEMN-sex	semn	contraception
+#
+# == 3. Treapta 7: scrisul (după subiect, înaintea clasei; proba 1: 24/30 cu „conține” → „începe cu”; proba 2: 25/30 → fără istorie, izvoare, anecdote) ==
+t7-scris-retorica	scris	letter writing
+t7-scris-retorica	scris	rhetoric
+t7-scris-retorica	scris	english language -- composition
+t7-scris-retorica	scris	english language -- rhetoric
+t7-scris-retorica	scris	english language -- style
+t7-scris-retorica	scris	report writing
+t7-scris-retorica	scris	authorship
+t7-scris-retorica	scris	public speaking
+t7-scris-retorica	scris	oratory
+t7-scris-retorica	scris	elocution
+t7-scris-retorica	scris	debates and debating
+t7-scris-retorica	scris	style, literary
+t7-scris-retorica	scris	journalism
+#
+# == 4. Forma literaturii (treapta 11), în ordine: primul rând potrivit câștigă ==
+t11-jocuri-umor	forma	wit and humor
+t11-jocuri-umor	forma	humorous
+t11-literatura-copii	forma	juvenile
+t11-literatura-teatru	forma	drama
+t11-literatura-teatru	forma	comedies
+t11-literatura-teatru	forma	tragedies
+t11-literatura-teatru	forma	tragicomedy
+t11-literatura-poezie	forma	poetry
+t11-literatura-poezie	forma	poems
+t11-literatura-poezie	forma	sonnets
+t11-literatura-poezie	forma	ballads
+t11-literatura-poezie	forma	epic
+t11-literatura-proza	forma	fiction
+t11-literatura-proza	forma	short stories
+t11-literatura-proza	forma	novel
+#   (literatura fără niciuna din formele de sus: PZ → proză; restul → t11-literatura-alte: eseuri, scrisori, critică, culegeri)
+#
+# == 5. Clasele ==
+# --- treapta 6: științele ---
+t6-stiinta-generala	clasa	Q
+t6-astronomie	clasa	QB
+t6-fizica	clasa	QC
+t6-chimie	clasa	QD
+t6-pamant-clima	clasa	QE
+t6-pamant-clima	clasa	GB
+t6-pamant-clima	clasa	GC
+t6-pamant-clima	clasa	GE
+t6-biologie	clasa	QH
+t6-biologie	clasa	QK
+t6-biologie	clasa	QL
+t6-biologie	clasa	QR
+t6-anatomie-fiziologie	clasa	QM
+t6-anatomie-fiziologie	clasa	QP
+# --- treapta 7: limba engleză ---
+t7-limba-engleza	clasa	PE
+# --- treapta 11: cultură și creație ---
+t11-literatura	clasa	PN
+t11-literatura	clasa	PR
+t11-literatura	clasa	PS
+t11-literatura	clasa	PZ
+t11-literatura-tradusa	clasa	PA
+t11-literatura-tradusa	clasa	PG
+t11-literatura-tradusa	clasa	PJ
+t11-literatura-tradusa	clasa	PK
+t11-literatura-tradusa	clasa	PL
+t11-literatura-tradusa	clasa	PQ
+t11-literatura-tradusa	clasa	PT
+t11-literatura-tradusa	clasa	PH
+t11-lingvistica	clasa	P
+# PB, PC, PD, PF, PM: dacă niciun subiect nu pomenește „language”, cartea e literatură tradusă (proba 11: Mistral, PC)
+t11-lingvistica	clasa	PB
+t11-lingvistica	clasa	PC
+t11-lingvistica	clasa	PD
+t11-lingvistica	clasa	PF
+t11-lingvistica	clasa	PM
+t11-arta-arhitectura	clasa	N
+t11-arta-arhitectura	clasa	NA
+t11-arta-arhitectura	clasa	NB
+t11-arta-arhitectura	clasa	NC
+t11-arta-arhitectura	clasa	ND
+t11-arta-arhitectura	clasa	NE
+t11-arta-arhitectura	clasa	NK
+t11-arta-arhitectura	clasa	NX
+t11-arta-arhitectura	clasa	TR
+t11-muzica	clasa	M
+t11-muzica	clasa	ML
+t11-muzica	clasa	MT
+t11-filosofi-clasici	clasa	B
+t11-filosofi-clasici	clasa	BD
+t11-filosofi-clasici	clasa	BH
+t11-filosofi-clasici	clasa	BJ
+t11-religie-teologie	clasa	BL
+t11-religie-teologie	clasa	BM
+t11-religie-teologie	clasa	BP
+t11-religie-teologie	clasa	BQ
+t11-religie-teologie	clasa	BR
+t11-religie-teologie	clasa	BS
+t11-religie-teologie	clasa	BT
+t11-religie-teologie	clasa	BV
+t11-religie-teologie	clasa	BX
+t11-povesti-folclor	clasa	GR
+t11-jocuri-umor	clasa	GV
+# --- celelalte trepte (alt pas; doar numărate aici) ---
+t3-alte	clasa	AC
+t3-alte	clasa	AE
+t3-alte	clasa	AG
+t3-alte	clasa	AY
+t3-alte	clasa	C
+t3-alte	clasa	CB
+t3-alte	clasa	CC
+t3-alte	clasa	CS
+t3-alte	clasa	CT
+t3-alte	clasa	D
+t3-alte	clasa	E
+t3-alte	clasa	F
+t3-alte	clasa	G
+t3-alte	clasa	GA
+t3-alte	clasa	GF
+t3-alte	clasa	GN
+t3-alte	clasa	GT
+t4-alte	clasa	QA
+t5-alte	clasa	BC
+t9-alte	clasa	BF
+t9-alte	clasa	H
+t9-alte	clasa	J
+t9-alte	clasa	K
+t9-alte	clasa	L
+t10-alte	clasa	R
+t10-alte	clasa	S
+t10-alte	clasa	T
+t10-alte	clasa	U
+t10-alte	clasa	V
+t2-alte	clasa	TX
+t2-alte	clasa	TT
+REVISTE-deoparte	clasa	AP
