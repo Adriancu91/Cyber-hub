@@ -137,3 +137,15 @@ continuă de unde a rămas (EC1-3, locul 2 la `e25-revizie-os`). Nimic nou în n
 
 Cu cele 5 din tura a cincea, **toate cele 20 de scenarii ale lui `aplica-toate.sh` au trecut pe forma cu R15-1 + R16-2 + R16-1**. Pe `432463b0` QEMU nu l-am rulat:
 P6-610 schimbă doar `tools/verifica-rand.py` și două documente. Rămâne a voastră întrebarea 2 (R16-1 înaintea legărilor).
+
+## A șaptea tură (25 dec, 03:55–04:26, baza `09b9240d`): P6-611 a pus în `main` trei reparații ale revizorului
+`main` = `09b9240d` (P6-611 `39556887`: R14-1 + R10-1 + R10-3 în `gpu_i14.rs`; restul documente). Predicția: `PREDICTIE-TURA7.md`. Legările: **neschimbate**.
+
+| Proba | Rezultat |
+|---|---|
+| `432463b0` + R10-1, R10-3, R14-1 ale revizorului, față de `09b9240d` | `gpu_i14.rs` identic la octet: cele trei **nu se mai aplică** |
+| restul lanțului pe `09b9240d`: R5-1, R8-1, R8-2, R16-1 (`e25-revizie-os/reparatii-5/`) | se aplică toate patru |
+| `aplica-toate.sh --fara-qemu --cu-memoria` peste ele | **`TOATE TREC`**, 13 legări, 45 / 116 / 108 = baza, 184 s |
+| QEMU: `lansator`, `desface`, `kronos-note-ec1` | 3 / 3 trec la prima rulare; celelalte 17 nu le-am rulat din nou (P6-611 atinge doar drumul de antrenare pe placă, pe care nicio legare nu-l atinge) |
+
+**Pe `09b9240d`, ordinea pentru voi:** R5-1, R8-1, R8-2, R16-1 (cu commit), apoi `aplica-toate.sh`. Întrebarea 1: da, pe `09b9240d`. Întrebarea 2 rămâne a voastră.
