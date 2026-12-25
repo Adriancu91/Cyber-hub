@@ -1,30 +1,31 @@
 # Stare: Biblioteca lui Kronos (`biblioteca`)
-**Actualizat:** 2026-12-25 20:53 (ora României) · **de:** sesiunea biblioteca (tura a douăzecea)
+**Actualizat:** 2026-12-26 00:50 (ora României) · **de:** sesiunea biblioteca (tura a douăzeci și una)
 
 ## Acum
-- **Golurile din conversația v0 (proba 23 / 30, GAURA 5): nici sita, nici sursa — desfacerea veche a lui `discutii`.**
-  Firele au fost scoase pe 24 dec cu `wikitext::desface`, care pierde fără urmă șabloanele, formulele și codul; cititorii
-  le-au citit înainte de codul `GAURA`. Pe cele 5 fluxuri de probă (MĂSURAT): **17 / 86 fire (19,8 %, 45 % din cuvinte)**
-  pierd ceva față de desfacerea plină (nume de formate scrise de om, cod, formule). Euristica `LACUNE` prinde 0 / 17.
-  **Regula `GAURA_DESFACERE`** (scrisă înainte de TUF): afară firul cu orice text altfel între desfacerea veche și cea
-  plină. Unealta: `aduna_set` 0.3.0 (`gauri_fire` + `--gauri`, 11 teste + proba cap-coadă). Fișa: `rafturi/discutii.md` §9.
-- **Taskmaster-1 scris** (Î40 (1), strict): `unelte/dialog_tm1`, la octet cu martorul; **4.295 de dialoguri, 769.903 de
-  cuvinte**; probe 26 / 30 și 29 / 30 (55 / 60). `rafturi/discutii.md` §8c.
+- **Conversația v0.1: gata de rulat.** Opțiunea `discutii --desfacere plin` a lui `e25-pachete` (plin v6), încercată
+  neschimbată pe cele 5 fluxuri de probă: fără opțiune ieșirea e la octet cea veche; cu ea, `gauri_fire` dă **exact**
+  ce măsurasem (17 / 86 fire, 45,25 % din cuvinte, aceleași id-uri). Pe toată arhiva `e25-pachete` a măsurat 2.131 /
+  9.230 fire cu alt text (23,1 %, în predicția mea de 12–28 %). `aduna_set` **0.3.1**: numără și titlurile schimbate,
+  fără să schimbe lista. Rețeta `retete/conversatie-ro/RETETA.md` §v0.1 are acum comanda §O3, sumele și verificările.
+- **Taskmaster-1 scris: GATA** (Î48 a; sumele Laboratorului la octet cu rețeta). `rafturi/discutii.md` §8d.
+- **Taskmaster-3** (Î41): `unelte/dialog_tm1` 0.2.0 (`dialog_tm3`, la octet cu martorul); pe 3 fișiere din 20 rămân
+  1.325 / 3.563 dialoguri (MĂSURAT), ~1,74 mil. cuvinte pe toate (SOCOTIT); probe 25, 24, **28 / 30** (regulile îndreptate
+  după primele două: resturi `\r`, rostirea `TRUE`, vârstele M5b). `rafturi/discutii.md` §8e.
 
 ## Ce oferă proiectul celorlalți
-- **PREDARE → kronos:** raftul **„literatură veche RO”** (Wikisource RO v1; Î47 a): `raft/curat.jsonl` pe TUF, SHA-256
-  `edc0bdea…8668`, **8.902 texte, 15.510.960 de cuvinte**, proba 30 / 30; 8.130 erau deja la Kronos (aceleași, mai curate). `rafturi/wikisource-ro.md` §8.
-- **PREDARE → e25-pachete (prin centru):** în `discutii`, opțiunea `--desfacere plin` (cu `--formule latex --cod pastrat`),
-  oprită implicit; plus `{{f|X}}` / `{{tl|X}}` → `{{X}}`, `{{ill2|A|…}}` → `A`, `[http://…]` fără etichetă → adresa
-  (`rafturi/discutii.md` §9, cu locul din `discutii.rs`).
-- **PREDARE → centru (fără descărcare, după opțiunea de mai sus):** `retete/conversatie-ro/RETETA.md` §„v0.1” —
-  `discutii --desfacere plin`, `gauri_fire`, setul cu `--gauri`, proba de 30 cu sămânța 20261227. Predicția: 12–28 % din
-  fire pe listă, A pierde 15–30 % din texte, toate cele 5 GAURA ale probei pe listă.
-- **PREDARE → centru (rețetă sub 1 GB):** `retete/dialog-en/RETETA-TM1.md` (5 fișiere, 66 MB, CC BY 4.0, sumele la octet).
+- **PREDARE → kronos:** raftul `dialog-en` „Taskmaster-1 scris” — `raft/dialoguri.jsonl` pe TUF (`7c05e8da…ae7dd`),
+  4.295 de dialoguri, 769.903 de cuvinte, engleză, CC BY 4.0 (README cu autorii lângă date). `rafturi/discutii.md` §8d.
+- **PREDARE → kronos (din 25 dec, rămâne):** „literatură veche RO” (Wikisource RO v1), `rafturi/wikisource-ro.md` §8.
+- **PREDARE → centru (fără descărcare):** `retete/conversatie-ro/RETETA.md` §„v0.1” — §O3, `gauri_fire`, setul cu
+  `--gauri`, proba de 30 cu sămânța 20261227; oprire dacă lipsește din listă măcar unul din cele 5 fire GAURA.
+- **PREDARE → centru (rețetă sub 1 GB):** `retete/dialog-en/RETETA-TM3.md` (21 de fișiere, 313 MB, CC BY 4.0).
+- **Pentru v1 (prin centru, la `e25-pachete`):** `{{f|X}}` / `{{tl|X}}` → `{{X}}`, `{{ill2|A|…}}` → `A`, `[http://…]` →
+  adresa n-au venit în plin v6 (23 de `[…]` rămase pe fluxuri); trebuie abia la întoarcerea firelor la citit.
 
 ## Urmează
-- Conversația v0.1 (după `e25-pachete`), apoi v1 (`anonimizeaza`); proba Taskmaster-3 (Î41); Biblia 1688 (Î19).
+- Cifrele v0.1 de pe TUF și proba nouă; apoi v1 (`anonimizeaza`); Biblia 1688 (Î19).
 
 ## Blocaje
-- Aștept centrul (un rând, cu recomandarea mea): **Î48** Taskmaster-1 scris gata (55 / 60) → recomand (a) da;
-  **Î42** FAA → a lui Adrian, „nu” până atunci. Pe larg: `biblioteca/INTREBARI.md`.
+- Aștept centrul (un rând, cu recomandarea mea): **Î49** Taskmaster-3 — regula nouă M5b (vârste) și raftul gata
+  (28 / 30 pe regulile finale, 91 % SOCOTIT pe 90) → recomand (a) da la amândouă; **Î42** FAA → a lui Adrian, „nu” până
+  atunci. Pe larg: `biblioteca/INTREBARI.md`.

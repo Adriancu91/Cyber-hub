@@ -1,1 +1,1 @@
-ocupat · început 2026-12-26 00:36 · sarcina: conversația v0.1 cu discutii --desfacere plin (e25-pachete); Î48 în HOTARARI · estimat gata: 02:30
+liber · terminat 2026-12-26 00:50 · următorul pas: cifrele v0.1 de pe TUF și proba nouă; răspunsul la Î49; apoi v1 (anonimizeaza) sau Biblia 1688 (Î19)
