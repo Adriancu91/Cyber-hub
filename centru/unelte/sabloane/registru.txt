@@ -1,0 +1,3 @@
+# rândul din registru — `DECIZII.md`, „Decizii noi” (cea mai nouă jos). Vorbele lui Adrian se pun ÎNTREGI, între ghilimele, niciodată rezumate.
+# câmpuri: ora (când a scris centrul) · cine (Adrian / „centrul, în locul lui Adrian (împuternicirea …)”) · ora_lui · vorbele · la (întrebarea) · aplicat (unde) · inlocuieste (opțional)
+- {ora} · {cine} · **{ora_lui} „{vorbele}”** — la: {la}. Pus în lucru: {aplicat}.{inlocuieste_txt}

@@ -1,0 +1,3 @@
+# trezirea de poștă — un rând; ordinul întreg stă O SINGURĂ DATĂ în nota din hub (nu se copiază în mesaj)
+# câmpuri: ora · fel (ORDIN / RĂSPUNS / DE ȘTIUT / VESTE) · titlu (≤ 12 cuvinte) · nota (calea + titlul ei) · fa (≤ 25 de cuvinte, opțional) · raspuns
+Centrul, {ora} — {fel}: {titlu}. Nota întreagă: {nota}.{fa_txt} Răspunsul: {raspuns}.
