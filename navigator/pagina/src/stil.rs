@@ -2678,7 +2678,12 @@ impl Styles {
         if property == "outline-style" && self.pointed.visible && self.pointed.at == Some(el) && !self.found(p, el, property, "").iter().any(|f| f.1[f.2].decls.iter().any(|d| d.0 == property)) && !attr(p, el, "style").is_some_and(|t| t.contains("outline")) {
             return Some("auto".into());
         }
-        self.look(p, el, property, true).map(|v| if v == INVALID { String::new() } else if crate::inlocuire::tainted(&v) { crate::inlocuire::clean(&v) } else { v })
+        let v = self.look(p, el, property, true).map(|v| if v == INVALID { String::new() } else if crate::inlocuire::tainted(&v) { crate::inlocuire::clean(&v) } else { v });
+        // (The root's box is always a block one: CSS Display 3, 2.7.)
+        if property == "display" && p.parent(el).and_then(|d| p.kind(d)) == Some(NodeKind::Document) {
+            return v.map(|d| blockified(&d));
+        }
+        v
     }
     fn look<P: Pagina>(&mut self, p: &P, el: Node, property: &str, base: bool) -> Option<String> {
         let reg = self.registration(p, el, property);
@@ -2869,6 +2874,8 @@ impl Styles {
                 _ => said,
             };
             match said {
+                // (`root` is said by the sheet of the browser, not the initial value.)
+                Some("initial") if property == "view-transition-name" => return Some("none".into()),
                 Some("initial") => return init(p, x),
                 // (No sheet of the browser is known here: going back to it is going back to nothing said.)
                 Some("unset" | "revert" | "revert-layer" | "revert-rule") if !inherits => return init(p, x),
@@ -2948,6 +2955,21 @@ impl Styles {
             above = true;
         }
         init(p, el)
+    }
+}
+
+/// The box of a display as a block one ("blockify", CSS Display 3, 2.7).
+fn blockified(d: &str) -> String {
+    let w = d.trim().to_ascii_lowercase();
+    match w.as_str() {
+        "inline" | "inline-block" | "contents" | "run-in" | "inline flow" | "inline flow-root" | "ruby" | "ruby-base" | "ruby-text" | "ruby-base-container" | "ruby-text-container" => "block".into(),
+        "inline-table" | "inline table" => "table".into(),
+        "inline-flex" | "inline flex" => "flex".into(),
+        "inline-grid" | "inline grid" => "grid".into(),
+        "inline list-item" | "inline flow list-item" => "list-item".into(),
+        "inline math" => "block math".into(),
+        _ if w.starts_with("table-") => "block".into(),
+        _ => d.to_string(),
     }
 }
 

@@ -4647,3 +4647,12 @@ fn math_depth_and_style() {
         console.log(['a', 'b', 'c', 'd', 'e'].map((x) => c(x).mathDepth).join(' ') + ' ' + c('a').mathStyle)</script>");
     assert_eq!(lines(&mut p), ["5 6 -10 5 12 compact"]);
 }
+
+#[test]
+fn the_root_is_a_block() {
+    // CSS Display 3, 2.7: the root's box is a block one; `initial` is not what the browser's sheet says.
+    let mut p = styled("<style>:root { display: inline-flex; view-transition-name: initial }</style><script>\
+        const c = getComputedStyle(document.documentElement); console.log(c.display + ' ' + c.viewTransitionName);\
+        document.documentElement.style.display = 'contents'; console.log(c.display)</script>");
+    assert_eq!(lines(&mut p), ["flex none", "block"]);
+}
