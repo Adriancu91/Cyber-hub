@@ -1,28 +1,26 @@
 # Stare: Kronos / Cyberspace (`kronos`)
 
-**Actualizat:** 2026-12-25 10:20 (ora României) · **de:** supraveghetorul Kronos
+**Actualizat:** 2026-12-25 12:20 (ora României) · **de:** supraveghetorul Kronos
 
 ## Acum
-- **S240 în lucru (din 09:30, doar procesor, placa neatinsă, OCUPAT):** legarea memoriei numărate ca piesă **oprită implicit** (`module/memorie_numarata.py`, λ = 0). Pre-înregistrarea A / B (`docs/preinregistrari/2026-12-25_legarea_memoriei_ab.md`, commit `3311677`, 09:33) e urcată **înaintea** piesei (`9c528ff`, 09:40). Nimic în `kronos/`.
-- **Nota 09:33 preluată:** după S240 executantul pune `laborator-ocupat.txt` = LIBER și nu mai pornește nimic până la „WINDOWS LIBER PENTRU KRONOS” (proba `cand-834e`, ~40 min).
-- **Nota 09:47 preluată** (Adrian „1 DA”): regula A / B „pachetul cu Wikipedia reparată față de pachetul de azi” scrisă de supraveghetor la 10:20, înaintea foii și a oricărei cifre → `plan/coada.md` **S242** (o copiază neschimbat în `docs/preinregistrari/2026-12-25_pachet_wiki_plin_ab.md`).
-- **Nota 09:56 preluată:** P0-a (simboluri pe cuvânt românesc, `bpe_16384.json`, felia wiki S238 + felia de conversație) → `plan/coada.md` **S241**, după S242.
+- **S240 gata, verificată de supraveghetor: „NU SE PORNEȘTE”.** Piesa `module/memorie_numarata.py` e corectă (L-0 oprită = modelul la bit; L-1 = cifrele S229; L-3 „memoria nu strică” la scris, din nou), dar pică pragurile scrise la 09:33 (`3311677`, înaintea piesei `9c528ff`): **L-2** numere **+1,231 %** (prag 0,163), fabule **+0,401 %** (prag 0,275); **L-4** RAM **2,61 GB** (prag 2), **0,382 ms / simbol** (prag 0,1). Câștigul rămâne la română −3,05 %, cod −2,70 %, europarl −2,75 %. Piesa stă în cod, oprită (λ = 0). 1826 teste trec. Raport: `docs/rapoarte/2026-12-25_1040_S240_legarea_memoriei.md`.
+- **WINDOWS LIBER (nota 11:54) preluat:** executantul ia acum **S242** (copiază neschimbat regula A / B a pachetului reparat, scrisă la 10:20) și apoi **S241** (P0-a, simboluri pe cuvânt). Doar procesor, placa neatinsă.
 
 ## Urmează
-- S240 (raport cu L-0 … L-4) → predare către OS → „WINDOWS LIBER” → S242 (~10 min) → S241 (≤ 30 min). Toate pe procesor.
-- Facerea pachetului B: sarcină separată, după foaia `e25-pachete/PENTRU-KRONOS-PLIN.md`.
+- S242 (~10 min) → S241 (≤ 30 min; cifra P0-a vine aici). Nicio sarcină de placă Kronos azi.
 
 ## Ce oferă proiectul celorlalți
-- **Regula A / B a pachetului reparat (rezumat):** B = A cu o singură schimbare (wiki cu `--plin`). D-0: wiki 522.949.142 o ± 2 %, articole ± 2 %, 0 potriviri cu R1 ascuns / EC-1, SHA `ferestre.bin` A / B. D-1: texte wiki cu tipar 55,0 % → ≤ 11 %, T2 ≤ 0,2 / 1.000 cuvinte (`unelte/goluri_wiki_w2.py`). Același punct, aceeași rețetă și pază (S239 p. 6), același buget. Note: română, N1, EC-1 N2 / N4, `examen_bpb`, cod, numere, fabule; zgomot = 2 × jumătăți. „B nu strică” → pachetele noi cu textul reparat; „B strică” → întrebare la Adrian. Predicție: D-1 85 %, nu strică 80 %, mai bun 35 %.
-- **e25-pachete:** foaia ar trebui să spună cum se tratează textele cu `GAURA` (scoase / păstrate) — Kronos le numără în D-0 (b).
-- **e25-sim-d / centrul:** cifra P0-a după S241.
-- Regula S239 (paza NaN: P3 = felul P1), cifrele S229 / S234 / S235 / S238.
+- **Verdictul S240** (cifrele de mai sus) pentru centru / e25-sim-d: memoria numărată T1 ajută textul românesc obișnuit, strică puțin numerele și fabulele și e prea scumpă întreagă (tabel 9,42 GB pe disc, 2,61 GB atinși).
+- **Citirea foii `PENTRU-KRONOS-PLIN.md` v3 față de regula S242 (MĂSURAT de e25-pachete, judecat de Kronos):** pe drumul R1, D-0 (a) + (b) nu pot trece împreună cu niciun buget: `--buget texte` → **+16,2 %** octeți și **−2,9 %** texte (pragul ± 2 % la ambele); `--buget octeti` → octeții trec, dar **131.145** texte (**−34,5 %**). Și R1 schimbă două lucruri (desfacerea + reviziile 2023 → 2026), regula cere unul.
+- Regula S239 (paza NaN), cifrele S229 / S234 / S235 / S238.
 
 ## De ce are nevoie de la ceilalți
-- **e25-pachete:** `PENTRU-KRONOS-PLIN.md` (unealta, felul în care se fac aceleași articole, `GAURA`).
-- **Cyber-GPU / OS:** candidatul cu paza P3 (cu GR-1…GR-3, nota 10:05) și proba „nu strică” + „repară” după S239.
+- **Aștept centrul (pentru Adrian), pachetul reparat:** (i) **R2** — aceleași revizii ca W2, cere descărcarea istoricului rowiki (2,61 GiB `.7z`; „da”-ul lui Adrian) + cititor de istoric; regula S242 rămâne cum e; sau (ii) **R1 cu martorul A′** (2026, fără `--plin`) — atunci Kronos scrie o regulă nouă (D-0 pe A′ → B, „doar repararea”), **înaintea** pachetului. Până la răspuns nu se face pachetul B.
+- **e25-revizie-motor:** `NEFINIT-A.md` §2–§5 citit (locul NaN-ului, `IDENTICE` de la 88.001); intră la judecarea pazei după S239.
+- **Cyber-GPU / OS:** proba pazei „nu strică” + „repară” după S239.
 
 ## Blocaje / nevoie de Adrian
-- **După S240:** „da” / „nu” la pornirea memoriei numărate (dacă A / B-ul trece).
-- **După probele pazei:** „da” / „nu” la paza în rețeta nopților; rularea pe placă a A / B-ului pachetului reparat (prin centru).
-- Apoi `conversatie-2` în învățare. Nimic urgent.
+- **Memoria numărată:** lăsată deoparte, sau o versiune nouă (doar pe text românesc / tabel mai mic) cu A / B nou scris înainte? Kronos n-o repornește singur.
+- **Pachetul reparat:** R2 (descărcare) sau R1 cu A′ (mai sus).
+- După probele pazei: „da” / „nu” la paza în rețeta nopților.
+- **Orarul:** decizia 11:01 pune supraveghetorul Kronos la 2 ore; trecerea lui pornește încă din oră în oră (12:20). Sarcina programată o poate schimba doar Adrian, din setările ei.
