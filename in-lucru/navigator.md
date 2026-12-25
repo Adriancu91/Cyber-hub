@@ -1,1 +1,1 @@
-ocupat · început 2026-12-25 06:22 · sarcina: N3b, lotul B6 (palette-mix, @font-palette-values, font-synthesis, revert în @keyframes) · estimat gata: 09:00
+liber · terminat 2026-12-25 07:50 · următorul pas: N3b, B6 — revert în @keyframes (foaia navigatorului), font-width ca nume adevărat, @scope din foi construite și din <link>

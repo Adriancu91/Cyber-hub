@@ -10,7 +10,20 @@ Planul și pragurile: `navigator/js/docs/PLAN-N3b.md` (aprobat de centru, C-199,
 - Comanda, din `navigator/pagina/`: `cargo run --release --example wpt -- <copia WPT> dom/nodes`.
 - Pragurile: B1 = `dom/nodes` ≥ 50 %; B2 = `dom/events` ≥ 50 %.
 
-## Ultima măsurătoare (25 dec 2026, sesiunea 66)
+## Ultima măsurătoare (25 dec 2026, sesiunea 67)
+Șase loturi (rândurile în „Loturile”): partea 229 (`palette-mix()`), 230 (`@font-palette-values`), 231 (`font-synthesis`), 232 (`@font-feature-values`), 233 (mărunțișurile literelor), fiecare cu ținta scrisă înainte de cod și atinsă; 234 (`revert` / `all` în cascadă), cu rândul scris **după** cod (greșeala mea, notată acolo), fără țintă.
+
+| Dosar (fără server; programul de la începutul sesiunii, rulat azi cu aceeași copie WPT; cifrele finale rulate singure) | Început | Acum |
+|---|---|---|
+| `css/css-fonts` | 116 / 179 | **140 / 179** |
+| `css/css-cascade` | 78 / 95 | **82 / 95** |
+| `css/cssom`, `css/css-page` | 197, 11 | **198, 12** |
+| `css/css-conditional`, `css/css-values`, `css/css-animations`, `css/css-nesting`, `css/css-mixins`, `css/css-anchor-position`, `css/css-counter-styles`, `css/css-syntax`, `css/css-font-loading`, `css/css-properties-values-api`, `css/css-transitions`, `css/css-variables`, `css/selectors`, `css/css-text`, `css/css-align`, `html/semantics/document-metadata` | 188, 148, 128, 16, 1, 29, 0, 18, 21, 85, 107, 44, 461, 113, 54, 51 | la fel (niciun fișier nou picat în cele 20 de dosare; două fișiere lungi din `css/css-animations` au picat o dată cu mașina plină și trec singure) |
+| test262 | 48 954 / 48 974 | 48 954 / 48 974 (la fel; `cyber_js` neschimbat, măsurat întreg) |
+
+Viteza (setul `viteza`) nu s-a măsurat în sesiunea asta: schimbările ating citirea câtorva proprietăți și reguli CSS și cascada arborelui de probă.
+
+## Măsurătoarea dinainte (25 dec 2026, sesiunea 66)
 Patru loturi, fiecare cu ținta scrisă (rândurile în „Loturile”; la 226 rândul a venit după primul pas, spus acolo): partea 225 (`@import` fără server, cu `scope()`), 226 (descriptorii `@font-face`), 227 (scurtătura `font`), 228 (numele straturilor).
 
 | Dosar (fără server; programul de la începutul sesiunii, rulat azi cu aceeași copie WPT) | Început | Acum |
