@@ -1154,6 +1154,8 @@ function computedOne(el, prop, v, base) {
   if (/^(?:background|mask)-position-[xy]$/.test(prop) && /[a-z]{3}/i.test(v) && !/\(/.test(v)) { const o = axisComputed(v); if (o !== null) v = o; }
   if (word === 'initial' || word === 'unset') { const x = FIRST[prop] ?? INITIAL.get(prop) ?? firstWord(el, prop); if (x !== undefined) return x; }
   if (word === 'currentcolor') { if (prop !== 'color') return styleOf(el, 'color'); const p = hParent(el.id); return p === null || hKind(p) !== ELEMENT ? 'rgb(0, 0, 0)' : styleOf(S(wrap(p)), 'color'); }
+  // (`ex-height` is the basis when none is said: CSS Fonts 5.)
+  if (prop === 'font-size-adjust' && /^ex-height\s/.test(word)) return asciiTrim(v.slice(9));
   if (prop === 'font-size' && Object.hasOwn(SIZE_WORDS, word)) { const p = hParent(el.id), k = SIZE_WORDS[word]; return k > 2 ? `${k}px` : `${short(k * (p === null || hKind(p) !== ELEMENT ? 16 : parseFloat(styleOf(S(wrap(p)), 'font-size')) || 16))}px`; }
   if (GAP_MIX.test(prop) && (/,/.test(v.replace(/\([^()]*\)/g, '')) || /^\s*repeat\(/i.test(v))) { const x = gapMap(v, (t) => computedOne(el, prop, t, base)); if (x !== null) return x; }
   if (/color$|^(?:fill|stroke)$/.test(prop)) { const cur = /currentcolor/i.test(v) ? currentOf(el, prop) : [0, 0, 0, 1], c = hCColor(v, cur[0], cur[1], cur[2], cur[3]); return c === null ? v : c.at(-1)[0] === '#' ? colorText(c) : c.at(-1); }

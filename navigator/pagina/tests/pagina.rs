@@ -4494,3 +4494,19 @@ fn scope_proximity() {
         console.log([x.color, x.zIndex, i.order].join(' '))</script>");
     assert_eq!(lines(&mut p), ["rgb(2, 2, 2) 5 7"]);
 }
+
+#[test]
+fn font_longhands() {
+    // CSS Fonts 4: what may stand together, the shortest writing, and a few computed values.
+    let mut p = styled("<div id=d></div><script>\
+        const s = (k, v) => { d.style[k] = ''; d.style[k] = v; return d.style[k] || '-'; };\
+        console.log([s('fontVariantLigatures', 'no-contextual common-ligatures'), s('fontVariantNumeric', 'lining-nums oldstyle-nums'), s('fontFeatureSettings', '\"dlig\" 1, \"smcp\" on, \"liga\" off'), \
+        s('fontFeatureSettings', '\"aaaaa\"'), s('fontVariationSettings', \"'wght' 100px\"), s('fontLanguageOverride', '\"ENG \"'), s('fontWeight', '0'), s('fontStyle', 'oblique 0deg'), \
+        s('fontSizeAdjust', 'ex-height 0.5'), s('fontFamily', 'cursive serif'), s('fontVariantAlternates', 'styleset(a,b) swash(c)')].join(' | '));\
+        d.style.cssText = 'font-weight: normal; font-feature-settings: \"tnum\", \"hist\"; font-stretch: condensed';\
+        const c = getComputedStyle(d); console.log([c.fontWeight, c.fontFeatureSettings, c.fontStretch].join(' | '))</script>");
+    assert_eq!(lines(&mut p), [
+        "common-ligatures no-contextual | - | \"dlig\", \"smcp\", \"liga\" 0 | - | - | \"ENG\" | - | normal | 0.5 | - | styleset(a, b) swash(c)",
+        "400 | \"hist\", \"tnum\" | 75%",
+    ]);
+}

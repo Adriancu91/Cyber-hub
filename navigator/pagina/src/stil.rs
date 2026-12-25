@@ -1111,6 +1111,72 @@ fn rules_in(t: &str, above: &str, starting: bool, out: &mut Vec<Rule>, depth: u3
     }
 }
 
+/// Is this a `font-style` (CSS Fonts 4: `normal | italic | left | right | oblique <angle>?`)? A bare angle is not.
+fn font_style_ok(v: &str) -> bool {
+    let w: Vec<String> = v.split_ascii_whitespace().map(|x| x.to_ascii_lowercase()).collect();
+    match w.as_slice() {
+        [a] => matches!(a.as_str(), "normal" | "italic" | "oblique" | "left" | "right") || is_wide_keyword(a),
+        [a, b] => a == "oblique" && (["deg", "grad", "rad", "turn"].iter().any(|u| b.strip_suffix(u).is_some_and(|n| n.parse::<f64>().is_ok())) || b.contains('(')),
+        _ => false,
+    }
+}
+/// A number written short (six decimals at most).
+fn fmt_num(n: f64) -> String {
+    let r = (n.abs() * 1e6 + 0.5) as u64 as f64 / 1e6;
+    format!("{}", if n < 0.0 { -r } else { r })
+}
+/// Computed values of the longhands of letters (CSS Fonts 4): `ex-height` is not said in `font-size-adjust`; the widths are
+/// percentages; tags of `font-feature-settings` and `font-variation-settings` once each (the last one), in order.
+fn font_computed(property: &str, v: &str) -> Option<String> {
+    let t = v.trim();
+    match property {
+        "font-size-adjust" => {
+            let low = t.to_ascii_lowercase();
+            low.strip_prefix("ex-height").filter(|r| r.starts_with(char::is_whitespace)).map(|r| r.trim().to_string())
+        }
+        // (A number between 1 and 1000; `normal` is 400.)
+        "font-weight" => match t {
+            "normal" => Some("400".into()),
+            _ => t.parse::<f64>().ok().filter(|n| n.is_finite()).map(|n| fmt_num(n.clamp(1.0, 1000.0))),
+        },
+        // (The angle of `oblique` between -90deg and 90deg; `oblique 0deg` is `normal`.)
+        "font-style" => {
+            let a = t.to_ascii_lowercase();
+            let deg = a.strip_prefix("oblique ")?.trim().strip_suffix("deg")?.parse::<f64>().ok()?;
+            let d = deg.clamp(-90.0, 90.0);
+            Some(if d == 0.0 { "normal".into() } else { format!("oblique {}deg", fmt_num(d)) })
+        }
+        "font-stretch" | "font-width" => Some(
+            match t.to_ascii_lowercase().as_str() {
+                "ultra-condensed" => "50%",
+                "extra-condensed" => "62.5%",
+                "condensed" => "75%",
+                "semi-condensed" => "87.5%",
+                "normal" => "100%",
+                "semi-expanded" => "112.5%",
+                "expanded" => "125%",
+                "extra-expanded" => "150%",
+                "ultra-expanded" => "200%",
+                _ => return None,
+            }
+            .into(),
+        ),
+        "font-feature-settings" | "font-variation-settings" if t.starts_with(['"', '\'']) && !t.contains('(') => {
+            let mut l: Vec<(String, String)> = Vec::new();
+            for item in cut(t, ',') {
+                let item = item.trim();
+                let q = item.chars().next()?;
+                let end = item[1..].find(q)? + 1;
+                let (tag, rest) = (&item[1..end], item[end + 1..].trim());
+                l.retain(|x| x.0 != tag);
+                l.push((tag.to_string(), rest.to_string()));
+            }
+            l.sort();
+            Some(l.iter().map(|(t, r)| if r.is_empty() { format!("\"{t}\"") } else { format!("\"{t}\" {r}") }).collect::<Vec<_>>().join(", "))
+        }
+        _ => None,
+    }
+}
 /// The element of a document.
 fn element_of<P: Pagina>(p: &P, doc: Node) -> Option<Node> {
     let mut c = p.first_child(doc);
@@ -2385,6 +2451,7 @@ impl Styles {
                             // (What came from an attribute may not make an address: CSS Values 5, 7.7.2.)
                             .and_then(|v| if !crate::inlocuire::tainted(&v) { Some(v) } else if crate::inlocuire::taint_in_url(&asked, &v) { None } else { Some(crate::inlocuire::clean(&v)) })
                             .filter(|v| !(asked == "color" || asked.ends_with("-color")) || !plainly_no_color(v))
+                            .filter(|v| asked != "font-style" || font_style_ok(v))
                             .unwrap_or_else(|| "unset".into()),
                     ),
                     None => None,
@@ -2692,6 +2759,9 @@ const INVALID: &str = "\u{3}";
 
 fn value(property: &str, v: &str) -> String {
     if let Some(t) = gap_list(property, v) {
+        return t;
+    }
+    if let Some(t) = font_computed(property, v) {
         return t;
     }
     // (The width of a rule in a gap is a length: CSS Gaps 1, as `border-width`.)

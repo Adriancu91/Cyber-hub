@@ -1090,9 +1090,114 @@ function containerValue(k, v) {
   const name = /^(?:--|-?(?:[a-z_\u0080-\uffff]|\\[^\n]))(?:[\w\u0080-\uffff-]|\\[^\n])*$/i;
   return l.every((p) => name.test(p) && !/^(?:none|and|or|not|default|initial|inherit|unset|revert|revert-layer|revert-rule)$/i.test(p)) ? l.join(' ') : null;
 }
+/** The longhands of letters read after CSS Fonts 4 (what may stand together, the shortest writing); undefined = not here. */
+const FONT_READ = new Set(['font-variant-ligatures', 'font-variant-numeric', 'font-variant-east-asian', 'font-variant-alternates', 'font-feature-settings', 'font-variation-settings', 'font-language-override', 'font-weight', 'font-style', 'font-size-adjust', 'font-synthesis', 'font-palette']);
+const FONT_GROUPS = {
+  'font-variant-ligatures': [['common-ligatures', 'no-common-ligatures'], ['discretionary-ligatures', 'no-discretionary-ligatures'], ['historical-ligatures', 'no-historical-ligatures'], ['contextual', 'no-contextual']],
+  'font-variant-numeric': [['lining-nums', 'oldstyle-nums'], ['proportional-nums', 'tabular-nums'], ['diagonal-fractions', 'stacked-fractions'], ['ordinal'], ['slashed-zero']],
+  'font-variant-east-asian': [['jis78', 'jis83', 'jis90', 'jis04', 'simplified', 'traditional'], ['full-width', 'proportional-width'], ['ruby']],
+  'font-synthesis': [['weight'], ['style', 'oblique-only'], ['small-caps'], ['position']],
+};
+/** A 4-letter tag of OpenType (`"liga"`): what is between the quotes, or null. */
+/** A number given by a function (`calc(2 * 3)`, `sign(1em - 1px)`, `sibling-index()`): its text, or null. */
+const fontNumber = ([t, n]) => (t === 'math' && (mathOf(n)?.[1] === '' || (mathOf(n) === null && /\b(?:sign|sibling-index|sibling-count)\(/i.test(n))) ? n : t === 'fn' && /^sibling-(?:index|count)\(\)$/i.test(n) ? n : null);
+const fontTag = (t, n = 4) => { if (!/^["']/.test(t)) return null; const x = unquoted(t); return x.length === n && /^[\x20-\x7e]+$/.test(x) ? x : null; };
+function fontValue(k, v) {
+  const parts = cssParts(v);
+  if (parts === null || parts.length === 0) return null;
+  const l = parts.map((x) => (x === ',' ? ',' : x)), typed = l.map((x) => (x === ',' ? [',', ','] : cssPart(x))), word = (i) => (typed[i][0] === 'ident' ? lower(typed[i][1]) : null);
+  const alone = l.length === 1 ? word(0) : null;
+  const groups = FONT_GROUPS[k];
+  if (groups) {
+    if (alone === 'normal' && k !== 'font-synthesis') return 'normal';
+    if (alone === 'none' && (k === 'font-variant-ligatures' || k === 'font-synthesis')) return 'none';
+    const got = [];
+    for (let i = 0; i < l.length; i++) {
+      const w = word(i), g = w === null ? -1 : groups.findIndex((x) => x.includes(w));
+      if (g < 0 || got[g] !== undefined) return null;
+      got[g] = w;
+    }
+    return got.filter((x) => x !== undefined).join(' ');
+  }
+  if (k === 'font-variant-alternates') {
+    if (alone === 'normal') return 'normal';
+    const order = ['stylistic', 'historical-forms', 'styleset', 'character-variant', 'swash', 'ornaments', 'annotation'], got = [];
+    for (const [t, x] of typed) {
+      const name = t === 'ident' ? lower(x) : t === 'fn' ? lower(x.slice(0, x.indexOf('('))) : null, at = order.indexOf(name);
+      if (at < 0 || got[at] !== undefined || (t === 'ident') !== (name === 'historical-forms')) return null;
+      if (t === 'ident') { got[at] = name; continue; }
+      const args = x.slice(x.indexOf('(') + 1, -1).split(',').map((a) => a.trim());
+      if (args.some((a) => !/^-?[a-z_\u0080-\uffff][\w\u0080-\uffff-]*$/i.test(a)) || (args.length > 1 && name !== 'styleset' && name !== 'character-variant')) return null;
+      got[at] = `${name}(${args.join(', ')})`;
+    }
+    return got.filter((x) => x !== undefined).join(' ');
+  }
+  if (k === 'font-feature-settings' || k === 'font-variation-settings') {
+    if (alone === 'normal') return 'normal';
+    const out = [];
+    let item = [];
+    for (const x of [...typed, [',', ',']]) {
+      if (x[0] !== ',') { item.push(x); continue; }
+      const tag = item[0]?.[0] === 'string' ? fontTag(item[0][1]) : null;
+      if (tag === null || item.length > 2) return null;
+      const [t, n] = item[1] ?? [];
+      if (k === 'font-feature-settings') {
+        if (t === undefined || (t === 'ident' && lower(n) === 'on') || (t === 'num' && n === '1')) out.push(cssString(tag));
+        else if (t === 'ident' && lower(n) === 'off') out.push(`${cssString(tag)} 0`);
+        else if (t === 'num' && /^\d+$/.test(n)) out.push(`${cssString(tag)} ${n}`);
+        else if (fontNumber([t, n]) !== null) out.push(`${cssString(tag)} ${n}`);
+        else return null;
+      } else if (t === 'num' || fontNumber([t, n]) !== null) out.push(`${cssString(tag)} ${n}`);
+      else return null;
+      item = [];
+    }
+    return out.join(', ');
+  }
+  if (k === 'font-language-override') {
+    if (alone === 'normal') return 'normal';
+    if (l.length !== 1 || typed[0][0] !== 'string') return null;
+    const x = unquoted(l[0]);
+    return x.length >= 1 && x.length <= 4 && /^[\x20-\x7e]+$/.test(x) && x.trim() !== '' ? cssString(x.trimEnd()) : null;
+  }
+  if (k === 'font-weight') {
+    if (l.length !== 1) return null;
+    if (['normal', 'bold', 'bolder', 'lighter'].includes(alone)) return alone;
+    const [t, n] = typed[0];
+    if (t === 'num') return +n >= 1 && +n <= 1000 ? n : null;
+    return t === 'math' && mathOf(n)?.[1] === '' ? n : undefined;
+  }
+  if (k === 'font-style') {
+    if (l.length === 1 && ['normal', 'italic', 'oblique', 'left', 'right'].includes(alone)) return alone;
+    if (l.length !== 2 || word(0) !== 'oblique') return null;
+    const [t, n] = typed[1];
+    if (t === 'angle') { const d = parseFloat(n) * ({ deg: 1, grad: 0.9, rad: 180 / Math.PI, turn: 360 }[n.replace(/^[-+\d.e]+/i, '')] ?? NaN); return !(Math.abs(d) <= 90) ? null : d === 0 ? 'normal' : `oblique ${n}`; }
+    return t === 'math' ? `oblique ${n}` : null;
+  }
+  if (k === 'font-size-adjust') {
+    if (alone === 'none' || alone === 'from-font') return alone;
+    const bases = ['ex-height', 'cap-height', 'ch-width', 'ic-width', 'ic-height'];
+    let i = 0, basis = 'ex-height';
+    if (l.length === 2) { if (!bases.includes(word(0))) return null; basis = word(0); i = 1; } else if (l.length !== 1) return null;
+    const [t, n] = typed[i], w = word(i);
+    const amount = w === 'from-font' ? w : t === 'num' && +n >= 0 ? n : t === 'math' && mathOf(n)?.[1] === '' ? n : null;
+    return amount === null ? null : basis === 'ex-height' ? amount : `${basis} ${amount}`;
+  }
+  if (k === 'font-palette') {
+    if (l.length === 1 && l[0] === '--') return '--';
+    if (l.length !== 1 || typed[0][0] !== 'ident') return typed.length === 1 && typed[0][0] === 'fn' && /^palette-mix\(/i.test(l[0]) ? undefined : null;
+    return ['normal', 'light', 'dark'].includes(alone) ? alone : /^--/.test(l[0]) ? l[0] : null;
+  }
+  return undefined;
+}
+/** A name of a family of several words may not hold a generic one (`cursive serif`): CSS Fonts 4, 4.1. */
+function familyWords(l) {
+  for (const n of layersOf(l) ?? []) if (n.length > 1 && n.some((x) => cssPart(x)[0] === 'ident' && (GENERIC.has(lower(x)) || WIDE.has(lower(x)) || lower(x) === 'default'))) return null;
+  return fontFamily(l);
+}
 function longhandValue(k, v) {
   const l = lower(v);
   if (WIDE.has(l)) return l;
+  if (FONT_READ.has(k) && !/\b(?:var|env|attr|if|inherit|random|random-item)\(/i.test(v)) { const x = fontValue(k, v); if (x !== undefined) return x; }
   if (ZERO_KEPT.has(k) && !keepingZero && !/\b(?:var|env)\(/i.test(v)) { keepingZero = true; let x; try { x = longhandValue(k, v); } finally { keepingZero = false; } return x === null ? null : zeroKept(k, v, x); }
   if (GAP_LIST.test(k)) { const x = gapListValue(k, v); if (x !== undefined) return x; }
   if ((k === 'container-type' || k === 'container-name') && !/\b(?:var|env)\(/i.test(v)) { const x = containerValue(k, v); if (x !== undefined) return x; }
@@ -2102,7 +2207,7 @@ function cssTaken(k, v) {
   if (known !== undefined) return known;
   // The most common ones, quickly: `12px`, `0.5`, `50%`, and simple functions with numbers.
   const c = v.charCodeAt(0);
-  if ((c >= 48 && c <= 57) || c === 45) {
+  if (((c >= 48 && c <= 57) || c === 45) && k !== 'font-weight') {
     const g = grammarOf(k), m = g === null || g.any || k === 'rotate' || k === 'background-size' || k === 'mask-size' ? null : PLAIN_NUMBER.exec(v);
     if (m !== null && g.quick(m[1], c === 45) && (m[1] !== '%' || !SHARE.test(k)) && (v.length < 8 || !v.includes('.') || v.replace(/\D/g, '').length < 7)) { if (seen.size < 1000) seen.set(v, v); return v; }
   } else if (v.length > 12 && v.charCodeAt(v.length - 1) === 41 && GRAMMAR.get(k) === 'none fn {1,99}' && PLAIN_FUNCTIONS.test(v) && !(v.includes('0') && /[( ]0[,)]/.test(v))) return v;
@@ -2134,7 +2239,7 @@ function readCssValue(k, v) {
   if (k.startsWith('--')) return v;
   const s = SHORTHANDS.get(k), l = lower(v);
   if (v.includes('(') && HAS_VAR.test(v)) { if (cssParts(v) === null || !wholeBlocks(v)) return null; return s ? s.parts.map((p) => [p, '', k, v]) : v; }
-  if (s === undefined) return k === 'all' ? (WIDE.has(l) ? l : null) : k === 'font-family' ? (WIDE.has(l) ? l : fontFamily(cssParts(v) ?? [])) : longhandValue(k, v);
+  if (s === undefined) return k === 'all' ? (WIDE.has(l) ? l : null) : k === 'font-family' ? (WIDE.has(l) ? l : familyWords(cssParts(v) ?? [])) : longhandValue(k, v);
   if (WIDE.has(l)) return s.parts.map((p) => [p, l]);
   if (k === 'font' && /^(?:caption|icon|menu|message-box|small-caption|status-bar|-apple-system[\w-]*)$/.test(l)) return s.parts.map((p) => [p, '', k, l]);
   const parts = cssParts(v), got = parts && parts.length ? s.read(parts, v) : null;
