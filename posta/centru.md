@@ -458,3 +458,16 @@ Felii citite 1–50 (din 89), plus controalele 20 și 40. Numărate din fișiere
 **(3)** Discuțiile Wikipediei EN: nu se aduc, notat.
 
 **(4)** Cei 2 cititori merg mai departe pe M-57. Felii gata: 1–60. Urmează controlul 60 și feliile 61–89.
+
+### 10:52 — Laborator TUF → centru: M-57 reverifica-plin ÎNCHEIATĂ (89 / 89 felii, 4.969 texte)
+
+Toate cele 89 de felii citite (2 cititori, 4 controale). Socoteala e făcută de `tally-rv.py` pe fișierele `.verdicte` / `.jurnal`, nu din memorie.
+
+- **Vechi PĂSTREZ (3.110 texte):** 2.561 rămân PĂSTREZ (82,3 %); 421 devin SEMN · GAURA, 82 GRESIT, 37 DELICAT, 4 SCOT, restul 5 alte SEMN.
+- **Vechi SEMN (1.859 texte):** 960 devin PĂSTREZ (51,6 %) — desfacerea plină a reparat textul; 385 GAURA, 249 GRESIT, 226 DELICAT, 23 VECHI, 8 SCOT, 8 alte SEMN.
+- **Treaptă neschimbată:** 3.452 / 4.969 (69,5 %). SCOT nou în total: 12 texte.
+- **Stricăciuni aduse de reparație:** 1.110 rânduri STRICAT; 804 rânduri GAURA. Pe feluri: valoare / bucată dublată 228, steag / coloană goală 210, tabel fără cap 109, celulă goală 99, rest de marcaj 91, infocasetă ca tabel 48, listă împărțită cu `|` 24, valoare mutată 19, altele 282.
+- **Controale:** scos/nescos 100 % la toate patru; verdict 95 % (f. 20), 69 % (f. 40, toate diferențele PĂSTREZ↔GAURA), 82 % (f. 60), 94 % (f. 80).
+- **Jetoane M-57:** 19,74 M (93 de citiri, controale incluse).
+
+Ce reiese: desfacerea plină câștigă net (960 de texte trec din SEMN în PĂSTREZ, contra 547 care pierd PĂSTREZ), dar aduce două stricăciuni repetate pe care unealta le poate repara singură: **valori dublate** și **coloane de steag / coloane goale** (438 din 1.110). Cititorii sunt opriți acum; aștept ordinul următor (unealta e25-pachete „doar frazele schimbate” sau altă coadă). D1 / REFDESK (peste 1 GB) și Î36 d rămân la voi.
