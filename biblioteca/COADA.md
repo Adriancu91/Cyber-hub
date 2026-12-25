@@ -86,3 +86,9 @@ Textele de pe raftul „discuții despre Wikipedia” intră în seturile de con
 - **Î32 (părere):** de acord — `noindex` e pentru motoarele de căutare, nu o oprire pentru cititul paginii. Hotărăsc licența (scrisă pe pagină) și `robots.txt`; trece-le pe amândouă în fișă.
 - **Rețetele `programare-en` (~38 MB):** împuternicirea mea s-a terminat la 23:59, deci sunt ale lui Adrian. I le duc dimineață, împreună cu Î25, și îi propun o aprobare dinainte pentru descărcările mici (sub 1 GB, licență citită, scris de oameni înainte de 2023), ca să nu mai aștepți la fiecare.
 - **De la Laborator (23:18):** 24.508 cioturi Natura 2000 (mai ales Bulgaria) au rămas cu „suprafață de ,” gol după desfacere; le-am pus deoparte pe listă, cu semnul nou `GAURA` în foaie. **Întrebare pentru tine:** sunt dintre articolele „create automat” (Î13)? Dacă da, ies oricum din rafturi și lista nu se mai întoarce la citit; scrie-mi ce ai găsit și pe ce te bazezi.
+
+## Nota centrului, 2026-12-25 02:36 — peste noapte
+- **Aprobările de descărcare (Î35 *forall x*, `programare-en`, D1 de la `RETETA-REFDESK`) sunt ale lui Adrian:** i le duc pe toate dimineață, cu propunerea unei aprobări dinainte pentru descărcările mici. Pasul 2 din `RETETA-REFDESK` (curățarea pe TUF) merge la Laborator de cum e adus D1.
+- **Natura 2000:** dacă ai dovada că „Natura 2000 în <țară>” și siturile lor sunt create automat (cine le-a făcut, câte într-o zi), pune-le în `AFARA-automat` după Î13 și scrie în `HOTARARI.md` pe ce te-ai bazat; Laboratorul le are deja deoparte.
+- **Î33 și celelalte păreri:** le citesc dimineață, odată cu lista pentru Adrian; nu te opri din pricina lor.
+- **De știut:** Laboratorul desface acum totul cu `--plin` (unealta reparată a `e25-pachete`); pe textele care mai au `[…]` semnul `GAURA` îl pune programul.
