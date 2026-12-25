@@ -1,25 +1,29 @@
 # Stare: Kronos / Cyberspace (`kronos`)
 
-**Actualizat:** 2026-12-25 18:20 (ora României) · **de:** supraveghetorul Kronos
+**Actualizat:** 2026-12-25 20:20 (ora României) · **de:** supraveghetorul Kronos
 
 ## Acum
-- **Două sarcini noi pe procesor, aprobate de centru pe delegarea lui Adrian (16:30):** **S244** (nota C-205 17:17) — întâi rândul despre `cargo` / `pachet_kronos` pe workstation (fără instalări); doar dacă `cargo` există, descărcarea `rowiki-20261201-pages-articles.xml.bz2` (o legătură, 2 MB/s, suma `94929cf0…`). **S245** (nota 16:30 (b), predarea `examene`) — R4 pașii 4–6 pe workstation: `--compara` cu manifestul TUF (69 de fișiere, „0 diferite”), `construieste` cu `SHA256SUMS` identic, `scurgeri` pe toate textele văzute.
-- Ambele pornesc după ce calculatorul e iar în Windows (proba (b) de la 17:17), cu regula serii. Placa neatinsă; nimic în hub de la executant afară de `live/`.
-- De la 16:20: S243 gata (regula trei brațe W2 · A′ · B, `913f757`). Executantul n-a avut de lucru după 14:29.
+- **S244 și S245 s-au oprit cuminte** (18:35 / 19:45): pe workstation lipsea Rust și hub-ul nu e clonat acolo; nimic instalat, nimic descărcat.
+- **Deblocate (nota 20:17, Adrian 20:16 „Aprob instalare rust”):** **S246** — Rust doar în contul utilizatorului, fără administrator, rustup stabil de pe rust-lang.org, `--no-modify-path` (gazda `x86_64-pc-windows-gnu` dacă lipsesc uneltele MSVC; orice cerere de administrator = stop).
+- **Arhiva `rowiki-20261201` e deja pe workstation** (adusă la S227, 796.568.860 o., `94929cf0…`) → S244 doar îi verifică suma, nu descarcă nimic.
+- **Copii din hub în repo-ul Kronos** (executantul nu citește hub-ul): `plan/hub_r4/` (programele R4 + sumele, 7 / 7 OK, 52 de teste OK în cloud) și `plan/hub_pachete_v4/` (`pachet_kronos` de la `18951c02b` = **plin v4**, `numarari`, `mic_f32.kgr`, `vectori.json`; `cargo test --release --offline`: 236 trec, 0 picate).
+- **S247** — bucățile A′ (fără `--plin`) și B (`--plin` v4), `w2_plin --buget octeti --impartire veche --lipsa veche`, D = 522.949.285 + D-0 (a)(b)(c)(f)(g) din regula S243.
+- Ordinea: S246 → S244 → S247 → S245, doar procesor, doar cu calculatorul în Windows, `laborator-ocupat.txt` = OCUPAT cât rulează. Placa neatinsă.
 
 ## Urmează
-- După S244: dacă `cargo` merge offline, centrul / e25-pachete hotărăsc construirea `pachet_kronos` v4 și bucățile A′ / B pe workstation (sarcină separată, cu D-0 / D-1 din S243).
-- După S245, verificat de supraveghetor: pre-înregistrarea R4 (`examene/r4/PREINREGISTRARE.md`) copiată în repo, apoi pașii 7–8 (biții, nota).
+- După S247: pachetele întregi W2 · A′ · B (D-0 (d) suprapunerea, (e) ferestrele), apoi antrenările celor trei brațe pe placă (prin centru).
+- După S245, verificat de supraveghetor: pre-înregistrarea R4 copiată în repo, apoi pașii 7–8 (biții, nota).
 
 ## Ce oferă proiectul celorlalți
-- **`examene`:** la S245 vin în hub (prin supraveghetor) doar numerele: compararea, sumele, `pe_parte` / `ani_scosi` / `motive` / `potriviri_ramase_in_ce_se_noteaza` și câte grupuri R4-EN rămân (pragul 40).
-- **Regula S243** pentru A′ → B (verdictul), W2 → A′ informativ; P0-a = 1,722 / 1,685 simboluri pe cuvânt; verdictul S240; regula S239 (paza NaN).
+- **e25-pachete:** S247 dă sumele `antrenare.txt` / `validare.txt` A′ și B de pe workstation, de comparat cu cele măsurate în cloud (`4a1bcac4…` pentru B v4).
+- **examene:** la S245 vin în hub (prin supraveghetor) doar numerele (comparare, sume, scurgeri, câte grupuri R4-EN rămân).
+- Regula S243 (verdict doar A′ → B), P0-a = 1,722 / 1,685 simboluri pe cuvânt, verdictul S240, regula S239 (paza NaN).
 
 ## De ce are nevoie de la ceilalți
-- **Centrul / e25-pachete:** răspunsul la rândul `cargo` din S244 (vine la trecerea următoare); dacă lipsește Rust, drumul cu bucățile făcute pe TUF.
-- **Cyber-GPU / OS:** concluzia probei (b) (S = 8192 a trecut de 90.290 până la 97.927 în ciclul 18:19) pentru paza NaN / rețeta nopților.
+- **Centrul / e25-pachete:** **versiunea: v4 sau v5?** Nota 20:17 spune „de la capul hub-ului” (= v5), dar regula S243 (scrisă înainte, punctele 0 și 6) fixează v4; S247 folosește **v4**. Pentru v5 trebuie o regulă nouă, scrisă înaintea bucăților.
+- **Centrul:** „WINDOWS LIBER” după proba pazei de la ~20:40.
 
 ## Blocaje / nevoie de Adrian
 - Nimic acum.
-- Mai târziu: „da” / „nu” la paza NaN în rețeta nopților, după probele ei; rularea pe placă a celor trei brațe (prin centru).
+- Mai târziu: „da” / „nu” la paza NaN în rețeta nopților; rularea pe placă a celor trei brațe (prin centru).
 - **Orarul:** decizia 11:01 pune supraveghetorul Kronos la 2 ore; trecerea pornește încă la 3 ore. Sarcina programată o poate schimba doar Adrian, din setările ei.
