@@ -4,6 +4,7 @@ Biblioteca navigatorului care face din octeții unui fișier eșantioane de sune
 
 ## Ce știe acum
 - **FLAC** (RFC 9639): tot formatul — 4 până la 32 de biți, 1–8 canale, canalele legate (stânga/diferență, mijloc/diferență), blocuri de mărime fixă sau schimbătoare, biții „irosiți”, sumele de control. Un cadru stricat e sărit și se caută următorul.
+- **Ogg Vorbis** (RFC 3533 + specificația Vorbis I): tot ce face `libvorbis` (floor 1, reziduurile 0 / 1 / 2, canalele cuplate, blocuri scurte și lungi), cu începutul și sfârșitul tăiate după granule; canalele ies în ordinea WAV (stânga, dreapta, centru, joase, spate). Lipsește floor 0 (nefolosit azi).
 - **WAV**: PCM de 8 / 16 / 24 / 32 de biți, float de 32 / 64, A-law și µ-law, `WAVE_FORMAT_EXTENSIBLE`, RIFX, RF64.
 
 ## Cum se folosește
@@ -11,8 +12,8 @@ Biblioteca navigatorului care face din octeții unui fișier eșantioane de sune
 
 ## Cum se verifică
 - `cargo test --release` (fișierele mici din `tests/date/`: MD5-ul scris de codor în fișier, un flux cu blocuri de mărimi diferite, WAV-uri făcute în test, fișiere stricate).
-- Setul mare, cu ffmpeg (doar în cloud): `sh tools/set_proba.sh /tmp/set <copia WPT>` și `cargo run --release --example compara -- /tmp/set 300` — fiecare fișier decodat la bit ca ffmpeg, apoi de 300 de ori stricat.
+- Setul mare, cu ffmpeg (doar în cloud): `sh tools/set_proba.sh /tmp/set <copia WPT>` și `cargo run --release --example compara -- /tmp/set 300` — FLAC și WAV decodate la bit ca ffmpeg, Vorbis cu cel mult 0,0001 față de `libvorbis`, apoi fiecare fișier de 300 de ori stricat.
 - Construire pentru OS: `cargo build --release --lib --target x86_64-unknown-none`.
 
 ## Urmează
-Ogg (RFC 3533) cu Vorbis și Opus (RFC 6716), MP3, AAC; apoi filmele: VP8 (RFC 6386), VP9, AV1, H.264.
+Opus (RFC 6716), MP3, AAC, floor 0 la Vorbis; apoi filmele: VP8 (RFC 6386), VP9, AV1, H.264.

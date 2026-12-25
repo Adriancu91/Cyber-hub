@@ -940,7 +940,7 @@ pub trait Pagina {
     fn may_sound(&self) -> bool {
         true
     }
-    /// The sound in a file (MP3, AAC, Ogg, Opus …); WAV and FLAC are read without asking (`cyber_media`). `None` = not known.
+    /// The sound in a file (MP3, AAC, Opus …); WAV, FLAC and Ogg Vorbis are read without asking (`cyber_media`). `None` = not known.
     fn decode_sound(&mut self, _file: &[u8]) -> Option<crate::sunet::Sound> {
         None
     }

@@ -33,7 +33,7 @@ fn films_and_subtitles() {
 
 #[test]
 fn sounds_made_by_scripts() {
-    assert_eq!(run(include_str!("media/sunet.html")), ["ok 8"]);
+    assert_eq!(run(include_str!("media/sunet.html")), ["ok 9"]);
 }
 
 fn head(id: &[u8], body: Vec<u8>) -> Vec<u8> {

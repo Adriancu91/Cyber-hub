@@ -13,6 +13,9 @@ use alloc::vec::Vec;
 
 mod bits;
 pub mod flac;
+mod num;
+pub mod ogg;
+pub mod vorbis;
 pub mod wav;
 
 /// How much a decoder may produce.
@@ -82,6 +85,8 @@ impl Sound {
 pub enum Kind {
     Flac,
     Wav,
+    /// Vorbis in Ogg.
+    Vorbis,
 }
 
 pub fn sniff(b: &[u8]) -> Option<Kind> {
@@ -89,6 +94,8 @@ pub fn sniff(b: &[u8]) -> Option<Kind> {
         Some(Kind::Wav)
     } else if flac::is_flac(b) {
         Some(Kind::Flac)
+    } else if vorbis::is_vorbis(b) {
+        Some(Kind::Vorbis)
     } else {
         None
     }
@@ -99,5 +106,6 @@ pub fn decode(b: &[u8], limit: Limit) -> Option<Sound> {
     match sniff(b)? {
         Kind::Wav => wav::decode(b, limit),
         Kind::Flac => flac::decode(b, limit),
+        Kind::Vorbis => vorbis::decode(b, limit),
     }
 }

@@ -1827,7 +1827,7 @@ fn resound(e: &mut Echo, b: &Bus, out: &mut Bus, q: usize) {
 
 // ---- files
 
-/// The sound in a file this engine decodes itself (`cyber_media`: WAV of every usual kind, FLAC); `None` = not one of
+/// The sound in a file this engine decodes itself (`cyber_media`: WAV of every usual kind, FLAC, Ogg Vorbis); `None` = not one of
 /// those, or broken before the first sample.
 pub fn own(b: &[u8]) -> Option<Sound> {
     let s = cyber_media::decode(b, cyber_media::Limit::default())?;

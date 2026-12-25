@@ -271,3 +271,92 @@ fn broken_files_do_not_panic() {
     assert_eq!(decode(b"fLaC", Limit::default()), None);
     assert_eq!(decode(b"", Limit::default()), None);
 }
+
+#[test]
+fn imdct_is_the_sum() {
+    for n in [64usize, 256, 2048] {
+        let x: Vec<f32> = (0..n / 2).map(|k| ((k * 7919) % 101) as f32 / 50.0 - 1.0).collect();
+        let mut out = vec![0f32; n];
+        cyber_media::vorbis::Imdct::new(n).run(&x, &mut out);
+        for (i, o) in out.iter().enumerate() {
+            let want: f64 = x
+                .iter()
+                .enumerate()
+                .map(|(k, &v)| v as f64 * (2.0 * std::f64::consts::PI / n as f64 * (i as f64 + 0.5 + n as f64 / 4.0) * (k as f64 + 0.5)).cos())
+                .sum();
+            assert!((*o as f64 - want).abs() < 1e-3, "n={n} i={i}: {o} {want}");
+        }
+    }
+}
+
+fn floats(s: &Sound) -> Vec<Vec<f32>> {
+    match &s.samples {
+        Samples::Float(c) => c.clone(),
+        _ => panic!("Vorbis gives floats"),
+    }
+}
+
+#[test]
+fn vorbis_sounds_like_what_was_put_in() {
+    // 0.3 s of 440 Hz at 0.5 and 1000 Hz at 0.25: the whole length (the last page's granule), the same waves.
+    let s = decode(&file("sine.ogg"), Limit::default()).unwrap();
+    assert_eq!((s.rate, s.channels(), s.frames()), (22050, 2, 6615));
+    let c = floats(&s);
+    for (ch, (f, a)) in [(440.0, 0.5), (1000.0, 0.25)].iter().enumerate() {
+        let worst = (500..6000)
+            .map(|i| (c[ch][i] as f64 - a * (2.0 * std::f64::consts::PI * f * i as f64 / 22050.0).sin()).abs())
+            .fold(0.0, f64::max);
+        assert!(worst < 0.03, "channel {ch}: {worst}");
+    }
+    // 5.1: the channels come out in WAVE order (left, right, centre, low frequencies, back left, back right).
+    let s = decode(&file("surround.ogg"), Limit::default()).unwrap();
+    assert_eq!((s.rate, s.channels(), s.frames()), (48000, 6, 4800));
+    for (k, c) in floats(&s).iter().enumerate() {
+        let peak = c[1000..4000].iter().fold(0f32, |m, x| m.max(x.abs()));
+        // libvorbis codes the low-frequency channel coarsely (0.54 for 0.4, as ffmpeg's own decoder also finds).
+        let room = if k == 3 { 0.2 } else { 0.03 };
+        assert!((peak - 0.1 * (k + 1) as f32).abs() < room, "channel {k}: {peak}");
+    }
+}
+
+#[test]
+fn broken_ogg_does_not_panic() {
+    let mut rng = 0x1234_5678_9ABC_DEF1u64;
+    let mut next = move || {
+        rng ^= rng << 13;
+        rng ^= rng >> 7;
+        rng ^= rng << 17;
+        rng
+    };
+    for f in [file("sine.ogg"), file("surround.ogg")] {
+        for _ in 0..1500 {
+            let mut b = f.clone();
+            match next() % 3 {
+                0 => b.truncate((next() % (b.len() as u64 + 1)) as usize),
+                1 => {
+                    for _ in 0..1 + next() % 8 {
+                        let i = (next() % b.len() as u64) as usize;
+                        b[i] = next() as u8;
+                    }
+                }
+                _ => {
+                    // Inside a page, with the page's CRC made right again, so that the decoder sees the damage.
+                    let i = (next() % b.len() as u64) as usize;
+                    b[i] ^= 1 << (next() % 8);
+                    let start = b[..=i].windows(4).rposition(|w| w == b"OggS");
+                    if let Some(p) = start {
+                        if let Some(&n) = b.get(p + 26) {
+                            let len = 27 + n as usize + b.get(p + 27..p + 27 + n as usize).map_or(0, |l| l.iter().map(|&x| x as usize).sum());
+                            if p + len <= b.len() && i >= p + 27 {
+                                b[p + 22..p + 26].fill(0);
+                                let c = cyber_media::ogg::crc(&b[p..p + len]);
+                                b[p + 22..p + 26].copy_from_slice(&c.to_le_bytes());
+                            }
+                        }
+                    }
+                }
+            }
+            let _ = decode(&b, Limit { samples: 1 << 22 });
+        }
+    }
+}

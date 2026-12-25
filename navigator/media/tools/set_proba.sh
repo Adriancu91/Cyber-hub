@@ -60,7 +60,27 @@ ff -i noise.src.wav -c:a pcm_alaw w_noise_alaw.wav; ref w_noise_alaw.wav s32
 ff -i noise.src.wav -c:a pcm_mulaw w_noise_mulaw.wav; ref w_noise_mulaw.wav s32
 ff -i music.src.wav -c:a pcm_s16be -f wav -rf64 always w_rf64.wav 2>/dev/null || ff -i music.src.wav -c:a pcm_s16le -rf64 always w_rf64.wav; ref w_rf64.wav s32
 ff -i surround.src.wav -c:a pcm_s16le -write_bext 1 w51_s16.wav; ref w51_s16.wav s32
+# Ogg Vorbis (libvorbis); the samples as the reference decoder libvorbis gives them.
+vref() { ff -c:a libvorbis -i "$1" -f f32le -c:a pcm_f32le "${1%.*}.f32"; }
+for q in -1 0 2 4 6 8 10; do
+  ff -i music.src.wav -c:a libvorbis -q:a $q v_music_q$q.ogg; vref v_music_q$q.ogg
+done
+for q in 0 5 10; do
+  ff -i surround.src.wav -c:a libvorbis -q:a $q v_s51_q$q.ogg; vref v_s51_q$q.ogg
+  ff -i noise.src.wav -c:a libvorbis -q:a $q v_noise_q$q.ogg; vref v_noise_q$q.ogg
+done
+ff -i quiet.src.wav -c:a libvorbis v_quiet.ogg; vref v_quiet.ogg
+ff -i mono8k.src.wav -c:a libvorbis v_mono8k.ogg; vref v_mono8k.ogg
+ff -i same.src.wav -c:a libvorbis v_same.ogg; vref v_same.ogg
+for ar in 11025 22050 32000 48000 96000; do
+  ff -i music.src.wav -ar $ar -c:a libvorbis v_music_$ar.ogg; vref v_music_$ar.ogg
+done
+ff -i music.src.wav -ac 1 -c:a libvorbis -b:a 32k v_music_32k.ogg; vref v_music_32k.ogg
+ff -i music.src.wav -c:a libvorbis -b:a 320k v_music_320k.ogg; vref v_music_320k.ogg
 if [ -n "$wpt" ]; then
+  for f in webcodecs/sfx-vorbis.ogg media/sound_5.oga; do
+    n=wpt_$(echo $f | tr '/' '_'); n=${n%.*}.ogg; cp "$wpt/$f" "$n"; vref "$n"
+  done
   for f in webcodecs/sfx.flac webcodecs/sfx-alaw.wav webcodecs/sfx-ulaw.wav webcodecs/sfx-pcm-u8.wav webcodecs/sfx-pcm-s16.wav \
            webcodecs/sfx-pcm-s24.wav webcodecs/sfx-pcm-s32.wav webcodecs/sfx-pcm-f32.wav media/speech.wav \
            webaudio/resources/4ch-440.wav webaudio/resources/sin_440Hz_-6dBFS_1s.wav; do
@@ -69,4 +89,4 @@ if [ -n "$wpt" ]; then
   done
 fi
 rm -f *.src.wav *.tmp.wav
-ls | grep -cE '\.(flac|wav)$'
+ls | grep -cE '\.(flac|wav|ogg)$'
