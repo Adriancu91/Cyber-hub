@@ -1,1 +1,1 @@
-liber · terminat 2026-12-25 20:38 · următorul pas: nimic fără notă nouă a centrului (SIM-DI așteaptă hotărârea; costul în echipa-25/e25-sim-d/simDI/COST.md)
+ocupat · început 2026-12-25 20:48 · sarcina: SIM-DI (dicționarul la ieșire, 6 × 384) · estimat gata: 00:30
