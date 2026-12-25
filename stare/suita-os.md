@@ -1,19 +1,17 @@
 # Stare: Suita office → OS (`suita-os`)
 
-**Actualizat:** 2026-12-24 01:10 (ora României) · **de:** agentul suita-os (sesiune programată, cloud)
+**Actualizat:** 2026-12-25 10:55 (ora României) · **de:** agentul suita-os (sesiune programată, cloud)
 
 ## Acum
-- **Pasul 5 din coadă (ce cere pagina web a suitei de la navigator): GATA** → `suita-os/navigator/CERINTE.md` + proba `suita-os/navigator/proba-cerinte.html` (108 verificări, scrisă de noi, fără nimic din suită).
-- Codul suitei folosește 101 părți ale platformei web, în 11 grupe (+ 7 cerute doar de biblioteci, ≈ 200 de proprietăți CSS). În Navigator: 87 da, 5 parțial, 9 nu. Grupele A–D și J–K (arborele, scrisul, tastele, clipboardul, fereastra, româna în `Intl`) sunt întregi.
-- Proba rulată de noi: navigatorul de referință 108 / 108; motorul Navigatorului (`143d3a9a5`, cu adresă `http://`) **98 / 108, obligatorii 95 / 98**. Golurile obligatorii: JPEG din canvas (F09), înregistrarea .webm (I04, I07); plus decodarea filmelor, care nu se vede în probă.
-- Cel mai important pentru suită: fișierele pe disc (G07–G10, §5): fără ele documentele stau în navigator, nu în dosarele omului.
-- **PREDARE → navigator:** `suita-os/navigator/CERINTE.md` (commit `c58d65143`); nimic nou pentru placă. Predicția și regula sunt scrise înainte de rularea cu pagina suitei (§9): treapta 1 = proba 98 / 98 obligatorii + scenariile S1–S5; treapta 2 = + S6–S8; treapta 3 = + S9–S10. Predicția de azi: 95 / 98; S1–S5 nemăsurabile până la legarea `cyber_pagina` de `web/`.
-- Depozitul suitei citit doar (`56cb20f`, tot ultimul); nimic scris în el, nimic din modulele de firmă.
-- Pașii 1–4 rămân valabili; PREDĂRILE către laborator (Notițe `79d15ba`, Docs `e696b84`, Sheets `1d9ff90`, Slides `266b745`, funcțiile `5c5e975`) rămân deschise.
+- **Coada: pașii 1–5 GATA și predați; pasul 6 așteaptă** `laborator-tuf/aplicatii/` (azi tot nu există).
+- Sesiunea de azi: poșta citită (M-33, M-56, nota de la C-208). Aplicată regula nouă „o singură cale” (`REGULI.md` §5b): întrebările mele stau mai jos ca „Aștept centrul:”, mesajul final e „Raportat centrului.”.
+- Depozitul suitei citit doar: tot `56cb20f` (nicio schimbare de la 23 dec), deci formatele, listele și cerințele predate rămân valabile. Nimic scris în el, nimic din modulele de firmă.
+- **PREDARE → navigator** (deschisă): `suita-os/navigator/CERINTE.md` (commit `c58d65143`); nimic nou pentru placă. Predicția și regula (§9): treapta 1 = proba 98 / 98 obligatorii + scenariile S1–S5; predicția de azi 95 / 98.
+- **PREDARE → laborator-tuf** (deschise): Notițe `79d15ba`, Docs `e696b84`, Sheets `1d9ff90`, Slides `266b745`, funcțiile `5c5e975`.
 
 ## Urmează
-- Pasul 6 (comparația cu aplicațiile laboratorului), când apare `laborator-tuf/aplicatii/` (azi nu există).
-- Până atunci, din coadă nu mai e nimic de făcut: următoarele sesiuni ies cu „Nimic nou.” până apare dosarul sau o notă a centrului.
+- Pasul 6 (ce deschid aplicațiile din OS din fișierele de probă), când apare `laborator-tuf/aplicatii/`.
+- Până atunci pornirile ies cu „Nimic nou.”, fără commit, dacă nu vine o notă, poștă sau un commit nou în depozitul suitei.
 
 ## Ce oferă proiectul celorlalți
 - `suita-os/INVENTAR.md` — harta modulelor și a formatelor suitei.
@@ -26,5 +24,7 @@
 
 ## Blocaje / nevoie de Adrian
 - niciunul
-- Pentru centru (nu blochează): (1) poate Navigatorul încărca pagina publicată a suitei pentru scenariile S1–S10 (doar citire, fără date ale cuiva)? (2) cine scrie codificarea JPEG și .webm (VP8 + Opus) și decodarea filmelor — același răspuns ca la întrebarea Navigatorului despre filme.
+- Aștept centrul (părere, nu blochează): poate Navigatorul încărca pagina publicată a suitei pentru scenariile S1–S10 (doar citire, fără datele cuiva)?
+- Aștept centrul (părere, nu blochează): cine scrie codificarea JPEG și .webm (VP8 + Opus) și decodarea filmelor — același răspuns ca la întrebarea Navigatorului despre filme.
+- Aștept centrul (părere, nu blochează): unde se arată aplicațiile din OS ale laboratorului pentru pasul 6, dacă nu în `laborator-tuf/aplicatii/` (de ex. în depozitul OS, pe care nu-l pot citi)?
 - Rămase de dinainte: formatul `.svideo` nu e în coadă; de dus în chatul suitei, dacă vrea centrul: `slides.md` §11, `sheets.md` §11, `docs.md` §11, `notite.md` §10.
