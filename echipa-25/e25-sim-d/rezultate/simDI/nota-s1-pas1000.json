@@ -1,0 +1,152 @@
+{
+ "eps_lista": [
+  1,
+  0.5,
+  0.3,
+  0.2,
+  0.1,
+  0.05,
+  0.02,
+  0.01,
+  0.005,
+  0.001
+ ],
+ "alfa_lista": [
+  0,
+  0.02,
+  0.05,
+  0.1,
+  0.15,
+  0.2,
+  0.3,
+  0.4,
+  0.5,
+  0.6,
+  0.7
+ ],
+ "seminte": {
+  "101": {
+   "reglaj_eps": {
+    "1": 2.05079,
+    "0.5": 2.01761,
+    "0.3": 2.00105,
+    "0.2": 1.99183,
+    "0.1": 1.98262,
+    "0.05": 1.97991,
+    "0.02": 1.98357,
+    "0.01": 1.99027,
+    "0.005": 1.99938,
+    "0.001": 2.02635
+   },
+   "eps_ales": 0.05,
+   "felii": {
+    "reglaj": {
+     "bpo_model": 2.05079,
+     "bpo_cu_arbore": 1.97991,
+     "castig_pct": 3.456,
+     "masa_iese_medie": 0.1771,
+     "pozitii_y_iese_pct": 4.59,
+     "pozitii_cuvant_deja_iesit_pct": 6.24
+    },
+    "proba": {
+     "bpo_model": 1.99228,
+     "bpo_cu_arbore": 1.92517,
+     "castig_pct": 3.369,
+     "masa_iese_medie": 0.1687,
+     "pozitii_y_iese_pct": 4.25,
+     "pozitii_cuvant_deja_iesit_pct": 6.15
+    },
+    "cifre": {
+     "bpo_model": 1.59494,
+     "bpo_cu_arbore": 1.6136,
+     "castig_pct": -1.17,
+     "masa_iese_medie": 0.1103,
+     "pozitii_y_iese_pct": 8.4,
+     "pozitii_cuvant_deja_iesit_pct": 9.5
+    },
+    "cod": {
+     "bpo_model": 4.10671,
+     "bpo_cu_arbore": 4.14578,
+     "castig_pct": -0.951,
+     "masa_iese_medie": 0.2653,
+     "pozitii_y_iese_pct": 18.8,
+     "pozitii_cuvant_deja_iesit_pct": 17.3
+    },
+    "conv": {
+     "bpo_model": 2.61164,
+     "bpo_cu_arbore": 2.45936,
+     "castig_pct": 5.831,
+     "masa_iese_medie": 0.188,
+     "pozitii_y_iese_pct": 0.34,
+     "pozitii_cuvant_deja_iesit_pct": 0.46
+    }
+   },
+   "tabel": {
+    "reglaj_alfa": {
+     "0": 2.05079,
+     "0.02": 1.93969,
+     "0.05": 1.88209,
+     "0.1": 1.82745,
+     "0.15": 1.79215,
+     "0.2": 1.76659,
+     "0.3": 1.73221,
+     "0.4": 1.71196,
+     "0.5": 1.70179,
+     "0.6": 1.70037,
+     "0.7": 1.70813
+    },
+    "alfa_ales": 0.6,
+    "eps_ales": 0.2,
+    "reglaj_eps": {
+     "1": 1.70037,
+     "0.5": 1.68723,
+     "0.3": 1.68328,
+     "0.2": 1.68269,
+     "0.1": 1.68544,
+     "0.05": 1.6915,
+     "0.02": 1.70279,
+     "0.01": 1.713,
+     "0.005": 1.72425,
+     "0.001": 1.75316
+    },
+    "felii": {
+     "reglaj": {
+      "bpo_model": 2.05079,
+      "bpo_cu_tabel": 1.70037,
+      "bpo_tabel_si_arbore": 1.68269,
+      "castig_tabel_pct": 17.087,
+      "castig_arbore_peste_tabel_pct": 1.04
+     },
+     "proba": {
+      "bpo_model": 1.99228,
+      "bpo_cu_tabel": 1.65249,
+      "bpo_tabel_si_arbore": 1.63693,
+      "castig_tabel_pct": 17.055,
+      "castig_arbore_peste_tabel_pct": 0.942
+     },
+     "cifre": {
+      "bpo_model": 1.59494,
+      "bpo_cu_tabel": 1.40056,
+      "bpo_tabel_si_arbore": 1.40851,
+      "castig_tabel_pct": 12.187,
+      "castig_arbore_peste_tabel_pct": -0.568
+     },
+     "cod": {
+      "bpo_model": 4.10671,
+      "bpo_cu_tabel": 3.99248,
+      "bpo_tabel_si_arbore": 4.01932,
+      "castig_tabel_pct": 2.782,
+      "castig_arbore_peste_tabel_pct": -0.672
+     },
+     "conv": {
+      "bpo_model": 2.61164,
+      "bpo_cu_tabel": 2.36075,
+      "bpo_tabel_si_arbore": 2.29822,
+      "castig_tabel_pct": 9.607,
+      "castig_arbore_peste_tabel_pct": 2.648
+     }
+    }
+   }
+  }
+ }
+}

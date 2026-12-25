@@ -1,0 +1,26 @@
+{
+ "samanta": 2,
+ "pas_model": 2000,
+ "felii": {
+  "reglaj": {
+   "sec_model": 71.6,
+   "ms_pe_simbol_model": 0.627
+  },
+  "proba": {
+   "sec_model": 185.9,
+   "ms_pe_simbol_model": 0.578
+  },
+  "cifre": {
+   "sec_model": 37.2,
+   "ms_pe_simbol_model": 0.686
+  },
+  "cod": {
+   "sec_model": 43.9,
+   "ms_pe_simbol_model": 0.518
+  },
+  "conv": {
+   "sec_model": 27.9,
+   "ms_pe_simbol_model": 0.491
+  }
+ }
+}

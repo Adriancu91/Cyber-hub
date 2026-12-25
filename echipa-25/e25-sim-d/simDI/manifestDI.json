@@ -1,0 +1,50 @@
+{
+ "sursa_wiki": "https://huggingface.co/datasets/wikimedia/wikipedia/resolve/refs%2Fconvert%2Fparquet/20231101.ro/train/0000.parquet",
+ "licenta_wiki": "CC BY-SA 4.0 (Wikipedia în română, 2023-11-01)",
+ "parquet_octeti": 272311539,
+ "parquet_sha256": "3caae45c692dfa9b205225d2700ab756922700e522c9824aefeb43a075ce653a",
+ "sursa_conv": "https://huggingface.co/datasets/loretoparisi/tatoeba-sentences/resolve/af87ac826a01c8ce7aaed0015c8710cee48007bc/sentences.csv",
+ "licenta_conv": "CC BY 2.0 FR (Tatoeba)",
+ "tatoeba_sha256": "24f8e89aafa04329417867f10eb4d17933950e769fc354268050a685b5640bf9",
+ "sursa_cod": "biblioteca standard Python 3.13.18 (PSF-2.0): json/__init__.py, json/decoder.py, json/encoder.py, json/scanner.py, json/tool.py, email/__init__.py, email/_encoded_words.py, email/_header_value_parser.py",
+ "amestec": "random.Random(25).shuffle pe articole cu >= 400 octeți",
+ "vocab": {
+  "marime": 4096,
+  "din_octeti": 3000562
+ },
+ "felii": {
+  "proba": {
+   "octeti": 1000629,
+   "simboluri": 321863,
+   "sha256_text": "cb23cdf1bf68a76df5b31cb5684aa6f791e3ab478b07d9590f3462ee533e1164",
+   "articole": 251
+  },
+  "reglaj": {
+   "octeti": 349152,
+   "simboluri": 114226,
+   "sha256_text": "35ded7ec0207ef80c72278446f7ee3b3a46874e5d66a2d8363ee788e563ba3c4",
+   "articole": 77
+  },
+  "cifre": {
+   "octeti": 150161,
+   "simboluri": 54195,
+   "sha256_text": "b8cc143a7df956e38c4a2913e0a8fab1b557d6190164dcdfbc6755a079f459e5"
+  },
+  "cod": {
+   "octeti": 172928,
+   "simboluri": 84728,
+   "sha256_text": "de8f15816ba322e489c3e0b5a2735ef743eb490a9acfd9a80b8ea792d7aa088b"
+  },
+  "conv": {
+   "octeti": 150003,
+   "simboluri": 56768,
+   "sha256_text": "15cdb724a7c0bffe56e1e1c23370909f42470904428e5d62bd1efd7c85d7ab96",
+   "propozitii": 3524
+  },
+  "antr": {
+   "articole": 13428,
+   "octeti": 50060573,
+   "simboluri": 16339057
+  }
+ }
+}

@@ -1,0 +1,25 @@
+| felia | s1: model → cu arbore (câștig) | s2: model → cu arbore (câștig) | media câștigului |
+|---|---|---|---|
+| proba | 1.7760 → 1.7396 (+2.05 %) | 1.7752 → 1.7381 (+2.09 %) | +2.07 % |
+| reglaj | 1.8364 → 1.7960 (+2.20 %) | 1.8325 → 1.7915 (+2.24 %) | +2.22 % |
+| cifre | 1.3900 → 1.4011 (-0.80 %) | 1.3603 → 1.3695 (-0.68 %) | -0.74 % |
+| cod | 3.8070 → 3.8237 (-0.44 %) | 3.7500 → 3.7673 (-0.46 %) | -0.45 % |
+| conv | 2.3466 → 2.2441 (+4.37 %) | 2.3556 → 2.2525 (+4.37 %) | +4.37 % |
+
+ε ales pe reglaj: {'1': 0.1, '2': 0.1}
+linia de bază pe proba: [1.77604, 1.77519] zgomot 0.05 %
+
+Condiția 1 (media câștigului pe proba ≥ 3 %): 2.07 % → NU TRECE; zgomotul câștigului 0.04 % → dovedit
+Cifre / cod (nu mai rău de −0,20 %): cifre -0.74 %, cod -0.45 % → MAI RĂU (dacă trece: «trece doar pe proză»)
+
+Tabelul numărat (raportat, nu hotărăște): α ales {'1': 0.4, '2': 0.4} ε ales {'1': 0.2, '2': 0.2}
+| felia | câștigul tabelului | câștigul arborelui peste tabel |
+|---|---|---|
+| proba | +11.32 % / +11.31 % | +0.99 % / +1.01 % |
+| reglaj | +11.56 % / +11.45 % | +1.11 % / +1.14 % |
+| cifre | +6.87 % / +6.71 % | -0.55 % / -0.49 % |
+| cod | +2.79 % / +2.27 % | -0.54 % / -0.54 % |
+| conv | +5.80 % / +6.00 % | +2.82 % / +2.82 % |
+Condiția 2 (raportată): 1.00 % → < 1 %
+
+VERDICT: NU TRECE

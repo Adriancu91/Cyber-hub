@@ -43,6 +43,12 @@
    "pierdere_antr": 3.8618,
    "bpo_reglaj_bucata": 1.8337,
    "s_pe_pas": 3.688
+  },
+  {
+   "pas": 2000,
+   "pierdere_antr": 3.7893,
+   "bpo_reglaj_bucata": 1.8106,
+   "s_pe_pas": 3.24
   }
  ]
 }
