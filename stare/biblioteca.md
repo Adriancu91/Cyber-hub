@@ -10,8 +10,7 @@
 - **`latex_text` învață cărțile voluntarilor:** regula nouă R10 (`--gutenberg`: doar textul dintre semne, fără licența
   site-ului, fără notele voluntarilor, fără greacă, condițiile `\ifPaper`, desenele din paragraf, tabelele din formule)
   și îndreptări generale (CR LF, `\chapter[…]`, accente, `\setcounter`); 27 de teste. Rulate din nou: *forall x* dă
-  **39.790** de cuvinte (nu 39.799 — 9 cuvinte de marcaj scoase; rețeta și Î35 îndreptate), ModEL la fel.
-- **Găsit:** regula G13 de la cărțile vechi în text simplu (G1) scoate și paragrafe bune („the drawing of balls”) — Î38 (b).
+  **39.790** de cuvinte (nu 39.799 — 9 cuvinte de marcaj scoase; rețeta și Î35 îndreptate), ModEL la fel. Găsit: G13 de la G1 scoate și paragrafe bune (Î38 b).
 
 ## Ce oferă proiectul celorlalți
 - **PREDARE → centru (aprobare, a lui Adrian; Î37, Î38):** `retete/gutenberg-en/RETETA-BOOLE-TEX.md` (2 fișiere, 1,16 MB)
