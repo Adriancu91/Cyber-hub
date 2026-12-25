@@ -1,1 +1,1 @@
-liber · terminat 2026-12-25 08:30 (sesiunea 504) · următorul pas: verdictul probei (b) --scara-513 8192 când vine raportul; apoi A / B-ul lui Kronos pentru --garda-scara (P3) și proba G1–G4; R3a după legarea în OS; R-V4a când vin rândurile M / Z / O cu rată fixă
+ocupat · început 2026-12-25 09:07 · sarcina: PREDAREA e25-revizie-motor R3-LEGAT-OS (L-1, §3, paza ordinii dlogits < dwide în with_dead_zones_out) · estimat gata: 10:15
