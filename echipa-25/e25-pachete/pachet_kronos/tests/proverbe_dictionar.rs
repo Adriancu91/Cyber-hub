@@ -64,3 +64,43 @@ fn programul_dictionar() {
         &["\"cu_sectiune_romana\": 3,", "\"luate\": 2,", "\"doar_definitii_de_forma\": 1,", "\"sensuri\": 3,",
           "\"exemple\": 3,", "\"definitii_de_forma_scoase\": 2,", "\"luate_cu_referinta_dex\": 1,"]);
 }
+
+/// Runda 18: `proverbe --plin` — șabloanele de valori desfăcute, cele necunoscute din mijlocul rândului lăsate ca `[…]`;
+/// fără `--plin`, aceleași proverbe ca înainte (pagină inventată de noi).
+#[test]
+fn proverbe_plin() {
+    let w = "== Despre muncă ==\n* Cine are {{formatnum:1234}} oi n-are somn. (despre grijă)\n\
+             * Omul harnic {{necunoscut|x}} nu duce lipsă.\n** Traducere: The hard-working man never lacks.\n\
+             * Ziua bună se cunoaște de dimineață.{{notă|ceva}}\n";
+    let v = proverbe::din_pagina(w);
+    let p = proverbe::din_pagina_plin(w);
+    assert_eq!(v.len(), 3);
+    assert_eq!(p.len(), 3);
+    assert_eq!(p[0].text, "Cine are 1234 oi n-are somn.");
+    assert_eq!(p[0].explicatie, "despre grijă");
+    assert_eq!(p[1].text, "Omul harnic […] nu duce lipsă.");
+    assert_eq!(p[1].traducere, "The hard-working man never lacks.");
+    assert_eq!(proverbe::goluri(&p[1]), 1);
+    assert_eq!(p[2].text, v[2].text);
+    assert_eq!(proverbe::goluri(&p[0]) + proverbe::goluri(&p[2]), 0);
+    for (a, b) in v.iter().zip(&p) {
+        assert_eq!(a.sectiune, b.sectiune);
+    }
+}
+
+#[test]
+fn programul_proverbe_plin() {
+    let tmp = std::env::temp_dir().join(format!("proverbe_plin_{}", std::process::id()));
+    let _ = fs::remove_dir_all(&tmp);
+    let st = Command::new(env!("CARGO_BIN_EXE_proverbe")).arg("--arhiva").arg(aur().join("proverbe.xml.bz2"))
+        .arg("--iesire").arg(&tmp).arg("--plin").output().unwrap();
+    assert!(st.status.success(), "{}", String::from_utf8_lossy(&st.stderr));
+    let j = fs::read_to_string(tmp.join("proverbe.jsonl")).unwrap();
+    assert_eq!(j.lines().count(), 5);
+    assert!(j.lines().all(|r| r.contains(", \"goluri\": ")));
+    let m = fs::read_to_string(tmp.join("manifest.json")).unwrap();
+    for x in ["\"proverbe\": 5,", "\"goluri\": ", "\"proverbe_cu_goluri\": ", "pachet_kronos::plin v1"] {
+        assert!(m.contains(x), "{} lipsește din\n{}", x, m);
+    }
+    let _ = fs::remove_dir_all(&tmp);
+}

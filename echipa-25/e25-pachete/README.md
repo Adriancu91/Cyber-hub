@@ -104,3 +104,7 @@ let pachet = pachet_kronos::reteta::pachet_os(&intrare /* rezultat.json, harta, 
   (de ce rămâne fiecare `[…]`: felul paginii „Format:” a șablonului); Natura 2000 după `--plin` și foaia pentru Kronos:
   **`RAMASE.md`**, **`PENTRU-KRONOS-PLIN.md`**, `tests/ramase.rs`, `RULARE-TUF.md` §E; numerele în `ramase_20261201.json` și
   `pricini_goluri_20261201.json`.
+- Runda 18, partea a doua (nota 01:44): **`fraze_noi`** (doar frazele noi / schimbate, cu o frază de context, + rândul de
+  rezumat și economia de cuvinte; `pachet_kronos::fraze`, `tests/fraze.rs`), **`proverbe --plin`** (`tests/proverbe_dictionar.rs`)
+  și **`proba_w2`** (40 de felii trase din textul W2 curățat, direct din parquet; `pachet_kronos::proba_felii`,
+  `tests/proba_w2.rs`): `RAMASE.md` §5–§7, `RULARE-TUF.md` §F, numerele în `ramase_fraze_20261201.json`.

@@ -877,3 +877,25 @@ mine din ce a descris Laboratorul în poștă (fără text de articol).
 - (3) Primele 10 fac **64,1 %** ✗ (≥ 70 %); cele mai multe din Wikidata ✓; recuperabile sigur dintre cele 10: **1** (`#if:`) ✓
   (≤ 3).
 - (4) Texte cu tipar: **118.135 → 3.178 (−97,3 %)** ✓ (≥ 60 %).
+
+## Runda 18, partea a doua (nota centrului 25 dec 01:44) — scrisă 25 dec 02:15, înaintea oricărei rulări
+Aceeași arhivă (`rowiki-20261201-…`), adusă din nou în sesiune; W2 = cele două parquet publice `20231101.ro`.
+Proba: „vechi” = `desface` (forma de azi), „nou” = `desface --plin`, pe articolele care nu sunt în W2 (cam `wiki-nou-rest`).
+### (1) `fraze_noi` — doar frazele noi / schimbate, cu o frază de context înainte și după
+- Pe cele ~100.042 de texte schimbate: cuvintele de citit așa = **30–55 %** din cuvintele textelor întregi (economia:
+  45–70 %). Cioturile Natura 2000 se citesc aproape întregi (fraza cu suprafața + coordonatele + contextul).
+- Mediana frazelor noi sau schimbate pe text: **2–4**. Cele mai multe cuvinte de citit vin din rândurile de tabel noi.
+- Testele scrise de mine: **0–2 picate** la prima rulare.
+### (2) `proverbe --plin`
+- Același număr de proverbe ca fără `--plin` (1.894, ±0); textul se schimbă la **sub 5 %** din proverbe; `[…]` rămași: **sub 50**.
+- Fără `--plin` ieșirea rămâne la octet aceeași (testul vechi verde).
+### (3) `proba_w2` — 40 de felii din textul W2 învățat (după curățarea `wikipedia_ro`)
+- Felii de ~40.000 de cuvinte, texte întregi: **2.500–4.000 de felii** în tot W2; cele 40 trase cu `random.Random(sămânță).sample`
+  au împreună **1,6–1,7 M de cuvinte**. Tragerea e aceeași cu cea din Python (test pe numere).
+### Rezultatele, scrise după rulări, 25 dec ~02:40
+- (1) De citit **38,3 %** din cuvintele celor 100.042 de texte schimbate ✓ (30–55 %; economia 61,7 %). Mediana **2** fraze ✓ (2–4).
+  Cele mai multe cuvinte din rândurile de tabel noi: **43,3 %** ✓ (dar frazele schimbate sunt aproape la fel: 35,2 %). Natura
+  2000 „aproape întregi” ✗: doar 34,6 %. Teste: **1 picat** la prima rulare ✓ (0–2; așteptarea mea număra greșit „|” ca
+  necuvânt), plus unul la `proba_w2` (dosarul testului se suprapunea cu al altui test — greșeala testului).
+- (2) 1.894 ✓; schimbate **0** ✓ (sub 5 %); `[…]` **0** ✓ (sub 50). Fără `--plin` neschimbat ✓.
+- (3) **2.632** de felii ✓ (2.500–4.000); cele 40: **1.636.430** de cuvinte ✓ (1,6–1,7 M); tragerea = Python ✓.

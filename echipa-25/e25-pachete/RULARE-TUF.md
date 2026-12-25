@@ -163,3 +163,23 @@ $R $P/target/release/pricini_goluri $A --top 60 > $D/pricini_goluri.json
 |---|---|
 | `ramase.tsv`, `potrivite.jsonl` (au id-uri și text) | **TUF** |
 | `ramase.json`, `goluri_tipare.json`, `pricini_goluri.json` (doar numere și nume de șabloane / tipare) | **hub** |
+
+## F. Runda 18, partea a doua (25 dec 2026): doar frazele schimbate, proverbele, proba W2 (`RAMASE.md` §5–§7)
+Aceleași variabile ca la E (`F`, `N`, `D`, `P`). Toate trei au rulat aici pe arhivele întregi (timpii în `RAMASE.md`).
+```sh
+cd $P && git -C $H pull --ff-only && cargo build --release --offline --bin fraze_noi --bin proverbe --bin proba_w2
+cargo test --release --offline --test fraze --test proverbe_dictionar --test proba_w2     # trebuie: 7 + 6 + 4 verzi
+# F1. pentru fiecare felie citită: doar frazele noi / schimbate, cu o frază de context (feliile întregi: secunde)
+$P/target/release/fraze_noi --nou $N --vechi $F/felie_0001.jsonl [--vechi …] --ids $F/plin-schimbate-wiki-nou.tsv \
+   --iesire $F/de_citit > $F/de_citit_sumar.json
+#     de_citit/<felie>.de_citit.txt: ce citește cititorul; de_citit/rezumat.tsv: un rând pe text (0 cuvinte de citit = verdictul rămâne)
+# F2. proverbele cu desfacerea plină (aici: 0 schimbate, 0 […]: verdictele rămân toate)
+$P/target/release/proverbe --arhiva <rowikiquote-20261201-…xml.bz2> --iesire $D/proverbe_plin --plin
+# F3. proba de 40 de felii din W2 (parquet-urile de la pasul 1; sămânța o scrii în citire.md)
+$P/target/release/proba_w2 --parquet $D/train-00000-of-00002.parquet --parquet $D/train-00001-of-00002.parquet \
+   --samanta <S> [--fara <lista AFARA-automat>] [--octeti-invatati <N>] --iesire ~/biblioteca-kronos/citire/w2-proba-40
+```
+| ieșire | unde |
+|---|---|
+| `de_citit/*.de_citit.txt`, `rezumat.tsv`, `proverbe_plin/proverbe.jsonl`, `felia-*.jsonl`, `felii.tsv` (au text sau id-uri) | **TUF** |
+| `de_citit_sumar.json`, `proverbe_plin/manifest.json`, `w2-proba-40/manifest.json` (doar numere și sume) | **hub** |

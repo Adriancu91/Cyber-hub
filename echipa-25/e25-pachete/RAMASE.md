@@ -91,3 +91,61 @@ Cele mai multe rămase: „din  ” 1.826 texte, „()” 642, „de ,” 375 (p
 **Ce înseamnă:** după `--plin` aproape nimic nu mai lipsește *în tăcere*; ce lipsește e marcat. Dar 28 % din articole au cel
 puțin un `[…]`, cele mai multe din Wikidata (§3) — dacă regula rămâne „`[…]` în frază = SEMN · GAURA”, ele rămân semnate. O
 regulă mai blândă (ex. GAURA doar peste 1 `[…]` la 1.000 de litere) e hotărârea centrului / a bibliotecii, nu a mea.
+
+## 5. `fraze_noi` — doar frazele noi sau schimbate (nota centrului 25 dec 01:44)
+```sh
+fraze_noi --nou articole_plin_20261201.jsonl --vechi felie_0001.jsonl [--vechi …] --iesire <dosar gol> \
+          [--camp text] [--context 1] [--ids plin-schimbate-wiki-nou.tsv] > sumar.json
+```
+- Pentru fiecare text citit care s-a schimbat (aceeași legare după `id` ca `verdicte_ramase`; cele la octet aceleași nu intră),
+  amândouă formele trec prin curățarea lui `wiki_nou`, se despart în fraze (un rând de tabel = o frază; un rând de text se
+  taie după `.` `!` `?` `…` urmate de literă mare / cifră / ghilimea, afară de inițiale și prescurtări), apoi cel mai lung șir
+  comun de fraze (pe biți). Ce nu e în el: `+` frază nouă, `~` frază schimbată (are cel puțin jumătate din cuvintele unei
+  fraze vechi din același loc), `-` frază scoasă; în jur câte o frază de context (` `), iar `…` = fraze neschimbate sărite.
+- Ce scrie: pentru fiecare felie `<felia>.de_citit.txt`, cu un rând de rezumat pe text — `### id · titlu · noi N (din tabel T) ·
+  schimbate S (valori puse V) · scoase X · […] rămași G · cuvinte de citit C din W` — și `rezumat.tsv` (un rând pe text, cu
+  aceleași numere). „Valori puse” = șirurile de cuvinte adăugate într-o frază veche (fără cele care sunt doar `[…]`).
+  **Un text `SCHIMBAT` cu 0 cuvinte de citit** s-a schimbat doar la spații / rânduri goale: verdictul lui rămâne.
+- Regulile sunt în `src/fraze.rs`; testele (`tests/fraze.rs`, 7) pe texte inventate, iar cel mai lung șir comun e verificat față
+  de tabelul întreg pe 300 de cazuri întâmplătoare.
+- **MĂSURAT pe articolele care nu sunt în W2** (109.840, „vechi” = `desface`, „nou” = `desface --plin`; 10 s, 380 MB RAM):
+  | | texte | cuvinte de citit | din cuvintele textelor întregi |
+  |---|---|---|---|
+  | rămân la octet / după curățare | 9.769 + 29 | 0 | — |
+  | schimbate | 100.042 (25 doar la spații) | **11.966.529** | **31.241.414 → 38,3 %** (economia: **61,7 %**) |
+  | la fel, fără context (`--context 0`) | | 9.704.806 | 31,1 % |
+  Ce se citește: rânduri de tabel noi 43,3 % din cuvinte (292.637 de rânduri), fraze schimbate 35,2 % (238.474, cu 186.842
+  de valori puse), context 18,9 %, fraze noi de text 2,5 % (66.298), fraze scoase 0,1 % (2.265). Pe text: mediana 2 fraze
+  noi sau schimbate, 90 % au cel mult 5. `[…]` rămași în ce se citește: 252.663 (aproape toți ai textelor: 252.758).
+- **MĂSURAT pe toată arhiva** (551.002; 4 min): 314.608 schimbate (447 doar la spații); de citit 46.518.143 din 128.759.445 de
+  cuvinte (**36,1 %**); 1.994.910 fraze noi (1.787.642 din tabele), 733.068 schimbate, 710.490 valori puse.
+- **SOCOTIT pentru cele 19.507 texte schimbate ale Laboratorului** (din `wiki-nou-rest`): dacă seamănă cu cele 100.042 de mai
+  sus, se citesc cam **38 % din cuvintele lor** în loc de tot. Cioturile Natura 2000 (MĂSURAT, toate 25.925): 2.012.451 de
+  cuvinte de citit din 5.823.300 (**34,6 %**) — fraza cu suprafața, cea cu coordonatele și cele de înființare, cu contextul lor.
+
+## 6. `proverbe --plin`
+- `proverbe --arhiva rowikiquote-20261201-… --iesire <dosar> --plin`: aceeași citire, cu desfacerea plină pe fiecare bucată;
+  rândurile primesc `"goluri"`, manifestul `goluri` și `proverbe_cu_goluri`. Fără `--plin`, ieșirea e la octet cea de până acum.
+- **MĂSURAT** (`rowikiquote-20261201-pages-articles-multistream.xml.bz2`, 1.295.907 o., SHA-256 `569a0f38…`): **1.894 de proverbe,
+  0 schimbate, 0 `[…]`**. Pricina, numărată în wikitext: cele 2.248 de rânduri `*` ale paginilor de proverbe nu au **niciun**
+  șablon. Deci **toate verdictele citite la proverbe rămân**; nimic de recitit.
+
+## 7. `proba_w2` — proba de 40 de felii din textul W2
+```sh
+proba_w2 --parquet train-00000-of-00002.parquet --parquet train-00001-of-00002.parquet --samanta <S> --iesire <dosar gol> \
+         [--felii 40] [--cuvinte 40000] [--fara afara.tsv] [--octeti-invatati N [--crlf]] [--brut]
+```
+- Citește cele două parquet publice cu cititorul nostru, le trece prin **aceeași curățare ca `wikipedia_ro`** (cea portată și
+  dovedită la octet în runda a treia) și păstrează doar textele de `antrenare` — ce a văzut Kronos; taie în felii de texte
+  întregi, fiecare de cel puțin 40.000 de cuvinte, și trage `k` felii cu `random.Random(S).sample(range(felii), k)` (aceleași
+  numere ca în Python: test + verificat în sesiune). `--fara`: id-urile de lăsat afară (de ex. `AFARA-automat`).
+  Scrie `felia-NNNN.jsonl` (`id`, `title`, `text`), `felii.tsv` (toate feliile) și `manifest.json` (sursele cu sumele,
+  numărătorile curățării, sămânța, ordinea tragerii, suma fiecărei felii). Testele: `tests/proba_w2.rs` (4).
+- **MĂSURAT** (sămânța de probă 20261225; sămânța adevărată o alege Laboratorul și o scrie în `citire.md`; 59 s, 0,9 GB RAM):
+  442.389 de rânduri → 158.105 prea scurte, 4.138 stricate, 41 dubluri, 2.748 la validare, **277.357 la antrenare**
+  (755.408.411 o.); **2.632 de felii** (108,5 M de cuvinte); cele 40 trase: 3.645 de texte, **1.636.430 de cuvinte**.
+- **De știut:** amestecul W2 a luat doar **începutul** antrenării `wikipedia_ro` (LANT-DATE §1, veriga 5). Fără numărul de
+  octeți, proba e din toată antrenarea curățată (o parte din ea Kronos poate să n-o fi văzut). Cu `--octeti-invatati N`
+  (N = octeții `wikipedia_ro` din `info.json` al amestecului, `--crlf` dacă fișierul a fost scris pe Windows) feliile vin doar
+  din ce a văzut. Numărătorile curățării de mai sus ar trebui să fie aceleași cu ale lui `date/ws/curat/wikipedia_ro/info.json`
+  al lui Kronos — de verificat de el (nu sunt în hub).

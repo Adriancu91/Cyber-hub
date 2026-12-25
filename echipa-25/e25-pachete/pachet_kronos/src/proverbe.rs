@@ -24,8 +24,8 @@ pub struct Proverb {
     pub note: Vec<String>,
 }
 
-fn curat(s: &str) -> String {
-    let t = wikitext::desface(s);
+fn curat(s: &str, plin: bool) -> String {
+    let t = if plin { crate::plin::desface_plin(s).text } else { wikitext::desface(s) };
     let t: String = t.split('\n').map(|r| r.trim()).filter(|r| !r.is_empty()).collect::<Vec<_>>().join(" ");
     String::from(t.trim())
 }
@@ -69,7 +69,7 @@ pub fn desparte_explicatia(t: &str) -> (String, String) {
     (String::from(inainte), String::from(expl.trim()))
 }
 
-fn titlu_sectiune(r: &str) -> Option<String> {
+fn titlu_sectiune(r: &str, plin: bool) -> Option<String> {
     let t = r.trim();
     let n = t.bytes().take_while(|&c| c == b'=').count();
     if n == 0 || n > 6 || !t.ends_with('=') {
@@ -79,29 +79,46 @@ fn titlu_sectiune(r: &str) -> Option<String> {
     if t.len() <= n + m {
         return None;
     }
-    Some(curat(&t[n..t.len() - m]).replace('_', " ").trim().into())
+    Some(curat(&t[n..t.len() - m], plin).replace('_', " ").trim().into())
 }
 
 /// Proverbele unei pagini, în ordinea din pagină.
 pub fn din_pagina(w: &str) -> Vec<Proverb> {
+    din_pagina_cu(w, false)
+}
+
+/// La fel, dar fiecare bucată trece prin desfacerea plină ([`crate::plin`], runda 18): șabloanele de valori desfăcute,
+/// cele necunoscute din mijlocul rândului lăsate ca `[…]` (numărate de [`goluri`]).
+pub fn din_pagina_plin(w: &str) -> Vec<Proverb> {
+    din_pagina_cu(w, true)
+}
+
+/// Câte `[…]` are un proverb (text, explicație, traducere, note).
+pub fn goluri(p: &Proverb) -> usize {
+    let g = crate::plin::GOL;
+    p.text.matches(g).count() + p.explicatie.matches(g).count() + p.traducere.matches(g).count()
+        + p.note.iter().map(|x| x.matches(g).count()).sum::<usize>()
+}
+
+fn din_pagina_cu(w: &str, plin: bool) -> Vec<Proverb> {
     let w = wikitext::fara_comentarii(w);
     let mut v: Vec<Proverb> = Vec::new();
     let mut sectiune = String::new();
     for r in w.split('\n') {
-        if let Some(s) = titlu_sectiune(r) {
+        if let Some(s) = titlu_sectiune(r, plin) {
             sectiune = s;
             continue;
         }
         let stele = r.bytes().take_while(|&c| c == b'*').count();
         if stele == 1 {
-            let t = curat(&r[1..]);
+            let t = curat(&r[1..], plin);
             if !are_litere(&t) {
                 continue;
             }
             let (text, explicatie) = desparte_explicatia(&t);
             v.push(Proverb { sectiune: sectiune.clone(), text, explicatie, ..Default::default() });
         } else if stele >= 2 {
-            let t = curat(&r[stele..]);
+            let t = curat(&r[stele..], plin);
             if !are_litere(&t) {
                 continue;
             }

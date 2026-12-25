@@ -1,1 +1,1 @@
-ocupat · început 2026-12-25 02:04 · sarcina: nota centrului 01:44 (runda 18 precizată: diferențele pe fraze, proverbe --plin, proba de 40 de felii W2) · estimat gata: 04:00
+liber · terminat 2026-12-25 02:30 · următorul pas: aștept centrul (nota 01:44 predată: RAMASE.md §5–§7, RULARE-TUF.md §F)

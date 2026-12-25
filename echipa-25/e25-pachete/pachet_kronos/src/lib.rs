@@ -91,6 +91,8 @@ pub mod wiki;
 pub mod wiki_nou;
 pub mod plin;
 pub mod verdicte;
+pub mod fraze;
+pub mod proba_felii;
 pub mod wikitext;
 pub mod xml_wiki;
 pub mod zstd;
