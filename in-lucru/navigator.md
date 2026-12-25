@@ -1,1 +1,1 @@
-liber · terminat 2026-12-25 16:08 · următorul pas: N3b, pentru suită I04 — codarea .webm (VP8 după RFC 6386, Opus după RFC 6716) și `MediaRecorder`; apoi decodarea Opus / VP8; sau B6 CSS: revert în @keyframes, font-width, @scope din foi construite / <link>
+ocupat · început 2026-12-25 20:45 · sarcina: N3b, pentru suită I04 — .webm (VP8 + Opus, MediaRecorder) · estimat gata: 23:30
