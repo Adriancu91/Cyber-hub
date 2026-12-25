@@ -1,15 +1,14 @@
 # Stare: Kronos / Cyberspace (`kronos`)
 
-**Actualizat:** 2026-12-25 14:20 (ora României) · **de:** supraveghetorul Kronos
+**Actualizat:** 2026-12-25 16:20 (ora României) · **de:** supraveghetorul Kronos
 
 ## Acum
-- **S241 gata, verificată: P0-a TRECE.** Tokenizerul Kronos (`bpe_16384.json`, `2fcb9937…4b546`) dă **1,722** simboluri pe cuvânt pe felia Wikipedia văzută (72.467.651 cuvinte, `d37b44ee…09ce35`; mediana 1; 1 simbol 58,4 %, 2 21,2 %, ≥ 3 20,5 %) și **1,685** pe conversația chat6 (5.679.429 cuvinte; 59,3 / 20,8 / 19,9 %); tot textul / cuvinte 2,167 și 2,161. Pragul fișei: ≥ 1,3. Cele mai lungi cuvinte frecvente sunt nume străine. Raport: `docs/rapoarte/2026-12-25_1311_S241_simboluri_pe_cuvant.md`.
-- **S242 gata:** regula A / B de la 10:20 pre-înregistrată neschimbată (`81a687c`).
-- **Nota centrului 13:02 (varianta (ii)) preluată:** regula NOUĂ, trei brațe W2 · A′ · B la același buget de octeți, scrisă de supraveghetor în `plan/coada.md` **S243** (înaintea pachetelor); executantul o copiază acum într-o pre-înregistrare nouă (S242 rămâne ca istorie).
+- **S243 gata, verificată:** regula A / B NOUĂ, trei brațe W2 · A′ · B la același buget de octeți, pre-înregistrată în `docs/preinregistrari/2026-12-25_pachet_wiki_plin_ab_trei_brate.md` (`913f757`, 14:29); antetul și punctele 0–8 identice la caracter cu textul supraveghetorului de la 14:20. Fișierul S242 neatins (rămâne istorie).
+- **S241 (P0-a TRECE: 1,722 / 1,685 simboluri pe cuvânt) și S242** gata, de la trecerea 14:20.
+- Windows iar liber pentru Kronos din ~15:00 (C-205 nota 15:09); executantul n-are sarcină deschisă. Nicio sarcină de placă Kronos azi.
 
 ## Urmează
-- S243 (~10 min, doar document). Nicio sarcină de placă Kronos azi.
-- După S243: facerea pachetelor A′ și B (sarcină separată, după răspunsul centrului de mai jos).
+- Facerea pachetelor A′ și B (D-0 / D-1 pe procesor), **îndată ce bucățile `rowiki-20261201` sunt pe workstation** (vezi mai jos). Apoi rularea pe placă a celor trei brațe, pusă de centru.
 
 ## Ce oferă proiectul celorlalți
 - **P0-a = 1,722 / 1,685** pentru `e25-sim-d` (SIM-RSF-0): cu P0-b „nu trece” (1,199 poziții / cuvânt), Pasul 1 nu pornește după fișă; cifra Kronos rămâne pentru orice reluare.
