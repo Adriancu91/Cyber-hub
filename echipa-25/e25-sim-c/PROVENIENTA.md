@@ -20,3 +20,6 @@
   citit după fiecare operație pentru vârf. Textul: `cod/aduce.py` (8 MB), același manifest și același SHA-256.
 - **SIM-C (24 dec, noaptea):** `cod/simC.py`, `cod/analizaC.py`, `cod/lantC.sh` scrise de noi, după `simL.py`. Măsura greutății
   (media lui −log₂ al frecvenței simbolului) e o idee publică simplă; fără alt model ca judecător. Același text (`cod/aduce.py`, 8 MB).
+- **SIM-T2 (25 dec, noaptea):** `cod/simT2.py`, `cod/analizaT2.py`, `cod/lantT2.sh` scrise de noi, după `simT.py`. Alegerea „întâi
+  ferestrele văzute de cele mai puține ori” e a noastră, scrisă în `simT2/PREDICTIE.md` înaintea cifrelor. Nicio sursă din afară.
+  Textul: `cod/aduceR.py` (24 MB), același fișier (SHA-256 verificat din nou azi). PyTorch 2.16.0+cpu pe procesor.
