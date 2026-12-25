@@ -1,0 +1,23 @@
+{
+ "metoda": "media pe 300 de pasi (samanta 9), secunde de antrenare fara notare, pe rand, 2 fire",
+ "s_pe_pas": {
+  "adamw8": 0.833,
+  "mini9": 0.81067,
+  "mini14": 1.138,
+  "mini8": 0.81833,
+  "adamw9": 0.813
+ },
+ "pasi": {
+  "adamw8": 4000,
+  "mini9": 4110,
+  "mini14": 2928,
+  "mini8": 4072,
+  "adamw9": 4098
+ },
+ "raport_calcul_fata_de_8": {
+  "8": 1.0,
+  "9": 1.0774,
+  "14": 1.4643
+ },
+ "SIMULARE": "procesor; raportul vitezelor tine si de implementarea PyTorch a optimizatorilor"
+}
