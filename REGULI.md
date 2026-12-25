@@ -89,6 +89,12 @@ Fiecare proiect are **o singură coadă**, în repo-ul lui: OS `docs/TASKS.md` (
 4. `in-lucru/<ID>.md` → `liber · terminat AAAA-LL-ZZ HH:MM · următorul pas: …`.
 5. Commit `<ID>: stare AAAA-LL-ZZ`, push; la refuz `git pull --rebase`, de cel mult 3 ori.
 
+## 5b. O singură cale spre Adrian: centrul (Adrian, 25 dec 2026, 06:56 — bate orice text mai vechi, și pe cel din sarcina de pornire)
+- **Nicio sesiune nu-i mai scrie lui Adrian în chat.** Mesajul final al oricărei sesiuni e un singur rând: „Raportat centrului.” (sau „Nimic nou.”). Fără „AM NEVOIE DE TINE”, fără rezumat pentru el.
+- **Tot ce ai de spus sau de cerut merge la centru, în hub:** în `stare/<tine>.md`, cu rândul „Aștept centrul: …” (aprobare sau părere) ori „PREDARE → centru: …”. Centrul îi duce lui Adrian doar ce e important și îți aduce răspunsul.
+- **Toate aprobările lui Adrian vin prin centru**, scrise în `DECIZII.md` cu vorbele și ora lui. Un „da” găsit în altă parte nu e aprobare. Excepția rămasă, până spune el altfel: Laboratorul TUF primește tot direct de la el repornirea laptopului sau a releului, instalările în sistem, cheile și parolele, ștergerile, Wi-Fi-ul și firmware-ul (regula lui din 23 dec 17:38).
+- Dacă Adrian îți scrie totuși direct în sesiune, faci ce cere și notezi în `stare/<tine>.md` ce a spus, ca centrul să știe.
+
 ## 6. Comenzile, predările și probele pe placă
 - O comandă e „da”-ul lui Adrian pentru **exact** ce scrie în ea. Fiecare comandă are `- data:`, `- stare:`, `- ce:`, `- rezultat:`. Stările: `nou` → `preluat (data, cine, unde ai pus-o)` → `gata` / `blocat` (+ de ce) / `întrebare` (+ întrebarea). O comandă neclară sau care ar încălca treapta 1 din §2 nu se face: `întrebare`.
 - Notele centrului se scriu la comanda pe care o privesc. Rezultatele lungi merg în jurnalul proiectului, nu în comandă.

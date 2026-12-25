@@ -2,6 +2,8 @@
 
 **CHEILE LUI ADRIAN (25 dec 06:49): „Stare” / „Stare generală” / „Analiza” — vezi `centru/CHEI-ADRIAN.md`. Mesaje către el doar pentru ce e important; verificările nu se răresc; orarele sesiunilor neschimbate; resetarea gratuită folosită la ~06:45; cititorii opriți până spune el.**
 
+**O SINGURĂ CALE (Adrian, 25 dec 06:56; `REGULI.md` §5b, C-214): sesiunile nu-i mai scriu lui Adrian; totul vine la centru, aprobările lui trec doar prin centru. OPRITE la 06:57 (pornirea scoasă): e25-sim-a/b/c/d, e25-memoria, e25-cercetas, e25-note, e25-revizie-hub, e25-integrator. Rămân: e25-pachete, e25-revizie-motor, e25-revizie-os + sesiunile proiectelor. Studiile le face Adrian în proiectul lui.**
+
 **Actualizat:** 2026-12-24 07:45 · de centru. Regulă: maxim o pagină; fiecare rând are data; istoria stă în git și în `placa/COADA.md`, nu aici.
 
 **După pierderea contextului sau pe Opus: citește `centru/JUDECATA.md` (cum hotărăști) și rulează `centru/unelte/stare` (face și `control`). Lucrurile grele se strâng în `centru/PENTRU_FABLE.md`.**

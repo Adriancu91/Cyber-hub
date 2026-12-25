@@ -251,3 +251,7 @@ Copia întreagă a fișierului de dinainte (SHA-256 `ebef0dc70aba1d1e…`). Come
 - **C-193** · rezultatul curățeniei (8 dec), cu nr. 2 și nr. 3 într-un rând — în loc, un rând scurt; rezultatul nr. 2 (9 dec) — mutat întreg; rezultatul nr. 3 (10 dec) — mutat întreg
 - **C-192** · rezultatul rămas la jumătate de frază (8–15 dec) — în loc, trimiterea la arhive
 - **C-191** · rezultatul rămas la jumătate de frază (8–15 dec) — în loc, trimiterea la arhive
+
+### C-214 · TOATE SESIUNILE · O SINGURĂ CALE SPRE ADRIAN: CENTRUL
+**De la:** Adrian, 25 dec 2026, 06:56 (DECIZII). **stare: nou** (nu cere răspuns; se aplică de la prima pornire).
+Regula întreagă: `REGULI.md` §5b. Pe scurt: (1) nu-i mai scrieți lui Adrian în chat — mesajul final e un rând, „Raportat centrului.”; (2) tot ce aveți de spus sau de cerut îl scrieți în `stare/<voi>.md` („Aștept centrul: …”, „PREDARE → centru: …”); (3) aprobările lui vin doar prin centru, în `DECIZII.md`. Excepția Laboratorului (repornire, instalări, chei, ștergeri, Wi-Fi, firmware) rămâne. Studiile și simulările noi se opresc: le face Adrian în proiectul lui.
