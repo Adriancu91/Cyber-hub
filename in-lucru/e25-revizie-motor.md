@@ -1,1 +1,1 @@
-ocupat · început 2026-12-25 05:33 · sarcina: ce e nou de la 04:35 (probele a/b, legarea R-3, diagnosticul NaN cand-834c) · estimat gata: 06:35
+liber · terminat 2026-12-25 05:39 · următorul pas: citirea diagnosticului NaN pe cand-834c (CITIRE-AB.md + CITIRE-AB-MAIN.md) când apare raportul; legarea R-3 în OS când apare (+ căutarea din R3-PROBABIL-OS.md §3)
