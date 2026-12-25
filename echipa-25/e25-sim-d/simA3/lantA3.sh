@@ -10,7 +10,7 @@ urca() { (cd ../../.. && flock /home/claude/git.lock bash -c '
   git -c user.name=Adriancu91 -c user.email=adriancu91@users.noreply.github.com commit -qm "e25-sim-d: simA3 '"$1"'" &&
   for i in 1 2 3; do git push -q origin HEAD:main && break; git pull -q --rebase origin main; done') >> $D/lant-git.txt 2>&1; }
 while [ ! -f /home/claude/simA2-date/lantA2-gata ]; do sleep 60; done
-[ -f rezultate/ceas.json ] || { python3 ceas.py > $D/ceas.txt 2>&1 || exit 1; urca "ceas"; }
+[ -f rezultate/ceas.json ] || { python3 ceas3.py > $D/ceas3.txt 2>&1 || exit 1; urca "ceas3"; }
 for r in "mini 9 1" "mini 9 2" "mini 9 3" "mini 14 1"; do
   set -- $r; b=$1; L=$2; s=$3; n=$b$L-s$s
   P=$(python3 -c "import json;print(json.load(open('rezultate/ceas.json'))['pasi']['$b$L'])")

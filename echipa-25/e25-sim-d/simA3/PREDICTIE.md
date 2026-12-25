@@ -57,3 +57,13 @@ prima rulare (b) (sămânța 1, oprită fără să-i citesc jurnalul; jurnalul p
 neschimbat), de data asta fără nimic altceva pe mașină. Regula pentru cifrele noi, scrisă acum: dacă și a doua măsurare dă un
 model mai mare mai rapid decât unul mai mic cu același optimizator, scriu zgomotul ceasului în rezultat și verdictul rămâne pe
 ceasul măsurat, cum cere nota.
+
+## Adaos 2 — 2026-12-25 04:20 (pragul, brațele și predicția NU se schimbă; nicio cifră a lui (b) văzută)
+A doua măsurare (03:45–04:15, mașina liberă: doar eu, în așteptare) a dat **AdamW 9 × 256 cu 21 % mai rapid decât AdamW 8 × 256**
+(0,753 față de 0,957 s pe pas, `rezultate/ceas-2-nevalid.json`). Deci viteza mașinii din nor se schimbă de la un sfert de oră la
+altul cu 10–20 %, iar o măsurare „pe rând” nu poate da un ceas egal. Lanțul pornise prima rulare (b) cu 4.280 de pași; l-am oprit
+după câteva minute, fără să-i citesc jurnalul. Regula de acum, scrisă înaintea oricărei cifre (b), **înlocuiește** regula din
+Adaosul 1: a treia măsurare, `ceas3.py`, cu brațele **alternate** (5 runde × 50 de pași pe braț, mediana), ca schimbările de viteză
+ale mașinii să cadă la fel pe toate. **Paza:** dacă AdamW 9 × 256 tot iese mai rapid decât AdamW 8 × 256, bugetul se ia din
+**raportul calculului** (9 straturi = 1,0774 × 8 straturi → 3.713 pași; 14 straturi → 2.732), care e și cel mai apropiat de placă.
+Ce iese se scrie în `rezultate/ceas.json` (câmpul `bugetul_din`); toate trei măsurările rămân în rezultat.
