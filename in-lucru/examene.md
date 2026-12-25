@@ -1,1 +1,1 @@
-liber · terminat 2026-12-25 14:19 · următorul pas: aștept cifra pasului 3 conversatie-ro de pe TUF, întrebările lui Kronos la R4 / CTX-1 sau o notă a centrului; pasul 6 doar dacă Kronos îl cere
+ocupat · început 2026-12-25 20:20 · sarcina: R4 (pasul 7) — regulile de tăiere 1.7–1.9 în PREINREGISTRARE.md §3 (nota centrului 14:36 (c)) + pasul pentru executantul Kronos (nota 16:30 (b)) · estimat gata: 21:30
