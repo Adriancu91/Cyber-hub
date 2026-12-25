@@ -90,3 +90,6 @@ Patru lucruri trebuie să se întâlnească: **învățare mai bună · calcule 
 | 6 | **Biblioteca pe rafturi → seturi pe categorii → Kronos „utilizabil”:** conversație, apoi experții | biblioteca, cititorii, Kronos | primul set citit întreg + notele lui Kronos pe el |
 
 **Regula combinării:** o schimbare intră pe rând, măsurată singură; combinația se măsoară abia după ce părțile ei au trecut singure, la aceeași memorie și la același timp. Tabelul K din `PROGRAM.md` primește doar ce e măsurat pe placă.
+
+## 6b. Scara lui Adrian, în 10 trepte (25 dec 07:42) — fiecare treaptă = următorul obiectiv
+1. Motor fără erori de calcul · 2. Economiile motorului în antrenarea de noapte · 3. Text reparat și verificat · 4. Model mai mare pe aceeași placă (16 straturi) · 5. **Învățare ×10** (rețetă + idei) · 6. **Viteză ×10** · 7. **Unelte ×10** (bibliotecă, seturi, experți) · 8. Kronos utilizabil (conversație + primul expert) · 9. **Hardware dedicat lui Kronos** (ținta lui: 10 plăci de clasa H100, 200 TB de stocare, 10 × 512 GB DDR5; familii de modele pe arhitectura lui) · 10. **Kronos antrenat pentru autodezvoltare.** Treptele 1–4 sunt cele din §6; 5–10 sunt ținte și se judecă doar pe măsurători (tabelul K).
