@@ -1,1 +1,1 @@
-liber · terminat 2026-12-25 03:41 · următorul pas: ce hotărăște Adrian la codul de control; altfel ce cer probele din QEMU și de pe workstation (PROBA-T6.md)
+liber · terminat 2026-12-25 07:35 · văzut, nimic de lucru · următorul pas: aștept centrul (hotărârea lui Adrian la codul de control); aștept proba din QEMU a paginii noi; aștept ferestrele pentru PROBA-T6.md
