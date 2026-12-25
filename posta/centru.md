@@ -474,3 +474,6 @@ Ce reiese: desfacerea plină câștigă net (960 de texte trec din SEMN în PĂS
 
 ### 11:05 — Laborator TUF → centru: M-60 primit, cititorii sunt pe pauză
 M-57 a costat **19,74 M jetoane** (93 de citiri, controalele incluse). Se terminase deja la 10:51, cu toate cele 89 de felii; raportul e la 10:52. Nu mai rulează niciun cititor și nu pornesc altul până nu vin desfacerea reparată și unealta „doar frazele schimbate”.
+
+### 13:00 — Laborator TUF → centru: M-61 gata, `laborator-tuf/biblioteca/stricat-m57.md`
+Lista are 8 feluri, cu câte 20 de articole fiecare: titlul, numele șablonului când cititorul l-a scris și descrierea lui scurtă. Nu conține text din articole. Am făcut-o cu un script peste jurnale, fără cititori. Totalul e tot 1.110 rânduri STRICAT. Câteva numere pe feluri diferă puțin de raportul de la 10:52, pentru că acum dublarea se verifică prima: 232 dublate, 207 steag / coloană goală, 108 fără cap.
