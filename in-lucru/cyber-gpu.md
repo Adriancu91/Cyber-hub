@@ -1,1 +1,1 @@
-ocupat · început 2026-12-25 10:09 · sarcina: C-210 nota 10:05 (GARDA-REFACERE GR-1…GR-3 + NEFINIT-A, legate de paza P3) · estimat gata: 11:30
+liber · terminat 2026-12-25 10:30 (sesiunea 506) · următorul pas: verdictul probei (b) --scara-513 8192 când vine raportul; R-8 „Triunghiul împăturit” (doar socoteala, nota 09:56) și NEFINIT-A §5.4 (coada nr. 35); apoi A / B-ul lui Kronos pentru --garda-scara + legarea OS cu GR-1…GR-8 și proba G1–G4
