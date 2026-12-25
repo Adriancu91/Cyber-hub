@@ -136,3 +136,33 @@ Cititorul de carduri e gol si a fost sarit, ceea ce e normal. Oprirea de urgenta
 
 **Abateri:** nu apare nicio eroare sau avertisment. Placa raportează un motiv de încetinire cu codul 0x4, care nu e de temperatură. Mai e o notă de jurnal: semnalul către canalul de lucru e trimis fără verificare ulterioară. Toate citirile plăcii au reușit.
 
+2026-12-25 18:01 tura 21
+**Ce ruleaza:** testul automat 2 din 3 (`test-placa`, 170000 de pasi programati), pornit de circa 42 de minute. Jurnalul nu arata inca pasi facuti, viteza sau pierderi.
+
+**Placa video:** 64,7 °C, ceas nucleu 1920 MHz, memorie 9501 MHz, la performanta maxima (P0). Consuma 253 W din limita de 290 W. Incarcarea bruta este 5 la nucleu si 6 la memorie.
+
+**Incetinire:** exista una (cod 0x4), dar nu e din cauza caldurii.
+
+**Calculator:** 6,6 GiB de memorie folosita, aproximativ 121 GiB libera. Reteaua merge la 100 Mb/s.
+
+**Abateri:** nicio eroare si niciun avertisment. Toate valorile placii s-au citit fara blocaje, iar in folderul de lucrari nu e nimic.
+
+2026-12-25 18:12 tura 26
+**Ce ruleaza:** lista automata e la testul 2 din 3, un test pe placa video (170000 pasi in total, lot 6). Calculatorul e pornit de aproximativ 53 de minute.
+
+**Placa video:**
+- **Temperatura:** aproximativ 64,6°C.
+- **Ceasuri:** nucleul la 1935 MHz, memoria la 9501 MHz, la performanta maxima (P0).
+- **Incarcare:** nucleul la 100, memoria la 69.
+- **Putere:** aproximativ 244 W din limita de 290 W.
+
+**Abateri:** placa raporteaza un motiv de incetinire (codul 0x4), dar nu e termic. Jurnalul nu arata cate pasi s-au facut, viteza sau pierderile, asa ca nu se poate spune cat a avansat testul.
+
+**Memorie si retea:** memoria e in regula, cu aproximativ 6,6 GiB folositi si aproximativ 121 GiB liberi. Reteaua e legata la 100 Mb/s. In jurnal nu apar erori sau avertismente, doar note obisnuite.
+
+2026-12-25 18:19 tura 1
+**Acum ruleaza:** lista automata, randul 2 din 3: un nou test pe placa video (adunare q8, 170000 de pasi). Abia a pornit, deci nu exista inca cifre de viteza sau pierderi.
+**Testul 1 s-a terminat bine:** toti cei 17 pasi au trecut (880048 scrieri), iar cele 16 simboluri calculate pe placa se potrivesc cu procesorul. Rapoartele au fost trimise in hub fara eroare.
+**Abateri:** sistemul a blocat 11 scrieri cerute in afara zonei permise (la pasul i8e-golden), iar un proces (firul 9) a fost oprit fortat (cod -9).
+**Calculatorul:** pornit de aproximativ o ora, memorie folosita circa 6,4 GiB, libera circa 121 GiB, retea legata la 100 Mb/s. Nu am date despre temperatura.
+
