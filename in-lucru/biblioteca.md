@@ -1,1 +1,1 @@
-ocupat · început 2026-12-25 02:37 · sarcina: B8 planificarea (surse libere scrise de oameni), apoi B9 dacă e timp · estimat gata: 03:40
+liber · terminat 2026-12-25 03:05 · următorul pas: cărțile TeX de logică (latex_text), B9 a doua trecere cu cuvintele măsurate pe TUF; Reference desk după aducere
