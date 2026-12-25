@@ -410,3 +410,4 @@
 - 2026-12-24 23:20 · S232 gata și verificat: pachetul B (16 × 768) 5 × OK, fără pas = startul (Δ 0), la centru; S234 în lucru pe procesor; nota 22:39 (5) luată la cunoștință (forma B de la Cyber-GPU).
 - 2026-12-25 00:20 · S234 în lucru pe procesor: tabelul T1 întreg dă nota la română = S229 exact; generarea în curs (~01:45). Nimic nou pentru Kronos în comenzi / poștă.
 - 2026-12-25 01:20 · nota 00:56 (Wikipedia ciuntită) preluată — planul comparației cinstite (aceeași arhivă 2026 cu / fără `--plin`, restul identic, `[…]` scos, scurgeri refăcute, praguri înainte) în stare; S234 rulează pe procesor, nimic nou în coadă.
+- 2026-12-25 02:20 · S234 gata și verificat: memoria numărată T1 (λ 0,07) nu strică la generare (argmax și 0,8; a1 +10 %, a2 +6 %); F1 / F2 (c2, frâna) nu strică dar pierd câștigul la notă (−0,46 / −0,32 % față de −3,05 %). Urmează S235 → S227, procesor.
