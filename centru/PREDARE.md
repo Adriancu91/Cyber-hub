@@ -1,5 +1,7 @@
 # Fișa centrului (predare) — o pagină, citită PRIMA după orice pierdere de context
 
+**CHEILE LUI ADRIAN (25 dec 06:49): „Stare” / „Stare generală” / „Analiza” — vezi `centru/CHEI-ADRIAN.md`. Mesaje către el doar pentru ce e important; verificările nu se răresc; orarele sesiunilor neschimbate; resetarea gratuită folosită la ~06:45; cititorii opriți până spune el.**
+
 **Actualizat:** 2026-12-24 07:45 · de centru. Regulă: maxim o pagină; fiecare rând are data; istoria stă în git și în `placa/COADA.md`, nu aici.
 
 **După pierderea contextului sau pe Opus: citește `centru/JUDECATA.md` (cum hotărăști) și rulează `centru/unelte/stare` (face și `control`). Lucrurile grele se strâng în `centru/PENTRU_FABLE.md`.**
