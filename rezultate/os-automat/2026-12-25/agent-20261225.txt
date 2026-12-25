@@ -237,3 +237,9 @@ Cititorul de carduri e gol si a fost sarit, ceea ce e normal. Oprirea de urgenta
 
 **Calculatorul:** pornit de circa 1 ora si 2 minute, memorie folosita circa 6,1 GiB, libera circa 121 GiB. Reteaua merge la 100 Mb/s.
 
+2026-12-25 19:44 tura 1
+Calculatorul a pornit acum 22 de secunde, iar lista automata ruleaza testul 2 din 3 („test-placa”, 13000 de pasi). In jurnal nu apare inca niciun pas facut, nicio viteza si nicio pierdere.
+Memoria: libera aproximativ 130.700 MiB, folosita doar 58 MiB. Temperatura nu este raportata.
+Reteaua merge: legatura la 100 Mb/s, adresa primita prin DHCP. Discurile (NVMe, SATA, stick-ul /usb) sunt montate, iar mouse-ul si tastatura merg.
+Abateri: nu exista erori sau avertismente. Placa de retea a semnalat ca „LAN_INIT_DONE nu a venit”, dar legatura a pornit normal. Cititorul de carduri e gol si a fost sarit, ceea ce nu e o eroare. Testul 2/3 este in desfasurare.
+
