@@ -1,1 +1,1 @@
-ocupat · început 2026-12-25 05:40 · sarcina: B5 dialogurile EN scrise la comandă (MultiWOZ D6, Taskmaster D4): licența, măsurarea, proba de 30, regulile, rețeta · estimat gata: 07:40
+liber · terminat 2026-12-25 05:53 · următorul pas: rețeta Taskmaster după Î40/Î41; G13n după Î38 b; Reference desk după aducere; B9 a doua trecere

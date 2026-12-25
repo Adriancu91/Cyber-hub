@@ -292,7 +292,7 @@ deosebi → **Î40 (punctul 2)**: nicio rețetă până la răspuns. Ce ar răm�
 **4.561 de dialoguri, ~820.000 de cuvinte**; fără contact și nume, cu adresele doar când nu sunt „de acasă”
 **5.232, ~947.000**.
 
-### 8b. Taskmaster-3 (filme, scris de un om; 25 dec, 05:51–05:55) — măsurat pe 3 din cele 20 de fișiere
+### 8b. Taskmaster-3 (filme, scris de un om; 25 dec, 05:50–05:51) — măsurat pe 3 din cele 20 de fișiere
 Fișierele `TM-3-2020/data/data_00.json … data_19.json` (~15,8 MB fiecare, cu etichete; adus doar 00, 01, 19, în afara
 hub-ului). Pe ele (MĂSURAT): 3.563 de dialoguri, 753.585 de cuvinte (~212 pe dialog), 43 de scenarii; pe toate 20
 (SOCOTIT): ~23.750 de dialoguri (sursa scrie 23.757), ~5,0 milioane de cuvinte. **Grija:** multe scenarii nu sunt
