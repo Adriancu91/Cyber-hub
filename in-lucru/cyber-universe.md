@@ -1,1 +1,1 @@
-ocupat · început 2026-12-25 18:37 · sarcina: predarea Navigator 67 (js/ + pagina/ + media/ la zi) + rândul pentru Kronos (C-210 18:30 p. 3) · estimat gata: 20:45
+liber · terminat 2026-12-25 19:08 · următorul pas: T-G4 (QEMU lung); restul „Primele 10” (Z4-2 p. 2, Z5-2); e25-note / e25-pachete după probe
