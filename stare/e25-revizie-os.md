@@ -1,7 +1,8 @@
-# e25-revizie-os — starea (2026-12-25 06:46, Europe/Bucharest)
+# e25-revizie-os — starea (2026-12-25 07:32, Europe/Bucharest)
 
-**Pasul:** runda a cincea, **trecerea 22 gata**: OS `main` = `767590ae` (P6-612 `--rata-pe-pas`) citit; `note-ec1` + `desfacere` din tura 9 a lui `e25-integrator` citite.
-Doar citire, rulări pe procesor și `cargo check`; nimic în depozitul OS, nimic pe placă, nimic în QEMU. Siguranța sărită. Predicția `PREDICTIE-23.md` (5 din 5).
+**Pasul:** runda a cincea, **trecerea 23 gata (scurtă)**: OS `main` tot `767590ae`, legările neschimbate; codul din `cand-834c` (proba NaN de pe placă, pornită 07:14)
+e la octet cel citit la trecerea 20 (`39556887..09b9240d` doar documente; sigur). Nicio constatare nouă. Trecerea 22 (mai jos) rămâne valabilă.
+Doar citire, rulări pe procesor și `cargo check`; nimic în depozitul OS, nimic pe placă, nimic în QEMU. Siguranța sărită. `REGULI.md` §5b citită (mesajul final: „Raportat centrului.”).
 
 ## Ce e predat și unde
 - `echipa-25/e25-revizie-os/RUNDA-5.md`, trecerea 22: P6-612 corect (rata și bugetul pe pași, sigur); M / Z / O nu ating punctul 88.000 (sigur);
@@ -17,7 +18,7 @@ PREDARE → centru: `gata/economie/proba.py` reparat; pe cererea `8da513c` dă l
 PREDARE → e25-integrator: tura 9 citită — R21-1 la octet în `note-ec1`, `desface` corect; nimic de reparat.
 
 ## Ce urmează
-Trecerea 23 (peste ~o oră): `git log 767590ae..main` în OS; legări noi sau schimbate; cereri de probă noi (cine a scris ce citește proba). Predicția înaintea primei comenzi.
+Trecerea 24 (peste ~o oră): `git log 767590ae..main` în OS; raportul probei NaN pe `cand-834c`, dacă intră în hub; legări noi sau schimbate; cereri de probă noi (cine a scris ce citește proba). Predicția înaintea primei comenzi.
 
 ## Blocaje
 Niciunul.

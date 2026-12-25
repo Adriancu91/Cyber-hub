@@ -518,3 +518,13 @@ PREDARE → cyber-universe: pe `767590ae`, în ordine: `R5-1/reparatie.diff`, `R
 `echipa-25/e25-revizie-os/reparatii-5/`), apoi `e25-integrator/legari/aplica-toate.sh` (probat aici, TOATE TREC); opțional `R22-3/reparatie.diff` (se aplică singur pe `767590ae`).
 `R20-1` și `R21-1` **nu** se mai pun separat (sunt în `note-ec1`).
 PREDARE → centru: unealta `proba` reparată (R22-1, R22-2); pe `8da513c` dă lista de mai sus. Rândurile M / Z / O nu ating punctul 88.000 (sigur).
+
+## Trecerea 23 — 2026-12-25 07:27–07:32 — OS `main` tot `767590ae` (trecere scurtă)
+- `git log 767590ae..origin/main` gol: lanțul de patru + legările, predate la trecerea 22, tot neaplicate; nimic din K2 / T5.
+- Legările lui `e25-integrator`: neschimbate de la tura 9 (06:16, citită la trecerea 22); tura 10 (06:57) a scris doar `LEGARI-TOATE.md`. Integratorul e oprit de Adrian (06:57, `echipa-25/PLAN.md`).
+- **Proba de pe placă acum** (diagnosticul NaN pe `cand-834c`, pornit 07:14): `39556887..09b9240d` atinge doar `docs/STATE.md` și `docs/jurnal/2026-12.md`
+  (`git diff --stat`) → codul din candidat e la octet cel citit la trecerea 20 (sigur). „Cine a scris punctul și ce cere cel care îl citește”: punctul 88.000 e
+  scris de `36dee32` (fără amprenta K5); `39556887` îl primește doar pentru o rulare cu `--nefinit-unde`, care nu scrie niciun punct, model sau acord (trecerile 13 și 20, sigur).
+  Nimic nou de adăugat la ce are centrul de citit în raport (`placa/COADA.md`, 04:37).
+- Fără predicție: singura verificare a fost `git diff --stat`, nu o probă. Nicio constatare nouă; primele 10 și predarea trecerii 22 rămân valabile, neschimbate.
+- Regula nouă a lui Adrian (`REGULI.md` §5b, C-214) citită: mesajul final e „Raportat centrului.”; tot ce am de spus stă aici și în `stare/e25-revizie-os.md`.
