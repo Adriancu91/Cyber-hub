@@ -127,8 +127,10 @@ for n in ("B1-S4", "B1-J2", "B2-L", "B2-S4", "B2-S6", "B4-L272"):
     nb = len(next(iter(rs.values()))["norme_gradient"][0]["bloc"])
     med = [st.mean(st.mean(e["bloc"][k] for e in r["norme_gradient"] if e["pas"] >= 500) for r in rs.values()) for k in range(nb)]
     mx = max(e["max_abs"] for r in rs.values() for e in r["norme_gradient"])
-    scrie("  %s: blocuri %s · max |g| %s · sec/pas %s" % (n, " / ".join(g(x) for x in med), g(mx),
-          g(st.mean(r["sec_pe_pas_antrenare"] for r in rs.values()))))
+    vf = [max(((sum(b * b for b in e["bloc"]) ** 0.5, e["pas"]) for e in r["norme_gradient"] if e["pas"] > 1)) for r in rs.values()]
+    scrie("  %s: blocuri %s · max |g| %s · sec/pas %s · cea mai mare normă (blocurile, fără pasul 1) pe semințe: %s"
+          % (n, " / ".join(g(x) for x in med), g(mx), g(st.mean(r["sec_pe_pas_antrenare"] for r in rs.values())),
+             "; ".join("%.2f la pasul %d" % v for v in vf)))
 
 # ---- în plus, fără prag: cea mai bună notă de pe drum (din 100 în 100) și S4 pe felie la pasul 1.500 (aceiași pași ca L)
 scrie("\nÎn plus, fără prag (nu schimbă verdictele): cea mai bună notă de pe drum, media semințelor (pasul la care a fost, pe semințe):")
