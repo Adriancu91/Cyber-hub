@@ -1,1 +1,1 @@
-ocupat · început 2026-12-25 07:33 · sarcina: citirea probelor noi (M / Z / O, a / b, R-3) sau ce a intrat nou în OS / Cyber-GPU · estimat gata: 08:35
+liber · terminat 2026-12-25 07:43 · următorul pas: citirea probei (b) `--scara-513 8192` după `CITIRE-AB.md` §3 și a sha256 al punctului din raportul listei (a); proba M / Z / O când apare
