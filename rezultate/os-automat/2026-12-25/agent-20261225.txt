@@ -65,3 +65,12 @@ Memorie: aproape 7 GiB folositi, aproximativ 120 GiB liberi.
 
 Abatere: firul 9 s-a oprit fortat (cod -9), iar jurnalul nu spune ce era.
 
+2026-12-25 14:39 tura 1
+**Ce ruleaza:** lista automata e in lucru, la pasul 2 din 3: un test pe placa cu 1600 de pasi, in loturi de 6. Raportul se scrie in /usb/auto/raport-20261225-1439.txt. Nu exista inca cifre de pasi facuti, viteza sau pierderi, iar temperatura nu e raportata.
+
+**Calculatorul:** e pornit de 22 de secunde (pornirea a durat ~3,1 s). Memoria libera e ~130.700 MiB (~128 GB), iar cea folosita ~57 MiB.
+
+**Retea si discuri:** reteaua merge la 100 Mb/s si are adresa luata automat. Discurile sunt vazute toate: NVMe 512 GB, SATA Kingston 240 GB, stick-ul /usb si un al doilea stick de 60 GB.
+
+**Abateri:** nu sunt erori sau avertismente. La placa de retea, un semnal de pornire („LAN_INIT_DONE”) nu a venit, dar legatura functioneaza. Jurnalul mai noteaza ca pasii pentru acest tip de placa au fost testati doar pe model, nu pe hardware real. Cititorul de carduri e gol (normal).
+
