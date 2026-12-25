@@ -103,3 +103,36 @@ Abatere: firul 9 s-a oprit fortat (cod -9), iar jurnalul nu spune ce era.
 
 Cititorul de carduri e gol si a fost sarit, ceea ce e normal. Oprirea de urgenta e activa.
 
+2026-12-25 17:29 tura 6
+**Ce ruleaza:** lista automata e la testul 2 din 3 (test-placa, 170000 de pasi). Calculatorul e pornit de aproximativ 11 minute. Nu ruleaza nicio lucrare separata.
+
+**Placa video:** 62,6 °C, nucleul la 1935 MHz si memoria la 9501 MHz, in starea de performanta maxima (P0). Incarcarea nucleului e 100, a memoriei 70. Consuma aproximativ 252 W din limita de 290 W. Masca de incetinire e 0x4, deci nu din cauza temperaturii.
+
+**Memoria:** 6,6 GiB folositi, aproximativ 121 GiB liberi. Reteaua e conectata la 100 Mb/s.
+
+**Abateri:** nu apar erori sau avertismente, toate citirile placii au reusit. In jurnal nu apar inca pasii facuti, viteza sau pierderile pentru testul in curs.
+
+2026-12-25 17:40 tura 11
+**Ce ruleaza:** lista automata, pasul 2 din 3: testul placii video (`test-placa`), cu 170000 de pasi planificati. Calculatorul e pornit de aproximativ 21,5 minute. Nu exista lucrari in /usb/lucrari.
+
+**Progres:** jurnalul nu arata inca pasi facuti, viteza sau pierderi, doar lucrul de rutina al placii.
+
+**Placa video:** 64,2 °C, nucleul la 1935 MHz, memoria la 9501 MHz, la performanta maxima (P0). Incarcare bruta: nucleu 82, memorie 63. Consuma aproximativ 237 W din limita de 290 W. Incetineste putin (cod 0x4), dar nu din cauza caldurii.
+
+**Memoria calculatorului:** aproximativ 121 GiB libera, aproximativ 6,6 GiB folosita.
+
+**Retea:** conectata la 100 Mb/s.
+
+**Abateri:** nu apar erori sau avertismente. Notele despre „soneria canalului de lucru” (scriere fara recitire) sunt doar informative.
+
+2026-12-25 17:50 tura 16
+**Ce rulează:** lista automată, testul 2 din 3 (`test-placa`, planificat la 170000 de pași). Jurnalul nu arată încă pași, viteză sau pierderi, deci progresul nu se vede. Nu e nicio altă lucrare în coadă. Calculatorul e pornit de aproximativ 32 de minute.
+
+**Placa video:** 64 °C, nucleul la 1920 MHz și încărcat 100%, memoria video la 9501 MHz și încărcată 69%, în starea de performanță maximă (P0). Consumă aproximativ 242 W, din limita de 290 W.
+
+**Memoria calculatorului:** aproximativ 6,6 GB folosiți, aproximativ 121 GB liberi.
+
+**Rețea:** conectată la 100 Mb/s, 1718 pachete trimise și 3678 primite.
+
+**Abateri:** nu apare nicio eroare sau avertisment. Placa raportează un motiv de încetinire cu codul 0x4, care nu e de temperatură. Mai e o notă de jurnal: semnalul către canalul de lucru e trimis fără verificare ulterioară. Toate citirile plăcii au reușit.
+
