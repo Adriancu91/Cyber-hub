@@ -1,1 +1,1 @@
-ocupat · început 2026-12-25 02:38 · sarcina: CI roșu pe main (verifica-rand: nvidia_ga104 în codul copiat din ciclu.rs, P6-608) · estimat gata: 04:00
+ocupat · început 2026-12-25 02:38 · sarcina: CI roșu pe main (P6-610, gata) + C-210 nota 21:08 / 01:44 — R14-1, punctul 88.000 fără amprentă primit doar cu --nefinit-unde, candidat + CERERE DE PROBĂ · estimat gata: 05:00
