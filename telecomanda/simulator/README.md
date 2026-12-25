@@ -25,7 +25,7 @@
 | `proba_t1e.py` | proba T1-e: fișierele rămase la rând pornesc doar când omul apasă |
 | `src/rulare.rs`, `proba_t2c.py` | lista care „lucrează” (`--rulare`, `--raport-lista`, `--avertizare`, cu `../avertizare`) și proba T2-c: controlul cu avertizare, cu pagina așa cum se predă (`--doar taste` pentru o singură parte; `--poze <dosar>`) |
 | `proba_t2e.py` | proba T2-e: avertizarea și fila ascunsă, împreună (`fereastra` = 6 minute adevărate) |
-| `src/cod.rs`, `proba_cod.py` | codul de control (`--cod`, `--tastatura`, cu `../cod`) și proba lui, cu pagina aprinsă doar aici |
+| `src/cod.rs`, `proba_cod.py` | codul de control e parcat (`../cod/README.md`): `--cod` joacă un OS care l-ar cere totuși, iar proba arată că pagina nu-l mai are (`--dinainte <pagina>` = și că se vede la fel ca înainte) |
 | `proba_azi.py` | proba T2-b: un OS care știe mai puțin (`--taste-azi`, `--memorie`, `--refuza`) și mărirea comodă pe telefon |
 | `proba_t5b.py` | proba T5-b: butoanele grele deoparte, modul scris mereu, trasul dincolo de margine, harta mică |
 | `src/perechi.rs`, `src/bin/patrat.rs` | aparatele și împerecherea OS-ului de probă, cu `../imperechere` (`--impereche`, `--aparate`, `--tastatura`, `--lucru`, `--grabit`); unealta care dă probelor cheile și pătratul |
@@ -50,7 +50,7 @@ python3 proba_t1e.py                                             # ~6 minute; --
 python3 proba_imperechere.py                                     # ~2 minute
 python3 proba_t2c.py                                             # ~4 minute
 python3 proba_t2e.py                                             # ~4 minute; --doar s2 pentru una singură; --poze <dosar>
-python3 proba_cod.py                                             # ~1 minut; --doar urme pentru una singură
+python3 proba_cod.py                                             # câteva secunde
 pip install zxing-cpp numpy pillow && python3 proba_patrat.py    # câteva secunde; și proba dinainte îl cere
 ./target/release/ab                                              # ~30 de secunde, cu calculatorul liber
 xvfb-run -a -s "-screen 0 1280x1024x24" python3 proba_t5.py     # ~2 minute; cere Xvfb și Chromium-ul întreg
@@ -475,3 +475,18 @@ Predicțiile: `../predictii/T2e.md`. Două goluri rămase după T2-d, nu un pas 
 **Ce n-a ieșit din prima:** prima reparație scria în vorbă „Răspunde întâi la întrebare”, iar vorba rămânea pe ecran și după răspuns; scoasă, apoi toate probele, și cele lungi, luate de la capăt. Două NU-uri au fost ale probei: apăsa ea însăși taste cât ținea butonul, iar orice tastă ridicată oprește ținerea (0 din 8 cu tastele ei, 8 din 8 fără).
 **Proba probei:** pagina stricată în 5 feluri (fără vorba în fereastră, deschisă deja sau venită după; răspunsuri lăsate să plece cât e ascunsă; Esc nespus; „ai în continuare controlul” peste o întrebare). Ultima a scăpat la început: proba nu se uita la vorba din spatele ferestrei; întărită, le prinde pe toate.
 **Neprobat aici:** iPhone-ul, unde fila ascunsă e oprită de tot; un OS adevărat; QEMU.
+
+## T2-f: codul de control scos din pagină (25 dec 2026) — SIMULARE în cloud
+Predicțiile: `../predictii/T2f.md`. Hotărârea lui Adrian, 25 dec, 09:47: rămâne doar cheia de azi. Pagina are cu 45 de rânduri mai puțin; câmpul stătea acolo stins, deci pentru om nu se schimbă nimic.
+| Nr. | Ce | A ieșit | |
+|---|---|---|---|
+| F1 | pagina, căutată după tot ce ținea de cod | nimic | DA |
+| F2 | rândul de control: OS-ul de azi, cel nou, cel cu avertizare | `control`, `control`, `control avertizare`; controlul se dă cu parola de azi | DA |
+| F3 | un OS care ar cere totuși un cod | refuzat, cu motivul; parola nu apare; privitul merge | DA |
+| F4 | un mesaj `COD ` primit totuși | trecut cu vederea; aceeași legătură, copia identică | DA |
+| F5 | „Comenzi” cu câmpul parolei deschis, înainte și după: telefon 390 × 844, 360 × 640, culcat, calculator | aceleași locuri și mărimi la toate cele 30–45 de lucruri văzute | DA |
+| V | T0-d (`--scurt`), T1–T6, T2 în fereastră adevărată, T1-b – T1-e, T2-b, T2-c, T2-e, T5-b, împerecherea, pătratul, decodorul; în fereastră adevărată 11 minute (T1-b) și 6 minute (T2-e) | trec din prima; C11 rămâne NU (6,2 cadre / s), știut | DA |
+
+**Proba probei:** pagina stricată în 4 feluri. La prima încercare F4 a lăsat să treacă o pagină care cădea la mesajul `COD ` și se lega singură la loc; acum cere aceeași legătură și le prinde pe toate patru.
+**Nerulate din nou:** cele 8 minute din T1-b, fișierele de 30 MB (13 minute) și cele 10 minute adevărate din T1-d (~15 minute); ultima oară, la T2-e.
+**Neprobat aici:** iPhone-ul, un OS adevărat, QEMU.

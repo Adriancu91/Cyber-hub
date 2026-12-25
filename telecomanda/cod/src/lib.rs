@@ -1,4 +1,6 @@
-//! The control code (`PROTOCOL.md` §15): a code of the user's own that control from afar asks for, besides everything it asks
+//! PARKED (the user's decision, 25 Dec 2026): not in the protocol, not in the page, not for the OS. See `README.md`.
+//!
+//! The control code: a code of the user's own that control from afar asks for, besides everything it asks
 //! for today. **Off:** without a [`Lock`] nothing changes, not a byte.
 //!
 //! [`Lock`] = what the OS keeps in its file: never the code, only what tells whether a code is the right one, and how many

@@ -1,12 +1,12 @@
 #!/usr/bin/env python3
-"""The control code, off as handed over; the page has `COD_CONTROL = true` only here. `cargo build --release`, then:
+"""The page has no control code any more (the user's decision, 25 Dec 2026). `cargo build --release`, then:
 
-  python3 proba_cod.py [--doar oprit|vazut|incercari|avertizare|urme] [--poze DIR]
+  python3 proba_cod.py [--dinainte PAGE]
 
-The predictions: ../predictii/T2d.md, K3 - K8; K1 and K2: `cargo test` in ../cod. The codes are made for the run.
+--dinainte = the page of before, for F5 (the same look). The predictions: ../predictii/T2f.md, F1 - F5. The parked idea stays
+in ../cod, with its own tests, and in the stand-in OS (`--cod`): here it plays an OS that asks for a code all the same.
 """
 import argparse
-import glob
 import os
 import re
 import secrets
@@ -18,30 +18,29 @@ from playwright.sync_api import sync_playwright
 import proba
 from proba import Setup, check, commands, connect, state, until
 from proba_azi import shown
-from proba_t2c import LYING, MEASURE, OPEN, PAGE, TRAINING, UP, switched
+from proba_t1 import verify
+from proba_t2c import LYING, PAGE, TRAINING, UP, Busy, switched
 
-ASKED = "!document.getElementById('r-codul').hidden"
 PASSWORD = "!document.getElementById('r-parola').hidden"
+# Where everything that can be seen in the page is, by its name or its words.
+PLACES = """() => [...document.querySelectorAll('body *')].filter((e) => e.getClientRects().length && !e.closest('#cifre, #vorba, #jurnal'))
+    .map((e) => { const r = e.getBoundingClientRect(); return [e.tagName, e.id, r.x, r.y, r.width, r.height].join(' '); })"""
 
 
-class Coded:
-    """The stand-in OS with a control code set at its keyboard, and a page."""
+class Run:
+    """The stand-in OS, with or without a control code set at its keyboard, and a page."""
 
-    def __init__(self, browser, *args, page=None, code=True, known=True, phone=None, folder=None, key=None):
-        self.dir = folder or tempfile.mkdtemp(prefix="telecomanda-cod-")
-        self.file, self.keyboard, self.running = (os.path.join(self.dir, n) for n in ("cod", "tastatura", "rulare"))
-        self.list = os.path.join(self.dir, "raport-lista")
+    def __init__(self, browser, *args, page=None, code=False, phone=None):
+        self.dir = tempfile.mkdtemp(prefix="telecomanda-cod-")
+        self.keyboard = os.path.join(self.dir, "tastatura")
         open(self.keyboard, "w").close()
-        self.now("liber")
-        os.environ["TELECOMANDA_PAGINA"] = page or ON
-        self.s = Setup("--scena", "liniste", "--spune", "--tastatura", self.keyboard, "--rulare", self.running, "--raport-lista", self.list, "--jurnal", os.path.join(self.dir, "jurnal"),
-                       *(["--cod", self.file] if known else []), *args, key=key)
+        os.environ["TELECOMANDA_PAGINA"] = page or PAGE
+        self.s = Setup("--scena", "liniste", "--spune", *(["--tastatura", self.keyboard, "--cod", os.path.join(self.dir, "cod")] if code else []), *args)
         self.said, put = [], self.s.os.lines.put
         self.s.os.lines.put = lambda ln: (self.said.append(ln), put(ln))
-        if not hasattr(self, "code"):
-            self.code = secrets.token_hex(5) + "z7"
-        if code and known and not folder:
-            self.press("cod pune " + self.code)
+        if code:
+            with open(self.keyboard, "a") as f:
+                f.write("cod pune " + secrets.token_hex(5) + "z7\n")
             self.s.os.wait("Codul de control e pus")
         size = phone or {"width": 1280, "height": 900}
         self.context = browser.new_context(viewport=size, **({"device_scale_factor": 2, "is_mobile": True, "has_touch": True} if phone else {}))
@@ -52,253 +51,101 @@ class Coded:
         state(self.page, "conectat")
         until(self.page, "cifre.nou !== null && cifre.cadre.length > 0")
 
-    def now(self, line):
-        with open(self.running + ".nou", "w") as f:
-            f.write(line)
-        os.replace(self.running + ".nou", self.running)
-
-    def press(self, line):
-        with open(self.keyboard, "a") as f:
-            f.write(line + "\n")
-
     def ask(self):
         commands(self.page)
         self.page.click("#b-control")
 
-    def hold(self):
-        until(self.page, OPEN, 5)
-        b = self.page.locator("#b-tine").bounding_box()
-        self.page.mouse.move(b["x"] + b["width"] / 2, b["y"] + b["height"] / 2)
-        self.page.mouse.down()
-        time.sleep(1.7)
-        self.page.mouse.up()
-
-    def give(self, code):
-        until(self.page, ASKED, 5)
-        self.page.fill("#codul", code)
-        self.page.click("#b-codul")
-
     def password(self):
         until(self.page, PASSWORD, 5)
+        end = time.time() + 5
+        while not any("parola " in ln for ln in self.said) and time.time() < end:
+            time.sleep(0.02)
         self.page.fill("#parola", [ln for ln in self.said if "parola " in ln][-1].split()[-1])
         self.page.click("#b-parola")
+        until(self.page, "document.body.classList.contains('control')", 5)
 
-    def has(self, seconds=5):
-        end = time.time() + seconds
-        while time.time() < end:
-            if self.page.evaluate("document.body.classList.contains('control')"):
-                return True
-            time.sleep(0.05)
-        return False
-
-    def tries(self):
-        return self.page.evaluate("cifre.coduri")
-
-    def rows(self, *words):
-        return [ln[len("os-de-proba: rand "):] for ln in self.said if ln.startswith("os-de-proba: rand ") and ln.split()[2] in words]
+    def rows(self):
+        rows = [ln[len("os-de-proba: rand "):] for ln in self.said if ln.startswith("os-de-proba: rand ")]
+        return [r for r in rows if r.split()[0] in ("control", "cod")]
 
     def end(self):
-        self.page.evaluate("document.getElementById('b-gata').click()")
-        time.sleep(0.4)
         check("  nicio eroare in pagina", not self.errors, self.errors or "")
         self.context.close()
         self.s.stop()
 
 
-def off(browser, pictures):
-    # As handed over: the page does not know the code.
-    b = Coded(browser, page=PAGE, known=False)
-    b.ask()
-    b.password()
-    check("K3 oprit in amandoua: controlul ca azi, nimic nou pe fir", b.has() and b.rows("control", "cod") == ["control"], b.rows("control", "cod"))
-    b.end()
-    b = Coded(browser, known=False)
-    b.ask()
-    b.password()
-    check("K3 pagina aprinsa, OS-ul fara cod: ca azi, nimic nou pe fir", b.has() and b.rows("control", "cod") == ["control"] and not b.tries(), b.rows("control", "cod"))
-    b.end()
-    b = Coded(browser, page=PAGE)
-    b.ask()
-    until(b.page, "!document.getElementById('vorba').hidden")
-    said = shown(b.page)
-    check("K3 OS-ul cu cod, pagina stinsa: refuzat, cu motivul", "nu stie sa ceara codul" in said and not b.page.evaluate(ASKED) and not any("parola " in ln for ln in b.said), said)
-    b.end()
-    # The OS has the switch, but no code was set.
-    b = Coded(browser, code=False)
-    b.ask()
-    b.password()
-    check("K3 niciun cod pus la calculator: ca azi", b.has() and not b.tries())
-    b.end()
+def gone():
+    text = open(PAGE, encoding="utf-8").read()
+    left = re.findall(r'id="(?:r-|b-)?codul|codul-text|coduri|COD_CONTROL|cereCodul|ascundeCodul|trimiteCodul|"COD "|"cod "|" cod"|codul tău de control', text)
+    check("F1 in pagina n-a ramas nimic din codul de control", not left, left or "")
 
 
-def seen(browser, pictures):
-    for name, phone in [("telefon", UP), ("telefon-mic", {"width": 360, "height": 640}), ("culcat", LYING), ("calculator", None)]:
-        b = Coded(browser, phone=phone)
-        b.ask()
-        until(b.page, ASKED, 5)
-        time.sleep(0.2)
-        size = phone or {"width": 1280, "height": 900}
-        boxes = [b.page.locator(q).bounding_box() for q in ("#codul", "#b-codul", "#codul-text")]
-        top = b.page.evaluate("document.getElementById('comenzi').getBoundingClientRect().top")
-        bottom = b.page.evaluate("document.getElementById('comenzi').getBoundingClientRect().bottom")
-        fits = all(x["y"] >= top - 0.5 and x["y"] + x["height"] <= bottom + 0.5 and x["x"] >= 0 and x["x"] + x["width"] <= size["width"] + 0.5 for x in boxes)
-        low = min(x["height"] for x in boxes[:2])
-        if pictures:
-            b.page.screenshot(path=os.path.join(pictures, f"cod-{name}.png"))
-        check(f"K4 {name}: campul, butonul si cate incercari mai sunt se vad deodata", fits and (not phone or low >= 44) and "5 încercări" in b.page.inner_text("#codul-text"),
-              f"inaltime {low:.0f}; panoul {top:.0f}-{bottom:.0f}; campul la {boxes[0]['y']:.0f}")
-        b.end()
-
-
-def tries(browser, pictures):
-    b = Coded(browser)
+def as_before(browser):
+    for name, args in [("OS-ul de azi", ["--vechi"]), ("OS-ul nou", [])]:
+        r = Run(browser, *args)
+        r.ask()
+        r.password()
+        check(f"F2 {name}: `control`, parola de azi, controlul", r.rows() == ["control"], r.rows())
+        r.end()
+    b = Busy(browser, TRAINING, "--spune", take=False)
+    told, put = [], b.s.os.lines.put
+    b.s.os.lines.put = lambda ln: (told.append(ln), put(ln))
     b.ask()
-    b.give(b.code.upper()[:5] + " " + b.code[5:])      # as a phone may write it
-    b.password()
-    check("K5 codul bun (cu majuscule si un spatiu), apoi parola: control", b.has() and b.tries() == [5], b.tries())
-    # K7: ended and asked for again.
-    commands(b.page)
-    b.page.click("#b-vedere")
-    until(b.page, "!document.body.classList.contains('control')")
-    b.ask()
-    until(b.page, ASKED, 5)
-    check("K7 controlul cerut din nou in aceeasi sesiune: iar codul", b.tries() == [5, 5] and not b.page.evaluate(PASSWORD))
-    # The password without the code.
-    known = [ln for ln in b.said if "parola " in ln][-1].split()[-1]
-    b.page.evaluate("p => { document.getElementById('parola').value = p; document.getElementById('b-parola').click(); }", known)
-    time.sleep(0.4)
-    check("K5 parola buna fara cod: refuzat", not b.has(0.5) and "cere din nou" in shown(b.page), shown(b.page))
-    b.ask()
-    b.give("ab")                                       # not a code: not counted
-    until(b.page, "cifre.coduri.length === 4", 5)
-    for left in (4, 3, 2, 1):
-        b.give("gresit" + str(left) + "xy")
-        until(b.page, f"cifre.coduri.at(-1) === {left}", 5)
-        if left == 1:
-            text = b.page.inner_text("#codul-text")
-    b.give("gresit0xy")
-    until(b.page, "document.getElementById('r-codul').hidden && !document.getElementById('vorba').hidden")
-    time.sleep(0.3)
-    said = shown(b.page)
-    check("K5 greselile: spune cate mai sunt; a cincea inchide, cu motivul", b.tries()[3:] == [5, 4, 3, 2, 1] and "o singură" in text and "nu e bun" in text and "e inchis" in said, (b.tries(), said))
-    b.ask()
-    time.sleep(0.4)
-    check("K5 inchis: codul nici nu se mai cere", b.page.evaluate("document.getElementById('r-codul').hidden"))
-    folder, code = b.dir, b.code
-    b.end()
-    b = Coded.__new__(Coded)
-    b.code = code
-    b.__init__(browser, folder=folder)
-    b.ask()
-    time.sleep(0.4)
-    shut = b.page.evaluate("document.getElementById('r-codul').hidden") and "e inchis" in shown(b.page)
-    b.press("cod deschide")
-    b.s.os.wait("5 din 5")
-    b.ask()
-    b.give(code)
-    b.password()
-    check("K5 repornit: tot inchis; deschis de la tastatura calculatorului: merge", shut and b.has())
-    b.end()
-    # The computer sets another code while the page is asked.
-    b = Coded(browser)
-    b.ask()
-    until(b.page, ASKED, 5)
-    b.press("cod pune alt9cod5nou")
-    time.sleep(0.3)
-    b.give(b.code)
-    until(b.page, "cifre.coduri.length === 2", 5)
-    b.give("alt9cod5nou")
-    b.password()
-    check("K5 alt cod pus intre timp: cel vechi nu mai merge, cel nou da", b.has() and b.tries() == [5, 4], b.tries())
-    b.end()
-    # A damaged file.
-    folder = tempfile.mkdtemp(prefix="telecomanda-cod-")
-    open(os.path.join(folder, "cod"), "w").write("CYBER-COD 1\n00")
-    b = Coded(browser, folder=folder)
-    b.ask()
-    time.sleep(0.4)
-    check("K5 fisierul codului stricat: inchis, nu „fara cod”", "e inchis" in shown(b.page) and not any("parola " in ln for ln in b.said), shown(b.page))
-    b.end()
-
-
-def warned(browser, pictures):
-    b = Coded(browser, "--avertizare")
-    b.now(TRAINING)
-    time.sleep(0.2)
-    b.ask()
+    b.asked()
     b.hold()
-    until(b.page, ASKED, 5)
-    order = b.rows("control", "stiu", "cod", "parola")
-    before = any("parola " in ln for ln in b.said)
-    b.give(b.code)
     b.password()
-    got = b.has()
-    order = [r.split()[0] for r in b.rows("control", "stiu", "cod", "parola")]
-    check("K6 avertizare, cod, parola, in ordinea asta; parola nu apare pe monitor inainte de cod", got and not before and order == ["control", "stiu", "cod", "parola"] and b.rows("control") == ["control avertizare cod"], order)
-    check("K6 raportul listei: randul de inceput", len(open(b.list).read().splitlines()) == 1)
-    b.end()
-    b = Coded(browser, "--avertizare")
-    b.now(TRAINING)
-    time.sleep(0.2)
-    b.ask()
-    b.hold()
-    until(b.page, ASKED, 5)
-    b.now(MEASURE)
-    time.sleep(0.2)
-    b.give(b.code)
-    b.password()
-    got = b.has(1.0)
-    check("K6 rand nou cat scriai codul: refuzat, „cere din nou”", not got and "cere din nou" in shown(b.page), shown(b.page))
+    until(b.page, "document.body.classList.contains('control')", 5)
+    rows = [ln.split("rand ", 1)[1] for ln in told if "rand control" in ln or "rand cod" in ln]
+    check("F2 OS-ul cu avertizare: `control avertizare`, „stiu”, parola de azi, controlul", rows == ["control avertizare"], rows)
     b.end()
 
 
-def traces(browser, pictures):
-    b = Coded(browser, "--avertizare")
-    b.ask()
-    wrong = "gresit" + secrets.token_hex(3)
-    b.give(wrong)
-    until(b.page, "cifre.coduri.length === 2", 5)
-    b.give(b.code)
-    b.password()
-    b.has()
-    # Written, then left without sending.
-    commands(b.page)
-    b.page.click("#b-vedere")
-    until(b.page, "!document.body.classList.contains('control')")
-    b.ask()
-    until(b.page, ASKED, 5)
-    b.page.fill("#codul", b.code)
-    page = b.page.evaluate("""() => JSON.stringify([document.documentElement.outerHTML, cifre, Object.entries(localStorage), Object.entries(sessionStorage), document.cookie,
-        [...document.querySelectorAll('input:not(#codul), textarea')].map((e) => e.value)])""")
-    b.ask()
-    left = b.page.evaluate("document.getElementById('codul').value")
-    b.end()
-    os_side = "\n".join(b.said)
-    for f in glob.glob(b.dir + "/*") + glob.glob(b.s.dir + "/*"):
-        if f != b.keyboard:                            # what is pressed at the "computer" is the test's own
-            os_side += open(f, encoding="utf-8", errors="replace").read()
-    for name, text in [("pagina si ce tine minte navigatorul", page), ("tot ce scrie OS-ul de proba, releul, fisierul codului", os_side)]:
-        check(f"K8 {name}: nici codul, nici cel gresit", len(text) > 500 and not any(w in text for w in (b.code, wrong)), f"{len(text)} semne cautate")
-    check("K8 scris si netrimis: campul se goleste la o noua cerere", left == "")
-    ms = [int(re.search(r"in (\d+) ms", ln).group(1)) for ln in b.said if "cod incercat" in ln]
-    print(f"proba: o incercare in OS-ul de proba: {ms} ms")
+def asks_anyway(browser):
+    r = Run(browser, code=True)
+    r.ask()
+    until(r.page, "!document.getElementById('vorba').hidden")
+    said = shown(r.page)
+    time.sleep(0.4)
+    check("F3 un OS care cere cod: refuzat, cu motivul; parola nu apare nicaieri", "nu stie sa ceara codul" in said and r.rows() == ["control"]
+          and not r.page.evaluate(PASSWORD) and not any("parola " in ln for ln in r.said), said)
+    check("F3 privitul merge", verify(r.page))
+    r.end()
+    # A page that does ask for it, so that the OS sends `COD 5`: the page of now does not know the message.
+    r = Run(browser, code=True, page=switched('trimite("control" + (', 'trimite("control cod" + ('))
+    r.ask()
+    time.sleep(1)
+    check("F4 mesajul COD: trecut cu vederea, legatura si imaginea merg", r.rows() == ["control cod"] and verify(r.page)
+          and not r.page.evaluate(PASSWORD)
+          and r.page.evaluate("[cifre.legari, cifre.cazut.length]") == [1, 0], (r.rows(), r.page.evaluate("[cifre.legari, cifre.cazut]")))
+    r.end()
+
+
+def same_look(browser, old):
+    for name, phone in [("telefon", UP), ("telefon mic", {"width": 360, "height": 640}), ("culcat", LYING), ("calculator", None)]:
+        got = []
+        for page in (old, PAGE):
+            r = Run(browser, page=page, phone=phone)
+            r.ask()
+            until(r.page, PASSWORD, 5)
+            r.page.locator("#parola").blur()
+            time.sleep(0.5)
+            got.append(r.page.evaluate(PLACES))
+            r.end()
+        other = [p for p in zip(*got) if p[0] != p[1]]
+        check(f"F5 {name}: aceleasi locuri si marimi ca pe pagina dinainte", len(got[0]) == len(got[1]) > 20 and not other, f"{len(got[1])} de lucruri vazute {other[:3] or ''}")
 
 
 def main():
-    global ON
     ap = argparse.ArgumentParser()
-    parts = {"oprit": off, "vazut": seen, "incercari": tries, "avertizare": warned, "urme": traces}
-    ap.add_argument("--doar", choices=list(parts))
-    ap.add_argument("--poze")
+    ap.add_argument("--dinainte")
     a = ap.parse_args()
-    ON = switched("const COD_CONTROL = false;", "const COD_CONTROL = true;")
-    if a.poze:
-        os.makedirs(a.poze, exist_ok=True)
+    gone()
     with sync_playwright() as p:
         browser = p.chromium.launch()
-        for name, part in parts.items():
-            if a.doar in (None, name):
-                part(browser, a.poze)
+        as_before(browser)
+        asks_anyway(browser)
+        if a.dinainte:
+            same_look(browser, a.dinainte)
         browser.close()
     print("proba:", "OK" if proba.ok_all else "NU")
     raise SystemExit(not proba.ok_all)
