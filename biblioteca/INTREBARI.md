@@ -380,7 +380,7 @@ curățat cu `latex_text` → **117.022 de cuvinte**. Probele: a patra 30/30 (lu
   „in illustration of”). **Propun:** în tura următoare, o probă de 30 din cele 939 de paragrafe scoase de G13 la G1; dacă
   peste 3 sunt bune, G13 rămâne doar cu „diagram(s)”, ca aici, și cifrele din `RETETA-RATIUNE.md` se refac. Până atunci
   nu schimb nimic în G1. **Cer doar părerea** (e o regulă de alegere: punctul 6);
-  **Făcut (25 dec, 04:36–05:00; `rafturi/rationament-fapte.md` §4f):** printre cele 939, **13 / 30 bune** (predicția 6–14).
+  **Făcut (25 dec, 04:36–04:44; `rafturi/rationament-fapte.md` §4f):** printre cele 939, **13 / 30 bune** (predicția 6–14).
   „Doar diagram(s)” ar fi lăsat înăuntru 4 rele, așa că propun **G13n** (`--g13-strans`): fără „drawing”, iar „illustration”
   / „picture” doar când trimit limpede la o pagină. Dă **+36.740 de cuvinte** (+1,4 %); printre paragrafele întoarse,
   **28 / 30 bune**. **Variante:** (1) G13n în rețeta G1; (2) G13 rămâne. **Recomand (1).** Până răspunzi, rețeta rămâne cu G13;

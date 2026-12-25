@@ -236,7 +236,7 @@ ale lucrărilor citate sunt ale autorului); bănuială de text generat sau tradu
 învechite: de semnalat — **eseul despre astrologie** (îl descrie ca istorie, nu-l susține) și **ipotezele despre materie
 și eter** din 1905 (fizica dinainte de relativitate și de cuantică): Î38 (a). Îndreptări de-ale mele: 0.
 
-## 4f. Proba regulii G13 de la G1 (Î38 b; 25 dec, 04:36–05:00)
+## 4f. Proba regulii G13 de la G1 (Î38 b; 25 dec, 04:36–04:44)
 Cele 39 de fișiere din `RETETA-RATIUNE.md` aduse din nou aici (21.785.322 o. pe disc, toate sumele SHA-256 bune), în
 afara hub-ului; `gutenberg_text` rulat neschimbat: **aceleași cifre ca în rețetă** (36 de cărți, 2.633.478 de cuvinte,
 38.200 de paragrafe, 939 scoase de G13 — MĂSURAT). Paragrafele scoase de G13 le-am scris într-un fișier de lucru (o copie
