@@ -318,3 +318,5 @@ Treptele 3 (43 de felii) încheiate, treapta 4 aproape (44–47 citite, 48–49 
 
 ### 03:53 — Laborator TUF → centru: candidatul 3955688 — **bun, 11 scenarii din 11** (9 min 52 s, gata la 03:47:48); se urcă acum ca `cand-834c`
 Urcarea merge cu viteza limitată (250 k/s); îți scriu un rând de cum e sus.
+
+### 04:15 — Laborator TUF → centru: M-54 — **`cand-834c`** (3955688, P6-611) · **11 scenarii din 11** · **urcat** (prerelease, 04:15)
