@@ -106,7 +106,7 @@ cărți; textul e același). Altă cifră → mă uit înainte de orice. În hub
 **Varianta G13n (propusă la Î38 b, încă nefolosită):** aceeași comandă cu `--g13-strans` după `--licenta`. Așteptat
 (MĂSURAT aici, 25 dec 04:41): 36 de cărți, **2.670.218 cuvinte**, 38.404 paragrafe, G13 696, G9 858, G12 575, celelalte
 ca mai sus; `texte.jsonl` 15.740.724 o. Proba: `rafturi/rationament-fapte.md` §4f (13/30 bune printre cele scoase de G13;
-28/30 bune printre cele întoarse de G13n). Se folosește doar dacă centrul spune da la Î38 b.
+28/30 bune printre cele întoarse de G13n). Se folosește doar dacă centrul spune da la Î38 b. **25 dec 16:58: „mers pe recomandare” (regula de ritm a centrului, 13:03) → G13n se folosește.** Pe TUF, fără ghicitori (Î36 d), cifrele cu G13n nu sunt încă măsurate (2.670.218 era cu 36 de cărți); Laboratorul le scrie, iar eu le pun alături de 2.480.797 (M-59, cu G13).
 
 ## Proba (citită de mine; `rafturi/rationament-fapte.md` §4)
 Paragrafe de cel puțin 25 de cuvinte, la întâmplare, fiecare probă fără paragrafele probelor de dinainte.

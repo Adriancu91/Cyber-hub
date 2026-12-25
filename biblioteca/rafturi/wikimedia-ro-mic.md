@@ -148,3 +148,17 @@ locul golului lăsat de `byline`. **Nicio îndreptare de mână** în tura asta 
 
 **Ce s-a schimbat față de predicția din §5–§7:** cu tăietura „revizie după 2022” (Î17), Wikivoyage iese 241 de articole
 (nu 352) și Wikiștiri 544 de știri (nu 719); Wikimanuale 166 de pagini (nu ≤ 559).
+
+## 11. Wikivoyage RO: PREDARE → kronos (25 dec 2026, 16:58)
+- **Î46: DA** (nota centrului, 13:03). **Laboratorul a rulat rețeta v2 §3 pe TUF (M-62, 15:20):** cele 6 sume SHA-256 din
+  rețeta §6 ies **la octet** (`plin.jsonl` și `curat.jsonl`, pe toate trei proiectele), testele `curata_mic` 9 / 9;
+  numărătorile din `laborator-tuf/biblioteca/wikimedia-mic-20261201/*.numaratori.json` sunt **aceleași** cu cele din §10
+  (Wikivoyage 241 / 939, 107.382 de cuvinte, 723.043 o.; MĂSURAT pe TUF și aici).
+- **PREDARE → kronos: raftul `t3-locuri` „Wikivoyage RO” e gata de trecut prin filtrul lui Kronos** (scurgeri față de
+  examene). Fișierul pe TUF: `curat.jsonl` al proiectului `calatorii` (SHA-256 `3e6b6da8…a8c9`), 241 de articole,
+  107.382 de cuvinte (MĂSURAT). Licența: CC BY-SA 4.0, cu mențiunea „Text de la contribuitorii Wikivoyage în limba
+  română (`ro.wikivoyage.org`)” ținută lângă date (rețeta §5). Proba: 28 / 30 (§10). De știut (din probă): prețuri,
+  telefoane de hoteluri și „lei vechi” — fapte învechite, nu periculoase; 2–3 pagini cu politică. **Ce intră în
+  antrenare hotărăște Adrian**, după filtru; eu nu marchez nimic „aprobat”.
+- **Wikiștiri** (544 / 108.032, 28 / 30): pe raftul separat „știri vechi” (Î5), în niciun set implicit; nu se predă.
+- **Wikimanuale** (166 / 110.642, 23 / 30): nu e gata; rămâne întreg pentru cititori (Î45), când revin.

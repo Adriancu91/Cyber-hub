@@ -44,6 +44,9 @@ pagina scrisă în `examene/*/SURSE.md`.
 ## Nu se pot aduna (deocamdată)
 | sursa | de ce | unde e scris |
 |---|---|---|
+| ***forall x: Calgary*** (Open Logic Project, CC BY 4.0) | `robots.txt` (citit 25 dec) oprește pe nume un robot de antrenare AI; regula R-AI: citit ca „nu pentru antrenare” (Î34 a, mers pe recomandare 25 dec 16:58) | `rafturi/rationament-fapte.md`; `HOTARARI.md` |
+| 3 cărți Gutenberg puse pe site după 2022 (Jevons, *The Principles of Science*; Markun; Swinburne) | textul e vechi, dar transcrierea e după tăietura din 31 dec 2022 (poate trecută printr-un program de citit literele) (Î36 c) | `retete/gutenberg-en/RETETA-RATIUNE.md` |
+| 3 culegeri de ghicitori (Pearson 63884 și 67886; Stearns 53847), 152.681 de cuvinte | unele ghicitori au alți autori, fără anii lor: regula celor 70 de ani nu se poate verifica pe fiecare (Î36 d) | idem |
 | legislatie.just.ro (legile României) | textele oficiale nu au drept de autor (art. 9 din Legea 8/1996, după `examene`), dar serverul a refuzat cererile automate (403) | după `examene`; se reia la pasul B4 |
 | **ParlaMint-RO** (dezbaterile Parlamentului României, CC BY 4.0) | nu există în ParlaMint 5.0 (29 de corpusuri, fără RO); în 3.0 doar taxonomii, lipsă în 4.0–4.1 (după `examene`) | citit 24 dec: lista fișierelor din `hdl.handle.net/11356/2004` |
 | **PEP-urile fără paragraf de licență** (de ex. 211, 217) | nu scriu nicio licență | proba B5, 24 dec (`rafturi/discutii.md` D3) |

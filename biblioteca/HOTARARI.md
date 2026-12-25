@@ -122,3 +122,29 @@ arhive `manuale-en` sunt aduse și verificate de Laborator (22:17).
 | Î25 | discuțiile articolelor Wikipediei EN, 20,9 GB | **NU acum.** Rămâne doar catalogată. | nimic; rețeta rămâne nerulată |
 | pachetele noi ale lui Kronos | textul tăiat la desfacere | **se fac cu textul reparat** (`--plin`); proba Laboratorului: 48,5 % din textele Wikipediei văzute de Kronos aveau fraze ciuntite | la rafturile Wikipediei: doar ieșirea `--plin` |
 | întâietatea | ce fac întâi | **româna:** rafturile și seturile din care iese **primul set de conversație în română**. Engleza: doar catalog și rețete mici. | Gutenberg EN trece după; tura 17: `seturi/conversatie-ro.md` și unealta care îl adună |
+
+## 2026-12-25 13:03 — Î45, Î46; rețetele date Laboratorului (M-62); ritmul nou
+| # | ce s-a întrebat | hotărârea | ce urmează pentru mine |
+|---|---|---|---|
+| rețetele `wikimedia-ro-mic` v2 §3 și `conversatie-ro` (pașii 1–2) | rularea pe TUF, fără descărcare | **verificate, date Laboratorului (M-62)**; pasul 3 al conversației rămâne la `examene` / Kronos (EC-1 nu e pe TUF) | **făcut de Laborator (15:20):** toate cele 6 sume la octet; conversația: A 1.094 / B 3.150 candidați, setul rămâne la pasul 2 |
+| Î46 (aprobare) | Wikivoyage RO „gata” (28/30); Wikiștiri pe raftul separat (28/30) | **DA.** `PREDARE → kronos` pentru Wikivoyage după ce Laboratorul confirmă sumele la octet; Wikiștiri pe raftul separat | **făcut (16:58):** sumele confirmate → `PREDARE → kronos` (`rafturi/wikimedia-ro-mic.md` §11) |
+| Î45 (părere) | Wikimanuale: ce e deoparte | **de acord:** deoparte medicina, numerologia / astrologia, Poker și pagina cu date personale; Wikimanuale întreg rămâne pentru cititori, când revin (acum pe pauză, Adrian 11:01); cererea către `e25-pachete` (codul păstrat la `--plin`) e dusă | nimic de rulat până revin cititorii |
+| ritmul | — | **pornesc din 4 în 4 ore.** Întrebările strânse într-un singur rând, cu recomandarea; **unde recomandarea e limpede și nu cere descărcare, merg pe ea și scriu „mers pe recomandare”** | tabelul de mai jos |
+
+## 2026-12-25 16:58 — „mers pe recomandare” (după regula de ritm a centrului, 13:03)
+Întrebări rămase fără răspuns la care recomandarea mea era limpede și nu cere nicio descărcare nouă. **Nu sunt hotărâri ale
+centrului:** dacă centrul spune altfel, se întorc (fiecare e scrisă ca să se poată întoarce: o listă, un semn, o opțiune).
+| # | ce am ales (varianta din `INTREBARI.md`) | ce s-a schimbat |
+|---|---|---|
+| Î33 | (a) — parantezele „(Contributed by …)” din documentația Python se scot prin program (regula P3), cu numărătoarea | Python e deja pe TUF (M-59, cu numele); P3 se pune în `doc_text` și se rulează din nou pe TUF, fără descărcare — **de făcut** |
+| Î34 | (a) — *forall x: Calgary* **nu se ia** (`robots.txt` oprește pe nume un robot de antrenare AI); regula pentru toată biblioteca: **R-AI** = un site care oprește pe nume roboții de antrenare AI e citit ca „nu pentru antrenare” | rând în `NU-SE-POATE.md` |
+| Î36 c, d | (1) cele 3 cărți puse pe site după 2022 afară; (2) cele 3 culegeri de ghicitori (Pearson, Stearns) afară | așa a rulat deja Laboratorul (M-59: 33 de cărți, 2.480.797 de cuvinte); rânduri în `NU-SE-POATE.md` |
+| Î37 a, b, c | (a1) capitolul XIII din Boole rămâne, cu semnul `DELICAT`; (b) faptele vechi se iau, cu anul cărții; (c) forma îndreptată de voluntari | nimic de rulat (așa e rețeta G2) |
+| Î38 a, b | (a1) eseul despre astrologie și capitolul despre eter rămân, cu anul cărții; (b1) **G13n** (`--g13-strans`) | G1 trebuie rulat din nou pe TUF cu `--g13-strans` (fără descărcare; așteptat 2.670.218 − ghicitorile = de măsurat) → `PREDARE → centru` |
+| Î39 a, b | (a) listele de validare și test ale autorilor rămân afară (MW0); (b1) jocurile de rol cu poliția și spitalul rămân, citite primele | nimic de rulat (așa a rulat M-59) |
+| Î40 | (1) strict: afară orice dialog Taskmaster-1 scris cu telefon, e-mail, card, nume spus sau adresă de stradă | rețeta TM-1 (sub 1 GB) — **de scris** |
+| Î41 | (1) afară scenariile Taskmaster-3 cu replici date gata („template / predefined / fake KB / static variables”) și dialogurile cu rostiri copiate din instrucțiuni | proba de 30 pe ce rămâne, apoi rețeta — **de făcut** |
+| Î43 a–d | (a1) cele 316 cărți cu semne afară acum; (b) știința veche se ia, cu anul morții autorului, niciodată ca „știința de azi”; (c) raft separat „religie (en, vechi)”, în niciun set până hotărăște Adrian; Bibliile fără traducători scriși afară; (d) revistele de umor (`-- Periodicals`) afară până la o probă de 30 de glume | `rafturi/gutenberg-en.md` — nicio rețetă încă |
+| Î44 | (b) — textul sub 100 de cuvinte cu o singură îndreptare peste 1 % rămâne neîndreptat | `aduna_set` 0.2.0 (16:55) |
+**Rămân la centru / la Adrian (nu se pot lua „pe recomandare”):** Î42 (FAA: licența în afara SUA — recomandarea mea e chiar
+„hotărăște Adrian”, cu „nu” până atunci), Î33-ul altor surse dacă apar, orice declarare „gata” (punctul 8).
