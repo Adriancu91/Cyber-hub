@@ -1,1 +1,1 @@
-liber · terminat 2026-12-25 23:40 · următorul pas: (ii) paza pe două locuri doar dacă Kronos alege paza; T-G4 (QEMU lung); restul „Primele 10” (Z4-2 p. 2, Z5-2)
+ocupat · început 2026-12-26 00:38 · sarcina: PREDAREA Cyber-GPU R-8 --p-impaturit (C-210, b6f38fa) + îndreptarea cererii L-3 ca7f5cf · estimat gata: 03:30
