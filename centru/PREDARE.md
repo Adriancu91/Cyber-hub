@@ -2,6 +2,8 @@
 
 **CHEILE LUI ADRIAN (25 dec 06:49): „Stare” / „Stare generală” / „Analiza” — vezi `centru/CHEI-ADRIAN.md`. Mesaje către el doar pentru ce e important; verificările nu se răresc; orarele sesiunilor neschimbate; resetarea gratuită folosită la ~06:45; cititorii opriți până spune el.**
 
+**HOTĂRÂRILE LUI ADRIAN, 25 dec 09:47 (DECIZII): pachete noi cu textul reparat — DA (prin A / B-ul lui Kronos); descărcările bibliotecii sub 1 GB, cu licența citită — aprobate dinainte; discuțiile Wikipediei EN — NU; cod de control la Telecomandă — NU; bancul TUF înapoi la 8 locuri.**
+
 **O SINGURĂ CALE (Adrian, 25 dec 06:56; `REGULI.md` §5b, C-214): sesiunile nu-i mai scriu lui Adrian; totul vine la centru, aprobările lui trec doar prin centru. OPRITE la 06:57 (pornirea scoasă): e25-sim-a/b/c (e25-sim-d REPORNITĂ de Adrian la 07:29, singura de simulări: treapta 5 din `ECONOMIA-MOTORULUI.md` §6), e25-memoria, e25-cercetas, e25-note, e25-revizie-hub, e25-integrator. Rămân: e25-pachete, e25-revizie-motor, e25-revizie-os + sesiunile proiectelor. Studiile le face Adrian în proiectul lui.**
 
 **Actualizat:** 2026-12-24 07:45 · de centru. Regulă: maxim o pagină; fiecare rând are data; istoria stă în git și în `placa/COADA.md`, nu aici.

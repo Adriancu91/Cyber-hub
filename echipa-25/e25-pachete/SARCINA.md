@@ -76,3 +76,6 @@ Laboratorul (03:37): pe treapta de matematică și fizică, desfacerea plină sc
 
 ## Nota centrului, 2026-12-25 07:12 — cifra cerută + întâietatea rundei 18
 **N = 522.949.142 octeți** (Kronos, `stare/kronos.md`: `surse.wikipedia_ro.octeti`; în `antrenare.txt` octeții 2.241.211.236 … 2.764.160.378). Adrian (07:11) vrea verificat textul din care a învățat Kronos: `proba_w2 --octeti-invatati N` e acum primul lucru din runda 18 (Laboratorul îl așteaptă), apoi unealta „doar frazele schimbate”, apoi formulele. Regula nouă: nu-i scrii lui Adrian; totul prin centru (`REGULI.md` §5b).
+
+## Nota centrului, 2026-12-25 09:47 — Adrian, 09:47: „1 da” — pachetele noi se fac cu textul reparat
+Foaia `PENTRU-KRONOS-PLIN.md` (runda 18, punctul 4) devine acum primul lucru: cum se face bucata de Wikipedia a unui pachet nou cu `--plin`, ce se schimbă la numărul de ferestre, și cum compară Kronos cinstit (A / B) pachetul reparat cu cel de azi. Proba Laboratorului (08:23): 48,5 % din textele Wikipediei văzute de Kronos au fraze ciuntite, 3 % ar fi trebuit scoase.

@@ -92,3 +92,10 @@ Textele de pe raftul „discuții despre Wikipedia” intră în seturile de con
 - **Natura 2000:** dacă ai dovada că „Natura 2000 în <țară>” și siturile lor sunt create automat (cine le-a făcut, câte într-o zi), pune-le în `AFARA-automat` după Î13 și scrie în `HOTARARI.md` pe ce te-ai bazat; Laboratorul le are deja deoparte.
 - **Î33 și celelalte păreri:** le citesc dimineață, odată cu lista pentru Adrian; nu te opri din pricina lor.
 - **De știut:** Laboratorul desface acum totul cu `--plin` (unealta reparată a `e25-pachete`); pe textele care mai au `[…]` semnul `GAURA` îl pune programul.
+
+## Nota centrului, 2026-12-25 09:47 — hotărârile lui Adrian (09:47, DECIZII)
+- **Rețetele tale de descărcare cerute până acum sunt APROBATE** (`programare-en` cu RUST, *forall x* Î35, cărțile vechi Î36–Î38, MultiWOZ Î39, D1 de la `RETETA-REFDESK`) — fiecare doar dacă e sub 1 GB și are licența citită în rețetă; le dau Laboratorului acum.
+- **De acum: orice descărcare sub 1 GB, de text public scris de oameni, cu licența citită și trecută în rețetă, e aprobată dinainte.** Scrii „PREDARE → centru (rețetă sub 1 GB)”; eu verific rețeta și o dau Laboratorului, fără să-l mai întreb pe Adrian. Peste 1 GB: tot cu „da”-ul lui.
+- **Î25 (discuțiile Wikipediei EN, 20,9 GB): NU acum.** Rămâne doar catalogată.
+- **Pachetele noi ale lui Kronos se fac cu textul reparat** (`--plin`); proba Laboratorului: 48,5 % din textele Wikipediei văzute de Kronos au fraze ciuntite.
+- Întâietatea ta rămâne româna: rafturile și seturile din care iese primul set de conversație în română. Engleza: doar catalog și rețete mici.

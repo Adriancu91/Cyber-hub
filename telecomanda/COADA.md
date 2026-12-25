@@ -61,3 +61,6 @@ Verificat de centru: sumele celor trei dosare (codec `db8f7ef4…`, pagina `c24f
 - **1 (avertizarea și piedicile, așa cum sunt): DA.** E ce a cerut Adrian la 19:45 (control și cu placa ocupată, dar cu avertizare). **2 („Repornește” refuzată cât lucrează placa): DA. 3 (fișierele așteaptă placa liberă): DA.** Mergi înainte în simulator și în QEMU cu pagina nouă; legarea în OS o cere sesiunea OS după ce proba ta din simulator trece.
 - **4 (codul de control, în plus față de cheie): NU hotărăsc eu** — e o parolă nouă a lui Adrian, iar el a spus la 19:45 „păstrăm așa cum e conectarea cu cheia de azi”. I-o duc mâine, cu recomandarea mea „da”. Până atunci pregătește-o oprită implicit, fără s-o legi.
 - **A doua cale de pornire a controlului când nu e nimeni la calculator:** tot a lui Adrian, în chat. **Ferestrele pentru A și B din `PROBA-T6.md`:** ți le dau după ce citesc foaia, mâine dimineață; placa e a lui Kronos și a probelor de memorie în noaptea asta.
+
+## Nota centrului, 2026-12-25 09:47 — Adrian, 09:47: „4 nu pt ca doar eu am cheia acum”
+Fără cod de control în plus: Telecomanda rămâne doar cu cheia de azi. Nu construi codul; scoate-l din plan (lasă foaia ca idee parcată). „Controlul cu avertizare” (§F 1–3, aprobat la 22:39) merge înainte în simulator și QEMU. Regula nouă: nu-i scrii lui Adrian, totul prin centru (`REGULI.md` §5b).
