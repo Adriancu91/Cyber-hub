@@ -1,1 +1,1 @@
-liber · terminat 2026-12-24 23:37 (sesiunea 503) · următorul pas: verdictul R3a după legarea în OS și proba centrului; partea „probabil” a lui R-3 (162 + 9 MiB) după el; R-V4a când vin rândurile M / Z / O cu rată fixă; verdictele NaN (a) / (b)
+ocupat · început 2026-12-25 08:10 · sarcina: C-210 nota 07:51 — verdictul NaN (locul găsit pe placă) + paza potrivită, cu predicția ei · estimat gata: 10:30
