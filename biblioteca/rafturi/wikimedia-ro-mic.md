@@ -111,3 +111,40 @@ genurile, ce e nou față de 2023: B3, sesiunea următoare.
 3. Wikivoyage după regulă — întreg (1,5 MB).
 4. Wikimanuale după regulă și după Î17 — întreg; întâi „Română”, „LaTeX”, „Analiză matematică”.
 5. Wikisource — după B3.
+
+## 10. Tura a optsprezecea (25 dec 2026, 12:36–14:00) — regulile §4 prin program, probele din nou
+Arhivele aduse din nou în sesiune (aceleași sume SHA-1 / SHA-256 ca în rețetă, MĂSURAT), desfăcute cu `desface --plin
+--formule latex` și `desface --wikitext` (`pachet_kronos` la `d3156d038`, neschimbat). Programul nou
+**`unelte/curata_mic`** (Rust, fără dependențe; martorul Python `retete/wikimedia-ro-mic/martor/martor_mic.py`): ieșirea
+lui e **la octet aceeași** cu a martorului pe toate cele trei arhive (MĂSURAT). Regulile, pe larg: rețeta §4 (v2).
+Hotărârile aplicate: Î5, Î16, Î17 (grupul afară **și** „ultima revizie după 31 dec 2022 → afară”), Î18.
+
+| proiect | pagini | intră | cuvinte (MĂSURAT) | ce iese (MĂSURAT) |
+|---|---|---|---|---|
+| Wikimanuale | 841 | **166** | 110.642 (747.316 o.) | grupul Î17 334 · revizie după 2022 117 · scurte 125 · deoparte (Î45) 40 · LaTeX, codul pierdut 39 · altă limbă 11 · paginile proiectului 6 · dubluri 2 · date personale 1 |
+| Wikivoyage | 939 | **241** | 107.382 (723.043 o.) | scurte (schelete, cioturi) 520 · revizie după 2022 169 · găuri 6 · altă limbă 3 |
+| Wikiștiri | 1.710 | **544** | 108.032 (721.720 o.) | preluări Î16 778 · revizie după 2022 134 · scurte 142 · fără dată 104 · contact (e-mail, telefon) 5 · elevi la concurs 1 · altă limbă 1 · găuri 1 |
+
+Rândurile scoase din paginile intrate (MĂSURAT): Wikivoyage 847 de titluri goale, 334 de rânduri-categorie, 82 de
+secțiuni de legături, 39 de locuri goale de șablon („<număr de telefon>”), 33 de rânduri de navigare, 22 de nume de
+pagină puse la loc; Wikimanuale 118 categorii, 63 de titluri goale, 58 de secțiuni de legături, 38 de adrese singure pe
+rând, 3 semnături; Wikiștiri 487 de categorii, 375 de secțiuni „Referințe / Sursă”, 113 date puse ca prim rând în
+locul golului lăsat de `byline`. **Nicio îndreptare de mână** în tura asta (0 cuvinte).
+
+**Probele de 30** (la întâmplare, câte o sămânță nouă la fiecare repetare; citite de mine: începutul ~250–450 de caractere
+și sfârșitul ~200; „curat” = fără resturi de marcaj, în română, scris de om, fără date personale):
+- **Wikivoyage:** 10/30 (sămânța 20261225, regulile vechi) → 20/30 (…26: categoriile oriunde, navigarea, secțiunile de
+  legături, etichetele goale) → 24/30 (…27: categoriile scrise cu literă mică, locurile goale de șablon) → 26/30 (…28:
+  găurile, adresele singure) → **28/30 (…29, regula finală)**. Cele 2: un rest de infocasetă („CapitalăRoma”, Italia), un
+  „Dobrogea […]” la început. 0 altă limbă, 0 bănuială de text generat, 0 dubluri. De știut: prețuri, telefoane de
+  hoteluri și „lei vechi” (fapte învechite, nu periculoase); ~45 de pagini de mănăstiri (descrieri, nu predici); 2–3
+  pagini cu politică (Kosovo, Transnistria). → **Î46 (aprobare: raft gata).**
+- **Wikimanuale:** 12/30 (…25: 11 din 30 erau din grupul Î17 pe care numele cărții nu-l prindea) → 21/30 (…26) →
+  24/30 (…27) → **23/30 (…28)**. **Nu e „gata”.** Ce rămâne: textul unui elev cu fapte greșite, liste de navigare, cod
+  pierdut la programare, adrese lungi, rânduri în engleză. Bănuieli și lucruri delicate → **Î45**.
+- **Wikiștiri:** 26/30 (…25) → 26/30 (…26: semnăturile cu luna scrisă mare, „Știri înrudite”, „A se vedea și”) →
+  **28/30 (…27)**. Cele 2: o listă de legături fără titlu la coadă, o știre fără data în text. Toate sunt știri (politică,
+  crime, accidente): raftul rămâne separat, în niciun set implicit (Î5).
+
+**Ce s-a schimbat față de predicția din §5–§7:** cu tăietura „revizie după 2022” (Î17), Wikivoyage iese 241 de articole
+(nu 352) și Wikiștiri 544 de știri (nu 719); Wikimanuale 166 de pagini (nu ≤ 559).

@@ -9,7 +9,7 @@ seturi pornesc de aici.
 | română de azi | Wikipedia RO nouă (`wiki_nou`, 1 dec 2026) | ro | 103.363 texte, 225.756.112 o., 71.949.169 simboluri (MĂSURAT, manifestul de pe TUF) | pe TUF, citire în curs |
 | | Wikisource RO, cărți vechi (B3) | ro | 9.112 texte, 101,7 MB după regula celor 70 de ani (MĂSURAT, `rafturi/wikisource-ro.md`); programul de pe TUF a luat 12.689 (138.878.556 o., MĂSURAT) înainte de regulă | pe TUF |
 | | Wikicitat, proverbe românești | ro | 1.145 de proverbe pe pagina „Proverbe românești” (MĂSURAT pe TUF) | pe TUF |
-| | Wikimanuale, Wikivoyage, Wikiștiri | ro | 841 + 939 + 1.710 articole; 3.297.152 + 1.568.308 + 2.032.642 simboluri (MĂSURAT pe TUF, doar desfăcute) | pe TUF; Wikiștiri doar pe raftul „știri vechi” (Î5), nu implicit |
+| | Wikimanuale, Wikivoyage, Wikiștiri | ro | după regulile v2 (`curata_mic`, 25 dec): 166 + 241 + 544 de pagini; 110.642 + 107.382 + 108.032 de cuvinte (MĂSURAT în sesiune, pe aceleași arhive ca pe TUF) | Wikivoyage proba 28/30 → Î46; Wikimanuale 23/30, nu e gata (Î45); Wikiștiri doar pe raftul „știri vechi” (Î5), nu implicit |
 | | Tatoeba, propozițiile în română (CC BY 2.0 FR; o parte și CC0) | ro | 42.547 de propoziții, 282.654 de cuvinte; 29.478 / 186.061 puse până la 2022 (MĂSURAT, fișierul din 19 dec 2026) | **deja în datele lui Kronos** (1,65 MB, `ACOPERIRE.md` treapta 1); catalog 1.5; multe sunt traduceri făcute de oameni; fără numele utilizatorilor |
 | | „t3-vitale” (cele 989 de articole de bază) | ro | 989 de titluri (MĂSURAT); cuvinte nemăsurate | rețetă (`rafturi/rationament-fapte.md` §1) |
 | raționament | Wikipedia RO, raftul `t5-logica-rationament` | ro | 2.694 de articole (MĂSURAT pe TUF) | pe TUF |

@@ -475,3 +475,27 @@ nu trecem regula), iar (a) pentru tot restul. Până la răspuns programul răm�
 (lista EC-1 pe id-urile Laboratorului) e al lui `examene`: lista din `SUPRAPUNERE_EC1.json` are alt fel de id-uri și nu
 se poate potrivi sigur — fără pasul 3 setul nu se predă; (3) declararea setului „gata” (punctul 8) o cer abia după
 proba de 30 citită pe `set.jsonl`.
+
+## Î45 (părere, punctele 2, 3, 6 și 8) — Wikimanuale după regulile v2: ce e deoparte și ce mai lipsește
+Fișa: `rafturi/wikimedia-ro-mic.md` §10. Din 841 de pagini intră 166 (0,11 mil. cuvinte, MĂSURAT); proba 23/30, **nu e gata**.
+- **(a) deoparte, 40 de pagini (`DEOPARTE_I45`, după numele cărții):** sfaturi medicale fără sursă (Medicină, Artroplastia
+  de șold, Primul ajutor, Psihologie clinică — punctul 3); numerologie, astrologie chineză, feng shui, prezentate ca
+  știință; **Poker — bănuială de traducere automată** (fraze ca „jocurile folosi fie un ante”, punctul 8). **Recomand:** toate
+  afară (pierdem ~5 % din raft).
+- **(b) o pagină cu datele unui om în viață, privat** (naștere, adresa căminului, slujba mamei — punctul 2): scoasă după
+  titlu (`DATE_PERSONALE`). **Recomand** să rămână afară; o regulă generală n-am găsit (paginile fără carte și fără
+  categorie sunt și bune).
+- **(c) codul pierdut:** `desface --plin` scoate `<source>` / `<code>`; 39 de pagini de LaTeX ies, iar la PHP / LAMP lipsesc
+  bucăți. **Cer** (prin centru) lui `e25-pachete` păstrarea codului; până atunci rămân afară.
+- **(d) ce fac cu raftul:** e mic și amestecat (lecții bune de germană, engleză, analiză matematică, lângă texte de elev
+  cu fapte greșite). **Recomand:** îl las nefăcut „gata”, fără alte ture ale mele, până îl citesc cititorii întreg (166 de
+  pagini); din codurile lor fac regulile. Engleza: 5 lecții de engleză ies la `ALTA_LIMBA` (au multe exemple englezești).
+
+## Î46 (aprobare, punctul 8) — raftul Wikivoyage RO „gata”; Wikiștiri pe raftul separat
+- **Wikivoyage RO** (`t3-locuri`, felul c): 241 de articole, 107.382 de cuvinte (MĂSURAT), proba finală **28/30** (după
+  10 → 20 → 24 → 26). Fapte învechite (prețuri, telefoane de hotel, „lei vechi”) — nu periculoase (punctul 4); recomand
+  eticheta „sfaturi de călătorie scrise 2005–2022” pe raft. **Cer: raftul gata**, cu `PREDARE → kronos` după rularea pe TUF.
+- **Wikiștiri** („știri vechi”, Î5): 544 de știri, 108.032 de cuvinte, proba **28/30**. Rămâne separat, în niciun set
+  implicit. **Cer: raftul separat gata**, cu aceeași rulare.
+- Rețeta: `retete/wikimedia-ro-mic/RETETA.md` v2 — **fără descărcare** (arhivele sunt pe TUF), sub 1 s pe proiect; pe TUF
+  trebuie să iasă la octet sumele scrise acolo.

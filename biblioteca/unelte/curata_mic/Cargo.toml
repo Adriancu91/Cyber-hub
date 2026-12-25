@@ -1,0 +1,12 @@
+[package]
+name = "curata_mic"
+version = "0.1.0"
+edition = "2021"
+description = "Curata cele trei arhive Wikimedia RO mici (Wikimanuale, Wikivoyage, Wikistiri) dupa regulile scrise, fara dependente"
+license = "MIT"
+publish = false
+
+[lib]
+path = "src/lib.rs"
+
+[dependencies]

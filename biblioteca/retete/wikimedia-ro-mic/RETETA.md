@@ -26,34 +26,53 @@ Fișa cu proba și cifrele: `rafturi/wikimedia-ro-mic.md`. Pe TUF sunt deja Wiki
   sesiunea mea). Altă sumă → se oprește, nu se reia singur.
 - Locul: dosarul `biblioteca-kronos` de pe TUF (arhivele, ~5,5 MB). Timp: sub un minut. Memorie: sub 50 MB.
 
-## 3. Prelucrarea (Laboratorul, prioritate mică)
-1. `desface <arhiva>` (din `pachet_kronos`) → `articole.jsonl` pe proiect. Timp: sub 5 s pe arhivă (MĂSURAT aici).
-2. **Până vin cititoarele noi de la `e25-pachete` (§5), nimic nu trece mai departe de pasul 1.** Ieșirile rămân pe TUF.
-3. În hub doar `manifest.json` pe proiect (fișierul, octeții, SHA-256, articolele, ce s-a scos și de ce).
+## 3. Prelucrarea (Laboratorul, prioritate mică) — v2, 25 dec 2026 (tura a optsprezecea)
+Arhivele sunt deja pe TUF (`laborator-tuf/biblioteca/wikimedia-mic-20261201/`): **nicio descărcare**. Programele:
+`pachet_kronos` la `d3156d038` (`desface`) și `biblioteca/unelte/curata_mic` (`cargo build --release`; testele:
+`cargo test --release` — 9 teste pe rânduri inventate). Pe fiecare proiect (`<p>` = `rowikibooks` / `rowikivoyage` /
+`rowikinews`, `<r>` = `carti` / `calatorii` / `stiri`):
+```
+desface --plin --formule latex <p>-20261201-pages-articles-multistream.xml.bz2 > <p>.plin.jsonl
+desface --wikitext            <p>-20261201-pages-articles-multistream.xml.bz2 > <p>.wt.jsonl
+bzcat <p>-20261201-pages-articles-multistream.xml.bz2 | curata_mic <r> --xml - --plin <p>.plin.jsonl --wikitext <p>.wt.jsonl --iesire <p>-curat
+```
+Timp: sub 1 s pe proiect și pe program; memorie sub 20 MB (MĂSURAT aici: 0,25–0,48 s, cel mult 13,7 MB). Ieșirile rămân pe TUF; în hub vin doar cele trei
+`numaratori.json` (în `laborator-tuf/biblioteca/wikimedia-mic-20261201/`).
 
-## 4. Regulile de curățare (aceleași la fiecare rulare; prin program)
-- **Toate:** dubluri exacte pe text scoase; ş ţ cu sedilă → ș ț; rânduri de categorie / navigare de la coadă scoase
-  (ultimele rânduri fără verb, sub 6 cuvinte, care sunt numele unor categorii ale paginii); titlurile de secțiune fără
-  text sub ele scoase („Referințe”, „Sursă”, „Vezi și”, „Cu avionul” goale); textul păstrat doar cu cel puțin 300 de
-  litere în rânduri de cel puțin 6 cuvinte. Ortografia veche nu se atinge.
-- **Wikiștiri:** data din `{{byline|dată=…}}` sau data îngroșată de la început pusă ca **prim rând, așa cum e scrisă**
-  (legăturile `[[…]]` desfăcute, nimic adăugat); știrea fără dată → afară; paginile fără `{{publicare}}` / `{{byline}}`
-  și fără dată (statistici, vremea, pagina principală) → afară; după Î16, preluările (`{{setimes|…}}` sau numele
-  sitului în text) → afară.
-- **Wikimanuale:** formulele `<math>…</math>` păstrate ca text (scrierea lor LaTeX), nu șterse; după Î17, grupul de cărți
-  ales de centru → afară.
-- **Ce rămâne (SOCOTIT, aici):** Wikiștiri 719 știri / 0,85 MB (fără preluări) sau 1.474 / 1,92 MB (cu ele); Wikivoyage
-  352 / 1,54 MB; Wikimanuale ≤ 559 de pagini (înainte de Î17).
+## 4. Regulile de curățare (v2; aceleași la fiecare rulare; prin program — pe larg în capul `unelte/curata_mic/src/lib.rs`)
+- **Pagini afară:** ultima revizie după 31 dec 2022 (Î17); la Wikimanuale grupul Î17 (numele cărții, categoriile, „vs.”
+  în titlu, „custodi” / „alienare” / „alienării” / „cedo” în wikitext), paginile proiectului, cărțile de LaTeX (codul se
+  pierde la desfacere), pagina cu date personale (lista din program), cele puse deoparte la Î45; la Wikiștiri preluările
+  (`setimes`, Î16), știrile fără dată (Î5), cele cu elevi și concursuri (Î16), cele cu adresă de e-mail sau telefon; la
+  toate: altă limbă (mai multe cuvinte mărunte englezești decât românești), 5 sau mai multe găuri `[…]`, sub 300 de litere
+  în rânduri de cel puțin 6 cuvinte, dublurile.
+- **Rânduri scoase:** ş ţ → ș ț; rândurile care sunt numele unei categorii a paginii (fără spațiu la început); adresele
+  singure pe rând și legăturile între proiecte („shared:Category:…”); navigarea (← → << >> ↑, „…vezi toate …”);
+  semnăturile („… 24 iun 2005 23:17 (UTC)”); `[…]` singur pe rând; resturile de imagine și de legătură („Carte]”);
+  la Wikivoyage locurile goale de șablon (rânduri cu `<` `>`); secțiunile de trimiteri („Legături externe”, „Link-uri”,
+  „Referințe”, „Sursă”, „Note”, „Bibliografie”, „Vezi și”, „Știri înrudite”, „A se vedea și” …) până la titlul următor de
+  același nivel; titlurile fără text sub ele și etichetele goale („Tel.:”), de la coadă spre cap.
+- **Puse la loc (nimic scris de noi):** numele paginii unde arhiva avea `{{PAGENAME}}` (primul `[…]` din primul rând);
+  la Wikiștiri data din `{{byline|dată=…}}`, **așa cum e scrisă**, ca prim rând (în locul golului lăsat de `byline`).
+- Formulele `<math>` rămân ca sursă LaTeX (`--formule latex`). Ortografia veche nu se atinge.
 
 ## 5. Ce trebuie scris de alții (prin centru)
-- **`e25-pachete`:** (a) în `desface` (sau un cititor `stiri`): data din `byline` / data îngroșată păstrată ca prim rând;
-  (b) formulele `<math>` păstrate ca text; (c) regulile de coadă și de titluri goale din §4, ca opțiune.
-- **Cititorii (`CITITOR.md`):** ordinea din fișă §9; totul se citește **întreg** (e puțin: ~4 MB).
+- **`e25-pachete`:** `desface --plin` să păstreze codul (`<source>`, `<syntaxhighlight>`, `<code>`, `<pre>`) — ar aduce
+  înapoi cele 39 de pagini de LaTeX și ar repara paginile de programare (Î45 c). Data din `byline` și formulele nu mai
+  trebuie: le face `curata_mic` și `--formule latex`.
+- **Cititorii (`CITITOR.md`):** când revin, Wikimanuale **întreg** (166 de pagini, 0,11 mil. cuvinte): din codurile lor
+  fac regulile care lipsesc.
 
-## 6. Judecata (scrisă înainte de rularea de pe TUF)
-- Sumele la fel ca aici; numărul de articole la fel ca aici (841 / 939 / 1.710). Altfel: rularea e greșită, nu rețeta.
-- Proba de 30 repetată de mine după regulile din §4, pe ieșirea de pe TUF (cititorii trimit titlurile, în hub doar
-  numărătoarea): **cel puțin 27 / 30 curate** pe fiecare raft, altfel îndrept regula și repet.
+## 6. Judecata (scrisă înainte de rularea de pe TUF; nu se schimbă după cifre)
+Pe TUF trebuie să iasă **la octet** ce a ieșit aici (aceleași arhive, aceleași programe):
+| proiect | `<p>.plin.jsonl` SHA-256 | `curat.jsonl` SHA-256 | intră |
+|---|---|---|---|
+| Wikimanuale | `95a4a1ef…` | `380cf746b5a5513ca85e214da260bb2bfacef54271375341d2b32aebd8d7c12b` | 166 / 841 |
+| Wikivoyage | `2015f223…` | `3e6b6da8de37ded74f966f50ce58315b852da10773eecbc5ffbdf7c7732aa8c9` | 241 / 939 |
+| Wikiștiri | `537eb1d1…` | `cdd49335300a7d7aa901818d2274bc0c1ca221af91cd6e276218acb65d742bc4` | 544 / 1.710 |
+Altă sumă la `plin.jsonl` → altă versiune a `desface` (se oprește și se spune). Altă sumă doar la `curat.jsonl` → greșeala
+e la mine (se oprește). Probele de 30: `rafturi/wikimedia-ro-mic.md` §10 (Wikivoyage 28/30, Wikiștiri 28/30, Wikimanuale
+23/30 — acesta nu e gata). Pragul rămâne 27/30.
 
 ## 7. Atribuirea (ce scrie pe raft)
 „Text de la contribuitorii Wikimanuale / Wikivoyage în limba română (`ro.wikibooks.org`, `ro.wikivoyage.org`),
