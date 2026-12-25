@@ -414,3 +414,32 @@ fn run(b: &[u8], limit: Limit, mut spans: Option<&mut Vec<(usize, usize)>>) -> O
     ch.iter_mut().for_each(|c| c.truncate(keep));
     Some(Sound { rate: info.rate, samples: Samples::Int { bits: info.bits, ch } })
 }
+
+/// FLAC in Ogg (RFC 9639, 10.1): the first packet is `\x7FFLAC`, the version, the number of header packets and the
+/// native `fLaC` with STREAMINFO; then the other metadata blocks, one per packet; then one frame per packet.
+pub fn is_ogg_flac(b: &[u8]) -> bool {
+    crate::ogg::is_ogg(b) && crate::ogg::stream(b, |p| p.starts_with(b"\x7FFLAC"), 64).is_some()
+}
+
+pub fn decode_ogg(b: &[u8], limit: Limit) -> Option<Sound> {
+    let packets = crate::ogg::stream(b, |p| p.starts_with(b"\x7FFLAC"), b.len())?;
+    let first = &packets.first()?.data;
+    if first.get(5)? != &1 || first.get(9..13)? != b"fLaC" {
+        return None;
+    }
+    let info = first.get(13..13 + 4 + 34)?;
+    if info[0] & 0x7F != 0 {
+        return None;
+    }
+    let mut native = Vec::with_capacity(b.len());
+    native.extend_from_slice(b"fLaC");
+    native.push(0x80);
+    native.extend_from_slice(&info[1..]);
+    // The other header packets are metadata blocks (their number may be 0 = not said): what is not a frame is left out.
+    for p in &packets[1..] {
+        if p.data.len() >= 2 && p.data[0] == 0xFF && p.data[1] & 0xFE == 0xF8 {
+            native.extend_from_slice(&p.data);
+        }
+    }
+    decode(&native, limit)
+}

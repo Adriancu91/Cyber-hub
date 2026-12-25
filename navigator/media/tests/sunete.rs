@@ -360,3 +360,15 @@ fn broken_ogg_does_not_panic() {
         }
     }
 }
+
+#[test]
+fn flac_in_ogg() {
+    let b = file("stereo16_ogg.ogg");
+    let s = decode(&b, Limit::default()).unwrap();
+    assert_eq!((s.rate, s.channels(), s.frames()), (44100, 2, 4410));
+    // ffmpeg writes no MD5 into Ogg: the same sound, made as a native FLAC (which has one), gives the same samples.
+    let twin = file("stereo16_twin.flac");
+    let t = decode(&twin, Limit::default()).unwrap();
+    assert_eq!(md5_of(&t), said_md5(&twin));
+    assert_eq!(s, t);
+}

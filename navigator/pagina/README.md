@@ -332,6 +332,12 @@ Model de urmat: `src/arbore.rs` (arborele de probă) și `examples/pagina.rs`.
 - Locurile din `@keyframes` pot fi scrise cu `calc()` (`calc(10%)`, `entry calc(10%)`).
 - `cyber_js` **nu s-a schimbat** în sesiunea asta.
 
+### Sesiunea 69 (25 dec 2026)
+- **`cyber_js` nu s-a schimbat.** Crate nou, **`navigator/media/` = `cyber_media`** (decodarea sunetelor și, mai târziu, a filmelor; după nota centrului la C-199, 25 dec 10:05). `cyber_pagina` îl folosește: `Cargo.toml` (`cyber_media = { path = "../media" }`), `src/sunet.rs` (`own` în locul lui `wav`), `src/bridge.rs` (`decode`), testul `sounds_made_by_scripts` (FLAC = WAV, Ogg Vorbis, FLAC stricat). **Nimic nou obligatoriu de la gazdă** (`Pagina` neschimbată).
+- **`decodeAudioData`** decodează singur, fără gazdă: WAV întreg (PCM 8–32, float 32 / 64, A-law, µ-law, RF64), FLAC (și în Ogg), Ogg Vorbis. Gazda e întrebată (`decode_sound`) doar pentru restul (MP3, AAC, Opus).
+- Un sunet care, adus la rata contextului, n-ar încăpea într-un `AudioBuffer` (lungimea e `unsigned long`) sau în memorie (2^27 eșantioane) e respins cu `EncodingError`, cum cere WPT, nu tăiat.
+- **De la gazdă (de știut):** foaia `navigator/media/INTERFATA.md` — cum ia gazda eșantioanele pentru `<audio>` / `<video>` și ce spune la `canPlayType`. Construire: și `navigator/media/` cu `cargo build --release --lib --target x86_64-unknown-none`; teste: `cargo test --release` acolo (10).
+
 ### Sesiunea 68 (25 dec 2026)
 - **`cyber_js` nu s-a schimbat.** Schimbări în `src/stil.rs` (`font_px`, `legacy_font_size`, `whole_number`, `blockified`, `font-stretch` inițial `100%`, `math-depth`), `src/js/29-css.js` (`fontFamily`, `familyWords`), `src/js/89-animatii.js` (`held`, `STRETCHED`, `worked`); testele noi `font_sizes_worked_out`, `font_names_and_moving_letters`, `math_depth_and_style`, `the_root_is_a_block` în `tests/pagina.rs`. **Nimic nou obligatoriu de la gazdă** (`Pagina` neschimbată).
 - **`font-size` calculat** (CSS Fonts 4, 2.5): orice `calc()` sau unitate se socotește în px — `em`, `%`, `ex`, `ch`, `cap`, `ic` după literele părintelui, `lh` după rândul părintelui, `rem` și celelalte ale rădăcinii după rădăcină (pe rădăcina însăși, după mărimea inițială, 16px), `vw` / `vh` / `vmin` / `vmax` după fereastra documentului —, cu `sign()`, `min()` și celelalte; o mărime negativă e `0px`. **De la gazdă (important):** la fel în valorile ei calculate (model: `font_px` din `src/stil.rs`).

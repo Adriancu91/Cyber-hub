@@ -77,6 +77,13 @@ for ar in 11025 22050 32000 48000 96000; do
 done
 ff -i music.src.wav -ac 1 -c:a libvorbis -b:a 32k v_music_32k.ogg; vref v_music_32k.ogg
 ff -i music.src.wav -c:a libvorbis -b:a 320k v_music_320k.ogg; vref v_music_320k.ogg
+# FLAC in Ogg: the same samples as ffmpeg gives (a "f" in the name: compared bit for bit).
+ff -i music.src.wav -c:a flac -sample_fmt s16 -f ogg of_music16.ogg; ref of_music16.ogg s32
+ff -i music.src.wav -c:a flac -sample_fmt s32 -bits_per_raw_sample 24 -compression_level 12 -f ogg of_music24.ogg; ref of_music24.ogg s32
+ff -i surround.src.wav -c:a flac -sample_fmt s16 -f ogg of_s51.ogg; ref of_s51.ogg s32
+ff -i noise.src.wav -c:a flac -sample_fmt s16 -compression_level 0 -f ogg of_noise.ogg; ref of_noise.ogg s32
+ff -i mono8k.src.wav -c:a flac -sample_fmt s16 -f ogg of_mono8k.ogg; ref of_mono8k.ogg s32
+ff -i music.src.wav -c:a flac -sample_fmt s16 -frame_size 4608 -f ogg of_music_fs4608.ogg; ref of_music_fs4608.ogg s32
 if [ -n "$wpt" ]; then
   for f in webcodecs/sfx-vorbis.ogg media/sound_5.oga; do
     n=wpt_$(echo $f | tr '/' '_'); n=${n%.*}.ogg; cp "$wpt/$f" "$n"; vref "$n"

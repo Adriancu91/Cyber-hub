@@ -87,6 +87,8 @@ pub enum Kind {
     Wav,
     /// Vorbis in Ogg.
     Vorbis,
+    /// FLAC in Ogg.
+    OggFlac,
 }
 
 pub fn sniff(b: &[u8]) -> Option<Kind> {
@@ -96,6 +98,8 @@ pub fn sniff(b: &[u8]) -> Option<Kind> {
         Some(Kind::Flac)
     } else if vorbis::is_vorbis(b) {
         Some(Kind::Vorbis)
+    } else if flac::is_ogg_flac(b) {
+        Some(Kind::OggFlac)
     } else {
         None
     }
@@ -107,5 +111,6 @@ pub fn decode(b: &[u8], limit: Limit) -> Option<Sound> {
         Kind::Wav => wav::decode(b, limit),
         Kind::Flac => flac::decode(b, limit),
         Kind::Vorbis => vorbis::decode(b, limit),
+        Kind::OggFlac => flac::decode_ogg(b, limit),
     }
 }
