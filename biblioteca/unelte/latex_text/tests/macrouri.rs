@@ -49,6 +49,7 @@ fn r8_r9_in_scoate() {
         paragraf_dupa_lista: true,
         liste: vec!["earg".into()],
         medii_formula: vec!["displaymath".into()],
+        gutenberg: false,
     };
     let t = "\\chapter{Logic}\nAn \\define{argument} has premises.\n\\begin{earg}\n\\item[] $A$\n\\item[] $\\enot B$\n\\end{earg}\nSo we conclude it. Here is a proof:\n\\begin{proof}\n\\have{a}{A}\n\\end{proof}\n\nThe end of the chapter.\n";
     let m = scoate_cu(t, &opt);
@@ -63,4 +64,16 @@ fn mbox_e_text_si_displaymath_ramane() {
     let opt = Optiuni { medii_formula: vec!["displaymath".into()], ..Default::default() };
     let m = scoate_cu("\\chapter{A}\nSo\n\\begin{displaymath}s = \\left\\{\\begin{array}{ll} 1 & x\\end{array}\\right.\\end{displaymath}\nends.\n", &opt);
     assert_eq!(m.text(), "A\n\nSo \\begin{displaymath}s = \\left\\{\\begin{array}{ll} 1 & x\\end{array}\\right.\\end{displaymath} ends.");
+}
+
+/// 25 dec 2026: argumentul opțional (`o1`, pus ca `#0`) și macroul de formulă gol (fără `$$`).
+#[test]
+fn r8_argument_optional_si_formula_goala() {
+    let m = citeste("Tag\to1\tt\t\\tag*{#1}\nGrEq\to1\tm\t#1\nPadTo\to2\tm\t#2\nUnde\to\tt\t[#0]\n").unwrap();
+    assert!(m[0].optional && m[0].argumente == 1);
+    let mut n = NumarMacro::default();
+    assert_eq!(desfa("a \\Tag[eqn]{(1)} b \\Tag{(2)}", &m, &mut n), "a \\tag*{(1)} b \\tag*{(2)}");
+    assert_eq!(desfa("vezi \\GrEq[f]{(\\zeta)}.", &m, &mut n), "vezi $(\\zeta)$.");
+    assert_eq!(desfa("x \\PadTo{\\text{y}}{}z", &m, &mut n), "x z");
+    assert_eq!(desfa("\\Unde[aici] gata", &m, &mut n), "[aici] gata");
 }

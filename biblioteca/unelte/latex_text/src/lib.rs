@@ -15,6 +15,12 @@
 //! - **R9** (opțional) după o listă, textul care urmează începe paragraf nou;
 //! - **R8** (opțional) macrourile proprii ale cărții, după un tabel ([`macrouri`]); mediile ei în plus ies ca la R4;
 //! - **R4b** codul din `\texttt` / `\verb` rămâne literă cu literă; **R7** paragraful-șablon „Important concepts related to …” iese;
+//! - **R10** (opțional, `--gutenberg`, 25 dec 2026): cărțile vechi transcrise de voluntari în LaTeX — doar textul dintre
+//!   rândurile `*** START OF …` și `*** END OF …` (după scoaterea comentariilor; antetul, licența site-ului și jurnalul
+//!   compilării ies), rândurile de pagină ale corectorilor (`---File: 005.png---`) ies, iar un paragraf cu
+//!   transliterare grecească (`\textgreek{…}`) iese întreg, ca G7e la `gutenberg_text` — [`taie_gutenberg`]; formula
+//!   mare `\[ … \]` devine `$$ … $$` ([`formula_mare_dolari`]), ca s-o păstreze R4; paragraful-notă al voluntarilor iese
+//!   ([`nota_voluntari`]). Tot din 25 dec: `\chapter[scurt]{lung}` își ia titlul bun, iar cuprinsul și indicele ies (R1).
 //! Nimic nu se rescrie: textul autorului trece doar prin scoaterea marcajului (comenzi, acolade, spații).
 //! Scris de noi, după regulile publice ale limbajului TeX (comentariile cu `%`, grupurile cu acolade, mediile
 //! `\begin…\end`); fără cod luat de altundeva.
@@ -29,6 +35,8 @@ pub mod macrouri;
 pub const CAPITOLE_AFARA: &[&str] = &[
     "historical references", "version history", "references", "tools used", "animations",
     "creative commons license", "instructional philosophy", "problem-solving strategies",
+    // 25 dec 2026 (cărțile vechi): cuprinsul și indicele
+    "contents", "contents.", "table of contents", "index", "index.",
 ];
 
 /// R1: secțiunile care ies întregi (până la secțiunea sau capitolul următor): sfaturile pentru profesori (liste de
@@ -88,6 +96,11 @@ pub struct Numaratori {
     pub macrouri_r8: u32,
     pub exemple_r8: u32,
     pub trimiteri_r8: u32,
+    /// R10: câți octeți au ieșit la tăierea dintre semne, câte rânduri de pagină, câte paragrafe cu greacă.
+    pub octeti_r10: u32,
+    pub pagini_r10: u32,
+    pub greaca_r10: u32,
+    pub voluntari_r10: u32,
 }
 
 /// Ce se schimbă pentru o carte anume: macrourile ei (R8) și mediile ei care ies întregi, ca desenele (R4).
@@ -102,6 +115,8 @@ pub struct Optiuni {
     /// **R9** (opțional): după sfârșitul unei liste, textul care urmează începe un paragraf nou (altfel s-ar lipi de
     /// ultimul element al listei).
     pub paragraf_dupa_lista: bool,
+    /// **R10** (opțional): cartea e o transcriere a voluntarilor (semnele `*** START OF` / `*** END OF`).
+    pub gutenberg: bool,
 }
 
 /// Mediile-listă (pentru R9); cele ale unei cărți anume se dau în plus, prin `liste`.
@@ -243,6 +258,47 @@ const MARCA_DESEN: char = '\u{3}';
 const MARCA_SECT: char = '\u{6}';
 const MARCA_NOTA: char = '\u{4}';
 const MARCA_NOTA_SF: char = '\u{5}';
+const MARCA_GREACA: char = '\u{7}';
+
+/// R10: din textul fără comentarii rămâne doar ce e între rândul cu `*** START OF` și rândul cu `*** END OF` (fără ele);
+/// dacă un semn lipsește, tăierea nu se face la capătul acela. Rândurile cu `---File: ` (semnul de pagină al
+/// corectorilor, de ex. `\PGx---File: 001.png---`) ies întregi.
+pub fn taie_gutenberg(t: &str, n: &mut Numaratori) -> String {
+    let mut a = 0;
+    if let Some(k) = t.find("*** START OF") { a = t[k..].find('\n').map(|e| k + e + 1).unwrap_or(t.len()); }
+    let mut b = t.len();
+    if let Some(k) = t[a..].find("*** END OF") { b = t[..a + k].rfind('\n').map(|e| e + 1).unwrap_or(a).max(a); }
+    n.octeti_r10 += (t.len() - (b - a)) as u32;
+    let mut o = String::new();
+    for r in t[a..b].split_inclusive('\n') {
+        if r.contains("---File: ") { n.pagini_r10 += 1; continue; }
+        o.push_str(r);
+    }
+    formula_mare_dolari(&o)
+}
+
+/// R10: o notă scrisă de voluntarii care au transcris cartea (nu de autor) iese: o pomenesc pe ei sau transcrierea.
+pub fn nota_voluntari(p: &str) -> bool {
+    let m = p.to_lowercase();
+    m.contains("distributed proofreaders") || m.contains("transcriber") || m.contains("project gutenberg")
+}
+
+/// R10: formula mare `\[ … \]` se scrie `$$ … $$` (același înțeles în LaTeX), ca s-o păstreze regula R4; `\\[2pt]`
+/// (rând nou cu spațiu) rămâne cum e.
+pub fn formula_mare_dolari(t: &str) -> String {
+    let b: Vec<char> = t.chars().collect();
+    let mut o = String::with_capacity(t.len());
+    let mut i = 0;
+    while i < b.len() {
+        if b[i] == '\\' && i + 1 < b.len() {
+            if b[i + 1] == '\\' { o.push('\\'); o.push('\\'); i += 2; continue; }
+            if b[i + 1] == '[' || b[i + 1] == ']' { o.push_str("$$"); i += 2; continue; }
+        }
+        o.push(b[i]);
+        i += 1;
+    }
+    o
+}
 
 /// Trece textul (fără comentarii) prin regulile R0, R4 și scoaterea marcajului; capitolele rămân ca mărci.
 fn desface(s: &str, n: &mut Numaratori, extra: &[String], liste: Option<&[String]>, formula: &[String]) -> String {
@@ -274,7 +330,10 @@ fn desface(s: &str, n: &mut Numaratori, extra: &[String], liste: Option<&[String
                         }
                     }
                     "chapter" | "chapter*" => {
+                        // `\chapter[scurt]{lung}`: titlul e cel lung; dacă e gol, cel scurt (25 dec 2026)
+                        let scurt = { r.sari_spatii(); r.optional() };
                         let t = r.grup().unwrap_or_default();
+                        let t = if simplu(&t).is_empty() { scurt.unwrap_or_default() } else { t };
                         o.push(MARCA_CAPITOL); o.push_str(&simplu(&t)); o.push(MARCA_SFARSIT);
                     }
                     "section" | "section*" | "subsection" | "subsection*" | "subsubsection" | "subsubsection*" | "paragraph" => {
@@ -282,10 +341,16 @@ fn desface(s: &str, n: &mut Numaratori, extra: &[String], liste: Option<&[String
                         o.push_str("\n\n"); o.push(MARCA_SECT); o.push_str(&simplu(&t)); o.push_str("\n\n");
                     }
                     "footnote" => {
+                        // 25 dec 2026: nota trece prin aceleași reguli ca textul (formulele mari păstrate, mediile scoase)
                         let t = r.grup().unwrap_or_default();
-                        o.push(MARCA_NOTA); o.push_str(&simplu(&t)); o.push(MARCA_NOTA_SF);
+                        let d = desface(&t, n, extra, None, formula);
+                        let d: String = d.chars().filter(|&c| c != MARCA_DESEN).collect();
+                        let v: Vec<&str> = d.split_whitespace().collect();
+                        o.push(MARCA_NOTA); o.push_str(&v.join(" ")); o.push(MARCA_NOTA_SF);
                     }
                     "input" | "include" => { let _ = r.grup(); n.intrari_r0 += 1; }
+                    // R10: transliterarea grecească — paragraful ei iese întreg (în `filtreaza_r3`)
+                    "textgreek" => { let _ = r.grup(); o.push(MARCA_GREACA); }
                     // R4b: codul din `\texttt{…}` / `\verb|…|` rămâne cum l-a scris autorul (fără `--` → `–`, fără ghilimele TeX).
                     "texttt" => { if let Some(t) = r.grup() { o.push_str(&cod_literal(&t)); } }
                     "verb" => {
@@ -299,7 +364,8 @@ fn desface(s: &str, n: &mut Numaratori, extra: &[String], liste: Option<&[String
                         while o.ends_with(|c: char| c == ' ' || c == '\t') { o.pop(); }
                         if o.ends_with('\n') && !o.ends_with("\n\n") { o.pop(); }
                         o.push_str("\n- "); if let Some(t) = r.optional() { o.push_str(&simplu(&t)); o.push(' '); } }
-                    "\\" => { o.push('\n'); }
+                    // `\\[2pt]`: rândul nou, iar spațiul cerut în plus iese (25 dec 2026)
+                    "\\" => { o.push('\n'); let _ = r.optional(); }
                     "&" | "%" | "$" | "#" | "_" | "{" | "}" => o.push_str(&nume),
                     "ldots" | "dots" => o.push('…'),
                     "copyright" => o.push('©'),
@@ -408,7 +474,10 @@ pub fn scoate(latex: &str) -> Modul {
 /// Ca [`scoate`], cu macrourile cărții (R8) desfăcute întâi și cu mediile ei în plus scoase (R4).
 pub fn scoate_cu(latex: &str, opt: &Optiuni) -> Modul {
     let mut n = Numaratori::default();
-    let mut t = fara_comentarii(latex);
+    // capetele de rând CR LF (fișierele făcute pe Windows) devin LF, ca rândul gol să despartă paragrafele (25 dec 2026)
+    let latex = latex.replace("\r\n", "\n");
+    let mut t = fara_comentarii(&latex);
+    if opt.gutenberg { t = taie_gutenberg(&t, &mut n); }
     if !opt.macrouri.is_empty() {
         let mut nm = macrouri::NumarMacro::default();
         t = macrouri::desfa(&t, &opt.macrouri, &mut nm);
@@ -421,7 +490,7 @@ pub fn scoate_cu(latex: &str, opt: &Optiuni) -> Modul {
     let are_capitole = d.contains(MARCA_CAPITOL);
     let mut rest = d.as_str();
     if !are_capitole {
-        let p = filtreaza_r3(paragrafe(rest), &mut n);
+        let p = filtreaza_r3(paragrafe(rest), &mut n, opt.gutenberg);
         capitole.push(Capitol { titlu: String::new(), paragrafe: p });
         return Modul { capitole, numar: n };
     }
@@ -435,7 +504,7 @@ pub fn scoate_cu(latex: &str, opt: &Optiuni) -> Modul {
         let mic = titlu.to_lowercase();
         if CAPITOLE_AFARA.contains(&mic.trim()) { n.capitole_r1 += 1; }
         else {
-            let p = filtreaza_r3(paragrafe(corp), &mut n);
+            let p = filtreaza_r3(paragrafe(corp), &mut n, opt.gutenberg);
             capitole.push(Capitol { titlu, paragrafe: p });
         }
     }
@@ -444,7 +513,7 @@ pub fn scoate_cu(latex: &str, opt: &Optiuni) -> Modul {
 
 /// R3 (`???`) și R5: un paragraf care se termină în `:` și e urmat direct de un desen scos (R4) iese și el — fără desen
 /// nu mai spune nimic („schema de mai jos arată:”). Mărcile de desen ies toate.
-fn filtreaza_r3(v: Vec<String>, n: &mut Numaratori) -> Vec<String> {
+fn filtreaza_r3(v: Vec<String>, n: &mut Numaratori, g: bool) -> Vec<String> {
     let mut o: Vec<String> = Vec::new();
     let mut sar = false;
     for p in v {
@@ -461,6 +530,8 @@ fn filtreaza_r3(v: Vec<String>, n: &mut Numaratori) -> Vec<String> {
         }
         if p.contains("???") { n.paragrafe_r3 += 1; continue; }
         if sablon_concepte(&p) { n.paragrafe_r7 += 1; continue; }
+        if p.contains(MARCA_GREACA) { n.greaca_r10 += 1; continue; }
+        if g && nota_voluntari(&p) { n.voluntari_r10 += 1; continue; }
         o.push(p);
     }
     o

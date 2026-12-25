@@ -1,0 +1,53 @@
+# Macrourile proprii ale transcrierii LaTeX a cărții lui George Boole, *The Mathematical Analysis of Logic* (1847;
+# transcrierea voluntarilor nr. 36884, domeniu public), pentru regula R8 a lui `latex_text`. Scrise de mână de sesiunea
+# biblioteca (25 dec 2026) după definițiile din capul fișierului (citite de mine). Coloanele: nume, argumente (`o` = întâi
+# un argument opțional [...], pus ca #0), fel (m/t/e/r), înlocuire. Ce lipsește aici trece prin regulile obișnuite.
+# Îndreptările voluntarilor: \Typo{greșit}{îndreptat}, \Chg{vechi}{nou}, \Add{adăugat} — se ia forma îndreptată, cum e tipărită
+Typo	2	t	#2
+Chg	2	t	#2
+Add	1	t	#1
+# Capitolele și secțiunile (\Chapter pune titlul cu \section*; aici devine capitol, ca textul de dinainte — titlul, nota
+# voluntarilor — să iasă prin regula obișnuită)
+Chapter	1	t	\chapter{#1}
+Section	1	t	\section*{#1}
+ChapHead	1	t	\section*{#1}
+# Semnele de pagină, semnele de carte și comenzile site-ului: fără text
+PageSep	1	t	
+Pagelabel	1	t	
+BookMark	2	t	
+PGBoilerPlate	0	t	
+PGLicense	0	t	
+FrontMatter	0	t	
+MainMatter	0	t	
+TransNote	0	t	
+TransNoteText	0	t	
+FlushRunningHeads	0	t	
+InitRunningHeads	0	t	
+SetRunningHeads	1	t	
+tb	o	t	
+# Trimiterile: textul tipărit (Prop. 2, p. 12, capitolul după titlul lui)
+ChapRef	2	t	#2
+Prop	1	t	Prop. #1
+PropRef	1	t	Prop. #1
+Pageref	1	t	p. #1
+Pagerefs	2	t	pp. #1, #2
+Signature	1	t	#1
+First	1	t	#1
+eg	0	t	e.g.
+ie	0	t	i.e.
+etc	0	t	\text{\&c}
+# În formule: etichetele ecuațiilor și trimiterile la ele
+Tag	o1	t	\tag*{#1}
+GrTag	o1	t	\tag*{#1}
+Ltag	1	t	\tag*{#1}
+Eqref	o1	m	#1
+GrEq	o1	m	#1
+atag	0	m	\quad(a)
+btag	0	m	\quad(b)
+aref	0	m	(a)
+bref	0	m	(b)
+ColHead	1	t	\text{#1}
+Rbrace	1	m	\}
+Lbrace	1	m	\{
+PadTo	o2	m	#2
+PadTxt	o2	t	#2

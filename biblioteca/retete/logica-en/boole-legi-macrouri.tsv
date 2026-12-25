@@ -1,0 +1,16 @@
+# Macrourile transcrierii LaTeX a cărții lui George Boole, *An Investigation of the Laws of Thought* (1854; transcrierea
+# voluntarilor nr. 15114, domeniu public), pentru regula R8 a lui `latex_text`. Scrise de mână de sesiunea biblioteca
+# (25 dec 2026). Cartea nu-și definește macrouri; aici sunt doar comenzile LaTeX pe care `latex_text` nu le știe.
+# Ghilimelele vechi: \lq\lq … \rq\rq → `` … '' (pe care regula obișnuită le face “ … ”)
+lq	0	t	`
+rq	0	t	'
+# Nota pusă cu \footnotemark … \footnotetext{…}: devine notă obișnuită (după paragraful ei)
+footnotetext	1	t	\footnote{#1}
+footnotemark	0	t	
+# Rândul de puncte din cuprins (cuprinsul iese oricum, R1)
+dotfill	0	t	 
+# Comenzile de pagină: fără text
+frontmatter	0	t	
+mainmatter	0	t	
+clearpage	0	t	
+newpage	0	t	

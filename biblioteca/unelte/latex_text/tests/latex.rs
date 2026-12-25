@@ -142,3 +142,34 @@ fn r7_sablonul_de_concepte_iese() {
     assert_eq!(m.numar.paragrafe_r7, 1);
     assert!(!sablon_concepte("Important concepts are explained below."));
 }
+
+/// R10 (25 dec 2026): cartea transcrisă de voluntari — doar textul dintre semne, fără rândurile de pagină, fără
+/// paragrafele cu greacă și fără notele voluntarilor; `\\[ … \\]` păstrată ca `$$ … $$`; notele trec prin aceleași reguli.
+#[test]
+fn r10_gutenberg() {
+    let t = "% *** START OF comentariu, nu conteaza\n\\begin{verbatim}\nAntetul site-ului\n*** START OF THIS BOOK ***\n\\end{verbatim}\n\\chapter[SCURT]{}\nPrimul paragraf al autorului\\footnote{O nota cu formula \\begin{eqnarray}a&=&b\\end{eqnarray} aici.}.\n\\PGx---File: 001.png---\nTot primul.\n\nCuvantul \\textgreek{logos} e grec.\n\nFormula mare: \\[ x = y, \\] si \\\\[2pt] rand.\n\nThe original text was corrected by Distributed Proofreaders.\n\n*** END OF THIS BOOK ***\nLicenta site-ului.\n";
+    let opt = Optiuni { gutenberg: true, medii_formula: vec!["eqnarray".into()], ..Default::default() };
+    let m = scoate_cu(t, &opt);
+    assert_eq!(m.capitole[0].titlu, "SCURT");
+    assert_eq!(m.text(), "SCURT\n\nPrimul paragraf al autorului. Tot primul.\n\nO nota cu formula \\begin{eqnarray}a&=&b\\end{eqnarray} aici.\n\nFormula mare: $$ x = y, $$ si rand.");
+    assert_eq!(m.numar.pagini_r10, 1);
+    assert_eq!(m.numar.greaca_r10, 1);
+    assert_eq!(m.numar.voluntari_r10, 1);
+    // fără R10, nota voluntarilor rămâne (regula e doar pentru cărțile transcrise)
+    let m2 = scoate_cu("Corrected by Distributed Proofreaders, then printed.", &Optiuni::default());
+    assert_eq!(m2.numar.voluntari_r10, 0);
+}
+
+#[test]
+fn r1_cuprinsul_iese() {
+    let m = scoate("\\chapter[CONTENTS.]{}\nCap I \\dotfill 3\n\\chapter{Real}\nText.\n");
+    assert_eq!(m.text(), "Real\n\nText.");
+    assert_eq!(m.numar.capitole_r1, 1);
+}
+
+/// 25 dec 2026: fișierele cu capete de rând CR LF își păstrează paragrafele.
+#[test]
+fn capetele_de_rand_crlf() {
+    let m = scoate("Primul paragraf\r\naici.\r\n\r\nAl doilea.\r\n");
+    assert_eq!(m.capitole[0].paragrafe, vec!["Primul paragraf aici.".to_string(), "Al doilea.".to_string()]);
+}

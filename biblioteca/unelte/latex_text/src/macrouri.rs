@@ -9,6 +9,8 @@
 //!   reluată la fiecare `\chapter`): se pune „N.” și se ține minte eticheta;
 //! - `r` — trimiterea (`\ref{eticheta}`): numărul exemplului, dacă eticheta e a unui exemplu; altfel rămâne neschimbată
 //!   (și o scoate apoi regula obișnuită).
+//! Coloana `argumente` poate începe cu `o` (de ex. `o1`): macroul ia întâi un argument opțional `[…]`, dacă e, pus în
+//! înlocuire ca `#0` (25 dec 2026, pentru cărțile transcrise de voluntari: `\Tag[eqn]{(1)}`).
 //! După un macrou fără argumente, spațiile (și un singur capăt de rând) se sar, ca în TeX după un nume de comandă.
 use alloc::collections::BTreeMap;
 use alloc::string::{String, ToString};
@@ -18,6 +20,8 @@ use alloc::vec::Vec;
 pub struct Macro {
     pub nume: String,
     pub argumente: usize,
+    /// ia întâi un argument opțional `[…]` (`#0` în înlocuire)
+    pub optional: bool,
     pub fel: char,
     pub inlocuire: String,
 }
@@ -33,12 +37,15 @@ pub fn citeste(tsv: &str) -> Result<Vec<Macro>, String> {
         if c.len() < 3 {
             return Err(alloc::format!("randul {}: trebuie nume, argumente, fel, inlocuire", k + 1));
         }
-        let argumente = c[1].trim().parse().map_err(|_| alloc::format!("randul {}: argumente", k + 1))?;
+        let a = c[1].trim();
+        let optional = a.starts_with('o');
+        let a = a.trim_start_matches('o');
+        let argumente = if a.is_empty() { 0 } else { a.parse().map_err(|_| alloc::format!("randul {}: argumente", k + 1))? };
         let fel = c[2].trim().chars().next().unwrap_or('?');
         if !"mter".contains(fel) {
             return Err(alloc::format!("randul {}: fel necunoscut", k + 1));
         }
-        v.push(Macro { nume: c[0].trim().to_string(), argumente, fel, inlocuire: c.get(3).unwrap_or(&"").to_string() });
+        v.push(Macro { nume: c[0].trim().to_string(), argumente, optional, fel, inlocuire: c.get(3).unwrap_or(&"").to_string() });
     }
     Ok(v)
 }
@@ -112,7 +119,11 @@ fn termina_in_comanda(x: &str) -> bool {
     j < v.len() && j > 0 && v[j - 1] == '\\' && (j < 2 || v[j - 2] != '\\')
 }
 
-const MEDII_FORMULA: &[&str] = &["displaymath", "equation", "equation*", "align", "align*", "eqnarray", "eqnarray*", "math"];
+const MEDII_FORMULA: &[&str] = &[
+    "displaymath", "equation", "equation*", "align", "align*", "eqnarray", "eqnarray*", "math",
+    // 25 dec 2026 (cărțile lui Boole): mediile de formulă AMS
+    "alignat", "alignat*", "gather", "gather*", "multline", "multline*", "flalign", "flalign*",
+];
 
 impl<'a> D<'a> {
     fn gaseste(&self, n: &str) -> Option<&'a Macro> {
@@ -141,13 +152,14 @@ impl<'a> D<'a> {
             i += 1;
         }
     }
-    fn inlocuieste(&self, mc: &Macro, args: &[String]) -> String {
+    fn inlocuieste(&self, mc: &Macro, args: &[String], opt: &str) -> String {
         let mut o = String::new();
         let c: Vec<char> = mc.inlocuire.chars().collect();
         let mut k = 0;
         while k < c.len() {
             if c[k] == '#' && k + 1 < c.len() && c[k + 1].is_ascii_digit() {
                 let a = c[k + 1] as usize - '0' as usize;
+                if a == 0 { o.push_str(opt); }
                 if a >= 1 && a <= args.len() { o.push_str(&args[a - 1]); }
                 k += 2;
             } else {
@@ -231,9 +243,19 @@ impl<'a> D<'a> {
                 }
             };
             let mut k = j;
+            let mut opt = String::new();
+            if mc.optional {
+                let mut q = k;
+                while q < b.len() && (b[q] == ' ' || b[q] == '\t') { q += 1; }
+                if q < b.len() && b[q] == '[' {
+                    let mut e = q + 1;
+                    while e < b.len() && b[e] != ']' { e += 1; }
+                    if e < b.len() { opt = b[q + 1..e].iter().collect(); k = e + 1; }
+                }
+            }
             let mut args = Vec::new();
             for _ in 0..mc.argumente { args.push(argument(&b, &mut k)); }
-            if mc.argumente == 0 {
+            if mc.argumente == 0 && opt.is_empty() {
                 // TeX: după numele unei comenzi, spațiile și un capăt de rând nu se văd
                 while k < b.len() && (b[k] == ' ' || b[k] == '\t') { k += 1; }
                 if k < b.len() && b[k] == '\n' {
@@ -256,9 +278,11 @@ impl<'a> D<'a> {
                     }
                 }
                 'm' => {
-                    let x = self.inlocuieste(mc, &args);
+                    let x = self.inlocuieste(mc, &args, &opt);
                     let x = self.desfa(&x, true, adanc + 1);
-                    if formula {
+                    if x.trim().is_empty() {
+                        // un macrou de formulă gol nu lasă `$$` (care s-ar citi ca formulă mare deschisă)
+                    } else if formula {
                         o.push_str(&x);
                         // `\neg` urmat de `A` nu trebuie să devină `\negA` (alt nume de comandă)
                         if termina_in_comanda(&x) && k < b.len() && e_litera(b[k]) { o.push(' '); }
@@ -271,7 +295,7 @@ impl<'a> D<'a> {
                     self.n.desfacute += 1;
                 }
                 _ => {
-                    let x = self.inlocuieste(mc, &args);
+                    let x = self.inlocuieste(mc, &args, &opt);
                     let x = self.desfa(&x, formula, adanc + 1);
                     o.push_str(&x);
                     if termina_in_comanda(&x) && k < b.len() && e_litera(b[k]) { o.push(' '); }
