@@ -88,7 +88,8 @@ def find_request(hub, commit):
 
 def rows_of(req):
     """[(label, row)] in the request's order. A label `(x)` owns the first `test-placa ...` after it; `(Z) același +
-    ` --a --b`` = the first labelled row + the words; rows without a label are numbered 1, 2, ..."""
+    ` --a --b`` = the first labelled row + the words; `(Z) același cu ` --a` înainte de ` --y`` = the first labelled
+    row with the words right before its ending ` --y` (R22-2); rows without a label are numbered 1, 2, ..."""
     ticks = [(m.start(), m.group(1)) for m in re.finditer(r"`([^`]*)`", req)]
     labels = [(m.start(), m.group(1)) for m in re.finditer(r"\(([A-Za-z])\)", req)]
     # backticks inside a label's own parentheses like `(m) memoria ... (`DRUMUL-B.md`: ...)` are not rows
@@ -113,6 +114,19 @@ def rows_of(req):
             if re.search(r"acela[șs]i\s*\+\s*$", between):
                 owned.add(label)
                 out.append((label, first_labelled + " " + row))
+            elif re.search(r"acela[șs]i\s+cu\s*$", between):
+                # R22-2 (P6-612's request): `(Z) același cu ` --x` înainte de ` --y`` = the first labelled row with the
+                # words put right before its last word(s) ` --y`; without `înainte de` = the words at the end.
+                end = req.index("`", pos + 1) + 1
+                m = re.match(r"\s*[îi]nainte de\s*`([^`]*)`", req[end:])
+                owned.add(label)
+                if not m:
+                    out.append((label, first_labelled + " " + row))
+                    continue
+                tail = " ".join(m.group(1).split())
+                if not tail or not first_labelled.endswith(" " + tail):
+                    die("cererea: (%s) cere `%s` inainte de `%s`, dar randul de baza nu se termina asa" % (label, row, tail))
+                out.append((label, first_labelled[: -len(tail)] + row + " " + tail))
     return out
 
 
@@ -129,7 +143,10 @@ def os_sources(osrepo, commit):
     d = tempfile.mkdtemp(prefix="proba-os-")
     files = ["tools/verifica-rand.py", "kernel/src/shell/ciclu.rs", "kernel/src/drivers/gpu_golden.rs",
              "kernel/src/shell/auto.rs", "kernel/src/shell/arata.rs", "kernel/src/shell/antrenare_pe_stick.rs",
-             "kernel/src/shell/antrenare_copiaza_pachet.rs", "kernel/src/shell/urgenta.rs", "kernel/src/shell/reluare.rs"]
+             "kernel/src/shell/antrenare_copiaza_pachet.rs", "kernel/src/shell/urgenta.rs", "kernel/src/shell/reluare.rs",
+             # R22-1: from P6-610 (432463b0) verifica-rand.py reads the Cyber-GPU commit pinned in kernel/Cargo.toml
+             # (`nefinit::probe_scale`); without these files it stopped and every row came out "nu a fost judecat".
+             "kernel/Cargo.toml", "kernel/Cargo.lock", "Cargo.toml", "Cargo.lock"]
     for f in files:
         r = git(osrepo, "show", "%s:%s" % (full, f), check=False)
         if r.returncode != 0:

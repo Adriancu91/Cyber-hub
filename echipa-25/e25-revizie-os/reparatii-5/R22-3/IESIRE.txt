@@ -1,0 +1,10 @@
+== azi (767590ae)
+M: p: t: pierderea medie pe minut (P6-574, C-205 p. 2, cererea Kronos; ceasul retetei, minutul m = pasii terminati intre (m-1) x 60 si m x 60 s): minutul 5 10.5087 (220 pasi), minutul 30 neatins (ceasul la sfarsit 547.4 s), minutul 120 neatins (ceasul la sfarsit 547.4 s), minutul 240 neatins (ceasul la sfarsit 547.4 s)
+O: p: t: pierderea medie pe minut (P6-574, C-205 p. 2, cererea Kronos; ceasul retetei, minutul m = pasii terminati intre (m-1) x 60 si m x 60 s): minutul 5 10.5017 (222 pasi), minutul 30 neatins (ceasul la sfarsit 540.2 s), minutul 120 neatins (ceasul la sfarsit 540.2 s), minutul 240 neatins (ceasul la sfarsit 540.2 s)
+DIFERITE: PICA
+cod 1
+== reparat
+M: p: t: pierderea medie pe minut (P6-574, C-205 p. 2, cererea Kronos; ceasul retetei, minutul m = pasii terminati intre (m-1) x 60 si m x 60 s): minutul 5 10.5092 (218 pasi), minutul 30 neatins (ceasul la sfarsit 550.0 s), minutul 120 neatins (ceasul la sfarsit 550.0 s), minutul 240 neatins (ceasul la sfarsit 550.0 s)
+O: p: t: pierderea medie pe minut (P6-574, C-205 p. 2, cererea Kronos; ceasul retetei, minutul m = pasii terminati intre (m-1) x 60 si m x 60 s): minutul 5 10.5092 (218 pasi), minutul 30 neatins (ceasul la sfarsit 550.0 s), minutul 120 neatins (ceasul la sfarsit 550.0 s), minutul 240 neatins (ceasul la sfarsit 550.0 s)
+LA FEL: TRECE
+cod 0

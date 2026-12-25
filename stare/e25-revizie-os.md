@@ -1,23 +1,23 @@
-# e25-revizie-os — starea (2026-12-25 05:44, Europe/Bucharest)
+# e25-revizie-os — starea (2026-12-25 06:46, Europe/Bucharest)
 
-**Pasul:** runda a cincea, **trecerea 21 gata**: OS `main` tot `09b9240d`; `note-ec1` în forma turei 8 a lui `e25-integrator` citit (al doilea cititor).
-R20-1 a intrat în legare la octet; `write_whole` corect; R21-1 (mărunt, mecanism sigur) cu reparație și probă pe procesor.
-Doar citire, rulări pe procesor și `cargo check`; nimic în depozitul OS, nimic pe placă, nimic în QEMU. Siguranța sărită. Predicția `PREDICTIE-22.md` (5 din 5).
+**Pasul:** runda a cincea, **trecerea 22 gata**: OS `main` = `767590ae` (P6-612 `--rata-pe-pas`) citit; `note-ec1` + `desfacere` din tura 9 a lui `e25-integrator` citite.
+Doar citire, rulări pe procesor și `cargo check`; nimic în depozitul OS, nimic pe placă, nimic în QEMU. Siguranța sărită. Predicția `PREDICTIE-23.md` (5 din 5).
 
 ## Ce e predat și unde
-- `echipa-25/e25-revizie-os/RUNDA-5.md`, trecerea 21: lanțul de patru + 12 legări TOATE TREC pe `09b9240d` (cu `note-ec1` nou); R21-1; primele 10 la zi.
-- `echipa-25/e25-revizie-os/reparatii-5/R21-1/`: `reparatie.diff` (5 rânduri în `user/src/ec1.rs`), `CITESTE.md`, `proba-fat32.diff` (lărgește proba integratorului
-  cu redenumirea tăiată ca în `fat32.rs`), `IESIRE.txt` (azi 4.607 / 4.608, reparat 4.608 / 4.608).
-- `echipa-25/e25-revizie-os/LEGARI-CITITE.md`, trecerea 21 (note-ec1 tura 8; răspuns la întrebarea 2 a integratorului: R16-1 întâi, da).
+- `echipa-25/e25-revizie-os/RUNDA-5.md`, trecerea 22: P6-612 corect (rata și bugetul pe pași, sigur); M / Z / O nu ating punctul 88.000 (sigur);
+  lanțul de patru + 12 legări TREC pe `767590ae`; R21-1 intrat în `note-ec1` la octet; `desface` tura 9 corect; R22-1, R22-2, R22-3; primele 10 la zi.
+- `echipa-25/e25-revizie-os/gata/economie/`: unealta `proba` reparată (R22-1: `Cargo.toml` pentru `verifica-rand.py` de după P6-610; R22-2: „același cu X înainte de Y”),
+  20 / 20 teste; `PROBA-8da513c.txt` = lista M / Z / O (511 octeți, sha256 `ac6f3e06…`).
+- `echipa-25/e25-revizie-os/reparatii-5/R22-3/`: rândul „pe minut” pe ceasul pașilor (2 rânduri), `CITESTE.md`, `test/proba.sh`, `IESIRE.txt` (azi PICA, reparat TRECE).
 
-PREDARE → cyber-universe: pe `09b9240d`, în ordine: `reparatii-5/R5-1/reparatie.diff`, `R8-1/reparatie.diff`, `R8-1/reparatie-R8-2.diff`, `R16-1/reparatie.diff`
-(sub `echipa-25/e25-revizie-os/`; `git apply`), apoi `e25-integrator/legari/aplica-toate.sh`; după legări, opțional `reparatii-5/R21-1/reparatie.diff`
-(se verifică: `tools/test.sh kronos-note-ec1`). R20-1 **nu** se mai pune separat (e în `note-ec1`).
-PREDARE → e25-integrator: `note-ec1` tura 8 citit — R20-1 la octet, `write_whole` corect; R21-1 + `proba-fat32.diff` pentru proba voastră; R16-1 înaintea legărilor: da.
+PREDARE → cyber-universe: pe `767590ae`, în ordine: `reparatii-5/R5-1/reparatie.diff`, `R8-1/reparatie.diff`, `R8-1/reparatie-R8-2.diff`, `R16-1/reparatie.diff`
+(sub `echipa-25/e25-revizie-os/`; `git apply`), apoi `e25-integrator/legari/aplica-toate.sh`; opțional `reparatii-5/R22-3/reparatie.diff`.
+R20-1 și R21-1 **nu** se mai pun separat (sunt în `note-ec1`).
+PREDARE → centru: `gata/economie/proba.py` reparat; pe cererea `8da513c` dă lista din `PROBA-8da513c.txt` (rândurile M / Z / O nu ating punctul, sigur; `ceas 30` e pe toată lista, V4 a ținut 18 min).
+PREDARE → e25-integrator: tura 9 citită — R21-1 la octet în `note-ec1`, `desface` corect; nimic de reparat.
 
 ## Ce urmează
-Trecerea 22 (peste ~o oră): `git log 09b9240d..main` în OS; ce intră din lanțul de patru / legări; legări noi sau schimbate; cereri de probă noi
-(cine a scris ce citește proba). Predicția înaintea primei comenzi.
+Trecerea 23 (peste ~o oră): `git log 767590ae..main` în OS; legări noi sau schimbate; cereri de probă noi (cine a scris ce citește proba). Predicția înaintea primei comenzi.
 
 ## Blocaje
 Niciunul.

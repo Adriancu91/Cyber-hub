@@ -1,0 +1,24 @@
+proba: cererile din hub (615ad4ab1)
+  8da513c (din stare/cyber-universe.md la e09c24b17): C-210 R-V4a: dovada la bit M / Z / O pe 200 de pași
+    cererea spune despre pachet: (fără `--ferestre-pachet`, pachetul S230 de pe disc doar citit; fără `--punct-513`, punctul 88.000 neatins)
+proba: regulile listei din versiunea de pe stick 8da513c49 (ciclu.rs, auto.rs, verifica-rand.py de acolo)
+  8da513c:M    PRIMIT de ciclu.rs
+  8da513c:Z    PRIMIT de ciclu.rs
+  8da513c:O    PRIMIT de ciclu.rs
+
+----- teste.txt (inceput; sfarsit de rand LF) -----
+ceas 30
+antrenare punct-513
+test-placa --baza --pas-q8-adunare-2 --viteza-513 --lot-513 6 --pasi-513 200 --rata-kronos --start-pachet --adunare-loturi-4 --rata-pe-pas
+test-placa --baza --pas-q8-adunare-2 --viteza-513 --lot-513 6 --pasi-513 200 --rata-kronos --start-pachet --adunare-loturi-4 --zone-comune --rata-pe-pas
+test-placa --baza --pas-q8-adunare-2 --viteza-513 --lot-513 6 --pasi-513 200 --rata-kronos --start-pachet --adunare-loturi-4 --zone-comune --greutati-o-data --rata-pe-pas
+antrenare punct-513
+----- teste.txt (sfarsit): 511 octeti, sha256 ac6f3e06daeba546115d72f1565732d8294a5b1b1e830357f0b34759a8a837dc -----
+
+De verificat cu mana, in acelasi pas cu scrierea pe stick:
+  [ ] versiunea de pe stick (D:\VERSIUNE) = 8da513c
+  [ ] laboratorul LIBER (laborator-ocupat.txt) si niciun job Kronos `in_lucru` (plan/coada.md al lui Kronos)
+  [ ] randul din registru (DECIZII.md / placa/COADA.md) scris, cu aprobarea care il acopera
+  [ ] teste.txt recitit de pe stick: aceiasi 511 octeti si acelasi sha256
+
+GATA: lista e buna dupa regulile de mai sus.

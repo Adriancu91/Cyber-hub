@@ -1,0 +1,24 @@
+diff --git a/kernel/src/drivers/gpu_i14.rs b/kernel/src/drivers/gpu_i14.rs
+index a8224027..c42324a3 100644
+--- a/kernel/src/drivers/gpu_i14.rs
++++ b/kernel/src/drivers/gpu_i14.rs
+@@ -20276,8 +20276,9 @@ fn train_513_resident<V: Mmio + ?Sized, K: Clock + ?Sized>(
+                 j.add(step as u64, data.first_window(k), &rows);
+             }
+             // P6-574: the step's minute on the recipe's clock (only with `--rata-kronos`: without it the clock does not run).
++            // R22-3 (e25-revizie-os): with `--rata-pe-pas` the recipe's clock is the clock of steps.
+             if clock_t0.get().is_some() {
+-                minutes.add(run_secs(), loss);
++                minutes.add(if lr_per_step { step as f64 * LR_STEP_S_513 } else { run_secs() }, loss);
+             }
+             // P6-410: the group norms of this step (steps 1-10, nothing in flight: the next step was not sent ahead).
+             if let (Some(groups), true) = (probe_groups.as_ref(), k < GROUP_NORM_STEPS_513) {
+@@ -20626,7 +20627,7 @@ fn train_513_resident<V: Mmio + ?Sized, K: Clock + ?Sized>(
+             lines.push(j.line(p, tag));
+         }
+         // P6-574 (C-205 p. 2): the mean loss per minute at minutes 5, 30, 120, 240, for Kronos.
+-        lines.push(minutes.line(p, tag, lr_clock.is_some(), run_secs()));
++        lines.push(minutes.line(p, tag, lr_clock.is_some(), if lr_per_step { losses.len() as f64 * LR_STEP_S_513 } else { run_secs() }));
+         // P6-463 (C-200): the run ended by the emergency stop from the hub (level 1), not by the budget.
+         if urgent_stop.get() {
+             lines.push(format!(

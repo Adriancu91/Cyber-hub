@@ -483,3 +483,38 @@ PREDARE → cyber-universe: pe `09b9240d`, în ordine: `R5-1/reparatie.diff`, `R
 (proba: `tools/test.sh kronos-note-ec1`). `R20-1/reparatie.diff` **nu** se mai pune separat (e în `note-ec1`).
 PREDARE → e25-integrator: `note-ec1` tura 8 citit — R20-1 la octet, `write_whole` corect; R21-1 (cele 20 goale după o redenumire tăiată) cu reparația și
 lărgirea probei voastre (`reparatii-5/R21-1/proba-fat32.diff`); întrebarea 2: R16-1 întâi, da.
+
+## Trecerea 22 — 2026-12-25 06:28–06:45 — OS `main` = `767590ae` (P6-612 `8da513c4`: `--rata-pe-pas`); `note-ec1` + `desfacere` în tura 9 a lui `e25-integrator`
+Predicția: `PREDICTIE-23.md` (scrisă înaintea citirii codului). Doar citire, rulări pe procesor, `cargo check`; nimic în QEMU, nimic pe placă.
+- **P6-612 citit întreg** (`gpu_i14.rs`, `gpu_tur.rs`, `ciclu.rs`, `shell/mod.rs`, scenariul `-513-rata-pas`). Pasul k ia rata de la (k − 1) × 0,275 s
+  (`prepare(k)`: `c.at(k × LR_STEP_S_513)`, k de la 0; r. 18731) și oprirea la buget e `pași făcuți × 0,275 ≥ sfârșitul` (r. 18707): **sigur** (urmărit de două ori).
+  Aceeași rețetă (`reteta.json` din S230, doar citită) → aceleași rate la M / Z / O, **sigur**. Steagul se pune la fiecare rând (r. 4107) și se stinge la capăt (r. 4908).
+- **Rândurile cererii `8da513c` (M / Z / O) nu ating punctul 88.000, acordul, modelele sau pachetul — sigur.** Fără `--punct-513`: `ckpt_every = 0` →
+  `ckpt_off_why = Some("")` → `ckpt_on = false` → `ckpt_at` fals la orice pas, deci nici punct, nici modelul de la capăt (se scrie doar în blocul punctului,
+  r. 18127–18136, 18538, 20318). `--rata-pe-pas` nu adaugă nicio scriere. **Cine a scris ce citește proba:** pachetul S230 (pus de `copiaza-pachet`, citit de
+  `--start-pachet` și `--rata-kronos`), la fel ca la V4 de la 21:33 (`be9219b`), care a rulat pe S230 fără refuz; fără `--ferestre-pachet`, deci paza „faza pe bucăți”
+  (`package_windows_513`) nu e pe drum. Punctul nu e citit deloc.
+- `tools/verifica-rand.py` (copiază codul lui `ciclu.rs`) primește M / Z / O și refuză ce trebuie (verificat aici: 6 primite, `--faza-bucati … --rata-pe-pas` refuzat cu motiv).
+- **`ceas`** e unul pe toată lista (`auto.rs` r. 542: ultimul `ceas N` câștigă). La V4 cele trei rânduri + două `punct-513` au ținut 18 min → încap în `ceas 30` (cifra din `REZULTAT.md` V4).
+- **Lanțul de patru + legările pe `767590ae`:** R5-1, R8-1, R8-2, R16-1 se aplică; `aplica-toate.sh --fara-qemu`: **TOATE TREC, 12 legări**, 45 / 116 / 108 = baza,
+  `user/` 0 erori (12 avertismente), 123 s. **R21-1 e în `note-ec1` la octet** (tura 9) → nu se mai pune separat.
+- **`desfacere` tura 9** (aceeași reparație R21-1 la `desface`): corectă — un nume bun cu 0 octeți (manifestul cere > 0) se șterge, apoi tot refuzul „există deja” de dinainte,
+  cu mesaj mai clar la „unul există, altul lipsește”; `.part`-urile vechi se șterg înainte de scriere (r. 230). „probabil” (citit o dată), nimic de reparat.
+
+| # | Fișier:rând | Ce se poate întâmpla | Gravitate | Cât de sigur | Reparația |
+|---|---|---|---|---|---|
+| R22-1 | `gata/economie/proba.py` (unealta mea, `os_sources`) | De la P6-610 (`432463b0`) `verifica-rand.py` citește `kernel/Cargo.toml` (versiunea bibliotecii Cyber-GPU, `probe_scale`); `proba` nu-l copia → pe orice OS de azi fiecare rând ieșea „nu a fost judecat” și `antrenare punct-513` „nu e pe lista albă”: unealta refuza tot (pe `8da513c`: lista nu ieșea). | lent (centrul face lista de mână) | sigur (testul 19 pe `8da513c4`: pică azi, trece reparat) | reparat în `gata/economie/proba.py`: copiază și `kernel/Cargo.toml`, `Cargo.lock`. |
+| R22-2 | `gata/economie/proba.py` (`rows_of`) | Cererea `8da513c` scrie „(Z) același cu `--zone-comune` înainte de `--rata-pe-pas`”; unealta știa doar „același + …” → „cererea nu are rândul (Z)”. | lent | sigur | reparat: „același cu X înainte de Y” pune X înaintea capătului Y (altfel refuz cu motiv). Testul 20 nou; **20 / 20 trec** (`gata/economie/teste/IESIRE.txt`). |
+| R22-3 | `kernel/src/drivers/gpu_i14.rs` r. 20280 și 20629 | Cu `--rata-pe-pas`, rândul „pierderea medie pe minut” (P6-574, „ceasul rețetei”) e socotit tot pe ceasul de perete: la M și O (aceleași rate) iese alt rând. La 200 de pași nu se vede (55 s, minutul 5 neatins); la `--pasi-513 2000` (primit) da. Nicio pierdere. | mărunt | sigur (mecanism) | `reparatii-5/R22-3/reparatie.diff` (2 rânduri): minutul pe ceasul pașilor când e `--rata-pe-pas`. Probă pe procesor (`test/proba.sh`, `Minutes513` scos din sursă): azi M ≠ O (220 / 222 pași în minutul 5), reparat la fel; `cargo check` 0 erori, 45 / 108 = baza. |
+
+**Lista pentru cererea `8da513c` (M / Z / O), scoasă de `proba` reparată:** `ceas 30` · `antrenare punct-513` · M · Z · O · `antrenare punct-513`, LF, **511 octeți,
+sha256 `ac6f3e06daeba546115d72f1565732d8294a5b1b1e830357f0b34759a8a837dc`**; toate trei PRIMIT de `ciclu.rs` din `8da513c4`; nimic oprit (`gata/economie/PROBA-8da513c.txt`).
+
+### Primele 10, acum (neschimbate la vârf; R21-1 iese: în legare)
+1. **EC1-3** · 2. **R16-1** · 3. **R6-1** · 4. **R8-1** · 5. **EC1-1** · 6. **DS-1** · 7. **R5-3** · 8. **R5-1** · 9. **R8-2** · 10. **R22-3**.
+(R17-1, R18-1, R19-1 la coadă.)
+
+PREDARE → cyber-universe: pe `767590ae`, în ordine: `R5-1/reparatie.diff`, `R8-1/reparatie.diff`, `R8-1/reparatie-R8-2.diff`, `R16-1/reparatie.diff` (sub
+`echipa-25/e25-revizie-os/reparatii-5/`), apoi `e25-integrator/legari/aplica-toate.sh` (probat aici, TOATE TREC); opțional `R22-3/reparatie.diff` (se aplică singur pe `767590ae`).
+`R20-1` și `R21-1` **nu** se mai pun separat (sunt în `note-ec1`).
+PREDARE → centru: unealta `proba` reparată (R22-1, R22-2); pe `8da513c` dă lista de mai sus. Rândurile M / Z / O nu ating punctul 88.000 (sigur).

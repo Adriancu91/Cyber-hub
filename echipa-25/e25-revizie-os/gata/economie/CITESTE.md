@@ -55,3 +55,8 @@ Cu `--pe` un commit local = `638d03c3` + R12-1 dă lista: `ceas 30` · `ore-max 
 ## Ce nu face (cu mâna, mai departe)
 Nu vede ce e de fapt pe stick sau pe disc (doar ce spun rapoartele urcate în hub); nu citește `laborator-ocupat.txt` și coada Kronos;
 nu știe dacă o cerere vrea liste separate (ex. M-1 și M-2, „fiecare cu `ceas 120`”): alegi rândurile prin etichete; nu judecă aprobările.
+
+## Trecerea 22 (2026-12-25): două reparații
+- **R22-1:** de la P6-610 (`432463b0`) `verifica-rand.py` citește `kernel/Cargo.toml`; `proba` îl copiază acum (cu `Cargo.lock`). Fără el, pe orice OS de azi totul ieșea „nu a fost judecat”.
+- **R22-2:** cererile de forma „(Z) același cu `X` înainte de `Y`” (cererea `8da513c`) sunt citite: X se pune înaintea capătului Y al rândului de bază.
+- Testele: `python3 -I teste/test_proba.py <OS> be9219b 8da513c4 8da513c4` → **20 / 20 trec** (`teste/IESIRE.txt`). Pe cererea adevărată: `PROBA-8da513c.txt`.

@@ -16,6 +16,9 @@ OS = os.path.abspath(sys.argv[1])
 PE = sys.argv[2] if len(sys.argv) > 2 else "be9219b"
 # R12-2: an OS commit that knows `--scara-513` with a working verifica-rand.py (638d03c3 + R12-1); without it case 19 is skipped.
 PE_SCARA = sys.argv[3] if len(sys.argv) > 3 else None
+# R22-2: an OS commit that knows `--rata-pe-pas` (8da513c4, P6-612); without it case 20 is skipped.
+PE_RATA = sys.argv[4] if len(sys.argv) > 4 else None
+RATA = "test-placa --baza --pas-q8-adunare-2 --viteza-513 --lot-513 6 --pasi-513 200 --rata-kronos --start-pachet --adunare-loturi-4"
 
 ROW = "test-placa --baza --pas-q8-adunare-2 --viteza-513 --lot-513 6 --pasi-513 20 --rata-kronos --start-pachet --adunare-loturi-4 --ferestre-pachet --zone-comune"
 LONG = "test-placa --baza --pas-q8-adunare-2 --viteza-513 --lot-513 6 --pasi-513 170000 --punct-513 4000 --rata-kronos --start-pachet --adunare-loturi-4 --ferestre-pachet --faza-bucati"
@@ -28,12 +31,13 @@ CERERE DE PROBĂ: ddddddd — **nefinit**, `ceas 30`, rândul: `%s --nefinit-und
 CERERE DE PROBĂ: eeeeeee — **nefinit gresit**, `ceas 30`, rândul: `%s --nefinit-unde`.
 CERERE DE PROBĂ: fffffff — **punct fara nefinit**: `%s`.
 CERERE DE PROBĂ: 4444444 — **scara**, `ceas 30`, rândul: `%s --nefinit-unde --scara-513 8192`.
+CERERE DE PROBĂ: 5555555 — **rata pe pas**, fiecare cu `ceas 30` înainte: (M) `%s --rata-pe-pas`; (Z) același cu ` --zone-comune` înainte de ` --rata-pe-pas`; (O) același cu ` --zone-comune --greutati-o-data` înainte de ` --rata-pe-pas` (toate trei: PRIMIT). **Așteptat:** `rata pe pas …`.
 CERERE DE PROBĂ: 1111111 — **fara rand**. Rând pentru `teste.txt`: niciunul.
 CERERE DE PROBĂ: 2222222 — **cinci** (a) `%s` (b) `%s` (c) `%s` (d) `%s` (e) `%s`
 GATA DE TEST: os-1 — nimic
 ## Urmează
 - `test-placa --nu-e-rand`
-""" % (ROW, ROW, ROW, LONG, LONG.replace("170000", "91000"), LONG, LONG, ROW, ROW, ROW, ROW, ROW)
+""" % (ROW, ROW, ROW, LONG, LONG.replace("170000", "91000"), LONG, LONG, RATA, ROW, ROW, ROW, ROW, ROW)
 STATE_2 = "# stare noua: cererea aaaaaaa a iesit din fisier\nCERERE DE PROBĂ: 3333333 — **alta** `test-placa --ram-vram --stare-ram` cu `ceas 10`.\n"
 
 REPORT_PHASE = """== test pe placa
@@ -133,6 +137,11 @@ def main():
                  exact="ceas 30\nore-max 4\n" + P + LONG + " --nefinit-unde --scara-513 8192\n" + P, has=["R10-1"], lacks=["semnatura punctului difera"])
         else:
             print("SARIT 19 (--scara-513: da al treilea argument, un commit OS cu R12-1)")
+        if PE_RATA:
+            case("20 `(Z) același cu ` --x` înainte de ` --y`` = randul (M) cu cuvintele puse inaintea ultimului (R22-2)", 0, ["5555555:M,Z,O"], pe=PE_RATA,
+                 exact="ceas 30\n" + P + RATA + " --rata-pe-pas\n" + RATA + " --zone-comune --rata-pe-pas\n" + RATA + " --zone-comune --greutati-o-data --rata-pe-pas\n" + P)
+        else:
+            print("SARIT 20 (--rata-pe-pas: da al patrulea argument, un commit OS cu P6-612)")
         case("18 randurile din `## Urmează` nu sunt luate", 0, ["3333333"], exact="ceas 10\n" + P + "test-placa --ram-vram --stare-ram\n" + P)
     finally:
         shutil.rmtree(tmp, ignore_errors=True)

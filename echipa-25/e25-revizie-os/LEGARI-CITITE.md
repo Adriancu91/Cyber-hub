@@ -316,3 +316,9 @@ rămâne hotărârea lui Adrian. Toate zece se aplică pe `fa2e17d0`; în QEMU r
   azi 4.607 / 4.608 (1 gol), reparat 4.608 / 4.608. Reparația: `reparatii-5/R21-1/reparatie.diff` (5 rânduri: un fișier al celor 20 gol se șterge și se scrie din nou).
 - **Întrebarea 2 a integratorului (R16-1 înaintea legărilor):** da. Fără R16-1, ramura „era gol (proba locului, taiata): sters” a raportului, după aceeași tăiere, eliberează
   lanțul pe care `.part` îl mai folosește, iar ștergerea lui `.part` de după îl eliberează a doua oară (probabil fără urmări, dacă nimeni nu scrie între cele două ștergeri).
+
+## Trecerea 22 (2026-12-25 06:40) — tura 9 a lui `e25-integrator`, pe `767590ae`
+- `note-ec1`: R21-1 intrat **la octet** (aceleași 5 rânduri ca `reparatii-5/R21-1/reparatie.diff`) — sigur.
+- `desfacere`: aceeași reparație la `desface` — un nume cu 0 octeți, când manifestul cere > 0, se șterge; restul refuzului „există deja” rămâne; mesaj nou la „unul există, altul lipsește”.
+  `.part`-urile vechi se șterg înainte de scriere, deci noua scriere nu se lovește de ele. Corect (probabil: citit o dată). Nimic pentru memorie, ceas, căi sau `no_std`.
+- `aplica-toate.sh --fara-qemu` pe `767590ae` + lanțul de patru (cu R16-1, cum cere acum scriptul): TOATE TREC, 12 legări, 45 / 116 / 108 = baza, 123 s.
