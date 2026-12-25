@@ -1,1 +1,1 @@
-liber · terminat 2026-12-25 05:44 · următorul pas: N3b, B6 — palette-mix() și @font-palette-values, font-synthesis ca scurtătură, revert în @keyframes / cu all
+ocupat · început 2026-12-25 06:22 · sarcina: N3b, lotul B6 (palette-mix, @font-palette-values, font-synthesis, revert în @keyframes) · estimat gata: 09:00
