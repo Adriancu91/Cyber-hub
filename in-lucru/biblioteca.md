@@ -1,1 +1,1 @@
-liber · terminat 2026-12-25 06:47 · următorul pas: Gutenberg EN pe rafturi după subiecte; FAA după Î42; Taskmaster după Î40/Î41
+ocupat · început 2026-12-25 08:36 · sarcina: Gutenberg EN pe rafturi după subiectele din catalog (treptele 6, 7, 11) · estimat gata: 10:00
