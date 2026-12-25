@@ -1,1 +1,1 @@
-liber · terminat 2026-12-25 12:36 · următorul pas: paza --garda-scara cu GR-1…GR-8 (nota Cyber-GPU 10:05, biblioteca a35449e) → candidat + CERERE de reluare din 88.000; apoi predarea Navigator 65
+ocupat · început 2026-12-25 13:38 · sarcina: paza --garda-scara (GR-1…GR-8 + GG-1…GG-5, nota Cyber-GPU 10:05) · estimat gata: 15:30
