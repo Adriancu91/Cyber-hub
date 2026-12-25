@@ -1,1 +1,1 @@
-ocupat · început 2026-12-26 00:07 · sarcina: COADA nr. 39 R-8 pasul 2 (Plan::with_folded_p + cele 3 programe _fold în lista -pmax, SIMULARE pe pasul întreg, PREDAREA către OS) · estimat gata: 02:30
+liber · terminat 2026-12-26 00:36 (sesiunea 513) · următorul pas: coada goală — aștept legarea `--p-impaturit` în OS și proba R8P-1…3 (centrul); A / B-ul lui Kronos + legarea OS pentru --garda-scara, apoi proba G1–G4; legarea L-3 în OS + proba R3b
