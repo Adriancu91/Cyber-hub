@@ -8,6 +8,7 @@ Raportul calculului față de 8 straturi: {'8': 1.0, '9': 1.0774, '14': 1.4643}
 (b) Adam-mini 9 s2: 3713 pași, 4.74122 nats/simbol, 1.75781 biți/octet, greutăți + stare 86.7 MiB
 (a) AdamW 8 s3: 4000 pași, 4.65408 nats/simbol, 1.72551 biți/octet, greutăți + stare 120.7 MiB
 (b) Adam-mini 9 s3: 3713 pași, 4.72881 nats/simbol, 1.75321 biți/octet, greutăți + stare 86.7 MiB
+(c) Adam-mini 14 s1 (informativ): 2732 pași, 4.99781 nats/simbol, greutăți + stare 116.9 MiB
 
 (a) media 4.65417, abaterea 0.00248; (b) media 4.73267
 (b) − (a) = +0.07850; marja = 0.00500 → (b) MAI RĂU

@@ -23,8 +23,11 @@ media (b) > media (a) + marja; altfel NEDOVEDIT; marja = max(0,005; 2 × zgomotu
 | (b) Adam-mini 9 × 256 | 3.713 | 4,72798 | 4,74122 | 4,72881 | **4,73267** | 86,7 MiB |
 | (b) − (a) | | +0,0762 | +0,0845 | +0,0747 | **+0,0785** → **MAI RĂU** | |
 
-Biți pe octet (informativ): (a) 1,7255 în medie, (b) 1,7546. (c), informativ (Adam-mini 14 × 256, cât încape în memoria lui (a)):
-vezi mai jos.
+Biți pe octet (informativ): (a) 1,7255 în medie, (b) 1,7546.
+
+**(c), informativ** (Adam-mini 14 × 256, 116,9 MiB, cât încape în memoria lui (a); o sămânță, nu intră în verdict): **2.732 de pași,
+4,99781** nats pe simbol — cu **+0,346** peste (a) la sămânța 1 (am prezis +0,0…+0,06: **nu**). Cheltuită toată pe adâncime, memoria
+eliberată dă aici un model mult mai slab: prea puțini pași pentru un model aproape dublu (5,93 la pasul 1.000, 5,35 la 2.000).
 
 ## Curba (media semințelor)
 | pasul | 250 | 1.000 | 2.000 | 3.000 | 3.500 | capătul |
