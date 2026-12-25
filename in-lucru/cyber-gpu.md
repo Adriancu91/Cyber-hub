@@ -1,1 +1,1 @@
-ocupat · început 2026-12-25 08:10 · sarcina: C-210 nota 07:51 — verdictul NaN (locul găsit pe placă) + paza potrivită, cu predicția ei · estimat gata: 10:30
+liber · terminat 2026-12-25 08:30 (sesiunea 504) · următorul pas: verdictul probei (b) --scara-513 8192 când vine raportul; apoi A / B-ul lui Kronos pentru --garda-scara (P3) și proba G1–G4; R3a după legarea în OS; R-V4a când vin rândurile M / Z / O cu rată fixă
