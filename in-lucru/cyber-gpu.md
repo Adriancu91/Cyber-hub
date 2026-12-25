@@ -1,1 +1,1 @@
-ocupat · început 2026-12-25 20:08 · sarcina: COADA nr. 39 triunghiul R-8 (3 programe + SIMULARE la bit, predicția înainte) · estimat gata: 22:30
+liber · terminat 2026-12-25 20:37 (sesiunea 511) · următorul pas: COADA nr. 39 R-8 pasul 2 (Plan::with_folded_p + înlocuirea celor 3 programe în listă, SIMULARE pe pasul întreg, apoi PREDAREA către OS); A / B-ul lui Kronos + legarea OS pentru --garda-scara, apoi proba G1–G4; legarea L-3 în OS + proba R3b
