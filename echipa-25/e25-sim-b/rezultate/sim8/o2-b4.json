@@ -1,0 +1,56 @@
+{
+ "chei": 202581,
+ "GB_chei_f32": 0.207,
+ "mediana_d1_reglaj": 49.3063,
+ "ales": {
+  "k": 4,
+  "tau_rel": 1.0,
+  "lambda": 0.7
+ },
+ "largit": false,
+ "reglaj_exact_ales": 0.2825,
+ "reglaj_cel_mai_bun_pe_lambda": {
+  "0.0": 0.08,
+  "0.05": 0.0817,
+  "0.1": 0.0858,
+  "0.2": 0.1042,
+  "0.3": 0.14,
+  "0.4": 0.19,
+  "0.5": 0.2717,
+  "0.6": 0.28,
+  "0.7": 0.2825,
+  "0.8": 0.28,
+  "0.9": 0.2675,
+  "1.0": 0.2433
+ },
+ "proba_cu_memorie": {
+  "exact": 0.2803,
+  "pe_atribut": {
+   "spec": 0.22,
+   "firma": 0.393,
+   "oras_f": 0.042,
+   "data": 0.433,
+   "univ": 0.461,
+   "oras": 0.133
+  }
+ },
+ "proba_fara_memorie": {
+  "exact": 0.0892,
+  "pe_atribut": {
+   "spec": 0.115,
+   "firma": 0.171,
+   "oras_f": 0.041,
+   "data": 0.007,
+   "univ": 0.15,
+   "oras": 0.051
+  }
+ },
+ "oameni_in_memorie": 2200,
+ "memorie": "la proba si reglaj: aceleasi sabloane ca bio1, ordinea amestecata",
+ "sec": 154.9,
+ "brat": "b",
+ "model_brat": "a",
+ "samanta": 4,
+ "SIMULARE": "procesor, model 4 x 256",
+ "proba_test": 0
+}
