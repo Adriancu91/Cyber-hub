@@ -1,1 +1,1 @@
-ocupat · început 2026-12-25 02:23 · sarcina: N3b, B6 — straturile @layer pentru @property / @keyframes / @font-face / @import layer(), apoi @scope · estimat gata: 05:00
+liber · terminat 2026-12-25 03:46 · următorul pas: N3b, B6 — @import cu layer() / supports() / scope() în arborele de probă, apoi @font-face și ce a rămas din literele CSS Fonts 4
