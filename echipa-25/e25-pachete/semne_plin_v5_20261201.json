@@ -1,0 +1,67 @@
+{
+ "ce": "plin v5 (nota centrului 25 dec 17:17): v4 -> v5 pe arhiva intreaga; SIMULARE pe procesor, doar numere",
+ "arhiva": {
+  "fisier": "rowiki-20261201-pages-articles-multistream.xml.bz2",
+  "sha256": "5294ee26b1b493ecd9ec214b1d2ce3fdb16282b09f30c4dfba9bdd1ecc8a095d",
+  "articole": 551002
+ },
+ "desfacere": "pachet_kronos::plin v5 (TABELE-SABLOANE.md, peste wikitext v1; formule: gol)",
+ "semne_stricaciuni": [
+  {
+   "fisier": "articole_plin_v4.jsonl",
+   "sha256": "1d9eeb3963ecb840abdd2831a066643cf0490b417e3a37c036a6eab66a16cd3d",
+   "texte": 551002,
+   "texte_cu_semne": 33449,
+   "texte_cu_dublari": 26576,
+   "dublari": 71875,
+   "in_in": 174,
+   "rand_incepe_gol": 25318,
+   "celula_goala": 179748,
+   "goluri": 914227
+  },
+  {
+   "fisier": "articole_plin_v5.jsonl",
+   "sha256": "8fb5e950a43b4fabdf6afe82f94777252674dfd13ce3cc0083cb6093a20cc39d",
+   "texte": 551002,
+   "texte_cu_semne": 33547,
+   "texte_cu_dublari": 26563,
+   "dublari": 71499,
+   "in_in": 174,
+   "rand_incepe_gol": 25530,
+   "celula_goala": 179179,
+   "goluri": 914286
+  }
+ ],
+ "masura_v5": {
+  "articole": 551002,
+  "articole_cu_piese_puse": 4058,
+  "piese_puse": 15279,
+  "articole_cu_piese_refuzate": 803,
+  "randuri_marcaj_scoase": 130629,
+  "articole_cu_randuri_marcaj_scoase": 2739,
+  "steaguri_scrise_ca_tara": 17210,
+  "articole_cu_steaguri": 575,
+  "tabele_desfacute": 103495
+ },
+ "comparatie_v4_v5": {
+  "articole_cu_alt_text": 7710,
+  "randuri_doar_marcaj_v4": 151097,
+  "randuri_doar_marcaj_v5": 90,
+  "randuri_cu_celule_brute_v4": 158230,
+  "randuri_cu_celule_brute_v5": 134701,
+  "randuri_cu_despartitor_de_celule_v4": 1800355,
+  "randuri_cu_despartitor_de_celule_v5": 1809979,
+  "octeti_text_v4": 1218855657,
+  "octeti_text_v5": 1218420150
+ },
+ "sabloane_in_wikitext": {
+  "Drapel": 5310,
+  "Flag": 134810
+ },
+ "date_plin_date_rs": {
+  "piese": 48,
+  "redirectionari_piese": 4,
+  "sabloane_de_randuri": 376,
+  "chei_de_tara": 2147
+ }
+}

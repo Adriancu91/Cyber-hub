@@ -17,14 +17,16 @@ use alloc::vec::Vec;
 
 use crate::wikitext;
 
+pub use crate::plin_piese::tara;
+
 /// Ce scriu programele la `desfacere` când folosesc desfacerea plină.
-pub const DESFACERE_PLIN: &str = "pachet_kronos::plin v4 (TABELE-SABLOANE.md, peste wikitext v1; formule: gol)";
+pub const DESFACERE_PLIN: &str = "pachet_kronos::plin v5 (TABELE-SABLOANE.md, peste wikitext v1; formule: gol)";
 
 /// Ce scriu programele la `desfacere` pentru felul de formule ales (`--formule gol|latex`, nota centrului 25 dec 03:41).
 pub fn desfacere_plin(f: Formule) -> &'static str {
     match f {
         Formule::Gol => DESFACERE_PLIN,
-        Formule::Latex => "pachet_kronos::plin v4 (TABELE-SABLOANE.md, peste wikitext v1; formule: latex)",
+        Formule::Latex => "pachet_kronos::plin v5 (TABELE-SABLOANE.md, peste wikitext v1; formule: latex)",
     }
 }
 
@@ -55,8 +57,8 @@ impl Formule {
 pub fn desfacere_plin_opt(o: Optiuni) -> &'static str {
     match (o.formule, o.cod) {
         (f, false) => desfacere_plin(f),
-        (Formule::Gol, true) => "pachet_kronos::plin v4 (TABELE-SABLOANE.md, peste wikitext v1; formule: gol; cod: pastrat)",
-        (Formule::Latex, true) => "pachet_kronos::plin v4 (TABELE-SABLOANE.md, peste wikitext v1; formule: latex; cod: pastrat)",
+        (Formule::Gol, true) => "pachet_kronos::plin v5 (TABELE-SABLOANE.md, peste wikitext v1; formule: gol; cod: pastrat)",
+        (Formule::Latex, true) => "pachet_kronos::plin v5 (TABELE-SABLOANE.md, peste wikitext v1; formule: latex; cod: pastrat)",
     }
 }
 
@@ -108,6 +110,12 @@ pub struct Desfacut {
     pub cod_bloc: usize,
     pub cod_rand: usize,
     pub cod_sabloane: usize,
+    /// v5: șabloanele-piesă de tabel puse la loc; articol cu piese lăsat ca la v4 (tabel neînchis după punere);
+    /// rânduri de marcaj de tabel scoase; steaguri singure în celulă scrise ca numele țării
+    pub piese_tabel: usize,
+    pub piese_refuzate: bool,
+    pub resturi_tabel: usize,
+    pub steaguri: usize,
 }
 
 #[derive(Clone, Copy, Debug, PartialEq, Eq)]
@@ -346,7 +354,7 @@ fn numit(p: &Parametri, n: &str) -> Option<String> {
 pub const NIMIC: &[&str] = &[
     "Sfn", "Sfnp", "Sfnm", "Rp", "R", "Refn", "Efn", "Note label", "Ref label", "Notă", "Nota", "Webarchive",
     "Legătură nefuncțională", "Necesită citare", "Nc", "Citation needed", "Cn", "Clarificare", "Control de autoritate",
-    "Referințe", "Anchor", "0", "Flagicon", "Drapel", "Lire en ligne", "Ien", "En icon", "Ro icon", "Fr icon",
+    "Referințe", "Anchor", "0", "Flagicon", "Lire en ligne", "Ien", "En icon", "Ro icon", "Fr icon",
     "De icon", "Hu icon", "Es icon", "Ru icon", "It icon", "Pl icon", "Bg icon", "Pt icon", "Nl icon", "Sv icon",
     "Creștere", "Scădere", "Increase", "Decrease", "Steady", "Constant",
     "Uk icon", "Ja icon", "Cs icon", "Flagicon image", "Flagdeco", "Verify credibility", "Ciot-geo-SUA", "Ciot", "Clear", "-",
@@ -667,7 +675,8 @@ pub fn regula(n: &str) -> Option<Regula> {
         "Lang" => r_lang,
         "Langx" => r_langx,
         "Mvar" | "Math" | "Small" | "Nowrap" | "Nobr" | "Trim" | "Yes2" | "Big" | "Sub" | "Sup" | "Abbr" | "Nowrap begin" => r_p1,
-        "Flag" | "Flagcountry" | "Steag" => r_flag,
+        // v5: `Drapel` (ținta lui `Flag`) afișează `[[alias|name]]`, cu `name` = `name=` sau primul parametru (v4: nimic)
+        "Flag" | "Flagcountry" | "Steag" | "Drapel" => r_flag,
         "Flagathlete" => r_p1,
         "ISBN" => r_isbn,
         "Plural" => r_plural,
@@ -754,6 +763,8 @@ struct Stare {
     /// `--cod pastrat`
     cod: bool,
     cod_sabloane: usize,
+    /// v5: steaguri singure în celulă scrise ca numele țării
+    steaguri: usize,
 }
 
 /// Rândul pe care stă poziția `a` în `s`: are text (altceva decât spații / semne de listă) înainte, pe același rând?
@@ -1166,6 +1177,8 @@ fn tabel(t: &str, st: &mut Stare, adanc: usize) -> Option<String> {
         bloc: String,
         cap: bool,
         purtata: bool,
+        /// v5: celula avea doar un steag, scris ca numele țării
+        steag: bool,
     }
     let mut purtate: Vec<(usize, usize, String, bool)> = Vec::new(); // (coloana, rânduri rămase, text, de cap)
     let mut iesire: Vec<String> = Vec::new();
@@ -1182,7 +1195,7 @@ fn tabel(t: &str, st: &mut Stare, adanc: usize) -> Option<String> {
         let mut col = 0;
         let pune_purtate = |col: &mut usize, celule: &mut Vec<Cel>, purtate: &mut Vec<(usize, usize, String, bool)>| {
             while let Some(p) = purtate.iter_mut().find(|p| p.0 == *col && p.1 > 0) {
-                celule.push(Cel { col: *col, cs: 1, rs: 1, text: p.2.clone(), bloc: p.2.clone(), cap: p.3, purtata: true });
+                celule.push(Cel { col: *col, cs: 1, rs: 1, text: p.2.clone(), bloc: p.2.clone(), cap: p.3, purtata: true, steag: false });
                 p.1 -= 1;
                 *col += 1;
             }
@@ -1190,7 +1203,12 @@ fn tabel(t: &str, st: &mut Stare, adanc: usize) -> Option<String> {
         for (c, cap) in rand {
             pune_purtate(&mut col, &mut celule, &mut purtate);
             let (attr, cont) = celula(&c);
-            let desfacut = sabloane_plin(cont, st, adanc + 1, true);
+            // v5: `{{flagicon|X}}` singur în celulă → numele țării (textul alternativ al imaginii steagului)
+            let steag = crate::plin_piese::steag_singur(cont);
+            let desfacut = match steag {
+                Some(t) => String::from(t),
+                None => sabloane_plin(cont, st, adanc + 1, true),
+            };
             let mut text = turteste(&desfacut);
             let mut bloc = bloc_celula(&desfacut);
             // o celulă care după desfacere nu mai are nimic (doar o imagine, un steag, un `&nbsp;`) e goală
@@ -1203,8 +1221,19 @@ fn tabel(t: &str, st: &mut Stare, adanc: usize) -> Option<String> {
             if rs > 1 {
                 purtate.push((col, rs - 1, text.clone(), cap));
             }
-            celule.push(Cel { col, cs, rs, text, bloc, cap, purtata: false });
+            celule.push(Cel { col, cs, rs, text, bloc, cap, purtata: false, steag: steag.is_some() });
             col += cs;
+        }
+        // v5: steagul scris ca nume de țară doar dacă numele nu e deja în alt loc al rândului („{{flagicon|ALB}} ||
+        // [[Albania]]”: celula steagului rămâne goală, ca la v4, și coloana iese)
+        let altele: Vec<String> = celule.iter().filter(|c| !c.steag).map(|c| c.text.clone()).collect();
+        for c in celule.iter_mut().filter(|c| c.steag) {
+            if altele.iter().any(|a| a.contains(c.text.as_str()) || (a.chars().count() >= 4 && c.text.contains(a.as_str()))) {
+                c.text.clear();
+                c.bloc.clear();
+            } else {
+                st.steaguri += 1;
+            }
         }
         // purtatele de după ultima celulă
         loop {
@@ -1245,7 +1274,13 @@ fn tabel(t: &str, st: &mut Stare, adanc: usize) -> Option<String> {
     // celulele `colspan` care se văd doar prin regula de mai sus țin și ele o coloană
     let extra = grila.iter().flatten().any(|c| !(c.col..c.col + c.cs).any(|k| plina[k]) && vizibila(c));
     let asezare = (pline == 1 && !extra)
-        || (!are_titlu && grila.len() == 1 && grila[0].iter().all(|c| !c.cap) && grila[0].iter().any(|c| c.bloc.contains('\n')));
+        || (!are_titlu
+            && grila.len() == 1
+            && grila[0].iter().all(|c| !c.cap)
+            && grila[0].iter().any(|c| c.bloc.contains('\n'))
+            // v5: o celulă „etichetă:<br/>valoare” (caseta de succesiune cu un singur rând: „Predecesor:<br/>X | Titlu<br/>ani
+            // | Succesor:<br/>Y”) ține rândul de tabel; galeriile și listele pe coloane ies ca text, ca la v4
+            && !grila[0].iter().any(|c| c.bloc.contains('\n') && c.bloc.split('\n').next().is_some_and(|r| r.trim_end().ends_with(':'))));
     // v4: un rând de cap = toate celulele lui (și cele purtate) sunt `!`, cel puțin două
     let e_cap = |r: &Vec<Cel>| r.len() >= 2 && r.iter().all(|c| c.cap);
     let mut k = 0;
@@ -1669,7 +1704,11 @@ pub fn desface_plin_opt(w: &str, opt: Optiuni) -> Desfacut {
     let t = wikitext::literal(&t);
     let t = formule(&t, fel);
     let t = wikitext::fara_scoase(&t);
+    // v5: șabloanele-piesă de tabel (`{{S-start}}` …) puse la loc, ca tabelul să se desfacă întreg
+    let (t, puse) = crate::plin_piese::pune_piese(&t);
     let t = sabloane_plin(&t, &mut st, 0, false);
+    // v5: rândurile de marcaj de tabel rămase singure (`|-`, `|}`) nu mai ajung în text
+    let (t, resturi_tabel) = crate::plin_piese::fara_resturi_de_tabel(&t);
     let t = wikitext::fara_legaturi(&t);
     let t = wikitext::fara_externe(&t);
     let t = wikitext::fara_magice(&t);
@@ -1759,6 +1798,10 @@ pub fn desface_plin_opt(w: &str, opt: Optiuni) -> Desfacut {
         cod_bloc,
         cod_rand,
         cod_sabloane: st.cod_sabloane,
+        piese_tabel: puse.piese,
+        piese_refuzate: puse.refuzat,
+        resturi_tabel,
+        steaguri: st.steaguri,
     }
 }
 

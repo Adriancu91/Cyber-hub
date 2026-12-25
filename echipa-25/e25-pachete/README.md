@@ -134,3 +134,9 @@ let pachet = pachet_kronos::reteta::pachet_os(&intrare /* rezultat.json, harta, 
   `<pre>` și parametrul `code=` al șabloanelor rămân literă cu literă, între ``` (bloc, cu limba) sau ` (în rând); `<code>` între `;
   fără opțiune ieșirea e la octet v4. Wikimanuale: 47 de articole schimbate, 2.251 de bucăți de cod, `[…]` 3.984 → 3.574, cartea
   de LaTeX 32 / 32. `tests/cod.rs` (9), `RULARE-TUF.md` §L.
+- **Nota 17:17 — `plin v5`** (`SEMNE.md` §6): șabloanele-piesă de tabel (`{{s-start}}` … `{{s-end}}`, `Casetă succesiune`,
+  tabelul comunelor franceze, medaliile) puse la loc cu parametrii lor (`src/plin_piese.rs`: `{{{x|y}}}`, `#if`, `#ifeq`,
+  `#switch`; datele în `src/plin_date.rs`, scrise de `proba/plin_date.py`), apoi desfăcute ca tabele; `{{flagicon}}` singur în
+  celulă → numele țării (doar dacă nu e deja în rând); `{{Drapel}}` → numele; rândurile `|-` / `|}` singure scoase. Arhiva:
+  7.710 articole schimbate (1,40 %), marcaj în text 151.097 → 90 de rânduri, `[…]` +0,006 %; `desface --plin` → `8fb5e950…`.
+  `tests/plin.rs` (`v5_*`, 10 noi), `RULARE-TUF.md` §M (v4 → v5 doar cu frazele schimbate), `PENTRU-KRONOS-PLIN.md` §6 (workstation).

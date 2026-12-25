@@ -1037,3 +1037,22 @@ Numărat în wikitext înainte (citire, nu predicție): 644 `<source>` (317 `enc
 - Bucăți de cod: **2.251** ✗ (1.400–1.500): am uitat în socoteală cele ~840 de `<code>`; fără ele ~1.410 ✓.
 - `[…]` 3.984 → **3.574** ✓ (3.400–3.650). Articole schimbate **47** ✗ (55–80: doar 47 de articole au cod în sursă).
 - Cartea de LaTeX: **32 / 32** de pagini cu cod în sursă îl au acum ✓ (prezis ≥ 35 din 39: 8 din cele 40 de pagini nu au cod deloc).
+
+## Nota centrului 17:17 — `plin v5` pe arhiva întreagă, scrisă 25 dec 19:20, ÎNAINTE de rularea pe arhivă
+Pe `rowiki-20261201-pages-articles-multistream.xml.bz2` (`5294ee26…`); v4 refăcut azi: `1d9eeb39…` (`articole_plin_v4.jsonl`; o primă sumă, `4a224f4d…`, era luată pe fișierul încă nescris până la capăt).
+Numărat înainte în wikitext (citire, nu predicție): piesele de tabel la început de rând — `S-start` 1.351 articole, tabelul
+comunelor franceze 1.480, `Casetă succesiune` 1.571, `Cutie succesiune` 739, RAN 792, medaliile ~1.000; `{{flagicon}}` singur
+în celulă / pe rând: 50.421 de locuri.
+- Articole cu alt text v4 → v5: **8.000–15.000** (1,5–2,7 %).
+- Rânduri de text noi venite din tabele: **+30.000–60.000**; articole cu piese lăsate ca la v4 (tabel neînchis): **sub 5 %** din cele cu piese.
+- Rânduri care sunt doar `|-` / `|}` în ieșire: **0** (scoase prin construcție); `[…]`: schimbare **sub ±2 %**.
+- Toate testele vechi trec neschimbate (în afară de cele două care scriu versiunea „v4” în text).
+### Rezultatele, scrise după rulări, 25 dec 19:45 (`SEMNE.md` §6.3, `semne_plin_v5_20261201.json`)
+- Articole cu alt text: **7.710** ✗ (8.000–15.000; puțin sub: 803 articole cu piese au fost refuzate și au rămas ca la v4).
+- Rânduri cu despărțitor de celule: +9.624 ✗ (+30.000–60.000) — dar măsura numără și rândurile brute ale lui v4 („| a || b”),
+  care erau deja în text; piese puse 15.279 în 4.058 articole. Refuzate **803 din 4.861** articole cu piese (16,5 %) ✗ (sub 5 %):
+  șabloanele-rând nepuse (`ElementRAN`, echipele de fotbal / handbal) erau mai dese decât credeam.
+- Rânduri doar `|-` / `|}`: 151.097 → **90** ✗ (0 prezis; cele 90 vin din tabele deschise de șabloane nepuse); `[…]`: **+0,006 %** ✓.
+- Testele vechi: toate verzi ✓ (231 + cele 2 cu „v4” în text, schimbate în „v5”); la prima rulare pe arhivă am găsit trei
+  stricăciuni ale lui v5 însuși, reparate cu test înaintea cifrelor de mai sus: `{{{rows}}}` fără valoare lăsat în atribute,
+  tabelele RAN / handbal cu capul singur (+25.748 de `[…]`), caseta cu un rând scrisă ca listă (și galeriile scrise ca rând).

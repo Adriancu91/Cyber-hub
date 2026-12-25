@@ -285,3 +285,26 @@ numărătoarea: aceeași comandă pe arhiva Wikipediei și compararea rând cu r
 |---|---|
 | `wikimanuale_plin_cod.jsonl` | TUF (`biblioteca` o trece prin `curata_mic`, ca înainte) |
 | suma și numărul de articole schimbate | **hub** |
+
+## M. Desfacerea plină v5 (25 dec 2026, nota centrului 17:17; `SEMNE.md` §6) — trecerea v4 → v5 doar cu frazele schimbate
+Aceleași variabile ca la E (`A` = arhiva Wikipediei 1 dec 2026, `D`, `P`, `R`). Tot ce s-a desfăcut cu `--plin` v4 se reface
+cu v5; se schimbă **1,4 %** din articole (casetele de succesiune, tabelele deschise de șabloane, țara din steag, `{{Drapel}}`). ~4 min.
+```sh
+cd $P && git -C $H pull --ff-only && cargo build --release --offline --bin desface --bin semne_stricaciuni --bin fraze_noi
+cargo test --release --offline --test plin                    # trebuie: 41 verzi
+$R $P/target/release/desface --plin $A > $D/articole_plin_v5.jsonl
+# pe arhiva 20261201 trebuie: sha256 v4 1d9eeb39… (neschimbat), v5 8fb5e950…; „goluri” 914227 → 914286
+$R $P/target/release/semne_stricaciuni $D/articole_plin_v4.jsonl $D/articole_plin_v5.jsonl > $D/semne_v5.json
+# cititorii: DOAR frazele schimbate între textul citit pe v4 și v5 (textele la octet aceleași nu intră: verdictul rămâne)
+$R $P/target/release/fraze_noi --nou $D/articole_plin_v5.jsonl --vechi <felie v4 citită> [--vechi …] \
+   --iesire <dosar gol, ex. $F/de_citit_v5> > $F/de_citit_v5_sumar.json
+```
+Cititorul care lucrează acum pe v4 are nevoie și de v4: hub-ul de acum face v5, iar v4 e la commitul `18951c02b` (25 dec
+15:04; `git -C $H worktree add --detach ~/hub-v4 18951c02b`, apoi `cargo build` acolo; `desface --plin` → `1d9eeb39…`).
+Ce citesc cititorii în `de_citit_v5/*.de_citit.txt`: rândurile noi ale casetelor („Predecesor: X | Funcția, anii | Succesor: Y”),
+rândurile tabelelor de comune care erau marcaj („| align=… |”), coloanele „Țara” care acum au numele țării în loc de nimic,
+rândurile `|-` / `|}` care au dispărut. Semnul `SURSA` (nu `STRICAT`) pentru ce e scris așa și în wikitext, ca la §K.
+| ieșire | unde |
+|---|---|
+| `articole_plin_v5.jsonl`, `de_citit_v5/*` | TUF |
+| `semne_v5.json`, `de_citit_v5_sumar.json` (doar numere) | **hub** |

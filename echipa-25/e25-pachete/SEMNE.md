@@ -85,3 +85,47 @@ Ce înseamnă: cele două semne noi (celula de spații, rândul dublat de `rowsp
 de culoare al partidului e `[…]` pe rândurile de date), iar v3 le scria cu spații în față, pe care semnul nu le număra; v4 strânge
 spațiile, deci acum le numără (133 de articole „cresc”, 515 rânduri). Celulele goale din mijloc rămân goale și în sursă.
 Versiunea: `desfacere` = `pachet_kronos::plin v4 …`; pe arhiva 20261201, `desface --plin` → SHA-256 `1d9eeb39…`.
+
+## 6. `plin v5` — tabelele deschise de șabloane, țara din steag (nota centrului 25 dec 17:17)
+Pe aceeași arhivă (`5294ee26…`). Cod: `src/plin_piese.rs` (scris de noi), date: `src/plin_date.rs` (scris de unealta
+`proba/plin_date.py` din paginile publice „Format:” ale arhivei: corpul a 48 de șabloane-piesă, 376 de nume de șabloane care
+scriu rânduri, 2.147 de chei „Country data … → nume de țară”). Cifrele: `semne_plin_v5_20261201.json`; predicția: `PREDICTIE.md` (19:20).
+### 6.1 Ce face v5 (câte un test în `tests/plin.rs`, `v5_*`, 10 noi)
+| felul | pricina din sursă | reparația v5 |
+|---|---|---|
+| casetele de succesiune pierdute, „\|-” rămas singur (§3) | `{{s-start}}` / `{{s-bef}}` / `{{s-ttl}}` / `{{s-aft}}` / `{{s-end}}` (și `Casetă succesiune`, `Cutie succesiune`, `s-off` …) scriu bucăți de tabel; erau pe rândul lor și dispăreau | corpul lor se pune în loc, cu parametrii (`{{{x\|implicit}}}`, `#if`, `#ifeq`, `#switch`, `{{!}}`), apoi tabelul se desface: „Predecesor: X \| Funcția, anii \| Succesor: Y” |
+| „rest de marcaj” în tabelele comunelor (§3, ~1.480 de articole) | capul tabelului e în `{{Début tableau des communes…}}`, rândurile și `\|}` în articol | la fel: capul pus în loc, tabelul întreg |
+| tabel care rămâne deschis / rânduri din alt șablon | `{{S-start}}` fără `{{S-end}}`; rânduri din `{{ElementRAN}}`, echipele de handbal | articolul rămâne **ca la v4** (refuz numărat) |
+| `\|-`, `\|}` rămase singure în text | marcaj de tabel în afara oricărui tabel | rândul iese (numărat) |
+| steag / coloană goală, „Țara” pierdută (§3) | `{{flagicon\|ROU}}` singur în celulă e o imagine; textul ei alternativ e numele țării | se scrie numele țării, **doar dacă** nu e deja în rând (altfel celula rămâne goală și coloana iese, ca la v4) |
+| țara lipsă lângă `{{Drapel\|…}}` | `Drapel` (ținta lui `Flag`) afișează `[[țară\|nume]]`; v4 îl punea printre cele fără text | se scrie numele (5.310 locuri în arhivă) |
+| (găsit la măsură) caseta cu un singur rând ieșea pe bucăți | regula v4 „un rând, celule pe mai multe rânduri = listă” | celula „etichetă:<br/>valoare” ține rândul; galeriile și listele ies ca la v4 |
+### 6.2 Ce acoperă v5 din exemplele cititorilor (M-61, 152 de articole; citit de mine, de recitit cu `fraze_noi`)
+v4 schimbase deja 112 din 152. v5 schimbă încă **5**: steag / coloană goală **2** (Bonnières-sur-Seine, Houdan: țara din
+`{{Drapel}}` în lista orașelor înfrățite), rând / celulă goală **2** (Liga Campionilor EHF 2024–2025: „resturile de închidere
+rămase singure” dispar; Cupa Laver 2025: coloana „Naț.” are acum țările — tabelul de participanți rămâne lipsă, e un tabel în
+tabel), rest de marcaj **1** (Comitetul Patrimoniului Mondial: statele membre apar acum lângă mandate). Celelalte feluri: **0**
+articole noi schimbate — ce a rămas în ele e scris așa în sursă (10 din 20 de „dublări”, §5.2; tabelele de autostrăzi fără cap,
+unde codurile sunt `<span>` și imagini) sau ține de șabloane de rânduri pe care nu le punem încă (§6.4). Cât din cele **1.110 rânduri
+STRICAT** acoperă v5 nu pot spune fără textul rândurilor: pe titluri, v5 atinge doar 5 articole din listă; restul câștigului e în
+afara listei (6.3) și îl vor vedea cititorii prin `fraze_noi` (`RULARE-TUF.md` §M).
+### 6.3 MĂSURAT pe toată arhiva, v4 → v5 (`semne_plin_v5_20261201.json`)
+| semn | v4 | v5 |
+|---|---|---|
+| articole cu alt text | — | **7.710** (1,40 %) |
+| rânduri doar cu marcaj de tabel (`\|-`, `\|}`, `{\|`) în text | **151.097** | **90** (−99,9 %) |
+| rânduri cu celule brute (`\|\|`, `\| align=…`) în text | 158.230 | 134.701 (−14,9 %) |
+| piese de tabel puse / articole | — | 15.279 / 4.058; **803 articole refuzate** (ca la v4) |
+| steaguri singure scrise ca țară / articole | — | 17.210 / 575 |
+| `semne`: `[…]` | 914.227 | 914.286 (+0,006 %) |
+| `semne`: dublări „X X” / „în în” | 71.875 / 174 | 71.499 / 174 |
+| `semne`: rânduri care încep cu o celulă goală / cu celulă goală în mijloc | 25.318 / 179.748 | 25.530 / 179.179 |
+| octeți de text | 1.218.855.657 | 1.218.420.150 (−0,04 %: marcajul scos cântărește mai mult decât rândurile noi) |
+Versiunea: `desfacere` = `pachet_kronos::plin v5 …`; `desface --plin` → SHA-256 **`8fb5e950…`** (v4 refăcut azi: `1d9eeb39…`, neschimbat). ~4 min.
+### 6.4 Ce NU face v5 (următorul pas, dacă îl cere centrul)
+- **803 articole refuzate:** tabelul din piese ar fi avut înăuntru rânduri din șabloane pe care nu le punem (`ElementRAN`
+  25.789 de locuri, `Echipă de fotbal jucător` 20.007, echipele de handbal, `TwoLegResult`, `Nat fs player` …) sau rămânea
+  deschis. Toate sunt șabloane-rând: același `expandeaza` le poate pune dacă intră în `plin_date.rs` (unele cer și `{{PAGENAME}}`,
+  `#tag:ref`, `anchorencode`). E cea mai mare bucată rămasă (~75.000 de rânduri doar în primele șase șabloane-rând), dar fiecare șablon trebuie citit.
+- Steagul lângă alt text („{{flagicon|FRA}} [[Paris]]”): dispare ca până acum (numele țării ar dubla des: „Bulgaria Bulgaria”).
+- 90 de rânduri de marcaj rămân (tabele deschise de șabloane nepuse, `{{!}}}`); tabelele în tabel (casetele de participanți) rămân `SCHELET` / lipsă.

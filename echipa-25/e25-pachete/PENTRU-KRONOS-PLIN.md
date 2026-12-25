@@ -16,6 +16,12 @@ rânduri scris de două ori, tabelele de așezare (stema, listele pe coloane), d
 de șabloane, codurile din imagini, țara din steag): `SEMNE.md` §3. Cifrele de la §2 sunt ale lui v2 / v3 (diferența de octeți
 v2 → v3 sub 0,02 %; v3 → v4 pe toată arhiva: `semne_plin_v4_20261201.json`); bucata B **se face din nou cu v4** înainte de pachet.
 
+**Nou, 25 dec 19:45 — `plin v5`** (`SEMNE.md` §6): casetele de succesiune, tabelele deschise de șabloane, țara din steag;
+1,40 % din articole au alt text, `[…]` neschimbat (+0,006 %), marcajul de tabel rămas în text 151.097 → 90 de rânduri. Nota
+centrului (17:17) spune că A′ și B se fac cu **v4**; dacă le faci cu v5, manifestul scrie `pachet_kronos::plin v5` și ambele
+brațe (A′ și B) trebuie făcute cu aceeași versiune. Hotărârea e a ta / a centrului. **Atenție:** hub-ul de acum face v5;
+pentru v4 se ia crate-ul de la commitul `18951c02b` (25 dec 15:04): `git -C <hub> worktree add --detach ../hub-v4 18951c02b`.
+
 ## 1. Un pachet are două bucăți de Wikipedia
 - **(a) `wikipedia_ro` din W2** — ce ai învățat deja: 200.326 de texte, N = 522.949.142 octeți, **157.033.886 de simboluri**
   (MĂSURAT, tokenizerul W2), SHA-256 `d37b44ee…` (`RAMASE.md` §8). E text turtit de altă unealtă: Laboratorul a găsit fraze
@@ -104,3 +110,11 @@ cu W2 mult mai mult decât A′ (29,5 % texte identice).
 ## 5. Ce rămâne de hotărât (al tău / al lui Adrian)
 R1 (azi, fără descărcări noi) sau R2 (exact, cere „da” + lucru); `--buget texte` sau `octeti`; `--lipsa veche` sau
 `scoate`; formulele (a) `[…]` / (b) LaTeX (`FORMULE.md`); dacă intră cele 17.547 de texte care trec acum (atunci e alt set).
+
+## 6. Pe workstation (nota centrului 25 dec 17:17)
+**Ce cere:** doar Rust stabil cu `cargo` (probat aici cu 1.100.1; mai vechi neprobat), **fără rețea și fără nicio bibliotecă
+străină**: `cargo build --release --offline` în `echipa-25/e25-pachete/pachet_kronos` dintr-o clonă a hub-ului. Crate-ul
+singur, copiat fără hub, **nu se construiește**: testele lui `numara` cer dosarul vecin `echipa-25/e25-memoria/numarari`
+(MĂSURAT: copiat singur → eroare; cu cele două dosare → merge). **Cât durează (MĂSURAT aici, 2 nuclee, 8 GB):** construirea
+~40 s; `desface --plin` pe arhiva întreagă ~4 min; `w2_plin` ~10 min (§2) — A′ și B împreună sub o jumătate de oră, plus
+aducerea arhivei (`rowiki-20261201-pages-articles.xml.bz2`, ~860 MB) și a celor două parquet W2.

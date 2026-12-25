@@ -299,3 +299,90 @@ fn v4_sablonul_de_culoare_inainte_de_bara_e_atribut() {
     let w = "{|\n! &nbsp;&nbsp;\n! Partid\n! Președinți\n|-\n| {{Politica/culori/PSD}}  | &nbsp;\n| [[Partidul Unu]] (PU)\n| '''17'''\n|}";
     assert_eq!(desface_plin(w).text, "Partid | Președinți\nPartidul Unu (PU) | 17");
 }
+
+// ---- v5 (nota centrului 25 dec 17:17): tabelele deschise de șabloane, țara din steag ----
+
+#[test]
+fn v5_caseta_de_succesiune_iese_ca_tabel() {
+    // `{{s-start}}` … `{{s-end}}`: v4 pierdea caseta și lăsa „|-” singur pe rând
+    let w = "Text.\n\n{{s-start}}\n{{s-off}}\n{{s-bef|before=[[Ana Pop]]}}\n{{s-ttl|title=Primar al [[Clujului]]|years=1990–1992}}\n{{s-aft|after=[[Ion Ionescu]]}}\n|-\n{{s-end}}\n\n[[Categorie:Primari]]";
+    let d = desface_plin(w);
+    assert_eq!(d.text, "Text.\n\nFuncții politice\nPredecesor: Ana Pop | Primar al Clujului, 1990–1992 | Succesor: Ion Ionescu\n\nPrimari");
+    assert_eq!((d.tabele, d.piese_tabel, d.piese_refuzate), (1, 6, false));
+}
+
+#[test]
+fn v5_caseta_cu_un_singur_rand_nu_e_tabel_de_asezare() {
+    // un singur rând, fără cap, celule pe două rânduri (`<br/>`): rămâne rând de tabel, nu listă
+    let w = "{{S-start}}\n{{S-bef|înainte=[[Ana]]}}\n{{S-ttl|titlu=Mitropolit|ani=1632–1653}}\n{{S-aft|după=[[Ion]]}}\n{{S-end}}";
+    assert_eq!(desface_plin(w).text, "Predecesor: Ana | Mitropolit, 1632–1653 | Succesor: Ion");
+}
+
+#[test]
+fn v5_switch_si_parametru_numerotat() {
+    // `{{s-vac|re}}` → „Recreat” (#switch), `{{s-new|partid}}` → „Partid politic nou”
+    let w = "{{s-start}}\n{{s-new|partid}}\n{{s-ttl|title=Lider|years=2001}}\n{{s-vac|re}}\n|-\n{{s-bef|before=[[Ana]]}}\n{{s-ttl|title=Lider|years=2002}}\n{{s-aft|after=[[Ion]]}}\n{{s-end}}";
+    assert_eq!(desface_plin(w).text, "Partid politic nou | Lider, 2001 | Recreat\nPredecesor: Ana | Lider, 2002 | Succesor: Ion");
+    // un singur rând fără „etichetă:” (galerie, listă pe coloane): ca la v4, celulele ies ca text
+    let w = "{{s-start}}\n{{s-new|partid}}\n{{s-ttl|title=Lider|years=2001}}\n{{s-vac|re}}\n{{s-end}}";
+    assert_eq!(desface_plin(w).text, "Partid politic nou\nLider\n2001\nRecreat");
+}
+
+#[test]
+fn v5_tabel_deschis_de_sablon_si_inchis_de_mana() {
+    // tabelul comunelor dintr-un canton: capul e în șablon, rândurile și `|}` în articol (v4: „| align=… |” ca text)
+    let w = "== Comune ==\n\n{{Début tableau des communes d'un canton français}}\n|-\n| [[Albert]] || align=\"right\" | 1&nbsp;200 || align=\"right\" | 80300 || align=\"right\" | 80016\n|}\nSfârșit.";
+    let d = desface_plin(w);
+    assert_eq!(d.text, "Comune \n\nComune | Populație (1999) | Cod poștal | Cod, INSEE\nAlbert | 1\u{a0}200 | 80300 | 80016\n\nSfârșit.");
+}
+
+#[test]
+fn v5_tabel_neinchis_dupa_punere_ramane_ca_la_v4() {
+    // `{{S-start}}` fără `{{S-end}}` și fără `|}`: punerea ar lăsa un tabel deschis → articolul rămâne ca înainte
+    let w = "Text.\n{{S-start}}\n{{S-bef|before=[[Ana]]}}\nAlt text.";
+    let d = desface_plin(w);
+    assert!(d.piese_refuzate && d.piese_tabel == 0);
+    assert_eq!(d.text, "Text.\n\nAlt text.");
+}
+
+#[test]
+fn v5_randurile_de_marcaj_ramase_singure_ies() {
+    // `|-` și `|}` rămase în afara oricărui tabel (o casetă ruptă în sursă) nu ajung în text
+    let d = desface_plin("Text.\n|-\n|}\nAlt text.");
+    assert_eq!((d.text.as_str(), d.resturi_tabel), ("Text.\nAlt text.", 2));
+}
+
+#[test]
+fn v5_steagul_singur_in_celula_scrie_tara() {
+    // coloana „Țara” doar cu steaguri: v4 o scotea (goală) și se pierdea țara; acum textul alternativ al steagului
+    let w = "{|\n! Jucătoare !! Țara !! Scor\n|-\n| [[Ana Pop]] || {{flagicon|ROU}} || 6–3\n|-\n| [[Eva Kun]] || {{flagicon|HUN}} || 4–6\n|}";
+    let d = desface_plin(w);
+    assert_eq!(d.text, "Jucătoare | Țara | Scor\nAna Pop | România | 6–3\nEva Kun | Ungaria | 4–6");
+    assert_eq!(d.steaguri, 2);
+    assert_eq!(plin::tara("ROU"), Some("România"));
+}
+
+#[test]
+fn v5_steagul_langa_numele_tarii_nu_dubleaza() {
+    // numele țării e deja în rând (`{{flagicon|ALB}} || [[Albania]]`): celula steagului rămâne goală, coloana iese
+    let w = "{|\n! Steag !! Țara\n|-\n| {{flagicon|ALB}} || [[Albania]]\n|-\n| {{flagicon|AND}} || [[Andorra]]\n|}";
+    assert_eq!(desface_plin(w).text, "Țara\nAlbania\nAndorra");
+    // steagul lângă alt text în aceeași celulă: dispare ca la v4
+    assert_eq!(desface_plin("{|\n! Oraș\n|-\n| {{flagicon|FRA}} [[Paris]]\n|}").text, "Oraș\nParis");
+}
+
+#[test]
+fn v5_drapel_afiseaza_numele() {
+    // `{{Drapel|X}}` (ținta lui `{{Flag}}`) afișează `[[alias|X]]`: v4 îl punea printre cele fără text
+    assert_eq!(desface_plin("Echipa {{Drapel|România}} a câștigat.").text, "Echipa România a câștigat.");
+}
+
+#[test]
+fn v5_tabel_din_piese_cu_randuri_din_alt_sablon_ramane_ca_la_v4() {
+    // capul din piesă, rândurile din `{{Echipă de fotbal jucător|…}}` (șablon de rânduri pe care nu-l punem): v5 ar scrie
+    // doar capul cu golurile lipite de el → articolul rămâne ca la v4
+    let w = "{{S-start}}\n{{Echipă de fotbal jucător|nr=1|nat=ROU|nume=[[Ana]]}}\n{{S-end}}\nText.";
+    let d = desface_plin(w);
+    assert!(d.piese_refuzate);
+    assert_eq!(d.text, "Text.");
+}
