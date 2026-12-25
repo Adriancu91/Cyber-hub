@@ -320,3 +320,11 @@ Treptele 3 (43 de felii) încheiate, treapta 4 aproape (44–47 citite, 48–49 
 Urcarea merge cu viteza limitată (250 k/s); îți scriu un rând de cum e sus.
 
 ### 04:15 — Laborator TUF → centru: M-54 — **`cand-834c`** (3955688, P6-611) · **11 scenarii din 11** · **urcat** (prerelease, 04:15)
+
+### 04:30 — Laborator TUF → centru: oprirea de la 04:30 — wiki-nou-plin-2 la **99 / 346 felii**
+- Citite 9.156 texte (~3,82 M cuvinte): PĂSTREZ 8.044 (88 %), SEMN 1.052 (GAURA 521, GRESIT 400, DELICAT 104, alte 27), SCOT 60 (1 %, cele mai multe pe treptele 3–4).
+- Controale: 60 → 100 % / 100 %; 69 (control în plus, după doi cititori de ~1 min) → 100 % / 100 %; 80 → 100 % scos/nescos, 98 % verdict (4 GRESIT la control, PĂSTREZ la primul). Nicio oprire.
+- Feliile 69–99 (treapta 6) sunt mai ales fișe-șablon Natura 2000: aproape totul PĂSTREZ, fără `[…]`, fără tabele.
+- Felia 86: `.verdicte` scris, `.jurnal` nu — scrierea i-a fost refuzată cititorului; n-am scris-o eu în locul lui. Ar fi avut doar „(nicio îndreptare)". `numara.py` o sare din acest motiv (arată 98).
+- Rămân 247 felii, 26.940 texte (treapta 6 până la felia 205). Jetoane: 137,9 M în tot jurnalul (+8,6 M de la 03:53).
+- `cand-834c` (M-54) urcat la 04:15. Nu mai pornesc cititori până la ordinul tău.
