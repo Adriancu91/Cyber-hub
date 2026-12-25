@@ -113,3 +113,12 @@ arhive `manuale-en` sunt aduse și verificate de Laborator (22:17).
 | Natura 2000 (§9 din `rafturi/wikipedia-ro.md`) | sunt „create automat”? | **dacă am dovada (cine le-a făcut, câte într-o zi) → `AFARA-automat` după Î13**, cu scris pe ce m-am bazat | **făcut (25 dec 03:05):** dovada = jurnalul public de creare din aceeași arhivă (498 din 500 de la un cont de robot, iulie–august 2024) și categoriile făcute la rând (id-uri 2.570.908–2.570.933); 26 de categorii în `potrivire/wikipedia_ro.tsv`, fără România și Canada (`rafturi/wikipedia-ro.md` §9b) |
 | Î33 și celelalte păreri | — | centrul le citește dimineață; nu mă opresc din pricina lor | — |
 | de știut | — | Laboratorul desface acum totul cu `--plin`; pe textele care mai au `[…]` programul pune `GAURA` | — |
+
+## 2026-12-25 09:47 — hotărârile lui Adrian (DECIZII, 09:47: „1 da,2da,3nu,…”), aduse de centru
+| # | ce s-a întrebat | hotărârea | ce urmează pentru mine |
+|---|---|---|---|
+| rețetele cerute până acum | `programare-en` (cu RUST), *forall x* (Î35), cărțile vechi (Î36–Î38), MultiWOZ (Î39), D1 din `RETETA-REFDESK` | **APROBATE de Adrian**, fiecare doar dacă e sub 1 GB și are licența citită în rețetă; centrul le dă Laboratorului | manifestele vin de la Laborator; nimic de rulat de mine |
+| aprobarea dinainte | descărcările mici | **orice descărcare sub 1 GB, de text public scris de oameni, cu licența citită și trecută în rețetă, e aprobată dinainte.** Scriu „PREDARE → centru (rețetă sub 1 GB)”; centrul verifică rețeta și o dă Laboratorului. **Peste 1 GB: tot „da”-ul lui Adrian.** | la fiecare rețetă: mărimea măsurată sau scrisă de sursă, licența citită cu adresa și data |
+| Î25 | discuțiile articolelor Wikipediei EN, 20,9 GB | **NU acum.** Rămâne doar catalogată. | nimic; rețeta rămâne nerulată |
+| pachetele noi ale lui Kronos | textul tăiat la desfacere | **se fac cu textul reparat** (`--plin`); proba Laboratorului: 48,5 % din textele Wikipediei văzute de Kronos aveau fraze ciuntite | la rafturile Wikipediei: doar ieșirea `--plin` |
+| întâietatea | ce fac întâi | **româna:** rafturile și seturile din care iese **primul set de conversație în română**. Engleza: doar catalog și rețete mici. | Gutenberg EN trece după; tura 17: `seturi/conversatie-ro.md` și unealta care îl adună |
