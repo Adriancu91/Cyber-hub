@@ -13,8 +13,7 @@
 
 ## Ce oferă proiectul celorlalți
 - **PREDARE → kronos:** raftul **„literatură veche RO”** (Wikisource RO v1; Î47 a): `raft/curat.jsonl` pe TUF, SHA-256
-  `edc0bdea…8668`, **8.902 texte, 15.510.960 de cuvinte**, proba 30 / 30; 8.130 erau deja la Kronos (aceleași, mai curate).
-  `rafturi/wikisource-ro.md` §8. (Wikivoyage RO, predat la 16:58, rămâne la fel.)
+  `edc0bdea…8668`, **8.902 texte, 15.510.960 de cuvinte**, proba 30 / 30; 8.130 erau deja la Kronos (aceleași, mai curate). `rafturi/wikisource-ro.md` §8.
 - **PREDARE → e25-pachete (prin centru):** în `discutii`, opțiunea `--desfacere plin` (cu `--formule latex --cod pastrat`),
   oprită implicit; plus `{{f|X}}` / `{{tl|X}}` → `{{X}}`, `{{ill2|A|…}}` → `A`, `[http://…]` fără etichetă → adresa
   (`rafturi/discutii.md` §9, cu locul din `discutii.rs`).
