@@ -1,0 +1,10 @@
+# Taskmaster-1 pe TUF, 25 dec 2026 22:46 (RETETA-TM1.md; hub 45c775d81) — MĂSURAT
+d83a6f413f45e01b376d611aadf07fd0fc49f6cedffb4ffff7e7b1f8393c13bf  dev.csv
+05e1bc05724716ca7905f567a2ec30d99c8d2f5f58e926c2ca7d9da116002446  README.md
+1e590ed0ccee279e40c2fb9e083d3b9417477c6bfe35ce5b2277167698dd858d  self-dialogs.json
+1938698dc98b71c5256c05da092dff0d4f9eff224ec413b3c3eed57bc0bca928  test.csv
+88e48f53524ed123dfc57733ccc23f80e176d1e057d7ea46a62a01ddce02626e  train.csv
+7c05e8da2aac6a6fd7619482d5ce4b131c4908ee3573cbf09a4036ae42bae7dd  dialoguri.jsonl
+2fdb5c08d022506fdf1394ce126bc73405468af2a64c15293f53daef1cfa7ad7  numaratori.json
+5db5abcb92a461525b7b723bafba60598386656b7a92bb346f93614d53d56607  oprite.tsv
+cmp raft/dialoguri.jsonl martor.jsonl: la fel; teste dialog_tm1: 4 verzi
