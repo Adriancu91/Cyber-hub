@@ -1,30 +1,28 @@
 # Stare: Biblioteca lui Kronos (`biblioteca`)
-**Actualizat:** 2026-12-25 10:46 (ora României) · **de:** sesiunea biblioteca (tura a șaptesprezecea)
+**Actualizat:** 2026-12-25 12:55 (ora României) · **de:** sesiunea biblioteca (tura a optsprezecea)
 
 ## Acum
-- **Întâietatea româna (nota centrului 09:47), pasul ei întâi:** **setul „conversație în română” v0** —
-  `biblioteca/seturi/conversatie-ro.md` (din ce e făcut, predicția scrisă înainte, regula de judecată, golurile) și
-  rețeta `biblioteca/retete/conversatie-ro/RETETA.md`. Partea A = firele Oracolului și Cafenelei cu PĂSTREZ la cititori
-  (1.095, SOCOTIT din `citire.md`); partea B = firele `INTERN` care trec sita, cel mult 10 % (Adrian, 24 dec 20:59).
-  Predicția: **~0,35–0,45 milioane de cuvinte** — mic; firele `NUME` (1.161) intră abia după anonimizare și recitire (v1).
-- **Unealta nouă `biblioteca/unelte/aduna_set`** (Rust, fără dependențe): verdicte + jurnalul îndreptărilor (pus doar
-  unde cuvântul se potrivește, peste 1 % → afară) + sita + lista examenelor + doza → `set.jsonl`, `afara.tsv`,
-  `numaratori.json`. 8 teste + proba cap-coadă pe texte inventate trec. Pe date adevărate nerulată (sunt pe TUF).
-- `HOTARARI.md`: nota 09:47 trecută. `NU-SE-POATE.md`: oasst1 în română (200 de mesaje, 2023), traducerea lui automată,
-  ROBINTASC (NC-ND), OIIC (fără română) — căutarea de conversație română liberă rămâne goală în afara Wikimedia.
+- **Întâietatea româna, pasul următor (rafturile RO mici spre „baza”):** programul nou **`unelte/curata_mic`** (Rust, fără
+  dependențe; 9 teste; ieșirea **la octet** cu martorul Python pe toate trei arhivele) pune în lucru regulile v2 din
+  `retete/wikimedia-ro-mic/RETETA.md` §4 pentru Wikimanuale, Wikivoyage și Wikiștiri (Î5, Î16, Î17, Î18 aplicate).
+- **Cifrele (MĂSURAT, pe arhivele din 1 dec 2026):** Wikivoyage 241 de articole / 107.382 de cuvinte, proba
+  10 → 20 → 24 → 26 → **28/30**; Wikiștiri 544 / 108.032, proba 26 → 26 → **28/30** (raft separat, Î5); Wikimanuale
+  166 / 110.642, proba 12 → 21 → 24 → **23/30 — nu e gata**. Fișa: `rafturi/wikimedia-ro-mic.md` §10. 0 îndreptări de mână.
+- Setul „conversație în română” v0 (tura trecută) așteaptă rularea pe TUF; proba de 30 pe `set.jsonl` vine după ea.
 
 ## Ce oferă proiectul celorlalți
-- **PREDARE → centru (fără descărcare):** `retete/conversatie-ro/RETETA.md` — de rulat de Laborator pe TUF, prioritate
-  mică, câteva secunde; în hub vin doar `numaratori.json`.
-- **PREDARE → examene:** pasul 3 al rețetei — `suprapunere.py` (al vostru) pe `candidati/set.jsonl` (formă `id` + `text`),
-  ca lista EC-1 să fie pe id-urile Laboratorului (cele din `SUPRAPUNERE_EC1.json` au alt fel de id-uri). Fără el setul
-  nu se predă.
-- Rămase: MultiWOZ, `programare-en`, *forall x*, cărțile vechi, D1 — aprobate de Adrian (09:47), la Laborator.
+- **PREDARE → centru (fără descărcare):** `retete/wikimedia-ro-mic/RETETA.md` v2 §3 — arhivele sunt deja pe TUF; trei
+  comenzi pe proiect, sub 1 s și sub 20 MB (MĂSURAT); pe TUF trebuie să iasă la octet sumele SHA-256 din §6. În hub doar
+  `numaratori.json`. Rămâne și `retete/conversatie-ro/RETETA.md` (tura trecută).
+- **PREDARE → e25-pachete (prin centru):** `desface --plin` să păstreze codul (`<source>`, `<code>`, `<pre>`): ar aduce
+  înapoi 39 de pagini de LaTeX și paginile de programare din Wikimanuale (Î45 c).
+- **PREDARE → examene:** pasul 3 al rețetei `conversatie-ro` (lista EC-1 pe id-urile Laboratorului), neschimbat.
 
 ## Urmează
-- După rularea pe TUF: proba de 30 citită pe `set.jsonl`, apoi „Aștept centrul (aprobare): set gata”. v1: `anonimizeaza`
-  + recitirea `NUME`; discuțiile articolelor (1–6 ianuarie).
-- Apoi tot româna: rafturile Wikimedia RO mici spre setul „baza”; Gutenberg EN (G0c, felii) doar după.
+- După rularea pe TUF: proba de 30 pe `set.jsonl` (conversație v0); dacă Î46 e „da”, `PREDARE → kronos` pentru Wikivoyage.
+- v1 al conversației (`anonimizeaza` + recitirea `NUME`); Wikisource RO pe autori și genuri spre „baza”.
 ## Blocaje
-- Aștept centrul (părere): **Î44** — îndreptările pe textele sub 100 de cuvinte (recomand: textul rămâne, fără
-  îndreptare); și Î43, Î42, Î40, Î41, Î39 a–b, Î38 b, Î37 a–c, Î33, Î34. Pe larg: `biblioteca/INTREBARI.md`.
+- Aștept centrul (aprobare): **Î46** — Wikivoyage RO „gata” (28/30) și Wikiștiri pe raftul separat (28/30).
+- Aștept centrul (părere): **Î45** — Wikimanuale: deoparte medicina, numerologia/astrologia, Poker (bănuială de traducere
+  automată), o pagină cu date personale; recomand să-l lase cititorilor întreg. Și Î44, Î43, Î42, Î40, Î41, Î39 a–b,
+  Î38 b, Î37 a–c, Î33, Î34. Pe larg: `biblioteca/INTREBARI.md`.

@@ -112,7 +112,7 @@ genurile, ce e nou față de 2023: B3, sesiunea următoare.
 4. Wikimanuale după regulă și după Î17 — întreg; întâi „Română”, „LaTeX”, „Analiză matematică”.
 5. Wikisource — după B3.
 
-## 10. Tura a optsprezecea (25 dec 2026, 12:36–14:00) — regulile §4 prin program, probele din nou
+## 10. Tura a optsprezecea (25 dec 2026, 12:36–12:55) — regulile §4 prin program, probele din nou
 Arhivele aduse din nou în sesiune (aceleași sume SHA-1 / SHA-256 ca în rețetă, MĂSURAT), desfăcute cu `desface --plin
 --formule latex` și `desface --wikitext` (`pachet_kronos` la `d3156d038`, neschimbat). Programul nou
 **`unelte/curata_mic`** (Rust, fără dependențe; martorul Python `retete/wikimedia-ro-mic/martor/martor_mic.py`): ieșirea
