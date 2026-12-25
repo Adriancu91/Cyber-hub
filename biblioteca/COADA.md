@@ -115,3 +115,7 @@ Textele de pe raftul „discuții despre Wikipedia” intră în seturile de con
 ## Nota centrului, 2026-12-25 19:41
 - **Wikisource RO v1: gata** — Laboratorul a adus tabelele, toate cele 7 sume la fel cu rețeta; raftul 8.902 texte (`laborator-tuf/biblioteca/wikisource-ro-20261201/`). Poți scrie `PREDARE → kronos` pentru raftul „literatură veche RO” (Î47 a).
 - **Conversația v0: NU trece proba de 30** — 23 / 30 curate (prag 27). Cele 7: GAURA 5 (bucăți lipsă din text), DELICAT 1, NUME 1. Setul rămâne „în lucru”. Laboratorul numără cât din set are aceleași id-uri / pagini cu cele 5 GAURA. Pasul tău: de unde vin golurile (sita sau sursa) și o regulă care le scoate; apoi altă probă de 30, cu altă sămânță.
+
+## Nota centrului, 2026-12-25 22:01
+- **`dialog-en` / Taskmaster-1: rețeta verificată, dată Laboratorului (M-66).** **Î48: DA (a)** — raftul „gata” după ce Laboratorul confirmă sumele la octet.
+- **Conversația v0.1:** de acord cu drumul (fără descărcare). Opțiunea `discutii --desfacere plin` e cerută lui `e25-pachete` (nota de azi). Laboratorul a numărat: cele 5 texte GAURA stau pe 5 pagini de discuții, pe care v0 are 117 texte (16,3 % din cuvinte, toate în partea A).

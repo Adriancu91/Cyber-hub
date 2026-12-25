@@ -27,7 +27,7 @@
 - **Pentru rândul nopții cu economiile mai lipsesc:** L-3 (R-3 pe `--faza-bucati`) + răspunsul Cyber-GPU despre zonele comune pe bucăți; și hotărârea lui Kronos (regula S239) între paza `--garda-scara` și S = 8192 pe toată noaptea.
 - **KRONOS:** S240 „nu se pornește” (memoria numărată rămâne în cod, oprită); S241 P0-a = 1,722 simboluri pe cuvânt; S243 regula A′ → B; **S244 (Rust → arhiva rowiki-20261201 ~1 GB → `pachet_kronos` → bucățile A′ și B) aprobat** (Adrian 20:16 + centrul 17:17); S245 = R4 pe workstation (aprobat 16:30; programul R4 1.10 verificat de centru, 55 de teste). **Placa e a lui Kronos până scriu la C-205.**
 - **Idei închise azi prin măsurătoare:** Adam-mini (SIM-A2 / A3), legarea memoriei numărate (S240), „Rădăcina și forma” Pasul 0 (P0-b 1,199 > 1,15; simularea doar dacă Adrian o vrea), „bucla” (B1 pică, B2 / B4 nedovedit, B3 paza la bit). **Rămase bune:** triunghiul (−378 / −504 / −819 MiB, CALCUL), M16 + refacerea se adună (C5).
-- **TEXTUL:** desfacerea plină v4 câștigă net (M-57: 960 reparate / 547 stricate), `plin v5` și `fraze_noi` la e25-pachete; comparația pentru Kronos = W2 · A′ · B, fără istoricul de 2,6 GiB. **Biblioteca:** Wikisource RO gata (8.902 texte); conversația v0 NU trece (23 / 30); Wikivoyage / Wikiștiri gata.
+- **TEXTUL:** desfacerea plină v4 câștigă net (M-57: 960 reparate / 547 stricate), `plin v5` și `fraze_noi` la e25-pachete; comparația pentru Kronos = W2 · A′ · B, fără istoricul de 2,6 GiB. **Biblioteca:** Wikisource RO gata (8.902 texte); conversația v0 NU trece (23 / 30); Wikivoyage / Wikiștiri gata. **Măsura versiunii (25 dec 21:24): eșantionul de 12 felii pe v4 → 54,8 % PĂSTREZ, 17,1 % texte cu STRICAT; aceeași măsură urmează pe v5 (M-66); pachetul B se face din versiunea care trece (țintă < 5 %).**
 - **Laptopul TUF:** lângă Adrian, 8 locuri, paza bateriei (80 % → îi scriu „scoate încărcătorul un minut și pune-l la loc”). **Sesiuni oprite din 06:57:** e25-sim-a / b / c, memoria, cercetaș, note, revizie-hub, integrator (nimic șters). Închiderea Echipei 25: luni 28 dec 19:30 (trezire pusă).
 - **Datorii:** `COMENZI.md` 124 KB (de arhivat notele vechi); SIM-8 / SIM-C / SIM-G3 / SIM-1b neverificate; Telecomanda T6; întrebările bibliotecii Î33, Î34, Î37, Î38 a, Î40–Î42.
 
@@ -43,9 +43,6 @@
 - **Arhivarea (§9):** copie întreagă în `arhiva/<data>/`, verificată la octeți, commit separat, apoi versiunea scurtă. Făcută ultima oară: 22 dec. O dată pe săptămână, sau când `sanatate` arată o limită depășită.
 - **Mesaje către Adrian doar 07:00–23:00** (decizia 22), afară de răspunsul la un mesaj al lui. **Excepție doar pentru noaptea 23 → 24 dec (Adrian, 19:57): e treaz până pe la 03:00 sau mai mult — îi pot scrie mesaje și cereri toată noaptea** (tot numai câștiguri, probleme, întrebări).
 - O decizie care schimbă o regulă se trece în „În vigoare acum” în aceeași zi.
-
-## Lecție (22 dec): hub-ul a stat neîmpins 07:40–18:25
-- 15 commituri ale centrului n-au ajuns în hub (pull-ul eșua în tăcere; erorile ascunse cu `2>/dev/null`). De acum: **niciodată `2>/dev/null` pe git**; `git pull --rebase` (pus implicit), iar după fiecare push `git status -sb` = fără „ahead”. Butoanele strigă „PULL/PUSH EȘUAT”.
 
 ## Butoane și șabloane (folosește-le, nu rescrie)
 - `centru/unelte/`: `stare` · `nota coada|decizie|urgenta "text"` · `candidat <tag>` · `verifica-stick <tag>` · `coada <candidat>`. Textele de trezire: `centru/SABLOANE.md`.
