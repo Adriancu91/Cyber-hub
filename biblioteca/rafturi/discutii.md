@@ -344,6 +344,18 @@ cu greșeli de om (mulți vorbitori nenativi: „cupon”, „enjine”); 0 băn
 Recomand **da**, dar hotărârea e a centrului: prima probă singură e sub prag. Rețeta (sub 1 GB, licența citită):
 `retete/dialog-en/RETETA-TM1.md` → `PREDARE → centru`.
 
+### 8d. Taskmaster-1 scris: GATA (Î48 a; tura a douăzeci și una, 26 dec 2026, 00:45)
+**Sumele Laboratorului** (`laborator-tuf/biblioteca/dialog-en/taskmaster-1/sume.txt`, 25 dec 22:45, hub `45c775d81`):
+cele 5 fișiere ale sursei și cele 3 ale ieșirii (`dialoguri.jsonl` `7c05e8da…ae7dd`, `numaratori.json` `2fdb5c08…7ad7`,
+`oprite.tsv` `5db5abcb…d56607`) **la octet cu `retete/dialog-en/RETETA-TM1.md`**; `numaratori.json` de pe TUF e la fel
+cu cel din rețetă (4.295 de dialoguri, 93.757 de rostiri, 769.903 de cuvinte); `cmp` cu martorul Python „la fel”; 4
+teste verzi (comparat de mine, 26 dec 00:42). **Î48: DA (a)** (nota centrului 25 dec 22:01) → raftul e gata.
+**PREDARE → kronos (prin centru):** raftul `dialog-en` „Taskmaster-1 scris” — `raft/dialoguri.jsonl` pe TUF
+(`<biblioteca-kronos>/dialog-en/taskmaster-1/`), **engleză**, CC BY 4.0 (numele celor 7 autori și licența în `README.md`,
+ținut lângă date — cerința licenței, se duce mai departe cu orice copie); dialoguri scrise de oameni în joc de rol
+(client–asistent, pe 6 feluri de sarcini). Probe 26 + 29 / 60 (91,7 %). De știut la filtru: e text de dialog la comandă
+(nu conversație liberă), cu doză mică într-un set; întâietatea rămâne româna.
+
 ## 9. Golurile din setul „conversație în română” v0 (tura a douăzecea, 25 dec 2026, 20:37–20:47)
 **De ce:** proba de 30 a Laboratorului pe `set.jsonl` (M-64, 18:56) a dat 23 / 30 curate (prag 27); **5 din cele 7 au
 `SEMN · GAURA`** („bucăți lipsă din text”). Nota centrului (19:41): de unde vin golurile — sita sau sursa — și o regulă
@@ -404,3 +416,24 @@ rămân 23 / 25 curate = 92 %: pragul se poate atinge, dar la limită — NUME �
   (`retete/conversatie-ro/RETETA.md` §„v0.1”), apoi proba de 30 cu sămânța 20261227.
 - **Pentru v1:** firele de pe listă **fără `[…]` în forma plină** (în probă 6 din 17) se pot întoarce la citit în forma
   plină și adăuga; cele cu `[…]` așteaptă reparațiile de mai sus.
+
+## 9b. Opțiunea `discutii --desfacere plin` încercată (tura a douăzeci și una, 26 dec 2026, 00:38–00:50)
+`e25-pachete` a dat opțiunea (`RULARE-TUF.md` §O3, `DISCUTII.md` §9, `plin v6`, hub `e2bfe2263`). Am construit-o **neschimbată**
+(în afara hub-ului) și am rulat-o pe aceleași 5 fluxuri de probă (aduse din nou cu `proba/aduce_discutii.sh`, cele 5 sume
+la fel). MĂSURAT:
+- fără opțiune: `fire.jsonl` **la octet cu desfacerea veche din §9** (`cd916452…`); cu `--desfacere plin --formule latex
+  --cod pastrat`: 86 de fire, 470 de replici (aceleași), manifestul scrie `plin v6`; câmpurile în afară de texte (id,
+  pagină, an) la fel pe toate cele 86; titlurile la fel pe toate cele 86;
+- `gauri_fire` pe cele două: **17 / 86 fire (19,77 %), 45,25 % din cuvinte, 26 de texte schimbate, 0 cu alt număr de
+  replici, 11 fire cu 23 de `[…]` rămase** — **exact** cifrele din §9 (atunci cu copia mea); lista de 17 id-uri la fel.
+  Deci unealta și opțiunea se potrivesc, iar regula scrisă înainte se poate rula cum e.
+- Pe toată arhiva, `e25-pachete` a MĂSURAT **2.131 / 9.230 fire cu alt text (23,1 %)**: în predicția mea de 12–28 %.
+  Cuvintele și pierderea părții A le dă abia rularea pe TUF.
+**Unealta: `aduna_set` 0.3.1** — `gauri_fire` numără acum și firele cu **alt titlu** (`fire_cu_alt_titlu`,
+`fire_doar_cu_alt_titlu`), **fără să le pună pe listă**: titlul nu era în regula scrisă înainte; dacă pe TUF iese peste
+0, hotărăște centrul. Proba cap-coadă are un al cincilea fir inventat pentru asta; 11 teste + „proba trece”; pe fluxuri 0 / 0.
+**Ce n-a venit (pentru v1, nu pentru v0.1):** `{{f|X}}` / `{{tl|X}}` → `{{X}}`, `{{ill2|A|…}}` → `A`, `[http://…]` fără
+etichetă → adresa (cererea din §9). Pe fluxuri rămân aceleași 23 de `[…]` în 11 fire. Pentru v0.1 nu contează (firele cu
+gaură ies oricum); pentru întoarcerea lor la citit în v1, cererea rămâne la `e25-pachete`, prin centru.
+**PREDARE → centru (fără descărcare):** `retete/conversatie-ro/RETETA.md` §„v0.1”, acum cu comanda din §O3, sumele și
+verificările.

@@ -65,15 +65,19 @@ până B ≤ 10 % în simboluri. Se scrie în hub doza folosită.
   pentru centru (punctul 8), nu o hotărâre a mea.
 - `afara.tsv` rămâne pe TUF (are id-uri de fire; fără text).
 
-## v0.1 — fără găurile desfacerii (25 dec 2026 seara; `rafturi/discutii.md` §9)
+## v0.1 — fără găurile desfacerii (25 dec 2026 seara; `rafturi/discutii.md` §9; **gata de rulat din 26 dec**, §9b)
 Proba de 30 a lui v0 a picat (23 / 30; 5 `GAURA`): firele citite pe 24 dec au fost desfăcute cu desfacerea veche, care
-pierde fără urmă șabloanele, formulele și codul. **Așteaptă** opțiunea `discutii --desfacere plin` a lui `e25-pachete`
-(cerută prin centru). **Nicio descărcare** (arhiva `rowiki-20261201` e pe TUF); câteva minute de procesor.
+pierde fără urmă șabloanele, formulele și codul. Opțiunea `discutii --desfacere plin` a venit de la `e25-pachete`
+(`echipa-25/e25-pachete/RULARE-TUF.md` §O3, `DISCUTII.md` §9, `plin v6`, hub `e2bfe2263`). **Nicio descărcare** (arhiva
+`rowiki-20261201` e pe TUF); ~2,5 min pentru pasul a, câteva secunde pentru restul.
 ```sh
 P=<hub>/echipa-25/e25-pachete/pachet_kronos; B=<hub>/biblioteca/unelte; D=<dosarul setului v0>; V=<dosarul fire.jsonl de pe 24 dec>
-(cd $B/aduna_set && cargo build --release --offline && sh tests/proba/ruleaza.sh)          # „proba trece” (0.3.0)
-# a. aceeași arhivă, aceleași opțiuni ca pe 24 dec, doar desfacerea plină (formule LaTeX, cod păstrat)
-$P/target/release/discutii --arhiva <aceeași arhivă> --sha256-sursa <aceeași sumă> --desfacere plin     --formule latex --cod pastrat --iesire $D/fire_plin
+A=<aceeași arhivă ca pe 24 dec>; S=<aceeași sumă>
+(cd $P && cargo build --release --offline && cargo test --release --offline --test discutii)    # verzi
+(cd $B/aduna_set && cargo build --release --offline && cargo test --release --offline && sh tests/proba/ruleaza.sh)  # „proba trece” (0.3.1)
+# a. = §O3 din RULARE-TUF: aceeași arhivă, doar desfacerea plină (formule LaTeX, cod păstrat)
+$P/target/release/discutii --arhiva $A --sha256-sursa $S --desfacere plin --formule latex --cod pastrat --iesire $D/fire_plin
+sha256sum $V/fire.jsonl $D/fire_plin/fire.jsonl     # 0255dbad… (cel citit) și 6b7a13d0… (plin, MĂSURAT de e25-pachete)
 # b. lista găurilor: firele cu cel puțin un text altfel decât cel citit
 $B/aduna_set/target/release/gauri_fire --vechi $V/fire.jsonl --plin $D/fire_plin/fire.jsonl --iesire $D/gauri
 # c. setul din nou: ca pasul 4, plus --gauri
@@ -81,11 +85,20 @@ $B/aduna_set/target/release/aduna_set --citit <feliile> --verdicte <aceleași> -
     --sita $D/sita/sita.tsv --examene $D/examene_ids.txt --gauri $D/gauri/gauri.txt --doza 10 --saminta 20261225 --iesire $D/set-v01
 # d. simbolurile A și B (ca pasul 5); e. proba de 30, sămânța 20261227, pe set-v01/set.jsonl (un cititor, CITITOR.md)
 ```
-**Cum se verifică:** `gauri_fire` cod 0 (4 = un id doar într-un fișier: altă arhivă sau alte opțiuni → oprire);
-`id_doar_vechi` = `id_doar_plin` = 0; `fire` = 9.230; în `set-v01/numaratori.json`: `gauri_pe_lista` = `fire_cu_gaura`;
-**cele 5 fire `GAURA` ale probei vechi sunt toate în `gauri.txt`** (dacă nu, oprire și scris centrului). Predicția și
-regula de judecată: `rafturi/discutii.md` §9. În hub vin `gauri/numaratori.json`, `set-v01/numaratori.json`, simbolurile
-și numărătoarea probei; `gauri.txt` rămâne pe TUF (id-uri de fire).
+**Cum se verifică (o abatere = oprire și scris centrului):**
+- `discutii`: 9.230 de fire; în `fire_plin/manifest.json`, `"desfacere"` începe cu `pachet_kronos::plin v6` și scrie
+  `formule: latex; cod: pastrat`; `fire.jsonl` = `6b7a13d0…` (dacă suma e alta dar firele 9.230 și id-urile la fel, se
+  merge mai departe și se scrie suma în manifest: suma plinului e a lui `e25-pachete`, nu a mea);
+- `gauri_fire` cod 0 (4 = un id doar într-un fișier: altă arhivă sau alte opțiuni → oprire); `id_doar_vechi` =
+  `id_doar_plin` = 0; `fire` = 9.230; `fire_cu_alt_numar_de_replici` = 0 (`DISCUTII.md` §9: același număr de replici);
+- `fire_cu_gaura` ≈ **2.131** (cât a MĂSURAT `e25-pachete` pe aceeași arhivă: „2.131 de fire au alt text”, poate cu
+  titlurile socotite; o abatere mică se scrie în hub, fără oprire; peste 2.131 + titlurile schimbate → oprire);
+  `texte_schimbate` ≈ 3.265; `fire_doar_cu_alt_titlu` se scrie în hub — dacă e peste 0, hotărăște centrul (titlul nu e în regulă);
+- în `set-v01/numaratori.json`: `"program": "aduna_set 0.3.1"`, `gauri_pe_lista` = `fire_cu_gaura`;
+- **cele 5 fire `GAURA` ale probei vechi sunt toate în `gauri.txt`** (dacă nu, oprire și scris centrului).
+Predicția și regula de judecată: `rafturi/discutii.md` §9 (scrise înainte); §9b (ce s-a încercat pe cele 5 fluxuri). În
+hub vin `gauri/numaratori.json`, `set-v01/numaratori.json`, simbolurile și numărătoarea probei; `gauri.txt` rămâne pe TUF
+(id-uri de fire).
 
 ## Ce urmează (v1)
 - `anonimizeaza` (`echipa-25/e25-pachete/ANONIM.md`, `RULARE-TUF.md` §C) pe aceeași arhivă → firele `SEMN · NUME`
