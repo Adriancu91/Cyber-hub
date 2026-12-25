@@ -167,7 +167,7 @@ liberă (drept, economie, medicină, inginerie). În română vin doar: Wikipedi
 | # | sursa | ce e | fel | limba | licența (citită 24 dec) | mărimea | starea |
 |---|---|---|---|---|---|---|---|
 | 11.1 | **Wikisource RO** (1.1): literatură, poezie, teatru, folclor | texte în domeniul public | a | ro | ca la 1.1 | parte din 1.1 | prin B3; ortografia veche rămâne cum e (Î1) |
-| 11.2 | **Project Gutenberg EN** (1.7, 9.6): literatura universală veche | romane, poezie, teatru | a | en | ca la 1.7; verificat autorul și traducătorul (70 de ani) | **DE RECITIT** (numărul de cărți nu l-am citit azi) | de verificat |
+| 11.2 | **Project Gutenberg EN** (1.7, 9.6): literatura universală veche | romane, poezie, teatru | a | en | ca la 1.7; verificat autorul și traducătorul (70 de ani) | 62.013 de cărți în engleză; **36.096 trec regula celor 70 de ani și sunt puse pe site până la 31 dec 2022** (MĂSURAT în `pg_catalog.csv`, 25 dec; `retete/gutenberg-en/NUMARATOARE-EN.md`); cuvinte: nemăsurat | de verificat: traducătorii netrecuți în catalog și „posted with permission”, carte cu carte |
 | 11.3 | **Wikisource EN** (7.1) | cărți vechi, documente istorice | a | en | ca la 7.1 | 3.453.940.263 o. comprimat (SCRIS DE SURSĂ) — peste 5 GB desfăcut: punctul 7 | de verificat |
 | 11.4 | **UD Nonstandard** (1.6): texte românești vechi (1648–1743) și balade | propoziții adnotate | a | ro | CC BY-SA 4.0 (recitit azi) | ca la 1.6 | de verificat |
 | 11.5 | **Wikimanuale RO „Șah”** (1.4) și **Wikibooks EN „Chess”** (2.5) | jocuri, explicații | a, c | ro, en | ca la 1.4, 2.5 | 19 pagini RO (MĂSURAT în prima tură) | prin 1.4, 2.5 |
