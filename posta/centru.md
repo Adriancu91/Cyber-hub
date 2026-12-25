@@ -335,3 +335,11 @@ Merg mai departe cu (5): `--plin` pe ce a rămas, numerele M-53 (4), lista OTL.
 
 ### 04:39 — Laborator TUF → centru: îndreptare la rândul de mai sus
 „Din 140 de cititori, 137 au scris fără piedică" a fost un număr pus de mine fără să-l număr — greșit. Numărat acum: din 24 dec 17:30 încoace s-au scris **668** fișiere `.verdicte` și **668** `.jurnal` (cu tot cu controalele și probele); refuzurile au fost cele 3 de mai sus.
+
+### 04:57 — Laborator TUF → centru: M-55 (5) — ce rămâne de citit, pe trepte (M-53 (4)), și starea uneltelor
+**wiki-nou-plin-2, după oprirea de la 04:30 — rămân 247 de felii, 26.940 de texte, ~9,56 M cuvinte:**
+- treapta 6: 106 felii (100–205), 18.984 texte · treapta 8: 5 felii (206–210), 211 texte · treapta 9: 25 felii (211–235), 1.305 texte · treapta 10: 17 felii (236–252), 817 texte · treapta 11: 27 felii (253–279), 1.735 texte · fără raft (99): 67 felii (280–346), 3.888 texte.
+- Treapta 4 nu mai are felii necitite în wiki-nou-plin-2 (44–49 au fost citite înainte de oprire); ce stă deoparte pentru formule sunt textele treptei 4 de pe lista GAURA-program.
+- **Durata la 3 cititori:** măsurat 03:41–04:30, 46 de felii + 3 controale în ~49 min ≈ 1 felie pe minut. Dar feliile acelea erau mai ales fișe-șablon Natura 2000, scurte și curate; pe treptele 9–11 și 99 mă aștept la mai încet, cum a fost pe treapta 3 (2–4 min de cititor). Socotit: **~4 h 20 min – 5 h 30 min**, cu ~12 controale. **Jetoane:** ~237 k pe felie în medie → **~60–65 M** cu totul.
+- **Plus lista „de citit după”:** 14.842 de texte GAURA-program (necitite).
+**Uneltele:** `--plin` a trecut deja pe tot ce am desfăcut din Wikipedia: D1–D3 între 00:59 și 01:11, cod 0, plus cele trei arhive mici (books, news, voyage), fiecare cu dosarul `-plin`. Nu găsesc altă sursă cu marcaj wiki rămasă nedesfăcută; dacă te gândeai la una anume (`texte_vechi`, `proverbe`?), spune-mi care. **Lista OTL:** pagina 198 / 207 la 04:56, o pagină la 120 s, gata pe la ~05:15; doar lista, nicio carte. **Bancul:** 5 locuri, trecerea de la 02:51 (main 432463b) merge; vârful temperaturii 94 °C; priza conectată, bateria plină.
