@@ -32,6 +32,7 @@
 //!   `[Figure…]` și `[Picture…]` ies ca desenele;
 //! - **G8c** de la titlul indicelui de la sfârșit (`INDEX`) până la capăt, totul iese; **G15** paragrafele scurte care
 //!   nu sunt text (rânduri de cuprins sau de indice, un număr singur, „By G. Name”, o bucată începută cu literă mică) ies;
+//! - **G16** (`--g16`, oprită implicit): titlul gol al unei liste de desene și trimiterile de bibliografie scurte ies;
 //! - **G14** semnele de pagină ale fișierelor vechi (`<p 37>`) ies, cu lipirea cuvântului rupt în jurul lor;
 //! - **G12** paragraful care anunță un tabel sau un desen scos (se termină în `:` sau fără semn de sfârșit) iese;
 //! - **G13** paragraful care trimite la un desen (`the diagram`, `in the illustration`; **G13b** „Diagram” cu literă
@@ -66,6 +67,7 @@ pub struct Num {
     pub g7g_note_margine: usize,
     pub g8c_indice_final: usize,
     pub g15_scurte: usize,
+    pub g16_resturi: usize,
 }
 
 impl Num {
@@ -78,7 +80,7 @@ impl Num {
         self.g13_trimite_la_desen += o.g13_trimite_la_desen;
         self.g7e_transliterari += o.g7e_transliterari; self.g14_semne_pagina += o.g14_semne_pagina;
         self.g7g_note_margine += o.g7g_note_margine;
-        self.g8c_indice_final += o.g8c_indice_final; self.g15_scurte += o.g15_scurte;
+        self.g8c_indice_final += o.g8c_indice_final; self.g15_scurte += o.g15_scurte; self.g16_resturi += o.g16_resturi;
     }
 }
 
@@ -450,11 +452,37 @@ pub fn trimite_la_desen_strans(p: &str) -> bool {
     p.split(|c: char| !c.is_alphabetic()).any(|x| x == "Diagram" || x == "Diagrams")
 }
 
+const TITLURI_GOALE: &[&str] = &["ILLUSTRATIONS", "LIST OF ILLUSTRATIONS", "ILLUSTRATION", "LIST OF PLATES", "PLATES", "FRONTISPIECE", "FULL-PAGE ILLUSTRATIONS", "ILLUSTRATIONS IN COLOUR", "ILLUSTRATIONS IN COLOR"];
+
+/// **G16** (`--g16`, oprită implicit; proba din 25 dec 08:45, `rafturi/gutenberg-en.md` §5 B): paragraful scurt (sub 25
+/// de cuvinte) rămas fără conținut după scoaterea listelor:
+/// - (a) titlul unei liste de desene, singur (`ILLUSTRATIONS`, `LIST OF PLATES`; cu sau fără punct);
+/// - (b) o trimitere de bibliografie: are `p.` / `pp.` urmat de o cifră și cel puțin trei cuvinte terminate în punct
+///   (`Vol.`, `II.`, `435.`), iar niciun cuvânt de peste 3 litere scris doar cu litere mici nu e verb de legătură
+///   (`is`, `was`, `are`, `were`, `has`, `have`, `had`) — o propoziție adevărată cu „p. 12” rămâne.
+pub fn g16_rest(p: &str) -> bool {
+    if cuvinte(p) >= 25 { return false; }
+    let t = p.trim().trim_end_matches('.').trim_end_matches(':');
+    if TITLURI_GOALE.contains(&t) { return true; }
+    let w: Vec<&str> = p.split_whitespace().collect();
+    let mut pag = false;
+    for i in 0..w.len() {
+        if (w[i] == "p." || w[i] == "pp." || w[i] == "P." || w[i] == "Pp.") && i + 1 < w.len() && w[i + 1].chars().next().map(|c| c.is_ascii_digit()).unwrap_or(false) { pag = true; }
+    }
+    if !pag { return false; }
+    let puncte = w.iter().filter(|x| x.ends_with('.')).count();
+    let verb = w.iter().any(|x| { let y = x.trim_matches(|c: char| !c.is_alphabetic()); matches!(y, "is" | "was" | "are" | "were" | "has" | "have" | "had") });
+    puncte >= 3 && !verb
+}
+
 /// O carte întreagă → paragrafele păstrate (fără G9, care se face peste toate cărțile, în program).
 pub fn carte(text: &str) -> (Vec<String>, Num) { carte_cu(text, false) }
 
 /// Ca [`carte`]; `g13_strans` = varianta G13n în locul lui G13.
-pub fn carte_cu(text: &str, g13_strans: bool) -> (Vec<String>, Num) {
+pub fn carte_cu(text: &str, g13_strans: bool) -> (Vec<String>, Num) { carte_cu2(text, g13_strans, false) }
+
+/// Ca [`carte_cu`]; `g16` = și regula G16 (oprită implicit).
+pub fn carte_cu2(text: &str, g13_strans: bool, g16: bool) -> (Vec<String>, Num) {
     let mut n = Num::default();
     let r = match corp(text) { Some(r) => r, None => { n.fara_semne = 1; return (Vec::new(), n); } };
     let mut tot = r.join("\n");
@@ -506,6 +534,7 @@ pub fn carte_cu(text: &str, g13_strans: bool) -> (Vec<String>, Num) {
         if vers { n.g3_versuri += 1; }
         if !p.is_empty() && (if g13_strans { trimite_la_desen_strans(&p) } else { trimite_la_desen(&p) }) { n.g13_trimite_la_desen += 1; continue; }
         if !p.is_empty() && scurt_fara_text(&p) { n.g15_scurte += 1; continue; }
+        if g16 && !p.is_empty() && g16_rest(&p) { n.g16_resturi += 1; continue; }
         if !p.is_empty() { out.push(p); ultim_pus = true; }
     }
     (out, n)

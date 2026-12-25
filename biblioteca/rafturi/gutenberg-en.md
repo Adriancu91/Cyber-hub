@@ -1,6 +1,6 @@
 # Fișa „Gutenberg EN pe rafturi” (catalog 11.2, cu 9.6; treptele 6, 7, 11)
 
-Scris de sesiunea `biblioteca`, 25 dec 2026, 08:36–09:30 (tura a șaisprezecea). Pagina pentru Adrian e §1; restul e pentru
+Scris de sesiunea `biblioteca`, 25 dec 2026, 08:36–08:55 (tura a șaisprezecea). Pagina pentru Adrian e §1; restul e pentru
 centru. **Raftul nu e „gata”**: e doar împărțirea pe rafturi după catalog, cu probele de așezare și o probă mică de text.
 Nicio carte adusă pe TUF; în hub nu e niciun text din cărți (doar numere, clase, subiecte, cifre).
 
@@ -80,12 +80,19 @@ de `gutenberg_text` (1 fără semnele de început/sfârșit, 1 sub 2.000 de cuvi
 
 **B. Textul (30 de paragrafe la întâmplare din cele 33 de cărți curățate):** **26 curate**, 4 cu resturi (două trimiteri
 de bibliografie, un titlu „ILLUSTRATIONS”, un rând de tipografie „NEW HAVEN:”), 0 altă limbă, 0 bănuială de text generat
-sau tradus automat, 0 dubluri, 0 greșite. **26/30 e sub 9/10** → raftul nu e gata. Regula de încercat data viitoare (în
-`gutenberg_text`, cu proba repetată): paragraful scurt care e doar un titlu cu majuscule, un loc de tipar urmat de „:” sau o
-trimitere „Vol. … p. …” iese. Nu o scriu acum: atinge unealta și cere martorul ei.
+sau tradus automat, 0 dubluri, 0 greșite. **26/30 e sub 9/10** → am scris regula **G16** în `gutenberg_text` (`--g16`,
+oprită implicit; testul `g16_resturi`; fără ea ieșirea e aceeași la octet: SHA-256 `a5191458…` în ambele rulări, MĂSURAT):
+titlul gol al unei liste de desene și trimiterile scurte de bibliografie (`p.` + cifră, trei cuvinte cu punct, fără verb) ies.
+Pe cele 35 de cărți scoate **130 de paragrafe, 1.115 cuvinte (0,05 %)**, MĂSURAT; din 30 de paragrafe scoase luate la
+întâmplare, 29 erau într-adevăr resturi (unul era o intrare de dicționar de argou cu trimitere).
+**Proba 2 (G16 pornită, alte 30 de paragrafe, sămânța 1608): 27 curate**, 3 cu resturi (un număr de capitol „XI.” singur;
+două cu marcajul `~cuvânt~` al unei cărți, dicționarul de argou 42108), 0 altă limbă, 0 generat sau tradus automat,
+0 dubluri, 0 greșite. Trei paragrafe sunt din *King John* după ediția din 1623, cu ortografia de atunci („haue”, „vp”):
+text adevărat, dar vechi — de ținut minte pentru treapta 7. **27/30 = 9/10:** pragul e atins pe probă; declararea raftului
+„gata” rămâne a centrului (punctul 8), după proba pe cărțile aduse pe TUF. De încercat: `~cuvânt~` → cuvânt (G0c).
 
 ## 6. Ce rămâne
 - **Î43** (părerea centrului): semnele (rase, sclavie, sex), vechimea științei, religia, revistele de umor din anii '20.
-- Regula de la §5 B în `gutenberg_text` și proba a doua; apoi rețeta de aducere pe TUF (peste 5 GB → aprobare, punctul 7),
+- G0c (marcajul `~…~`) și rețeta de aducere pe TUF (peste 5 GB → aprobare, punctul 7),
   în felii: întâi treapta 6 și 7 (mici), apoi literatura.
 - Ordinea de citire pentru cititori: treapta 7 întreagă (183 de cărți), treapta 6 întreagă; literatura doar pe probă.

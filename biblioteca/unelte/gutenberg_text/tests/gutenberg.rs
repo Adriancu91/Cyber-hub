@@ -95,3 +95,22 @@ fn g13_strans() {
     assert!(!t("It is, so to speak, the picture on the wall."));
     assert!(!t("The visual picture which each of us forms of this room"));
 }
+
+#[test]
+fn g16_resturi() {
+    // fragmente inventate de noi
+    assert!(g16_rest("ILLUSTRATIONS"));
+    assert!(g16_rest("LIST OF PLATES."));
+    assert!(g16_rest("Origin of Things, Vol. II. p. 435."));
+    assert!(g16_rest("Lectures, Leipzig, 1890, II. 12. Eng. Transl. London, 1891, II. p. 31."));
+    assert!(!g16_rest("The proof is given on p. 12 of the second volume."));
+    assert!(!g16_rest("DEAREST FATHER:"));
+    assert!(!g16_rest("Illustrations are rare in this little book."));
+    let carte = "x\n\n*** START OF THE PROJECT GUTENBERG EBOOK X ***\n\nILLUSTRATIONS\n\nA plain sentence of text stays here.\n\nOrigin of Things, Vol. II. p. 435.\n\n*** END OF THE PROJECT GUTENBERG EBOOK X ***\n";
+    let (p0, n0) = carte_cu2(carte, false, false);
+    let (p1, n1) = carte_cu2(carte, false, true);
+    assert_eq!(n0.g16_resturi, 0);
+    assert_eq!(n1.g16_resturi, 2);
+    assert_eq!(p1, vec![String::from("A plain sentence of text stays here.")]);
+    assert!(p0.len() >= 2);
+}
