@@ -1,1 +1,1 @@
-liber · terminat 2026-12-25 10:44 · următorul pas: aștept centrul (nota 09:47 predată: PENTRU-KRONOS-PLIN.md, w2_plin)
+ocupat · început 2026-12-25 11:04 · sarcina: nota 10:06 — stricăciunile noi ale desfacerii pline (steag gol, dublare, cap tabel rute, infocasetă) + PENTRU-KRONOS-PLIN.md · estimat gata: 12:30
