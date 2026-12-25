@@ -1,1 +1,1 @@
-liber · terminat 2026-12-25 10:15 · următorul pas: paza NaN după verdictul Cyber-GPU + regula Kronos S239 (nota 07:51); scenariile legărilor în tests/durate-ci.txt; verificat CI pe 722c034 (gh run list)
+ocupat · început 2026-12-25 10:36 · sarcina: predările noi (cyber-gpu / revizii / navigator) + paza NaN · estimat gata: 12:36
