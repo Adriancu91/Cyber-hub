@@ -1,1 +1,1 @@
-liber · terminat 2026-12-25 09:19 (sesiunea 505) · următorul pas: verdictul probei (b) --scara-513 8192 când vine raportul; apoi A / B-ul lui Kronos pentru --garda-scara (P3) și proba G1–G4; R3a la proba Z / O; R-3 pe bucăți doar cu nota centrului; R-V4a când vin rândurile M / Z / O cu rată fixă
+ocupat · început 2026-12-25 10:09 · sarcina: C-210 nota 10:05 (GARDA-REFACERE GR-1…GR-3 + NEFINIT-A, legate de paza P3) · estimat gata: 11:30
