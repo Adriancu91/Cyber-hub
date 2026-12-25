@@ -1,1 +1,1 @@
-liber · terminat 2026-12-25 12:40 (sesiunea 507) · următorul pas: verdictul probei (b) --scara-513 8192 când vine raportul; A / B-ul lui Kronos pentru --garda-scara + legarea OS cu GR-1…GR-8; apoi coada nr. 37 L-3 (R-3 pe planul pe bucăți, după R25-1) și nr. 35 (NEFINIT-A §5.4, R-8)
+liber · terminat 2026-12-25 12:11 (sesiunea 507) · următorul pas: verdictul probei (b) --scara-513 8192 când vine raportul; A / B-ul lui Kronos pentru --garda-scara + legarea OS cu GR-1…GR-8; apoi coada nr. 37 L-3 (R-3 pe planul pe bucăți, după R25-1) și nr. 35 (NEFINIT-A §5.4, R-8)

@@ -1,5 +1,5 @@
 # Stare: Cyber-GPU (`cyber-gpu`)
-**Actualizat:** 2026-12-25 12:40 (ora României) · **de:** sesiunea Cyber-GPU 507 (cloud, fără placă) — C-210 notele 10:37 / 11:54: verdictele probei M / Z / O / Z-R3 (`cand-834e`)
+**Actualizat:** 2026-12-25 12:11 (ora României) · **de:** sesiunea Cyber-GPU 507 (cloud, fără placă) — C-210 notele 10:37 / 11:54: verdictele probei M / Z / O / Z-R3 (`cand-834e`)
 
 ## Acum
 - **NaN, proba (a) pe placă (`cand-834c`; verdict `integrare/cyber-gpu/C-210/verdict_C-210_NaN_a_garda.md`, `935645f` predicțiile, `43c9d92` codul, T518 2/2 PROCESOR):** „mai jos” **DA** (straturile 1 și 0, `in_proj_bias`), capul **NU**, un singur micro-lot **NEDECIS** (unul din 0…2). **Suma pe coloane a deplasărilor NU e pricina** (f32, CITIT; ar cere > 1,1e35) — e plasa. Probabil **dS f16 × S în atenția înapoi**, un cap al stratului 1 (128 = q + k); stratul 0 prin K3 (dX pe 8 biți, scara 1,0 la maxim infinit). **Paza: P3** = pasul refăcut de la micro-lotul 0 la S / 2 (`ScaleGuard::after_norm_redo`; fără depășire = azi la bit) + rândul `qkv_columns` (dS / dO). **Proba (b) are rost: e următoarea.**
