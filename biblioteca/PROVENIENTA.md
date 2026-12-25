@@ -15,6 +15,7 @@
 | `retete/gutenberg-en/alege_pg.py` | martorul alegerii cărților din catalogul public al site-ului (subiecte, anii morții, data punerii pe site); rulat o dată, lista e fixă în rețetă | sesiunea `biblioteca`, 25 dec 2026 | doar Python standard |
 | `retete/logica-en/forallx-macrouri.tsv` | tabelul macrourilor cărții *forall x* (31 de rânduri) pentru R8 | sesiunea `biblioteca`, 25 dec 2026 | scris de mână după definițiile din `forallx.sty` (citit de mine), cu semnele LaTeX obișnuite care dau același simbol |
 | `retete/programare-en/glife-sicp.tsv` | tabelul celor 14 glife SICP (imagine → caracter) | sesiunea `biblioteca`, 24 dec 2026 | văzute de mine, cu contextul lor din carte |
+| `unelte/dialog_woz/` + `retete/dialog-en/martor/woz_martor.py` | dialogurile MultiWOZ 2.0 (regulile MW0–MW6, `rafturi/discutii.md` §7): citirea JSON după RFC 8259 (luată din `curata_refdesk`, tot a noastră), cheile de sus citite pe rând, spațiile ca `str.isspace` și vorbele întregi ca `\b` din Python, după documentația lor publică; teste pe dialoguri inventate | sesiunea `biblioteca`, 25 dec 2026 | formatul `data.json` descris în `README`-ul arhivei autorilor; martorul doar Python standard |
 
 Programele folosite, neschimbate: `echipa-25/e25-pachete/pachet_kronos` (`categorii`, `raft`). Fără cod luat din alte proiecte.
 Martorii în Python (citirea tabelului `category`, tăierea probei la granița unui flux bz2) au rămas în afara hub-ului.

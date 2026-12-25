@@ -26,9 +26,9 @@ Programele de probă (martori Python, doar pentru probă): `biblioteca/retete/di
 | D1 | **Reference desk EN, arhivele** (catalog 9.7) | întrebări de oameni, răspunsuri de voluntari, 7 birouri | CC BY-SA 4.0 + GFDL (`dumps.wikimedia.org/legal.html`); `en.wikipedia.org/robots.txt` (citit, SHA-256 `be5b5eed…`) **oprește programele pe `/w/` și `/api/`** → se ia doar din arhivă (dumps), nu din site | **41.413 pagini de arhivă**, din care **36.180 până în 2022** (MĂSURAT: indicii arhivei `enwiki-20261201-pages-articles-multistream`, citiți în flux, nepăstrați); pe birouri: Humanities 6.885, Science 6.630, Language 6.089, Miscellaneous 5.903, Computing 5.752, Entertainment 5.326, Mathematics 4.822. Pe o probă de 10 pagini: 16,4 KB de marcaj pe pagină → **~590 MB marcaj, ~430 MB text după curățare** (SOCOTIT, probă mică) | semnături, IP-uri, nume în text; citate lungi din alte site-uri; sfaturi medicale (vezi §3) |
 | D2 | **Discuțiile articolelor Wikipediei EN** (spațiul 1) | discuții despre conținut, pe toate subiectele, și cele de științe, matematică, inginerie | ca D1 | `pages-meta-current` = 46.946.004.737 o. față de 26.008.885.529 la `pages-articles` (SCRIS DE SURSĂ, `dumpstatus.json` 20261201) → diferența, **~20,9 GB comprimat**, are discuțiile și paginile utilizatorilor (SOCOTIT) | peste 5 GB → **Î25**; forma veche se oprește după ianuarie 2027 |
 | D3 | **Python PEP-urile** (catalog 12.4) | propuneri de proiectare cu motivul, obiecțiile și ideile respinse | fiecare PEP are paragraful lui „Copyright”; PEP 1 cere „domeniul public sau CC0-1.0” (`peps.python.org/pep-0001/`, citit); `peps.python.org/robots.txt` nu există (404); lista `peps.python.org/api/peps.json` | **750 de PEP-uri, 603 făcute înainte de 2023** (MĂSURAT din listă); proba de 30: ~2.700 de cuvinte pe PEP → **~1,6 mil. cuvinte** în cele 603 (SOCOTIT) | **proba de 30: 28 au „public domain” / CC0, 2 n-au niciun paragraf de licență** (211, 217) → afară |
-| D4 | **Taskmaster-1, -2, -3** (Google) | dialoguri pentru o sarcină (comenzi, bilete, rezervări): T-1 13.215 (scrise de un om pentru ambele părți + vorbite între doi oameni), T-2 17.289 (vorbite între doi oameni), T-3 23.757 (scrise de un om) — SCRIS DE SURSĂ | „Creative Commons Attribution 4.0” (fișa setului pe Hugging Face, a organizației lor: `huggingface.co/datasets/google-research-datasets/taskmaster1`, `…2`, `…3`, README, „Licensing Information”). Depozitul lor de pe GitHub **nu l-am putut citi** (sesiunea nu are voie pe alte depozite) → **DE RECITIT** | nemăsurat | oameni plătiți să scrie; **la T-1, partea vorbită a fost transcrisă de un al doilea grup de oameni** și apoi verificată de greșeli (lucrarea lor, `arxiv.org/abs/1909.05358`, §3.2, citită); la T-2 aceeași metodă e doar presupusă → DE RECITIT; părțile de test afară |
+| D4 | **Taskmaster-1, -2, -3** (Google) | dialoguri pentru o sarcină (comenzi, bilete, rezervări): T-1 13.215 (scrise de un om pentru ambele părți + vorbite între doi oameni), T-2 17.289 (vorbite între doi oameni), T-3 23.757 (scrise de un om) — SCRIS DE SURSĂ | „Creative Commons Attribution 4.0” (fișa setului pe Hugging Face, a organizației lor: `huggingface.co/datasets/google-research-datasets/taskmaster1`, `…2`, `…3`, README, „Licensing Information”). Depozitul lor de pe GitHub **nu l-am putut citi** (sesiunea nu are voie pe alte depozite) → **DE RECITIT** | nemăsurat | oameni plătiți să scrie; **la T-1, partea vorbită a fost transcrisă de un al doilea grup de oameni** și apoi verificată de greșeli (lucrarea lor, `arxiv.org/abs/1909.05358`, §3.2, citită); la T-2 aceeași metodă e doar presupusă → DE RECITIT; părțile de test afară — **§8 (25 dec):** licența citită, TM-1 scris măsurat și probat; **date despre oameni → Î40** |
 | D5 | **QuAC** (2018) | 13.594 de dialoguri, 98.407 întrebări: un om întreabă, altul răspunde cu bucăți din Wikipedia | „distributed under the CC BY-SA 4.0 license” (`quac.ai`, citit) | train 68.114.819 o., val 8.929.167 o. (SCRIS DE SURSĂ, antetele fișierelor, 2018) | răspunsurile sunt **text copiat din Wikipedia EN** (se suprapun cu ea); **cele mai multe secțiuni sunt despre oameni** (biografii) → punctul 2, **Î26** |
-| D6 | **MultiWOZ** | ~10.000 de dialoguri de turism între doi oameni | **DE RECITIT**: pagina proiectului e pe GitHub (necitibil aici); copia de pe Hugging Face (`pfb30/multi_woz_v22`) e a altcuiva și scrie Apache-2.0 | nemăsurat | nu intră în nicio rețetă până nu citesc pagina lor |
+| D6 | **MultiWOZ** | ~10.000 de dialoguri de turism între doi oameni | **MIT** (fișierul `LICENSE` al depozitului autorilor, citit 25 dec) | 10.438 de dialoguri, 1.885.782 de cuvinte (MĂSURAT, 2.0) | **§7**: probat, unealta `dialog_woz`, rețeta W1 (**Î39**) |
 | D7 | **ParlaMint-GB** (dezbaterile Parlamentului britanic) | discursuri reale, transcrise de stenografi | CC BY 4.0 (`hdl.handle.net/11356/2004`, citit); varianta „tradusă automat în engleză” a celorlalte țări **nu se ia** | 520,04 MB arhiva (SCRIS DE SURSĂ) | politică (punctul 3); oamenii sunt parlamentari (oameni publici) → doar catalogat, **Î27** |
 
 ## 3. Proba de 30 pe Reference desk (citită de mine, cuvânt cu cuvânt)
@@ -187,8 +187,8 @@ punctul 2); dacă se vor pierde prea multe fire de la Computing, o îndreptare a
 3. **Reference desk (D1)**, după Î24 și proba a doua — vine din arhiva `pages-articles` EN (26 GB): **nu o aduce
    nimeni întreagă**; propun ca Laboratorul să ia doar bucățile bz2 ale celor 41.413 pagini, după lista de mai sus
    (~4 MB pe bucată, multe pagini într-o bucată; mărimea exactă o măsor la rețetă). Citit întreg de cititori.
-4. **Taskmaster (D4)**, după ce recitesc pagina lor (licența și cum s-au transcris dialogurile vorbite).
-5. **QuAC (D5)**, după Î26. **MultiWOZ (D6)** după ce citesc pagina lor. **ParlaMint-GB (D7)** și **discuțiile EN (D2)**
+4. **Taskmaster (D4)**: TM-1 scris după Î40 (§8); TM-1 vorbit de probat; TM-2 afară până citesc cum s-a transcris; TM-3 de măsurat.
+5. **MultiWOZ (D6)**: rețeta W1 gata (§7, Î39). **QuAC (D5)**, după Î26. **ParlaMint-GB (D7)** și **discuțiile EN (D2)**
    doar dacă hotărăște centrul (Î27, Î25).
 
 ## 5. Ce n-am găsit / ce rămâne gol
@@ -213,3 +213,78 @@ firele și pe cele `INTERN`) — în hub vine doar `numaratori.json`.
 `citire.md`), trec sita **între 35 % și 65 %**; motivul cel mai des la cele oprite: `JARGON`. Regula de judecată: sub
 20 % trecute → sita e prea aspră, o îndrept; peste 80 % → prea slabă (la proba mea de 30, ~9 din 25 erau doar jargon),
 o îndrept. În ambele cazuri, proba de 30 citită de mine pe cele trecute: cel puțin 27 din 30 să fie schimburi bune.
+
+## 7. MultiWOZ 2.0 (D6) — rețeta W1 (25 dec 2026, 05:36–06:10)
+**Licența:** `LICENSE` din depozitul autorilor (`github.com/budzianowski/multiwoz`, citit azi; SHA-256 `d84d5c02…`) =
+MIT, „Copyright (c) 2019 Paweł Budzianowski”; `README`: „human-human written conversations” (Wizard-of-Oz, 2018) și
+„released … under the MIT License”. Ca la Î31: licență de program pusă limpede pe tot depozitul, cu datele → da, cu
+textul licenței ținut lângă sursă. **Cine a scris:** doi oameni, prin tastatură (un „turist” și un „funcționar” care
+caută în baza de date a orașului Cambridge); nicio rostire făcută de program sau tradusă.
+**Ce versiune:** 2.0 (`data/MultiWOZ_2.0.zip`, 13.990.982 o., SHA-256 `6b7c0195…c8506`, MĂSURAT): e textul cum l-au
+tastat oamenii. 2.1 (Amazon) a îndreptat de mână **146 de rostiri din 143.048** (132 de dialoguri; MĂSURAT): doar
+nume de locuri scrise greșit („Bishop Stortford” → „Bishops Stortford”, „theater” → „theatre”). 2.2 schimbă doar
+etichetele. Iau 2.0: textul rămâne al omului care l-a scris.
+**Mărimea (MĂSURAT, 2.0):** 10.438 de dialoguri, 143.048 de rostiri, 1.885.782 de cuvinte; din ele 8.438 de antrenare
+(1.490.615 cuvinte), 1.000 de validare, 1.000 de test (listele autorilor, la fel în 2.0 și 2.1).
+**Date despre oameni:** niciunul real. Numele, telefoanele (6.471 de potriviri, toate ale unor localuri, muzee, gări,
+spitalul și poliția din Cambridge, sau numere de taxi inventate de joc), codurile poștale (3.788) și codurile de
+rezervare (7.304, inventate de program) sunt ale bazei de date a jocului. „My name is” apare doar ca „its name is
+<hotel>” (am citit 25 de potriviri). Dialogurile cu poliția (245) și spitalul (287) sunt joc de rol („I was robbed”,
+„I've been injured”): funcționarul dă doar adresa și telefonul instituției, niciun sfat → **Î39 (b)**.
+
+**Regulile (scrise înainte de program; martorul `retete/dialog-en/martor/woz_martor.py`, unealta `unelte/dialog_woz`):**
+| regula | ce face | dialoguri | cuvinte (MĂSURAT) |
+|---|---|---|---|
+| MW0 | validare + test ale autorilor → afară (examenul lumii pe acest set; nu intră nici în probe) | 2.000 | 395.167 |
+| MW1 | doar textul rostirilor; fără etichete și fără textul sarcinii (`goal.message`, scris după șablon) | — | — |
+| MW2 | spațiile albe (762 de rostiri cu tab, 1.102 cu rând nou) → un spațiu | — | — |
+| MW3 | peste 30 % din cuvintele utilizatorului = bucăți de 6 cuvinte copiate din textul sarcinii | 267 | 26.732 |
+| MW4 | se oprește fără încheiere (ultima rostire fără „bye / welcome / anything else…”, iar utilizatorul nu și-a luat rămas bun) | 681 | 99.078 |
+| MW6 | un rând lipit din tabelul bazei de date (capul de coloane `leaveAt … arriveBy`, `book (optional)`) | 11 | 1.809 |
+| MW5 | dialog identic cu unul păstrat înainte | 6 | 783 |
+| **rămân** | | **7.473** | **1.362.213** (103.872 de rostiri) |
+Din antrenare rămâne **91,4 %** din cuvinte (SOCOTIT). Nicio îndreptare de mână (0 cuvinte). Găsit pe drum: 676 de
+sarcini (dialogurile `WOZ…`) sunt un șir, nu o listă — prima variantă a martorului le citea greșit (78 de dialoguri
+copiate din șablon scăpau); îndreptat înainte de probele de mai jos.
+
+**Probele (citite de mine, cuvânt cu cuvânt; în hub doar numele dialogurilor):**
+- **Proba 1, înainte de reguli** (sămânța 20261225, 30 din antrenare, 5.499 de cuvinte): **23 curate**, 6 trunchiate
+  (se opresc la o întrebare a funcționarului: PMUL3269, PMUL1119, PMUL3629, PMUL1725, PMUL1512, PMUL3915),
+  1 copiat din șablon + un tab (SNG02331); 0 altă limbă, 0 generat sau tradus, 0 dubluri. Două au greșeli ale omului
+  care a jucat funcționarul (același cod de rezervare dat de două ori; sâmbătă / duminică) — rămân, sunt ale lui.
+  → regulile MW4 (încheierea; pe proba asta prinde exact cele 6, fără niciun fals) și MW3.
+- **Proba 2, după MW0–MW5** (sămânța 20261226): **29 / 30 curate**; 1 cu un răspuns fără legătură al funcționarului
+  (MUL0530: dă telefonul poliției când i se mulțumește), lăsat. (Cu martorul îndreptat, 2 din cele 30 — WOZ20340,
+  WOZ20577 — ies acum la MW3.)
+- **Proba 3, pe ieșirea finală a martorului** (sămânța 20261227): **29 / 30 curate**; 1 cu un rând de tabel lipit
+  (SNG01258) → regula **MW6** (11 dialoguri în tot). Peste pragul de 9 din 10.
+**Unealta:** `unelte/dialog_woz` (Rust `no_std + alloc`, fără dependențe; 3 teste pe dialoguri inventate) scoate
+**la octet** ce scoate martorul pe toate cele 10.438 (`tests/compara.sh`): `dialoguri.jsonl` 10.117.704 o., SHA-256
+`5810689c7e9f3e3a0290471f6e7973314133218d0e292e9ad2780083fda20e43`; ~2 s. Rețeta: `retete/dialog-en/RETETA-WOZ.md`.
+**Raftul:** „dialog scris la comandă (en)” (Î26: cu QuAC; doză mică). **Nu e „gata”** până nu răspunde centrul (Î39).
+
+## 8. Taskmaster-1, dialogurile scrise (D4) — probat, oprit la date despre oameni (25 dec 2026, 06:10–06:25)
+**Licența:** `README`-urile depozitului `github.com/google-research-datasets/Taskmaster` (citite azi; fișier `LICENSE`
+nu există, 404): TM-1, TM-2, TM-3 „made available under the Creative Commons Attribution 4.0 License” (Google LLC, cu
+numele autorilor). Atribuirea: numele lor și trimiterea la licență.
+**Cine a scris (după `README`, citit):** TM-1 are 7.708 dialoguri **scrise de un singur om pentru ambele părți**
+(„self-dialogs”) și 5.507 vorbite (WOz). La cele vorbite, rostirile utilizatorului sunt „transcribed from the spoken
+recordings”, iar pagina **nu spune dacă transcrierea a făcut-o un om sau un program** — doar că a fost verificată
+apoi de oameni, care au putut și înlocui fraze. Lucrarea lor (citită într-o tură de ieri, rândul D4) spune că la TM-1
+transcrierea au făcut-o oameni → TM-1 vorbit ar putea intra după Î26, cu aceleași griji ca mai jos; o probez separat.
+**TM-2** (tot vorbit): metoda doar presupusă → afară până o citesc. TM-3 (23.757,
+scrise de un om) are și dialoguri „parțial completate” date de organizatori → de măsurat într-o tură viitoare.
+**Mărimea TM-1 scris (MĂSURAT; `self-dialogs.json` 65.748.638 o., SHA-256 `1e590ed0…698dd858d`):** 7.708 dialoguri;
+împărțirea autorilor: antrenare 6.168 (1.156.312 cuvinte), dev 770, test 770 (afară, ca MW0); 15 seturi de
+instrucțiuni (pizza, cafea, mașina la service, taxi, film, restaurant); 0 dubluri.
+**Proba de 30 (sămânța 20261225, antrenare, 6.078 de cuvinte, citită):** **27 curate**; 1 cu adresa de acasă a unei
+persoane numite (o stradă și un număr, „X lives at …”); 1 cu rolurile încurcate de cel care a scris (clientul spune
+replica agentului); 1 cu o adresă cu cod poștal (pare a unui local). Engleza e firească, cu greșeli de om (o parte
+scrise de vorbitori nenativi), fără semne de program.
+**Ce am găsit apoi pe toată antrenarea (MĂSURAT cu expresii scrise de mine):** **1.405 din 6.168 de dialoguri (23 %,
+293.301 cuvinte)** au un număr de telefon (637), o adresă de stradă (817), o adresă de e-mail (21) sau un număr de card
+(12). Multe sunt vădit inventate („444-444-4444”, „1111222233334444”), dar altele arată ca adevărate (nume și prenume cu
+telefon, un card de 16 cifre fără tipar), iar oamenii care au scris au fost rugați să joace propria viață. Nu pot
+deosebi → **Î40 (punctul 2)**: nicio rețetă până la răspuns. Ce ar rămâne (SOCOTIT): fără contact, nume și adrese
+**4.561 de dialoguri, ~820.000 de cuvinte**; fără contact și nume, cu adresele doar când nu sunt „de acasă”
+**5.232, ~947.000**.

@@ -385,3 +385,31 @@ curățat cu `latex_text` → **117.022 de cuvinte**. Probele: a patra 30/30 (lu
   / „picture” doar când trimit limpede la o pagină. Dă **+36.740 de cuvinte** (+1,4 %); printre paragrafele întoarse,
   **28 / 30 bune**. **Variante:** (1) G13n în rețeta G1; (2) G13 rămâne. **Recomand (1).** Până răspunzi, rețeta rămâne cu G13;
 - **„gata”** (punctul 8), după aducere și după ce Laboratorul vede cifrele așteptate.
+
+## Î39 (aprobare + păreri, punctele 3, 7, 8) — MultiWOZ 2.0, dialogurile de turism scrise de doi oameni (engleză)
+Rețeta `retete/dialog-en/RETETA-WOZ.md`: **o arhivă de 13,99 MB** (MĂSURAT, cu SHA-256), licența MIT citită în depozitul
+autorilor (Î31: da); curățată cu unealta nouă `dialog_woz` (la octet cu martorul pe toate cele 10.438 de dialoguri) →
+**7.473 de dialoguri, 1.362.213 cuvinte**. Probele citite: 23/30 înainte de reguli → 29/30 → 29/30 (`rafturi/discutii.md` §7).
+**Cer:**
+- **aducerea pe TUF** (a lui Adrian: sursă nouă, punctul 7; sub 1 GB, scrisă de oameni în 2017–2018, licență citită —
+  intră în aprobarea dinainte propusă de centru pentru descărcările mici, dacă o dă Adrian);
+- **(a) examene:** MultiWOZ e un set de măsurat foarte folosit în lume (listele de validare și test ale autorilor). Le
+  scot pe amândouă (MW0), chiar dacă `examene` nu le folosește azi. **Recomand** să rămână așa; îi spun lui `examene`;
+- **(b) jocul de rol cu poliția (245) și spitalul (287)** (punctul 3): „am fost jefuit”, „m-am rănit” — funcționarul dă
+  doar adresa și telefonul instituției, niciun sfat. **Variante:** (1) rămân; (2) afară (~5 % din dialoguri).
+  **Recomand (1):** e felul cuminte de a răspunde (îndrumi spre cine poate ajuta), fără nimic de sănătate sau violență
+  în ele; cititorii le citesc primele;
+- **„gata”** (punctul 8), după aducere și după ce Laboratorul vede cifrele așteptate.
+
+## Î40 (părere, punctul 2) — Taskmaster-1 scris: telefoane, adrese, e-mailuri și carduri în 23 % din dialoguri
+Taskmaster-1 (CC BY 4.0, citit) are 7.708 dialoguri scrise de un om pentru ambele părți (comenzi de pizza, cafea, taxi,
+bilete). Proba de 30 e bună (27/30), dar pe toată antrenarea **1.405 din 6.168 de dialoguri (23 %)** au un telefon, o
+adresă de stradă, un e-mail sau un număr de card (MĂSURAT, `rafturi/discutii.md` §8). Multe sunt vădit inventate
+(„444-444-4444”), altele arată ca adevărate (nume și prenume cu telefon; „prietena locuiește la <număr, stradă>”), iar
+oamenii au fost rugați să joace propria lor viață. Nu am cum să le deosebesc. **Variante:**
+(1) **strict, ca la Î2 (4):** afară orice dialog cu telefon, e-mail, card, nume spus („my name is …”) sau adresă de
+stradă → rămân ~4.561 de dialoguri, ~820.000 de cuvinte (SOCOTIT); (2) adresele de stradă rămân, afară de cele „de
+acasă” („I live”, „my house”, „lives at”) → ~5.232, ~947.000; (3) toată sursa afară.
+**Recomand (1):** pierdem 30 % din cuvinte, dar nu putem jura că vreun număr nu e al cuiva; e aceeași regulă ca la
+Wikipedia. Până răspunzi nu scriu rețeta. (TM-2 e tot vorbit și nu știu cine l-a transcris → afară până citesc;
+TM-1 vorbit, transcris de oameni după lucrarea lor, îl probez separat; TM-3 e de măsurat.)

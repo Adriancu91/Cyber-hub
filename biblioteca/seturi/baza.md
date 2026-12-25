@@ -28,3 +28,4 @@ seturi pornesc de aici.
 - **Mărimea în cuvinte a rafturilor Wikipediei** (de măsurat pe TUF).
 - **Dicționarul:** Wikționarul RO nu se poate (`NU-SE-POATE.md`); de căutat dicționare vechi cu autori morți de 70 de ani.
 - Conversația de zi cu zi scrisă de oameni (sfaturi, dialog): aproape 0 în română (Tatoeba dă propoziții de zi cu zi, nu dialoguri).
+  În engleză, dialog scris la comandă: MultiWOZ (1.362.213 cuvinte, MĂSURAT, rețeta W1, Î39), Taskmaster-1 după Î40 — doză mică.
