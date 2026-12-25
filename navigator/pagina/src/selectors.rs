@@ -1063,6 +1063,10 @@ impl Ctx {
     pub fn new(scope: Option<Node>, target: Option<Node>, focus: &Rc<Focused>) -> Self {
         Ctx { scope, target, focus: focus.clone(), anchor: None, host: None }
     }
+    /// The same, with another meaning of `:scope`.
+    pub fn with_scope(&self, scope: Option<Node>) -> Self {
+        Ctx { scope, target: self.target, focus: self.focus.clone(), anchor: None, host: self.host }
+    }
 }
 
 fn is_element<P: Pagina + ?Sized>(p: &P, n: Node) -> bool {
@@ -1237,6 +1241,8 @@ fn host_compound<P: Pagina + ?Sized>(p: &P, el: Node, simples: &[Simple], cx: &C
                 said = true;
                 match s {
                     Simple::Host(None) => true,
+                    // (A host that is the root of an `@scope` is `:scope`: CSS Cascade 6, 2.5, and CSSWG issue 9025.)
+                    Simple::Scope => cx.scope == Some(el),
                     Simple::Host(Some(l)) => l.matches(p, el, &outside(cx)),
                     Simple::HostContext(l) => {
                         let (cx, mut n) = (outside(cx), Some(el));

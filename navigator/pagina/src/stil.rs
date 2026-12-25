@@ -29,6 +29,17 @@ struct Rule {
     /// The cascade layer it is in, its full name (`a.b`); "" = in none. A rule with the pseudo `"\u{2}"` only says that the
     /// layer is there (`@layer a, b;`).
     layer: Rc<str>,
+    /// The `@scope` rule around it.
+    scope: Option<Rc<Scope>>,
+}
+/// An `@scope` rule (CSS Cascade 6, 2.5): which elements are the roots of the scope, and where it ends below them.
+struct Scope {
+    /// `(<scope-start>)`; `None` = the parent of the node that owns the sheet (the root of its tree when nothing owns it).
+    start: Option<crate::selectors::List>,
+    /// `to (<scope-end>)`: `:scope` in it is the root.
+    end: Option<crate::selectors::List>,
+    /// The `@scope` around this one: the roots of this one are in its scope.
+    up: Option<Rc<Scope>>,
 }
 /// A custom property described by `@property` or by `CSS.registerProperty` (CSS Properties and Values API 1, 3 and 4).
 #[derive(Debug)]
@@ -54,11 +65,18 @@ type Found = ((u32, (u32, u32, u32)), Rc<Vec<Rule>>, usize);
 /// A rule of a tree around wins over one from inside, and the other way round with `!important` (CSS Cascade 5, 6.1).
 /// `at.0` = the tree (0 inner, 1 own, 2 around) × 10 000 + the rank of the cascade layer (`UNLAYERED` = in none, the
 /// strongest); with `!important` both orders turn round (CSS Cascade 5, 6.4).
+/// `at.0 % 64` = how near the root of its `@scope` is (0 = in none, the weakest; CSS Cascade 6, 2.5.3), which counts after the
+/// specificity and before the order, and does not turn round with `!important`.
 fn strength(at: (u32, (u32, u32, u32)), important: bool) -> (u32, u32, u32) {
     let (place, w) = at;
+    let (place, near) = (place / 64, place % 64);
     let (tree, layer) = (place / 10_000, (place % 10_000).min(UNLAYERED));
     let level = if important { (2 - tree.min(2)) * 10_000 + (UNLAYERED - layer) } else { tree * 10_000 + layer };
-    (level * 1000 + w.0.min(999), w.1, w.2)
+    (level * 1000 + w.0.min(999), w.1, w.2.min(60_000_000) * 64 + near)
+}
+/// `at.0` of a rule: the tree (0 inner, 1 own, 2 around), the rank of its layer, how near its scope root is.
+fn place(tree: u32, layer: u32, near: u32) -> u32 {
+    (tree * 10_000 + layer) * 64 + near
 }
 /// The rank of what is in no cascade layer.
 const UNLAYERED: u32 = 9_999;
@@ -121,6 +139,8 @@ pub(crate) struct Styles {
     containing: bool,
     /// The ranks of the cascade layers of the last lists of sheets (CSS Cascade 5, 6.4.4).
     ranks: Vec<(Rc<Vec<Rc<Vec<Rule>>>>, Rc<BTreeMap<Rc<str>, u32>>)>,
+    /// What owns each sheet of the last lists (the `<style>` or `<link>`; `None` = given by the page engine), for `@scope`.
+    owners: Vec<(Rc<Vec<Rc<Vec<Rule>>>>, Rc<Vec<Option<Node>>>)>,
     /// Container units of a pseudo-element: its element may be the container.
     cq_itself: bool,
     /// How far scroll-state containers can still scroll (top, right, bottom, left), from the last layout.
@@ -874,7 +894,7 @@ pub(crate) fn media(list: &str, view: (f64, f64)) -> bool {
 }
 
 fn rules(t: &str, out: &mut Vec<Rule>, view: (f64, f64)) {
-    rules_in(t, "", false, out, 0, view, &mut Namespaces::default(), &None, &Rc::from(""));
+    rules_in(t, "", false, out, 0, view, &mut Namespaces::default(), &None, &Rc::from(""), &None);
 }
 /// Anonymous layers are each a layer of their own.
 static ANONYMOUS: core::sync::atomic::AtomicU32 = core::sync::atomic::AtomicU32::new(0);
@@ -891,7 +911,7 @@ fn sub_layer(above: &str, name: &str) -> Rc<str> {
 fn layer_mark(out: &mut Vec<Rule>, layer: Rc<str>, spaces: &Namespaces) {
     if let Ok(l) = selectors::read(":not(*)", spaces, false, false) {
         for on in l.each() {
-            out.push(Rule { weight: on.weight(), on, place: Place::Here, pseudo: "\u{2}".into(), decls: Rc::default(), starting: false, registered: None, when: None, layer: layer.clone() });
+            out.push(Rule { weight: on.weight(), on, place: Place::Here, pseudo: "\u{2}".into(), decls: Rc::default(), starting: false, registered: None, when: None, layer: layer.clone(), scope: None });
         }
     }
 }
@@ -908,7 +928,7 @@ fn layer_statements(t: &str, out: &mut Vec<Rule>, spaces: &Namespaces, layer: &R
 }
 /// `above` = the selector of the rule around them.
 #[allow(clippy::too_many_arguments)]
-fn rules_in(t: &str, above: &str, starting: bool, out: &mut Vec<Rule>, depth: u32, view: (f64, f64), spaces: &mut Namespaces, when: &Option<Rc<When>>, layer: &Rc<str>) {
+fn rules_in(t: &str, above: &str, starting: bool, out: &mut Vec<Rule>, depth: u32, view: (f64, f64), spaces: &mut Namespaces, when: &Option<Rc<When>>, layer: &Rc<str>, scope: &Option<Rc<Scope>>) {
     if depth > 8 {
         return;
     }
@@ -954,20 +974,79 @@ fn rules_in(t: &str, above: &str, starting: bool, out: &mut Vec<Rule>, depth: u3
             }
             _ => layer.clone(),
         };
-        if start || queried || layered.is_some() || head.strip_prefix("@media").is_some_and(|m| media(m, view)) {
+        // (`@supports`: only what is surely known here holds; CSS Conditional 3, 6.)
+        let supported = || head.strip_prefix("@supports").filter(|r| r.starts_with(|c: char| c.is_ascii_whitespace() || c == '(')).is_some_and(|c| crate::inlocuire::supports(c, &|k| INHERITED.contains(&k) || KNOWN_ELSE.contains(&k)));
+        if start || queried || layered.is_some() || head.strip_prefix("@media").is_some_and(|m| media(m, view)) || supported() {
             if above.is_empty() {
-                rules_in(body, "", starting || start, out, depth + 1, view, spaces, &inner, &in_layer);
+                rules_in(body, "", starting || start, out, depth + 1, view, spaces, &inner, &in_layer, scope);
             } else {
                 let mut t = String::from(above);
                 t.push('{');
                 t.push_str(body);
                 t.push('}');
-                rules_in(&t, "", starting || start, out, depth + 1, view, spaces, &inner, &in_layer);
+                rules_in(&t, "", starting || start, out, depth + 1, view, spaces, &inner, &in_layer, scope);
             }
+        } else if let Some(prelude) = head.strip_prefix("@scope").filter(|r| r.is_empty() || r.starts_with(|c: char| c.is_ascii_whitespace() || c == '(')) {
+            // (Inside a style rule the roots are what it selects; a wrong prelude drops the rule.)
+            let Some((start, end)) = scope_prelude(prelude, above) else { continue };
+            let read = |t: &str, spaces: &Namespaces| selectors::read(t, spaces, true, false).ok();
+            let start = match start {
+                Some(t) => match read(&t, spaces) {
+                    Some(l) => Some(l),
+                    None => continue,
+                },
+                None => None,
+            };
+            // (`to (.b)` is `to (:scope .b)`: the root is a limit only when the selector says `:scope` or `&`.)
+            let end = end.map(|t| cut(&t, ',').into_iter().map(|h| {
+                let h = h.trim();
+                if h.to_ascii_lowercase().contains(":scope") || h.contains('&') || h.starts_with(['>', '+', '~']) { h.to_string() } else { format!(":where(:scope) {h}") }
+            }).collect::<Vec<_>>().join(","));
+            let end = match end {
+                Some(t) => match read(&t, spaces) {
+                    Some(l) => Some(l),
+                    None => continue,
+                },
+                None => None,
+            };
+            let inner = Some(Rc::new(Scope { start, end, up: scope.clone() }));
+            // (Declarations said right in it are for the root, in their place among the rules: `:where(:scope) { … }`, CSS
+            // Cascade 6, 2.5.4.)
+            let mut t = String::new();
+            let said = |t: &mut String, between: &str| {
+                let mut run = String::new();
+                for st in cut(between, ';') {
+                    if st.trim_start().starts_with('@') {
+                        if !run.is_empty() {
+                            t.push_str(&format!(":where(:scope){{{run}}}"));
+                            run.clear();
+                        }
+                        t.push_str(st);
+                        t.push(';');
+                    } else if st.contains(':') {
+                        run.push_str(st);
+                        run.push(';');
+                    }
+                }
+                if !run.is_empty() {
+                    t.push_str(&format!(":where(:scope){{{run}}}"));
+                }
+            };
+            let mut left = body;
+            while let Some(open) = cut(left, '{').first().map(|h| h.len()).filter(|n| *n < left.len()) {
+                let from = cut(&left[..open], ';').split_last().map_or(0, |(last, _)| open - last.len());
+                said(&mut t, &left[..from]);
+                let len = cut(&left[open + 1..], '}')[0].len();
+                let end = (open + len + 2).min(left.len());
+                t.push_str(&left[from..end]);
+                left = &left[end..];
+            }
+            said(&mut t, left);
+            rules_in(&t, "", starting, out, depth + 1, view, spaces, when, layer, &inner);
         } else if let Some(name) = head.strip_prefix("@property") {
             if let (Some(r), Ok(l)) = (registered_rule(name, body), selectors::read(":not(*)", spaces, false, false)) {
                 for on in l.each() {
-                    out.push(Rule { weight: on.weight(), on, place: Place::Here, pseudo: "\u{1}".into(), decls: Rc::default(), starting, registered: Some(r.clone()), when: None, layer: layer.clone() });
+                    out.push(Rule { weight: on.weight(), on, place: Place::Here, pseudo: "\u{1}".into(), decls: Rc::default(), starting, registered: Some(r.clone()), when: None, layer: layer.clone(), scope: None });
                 }
             }
         } else if !head.starts_with('@') {
@@ -977,6 +1056,27 @@ fn rules_in(t: &str, above: &str, starting: bool, out: &mut Vec<Rule>, depth: u3
             } else {
                 full = cut(head, ',').into_iter().map(|h| if h.contains('&') { h.replace('&', &format!(":is({above})")) } else { format!(":is({above}) {h}") }).collect::<Vec<_>>().join(",");
                 &full
+            };
+            // (In `@scope` a selector without `:scope` or `&` speaks of what is below the root: `:where(:scope) …`; `&` is the
+            // root, as strong as `<scope-start>`; CSS Cascade 6, 2.5.2.)
+            let within;
+            let head = match scope.as_ref().filter(|_| above.is_empty()) {
+                Some(_) => {
+                    let and = ":where(:scope)";
+                    within = cut(head, ',').into_iter().map(|h| {
+                        let h = h.trim();
+                        let low = h.to_ascii_lowercase();
+                        if low.contains(":scope") {
+                            h.to_string()
+                        } else if h.contains('&') {
+                            h.replace('&', and)
+                        } else {
+                            format!(":where(:scope) {h}")
+                        }
+                    }).collect::<Vec<_>>().join(",");
+                    &within
+                }
+                None => head,
             };
             let (body, more) = if body.contains('{') { nested(body) } else { (body.to_string(), String::new()) };
             if let Ok(l) = selectors::read(head, spaces, false, false) {
@@ -997,17 +1097,78 @@ fn rules_in(t: &str, above: &str, starting: bool, out: &mut Vec<Rule>, depth: u3
                     if own.iter().any(|t| !t.after.is_empty()) {
                         pseudo.push_str(":only-child");
                     }
-                    out.push(Rule { weight: on.weight(), on, place, pseudo, decls: decls.clone(), starting, registered: None, when: when.clone(), layer: layer.clone() });
+                    out.push(Rule { weight: on.weight(), on, place, pseudo, decls: decls.clone(), starting, registered: None, when: when.clone(), layer: layer.clone(), scope: scope.clone() });
                 }
             }
             if !more.is_empty() {
-                rules_in(&more, head, starting, out, depth + 1, view, spaces, when, layer);
+                rules_in(&more, head, starting, out, depth + 1, view, spaces, when, layer, scope);
             }
         }
     }
     if rest.contains("@layer") {
         layer_statements(rest, out, spaces, layer);
     }
+}
+
+/// The element of a document.
+fn element_of<P: Pagina>(p: &P, doc: Node) -> Option<Node> {
+    let mut c = p.first_child(doc);
+    while let Some(x) = c {
+        if p.kind(x) == Some(NodeKind::Element) {
+            return Some(x);
+        }
+        c = p.next_sibling(x);
+    }
+    None
+}
+/// The prelude of `@scope`: (`<scope-start>`, `<scope-end>`) as text; `None` = not valid. In a style rule, what it selects is the
+/// start when none is said, and `&` in the start is it.
+fn scope_prelude(t: &str, above: &str) -> Option<(Option<String>, Option<String>)> {
+    let paren = |t: &str| -> Option<(String, usize)> {
+        let t2 = t.strip_prefix('(')?;
+        let mut depth = 1;
+        for (i, c) in t2.char_indices() {
+            match c {
+                '(' => depth += 1,
+                ')' => {
+                    depth -= 1;
+                    if depth == 0 {
+                        let inside = t2[..i].trim();
+                        return (!inside.is_empty()).then(|| (inside.to_string(), i + 2));
+                    }
+                }
+                _ => {}
+            }
+        }
+        None
+    };
+    let mut rest = t.trim();
+    let mut start = None;
+    if rest.starts_with('(') {
+        let (s, n) = paren(rest)?;
+        start = Some(s);
+        rest = rest[n..].trim_start();
+    }
+    let mut end = None;
+    if rest.len() >= 2 && rest[..2].eq_ignore_ascii_case("to") {
+        let r = rest[2..].trim_start();
+        if !r.starts_with('(') {
+            return None;
+        }
+        let (e, n) = paren(r)?;
+        end = Some(e);
+        rest = r[n..].trim_start();
+    }
+    if !rest.is_empty() {
+        return None;
+    }
+    if !above.is_empty() {
+        start = Some(match start {
+            Some(s) => cut(&s, ',').into_iter().map(|h| if h.contains('&') { h.replace('&', &format!(":is({above})")) } else { format!(":is({above}) {}", h.trim()) }).collect::<Vec<_>>().join(","),
+            None => above.to_string(),
+        });
+    }
+    Some((start, end))
 }
 
 /// `@namespace svg url(…)`
@@ -1118,11 +1279,21 @@ impl Styles {
         let mut trees = alloc::vec![doc];
         trees.extend(self.roots.keys().copied().filter(|r| p.owner_document(*r) == doc));
         let mut best = None;
+        // (Within a tree the strongest cascade layer wins, then the later rule; CSS Cascade 5, 6.4.)
         for root in trees {
-            for s in self.sheets(p, root).iter() {
-                for r in s.iter().filter_map(|r| r.registered.as_ref()).filter(|r| r.name == name) {
-                    best = Some(r.clone());
+            let list = self.sheets(p, root);
+            let ranks = self.ranks_of(&list);
+            let mut here: Option<(u32, Rc<Registered>)> = None;
+            for s in list.iter() {
+                for (layer, r) in s.iter().filter_map(|r| Some((&r.layer, r.registered.as_ref()?))).filter(|r| r.1.name == name) {
+                    let k = rank(&ranks, layer);
+                    if here.as_ref().is_none_or(|h| k >= h.0) {
+                        here = Some((k, r.clone()));
+                    }
                 }
+            }
+            if let Some(h) = here {
+                best = Some(h.1);
             }
         }
         best
@@ -1136,11 +1307,23 @@ impl Styles {
         if let Some(l) = self.kept.get(&root).filter(|_| self.fresh) {
             return l.clone();
         }
-        let l = Rc::new(self.read_sheets(p, root));
+        let l = self.new_list(p, root);
         if self.still {
             self.lists.insert(root, l.clone());
         } else if self.fresh {
             self.kept.insert(root, l.clone());
+        }
+        l
+    }
+    /// The sheets of a tree read again; with what owns them, when `@scope` needs it.
+    fn new_list<P: Pagina>(&mut self, p: &P, root: Node) -> Rc<Vec<Rc<Vec<Rule>>>> {
+        let (l, own) = self.read_sheets(p, root);
+        let l = Rc::new(l);
+        if l.iter().any(|s| s.iter().any(|r| r.scope.is_some())) {
+            if self.owners.len() > 64 {
+                self.owners.remove(0);
+            }
+            self.owners.push((l.clone(), Rc::new(own)));
         }
         l
     }
@@ -1188,10 +1371,10 @@ impl Styles {
             let cx = seen(Some((inner, el)));
             let list = self.sheets(p, inner);
             let ranks = self.ranks_of(&list);
-            for s in list.iter() {
+            for (si, s) in list.iter().enumerate() {
                 for (i, r) in s.iter().enumerate().filter(|r| r.1.place == Place::Here && wanted(r.1)) {
-                    if r.on.matches(p, el, &cx) && self.allowed(p, el, r) {
-                        l.push(((rank(&ranks, &r.layer), r.weight), s.clone(), i));
+                    if let Some(near) = self.hit(p, el, r, &list, si, &cx) && self.allowed(p, el, r) {
+                        l.push(((place(0, rank(&ranks, &r.layer), near), r.weight), s.clone(), i));
                     }
                 }
             }
@@ -1202,9 +1385,9 @@ impl Styles {
             let list = self.sheets(p, home);
             let ranks = self.ranks_of(&list);
             for s in list.iter() {
-                for (i, r) in s.iter().enumerate().filter(|r| r.1.place == Place::Slotted && wanted(r.1)) {
+                for (i, r) in s.iter().enumerate().filter(|r| r.1.place == Place::Slotted && r.1.scope.is_none() && wanted(r.1)) {
                     if r.on.matches(p, slot, &cx) && r.on.tail().first().and_then(|t| t.slotted.as_ref()).is_some_and(|a| a.matches(p, el, &out)) && self.allowed(p, el, r) {
-                        l.push(((rank(&ranks, &r.layer), r.weight), s.clone(), i));
+                        l.push(((place(0, rank(&ranks, &r.layer), 0), r.weight), s.clone(), i));
                     }
                 }
             }
@@ -1212,10 +1395,10 @@ impl Styles {
         let cx = seen(host.map(|h| (root, h)));
         let list = self.sheets(p, root);
         let ranks = self.ranks_of(&list);
-        for s in list.iter() {
+        for (si, s) in list.iter().enumerate() {
             for (i, r) in s.iter().enumerate().filter(|r| r.1.place == Place::Here && wanted(r.1)) {
-                if r.on.matches(p, el, &cx) && self.allowed(p, el, r) {
-                    l.push(((10_000 + rank(&ranks, &r.layer), r.weight), s.clone(), i));
+                if let Some(near) = self.hit(p, el, r, &list, si, &cx) && self.allowed(p, el, r) {
+                    l.push(((place(1, rank(&ranks, &r.layer), near), r.weight), s.clone(), i));
                 }
             }
         }
@@ -1226,15 +1409,83 @@ impl Styles {
             let list = self.sheets(p, home);
             let ranks = self.ranks_of(&list);
             for s in list.iter() {
-                for (i, r) in s.iter().enumerate().filter(|r| r.1.place == Place::Part && wanted(r.1)) {
+                for (i, r) in s.iter().enumerate().filter(|r| r.1.place == Place::Part && r.1.scope.is_none() && wanted(r.1)) {
                     let fits = r.on.tail().first().is_some_and(|t| t.parts.iter().flatten().all(|n| mine.contains(&n.as_str())) && t.after.iter().all(|s: &Simple| s.matches(p, el, &cx)));
                     if fits && r.on.matches(p, h, &cx) && self.allowed(p, el, r) {
-                        l.push(((20_000 + rank(&ranks, &r.layer), r.weight), s.clone(), i));
+                        l.push(((place(2, rank(&ranks, &r.layer), 0), r.weight), s.clone(), i));
                     }
                 }
             }
         }
         l
+    }
+    /// Does the rule (of the sheet `si` of `list`) speak of `el`, and how near is the root of its `@scope` (0 = it has none)?
+    fn hit<P: Pagina>(&self, p: &P, el: Node, r: &Rule, list: &Rc<Vec<Rc<Vec<Rule>>>>, si: usize, cx: &crate::selectors::Ctx) -> Option<u32> {
+        let Some(sc) = &r.scope else { return r.on.matches(p, el, cx).then_some(0) };
+        let owner = self.owners.iter().rev().find(|o| Rc::ptr_eq(&o.0, list)).and_then(|o| o.1.get(si).copied().flatten());
+        // (The nearest root for which the selector holds: CSS Cascade 6, 2.5.3.)
+        self.scope_roots(p, el, sc, owner, cx, 0).into_iter().find(|(root, _)| r.on.matches(p, el, &cx.with_scope(Some(*root)))).map(|(_, hops)| 63 - hops.min(62))
+    }
+    /// The element above, in the tree in which the rules stand (from the top of a shadow tree, its host, and no further).
+    fn above_in<P: Pagina>(&self, p: &P, x: Node) -> Option<Node> {
+        let u = p.parent(x)?;
+        if p.kind(u) == Some(NodeKind::Element) { Some(u) } else { self.roots.get(&u).copied() }
+    }
+    /// The roots of a scope that `el` is in (it or above it, not below a limit), nearest first, with how far up they are.
+    fn scope_roots<P: Pagina>(&self, p: &P, el: Node, sc: &Scope, owner: Option<Node>, cx: &crate::selectors::Ctx, depth: u32) -> Vec<(Node, u32)> {
+        let mut out = Vec::new();
+        if depth > 8 || p.kind(el) != Some(NodeKind::Element) {
+            return out;
+        }
+        // (Without `<scope-start>`: the parent of what owns the sheet; for a shadow tree its host, for a document its element.)
+        let implicit = || -> Option<Node> {
+            let Some(o) = owner else { return cx.host.map(|h| h.1).or_else(|| element_of(p, p.owner_document(el))) };
+            let u = p.parent(o)?;
+            match p.kind(u) {
+                Some(NodeKind::Element) => Some(u),
+                Some(NodeKind::Document) => element_of(p, u),
+                _ => self.roots.get(&u).copied(),
+            }
+        };
+        let implicit = if sc.start.is_none() { implicit() } else { None };
+        let (mut at, mut hops, mut crossed) = (Some(el), 0u32, false);
+        while let Some(x) = at {
+            let root = match &sc.start {
+                None => implicit == Some(x),
+                Some(l) => match &sc.up {
+                    None => l.matches(p, x, &cx.with_scope(None)),
+                    Some(up) => self.scope_roots(p, x, up, owner, cx, depth + 1).iter().any(|(o, _)| l.matches(p, x, &cx.with_scope(Some(*o)))),
+                },
+            };
+            if root && !self.limited(p, el, x, sc, cx) {
+                out.push((x, hops));
+            }
+            if crossed {
+                break;
+            }
+            let next = self.above_in(p, x);
+            crossed = next.is_some() && p.parent(x).is_some_and(|u| p.kind(u) != Some(NodeKind::Element));
+            at = next;
+            hops += 1;
+        }
+        out
+    }
+    /// Is `el` at or below a limit of the scope with this root (`<scope-end>`, with `:scope` = the root)?
+    fn limited<P: Pagina>(&self, p: &P, el: Node, root: Node, sc: &Scope, cx: &crate::selectors::Ctx) -> bool {
+        let Some(end) = &sc.end else { return false };
+        let cx = cx.with_scope(Some(root));
+        // (The root itself may be a limit: `to (:scope)` leaves nothing in the scope.)
+        let mut at = Some(el);
+        while let Some(x) = at {
+            if end.matches(p, x, &cx) {
+                return true;
+            }
+            if x == root {
+                break;
+            }
+            at = self.above_in(p, x);
+        }
+        false
     }
     /// The ranks of the layers of a list of sheets: the order in which they first appear, the sub-layers of a layer before
     /// what it says itself (CSS Cascade 5, 6.4.4).
@@ -1300,7 +1551,7 @@ impl Styles {
             root = up;
         }
         if !self.kept.contains_key(&root) {
-            let l = Rc::new(self.read_sheets(p, root));
+            let l = self.new_list(p, root);
             self.kept.insert(root, l);
         }
         self.fresh = true;
@@ -1317,26 +1568,33 @@ impl Styles {
         }
         l
     }
-    fn read_sheets<P: Pagina>(&mut self, p: &P, root: Node) -> Vec<Rc<Vec<Rule>>> {
+    fn read_sheets<P: Pagina>(&mut self, p: &P, root: Node) -> (Vec<Rc<Vec<Rule>>>, Vec<Option<Node>>) {
         let doc = if p.kind(root) == Some(NodeKind::Document) { root } else { p.owner_document(root) };
         let view = self.views.get(&doc).copied().unwrap_or_else(|| p.viewport());
-        let mut texts = Vec::new();
+        let (mut texts, mut own) = (Vec::new(), Vec::new());
         let mut n = next_in_tree(p, root, root);
         while let Some(x) = n {
             let counts = || !matches!(p.local_name(x), "style" | "link") || (attr(p, x, "media").is_none_or(|m| m.trim().is_empty() || media(&m, view)) && (p.local_name(x) == "link" || attr(p, x, "type").is_none_or(|t| t.is_empty() || t.eq_ignore_ascii_case("text/css"))));
             if p.kind(x) == Some(NodeKind::Element) && !self.forbidden.contains(&x) && counts() {
-                let own = if p.local_name(x) == "style" { Some(text_of(p, x)) } else { None };
-                match (self.given.get(&x), own) {
+                let own_text = if p.local_name(x) == "style" { Some(text_of(p, x)) } else { None };
+                let had = texts.len();
+                match (self.given.get(&x), own_text) {
                     (Some((then, t)), Some(now)) => texts.push(if *then == now { t.clone() } else { now }),
                     (None, Some(now)) => texts.push(now),
                     (Some((_, t)), None) if p.local_name(x) == "link" && attr(p, x, "disabled").is_none() => texts.push(t.clone()),
                     _ => {}
                 }
+                if texts.len() > had {
+                    own.push(Some(x));
+                }
             }
             n = next_in_tree(p, x, root);
         }
-        texts.extend(self.given.get(&root).map(|x| x.1.clone()));
-        texts.iter().map(|t| self.sheet(t, view)).collect()
+        if let Some(x) = self.given.get(&root) {
+            texts.push(x.1.clone());
+            own.push(None);
+        }
+        (texts.iter().map(|t| self.sheet(t, view)).collect(), own)
     }
 
     /// Everything that the sheets and the attributes say about an element, without inheritance.

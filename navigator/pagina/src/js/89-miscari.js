@@ -149,15 +149,12 @@ function keyframesIn(root) {
   const sheets = [...sheetsOf({ root }), ...(root.adopted ?? [])].map(S).filter((s) => !s.disabled), known = root.keyframes;
   for (const s of sheets) rulesIn(s);
   if (known && known.sheets.length === sheets.length && known.sheets.every((s, i) => s === sheets[i] && known.stamps[i] === s.stamp)) return known.names;
-  const names = new Map();
-  const walk = (rules) => {
-    for (const x of rules) {
-      if (x.type === 7) names.set(x.name, x);
-      else if (x.type === 3) { const c = x.self.styleSheet; if (c && !S(c).foreign) walk(rulesIn(S(c))); }
-      else if (/^@(?:media|supports|layer|container)\b/i.test(x.head) && x.rules.length > 0 && (!/^@media/i.test(x.head) || win.matchMedia(headRest(x)).matches) && x.self.matches !== false) walk(x.rules);
-    }
-  };
-  for (const s of sheets) { const m = s.owner ? hAttr(s.owner.id, 'media') : null; if (m === null || win.matchMedia(m).matches) walk(s.rules); }
+  const names = new Map(), found = [];
+  // (Among rules of one name the one in the strongest cascade layer wins, then the later one: CSS Cascade 5, 6.4.3.)
+  const shown = sheets.filter((s) => { const m = s.owner ? hAttr(s.owner.id, 'media') : null; return m === null || win.matchMedia(m).matches; });
+  const strength = inLayers(shown, (x, layer) => { if (x.type === 7) found.push([x, layer]); }, (x) => x.type === 3 || (x.rules.length > 0 && (!/^@media/i.test(x.head) || win.matchMedia(headRest(x)).matches) && x.self.matches !== false));
+  const best = new Map();
+  for (const [x, layer] of found) { const k = strength(layer), was = best.get(x.name); if (was === undefined || k >= was) { best.set(x.name, k); names.set(x.name, x); } }
   root.keyframes = { sheets, stamps: sheets.map((s) => s.stamp), names };
   return names;
 }

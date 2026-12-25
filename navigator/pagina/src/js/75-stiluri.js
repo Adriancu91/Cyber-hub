@@ -27,6 +27,27 @@ function cutRules(t) {
 const RULE_TYPES = { charset: 2, import: 3, media: 4, 'font-face': 5, page: 6, keyframes: 7, namespace: 10, 'counter-style': 11, supports: 12, 'font-feature-values': 14 };
 const GROUPS = new Set(['media', 'supports', 'container', 'layer', 'scope', 'starting-style']);
 const headRest = (s) => s.head.replace(/^@[\w-]+\s*/, '');
+/** Walks rules with the cascade layer each one is in (CSS Cascade 5, 6.4): `visit(rule, layer)` for each rule that is not
+ *  `@import`, `@layer` or a group that `deeper(rule)` lets in; `layer` = its full name, '' = none. Gives the strength of a
+ *  layer: the order in which layers first appear, the sub-layers of a layer before what it says itself, none = the strongest. */
+function inLayers(sheets, visit, deeper) {
+  const kids = new Map([['', []]]); let anon = 0;
+  const add = (full) => { if (full === '' || kids.has(full)) return; const i = full.lastIndexOf('.'), up = i < 0 ? '' : full.slice(0, i); add(up); kids.get(up).push(full); kids.set(full, []); };
+  const sub = (layer, name) => { const full = (layer ? `${layer}.` : '') + (name === '' ? `\u0000${anon++}` : name); add(full); return full; };
+  const walk = (rules, layer) => {
+    for (const x of rules) {
+      if (x.type === 3) { const c = x.self.styleSheet; if (c && !S(c).foreign && deeper(x)) walk(rulesIn(S(c)), x.layer === null || x.layer === undefined ? layer : sub(layer, x.layer)); }
+      else if (/^@layer\b/i.test(x.head ?? '')) { if (x.statement) { for (const n of headRest(x).split(',')) sub(layer, n.trim()); } else walk(x.rules, sub(layer, headRest(x).trim())); }
+      else if (GROUPS.has(/^@([\w-]+)/.exec(x.head ?? '')?.[1].toLowerCase())) { if (deeper(x)) walk(x.rules, layer); }
+      else visit(x, layer);
+    }
+  };
+  for (const s of sheets) walk(s.rules, '');
+  const rank = new Map(); let n = 0;
+  const order = (full) => { for (const k of kids.get(full)) order(k); if (full !== '') rank.set(full, n++); };
+  order('');
+  return (layer) => (layer === '' ? Infinity : rank.get(layer) ?? Infinity);
+}
 /** The prelude of `@supports`, with each `at-rule(@name)` written as a name is (its escapes worked out, then those it needs). */
 const supportsHead = (t) => t.replace(/\bat-rule\(\s*@((?:[\w\u0080-\uffff-]|\\[0-9a-f]{1,6}\s?|\\[^\n0-9a-f])+)\s*\)/gi, (_, n) => `at-rule(@${win.CSS.escape(n.replace(/\\([0-9a-f]{1,6})\s?|\\(.)/gi, (_, h, c) => (h ? String.fromCodePoint(Math.min(0x10ffff, parseInt(h, 16) || 0xfffd)) : c)))})`);
 
