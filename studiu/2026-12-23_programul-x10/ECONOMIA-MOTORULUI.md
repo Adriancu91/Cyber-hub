@@ -76,3 +76,17 @@ Timpul pe feluri de lansări (853 de lansări pe pas): **nu avem încă tabelul*
 4. **Abia apoi:** SIM-B „bucla” (`idei/2026-12-24-adrian-bucla-parametri-refolositi.md`).
 
 **Paze:** R-1, R-3, R-4, R-5, R-6 nu au voie să schimbe niciun număr. R-2 și R-7 schimbă numerele: intră la Kronos doar prin A/B, cu regula lui. Nimic nu atinge punctul 88.000 și nicio sarcină Kronos în lucru.
+
+## 6. Drumul spre un Kronos utilizabil (Adrian, 25 dec 07:26: „testează combină găsește cea mai bună variantă și implementează”)
+Patru lucruri trebuie să se întâlnească: **învățare mai bună · calcule mai rapide · model mai mare · bibliotecă curată.** Ordinea, fiecare treaptă cu dovada ei:
+
+| Treapta | Ce | Cine | Gata când |
+|---|---|---|---|
+| 1 | **Eroarea de calcul (NaN) găsită și păzită** — fără ea nicio noapte nouă nu e sigură | proba `--nefinit-unde` (centrul), Cyber-GPU (paza P3 / P5), Kronos (regula A / B a pazei) | o reluare din 88.000 trece de pasul 90.290 cu numere bune |
+| 2 | **Economia motorului în rândul nopții:** zonele comune + greutățile o dată (măsurate), R-3 (~390 MiB), apoi R-4 | sesiunea OS, Cyber-GPU | dovada „la bit pe 200 de pași”, apoi o noapte întreagă cu ele |
+| 3 | **Text reparat:** bucata de Wikipedia a pachetelor făcută cu desfacerea plină; verificarea a ce a învățat Kronos (2 cititori + programul) | e25-pachete, Laboratorul, Kronos (A / B pachet reparat față de cel de azi) | raportul MĂSURAT + un pachet nou |
+| 4 | **Model mai mare:** brațul B, 16 × 768, cu starea pe placă (încape după treapta 2) | Kronos, Cyber-GPU | noaptea B față de A2, cu regula scrisă de Kronos |
+| 5 | **Învățare mai bună, din idei:** memoria numărată legată (S229 / S234 / S235); Adam-mini; starea pe 16 biți; „bucla”; apoi **combinațiile** (care se adună și care se mănâncă între ele) | Kronos (memoria), o sesiune de simulări (restul), Cyber-GPU pentru ce trece | fiecare cu pragul scris înainte; combinația cea mai bună intră în rețetă prin A / B |
+| 6 | **Biblioteca pe rafturi → seturi pe categorii → Kronos „utilizabil”:** conversație, apoi experții | biblioteca, cititorii, Kronos | primul set citit întreg + notele lui Kronos pe el |
+
+**Regula combinării:** o schimbare intră pe rând, măsurată singură; combinația se măsoară abia după ce părțile ei au trecut singure, la aceeași memorie și la același timp. Tabelul K din `PROGRAM.md` primește doar ce e măsurat pe placă.
