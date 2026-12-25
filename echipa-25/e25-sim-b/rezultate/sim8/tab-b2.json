@@ -1,0 +1,55 @@
+{
+ "octeti_tabel": 3339768,
+ "simboluri_numarate": 210781,
+ "octeti_pe_fapt": 253.0,
+ "dif_max_fata_de_oracol": 0.0,
+ "ales": {
+  "alfa": 10.0,
+  "lambda": 0.3
+ },
+ "reglaj_exact_ales": 0.0717,
+ "reglaj_cel_mai_bun_pe_lambda": {
+  "0.0": 0.0708,
+  "0.05": 0.0708,
+  "0.1": 0.0708,
+  "0.2": 0.0708,
+  "0.3": 0.0717,
+  "0.4": 0.0717,
+  "0.5": 0.07,
+  "0.6": 0.0683,
+  "0.7": 0.065,
+  "0.8": 0.0475,
+  "0.9": 0.025,
+  "1.0": 0.0
+ },
+ "proba_cu_memorie": {
+  "exact": 0.0618,
+  "pe_atribut": {
+   "spec": 0.102,
+   "firma": 0.05,
+   "oras_f": 0.038,
+   "data": 0.009,
+   "univ": 0.118,
+   "oras": 0.054
+  }
+ },
+ "proba_fara_memorie": {
+  "exact": 0.0617,
+  "pe_atribut": {
+   "spec": 0.102,
+   "firma": 0.051,
+   "oras_f": 0.038,
+   "data": 0.009,
+   "univ": 0.115,
+   "oras": 0.055
+  }
+ },
+ "octeti_vecini_f32_pe_fapt": 15746.1,
+ "octeti_vecini_8biti_64_pe_fapt": 1012.9,
+ "sec": 71.6,
+ "brat": "b",
+ "model_brat": "a",
+ "samanta": 2,
+ "SIMULARE": "procesor, model 4 x 256",
+ "proba_test": 0
+}
