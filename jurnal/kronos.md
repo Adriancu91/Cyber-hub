@@ -414,3 +414,4 @@
 - 2026-12-25 05:20 · C-212 nota 02:36 preluată: N ≈ 521 mil. octeți wikipedia_ro în W2 (rotunjit, S155); exact = S237 (doar citire). S235 în lucru pe procesor.
 - 2026-12-25 04:20 · S235 gata („prea puține puncte”; câștigul memoriei 3,05 % → 6,05 % la modelele mai slabe); S237: N wikipedia_ro în W2 = 522.949.142 octeți (C-212 nota 02:36, gata). Urmează S227.
 - 2026-12-25 05:20 · S227 în lucru: aducerea `conversatie-2` 5 / 5 fișiere bune (838.580.641 o), extragerea pornită; după S227, laboratorul liber pentru proba NaN (C-205 nota 04:38).
+- 2026-12-25 06:20 · S227: extragerea și suprapunerea EC-1 = cifrele din cloud (7 / 7 sume); R1 ascuns și EC-1 ținut deoparte: 0 texte atinse în `conversatie-2`; suprapunerea cu W2 în lucru.
