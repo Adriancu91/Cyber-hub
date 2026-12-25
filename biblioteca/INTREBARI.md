@@ -499,3 +499,15 @@ Fișa: `rafturi/wikimedia-ro-mic.md` §10. Din 841 de pagini intră 166 (0,11 mi
   implicit. **Cer: raftul separat gata**, cu aceeași rulare.
 - Rețeta: `retete/wikimedia-ro-mic/RETETA.md` v2 — **fără descărcare** (arhivele sunt pe TUF), sub 1 s pe proiect; pe TUF
   trebuie să iasă la octet sumele scrise acolo.
+
+## Î47 (aprobare, punctul 8; și PREDARE) — raftul „literatură veche RO” (Wikisource) gata
+**Ce e:** `rafturi/wikisource-ro.md` §7 și rețeta `retete/wikisource-ro/RETETA.md`. Din cele 9.112 texte care trec regula
+celor 70 de ani rămân **8.902 texte, 15.510.960 de cuvinte** (MĂSURAT), după regulile scrise ale lui `e25-note` (§1, §2),
+limbă (24 de texte franceze afară), dubluri (179) și cele 7 acte de lege (la raftul de legi). Proba de 30 citită: **30 / 30**.
+Nicio îndreptare de mână. **Cer:** (1) rețeta pe TUF (aduce doar cele două tabele de categorii, 1,4 MB — intră în
+aprobarea dinainte sub 1 GB; arhiva paginilor e deja acolo); (2) raftul „gata” și `PREDARE → kronos` după ce Laboratorul
+scoate sumele la octet. **Variante:** (a) da acum; (b) da după reparațiile cerute lui `e25-pachete` (`<br>`, rândurile
+simple din afara lui `<poem>`, eticheta „Pagină:”), care ating sub 0,4 % din texte; (c) după citirea cuvânt cu cuvânt.
+**Recomand (a):** proba trece pragul cu marjă, iar reparațiile se pot face apoi ca versiune nouă a raftului (sumele noi
+se scriu în fișă). **De știut:** `--lipeste` (§2b) nu merge pe poezie (13 din 15 lipiri erau în versuri) — de spus lui
+`e25-note`.

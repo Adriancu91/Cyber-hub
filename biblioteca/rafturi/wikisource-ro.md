@@ -53,7 +53,7 @@ Subiecte delicate prezente (punctul 3, doar le pomenesc): scrieri politice vechi
 - Ordinea de citire (`CITITOR.md`): întâi cele 982 de texte noi (9,5 MB), apoi proza scurtă, apoi versurile, apoi romanele;
   **totul întreg** (e literatură: textele lungi sunt curate, dar rândurile rupte se văd doar citind).
 
-## 7. Tura a nouăsprezecea (25 dec 2026, 16:38–17:30) — curățarea prin program, limba, dublurile; proba nouă
+## 7. Tura a nouăsprezecea (25 dec 2026, 16:38–16:55) — curățarea prin program, limba, dublurile; proba nouă
 **Ce am făcut:** arhiva și cele două tabele aduse din nou în sesiune, în afara hub-ului (sumele = lista publică, MĂSURAT);
 `texte_vechi` (`pachet_kronos` la `18951c02b`) dă aceleași 12.689 / 9.112 ca pe 24 dec. Pe cele 9.112 am rulat
 **regulile scrise ale lui `e25-note`** (`curatare`, §1 diacritice și codări, §2 forma) prin unealta nouă
@@ -89,7 +89,7 @@ note în germană și scrisoarea lui Neacșu cu textul chirilic alături (au și
 **Proba de 30** (sămânța 20261225, pe textele curățate; toate 30 sunt și pe raft, neschimbate de pașii următori), citită
 de mine — începutul (~380 de semne) și sfârșitul (~200): **30 / 30 curate** (fără marcaj, în română, scrise de oameni,
 nicio dublură). 2 au câte o greșeală măruntă a omului care a bătut textul („Șă fie” pentru „Să fie”; „in” pentru „în”),
-pe care nu le-am îndreptat. Fel: 19 poezii, 6 proze (Creangă, Gârleanu, Hasdeu, Delavrancea, Urmuz, Ardeleanu), 3 studii
+pe care nu le-am îndreptat. Fel: 20 de poezii, 6 proze (Creangă, Gârleanu, Hasdeu, Delavrancea, Urmuz, Ardeleanu), 2 studii
 (Iorga, Pop-Reteganul), 2 cursuri de filosofie ale lui Nae Ionescu (1925). 0 bănuieli de text generat sau tradus automat.
 Lucruri delicate prezente în raft (punctul 3, doar le pomenesc): poezie politică din 1907, scrieri religioase, cursurile
 de filosofie a religiei, scrieri politice vechi; proba nu a avut nimic de scos pentru asta.
@@ -97,7 +97,7 @@ de filosofie a religiei, scrieri politice vechi; proba nu a avut nimic de scos p
 mai întâlnit.
 
 **Ce rămâne stricat, numărat (MĂSURAT pe cele 9.112, înainte de dubluri), toate din desfacere, nu din text:**
-- ~25 de texte cu **versuri lipite**, fără spațiu („intra,Cafele că răsturna,Ciubuce…”): `<br>` dispare la desfacere fără
+- 23–31 de texte (după două măsuri) cu **versuri lipite**, fără spațiu („intra,Cafele că răsturna,Ciubuce…”): `<br>` dispare la desfacere fără
   să lase rând nou (WIKITEXT.md regula 10). Cel mai mult în *Istoria literaturii române* (Adamescu, 69 de locuri);
 - 5 texte cu **eticheta paginii scanate** rămasă în text („Pagină:Nicolae Iorga - …”);
 - 26 de texte cu resturi de marcaj (`{{`, `[[`, etichete HTML, entități); 3 cu `U+FFFD` (semne pierdute în sursă).
