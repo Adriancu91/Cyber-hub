@@ -1,0 +1,8 @@
+{
+ "tokenizer_simboluri": 16384,
+ "decodare_diferita": 0,
+ "A": {"texte": 863, "cuvinte": 143604, "simboluri": 268056},
+ "B": {"texte": 67, "cuvinte": 15913, "simboluri": 28180},
+ "simboluri": 296236,
+ "b_la_suta_din_simboluri": 9.513
+}

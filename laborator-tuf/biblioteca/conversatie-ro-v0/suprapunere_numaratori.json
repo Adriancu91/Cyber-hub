@@ -1,0 +1,27 @@
+{
+ "ec1": {
+  "bucati_6_cuvinte": 21967,
+  "bucati_50_litere": 4581,
+  "titluri_deoparte": 1773,
+  "titluri_cautabile": 1675,
+  "subiecte": 1146,
+  "subiecte_cautabile": 1092
+ },
+ "regula_un_cuvant": "titlurile dintr-un singur cuvânt se caută cu majuscula lor, nu la început de propoziție (prima rulare, cu ele pliate, a prins cuvinte obișnuite: „aceasta” în 314 itemi XQuAD)",
+ "regula": "se scoate orice înregistrare cu o bucată de 6 cuvinte (nu formulă), o bucată de 50 de litere sau un titlu ținut deoparte / subiect EC-1 întreg",
+ "surse": {
+  "set": {
+   "inregistrari": 4244,
+   "octeti": 7321041,
+   "cu_6_cuvinte": 11,
+   "cu_50_litere": 0,
+   "cu_titlu_deoparte": 596,
+   "cu_titlu_deoparte_pliat_orice_loc": 1807,
+   "cu_subiect_ec1": 216,
+   "formule_neluate_in_seama": 0,
+   "scoase": 771,
+   "raman": 3473,
+   "octeti_raman": 4883394
+  }
+ }
+}
