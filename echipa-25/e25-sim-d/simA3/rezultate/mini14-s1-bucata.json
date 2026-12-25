@@ -2,8 +2,8 @@
  "brat": "mini",
  "straturi": 14,
  "samanta": 1,
- "bucata_pana_la_pas": 1750,
- "ceas_sec": 2010.9,
+ "bucata_pana_la_pas": 2451,
+ "ceas_sec": 3036.7,
  "istoric": [
   {
    "pas": 0,
@@ -101,7 +101,33 @@
    "pasi_taiati": 212,
    "pasi": 250,
    "salt_max": 0.388
+  },
+  {
+   "pas": 2000,
+   "ceas_sec": 2348.7,
+   "pierdere_lot": 5.3697,
+   "nats_pe_simbol": 5.34709,
+   "biti_pe_octet": 1.98244,
+   "rata": 0.0006,
+   "norma_medie": 1.099,
+   "norma_max": 1.3393,
+   "pasi_taiati": 238,
+   "pasi": 250,
+   "salt_max": 0.3364
+  },
+  {
+   "pas": 2250,
+   "ceas_sec": 2703.3,
+   "pierdere_lot": 5.2201,
+   "nats_pe_simbol": 5.21631,
+   "biti_pe_octet": 1.93395,
+   "rata": 0.0004243,
+   "norma_medie": 1.1098,
+   "norma_max": 1.6961,
+   "pasi_taiati": 246,
+   "pasi": 250,
+   "salt_max": 0.3999
   }
  ],
- "sec_bucata": 1096.7
+ "sec_bucata": 1080.4
 }
