@@ -1,6 +1,6 @@
 //! Proba lui `fraze_noi` (runda 18, partea a doua, `../RAMASE.md` §5): texte inventate de noi.
 
-use pachet_kronos::fraze::{self, Semn};
+use pachet_kronos::fraze::{self, FelValoare, Semn};
 
 fn texte(v: &[fraze::Fraza]) -> Vec<&str> {
     v.iter().map(|f| f.text.as_str()).collect()
@@ -68,7 +68,7 @@ fn valoare_pusa_in_gol() {
     assert_eq!(d.n.cuvinte_de_citit, 7 + 4);
     assert_eq!(d.n.cuvinte_text, 7 + 4 + 2 + 3);
     let s = fraze::de_citit("12", "Sit", &d);
-    assert!(s.starts_with("### 12 · Sit · noi 0 (din tabel 0) · schimbate 1 (valori puse 1) · scoase 0 · […] rămași 0 · cuvinte de citit 11 din 16\n~ Situl"));
+    assert!(s.starts_with("### 12 · Sit · noi 0 (din tabel 0) · schimbate 1 (valori puse 1) · scoase 0 · […] rămași 0 · cuvinte de citit 11 din 16 · în lista de valori 0\n~ Situl"));
 }
 
 #[test]
@@ -137,12 +137,25 @@ fn programul() {
     assert!(o.status.success(), "{}", String::from_utf8_lossy(&o.stderr));
     let sumar = String::from_utf8(o.stdout).unwrap();
     for x in ["\"texte_vechi\": 3,", "\"ACELASI\": 1,", "\"SCHIMBAT\": 1,", "\"LIPSA\": 1,", "\"fraze_noi\": 1,",
-              "\"fraze_noi_din_tabel\": 1,", "\"fraze_schimbate\": 1,", "\"valori_puse\": 1,", "\"cuvinte_de_citit\": 12,"] {
+              "\"fraze_noi_din_tabel\": 1,", "\"fraze_schimbate\": 0,", "\"valori_puse\": 0,", "\"cuvinte_de_citit\": 6,",
+              "\"valori_max_cuvinte\": 10,", "\"fraze_doar_valori\": 1,", "\"valori_in_lista\": 1,", "\"cuvinte_lista\": 9,"] {
         assert!(sumar.contains(x), "lipsește {} din\n{}", x, sumar);
     }
     let c = std::fs::read_to_string(ies.join("felia-0001.de_citit.txt")).unwrap();
-    assert_eq!(c, "### 1 · Sit · noi 1 (din tabel 1) · schimbate 1 (valori puse 1) · scoase 0 · […] rămași 0 · cuvinte de citit 12 din 12\n\
-~ Are o suprafață de 5291 ha.\n  Este în Alba.\n+ An | Cât\n\n");
+    // v2: fraza cu valoarea pusă nu se mai citește (e în listă); rândul de tabel nou da, cu contextul lui
+    assert_eq!(c, "### 1 · Sit · noi 1 (din tabel 1) · schimbate 0 (valori puse 0) · scoase 0 · […] rămași 0 · cuvinte de citit 6 din 12 · în lista de valori 1\n  \
+Este în Alba.\n+ An | Cât\n\n");
+    let l = std::fs::read_to_string(ies.join("felia-0001.valori.tsv")).unwrap();
+    assert_eq!(l, "id\ttitlu\tfel\tsemne\tstanga\tvaloare\tdreapta\n1\tSit\tpusa\tinlocuit\tAre o suprafață de\t5291\tha. Este în Alba.\n");
+    // --valori-max-cuvinte 0: ca la v1
+    let ies1 = dir.join("ies1");
+    let o = std::process::Command::new(exe)
+        .args(["--nou", nou.to_str().unwrap(), "--vechi", vechi.to_str().unwrap(), "--iesire", ies1.to_str().unwrap(),
+               "--valori-max-cuvinte", "0"])
+        .output().unwrap();
+    assert!(o.status.success());
+    let c = std::fs::read_to_string(ies1.join("felia-0001.de_citit.txt")).unwrap();
+    assert!(c.starts_with("### 1 · Sit · noi 1 (din tabel 1) · schimbate 1 (valori puse 1) · scoase 0 · […] rămași 0 · cuvinte de citit 12 din 12 · în lista de valori 0\n~ Are"));
     let r = std::fs::read_to_string(ies.join("rezumat.tsv")).unwrap();
     assert_eq!(r.lines().count(), 4);
     assert!(r.contains("\n3\tLIPSA\t"));
@@ -152,4 +165,100 @@ fn programul() {
         .output().unwrap();
     assert_eq!(o.status.code(), Some(1));
     std::fs::remove_dir_all(&dir).unwrap();
+}
+
+// ---- v2: lista „valoare pusă” (nota centrului 25 dec 19:41) ----
+
+fn v2(v: &str, n: &str) -> fraze::Diferente {
+    fraze::diferente_cu(v, n, 1, fraze::VALORI_MAX)
+}
+
+#[test]
+fn v2_valoare_in_gol_marcat_si_tacut() {
+    // gol marcat `[…]` → valoare: în listă, nu la citit
+    let d = v2("Situl are o suprafață de […] hectare. Este în Alba.", "Situl are o suprafață de 1.234 hectare. Este în Alba.");
+    assert!(d.randuri.is_empty(), "{:?}", d.randuri);
+    assert_eq!(d.n.cuvinte_de_citit, 0);
+    assert_eq!(d.valori.len(), 1);
+    let x = &d.valori[0];
+    assert_eq!((x.fel, x.valoare.as_str(), x.in_gol, x.dublat), (FelValoare::Pusa, "1.234", true, false));
+    assert_eq!((x.stanga.as_str(), x.dreapta.as_str()), ("Situl are o suprafață de", "hectare. Este în Alba."));
+    assert_eq!((d.n.fraze_doar_valori, d.n.valori_lista, d.n.cuvinte_lista), (1, 1, 5 + 1 + 4));
+    // gol tăcut (nimic în loc), două valori în aceeași frază
+    let d = v2("Populația era de locuitori în anul .", "Populația era de 5.120 locuitori în anul 2011.");
+    assert!(d.randuri.is_empty());
+    let v: Vec<&str> = d.valori.iter().map(|x| x.valoare.as_str()).collect();
+    assert_eq!(v, vec!["5.120", "2011"]);
+    assert!(d.valori.iter().all(|x| !x.in_gol));
+}
+
+#[test]
+fn v2_doar_albul() {
+    let d = v2("Are  două   case , și un râu.\nAtât.", "Are două case, și un râu.\nAtât.");
+    assert!(d.randuri.is_empty());
+    assert!(d.valori.is_empty());
+    assert_eq!((d.n.fraze_doar_alb, d.n.fraze_doar_valori, d.n.cuvinte_de_citit), (1, 0, 0));
+}
+
+#[test]
+fn v2_ce_ramane_la_citit() {
+    // un cuvânt vechi schimbat (nu doar adăugat) → la citit
+    let d = v2("Orașul are 500 de locuitori. Atât.", "Orașul are 600 de locuitori. Atât.");
+    assert_eq!(d.randuri[0], (Semn::Schimbata, String::from("Orașul are 600 de locuitori.")));
+    assert!(d.valori.is_empty());
+    // un șir adăugat prea lung (11 cuvinte) → la citit
+    let d = v2("Satul e mic. Atât.", "Satul e unu doi trei patru cinci șase șapte opt nouă zece unsprezece mic. Atât.");
+    assert_eq!(d.randuri[0].0, Semn::Schimbata);
+    // cu 10 cuvinte: în listă
+    let d = v2("Satul e mic. Atât.", "Satul e unu doi trei patru cinci șase șapte opt nouă zece mic. Atât.");
+    assert!(d.randuri.is_empty());
+    assert_eq!(d.valori[0].valoare, "unu doi trei patru cinci șase șapte opt nouă zece");
+    // o frază nouă întreagă lângă una cu valoare → bucata întreagă la citit (fraza nouă n-are niciun cuvânt vechi)
+    let d = v2("Are de locuitori. Atât.", "Are 50 de locuitori. Biserica e veche. Atât.");
+    assert!(d.randuri.iter().any(|x| x.0 == Semn::Noua && x.1 == "Biserica e veche."), "{:?}", d.randuri);
+    // rânduri de tabel noi, unde înainte nu era tabel → la citit, ca la v1
+    let d = v2("Intro.\nFinal.", "Intro.\nAn | Valoare\nFinal.");
+    assert_eq!(d.randuri[1], (Semn::Noua, String::from("An | Valoare")));
+}
+
+#[test]
+fn v2_semnele_pentru_program() {
+    // dublat: valoarea repetă cuvântul de dinainte
+    let d = v2("Numele vine din latină. Atât.", "Numele vine din în latină. Atât.");
+    let d2 = v2("Numele vine în latină. Atât.", "Numele vine în în latină. Atât.");
+    assert!(!d.valori[0].dublat);
+    assert!(d2.valori[0].dublat, "{:?}", d2.valori);
+    // rest de marcaj
+    let d = v2("Are o arie de km². Atât.", "Are o arie de {{{arie}}} km². Atât.");
+    assert!(d.valori[0].marcaj);
+    assert_eq!(d.valori[0].semne(), "marcaj");
+    // fără litere (doar o virgulă adăugată)
+    let d = v2("Ion Maria și Ana. Atât.", "Ion, Maria și Ana. Atât.");
+    assert!(d.valori[0].fara_litere);
+    // gol marcat: s-a adăugat doar `[…]`
+    let d = v2("Are locuitori. Atât.", "Are […] locuitori. Atât.");
+    assert_eq!(d.valori[0].fel, FelValoare::GolMarcat);
+    assert_eq!(d.n.gol_marcat, 1);
+    // gol scos: `[…]` vechi a dispărut fără nimic în loc
+    let d = v2("Are […] locuitori. Atât.", "Are locuitori. Atât.");
+    assert_eq!(d.valori[0].fel, FelValoare::GolScos);
+    assert_eq!((d.valori[0].stanga.as_str(), d.valori[0].dreapta.as_str()), ("Are", "locuitori. Atât."));
+    // un semn fără litere înlocuit de valoare („de , ha” → „de 5291 ha”); unul pierdut fără valoare → la citit
+    let d = v2("Are o suprafață de , ha. Atât.", "Are o suprafață de 5291 ha. Atât.");
+    assert_eq!(d.valori[0].semne(), "inlocuit");
+    let d = v2("Are o suprafață, de ha. Atât.", "Are o suprafață de ha. Atât.");
+    assert!(d.valori.is_empty());
+    assert_eq!(d.randuri[0].0, Semn::Schimbata);
+}
+
+#[test]
+fn v2_contextul_trece_in_frazele_vecine_si_tsv() {
+    let d = v2("Unu doi trei. Are de locuitori. Patru cinci șase șapte opt.",
+               "Unu doi trei. Are 7 de locuitori. Patru cinci șase șapte opt.");
+    let x = &d.valori[0];
+    assert_eq!((x.stanga.as_str(), x.dreapta.as_str()), ("Unu doi trei. Are", "de locuitori. Patru cinci șase"));
+    // valoarea cu tab în text: în TSV tabul devine spațiu
+    let mut d = d.clone();
+    d.valori[0].valoare = String::from("7\t8");
+    assert_eq!(fraze::lista_valori("9", "T\tx", &d), "9\tT x\tpusa\t-\tUnu doi trei. Are\t7 8\tde locuitori. Patru cinci șase\n");
 }

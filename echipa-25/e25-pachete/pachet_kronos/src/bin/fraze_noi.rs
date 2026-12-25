@@ -4,7 +4,7 @@
 //!
 //! ```text
 //! fraze_noi --nou articole_plin.jsonl --vechi felie_0001.jsonl [--vechi …] --iesire <dosar gol>
-//!           [--camp text] [--context 1] [--ids plin-schimbate.tsv] > sumar.json
+//!           [--camp text] [--context 1] [--ids plin-schimbate.tsv] [--valori-max-cuvinte 10] > sumar.json
 //! ```
 //! - `--vechi`: textele așa cum le-au citit cititorii (JSONL cu `id`, `title` dacă are, și textul în `--camp`);
 //! - `--nou`: desfacerea nouă (JSONL cu `id`, `title`, `text`), citită o dată, rând cu rând;
@@ -12,7 +12,10 @@
 //! Ce scrie în `--iesire` (nu scrie peste nimic): pentru fiecare fișier `--vechi` un `<nume>.de_citit.txt` (textele în
 //! ordinea feliei: rândul `### id · titlu · noi … · schimbate … (valori puse …) · scoase … · […] rămași … · cuvinte de
 //! citit X din Y`, apoi frazele: ` ` context, `+` nouă, `~` schimbată, `-` scoasă, `…` fraze sărite) și `rezumat.tsv`
-//! (un rând pe text). Textele la octet aceleași (sau la fel după curățare) nu intră: verdictul lor rămâne. Pe ieșire doar
+//! (un rând pe text). **v2** (nota centrului 25 dec 19:41): o bucată în care doar s-au adăugat șiruri de cel mult
+//! `--valori-max-cuvinte` cuvinte (implicit 10; 0 = ca la v1) sau s-a schimbat albul nu se mai dă la citit; fiecare șir
+//! adăugat intră în `<nume>.valori.tsv` (`id`, titlu, fel `pusa` / `gol_marcat` / `gol_scos`, semnele `in_gol`, `dublat`,
+//! `marcaj`, `fara_litere`, 5 cuvinte înainte, valoarea, 5 cuvinte după), de verificat ieftin. Textele la octet aceleași (sau la fel după curățare) nu intră: verdictul lor rămâne. Pe ieșire doar
 //! numere (sumarul). Cod de ieșire 0, sau 1 la o eroare.
 
 use std::collections::{HashMap, HashSet};
@@ -29,7 +32,7 @@ struct Vechi {
     text: String,
     fisier: usize,
     soarta: Soarta,
-    iesire: Option<(String, Numaratori)>,
+    iesire: Option<(String, String, Numaratori)>,
 }
 
 fn camp_text(v: &Json, k: &str) -> Option<String> {
@@ -50,6 +53,7 @@ fn ruleaza() -> Result<(), String> {
     let a: Vec<String> = std::env::args().skip(1).collect();
     let (mut nou, mut vechi, mut camp, mut ies, mut context, mut ids) =
         (None, Vec::new(), String::from("text"), None, 1usize, None);
+    let mut valori_max = fraze::VALORI_MAX;
     let mut i = 0;
     while i < a.len() {
         let v = a.get(i + 1).cloned().ok_or_else(|| format!("{} cere o valoare", a[i]))?;
@@ -60,6 +64,9 @@ fn ruleaza() -> Result<(), String> {
             "--iesire" => ies = Some(v),
             "--context" => context = v.parse().map_err(|_| String::from("--context cere un număr"))?,
             "--ids" => ids = Some(v),
+            "--valori-max-cuvinte" => {
+                valori_max = v.parse().map_err(|_| String::from("--valori-max-cuvinte cere un număr"))?
+            }
             x => return Err(format!("argument necunoscut: {}", x)),
         }
         i += 2;
@@ -69,15 +76,14 @@ fn ruleaza() -> Result<(), String> {
     if vechi.is_empty() {
         return Err(String::from("lipsește --vechi"));
     }
-    let nume_ies: Vec<String> = vechi
+    let stem: Vec<String> = vechi
         .iter()
-        .map(|f| {
-            let s = Path::new(f).file_stem().map(|x| x.to_string_lossy().into_owned()).unwrap_or_else(|| String::from("felie"));
-            format!("{}.de_citit.txt", s)
-        })
+        .map(|f| Path::new(f).file_stem().map(|x| x.to_string_lossy().into_owned()).unwrap_or_else(|| String::from("felie")))
         .collect();
+    let nume_ies: Vec<String> = stem.iter().map(|s| format!("{}.de_citit.txt", s)).collect();
+    let nume_val: Vec<String> = stem.iter().map(|s| format!("{}.valori.tsv", s)).collect();
     let mut vazut = HashSet::new();
-    for n in nume_ies.iter().chain(std::iter::once(&String::from("rezumat.tsv"))) {
+    for n in nume_ies.iter().chain(nume_val.iter()).chain(std::iter::once(&String::from("rezumat.tsv"))) {
         if !vazut.insert(n.clone()) {
             return Err(format!("două fișiere --vechi cu același nume: {}", n));
         }
@@ -141,8 +147,8 @@ fn ruleaza() -> Result<(), String> {
                 t.titlu = titlu.clone();
             }
             if t.soarta == Soarta::Schimbat {
-                let d = fraze::diferente(&t.text, &text, context);
-                t.iesire = Some((fraze::de_citit(&t.id, &t.titlu, &d), d.n));
+                let d = fraze::diferente_cu(&t.text, &text, context, valori_max);
+                t.iesire = Some((fraze::de_citit(&t.id, &t.titlu, &d), fraze::lista_valori(&t.id, &t.titlu, &d), d.n));
             }
         }
     }
@@ -152,11 +158,18 @@ fn ruleaza() -> Result<(), String> {
     for n in &nume_ies {
         fis.push(BufWriter::new(std::fs::File::create(ies.join(n)).map_err(|e| e.to_string())?));
     }
+    let mut fv: Vec<BufWriter<std::fs::File>> = Vec::new();
+    for n in &nume_val {
+        let mut f = BufWriter::new(std::fs::File::create(ies.join(n)).map_err(|e| e.to_string())?);
+        writeln!(f, "id\ttitlu\tfel\tsemne\tstanga\tvaloare\tdreapta").map_err(|e| e.to_string())?;
+        fv.push(f);
+    }
     let mut rz = BufWriter::new(std::fs::File::create(ies.join("rezumat.tsv")).map_err(|e| e.to_string())?);
-    writeln!(rz, "id\tsoarta\tnoi\tnoi_din_tabel\tschimbate\tvalori_puse\tscoase\tgoluri_aratate\tgoluri_text\tcuvinte_de_citit\tcuvinte_text")
+    writeln!(rz, "id\tsoarta\tnoi\tnoi_din_tabel\tschimbate\tvalori_puse\tscoase\tgoluri_aratate\tgoluri_text\tcuvinte_de_citit\tcuvinte_text\tfraze_doar_valori\tfraze_doar_alb\tvalori_lista\tcuvinte_lista")
         .map_err(|e| e.to_string())?;
     let mut tot = Numaratori::default();
     let (mut acelasi, mut acelasi_curat, mut schimbate, mut lipsa, mut fara_fraze, mut lacom) = (0u64, 0u64, 0u64, 0u64, 0u64, 0u64);
+    let mut doar_lista = 0u64;
     let mut cuv_vechi_toate = 0u64;
     let mut pe_text: Vec<usize> = Vec::new();
     for t in &texte {
@@ -168,9 +181,13 @@ fn ruleaza() -> Result<(), String> {
             Soarta::Schimbat => schimbate += 1,
         }
         let n = match &t.iesire {
-            Some((s, n)) => {
+            Some((s, l, n)) => {
+                fv[t.fisier].write_all(l.as_bytes()).map_err(|e| e.to_string())?;
                 if n.cuvinte_de_citit == 0 {
                     fara_fraze += 1;
+                    if n.valori_lista > 0 {
+                        doar_lista += 1;
+                    }
                 } else {
                     fis[t.fisier].write_all(s.as_bytes()).map_err(|e| e.to_string())?;
                 }
@@ -186,13 +203,33 @@ fn ruleaza() -> Result<(), String> {
                 tot.goluri_text += n.goluri_text;
                 tot.cuvinte_de_citit += n.cuvinte_de_citit;
                 tot.cuvinte_text += n.cuvinte_text;
+                tot.fraze_doar_valori += n.fraze_doar_valori;
+                tot.fraze_doar_alb += n.fraze_doar_alb;
+                tot.valori_lista += n.valori_lista;
+                tot.cuvinte_lista += n.cuvinte_lista;
+                tot.semn_dublat += n.semn_dublat;
+                tot.semn_marcaj += n.semn_marcaj;
+                tot.semn_fara_litere += n.semn_fara_litere;
+                tot.gol_marcat += n.gol_marcat;
+                tot.gol_scos += n.gol_scos;
+                tot.cuv_context += n.cuv_context;
+                tot.cuv_noi_text += n.cuv_noi_text;
+                tot.cuv_noi_tabel += n.cuv_noi_tabel;
+                tot.cuv_schimbate += n.cuv_schimbate;
+                tot.cuv_scoase += n.cuv_scoase;
+                tot.fraze_vechi_comune += n.fraze_vechi_comune;
+                tot.fraze_vechi += n.fraze_vechi;
                 pe_text.push(n.noi + n.schimbate);
                 *n
             }
             None => Numaratori::default(),
         };
-        writeln!(rz, "{}\t{}\t{}\t{}\t{}\t{}\t{}\t{}\t{}\t{}\t{}", t.id, t.soarta.nume(), n.noi, n.noi_din_tabel, n.schimbate,
-            n.valori_puse, n.scoase, n.goluri_aratate, n.goluri_text, n.cuvinte_de_citit, n.cuvinte_text).map_err(|e| e.to_string())?;
+        writeln!(rz, "{}\t{}\t{}\t{}\t{}\t{}\t{}\t{}\t{}\t{}\t{}\t{}\t{}\t{}\t{}", t.id, t.soarta.nume(), n.noi, n.noi_din_tabel,
+            n.schimbate, n.valori_puse, n.scoase, n.goluri_aratate, n.goluri_text, n.cuvinte_de_citit, n.cuvinte_text,
+            n.fraze_doar_valori, n.fraze_doar_alb, n.valori_lista, n.cuvinte_lista).map_err(|e| e.to_string())?;
+    }
+    for mut f in fv {
+        f.flush().map_err(|e| e.to_string())?;
     }
     for mut f in fis {
         f.flush().map_err(|e| e.to_string())?;
@@ -203,7 +240,7 @@ fn ruleaza() -> Result<(), String> {
     let p90 = if pe_text.is_empty() { 0 } else { pe_text[pe_text.len() * 9 / 10] };
     let proc = if tot.cuvinte_text == 0 { 0.0 } else { 100.0 * tot.cuvinte_de_citit as f64 / tot.cuvinte_text as f64 };
     let mut o = String::from("{\n");
-    o += &format!("  \"reguli\": \"{}\",\n  \"context\": {},\n", fraze::REGULI, context);
+    o += &format!("  \"reguli\": \"{}\",\n  \"context\": {},\n  \"valori_max_cuvinte\": {},\n", fraze::REGULI, context, valori_max);
     o += &format!("  \"texte_vechi\": {},\n  \"ACELASI\": {},\n  \"ACELASI-CURAT\": {},\n  \"SCHIMBAT\": {},\n  \"LIPSA\": {},\n",
         texte.len(), acelasi, acelasi_curat, schimbate, lipsa);
     o += &format!("  \"schimbate_fara_fraze_schimbate\": {},\n  \"potrivire_lacoma\": {},\n", fara_fraze, lacom);
@@ -214,6 +251,17 @@ fn ruleaza() -> Result<(), String> {
     o += &format!("  \"fraze_noi_sau_schimbate_pe_text\": {{\"mediana\": {}, \"p90\": {}}},\n", mediana, p90);
     o += &format!("  \"cuvinte_de_citit\": {},\n  \"cuvinte_textele_schimbate_intregi\": {},\n  \"cuvinte_toate_textele_vechi\": {},\n",
         tot.cuvinte_de_citit, tot.cuvinte_text, cuv_vechi_toate);
+    let proc_l = if tot.cuvinte_text == 0 { 0.0 } else { 100.0 * tot.cuvinte_lista as f64 / tot.cuvinte_text as f64 };
+    o += &format!("  \"fraze_doar_valori\": {},\n  \"fraze_doar_alb\": {},\n  \"texte_doar_in_lista\": {},\n",
+        tot.fraze_doar_valori, tot.fraze_doar_alb, doar_lista);
+    o += &format!("  \"valori_in_lista\": {},\n  \"lista_semne\": {{\"dublat\": {}, \"marcaj\": {}, \"fara_litere\": {}, \"gol_marcat\": {}, \"gol_scos\": {}}},\n",
+        tot.valori_lista, tot.semn_dublat, tot.semn_marcaj, tot.semn_fara_litere, tot.gol_marcat, tot.gol_scos);
+    o += &format!("  \"cuvinte_lista\": {},\n  \"procent_lista_din_schimbate\": {:.2},\n", tot.cuvinte_lista, proc_l);
+    o += &format!("  \"cuvinte_de_citit_pe_fel\": {{\"context\": {}, \"noi_text\": {}, \"noi_tabel\": {}, \"schimbate\": {}, \"scoase\": {}}},\n",
+        tot.cuv_context, tot.cuv_noi_text, tot.cuv_noi_tabel, tot.cuv_schimbate, tot.cuv_scoase);
+    let reg = if tot.fraze_vechi == 0 { 0.0 } else { 100.0 * tot.fraze_vechi_comune as f64 / tot.fraze_vechi as f64 };
+    o += &format!("  \"fraze_vechi_in_textele_schimbate\": {},\n  \"procent_fraze_vechi_regasite_intocmai\": {:.2},\n",
+        tot.fraze_vechi, reg);
     o += &format!("  \"procent_de_citit_din_schimbate\": {:.2}\n}}\n", proc);
     std::io::stdout().write_all(o.as_bytes()).map_err(|e| e.to_string())?;
     eprintln!(

@@ -140,3 +140,9 @@ let pachet = pachet_kronos::reteta::pachet_os(&intrare /* rezultat.json, harta, 
   celulă → numele țării (doar dacă nu e deja în rând); `{{Drapel}}` → numele; rândurile `|-` / `|}` singure scoase. Arhiva:
   7.710 articole schimbate (1,40 %), marcaj în text 151.097 → 90 de rânduri, `[…]` +0,006 %; `desface --plin` → `8fb5e950…`.
   `tests/plin.rs` (`v5_*`, 10 noi), `RULARE-TUF.md` §M (v4 → v5 doar cu frazele schimbate), `PENTRU-KRONOS-PLIN.md` §6 (workstation).
+- **Nota 19:41 — `fraze_noi` v2** (`RAMASE.md` §9): frazele în care doar s-a pus o valoare (≤ 10 cuvinte, în locul unui gol
+  tăcut sau al unui `[…]`) ori s-a schimbat albul nu se mai citesc; merg în `<felie>.valori.tsv` (valoarea + 5 cuvinte de o
+  parte și de alta, semnele `dublat` / `marcaj` / `fara_litere` / `gol_marcat` / `inlocuit`). MĂSURAT aici: articolele din
+  afara W2 38,6 % → **18,6 %** de citit (88,6 % din rest = rânduri de tabel noi); felii W2 învățate 43,2 % → 35,1 %. Cifrele
+  de 104–107 % ale Laboratorului nu vin din desfacere (`c76ae37` = azi, la octet): sumarul are acum
+  `procent_fraze_vechi_regasite_intocmai` ca să se vadă. `tests/fraze.rs` (12; 5 noi), `RULARE-TUF.md` §N, `fraze_v2_20261201.json`.

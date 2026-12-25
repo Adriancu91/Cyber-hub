@@ -171,3 +171,43 @@ N = **522.949.142** (Kronos S237: `info.json` → `surse.wikipedia_ro.octeti`; `
   refăcută; `invatat_w2_20231101.json`): T1 221.204 potriviri (30,05 % din texte), T2 80.040 (18,22 %), T3 20.033 (7,61 %),
   T4 44 (0,02 %), T5 64.179 (25,29 %), T6 22.230 (6,15 %), T7 10.387 (2,87 %); cel puțin un tipar: **114.013 texte (56,91 %)**.
   Pe aceeași bucată, S238 trebuie să dea aceleași cifre (dacă T6 e citit la fel: l-am luat exact cum e scris).
+
+## 9. `fraze_noi` v2 — lista „valoare pusă” (nota centrului 25 dec 19:41)
+```sh
+fraze_noi --nou articole_plin_v4.jsonl --vechi <felie> [--vechi …] [--ids lista.tsv] --iesire <dosar gol> \
+          [--valori-max-cuvinte 10] > sumar.json          # 0 = ca la v1 (totul la citit)
+```
+- **Regula** (scrisă în `PREDICTIE.md` înaintea rulărilor; `src/fraze.rs`, `doar_valori`): o bucată de fraze schimbate
+  (între două fraze comune, cu fraze și vechi, și noi) **nu se mai dă la citit** dacă toate semnele vechi (cuvintele și
+  semnele de punctuație; albul nu contează) se regăsesc în ordine în textul nou, afară de `[…]` și de un semn fără litere
+  aflat chiar în locul unui șir adăugat (virgula rămasă de la golul tăcut: semnul `inlocuit`); fiecare frază nouă păstrează
+  cel puțin un cuvânt vechi; fiecare șir adăugat are cel mult 10 cuvinte. Altfel bucata merge la citit, ca la v1. Rândurile
+  de tabel noi, unde înainte nu era tabel, merg la citit ca până acum.
+- **Lista** `<felie>.valori.tsv`: `id`, titlu, fel (`pusa` / `gol_marcat` = s-a adăugat doar `[…]` / `gol_scos`), semne
+  (`in_gol` a luat locul unui `[…]`; `dublat` repetă cuvintele de lângă el; `marcaj` are `{{ }} [[ ]] | = < > ''`;
+  `fara_litere`; `inlocuit`), 5 cuvinte înainte, valoarea, 5 cuvinte după. Se verifică ieftin, și cu un program
+  (de ex. `awk -F'\t' '$4 ~ /dublat|marcaj/'`). Bucățile în care s-a schimbat doar albul nu intră nici în listă.
+- **Sumarul** are în plus: `fraze_doar_valori`, `fraze_doar_alb`, `texte_doar_in_lista` (0 cuvinte de citit, doar listă),
+  `valori_in_lista` cu `lista_semne`, `cuvinte_lista`, `procent_lista_din_schimbate`, **`cuvinte_de_citit_pe_fel`**
+  (context / fraze noi de text / rânduri de tabel noi / schimbate / scoase) și **`procent_fraze_vechi_regasite_intocmai`**.
+- Teste: `tests/fraze.rs` 12 (5 noi `v2_*` pe texte inventate + programul, cu `--valori-max-cuvinte 0` = v1).
+- **MĂSURAT** (aici, pe intrări refăcute de mine; ~20 s / ~65 s; „schimbate” = textele care nu sunt la octet / după curățare aceleași):
+
+| intrarea | texte schimbate | v1 de citit | **v2 de citit** | lista (cuvinte cu tot cu context) | fraze vechi regăsite întocmai |
+|---|---|---|---|---|---|
+| (B) articolele din afara W2: `desface` → `desface --plin` v4 (109.840) | 100.130 | 38,63 % | **18,60 %** | 341.408 intrări, 11,35 % | 89,71 % |
+| (A) 190 de felii din partea învățată a W2 (sămânța 20261225) → v4 | 19.086 | 43,18 % | **35,05 %** | 36.257 intrări, 4,41 % | 84,30 % |
+| (C) ca (B), dar „vechi” = `--plin` v1 (`148eda6f6`) | 4.778 | 40,17 % | **31,15 %** | 10,10 % | 77,63 % |
+
+  - (B): din cele 5,82 M cuvinte rămase de citit, **5,15 M (88,6 %) sunt rânduri de tabel noi**; frazele schimbate scad de la
+    4,29 M la 0,15 M, contextul de la 2,31 M la 0,33 M. 85.466 de texte (85 %) au doar listă, nimic de citit. Lista:
+    183.743 de valori puse (mediana 2 cuvinte, 90 % au cel mult 3), 157.665 de goluri acum marcate `[…]`; semnate `dublat` 369,
+    `marcaj` 228, `fara_litere` 1.891, `inlocuit` 55.
+  - (A): ce rămâne vine din revizii (2023 → 2026) și din felul copiei publice: fraze noi de text 0,93 M, rânduri de tabel
+    0,92 M, schimbate 0,47 M, scoase 0,28 M, context 0,42 M. Ținta de 25 % **nu** se atinge aici cu regula asta.
+- **De unde vin 104,2 % / 106,6 % ale Laboratorului — nu din desfacere:** `desface` de azi și cel de la `c76ae37` (cu care
+  s-au făcut pe TUF textele vechi ale Wikipediei noi) dau **la octet același fișier** (`2815edc2…`, MĂSURAT aici). Pe intrarea
+  (B), la fel făcută, v1 dă 38,6 %, nu 106,6 %; la Laborator s-au scos 200.271 de fraze vechi din 19.507 texte (aici: 2.751
+  din 100.130). Deci **forma textului din feliile `--vechi`** nu e cea a desfacerii (probabil; n-am feliile). Se vede din
+  `procent_fraze_vechi_regasite_intocmai`: aici 78–90 %; dacă pe feliile lor iese mult mai puțin, a doua rulare se face cu
+  `--vechi ~/laborator-sim/wiki-nou/articole.jsonl --ids plin-schimbate-wiki-nou.tsv` (aceleași texte, după id).

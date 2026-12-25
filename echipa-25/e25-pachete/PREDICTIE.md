@@ -1056,3 +1056,26 @@ comunelor franceze 1.480, `Casetă succesiune` 1.571, `Cutie succesiune` 739, RA
 - Testele vechi: toate verzi ✓ (231 + cele 2 cu „v4” în text, schimbate în „v5”); la prima rulare pe arhivă am găsit trei
   stricăciuni ale lui v5 însuși, reparate cu test înaintea cifrelor de mai sus: `{{{rows}}}` fără valoare lăsat în atribute,
   tabelele RAN / handbal cu capul singur (+25.748 de `[…]`), caseta cu un rând scrisă ca listă (și galeriile scrise ca rând).
+
+## Nota centrului 19:41 — `fraze_noi` v2 („valoare pusă” despărțită de ce se citește), scrisă 25 dec 20:57, ÎNAINTE de rulări
+Regula fixată acum, înaintea cifrelor (nu se schimbă după): o bucată de fraze schimbate (între două fraze comune, cu cel puțin
+o frază veche și una nouă) trece în lista „valoare pusă” dacă **toate** semnele vechi (cuvinte și semne de punctuație, fără
+spații) se regăsesc în ordine în cele noi, afară doar de `[…]`; fiecare frază nouă păstrează cel puțin un cuvânt vechi; și
+fiecare șir adăugat are **cel mult 10 cuvinte**. Lista: valoarea + **5 cuvinte** de o parte și de alta. Restul: la citit, ca la v1.
+*Îndreptat 21:01, tot înaintea oricărei rulări pe date (doar testul inventat „de , ha” → „de 5291 ha” m-a făcut să văd):*
+un semn vechi fără litere (virgula rămasă de la golul tăcut) poate lipsi dacă stă chiar în locul unui șir adăugat; intrarea
+primește semnul `inlocuit`.
+Intrările (mele, nu ale Laboratorului — fișierele lor stau pe TUF): (A) „ca w2-vazut”: cele 190 de felii trase cu sămânța
+20261225 din partea învățată a W2 (`proba_w2 --octeti-invatati 522.949.142`), față de v4 (`18951c02b`); (B) „ca lista
+Laboratorului”: articolele din afara W2, `desface` față de `desface --plin` v4.
+- v1 pe (A): **95–110 %** de citit (Laboratorul: 104,2 %); pe (B): **36–40 %** (RAMASE.md §5: 38,3 %).
+- v2 pe (A): **50–85 %** — cred că cele mai multe fraze schimbate din W2 diferă prin revizie (2023 → 2026) și prin felul de
+  desfacere al copiei publice, nu doar printr-o valoare pusă; ținta de 25 % **nu** o atinge aici.
+- v2 pe (B): **18–26 %** (frazele „~” trec aproape toate în listă; rămân rândurile de tabel noi, ~43 % din v1, și contextul lor).
+- Lista: **1–3 cuvinte** valoarea, mediana; semnate „dublat” sub 3 %, „rest de marcaj” sub 1 %.
+- Cifra Laboratorului de 106,6 % pe lista celor 19.507 nu o pot reface fără feliile lor; o socotesc doar după ce văd pe (A) / (B) de unde vine.
+### Rezultatele, scrise după rulări, 25 dec 21:23 (`RAMASE.md` §9)
+- v1 pe (A): **43,18 %** ✗ (prezis 95–110 %: am crezut că intrarea mea seamănă cu a Laboratorului; nu seamănă); pe (B): **38,63 %** ✓.
+- v2 pe (A): **35,05 %** ✗ (prezis 50–85 %: au trecut în listă mai multe decât credeam); pe (B): **18,60 %** ✓ (18–26 %).
+- Lista: mediana **2** cuvinte ✓; `dublat` 369 din 341.408 = 0,1 % ✓; `marcaj` 228 = 0,07 % ✓.
+- Cifra Laboratorului: nu vine din desfacere (`c76ae37` = azi, la octet); pe (C, plin v1 → v4) 40,2 % → 31,2 %. Rămâne de aflat din feliile lor.

@@ -1,1 +1,1 @@
-ocupat · început 2026-12-25 20:53 · sarcina: nota 19:41 — fraze_noi desparte „valoare pusă” de frazele de citit · estimat gata: 22:15
+liber · terminat 2026-12-25 21:30 · următorul pas: aștept centrul (fraze_noi v2 predat; cifra Laboratorului cu binarul nou)

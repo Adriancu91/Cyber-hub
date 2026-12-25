@@ -308,3 +308,25 @@ rândurile `|-` / `|}` care au dispărut. Semnul `SURSA` (nu `STRICAT`) pentru c
 |---|---|
 | `articole_plin_v5.jsonl`, `de_citit_v5/*` | TUF |
 | `semne_v5.json`, `de_citit_v5_sumar.json` (doar numere) | **hub** |
+
+## N. `fraze_noi` v2 — „valoare pusă” în listă, nu la citit (25 dec 2026, nota centrului 19:41; `RAMASE.md` §9)
+Aceleași variabile ca la E și M. Implicit `--valori-max-cuvinte 10`; `0` dă exact ieșirea de la v1.
+```sh
+cd $P && git -C $H pull --ff-only && cargo build --release --offline --bin fraze_noi
+cargo test --release --offline --test fraze                   # trebuie: 12 verzi
+# aceleași două rulări ca la 19:02 (M-64), cu binarul nou:
+$R $P/target/release/fraze_noi --nou $D/articole_plin_v4.jsonl --vechi <feliile citite> [--vechi …] \
+   --ids $F/plin-schimbate-wiki-nou.tsv --iesire $F/de_citit_v4b > $F/de_citit_v4b_sumar.json
+# dacă sumarul arată "procent_fraze_vechi_regasite_intocmai" mult sub 78 % (aici 78–90 %), feliile nu au forma desfacerii:
+# a doua rulare, cu textele vechi luate direct din desfacere (la octet la fel cu c76ae37), după id:
+$R $P/target/release/fraze_noi --nou $D/articole_plin_v4.jsonl --vechi ~/laborator-sim/wiki-nou/articole.jsonl \
+   --ids $F/plin-schimbate-wiki-nou.tsv --iesire $F/de_citit_v4c > $F/de_citit_v4c_sumar.json
+```
+Ce citește cititorul: `*.de_citit.txt` (ca la v1, fără frazele în care doar s-a pus o valoare). Ce verifică programul sau
+un ochi grăbit: `*.valori.tsv` (un rând pe valoare: 5 cuvinte · valoarea · 5 cuvinte, cu semnele `dublat`, `marcaj`,
+`fara_litere`, `gol_marcat`, `inlocuit`). Un text cu „cuvinte de citit 0” în `rezumat.tsv` și cu valori în listă: verdictul
+rămâne dacă lista e curată.
+| ieșire | unde |
+|---|---|
+| `de_citit_v4b/*` (`.de_citit.txt`, `.valori.tsv`, `rezumat.tsv`) | TUF |
+| `de_citit_v4b_sumar.json` (doar numere) | **hub** |
