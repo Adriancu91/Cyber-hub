@@ -1,0 +1,18 @@
+# `cyber_media` — decodarea sunetelor și a filmelor
+
+Biblioteca navigatorului care face din octeții unui fișier eșantioane de sunet (și, mai târziu, cadre de film). Doar calcul: scoaterea pe placa de sunet și pe ecran e a sesiunii OS. `no_std` + `alloc`, fără dependențe, fără `unsafe`; nu cade pe niciun fișier, oricât de stricat, și nu cere mai multă memorie decât îi dă `Limit`.
+
+## Ce știe acum
+- **FLAC** (RFC 9639): tot formatul — 4 până la 32 de biți, 1–8 canale, canalele legate (stânga/diferență, mijloc/diferență), blocuri de mărime fixă sau schimbătoare, biții „irosiți”, sumele de control. Un cadru stricat e sărit și se caută următorul.
+- **WAV**: PCM de 8 / 16 / 24 / 32 de biți, float de 32 / 64, A-law și µ-law, `WAVE_FORMAT_EXTENSIBLE`, RIFX, RF64.
+
+## Cum se folosește
+`cyber_media::decode(&octeți, Limit::default())` → `Sound { rate, samples }`; `sound.to_f32()` dă canalele între -1 și 1. `cyber_pagina` o folosește la `decodeAudioData` (înainte de a întreba gazda).
+
+## Cum se verifică
+- `cargo test --release` (fișierele mici din `tests/date/`: MD5-ul scris de codor în fișier, un flux cu blocuri de mărimi diferite, WAV-uri făcute în test, fișiere stricate).
+- Setul mare, cu ffmpeg (doar în cloud): `sh tools/set_proba.sh /tmp/set <copia WPT>` și `cargo run --release --example compara -- /tmp/set 300` — fiecare fișier decodat la bit ca ffmpeg, apoi de 300 de ori stricat.
+- Construire pentru OS: `cargo build --release --lib --target x86_64-unknown-none`.
+
+## Urmează
+Ogg (RFC 3533) cu Vorbis și Opus (RFC 6716), MP3, AAC; apoi filmele: VP8 (RFC 6386), VP9, AV1, H.264.

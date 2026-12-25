@@ -2205,8 +2205,14 @@ impl<P: Pagina + 'static> Bridge<P> {
             }
             "decode" => {
                 let b = bytes(a, 2);
-                let s = sunet::wav(b).or_else(|| self.page.decode_sound(b));
+                let s = sunet::own(b).or_else(|| self.page.decode_sound(b));
                 let Some(s) = s.filter(|s| s.rate > 0.0 && s.ch.first().is_some_and(|c| !c.is_empty() && s.ch.iter().all(|d| d.len() == c.len()))) else { return V::Null };
+                // At the rate of the context, the sound must still fit an AudioBuffer (its length is an unsigned long)
+                // and our memory: otherwise "EncodingError", as nothing in Web Audio says to cut it.
+                let frames = cyber_js::numbers::ceil(s.ch[0].len() as f64 / (s.rate / num(a, 3)) - 1e-9);
+                if !(frames <= u32::MAX as f64 && frames * s.ch.len() as f64 <= (1u64 << 27) as f64) {
+                    return V::Null;
+                }
                 let s = sunet::at_rate(&s, num(a, 3));
                 let z = &mut self.sounds;
                 let id = number(z);
