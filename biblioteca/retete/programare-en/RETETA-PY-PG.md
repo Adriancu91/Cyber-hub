@@ -66,3 +66,20 @@ Rust) rămân pe commitul `0433e529`.
 ## Mărimea și viteza
 ~30 MB de adus (cele două arhive), **câte o cerere la 2 secunde**, o singură dată; desfacerea și curățarea: sub un minut.
 Prioritate mică.
+
+## C. Regula P3 (Î33, „mers pe recomandare”, 25 dec 2026 16:58) — de rulat din nou pe TUF, fără descărcare
+**PREDARE → centru:** paginile Python sunt deja pe TUF (M-59). Se rulează **doar** curățarea de la A, cu un semn în plus,
+din commitul hub-ului care are această secțiune (`doc_text` cu P3; 27 de teste trec):
+`doc_text --fara-sabloane --fara-atribuiri --iesire <dosar>/python-p3 --sursa python-3.11.1-docs --licenta "PSF-2.0 (textul); PSF-2.0 sau 0BSD (codul exemplelor)" <cele 478 de căi>`
+- **P3:** în afara codului, paranteza care începe cu `Contributed / Patch / Written / Implemented / Suggested / Fixed /
+  Reported / Original patch` (literă mare sau mică) și are în ea cuvântul `by` iese întreagă, cu spațiul dinainte; un
+  paragraf care era doar paranteza iese și el. Textul dinainte rămâne neatins.
+- **Așteptat (MĂSURAT aici, 25 dec, pe aceeași arhivă, SHA-256 `32949cef…8468`):** 409 pagini intră (ca înainte),
+  **1.261.113 cuvinte** (înainte 1.276.241: −15.128), `p3_atribuiri_scoase` **2.278**, `p3_cuvinte_scoase` 15.132,
+  `p3_paragrafe_ramase_goale` 312; doar cele 18 pagini `whatsnew/` se schimbă; `texte.jsonl` SHA-256
+  `0ce4b16056d93f551609f5b2d97ce8fd375e54b8d7d719784b1d5c2bd43e7b45`. Fără `--fara-atribuiri`, ieșirea e la octet cea de
+  la M-59 (`52aff93c…c37d`, MĂSURAT aici). Martorul Python (în afara hub-ului) numără tot 2.278.
+- **Ce rămâne cu nume, numărat:** 8 propoziții „Contributed by …” fără paranteză, 2 paranteze fără „by” („Patch from …”,
+  „Contributed <nume> in …”) și ~15 paranteze cu alte cuvinte („Proposed by”, „based on”, „initial patch”, „fix by”). Sunt
+  puține; cititorii le văd cu codul `NUME`.
+- PostgreSQL nu se schimbă (n-are asemenea paranteze).

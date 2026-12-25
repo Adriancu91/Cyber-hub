@@ -25,6 +25,10 @@
 //!   definițiile de legături și comentariile HTML ies, semnul de citat `>` și `\` de la capăt de rând ies,
 //!   rândurile unui paragraf se unesc.
 //! - **D9** (în program) un text cu prea puține cuvinte iese întreg.
+//! - **P3** (doar cu `--fara-atribuiri`; Î33, „mers pe recomandare”, 25 dec 2026): în afara codului, paranteza care
+//!   începe cu `Contributed`, `Patch`, `Written`, `Implemented`, `Suggested`, `Fixed`, `Reported` sau `Original patch`
+//!   (prima literă mare sau mică) și are în ea cuvântul `by` iese întreagă, cu spațiul dinaintea ei
+//!   ([`scoate_atribuiri`]); paranteza fără pereche în același paragraf rămâne. Pierdem doar numele, nu ideile.
 //! Nimic nu se rescrie: textul autorului trece doar prin scoaterea marcajului. Scris de noi, după regulile publice ale
 //! HTML (etichete, comentarii, entități) și ale Markdown-ului de bază; fără cod luat de altundeva.
 #![no_std]
@@ -86,6 +90,56 @@ impl Doc {
         s
     }
     pub fn cuvinte(&self) -> usize { self.blocuri.iter().map(|b| b.text.split_whitespace().count()).sum() }
+}
+
+/// P3: scoate parantezele de atribuire („(Contributed by … in bpo-1234.)”) dintr-un paragraf care nu e cod.
+/// Întoarce textul nou, câte paranteze au ieșit și câte cuvinte aveau.
+pub fn scoate_atribuiri(t: &str) -> (String, usize, usize) {
+    const CHEI: [&str; 8] = ["Contributed", "Patch", "Written", "Implemented", "Suggested", "Fixed", "Reported", "Original patch"];
+    let b = t.as_bytes();
+    let (mut o, mut poz, mut n, mut cuv) = (String::with_capacity(t.len()), 0usize, 0usize, 0usize);
+    let mut i = 0usize;
+    while i < b.len() {
+        if b[i] != b'(' {
+            i += 1;
+            continue;
+        }
+        let dupa = &t[i + 1..];
+        let potriveste = CHEI.iter().any(|k| {
+            dupa.len() >= k.len()
+                && dupa.as_bytes()[0].to_ascii_uppercase() == k.as_bytes()[0]
+                && &dupa.as_bytes()[1..k.len()] == &k.as_bytes()[1..]
+                && dupa[k.len()..].chars().next().map(|c| !c.is_alphanumeric()).unwrap_or(false)
+        });
+        if !potriveste {
+            i += 1;
+            continue;
+        }
+        // perechea ei, în același paragraf
+        let (mut ad, mut j) = (0i32, None);
+        for (k, c) in t[i..].char_indices() {
+            if c == '(' { ad += 1; }
+            if c == ')' {
+                ad -= 1;
+                if ad == 0 { j = Some(i + k); break; }
+            }
+        }
+        let Some(j) = j else { i += 1; continue; };
+        let inauntru = &t[i + 1..j];
+        if !inauntru.split(|c: char| !c.is_alphanumeric()).any(|w| w == "by") {
+            i = j + 1;
+            continue;
+        }
+        let mut a = i;
+        if a > poz && b[a - 1] == b' ' { a -= 1; }
+        o.push_str(&t[poz..a]);
+        n += 1;
+        cuv += t[i..=j].split_whitespace().count();
+        poz = j + 1;
+        i = j + 1;
+    }
+    o.push_str(&t[poz..]);
+    (o, n, cuv)
 }
 
 /// D5: tabelul de glife — numele fișierului imagine (ultima parte a adresei) → caracterul pe care îl desenează.

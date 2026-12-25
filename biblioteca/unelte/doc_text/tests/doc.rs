@@ -187,3 +187,18 @@ fn d6c_note_docbook() {
 <div class=\"footnote\"><p><a href=\"#id1\" class=\"para\"><sup class=\"para\">[3] </sup></a>In some systems DISTINCT orders rows.</p></div><p>x<sup>2</sup> grows.</p>");
     assert_eq!(t, "Use DISTINCT and ORDER BY together:\n\nIn some systems DISTINCT orders rows.\n\nx^2 grows.");
 }
+
+#[test]
+fn p3_atribuirile_ies() {
+    use doc_text::scoate_atribuiri;
+    // texte inventate de noi
+    let (t, n, c) = scoate_atribuiri("Adds a new flag. (Contributed by Ana Pop in bpo-1.) Next.");
+    assert_eq!((t.as_str(), n, c), ("Adds a new flag. Next.", 1, 6));
+    let (t, n, _) = scoate_atribuiri("Faster (patch by X (and Y); bpo-2.) now.");
+    assert_eq!((t.as_str(), n), ("Faster now.", 1));
+    // fără „by”, alt cuvânt la început, sau fără pereche: rămân
+    assert_eq!(scoate_atribuiri("(Patch from Z.) ok").0, "(Patch from Z.) ok");
+    assert_eq!(scoate_atribuiri("(Contributors listed by year.) ok").0, "(Contributors listed by year.) ok");
+    assert_eq!(scoate_atribuiri("(See notes.) (Fixed by W.").0, "(See notes.) (Fixed by W.");
+    assert_eq!(scoate_atribuiri("A (Fixed by Q.) B (Written by R.)").0, "A B");
+}
