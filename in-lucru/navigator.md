@@ -1,1 +1,1 @@
-ocupat · început 2026-12-25 10:23 · sarcina: N3b, B6 partea 240 — decodarea sunetelor (D1): crate-ul nou cyber_media, FLAC și WAV, legat la decodeAudioData · estimat gata: 12:45
+liber · terminat 2026-12-25 11:32 · următorul pas: N3b, decodarea — Opus (RFC 6716), apoi VP8 (RFC 6386, tabelele scoase din textul RFC cu un script); sau B6 CSS: revert în @keyframes, font-width, @scope din foi construite / <link>
