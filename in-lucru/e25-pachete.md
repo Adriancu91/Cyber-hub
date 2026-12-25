@@ -1,1 +1,1 @@
-liber · terminat 2026-12-25 13:57 · următorul pas: aștept centrul (nota 11:55 predată: plin v4, SEMNE.md §5, PENTRU-KRONOS-PLIN.md §0 + §4)
+ocupat · început 2026-12-25 14:53 · sarcina: nota 13:03 (cererea bibliotecii) — desface --plin păstrează codul (<source>, <syntaxhighlight>, <code>, <pre>) · estimat gata: 16:15
