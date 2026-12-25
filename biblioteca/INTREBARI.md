@@ -423,3 +423,22 @@ completate de un program dintr-un tabel inventat („Auto template”, „fake K
 (2) păstrăm din acele scenarii doar replicile clientului (dialogul rupt pe jumătate — nu-l recomand); (3) toată sursa
 afară. **Recomand (1)**: e regula care aruncă peste jumătate (punctul 6) și ține doar dialogurile scrise întregi de om,
 ca la Î13 (ce face un program dintr-un tabel nu e text de om). După răspuns: proba de 30 pe ce rămâne, apoi rețeta.
+
+## Î42 (părere, punctele 1, 4 și 7) — manualele FAA: lucrări ale guvernului SUA, libere în SUA, nu limpede în afara ei
+Manualele de zbor și de întreținere ale FAA (catalog 10.2, `rafturi/manuale.md` §7) sunt scrise de oameni, proba a treia
+dă 27/30, iar 16 fișiere dinainte de 2023 au ~1 GB de PDF (MĂSURAT), adică ~0,7–1,6 mil. cuvinte (SOCOTIT). Dar:
+**(a) licența:** în cărți nu scrie nimic despre drepturi; legea SUA (17 U.S.C. §105, citită pe govinfo) le lasă fără
+drept de autor **doar în SUA** — raportul Camerei de lângă lege: „not intended to have any effect on protection of these
+works abroad”. Două cărți au fost făcute „with the assistance of” firme private, una cu „content” dat de un om din afara
+FAA. **Variante:** (1) **nu se iau** → `NU-SE-POATE.md` („licența nu e limpede în afara SUA”); (2) se iau doar cărțile
+scrise de FAA singură (fără „with the assistance of” și fără „content” dat de alții), cu riscul (mic, dar nescris nicăieri)
+că guvernul SUA își cere drepturile în altă țară; (3) hotărăște Adrian, ca la Î7.
+**Recomand (3), cu (1) până atunci:** e aceeași fel de alegere cu risc ca OpenStax (Î7), pentru un produs care poate fi vândut.
+**(b) avertismentul site-ului** („U.S. Government-authorized use only … unauthorized or improper use … is prohibited”)
+stă pe toate paginile, inclusiv pe cele care oferă cărțile la descărcare; `robots.txt` nu oprește nimic. Recomand să-l
+socotim avertismentul obișnuit de securitate, nu o oprire a descărcării — dar e o regulă de site neclară (punctul 1).
+**(c) vechimea (punctul 4):** Rotorcraft (2000), Seaplane (2004), Plane Sense (2008) au reguli, formulare și adrese
+care s-au schimbat. Recomand: se iau cu anul ediției scris pe raft, niciodată ca „regula de azi”, ca la Î21.
+**(d) cărțile de mecanic (AMT General / Airframe / Powerplant) sunt doar în ediția 2023** pe site. După Î28 nu se iau
+(copia dinainte de 2023 nu e acolo). Recomand să rămână afară; dacă vreți, caut o ediție 2018 pe o pagină oficială.
+Pentru orice rețetă e nevoie apoi de un cititor PDF al nostru (Rust, o unealtă mare); nu-l încep până la răspuns.

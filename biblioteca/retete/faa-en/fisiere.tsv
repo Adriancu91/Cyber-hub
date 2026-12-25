@@ -1,0 +1,31 @@
+cod	octete	schimbat_ultima_data (antetul HTTP)	calea pe https://www.faa.gov
+WB-1	14879984	Fri, 25 Mar 2022 19:39:50 GMT	/sites/faa.gov/files/regulations_policies/handbooks_manuals/aviation/FAA-H-8083-1.pdf
+RMH-2A	15344860	Thu, 02 Jun 2022 20:16:25 GMT	/sites/faa.gov/files/2022-06/risk_management_handbook_2A.pdf
+AFH-3C	273248888	Fri, 25 Mar 2022 19:36:16 GMT	/sites/faa.gov/files/regulations_policies/handbooks_manuals/aviation/airplane_handbook/00_afh_full.pdf
+WSC-5	67464992	Fri, 25 Mar 2022 19:39:49 GMT	/sites/faa.gov/files/regulations_policies/handbooks_manuals/aviation/FAA-H-8083-5.pdf
+AIH-9	145105853	Fri, 25 Mar 2022 19:37:46 GMT	/sites/faa.gov/files/regulations_policies/handbooks_manuals/aviation/aviation_instructors_handbook/aviation_instructors_handbook.pdf
+GFH-13B	55940395	Mon, 13 Jan 2025 19:54:38 GMT	/sites/faa.gov/files/Glider-Flying-Handbook.pdf
+IFH-15B	68414993	Fri, 25 Mar 2022 19:39:33 GMT	/sites/faa.gov/files/regulations_policies/handbooks_manuals/aviation/FAA-H-8083-15B.pdf
+IPH-16B	37061406	Fri, 25 Mar 2022 19:35:48 GMT	/sites/faa.gov/files/regulations_policies/handbooks_manuals/aviation/instrument_procedures_handbook/FAA-H-8083-16B.pdf
+PRH	33634409	Fri, 25 Mar 2022 19:39:36 GMT	/sites/faa.gov/files/regulations_policies/handbooks_manuals/aviation/prh_change1.pdf
+PS-19A	15472904	Fri, 25 Mar 2022 19:39:38 GMT	/sites/faa.gov/files/regulations_policies/handbooks_manuals/aviation/faa-h-8083-19A.pdf
+GYRO-21	16922313	Fri, 25 Mar 2022 19:39:45 GMT	/sites/faa.gov/files/regulations_policies/handbooks_manuals/aviation/faa-h-8083-21.pdf
+HFH	179110571	Fri, 25 Mar 2022 19:34:54 GMT	/sites/faa.gov/files/regulations_policies/handbooks_manuals/aviation/helicopter_flying_handbook/helicopter_flying_handbook.pdf
+PPC	63695957	Fri, 25 Mar 2022 19:39:41 GMT	/sites/faa.gov/files/regulations_policies/handbooks_manuals/aviation/powered_parachute_handbook.pdf
+PHAK-25C	77598564	Mon, 17 Jul 2023 16:09:53 GMT	/regulations_policies/handbooks_manuals/aviation/faa-h-8083-25c.pdf
+AMTG	92539602	Thu, 27 Jul 2023 20:36:35 GMT	/regulations_policies/handbooks_manuals/aviation/amtg_handbook.pdf
+AMTA	111959636	Fri, 21 Jul 2023 13:21:47 GMT	/regulations_policies/handbooks_manuals/aviation/FAA-H-8083-31B_Aviation_Maintenance_Technician_Handbook.pdf
+AMTP	214668861	Mon, 17 Jul 2023 16:20:04 GMT	/regulations_policies/handbooks_manuals/aviation/amt_powerplant_handbook.pdf
+AWH-28B	18515580	Mon, 13 Apr 2026 18:36:24 GMT	/sites/faa.gov/files/FAA-H-8083-28B.pdf
+SEA-1	5530136	Fri, 25 Mar 2022 19:38:06 GMT	/sites/faa.gov/files/regulations_policies/handbooks_manuals/aviation/seaplane_handbook/faa-h-8083-23-1.pdf
+SEA-2	14351869	Fri, 25 Mar 2022 19:38:07 GMT	/sites/faa.gov/files/regulations_policies/handbooks_manuals/aviation/seaplane_handbook/faa-h-8083-23-2.pdf
+SEA-3	39566470	Fri, 25 Mar 2022 19:38:09 GMT	/sites/faa.gov/files/regulations_policies/handbooks_manuals/aviation/seaplane_handbook/faa-h-8083-23-3.pdf
+SEA-4	38933389	Fri, 25 Mar 2022 19:38:14 GMT	/sites/faa.gov/files/regulations_policies/handbooks_manuals/aviation/seaplane_handbook/faa-h-8083-23-4.pdf
+
+# SHA-256 ale fisierelor aduse pentru proba (in afara hub-ului, 25 dec 2026 ~06:37; AFH-ch2 = 03_afh_ch2.pdf, cartea AFH 3C, capitolul 2)
+# 83d499db7a4b2ff1f5f90241d53ec80a83514241291de94051a2b0c3c4fe7142  AFH-ch2.pdf
+# 9fe65cde8a9bf9f067ecc4013799c3bc971df110267fb7d0f8cbbce20febf7cd  GYRO-21.pdf
+# 990f7e153f81b21d0d6eb0997a1d8e30918f8d0ec44cfe3912617fd83a4eb37b  PS-19A.pdf
+# 519443a598eedd34c1824ad2ea482f393af0b80e52649e33c0e24a351e4c78bf  RMH-2A.pdf
+# 79981031f0f1a2843ce330b46e4b958e4c6cd4ba0b2fbdb06a3dcb7d51950264  SEA-1.pdf
+# 84015042cdf8f4ab46cfec8a55fd47e9c96cbe95b423f0f6cab14e4425079a10  WB-1.pdf

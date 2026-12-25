@@ -28,7 +28,7 @@ amestecului, `CE-AVEM.md`). Wikipedia nu e încă tăiată pe domenii (pasul B2)
 | 7 | Scrisul; engleza | ro–en: Europarl ≈130 MB, Tatoeba en–ro 1,5 MB (W2) | — | — | — | scrisori, cereri, rezumate, eseuri: **0** — de căutat |
 | 8 | Calculatoare și programare | cod Python ≈660 MB (W2; The Stack); en: MBPP + Exercism 0,75 MB (M) | — | en: MBPP / Exercism (cerință → cod) | — | documentații, cărți, întrebări-răspuns (Stack Exchange nu se poate, `NU-SE-POATE.md`); **nimic în română**; găsite la B7: **SICP + documentația Go + cărțile Rust + documentațiile Python 3.11.1 și PostgreSQL 15.1 — rețete gata, ≈3,05 mil. cuvinte (M, pe copia de probă), neaduse** (`retete/programare-en`); catalogate: MDN, Algorithms (Erickson) — `CATALOG.md` 8.1–8.11 |
 | 9 | Societate, drept, bani | ro: Wikipedia (sus); Wikimanuale: manuale juridice despre custodie (mici) | — | — | — | **legile: 0** (B4); economie, contabilitate: 0 — și în engleză aproape tot e NC (B6); rămâne doar OpenStax (Î7) |
-| 10 | Meserii și tehnică | ro: Wikipedia (sus) | — | — | — | medicină, inginerie, auto: **0 în română** dincolo de Wikipedia; în engleză (B6, de luat): instrumentația lui Kuphaldt (307 MB surse, M), ModEL (Î28), Mechanics Map, Open RN (Î29) |
+| 10 | Meserii și tehnică | ro: Wikipedia (sus) | — | — | — | medicină, inginerie, auto: **0 în română** dincolo de Wikipedia; în engleză (B6, de luat): instrumentația lui Kuphaldt (307 MB surse, M), ModEL (Î28), Mechanics Map, Open RN (Î29); manualele FAA ~0,7–1,6 mil. cuvinte (≈, Î42) |
 | 11 | Cultură și creație | ro: Wikisource (la treapta 1); Wikipedia (sus) | — | — | — | analiza literară, teoria muzicii, umor: 0 |
 | 12 | Vârful | — | — | — | — | se lasă la urmă (`HARTA.md`) |
 

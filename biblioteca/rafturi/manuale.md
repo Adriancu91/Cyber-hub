@@ -134,3 +134,65 @@ modulelor vechi care **nu** au fost în proba întâi (6 module), citite de mine
 4. **M6** (lista) oricând, încet; din ea fac la tura următoare a lui B6 lista cărților CC BY / CC BY-SA scrise înainte de 2023.
 **Unealta:** cititorul LaTeX → text e scris (`biblioteca/unelte/latex_text/`, §4). Pe M1 și M2 n-a fost încă încercat
 (au alte obiceiuri LaTeX: Crowell scrie cu macro-uri proprii); după aducere, o rulare și o probă de 30 pe fiecare.
+
+## 7. Manualele FAA (catalog 10.2) — licența citită, măsurare, trei probe (25 dec, 06:35–07:40)
+**Pe scurt, pentru Adrian:** manualele de zbor și de întreținere ale autorității americane de aviație (FAA) sunt bune
+la citit (proba a treia: 27 din 30 curate), scrise de oameni, multe dinainte de 2023, și ar umple puțin golul
+„mecanică, tehnică”. **Dar licența nu e limpede pentru noi:** în SUA lucrările guvernului american n-au drept de autor,
+însă chiar raportul Congresului de lângă lege spune că asta **nu se aplică în alte țări** — în România cartea poate fi
+ocrotită. Am întrebat centrul (**Î42**); până la răspuns nu scriu nicio rețetă.
+
+**Licența și regulile site-ului (citite de mine, 25 dec):**
+- legea: 17 U.S.C. §105(a) — „Copyright protection under this title is not available for any work of the United States
+  Government”, dar guvernul poate primi drepturi „transferred to it by assignment” (pagina oficială `uscode.house.gov`
+  a dat „Page Not Found”; citit pe `govinfo.gov/content/pkg/USCODE-2020-title17/html/USCODE-2020-title17-chap1-sec105.htm`,
+  ediția 2020, și pe copia `law.cornell.edu/uscode/text/17/105`). **Nota raportului Camerei** (H. Rept. 94-1476, în
+  aceeași pagină govinfo): interdicția „is not intended to have any effect on protection of these works abroad”.
+- în cărți: **nicio frază despre drepturi.** Prefețele spun cine le-a făcut: AFH 3C „produced by the Federal Aviation
+  Administration”; **Weight & Balance 1B „with the assistance of Safety Research Corporation of America” și „Larry
+  Jackson … for content and photographs used in Chapter 3”**; **Plane Sense 19A „with the assistance of The Wicks
+  Group, PLLC”**; fotografiile „courtesy of” firme (Cessna, Cirrus…) — desenele nu le luăm oricum.
+- site-ul: `faa.gov/robots.txt` (citit) nu oprește `/regulations_policies/` și nici `/sites/faa.gov/files/`; fără
+  `ai-train`. Pagina „Web Policies” nu are nimic despre drepturi; „Disclaimer Statement” (citit) e avertismentul obișnuit
+  al sistemelor guvernului SUA: „provided for U.S. Government-authorized use only. Unauthorized or improper use … is
+  prohibited” — pentru o pagină care oferă cărțile oricui la descărcare, nu e limpede ce înseamnă pentru un program (Î42 b).
+
+**Ce e pe site (MĂSURAT: antetele HTTP, 25 dec; lista întreagă `retete/faa-en/fisiere.tsv`):** 22 de fișiere PDF ale
+cărților întregi, **1.599.961.632 o.**; dintre ele, cu fișierul schimbat ultima dată înainte de 2023: 16 fișiere,
+**1.028.738.994 o.** (Weight & Balance 1B 2016, Risk Management 2A 2022, Airplane Flying 3C 2021, Weight-Shift, Aviation
+Instructor's, Instrument Flying 15B, Instrument Procedures 16B, Parachute Rigger, Plane Sense 19A 2008, Rotorcraft 2000,
+Helicopter Flying, Powered Parachute, Seaplane 2004 în 4 părți). După 2022: **Pilot's Handbook 25C (2023) și cele trei
+manuale de mecanic de aviație (AMT General, Airframe, Powerplant, 2023)** — tocmai cele mai „mecanice” —, Glider 13B
+(2025), Aviation Weather 28B (2026). Data din antet e a fișierului, nu a ediției: ediția am citit-o doar la cele 6 aduse.
+Cele mai multe octete sunt desene și fotografii.
+
+**Proba (în afara hub-ului):** 6 fișiere aduse, 88,3 MB (WB 1B, RMH 2A, PS 19A, Rotorcraft 2000, Seaplane partea 1,
+AFH 3C capitolul 2; SHA-256 în `fisiere.tsv`). Text scos cu `pdftotext` (unealtă din afară, doar pentru măsurare),
+apoi împărțit în paragrafe de martorul `retete/faa-en/martor/proba_faa.py` (Python, regulile de mai jos).
+| proba | regulile | curate | cu resturi | altă limbă | bănuială generat / tradus automat | dubluri | greșite / învechite |
+|---|---|---|---|---|---|---|---|
+| 1 (v1: F1–F6) | antete, cuprins, legende, paragrafe scurte | **15/30** | 15 (titluri lipite, legende lipite, litere căzute din font — „fl ght”, „effic ency” —, paragrafe rupte între pagini, glosar lipit) | 0 | 0 | 0 | 0 văzute |
+| 2 (v2) | + FA2–FA10 | **19/30** (numărate: 10 încep la mijloc de frază — regula de titlu tăia primul rând al paragrafului) | 11 | 0 | 0 | 0 | — |
+| 3 (v4) | + titlul doar dacă e scris „Ca Un Titlu”, legenda continuată, lipirea la ultimul paragraf neterminat | **27/30** | 3 (un tabel de date, „En ironment” cu litera căzută, o listă „1. …” lipită după ce s-a scos titlul ei) | 0 | 0 | 0 | 0 greșite; **învechire posibilă** la Rotorcraft 2000 / Plane Sense 2008 (formulare, adrese, reguli) — punctul 4, Î42 c |
+Locurile citite (cartea:pagina), proba 3: RMH:37 RMH:51 RFH:162 RFH:78 RMH:60 RFH:69 RMH:25 RMH:58 AFH2:12 RFH:26
+WB:66 RFH:183 RMH:24 RFH:94 RFH:185 RFH:45 PS:9 RMH:56 PS:43 RFH:74 RFH:194 RFH:122 RMH:67 PS:11 PS:54 RFH:136 RFH:101
+AFH2:10 RMH:39 RMH:52. După proba 3 am adăugat **FA11** (paragraf cu peste 25 % cuvinte cu cifre = rest de tabel; scoate
+8 paragrafe din WB, între ele tabelul din probă); proba nu am repetat-o. Persoanele din exemplele cărților („Tricia”,
+„Judi”) sunt inventate de autori; accidentele povestite nu au nume.
+
+**Regulile martorului (FA):** FA0 paragraf sub 20 de cuvinte sau fără semn de sfârșit → afară · FA1 rânduri care se
+repetă pe ≥ 20 % din pagini (antete, subsoluri), numere de pagină, semne de listă singure · FA2 cuprins, glosar, index ·
+FA3 titluri (rând scurt, fără semn de sfârșit, scris cu majuscule la ≥ 60 % din cuvinte) · FA4 rânduri de desen (sub
+50 % litere mici) · FA5 legenda „Figure x-y.” până la rândul gol, cu continuarea ei · FA6 definiția de pe margine
+(„Termen—…”) paragraf aparte · FA7 bucata care începe cu literă mică se lipește de ultimul paragraf neterminat (pagina
+aceeași sau următoarea), altfel e ciot și iese · FA8 cuvintele rupte la capăt de rând · FA9 trimiterile „[Figure x-y]” ·
+FA10 litera căzută din font, doar când nici una din bucăți nu e cuvânt în carte · FA11 rest de tabel.
+
+**Cât rămâne (MĂSURAT pe cele 6):** 222.246 de cuvinte scoase de `pdftotext` → **139.394 de cuvinte în 1.453 de
+paragrafe** (63 %; WB 38 %, RFH 67 %, RMH 73 %, PS 64 %, SEA 30 %, AFH cap. 2 94 %). Pe toate cele 16 cărți dinainte de
+2023: **~0,7–1,6 milioane de cuvinte (SOCOTIT foarte aproximativ**, din cuvintele pe MB ale probei; desenele schimbă
+mult raportul). **Îndreptări de mână:** 0 (nu s-a scos încă nimic pentru bibliotecă); greșelile văzute („Avisory”,
+„FAAapproved”) intră sub 1 %.
+
+**Ce ar cere o rețetă (după Î42):** un cititor PDF al nostru (Rust, `no_std`: desfacerea fluxurilor comprimate, textul
+din pagină, tabelele de litere ale fonturilor) — o unealtă mare, nouă; până atunci nici rețeta, nici aducerea.
