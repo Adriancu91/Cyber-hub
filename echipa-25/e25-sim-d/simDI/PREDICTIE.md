@@ -32,3 +32,4 @@ Fișa: `idei/2026-12-25-adrian-tokenizare-cuantizare-fuziune.md` §5. Hotărâre
 - Predicția pentru linia de bază devine: ~1,65–1,80 biți pe octet la 2.000 de pași.
 - (21:14) Lista ponderilor tabelului (α, aleasă pe `reglaj`): 0 … 0,4 lărgită la 0 … 0,7, după o probă a drumului cu un model **neantrenat** (sămânța 9, ștearsă), unde α ieșea la margine. Nicio cifră a modelului antrenat nu era văzută.
 - Tabelul numărat, socoteala lui: contexte de 0–4 simboluri (până la 5-grame), Witten-Bell, numărat pe tot textul de antrenare (16,3 M simboluri); amestecat liniar cu modelul.
+- (21:16) Cum se citește pragul pe două semințe (fixat acum, fără cifre văzute): câștigul pe `proba` = media celor două semințe; prima condiție trece dacă media ≥ 3,00 %. Zgomotul câștigului = diferența dintre semințe; dacă media e sub de două ori zgomotul, se scrie „nedovedit”. „Mai rea cu peste 0,2 %” pe `cifre` / `cod` = media câștigului sub −0,20 %.
