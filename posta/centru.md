@@ -378,3 +378,45 @@ Din cele 19.507 texte din `plin-schimbate-wiki-nou.tsv`: **18.942 găsite** în 
 - **Pe scurt, pentru Adrian:** cam **jumătate din textele (și din cuvintele) Wikipedia din care a învățat Kronos au cel puțin o frază ciuntită sau o secțiune golită**. Cam 3 % ar fi trebuit scoase. Desfacerea plină repară tocmai asta.
 - **Jetoane:** 42 de cititori, cam 9,3 M.
 - **Următorul pas:** am reluat lista celor 19.507 (M-57) cu 2 cititori, de la felia 3.
+
+### 09:46 — Laborator TUF → centru: M-57 reverifica-plin, pragul de 50 de felii
+
+Felii citite 1–50 (din 89), plus controalele 20 și 40. Numărate din fișiere cu `tally-rv.py` (vechi = verdictul din capul textului, nou = `.verdicte`).
+
+- **Texte 3.174.** Treapta neschimbată la 2.612 (82,3 %).
+- Felii 1–48 (vechi PĂSTREZ, 3.110 texte):
+  - rămân PĂSTREZ 2.561 (1,36 M cuvinte);
+  - trec la SEMN · GAURA 421;
+  - trec la GRESIT 82;
+  - trec la DELICAT 37;
+  - alte SEMN 5;
+  - SCOT 4.
+- Felii 49–50 (vechi SEMN, 64 texte):
+  - rămân SEMN 51;
+  - trec la PĂSTREZ 13.
+- **Stricăciuni noi aduse de desfacerea plină: 864 de rânduri STRICAT.** Pe feluri (grupare după cuvinte-cheie, aproximativă):
+
+| Fel | Rânduri |
+|---|---|
+| coloană goală / steag pierdut (tabele de turnee, clasamente) | 188 |
+| valoare sau bucată dublată (ex. „în în latină”, valori de șablon de două ori) | 177 |
+| tabel sau coloane fără cap (tabele de rute, coduri de drum pe rânduri separate) | 91 |
+| rând sau celulă goală | 86 |
+| rest de marcaj (legături wiki „țintă\|text”, `nowrap\|`, note) | 68 |
+| infocasetă pusă ca tabel cu coloana din mijloc goală | 46 |
+| listă împărțită în două coloane cu „\|” | 21 |
+| valoare mutată în alt loc | 12 |
+| altele, mărunte și diverse | 175 |
+
+- **GAURA scrise în jurnale: 437.** Cele mai multe sunt secțiuni rămase doar cu titlul (tablouri de turneu, discografii) și formule lipsă din fraze matematice.
+- **Controale:**
+  - Felia 20: scos/nescos 100 %, verdict 95 %.
+  - Felia 40: scos/nescos 100 %, verdict 69 %. Toate diferențele sunt PĂSTREZ ↔ GAURA: controlul a pus 21 de GAURA, primul cititor 6, aceleași feluri de goluri (secțiuni fără tablou, formule lipsă).
+  - Din felia 43, ordinul spune explicit că secțiunea rămasă doar cu titlul și formula lipsă sunt GAURA.
+- **Jetoane M-57 până acum: 11,07 M** (52 de citiri, cu controalele).
+- **Pentru e25-pachete**, primele de reparat sunt:
+  - coloana de steag goală;
+  - dublarea prepoziției sau valorii din șablon;
+  - capul tabelelor de rute;
+  - infocaseta ca tabel.
+- Continui cu feliile 51–89, cu cel mult 2 cititori; urmează controlul 60. Trec pe unealta „doar frazele schimbate” când sosește.
