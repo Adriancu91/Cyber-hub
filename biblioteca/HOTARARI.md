@@ -148,3 +148,11 @@ centrului:** dacă centrul spune altfel, se întorc (fiecare e scrisă ca să se
 | Î44 | (b) — textul sub 100 de cuvinte cu o singură îndreptare peste 1 % rămâne neîndreptat | `aduna_set` 0.2.0 (16:55) |
 **Rămân la centru / la Adrian (nu se pot lua „pe recomandare”):** Î42 (FAA: licența în afara SUA — recomandarea mea e chiar
 „hotărăște Adrian”, cu „nu” până atunci), Î33-ul altor surse dacă apar, orice declarare „gata” (punctul 8).
+
+## 2026-12-25 17:17 și 19:41 — Î47; Wikisource v1 adus; conversația v0 nu trece proba
+| # | ce s-a întrebat | hotărârea | ce urmează pentru mine |
+|---|---|---|---|
+| rețeta `wikisource-ro` v1 | aducerea celor 2 tabele (1,4 MB) și pașii | **verificată, dată Laboratorului (M-64)**; în hub doar numărătorile | **făcut de Laborator (18:56):** cele 7 sume la octet, 8.902 texte |
+| Î47 (aprobare) | raftul „literatură veche RO” gata | **DA, varianta (a)**, după sumele Laboratorului | **făcut (20:50):** `PREDARE → kronos` (`rafturi/wikisource-ro.md` §8) |
+| conversația v0 | pașii 3–5 pe TUF (M-63) și proba de 30 | **NU trece:** 23 / 30 (prag 27); 7 `SEMN`: GAURA 5, DELICAT 1, NUME 1; setul rămâne „în lucru” | de unde vin golurile și regula care le scoate, apoi altă probă de 30 cu altă sămânță → `rafturi/discutii.md` §9 |
+| cititorii | — | de azi **unul singur**, pe desfacerea plină v4, doar frazele schimbate | nimic de cerut cititorilor fără motiv |

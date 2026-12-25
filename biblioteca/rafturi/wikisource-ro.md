@@ -108,3 +108,22 @@ nou; (3) eticheta „Pagină:…” să nu rămână în text. După reparație,
 **Ce cer:** **Î47** (aprobare, punctul 8): raftul „literatură veche RO” (8.902 texte, 15,5 mil. cuvinte) **gata**, cu
 `PREDARE → kronos` după ce Laboratorul scoate sumele la octet; cele trei reparații de mai sus nu-l opresc (sunt sub 0,4 %
 din texte), dar dacă centrul vrea, aștept reparația. Ordinea de citire rămâne cea din §6.
+
+## 8. PREDARE → kronos: raftul „literatură veche RO” (tura a douăzecea, 25 dec 2026, 20:50)
+- **Î47: DA, varianta (a)** (nota centrului, 17:17). **Laboratorul a rulat rețeta v1 pe TUF (M-64, 18:56; nota centrului
+  19:41):** cele două tabele aduse cu sumele rețetei, arhiva verificată (`485baae8…`), `curata_texte` 3 teste verzi + „proba
+  trece”, pașii 2–5 cod 0 și **toate cele 7 sume SHA-256 la fel cu tabelul rețetei** (`retete/wikisource-ro/RETETA.md`).
+  Numărătorile din `laborator-tuf/biblioteca/wikisource-ro-20261201/raft.numaratori.json`: **8.902 texte**, `texte_schimbate`
+  0, `SCOS_DIN_LISTA` 186 / 396.303 de cuvinte — **la fel** cu §7 (MĂSURAT pe TUF și aici).
+- **PREDARE → kronos: raftul „literatură veche RO” e gata de trecut prin filtrul lui Kronos** (scurgeri față de examene).
+  Fișierul pe TUF: `raft/curat.jsonl` al rețetei (SHA-256 `edc0bdea…8668`), **8.902 texte, 15.510.960 de cuvinte,
+  100.893.951 o.** (MĂSURAT). Licența: paginile CC BY-SA 4.0 + GFDL, cu mențiunea „Text de la contribuitorii Wikisource în
+  limba română (`ro.wikisource.org`)” ținută lângă date; operele trec regula celor 70 de ani (autorul și traducătorul).
+  Proba: 30 / 30 (§7).
+- **De știut pentru filtru:** (1) **8.130 din 9.112 texte erau deja în datele lui Kronos** (copia din 1 dec 2023, W2; §3):
+  raftul e mai ales **aceleași texte, mai curate** (fără Biblia 1982, fără traducerile nesemnate și autorii sub drepturi, cu
+  diacriticele și spațiile îndreptate prin program) — nu literatură nouă; (2) delicate prezente (doar pomenite, nimic scos
+  pentru ele): poezie politică din 1907, scrieri religioase, cursuri de filosofie a religiei, scrieri politice vechi;
+  (3) rămân stricate de desfacere, numărat, sub 0,4 % din texte: versuri lipite (`<br>`), eticheta „Pagină:…”, resturi de
+  marcaj (§7; cererea către `e25-pachete` e la centru); (4) cele 7 `LEGE` stau pe raftul separat „legi istorice” (Î21).
+- **Ce intră în antrenare hotărăște Adrian**, după filtru; eu nu marchez nimic „aprobat”.
