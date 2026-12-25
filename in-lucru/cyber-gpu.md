@@ -1,1 +1,1 @@
-ocupat · început 2026-12-25 12:08 · sarcina: C-210 verdictele R-V4a, R3a-1, R3a-2 (proba M/Z/O/Z-R3, 11:14–11:36) + răspunsul --faza-bucati · estimat gata: 13:30
+liber · terminat 2026-12-25 12:40 (sesiunea 507) · următorul pas: verdictul probei (b) --scara-513 8192 când vine raportul; A / B-ul lui Kronos pentru --garda-scara + legarea OS cu GR-1…GR-8; apoi coada nr. 37 L-3 (R-3 pe planul pe bucăți, după R25-1) și nr. 35 (NEFINIT-A §5.4, R-8)
