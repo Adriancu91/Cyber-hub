@@ -187,7 +187,7 @@ punctul 2); dacă se vor pierde prea multe fire de la Computing, o îndreptare a
 3. **Reference desk (D1)**, după Î24 și proba a doua — vine din arhiva `pages-articles` EN (26 GB): **nu o aduce
    nimeni întreagă**; propun ca Laboratorul să ia doar bucățile bz2 ale celor 41.413 pagini, după lista de mai sus
    (~4 MB pe bucată, multe pagini într-o bucată; mărimea exactă o măsor la rețetă). Citit întreg de cititori.
-4. **Taskmaster (D4)**: TM-1 scris după Î40 (§8); TM-1 vorbit de probat; TM-2 afară până citesc cum s-a transcris; TM-3 de măsurat.
+4. **Taskmaster (D4)**: TM-1 scris după Î40 (§8); TM-1 vorbit și TM-2 afară (transcriere de program, proba 15/30); TM-3 de măsurat.
 5. **MultiWOZ (D6)**: rețeta W1 gata (§7, Î39). **QuAC (D5)**, după Î26. **ParlaMint-GB (D7)** și **discuțiile EN (D2)**
    doar dacă hotărăște centrul (Î27, Î25).
 
@@ -271,8 +271,11 @@ numele autorilor). Atribuirea: numele lor și trimiterea la licență.
 („self-dialogs”) și 5.507 vorbite (WOz). La cele vorbite, rostirile utilizatorului sunt „transcribed from the spoken
 recordings”, iar pagina **nu spune dacă transcrierea a făcut-o un om sau un program** — doar că a fost verificată
 apoi de oameni, care au putut și înlocui fraze. Lucrarea lor (citită într-o tură de ieri, rândul D4) spune că la TM-1
-transcrierea au făcut-o oameni → TM-1 vorbit ar putea intra după Î26, cu aceleași griji ca mai jos; o probez separat.
-**TM-2** (tot vorbit): metoda doar presupusă → afară până o citesc. TM-3 (23.757,
+transcrierea au făcut-o oameni. **Proba de 30 pe TM-1 vorbit** (sămânța 20261225, 5.507 dialoguri, 1.008.146 cuvinte,
+MĂSURAT; citită): **15 / 30 curate**; restul cu semne `(deleted)`, replici amestecate sau rupte, un dialog de o replică,
+2 cu nume întreg și telefon spuse de om, și **greșeli de auz tipice unui program** („I need a tuna” pentru *tune-up*,
+„lotte” pentru *latte*, nume de localuri stâlcite) — un om care transcrie n-ar fi scris așa. Deci transcrierea pare
+de program, apoi îndreptată → **TM-1 vorbit și TM-2 afară** (Î26; `NU-SE-POATE.md`). TM-3 (23.757,
 scrise de un om) are și dialoguri „parțial completate” date de organizatori → de măsurat într-o tură viitoare.
 **Mărimea TM-1 scris (MĂSURAT; `self-dialogs.json` 65.748.638 o., SHA-256 `1e590ed0…698dd858d`):** 7.708 dialoguri;
 împărțirea autorilor: antrenare 6.168 (1.156.312 cuvinte), dev 770, test 770 (afară, ca MW0); 15 seturi de

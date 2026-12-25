@@ -50,6 +50,7 @@ pagina scrisă în `examene/*/SURSE.md`.
 | Paginile de discuție ale articolelor Wikipediei, **după ianuarie 2027** | forma de arhivă care le are (`pages-meta-current`) se oprește; vine alta (de verificat atunci) | citit: `wikitech.wikimedia.org/wiki/Legacy_content_dumps_sunset` |
 | **cppreference** (referința C și C++, wiki) | licența conținutului n-am putut-o citi (pagina de drepturi cere verificarea „nu ești robot”); oricum `robots.txt` cere: `Content-Signal: search=yes,ai-train=no` și oprește roboții de antrenare — o rezervare scrisă limpede, ca la Î6 / Î20; pierdem cea mai bună referință C++ | citit 24 dec: `en.cppreference.com/robots.txt` |
 | **Notele de curs ale lui Jeff Erickson** (în afară de cartea „Algorithms”) | CC BY-NC-SA 4.0 („more restrictive”) — fără folosire comercială | citit 24 dec: `jeffe.cs.illinois.edu/teaching/algorithms/` |
+| **Taskmaster-1, dialogurile vorbite** (5.507) și **Taskmaster-2** (17.289, tot vorbite) | transcrierea pare făcută de un program de recunoaștere a vorbirii, apoi îndreptată: în proba de 30 apar greșeli de auz tipice unei mașini („I need a tuna” pentru *tune-up*, „lotte” pentru *latte*), semne `(deleted)`, replici amestecate; doar 15 / 30 curate; plus nume întregi și telefoane spuse de oameni (Î26: transcriere de program → afară) | proba din 25 dec, `rafturi/discutii.md` §8 |
 
 ## Sunt examene (doar pentru notare, niciodată pe rafturi)
 Belebele, FLORES-200, Global PIQA, GSM8K **test**, ARC **test**, HumanEval(+), MBPP **test** și copiile lui, subiectele

@@ -411,5 +411,5 @@ oamenii au fost rugați să joace propria lor viață. Nu am cum să le deosebes
 stradă → rămân ~4.561 de dialoguri, ~820.000 de cuvinte (SOCOTIT); (2) adresele de stradă rămân, afară de cele „de
 acasă” („I live”, „my house”, „lives at”) → ~5.232, ~947.000; (3) toată sursa afară.
 **Recomand (1):** pierdem 30 % din cuvinte, dar nu putem jura că vreun număr nu e al cuiva; e aceeași regulă ca la
-Wikipedia. Până răspunzi nu scriu rețeta. (TM-2 e tot vorbit și nu știu cine l-a transcris → afară până citesc;
-TM-1 vorbit, transcris de oameni după lucrarea lor, îl probez separat; TM-3 e de măsurat.)
+Wikipedia. Până răspunzi nu scriu rețeta. (TM-1 vorbit și TM-2: proba de 30 arată o transcriere de program —
+„I need a tuna” pentru *tune-up* — și 15/30 curate → afară, în `NU-SE-POATE.md`; TM-3 e de măsurat.)
