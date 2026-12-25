@@ -1,43 +1,47 @@
 # Agentul de bord — starea live (Cyber Universe OS)
 
-**Actualizat:** 2026-12-25 14:56 (ceasul OS-ului) · tura 9 · fara abateri noi
+**Actualizat:** 2026-12-25 14:58 (ceasul OS-ului) · tura 1 · fara abateri noi
 
-## Rezumatul lui Claude (2026-12-25 14:49; urmatorul la abatere sau la ~10 min)
-- **Ce ruleaza:** lista automata, testul 2 din 3 („test-placa”, planificat la 1600 de pasi). Raportul se scrie in /usb/auto/raport-20261225-1439.txt. Nu exista alte lucrari in asteptare.
-- **Progres:** jurnalul nou nu arata pasi, viteza, pierderi sau temperatura. Contine doar scrieri repetate pe placa video, deci nu se vede cat a avansat testul.
-- **Memorie:** folosit circa 5,3 GiB, liber circa 122 GiB. Calculatorul e pornit de aproximativ 11 minute.
-- **Retea:** conectata la 100 Mb/s.
-- **Abateri:** nicio eroare si niciun avertisment. Ultimul rand din jurnal e de la 620,65 s, deci de aproximativ 34 de secunde nu a aparut nimic nou.
+## Rezumatul lui Claude (2026-12-25 14:58, acum)
+**Acum:** lista automata e la ultimul pas, **[3/3] antrenare punct-513**. Jurnalul nu arata inca pasi, viteza sau pierderi pentru ea.
+
+**Testul placii video (nr. 1):** s-a terminat bine. Toti cei 17 pasi au trecut, cu 147685 scrieri, iar rapoartele au ajuns in hub.
+
+**De urmarit:**
+- Protectia sistemului a blocat **11 scrieri** in afara zonei permise, toate la pasul i8e-golden.
+- Un proces (firul 9) a fost **oprit fortat** (cod -9). Jurnalul nu spune care era.
+
+**Calculatorul:** pornit de circa 19 minute, foloseste circa 5,1 GiB de memorie si are libera circa 122 GiB. Reteaua e conectata la 100 Mb/s. Temperatura nu apare in date.
 
 ## Abateri noi
 - niciuna
 
-## Cifrele brute (la fiecare 2 min, fara Claude)
+## Cifrele brute (la fiecare 0 min, fara Claude)
 ```
 $ uptime
-pornit de 1036.12 s
+pornit de 1138.12 s
 $ mem
-memorie: libera 125328 MiB, folosita 5545200 KiB (heap 2764007 / 5116876 KiB)
+memorie: libera 125523 MiB, folosita 5345532 KiB (heap 30213 / 5116876 KiB)
 $ lucrare stare
 lucrarile din /usb/lucrari:
   niciuna (fisele: <nume>.txt; vezi docs/LUCRARI.md)
 $ net
   I219-LM  MAC xx:xx:xx:xx:xx:xx
-  pachete trimise 1043, primite 1416
+  pachete trimise 3092, primite 3261
   legatura: da, 100 Mb/s, full duplex; PHY 015400a6 (BMSR 796d); bloc DMA 0x23b0000
-  registre: CTRL 00100240, STATUS 40080443, CTRL_EXT 815a1027, EXTCNF_CTRL 002c0089, PHY_CTRL 0004000c, FWSM 60000040, FEXTNVM 08430a02, FEXTNVM4 20000007, RCTL 04008002, TCTL 000400fa, RDBAL 023b0000, RDBAH 00000000, RDH 00000008, RDT 00000007, TDH 00000013, TDT 00000013 (pasii de pornire: log e1000)
+  registre: CTRL 00100240, STATUS 40080443, CTRL_EXT 815a1027, EXTCNF_CTRL 002c0089, PHY_CTRL 0004000c, FWSM 60000040, FEXTNVM 08430a02, FEXTNVM4 20000007, RCTL 04008002, TCTL 000400fa, RDBAL 023b0000, RDBAH 00000000, RDH 0000001d, RDT 0000001c, TDH 00000014, TDT 00000014 (pasii de pornire: log e1000)
   IPv4 x.x.x.x  masca x.x.x.x  ruta x.x.x.x  DNS x.x.x.x
 $ lista automata
-in lucru (/usb/auto/raport-20261225-1439.txt); ultimul rand pornit: [2/3] test-placa --baza --pas-q8-adunare-2 --viteza-513 --lot-513 6 --pasi-513 1600 --punct-513 200 --rata-kronos --start-pachet --adunare-loturi-4 --zone-comune --greutati-o-data --fara-zone-moarte
+in lucru (/usb/auto/raport-20261225-1439.txt); ultimul rand pornit: [3/3] antrenare punct-513
 ```
 
 ## Ultimele randuri importante din jurnal
 ```
-[1031.670] INFO  gpu: jurnal: bar0 w 0xbb0090: 0x00000000 <- 0x00000001 => 0x00000000
-[1031.670] INFO  gpu: jurnal: nota: C-55 gpu lant: fereastra cu Adrian (P6-42)
-[1031.670] INFO  gpu: jurnal: bar0 w 0x001700: 0x0001fff0 <- 0x00001b33 => 0x00001b33
-[1031.680] INFO  gpu: jurnal: bar0 w 0x001700: 0x00001b33 <- 0x0000101f => 0x0000101f
-[1031.680] INFO  gpu: jurnal: bar0 w 0x001700: 0x0000101f <- 0x0001fff0 => 0x0001fff0
+[1097.970] INFO  gpu: gpu0: i12-q8-matvec: TRECE
+[1097.970] INFO  gpu: gpu0: i13-strat: TRECE
+[1097.970] INFO  gpu: gpu0: i14-simbol: TRECE
+[1097.990] INFO  gpu: gpu0: bus-master-oprit: TRECE
+[1097.990] INFO  gpu: gpu0: tur-dupa: TRECE
 ```
 
 ## Puntea Claude (ultimele randuri din /disk/raport/punte.txt, fara continut)
