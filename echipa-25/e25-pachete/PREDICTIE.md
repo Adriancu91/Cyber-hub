@@ -1023,3 +1023,17 @@ Pe cele două parquet W2 (`3caae45c…`, `c8ee8de1…`) și `articole_plin_v4` (
 ### Rezultatele, scrise după rulări, 25 dec 14:00 (`w2_plin_v4_20261201.json`)
 - `--buget octeti`: **131.307** texte ✓ (130.000–132.500), **159.767.688** simboluri ✓ (159,0–160,5 M), **29.791** cu `[…]` ✓ (la limită).
 - `--buget texte`: **607.767.986** o. ✓ (606–610 M), **194.568** texte ✓; partea văzută `d37b44ee…` ✓ (în ambele manifeste).
+
+## Nota centrului 13:03 (cererea bibliotecii) — `desface --plin --cod pastrat`, scrisă 25 dec înainte de 15:00, ÎNAINTE de rulări
+Pe `rowikibooks-20261201-pages-articles-multistream.xml.bz2` (SHA-1 `f9fa53b6…`, aceeași ca la `biblioteca`; 841 de articole).
+Numărat în wikitext înainte (citire, nu predicție): 644 `<source>` (317 `enclose="none"`, 327 bloc), 85 `<pre>`, 841 `<code>`,
+691 de șabloane cu `code=` (`LaTeX/LaTeX` 400, `LaTeX/Exemplu` 97, `LaTeX/Utilizare` 93, `LaTeX/Usage` 92, alte 9); `--plin` azi: 3.984 `[…]`.
+- Fără opțiune: `--plin` iese **la octet la fel** ca azi (`f7f6e74a…` pe `articole.jsonl`); toate cele 227 de teste trec neschimbate.
+- Cu `--cod pastrat`: bucăți de cod în text **1.400–1.500** (cele 644 + 85 + ~690 de șabloane; câteva șabloane sunt în
+  bucăți care dispar oricum); `[…]` **3.984 → 3.400–3.650** (cele ~400 de `LaTeX/LaTeX` din fraze lăsau gol); articole schimbate **55–80**.
+- Paginile de LaTeX: cel puțin **35 din 39** au acum codul (restul: cod doar în bucăți pe care desfacerea le scoate oricum).
+### Rezultatele, scrise după rulări, 25 dec 15:04 (`COD.md`)
+- Fără opțiune: `f7f6e74a…` înainte și după ✓; cele 227 de teste vechi verzi ✓ (+ 9 noi în `tests/cod.rs`, verzi din prima).
+- Bucăți de cod: **2.251** ✗ (1.400–1.500): am uitat în socoteală cele ~840 de `<code>`; fără ele ~1.410 ✓.
+- `[…]` 3.984 → **3.574** ✓ (3.400–3.650). Articole schimbate **47** ✗ (55–80: doar 47 de articole au cod în sursă).
+- Cartea de LaTeX: **32 / 32** de pagini cu cod în sursă îl au acum ✓ (prezis ≥ 35 din 39: 8 din cele 40 de pagini nu au cod deloc).

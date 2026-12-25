@@ -130,3 +130,7 @@ let pachet = pachet_kronos::reteta::pachet_os(&intrare /* rezultat.json, harta, 
   coloane goale păstrate fără să le umple; `tests/plin.rs` (`v4_*`, 11 noi): **`SEMNE.md` §5** (verdictele pe exemplele
   cititorilor), `PENTRU-KRONOS-PLIN.md` §0 + §4 (trei brațe W2 · A′ · B la același buget de octeți), `RULARE-TUF.md` §K,
   numerele în `semne_plin_v4_20261201.json` și (brațul B din nou, ambele bugete) `w2_plin_v4_20261201.json`. Unealta de lucru `examples/plin_un.rs` (un articol pe intrare → textul plin).
+- **Nota 13:03 (cererea bibliotecii, Î45 c) — `desface --plin --cod pastrat`** (`COD.md`): `<syntaxhighlight>` / `<source>` /
+  `<pre>` și parametrul `code=` al șabloanelor rămân literă cu literă, între ``` (bloc, cu limba) sau ` (în rând); `<code>` între `;
+  fără opțiune ieșirea e la octet v4. Wikimanuale: 47 de articole schimbate, 2.251 de bucăți de cod, `[…]` 3.984 → 3.574, cartea
+  de LaTeX 32 / 32. `tests/cod.rs` (9), `RULARE-TUF.md` §L.

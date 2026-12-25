@@ -270,3 +270,18 @@ așa și în wikitext (`SEMNE.md` §5.2: 10 din primele 20) e greșeala sursei, 
 |---|---|
 | `articole_plin_v4.jsonl` | TUF |
 | `semne_v4.json` (doar numere) | **hub** |
+
+## L. Codul păstrat pentru Wikimanuale (25 dec 2026, nota centrului 13:03, cererea bibliotecii Î45 c; `COD.md`)
+Doar la cerere, pe arhivele mici (`$A` = `rowikibooks-20261201-pages-articles-multistream.xml.bz2`, SHA-1 `f9fa53b6…`):
+```sh
+cd $P && git -C $H pull --ff-only && cargo build --release --offline --bin desface
+cargo test --release --offline --test cod                     # trebuie: 9 verzi
+$R $P/target/release/desface --plin $A | sha256sum             # trebuie: f7f6e74a… (neschimbat)
+$R $P/target/release/desface --plin --cod pastrat $A > $D/wikimanuale_plin_cod.jsonl   # trebuie: e8ae79c3…, 47 articole schimbate
+```
+Pe Wikipedia nu se rulează cu `--cod pastrat` până nu hotărăsc Kronos / biblioteca (`COD.md` C1); dacă se cere doar
+numărătoarea: aceeași comandă pe arhiva Wikipediei și compararea rând cu rând cu `articole_plin_v4.jsonl` (câte rânduri diferă).
+| ieșire | unde |
+|---|---|
+| `wikimanuale_plin_cod.jsonl` | TUF (`biblioteca` o trece prin `curata_mic`, ca înainte) |
+| suma și numărul de articole schimbate | **hub** |

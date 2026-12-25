@@ -1,1 +1,1 @@
-ocupat · început 2026-12-25 14:53 · sarcina: nota 13:03 (cererea bibliotecii) — desface --plin păstrează codul (<source>, <syntaxhighlight>, <code>, <pre>) · estimat gata: 16:15
+liber · terminat 2026-12-25 15:04 · următorul pas: aștept centrul (nota 13:03 predată: COD.md, desface --plin --cod pastrat)

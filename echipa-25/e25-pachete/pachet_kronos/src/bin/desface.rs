@@ -8,6 +8,8 @@
 //!                                                         șabloanele de valori desfăcute, `goluri` și `semne` pe rând)
 //! desface --plin --formule gol|latex ...   (formulele `<math>` / `<chem>`: `gol` = `[…]`, implicit; `latex` = sursa
 //!                                           între `\(` … `\)` / `\[` … `\]`; `../FORMULE.md`)
+//! desface --plin --cod pastrat ...  (codul `<syntaxhighlight>` / `<source>` / `<pre>` / `code=` rămâne literă cu literă,
+//!                                    între ``` sau `; `<code>` între `; `../COD.md`; fără opțiune: ca azi)
 //! ```
 //! Fiecare rând: `{"id": "...", "title": "...", "text": "..."}` (ca `json.dumps(…, ensure_ascii=False)`), în ordinea
 //! arhivei. Pe ecranul de erori: câte pagini, câte articole, suma fiecărei arhive.
@@ -36,6 +38,19 @@ fn main() {
             }
         };
     }
+    let mut cod = false;
+    if let Some(k) = a.iter().position(|x| x == "--cod") {
+        let v = if k + 1 < a.len() { a.remove(k + 1) } else { String::new() };
+        a.remove(k);
+        cod = match v.as_str() {
+            "pastrat" => true,
+            "scos" => false,
+            _ => {
+                eprintln!("desface: --cod cere `pastrat` sau `scos`");
+                std::process::exit(2)
+            }
+        };
+    }
     if a.is_empty() {
         eprintln!("desface <arhiva.xml.bz2> ... > articole.jsonl");
         std::process::exit(2);
@@ -45,7 +60,7 @@ fn main() {
     for f in &a {
         let r = comun::articole_din_arhiva(f, |p| {
             if plin {
-                let d = pachet_kronos::plin::desface_plin_cu(&p.text, formule);
+                let d = pachet_kronos::plin::desface_plin_opt(&p.text, pachet_kronos::plin::Optiuni { formule, cod });
                 return o.write_all(pachet_kronos::plin::rand_jsonl_plin(&p.id, &p.titlu, &d).as_bytes()).map_err(|e| e.to_string());
             }
             let t = if brut { p.text.clone() } else { wikitext::desface(&p.text) };

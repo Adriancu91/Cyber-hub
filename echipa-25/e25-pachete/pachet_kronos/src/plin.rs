@@ -50,6 +50,25 @@ impl Formule {
     }
 }
 
+/// Ce scriu programele la `desfacere` pentru felul de formule și de cod ales (`--cod pastrat`, nota centrului 25 dec
+/// 13:03, cererea bibliotecii). Fără cod păstrat: exact [`desfacere_plin`] (ieșirea e la octet cea de azi).
+pub fn desfacere_plin_opt(o: Optiuni) -> &'static str {
+    match (o.formule, o.cod) {
+        (f, false) => desfacere_plin(f),
+        (Formule::Gol, true) => "pachet_kronos::plin v4 (TABELE-SABLOANE.md, peste wikitext v1; formule: gol; cod: pastrat)",
+        (Formule::Latex, true) => "pachet_kronos::plin v4 (TABELE-SABLOANE.md, peste wikitext v1; formule: latex; cod: pastrat)",
+    }
+}
+
+/// Opțiunile desfacerii pline.
+#[derive(Clone, Copy, Debug, Default, PartialEq, Eq)]
+pub struct Optiuni {
+    pub formule: Formule,
+    /// `--cod pastrat` (`../COD.md`): `<syntaxhighlight>` / `<source>` / `<pre>` și parametrul `code=` al șabloanelor
+    /// rămân în text, literă cu literă, între ``` (bloc) sau ` (în rând); `<code>` primește ` … `. Implicit: nu (ca azi).
+    pub cod: bool,
+}
+
 /// Semnul pus în locul unui șablon necunoscut din mijlocul unui rând de text.
 pub const GOL: &str = "[…]";
 
@@ -84,6 +103,11 @@ pub struct Desfacut {
     pub formule_math: usize,
     pub formule_chem: usize,
     pub formule_bloc: usize,
+    /// bucățile de cod rămase în text (doar cu `--cod pastrat`): blocuri ``` și bucăți în rând ` (din `<source>`,
+    /// `<syntaxhighlight>`, `<pre>`, `code=`, `<code>`); câte au venit din parametrul `code=` al unui șablon
+    pub cod_bloc: usize,
+    pub cod_rand: usize,
+    pub cod_sabloane: usize,
 }
 
 #[derive(Clone, Copy, Debug, PartialEq, Eq)]
@@ -727,6 +751,9 @@ struct Stare {
     tabele_complexe: usize,
     randuri_tabel: usize,
     sabloane_desfacute: usize,
+    /// `--cod pastrat`
+    cod: bool,
+    cod_sabloane: usize,
 }
 
 /// Rândul pe care stă poziția `a` în `s`: are text (altceva decât spații / semne de listă) înainte, pe același rând?
@@ -748,7 +775,8 @@ fn sabloane_plin(s: &str, st: &mut Stare, adanc: usize, in_text: bool) -> String
     let mut o = String::with_capacity(s.len());
     let mut ultim = 0;
     for bu in bucati(s) {
-        o.push_str(&s[ultim..bu.a]);
+        // (`ultim` trece de `bu.a` doar după acoladele luate în cod, mai jos)
+        o.push_str(&s[ultim.min(bu.a)..bu.a]);
         ultim = bu.z;
         match bu.fel {
             Fel::Tabel => {
@@ -778,7 +806,24 @@ fn sabloane_plin(s: &str, st: &mut Stare, adanc: usize, in_text: bool) -> String
                 let n = nume(inner);
                 let pe_rand = !x.contains('\n') && (text_inainte(s, bu.a) || text_dupa(s, bu.z));
                 let in_rand = in_text || pe_rand;
-                match regula(&n) {
+                let r = regula(&n);
+                if st.cod && r.is_none() {
+                    if let Some(mut c) = cod_din_sablon(inner) {
+                        st.cod_sabloane += 1;
+                        // `{{LaTeX/LaTeX|code=\~{}}}`: șablonul se închide la primele `}}`, iar acolada rămasă se vede
+                        // imediat după cod; o luăm în cod cât timp codul are acolade deschise fără pereche
+                        let mut lipsa = c.matches('{').count().saturating_sub(c.matches('}').count());
+                        while lipsa > 0 && s[ultim..].starts_with('}') {
+                            c.push('}');
+                            ultim += 1;
+                            lipsa -= 1;
+                        }
+                        let bloc = c.contains('\n') && st.in_tabel == 0;
+                        emite_cod(&c, "", bloc, &mut o);
+                        continue;
+                    }
+                }
+                match r {
                     Some(Regula::Nimic) => {}
                     Some(r @ (Regula::Text(_) | Regula::Limba(..))) => {
                         let p = Parametri::din(inner);
@@ -1412,6 +1457,193 @@ fn formule(s: &str, fel: Formule) -> String {
     o
 }
 
+// Semnele temporare ale codului (`--cod pastrat`), tot în zona privată, în afara celor 128 ferite de `wikitext`:
+// începutul unui bloc / al unei bucăți în rând (doar pentru numărare; dispar la sfârșit), și `<code>` / `</code>`
+// (devin ` la sfârșit; conținutul lui `<code>` e wikitext și trece prin pașii obișnuiți, ca la MediaWiki).
+const C_BLOC: char = '\u{F010B}';
+const C_RAND: char = '\u{F010C}';
+const C_CODE_A: char = '\u{F010D}';
+const C_CODE_Z: char = '\u{F010E}';
+// la fel, pentru un `<code>` care are ` înăuntru: `` … ``
+const C_CODE_A2: char = '\u{F010F}';
+const C_CODE_Z2: char = '\u{F0110}';
+
+/// Etichetele de cod luate literă cu literă (`--cod pastrat`).
+pub const COD: &[&str] = &["syntaxhighlight", "source", "pre"];
+
+/// Valoarea unui atribut (`lang="latex"`, `lang = latex`), cu litere mici; `None` dacă lipsește.
+fn atribut_text(attr: &str, nume: &str) -> Option<String> {
+    let m: String = attr.chars().flat_map(|c| c.to_lowercase()).collect();
+    let mut de_la = 0;
+    while let Some(p) = m[de_la..].find(nume).map(|p| p + de_la) {
+        de_la = p + nume.len();
+        if p > 0 && m.as_bytes()[p - 1].is_ascii_alphanumeric() {
+            continue;
+        }
+        let r = m[de_la..].trim_start();
+        let Some(r) = r.strip_prefix('=') else { continue };
+        let r = r.trim_start();
+        let v: String = if let Some(q) = r.strip_prefix(['"', '\'']) {
+            let g = r.as_bytes()[0] as char;
+            q.chars().take_while(|&c| c != g).collect()
+        } else {
+            r.chars().take_while(|c| !c.is_whitespace() && *c != '/' && *c != '>').collect()
+        };
+        return Some(String::from(v.trim()));
+    }
+    None
+}
+
+/// Atributul fără valoare (`<syntaxhighlight inline>`).
+fn atribut_gol(attr: &str, nume: &str) -> bool {
+    let m: String = attr.chars().flat_map(|c| c.to_lowercase()).collect();
+    m.split(|c: char| c.is_whitespace() || c == '>' || c == '/').any(|x| x == nume)
+}
+
+/// Scrie o bucată de cod: bloc (rând nou, ```lang, liniile neschimbate, ```, rând nou) sau în rând (` … `, rândurile
+/// unite cu un spațiu; ``` `` … `` ``` dacă are ` înăuntru). Literele sunt ferite de pașii de după.
+fn emite_cod(cod: &str, lang: &str, bloc: bool, o: &mut String) {
+    if bloc {
+        // rândurile goale (doar spații) de la capete se scot; spațiile din fața primului rând rămân
+        let mut r: Vec<&str> = cod.split('\n').collect();
+        while r.first().is_some_and(|x| x.trim().is_empty()) {
+            r.remove(0);
+        }
+        while r.last().is_some_and(|x| x.trim().is_empty()) {
+            r.pop();
+        }
+        if r.is_empty() {
+            return;
+        }
+        let corp: Vec<&str> = r.iter().map(|x| x.trim_end()).collect();
+        o.push('\n');
+        o.push(C_BLOC);
+        o.push_str("```");
+        wikitext::fereste(lang, o);
+        o.push('\n');
+        wikitext::fereste(&corp.join("\n"), o);
+        o.push_str("\n```\n");
+    } else {
+        let c: Vec<&str> = cod.split_whitespace().collect();
+        if c.is_empty() {
+            return;
+        }
+        let c = c.join(" ");
+        let g = if c.contains('`') { "`` " } else { "`" };
+        o.push(C_RAND);
+        o.push_str(g);
+        wikitext::fereste(&c, o);
+        o.push_str(&g.chars().rev().collect::<String>());
+    }
+}
+
+/// Parametrul `code=` (sau `cod=`) al unui șablon (cărțile de LaTeX: `{{LaTeX/LaTeX|code=…}}`, `{{LaTeX/Exemplu|code=…|
+/// render=…}}`): valoarea, dacă nu e goală și nu mai are alte șabloane înăuntru (`{{!}}` → `|`, `{{=}}` → `=`).
+fn cod_din_sablon(inner: &str) -> Option<String> {
+    let p = Parametri::din(inner);
+    let v = p.numit("code").or_else(|| p.numit("cod"))?;
+    let v = v.replace("{{!}}", "|").replace("{{=}}", "=");
+    if v.trim().is_empty() || v.contains("{{") || v.contains("}}") {
+        return None;
+    }
+    Some(v)
+}
+
+/// Pasul 0 (`--cod pastrat`, înaintea comentariilor): de la stânga la dreapta, comentariile și `<nowiki>` sunt sărite
+/// (rămân pentru pașii lor), iar `<syntaxhighlight>` / `<source>` / `<pre>` devin cod (bloc, sau în rând la
+/// `enclose="none"` / `inline`), cu tot ce e înăuntru literă cu literă (la `<pre>` fără etichetele `<nowiki>`);
+/// `<code>…</code>` primește semnele temporare. O etichetă neînchisă rămâne pentru pașii de azi.
+fn cod_pre(s: &str) -> String {
+    let m = wikitext::mic(s);
+    let b = s.as_bytes();
+    let mut o = String::with_capacity(s.len() + s.len() / 16);
+    let mut i = 0;
+    let mut j = 0;
+    while let Some(a) = wikitext::gaseste(&m, b"<", j) {
+        if m[a..].starts_with(b"<!--") {
+            j = wikitext::gaseste(&m, b"-->", a + 4).map_or(m.len(), |z| z + 3);
+            continue;
+        }
+        if wikitext::e_deschidere(&m, a, b"nowiki") {
+            j = match wikitext::capat_eticheta(b, a) {
+                Some((d, true)) => d,
+                Some((d, false)) => wikitext::inchidere(&m, b"nowiki", d).map_or(d, |x| x.1),
+                None => a + 1,
+            };
+            continue;
+        }
+        if wikitext::e_deschidere(&m, a, b"code") {
+            if let Some((d, false)) = wikitext::capat_eticheta(b, a) {
+                if let Some((z, dz)) = wikitext::inchidere(&m, b"code", d) {
+                    if !s[d..z].trim().is_empty() && !s[d..z].contains("\n\n") {
+                        // spațiile de la capetele lui `<code>` rămân în afara semnelor (`<code> ls </code>` → ` `ls` `)
+                        let x = &s[d..z];
+                        let t = x.trim();
+                        let st = x.find(t).unwrap_or(0);
+                        let dublu = t.contains('`');
+                        o.push_str(&s[i..a]);
+                        if !o.ends_with(char::is_whitespace) {
+                            o.push_str(&x[..st]);
+                        }
+                        o.push(if dublu { C_CODE_A2 } else { C_CODE_A });
+                        o.push_str(t);
+                        o.push(if dublu { C_CODE_Z2 } else { C_CODE_Z });
+                        if !s[dz..].starts_with(char::is_whitespace) {
+                            o.push_str(&x[st + t.len()..]);
+                        }
+                        i = dz;
+                        j = dz;
+                        continue;
+                    }
+                }
+            }
+            j = a + 1;
+            continue;
+        }
+        let Some(nume) = COD.iter().find(|n| wikitext::e_deschidere(&m, a, n.as_bytes())) else {
+            j = a + 1;
+            continue;
+        };
+        let Some((d, singur)) = wikitext::capat_eticheta(b, a) else {
+            j = a + 1;
+            continue;
+        };
+        if singur {
+            o.push_str(&s[i..a]);
+            i = d;
+            j = d;
+            continue;
+        }
+        let Some((z, dz)) = wikitext::inchidere(&m, nume.as_bytes(), d) else {
+            j = a + 1;
+            continue;
+        };
+        let attr = &s[a + 1 + nume.len()..d - 1];
+        let corp = &s[d..z];
+        let corp = if *nume == "pre" {
+            let mut c = String::from(corp);
+            for x in ["<nowiki>", "</nowiki>", "<nowiki/>", "<nowiki />"] {
+                c = c.replace(x, "");
+            }
+            c
+        } else {
+            String::from(corp)
+        };
+        let lang = atribut_text(attr, "lang").unwrap_or_default();
+        // în rând la `enclose="none"` / `inline`; dar unul pe mai multe rânduri care stă singur pe rândurile lui (paragraf
+        // fără alt text) se citește ca bloc
+        let rand = *nume != "pre"
+            && (atribut_gol(attr, "inline") || atribut_text(attr, "enclose").is_some_and(|v| v == "none"))
+            && !(corp.trim().contains('\n') && singura_pe_rand(s, a, dz));
+        o.push_str(&s[i..a]);
+        emite_cod(&corp, if rand { "" } else { &lang }, !rand, &mut o);
+        i = dz;
+        j = dz;
+    }
+    o.push_str(&s[i..]);
+    o
+}
+
 /// Wikitext → text, desfacerea plină (`../TABELE-SABLOANE.md`), cu formulele ca [`GOL`] (felul implicit, (a)).
 pub fn desface_plin(w: &str) -> Desfacut {
     desface_plin_cu(w, Formule::Gol)
@@ -1419,8 +1651,21 @@ pub fn desface_plin(w: &str) -> Desfacut {
 
 /// Wikitext → text, desfacerea plină, cu felul de formule ales (`../FORMULE.md`).
 pub fn desface_plin_cu(w: &str, fel: Formule) -> Desfacut {
-    let mut st = Stare::default();
-    let t = wikitext::fara_comentarii(w);
+    desface_plin_opt(w, Optiuni { formule: fel, cod: false })
+}
+
+/// Wikitext → text, desfacerea plină, cu opțiunile alese (formulele: `../FORMULE.md`; codul: `../COD.md`).
+pub fn desface_plin_opt(w: &str, opt: Optiuni) -> Desfacut {
+    let fel = opt.formule;
+    let mut st = Stare { cod: opt.cod, ..Stare::default() };
+    let pre;
+    let w0 = if opt.cod {
+        pre = cod_pre(w);
+        pre.as_str()
+    } else {
+        w
+    };
+    let t = wikitext::fara_comentarii(w0);
     let t = wikitext::literal(&t);
     let t = formule(&t, fel);
     let t = wikitext::fara_scoase(&t);
@@ -1448,6 +1693,7 @@ pub fn desface_plin_cu(w: &str, fel: Formule) -> Desfacut {
     let mut formule_math = 0;
     let mut formule_chem = 0;
     let mut formule_bloc = 0;
+    let (mut cod_bloc, mut cod_rand) = (0, 0);
     let mut gata = String::with_capacity(text.len());
     for c in text.chars() {
         match c {
@@ -1477,6 +1723,18 @@ pub fn desface_plin_cu(w: &str, fel: Formule) -> Desfacut {
             }
             F_RAND_Z => gata.push_str("\\)"),
             F_BLOC_Z => gata.push_str("\\]"),
+            C_BLOC => cod_bloc += 1,
+            C_RAND => cod_rand += 1,
+            C_CODE_A => {
+                cod_rand += 1;
+                gata.push('`');
+            }
+            C_CODE_Z => gata.push('`'),
+            C_CODE_A2 => {
+                cod_rand += 1;
+                gata.push_str("`` ");
+            }
+            C_CODE_Z2 => gata.push_str(" ``"),
             _ => gata.push(c),
         }
     }
@@ -1498,6 +1756,9 @@ pub fn desface_plin_cu(w: &str, fel: Formule) -> Desfacut {
         formule_math,
         formule_chem,
         formule_bloc,
+        cod_bloc,
+        cod_rand,
+        cod_sabloane: st.cod_sabloane,
     }
 }
 
