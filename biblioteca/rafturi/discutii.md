@@ -308,6 +308,42 @@ dialogurile cu o rostire copiată din instrucțiuni → pe eșantion rămân **1
 Proba de 30 (sămânța 20261225) e trasă; am citit 4 — firești, dar două din scenarii „predefinite” — o citesc întreagă
 după răspuns, pe ce rămâne.
 
+### 8c. Taskmaster-1 scris: regulile TM0–TM8, unealta, două probe (tura a douăzecea, 25 dec 2026, 20:44–21:00)
+**Hotărârea:** Î40 (1), „strict”, mers pe recomandare (`HOTARARI.md`, 16:58). **Am recitit azi** `TM-1-2019/README.md`
+din depozitul autorilor (prin `raw.githubusercontent.com`; 8.046 o., SHA-256 `05e1bc05…6002446`): „made available under
+the Creative Commons Attribution 4.0 License”, cu numele celor 7 autori (Google LLC). Fișierele aduse din nou, în afara
+hub-ului (MĂSURAT): `self-dialogs.json` 65.748.638 o. (`1e590ed0…698dd858d`, la fel ca azi-dimineață), `train.csv`
+259.056 o. (6.168 id-uri), `dev.csv` / `test.csv` câte 770, `ontology.json` 1.426 o.
+**Regulile (scrise înainte de program, în capul `unelte/dialog_tm1/src/lib.rs`):** TM0 în afara listei de antrenare a
+autorilor (dev, test) → afară; TM1 doar textul, spațiile albe → unul; TM2 sub două rostiri sau un vorbitor → afară;
+**TM3 nume spus** (eticheta autorilor `name.customer` / `name.reservation`, ori „my name”, „name is”, „under the name”,
+„first / last / full name”, „name for / on”) → afară; **TM5 card** (13+ cifre legate) / **TM4 telefon** (7+) → afară;
+**TM6 e-mail** → afară; **TM7 adresă de stradă** (număr de 1–6 cifre + în 4 cuvinte „street / ave / road / blvd /
+drive …”, ori „lives at”, „my address”) → afară, **și când e a unui local** (strict); TM8 dubluri → afară.
+**Unealta:** `unelte/dialog_tm1` (Rust, `no_std + alloc`, fără dependențe; 4 teste pe rostiri inventate) și martorul
+`retete/dialog-en/martor/tm1_martor.py`: **la octet aceeași ieșire din prima rulare** (`7c05e8da…ae7dd`).
+| regula | dialoguri (MĂSURAT) |
+|---|---|
+| total / TM0 (dev + test) | 7.708 / 1.540 |
+| TM3 nume spus (875 după eticheta autorilor, 168 doar după frază) | 1.043 |
+| TM7 adresă de stradă / TM4 telefon / TM5 card / TM6 e-mail | 669 / 141 / 11 / 7 |
+| TM2 / TM8 | 0 / 2 |
+| **rămân** | **4.295 de dialoguri, 93.757 de rostiri, 769.903 de cuvinte** (socotit dimineață: ~4.561 / ~820.000) |
+Am citit câte 6–15 potriviri la întâmplare din TM3 și TM7: frazele prind mai ales nume adevărate („The last name is …”),
+dar și câteva fără nume („The theater name is …”, „name one”); adresele sunt mai ales ale localurilor. Pierderea e
+știută și primită (strict).
+**Proba 1 (sămânța 20261225, 30 de dialoguri, citite întregi): 26 / 30 curate** — 2 cu greșeli de om care se bat cap în
+cap (rezervare „pentru 2” când clientul a spus 1; o masă „fără scaun de copil” confirmată apoi „cu”), 1 **DELICAT**
+(„știu că ești intolerant la lactoză” — sănătatea omului din joc de rol, care poate fi a celui care a scris), 1 **NUME**
+(un prenume spus de agent, „You got it James”, fără nicio frază prinsă de TM3). **Sub prag (27).** Cum regula nu se
+putea îndrepta pentru niciunul (sunt greșeli de om sau un prenume fără tipar), am tras **proba 2 (sămânța 20261226): 29 /
+30 curate** (1 cu „o oră de așteptare” și apoi „gata în 25 de minute”). **Împreună: 55 / 60 = 91,7 %.** Engleza e firească,
+cu greșeli de om (mulți vorbitori nenativi: „cupon”, „enjine”); 0 bănuieli de text de program; prenumele asistenților
+(„Diane”, „Bill”, „Joey”) și ale șoferilor sunt nume de joc, nu date despre cineva.
+**Ce cer:** **Î48** (aprobare, punctul 8) — raftul `dialog-en` „Taskmaster-1 scris” gata, cu cele două probe (26 + 29 / 60)?
+Recomand **da**, dar hotărârea e a centrului: prima probă singură e sub prag. Rețeta (sub 1 GB, licența citită):
+`retete/dialog-en/RETETA-TM1.md` → `PREDARE → centru`.
+
 ## 9. Golurile din setul „conversație în română” v0 (tura a douăzecea, 25 dec 2026, 20:40–21:30)
 **De ce:** proba de 30 a Laboratorului pe `set.jsonl` (M-64, 18:56) a dat 23 / 30 curate (prag 27); **5 din cele 7 au
 `SEMN · GAURA`** („bucăți lipsă din text”). Nota centrului (19:41): de unde vin golurile — sita sau sursa — și o regulă

@@ -511,3 +511,12 @@ simple din afara lui `<poem>`, eticheta „Pagină:”), care ating sub 0,4 % di
 **Recomand (a):** proba trece pragul cu marjă, iar reparațiile se pot face apoi ca versiune nouă a raftului (sumele noi
 se scriu în fișă). **De știut:** `--lipeste` (§2b) nu merge pe poezie (13 din 15 lipiri erau în versuri) — de spus lui
 `e25-note`.
+
+## Î48 (aprobare, punctul 8) — raftul `dialog-en` „Taskmaster-1 scris” gata?
+Regulile strict (Î40 (1)) au lăsat **4.295 de dialoguri, 769.903 de cuvinte** (MĂSURAT; `rafturi/discutii.md` §8c).
+**Proba 1: 26 / 30** (2 greșeli de om care se bat cap în cap, 1 DELICAT — o intoleranță la lactoză spusă în joc de rol,
+1 prenume spus fără tipar). Niciunul nu se poate prinde cu o regulă scrisă, așa că am tras **proba 2: 29 / 30**.
+**Împreună 55 / 60 = 91,7 %.** **Variante:** (a) gata acum, cu ambele probe scrise; (b) încă o probă de 30 și „gata” doar
+dacă iese ≥ 27; (c) nu, cât timp prima probă e sub prag. **Recomand (a)**: 60 de dialoguri citite dau o măsură mai bună
+decât 30, iar ce a picat nu ține de regulă. Rețeta (sub 1 GB) e la `retete/dialog-en/RETETA-TM1.md` oricum: aducerea nu
+depinde de răspuns. Engleza nu intră în niciun set implicit (întâietatea e româna).
