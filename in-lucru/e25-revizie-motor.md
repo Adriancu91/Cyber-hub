@@ -1,1 +1,1 @@
-ocupat · început 2026-12-25 08:33 · sarcina: citirea probelor noi (b) --scara-513 / M-Z-O / R-3, dupa ce a aparut in rezultate · estimat gata: 09:30
+liber · terminat 2026-12-25 08:38 · următorul pas: proba Z / O cu --fara-zone-moarte (rândul R-3 check, RP-1) și proba (b) --scara-513 8192, când apar
