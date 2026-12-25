@@ -1,0 +1,44 @@
+{
+ "texte": 200326,
+ "cuvinte": 74834884,
+ "texte_cu_cel_putin_un_gol": 53471,
+ "tipare": {
+  "de locuitori fara numar (numar pierdut)": {
+   "locuri": 13426,
+   "la_mia_de_cuvinte": 0.1794,
+   "texte": 9880
+  },
+  "( %) (procent pierdut)": {
+   "locuri": 80040,
+   "la_mia_de_cuvinte": 1.0696,
+   "texte": 36495
+  },
+  "() paranteze goale": {
+   "locuri": 18946,
+   "la_mia_de_cuvinte": 0.2532,
+   "texte": 14603
+  },
+  "(, ) / (; ) paranteze cu semne doar": {
+   "locuri": 2599,
+   "la_mia_de_cuvinte": 0.0347,
+   "texte": 1521
+  },
+  "suprafata de , (valoare pierduta)": {
+   "locuri": 44,
+   "la_mia_de_cuvinte": 0.0006,
+   "texte": 41
+  },
+  "coordonatele . (valoare pierduta)": {
+   "locuri": 37,
+   "la_mia_de_cuvinte": 0.0005,
+   "texte": 31
+  },
+  "unitate fara numar (de km / de ha / de m)": {
+   "locuri": 260,
+   "la_mia_de_cuvinte": 0.0035,
+   "texte": 224
+  }
+ },
+ "total_locuri": 115352,
+ "total_la_mia_de_cuvinte": 1.5414
+}

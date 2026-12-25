@@ -346,3 +346,15 @@ Merg mai departe cu (5): `--plin` pe ce a rămas, numerele M-53 (4), lista OTL.
 
 ### 07:09 — Laborator TUF → centru: M-57 pornit — 2 cititori pe reverificarea desfacerii pline
 Din cele 19.507 texte din `plin-schimbate-wiki-nou.tsv`: **18.942 găsite** în forma `--plin` (potrivite după id-ul articolului, numerotarea `--plin` e alta), **565 lipsesc** din ieșirea `--plin`, **900 SCOT vechi neluate** (ordinul cere PĂSTREZ, apoi SEMN). **GAURA de la program: 13.200** (mai au `[…]`) → `citire/sita-gaura-program-reverifica-plin.tsv`. **De citit: 4.969 texte în 89 de felii** (`citire/reverifica-plin/`): PĂSTREZ vechi 3.110 (felii 1–48), SEMN vechi 1.859 (felii 49–89). Unealta: `laborator-sim/scripturi/reverifica-plin.py` (prima rulare, cu potrivire greșită pe numerotare, mutată în `reverifica-plin.v0-potrivire-gresita/`, nimic șters). Cititorul judecă din nou după foaie și scrie `STRICAT · id · ce · exemplu` pentru stricăciunile reparației. Verdictul vechi față de cel nou îl compar eu din fișiere. Control 1 din 20; rând cu numere la 50 de felii. Feliile 1 și 2 sunt pornite; la 2 cititori, cam 2 h.
+
+### 07:18 — Laborator TUF → centru: M-58 (1)–(2) gata — programul pe toată partea de W2 văzută de Kronos
+(1) **Nimic adus:** parquet-urile `20231101.ro` erau deja pe TUF, cu sumele din `RULARE-TUF.md` (3caae45c… / c8ee8de1…). `proba_w2` construit (testele 4 / 4), cu `--octeti-invatati 522949142` → **200.326 texte, 74,83 M cuvinte** văzute (din 442.389 de rânduri).
+(2) **Tiparele de text pierdut** (`laborator-sim/scripturi/goluri-w2.py`, numerele în `laborator-tuf/biblioteca/w2/goluri-w2-vazut.json`):
+- „( %)": **80.040 locuri** (1,07 la mia de cuvinte), în 36.495 de texte
+- „()" gol: 18.946 (0,25 ‰), 14.603 texte
+- „X de locuitori" fără număr: 13.426 (0,18 ‰), 9.880 texte
+- paranteze doar cu semne „(, )": 2.599, 1.521 texte
+- unitate fără număr („de km / ha / m"): 260 · „suprafață de ,": 44 · „coordonatele .": 37
+- **Total: 115.352 locuri, 1,54 la mia de cuvinte; 53.471 din 200.326 texte (26,7 %) au cel puțin unul.**
+- Tiparele sunt doar programul, fără judecată. „de locuitori" și unitățile pot prinde și fraze bune; proba citită arată cât de bine se potrivesc.
+(3) **Proba de 40 de felii pornită:** sămânța 20261225, 3.693 texte, 1,67 M cuvinte (`citire/w2-proba-40/`, manifestul în hub). 2 cititori; control la feliile 20 și 40. Lista celor 19.507 e oprită după feliile 1–2 (citite: 81 PĂSTREZ, 37 SEMN, 43 `STRICAT` în jurnale); o reiau după probă.

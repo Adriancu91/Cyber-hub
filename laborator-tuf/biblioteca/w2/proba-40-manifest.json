@@ -1,0 +1,361 @@
+{
+ "reguli": "pachet_kronos::proba_felii v1 (RAMASE.md §7, reguli scrise de e25-pachete)",
+ "curatare": "wikipedia_ro (pachet_kronos::curatare, doar antrenare)",
+ "surse": [
+  {
+   "fisier": "train-00000-of-00002.parquet",
+   "octeti": 272311539,
+   "sha256": "3caae45c692dfa9b205225d2700ab756922700e522c9824aefeb43a075ce653a"
+  },
+  {
+   "fisier": "train-00001-of-00002.parquet",
+   "octeti": 194625841,
+   "sha256": "c8ee8de1caeac0abd6895db203c740fec4e699f54a3734239a4ec23bceaad565"
+  }
+ ],
+ "randuri_parquet": 442389,
+ "curatare_numaratori": {
+  "citite": 442389,
+  "prea_scurte": 158105,
+  "stricate": 4138,
+  "duplicate": 41,
+  "validare": 2748,
+  "antrenare": 277357,
+  "octeti_antrenare": 755408411
+ },
+ "octeti_invatati": 522949142,
+ "crlf": false,
+ "scoase_fara": 0,
+ "texte_in_felii": 200326,
+ "cuvinte_in_felii": 74834884,
+ "cuvinte_pe_felie": 40000,
+ "felii": 1815,
+ "samanta": "20261225",
+ "tragere": "random.Random(samanta).sample(range(felii), k); numerele de felie = rezultatul + 1",
+ "ordinea_tragerii": [
+  807,
+  1535,
+  184,
+  530,
+  1564,
+  350,
+  629,
+  347,
+  1308,
+  163,
+  716,
+  1200,
+  522,
+  1288,
+  2,
+  863,
+  924,
+  1618,
+  836,
+  186,
+  497,
+  1208,
+  1558,
+  1566,
+  1444,
+  403,
+  1246,
+  415,
+  563,
+  810,
+  1439,
+  707,
+  897,
+  397,
+  932,
+  1570,
+  26,
+  1212,
+  378,
+  1612
+ ],
+ "alese_texte": 3693,
+ "alese_cuvinte": 1673694,
+ "alese": [
+  {
+   "felia": 2,
+   "fisier": "felia-0002.jsonl",
+   "texte": 12,
+   "cuvinte": 41009,
+   "sha256": "b02b56cb667b0da34b265a08e10b44538a37960ca9a55115819fc06e597464ee"
+  },
+  {
+   "felia": 26,
+   "fisier": "felia-0026.jsonl",
+   "texte": 12,
+   "cuvinte": 49335,
+   "sha256": "630530276a54dbd7d40ea797985ce8512bd8ce2e530892af035b37f39ac27796"
+  },
+  {
+   "felia": 163,
+   "fisier": "felia-0163.jsonl",
+   "texte": 55,
+   "cuvinte": 40376,
+   "sha256": "dccae7ed6aaebdf13a97c16dbb7bb1a08f8188602017a02b56c21a1ee7b6de29"
+  },
+  {
+   "felia": 184,
+   "fisier": "felia-0184.jsonl",
+   "texte": 45,
+   "cuvinte": 43027,
+   "sha256": "d46315ccf085a6e4e6d27176198fdb653de94fd6377f152377081eae6a630165"
+  },
+  {
+   "felia": 186,
+   "fisier": "felia-0186.jsonl",
+   "texte": 43,
+   "cuvinte": 40385,
+   "sha256": "2e760462c31735a845d95acdeb3379c7c226917a52e878f2038e32a65c03f8fc"
+  },
+  {
+   "felia": 347,
+   "fisier": "felia-0347.jsonl",
+   "texte": 50,
+   "cuvinte": 46128,
+   "sha256": "c213f115e83b413ae8678681bcfb9d787f8263aa63399e3d5b6e34e7bcbf8492"
+  },
+  {
+   "felia": 350,
+   "fisier": "felia-0350.jsonl",
+   "texte": 38,
+   "cuvinte": 41080,
+   "sha256": "2b02dab9f57c66ac7596f26ad10b910e3de4d7adf4936c978f3948e09bbbee67"
+  },
+  {
+   "felia": 378,
+   "fisier": "felia-0378.jsonl",
+   "texte": 59,
+   "cuvinte": 40192,
+   "sha256": "b15c409ebab9f6e6b869c581e15739e980cdbd47af63b73cbc09a61b54460d81"
+  },
+  {
+   "felia": 397,
+   "fisier": "felia-0397.jsonl",
+   "texte": 98,
+   "cuvinte": 40162,
+   "sha256": "2697197a44b96fbf2d0e3e7d634b76732e41d46bdec1cfb47486eaa82d176013"
+  },
+  {
+   "felia": 403,
+   "fisier": "felia-0403.jsonl",
+   "texte": 66,
+   "cuvinte": 46121,
+   "sha256": "eb35a3a482b7dbbded5f1245478d1ac97357725ebf1618cbc729887e07bd2331"
+  },
+  {
+   "felia": 415,
+   "fisier": "felia-0415.jsonl",
+   "texte": 55,
+   "cuvinte": 44943,
+   "sha256": "6e17af956a6a6fc743e7c83bdc5cfa01299a55179e0ff11754ef9bb02730db51"
+  },
+  {
+   "felia": 497,
+   "fisier": "felia-0497.jsonl",
+   "texte": 177,
+   "cuvinte": 40386,
+   "sha256": "9389baeb66880b9b971dd8d3673b0072326935acbb0b0012d6a17e2c0f3dcecd"
+  },
+  {
+   "felia": 522,
+   "fisier": "felia-0522.jsonl",
+   "texte": 50,
+   "cuvinte": 40236,
+   "sha256": "d58d2bd99c54036ea04bda36c1f5a1d5cd5ec39303f3351e33f69249d5a4ab33"
+  },
+  {
+   "felia": 530,
+   "fisier": "felia-0530.jsonl",
+   "texte": 63,
+   "cuvinte": 40963,
+   "sha256": "18e48b7e1c072a90757a8c26d5c26a3aab61d994229c945bdb01ffdb606a546e"
+  },
+  {
+   "felia": 563,
+   "fisier": "felia-0563.jsonl",
+   "texte": 105,
+   "cuvinte": 42398,
+   "sha256": "b8cc2eda76173d30967aeec90fb211c9ccb78e0edf25d25baa218e7866f1c08d"
+  },
+  {
+   "felia": 629,
+   "fisier": "felia-0629.jsonl",
+   "texte": 162,
+   "cuvinte": 40713,
+   "sha256": "0f63f9826a43c1c15a76d5cdbcbe8a5e49713e7d4992fd48edcd2871efb555cd"
+  },
+  {
+   "felia": 707,
+   "fisier": "felia-0707.jsonl",
+   "texte": 75,
+   "cuvinte": 40836,
+   "sha256": "015936a97c76245596a61d3dd85b156ce5b791d1a3452abd0c60bd8aa71a4464"
+  },
+  {
+   "felia": 716,
+   "fisier": "felia-0716.jsonl",
+   "texte": 81,
+   "cuvinte": 40123,
+   "sha256": "5e9c0edd81264e610ce2c7692edbf6eef306711e69578c2ca194e63fbdf70d19"
+  },
+  {
+   "felia": 807,
+   "fisier": "felia-0807.jsonl",
+   "texte": 77,
+   "cuvinte": 44231,
+   "sha256": "ad93f393d1d694ca765f1073c994ae4c6e8a6cca41df3f902cb89c50e92b59f3"
+  },
+  {
+   "felia": 810,
+   "fisier": "felia-0810.jsonl",
+   "texte": 82,
+   "cuvinte": 40748,
+   "sha256": "bd88581ac34a817d87ddc81d7ff3b0fafebac1ef9dec8aaec8a58f119b7d54ac"
+  },
+  {
+   "felia": 836,
+   "fisier": "felia-0836.jsonl",
+   "texte": 81,
+   "cuvinte": 40074,
+   "sha256": "fcfd0fed305950e63871c95660b7128c6d092f1962859ff0dab4f4836b889948"
+  },
+  {
+   "felia": 863,
+   "fisier": "felia-0863.jsonl",
+   "texte": 104,
+   "cuvinte": 40776,
+   "sha256": "3b94400e708f4115499e699ce07b137a9414c05c09864406346b1ebfa7f91058"
+  },
+  {
+   "felia": 897,
+   "fisier": "felia-0897.jsonl",
+   "texte": 80,
+   "cuvinte": 48812,
+   "sha256": "0ca3572be00f691485e5b4dec85de9649300920c96965a5902e1fc1420f8b7a1"
+  },
+  {
+   "felia": 924,
+   "fisier": "felia-0924.jsonl",
+   "texte": 72,
+   "cuvinte": 40068,
+   "sha256": "995cdab746c6b293bddd1a59642c6895ac98257a91a0eaf500ba67da3a6b239e"
+  },
+  {
+   "felia": 932,
+   "fisier": "felia-0932.jsonl",
+   "texte": 88,
+   "cuvinte": 40217,
+   "sha256": "c5bae0c831ef159212dd749d26474653a5e137622da6f8692d15fcb4833c0a19"
+  },
+  {
+   "felia": 1200,
+   "fisier": "felia-1200.jsonl",
+   "texte": 57,
+   "cuvinte": 52901,
+   "sha256": "10f4743f8574faf2e8fcef8bab5cb32053803a7f621f20e44478d3ef4d96a829"
+  },
+  {
+   "felia": 1208,
+   "fisier": "felia-1208.jsonl",
+   "texte": 70,
+   "cuvinte": 40184,
+   "sha256": "e667cb409796de5f1e223f3bde4ad46801fe1900588c673912166336205c097a"
+  },
+  {
+   "felia": 1212,
+   "fisier": "felia-1212.jsonl",
+   "texte": 126,
+   "cuvinte": 40199,
+   "sha256": "ab675b287d520777217debe43573f7e415e83d5447a203f177908c51a57ea125"
+  },
+  {
+   "felia": 1246,
+   "fisier": "felia-1246.jsonl",
+   "texte": 72,
+   "cuvinte": 40375,
+   "sha256": "2e8e14cedafe8118b27618efee783f356990df320a6f005afd26de6c4c85d0ff"
+  },
+  {
+   "felia": 1288,
+   "fisier": "felia-1288.jsonl",
+   "texte": 95,
+   "cuvinte": 40980,
+   "sha256": "9a809ba59b15cc58e6f18e1fff7464071ca1085536ff3c3ee234e9f221c1c0a4"
+  },
+  {
+   "felia": 1308,
+   "fisier": "felia-1308.jsonl",
+   "texte": 100,
+   "cuvinte": 40396,
+   "sha256": "92508fbe5085a40aca7cb59b6e0a1f4d23727221660b5b148a78e145bfef88d4"
+  },
+  {
+   "felia": 1439,
+   "fisier": "felia-1439.jsonl",
+   "texte": 64,
+   "cuvinte": 40876,
+   "sha256": "f20a514ca6eefe592b6b60f9a0078f8efe57754ffecb000a1eafbaf5765bee19"
+  },
+  {
+   "felia": 1444,
+   "fisier": "felia-1444.jsonl",
+   "texte": 71,
+   "cuvinte": 40445,
+   "sha256": "65c104398263485d924d66c8678849ac2c71f046eb9ff1ac12466cec2d27c700"
+  },
+  {
+   "felia": 1535,
+   "fisier": "felia-1535.jsonl",
+   "texte": 81,
+   "cuvinte": 42971,
+   "sha256": "8fe8ea2b74b4c690428847aec069a43226fcd12102a5a67a382d840439d8dc80"
+  },
+  {
+   "felia": 1558,
+   "fisier": "felia-1558.jsonl",
+   "texte": 356,
+   "cuvinte": 40034,
+   "sha256": "a92623f13d9cfb72aba783a88a97a0fa7503f0e107614b4d236069c2a6964bda"
+  },
+  {
+   "felia": 1564,
+   "fisier": "felia-1564.jsonl",
+   "texte": 389,
+   "cuvinte": 40063,
+   "sha256": "27c689c41eb5b50de497a4036ef2cd25eee4228f8ad2598d3345a6c009dea08f"
+  },
+  {
+   "felia": 1566,
+   "fisier": "felia-1566.jsonl",
+   "texte": 98,
+   "cuvinte": 40095,
+   "sha256": "df37dd1c117e2c9a9a30050a0ee2bde55d9828e4f5c7102193b57a0a74cb7ca3"
+  },
+  {
+   "felia": 1570,
+   "fisier": "felia-1570.jsonl",
+   "texte": 121,
+   "cuvinte": 40115,
+   "sha256": "c39c6014a510468ae01c8c0e3a7881b33a039a8cb2feb77718fe6ab642acbd56"
+  },
+  {
+   "felia": 1612,
+   "fisier": "felia-1612.jsonl",
+   "texte": 81,
+   "cuvinte": 40295,
+   "sha256": "7c12b76132ddfd81c58a24156a6c368ac8c3713205f20ca35307d8ce7df68b57"
+  },
+  {
+   "felia": 1618,
+   "fisier": "felia-1618.jsonl",
+   "texte": 82,
+   "cuvinte": 40426,
+   "sha256": "dd77ca78e19ac7e91686c0d3dc67662953d8a3dd9d5b48e43d7cf3c1eb3d46e3"
+  }
+ ]
+}
