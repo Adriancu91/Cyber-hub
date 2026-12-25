@@ -1,1 +1,1 @@
-liber · terminat 2026-12-25 21:30 · următorul pas: aștept centrul (fraze_noi v2 predat; cifra Laboratorului cu binarul nou)
+ocupat · început 2026-12-25 22:52 · sarcina: nota 22:01 (dublarea în eșantionul v4, discutii --desfacere plin, PENTRU-KRONOS-PLIN §0) · estimat gata: 00:40
