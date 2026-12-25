@@ -459,3 +459,19 @@ Fișa: `rafturi/gutenberg-en.md`. Din 36.096 de cărți, 24.022 cad pe treptele 
   până hotărăște Adrian, ca la Î19; Bibliile fără traducători scriși, afară (regula e25-p 3), afară de una veche, cu anul citit.
 - **(d) umorul anilor '20** (revistele „Whiz Bang”, 1919–1923, pe raftul t11-jocuri-umor): glume care pot fi grosolane sau
   rasiste. **Recomand:** le scot pe toate revistele de umor (`-- Periodicals` în subiect) până citesc o probă de 30 de glume.
+
+## Î44 (părere, punctul 5, și PREDARE) — setul „conversație în română” v0: îndreptările pe textele scurte
+**Ce e:** `seturi/conversatie-ro.md` și rețeta `retete/conversatie-ro/RETETA.md` (nicio descărcare; unealta
+`unelte/aduna_set`). Programul pune îndreptările cititorilor doar unde cuvântul din text e cel din jurnal și scoate
+textul dacă îndreptările trec de 1 % din cuvintele lui (regula lui Adrian, 24 dec 15:46).
+**Întrebarea:** la un text sub 100 de cuvinte, **o singură** îndreptare trece deja de 1 %. Firele scurte („restul
+firelor”, media 66 de cuvinte, SOCOTIT din `citire.md`) ar ieși întregi pentru o literă. Variantele:
+(a) **strict, cum e acum în program:** textul iese (`INDREPTARI_PESTE_1`); (b) textul rămâne, **fără** îndreptare
+(cum l-a scris omul); (c) la textele sub 100 de cuvinte e voie o singură îndreptare (1 % rotunjit în sus).
+**Recomand (b)** pentru textele sub 100 de cuvinte cu o singură îndreptare (textul rămâne al omului, nu pierdem firul,
+nu trecem regula), iar (a) pentru tot restul. Până la răspuns programul rămâne pe (a); câte texte ies așa scrie în
+`numaratori.json` (`afara.INDREPTARI_PESTE_1`).
+**Și:** (1) **PREDARE → centru:** rețeta e de rulat pe TUF de Laborator (prioritate mică, câteva secunde); (2) pasul 3
+(lista EC-1 pe id-urile Laboratorului) e al lui `examene`: lista din `SUPRAPUNERE_EC1.json` are alt fel de id-uri și nu
+se poate potrivi sigur — fără pasul 3 setul nu se predă; (3) declararea setului „gata” (punctul 8) o cer abia după
+proba de 30 citită pe `set.jsonl`.

@@ -1,0 +1,109 @@
+// Teste pe rânduri și texte inventate de noi (niciun text din surse). Valorile așteptate sunt socotite de mână;
+// amprentele FNV-1a cu martorul Python din `tests/proba/martor_fnv.py`.
+use aduna_set::*;
+
+#[test]
+fn randuri_de_verdict() {
+    assert_eq!(rand_verdict("123#2 · 45 · PĂSTREZ · - · 0"), Some(("123#2".into(), 45, Verdict::Pastrez)));
+    assert_eq!(rand_verdict("7#1 · 10 · SEMN · INTERN · 0"), Some(("7#1".into(), 10, Verdict::Semn("INTERN".into()))));
+    assert_eq!(rand_verdict("7#1|10|scot|oameni|0"), Some(("7#1".into(), 10, Verdict::Scot("OAMENI".into()))));
+    assert_eq!(rand_verdict("7#1\t1.234\tSEMN\tNUME\t0"), Some(("7#1".into(), 1234, Verdict::Semn("NUME".into()))));
+    // codul ALTUL vine cu trei cuvinte: se ia doar primul
+    assert_eq!(rand_verdict("9 · 3 · SCOT · ALTUL trei cuvinte aici · 0"), Some(("9".into(), 3, Verdict::Scot("ALTUL".into()))));
+    assert_eq!(rand_verdict("x · abc · SCOT · GOL · 0"), None);
+    assert_eq!(rand_verdict("x · 3 · POATE · GOL · 0"), None);
+    assert_eq!(rand_verdict(""), None);
+}
+
+#[test]
+fn randuri_de_jurnal() {
+    let j = rand_jurnal("12#3 · 4 · si · și · diacritice").unwrap();
+    assert_eq!((j.id.as_str(), j.loc, j.era.as_str(), j.e.as_str(), j.fel.as_str()), ("12#3", 4, "si", "și", "diacritice"));
+    assert_eq!(rand_jurnal("12#3 · 4 · si · și"), None); // 4 câmpuri
+    assert_eq!(rand_jurnal("12#3 · 0 · si · și · litera"), None); // locul începe de la 1
+    assert_eq!(rand_jurnal("12#3 · 2 ·  · și · litera"), None); // „cum era” gol
+}
+
+fn ind(loc: usize, era: &str, e: &str) -> Indreptare {
+    Indreptare { id: "t".into(), loc, era: era.into(), e: e.into(), fel: "litera".into() }
+}
+
+#[test]
+fn indreptarile_se_pun_pe_locurile_citite() {
+    let t = "Am fost la mare si am vazut  valurile.";
+    let (o, n) = aplica(t, &[ind(6, "vazut", "văzut"), ind(5, "si", "și")]).unwrap_err_or_ok();
+    // „si” e al 5-lea cuvânt, „vazut” al 7-lea: locul 6 e „am” → nepotrivire
+    assert_eq!((o, n), (String::new(), usize::MAX));
+    let (o, n) = aplica(t, &[ind(7, "vazut", "văzut"), ind(5, "si", "și")]).unwrap();
+    assert_eq!(o, "Am fost la mare și am văzut  valurile."); // spațiul dublu rămâne: nu e treaba jurnalului
+    assert_eq!(n, 2);
+    // cuvânt repetat, scris ca două cuvinte la „cum era”
+    assert_eq!(aplica("Este este bine.", &[ind(1, "Este este", "Este")]).unwrap(), ("Este bine.".into(), 2));
+    // cuvânt scos de tot: pleacă și spațiul de după
+    assert_eq!(aplica("a a b", &[ind(2, "a", "")]).unwrap(), ("a b".into(), 1));
+    // cuvinte lipite: un cuvânt devine două
+    assert_eq!(aplica("Vin cumai repede.", &[ind(2, "cumai", "cu mai")]).unwrap(), ("Vin cu mai repede.".into(), 1));
+    assert_eq!(aplica("a b", &[ind(3, "c", "d")]), Err(Nepotrivire::Afara));
+    assert_eq!(aplica("a b", &[ind(1, "x", "d")]), Err(Nepotrivire::Altceva));
+    assert_eq!(aplica("a b c", &[ind(1, "a b", "ab"), ind(2, "b", "B")]), Err(Nepotrivire::Suprapuse));
+    assert_eq!(aplica("fără nimic", &[]).unwrap(), ("fără nimic".into(), 0));
+}
+
+trait Ajutor {
+    fn unwrap_err_or_ok(self) -> (String, usize);
+}
+impl Ajutor for Result<(String, usize), Nepotrivire> {
+    fn unwrap_err_or_ok(self) -> (String, usize) {
+        match self {
+            Ok(x) => x,
+            Err(_) => (String::new(), usize::MAX),
+        }
+    }
+}
+
+#[test]
+fn pragul_de_unu_la_suta() {
+    assert!(!peste_unu_la_suta(1, 100));
+    assert!(peste_unu_la_suta(2, 100));
+    assert!(peste_unu_la_suta(1, 99));
+    assert!(!peste_unu_la_suta(0, 0));
+}
+
+#[test]
+fn amprenta_fnv1a() {
+    assert_eq!(amprenta(0, "a"), 0xe604613a248ff1ac);
+    assert_eq!(amprenta(20261225, "12#3"), 0x061430e9a61bc578);
+    assert_ne!(amprenta(1, "12#3"), amprenta(2, "12#3"));
+}
+
+#[test]
+fn partea_b_dupa_doza_fara_sarituri() {
+    // A = 900 de cuvinte; în ordinea amprentei: 40 (intră), 30 (intră), 50 (120·100 > 10·1020 → se oprește)
+    assert_eq!(alege_b(900, &[(3, 50), (1, 40), (2, 30)], 10), vec![1, 2]);
+    // primul nu încape → nu se sare la cel mai scurt
+    assert_eq!(alege_b(900, &[(1, 200), (2, 10)], 10), Vec::<usize>::new());
+    assert_eq!(alege_b(900, &[(1, 10)], 0), Vec::<usize>::new());
+    assert_eq!(alege_b(0, &[(1, 10)], 100), vec![0]);
+}
+
+#[test]
+fn locul_fiecarui_text() {
+    let s = |x: &str| Loc::Afara(x.into());
+    assert_eq!(loc(true, Some(&Verdict::Pastrez), None), s("EXAMEN"));
+    assert_eq!(loc(false, None, None), s("NECITIT"));
+    assert_eq!(loc(false, Some(&Verdict::Pastrez), None), Loc::A);
+    assert_eq!(loc(false, Some(&Verdict::Scot("URAT".into())), None), s("SCOT_URAT"));
+    assert_eq!(loc(false, Some(&Verdict::Semn("INTERN".into())), Some("TRECE")), Loc::B);
+    assert_eq!(loc(false, Some(&Verdict::Semn("INTERN".into())), Some("JARGON")), s("INTERN_SITA_JARGON"));
+    assert_eq!(loc(false, Some(&Verdict::Semn("INTERN".into())), None), s("INTERN_FARA_SITA"));
+    assert_eq!(loc(false, Some(&Verdict::Semn("NUME".into())), Some("TRECE")), s("NUME_DE_RECITIT"));
+    assert_eq!(loc(false, Some(&Verdict::Semn("DELICAT".into())), Some("TRECE")), s("SEMN_DELICAT"));
+}
+
+#[test]
+fn json_scris_si_citit_inapoi() {
+    let mut o = String::new();
+    json::scrie_sir(&mut o, "a\"b\\c\nd\u{1}ș");
+    assert_eq!(o, "\"a\\\"b\\\\c\\nd\\u0001ș\"");
+    assert_eq!(json::citeste(&o).unwrap(), json::Val::Sir("a\"b\\c\nd\u{1}ș".into()));
+}

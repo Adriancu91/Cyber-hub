@@ -3,6 +3,8 @@
 Scris de sesiunea `biblioteca`. **Un set e o propunere:** intră în antrenarea lui Kronos doar cu hotărârea lui Adrian,
 set cu set, după filtrul lui Kronos față de examene (`PLAN.md`). Nimic de aici nu e „aprobat”.
 Cinci fișe, după `PLAN.md`: `baza.md`, `programator.md`, `medicina.md`, `mecanica.md`, `avocat.md`.
+**Din 25 dec (întâietatea româna, nota centrului 09:47):** `conversatie-ro.md` — primul set de conversație în română,
+adunat prin program din textele citite (`unelte/aduna_set`, rețeta `retete/conversatie-ro/RETETA.md`).
 
 **Cum se citesc cifrele.** Unitatea e scrisă la fiecare rând (articole, texte, cuvinte, octeți, simboluri), fiindcă
 rafturile au fost măsurate în feluri diferite; **nu le adun între ele** decât unde au aceeași unitate. MĂSURAT = numărat

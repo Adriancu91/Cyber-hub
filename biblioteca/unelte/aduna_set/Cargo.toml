@@ -1,0 +1,12 @@
+[package]
+name = "aduna_set"
+version = "0.1.0"
+edition = "2021"
+description = "Aduna un set de antrenare din textele citite de cititori (verdicte, jurnal, sita, examene), fara dependente"
+license = "MIT"
+publish = false
+
+[lib]
+path = "src/lib.rs"
+
+[dependencies]

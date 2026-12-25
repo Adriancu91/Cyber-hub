@@ -1,0 +1,65 @@
+# Rețeta „conversație în română” v0 — adunarea setului pe TUF (tura a șaptesprezecea, 25 dec 2026)
+
+Fișa setului: `biblioteca/seturi/conversatie-ro.md` (din ce e făcut, predicția, regula de judecată). Unealta:
+`biblioteca/unelte/aduna_set/` (Rust, biblioteca `no_std + alloc`, fără dependențe; 8 teste + proba de la capăt la
+capăt pe texte inventate, `tests/proba/ruleaza.sh`). **Nicio descărcare:** totul e deja pe TUF (firele Oracolului și
+Cafenelei, feliile citite, verdictele, jurnalele). Prioritate mică; câteva secunde de procesor pe 9.230 de fire
+(SOCOTIT: programul citește o dată fiecare fișier). **În hub vin doar cele două `numaratori.json` și numărătorile de la
+pașii 3 și 5** — niciun text, niciun id de fir cu nume.
+
+## Intrările (pe TUF, ale Laboratorului)
+- `fire.jsonl` al discuțiilor (scoaterea Laboratorului, 9.230 de fire: 6.870 lungi + 2.360 rest) — pentru sită;
+- **feliile citite** (cele 82 de felii lungi + cele 4 ale restului, în forma în care le-au primit cititorii: JSONL cu
+  `id` și textul în `text`; dacă alt câmp, `--camp`); **fără feliile de control**;
+- **verdictele** feliilor de mai sus, apoi, **după ele**, verdictele recitirii `OAMENI` (24 dec 19:29) — ultimul rând
+  pentru un id câștigă;
+- **jurnalele** acelorași felii (îndreptările);
+- lista examenelor: o face pasul 3.
+
+## Pașii
+```sh
+B=<hub>/biblioteca/unelte; D=<dosarul bibliotecii>/seturi/conversatie-ro-v0   # dosar nou, gol
+(cd $B/sita_intern && cargo build --release --offline) && (cd $B/aduna_set && cargo build --release --offline)
+(cd $B/aduna_set && sh tests/proba/ruleaza.sh)                                  # trebuie: „proba trece”
+# 1. sita pe firele INTERN (Î23)
+$B/sita_intern/target/release/sita_intern --fire fire.jsonl --verdicte <verdictele felii, apoi recitirea> --iesire $D/sita
+# 2. toți candidații, fără doză și fără examene (doar ca să știm ce trebuie măsurat față de EC-1)
+$B/aduna_set/target/release/aduna_set --citit <feliile> --verdicte <aceleași> --jurnal <jurnalele> \
+    --sita $D/sita/sita.tsv --doza 100 --iesire $D/candidati
+# 3. lista examenelor: programul lui `examene` pe candidați (vezi mai jos)
+# 4. setul, cu lista și doza lui Adrian (10 %)
+$B/aduna_set/target/release/aduna_set --citit <feliile> --verdicte <aceleași> --jurnal <jurnalele> \
+    --sita $D/sita/sita.tsv --examene $D/examene_ids.txt --doza 10 --saminta 20261225 --iesire $D/set
+# 5. simbolurile părților A și B (tokenizerul W2 de 16.384), separat: B ≤ 10 % și în simboluri?
+```
+**Pasul 3 (al lui `examene`, cu EC-1, care nu iese de pe mașina pe care stă):** `set.jsonl` are exact forma pe care o
+citește `examene/conversatie-2/program/suprapunere.py` (`id` + `text`), deci
+`python suprapunere.py --ec1 <cyberspace>/docs/conversatie --surse $D/candidati/set.jsonl --iesire $D/suprapunere.json`,
+apoi id-urile din `surse.set.id_scoase`, câte unul pe rând, în `$D/examene_ids.txt`. **De ce nu lista din
+`SUPRAPUNERE_EC1.json`:** acolo id-urile sunt făcute de `extrage.py` al lui `examene` (`rowiki:<titlu>#<secțiune>`, cu
+alt fel de a număra secțiunile), iar firele Laboratorului au `<id pagină>#<nr secțiune>` — nu se pot potrivi sigur.
+Regula de scoatere rămâne a lor, neschimbată (6 cuvinte, 50 de litere, titlu ținut deoparte / subiect EC-1).
+**Dacă pasul 3 nu se poate face pe TUF** (EC-1 nu e acolo): setul **nu se predă**; rămâne la pasul 2 până îl face
+`examene` sau Kronos.
+
+**Pasul 5:** dacă B trece de 10 % în simboluri (programul măsoară în cuvinte), pasul 4 se reia cu `--doza 9`, apoi 8 …,
+până B ≤ 10 % în simboluri. Se scrie în hub doza folosită.
+
+## Cum se verifică
+- Codul de ieșire 0 la pașii 2 și 4 (3 = îndreptările trec de 1 % din set → oprire, scris centrului).
+- `numaratori.json` de la pasul 4: `texte_citite` = 9.230 (dacă nu, feliile date nu sunt toate);
+  `randuri_citit_stricate` = 0; `verdicte_fara_text` = 0 (altfel s-a dat un fișier de verdicte al altei surse);
+  `set.A.texte` ≤ 1.095 (PĂSTREZ, `citire.md`); `set.b_la_suta_din_cuvinte` ≤ 10; nicio intrare `NECITIT` în set
+  (programul nu o lasă; de văzut în `afara`).
+- **Proba de 30 citită** pe `set.jsonl` (sămânța 20261226, 30 de rânduri la întâmplare, ca la celelalte rafturi): o face
+  sesiunea `biblioteca` dacă primește feliile de probă (≤ 20 KB, în afara hub-ului), altfel un cititor al Laboratorului
+  cu `CITITOR.md`; trebuie ≥ 27 / 30 curate. **Abia după ea** setul se poate declara „gata” — și asta e o întrebare
+  pentru centru (punctul 8), nu o hotărâre a mea.
+- `afara.tsv` rămâne pe TUF (are id-uri de fire; fără text).
+
+## Ce urmează (v1)
+- `anonimizeaza` (`echipa-25/e25-pachete/ANONIM.md`, `RULARE-TUF.md` §C) pe aceeași arhivă → firele `SEMN · NUME`
+  (1.161, SOCOTIT din `citire.md`) recitite pe forma anonimizată → setul refăcut cu `--nou` (doar textele la octet
+  aceleași cu cele citite trec; restul se recitesc).
+- Discuțiile articolelor (aducerea în 1–6 ianuarie 2027, `retete/discutii-articole/RETETA.md`), citite, apoi adăugate
+  ca a treia parte.
