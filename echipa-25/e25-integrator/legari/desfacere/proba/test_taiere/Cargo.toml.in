@@ -1,0 +1,9 @@
+[package]
+name = "test_taiere"
+version = "0.0.0"
+edition = "2021"
+[dependencies]
+cyber_user = { path = "cyber_user" }
+cyber_crypto = { path = "cyber_crypto" }
+desface_examene = { path = "../t/user/desface_examene" }
+[workspace]

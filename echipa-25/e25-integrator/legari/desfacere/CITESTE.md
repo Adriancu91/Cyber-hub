@@ -65,3 +65,22 @@ programele Kronos neschimbate.
 ## Adusă la zi, 24 dec, seara (baza `b04649d1`)
 **DS-1 (`e25-revizie-os`, `reparatii-5/DS-1/`) e acum în legare; nu se mai aplică separat.** **DS-2:** fișierele `.part` rămase de la o rulare tăiată se șterg înaintea
 verificării locului. Scenariul `desface` are trei cazuri în plus (două căi scrise altfel spre dosarul rapoartelor; discul umplut de un `.part`). Rămâne DS-3 (doar un mesaj).
+
+## O redenumire tăiată (R21-1 la `desface`, 25 dec, tura a noua)
+**Defect găsit aici, reparat în `legare.diff`** (`user/src/bin/desface.rs`): după o pană chiar la redenumire, fișierul bun putea rămâne cu 0 octeți sau, la examenele cu două fișiere, doar unul
+din două avea nume. Rularea următoare refuza de fiecare dată cu „exista deja”, ca și cum totul ar fi gata. Acum:
+- un fișier **gol** sub numele bun (când manifestul cere mai mult de 0 octeți) se șterge și se face din nou;
+- dacă un fișier există și altul lipsește, tot refuză (nu scrie peste nimic), dar spune: `… exista deja, iar … lipseste: nu scriu peste el; daca e dintr-o rulare oprita, sterge-l si ruleaza din nou`.
+  Același mesaj apare și dacă ați făcut întâi doar C1 și apoi cereți C2 în același dosar. Când toate există, mesajul e cel vechi.
+
+`bash proba/test_taiere/ruleaza.sh <hub> <dosar nou>` (~30 s, doar Linux): programul din `legare.diff` peste discul simulat al lui `reparatii/R15-1`, cu examenele inventate ale probei; tăiat la
+fiecare schimbare (redenumirile și în stările din mijloc), a doua rulare tăiată la fel, un fișier străin, apoi până la capăt, ștergând doar ce cere mesajul.
+| Cu R16-1 | codul vechi: blocat (refuză mereu, setul neîntreg) | codul nou |
+|---|---|---|
+| raționament, planificare, context fără texte (fiecare) | 8 din 74 | 0 din 84; toate fișierele = Python |
+| cod, context cu texte (fiecare) | 52 din 223 | 0 din 242; la 43 a trebuit șters fișierul numit de mesaj |
+
+- **Cere R16-1 în nucleu.** Cu `remove` ca azi, codul nou strică fișierul străin la 1 din 84, respectiv 2 din 242; codul vechi nu-l strica.
+- Rămâne `.part` lângă fișierul bun dacă pana prinde ambele nume întregi (9 din 84, 14 din 242): nu se șterge singur.
+- Scenariul QEMU `desface` are un caz nou (fișier gol sub numele bun; aceleași apeluri ca în cazul de deasupra lui). **Nerulat și necompilat pe OS.** De făcut: `tools/test.sh desface desface-parquet`.
+- `desface-parquet/legare.diff` se aplică peste forma nouă (probat pe fișierul programului și pe probă).

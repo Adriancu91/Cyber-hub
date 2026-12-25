@@ -19,6 +19,8 @@ pub enum Pana {
     /// call k is a rename cut between its two halves: the file is left under both names (R16-1: the OS's FAT writes the new
     /// name first, then takes the old one away); at any other call it is a plain cut
     TaiereIntre(usize),
+    /// call k is a rename cut earlier still (R21-1): the new name is there, on the file's data, but with size 0
+    TaiereGol(usize),
     /// call k alone gives a disk error
     Eroare(usize),
     /// call k and every one after it give a disk error
@@ -31,6 +33,8 @@ pub struct Taiat;
 #[derive(Clone, Default)]
 pub struct Disc {
     pub nume: BTreeMap<String, Option<usize>>,
+    /// Names with size 0 that have a chain all the same (R21-1).
+    goale: std::collections::BTreeSet<String>,
     lant: Vec<Rc<Vec<u8>>>,
     liber: std::collections::BTreeSet<usize>,
     pub dosare: std::collections::BTreeSet<String>,
@@ -56,12 +60,14 @@ impl Disc {
     }
     pub fn sterge(&mut self, p: &str) -> bool {
         let Some(c) = self.nume.remove(p) else { return false };
+        self.goale.remove(p);
         if let Some(c) = c {
             if !(self.r16_1 && self.nume.values().any(|x| *x == Some(c))) { self.liber.insert(c); }
         }
         true
     }
     pub fn date(&self, p: &str) -> Option<&[u8]> {
+        if self.goale.contains(p) { return Some(&[]) }
         self.nume.get(p).map(|c| c.map_or(&[][..], |c| &self.lant[c][..]))
     }
     pub fn fisiere(&self) -> BTreeMap<String, Vec<u8>> {
@@ -104,7 +110,7 @@ fn pas(half: impl FnOnce(&mut Disc)) -> Option<i64> {
         let k = s.n;
         s.n += 1;
         match s.pana {
-            Pana::Taiere(x) | Pana::TaiereIntre(x) if x == k => { half(&mut s.d); Err(()) }
+            Pana::Taiere(x) | Pana::TaiereIntre(x) | Pana::TaiereGol(x) if x == k => { half(&mut s.d); Err(()) }
             Pana::Eroare(x) if x == k => Ok(Some(E_IO)),
             Pana::EroareDeLa(x) if k >= x => Ok(Some(E_IO)),
             _ => Ok(None),
@@ -155,12 +161,19 @@ pub fn remove(p: &str) -> i64 {
     cu(|s| if s.d.sterge(&norm(p)) { 0 } else { E_NOT_FOUND })
 }
 pub fn rename(a: &str, b: &str) -> i64 {
-    let intre = cu(|s| { s.red.push(s.n); matches!(s.pana, Pana::TaiereIntre(x) if x == s.n) }) && stat(a) >= 0 && stat(b) == E_NOT_FOUND;
-    if let Some(e) = pas(|d| if intre { let c = d.nume[&norm(a)]; d.nume.insert(norm(b), c); }) { return e }
+    let (intre, gol) = cu(|s| { s.red.push(s.n); (matches!(s.pana, Pana::TaiereIntre(x) | Pana::TaiereGol(x) if x == s.n), matches!(s.pana, Pana::TaiereGol(_))) });
+    let intre = intre && stat(a) >= 0 && stat(b) == E_NOT_FOUND;
+    if let Some(e) = pas(|d| if intre {
+        let c = d.nume[&norm(a)];
+        d.nume.insert(norm(b), c);
+        if gol || d.goale.contains(&norm(a)) { d.goale.insert(norm(b)); }
+    }) { return e }
     if stat(a) < 0 { return stat(a) }
     if stat(b) != E_NOT_FOUND { return E_EXISTS }
-    cu(|s| { let c = s.d.nume.remove(&norm(a)).unwrap(); s.d.nume.insert(norm(b), c); 0 })
+    cu(|s| { let c = s.d.nume.remove(&norm(a)).unwrap(); s.d.nume.insert(norm(b), c); if s.d.goale.remove(&norm(a)) { s.d.goale.insert(norm(b)); } 0 })
 }
+/// (all, free): always room (for desfacere/proba/test_taiere).
+pub fn fs_space(_p: &str) -> Result<(u64, u64), i64> { Ok((1 << 40, 1 << 40)) }
 pub struct Mem { pub uptime_ms: u64 }
 pub fn mem_info() -> Option<Mem> { Some(Mem { uptime_ms: 0 }) }
 pub fn error_text(e: i64) -> &'static str {

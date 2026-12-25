@@ -3,6 +3,7 @@ pub trait Digest: Sized {
     fn new() -> Self;
     fn update(&mut self, b: &[u8]);
     fn finish(self) -> [u8; 32];
+    fn finish_into(self, out: &mut [u8]) { out.copy_from_slice(&self.finish()) }
 }
 
 pub mod sha2 {

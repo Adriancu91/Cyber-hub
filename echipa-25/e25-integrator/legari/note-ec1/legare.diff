@@ -8099,10 +8099,10 @@ index 541e9c77..49c55994 100644
          let n = if o.n != 32 { o.n } else { SUMMARY_TOKENS }; // 32 = the default of --n: a summary gets more
 diff --git a/user/src/ec1.rs b/user/src/ec1.rs
 new file mode 100644
-index 00000000..27314c2b
+index 00000000..3455d120
 --- /dev/null
 +++ b/user/src/ec1.rs
-@@ -0,0 +1,408 @@
+@@ -0,0 +1,413 @@
 +//! `kronos --model <m.kgr> --note-ec1 <dosar>`: Kronos's conversation exam EC-1 (notes N1-N5) in the OS, on the processor.
 +//!
 +//! The rules of the notes are in the crate `note_ec1` (user/note_ec1, only linked here); this file gives it the engine
@@ -8480,6 +8480,11 @@ index 00000000..27314c2b
 +        return Err((3, alloc::format!("{}: suma modelului s-a schimbat in timpul notarii", path)));
 +    }
 +    let table = note_ec1::tabel_20(name, &chosen);
++    // R21-1 (e25-revizie-os): an empty file of the 20 is what a rename cut right after its new entry left (fat32 writes the
++    // name first, the size after; the whole file is still the `.part`): it is written again.
++    if cyber_user::stat(&twenty_path) == 0 {
++        cyber_user::remove(&twenty_path);
++    }
 +    let twenty = if cyber_user::stat(&twenty_path) < 0 {
 +        write_whole(&twenty_path, table.as_bytes())?;
 +        println!("kronos: EC-1: cele 20 de raspunsuri: {}", twenty_path);

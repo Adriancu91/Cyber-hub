@@ -5,26 +5,28 @@
 # Written by e25-integrator (team 25) for the OS session; it changes only the working tree of the OS clone it is given
 # (no commit, no push). Stops at the first failure and says where.
 #
-#   bash aplica-toate.sh <hub clone> <OS clone> [--cu-memoria] [--fara-qemu] [--fara-avertismente] [--doar-aplica]
+#   bash aplica-toate.sh <hub clone> <OS clone> [--cu-memoria] [--fara-qemu] [--fara-avertismente] [--doar-aplica] [--fara-r16-1]
 #     --cu-memoria         also the last binding (memoria/): ONLY after Adrian's decision (centre's note 13:32 (4))
 #     --fara-qemu          skip tools/test.sh (apply + cargo check + crate tests only)
 #     --fara-avertismente  skip the base cargo check (no warning comparison; faster)
 #     --doar-aplica        only apply (no checks at all)
+#     --fara-r16-1         go on although R16-1 (kernel, e25-revizie-os) is not in the clone; without it a power cut can hurt a file
 # Exit code: 0 = all passed; 1 = something failed (the message names it); 2 = wrong arguments / not a clean clone.
 set -uo pipefail
 export LC_ALL=C.UTF-8
 
-[ $# -ge 2 ] || { sed -n '6,11p' "$0"; exit 2; }
+[ $# -ge 2 ] || { sed -n '6,13p' "$0"; exit 2; }
 HUB=$(cd "$1" && pwd) || exit 2
 OS=$(cd "$2" && pwd) || exit 2
 shift 2
-CU_MEMORIA=0; QEMU=1; BAZA=1; DOAR=0
+CU_MEMORIA=0; QEMU=1; BAZA=1; DOAR=0; FARA_R16=0
 for a in "$@"; do
     case "$a" in
         --cu-memoria) CU_MEMORIA=1 ;;
         --fara-qemu) QEMU=0 ;;
         --fara-avertismente) BAZA=0 ;;
         --doar-aplica) DOAR=1 ;;
+        --fara-r16-1) FARA_R16=1 ;;
         *) echo "argument necunoscut: $a"; exit 2 ;;
     esac
 done
@@ -57,10 +59,12 @@ avertismente() {   # $1 = label; prints "a b c"
     done
     echo "${out[*]}"
 }
-# Not a failure: the bindings apply and build without it, but their removal of a leftover .part then frees the data of a file
-# that a cut rename left under two names (R16-1, a kernel repair of e25-revizie-os, applied separately).
+# The programs remove a leftover `.part`, and since R21-1 an empty file under the good name: after a rename cut on the way both are one file
+# under two names, and without R16-1 (a kernel repair of e25-revizie-os, applied separately) `remove` frees the data of the other name.
 if ! grep -q 'R16-1' "$OS/kernel/src/fs/fat32.rs" 2>/dev/null; then
-    echo "ATENTIE: R16-1 nu e in kernel/src/fs/fat32.rs; se pune INAINTEA legarilor: echipa-25/e25-revizie-os/reparatii-5/R16-1/reparatie.diff"
+    LIPSA="R16-1 nu e in kernel/src/fs/fat32.rs; se pune INAINTEA legarilor: echipa-25/e25-revizie-os/reparatii-5/R16-1/reparatie.diff"
+    [ $FARA_R16 = 1 ] || pica "$LIPSA (sau --fara-r16-1, daca hotarati altfel)"
+    echo "ATENTIE: $LIPSA"
 fi
 
 if [ $DOAR = 0 ] && [ $BAZA = 1 ]; then

@@ -159,3 +159,22 @@ rămâne: R5-1, R8-1, R8-2, R16-1 (cu commit), apoi `aplica-toate.sh`.
 | codul notării din diferență, pe Linux, peste un disc simulat, tăiat la fiecare schimbare (`note-ec1/proba/test_reluare/`) | 4.608 / 4.608 = rularea neîntreruptă; a găsit și un defect (cele 20 rămâneau rupte), reparat |
 | jurnalul altui motor | cheia veche: 3 / 633 note bune; cheia nouă: 633 / 633 |
 | `aplica-toate.sh`, `cargo check`, QEMU pe forma asta | **nu** — rândurile din turele 6–7 pentru `kronos-note-ec1` sunt pe forma dinainte. De rulat: `tools/test.sh kronos-note-ec1` |
+
+## A noua tură (25 dec, 05:56–06:16, doar din hub, fără depozitul OS): redenumirea tăiată lasă un nume gol (R21-1)
+**Ce s-a schimbat pentru voi:** `note-ec1/legare.diff` (R21-1 al revizorului, neschimbată: `reparatii-5/R21-1/` **nu se mai aplică separat**), `desfacere/legare.diff` (același defect, găsit și
+reparat aici; un caz nou în scenariul `desface`) și `aplica-toate.sh`: **se oprește dacă R16-1 nu e în nucleu** (înainte doar avertiza; `--fara-r16-1` îl lasă să meargă). Fără R16-1, forma nouă
+poate strica un fișier străin după o pană. Celelalte legări: neschimbate.
+**Ordinea, pe `09b9240d`:** R5-1, R8-1, R8-2, R16-1 (`e25-revizie-os/reparatii-5/`), commit, apoi `aplica-toate.sh`. Întrebarea 2 are răspuns de la revizor: R16-1 întâi, da.
+
+| Proba (SIMULARE pe Linux, disc ca un FAT, tăiat și în stările din mijlocul redenumirii) | Rezultat cu R16-1 |
+|---|---|
+| `note-ec1` (`proba/test_reluare/`) | 4.608 / 4.608 și 288 / 288; martorul fără R21-1: 222 / 260 |
+| `desface` (`desfacere/proba/test_taiere/`, nouă) | 0 blocate din 736 de combinații (cinci examene); codul vechi: 128 din 668 |
+| `note-r4`, `note-examene`, `construieste-r4` (`reparatii/R15-1/proba/`, lărgită) | 0 discuri stricate din 172 + 79, 172 + 79 și 17.194 + 15.921 de combinații; codul neschimbat |
+| `aduna-pachet`: doar citit | refuză dosarul cu `.incomplet` și spune de ce: nimic de reparat |
+| crate-urile legate față de hub | la zi, în afară de `telecomanda/schimb` (forma T1-d, oprită de centru); `pachet_kronos` are module noi, cele folosite de legări sunt neschimbate |
+| `aplica-toate.sh`: oprirea fără R16-1, `--fara-r16-1`, trecerea cu R16-1 | probate pe un depozit fals, doar până la prima legare |
+| `git apply` pe OS, `cargo check`, QEMU pe forma turei 9 | **nu**. De rulat: `tools/test.sh kronos-note-ec1 desface desface-parquet` |
+
+`telecomanda/schimb` (oprită, doar citit): un fișier primit poate rămâne și el gol dacă pana cade exact la redenumire; de văzut când se reia legarea.
+P6-612 (`8da513c`, `--rata-pe-pas`) nu l-am probat cu legările: `stare/cyber-universe.md` îl dă drept candidat; e pe drumul antrenării, pe care legările nu-l ating (probabil).

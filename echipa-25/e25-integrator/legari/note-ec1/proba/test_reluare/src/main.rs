@@ -93,7 +93,7 @@ fn exam_positions(l: &[f32], vocab: usize, targets: &[u32], _: &Tokenizer, c: &m
 fn now_ms() -> u64 { CLOCK.get() }
 fn hex(b: &[u8]) -> String { b.iter().map(|x| format!("{x:02x}")).collect() }
 fn read_all(p: &str) -> Result<&'static [u8], String> {
-    with(|d| d.files.get(p).map(|f| &*Box::leak(f.0.clone().into_boxed_slice()))).ok_or(format!("{p}: lipseste"))
+    with(|d| d.get(p).map(|f| &*Box::leak(f.into_boxed_slice()))).ok_or(format!("{p}: lipseste"))
 }
 fn read_prefix_sha(p: &str, _: usize) -> Result<(Vec<u8>, [u8; 32]), String> {
     let mut s = Sha256::new();
@@ -106,8 +106,7 @@ fn load(from: &std::path::Path, to: &str, d: &mut Disk) {
     for e in std::fs::read_dir(from).expect("dosarul de proba").flatten() {
         let name = format!("{}/{}", to, e.file_name().to_string_lossy());
         if e.path().is_dir() { load(&e.path(), &name, d) } else {
-            let b = std::fs::read(e.path()).unwrap();
-            d.files.insert(name, (b.clone(), b.len()));
+            d.put(&name, &std::fs::read(e.path()).unwrap());
         }
     }
 }
@@ -116,7 +115,7 @@ enum End { Code(i64), Cut }
 
 /// One start of the program on the disk `d`, cut at its change number `cut`.
 fn start(d: Disk, cut: Option<u64>, engine: u64, from_zero: bool) -> (Disk, End) {
-    *DISK.lock().unwrap_or_else(|e| e.into_inner()) = Some(Disk { ops: 0, cut, log: Vec::new(), ..d });
+    *DISK.lock().unwrap_or_else(|e| e.into_inner()) = Some(Disk { ops: 0, cut, log: Vec::new(), rename_ops: Vec::new(), ..d });
     ASKED.set(0);
     let r = catch_unwind(AssertUnwindSafe(|| {
         let mut m = Model { cfg: Config { context: 256, vocab: VOCAB }, tokenizer: "{}", salt: engine, h: engine, n: 0 };
@@ -133,23 +132,24 @@ fn start(d: Disk, cut: Option<u64>, engine: u64, from_zero: bool) -> (Disk, End)
 
 /// The report without where / how long it ran.
 fn report(d: &Disk) -> Value {
-    let f = d.files.get(REPORT).expect("raportul lipseste");
-    let Ok(Value::Object(mut o)) = cyber_json::parse(std::str::from_utf8(&f.0).unwrap()) else { panic!("raport stricat") };
+    let f = d.get(REPORT).expect("raportul lipseste");
+    let Ok(Value::Object(mut o)) = cyber_json::parse(std::str::from_utf8(&f).unwrap_or("?")) else { return Value::Null };
     o.retain(|(k, _)| k != "dispozitiv" && k != "secunde");
     Value::Object(o)
 }
 fn twenty(d: &Disk) -> Vec<u8> {
-    d.files.iter().find(|(n, _)| n.contains("20_raspunsuri")).expect("cele 20 lipsesc").1.0.clone()
+    let n = d.list().into_iter().find(|n| n.contains("20_raspunsuri") && !n.ends_with(".part")).expect("cele 20 lipsesc");
+    d.get(&n).unwrap()
 }
 fn partials(d: &Disk) -> usize {
-    d.files.keys().filter(|n| n.ends_with(".partial")).count()
+    d.list().iter().filter(|n| n.ends_with(".partial")).count()
 }
 fn said(d: &Disk, what: &str) -> bool { d.log.iter().any(|l| l.contains(what)) }
 
 fn save(d: &Disk, to: &std::path::Path) {
     let mut b = Vec::new();
-    for (n, (f, _)) in &d.files {
-        for part in [n.as_bytes(), f] { b.extend((part.len() as u32).to_le_bytes()); b.extend_from_slice(part) }
+    for n in d.list() {
+        for part in [n.as_bytes(), &d.get(&n).unwrap()] { b.extend((part.len() as u32).to_le_bytes()); b.extend_from_slice(part) }
     }
     std::fs::write(to, b).unwrap();
 }
@@ -162,7 +162,7 @@ fn restore(from: &std::path::Path) -> Disk {
     });
     while let Some(name) = next() {
         let f = next().unwrap();
-        d.files.insert(String::from_utf8(name).unwrap(), (f.clone(), f.len()));
+        d.put(&String::from_utf8(name).unwrap(), &f);
     }
     d
 }
@@ -172,18 +172,22 @@ fn main() {
     let (mode, data, cuts, engine) = (a[1].as_str(), std::path::Path::new(&a[2]), std::path::Path::new(&a[3]), a[4].parse::<u64>().unwrap());
     std::panic::set_hook(Box::new(|i| if !i.payload().is::<Cut>() { eprintln!("PANIC: {i}") }));
     assert_eq!(hex(&{ let mut s = Sha256::new(); s.update(b"abc"); s.finish() })[..16], *"ba7816bf8f01cfea");
-    let mut clean = Disk::default();
+    // RENAME_TREPTE=1: a cut rename stops as the OS's FAT does (R21-1); R16_1=0: `remove` as it is in the OS today
+    let on = |k: &str, or: &str| std::env::var(k).unwrap_or(or.into()) == "1";
+    let mut clean = Disk { steps: on("RENAME_TREPTE", "0"), r16_1: on("R16_1", "1"), ..Disk::default() };
     load(data, "/d/ec1", &mut clean);
-    clean.files.insert(MODEL.into(), (b"model inventat".to_vec(), 14));
+    clean.put(MODEL, b"model inventat");
 
     let (whole, end) = start(clean.clone(), None, engine, false);
     let End::Code(0) = end else { panic!("rularea neintrerupta nu a mers: {:?}", whole.log) };
     let (want, want20, changes, asked) = (report(&whole), twenty(&whole), whole.ops, ASKED.get());
     assert_eq!(partials(&whole), 0);
 
+    let mut bad = false;
     if mode == "taieri" {
         println!("rularea neintrerupta: {changes} schimbari pe disc, {asked} intrebari la motor");
         let (mut same, mut saved, mut named, mut runs, mut late, mut spoiled) = (0, 0u64, 0, 0, 0, 0);
+        let (mut good, mut part_left, mut empty20, mut freed, mut twins, mut states) = (0, 0, 0, 0, 0, [0u32; 4]);
         // with `--examen-verifica` (every token from an empty cache) every fifth change: much slower
         for (from_zero, step) in [(false, 1), (true, 5)] {
             for cut in (1..=changes).step_by(step) {
@@ -201,13 +205,13 @@ fn main() {
                                 // seeds 3..: cut again on the way; seeds 5..: a bit of the journal turns on the disk too
                                 at = (seed >= 3 && d.random(3) > 0).then(|| 1 + d.random(changes as usize) as u64);
                                 if seed >= 5 {
-                                    let names: Vec<String> = d.files.keys().filter(|n| n.ends_with(".partial")).cloned().collect();
+                                    let names: Vec<String> = d.list().into_iter().filter(|n| n.ends_with(".partial")).collect();
                                     if !names.is_empty() {
                                         let k = d.random(names.len());
-                                        let len = d.files[&names[k]].0.len();
+                                        let len = d.get(&names[k]).unwrap().len();
                                         if len > 0 {
                                             let (i, b) = (d.random(len), d.random(8));
-                                            d.files.get_mut(&names[k]).unwrap().0[i] ^= 1 << b;
+                                            d.flip(&names[k], i, b);
                                             spoiled += 1;
                                         }
                                     }
@@ -225,7 +229,16 @@ fn main() {
                             End::Code(c) => panic!("cod {c}: {:?}", d.log),
                         }
                     }
-                    same += (report(&d) == want && twenty(&d) == want20 && !d.files.contains_key(&format!("{REPORT}.part"))) as u32;
+                    same += (report(&d) == want && twenty(&d) == want20 && !d.has(&format!("{REPORT}.part"))) as u32;
+                    // R21-1: apart from a `.part` left next to a whole file; and is the disk whole after somebody else writes a file?
+                    part_left += d.list().iter().any(|n| n.ends_with(".part")) as u32;
+                    empty20 += twenty(&d).is_empty() as u32;
+                    freed += d.on_free() as u32;
+                    twins += d.shared() as u32;
+                    let strangers = ["/d/strain-1", "/d/strain-2"];
+                    for f in strangers { d.put(f, f.as_bytes()) }
+                    good += (report(&d) == want && twenty(&d) == want20 && strangers.iter().all(|f| d.get(f).unwrap() == f.as_bytes())) as u32;
+                    (0..4).for_each(|i| states[i] += d.renames[i]);
                     saved += (calculated < 2 * asked) as u64;
                 }
             }
@@ -233,7 +246,51 @@ fn main() {
         println!("taieri: {same} / {runs} rapoarte si cele 20 = rularea neintrerupta (biti intorsi in jurnal: {spoiled})");
         println!("raport gata cand s-a taiat: {late}, din care cu .partial ramase, numite la refuz: {named}");
         println!("mai putin de doua rulari intregi de calcul: {saved} / {runs}");
-        std::process::exit((same != runs) as i32);
+        println!("redenumiri taiate: neinceputa {}, facuta {}, numele nou cu 0 octeti {}, doua nume {}", states[0], states[1], states[2], states[3]);
+        println!("R21-1: raportul si cele 20 intregi, si dupa doua fisiere straine: {good} / {runs}; cele 20 goale: {empty20}; un .part ramas: {part_left}; doua nume pe aceleasi date la capat: {twins}; un nume pe date eliberate: {freed}");
+        std::process::exit(if clean.steps { good != runs } else { same != runs || good != runs } as i32);
+    }
+    if mode == "redenumiri" {
+        // R21-1: the two renames (the 20, the report) cut in each of the four states, then the run after them cut at each of
+        // its changes too (a rename again in the four states), or not at all; then runs until the report is there.
+        let all: Vec<Option<usize>> = (0..4).map(Some).collect();
+        for r16_1 in [true, false] {
+            let (mut runs, mut good, mut empty20, mut part_left, mut freed, mut worst) = (0, 0, 0, 0, 0, 0);
+            for &op in &whole.rename_ops {
+                for &s1 in &all {
+                    let d1 = start(Disk { r16_1, force: s1, ..clean.clone() }, Some(op), engine, false).0;
+                    let probe = start(Disk { force: None, ..d1.clone() }, None, engine, false).0;
+                    worst = worst.max(probe.ops);
+                    for cut in std::iter::once(None).chain((1..=probe.ops).map(Some)) {
+                        let again = cut.is_some_and(|c| probe.rename_ops.contains(&c));
+                        for &s2 in if again { &all[..] } else { &[None][..] } {
+                            for seed in 1..=if again || cut.is_none() { 1 } else { 4 } {
+                                let mut d = start(Disk { force: s2, rng: seed, ..d1.clone() }, cut, engine, false).0;
+                                d.force = None;
+                                d.put("/d/strain-0", b"/d/strain-0"); // somebody else's file, before the program runs again
+                                let code = loop {
+                                    let (after, end) = start(d, None, engine, false);
+                                    d = after;
+                                    if let End::Code(c) = end { break c }
+                                };
+                                runs += 1;
+                                part_left += d.list().iter().any(|n| n.ends_with(".part")) as u32;
+                                empty20 += twenty(&d).is_empty() as u32;
+                                freed += d.on_free() as u32;
+                                for f in ["/d/strain-1", "/d/strain-2"] { d.put(f, f.as_bytes()) }
+                                let strangers = ["/d/strain-0", "/d/strain-1", "/d/strain-2"];
+                                let ok = (code == 0 || code == 2) && report(&d) == want && twenty(&d) == want20 && strangers.iter().all(|f| d.get(f).unwrap() == f.as_bytes());
+                                if !ok && runs - good < 3 { println!("  rau: redenumirea {op} starea {s1:?}, apoi {cut:?} starea {s2:?}, cod {code}") }
+                                good += ok as u32;
+                            }
+                        }
+                    }
+                }
+            }
+            println!("redenumiri taiate in toate cele patru stari, apoi inca o taiere, `remove` {}: raportul si cele 20 intregi, si trei fisiere straine la fel: {good} / {runs}; cele 20 goale: {empty20}; un .part ramas: {part_left}; un nume pe date eliberate: {freed} (rularea a doua: cel mult {worst} schimbari)", if r16_1 { "cu R16-1" } else { "ca azi" });
+            bad |= r16_1 && good != runs;
+        }
+        std::process::exit(bad as i32);
     }
     if mode == "lasa" {
         // leaves cut disks for the other program
@@ -241,7 +298,7 @@ fn main() {
         let mut n = 0;
         for cut in 1..=changes {
             let (d, end) = start(Disk { rng: cut, ..clean.clone() }, Some(cut), engine, false);
-            if matches!(end, End::Cut) && partials(&d) > 0 && !d.files.contains_key(REPORT) { save(&d, &cuts.join(format!("{cut}.disc"))); n += 1 }
+            if matches!(end, End::Cut) && partials(&d) > 0 && !d.has(REPORT) { save(&d, &cuts.join(format!("{cut}.disc"))); n += 1 }
         }
         println!("discuri taiate cu jurnal, lasate: {n}");
         return;

@@ -27,10 +27,10 @@ index a2b4536a..34b2aa75 100644
  
 diff --git a/kernel/src/tests/desface.rs b/kernel/src/tests/desface.rs
 new file mode 100644
-index 00000000..95dc2562
+index 00000000..315f6553
 --- /dev/null
 +++ b/kernel/src/tests/desface.rs
-@@ -0,0 +1,70 @@
+@@ -0,0 +1,77 @@
 +//! `desface` (Kronos's new exams unpacked without Python) on small invented exams (tests/disk/desface): the four exams,
 +//! then the refusals, which must leave no unpacked file behind. `tools/after-desface.sh` compares the files written with
 +//! those of Kronos's own Python programs. Every frame must come back.
@@ -90,6 +90,13 @@ index 00000000..95dc2562
 +    drop(zero);
 +    let code = desface(&["rationament", "/disk/desface/bun/rationament", "/disk/desface/plin"]);
 +    assert!(code == 0, "desface: discul plin de un .part ramas ({} octeti): cod {}", at, code);
++    for f in crate::fs::list("/disk/desface/plin").expect("test: /disk/desface/plin") {
++        crate::fs::remove(&alloc::format!("/disk/desface/plin/{}", f.0)).expect("test: sterg");
++    }
++    // R21-1: a rename cut right after its new entry left the good name with size 0: it is made again, not refused as "exista deja"
++    crate::fs::create("/disk/desface/plin/itemi_rat.jsonl", crate::fs::Kind::File).expect("test: fisierul gol");
++    let code = desface(&["rationament", "/disk/desface/bun/rationament", "/disk/desface/plin"]);
++    assert!(code == 0, "desface: un fisier gol sub numele bun: cod {}", code);
 +    for f in crate::fs::list("/disk/desface/plin").expect("test: /disk/desface/plin") {
 +        crate::fs::remove(&alloc::format!("/disk/desface/plin/{}", f.0)).expect("test: sterg");
 +    }
@@ -3041,10 +3048,10 @@ index 00000000..e1a35a18
 +}
 diff --git a/user/src/bin/desface.rs b/user/src/bin/desface.rs
 new file mode 100644
-index 00000000..470fa3dc
+index 00000000..b14b53b2
 --- /dev/null
 +++ b/user/src/bin/desface.rs
-@@ -0,0 +1,319 @@
+@@ -0,0 +1,331 @@
 +//! `desface <rationament|planificare|context|cod> <dosarul EXAMEN> <dosarul de iesire> [--texte <id-text.jsonl>]`:
 +//! the unpacked files of Kronos's new exams (what `examene/<exam>/program/construieste.py` of the hub makes), without
 +//! Python. The rules are in the crate `desface_examene` (user/desface_examene); this file gives it the disk.
@@ -3231,13 +3238,25 @@ index 00000000..470fa3dc
 +    // Everything that can refuse at once: the manifest, the files already there, the room on the disk.
 +    let manifest = json::citeste(&read_all(&format!("{}/MANIFEST.json", dir))?).map_err(exam_error)?;
 +    let mut bytes = 0;
++    let (mut there, mut missing) = (None, None);
 +    for name in names {
 +        let want = manifest.cheie("desfacute").and_then(|d| d.cheie(name)).map_err(|_| (3, format!("MANIFEST.json nu are {} la `desfacute`", name)))?;
-+        bytes += want.cheie("octeti").and_then(|o| o.intreg()).unwrap_or(0).max(0) as u64;
++        let size = want.cheie("octeti").and_then(|o| o.intreg()).unwrap_or(0).max(0) as u64;
++        bytes += size;
 +        let path = format!("{}/{}", out_dir, name);
-+        if cyber_user::stat(&path) >= 0 {
-+            return Err((2, format!("{} exista deja: nu scriu peste el", path)));
++        // R21-1: a rename cut right after its new entry left the name with size 0 (the whole file is still the `.part`): made again.
++        if size > 0 && cyber_user::stat(&path) == 0 {
++            cyber_user::remove(&path);
 +        }
++        let first = if cyber_user::stat(&path) >= 0 { &mut there } else { &mut missing };
++        first.get_or_insert(path);
++    }
++    match (there, missing) {
++        (Some(p), None) => return Err((2, format!("{} exista deja: nu scriu peste el", p))),
++        (Some(p), Some(m)) => {
++            return Err((2, format!("{} exista deja, iar {} lipseste: nu scriu peste el; daca e dintr-o rulare oprita, sterge-l si ruleaza din nou", p, m)));
++        }
++        _ => {}
 +    }
 +    if cyber_user::stat(out_dir) == cyber_user::E_NOT_FOUND {
 +        let made = cyber_user::create(out_dir, true);

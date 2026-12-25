@@ -5,6 +5,7 @@
 //! 4. two cut runs in a row, also cut inside a rename (one file under two names, R16-1), with a stranger's file written after
 //!    them and another after the third run: is any file on another's chain or on a free one? With `remove` as it is in the OS
 //!    today and as in reparatii-5/R16-1;
+//!    Since R21-1 a rename is also cut with the new name at size 0, and the same is done with no file there before;
 //! 5. no file before and the last rename fails (R16-2): the new one must stay whole as `.part`, and the message must say so.
 mod vechi { pub mod construieste_r4; pub mod note_examene; pub mod note_r4; }
 mod nou { pub mod construieste_r4; pub mod note_examene; pub mod note_r4; }
@@ -109,13 +110,13 @@ fn pene(prog: Prog, bun: &Disc, args: &[String], x: &str) -> (usize, usize, usiz
 fn taieturi(prog: Prog, d: &Disc, args: &[String]) -> Vec<Pana> {
     let n = ruleaza(prog, d, Pana::Fara, args).2;
     let red = cyber_user::redenumiri();
-    (0..n).map(Pana::Taiere).chain(red.into_iter().map(Pana::TaiereIntre)).collect()
+    (0..n).map(Pana::Taiere).chain(red.into_iter().flat_map(|k| [Pana::TaiereIntre(k), Pana::TaiereGol(k)])).collect()
 }
 /// Combinations, those with a bad disk at the end, those with no whole copy after the two cuts, the first bad one.
-fn taieri(prog: Prog, bun: &Disc, args: &[String], x: &str, r16_1: bool) -> (usize, usize, usize, String) {
+fn taieri(prog: Prog, bun: &Disc, args: &[String], x: &str, r16_1: bool, dinainte: bool) -> (usize, usize, usize, String) {
     let nou = bun.date(x).unwrap().to_vec();
     let mut d0 = bun.clone();
-    d0.pune(x, VECHI);
+    if dinainte { d0.pune(x, VECHI) } else { d0.sterge(x); }
     d0.r16_1 = r16_1;
     let mut bune = bun.fisiere();
     for s in ["/disk/strain-1", "/disk/strain-2"] { bune.insert(s.into(), s.as_bytes().to_vec()); }
@@ -169,9 +170,9 @@ fn main() {
             let (k, b) = fara_vechi(prog, &bun, &args, &x);
             println!("{nume} [{cum}] fara fisier dinainte, redenumirea pica: {b} / {k} cu .part intreg si numele lui spus");
             if repede && nume == "construieste-r4" { continue }
-            for r16_1 in [false, true] {
-                let (total, rele, fara, prima) = taieri(prog, &bun, &args, &x, r16_1);
-                println!("{nume} [{cum}] doua taieri la rand, si in mijlocul redenumirii, remove {}: {total} combinatii, disc stricat la capat: {rele}{}; fara nicio copie intreaga dupa ele: {fara}", if r16_1 { "cu R16-1" } else { "ca azi" }, if prima.is_empty() { String::new() } else { format!(" (prima: {prima})") });
+            for (r16_1, dinainte) in [(false, true), (true, true), (false, false), (true, false)] {
+                let (total, rele, fara, prima) = taieri(prog, &bun, &args, &x, r16_1, dinainte);
+                println!("{nume} [{cum}] {} fisier dinainte, doua taieri la rand, si in mijlocul redenumirii, remove {}: {total} combinatii, disc stricat la capat: {rele}{}; fara nicio copie intreaga dupa ele: {fara}", if dinainte { "cu" } else { "fara" }, if r16_1 { "cu R16-1" } else { "ca azi" }, if prima.is_empty() { String::new() } else { format!(" (prima: {prima})") });
             }
             let (total, fara, neref, prima) = pene(prog, &bun, &args, &x);
             println!("{nume} [{cum}] doua pene la rand ({caz}, {ies}): {total} combinatii, fara nicio copie intreaga: {fara}{}; nerefacute la a treia rulare: {neref}", if prima.is_empty() { String::new() } else { format!(" (prima: {prima})") });

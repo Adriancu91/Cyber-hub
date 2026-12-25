@@ -45,3 +45,15 @@ același lanț sau un nume spre un lanț liber. „Vechi” = codul dinainte de 
 ## Ce NU am verificat (sesiunea OS)
 Niciun `cargo check` pe OS al formei finale și niciun QEMU: sesiunea nu are depozitul OS. `aplica-toate.sh` le face pe amândouă; doar pentru acestea:
 `tools/test.sh note-r4 note-examene construieste-r4` (scenariile sunt neschimbate și nu taie curentul).
+
+## Proba lărgită cu R21-1 (25 dec, tura a noua)
+Pe FAT-ul OS-ului o redenumire tăiată poate lăsa numele nou **cu 0 octeți**, înaintea stării cu două nume întregi. Proba o are acum și pe aceasta (`Pana::TaiereGol`) și încearcă și fără fișier
+dinainte. **Codul celor trei programe: neschimbat.** Forma nouă, două tăieri la rând, disc stricat la capăt:
+| | `note-r4` | `note-examene` | `construieste-r4` |
+|---|---|---|---|
+| cu fișier dinainte, **cu R16-1** | 0 din 172 | 0 din 172 | 0 din 17.194 |
+| fără fișier dinainte, **cu R16-1** | 0 din 79 | 0 din 79 | 0 din 15.921 |
+| cu fișier dinainte, `remove` ca azi | 56 din 172 | 56 din 172 | 1.422 din 17.194 |
+
+Cu fișier dinainte, după orice două tăieri e mereu o copie întreagă pe disc (0 cazuri fără). Fără fișier dinainte poate să nu fie niciuna (15 din 79 la `note-r4`): nici înainte nu era, iar rularea
+următoare o face din nou. Un fișier gol sub numele bun nu blochează aceste programe: îl înlocuiesc.

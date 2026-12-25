@@ -123,3 +123,20 @@ neschimbate, peste un disc în memorie care pierde curentul la o schimbare aleas
 
 **Neprobat pe forma de acum:** `git apply` pe OS, `cargo check` al `user/` și QEMU — tura asta nu a folosit depozitul OS. R20-1 singur are `cargo check` la `e25-revizie-os`;
 R20-2 și `write_whole` au fost compilate doar pe Linux, peste înlocuitori. **De făcut de sesiunea OS:** `tools/test.sh kronos-note-ec1`. Predicția: `PREDICTIE-R20.md`.
+
+## Cele 20 goale după o redenumire tăiată (R21-1, 25 dec, tura a noua)
+Pe FAT-ul OS-ului o redenumire tăiată poate lăsa numele nou **cu 0 octeți** (găsit de `e25-revizie-os`, trecerea 21). La cele 20, rularea următoare îl lua drept „ale altei rulări” și îl
+lăsa gol pentru totdeauna. Reparația lui (`reparatii-5/R21-1/reparatie.diff`, 5 rânduri în `ec1.rs`) e acum în legare, neschimbată: **nu se mai aplică separat**.
+
+Proba `test_reluare` are acum un disc ca un FAT (două nume pot arăta spre aceleași date, datele eliberate sunt luate de fișierul următor) și doi pași noi în `ruleaza.sh`:
+| Proba (SIMULARE, Linux) | cu R21-1 | fără R21-1 (martorul) |
+|---|---|---|
+| 1b: tăiat la fiecare schimbare, redenumirile în cele patru stări ale FAT-ului, cu R16-1 | raport + cele 20 bune: 4.608 / 4.608 | la revizor: 4.607 / 4.608 |
+| 1c: cele două redenumiri tăiate în fiecare stare, apoi încă o tăiere oriunde, un fișier străin între rulări, cu R16-1 | **288 / 288** | 222 / 260, cele 20 goale la 38 |
+| 1c, cu `remove` ca azi (fără R16-1) | 268 / 288: datele unui fișier stricate la 20 | 206 / 260 |
+| 1, 2–5 (ce era dinainte) | la fel ca în tura a opta | — |
+
+- **R16-1 e obligatoriu înainte** (rândul al treilea). `aplica-toate.sh` se oprește acum fără el.
+- **Rămâne:** o tăiere când ambele nume sunt întregi lasă `<raport>.part` sau `<cele 20>.part` lângă fișierul bun (45 din 288; la 1b: 8 din 4.608). Nu le șterg: fără R16-1 ștergerea ar lua și datele
+  fișierului bun. Nici de mână nu se șterg pe un OS fără R16-1. Conțin răspunsuri, ca raportul.
+- **Neprobat:** aplicarea pe OS, `cargo check` și QEMU pe forma turei 9 (cu `reparatie.diff` pusă peste legare, revizorul a avut 0 erori la `cargo check`; textul din `ec1.rs` e același).
