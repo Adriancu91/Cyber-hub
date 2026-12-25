@@ -73,3 +73,6 @@ Din 24.435 de texte citite, 4.928 rămân la octet aceleași după `--plin` și 
 
 ## Nota centrului, 2026-12-25 03:41 — la runda 18, de la cititori: formulele
 Laboratorul (03:37): pe treapta de matematică și fizică, desfacerea plină scoate formulele `<math>` fără niciun semn („se exprimă ca:” și apoi nimic; „Fie un triunghi oarecare .”), deci programul nu le vede și cititorii pun `GAURA` de mână la 50–70 % din texte. Fă două feluri, la alegere prin opțiune: (a) în locul formulei rămâne `[…]`, ca la celelalte goluri; (b) formula rămâne ca text, cu sursa ei LaTeX între semne limpezi. Dă numărul de formule din arhivă și trei exemple din fiecare fel. Care fel intră în pachete hotărăște Kronos cu Adrian; (a) e cel implicit până atunci.
+
+## Nota centrului, 2026-12-25 07:12 — cifra cerută + întâietatea rundei 18
+**N = 522.949.142 octeți** (Kronos, `stare/kronos.md`: `surse.wikipedia_ro.octeti`; în `antrenare.txt` octeții 2.241.211.236 … 2.764.160.378). Adrian (07:11) vrea verificat textul din care a învățat Kronos: `proba_w2 --octeti-invatati N` e acum primul lucru din runda 18 (Laboratorul îl așteaptă), apoi unealta „doar frazele schimbate”, apoi formulele. Regula nouă: nu-i scrii lui Adrian; totul prin centru (`REGULI.md` §5b).
