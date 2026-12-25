@@ -11,6 +11,7 @@
 **După pierderea contextului sau pe Opus: citește `centru/JUDECATA.md` (cum hotărăști) și rulează `centru/unelte/stare` (face și `control`). Lucrurile grele se strâng în `centru/PENTRU_FABLE.md`.**
 
 ## Cine și cum
+- **25 dec 09:56 — STUDIUL LUI ADRIAN (tokenizare / cuantizare / fuziune) e în `idei/2026-12-25-adrian-tokenizare-cuantizare-fuziune.md`; LISTA IDEILOR ÎNCHISĂ până la câștiguri măsurate.** La rând: SIM-RSF-0 (Kronos numără P0-a, notă la C-205; `e25-sim-d` restul, după SIM-A2 / A3), SIM-RSF-1 și SIM-DI (`e25-sim-d`), R-8 (Cyber-GPU, socoteală, notă la C-210). De urmărit și de trecut în `PROBE-1.md`. Trecerea la Kronos = întrebare anume către Adrian; C-89 rămâne parcată.
 - Adrian: nu programează; **scrie doar centrului, doar în română**; rapoarte doar pentru câștiguri / întrebări. Ordinele către sesiuni merg prin hub: nota la comanda lor din `COMENZI.md` (`centru/unelte/nota comanda`), nota de sus din `laborator-tuf/COADA-UNELTE.md`, nota de la sfârșitul `echipa-25/<id>/SARCINA.md` / `telecomanda/COADA.md` / `examene/COADA.md`. `placa/COADA.md` e doar jurnalul plăcii, nu loc de ordine. Aprobările lui Adrian în `DECIZII.md`.
 - Întreabă-l înainte de orice schimbare nerugată. Disc, ștergeri, BIOS, firmware nou: doar cu „da”. Niciodată peste o rulare Kronos. Secretele și adresele nu intră în hub.
 - Treziri ale centrului: din ~2 h ziua, 3 h noaptea, plus una pentru fiecare rezultat așteptat. Niciodată fără o trezire în așteptare.
