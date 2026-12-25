@@ -1,0 +1,9 @@
+2026-12-25 07:19 tura 1
+**Acum:** calculatorul e pornit de 22 de secunde. Lista automata ruleaza testul 2 din 3 (test-placa, 170.000 de pasi planificati), dar jurnalul nu arata inca niciun pas facut, nicio viteza si nicio pierdere. Nu e nicio lucrare in /usb/lucrari.
+
+**Memoria:** aproape toata e libera (circa 130.700 MiB), iar sistemul foloseste doar circa 55 MiB. Temperatura nu apare in date.
+
+**Reteaua:** merge, cu legatura la 100 Mb/s si adresa primita automat. Discurile si stick-ul sunt montate.
+
+**De urmarit:** placa de retea a scris „LAN_INIT_DONE nu a venit” la pornire, desi apoi a functionat. Cititorul de carduri gol a fost sarit, ceea ce nu e o eroare. Nu apar erori sau avertismente.
+
