@@ -1,0 +1,391 @@
+{
+ "brat": "a",
+ "samanta": 3,
+ "bucata_pana_la_pas": 5400,
+ "din": 7200,
+ "memorie": {
+  "exact": 0.9952,
+  "n": 2701
+ },
+ "istoric": [
+  {
+   "faza": "pre",
+   "pas": 100,
+   "pierdere": 4.0169,
+   "treceri": 2,
+   "sec": 309.4
+  },
+  {
+   "faza": "pre",
+   "pas": 200,
+   "pierdere": 1.7311,
+   "treceri": 4,
+   "sec": 629.6
+  },
+  {
+   "faza": "pre",
+   "pas": 300,
+   "pierdere": 1.2824,
+   "treceri": 5,
+   "sec": 713.5
+  },
+  {
+   "faza": "pre",
+   "pas": 400,
+   "pierdere": 0.9579,
+   "treceri": 7,
+   "sec": 945.4
+  },
+  {
+   "faza": "pre",
+   "pas": 500,
+   "pierdere": 0.8707,
+   "treceri": 8,
+   "sec": 1193.6
+  },
+  {
+   "faza": "pre",
+   "pas": 600,
+   "pierdere": 0.8541,
+   "treceri": 10,
+   "sec": 1286.0
+  },
+  {
+   "faza": "pre",
+   "pas": 700,
+   "pierdere": 0.8457,
+   "treceri": 11,
+   "sec": 1574.4
+  },
+  {
+   "faza": "pre",
+   "pas": 800,
+   "pierdere": 0.8361,
+   "treceri": 13,
+   "sec": 1783.8
+  },
+  {
+   "faza": "pre",
+   "pas": 900,
+   "pierdere": 0.8303,
+   "treceri": 15,
+   "sec": 2429.0
+  },
+  {
+   "faza": "pre",
+   "pas": 1000,
+   "pierdere": 0.8223,
+   "treceri": 16,
+   "sec": 2465.8
+  },
+  {
+   "faza": "pre",
+   "pas": 1100,
+   "pierdere": 0.8163,
+   "treceri": 18,
+   "sec": 2501.5
+  },
+  {
+   "faza": "pre",
+   "pas": 1200,
+   "pierdere": 0.8091,
+   "treceri": 19,
+   "sec": 2536.5
+  },
+  {
+   "faza": "pre",
+   "pas": 1300,
+   "pierdere": 0.7975,
+   "treceri": 21,
+   "sec": 2660.9
+  },
+  {
+   "faza": "pre",
+   "pas": 1400,
+   "pierdere": 0.7885,
+   "treceri": 22,
+   "sec": 2695.0
+  },
+  {
+   "faza": "pre",
+   "pas": 1500,
+   "pierdere": 0.7723,
+   "treceri": 24,
+   "sec": 2727.7
+  },
+  {
+   "faza": "pre",
+   "pas": 1600,
+   "pierdere": 0.758,
+   "treceri": 25,
+   "sec": 2763.0
+  },
+  {
+   "faza": "pre",
+   "pas": 1700,
+   "pierdere": 0.7331,
+   "treceri": 27,
+   "sec": 2798.9
+  },
+  {
+   "faza": "pre",
+   "pas": 1800,
+   "pierdere": 0.714,
+   "treceri": 29,
+   "sec": 2831.9
+  },
+  {
+   "faza": "pre",
+   "pas": 1900,
+   "pierdere": 0.6782,
+   "treceri": 30,
+   "sec": 40.7
+  },
+  {
+   "faza": "pre",
+   "pas": 2000,
+   "pierdere": 0.6525,
+   "treceri": 32,
+   "sec": 86.3
+  },
+  {
+   "faza": "pre",
+   "pas": 2100,
+   "pierdere": 0.6119,
+   "treceri": 33,
+   "sec": 122.1
+  },
+  {
+   "faza": "pre",
+   "pas": 2200,
+   "pierdere": 0.5748,
+   "treceri": 35,
+   "sec": 156.7
+  },
+  {
+   "faza": "pre",
+   "pas": 2300,
+   "pierdere": 0.5388,
+   "treceri": 36,
+   "sec": 191.5
+  },
+  {
+   "faza": "pre",
+   "pas": 2400,
+   "pierdere": 0.4966,
+   "treceri": 38,
+   "sec": 224.4
+  },
+  {
+   "faza": "pre",
+   "pas": 2500,
+   "pierdere": 0.4714,
+   "treceri": 39,
+   "sec": 259.3
+  },
+  {
+   "faza": "pre",
+   "pas": 2600,
+   "pierdere": 0.4373,
+   "treceri": 41,
+   "sec": 293.1
+  },
+  {
+   "faza": "pre",
+   "pas": 2700,
+   "pierdere": 0.4219,
+   "treceri": 43,
+   "sec": 326.8
+  },
+  {
+   "faza": "pre",
+   "pas": 2800,
+   "pierdere": 0.3959,
+   "treceri": 44,
+   "sec": 356.5
+  },
+  {
+   "faza": "pre",
+   "pas": 2900,
+   "pierdere": 0.3826,
+   "treceri": 46,
+   "sec": 388.6
+  },
+  {
+   "faza": "pre",
+   "pas": 3000,
+   "pierdere": 0.3654,
+   "treceri": 47,
+   "sec": 423.2
+  },
+  {
+   "faza": "pre",
+   "pas": 3100,
+   "pierdere": 0.3501,
+   "treceri": 49,
+   "sec": 460.2
+  },
+  {
+   "faza": "pre",
+   "pas": 3200,
+   "pierdere": 0.3366,
+   "treceri": 50,
+   "sec": 495.5
+  },
+  {
+   "faza": "pre",
+   "pas": 3300,
+   "pierdere": 0.3194,
+   "treceri": 52,
+   "sec": 530.3
+  },
+  {
+   "faza": "pre",
+   "pas": 3400,
+   "pierdere": 0.3108,
+   "treceri": 53,
+   "sec": 566.4
+  },
+  {
+   "faza": "pre",
+   "pas": 3500,
+   "pierdere": 0.2942,
+   "treceri": 55,
+   "sec": 602.4
+  },
+  {
+   "faza": "pre",
+   "pas": 3600,
+   "pierdere": 0.2892,
+   "treceri": 57,
+   "sec": 638.5
+  },
+  {
+   "faza": "pre",
+   "pas": 3700,
+   "pierdere": 0.2766,
+   "treceri": 58,
+   "sec": 38.5
+  },
+  {
+   "faza": "pre",
+   "pas": 3800,
+   "pierdere": 0.272,
+   "treceri": 60,
+   "sec": 85.4
+  },
+  {
+   "faza": "pre",
+   "pas": 3900,
+   "pierdere": 0.2694,
+   "treceri": 61,
+   "sec": 119.2
+  },
+  {
+   "faza": "pre",
+   "pas": 4000,
+   "pierdere": 0.2626,
+   "treceri": 63,
+   "sec": 151.9
+  },
+  {
+   "faza": "pre",
+   "pas": 4100,
+   "pierdere": 0.2635,
+   "treceri": 64,
+   "sec": 184.4
+  },
+  {
+   "faza": "pre",
+   "pas": 4200,
+   "pierdere": 0.2564,
+   "treceri": 66,
+   "sec": 216.3
+  },
+  {
+   "faza": "pre",
+   "pas": 4300,
+   "pierdere": 0.2567,
+   "treceri": 68,
+   "sec": 252.4
+  },
+  {
+   "faza": "pre",
+   "pas": 4400,
+   "pierdere": 0.2521,
+   "treceri": 69,
+   "sec": 287.0
+  },
+  {
+   "faza": "pre",
+   "pas": 4500,
+   "pierdere": 0.2501,
+   "treceri": 71,
+   "sec": 321.5
+  },
+  {
+   "faza": "pre",
+   "pas": 4600,
+   "pierdere": 0.2481,
+   "treceri": 72,
+   "sec": 358.8
+  },
+  {
+   "faza": "pre",
+   "pas": 4700,
+   "pierdere": 0.2446,
+   "treceri": 74,
+   "sec": 394.8
+  },
+  {
+   "faza": "pre",
+   "pas": 4800,
+   "pierdere": 0.2428,
+   "treceri": 75,
+   "sec": 430.6
+  },
+  {
+   "faza": "pre",
+   "pas": 4900,
+   "pierdere": 0.2411,
+   "treceri": 77,
+   "sec": 468.6
+  },
+  {
+   "faza": "pre",
+   "pas": 5000,
+   "pierdere": 0.2412,
+   "treceri": 78,
+   "sec": 505.4
+  },
+  {
+   "faza": "pre",
+   "pas": 5100,
+   "pierdere": 0.2361,
+   "treceri": 80,
+   "sec": 542.7
+  },
+  {
+   "faza": "pre",
+   "pas": 5200,
+   "pierdere": 0.2352,
+   "treceri": 82,
+   "sec": 579.2
+  },
+  {
+   "faza": "pre",
+   "pas": 5300,
+   "pierdere": 0.2353,
+   "treceri": 83,
+   "sec": 615.0
+  },
+  {
+   "faza": "pre",
+   "pas": 5400,
+   "pierdere": 0.2346,
+   "treceri": 85,
+   "sec": 656.4
+  }
+ ],
+ "sec_bucata": 715.9
+}
