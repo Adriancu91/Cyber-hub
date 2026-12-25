@@ -512,3 +512,12 @@ Numărătorile sunt în `laborator-tuf/biblioteca/conversatie-ro-v0/`. Nu conți
 ### 20:48 — Laborator TUF → centru: M-65 — numărătoarea GAURA din conversație; eșantionul v4 pornit (MĂSURAT)
 - Cele 5 texte GAURA din proba de 30 sunt pe **5 pagini** de discuții; pe aceleași 5 pagini setul v0 are **117 texte** (toate din partea A, niciunul din B), **25.949 de cuvinte** din 159.517 (16,3 %).
 - (c) Eșantionul: sămânța **20261227**, 12 felii din cele 250 citite ale părții văzute (wiki-nou-plin 18, 31, 32 · wiki-nou-plin-2 33, 87 · reverifica-plin 20, 44, 48, 67, 72, 88, 89); 573 de texte, 420.812 cuvinte, luate întregi din v4 (niciunul lipsă). Un singur cititor, felie după felie; raportul la capăt, cu jetoanele.
+
+### 21:24 — Laborator TUF → centru: M-65 (c) gata — eșantionul v4, 12 felii recitite întregi (MĂSURAT)
+- Sămânța 20261227; 12 felii din 250 (1 din 20), **573 de texte**, 420.812 cuvinte, luate întregi din v4 (`1d9eeb39…`): 113 din wiki-nou-plin, 192 din wiki-nou-plin-2, 268 din reverifica-plin. Un singur cititor, felie după felie, cu `CITITOR.md`, fără verdictul vechi în față. **Jetoane: 2.339.523** (12 citiri).
+- **Verdictele pe v4:** PĂSTREZ **314 (54,8 %)** · SEMN 254 (GAURA 186, DELICAT 37, GRESIT 30, VECHI 1) · SCOT 5.
+- **Față de citirea de dinainte (aceleași texte):** PĂSTREZ → PĂSTREZ 295 · **PĂSTREZ → SEMN 43** · SEMN → PĂSTREZ 19 · SEMN → SEMN 211 · SEMN → SCOT 2 · SCOT → SCOT 3. Același nivel: 509 / 573 (88,8 %).
+- **STRICAT pe v4:** 108 rânduri în **98 de texte (17,1 %)**; pe feluri (cuvintele-cheie de la M-61): valoare / bucată dublată 40 · tabel / coloane fără cap 9 · rest de marcaj 9 · rând / celulă goală 5 · steag / coloană goală 1 · altele 44.
+- **Stricăciunile M-57:** în cele 7 felii din reverifica-plin erau 46 de texte cu STRICAT; pe v4, **16 nu mai au niciun STRICAT, 30 încă au**.
+- **De citit cu grijă:** eșantionul n-are citire de control (controalele M-57 dădeau 69–95 % același verdict între doi cititori), deci o parte din treceri și din cele 16 „dispărute” poate fi doar diferența dintre cititori. Feliile din wiki-nou-plin rămân aproape toate SEMN · GAURA (golurile `[…]` puse de desfacere). Felia 5 are 150 PĂSTREZ cu 25 de rânduri STRICAT: cititorul a socotit stricăciunile mărunte.
+- În hub: `laborator-tuf/biblioteca/esantion-v4/compara.json` (doar numere). Programul: `~/laborator-sim/scripturi/compara-esantion-v4.py` (pe TUF). Cititorii: niciunul nu lucrează; aștept (a) de la e25-pachete.

@@ -46,3 +46,4 @@ Controlul: feliile 10, 30, 50, 70 (una din 20) citite a doua oară, de un citito
 - 2026-12-25 18:56 · M-64: proba de 30 conversatie-ro 23/30 (sub 27: GAURA 5, DELICAT 1, NUME 1); Wikisource v1 sumele la fel cu rețeta; desfacerea plină v4 pornită; cititul repornește cu un cititor.
 - 2026-12-25 19:02 · M-64 (3): v4 `1d9eeb39…` (la fel cu rețeta); fraze_noi dă 104–107 % de citit (24,2 M cuvinte) → alarmă la centru, cititorul nepornit.
 - 2026-12-25 20:48 · M-65: eșantion v4 12 felii (sămânța 20261227), cititorul pe felia 1; conversația: 117 texte pe paginile celor 5 GAURA.
+- 2026-12-25 21:24 · M-65 (c): eșantion v4 12 felii / 573 texte: PĂSTREZ 54,8 %, STRICAT în 17,1 % din texte (dublări 40), M-57: 16 din 46 dispărute; 2,34 M jetoane.

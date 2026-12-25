@@ -1,0 +1,36 @@
+{
+ "texte": 573,
+ "pe_sursa": {
+  "wiki-nou-plin": 113,
+  "wiki-nou-plin-2": 192,
+  "reverifica-plin": 268
+ },
+ "verdicte_v4": {
+  "PĂSTREZ": 314,
+  "SEMN·GAURA": 186,
+  "SEMN·DELICAT": 37,
+  "SEMN·GRESIT": 30,
+  "SCOT": 5,
+  "SEMN·VECHI": 1
+ },
+ "treceri_vechi_la_v4": {
+  "PĂSTREZ → PĂSTREZ": 295,
+  "PĂSTREZ → SEMN": 43,
+  "SCOT → SCOT": 3,
+  "SEMN → PĂSTREZ": 19,
+  "SEMN → SCOT": 2,
+  "SEMN → SEMN": 211
+ },
+ "texte_cu_STRICAT_v4": 98,
+ "randuri_STRICAT_v4_pe_feluri": {
+  "altele": 44,
+  "valoare dublată / bucată dublată": 40,
+  "rest de marcaj / legătură wiki / atribut": 9,
+  "tabel fără cap / coloane fără cap": 9,
+  "rând / celulă goală": 5,
+  "steag / coloană goală": 1
+ },
+ "M57_texte_STRICAT_in_feliile_alese": 46,
+ "M57_inca_STRICAT_pe_v4": 30,
+ "M57_disparute": 16
+}
