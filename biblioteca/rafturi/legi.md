@@ -46,6 +46,14 @@ răspuns **520** (eroare de server) și azi → numerele de articol de mai jos s
 | **MARCELL, subcorpusul românesc** (ELRC-SHARE; articolele LREC 2020 „Collection and Annotation of the Romanian Legal Corpus” și „The MARCELL Legislative Corpus”) | 163.274 de fișiere, acte din 1881–2021 (pagina ELRC, citită de agentul de citire); v1: 144.131 de documente, 66,9 M cuvinte după un articol, 375 M jetoane după celălalt (nelămurit); **„obtained via crawling from the public Romanian legislative portal”**; doar adnotare (fără OCR, fără traducere automată) | **licența nu apare** în textul paginii primite; pagina nu se deschide din terminal → **DE RECITIT**. Chiar cu licență liberă, e o copie a bazei portalului → **Î22** (precedentul Î6). |
 | **Actele UE în română** | catalog 9.2 / 9.3 | după Î9 (doar DGT-Acquis și EUR-Lex până în 2012), raft separat |
 
+**Anul traducerii automate la Comisie, citit 25 dec 2026 (Î9):** pagina oficială a direcției de traducere
+(`translation.ec.europa.eu/language-data-and-ai-using-ai-break-down-language-barriers/ai-based-multilingual-services-using-eu-language-data-innovate_en`,
+„last updated on 28 May 2026”) scrie că Comisia lucrează cu traducerea automată din anii 1980, „expanding into an internally
+built system in 2013”, iar unealta nouă (eTranslation) a pornit în 2017; pagina despre traducerea la Comisie
+(`…/translation-european-commission_en`) spune că traducătorii pot folosi ieșirea programului „as an optional resource”.
+Niciuna nu spune de când e folosită la actele oficiale. **Deci tăietura de la Î9 (acte până la sfârșitul lui 2012) se
+potrivește cu anul citit: rămâne așa.** Pagina generală despre eTranslation a trimis spre altă adresă, necitită.
+
 ## 4. Wikisource RO: legile care sunt deja în arhiva de pe TUF (fără nicio aducere nouă)
 Măsurat aici pe `rowikisource-20261201-pages-articles.xml.bz2` (52.228.608 o., SHA-1 `083bfa1c…` = lista publică;
 arhiva e copia celei multistream de pe TUF, nu ceva nou). Licența paginilor: CC BY-SA 4.0 + GFDL; textele de lege:

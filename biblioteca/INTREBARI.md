@@ -64,7 +64,7 @@ noastră respinge traducerea automată; (2) e drept, deci „delicat” (punctul
 dinainte de 2017** (anul de la care am auzit că Comisia folosește pe scară largă traducerea automată la redactare — **DE
 RECITIT**, n-am o pagină citită), raft separat „drept UE (traducere oficială)”, cu proba de 30 citită pentru „sună a
 traducere de program”. Variante: (b) toate actele, cu proba; (c) deloc. **Recomand (a)**, dar întâi o pagină oficială
-despre cum se traduc actele, pe care o caut în tura următoare.
+despre cum se traduc actele, pe care o caut în tura următoare. **Citită 25 dec: 2013 (sistemul intern) și 2017 (eTranslation) — `rafturi/legi.md`.**
 
 ## Î10 (părere, punctul 2) — arhivele „Reference desk” ale Wikipediei EN
 Cel mai bun Q&A liber găsit în locul Stack Exchange (întrebări de oameni, răspunsuri de oameni, toate domeniile).
