@@ -28,7 +28,7 @@ fn run(html: &str) -> Vec<String> {
 
 #[test]
 fn jpeg_and_the_site_folder() {
-    assert_eq!(run(include_str!("media/fisiere.html")), ["ok 14"]);
+    assert_eq!(run(include_str!("media/fisiere.html")), ["ok 19"]);
 }
 
 #[test]

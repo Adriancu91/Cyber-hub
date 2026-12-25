@@ -20,6 +20,20 @@ mixin([G.HTMLCanvasElement], {
     const b = canvasKit().canvasFile(s, type, quality);
     addTimer(() => { rApply(callback, undefined, [b === null ? null : brand(oCreate(Blob.prototype), { blob: true, bytes: b.bytes, type: b.type })]); }, 0, false, []);
   },
+  /** A film of what is drawn (Media Capture from DOM Elements): a stream with one picture track. */
+  captureStream(frameRequestRate = undefined) {
+    const s = E(this);
+    let rate = null;
+    if (frameRequestRate !== undefined) {
+      rate = +frameRequestRate;
+      if (!Number.isFinite(rate)) throw new TypeError('The frame rate is not a finite number');
+      if (rate < 0) fail('NotSupportedError', 'The frame rate cannot be negative');
+    }
+    if (s.drawing?.tainted) fail('SecurityError', 'The canvas has pictures of another site');
+    const k = captureKit(), t = k.newTrack({ kind: 'video', label: '', canvasEl: this, rate });
+    oSetProto(t, k.C.prototype);
+    return new win.MediaStream([t]);
+  },
   transferControlToOffscreen() {
     const s = E(this);
     canvasKit();
@@ -31,6 +45,26 @@ mixin([G.HTMLCanvasElement], {
   },
 });
 idl(G.HTMLCanvasElement, { name: 'HTMLCanvasElement' });
+// (Made with the first stream: it needs MediaStreamTrack, which comes with Web Audio.)
+let captureParts = null;
+function captureKit() {
+  if (captureParts) return captureParts;
+  const { newTrack, MediaStreamTrack } = soundKit();
+  const C_ = (o) => { const s = branded(o) ? S(o) : null; if (!s?.track || !s.canvasEl) throw new TypeError('Illegal invocation'); return s; };
+  class CanvasCaptureMediaStreamTrack extends MediaStreamTrack {
+    constructor() { illegal(); }
+    get canvas() { return C_(this).canvasEl; }
+    /** The next picture is taken when the page is drawn next (here nobody watches: only the rule is kept). */
+    requestFrame() { C_(this).wanted = true; if (X.framesWanted?.size) framesTaken(); }
+    getSettings() { const s = C_(this), c = s.canvasEl, out = { width: c.width, height: c.height }; if (s.rate !== null) out.frameRate = s.rate; return out; }
+    clone() { const s = C_(this), t = newTrack({ ...s.info, state: s.state }); oSetProto(t, CanvasCaptureMediaStreamTrack.prototype); return t; }
+  }
+  idl(CanvasCaptureMediaStreamTrack);
+  return (captureParts = { C: CanvasCaptureMediaStreamTrack, newTrack });
+}
+lazy('CanvasCaptureMediaStreamTrack', captureKit);
+/** Films of canvases that wait for their first picture (a drawing or `requestFrame()` after the capture began). */
+function framesTaken() { const l = [...X.framesWanted]; X.framesWanted.clear(); for (const f of l) addTimer(f, 0, false, []); }
 
 function makeCanvasKit() {
 /** Numbers of things kept by desen.rs are freed when nobody holds their object any more. */
@@ -352,12 +386,13 @@ const isCanvasElement = (s) => s.k === ELEMENT && s.local === 'canvas' && s.ns =
 function isSource(v) {
   if (!branded(v)) return false;
   const s = S(v);
-  return !!s.bitmap || !!s.offscreen || (s.k === ELEMENT && ((s.ns === HTML && ['img', 'canvas', 'video'].includes(s.local)) || (s.ns === SVG && s.local === 'image')));
+  return !!s.bitmap || !!s.offscreen || !!s.videoFrame || (s.k === ELEMENT && ((s.ns === HTML && ['img', 'canvas', 'video'].includes(s.local)) || (s.ns === SVG && s.local === 'image')));
 }
 /** "Check the usability of the image argument": { picture or canvas, w, h, tainted }, or null when there is nothing to draw yet. */
 function sourceOf(v) {
   const s = S(v);
   if (s.bitmap) { if (s.picture === null) fail('InvalidStateError', 'The bitmap is closed'); return s; }
+  if (s.videoFrame) return frameKit().pictureOf(s);
   if (s.offscreen || isCanvasElement(s)) {
     const [w, h] = canvasSize(s);
     if (s.detached) fail('InvalidStateError', 'The canvas was given away');
@@ -524,7 +559,7 @@ const sendShadow = ({ number, now }) => hCShadow(number, ...now.shade, now.shado
 function setMatrix(s, m) { s.now.m = m; hCMatrix(s.number, ...m); }
 const flatProduct = (m, n) => [m[0] * n[0] + m[2] * n[1], m[1] * n[0] + m[3] * n[1], m[0] * n[2] + m[2] * n[3], m[1] * n[2] + m[3] * n[3], m[0] * n[4] + m[2] * n[5] + m[4], m[1] * n[4] + m[3] * n[5] + m[5]];
 /** The drawing was work for the processor: the script pays for it. */
-const paid = (work) => { if (work > 4096) charge(work >> 5); };
+const paid = (work) => { if (X.framesWanted?.size) framesTaken(); if (work > 4096) charge(work >> 5); };
 /** (path or rule, rule) → [number of the path or null, even?] */
 function pathAndRule(a, b, n) {
   let path = null;
