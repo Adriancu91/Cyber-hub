@@ -1,0 +1,23 @@
+{
+  "reguli": "pachet_kronos::fraze v1 (RAMASE.md §5, reguli scrise de e25-pachete)",
+  "context": 1,
+  "texte_vechi": 17598,
+  "ACELASI": 82,
+  "ACELASI-CURAT": 570,
+  "SCHIMBAT": 16946,
+  "LIPSA": 0,
+  "schimbate_fara_fraze_schimbate": 62,
+  "potrivire_lacoma": 0,
+  "fraze_noi": 6324,
+  "fraze_noi_din_tabel": 76,
+  "fraze_schimbate": 156939,
+  "valori_puse": 168628,
+  "fraze_scoase": 191180,
+  "goluri_in_ce_se_citeste": 11604,
+  "goluri_in_textele_schimbate": 17855,
+  "fraze_noi_sau_schimbate_pe_text": {"mediana": 3, "p90": 23},
+  "cuvinte_de_citit": 9924402,
+  "cuvinte_textele_schimbate_intregi": 9525781,
+  "cuvinte_toate_textele_vechi": 9607337,
+  "procent_de_citit_din_schimbate": 104.18
+}

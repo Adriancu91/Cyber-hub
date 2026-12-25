@@ -44,3 +44,4 @@ Controlul: feliile 10, 30, 50, 70 (una din 20) citite a doua oară, de un citito
 - 14:53 — cititori pe pauză. M-62: Wikimedia RO mic v2 (sumele la octet) și conversație RO pașii 1–2 (9.230 citite, candidați A 1.094 / B 3.150) făcute doar cu procesorul. Bancul: trecerea 12:50 (main e96a8e5, 475 de scenarii, 8 locuri).
 - 2026-12-25 17:01 · M-63: conversatie-ro v0 pașii 3–5 făcuți (771 scoase la examene; set 930 texte, B 9,51 % din simboluri, doza 10); cititorii pe pauză.
 - 2026-12-25 18:56 · M-64: proba de 30 conversatie-ro 23/30 (sub 27: GAURA 5, DELICAT 1, NUME 1); Wikisource v1 sumele la fel cu rețeta; desfacerea plină v4 pornită; cititul repornește cu un cititor.
+- 2026-12-25 19:02 · M-64 (3): v4 `1d9eeb39…` (la fel cu rețeta); fraze_noi dă 104–107 % de citit (24,2 M cuvinte) → alarmă la centru, cititorul nepornit.
