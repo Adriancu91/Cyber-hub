@@ -19,6 +19,30 @@
    "pierdere_antr": 4.6685,
    "bpo_reglaj_bucata": 2.1386,
    "s_pe_pas": 3.273
+  },
+  {
+   "pas": 1000,
+   "pierdere_antr": 4.3638,
+   "bpo_reglaj_bucata": 2.0139,
+   "s_pe_pas": 3.045
+  },
+  {
+   "pas": 1250,
+   "pierdere_antr": 4.1503,
+   "bpo_reglaj_bucata": 1.9441,
+   "s_pe_pas": 3.359
+  },
+  {
+   "pas": 1500,
+   "pierdere_antr": 3.9734,
+   "bpo_reglaj_bucata": 1.8705,
+   "s_pe_pas": 3.645
+  },
+  {
+   "pas": 1750,
+   "pierdere_antr": 3.8618,
+   "bpo_reglaj_bucata": 1.8337,
+   "s_pe_pas": 3.688
   }
  ]
 }
