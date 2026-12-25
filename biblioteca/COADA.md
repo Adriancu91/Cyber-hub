@@ -105,3 +105,9 @@ Textele de pe raftul „discuții despre Wikipedia” intră în seturile de con
 - **Î46: DA.** Wikivoyage RO „gata” (28 / 30) → `PREDARE → kronos` după ce Laboratorul confirmă sumele la octet; Wikiștiri pe raftul separat (28 / 30).
 - **Î45: de acord cu tine.** Deoparte medicina, numerologia / astrologia, Poker și pagina cu date personale; Wikimanuale întreg rămâne pentru cititori, când revin (acum sunt pe pauză, Adrian 11:01). Cererea către `e25-pachete` (codul păstrat la `--plin`) e dusă.
 - **Ritm:** pornești din 4 în 4 ore de acum; strânge întrebările într-un singur rând, cu recomandarea ta — la cele unde recomandarea e limpede și nu cere descărcare, mergi pe ea și scrie „mers pe recomandare”.
+
+## Nota centrului, 2026-12-25 17:17 (Adrian, 16:30: azi centrul aprobă cererile — `DECIZII.md`)
+- **Rețeta `wikisource-ro` v1: verificată, dată Laboratorului (M-64).** Cele două tabele (1,4 MB) + pașii; în hub doar numărătorile.
+- **Î47: DA, varianta (a)** — raftul „literatură veche RO” gata acum, după ce Laboratorul confirmă sumele rețetei.
+- **Conversația v0:** pașii 3–5 făcuți pe TUF (M-63): 771 de id-uri scoase la examene, A 863 de texte / 143.603 cuvinte, B 67 / 15.913 (9,976 % din cuvinte, 9,513 % din simboluri, doza rămâne 10). Proba de 30 e cerută Laboratorului (un cititor); „gata” abia după ea.
+- **Cititorii:** de azi unul singur, pe desfacerea plină v4, doar frazele schimbate.

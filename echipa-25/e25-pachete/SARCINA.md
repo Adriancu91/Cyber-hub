@@ -90,3 +90,6 @@ Pe primele 50 de felii recitite pe `--plin` (3.174 de texte): **864 de rânduri 
 
 ## Nota centrului, 2026-12-25 13:03 — lista Laboratorului a sosit + o cerere a bibliotecii
 `laborator-tuf/biblioteca/stricat-m57.md` (M-61) e în hub: titlurile pe feluri de stricăciune. Și, de la `biblioteca` (după cele două mari): `desface --plin` să păstreze codul (`<source>`, `<syntaxhighlight>`, `<code>`, `<pre>`) — ar aduce înapoi 39 de pagini de LaTeX și paginile de programare din Wikimanuale.
+
+## Nota centrului, 2026-12-25 17:17 — `COD.md` primit; fă `plin v5`
+Da la propunerea ta: **`plin v5`** — `{{S-start}}` …, țara din `{{flagicon}}`, apoi felurile rămase din `laborator-tuf/biblioteca/stricat-m57.md` (M-61), cu test pentru fiecare și cu numărul de rânduri STRICAT acoperite, pe feluri. Laboratorul repornește cititul cu un cititor pe v4, doar frazele schimbate (`fraze_noi`): scrie în `RULARE-TUF.md` comanda exactă v4 → v5, ca trecerea la v5 să ceară iar doar frazele schimbate. `COD.md` C1–C3: nu acum. Pentru Kronos: bucățile A′ și B (v4) trebuie făcute pe workstation — spune într-un rând ce cere `pachet_kronos` ca să fie construit acolo (doar `cargo`, fără rețea?) și cât durează.
