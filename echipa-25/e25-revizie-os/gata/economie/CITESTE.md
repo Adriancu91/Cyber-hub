@@ -69,3 +69,7 @@ nu știe dacă o cerere vrea liste separate (ex. M-1 și M-2, „fiecare cu `cea
 ## Trecerea 28 (2026-12-25): R28-1
 - **R28-1:** o listă cu `reia N` și un rând cu `--punct-513` primește acum o NOTĂ: `reia` lucrează doar după o tăiere adevărată (curent, reset de mână); `ceas N` nu taie un `test-placa` care face pași (fiecare test împinge ceasul listei la 20 min, fiecare pas la 5 min). Cererea `c579448` se baza pe o tăiere de ceas care nu vine.
 - Testele: `python3 -I teste/test_proba.py <OS> c579448 c579448 c579448 c579448` → **25 / 25** (25 nou; pe unealta de ieri pică). Lista cererii: `PROBA-c579448.txt` (`c579448 --pe c579448 --reia 1 --permite --punct-513`, 247 octeți, `4a69535a…`).
+
+## Trecerea 29 (2026-12-25): R29-1
+- **R29-1:** cu `ore-max N` mai scurt decât un rând cu `--punct-513` (socoteala: 0,27 s pe pas, ~54 s pe punct, ~5 min pornirea), NOTA spune pe la ce pas taie limita, că lista se închide (oprirea de urgență nivelul 1) și că `reia N` nu o reia: restul rulează doar dintr-o a doua listă cu același rând (raportul: `REIAU de la punctul …`).
+- Testele: `python3 -I teste/test_proba.py <OS> e96a8e54 e96a8e54 e96a8e54 e96a8e54` → **26 / 26** (26 nou; înainte `cargo fetch` în `kernel/`, ca `verifica-rand.py` să găsească biblioteca). Lista propusă pentru proba reluării: `PROBA-TAIERE-ore-max.txt` (de două ori aceeași; 253 octeți, `a36e3d45…`; rândul PRIMIT de `verifica-rand.py` pe `e96a8e54`).

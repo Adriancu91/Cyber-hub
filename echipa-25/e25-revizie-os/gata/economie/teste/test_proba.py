@@ -132,6 +132,9 @@ def main():
         # R28-1: `reia` with a checkpoint row says that the list's clock does not cut a working board test.
         case("25 `reia` cu --punct-513: nota ca `ceas N` nu taie un test-placa care face pasi (R28-1)", 0,
              ["fffffff", "--ore-max", "4", "--ceas", "30", "--reia", "1", "--permite", "--punct-513"], has=["NU taie un test-placa"])
+        # R29-1: `ore-max` shorter than the row = the level-1 stop closes the list; the rest needs a second list.
+        case("26 `ore-max 1` pe un rand de 170.000 de pasi: nota ca lista se inchide si reia doar a doua lista (R29-1)", 0,
+             ["fffffff", "--ore-max", "1", "--ceas", "30", "--permite", "--punct-513"], has=["va TAIA", "a doua lista", "(R29-1)"])
         case("12 cerere fara rand -> eroare", 2, ["1111111", "--ceas", "10"], has=["niciun rand"])
         case("13 cinci teste pe placa -> refuz (cel mult 4)", 1, ["2222222", "--ceas", "20"], hub=h2, has=["cel mult 4"])
         case("14 eticheta lipsa -> eroare cu etichetele cererii", 2, ["aaaaaaa:x", "--ceas", "20"], has=["are: (r), (b)"])

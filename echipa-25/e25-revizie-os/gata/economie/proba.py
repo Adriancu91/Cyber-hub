@@ -417,6 +417,27 @@ def main(argv):
     # that makes steps (auto.rs board_start pushes it to 20 min, gpu_i14.rs every step to 5 min ahead).
     if reia is not None and any(r.startswith("test-placa") and "--punct-513" in r.split() for r in commands):
         notes.append("`reia %s`: se reia doar dupa o taiere adevarata (curent, reset de mana); `ceas N` NU taie un test-placa care face pasi (fiecare test impinge ceasul la 20 min, fiecare pas la 5 min: auto.rs BOARD_TEST_MS, gpu_i14.rs STEP_SAFETY_MS)" % reia)
+    # R29-1 (e25-revizie-os, trecerea 29): `ore-max N` past its hours is the level-1 stop (urgenta.rs stop_by_limit): the
+    # run ends at its checkpoint, NOT marked finished (gpu_i14.rs urgent_stop), but the list is closed and renamed
+    # (auto.rs close_for_emergency -> close_list: marker removed), so `reia N` never resumes it. The rest runs only from a
+    # second list with exactly the same row (the run itself says `REIAU de la punctul ...`, not `== RELUARE`).
+    if ore is not None:
+        for r in commands:
+            ws = r.split()
+            if not (r.startswith("test-placa") and "--punct-513" in ws and "--pasi-513" in ws):
+                continue
+            try:
+                steps = int(ws[ws.index("--pasi-513") + 1])
+                every = max(1, int(ws[ws.index("--punct-513") + 1]))
+            except (ValueError, IndexError):
+                continue
+            # The board, 25 Dec 14:39 (c579448): ~0.27 s a step at 12 x 768, lot 6 x 4; ~54 s a checkpoint of 1,121 MiB;
+            # ~5 min before the first step. An estimate only: the point is whether the limit falls inside the row.
+            per_step = 0.27 + 54.0 / every
+            secs = steps * per_step + 300
+            if secs > int(ore) * 3600:
+                notes.append("`ore-max %s` va TAIA randul `%s...` pe la pasul ~%d din %d (oprirea de urgenta nivelul 1: punctul de control scris, lista INCHISA si redenumita, repornire); `reia N` nu-l reia: restul ruleaza doar dintr-o a doua lista cu ACELASI rand, litera cu litera (raportul spune `REIAU de la punctul ... dupa pasul K`, nu `== RELUARE`) (R29-1)"
+                             % (ore, r[:40], max(0, int((int(ore) * 3600 - 300) / per_step)), steps))
     if reia is not None and any("--nefinit-unde" in r.split() for r in commands):
         notes.append("`reia %s` cu `--nefinit-unde`: dupa o pana de curent proba se reia din acelasi punct (nimic scris), de cel mult %s ori" % (reia, reia))
 

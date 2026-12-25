@@ -673,3 +673,43 @@ Predicțiile: P1 DA, P2 DA, P3 DA, P4 DA, P5 DA. Ce n-am prezis: R28-1.
 1. **R28-1** (proba de reluare nu se face cu `ceas`) · 2. **R6-1** · 3. **R5-3** · apoi R5-2, SC-2, R6-2, R6-3, R17-1, R18-1, R19-1 (R25-1, R22-3, R24-2 intrate în `c579448`).
 
 PREDARE → centru: răspunsul la nota 13:03, mai sus; pe scurt în `stare/e25-revizie-os.md`.
+
+## Trecerea 29 — 2026-12-25 ~17:30 (OS `main` = `e96a8e54`; raportul probei `c579448`)
+
+**Ce s-a mișcat.** `c579448..e96a8e54` = doar `docs/` (STATE, TASKS, jurnal; P6-615 bifat cu QEMU 5 / 5). Nimic de citit în nucleu. Paza `--garda-scara` (P6-616) încă nu e în `main`.
+Raportul probei `c579448` (`rezultate/2026-12-25-workstation-reluare/REZULTAT.md`): P-2 DA, P-3 DA (`punct.ck` = `e01eb2b4…` la ambele capete), P-1 NEDECIS — ceasul nu a tăiat, cum spusese R28-1.
+Centrul cere o probă nouă în care rularea chiar e întreruptă. Predicția înainte: `PREDICTIE-29.md`. Totul de mai jos e citire de cod pe `e96a8e54`; nimic rulat pe placă sau în QEMU.
+
+**Q1. `punct-proba.ck` terminat (1.600 / 1.600) rămas pe disc nu încurcă nimic — sigur.** Același rând pornit iar: `ckpt_513_find` dă „al unei rulari terminate … il rescriu”
+(`gpu_i14.rs` r. 22763) → proba pornește de la pasul 1 și îl scrie peste el (r. 18312–18325). La pornirea după o pană, `reluare::decide` îl refuză la fel (`reluare.rs` r. 144).
+Un rând cu alt `--pasi-513` are altă semnătură (pașii sunt în ea, `ckpt_513_signature`), deci „al altui rand” → tot de la pasul 1. Predicția mea Q1 (60 %: „reia după 1.600 și nu rulează nimic”) a fost **greșită**.
+
+**Q2–Q3 → R29-1 (sigur): după o oprire de urgență nivelul 1, `reia N` nu reia nimic; restul rulează doar dintr-o a doua listă cu același rând.** Drumul, urmărit de două ori:
+(a) oprirea (din hub, prin punte sau `ore-max`, `urgenta.rs` r. 782) pune `STOP`; bucla #513 o vede ca pe buget (`over_budget`, `gpu_i14.rs` r. 18762–18766), `budget_last` = pasul în lucru,
+deci `last_step()` = acel pas (r. 18783) și punctul se scrie după el (r. 20450), **fără** semnul „terminat” (`at_budget … && !urgent_stop`, r. 20473);
+(b) lista: bucla din `auto.rs` (r. 268–284) nu mai rulează niciun rând și `close_list` (r. 1111) **redenumește lista și șterge semnul `in-lucru.txt`**; la fel `finish` → `close_for_emergency` (`urgenta.rs` r. 550);
+(c) la pornirea următoare reluarea pleacă doar de la semnul `in-lucru.txt` (`reluare.rs`, capul fișierului), care nu mai e → nicio „== RELUARE”.
+Deci în trecerea 28 calea (b) „două liste” era bună, dar fără `reia`: a doua listă, cu **același** rând literă cu literă, găsește punctul neterminat cu aceeași semnătură și scrie
+`REIAU de la punctul din /disk/antrenare/punct-513/punct-proba.ck (dupa pasul K din N …)` (r. 18287) — acesta e rândul care dovedește reluarea, nu „== RELUARE”.
+Și: ultimul `antrenare punct-513` al primei liste **nu rulează** (lista se închide după rândul în curs); sha256-ul de după vine din primul rând al listei a doua.
+Ce corectez din trecerea 28: acolo scrisesem „`ore-max` nu ajută”. Ajută: e singura tăiere **automată** (fără om, fără hub), dar doar pe un rând lung (> 4.000 de pași, `ciclu.rs` r. 2491) și de cel puțin o oră.
+
+**Propunerea pentru cerere (sesiunea OS hotărăște):** două liste la fel, `gata/economie/PROBA-TAIERE-ore-max.txt` (253 octeți, sha256 `a36e3d45…`, LF):
+`ceas 30` · `ore-max 1` · `antrenare punct-513` · `test-placa --baza --pas-q8-adunare-2 --viteza-513 --lot-513 6 --pasi-513 13000 --punct-513 1000 --rata-kronos --start-pachet --adunare-loturi-4 --zone-comune --greutati-o-data --fara-zone-moarte` · `antrenare punct-513`.
+Rândul e PRIMIT de `tools/verifica-rand.py` pe `e96a8e54`; 13.000 ≤ 26.000 → probă, totul în `punct-proba.ck`, fără model, `punct.ck` neatins (drumul din trecerea 28, neschimbat).
+Socoteala (din raportul de la 14:39: 0,27 s pe pas, ~54 s pe punct, ~5 min până la primul pas): lista 1 e tăiată de `ore-max 1` pe la pasul ~10.200–11.400; lista 2 reia de acolo și se termină în ~13–20 min.
+Bugetul rețetei (18.240 s) nu e atins în nicio listă, deci punctul tăierii nu e „terminat”. Cu `--punct-513 200` (ca la `c579448`) punctele ar mânca jumătate din oră (100 × ~54 s): de aceea 1.000.
+Ce se citește: lista 1 — `OPRIRE DE URGENTA (C-200, limita automata a listei)`, `OPRITA DE URGENTA … dupa pasul K … punctul de control scris dupa el`; lista 2 — `REIAU … dupa pasul K din 13000`,
+fără `NU A RULAT: greutati o data …` (R25-1), la capăt `R-3 … check: … DA` și pașii până la 13.000; `punct.ck` = `e01eb2b4…` la primul `antrenare punct-513` din lista 1 și la ambele din lista 2.
+Probabil (n-am urmărit coada din hub): aceeași listă de două ori nu e refuzată (n-am găsit nicio verificare de sha256 a listelor rulate în `coada.rs` / `coada_lista.rs`).
+Calea mai scurtă rămâne oprirea de urgență nivelul 1 cerută de centru după pasul ~400 (aceeași a doua listă, rândul de la `c579448`); n-o descriu mai mult, e partea centrului.
+
+**Unealta `proba`:** NOTA R29-1 — când `ore-max N` e mai scurt decât rândul (socoteala de mai sus), spune pe la ce pas taie, că lista se închide și că restul vine doar dintr-o a doua listă
+cu același rând. Testul 26 nou; **26 / 26 trec** pe regulile lui `e96a8e54` (`teste/IESIRE.txt`).
+
+Predicțiile: Q1 NU (punctul terminat e rescris de la pasul 1), Q2 DA (niciun cuvânt de tăiere pe placă; `--taie-la` doar în SIMULARE), Q3 NU (`reia` nu reia după oprirea de urgență: lista e închisă), Q4 DA.
+
+### Primele 10, acum
+1. **R29-1** (reluarea se probează doar cu a doua listă) · 2. **R6-1** · 3. **R5-3** · apoi R5-2, SC-2, R6-2, R6-3, R17-1, R18-1, R19-1.
+
+PREDARE → centru: propunerea de probă a reluării, mai sus (`gata/economie/PROBA-TAIERE-ore-max.txt`).
