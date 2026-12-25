@@ -356,6 +356,43 @@ teste verzi (comparat de mine, 26 dec 00:42). **Î48: DA (a)** (nota centrului 2
 (client–asistent, pe 6 feluri de sarcini). Probe 26 + 29 / 60 (91,7 %). De știut la filtru: e text de dialog la comandă
 (nu conversație liberă), cu doză mică într-un set; întâietatea rămâne româna.
 
+### 8e. Taskmaster-3: regulile M1–M10, unealta, trei probe (tura a douăzeci și una, 26 dec 2026, 00:40–00:56)
+**Hotărârea:** Î41 (1), mers pe recomandare (`HOTARARI.md`, 25 dec 16:58). **Am recitit azi** `TM-3-2020/README.md`
+(8.441 o., `e80b5ecc…a928`): CC BY 4.0, cei 3 autori (Google LLC); metoda „self-dialog” (un singur om scrie ambele
+roluri); scenariile „Auto template” au dialogul pe jumătate dat gata; o mică bază de date inventată în unele.
+Pe aceleași 3 fișiere din 20 (`data_00`, `_01`, `_19`, aduse din nou în afara hub-ului, sumele în rețetă).
+**Regulile (scrise înainte de program, în capul `unelte/dialog_tm1/src/tm3.rs` și în martor):** M1 doar textul;
+`\r` / `\n` / `\t` rămase ca text → spațiu (*după proba 1*); spațiile albe → unul; rostirea care e doar `TRUE` (rest al
+formularului, mereu ultima; *după proba 2*) cade; M2 sub două rostiri / un vorbitor → afară; **M3 (Î41) scenariul cu
+„template / predefined / fake kb / static variable”** → afară; **M4 (Î41) o rostire de 4+ cuvinte aflată întocmai în
+instrucțiuni** → afară; M5 nume spus (frazele de la TM-1); **M5b vârsta unui om în ani** („years old”, „5-year-old”;
+*după proba 1*, regulă nouă despre oameni → Î49); M6 card / M7 telefon / M8 e-mail / M9 adresă de stradă (ca la TM-1);
+M10 dubluri.
+**Unealta:** `unelte/dialog_tm1` **0.2.0** — modulul `tm3` și programul `dialog_tm3` (Rust, `no_std + alloc`, fără
+dependențe; 2 teste noi pe dialoguri inventate, cele 4 ale TM-1 neschimbate) și martorul
+`retete/dialog-en/martor/tm3_martor.py`: **la octet aceeași ieșire** (`b7e214db…caeff`).
+| regula | dialoguri pe 3 fișiere (MĂSURAT) |
+|---|---|
+| total | 3.563 |
+| M3 scenariu dat gata / M4 rostire copiată din instrucțiuni | 2.015 (56,6 %) / 80 |
+| M5 nume / M5b vârstă / M9 adresă / M7 telefon / M8 e-mail / M6 card | 76 / 16 / 30 / 13 / 5 / 2 |
+| M2 / M10 | 0 / 1 |
+| rostiri căzute: goale / doar `TRUE` | 31 / 39 |
+| **rămân** | **1.325 de dialoguri (37,2 %), 26.812 rostiri, 260.892 de cuvinte**; pe toate 20 SOCOTIT ~8.800 / ~1,74 mil. |
+**Trei probe, câte 30 de dialoguri citite întregi** (fiecare din ce n-am citit înainte):
+| proba (sămânța) | regulile de atunci | curate | ce nu e curat |
+|---|---|---|---|
+| 1 (20261225) | M1 fără `\r`, fără M5b, fără `TRUE` | **25 / 30** | 2 cu resturi `\r`; 2 vârste de copii („they are 10, 12, 15”, „between 5 and 10 years old”); 1 greșit (agentul confirmă 3 bilete nespuse) |
+| 2 (20261226) | + `\r`, + M5b | **24 / 30** | 2 cu resturi (rostirea `TRUE`); 2 greșite (ora sau locul confirmate altfel decât s-a cerut); 1 vârste de copii în paranteză, fără „years old”; 1 **DELICAT** (o boală spusă despre soție) |
+| 3 (20261227) | toate (M1–M10, cum sunt în rețetă) | **28 / 30** | 2 **NUME** (un prenume spus fără niciun tipar: „me and JJ”, „Dialing Mary now”) |
+**Pe regulile de acum (SOCOTIT din cele 90 citite):** 27 / 29 + 26 / 30 + 28 / 30 = **81 / 89 = 91,0 %**. Ce rămâne nu se
+poate prinde cu o regulă scrisă fără să ghicim (greșeli de om în detalii, prenume fără tipar, o vârstă fără „ani”) — la
+fel ca la TM-1 (55 / 60). Engleza e firească, cu greșeli de tastare ale omului („reccomend”, „thhe”); 0 bănuieli de text
+de program; numele de actori și regizori sunt oameni publici; un cuvânt urât într-un dialog; o pomenire a raselor, fără ură.
+**Ce cer:** **Î49** (aprobare, punctele 2 și 8) — (1) regula nouă M5b (afară vârsta unui om spusă în ani: 16 / 3.563); (2)
+raftul `dialog-en` „Taskmaster-3” gata, cu cele trei probe (28 / 30 pe regulile finale; 91 % SOCOTIT pe toate 90)?
+Recomand **da** la amândouă. Rețeta (313 MB, licența citită): `retete/dialog-en/RETETA-TM3.md` → `PREDARE → centru`.
+
 ## 9. Golurile din setul „conversație în română” v0 (tura a douăzecea, 25 dec 2026, 20:37–20:47)
 **De ce:** proba de 30 a Laboratorului pe `set.jsonl` (M-64, 18:56) a dat 23 / 30 curate (prag 27); **5 din cele 7 au
 `SEMN · GAURA`** („bucăți lipsă din text”). Nota centrului (19:41): de unde vin golurile — sita sau sursa — și o regulă

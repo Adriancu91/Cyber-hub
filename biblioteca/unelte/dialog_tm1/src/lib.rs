@@ -16,6 +16,7 @@
 //! * TM8 — dialog identic (după TM1, cu vorbitorii) cu unul păstrat înainte, în ordinea id-urilor → afară.
 //!
 //! Biblioteca e `no_std + alloc`; programul `src/bin/dialog_tm1.rs` (cu `std`) citește și scrie fișierele.
+//! **0.2.0 (26 dec 2026):** modulul [`tm3`] și programul `dialog_tm3`, pentru Taskmaster-3 (regulile M1–M10).
 #![no_std]
 extern crate alloc;
 use alloc::collections::BTreeSet;
@@ -23,6 +24,7 @@ use alloc::string::String;
 use alloc::vec::Vec;
 
 pub mod json;
+pub mod tm3;
 use json::Val;
 
 /// Cuvintele care încheie numele unei străzi (TM7), scrise mic, fără punct.

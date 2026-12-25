@@ -520,3 +520,16 @@ Regulile strict (Î40 (1)) au lăsat **4.295 de dialoguri, 769.903 de cuvinte** 
 dacă iese ≥ 27; (c) nu, cât timp prima probă e sub prag. **Recomand (a)**: 60 de dialoguri citite dau o măsură mai bună
 decât 30, iar ce a picat nu ține de regulă. Rețeta (sub 1 GB) e la `retete/dialog-en/RETETA-TM1.md` oricum: aducerea nu
 depinde de răspuns. Engleza nu intră în niciun set implicit (întâietatea e româna).
+
+## Î49 (aprobare, punctele 2 și 8) — Taskmaster-3: regula nouă despre vârste și raftul „gata”
+Fișa: `rafturi/discutii.md` §8e; rețeta `retete/dialog-en/RETETA-TM3.md` (313 MB, CC BY 4.0 citită în README).
+După Î41 (1) și regulile de la TM-1, din 3.563 de dialoguri rămân 1.325 (37 %), ~1,74 mil. cuvinte pe toate 20 (SOCOTIT).
+**(1) Regula nouă M5b** (date despre oameni, punctul 2): afară dialogul în care se spune vârsta unui om în ani („my
+kids are 5 and 10 years old”, „a 7-year-old”) — 16 din 3.563 (MĂSURAT). E mai strictă decât TM-1 (acolo n-am căutat
+vârste); o vârstă fără „ani” („they are 10, 12, 15”) n-o prinde. **Variante:** (a) da, cum e; (b) fără ea (vârstele
+fără nume nu arată pe nimeni). **Recomand (a):** cel mai des sunt vârstele copiilor celui care scrie.
+**(2) Raftul gata** (punctul 8): proba 1 25 / 30, proba 2 24 / 30 (fiecare cu o regulă îndreptată după ea: resturile
+`\r` și M5b, apoi rostirea `TRUE`), proba 3, pe regulile finale, **28 / 30**; pe regulile finale, din toate 90 citite,
+SOCOTIT **81 / 89 = 91 %**. Ce rămâne (greșeli de om în detalii, prenume fără tipar, o boală spusă în joc de rol) e de
+același fel ca la TM-1 (Î48). **Variante:** (a) gata după sumele Laboratorului; (b) încă o probă de 30 pe toate 20 de
+fișiere, citită de un cititor pe TUF, înainte. **Recomand (a)**; rețeta poate merge la Laborator oricum (sub 1 GB).

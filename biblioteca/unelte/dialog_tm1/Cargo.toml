@@ -1,8 +1,8 @@
 [package]
 name = "dialog_tm1"
-version = "0.1.0"
+version = "0.2.0"
 edition = "2021"
-description = "Dialogurile Taskmaster-1 scrise (regulile TM0-TM8), la fel ca martorul Python, fara dependente"
+description = "Dialogurile Taskmaster-1 scrise (TM0-TM8) si Taskmaster-3 (M1-M10), la fel ca martorii Python, fara dependente"
 license = "MIT"
 publish = false
 
