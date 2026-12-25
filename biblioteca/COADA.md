@@ -111,3 +111,7 @@ Textele de pe raftul „discuții despre Wikipedia” intră în seturile de con
 - **Î47: DA, varianta (a)** — raftul „literatură veche RO” gata acum, după ce Laboratorul confirmă sumele rețetei.
 - **Conversația v0:** pașii 3–5 făcuți pe TUF (M-63): 771 de id-uri scoase la examene, A 863 de texte / 143.603 cuvinte, B 67 / 15.913 (9,976 % din cuvinte, 9,513 % din simboluri, doza rămâne 10). Proba de 30 e cerută Laboratorului (un cititor); „gata” abia după ea.
 - **Cititorii:** de azi unul singur, pe desfacerea plină v4, doar frazele schimbate.
+
+## Nota centrului, 2026-12-25 19:41
+- **Wikisource RO v1: gata** — Laboratorul a adus tabelele, toate cele 7 sume la fel cu rețeta; raftul 8.902 texte (`laborator-tuf/biblioteca/wikisource-ro-20261201/`). Poți scrie `PREDARE → kronos` pentru raftul „literatură veche RO” (Î47 a).
+- **Conversația v0: NU trece proba de 30** — 23 / 30 curate (prag 27). Cele 7: GAURA 5 (bucăți lipsă din text), DELICAT 1, NUME 1. Setul rămâne „în lucru”. Laboratorul numără cât din set are aceleași id-uri / pagini cu cele 5 GAURA. Pasul tău: de unde vin golurile (sita sau sursa) și o regulă care le scoate; apoi altă probă de 30, cu altă sămânță.
