@@ -103,4 +103,4 @@ Din jurnalele celor 12 felii ale eșantionului v4 (sămânța 20261227; un singu
 | Număr Péclet | — | șablon ill-wd nedesfăcut, rămas ca marcaj în frază |
 | Neyron | — | trimitere la notă rămasă în text |
 
-Notă (Laborator TUF, 25 dec 22:50): numărătoarea pe feluri de aici e făcută de `stricat-lista.py` (aceleași cuvinte-cheie ca la M-61, în ordinea lor); `esantion-v4/compara.json` a pus „dublată” întâi și a dat altele 44, marcaj 9, celulă goală 5 — aceleași 108 rânduri, 6 trecute altfel. Descrierile sunt cuvintele cititorului, fără ghilimele și fără text din articole.
+Notă (Laborator TUF, 25 dec 22:43): numărătoarea pe feluri de aici e făcută de `stricat-lista.py` (aceleași cuvinte-cheie ca la M-61, în ordinea lor); `esantion-v4/compara.json` a pus „dublată” întâi și a dat altele 44, marcaj 9, celulă goală 5 — aceleași 108 rânduri, 6 trecute altfel. Descrierile sunt cuvintele cititorului, fără ghilimele și fără text din articole.
