@@ -235,3 +235,32 @@ Numărătoarea pe felurile din `CLAUDE.md` (proba 4): curate 30; cu resturi 0; a
 ale lucrărilor citate sunt ale autorului); bănuială de text generat sau tradus automat 0; dubluri 0; greșite sau
 învechite: de semnalat — **eseul despre astrologie** (îl descrie ca istorie, nu-l susține) și **ipotezele despre materie
 și eter** din 1905 (fizica dinainte de relativitate și de cuantică): Î38 (a). Îndreptări de-ale mele: 0.
+
+## 4f. Proba regulii G13 de la G1 (Î38 b; 25 dec, 04:36–05:00)
+Cele 39 de fișiere din `RETETA-RATIUNE.md` aduse din nou aici (21.785.322 o. pe disc, toate sumele SHA-256 bune), în
+afara hub-ului; `gutenberg_text` rulat neschimbat: **aceleași cifre ca în rețetă** (36 de cărți, 2.633.478 de cuvinte,
+38.200 de paragrafe, 939 scoase de G13 — MĂSURAT). Paragrafele scoase de G13 le-am scris într-un fișier de lucru (o copie
+a programului, în afara hub-ului). Pe cărți (MĂSURAT): Dudeney 290 + 101, Carroll 108 + 41, Pearson 86 + 79 — cărțile de
+jocuri au trei sferturi; restul, câte 1–28 pe carte.
+- **Proba 1 (30 din cele 939, sămânța 20270104).** Predicția (04:40, înainte de tragere): 6–14 bune. „Bun” = paragraf întreg,
+  care se înțelege fără desen (o trimitere în treacăt la desen nu-l strică). **Rezultat: 13 bune, 17 rele — predicția a
+  ținut; pragul scris la Î38 b (peste 3 bune) e trecut.** Bunele: 5 metafore („the picture of the world”, „the picture on
+  the wall”, „mental picture”), 2 cu „drawing” = tragerea unei bile (Venn, Read), 1 cu „illustrations” = pildele date
+  (Taylor), 1 „in drawing” prins peste o cifră („in 10,000 drawings”: programul sărea cifrele), și 4 probleme de joc spuse
+  întreg în cuvinte, cu o trimitere în treacăt la desen. Relele: „shown in the illustration”, „the picture shows how”,
+  „Diagram a”, dezlegări pe desen, titluri „Larger Diagram”.
+- **De ce nu „doar diagram(s)”, cum propusesem:** pe proba 1 ar fi lăsat înăuntru 4 rele („shown in our illustration”,
+  „The picture shows how it is done”). Am scris în locul ei **G13n** (`--g13-strans`, oprită implicit): `drawing` nu mai
+  e desen; `illustration` și `picture` sunt desen doar lângă „in / see / by / from / on the …” sau înaintea lui „shows /
+  shown / represents …”; cuvintele se despart și la cifre; `diagram`, `sketch` și G13b rămân. Pe proba 1: scoate toate cele
+  17 rele, întoarce 8 din cele 13 bune (pierde 5 bune cu trimitere în treacăt — prețul, ca să nu intre desene lipsă). Un test nou, cu 12 cazuri.
+- **Cifrele cu G13n (MĂSURAT, aceleași 39 de fișiere):** 36 de cărți, **2.670.218 cuvinte** (+36.740, +1,4 %), 38.404
+  paragrafe (+204); G13 scoate 696 (nu 939); restul regulilor la fel (G9 858, G12 575: câteva întoarse cad apoi la ele).
+- **Proba 2 (30 din cele 204 paragrafe întoarse, fără cele 30 citite deja; sămânța 20270105).** Predicția (04:43): cel
+  puțin 27. **Rezultat: 28 / 30 — a ținut.** Cele 2 rele sunt din cărțile de jocuri: „The illustration requires no
+  explanation. It shows…” și „This is the picture of the first prize boy…” (gluma e în desen). Numărătoarea pe felurile din
+  `CLAUDE.md`: curate 28; cu resturi 2 (trimiteri la desen); altă limbă 0; text generat sau tradus automat 0; dubluri 0;
+  greșite sau învechite 0. Îndreptări de-ale mele: 0.
+- **Ce propun (Î38 b):** G13n în locul lui G13 la G1. Paragrafele întoarse sunt 0,5 % din raft, deci probele 4 și 6 (28/30 și
+  27/30) rămân valabile. Până răspunde centrul, rețeta rămâne cu G13 (fără `--g13-strans`); amândouă cifrele sunt în rețetă.
+

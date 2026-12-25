@@ -98,8 +98,15 @@ cd biblioteca/unelte/gutenberg_text && cargo build --release && cargo test --rel
 editurii de după titlul `INDEX` (G8c), 854 de paragrafe-dublură (G9), 569 de paragrafe care anunțau un tabel sau un desen
 (G12), 939 care trimiteau la un desen (G13), 75 cu transliterări (G7e), 2.810 paragrafe scurte fără text (G15);
 îndreptate: 1.508 note fără etichetă, 1.697 de semne de notă, 1.193 de note de pe margine, 339 de semne de pagină, 297 de
-ghilimele vechi. `texte.jsonl` are 15.522.774 o. Altă cifră → mă uit înainte de orice. În hub vine doar
-`numaratori.json`, ca `biblioteca/manifeste/gutenberg-ratiune.json`.
+ghilimele vechi. `texte.jsonl` are **15.526.770 o.** cu `--licenta` scrisă mai sus (îndreptat 25 dec, 04:39: cifra
+de dinainte, 15.522.774, era măsurată cu o licență scurtă, „domeniu public” — 111 o. mai puțin pe fiecare din cele 36 de
+cărți; textul e același). Altă cifră → mă uit înainte de orice. În hub vine doar `numaratori.json`, ca
+`biblioteca/manifeste/gutenberg-ratiune.json`.
+
+**Varianta G13n (propusă la Î38 b, încă nefolosită):** aceeași comandă cu `--g13-strans` după `--licenta`. Așteptat
+(MĂSURAT aici, 25 dec 04:41): 36 de cărți, **2.670.218 cuvinte**, 38.404 paragrafe, G13 696, G9 858, G12 575, celelalte
+ca mai sus; `texte.jsonl` 15.740.724 o. Proba: `rafturi/rationament-fapte.md` §4f (13/30 bune printre cele scoase de G13;
+28/30 bune printre cele întoarse de G13n). Se folosește doar dacă centrul spune da la Î38 b.
 
 ## Proba (citită de mine; `rafturi/rationament-fapte.md` §4)
 Paragrafe de cel puțin 25 de cuvinte, la întâmplare, fiecare probă fără paragrafele probelor de dinainte.

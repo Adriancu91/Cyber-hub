@@ -35,7 +35,8 @@
 //! - **G14** semnele de pagină ale fișierelor vechi (`<p 37>`) ies, cu lipirea cuvântului rupt în jurul lor;
 //! - **G12** paragraful care anunță un tabel sau un desen scos (se termină în `:` sau fără semn de sfârșit) iese;
 //! - **G13** paragraful care trimite la un desen (`the diagram`, `in the illustration`; **G13b** „Diagram” cu literă
-//!   mare, numele unui desen al cărții) iese: desenele nu sunt în text.
+//!   mare, numele unui desen al cărții) iese: desenele nu sunt în text; **G13n** (`--g13-strans`, în probă) e varianta
+//!   strânsă: fără `drawing`, iar `illustration` / `picture` doar când trimit limpede la o pagină.
 //! Nimic nu se rescrie: textul autorului trece doar prin scoaterea marcajului. Scris de noi, după forma publică a
 //! fișierelor (descrisă în chiar fișierele lor); fără cod luat de altundeva.
 #![no_std]
@@ -418,8 +419,42 @@ pub fn trimite_la_desen(p: &str) -> bool {
     p.split(|c: char| !c.is_alphabetic()).any(|x| x == "Diagram" || x == "Diagrams")
 }
 
+const DESEN_TARE: &[&str] = &["diagram", "diagrams", "sketch", "sketches"];
+const DESEN_SLAB: &[&str] = &["illustration", "illustrations", "picture", "pictures"];
+const ARATA_DET: &[&str] = &["the", "this", "these", "our", "accompanying", "annexed", "above", "below", "following", "former", "preceding", "next"];
+const ARATA_INAINTE: &[&str] = &["in", "see", "by", "from", "on"];
+const ARATA_VERB: &[&str] = &["shows", "show", "shown", "represents", "represent", "represented", "illustrates", "depicts", "depicted", "gives"];
+
+/// **G13n** (varianta strânsă, după proba din 25 dec 04:40, Î38 b): ca G13, dar
+/// - `drawing(s)` nu mai e desen (în cărțile acestea e mai ales „tragerea” unei bile sau a unui bilet);
+/// - `illustration(s)` și `picture(s)` sunt desen doar când trimit limpede la o pagină: „in / see / by / from / on
+///   the illustration”, „see illustration”, „the picture shows”; „the picture of the world”, „the illustrations which
+///   have been given” (pildele) rămân;
+/// - cuvintele se despart și la cifre („in 10,000 drawings” nu mai e „in drawings”);
+/// - `diagram(s)` și `sketch(es)`, ca și G13b, rămân ca la G13.
+pub fn trimite_la_desen_strans(p: &str) -> bool {
+    let w: Vec<String> = p.split(|c: char| !c.is_alphanumeric()).filter(|x| !x.is_empty()).map(|x| x.to_lowercase()).collect();
+    for i in 1..w.len() {
+        let c = w[i].as_str(); let a = w[i - 1].as_str();
+        if DESEN_TARE.contains(&c) && ARATA.contains(&a) { return true; }
+        if DESEN_SLAB.contains(&c) {
+            if a == "see" { return true; }
+            if ARATA_DET.contains(&a) {
+                let inainte = if i >= 2 { w[i - 2].as_str() } else { "" };
+                let dupa = if i + 1 < w.len() { w[i + 1].as_str() } else { "" };
+                if ARATA_VERB.contains(&dupa) { return true; }
+                if ARATA_INAINTE.contains(&inainte) && dupa != "of" { return true; }
+            }
+        }
+    }
+    p.split(|c: char| !c.is_alphabetic()).any(|x| x == "Diagram" || x == "Diagrams")
+}
+
 /// O carte întreagă → paragrafele păstrate (fără G9, care se face peste toate cărțile, în program).
-pub fn carte(text: &str) -> (Vec<String>, Num) {
+pub fn carte(text: &str) -> (Vec<String>, Num) { carte_cu(text, false) }
+
+/// Ca [`carte`]; `g13_strans` = varianta G13n în locul lui G13.
+pub fn carte_cu(text: &str, g13_strans: bool) -> (Vec<String>, Num) {
     let mut n = Num::default();
     let r = match corp(text) { Some(r) => r, None => { n.fara_semne = 1; return (Vec::new(), n); } };
     let mut tot = r.join("\n");
@@ -469,7 +504,7 @@ pub fn carte(text: &str) -> (Vec<String>, Num) {
         let p = paranteze_rupte(&p);
         if transliterare(&p) { n.g7e_transliterari += 1; continue; }
         if vers { n.g3_versuri += 1; }
-        if !p.is_empty() && trimite_la_desen(&p) { n.g13_trimite_la_desen += 1; continue; }
+        if !p.is_empty() && (if g13_strans { trimite_la_desen_strans(&p) } else { trimite_la_desen(&p) }) { n.g13_trimite_la_desen += 1; continue; }
         if !p.is_empty() && scurt_fara_text(&p) { n.g15_scurte += 1; continue; }
         if !p.is_empty() { out.push(p); ultim_pus = true; }
     }

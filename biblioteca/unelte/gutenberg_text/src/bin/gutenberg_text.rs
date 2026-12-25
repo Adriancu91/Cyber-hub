@@ -1,9 +1,9 @@
-//! `gutenberg_text --iesire <dosar> --sursa <nume> --licenta <text> [--min-cuvinte N] [--min-paragraf N] <fișiere…>`
+//! `gutenberg_text --iesire <dosar> --sursa <nume> --licenta <text> [--min-cuvinte N] [--min-paragraf N] [--g13-strans] <fișiere…>`
 //!
 //! Fișierele se dau **în ordinea de întâietate** (G9: la două ediții ale aceleiași cărți rămâne cea dată prima).
 //! Scrie în `<dosar>`: `texte.jsonl` (un rând pe carte: `id`, `sursa`, `licenta`, `cuvinte`, `text`) și
 //! `numaratori.json` (doar cifre). Doar `numaratori.json` merge în hub; textele rămân lângă date (pe TUF).
-use gutenberg_text::{amprente, carte, cuvinte, json_sir, Num};
+use gutenberg_text::{amprente, carte_cu, cuvinte, json_sir, Num};
 use std::collections::HashSet;
 use std::fs;
 use std::io::Write;
@@ -12,7 +12,7 @@ use std::path::Path;
 fn main() {
     let a: Vec<String> = std::env::args().skip(1).collect();
     let mut iesire = None; let mut sursa = String::from("gutenberg"); let mut licenta = String::new();
-    let mut min_cuv = 2000usize; let mut min_par = 1usize; let mut fisiere = Vec::new();
+    let mut min_cuv = 2000usize; let mut min_par = 1usize; let mut fisiere = Vec::new(); let mut g13_strans = false;
     let mut i = 0;
     while i < a.len() {
         match a[i].as_str() {
@@ -20,6 +20,7 @@ fn main() {
             "--sursa" => { sursa = a[i + 1].clone(); i += 2; }
             "--licenta" => { licenta = a[i + 1].clone(); i += 2; }
             "--min-cuvinte" => { min_cuv = a[i + 1].parse().expect("--min-cuvinte"); i += 2; }
+            "--g13-strans" => { g13_strans = true; i += 1; }
             "--min-paragraf" => { min_par = a[i + 1].parse().expect("--min-paragraf"); i += 2; }
             _ => { fisiere.push(a[i].clone()); i += 1; }
         }
@@ -38,7 +39,7 @@ fn main() {
         let b = match fs::read(f) { Ok(b) => b, Err(_) => { necitite += 1; continue; } };
         let text = gutenberg_text::decodeaza(&b);
         let id = Path::new(f).file_stem().unwrap().to_string_lossy().split('-').next().unwrap().to_string();
-        let (pars, mut n) = carte(&text);
+        let (pars, mut n) = carte_cu(&text, g13_strans);
         let c_carte: usize = pars.iter().map(|p| cuvinte(p)).sum();
         cuv_in += c_carte;
         // G9: dublurile (în ordinea dată)

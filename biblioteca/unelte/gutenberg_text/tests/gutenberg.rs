@@ -76,3 +76,22 @@ fn reguli_mici() {
     assert_eq!(a.len(), 2);
     assert_eq!(amprente("One, two; THREE four five")[0], amprente("one two three four five")[0]);
 }
+
+#[test]
+fn g13_strans() {
+    use gutenberg_text::trimite_la_desen_strans as t;
+    // trimiteri limpezi la un desen: ies
+    assert!(t("How this is done is shown in the illustration."));
+    assert!(t("The picture shows how it is done, with the aid of a cork."));
+    assert!(t("as is shown in this diagram:--"));
+    assert!(t("Let us first represent it. This gives us Diagram a."));
+    assert!(t("For the details see the illustration."));
+    assert!(t("All the cells communicate, as shown in our illustration."));
+    // alte sensuri: rămân
+    assert!(!t("the drawing of X next time regularly increases"));
+    assert!(!t("in 10,000 drawings this ball would be obtained 10 times"));
+    assert!(!t("which mankind find in the picture of the world"));
+    assert!(!t("It is hoped that the illustrations which have been given make it apparent"));
+    assert!(!t("It is, so to speak, the picture on the wall."));
+    assert!(!t("The visual picture which each of us forms of this room"));
+}
