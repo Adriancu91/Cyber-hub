@@ -75,6 +75,7 @@ diferența de la +0,030 la +0,018. La SIM-A (4 × 256, 2.000 de pași) diferenț
   β2 = 0,999 face v-ul pe bloc lent, iar Adam-mini împarte același v la tot rândul. Diagnosticul: brațul informativ cu β2 = 0,95
   (`lantA2c.sh`, adăugat **după** verdict, nu intră în el): distanța dispare acolo (tabelul de mai sus).
 - Fereastra de notare 1–250 cuprinde și încălzirea (200 de pași): am scos-o din socoteala palierului (`analizaA2.py`), după prima citire.
+- **Informativul:** centrul a cerut oprirea lui la 2026-12-25 13:02 (nota din `../SARCINA.md`); rulările se terminaseră deja (ultima, Adam-mini β2 0,95, la ~13:05, înainte să citesc nota). Cifrele lor rămân doar ca semn, nu schimbă verdictul.
 
 ## Ce nu spune proba
 - Nimic despre placă, despre 12 × 768 sau despre lotul lui Kronos: aici tăierea e activă aproape mereu, la Kronos rar.

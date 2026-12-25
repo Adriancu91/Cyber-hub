@@ -53,6 +53,7 @@ la 3.713. Pierderea lui (b) scade lin, fără NaN; tăierea lucrează la fel de 
   citit jurnalul; cifrele de mai sus sunt doar din rulările cu 3.713 pași.
 - Pe 25 dec ~07:35 sesiunea a fost repornită și lanțurile oprite; (c) a reluat din starea salvată la pasul 951 (reluarea dă aceleași
   greutăți, `../simA2/verifica_reluare.txt`).
+- **Informativul:** centrul a cerut oprirea lui la 2026-12-25 13:02 (nota din `../SARCINA.md`); rulările se terminaseră deja (ultima, Adam-mini β2 0,95, la ~13:05, înainte să citesc nota). Cifrele lor rămân doar ca semn, nu schimbă verdictul.
 
 ## Față de predicție
 - Ceasul: am prezis ~3.600–3.700 de pași pentru (b) → 3.713 **da** (dar din calcul, nu din ceasul măsurat). (c): 2.700–2.900 → 2.732 **da**.

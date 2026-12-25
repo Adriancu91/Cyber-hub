@@ -1,5 +1,4 @@
-GATA
-# Stare: e25-sim-d (Echipa 25, valul 2) — runda din nota centrului 24 dec 19:15: toate trei gata
+# Stare: e25-sim-d (Echipa 25, valul 2) — pasul (1) din listă gata; următorul: (1b) SIM-RSF-0
 **Actualizat:** 2026-12-25 13:07 (ora României) · de e25-sim-d (sesiunea 2, pornită 24 dec 19:47). Totul SIMULARE pe procesor.
 
 ## Ce e predat și unde
@@ -16,14 +15,15 @@ GATA
   cu un mod nou + un program `v_bloc`; ~1 strat în plus la 12 × 768 (DEDUS).
 - PREDARE → centru: PENTRU-CYBER-GPU, `simA/PENTRU-CYBER-GPU.md`, socoteala: `python3 simA/memorie_cyber_gpu.py`.
 
-## Brațele informative (gata; nu schimbă verdictele)
+## Brațele informative (oprite de centru la 13:02; se terminaseră deja; nu schimbă verdictele)
 - SIM-A3 (c) Adam-mini 14 × 256 (cât încape în aceeași memorie): 4,998, cu +0,346 peste AdamW 8 → mult mai rău (`simA3/REZULTAT.md`).
 - SIM-A2, sămânța 1 (`simA2/rezultate/informativ/tabel.txt`): vârf dublu 1,2e-3 stabil și mai bun la ambele (AdamW 4,582), distanța
   Adam-mini +0,037; cu β2 = 0,95 distanța dispare (+0,001), dar ambele mult mai slabe (4,97) → pierderea vine cu β2 = 0,999 (un semn).
 
-## Ce urmează
-- Nimic din sarcină. Propunere (doar dacă o cere centrul): SIM-A2 cu loturi mai mari (tăierea rară, ca la Kronos) și 3 semințe la
-  vârful dublu, ca să se vadă dacă distanța lui Adam-mini ține și în regimul lui Kronos.
+## Ce urmează (lista din notele centrului 25 dec 07:28, 09:55, 13:02)
+- **Pasul următor: (1b) SIM-RSF-0**, doar numărat (fișa `idei/2026-12-25-adrian-tokenizare-cuantizare-fuziune.md` §2), apoi (2) SIM-M16,
+  (3) SIM-RF, (4) SIM-B „bucla”, (4b) SIM-RSF-1 doar dacă Pasul 0 trece, (4c) SIM-DI, (5) combinațiile fără Adam-mini (închis, R-2).
+  O sesiune = un pas, cel mult ~3 ore.
 
 ## Blocaje
 - Niciunul.
