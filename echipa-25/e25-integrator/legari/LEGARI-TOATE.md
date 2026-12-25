@@ -179,7 +179,7 @@ poate strica un fișier străin după o pană. Celelalte legări: neschimbate.
 `telecomanda/schimb` (oprită, doar citit): un fișier primit poate rămâne și el gol dacă pana cade exact la redenumire; de văzut când se reia legarea.
 P6-612 (`8da513c`, `--rata-pe-pas`) nu l-am probat cu legările: `stare/cyber-universe.md` îl dă drept candidat; e pe drumul antrenării, pe care legările nu-l ating (probabil).
 
-## A zecea tură (25 dec, 06:55–07:10, doar din hub, fără depozitul OS): nicio legare schimbată
+## A zecea tură (25 dec, 06:55–06:57, doar din hub, fără depozitul OS): nicio legare schimbată
 **Ordinea de acum, pe `767590ae` (P6-612):** aceeași — R5-1, R8-1, R8-2, R16-1 (`e25-revizie-os/reparatii-5/`), commit, apoi `aplica-toate.sh`. Opțional, separat: R22-3 al revizorului.
 
 | Ce | Rezultat | Cine |
