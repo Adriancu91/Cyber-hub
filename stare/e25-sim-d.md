@@ -1,24 +1,21 @@
-# Stare: e25-sim-d (Echipa 25, valul 2) — pasul (1b) SIM-RSF-0 gata; următorul: (2) SIM-M16
-**Actualizat:** 2026-12-25 14:02 (ora României) · de e25-sim-d (sesiunea 3, pornită 13:47). Totul pe procesor (numărat / SIMULARE).
+# Stare: e25-sim-d (Echipa 25, valul 2) — pasul (4) SIM-B „bucla”: B1, B2, B3 gata; B4 (brațul L272) rămâne pentru sesiunea următoare
+**Actualizat:** 2026-12-25 18:22 (ora României) · de e25-sim-d (sesiunea 4, pornită 14:51). Totul SIMULARE pe procesor, model mic, 32 de biți.
 
 ## Ce e predat și unde
-- **SIM-RSF-0 („Rădăcina și forma”, Pasul 0, doar numărat) — NU TRECE.** `echipa-25/e25-sim-d/simRSF0/REZULTAT.md`.
-  P0-b pe Wikipedia: acoperire 90,33 % (≥ 90, da) dar 1,1994 poziții pe cuvânt (≤ 1,15, nu) — rezerva (9,7 % din cuvinte, mai
-  ales nume) costă ~3 bucăți BPE. P0-c (înlocuiri, fără conversație reală cu licență): Tatoeba 99,6 % / 1,018; Reddit 94,8 % /
-  1,095. P0-d: refăcut identic octet cu octet pe toate feliile. P0-a rămâne la Kronos. Tot textul: ×1,22–1,32 mai puține poziții
-  decât BPE-ul nostru 16.384 (nu al lui Kronos). Dicționare: rospell (LGPL / MPL), UniMorph (CC BY-SA 3.0), lexiconul UD;
-  RoLEX fără licență → nefolosit; dexonline 403.
-- **§2 refăcut pe UD_Romanian-RRT:** cifrele studiului ies la ±0,1 puncte (citirea dedusă: cuvinte cu literă, proba dev + test,
-  XPOS, literă mică), în același REZULTAT.
-- PREDARE → centru: SIM-RSF-0, `simRSF0/REZULTAT.md`; se verifică cu `sh simRSF0/aduce_rsf0.sh`, apoi
-  `python3 simRSF0/numara_rsf0.py <dosar>` (ieșirea `numara_rsf0-rezultat.txt`; tabelul din json: `... <dosar> --tabel`) și
-  `python3 simRSF0/numara_ud.py <dosar>/ud` (ieșirea `numara_ud-rezultat.txt`).
-- Mai vechi (sesiunea 2, primite de centru): SIM-A2 `simA2/REZULTAT.md`, SIM-A3 `simA3/REZULTAT.md`, `simA/PENTRU-CYBER-GPU.md`.
+- **SIM-B „bucla”** (fișa `idei/2026-12-24-adrian-bucla-parametri-refolositi.md` §7 + B4 și norma cerute de centru): `echipa-25/e25-sim-d/simB/REZULTAT.md`.
+  B1 „jumătate” **PICĂ** (+0,0334 față de prag 0,0067); B2 (a) **TRECE** cu litera pragului (+0,52), dar numai din repetarea în plus a modelului simplu
+  (cel mai bun punct de pe drum e același: 2,646 / 2,646 / 2,653); B2 (b) **PICĂ** (+0,014 < 0,024, nedovedit); B3 **TRECE** (la bit).
+  Norma: blocurile din buclă ~1,6 × mai mari; vârf de normă la pasul 50 la buclă în 3 / 3 semințe (până la 121, |g| 12,4), la S4 pe felie 1 / 3, la S6 niciodată.
+  Socoteala B4: bucla eliberează 7,6 % aici (lot +6 %), ~568 MiB la 12 × 768 (din cifrele fișei; ~+13 % lot).
+- PREDARE → centru: SIM-B (B1, B2, B3 + socoteala B4), `simB/REZULTAT.md`; se verifică cu `python3 -I analizaB.py` din `echipa-25/e25-sim-d/simB/`
+  (doar citește `rezultate/*.json`; ieșirea `analizaB-rezultat.txt`). Refacere: `python3 aduceB.py /home/claude/simb-date`, apoi `bash lantB.sh "B1-S4:1 …"`, `python3 b3.py …`.
+- **SIM-M16 și SIM-RF (pașii 2 și 3 din listă) erau deja predate** de `e25-sim-b` (`simM16/REZULTAT.md`, 25 dec 08:51) și `e25-sim-c` (`simRF/REZULTAT.md`, 24 dec):
+  le-am verificat cu scripturile lor (`raportM16.py` dă exact `raport.txt`; `analizaRF.py` rulează) și nu le-am refăcut (ar fi fost consum fără folos).
+- Mai vechi: SIM-RSF-0 `simRSF0/REZULTAT.md` (nu trece); SIM-A2 / A3, `simA/PENTRU-CYBER-GPU.md` (Adam-mini închis de centru).
 
-## Ce urmează (lista din notele centrului 25 dec 07:28, 09:55, 13:02)
-- **Pasul următor: (2) SIM-M16** (m și `acc` pe 16 biți; nota din `echipa-25/e25-sim-b/SARCINA.md`, 24 dec 21:18), apoi (3) SIM-RF,
-  (4) SIM-B „bucla”, (4c) SIM-DI după S240, (5) combinațiile fără Adam-mini. **(4b) SIM-RSF-1 nu se face** (Pasul 0 n-a trecut),
-  dacă centrul nu hotărăște altfel. O sesiune = un pas, cel mult ~3 ore.
+## Ce urmează
+- **Pasul următor: B4** — brațul L272 (3 semințe, ~15 min fiecare): `bash simB/lantB.sh "B4-L272:1 B4-L272:2 B4-L272:3"` (după `aduceB.py`), apoi `analizaB.py` și
+  rândul B4 în REZULTAT. Apoi (4c) SIM-DI după S240 al lui Kronos, (5) combinațiile fără Adam-mini. (4b) SIM-RSF-1 nu se face (Pasul 0 n-a trecut).
 
 ## Blocaje
-- Niciunul.
+- Aștept centrul: SIM-M16 și SIM-RF din lista mea erau deja făcute de e25-sim-b / e25-sim-c; le-am sărit. Dacă le vrea refăcute pe alt montaj (de ex. 8 × 256 cu rețeta lui Kronos), scrie.

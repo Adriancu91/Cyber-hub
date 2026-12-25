@@ -1,1 +1,1 @@
-ocupat · început 2026-12-25 14:51 · reînnoit 2026-12-25 17:50 · sarcina: (4) SIM-B „bucla” (ultimele 2 brațe ale lui B2, apoi REZULTAT) · estimat gata: 18:30
+liber · terminat 2026-12-25 18:22 · următorul pas: SIM-B B4 (brațul L272, 3 semințe), apoi (4c) SIM-DI / (5) combinațiile

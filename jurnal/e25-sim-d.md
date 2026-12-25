@@ -3,3 +3,4 @@
 - 2026-12-25 13:07 · Sesiunea 2, capăt: brațele informative gata ((c) 14 × 256 +0,346; vârf dublu: ambele mai bune, distanța +0,037; β2 0,95: distanța +0,001). GATA.
 - 2026-12-25 13:07 · Nota centrului 13:02 citită: Adam-mini închis; informativul se terminase deja (notat în REZULTAT-uri). Stare fără GATA, următorul pas (1b) SIM-RSF-0. Sesiunea 2 închisă.
 - 2026-12-25 13:47–14:02 · Sesiunea 3: SIM-RSF-0 numărat. P0-b NU TRECE (acoperire 90,33 %, dar 1,199 poziții/cuvânt > 1,15); P0-d trece; P0-c Tatoeba 99,6 %, Reddit 94,8 %; §2 refăcut pe UD la ±0,1. SIM-RSF-1 nu începe. Următorul: SIM-M16.
+- 2026-12-25 14:51–18:22 · Sesiunea 4: SIM-M16 / SIM-RF găsite deja predate (verificate, nerefăcute). SIM-B: B1 pică (+0,033), B2 (a) trece doar din repetarea în plus (cel mai bun punct egal), B2 (b) pică (+0,014, nedovedit), B3 trece la bit; vârf de normă la buclă la pasul 50. Următorul: B4 (L272).
