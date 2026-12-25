@@ -90,7 +90,7 @@ idl(CSSPageDescriptors);
 const styled = { get style() { const s = S(this); return (s.styleSelf ??= styleObject(s.decl)); }, set style(v) { this.style.cssText = v; } };
 class CSSStyleRule extends CSSGroupingRule {
   get selectorText() { return S(this).head; }
-  set selectorText(v) { const s = S(this), t = selectorAs(str(v), hasStyleAbove(s), s.sheet); if (t !== null && t !== s.head) { s.head = t; ruleTouched(s); } }
+  set selectorText(v) { const s = S(this), t = absolute(s.parent, selectorAs(str(v), hasStyleAbove(s), s.sheet)); if (t !== null && t !== s.head) { s.head = t; ruleTouched(s); } }
 }
 mixin([CSSStyleRule], styled);
 idl(CSSStyleRule);
@@ -256,6 +256,37 @@ function urlHead(t) {
   const m = /^(?:url\(\s*(?:"((?:[^"\\]|\\.)*)"|'((?:[^'\\]|\\.)*)'|((?:[^\s"'()\\]|\\.)*))\s*\)|"((?:[^"\\]|\\.)*)"|'((?:[^'\\]|\\.)*)')\s*(.*)$/is.exec(t);
   return m === null ? null : [(m[1] ?? m[2] ?? m[3] ?? m[4] ?? m[5]).replace(/\\([^0-9a-f\n])/gi, '$1'), m[6]];
 }
+/** The prelude of `@scope` written anew (`@scope (.a) to (.b)`), or null when it is wrong (CSS Cascade 6, 2.5.1). */
+function scopeHead(t, sheet) {
+  let i = 0;
+  t = t.trim();
+  const paren = () => {
+    if (t[i] !== '(') return undefined;
+    let d = 0, j = i;
+    for (; j < t.length; j++) { if (t[j] === '(') d++; else if (t[j] === ')' && --d === 0) break; }
+    if (j >= t.length) return null;
+    const inside = t.slice(i + 1, j).trim();
+    i = j + 1;
+    while (/\s/.test(t[i] ?? '')) i++;
+    return inside;
+  };
+  // (No pseudo-element: a root is an element.)
+  const sel = (x) => { if (x === '' || /::/.test(x.replace(/"(?:[^"\\]|\\.)*"|'(?:[^'\\]|\\.)*'/g, ''))) return null; let v = selectorAs(x, true, sheet); if (v === null) return null; if (/^[>+~]/.test(x) && v.startsWith('& ')) v = v.slice(2); return v; };
+  const start = paren();
+  if (start === null) return null;
+  const parts = ['@scope'];
+  if (start !== undefined) { const v = sel(start); if (v === null) return null; parts.push(`(${v})`); }
+  if (/^to\b/i.test(t.slice(i))) {
+    i += 2;
+    while (/\s/.test(t[i] ?? '')) i++;
+    const end = paren();
+    if (end === undefined || end === null) return null;
+    const v = sel(end);
+    if (v === null) return null;
+    parts.push(`to (${v})`);
+  }
+  return i < t.length ? null : parts.join(' ');
+}
 const PAGE_BOXES = /^(?:(?:top|bottom)-(?:left-corner|left|center|right|right-corner)|(?:left|right)-(?:top|middle|bottom))$/;
 /** A rule's state from its two parts, or null when it is not a rule here. `place`: '' = a sheet, 'group', 'style', 'keyframes', 'page'. */
 function makeRule([head, body], sheet, parent, place = '') {
@@ -273,7 +304,7 @@ function makeRule([head, body], sheet, parent, place = '') {
     return s;
   }
   if (name === undefined) {
-    const t = body === null ? null : selectorAs(head, place === 'style', sheet);
+    const t = body === null ? null : absolute(parent, selectorAs(head, place === 'style', sheet));
     if (t === null || place === 'page') return null;
     s.head = t; is(CSSStyleRule);
     styleBody(s, body, declarations);
@@ -288,6 +319,7 @@ function makeRule([head, body], sheet, parent, place = '') {
   // (`conditionText` of `@supports` is the text as written, only `at-rule()` is written anew: CSS Conditional 5, 8.2.)
   if (name === 'supports') s.head = `@supports ${supportsHead(head.slice(at.length + 1).trim())}`;
   if (name === 'container') { const c = hContainerText(head.slice(at.length + 1)); if (c === null || body === null) return null; s.head = `@container ${c[0]}`; s.conditions = c[1]; }
+  if (name === 'scope') { const h = scopeHead(rest, sheet); if (h === null) return null; s.head = h; }
   if (GROUPS.has(name) && body !== null) {
     if (name === 'layer' && /,/.test(rest)) return null;
     // (`@starting-style` has nothing before its block: CSS Transitions 2.)
@@ -430,6 +462,17 @@ function insertRule(s, text, index, sheet, parent) {
   rules.splice(index, 0, x);
   ruleTouched(s, sheet);
   return index;
+}
+/** A selector of a style rule in a style rule, written whole: `> .a` and `.a` are `& > .a` and `& .a` (CSS Nesting 1, 3.2). Not
+ *  when the nearest of them is `@scope`, where they stand for `:scope`. */
+function absolute(parent, t) {
+  if (t === null) return t;
+  for (let p = parent; p; p = S(p).parent) {
+    const x = S(p);
+    if (x.type === 1) return cutAtCommas(t).map((c) => (/^[>+~]/.test(c) || !c.includes('&') ? `& ${c}` : c)).join(', ');
+    if (/^@scope\b/i.test(x.head ?? '')) return t;
+  }
+  return t;
 }
 const hasStyleAbove = (s) => { for (let p = s.parent; p; p = S(p).parent) if (S(p).type === 1) return true; return false; };
 function deleteRule(s, index, sheet) {

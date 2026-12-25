@@ -929,7 +929,8 @@ fn layer_statements(t: &str, out: &mut Vec<Rule>, spaces: &Namespaces, layer: &R
 /// `above` = the selector of the rule around them.
 #[allow(clippy::too_many_arguments)]
 fn rules_in(t: &str, above: &str, starting: bool, out: &mut Vec<Rule>, depth: u32, view: (f64, f64), spaces: &mut Namespaces, when: &Option<Rc<When>>, layer: &Rc<str>, scope: &Option<Rc<Scope>>) {
-    if depth > 8 {
+    // (Deeper inside `@scope`, which pages nest more: CSS Cascade 6.)
+    if depth > if scope.is_some() { 100 } else { 8 } {
         return;
     }
     let mut rest = t;
@@ -1424,7 +1425,7 @@ impl Styles {
         let Some(sc) = &r.scope else { return r.on.matches(p, el, cx).then_some(0) };
         let owner = self.owners.iter().rev().find(|o| Rc::ptr_eq(&o.0, list)).and_then(|o| o.1.get(si).copied().flatten());
         // (The nearest root for which the selector holds: CSS Cascade 6, 2.5.3.)
-        self.scope_roots(p, el, sc, owner, cx, 0).into_iter().find(|(root, _)| r.on.matches(p, el, &cx.with_scope(Some(*root)))).map(|(_, hops)| 63 - hops.min(62))
+        self.scope_roots(p, el, sc, owner, cx).into_iter().find(|(root, _)| r.on.matches(p, el, &cx.with_scope(Some(*root)))).map(|(_, hops)| 63 - hops.min(62))
     }
     /// The element above, in the tree in which the rules stand (from the top of a shadow tree, its host, and no further).
     fn above_in<P: Pagina>(&self, p: &P, x: Node) -> Option<Node> {
@@ -1432,10 +1433,23 @@ impl Styles {
         if p.kind(u) == Some(NodeKind::Element) { Some(u) } else { self.roots.get(&u).copied() }
     }
     /// The roots of a scope that `el` is in (it or above it, not below a limit), nearest first, with how far up they are.
-    fn scope_roots<P: Pagina>(&self, p: &P, el: Node, sc: &Scope, owner: Option<Node>, cx: &crate::selectors::Ctx, depth: u32) -> Vec<(Node, u32)> {
-        let mut out = Vec::new();
-        if depth > 8 || p.kind(el) != Some(NodeKind::Element) {
-            return out;
+    /// The `@scope` rules around it are worked out from the outside in, on the elements above `el` only, so the work grows
+    /// with the depth of the page and of the rules, never faster.
+    fn scope_roots<P: Pagina>(&self, p: &P, el: Node, sc: &Scope, owner: Option<Node>, cx: &crate::selectors::Ctx) -> Vec<(Node, u32)> {
+        if p.kind(el) != Some(NodeKind::Element) {
+            return Vec::new();
+        }
+        // (The elements above, nearest first; from the top of a shadow tree its host, and no further.)
+        let mut chain = alloc::vec![el];
+        let mut at = el;
+        while chain.len() < 256 {
+            let crossed = p.parent(at).is_some_and(|u| p.kind(u) != Some(NodeKind::Element));
+            let Some(next) = self.above_in(p, at) else { break };
+            chain.push(next);
+            if crossed {
+                break;
+            }
+            at = next;
         }
         // (Without `<scope-start>`: the parent of what owns the sheet; for a shadow tree its host, for a document its element.)
         let implicit = || -> Option<Node> {
@@ -1447,45 +1461,39 @@ impl Styles {
                 _ => self.roots.get(&u).copied(),
             }
         };
-        let implicit = if sc.start.is_none() { implicit() } else { None };
-        let (mut at, mut hops, mut crossed) = (Some(el), 0u32, false);
-        while let Some(x) = at {
-            let root = match &sc.start {
-                None => implicit == Some(x),
-                Some(l) => match &sc.up {
-                    None => l.matches(p, x, &cx.with_scope(None)),
-                    Some(up) => self.scope_roots(p, x, up, owner, cx, depth + 1).iter().any(|(o, _)| l.matches(p, x, &cx.with_scope(Some(*o)))),
-                },
-            };
-            if root && !self.limited(p, el, x, sc, cx) {
-                out.push((x, hops));
+        let mut levels = Vec::new();
+        let mut l = Some(sc);
+        while let Some(x) = l {
+            if levels.len() >= 128 {
+                return Vec::new();
             }
-            if crossed {
-                break;
-            }
-            let next = self.above_in(p, x);
-            crossed = next.is_some() && p.parent(x).is_some_and(|u| p.kind(u) != Some(NodeKind::Element));
-            at = next;
-            hops += 1;
+            levels.push(x);
+            l = x.up.as_deref();
         }
-        out
-    }
-    /// Is `el` at or below a limit of the scope with this root (`<scope-end>`, with `:scope` = the root)?
-    fn limited<P: Pagina>(&self, p: &P, el: Node, root: Node, sc: &Scope, cx: &crate::selectors::Ctx) -> bool {
-        let Some(end) = &sc.end else { return false };
-        let cx = cx.with_scope(Some(root));
-        // (The root itself may be a limit: `to (:scope)` leaves nothing in the scope.)
-        let mut at = Some(el);
-        while let Some(x) = at {
-            if end.matches(p, x, &cx) {
-                return true;
+        // (Is `chain[i]` below a limit of the scope with the root `chain[j]`? The root itself may be one: `to (:scope)`.)
+        let limited = |s: &Scope, i: usize, j: usize| -> bool {
+            let Some(end) = &s.end else { return false };
+            let c = cx.with_scope(Some(chain[j]));
+            (i..=j).any(|m| end.matches(p, chain[m], &c))
+        };
+        let mut roots: Option<(Vec<bool>, &Scope)> = None;
+        for s in levels.into_iter().rev() {
+            let mut now = alloc::vec![false; chain.len()];
+            let own = if s.start.is_none() { implicit() } else { None };
+            for (i, x) in chain.iter().enumerate() {
+                now[i] = match (&s.start, &roots) {
+                    (None, None) => own == Some(*x),
+                    (None, Some((up, us))) => own == Some(*x) && (i..chain.len()).any(|j| up[j] && !limited(us, i, j)),
+                    (Some(l), None) => l.matches(p, *x, &cx.with_scope(None)),
+                    // (A start that does not say `:scope` or `&` is the same for every root above.)
+                    (Some(l), Some((up, us))) if !l.text().contains(":scope") && !l.text().contains('&') && !l.text().split(',').any(|c| c.trim_start().starts_with(['>', '+', '~'])) => l.matches(p, *x, &cx.with_scope(None)) && (i..chain.len()).any(|j| up[j] && !limited(us, i, j)),
+                    (Some(l), Some((up, us))) => (i..chain.len()).any(|j| up[j] && !limited(us, i, j) && l.matches(p, *x, &cx.with_scope(Some(chain[j])))),
+                };
             }
-            if x == root {
-                break;
-            }
-            at = self.above_in(p, x);
+            roots = Some((now, s));
         }
-        false
+        let Some((last, s)) = roots else { return Vec::new() };
+        (0..chain.len()).filter(|i| last[*i] && !limited(s, 0, *i)).map(|i| (chain[i], i as u32)).collect()
     }
     /// The ranks of the layers of a list of sheets: the order in which they first appear, the sub-layers of a layer before
     /// what it says itself (CSS Cascade 5, 6.4.4).

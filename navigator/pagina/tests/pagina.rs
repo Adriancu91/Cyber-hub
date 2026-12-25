@@ -4457,3 +4457,40 @@ fn cascade_layers() {
         console.log(['d', 'e', 'f', 'g', 'h'].map((x) => getComputedStyle(document.getElementById(x)).color).join(' '))</script>");
     assert_eq!(lines(&mut p), ["rgb(0, 128, 0) rgb(0, 128, 0) rgb(0, 128, 0) rgb(0, 128, 0) rgb(0, 128, 0)"]);
 }
+
+#[test]
+fn layered_named_rules() {
+    // Among `@property` rules for one name and `@keyframes` rules of one name, the strongest layer wins (what is in none
+    // above all), then the later one (CSS Cascade 5, 6.4.3).
+    let mut p = styled("<style>@layer base, top; #d { color: var(--c) } @layer top { @property --c { syntax: '<color>'; inherits: false; initial-value: green } } \
+        @layer base { @property --c { syntax: '<color>'; inherits: false; initial-value: red } } \
+        #e { animation: k 1s paused } @keyframes k { from { color: green } } @layer { @keyframes k { from { color: red } } }</style>\
+        <div id=d></div><div id=e></div><script>\
+        console.log(['d', 'e'].map((x) => getComputedStyle(document.getElementById(x)).color).join(' '))</script>");
+    assert_eq!(lines(&mut p), ["rgb(0, 128, 0) rgb(0, 128, 0)"]);
+}
+
+#[test]
+fn scope_rules() {
+    // `@scope`: roots, limits (also `to (:scope)`), `:scope` and the implicit `:scope` in front, no root without `:scope`,
+    // the parent of the sheet when there is no start, declarations said right in it (CSS Cascade 6, 2.5).
+    let mut p = styled("<style>@scope (.a) to (.c) { span { color: green } .a { color: red } :scope { z-index: 1 } } \
+        @scope (.x) to (:scope) { * { color: red } }</style>\
+        <div class=a id=a><span id=s1></span><div class=c><span id=s2></span></div></div><span id=s3></span>\
+        <div class=x><span id=s4></span></div><div id=w><style>@scope { b { z-index: 2 } z-index: 3 }</style><b id=b></b></div><b id=b2></b><script>\
+        const c = (x) => getComputedStyle(document.getElementById(x));\
+        console.log([c('s1').color, c('s2').color, c('s3').color, c('a').color, c('a').zIndex, c('s4').color, c('b').zIndex, c('b2').zIndex, c('w').zIndex].join(' '))</script>");
+    assert_eq!(lines(&mut p), ["rgb(0, 128, 0) rgb(0, 0, 0) rgb(0, 0, 0) rgb(0, 0, 0) 1 rgb(0, 0, 0) 2 auto 3"]);
+}
+
+#[test]
+fn scope_proximity() {
+    // Specificity first, then the nearer root, then the order; `@scope` in `@scope`; a deep chain stays quick.
+    let mut p = styled("<style>@scope (.l) { span { color: rgb(1, 1, 1) } } @scope (.d) { span { color: rgb(2, 2, 2) } } \
+        @scope (.o) { span[id] { z-index: 5 } } @scope (.i) { [id] { z-index: 6 } } \
+        @scope (.o) { @scope (> .i) { :scope { order: 7 } } }</style>\
+        <div class='l o'><div class='d i'><span id=s></span></div></div><script>\
+        const x = getComputedStyle(document.getElementById('s')), i = getComputedStyle(document.querySelector('.i'));\
+        console.log([x.color, x.zIndex, i.order].join(' '))</script>");
+    assert_eq!(lines(&mut p), ["rgb(2, 2, 2) 5 7"]);
+}
