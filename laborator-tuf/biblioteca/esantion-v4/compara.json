@@ -32,5 +32,23 @@
  },
  "M57_texte_STRICAT_in_feliile_alese": 46,
  "M57_inca_STRICAT_pe_v4": 30,
- "M57_disparute": 16
+ "M57_disparute": 16,
+ "v5_M67a": {
+  "desfacere": "plin v5 8fb5e950 (hub 45c775d81)",
+  "texte": 573,
+  "la_octet_ca_v4": 570,
+  "schimbate_recitite": 3,
+  "verdicte_recitite": {
+   "3359237": "SEMN·GAURA -> SEMN·GAURA",
+   "3359760": "SEMN·GAURA -> SEMN·DELICAT",
+   "3240149": "SEMN·GAURA -> PĂSTREZ"
+  },
+  "STRICAT_randuri_in_schimbate": "4 -> 3 (3240149)",
+  "PASTREZ_v5": 315,
+  "texte_cu_STRICAT_v5": 98,
+  "randuri_STRICAT_v5": 107,
+  "procent_texte_cu_STRICAT_v5": 17.1,
+  "jetoane": 89470,
+  "nota": "masura v5 = v4 cu cele 3 texte recitite (M-67 a); celelalte 570 pastreaza verdictul v4; fara citire de control"
+ }
 }

@@ -49,3 +49,4 @@ Controlul: feliile 10, 30, 50, 70 (una din 20) citite a doua oară, de un citito
 - 2026-12-25 21:24 · M-65 (c): eșantion v4 12 felii / 573 texte: PĂSTREZ 54,8 %, STRICAT în 17,1 % din texte (dublări 40), M-57: 16 din 46 dispărute; 2,34 M jetoane.
 - 2026-12-25 22:44 · M-66 (1): fraze_noi v2 — de citit 2,87 % (văzută) / 26,9 % (19.507); a doua rulare 8,87 % / 26,2 %; (3) lista STRICAT a eșantionului v4 în hub.
 - 2026-12-25 22:49 · M-66 (2) v5 8fb5e950 = rețeta; TM1 = rețeta; (4) eșantionul pe v5: 570/573 texte la fel — întrebare la centru înainte de citire.
+- 2026-12-26 00:21 · M-67 (a): eșantionul pe v5 — 570/573 texte la octet ca v4; cele 3 recitite: PĂSTREZ 315 (+1), texte cu STRICAT 98 (17,1 %, neschimbat), rânduri 107; 89.470 jetoane; în compara.json.
