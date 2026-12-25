@@ -1,1 +1,1 @@
-liber · terminat 2026-12-25 14:40 (sesiunea 508) · următorul pas: verdictul probei (b) --scara-513 8192 când vine raportul; A / B-ul lui Kronos pentru --garda-scara; „da”-ul centrului pentru K3-N / triunghiul R-8; coada nr. 37 L-3 după paza NaN și R25-1
+ocupat · început 2026-12-25 16:12 · sarcina: COADA nr. 38 — predarea e25-revizie-motor GARDA-GR-CITIRE GG-1…GG-5 (+ RP-7) în bibliotecă și în nota OS · estimat gata: 17:10
