@@ -1,0 +1,25 @@
+PAZA: cea mai mare urcare între două note = -0.0139 (prag 0,02); cea mai mare |(0)-s1 − S4-s1 din SIM-5| la 300…1500 = 0.0000 (prag 0,02) → TRECE
+   (0)-s1 − S4-s1: 300: -0.0000, 600: +0.0000, 900: -0.0000, 1200: +0.0000, 1500: +0.0000
+
+(0): semințele [1, 2, 3], la 1.500: 2.1684, 2.1652, 2.1686; media 2.1674; zgomotul (max − min) = 0.0033
+
+| variantă | semințe | la 375 | la 750 | la 1.125 | la 1.500 (media) | diferența față de (0) | pe aceeași sămânță | verdict |
+|---|---|---|---|---|---|---|---|---|
+| (0) tot pe 32 de biți | 1,2,3 | 2.5919 | 2.3772 | 2.2533 | 2.1674 | — | — | — |
+| (1) m pe 16 biți | 1,2,3 | 2.5914 | 2.3774 | 2.2543 | 2.1694 | +0.0020 | s1 -0.0014; s2 +0.0040; s3 +0.0036 | TRECE |
+| (2) acc pe 16 biți | 1,2,3 | 2.5919 | 2.3767 | 2.2537 | 2.1673 | -0.0001 | s1 -0.0001; s2 -0.0005; s3 +0.0003 | TRECE |
+| (3) amândouă | 1,2,3 | 2.5913 | 2.3771 | 2.2537 | 2.1699 | +0.0025 | s1 -0.0004; s2 +0.0053; s3 +0.0026 | TRECE |
+
+Scrierile pe f16 (însumate pe semințe; la variantele pe 32 de biți: ce s-ar fi pierdut, numărat din 10 în 10 pași)
+| variantă | ce | scrieri | ajunse la zero | % din cele nenule | infinite | subnormale % | cel mai mare |x| văzut |
+|---|---|---|---|---|---|---|---|
+| (0) tot pe 32 de biți | m (doar numărat) | 1908403200 | 9017258 | 0.473 % | 0 | 81.1 % | 0.05189 |
+| (0) tot pe 32 de biți | acc (doar numărat) | 7633612800 | 44491296 | 0.583 % | 0 | 56.6 % | 0.1989 |
+| (1) m pe 16 biți | m | 19084032000 | 43479577 | 0.228 % | 0 | 81.3 % | 0.05771 |
+| (1) m pe 16 biți | acc (doar numărat) | 7633612800 | 43537460 | 0.570 % | 0 | 56.6 % | 0.1957 |
+| (2) acc pe 16 biți | m (doar numărat) | 1908403200 | 8937699 | 0.468 % | 0 | 81.1 % | 0.05188 |
+| (2) acc pe 16 biți | acc | 76336128000 | 449091137 | 0.588 % | 0 | 56.5 % | 1.764 |
+| (3) amândouă | m | 19084032000 | 30951796 | 0.162 % | 0 | 81.3 % | 0.05771 |
+| (3) amândouă | acc | 76336128000 | 455583327 | 0.597 % | 0 | 56.4 % | 1.768 |
+
+Timpul pe pas (s): 0 0.435; 1 0.449; 2 0.560; 3 0.565
