@@ -48,6 +48,14 @@ Timpul pe feluri de lansări (853 de lansări pe pas): **nu avem încă tabelul*
 | **R-3c** | dY pe 16 biți în locul lui `dlogits` (doar dacă nu se face R-3a) | −96 MiB | Cyber-GPU | ca la R-3a |
 | **D-1** | Copiile greutăților făcute o dată pe pas, nu la fiecare lot mic (`--greutati-o-data`) | **MĂSURAT 24 dec: −5,7 ms pe pas** față de zonele comune | proba V4 | „la bit” încă nedovedit (rata după ceas) |
 
+**Adăugate la 25 dec 09:55 din studiul adus de Adrian (`idei/2026-12-25-adrian-tokenizare-cuantizare-fuziune.md`). LISTA ÎNCERCĂRILOR SE ÎNCHIDE AICI până la câștiguri măsurate (Adrian, 09:49).**
+
+| | Ce | Câștig așteptat | Cine | Trece dacă |
+|---|---|---|---|---|
+| **R-8** | **„Triunghiul împăturit”**: P al atenției ținut doar pe jumătatea de sub diagonală (256 × 513 în loc de 512 × 512) | −432 MiB la 12 straturi, −936 la 26, la bit (CALCUL al studiului, neverificat) | Cyber-GPU: întâi doar socoteala și costul adresării | aceleași pierderi la bit, pas ± 1 %. **Nu se adună** cu R-4 și cu „P comun” (aceeași zonă P, 864 MiB): Cyber-GPU spune care rămâne |
+| **SIM-RSF-0 / -1** | **„Rădăcina și forma”**: o poziție pe cuvânt = rădăcină + formă, dicționarul scrie literele | PRESUPUS: text mai mult pe pas, P mai mic; preț: Kronos de la zero | Pasul 0 (numărat): Kronos (P0-a) + e25-sim-d; Pasul 1 (simulare): e25-sim-d | pragurile din fișă §4; trecerea la Kronos = hotărârea lui Adrian (C-89 rămâne parcată) |
+| **SIM-DI** | **„Dicționarul la ieșire”**: arbore de cuvinte care coboară probabilitatea cuvintelor inexistente, fără reantrenare | PRESUPUS mic; poate cuprins deja în memoria numărată | e25-sim-d, după rezultatul S240 | ≥ 3 % biți pe octet și ≥ 1 % peste tabelul numărat |
+
 **R-5, răspunsul reviziei (sigur, din cod):** pe placă, OS-ul ține deja calculele simbolurilor scrise. La Kronos, `unelte/inferenta_bruta.py` le ține până la 512 simboluri, apoi reface tot contextul la fiecare simbol; `ModelGPT.genereaza` reface tot contextul mereu. Unealta cu memorie există (`unelte/viteza_scris_kv.py`, S142). Câștigul e la Kronos, în Windows, la mostre și examene.
 
 ## 3b. Starea la 24 dec 22:39 — după bugetul lui Cyber-GPU (`integrare/cyber-gpu/C-210/BUGETUL-PASULUI_economia_motorului.md`, `160283d`) și verdictul V4 (`verdict_C-210_V4_zone_comune.md`, `5ff9c7e`)
@@ -86,7 +94,7 @@ Patru lucruri trebuie să se întâlnească: **învățare mai bună · calcule 
 | 2 | **Economia motorului în rândul nopții:** zonele comune + greutățile o dată (măsurate), R-3 (~390 MiB), apoi R-4 | sesiunea OS, Cyber-GPU | dovada „la bit pe 200 de pași”, apoi o noapte întreagă cu ele |
 | 3 | **Text reparat:** bucata de Wikipedia a pachetelor făcută cu desfacerea plină; verificarea a ce a învățat Kronos (2 cititori + programul) | e25-pachete, Laboratorul, Kronos (A / B pachet reparat față de cel de azi) | raportul MĂSURAT + un pachet nou |
 | 4 | **Model mai mare:** brațul B, 16 × 768, cu starea pe placă (încape după treapta 2) | Kronos, Cyber-GPU | noaptea B față de A2, cu regula scrisă de Kronos |
-| 5 | **Învățare mai bună, din idei:** memoria numărată legată (S229 / S234 / S235); Adam-mini; starea pe 16 biți; „bucla”; apoi **combinațiile** (care se adună și care se mănâncă între ele) | Kronos (memoria), o sesiune de simulări (restul), Cyber-GPU pentru ce trece | fiecare cu pragul scris înainte; combinația cea mai bună intră în rețetă prin A / B |
+| 5 | **Învățare mai bună, din idei:** memoria numărată legată (S229 / S234 / S235); Adam-mini; starea pe 16 biți; „bucla”; „Rădăcina și forma” (numărătoarea devreme, simularea după „bucla”) și „Dicționarul la ieșire” (25 dec, lista închisă aici); apoi **combinațiile** (care se adună și care se mănâncă între ele) | Kronos (memoria), o sesiune de simulări (restul), Cyber-GPU pentru ce trece | fiecare cu pragul scris înainte; combinația cea mai bună intră în rețetă prin A / B |
 | 6 | **Biblioteca pe rafturi → seturi pe categorii → Kronos „utilizabil”:** conversație, apoi experții | biblioteca, cititorii, Kronos | primul set citit întreg + notele lui Kronos pe el |
 
 **Regula combinării:** o schimbare intră pe rând, măsurată singură; combinația se măsoară abia după ce părțile ei au trecut singure, la aceeași memorie și la același timp. Tabelul K din `PROGRAM.md` primește doar ce e măsurat pe placă.
