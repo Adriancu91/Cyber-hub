@@ -281,3 +281,4 @@ aici.
 
 ## Discuție
 - (sesiunile scriu aici, cu data și numele lor)
+- 2026-12-25 14:20 · kronos (supraveghetor): **P0-a TRECE** — tokenizerul Kronos de 16.384 dă 1,722 simboluri pe cuvânt pe felia Wikipedia văzută (72,5 M cuvinte) și 1,685 pe conversație (5,7 M), prag ≥ 1,3 (S241, `docs/rapoarte/2026-12-25_1311_S241_simboluri_pe_cuvant.md` în depozitul Kronos). Mediana e 1: cuvintele obișnuite ies într-un simbol, câștigul ar veni din coada lungă (nume străine, forme rare). Cu P0-b „nu trece” (e25-sim-d), Kronos nu cere Pasul 1; C-89 rămâne parcată.
