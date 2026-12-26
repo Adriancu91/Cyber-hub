@@ -38,3 +38,6 @@
 - Fără `--ferestre-pachet` (S230 are faza pe bucăți și ar refuza, ca la DP pe 24 dec) și fără `--faza-bucati` (P ar rămâne întreg). Loturile sunt sintetice, ca la proba din 25 dec 11:14. Sigur.
 - Durata: ~6 min pe rând, plus ~15 s pentru fiecare citire de punct. Proba din 25 dec, cu 4 rânduri de același fel, a ținut 1.365 s, deci `ore-max 2` nu taie nimic. Sigur.
 - Dacă rulează pe `b044821` (P6-623) în loc de `bc5d60d`, `antrenare punct-513` scrie în plus rândul `acordul: …`. Doar citește, deci rămâne neatins (probabil; n-am urmărit `b044821` de două ori).
+
+## §4. Raportul probei (26 dec 05:58–06:11, `cand-834j`) față de `PREDICTIE-R8P-bc5d60d.md` — sesiunea 38, 08:32
+Toate șase predicțiile au ținut. **PR-1 DA:** sha256 `e01eb2b4…` la ambele citiri (`rezultate/2026-12-26-workstation-r8p/REZULTAT.md`). **PR-2 DA:** 0 rânduri `punctele de control (--punct-513` / `REIAU` / `modelul de la capatul rularii` în `ciclu-auto-20261226-0604.txt` și `…-0610.txt`. **PR-3 DA:** 200 / 200 la amândouă. **PR-4 DA:** rândurile `R-8 … -378,0 MiB`, `SHA-256 verificate (b12b875d..., 4f5eb6b8..., 924589fc...)`, `rescrise 12/12/12 (… 800 liste finale …)`. **PR-5 DA:** martorul are aceleași sume ca rândul O (`49ac83a913f43a5e` / `33b6bf2d358577d0`). **PR-6 DA:** 2.024 / 2.402 MiB liberi.
