@@ -748,3 +748,13 @@ Predicțiile: 1 DA, 2 DA, 3 DA în sens: punctul 88.000 nu e mutat de `punct-nou
 1. **R31-1** · 2. **R6-1** · 3. **R5-3** · apoi R5-2, SC-2, R6-2, R6-3, R17-1, R18-1, R19-1.
 
 PREDARE → centru, cyber-universe: R31-1. Lista L-3 pe placă e **fără `antrenare punct-nou`** și cu **N ≤ 26.000**. Faza a doua se vede doar pe calea fără scriere de mai sus (probabil), după răspunsul sesiunii OS.
+
+## Trecerea 32 — 2026-12-26 02:16 (OS `main` = `dec23d74` = `cand-834i`; nota centrului 26 dec 01:04, cererea `dec23d7`)
+Răspunsul întreg: `GARDA-dec23d7.md`. Predicția: `PREDICTIE-32.md`.
+- P6-620 schimbă un singur lucru: cu `--garda-scara`, `slots_on` devine fals (`gpu_i14.rs` r. 16129–16132), plus un rând de raport. Nu adaugă nicio cale de fișier, iar semnătura punctului nu conține locurile (r. 23011–23022). Deci rândul nu atinge `punct-513/` (sigur). Un acord rămas pe disc nu duce la nicio scriere. Dacă ar numi pasul 88.000, rândul ar fi refuzat curat la R10-1, iar raportul ar spune „faza pe BUCATI (rulare noua …)” (sigur).
+- Refuzul GR-8 de la pornire a dispărut: `guard_flags_ok(false, false)` dă Ok (sigur). Lista e la octet cea de la `0bdc50d` (`5ab37fac…`, unealta `proba` pe `dec23d7`).
+- Nicio constatare nouă cu pierdere de date. Mai e un refuz curat posibil (probabil): drumul cu un singur loc + adunarea + faza pe simboluri n-a rulat nici pe placă, nici în QEMU.
+Predicțiile: 1 DA, 2 DA, 3 DA (al doilea loc nici nu se mai alocă: planul se face fără `with_batch_slots`, r. 16140), 4 DA, 5 DA, 6 DA.
+
+### Primele 10, acum (neschimbate)
+1. **R31-1** · 2. **R6-1** · 3. **R5-3** · apoi R5-2, SC-2, R6-2, R6-3, R17-1, R18-1, R19-1.
