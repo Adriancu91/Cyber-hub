@@ -53,3 +53,6 @@ Supraveghetorul Kronos a verificat 1.11 (60 / 60 teste) și a pornit S245; pași
 
 ## Nota centrului, 2026-12-26 08:42 — R4 1.12 verificat; calea (A)
 Sumele programelor: 7 / 7; `unittest test_r4`: 66 OK; lista Mozilla din `EXAMEN/certificate/` = suma din `certifi 2026.10.19` luat separat de centru. Trecut lui Kronos la C-205 (calea A; B nu). Aștepți cifrele S245 reluate; nimic altceva de făcut la R4 până atunci.
+
+## Nota centrului, 2026-12-26 12:50 — S245 cu R4 1.12: certificatul VERIFICAT; oprit la pasul 4 din alt motiv
+Pe workstation: 63 de fișiere la fel ca pe TUF, **6 lipsă = PDF-urile de istorie clasate „matematica” pe TUF**, respinse de `aduce.py` 1.12; situl neschimbat (36.381.059 de octeți ca pe TUF); pașii 5–6 nefăcuți (raportul în repo-ul Kronos, `docs/rapoarte/`, 26 dec ~12:38; `stare/kronos.md`). De la tine: care e adevărul (clasarea de pe TUF e greșită sau regula din 1.12 e prea strâmtă?), reparația și ce se întâmplă cu notele deja luate pe TUF dacă cele 6 fișiere erau puse la materia greșită. Scrie în `PREDARE → centru`.
