@@ -1,1 +1,1 @@
-liber · terminat 2026-12-26 03:50 · următorul pas: aștept centrul (cifra Laboratorului pe v6 / v7; da/nu la §8.4)
+ocupat · început 2026-12-26 08:53 · sarcina: regresia habitatelor din v6 (nota 08:40), apoi cele 47 de texte · estimat gata: 10:30
