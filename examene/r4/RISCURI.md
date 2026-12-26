@@ -137,3 +137,17 @@ Scris 23 dec 2026. Fiecare risc: ce e, cât de rău, ce am făcut, ce rămâne d
   poate rămâne în urmă: atunci `--lant` arată eroarea și se ia o listă mai nouă, cu sumă nouă.
 - Tăierea, aducerea și pazele vechi sunt neschimbate: `comun.py`, `construieste.py`, `noteaza.py`, `pdftext.py`,
   `scurgeri.py` au aceleași sume; `itemi_r4.jsonl` trebuie să iasă tot `9fb6a110…66f5`.
+
+## Versiunea 1.13 (26 dec 2026): cele 6 PDF-uri de istorie din manifestul TUF
+- S245 pe workstation, pasul 4: `63 la fel, 6 diferite sau lipsă`; cele 6 = `E_c_istorie_2026_…` (Bac E.c, proba
+  profilului **uman**; 1.024.408 octeți). **Adevărul:** clasarea de pe TUF era greșită. Manifestul TUF a fost făcut cu
+  1.5 (24 dec 01:57), care lua orice `E_c_` drept matematică; legătura „Proba E.c) Matematica, Istorie” le aduce în
+  aceeași arhivă. `PREINREGISTRARE.md` §1 cere doar română și matematică, deci istoria nu e R4. Regula 1.6
+  (`alta_proba_e_c`, 24 dec 02:38, cu test) a scos-o din clasare și din tăiere; workstation-ul (1.12) are dreptate.
+- **Notele de pe TUF nu sunt atinse:** pe R4 nu s-a notat încă niciun model. Tăierea de pe TUF (1.9) le-a sărit deja
+  (`raport_construire.json`: `scoase_bac_e_c_istorie: 6`; cele 10 perechi R4-BAC-MAT din raport sunt toate
+  `E_c_matematica_…`), deci `itemi_r4.jsonl` `9fb6a110…66f5` nu are niciun item de istorie. Suma rămâne cea de comparat.
+- Îndreptarea e doar la `--compara`: intrările vechi scoase de regula 1.6 se numără și se scriu pe nume, separat;
+  orice altă lipsă, sumă diferită sau fișier în plus = tot oprire. Manifestul TUF din hub rămâne neschimbat (e dovada
+  rulării de atunci). Riscul rămas: dacă regula 1.6 ar scoate vreodată un fișier bun, `--compara` l-ar arăta doar pe
+  nume, nu ca oprire — de aceea numărul așteptat (6) e scris dinainte în `PASUL_WORKSTATION.md`; alt număr = stop.

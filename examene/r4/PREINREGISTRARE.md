@@ -13,6 +13,14 @@ pe TUF, 24 dec: 87 de grupuri tăiate, 65 la fel, R4-EN = 57). Fiecare regulă d
 cu predicția ei, **înaintea** rulării care a folosit-o (`EXAMEN/README.md`, „Raportul 1.6 … 1.9”). Versiunea de dinainte
 a acestui fișier: SHA-256 `8c0037b5…8ba7d`.
 
+**Adaos 26 dec 2026 (~15:00), tot ÎNAINTEA martorului** (nota centrului 26 dec 12:50): pe R4 încă **niciun model nu a fost
+notat**. La §6, compararea fișierelor (`aduce.py --compara`, 1.13) nu mai socotește „lipsă” cele **6** intrări din
+manifestul TUF pe care regula de la §1 (doar română și matematică; în cod `comun.alta_proba_e_c`, din 1.6) le scoate:
+`E_c_istorie_2026_…` (Bac, proba profilului uman), puse greșit la „matematica” de 1.5. Ele se scriu pe nume, separat;
+pe workstation trebuie să iasă **„63 la fel, 0 diferite sau lipsă” și „scoase … 6”**. Orice alt număr = stop.
+`itemi_r4.jsonl` rămâne `9fb6a110…66f5` (pe TUF istoria era deja sărită la tăiere). Versiunea de dinainte a acestui
+fișier: SHA-256 `d3e77219…7ee`.
+
 ## 1. Ce documente intră
 - Doar de pe `subiecte.edu.ro` (pagina ministerului), aduse de `program/aduce.py` pornind de la paginile din
   `EXAMEN/PORNIRE.json`; anii **2024, 2025, 2026**. Un an nou (2027) intră doar printr-o pre-înregistrare nouă.
