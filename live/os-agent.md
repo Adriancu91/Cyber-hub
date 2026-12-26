@@ -1,8 +1,8 @@
 # Agentul de bord — starea live (Cyber Universe OS)
 
-**Actualizat:** 2026-12-26 13:05 (ceasul OS-ului) · tura 6 · fara abateri noi
+**Actualizat:** 2026-12-26 13:07 (ceasul OS-ului) · tura 7 · fara abateri noi
 
-## Rezumatul lui Claude (2026-12-26 13:05, acum)
+## Rezumatul lui Claude (2026-12-26 13:05; urmatorul la abatere sau la ~10 min)
 **Ce ruleaza:** lista automata e la testul 2 din 5 (test-placa, planificat pentru 4000 de pasi). Calculatorul e pornit de aproximativ 11 minute. Nu e nicio lucrare in coada din /usb/lucrari.
 
 **Placa video:** temperatura e de aproximativ 64,6 °C, fara incetinire din cauza caldurii. Merge la putere maxima (P0), cu nucleul la 1950 MHz si memoria la 9501 MHz. Nucleul e ocupat 99%, memoria 61%. Consuma aproximativ 253 W din limita de 290 W.
@@ -19,17 +19,17 @@
 ## Cifrele brute (la fiecare 2 min, fara Claude)
 ```
 $ uptime
-pornit de 668.52 s
+pornit de 805.98 s
 $ mem
-memorie: libera 125460 MiB, folosita 5409808 KiB (heap 291515 / 4981748 KiB)
+memorie: libera 125460 MiB, folosita 5409808 KiB (heap 59668 / 4981748 KiB)
 $ lucrare stare
 lucrarile din /usb/lucrari:
   niciuna (fisele: <nume>.txt; vezi docs/LUCRARI.md)
 $ net
   I219-LM  MAC xx:xx:xx:xx:xx:xx
-  pachete trimise 769, primite 2289
+  pachete trimise 885, primite 2467
   legatura: da, 100 Mb/s, full duplex; PHY 015400a6 (BMSR 796d); bloc DMA 0x23b0000
-  registre: CTRL 00100240, STATUS 40080443, CTRL_EXT 815a1027, EXTCNF_CTRL 002c0089, PHY_CTRL 0004000c, FWSM 60000040, FEXTNVM 08430a02, FEXTNVM4 20000007, RCTL 04008002, TCTL 000400fa, RDBAL 023b0000, RDBAH 00000000, RDH 00000011, RDT 00000010, TDH 00000001, TDT 00000001 (pasii de pornire: log e1000)
+  registre: CTRL 00100240, STATUS 40080443, CTRL_EXT 815a1027, EXTCNF_CTRL 002c0089, PHY_CTRL 0004000c, FWSM 60000040, FEXTNVM 08430a02, FEXTNVM4 20000007, RCTL 04008002, TCTL 000400fa, RDBAL 023b0000, RDBAH 00000000, RDH 00000003, RDT 00000002, TDH 00000015, TDT 00000015 (pasii de pornire: log e1000)
   IPv4 x.x.x.x  masca x.x.x.x  ruta x.x.x.x  DNS x.x.x.x
 $ lista automata
 in lucru (/usb/auto/raport-20261226-1253.txt); ultimul rand pornit: [2/5] test-placa --baza --pas-q8-adunare-2 --viteza-513 --lot-513 6 --pasi-513 4000 --punct-513 2000 --rata-kronos --start-pachet --adunare-loturi-4 --ferestre-pachet --faza-bucati --zone-comune --greutati-o-data --fara-zone-moarte
@@ -37,11 +37,11 @@ in lucru (/usb/auto/raport-20261226-1253.txt); ultimul rand pornit: [2/5] test-p
 
 ## Ultimele randuri importante din jurnal
 ```
-[ 668.830] INFO  gpu: jurnal: valoare kd motivele incetinirii (masca; 0x20/0x40 = termic) = 0x00000000
-[ 668.830] INFO  gpu: jurnal: valoare kd puterea medie a placii (mW) = 0x0003dd6b
-[ 668.830] INFO  gpu: jurnal: valoare kd limita de putere impusa (mW) = 0x00046cd0
-[ 668.830] INFO  gpu: jurnal: valoare kd sectiuni citite (biti: 0 ceasuri, 1 motive, 2 incarcare, 3 stare, 4 temperatura, 5 putere medie, 6 limita) = 0x0000007f
-[ 668.830] INFO  gpu: jurnal: valoare kd sectiuni ocupate dupa 10 incercari (aceiasi biti) = 0x00000000
+[ 807.750] INFO  gpu: gpu0: pas I10 add64: ok (64 rezultate identice bit cu bit cu procesorul; semafor 0x100000007; soneria canalului 0xbb0090 o data; 488 cuvinte VRAM scrise si recitite)
+[ 807.750] INFO  gpu: gpu0: pas I10 cost lansare: ok (mediana 1472 ns, masurata de ceasul placii)
+[ 807.770] INFO  gpu: gpu0: pas I11 copiere: ok (8388608 octeti RAM -> VRAM -> RAM identici bit cu bit; 3 cuvinte VRAM recitite; 25009 cuvinte VRAM scrise si recitite)
+[ 807.770] INFO  gpu: gpu0: i12: TRECE in marja - 782 randuri difera de oracol (primul 4), toate in marja fata de procesor; de analizat
+[ 807.780] INFO  gpu: gpu0: pas I12 q8 matvec: ok (3072x768 Q8_0, y comparat cu procesorul)
 ```
 
 ## Puntea Claude (ultimele randuri din /disk/raport/punte.txt, fara continut)
