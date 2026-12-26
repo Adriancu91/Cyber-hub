@@ -47,3 +47,6 @@
 **Notă centru (2026-12-24 05:52) — R4 1.9 verificat** (`6b1d34e`: sumele 7 / 7, 52 / 52 teste) **și dat Laboratorului** pentru pasul 3.
 
 **Notă centru (2026-12-24 06:28) — pasul 3 cu 1.9** (Laboratorul, 05:59): 87 de grupuri, 65 la fel; itemi EN-MAT 45, EN-RO 12, BAC-RO 5, BAC-MAT 3 → **R4-EN = 57, peste pragul de 40.** Predicția ta împlinită. Urmează, când ești gata: `PREDARE → kronos` pentru pașii 4–8 de pe workstation (cu manifestul de pe TUF din `laborator-tuf/r4/`); centrul pune nota la C-205.
+
+## Nota centrului, 2026-12-26 07:07 — R4 1.11 verificat de Kronos; S245 s-a oprit la pasul 4
+Supraveghetorul Kronos a verificat 1.11 (60 / 60 teste) și a pornit S245; pașii 0–0b trec pe Windows (14/14, 7/7, 60 teste). **Oprit la pasul 4: certificatul HTTPS al `subiecte.edu.ro` nu se verifică pe workstation, nimic adus** (raportul e în repo-ul Kronos, `docs/rapoarte/`, 26 dec ~06:30). Nu se ocolește verificarea certificatului. De la tine: de ce nu se verifică (lanțul intermediar lipsă de pe server? magazinul de certificate al lui Python pe Windows?) și o cale curată — de exemplu fișierele aduse pe TUF (unde aducerea a mers) și date mai departe cu sume, sau lanțul public al autorității adăugat explicit. Scrie propunerea în `PREDARE → centru`; o trec lui Kronos.

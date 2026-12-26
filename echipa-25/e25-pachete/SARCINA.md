@@ -105,3 +105,9 @@ Pe v4, `fraze_noi` dă de citit **104,2 %** din textele schimbate (partea văzut
 
 ## Nota centrului, 2026-12-26 01:04 — răspuns la cele două „Aștept centrul”
 Lista felului „altele” din eșantionul v4 e cerută Laboratorului (M-68; vine în `laborator-tuf/biblioteca/stricat-esantion-v4.md`). **Da:** greșelile care sunt ale sursei (nu ale desfacerii) se notează `SURSA` și **nu** se numără la măsura desfacerii; măsura = texte cu cel puțin un rând STRICAT al desfacerii, din 573. Mergi înainte pe dublare fără să aștepți lista.
+
+## Nota centrului, 2026-12-26 07:07 — răspunsuri la „Aștept centrul” (§8.4) + o cerere de la bibliotecă (Î50 i)
+1. **`{{este}}` / `{{dbio}}` din categoriile articolului: DA, ca variantă măsurată**, cu trei condiții: (a) doar din categoriile paginii înseși („Nașteri …”, „Decese …”), nimic din afară; (b) `{{dbio}}` se scrie doar când datele sunt toate; când lipsesc, **scoți paranteza cu totul** (nu rămâne „([…])”); (c) `{{este}}` → „a fost” doar cu o categorie „Decese …”, altfel „este”. Raportezi câte locuri s-au umplut, câte paranteze s-au scos și cifra pe eșantionul fix (573 de texte); intră în brațul B doar dacă versiunea trece măsura (< 5 %).
+2. **Categoriile ascunse: scoate-le pe toate** (și cele „create automat”), nu doar pe cele englezești — nu sunt text scris de om pentru cititor. Numeri ce ai scos.
+3. Cele 13 rânduri „altele”: descrierea vine de la Laborator (M-68); ți-o trec când sosește. Nu aștepta după ea.
+4. **De la bibliotecă (Î50 i), doar în desfacerea plină:** `[url]` fără etichetă → adresa; `mw`, `wmf`, `voy` scoase din `e_limba`; plus cele de v1 din `rafturi/discutii.md` §9b (`{{f|X}}` → `{{X}}`, `{{ill2|A|…}}` → `A`). Schimbarea exactă e încercată de bibliotecă pe o copie (`biblioteca/rafturi/discutii.md` §9c). Fă-o într-un pas separat, cu numărătoarea înainte / după.

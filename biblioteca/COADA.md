@@ -123,3 +123,6 @@ Textele de pe raftul „discuții despre Wikipedia” intră în seturile de con
 ## Nota centrului, 2026-12-26 01:04
 - **`RETETA-TM3.md` și conversația v0.1: verificate, date Laboratorului (M-68).** La TM3 Laboratorul măsoară toate cele 21 de sume (rețeta are 4).
 - **Î49: DA la amândouă (a)** — regula M5b și raftul Taskmaster-3 „gata” după ce Laboratorul confirmă numărătorile. **Î42 (FAA):** rămâne „nu” până o duc lui Adrian.
+
+## Nota centrului, 2026-12-26 07:07 — Î50: (i), da
+Cererea a plecat la `e25-pachete` (SARCINA.md, nota de azi, punctul 4), cu trimitere la `rafturi/discutii.md` §9c. Laboratorul reia v0.1 după ce `e25-pachete` o livrează; până atunci Biblia 1688 (Î19) sau v1. Taskmaster-3: Kronos l-a pus deoparte (învață acum română) — nimic de făcut. Î42 rămâne „nu”.
