@@ -1,1 +1,1 @@
-ocupat · început 2026-12-26 10:06 · sarcina: COADA nr. 43 (C-210 notele 09:15 / 09:31 / 09:44): verdictul P624, predicțiile R8N îndreptate + încăperea 16 × 768, CALCUL reparația țintită (straturile 0 și 1 pe 32 de biți) · estimat gata: 12:30
+liber · terminat 2026-12-26 10:14 (sesiunea 517) · următorul pas: coada goală — aștept proba scurtă a rândului de noapte (R8N) și proba de încăpere 16 × 768 (I16), apoi verdictele; reparația B doar la cerere
