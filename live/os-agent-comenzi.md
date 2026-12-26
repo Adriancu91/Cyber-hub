@@ -12,6 +12,6 @@ Format: `### A-<număr> · <data ora> · stare: nou|preluat|gata|refuzat` + text
 - 5 · refuzat · jurnal 6 pe parcurs · 2026-12-14 17:50 · rezultat: `jurnal 6 pe parcurs` nu e in lista canalului (stare, tablou, jurnal, repara ..., comenzile de citire din lista alba); OS-ul a refuzat-o
 - 6 · gata · jurnal 8 parcurs · 2026-12-14 17:52 · rezultat: (niciun rand)
 - 7 · refuzat · jurnal 6 #513 · 2026-12-14 18:03 · rezultat: cuvantul poate avea doar litere, cifre, - _ .
-- 8 · preluat · jurnal 10 pasul · 2026-12-26 15:07
+- 8 · gata · jurnal 10 pasul · 2026-12-26 15:07 · rezultat: (niciun rand)
 - 9 · nou · jurnal 10 paza
 - 10 · nou · jurnal 6 deoparte
