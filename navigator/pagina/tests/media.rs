@@ -277,3 +277,13 @@ fn audio_data() {
 fn audio_decoder() {
     assert_eq!(run(include_str!("media/decodor-sunet.html")), ["ok 4"]);
 }
+
+#[test]
+fn an_element_heard_by_web_audio() {
+    assert_eq!(run(include_str!("media/element-auzit.html")), ["ok 3"]);
+}
+
+#[test]
+fn audio_encoder() {
+    assert_eq!(run(include_str!("media/codor-sunet.html")), ["ok 6"]);
+}

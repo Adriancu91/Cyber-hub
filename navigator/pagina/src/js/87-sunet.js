@@ -561,10 +561,11 @@ class MediaElementAudioSourceNode extends AudioNode {
     if (typeof e !== 'object' || e === null || !branded(e) || !['audio', 'video'].includes(S(e).local)) throw new TypeError('not an HTMLMediaElement');
     if (c.offline) throw new TypeError('not an AudioContext');
     if (S(e).heardBy) fail('InvalidStateError', 'The element has such a node already');
-    // (Films and songs are played by the page engine: what comes here is silence.)
-    prepare(c, 'constant', [], 0, 1);
+    // (The element's sound comes here, given by the film's side as it plays: 87-media.js `elementHeard`.)
+    prepare(c, 'feed', [], 0, 1);
     super(); adopt(this);
     S(this).element = e; S(e).heardBy = this;
+    X.elementHeard(S(e), c.cid, S(this).n);
   }
   get mediaElement() { return N_(this).element; }
 }

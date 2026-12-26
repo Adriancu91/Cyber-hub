@@ -69,14 +69,15 @@ function plan(s) {
     } else if (w.kind === 'decode') {
       s.queueSize--;
       dequeued(s);
-      // (The time of the stream: from its first chunk on, as the samples come; one that begins before 0 leaves out the delay.)
-      if (s.next === null) s.next = w.timestamp < 0 ? w.timestamp + Math.round(hMedia('audio skip', s.id) * 1e6) : w.timestamp;
+      // (The time of the stream: from its first chunk on, as the samples come. The decoder's delay (Opus pre-skip) is left
+      // out at the start; a stream that begins before 0 begins after it.)
+      if (s.next === null) { const k = hMedia('audio skip', s.id); s.next = w.timestamp < 0 ? w.timestamp + Math.round(k * 1e6) : w.timestamp; }
       const r = hMedia('audio decode', s.id, w.bytes.buffer);
       if (typeof r === 'string') return closeWith(s, new DOMException('The sound could not be decoded', 'EncodingError'));
       if (r === null) return;
       const [rate, channels, samples] = r;
       const frames = samples.byteLength / 4 / channels;
-      const data = new win.AudioData({ format: 'f32-planar', sampleRate: rate, numberOfFrames: frames, numberOfChannels: channels, timestamp: s.next, data: samples });
+      const data = new win.AudioData({ format: 'f32', sampleRate: rate, numberOfFrames: frames, numberOfChannels: channels, timestamp: s.next, data: samples });
       s.next += Math.round(frames / rate * 1e6);
       try { rApply(s.output, undefined, [data]); } catch (x) { win.reportError(x); }
     } else if (w.kind === 'flush') {

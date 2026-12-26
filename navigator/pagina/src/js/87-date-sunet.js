@@ -111,9 +111,22 @@ function copyTo(s, destination, options) {
   const view = viewOf(destination);
   if (view === null) throw new TypeError('The destination is not a BufferSource');
   if (view.byteLength < c.elements * size) throw new RangeError('The destination is too small');
+  const from = base(s.format), to = base(c.to), fromSize = SIZE[from];
+  // (Quick ways: the same sample type, a stretch of bytes as it is; floats from one layout to the other, as floats.)
+  if (from === to && (planar(s.format) === planar(c.to) || s.channels === 1)) {
+    const first = planar(s.format) ? c.plane * s.frames + c.offset : c.offset * s.channels;
+    view.set(s.bytes.subarray(first * size, (first + c.elements) * size));
+    return;
+  }
+  if (from === 'f32' && to === 'f32' && s.bytes.byteOffset % 4 === 0 && view.byteOffset % 4 === 0) {
+    const a = new Float32Array(s.bytes.buffer, s.bytes.byteOffset, s.bytes.byteLength >> 2), b = new Float32Array(view.buffer, view.byteOffset, view.byteLength >> 2);
+    const n = s.frames, k = s.channels;
+    if (planar(c.to)) { const st = planar(s.format) ? 1 : k, o = planar(s.format) ? c.plane * n : c.plane; for (let i = 0; i < c.count; i++) b[i] = a[o + (c.offset + i) * st]; }
+    else for (let i = 0; i < c.count; i++) for (let ch = 0; ch < k; ch++) b[i * k + ch] = a[ch * n + c.offset + i];
+    return;
+  }
   const src = new DataView(s.bytes.buffer, s.bytes.byteOffset, s.bytes.byteLength);
   const dst = new DataView(view.buffer, view.byteOffset, view.byteLength);
-  const from = base(s.format), to = base(c.to), fromSize = SIZE[from];
   const at = (ch, f) => (planar(s.format) ? ch * s.frames + f : f * s.channels + ch) * fromSize;
   if (planar(c.to)) {
     for (let i = 0; i < c.count; i++) write(dst, to, i * size, convert(read(src, from, at(c.plane, c.offset + i)), from, to));

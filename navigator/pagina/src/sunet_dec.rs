@@ -335,3 +335,155 @@ fn alaw(b: u8) -> f32 {
     let v = if b & 0x80 != 0 { t } else { -t };
     v as f32 / 32768.0
 }
+
+// ---------------------------------------------------------------------------------------------------------
+// The Opus encoder of WebCodecs (`AudioEncoder`, 87-codor-sunet.js), on the CELT encoder of `cyber_media`.
+
+/// One stream of Opus for `AudioEncoder`: the sound brought to 48 kHz, cut in 20 ms frames, so many frames to a packet.
+pub struct Encoder {
+    enc: cyber_media::opus::Encoder,
+    /// The rate of what comes in.
+    pub rate: f64,
+    pub channels: usize,
+    /// Samples at `rate` not used yet, one list per channel, and where we are between the first two.
+    inbuf: Vec<Vec<f32>>,
+    pos: f64,
+    /// At 48 kHz, interleaved, waiting for a whole frame.
+    pend: Vec<f32>,
+    /// Frames to a packet.
+    group: usize,
+    /// Frames made, waiting for their packet.
+    held: Vec<Vec<u8>>,
+    held_silent: bool,
+    /// Discontinuous transmission: a packet of only silence is not given out.
+    dtx: bool,
+    /// Something was given since the last flush (which then covers the decoder's delay too).
+    fresh: bool,
+}
+
+impl Encoder {
+    /// Frames of 120 << `lm` samples (2.5 … 20 ms), `group` of them to a packet (at most 120 ms).
+    pub fn new(rate: f64, channels: usize, bitrate: u32, lm: u8, group: usize, dtx: bool, vbr: bool) -> Option<Encoder> {
+        if !(rate >= 3000.0 && rate <= 384_000.0) || !(1..=2).contains(&channels) || lm > 3 || group == 0 || (group * 120) << lm > 5760 {
+            return None;
+        }
+        let mut enc = cyber_media::opus::Encoder::with_frame(channels as u8, bitrate, lm)?;
+        enc.vbr = vbr;
+        Some(Encoder { enc, rate, channels, inbuf: alloc::vec![Vec::new(); channels], pos: 0.0, pend: Vec::new(), group, held: Vec::new(), held_silent: true, dtx, fresh: false })
+    }
+
+    /// The OpusHead of the stream (RFC 7845 5.1), the `description` of its decoder.
+    pub fn head(&self) -> Vec<u8> {
+        let mut h = Vec::with_capacity(19);
+        h.extend_from_slice(b"OpusHead");
+        h.push(1);
+        h.push(self.channels as u8);
+        h.extend_from_slice(&(cyber_media::opus::DELAY as u16).to_le_bytes());
+        h.extend_from_slice(&(self.rate as u32).to_le_bytes());
+        h.extend_from_slice(&0i16.to_le_bytes());
+        h.push(0);
+        h
+    }
+
+    /// More samples, one list per channel (all of the same length). The packets made: `None` = one left out (DTX).
+    pub fn feed(&mut self, ch: &[Vec<f32>]) -> Vec<Option<Vec<u8>>> {
+        let c = self.channels;
+        let step = self.rate / 48_000.0;
+        self.fresh |= ch.first().is_some_and(|x| !x.is_empty());
+        for (b, x) in self.inbuf.iter_mut().zip(ch) {
+            b.extend_from_slice(x);
+        }
+        let n = self.inbuf.iter().map(Vec::len).min().unwrap_or(0);
+        loop {
+            let i = self.pos as usize;
+            if i >= n {
+                break;
+            }
+            let f = (self.pos - i as f64) as f32;
+            // (Between the last sample and one still to come: later.)
+            if f != 0.0 && i + 1 >= n {
+                break;
+            }
+            for k in 0..c {
+                let b = &self.inbuf[k];
+                let a = b[i];
+                self.pend.push(if f == 0.0 { a } else { a + (b[i + 1] - a) * f });
+            }
+            self.pos += step;
+        }
+        let used = (self.pos as usize).min(n);
+        for b in self.inbuf.iter_mut() {
+            b.drain(..used.min(b.len()));
+        }
+        self.pos -= used as f64;
+        self.frames(false)
+    }
+
+    /// The rest, made whole with silence (and enough to cover the decoder's delay); then it begins again.
+    pub fn flush(&mut self) -> Vec<Option<Vec<u8>>> {
+        let c = self.channels;
+        // (What is left between two samples: the last one.)
+        let n = self.inbuf.iter().map(Vec::len).min().unwrap_or(0);
+        if self.pos < n as f64 {
+            for k in 0..c {
+                self.pend.push(self.inbuf[k].get(self.pos as usize).copied().unwrap_or(0.0));
+            }
+        }
+        self.inbuf.iter_mut().for_each(Vec::clear);
+        self.pos = 0.0;
+        let out = self.frames(true);
+        self.fresh = false;
+        out
+    }
+
+    fn frames(&mut self, last: bool) -> Vec<Option<Vec<u8>>> {
+        let c = self.channels;
+        let step = self.enc.frame() * c;
+        let packet = step * self.group;
+        if last && self.fresh {
+            // (Whole packets, and the decoder's delay heard too.)
+            let have = self.pend.len() + self.held.len() * step;
+            let want = (have + cyber_media::opus::DELAY * c).div_ceil(packet) * packet;
+            self.pend.resize(want - self.held.len() * step, 0.0);
+        }
+        let mut out = Vec::new();
+        while self.pend.len() >= step {
+            let p = self.enc.encode(&self.pend[..step]);
+            self.held_silent &= self.enc.was_silent;
+            self.pend.drain(..step);
+            self.held.push(p);
+            if self.held.len() == self.group {
+                let frames = core::mem::take(&mut self.held);
+                let silent = core::mem::replace(&mut self.held_silent, true);
+                out.push(if silent && self.dtx { None } else { Some(pack(frames)) });
+            }
+        }
+        out
+    }
+}
+
+/// Frames of one configuration (each a whole packet of code 0) as one packet: as it is, or of code 3 (RFC 6716 3.2.5),
+/// with the lengths when they differ.
+fn pack(mut frames: Vec<Vec<u8>>) -> Vec<u8> {
+    if frames.len() == 1 {
+        return frames.pop().unwrap_or_default();
+    }
+    let toc = frames.first().and_then(|f| f.first()).copied().unwrap_or(0xF8);
+    let same = frames.iter().all(|f| f.len() == frames[0].len());
+    let mut p = alloc::vec![(toc & !3) | 3, frames.len() as u8 | if same { 0 } else { 0x80 }];
+    if !same {
+        for f in &frames[..frames.len() - 1] {
+            let n = f.len().saturating_sub(1);
+            if n < 252 {
+                p.push(n as u8);
+            } else {
+                p.push((252 + (n - 252) % 4) as u8);
+                p.push(((n - 252) / 4) as u8);
+            }
+        }
+    }
+    for f in &frames {
+        p.extend_from_slice(f.get(1..).unwrap_or(&[]));
+    }
+    p
+}

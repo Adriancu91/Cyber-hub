@@ -2,7 +2,7 @@
 //! samples that come out, a small block (128 frames) at a time. The rules of what scripts may ask are in `js/87-sunet.js`.
 
 use alloc::boxed::Box;
-use alloc::collections::BTreeMap;
+use alloc::collections::{BTreeMap, VecDeque};
 use alloc::rc::Rc;
 use alloc::vec;
 use alloc::vec::Vec;
@@ -442,6 +442,8 @@ enum Kind {
     Analyser { past: Vec<f32>, at: usize, size: usize, smooth: f64, spectrum: Vec<f32>, seen: u64 },
     /// `ScriptProcessorNode`: blocks of so many frames go to the script and come back.
     Script { size: usize, filled: usize, input: Vec<Vec<f32>>, output: Vec<Vec<f32>>, next: Vec<Vec<f32>>, outs: usize },
+    /// `MediaElementAudioSourceNode`: samples given from outside (a film's sound), played as they come.
+    Feed { data: Vec<VecDeque<f32>> },
     /// `AudioWorkletNode`: the script makes every block.
     Worklet { outs: Vec<usize>, ready: bool, given: Vec<Bus>, alive: bool },
 }
@@ -528,6 +530,7 @@ impl Audio {
         let (k, ins, outs, params) = match kind {
             "gain" => (Kind::Gain, 1, 1, vec![any(1.0)]),
             "constant" => (Kind::Constant, 0, 1, vec![any(1.0)]),
+            "feed" => (Kind::Feed { data: Vec::new() }, 0, 1, vec![]),
             "oscillator" => (Kind::Oscillator { wave: Rc::new(Wave { tables: vec![vec![0.0; TURN + 1]], pure: true }), phase: 0.0 }, 0, 1, vec![param(440.0, -nyquist, nyquist, false), param(0.0, -cents, cents, false)]),
             "buffer" => (
                 Kind::Buffer { sound: None, looped: false, from: 0.0, to: 0.0, place: 0.0, begun: false, offset: 0.0, length: None, played: 0.0 },
@@ -653,6 +656,30 @@ impl Audio {
             Kind::Buffer { sound, .. } => *sound = s,
             Kind::Convolver { echo } => *echo = s.filter(|s| !s.ch.is_empty()).map(|s| Box::new(make_echo(&s, normal, q, rate))),
             _ => {}
+        }
+    }
+    /// More samples for a feed node (one list per channel); `None` = what it has is forgotten.
+    pub fn feed(&mut self, id: u32, ch: Option<&[Vec<f32>]>) {
+        let most = (self.rate.clamp(1.0, 1e6) * 1.0) as usize;
+        let Some(Kind::Feed { data }) = self.nodes.get_mut(&id).map(|n| &mut n.kind) else { return };
+        let Some(ch) = ch else {
+            data.iter_mut().for_each(VecDeque::clear);
+            return;
+        };
+        if ch.is_empty() || ch.len() > 32 {
+            return;
+        }
+        if data.len() != ch.len() {
+            // (Another number of channels: from now on, these.)
+            *data = vec![VecDeque::new(); ch.len()];
+        }
+        for (d, c) in data.iter_mut().zip(ch) {
+            d.extend(c.iter().copied());
+            // (Nobody takes them, the context is stopped: the oldest go.)
+            if d.len() > most {
+                let k = d.len() - most;
+                d.drain(..k);
+            }
         }
     }
     pub fn set_curve(&mut self, id: u32, c: Option<Vec<f32>>) {
@@ -974,6 +1001,19 @@ impl Audio {
                     for (o, c) in out[0].ch.iter_mut().zip(&b.ch) {
                         for i in 0..q {
                             o[i] = c[i] * g[i];
+                        }
+                    }
+                }
+            }
+            Kind::Feed { data } => {
+                if data.iter().all(VecDeque::is_empty) {
+                    out[0] = Bus::quiet(data.len().max(1), q);
+                } else {
+                    out[0].fresh(data.len(), q);
+                    for (o, d) in out[0].ch.iter_mut().zip(data.iter_mut()) {
+                        let k = d.len().min(q);
+                        for (x, y) in o.iter_mut().zip(d.drain(..k)) {
+                            *x = y;
                         }
                     }
                 }

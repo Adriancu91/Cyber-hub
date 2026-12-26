@@ -87,6 +87,7 @@ const PRELUDE: &[&str] = &[
     include_str!("js/87-bucati.js"),
     include_str!("js/87-date-sunet.js"),
     include_str!("js/87-decodor-sunet.js"),
+    include_str!("js/87-codor-sunet.js"),
     include_str!("js/87-decodor.js"),
     include_str!("js/87-codor.js"),
     include_str!("js/87-webgl-nume.js"),
@@ -193,8 +194,14 @@ pub struct Bridge<P: Pagina> {
     vp8_enc: BTreeMap<u32, cyber_media::vp8::Encoder>,
     /// The films and sounds we play ourselves (the page engine did not know their file), by element.
     own: BTreeMap<Node, crate::filme::Film>,
+    /// The elements heard by a `MediaElementAudioSourceNode`: (context, node, cross-origin without CORS = silence).
+    ears: BTreeMap<Node, (u32, u32, bool)>,
+    /// The sound of a heard element that the page engine plays, decoded for the node.
+    twins: BTreeMap<Node, crate::filme::Film>,
     /// The sound decoders of `AudioDecoder` (87-decodor-sunet.js), by number.
     audio_dec: BTreeMap<u32, crate::sunet_dec::Decoder>,
+    /// The Opus encoders of `AudioEncoder` (87-codor-sunet.js), by number.
+    audio_enc: BTreeMap<u32, crate::sunet_dec::Encoder>,
     /// `CompressionStream` and `DecompressionStream` at work, and the last number given.
     packs: (BTreeMap<u32, Pack>, u32),
     /// The cleaning rules used last (65-curat.js), by number, and the parsers of the HTML that comes in pieces.
@@ -852,15 +859,60 @@ impl<P: Pagina + 'static> Bridge<P> {
             // Its sound, from where it was given up to a little ahead (called often while it plays).
             "own sound" => {
                 let Some(el) = node(a, 1) else { return V::Null };
-                let (now, rate) = (self.page.now_ms(), self.page.sound_rate());
+                let now = self.page.now_ms();
+                if let Some(&(c, n, foreign)) = self.ears.get(&el) {
+                    // (Heard by a node: the sound goes there, at the rate of its context, and nowhere else.)
+                    let Some(rate) = self.sounds.contexts.get(&c).map(|x| x.rate) else { return V::Null };
+                    let f = match self.own.get_mut(&el) {
+                        Some(f) => f,
+                        None => match self.twins.get_mut(&el) {
+                            Some(f) => f,
+                            None => return V::Null,
+                        },
+                    };
+                    if let Some((jumped, ch)) = f.sound_now(now, rate, 0.1) {
+                        let x = self.sounds.contexts.get_mut(&c);
+                        if let Some(x) = x {
+                            if jumped {
+                                x.feed(n, None);
+                            }
+                            if !foreign {
+                                x.feed(n, Some(&ch));
+                            }
+                        }
+                    }
+                    return V::Null;
+                }
+                let rate = self.page.sound_rate();
                 let Some(f) = self.own.get_mut(&el) else { return V::Null };
-                if let Some((jumped, ch)) = f.sound_now(now, rate) {
+                if let Some((jumped, ch)) = f.sound_now(now, rate, 0.2) {
                     if jumped {
                         self.page.stop_sound(OWN_SOUND | el);
                     }
                     self.page.play_sound(OWN_SOUND | el, rate, &ch);
                 }
                 V::Null
+            }
+            // A MediaElementAudioSourceNode hears [1]: [2] context, [3] node, [4] cross-origin (silence).
+            "heard" => {
+                let Some(el) = node(a, 1) else { return V::Null };
+                self.ears.insert(el, (num(a, 2) as u32, num(a, 3) as u32, flag(a, 4)));
+                if self.own.get(&el).is_some_and(|f| f.has_sound()) {
+                    self.page.stop_sound(OWN_SOUND | el);
+                }
+                V::Null
+            }
+            // The file [2] of a heard element that the page engine plays: its sound, decoded here → whether there is one.
+            "twin" => {
+                let (Some(el), Some(V::Bytes(b))) = (node(a, 1), a.get(2)) else { return V::Bool(false) };
+                let s = crate::sunet::own(b).or_else(|| self.page.decode_sound(b));
+                match s.and_then(|s| crate::filme::Film::of_sound(s.ch, s.rate)) {
+                    Some(f) => {
+                        self.twins.insert(el, f);
+                        V::Bool(true)
+                    }
+                    None => V::Bool(false),
+                }
             }
             // One frame for the VP8 decoder number [1] (made when first asked): [width, height, Y U V, shown], or why not.
             "vp8 decode" => {
@@ -898,13 +950,57 @@ impl<P: Pagina + 'static> Bridge<P> {
                 match d.packet(bytes(a, 2)) {
                     None => s("broken"),
                     Some(ch) if ch.first().is_none_or(Vec::is_empty) => V::Null,
-                    Some(ch) => V::List(alloc::vec![V::Number(d.rate), V::Number(ch.len() as f64), float_bytes(&ch.concat())]),
+                    // (Interleaved, as `f32`.)
+                    Some(ch) => {
+                        let n = ch[0].len();
+                        let mut v = Vec::with_capacity(n * ch.len());
+                        for i in 0..n {
+                            v.extend(ch.iter().map(|c| c.get(i).copied().unwrap_or(0.0)));
+                        }
+                        V::List(alloc::vec![V::Number(d.rate), V::Number(ch.len() as f64), float_bytes(&v)])
+                    }
                 }
             }
             "audio flush" => {
                 if let Some(d) = self.audio_dec.get_mut(&(num(a, 1) as u32)) {
                     d.flush();
                 }
+                V::Undefined
+            }
+            // The Opus encoders: a new one ([1] number, rate, channels, bits per second, frame size (120 << [5] samples),
+            // frames per packet, DTX, VBR) →
+            // its OpusHead, or null; samples ([2] the channels as f32, one after another) → the packets (null = left out);
+            // the rest; dropped.
+            "audio enc new" => {
+                let (id, rate, ch) = (num(a, 1) as u32, num(a, 2), num(a, 3) as usize);
+                match crate::sunet_dec::Encoder::new(rate, ch, num(a, 4).clamp(0.0, 1e9) as u32, num(a, 5).clamp(0.0, 9.0) as u8, num(a, 6) as usize, flag(a, 7), flag(a, 8)) {
+                    Some(e) => {
+                        let h = e.head();
+                        self.audio_enc.insert(id, e);
+                        V::Bytes(h)
+                    }
+                    None => V::Null,
+                }
+            }
+            "audio enc" | "audio enc flush" => {
+                let flush = text(a, 0) == "audio enc flush";
+                let Some(e) = self.audio_enc.get_mut(&(num(a, 1) as u32)) else { return V::Null };
+                let out = if flush {
+                    e.flush()
+                } else {
+                    let all = floats(a.get(2).unwrap_or(&V::Null));
+                    let c = e.channels;
+                    if all.len() % c != 0 {
+                        return V::Null;
+                    }
+                    let n = all.len() / c;
+                    let ch: Vec<Vec<f32>> = (0..c).map(|k| all[k * n..(k + 1) * n].to_vec()).collect();
+                    e.feed(&ch)
+                };
+                V::List(out.into_iter().map(|p| p.map_or(V::Null, V::Bytes)).collect())
+            }
+            "audio enc drop" => {
+                self.audio_enc.remove(&(num(a, 1) as u32));
                 V::Undefined
             }
             "audio drop" => {
@@ -1024,15 +1120,37 @@ impl<P: Pagina + 'static> Bridge<P> {
             what => {
                 if let Some(el) = node(a, 1) {
                     let now = crate::media::Playing { playing: flag(a, 2), at: num(a, 3), rate: num(a, 4), volume: num(a, 5) };
+                    let ear = self.ears.get(&el).copied();
                     if what != "now" {
                         self.drop_own(el);
-                    } else if self.own.contains_key(&el) {
+                    } else if self.own.contains_key(&el) || self.twins.contains_key(&el) {
                         let t = self.page.now_ms();
-                        if self.own.get_mut(&el).is_some_and(|f| f.told(Some(now.clone()), t) && f.has_sound()) {
-                            self.page.stop_sound(OWN_SOUND | el);
+                        let f = match self.own.get_mut(&el) {
+                            Some(f) => Some(f),
+                            None => self.twins.get_mut(&el),
+                        };
+                        if let Some(f) = f {
+                            let jumped = f.told(Some(now.clone()), t) && f.has_sound();
+                            // (At the end what was given still plays out; a pause or a jump stops it.)
+                            let ended = !now.playing && now.at >= f.duration - 1e-6;
+                            match ear {
+                                Some((c, n, _)) if jumped && !ended => {
+                                    if let Some(x) = self.sounds.contexts.get_mut(&c) {
+                                        x.feed(n, None);
+                                    }
+                                }
+                                Some(_) => {}
+                                None if jumped => self.page.stop_sound(OWN_SOUND | el),
+                                None => {}
+                            }
                         }
                     }
-                    self.page.media_state(el, (what == "now").then_some(&now));
+                    // (The sound of a heard element goes only to its node: the page engine plays it silent.)
+                    let mut told = now.clone();
+                    if ear.is_some() {
+                        told.volume = 0.0;
+                    }
+                    self.page.media_state(el, (what == "now").then_some(&told));
                 }
                 V::Null
             }
@@ -1044,6 +1162,12 @@ impl<P: Pagina + 'static> Bridge<P> {
         if let Some(f) = self.own.remove(&el) {
             if f.has_sound() {
                 self.page.stop_sound(OWN_SOUND | el);
+            }
+        }
+        self.twins.remove(&el);
+        if let Some(&(c, n, _)) = self.ears.get(&el) {
+            if let Some(x) = self.sounds.contexts.get_mut(&c) {
+                x.feed(n, None);
             }
         }
     }
@@ -3099,7 +3223,7 @@ impl<P: Pagina + 'static> Page<P> {
 
     /// The same, with the prelude kept in `cache` (first `None`) for the next pages: they start twice as fast.
     pub fn with_prelude(page: P, limits: Limits, cache: &mut Option<Prelude>) -> Result<Self, JsError> {
-        let mut engine = Engine::new(Bridge { page, hooks: BTreeMap::new(), selectors: Vec::new(), watch: 0, mirrors: false, targets: BTreeMap::new(), loose: Vec::new(), loose_mark: LOOSE, closed: 0, loose_groups: Vec::new(), hosts: BTreeMap::new(), shadows: BTreeMap::new(), focus: Rc::default(), maps: BTreeMap::new(), map_of: 0, drawings: Drawings::default(), shown: BTreeMap::new(), vp8: BTreeMap::new(), vp8_enc: BTreeMap::new(), own: BTreeMap::new(), audio_dec: BTreeMap::new(),
+        let mut engine = Engine::new(Bridge { page, hooks: BTreeMap::new(), selectors: Vec::new(), watch: 0, mirrors: false, targets: BTreeMap::new(), loose: Vec::new(), loose_mark: LOOSE, closed: 0, loose_groups: Vec::new(), hosts: BTreeMap::new(), shadows: BTreeMap::new(), focus: Rc::default(), maps: BTreeMap::new(), map_of: 0, drawings: Drawings::default(), shown: BTreeMap::new(), vp8: BTreeMap::new(), vp8_enc: BTreeMap::new(), own: BTreeMap::new(), ears: BTreeMap::new(), twins: BTreeMap::new(), audio_dec: BTreeMap::new(), audio_enc: BTreeMap::new(),
             sounds: Sounds::default(), feeds: Default::default(), rules: Default::default(), streams: Default::default(), packs: Default::default(), local: Local::default(), news: VecDeque::new(), marked: Vec::new(), apart: BTreeMap::new(), doubled: BTreeSet::new(), policed: false, work: Work::default() }, limits);
         let compiled = match cache {
             Some(p) => p.clone(),

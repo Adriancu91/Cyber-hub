@@ -110,6 +110,17 @@ impl Film {
         Some(f)
     }
 
+    /// Only a sound, decoded elsewhere (by the page engine): for a `MediaElementAudioSourceNode` that hears an element the
+    /// page engine plays.
+    pub fn of_sound(ch: Vec<Vec<f32>>, rate: f64) -> Option<Film> {
+        let len = ch.first().map_or(0, Vec::len);
+        if !(rate > 0.0 && rate.is_finite()) || len == 0 || ch.len() > 32 || ch.iter().any(|c| c.len() != len) {
+            return None;
+        }
+        let duration = len as f64 / rate;
+        Some(Film { file: Vec::new(), frames: Vec::new(), width: 0, height: 0, duration, decoder: cyber_media::vp8_dec::Decoder::new(), next: None, shown: None, rgba: Vec::new(), size: (0, 0), sound: Some((ch, rate)), state: None, sent: None, told: None })
+    }
+
     pub fn has_sound(&self) -> bool {
         self.sound.is_some()
     }
@@ -192,8 +203,7 @@ impl Film {
 
     /// The samples to give to the page engine now, at its rate: from where the sound was last given (or from `now`, after a
     /// jump) to a little ahead of `now`. `None` = nothing to give; `Some(true, …)` = what was given before must be forgotten.
-    pub fn sound_now(&mut self, now_ms: f64, out_rate: f64) -> Option<(bool, Vec<Vec<f32>>)> {
-        const AHEAD: f64 = 0.2;
+    pub fn sound_now(&mut self, now_ms: f64, out_rate: f64, ahead: f64) -> Option<(bool, Vec<Vec<f32>>)> {
         let (ch, rate) = self.sound.as_ref()?;
         let (p, _) = self.state.as_ref()?;
         if !p.playing || p.rate <= 0.0 || !p.rate.is_finite() || !(out_rate > 0.0) {
@@ -203,14 +213,16 @@ impl Film {
         let at = self.now(now_ms);
         let (from, jumped) = match self.sent {
             Some(s) if (s - at).abs() < 0.5 && s >= at - 0.05 => (s, false),
-            _ => (at, self.sent.is_some()),
+            // (From a whole sample of the file, as a player begins.)
+            _ => (cyber_js::numbers::floor(at * rate + 0.5) / rate, self.sent.is_some()),
         };
-        let to = (at + AHEAD * p.rate).min(self.duration);
+        let to = (at + ahead * p.rate).min(self.duration);
         if to <= from {
             return None;
         }
         // Output samples for the stretch of film from..to, played at `p.rate`.
-        let n = (((to - from) / p.rate) * out_rate) as usize;
+        // (Rounding in the seconds must not lose the last sample.)
+        let n = (((to - from) / p.rate) * out_rate + 1e-6) as usize;
         if n == 0 {
             return None;
         }
@@ -223,6 +235,9 @@ impl Film {
                 (0..n)
                     .map(|k| {
                         let x = from * rate + k as f64 * step;
+                        // (Whole samples stay whole: what the seconds lose in rounding is not a sample more.)
+                        let r = cyber_js::numbers::floor(x + 0.5);
+                        let x = if (x - r).abs() < 1e-6 { r } else { x };
                         let i = x as usize;
                         let t = (x - i as f64) as f32;
                         let a = if i < len { c[i] } else { 0.0 };
