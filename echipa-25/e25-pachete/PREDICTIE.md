@@ -1346,3 +1346,11 @@ din `header1` doar tabelul (de la `{|`), din `Ajutor` doar `{{…/footer}}`, `fo
 Prezic: (1) testul nou trece (o listă mică inventată → rânduri „Nume | Denumire provizorie | …”); (2) pe arhivă: 1.150–1.700 de
 articole schimbate; rânduri cu `||` 121.231 → sub 8.000; (3) `[…]` aproape neschimbat (±500); dublări ±50; (4) `plin_date.rs`:
 intrările vechi la octet aceleași (doar adăugări); (5) desfacerea veche la octet (`2815edc2…`); (6) testele vechi trec.
+### Rezultatele, scrise după probe, 26 dec ~21:55 (`SEMNE.md` §16; predicția e din commitul `a62e3ce7e`, 21:26 — ora „~21:32” de sus e greșită)
+- (1) ✓ testul nou trece (lista mică → capul și rândurile, fără `||`), din prima.
+- (2) ✓ articole schimbate: **1.266** (prezis 1.150–1.700); rânduri cu `||`: 121.231 → **5.375** (prezis sub 8.000), planete: 0.
+- (3) ✓ `[…]`: −37 (±500); dublări: 0 (±50).
+- (4) ✓ `plin_date.rs`: intrările vechi la octet aceleași (doar adăugări; 2 nume ies din `RANDURI`, fiindcă au devenit piese).
+- (5) ✓ desfacerea veche la octet aceeași (`2815edc2…`, refăcută aici). (6) ✓ testele vechi trec (doar numele versiunii).
+- N-am prezis: **cele 300 de pagini-index** („Lista planetelor minore: 5001–6000”, `header1|main=yes`, doar subpagini
+  transcluse): prima rulare le strica într-un rând fără sens; le-am pus paza (rămân ca la v14) și am refăcut rularea.

@@ -516,7 +516,7 @@ rulare, fără paza „alături”: `6843001e…`). Discuțiile: 9.230 de fire, 
 frază, „un anonim din Bosnia și Herțegovina”), `fire.jsonl` v12 `640c8289…` refăcut, v13 `8eab93c3…`. `cargo test`: 290 / 0 / 4.
 ### 14.4 Ce n-a făcut v13 (găsit, pentru centru)
 - Cheia de sortare ascunsă `<span style="display:none">…</span>` e scrisă ca text de toate versiunile (de aici 3 din dublări). **Făcut în v14 (§15).**
-- În unele tabele refuzate rămâne marcajul `||` („| Webb||Regatul Unit||13”, Doi ani de vacanță): neatins de v13, de la v1.
+- În unele tabele refuzate rămâne marcajul `||` („| Webb||Regatul Unit||13”, Doi ani de vacanță): neatins de v13, de la v1. **Listele planetelor minore (115.074 de rânduri din 121.231): făcut în v15 (§16).**
 - Decorațiile din infocasete ies „Italia Ordinul de Merit al Republicii Italiene” — așa arată și pagina (steag + nume + ordin).
 ### 14.5 Ce aștept pe eșantion (SOCOTIT, nu măsurat)
 v13 atinge 0,51 % din articole: pe cele 573 de texte, cam 3 schimbate, cele mai multe tabele; Handbal 2023 rămâne `SURSA`
@@ -561,3 +561,44 @@ Discuțiile: 9.230 de fire, aceleași id-uri, **1** fir cu alt text (un spațiu 
 ### 15.4 Ce aștept pe eșantion (SOCOTIT, nu măsurat)
 v14 atinge 0,04 % din articole: pe cele 573 de texte, cam 0–1 schimbat. Nu schimbă socoteala din §13.4 (15 / 573 = 2,6 %).
 Pentru cititori: o celulă goală unde sursa avea doar cheia de sortare ascunsă e cum arată pagina, nu STRICAT.
+
+## 16. `plin v15` — listele planetelor minore și etichetele `<noinclude>` / `<onlyinclude>`, §14.4 (al doilea punct)
+Predicția: `PREDICTIE.md` (commitul `a62e3ce7e`, înaintea codului). Cifrele: `semne_plin_v15_20261201.json`. SIMULARE pe procesor.
+### 16.1 Ce am găsit (ieșirea v14 și wikitextul brut, numărat înaintea codului)
+**121.231** de rânduri cu marcaj `||` rămas, în 1.613 articole; **115.074** în cele **1.150** de pagini „Lista planetelor
+minore/…”. Pagina își deschide tabelul cu `<noinclude>{{List of minor planets/header1}}</noinclude>` și îl închide cu
+`{{…/Helper|N}}` (redirecționare spre „Format:Lista planetelor minore/Ajutor”, care scrie `{{…/footer}}` = `|}`, un navigator
+cu `#expr` și o categorie). Șabloanele nu erau piese de tabel, iar `{|` venit din ele n-ar fi stat la început de rând.
+### 16.2 Ce face v15 (`src/plin_v15.rs`; `proba/plin_date.py` → `src/plin_date.rs`; `src/plin_piese.rs`; test `v15_*`, 1 nou)
+- **(a)** În desfacerea plină, etichetele `<noinclude>` / `<onlyinclude>` (doar etichetele) se scot înaintea șabloanelor: când
+  pagina e citită direct, ele nu schimbă ce se vede. `<includeonly>` (84 de articole) nu e atins — de lămurit (§16.4).
+- **(b)** Trei piese noi, luate din paginile arhivei de `plin_date.py`, **doar partea de tabel**: din `header1` tabelul (de la
+  `{|`; fraza de navigare cu `{{PAGENAME}}` și căsuța de căutare nu sunt text de articol), din `Ajutor` doar `{{…/footer}}`,
+  `footer` întreg; plus 6 redirecționări. `plin_date.rs`: intrările vechi la octet aceleași; din `RANDURI` ies cele 2 nume
+  de `footer` (acum piese).
+- **(c)** Paza paginilor-index: `{{…/header1|main=yes}}` (300 de pagini „Lista planetelor minore: 5001–6000” …) nu se pune.
+  Paginile acestea sunt făcute **doar** din subpagini transcluse (`{{:Lista planetelor minore/5001–5100}}`), care sunt
+  articole separate în arhivă; prima rulare le punea capul și ieșea un rând fără sens („Nume 5001–5100 editare […] | …”). Rămân
+  ca la v14 (marcaj); propunerea mea e să fie scoase din pachete (vezi Blocaje în stare).
+### 16.3 MĂSURAT pe toată arhiva (551.002 articole), v14 → v15
+| | v14 | v15 |
+|---|---|---|
+| articole cu alt text | — | **1.266** (1.150 de liste de planete + 116 cu `<noinclude>` / `<onlyinclude>`) |
+| rânduri cu marcaj `\|\|` / articole | 121.231 / 1.613 | **5.375 / 425** (planete: 0) |
+| `semne`: texte cu semne / dublări „X X” / `[…]` | 33.090 / 71.469 / 666.460 | 33.092 / 71.469 / 666.423 |
+| rânduri cu „ \| ” în față / celule goale | 16.774 / 179.023 | 16.769 / 179.023 |
+O listă de planete iese acum: „Nume | Denumire provizorie | Data descoperirii | Locul descoperirii | Descoperitor(i)” și câte un
+rând „39401 - | 7572 P-L | 27 septembrie 1960 | Palomar | C. J. van Houten, …”. Am citit 14 din cele 116 articole schimbate în
+afara planetelor (luate la întâmplare): tabele de clasament și de episoade care ieșeau ca marcaj (`! style=…| Nr. în serial`,
+`|}` singur) ies acum ca rânduri; nicio bucată de text pierdută. Tabelele de episoade („Supernatural (sezonul 2)”, „Hell on
+Wheels”) ies doar cu capul: rândurile lor vin din `{{Episode list}}`, care lipseau și la v14 (§16.4).
+Versiunea: `desfacere` = `pachet_kronos::plin v15 …`; pe arhiva 20261201, `desface --plin` → SHA-256 **`d472a956…`** (prima
+rulare, fără paza (c): `6bb188ab…`). Desfacerea veche refăcută aici: la octet aceeași (`2815edc2…`). Discuțiile: 9.230 de fire, `fire.jsonl` la octet ca la v14
+(`9d176b1b…`).
+### 16.4 Ce n-a făcut v15 (găsit, pentru centru)
+- Cele 300 de pagini-index ale planetelor minore: fără text propriu (doar transcluderi); de scos din pachete sau marcate.
+- `{{Episode list}}`: rândurile tabelelor de episoade lipsesc (v1–v15). `<includeonly>`: conținutul ar trebui să nu se vadă.
+- Rămân 5.375 de rânduri cu `||` în 425 de articole (tabele refuzate din alte pricini).
+### 16.5 Ce aștept pe eșantion (SOCOTIT, nu măsurat)
+v15 atinge 0,23 % din articole, aproape toate liste de planete; pe cele 573 de texte, cam 1 schimbat. Socoteala din §13.4
+rămâne 15 / 573 (2,6 %).

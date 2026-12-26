@@ -459,12 +459,27 @@ pub const PIESE: &[(&str, &str)] = &[
 {{#if: {{{Event|}}} | !Eveniment | }}
 {{#if: {{{NotesOff|}}} | | !Note }}
 |-"###),
+    (r###"Lista planetelor minore/header1"###, r###"{| class="wikitable sortable"
+! Nume
+! [[Denumire provizorie|Denumire <br>provizorie]]
+! Data descoperirii
+! Locul descoperirii
+! Descoperitor(i)
+|-"###),
+    (r###"Lista planetelor minore/Ajutor"###, r###"{{Lista planetelor minore/footer}}"###),
+    (r###"Lista planetelor minore/footer"###, r###"|}"###),
 ];
 
 /// redirecționări spre șabloanele din [`PIESE`] (nume → țintă)
 pub const PIESE_ALIAS: &[(&str, &str)] = &[
     (r###"!)"###, r###"End"###),
     (r###"End box"###, r###"End"###),
+    (r###"List of asteroids/Helper"###, r###"Lista planetelor minore/Ajutor"###),
+    (r###"List of asteroids/footer"###, r###"Lista planetelor minore/footer"###),
+    (r###"List of asteroids/header1"###, r###"Lista planetelor minore/header1"###),
+    (r###"List of minor planets/Helper"###, r###"Lista planetelor minore/Ajutor"###),
+    (r###"List of minor planets/header1"###, r###"Lista planetelor minore/header1"###),
+    (r###"Lista planetelor minore/Helper"###, r###"Lista planetelor minore/Ajutor"###),
     (r###"Start box"###, r###"S-start"###),
     (r###"Succession box"###, r###"Cutie succesiune"###),
 ];
@@ -717,12 +732,10 @@ pub const RANDURI: &[&str] = &[
     r###"Linie de metrou din Budapesta"###,
     r###"Linie pictură"###,
     r###"Linie sculptură"###,
-    r###"List of asteroids/footer"###,
     r###"ListEntry/Song"###,
     r###"Lista episoadelor Prison Break sezonul 1"###,
     r###"Lista episoadelor Prison Break sezonul 2"###,
     r###"Lista planetelor minore/List footer"###,
-    r###"Lista planetelor minore/footer"###,
     r###"Listă subdiviziuni sfîrșit (ghid)"###,
     r###"ListăCulori A"###,
     r###"ListăCulori L"###,

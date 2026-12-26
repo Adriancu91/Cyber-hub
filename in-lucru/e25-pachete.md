@@ -1,1 +1,1 @@
-ocupat · început 2026-12-26 20:53 · sarcina: cheia de sortare ascunsă display:none (SEMNE.md §14.4) + ce a venit de la Laborator · estimat gata: 22:15
+liber · terminat 2026-12-26 21:57 · următorul pas: măsura Laboratorului pe v12–v15, apoi {{Episode list}} și <includeonly> (SEMNE.md §16.4)

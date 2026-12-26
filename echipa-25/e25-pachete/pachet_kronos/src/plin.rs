@@ -20,13 +20,13 @@ use crate::wikitext;
 pub use crate::plin_piese::tara;
 
 /// Ce scriu programele la `desfacere` când folosesc desfacerea plină.
-pub const DESFACERE_PLIN: &str = "pachet_kronos::plin v14 (TABELE-SABLOANE.md, peste wikitext v1; formule: gol)";
+pub const DESFACERE_PLIN: &str = "pachet_kronos::plin v15 (TABELE-SABLOANE.md, peste wikitext v1; formule: gol)";
 
 /// Ce scriu programele la `desfacere` pentru felul de formule ales (`--formule gol|latex`, nota centrului 25 dec 03:41).
 pub fn desfacere_plin(f: Formule) -> &'static str {
     match f {
         Formule::Gol => DESFACERE_PLIN,
-        Formule::Latex => "pachet_kronos::plin v14 (TABELE-SABLOANE.md, peste wikitext v1; formule: latex)",
+        Formule::Latex => "pachet_kronos::plin v15 (TABELE-SABLOANE.md, peste wikitext v1; formule: latex)",
     }
 }
 
@@ -57,8 +57,8 @@ impl Formule {
 pub fn desfacere_plin_opt(o: Optiuni) -> &'static str {
     match (o.formule, o.cod) {
         (f, false) => desfacere_plin(f),
-        (Formule::Gol, true) => "pachet_kronos::plin v14 (TABELE-SABLOANE.md, peste wikitext v1; formule: gol; cod: pastrat)",
-        (Formule::Latex, true) => "pachet_kronos::plin v14 (TABELE-SABLOANE.md, peste wikitext v1; formule: latex; cod: pastrat)",
+        (Formule::Gol, true) => "pachet_kronos::plin v15 (TABELE-SABLOANE.md, peste wikitext v1; formule: gol; cod: pastrat)",
+        (Formule::Latex, true) => "pachet_kronos::plin v15 (TABELE-SABLOANE.md, peste wikitext v1; formule: latex; cod: pastrat)",
     }
 }
 
@@ -192,6 +192,8 @@ pub struct Desfacut {
     pub tari_cod_alaturi: usize,
     /// v14 (`plin_v14`, `../SEMNE.md` §15): etichetele ascunse (`display:none`, `visibility:hidden`) scoase cu tot conținutul
     pub ascunse: crate::plin_v14::Ascunse,
+    /// v15 (`plin_v15`, `../SEMNE.md` §16): etichetele `<noinclude>` / `<onlyinclude>` scoase înaintea șabloanelor
+    pub etichete_includere: usize,
 }
 
 #[derive(Clone, Copy, Debug, PartialEq, Eq)]
@@ -2244,6 +2246,9 @@ pub fn desface_plin_opt(w: &str, opt: Optiuni) -> Desfacut {
     // v14 (`SEMNE.md` §14.4): ce pagina nu arată (cheile de sortare `display:none`, `visibility:hidden`) nu intră în text
     let mut ascunse = crate::plin_v14::Ascunse::default();
     let t = crate::plin_v14::fara_ascunse(&t, &mut ascunse);
+    // v15 (`SEMNE.md` §16): `<noinclude>{{…/header1}}</noinclude>` — `{|` pus de piesă trebuie să ajungă la început de rând
+    let mut etichete_includere = 0;
+    let t = crate::plin_v15::fara_etichete_includere(&t, &mut etichete_includere);
     let t = formule(&t, fel);
     // v11 (M-70, „punct dublat după valori”): `196 p.<ref …/>.` se vede „196 p.[1].”; fără notă ar rămâne „p..”
     let t = punct_dupa_note(&t, &mut st);
@@ -2384,6 +2389,7 @@ pub fn desface_plin_opt(w: &str, opt: Optiuni) -> Desfacut {
         tari_cod: st.tari_cod,
         tari_cod_alaturi: st.tari_cod_alaturi,
         ascunse,
+        etichete_includere,
     }
 }
 

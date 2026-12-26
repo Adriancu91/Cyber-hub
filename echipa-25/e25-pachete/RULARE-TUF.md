@@ -529,3 +529,23 @@ arată pagina, nu STRICAT; „Câștigător” în loc de „Câștigătoare” 
 |---|---|
 | `articole_plin_v14.jsonl`, `fire_plin_v14/*`, `de_citit_v14/*` | TUF |
 | `semne_v14.json`, `masura_v14.json`, `fire_plin_v14/manifest.json`, `de_citit_v14_sumar.json` (doar numere și sume) | **hub** |
+
+## X. Desfacerea plină v15 — listele planetelor minore, `<noinclude>` / `<onlyinclude>` (26 dec 2026, `SEMNE.md` §16)
+Aceleași variabile ca la E și O3. v15 schimbă **1.266** articole față de v14 (1.150 de liste de planete) și **0** fire de discuție; desfacerea veche
+rămâne la octet (`2815edc2…`). ~7 min articolele, ~3 min discuțiile.
+```sh
+cd $P && git -C $H pull --ff-only && cargo build --release --offline --bin desface --bin discutii --bin semne_stricaciuni --bin fraze_noi
+cargo test --release --offline --test plin --test discutii           # trebuie: 81 + 7 (1 la cerere)
+# X1. articolele cu v15; pe arhiva 20261201 trebuie: v14 88fe45a8…, v15 d472a956…
+$R $P/target/release/desface --plin $A > $D/articole_plin_v15.jsonl
+$R $P/target/release/semne_stricaciuni $D/articole_plin_v14.jsonl $D/articole_plin_v15.jsonl > $D/semne_v15.json
+# X2. discuțiile; trebuie: fire.jsonl 9d176b1b… (la octet ca v14: niciun fir schimbat)
+$R $P/target/release/discutii --arhiva $A --sha256-sursa $S --desfacere plin --formule latex --cod pastrat --iesire $D/fire_plin_v15
+# X3. eșantionul: aceleași 12 felii, doar frazele schimbate față de textele citite (ca la W4), cu articole_plin_v15.jsonl
+```
+Cititorii: o listă de planete minore iese acum ca tabel („39401 - | 7572 P-L | 27 septembrie 1960 | Palomar | …”); cele 300 de
+pagini „Lista planetelor minore: …” (doar subpagini transcluse) rămân marcaj, ca la v14 — sunt de scos, nu de citit.
+| ieșire | unde |
+|---|---|
+| `articole_plin_v15.jsonl`, `fire_plin_v15/*`, `de_citit_v15/*` | TUF |
+| `semne_v15.json`, `fire_plin_v15/manifest.json`, `de_citit_v15_sumar.json` (doar numere și sume) | **hub** |

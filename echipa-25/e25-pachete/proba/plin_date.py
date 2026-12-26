@@ -55,6 +55,15 @@ for n in ALESE:
     if b is None:
         continue
     piese.append((n, corp(b)))
+# v15 (SEMNE.md §16): listele planetelor minore (1.150 de pagini). Din aceste trei pagini luăm doar partea de tabel: fraza
+# de navigare cu {{PAGENAME}}, căsuța de căutare, navigatorul (cere #expr) și categoria puse de șablon nu sunt text de articol
+TAIATE = [
+    ('Lista planetelor minore/header1', lambda x: x[x.index('\n{|') + 1:]),
+    ('Lista planetelor minore/Ajutor', lambda x: re.match(r'\s*(\{\{Lista planetelor minore/footer\}\})', x).group(1)),
+    ('Lista planetelor minore/footer', lambda x: x),
+]
+for n, taie in TAIATE:
+    piese.append((n, taie(corp(sab[tinta(n)]))))
 alias = {a: tinta(a) for a in red if tinta(a) in [p[0] for p in piese]}
 print('/// (numele șablonului, corpul inclus); numele cu prima literă mare, ca la [`crate::plin::nume`]')
 print('pub const PIESE: &[(&str, &str)] = &[')

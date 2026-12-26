@@ -30,6 +30,11 @@ pub fn piesa(n: &str) -> Option<&'static str> {
     PIESE.iter().find(|(a, _)| *a == n).map(|x| x.1)
 }
 
+/// Numele șablonului-piesă după redirecționări (`List of asteroids/header1` → `Lista planetelor minore/header1`).
+fn tinta(n: &str) -> &str {
+    PIESE_ALIAS.iter().find(|(a, _)| *a == n).map_or(n, |x| x.1)
+}
+
 /// Numele țării pentru cheia unui steag (`ROU`, `România`, `Iceland` …), după paginile „Country data …”.
 pub fn tara(cheie: &str) -> Option<&'static str> {
     let k = nume(cheie);
@@ -407,6 +412,11 @@ fn pune(s: &str, adanc: usize) -> (String, usize) {
         let inner = &x[2..x.len() - 2];
         let Some(corp) = piesa(&nume(inner)) else { continue };
         let args = argumente(inner);
+        // v15 (`../SEMNE.md` §16): pagina-index a planetelor minore (`header1|main=yes`) e făcută doar din subpagini
+        // transcluse (`{{:Lista planetelor minore/5001–5100}}`, articole separate în arhivă): rămâne ca la v14
+        if tinta(&nume(inner)) == "Lista planetelor minore/header1" && args.iter().any(|(k, _)| k == "main") {
+            continue;
+        }
         let mut e = expandeaza(corp, &args);
         if adanc + 1 < ADANC {
             let (e2, k) = pune(&e, adanc + 1);

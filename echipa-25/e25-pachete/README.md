@@ -197,3 +197,8 @@ let pachet = pachet_kronos::reteta::pachet_os(&intrare /* rezultat.json, harta, 
   imbricare; neînchise pe rând = neatinse. Arhiva: 203 articole, 5.073 etichete, dublări 71.474 → 71.469, 13 celule goale ca pe
   pagină; `desface --plin` → `88fe45a8…`. `src/plin_v14.rs`, `examples/masura_v14.rs`, `tests/plin.rs` (`v14_*`),
   `RULARE-TUF.md` §W, `semne_plin_v14_20261201.json`.
+- **`plin v15` — listele planetelor minore** (`SEMNE.md` §16; §14.4): `{{…/header1}}` / `{{…/Helper}}` ca piese de tabel (doar
+  partea de tabel din paginile arhivei, `proba/plin_date.py`), etichetele `<noinclude>` / `<onlyinclude>` scoase înaintea
+  șabloanelor, paza paginilor-index (`main=yes`). Arhiva: 1.266 articole, rânduri cu `||` 121.231 → 5.375; `desface --plin` →
+  `d472a956…`; desfacerea veche la octet. `src/plin_v15.rs`, `tests/plin.rs` (`v15_*`), `RULARE-TUF.md` §X,
+  `semne_plin_v15_20261201.json`.

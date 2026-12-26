@@ -914,3 +914,20 @@ fn v14_div_de_traducere_semn_invizibil_imbricare_si_refuz() {
     assert_eq!(d.text, "Nume cheie\nRest.");
     assert_eq!((d.ascunse.scoase, d.ascunse.refuzate), (0, 1));
 }
+
+#[test]
+fn v15_listele_planetelor_minore_sunt_tabele() {
+    // SEMNE.md §16: 115.074 de rânduri „| 2001 Einstein || 1973 EB || …” în 1.150 de pagini; tabelul e deschis de
+    // `{{List of minor planets/header1}}` (între `<noinclude>`) și închis de `{{…/Helper|N}}`
+    let w = "<noinclude>{{List of minor planets/header1}}</noinclude>\n|-\n| [[1901 Moravia]] || 1972 AD || 14 ianuarie 1972 || [[Observatorul din Hamburg|Hamburg-Bergedorf]] || [[Luboš Kohoutek|L. Kohoutek]]\n|-\n| [[1902 Exemplu]] || {{mp|1972 HU|1}} || 18 aprilie 1972 || Nauchnij || T. Smirnova\n|-\n<noinclude>{{List of minor planets/Helper|19}}\n\n</noinclude>";
+    let d = desface_plin(w);
+    assert_eq!(d.text, "Nume | Denumire provizorie | Data descoperirii | Locul descoperirii | Descoperitor(i)\n1901 Moravia | 1972 AD | 14 ianuarie 1972 | Hamburg-Bergedorf | L. Kohoutek\n1902 Exemplu | 1972 HU1 | 18 aprilie 1972 | Nauchnij | T. Smirnova");
+    assert_eq!((d.tabele, d.goluri, d.etichete_includere), (1, 0, 4));
+    assert!(!d.text.contains("||"));
+    // pagina-index (`main=yes`): doar subpagini transcluse → nu se pune piesa, rămâne ca înainte de v15
+    let idx = "{{Lista planetelor minore/header1|main=yes}}\n! colspan=\"5\" | 5001–5100\n{{:Lista planetelor minore/5001–5100}}\n{{Lista planetelor minore/footer}}";
+    assert_eq!(desface_plin(idx).piese_tabel, 0);
+    // etichetele de includere scoase și în text obișnuit; conținutul rămâne
+    let d = desface_plin("Început.<noinclude> Văzut.</noinclude> <ONLYINCLUDE >Și acesta.</onlyinclude>");
+    assert_eq!(d.text, "Început. Văzut. Și acesta.");
+}
