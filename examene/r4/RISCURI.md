@@ -121,3 +121,19 @@ Scris 23 dec 2026. Fiecare risc: ce e, cât de rău, ce am făcut, ce rămâne d
   afișarea, nu fișierele; fișierele erau deja scrise cu `encoding="utf-8"`.
 - Nimic din tăiere, aducere sau paze nu s-a schimbat: `itemi_r4.jsonl` trebuie să iasă tot `9fb6a110…66f5`; testul
   `TestWindowsCp1252111` are o contra-probă, ca să nu treacă degeaba pe Linux.
+
+## Versiunea 1.12 (26 dec 2026): certificatul site-ului pe Windows
+- S245 s-a oprit pe workstation la pasul 4: `CERTIFICATE_VERIFY_FAILED: unable to get local issuer certificate` la
+  `https://subiecte.edu.ro/robots.txt`, nimic adus. Pe TUF (Linux) aceeași adresă s-a verificat (a răspuns 404), deci
+  serverul trimite un lanț bun; pe Windows, Python ia din magazinul sistemului doar autoritățile aflate deja acolo.
+  **Bănuiala** (nedovedită din cloud: site-ul nu se citește de aici): autoritatea rădăcină a site-ului lipsește din
+  magazinul workstation-ului. `--lant` pe workstation o arată (câte autorități are magazinul, eroarea exactă).
+- Îndreptarea **nu oprește verificarea**: `--ca-fisier` doar adaugă certificate publice, numai cu suma lor și numai dacă
+  fișierul are doar blocuri `CERTIFICATE`. Riscul rămas: Python pe workstation crede, pentru `aduce.py`, toate cele 120
+  de autorități Mozilla — exact cât crede Linux-ul de pe TUF, nu mai mult. Varianta mai strânsă (doar lanțul site-ului,
+  din `--lant` pe TUF) e gata în cod, dacă centrul o preferă.
+- Lista Mozilla (`EXAMEN/certificate/`) e MPL-2.0, neschimbată, cu sursa și suma scrise; nu e text de examen sau de
+  învățare. Dacă autoritatea site-ului se schimbă (certificatul se reînnoiește la altă firmă), lista din 2026.10.19
+  poate rămâne în urmă: atunci `--lant` arată eroarea și se ia o listă mai nouă, cu sumă nouă.
+- Tăierea, aducerea și pazele vechi sunt neschimbate: `comun.py`, `construieste.py`, `noteaza.py`, `pdftext.py`,
+  `scurgeri.py` au aceleași sume; `itemi_r4.jsonl` trebuie să iasă tot `9fb6a110…66f5`.
