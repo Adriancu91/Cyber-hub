@@ -10,7 +10,18 @@ Planul și pragurile: `navigator/js/docs/PLAN-N3b.md` (aprobat de centru, C-199,
 - Comanda, din `navigator/pagina/`: `cargo run --release --example wpt -- <copia WPT> dom/nodes`.
 - Pragurile: B1 = `dom/nodes` ≥ 50 %; B2 = `dom/events` ≥ 50 %.
 
-## Ultima măsurătoare (26 dec 2026, sesiunea 72)
+## Ultima măsurătoare (26 dec 2026, sesiunea 73)
+Șapte loturi, fiecare cu rândul și ținta scrise înainte de cod, toate atinse: partea 253 (fonturile calculatorului, E05), 254 (pipeta, F14), 255 și 256 (decodorul VP8, întreg, în `cyber_media`), 257 (bucățile codate WebCodecs), 258 (`VideoDecoder` VP8), 259 (`VideoEncoder` VP8). Măsurat cu programul de la începutul sesiunii și cu cel de la sfârșit (fără server).
+
+| Ce | Înainte | Acum |
+|---|---|---|
+| Proba suitei (`proba-cerinte.html`), toate / obligatorii | 106 / 108 · 98 / 98 | **108 / 108 · 98 / 98** (cu disc, fonturi și pipetă la gazdă; fără fonturi și pipetă: 106) |
+| WPT `font-access` (cu `permissions-policy`) · `eyedropper` | 0 / 12 · 0 / 2 | **4 / 12** · **2 / 2** |
+| WPT `webcodecs` | 14 / 93 (893 teste mici) | **24 / 93** (1 092) |
+| Filme VP8 decodate de noi exact ca ffmpeg (fiecare cadru arătat) | — | **276 / 276** (59 `libvpx`, 217 ale codorului nostru; 1 228 de cadre) |
+| Cadre VP8 stricate, fără cădere | — | 40 000 |
+
+## Măsurătoarea dinainte (26 dec 2026, sesiunea 72)
 Trei loturi pentru I04 din cerințele suitei, fiecare cu rândul și ținta scrise înainte de cod, toate atinse: partea 250 (codorul Opus), 251 (`MediaRecorder` cu sunet), 252 (decodorul Opus, stratul CELT). Măsurat azi cu programul de la începutul sesiunii și cu cel de la sfârșit (fără server).
 
 | Ce | Înainte | Acum |
