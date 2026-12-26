@@ -1,33 +1,35 @@
 # Agentul de bord — starea live (Cyber Universe OS)
 
-**Actualizat:** 2026-12-26 03:53 (ceasul OS-ului) · tura 29 · fara abateri noi
+**Actualizat:** 2026-12-26 03:54 (ceasul OS-ului) · tura 1 · fara abateri noi
 
-## Rezumatul lui Claude (2026-12-26 03:46; urmatorul la abatere sau la ~10 min)
-**Ce ruleaza:** lista automata, testul 2 din 3 (test-placa, planificat la 170000 de pasi). Calculatorul e pornit de aproximativ 53 de minute. Aceste randuri din jurnal nu arata cati pasi s-au facut, nici viteza sau pierderile.
+## Rezumatul lui Claude (2026-12-26 03:54, acum)
+**Ce ruleaza:** lista automata e la pasul 2 din 3, un test pe placa video cu 170.000 de pasi. Jurnalul nu are inca cifre de la el: nici pasi facuti, nici viteza, nici pierderi, nici temperatura.
 
-**Placa video:** 63 °C, ceasul nucleului la 1935 MHz, ceasul memoriei la 9501 MHz, in starea de performanta maxima (P0). Nucleul e incarcat 91%, memoria placii 64%. Consuma in medie 244 W, din limita de 290 W.
+**Testul 1 s-a terminat bine:** toti cei 17 pasi au trecut (964.689 scrieri), iar cele 16 simboluri calculate pe placa s-au potrivit cu procesorul. Raportul a fost salvat pe stick si trimis in hub fara erori.
 
-**Memoria calculatorului:** aproximativ 6,6 GiB folositi si 121 GiB liberi.
+**Abateri:**
+- Sistemul a blocat 11 scrieri cerute in afara zonei permise, toate la pasul „i8e-golden”. Protectia a functionat, dar e de notat.
+- Firul 9 s-a oprit fortat (cod -9).
 
-**Abateri:** nu apar erori sau avertismente, iar reteaua e conectata. Placa raporteaza un motiv de incetinire cu codul 0x04, care nu inseamna supraincalzire.
+**Calculatorul:** pornit de aproximativ 61 de minute. Memoria folosita e de circa 6,4 GiB, iar libera de circa 121 GiB. Reteaua e conectata la 100 Mb/s.
 
 ## Abateri noi
 - niciuna
 
-## Cifrele brute (la fiecare 2 min, fara Claude)
+## Cifrele brute (la fiecare 0 min, fara Claude)
 ```
 $ uptime
-pornit de 3552.42 s
+pornit de 3651.18 s
 $ mem
-memorie: libera 123952 MiB, folosita 6954684 KiB (heap 388260 / 6523604 KiB)
+memorie: libera 124147 MiB, folosita 6755016 KiB (heap 30904 / 6523604 KiB)
 $ lucrare stare
 lucrarile din /usb/lucrari:
   niciuna (fisele: <nume>.txt; vezi docs/LUCRARI.md)
 $ net
   I219-LM  MAC xx:xx:xx:xx:xx:xx
-  pachete trimise 3086, primite 4528
+  pachete trimise 5026, primite 6301
   legatura: da, 100 Mb/s, full duplex; PHY 015400a6 (BMSR 796d); bloc DMA 0x23b0000
-  registre: CTRL 00100240, STATUS 40080443, CTRL_EXT 815a1027, EXTCNF_CTRL 002c0089, PHY_CTRL 0004000c, FWSM 60000040, FEXTNVM 08430a02, FEXTNVM4 20000007, RCTL 04008002, TCTL 000400fa, RDBAL 023b0000, RDBAH 00000000, RDH 00000010, RDT 0000000f, TDH 0000000e, TDT 0000000e (pasii de pornire: log e1000)
+  registre: CTRL 00100240, STATUS 40080443, CTRL_EXT 815a1027, EXTCNF_CTRL 002c0089, PHY_CTRL 0004000c, FWSM 60000040, FEXTNVM 08430a02, FEXTNVM4 20000007, RCTL 04008002, TCTL 000400fa, RDBAL 023b0000, RDBAH 00000000, RDH 0000001d, RDT 0000001c, TDH 00000002, TDT 00000002 (pasii de pornire: log e1000)
   IPv4 x.x.x.x  masca x.x.x.x  ruta x.x.x.x  DNS x.x.x.x
 $ lista automata
 in lucru (/usb/auto/raport-20261226-0253.txt); ultimul rand pornit: [2/3] test-placa --baza --pas-q8-adunare-2 --viteza-513 --lot-513 6 --pasi-513 170000 --punct-513 4000 --rata-kronos --start-pachet --adunare-loturi-4 --ferestre-pachet --faza-bucati --garda-scara --nefinit-unde
@@ -35,11 +37,11 @@ in lucru (/usb/auto/raport-20261226-0253.txt); ultimul rand pornit: [2/3] test-p
 
 ## Ultimele randuri importante din jurnal
 ```
-[3552.700] INFO  gpu: jurnal: bar0 w 0xb830b0: 0x00000001 <- 0x80000001 => 0x80000001
-[3552.700] INFO  gpu: jurnal: nota: soneria canalului de lucru (I10): scriere fara recitire
-[3552.700] INFO  gpu: jurnal: bar0 w 0xbb0090: 0x00000000 <- 0x00000001 => 0x00000000
-[3552.700] INFO  gpu: jurnal: nota: C-55 gpu lant: fereastra cu Adrian (P6-42)
-[3552.700] INFO  gpu: jurnal: bar0 w 0x001700: 0x0001fff0 <- 0x00001b33 => 0x00001b33
+[3610.180] INFO  gpu: gpu0: i12-q8-matvec: TRECE
+[3610.190] INFO  gpu: gpu0: i13-strat: TRECE
+[3610.190] INFO  gpu: gpu0: i14-simbol: TRECE
+[3610.200] INFO  gpu: gpu0: bus-master-oprit: TRECE
+[3610.200] INFO  gpu: gpu0: tur-dupa: TRECE
 ```
 
 ## Puntea Claude (ultimele randuri din /disk/raport/punte.txt, fara continut)
