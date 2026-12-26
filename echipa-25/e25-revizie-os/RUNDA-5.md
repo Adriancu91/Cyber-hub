@@ -810,3 +810,22 @@ Predicțiile: 1 DA, 2 DA, 3 NU (verificarea e după sumă), 4 DA, 5 greșită (R
 
 ### Primele 10, acum
 1. **R36-2** · 2. **R36-1** (doar la varianta B) · 3. **R31-1** (legat, neprobat pe placă) · 4. **R6-1** · 5. **R5-3** · apoi R5-2, SC-2, R6-2, R6-3, R17-1.
+
+## Trecerea 37 (2026-12-26 17:12–17:20) — raportul nopții 2 (`cand-857a` = `bffcfc2`) și OS `main` `b855e3a..01d203a`
+Am citit `rezultate/2026-12-26-workstation-noaptea2/REZULTAT.md`, `rezultate/os-automat/2026-12-26/ciclu-auto-20261226-1704.txt` și codul `main` la `01d203ac`. Doar citire, nimic rulat pe placă sau în QEMU.
+**Noaptea față de răspunsul meu de la trecerea 36 (`NOAPTE-bffcfc2.md`):**
+- (A1) copia doar a citit punctul, aceeași sumă la amândouă: **a ținut** (REZULTAT p. 2).
+- (A2) PRIMIT + REIAU după 88.000, puncte cu amprenta și cheile pazei, copia rămasă: **a ținut** (raport r. 337–338, REZULTAT p. 3, 5; rândurile `antrenare punct-513` ale listei nu sunt în hub, le știu doar din REZULTAT).
+- (A3) `ore-max 7` ajunge: **a ținut** (oprită de buget, nu de `ore-max`). **Capătul „~108–110 mii”: GREȘIT** — a ieșit 117.064. Am împărțit ceasul întreg al probei P626b (867,7 s) la 2.289 de pași (379 ms). În 867,7 s intră însă ~245 s fixe, nu pași: din ele, ~66 s sunt golirea cuvintelor VRAM de la pornire (P6-631); restul nu l-am urmărit. Pasul adevărat e ~272 ms (7.908,6 s / 29.064). Lecția: ritmul se ia între două puncte de control (aici 92.000 → 96.000: 1.139 s pe 4.000 de pași, cu scrierea punctului), nu dintr-o probă scurtă.
+- (A4) refacerea pe două locuri la 90.290 s-a văzut acum pe placă, o dată, până la S = 2.048, și a ținut (REZULTAT p. 4).
+**Ce urmează pe placă (lista notelor pornită 17:10, apoi modelul pe stick):**
+- `ultimul-513` din lista notelor ia `model_513_pas_117064.kgr` — **sigur**. `last_model` (`antrenare_model513.rs` r. 461–473) cere punctul terminat (`oprit` = buget) și caută modelul după `sursa` = pasul + semnătura + startul punctului; modelul de la capăt e scris cu aceeași semnătură și același start (`gpu_i14.rs` r. 21299 și 21310), iar raportul îl arată scris (r. 781). Notele nu scriu nimic în `punct-513/`.
+- `antrenare model-pe-stick 117064` cu `ceas 20` — **sigur**: ceasul listei e împins după fiecare bucată copiată (`antrenare_pe_stick.rs` r. 103). Pe 24 dec aceeași listă a mers 1.725 s sub `ceas 20` și a trecut. De socotit: ~29 de minute (stick-ul tot ~0,23 MB/s, zona 1).
+**`main` după `b855e3a`:**
+- P6-630 (`8efde41`) = R36-2 **intrat la literă**, doar alte numere de rând; testul de pornire cerut e acolo (`ckpt_513_guard_self_test`) — sigur.
+- P6-629 (`b791036`): în afara simulării, singurul lucru nou e un rând de citire în `antrenare punct-513` (`kept_aside`, r. 912–926: două `file_sha`, nicio scriere). Amprenta din simulare cere `!board` (`gpu_i14.rs` r. 15721) — sigur.
+- P6-631 (`24d04f6`): numai rânduri de raport. Rata se calculează la fel ca înainte: aceeași formulă, doar mutată (r. 19086–19093) — sigur.
+Nicio constatare nouă cu pierdere de date sau cu oprirea unei nopți.
+
+### Primele 10, acum
+1. **R31-1** (legat ca P6-623, neprobat pe placă) · 2. **R36-2** (legat ca P6-630, neprobat pe placă) · 3. **R6-1** · 4. **R5-3** · apoi R5-2, SC-2, R6-2, R6-3, R17-1, R18-1. (R36-1 a căzut: varianta B n-a fost folosită.)
