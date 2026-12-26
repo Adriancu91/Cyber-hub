@@ -34,3 +34,23 @@
 `/disk/antrenare/punct-513/punct.ck` = pasul 117.064 (terminat); `/disk/antrenare/deoparte/punct-513-pas88000.ck` = copia punctului 88.000 (sha `e01eb2b4…94fde9a`); `punct-proba.ck` (proba P626). Windows înapoi 17:06; pe stick `cand-857a`.
 
 *Scris de centru, 26 dec 17:09.*
+
+## Adaos — NOTELE din OS (26 dec 17:14–18:54, lista ca Q-26 pe `cand-857a`)
+Raportul: `D:\auto\raport-20261226-1713.txt` — `REZULTAT: 1 rulate, 0 refuzate, 6013 s`. Modelul notat: `/disk/antrenare/punct-513/model_513_pas_117064.kgr` (f32, 374 MiB, SHA-256 `2e4ee35e52856766854779dcc031b7dbce5b4ef9ac2dd19c1b8824e467d06f82`; 117.064 pași).
+
+`NOTE KRONOS: romana 1.135127; examen_bpb 1.524170; cod 0.883112; numere 0.482253; fabule 0.830535` (biți pe octet, mai mic = mai bine)
+
+| Nota | Noaptea 1 a brațului A (Q-21, 24 dec) | Noaptea 2 (117.064) | Schimbarea |
+|---|---|---|---|
+| **româna** | 1,144051 | **1,135127** | **−0,78 %** |
+| — Wikipedia (validare 1) | 0,9401 | 0,9313 | −0,9 % |
+| — web (validare 2) | 1,2418 | 1,2333 | −0,7 % |
+| — cărți (validare 3) | 1,2872 | 1,2777 | −0,7 % |
+| examen_bpb | 1,509128 | 1,524170 | +1,0 % (mai slab) |
+| cod | 0,884885 | 0,883112 | −0,2 % |
+| numere | 0,482244 | 0,482253 | la fel |
+| fabule | 0,844168 | 0,830535 | −1,6 % |
+
+Româna e cea mai bună notă de până acum pe modelul 12 × 768 (în OS). **Verdictul (valabilă / informativă) îl dă Kronos** după S248 + regula reluării; notele de conversație (N1–N5) le ia Kronos în Windows. Windows înapoi 18:54; `laborator-ocupat` LIBER.
+
+*Adaos scris de centru, 26 dec 19:15.*
