@@ -1,1 +1,1 @@
-ocupat · început 2026-12-27 00:08 · sarcina: predarea e25-revizie-motor §4 (cheia G în punct, ScaleGuard) + nota la proba GC (lista refuzată pe discul de azi) · estimat gata: 01:40
+liber · terminat 2026-12-27 01:05 (sesiunea 523) · următorul pas: aștept calea A în OS și proba scurtă GC (centrul, după I16) → verdictul nostru; aștept legarea cheii G în OS (CGQ-1…3), I16 și FS-3; aștept CI 367721c
