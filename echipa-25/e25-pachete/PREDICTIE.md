@@ -1384,3 +1384,28 @@ vor avea rezumate pe care pagina nu le arată (le număr, nu le repar: desfacere
 - (6) ✓ testele vechi trec (doar numele versiunii). (7) ✓ cele 4 articole: rămân cu rezumatele (§17.4).
 - N-am prezis: `{{Episode table}}` în mijlocul rândului (`….<onlyinclude>{{Episode table`, 7 articole) și rândurile lipite
   `}}{{Episode list` (Intrusul): prima rulare le lăsa; reparate, rulate din nou.
+
+## plin v17 — rândurile cu `||` rămase (4.982 în 419 articole, `SEMNE.md` §17.4), scrisă 27 dec ~01:45, înaintea codului
+Ce știu deja (numărat pe ieșirea v16 refăcută aici la octet, `30f6ba9f…`, și pe textul pregătit al celor 419 articole, cu
+`examples/bare_pricini.rs`, înaintea oricărei schimbări în desfacere): rândurile cu `||` vin din tabele pe care desfacerea nu le
+vede ca tabele. Pricinile, pe rânduri: (1) `{|` fără pereche **2.511** (83 de articole) — de cele mai multe ori un șablon
+neînchis în sursă înăuntru (`{{nts|11.675 ||`, `{{flagathlete| … ||`, `{{centrat|</center>`, `{{FormatZahl|{{#expr:…`), un
+`{{{Abbr|c}}` (trei acolade deschise, două închise) sau un tabel neînchis până la sfârșit (52 de tabele); (2) tabele deschise de
+un șablon care nu e piesă: `{{Tabel cast}}` **913** (68), `{{awards table}}` **290** (21), apoi câte 10–20 (`{{Fb cl header}}`,
+`{{International goals collapsed header}}`, `{{ÎnceputTabelRamsar}}`, `{{Monarhi - table header}}`, `{{Tabel standard}}`);
+(3) tabel în tabel 289 (4); (4) restul, sub 300 (rânduri `|}` fără tabel, `{{s-start}}` neînchis, cod de program).
+Pe toată arhiva (wikitextul brut fără comentarii): **331** de articole au acolade `{{` fără pereche, **99** au o acoladă rămasă
+dintr-un `{{{` închis cu `}}`; piesele noi apar la început de rând: Awards table 186, Fb cl header 183, Fb cl footer 170, Tabel
+cast 68, Monarhi 5, restul 1–2.
+Regula (după documentația publică a analizorului: perechile de acolade se caută de la cea mai de sus a stivei, o rundă de 3
+deschise închisă cu 2 lasă o acoladă literă, ce rămâne deschis la sfârșitul paginii se afișează ca literă; tabelele neînchise se
+închid la sfârșitul paginii; celula `| X | Y` cu X fără `[[` ia X drept atribute, iar atributele nevalide nu se văd):
+(a) acoladele fără pereche (și acolada rămasă din `{{{`) devin litere, înaintea pieselor: tabelul din jur se vede ca tabel; o celulă
+`{{nts|11.675` iese `11.675`, ca pe pagină; în afara tabelelor rămân ca la v16 (`{{` literal); (b) piese noi din paginile arhivei:
+`Tabel cast`, `Awards table`, `Fb cl header`, `Fb cl footer`, `International goals collapsed header`, `ÎnceputTabelRamsar`,
+`Monarhi - table header`, `Tabel standard`, `Filmography table begin` (doar cele fără `#expr` / HTML); (c) un `{|` care rămâne
+fără pereche după (a) și piese se închide înaintea primului titlu de secțiune (`==`) de după el, sau la sfârșitul textului.
+Prezic: (1) testele noi trec, cele vechi trec (doar numele versiunii); (2) rânduri cu `||`: 4.982 → **1.000–1.800**; (3) articole
+schimbate **450–900** (cele mai multe dintre cele 331 + ~300 cu piese noi); (4) `[…]` −1.000 … −6.000; dublări „X X” ±150;
+(5) desfacerea veche la octet (`2815edc2…`); discuțiile: 0–5 fire schimbate; (6) din cele 419 de articole, cel puțin 300 au mai
+puține rânduri cu `||`; niciun articol cu text pierdut în afara marcajului (citesc diferențele a 15 articole luate la întâmplare).
