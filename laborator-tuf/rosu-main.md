@@ -4,6 +4,21 @@ Scris de `laborator-tuf/ci/nota-rosu.sh` la fiecare rulare roșie a lui `main` (
 
 <!-- note -->
 
+## 2026-12-27 01:01 · `0c7b63f` · picat:  raport-lung lucrare telecomanda  
+- `raport-lung`:
+  - - MOTIV: QEMU a iesit cu esec raportat de nucleu (35) dupa 14s, asteptat succes (33); texte gasite 8 din 10; panica: '[  10.730] ERR   PANIC: test: raport-lung: consola nu ajunge la celelalte fire (12 randuri de asteptat)'; liniste pe serial 0s; QEMU a avut 15s de procesor; incarcarea 12.9 pe 16 nuclee
+  - - lipseste textul: 'test: raport-lung: consola ajunge la toate firele'
+  - - lipseste textul: 'TEST READY'
+  - | [  10.730] ERR   PANIC: test: raport-lung: consola nu ajunge la celelalte fire (12 randuri de asteptat)
+- `lucrare`:
+  - - MOTIV: QEMU a iesit cum trebuia dupa 17s; texte gasite 18 din 19; ultimul rand: '[  15.620] INFO  reboot: incerc ACPI RESET_REG (io 0xcf9 <- 0x0f)'; liniste pe serial 0s; QEMU a avut 7s de procesor; incarcarea 10.3 pe 16 nuclee
+  - - lipseste textul: 'lucrare proba: raport (in lucru): /disk/raport/lucrare-proba-'
+- `telecomanda`:
+  - - MOTIV: QEMU a iesit cum trebuia dupa 27s; texte gasite 31 din 32; ultimul rand: 'TEST READY'; liniste pe serial 0s; QEMU a avut 5s de procesor; incarcarea 6.4 pe 16 nuclee
+  - - lipseste textul: 'test: telecomanda: am scris 5 randuri pe ecran'
+  - | [  24.410] INFO  proces: firul 20 a iesit cu codul 0
+  - | [  24.410] INFO  test: ELF OK (hello a iesit cu 0, fisierele stricate refuzate, memoria eliberata)
+
 ## 2026-12-25 02:51 · `49ad128` · picat:  CANDIDAT PICAT: 49ad128 — verifica-rand (dupa 162 min 1 s) 
 
 ## 2026-12-25 00:09 · `b04649d` · picat:  CANDIDAT PICAT: b04649d — verifica-rand (dupa 159 min 16 s) 
