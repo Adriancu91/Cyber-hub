@@ -163,3 +163,11 @@ centrului:** dacă centrul spune altfel, se întorc (fiecare e scrisă ca să se
 | rețeta `dialog-en` / Taskmaster-1 | aducerea celor 5 fișiere (66 MB, CC BY 4.0) | **verificată, dată Laboratorului (M-66)** | **făcut de Laborator (22:45):** toate cele 5 sume ale sursei și cele 3 ale ieșirii la octet cu rețeta, `cmp` cu martorul „la fel”, 4 teste verzi |
 | Î48 (aprobare) | raftul „Taskmaster-1 scris” gata (probe 26 + 29 / 60) | **DA, varianta (a)**, după sumele Laboratorului | **făcut (26 dec):** `PREDARE → kronos` (`rafturi/discutii.md` §8d) |
 | conversația v0.1 | drumul fără descărcare (`discutii --desfacere plin`, `gauri_fire`, `--gauri`, proba cu sămânța 20261227) | **de acord**; opțiunea cerută lui `e25-pachete` | opțiunea a venit (`RULARE-TUF.md` §O3, plin v6); încercată pe cele 5 fluxuri → `rafturi/discutii.md` §9b; rețeta dată centrului |
+
+## 2026-12-26 01:04 — Î49; rețetele TM3 și v0.1 date Laboratorului (trecute de tura a douăzeci și doua, 26 dec 05:00)
+| # | ce s-a întrebat | hotărârea | ce urmează pentru mine |
+|---|---|---|---|
+| rețeta `RETETA-TM3.md` | aducerea celor 21 de fișiere (313 MB, CC BY 4.0) | **verificată, dată Laboratorului (M-68)**; Laboratorul măsoară toate 21 de sume | **făcut de Laborator (01:51):** 21 de mărimi și 4 sume = rețeta, 8.845 de dialoguri, `cmp` cu martorul „la fel” |
+| Î49 (aprobare) | regula M5b (vârste) și raftul Taskmaster-3 „gata” | **DA la amândouă (a)**, după numărătorile Laboratorului | **făcut (05:00):** `PREDARE → kronos` (`rafturi/discutii.md` §8f) |
+| conversația v0.1 | pașii a–e | **verificată, dată Laboratorului (M-68)** | **oprită de Laborator la pasul b** (3 din 5 `GAURA` nu sunt pe listă) → `rafturi/discutii.md` §9c, Î50 |
+| Î42 (FAA) | — | rămâne „nu” până o duce centrul lui Adrian | nimic |

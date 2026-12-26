@@ -533,3 +533,16 @@ fără nume nu arată pe nimeni). **Recomand (a):** cel mai des sunt vârstele c
 SOCOTIT **81 / 89 = 91 %**. Ce rămâne (greșeli de om în detalii, prenume fără tipar, o boală spusă în joc de rol) e de
 același fel ca la TM-1 (Î48). **Variante:** (a) gata după sumele Laboratorului; (b) încă o probă de 30 pe toate 20 de
 fișiere, citită de un cititor pe TUF, înainte. **Recomand (a)**; rețeta poate merge la Laborator oricum (sub 1 GB).
+
+## Î50 (părere; punctul 9, „ce cer altei sesiuni”) — v0.1 oprită: cum prindem golurile din legăturile externe
+Fișa: `rafturi/discutii.md` §9c. Laboratorul a oprit v0.1 la pasul b (M-68): 3 din cele 5 fire `GAURA` n-au fost pe listă,
+pentru că golul lor e o legătură `[adresă]` fără etichetă, pe care și desfacerea plină o scoate. Pe 270 de fire de probă:
+16 fire cu astfel de legături, doar 2 prinse; plus `[[mw:…|text]]` scos cu tot cu text (prefixul luat drept limbă).
+**Variante:** (i) **`e25-pachete`**, doar în desfacerea plină (cea veche la octet): `[url]` fără etichetă → adresa, și
+`mw` / `wmf` / `voy` scoase din „limbi” — încercat pe o copie: prinde toate 16 + firul `mw`, nimic în plus, fără regulă nouă
+la noi; (ii) o regulă pe text în `aduna_set` („, ,”, „: .”, două spații) — **încercată și picată** (4 / 12 pe fluxuri noi;
+lărgită: 8 / 12, dar 25 % din cuvinte aruncate degeaba); (iii) v0.1 rulat așa, cu firele scăpate lăsate cititorului —
+proba de 30 ar pica din nou (3 / 30 erau de felul ăsta).
+**Recomand (i):** e exactă și e chiar cererea pentru v1 din §9 (adresa în loc de nimic). După ea: Laboratorul reface pasul a
+cu desfacerea nouă și merge pe rețeta §v0.1 cum e (doar suma `fire.jsonl` alta, cum scrie rețeta), cu predicția din §9c
+(2.400–2.900 de fire pe listă; toate cele 5 `GAURA`). Nimic de adus. Cât aștept, nu rulez nimic pe TUF.

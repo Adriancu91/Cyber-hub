@@ -474,3 +474,53 @@ etichetă → adresa (cererea din §9). Pe fluxuri rămân aceleași 23 de `[…
 gaură ies oricum); pentru întoarcerea lor la citit în v1, cererea rămâne la `e25-pachete`, prin centru.
 **PREDARE → centru (fără descărcare):** `retete/conversatie-ro/RETETA.md` §„v0.1”, acum cu comanda din §O3, sumele și
 verificările.
+
+### 8f. Taskmaster-3: GATA (Î49 a; tura a douăzeci și doua, 26 dec 2026, 05:00)
+**Hotărârea centrului (26 dec 01:04): Î49 DA la amândouă (a)** — regula M5b și raftul „gata” după numărătorile
+Laboratorului. **Laboratorul (M-68, 01:51), MĂSURAT:** toate cele 21 de mărimi = rețeta (313.402.141 o.), cele 4 sume
+măsurate = rețeta, toate 21 de sume scrise (`laborator-tuf/biblioteca/dialog-en/taskmaster-3/sume.txt`); pasul a =
+rețeta (`proba3` `b7e214db…`); pasul b: **23.757** de dialoguri (sursa scrie 23.789: −0,13 %), rămân **8.845**, **1.703.515**
+cuvinte, M3 56,5 % — în marginile rețetei (eu SOCOTISEM ~8.800 / ~1,74 mil.); `cmp` cu martorul: la fel.
+**PREDARE → kronos:** raftul `dialog-en` „Taskmaster-3” — `dialoguri.jsonl` pe TUF (`d6f8bd71…0ee0`), 8.845 de dialoguri,
+1.703.515 cuvinte, engleză, scrise de oameni (un om scrie ambele roluri), CC BY 4.0 (README-ul cu autorii lângă date).
+Engleza nu intră în niciun set implicit; doza o hotărăște Adrian.
+
+## 9c. Oprirea v0.1 la pasul b: golurile din legăturile externe fără etichetă (tura a douăzeci și doua, 26 dec 2026, 04:38–05:05)
+**De ce:** Laboratorul (M-68, 01:51) a oprit v0.1 după regula mea din §9: din cele 5 fire `GAURA` ale probei vechi, doar
+2 erau pe listă. Celelalte 3 au textul la octet același în desfacerea veche și în cea plină; golul lor e o **legătură
+externă scoasă** din frază (de felul „Conform , …”, „pe situl lor: .”). Explicația din §9 era deci **incompletă**: o
+scrisesem chiar acolo („legăturile externe fără etichetă dispar și în desfacerea plină… rămân de prins de cititor”), dar
+regula `GAURA_DESFACERE` prinde doar ce desfacerea plină pune la loc.
+**Ce am măsurat (MĂSURAT, în afara hub-ului):** cele 5 fluxuri vechi (86 de fire) și **6 fluxuri noi**, alese cu sămânța
+20261226 din indexul arhivei `rowiki-20261201` (275 de fluxuri cu pagini Oracol / Cafenea; 795 KB, o cerere la 2 s;
+sumele lor pe TUF nu trebuie, sunt doar probă) — 184 de fire. Împreună **270 de fire**. Martorul (Python, citește
+wikitextul secțiunilor, aceleași id-uri pagină#secțiune, 270 / 270 găsite):
+| | 5 fluxuri vechi | 6 fluxuri noi |
+|---|---|---|
+| fire pe lista `gauri_fire` (plin v7 de azi) | 17 / 86 | 44 / 184 |
+| fire cu legături `[adresă]` fără etichetă (în afara `<ref>`) | 4 (8 legături) | 12 |
+| din ele, prinse de `gauri_fire` | **0** | **2** |
+| fire cu legătura `[[mw:…]]` scoasă cu tot cu text (nu e o limbă) | 1 (neprins) | 0 neprinse |
+**De unde vin (citit în codul `pachet_kronos`, fără să-l schimb):** `wikitext::fara_externe` (regula 6, „`[url]` → nimic”)
+e folosită și de desfacerea plină; iar `e_limba` ia orice prefix de 2–3 litere mici drept limbă, așa că `[[mw:…|text]]`
+(MediaWiki), `wmf:`, `voy:` dispar ca legăturile spre alte Wikipedii. Legăturile `[[it:X]]` scrise în frază fără `:` dispar
+și pe pagină (MediaWiki le mută în margine): acelea sunt golul autorului, nu al nostru.
+**Varianta (ii) a Laboratorului — o regulă pe text („, ,”, „: .”, două spații): NU merge.** Am scris-o, am înghețat-o pe
+cele 5 fluxuri vechi (4 / 4 prinse, 0 greșite) și am scris predicția înainte (≥ 80 % din firele cu legături goale, ≤ 3 %
+fire semnate fără gol). **Pe cele 6 fluxuri noi a prins 4 / 12: predicția a picat.** Lărgită (orice spațiu înaintea
+semnului de punctuație, „()”), prinde 8 / 12, dar semnează și 16 fire fără gol (oamenii scriu „cuvânt .”, „aici ,”) și
+ar scoate **25 % din cuvinte**. O regulă pe text ghicește; o las deoparte.
+**Varianta (i) — încercată pe o copie (în afara hub-ului; programul rămâne al lui `e25-pachete`):** două schimbări, doar
+în desfacerea plină: (1) `[url]` fără etichetă → adresa (cum cerusem pentru v1 în §9); (2) `mw`, `wmf`, `voy` nu mai sunt
+luate drept limbi. Desfacerea veche rămâne la octet. `gauri_fire` 0.3.1 neschimbat pe vechi ↔ plin-copie:
+**22 / 86 și 54 / 184 fire** (exact cât am socotit înainte: 17 + 5, 44 + 10); **toate cele 16 fire cu legături goale și
+firul `mw:` sunt pe listă; niciun fir nou în afara lor**; vechea listă e cuprinsă întreagă în cea nouă. E o regulă fără
+ghicit: firul iese pentru că desfacerea plină scrie ceva ce lipsea din textul citit — aceeași regulă `GAURA_DESFACERE`.
+**Predicția pentru TUF (scrisă acum, înaintea rulării cu desfacerea nouă):** pe 9.230 de fire, `fire_cu_gaura` urcă de la
+2.130 la **2.400–2.900** (26–31 %; SOCOTIT: pe probă +5,6 % din fire); **toate cele 5 fire `GAURA` ale probei vechi pe
+listă**. Regula de judecată rămâne cea din §9 (un fir `GAURA` lipsă → oprire, scris centrului); peste 3.200 → oprire
+(ar însemna că schimbarea atinge și altceva).
+**Pe lângă (date despre oameni, pentru v1 / `anonimizeaza`):** în cele 270 de fire, 1 adresă de e-mail și 11 adrese IP
+scrise simplu în text (adresări către utilizatori anonimi); `ANONIM.md` spune că IP-urile ies — de verificat la v1 că iese
+și e-mailul. Câte din ele sunt în setul v0 nu știu (cititorii le-ar fi semnat `NUME`): de numărat de Laborator la v1.
+→ **Î50** (`INTREBARI.md`): cererea către `e25-pachete`, prin centru.

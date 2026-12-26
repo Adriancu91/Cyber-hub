@@ -100,6 +100,13 @@ Predicția și regula de judecată: `rafturi/discutii.md` §9 (scrise înainte);
 hub vin `gauri/numaratori.json`, `set-v01/numaratori.json`, simbolurile și numărătoarea probei; `gauri.txt` rămâne pe TUF
 (id-uri de fire).
 
+**26 dec 2026 — oprită la pasul b (M-68) și ce urmează (`rafturi/discutii.md` §9c, Î50):** 3 din cele 5 fire `GAURA`
+aveau golul într-o legătură externă fără etichetă, scoasă și de desfacerea plină. **Rețeta se reia de la pasul a, la fel,
+după ce `e25-pachete` dă desfacerea plină cu `[url]` → adresa și fără `mw` / `wmf` / `voy` printre limbi** (Î50 (i)).
+Verificările de mai sus rămân, cu două schimbări: `fire_cu_gaura` între **2.400 și 2.900** (oprire peste 3.200), iar
+suma `fire.jsonl` plin e cea scrisă de `e25-pachete` pentru versiunea nouă. Restul (cele 5 `GAURA` pe listă, 9.230 de
+fire, 0 replici în plus sau în minus) neschimbat.
+
 ## Ce urmează (v1)
 - `anonimizeaza` (`echipa-25/e25-pachete/ANONIM.md`, `RULARE-TUF.md` §C) pe aceeași arhivă → firele `SEMN · NUME`
   (1.161, SOCOTIT din `citire.md`) recitite pe forma anonimizată → setul refăcut cu `--nou` (doar textele la octet
