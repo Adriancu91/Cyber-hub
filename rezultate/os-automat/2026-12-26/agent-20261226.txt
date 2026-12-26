@@ -400,3 +400,28 @@ Memoria e aproape toata libera: circa 127 GiB liberi si circa 507 MiB folositi. 
 Reteaua functioneaza la 100 Mb/s: 1637 de pachete trimise si 3225 primite. In /usb/lucrari nu e nicio lucrare.
 In jurnal nu apar erori sau avertismente. Componenta gh-ia a cerut fisierul cu cheia GitHub, iar firul 26 s-a incheiat normal (cod 0).
 
+2026-12-26 17:56 tura 21
+**Acum ruleaza:** lista automata, pasul 1 din 1: antrenarea Kronos pe modelul „ultimul-513”, cu notele din /usb/antrenare. Raportul se scrie in /usb/auto/raport-20261226-1713.txt.
+**Cifre:** pasii, viteza, pierderile si temperatura nu apar in datele primite. Calculatorul e pornit de aproximativ 42 de minute.
+**Memoria:** libera cam 127 GiB, folosita cam 507 MiB. Zona interna de lucru (heap) e plina in proportie de 88% (29807 din 33856 KiB).
+**Reteaua:** conectata la 100 Mb/s, cu 2266 de pachete trimise si 4492 primite.
+**Jurnal:** gh-ia a cerut acces la tokenul GitHub, iar firul 32 s-a incheiat normal (codul 0). Nu apar erori sau avertismente. Nu exista lucrari in /usb/lucrari.
+
+2026-12-26 18:06 tura 26
+**Ce ruleaza:** lista automata e in lucru cu o singura sarcina (1/1), modelul Kronos pornit de la „ultimul-513”. Raportul se scrie in `/usb/auto/raport-20261226-1713.txt`. Nu sunt alte lucrari in asteptare.
+
+**Cifre:** calculatorul e pornit de circa 53 de minute. Memoria are 130.235 MiB liberi, iar sistemul foloseste circa 508 MiB (heap 29.807 din 34.880 KiB). Datele primite nu arata pasi, viteza, pierderi sau temperatura.
+
+**Retea:** conectata la 100 Mb/s, cu 2.737 de pachete trimise si 5.276 primite.
+
+**Jurnal:** asistentul GitHub (gh-ia) a cerut acces la fisierul cu tokenul GitHub. Firul 37 s-a incheiat normal, cu codul 0. Nu apar erori sau avertismente.
+
+2026-12-26 18:17 tura 31
+**Acum ruleaza** lista automata: comanda kronos pe modelul „ultimul-513”, cu notele din /usb/antrenare. Raportul se scrie in /usb/auto/raport-20261226-1713.txt. Nu e nicio lucrare in /usb/lucrari.
+
+**Cifre:** calculatorul e pornit de aproximativ 63 de minute. Memoria are 130235 MiB liberi si aproximativ 508 MiB folositi (heap 29807 din 34880 KiB). Pasii, viteza, pierderile si temperatura nu apar in datele primite.
+
+**Retea:** legatura e activa, la 100 Mb/s. S-au trimis 3221 de pachete si s-au primit 6766.
+
+**Jurnal:** programul gh-ia a cerut fisierul cu cheia GitHub (/usb/github.token). Firul 42 s-a incheiat normal (cod 0). Nu apar erori sau avertismente.
+
