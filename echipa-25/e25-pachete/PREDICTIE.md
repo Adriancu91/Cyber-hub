@@ -1108,3 +1108,21 @@ l-am rulat (pe v5) înainte de rândul acesta, ca să verific că id-urile răm�
   am **scos-o** după ce am văzut exemplele (poezii, piese, episoade), deci prezicerea 2.000–6.000 nu se mai poate judeca;
   categorii de două ori 670 (neprezis); `[…]` **−7,39 %** ✓ (−4 … −9 %).
 - Eșantionul (11–13 % STRICAT): de măsurat de Laborator; socoteala mea §7.4: ~12,7 %.
+
+## 26 dec ~03:25 — nota centrului 01:04 (SURSA nu se numără; mergi pe dublare): `plin v7` din lista „altele” (M-68)
+Scrisă după ce am citit sursa celor 36 de articole din lista „altele” (`laborator-tuf/biblioteca/stricat-esantion-v4.md`,
+wikitext lângă ieșirea v6) și **înaintea** codului, a testelor și a rulării pe arhivă. Cele patru reparații alese:
+(1) categoriile englezești de urmărire fără pagină în ro (`Articles with hCards` …) scoase; (2) capul `{{AchievementTable}}`
+pus (`{| {{AchievementTable|…}}`); (3) entitățile HTML cu nume (`&nu;`, `&rho;` …) desfăcute în desfacerea plină;
+(4) `{{AFI|cod|transcriere|lang}}` → transcrierea (azi `[lang]` / `[pron]`).
+- Arhiva v6 → v7: articole cu alt text **1.100–1.600** (≈ 450 cu categorii englezești, ≈ 650 cu `AchievementTable`, ≈ 400 cu
+  AFI, ≈ 300 cu entități; se suprapun puțin). Legături de categorie scoase **600–640** (le-am numărat pe wikitext: 635).
+- `[lang]` + `[pron]` în ieșire: 228 + 249 → **sub 20** fiecare. Entitățile `&nume;` rămase: 895 → **500–560** (`&amp;` 366 și
+  o parte din `&nbsp;` sunt scrise de două ori în sursă: `&amp;amp;` se afișează `&amp;`, deci rămân, ca pe pagină).
+- Din cele 38 de rânduri „altele”: **șablon-englezesc 6 / 6** (toate sunt `Articles with hCards`), **fără-cap 4 / 5** (4 sunt
+  `AchievementTable`; Jacob Elordi are capul englezesc scris în sursă), **entitate-HTML 2 / 5** (Redefinirea, Număr Lewis;
+  Sidney M. Wolfe, Giorgio Moroder și README sunt în sursă: `&amp;amp;`, `<nowiki><span …>`), **locțiitor 2 / 4** (cele
+  două `[lang]` din Giorgio Moroder; Singularitate goală și Legiunea Flamandă: formule / altceva, de citit). Categorie 0 / 2
+  (amândouă **SURSA**: `[[Categorie]]` ca legătură, nume tăiat). Deci **~14 din 38** de rânduri acoperite, ~6 SURSA.
+- Testele noi `v7_*`: verzi din prima cu cel mult o reparație; cele 263 vechi verzi, afară de cele care scriu „plin v6”.
+- Eșantionul (SOCOTIT, de măsurat de Laborator): 16,9 % (98 − 1 SURSA) → v6 ~12,7 % → v7 **~10–11 %**; ținta 5 % tot nu.

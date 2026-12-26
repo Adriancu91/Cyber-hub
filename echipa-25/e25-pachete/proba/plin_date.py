@@ -13,7 +13,8 @@ ALESE = [  # fără ÎnceputTabelRAN / SfârșitTabelRAN și Handball table star
          "Début tableau des communes d'un canton français", 'End',
          'MedalTop', 'MedalBottom', 'MedalGold', 'MedalSilver', 'MedalBronze', 'OlimpicTop', 'OlimpicBottom',
          'MMA record start', 'International goals header',
-         'Sfârșit tabel localități', 'Officeholder table end']
+         'Sfârșit tabel localități', 'Officeholder table end',
+         'AchievementTable']  # v7 (eșantionul v4, „fără cap”): capul tabelelor de rezultate ale sportivilor
 ns_ = '{http://www.mediawiki.org/xml/export-0.11/}'
 sab, red = {}, {}
 for ev, el in ET.iterparse(bz2.open(sys.argv[1]), events=('end',)):
