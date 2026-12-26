@@ -620,3 +620,23 @@ suveranității; 26.143 de cuvinte, MĂSURAT); (c) tot raftul așteaptă. **Reco
 ocolite); oricum `md` nu intră în niciun set până nu recitesc legea lor în vigoare și hotărăște Adrian.
 **(3) Pentru `e25-pachete` (prin centru, dacă vreți):** desfacerea listei de definiții wiki (`;Art. 1. : text`) lasă
 „Art. 1. :”; la noi îl scoate `--def-wiki` doar pentru „Art.”, dar tiparul poate fi și în alte pagini.
+
+## Î55 (aprobare, punctele 1, 2, 3 și 7) — actele UE în română: DGT-Acquis (B4, Î9 mai departe)
+Fișa: `rafturi/legi.md` §10; catalog 9.3 și 9.9. Licența DGT-Acquis e limpede (cesiune „for all kinds of use”, cu sursa
+numită), toate actele sunt din 2004–2011 (sub tăietura Î9), româna are o arhivă de **96.284.001 octeți** (MĂSURAT, fără
+descărcare) + 1 MB pentru numele fișierelor; ~60 mil. cuvinte (SOCOTIT).
+**(1) Serverul arhivelor dă 403 la `robots.txt`.** RFC 9309 §2.3.1.3: 4xx = „indisponibil” → robotul poate lua orice de
+pe server; proprietarul (pagina JRC) dă legăturile directe. Dar regula noastră e „dacă nu le poți citi, te oprești”, iar
+la Monitorul Oficial și la Moldova am socotit 403 „necitibil”. **Variante:** (a) aducem doar cele două arhive legate pe
+pagina JRC (93 MB, în sesiunea mea pentru unealtă și probă, ca la Î1; copia bibliotecii apoi Laboratorul, după rețetă),
+fiindcă aici 403-ul e al unui server de fișiere, nu o pagină de verificare, și standardul îl socotește „fără reguli”;
+(b) așteptăm copia JRC (`jeodpp…/jrc-opendata/`, oprită până la 4 ian.) și citim acolo `robots.txt`; (c) deloc.
+**Recomand (a)**; dacă nu, (b).
+**(2) JRC-Acquis (acquis-ul 1958–2006, ~40 mil. cuvinte în română):** licență amestecată pe aceeași pagină („all kinds of
+use” după 2011, dar și „non-commercial dissemination” / „research partners for non-commercial use”). **Recomand: nu**,
+trecut în `NU-SE-POATE.md` cu ce pierdem; (b) întrebat la JRC prin centru.
+**(3) Ce scot prin reguli, înainte de probă (punctele 2 și 3):** (a) doar seriile **L și LM** la început (seria C are
+anunțuri, comunicări, rezumate de cauze cu numele părților); (b) din L, actele cu **liste de persoane** (sancțiuni: nume,
+date de naștere, pașapoarte; numiri) scoase întregi după tipare scrise; (c) dubluri, texte scurte, `ALTA_LIMBA` afară;
+(d) eticheta anului, „niciodată legea de azi” (ca Î21). Raft separat „drept UE (traducere oficială)”, nu pe treapta 1, în
+niciun set fără Adrian. **Recomand (a)–(d)**; seria C doar după o probă separată, mai târziu.

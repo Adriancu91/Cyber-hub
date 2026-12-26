@@ -192,3 +192,63 @@ Moldova nr. …” (poate din același loc, poate din Monitor); 7 nu au niciun s
 iar la portalul nostru (Î20) am hotărât că nu luăm „nici act cu act”. Textele sunt libere după legea lor (art. 8), dar
 proveniența e întrebarea. Mai sunt: tabele de localități scrise cu spații (2 legi, 22.066 de spații ciudate prinse de §2) și
 două declarații din 1918 (Sfatul Țării, zemstva Bălți), puse aici după categoria „Basarabia”.
+
+## 10. Actele UE în română: DGT-Acquis și JRC-Acquis (tura a douăzeci și șasea, 26 dec 2026, 20:40–21:30) — doar verificarea, fără nicio aducere
+**Ce am citit azi (paginile deschise de mine, din terminal):** pagina DGT-Acquis a Centrului Comun de Cercetare
+(`joint-research-centre.ec.europa.eu/language-technology-resources/dgt-acquis_en`), pagina JRC-Acquis
+(`…/language-technology-resources/jrc-acquis_en`), articolul care le descrie (Steinberger ș.a., 2014, „An overview of the
+European Union's highly multilingual parallel corpora”, PDF-ul de pe aceeași pagină, 13.093 de cuvinte, MĂSURAT) și
+RFC 9309 (regulile `robots.txt`, `rfc-editor.org/rfc/rfc9309.txt`). `robots.txt` al site-ului JRC: nu oprește paginile citite.
+
+**DGT-Acquis (catalog 9.3):**
+- **Ce e (SCRIS DE SURSĂ):** actele din Jurnalul Oficial al UE, seriile L (legislație), LM, C, CA și CE (informări și
+  comunicări), **din mai 2004 până în decembrie 2011**, în 23 de limbi; făcut de Direcția Generală Traducere (DGT) cu o
+  firmă externă, prima ediție în dec. 2012, neactualizat de atunci (tabelul 1 din articol). **Toate actele sunt de dinainte
+  de 2012, deci toate trec tăietura de la Î9** (anul sistemului intern de traducere automată: 2013, citit 25 dec, §3).
+- **Licența (citită azi, „Conditions for Use”):** datele sunt ale Comisiei, care le cedează gratuit, în toată lumea, „for
+  all kinds of use which comply with” Decizia Comisiei din 12 dec. 2011 (JO L 330/39); se cere: adresa sursei, data ultimei
+  actualizări și mențiunea că datele rămân ale Comisiei; programul însoțitor e sub EUPL. **Limpede, și pentru folosire
+  comercială** (aceeași politică ca EUR-Lex, 9.2).
+- **Traducere de om? (punctul 8):** articolul spune că actele sunt traduse de traducători profesioniști, cu revizie juridică
+  și lingvistică în mai mulți pași; limba de pornire nu se mai știe (cele mai multe din engleză) și unele pot fi „traduceri
+  ale traducerilor” (prin altă limbă, tot de oameni). Pagina DGT spune, fără an, că traducerea automată e folosită la Comisie
+  „și ca ajutor de traducere”. **Nu e nicio dovadă de traducere automată înainte de 2013**, dar nici o garanție: proba de 30
+  urmărește codul `MASINA` (Î9).
+- **Forma și mărimea (SCRIS DE SURSĂ):** patru pachete: datele originale (81 GB, doar la cerere), Formex 4 pe fișiere (9 GB,
+  la cerere), text simplu pe fișiere (5 GB toate limbile, câte o arhivă pe limbă și pe colecție — pagina cu lista
+  `…/dgt-acquis/da1-ft` a răspuns azi „server indisponibil” (429), **DE RECITIT**) și **paragrafe aliniate, câte o
+  arhivă pe limbă: `data.ro.txt.zip` 92 MB** (un paragraf pe rând, rândul gol unde limba lipsește) + `data.a1.txt.zip`
+  1 MB (pe fiecare rând, numele fișierului de unde vine paragraful — din el se refac documentele în ordine). Mărimea
+  exactă a arhivei românești, din antetul serverului: **96.284.001 octeți** (MĂSURAT, o cerere `HEAD`, fără descărcare;
+  fișierul e din 15 mar. 2024). Cuvinte în română: nescrise de sursă; ~60 de milioane (SOCOTIT: engleza are 98 mil. de
+  cuvinte la 144 MB, româna 92 MB) — de măsurat.
+- **Regulile site-ului de unde se descarcă — aici m-am oprit (punctul 1):** arhivele stau pe alt server
+  (`wt-public.emm4u.eu`), al cărui `robots.txt` răspunde **403** (pagina „403 Forbidden” a serverului, nu o pagină de
+  verificare ca la Monitorul Oficial). RFC 9309 §2.3.1.3 spune că un răspuns 4xx la `robots.txt` înseamnă „fișier
+  indisponibil” și că atunci robotul „MAY access any resources on the server”; pagina proprietarului dă legăturile directe
+  spre arhive. Regula noastră e mai strictă („dacă nu le poți citi, te oprești”), iar la Monitorul Oficial și la Moldova
+  am numărat 403 ca „necitibil”. **Copia de rezervă a JRC** (`jeodpp.jrc.ec.europa.eu/ftp/jrc-opendata/`, unde portalul de
+  date al UE arată DGT-TM) trimite azi spre pagina „serviciu indisponibil până la 4 ianuarie”. → **Î55 (1)**.
+- **Ce aș scoate prin reguli (propunere, de încercat pe probă — punctele 2 și 3):** (a) **doar seriile L și LM** la început:
+  seria C are anunțuri, comunicări și rezumate de cauze (de verificat pe probă: nume de persoane în părți, numiri); (b) în L,
+  actele cu **liste de persoane** — măsurile restrictive (sancțiuni) dau nume, date de naștere și numere de pașaport, numirile
+  dau nume (știut din felul actelor, SOCOTIT; de măsurat în date) — scoase întregi după tipare scrise („data nașterii”,
+  „pașaport”, „privind numirea”…); (c) dublurile (aceleași paragrafe în multe acte: formule, considerente) cu `curata
+  --dubluri`; (d) documentele cu sub 100 de cuvinte românești sau cu `ALTA_LIMBA` (rânduri lăsate în engleză) afară;
+  (e) eticheta anului din numele fișierului (actele din 2004–2011, multe abrogate de atunci: punctul 4, ca la Î21 — „cu anul
+  scris, niciodată legea de azi”).
+- **Ce rămâne de făcut după Î55:** aducerea celor două arhive (93 MB) în sesiunea mea, unealta care reface documentele din
+  `a1` (Rust, cu martor), numărătorile pe serie și an, proba de 30 cu `MASINA` / `NUME` urmărite, rețeta pentru TUF.
+
+**JRC-Acquis (catalog 9.9, nou):** acte UE din 1958–2006 (CELEX), versiunea 3.0; în română **6.573 de texte** (9,19 mil.
+cuvinte în corpul textului) plus colecția „ro-19211” (19.211 texte, 30,8 mil. cuvinte), SCRIS DE SURSĂ; textele românești
+au fost prelucrate de Academia Română (traducerea acquis-ului dinainte de aderare). **Licența e amestecată (punctul 1):**
+aceeași pagină scrie întâi cesiunea „for all kinds of use” după Decizia din 2011, apoi condiții mai vechi („including for
+the purpose of further non-commercial dissemination”, avertismentul că doar ediția tipărită e autentică) și, mai sus, că
+Oficiul pentru Publicații a acceptat ca textele să fie date „to research partners for non-commercial use”. Mai scrie că la
+unele documente au existat doar traduceri provizorii și că textele lăsate în engleză au fost scoase cu un program, fără
+verificare de mână. → **Î55 (2)**; recomand să nu-l luăm.
+
+**EUR-Lex (9.2):** `robots.txt` a răspuns azi **202 fără conținut** (azi nu se poate citi; pe 24 dec avea `Crawl-delay: 10`)
+→ nimic de făcut acum. Actele 2004–2011 sunt oricum în DGT-Acquis; ce ar aduce în plus EUR-Lex până în 2012 sunt actele din
+2012 și ediția specială în română a acquis-ului vechi — **DE RECITIT** când răspunde.
