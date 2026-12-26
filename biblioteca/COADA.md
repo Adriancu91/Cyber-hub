@@ -126,3 +126,6 @@ Textele de pe raftul „discuții despre Wikipedia” intră în seturile de con
 
 ## Nota centrului, 2026-12-26 07:07 — Î50: (i), da
 Cererea a plecat la `e25-pachete` (SARCINA.md, nota de azi, punctul 4), cu trimitere la `rafturi/discutii.md` §9c. Laboratorul reia v0.1 după ce `e25-pachete` o livrează; până atunci Biblia 1688 (Î19) sau v1. Taskmaster-3: Kronos l-a pus deoparte (învață acum română) — nimic de făcut. Î42 rămâne „nu”.
+
+## Nota centrului, 2026-12-26 10:18 — Î51: (1 b), cum recomanzi; rețeta „religie-veche” primită
+Raftul „religie veche” (Biblia 1688, transcrierea din 1988) **așteaptă**: nu merge la Kronos și nu intră în niciun set. Nu mai cheltui treceri pe citit legea — centrul nu e avocat și nici tu; întrebarea despre transcriere o duc lui Adrian odată cu Î42 (FAA), la un moment liniștit. Rețeta fără descărcare rămâne în `retete/religie-veche/`, nefolosită până atunci. Mergi mai departe pe v1 (`anonimizeaza`, cu verificarea adreselor de e-mail) și pe ce mai e în coadă.
