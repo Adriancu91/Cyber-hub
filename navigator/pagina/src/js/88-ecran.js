@@ -203,7 +203,7 @@ member(Element, {
 const getComputedStyleOf = (el) => win.getComputedStyle(el);
 
 /** What the user may be asked for. The page engine knows the answers (`Pagina::permission`); frames also need the word of the page around them. */
-const PERMISSIONS = new Set(('accelerometer ambient-light-sensor background-fetch background-sync bluetooth camera clipboard-read clipboard-write display-capture fullscreen geolocation gyroscope keyboard-lock magnetometer microphone midi nfc notifications ' +
+const PERMISSIONS = new Set(('accelerometer ambient-light-sensor background-fetch background-sync bluetooth camera clipboard-read clipboard-write display-capture fullscreen geolocation gyroscope keyboard-lock local-fonts magnetometer microphone midi nfc notifications ' +
   'persistent-storage pointer-lock push screen-wake-lock speaker-selection storage-access window-management xr-spatial-tracking').split(' '));
 const permissionState = (name) => { const d = S(document); return !S(win).worker && name in FEATURES && !permits(d, name) ? 'denied' : hFull('permission', originText(d), name); };
 /** What a page is told: that the user has said no to its cookies stays hidden. */

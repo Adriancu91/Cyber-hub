@@ -1,5 +1,5 @@
 //! Opens an HTML file with its scripts and prints what they log: `cargo run --release --example pagina -- file.html`.
-//! `DISC=1`: a disk in memory for File System Access. `TOT=1`: also what is off until the user allows it (passkeys, accounts) or is given by the server (service workers).
+//! `DISC=1`: a disk in memory for File System Access. `FONTURI=folder`: the fonts of the computer (`queryLocalFonts`), the `.ttf` / `.otf` / `.ttc` files there. `PIPETA=1`: an eyedropper (it gives no colour: nobody is there to choose). `TOT=1`: also what is off until the user allows it (passkeys, accounts) or is given by the server (service workers).
 //! `FONT=file.ttf` gives letters to `<canvas>` (for the usual families). `INTRARE=1`: the boxes have places, and the page may press keys itself
 //! (`__intrare.key('down', 'a', 'KeyA')`), to try editors and menus. `URL=http://…`: where the page says it is (it brings nothing from there: all it needs is in the file, pictures too; `RASPUNSURI=folder`: what it asks for with `fetch` comes from there). `AUDE=1`: at the end, the page as a reader for the blind gets it.
 #[path = "comun/inflate.rs"]
@@ -47,6 +47,13 @@ fn main() {
         if std::env::var_os("DISC").is_some() {
             tree.world.disk = Some([("Calculator".to_string(), None)].into_iter().collect());
         }
+        if let Ok(folder) = std::env::var("FONTURI") {
+            let mut l: Vec<_> = std::fs::read_dir(folder).map(|d| d.flatten().map(|e| e.path()).collect()).unwrap_or_default();
+            l.retain(|p| p.extension().is_some_and(|e| e == "ttf" || e == "otf" || e == "ttc"));
+            l.sort();
+            tree.world.local_fonts = Some(l.iter().filter_map(|p| std::fs::read(p).ok()).collect());
+        }
+        tree.world.eyedropper = std::env::var_os("PIPETA").is_some();
         tree.world.load = Some(|u| {
             let body = std::fs::read_to_string(u.strip_prefix("file://")?).ok()?;
             Some(cyber_pagina::Resource { url: String::new(), content_type: if u.ends_with(".xml") { "application/xml" } else { "text/html" }.into(), body })

@@ -139,6 +139,13 @@ pub struct World {
     /// `Some` = the person has a disk (File System Access): path → the bytes of a file, or `None` for a folder. The system's
     /// windows here choose by themselves: a folder = `Calculator`; open = the files right in it; save = `Calculator/<name>`.
     pub disk: Option<alloc::collections::BTreeMap<String, Option<Vec<u8>>>>,
+    /// `Some` = pages may list the fonts of the computer (Local Font Access): the files of those fonts, each read with
+    /// [`crate::fonturi::names`].
+    pub local_fonts: Option<Vec<Vec<u8>>>,
+    /// The person can take a colour from the screen (EyeDropper). The eyedroppers opened (`true`) and closed by the page
+    /// (`false`) are written down here, in order; the answer is given with `Page::colour_picked`.
+    pub eyedropper: bool,
+    pub droppers: Vec<(u32, bool)>,
     pub shown: alloc::collections::BTreeMap<Node, Vec<u8>>,
     /// Letters for `<canvas>`: what `Pagina::text_shape` is asked.
     pub letters: Option<Letters>,
@@ -1887,6 +1894,25 @@ impl Pagina for Arbore {
             Some(l) => (l.add)(number, family, bytes),
             None => bytes.len() > 100,
         }
+    }
+    fn has_local_fonts(&self) -> bool {
+        self.world.local_fonts.is_some()
+    }
+    fn local_fonts(&mut self) -> Vec<crate::fonturi::LocalFont> {
+        self.world.local_fonts.iter().flatten().flat_map(|f| crate::fonturi::names(f)).collect()
+    }
+    fn local_font_file(&mut self, postscript: &str) -> Option<Vec<u8>> {
+        self.world.local_fonts.iter().flatten().find(|f| crate::fonturi::names(f).iter().any(|n| n.postscript == postscript)).cloned()
+    }
+    fn has_eyedropper(&self) -> bool {
+        self.world.eyedropper
+    }
+    fn open_eyedropper(&mut self, id: u32) -> bool {
+        self.world.droppers.push((id, true));
+        self.world.eyedropper
+    }
+    fn close_eyedropper(&mut self, id: u32) {
+        self.world.droppers.push((id, false));
     }
     fn drop_font(&mut self, number: u32) {
         if let Some(l) = &self.world.letters {

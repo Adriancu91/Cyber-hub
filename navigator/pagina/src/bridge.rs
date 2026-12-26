@@ -96,6 +96,8 @@ const PRELUDE: &[&str] = &[
     include_str!("js/93-omul.js"),
     include_str!("js/93-tipar.js"),
     include_str!("js/93-aude.js"),
+    include_str!("js/93-fonturi.js"),
+    include_str!("js/93-pipeta.js"),
     include_str!("js/94-nefolosite.js"),
     include_str!("js/94-scris.js"),
     include_str!("js/94-tras.js"),
@@ -264,6 +266,17 @@ fn bytes(args: &[V], i: usize) -> &[u8] {
     match args.get(i) {
         Some(V::Bytes(b)) => b,
         _ => &[],
+    }
+}
+
+/// The fonts of the computer (Local Font Access, 93-fonturi.js): [1] 0 = may pages list them, 1 = the list (four texts a
+/// font), 2 = the file of the font named [2].
+#[inline(never)]
+fn local_fonts<P: Pagina>(p: &mut P, a: &[V]) -> V {
+    match num(a, 1) as u8 {
+        0 => V::Bool(p.has_local_fonts()),
+        1 => V::List(p.local_fonts().into_iter().filter(|f| crate::fonturi::good_postscript(&f.postscript)).flat_map(|f| [V::String(f.postscript), V::String(f.full), V::String(f.family), V::String(f.style)]).collect()),
+        _ => p.local_font_file(text(a, 2)).map_or(V::Null, V::Bytes),
     }
 }
 
@@ -1593,6 +1606,15 @@ impl<P: Pagina + 'static> Bridge<P> {
                     p.pointed(&self.focus);
                     V::Undefined
                 }
+                "fonts" => local_fonts(p, a),
+                "dropper" => match num(a, 1) as u8 {
+                    0 => V::Bool(p.has_eyedropper()),
+                    1 => V::Bool(p.open_eyedropper(num(a, 2) as u32)),
+                    _ => {
+                        p.close_eyedropper(num(a, 2) as u32);
+                        V::Undefined
+                    }
+                },
                 "permission" => s(match p.permission(text(a, 1), text(a, 2)) {
                     0 => "denied",
                     1 => "prompt",
@@ -3600,6 +3622,15 @@ impl<P: Pagina + 'static> Page<P> {
     pub fn on_paper(&mut self, on: bool) {
         self.engine.new_task();
         self.hook("paper", &[V::Bool(on)]);
+        self.settle();
+    }
+
+    /// The person has taken a colour with the eyedropper that a page opened (`Pagina::open_eyedropper`), as red, green, blue
+    /// in sRGB; `None` = he gave up (Esc). After this the eyedropper counts as closed.
+    pub fn colour_picked(&mut self, id: u32, colour: Option<[u8; 3]>) {
+        self.engine.new_task();
+        let c = colour.map_or(V::Null, |[r, g, b]| V::String(format!("#{r:02x}{g:02x}{b:02x}")));
+        self.hook("dropper", &[V::Number(id as f64), c]);
         self.settle();
     }
 

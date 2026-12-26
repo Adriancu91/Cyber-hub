@@ -4656,3 +4656,114 @@ fn the_root_is_a_block() {
         document.documentElement.style.display = 'contents'; console.log(c.display)</script>");
     assert_eq!(lines(&mut p), ["flex none", "block"]);
 }
+
+/// A font file with only a `name` table (Windows, US English): family, style, full name, PostScript name.
+fn tiny_font(family: &str, style: &str, full: &str, postscript: &str) -> Vec<u8> {
+    let texts = [(1u16, family), (2, style), (4, full), (6, postscript)];
+    let mut strings = Vec::new();
+    let mut table = vec![0, 0, 0, 4, 0, (6 + 12 * 4) as u8];
+    for (id, t) in texts {
+        let b: Vec<u8> = t.encode_utf16().flat_map(|c| c.to_be_bytes()).collect();
+        for v in [3u16, 1, 0x409, id, b.len() as u16, strings.len() as u16] {
+            table.extend(v.to_be_bytes());
+        }
+        strings.extend(b);
+    }
+    table.extend(strings);
+    let mut f = vec![0, 1, 0, 0, 0, 1, 0, 16, 0, 0, 0, 0];
+    f.extend(b"name");
+    f.extend([0u8; 4]);
+    f.extend(28u32.to_be_bytes());
+    f.extend((table.len() as u32).to_be_bytes());
+    f.extend(table);
+    f
+}
+
+/// Local Font Access: the fonts that the page engine gives, after the person allows it.
+#[test]
+fn fonts_of_the_computer() {
+    run(|| {
+        let a = tiny_font("Zeta", "Bold", "Zeta Bold", "Zeta-Bold");
+        let b = tiny_font("Alfa", "Regular", "Alfa", "Alfa-Regular");
+        let bad = tiny_font("Rea", "Regular", "Rea", "Rea (veche)");
+        assert_eq!(cyber_pagina::fonturi::names(&a)[0].full, "Zeta Bold");
+        assert!(cyber_pagina::fonturi::names(&bad).is_empty());
+        // (Broken files give no font, or one, and never bring anything down.)
+        let mut seed = 7u32;
+        for _ in 0..20_000 {
+            let mut f = a.clone();
+            for _ in 0..1 + seed % 4 {
+                seed = seed.wrapping_mul(1_103_515_245).wrapping_add(12_345);
+                let i = (seed >> 8) as usize % f.len();
+                f[i] = (seed >> 16) as u8;
+            }
+            if seed % 5 == 0 {
+                f.truncate((seed >> 4) as usize % f.len());
+            }
+            assert!(cyber_pagina::fonturi::names(&f).len() <= 1);
+        }
+        let page = "<script>const show = (l) => l.map((f) => [f instanceof FontData, f.postscriptName, f.fullName, f.family, f.style].join('/')).join(' ');\
+            queryLocalFonts().then(() => console.log('?'), (e) => console.log('fara voie', e.name));\
+            window.go = async () => { console.log(show(await queryLocalFonts())); console.log(show(await queryLocalFonts({ postscriptNames: ['Zeta-Bold', 'Rea'] })));\
+              const blob = await (await queryLocalFonts())[1].blob(); console.log(blob.type, blob.size, new Uint8Array(await blob.arrayBuffer())[1]); };</script>";
+        let mut tree = Arbore::new(true);
+        tree.world.url = "https://exemplu.ro/pagina.html".into();
+        tree.world.now_ms = Some(now);
+        tree.world.local_fonts = Some(vec![a.clone(), b, bad]);
+        tree.open(page);
+        let mut p = Page::new(tree, Limits { max_steps: 20_000_000, ..Limits::default() }).expect("the prelude runs");
+        p.load();
+        assert_eq!(lines(&mut p), ["fara voie SecurityError"]);
+        p.page_mut().world.permissions.insert("local-fonts".into(), 2);
+        p.permissions_changed();
+        p.run_script("go()", "").unwrap();
+        assert_eq!(lines(&mut p), ["true/Alfa-Regular/Alfa/Alfa/Regular true/Zeta-Bold/Zeta Bold/Zeta/Bold", "true/Zeta-Bold/Zeta Bold/Zeta/Bold", format!("application/octet-stream {} 1", a.len()).as_str()]);
+        p.page_mut().world.permissions.insert("local-fonts".into(), 0);
+        p.permissions_changed();
+        p.run_script("queryLocalFonts().then((l) => console.log('nu', l.length))", "").unwrap();
+        assert_eq!(lines(&mut p), ["nu 0"]);
+        // Without fonts from the page engine the function is not there.
+        let mut q = open("<script>console.log('queryLocalFonts' in window, typeof FontData, 'EyeDropper' in window)</script>");
+        assert_eq!(lines(&mut q), ["false undefined false"]);
+    });
+}
+
+/// The EyeDropper API: one at a time, after a press; the colour, giving up and the AbortSignal.
+#[test]
+fn eyedropper() {
+    run(|| {
+        let page = "<button id=b>pipeta</button><script>const d = new EyeDropper(); let step = 0;\
+            d.open().catch((e) => console.log('fara apasare', e.name));\
+            b.onclick = () => { step++;\
+              if (step === 1) { d.open().then((r) => console.log('ales', r.sRGBHex)); new EyeDropper().open().catch((e) => console.log('a doua', e.name)); }\
+              if (step === 2) d.open().catch((e) => console.log('renunta', e.name));\
+              if (step === 3) { const c = new AbortController(); d.open({ signal: c.signal }).catch((e) => console.log('oprit', e.name)); c.abort(); }\
+              if (step === 4) d.open({ signal: AbortSignal.abort('gata') }).catch((e) => console.log('dinainte', e)); };</script>";
+        let mut tree = Arbore::new(true);
+        tree.world.url = "https://exemplu.ro/pagina.html".into();
+        tree.world.now_ms = Some(now);
+        tree.world.eyedropper = true;
+        tree.open(page);
+        let mut p = Page::new(tree, Limits { max_steps: 20_000_000, ..Limits::default() }).expect("the prelude runs");
+        p.load();
+        assert_eq!(lines(&mut p), ["fara apasare NotAllowedError"]);
+        let click = |p: &mut Page<Arbore>| {
+            let n = Some(by_id(p, "b"));
+            for k in ["move", "down", "up"] {
+                p.mouse(k, n, 1.0, 1.0, 0);
+            }
+        };
+        click(&mut p);
+        assert_eq!(lines(&mut p), ["a doua InvalidStateError"]);
+        p.colour_picked(1, Some([255, 0, 16]));
+        p.colour_picked(1, Some([1, 2, 3]));
+        assert_eq!(lines(&mut p), ["ales #ff0010"]);
+        click(&mut p);
+        p.colour_picked(2, None);
+        assert_eq!(lines(&mut p), ["renunta AbortError"]);
+        click(&mut p);
+        click(&mut p);
+        assert_eq!(lines(&mut p), ["oprit AbortError", "dinainte gata"]);
+        assert_eq!(p.page().world.droppers, [(1, true), (2, true), (3, true), (3, false)]);
+    });
+}
