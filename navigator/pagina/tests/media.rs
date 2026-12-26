@@ -267,3 +267,8 @@ fn films_we_play_ourselves() {
     assert!(shown >= 5, "pictures given to the page engine: {shown}");
     assert!((45_500..=46_500).contains(&sound), "samples heard: {sound}");
 }
+
+#[test]
+fn audio_data() {
+    assert_eq!(run(include_str!("media/date-sunet.html")), ["ok 8"]);
+}

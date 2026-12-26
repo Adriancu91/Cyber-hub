@@ -85,6 +85,7 @@ const PRELUDE: &[&str] = &[
     include_str!("js/87-canvas.js"),
     include_str!("js/87-cadre-film.js"),
     include_str!("js/87-bucati.js"),
+    include_str!("js/87-date-sunet.js"),
     include_str!("js/87-decodor.js"),
     include_str!("js/87-codor.js"),
     include_str!("js/87-webgl-nume.js"),
