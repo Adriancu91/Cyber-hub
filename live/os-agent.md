@@ -1,13 +1,13 @@
 # Agentul de bord — starea live (Cyber Universe OS)
 
-**Actualizat:** 2026-12-26 17:54 (ceasul OS-ului) · tura 20 · fara abateri noi
+**Actualizat:** 2026-12-26 17:56 (ceasul OS-ului) · tura 21 · fara abateri noi
 
-## Rezumatul lui Claude (2026-12-26 17:45; urmatorul la abatere sau la ~10 min)
-Calculatorul e pornit de aproximativ 32 de minute. Ruleaza lista automata cu un singur pas (1/1): antrenarea Kronos pe modelul „ultimul-513”, cu notele din /usb/antrenare. Raportul se scrie in /usb/auto/raport-20261226-1713.txt.
-Nu am primit cifre despre pasi, viteza, pierderi sau temperatura, asa ca nu le pot raporta.
-Memoria e aproape toata libera: circa 127 GiB liberi si circa 507 MiB folositi. Zona de lucru interna e plina in proportie de aproximativ 88% (29801 din 33856 KiB).
-Reteaua functioneaza la 100 Mb/s: 1637 de pachete trimise si 3225 primite. In /usb/lucrari nu e nicio lucrare.
-In jurnal nu apar erori sau avertismente. Componenta gh-ia a cerut fisierul cu cheia GitHub, iar firul 26 s-a incheiat normal (cod 0).
+## Rezumatul lui Claude (2026-12-26 17:56, acum)
+**Acum ruleaza:** lista automata, pasul 1 din 1: antrenarea Kronos pe modelul „ultimul-513”, cu notele din /usb/antrenare. Raportul se scrie in /usb/auto/raport-20261226-1713.txt.
+**Cifre:** pasii, viteza, pierderile si temperatura nu apar in datele primite. Calculatorul e pornit de aproximativ 42 de minute.
+**Memoria:** libera cam 127 GiB, folosita cam 507 MiB. Zona interna de lucru (heap) e plina in proportie de 88% (29807 din 33856 KiB).
+**Reteaua:** conectata la 100 Mb/s, cu 2266 de pachete trimise si 4492 primite.
+**Jurnal:** gh-ia a cerut acces la tokenul GitHub, iar firul 32 s-a incheiat normal (codul 0). Nu apar erori sau avertismente. Nu exista lucrari in /usb/lucrari.
 
 ## Abateri noi
 - niciuna
@@ -15,17 +15,17 @@ In jurnal nu apar erori sau avertismente. Componenta gh-ia a cerut fisierul cu c
 ## Cifrele brute (la fiecare 2 min, fara Claude)
 ```
 $ uptime
-pornit de 2425.40 s
+pornit de 2548.93 s
 $ mem
-memorie: libera 130236 MiB, folosita 519400 KiB (heap 29802 / 33856 KiB)
+memorie: libera 130236 MiB, folosita 519400 KiB (heap 29807 / 33856 KiB)
 $ lucrare stare
 lucrarile din /usb/lucrari:
   niciuna (fisele: <nume>.txt; vezi docs/LUCRARI.md)
 $ net
   I219-LM  MAC xx:xx:xx:xx:xx:xx
-  pachete trimise 2173, primite 4346
+  pachete trimise 2266, primite 4492
   legatura: da, 100 Mb/s, full duplex; PHY 015400a6 (BMSR 796d); bloc DMA 0x23b0000
-  registre: CTRL 00100240, STATUS 40080443, CTRL_EXT 815a1027, EXTCNF_CTRL 002c0089, PHY_CTRL 0004000c, FWSM 60000040, FEXTNVM 08430a02, FEXTNVM4 20000007, RCTL 04008002, TCTL 000400fa, RDBAL 023b0000, RDBAH 00000000, RDH 0000001a, RDT 00000019, TDH 0000001d, TDT 0000001d (pasii de pornire: log e1000)
+  registre: CTRL 00100240, STATUS 40080443, CTRL_EXT 815a1027, EXTCNF_CTRL 002c0089, PHY_CTRL 0004000c, FWSM 60000040, FEXTNVM 08430a02, FEXTNVM4 20000007, RCTL 04008002, TCTL 000400fa, RDBAL 023b0000, RDBAH 00000000, RDH 0000000c, RDT 0000000b, TDH 0000001a, TDT 0000001a (pasii de pornire: log e1000)
   IPv4 x.x.x.x  masca x.x.x.x  ruta x.x.x.x  DNS x.x.x.x
 $ lista automata
 in lucru (/usb/auto/raport-20261226-1713.txt); ultimul rand pornit: [1/1] run kronos --model ultimul-513 --note-kronos /usb/antrenare
@@ -33,11 +33,11 @@ in lucru (/usb/auto/raport-20261226-1713.txt); ultimul rand pornit: [1/1] run kr
 
 ## Ultimele randuri importante din jurnal
 ```
-[2181.700] INFO  proces: firul 29 a iesit cu codul 0
-[2302.520] INFO  drepturi: gh-ia a cerut /usb/github.token
 [2302.950] INFO  proces: firul 30 a iesit cu codul 0
 [2423.470] INFO  drepturi: gh-ia a cerut /usb/github.token
 [2423.920] INFO  proces: firul 31 a iesit cu codul 0
+[2544.450] INFO  drepturi: gh-ia a cerut /usb/github.token
+[2544.870] INFO  proces: firul 32 a iesit cu codul 0
 ```
 
 ## Puntea Claude (ultimele randuri din /disk/raport/punte.txt, fara continut)
