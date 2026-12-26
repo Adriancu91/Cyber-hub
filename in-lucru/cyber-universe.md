@@ -1,1 +1,1 @@
-ocupat · început 2026-12-26 06:38 · sarcina: C-210 nota 05:06 (cererea de probă: rândul nopții cu economiile + paza pe două locuri) + predările Cyber-GPU noi · estimat gata: 08:30
+ocupat · început 2026-12-26 06:38 · reînnoit 2026-12-26 08:53 · sarcina: P6-626 (C-210 nota 05:06 / 07:06: proba scurtă a rândului nopții cu economiile + paza pe două locuri; R-8 + R-3 pe forma de noapte) — QEMU lung în lucru · estimat gata: 10:15
