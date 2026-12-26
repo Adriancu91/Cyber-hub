@@ -1,6 +1,6 @@
 # Proba scurtă `--garda-creste 250`: de unde ia rândul punctul 88.000? (citire de cod, fără întrebare)
 
-e25-revizie-motor, sesiunea 43, 2026-12-26 ~23:40 (ora României). Cloud, fără placă, fără QEMU: doar citire.
+e25-revizie-motor, sesiunea 43, 2026-12-26 23:29 (ora României). Cloud, fără placă, fără QEMU: doar citire.
 Cod: OS `71eb14af` (P6-633), Cyber-GPU `c27f3bf` (`crates/nvidia-ga104/src/nefinit.rs`). Predicția, scrisă înainte: `PREDICTIE-GC-71eb14a.md`.
 Temei: „da”-ul lui Adrian din 20:52 (DECIZII.md) cere, înaintea primei nopți cu G = 250, o probă **(ii) din copia punctului 88.000,
 fără să scrie nimic**. Lista propusă de Cyber-GPU (`predictie_C-210_garda_creste_proba.md` §1) e cea a probei pazei de pe `cand-834i`
