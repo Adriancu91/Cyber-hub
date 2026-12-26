@@ -1285,3 +1285,15 @@ Prezic: (1) cele 5 texte reparate; (2) pe arhivă, articole schimbate: (a) 3.000
   `formule.rs` și `proverbe_dictionar.rs`); 288 trec, 0 picate, 4 la cerere.
 - N-am prezis: patru rulări pe arhivă până la forma finală, fiecare oprită de o greșeală văzută la citirea a 14 articole la
   întâmplare: paragrafe lipite după note, exponentul după `)`, `E = mc<sup>2</sup>`, `DOOM<sup>2</sup>`, `1 milă<sup>2</sup>`.
+
+## `plin v13` — șabloanele-țară cu cod (`{{FRA}}`, `{{SWE}}`, `{{ROU}}` …), `SEMNE.md` §13.1 (d); scrisă 26 dec ~19:25, ÎNAINTEA codului
+Ce știu deja (citit în arhivă, înaintea predicției): 596 de pagini „Format:” cu nume din 3 majuscule (123 redirecționări);
+după corp, 362 afișează steagul + o legătură (numele), 7 trec prin `{{drapelțară|X}}`, 19 prin `{{Drapel|X}}`, 208 altceva
+(casete de navigare, legături externe, `#invoke` …). **Corectez §13.1 (d):** „Format:FRA” afișează și numele (`[[Franța]]`
+după imagine), nu doar steagul — l-am citit greșit în sesiunea trecută. În articole: 169.269 de apeluri fără parametri cu nume
+din 3 majuscule (FRA 36.681, UKR 11.265, BUL 6.131 …), încă nedespărțite pe felul paginii.
+Regula: un apel **fără parametri** al unei pagini din felurile „steag + nume” / `drapelțară` / `Drapel` → numele afișat
+(eticheta legăturii; la `drapelțară` numele din „Country data”); restul rămân ca azi (`[…]`).
+Prezic: (1) testul nou (Handbal: coloana „Țară”) trece; (2) pe arhivă: 8.000–20.000 de articole schimbate; `[…]` scade cu
+100.000–150.000 (din 740.941); (3) dublări „X X” noi: sub 100 (locurile unde numele e scris și lângă șablon); (4) desfacerea
+veche la octet aceeași (`2815edc2…`); (5) testele vechi trec neschimbate (doar numele versiunii).
