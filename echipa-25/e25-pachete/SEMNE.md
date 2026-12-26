@@ -237,3 +237,43 @@ Măsura (nota 01:04): texte cu cel puțin un rând STRICAT **al desfacerii**, di
 (§7.4): ~73 (12,7 %). v7: din cele 36 de articole „altele”, **19** ar ieși fără niciun rând STRICAT al desfacerii (12 reparate de tot,
 7 doar SURSA), dacă n-au rânduri și în alte feluri → **~54 (≈ 9,4 %)**. Ținta de 5 % (≤ 28 de texte) **nu** e atinsă de v7; ce
 rămâne mare: cele 13 rânduri „altele” nelămurite, tabelele fără cap ale autostrăzilor (imagini), articolele refuzate de v5.
+
+## 9. `plin v8` — regresia habitatelor din v6 (nota centrului 26 dec 08:40, M-69)
+Predicția: `PREDICTIE.md` (commitul de la 09:01, înaintea codului). Cifrele: `semne_plin_v8_20261201.json`. Unealta de măsură:
+`examples/habitate.rs` (rândul „habitate naturale:” al fiecărui articol, pe v5 / v7 / v8). SIMULARE pe procesor.
+### 9.1 Ce era (MĂSURAT pe arhiva `5294ee26…`, v5 → v7)
+- Din **19.086** articole cu „habitate naturale:”, **340** au lista mai scurtă în v7 decât în v5, **344** de elemente pierdute
+  (Laboratorul: 351 / 363 din 19.254, numărat altfel — aceeași pricină).
+- **342 din 344** sunt copii **literă cu literă identice** în wikitext (329: „Pajiști uscate seminaturale … (Festuco-Brometalia)
+  (* situri importante pentru orhidee)” scris de două ori — Camposauro, Dinkelberg und Röttler Wald …). În sursă sunt două
+  habitate diferite (varianta obișnuită și cea prioritară) cu **același** nume românesc; diferența s-a pierdut la scrierea
+  articolului, deci nicio regulă care compară textul nu le poate deosebi.
+- Cine le scotea: **269** alăturate — regula 2 („S S”: S = „X,” urmat de „ X,”); **75** despărțite — regula 3 (enumerarea).
+- **2** erau habitate **diferite**: regula 2 a luat drept „S S” o bucată peste granița dintre elemente („… din zone de pădure
+  fino-scandinave, Pajiști” de două ori) și a scos „Pajiști din zone de pădure fino-scandinave” (Allekvia löväng,
+  Bergbofjärden-Häverö Prästäng).
+### 9.2 Ce face v8 (`src/plin_repetari.rs`; teste `v8_*`, 2 noi, și `v6_elementul_repetat_din_enumerare_ramane_din_v8`)
+- **Regula 3 scoasă**: copia identică dintr-o enumerare rămâne (sursa nu spune care e de prisos). Câmpul `enumerari` rămâne,
+  mereu 0.
+- **Regula 2 nu trece peste „, ”** și nu se termină în „,”: „ISBN xISBN x” și „Consiliul … Consiliul …” se repară ca în v6;
+  „X, X” dintr-o înșiruire nu se mai atinge.
+- Testul cerut, cu exact cazul acesta: două habitate cu același nume, „(* …)” la amândouă, alăturate și despărțite → rămân
+  amândouă; „Nume” lângă „Nume (* …)” → rămân amândouă; plus cazul fino-scandinav.
+### 9.3 MĂSURAT pe toată arhiva (551.002 articole), v7 → v8
+| semn | v7 | v8 |
+|---|---|---|
+| liste „habitate naturale:” mai scurte decât în v5 / elemente pierdute | 340 / 344 | **0 / 0** (și toate 19.086 de liste identice cu v5) |
+| articole cu alt text | — | **531** (359 cu habitate; v8 doar adaugă text, nicăieri nu scoate) |
+| bucăți lipite de ele însele scoase / articole (regula 2) | — (v6: 1.055 / 777) | **562 / 339** |
+| elemente din enumerări scoase (regula 3) | — (v6: 102 / 93) | **0** |
+| `semne`: dublări „X X” | 71.447 | 71.458 |
+| `[…]`, rânduri care încep cu celulă goală, celule goale | 846.625 / 25.531 / 179.180 | neschimbate |
+Din cele 172 de articole schimbate fără habitate: în **19** regula 2 scotea o bucată **diferită** (liste de păsări din
+Delta Dunării, Parcul Natural Bucegi, Bazinul Fizeșului …; „o halbă la prânz, o halbă …” din Bere), acum puse la loc; în 153
+rămâne o copie identică scrisă așa în sursă („Avram Traian I. Nicolae, Avram Traian I. Nicolae” — poate fi adevărat).
+Versiunea: `desfacere` = `pachet_kronos::plin v8 …`; pe arhiva 20261201, `desface --plin` → SHA-256 **`eb942e37…`** (v7
+`9e32259c…` refăcut aici, neschimbat). ~6 min, un fir. `cargo test --release --offline`: **271 verzi** + 4 la cerere.
+### 9.4 Ce aștept pe eșantion (SOCOTIT, nu măsurat)
+Cele 25 de texte PĂSTREZ → GAURA din M-69 au din nou lista întreagă, ca în v5 → ar trebui să revină la PĂSTREZ. Copia
+identică a habitatului se vede din nou; e a sursei → `SURSA` (nota 01:04), deci cifra STRICAT de v7 (53 de texte, 9,2 %)
+nu ar trebui să crească. Ținta de 5 % tot nu e atinsă: urmează cele 47 de texte neatinse de v7 (ordinea din nota 08:40).

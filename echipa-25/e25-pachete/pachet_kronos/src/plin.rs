@@ -20,13 +20,13 @@ use crate::wikitext;
 pub use crate::plin_piese::tara;
 
 /// Ce scriu programele la `desfacere` când folosesc desfacerea plină.
-pub const DESFACERE_PLIN: &str = "pachet_kronos::plin v7 (TABELE-SABLOANE.md, peste wikitext v1; formule: gol)";
+pub const DESFACERE_PLIN: &str = "pachet_kronos::plin v8 (TABELE-SABLOANE.md, peste wikitext v1; formule: gol)";
 
 /// Ce scriu programele la `desfacere` pentru felul de formule ales (`--formule gol|latex`, nota centrului 25 dec 03:41).
 pub fn desfacere_plin(f: Formule) -> &'static str {
     match f {
         Formule::Gol => DESFACERE_PLIN,
-        Formule::Latex => "pachet_kronos::plin v7 (TABELE-SABLOANE.md, peste wikitext v1; formule: latex)",
+        Formule::Latex => "pachet_kronos::plin v8 (TABELE-SABLOANE.md, peste wikitext v1; formule: latex)",
     }
 }
 
@@ -57,8 +57,8 @@ impl Formule {
 pub fn desfacere_plin_opt(o: Optiuni) -> &'static str {
     match (o.formule, o.cod) {
         (f, false) => desfacere_plin(f),
-        (Formule::Gol, true) => "pachet_kronos::plin v7 (TABELE-SABLOANE.md, peste wikitext v1; formule: gol; cod: pastrat)",
-        (Formule::Latex, true) => "pachet_kronos::plin v7 (TABELE-SABLOANE.md, peste wikitext v1; formule: latex; cod: pastrat)",
+        (Formule::Gol, true) => "pachet_kronos::plin v8 (TABELE-SABLOANE.md, peste wikitext v1; formule: gol; cod: pastrat)",
+        (Formule::Latex, true) => "pachet_kronos::plin v8 (TABELE-SABLOANE.md, peste wikitext v1; formule: latex; cod: pastrat)",
     }
 }
 
@@ -1845,7 +1845,7 @@ pub fn desface_plin_opt(w: &str, opt: Optiuni) -> Desfacut {
         text
     };
     st.goluri = st.goluri.saturating_sub(singure);
-    // v6: repetările exacte (rândul repetat, bucata lipită de ea însăși, elementul repetat dintr-o enumerare) ies
+    // v6: repetările exacte (bucata lipită de ea însăși) ies; v8: elementele repetate din enumerări rămân (habitatele)
     let (text, mut repetari) = crate::plin_repetari::fara_repetari(&text);
     repetari.categorii = categorii_dublate;
     repetari.urmarire = categorii_urmarire;

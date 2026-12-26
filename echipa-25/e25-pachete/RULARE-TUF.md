@@ -378,3 +378,23 @@ de mine în lista „altele” (de confirmat de cititor).
 |---|---|
 | `articole_plin_v7.jsonl`, `de_citit_v7/*` | TUF |
 | `semne_v7.json`, `de_citit_v7_sumar.json` (doar numere și sume) | **hub** |
+
+## Q. Desfacerea plină v8 — regresia habitatelor (26 dec 2026, nota centrului 08:40, M-69; `SEMNE.md` §9)
+Aceleași variabile ca la E (`A`, `D`, `P`, `R`, `H`). v8 schimbă **531** de articole față de v7 (doar adaugă text: 359 cu
+liste de habitate, 172 cu alte înșiruiri); ~6 min.
+```sh
+cd $P && git -C $H pull --ff-only && cargo build --release --offline --bin desface --bin semne_stricaciuni --bin fraze_noi --example habitate
+cargo test --release --offline --test plin                          # trebuie: 60 verzi
+# Q1. articolele cu v8; pe arhiva 20261201 trebuie: v7 9e32259c… (neschimbat), v8 eb942e37…
+$R $P/target/release/desface --plin $A > $D/articole_plin_v8.jsonl
+$R $P/target/release/semne_stricaciuni $D/articole_plin_v7.jsonl $D/articole_plin_v8.jsonl > $D/semne_v8.json
+# Q2. măsura regresiei: aceeași rulare cu un build v5 (worktree d346e2388) și cu v8 → rândul „habitate naturale:” al
+#     fiecărui articol; MĂSURAT aici: 19.086 de liste, v7 340 mai scurte decât v5, v8 0 (toate identice cu v5)
+$R $P/target/release/desface --wikitext $A > $D/w.jsonl && $P/target/release/examples/habitate $D/w.jsonl > $D/h_v8.tsv
+# Q3. eșantionul: aceleași 12 felii, doar frazele schimbate față de textele citite (ca la P2), cu articole_plin_v8.jsonl
+```
+Cititorii: habitatul scris de două ori cu același nume e al sursei (`SURSA`, nu `STRICAT`; `SEMNE.md` §9.1).
+| ieșire | unde |
+|---|---|
+| `articole_plin_v8.jsonl`, `de_citit_v8/*` | TUF |
+| `semne_v8.json`, `de_citit_v8_sumar.json` (doar numere și sume) | **hub** |

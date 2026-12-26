@@ -159,3 +159,7 @@ let pachet = pachet_kronos::reteta::pachet_os(&intrare /* rezultat.json, harta, 
   cu nume (`&nu;` → ν), `{{AFI|cod|transcriere|lang}}` → transcrierea, `{{TBA}}`, golul `[…]` care închidea legături (`]` rămas: 1.061 → 72); 14 rânduri reparate, 7 SURSA; arhiva: 3.653
   articole schimbate, `desface --plin` → `9e32259c…`. `tests/plin.rs` (`v7_*`, 6 noi), `RULARE-TUF.md` §P,
   `PENTRU-KRONOS-PLIN.md` §0, `semne_plin_v7_20261201.json`; §8.4: golurile din Wikidata (`{{dbio}}` 71.369, `{{este}}` 31.582).
+- **Nota 08:40 (26 dec) — `plin v8`, regresia habitatelor** (`SEMNE.md` §9): v6 scotea al doilea habitat cu același nume
+  din 340 de liste Natura 2000 (copii identice în sursă: două habitate diferite, același nume românesc). Regula 3 scoasă, regula 2
+  nu mai trece peste „, ”; liste mai scurte decât în v5: **0**; 531 de articole schimbate (doar text adăugat), `desface --plin` →
+  `eb942e37…`. `tests/plin.rs` (`v8_*`), `examples/habitate.rs`, `RULARE-TUF.md` §Q, `semne_plin_v8_20261201.json`.

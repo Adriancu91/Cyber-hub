@@ -390,13 +390,12 @@ fn v5_tabel_din_piese_cu_randuri_din_alt_sablon_ramane_ca_la_v4() {
 // --- v6 (nota centrului 25 dec 22:01, eșantionul v4: „valoare / bucată dublată”) ---
 
 #[test]
-fn v6_elementul_repetat_din_enumerare_iese() {
-    // lista de habitate a siturilor din Italia: același nume de două ori în sursă
+fn v6_elementul_repetat_din_enumerare_ramane_din_v8() {
+    // v6 scotea a doua copie; v8 (regresia habitatelor, nota centrului 26 dec 08:40): rămâne, sursa n-are de prisos
     let w = "Situl conține 4 habitate naturale: ''Păduri de fag din Apenini cu Taxus'', ''Pajiști uscate pe substraturi calcaroase (Festuco-Brometalia)'', ''Peșteri inaccesibile publicului larg'', ''Pajiști uscate pe substraturi calcaroase (Festuco-Brometalia)''.";
     let d = desface_plin(w);
-    assert_eq!(d.text, "Situl conține 4 habitate naturale: Păduri de fag din Apenini cu Taxus, Pajiști uscate pe substraturi calcaroase (Festuco-Brometalia), Peșteri inaccesibile publicului larg.");
-    assert_eq!(d.repetari.enumerari, 1);
-    // elementele scurte (sub 4 cuvinte) rămân: „roșu, alb, roșu” poate fi adevărat
+    assert_eq!(d.text, "Situl conține 4 habitate naturale: Păduri de fag din Apenini cu Taxus, Pajiști uscate pe substraturi calcaroase (Festuco-Brometalia), Peșteri inaccesibile publicului larg, Pajiști uscate pe substraturi calcaroase (Festuco-Brometalia).");
+    assert_eq!(d.repetari.enumerari, 0);
     assert_eq!(desface_plin("Culorile: roșu, alb, roșu, albastru.").text, "Culorile: roșu, alb, roșu, albastru.");
 }
 
@@ -581,4 +580,37 @@ fn v7_golul_nu_inchide_legatura() {
     assert_eq!(d.text, "Vezi Ion […] și Pagina […].");
     // `{{legendă|culoare|text}}` (numele românesc) → textul
     assert_eq!(desface_plin("Harta: {{legendă|#003399|Țări cu euro}}.").text, "Harta: Țări cu euro.");
+}
+
+// ---- plin v8 (nota centrului 26 dec 08:40, M-69: regresia habitatelor din v6). Articole inventate de noi, după forma
+// listelor Natura 2000 din arhivă (același nume românesc la două habitate diferite, unul fiind varianta prioritară „(* …)”).
+
+#[test]
+fn v8_habitatele_cu_acelasi_nume_raman_toate() {
+    let h = "Pajiști uscate seminaturale pe substraturi calcaroase (Festuco-Brometalia) (* situri importante pentru orhidee)";
+    // alăturate (le scotea regula 2, „S S”)
+    let w = format!("Aria conține 4 habitate naturale: ''Turbării active'', ''{h}'', ''{h}'', ''Peșteri inaccesibile publicului''.");
+    let d = desface_plin(&w);
+    assert_eq!(d.text, format!("Aria conține 4 habitate naturale: Turbării active, {h}, {h}, Peșteri inaccesibile publicului."));
+    assert_eq!((d.repetari.lipite, d.repetari.enumerari), (0, 0));
+    // despărțite (le scotea regula 3)
+    let w = format!("Aria conține 5 habitate naturale: ''Liziere de ierburi înalte hidrofile'', ''{h}'', ''Păduri de Castanea sativa'', ''Peșteri inaccesibile publicului'', ''{h}''.");
+    let d = desface_plin(&w);
+    assert_eq!(d.text.matches(h).count(), 2);
+    assert_eq!(d.text.matches(", ").count(), 4);
+    // unul cu „(* …)”, altul fără: amândouă rămân, cum erau
+    let fara = "Pajiști uscate seminaturale pe substraturi calcaroase (Festuco-Brometalia)";
+    let w = format!("Aria conține 4 habitate naturale: ''Turbării active'', ''{fara}'', ''{h}'', ''Peșteri inaccesibile publicului''.");
+    assert_eq!(desface_plin(&w).text, format!("Aria conține 4 habitate naturale: Turbării active, {fara}, {h}, Peșteri inaccesibile publicului."));
+}
+
+#[test]
+fn v8_bucata_lipita_nu_trece_peste_virgula() {
+    // „S S” cu S peste granița dintre elemente: regula 2 scotea un habitat diferit
+    let w = "Aria conține 3 habitate naturale: ''Pășuni din zone de pădure fino-scandinave'', ''Pajiști din zone de pădure fino-scandinave'', ''Pajiști uscate''.";
+    let d = desface_plin(w);
+    assert_eq!(d.text, "Aria conține 3 habitate naturale: Pășuni din zone de pădure fino-scandinave, Pajiști din zone de pădure fino-scandinave, Pajiști uscate.");
+    assert_eq!(d.repetari.lipite, 0);
+    // ce repara v6 rămâne reparat (fără virgulă în bucată)
+    assert_eq!(desface_plin("A fost numit Consiliul Național de Gestiune Consiliul Național de Gestiune al Apelor.").text, "A fost numit Consiliul Național de Gestiune al Apelor.");
 }

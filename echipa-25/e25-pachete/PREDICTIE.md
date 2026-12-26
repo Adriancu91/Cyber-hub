@@ -1150,7 +1150,7 @@ verde din prima ✓ (58 / 58, rulat înaintea rândului acesta — cinstit: l-am
 - Testele întregi după adaos: **3 picate** (`tests/cod.rs`): semnul privat ales întâi (U+F010C) era deja al codului păstrat
   (`--cod pastrat`); mutat pe U+F0120 → **269 verzi** + 4 la cerere. Fără `--cod`, ieșirea pe arhivă a rămas aceeași (`9e32259c…`, refăcut).
 
-## `plin v8` — regresia habitatelor din v6 (nota centrului 26 dec 08:40), scrisă 26 dec ~09:25, ÎNAINTEA codului
+## `plin v8` — regresia habitatelor din v6 (nota centrului 26 dec 08:40), scrisă 26 dec ~09:00, ÎNAINTEA codului
 Ce am găsit întâi (citit, pe arhiva `5294ee26…`): pe 19.086 articole cu „habitate naturale:”, **340** de liste sunt mai scurte
 în v7 decât în v5, **344** de elemente pierdute (Laboratorul: 351 / 363, numărat altfel). 342 din 344 sunt copii **literă cu
 literă identice** în wikitext (329 sunt „Pajiști uscate … (Festuco-Brometalia) (* situri importante pentru orhidee)”, scris de
@@ -1162,3 +1162,9 @@ enumerare rămâne: sursa nu spune care e de prisos).
 Prezic: liste mai scurte decât în v5 340 → **0**; articole cu alt text v7 → v8 **350–600**; bucăți lipite scoase 1.055 →
 **700–850**; elemente din enumerări scoase 102 → **0**; testele vechi verzi afară de `v6_elementul_repetat_din_enumerare_iese`
 (își schimbă rostul) și de cele care scriu „plin v7”; pe eșantion (SOCOTIT): cele 25 PĂSTREZ → GAURA se întorc la PĂSTREZ.
+### Rezultatele, scrise după rulări, 26 dec ~09:22 (`SEMNE.md` §9, `semne_plin_v8_20261201.json`)
+- Liste mai scurte decât în v5: 340 → **0** ✓ (și toate 19.086 identice cu v5). Elemente din enumerări scoase: **0** ✓.
+- Articole cu alt text v7 → v8: **531** ✓ (350–600). Bucăți lipite scoase: **562** ✗ (prezis 700–850: regula 2 trecea peste
+  „, ” mai des decât credeam — în 19 articole scotea o bucată diferită, din liste de păsări și altele).
+- Testele: cele 2 noi `v8_*` și cel schimbat **verzi din prima** ✓; cele vechi verzi (doar „plin v7” scris → v8) ✓. **271 verzi** + 4 la cerere.
+- `desface --plin` v7 refăcut: `9e32259c…` ✓; v8 `eb942e37…`. Eșantionul: de măsurat de Laborator (§9.4).

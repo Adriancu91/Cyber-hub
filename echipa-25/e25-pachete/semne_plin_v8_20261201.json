@@ -1,0 +1,62 @@
+{
+ "unealta": "pachet_kronos plin v8 (SEMNE.md §9); semne_stricaciuni + examples/habitate (v5 / v7 / v8) + examples/masura_v6 + diferența la octet v7 → v8",
+ "arhiva": "rowiki-20261201-pages-articles-multistream.xml.bz2 (SHA-256 5294ee26…)",
+ "semne": [
+  {
+   "fisier": "p7.jsonl",
+   "sha256": "9e32259cf1500cb5d32aae76f9d5ff20d4c8341f2c203b60ea052557ccb703f3",
+   "texte": 551002,
+   "texte_cu_semne": 33522,
+   "texte_cu_dublari": 26533,
+   "dublari": 71447,
+   "in_in": 174,
+   "rand_incepe_gol": 25531,
+   "celula_goala": 179180,
+   "goluri": 846625
+  },
+  {
+   "fisier": "p8.jsonl",
+   "sha256": "eb942e379c4bf195b159649966716cea1ac492341c5940885440008fbeaf0d8f",
+   "texte": 551002,
+   "texte_cu_semne": 33522,
+   "texte_cu_dublari": 26533,
+   "dublari": 71458,
+   "in_in": 174,
+   "rand_incepe_gol": 25531,
+   "celula_goala": 179180,
+   "goluri": 846625
+  }
+ ],
+ "habitate": {
+  "articole_cu_lista": 19086,
+  "v7": {
+   "liste_mai_scurte_decat_v5": 340,
+   "elemente_pierdute": 344,
+   "copii_identice": 342,
+   "alaturate_regula_2": 269,
+   "despartite_regula_3": 75,
+   "diferite_regula_2": 2
+  },
+  "v8": {
+   "liste_mai_scurte_decat_v5": 0,
+   "elemente_pierdute": 0,
+   "liste_diferite_de_v5": 0
+  }
+ },
+ "articole_cu_alt_text_v7_v8": 531,
+ "din_care_cu_habitate": 359,
+ "fara_habitate": {
+  "bucata_diferita_pusa_la_loc": 19,
+  "doar_copie_identica": 153
+ },
+ "repetari_v8": {
+  "articole": 551002,
+  "categorii_dublate": 622,
+  "articole_categorii": 437,
+  "bucati_lipite": 562,
+  "articole_lipite": 339,
+  "elemente_enumerare": 0,
+  "articole_enumerare": 0,
+  "articole_cu_oricare": 776
+ }
+}
