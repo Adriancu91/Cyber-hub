@@ -107,6 +107,21 @@ Verificările de mai sus rămân, cu două schimbări: `fire_cu_gaura` între **
 suma `fire.jsonl` plin e cea scrisă de `e25-pachete` pentru versiunea nouă. Restul (cele 5 `GAURA` pe listă, 9.230 de
 fire, 0 replici în plus sau în minus) neschimbat.
 
+**26 dec 2026, după-amiaza — `plin v10` a venit (`e25-pachete`, Î50 (i); `RULARE-TUF.md` §S3) și e încercat pe probă**
+(`rafturi/discutii.md` §9e: pe cele 11 fluxuri, 22 / 86 și 54 / 184 fire pe listă, exact ca la copia mea; desfacerea
+veche la octet). **Rețeta se reia de la pasul a, cum e scrisă mai sus**, cu trei lucruri precizate:
+- `fire_plin/manifest.json` scrie `pachet_kronos::plin v10`; `fire.jsonl` plin = **`ee57c102…`** (suma scrisă de
+  `e25-pachete` pentru v10); `cargo test --release --offline --test plin --test discutii` verzi (68 + 7, cât scriu ei);
+- `fire_cu_gaura` între 2.400 și 2.900, oprire peste 3.200, toate cele 5 `GAURA` pe listă (predicția din §9c, neschimbată);
+- **doar dacă centrul spune „da” la Î52 (a):** `aduna_set` e acum **0.5.1** (regula `--oameni` proprie, §9e). Înainte de
+  pasul c: `$B/aduna_set/target/release/oameni_fire --fire $D/fire_plin/fire.jsonl --iesire $D/oameni` (în hub doar
+  `oameni/numaratori.json`; `oameni.tsv` rămâne pe TUF); la pasul c se adaugă `--oameni`. Se verifică: în
+  `set-v01/numaratori.json`, `"program": "aduna_set 0.5.1 --oameni"` și motivele `OAMENI_*` în `afara`. **Predicția**
+  (SOCOTIT din probe: 23 de texte din 3.887, 0,6 %): `oameni_fire` semnează **0,2–1,5 %** din texte; peste 3 % → oprire,
+  scris centrului (ar însemna o regulă care prinde altceva decât pe probe). Din textele `OAMENI_*` ale setului citesc eu
+  10 (id-urile, pe TUF, de un cititor), înaintea probei de 30.
+  Fără „da” la Î52, pasul c rămâne fără `--oameni` (ieșirea 0.5.1 fără opțiune e la octet cea a lui 0.3.1).
+
 ## Ce urmează (v1)
 - `anonimizeaza` (`echipa-25/e25-pachete/ANONIM.md`, `RULARE-TUF.md` §C) pe aceeași arhivă → firele `SEMN · NUME`
   (1.161, SOCOTIT din `citire.md`) recitite pe forma anonimizată → setul refăcut cu `--nou` (doar textele la octet

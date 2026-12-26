@@ -590,3 +590,15 @@ ancoră și unul de „nu e om” pentru un cont de pe alt site.
 **Predicția pentru a treia probă (scrisă înainte; 6 fluxuri noi, sămânța 20261229, fără cele 17 de până acum):** aceleași
 trei puncte ca mai sus, cu (2) socotit **fără** conturile de pe alte site-uri (le număr separat, ca știute): (1) ≥ 9 / 10
 semnate chiar despre oameni (sub 10: cel mult 1 greșit); (2) cel mult 1 text scăpat; (3) sub 2 % semnate.
+**A treia probă (MĂSURAT, 26 dec): predicția TRECE.** 6 fluxuri (722.665 de octeți), 167 de fire, 1.011 texte: **4 semnate
+(0,40 %), toate 4 chiar despre oameni** (2 cu e-mail — unul cu telefon și fax —, 2 IP-uri: o adresare și o semnătură
+rămasă „--IP (discuție)”); martorul larg: 5 locuri nesemnate, **1 text scăpat** (o adresă spre jurnalul conturilor noi
+cu numele unui om în `page=`), restul nu sunt oameni (un ISBN, o versiune de navigator, un număr de hartă, adresa
+condițiilor unui site); 0 conturi de pe alte site-uri. Pe toate cele 23 de fluxuri (641 de fire, 3.887 de texte):
+**23 de texte semnate, 22 chiar despre oameni** (MĂSURAT). Ce scapă regula pe forme (numele scrise simplu, conturile de
+pe alte site-uri, numele din adrese de jurnal) rămâne al cititorilor și al `anonimizeaza`: regula e o plasă în plus,
+nu în loc.
+**Pentru `e25-pachete` (prin centru; blocajul lor din starea de azi):** cele „80 de adrese spre utilizatori scrise ca
+text simplu” din discuții sunt prinse la noi de `PAGINA_UTILIZATOR` (regula se uită la orice cuvânt-adresă, cu sau fără
+paranteze), deci în setul de conversație ies cu `--oameni` oricum ar hotărî ei desfacerea; pentru Kronos (pachetul
+direct din discuții) hotărârea rămâne a lor.

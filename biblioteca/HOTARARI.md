@@ -178,3 +178,9 @@ centrului:** dacă centrul spune altfel, se întorc (fiecare e scrisă ca să se
 | Î50 (părere) | golurile din legăturile externe ale firelor v0.1 | **(i), da:** cererea a plecat la `e25-pachete` (`SARCINA.md`, nota din 26 dec, punctul 4; trimitere la `rafturi/discutii.md` §9c) | Laboratorul reia v0.1 de la pasul a după ce `e25-pachete` o livrează; eu nu rulez nimic pe TUF până atunci. Între timp: Biblia 1688 (Î19) sau v1 |
 | Taskmaster-3 | — | Kronos l-a pus deoparte (învață acum română) | nimic de făcut |
 | Î42 (FAA) | — | rămâne „nu” | nimic |
+
+## 2026-12-26 10:18 — Î51 (trecute de tura a douăzeci și patra, 26 dec 2026)
+| # | ce s-a întrebat | hotărârea | ce urmează pentru mine |
+|---|---|---|---|
+| Î51 (aprobare) | Biblia de la București (1688): transcrierea din 1988, completările „[…]”, raftul „gata” | **(1 b), cum am recomandat:** raftul „religie veche” **așteaptă** — nu merge la Kronos, nu intră în niciun set; centrul nu mai cere citit legea (nici el, nici eu nu suntem avocați); întrebarea despre transcriere o duce lui Adrian odată cu Î42, la un moment liniștit | **nimic de făcut**: rețeta `retete/religie-veche/` rămâne nefolosită până atunci; nu mai cheltui treceri pe lege. Mai departe: v1 (`anonimizeaza`, e-mailurile) și coada |
+| rețeta „religie-veche” | — | primită de centru | — |

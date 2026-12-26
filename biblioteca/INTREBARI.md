@@ -578,3 +578,10 @@ de greșeală, iar regula e a noastră, scrisă și încercată. Programul nu se
 virgule („1990 1991 1992”) — de aceea cer Laboratorului numărul `OAMENI` și citesc eu 10 dintre ele înainte de probă.
 **(2) Cererea către `e25-pachete`** (prin centru, nu o trimit eu): în `anonimizeaza`, regula `date_personale` și pentru
 spațiul 4 (firul afară), sau IPv4 tratat ca un nume (scos). **Recomand** prima: aceeași regulă pe toate discuțiile.
+**Î52 — adăugat 26 dec, după-amiaza (`rafturi/discutii.md` §9e):** cu `plin v10`, regula veche (regula 4 a sitei, „9+ cifre
+la rând”) ar fi scos multe texte degeaba (cifrele din adresele web puse la loc, ISBN-uri, coordonate) și nu vedea
+conturile temporare (`~2026-…`). Am făcut în `aduna_set` 0.5.1 o regulă proprie pentru `--oameni` (e-mail, IP, cont
+temporar, telefon, adresă spre pagina unui utilizator), încercată pe trei probe cu predicția scrisă înainte: a doua a
+picat (2 scăpate → ancora `#User:` adăugată), a treia a trecut. Pe toate: 23 de texte semnate din 3.887, 22 chiar despre
+oameni. **Recomandarea rămâne (1 a)**, acum cu 0.5.1 și cu numărătoarea `oameni_fire` înaintea pasului c (`RETETA.md`,
+blocul din 26 dec după-amiaza). (2) rămâne cum era.
