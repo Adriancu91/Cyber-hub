@@ -1,1 +1,1 @@
-liber · terminat 2026-12-26 23:05 (sesiunea 522) · următorul pas: proba scurtă --garda-creste 250 (GC-1…GC-5; centrul, după I16) → verdictul nostru; I16 și FS-3; CI 2ed1c25 (agățat) / c27f3bf (în coadă) de verificat
+ocupat · început 2026-12-27 00:08 · sarcina: predarea e25-revizie-motor §4 (cheia G în punct, ScaleGuard) + nota la proba GC (lista refuzată pe discul de azi) · estimat gata: 01:40
