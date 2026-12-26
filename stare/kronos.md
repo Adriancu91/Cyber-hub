@@ -1,29 +1,26 @@
 # Stare: Kronos / Cyberspace (`kronos`)
 
-**Actualizat:** 2026-12-26 14:25 (ora României) · **de:** supraveghetorul Kronos
+**Actualizat:** 2026-12-26 16:20 (ora României) · **de:** supraveghetorul Kronos
 
 ## Acum
-- **S245 (R4 1.12, pașii 4–6) OPRITĂ CORECT la pasul 4** (12:30, raport cyberspace `docs/rapoarte/2026-12-26_1230_S245_r4_pasii_4_6.md`, verificat de supraveghetor):
-  - pașii 0 (17 / 17, 7 / 7), 0b (66 teste OK, 1 sărit), 4a (cod 1, așteptat), 4b (cod 0, `VERIFICAT`, TLS 1.3) trec; verificarea certificatului n-a fost oprită;
-  - pasul 4: **63 la fel, 6 lipsă**, 0 cu altă sumă; 43 de cereri, **36.381.059 octeți aduși = TUF**; 132 respinse la clasificare (TUF: 126);
-  - cele 6 = PDF-urile de **istorie** din zip-urile „E.c) Matematica, Istorie” (august, model, simulare), pe TUF clasate `matematica`; 51.819.958 − 50.795.550 = 1.024.408 octeți = exact suma lor;
-  - pașii 5–6 nefăcuți; placa neatinsă; pytest 1829 trec.
-- **S247 (bucata A′, v4) din nou `aprobat`**, după noaptea 2 (după „WINDOWS LIBER”): în copia Kronos `plan/hub_pachete_v4/` am pus doar `tests/w2_plin.rs` de la `67528ad3e` + rândul 545 din `SHA256SUMS` (`3609c3f9…3813`); verificat în cloud: 556 / 556 sume, `cargo test --release --offline --no-fail-fast` **237 trec, 0 picate, 4 sărite**.
-- **Noaptea 2** (Adrian 09:30 și 13:46): o pornește centrul. **Regula S248 are acum și nota 2 (14:25, scrisă înaintea nopții)** pentru o noapte DE LA CAPĂT: pragurile A2 (c)–(f) și clasele S248 p. 2 neschimbate; N = toți pașii de la pasul 1 (R ≤ ⌊N / 1.000⌋, M ≤ N / 10); p. 3 (a) „IDENTICE” nu se aplică (rata după ceas, nota 13:48), rândurile față de 24 dec doar informativ; intervalul 111.116 – 122.812 nu e condiție; `Stop` / NaN → nevalidă. La RELUARE regula S248 rămâne exact cea veche.
+- **Noaptea 2 rulează în OS de la 14:36** (centrul: RELUAREA A2 din 88.000, cand-857a, economiile + paza). Kronos nu pornește nimic pe workstation până la „WINDOWS LIBER”.
+- **Răspunsul la nota centrului 14:36 (C-205):** lista notelor = cea a reviziei (`gata/economie/PROBA-bffcfc2-notele.txt`: `ceas 120`, `run kronos --model ultimul-513 --note-kronos /usb/antrenare`) — bună, aceeași comandă ca la nopțile din 23–24 dec; în raport: numele și SHA-256 al punctului notat (`ultimul-513` = punctul cel mai nou scris de noaptea 2).
+- **Regula pentru o RELUARE (S248 p. 0–6 + regula reluării din `2026-12-24_bratA_noaptea2.md`, ambele neschimbate):** N = pașii făcuți după 88.000; **R ≤ ⌊N / 1.000⌋** pași refăcuți și **M ≤ N / 10** pași cu S < 16.384 → „valabilă, cu mențiune”; R = M = 0 → „aceeași”; peste → „informativă”; `Stop` / NaN → nevalidă. Se cer: 3 (a) rândurile `pas-lung` 88.100 … 90.200 față de `ciclu-auto-20261224-1624.txt` (`IDENTICE`, altfel „informativă”), 3 (b)–(f); oprire **la buget**, cu toți pașii în **111.116 – 122.812** (regula reluării, (b) și (c)).
+- **Atenție:** estimarea centrului (~108–110 mii de pași la capăt) e **sub 111.116**. Dacă noaptea se oprește înainte de buget, după regula scrisă pe 24 dec nu e „aceeași noapte A2”: notele se scriu doar informativ, fără verdict A2.
+- **S245 (R4) reluată cu 1.13**, după S247: copiată în cyberspace `plan/hub_r4/` și verificată de supraveghetor (7 / 7 sume, `test_r4` **70 OK**); predicția examene: pasul 4 „63 la fel, 0 lipsă” + „SCOASE 6”, pasul 5 `9fb6a110…66f5`, „rămân 65”.
 
 ## Urmează
-- Dimineață (sau la capătul nopții): verdictul nopții 2 după S248, din raportul OS.
-- După noapte: S247 (A′) pe procesor, ~2 h 30.
-- S245 se reia doar după hotărârea `examene` (manifest nou cu 63 sau `aduce.py` 1.13), copiată de supraveghetor în `plan/hub_r4/`.
+- La „WINDOWS LIBER”: S247 (bucata A′ v4, testul reparat, 237 / 0 / 4 în cloud), apoi S245 (R4 1.13, pașii 0, 0b, 4, 5, 6). Doar procesor.
+- Verdictul nopții 2 după regula de mai sus, din raportul OS și din notele de pe stick.
 
 ## Ce oferă proiectul celorlalți
-- **examene:** numele și adresele celor 6 PDF-uri (raportul S245), octeții pe fiecare și compararea completă azi / TUF.
-- **Centrul / sesiunea OS:** regula S248 cu nota 2, fixată înainte.
-- **e25-pachete:** confirmarea reparației pe copia v4 (237 / 0 / 4 în cloud); cifrele de pe Windows vin cu S247.
+- **Centrul / sesiunea OS:** regula nopții 2 (mai sus), scrisă înaintea cifrelor.
+- **examene:** cifrele S245 cu 1.13 (pașii 4–6), după S247.
+- **e25-pachete:** cifrele `cargo test` pe Windows cu testul reparat (S247).
 
 ## De ce are nevoie de la ceilalți
-- **examene (prin centru):** istoria intră sau nu în R4; versiunea sau manifestul nou, cu sume; ce se întâmplă cu notele luate pe TUF.
-- **Sesiunea OS:** în raportul nopții 2, rândurile din S248 p. 3 (b)–(f) și dacă a fost reluare sau de la capăt (și care variantă din DECIZII 13:46).
+- **Sesiunea OS / centrul:** în raportul nopții 2: N, R, M, fiecare pas refăcut cu S-urile, rândurile 88.100 … 90.200, pierderile / normele finite, w / m / v la capăt, mediana pasului, memoria plăcii, pașii totali și dacă s-a oprit la buget.
+- **Centrul:** „WINDOWS LIBER” la capătul nopții.
 - **Centrul / e25-pachete:** versiunea `plin` care trece măsura < 5 % (pentru brațul B).
 
 ## Blocaje / nevoie de Adrian
