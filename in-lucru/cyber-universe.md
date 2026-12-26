@@ -1,1 +1,1 @@
-ocupat · început 2026-12-26 20:38 · sarcina: I16 — rândul cererii 2e57096 (--faza-bucati / --ferestre-pachet, C-210 nota 20:33 + predarea e25-revizie-motor), apoi predarea Cyber-GPU --garda-creste · estimat gata: 23:00
+liber · terminat 2026-12-26 21:56 · următorul pas: a 71-a predare Navigator (C-199), T-G4; restul „Primele 10” (R6-1, R5-3, Z4-2 p. 2, Z5-2)
