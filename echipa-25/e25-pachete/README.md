@@ -154,3 +154,8 @@ let pachet = pachet_kronos::reteta::pachet_os(&intrare /* rezultat.json, harta, 
   47 de articole atinse; `desface --plin` → `7836acbd…`. `discutii --desfacere plin --formule latex --cod pastrat`: 9.230 / 9.230
   de fire cu id-urile de pe 24 dec, 2.131 cu alt text. `tests/plin.rs` (`v6_*`, 11 noi), `tests/discutii.rs` (+1),
   `RULARE-TUF.md` §O, `PENTRU-KRONOS-PLIN.md` §0 (B din versiunea care trece măsura), `semne_plin_v6_20261201.json`.
+- **Nota 01:04 (26 dec) — `plin v7`** (`SEMNE.md` §8): din lista „altele” (M-68, 38 de rânduri): categoriile de urmărire în
+  engleză scoase (`Articles with hCards` …, 620 de legături), capul `{{AchievementTable}}` pus (528 de tabele), entitățile HTML
+  cu nume (`&nu;` → ν), `{{AFI|cod|transcriere|lang}}` → transcrierea, `{{TBA}}`, golul `[…]` care închidea legături (`]` rămas: 1.061 → 72); 14 rânduri reparate, 7 SURSA; arhiva: 3.653
+  articole schimbate, `desface --plin` → `9e32259c…`. `tests/plin.rs` (`v7_*`, 6 noi), `RULARE-TUF.md` §P,
+  `PENTRU-KRONOS-PLIN.md` §0, `semne_plin_v7_20261201.json`; §8.4: golurile din Wikidata (`{{dbio}}` 71.369, `{{este}}` 31.582).

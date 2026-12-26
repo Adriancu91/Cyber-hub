@@ -449,6 +449,16 @@ pub const PIESE: &[(&str, &str)] = &[
 ! # !! Data !! Stadion !! Adversar !! Scor !! Rezultat !! Competiția"###),
     (r###"Sfârșit tabel localități"###, r###"|}"###),
     (r###"Officeholder table end"###, r###"|}"###),
+    (r###"AchievementTable"###, r###"class="wikitable sortable" style=" text-align:center; font-size:95%;" width="{{{width|71}}}%"
+{{#if: {{{nation|}}} | {{!}}+ Competitor pentru {{{{{nation}}}}}|}}
+|-
+!An
+!Competiție
+!Locație
+!Loc
+{{#if: {{{Event|}}} | !Eveniment | }}
+{{#if: {{{NotesOff|}}} | | !Note }}
+|-"###),
 ];
 
 /// redirecționări spre șabloanele din [`PIESE`] (nume → țintă)

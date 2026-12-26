@@ -1,1 +1,1 @@
-ocupat · început 2026-12-26 02:52 · sarcina: nota 01:04 — dublarea (SURSA nu se numără) · estimat gata: 04:30
+liber · terminat 2026-12-26 03:50 · următorul pas: aștept centrul (cifra Laboratorului pe v6 / v7; da/nu la §8.4)

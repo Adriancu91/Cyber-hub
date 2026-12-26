@@ -420,9 +420,10 @@ fn v6_bucata_lipita_de_ea_insasi_iese() {
 #[test]
 fn v6_categoria_scrisa_de_doua_ori_se_afiseaza_o_data() {
     // aceeași categorie (o dată cu numele englez al spațiului, o dată cu cheie de ordonare) scrisă de două ori în sursă
-    let w = "[[Category:Articles with hCards]]\n[[Categorie:Articles_with hCards|Ana]]\n'''Ana''' este cântăreață.\n[[Categorie:Cântăreți]]";
+    // (v7: exemplul era `Articles with hCards`, care acum iese ca categorie de urmărire; aceeași regulă, alt nume)
+    let w = "[[Category:Cântărețe române]]\n[[Categorie:Cântărețe_române|Ana]]\n'''Ana''' este cântăreață.\n[[Categorie:Cântăreți]]";
     let d = desface_plin(w);
-    assert_eq!(d.text, "Articles with hCards\nAna este cântăreață.\nCântăreți");
+    assert_eq!(d.text, "Cântărețe române\nAna este cântăreață.\nCântăreți");
     assert_eq!(d.repetari.categorii, 1);
     // `[[:Categorie:X]]` e o legătură, nu o categorie: rămâne
     assert_eq!(desface_plin("Vezi [[:Categorie:Râuri]] și [[:Categorie:Râuri]].").text, "Vezi Categorie:Râuri și Categorie:Râuri.");
@@ -507,4 +508,77 @@ fn v6_repetarile_adevarate_raman() {
     // a doua copie a unei bucăți lungi cu patru cuvinte diferite iese
     assert_eq!(desface_plin("Totul e la latitudinea ministerului de interne. la latitudinea ministerului de interne.").text, "Totul e la latitudinea ministerului de interne.");
     assert_eq!(desface_plin("Piesa Acrylic Impasto Techniques Now Acrylic Impasto Techniques Now apare.").text, "Piesa Acrylic Impasto Techniques Now apare.");
+}
+
+// ---- plin v7 (lista „altele” din eșantionul v4, M-68; `../SEMNE.md` §8). Articole inventate de noi.
+
+#[test]
+fn v7_categoriile_de_urmarire_in_engleza_ies() {
+    // în fruntea articolului (cum le pun traducerile) și printre celelalte; cele românești (și una „Pages” în română) rămân
+    let w = "[[Category:Articles with hCards]]\n\n'''Ana''' este cântăreață.\n[[Categorie:Cântăreți]]\n[[Categorie:Webarchive template wayback links]]\n[[Category:CS1 German-language sources (de)]]\n[[Categorie:Pagini cu traduceri nerevizuite]]\n[[Categorie:Living people]]";
+    let d = desface_plin(w);
+    assert_eq!(d.text, "Ana este cântăreață.\nCântăreți\nPagini cu traduceri nerevizuite");
+    assert_eq!((d.repetari.urmarire, d.repetari.categorii), (4, 0));
+    // un nume care doar seamănă („Articolele …”, „Pages” la mijloc) nu iese; legătura `[[:Category:…]]` nu e categorie
+    let d = desface_plin("Text.\n[[Categorie:Articolele lui Ion]]\n[[Categorie:Romane Pages ale lui X]]");
+    assert_eq!(d.text, "Text.\nArticolele lui Ion\nRomane Pages ale lui X");
+    assert_eq!(desface_plin("Vezi [[:Category:Articles with hCards]].").text, "Vezi Category:Articles with hCards.");
+}
+
+#[test]
+fn v7_capul_tabelului_de_rezultate() {
+    // `{| {{AchievementTable|…}}`: capul vine din șablon (pagina „Format:AchievementTable”), cu `Event=yes` și fără
+    let w = "==Realizări==\n{| {{AchievementTable|width=auto|Event=yes}}\n|-\n|2012\n|Campionatul Mondial de Juniori\n|[[Barcelona]], [[Spania]]\n|26\n|100 m garduri\n|14,03\n|}";
+    let d = desface_plin(w);
+    assert_eq!(d.text, "Realizări\n\nAn | Competiție | Locație | Loc | Eveniment | Note\n2012 | Campionatul Mondial de Juniori | Barcelona, Spania | 26 | 100 m garduri | 14,03");
+    let w = "{| {{AchievementTable}}\n|-\n|1968\n|Jocurile Olimpice\n|Ciudad de México\n|17\n|6,14\n|}";
+    assert_eq!(desface_plin(w).text, "An | Competiție | Locație | Loc | Note\n1968 | Jocurile Olimpice | Ciudad de México | 17 | 6,14");
+    // alt șablon după `{|` (doar atribute) rămâne ca înainte
+    let w = "{| {{Altceva|x}}\n|-\n| a || b\n|}";
+    assert_eq!(desface_plin(w).text, wikitext_plin_fara_piese(w));
+}
+
+fn wikitext_plin_fara_piese(w: &str) -> String {
+    // aceeași desfacere, cu șablonul scos de mână: ce făcea și v6
+    desface_plin(&w.replace("{{Altceva|x}}", "")).text
+}
+
+#[test]
+fn v7_entitatile_html_cu_nume() {
+    let d = desface_plin("Frecvența Δ&nu;<sub>Cs</sub> și densitatea &rho;; x &isin; A, &Sigma; &phi; &sup2; &Icirc;n.");
+    assert_eq!(d.text, "Frecvența ΔνCs și densitatea ρ; x ∈ A, Σ φ ² În.");
+    // scrisă de două ori în sursă (`&amp;phi;`): pagina arată `&phi;`, deci și textul; un nume necunoscut rămâne
+    assert_eq!(desface_plin("A &amp;phi; B &mbsp; C").text, "A &phi; B &mbsp; C");
+    // desfacerea de azi (forma W2) rămâne neschimbată
+    assert_eq!(wikitext::desface("densitatea &rho;"), "densitatea &rho;");
+}
+
+#[test]
+fn v7_afi_cu_codul_limbii() {
+    let d = desface_plin("'''Giorgio''' {{AFI|it|ˈdʒordʒo|lang}}, {{AFI|de|mɔˈʁoːdɐ|lang}}; legiunea {{IPA|nl|ˈvlaːms|pron}}.");
+    assert_eq!(d.text, "Giorgio [ˈdʒordʒo], [mɔˈʁoːdɐ]; legiunea [ˈvlaːms].");
+    // ca înainte: un parametru, cod + transcriere, transcriere + gol, fișierul audio al patrulea
+    assert_eq!(desface_plin("{{AFI|ˈbukureʃtʲ}}").text, "[ˈbukureʃtʲ]");
+    assert_eq!(desface_plin("{{AFI|fr|fʁɑ̃s}}").text, "[fʁɑ̃s]");
+    assert_eq!(desface_plin("{{AFI|ja|nʲi|}}").text, "[nʲi]");
+    assert_eq!(desface_plin("{{AFI|pt|aˈiʁtõ|br|a.ogg}}").text, "[aˈiʁtõ]");
+}
+
+#[test]
+fn v7_tba_in_celula() {
+    let w = "{|\n! An !! Film\n|-\n| {{TBA}} || Cal\n|-\n| {{TBA|2027}} || Râu\n|}";
+    assert_eq!(desface_plin(w).text, "An | Film\nVa fi anunțat | Cal\n2027 | Râu");
+}
+
+#[test]
+fn v7_golul_nu_inchide_legatura() {
+    // un șablon necunoscut chiar înainte de `]]` într-o imagine: imaginea dispare toată, fără `]` rămas
+    let w = "A.\n[[Fișier:X.png|thumb|Harta\n{{necunoscut|#7e5791|Țări (2)}}]]\nB.";
+    let d = desface_plin(w);
+    assert_eq!(d.text, "A.\n\nB.");
+    // în text, golul rămâne; o legătură externă cu un șablon necunoscut în titlu: doar titlul, cu golul
+    let d = desface_plin("Vezi [[Ion|Ion {{necunoscut}}]] și [https://exemplu.ro Pagina {{necunoscut}}].");
+    assert_eq!(d.text, "Vezi Ion […] și Pagina […].");
+    // `{{legendă|culoare|text}}` (numele românesc) → textul
+    assert_eq!(desface_plin("Harta: {{legendă|#003399|Țări cu euro}}.").text, "Harta: Țări cu euro.");
 }

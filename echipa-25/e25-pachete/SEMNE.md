@@ -182,3 +182,58 @@ Pe eșantion: 98 de texte cu STRICAT (17,1 %). Dacă cele 25 de texte din listă
 deci nu i-am putut citi sursa; și 18 din 20 de „dublări” sunt greșeli ale sursei, pe care le scot doar când sunt copii
 exacte. Dacă cititorii notează greșelile sursei ca `SURSA` (nu `STRICAT`, ca la §K / §M din `RULARE-TUF.md`), cifra de
 comparat cu 5 % e alta — hotărârea e a centrului.
+
+## 8. `plin v7` — lista „altele” din eșantionul v4 (nota centrului 26 dec 01:04)
+Lista Laboratorului (M-68): `laborator-tuf/biblioteca/stricat-esantion-v4.md`, „altele”, 38 de rânduri în 36 de articole.
+Am citit sursa fiecăruia (wikitext lângă ieșirea v6) din arhiva publică `rowiki-20261201-…-multistream.xml.bz2`
+(`5294ee26…`); paginile „Format:” și „Categorie:” tot din ea (date). Predicția: `PREDICTIE.md` (commitul de la 03:06, înaintea codului). SIMULARE pe procesor.
+### 8.1 Ce face v7 (câte un test în `tests/plin.rs`, `v7_*`, 6 noi)
+| felul („un cuvânt” al Laboratorului) | pricina | reparația v7 |
+|---|---|---|
+| șablon-englezesc (5 rânduri) | desfacerea | toate cinci sunt `[[Category:Articles with hCards]]`, scrisă de traduceri în fruntea articolului sau printre categorii: categoriile **de urmărire în engleză** (`Articles …`, `Pages …`, `CS1 …`, `Webarchive template …`, `Infobox mapframe …`, `Short description …`, `Living people` …; lista în `src/plin_repetari.rs`) ies. Pe arhivă: 620 de legături, 502 articole; 444 duc la categorii pe care ro le are **ascunse** (pagina nu le arată), 152 la categorii fără pagină |
+| fără-cap (5) | desfacerea | 4 din 5 sunt `{| {{AchievementTable|…}}`: capul tabelului vine din șablon (pagina „Format:AchievementTable”, pusă în `plin_date.rs` de `proba/plin_date.py`) → „An \| Competiție \| Locație \| Loc \| (Eveniment \|) Note” |
+| entitate-HTML (5) | 2 desfacerea, 3 sursa | `&nu;`, `&rho;`, `&isin;` … (literele grecești, semnele de matematică, literele latine cu semne, din lista publică a standardului HTML) desfăcute, într-o singură trecere; desfacerea de azi (forma W2) rămâne neschimbată |
+| locțiitor (4) | 3 desfacerea, 1 formule | `{{AFI|it|transcriere|lang}}` dădea `[lang]` / `[pron]`: cu codul limbii întâi, transcrierea e a doua |
+| (găsit în aceleași articole) | desfacerea | `{{TBA}}` în celulă → „Va fi anunțat” (sau parametrul 1), ca pe pagină |
+| loc-greșit: `]` singur în fruntea textului (Locuințe începute) | desfacerea | golul `[…]` al unui șablon necunoscut chiar înainte de `]]` / `]` închidea legătura cu paranteza lui (`[[Fișier:X|… {{legendă|…}}]]` → `]` rămas; `[url Titlu {{x}}]` → `[… Titlu]`): cât se scot legăturile, golul stă sub un semn privat; `{{legendă}}` (numele românesc al lui `{{legend}}`) desfăcut |
+### 8.2 Ce acoperă v7 din cele 38 de rânduri (citit de mine, de recitit de Laborator)
+- **Reparate: 14** — loc-greșit 1 / 4 (Locuințe începute); șablon-englezesc 5 / 5 (Peter Magubane, Käärijä, Angus Cloud, Anna Asti, Mickey Cottrell); fără-cap 3 / 5
+  (Anamaria Nesteriuc, Ioana Doagă, Marcia Garbey); entitate-HTML 2 / 5 (Redefinirea unităților…, Număr Lewis); locțiitor 3 / 4
+  (Giorgio Moroder ×2, Legiunea Flamandă).
+- **SURSA: 7** — Damage CTRL (`[edit source]` scris ca text în sursă), Sidney M. Wolfe și Giorgio Moroder (`&amp;amp;` în sursă: pagina arată `&amp;`), README (`<span title=…>` scris
+  în `<nowiki>`: pagina îl arată ca text), Jacob Elordi (capul „Year | Title | Role | Notes” scris în engleză), Cazul Bolintin-Vale
+  (`[[Categorie]]` scrise ca legături în text), Trei săgeți (categoria cu numele tăiat).
+- **Rămase: 17** — Suzy Favor Hamilton (articolul refuzat de v5: infocaseta are rânduri `{{MedalCompetition}}` nepuse);
+  Singularitate goală (formulele `<math>`: `[…]` e felul (a), implicit, hotărât de Kronos cu Adrian); Hidrogen verde (indicii
+  `<sub>` se scriu ca cifre, ca în W2: „GH2 sau GH2”); Keith Lee („([…]) […] un wrestler”: `{{dbio}}` și `{{este}}`, §8.4); celelalte
+  13 (coloane 5 — la „Clasamentul antrenorilor din Cupa Ligii” prima coloană e o coloană de poze, deci goală și pe pagină —,
+  loc-greșit 3, lipire 2, altul 2, frază-ruptă 1) nu le-am lămurit încă.
+### 8.3 MĂSURAT pe toată arhiva (551.002 articole), v6 → v7 (`semne_plin_v7_20261201.json`)
+| semn | v6 | v7 |
+|---|---|---|
+| articole cu alt text | — | **3.653** (0,66 %) |
+| `[lang]` / `[pron]` | 228 / 249 | **1 / 16** |
+| entități `&nume;` rămase | 895 | **563** (cele mai multe `&amp;…` și `&nbsp;` scrise de două ori în sursă) |
+| capuri „An \| Competiție \| Locație” | 4 | **528** (din 703 articole cu `AchievementTable`; restul refuzate de v5, ca Suzy Favor Hamilton) |
+| „Articles with hCards” | 99 | **0** |
+| rânduri care sunt doar `]` (sau încep cu `] `) / articole | 1.061 / 684 | **72 / 63** |
+| goluri tăiate „[… text]” (golul care închidea o legătură externă) | 75 | **3** |
+| `[…]` (`semne`) | 846.679 | 846.625 (golurile din legături nu mai pierd paranteza; legendele puse) |
+| `semne`: dublări „X X”, rânduri care încep cu celulă goală, celule goale | 71.447 / 25.530 / 179.180 | neschimbate |
+Versiunea: `desfacere` = `pachet_kronos::plin v7 …`; pe arhiva 20261201, `desface --plin` → SHA-256 **`9e32259c…`** (v6 `7836acbd…`
+refăcut aici, neschimbat; o primă formă v7, fără golul ferit, dădea `54853c15…` și 1.816 articole — nu se folosește).
+~5 min 40 s, un fir.
+### 8.4 Pentru centru (MĂSURAT, neaplicat): cele mai mari goluri din biografii vin din Wikidata
+- `{{date biografice}}` / `{{dbio}}` (datele vieții, luate de pagină din Wikidata): **71.369** de locuri în 71.361 de articole →
+  „Nume ([…]) este …”. 42.362 dintre ele au în categorii și „Nașteri în AAAA”, și „Nașteri pe Z L” (32.549 și „Decese …”).
+- `{{este}}` („este” / „a fost”, după data morții din Wikidata): **31.582** de locuri → „Nume ([…]) […] un …”; 7.742 de articole
+  au o categorie „Decese …”.
+Fără Wikidata, singurul semn e în pagina însăși (categoriile ei). Varianta: `{{este}}` → „a fost” dacă articolul are „Decese în / pe …”,
+altfel „este”; `{{dbio}}` → „(n. 10 iulie 1998)” / „(10 iulie 1998 – 31 iulie 2023)” din categorii, doar când sunt toate. Nu e „ghicit”
+din afară, dar nici ce arată pagina; de aceea întreb (Blocaje). Tot pentru centru: **toate categoriile ascunse** (nu doar cele
+englezești) ar însemna 49.260 de legături în 48.694 de articole (45.954 sunt „Articole despre … create automat”).
+### 8.5 Ce aștept de la măsura Laboratorului (SOCOTIT, nu măsurat)
+Măsura (nota 01:04): texte cu cel puțin un rând STRICAT **al desfacerii**, din 573. v4: 98 − 1 SURSA = 97 (16,9 %). Socoteala v6
+(§7.4): ~73 (12,7 %). v7: din cele 36 de articole „altele”, **19** ar ieși fără niciun rând STRICAT al desfacerii (12 reparate de tot,
+7 doar SURSA), dacă n-au rânduri și în alte feluri → **~54 (≈ 9,4 %)**. Ținta de 5 % (≤ 28 de texte) **nu** e atinsă de v7; ce
+rămâne mare: cele 13 rânduri „altele” nelămurite, tabelele fără cap ale autostrăzilor (imagini), articolele refuzate de v5.

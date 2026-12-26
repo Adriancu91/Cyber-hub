@@ -16,11 +16,14 @@ din manifest spune versiunea; A′ și B trebuie să scrie **aceeași**.
 | v4 | `18951c02b` | `1d9eeb39…` | **17,1 %** (Laboratorul, M-65) — nu pleacă |
 | v5 | `d346e2388` (25 dec 19:47) | `8fb5e950…` | schimbă doar 3 din cele 573 de texte față de v4: practic tot 17,1 % — nu pleacă |
 | v6 | 25 dec 2026, sesiunea a douăzeci și opta (`SEMNE.md` §7) | `7836acbd…` | **de măsurat** (Laboratorul, `RULARE-TUF.md` §O); socoteala mea: §7.4 din `SEMNE.md` |
+| v7 | 26 dec 2026, sesiunea a douăzeci și noua (`SEMNE.md` §8) | `9e32259c…` | **de măsurat** (Laboratorul, `RULARE-TUF.md` §P); socoteala mea: ~9,4 % (§8.5 din `SEMNE.md`) — nu trece încă |
 Cum se ia o versiune veche: `git -C <hub> worktree add --detach ../hub-vN <commit>`, apoi `cargo build --release --offline`
 acolo. Ce a reparat fiecare: v3 / v4 `SEMNE.md` §1–§5; v5 §6 (casetele de succesiune, tabelele deschise de șabloane, țara din
 steag); v6 §7 (repetările exacte, capul întins peste coloane, echipele naționale `{{fb}}`, `nowrap|`, `{{s|2}}`). **Din cele
 20 de „dublări” ale eșantionului, 18 sunt scrise așa în sursă**: v6 le scoate doar când copia e identică (§7.1); restul
-stricăciunilor din eșantion („altele” 44, tabelele fără cap ale autostrăzilor) nu le atinge nicio versiune de până acum.
+stricăciunilor din eșantion („altele” 44, tabelele fără cap ale autostrăzilor) nu le atinge v6; v7 §8 (lista „altele”, M-68:
+categoriile de urmărire în engleză, capul `{{AchievementTable}}`, entitățile HTML, `{{AFI|cod|…}}`) repară 14 din cele 38 de rânduri
+și găsește 7 ale sursei; plus golul care închidea legăturile (`]` rămas în 684 de articole). Greșelile sursei se notează `SURSA` și nu se numără la măsură (nota centrului 26 dec 01:04).
 
 ## 1. Un pachet are două bucăți de Wikipedia
 - **(a) `wikipedia_ro` din W2** — ce ai învățat deja: 200.326 de texte, N = 522.949.142 octeți, **157.033.886 de simboluri**

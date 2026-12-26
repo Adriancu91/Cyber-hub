@@ -1109,7 +1109,7 @@ l-am rulat (pe v5) înainte de rândul acesta, ca să verific că id-urile răm�
   categorii de două ori 670 (neprezis); `[…]` **−7,39 %** ✓ (−4 … −9 %).
 - Eșantionul (11–13 % STRICAT): de măsurat de Laborator; socoteala mea §7.4: ~12,7 %.
 
-## 26 dec ~03:25 — nota centrului 01:04 (SURSA nu se numără; mergi pe dublare): `plin v7` din lista „altele” (M-68)
+## 26 dec 03:06 (ora commitului `predictia plin v7`; în rând scrisesem greșit „~03:25”) — nota centrului 01:04 (SURSA nu se numără; mergi pe dublare): `plin v7` din lista „altele” (M-68)
 Scrisă după ce am citit sursa celor 36 de articole din lista „altele” (`laborator-tuf/biblioteca/stricat-esantion-v4.md`,
 wikitext lângă ieșirea v6) și **înaintea** codului, a testelor și a rulării pe arhivă. Cele patru reparații alese:
 (1) categoriile englezești de urmărire fără pagină în ro (`Articles with hCards` …) scoase; (2) capul `{{AchievementTable}}`
@@ -1126,3 +1126,26 @@ pus (`{| {{AchievementTable|…}}`); (3) entitățile HTML cu nume (`&nu;`, `&rh
   (amândouă **SURSA**: `[[Categorie]]` ca legătură, nume tăiat). Deci **~14 din 38** de rânduri acoperite, ~6 SURSA.
 - Testele noi `v7_*`: verzi din prima cu cel mult o reparație; cele 263 vechi verzi, afară de cele care scriu „plin v6”.
 - Eșantionul (SOCOTIT, de măsurat de Laborator): 16,9 % (98 − 1 SURSA) → v6 ~12,7 % → v7 **~10–11 %**; ținta 5 % tot nu.
+### Rezultatele, scrise după rulări, 26 dec 03:25 (`SEMNE.md` §8, `semne_plin_v7_20261201.json`)
+- Arhiva v6 → v7: articole cu alt text **1.816** ✗ (prezis 1.100–1.600); legături de categorie scoase **620** ✓ (600–640; 635 era
+  numărătoarea mea cu o listă puțin mai largă).
+- `[lang]` 228 → **1** ✓, `[pron]` 249 → **16** ✓ (sub 20). Entități rămase 895 → **563** ✗ (prezis 500–560, la 3 de margine).
+- Din cele 38 de rânduri: șablon-englezesc **5 / 5** ✓ (am scris „6 / 6”: sunt 5 rânduri, am numărat greșit lista); fără-cap
+  **3 / 5** ✗ (prezis 4: Suzy Favor Hamilton e refuzat de regula v5 a rândurilor nepuse); entitate-HTML **2 / 5** ✓; locțiitor
+  **3 / 4** ✗ (prezis 2: și Legiunea Flamandă era `[pron]`); categorie 0 / 2, SURSA ✓. Total **13** reparate ✗ (prezis ~14), **6** SURSA ✓.
+- Testele: cele 5 noi `v7_*` **verzi din prima** ✓; din cele vechi au picat doar cele două cu „plin v6” scris și unul `v6_*`
+  al cărui exemplu era chiar `Articles with hCards` (l-am mutat pe o categorie românească). La sfârșit **268 verzi** + 4 la cerere.
+- Eșantionul (~10–11 %): de măsurat de Laborator; socoteala §8.5.
+### Adaos, 26 dec ~03:40, ÎNAINTEA rulării a doua pe arhivă: `]` rămas singur (găsit la „Locuințe începute”, loc-greșit)
+Pe v7 de mai sus: 1.061 de rânduri care sunt doar `]` (sau încep cu `] `) în 684 de articole (Limba română, Euro, Franța …): un
+șablon necunoscut chiar înainte de `]]` lasă `[…]`, a cărui paranteză închide legătura. Reparația: golul stă sub un semn
+privat cât se scot legăturile; `{{legendă}}` (numele românesc) desfăcut ca `{{legend}}`. Prezic: rândurile cu `]` 1.061 →
+**sub 100**; articole schimbate față de v6 1.816 → **2.400–2.900**; `[…]` scade cu **1.000–3.000** (legendele puse). Testul nou
+verde din prima ✓ (58 / 58, rulat înaintea rândului acesta — cinstit: l-am rulat înainte să scriu adaosul).
+#### Rezultatele adaosului, 26 dec ~03:50 (`semne_plin_v7_20261201.json`)
+- Rânduri cu `]`: 1.061 → **72** ✓ (sub 100). Articole schimbate față de v6: **3.653** ✗ (prezis 2.400–2.900: am uitat legăturile
+  externe — „[… fullerene]” → „[…] fullerene”, 1.226 de articole fără `]` singur). `[…]` **+136** (846.489 → 846.625) ✗ (prezis
+  −1.000 … −3.000: golurile din titlurile legăturilor nu se mai pierd, iar legendele puse au fost puține).
+
+- Testele întregi după adaos: **3 picate** (`tests/cod.rs`): semnul privat ales întâi (U+F010C) era deja al codului păstrat
+  (`--cod pastrat`); mutat pe U+F0120 → **269 verzi** + 4 la cerere. Fără `--cod`, ieșirea pe arhivă a rămas aceeași (`9e32259c…`, refăcut).

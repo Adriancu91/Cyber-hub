@@ -20,13 +20,13 @@ use crate::wikitext;
 pub use crate::plin_piese::tara;
 
 /// Ce scriu programele la `desfacere` când folosesc desfacerea plină.
-pub const DESFACERE_PLIN: &str = "pachet_kronos::plin v6 (TABELE-SABLOANE.md, peste wikitext v1; formule: gol)";
+pub const DESFACERE_PLIN: &str = "pachet_kronos::plin v7 (TABELE-SABLOANE.md, peste wikitext v1; formule: gol)";
 
 /// Ce scriu programele la `desfacere` pentru felul de formule ales (`--formule gol|latex`, nota centrului 25 dec 03:41).
 pub fn desfacere_plin(f: Formule) -> &'static str {
     match f {
         Formule::Gol => DESFACERE_PLIN,
-        Formule::Latex => "pachet_kronos::plin v6 (TABELE-SABLOANE.md, peste wikitext v1; formule: latex)",
+        Formule::Latex => "pachet_kronos::plin v7 (TABELE-SABLOANE.md, peste wikitext v1; formule: latex)",
     }
 }
 
@@ -57,8 +57,8 @@ impl Formule {
 pub fn desfacere_plin_opt(o: Optiuni) -> &'static str {
     match (o.formule, o.cod) {
         (f, false) => desfacere_plin(f),
-        (Formule::Gol, true) => "pachet_kronos::plin v6 (TABELE-SABLOANE.md, peste wikitext v1; formule: gol; cod: pastrat)",
-        (Formule::Latex, true) => "pachet_kronos::plin v6 (TABELE-SABLOANE.md, peste wikitext v1; formule: latex; cod: pastrat)",
+        (Formule::Gol, true) => "pachet_kronos::plin v7 (TABELE-SABLOANE.md, peste wikitext v1; formule: gol; cod: pastrat)",
+        (Formule::Latex, true) => "pachet_kronos::plin v7 (TABELE-SABLOANE.md, peste wikitext v1; formule: latex; cod: pastrat)",
     }
 }
 
@@ -73,6 +73,48 @@ pub struct Optiuni {
 
 /// Semnul pus în locul unui șablon necunoscut din mijlocul unui rând de text.
 pub const GOL: &str = "[…]";
+
+/// v7 (eșantionul v4, „entitate HTML”: `Δ&nu;Cs`, `&rho; este densitatea`): entitățile cu nume din standardul HTML pe
+/// care desfacerea de azi nu le știa (literele grecești, semnele de matematică, literele latine cu semne); scrise de noi
+/// după lista publică a standardului („named character references”). Se adaugă la tabelul din `wikitext`, într-o
+/// singură trecere.
+pub const ENTITATI_HTML: &[(&str, char)] = &[
+    ("Alpha", 'Α'), ("Beta", 'Β'), ("Gamma", 'Γ'), ("Delta", 'Δ'), ("Epsilon", 'Ε'), ("Zeta", 'Ζ'), ("Eta", 'Η'),
+    ("Theta", 'Θ'), ("Iota", 'Ι'), ("Kappa", 'Κ'), ("Lambda", 'Λ'), ("Mu", 'Μ'), ("Nu", 'Ν'), ("Xi", 'Ξ'),
+    ("Omicron", 'Ο'), ("Pi", 'Π'), ("Rho", 'Ρ'), ("Sigma", 'Σ'), ("Tau", 'Τ'), ("Upsilon", 'Υ'), ("Phi", 'Φ'),
+    ("Chi", 'Χ'), ("Psi", 'Ψ'), ("Omega", 'Ω'),
+    ("epsilon", 'ε'), ("zeta", 'ζ'), ("eta", 'η'), ("iota", 'ι'), ("kappa", 'κ'), ("nu", 'ν'), ("xi", 'ξ'),
+    ("omicron", 'ο'), ("rho", 'ρ'), ("sigmaf", 'ς'), ("tau", 'τ'), ("upsilon", 'υ'), ("phi", 'φ'), ("chi", 'χ'),
+    ("psi", 'ψ'), ("thetasym", 'ϑ'), ("piv", 'ϖ'), ("upsih", 'ϒ'), ("varepsilon", 'ϵ'), ("varphi", 'ϕ'),
+    ("isin", '∈'), ("notin", '∉'), ("ni", '∋'), ("sum", '∑'), ("prod", '∏'), ("part", '∂'), ("nabla", '∇'),
+    ("forall", '∀'), ("exist", '∃'), ("empty", '∅'), ("radic", '√'), ("prop", '∝'), ("ang", '∠'), ("and", '∧'),
+    ("or", '∨'), ("cap", '∩'), ("cup", '∪'), ("int", '∫'), ("there4", '∴'), ("sim", '∼'), ("cong", '≅'),
+    ("asymp", '≈'), ("equiv", '≡'), ("sub", '⊂'), ("sup", '⊃'), ("nsub", '⊄'), ("sube", '⊆'), ("supe", '⊇'),
+    ("oplus", '⊕'), ("otimes", '⊗'), ("perp", '⊥'), ("sdot", '⋅'), ("lowast", '∗'), ("setminus", '∖'),
+    ("divide", '÷'), ("not", '¬'), ("permil", '‰'), ("lArr", '⇐'), ("rArr", '⇒'), ("hArr", '⇔'), ("uArr", '⇑'),
+    ("dArr", '⇓'), ("crarr", '↵'), ("lceil", '⌈'), ("rceil", '⌉'), ("lfloor", '⌊'), ("rfloor", '⌋'),
+    ("lang", '⟨'), ("rang", '⟩'), ("loz", '◊'), ("oline", '‾'), ("frasl", '⁄'), ("weierp", '℘'), ("image", 'ℑ'),
+    ("real", 'ℜ'), ("alefsym", 'ℵ'), ("trade", '™'), ("Vert", '‖'), ("check", '✓'), ("hyphen", '‐'),
+    ("sup1", '¹'), ("sup2", '²'), ("sup3", '³'), ("ordf", 'ª'), ("ordm", 'º'), ("iexcl", '¡'), ("iquest", '¿'),
+    ("cent", '¢'), ("yen", '¥'), ("curren", '¤'), ("brvbar", '¦'), ("uml", '¨'), ("macr", '¯'), ("acute", '´'),
+    ("cedil", '¸'), ("circ", 'ˆ'), ("tilde", '˜'), ("fnof", 'ƒ'), ("lsaquo", '‹'), ("rsaquo", '›'),
+    ("hairsp", '\u{200A}'), ("numsp", '\u{2007}'), ("puncsp", '\u{2008}'), ("ast", '*'), ("vert", '|'),
+    ("verbar", '|'), ("colon", ':'), ("comma", ','), ("period", '.'), ("excl", '!'), ("num", '#'), ("dollar", '$'),
+    ("percnt", '%'), ("lpar", '('), ("rpar", ')'), ("plus", '+'), ("equals", '='), ("lsqb", '['), ("rsqb", ']'),
+    ("lbrack", '['), ("rbrack", ']'), ("lcub", '{'), ("rcub", '}'), ("lowbar", '_'), ("semi", ';'), ("quest", '?'),
+    ("commat", '@'), ("bsol", '\\'), ("spades", '♠'), ("clubs", '♣'), ("hearts", '♥'), ("diams", '♦'),
+    ("Agrave", 'À'), ("Aacute", 'Á'), ("Acirc", 'Â'), ("Atilde", 'Ã'), ("Auml", 'Ä'), ("Aring", 'Å'),
+    ("AElig", 'Æ'), ("Ccedil", 'Ç'), ("Egrave", 'È'), ("Eacute", 'É'), ("Ecirc", 'Ê'), ("Euml", 'Ë'),
+    ("Igrave", 'Ì'), ("Iacute", 'Í'), ("Icirc", 'Î'), ("Iuml", 'Ï'), ("ETH", 'Ð'), ("Ntilde", 'Ñ'), ("Ograve", 'Ò'),
+    ("Oacute", 'Ó'), ("Ocirc", 'Ô'), ("Otilde", 'Õ'), ("Ouml", 'Ö'), ("Oslash", 'Ø'), ("Ugrave", 'Ù'),
+    ("Uacute", 'Ú'), ("Ucirc", 'Û'), ("Uuml", 'Ü'), ("Yacute", 'Ý'), ("THORN", 'Þ'), ("szlig", 'ß'),
+    ("agrave", 'à'), ("aacute", 'á'), ("acirc", 'â'), ("atilde", 'ã'), ("auml", 'ä'), ("aring", 'å'),
+    ("aelig", 'æ'), ("ccedil", 'ç'), ("egrave", 'è'), ("eacute", 'é'), ("ecirc", 'ê'), ("euml", 'ë'),
+    ("igrave", 'ì'), ("iacute", 'í'), ("icirc", 'î'), ("iuml", 'ï'), ("eth", 'ð'), ("ntilde", 'ñ'), ("ograve", 'ò'),
+    ("oacute", 'ó'), ("ocirc", 'ô'), ("otilde", 'õ'), ("ouml", 'ö'), ("oslash", 'ø'), ("ugrave", 'ù'),
+    ("uacute", 'ú'), ("ucirc", 'û'), ("uuml", 'ü'), ("yacute", 'ý'), ("thorn", 'þ'), ("yuml", 'ÿ'),
+    ("Scaron", 'Š'), ("scaron", 'š'), ("OElig", 'Œ'), ("oelig", 'œ'), ("Yuml", 'Ÿ'),
+];
 
 /// Despărțitorul celulelor unui rând de tabel.
 pub const CELULE: &str = " | ";
@@ -659,9 +701,27 @@ fn r_val(p: &Parametri) -> Option<String> {
     }
 }
 fn r_afi(p: &Parametri) -> Option<String> {
-    // `{{AFI|ˈbukureʃtʲ}}` sau `{{AFI|fr|fʁɑ̃s}}`: transcrierea e ultimul parametru fără nume
-    let t = p.poz.iter().rev().map(|x| x.trim()).find(|x| !x.is_empty())?;
+    // `{{AFI|ˈbukureʃtʲ}}` sau `{{AFI|fr|fʁɑ̃s}}`: transcrierea e ultimul parametru fără nume.
+    // v7 (eșantionul v4, „locțiitor”: „Moroder [lang], [lang]”): cu codul limbii întâi, transcrierea e a doua; după ea
+    // vin eticheta (`lang`, `pron`, `-`, varianta) și fișierul audio, care nu sunt transcrierea
+    let poz: Vec<&str> = p.poz.iter().map(|x| x.trim()).collect();
+    if poz.len() >= 3 && e_cod_limba(poz[0]) && !poz[1].is_empty() {
+        return Some(alloc::format!("[{}]", poz[1]));
+    }
+    let t = poz.iter().rev().find(|x| !x.is_empty())?;
     Some(alloc::format!("[{}]", t))
+}
+/// Un cod de limbă (`it`, `en`, `pt-BR`, `sh`, `zh-Hans`): 2–3 litere mici, apoi bucăți `-Xx` de litere / cifre.
+fn e_cod_limba(x: &str) -> bool {
+    let mut b = x.split('-');
+    let Some(c) = b.next() else { return false };
+    (2..=3).contains(&c.len())
+        && c.bytes().all(|y| y.is_ascii_lowercase())
+        && b.all(|y| (2..=8).contains(&y.len()) && y.bytes().all(|z| z.is_ascii_alphanumeric()))
+}
+fn r_tba(p: &Parametri) -> Option<String> {
+    // v7: `{{TBA}}` (celulă de tabel) afișează `{{{1|Va fi anunțat}}}`
+    Some(param(p, 1).unwrap_or_else(|| String::from("Va fi anunțat")))
 }
 fn r_bara(_: &Parametri) -> Option<String> {
     Some(String::from("|"))
@@ -713,7 +773,9 @@ pub fn regula(n: &str) -> Option<Regula> {
         "..." => r_puncte,
         "Val" => r_val,
         "AFI" | "IPA" => r_afi,
-        "Legend" => r_legend,
+        "TBA" => r_tba,
+        // v7: și numele românesc (pagina „Format:Legendă”; „Legend” e redirecționare spre ea)
+        "Legend" | "Legendă" | "Legenda" => r_legend,
         "F1" => r_p1,
         "!" => r_bara,
         "Sort" => r_sort,
@@ -996,6 +1058,8 @@ fn bloc_celula(t: &str) -> String {
 
 /// Semnul temporar pentru un `<br>` dintr-o celulă (zona privată), ca la lipire să se știe că acolo era o despărțire.
 const F_BR: char = '\u{F010B}';
+/// v7: [`GOL`] cât timp se scot legăturile (`[[…]]`, `[url …]`), ca paranteza lui să nu închidă legătura.
+const F_GOL_LEG: &str = "\u{F0120}";
 
 /// Rândurile unei celule lipite pe un rând. v4 (M-57, „perechile nu au despărțitor”, „listele din celule lipite”): după
 /// un `<br>` sau între elementele unei liste din celulă vine `, ` (dacă bucata de dinainte nu se termină deja cu un semn
@@ -1747,7 +1811,9 @@ pub fn desface_plin_opt(w: &str, opt: Optiuni) -> Desfacut {
     let t = wikitext::fara_comentarii(w0);
     // v6: aceeași categorie scrisă de două ori se afișează o dată (regula 1 din `plin_repetari`)
     let mut categorii_dublate = 0;
-    let t = crate::plin_repetari::fara_categorii_dublate(&t, &mut categorii_dublate);
+    // v7: și categoriile de urmărire în engleză (`Articles with hCards` …), care n-au pagină în ro
+    let mut categorii_urmarire = 0;
+    let t = crate::plin_repetari::fara_categorii(&t, &mut categorii_dublate, &mut categorii_urmarire, true);
     let t = wikitext::literal(&t);
     let t = formule(&t, fel);
     let t = wikitext::fara_scoase(&t);
@@ -1756,13 +1822,18 @@ pub fn desface_plin_opt(w: &str, opt: Optiuni) -> Desfacut {
     let t = sabloane_plin(&t, &mut st, 0, false);
     // v5: rândurile de marcaj de tabel rămase singure (`|-`, `|}`) nu mai ajung în text
     let (t, resturi_tabel) = crate::plin_piese::fara_resturi_de_tabel(&t);
+    // v7: golul `[…]` lăsat de un șablon chiar înainte de `]]` / `]` (`[[Fișier:X|… {{legendă|…}}]]`) închidea legătura
+    // cu paranteza lui, iar `]` rămânea în text (684 de articole); cât se scot legăturile, golul stă sub un semn privat
+    let t = t.replace(GOL, F_GOL_LEG);
     let t = wikitext::fara_legaturi(&t);
     let t = wikitext::fara_externe(&t);
+    let t = t.replace(F_GOL_LEG, GOL);
     let t = wikitext::fara_magice(&t);
     let t = wikitext::randuri(&t);
     let t = wikitext::fara_apostrofuri(&t);
     let t = wikitext::fara_html(&t);
-    let t = wikitext::entitati(&t);
+    // v7: și entitățile HTML cu nume din standard care lipseau (`&nu;`, `&rho;`, `&isin;` …)
+    let t = wikitext::entitati_cu(&t, ENTITATI_HTML);
     let t = wikitext::pune_la_loc(&t);
     let text = wikitext::randuri_goale(&t);
     // un rând rămas doar cu `[…]` (un șablon pe rândul lui, lângă etichete sau formatare) nu e o frază ciuntită
@@ -1777,6 +1848,7 @@ pub fn desface_plin_opt(w: &str, opt: Optiuni) -> Desfacut {
     // v6: repetările exacte (rândul repetat, bucata lipită de ea însăși, elementul repetat dintr-o enumerare) ies
     let (text, mut repetari) = crate::plin_repetari::fara_repetari(&text);
     repetari.categorii = categorii_dublate;
+    repetari.urmarire = categorii_urmarire;
     let goluri_sabloane = text.matches(GOL).count().min(st.goluri);
     // formulele: se numără semnele rămase (cele din șabloanele / tabelele scoase au dispărut cu ele), apoi se pun în text
     let mut formule_math = 0;

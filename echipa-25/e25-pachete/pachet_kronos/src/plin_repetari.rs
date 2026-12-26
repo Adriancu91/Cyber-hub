@@ -26,6 +26,8 @@ use alloc::vec::Vec;
 pub struct Repetari {
     /// legăturile de categorie repetate scoase (regula 1)
     pub categorii: usize,
+    /// v7: legăturile spre categorii de urmărire în engleză scoase ([`e_categorie_urmarire`])
+    pub urmarire: usize,
     pub lipite: usize,
     pub enumerari: usize,
 }
@@ -295,8 +297,31 @@ fn nume_categorie(x: &str) -> String {
     }
 }
 
+/// v7 (lista „altele” din eșantionul v4, M-68: „șablon englezesc”): începuturile numelor categoriilor de urmărire în
+/// engleză aduse cu articolele traduse (`[[Category:Articles with hCards]]`). În arhiva 20261201 (numărat de noi, spațiul
+/// 14): 620 de legături în 502 articole; 444 spre categorii pe care ro le are marcate ascunse (pagina nu le arată), 152
+/// spre categorii fără pagină, 24 spre pagini fără semnul de ascunsă. Desfacerea le scria ca text englezesc printre
+/// categorii, uneori chiar în fruntea articolului. Categoriile românești rămân toate (și cele ascunse: `../SEMNE.md` §8).
+pub const CATEGORII_URMARIRE: &[&str] = &[
+    "Articles ", "All articles", "All Wikipedia articles", "Pages ", "CS1 ", "CS1:", "Webarchive template",
+    "Infobox mapframe", "Short description", "Wikipedia articles", "Use dmy dates", "Use mdy dates",
+    "Official website", "Commons category link", "Coordinates on Wikidata", "Living people",
+];
+
+/// E numele unei categorii de urmărire în engleză ([`CATEGORII_URMARIRE`])?
+pub fn e_categorie_urmarire(nume: &str) -> bool {
+    CATEGORII_URMARIRE.iter().any(|p| nume.starts_with(p))
+}
+
 /// Regula 1: a doua (a treia …) legătură spre aceeași categorie iese din wikitext, cu tot cu rândul ei dacă rămâne gol.
 pub fn fara_categorii_dublate(w: &str, n: &mut usize) -> String {
+    let mut m = 0;
+    fara_categorii(w, n, &mut m, false)
+}
+
+/// Regula 1 și (v7, dacă `urmarire`) categoriile de urmărire în engleză ([`e_categorie_urmarire`]): ies din wikitext,
+/// cu tot cu rândul lor dacă rămâne gol. `n` = dublate scoase, `m` = de urmărire scoase.
+pub fn fara_categorii(w: &str, n: &mut usize, m: &mut usize, urmarire: bool) -> String {
     if !w.contains("[[") {
         return String::from(w);
     }
@@ -309,12 +334,16 @@ pub fn fara_categorii_dublate(w: &str, n: &mut usize) -> String {
         let Some(z) = w[a..].find("]]").map(|z| a + z + 2) else { break };
         let interior = &w[a + 2..z - 2];
         let mut scos = false;
+        let mut urm = false;
         if !interior.contains("[[") && !interior.trim_start().starts_with(':') {
             if let Some(p) = interior.find(':') {
                 let pre: String = interior[..p].trim().chars().flat_map(|c| c.to_lowercase()).collect();
                 if crate::wikitext::CATEGORII.contains(&pre.as_str()) {
                     let nume = nume_categorie(&interior[p + 1..]);
-                    if vazute.contains(&nume) {
+                    if urmarire && e_categorie_urmarire(&nume) {
+                        scos = true;
+                        urm = true;
+                    } else if vazute.contains(&nume) {
                         scos = true;
                     } else {
                         vazute.push(nume);
@@ -323,7 +352,11 @@ pub fn fara_categorii_dublate(w: &str, n: &mut usize) -> String {
             }
         }
         if scos {
-            *n += 1;
+            if urm {
+                *m += 1;
+            } else {
+                *n += 1;
+            }
             o.push_str(&w[i..a]);
             // rândul rămas gol (legătura era singură pe rând) iese cu totul
             let inceput_rand = o.rfind('\n').map_or(0, |q| q + 1);

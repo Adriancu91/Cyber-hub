@@ -1,0 +1,101 @@
+{
+ "unealta": "pachet_kronos plin v7 (SEMNE.md §8); semne_stricaciuni + diferența la octet v6 → v7 + numărători pe text (scripturi de lucru, nu în hub)",
+ "arhiva": "rowiki-20261201-pages-articles-multistream.xml.bz2 (SHA-256 5294ee26…)",
+ "semne": [
+  {
+   "fisier": "plin_v6.jsonl",
+   "sha256": "7836acbde3cc023b39eda3dd6dcf97ce5b7cb0434d35d38bf12bd1df5ab57b22",
+   "texte": 551002,
+   "texte_cu_semne": 33521,
+   "texte_cu_dublari": 26533,
+   "dublari": 71447,
+   "in_in": 174,
+   "rand_incepe_gol": 25530,
+   "celula_goala": 179180,
+   "goluri": 846679
+  },
+  {
+   "fisier": "plin_v7.jsonl",
+   "sha256": "9e32259cf1500cb5d32aae76f9d5ff20d4c8341f2c203b60ea052557ccb703f3",
+   "texte": 551002,
+   "texte_cu_semne": 33522,
+   "texte_cu_dublari": 26533,
+   "dublari": 71447,
+   "in_in": 174,
+   "rand_incepe_gol": 25531,
+   "celula_goala": 179180,
+   "goluri": 846625
+  }
+ ],
+ "articole_cu_alt_text_v6_v7": 3653,
+ "pe_text_v6_v7": {
+  "[lang]": [
+   228,
+   1
+  ],
+  "[pron]": [
+   249,
+   16
+  ],
+  "entitati_cu_nume_ramase": [
+   895,
+   563
+  ],
+  "Articles with hCards": [
+   99,
+   0
+  ],
+  "capuri 'An | Competiție | Locație'": [
+   4,
+   528
+  ],
+  "'Va fi anunțat'": [
+   41,
+   167
+  ],
+  "goluri": [
+   846679,
+   846625
+  ],
+  "randuri_doar_paranteza": [
+   1061,
+   72
+  ],
+  "articole_cu_randuri_doar_paranteza": [
+   684,
+   63
+  ],
+  "octeti_text": [
+   1218166413,
+   1218192112
+  ]
+ },
+ "categorii_de_urmarire_in_engleza": {
+  "legaturi_scoase": 620,
+  "articole": 502,
+  "nume": 100,
+  "ascunse_in_ro": 444,
+  "fara_pagina": 152,
+  "pagina_fara_semn": 24
+ },
+ "pentru_centru_toate_categoriile_ascunse": {
+  "legaturi": 49260,
+  "articole": 48694,
+  "nume": 125,
+  "nota": "neaplicat în v7; 'create automat' 45.954 de legături din ele"
+ },
+ "pentru_centru_sabloane_din_wikidata": {
+  "este": 31582,
+  "este_art": 31577,
+  "este_cu_decese": 7742,
+  "dbio": 71369,
+  "dbio_art": 71361,
+  "dbio_cu_nastere_an_si_zi": 42362,
+  "dbio_cu_decese": 32549
+ },
+ "sha256_desface_plin": {
+  "v6": "7836acbde3cc023b39eda3dd6dcf97ce5b7cb0434d35d38bf12bd1df5ab57b22",
+  "v7": "9e32259cf1500cb5d32aae76f9d5ff20d4c8341f2c203b60ea052557ccb703f3"
+ },
+ "nota": "v7 final = cu golul ferit la scoaterea legăturilor și {{legendă}}; o primă formă (fără ele) dădea 54853c15…, 1.816 articole schimbate"
+}

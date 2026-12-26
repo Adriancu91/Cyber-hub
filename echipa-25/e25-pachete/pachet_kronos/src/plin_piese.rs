@@ -283,6 +283,31 @@ fn egal_sus(x: &str) -> Option<usize> {
     None
 }
 
+/// v7 (eșantionul v4, „fără cap”: tabelele de rezultate ale sportivilor): piesele scrise după `{|` pe același rând.
+const DUPA_DESCHIDERE: &[&str] = &["AchievementTable"];
+
+/// Tabelul `t` (de la `{|`) începe cu `{| {{P|…}}`, cu P în [`DUPA_DESCHIDERE`]? → (începutul și sfârșitul lui `{{P}}`
+/// în `t`, corpul pus).
+fn piesa_dupa_deschidere(t: &str) -> Option<(usize, usize, String)> {
+    let rest = &t[2..];
+    let a = 2 + rest.len() - rest.trim_start_matches([' ', '\t']).len();
+    let r = &t[a..];
+    if !r.starts_with("{{") || r.starts_with("{{{") {
+        return None;
+    }
+    let b0 = *bucati(r).first()?;
+    if b0.a != 0 || b0.fel != Fel::Sablon {
+        return None;
+    }
+    let inner = &r[2..b0.z - 2];
+    let n_ = nume(inner);
+    if !DUPA_DESCHIDERE.contains(&n_.as_str()) {
+        return None;
+    }
+    let corp = piesa(&n_)?;
+    Some((a, a + b0.z, expandeaza(corp, &argumente(inner))))
+}
+
 fn la_inceput_de_rand(s: &str, i: usize) -> bool {
     s[..i].rsplit('\n').next().map_or(true, |r| r.trim().is_empty())
 }
@@ -362,6 +387,16 @@ fn pune(s: &str, adanc: usize) -> (String, usize) {
     let mut ultim = 0;
     let mut n = 0;
     for bu in bucati(s) {
+        if bu.fel == Fel::Tabel {
+            // v7: o piesă care scrie atributele și capul tabelului stă chiar după `{|` (`{| {{AchievementTable|…}}`)
+            if let Some((a, z, e)) = piesa_dupa_deschidere(&s[bu.a..bu.z]) {
+                o.push_str(&s[ultim..bu.a + a]);
+                o.push_str(&e);
+                ultim = bu.a + z;
+                n += 1;
+            }
+            continue;
+        }
         if bu.fel != Fel::Sablon {
             continue;
         }

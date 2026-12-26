@@ -355,3 +355,26 @@ când copiile nu sunt identice, `{{ill-wd| Q…||…]]` stricat în wikitext) pr
 |---|---|
 | `articole_plin_v6.jsonl`, `de_citit_v6/*`, `fire_plin/*` | TUF |
 | `semne_v6.json`, `de_citit_v6_sumar.json`, `fire_plin/manifest.json` (doar numere și sume) | **hub** |
+
+## P. Desfacerea plină v7 (26 dec 2026, nota centrului 01:04; `SEMNE.md` §8)
+Aceleași variabile ca la E (`A`, `D`, `P`, `R`, `H`). v7 schimbă **0,66 %** din articole (3.653: categoriile de urmărire în
+engleză, capul `{{AchievementTable}}`, entitățile HTML cu nume, `{{AFI|cod|…}}`, `{{TBA}}`, golul care închidea legături); ~6 min.
+```sh
+cd $P && git -C $H pull --ff-only && cargo build --release --offline --bin desface --bin semne_stricaciuni --bin fraze_noi --bin discutii
+cargo test --release --offline --test plin --test discutii          # trebuie: 58 + 7 verzi (1 la cerere)
+# P1. articolele cu v7; pe arhiva 20261201 trebuie: sha256 v6 7836acbd… (neschimbat), v7 9e32259c…; „goluri” 846679 → 846625
+$R $P/target/release/desface --plin $A > $D/articole_plin_v7.jsonl
+$R $P/target/release/semne_stricaciuni $D/articole_plin_v6.jsonl $D/articole_plin_v7.jsonl > $D/semne_v7.json
+# P2. măsura versiunii: aceleași 12 felii (sămânța 20261227, 573 de texte), recitite întregi pe v7 — sau doar frazele
+#     schimbate față de textele citite (aceleași felii ca la O2):
+$R $P/target/release/fraze_noi --nou $D/articole_plin_v7.jsonl --vechi <cele 12 felii citite> \
+   --iesire $F/de_citit_v7 > $F/de_citit_v7_sumar.json
+# P3. pentru biblioteca: aceeași comandă ca la O3 dă acum firele pe v7 — MĂSURAT aici: 9.230 de fire (aceleași id-uri),
+#     fire.jsonl plin 5a9ee555…, manifestul scrie "pachet_kronos::plin v7 (…; formule: latex; cod: pastrat)"
+```
+Cititorii: ce e greșit **în sursă** primește `SURSA` și nu se numără la măsură (nota 01:04); `SEMNE.md` §8.2 are cele 6 găsite
+de mine în lista „altele” (de confirmat de cititor).
+| ieșire | unde |
+|---|---|
+| `articole_plin_v7.jsonl`, `de_citit_v7/*` | TUF |
+| `semne_v7.json`, `de_citit_v7_sumar.json` (doar numere și sume) | **hub** |

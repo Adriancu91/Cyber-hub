@@ -547,6 +547,12 @@ pub fn fara_html(s: &str) -> String {
 
 /// 11. Entitățile HTML: cele cu nume din tabelul de mai sus și cele cu număr (`&#NN;`, `&#xNN;`).
 pub fn entitati(s: &str) -> String {
+    entitati_cu(s, &[])
+}
+
+/// Ca [`entitati`], cu încă un tabel de nume (`plin v7`: [`crate::plin::ENTITATI_HTML`]), într-o singură trecere (o
+/// entitate scrisă de două ori, `&amp;phi;`, rămâne `&phi;`, ca pe pagină).
+pub fn entitati_cu(s: &str, extra: &[(&str, char)]) -> String {
     let mut o = String::with_capacity(s.len());
     let mut i = 0;
     let mut ultim = 0;
@@ -562,7 +568,7 @@ pub fn entitati(s: &str) -> String {
             } else if let Some(d) = n.strip_prefix('#') {
                 gasit = d.parse::<u32>().ok().and_then(char::from_u32);
             } else {
-                gasit = ENTITATI.iter().find(|(x, _)| *x == n).map(|x| x.1);
+                gasit = ENTITATI.iter().chain(extra.iter()).find(|(x, _)| *x == n).map(|x| x.1);
             }
             if let Some(c) = gasit {
                 o.push_str(&s[ultim..a]);
