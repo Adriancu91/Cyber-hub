@@ -11,15 +11,14 @@
 - **Unealta `dgt_acquis` 0.1.0** (Rust, fără dependențe): reface documentele din cele două coloane, regulile DA0–DA4
   (`SCURT`, `PERSOANE` după tipare scrise); 4 teste; la octet cu martorul Python pe 3 probe inventate × 2 moduri.
   **Ciorna rețetei** `retete/legi-ue/RETETA.md`, cu predicția scrisă înainte de date (4.900.254 de rânduri ș.a.) — **nu e de rulat**.
-- **Rețeta conversației adusă la `plin` v13** (predarea `e25-pachete`): `fire.jsonl` plin = `8eab93c3…` (v12 a schimbat
-  59 de fire, v13 încă 3); predicția neschimbată (cele 62 de fire sunt sub lățimea marjei, SOCOTIT).
+- **Rețeta conversației adusă la `plin` v13** (predarea `e25-pachete`): `fire.jsonl` = `8eab93c3…`; predicția neschimbată.
 
 ## Ce oferă proiectul celorlalți
 - **PREDARE → centru (rețete fără descărcare):** `retete/alecsandri-1866/RETETA.md`; `retete/conversatie-ro/RETETA.md`
   (v0.1 cu `plin` v13, blocul „26 dec, noaptea”; `--oameni` doar la „da” pentru Î52). `retete/legi-istorice/RETETA.md`
   (nu e de rulat până la Î54) și `retete/legi-ue/RETETA.md` (ciornă, până la Î55).
 - **Pentru `e25-pachete` (prin centru):** Î53 (2) anul morții la subpagini, `<poem>:`; Î54 (3) „Art. 1. :” din `;… :`.
-- **PREDARE → kronos (rămân):** „Taskmaster-3”, „Taskmaster-1 scris”, „literatură veche RO” (rest știut: 217 „Note” goale).
+- **PREDARE → kronos (rămân):** „Taskmaster-3”, „Taskmaster-1 scris”, „literatură veche RO”.
 
 ## Urmează
 - După Î55 (1 a): aducerea celor 2 arhive (93 MB), `dgt_acquis` pe date, forma numelor din `a1` → seria și anul (0.2),
@@ -28,5 +27,4 @@
 
 ## Blocaje
 - Aștept centrul (aprobare): **Î55** — recomand (1)(a), (2) „nu”, (3)(a)–(d); **Î54** — (1)(a)(i), (b), (c), (2)(b);
-  **Î52** (1 a); **Î53** (1 a), (2) (i)–(iii). **Î42** FAA și transcrierea Bibliei (Î51) le duce centrul lui Adrian.
-  Pe larg: `biblioteca/INTREBARI.md`.
+  **Î52** (1 a); **Î53** (1 a), (2) (i)–(iii). Î42 și Î51 le duce centrul lui Adrian. Pe larg: `INTREBARI.md`.
