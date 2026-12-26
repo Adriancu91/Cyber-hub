@@ -1354,3 +1354,22 @@ intrările vechi la octet aceleași (doar adăugări); (5) desfacerea veche la o
 - (5) ✓ desfacerea veche la octet aceeași (`2815edc2…`, refăcută aici). (6) ✓ testele vechi trec (doar numele versiunii).
 - N-am prezis: **cele 300 de pagini-index** („Lista planetelor minore: 5001–6000”, `header1|main=yes`, doar subpagini
   transcluse): prima rulare le strica într-un rând fără sens; le-am pus paza (rămân ca la v14) și am refăcut rularea.
+
+## `plin v16` — rândurile tabelelor de episoade (`{{Episode list}}`, `{{Episode table}}`) și `<includeonly>`, `SEMNE.md` §16.4; scrisă 26 dec ~23:10, ÎNAINTEA codului
+Ce știu deja (numărat în wikitextul brut al arhivei 20261201, înaintea predicției; ieșirea v15 refăcută aici la octet, `d472a956…`):
+**11.733** de apeluri `{{Episode list}}` / `{{Episode list/sublist}}` / `{{Listă episoade}}` / `{{Lista episoade}}` în **376** de
+articole, 11.645 la început de rând; **5.805** dintre ele stau în parametrul `episodes=` al unui `{{Episode table}}` (464 de
+apeluri, 210 articole). Pagina „Format:Listă episoade” (ținta lui `Episode list`) scrie rândul în HTML (`<tr>`, `<th>`, `<td>`):
+o celulă pentru fiecare parametru dat (chiar gol), în ordinea EpisodeNumber, EpisodeNumber2, titlul („Title”, RTitle, „AltTitle”),
+Aux1, DirectedBy, WrittenBy, Aux2, Aux3, OriginalAirDate, AltDate, ProdCode, Viewers, Aux4, apoi un rând cu ShortSummary, dacă
+nu e gol. `/sublist` trece totul mai departe și ascunde rezumatul doar pe pagina numită în MainList (124 de apeluri, 4 articole:
+pagina se numește chiar așa). `{{Episode table}}` e un modul (cap din parametri, apoi `episodes=`). `<includeonly>`: 305 bucăți în
+84 de articole, aproape toate `MainList=<includeonly>…</includeonly>` în aceleași tabele de episoade.
+Regula: (a) `<includeonly>…</includeonly>` scos cu tot conținutul (pe pagina citită direct nu se vede; neînchis = neatins);
+(b) un apel `Episode list` la început de rând, într-un tabel, se scrie ca rând de tabel wiki (`|-`, `!` / `|` cu celulele de mai
+sus), rezumatul pe rând separat; (c) `{{Episode table}}` → `{|` + capul (coloanele date, cu numele din modulul arhivei, dacă îl
+găsesc) + rândurile din `episodes=` + `|}`.
+Prezic: (1) testele noi trec; (2) pe arhivă: **330–450** de articole schimbate; tabele de episoade cu rânduri: 11.000–11.733 de
+rânduri noi; (3) `[…]` ±2.000; dublări „X X” ±200; rânduri cu `||` 5.375 → ±100; (4) ieșirea crește cu 2–6 MB; (5) desfacerea
+veche la octet (`2815edc2…`); (6) testele vechi trec (doar numele versiunii); (7) cele 4 articole cu MainList = propriul titlu
+vor avea rezumate pe care pagina nu le arată (le număr, nu le repar: desfacerea nu știe titlul paginii).
