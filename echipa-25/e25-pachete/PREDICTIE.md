@@ -1254,3 +1254,23 @@ Prezic: (1) toate cele 10 tabele de traseu din listă fără „ | ” la încep
   `formule.rs` și `proverbe_dictionar.rs` (`v3_tabel_de_iesiri…` a picat la prima formă, cu „Exit / Bridge” scrise, și trece
   iar neschimbat după paza englezească).
 - N-am prezis: prima rulare aducea dublări noi (+16) din textele pictogramelor; cu pazele, 0 (71.467 = 71.467).
+
+## `plin v12` — cele 14 texte necercetate din `SEMNE.md` §12.2 (+ 2 rânduri); scrisă 26 dec ~17:25, ÎNAINTEA codului
+Citit în sursă (arhiva 20261201) toate cele 16 pagini. **SURSA (9):** Boală virală (o bară `|` lipsă în sursă: lista „Boli”
+intră în celula „Transmitere”), Bătălia de la Kurahove („acumulareului” e scris așa), Cele șapte peceți (citatul e înaintea
+titlului în sursă), Dellamorte Dellamore (numele scris de două ori în sursă), Franz Boehm (fraza e de două ori în sursă),
+Fenomenul orfanilor („24,97” în sursă), Neyron („[a 10]” scris de mână în sursă), Cărți de identitate (cele 2 rânduri: legături
+„[adresă Față]” și o adresă goală în sursă; Irlanda de două ori în sursă), Handbal 2023 (Herbert Müller e în două rânduri în sursă).
+**Ale desfacerii (5):** (a) Faraoani — `<br>` din textul obișnuit dispare fără spațiu („Bál<br>int” → „Bálint”); (b) Nemzeti
+Bajnokság II și Roderick Strong — semnul de notă `<sup>1</sup>` se lipește de cuvânt („CA Oradea1”, „(1)1”); (c) Royal Rumble —
+un rând doar cu o imagine, în mijlocul unui paragraf, îl rupe în două („Mai” / rând gol / „multe femei …”); (d) Handbal 2023 —
+șabloanele-țară cu cod (`{{FRA}}`, `{{SWE}}`) dau `[…]`. **Nelămurite:** Râul Kir (citările din listă dau `[…]`, „Static image”
+e eticheta din sursă), Sclavia copiilor (nu găsesc tabelul), Refugiat urban (celulele goale de la coada rândului se scot; o
+alegere, nu o greșeală sigură).
+Ce fac: (a) `<br>` în afara tabelelor → un spațiu, doar între două semne care nu sunt albe; (b) `<sup>N</sup>` cu 1–2 cifre,
+lipit după un cuvânt de cel puțin 2 litere care nu e unitate de măsură (m, km, cm …) sau după `)` / ghilimele → scos; exponenții
+(după cifre, după o literă singură, după unități) rămân; (c) rândul care are doar legături spre fișiere, între două rânduri de
+text, primul fără semn de sfârșit (`.!?:;`) → scos, ca paragraful să rămână întreg; (d) doar dacă paginile „Format:FRA” …
+din arhivă arată că afișează numele țării: codul → numele țării, cu tabelul „Country data” pe care îl avem deja.
+Prezic: (1) cele 5 texte reparate; (2) pe arhivă, articole schimbate: (a) 3.000–25.000, (b) 2.000–10.000, (c) 3.000–30.000,
+(d) sub 3.000; (3) desfacerea veche la octet aceeași (`2815edc2…`); (4) 0 dublări „X X” noi; (5) testele vechi trec neschimbate.
