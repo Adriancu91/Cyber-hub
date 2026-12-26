@@ -65,3 +65,12 @@ Nu apar erori sau avertismente. Testul e inca neterminat (pasul 2/3), iar in /us
 
 **Calculatorul:** pornit de aproximativ 61 de minute. Memoria folosita e de circa 6,4 GiB, iar libera de circa 121 GiB. Reteaua e conectata la 100 Mb/s.
 
+2026-12-26 04:09 tura 1
+**Ce rulează:** calculatorul a pornit acum 23 de secunde și execută automat testul 2 din 5, `test-placa`, cu 2000 de pași și salvare la pasul 1000. Raportul se scrie în `/usb/auto/raport-20261226-0408.txt`.
+
+**Cifre:** încă nu există date despre pași, viteză, pierderi sau temperatură, pentru că testul abia a început. Memoria liberă este de circa 130.700 MiB, iar cea folosită de circa 57 MiB.
+
+**Restul:** rețeaua merge la 100 Mb/s și are adresă primită. Discurile și stickul USB sunt montate, iar oprirea de urgență este activă.
+
+**Abateri:** nu există erori sau avertismente. Singura notă este că placa de rețea nu a confirmat la pornire un pas de inițializare („LAN_INIT_DONE nu a venit”), dar legătura funcționează. Cititorul de carduri gol a fost sărit, ceea ce este normal.
+
