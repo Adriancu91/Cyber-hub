@@ -161,3 +161,10 @@ Nu apar erori sau avertismente. Singura abatere: la placa de retea, semnalul de 
 
 **Abateri:** protectia sistemului a refuzat 11 scrieri cerute in afara zonei permise, toate la pasul i8e-golden. Firul 9 a fost oprit fortat (codul -9), iar datele nu spun ce era.
 
+2026-12-26 12:54 tura 1
+**Ce ruleaza:** lista automata e la pasul 2 din 5, un test pe placa video de 4000 de pasi (raport in /usb/auto/raport-20261226-1253.txt). Nu exista alte lucrari.
+
+**Cifre:** calculatorul e pornit de 36 de secunde. Testul nu a raportat inca pasi, viteza sau pierderi, iar temperatura nu apare in date. Memoria libera e de circa 127 GB, cea folosita de circa 57 MB.
+
+**Abateri:** nu exista erori. Placa de retea a semnalat ca un semnal de pornire („LAN_INIT_DONE”) nu a venit, dar legatura merge la 100 Mb/s. Pasii acestei placi sunt testati doar pe model, nu pe hardware real. Cititorul de carduri e gol si a fost sarit, ceea ce e normal.
+
