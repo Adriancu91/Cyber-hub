@@ -347,3 +347,72 @@ refăcut aici, neschimbat). `discutii --desfacere plin …` → `fire.jsonl` `ee
   cu `%XX`). Aceeași pază (`adresa_de_utilizator`) se poate pune și pe adresele simple; n-am făcut-o, fiindcă ar schimba și
   desfacerea veche, pe care se hotărăște ce fir intră (Blocaje).
 - Alte prefixe de 2–3 litere care nu sunt limbi: n-am căutat (cererea a numit trei).
+
+## 12. `plin v11` — cele 47 de texte neatinse de v7 (nota centrului 26 dec 08:40, pasul 2; lista M-70), întâi tabelele de traseu
+Predicția: `PREDICTIE.md` (commitul `4209d0ff8`, înaintea codului). Cifrele: `semne_plin_v11_20261201.json`. Unealta de măsură:
+`examples/masura_v11.rs`. SIMULARE pe procesor. Doar desfacerea plină se schimbă: `desface` fără `--plin` dă **la octet** același
+fișier (`2815edc2…`, refăcut aici). Am citit în sursă (arhiva 20261201) toate cele 47 de pagini.
+### 12.1 Ce face v11 (`src/plin.rs`: `pictograme`, `text_pictograma`, `punct_dupa_note`, în `tabel` `fara_cap` / `cap_simplu`; teste `v11_*`, 5 noi)
+- **Pictograma mică cu text** (lățimea scrisă, cel mult 50 px) dintr-o celulă de date care ține un singur rând → textul ei
+  (`alt=` sau ultimul parametru care nu e o opțiune): „[[Fișier:AB-AS.svg|30px|Ieșire]] 18 - Allonzier” → „Ieșire 18 - Allonzier”.
+  Pazele, puse după prima rulare pe arhivă: textul nu se scrie dacă are un cuvânt care e deja în celulă („Coat of arms of
+  Canillo” lângă „Canillo”), dacă doar numește imaginea (sigla, steagul, stema, harta, afișul…), dacă are un cuvânt englezesc /
+  franțuzesc din cele mai dese în textele alternative („Exit”, „Yellow jersey”, „Unchanged”), dacă e în capul tabelului sau
+  într-o celulă întinsă peste rânduri (eticheta „Concurenți” de la Eurovision s-ar fi repetat în 17 rânduri); două pictograme
+  lipite cu același text → o dată. Un simbol singur din afara ASCII contează (`♳`, codul rășinii); punctuația nu.
+- **Tabel fără nicio celulă `!`, fără titlu și fără cap scris cu `|`:** celulele goale din **fața** rândului nu se mai scriu
+  (nici „ | ” la început); un rând scris la fel ca rândul de dinainte iese. Cele din mijloc rămân: prima rulare le scotea pe
+  toate și strica tabelele de puncte (Eurovision: căsuța „nu se votează singură”) și de medalii (locul 2 liber la egalitate).
+- **Capul scris cu `|`** (primul rând, cel puțin două celule, toate cu text și colorate sau îngroșate, spre deosebire de
+  rândurile de dedesubt): o coloană care are text doar în el (fotografiile antrenorilor) iese și din cap.
+- **Punctul de după note:** `196 p.<ref/>.` (pe pagină „196 p.[1].”) → „196 p.”; trei puncte nu se ating.
+- **`{{nbsp}}` / `{{nbsp|N}}`** → un spațiu (dădea `[…]`: „Ordin: Anseriformes[…]Familie: Anatidae”).
+- Ce n-am făcut: steagurile și pictogramele fără text rămân scoase ca înainte („Péage”, taxa, din mijlocul frazei, lasă un
+  spațiu dublu); al doilea tabel care continuă primul (DD-WRT) nu primește capul de deasupra.
+### 12.2 Cele 47 de texte (51 de rânduri), unul câte unul (citit de mine în sursă și în ieșirea v11; de recitit de Laborator)
+| Articol (pagina) | Rândul cititorului | Ce am găsit | v11 |
+|---|---|---|---|
+| Autostrada A410, A430, A501, A502, A515, A520, A570, A68 (Franța) — 8 texte | tabelul traseului fără cap | sursa n-are cap; prima coloană = pictogramă cu text („Ieșire”, „Intersecție”) sau nimic; v10 scria rânduri care încep cu „ \| ” | **reparat**: „Ieșire 18 - Allonzier \| Orașe deservite: … \| RD1201”, niciun rând cu „ \| ” în față |
+| Autostrada A50 (Franța) | valoare dublată, tabelul traseului | „A50” / „A50”: două pictograme diferite (început și sfârșit de tronson) cu același număr | **reparat**: rândul repetat iese (și cele de mai sus) |
+| Autostrada A63 (Franța) | fără cap, un rând dublat, un rând de secțiune repetat | capul: ca mai sus; „25 - Cestas” și „De la ieșirea 17 …” sunt de două ori **în sursă**, la distanță | **reparat** capul; dublările: `SURSA` |
+| Clasamentul antrenorilor din Cupa Ligii · … din Supercupa României | coloana a pierdut valorile / rămasă goală | capul e scris cu `\|` colorat („Ediții” / „Imagine”), coloana are doar fotografii | **reparat**: coloana iese și din cap |
+| Cod de identificare a rășinii | tabelul a pierdut prima coloană | prima coloană = simbolul codului ca pictogramă cu text (`♳` … `♹`) | **reparat**: „♳ \| Fibre de poliester, …” |
+| Francis Dessart | punct dublat după valori | `196 p.<ref/>.` — nota între două puncte | **reparat**: „196 p.” |
+| Lista păsărilor din Macedonia de Nord | […] în loc de despărțitor | `{{nbsp\|3}}` necunoscut → gol | **reparat**: spațiu |
+| REN21 | paragraf dublat | paragraful e de două ori **în sursă** | `SURSA` |
+| Cazul Bolintin-Vale (2 rânduri) | Note / Bibliografie dublat; categorii fără nume | blocul e de două ori **în sursă**; `[[Categorie]]`, `[[Categorie din 2022]]` scrise așa în sursă | `SURSA` |
+| George Necula | apostrofi dubli rămași | sursa: `<nowiki>''</nowiki>Titlu<nowiki>''</nowiki>` — apostrofii se văd și pe pagină | `SURSA` |
+| Număr Péclet | șablon ill-wd nedesfăcut | `{{ill-wd\| Q…\|\|text]]` — șablonul nu e închis în sursă | `SURSA` |
+| Refugiat urban (rândul cu steluța) | două elemente lipite, cu steluța | în sursă `</ref> (…)*[[Cape Town]]` pe același rând | `SURSA` |
+| Biserica Sfinții Trei Ierarhi din Cernăuți | rest de legătură cu bară | în sursă `ouă încondeiate\|ouăle încondeiate` fără `[[ ]]` | `SURSA` |
+| Căderea regimului Milošević | valoarea din șablonul de limbă stâlcită | textul sârbesc e stâlcit **în sursă** | `SURSA` |
+| Cărți de identitate în SEE (adresa în coloanele Față / Spate) | adresa fișierului în loc de imagine | în sursă celulele au adresa scrisă, nu o imagine | `SURSA` (celelalte 2 rânduri: necercetate) |
+| Damage CTRL, Sidney M. Wolfe, README, Jacob Elordi, Trei săgeți | — | `SEMNE.md` §8.2 | `SURSA` (de mai înainte) |
+| DD-WRT | coloane fără cap | al doilea tabel e continuarea primului, cu capul gol (capul e în tabelul de deasupra) | nereparat (ar cere lipirea a două tabele) |
+| Suzy Favor Hamilton, Singularitate goală, Hidrogen verde, Keith Lee | — | lămurite în §8.2 (infocaseta refuzată de v5; formulele: felul (a), hotărât de Kronos cu Adrian; indicii ca în W2; `{{dbio}}` / `{{este}}`: v9) | neschimbate de v11 |
+| celelalte 14 texte (Boală virală, Faraoani, Kurahove, Handbal 2023, Cele șapte peceți, Dellamorte, Orfanii, Franz Boehm, Nemzeti Bajnokság, Neyron, Roderick Strong, Royal Rumble, Râul Kir, Sclavia copiilor) și 2 rânduri din Refugiat urban / Cărți de identitate | — | necercetate în sesiunea aceasta | neschimbate (la octet ca în v10) |
+Pe scurt: **15 texte schimbate** de v11 din cele 47 (toate cele 10 de traseu, cele 2 clasamente, codul rășinii, Dessart, păsările);
+**11 texte** `SURSA` (5 de mai înainte + 6 găsite azi: REN21, Bolintin-Vale, Necula, Péclet, Trei Ierarhi, Milošević; plus câte un
+rând din A63, Refugiat urban și Cărți de identitate); celelalte 32 de texte, neschimbate (la octet ca în v10).
+### 12.3 MĂSURAT pe toată arhiva (551.002 articole), v10 → v11 (`semne_plin_v11_20261201.json`)
+| | v10 | v11 |
+|---|---|---|
+| articole cu alt text | — | **4.166** (0,76 %) |
+| rânduri care încep cu „ \| ” (`semne`: `rand_incepe_gol`) | 25.531 | **16.768** (−34,3 %) |
+| pictograme scrise cu textul lor / articole | — | **10.638** / 496 |
+| celule goale din fața rândului nescrise / rânduri repetate scoase (tabele fără cap) | — | 7.983 / 668 (614 / 215 articole) |
+| coloane goale scoase și din capul scris cu `\|` | — | 131 (66 de articole) |
+| punctul de după note scos / „..” rămase (fără „...”) | — / 9.365 | 3.913 (2.988 de articole) / **5.492** |
+| `[…]` (`{{nbsp}}` și rândurile repetate) | 743.425 | **740.941** (−2.484) |
+| `semne`: texte cu semne / dublări „X X” / celule goale | 33.528 / 71.467 / 179.180 | 33.088 / **71.467** / 179.014 |
+Versiunea: `desfacere` = `pachet_kronos::plin v11 …`; pe arhiva 20261201, `desface --plin` → SHA-256 **`cb0dba6a…`** (v10 `b268fe62…`
+refăcut aici, neschimbat). Prima rulare (fără paze) schimba 4.464 de articole și aducea dublări noi (+16, „Coat of arms of
+Canillo Canillo”) și coloane mutate (Eurovision); pazele de mai sus le-au adus la 0 dublări noi; am citit de mână câte 10–14
+articole schimbate, alese la întâmplare, după fiecare rulare.
+Discuțiile (`discutii --desfacere plin --formule latex --cod pastrat`): 9.230 de fire, aceleași id-uri, **1** fir cu alt text
+(`fire.jsonl` v10 `ee57c102…` refăcut, v11 `94fc1ed0…`): firul despre locul notelor, unde `exemplu.<ref/>.` e scris anume, în
+`<code>`, ca exemplu de „două puncte”; v11 îl face „exemplu.” — singurul loc găsit unde regula punctului schimbă sensul.
+### 12.4 Ce aștept pe eșantion (SOCOTIT, nu măsurat)
+Din cele 53 de texte cu STRICAT pe v7, v11 schimbă 15. Dacă toate 15 trec, rămân 38 (6,6 %); dacă se socotesc și cele 11 `SURSA`
+(5 de mai înainte, 6 de azi), rămân **27 (4,7 %)** — sub țintă **doar** dacă cititorul primește `SURSA`-urile de azi. v11 atinge
+0,76 % din articole, deci pe cele 573 de texte cam 4 texte schimbate în afara listei: de recitit (`fraze_noi`), pot aduce STRICAT nou.

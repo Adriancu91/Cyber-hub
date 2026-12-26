@@ -176,3 +176,9 @@ let pachet = pachet_kronos::reteta::pachet_os(&intrare /* rezultat.json, harta, 
   același dosar temporar (`w2_plin_ies_veche_<proces>`). Reprodus pe Linux: 19 căderi exact ca la Kronos, din 300 de rulări.
   Reparat cu o pază care oprește orice nume temporar dat de două ori, la fel pe orice sistem. v4 + fișierul nou: 237 trec.
   Detalii: `TEST-WINDOWS.md`.
+- **Nota 08:40 (26 dec), pasul 2 — `plin v11`, cele 47 de texte neatinse de v7 (M-70)** (`SEMNE.md` §12): tabelele de traseu
+  (fără cap și în sursă): pictograma mică cu text → textul („Ieșire 18 - …”, „Intersecție”), cu paze (sigle, engleză, cuvânt deja
+  în celulă, cap, `rowspan`); în tabelele fără cap, celulele goale din față nescrise și rândurile repetate scoase; coloana goală
+  scoasă și din capul scris cu `|`; `p.<ref/>.` → `p.`; `{{nbsp}}` → spațiu. 15 din cele 47 schimbate, 11 `SURSA`; arhiva: 4.166
+  articole, rânduri cu „ | ” în față 25.531 → 16.768, 0 dublări noi; `desface --plin` → `cb0dba6a…`; desfacerea veche la octet.
+  `examples/masura_v11.rs`, `tests/plin.rs` (`v11_*`), `RULARE-TUF.md` §T, `semne_plin_v11_20261201.json`.

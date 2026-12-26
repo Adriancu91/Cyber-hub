@@ -1,0 +1,76 @@
+{
+ "unealta": "pachet_kronos plin v11 (SEMNE.md §12, cele 47 de texte M-70); semne_stricaciuni v10 → v11 + examples/masura_v11 + diferența la octet v10 → v11; discutii --desfacere plin --formule latex --cod pastrat",
+ "arhiva": "rowiki-20261201-pages-articles.xml.bz2 (SHA-256 94929cf0…; v10 refăcut din ea la octet: b268fe62…)",
+ "semne": [
+  {
+   "fisier": "v10.jsonl",
+   "sha256": "b268fe629375a6ac703f6e41096011bb1f71c49a52e997462c3fa0f8b84ada81",
+   "texte": 551002,
+   "texte_cu_semne": 33528,
+   "texte_cu_dublari": 26539,
+   "dublari": 71467,
+   "in_in": 174,
+   "rand_incepe_gol": 25531,
+   "celula_goala": 179180,
+   "goluri": 743425
+  },
+  {
+   "fisier": "v11.jsonl",
+   "sha256": "cb0dba6ab09895ad712ba9846a44a4883e7914120fff8da11e924a81fb7fd75e",
+   "texte": 551002,
+   "texte_cu_semne": 33088,
+   "texte_cu_dublari": 26539,
+   "dublari": 71467,
+   "in_in": 174,
+   "rand_incepe_gol": 16768,
+   "celula_goala": 179014,
+   "goluri": 740941
+  }
+ ],
+ "articole_cu_alt_text_v10_v11": 4166,
+ "randuri_care_incep_cu_bara": {
+  "v10": 25531,
+  "v11": 16768
+ },
+ "doua_puncte_fara_trei": {
+  "v10": 9365,
+  "v11": 5492
+ },
+ "goluri_in_text": {
+  "v10": 743425,
+  "v11": 740941
+ },
+ "desface_vechi_sha256": "2815edc20b614423771c089365284712308022f454d4631d548f47dc73ab9faf",
+ "masura_v11": {
+  "articole": 551002,
+  "pictograme": 10638,
+  "articole_pictograme": 496,
+  "celule_goale": 7983,
+  "articole_celule_goale": 614,
+  "randuri_repetate": 668,
+  "articole_randuri_repetate": 215,
+  "coloane_cap_simplu": 131,
+  "articole_coloane_cap_simplu": 66,
+  "puncte_dublate": 3913,
+  "articole_puncte_dublate": 2988,
+  "goluri": 728769
+ },
+ "discutii": {
+  "fire": 9230,
+  "id_la_fel": true,
+  "fire_cu_alt_text_v10_v11": 1,
+  "nota": "firul despre locul notelor: `exemplu.<ref/>.` scris anume in <code> ca exemplu de doua puncte devine `exemplu.`",
+  "fire_plin_v10_sha256": "ee57c1023afbf4c7249bce1d86fc7f0848a181f189f79c79727d82c34c62d227",
+  "fire_plin_v11_sha256": "94fc1ed034d19c576bb5546555ec279a2f2ce6ad272231ef870729034caf9e42"
+ },
+ "cele_47": {
+  "texte_schimbate": 15,
+  "sursa": 11,
+  "neschimbate": 32
+ },
+ "prima_rulare_fara_paze": {
+  "articole_cu_alt_text": 4464,
+  "dublari_noi": 16,
+  "nota": "celulele goale din mijloc scoase, textele siglelor; inlocuite de pazele din SEMNE.md §12.1"
+ }
+}

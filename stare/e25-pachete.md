@@ -1,28 +1,27 @@
 # Stare: e25-pachete (pachetul de antrenare Kronos, lanțul din fața lui și cititoarele bibliotecii, fără Python și fără Windows)
-**Actualizat:** 2026-12-26 13:08 (ora României) · a treizeci și doua sesiune. Totul e SIMULARE pe procesor.
+**Actualizat:** 2026-12-26 16:10 (ora României) · a treizeci și treia sesiune. Totul e SIMULARE pe procesor.
 
 ## Ce e predat și unde (`echipa-25/e25-pachete/`, crate-ul `pachet_kronos/`)
-- Rundele 1–18 și notele până la 08:40 (README.md): pachetul, lanțul W2, `wiki_nou`, `discutii`, Parquet/zstd, cititoarele
-  bibliotecii, `anonimizeaza`, `--plin` v4–v9 (v8 = regresia habitatelor reparată, v9 = dbio / este / categoriile ascunse),
-  `fraze_noi` v2, formulele, `PENTRU-KRONOS-PLIN.md`.
-- **Nota 07:07 (4) — `plin v10`, Î50 (i)** (`SEMNE.md` §11): adresele fără etichetă, `[NUME]` pentru adresele spre
-  utilizatori, `{{f}}` / `{{tl}}` / `{{ill2}}`; `desface --plin` → `b268fe62…`, `fire.jsonl` `ee57c102…`; desfacerea veche la octet.
-- **Nota 12:50 — testul `w2_plin` care pica pe Windows (S247): reparat** (`TEST-WINDOWS.md`). Vina era a testului: două teste
-  scriau în același dosar temporar (`…_veche_<proces>`). Programul e neschimbat, deci A′ iese la fel. Reprodus pe Linux: 19 căderi
-  exact ca la Kronos (rândul 122, 0 / 41) din 300. O pază nouă oprește orice nume temporar dat de două ori, la fel pe orice
-  sistem (30 / 30 cu numele vechi; 0 / 300 reparat). Un singur fișier: `tests/w2_plin.rs`, suma `3609c3f9…`.
-- `cargo test --release --offline`: **279 verzi** + 4 doar la cerere; **v4 (`18951c02b`) cu fișierul nou: 237 trec, 0 picate**.
+- Rundele 1–18 și notele până la 12:50 (README.md): pachetul, lanțul W2, `wiki_nou`, `discutii`, Parquet/zstd, cititoarele
+  bibliotecii, `anonimizeaza`, `--plin` v4–v10, `fraze_noi` v2, formulele, `PENTRU-KRONOS-PLIN.md`, testul `w2_plin` pe Windows.
+- **Nota 08:40, pasul 2 — `plin v11`, cele 47 de texte neatinse de v7 (M-70)** (`SEMNE.md` §12, tabelul pe texte în §12.2):
+  tabelele de traseu fără cap (pictograma mică cu text → „Ieșire 18 - …”, „Intersecție”, cu paze; celulele goale din față și
+  rândurile repetate scoase), coloana goală scoasă și din capul scris cu `|`, `p.<ref/>.` → `p.`, `{{nbsp}}` → spațiu.
+  **15 din 47 texte schimbate, 11 `SURSA`** (6 găsite azi, citite în sursă), 32 neschimbate.
+- MĂSURAT pe arhivă: 4.166 articole schimbate; rânduri cu „ | ” în față 25.531 → 16.768; 0 dublări noi; `desface --plin` →
+  `cb0dba6a…`; desfacerea veche la octet (`2815edc2…`); discuții: 1 fir din 9.230 schimbat (`94fc1ed0…`).
+- `cargo test --release --offline`: **285 verzi**, 0 picate, 4 doar la cerere.
 
-PREDARE → biblioteca (prin centru): Î50 (i) făcut — `discutii --desfacere plin --formule latex --cod pastrat` cu v10 (`RULARE-TUF.md` §S3; `DISCUTII.md` §9); `gauri_fire` se poate rula din nou pe el.
-PREDARE → laborator-tuf: `RULARE-TUF.md` §S — v10 (`b268fe62…`) și firele (`ee57c102…`); verificare `cargo test --release --offline --test plin --test discutii` (68 + 7).
-PREDARE → kronos (prin centru), S247: în copia v4 se înlocuiește doar `pachet_kronos/tests/w2_plin.rs` cu cel de la `67528ad3e`, iar rândul 545 din `SHA256SUMS` devine `3609c3f95eef1a18d6e3408ce364a54e256842e20f22103fe5764074f1823813`. Se verifică cu `cargo test --release --offline` (aici: 237 trec). Sfat: `--no-fail-fast` (`TEST-WINDOWS.md`).
-PREDARE → kronos (prin centru): `PENTRU-KRONOS-PLIN.md` §0 — rândul v10 (de măsurat; STRICAT neatins, nu trece încă).
+PREDARE → laborator-tuf: `RULARE-TUF.md` §T — v11 (`cb0dba6a…`) și măsura pe cele 573 de texte; verificare `cargo test --release --offline --test plin --test discutii` (73 + 7).
+PREDARE → kronos (prin centru): `PENTRU-KRONOS-PLIN.md` §0 — rândul v11 (de măsurat; după socoteală 27 / 573 = 4,7 % doar dacă se primesc `SURSA`-urile de azi).
+PREDARE → kronos (prin centru), S247 (rămâne): în copia v4 se înlocuiește doar `pachet_kronos/tests/w2_plin.rs` cu cel de la `67528ad3e`; rândul 545 din `SHA256SUMS` = `3609c3f9…` (`TEST-WINDOWS.md`).
+PREDARE → biblioteca (prin centru): Î50 (i) făcut cu v10 (`RULARE-TUF.md` §S3); cu v11, `fire.jsonl` diferă într-un singur fir (§T3).
 
 ## Ce urmează
-- **Pasul (2) din nota 08:40: cele 47 de texte** — lista a sosit (M-70, `laborator-tuf/biblioteca/stricat-esantion-v4.md`):
-  întâi cele 9 tabele de traseu „Autostrada … (Franța)” fără cap, apoi „valoare dublată” (10) și „rest de marcaj” (7).
-- Cele 13 rânduri „altele” (o parte sunt în lista celor 47).
+- Măsura Laboratorului pe v11; apoi cele 14 texte necercetate din §12.2 (Boală virală, Faraoani, Kurahove, Handbal 2023 …).
+- Pasul (3) din nota 08:40: §8.4 și Î50 (i) sunt făcute (v9, v10); rămân cele 13 rânduri „altele” (o parte în §12.2).
 
 ## Blocaje
-- Aștept centrul: în discuții sunt deja **80 de adrese spre utilizatori scrise ca text simplu** (68 de fire), și în desfacerea veche; `anonimizeaza` nu le vede. Propun aceeași pază (`wikitext::adresa_de_utilizator` → `[NUME]`) și pe adresele simple — dar ar schimba desfacerea veche, pe care se hotărăște ce fir intră. Fac așa, doar în desfacerea plină, sau în amândouă?
+- Aștept centrul: primește Laboratorul `SURSA` pentru cele 6 texte din `SEMNE.md` §12.2 (REN21, Bolintin-Vale, Necula, Péclet, Trei Ierarhi, Milošević)? De asta depinde dacă v11 poate trece sub 5 %.
+- Aștept centrul: în discuții sunt **80 de adrese spre utilizatori scrise ca text simplu** (68 de fire), și în desfacerea veche; propun paza `adresa_de_utilizator` → `[NUME]` și pe ele — doar în desfacerea plină, sau în amândouă?
 - Rămân: Î3, Î4, Î8, Î16 (Kronos), confirmările Î6 / Î9, Î18, Î20, alegerea la Î14; Î11 la Adrian. R2 (istoricul): oprit, nota 11:55.

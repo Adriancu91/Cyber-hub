@@ -20,13 +20,13 @@ use crate::wikitext;
 pub use crate::plin_piese::tara;
 
 /// Ce scriu programele la `desfacere` când folosesc desfacerea plină.
-pub const DESFACERE_PLIN: &str = "pachet_kronos::plin v10 (TABELE-SABLOANE.md, peste wikitext v1; formule: gol)";
+pub const DESFACERE_PLIN: &str = "pachet_kronos::plin v11 (TABELE-SABLOANE.md, peste wikitext v1; formule: gol)";
 
 /// Ce scriu programele la `desfacere` pentru felul de formule ales (`--formule gol|latex`, nota centrului 25 dec 03:41).
 pub fn desfacere_plin(f: Formule) -> &'static str {
     match f {
         Formule::Gol => DESFACERE_PLIN,
-        Formule::Latex => "pachet_kronos::plin v10 (TABELE-SABLOANE.md, peste wikitext v1; formule: latex)",
+        Formule::Latex => "pachet_kronos::plin v11 (TABELE-SABLOANE.md, peste wikitext v1; formule: latex)",
     }
 }
 
@@ -57,8 +57,8 @@ impl Formule {
 pub fn desfacere_plin_opt(o: Optiuni) -> &'static str {
     match (o.formule, o.cod) {
         (f, false) => desfacere_plin(f),
-        (Formule::Gol, true) => "pachet_kronos::plin v10 (TABELE-SABLOANE.md, peste wikitext v1; formule: gol; cod: pastrat)",
-        (Formule::Latex, true) => "pachet_kronos::plin v10 (TABELE-SABLOANE.md, peste wikitext v1; formule: latex; cod: pastrat)",
+        (Formule::Gol, true) => "pachet_kronos::plin v11 (TABELE-SABLOANE.md, peste wikitext v1; formule: gol; cod: pastrat)",
+        (Formule::Latex, true) => "pachet_kronos::plin v11 (TABELE-SABLOANE.md, peste wikitext v1; formule: latex; cod: pastrat)",
     }
 }
 
@@ -170,6 +170,17 @@ pub struct Desfacut {
     pub alte_proiecte: usize,
     pub sabloane_f: usize,
     pub ill2: usize,
+    /// v11 (cele 47 de texte, M-70; tabelele de traseu): pictograme mici din celule (≤ 50 px) scrise cu textul lor
+    /// alternativ („Ieșire”, „Intersecție”); celulele goale din fața rândului, nescrise în tabelele fără nicio celulă de cap
+    /// și fără titlu;
+    /// rânduri scrise la fel ca rândul de dinainte, scoase din aceleași tabele
+    pub pictograme: usize,
+    pub celule_goale: usize,
+    pub randuri_repetate: usize,
+    /// v11: `p.<ref/>.` → `p.` (punctul de după note scos, când era unul și înaintea lor)
+    pub puncte_dublate: usize,
+    /// v11: coloanele goale în toate rândurile de date, scoase și din capul scris cu `|` (primul rând, fără `!`)
+    pub coloane_cap_simplu: usize,
 }
 
 #[derive(Clone, Copy, Debug, PartialEq, Eq)]
@@ -817,6 +828,9 @@ pub fn regula(n: &str) -> Option<Regula> {
         "!" => r_bara,
         "Sort" => r_sort,
         "Br" => r_spatiu,
+        // v11 (M-70, Lista păsărilor: „Ordin: X{{nbsp|3}}Familie: Y” dădea „X[…]Familie”): spațiul nedespărțit, de N ori
+        // (pagina „Format:Nbsp”), scris ca un spațiu
+        "Nbsp" | "Spaces" => r_spatiu,
         "Sortname" => r_sortname,
         "FlagIOCathlete" | "Tooltip" | "Center" => r_p1,
         "Dts" => r_data,
@@ -887,6 +901,15 @@ struct Stare {
     /// v10: `{{f}}` / `{{tl}}` și `{{ill2}}` desfăcute
     sabloane_f: usize,
     ill2: usize,
+    /// v11: pictogramele din celule scrise cu textul lor alternativ; celulele goale nescrise și rândurile repetate scoase
+    /// din tabelele fără cap
+    pictograme: usize,
+    celule_goale: usize,
+    randuri_repetate: usize,
+    /// v11: punctul de după note scos, când era unul și înaintea lor
+    puncte_dublate: usize,
+    /// v11: coloanele goale scoase și din capul scris cu `|`
+    coloane_cap_simplu: usize,
 }
 
 /// Rândul pe care stă poziția `a` în `s`: are text (altceva decât spații / semne de listă) înainte, pe același rând?
@@ -1226,6 +1249,230 @@ fn fereste_inceput(r: &mut String) {
     }
 }
 
+/// v11 (M-70, tabelele de traseu: `[[File:AB-AS.svg|30px|Ieșire]] 18 - Allonzier`): o pictogramă mică (lățimea scrisă,
+/// cel mult 50 px) dintr-o celulă, cu text alternativ (`alt=` sau ultimul parametru care nu e o opțiune a imaginii), se scrie
+/// cu textul ei; fără text alternativ iese ca până acum. Textul nu se pune dacă e deja în restul celulei. Doar text simplu
+/// (fără `[[`, `{{`, `<`), cel mult 40 de litere.
+fn pictograme(c: &str, st: &mut Stare) -> String {
+    let mut o = String::with_capacity(c.len());
+    let mut i = 0;
+    let b = c.as_bytes();
+    let mut ultima: Option<(String, usize)> = None;
+    while i < c.len() {
+        if b[i] == b'[' && c[i..].starts_with("[[") {
+            let m: String = c[i + 2..].chars().take(9).flat_map(|x| x.to_lowercase()).collect();
+            if ["fișier:", "file:", "imagine:", "image:"].iter().any(|p| m.starts_with(p)) {
+                // capătul, cu legăturile din interior
+                let (mut ad, mut k) = (0i32, i);
+                while k + 1 < b.len() {
+                    if b[k] == b'[' && b[k + 1] == b'[' {
+                        ad += 1;
+                        k += 2;
+                    } else if b[k] == b']' && b[k + 1] == b']' {
+                        ad -= 1;
+                        k += 2;
+                        if ad == 0 {
+                            break;
+                        }
+                    } else {
+                        k += 1;
+                    }
+                }
+                if ad == 0 {
+                    let interior = &c[i + 2..k - 2];
+                    let rest = fara_fisiere(&alloc::format!("{}{}", &c[..i], &c[k..]));
+                    if let Some(t) = text_pictograma(interior).filter(|t| !impart_un_cuvant(t, &rest)) {
+                        // două pictograme lipite cu același text (două desene ale aceleiași cifre) → o dată
+                        if ultima.as_ref().is_some_and(|(u, z)| *u == t && o.trim_end().len() == *z) {
+                            i = k;
+                            continue;
+                        }
+                        st.pictograme += 1;
+                        o.push_str(&t);
+                        ultima = Some((t, o.len()));
+                    } else {
+                        o.push_str(&c[i..k]);
+                    }
+                    i = k;
+                    continue;
+                }
+            }
+        }
+        let ch = c[i..].chars().next().unwrap();
+        o.push(ch);
+        i += ch.len_utf8();
+    }
+    o
+}
+
+/// v11: textul fără legăturile spre fișiere (`[[Fișier:…]]`, cu legăturile din ele), pentru a compara textul unei pictograme
+/// doar cu textul care se vede.
+fn fara_fisiere(c: &str) -> String {
+    let b = c.as_bytes();
+    let mut o = String::with_capacity(c.len());
+    let mut i = 0;
+    while i < c.len() {
+        if c[i..].starts_with("[[") {
+            let m: String = c[i + 2..].chars().take(9).flat_map(|x| x.to_lowercase()).collect();
+            if ["fișier:", "file:", "imagine:", "image:"].iter().any(|p| m.starts_with(p)) {
+                let (mut ad, mut k) = (0i32, i);
+                while k + 1 < b.len() {
+                    if b[k] == b'[' && b[k + 1] == b'[' {
+                        ad += 1;
+                        k += 2;
+                    } else if b[k] == b']' && b[k + 1] == b']' {
+                        ad -= 1;
+                        k += 2;
+                        if ad == 0 {
+                            break;
+                        }
+                    } else {
+                        k += 1;
+                    }
+                }
+                if ad == 0 {
+                    o.push(' ');
+                    i = k;
+                    continue;
+                }
+            }
+        }
+        let ch = c[i..].chars().next().unwrap();
+        o.push(ch);
+        i += ch.len_utf8();
+    }
+    o
+}
+
+/// v11: textul pictogramei are un cuvânt (de cel puțin 3 litere) care e deja în restul celulei („Coat of arms of Canillo”
+/// lângă „Canillo”, „Emblema CICR” lângă „CICR”): imaginea doar însoțește numele, deci textul ei nu se scrie.
+fn impart_un_cuvant(t: &str, rest: &str) -> bool {
+    let r = rest.to_lowercase();
+    // și textul întreg, oricât de scurt, scris ca un cuvânt în restul celulei („[[Fișier:X.svg|20px|6]] 6”)
+    let tm = t.to_lowercase();
+    if r.split(|c: char| c.is_whitespace() || matches!(c, '|' | ',' | ';' | '(' | ')' | '[' | ']')).any(|w| w == tm) {
+        return true;
+    }
+    let cuv: Vec<&str> = r.split(|c: char| !c.is_alphanumeric()).filter(|w| w.chars().count() >= 3).collect();
+    t.to_lowercase().split(|c: char| !c.is_alphanumeric()).filter(|w| w.chars().count() >= 3).any(|w| cuv.contains(&w))
+}
+
+/// v11: începuturile textelor alternative care doar numesc imaginea (sigla, steagul, stema, harta, afișul), nu spun ce
+/// înseamnă pictograma, și cuvintele englezești / franțuzești cele mai dese din textele alternative ale arhivei („Exit”,
+/// „Yellow jersey”, „Unchanged”, „Village étape”): textul nu se scrie (în română pictograma nu are text de pus).
+const PICTO_NUMESC: &[&str] = &["logo", "siglă", "sigla", "flag", "steag", "drapel", "stema", "stemă", "coat of arms", "emblem", "map",
+    "harta", "hartă", "afiș", "afis", "poster", "imagine", "image", "icon", "pictogram", "foto", "photo", "portret", "portrait"];
+const PICTO_STRAINE: &[&str] = &["of", "the", "and", "exit", "bridge", "interchange", "motorway", "place", "runner", "team",
+    "classification", "silver", "gold", "bronze", "replace", "area", "rest", "service", "traffic", "sign", "shield", "yes", "no",
+    "unchanged", "increase", "decrease", "steady", "new", "rider", "best", "general", "navy", "ensign", "seal", "line", "ferry",
+    "jersey", "german", "village", "étape", "up", "down", "winner", "champion", "first", "second", "third", "stage", "points"];
+
+/// Un semn care spune ceva singur: literă, cifră sau simbol din afara ASCII (`♳`, `✓`), nu punctuație.
+fn semn_cu_inteles(c: char) -> bool {
+    c.is_alphanumeric() || (!c.is_ascii() && !c.is_whitespace() && !matches!(c, '–' | '—' | '…' | '„' | '”' | '“' | '«' | '»' | '·' | '\u{a0}'))
+}
+
+/// Textul alternativ al unei pictograme `Fișier:X|30px|Text` (fără `[[ ]]`), dacă e mică (≤ 50 px) și are text.
+fn text_pictograma(interior: &str) -> Option<String> {
+    if interior.contains("[[") || interior.contains("{{") {
+        return None;
+    }
+    let p: Vec<&str> = interior.split('|').map(|x| x.trim()).collect();
+    let mut latime: Option<usize> = None;
+    let mut alt: Option<&str> = None;
+    let mut text: Option<&str> = None;
+    for x in &p[1..] {
+        let m = x.to_lowercase();
+        if let Some(px) = m.strip_suffix("px") {
+            let w = px.split('x').next().unwrap_or("");
+            if let Ok(n) = w.trim().parse::<usize>() {
+                latime = Some(n);
+            } else if w.is_empty() {
+                latime = Some(0); // doar înălțimea („x30px”): mică
+            }
+            continue;
+        }
+        if let Some(v) = x.strip_prefix("alt=") {
+            alt = Some(v.trim());
+            continue;
+        }
+        let optiune = m.contains('=')
+            || matches!(
+                m.as_str(),
+                "left" | "right" | "center" | "centre" | "none" | "thumb" | "thumbnail" | "frame" | "framed" | "frameless"
+                    | "border" | "upright" | "baseline" | "middle" | "sub" | "super" | "top" | "text-top" | "bottom"
+                    | "text-bottom" | "mini" | "miniatura" | "stânga" | "dreapta" | "centru" | "chenar" | "fără" | ""
+            );
+        if !optiune {
+            text = Some(x);
+        }
+    }
+    let w = latime?;
+    if w > 50 {
+        return None;
+    }
+    let t = alt.filter(|a| !a.is_empty()).or(text)?;
+    let mic = t.to_lowercase();
+    if PICTO_NUMESC.iter().any(|p| mic.starts_with(p)) || mic.split(|c: char| !c.is_alphanumeric()).any(|w| PICTO_STRAINE.contains(&w)) {
+        return None;
+    }
+    if t.is_empty() || t.contains(['<', '[', '{', '&']) || t.chars().count() > 40 || !t.chars().any(semn_cu_inteles) {
+        return None;
+    }
+    Some(String::from(t))
+}
+
+/// v11: capătul unei note `<ref …/>` sau `<ref …>…</ref>` care începe la `a` (`None` dacă nu e închisă).
+fn capat_nota(t: &str, a: usize) -> Option<usize> {
+    let m = t[a..].find('>')? + a;
+    if t[..m].ends_with('/') {
+        return Some(m + 1);
+    }
+    let r = t[m..].to_ascii_lowercase();
+    r.find("</ref>").map(|k| m + k + 6)
+}
+
+/// v11: un punct pus și înaintea, și după un șir de note (`p.<ref/>.`, `etc.<ref>…</ref><ref/>.`) rămâne o dată, cel de
+/// dinainte; trei puncte (`...<ref/>.`) nu se ating.
+fn punct_dupa_note(t: &str, st: &mut Stare) -> String {
+    if !t.contains("<ref") && !t.contains("<REF") {
+        return String::from(t);
+    }
+    let mic = t.to_ascii_lowercase();
+    let mut o = String::with_capacity(t.len());
+    let mut i = 0;
+    while let Some(k) = mic[i..].find("<ref").map(|k| k + i) {
+        // `<ref` urmat de spațiu, `>` sau `/` (nu `<references`)
+        if !matches!(mic.as_bytes().get(k + 4), Some(b' ' | b'>' | b'/' | b'\t')) {
+            o.push_str(&t[i..k + 4]);
+            i = k + 4;
+            continue;
+        }
+        let mut z = k;
+        while mic[z..].starts_with("<ref") && matches!(mic.as_bytes().get(z + 4), Some(b' ' | b'>' | b'/' | b'\t')) {
+            match capat_nota(t, z) {
+                Some(c) => z = c,
+                None => break,
+            }
+        }
+        if z == k {
+            o.push_str(&t[i..k + 4]);
+            i = k + 4;
+            continue;
+        }
+        let inainte = &t[..k];
+        let un_punct = inainte.ends_with('.') && !inainte.ends_with("..");
+        o.push_str(&t[i..z]);
+        i = z;
+        if un_punct && t[z..].starts_with('.') && !t[z..].starts_with("..") {
+            st.puncte_dublate += 1;
+            i = z + 1;
+        }
+    }
+    o.push_str(&t[i..]);
+    o
+}
+
 /// Un tabel `{| … |}` → rândurile lui de text; `None` dacă are alt tabel înăuntru.
 fn tabel(t: &str, st: &mut Stare, adanc: usize) -> Option<String> {
     // conținutul, fără `{|atribute` și fără `|}`
@@ -1314,6 +1561,8 @@ fn tabel(t: &str, st: &mut Stare, adanc: usize) -> Option<String> {
         purtata: bool,
         /// v5: celula avea doar un steag, scris ca numele țării
         steag: bool,
+        /// v11: celula e scrisă ca un cap (culoare de fond în atribute sau tot textul îngroșat)
+        stil: bool,
     }
     let mut purtate: Vec<(usize, usize, String, bool)> = Vec::new(); // (coloana, rânduri rămase, text, de cap)
     let mut iesire: Vec<String> = Vec::new();
@@ -1330,7 +1579,7 @@ fn tabel(t: &str, st: &mut Stare, adanc: usize) -> Option<String> {
         let mut col = 0;
         let pune_purtate = |col: &mut usize, celule: &mut Vec<Cel>, purtate: &mut Vec<(usize, usize, String, bool)>| {
             while let Some(p) = purtate.iter_mut().find(|p| p.0 == *col && p.1 > 0) {
-                celule.push(Cel { col: *col, cs: 1, rs: 1, text: p.2.clone(), bloc: p.2.clone(), cap: p.3, purtata: true, steag: false });
+                celule.push(Cel { col: *col, cs: 1, rs: 1, text: p.2.clone(), bloc: p.2.clone(), cap: p.3, purtata: true, steag: false, stil: false });
                 p.1 -= 1;
                 *col += 1;
             }
@@ -1338,6 +1587,10 @@ fn tabel(t: &str, st: &mut Stare, adanc: usize) -> Option<String> {
         for (c, cap) in rand {
             pune_purtate(&mut col, &mut celule, &mut purtate);
             let (attr, cont) = celula(&c);
+            // v11: pictogramele doar în celulele de date care țin un singur rând (o etichetă de cap pusă vertical peste
+            // 17 rânduri, `! rowspan=17 | [[Fișier:X.svg|19px|Concurenți]]`, s-ar fi repetat în fiecare rând)
+            let cont_p = if !cap && atribut_numar(attr, "rowspan") <= 1 { pictograme(cont, st) } else { String::from(cont) };
+            let cont = cont_p.as_str();
             // v5: `{{flagicon|X}}` singur în celulă → numele țării (textul alternativ al imaginii steagului)
             let steag = crate::plin_piese::steag_singur(cont);
             let desfacut = match steag {
@@ -1356,7 +1609,10 @@ fn tabel(t: &str, st: &mut Stare, adanc: usize) -> Option<String> {
             if rs > 1 {
                 purtate.push((col, rs - 1, text.clone(), cap));
             }
-            celule.push(Cel { col, cs, rs, text, bloc, cap, purtata: false, steag: steag.is_some() });
+            let am = attr.to_ascii_lowercase();
+            let ct = cont.trim();
+            let stil = am.contains("bgcolor") || am.contains("background") || (ct.len() > 6 && ct.starts_with("'''") && ct.ends_with("'''"));
+            celule.push(Cel { col, cs, rs, text, bloc, cap, purtata: false, steag: steag.is_some(), stil });
             col += cs;
         }
         // v5: steagul scris ca nume de țară doar dacă numele nu e deja în alt loc al rândului („{{flagicon|ALB}} ||
@@ -1391,11 +1647,35 @@ fn tabel(t: &str, st: &mut Stare, adanc: usize) -> Option<String> {
         !proprii.is_empty() && !proprii.iter().all(|c| c.cap) && !(proprii.len() == 1 && proprii[0].cs > 1)
     };
     let mut plina = alloc::vec![!grila.iter().any(de_date); coloane];
-    for r in grila.iter().filter(|r| de_date(r)) {
+    // v11 (M-70, „coloana rămasă goală la toate rândurile”): un tabel fără nicio celulă `!` și fără titlu al cărui prim rând
+    // are cel puțin două celule, toate cu text și scrise ca un cap (culoare de fond sau text îngroșat, spre deosebire de
+    // rândurile de dedesubt), are capul scris cu `|` („Imagine | Antrenori | …”); o coloană care are text doar în rândul
+    // acesta (imaginile scoase) iese și din el
+    let fara_cap = !are_titlu && !grila.iter().flatten().any(|c| c.cap);
+    let cap_simplu = fara_cap
+        && grila.len() >= 3
+        && grila[0].iter().filter(|c| !c.purtata).count() >= 2
+        && grila[0].iter().all(|c| !c.purtata && !c.text.is_empty() && c.stil)
+        // și rândurile de dedesubt nu sunt scrise la fel (altfel e un tabel colorat peste tot)
+        && !grila[1..].iter().all(|r| r.iter().all(|c| c.stil || c.text.is_empty()));
+    for (ri, r) in grila.iter().enumerate().filter(|(_, r)| de_date(r)) {
+        if cap_simplu && ri == 0 {
+            continue;
+        }
         for c in r {
             if !c.text.is_empty() && c.cs == 1 && !(c.purtata && c.cap) {
                 plina[c.col] = true;
             }
+        }
+    }
+    if cap_simplu {
+        // coloanele scoase doar dacă rămâne măcar una plină
+        if !plina.iter().any(|&p| p) {
+            for c in grila[0].iter() {
+                plina[c.col] = true;
+            }
+        } else {
+            st.coloane_cap_simplu += plina.iter().zip(0..).filter(|(p, k)| !**p && grila[0].iter().any(|c| c.col == *k && c.cs == 1)).count();
         }
     }
     // v4: o celulă de date întinsă peste coloane (`colspan`) pe care nicio celulă simplă nu le face pline („Campioană: |
@@ -1416,6 +1696,11 @@ fn tabel(t: &str, st: &mut Stare, adanc: usize) -> Option<String> {
             // v5: o celulă „etichetă:<br/>valoare” (caseta de succesiune cu un singur rând: „Predecesor:<br/>X | Titlu<br/>ani
             // | Succesor:<br/>Y”) ține rândul de tabel; galeriile și listele pe coloane ies ca text, ca la v4
             && !grila[0].iter().any(|c| c.bloc.contains('\n') && c.bloc.split('\n').next().is_some_and(|r| r.trim_end().ends_with(':'))));
+    // v11 (M-70): tabel fără nicio celulă de cap, fără titlu și fără cap scris cu `|` — coloanele nu au nume, deci celulele
+    // goale din fața rândului nu țin locul nimănui: nu se scriu (nici „ | ” la început); un rând scris la fel ca cel de
+    // dinainte iese
+    let fara_cap = fara_cap && !cap_simplu;
+    let mut ultima_linie: Option<String> = None;
     // v4: un rând de cap = toate celulele lui (și cele purtate) sunt `!`, cel puțin două
     let e_cap = |r: &Vec<Cel>| r.len() >= 2 && r.iter().all(|c| c.cap);
     let mut k = 0;
@@ -1520,8 +1805,20 @@ fn tabel(t: &str, st: &mut Stare, adanc: usize) -> Option<String> {
         if texte.iter().all(|x| x.is_empty()) {
             continue;
         }
+        if fara_cap {
+            // doar cele din față: una goală din mijloc ține locul unei valori lipsă (locul 2 liber la egalitate, căsuța
+            // „nu se votează singură” din tabelele de puncte), altfel valorile de după ar trece în coloana greșită
+            let n = texte.iter().take_while(|x| x.is_empty()).count();
+            texte.drain(..n);
+            st.celule_goale += n;
+        }
         let mut linie = texte.join(CELULE);
         fereste_inceput(&mut linie);
+        if fara_cap && ultima_linie.as_deref() == Some(linie.as_str()) {
+            st.randuri_repetate += 1;
+            continue;
+        }
+        ultima_linie = Some(linie.clone());
         iesire.push(linie);
     }
     st.randuri_tabel += iesire.len();
@@ -1866,6 +2163,8 @@ pub fn desface_plin_opt(w: &str, opt: Optiuni) -> Desfacut {
     let t = crate::plin_repetari::fara_categorii(&t, &mut categorii_dublate, &mut categorii_urmarire, &mut categorii_ascunse, true);
     let t = wikitext::literal(&t);
     let t = formule(&t, fel);
+    // v11 (M-70, „punct dublat după valori”): `196 p.<ref …/>.` se vede „196 p.[1].”; fără notă ar rămâne „p..”
+    let t = punct_dupa_note(&t, &mut st);
     let t = wikitext::fara_scoase(&t);
     // v5: șabloanele-piesă de tabel (`{{S-start}}` …) puse la loc, ca tabelul să se desfacă întreg
     let (t, puse) = crate::plin_piese::pune_piese(&t);
@@ -1986,6 +2285,11 @@ pub fn desface_plin_opt(w: &str, opt: Optiuni) -> Desfacut {
         alte_proiecte,
         sabloane_f: st.sabloane_f,
         ill2: st.ill2,
+        pictograme: st.pictograme,
+        celule_goale: st.celule_goale,
+        randuri_repetate: st.randuri_repetate,
+        puncte_dublate: st.puncte_dublate,
+        coloane_cap_simplu: st.coloane_cap_simplu,
     }
 }
 

@@ -1245,3 +1245,12 @@ dinaintea lui iese.
 Prezic: (1) toate cele 10 tabele de traseu din listă fără „ | ” la început și cu „Ieșire” / „Intersecție”; (2) pe arhiva
 întreagă (551.002) se schimbă **între 15.000 și 60.000** de articole, aproape toate din (b); (c) scoate **sub 5.000** de rânduri;
 (3) desfacerea veche rămâne la octet aceeași; (4) testele vechi trec toate, poate 1–3 așteptări de schimbat la (b).
+### Rezultatele, scrise după probe, 26 dec ~16:05 (`SEMNE.md` §12)
+- (1) ✓ toate cele 10 tabele de traseu: niciun rând cu „ | ” în față, „Ieșire” / „Intersecție” scrise (și „A50 / A50” o dată).
+- (2) ✗ **4.166** de articole schimbate (prezis 15.000–60.000): tabelele fără nicio celulă de cap sunt mai rare decât credeam, iar
+  după prima rulare am scos doar celulele goale din **fața** rândului (cele din mijloc țin locul valorilor lipsă: Eurovision,
+  medaliile). (c) a scos **668** de rânduri ✓ (sub 5.000). Rândurile cu „ | ” în față: 25.531 → 16.768.
+- (3) ✓ desfacerea veche la octet (`2815edc2…`). (4) ✓ testele vechi trec cu aceleași așteptări; doar numele versiunii în
+  `formule.rs` și `proverbe_dictionar.rs` (`v3_tabel_de_iesiri…` a picat la prima formă, cu „Exit / Bridge” scrise, și trece
+  iar neschimbat după paza englezească).
+- N-am prezis: prima rulare aducea dublări noi (+16) din textele pictogramelor; cu pazele, 0 (71.467 = 71.467).

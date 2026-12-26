@@ -438,3 +438,26 @@ Cititorii: o adresă scrisă în frază („Conform http://…”) nu e STRICAT 
 |---|---|
 | `articole_plin_v10.jsonl`, `fire_plin_v10/*`, `de_citit_v10/*` | TUF |
 | `semne_v10.json`, `masura_v10.json`, `fire_plin_v10/manifest.json`, `de_citit_v10_sumar.json` (doar numere și sume) | **hub** |
+
+## T. Desfacerea plină v11 — cele 47 de texte (M-70): tabelele fără cap, pictogramele, punctul de după note, `{{nbsp}}` (26 dec 2026, nota centrului 08:40, pasul 2; `SEMNE.md` §12)
+Aceleași variabile ca la E și O3. v11 schimbă **4.166** articole față de v10 (0,76 %) și **1** fir de discuție din 9.230;
+desfacerea veche rămâne la octet. ~7 min articolele, ~3 min discuțiile.
+```sh
+cd $P && git -C $H pull --ff-only && cargo build --release --offline --bin desface --bin discutii --bin semne_stricaciuni --bin fraze_noi --example masura_v11
+cargo test --release --offline --test plin --test discutii           # trebuie: 73 + 7 (1 la cerere)
+# T1. articolele cu v11; pe arhiva 20261201 trebuie: v10 b268fe62…, v11 cb0dba6a…; rânduri cu „ | ” în față 25531 → 16768
+$R $P/target/release/desface --plin $A > $D/articole_plin_v11.jsonl
+$R $P/target/release/semne_stricaciuni $D/articole_plin_v10.jsonl $D/articole_plin_v11.jsonl > $D/semne_v11.json
+# T2. numărătorile (doar numere): pictograme 10638 (496 articole), celule din față 7983, rânduri repetate 668, coloane 131, puncte 3913
+$R $P/target/release/examples/masura_v11 $D/w.jsonl > $D/masura_v11.json
+# T3. discuțiile; trebuie: fire.jsonl 94fc1ed0…, 9.230 de fire, aceleași id-uri (1 fir schimbat față de ee57c102…)
+$R $P/target/release/discutii --arhiva $A --sha256-sursa $S --desfacere plin --formule latex --cod pastrat --iesire $D/fire_plin_v11
+# T4. eșantionul: aceleași 12 felii, doar frazele schimbate față de textele citite (ca la P2 / Q3), cu articole_plin_v11.jsonl;
+#     măsura întreagă (573 de texte, cititorul) — cu semnul SURSA pentru cele 6 texte noi din SEMNE.md §12.2
+```
+Cititorii: „Ieșire 18 - …” / „Intersecție | …” în tabelele de traseu e textul pictogramei din sursă, nu STRICAT; un rând fără
+celula goală din față nu e „coloană mutată” (tabelul n-are cap).
+| ieșire | unde |
+|---|---|
+| `articole_plin_v11.jsonl`, `fire_plin_v11/*`, `de_citit_v11/*` | TUF |
+| `semne_v11.json`, `masura_v11.json`, `fire_plin_v11/manifest.json`, `de_citit_v11_sumar.json` (doar numere și sume) | **hub** |

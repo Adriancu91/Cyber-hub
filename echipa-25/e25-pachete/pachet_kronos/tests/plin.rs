@@ -179,6 +179,7 @@ fn v3_tabel_de_iesiri_cu_titluri_colspan() {
     // tabelele de ieșiri: două rânduri de titlu `colspan` deasupra; coloana de semne (imagini) și cea de coduri
     // (imagini) goale în toate rândurile de date → ies; rândurile nu mai încep cu o celulă goală
     let w = "{| border=\"1\"\n|-\n|colspan=\"4\"|'''Ieșiri (Nord)'''\n|-\n|colspan=\"4\"|'''București – Pitești'''\n|-\n|[[File:Semn.png|15px|Exit]]\n|km 11\n|[[Centura București]]\n|deschis 1972\n|-\n|[[File:Semn2.png|15px|Bridge]]\n|km 35\n|[[Râul Argeș]]\n|\n|}";
+    // v11: pictogramele mici cu text alternativ își scriu textul, dar nu cel englezesc („Exit”, „Bridge”)
     assert_eq!(desface_plin(w).text, "Ieșiri (Nord)\nBucurești – Pitești\nkm 11 | Centura București | deschis 1972\nkm 35 | Râul Argeș");
 }
 
@@ -728,4 +729,78 @@ fn v10_f_tl_si_ill2() {
     let d = desface_plin("Ea a jucat cu {{ill2|Ion Pop|en|John Pop|fr}} și {{ill2|Ana{{!}}Ana Ionescu|de}}.");
     assert_eq!(d.text, "Ea a jucat cu Ion Pop și Ana Ionescu.");
     assert_eq!((d.ill2, d.goluri), (2, 0));
+}
+
+// ---- plin v11 (cele 47 de texte neatinse de v7, M-70: tabelele de traseu fără cap). Inventate de noi.
+
+#[test]
+fn v11_pictograma_cu_text_alternativ_in_celula() {
+    let w = "{| border=\"1\"\n|-\n|[[Fișier:Iesire.svg|30px|Ieșire]] 4 - Satu Nou\n|Localități: Satu Nou, Valea Mare.\n|DJ101\n|-\n|[[File:Nod.svg|30px|Intersecție]]\n|Nod între A9 și A10.\n|A9\n|}";
+    let d = desface_plin(w);
+    assert_eq!(d.text, "Ieșire 4 - Satu Nou | Localități: Satu Nou, Valea Mare. | DJ101\nIntersecție | Nod între A9 și A10. | A9");
+    assert_eq!(d.pictograme, 2);
+    // o imagine mare (fotografie, 200px) sau fără text alternativ nu aduce text; textul deja scris în celulă nu se repetă
+    let w = "{|\n|-\n|[[Fișier:Pod.jpg|200px|Podul vechi]] Podul\n|[[Fișier:Steag.svg|20px|Moldova]] [[Moldova]]\n|[[Fișier:Popas.png|30px]] Popas\n|}";
+    let d = desface_plin(w);
+    assert_eq!(d.text, "Podul | Moldova | Popas");
+    assert_eq!(d.pictograme, 0);
+    // `alt=` are întâietate; în afara tabelelor nimic nu se schimbă
+    assert_eq!(desface_plin("{|\n|-\n|[[File:X.svg|x24px|alt=Gară|Stația]] Ploiești\n|}").text, "Gară Ploiești");
+    // un simbol singur spune ceva (codul rășinii), punctuația nu
+    assert_eq!(desface_plin("{|\n! Cod !! Folosire\n|-\n|[[Fișier:Cod1.svg|50x50px|♳]]\n|Sticle.\n|-\n|[[Fișier:Cod2.svg|50x50px|-]]\n|Pungi.\n|}").text, "Cod | Folosire\n♳ | Sticle.\n | Pungi.");
+    assert_eq!(desface_plin("Text [[Fișier:Iesire.svg|30px|Ieșire]] aici.").text, desface_plin("Text  aici.").text);
+    // sigla / stema lângă nume, textul englezesc, eticheta de cap întinsă peste rânduri: nimic
+    let w = "{|\n! rowspan=2 | [[Fișier:C.svg|19px|Concurenți]]\n| Ion\n|-\n| Ana\n|-\n|[[Fișier:Stema.svg|30px|Coat of arms of Canillo]] Canillo\n|-\n|[[Fișier:Sus.svg|10px|alt=Unchanged]] 4\n|-\n|[[Fișier:M.svg|20px|Medalie de aur]] Ion Pop\n|}";
+    let d = desface_plin(w);
+    // (tabelul are o celulă `!`, deci celula goală din față își ține locul, ca în v10)
+    assert_eq!(d.text, "| Ion\n | Ana\nCanillo\n4\nMedalie de aur Ion Pop");
+    assert_eq!(d.pictograme, 1);
+    // două desene ale aceleiași cifre lipite: cifra o dată; textul scris deja ca un cuvânt în celulă: nimic
+    let d = desface_plin("{|\n|-\n|[[File:S6a.svg|30px|border|6]][[File:S6b.svg|30px|border|6]]\n|[[File:S7.svg|30px|7]] 7\n|}");
+    assert_eq!((d.text.as_str(), d.pictograme), ("6 | 7", 1));
+}
+
+#[test]
+fn v11_tabel_fara_cap_fara_celule_goale_si_randuri_repetate() {
+    // fără cap: celula goală din față nu mai lasă „ | ”; rândul scris la fel ca cel de dinainte iese o dată (v11, după
+    // prima rulare pe arhivă: doar cele din față; cele din mijloc rămân, ca în tabelele de puncte și de medalii)
+    let w = "{|\n|-\n|[[Fișier:Popas.png|30px]]\n|Zonă de odihnă: Lunca.\n|\n|-\n|[[Fișier:Inceput.svg|30px]] A9\n|\n|\n|-\n|[[Fișier:Sfarsit.svg|30px]] A9\n|\n|\n|-\n|5 - Lunca\n|\n|DN1\n|}";
+    let d = desface_plin(w);
+    // cea goală din mijloc își ține locul (locul 2 liber la egalitate: „Ion | | Dan” nu e „Ion | Dan”)
+    assert_eq!(d.text, "Zonă de odihnă: Lunca.\nA9\n5 - Lunca |  | DN1");
+    assert_eq!((d.celule_goale, d.randuri_repetate), (1, 1));
+    // cu cap: coloanele au nume, deci celula goală își ține locul și rândurile la fel rămân (ca în v10)
+    let w = "{|\n! An !! Echipă !! Loc\n|-\n| 2001 || || 3\n|-\n| 2001 || || 3\n|-\n| 2002 || Dinamo || 1\n|}";
+    let d = desface_plin(w);
+    assert_eq!(d.text, "An | Echipă | Loc\n2001 |  | 3\n2001 |  | 3\n2002 | Dinamo | 1");
+    assert_eq!((d.celule_goale, d.randuri_repetate), (0, 0));
+}
+
+#[test]
+fn v11_punctul_de_dupa_note() {
+    let d = desface_plin("Ion Pop, ''Drumuri'', Iași, 1976, 196 p.<ref name=\"a\"/>. Altă carte, 1980, 12 p.<ref>Catalog.</ref><ref name=b />.");
+    assert_eq!(d.text, "Ion Pop, Drumuri, Iași, 1976, 196 p. Altă carte, 1980, 12 p.");
+    assert_eq!(d.puncte_dublate, 2);
+    // fără punct înainte, sau cu trei puncte, rămâne ca în v10
+    assert_eq!(desface_plin("A plecat<ref/>. Și...<ref/>.").text, "A plecat. Și....");
+    assert_eq!(desface_plin("A plecat<ref/>. Și...<ref/>.").puncte_dublate, 0);
+}
+
+#[test]
+fn v11_capul_scris_cu_bara_si_coloana_imaginilor() {
+    // capul scris cu `|`, coloana imaginilor goală în toate rândurile de date: iese și din cap (v10: „ | Ion Pop | 2 …”)
+    let w = "{| class=\"wikitable\"\n| bgcolor=\"#CDC\" | Imagine\n| bgcolor=\"#CDC\" | Antrenor\n| bgcolor=\"#CDC\" | Trofee\n| bgcolor=\"#CDC\" | Note\n|-\n|[[Fișier:Ion.jpg|60px]]\n|Ion Pop\n|2\n|Primul.\n|-\n|[[Fișier:Dan.jpg|60px]]\n|Dan Ilie\n|1\n|\n|-\n|\n|Ana Radu\n|1\n|Prima femeie.\n|}";
+    let d = desface_plin(w);
+    assert_eq!(d.text, "Antrenor | Trofee | Note\nIon Pop | 2 | Primul.\nDan Ilie | 1\nAna Radu | 1 | Prima femeie.");
+    assert_eq!((d.coloane_cap_simplu, d.celule_goale), (1, 0));
+    // celula goală din mijlocul unui tabel cu cap scris cu `|` își ține locul (coloanele au nume)
+    let w = "{|\n| '''An''' || '''Loc''' || '''Puncte'''\n|-\n| 2001 || || 30\n|-\n| 2002 || 4 || 28\n|}";
+    assert_eq!(desface_plin(w).text, "An | Loc | Puncte\n2001 |  | 30\n2002 | 4 | 28");
+}
+
+#[test]
+fn v11_nbsp_e_spatiu() {
+    let d = desface_plin("Ordin: [[Anseriformes]]{{nbsp|3}}Familie: [[Anatidae]]; 5{{nbsp}}km.");
+    assert_eq!(d.text, "Ordin: Anseriformes Familie: Anatidae; 5 km.");
+    assert_eq!(d.goluri, 0);
 }

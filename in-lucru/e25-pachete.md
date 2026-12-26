@@ -1,1 +1,1 @@
-ocupat · început 2026-12-26 14:52 · sarcina: cele 47 de texte (M-70), întâi tabelele de traseu Autostrada … (Franța) · estimat gata: 16:40
+liber · terminat 2026-12-26 16:10 · următorul pas: măsura Laboratorului pe v11, apoi cele 14 texte necercetate din SEMNE.md §12.2
