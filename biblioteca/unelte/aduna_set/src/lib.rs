@@ -271,14 +271,227 @@ pub fn loc_cu_gauri(examen: bool, gaura: bool, verdict: Option<&Verdict>, sita: 
     }
 }
 
-/// Regula 3b (0.4.0, doar cu `--oameni`; `rafturi/discutii.md` §9d): un text care ar intra (A sau B) iese cu `OAMENI`
-/// dacă regula 4 a sitei (`sita_intern::are_date_oameni`: e-mail, IPv4, 9+ cifre la rând) îl prinde. Partea B a trecut
-/// deja prin sită; partea A (verdictul cititorilor) nu trecea pe la program până acum.
+/// Regula 3b (doar cu `--oameni`; `rafturi/discutii.md` §9d, §9e): un text care ar intra (A sau B) iese cu
+/// `OAMENI_<FEL>` dacă `fel_oameni` găsește în el date despre un om. **0.5.0:** regula proprie (nu mai e regula 4 a sitei):
+/// pe 270 de fire desfăcute cu `plin v10`, „9+ cifre la rând” al sitei semna mai ales numere din adrese web (puse la loc
+/// de v10), ISBN-uri, coordonate și șiruri de ani, și nu vedea conturile temporare (`~2026-…`) și adresele spre pagina
+/// unui utilizator. Partea B a trecut deja prin sită; aici se adaugă doar ce n-a prins ea.
 pub fn cu_oameni(l: Loc, text: &str) -> Loc {
     match l {
-        Loc::A | Loc::B if sita_intern::are_date_oameni(text) => Loc::Afara(String::from("OAMENI")),
+        Loc::A | Loc::B => match fel_oameni(text) {
+            Some(f) => Loc::Afara(alloc::format!("OAMENI_{}", f)),
+            None => l,
+        },
         x => x,
     }
+}
+
+/// Ce fel de date despre un om are textul (primul găsit, în ordinea de mai jos), sau `None`:
+/// - `EMAIL`: un cuvânt `ceva@domeniu.tld` (ca regula 4 a sitei);
+/// - `IP`: o adresă IPv4 oriunde în text (și lipită de `@`, `(`, `/`, `:`, și în adrese web), sau un IPv6 (cel puțin 5
+///   grupe hexazecimale de 1–4 semne, despărțite de `:`);
+/// - `CONT_TEMPORAR`: un cont temporar al enciclopediei, `~AAAA-N…-N…` (tilda, 4 cifre, cratimă, cifre, cratimă, cifre);
+/// - `TELEFON`: 9–13 cifre la rând (un spațiu, `-`, `.` sau `/` între ele nu rupe șirul) care încep cu `0` urmat de o
+///   cifră, sau cu `+`; **nu** în interiorul unei adrese web și nu imediat după „ISBN”;
+/// - `PAGINA_UTILIZATOR`: o adresă web care, după `%XX` desfăcut, duce la `Utilizator:`, `Discuție utilizator:`,
+///   `User:`, `User talk:` sau `Special:Contribuții/` / `Special:Contributions/`.
+pub fn fel_oameni(t: &str) -> Option<&'static str> {
+    for w in t.split(|c: char| c.is_whitespace()).filter(|w| !w.is_empty()) {
+        let w = w.trim_matches(|c: char| matches!(c, '.' | ',' | ';' | '!' | '?' | '(' | ')' | '"' | '\'' | '„' | '”' | '«' | '»' | '[' | ']' | '<' | '>'));
+        if let Some(i) = w.find('@') {
+            let (a, b) = (&w[..i], &w[i + 1..]);
+            if !a.is_empty() && b.contains('.') && !b.starts_with('.') && !b.ends_with('.') && !b.contains('@') {
+                return Some("EMAIL");
+            }
+        }
+    }
+    if are_ipv4(t) || are_ipv6(t) {
+        return Some("IP");
+    }
+    if are_cont_temporar(t) {
+        return Some("CONT_TEMPORAR");
+    }
+    if are_telefon(t) {
+        return Some("TELEFON");
+    }
+    for w in t.split(|c: char| c.is_whitespace()) {
+        if e_adresa_web(w) && duce_la_utilizator(w) {
+            return Some("PAGINA_UTILIZATOR");
+        }
+    }
+    None
+}
+
+fn e_adresa_web(w: &str) -> bool {
+    let w = w.trim_start_matches(|c: char| matches!(c, '(' | '[' | '<' | '"' | '„' | '\''));
+    let b = w.as_bytes();
+    let incepe = |p: &str| b.len() >= p.len() && b[..p.len()].eq_ignore_ascii_case(p.as_bytes());
+    incepe("http://") || incepe("https://") || incepe("www.") || incepe("//")
+}
+
+fn duce_la_utilizator(w: &str) -> bool {
+    // %XX desfăcut, `_` → spațiu, litere mici
+    let b = w.as_bytes();
+    let mut v: Vec<u8> = Vec::with_capacity(b.len());
+    let mut i = 0;
+    let hex = |c: u8| match c {
+        b'0'..=b'9' => Some(c - b'0'),
+        b'a'..=b'f' => Some(c - b'a' + 10),
+        b'A'..=b'F' => Some(c - b'A' + 10),
+        _ => None,
+    };
+    while i < b.len() {
+        if b[i] == b'%' && i + 2 < b.len() {
+            if let (Some(h), Some(l)) = (hex(b[i + 1]), hex(b[i + 2])) {
+                v.push(h * 16 + l);
+                i += 3;
+                continue;
+            }
+        }
+        v.push(if b[i] == b'_' || b[i] == b'+' { b' ' } else { b[i] });
+        i += 1;
+    }
+    let s = String::from_utf8_lossy(&v);
+    let mut m = String::with_capacity(s.len());
+    for c in s.chars() {
+        for l in c.to_lowercase() {
+            m.push(l);
+        }
+    }
+    const P: [&str; 10] = [
+        "utilizator:", "utilizatoare:", "discuție utilizator:", "discuție utilizatoare:", "discuţie utilizator:",
+        "user:", "user talk:", "special:contribuții/", "special:contribuţii/", "special:contributions/",
+    ];
+    P.iter().any(|p| m.contains(&alloc::format!("/{}", p)) || m.contains(&alloc::format!("title={}", p)))
+}
+
+/// IPv4 oriunde: un șir de cifre și puncte, mărginit de altceva decât cifre și puncte, cu punctele de la capete lăsate
+/// deoparte, care are exact forma `a.b.c.d` (1–3 cifre, fiecare ≤ 255).
+fn are_ipv4(t: &str) -> bool {
+    let b = t.as_bytes();
+    let mut i = 0;
+    while i < b.len() {
+        if b[i].is_ascii_digit() || b[i] == b'.' {
+            let st = i;
+            while i < b.len() && (b[i].is_ascii_digit() || b[i] == b'.') {
+                i += 1;
+            }
+            let s = t[st..i].trim_matches('.');
+            let p: Vec<&str> = s.split('.').collect();
+            if p.len() == 4
+                && p.iter().all(|x| !x.is_empty() && x.len() <= 3 && x.parse::<u16>().map(|v| v <= 255).unwrap_or(false))
+            {
+                return true;
+            }
+        } else {
+            i += 1;
+        }
+    }
+    false
+}
+
+/// IPv6: un șir de semne hexazecimale și `:`, cu cel puțin 5 grupe nevide de 1–4 semne și cel puțin o cifră.
+fn are_ipv6(t: &str) -> bool {
+    let b = t.as_bytes();
+    let mut i = 0;
+    while i < b.len() {
+        if b[i].is_ascii_hexdigit() || b[i] == b':' {
+            let st = i;
+            while i < b.len() && (b[i].is_ascii_hexdigit() || b[i] == b':') {
+                i += 1;
+            }
+            // mărginit de litere sau cifre → e parte dintr-un cuvânt (de ex. „Format:Cafenea”)
+            let inainte = st > 0 && (b[st - 1].is_ascii_alphanumeric() || b[st - 1] >= 0x80);
+            let dupa = i < b.len() && (b[i].is_ascii_alphanumeric() || b[i] >= 0x80);
+            if inainte || dupa {
+                continue;
+            }
+            let s = &t[st..i];
+            let g: Vec<&str> = s.split(':').filter(|x| !x.is_empty()).collect();
+            if g.len() >= 5 && g.iter().all(|x| x.len() <= 4) && s.bytes().any(|c| c.is_ascii_digit()) && s.matches(':').count() >= 4 {
+                return true;
+            }
+        } else {
+            i += 1;
+        }
+    }
+    false
+}
+
+fn are_cont_temporar(t: &str) -> bool {
+    let b = t.as_bytes();
+    for (i, &c) in b.iter().enumerate() {
+        if c != b'~' {
+            continue;
+        }
+        let mut j = i + 1;
+        let cifre = |j: &mut usize| {
+            let s = *j;
+            while *j < b.len() && b[*j].is_ascii_digit() {
+                *j += 1;
+            }
+            *j - s
+        };
+        if cifre(&mut j) != 4 || j >= b.len() || b[j] != b'-' {
+            continue;
+        }
+        j += 1;
+        if cifre(&mut j) == 0 || j >= b.len() || b[j] != b'-' {
+            continue;
+        }
+        j += 1;
+        if cifre(&mut j) > 0 {
+            return true;
+        }
+    }
+    false
+}
+
+/// Telefon: în afara adreselor web, un șir de 9–13 cifre (un singur separator ` `, `-`, `.`, `/` între două cifre nu-l
+/// rupe) care începe cu `+` sau cu `0` urmat direct de o cifră; nu la cel mult 8 semne după „ISBN”.
+fn are_telefon(t: &str) -> bool {
+    // textul fără adresele web (fiecare cuvânt-adresă lăsat gol), apoi șirurile de cifre
+    let mut fara = String::with_capacity(t.len());
+    for w in t.split(|c: char| c.is_whitespace()) {
+        fara.push(' ');
+        if !e_adresa_web(w) {
+            fara.push_str(w);
+        }
+    }
+    let c: Vec<char> = fara.chars().collect();
+    let mut i = 0;
+    while i < c.len() {
+        let incepe_plus = c[i] == '+' && i + 1 < c.len() && c[i + 1].is_ascii_digit();
+        let incepe_zero = c[i] == '0' && i + 1 < c.len() && c[i + 1].is_ascii_digit();
+        let inainte_cifra = i > 0 && (c[i - 1].is_ascii_digit() || c[i - 1] == '.' || c[i - 1] == ',');
+        // „ISBN 0-…” (cărțile din grupa 0) nu e un telefon
+        let dupa_isbn = {
+            let st = i.saturating_sub(8);
+            let v: String = c[st..i].iter().collect();
+            v.to_ascii_uppercase().contains("ISBN")
+        };
+        if (incepe_plus || incepe_zero) && !inainte_cifra && !dupa_isbn {
+            let mut j = if incepe_plus { i + 1 } else { i };
+            let mut n = 0;
+            while j < c.len() {
+                if c[j].is_ascii_digit() {
+                    n += 1;
+                    j += 1;
+                } else if matches!(c[j], ' ' | '-' | '.' | '/') && j + 1 < c.len() && c[j + 1].is_ascii_digit() && j > 0 && c[j - 1].is_ascii_digit() {
+                    j += 1;
+                } else {
+                    break;
+                }
+            }
+            if (9..=13).contains(&n) {
+                return true;
+            }
+            i = j.max(i + 1);
+        } else {
+            i += 1;
+        }
+    }
+    false
 }
 
 /// Textele unui fir din `fire.jsonl` (al programului `discutii`): întrebarea, apoi textul fiecărui răspuns, în ordine.

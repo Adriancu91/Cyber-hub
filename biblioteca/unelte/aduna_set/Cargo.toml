@@ -1,6 +1,6 @@
 [package]
 name = "aduna_set"
-version = "0.4.0"
+version = "0.5.0"
 edition = "2021"
 description = "Aduna un set de antrenare din textele citite de cititori (verdicte, jurnal, sita, examene), fara dependente"
 license = "MIT"
@@ -10,4 +10,3 @@ publish = false
 path = "src/lib.rs"
 
 [dependencies]
-sita_intern = { path = "../sita_intern" }

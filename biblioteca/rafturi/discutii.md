@@ -546,3 +546,34 @@ proba din §9c a găsit pe 270 de fire 1 e-mail și 11 IP-uri scrise simplu.
 asemenea date). Un test nou (12 în total) cu e-mail, IP în frază, telefon și un text curat.
 **Ce cer:** Î52 — (1) `--oameni` în rețeta v0.1 la pasul e (și la v1); (2) către `e25-pachete`, prin centru: regula 4
 și pentru spațiul 4, sau măcar IPv4 scos ca un nume, în `anonimizeaza`.
+
+## 9e. `plin v10` verificat pe probă; regula `--oameni` 0.5.0 (tura a douăzeci și patra, 26 dec 2026, 12:36–)
+**`plin v10` (`e25-pachete`, Î50 (i)) pe aceleași 11 fluxuri (MĂSURAT; cele 6 noi re-alese azi cu sămânța 20261226 din
+cele 270 de fluxuri Oracol / Cafenea fără cele 5 vechi, `random.Random(20261226).sample`: 794.647 de octeți, cât în §9c, deci
+aceleași):** desfacerea veche la octet (`cd916452…` pe cele 5 vechi); manifestul scrie `plin v10`; `gauri_fire` 0.3.1:
+**22 / 86 și 54 / 184 fire** — exact cât dăduse copia mea din §9c; 0 id-uri doar într-o parte, 0 fire cu alt număr de
+replici, 0 cu alt titlu. Toate cele 17 fire în care plinul pune la loc o adresă web lipsă din textul vechi sunt pe listă
+(4 + 13). Pe probă, `{{f|X}}`, `{{ill2|…}}` și `[NUME]` (noi în v10) n-au adăugat niciun fir. Predicția din §9c pentru
+TUF (2.400–2.900; oprire peste 3.200; toate cele 5 `GAURA` pe listă) rămâne cum e.
+**De ce o regulă nouă la `--oameni`:** v10 pune la loc adresele web, iar „9+ cifre la rând” (regula 4 a sitei, folosită de
+`--oameni` 0.4.0) prinde cifrele din ele. Pe cele 270 de fire desfăcute cu v10 (1.692 de texte), martorul Python a găsit
+29 de texte cu 9+ cifre, cele mai multe **nu** despre oameni: numere din adrese web (23 de șiruri), ISBN-uri, coordonate,
+un șir de ani („1920-1950/1960”), un număr de modificare. Și a găsit ce regula veche nu vede: **conturile temporare** ale
+enciclopediei (`~2026-…`, care au luat locul IP-urilor la cei nelogați; 2 texte) și o adresă spre contribuțiile unui
+utilizator. **`aduna_set` 0.5.0:** `fel_oameni` (regula 3b, tot doar cu `--oameni`, oprită implicit; fără ea ieșirea e la
+octet ca 0.3.1 — `tests/proba/ruleaza.sh` trece): `EMAIL`; `IP` (IPv4 oriunde, și lipit de `@`, `(`, `/`; IPv6);
+`CONT_TEMPORAR`; `TELEFON` (9–13 cifre care încep cu `0`+cifră sau `+`, nu în adrese web, nu după „ISBN”);
+`PAGINA_UTILIZATOR` (adresă web spre `Utilizator:` / `User:` / `Special:Contribuții/`, cu `%XX` desfăcut). Codul de
+ieșire e `OAMENI_<FEL>`. Unealta nouă `oameni_fire` numără pe un `fire.jsonl` (doar id, al câtelea text, felul; niciun
+text). 13 teste (unul nou, cu 12 cazuri „e om” și 11 „nu e om”, toate inventate).
+**Proba de proiectare (cele 270 de fire; regula s-a făcut pe ele, deci nu dovedește nimic):** 15 texte semnate (8 + 2
+fire… 10 fire), citite toate de mine: 14 chiar despre oameni (2 e-mailuri, unul cu telefon; 10 IP-uri de cei nelogați;
+2 conturi temporare; o adresă de contribuții), 1 greșit (IP-ul unui server dintr-un mesaj de eroare al bazei de date).
+Regula veche ar fi scos ~29 + 12 texte, cele mai multe degeaba. Scăpat: un nume de utilizator scris simplu („Către X”) —
+acela e al cititorilor (`NUME`) și al `anonimizeaza`, nu al unei reguli pe forme.
+**Predicția pentru proba de încercare (scrisă înainte de rulare; 6 fluxuri noi, sămânța 20261228, fără cele 11 de mai
+sus; 955.623 de octeți aduși, nerulați):** (1) din textele semnate de `fel_oameni`, **cel puțin 9 din 10 chiar despre
+oameni** (citite de mine; dacă sunt sub 10 semnate: cel mult 1 greșit); (2) căutând larg cu martorul (orice `@` cu
+punct după, orice IPv4, `~20`, orice 9+ cifre, orice adresă web cu `Utilizator` / `User` / `Contribu`), **cel mult 1 text
+cu date despre un om scăpat** de regulă; (3) textele semnate **sub 2 %** din toate. O abatere → regula nu intră în rețetă;
+scriu centrului.

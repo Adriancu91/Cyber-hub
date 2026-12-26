@@ -162,9 +162,41 @@ fn textele_unui_fir() {
 #[test]
 fn oameni_scoate_si_din_partea_a() {
     // texte inventate; adresele sunt din spațiile rezervate pentru documentație (RFC 5737, „exemplu”)
-    assert_eq!(cu_oameni(Loc::A, "Scrieți-mi la ana.test@exemplu.ro vă rog."), Loc::Afara(String::from("OAMENI")));
-    assert_eq!(cu_oameni(Loc::A, "Cum a spus 192.0.2.15 mai sus, așa e."), Loc::Afara(String::from("OAMENI")));
-    assert_eq!(cu_oameni(Loc::B, "Sunați la 0722 123 456."), Loc::Afara(String::from("OAMENI")));
+    assert_eq!(cu_oameni(Loc::A, "Scrieți-mi la ana.test@exemplu.ro vă rog."), Loc::Afara(String::from("OAMENI_EMAIL")));
+    assert_eq!(cu_oameni(Loc::A, "Cum a spus 192.0.2.15 mai sus, așa e."), Loc::Afara(String::from("OAMENI_IP")));
+    assert_eq!(cu_oameni(Loc::B, "Sunați la 0722 123 456."), Loc::Afara(String::from("OAMENI_TELEFON")));
     assert_eq!(cu_oameni(Loc::A, "Râul are 40 de kilometri din 1990."), Loc::A);
     assert_eq!(cu_oameni(Loc::Afara(String::from("EXAMEN")), "x@y.ro"), Loc::Afara(String::from("EXAMEN")));
+}
+
+#[test]
+fn oameni_0_5_0_felurile_si_ce_nu_e_om() {
+    use aduna_set::fel_oameni as f;
+    // ce e om (adrese din spațiile rezervate pentru documentație; numere inventate)
+    assert_eq!(f("Scrieți-mi la ana.test@exemplu.ro vă rog."), Some("EMAIL"));
+    assert_eq!(f("@192.0.2.15: ne arătați sursa?"), Some("IP"));
+    assert_eq!(f("un utilizator anonim(198.51.100.7), eu(203.0.113.9) nu am spus"), Some("IP"));
+    assert_eq!(f("vezi https://ro.wikipedia.org/wiki/Special:Contribu%C8%9Bii/192.0.2.15 aici"), Some("IP"));
+    assert_eq!(f("Cum a spus 2001:db8:85a3:0:0:8a2e:370:7334 mai sus"), Some("IP"));
+    assert_eq!(f("@~2026-12345-67: după ton, par aceeași persoană"), Some("CONT_TEMPORAR"));
+    assert_eq!(f("Sunați la 0722 123 456."), Some("TELEFON"));
+    assert_eq!(f("tf. 0700000001, mulțumesc"), Some("TELEFON"));
+    assert_eq!(f("din străinătate: +40 700 000 001"), Some("TELEFON"));
+    assert_eq!(f("pagina lui: https://ro.wikipedia.org/wiki/Utilizator:Ana_Test"), Some("PAGINA_UTILIZATOR"));
+    assert_eq!(f("(https://ro.wikipedia.org/w/index.php?title=Discu%C8%9Bie_utilizator:Ana_Test&action=edit)"), Some("PAGINA_UTILIZATOR"));
+    assert_eq!(f("https://en.wikipedia.org/wiki/User_talk:Example"), Some("PAGINA_UTILIZATOR"));
+    // ce NU e om (de felul celor care semnau degeaba „9+ cifre” pe proba de 270 de fire)
+    assert_eq!(f("ISBN 978-9975-67-159-0, Chișinău, 2007"), None);
+    assert_eq!(f("ISBN: 0309100658 4, National Academies Press"), None);
+    assert_eq!(f("un factor de exact 9.192.631.770 perioade"), None);
+    assert_eq!(f("incluși în perioada 1920-1950/1960 și apoi 1990 1991 1992 1993"), None);
+    assert_eq!(f("peste râul Cașin (46.123456789, 26.987654321)."), None);
+    assert_eq!(f("vezi http://www.exemplu.ro/viewtopic.php?f=1&t=0283390123 și en:Special:Diff/1234567890."), None);
+    assert_eq!(f("valoarea e 0.000000001 secunde"), None);
+    assert_eq!(f("Format:Cafenea și Wikipedia:Oracol/Arhivă/2015"), None);
+    assert_eq!(f("versiunea 1.2.3 din 12:30:45"), None);
+    assert_eq!(f("https://ro.wikipedia.org/wiki/Wikipedia:Oracol"), None);
+    assert_eq!(f("[utilizator] are dreptate"), None);
+    // cu_oameni dă felul în cod
+    assert_eq!(cu_oameni(Loc::A, "Sunați la 0722 123 456."), Loc::Afara(String::from("OAMENI_TELEFON")));
 }
