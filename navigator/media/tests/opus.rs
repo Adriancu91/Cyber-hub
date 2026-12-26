@@ -83,3 +83,39 @@ fn ogg_opus_pages_read_back() {
         assert_eq!(&a.data, b);
     }
 }
+
+#[test]
+fn our_packets_decode_back() {
+    use cyber_media::opus_dec::Decoder;
+    let pcm: Vec<f32> = (0..opus::FRAME * 40).map(|i| 0.5 * (2.0 * std::f32::consts::PI * 440.0 * i as f32 / 48_000.0).sin()).collect();
+    let mut enc = Encoder::new(1, 64_000).unwrap();
+    let mut dec = Decoder::new(1);
+    let mut out = vec![Vec::new()];
+    for chunk in pcm.chunks(opus::FRAME) {
+        let p = enc.encode(chunk);
+        assert!(dec.packet(&p, &mut out));
+        assert_eq!(dec.final_range, enc.final_range);
+    }
+    let y = &out[0][opus::DELAY..];
+    let (mut e, mut d) = (0f64, 0f64);
+    for i in 960..y.len() {
+        e += (pcm[i] as f64).powi(2);
+        d += (pcm[i] as f64 - y[i] as f64).powi(2);
+    }
+    assert!(10.0 * (e / d).log10() > 20.0);
+    // A SILK packet (configuration 0) is not read here.
+    assert!(!dec.packet(&[0x00, 0x12, 0x34], &mut out));
+    // Broken packets: never a fall.
+    let mut s = 3u32;
+    for _ in 0..3000 {
+        let len = (s >> 20) as usize % 300;
+        let p: Vec<u8> = (0..len)
+            .map(|_| {
+                s = s.wrapping_mul(1_664_525).wrapping_add(1_013_904_223);
+                (s >> 24) as u8 | 0x80
+            })
+            .collect();
+        let mut o = vec![Vec::new(), Vec::new()];
+        Decoder::new(2).packet(&p, &mut o);
+    }
+}

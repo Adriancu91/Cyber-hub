@@ -38,6 +38,12 @@
     check(b.r.mimeType === 'audio/webm;codecs=opus' && has(b.file, 'A_OPUS') && !has(b.file, 'V_VP8'), 'sound alone ' + b.r.mimeType);
     let packets = 0; for (let i = 0; i + 1 < b.file.length; i++) if (b.file[i] === 0xa3) packets++;
     check(packets >= 20, 'packets ' + packets);
+    // The recording read back (WebM with Opus, decoded by cyber_media).
+    const back = await new OfflineAudioContext(2, 48000, 48000).decodeAudioData(b.file.buffer.slice(0));
+    const d0 = back.getChannelData(0);
+    let cross = 0; for (let i = 1; i < d0.length; i++) if (d0[i - 1] < 0 && d0[i] >= 0) cross++;
+    const hz = cross / back.duration;
+    check(back.numberOfChannels === 2 && Math.abs(back.duration - 0.5) < 0.15 && Math.abs(hz - 440) < 15, 'read back ' + back.numberOfChannels + ' ' + back.duration + ' s ' + hz + ' Hz');
     const r3 = new MediaRecorder(dest.stream, { mimeType: 'audio/webm;codecs=futureaudiocodec' });
     const ev = await new Promise((ok) => { r3.onerror = ok; r3.onstart = ok; r3.start(); });
     check(ev.type === 'error' && ev.error.name === 'NotSupportedError', 'future codec ' + ev.type);

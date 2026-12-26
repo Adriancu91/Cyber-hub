@@ -17,24 +17,24 @@ pub const FRAME: usize = 960;
 /// Samples the decoder gives before the first input sample (the MDCT overlap); the `pre_skip` of the stream.
 pub const DELAY: usize = 120;
 
-const NB: usize = 21;
+pub(crate) const NB: usize = 21;
 const LM: i32 = 3;
-const OVERLAP: usize = 120;
-const BITRES: i32 = 3;
-const MAX_FINE_BITS: i32 = 8;
+pub(crate) const OVERLAP: usize = 120;
+pub(crate) const BITRES: i32 = 3;
+pub(crate) const MAX_FINE_BITS: i32 = 8;
 const FINE_OFFSET: i32 = 21;
 const QTHETA_OFFSET: i32 = 4;
-const PREEMPH: f32 = 0.850_006_1;
-const SCALE: f32 = 32768.0;
+pub(crate) const PREEMPH: f32 = 0.850_006_1;
+pub(crate) const SCALE: f32 = 32768.0;
 
-const TRIM_ICDF: [u8; 11] = [126, 124, 119, 109, 87, 41, 19, 9, 4, 2, 0];
-const SPREAD_ICDF: [u8; 4] = [25, 23, 2, 0];
-const SMALL_ENERGY_ICDF: [u8; 3] = [2, 1, 0];
+pub(crate) const TRIM_ICDF: [u8; 11] = [126, 124, 119, 109, 87, 41, 19, 9, 4, 2, 0];
+pub(crate) const SPREAD_ICDF: [u8; 4] = [25, 23, 2, 0];
+pub(crate) const SMALL_ENERGY_ICDF: [u8; 3] = [2, 1, 0];
 const PRED_COEF: f32 = 16384.0 / 32768.0;
 const BETA_COEF: f32 = 6554.0 / 32768.0;
 const BETA_INTRA: f32 = 4915.0 / 32768.0;
 
-fn ilog(x: u32) -> i32 {
+pub(crate) fn ilog(x: u32) -> i32 {
     32 - x.leading_zeros() as i32
 }
 
@@ -56,8 +56,8 @@ struct Range {
     error: bool,
 }
 
-const CODE_TOP: u32 = 1 << 31;
-const CODE_BOT: u32 = 1 << 23;
+pub(crate) const CODE_TOP: u32 = 1 << 31;
+pub(crate) const CODE_BOT: u32 = 1 << 23;
 
 impl Range {
     fn new(storage: usize) -> Range {
@@ -260,7 +260,7 @@ impl Range {
 // ---------------------------------------------------------------------------------------------------------
 // Coarse energy: the Laplace distribution of RFC 6716 4.3.2.1, written as the interval of each value.
 
-fn laplace_interval(v: i32, fs0: u32, decay: u32) -> Option<(u32, u32)> {
+pub(crate) fn laplace_interval(v: i32, fs0: u32, decay: u32) -> Option<(u32, u32)> {
     if v == 0 {
         return Some((0, fs0));
     }
@@ -284,11 +284,11 @@ fn laplace_interval(v: i32, fs0: u32, decay: u32) -> Option<(u32, u32)> {
 // ---------------------------------------------------------------------------------------------------------
 // The allocation (RFC 6716 4.3.3), the same computation as the decoder's.
 
-fn band_n(i: usize) -> i32 {
+pub(crate) fn band_n(i: usize) -> i32 {
     (EBANDS[i + 1] - EBANDS[i]) as i32
 }
 
-fn cache_row(lm: i32, band: usize) -> Option<&'static [u8]> {
+pub(crate) fn cache_row(lm: i32, band: usize) -> Option<&'static [u8]> {
     let idx = *CACHE_INDEX.get(((lm + 1) as usize) * NB + band)?;
     if idx < 0 {
         return None;
@@ -296,7 +296,7 @@ fn cache_row(lm: i32, band: usize) -> Option<&'static [u8]> {
     CACHE_BITS.get(idx as usize..)
 }
 
-fn bits2pulses(band: usize, lm: i32, bits: i32) -> i32 {
+pub(crate) fn bits2pulses(band: usize, lm: i32, bits: i32) -> i32 {
     let Some(cache) = cache_row(lm, band) else { return 0 };
     let mut lo = 0usize;
     let mut hi = cache[0] as usize;
@@ -313,7 +313,7 @@ fn bits2pulses(band: usize, lm: i32, bits: i32) -> i32 {
     if bits - lo_bits <= cache[hi] as i32 - bits { lo as i32 } else { hi as i32 }
 }
 
-fn pulses2bits(band: usize, lm: i32, q: i32) -> i32 {
+pub(crate) fn pulses2bits(band: usize, lm: i32, q: i32) -> i32 {
     if q == 0 {
         return 0;
     }
@@ -323,23 +323,57 @@ fn pulses2bits(band: usize, lm: i32, q: i32) -> i32 {
     }
 }
 
-fn get_pulses(i: i32) -> u32 {
+pub(crate) fn get_pulses(i: i32) -> u32 {
     if i < 8 { i as u32 } else { ((8 + (i & 7)) << ((i >> 3) - 1)) as u32 }
 }
 
-struct Alloc {
-    coded: usize,
-    pulses: [i32; NB],
-    fine: [i32; NB],
-    prio: [i32; NB],
-    balance: i32,
-    intensity: usize,
-    dual: bool,
+pub(crate) struct Alloc {
+    pub coded: usize,
+    pub pulses: [i32; NB],
+    pub fine: [i32; NB],
+    pub prio: [i32; NB],
+    pub balance: i32,
+    pub intensity: usize,
+    pub dual: bool,
+}
+
+/// The three choices of the allocation that are written in the stream: the encoder says them, the decoder reads them.
+pub(crate) trait AllocIo {
+    /// Keep this band and all below it (true), or skip it.
+    fn keep(&mut self) -> bool;
+    /// The first intensity-stereo band, 0..ft; `want` = the encoder's wish.
+    fn intensity(&mut self, want: u32, ft: u32) -> u32;
+    fn dual(&mut self, want: bool) -> bool;
+}
+
+impl AllocIo for Range {
+    fn keep(&mut self) -> bool {
+        // Our choice: keep every band the budget can reach.
+        self.bit_logp(true, 1);
+        true
+    }
+    fn intensity(&mut self, want: u32, ft: u32) -> u32 {
+        self.uint(want, ft);
+        want
+    }
+    fn dual(&mut self, want: bool) -> bool {
+        self.bit_logp(want, 1);
+        want
+    }
+}
+
+pub(crate) struct Shape {
+    pub end: usize,
+    pub lm: i32,
+    pub c: i32,
+    pub trim: i32,
+    pub offsets: [i32; NB],
 }
 
 /// `want_dual`: for two channels, code them one after the other where the budget allows.
-fn allocation(ec: &mut Range, cap: &[i32; NB], c: i32, total: i32, want_dual: bool) -> Alloc {
-    let end = NB;
+pub(crate) fn allocation(ec: &mut dyn AllocIo, cap: &[i32; NB], sh: &Shape, total: i32, want_dual: bool) -> Alloc {
+    #[allow(non_snake_case)]
+    let (end, c, LMV) = (sh.end, sh.c, sh.lm);
     let mut total = total.max(0);
     let skip_rsv = if total >= 1 << BITRES { 1 << BITRES } else { 0 };
     total -= skip_rsv;
@@ -355,14 +389,14 @@ fn allocation(ec: &mut Range, cap: &[i32; NB], c: i32, total: i32, want_dual: bo
             total -= dual_rsv;
         }
     }
-    let alloc_trim = 5;
+    let alloc_trim = sh.trim;
     let mut thresh = [0i32; NB];
     let mut trim_offset = [0i32; NB];
     for j in 0..end {
         let n = band_n(j);
-        thresh[j] = (c << BITRES).max((3 * n << LM << BITRES) >> 4);
-        trim_offset[j] = c * n * (alloc_trim - 5 - LM) * (end as i32 - j as i32 - 1) * (1 << (LM + BITRES)) >> 6;
-        if n << LM == 1 {
+        thresh[j] = (c << BITRES).max((3 * n << LMV << BITRES) >> 4);
+        trim_offset[j] = c * n * (alloc_trim - 5 - LMV) * (end as i32 - j as i32 - 1) * (1 << (LMV + BITRES)) >> 6;
+        if n << LMV == 1 {
             trim_offset[j] -= c << BITRES;
         }
     }
@@ -375,10 +409,11 @@ fn allocation(ec: &mut Range, cap: &[i32; NB], c: i32, total: i32, want_dual: bo
         let mid = (lo + hi) >> 1;
         for j in (0..end).rev() {
             let n = band_n(j);
-            let mut bitsj = c * n * vec_at(mid as usize, j) << LM >> 2;
+            let mut bitsj = c * n * vec_at(mid as usize, j) << LMV >> 2;
             if bitsj > 0 {
                 bitsj = (bitsj + trim_offset[j]).max(0);
             }
+            bitsj += sh.offsets[j];
             if bitsj >= thresh[j] || done {
                 done = true;
                 psum += bitsj.min(cap[j]);
@@ -396,26 +431,33 @@ fn allocation(ec: &mut Range, cap: &[i32; NB], c: i32, total: i32, want_dual: bo
     lo -= 1;
     let mut bits1 = [0i32; NB];
     let mut bits2 = [0i32; NB];
-    let skip_start = 0usize;
+    let mut skip_start = 0usize;
     for j in 0..end {
         let n = band_n(j);
-        let mut b1 = c * n * vec_at(lo as usize, j) << LM >> 2;
-        let mut b2 = if hi >= 11 { cap[j] } else { c * n * vec_at(hi as usize, j) << LM >> 2 };
+        let mut b1 = c * n * vec_at(lo as usize, j) << LMV >> 2;
+        let mut b2 = if hi >= 11 { cap[j] } else { c * n * vec_at(hi as usize, j) << LMV >> 2 };
         if b1 > 0 {
             b1 = (b1 + trim_offset[j]).max(0);
         }
         if b2 > 0 {
             b2 = (b2 + trim_offset[j]).max(0);
         }
+        if lo > 0 {
+            b1 += sh.offsets[j];
+        }
+        b2 += sh.offsets[j];
+        if sh.offsets[j] > 0 {
+            skip_start = j;
+        }
         bits1[j] = b1;
         bits2[j] = (b2 - b1).max(0);
     }
-    interp(ec, skip_start, &bits1, &bits2, &thresh, cap, total, skip_rsv, intensity_rsv, dual_rsv, c, want_dual)
+    interp(ec, skip_start, &bits1, &bits2, &thresh, cap, total, skip_rsv, intensity_rsv, dual_rsv, c, end, LMV, want_dual)
 }
 
 #[allow(clippy::too_many_arguments)]
 fn interp(
-    ec: &mut Range,
+    ec: &mut dyn AllocIo,
     skip_start: usize,
     bits1: &[i32; NB],
     bits2: &[i32; NB],
@@ -426,16 +468,17 @@ fn interp(
     intensity_rsv: i32,
     dual_rsv: i32,
     c: i32,
+    end: usize,
+    lm: i32,
     want_dual: bool,
 ) -> Alloc {
     let start = 0usize;
-    let end = NB;
     let mut total = total;
     let mut intensity_rsv = intensity_rsv;
     let mut dual_rsv = dual_rsv;
     let alloc_floor = c << BITRES;
     let stereo = (c > 1) as i32;
-    let log_m = LM << BITRES;
+    let log_m = lm << BITRES;
     let eb = |j: usize| EBANDS[j] as i32;
     let mut lo = 0;
     let mut hi = 1 << 6;
@@ -485,10 +528,13 @@ fn interp(
         let rem = (left - (eb(j) - eb(start))).max(0);
         let band_width = eb(coded) - eb(j);
         let band_bits = bits[j] + percoeff * band_width + rem;
+        let mut band_bits = band_bits;
         if band_bits >= thresh[j].max(alloc_floor + (1 << BITRES)) {
-            // Our choice: keep every band the budget can reach.
-            ec.bit_logp(true, 1);
-            break;
+            if ec.keep() {
+                break;
+            }
+            psum += 1 << BITRES;
+            band_bits -= 1 << BITRES;
         }
         psum -= bits[j] + intensity_rsv;
         if intensity_rsv > 0 {
@@ -508,16 +554,15 @@ fn interp(
     let mut intensity = 0usize;
     let mut dual = false;
     if intensity_rsv > 0 {
-        intensity = if want_dual && dual_rsv > 0 { coded } else { start };
-        ec.uint((intensity - start) as u32, (coded + 1 - start) as u32);
+        let want = if want_dual && dual_rsv > 0 { coded } else { start };
+        intensity = start + ec.intensity((want - start) as u32, (coded + 1 - start) as u32) as usize;
     }
     if intensity <= start {
         total += dual_rsv;
         dual_rsv = 0;
     }
     if dual_rsv > 0 {
-        dual = true;
-        ec.bit_logp(true, 1);
+        dual = ec.dual(true);
     }
     let mut left = total - psum;
     let percoeff = left / (eb(coded) - eb(start));
@@ -535,7 +580,7 @@ fn interp(
     let mut balance = 0;
     for j in start..coded {
         let n0 = eb(j + 1) - eb(j);
-        let n = n0 << LM;
+        let n = n0 << lm;
         bits[j] += balance;
         let mut excess;
         if n > 1 {
@@ -585,18 +630,18 @@ fn interp(
 // ---------------------------------------------------------------------------------------------------------
 // Shapes: PVQ (RFC 6716 4.3.4), band splitting with the angle theta.
 
-fn frac_mul16(a: i32, b: i32) -> i32 {
+pub(crate) fn frac_mul16(a: i32, b: i32) -> i32 {
     (16384 + (a as i16 as i32) * (b as i16 as i32)) >> 15
 }
 
-fn bitexact_cos(x: i32) -> i32 {
+pub(crate) fn bitexact_cos(x: i32) -> i32 {
     let tmp = (4096 + x * x) >> 13;
     let x2 = tmp;
     let x2 = (32767 - x2) + frac_mul16(x2, -7651 + frac_mul16(x2, 8277 + frac_mul16(-626, x2)));
     1 + x2
 }
 
-fn bitexact_log2tan(isin: i32, icos: i32) -> i32 {
+pub(crate) fn bitexact_log2tan(isin: i32, icos: i32) -> i32 {
     let lc = ilog(icos as u32);
     let ls = ilog(isin as u32);
     let icos = icos << (15 - lc);
@@ -625,7 +670,7 @@ fn split_theta(a: &[f32], b: &[f32]) -> i32 {
 }
 
 /// The number of codewords V(n, k) for all n <= nmax, k <= kmax (saturating), row by row.
-fn pvq_counts(nmax: usize, kmax: usize) -> Vec<u64> {
+pub(crate) fn pvq_counts(nmax: usize, kmax: usize) -> Vec<u64> {
     let w = kmax + 1;
     let mut v = vec![0u64; (nmax + 1) * w];
     v[0] = 1;
@@ -1019,7 +1064,8 @@ impl Encoder {
             ec.icdf(5, &TRIM_ICDF, 7);
         }
         let bits = ((len as i32 * 8) << BITRES) - ec.tell_frac() - 1;
-        let al = allocation(&mut ec, &cap, c as i32, bits, self.dual);
+        let shape = Shape { end: NB, lm: LM, c: c as i32, trim: 5, offsets: [0; NB] };
+        let al = allocation(&mut ec, &cap, &shape, bits, self.dual);
         // Fine energy.
         for i in 0..NB {
             let f = al.fine[i];
@@ -1149,7 +1195,8 @@ fn num_floor(x: f32) -> i32 {
     if (t as f32) > x { t - 1 } else { t }
 }
 
-/// An Ogg Opus file (RFC 7845) of `packets` (each 20 ms); the last `trim` samples of the last packet are cut.
+/// An Ogg Opus file (RFC 7845) of `packets` (each 20 ms); the last `trim` samples of the last packet are cut
+/// (the granule counts every decoded sample, the first `DELAY` too).
 pub fn ogg_file(channels: u8, packets: &[Vec<u8>], trim: usize) -> Vec<u8> {
     let serial: u32 = 0x4359_4255; // "CYBU"
     let mut out = Vec::new();
@@ -1170,7 +1217,7 @@ pub fn ogg_file(channels: u8, packets: &[Vec<u8>], trim: usize) -> Vec<u8> {
     tags.extend_from_slice(vendor);
     tags.extend_from_slice(&0u32.to_le_bytes());
     page(&mut out, serial, &mut seq, 0, 0, &[&tags]);
-    let mut granule = DELAY as u64;
+    let mut granule = 0u64;
     let mut i = 0;
     while i < packets.len() {
         // Up to 50 packets (1 s) per page, at most 255 lacing values.
