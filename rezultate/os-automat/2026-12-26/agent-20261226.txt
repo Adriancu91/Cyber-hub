@@ -136,3 +136,10 @@ Singura abatere: placa de retea a raportat ca un pas de pornire („LAN_INIT_DON
 **Calculator:** pornit de aproximativ 12 minute. Memorie folosita aproximativ 7 GiB, libera aproximativ 120 GiB. Reteaua e conectata la 100 Mb/s.
 **Abatere:** procesul nr. 9 a fost oprit fortat (cod -9, la 708 s). Jurnalul nu spune care era.
 
+2026-12-26 08:44 tura 1
+Calculatorul e pornit de 23 de secunde. Lista automata e la testul 2 din 4: un test al placii cu 1000 de pasi (raport in /usb/auto/raport-20261226-0844.txt). Nu exista lucrari in /usb/lucrari.
+Jurnalul nu arata inca pasi facuti, viteza, pierderi sau temperatura pentru acest test.
+Memoria: libera aproape 128 GB (130686 MiB), folosita circa 57 MB. Pornirea a durat 3,1 secunde.
+Reteaua merge: 100 Mb/s, adresa primita automat. Discurile si stick-ul USB sunt montate, cu scriere permisa.
+Nu apar erori sau avertismente. Singura abatere: la placa de retea, semnalul de initializare (LAN_INIT_DONE) nu a venit, dar legatura functioneaza. Cititorul de carduri e gol si a fost sarit, ceea ce e normal.
+
