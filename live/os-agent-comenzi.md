@@ -15,3 +15,5 @@ Format: `### A-<număr> · <data ora> · stare: nou|preluat|gata|refuzat` + text
 - 8 · gata · jurnal 10 pasul · 2026-12-26 15:07 · rezultat: (niciun rand)
 - 9 · gata · jurnal 10 paza · 2026-12-26 15:08 · rezultat: (niciun rand)
 - 10 · gata · jurnal 6 deoparte · 2026-12-26 15:08 · rezultat: (niciun rand)
+- 11 · nou · stare
+- 12 · nou · tablou 3
