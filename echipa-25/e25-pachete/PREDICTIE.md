@@ -1332,3 +1332,17 @@ scad cu 50–1.500 (cheia de sortare e de cele mai multe ori chiar textul văzut
 - (6) ✓ discuțiile: 1 fir schimbat din 9.230 (aceleași id-uri).
 - (7) ✓ testele vechi trec (doar numele versiunii în `formule.rs` și `proverbe_dictionar.rs`); 292 trec, 0 picate, 4 la cerere.
 - N-am prezis: **13 celule goale noi** (5 articole) — celule cu doar cheia ascunsă, goale și pe pagină.
+
+## `plin v15` — listele planetelor minore (tabelul deschis de `…/header1`, închis de `…/Ajutor`), `SEMNE.md` §14.4 (al doilea punct); scrisă 26 dec ~21:32, ÎNAINTEA codului
+Ce știu deja (numărat pe ieșirea v14 și în wikitextul brut, înaintea predicției): **121.231** de rânduri cu marcaj `||` rămas,
+în 1.613 articole; **115.074** dintre ele în paginile „Lista planetelor minore/…” (1.150 de pagini cu `{{List of asteroids/header1}}`,
+`{{List of minor planets/header1}}` sau `{{Lista planetelor minore/header1}}` și, la coadă, `{{…/Helper|N}}`). Paginile „Format:”
+din arhivă: `header1` scrie o frază de navigare cu `{{PAGENAME}}` + o căsuță de căutare, apoi `{| …` cu cele 5 coloane; `Ajutor`
+(ținta lui `Helper`) scrie `{{Lista planetelor minore/footer}}` (= `|}`), un navigator cu `#expr` și o categorie. Șablonul de cap
+stă între `<noinclude>` … `</noinclude>`, deci `{|` n-ar fi la început de rând.
+Regula: (a) în desfacerea plină, etichetele `<noinclude>` / `<onlyinclude>` (doar etichetele; conținutul se vede când pagina e
+citită direct) se scot înaintea șabloanelor; (b) trei piese noi în `plin_date` (din paginile arhivei, cu `proba/plin_date.py`):
+din `header1` doar tabelul (de la `{|`), din `Ajutor` doar `{{…/footer}}`, `footer` întreg; redirecționările lor.
+Prezic: (1) testul nou trece (o listă mică inventată → rânduri „Nume | Denumire provizorie | …”); (2) pe arhivă: 1.150–1.700 de
+articole schimbate; rânduri cu `||` 121.231 → sub 8.000; (3) `[…]` aproape neschimbat (±500); dublări ±50; (4) `plin_date.rs`:
+intrările vechi la octet aceleași (doar adăugări); (5) desfacerea veche la octet (`2815edc2…`); (6) testele vechi trec.
