@@ -1,1 +1,1 @@
-ocupat · început 2026-12-26 22:10 · sarcina: C-210 nota 20:52 (urcarea pazei G = 250: predicția și regula probei scurte (i)/(ii) înaintea cifrei; CI 2ed1c25) · estimat gata: 23:40
+liber · terminat 2026-12-26 23:05 (sesiunea 522) · următorul pas: proba scurtă --garda-creste 250 (GC-1…GC-5; centrul, după I16) → verdictul nostru; I16 și FS-3; CI 2ed1c25 (agățat) / c27f3bf (în coadă) de verificat
