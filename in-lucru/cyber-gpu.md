@@ -1,1 +1,1 @@
-ocupat · început 2026-12-26 12:08 · sarcina: C-210 nota 10:18 — scurtez rândurile cyber-gpu din COMENZI.md · estimat gata: 12:40
+liber · terminat 2026-12-26 12:15 (sesiunea 518) · următorul pas: coada goală — aștept proba scurtă a rândului de noapte (R8N) și proba de încăpere 16 × 768 (I16), apoi verdictele; reparația B doar la cerere
