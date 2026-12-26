@@ -1,45 +1,45 @@
 # Agentul de bord — starea live (Cyber Universe OS)
 
-**Actualizat:** 2026-12-26 09:01 (ceasul OS-ului) · tura 9 · fara abateri noi
+**Actualizat:** 2026-12-26 09:03 (ceasul OS-ului) · tura 1 · fara abateri noi
 
-## Rezumatul lui Claude (2026-12-26 08:55; urmatorul la abatere sau la ~10 min)
-**Acum ruleaza** testul 3 din 4 din lista automata: test pe placa video, programat la 1000 de pasi (lot 6). Calculatorul e pornit de aproximativ 11 minute.
+## Rezumatul lui Claude (2026-12-26 09:03, acum)
+**Acum:** lista automata ruleaza ultimul rand, [4/4] antrenare punct-513. In jurnal nu apar inca pasi, viteza sau pierderi pentru ea. Calculatorul e pornit de circa 19,5 minute.
 
-**Cifre:** memoria folosita e de circa 5,2 GB, iar libera de circa 122 GB. Randurile noi nu arata pasi parcursi, viteza, pierderi sau temperatura, asa ca nu se vede cat a avansat testul.
+**Testul placii video nr. 2:** toti cei 17 pasi au trecut (109346 scrieri). Rapoartele au fost copiate pe stick si trimise in hub.
 
-**Jurnalul** contine doar mesaje informative. Placa video repeta acelasi ciclu cam la fiecare 10 secunde (640, 649 si 660 s). Nu apar erori sau avertismente.
+**Memoria:** libera circa 123,5 GiB, folosita circa 7 GiB. Temperatura nu apare in date.
 
-**Retea:** functioneaza (100 Mb/s, 2311 pachete trimise si 2500 primite). In folderul de lucrari nu exista nicio lucrare.
+**Abateri:** protectia sistemului a refuzat 11 scrieri cerute in afara zonei permise, toate la pasul i8e-golden. Firul 9 a fost oprit fortat (codul -9), iar datele nu spun ce era.
 
 ## Abateri noi
 - niciuna
 
-## Cifrele brute (la fiecare 2 min, fara Claude)
+## Cifrele brute (la fiecare 0 min, fara Claude)
 ```
 $ uptime
-pornit de 1050.54 s
+pornit de 1171.28 s
 $ mem
-memorie: libera 123331 MiB, folosita 7590012 KiB (heap 419558 / 7157692 KiB)
+memorie: libera 123526 MiB, folosita 7390344 KiB (heap 30368 / 7157692 KiB)
 $ lucrare stare
 lucrarile din /usb/lucrari:
   niciuna (fisele: <nume>.txt; vezi docs/LUCRARI.md)
 $ net
   I219-LM  MAC xx:xx:xx:xx:xx:xx
-  pachete trimise 2612, primite 3120
+  pachete trimise 4133, primite 4581
   legatura: da, 100 Mb/s, full duplex; PHY 015400a6 (BMSR 796d); bloc DMA 0x23b0000
-  registre: CTRL 00100240, STATUS 40080443, CTRL_EXT 815a1027, EXTCNF_CTRL 002c0089, PHY_CTRL 0004000c, FWSM 60000040, FEXTNVM 08430a02, FEXTNVM4 20000007, RCTL 04008002, TCTL 000400fa, RDBAL 023b0000, RDBAH 00000000, RDH 00000010, RDT 0000000f, TDH 00000014, TDT 00000014 (pasii de pornire: log e1000)
+  registre: CTRL 00100240, STATUS 40080443, CTRL_EXT 815a1027, EXTCNF_CTRL 002c0089, PHY_CTRL 0004000c, FWSM 60000040, FEXTNVM 08430a02, FEXTNVM4 20000007, RCTL 04008002, TCTL 000400fa, RDBAL 023b0000, RDBAH 00000000, RDH 00000005, RDT 00000004, TDH 00000005, TDT 00000005 (pasii de pornire: log e1000)
   IPv4 x.x.x.x  masca x.x.x.x  ruta x.x.x.x  DNS x.x.x.x
 $ lista automata
-in lucru (/usb/auto/raport-20261226-0844.txt); ultimul rand pornit: [3/4] test-placa --baza --pas-q8-adunare-2 --viteza-513 --lot-513 6 --pasi-513 1000 --rata-kronos --start-pachet --adunare-loturi-4 --garda-scara --rata-pe-pas
+in lucru (/usb/auto/raport-20261226-0844.txt); ultimul rand pornit: [4/4] antrenare punct-513
 ```
 
 ## Ultimele randuri importante din jurnal
 ```
-[1054.240] INFO  gpu: jurnal: valoare kd motivele incetinirii (masca; 0x20/0x40 = termic) = 0x00000004
-[1054.240] INFO  gpu: jurnal: valoare kd puterea medie a placii (mW) = 0x00042ac0
-[1054.240] INFO  gpu: jurnal: valoare kd limita de putere impusa (mW) = 0x00046cd0
-[1054.240] INFO  gpu: jurnal: valoare kd sectiuni citite (biti: 0 ceasuri, 1 motive, 2 incarcare, 3 stare, 4 temperatura, 5 putere medie, 6 limita) = 0x0000007f
-[1054.240] INFO  gpu: jurnal: valoare kd sectiuni ocupate dupa 10 incercari (aceiasi biti) = 0x00000000
+[1136.300] INFO  gpu: gpu0: i12-q8-matvec: TRECE
+[1136.310] INFO  gpu: gpu0: i13-strat: TRECE
+[1136.310] INFO  gpu: gpu0: i14-simbol: TRECE
+[1136.320] INFO  gpu: gpu0: bus-master-oprit: TRECE
+[1136.320] INFO  gpu: gpu0: tur-dupa: TRECE
 ```
 
 ## Puntea Claude (ultimele randuri din /disk/raport/punte.txt, fara continut)
