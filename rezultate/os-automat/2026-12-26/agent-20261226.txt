@@ -215,3 +215,9 @@ Nu apar erori sau avertismente. Singura abatere: la placa de retea, semnalul de 
 
 **Calculator:** pornit de circa 47 de minute, sunt folositi circa 7 GiB din memorie si raman liberi circa 120 GiB. Reteaua merge la 100 Mb/s. Temperatura nu apare in date.
 
+2026-12-26 14:40 tura 1
+Calculatorul e pornit de aproximativ 72 de secunde. Ruleaza lista automata, pasul 3 din 4: un test pe placa video de 170.000 de pasi, cu salvare la fiecare 4.000.
+Jurnalul nu arata inca pasi facuti, viteza, pierderi sau temperatura, deci testul nu are progres raportat si nu s-a terminat.
+Memoria: libera aproximativ 130.678 MiB, folosita aproximativ 65 MiB. Internetul merge la 100 Mb/s.
+Nu sunt erori sau avertismente. O singura abatere minora la pornire: placa de retea a raportat ca un semnal de initializare ("LAN_INIT_DONE") nu a venit, dar a pornit totusi normal.
+
