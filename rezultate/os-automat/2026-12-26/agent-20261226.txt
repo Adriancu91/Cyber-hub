@@ -375,3 +375,28 @@ Nu apar erori sau avertismente. Toate randurile noi sunt informative, iar testul
 
 **Abateri:** nicio eroare. Placa de retea a semnalat ca un pas de initializare (LAN_INIT_DONE) n-a venit, dar legatura functioneaza. Cititorul de carduri e gol si a fost sarit, ceea ce nu e o eroare.
 
+2026-12-26 17:24 tura 6
+**Ce ruleaza:** lista automata e in lucru (raport-20261226-1713). Ultimul pas pornit (1 din 1) ruleaza modelul **ultimul-513** cu programul kronos. Nu exista lucrari programate.
+
+**Cifre:** calculatorul e pornit de aproximativ 11 minute. Memoria folosita e de circa 507 MiB, iar libera e de circa 127 GiB. Rezerva interna e plina in proportie de 88% (29799 din 33856 KiB). Reteaua e conectata la 100 Mb/s. Pasii, viteza, pierderile si temperatura nu apar in datele primite.
+
+**Abateri:** nu sunt erori sau avertismente. In jurnal apar doar doua informari: componenta gh-ia a cerut acces la tokenul GitHub, iar un fir de lucru (16) s-a incheiat normal, cu codul 0.
+
+2026-12-26 17:35 tura 11
+**Ce ruleaza:** lista automata e in lucru, cu un singur pas: antrenarea Kronos pe modelul „ultimul-513” (raport in /usb/auto/raport-20261226-1713.txt). Calculatorul e pornit de aproximativ 21 de minute.
+
+**Cifre:** pasii, viteza si pierderile nu apar inca in date. Nici temperatura nu e raportata.
+
+**Memorie:** libera 130.236 MiB, folosita circa 507 MiB. Heap 29.801 din 33.856 KiB (aproape 90% ocupat).
+
+**Retea:** conectata la 100 Mb/s, cu 1159 pachete trimise si 2168 primite. Nu sunt lucrari in /usb/lucrari.
+
+**Jurnal:** nicio eroare si niciun avertisment. Programul gh-ia a cerut fisierul cu cheia GitHub, iar firul 21 s-a incheiat normal (cod 0).
+
+2026-12-26 17:45 tura 16
+Calculatorul e pornit de aproximativ 32 de minute. Ruleaza lista automata cu un singur pas (1/1): antrenarea Kronos pe modelul „ultimul-513”, cu notele din /usb/antrenare. Raportul se scrie in /usb/auto/raport-20261226-1713.txt.
+Nu am primit cifre despre pasi, viteza, pierderi sau temperatura, asa ca nu le pot raporta.
+Memoria e aproape toata libera: circa 127 GiB liberi si circa 507 MiB folositi. Zona de lucru interna e plina in proportie de aproximativ 88% (29801 din 33856 KiB).
+Reteaua functioneaza la 100 Mb/s: 1637 de pachete trimise si 3225 primite. In /usb/lucrari nu e nicio lucrare.
+In jurnal nu apar erori sau avertismente. Componenta gh-ia a cerut fisierul cu cheia GitHub, iar firul 26 s-a incheiat normal (cod 0).
+
