@@ -667,6 +667,8 @@ fn one(t: &str) {
     tree.world.jar = Some(with_jar);
     tree.world.tabs = Some(Vec::new());
     tree.world.all = server();
+    // `FILME=noi`: a page engine without decoders of its own (only what the bridge plays).
+    tree.world.no_films = std::env::var("FILME").is_ok_and(|v| v == "noi");
     tree.world.services = server();
     // (`PROGRES.md` says how many tests pass only because of this.)
     tree.world.decode = Some(png::decode);

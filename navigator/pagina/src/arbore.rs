@@ -132,6 +132,9 @@ pub struct World {
     pub began: Option<f64>,
     /// Everything comes through `requests` (`Pagina::requests_all`).
     pub all: bool,
+    /// The page engine here knows no film or sound file (`can_play` 0, `open_media` `None`), as one without decoders: what
+    /// plays then is only what the bridge plays by itself.
+    pub no_films: bool,
     /// Answers a synchronous request.
     pub exchange: Option<fn(&Request) -> Option<Response>>,
     /// Decodes pictures (type, bytes) → width, height, pixels; what the images show is then kept.
@@ -1841,10 +1844,10 @@ impl Pagina for Arbore {
     }
     // (The rules of films are ours; here nobody sees or hears them.)
     fn can_play(&self, mime: &str) -> u8 {
-        if self.world.all { crate::media::known(mime) } else { 0 }
+        if self.world.all && !self.world.no_films { crate::media::known(mime) } else { 0 }
     }
     fn open_media(&mut self, _el: Node, _url: &str, file: &[u8]) -> Option<crate::media::Media> {
-        crate::media::read(file)
+        if self.world.no_films { None } else { crate::media::read(file) }
     }
     fn show_image(&mut self, el: Node, _url: &str, content_type: &str, bytes: &[u8]) -> Option<(f64, f64)> {
         self.world.shown.remove(&el);
