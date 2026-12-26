@@ -589,3 +589,4 @@ Jetoane: 0 (niciun cititor pornit la M-68).
 - Felurile: altele 21, valoare dublată 10, tabel fără cap 9 (8 sunt autostrăzi franceze, „tabelul traseului”), rest de marcaj 7, celulă goală 3, steag 1.
 - 5 texte (Damage CTRL, Sidney M. Wolfe, README, Jacob Elordi, Trei săgeți) sunt la `SURSA` după `SEMNE.md` §8.2. Dacă se socotesc așa, măsura v7 e 48 de texte (8,4 %).
 - 2026-12-26 23:08 · laborator-tuf · **ALARMĂ 23:08: laptopul e pe baterie de peste 60 s, bateria 100 %** (procesorul 64 C). Bancul merge mai departe; la 50 % trec singur pe „putere mică”.
+- 2026-12-26 23:15 · laborator-tuf · 23:15: **priza a revenit** după 8 min, bateria 91 %.
