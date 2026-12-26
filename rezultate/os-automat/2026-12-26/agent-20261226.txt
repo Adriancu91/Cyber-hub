@@ -366,3 +366,12 @@ Nu apar erori sau avertismente. Toate randurile noi sunt informative, iar testul
 
 **Memorie:** libera 124.148 MiB, folosita circa 6,4 GiB. Reteaua e conectata la 100 Mb/s.
 
+2026-12-26 17:14 tura 1
+**Acum:** calculatorul a pornit acum 6 secunde. Lista automata a pornit antrenarea Kronos (modelul „ultimul-513”), iar raportul se scrie in /usb/auto/raport-20261226-1713.txt.
+
+**Cifre:** inca nu exista pasi, viteza sau pierderi, pentru ca antrenarea abia a inceput. Temperatura nu apare. Memorie: libera ~127 GiB, folosita ~454 MiB. Pornirea a durat ~3,1 s.
+
+**Dispozitive:** toate au fost gasite: mouse, tastatura, stick-ul /usb (30 GB), discul SATA /disk (cu scriere) si discul NVMe. Reteaua merge la 100 Mb/s si a primit adresa.
+
+**Abateri:** nicio eroare. Placa de retea a semnalat ca un pas de initializare (LAN_INIT_DONE) n-a venit, dar legatura functioneaza. Cititorul de carduri e gol si a fost sarit, ceea ce nu e o eroare.
+
