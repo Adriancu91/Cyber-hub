@@ -1,1 +1,1 @@
-liber · terminat 2026-12-26 17:35 · următorul pas: notele nopții 2 / modelul pe stick, dacă centrul le cere
+ocupat · început 2026-12-26 20:27 · sarcina: citirea rapoartelor noi de după noaptea 2 (dacă există) · estimat gata: 21:30
