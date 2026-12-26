@@ -4767,3 +4767,18 @@ fn eyedropper() {
         assert_eq!(p.page().world.droppers, [(1, true), (2, true), (3, true), (3, false)]);
     });
 }
+
+/// WebCodecs: the coded pieces of films and sounds, and their copies.
+#[test]
+fn encoded_chunks() {
+    run(|| {
+        let mut p = open("<script>const c = new EncodedVideoChunk({ type: 'key', timestamp: -5, duration: 40, data: new Uint8Array([1, 2, 3]) });\
+            const out = new Uint8Array(3); c.copyTo(out);\
+            const buf = new ArrayBuffer(2); const a = new EncodedAudioChunk({ type: 'delta', timestamp: 7, data: buf, transfer: [buf] });\
+            const bad = []; for (const f of [() => new EncodedVideoChunk({ type: 'x', timestamp: 0, data: out }), () => c.copyTo(new Uint8Array(2)), () => new EncodedVideoChunk({ type: 'key', data: out })]) try { f(); bad.push('?') } catch (e) { bad.push(e.name) }\
+            try { history.pushState({ c }, '') } catch (e) { bad.push(e.name) }\
+            const copy = structuredClone(c), o2 = new Uint8Array(3); copy.copyTo(o2);\
+            console.log([c.type, c.timestamp, c.duration, c.byteLength, [...out].join(''), String(a.duration), a.byteLength, buf.detached, bad.join(), copy instanceof EncodedVideoChunk, copy.timestamp, [...o2].join('')].join(' '))</script>");
+        assert_eq!(lines(&mut p), ["key -5 40 3 123 null 2 true TypeError,TypeError,TypeError,DataCloneError true -5 123"]);
+    });
+}

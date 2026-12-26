@@ -461,7 +461,8 @@ function tooMany() {
 }
 function changeEntry(h, state, url, replace) {
   if (S(win).dead) fail('SecurityError', 'The page is gone');
-  const doc = S(document), data = structuredClone(state);
+  // (What the history keeps is kept "for storage": HTML 7.4.4.)
+  const doc = S(document), data = structuredClone(state, true);
   let u = doc.url;
   if (url !== null && url !== undefined && str(url) !== '') {
     const p = hUrlParse(usv(url), baseUrl(doc)), q = hUrlParse(doc.url, null);

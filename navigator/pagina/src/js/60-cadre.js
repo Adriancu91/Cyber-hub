@@ -700,6 +700,7 @@ function structuredClone(value, stored = false, seen = new Map()) {
       const s = S(v);
       if (s.exception) return keep(new DOMException(s.message, s.name));
       if (s.imageData || s.bitmap || s.matrix || s.quad || s.point) { const c = canvasKit().cloneDrawn(s); if (c !== null) return keep(c); }
+      if (s.chunk) { if (stored) bad('An encoded chunk'); return keep(chunkKit().cloneChunk(s)); }
       if (s.blob) return keep(brand(oCreate(s.name !== undefined ? File.prototype : Blob.prototype), { ...s }));
       if (s.fsHandle && landing && !S(win).api.secure()) bad('A file handle, for a page not brought safely,');
       if (s.fsHandle) return keep(fsKit().cloneHandle(s));
