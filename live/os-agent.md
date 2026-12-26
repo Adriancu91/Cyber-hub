@@ -1,6 +1,6 @@
 # Agentul de bord — starea live (Cyber Universe OS)
 
-**Actualizat:** 2026-12-26 03:19 (ceasul OS-ului) · tura 13 · fara abateri noi
+**Actualizat:** 2026-12-26 03:21 (ceasul OS-ului) · tura 14 · fara abateri noi
 
 ## Rezumatul lui Claude (2026-12-26 03:15; urmatorul la abatere sau la ~10 min)
 Ruleaza lista automata, pasul 2 din 3: testul pe placa video, cu 170000 de pasi programati in loturi de 6. Calculatorul e pornit de aproximativ 21 de minute.
@@ -14,17 +14,17 @@ Nu apar erori sau avertismente. Testul e inca neterminat (pasul 2/3), iar in /us
 ## Cifrele brute (la fiecare 2 min, fara Claude)
 ```
 $ uptime
-pornit de 1540.37 s
+pornit de 1663.17 s
 $ mem
-memorie: libera 123952 MiB, folosita 6954684 KiB (heap 388106 / 6523604 KiB)
+memorie: libera 123952 MiB, folosita 6954684 KiB (heap 388242 / 6523604 KiB)
 $ lucrare stare
 lucrarile din /usb/lucrari:
   niciuna (fisele: <nume>.txt; vezi docs/LUCRARI.md)
 $ net
   I219-LM  MAC xx:xx:xx:xx:xx:xx
-  pachete trimise 1436, primite 2376
+  pachete trimise 1528, primite 2607
   legatura: da, 100 Mb/s, full duplex; PHY 015400a6 (BMSR 796d); bloc DMA 0x23b0000
-  registre: CTRL 00100240, STATUS 40080443, CTRL_EXT 815a1027, EXTCNF_CTRL 002c0089, PHY_CTRL 0004000c, FWSM 60000040, FEXTNVM 08430a02, FEXTNVM4 20000007, RCTL 04008002, TCTL 000400fa, RDBAL 023b0000, RDBAH 00000000, RDH 00000008, RDT 00000007, TDH 0000001c, TDT 0000001c (pasii de pornire: log e1000)
+  registre: CTRL 00100240, STATUS 40080443, CTRL_EXT 815a1027, EXTCNF_CTRL 002c0089, PHY_CTRL 0004000c, FWSM 60000040, FEXTNVM 08430a02, FEXTNVM4 20000007, RCTL 04008002, TCTL 000400fa, RDBAL 023b0000, RDBAH 00000000, RDH 0000000f, RDT 0000000e, TDH 00000018, TDT 00000018 (pasii de pornire: log e1000)
   IPv4 x.x.x.x  masca x.x.x.x  ruta x.x.x.x  DNS x.x.x.x
 $ lista automata
 in lucru (/usb/auto/raport-20261226-0253.txt); ultimul rand pornit: [2/3] test-placa --baza --pas-q8-adunare-2 --viteza-513 --lot-513 6 --pasi-513 170000 --punct-513 4000 --rata-kronos --start-pachet --adunare-loturi-4 --ferestre-pachet --faza-bucati --garda-scara --nefinit-unde
@@ -32,11 +32,11 @@ in lucru (/usb/auto/raport-20261226-0253.txt); ultimul rand pornit: [2/3] test-p
 
 ## Ultimele randuri importante din jurnal
 ```
-[1540.670] INFO  gpu: jurnal: bar0 w 0xb830b0: 0x00000001 <- 0x80000001 => 0x80000001
-[1540.670] INFO  gpu: jurnal: nota: soneria canalului de lucru (I10): scriere fara recitire
-[1540.670] INFO  gpu: jurnal: bar0 w 0xbb0090: 0x00000000 <- 0x00000001 => 0x00000000
-[1540.670] INFO  gpu: jurnal: nota: C-55 gpu lant: fereastra cu Adrian (P6-42)
-[1540.670] INFO  gpu: jurnal: bar0 w 0x001700: 0x0001fff0 <- 0x00001b33 => 0x00001b33
+[1663.470] INFO  gpu: jurnal: bar0 w 0xb830b0: 0x00000001 <- 0x80000001 => 0x80000001
+[1663.470] INFO  gpu: jurnal: nota: soneria canalului de lucru (I10): scriere fara recitire
+[1663.470] INFO  gpu: jurnal: bar0 w 0xbb0090: 0x00000000 <- 0x00000001 => 0x00000000
+[1663.470] INFO  gpu: jurnal: nota: C-55 gpu lant: fereastra cu Adrian (P6-42)
+[1663.470] INFO  gpu: jurnal: bar0 w 0x001700: 0x0001fff0 <- 0x00001b33 => 0x00001b33
 ```
 
 ## Puntea Claude (ultimele randuri din /disk/raport/punte.txt, fara continut)
