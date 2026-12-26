@@ -119,3 +119,20 @@ Memoria e aproape toata libera: circa 128 GB liberi, sistemul foloseste doar ~57
 Reteaua merge (100 Mb/s, adresa primita), discurile si stick-ul sunt montate, fara erori sau avertismente.
 Singura abatere: placa de retea a raportat ca un pas de pornire („LAN_INIT_DONE”) nu a venit, dar legatura functioneaza normal.
 
+2026-12-26 06:09 tura 6
+**Ce ruleaza:** automatizarea e la pasul 3 din 4, testul plăcii #513. A terminat toți cei 200 de pași, fără eroare. Acum face rezumatul, recitește greutățile și scrie raportul, care nu e gata încă.
+
+**Placa video:** 66 °C, nucleu la 1920 MHz, memorie la 9501 MHz, în modul de performanță maximă (P0). Încărcarea nucleului e 100 (valoare brută), a memoriei 73. Consumă cam 280 W, sub limita de 290 W.
+
+**Viteza și pierderile:** nu apar în rândurile noi.
+
+**Memorie:** calculatorul folosește circa 7,2 GiB și are liberi 123.394 MiB. Testul folosește 320 din 6926 MiB.
+
+**Abateri:** nu sunt erori sau avertismente. Placa raportează un motiv de încetinire cu codul 0x4, care nu e cel termic. Rețeaua e conectată la 100 Mb/s.
+
+2026-12-26 06:10 tura 1
+**Acum:** lista automata merge la ultimul pas, [4/4] antrenare punct-513. Jurnalul nu are inca cifre de la antrenare (pasi, viteza, pierdere), iar temperatura nu apare nicaieri.
+**Testul placii video nr. 2:** toti cei 17 pasi au trecut (22700 scrieri). Sistemul a blocat 11 scrieri cerute in afara zonei permise, la pasul i8e-golden. Raportul a fost salvat pe stick si trimis in hub fara erori.
+**Calculator:** pornit de aproximativ 12 minute. Memorie folosita aproximativ 7 GiB, libera aproximativ 120 GiB. Reteaua e conectata la 100 Mb/s.
+**Abatere:** procesul nr. 9 a fost oprit fortat (cod -9, la 708 s). Jurnalul nu spune care era.
+
