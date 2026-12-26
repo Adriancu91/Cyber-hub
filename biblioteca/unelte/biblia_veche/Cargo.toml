@@ -1,0 +1,13 @@
+[package]
+name = "biblia_veche"
+version = "0.1.0"
+edition = "2021"
+description = "Alege paginile unei carti vechi dupa inceputul titlului si scoate rezumatele de capitol adaugate de editori; doar unelte de-ale noastre"
+license = "MIT"
+publish = false
+
+[lib]
+path = "src/lib.rs"
+
+[dependencies]
+aduna_set = { path = "../aduna_set" }

@@ -171,6 +171,7 @@ liberă (drept, economie, medicină, inginerie). În română vin doar: Wikipedi
 | 11.3 | **Wikisource EN** (7.1) | cărți vechi, documente istorice | a | en | ca la 7.1 | 3.453.940.263 o. comprimat (SCRIS DE SURSĂ) — peste 5 GB desfăcut: punctul 7 | de verificat |
 | 11.4 | **UD Nonstandard** (1.6): texte românești vechi (1648–1743) și balade | propoziții adnotate | a | ro | CC BY-SA 4.0 (recitit azi) | ca la 1.6 | de verificat |
 | 11.5 | **Wikimanuale RO „Șah”** (1.4) și **Wikibooks EN „Chess”** (2.5) | jocuri, explicații | a, c | ro, en | ca la 1.4, 2.5 | 19 pagini RO (MĂSURAT în prima tură) | prin 1.4, 2.5 |
+| 11.6 | **Wikisource RO** (1.1): **Biblia de la București (1688)**, raft separat „religie, limbă veche” (Î19 b) | text religios în română veche | a | ro | paginile ca la 1.1; opera domeniu public; **transcrierea e a ediției din 1988 (Î51)** | 86 de texte, 846.082 de cuvinte (MĂSURAT, 26 dec) | împărțit și curățat, proba 30 / 30; rețeta `retete/religie-veche/` (fără descărcare); **nu „gata”** până la Î51 (`rafturi/religie-veche.md`) |
 
 ### Treapta 12 — Vârful
 | # | sursa | ce e | fel | limba | licența (citită 24 dec) | mărimea | forma, regulile site-ului | model / traducere? | starea |

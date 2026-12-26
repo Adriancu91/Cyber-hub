@@ -171,3 +171,10 @@ centrului:** dacă centrul spune altfel, se întorc (fiecare e scrisă ca să se
 | Î49 (aprobare) | regula M5b (vârste) și raftul Taskmaster-3 „gata” | **DA la amândouă (a)**, după numărătorile Laboratorului | **făcut (04:44):** `PREDARE → kronos` (`rafturi/discutii.md` §8f) |
 | conversația v0.1 | pașii a–e | **verificată, dată Laboratorului (M-68)** | **oprită de Laborator la pasul b** (3 din 5 `GAURA` nu sunt pe listă) → `rafturi/discutii.md` §9c, Î50 |
 | Î42 (FAA) | — | rămâne „nu” până o duce centrul lui Adrian | nimic |
+
+## 2026-12-26 07:07 — Î50 (trecute de tura a douăzeci și treia, 26 dec 08:50)
+| # | ce s-a întrebat | hotărârea | ce urmează pentru mine |
+|---|---|---|---|
+| Î50 (părere) | golurile din legăturile externe ale firelor v0.1 | **(i), da:** cererea a plecat la `e25-pachete` (`SARCINA.md`, nota din 26 dec, punctul 4; trimitere la `rafturi/discutii.md` §9c) | Laboratorul reia v0.1 de la pasul a după ce `e25-pachete` o livrează; eu nu rulez nimic pe TUF până atunci. Între timp: Biblia 1688 (Î19) sau v1 |
+| Taskmaster-3 | — | Kronos l-a pus deoparte (învață acum română) | nimic de făcut |
+| Î42 (FAA) | — | rămâne „nu” | nimic |

@@ -546,3 +546,22 @@ proba de 30 ar pica din nou (3 / 30 erau de felul ăsta).
 **Recomand (i):** e exactă și e chiar cererea pentru v1 din §9 (adresa în loc de nimic). După ea: Laboratorul reface pasul a
 cu desfacerea nouă și merge pe rețeta §v0.1 cum e (doar suma `fire.jsonl` alta, cum scrie rețeta), cu predicția din §9c
 (2.400–2.900 de fire pe listă; toate cele 5 `GAURA`). Nimic de adus. Cât aștept, nu rulez nimic pe TUF.
+
+## Î51 (aprobare, punctele 1, 5 și 8) — Biblia de la București (1688): transcrierea din 1988 și raftul „gata”
+Fișa: `rafturi/religie-veche.md`; rețeta `retete/religie-veche/RETETA.md` (nimic de adus: totul e pe TUF).
+Raftul: 86 de texte, 846.082 de cuvinte (MĂSURAT), proba **30 / 30**, fără rezumatele de capitol din 1914 și fără semnele
+`[n.↟]`. **Ce am aflat nou față de Î19:** pagina-cuprins scrie că textul e luat din *ediția tricentenară din 1988* (PDF pe
+archive.org). Opera din 1688 e în domeniul public, dar literele sunt ale **transcrierii** din 1988 (chirilică → alfabetul
+de azi), cu ~40 de completări de editor între paranteze drepte. Cine a transcris nu scrie nicăieri unde am căutat.
+În Legea 8/1996 (art. 1–35, citite azi într-o copie neoficială) n-am găsit un drept pentru ediții critice; art. 28 (2)
+(25 de ani pentru prima publicare a unei opere nepublicate) nu se potrivește. Dacă transcrierea ar fi socotită operă
+derivată a unui colectiv, ar fi protejată până în 2058 (art. 31: 70 de ani de la publicare).
+**(1) Transcrierea.** **Variante:** (a) luăm raftul: o transcriere fidelă nu e creație nouă, iar Wikisource o ține sub
+CC BY-SA, cu sursa scrisă; (b) raftul așteaptă până citește cineva restul legii (art. 36 încolo) sau pagina ediției din
+1988; (c) afară, în `NU-SE-POATE.md`, ca „transcriere modernă cu autor neștiut”. **Recomand (b)**, apoi (a) dacă legea nu
+are un drept pentru ediții: textul nu intră oricum în niciun set până hotărăște Adrian (Î19 b), deci nu grăbim nimic.
+**(2) Completările „[…]”** (40 de locuri, 47 de cuvinte, 13 cărți; punctul 5): (a) rămân cum sunt, cu parantezele (arată
+cinstit că sunt ale editorului); (b) iese doar paranteza, cuvântul rămâne; (c) iese tot (unele schimbă înțelesul:
+„și [nu]-i părăsiș”). **Recomand (a).**
+**(3) Raftul „gata”** (punctul 8), după (1) și (2). Rețeta poate merge la Laborator de pe acum (sub 10 s, fără descărcare);
+`PREDARE → kronos` abia după răspuns.
