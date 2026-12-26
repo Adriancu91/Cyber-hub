@@ -44,6 +44,7 @@ mod socoteli;
 mod stil;
 mod inlocuire;
 pub mod sunet;
+mod sunet_dec;
 mod traseu;
 pub mod tree;
 mod unused;

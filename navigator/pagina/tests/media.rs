@@ -272,3 +272,8 @@ fn films_we_play_ourselves() {
 fn audio_data() {
     assert_eq!(run(include_str!("media/date-sunet.html")), ["ok 8"]);
 }
+
+#[test]
+fn audio_decoder() {
+    assert_eq!(run(include_str!("media/decodor-sunet.html")), ["ok 4"]);
+}

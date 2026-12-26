@@ -1,1 +1,1 @@
-ocupat · început 2026-12-26 14:42 · sarcina: N3b lotul B6 — <video> cu WebM / VP8 decodat de noi; AudioDecoder / AudioEncoder · estimat gata: 17:40
+liber · terminat 2026-12-26 17:24 · următorul pas: AudioEncoder (Opus) și MediaElementAudioSourceNode pentru filmele redate de noi; apoi SILK la Opus

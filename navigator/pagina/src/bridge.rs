@@ -86,6 +86,7 @@ const PRELUDE: &[&str] = &[
     include_str!("js/87-cadre-film.js"),
     include_str!("js/87-bucati.js"),
     include_str!("js/87-date-sunet.js"),
+    include_str!("js/87-decodor-sunet.js"),
     include_str!("js/87-decodor.js"),
     include_str!("js/87-codor.js"),
     include_str!("js/87-webgl-nume.js"),
@@ -192,6 +193,8 @@ pub struct Bridge<P: Pagina> {
     vp8_enc: BTreeMap<u32, cyber_media::vp8::Encoder>,
     /// The films and sounds we play ourselves (the page engine did not know their file), by element.
     own: BTreeMap<Node, crate::filme::Film>,
+    /// The sound decoders of `AudioDecoder` (87-decodor-sunet.js), by number.
+    audio_dec: BTreeMap<u32, crate::sunet_dec::Decoder>,
     /// `CompressionStream` and `DecompressionStream` at work, and the last number given.
     packs: (BTreeMap<u32, Pack>, u32),
     /// The cleaning rules used last (65-curat.js), by number, and the parsers of the HTML that comes in pieces.
@@ -872,6 +875,41 @@ impl<P: Pagina + 'static> Bridge<P> {
                     Err(cyber_media::vp8_dec::Error::TooBig) => s("big"),
                     Err(_) => s("broken"),
                 }
+            }
+            // The sound decoders: can we ([1] codec, [2] channels)? A new one ([1] number, codec, rate, channels, description)?
+            "audio supported" => V::Bool(crate::sunet_dec::supported(text(a, 1), num(a, 2) as u32)),
+            "audio new" => {
+                let d = match a.get(5) {
+                    Some(V::Bytes(b)) => Some(&b[..]),
+                    _ => None,
+                };
+                match crate::sunet_dec::Decoder::new(text(a, 2), num(a, 3), num(a, 4) as u32, d) {
+                    Some(dec) => {
+                        self.audio_dec.insert(num(a, 1) as u32, dec);
+                        V::Bool(true)
+                    }
+                    None => V::Bool(false),
+                }
+            }
+            "audio skip" => V::Number(self.audio_dec.get_mut(&(num(a, 1) as u32)).map_or(0.0, |d| d.skip_start())),
+            // A packet → [rate, channels, the samples one channel after another as f32], null (none yet), or "broken".
+            "audio decode" => {
+                let Some(d) = self.audio_dec.get_mut(&(num(a, 1) as u32)) else { return s("broken") };
+                match d.packet(bytes(a, 2)) {
+                    None => s("broken"),
+                    Some(ch) if ch.first().is_none_or(Vec::is_empty) => V::Null,
+                    Some(ch) => V::List(alloc::vec![V::Number(d.rate), V::Number(ch.len() as f64), float_bytes(&ch.concat())]),
+                }
+            }
+            "audio flush" => {
+                if let Some(d) = self.audio_dec.get_mut(&(num(a, 1) as u32)) {
+                    d.flush();
+                }
+                V::Undefined
+            }
+            "audio drop" => {
+                self.audio_dec.remove(&(num(a, 1) as u32));
+                V::Undefined
             }
             "vp8 drop" => {
                 self.vp8.remove(&(num(a, 1) as u32));
@@ -3061,7 +3099,7 @@ impl<P: Pagina + 'static> Page<P> {
 
     /// The same, with the prelude kept in `cache` (first `None`) for the next pages: they start twice as fast.
     pub fn with_prelude(page: P, limits: Limits, cache: &mut Option<Prelude>) -> Result<Self, JsError> {
-        let mut engine = Engine::new(Bridge { page, hooks: BTreeMap::new(), selectors: Vec::new(), watch: 0, mirrors: false, targets: BTreeMap::new(), loose: Vec::new(), loose_mark: LOOSE, closed: 0, loose_groups: Vec::new(), hosts: BTreeMap::new(), shadows: BTreeMap::new(), focus: Rc::default(), maps: BTreeMap::new(), map_of: 0, drawings: Drawings::default(), shown: BTreeMap::new(), vp8: BTreeMap::new(), vp8_enc: BTreeMap::new(), own: BTreeMap::new(),
+        let mut engine = Engine::new(Bridge { page, hooks: BTreeMap::new(), selectors: Vec::new(), watch: 0, mirrors: false, targets: BTreeMap::new(), loose: Vec::new(), loose_mark: LOOSE, closed: 0, loose_groups: Vec::new(), hosts: BTreeMap::new(), shadows: BTreeMap::new(), focus: Rc::default(), maps: BTreeMap::new(), map_of: 0, drawings: Drawings::default(), shown: BTreeMap::new(), vp8: BTreeMap::new(), vp8_enc: BTreeMap::new(), own: BTreeMap::new(), audio_dec: BTreeMap::new(),
             sounds: Sounds::default(), feeds: Default::default(), rules: Default::default(), streams: Default::default(), packs: Default::default(), local: Local::default(), news: VecDeque::new(), marked: Vec::new(), apart: BTreeMap::new(), doubled: BTreeSet::new(), policed: false, work: Work::default() }, limits);
         let compiled = match cache {
             Some(p) => p.clone(),
