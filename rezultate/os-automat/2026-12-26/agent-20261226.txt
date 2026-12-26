@@ -317,3 +317,34 @@ Nu sunt erori sau avertismente. O singura abatere minora la pornire: placa de re
 
 **Abateri:** nu apar erori sau avertismente. Exista doar o nota tehnica ca o scriere pe placa nu a fost recitita pentru verificare.
 
+2026-12-26 16:26 tura 51
+**Acum ruleaza:** lista automata, pasul 3 din 4, un test pe placa video (planificat la 170.000 de pasi, cu salvare la fiecare 4.000). Jurnalul nu arata inca pasi, viteza sau pierderi. Calculatorul e pornit de aproximativ 1 h 47 min.
+
+**Placa video:** lucreaza la 100%, cu memoria incarcata 71%. Temperatura e de circa 67-68 °C, ceasul nucleului 1920 MHz, iar ceasul memoriei 9501 MHz. Consuma aproximativ 279 W dintr-o limita de 290 W. Exista o incetinire cu codul 0x4, care nu e de la caldura.
+
+**Memoria calculatorului:** aproximativ 6,6 GiB folositi si 121 GiB liberi. Reteaua e conectata la 100 Mb/s.
+
+**Abateri:** nu apar erori sau avertismente, doar note obisnuite de functionare. Nu e nicio lucrare in coada.
+
+2026-12-26 16:37 tura 56
+**Ce ruleaza:** lista automata e la testul 3 din 4 (test-placa, tinta 170000 de pasi, lot 6). Calculatorul e pornit de aproximativ 1 h 58 min.
+
+**Placa video:** 67,7 °C, nucleu la 1920 MHz, memorie la 9501 MHz, incarcare 99% pe nucleu si 72% pe memorie, in starea de performanta maxima (P0).
+
+**Putere:** consuma in medie 277 W din limita de 290 W. Placa raporteaza un motiv de incetinire (cod 0x4), dar nu e de la temperatura.
+
+**Memorie:** sunt folositi aproximativ 6,6 GiB si liberi aproximativ 121 GiB. Reteaua merge (100 Mb/s).
+
+**Abateri:** nu apar erori sau avertismente. Jurnalul nu arata inca pasul curent, viteza sau pierderile testului, iar testul 3/4 nu s-a terminat.
+
+2026-12-26 16:47 tura 61
+**Ce ruleaza:** lista automata e la pasul 3 din 4, testul pe placa video (`test-placa`, tinta 170000 de pasi, lot 6). Calculatorul e pornit de circa 2 ore si 8 minute. Nu e nicio lucrare in `/usb/lucrari`.
+
+**Placa video:** lucreaza la 100%, memoria ei e ocupata 70%. Temperatura e de circa 67,8 °C. Consuma circa 279 W, aproape de limita de 290 W, iar incetinirea raportata (cod 0x4) nu e din cauza caldurii. Ceasurile sunt la 1905 MHz (nucleu) si 9501 MHz (memorie), in starea de performanta maxima (P0).
+
+**Cifre lipsa:** jurnalul nu arata inca pasul curent, viteza sau pierderile testului.
+
+**Memorie si retea:** sunt folositi circa 6,6 GiB, iar circa 121 GiB sunt liberi. Reteaua e conectata la 100 Mb/s.
+
+**Abateri:** fara erori sau avertismente. Notele repetate despre scrierea fara recitire sunt doar informative.
+
