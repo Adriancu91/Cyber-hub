@@ -1,31 +1,29 @@
-# e25-revizie-os — starea (2026-12-26 11:33, Europe/Bucharest)
+# e25-revizie-os — starea (2026-12-26 14:30, Europe/Bucharest)
 
-**Pasul:** runda a cincea, **trecerea 35 gata** (nota centrului 10:16, cererile `9cc7bec`: P626b, P626, noaptea A2 reluată; OS `main` = `9cc7becb`).
+**Pasul:** runda a cincea, **trecerea 36 gata** (nota centrului de la 13:38: `bffcfc2`, `antrenare punct-deoparte`, reluarea; și cea de la 13:24: de la capăt).
 Am citit doar cod și am rulat doar unelte pe procesor: nimic în depozitul OS, nimic pe placă, nimic în QEMU. Partea de siguranță am sărit-o.
 
 ## Ce e predat și unde
-- `echipa-25/e25-revizie-os/NOAPTE-9cc7bec.md`: răspunsurile (1)–(4), cu rândurile de cod. Pe scurt și în `RUNDA-5.md`, trecerea 35.
-- `echipa-25/e25-revizie-os/gata/economie/PROBA-9cc7bec.txt`: listele. Unealta `proba` e reparată (R35-1 … R35-4), testele dau 37 / 37.
-- `echipa-25/e25-revizie-os/reparatii-5/R35-5/`: `reparatie.diff`, `CITESTE.md`, `test_r35_5.py` + `IESIRE.txt` (12 / 12).
+- `echipa-25/e25-revizie-os/NOAPTE-bffcfc2.md`: (A1)–(A4) și (B), cu rândurile de cod. Pe scurt și în `RUNDA-5.md`, trecerea 36.
+- `gata/economie/PROBA-bffcfc2-noaptea2.txt` (339 B, `c1f990bf…`), `-notele.txt`, `-model-pe-stick.txt`, `-de-la-capat.txt` (365 B, `88ae3ece…`). Unealta `proba`: R36-3, 38 / 38.
+- `reparatii-5/R36-2/`: `reparatie.diff` (pe `bffcfc24`, se aplică și pe `main`), `CITESTE.md`, `test_r36_2.py` + `IESIRE.txt`.
 
 PREDARE → centru:
-- **(1) P626b NU atinge nimic în `punct-513/` (sigur).** Cu `--nefinit-unde`, scrierile stau sub `ckpt_at`, care e fals (r. 18798). `--p-impaturit` nu intră în semnătură, deci rândul reia din 88.000.
-- **(2) P626 scrie DOAR `punct-proba.ck` (sigur).** Rândurile sunt probe, iar paza acordului nu e chemată. Rândul cu paza pornește tot de la zero.
-- **(3) O singură pornire:** `ceas 30` · `ore-max 2` · `antrenare punct-513` · martorul P626 · P626 cu paza · P626b · `antrenare punct-513`. Lista are 781 de octeți, sha256 `4c3ba7de…`.
-  - P626 merge întâi: `ore-max` închide lista, iar P626b poate ține mult.
-- **(4a) Rândul nopții NU reia 88.000 (sigur, și pe raportul `0447`).** E refuzat curat înainte de primul pas („fara amprenta datelor”, r. 18466): nu pornește de la 1 și nu rescrie punctul.
-  - Azi niciun rând fără `--nefinit-unde` nu-l poate relua.
-- **(4b) Azi nu există niciun rând de listă care copiază punctul (sigur).** Calea propusă e R35-5, gata de aplicat:
-  - comanda `antrenare punct-pastreaza` (copia întreagă, recitită, punctul neatins);
-  - o rulare care scrie primește punctul fără amprentă doar cu copia aceea;
-  - primul punct, la 92.000, înlocuiește `punct.ck`; copia rămâne.
-- **(4c) `ore-max` + a doua listă cu cheile pazei: probabil merge;** nevăzut nicăieri.
-- **(4d) Încă nevăzut pe placă:** refacerea pe două locuri la NaN-ul de la 90.290, înainte de primul punct de la 92.000. Se urmărește în raport.
+- **(A1) `antrenare punct-deoparte` doar citește `punct.ck` — sigur.** Copia e recitită și verificată după sumă. La disc plin sau tăiere rămâne un `.nou` și punctul e neatins; rândul e apoi refuzat curat. Locul ajunge: 216.207 MiB liberi.
+- **(A2) Rândul nopții e primit și REIA din 88.000, pe simboluri — sigur.** Condițiile sunt cele pe care P626b le-a trecut pe placă, iar `--garda-scara` nu intră în semnătură. Primul punct (92.000) are amprenta și cheile pazei; copia rămâne.
+  - **Condiția:** primul `antrenare punct-513` spune `acordul: niciun acord-punct-nou.txt pe disc`.
+- **(A3) `ore-max 7` ajunge — sigur** (bugetul: 18.240 s pe ceasul rulării, ~2,4 h).
+  - Capătul e **probabil ~108–110 mii de pași, nu 116 mii**: la P626b pasul a fost de ~379 ms.
+  - Notele (`ceas 120`) și `antrenare model-pe-stick <PAS>` (`ceas 20`) vin în liste separate, ca la A2.
+- **(A4) QEMU a văzut doar testul de pornire.** Pe placă nevăzute: copia, reluarea care scrie dintr-un punct fără amprentă, paza pe două locuri + R-8 + refacerea la 90.290.
+- **(B) R36-1 — sigur.** `antrenare punct-nou` simplu e refuzat, deci lista „de la capăt” ar relua din 88.000, fără să spună.
+  - Cu **`antrenare punct-nou 88000`** (după `punct-deoparte`), pornește de la 1 și copia rămâne.
+  - `ore-max 8`. `--p-impaturit` pe faza pe bucăți: probabil primit, nevăzut pe placă.
 
-PREDARE → cyber-universe: R35-5 (`reparatii-5/R35-5/`, diff pe `9cc7becb`, `git apply --check` trece, `cargo check` 0 erori). În QEMU mai trebuie: `boot` (testul nou) și un scenariu `--lungi` cu un punct fără amprentă, copia și reluarea.
+PREDARE → cyber-universe: R36-2: după o tăiere între cele două redenumiri ale unei rescrieri a punctului, rularea care scrie pornește de la pasul 1. E pierdere de date, rar. Reparația e în `reparatii-5/R36-2/` (`cargo check` 0 erori). Testul pe procesor pică azi și trece reparat. În QEMU: `.vechi` + `.nou` în testul de pornire. Unealta: `proba --pastreaza` scoate acum `antrenare punct-deoparte` (R36-3).
 
 ## Ce urmează
-Trecerea 36 (~1 oră): raportul probelor P626b / P626, dacă au rulat (le compar cu predicțiile); `git log 9cc7bec..main`, ca să văd dacă R35-5 a intrat și cum. Predicția o scriu înaintea primei comenzi.
+Trecerea 37 (~1 oră): raportul nopții 2, dacă a pornit (îl compar cu (A2) și (A3)); `git log b855e3a..main`.
 
 ## Blocaje
 Niciunul.

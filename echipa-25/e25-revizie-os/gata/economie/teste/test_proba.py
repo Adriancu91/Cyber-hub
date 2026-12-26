@@ -193,10 +193,16 @@ def main():
         if r35:
             case("34 --pastreaza pe OS-ul cu R35-5: randul noptii primit, cu nota (R35-5)", 0,
                  ["abcdef3", "--ore-max", "4", "--pastreaza", "--permite", "--punct-513", "--permite", "punct.ck"], hub=h5, pe=r35,
-                 exact="ceas 30\nore-max 4\n" + P + "antrenare punct-pastreaza\n" + LONG + ECO + " --p-impaturit --garda-scara\n" + P,
-                 has=["(R35-2)", "punct-513-pastrat"], lacks=["REFUZAT"])
+                 exact="ceas 30\nore-max 4\n" + P + "antrenare punct-deoparte\n" + LONG + ECO + " --p-impaturit --garda-scara\n" + P,
+                 has=["(R35-2)", "deoparte/punct-513-pas"], lacks=["REFUZAT"])
         else:
-            print("SARIT 34 (R35_PE = un commit OS cu R35-5)")
+            print("SARIT 34 (R35_PE = un commit OS cu P6-628, de ex. bffcfc24)")
+        # R36-3: on f27fa26 (P6-627: the word, without P6-628's acceptance) the copy is made but the night row is still
+        # refused before its first step.
+        if r35:
+            case("36 --pastreaza pe f27fa26 (cuvantul fara primire) -> randul noptii tot refuzat (R36-3)", 1,
+                 ["abcdef3", "--ore-max", "4", "--pastreaza", "--permite", "--punct-513", "--permite", "punct.ck"], hub=h5, pe="f27fa265",
+                 has=["fara amprenta datelor", "(R35-2)"], lacks=["nu exista in OS-ul"])
         case("35 --pastreaza pe OS-ul de azi -> refuz (comanda nu exista)", 1,
              ["abcdef3", "--ore-max", "4", "--pastreaza", "--permite", "--punct-513", "--permite", "punct.ck"], hub=h5, pe=PE,
              has=["nu exista in OS-ul de pe stick"])

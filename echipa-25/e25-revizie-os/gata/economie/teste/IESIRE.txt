@@ -1,4 +1,4 @@
-# test_proba.py /home/claude/os 9cc7becb x5, R35_PE=28621818 (9cc7becb + R35-5, local) (trecerea 35, 2026-12-26): 37 / 37
+# test_proba.py /home/claude/os 9cc7becb x5, R35_PE=bffcfc24 (P6-628) (trecerea 36, 2026-12-26): 38 / 38
 DA   1 etichete, din istoria hub-ului, fara pachet cerut -> lista exacta (cod 0)
 DA   2 aceeasi lista pe pachetul cu bucati -> refuz dinainte (cod 1)
 DA   3 fara ceas -> eroare (cod 2)
@@ -22,6 +22,7 @@ DA   32 nefinit cu economiile + --p-impaturit = randul reluat (cuvinte in afara 
 DA   33 randul noptii care scrie puncte, pe un punct fara amprenta -> refuz chiar cu --permite (R35-2) (cod 1)
 DA   33b ... fara raportul K5: doar notele R31-2 (cod 0)
 DA   34 --pastreaza pe OS-ul cu R35-5: randul noptii primit, cu nota (R35-5) (cod 0)
+DA   36 --pastreaza pe f27fa26 (cuvantul fara primire) -> randul noptii tot refuzat (R36-3) (cod 1)
 DA   35 --pastreaza pe OS-ul de azi -> refuz (comanda nu exista) (cod 1)
 DA   12 cerere fara rand -> eroare (cod 2)
 DA   13 cinci teste pe placa -> refuz (cel mult 4) (cod 1)

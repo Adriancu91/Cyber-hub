@@ -797,3 +797,16 @@ Predicțiile: 1 DA, 2 DA, 3 (rândul cu paza de la zero) DA, 4 DA (`ceas 30` aju
 
 ### Primele 10, acum
 1. **R35-5** (fără el noaptea A2 nu poate porni din 88.000) · 2. **R31-1** (legat ca P6-623, neprobat pe placă) · 3. **R6-1** · 4. **R5-3** · apoi R5-2, SC-2, R6-2, R6-3, R17-1, R18-1.
+
+## Trecerea 36 (2026-12-26 14:12–14:30) — nota centrului 13:38 (`bffcfc2`, `punct-deoparte`) și 13:24 (de la capăt)
+Răspunsul întreg: `NOAPTE-bffcfc2.md`. Listele: `gata/economie/PROBA-bffcfc2-*.txt`.
+- (A1) `antrenare punct-deoparte`: doar citiri pe `punct.ck`, copia `.nou` → golită → recitită (sha) → redenumită. Disc plin sau tăiere = un `.nou` rămas, punctul neatins, rândul refuzat curat. Loc: 216.207 MiB. **Sigur.**
+- (A2) Rândul e primit și REIA din 88.000, pe simboluri: aceleași condiții ca la P626b, care a trecut pe placă, iar paza nu intră în semnătură. Primul punct are amprenta și cheile pazei; copia rămâne. Condiția: niciun acord pentru 88.000 pe disc. **Sigur.**
+- (A3) `ore-max 7` ajunge (bugetul 18.240 s, deci ~2,4 h). Capătul e probabil ~108–110 mii de pași, nu 116 mii. Notele și modelul merg ca la A2, în liste separate.
+- (A4) QEMU a văzut doar testul de pornire; drumul întreg nu. Pe placă nevăzute: copia, reluarea care scrie, paza pe două locuri + R-8 + refacerea la 90.290.
+- (B) **R36-1:** `punct-nou` simplu e refuzat (R31-1), deci lista „de la capăt” ar relua. Cu `punct-nou 88000` pornește de la 1, iar copia rămâne. `ore-max 8`.
+- **R36-2** (pierdere, rar): o tăiere între cele două redenumiri ale unei rescrieri, apoi pornirea de la 1. Reparația e în `reparatii-5/R36-2/`. **R36-3:** unealta `proba --pastreaza` scoate acum `antrenare punct-deoparte`; 38 / 38.
+Predicțiile: 1 DA, 2 DA, 3 NU (verificarea e după sumă), 4 DA, 5 greșită (R36-1), 6 NU (R36-2).
+
+### Primele 10, acum
+1. **R36-2** · 2. **R36-1** (doar la varianta B) · 3. **R31-1** (legat, neprobat pe placă) · 4. **R6-1** · 5. **R5-3** · apoi R5-2, SC-2, R6-2, R6-3, R17-1.

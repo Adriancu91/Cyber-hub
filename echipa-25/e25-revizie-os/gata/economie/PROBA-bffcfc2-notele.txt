@@ -1,0 +1,2 @@
+ceas 120
+run kronos --model ultimul-513 --note-kronos /usb/antrenare

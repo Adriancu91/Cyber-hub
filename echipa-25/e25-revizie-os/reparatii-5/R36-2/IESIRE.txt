@@ -1,0 +1,3 @@
+PICA   codul de azi: pe disc dupa taiere ['punct.ck.nou', 'punct.ck.vechi'] -> pornesc de la pasul 1; primul punct scris: pasul 4000
+TRECE  cu reparatia: pe disc dupa taiere ['punct.ck.nou', 'punct.ck.vechi'] -> REIAU de la 92000; primul punct scris: pasul 96000
+R36-2: asteptat: pica pe codul de azi, trece cu reparatia

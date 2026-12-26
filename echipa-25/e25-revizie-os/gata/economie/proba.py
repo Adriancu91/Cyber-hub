@@ -19,8 +19,8 @@ It never writes to the stick, never starts anything, never touches keys.
   --reia N            resumes after a cut (`reia N`)
   --raport-pana T     use only the hub's reports up to that time (to replay what the tool would have said then)
   --fara-punct        without `antrenare punct-513` first and last
-  --pastreaza         `antrenare punct-pastreaza` right after the first `antrenare punct-513` (R35-5; only on an OS
-                      that has the command)
+  --pastreaza         `antrenare punct-deoparte` right after the first `antrenare punct-513` (R35-5 as P6-627 / P6-628,
+                      R36-3; only on an OS that has the command and takes the point with its copy)
   --permite <word>    lets one stopped word through (printed as PERMIS DE MANA); only with a decision of the centre
 
 Exit code: 0 = the list is ready (the manual checks are still printed); 1 = refused (each reason printed);
@@ -32,6 +32,15 @@ import re
 import subprocess
 import sys
 import tempfile
+
+KEEP = "antrenare punct-deoparte"  # R36-3: the copy aside (P6-627), the word the OS has
+
+
+def git_grep(osrepo, commit, needle, path):
+    """True when `path` at `commit` of the OS clone contains `needle` (fixed text)."""
+    r = subprocess.run(["git", "-C", osrepo, "grep", "-q", "-F", needle, commit, "--", path], capture_output=True)
+    return r.returncode == 0
+
 
 STOPPED = [
     # (word in a row, why): the centre's note C-213 (19:04)
@@ -345,7 +354,7 @@ def main(argv):
     hub = osrepo = pe = until = None
     ceas = ore = reia = None
     punct = True
-    keep_copy = False  # R35-5: `antrenare punct-pastreaza` after the first `antrenare punct-513`
+    keep_copy = False  # R35-5 / R36-3: `antrenare punct-deoparte` after the first `antrenare punct-513`
     allow = []
     wants = []
     i = 0
@@ -459,13 +468,17 @@ def main(argv):
             refused.append("`reia %s`: intre 1 si %d" % (reia, max_res))
     commands = [r for _, r in rows]
     if punct and commands:
-        commands = ["antrenare punct-513"] + (["antrenare punct-pastreaza"] if keep_copy else []) + commands + ["antrenare punct-513"]
+        commands = ["antrenare punct-513"] + ([KEEP] if keep_copy else []) + commands + ["antrenare punct-513"]
     elif keep_copy:
-        commands = ["antrenare punct-pastreaza"] + commands
-    # R35-5: the command exists only in an OS with the repair (its own file in kernel/src/shell/).
-    has_keep = git(osrepo, "cat-file", "-e", "%s:kernel/src/shell/antrenare_punct_pastreaza.rs" % full, check=False).returncode == 0
-    if keep_copy and not has_keep:
-        refused.append("`antrenare punct-pastreaza` (R35-5) nu exista in OS-ul de pe stick (%s): lista ar fi refuzata la citire" % full[:9])
+        commands = [KEEP] + commands
+    # R36-3 (trecerea 36): the OS session took R35-5 as `antrenare punct-deoparte` (P6-627, auto.rs list) + the point's
+    # acceptance with that copy (P6-628, `ckpt_513_kept_before_k5` in gpu_i14.rs). The word alone (f27fa26) copies but the
+    # night row is still refused; both are needed.
+    has_word = git_grep(osrepo, full, '["antrenare", "punct-deoparte"]', "kernel/src/shell/auto.rs")
+    has_take = git_grep(osrepo, full, "fn ckpt_513_kept_before_k5", "kernel/src/drivers/gpu_i14.rs")
+    has_keep = has_word and has_take
+    if keep_copy and not has_word:
+        refused.append("`%s` (R35-5, P6-627) nu exista in OS-ul de pe stick (%s): lista ar fi refuzata la citire" % (KEEP, full[:9]))
     lines = settings + commands
     boards = sum(1 for r in commands if r.startswith("test-placa"))
     if boards > max_boards:
@@ -497,7 +510,7 @@ def main(argv):
             if n_steps is not None and n_steps > no_ckpt_max and "--faza-bucati" in ws:
                 k5 = before_k5_report(hub, until)
                 if k5 is not None and keep_copy and has_keep:
-                    notes.append("punctul de pe disc e fara amprenta (raportul %s): randul il reia doar cu copia facuta de `antrenare punct-pastreaza` inaintea lui (R35-5); primul lui punct inlocuieste punct.ck, copia ramane in punct-513-pastrat/ (R35-2)" % k5)
+                    notes.append("punctul de pe disc e fara amprenta (raportul %s): randul il reia doar cu copia intreaga facuta de `%s` inaintea lui (R35-5, P6-628); primul lui punct inlocuieste punct.ck, copia ramane in /disk/antrenare/deoparte/punct-513-pas<N>.ck (R35-2)" % (k5, KEEP))
                 elif k5 is not None:
                     refused.append("`%s`: punctul de pe disc e fara amprenta datelor (K5; raportul %s: `PRIMIT DOAR pentru --nefinit-unde`): un rand care scrie puncte NU il reia; pe placa: `trecerea la simboluri (P6-519 pasul 4) REFUZATA inainte de primul pas`, nimic trimis (R35-2)" % (l[:60], k5))
             if n_steps is not None and n_steps > no_ckpt_max:

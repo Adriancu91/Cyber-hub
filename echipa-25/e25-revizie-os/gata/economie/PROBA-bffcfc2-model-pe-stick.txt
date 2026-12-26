@@ -1,0 +1,2 @@
+ceas 20
+antrenare model-pe-stick <PAS>
