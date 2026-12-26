@@ -189,6 +189,8 @@ pub struct Bridge<P: Pagina> {
     vp8: BTreeMap<u32, cyber_media::vp8_dec::Decoder>,
     /// The VP8 encoders of `VideoEncoder` (87-codor.js), by number.
     vp8_enc: BTreeMap<u32, cyber_media::vp8::Encoder>,
+    /// The films and sounds we play ourselves (the page engine did not know their file), by element.
+    own: BTreeMap<Node, crate::filme::Film>,
     /// `CompressionStream` and `DecompressionStream` at work, and the last number given.
     packs: (BTreeMap<u32, Pack>, u32),
     /// The cleaning rules used last (65-curat.js), by number, and the parsers of the HTML that comes in pieces.
@@ -802,14 +804,60 @@ impl<P: Pagina + 'static> Bridge<P> {
     #[inline(never)]
     fn media(&mut self, a: &[V]) -> V {
         match text(a, 0) {
-            "can" => V::Number(self.page.can_play(text(a, 1)) as f64),
+            // (What the page engine does not play, we may: `filme.rs`.)
+            "can" => V::Number(match self.page.can_play(text(a, 1)) {
+                0 => crate::filme::can_play(text(a, 1)),
+                n => n,
+            } as f64),
             "open" => match (node(a, 1), a.get(3)) {
-                (Some(el), Some(V::Bytes(b))) => match self.page.open_media(el, text(a, 2), b) {
-                    Some(m) => V::List(alloc::vec![V::Number(m.duration), V::Number(m.width as f64), V::Number(m.height as f64), V::Bool(m.audio), V::Bool(m.video)]),
-                    None => V::Null,
-                },
+                (Some(el), Some(V::Bytes(b))) => {
+                    self.drop_own(el);
+                    match self.page.open_media(el, text(a, 2), b) {
+                        Some(m) => V::List(alloc::vec![V::Number(m.duration), V::Number(m.width as f64), V::Number(m.height as f64), V::Bool(m.audio), V::Bool(m.video), V::Bool(false)]),
+                        None => match crate::filme::Film::open(b) {
+                            Some(f) => {
+                                let l = alloc::vec![V::Number(f.duration), V::Number(f.width as f64), V::Number(f.height as f64), V::Bool(f.has_sound()), V::Bool(f.has_picture()), V::Bool(true)];
+                                self.own.insert(el, f);
+                                V::List(l)
+                            }
+                            None => V::Null,
+                        },
+                    }
+                }
                 _ => V::Null,
             },
+            // Our own film [1] at [2] seconds: [the frame shown, its time, width, height], or null (no picture / broken before it).
+            "own at" => {
+                let Some(f) = node(a, 1).and_then(|el| self.own.get_mut(&el)) else { return V::Null };
+                let Some(i) = f.frame_at(num(a, 2)) else { return V::Null };
+                f.show(i);
+                match f.shown {
+                    Some(s) if f.size.0 > 0 => V::List(alloc::vec![V::Number(s as f64), V::Number(f.frame_time(s)), V::Number(f.size.0 as f64), V::Number(f.size.1 as f64)]),
+                    _ => V::Null,
+                }
+            }
+            // Its picture now, as a picture of the canvases → its number.
+            "own picture" => {
+                let Some(f) = node(a, 1).and_then(|el| self.own.get(&el)) else { return V::Null };
+                let p = crate::desen::Picture { w: f.size.0, h: f.size.1, px: f.rgba.clone() };
+                if f.rgba.len() != f.size.0 as usize * f.size.1 as usize || f.rgba.is_empty() {
+                    return V::Null;
+                }
+                V::Number(self.drawings.keep(p) as f64)
+            }
+            // Its sound, from where it was given up to a little ahead (called often while it plays).
+            "own sound" => {
+                let Some(el) = node(a, 1) else { return V::Null };
+                let (now, rate) = (self.page.now_ms(), self.page.sound_rate());
+                let Some(f) = self.own.get_mut(&el) else { return V::Null };
+                if let Some((jumped, ch)) = f.sound_now(now, rate) {
+                    if jumped {
+                        self.page.stop_sound(OWN_SOUND | el);
+                    }
+                    self.page.play_sound(OWN_SOUND | el, rate, &ch);
+                }
+                V::Null
+            }
             // One frame for the VP8 decoder number [1] (made when first asked): [width, height, Y U V, shown], or why not.
             "vp8 decode" => {
                 let d = self.vp8.entry(num(a, 1) as u32).or_default();
@@ -937,9 +985,26 @@ impl<P: Pagina + 'static> Bridge<P> {
             what => {
                 if let Some(el) = node(a, 1) {
                     let now = crate::media::Playing { playing: flag(a, 2), at: num(a, 3), rate: num(a, 4), volume: num(a, 5) };
+                    if what != "now" {
+                        self.drop_own(el);
+                    } else if self.own.contains_key(&el) {
+                        let t = self.page.now_ms();
+                        if self.own.get_mut(&el).is_some_and(|f| f.told(Some(now.clone()), t) && f.has_sound()) {
+                            self.page.stop_sound(OWN_SOUND | el);
+                        }
+                    }
                     self.page.media_state(el, (what == "now").then_some(&now));
                 }
                 V::Null
+            }
+        }
+    }
+
+    /// Our own film of an element is not used any more.
+    fn drop_own(&mut self, el: Node) {
+        if let Some(f) = self.own.remove(&el) {
+            if f.has_sound() {
+                self.page.stop_sound(OWN_SOUND | el);
             }
         }
     }
@@ -2545,6 +2610,9 @@ impl<P: Pagina + 'static> Bridge<P> {
     }
 }
 
+/// The numbers of `Pagina::play_sound` for our own films: this, with the element's number.
+const OWN_SOUND: u32 = 0x8000_0000;
+
 /// WebGL: `n` = the canvas.
 #[inline(never)]
 fn webgl(d: &mut Drawings, op: Op, n: u32, a: &[V]) -> V {
@@ -2992,7 +3060,7 @@ impl<P: Pagina + 'static> Page<P> {
 
     /// The same, with the prelude kept in `cache` (first `None`) for the next pages: they start twice as fast.
     pub fn with_prelude(page: P, limits: Limits, cache: &mut Option<Prelude>) -> Result<Self, JsError> {
-        let mut engine = Engine::new(Bridge { page, hooks: BTreeMap::new(), selectors: Vec::new(), watch: 0, mirrors: false, targets: BTreeMap::new(), loose: Vec::new(), loose_mark: LOOSE, closed: 0, loose_groups: Vec::new(), hosts: BTreeMap::new(), shadows: BTreeMap::new(), focus: Rc::default(), maps: BTreeMap::new(), map_of: 0, drawings: Drawings::default(), shown: BTreeMap::new(), vp8: BTreeMap::new(), vp8_enc: BTreeMap::new(),
+        let mut engine = Engine::new(Bridge { page, hooks: BTreeMap::new(), selectors: Vec::new(), watch: 0, mirrors: false, targets: BTreeMap::new(), loose: Vec::new(), loose_mark: LOOSE, closed: 0, loose_groups: Vec::new(), hosts: BTreeMap::new(), shadows: BTreeMap::new(), focus: Rc::default(), maps: BTreeMap::new(), map_of: 0, drawings: Drawings::default(), shown: BTreeMap::new(), vp8: BTreeMap::new(), vp8_enc: BTreeMap::new(), own: BTreeMap::new(),
             sounds: Sounds::default(), feeds: Default::default(), rules: Default::default(), streams: Default::default(), packs: Default::default(), local: Local::default(), news: VecDeque::new(), marked: Vec::new(), apart: BTreeMap::new(), doubled: BTreeSet::new(), policed: false, work: Work::default() }, limits);
         let compiled = match cache {
             Some(p) => p.clone(),
@@ -3746,6 +3814,35 @@ impl<P: Pagina + 'static> Page<P> {
         let ran = self.hook("runTimer", &[]) == V::Bool(true);
         self.settle();
         ran
+    }
+
+    /// The `<video>` elements whose film we play ourselves (the page engine did not know its file, `Pagina::open_media`) and
+    /// whose picture has changed since the last time this was asked; then [`Page::film_picture`] gives it.
+    pub fn films_changed(&mut self) -> Vec<Node> {
+        let b = self.engine().host_mut();
+        let now = b.page.now_ms();
+        let mut out = Vec::new();
+        for (&el, f) in b.own.iter_mut() {
+            if let Some(i) = f.frame_at(f.now(now)) {
+                f.show(i);
+                if f.shown.is_some() && f.told != f.shown {
+                    out.push(el);
+                }
+            }
+        }
+        out
+    }
+
+    /// The picture that our own film of this element shows now: width, height, red, green, blue, alpha (255) per pixel.
+    /// `None` = it is not ours, or has no picture (yet). Draw it as you draw the pictures of `<img>` (`object-fit` …).
+    pub fn film_picture(&mut self, el: Node) -> Option<(u32, u32, &[[u8; 4]])> {
+        let b = self.engine().host_mut();
+        let now = b.page.now_ms();
+        let f = b.own.get_mut(&el)?;
+        let i = f.frame_at(f.now(now))?;
+        f.show(i);
+        f.told = f.shown;
+        (f.size.0 > 0 && f.rgba.len() == f.size.0 as usize * f.size.1 as usize).then_some((f.size.0, f.size.1, f.rgba.as_slice()))
     }
 
     /// The canvases (`<canvas>`) whose pixels have changed since the last time this was asked.

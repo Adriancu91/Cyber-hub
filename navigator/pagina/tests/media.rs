@@ -205,3 +205,65 @@ fn the_buttons_of_a_film() {
     let out = std::thread::Builder::new().stack_size(16 << 20).spawn(work).unwrap().join().unwrap();
     assert_eq!(out, ["gata 0.8", "ratechange true 0 1 true 0.0625", "volumechange true 0 0.5 false 0.0625", "volumechange true 0 0.5 false 0.0625", "seeked true 0.4 0.5 false 0.0625", "seeked true 0.10000000000000003 0.5 false 0.0625"]);
 }
+
+/// What our decoder shows at frames 0, 3 and 9 of `mic.webm`, at pixel (5, 7).
+fn mic_pixels(file: &[u8]) -> Vec<[u8; 3]> {
+    let film = cyber_media::webm_dec::read(file).expect("WebM");
+    let v = film.first(cyber_media::webm_dec::Kind::Video).expect("a picture track");
+    let mut d = cyber_media::vp8_dec::Decoder::new();
+    let mut out = Vec::new();
+    for (i, f) in film.of(v).enumerate() {
+        let fr = d.decode(&file[f.start..f.start + f.len]).expect("decoded");
+        if [0, 3, 9].contains(&i) {
+            let px = cyber_pagina::filme::rgba(fr.width as u32, fr.height as u32, &fr.y, &fr.u, &fr.v);
+            let p = px[7 * fr.width + 5];
+            out.push([p[0], p[1], p[2]]);
+        }
+    }
+    out
+}
+
+#[test]
+fn films_we_play_ourselves() {
+    let file = include_bytes!("media/mic.webm");
+    let b64 = {
+        const T: &[u8; 64] = b"ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789+/";
+        let mut s = String::new();
+        for c in file.chunks(3) {
+            let n = (c[0] as u32) << 16 | (*c.get(1).unwrap_or(&0) as u32) << 8 | *c.get(2).unwrap_or(&0) as u32;
+            for i in 0..4 {
+                s.push(if i <= c.len() { T[(n >> (18 - 6 * i)) as usize & 63] as char } else { '=' });
+            }
+        }
+        s
+    };
+    let px = mic_pixels(file);
+    let html = include_str!("media/film-noi.html").replace("atob(FILE)", &format!("atob('{b64}')")).replace("PIXELS[", &format!("{px:?}["));
+    let work = move || {
+        let mut tree = Arbore::new(true);
+        tree.world.url = "https://exemplu.ro/film.html".into();
+        tree.world.all = true;
+        tree.world.no_films = true;
+        tree.world.now_ms = Some(|| CLOCK.get());
+        tree.open(&html);
+        let mut p = Page::new(tree, Limits { max_steps: 2_000_000_000, ..Limits::default() }).expect("the prelude runs");
+        p.load();
+        let mut shown = 0;
+        for _ in 0..5000 {
+            let Some(ms) = p.next_timer() else { break };
+            CLOCK.set(CLOCK.get() + ms);
+            p.run_timer();
+            for el in p.films_changed() {
+                shown += p.film_picture(el).is_some() as usize;
+            }
+        }
+        let lines: Vec<String> = p.page_mut().world.lines.drain(..).collect();
+        // The sound went to the page engine: from 0.05 s (where it was) to the end, at 48 kHz.
+        let sound = p.page().world.played.values().map(|s| s.1.first().map_or(0, Vec::len)).max().unwrap_or(0);
+        (lines, shown, sound)
+    };
+    let (lines, shown, sound) = std::thread::Builder::new().stack_size(16 << 20).spawn(work).unwrap().join().unwrap();
+    assert_eq!(lines, ["ok 10"]);
+    assert!(shown >= 5, "pictures given to the page engine: {shown}");
+    assert!((45_500..=46_500).contains(&sound), "samples heard: {sound}");
+}

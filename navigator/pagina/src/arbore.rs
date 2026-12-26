@@ -148,6 +148,9 @@ pub struct World {
     /// The person can take a colour from the screen (EyeDropper). The eyedroppers opened (`true`) and closed by the page
     /// (`false`) are written down here, in order; the answer is given with `Page::colour_picked`.
     pub eyedropper: bool,
+    /// What was given to be heard for our own films (`play_sound`, numbers from 2^31), each one's samples one after another; and
+    /// how many times each was stopped.
+    pub played: alloc::collections::BTreeMap<u32, (f64, Vec<Vec<f32>>, u32)>,
     pub droppers: Vec<(u32, bool)>,
     pub shown: alloc::collections::BTreeMap<Node, Vec<u8>>,
     /// Letters for `<canvas>`: what `Pagina::text_shape` is asked.
@@ -1845,6 +1848,23 @@ impl Pagina for Arbore {
     // (The rules of films are ours; here nobody sees or hears them.)
     fn can_play(&self, mime: &str) -> u8 {
         if self.world.all && !self.world.no_films { crate::media::known(mime) } else { 0 }
+    }
+    fn play_sound(&mut self, context: u32, rate: f64, channels: &[Vec<f32>]) {
+        if context < 1 << 31 {
+            return;
+        }
+        let e = self.world.played.entry(context).or_insert((rate, Vec::new(), 0));
+        e.0 = rate;
+        e.1.resize(e.1.len().max(channels.len()), Vec::new());
+        for (a, b) in e.1.iter_mut().zip(channels) {
+            a.extend_from_slice(b);
+        }
+    }
+    fn stop_sound(&mut self, context: u32) {
+        if context < 1 << 31 {
+            return;
+        }
+        self.world.played.entry(context).or_insert((0.0, Vec::new(), 0)).2 += 1;
     }
     fn open_media(&mut self, _el: Node, _url: &str, file: &[u8]) -> Option<crate::media::Media> {
         if self.world.no_films { None } else { crate::media::read(file) }

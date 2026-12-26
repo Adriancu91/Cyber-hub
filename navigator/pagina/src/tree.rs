@@ -945,11 +945,13 @@ pub trait Pagina {
         None
     }
     /// "canPlayType" of films and sounds: 0 = no, 1 = maybe, 2 = probably ([`crate::media::known`] knows the usual types). A page
-    /// engine that plays nothing leaves it at 0: pages then offer something else.
+    /// engine that plays nothing leaves it at 0: pages then offer something else (or what we play ourselves, `open_media`).
     fn can_play(&self, _mime: &str) -> u8 {
         0
     }
     /// The file of an `<audio>` or `<video>` has come: can it be played? ([`crate::media::read`] reads its length and its size.)
+    /// `None` = not by the page engine: WebM with VP8 and the sounds `cyber_media` reads are then played by us (`Page::films_changed`,
+    /// `Page::film_picture` give the picture; the sound comes through `play_sound`).
     fn open_media(&mut self, _el: Node, _url: &str, _file: &[u8]) -> Option<crate::media::Media> {
         None
     }

@@ -1,7 +1,7 @@
 //! Opens an HTML file with its scripts and prints what they log: `cargo run --release --example pagina -- file.html`.
 //! `DISC=1`: a disk in memory for File System Access. `FONTURI=folder`: the fonts of the computer (`queryLocalFonts`), the `.ttf` / `.otf` / `.ttc` files there. `PIPETA=1`: an eyedropper (it gives no colour: nobody is there to choose). `TOT=1`: also what is off until the user allows it (passkeys, accounts) or is given by the server (service workers).
 //! `FONT=file.ttf` gives letters to `<canvas>` (for the usual families). `INTRARE=1`: the boxes have places, and the page may press keys itself
-//! (`__intrare.key('down', 'a', 'KeyA')`), to try editors and menus. `URL=http://…`: where the page says it is (it brings nothing from there: all it needs is in the file, pictures too; `RASPUNSURI=folder`: what it asks for with `fetch` comes from there). `AUDE=1`: at the end, the page as a reader for the blind gets it.
+//! (`__intrare.key('down', 'a', 'KeyA')`), to try editors and menus. `URL=http://…`: where the page says it is (it brings nothing from there: all it needs is in the file, pictures too; `RASPUNSURI=folder`: what it asks for with `fetch` comes from there). `AUDE=1`: at the end, the page as a reader for the blind gets it. `FILME=noi`: the page engine knows no film or sound file.
 #[path = "comun/inflate.rs"]
 mod inflate;
 #[path = "comun/litere.rs"]
@@ -42,6 +42,8 @@ fn main() {
         }
         tree.world.edge = input;
         tree.world.all = std::env::var_os("URL").is_some();
+        // `FILME=noi`: a page engine that knows no film (what plays is only what we play ourselves).
+        tree.world.no_films = std::env::var("FILME").is_ok_and(|v| v == "noi");
         tree.world.decode = Some(png::decode);
         // `DISC=1`: a disk in memory (File System Access), with the folder `Calculator`.
         if std::env::var_os("DISC").is_some() {

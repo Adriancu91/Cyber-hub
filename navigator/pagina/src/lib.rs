@@ -24,6 +24,7 @@ mod encoding_cjk;
 mod encoding_tables;
 mod asezare;
 mod entity_table;
+pub mod filme;
 pub mod fonturi;
 mod importmap;
 pub mod curat;
