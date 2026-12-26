@@ -172,3 +172,7 @@ let pachet = pachet_kronos::reteta::pachet_os(&intrare /* rezultat.json, harta, 
   mai sunt limbi, `{{f}}` / `{{tl}}` → `{{X}}`, `{{ill2|A|…}}` → `A`; desfacerea veche la octet; discuții: 1.576 / 9.230 fire cu alt
   text, `[…]` 4.078 → 1.966; `desface --plin` → `b268fe62…`. `examples/masura_v10.rs`, `tests/plin.rs` (`v10_*`), `RULARE-TUF.md` §S,
   `semne_plin_v10_20261201.json`.
+- **Nota 12:50 (26 dec) — testul `w2_plin` care pica pe Windows (S247):** cauza e în test, nu în program. Două teste scriau în
+  același dosar temporar (`w2_plin_ies_veche_<proces>`). Reprodus pe Linux: 19 căderi exact ca la Kronos, din 300 de rulări.
+  Reparat cu o pază care oprește orice nume temporar dat de două ori, la fel pe orice sistem. v4 + fișierul nou: 237 trec.
+  Detalii: `TEST-WINDOWS.md`.

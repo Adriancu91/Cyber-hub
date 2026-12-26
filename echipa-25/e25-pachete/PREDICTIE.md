@@ -1214,3 +1214,22 @@ articole **sub 300**; restul cifrelor ca la prima rulare (fire cu alt text, adre
   1.576 tot 1.576 ✓ (±2 %).
 - Desfacerea veche la octet ✓ (`desface` `2815edc2…`; `discutii` fără opțiune, `cmp`). Testele: cele 4 noi verzi din prima;
   1 veche schimbată (`{{f|X}}` în `tests/discutii.rs`) ✗ — n-o prezisesem. **279 verzi** + 4 la cerere.
+
+## Testul `w2_plin` care pică pe Windows (nota centrului 26 dec 12:50), scrisă 26 dec ~12:56, ÎNAINTEA probelor
+Citind codul (de două ori, drumul întreg): programul `w2_plin` citește și scrie numai octeți (`fs::read` + `String::from_utf8`,
+`fs::write`), deci nici CRLF, nici cp1252, nici `\` din cale nu pot schimba fraza. Bănuiala mea: **nu e programul, e testul**.
+`neschimbat_da_bucata_vazuta_la_octet` (bucla `imp` = „veche”, „noua”) și `reparat_lipsa_si_impartirea_veche` (numele „veche”)
+folosesc **același dosar temporar** `w2_plin_ies_veche_<proces>` (testele rulează în paralel, în același proces). Pe Windows,
+mai lent, primul test scrie `antrenare.txt` (100 de texte, textul W2 neschimbat, fără frază) peste al doilea, după ce al doilea
+și-a scris deja manifestul (41 schimbate). Așa se potrivesc exact cifrele lui Kronos: 100 de texte, 41 în manifest, 0 fraze.
+Prezic: (1) testul vechi, rulat de 200 de ori pe Linux cu un singur procesor (`taskset -c 0`), pică **de cel puțin 1 ori**, cu
+același „left: 0, right: 41”; (2) cu o pază în test (orice dosar temporar dat a doua oară în același proces → oprire), testul
+vechi pică pe Linux **de fiecare dată** (determinist), iar cu numele făcute unice (contor) trece de fiecare dată; (3) programul
+`src/bin/w2_plin.rs` nu se schimbă deloc, deci bucata A′ făcută cu v4 e aceeași; în copia v4 se schimbă **un singur fișier**:
+`tests/w2_plin.rs`. Celelalte fișiere de teste cu dosare temporare: nu găsesc alt nume dublat (le-am scanat).
+### Rezultatele, scrise după probe, 26 dec 13:04 (`TEST-WINDOWS.md`)
+- (1) ✗ cu toate testele fișierului, pe un procesor: **0 / 200** picate (prezis „cel puțin 1”). Doar cu cele două teste
+  (`neschimbat reparat`): **107 / 300** picate, dintre care **19** exact ca la Kronos (rândul 122, `left: 0, right: 41`) — cauza e
+  cea bănuită, dar cursa e mai rară decât credeam când rulează toate testele.
+- (2) ✓ paza cu numele vechi: **30 / 30** picate, de fiecare dată; cu numele unice: 0 / 300, 0 / 100, 0 / 50.
+- (3) ✓ programul neschimbat; un singur fișier schimbat; v4 cu fișierul nou: **237 trec, 0 picate, 4 sărite**; hub-ul: 279 / 0 / 4.

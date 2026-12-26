@@ -124,3 +124,6 @@ singur, copiat fără hub, **nu se construiește**: testele lui `numara` cer dos
 (MĂSURAT: copiat singur → eroare; cu cele două dosare → merge). **Cât durează (MĂSURAT aici, 2 nuclee, 8 GB):** construirea
 ~40 s; `desface --plin` pe arhiva întreagă ~4 min; `w2_plin` ~10 min (§2) — A′ și B împreună sub o jumătate de oră, plus
 aducerea arhivei (`rowiki-20261201-pages-articles.xml.bz2`, ~860 MB) și a celor două parquet W2.
+**Testul care a picat pe Windows (S247, 26 dec):** era o greșeală a testului, nu a programului. Două teste foloseau același dosar
+temporar. Reparația e în `tests/w2_plin.rs` (un singur fișier, și pentru copia v4; `w2_plin` neschimbat, deci A′ iese la fel):
+`TEST-WINDOWS.md`.
