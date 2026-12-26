@@ -84,6 +84,8 @@ Timpul pe feluri de lansări (853 de lansări pe pas): **nu avem încă tabelul*
 
 **26 dec 09:15 — paza pe două locuri (P624) PROBATĂ pe placă (08:44–09:03, `cand-834l`):** la bit cu martorul, cost **+0,67 %** pe pas (273,472 → 275,307 ms), față de +24 % în forma cu un loc (`rezultate/2026-12-26-workstation-p624/REZULTAT.md`). Pentru noapte mai trebuie: rândul de noapte cu economiile (R-1, D-1, R-3, R-8) + paza împreună, probat scurt; apoi „da”-ul lui Adrian pentru paza în rețetă.
 
+**26 dec 13:48 — rândul nopții cu economiile + paza (P626 + P626b) PROBAT pe placă (12:53–13:41, `cand-834m`):** faza pe bucăți cu paza pe două locuri 4.000 / 4.000, puncte cu cheile pazei, cost în zgomot; faza a doua din 88.000 cu R-8 + R-3 = −606 MiB, +3 % pe pas față de L3-B (de lămurit) (`rezultate/2026-12-26-workstation-p626/REZULTAT.md`).
+
 **Ordinea de aici (centrul):** (1) rânduri M / Z / O cu rată fixă → dovada la bit; (2) R-3 partea sigură (192 + 36 MiB) → sesiunea OS → probă; (3) `--zone-comune --greutati-o-data` + R-3 în rândul nopții; (4) R-4; (5) cu toate adunate, brațul B (16 × 768) încape în forma nopții cu starea pe placă — hotărârea rămâne a regulii lui Kronos și a pazei NaN.
 
 ## 4. Ținte de lucru („scoatem bun” = cel puțin una atinsă pe placă)
