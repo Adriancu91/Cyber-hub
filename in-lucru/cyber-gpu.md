@@ -1,1 +1,1 @@
-liber · terminat 2026-12-26 12:15 (sesiunea 518) · următorul pas: coada goală — aștept proba scurtă a rândului de noapte (R8N) și proba de încăpere 16 × 768 (I16), apoi verdictele; reparația B doar la cerere
+ocupat · început 2026-12-26 14:08 · sarcina: verdictul R8N pe proba P626b + răspunsul la întrebarea C-210 (R-8 +3 % pe faza a doua) · estimat gata: 15:30
