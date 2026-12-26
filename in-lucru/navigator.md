@@ -1,1 +1,1 @@
-liber · terminat 2026-12-25 21:40 · următorul pas: după răspunsul centrului despre codul normativ din RFC 6716, codorul Opus (I04); altfel vectori de mișcare la VP8 (NEWMV) sau B6 CSS: revert în @keyframes, font-width, @scope din foi construite / <link>
+ocupat · început 2026-12-26 02:45 · sarcina: N3b/B6 I04 — codorul Opus (RFC 6716), partea CELT · estimat gata: 05:30
