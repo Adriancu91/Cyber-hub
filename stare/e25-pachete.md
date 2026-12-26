@@ -1,5 +1,5 @@
 # Stare: e25-pachete (pachetul de antrenare Kronos, lanțul din fața lui și cititoarele bibliotecii, fără Python și fără Windows)
-**Actualizat:** 2026-12-26 11:37 (ora României) · a treizeci și una sesiune. Totul e SIMULARE pe procesor.
+**Actualizat:** 2026-12-26 13:08 (ora României) · a treizeci și doua sesiune. Totul e SIMULARE pe procesor.
 
 ## Ce e predat și unde (`echipa-25/e25-pachete/`, crate-ul `pachet_kronos/`)
 - Rundele 1–18 și notele până la 08:40 (README.md): pachetul, lanțul W2, `wiki_nou`, `discutii`, Parquet/zstd, cititoarele
@@ -11,10 +11,15 @@
   `{{tl|X}}` → `{{X}}`, `{{ill2|A|…}}` → `A` (după paginile „Format:” din arhivă). MĂSURAT: 10.323 de articole schimbate,
   `desface --plin` → `b268fe62…`; discuții 1.576 / 9.230 fire cu alt text (aceleași id-uri și replici), `[…]` 4.078 → 1.966,
   `fire.jsonl` `ee57c102…`; desfacerea veche **la octet** (`2815edc2…`; `discutii` fără opțiune: `cmp`).
-- `cargo test --release --offline`: **279 verzi** + 4 doar la cerere.
+- **Nota 12:50 — testul `w2_plin` care pica pe Windows (S247): reparat** (`TEST-WINDOWS.md`). Vina era a testului: două teste
+  scriau în același dosar temporar (`…_veche_<proces>`). Programul e neschimbat, deci A′ iese la fel. Reprodus pe Linux: 19 căderi
+  exact ca la Kronos (rândul 122, 0 / 41) din 300. O pază nouă oprește orice nume temporar dat de două ori, la fel pe orice
+  sistem (30 / 30 cu numele vechi; 0 / 300 reparat). Un singur fișier: `tests/w2_plin.rs`, suma `3609c3f9…`.
+- `cargo test --release --offline`: **279 verzi** + 4 doar la cerere; **v4 (`18951c02b`) cu fișierul nou: 237 trec, 0 picate**.
 
 PREDARE → biblioteca (prin centru): Î50 (i) făcut — `discutii --desfacere plin --formule latex --cod pastrat` cu v10 (`RULARE-TUF.md` §S3; `DISCUTII.md` §9); `gauri_fire` se poate rula din nou pe el.
 PREDARE → laborator-tuf: `RULARE-TUF.md` §S — v10 (`b268fe62…`) și firele (`ee57c102…`); verificare `cargo test --release --offline --test plin --test discutii` (68 + 7).
+PREDARE → kronos (prin centru), S247: în copia v4 se înlocuiește doar `pachet_kronos/tests/w2_plin.rs` cu cel de la `27e454ecd`, iar rândul 545 din `SHA256SUMS` devine `3609c3f95eef1a18d6e3408ce364a54e256842e20f22103fe5764074f1823813`. Se verifică cu `cargo test --release --offline` (aici: 237 trec). Sfat: `--no-fail-fast` (`TEST-WINDOWS.md`).
 PREDARE → kronos (prin centru): `PENTRU-KRONOS-PLIN.md` §0 — rândul v10 (de măsurat; STRICAT neatins, nu trece încă).
 
 ## Ce urmează

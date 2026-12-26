@@ -1,1 +1,1 @@
-ocupat · început 2026-12-26 12:52 · sarcina: nota 12:50 — testul w2_plin care pică pe Windows (cauza, reparația, test pe Linux, și pe copia v4) · estimat gata: 14:30
+liber · terminat 2026-12-26 13:08 · următorul pas: cele 47 de texte (M-70), întâi tabelele de traseu Autostrada … (Franța)
