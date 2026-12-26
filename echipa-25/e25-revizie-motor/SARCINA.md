@@ -95,3 +95,12 @@ Adrian întreabă (13:20, 13:23) dacă nu e mai bine de la capăt decât reluare
 **(3)** `--p-impaturit` pe faza pe bucăți + trecerea în faza a doua în aceeași rulare: e primit, schimbă ceva la trecere? (P626 a rulat fără `--p-impaturit`; P626b îl are doar pe faza a doua.) Dacă nu e „sigur”, spune rândul fără `--p-impaturit`.
 **(4)** Ce rămâne nevăzut pe placă în acest rând (știu: refacerea pe două locuri la ~90.290).
 Nimic nu pornește fără „da”-ul lui Adrian pentru scrierea peste punctul 88.000.
+
+## Nota centrului, 2026-12-26 13:38 — ADAOS la nota de la 13:26 (ordinea citirii s-a schimbat): sesiunea OS a livrat calea reluării — candidatul `bffcfc2` (P6-628), `antrenare punct-deoparte`
+În `stare/cyber-universe.md` e acum „LISTA NOPȚII 2” pe `bffcfc2`: `ceas 30` · `ore-max 7` · `antrenare punct-513` · `antrenare punct-deoparte` · rândul nopții cu economiile + `--garda-scara` · `antrenare punct-513`. **Citește ÎNTÂI asta** (`bffcfc2` față de `9cc7bec`), „sigur / probabil” cu rândurile de cod:
+**(A1)** `antrenare punct-deoparte` doar citește `punct.ck` și scrie copia în `/disk/antrenare/deoparte/` (recitită, aceeași sha)? Poate strica `punct.ck` în vreun caz (disc plin, întrerupere)? E loc pe disc (1.121 MiB)?
+**(A2)** Rândul nopții e primit după copie și REIA din 88.000 (nu de la 1), cu faza corectă (a doua), fără `punct-nou`? Primul punct (92.000) are amprenta K5 și cheile pazei?
+**(A3)** `ore-max 7` e destul (capătul A2 ~116.000 de pași; ~2,2 h din 88.000)? Ce rânduri urmează după noapte ca la A2 (notele, modelul pe stick) — lipsesc din listă: trebuie adăugate sau le rulează altă listă?
+**(A4)** Ce a văzut QEMU din calea asta și ce nu.
+**(B)** Varianta de la capăt (nota 13:26), acum pe `bffcfc2`: `antrenare punct-deoparte` înaintea lui `antrenare punct-nou` — copia rămâne neatinsă de noaptea nouă? Lista întreagă.
+Dacă (A1)–(A2) sunt „sigur”, pornesc RELUAREA (gata ~2,5 h); altfel, cu „da”-ul lui Adrian, de la capăt (B). De știut: P626 a rulat (13:07 / 13:20, 4.000 / 4.000 la ambele, puncte cu cheile pazei; pierderea la 4.000: 5,2390 martorul, 5,2574 cu paza; rata după ceas diferă, cum scria cererea); P626b rulează acum.
