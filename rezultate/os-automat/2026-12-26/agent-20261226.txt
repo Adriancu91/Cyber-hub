@@ -112,3 +112,10 @@ Nu există lucrări în așteptare.
 
 **Memorie:** libera circa 120 GiB, folosita circa 7 GiB. Temperatura nu apare in date. Reteaua e conectata la 100 Mb/s.
 
+2026-12-26 05:59 tura 1
+Calculatorul a pornit acum 22 de secunde si ruleaza lista automata: pasul 2 din 4, un test pe placa video (200 de pasi, lot de 6).
+Testul abia a pornit: in jurnal nu apar inca pasi facuti, viteza, pierderi sau temperatura.
+Memoria e aproape toata libera: circa 128 GB liberi, sistemul foloseste doar ~57 MB.
+Reteaua merge (100 Mb/s, adresa primita), discurile si stick-ul sunt montate, fara erori sau avertismente.
+Singura abatere: placa de retea a raportat ca un pas de pornire („LAN_INIT_DONE”) nu a venit, dar legatura functioneaza normal.
+
