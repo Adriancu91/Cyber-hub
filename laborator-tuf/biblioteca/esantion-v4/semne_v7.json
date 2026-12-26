@@ -1,0 +1,7 @@
+{
+ "unealta": "pachet_kronos semne_stricaciuni (SEMNE.md)",
+ "fisiere": [
+  {"fisier": "articole_plin_v6.jsonl", "sha256": "7836acbde3cc023b39eda3dd6dcf97ce5b7cb0434d35d38bf12bd1df5ab57b22", "texte": 551002, "texte_cu_semne": 33521, "texte_cu_dublari": 26533, "dublari": 71447, "in_in": 174, "rand_incepe_gol": 25530, "celula_goala": 179180, "goluri": 846679},
+  {"fisier": "articole_plin_v7.jsonl", "sha256": "9e32259cf1500cb5d32aae76f9d5ff20d4c8341f2c203b60ea052557ccb703f3", "texte": 551002, "texte_cu_semne": 33522, "texte_cu_dublari": 26533, "dublari": 71447, "in_in": 174, "rand_incepe_gol": 25531, "celula_goala": 179180, "goluri": 846625}
+ ]
+}

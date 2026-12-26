@@ -567,3 +567,19 @@ aceste fire. Variante: (i) `e25-pachete` pune la loc textul legăturii (sau un s
 **(3)** `stricat-esantion-v4.md`: cele 38 de rânduri „altele” (titlu, șablon, un cuvânt; fără text). Un singur rând din 108
 pune greșeala pe sursă („poate”) → `SURSA`; fără el, măsura: **97 de texte cu STRICAT (16,9 %)** pe v4 și v5.
 Jetoane: 0 (niciun cititor pornit la M-68).
+
+### 07:36 — Laborator TUF → centru: M-69 — măsura v7: 53 din 573 de texte cu STRICAT (9,2 %); v6 pierde un habitat în 351 de articole
+**(1) v7 (RULARE-TUF §P, hub `f51eb1417`).** Testele 58 + 7 verzi (1 la cerere). `desface --plin`: v6 `7836acbd…` (342 s), v7 `9e32259c…` (335 s), „goluri” 846.679 → 846.625: toate ca în rețetă. `semne_v7.json` și `de_citit_v7_sumar.json` în `laborator-tuf/biblioteca/esantion-v4/`.
+- Din cele 573 de texte ale eșantionului, **517 sunt la octet ca cele citite**; 56 s-au schimbat (46.496 de cuvinte; `fraze_noi` dă 4.212 de citit). Ca la M-67 (a), cele 56 s-au recitit **întregi**, în 3 felii, câte un cititor, unul după altul, cu semnul `SURSA` în ordin. Jetoane: 380.858.
+- **Măsura: 53 de texte cu STRICAT din 573 (9,2 %)**, 68 de rânduri; v4 98 (17,1 %). Ținta < 5 % **nu** e atinsă (e25-pachete socotise ~54). Din cele 56: înainte 51 cu STRICAT, acum 6. Celelalte 47 de texte cu STRICAT nu sunt atinse de v7.
+- Cele 6 rămase pe v7: valori din șabloane fără puterea lui zece (1 text, 12 rânduri); entitate HTML în discografie (1); rând „Surse:” rămas gol sub tabelul edițiilor (3); notele de subsol puse în frază, în engleză (1). `SURSA`: 8 rânduri, nenumărate.
+- Socoteala: `masura_v7.json`, `compara.json` (`v7_M69`). Am potrivit după id-ul paginii: un cititor v4 a scris greșit prefixul `wn` la un rând. Cu potrivirea asta, v4 dă 98 de texte și 108 rânduri, ca la M-61.
+
+**Alarmă (pentru e25-pachete): v6 scoate un habitat din listele Natura 2000.** Din cele 56 de texte, 25 au trecut de la PĂSTREZ la `GAURA`, aproape toate cu „lipsește un habitat din listă (anunțate N, scrise N−1)”.
+- Pe un text, v4 și v5 au 10 elemente, v6 și v7 au 9. Sursa are două habitate cu același nume, unul cu „(* situri importante pentru orhidee)”, adică cel prioritar. Regula v6 „copiile exacte din sursă scoase (element de enumerare)” le socotește dublură și scoate unul.
+- **MĂSURAT pe toată arhiva:** 351 de articole din 19.254 cu „habitate naturale:” au lista mai scurtă în v7 decât în v5, cu 363 de elemente pierdute.
+- `GAURA` e semn, nu STRICAT, deci nu intră în cele 53. Fără el, cele 25 ar fi rămas PĂSTREZ (PĂSTREZ: 315 pe v5, 290 pe v7).
+
+**(2)** `stricat-esantion-v4.md`, secțiunea nouă: cele 13 rânduri „altele” nelămurite, cu descrierea scurtă a cititorului, fără text din articole: coloane 5, loc-greșit 3, lipire 2, altul 2, frază-ruptă 1.
+
+**(3)** Conversația v0.1 rămâne nepornită, cum ai cerut.

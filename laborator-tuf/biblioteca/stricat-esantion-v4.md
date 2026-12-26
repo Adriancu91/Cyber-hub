@@ -155,3 +155,23 @@ Notă (Laborator TUF, 25 dec 22:43): numărătoarea pe feluri de aici e făcută
 | Zonă cu emisii reduse | valoare dublată / bucată dublată | „poate” |
 
 Notă (Laborator TUF, 26 dec, M-68 (3)): „un cuvânt” e pus de program după cuvintele cititorului (`stricat-altele.py`, pe TUF), nu de mine; „altul” = nicio potrivire. Doar un rând din 108 spune că greșeala ar fi a sursei, și acela cu „poate”; dacă e SURSA, măsura desfacerii scade de la 98 la **97 de texte cu STRICAT (16,9 %)** pe v4 și pe v5 (textul are un singur rând STRICAT). Cititorul eșantionului nu a avut semnul `SURSA` în ordin, deci restul nu s-a întrebat.
+
+## Cele 13 rânduri „altele” rămase nelămurite după v7 (M-69 (2))
+
+Rândurile cu „un cuvânt” coloane, loc-greșit, lipire, altul, frază-ruptă, fără cele pe care `SEMNE.md` §8.2 le-a lămurit deja (Locuințe începute, Damage CTRL, Suzy Favor Hamilton, Singularitate goală, Hidrogen verde, Keith Lee). Descrierea e a cititorului, curățată ca la celelalte feluri (`stricat-lista.py`: fără ghilimele și paranteze, tăiată la primele două puncte, cel mult 90 de semne); fără text din articole. Program: `stricat-nelamurite.py`, pe TUF.
+
+| Articol | Șablon / tabel | Un cuvânt | Ce s-a stricat (cititorul) |
+|---|---|---|---|
+| Lista păsărilor din Macedonia de Nord | — | altul | la toate familiile, […] pus în loc de despărțitor, nu de valoare pierdută |
+| Pălărie evreiască | — | altul | paranteză rămasă singură pe rând sub titluri |
+| Cupa Internațională a Europei Centrale | — | coloane | rânduri mai scurte decât capul, coloanele nu se mai potrivesc |
+| Clasamentul antrenorilor din Cupa Ligii | — | coloane | coloana a pierdut valorile, rândurile încep cu |
+| Refugiat urban | — | coloane | rânduri de tabel cu mai puține celule decât coloanele ; nu se știe căror ani le aparțin va |
+| Cod de identificare a rășinii | — | coloane | tabelul a pierdut prima coloană ; rândurile nu mai spun la ce cod se referă |
+| Cărți de identitate în Spațiul Economic European | — | coloane | la România, coloanele Față/Spate conțin adresa imaginii în loc de imagine |
+| Royal Rumble (2025) | — | frază-ruptă | fraze rupte în paragrafe la mijloc |
+| Bătălia de la Kurahove | — | lipire | cuvânt lipit cu o terminație pusă greșit |
+| Biserica de lemn „Sfântul Martin” din Faraoani | — | lipire | inscripția pusă din nou lipită, fără despărțirea în silabe anunțată |
+| Campionatul Mondial de Handbal Feminin din 2023 - Echipele | — | loc-greșit | în tabelul antrenorilor un nume apare pus și în rândul altei țări |
+| Cele șapte peceți | — | loc-greșit | versetul primei peceți pus înaintea titlului secțiunii, nu după |
+| Stat confesional | — | loc-greșit | un singur rămas pe primul rând, înaintea textului |

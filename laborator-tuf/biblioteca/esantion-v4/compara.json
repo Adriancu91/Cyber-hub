@@ -50,5 +50,23 @@
   "procent_texte_cu_STRICAT_v5": 17.1,
   "jetoane": 89470,
   "nota": "masura v5 = v4 cu cele 3 texte recitite (M-67 a); celelalte 570 pastreaza verdictul v4; fara citire de control"
+ },
+ "v7_M69": {
+  "desface": "pachet_kronos::plin v7 (hub f51eb1417), articole_plin_v7.jsonl 9e32259c…, v6 7836acbd…",
+  "texte_schimbate_fata_de_cum_au_fost_citite": 56,
+  "cuvinte_recitite": 46496,
+  "texte_la_octet_aceleasi": 517,
+  "cititori": "3 felii, cate un cititor, unul dupa altul",
+  "jetoane": 380858,
+  "texte_cu_STRICAT": 53,
+  "la_suta": 9.2,
+  "randuri_STRICAT": 68,
+  "SURSA_randuri_nenumarate": 8,
+  "din_cele_56_cu_STRICAT_dupa": 6,
+  "din_cele_56_cu_STRICAT_inainte": 51,
+  "texte_cu_STRICAT_neatinse_de_v7": 47,
+  "PASTREZ": 290,
+  "tinta_sub_5_la_suta": false,
+  "nota": "potrivire dupa id-ul paginii (un cititor v4 a scris gresit prefixul wn la un rand; cu el v4 = 98 / 108 randuri, ca in raportul M-61)"
  }
 }

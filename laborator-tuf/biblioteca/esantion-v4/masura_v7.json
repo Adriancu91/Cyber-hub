@@ -1,0 +1,28 @@
+{
+ "v4": {
+  "texte_recitite": 573,
+  "texte_cu_STRICAT": 98,
+  "la_suta": 17.1,
+  "randuri_STRICAT": 108,
+  "SURSA_randuri_pasul": 0,
+  "PASTREZ": 314
+ },
+ "v5": {
+  "texte_recitite": 3,
+  "texte_cu_STRICAT": 98,
+  "la_suta": 17.1,
+  "randuri_STRICAT": 107,
+  "SURSA_randuri_pasul": 0,
+  "PASTREZ": 315
+ },
+ "v7": {
+  "texte_recitite": 56,
+  "texte_cu_STRICAT": 53,
+  "la_suta": 9.2,
+  "randuri_STRICAT": 68,
+  "SURSA_randuri_pasul": 8,
+  "PASTREZ": 290,
+  "din_cele_56_cu_STRICAT": 6,
+  "aceleasi_56_cu_STRICAT_inainte": 51
+ }
+}
