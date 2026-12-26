@@ -20,13 +20,13 @@ use crate::wikitext;
 pub use crate::plin_piese::tara;
 
 /// Ce scriu programele la `desfacere` când folosesc desfacerea plină.
-pub const DESFACERE_PLIN: &str = "pachet_kronos::plin v15 (TABELE-SABLOANE.md, peste wikitext v1; formule: gol)";
+pub const DESFACERE_PLIN: &str = "pachet_kronos::plin v16 (TABELE-SABLOANE.md, peste wikitext v1; formule: gol)";
 
 /// Ce scriu programele la `desfacere` pentru felul de formule ales (`--formule gol|latex`, nota centrului 25 dec 03:41).
 pub fn desfacere_plin(f: Formule) -> &'static str {
     match f {
         Formule::Gol => DESFACERE_PLIN,
-        Formule::Latex => "pachet_kronos::plin v15 (TABELE-SABLOANE.md, peste wikitext v1; formule: latex)",
+        Formule::Latex => "pachet_kronos::plin v16 (TABELE-SABLOANE.md, peste wikitext v1; formule: latex)",
     }
 }
 
@@ -57,8 +57,8 @@ impl Formule {
 pub fn desfacere_plin_opt(o: Optiuni) -> &'static str {
     match (o.formule, o.cod) {
         (f, false) => desfacere_plin(f),
-        (Formule::Gol, true) => "pachet_kronos::plin v15 (TABELE-SABLOANE.md, peste wikitext v1; formule: gol; cod: pastrat)",
-        (Formule::Latex, true) => "pachet_kronos::plin v15 (TABELE-SABLOANE.md, peste wikitext v1; formule: latex; cod: pastrat)",
+        (Formule::Gol, true) => "pachet_kronos::plin v16 (TABELE-SABLOANE.md, peste wikitext v1; formule: gol; cod: pastrat)",
+        (Formule::Latex, true) => "pachet_kronos::plin v16 (TABELE-SABLOANE.md, peste wikitext v1; formule: latex; cod: pastrat)",
     }
 }
 
@@ -194,6 +194,8 @@ pub struct Desfacut {
     pub ascunse: crate::plin_v14::Ascunse,
     /// v15 (`plin_v15`, `../SEMNE.md` §16): etichetele `<noinclude>` / `<onlyinclude>` scoase înaintea șabloanelor
     pub etichete_includere: usize,
+    /// v16 (`plin_v16`, `../SEMNE.md` §17): `<includeonly>` scos; rândurile și tabelele de episoade
+    pub episoade: crate::plin_v16::Episoade,
 }
 
 #[derive(Clone, Copy, Debug, PartialEq, Eq)]
@@ -586,6 +588,62 @@ fn r_data(p: &Parametri) -> Option<String> {
     }
     None
 }
+/// v16 (`../SEMNE.md` §17): `{{Start date|AAAA|LL|ZZ|HH|MM|SS|TZ}}` (pagina „Format:Start date”): ora, dacă sunt date
+/// ora și minutul, apoi data ca `{{Dată}}`, apoi fusul între paranteze; partea ascunsă (`display:none`) nu se scrie.
+fn r_start_date(p: &Parametri) -> Option<String> {
+    let doi = |x: String| if x.chars().count() < 2 { alloc::format!("0{}", x) } else { x };
+    let mut o = String::new();
+    if let (Some(h), Some(m)) = (param(p, 4), param(p, 5)) {
+        o.push_str(&doi(h));
+        o.push(':');
+        o.push_str(&doi(m));
+        if let Some(sec) = param(p, 6) {
+            o.push(':');
+            o.push_str(&doi(sec));
+        }
+        o.push_str(", ");
+    }
+    let an = param(p, 1)?;
+    match param(p, 2) {
+        Some(l) => o.push_str(&data_ro(&an, &l, &param(p, 3).unwrap_or_default())?),
+        None => o.push_str(&an),
+    }
+    if let Some(tz) = param(p, 7) {
+        o.push_str(" (");
+        o.push_str(if tz == "Z" { "UTC" } else { &tz });
+        o.push(')');
+    }
+    Some(o)
+}
+fn r_cruce_dubla(_: &Parametri) -> Option<String> {
+    Some(String::from("‡"))
+}
+fn r_cruce(_: &Parametri) -> Option<String> {
+    Some(String::from("†"))
+}
+fn r_distributie(_: &Parametri) -> Option<String> {
+    Some(String::from("<br>Distribuție:"))
+}
+/// v16: `{{StoryTeleplay|s=…|t=…|ex1=…}}` (pagina „Format:StoryTeleplay”), în celulele tabelelor de episoade.
+fn r_story_teleplay(p: &Parametri) -> Option<String> {
+    let mut o = String::new();
+    if let Some(x) = numit(p, "s") {
+        o.push_str("Poveste de: ");
+        o.push_str(&x);
+        o.push(' ');
+    }
+    o.push_str("<br />");
+    if let Some(x) = numit(p, "t") {
+        o.push_str("Scenariu de: ");
+        o.push_str(&x);
+        o.push_str("<br />");
+    }
+    if let Some(x) = numit(p, "ex1") {
+        o.push_str("Poveste și scenariu de: ");
+        o.push_str(&x);
+    }
+    Some(o)
+}
 fn r_dts_ro(p: &Parametri) -> Option<String> {
     // `{{{1}}} {{MONTHNAME|{{{2}}}}} {{{3|}}}`: ziua, luna (număr), anul
     let z = param(p, 1).unwrap_or_default();
@@ -847,6 +905,14 @@ pub fn regula(n: &str) -> Option<Regula> {
         "Sortname" => r_sortname,
         "FlagIOCathlete" | "Tooltip" | "Center" => r_p1,
         "Dts" => r_data,
+        // v16 (`../SEMNE.md` §17): datele și autorii din tabelele de episoade
+        "Start date" => r_start_date,
+        "StoryTeleplay" => r_story_teleplay,
+        // v16: semnele din titlurile episoadelor (paginile „Format:Double-dagger”, „Format:Dagger”) și „Distribuție:”
+        // din rezumate (pagina „Format:Episode cast”)
+        "Double-dagger" | "Double dagger" => r_cruce_dubla,
+        "Dagger" | "†" => r_cruce,
+        "Episode cast" => r_distributie,
         "Percentage bar" => r_procent,
         "Limba" => r_limba,
         // v4 (M-57, „titlul casetei lipsește”): șabloanele de culoare a textului afișează textul
@@ -2249,6 +2315,9 @@ pub fn desface_plin_opt(w: &str, opt: Optiuni) -> Desfacut {
     // v15 (`SEMNE.md` §16): `<noinclude>{{…/header1}}</noinclude>` — `{|` pus de piesă trebuie să ajungă la început de rând
     let mut etichete_includere = 0;
     let t = crate::plin_v15::fara_etichete_includere(&t, &mut etichete_includere);
+    // v16 (`SEMNE.md` §17): `<includeonly>` scos cu tot conținutul; rândurile tabelelor de episoade puse la loc
+    let mut episoade = crate::plin_v16::Episoade::default();
+    let t = crate::plin_v16::pune_episoade(&t, &mut episoade);
     let t = formule(&t, fel);
     // v11 (M-70, „punct dublat după valori”): `196 p.<ref …/>.` se vede „196 p.[1].”; fără notă ar rămâne „p..”
     let t = punct_dupa_note(&t, &mut st);
@@ -2390,6 +2459,7 @@ pub fn desface_plin_opt(w: &str, opt: Optiuni) -> Desfacut {
         tari_cod_alaturi: st.tari_cod_alaturi,
         ascunse,
         etichete_includere,
+        episoade,
     }
 }
 

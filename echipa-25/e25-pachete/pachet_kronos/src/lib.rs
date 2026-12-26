@@ -99,6 +99,7 @@ pub mod plin_tari_cod;
 pub mod plin_v12;
 pub mod plin_v14;
 pub mod plin_v15;
+pub mod plin_v16;
 pub mod semne;
 pub mod verdicte;
 pub mod fraze;

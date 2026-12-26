@@ -602,3 +602,57 @@ rulare, fără paza (c): `6bb188ab…`). Desfacerea veche refăcută aici: la oc
 ### 16.5 Ce aștept pe eșantion (SOCOTIT, nu măsurat)
 v15 atinge 0,23 % din articole, aproape toate liste de planete; pe cele 573 de texte, cam 1 schimbat. Socoteala din §13.4
 rămâne 15 / 573 (2,6 %).
+
+## 17. `plin v16` — rândurile tabelelor de episoade (`{{Episode list}}`, `{{Episode table}}`) și `<includeonly>`, §16.4
+Predicția: `PREDICTIE.md` (commitul `e25-pachete: predictia plin v16`, înaintea codului). Cifrele: `semne_plin_v16_20261201.json`.
+Unealta de măsură: `examples/masura_v16.rs`. SIMULARE pe procesor. v15 refăcut aici la octet (`d472a956…`).
+### 17.1 Ce am găsit în arhivă (wikitextul brut și paginile „Format:” / „Modul:”, numărat înaintea codului)
+**11.733** de apeluri `{{Episode list}}` (și `/sublist`, `Listă episoade`, `Lista episoade`) în **376** de articole; **5.805** dintre
+ele în parametrul `episodes=` al unui `{{Episode table}}` (464 de apeluri, 210 articole). „Format:Listă episoade” scrie rândul în
+HTML (`<tr>`, `<th>`, `<td>`), deci nu e piesă de tabel wiki: până la v15 rândul dispărea și tabelul ieșea doar cu capul.
+`{{Episode table}}` = „Modul:Tabel de episoade” (Lua): capul din parametri, apoi `episodes=`; tot tabelul era `[…]`.
+`<includeonly>`: 305 bucăți în 84 de articole, cele mai multe `MainList=<includeonly>…</includeonly>` și `<includeonly>\n|}</includeonly>`
+(tabelul se închide acolo doar când pagina e inclusă în alta; citită direct, tabelul continuă).
+### 17.2 Ce face v16 (`src/plin_v16.rs`, pas pus după v15, înaintea formulelor și șabloanelor; `r_start_date` … în `src/plin.rs`)
+- `<includeonly>…</includeonly>` scos cu tot conținutul (pagina citită direct nu-l arată); neînchis = neatins (0 în arhivă).
+- `{{Episode list|…}}` într-un tabel → rând de tabel wiki: o celulă pentru fiecare parametru dat (chiar gol), în ordinea șablonului
+  (numărul episodului ca cap de rând, numărul în sezon, titlul „…” cu RTitle și „AltTitle”, Aux1, regia, scenariul, Aux2, Aux3,
+  data, AltDate, codul, audiența, Aux4), apoi rezumatul (`ShortSummary`) pe rând separat. Merge și lipit (`}}{{Episode list|…}}`),
+  fiindcă șablonul scrie HTML; în afara unui tabel rămâne ca la v15 și se numără.
+- `{{Episode table|…}}` → `{|`, capul (coloanele date, cu numele implicite din modul: „Nr. în serial”, „Titlu”, „Regizat de”,
+  „Scris de”, „Data difuzării” / „Data lansării”, „Cod de producție”, „<țara> telespectatori (milioane)”; `…T` = numele scris de
+  autor, `…R` = nota de lângă nume), rândurile din `episodes=`, `|}`; și în mijlocul rândului (`{{clear}}{{Episode table|…}}`).
+- Șabloane noi în celule: `{{Start date}}` (ora, data ca `{{Dată}}`, fusul; partea ascunsă nu), `{{StoryTeleplay}}` („Poveste de:”,
+  „Scenariu de:”), `{{Double-dagger}}` → ‡, `{{Dagger}}` → †, `{{Episode cast}}` → „Distribuție:”.
+- Desfacerea veche: cod neatins; refăcută aici, la octet aceeași (`2815edc2…`).
+### 17.3 MĂSURAT pe toată arhiva (551.002 articole), v15 → v16
+| | v15 | v16 |
+|---|---|---|
+| articole cu alt text | — | **657** (0,12 %) |
+| rânduri de episod scrise / articole (`masura_v16`) | 0 | **11.586 / 375** (din ele cu rezumat 3.431) |
+| tabele `{{Episode table}}` scrise / articole | 0 | **472 / 216** |
+| apeluri lăsate (în afara unui tabel) / articole | — | 94 / 5 |
+| `<includeonly>` scoase / articole | 0 | 302 / 82 |
+| `semne`: texte cu semne / dublări „X X” / `[…]` | 33.092 / 71.469 / 666.423 | 33.166 / 71.533 / **659.319** |
+| rânduri cu „ \| ” în față / celule goale / rânduri cu `\|\|` | 16.769 / 179.023 / 5.375 | 16.770 / 179.442 / **4.982** |
+Octeții celor 657 de articole: 4,61 MB → 7,30 MB. Cele 64 de dublări noi (38 de articole) le-am citit: toate sunt în sursă (titluri
+ca „The Yada Yada”, „Piggy Piggy”, „Bye Bye Bertie”). Cele 419 celule goale noi sunt parametri dați goi (`|ProdCode =`): goale și
+pe pagină. **162 de articole au textul mai scurt**: 133 doar fiindcă `[…]` a devenit „†” / „‡”; 29 la tabele. Pe cele 26 cercetate (prima
+rulare): `<includeonly>\n|}</includeonly>` — tabelul nu mai e tăiat în două,
+rândurile de după ieșeau ca marcaj („|align="left"| …”) și acum ies ca rânduri (Lista membrilor distribuției Harry Potter 28.601 →
+11.150 caractere, niciun nume pierdut). Cuvinte pierdute (fără marcaj) în cele 26: în 9 articole — 8 cu text pus de autori în
+`<includeonly>` (pagina nu-l arată: o frază la „Egeu”, un tabel la „Represent”, o categorie la „Multiplayer”), plus capul unei
+coloane rămase goale („Referințe” la WWE Championship, scos de regula coloanelor goale).
+Am citit diferențele a 14 + 4 articole luate la întâmplare: liste de episoade (Seinfeld sezonul 4: capul + 24 de rânduri, înainte
+capul + 22 de `[…]`), filme (X-Men: data lansării în loc de `[…]`), Battlestar Galactica, Casa Dragonului; nicio bucată pierdută.
+Versiunea: `desfacere` = `pachet_kronos::plin v16 …`; pe arhiva 20261201, `desface --plin` → SHA-256 **`30f6ba9f…`** (rulări
+intermediare: `9b11b41b…`, `a4f8d3fc…`, în `semne_plin_v16_20261201.json`). Discuțiile: 9.230 de fire, `fire.jsonl` la octet ca v15
+(`9d176b1b…`). `cargo test --release --offline`: **297 / 0 / 4**.
+### 17.4 Ce n-a făcut v16 (găsit, pentru centru)
+- Cele 4 articole cu `MainList` = propriul titlu (124 de apeluri, cele mai multe „Lista episoadelor din Totul despre sex”): pagina
+  ascunde rezumatele, desfacerea nu știe titlul și le scrie. Text scris de om, dar pe care pagina nu-l arată.
+- 5 articole (94 de apeluri) au `|}` în sursă între rânduri: rândurile de după rămân ca la v15 (`SURSA`).
+- Antetele de secțiune puse în interiorul unui tabel ies ca marcaj („== Personaje principale ==”), ca înainte.
+### 17.5 Ce aștept pe eșantion (SOCOTIT, nu măsurat)
+v16 atinge 0,12 % din articole (aproape toate liste de episoade și filme); pe cele 573 de texte, cam 0–1 schimbat. Socoteala din §13.4
+rămâne 15 / 573 (2,6 %).

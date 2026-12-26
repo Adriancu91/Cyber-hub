@@ -931,3 +931,49 @@ fn v15_listele_planetelor_minore_sunt_tabele() {
     let d = desface_plin("Început.<noinclude> Văzut.</noinclude> <ONLYINCLUDE >Și acesta.</onlyinclude>");
     assert_eq!(d.text, "Început. Văzut. Și acesta.");
 }
+
+#[test]
+fn v16_tabelele_de_episoade_au_randuri() {
+    // SEMNE.md §17: 11.733 de apeluri `{{Episode list}}` în 376 de articole; până la v15 tabelul ieșea doar cu capul
+    let w = "{| class=\"wikitable\"\n|-\n! Nr. în<br />serial\n! Nr. în<br />sezon\n! Titlu\n! Regia\n! Premiera\n|-\n{{Episode list/sublist|Lista episoadelor din X\n|EpisodeNumber = 23\n|EpisodeNumber2 = 1\n|Title = In My Time of Dying\n|DirectedBy = [[Kim Manners]]\n|OriginalAirDate = {{Start date|2006|9|28}}\n|ShortSummary=<!-- ascuns -->\n|LineColor = 003888\n}}\n{{Episode list\n|EpisodeNumber = 24\n|EpisodeNumber2 = 2\n|Title = Everybody Loves a Clown\n|DirectedBy = Phil Sgriccia\n|OriginalAirDate = {{Start date|2006|10|5}}\n|ShortSummary = Frații pleacă la un circ.\n}}\n|}";
+    let d = desface_plin(w);
+    assert_eq!(d.text, "Nr. în serial | Nr. în sezon | Titlu | Regia | Premiera\n23 | 1 | „In My Time of Dying” | Kim Manners | 28 septembrie 2006\n24 | 2 | „Everybody Loves a Clown” | Phil Sgriccia | 5 octombrie 2006\nFrații pleacă la un circ.");
+    assert_eq!((d.episoade.randuri, d.episoade.rezumate, d.goluri), (2, 1, 0));
+    // `{{Episode table}}` (un modul): capul din parametri, cu numele din modulul arhivei, apoi rândurile din `episodes=`
+    let w = "{{Episode table |background=#544D2C |overall= |title= |director= |aux2= |airdate= |viewers= |country=US |aux2T=Personaj |episodes=\n{{Episode list\n |EpisodeNumber = 1\n |Title = Currahee\n |DirectedBy = [[Phil Alden Robinson]]\n |Aux2 = Richard Winters\n |OriginalAirDate = {{Start date|2001|9|9}}\n |Viewers=9.90<ref>sursa</ref>\n}}\n}}";
+    let d = desface_plin(w);
+    assert_eq!(d.text, "Nr. | Titlu | Regizat de | Personaj | Data difuzării | US telespectatori (milioane)\n1 | „Currahee” | Phil Alden Robinson | Richard Winters | 9 septembrie 2001 | 9.90");
+    assert_eq!((d.episoade.tabele, d.episoade.randuri, d.tabele), (1, 1, 1));
+    // `<includeonly>` scos cu tot conținutul; neînchis = neatins; `Episode list` în afara unui tabel = lăsat
+    let d = desface_plin("A<includeonly>ascuns</includeonly> B. <INCLUDEONLY >și ăsta</includeonly >\n\nC");
+    assert_eq!(d.text, "A B. \n\nC");
+    assert_eq!(d.episoade.includeonly, 2);
+    let d = desface_plin("Text.\n{{Episode list|EpisodeNumber=1|Title=X}}\nAlt text.");
+    assert_eq!((d.episoade.lasate, d.episoade.randuri), (1, 0));
+}
+
+#[test]
+fn v16_tabelul_de_episoade_in_mijlocul_randului() {
+    // `Dosarele X (sezonul 2)`: `….<onlyinclude>{{Episode table|…|episodes={{Episode list/sublist|…}}}}</onlyinclude>`
+    let w = "Episoadele marcate.<onlyinclude>{{Episode table|overall=5|title=23|airdate=13|episodes={{Episode list/sublist|The X-Files (season 2)\n|EpisodeNumber=25\n|Title=Little Green Men\n|OriginalAirDate={{Start date|1994|9|16}}\n}}}}</onlyinclude> După.";
+    let d = desface_plin(w);
+    assert_eq!(d.text, "Episoadele marcate.\n\nNr. | Titlu | Data difuzării\n25 | „Little Green Men” | 16 septembrie 1994\n\n După.");
+    assert_eq!((d.episoade.tabele, d.episoade.randuri, d.episoade.lasate), (1, 1, 0));
+}
+
+#[test]
+fn v16_randuri_lipite_pe_acelasi_rand() {
+    // `Intrusul (serial)`: `}}{{Episode list|…}}` — șablonul scrie `<tr>`, deci rândurile sunt separate și așa
+    let w = "{| class=\"wikitable\"\n! Nr. !! Titlu !! Regia\n|-\n{{Episode list\n| EpisodeNumber = 1\n| DirectedBy = A\n}}{{Episode list\n| EpisodeNumber = 2\n| DirectedBy = B\n}}\n|}";
+    let d = desface_plin(w);
+    // titlul (celulă mereu scrisă) e gol în toate rândurile: coloana goală iese cu tot cu cap (regula v3)
+    assert_eq!(d.text, "Nr. | Regia\n1 | A\n2 | B");
+    assert_eq!((d.episoade.randuri, d.episoade.lasate), (2, 0));
+}
+
+#[test]
+fn v16_semnele_din_titluri_si_distributia() {
+    let d = desface_plin("„La cazinou”{{double dagger}} și {{Dagger}}. Rezumat. {{Episode cast}} A ca B.");
+    assert_eq!(d.text, "„La cazinou”‡ și †. Rezumat. Distribuție: A ca B.");
+    assert_eq!(d.goluri, 0);
+}

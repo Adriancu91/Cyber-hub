@@ -42,7 +42,7 @@ pub fn tara(cheie: &str) -> Option<&'static str> {
 }
 
 /// Sfârșitul construcției care începe la `i` (`{{…}}`, `{{{…}}}` sau `[[…]]`), ca să sărim peste ea la împărțire.
-fn sfarsit(b: &[u8], i: usize) -> Option<usize> {
+pub(crate) fn sfarsit(b: &[u8], i: usize) -> Option<usize> {
     if b[i..].starts_with(b"[[") {
         let mut d = 0usize;
         let mut k = i;

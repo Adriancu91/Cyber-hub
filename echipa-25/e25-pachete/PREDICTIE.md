@@ -1373,3 +1373,14 @@ Prezic: (1) testele noi trec; (2) pe arhivă: **330–450** de articole schimbat
 rânduri noi; (3) `[…]` ±2.000; dublări „X X” ±200; rânduri cu `||` 5.375 → ±100; (4) ieșirea crește cu 2–6 MB; (5) desfacerea
 veche la octet (`2815edc2…`); (6) testele vechi trec (doar numele versiunii); (7) cele 4 articole cu MainList = propriul titlu
 vor avea rezumate pe care pagina nu le arată (le număr, nu le repar: desfacerea nu știe titlul paginii).
+### Rezultatele, scrise după probe, 27 dec ~00:10 (`SEMNE.md` §17)
+- (1) ✓ testele noi trec (4 teste `v16_*`; două așteptări corectate de mine: rândurile goale dintre tabel și text, coloana goală scoasă).
+- (2) ✗ articole schimbate: **657** (prezis 330–450): n-am prezis că `<includeonly>\n|}</includeonly>` taie tabele în afara episoadelor
+  (26) și nici regulile mici adăugate după prima rulare (crucile `{{Dagger}}` / `{{Double-dagger}}` în alte articole: 134);
+  rânduri: **11.586** ✓ (prezis 11.000–11.733).
+- (3) ✗ `[…]`: −7.104 (prezis ±2.000; `{{Start date}}` din celule a cântărit mai mult); ✓ dublări +64 (±200, toate din sursă);
+  ✗ rânduri cu `||`: −393 (prezis ±100).
+- (4) ✓ ieșirea: +2,69 MB în cele 657 de articole (prezis 2–6 MB). (5) ✓ desfacerea veche la octet (`2815edc2…`).
+- (6) ✓ testele vechi trec (doar numele versiunii). (7) ✓ cele 4 articole: rămân cu rezumatele (§17.4).
+- N-am prezis: `{{Episode table}}` în mijlocul rândului (`….<onlyinclude>{{Episode table`, 7 articole) și rândurile lipite
+  `}}{{Episode list` (Intrusul): prima rulare le lăsa; reparate, rulate din nou.

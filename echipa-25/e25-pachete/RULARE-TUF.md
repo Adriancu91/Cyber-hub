@@ -549,3 +549,24 @@ pagini „Lista planetelor minore: …” (doar subpagini transcluse) rămân ma
 |---|---|
 | `articole_plin_v15.jsonl`, `fire_plin_v15/*`, `de_citit_v15/*` | TUF |
 | `semne_v15.json`, `fire_plin_v15/manifest.json`, `de_citit_v15_sumar.json` (doar numere și sume) | **hub** |
+
+## Y. Desfacerea plină v16 — tabelele de episoade și `<includeonly>` (27 dec 2026, `SEMNE.md` §17)
+Aceleași variabile ca la E și O3. v16 schimbă **657** articole față de v15 (375 de liste de episoade) și **0** fire de discuție; desfacerea
+veche rămâne la octet (`2815edc2…`). ~7 min articolele, ~3 min discuțiile.
+```sh
+cd $P && git -C $H pull --ff-only && cargo build --release --offline --bin desface --bin discutii --bin semne_stricaciuni --bin fraze_noi
+cargo test --release --offline --test plin --test discutii           # trebuie: 85 + 7 (1 la cerere)
+# Y1. articolele cu v16; pe arhiva 20261201 trebuie: v15 d472a956…, v16 30f6ba9f…
+$R $P/target/release/desface --plin $A > $D/articole_plin_v16.jsonl
+$R $P/target/release/semne_stricaciuni $D/articole_plin_v15.jsonl $D/articole_plin_v16.jsonl > $D/semne_v16.json
+# Y2. discuțiile; trebuie: fire.jsonl 9d176b1b… (la octet ca v15)
+$R $P/target/release/discutii --arhiva $A --sha256-sursa $S --desfacere plin --formule latex --cod pastrat --iesire $D/fire_plin_v16
+# Y3. eșantionul: aceleași 12 felii, doar frazele schimbate față de textele citite (ca la W4), cu articole_plin_v16.jsonl
+```
+Cititorii: o listă de episoade iese acum „Nr. în serial | Nr. în sezon | Titlu | Regia | … ” și câte un rând „23 | 1 | „In My Time of
+Dying” | Kim Manners | Eric Kripke | 28 septembrie 2006 | 3T5501 | 3.93”, cu rezumatul (dacă e) pe rândul următor. O celulă goală
+unde sursa dă parametrul gol e goală și pe pagină. În 4 articole (MainList = propriul titlu) rezumatele apar deși pagina le ascunde.
+| ieșire | unde |
+|---|---|
+| `articole_plin_v16.jsonl`, `fire_plin_v16/*`, `de_citit_v16/*` | TUF |
+| `semne_v16.json`, `fire_plin_v16/manifest.json`, `de_citit_v16_sumar.json` (doar numere și sume) | **hub** |

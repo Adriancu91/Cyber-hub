@@ -1,0 +1,82 @@
+{
+ "unealta": "pachet_kronos plin v16 (SEMNE.md §17: rândurile tabelelor de episoade, {{Episode table}}, <includeonly>, {{Start date}}, {{StoryTeleplay}}, crucile, {{Episode cast}}); semne_stricaciuni v15 → v16, examples/masura_v16 pe desface --wikitext, diferența v15 → v16; discutii --desfacere plin --formule latex --cod pastrat",
+ "arhiva": "rowiki-20261201-pages-articles.xml.bz2 (796.568.860 o., SHA-256 94929cf0…; același conținut ca multistream: v15 refăcut din ea la octet, d472a956…); desfacerea veche refăcută la octet: 2815edc2…",
+ "inainte_de_cod": {
+  "apeluri_episode_list": 11733,
+  "articole_episode_list": 376,
+  "apeluri_in_episode_table": 5805,
+  "apeluri_episode_table": 464,
+  "articole_episode_table": 210,
+  "includeonly_bucati": 305,
+  "articole_includeonly": 84,
+  "sublist_mainlist_propriul_titlu_apeluri": 124,
+  "sublist_mainlist_propriul_titlu_articole": 4
+ },
+ "semne": [
+  {
+   "fisier": "articole_plin_v15.jsonl",
+   "sha256": "d472a956db03b8d20352bc75fe59670ec5ad3c7d584f27dcbaf5ed46fcc58437",
+   "texte": 551002,
+   "texte_cu_semne": 33092,
+   "texte_cu_dublari": 26541,
+   "dublari": 71469,
+   "in_in": 174,
+   "rand_incepe_gol": 16769,
+   "celula_goala": 179023,
+   "goluri": 666423
+  },
+  {
+   "fisier": "articole_plin_v16.jsonl",
+   "sha256": "30f6ba9fe02ad1e718f23cdde3566776aa1a67548dd1d1657729e0a5cfbb671d",
+   "texte": 551002,
+   "texte_cu_semne": 33166,
+   "texte_cu_dublari": 26573,
+   "dublari": 71533,
+   "in_in": 174,
+   "rand_incepe_gol": 16770,
+   "celula_goala": 179442,
+   "goluri": 659319
+  }
+ ],
+ "masura_v16": {
+  "articole": 551002,
+  "randuri": 11586,
+  "articole_randuri": 375,
+  "rezumate": 3431,
+  "tabele": 472,
+  "articole_tabele": 216,
+  "lasate": 94,
+  "articole_lasate": 5,
+  "includeonly": 302,
+  "articole_includeonly": 82,
+  "includeonly_neinchise": 0,
+  "goluri": 649037
+ },
+ "diferenta_v15_v16": {
+  "texte": 551002,
+  "articole_schimbate": 657,
+  "octeti_v15_schimbate": 4609433,
+  "octeti_v16_schimbate": 7303868,
+  "randuri_bara_dubla_v15": 5375,
+  "randuri_bara_dubla_v16": 4982,
+  "articole_bara_dubla_v16": 419,
+  "goluri_in_schimbate_v15": 18589,
+  "goluri_in_schimbate_v16": 11485,
+  "mai_scurte": 162
+ },
+ "v16_sha256": "30f6ba9fe02ad1e718f23cdde3566776aa1a67548dd1d1657729e0a5cfbb671d",
+ "rulari_intermediare": {
+  "9b11b41b…": "fără Episode table în mijlocul rândului și fără rândurile lipite (515 articole)",
+  "a4f8d3fc…": "fără crucile și Episode cast (523 de articole)"
+ },
+ "discutii": {
+  "fire": 9230,
+  "fire_schimbate": 0,
+  "fire_jsonl_v16": "9d176b1b3cc36d9186a94fc95c31e73fd0986dee533d32cb9c33deace1525c38 (la octet ca v15)"
+ },
+ "teste": {
+  "trec": 297,
+  "pica": 0,
+  "la_cerere": 4
+ }
+}
