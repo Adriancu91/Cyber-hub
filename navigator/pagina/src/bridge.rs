@@ -85,6 +85,7 @@ const PRELUDE: &[&str] = &[
     include_str!("js/87-canvas.js"),
     include_str!("js/87-cadre-film.js"),
     include_str!("js/87-bucati.js"),
+    include_str!("js/87-decodor.js"),
     include_str!("js/87-webgl-nume.js"),
     include_str!("js/87-webgl.js"),
     include_str!("js/87-sunet.js"),
@@ -183,6 +184,8 @@ pub struct Bridge<P: Pagina> {
     sounds: Sounds,
     /// The readers of films that come in pieces (87-sursa-media.js), and the last number given.
     feeds: (BTreeMap<u32, crate::media::Feed>, u32),
+    /// The VP8 decoders of `VideoDecoder` (87-decodor.js), by number.
+    vp8: BTreeMap<u32, cyber_media::vp8_dec::Decoder>,
     /// `CompressionStream` and `DecompressionStream` at work, and the last number given.
     packs: (BTreeMap<u32, Pack>, u32),
     /// The cleaning rules used last (65-curat.js), by number, and the parsers of the HTML that comes in pieces.
@@ -804,6 +807,24 @@ impl<P: Pagina + 'static> Bridge<P> {
                 },
                 _ => V::Null,
             },
+            // One frame for the VP8 decoder number [1] (made when first asked): [width, height, Y U V, shown], or why not.
+            "vp8 decode" => {
+                let d = self.vp8.entry(num(a, 1) as u32).or_default();
+                match d.decode(bytes(a, 2)) {
+                    Ok(f) => {
+                        let mut px = f.y;
+                        px.extend(f.u);
+                        px.extend(f.v);
+                        V::List(alloc::vec![V::Number(f.width as f64), V::Number(f.height as f64), V::Bytes(px), V::Bool(f.show)])
+                    }
+                    Err(cyber_media::vp8_dec::Error::TooBig) => s("big"),
+                    Err(_) => s("broken"),
+                }
+            }
+            "vp8 drop" => {
+                self.vp8.remove(&(num(a, 1) as u32));
+                V::Undefined
+            }
             // A recorder's file (MediaRecorder): the start of a WebM with one VP8 track of [1] x [2].
             // [1] x [2] = the picture (0 = no picture track), [3] = channels of the sound (0 = none); the picture is track 1.
             "webm" => {
@@ -2940,7 +2961,7 @@ impl<P: Pagina + 'static> Page<P> {
 
     /// The same, with the prelude kept in `cache` (first `None`) for the next pages: they start twice as fast.
     pub fn with_prelude(page: P, limits: Limits, cache: &mut Option<Prelude>) -> Result<Self, JsError> {
-        let mut engine = Engine::new(Bridge { page, hooks: BTreeMap::new(), selectors: Vec::new(), watch: 0, mirrors: false, targets: BTreeMap::new(), loose: Vec::new(), loose_mark: LOOSE, closed: 0, loose_groups: Vec::new(), hosts: BTreeMap::new(), shadows: BTreeMap::new(), focus: Rc::default(), maps: BTreeMap::new(), map_of: 0, drawings: Drawings::default(), shown: BTreeMap::new(),
+        let mut engine = Engine::new(Bridge { page, hooks: BTreeMap::new(), selectors: Vec::new(), watch: 0, mirrors: false, targets: BTreeMap::new(), loose: Vec::new(), loose_mark: LOOSE, closed: 0, loose_groups: Vec::new(), hosts: BTreeMap::new(), shadows: BTreeMap::new(), focus: Rc::default(), maps: BTreeMap::new(), map_of: 0, drawings: Drawings::default(), shown: BTreeMap::new(), vp8: BTreeMap::new(),
             sounds: Sounds::default(), feeds: Default::default(), rules: Default::default(), streams: Default::default(), packs: Default::default(), local: Local::default(), news: VecDeque::new(), marked: Vec::new(), apart: BTreeMap::new(), doubled: BTreeSet::new(), policed: false, work: Work::default() }, limits);
         let compiled = match cache {
             Some(p) => p.clone(),

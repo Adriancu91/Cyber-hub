@@ -4782,3 +4782,32 @@ fn encoded_chunks() {
         assert_eq!(lines(&mut p), ["key -5 40 3 123 null 2 true TypeError,TypeError,TypeError,DataCloneError true -5 123"]);
     });
 }
+
+/// WebCodecs: VideoDecoder with VP8 (the decoder of `cyber_media`), its queue, its errors.
+#[test]
+fn decoding_vp8_with_webcodecs() {
+    run(|| {
+        let (w, h) = (32usize, 16usize);
+        let y: Vec<u8> = (0..w * h).map(|i| (i % w * 8) as u8).collect();
+        let (u, v) = (vec![90u8; 16 * 8], vec![160u8; 16 * 8]);
+        let mut enc = cyber_media::vp8::Encoder::new(w as u32, h as u32, 0.9).unwrap();
+        let key = enc.encode(&y, &u, &v).unwrap();
+        let first = enc.reconstruction().0[5 * w + 9];
+        let hex: String = key.iter().map(|b| format!("{b:02x}")).collect();
+        let mut p = open(&format!("<script>const key = Uint8Array.fromHex('{hex}'); const log = [];\
+            const d = new VideoDecoder({{ output: (f) => {{ const b = new Uint8Array(f.allocationSize()); f.copyTo(b).then(() => {{ log.push(['out', f.format, f.codedWidth, f.codedHeight, f.timestamp, b[5 * 32 + 9]].join(' ')); f.close(); }}); }}, error: (e) => log.push('error ' + e.name) }});\
+            d.ondequeue = () => log.push('dequeue ' + d.decodeQueueSize);\
+            (async () => {{\
+              log.push((await VideoDecoder.isConfigSupported({{ codec: 'vp8' }})).supported, (await VideoDecoder.isConfigSupported({{ codec: 'vp9' }})).supported);\
+              d.configure({{ codec: 'vp8' }});\
+              try {{ d.decode(new EncodedVideoChunk({{ type: 'delta', timestamp: 0, data: key }})) }} catch (e) {{ log.push(e.name) }}\
+              d.decode(new EncodedVideoChunk({{ type: 'key', timestamp: 7, data: key }}));\
+              log.push('queue ' + d.decodeQueueSize);\
+              await d.flush();\
+              d.decode(new EncodedVideoChunk({{ type: 'key', timestamp: 8, data: new Uint8Array(3) }}));\
+              try {{ await d.flush() }} catch (e) {{ log.push('flush ' + e.name, d.state) }}\
+              console.log(log.join(' | '));\
+            }})();</script>"));
+        assert_eq!(lines(&mut p), [format!("true | false | DataError | queue 1 | out I420 32 16 7 {first} | dequeue 0 | error EncodingError | flush EncodingError | closed")]);
+    });
+}

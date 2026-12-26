@@ -731,7 +731,11 @@ impl Decoder {
             return Err(Error::Broken);
         }
         let (width, height) = self.size;
-        let first = data.get(start..start.saturating_add(first_size).min(data.len())).ok_or(Error::Broken)?;
+        // (A version past 3, or partitions longer than the frame: not a frame that was written so.)
+        if version > 3 {
+            return Err(Error::Broken);
+        }
+        let first = data.get(start..start.saturating_add(first_size)).ok_or(Error::Broken)?;
         let rest = data.get(start + first.len()..).unwrap_or(&[]);
 
         let mut d = Bools::new(first);
@@ -833,15 +837,21 @@ impl Decoder {
         // The token partitions (9.5): their sizes, 3 bytes each, then the partitions themselves.
         let sizes_len = 3 * (partitions - 1);
         let mut parts = Vec::with_capacity(partitions);
-        let mut at = sizes_len.min(rest.len());
+        if sizes_len > rest.len() {
+            return Err(Error::Broken);
+        }
+        let mut at = sizes_len;
         for i in 0..partitions {
             let len = if i + 1 < partitions {
                 rest.get(3 * i..3 * i + 3).map_or(0, |s| s[0] as usize | (s[1] as usize) << 8 | (s[2] as usize) << 16)
             } else {
                 rest.len().saturating_sub(at)
             };
-            let end = at.saturating_add(len).min(rest.len());
-            parts.push(Bools::new(&rest[at.min(end)..end]));
+            let end = at.saturating_add(len);
+            if end > rest.len() {
+                return Err(Error::Broken);
+            }
+            parts.push(Bools::new(&rest[at..end]));
             at = end;
         }
         let (picture, kinds) = self.frame(&header, &mut d, &mut parts, width, height);
