@@ -95,6 +95,7 @@ pub mod plin_bio;
 pub mod plin_date;
 pub mod plin_piese;
 pub mod plin_repetari;
+pub mod plin_tari_cod;
 pub mod plin_v12;
 pub mod semne;
 pub mod verdicte;

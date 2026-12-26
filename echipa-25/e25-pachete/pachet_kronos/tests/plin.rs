@@ -857,3 +857,31 @@ fn v12_randul_cu_imagine_nu_rupe_paragraful() {
         assert_eq!(desface_plin(w).randuri_fisier, 0, "{w}");
     }
 }
+
+#[test]
+fn v13_sabloanele_tara_cu_cod_scriu_numele() {
+    // M-70 (Campionatul Mondial de Handbal Feminin 2023): coloana „Țară” scrisă cu `{{FRA}}`, `{{SWE}}` ieșea `[…]`;
+    // paginile „Format:FRA” / „Format:SWE” afișează steagul și `[[Franța]]` / `[[Suedia]]`; „Format:ROU” trece prin
+    // `{{drapelțară|România}}`, „Format:ROM” e redirecționare spre „ROU”; „Format:MKD” are `{{{name|Macedonia de Nord}}}`
+    let w = "{| class=\"wikitable\"\n! Țară !! Antrenor\n|-\n| {{FRA}} || [[Olivier Krumbholz]]\n|-\n| {{SWE}} || Tomas Axnér\n|-\n| {{ROU}} || Ion Pop\n|}\nPe locul doi ({{ROM}}), înaintea {{ MKD }}.";
+    let d = desface_plin(w);
+    assert_eq!(d.text, "Țară | Antrenor\nFranța | Olivier Krumbholz\nSuedia | Tomas Axnér\nRomânia | Ion Pop\n\nPe locul doi (România), înaintea Macedonia de Nord.");
+    assert_eq!(d.tari_cod, 5);
+    assert_eq!(d.goluri, 0);
+    // cu parametri, sau o pagină cu 3 majuscule care nu e de țară (`{{TOC}}`, `{{AFI|…}}` are regula ei): ca înainte
+    let d = desface_plin("Echipa {{FRA|2}} și {{TOC}} aici.");
+    assert_eq!(d.text, "Echipa […] și […] aici.");
+    assert_eq!(d.tari_cod, 0);
+    assert_eq!(pachet_kronos::plin_tari_cod::cauta("FRA"), Some("Franța"));
+    assert_eq!(pachet_kronos::plin_tari_cod::cauta("TOC"), None);
+    assert_eq!(pachet_kronos::plin_tari_cod::cauta("WRC"), None); // `[[… {{{1}}}|{{{1}}}]]`: are nevoie de parametru
+}
+
+#[test]
+fn v13_steagul_langa_numele_scris_nu_dubleaza() {
+    // prima rulare pe arhivă (AK-47, Premiul Oscar, Lista jucătorilor …): `{{RUS}} [[Rusia]]`, `{{SWE}} Suedia` — pagina
+    // arată numele de două ori (steagul cu numele, apoi numele scris); se scrie o dată, ca la `{{flagicon}}`
+    let d = desface_plin("* {{RUS}} [[Rusia]]: înlocuit. Și [[Suedia]] {{SWE}}, apoi {{SWE}}&nbsp;Suedia; dar {{SWE}} Suedezii.");
+    assert_eq!(d.text, "Rusia: înlocuit. Și Suedia, apoi Suedia; dar Suedia Suedezii.");
+    assert_eq!((d.tari_cod, d.tari_cod_alaturi), (1, 3));
+}

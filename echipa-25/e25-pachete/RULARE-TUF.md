@@ -484,3 +484,26 @@ continuă pe rândul următor după ce a ieșit o imagine nu e „frază ruptă�
 |---|---|
 | `articole_plin_v12.jsonl`, `fire_plin_v12/*`, `de_citit_v12/*` | TUF |
 | `semne_v12.json`, `masura_v12.json`, `fire_plin_v12/manifest.json`, `de_citit_v12_sumar.json` (doar numere și sume) | **hub** |
+
+## V. Desfacerea plină v13 — șabloanele-țară cu cod `{{FRA}}` … (26 dec 2026, `SEMNE.md` §14)
+Aceleași variabile ca la E și O3. v13 schimbă **2.785** articole față de v12 și **3** fire de discuție din 9.230; desfacerea
+veche rămâne la octet (`2815edc2…`). ~7 min articolele, ~3 min discuțiile.
+```sh
+cd $P && git -C $H pull --ff-only && cargo build --release --offline --bin desface --bin discutii --bin semne_stricaciuni --bin fraze_noi --example masura_v13
+cargo test --release --offline --test plin --test discutii           # trebuie: 78 + 7 (1 la cerere)
+# V1. articolele cu v13; pe arhiva 20261201 trebuie: v12 3e86b1ca…, v13 dd4591cf…
+$R $P/target/release/desface --plin $A > $D/articole_plin_v13.jsonl
+$R $P/target/release/semne_stricaciuni $D/articole_plin_v12.jsonl $D/articole_plin_v13.jsonl > $D/semne_v13.json
+# V2. numărătorile (doar numere): șabloane-țară scrise 76765 (2863 articole), nescrise fiindcă numele era alături 8 (6)
+$R $P/target/release/examples/masura_v13 $D/w.jsonl > $D/masura_v13.json
+# V3. discuțiile; trebuie: fire.jsonl 8eab93c3…, 9.230 de fire, aceleași id-uri
+$R $P/target/release/discutii --arhiva $A --sha256-sursa $S --desfacere plin --formule latex --cod pastrat --iesire $D/fire_plin_v13
+# V4. eșantionul: aceleași 12 felii, doar frazele schimbate față de textele citite (ca la U4), cu articole_plin_v13.jsonl
+```
+Cititorii: „Franța”, „Suedia” în coloana țării sunt ce scrie pagina lângă steag (nu valoare pusă din altă parte); un nume de țară
+de două ori lângă un steag vine de la cheia de sortare ascunsă (`display:none`), nu de la v13.
+| ieșire | unde |
+|---|---|
+| `articole_plin_v13.jsonl`, `fire_plin_v13/*`, `de_citit_v13/*` | TUF |
+| `semne_v13.json`, `masura_v13.json`, `fire_plin_v13/manifest.json`, `de_citit_v13_sumar.json` (doar numere și sume) | **hub** |
+

@@ -1,0 +1,70 @@
+{
+ "unealta": "pachet_kronos plin v13 (SEMNE.md §14, șabloanele-țară cu cod {{FRA}} …); semne_stricaciuni v12 → v13 + examples/masura_v13 + diferența la octet v12 → v13; discutii --desfacere plin --formule latex --cod pastrat",
+ "arhiva": "rowiki-20261201-pages-articles-multistream.xml.bz2 (SHA-256 5294ee26…; v12 refăcut din ea la octet: 3e86b1ca…; desfacerea veche refăcută la octet: 2815edc2…)",
+ "pagini_format_3_majuscule": {
+  "total": 596,
+  "redirectionari": 123,
+  "steag_si_nume": 367,
+  "drapeltara": 6,
+  "drapel": 19,
+  "necunoscute_lasate_ca_azi": 204,
+  "in_tabel_TARI_COD": 392
+ },
+ "apeluri_fara_parametri_cu_nume_din_3_majuscule_in_articole": 169269,
+ "semne": [
+  {
+   "fisier": "v12.jsonl",
+   "sha256": "3e86b1ca64491cd23c81265147f6987903a9e824afae9e8139c3e30d39804f94",
+   "texte": 551002,
+   "texte_cu_semne": 33089,
+   "texte_cu_dublari": 26540,
+   "dublari": 71468,
+   "in_in": 174,
+   "rand_incepe_gol": 16768,
+   "celula_goala": 179014,
+   "goluri": 740941
+  },
+  {
+   "fisier": "v13.jsonl",
+   "sha256": "dd4591cfa8613fb8183c46d40a1c32fb0ed4ba3f711283736599c7b539a7129d",
+   "texte": 551002,
+   "texte_cu_semne": 33091,
+   "texte_cu_dublari": 26543,
+   "dublari": 71474,
+   "in_in": 174,
+   "rand_incepe_gol": 16768,
+   "celula_goala": 179016,
+   "goluri": 666486
+  }
+ ],
+ "masura_v13": {
+  "articole": 551002,
+  "tari_cod": 76765,
+  "articole_tari_cod": 2863,
+  "tari_cod_alaturi": 8,
+  "articole_tari_cod_alaturi": 6,
+  "goluri": 655846
+ },
+ "articole_schimbate_v12_v13": 2785,
+ "dublari_noi": {
+  "numar": 6,
+  "de_unde": "toate 6 se văd așa și pe pagină: cheia de sortare ascunsă (display:none) scrisă ca text de la v1, lângă steag (3, aceeași listă de jucători); doi oameni din aceeași țară în aceeași celulă (1); {{BRA}} {{BRA}} scris de două ori în sursă (1); {{URU}} <s>[[Uruguay]]</s>, numele tăiat lângă steag (1, paza nu trece peste <s>)"
+ },
+ "prima_rulare_fara_paza_alaturi": {
+  "sha256": "6843001e8b4ae43f1363fa8ed58ff5000980397869ee773dac2f0085b4223c4f",
+  "dublari": 71482
+ },
+ "discutii": {
+  "fire": 9230,
+  "aceleasi_id": true,
+  "fire_schimbate": 3,
+  "fire_jsonl_v12": "640c8289cf86e81d5cb7138effe59831350eca10a21aa1c0a39ac2edb29fc1e1",
+  "fire_jsonl_v13": "8eab93c30e166aee668a24bb920f15b1637a524d8951d5ef315e7c484b4c0c7b"
+ },
+ "v13_sha256": "dd4591cfa8613fb8183c46d40a1c32fb0ed4ba3f711283736599c7b539a7129d",
+ "teste": {
+  "trec": 290,
+  "pica": 0,
+  "la_cerere": 4
+ }
+}

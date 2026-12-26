@@ -20,13 +20,13 @@ use crate::wikitext;
 pub use crate::plin_piese::tara;
 
 /// Ce scriu programele la `desfacere` când folosesc desfacerea plină.
-pub const DESFACERE_PLIN: &str = "pachet_kronos::plin v12 (TABELE-SABLOANE.md, peste wikitext v1; formule: gol)";
+pub const DESFACERE_PLIN: &str = "pachet_kronos::plin v13 (TABELE-SABLOANE.md, peste wikitext v1; formule: gol)";
 
 /// Ce scriu programele la `desfacere` pentru felul de formule ales (`--formule gol|latex`, nota centrului 25 dec 03:41).
 pub fn desfacere_plin(f: Formule) -> &'static str {
     match f {
         Formule::Gol => DESFACERE_PLIN,
-        Formule::Latex => "pachet_kronos::plin v12 (TABELE-SABLOANE.md, peste wikitext v1; formule: latex)",
+        Formule::Latex => "pachet_kronos::plin v13 (TABELE-SABLOANE.md, peste wikitext v1; formule: latex)",
     }
 }
 
@@ -57,8 +57,8 @@ impl Formule {
 pub fn desfacere_plin_opt(o: Optiuni) -> &'static str {
     match (o.formule, o.cod) {
         (f, false) => desfacere_plin(f),
-        (Formule::Gol, true) => "pachet_kronos::plin v12 (TABELE-SABLOANE.md, peste wikitext v1; formule: gol; cod: pastrat)",
-        (Formule::Latex, true) => "pachet_kronos::plin v12 (TABELE-SABLOANE.md, peste wikitext v1; formule: latex; cod: pastrat)",
+        (Formule::Gol, true) => "pachet_kronos::plin v13 (TABELE-SABLOANE.md, peste wikitext v1; formule: gol; cod: pastrat)",
+        (Formule::Latex, true) => "pachet_kronos::plin v13 (TABELE-SABLOANE.md, peste wikitext v1; formule: latex; cod: pastrat)",
     }
 }
 
@@ -186,6 +186,10 @@ pub struct Desfacut {
     pub note_sus: usize,
     pub br_spatii: usize,
     pub randuri_fisier: usize,
+    /// v13 (`plin_tari_cod`, `../SEMNE.md` §14): șabloanele-țară cu cod (`{{FRA}}`, `{{ROU}}` …) scrise ca numele afișat
+    pub tari_cod: usize,
+    /// v13: … și cele care stau chiar lângă același nume scris în text (`{{RUS}} [[Rusia]]`): nescrise
+    pub tari_cod_alaturi: usize,
 }
 
 #[derive(Clone, Copy, Debug, PartialEq, Eq)]
@@ -859,10 +863,51 @@ pub fn regula(n: &str) -> Option<Regula> {
                     return Some(Regula::Limba(l, false));
                 }
             }
+            // v13: `{{FRA}}`, `{{ROU}}` … (pagini „Format:” cu nume din 3 majuscule care afișează steagul și numele)
+            if crate::plin_tari_cod::cauta(n).is_some() {
+                return Some(Regula::Text(r_tara_cod));
+            }
             return None;
         }
     };
     Some(Regula::Text(r))
+}
+fn r_tara_cod(p: &Parametri) -> Option<String> {
+    // v13: doar apelul fără parametri (așa sunt scrise paginile: niciuna nu citește un parametru); cu parametri → gol, ca azi
+    if !p.poz.is_empty() || !p.numite.is_empty() {
+        return None;
+    }
+    crate::plin_tari_cod::cauta(&nume(p.cap)).map(String::from)
+}
+/// v13: numele `x` e scris chiar înainte sau chiar după șablonul `s[a..z]` (sărind albul și `&nbsp;`; la o legătură
+/// contează eticheta ei)
+fn numele_alaturi(s: &str, a: usize, z: usize, x: &str) -> bool {
+    let alb = |c: char| c.is_whitespace() || c == '\u{a0}';
+    let mut dupa = s[z..].trim_start_matches(alb);
+    while let Some(r) = dupa.strip_prefix("&nbsp;") {
+        dupa = r.trim_start_matches(alb);
+    }
+    let dupa = match dupa.strip_prefix("[[") {
+        Some(r) => {
+            let l = &r[..r.find("]]").unwrap_or(r.len())];
+            l.rsplit('|').next().unwrap_or(l).trim()
+        }
+        None => dupa,
+    };
+    let mut inainte = s[..a].trim_end_matches(alb);
+    while let Some(r) = inainte.strip_suffix("&nbsp;") {
+        inainte = r.trim_end_matches(alb);
+    }
+    let inainte = match inainte.strip_suffix("]]") {
+        Some(r) => {
+            let l = &r[r.rfind("[[").map_or(0, |i| i + 2)..];
+            l.rsplit('|').next().unwrap_or(l).trim()
+        }
+        None => inainte,
+    };
+    let urm = dupa.strip_prefix(x).map(|r| r.chars().next().map_or(true, |c| !c.is_alphanumeric()));
+    let ant = inainte.strip_suffix(x).map(|r| r.chars().last().map_or(true, |c| !c.is_alphanumeric()));
+    urm == Some(true) || ant == Some(true)
 }
 fn r_sort(p: &Parametri) -> Option<String> {
     // `{{sort|cheie|text}}`: se vede textul; fără al doilea parametru, cheia. Un al doilea parametru scris, dar gol
@@ -906,6 +951,8 @@ struct Stare {
     /// v10: `{{f}}` / `{{tl}}` și `{{ill2}}` desfăcute
     sabloane_f: usize,
     ill2: usize,
+    tari_cod: usize,
+    tari_cod_alaturi: usize,
     /// v11: pictogramele din celule scrise cu textul lor alternativ; celulele goale nescrise și rândurile repetate scoase
     /// din tabelele fără cap
     pictograme: usize,
@@ -994,6 +1041,27 @@ fn sabloane_plin(s: &str, st: &mut Stare, adanc: usize, in_text: bool) -> String
                             Regula::Limba(l, false) => param(&p, 1).map(|t| alloc::format!("{} {}", l, t)),
                             Regula::Nimic => None,
                         };
+                        // v13: `{{RUS}} [[Rusia]]` (steagul pus lângă numele scris) → doar o dată, ca la `{{flagicon}}`
+                        let t = match t {
+                            Some(x) if crate::plin_tari_cod::cauta(&n).is_some() && numele_alaturi(s, bu.a, bu.z, &x) => {
+                                st.tari_cod_alaturi += 1;
+                                // albul lăsat de șablon: un singur spațiu între cuvinte, niciunul înaintea punctuației
+                                if s[ultim..].starts_with("&nbsp;") {
+                                    ultim += "&nbsp;".len();
+                                }
+                                let rest = &s[ultim..];
+                                if o.is_empty() || o.ends_with([' ', '\n']) {
+                                    ultim += rest.len() - rest.trim_start_matches(' ').len();
+                                }
+                                if s[ultim..].starts_with([',', '.', ';', ':', ')']) {
+                                    while o.ends_with(' ') {
+                                        o.pop();
+                                    }
+                                }
+                                continue;
+                            }
+                            t => t,
+                        };
                         let t = if n == "#tag:" && p.cap.trim_start_matches(|c: char| c != ':').trim_start_matches(':').trim().starts_with("ref") {
                             st.sabloane_desfacute += 1;
                             continue;
@@ -1006,6 +1074,7 @@ fn sabloane_plin(s: &str, st: &mut Stare, adanc: usize, in_text: bool) -> String
                                 match n.as_str() {
                                     "F" | "Tl" | "T1" | "T" => st.sabloane_f += 1,
                                     "Ill2" => st.ill2 += 1,
+                                    _ if crate::plin_tari_cod::cauta(&n).is_some() => st.tari_cod += 1,
                                     _ => {}
                                 }
                                 o.push_str(&sabloane_plin(&t, st, adanc + 1, true));
@@ -2307,6 +2376,8 @@ pub fn desface_plin_opt(w: &str, opt: Optiuni) -> Desfacut {
         note_sus,
         br_spatii,
         randuri_fisier,
+        tari_cod: st.tari_cod,
+        tari_cod_alaturi: st.tari_cod_alaturi,
     }
 }
 

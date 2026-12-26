@@ -438,7 +438,7 @@ la octet aceeași (`2815edc2…`, refăcută aici); v11 refăcut aici: `cb0dba6a
   femei …” → „Mai” / „multe femei …”, fără rândul gol care rupea fraza. Prima formă nu scotea notele de la coadă și lipea
   paragrafe întregi („… în 1933.<ref>…</ref>” / imagine / „Cu toate că …”): am văzut-o în 14 articole luate la întâmplare și am
   strâns regula înainte de măsura de mai jos.
-- **(d) neaplicat:** șabloanele-țară cu cod (`{{FRA}}`, `{{SWE}}`) nu afișează la fel: „Format:SWE” și „Format:ITA” scriu steagul
+- **(d) neaplicat** (făcut în v13, §14; **citit greșit aici**: „Format:FRA” afișează și numele, `[[Franța]]` după imagine): șabloanele-țară cu cod (`{{FRA}}`, `{{SWE}}`) nu afișează la fel: „Format:SWE” și „Format:ITA” scriu steagul
   și numele, „Format:FRA” doar steagul (numele e doar textul alternativ al imaginii), „Format:ROU” trece prin alt șablon. Ca să nu
   ghicesc, ar trebui scos din arhivă, pentru fiecare din cele ~600 de pagini „Format:XXX”, ce text afișează (ca la `plin_date`).
 ### 13.2 Cele 14 texte + 2 rânduri, unul câte unul (citit de mine în sursă și în ieșirea v12; de recitit de Laborator)
@@ -480,3 +480,44 @@ de notă), `fire.jsonl` v11 `94fc1ed0…` refăcut, v12 `640c8289…`.
 Din cele 53 de texte cu STRICAT pe v7: v11 schimbă 15, v12 încă 3; cu `SURSA` de la v11 (11) și de azi (9), ar rămâne **15
 (2,6 %)** — sub țintă doar dacă cititorul primește toate cele 20 de `SURSA` și dacă cele 18 schimbate trec. v12 atinge 0,32 % din
 articole: pe cele 573 de texte, cam 2 schimbate în afara listei, de recitit cu `fraze_noi`.
+
+## 14. `plin v13` — șabloanele-țară cu cod (`{{FRA}}`, `{{SWE}}`, `{{ROU}}` …), §13.1 (d)
+Predicția: `PREDICTIE.md` (commitul `2160562e2`, înaintea codului). Cifrele: `semne_plin_v13_20261201.json`. Unealta de date:
+`proba/sabloane_tara.py` (citește paginile „Format:” din arhivă, scrie `src/plin_tari_cod.rs`, ca `plin_date.py`); de măsură:
+`examples/masura_v13.rs`. SIMULARE pe procesor. Desfacerea veche: la octet aceeași (`2815edc2…`, refăcută aici); v12 refăcut
+aici: `3e86b1ca…`.
+### 14.1 Ce am găsit în arhivă (paginile „Format:” cu nume din 3 majuscule, citite toate)
+596 de pagini (123 redirecționări). După corpul paginii-țintă (partea care se include): **367** afișează o imagine de steag
+(sau `{{flagicon|X}}`) și o legătură / un nume scris (`[[Imagine:Flag of France….svg|23 px|border|Franţa]] [[Franța]]`);
+**6** trec prin `{{drapelțară|X}}` (ROU, ROM, MDA, MOL, MLD, EUR: numele din „Country data X”, `shortname alias` sau `alias`,
+ca în pagina `Drapelțară/core`); **19** prin `{{Drapel|X}}` (BEL, DEN …: numele X); **204** altceva — casete de navigare,
+legături externe, `#invoke`, `{{TOC}}`, pagini care cer un parametru (`WRC`) — și rămân ca azi. Tabelul: **392** de coduri.
+În articole: 169.269 de apeluri fără parametri cu nume din 3 majuscule (FRA 36.681, UKR 11.265, BUL 6.131 …).
+### 14.2 Ce face v13 (`src/plin_tari_cod.rs` + `regula` / `r_tara_cod` / `numele_alaturi` în `src/plin.rs`; teste `v13_*`, 2 noi)
+- `{{FRA}}` **fără parametri** → numele afișat de pagină („Franța”), în text și în celule; cu parametri → `[…]`, ca azi.
+- **Paza „alături”** (pusă după prima rulare pe arhivă, care aducea 14 dublări noi: `{{RUS}} [[Rusia]]`, `{{SWE}} Suedia`): când
+  același nume e scris chiar înainte sau chiar după șablon (sărind albul și `&nbsp;`; la o legătură contează eticheta), șablonul
+  nu se mai scrie — ca `{{flagicon}}`; albul rămas se strânge (niciun spațiu dublu, niciunul înaintea punctuației).
+- Handbal 2023 (M-70): coloana „Țară” iese „Germania | Markus Gaugisch, Herbert Müller (Austria)”, nu `[…]`.
+### 14.3 MĂSURAT pe toată arhiva (551.002 articole), v12 → v13
+| | v12 | v13 |
+|---|---|---|
+| articole cu alt text | — | **2.785** (0,51 %) |
+| șabloane-țară scrise ca nume / articole | — | 76.765 / 2.863 |
+| nescrise fiindcă numele era alături / articole | — | 8 / 6 |
+| `[…]` (`semne`) | 740.941 | **666.486** (−74.455, −10,0 %) |
+| `semne`: texte cu semne / dublări „X X” / celule goale / rânduri cu „ \| ” în față | 33.089 / 71.468 / 179.014 / 16.768 | 33.091 / **71.474** / 179.016 / 16.768 |
+Dublările noi (6) se văd toate așa și pe pagină: cheia de sortare ascunsă (`display:none`) scrisă ca text încă de la v1, lângă
+steag (3, o singură listă de jucători); doi oameni din aceeași țară în aceeași celulă (1); `{{BRA}} {{BRA}}` în sursă (1);
+`{{URU}} <s>[[Uruguay]]</s>` (1: paza nu trece peste `<s>`). Am citit diferențele a 28 de articole luate la întâmplare (două
+rulări, câte 14): tabele de medalii, de turnee, de antrenori, liste de înfrățiri („Franța: Douai”), formații, decorații.
+Versiunea: `desfacere` = `pachet_kronos::plin v13 …`; pe arhiva 20261201, `desface --plin` → SHA-256 **`dd4591cf…`** (prima
+rulare, fără paza „alături”: `6843001e…`). Discuțiile: 9.230 de fire, aceleași id-uri, **3** fire cu alt text (un steag pus în
+frază, „un anonim din Bosnia și Herțegovina”), `fire.jsonl` v12 `640c8289…` refăcut, v13 `8eab93c3…`. `cargo test`: 290 / 0 / 4.
+### 14.4 Ce n-a făcut v13 (găsit, pentru centru)
+- Cheia de sortare ascunsă `<span style="display:none">…</span>` e scrisă ca text de toate versiunile (de aici 3 din dublări).
+- În unele tabele refuzate rămâne marcajul `||` („| Webb||Regatul Unit||13”, Doi ani de vacanță): neatins de v13, de la v1.
+- Decorațiile din infocasete ies „Italia Ordinul de Merit al Republicii Italiene” — așa arată și pagina (steag + nume + ordin).
+### 14.5 Ce aștept pe eșantion (SOCOTIT, nu măsurat)
+v13 atinge 0,51 % din articole: pe cele 573 de texte, cam 3 schimbate, cele mai multe tabele; Handbal 2023 rămâne `SURSA`
+(Herbert Müller e în două rânduri în sursă), dar fără `[…]` în coloana „Țară”. Nu schimbă socoteala din §13.4 (15 / 573 = 2,6 %).

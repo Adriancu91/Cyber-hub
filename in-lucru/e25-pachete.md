@@ -1,1 +1,1 @@
-ocupat · început 2026-12-26 18:53 · sarcina: plin v13 — șabloanele-țară {{FRA}} … scoase din arhivă (SEMNE.md §13.1 d) · estimat gata: 20:30
+liber · terminat 2026-12-26 19:56 · următorul pas: măsura Laboratorului pe v12 / v13, apoi cheia de sortare ascunsă display:none (SEMNE.md §14.4)

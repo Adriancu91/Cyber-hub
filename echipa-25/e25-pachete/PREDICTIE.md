@@ -1297,3 +1297,12 @@ Regula: un apel **fără parametri** al unei pagini din felurile „steag + nume
 Prezic: (1) testul nou (Handbal: coloana „Țară”) trece; (2) pe arhivă: 8.000–20.000 de articole schimbate; `[…]` scade cu
 100.000–150.000 (din 740.941); (3) dublări „X X” noi: sub 100 (locurile unde numele e scris și lângă șablon); (4) desfacerea
 veche la octet aceeași (`2815edc2…`); (5) testele vechi trec neschimbate (doar numele versiunii).
+### Rezultatele, scrise după probe, 26 dec ~19:55 (`SEMNE.md` §14)
+- (1) ✓ testul nou trece (Handbal: „Germania | Markus Gaugisch, …”; pe articolul adevărat, 0 `[…]` rămase).
+- (2) ✗ articole schimbate: **2.785** (prezis 8.000–20.000; cele mai multe apeluri stau în puține articole — liste și tabele
+  mari); `[…]`: −74.455 (prezis −100.000 … −150.000 ✗).
+- (3) ✓ dublări noi: 6 (prima rulare 14; paza „alături” le-a adus la 6, toate văzute așa și pe pagină).
+- (4) ✓ desfacerea veche la octet (`2815edc2…`). (5) ✓ testele vechi trec (doar numele versiunii în `formule.rs` și
+  `proverbe_dictionar.rs`); 290 trec, 0 picate, 4 la cerere.
+- N-am prezis: §13.1 (d) din sesiunea trecută era citit greșit („Format:FRA” afișează și numele).
+

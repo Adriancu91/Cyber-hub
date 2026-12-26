@@ -187,3 +187,8 @@ let pachet = pachet_kronos::reteta::pachet_os(&intrare /* rezultat.json, harta, 
   Bajnokság II); rândul doar cu o imagine din mijlocul unui paragraf scos (Royal Rumble). 3 reparate, 9 `SURSA`, Roderick Strong
   nereparat (după `)` poate fi exponent), 3 nelămurite; arhiva: 1.763 articole, `desface --plin` → `3e86b1ca…`; desfacerea veche
   la octet. `src/plin_v12.rs`, `examples/masura_v12.rs`, `tests/plin.rs` (`v12_*`), `RULARE-TUF.md` §U, `semne_plin_v12_20261201.json`.
+- **`plin v13` — șabloanele-țară cu cod** (`SEMNE.md` §14; §13.1 d): `{{FRA}}`, `{{SWE}}`, `{{ROU}}` … fără parametri → numele
+  afișat de pagina lor („Franța”), din tabelul de 392 de coduri scos din cele 596 de pagini „Format:” cu 3 majuscule ale arhivei
+  (`proba/sabloane_tara.py` → `src/plin_tari_cod.rs`); paza „alături” (`{{RUS}} [[Rusia]]` → o dată). Arhiva: 2.785 articole,
+  `[…]` 740.941 → 666.486, 6 dublări noi (toate așa și pe pagină); `desface --plin` → `dd4591cf…`; desfacerea veche la octet.
+  `examples/masura_v13.rs`, `tests/plin.rs` (`v13_*`), `RULARE-TUF.md` §V, `semne_plin_v13_20261201.json`.
