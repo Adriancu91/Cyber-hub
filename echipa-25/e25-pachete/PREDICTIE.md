@@ -1168,3 +1168,13 @@ Prezic: liste mai scurte decât în v5 340 → **0**; articole cu alt text v7 �
   „, ” mai des decât credeam — în 19 articole scotea o bucată diferită, din liste de păsări și altele).
 - Testele: cele 2 noi `v8_*` și cel schimbat **verzi din prima** ✓; cele vechi verzi (doar „plin v7” scris → v8) ✓. **271 verzi** + 4 la cerere.
 - `desface --plin` v7 refăcut: `9e32259c…` ✓; v8 `eb942e37…`. Eșantionul: de măsurat de Laborator (§9.4).
+
+## `plin v9` — §8.4 (`{{este}}` / `{{dbio}}` din categoriile paginii) și toate categoriile ascunse (nota centrului 26 dec 07:07, punctele 1–2), scrisă 26 dec ~09:32, ÎNAINTEA codului
+Ce știu înainte: `{{dbio}}` 71.369 de locuri, `{{este}}` 31.582 (§8.4); 42.362 de articole cu dbio au ambele categorii de
+naștere. Din paginile „Categorie:” ale arhivei (unealta `proba/categorii_ascunse.py`, prima formă de lucru): ~3.300 de
+categorii ascunse, ~49.900 de legături spre ele din articole (45.954 „… create automat”). Ce va face v9: (a) dbio → „n. Z L AAAA”
+(+ „ – d. Z L AAAA” dacă pagina are „Decese …”), locurile doar dacă le scrie pagina (parametrii 2 / 4); fără toate datele,
+paranteza iese; (b) `{{este}}` → „a fost” cu o categorie „Decese …”, altfel „este”; (c) categoriile ascunse ies din text.
+Prezic, pe arhivă: dbio umplute **36.000–42.500**, paranteze scoase **28.000–35.000**; `{{este}}` puse **31.000–31.582**
+(„a fost” **7.000–8.000**); legături ascunse scoase **48.000–50.500** în **47.500–49.500** de articole; `[…]` 846.625 → **740.000–760.000**;
+articole cu alt text v8 → v9 **150.000–170.000**. Testele vechi verzi, afară de cele care așteaptă `[…]` la dbio / este sau o categorie ascunsă.
