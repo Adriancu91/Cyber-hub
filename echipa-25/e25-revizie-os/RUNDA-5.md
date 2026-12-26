@@ -771,7 +771,7 @@ Predicțiile: 1 DA, 2 DA (mai mult: nici `punct-proba.ck` nu se scrie), 3 DA, 4 
 ### Primele 10, acum
 1. **R31-1** (legat în `main` ca P6-623, neprobat pe placă) · 2. **R6-1** · 3. **R5-3** · apoi R5-2, SC-2, R6-2, R6-3, R17-1, R18-1, R19-1.
 
-## Trecerea 34 — 2026-12-26 ~08:50 (OS `main` = `8e6c77a2`; nota centrului 26 dec 07:06, cererea `8e6c77a` = `e8e88a3`, P624)
+## Trecerea 34 — 2026-12-26 ~08:18 (OS `main` = `8e6c77a2`; nota centrului 26 dec 07:06, cererea `8e6c77a` = `e8e88a3`, P624)
 Răspunsul întreg: `P624-8e6c77a.md`. Predicția: `PREDICTIE-34.md`.
 - P6-624 schimbă doar `gpu_i14.rs`, fără niciun `fs::`. Rândurile n-au `--punct-513`: `ckpt_on` fals (r. 18344–18355), iar `--rata-pe-pas` ar refuza oricum un punct (r. 18411). Nimic în `punct-513/`, nici `punct-proba.ck`, nici acordul (sigur).
 - Pornirea e primită: `guard_two` (r. 16180), GR-8 întrebat fără două locuri (r. 16359); martorul merge pe drumul de ieri (r. 16181). S nu poate urca peste 16.384 (`nefinit.rs` r. 375): fără NaN, 1 + 1 scrieri, 0 pregătiri aruncate. Pregătirea aruncată ia același lot (lotul după număr, fără stare).

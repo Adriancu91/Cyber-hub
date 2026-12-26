@@ -1,4 +1,4 @@
-# e25-revizie-os — starea (2026-12-26 08:55, Europe/Bucharest)
+# e25-revizie-os — starea (2026-12-26 08:18, Europe/Bucharest)
 
 **Pasul:** runda a cincea, **trecerea 34 gata** (nota centrului 07:06, cererea `8e6c77a` = `e8e88a3`, proba P624, paza pe două locuri; OS `main` = `8e6c77a2`).
 Am citit doar cod și am rulat doar unealta `proba` pe procesor: nimic în depozitul OS, nimic pe placă, nimic în QEMU. Partea de siguranță am sărit-o.
