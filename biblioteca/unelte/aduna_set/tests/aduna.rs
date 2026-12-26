@@ -185,6 +185,12 @@ fn oameni_0_5_0_felurile_si_ce_nu_e_om() {
     assert_eq!(f("pagina lui: https://ro.wikipedia.org/wiki/Utilizator:Ana_Test"), Some("PAGINA_UTILIZATOR"));
     assert_eq!(f("(https://ro.wikipedia.org/w/index.php?title=Discu%C8%9Bie_utilizator:Ana_Test&action=edit)"), Some("PAGINA_UTILIZATOR"));
     assert_eq!(f("https://en.wikipedia.org/wiki/User_talk:Example"), Some("PAGINA_UTILIZATOR"));
+    // 0.5.1, după proba de încercare din 26 dec (§9e)
+    assert_eq!(f("Conex: https://commons.wikimedia.org/w/index.php?title=Commons:Noticeboard/User_problems&oldid=1#User:Exemplu_Test"), Some("PAGINA_UTILIZATOR"));
+    // conturile de pe alte site-uri nu se ghicesc după formă (pe probe: mai ales instituții)
+    assert_eq!(f("poza: http://www.flickr.com/photos/exemplutest/1234567890/"), None);
+    assert_eq!(f("https://commons.wikimedia.org/w/index.php?title=Commons:Noticeboard/User_problems&oldid=1"), None);
+    assert_eq!(f("site-ul https://www.facebook.com/ și https://box.com/fișier"), None);
     // ce NU e om (de felul celor care semnau degeaba „9+ cifre” pe proba de 270 de fire)
     assert_eq!(f("ISBN 978-9975-67-159-0, Chișinău, 2007"), None);
     assert_eq!(f("ISBN: 0309100658 4, National Academies Press"), None);

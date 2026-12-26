@@ -566,8 +566,8 @@ octet ca 0.3.1 — `tests/proba/ruleaza.sh` trece): `EMAIL`; `IP` (IPv4 oriunde,
 `PAGINA_UTILIZATOR` (adresă web spre `Utilizator:` / `User:` / `Special:Contribuții/`, cu `%XX` desfăcut). Codul de
 ieșire e `OAMENI_<FEL>`. Unealta nouă `oameni_fire` numără pe un `fire.jsonl` (doar id, al câtelea text, felul; niciun
 text). 13 teste (unul nou, cu 12 cazuri „e om” și 11 „nu e om”, toate inventate).
-**Proba de proiectare (cele 270 de fire; regula s-a făcut pe ele, deci nu dovedește nimic):** 15 texte semnate (8 + 2
-fire… 10 fire), citite toate de mine: 14 chiar despre oameni (2 e-mailuri, unul cu telefon; 10 IP-uri de cei nelogați;
+**Proba de proiectare (cele 270 de fire; regula s-a făcut pe ele, deci nu dovedește nimic):** 15 texte semnate (în 10
+fire), citite toate de mine: 14 chiar despre oameni (2 e-mailuri, unul cu telefon; 10 IP-uri de cei nelogați;
 2 conturi temporare; o adresă de contribuții), 1 greșit (IP-ul unui server dintr-un mesaj de eroare al bazei de date).
 Regula veche ar fi scos ~29 + 12 texte, cele mai multe degeaba. Scăpat: un nume de utilizator scris simplu („Către X”) —
 acela e al cititorilor (`NUME`) și al `anonimizeaza`, nu al unei reguli pe forme.
@@ -577,3 +577,16 @@ oameni** (citite de mine; dacă sunt sub 10 semnate: cel mult 1 greșit); (2) c�
 punct după, orice IPv4, `~20`, orice 9+ cifre, orice adresă web cu `Utilizator` / `User` / `Contribu`), **cel mult 1 text
 cu date despre un om scăpat** de regulă; (3) textele semnate **sub 2 %** din toate. O abatere → regula nu intră în rețetă;
 scriu centrului.
+**Proba de încercare (MĂSURAT, 26 dec): predicția a PICAT la punctul (2).** 204 fire, 1.184 de texte: 4 semnate (0,34 %),
+**toate 4 chiar despre oameni** (3 IP-uri, o adresă spre pagina unui utilizator) — (1) și (3) trec. Dar martorul larg a
+găsit **2 texte scăpate**: o adresă spre un panou de la Commons cu numele unui utilizator în **ancoră** (`…&oldid=…#User:<nume>`),
+și o adresă spre pozele de pe un site de fotografii ale unui om (contul lui în adresă). Restul celor 34 de locuri găsite
+de martor nu erau oameni (numere de poze, de versiuni, scoruri, date de arhivă).
+**Ce am schimbat (0.5.1) și ce NU:** ancora `#User:` / `#Utilizator:` intră în regulă. Conturile de pe alte site-uri, după
+forma adresei (`flickr.com/photos/<nume>`, `facebook.com/<nume>` …), le-am **încercat și lăsat deoparte**: pe cele două
+probe văzute ar fi semnat 16 texte, din care **14 greșit** (conturile de presă ale unor partide, ale unui grup european,
+paginile unor proiecte Wiki Loves, un buton „share”). Ele rămân ale cititorilor (`NUME`). Testul nou are cazul de
+ancoră și unul de „nu e om” pentru un cont de pe alt site.
+**Predicția pentru a treia probă (scrisă înainte; 6 fluxuri noi, sămânța 20261229, fără cele 17 de până acum):** aceleași
+trei puncte ca mai sus, cu (2) socotit **fără** conturile de pe alte site-uri (le număr separat, ca știute): (1) ≥ 9 / 10
+semnate chiar despre oameni (sub 10: cel mult 1 greșit); (2) cel mult 1 text scăpat; (3) sub 2 % semnate.

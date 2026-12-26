@@ -357,7 +357,7 @@ fn main() {
     mot.push('}');
     let js = format!(
         "{{\n  \"program\": \"{}\",\n  \"doza_b_procente_din_cuvinte\": {},\n  \"saminta\": {},\n  \"texte_citite\": {},\n  \"randuri_citit_stricate\": {},\n  \"dubluri_de_id\": {},\n  \"randuri_verdict\": {},\n  \"randuri_verdict_stricate\": {},\n  \"randuri_rezumat\": {},\n  \"verdicte_fara_text\": {},\n  \"cuvinte_altfel_decat_la_cititor\": {},\n  \"randuri_jurnal\": {},\n  \"randuri_jurnal_stricate\": {},\n  \"randuri_jurnal_fara_indreptari\": {},\n  \"randuri_noi_stricate\": {},\n  \"examene_pe_lista\": {},\n  \"gauri_pe_lista\": {},\n  \"set\": {{\"A\": {{\"texte\": {}, \"cuvinte\": {}}}, \"B\": {{\"texte\": {}, \"cuvinte\": {}}}, \"cuvinte\": {}, \"b_la_suta_din_cuvinte\": {:.3}}},\n  \"indreptari\": {{\"texte_atinse\": {}, \"randuri\": {}, \"cuvinte_atinse\": {}, \"la_suta_din_set\": {:.4}, \"peste_1_la_suta_la_raft\": {}}},\n  \"lasate_neindreptate_i44b\": {{\"texte\": {}, \"cuvinte\": {}}},\n  \"afara\": {}\n}}\n",
-        if oameni { "aduna_set 0.5.0 --oameni" } else { "aduna_set 0.3.1" },
+        if oameni { "aduna_set 0.5.1 --oameni" } else { "aduna_set 0.3.1" },
         doza, saminta, texte, rc_rele, dubluri, rv, rv_rele, rv_rezumat, verdicte_fara_text, cuv_altfel, rj, rj_rele, rj_gol, rn_rele,
         examene.len(), gauri.len(), na, a_cuv, nb, b_cuv, tot,
         if tot > 0 { b_cuv as f64 * 100.0 / tot as f64 } else { 0.0 },

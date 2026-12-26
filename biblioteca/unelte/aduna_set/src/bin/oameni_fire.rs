@@ -56,7 +56,7 @@ fn main() {
     f.push('}');
     let total: usize = fel.values().sum();
     let js = format!(
-        "{{\n  \"program\": \"oameni_fire (aduna_set 0.5.0)\",\n  \"randuri_stricate\": {},\n  \"fire\": {},\n  \"texte\": {},\n  \"texte_cu_oameni\": {},\n  \"fire_cu_oameni\": {},\n  \"pe_feluri\": {}\n}}\n",
+        "{{\n  \"program\": \"oameni_fire (aduna_set 0.5.1)\",\n  \"randuri_stricate\": {},\n  \"fire\": {},\n  \"texte\": {},\n  \"texte_cu_oameni\": {},\n  \"fire_cu_oameni\": {},\n  \"pe_feluri\": {}\n}}\n",
         stricate, n_fire, n_texte, total, fire_atinse, f
     );
     std::fs::write(format!("{}/numaratori.json", iesire), js).expect("numaratori.json");

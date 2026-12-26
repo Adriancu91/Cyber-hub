@@ -294,7 +294,7 @@ pub fn cu_oameni(l: Loc, text: &str) -> Loc {
 /// - `TELEFON`: 9–13 cifre la rând (un spațiu, `-`, `.` sau `/` între ele nu rupe șirul) care încep cu `0` urmat de o
 ///   cifră, sau cu `+`; **nu** în interiorul unei adrese web și nu imediat după „ISBN”;
 /// - `PAGINA_UTILIZATOR`: o adresă web care, după `%XX` desfăcut, duce la `Utilizator:`, `Discuție utilizator:`,
-///   `User:`, `User talk:` sau `Special:Contribuții/` / `Special:Contributions/`.
+///   `User:`, `User talk:` sau `Special:Contribuții/` / `Special:Contributions/` (și, din 0.5.1, ca ancoră: `#User:…`).
 pub fn fel_oameni(t: &str) -> Option<&'static str> {
     for w in t.split(|c: char| c.is_whitespace()).filter(|w| !w.is_empty()) {
         let w = w.trim_matches(|c: char| matches!(c, '.' | ',' | ';' | '!' | '?' | '(' | ')' | '"' | '\'' | '„' | '”' | '«' | '»' | '[' | ']' | '<' | '>'));
@@ -362,7 +362,9 @@ fn duce_la_utilizator(w: &str) -> bool {
         "utilizator:", "utilizatoare:", "discuție utilizator:", "discuție utilizatoare:", "discuţie utilizator:",
         "user:", "user talk:", "special:contribuții/", "special:contribuţii/", "special:contributions/",
     ];
-    P.iter().any(|p| m.contains(&alloc::format!("/{}", p)) || m.contains(&alloc::format!("title={}", p)))
+    // 0.5.1: și ca ancoră (`…&oldid=1#User:Nume`). Conturile de pe alte site-uri (`flickr.com/photos/<nume>`,
+    // `facebook.com/<nume>`) NU: pe probe erau mai ales instituții, partide și proiecte (14 texte din 16) — rămân ale cititorilor.
+    P.iter().any(|p| m.contains(&alloc::format!("/{}", p)) || m.contains(&alloc::format!("title={}", p)) || m.contains(&alloc::format!("#{}", p)))
 }
 
 /// IPv4 oriunde: un șir de cifre și puncte, mărginit de altceva decât cifre și puncte, cu punctele de la capete lăsate
