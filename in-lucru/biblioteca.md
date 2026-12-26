@@ -1,1 +1,1 @@
-liber · terminat 2026-12-26 16:52 · următorul pas: răspunsurile la Î54, Î52, Î53; altfel actele UE în română (B4, Î9)
+ocupat · început 2026-12-26 20:38 · sarcina: B4 actele UE în română (Î9) + rețeta conversației pe plin v13 · estimat gata: 22:30
