@@ -1306,3 +1306,18 @@ veche la octet aceeași (`2815edc2…`); (5) testele vechi trec neschimbate (doa
   `proverbe_dictionar.rs`); 290 trec, 0 picate, 4 la cerere.
 - N-am prezis: §13.1 (d) din sesiunea trecută era citit greșit („Format:FRA” afișează și numele).
 
+
+## `plin v14` — conținutul ascuns (`display:none`, `visibility:hidden`), `SEMNE.md` §14.4; scrisă 26 dec ~21:05, ÎNAINTEA codului
+Ce știu deja (numărat în arhiva 20261201, `5294ee26…`, wikitextul brut, înaintea predicției): etichete cu `style` care ascunde
+conținutul — `<span … display:none>` **4.857** (175 de articole; cele mai multe chei de sortare din tabele: „338-08-02”, „.”,
+„Chaeronea” înaintea textului văzut), `<div … display:none>` **103** (41 de articole; resturi ale uneltei de traducere,
+`cx-template-editor-source`, cu sursa șabloanelor înăuntru), `<sup … display:none>` 3 (2), `<span … visibility:hidden>` **117**
+(12; „&nbsp;†” pus doar ca să alinieze coloana), `<div … visibility:hidden>` 1. Pe pagină nimic din ele nu se vede.
+Regula: eticheta cu `display:none` / `visibility:hidden` în `style` se scoate **cu tot conținutul** (cu imbricare pe același
+nume); la `span` / `sup` / `small` închiderea trebuie să fie pe același rând, altfel nu ating nimic (și număr refuzul); doar
+desfacerea plină.
+Prezic: (1) testele noi trec (cheia de sortare înaintea datei, cheia „.”, `div`-ul de traducere pe mai multe rânduri, `†`
+ascuns, eticheta neînchisă pe rând = neatinsă); (2) pe arhivă: 120–230 de articole schimbate; (3) dublări „X X” (`semne`)
+scad cu 50–1.500 (cheia de sortare e de cele mai multe ori chiar textul văzut: „335 335 î.Hr.”); (4) `[…]` aproape neschimbat
+(±300); (5) desfacerea veche la octet aceeași (`2815edc2…`); (6) discuțiile: cel mult 20 de fire schimbate din 9.230;
+(7) testele vechi trec neschimbate (doar numele versiunii).
