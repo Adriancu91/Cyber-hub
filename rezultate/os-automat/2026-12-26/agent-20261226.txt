@@ -1,0 +1,15 @@
+2026-12-26 02:54 tura 1
+**Acum ruleaza:** lista automata, pasul 2 din 3 (testul placii, 170.000 de pasi). Calculatorul e pornit de doar 22 de secunde, asa ca nu exista inca cifre despre pasi, viteza, pierderi sau temperatura. Oprirea de urgenta e activa, cu limita de 1 ora.
+
+**Memorie:** libera aproape toata (~130.700 MiB), folosita doar ~57 MiB.
+
+**Retea:** conectata la 100 Mb/s, adresa primita automat.
+
+**Discuri:** stick-ul (/usb) si discul SATA (/disk) merg, cu scriere permisa.
+
+**Abateri:** nicio eroare si niciun avertisment. Doua lucruri de stiut:
+- Placa de retea nu a dat semnalul de initializare de la pornire, dar legatura merge.
+- Pasii de pornire ai placii de retea sunt testati doar pe model, nu pe calculatorul real.
+
+Cititorul de carduri e gol si a fost sarit, ceea ce nu e o eroare.
+
