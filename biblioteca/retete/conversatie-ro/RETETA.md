@@ -142,6 +142,17 @@ sub lățimea marjei (2.400–2.900); după `SEMNE.md` §13–§14, v12 și v13 
 nu scot fraze, deci nu ar trebui să facă goluri noi. Rămân: `fire_cu_gaura` între 2.400 și 2.900, oprire peste 3.200, cele 5 `GAURA` pe
 listă, 9.230 de fire, id-urile aceleași. Restul, ca mai sus.
 
+**27 dec 2026, noaptea — au venit `plin v14`, `v15` și `v16` (`e25-pachete`, `RULARE-TUF.md` §W3, §X2, §Y2;
+`semne_plin_v16_20261201.json`).** v14 schimbă **1** fir față de v13 (un spațiu invizibil dat ca exemplu, „( )” → „()”;
+`SEMNE.md` §15), v15 și v16 **0** fire (SCRIS DE `e25-pachete`, MĂSURAT de ei pe arhivă); 9.230 de fire, aceleași id-uri.
+Rețeta se rulează cu `pachet_kronos` cum îl dă `git pull` (deci v16): în `fire_plin/manifest.json` scrie
+`pachet_kronos::plin v16`, iar `fire.jsonl` plin = **`9d176b1b3cc36d9186a94fc95c31e73fd0986dee533d32cb9c33deace1525c38`**
+(aceeași la v14, v15 și v16; `8eab93c3…` rămâne bună doar la commitul lui v13). Verificarea lor:
+`cargo test --release --offline --test plin --test discutii` verzi (85 + 7, 1 la cerere). **Predicția nu se schimbă
+(SOCOTIT):** un singur fir cu un spațiu mai puțin nu poate face sau desface un gol (golul e o bucată de frază lipsă), deci
+`fire_cu_gaura` se mută cu cel mult 1, adânc în marjă. Rămân: `fire_cu_gaura` între 2.400 și 2.900, oprire peste 3.200,
+cele 5 `GAURA` pe listă, 9.230 de fire, id-urile aceleași. Restul, ca mai sus.
+
 ## Ce urmează (v1)
 - `anonimizeaza` (`echipa-25/e25-pachete/ANONIM.md`, `RULARE-TUF.md` §C) pe aceeași arhivă → firele `SEMN · NUME`
   (1.161, SOCOTIT din `citire.md`) recitite pe forma anonimizată → setul refăcut cu `--nou` (doar textele la octet
