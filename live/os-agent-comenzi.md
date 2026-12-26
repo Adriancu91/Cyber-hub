@@ -16,4 +16,4 @@ Format: `### A-<număr> · <data ora> · stare: nou|preluat|gata|refuzat` + text
 - 9 · gata · jurnal 10 paza · 2026-12-26 15:08 · rezultat: (niciun rand)
 - 10 · gata · jurnal 6 deoparte · 2026-12-26 15:08 · rezultat: (niciun rand)
 - 11 · gata · stare · 2026-12-26 15:10 · rezultat: $ uptime / pornit de 1872.16 s / $ mem / memorie: libera 123953 MiB, folosita 6953336 KiB (heap 373802 / 6522260 KiB) / $ lucrare stare / lucrarile din /usb/lucrari: / niciuna (fisele: <nume>.txt; vezi docs/LUCRARI.md) / $ net / I219-LM  MA …
-- 12 · nou · tablou 3
+- 12 · preluat · tablou 3 · 2026-12-26 15:10
