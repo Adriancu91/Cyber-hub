@@ -52,3 +52,4 @@ Controlul: feliile 10, 30, 50, 70 (una din 20) citite a doua oară, de un citito
 - 2026-12-26 00:19 · M-67 (a): eșantionul pe v5 — 570/573 texte la octet ca v4; cele 3 recitite: PĂSTREZ 315 (+1), texte cu STRICAT 98 (17,1 %, neschimbat), rânduri 107; 89.470 jetoane; în compara.json.
 - 2026-12-26 01:51 · M-68: TM3 = rețeta (8.845 dialoguri); conversație v0.1 oprită la pasul b (3 din 5 GAURA nu sunt pe listă: legături scoase); lista „altele” + SURSA (97 texte, 16,9 %); 0 jetoane.
 - 2026-12-26 07:36 · M-69: v7 = rețeta; eșantion 517/573 la octet, 56 recitite întregi (3 felii, 380.858 jetoane): **53 texte cu STRICAT (9,2 %)**, 68 rânduri; v6 scoate un habitat din 351 de liste Natura 2000 (25 PĂSTREZ → GAURA în eșantion); 13 rânduri „altele” descrise.
+- 2026-12-26 11:09 · M-70: lista celor 47 de texte cu STRICAT neatinse de v7 (51 de rânduri) în stricat-esantion-v4.md; 5 sunt SURSA după SEMNE §8.2 (→ 48, 8,4 %); 0 jetoane.

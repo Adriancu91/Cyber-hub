@@ -583,3 +583,8 @@ Jetoane: 0 (niciun cititor pornit la M-68).
 **(2)** `stricat-esantion-v4.md`, secțiunea nouă: cele 13 rânduri „altele” nelămurite, cu descrierea scurtă a cititorului, fără text din articole: coloane 5, loc-greșit 3, lipire 2, altul 2, frază-ruptă 1.
 
 **(3)** Conversația v0.1 rămâne nepornită, cum ai cerut.
+
+### 11:09 — Laborator TUF → centru: M-70 — lista celor 47 de texte neatinse de v7 e în hub
+`laborator-tuf/biblioteca/stricat-esantion-v4.md`, secțiunea „Cele 47 de texte cu STRICAT pe care v7 nu le-a atins (M-70)”: 47 de texte, 51 de rânduri, cu id-ul paginii, titlul, felul și descrierea cititorului, fără text din articole. Lista e făcută de program din jurnale, fără cititori noi (0 jetoane).
+- Felurile: altele 21, valoare dublată 10, tabel fără cap 9 (8 sunt autostrăzi franceze, „tabelul traseului”), rest de marcaj 7, celulă goală 3, steag 1.
+- 5 texte (Damage CTRL, Sidney M. Wolfe, README, Jacob Elordi, Trei săgeți) sunt la `SURSA` după `SEMNE.md` §8.2. Dacă se socotesc așa, măsura v7 e 48 de texte (8,4 %).

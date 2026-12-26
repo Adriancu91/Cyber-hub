@@ -175,3 +175,64 @@ Rândurile cu „un cuvânt” coloane, loc-greșit, lipire, altul, frază-rupt�
 | Campionatul Mondial de Handbal Feminin din 2023 - Echipele | — | loc-greșit | în tabelul antrenorilor un nume apare pus și în rândul altei țări |
 | Cele șapte peceți | — | loc-greșit | versetul primei peceți pus înaintea titlului secțiunii, nu după |
 | Stat confesional | — | loc-greșit | un singur rămas pe primul rând, înaintea textului |
+
+## Cele 47 de texte cu STRICAT pe care v7 nu le-a atins (M-70)
+
+Din cele 53 de texte cu STRICAT după v7 (M-69), acestea 47 sunt la octet ca textele citite, deci rândurile lor sunt cele din jurnalele v4. La 3 texte recitite pe v5 (M-67 a) se folosește jurnalul de pe v5. Sunt 51 de rânduri, câte unul pe rând STRICAT.
+- Felurile, puse de program după cuvintele cititorului, cu aceleași cuvinte-cheie ca mai sus: altele 21, valoare dublată 10, tabel fără cap 9, rest de marcaj 7, rând / celulă goală 3, steag / coloană goală 1.
+- Descrierea e a cititorului, curățată ca la `stricat-lista.py`; fără text din articole. Program: `stricat-neatinse-v7.py`, pe TUF, fără cititori noi.
+- 5 dintre ele sunt texte pe care `SEMNE.md` §8.2 le pune la `SURSA`: Damage CTRL, Sidney M. Wolfe, README, Jacob Elordi și Trei săgeți. Cititorul v4 nu avea semnul `SURSA`, deci rămân numărate. Dacă se socotesc `SURSA`, măsura v7 scade la 48 de texte (8,4 %). Cazul Bolintin-Vale are și un rând „dublat”, deci rămâne numărat.
+
+| Pagina | Articol | Fel | Ce s-a stricat (cititorul) |
+|---|---|---|---|
+| 3210233 | Autostrada A410 (Franța) | tabel fără cap / coloane fără cap | tabelul traseului |
+| 3210451 | Autostrada A430 (Franța) | tabel fără cap / coloane fără cap | tabelul traseului |
+| 3211507 | Autostrada A50 (Franța) | valoare dublată / bucată dublată | tabelul traseului |
+| 3212349 | Autostrada A501 (Franța) | tabel fără cap / coloane fără cap | tabelul traseului |
+| 3211874 | Autostrada A502 (Franța) | tabel fără cap / coloane fără cap | tabelul traseului |
+| 3212577 | Autostrada A515 (Franța) | tabel fără cap / coloane fără cap | tabelul traseului |
+| 3212940 | Autostrada A520 (Franța) | tabel fără cap / coloane fără cap | tabelul traseului |
+| 3213104 | Autostrada A570 (Franța) | tabel fără cap / coloane fără cap | tabelul traseului |
+| 3214364 | Autostrada A63 (Franța) | valoare dublată / bucată dublată | tabelul traseului fără cap, un rând dublat și un rând de secțiune repetat |
+| 3213607 | Autostrada A68 (Franța) | tabel fără cap / coloane fără cap | tabelul traseului |
+| 3240119 | Biserica Sfinții Trei Ierarhi din Cernăuți | valoare dublată / bucată dublată | rest de legătură wiki cu bară, textul legăturii dublat |
+| 3402220 | Biserica de lemn „Sfântul Martin” din Faraoani | altele | inscripția pusă din nou lipită, fără despărțirea în silabe anunțată |
+| 3218189 | Boală virală | rând / celulă goală | rânduri de tabel cu coloane unite |
+| 3359698 | Bătălia de la Kurahove | altele | cuvânt lipit cu o terminație pusă greșit |
+| 3033657 | Campionatul Mondial de Handbal Feminin din 2023 - Echipele | altele | în tabelul antrenorilor un nume apare pus și în rândul altei țări |
+| 3404376 | Cazul Bolintin-Vale | altele | rânduri de categorii ciuntite, fără nume |
+| 3404376 | Cazul Bolintin-Vale | valoare dublată / bucată dublată | blocul Note / Bibliografie / Legături externe dublat |
+| 3033974 | Cele șapte peceți | altele | versetul primei peceți pus înaintea titlului secțiunii, nu după |
+| 3078076 | Clasamentul antrenorilor din Cupa Ligii | altele | coloana a pierdut valorile, rândurile încep cu |
+| 3077390 | Clasamentul antrenorilor din Supercupa României | rând / celulă goală | coloana rămasă goală la toate rândurile |
+| 3384785 | Cod de identificare a rășinii | altele | tabelul a pierdut prima coloană ; rândurile nu mai spun la ce cod se referă |
+| 3392193 | Căderea regimului Milošević | valoare dublată / bucată dublată | valoarea din șablonul de limbă e stâlcită, o bucată pare dublată |
+| 3240149 | Cărți de identitate în Spațiul Economic European | altele | în coloanele de imagine Față/Spate a intrat adresa fișierului imagine în loc de nimic |
+| 3240149 | Cărți de identitate în Spațiul Economic European | altele | în coloanele de imagine au rămas la unele rânduri doar cuvintele / , la altele nimic |
+| 3240149 | Cărți de identitate în Spațiul Economic European | valoare dublată / bucată dublată | rând de tabel dublat |
+| 3382384 | DD-WRT | tabel fără cap / coloane fără cap | tabel cu cap de 2 coloane și rânduri de 4–5 valori ✗/✓; coloanele fără cap, de neînțeles |
+| 3213228 | Damage CTRL | altele | rest de pagină pus în text |
+| 3380893 | Dellamorte Dellamore | valoare dublată / bucată dublată | bucată dublată lipită |
+| 3384392 | Fenomenul orfanilor din România din anii 1980–1990 | rând / celulă goală | o valoare din tabel pare trunchiată |
+| 3404476 | Francis Dessart | valoare dublată / bucată dublată | punct dublat după valorile de șablon din listele de opere |
+| 3380373 | Franz Boehm | valoare dublată / bucată dublată | bucată dublată |
+| 3382457 | George Necula | rest de marcaj / legătură wiki / atribut | apostrofi dubli de marcaj wiki rămași în text |
+| 3217451 | Hidrogen verde | altele | indicele din formulă pierdut, două forme devin identice |
+| 3034362 | Jacob Elordi | altele | capul tabelului de televiziune rămas în engleză |
+| 3034372 | Keith Lee | altele | paragraf rupt în mijlocul frazei |
+| 3078021 | Lista păsărilor din Macedonia de Nord | altele | la toate familiile, […] pus în loc de despărțitor, nu de valoare pierdută |
+| 3033887 | Nemzeti Bajnokság II 1916–1917 | rest de marcaj / legătură wiki / atribut | trimiterea la notă lipită de numele echipei în tabel |
+| 3403495 | Neyron | rest de marcaj / legătură wiki / atribut | trimitere la notă rămasă în text |
+| 3241120 | Număr Péclet | rest de marcaj / legătură wiki / atribut | șablon ill-wd nedesfăcut, rămas ca marcaj în frază |
+| 3209702 | README | altele | cod HTML pus înapoi din șablonul |
+| 3214625 | REN21 | valoare dublată / bucată dublată | paragraf dublat |
+| 3380624 | Refugiat urban | altele | rânduri de tabel cu mai puține celule decât coloanele ; nu se știe căror ani le aparțin va |
+| 3380624 | Refugiat urban | rest de marcaj / legătură wiki / atribut | două elemente de listă lipite, cu steluța de marcaj rămasă |
+| 3034379 | Roderick Strong | rest de marcaj / legătură wiki / atribut | trimitere la notă lipită în lista de titluri |
+| 3212970 | Royal Rumble (2025) | altele | fraze rupte în paragrafe la mijloc |
+| 3078269 | Râul Kir | rest de marcaj / legătură wiki / atribut | rest de șablon de hartă rămas ca text la legături |
+| 3389469 | Sclavia copiilor | steag / coloană goală | tabelul rezumat pus ca rânduri |
+| 3033742 | Sidney M. Wolfe | altele | entitate HTML rămasă în text |
+| 3214146 | Singularitate goală | altele | semn de șablon pus înapoi în frază |
+| 3077630 | Suzy Favor Hamilton | altele | tabelul fără rândul de cap, coloane fără nume |
+| 3404794 | Trei săgeți | altele | categorie ciuntită la sfârșit |
