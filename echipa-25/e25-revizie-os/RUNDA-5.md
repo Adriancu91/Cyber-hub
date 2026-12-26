@@ -758,3 +758,15 @@ Predicțiile: 1 DA, 2 DA, 3 DA (al doilea loc nici nu se mai alocă: planul se f
 
 ### Primele 10, acum (neschimbate)
 1. **R31-1** · 2. **R6-1** · 3. **R5-3** · apoi R5-2, SC-2, R6-2, R6-3, R17-1, R18-1, R19-1.
+
+## Trecerea 33 — 2026-12-26 05:18 (OS `main` = `b0448213`; nota centrului 26 dec 04:05, cererea `bc5d60d` = `cand-834j`, R8P)
+Răspunsul întreg: `R8P-bc5d60d.md`. Predicția: `PREDICTIE-33.md`.
+- P6-622 nu adaugă nicio funcție de fișier. Rândurile R8P n-au `--punct-513`, deci `ckpt_on` e fals (`gpu_i14.rs` r. 18327–18336) și nimic din `punct-513/` nu se caută, nu se citește și nu se scrie, nici `punct-proba.ck` (sigur).
+- Dovada la bit: aceleași două sume RP-1 la martor și la `--p-impaturit`. Martorul e la literă rândul „O” de ieri (11:30, `49ac83a9…` / `33b6bf2d…`, liber 2024 MiB): un al treilea martor (probabil).
+- Lista `PROBA-bc5d60d.txt` (404 octeți, `d19661cb…`), fără `ore-max`, ca să ruleze și ultimul `antrenare punct-513`. Unealta 30 / 30.
+- P6-623 (`b0448213`): `antrenare punct-nou` refuză acum punctul 88.000 fără pasul numit — R31-1 legat în `main`, neprobat pe placă; `antrenare punct-513` doar citește și pe el (sigur).
+- Nicio constatare nouă cu pierdere de date.
+Predicțiile: 1 DA, 2 DA (mai mult: nici `punct-proba.ck` nu se scrie), 3 DA, 4 NU (fără `ore-max`; al doilea rând nu rescrie nimic), 5 NU (fără `--ferestre-pachet` nu e risc de refuz), 6 DA.
+
+### Primele 10, acum
+1. **R31-1** (legat în `main` ca P6-623, neprobat pe placă) · 2. **R6-1** · 3. **R5-3** · apoi R5-2, SC-2, R6-2, R6-3, R17-1, R18-1, R19-1.

@@ -73,3 +73,7 @@ nu știe dacă o cerere vrea liste separate (ex. M-1 și M-2, „fiecare cu `cea
 ## Trecerea 29 (2026-12-25): R29-1
 - **R29-1:** cu `ore-max N` mai scurt decât un rând cu `--punct-513` (socoteala: 0,27 s pe pas, ~54 s pe punct, ~5 min pornirea), NOTA spune pe la ce pas taie limita, că lista se închide (oprirea de urgență nivelul 1) și că `reia N` nu o reia: restul rulează doar dintr-o a doua listă cu același rând (raportul: `REIAU de la punctul …`).
 - Testele: `python3 -I teste/test_proba.py <OS> e96a8e54 e96a8e54 e96a8e54 e96a8e54` → **26 / 26** (26 nou; înainte `cargo fetch` în `kernel/`, ca `verifica-rand.py` să găsească biblioteca). Lista propusă pentru proba reluării: `PROBA-TAIERE-ore-max.txt` (de două ori aceeași; 253 octeți, `a36e3d45…`; rândul PRIMIT de `verifica-rand.py` pe `e96a8e54`).
+
+## Trecerea 33 (2026-12-26): cererea `bc5d60d` (R8P)
+- `python3 -I proba.py --hub <hub> --os <OS> bc5d60d --ceas 30` (și `--pe b0448213`) → ambele rânduri PRIMITE, `GATA`; lista `PROBA-bc5d60d.txt` (404 octeți, sha256 `d19661cb19a9dbc1…`). Fără schimbări în unealtă.
+- Testele: `python3 -I teste/test_proba.py <OS> bc5d60d bc5d60d bc5d60d bc5d60d bc5d60d` → **30 / 30** (înainte `cargo fetch` în `kernel/`).
