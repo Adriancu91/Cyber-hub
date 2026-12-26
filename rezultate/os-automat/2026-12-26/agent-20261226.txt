@@ -193,3 +193,25 @@ Nu apar erori sau avertismente. Singura abatere: la placa de retea, semnalul de 
 - **Memoria calculatorului:** aproximativ 7,2 GiB folosita si 120,5 GiB libera. Reteaua merge (100 Mb/s).
 - **Abateri:** nu apar erori sau avertismente.
 
+2026-12-26 13:39 tura 21
+**Acum:** calculatorul e pornit de circa 45 de minute. Lista automata e la testul 4 din 5 (test pe placa video, rularea #513). Pasii s-au oprit, iar acum se fac rezumatul, recitirea greutatilor si raportul.
+
+**Abatere:** rularea s-a oprit dupa **90.289 din 170.000 de pasi** (cam 53%), adica mai devreme decat era planificat. Jurnalul spune ca s-a oprit „fara eroare”, dar motivul nu apare.
+
+**Memoria:** heap 366 din 6.912 MiB. In total sunt folositi circa 7,2 GiB, iar circa 120 GiB sunt liberi.
+
+**Lipsesc din date:** viteza, pierderile si temperatura.
+
+**In rest:** jurnalul are doar mesaje informative de la placa video, fara erori sau avertismente. Reteaua e conectata la 100 Mb/s. Nu e nicio lucrare in asteptare.
+
+2026-12-26 13:40 tura 1
+**Acum:** lista automata e in lucru, ultimul pas pornit e [5/5] antrenarea „punct-513”. In jurnal nu apar inca pasi, viteza sau pierderi de la ea.
+
+**Testul placii video nr. 3:** s-a terminat si toti cei 17 pasi au trecut (206.877 scrieri). Rapoartele au fost trimise in hub fara eroare.
+
+**Abateri:**
+- Sistemul a blocat 11 scrieri pe care testul le-a cerut in afara zonei permise, toate la pasul „i8e-golden”. Protectia a functionat.
+- Firul 9 a fost oprit fortat (cod -9). Jurnalul nu spune ce era.
+
+**Calculator:** pornit de circa 47 de minute, sunt folositi circa 7 GiB din memorie si raman liberi circa 120 GiB. Reteaua merge la 100 Mb/s. Temperatura nu apare in date.
+
