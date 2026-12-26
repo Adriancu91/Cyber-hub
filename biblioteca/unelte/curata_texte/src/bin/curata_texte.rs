@@ -6,6 +6,14 @@
 //! textului e exact „Note” (titlul secțiunii de note rămas fără note, după ce desfacerea a scos `<references/>`), rândul
 //! iese, cu rândurile goale și spațiile dinaintea lui; numărat la `reguli` → `proprii.note_goale` și scris în
 //! `jurnal.jsonl` (`{"id": …, "jurnal": {"regula": "proprii.note_goale", "la_octetul": n, "era": "…", "acum": ""}}`).
+//! `--fara-coada-wiki` (0.4.0, 26 dec 2026; `rafturi/legi.md` §8): a doua regulă proprie, tot înaintea regulilor
+//! `curatare` (și înaintea lui `--fara-note-goale`): coada de navigare a sitului (`coada_wiki`: titlurile „Vezi și”,
+//! „Referințe”, „Legături externe”, „Note” … rămase fără text, trimiterile spre anexe) și rândul „Secțiunile
+//! documentului: …” de la început (`cap_wiki`) ies; numărate la `proprii.coada_wiki` / `proprii.cap_wiki`, scrise în
+//! `jurnal.jsonl` la fel ca `proprii.note_goale`. Fără opțiune, ieșirea e la octet cea a lui 0.3.0.
+//! `--def-wiki` (0.4.0): a treia regulă proprie, după coadă: „Art. 1. :” (restul listei de definiții `;Art. 1. :`)
+//! → „Art. 1. ” (`curata_texte::def_wiki`); în jurnal un singur rând pe text, cu numărul de rânduri schimbate în
+//! `la_octetul` și `era` gol (schimbarea se reface din regulă).
 //! `--lista` (0.3.0, 26 dec 2026): păstrează **doar** rândurile al căror `id` e într-unul din fișiere (același fel de
 //! fișier ca la `--scoate`); celelalte sunt sărite și numărate la `texte_sarite_de_filtru`. Fără `--lista`, ieșirea e la
 //! octet cea a lui 0.2.0 (și `numaratori.json`, cu „curata_texte 0.2.0”).
@@ -34,6 +42,8 @@ fn main() {
     let mut lista: Vec<String> = Vec::new();
     let mut limba_ro = false;
     let mut note_goale = false;
+    let mut coada = false;
+    let mut def = false;
     let mut camp = String::from("text");
     let mut opt = curatare::Optiuni::default();
     let mut i = 0;
@@ -51,6 +61,16 @@ fn main() {
             }
             "--fara-note-goale" => {
                 note_goale = true;
+                i += 1;
+                continue;
+            }
+            "--def-wiki" => {
+                def = true;
+                i += 1;
+                continue;
+            }
+            "--fara-coada-wiki" => {
+                coada = true;
                 i += 1;
                 continue;
             }
@@ -146,6 +166,26 @@ fn main() {
             writeln!(afa, "{}\tSCOS_DIN_LISTA\t{}", id, t.split_whitespace().count()).unwrap();
             continue;
         }
+        let mut proprii: Vec<(&'static str, usize, String)> = Vec::new();
+        let mut tw = t.to_string();
+        if coada {
+            if let Some(i) = curata_texte::cap_wiki(&tw) {
+                proprii.push(("proprii.cap_wiki", 0, tw[..i].to_string()));
+                tw = tw[i..].to_string();
+            }
+            if let Some(i) = curata_texte::coada_wiki(&tw) {
+                proprii.push(("proprii.coada_wiki", i, tw[i..].to_string()));
+                tw.truncate(i);
+            }
+        }
+        if def {
+            let (nt, k) = curata_texte::def_wiki(&tw);
+            if k > 0 {
+                proprii.push(("proprii.def_wiki", k, String::new()));
+                tw = nt;
+            }
+        }
+        let t: &str = &tw;
         let mut taiat: Option<(usize, String)> = None;
         let t: &str = if note_goale {
             let tr = t.trim_end();
@@ -172,19 +212,23 @@ fn main() {
             }
         }
         n.adauga(&rez);
-        if let Some((la, era)) = &taiat {
-            let e = n.reguli.entry("proprii.note_goale").or_insert((0, 0));
+        if let Some((la, era)) = taiat.take() {
+            proprii.push(("proprii.note_goale", la, era));
+        }
+        let atins = !proprii.is_empty();
+        for (regula, la, era) in &proprii {
+            let e = n.reguli.entry(regula).or_insert((0, 0));
             e.0 += 1;
             e.1 += 1;
-            if rez.intrare == rez.iesire {
-                n.texte_schimbate += 1;
-            }
             let mut o = String::from("{\"id\": ");
             json::scrie_sir(&mut o, &id);
-            o.push_str(&format!(", \"jurnal\": {{\"regula\": \"proprii.note_goale\", \"la_octetul\": {}, \"era\": ", la));
+            o.push_str(&format!(", \"jurnal\": {{\"regula\": \"{}\", \"la_octetul\": {}, \"era\": ", regula, la));
             json::scrie_sir(&mut o, era);
             o.push_str(", \"acum\": \"\"}}");
             writeln!(jur, "{}", o).unwrap();
+        }
+        if atins && rez.intrare == rez.iesire {
+            n.texte_schimbate += 1;
         }
         let mut o = String::from("{\"id\": ");
         json::scrie_sir(&mut o, &id);
@@ -214,11 +258,12 @@ fn main() {
     jur.flush().unwrap();
     afa.flush().unwrap();
     let fl = doar.unwrap_or_default();
-    std::fs::write(format!("{}/numaratori.json", iesire), n.json(match (doar_lista.is_some(), note_goale) {
-        (false, false) => "curata_texte 0.2.0",
-        (true, false) => "curata_texte 0.3.0 --lista",
-        (false, true) => "curata_texte 0.3.0 --fara-note-goale",
-        (true, true) => "curata_texte 0.3.0 --lista --fara-note-goale",
-    }, opt.lipire, &fl, sarite))
+    let program = match (doar_lista.is_some(), note_goale, coada) {
+        (false, false, false) if !def => String::from("curata_texte 0.2.0"),
+        (l, ng, false) if !def => format!("curata_texte 0.3.0{}{}", if l { " --lista" } else { "" }, if ng { " --fara-note-goale" } else { "" }),
+        (l, ng, c) if c || def => format!("curata_texte 0.4.0{}{}{}{}", if l { " --lista" } else { "" }, if ng { " --fara-note-goale" } else { "" }, if c { " --fara-coada-wiki" } else { "" }, if def { " --def-wiki" } else { "" }),
+        (_, _, _) => unreachable!(),
+    };
+    std::fs::write(format!("{}/numaratori.json", iesire), n.json(&program, opt.lipire, &fl, sarite))
         .unwrap_or_else(|e| opreste(&e.to_string()));
 }

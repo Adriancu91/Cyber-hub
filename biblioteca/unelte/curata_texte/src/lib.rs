@@ -109,3 +109,166 @@ impl Numaratori {
         o
     }
 }
+
+/// Titlurile de navigare ale sitului care, rămase la sfârșitul textului fără nimic după ele (ori doar cu trimiteri
+/// scurte), nu sunt text (`--fara-coada-wiki`, 0.4.0, 26 dec 2026; `rafturi/legi.md` §8).
+pub const TITLURI_COADA: [&str; 7] =
+    ["Vezi și", "Referințe", "Legături externe", "External Reference", "Note de subsol", "Note", "Anexe"];
+/// Cât text pot avea, împreună, rândurile de după un titlu de navigare ca să fie socotite trimiteri.
+pub const COADA_MAX_SEMNE: usize = 400;
+/// Cel mult atâtea cuvinte are o trimitere (un rând de după „Vezi și”, o trimitere spre o anexă).
+pub const TRIMITERE_MAX_CUVINTE: usize = 15;
+/// Cel puțin atâtea rânduri are un cuprins lăsat la sfârșitul textului (pasul 1c).
+pub const CUPRINS_MIN_RANDURI: usize = 10;
+
+/// Un rând care doar trimite la o subpagină-anexă: începe cu „Anexa” sau are „/Anexa”, cel mult 15 cuvinte.
+pub fn e_trimitere_anexa(r: &str) -> bool {
+    let r = r.trim();
+    (r.starts_with("Anexa") || r.contains("/Anexa")) && r.split_whitespace().count() <= TRIMITERE_MAX_CUVINTE
+}
+
+fn e_trimitere_scurta(r: &str) -> bool {
+    let r = r.trim();
+    r.split_whitespace().count() <= TRIMITERE_MAX_CUVINTE && !r.ends_with(['.', ';', ':', '!', '?'])
+}
+
+/// Octetul de la care se taie coada de navigare (textul rămâne `t[..i].trim_end()`), sau `None`.
+/// Pași, repetați până nu se mai schimbă nimic: (1) șirul de la sfârșit format doar din trimiteri spre anexe;
+/// (2) cel mai de sus titlu de navigare după care vin doar titluri de navigare și trimiteri scurte (sub 15 cuvinte,
+/// fără punct la capăt), cel mult 400 de semne cu totul.
+pub fn coada_wiki(t: &str) -> Option<usize> {
+    let mut sfarsit = t.trim_end().len();
+    let mut taiat = false;
+    loop {
+        let s = &t[..sfarsit];
+        let mut randuri: alloc::vec::Vec<(usize, &str)> = alloc::vec::Vec::new();
+        let mut p = 0;
+        for r in s.split('\n') {
+            randuri.push((p, r));
+            p += r.len() + 1;
+        }
+        let mut nou: Option<usize> = None;
+        // (1) trimiterile spre anexe de la sfârșit
+        let mut j = randuri.len();
+        while j > 0 && (randuri[j - 1].1.trim().is_empty() || e_trimitere_anexa(randuri[j - 1].1)) {
+            j -= 1;
+        }
+        if j < randuri.len() && randuri[j..].iter().any(|(_, r)| e_trimitere_anexa(r)) {
+            nou = Some(randuri[j].0);
+        }
+        // (1b) titlul unei anexe rămas fără anexă: „ANEXA n” la sfârșit, urmat de cel mult un rând scris doar cu majuscule
+        if nou.is_none() {
+            let nevide: alloc::vec::Vec<&(usize, &str)> = randuri.iter().filter(|(_, r)| !r.trim().is_empty()).collect();
+            let k = nevide.len();
+            let anexa = |r: &str| {
+                let x = r.trim();
+                (x.starts_with("ANEXA") || x.starts_with("Anexa")) && x.split_whitespace().count() <= TRIMITERE_MAX_CUVINTE
+            };
+            let majuscule = |r: &str| {
+                let x = r.trim();
+                x.split_whitespace().count() <= TRIMITERE_MAX_CUVINTE
+                    && x.chars().any(|c| c.is_alphabetic())
+                    && x.chars().filter(|c| c.is_alphabetic()).all(|c| c.is_uppercase())
+            };
+            if k >= 2 && anexa(nevide[k - 1].1) {
+                nou = Some(nevide[k - 1].0);
+            } else if k >= 3 && anexa(nevide[k - 2].1) && majuscule(nevide[k - 1].1) {
+                nou = Some(nevide[k - 2].0);
+            }
+        }
+        // (1c) cuprinsul de la sfârșit: cel puțin 10 rânduri scurte fără punct la capăt, de la un rând „Capitolul …” / „Titlul …” / „Secțiunea …” / „Partea …”
+        if nou.is_none() {
+            let mut j = randuri.len();
+            while j > 0 && (randuri[j - 1].1.trim().is_empty() || e_trimitere_scurta(randuri[j - 1].1)) {
+                j -= 1;
+            }
+            if let Some(c) = (j..randuri.len()).find(|&i| {
+                let x = randuri[i].1.trim();
+                x.starts_with("Capitolul ") || x.starts_with("Titlul ") || x.starts_with("Secțiunea ") || x.starts_with("Partea ")
+            }) {
+                if randuri[c..].iter().filter(|(_, r)| !r.trim().is_empty()).count() >= CUPRINS_MIN_RANDURI {
+                    nou = Some(randuri[c].0);
+                }
+            }
+        }
+        // (2) titlurile de navigare
+        if nou.is_none() {
+            for i in 0..randuri.len() {
+                if !TITLURI_COADA.contains(&randuri[i].1.trim()) {
+                    continue;
+                }
+                let dupa = &randuri[i + 1..];
+                let semne: usize = dupa.iter().map(|(_, r)| r.trim().chars().count()).sum();
+                let bune = dupa.iter().all(|(_, r)| {
+                    let x = r.trim();
+                    x.is_empty() || TITLURI_COADA.contains(&x) || e_trimitere_scurta(x)
+                });
+                if bune && semne <= COADA_MAX_SEMNE {
+                    nou = Some(randuri[i].0);
+                    break;
+                }
+            }
+        }
+        match nou {
+            Some(i) => {
+                sfarsit = t[..i].trim_end().len();
+                taiat = true;
+            }
+            None => break,
+        }
+    }
+    if taiat { Some(sfarsit) } else { None }
+}
+
+/// Rândul de navigare de la început („Secțiunile documentului: …”): octetul de la care începe textul, sau `None`.
+pub fn cap_wiki(t: &str) -> Option<usize> {
+    let s = t.trim_start();
+    if !s.starts_with("Secțiunile documentului:") {
+        return None;
+    }
+    let dupa = s.find('\n').map(|p| p + 1).unwrap_or(s.len());
+    let rest = &s[dupa..];
+    Some(t.len() - rest.trim_start().len())
+}
+
+/// Restul listei de definiții wiki (`;Art. 1. : text`) rămas după desfacere: la început de rând, „Art. <număr>. :” →
+/// „Art. <număr>. ” (doar când între „Art.” și „:” sunt numai cifre romane sau arabe, puncte și spații, iar chiar
+/// înaintea lui „:” e un punct sau un spațiu — „Art. 3: …”, scris așa de autor, rămâne). `--def-wiki`
+/// (0.4.0, 26 dec 2026; `rafturi/legi.md` §8). Întoarce textul nou și câte rânduri s-au schimbat.
+pub fn def_wiki(t: &str) -> (String, usize) {
+    let mut o = String::with_capacity(t.len());
+    let mut n = 0;
+    for (i, r) in t.split('\n').enumerate() {
+        if i > 0 {
+            o.push('\n');
+        }
+        let lead = r.len() - r.trim_start().len();
+        let x = &r[lead..];
+        let mut schimbat = false;
+        if let Some(rest) = x.strip_prefix("Art.") {
+            if let Some(p) = rest.find(':') {
+                let mijloc = &rest[..p];
+                let bun = (mijloc.ends_with('.') || mijloc.ends_with(' '))
+                    && mijloc.trim().len() > 0
+                    && mijloc.chars().all(|c| c.is_ascii_digit() || "IVXLC.".contains(c) || c == ' ')
+                    && mijloc.chars().any(|c| c.is_ascii_digit() || "IVXLC".contains(c));
+                if bun {
+                    let dupa = rest[p + 1..].trim_start();
+                    o.push_str(&r[..lead]);
+                    o.push_str("Art.");
+                    o.push_str(mijloc.trim_end());
+                    if !dupa.is_empty() {
+                        o.push(' ');
+                        o.push_str(dupa);
+                    }
+                    schimbat = true;
+                    n += 1;
+                }
+            }
+        }
+        if !schimbat {
+            o.push_str(r);
+        }
+    }
+    (o, n)
+}

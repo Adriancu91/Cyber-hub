@@ -597,3 +597,26 @@ au autorul scris (131 de texte, 554.098 de cuvinte, ~118 ar trece regula celor 7
 `:` în desfacere (30 de texte pe raft, 4 la Alecsandri). Și (iii) pentru raftul deja predat: **217 texte** cu rândul
 „Note” gol la sfârșit — **recomand** ca la versiunea următoare a raftului (după (i)) să trecem `--fara-note-goale` în
 rețeta `wikisource-ro` (aceeași regulă, scrisă și încercată azi); până atunci, de spus lui Kronos ca rest știut (2,4 %).
+
+## Î54 (aprobare + părere, punctele 1, 3 și 8) — raftul „legi istorice” (Wikisource RO): cum îl ducem peste 9 din 10
+Fișa: `rafturi/legi.md` §8–§9; rețeta `retete/legi-istorice/RETETA.md` (fără descărcare, sub 15 s). Raftul `ro`: 29 de
+acte, 72.447 de cuvinte, 1848–2017; proba a doua **24 / 29** (prima 20 / 30; regulile îndreptate între ele).
+**(1) Ce rămâne pe raftul `ro`:** (a) **îndreptări de mână** la 3 texte, sub 1 % din fiecare (~10 cuvinte în total):
+semnăturile lipite la legea stemei din 1921 și copertele trunchiate ale statutelor din 1945 și 1948 („Statutu” →
+„Statutul”…). Le-aș scrie ca listă `loc ⇥ era ⇥ acum` lângă date, pe TUF, aplicată de program, iar în hub doar
+numărătoarea — **întrebarea e unde stă lista până o ia Laboratorul**, fiindcă în hub nu intră text din surse (variante:
+(i) lista în hub, cu cuvintele acelea puține, din acte oficiale care nu au drept de autor; (ii) o scrie Laboratorul pe TUF
+după indicațiile mele în cuvinte; (iii) nu le îndreptăm: cele 3 texte ies). **Recomand (i)**: cuvintele sunt din acte
+libere și sunt sub 20 KB; dacă nu, (iii). (b) **„Distribuția steagurilor la oștire” (1863)** e o dare de seamă din
+Monitorul Oficial, nu un act: o scot cu motivul `NU_E_ACT` (lista de id-uri în rețetă, cu motivul). Recomand: da.
+(c) **Legea 59/1974** are antetul unei baze de date juridice („Emitor… Dată act… Publicație…”), deci a fost copiată de
+acolo de un voluntar. Recomand: afară (`COPIE_BAZA_DATE`), ca la Î20 — nu știm a cui e baza.
+Cu (a)(i), (b), (c): 27 / 27 la proba de până acum (SOCOTIT) → atunci cer „gata”.
+**(2) Raftul `md` (17 texte, 125.406 cuvinte):** 7 din 17 sunt copiate de voluntari de pe portalul legislativ al
+Republicii Moldova (antetul o arată), alte 3 au doar antetul Monitorului lor, al cărui `robots.txt` nu se poate citi (403). **Variante:** (a) le luăm: textele
+sunt libere după legea lor, iar Wikisource le publică sub licența lui; (b) **doar cele 7 fără niciun semn**
+(constituția, legea limbilor din 1989, declarația de independență, codul silvic, cele două acte din 1918 și declarația
+suveranității; 26.143 de cuvinte, MĂSURAT); (c) tot raftul așteaptă. **Recomand (b)**, aceeași măsură ca la Î20 și Î22 (nu luăm ce vine din portal pe
+ocolite); oricum `md` nu intră în niciun set până nu recitesc legea lor în vigoare și hotărăște Adrian.
+**(3) Pentru `e25-pachete` (prin centru, dacă vreți):** desfacerea listei de definiții wiki (`;Art. 1. : text`) lasă
+„Art. 1. :”; la noi îl scoate `--def-wiki` doar pentru „Art.”, dar tiparul poate fi și în alte pagini.

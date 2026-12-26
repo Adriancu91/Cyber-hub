@@ -155,3 +155,40 @@ citesc toate (început, o fereastră din mijloc luată la întâmplare cu sămâ
 Știute dinainte ca riscuri: constituția din 1923 (36 la mie, parțial fără diacritice), Legea 59/1974 (în antet scrie
 „Nr. 58”: e așa în sursă, se numără „greșit”, nu se îndreaptă). Raftul `md` nu se predă azi (vezi §9, întrebarea despre
 copiile de pe portalul lor).
+
+**Ce a ieșit (MĂSURAT, 26 dec 17:00–17:50; rețeta `retete/legi-istorice/RETETA.md`):**
+- **Alegerea a ieșit exact cum era prezisă:** 107 = 30 `ro` + 17 `md` + 52 `LISTA` + 3 `FARA_DIACRITICE` + 2 `SCURT` +
+  2 `PARTID_NECLAR` + 1 `NERECUNOSCUT`; `alege_legi` la octet cu martorul Python (în afara hub-ului). Din cele 7 `LEGE`
+  scoase din raftul de literatură, 5 sunt aici; actul de 66 de cuvinte din 1863 e `SCURT`, constituția din 1952 e
+  `FARA_DIACRITICE`. Dublurile `md`: 1 (legea din 2001, cuprinsă în forma ei cu modificări), în predicție.
+- **Proba întâi (toate cele 30 `ro`, început + fereastră din mijloc + sfârșit): 20 curate · 9 cu resturi · 1 greșit →
+  20 / 30 = 67 %. Predicția (≥ 27) a picat.** Resturile: (1) `Art. 1. :` în constituțiile din 1866 și 1948 — restul
+  listei de definiții wiki (`;Art. 1. :`), văzut în marcajul paginii; (2) cuprinsul rămas la sfârșitul Regulamentului
+  Camerei (pagina are în text doar capitolul I, secțiunile 1–4; restul sunt doar titluri); (3) titlul „ANEXA 1” rămas fără
+  anexă la Legea 2/1968; (4) constituția din 1923 bătută pe jumătate fără diacritice; (5) antetul unei baze de date la
+  Legea 59/1974 („Emitor… Dată act…”, cu „Nr. 58” în loc de 59 — așa e în sursă); (6) semnăturile lipite (din tabel) la
+  legea stemei din 1921; (7) copertele trunchiate ale celor două statute de partid („Statutu”, „PARTIDULU”, „ROMÂ”).
+  Greșit: „Distribuția steagurilor la oștire” (1863) e o dare de seamă din Monitorul Oficial, nu un act.
+- **Regulile îndreptate (a doua versiune, scrise înainte de proba a doua):** `curata_texte` 0.4.0: `--def-wiki` (`Art. N. :`
+  → `Art. N. `, doar cu punct sau spațiu înaintea lui `:`); în `--fara-coada-wiki` pașii (1b) titlul de anexă rămas fără
+  anexă și (1c) cuprinsul de la sfârșit (≥ 10 rânduri scurte fără punct, de la un rând „Capitolul / Titlul / Secțiunea /
+  Partea”); `alege_legi` 0.2.0: pragul `FARA_DIACRITICE` 40 la mie (constituția din 1923 iese; cel mai mic text bun fără
+  ortografie veche are 42). Fără opțiunile noi, `curata_texte` 0.4.0 dă la octet ieșirea lui 0.3.0 (încercat pe tot
+  Wikisource-ul, cu `--fara-note-goale`).
+- **Proba a doua (toate cele 29; 25 de texte la octet ca la proba întâi, 4 schimbate și recitite): 24 curate · 4 cu
+  resturi (5–7 de mai sus) · 1 greșit → 24 / 29 = 83 %. Tot sub 9 din 10: raftul NU e „gata”.** Ce rămâne nu se mai
+  prinde cu reguli de program fără să ating textul: (5) e un antet de bază de date (și o întrebare de proveniență), (6) și
+  (7) sunt ~10 cuvinte lipite sau trunchiate — îndreptări de mână sub 1 % din fiecare text —, iar dare de seamă trebuie
+  mutată sau scoasă. Întrebarea: **Î54**. Cu (6) și (7) îndreptate și darea de seamă scoasă: 27 / 28 (SOCOTIT).
+- Etichete: anul din titlu la 24 de texte, din tabelul `ani.tsv` (citit de mine în actul însuși) la 4, lipsă la 1
+  (Regulamentul Camerei: pagina nu scrie anul formei). `DELICAT`: 4 (`ro`: cele două statute, hotărârea CFSN din
+  24 dec 1989, ordonanța 13/2017).
+
+## 9. Raftul `md` („Basarabia și Republica Moldova”) — făcut, necitit pe probă, așteaptă Î54 (2)
+17 texte, 125.406 cuvinte (MĂSURAT), din care Codul penal 73.561. **7 din 17 poartă în antet semnele portalului legislativ al
+lor** („ID intern unic”, „Publicat : …”, „MODIFICAT”, „copie a celui de pe site-ul Ministerului Justiției”; MĂSURAT pe
+primele 600 de semne): voluntarii Wikisource le-au copiat de acolo; alte 3 au doar antetul „Monitorul Oficial al R.
+Moldova nr. …” (poate din același loc, poate din Monitor); 7 nu au niciun semn. Portalul lor nu ne lasă să-i citim regulile (403, §7),
+iar la portalul nostru (Î20) am hotărât că nu luăm „nici act cu act”. Textele sunt libere după legea lor (art. 8), dar
+proveniența e întrebarea. Mai sunt: tabele de localități scrise cu spații (2 legi, 22.066 de spații ciudate prinse de §2) și
+două declarații din 1918 (Sfatul Țării, zemstva Bălți), puse aici după categoria „Basarabia”.

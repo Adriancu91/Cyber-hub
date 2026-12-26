@@ -8,7 +8,7 @@ version = "0.5.1"
 
 [[package]]
 name = "curata_texte"
-version = "0.3.0"
+version = "0.4.0"
 dependencies = [
  "aduna_set",
  "curatare",

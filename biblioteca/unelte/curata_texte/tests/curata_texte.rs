@@ -38,3 +38,48 @@ fn numaratorile_pe_regula() {
     assert!(j.contains("\"ALTA_LIMBA\": {\"texte\": 1, \"cuvinte\": 7}"));
     assert!(j.contains("\"texte_schimbate\": 1"));
 }
+
+// 0.4.0: coada de navigare (texte inventate de noi).
+#[test]
+fn coada_wiki_taie_doar_navigarea() {
+    use curata_texte::{cap_wiki, coada_wiki};
+    let t = "Art. 1. Steagul are trei culori.\n\nArt. 2. Se publică.\n\nNote de subsol\n";
+    assert_eq!(&t[..coada_wiki(t).unwrap()], "Art. 1. Steagul are trei culori.\n\nArt. 2. Se publică.");
+    let t = "Art. 9. Intră în vigoare.\n\nAnexe\n\nLegături externe\nCodul pe situl x.md\n";
+    assert_eq!(&t[..coada_wiki(t).unwrap()], "Art. 9. Intră în vigoare.");
+    let t = "Art. 3. Se abrogă.\n\n Legea nr. 1/1990/Anexa 1\n Legea nr. 1/1990/Anexa 2\n";
+    assert_eq!(&t[..coada_wiki(t).unwrap()], "Art. 3. Se abrogă.");
+    let t = "Text.\n\nVezi și\nLegea A\n\nReferințe\n";
+    assert_eq!(&t[..coada_wiki(t).unwrap()], "Text.");
+    // o notă adevărată (cu punct) rămâne; un titlu urmat de text lung rămâne
+    assert_eq!(coada_wiki("Text.\n\nNote\n1. O notă scrisă de autor, cu punct.\n"), None);
+    let lung = alloc_repeat("Rând scurt fără punct\n", 40);
+    assert_eq!(coada_wiki(&format!("Text.\n\nAnexe\n{}", lung)), None);
+    assert_eq!(coada_wiki("Doar text, fără coadă."), None);
+    let c = "Secțiunile documentului: I | II\n\nAvând în vedere";
+    assert_eq!(&c[cap_wiki(c).unwrap()..], "Având în vedere");
+    assert_eq!(cap_wiki("Având în vedere"), None);
+}
+
+fn alloc_repeat(s: &str, n: usize) -> String {
+    s.repeat(n)
+}
+
+#[test]
+fn coada_wiki_anexa_si_cuprins() {
+    use curata_texte::coada_wiki;
+    let t = "Art. 9. Sunt cele din anexă.\n\nANEXA 1\nORGANIZAREA PE JUDEȚE\n";
+    assert_eq!(&t[..coada_wiki(t).unwrap()], "Art. 9. Sunt cele din anexă.");
+    let mut c = String::from("Art. 50. Intră în vigoare.\n\nCapitolul I: Despre lucrări\n");
+    for k in 0..10 { c.push_str(&format!("Secțiunea {} — Ceva\n", k)); }
+    assert_eq!(&c[..coada_wiki(&c).unwrap()], "Art. 50. Intră în vigoare.");
+    let scurt = "Art. 50. Intră în vigoare.\n\nCapitolul I: Despre lucrări\nSecțiunea 1\n";
+    assert_eq!(coada_wiki(scurt), None);
+}
+
+#[test]
+fn def_wiki_doar_art_numar_doua_puncte() {
+    use curata_texte::def_wiki;
+    assert_eq!(def_wiki("Art. 1. :Statul.\n Art. II. : Altul.\nArt. 3: ceva"), ("Art. 1. Statul.\n Art. II. Altul.\nArt. 3: ceva".to_string(), 2));
+    assert_eq!(def_wiki("Art. unu: nu\nArticolul 1: nu\nText: nu"), ("Art. unu: nu\nArticolul 1: nu\nText: nu".to_string(), 0));
+}

@@ -1,0 +1,13 @@
+[package]
+name = "alege_legi"
+version = "0.2.0"
+edition = "2021"
+description = "Alege si eticheteaza actele de lege din textele Wikisource RO (raftul legi istorice, B4), fara sa schimbe vreun text; fara dependente"
+license = "MIT"
+publish = false
+
+[lib]
+path = "src/lib.rs"
+
+[dependencies]
+aduna_set = { path = "../aduna_set" }
