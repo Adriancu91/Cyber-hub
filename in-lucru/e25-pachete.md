@@ -1,1 +1,1 @@
-ocupat · început 2026-12-26 22:53 · sarcina: plin v16 — {{Episode list}} și <includeonly> (SEMNE.md §16.4) · estimat gata: 00:40
+liber · terminat 2026-12-27 00:10 · următorul pas: măsura Laboratorului pe v12–v16, apoi rândurile cu || rămase (4.982, SEMNE.md §17.4)
