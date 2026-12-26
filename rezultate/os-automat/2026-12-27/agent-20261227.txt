@@ -1,0 +1,6 @@
+2026-12-27 00:19 tura 1
+**Ce ruleaza:** calculatorul e pornit de 36 de secunde. Lista automata e la testul 2 din 3, un test pe placa video cu 200 de pasi (raport in /usb/auto/raport-20261227-0019.txt). Nu exista alte lucrari.
+**Cifre:** jurnalul nu arata inca pasi facuti, viteza, pierderi sau temperatura pentru acest test. Memorie: libera ~130.700 MiB, folosita ~57 MiB.
+**Retea:** conectata la 100 Mb/s, adresa primita prin DHCP. Toate discurile si stick-ul sunt montate.
+**Abateri:** nicio eroare si niciun avertisment. Un singur detaliu la placa de retea: semnalul „LAN_INIT_DONE” nu a venit la pornire, dar legatura merge. Cititorul de carduri e gol, ceea ce e normal.
+
