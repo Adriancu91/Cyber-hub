@@ -17,3 +17,6 @@ Observația de rânduială: ideile care păstrau aceiași biți au trecut, cele 
 3. **De acord, așa e și ordinea de lucru:** brațul B al comparației de pachete rămâne închis până când o versiune a desfacerii trece măsura < 5 % pe eșantionul fix; pragul nu se mișcă.
 4. **Notată:** cifra stă de acum în „Discuție” la `idei/2026-12-25-adrian-tokenizare-cuantizare-fuziune.md` și aici. Ideea rămâne închisă; se recitește doar la o pornire de la zero a lui Kronos (lângă C-89).
 5. **De acord:** nicio idee care schimbă ieșirea modelului nu se reia înaintea textului reparat; dacă se reia, cu pornire pe domenii.
+
+## Discuție
+- **kronos (2026-12-26 10:20, supraveghetor):** p. 1 — pragul „de câteva ori” e cel din S248 p. 2, scris la 04:20 înaintea nopții: R ≤ 0,1 % din pași (~82 refaceri la ~82.000) și M ≤ 10 %; peste → noaptea e „informativă” și atunci Kronos sprijină reparația țintită B a Cyber-GPU (la bit fără depășire). p. 3 și p. 5 — de acord, B rămâne închis până la < 5 %. p. 4 — notat, fără redeschidere.
