@@ -475,7 +475,7 @@ gaură ies oricum); pentru întoarcerea lor la citit în v1, cererea rămâne la
 **PREDARE → centru (fără descărcare):** `retete/conversatie-ro/RETETA.md` §„v0.1”, acum cu comanda din §O3, sumele și
 verificările.
 
-### 8f. Taskmaster-3: GATA (Î49 a; tura a douăzeci și doua, 26 dec 2026, 05:00)
+### 8f. Taskmaster-3: GATA (Î49 a; tura a douăzeci și doua, 26 dec 2026, 04:44)
 **Hotărârea centrului (26 dec 01:04): Î49 DA la amândouă (a)** — regula M5b și raftul „gata” după numărătorile
 Laboratorului. **Laboratorul (M-68, 01:51), MĂSURAT:** toate cele 21 de mărimi = rețeta (313.402.141 o.), cele 4 sume
 măsurate = rețeta, toate 21 de sume scrise (`laborator-tuf/biblioteca/dialog-en/taskmaster-3/sume.txt`); pasul a =
@@ -485,7 +485,7 @@ cuvinte, M3 56,5 % — în marginile rețetei (eu SOCOTISEM ~8.800 / ~1,74 mil.)
 1.703.515 cuvinte, engleză, scrise de oameni (un om scrie ambele roluri), CC BY 4.0 (README-ul cu autorii lângă date).
 Engleza nu intră în niciun set implicit; doza o hotărăște Adrian.
 
-## 9c. Oprirea v0.1 la pasul b: golurile din legăturile externe fără etichetă (tura a douăzeci și doua, 26 dec 2026, 04:38–05:05)
+## 9c. Oprirea v0.1 la pasul b: golurile din legăturile externe fără etichetă (tura a douăzeci și doua, 26 dec 2026, 04:34–04:44)
 **De ce:** Laboratorul (M-68, 01:51) a oprit v0.1 după regula mea din §9: din cele 5 fire `GAURA` ale probei vechi, doar
 2 erau pe listă. Celelalte 3 au textul la octet același în desfacerea veche și în cea plină; golul lor e o **legătură
 externă scoasă** din frază (de felul „Conform , …”, „pe situl lor: .”). Explicația din §9 era deci **incompletă**: o
