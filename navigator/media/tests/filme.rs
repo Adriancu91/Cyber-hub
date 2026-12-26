@@ -57,9 +57,9 @@ fn webm_layout() {
     assert!(n >= 4, "{n} clusters");
 }
 
-/// The VP8 decoder (key frames): it shows what our encoder kept, and nothing broken brings it down.
+/// The VP8 decoder: it shows what our encoder kept, and nothing broken brings it down.
 #[test]
-fn vp8_decoding_key_frames() {
+fn vp8_decoding() {
     use cyber_media::vp8_dec::{Decoder, Error};
     let (w, h) = (37usize, 29usize);
     let (cw, ch) = (w.div_ceil(2), h.div_ceil(2));
@@ -75,15 +75,21 @@ fn vp8_decoding_key_frames() {
     for quality in [0.1, 0.5, 0.95] {
         let mut enc = vp8::Encoder::new(w as u32, h as u32, quality).unwrap();
         let f = enc.encode(&y, &u, &v).unwrap();
-        let got = Decoder::new().decode(&f).unwrap();
+        let mut dec = Decoder::new();
+        let got = dec.decode(&f).unwrap();
         let (ry, ru, rv) = enc.reconstruction();
         assert_eq!((got.width, got.height, got.show), (w, h, true));
         assert!(got.y == ry && got.u == ru && got.v == rv, "quality {quality}");
-        // (A frame predicted from the one before is for the host, for now.)
-        let (next_frame, key) = enc.encode_frame(&y, &u, &v, false).unwrap();
+        // A frame predicted from the one before: only after it.
+        let moved: Vec<u8> = y.iter().map(|&p| p.wrapping_add(9)).collect();
+        let (next_frame, key) = enc.encode_frame(&moved, &u, &v, false).unwrap();
         assert!(!key);
-        assert_eq!(Decoder::new().decode(&next_frame), Err(Error::InterFrame));
+        assert_eq!(Decoder::new().decode(&next_frame), Err(Error::Broken));
+        let got = dec.decode(&next_frame).unwrap();
+        let (ry, ru, rv) = enc.reconstruction();
+        assert!(got.y == ry && got.u == ru && got.v == rv, "quality {quality}, the second frame");
         frames.push(f);
+        frames.push(next_frame);
     }
     assert_eq!(Decoder::new().decode(&[]), Err(Error::Broken));
     assert_eq!(Decoder::new().decode(&[0x10, 0, 0, 0x9d, 0x01, 0x2a, 0, 0]), Err(Error::Broken));
@@ -93,6 +99,9 @@ fn vp8_decoding_key_frames() {
     // Broken frames: bytes changed, cut short, sizes made up. Any answer, but an answer.
     let mut d = Decoder::new();
     for i in 0..20_000 {
+        if i % 2 == 0 {
+            let _ = d.decode(&frames[0]);
+        }
         let mut f = frames[i % frames.len()].clone();
         for _ in 0..1 + next() % 6 {
             let at = next() as usize % f.len();
