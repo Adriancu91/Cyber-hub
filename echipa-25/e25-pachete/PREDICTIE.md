@@ -1187,3 +1187,16 @@ articole cu alt text v8 → v9 **150.000–170.000**. Testele vechi verzi, afar�
 - Testele: cele 4 noi `v9_*` au cerut 2 reparații (despărțitorul rămas „Roitman, )”, găsit la citirea a 10 articole; apoi
   trimiterile și îngroșarea lipite); cele vechi: 2 schimbate cum am prezis (un `{{Date biografice}}` gol, o categorie ascunsă
   care rămânea în v7) și 2 cu „plin v8” scris. **275 verzi** + 4 la cerere. Prima listă de ascunse (3.294) pierdea 6: `#REDIRECTEAZA`.
+
+## `plin v10` — Î50 (i) de la bibliotecă (nota centrului 26 dec 07:07, punctul 4), scrisă 26 dec ~11:00, ÎNAINTEA codului și a numărătorilor
+Ce știu înainte (doar din `biblioteca/rafturi/discutii.md` §9b–§9c, copia bibliotecii): pe 270 de fire de probă, 16 au
+legături `[adresă]` fără etichetă și 1 o legătură `[[mw:…]]` scoasă; cu cele două schimbări, `gauri_fire` 17 + 5 / 86 și
+44 + 10 / 184. Ce va face v10, **doar în desfacerea plină** (desfacerea veche rămâne la octet): (a) `[adresă]` fără etichetă
+→ adresa; (b) `mw`, `wmf`, `voy` nu mai sunt limbi (legătura rămâne cu textul ei); (c) `{{f|X}}` / `{{tl|X}}` → `{{X}}`,
+`{{ill2|A|…}}` → `A` (forma exactă după paginile „Format:” din arhivă, citite înainte de cod).
+Prezic, pe arhiva 20261201: articole (551.002): legături `[adresă]` fără etichetă puse ca adresă **10.000–60.000**, în
+**5.000–30.000** de articole; legături `mw:` / `wmf:` / `voy:` păstrate **sub 300**; `{{f}}` / `{{tl}}` în articole **sub 500**;
+`{{ill2}}` **sub 3.000**; `[…]` 743.855 → **scade cu sub 1 %**; articole cu alt text v9 → v10 **5.000–31.000**.
+Discuții (`discutii --desfacere plin`, 9.230 de fire): fire cu alt text v9 → v10 **300–900** (3–10 %), aceleași id-uri, același
+număr de replici. Desfacerea veche: `desface` și `discutii` fără opțiune **la octet** ca înainte. Testele vechi verzi, afară de
+cele care scriu „plin v9” sau așteaptă să dispară o legătură fără etichetă în desfacerea plină.
