@@ -1,1 +1,1 @@
-liber · terminat 2026-12-26 18:12 · următorul pas: măsura Laboratorului pe v11 / v12, apoi șabloanele-țară {{FRA}} … (SEMNE.md §13.1 d)
+ocupat · început 2026-12-26 18:53 · sarcina: plin v13 — șabloanele-țară {{FRA}} … scoase din arhivă (SEMNE.md §13.1 d) · estimat gata: 20:30
