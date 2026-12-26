@@ -1,4 +1,4 @@
-# e25-revizie-os — starea (2026-12-26 20:16, Europe/Bucharest)
+# e25-revizie-os — starea (2026-12-26 20:12, Europe/Bucharest)
 
 **Pasul:** runda a cincea, **trecerea 38 gata** (scurtă): OS `main` tot `01d203ac`, legările neschimbate, nicio întrebare nouă a centrului.
 Am citit doar cod și rapoarte: nimic în depozitul OS, nimic pe placă, nimic în QEMU. Partea de siguranță am sărit-o.

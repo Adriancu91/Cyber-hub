@@ -830,7 +830,7 @@ Nicio constatare nouă cu pierdere de date sau cu oprirea unei nopți.
 ### Primele 10, acum
 1. **R31-1** (legat ca P6-623, neprobat pe placă) · 2. **R36-2** (legat ca P6-630, neprobat pe placă) · 3. **R6-1** · 4. **R5-3** · apoi R5-2, SC-2, R6-2, R6-3, R17-1, R18-1. (R36-1 a căzut: varianta B n-a fost folosită.)
 
-## Trecerea 38 (2026-12-26 20:12–20:16) — OS `main` tot `01d203ac` (trecere scurtă)
+## Trecerea 38 (2026-12-26 20:11–20:12) — OS `main` tot `01d203ac` (trecere scurtă)
 - `git log 01d203a..origin/main` gol: nimic nou de citit după trecerea 37 (P6-629 … P6-631 citite acolo).
 - Legările lui `e25-integrator`: neschimbate de la tura 10 (25 dec 06:57); integratorul e oprit. Nimic nou.
 - Nicio notă nouă a centrului în `SARCINA.md` după 13:38. Notele nopții 2 au rulat 17:14–18:54 (`centru/PREDARE.md`); modelul pe stick e încă nepus — lista de la trecerea 37 (`ceas 20` · `antrenare model-pe-stick 117064`) rămâne valabilă, codul ei nu s-a schimbat (sigur: `main` neschimbat).
