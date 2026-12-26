@@ -130,6 +130,18 @@ veche la octet). **Rețeta se reia de la pasul a, cum e scrisă mai sus**, cu tr
 sau mai puțin pe listă e în marja ei): `fire_cu_gaura` între 2.400 și 2.900, oprire peste 3.200, cele 5 `GAURA` pe listă,
 9.230 de fire, id-urile aceleași. Restul, ca mai sus.
 
+**26 dec 2026, noaptea — au venit `plin v12` și `plin v13` (`e25-pachete`, `RULARE-TUF.md` §U3 și §V3;
+`semne_plin_v13_20261201.json`).** v12 schimbă 59 de fire față de v11, v13 încă 3 față de v12 (SCRIS DE `e25-pachete`,
+MĂSURAT de ei pe arhivă); 9.230 de fire, aceleași id-uri. Rețeta se rulează cu `pachet_kronos` cum îl dă `git pull`
+(deci v13): în `fire_plin/manifest.json` scrie `pachet_kronos::plin v13`, iar `fire.jsonl` plin =
+**`8eab93c30e166aee668a24bb920f15b1637a524d8951d5ef315e7c484b4c0c7b`** (`94fc1ed0…` rămâne bună doar la commitul lui
+v11, `640c8289…` doar la cel al lui v12). Verificarea lor: `cargo test --release --offline --test plin --test discutii`
+verzi (78 + 7, 1 la cerere). **Predicția nu se schimbă, și iată de ce (SOCOTIT):** chiar dacă toate cele 62 de fire
+schimbate (0,7 % din 9.230) ar intra sau ar ieși de pe lista golurilor, `fire_cu_gaura` s-ar muta cu cel mult 62, mult
+sub lățimea marjei (2.400–2.900); după `SEMNE.md` §13–§14, v12 și v13 scot doar semne de notă, `<br>` și imagini și scriu numele țărilor,
+nu scot fraze, deci nu ar trebui să facă goluri noi. Rămân: `fire_cu_gaura` între 2.400 și 2.900, oprire peste 3.200, cele 5 `GAURA` pe
+listă, 9.230 de fire, id-urile aceleași. Restul, ca mai sus.
+
 ## Ce urmează (v1)
 - `anonimizeaza` (`echipa-25/e25-pachete/ANONIM.md`, `RULARE-TUF.md` §C) pe aceeași arhivă → firele `SEMN · NUME`
   (1.161, SOCOTIT din `citire.md`) recitite pe forma anonimizată → setul refăcut cu `--nou` (doar textele la octet
