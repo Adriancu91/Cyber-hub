@@ -1,28 +1,28 @@
-GATA
 # Stare: e25-pachete (pachetul de antrenare Kronos, lanțul din fața lui și cititoarele bibliotecii, fără Python și fără Windows)
-**Actualizat:** 2026-12-26 03:50 (ora României) · a douăzeci și noua sesiune. Totul e SIMULARE pe procesor.
+**Actualizat:** 2026-12-26 10:10 (ora României) · a treizecea sesiune. Totul e SIMULARE pe procesor.
 
 ## Ce e predat și unde (`echipa-25/e25-pachete/`, crate-ul `pachet_kronos/`)
-- Rundele 1–18 și notele până la 22:01 (README.md): pachetul, lanțul W2, `wiki_nou`, `discutii`, `numara(_taiat)`,
-  `verifica_noapte`, `aduna_pachet`, Parquet/zstd, cititoarele bibliotecii, `anonimizeaza`, `--plin` v4–v6, `fraze_noi` v2,
-  formulele, `proba_w2`, `w2_plin`, `--cod pastrat`, `discutii --desfacere plin`, `PENTRU-KRONOS-PLIN.md`.
-- **Nota 01:04 — `plin v7`** (`SEMNE.md` §8): din lista „altele” (M-68, 38 de rânduri) — categoriile de urmărire în engleză
-  scoase (`Articles with hCards` …, 620 de legături), capul `{{AchievementTable}}` (528 de tabele), entitățile HTML cu nume
-  (`&nu;` → ν), `{{AFI|cod|…|lang}}` → transcrierea (`[lang]` 228 → 1), `{{TBA}}`, și golul `[…]` care închidea legăturile
-  (`]` rămas singur: 1.061 → 72 de rânduri). **14 rânduri reparate, 7 SURSA**, 17 rămase. Arhiva: 3.653 de articole schimbate,
-  `desface --plin` → `9e32259c…`. SOCOTIT pe eșantion: ~9,4 % STRICAT (ținta 5 % nu).
-- §8.4, MĂSURAT: cele mai mari goluri din biografii vin din Wikidata — `{{dbio}}` 71.369, `{{este}}` 31.582 de locuri.
-- `cargo test --release --offline`: **269 verzi** + 4 doar la cerere.
+- Rundele 1–18 și notele până la 01:04 (README.md): pachetul, lanțul W2, `wiki_nou`, `discutii`, Parquet/zstd, cititoarele
+  bibliotecii, `anonimizeaza`, `--plin` v4–v7, `fraze_noi` v2, formulele, `PENTRU-KRONOS-PLIN.md`.
+- **Nota 08:40 (1) — `plin v8`, regresia habitatelor** (`SEMNE.md` §9): cele 344 de habitate pierdute din 340 de liste erau
+  copii literă cu literă identice în sursă (două habitate diferite, același nume românesc); le scoteau regula 2 (269) și
+  regula 3 (75). Regula 3 scoasă, regula 2 nu mai trece peste „, ”. MĂSURAT: liste mai scurte decât în v5 **0** (toate 19.086
+  identice cu v5); 531 de articole schimbate, doar text adăugat (în 19 regula 2 scotea și bucăți diferite, din liste de păsări).
+  `desface --plin` → `eb942e37…` (v7 `9e32259c…` refăcut).
+- **Nota 07:07 (1–2) — `plin v9`** (`SEMNE.md` §10): `{{dbio}}` din categoriile paginii 41.426 puse / 29.770 scoase (24.843 cu
+  paranteza); `{{este}}` 31.582 (7.740 „a fost”); toate categoriile ascunse scoase (3.300; 49.446 de legături în 48.824 de
+  articole); `[…]` 846.625 → 743.855; 88.132 de articole schimbate; `desface --plin` → `84892f80…`.
+- `cargo test --release --offline`: **275 verzi** + 4 doar la cerere.
 
-PREDARE → laborator-tuf: `RULARE-TUF.md` §P — `desface --plin` v7 (`9e32259c…`, goluri 846.679 → 846.625) și măsura celor 12 felii pe v7 (SURSA nu se numără); verificare `cargo test --release --offline --test plin --test discutii` (58 + 7).
-PREDARE → biblioteca (prin centru): `RULARE-TUF.md` §P3 — firele `discutii --desfacere plin` pe v7: 9.230, aceleași id-uri, `5a9ee555…`.
-PREDARE → kronos (prin centru): `PENTRU-KRONOS-PLIN.md` §0 — rândul v7 (de măsurat; nu trece încă după socoteală).
+PREDARE → laborator-tuf: `RULARE-TUF.md` §Q — v8 (`eb942e37…`), măsura celor 12 felii (cele 25 PĂSTREZ → GAURA ar trebui să revină); verificare `cargo test --release --offline --test plin` (60 la v8).
+PREDARE → laborator-tuf: `RULARE-TUF.md` §R — v9 (`84892f80…`), aceeași măsură; verificare `--test plin` (64).
+PREDARE → kronos (prin centru): `PENTRU-KRONOS-PLIN.md` §0 — rândurile v8 și v9 (de măsurat; după socoteală nu trec încă).
 
-## Ce urmează (propunere)
-- Cifra Laboratorului pe v6 / v7 (cele 12 felii). Cele 13 rânduri „altele” nelămurite au nevoie de cuvintele cititorului.
-- Dacă centrul spune da (Blocaje): `{{este}}` și `{{dbio}}` din categoriile articolului; toate categoriile ascunse.
+## Ce urmează
+- Nota 07:07 (4), Î50 (i) de la bibliotecă: pas separat, cu numărătoarea înainte / după (nefăcut azi).
+- Cele 13 rânduri „altele” (descrierile au sosit, `stricat-esantion-v4.md`): de citit sursa lor în arhivă.
+- Probabil: `proba/plin_date.py` (v5) nu prinde redirecționările scrise `#REDIRECTEAZA` (așa am pierdut 6 categorii ascunse la v9) — de verificat la „Country data …”.
 
 ## Blocaje
-- Aștept centrul: (1) `{{este}}` → „a fost” / „este” și `{{dbio}}` → datele, luate din categoriile articolului („Nașteri …”, „Decese …”), fiindcă pagina le ia din Wikidata — e voie? (`SEMNE.md` §8.4); (2) scot toate categoriile ascunse (49.260 de legături, 45.954 „create automat”) sau doar pe cele englezești, ca acum?
-- Aștept centrul: pentru cele 13 rânduri „altele” rămase (coloane, loc-greșit, lipire, altul), descrierea scurtă a cititorului (ca la celelalte feluri, fără text).
+- Aștept centrul: pentru pasul (2) din nota 08:40 — lista celor 47 de texte cu STRICAT neatinse de v7 (titlul, felul și descrierea scurtă a cititorului, fără text, ca la M-68); fără ea nu știu care sunt.
 - Rămân: Î3, Î4, Î8, Î16 (Kronos), confirmările Î6 / Î9, Î18, Î20, alegerea la Î14; Î11 la Adrian. R2 (istoricul): oprit, nota 11:55.

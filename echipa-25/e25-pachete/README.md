@@ -163,3 +163,7 @@ let pachet = pachet_kronos::reteta::pachet_os(&intrare /* rezultat.json, harta, 
   din 340 de liste Natura 2000 (copii identice în sursă: două habitate diferite, același nume românesc). Regula 3 scoasă, regula 2
   nu mai trece peste „, ”; liste mai scurte decât în v5: **0**; 531 de articole schimbate (doar text adăugat), `desface --plin` →
   `eb942e37…`. `tests/plin.rs` (`v8_*`), `examples/habitate.rs`, `RULARE-TUF.md` §Q, `semne_plin_v8_20261201.json`.
+- **Nota 07:07 (26 dec), punctele 1–2 — `plin v9`** (`SEMNE.md` §10): `{{dbio}}` scris din categoriile paginii (41.426) sau scos cu
+  paranteza lui când lipsesc date (29.770; 24.843 cu paranteza), `{{este}}` → „este” / „a fost” (31.582 / 7.740), toate categoriile
+  ascunse scoase (3.300 de categorii, 49.446 de legături); `[…]` 846.625 → 743.855; `desface --plin` → `84892f80…`. `src/plin_bio.rs`,
+  `src/plin_ascunse.rs` (din `proba/categorii_ascunse.py`), `tests/plin.rs` (`v9_*`), `RULARE-TUF.md` §R, `semne_plin_v9_20261201.json`.

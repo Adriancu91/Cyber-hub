@@ -277,3 +277,38 @@ Versiunea: `desfacere` = `pachet_kronos::plin v8 …`; pe arhiva 20261201, `desf
 Cele 25 de texte PĂSTREZ → GAURA din M-69 au din nou lista întreagă, ca în v5 → ar trebui să revină la PĂSTREZ. Copia
 identică a habitatului se vede din nou; e a sursei → `SURSA` (nota 01:04), deci cifra STRICAT de v7 (53 de texte, 9,2 %)
 nu ar trebui să crească. Ținta de 5 % tot nu e atinsă: urmează cele 47 de texte neatinse de v7 (ordinea din nota 08:40).
+
+## 10. `plin v9` — §8.4 (`{{este}}` / `{{dbio}}` din categoriile paginii) și toate categoriile ascunse (nota centrului 26 dec 07:07, punctele 1–2)
+Predicția: `PREDICTIE.md` (commitul de la 09:29, înaintea codului). Cifrele: `semne_plin_v9_20261201.json`. Cod nou: `src/plin_bio.rs`,
+`src/plin_ascunse.rs` (date, scrise de `proba/categorii_ascunse.py` din paginile „Categorie:” / „Format:” ale arhivei),
+`examples/masura_v9.rs`. SIMULARE pe procesor. Punctele 3 (cele 13 rânduri) și 4 (Î50 i, pas separat) nu sunt în v9.
+### 10.1 Ce face v9 (teste `v9_*`, 4 noi)
+- **`{{dbio}}` / `{{Date biografice}}`** (cele trei condiții ale centrului): datele doar din categoriile scrise în pagină
+  („Nașteri în AAAA”, „Nașteri pe Z L”, „Decese în / pe …”) sau din parametrii scriși de pagină (1–4); forma e cea a
+  paginii: „n. 10 iulie 1998”, „n. 6 mai 1856 – d. 23 septembrie 1939” (între ele spațiu de nedespărțire, ca pe pagină);
+  locurile doar din parametrii 2 / 4 (altfel vin tot din Wikidata). Fără toate datele, șablonul iese: **singur între
+  paranteze → paranteza iese cu el**; ultimul / primul dintr-o paranteză („(născută X, {{dbio}})”) → iese și despărțitorul;
+  trimiterile `<ref>` lipite de el ies odată cu el. Cu `q=` (alt element Wikidata): rămâne `[…]`, ca înainte.
+- **`{{este}}`** → „a fost” doar cu o categorie „Decese …”, altfel „este”.
+- **Categoriile ascunse, toate**: o categorie e ascunsă dacă pagina ei are `__HIDDENCAT__` sau include un format care o
+  ascunde (`Categorie ascunsă`, `Tracking category`, `Categorie cioturi`, `CategorieIC` și redirecționările lor — și
+  `#REDIRECTEAZA` —, plus `Categorie Wikipedia` cu `hidden=da`): **3.300** de categorii, listă în ordinea octeților, căutare înjumătățită.
+### 10.2 MĂSURAT pe toată arhiva (551.002 articole), v8 → v9
+| semn | v8 | v9 |
+|---|---|---|
+| `{{dbio}}` scrise cu datele / articole | — | **41.426** / 41.426 |
+| `{{dbio}}` scoase (lipsea o dată) / din care cu paranteza lor | — | **29.770** / **24.843** |
+| `{{dbio}}` rămase `[…]` (cu `q=`) | — | 69 |
+| `{{este}}` puse / din care „a fost” | — | **31.582** / **7.740** (1 rămas, cu `q=`) |
+| legături spre categorii ascunse scoase / articole | — | **49.446** / **48.824** (+ 585 de urmărire în engleză, ca în v7, numărate după scoaterea comentariilor) |
+| articole cu alt text | — | **88.132** (16,0 %) |
+| `[…]` (`semne`) | 846.625 | **743.855** (−12,1 %) |
+| `semne`: dublări, rânduri care încep cu celulă goală, celule goale | 71.458 / 25.531 / 179.180 | neschimbate |
+Rămâne: în **153** de articole se vede încă „, )” / „(; ” lângă un dbio scos (îngroșări și alte forme rare, de ex. Fidel Castro), citit
+pe un eșantion de 10, nu pe toate. Versiunea: `desfacere` = `pachet_kronos::plin v9 …`; pe arhiva 20261201, `desface --plin` →
+SHA-256 **`84892f80…`** (v8 `eb942e37…`). ~6 min, un fir. `cargo test --release --offline`: **275 verzi** + 4 la cerere.
+### 10.3 Ce aștept pe eșantion (SOCOTIT, nu măsurat)
+Din cele 573 de texte, cele cu `[…]` sunt SEMN · `GAURA` (nu se citesc), deci v9 mută texte de la GAURA spre citit, nu
+schimbă direct cifra STRICAT a celor citite; Keith Lee („([…]) […] un wrestler”) iese din lista celor 17 rămase dacă are
+categoriile. **Nu** prezic cifra de < 5 %: cele 47 de texte STRICAT neatinse de v7 nu sunt atinse nici de v8 / v9 (lista lor
+pe titluri și feluri lipsește din hub — Blocaje).

@@ -398,3 +398,22 @@ Cititorii: habitatul scris de două ori cu același nume e al sursei (`SURSA`, n
 |---|---|
 | `articole_plin_v8.jsonl`, `de_citit_v8/*` | TUF |
 | `semne_v8.json`, `de_citit_v8_sumar.json` (doar numere și sume) | **hub** |
+
+## R. Desfacerea plină v9 — `{{dbio}}` / `{{este}}` din categorii și toate categoriile ascunse (26 dec 2026, nota centrului 07:07, punctele 1–2; `SEMNE.md` §10)
+Aceleași variabile ca la E. v9 schimbă **88.132** de articole față de v8 (16,0 %; mai ales biografiile); ~6 min.
+```sh
+cd $P && git -C $H pull --ff-only && cargo build --release --offline --bin desface --bin semne_stricaciuni --bin fraze_noi --example masura_v9
+cargo test --release --offline --test plin                          # trebuie: 64 verzi
+# R1. articolele cu v9; pe arhiva 20261201 trebuie: v8 eb942e37…, v9 84892f80…; „goluri” 846625 → 743855
+$R $P/target/release/desface --plin $A > $D/articole_plin_v9.jsonl
+$R $P/target/release/semne_stricaciuni $D/articole_plin_v8.jsonl $D/articole_plin_v9.jsonl > $D/semne_v9.json
+# R2. numărătorile (doar numere): dbio 41.426 puse / 29.770 scoase (24.843 cu paranteza), este 31.582 (7.740 „a fost”),
+#     ascunse 49.446 de legături în 48.824 de articole
+$R $P/target/release/examples/masura_v9 $D/w.jsonl > $D/masura_v9.json
+# R3. eșantionul: aceleași 12 felii, doar frazele schimbate față de textele citite (ca la P2 / Q3), cu articole_plin_v9.jsonl
+```
+Cititorii: o paranteză lipsă după nume (datele scoase fiindcă lipseau din categorii) nu e STRICAT — e cererea centrului (07:07, 1b).
+| ieșire | unde |
+|---|---|
+| `articole_plin_v9.jsonl`, `de_citit_v9/*` | TUF |
+| `semne_v9.json`, `masura_v9.json`, `de_citit_v9_sumar.json` (doar numere și sume) | **hub** |

@@ -1169,7 +1169,7 @@ Prezic: liste mai scurte decât în v5 340 → **0**; articole cu alt text v7 �
 - Testele: cele 2 noi `v8_*` și cel schimbat **verzi din prima** ✓; cele vechi verzi (doar „plin v7” scris → v8) ✓. **271 verzi** + 4 la cerere.
 - `desface --plin` v7 refăcut: `9e32259c…` ✓; v8 `eb942e37…`. Eșantionul: de măsurat de Laborator (§9.4).
 
-## `plin v9` — §8.4 (`{{este}}` / `{{dbio}}` din categoriile paginii) și toate categoriile ascunse (nota centrului 26 dec 07:07, punctele 1–2), scrisă 26 dec ~09:32, ÎNAINTEA codului
+## `plin v9` — §8.4 (`{{este}}` / `{{dbio}}` din categoriile paginii) și toate categoriile ascunse (nota centrului 26 dec 07:07, punctele 1–2), scrisă 26 dec 09:29, ÎNAINTEA codului
 Ce știu înainte: `{{dbio}}` 71.369 de locuri, `{{este}}` 31.582 (§8.4); 42.362 de articole cu dbio au ambele categorii de
 naștere. Din paginile „Categorie:” ale arhivei (unealta `proba/categorii_ascunse.py`, prima formă de lucru): ~3.300 de
 categorii ascunse, ~49.900 de legături spre ele din articole (45.954 „… create automat”). Ce va face v9: (a) dbio → „n. Z L AAAA”
@@ -1178,3 +1178,12 @@ paranteza iese; (b) `{{este}}` → „a fost” cu o categorie „Decese …”,
 Prezic, pe arhivă: dbio umplute **36.000–42.500**, paranteze scoase **28.000–35.000**; `{{este}}` puse **31.000–31.582**
 („a fost” **7.000–8.000**); legături ascunse scoase **48.000–50.500** în **47.500–49.500** de articole; `[…]` 846.625 → **740.000–760.000**;
 articole cu alt text v8 → v9 **150.000–170.000**. Testele vechi verzi, afară de cele care așteaptă `[…]` la dbio / este sau o categorie ascunsă.
+### Rezultatele, scrise după rulări, 26 dec ~10:10 (`SEMNE.md` §10, `semne_plin_v9_20261201.json`)
+- dbio scrise **41.426** ✓ (36.000–42.500); paranteze scoase **24.843** ✗ (prezis 28.000–35.000: 4.927 de dbio scoase stăteau lângă
+  alt text în paranteză sau în afara ei). `{{este}}` **31.582** ✓, „a fost” **7.740** ✓.
+- Legături ascunse scoase **49.446** ✓ în **48.824** de articole ✓. `[…]` **743.855** ✓ (740.000–760.000).
+- Articole cu alt text **88.132** ✗ (prezis 150.000–170.000: am adunat cele trei feluri ca și cum ar fi în articole diferite;
+  stau mai ales în aceleași biografii).
+- Testele: cele 4 noi `v9_*` au cerut 2 reparații (despărțitorul rămas „Roitman, )”, găsit la citirea a 10 articole; apoi
+  trimiterile și îngroșarea lipite); cele vechi: 2 schimbate cum am prezis (un `{{Date biografice}}` gol, o categorie ascunsă
+  care rămânea în v7) și 2 cu „plin v8” scris. **275 verzi** + 4 la cerere. Prima listă de ascunse (3.294) pierdea 6: `#REDIRECTEAZA`.

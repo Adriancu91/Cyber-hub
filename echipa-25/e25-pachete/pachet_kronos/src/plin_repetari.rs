@@ -28,6 +28,8 @@ pub struct Repetari {
     pub categorii: usize,
     /// v7: legăturile spre categorii de urmărire în engleză scoase ([`e_categorie_urmarire`])
     pub urmarire: usize,
+    /// v9: legăturile spre categoriile ascunse scoase (toate, [`e_categorie_ascunsa`])
+    pub ascunse: usize,
     pub lipite: usize,
     /// regula 3 (elementele repetate din enumerări): scoasă în v8, rămâne mereu 0
     pub enumerari: usize,
@@ -186,7 +188,7 @@ fn nume_categorie(x: &str) -> String {
 /// engleză aduse cu articolele traduse (`[[Category:Articles with hCards]]`). În arhiva 20261201 (numărat de noi, spațiul
 /// 14): 620 de legături în 502 articole; 444 spre categorii pe care ro le are marcate ascunse (pagina nu le arată), 152
 /// spre categorii fără pagină, 24 spre pagini fără semnul de ascunsă. Desfacerea le scria ca text englezesc printre
-/// categorii, uneori chiar în fruntea articolului. Categoriile românești rămân toate (și cele ascunse: `../SEMNE.md` §8).
+/// categorii, uneori chiar în fruntea articolului. Categoriile românești rămâneau toate în v7; din v9 ies și cele ascunse ([`e_categorie_ascunsa`], `../SEMNE.md` §10).
 pub const CATEGORII_URMARIRE: &[&str] = &[
     "Articles ", "All articles", "All Wikipedia articles", "Pages ", "CS1 ", "CS1:", "Webarchive template",
     "Infobox mapframe", "Short description", "Wikipedia articles", "Use dmy dates", "Use mdy dates",
@@ -200,13 +202,19 @@ pub fn e_categorie_urmarire(nume: &str) -> bool {
 
 /// Regula 1: a doua (a treia …) legătură spre aceeași categorie iese din wikitext, cu tot cu rândul ei dacă rămâne gol.
 pub fn fara_categorii_dublate(w: &str, n: &mut usize) -> String {
-    let mut m = 0;
-    fara_categorii(w, n, &mut m, false)
+    let (mut m, mut a) = (0, 0);
+    fara_categorii(w, n, &mut m, &mut a, false)
 }
 
-/// Regula 1 și (v7, dacă `urmarire`) categoriile de urmărire în engleză ([`e_categorie_urmarire`]): ies din wikitext,
-/// cu tot cu rândul lor dacă rămâne gol. `n` = dublate scoase, `m` = de urmărire scoase.
-pub fn fara_categorii(w: &str, n: &mut usize, m: &mut usize, urmarire: bool) -> String {
+/// O categorie pe care pagina nu o arată (v9: lista din `plin_ascunse`, scrisă din paginile „Categorie:” ale arhivei).
+pub fn e_categorie_ascunsa(nume: &str) -> bool {
+    crate::plin_ascunse::ASCUNSE.binary_search(&nume).is_ok()
+}
+
+/// Regula 1 și (v7, dacă `urmarire`) categoriile de urmărire în engleză ([`e_categorie_urmarire`]), iar din v9 toate
+/// categoriile ascunse ([`e_categorie_ascunsa`]): ies din wikitext, cu tot cu rândul lor dacă rămâne gol. `n` = dublate
+/// scoase, `m` = de urmărire scoase, `a` = ascunse scoase (în afara celor de urmărire).
+pub fn fara_categorii(w: &str, n: &mut usize, m: &mut usize, a_: &mut usize, urmarire: bool) -> String {
     if !w.contains("[[") {
         return String::from(w);
     }
@@ -220,6 +228,7 @@ pub fn fara_categorii(w: &str, n: &mut usize, m: &mut usize, urmarire: bool) -> 
         let interior = &w[a + 2..z - 2];
         let mut scos = false;
         let mut urm = false;
+        let mut asc = false;
         if !interior.contains("[[") && !interior.trim_start().starts_with(':') {
             if let Some(p) = interior.find(':') {
                 let pre: String = interior[..p].trim().chars().flat_map(|c| c.to_lowercase()).collect();
@@ -228,6 +237,9 @@ pub fn fara_categorii(w: &str, n: &mut usize, m: &mut usize, urmarire: bool) -> 
                     if urmarire && e_categorie_urmarire(&nume) {
                         scos = true;
                         urm = true;
+                    } else if urmarire && e_categorie_ascunsa(&nume) {
+                        scos = true;
+                        asc = true;
                     } else if vazute.contains(&nume) {
                         scos = true;
                     } else {
@@ -239,6 +251,8 @@ pub fn fara_categorii(w: &str, n: &mut usize, m: &mut usize, urmarire: bool) -> 
         if scos {
             if urm {
                 *m += 1;
+            } else if asc {
+                *a_ += 1;
             } else {
                 *n += 1;
             }

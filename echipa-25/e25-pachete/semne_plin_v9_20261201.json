@@ -1,0 +1,48 @@
+{
+ "unealta": "pachet_kronos plin v9 (SEMNE.md §10); semne_stricaciuni v8 → v9 + examples/masura_v9 + diferența la octet v8 → v9",
+ "arhiva": "rowiki-20261201-pages-articles-multistream.xml.bz2 (SHA-256 5294ee26…)",
+ "semne": [
+  {
+   "fisier": "p8.jsonl",
+   "sha256": "eb942e379c4bf195b159649966716cea1ac492341c5940885440008fbeaf0d8f",
+   "texte": 551002,
+   "texte_cu_semne": 33522,
+   "texte_cu_dublari": 26533,
+   "dublari": 71458,
+   "in_in": 174,
+   "rand_incepe_gol": 25531,
+   "celula_goala": 179180,
+   "goluri": 846625
+  },
+  {
+   "fisier": "p9.jsonl",
+   "sha256": "84892f805490477027931e40f960c1d78d70ba83917acf918af45a6912d79fae",
+   "texte": 551002,
+   "texte_cu_semne": 33522,
+   "texte_cu_dublari": 26533,
+   "dublari": 71458,
+   "in_in": 174,
+   "rand_incepe_gol": 25531,
+   "celula_goala": 179180,
+   "goluri": 743855
+  }
+ ],
+ "articole_cu_alt_text_v8_v9": 88132,
+ "categorii_ascunse_in_lista": 3300,
+ "masura_v9": {
+  "articole": 551002,
+  "dbio_puse": 41426,
+  "articole_dbio_puse": 41426,
+  "dbio_scoase": 29770,
+  "paranteze_scoase": 24843,
+  "este": 31582,
+  "a_fost": 7740,
+  "ascunse": 49446,
+  "articole_ascunse": 48824,
+  "urmarire": 585,
+  "goluri": 731268,
+  "dbio_ramase_q": 69,
+  "este_ramase_q": 1
+ },
+ "nota": "goluri din masura_v9 = Desfacut.goluri (fără formulele scrise ca semn privat), semne.goluri = […] în text; urmarire 585 = după scoaterea comentariilor"
+}

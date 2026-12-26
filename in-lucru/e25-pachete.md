@@ -1,1 +1,1 @@
-ocupat · început 2026-12-26 08:53 · sarcina: regresia habitatelor din v6 (nota 08:40), apoi cele 47 de texte · estimat gata: 10:30
+liber · terminat 2026-12-26 10:10 · următorul pas: Î50 (i) într-un pas separat; cele 13 rânduri „altele”; aștept lista celor 47 de texte

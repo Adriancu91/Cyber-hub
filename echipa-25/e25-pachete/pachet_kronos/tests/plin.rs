@@ -2,6 +2,7 @@
 //! valori desfăcute, golurile marcate, `SCHELET`. Articolele sunt inventate de noi; așteptările scrise înaintea rulării.
 
 use pachet_kronos::plin::{self, desface_plin, GOL};
+use pachet_kronos::plin_repetari;
 use pachet_kronos::wikitext;
 
 #[test]
@@ -90,11 +91,11 @@ fn sabloane_fara_text_dispar_fara_gol() {
 
 #[test]
 fn sablon_necunoscut_in_fraza_lasa_gol_marcat() {
-    let w = "{{Infocaseta Om\n| nume = X\n}}\n'''Ion''' {{Date biografice}} a fost un scriitor cu {{Necunoscut|3}} cărți.\n{{Navigare}}";
+    let w = "{{Infocaseta Om\n| nume = X\n}}\n'''Ion''' {{Poreclă necunoscută}} a fost un scriitor cu {{Necunoscut|3}} cărți.\n{{Navigare}}";
     let d = desface_plin(w);
     assert_eq!(d.text, alloc_fmt(&["Ion ", GOL, " a fost un scriitor cu ", GOL, " cărți."]));
     assert_eq!(d.goluri, 2);
-    assert_eq!(d.nume_goluri, vec!["Date biografice".to_string(), "Necunoscut".to_string()]);
+    assert_eq!(d.nume_goluri, vec!["Poreclă necunoscută".to_string(), "Necunoscut".to_string()]);
     // desfacerea de azi lasă fraza ciuntită, fără semn
     assert_eq!(wikitext::desface(w), "Ion  a fost un scriitor cu  cărți.");
 }
@@ -516,8 +517,9 @@ fn v7_categoriile_de_urmarire_in_engleza_ies() {
     // în fruntea articolului (cum le pun traducerile) și printre celelalte; cele românești (și una „Pages” în română) rămân
     let w = "[[Category:Articles with hCards]]\n\n'''Ana''' este cântăreață.\n[[Categorie:Cântăreți]]\n[[Categorie:Webarchive template wayback links]]\n[[Category:CS1 German-language sources (de)]]\n[[Categorie:Pagini cu traduceri nerevizuite]]\n[[Categorie:Living people]]";
     let d = desface_plin(w);
-    assert_eq!(d.text, "Ana este cântăreață.\nCântăreți\nPagini cu traduceri nerevizuite");
-    assert_eq!((d.repetari.urmarire, d.repetari.categorii), (4, 0));
+    // (din v9 iese și „Pagini cu traduceri nerevizuite”, categorie ascunsă: `v9_categoriile_ascunse_ies`)
+    assert_eq!(d.text, "Ana este cântăreață.\nCântăreți");
+    assert_eq!((d.repetari.urmarire, d.repetari.categorii, d.repetari.ascunse), (4, 0, 1));
     // un nume care doar seamănă („Articolele …”, „Pages” la mijloc) nu iese; legătura `[[:Category:…]]` nu e categorie
     let d = desface_plin("Text.\n[[Categorie:Articolele lui Ion]]\n[[Categorie:Romane Pages ale lui X]]");
     assert_eq!(d.text, "Text.\nArticolele lui Ion\nRomane Pages ale lui X");
@@ -613,4 +615,66 @@ fn v8_bucata_lipita_nu_trece_peste_virgula() {
     assert_eq!(d.repetari.lipite, 0);
     // ce repara v6 rămâne reparat (fără virgulă în bucată)
     assert_eq!(desface_plin("A fost numit Consiliul Național de Gestiune Consiliul Național de Gestiune al Apelor.").text, "A fost numit Consiliul Național de Gestiune al Apelor.");
+}
+
+// ---- plin v9 (nota centrului 26 dec 07:07, punctele 1–2): `{{dbio}}` / `{{este}}` din categoriile paginii, categoriile
+// ascunse scoase. Articole inventate de noi.
+
+fn prima(d: &plin::Desfacut) -> &str {
+    d.text.split('\n').next().unwrap()
+}
+
+#[test]
+fn v9_dbio_si_este_din_categorii() {
+    let cat = "\n[[Categorie:Nașteri în 1998]]\n[[Categorie:Nașteri pe 10 iulie]]\n[[Categorie:Actrițe române]]";
+    let d = desface_plin(&format!("'''Ana Pop''' ({{{{dbio}}}}) {{{{este}}}} o actriță.{cat}"));
+    assert_eq!(prima(&d), "Ana Pop (n. 10 iulie 1998) este o actriță.");
+    assert!(d.text.ends_with("Actrițe române"));
+    assert_eq!((d.goluri, d.biografii.dbio_puse, d.biografii.este, d.biografii.a_fost), (0, 1, 1, 0));
+    // cu moartea: „a fost” și a doua dată
+    let mort = format!("{cat}\n[[Categorie:Decese în 2023]]\n[[Categorie:Decese pe 31 iulie]]");
+    let d = desface_plin(&format!("'''Ana Pop''' ({{{{Date biografice}}}}) {{{{Este}}}} o actriță.{mort}"));
+    assert_eq!(prima(&d), "Ana Pop (n. 10 iulie 1998\u{a0}– d. 31 iulie 2023) a fost o actriță.");
+    assert_eq!(d.biografii.a_fost, 1);
+}
+
+#[test]
+fn v9_dbio_fara_toate_datele_scoate_paranteza() {
+    // doar anul nașterii: paranteza iese cu totul
+    let d = desface_plin("'''Ion Pop''' ({{dbio}}) {{este}} un poet.\n[[Categorie:Nașteri în 1950]]");
+    assert_eq!(prima(&d), "Ion Pop este un poet.");
+    assert_eq!((d.goluri, d.biografii.dbio_scoase, d.biografii.paranteze_scoase), (0, 1, 1));
+    // mort, fără ziua morții: tot iese; „a fost” rămâne (are „Decese …”)
+    let d = desface_plin("'''Ion Pop''' ({{dbio}}), poet, {{este}} cunoscut.\n[[Categorie:Nașteri în 1950]]\n[[Categorie:Nașteri pe 2 mai]]\n[[Categorie:Decese în 2001]]");
+    assert_eq!(prima(&d), "Ion Pop, poet, a fost cunoscut.");
+    // nu stă singur între paranteze: iese șablonul cu despărțitorul lui, paranteza rămâne
+    let d = desface_plin("'''Ion Pop''' ({{dbio}}; pseudonim Ionel) e poet.");
+    assert_eq!(prima(&d), "Ion Pop (pseudonim Ionel) e poet.");
+    assert_eq!(d.biografii.paranteze_scoase, 0);
+    let d = desface_plin("'''Ana''' (născută Roitman, {{dbio}}) e poetă.");
+    assert_eq!(prima(&d), "Ana (născută Roitman) e poetă.");
+    // cu trimiteri după șablon și cu îngroșarea înaintea lui
+    let d = desface_plin("'''Ana''' (născută '''Roitman;''' {{dbio}}<ref>Sursa.</ref><ref name=\"b\"/>) e poetă.");
+    assert_eq!(prima(&d), "Ana (născută Roitman) e poetă.");
+    // în afara parantezelor: doar șablonul
+    let d = desface_plin("'''Ana''', cu numele Roitman, {{dbio}} e poetă.");
+    assert_eq!(prima(&d), "Ana, cu numele Roitman, e poetă.");
+}
+
+#[test]
+fn v9_dbio_cu_parametrii_paginii_si_cu_q() {
+    let w = "'''Ion''' ({{Date biografice|[[1 iunie]] [[1918]]|[[București]], [[România]]|[[10 septembrie]] [[2007]]|[[Paris]], [[Franța]]}}) a fost pictor.";
+    assert_eq!(prima(&desface_plin(w)), "Ion (n. 1 iunie 1918, București, România\u{a0}– d. 10 septembrie 2007, Paris, Franța) a fost pictor.");
+    // `q=`: alt element Wikidata, rămâne gol ca înainte
+    let d = desface_plin("'''Ion''' ({{dbio|q=Q42}}) {{este|q=Q42}} pictor.");
+    assert_eq!(d.goluri, 2);
+}
+
+#[test]
+fn v9_categoriile_ascunse_ies() {
+    let d = desface_plin("Text.\n[[Categorie:Actori americani]]\n[[Categorie:Articole despre actori și regizori create automat]]\n[[Categorie:Pagini cu traduceri nerevizuite]]");
+    assert_eq!(d.text, "Text.\nActori americani");
+    assert_eq!(d.repetari.ascunse, 2);
+    assert!(plin_repetari::e_categorie_ascunsa("Articole despre sportivi create automat"));
+    assert!(!plin_repetari::e_categorie_ascunsa("Actori americani"));
 }

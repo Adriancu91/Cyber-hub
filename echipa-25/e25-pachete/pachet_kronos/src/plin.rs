@@ -20,13 +20,13 @@ use crate::wikitext;
 pub use crate::plin_piese::tara;
 
 /// Ce scriu programele la `desfacere` când folosesc desfacerea plină.
-pub const DESFACERE_PLIN: &str = "pachet_kronos::plin v8 (TABELE-SABLOANE.md, peste wikitext v1; formule: gol)";
+pub const DESFACERE_PLIN: &str = "pachet_kronos::plin v9 (TABELE-SABLOANE.md, peste wikitext v1; formule: gol)";
 
 /// Ce scriu programele la `desfacere` pentru felul de formule ales (`--formule gol|latex`, nota centrului 25 dec 03:41).
 pub fn desfacere_plin(f: Formule) -> &'static str {
     match f {
         Formule::Gol => DESFACERE_PLIN,
-        Formule::Latex => "pachet_kronos::plin v8 (TABELE-SABLOANE.md, peste wikitext v1; formule: latex)",
+        Formule::Latex => "pachet_kronos::plin v9 (TABELE-SABLOANE.md, peste wikitext v1; formule: latex)",
     }
 }
 
@@ -57,8 +57,8 @@ impl Formule {
 pub fn desfacere_plin_opt(o: Optiuni) -> &'static str {
     match (o.formule, o.cod) {
         (f, false) => desfacere_plin(f),
-        (Formule::Gol, true) => "pachet_kronos::plin v8 (TABELE-SABLOANE.md, peste wikitext v1; formule: gol; cod: pastrat)",
-        (Formule::Latex, true) => "pachet_kronos::plin v8 (TABELE-SABLOANE.md, peste wikitext v1; formule: latex; cod: pastrat)",
+        (Formule::Gol, true) => "pachet_kronos::plin v9 (TABELE-SABLOANE.md, peste wikitext v1; formule: gol; cod: pastrat)",
+        (Formule::Latex, true) => "pachet_kronos::plin v9 (TABELE-SABLOANE.md, peste wikitext v1; formule: latex; cod: pastrat)",
     }
 }
 
@@ -160,6 +160,8 @@ pub struct Desfacut {
     pub steaguri: usize,
     /// v6: repetările exacte scoase (`plin_repetari`)
     pub repetari: crate::plin_repetari::Repetari,
+    /// v9: `{{dbio}}` / `{{este}}` din categoriile paginii (`plin_bio`)
+    pub biografii: crate::plin_bio::Biografii,
 }
 
 #[derive(Clone, Copy, Debug, PartialEq, Eq)]
@@ -1809,11 +1811,16 @@ pub fn desface_plin_opt(w: &str, opt: Optiuni) -> Desfacut {
         w
     };
     let t = wikitext::fara_comentarii(w0);
+    // v9: `{{dbio}}` / `{{este}}` din categoriile paginii (`plin_bio`), înaintea oricărui alt pas
+    let mut biografii = crate::plin_bio::Biografii::default();
+    let t = crate::plin_bio::biografii(&t, &mut biografii);
     // v6: aceeași categorie scrisă de două ori se afișează o dată (regula 1 din `plin_repetari`)
     let mut categorii_dublate = 0;
     // v7: și categoriile de urmărire în engleză (`Articles with hCards` …), care n-au pagină în ro
     let mut categorii_urmarire = 0;
-    let t = crate::plin_repetari::fara_categorii(&t, &mut categorii_dublate, &mut categorii_urmarire, true);
+    // v9: și toate categoriile ascunse (`plin_ascunse`, nota centrului 26 dec 07:07, punctul 2)
+    let mut categorii_ascunse = 0;
+    let t = crate::plin_repetari::fara_categorii(&t, &mut categorii_dublate, &mut categorii_urmarire, &mut categorii_ascunse, true);
     let t = wikitext::literal(&t);
     let t = formule(&t, fel);
     let t = wikitext::fara_scoase(&t);
@@ -1849,6 +1856,7 @@ pub fn desface_plin_opt(w: &str, opt: Optiuni) -> Desfacut {
     let (text, mut repetari) = crate::plin_repetari::fara_repetari(&text);
     repetari.categorii = categorii_dublate;
     repetari.urmarire = categorii_urmarire;
+    repetari.ascunse = categorii_ascunse;
     let goluri_sabloane = text.matches(GOL).count().min(st.goluri);
     // formulele: se numără semnele rămase (cele din șabloanele / tabelele scoase au dispărut cu ele), apoi se pun în text
     let mut formule_math = 0;
@@ -1925,6 +1933,7 @@ pub fn desface_plin_opt(w: &str, opt: Optiuni) -> Desfacut {
         resturi_tabel,
         steaguri: st.steaguri,
         repetari,
+        biografii,
     }
 }
 
