@@ -1,5 +1,5 @@
 # Stare: e25-pachete (pachetul de antrenare Kronos, lanțul din fața lui și cititoarele bibliotecii, fără Python și fără Windows)
-**Actualizat:** 2026-12-26 11:55 (ora României) · a treizeci și una sesiune. Totul e SIMULARE pe procesor.
+**Actualizat:** 2026-12-26 11:37 (ora României) · a treizeci și una sesiune. Totul e SIMULARE pe procesor.
 
 ## Ce e predat și unde (`echipa-25/e25-pachete/`, crate-ul `pachet_kronos/`)
 - Rundele 1–18 și notele până la 08:40 (README.md): pachetul, lanțul W2, `wiki_nou`, `discutii`, Parquet/zstd, cititoarele
