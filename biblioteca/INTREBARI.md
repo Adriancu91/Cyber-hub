@@ -565,3 +565,16 @@ cinstit că sunt ale editorului); (b) iese doar paranteza, cuvântul rămâne; (
 „și [nu]-i părăsiș”). **Recomand (a).**
 **(3) Raftul „gata”** (punctul 8), după (1) și (2). Rețeta poate merge la Laborator de pe acum (sub 10 s, fără descărcare);
 `PREDARE → kronos` abia după răspuns.
+
+## Î52 (aprobare, punctul 2) — date despre oameni în partea A a setului de conversație (v0.1 și v1)
+Fișa: `rafturi/discutii.md` §9d. **MĂSURAT pe o arhivă inventată:** `anonimizeaza` și `discutii` lasă în firele de la
+Oracol / Cafenea e-mailurile, IP-urile scrise de alții („@IP”, „cum a spus IP”) și telefoanele; regula care aruncă firul
+pentru ele merge doar la discuțiile articolelor (`--spatiu 1`). La noi, sita le prindea doar în partea B (`INTERN`).
+Am pus în `aduna_set` 0.4.0 opțiunea `--oameni` (regula 4 a sitei și pentru partea A), oprită implicit.
+**(1) Variante:** (a) `--oameni` la pasul e al rețetei v0.1 (o schimbare de un cuvânt; suma `set.jsonl` din rețetă se
+schimbă doar dacă vreun fir A are așa ceva, iar Laboratorul scrie câte ies cu `OAMENI`); (b) v0.1 cum e, `--oameni` abia
+la v1; (c) nu. **Recomand (a):** proba de 30 a lui v0 avea o semnătură `NUME`; un IP sau un e-mail în set e același fel
+de greșeală, iar regula e a noastră, scrisă și încercată. Programul nu se schimbă pentru cine nu dă opțiunea. Riscul știut: „9+ cifre la rând” prinde și un șir de ani fără
+virgule („1990 1991 1992”) — de aceea cer Laboratorului numărul `OAMENI` și citesc eu 10 dintre ele înainte de probă.
+**(2) Cererea către `e25-pachete`** (prin centru, nu o trimit eu): în `anonimizeaza`, regula `date_personale` și pentru
+spațiul 4 (firul afară), sau IPv4 tratat ca un nume (scos). **Recomand** prima: aceeași regulă pe toate discuțiile.

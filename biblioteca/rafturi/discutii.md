@@ -524,3 +524,25 @@ listă**. Regula de judecată rămâne cea din §9 (un fir `GAURA` lipsă → op
 scrise simplu în text (adresări către utilizatori anonimi); `ANONIM.md` spune că IP-urile ies — de verificat la v1 că iese
 și e-mailul. Câte din ele sunt în setul v0 nu știu (cititorii le-ar fi semnat `NUME`): de numărat de Laborator la v1.
 → **Î50** (`INTREBARI.md`): cererea către `e25-pachete`, prin centru.
+
+## 9d. v1, datele despre oameni: ce face `anonimizeaza` cu e-mailurile, IP-urile și telefoanele (tura a douăzeci și treia, 26 dec 2026)
+**Cum am măsurat:** o arhivă **inventată** de mine (o pagină `Wikipedia:Oracol`, 5 fire; adrese din spațiile rezervate
+pentru documentație: `…@exemplu.ro`, `192.0.2.15`), trecută prin `anonimizeaza` și prin `discutii --desfacere plin`
+(`pachet_kronos` din hub, azi). Scriptul a rămas în afara hub-ului (doar Python standard); nicio dată adevărată.
+**Ce iese (MĂSURAT): toate 5 fire trec, la amândouă programele, cu e-mailul, IP-ul și telefonul în text:**
+- e-mailul scris în întrebare rămâne („scrieți-mi la …@…”);
+- IP-ul din semnătură (`Special:Contribuții/…`) iese, ca semnătură; **dar IP-ul scris de altcineva rămâne**: „@192.0.2.15 …”
+  la începutul răspunsului și „Cum a spus 192.0.2.15 mai sus” în frază (`anonim` caută doar nume din legături, iar un IP
+  nu e în lista lui);
+- telefonul („0722 …”) rămâne.
+**De ce:** regula care aruncă firul pentru e-mail / telefon / adresă (`discutii::date_personale`, `DISCUTII.md` §8 regula 4)
+merge **doar cu `--spatiu 1`** (discuțiile articolelor, `Optiuni::articole`). Firele de la Oracol și Cafenea (spațiul 4,
+din care e setul „conversație în română”) nu trec pe la ea. La noi, regula 4 a sitei (`sita_intern`) se uita **doar la
+firele `INTERN`** (partea B); partea A (verdictul `PASTREZ` al cititorilor) depindea numai de ochii cititorilor — și
+proba din §9c a găsit pe 270 de fire 1 e-mail și 11 IP-uri scrise simplu.
+**Ce am făcut la noi:** `aduna_set` 0.4.0, opțiunea **`--oameni`**: și textele din partea A trec prin regula 4 a sitei
+(e-mail, IPv4, 9+ cifre la rând) → `OAMENI`, afară. **Oprită implicit**: fără ea ieșirea e la octet cea a lui 0.3.1
+(proba `tests/proba/ruleaza.sh` trece neschimbată; cu `--oameni`, setul probei e același, fiindcă textele inventate n-au
+asemenea date). Un test nou (12 în total) cu e-mail, IP în frază, telefon și un text curat.
+**Ce cer:** Î52 — (1) `--oameni` în rețeta v0.1 la pasul e (și la v1); (2) către `e25-pachete`, prin centru: regula 4
+și pentru spațiul 4, sau măcar IPv4 scos ca un nume, în `anonimizeaza`.

@@ -271,6 +271,16 @@ pub fn loc_cu_gauri(examen: bool, gaura: bool, verdict: Option<&Verdict>, sita: 
     }
 }
 
+/// Regula 3b (0.4.0, doar cu `--oameni`; `rafturi/discutii.md` §9d): un text care ar intra (A sau B) iese cu `OAMENI`
+/// dacă regula 4 a sitei (`sita_intern::are_date_oameni`: e-mail, IPv4, 9+ cifre la rând) îl prinde. Partea B a trecut
+/// deja prin sită; partea A (verdictul cititorilor) nu trecea pe la program până acum.
+pub fn cu_oameni(l: Loc, text: &str) -> Loc {
+    match l {
+        Loc::A | Loc::B if sita_intern::are_date_oameni(text) => Loc::Afara(String::from("OAMENI")),
+        x => x,
+    }
+}
+
 /// Textele unui fir din `fire.jsonl` (al programului `discutii`): întrebarea, apoi textul fiecărui răspuns, în ordine.
 /// `None` dacă rândul nu are forma aceea.
 pub fn texte_fir(v: &json::Val) -> Option<Vec<&str>> {

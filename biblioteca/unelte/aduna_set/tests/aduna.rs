@@ -158,3 +158,13 @@ fn textele_unui_fir() {
     let v = json::citeste(r#"{"id": "1#2", "intrebare": "Q?", "raspunsuri": [{"nu_text": 1}]}"#).unwrap();
     assert_eq!(texte_fir(&v), None);
 }
+
+#[test]
+fn oameni_scoate_si_din_partea_a() {
+    // texte inventate; adresele sunt din spațiile rezervate pentru documentație (RFC 5737, „exemplu”)
+    assert_eq!(cu_oameni(Loc::A, "Scrieți-mi la ana.test@exemplu.ro vă rog."), Loc::Afara(String::from("OAMENI")));
+    assert_eq!(cu_oameni(Loc::A, "Cum a spus 192.0.2.15 mai sus, așa e."), Loc::Afara(String::from("OAMENI")));
+    assert_eq!(cu_oameni(Loc::B, "Sunați la 0722 123 456."), Loc::Afara(String::from("OAMENI")));
+    assert_eq!(cu_oameni(Loc::A, "Râul are 40 de kilometri din 1990."), Loc::A);
+    assert_eq!(cu_oameni(Loc::Afara(String::from("EXAMEN")), "x@y.ro"), Loc::Afara(String::from("EXAMEN")));
+}

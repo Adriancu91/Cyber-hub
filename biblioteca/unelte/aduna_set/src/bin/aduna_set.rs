@@ -12,11 +12,13 @@
 //! - `--examene`: liste de id-uri de scos (primul câmp al fiecărui rând; rândurile cu `#` la început se sar).
 //! - `--gauri` (0.3.0): liste de id-uri scrise de `gauri_fire` — firele la care desfacerea veche a pierdut ceva; ies cu
 //!   `GAURA_DESFACERE` (regula 1b), înaintea verdictului.
+//! - `--oameni` (0.4.0): și textele cu verdictul `PASTREZ` (partea A) trec prin regula 4 a sitei (e-mail, IPv4, telefon)
+//!   → `OAMENI` (`aduna_set::cu_oameni`). Fără el, ieșirea e la octet cea a lui 0.3.1.
 //! - `--nou`: textele după anonimizare, în aceeași formă (opțional; în v0 nu se dă).
 //! Ieșirea: `set.jsonl` (`id`, `parte` A/B, `text`), `afara.tsv` (id, motiv, cuvinte — fără text), `numaratori.json`
 //! (doar numere). Cod de ieșire 0; 1 la o eroare de citire; 3 dacă îndreptările trec de 1 % din cuvintele setului.
 use aduna_set::{
-    alege_b, amprenta, aplica, e_jurnal_gol, e_rezumat, json, lasa_neindreptat, loc_cu_gauri, numar_cuvinte, peste_unu_la_suta, rand_jurnal, rand_verdict, Indreptare, Loc,
+    alege_b, amprenta, aplica, cu_oameni, e_jurnal_gol, e_rezumat, json, lasa_neindreptat, loc_cu_gauri, numar_cuvinte, peste_unu_la_suta, rand_jurnal, rand_verdict, Indreptare, Loc,
     Nepotrivire, Verdict,
 };
 use std::collections::{BTreeMap, HashMap, HashSet};
@@ -62,8 +64,14 @@ fn main() {
     let mut camp = String::from("text");
     let mut doza = 10usize;
     let mut saminta = 20261225u64;
+    let mut oameni = false;
     let mut i = 0;
     while i < a.len() {
+        if a[i] == "--oameni" {
+            oameni = true;
+            i += 1;
+            continue;
+        }
         let v = a.get(i + 1).cloned().unwrap_or_else(|| {
             eprintln!("lipsește valoarea după {}", a[i]);
             std::process::exit(2)
@@ -249,7 +257,10 @@ fn main() {
                     cuv_altfel += 1;
                 }
             }
-            let l = loc_cu_gauri(examene.contains(&id), gauri.contains(&id), v.map(|x| &x.1), sita_m.get(&id).map(|s| s.as_str()));
+            let mut l = loc_cu_gauri(examene.contains(&id), gauri.contains(&id), v.map(|x| &x.1), sita_m.get(&id).map(|s| s.as_str()));
+            if oameni {
+                l = cu_oameni(l, &t);
+            }
             if let Loc::Afara(m) = &l {
                 scoate(&mut afara, &id, m, n);
                 continue;
@@ -345,7 +356,8 @@ fn main() {
     }
     mot.push('}');
     let js = format!(
-        "{{\n  \"program\": \"aduna_set 0.3.1\",\n  \"doza_b_procente_din_cuvinte\": {},\n  \"saminta\": {},\n  \"texte_citite\": {},\n  \"randuri_citit_stricate\": {},\n  \"dubluri_de_id\": {},\n  \"randuri_verdict\": {},\n  \"randuri_verdict_stricate\": {},\n  \"randuri_rezumat\": {},\n  \"verdicte_fara_text\": {},\n  \"cuvinte_altfel_decat_la_cititor\": {},\n  \"randuri_jurnal\": {},\n  \"randuri_jurnal_stricate\": {},\n  \"randuri_jurnal_fara_indreptari\": {},\n  \"randuri_noi_stricate\": {},\n  \"examene_pe_lista\": {},\n  \"gauri_pe_lista\": {},\n  \"set\": {{\"A\": {{\"texte\": {}, \"cuvinte\": {}}}, \"B\": {{\"texte\": {}, \"cuvinte\": {}}}, \"cuvinte\": {}, \"b_la_suta_din_cuvinte\": {:.3}}},\n  \"indreptari\": {{\"texte_atinse\": {}, \"randuri\": {}, \"cuvinte_atinse\": {}, \"la_suta_din_set\": {:.4}, \"peste_1_la_suta_la_raft\": {}}},\n  \"lasate_neindreptate_i44b\": {{\"texte\": {}, \"cuvinte\": {}}},\n  \"afara\": {}\n}}\n",
+        "{{\n  \"program\": \"{}\",\n  \"doza_b_procente_din_cuvinte\": {},\n  \"saminta\": {},\n  \"texte_citite\": {},\n  \"randuri_citit_stricate\": {},\n  \"dubluri_de_id\": {},\n  \"randuri_verdict\": {},\n  \"randuri_verdict_stricate\": {},\n  \"randuri_rezumat\": {},\n  \"verdicte_fara_text\": {},\n  \"cuvinte_altfel_decat_la_cititor\": {},\n  \"randuri_jurnal\": {},\n  \"randuri_jurnal_stricate\": {},\n  \"randuri_jurnal_fara_indreptari\": {},\n  \"randuri_noi_stricate\": {},\n  \"examene_pe_lista\": {},\n  \"gauri_pe_lista\": {},\n  \"set\": {{\"A\": {{\"texte\": {}, \"cuvinte\": {}}}, \"B\": {{\"texte\": {}, \"cuvinte\": {}}}, \"cuvinte\": {}, \"b_la_suta_din_cuvinte\": {:.3}}},\n  \"indreptari\": {{\"texte_atinse\": {}, \"randuri\": {}, \"cuvinte_atinse\": {}, \"la_suta_din_set\": {:.4}, \"peste_1_la_suta_la_raft\": {}}},\n  \"lasate_neindreptate_i44b\": {{\"texte\": {}, \"cuvinte\": {}}},\n  \"afara\": {}\n}}\n",
+        if oameni { "aduna_set 0.4.0 --oameni" } else { "aduna_set 0.3.1" },
         doza, saminta, texte, rc_rele, dubluri, rv, rv_rele, rv_rezumat, verdicte_fara_text, cuv_altfel, rj, rj_rele, rj_gol, rn_rele,
         examene.len(), gauri.len(), na, a_cuv, nb, b_cuv, tot,
         if tot > 0 { b_cuv as f64 * 100.0 / tot as f64 } else { 0.0 },
