@@ -1,0 +1,13 @@
+diff --git a/tools/verifica-rand.py b/tools/verifica-rand.py
+index f9a6a77b..57155a7c 100755
+--- a/tools/verifica-rand.py
++++ b/tools/verifica-rand.py
+@@ -114,6 +114,8 @@ def build_source():
+     consts = [l for l in lines if re.match(r'^pub const [A-Z0-9_]+: &str = ".*";$', l)]
+     # P6-426: and the checkpoint's limits (`--punct-513 M`); digits may be grouped with `_`.
+     consts += [l for l in lines if re.match(r"^pub const TRAIN_513_(BATCH_MAX|STEPS_MIN|STEPS_MAX|STEPS_NO_CKPT_MAX|CKPT_MIN): usize = [\d_]+;$", l)]
++    # R39-1 (e25-revizie-os): and the range of `--garda-creste N` (P6-633), a range of u32.
++    consts += [l for l in lines if re.match(r"^pub const GUARD_GROW_RANGE: core::ops::RangeInclusive<u32> = [\d_]+\.\.=[\d_]+;$", l)]
+     options = [l for l in lines if l.startswith("const BOARD_OPTIONS: &[&str] = &[")]
+     # P6-412 (C191-3): `--baza` = the base chain (`BASE_CHAIN`), spelled out by `expand_base`.
+     base = [l for l in lines if l.startswith("const BASE_CHAIN: &[&str] = &[")]

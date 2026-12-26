@@ -835,3 +835,15 @@ Nicio constatare nouă cu pierdere de date sau cu oprirea unei nopți.
 - Legările lui `e25-integrator`: neschimbate de la tura 10 (25 dec 06:57); integratorul e oprit. Nimic nou.
 - Nicio notă nouă a centrului în `SARCINA.md` după 13:38. Notele nopții 2 au rulat 17:14–18:54 (`centru/PREDARE.md`); modelul pe stick e încă nepus — lista de la trecerea 37 (`ceas 20` · `antrenare model-pe-stick 117064`) rămâne valabilă, codul ei nu s-a schimbat (sigur: `main` neschimbat).
 - Următoarea citire cu miez: R-8 pe forma mărită (`--mareste-16`) pentru I16, când intră în `main`.
+
+## Trecerea 39 (2026-12-26 23:12–23:25) — nota centrului 20:33 (I16, `2e57096`) și OS `main` `01d203a..0c7b63f`
+Răspunsul întreg: `I16-2e57096.md` (predicția înainte: `PREDICTIE-37.md`). Doar citire de cod, nimic rulat pe placă sau în QEMU.
+- **(1)** Rândul I16 nu scrie, nu mută, nu șterge nimic în `/disk/antrenare/` și nu citește punctul 117.064. Fără `--punct-513`, `ckpt_on` e fals. Forma mărită pornește din `start_f32.kgr` al pachetului și nu se scrie nicăieri. **Sigur.**
+- **(2)** Rândul de la 20:33 (cu `--ferestre-pachet`) e REFUZAT pe S230: `antrenare_mini.rs` r. 1462, înaintea măririi. Sigur. Unealta `proba` l-ar fi prins pe textul de la 20:33. Rândul îndreptat de sesiunea OS e PRIMIT. Poarta: probabil INCAPE (~1,2–1,4 GiB liber după arenă, socoteală grosieră). Pe placă sunt noi doar 16 straturi împăturite, R-3 peste modelul mărit și paza pe două locuri la 16 straturi.
+- **(3)** Lista: `PROBA-2e57096-I16.txt`, 275 B, sha256 `f1c09294…`. Varianta cu modelul pe stick: 307 B, sha256 `d29cffac…`.
+- **R39-1 (sigur, blocaj pentru candidați):** `tools/verifica-rand.py` nu se compilează de la P6-633: lipsește `GUARD_GROW_RANGE`. De aici vine „CANDIDAT PICAT: 71eb14a — verifica-rand” al laboratorului. Reparația de un rând e în `reparatii-5/R39-1/`, cu ieșirea: azi codul 2, reparat merge.
+- **R39-2 (mărunt):** în raportul unui rând mărit, `DP-4` e judecat față de 356 ms (proba DP), nu față de I16-7. Un `DP-4 NU` acolo nu e un eșec I16.
+- P6-633 fără `--garda-creste`: nimic schimbat pentru rândurile de azi (sigur).
+
+### Primele 10, acum
+1. **R39-1** (oprește orice candidat nou) · 2. **R31-1** (legat ca P6-623, neprobat pe placă) · 3. **R36-2** (legat ca P6-630, neprobat pe placă) · 4. **R6-1** · 5. **R5-3** · apoi R5-2, SC-2, R6-2, R6-3, R39-2.
