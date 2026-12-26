@@ -1,1 +1,1 @@
-liber · terminat 2026-12-26 04:03 · următorul pas: SILK și modul hibrid la decodorul Opus (vorbirea), apoi decodarea VP8; altfel vectori de mișcare la VP8 (NEWMV) sau B6 CSS: revert în @keyframes, font-width, @scope din foi construite / <link>
+ocupat · început 2026-12-26 08:42 · sarcina: N3b, sesiunea 73 (lotul din pagina/PROGRES.md) · estimat gata: 11:00
