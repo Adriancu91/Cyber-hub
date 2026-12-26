@@ -1,1 +1,1 @@
-liber · terminat 2026-12-26 12:58 · următorul pas: răspunsurile la Î52 și Î53; v0.1 cu plin v10 la Laborator; altfel legile din 1968 (B4)
+ocupat · început 2026-12-26 16:36 · sarcina: notele centrului (Î52, Î53), predările e25-note/e25-pachete · estimat gata: 18:00
