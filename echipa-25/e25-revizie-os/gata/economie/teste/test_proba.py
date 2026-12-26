@@ -45,6 +45,13 @@ GATA DE TEST: os-1 — nimic
 ## Urmează
 - `test-placa --nu-e-rand`
 """ % (ROW, ROW, ROW, LONG, LONG.replace("170000", "91000"), LONG, LONG, RATA, RATA, RATA, LONG, ROW, ROW, ROW, ROW, ROW)
+# R35-1 / R35-2 / R35-3 (trecerea 35): two requests on one commit; a night row with the economies; the night's row writing.
+ECO = " --zone-comune --greutati-o-data --fara-zone-moarte"
+STATE_1 = STATE_1.replace("GATA DE TEST", """CERERE DE PROBĂ: abcdef1 — **prima a commitului**, `ceas 20`: `%s`.
+CERERE DE PROBĂ: abcdef1 — **a doua a commitului**, `ceas 20`: `%s --mareste-16`.
+CERERE DE PROBĂ: abcdef2 — **economii pe randul noptii**, `ceas 30`: `%s --p-impaturit --nefinit-unde`.
+CERERE DE PROBĂ: abcdef3 — **noaptea reluata**, `ceas 30`: `%s --p-impaturit --garda-scara`.
+GATA DE TEST""" % (ROW, ROW, LONG + ECO, LONG + ECO), 1)
 STATE_2 = "# stare noua: cererea aaaaaaa a iesit din fisier\nCERERE DE PROBĂ: 3333333 — **alta** `test-placa --ram-vram --stare-ram` cu `ceas 10`.\n"
 
 REPORT_PHASE = """== test pe placa
@@ -63,6 +70,7 @@ REPORT_PROBE = """== test pe placa
 in lucru: test-placa --i9 c135 --tablou-viteza --lot-513 6 --pasi-513 13000 --punct-513 1000 --rata-kronos --start-pachet --adunare-loturi-4 --zone-comune --greutati-o-data --fara-zone-moarte (testul pe placa nr. 1 in aceasta pornire, cel mult 4; ...)
 antrenare: punctele de control (--punct-513 1000, P6-426): REIAU de la punctul din /disk/antrenare/punct-513/punct-proba.ck (dupa pasul 10628 din 13000, pierderea 9.703992)
 """
+REPORT_K5 = REPORT_PHASE + "kronos --gpu: antrenare #513: punctul de pe disc e fara amprenta datelor (scris inainte de K5), cu semnatura acestui rand fara amprenta si acelasi start: PRIMIT DOAR pentru --nefinit-unde (R14-1)\n"
 REPORT_B = REPORT_PHASE.replace("--faza-bucati (testul", "--faza-bucati --nefinit-unde --scara-513 8192 (testul")
 
 
@@ -161,6 +169,37 @@ def main():
                  exact="ceas 30\nore-max 1\n" + P + LONG + " --garda-scara --nefinit-unde\n" + P, has=["R10-1", "NU se scrie niciun punct de control", "(R29-1, R30-2)"], lacks=["semnatura punctului difera", "punctul de control scris"])
         else:
             print("SARIT 29 (--garda-scara: da al saselea argument, un commit OS cu P6-616)")
+        # R35-3: one commit, two requests: the first by default (with a note), `#2` the second.
+        case("31 doua cereri pe acelasi commit: implicit prima + nota; `#2` = a doua (R35-3)", 0, ["abcdef1#2"], hub=h2,
+             exact="ceas 20\n" + P + ROW + " --mareste-16\n" + P, has=["NOTA (R35-3)", "a 2-a"])
+        case("31b ... fara `#`: prima, cu nota", 0, ["abcdef1"], hub=h2, exact="ceas 20\n" + P + ROW + "\n" + P, has=["NOTA (R35-3)", "a 1-a"])
+        if PE_R3:
+            # R35-1: `--p-impaturit` and the economies are not in the signature: the row is still the resumed one (L3-B on the board).
+            case("32 nefinit cu economiile + --p-impaturit = randul reluat (cuvinte in afara semnaturii) (R35-1)", 0, ["abcdef2", "--ore-max", "2"], pe=PE_R3 if PE == PE_R3 else PE,
+                 exact="ceas 30\nore-max 2\n" + P + LONG + ECO + " --p-impaturit --nefinit-unde\n" + P, has=["R10-1"], lacks=["semnatura punctului difera"])
+        else:
+            print("SARIT 32 (da al cincilea argument)")
+        h5 = os.path.join(tmp, "hub-k5")
+        make_hub(h5, [("ciclu-auto-20261226-0447.txt", REPORT_K5)])
+        case("33 randul noptii care scrie puncte, pe un punct fara amprenta -> refuz chiar cu --permite (R35-2)", 1,
+             ["abcdef3", "--ore-max", "4", "--permite", "--punct-513", "--permite", "punct.ck"], hub=h5, pe=PE_GARDA or PE,
+             has=["fara amprenta datelor", "(R35-2)", "20261226-0447"])
+        case("33b ... fara raportul K5: doar notele R31-2", 0,
+             ["abcdef3", "--ore-max", "4", "--permite", "--punct-513", "--permite", "punct.ck"], pe=PE_GARDA or PE,
+             has=["NU e proba"], lacks=["(R35-2)"])
+        # R35-5 / R35-2: with `--pastreaza` on an OS that has the command, the night row is a note, not a refusal; on today's OS
+        # the command itself is refused.
+        r35 = os.environ.get("R35_PE")
+        if r35:
+            case("34 --pastreaza pe OS-ul cu R35-5: randul noptii primit, cu nota (R35-5)", 0,
+                 ["abcdef3", "--ore-max", "4", "--pastreaza", "--permite", "--punct-513", "--permite", "punct.ck"], hub=h5, pe=r35,
+                 exact="ceas 30\nore-max 4\n" + P + "antrenare punct-pastreaza\n" + LONG + ECO + " --p-impaturit --garda-scara\n" + P,
+                 has=["(R35-2)", "punct-513-pastrat"], lacks=["REFUZAT"])
+        else:
+            print("SARIT 34 (R35_PE = un commit OS cu R35-5)")
+        case("35 --pastreaza pe OS-ul de azi -> refuz (comanda nu exista)", 1,
+             ["abcdef3", "--ore-max", "4", "--pastreaza", "--permite", "--punct-513", "--permite", "punct.ck"], hub=h5, pe=PE,
+             has=["nu exista in OS-ul de pe stick"])
         case("12 cerere fara rand -> eroare", 2, ["1111111", "--ceas", "10"], has=["niciun rand"])
         case("13 cinci teste pe placa -> refuz (cel mult 4)", 1, ["2222222", "--ceas", "20"], hub=h2, has=["cel mult 4"])
         case("14 eticheta lipsa -> eroare cu etichetele cererii", 2, ["aaaaaaa:x", "--ceas", "20"], has=["are: (r), (b)"])

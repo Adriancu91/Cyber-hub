@@ -1,0 +1,284 @@
+diff --git a/kernel/src/drivers/gpu_i14.rs b/kernel/src/drivers/gpu_i14.rs
+index 5061e153..6b6bbcf5 100644
+--- a/kernel/src/drivers/gpu_i14.rs
++++ b/kernel/src/drivers/gpu_i14.rs
+@@ -18429,11 +18429,20 @@ fn train_513_resident<V: Mmio + ?Sized, K: Clock + ?Sized>(
+         let _ = crate::fs::create_dirs(ckpt_dir);
+         // P6-525: in the report before any checkpoint is looked at, for the resume after a cut (`reluare::decide`).
+         crate::shell::auto::progress(&crate::shell::reluare::signed(&ckpt_sig));
+-        match ckpt_513_find(ckpt_path, &ckpt_sig, start_keys.as_ref().map(|s| s.sha.as_str()), steps, plan0.n_params, nf_where) {
++        // R35-5 (e25-revizie-os, centre note 26 Dec 10:16 (4)): a run that writes takes a checkpoint from before K5 only
++        // when `antrenare punct-pastreaza` kept a whole copy of it (its first checkpoint then replaces punct.ck).
++        let kept_k5 = if nf_where || probe { None } else { ckpt_513_kept_before_k5(ckpt_path, &ckpt_sig) };
++        match ckpt_513_find(ckpt_path, &ckpt_sig, start_keys.as_ref().map(|s| s.sha.as_str()), steps, plan0.n_params, nf_where || kept_k5.is_some()) {
+             Ok(r) => {
+                 params0 = plan0.unflat(&r.w)?;
++                if let (true, Some((copy, sha))) = (r.before_k5, kept_k5.as_ref()) {
++                    lines.push(format!(
++                        "{}: kronos --gpu: {}: punctul de pe disc e fara amprenta datelor (scris inainte de K5), cu semnatura acestui rand fara amprenta si acelasi start: PRIMIT pentru o rulare care scrie, fiindca are copia intreaga {} (sha256 {}, R35-5); primul punct al acestei rulari (cu amprenta de acum) il inlocuieste in {}, copia ramane; amprenta datelor de acum: {}",
++                        p, tag, copy, sha, ckpt_path, nvidia_ga104::ckpt_guard::data_of(&ckpt_sig).map_or(String::from("?"), |(_, f, i)| format!("ferestre.bin {} index.json {}", f, i))
++                    ));
++                }
+                 // R14-1 (e25-revizie-os, centre note 24 Dec 21:08): a checkpoint from before K5, taken only by `--nefinit-unde`.
+-                if r.before_k5 {
++                if r.before_k5 && nf_where {
+                     lines.push(format!(
+                         "{}: kronos --gpu: {}: punctul de pe disc e fara amprenta datelor (scris inainte de K5), cu semnatura acestui rand fara amprenta si acelasi start: PRIMIT DOAR pentru --nefinit-unde (R14-1; in aceasta rulare nu se scrie nimic, punctul ramane fara amprenta); amprenta datelor de acum: {}",
+                         p, tag, nvidia_ga104::ckpt_guard::data_of(&ckpt_sig).map_or(String::from("?"), |(_, f, i)| format!("ferestre.bin {} index.json {}", f, i))
+@@ -23311,6 +23320,22 @@ fn ckpt_513_guard(dir: &str, path: &str) -> Result<String, String> {
+     ))
+ }
+ 
++/// R35-5 (e25-revizie-os): `Some((copy, sha))` when the checkpoint in `path` is from before K5 (no data fingerprint), is
++/// this row's signature without it, in the middle of its run, and `antrenare punct-pastreaza` kept a whole copy of it
++/// (same size, same SHA-256 read now). Reads only; the SHA-256 is read only for such a checkpoint (~30 s for both files).
++fn ckpt_513_kept_before_k5(path: &str, sig: &str) -> Option<(String, String)> {
++    let h = crate::shell::punct_control::head(path).ok()?;
++    let theirs = h.get("semnatura")?;
++    let same_row = h.get("fel") == Some(CKPT_513_KIND)
++        && h.get("oprit").is_none()
++        && nvidia_ga104::ckpt_guard::data_of(theirs).is_none()
++        && nvidia_ga104::ckpt_guard::data_of(sig).is_some_and(|(base, _, _)| base == theirs);
++    if !same_row {
++        return None;
++    }
++    crate::shell::antrenare_punct_pastreaza::kept(path).ok()
++}
++
+ /// P6-426: the final checkpoint's SHA-256 of the last run of this power-on that was not resumed (its signature, SHA):
+ /// a resumed run of the same row compares its own final checkpoint with it (the proof that the cut changed nothing).
+ static LAST_513_CKPT_UNCUT: crate::sched::Mutex<Option<(String, String)>> = crate::sched::Mutex::new(None);
+diff --git a/kernel/src/main.rs b/kernel/src/main.rs
+index 889d7746..44997764 100644
+--- a/kernel/src/main.rs
++++ b/kernel/src/main.rs
+@@ -375,6 +375,7 @@ fn run_tests() -> ! {
+     shell::coada::self_test();
+     drivers::gpu_i14::ckpt_513_start_self_test(); // P6-554
+     drivers::gpu_i14::ckpt_513_guard_self_test(); // P6-599 (K2 / K5)
++    shell::antrenare_punct_pastreaza::self_test(); // R35-5
+     drivers::gpu_i14::zeroed_self_test(); // P6-609 (Z7-3)
+     shell::urgenta::self_test(); // P6-463 (C-200)
+     ui::clip::self_test(); // P6-462
+diff --git a/kernel/src/shell/antrenare_punct_pastreaza.rs b/kernel/src/shell/antrenare_punct_pastreaza.rs
+new file mode 100644
+index 00000000..ae2b1432
+--- /dev/null
++++ b/kernel/src/shell/antrenare_punct_pastreaza.rs
+@@ -0,0 +1,182 @@
++//! R35-5 (e25-revizie-os, trecerea 35; C-210 note 26 Dec 10:16 (4 b)): `antrenare punct-pastreaza` keeps a whole copy of
++//! the night's #513 checkpoint before a run that counts writes over it:
++//!
++//!   antrenare punct-pastreaza      /disk/antrenare/punct-513/punct.ck -> /disk/antrenare/punct-513-pastrat/punct-pas-<N>.ck
++//!                                  (else the SIMULARE one: /tmp/punct-513/punct.ck -> /tmp/punct-513-pastrat/...)
++//!
++//! Reads the checkpoint only. Writes only in the keep folder (nothing in the OS looks there: not `ckpt_513_guard`, not
++//! `exported_model`, not `antrenare roteste`), through `<name>.tmp` renamed at the end, then reads the copy back whole
++//! from the disk: its SHA-256 must be the checkpoint's. Never writes over a copy already there (the same SHA-256 =
++//! nothing to do; another = refused). Deletes nothing but its own `.tmp`. Nothing is sent to the board.
++//!
++//! The copy is also what lets the run of the same row take a checkpoint written before K5 (no data fingerprint) and
++//! go on writing (`gpu_i14.rs`, `ckpt_513_kept_before_k5`): its first checkpoint replaces `punct.ck`, the copy stays.
++
++use crate::fs::{self, Kind};
++use crate::shell::punct_control as pc;
++use alloc::format;
++use alloc::string::String;
++use alloc::vec;
++use alloc::vec::Vec;
++use cyber_crypto::{sha2::Sha256, Digest};
++
++const P: &str = "antrenare punct-pastreaza";
++/// Bytes read and written at a time.
++const BLOCK: usize = 4 << 20;
++/// Free space kept on the disk beyond the copy.
++const SPARE: u64 = 256 << 20;
++
++/// The keep folder of the checkpoint `ckpt` (`<its folder>-pastrat`) and the copy's path for step `step`.
++pub fn copy_path(ckpt: &str, step: usize) -> String {
++    let dir = ckpt.rsplit_once('/').map_or("", |(d, _)| d);
++    format!("{}-pastrat/punct-pas-{}.ck", dir, step)
++}
++
++/// The step written in the checkpoint's head.
++fn step_of(h: &pc::Head) -> Result<usize, String> {
++    h.get("pas").and_then(|x| x.parse::<usize>().ok()).filter(|n| *n > 0).ok_or_else(|| String::from("antetul nu spune pasul"))
++}
++
++/// The copy of `ckpt` kept by `antrenare punct-pastreaza`, whole: the same size and the same SHA-256 read from both
++/// files now. `Ok((copy, sha))`; `Err` = why not. Reads only (~15 s per GiB file on the workstation's disk).
++pub fn kept(ckpt: &str) -> Result<(String, String), String> {
++    let h = pc::head(ckpt)?;
++    let copy = copy_path(ckpt, step_of(&h)?);
++    let a = fs::size(ckpt).map_err(|e| format!("{}: {}", ckpt, e.message()))?;
++    let b = fs::size(&copy).map_err(|e| format!("nicio copie pastrata {} ({})", copy, e.message()))?;
++    if a != b {
++        return Err(format!("copia {} are {} octeti, punctul {}", copy, b, a));
++    }
++    let (sa, sb) = (pc::file_sha(ckpt)?, pc::file_sha(&copy)?);
++    if sa != sb {
++        return Err(format!("copia {} are alt SHA-256 ({}...) decat punctul ({}...)", copy, &sb[..16], &sa[..16]));
++    }
++    Ok((copy, sa))
++}
++
++/// `antrenare punct-pastreaza`.
++pub fn command(args: &[&str]) -> Vec<String> {
++    if !args.is_empty() {
++        return vec![format!("folosire: {} (fara argumente: {} -> {})", P, crate::drivers::gpu_i14::CKPT_513_PATH, copy_path(crate::drivers::gpu_i14::CKPT_513_PATH, 0).replace("-0.ck", "-<N>.ck"))];
++    }
++    let src = if fs::size(crate::drivers::gpu_i14::CKPT_513_PATH).is_ok() { crate::drivers::gpu_i14::CKPT_513_PATH } else { crate::drivers::gpu_i14::CKPT_513_PATH_SIM };
++    let mut rows = Vec::new();
++    if let Err(e) = keep(src, &mut rows) {
++        rows.push(format!("{}: REFUZAT: {}", P, e));
++    }
++    rows
++}
++
++/// The copy itself; `Err` = why it stopped (the checkpoint is never touched).
++pub fn keep(src: &str, rows: &mut Vec<String>) -> Result<(), String> {
++    let e = |what: &str, x: fs::FsError| format!("{}: {}", what, x.message());
++    let on_disk = src.starts_with("/disk");
++    if on_disk && fs::kind("/disk/cyber.rw").is_err() {
++        return Err(String::from("/disk nu are cyber.rw (discul propriu nu e montat cu scriere); nimic scris"));
++    }
++    let h = pc::head(src).map_err(|x| format!("{}; nimic scris", x))?;
++    let step = step_of(&h)?;
++    let size = fs::size(src).map_err(|x| e(src, x))?;
++    let to = copy_path(src, step);
++    let dir = to.rsplit_once('/').map_or("", |(d, _)| d);
++    // A copy already there: the same bytes = nothing to do; other bytes = never written over.
++    if fs::kind(&to).is_ok() {
++        return match kept(src) {
++            Ok((_, sha)) => {
++                rows.push(format!("{}: DEJA PASTRAT: {} = {} (pasul {}, {} octeti, sha256 {}); nimic scris", P, to, src, step, size, sha));
++                Ok(())
++            }
++            Err(why) => Err(format!("{} exista si nu e copia punctului de acum ({}); nu scriu peste ea, nimic scris", to, why)),
++        };
++    }
++    if let Ok(Some((_, free))) = fs::space(src) {
++        if free < size.saturating_add(SPARE) {
++            return Err(format!("pe disc sunt liberi {} MiB, copia cere {} MiB (+{} MiB rezerva); nimic scris", free >> 20, size >> 20, SPARE >> 20));
++        }
++    }
++    fs::create_dirs(dir).map_err(|x| e(dir, x))?;
++    let tmp = format!("{}.tmp", to);
++    if fs::kind(&tmp).is_ok() {
++        fs::remove(&tmp).map_err(|x| e(&tmp, x))?;
++    }
++    fs::create(&tmp, Kind::File).map_err(|x| e(&tmp, x))?;
++    let t0 = crate::time::since_boot_us().unwrap_or(0);
++    let mut hs = Sha256::new();
++    let mut buf = vec![0u8; BLOCK];
++    let mut at = 0u64;
++    while at < size {
++        let want = core::cmp::min(BLOCK as u64, size - at) as usize;
++        let got = match fs::read(src, at, &mut buf[..want]) {
++            Ok(0) | Err(_) => {
++                let _ = fs::remove(&tmp);
++                return Err(format!("{}: citire oprita la {} din {} octeti; copia stearsa, punctul neatins", src, at, size));
++            }
++            Ok(n) => n,
++        };
++        hs.update(&buf[..got]);
++        match fs::write(&tmp, at, &buf[..got]) {
++            Ok(n) if n == got => {}
++            _ => {
++                let _ = fs::remove(&tmp);
++                return Err(format!("{}: discul nu a primit tot blocul la {} (plin?); copia stearsa, punctul neatins", tmp, at));
++            }
++        }
++        at += got as u64;
++    }
++    let mut sum = [0u8; 32];
++    hs.finish_into(&mut sum);
++    let read_sha: String = sum.iter().map(|b| format!("{:02x}", b)).collect();
++    if on_disk {
++        fs::flush("/disk").map_err(|x| e("golirea discului", x))?;
++    }
++    fs::rename(&tmp, &to).map_err(|x| e(&to, x))?;
++    if on_disk {
++        fs::flush("/disk").map_err(|x| e("golirea discului", x))?;
++    }
++    // Read back whole, from the disk, against the checkpoint read again (it is not written by anything in between).
++    match kept(src) {
++        Ok((_, sha)) if sha == read_sha => {
++            let ms = crate::time::since_boot_us().unwrap_or(0).saturating_sub(t0) / 1000;
++            rows.push(format!("{}: PASTRAT: {} -> {} (pasul {}, {} octeti, sha256 {}), recitit intreg, in {} ms; punctul neatins", P, src, to, step, size, sha, ms));
++            Ok(())
++        }
++        Ok((_, sha)) => Err(format!("punctul s-a schimbat in timpul copiei (citit {}..., acum {}...); copia {} ramane, de verificat", &read_sha[..16], &sha[..16], to)),
++        Err(why) => Err(format!("copia recitita nu e punctul: {}; copia {} ramane, de verificat (nu e folosita la reluare)", why, to)),
++    }
++}
++
++/// Boot test (no board): the copy of a small checkpoint is whole and kept; the checkpoint is byte for byte unchanged; a
++/// second copy writes nothing; a copy with other bytes is refused and not written over; `kept` sees a changed copy.
++#[cfg(feature = "qemu-test")]
++pub fn self_test() {
++    const DIR: &str = "/punct-pastreaza-proba"; // not under /tmp: the boot test makes /tmp itself later
++    let path = format!("{}/punct.ck", DIR);
++    fs::create_dirs(DIR).expect("pastreaza: dosarul");
++    let ck = pc::Checkpoint {
++        meta: vec![(String::from("fel"), String::from("proba")), (String::from("pas"), String::from("7"))],
++        tensors: vec![(String::from("greutati"), vec![1.0f32, 2.0, f32::NAN])],
++    };
++    pc::save_with(&path, &ck, crate::fs::bucati::CHUNK_MAX).expect("pastreaza: punctul");
++    let before = pc::file_sha(&path).expect("pastreaza: sha");
++    let mut rows = Vec::new();
++    keep(&path, &mut rows).expect("pastreaza: copia");
++    assert!(rows.last().is_some_and(|r| r.contains("PASTRAT:")), "pastreaza: {:?}", rows);
++    assert_eq!(pc::file_sha(&path).ok().as_deref(), Some(before.as_str()), "pastreaza: punctul s-a schimbat");
++    let copy = copy_path(&path, 7);
++    assert_eq!(kept(&path).map(|(c, s)| (c, s == before)), Ok((copy.clone(), true)), "pastreaza: kept");
++    rows.clear();
++    keep(&path, &mut rows).expect("pastreaza: a doua oara");
++    assert!(rows.last().is_some_and(|r| r.contains("DEJA PASTRAT")), "pastreaza: {:?}", rows);
++    // Another copy under the same name: refused, not written over.
++    let _ = fs::truncate(&copy, 3);
++    assert!(kept(&path).is_err(), "pastreaza: copia scurtata e luata drept buna");
++    assert!(keep(&path, &mut rows).is_err_and(|e| e.contains("nu scriu peste ea")), "pastreaza: copia straina rescrisa");
++    assert_eq!(fs::size(&copy).ok(), Some(3), "pastreaza: copia straina atinsa");
++    for d in [DIR, copy.rsplit_once('/').map_or("", |(d, _)| d)] {
++        for (n, _) in fs::list(d).unwrap_or_default() {
++            let _ = fs::remove(&format!("{}/{}", d, n));
++        }
++        let _ = fs::remove(d);
++    }
++    crate::info!("test: antrenare punct-pastreaza (R35-5): copia intreaga, recitita, punctul neatins, nimic scris peste o copie straina OK");
++}
+diff --git a/kernel/src/shell/auto.rs b/kernel/src/shell/auto.rs
+index 44f5b392..9256ae40 100644
+--- a/kernel/src/shell/auto.rs
++++ b/kernel/src/shell/auto.rs
+@@ -689,6 +689,8 @@ pub fn allowed(line: &str) -> Result<(), &'static str> {
+         ["antrenare", "copiaza-pachet", name] if super::antrenare_copiaza_pachet::is_name(name) => Ok(()),
+         ["antrenare", "model-513"] => Ok(()),
+         ["antrenare", "punct-513"] => Ok(()),
++        // R35-5 (e25-revizie-os): reads punct.ck, writes only its copy in punct-513-pastrat/ (never over another file).
++        ["antrenare", "punct-pastreaza"] => Ok(()),
+         // P6-537 (C-201, the centre 18 Dec 07:58): writes only under /usb/kgr-din-os, never over another file.
+         ["antrenare", "model-pe-stick", rest @ ..] if super::antrenare_pe_stick::steps(rest).is_some() => Ok(()),
+         ["antrenare", "model-pe-stick", ..] => Err("in lista doar `antrenare model-pe-stick` sau cu pasii modelelor: `antrenare model-pe-stick 32990 66480`"),
+diff --git a/kernel/src/shell/mod.rs b/kernel/src/shell/mod.rs
+index a060e8fb..d2d7df43 100644
+--- a/kernel/src/shell/mod.rs
++++ b/kernel/src/shell/mod.rs
+@@ -25,6 +25,7 @@ pub mod antrenare_date_w2;
+ pub mod antrenare_copiaza_date;
+ pub mod antrenare_copiaza_pachet;
+ pub mod antrenare_model513;
++pub mod antrenare_punct_pastreaza; // R35-5 (e25-revizie-os): a whole copy of the night's checkpoint before a run writes over it
+ pub mod reluare; // P6-459 (C-198 3.2): resume after a cut, stay on, rotation of the models
+ pub mod agentplaca;
+ pub mod auto;
+@@ -333,6 +334,8 @@ fn dispatch(line: &str) -> bool {
+             ["model-pe-stick", rest @ ..] => antrenare_pe_stick::command(rest).iter().for_each(|r| out!("{}\n", r)),
+             // P6-444 (C-197 note 13 Dec 04:15): the last #513 checkpoint at a glance (step, SHA-256), also in the list.
+             ["punct-513"] => antrenare_model513::punct_513().iter().for_each(|r| out!("{}\n", r)),
++            // R35-5 (e25-revizie-os, C-210 note 26 Dec 10:16 (4 b)): punct.ck copied whole to punct-513-pastrat/, never touched.
++            ["punct-pastreaza", rest @ ..] => antrenare_punct_pastreaza::command(rest).iter().for_each(|r| out!("{}\n", r)),
+             // P6-471 (C-201 p.1 a): the list's agreement that the next run of another row may write over the checkpoint.
+             // P6-623 (R31-1): an unfinished checkpoint without its model only with its step named.
+             ["punct-nou"] => antrenare_model513::punct_nou(None).iter().for_each(|r| out!("{}\n", r)),

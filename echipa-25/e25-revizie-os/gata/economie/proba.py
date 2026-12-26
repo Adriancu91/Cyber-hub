@@ -6,9 +6,9 @@ It never writes to the stick, never starts anything, never touches keys.
 
   python3 proba.py --hub <hub clone> --os <OS clone> <commit>[:<labels>] [<commit>[:<labels>] ...]
                    [--pe <commit>] [--ceas N] [--ore-max N] [--reia N] [--raport-pana AAAAMMZZ-HHMM]
-                   [--fara-punct] [--permite <word>]
+                   [--fara-punct] [--pastreaza] [--permite <word>]
 
-  <commit>            the commit of a "CERERE DE PROBA:" line in stare/cyber-universe.md (7+ hex characters);
+  <commit>[#N]        the commit of a "CERERE DE PROBA:" line (#N: its N-th request, when one commit has several, R35-3) in stare/cyber-universe.md (7+ hex characters);
                       the newest version of that file in the hub's history that still has the request is used
   :<labels>           the rows wanted, comma separated: the request's own labels `(r)`, `(b)`, `(M)` ... or, when the
                       request has no labels, their order 1, 2, ...; without labels: every row of the request
@@ -19,6 +19,8 @@ It never writes to the stick, never starts anything, never touches keys.
   --reia N            resumes after a cut (`reia N`)
   --raport-pana T     use only the hub's reports up to that time (to replay what the tool would have said then)
   --fara-punct        without `antrenare punct-513` first and last
+  --pastreaza         `antrenare punct-pastreaza` right after the first `antrenare punct-513` (R35-5; only on an OS
+                      that has the command)
   --permite <word>    lets one stopped word through (printed as PERMIS DE MANA); only with a decision of the centre
 
 Exit code: 0 = the list is ready (the manual checks are still printed); 1 = refused (each reason printed);
@@ -66,13 +68,17 @@ def chunks(text):
         stop = re.search(r"\n(#|GATA DE TEST)", text[m.end():end])
         if stop:
             end = m.end() + stop.start()
-        out.setdefault(m.group(1)[:7], text[m.start():end])
+        # R35-3 (e25-revizie-os, trecerea 35): one commit may carry two requests (`9cc7bec`: P626b, then P626); before,
+        # the second was dropped without a word. Every request of a commit is kept, in the file's order.
+        out.setdefault(m.group(1)[:7], []).append(text[m.start():end])
     return out
 
 
 def find_request(hub, commit):
     """(hub version, text) of the newest state file that has the request of `commit`."""
-    c7 = commit[:7]
+    c7, _, nth = commit.partition("#")
+    c7 = c7[:7]
+    nth = int(nth) if nth.isdigit() and int(nth) > 0 else 1
     revs = git(hub, "log", "--format=%H", "-n", "400", "--", STATE).stdout.decode().split()
     if not revs:
         die("%s nu are istorie in hub" % STATE)
@@ -82,7 +88,11 @@ def find_request(hub, commit):
             continue
         found = chunks(t.stdout.decode("utf-8", "replace")).get(c7)
         if found:
-            return rev[:9], found
+            if len(found) > 1:
+                print("proba: NOTA (R35-3): %s are %d cereri in %s; o iau pe a %d-a (`%s#N` alege alta)" % (c7, len(found), STATE, min(nth, len(found)), c7))
+            if nth > len(found):
+                die("%s are doar %d cereri" % (c7, len(found)))
+            return rev[:9], found[nth - 1]
     die("nu gasesc `CERERE DE PROBĂ: %s` in ultimele 400 de versiuni ale %s" % (c7, STATE))
 
 
@@ -282,6 +292,14 @@ def resumed_row(hub, until, probe=None):
     return None
 
 
+# R35-1 (e25-revizie-os, trecerea 35): the words that change neither the board's arch nor any argument of
+# gpu_i14.rs ckpt_513_signature nor its suffixes (adunare, marit, loturi diferite, ferestre pachet, bucati, dupa bucati,
+# amprenta datelor): on the board the arch is train::M513 whatever `--p-impaturit` says (its arch branch is SIMULARE
+# only), and `--zone-comune --greutati-o-data --fara-zone-moarte` already resumed the A2 checkpoint on the board (L3-B,
+# ciclu-auto-20261226-0447, written without them).
+NOT_IN_SIG = ("--nefinit-unde", "--garda-scara", "--p-impaturit", "--zone-comune", "--greutati-o-data", "--fara-zone-moarte")
+
+
 def sig_words(row):
     """R30-1: the row without the words that are not in the checkpoint's signature (gpu_i14.rs ckpt_513_signature):
     `--nefinit-unde`, `--scara-513 S` (R12-2) and `--garda-scara` (P6-616: the guard's S goes into the checkpoint as its
@@ -293,10 +311,27 @@ def sig_words(row):
         if ws[i] == "--scara-513":
             i += 2
             continue
-        if ws[i] not in ("--nefinit-unde", "--garda-scara"):
+        if ws[i] not in NOT_IN_SIG:
             out.append(ws[i])
         i += 1
     return " ".join(out)
+
+
+def before_k5_report(hub, until):
+    """R35-2: the stamp of the newest report whose run looked at punct.ck (not punct-proba.ck), when that run found it
+    without the data fingerprint (R14-1's row); None when the newest such report resumed or wrote a fingerprinted point."""
+    for stamp, path in reversed(report_names(hub, until)):
+        with open(path, encoding="utf-8", errors="replace") as f:
+            t = f.read()
+        if "punct-513/punct.ck" not in t:
+            continue
+        if "fara amprenta datelor (scris inainte de K5)" in t:
+            return stamp
+        if "REIAU de la punctul din /disk/antrenare/punct-513/punct.ck" in t:
+            return None
+        if "punct de control dupa pasul" in t and "punct-proba.ck" not in t:
+            return None
+    return None
 
 
 def tail(row):
@@ -310,6 +345,7 @@ def main(argv):
     hub = osrepo = pe = until = None
     ceas = ore = reia = None
     punct = True
+    keep_copy = False  # R35-5: `antrenare punct-pastreaza` after the first `antrenare punct-513`
     allow = []
     wants = []
     i = 0
@@ -346,8 +382,12 @@ def main(argv):
             punct = False
             i += 1
             continue
+        if a == "--pastreaza":
+            keep_copy = True
+            i += 1
+            continue
         # R27-1: a label may carry a dash, `3c7a01a:Z-R3` (R24-1 reads `(Z-R3)` in the request); before, it was refused here.
-        m = re.fullmatch(r"([0-9a-f]{7,40})(?::([A-Za-z0-9,-]+))?", a)
+        m = re.fullmatch(r"([0-9a-f]{7,40}(?:#[1-9])?)(?::([A-Za-z0-9,-]+))?", a)
         if not m:
             die("argument necunoscut: %s" % a)
         wants.append((m.group(1), [x for x in (m.group(2) or "").split(",") if x]))
@@ -380,7 +420,7 @@ def main(argv):
             got = [r for ll, r in have if ll == l]
             if not got:
                 die("cererea %s nu are randul (%s); are: %s" % (c[:7], l, ", ".join("(%s)" % n for n in names)))
-            rows.append(("%s:%s" % (c[:7], l), got[0]))
+            rows.append(("%s:%s" % (c.partition("#")[0][:7] + (("#" + c.partition("#")[2]) if "#" in c else ""), l), got[0]))
     # 2. the clock
     if len(clocks) > 1:
         refused.append("cererile cer ceasuri diferite: %s" % ", ".join("ceas " + x for x in sorted(clocks)))
@@ -392,7 +432,7 @@ def main(argv):
     if ceas is None:
         die("nicio cerere nu spune `ceas N`: da --ceas N")
 
-    pe = pe or wants[-1][0]
+    pe = pe or wants[-1][0].partition("#")[0]
     full, tree = os_sources(osrepo, pe)
     print("proba: regulile listei din versiunea de pe stick %s (ciclu.rs, auto.rs, verifica-rand.py de acolo)" % full[:9])
     max_min = const(tree, "kernel/src/shell/auto.rs", "MAX_MINUTES")
@@ -419,7 +459,13 @@ def main(argv):
             refused.append("`reia %s`: intre 1 si %d" % (reia, max_res))
     commands = [r for _, r in rows]
     if punct and commands:
-        commands = ["antrenare punct-513"] + commands + ["antrenare punct-513"]
+        commands = ["antrenare punct-513"] + (["antrenare punct-pastreaza"] if keep_copy else []) + commands + ["antrenare punct-513"]
+    elif keep_copy:
+        commands = ["antrenare punct-pastreaza"] + commands
+    # R35-5: the command exists only in an OS with the repair (its own file in kernel/src/shell/).
+    has_keep = git(osrepo, "cat-file", "-e", "%s:kernel/src/shell/antrenare_punct_pastreaza.rs" % full, check=False).returncode == 0
+    if keep_copy and not has_keep:
+        refused.append("`antrenare punct-pastreaza` (R35-5) nu exista in OS-ul de pe stick (%s): lista ar fi refuzata la citire" % full[:9])
     lines = settings + commands
     boards = sum(1 for r in commands if r.startswith("test-placa"))
     if boards > max_boards:
@@ -445,6 +491,15 @@ def main(argv):
                 n_steps = int(ws[ws.index("--pasi-513") + 1])
             except (ValueError, IndexError):
                 n_steps = None
+            # R35-2 (e25-revizie-os, trecerea 35): a writing run (no `--nefinit-unde`) never takes a checkpoint from before
+            # K5 (gpu_i14.rs ckpt_513_find: `before_k5_ok` = nf_where); a `--faza-bucati` row on the token phase is then
+            # REFUSED before its first step (the `after_k > 0` branch), so the night's row cannot resume such a point.
+            if n_steps is not None and n_steps > no_ckpt_max and "--faza-bucati" in ws:
+                k5 = before_k5_report(hub, until)
+                if k5 is not None and keep_copy and has_keep:
+                    notes.append("punctul de pe disc e fara amprenta (raportul %s): randul il reia doar cu copia facuta de `antrenare punct-pastreaza` inaintea lui (R35-5); primul lui punct inlocuieste punct.ck, copia ramane in punct-513-pastrat/ (R35-2)" % k5)
+                elif k5 is not None:
+                    refused.append("`%s`: punctul de pe disc e fara amprenta datelor (K5; raportul %s: `PRIMIT DOAR pentru --nefinit-unde`): un rand care scrie puncte NU il reia; pe placa: `trecerea la simboluri (P6-519 pasul 4) REFUZATA inainte de primul pas`, nimic trimis (R35-2)" % (l[:60], k5))
             if n_steps is not None and n_steps > no_ckpt_max:
                 if "punct.ck" in allow:
                     notes.append("PERMIS DE MANA: `--pasi-513 %d` > %d: NU e proba, punctele se scriu in punct.ck (R31-2)" % (n_steps, no_ckpt_max))
@@ -541,7 +596,7 @@ def main(argv):
     print("----- teste.txt (inceput; sfarsit de rand LF) -----")
     sys.stdout.write(text)
     print("----- teste.txt (sfarsit): %d octeti, sha256 %s -----" % (len(data), hashlib.sha256(data).hexdigest()))
-    for n in notes:
+    for n in dict.fromkeys(notes):  # R35-4: one line per note (a row with two notes printed them twice)
         print("NOTA: " + n)
     print()
     print("De verificat cu mana, in acelasi pas cu scrierea pe stick:")

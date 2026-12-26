@@ -77,3 +77,11 @@ nu știe dacă o cerere vrea liste separate (ex. M-1 și M-2, „fiecare cu `cea
 ## Trecerea 33 (2026-12-26): cererea `bc5d60d` (R8P)
 - `python3 -I proba.py --hub <hub> --os <OS> bc5d60d --ceas 30` (și `--pe b0448213`) → ambele rânduri PRIMITE, `GATA`; lista `PROBA-bc5d60d.txt` (404 octeți, sha256 `d19661cb19a9dbc1…`). Fără schimbări în unealtă.
 - Testele: `python3 -I teste/test_proba.py <OS> bc5d60d bc5d60d bc5d60d bc5d60d bc5d60d` → **30 / 30** (înainte `cargo fetch` în `kernel/`).
+
+## Trecerea 35 (2026-12-26): patru reparații (`NOAPTE-9cc7bec.md`)
+- **R35-1:** `--p-impaturit --zone-comune --greutati-o-data --fara-zone-moarte` sunt acum în afara semnăturii, ca `--nefinit-unde` și `--garda-scara`. Fără asta, P626b era refuzat greșit la R10-1.
+- **R35-2:** un rând care scrie (peste 26.000 de pași, `--faza-bucati`, fără `--nefinit-unde`) e refuzat când cel mai nou raport care a citit `punct.ck` spune „fara amprenta datelor (scris inainte de K5)”. Pe placă ar fi „trecerea la simboluri … REFUZATA”. Cu `--pastreaza`, pe un OS cu R35-5, rămâne doar o notă.
+- **R35-3:** `<commit>#N` alege cererea N a unui commit cu mai multe cereri (`9cc7bec` are două). Unealta scrie o NOTĂ când un commit are mai multe; înainte o lua doar pe prima, fără niciun cuvânt.
+- **R35-4:** fiecare notă se tipărește o singură dată.
+- **`--pastreaza`:** pune `antrenare punct-pastreaza` după primul `antrenare punct-513`. Pe un OS fără comandă: refuz.
+- Testele: `R35_PE=<commit OS cu R35-5> python3 -I teste/test_proba.py <os> 9cc7becb 9cc7becb 9cc7becb 9cc7becb 9cc7becb` → **37 / 37**. Cu unealta de ieri pică 31, 31b, 32 și 33.

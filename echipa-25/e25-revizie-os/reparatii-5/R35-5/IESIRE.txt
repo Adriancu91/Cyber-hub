@@ -1,0 +1,25 @@
+DA  azi: randul noptii fara copie
+     -> REFUZAT trecerea la simboluri: fara amprenta datelor (scris inainte de K5): nu se reia
+DA  azi: P626b (--nefinit-unde) neschimbat
+     -> REIAU din 88000 (nimic scris)
+DA  azi: randul noptii cu o copie pusa de mana
+     -> REFUZAT trecerea la simboluri: fara amprenta datelor (scris inainte de K5): nu se reia
+DA  reparat: randul noptii fara copie
+     -> REFUZAT trecerea la simboluri: fara amprenta datelor (scris inainte de K5): nu se reia
+DA  reparat: P626b (--nefinit-unde) neschimbat
+     -> REIAU din 88000 (nimic scris)
+DA  reparat: antrenare punct-pastreaza
+     -> PASTRAT
+DA  reparat: punct.ck neatins de copie
+     -> neatins
+DA  reparat: a doua copie nu scrie nimic
+     -> DEJA PASTRAT (scrieri 2)
+DA  reparat: randul noptii cu copia
+     -> REIAU din 88000 (scrie punct.ck la 92000, copia /disk/antrenare/punct-513-pastrat/punct-pas-88000.ck)
+DA  reparat: copia cu alt octet nu e primita
+     -> REFUZAT trecerea la simboluri: fara amprenta datelor (scris inainte de K5): nu se reia
+DA  reparat: copia straina nu e rescrisa
+     -> REFUZAT: exista si nu e copia; nu scriu peste ea neatinsa
+DA  reparat: alt rand, cu copie
+     -> REFUZAT trecerea la simboluri: al altui rand
+TOATE TREC

@@ -1,4 +1,4 @@
-# test_proba.py /home/claude/os ca7f5cf9 x5 (trecerea 31, 2026-12-25): 30 / 30
+# test_proba.py /home/claude/os 9cc7becb x5, R35_PE=28621818 (9cc7becb + R35-5, local) (trecerea 35, 2026-12-26): 37 / 37
 DA   1 etichete, din istoria hub-ului, fara pachet cerut -> lista exacta (cod 0)
 DA   2 aceeasi lista pe pachetul cu bucati -> refuz dinainte (cod 1)
 DA   3 fara ceas -> eroare (cod 2)
@@ -16,6 +16,13 @@ DA   26 `ore-max 1` pe un rand de 170.000 de pasi: nota ca lista se inchide si r
 DA   27 nefinit dupa o proba reluata din punct-proba.ck: se compara cu raportul lui punct.ck (R30-1) (cod 0)
 DA   28 ... si un rand cu alti pasi tot e refuzat (R30-1 nu slabeste R10-1) (cod 1)
 DA   29 `--garda-scara --nefinit-unde` = randul reluat + doua cuvinte; `ore-max 1`: niciun punct scris (R30-1, R30-2) (cod 0)
+DA   31 doua cereri pe acelasi commit: implicit prima + nota; `#2` = a doua (R35-3) (cod 0)
+DA   31b ... fara `#`: prima, cu nota (cod 0)
+DA   32 nefinit cu economiile + --p-impaturit = randul reluat (cuvinte in afara semnaturii) (R35-1) (cod 0)
+DA   33 randul noptii care scrie puncte, pe un punct fara amprenta -> refuz chiar cu --permite (R35-2) (cod 1)
+DA   33b ... fara raportul K5: doar notele R31-2 (cod 0)
+DA   34 --pastreaza pe OS-ul cu R35-5: randul noptii primit, cu nota (R35-5) (cod 0)
+DA   35 --pastreaza pe OS-ul de azi -> refuz (comanda nu exista) (cod 1)
 DA   12 cerere fara rand -> eroare (cod 2)
 DA   13 cinci teste pe placa -> refuz (cel mult 4) (cod 1)
 DA   14 eticheta lipsa -> eroare cu etichetele cererii (cod 2)

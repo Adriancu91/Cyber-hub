@@ -1,0 +1,54 @@
+# trecerea 35 (2026-12-26): unealta proba pe 9cc7bec. A) o singura pornire (recomandata): P626 (martor + paza) intai, apoi P626b
+$ python3 -I proba.py --hub <hub> --os <os> 9cc7bec#2 9cc7bec#1 --ore-max 2 --permite --punct-513 --pe 9cc7bec
+proba: cererile din hub (f745a8fc6)
+proba: NOTA (R35-3): 9cc7bec are 2 cereri in stare/cyber-universe.md; o iau pe a 2-a (`9cc7bec#N` alege alta)
+  9cc7bec (din stare/cyber-universe.md la d70932c3c): C-210 rândul nopții (faza pe bucăți) cu economiile + paza pe două locuri, cu puncte
+proba: NOTA (R35-3): 9cc7bec are 2 cereri in stare/cyber-universe.md; o iau pe a 1-a (`9cc7bec#N` alege alta)
+  9cc7bec (din stare/cyber-universe.md la d70932c3c): C-210 nota 07:06, întâi: R-8 + R-3 în același rând, pe forma de noapte
+proba: regulile listei din versiunea de pe stick 9cc7becb7 (ciclu.rs, auto.rs, verifica-rand.py de acolo)
+  9cc7bec#2:1  PRIMIT de ciclu.rs
+  9cc7bec#2:2  PRIMIT de ciclu.rs
+  9cc7bec#1:1  PRIMIT de ciclu.rs
+proba: pachetul de pe disc dupa raportul rezultate/os-automat/2026-12-26/ciclu-auto-20261226-0447.txt: reteta 1, faza pe bucati 7296 s, start_f32 98c154eb04181477...
+proba: (9cc7bec#1:1) = randul reluat in raportul 20261226-0447 + `--nefinit-unde` (coada de la `--lot-513`, R10-1)
+
+----- teste.txt (inceput; sfarsit de rand LF) -----
+ceas 30
+ore-max 2
+antrenare punct-513
+test-placa --baza --pas-q8-adunare-2 --viteza-513 --lot-513 6 --pasi-513 4000 --punct-513 2000 --rata-kronos --start-pachet --adunare-loturi-4 --ferestre-pachet --faza-bucati --zone-comune --greutati-o-data --fara-zone-moarte
+test-placa --baza --pas-q8-adunare-2 --viteza-513 --lot-513 6 --pasi-513 4000 --punct-513 2000 --rata-kronos --start-pachet --adunare-loturi-4 --ferestre-pachet --faza-bucati --zone-comune --greutati-o-data --fara-zone-moarte --garda-scara
+test-placa --baza --pas-q8-adunare-2 --viteza-513 --lot-513 6 --pasi-513 170000 --punct-513 4000 --rata-kronos --start-pachet --adunare-loturi-4 --ferestre-pachet --faza-bucati --zone-comune --greutati-o-data --fara-zone-moarte --p-impaturit --nefinit-unde
+antrenare punct-513
+----- teste.txt (sfarsit): 781 octeti, sha256 4c3ba7de9d600454845089cb508fdd11e67b653c4426bd21baa5c05eb0aed9fd -----
+NOTA: PERMIS DE MANA: `--punct-513` fara `--nefinit-unde` (randul scrie puncte de control pe disc)
+NOTA: `ore-max 2` va TAIA randul `test-placa --baza --pas-q8-adunare-2 --v...` dupa ~25555 pasi (numarati de la pasul de pornire; la un rand reluat, de la punct; pe placa, 25 dec, proba (b): 88.000 -> 97.927 intr-o ora) (oprirea de urgenta nivelul 1, lista INCHISA si redenumita); cu `--nefinit-unde` NU se scrie niciun punct de control: pe disc ramane punctul de la care s-a reluat, iar o a doua lista ar porni iar de la el, nu de unde s-a oprit; ultimul `antrenare punct-513` din lista nu ruleaza (R29-1, R30-2)
+
+De verificat cu mana, in acelasi pas cu scrierea pe stick:
+  [ ] versiunea de pe stick (D:\VERSIUNE) = 9cc7bec
+  [ ] laboratorul LIBER (laborator-ocupat.txt) si niciun job Kronos `in_lucru` (plan/coada.md al lui Kronos)
+  [ ] randul din registru (DECIZII.md / placa/COADA.md) scris, cu aprobarea care il acopera
+  [ ] teste.txt recitit de pe stick: aceiasi 781 octeti si acelasi sha256
+  [ ] pachetul de pe disc e cel de mai sus (niciun `copiaza-pachet` de la ultimul raport din hub)
+
+GATA: lista e buna dupa regulile de mai sus.
+
+# B) doua porniri, in ordinea cererilor
+$ ... 9cc7bec#1 --ore-max 2 --pe 9cc7bec
+----- teste.txt (inceput; sfarsit de rand LF) -----
+ceas 30
+ore-max 2
+antrenare punct-513
+test-placa --baza --pas-q8-adunare-2 --viteza-513 --lot-513 6 --pasi-513 170000 --punct-513 4000 --rata-kronos --start-pachet --adunare-loturi-4 --ferestre-pachet --faza-bucati --zone-comune --greutati-o-data --fara-zone-moarte --p-impaturit --nefinit-unde
+antrenare punct-513
+----- teste.txt (sfarsit): 315 octeti, sha256 84d7c580fe075a057db057c190605b8243657e32900d0bb0b9aaec4053ec6a0d -----
+GATA: lista e buna dupa regulile de mai sus.
+$ ... 9cc7bec#2 --permite --punct-513 --pe 9cc7bec
+----- teste.txt (inceput; sfarsit de rand LF) -----
+ceas 30
+antrenare punct-513
+test-placa --baza --pas-q8-adunare-2 --viteza-513 --lot-513 6 --pasi-513 4000 --punct-513 2000 --rata-kronos --start-pachet --adunare-loturi-4 --ferestre-pachet --faza-bucati --zone-comune --greutati-o-data --fara-zone-moarte
+test-placa --baza --pas-q8-adunare-2 --viteza-513 --lot-513 6 --pasi-513 4000 --punct-513 2000 --rata-kronos --start-pachet --adunare-loturi-4 --ferestre-pachet --faza-bucati --zone-comune --greutati-o-data --fara-zone-moarte --garda-scara
+antrenare punct-513
+----- teste.txt (sfarsit): 514 octeti, sha256 2da3add8387f3c62b5f8639eb099ee4a1652f0d1675b791aa95b86cc4a05b873 -----
+GATA: lista e buna dupa regulile de mai sus.

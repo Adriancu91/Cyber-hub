@@ -782,3 +782,18 @@ Predicțiile: 1 DA, 2 DA, 3 DA, 4 DA, 5 parțial (`ceas 40`, nu 30; ~20 min, nu 
 
 ### Primele 10, acum
 1. **R31-1** (legat în `main` ca P6-623, neprobat pe placă) · 2. **R6-1** · 3. **R5-3** · apoi R5-2, SC-2, R6-2, R6-3, R17-1, R18-1, R19-1. (R34-1 e mărunt, în afara celor 10.)
+
+## Trecerea 35 — 2026-12-26 ~11:30 (OS `main` = `9cc7becb`; nota centrului 26 dec 10:16, cererile `9cc7bec`: P626b, P626, noaptea A2 reluată)
+Răspunsul întreg: `NOAPTE-9cc7bec.md`. Predicția: `PREDICTIE-35.md`. P6-626 nu adaugă nicio scriere (un rând de raport + citiri în `antrenare punct-513`).
+- (1) P626b, cu `--nefinit-unde`: nimic scris în `punct-513/`. Singurele scrieri sunt la r. 21197 / 21221, sub `ckpt_at`, care cere `!nf_where` (r. 18798). R10-1 refuză înaintea pazei acordului. `--p-impaturit` nu intră în semnătură, deci se reia — sigur.
+- (2) P626: probă, deci doar `punct-proba.ck` (r. 18357–18358). La o probă nu se cheamă `ckpt_513_guard`. Rândul cu paza pornește tot de la 1: găsește punctul terminat al martorului, „il rescriu” — sigur.
+- (3) O singură pornire: `PROBA-9cc7bec.txt`, 781 de octeți, `4c3ba7de…`, `ceas 30`, `ore-max 2`, P626 întâi, P626b la urmă (`ore-max` închide lista). Variantele cu două porniri au și ele sha.
+- (4a) Rândul nopții fără `--nefinit-unde` **nu reia** 88.000. E refuzat curat la `after_k > 0` (r. 18466): „fara amprenta datelor”. Nu pornește de la 1 și nu atinge punctul — sigur, și pe raportul `0447`.
+- (4b) Azi nu există niciun rând de listă care copiază punctul (sigur). **R35-5** în `reparatii-5/R35-5/`: `antrenare punct-pastreaza` + primirea îngustă cu copia; `git apply --check` și `cargo check` trec; modelul trece 12 / 12.
+- (4c) Reluarea după `ore-max` cu cheile pazei: probabil merge, dar n-a fost văzută nici în QEMU, nici pe placă.
+- (4d) Încă nevăzute: R35-5; refacerea pe două locuri la NaN-ul de la 90.290 (înainte de 92.000); paza + economiile + R-8 cu trimiterea înainte pe simboluri; puncte cu chei.
+- Unealta: R35-1 (cuvintele din afara semnăturii), R35-2 (rândul nopții pe un punct fără amprentă), R35-3 (două cereri pe un commit), R35-4 (notele dublate). 37 / 37; cu unealta de ieri pică 4.
+Predicțiile: 1 DA, 2 DA, 3 (rândul cu paza de la zero) DA, 4 DA (`ceas 30` ajunge, R28-1), 5 DA, 6 DA, 7 probabil (nevăzut), 8 DA.
+
+### Primele 10, acum
+1. **R35-5** (fără el noaptea A2 nu poate porni din 88.000) · 2. **R31-1** (legat ca P6-623, neprobat pe placă) · 3. **R6-1** · 4. **R5-3** · apoi R5-2, SC-2, R6-2, R6-3, R17-1, R18-1.
