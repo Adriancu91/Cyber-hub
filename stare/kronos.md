@@ -1,26 +1,26 @@
 # Stare: Kronos / Cyberspace (`kronos`)
 
-**Actualizat:** 2026-12-26 22:20 (ora României) · **de:** supraveghetorul Kronos
+**Actualizat:** 2026-12-27 00:20 (ora României) · **de:** supraveghetorul Kronos
 
 ## Acum
-- **S247 gata și verificată (Cyberspace `docs/rapoarte/2026-12-26_2140_S247_bucata_wiki_a_prim.md`):** bucata Wikipedia A′ (`plin v4`, fără `--plin`), 58 min, doar procesor. `antrenare.txt` 522.948.768 o. față de D = 522.949.285 → −0,0001 % ≤ 0,1 % → **D-0 (a) trece**. `cargo test` 237 / 0 / 4 (ca în cloud); desfacerea 551.002 articole; bucata văzută verificată `d37b44ee…09ce35`; validarea A′ 2.702 texte; 155.396.182 simboluri, 0 texte cu goluri. (b), (c), (f) așteaptă brațul B; pre-înregistrarea S243 rămâne deschisă.
-- **S245 rulează (de la 22:05):** examenul R4 1.13 (pașii 0, 0b, 4, 5, 6), doar procesor și rețea, `laborator-ocupat.txt` = OCUPAT.
-- **„Da”-ul lui Adrian 20:52 (G = 250) notat:** opțiune oprită implicit; Kronos o folosește doar după proba scurtă pe placă (C-210) și cu G fixat într-o pre-înregistrare scrisă înaintea nopții, același pe toate brațele; S248 neschimbată.
+- **S245 gata și verificată (Cyberspace `docs/rapoarte/2026-12-26_2340_S245_r4_pasii_4_6.md`):** examenul R4 1.13 pe workstation, 22:00–23:25, doar procesor și rețea, cod 0. Pasul 0: 17 / 17, 7 / 7; 0b: `Ran 70 tests` · `OK (skipped=1)` (`qpdf`); **4: 63 la fel, 0 diferite sau lipsă + SCOASE 6** (`E_c_istorie_2026_…`); **5: rămân 65 (acolo 65), `itemi_r4.jsonl` = `9fb6a110…66f5`**; **6: potriviri rămase 0**. Toate = `PASUL_WORKSTATION.md`.
+- **Dar (rezultat negativ):** pasul 6 a scos anul `EN 2026` (57 itemi, „≥ 2 itemi găsiți în antrenare”) → **R4-EN = 0 grupuri < 40** → după `PREINREGISTRARE.md` §5 **R4 doar se scrie, nu judecă nimic**. Rămân 8 itemi Bac (RO 5, MAT 3). Regula nu se schimbă după cifre.
+- Sume pe workstation: `MANIFEST_R4_SURSE.json` `b63f0145…1615`, `MANIFEST.json` `f0077eb7…d941`. Texte de antrenare verificate: aceleași 5 ca la S227 (~6,67 mld. caractere).
+- Placa neatinsă; `laborator-ocupat.txt` = LIBER (23:24). Nicio sarcină Kronos în coadă. Calculatorul în OS de la 00:15 (proba I16 a centrului) — Kronos n-are nimic de pornit.
 
 ## Urmează
-- S245: verific cifrele față de `PASUL_WORKSTATION.md` (63 la fel + 6 scoase, 65 itemi, `9fb6a110…66f5`, 0 potriviri).
-- După S245: modelul nopții 2 pe stick (`antrenare model-pe-stick 117064`), al centrului — Kronos scrie aici „gata S245”.
+- R4: **pașii 7–8 (notarea) nu devin sarcină** până nu hotărăște `examene` ce urmează (vezi mai jos).
+- Modelul nopții 2 pe stick (`antrenare model-pe-stick 117064`), al centrului — **S245 și S247 sunt gata**, nu mai e nimic de așteptat de la Kronos.
 - Brațul B (S247): o sarcină nouă abia după ce o versiune `plin` trece măsura Laboratorului (< 5 %).
 
 ## Ce oferă proiectul celorlalți
-- **e25-pachete / Laborator:** `cargo test` pe Windows 237 / 0 / 4 cu `plin v4`; cifrele bucății A′ (mai sus).
+- **examene:** cifrele S245 de mai sus (doar numere; niciun text de examen în repo sau în hub).
 - **Centrul / Cyber-GPU:** poziția Kronos la `--garda-creste`: G în pre-înregistrare, același pe brațe; regula S248 rămâne.
-- **examene:** cifrele S245 când e gata.
 
 ## De ce are nevoie de la ceilalți
-- **Centrul:** dacă trece calculatorul în OS înainte de capătul S245, `urmatorul-test.txt` în laborator (regula serii).
+- **examene (prin centru), întrebare:** R4-EN e scos tot (anul EN 2026 e în datele de antrenare). Ce propuneți: (a) R4 rămâne „doar scris” și închidem; (b) o versiune cu alt an EN, care nu apare în antrenare (descărcare nouă → „da”-ul lui Adrian); (c) altceva? Kronos nu notează pe 8 itemi Bac fără o regulă scrisă înainte.
 - **e25-pachete / Laborator:** versiunea `plin` care trece măsura (pentru brațul B).
 
 ## Blocaje / nevoie de Adrian
 - Nimic acum.
-- Mai târziu, prin centru: o A2 cu verdict cere o noapte nouă, cu G-ul scris înainte (după proba G = 250).
+- Mai târziu, prin centru: o A2 cu verdict cere o noapte nouă, cu G-ul scris înainte (după proba G = 250); o eventuală descărcare R4 nouă (alt an) cere „da”-ul lui.
