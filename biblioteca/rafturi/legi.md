@@ -115,3 +115,43 @@ Wikisource-legi: toate cele 62 de pagini **întregi** (sunt puține); întâi ce
 - **Pentru raft:** cele 12 pagini ale Republicii Moldova din Wikisource (1,57 MB marcaj) pot sta pe raftul separat „legi
   ale Republicii Moldova (istorice)”, cu anul scris, după aceleași reguli ca §4; nu intră în niciun set până nu recitesc
   legea în vigoare și până nu hotărăște Adrian.
+
+## 8. Raftul „legi istorice” din Wikisource RO (tura a douăzeci și cincea, 26 dec 2026, 16:55) — regulile și predicția, scrise ÎNAINTE de rulare
+Hotărârea: Î21 (a)+(b)+(c) (`HOTARARI.md`, 24 dec 20:40). Fără nicio aducere nouă: aceeași arhivă și aceleași două tabele
+ca rețeta `wikisource-ro` (pe TUF). Intrarea: `tv/texte.jsonl` scos de `texte_vechi` (`c2590b58…`, 12.689 de rânduri,
+MĂSURAT aici azi, la fel ca la rețeta `wikisource-ro`). Unealta nouă: `unelte/alege_legi` (doar alege și etichetează; nu
+schimbă niciun text). Curățarea: `curata_texte` (regulile `curatare` §1 + §2, `--limba-ro`, `--fara-note-goale`) plus o
+regulă proprie nouă, `--fara-coada-wiki` (0.4.0): la sfârșitul textului, titlurile de navigare ale sitului rămase fără
+text („Vezi și”, „Referințe”, „Legături externe”, „External Reference”, „Note de subsol”, „Note”, „Anexe” goale) și
+șirurile de trimiteri spre subpaginile-anexă; la început, rândul de navigare „Secțiunile documentului: …”.
+
+**Regulile `alege_legi` 0.1.0 (în ordine; primul motiv câștigă):**
+1. **Candidat:** o categorie din `Documente legislative`, `Documente constituționale`, `Constituții ale României`, `Legi`,
+   `Legi ale României`, `Legi ale Republicii Moldova`; sau titlul începe cu „Legea nr”, „Decretul”, „Constituția”, „Codul”,
+   „Hotărârea”, „Ordonanța”, „Regulamentul”, „Statutul”, „Înalt” (ca la §4); sau e o subpagină (`…/…`) a unui asemenea titlu.
+2. `LISTA` — subpagină `…/Anexa…` (liste de localități).
+3. `NERECUNOSCUT` — actele unei entități care nu e nici România, nici Republica Moldova (titlul are „Nistren”): nici
+   art. 9 al legii noastre, nici art. 8 al legii lor nu le acoperă.
+4. `PARTID_NECLAR` — actele unui partid (titlul are „Partid”, „PMR”, „PCR” sau „comuniștilor”) care nu trec regula
+   celor 70 de ani (`regula_70` ≠ `intra`); cele care trec rămân, cu eticheta `DELICAT` (Î21 b).
+5. `SCURT` — sub 100 de cuvinte (§4, regula 1).
+6. `FARA_DIACRITICE` — sub 20 de semne românești la mia de litere și fără ortografia veche: textul a fost bătut fără
+   diacritice; nu le pun eu la loc (punctul 5). Pragul: lângă cel al lui `ALTA_LIMBA` (10) și sub cel mai mic text bun văzut.
+7. **Raftul:** `md` („Basarabia și Republica Moldova”) dacă o categorie e `Republica Moldova`, `Legi ale Republicii Moldova`
+   sau `Basarabia`, ori titlul are „Republicii Moldova” sau numărul de legislatură al lor („-XI/”, „-XII/”, „-XIII/”,
+   „-XIV/”, „-XV/”, „-XV ”), ori primele 300 de semne ale textului au „Republica Moldova”, „Republicii Moldova”,
+   „R. Moldova”, „R.Moldova” sau „R.S.S. Moldova”; altfel `ro`.
+8. **Anul** (doar etichetă lângă text, textul nu se atinge): din titlu — întâi un an în paranteze, apoi primul an după
+   „din”, apoi un an după „/”, apoi primul an; altfel `publicare` a lui `texte_vechi`; altfel din tabelul mic
+   `retete/legi-istorice/ani.tsv` (anul citit de mine în antetul sau încheierea actului, cu locul); altfel `null`.
+9. `DELICAT` (etichetă, punctul 3): actele de partid care rămân, plus titlurile cu „Tribunalului Militar Excepțional”
+   (procesul din dec. 1989), „13/2017” (ordonanța abrogată după protestele din 2017), „funcționarea limbilor”.
+
+**Predicția (SOCOTIT pe probe de citire cu un martor Python, înainte de Rust):** 107 candidați = **30 `ro`** + **17 `md`**
++ 52 `LISTA` + 3 `FARA_DIACRITICE` (constituțiile din 1938, 1952, 1965) + 2 `SCURT` + 2 `PARTID_NECLAR` + 1 `NERECUNOSCUT`.
+`curata --dubluri` pe `md`: 0–2 (aceeași lege din 2001 în două forme). **Proba:** raftul `ro` are 30 de texte, deci se
+citesc toate (început, o fereastră din mijloc luată la întâmplare cu sămânța 20261226, sfârșit). **Regula de judecată:**
+≥ 27 / 30 curate → cer centrului „gata” (punctul 8); 24–26 → îndrept regula și repet; sub 24 → raftul rămâne în lucru.
+Știute dinainte ca riscuri: constituția din 1923 (36 la mie, parțial fără diacritice), Legea 59/1974 (în antet scrie
+„Nr. 58”: e așa în sursă, se numără „greșit”, nu se îndreaptă). Raftul `md` nu se predă azi (vezi §9, întrebarea despre
+copiile de pe portalul lor).
