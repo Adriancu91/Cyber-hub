@@ -13,3 +13,24 @@
 
 Cititorul de carduri e gol si a fost sarit, ceea ce nu e o eroare.
 
+2026-12-26 03:04 tura 6
+**Ce ruleaza:** lista automata e la pasul 2 din 3, testul de placa cu 170000 de pasi (raport in /usb/auto/raport-20261226-0253.txt). Nu ruleaza nicio alta lucrare. Calculatorul e pornit de aproximativ 11 minute.
+**Placa video:** temperatura 63 °C, ceas nucleu 1950 MHz, ceas memorie 9501 MHz, in starea de performanta maxima (P0). Incarcarea nucleului e 90 si a memoriei 66 (valori brute). Consuma aproximativ 249 W din limita de 290 W.
+**Memoria calculatorului:** aproximativ 6,6 GiB folositi, aproximativ 121 GiB liberi. Reteaua e conectata (100 Mb/s).
+**Abateri:** nu apar erori sau avertismente. Placa raporteaza un motiv de incetinire (masca 0x4), dar nu e de la temperatura. Jurnalul nu arata pasul curent, viteza sau pierderile testului, iar testul nu s-a terminat inca.
+
+2026-12-26 03:15 tura 11
+Ruleaza lista automata, pasul 2 din 3: testul pe placa video, cu 170000 de pasi programati in loturi de 6. Calculatorul e pornit de aproximativ 21 de minute.
+Jurnalul arata doar scrieri repetate in placa video, la fiecare 0,04 secunde. Nu apar pasi facuti, viteza, pierderi sau temperatura, asa ca progresul testului nu se vede.
+Memorie: aproximativ 6,6 GiB folositi, aproximativ 121 GiB liberi. Reteaua e conectata la 100 Mb/s (1225 pachete trimise, 1876 primite).
+Nu apar erori sau avertismente. Testul e inca neterminat (pasul 2/3), iar in /usb/lucrari nu exista nicio lucrare.
+
+2026-12-26 03:25 tura 16
+**Acum:** lista automata ruleaza testul 2 din 3 (test-placa, 170000 de pasi planificati). Raportul se scrie in /usb/auto/raport-20261226-0253.txt. Calculatorul e pornit de circa 32 de minute.
+
+**Placa video:** 64,9 °C, ceas nucleu 1935 MHz, ceas memorie 9501 MHz, stare P0 (performanta maxima). Puterea e de 243 W, din limita de 290 W. Incarcarea bruta este 54 (nucleu) si 38 (memorie). Exista un motiv de incetinire (cod 0x04), dar nu e de la temperatura.
+
+**Memorie:** sunt folositi circa 6,6 GiB si raman liberi circa 121 GiB.
+
+**Abateri:** nicio eroare sau avertisment. Toate citirile placii au reusit. Randurile noi nu arata inca pasi, viteza sau pierderi pentru testul in curs.
+
