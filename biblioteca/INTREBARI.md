@@ -585,3 +585,15 @@ temporar, telefon, adresă spre pagina unui utilizator), încercată pe trei pro
 picat (2 scăpate → ancora `#User:` adăugată), a treia a trecut. Pe toate: 23 de texte semnate din 3.887, 22 chiar despre
 oameni. **Recomandarea rămâne (1 a)**, acum cu 0.5.1 și cu numărătoarea `oameni_fire` înaintea pasului c (`RETETA.md`,
 blocul din 26 dec după-amiaza). (2) rămâne cum era.
+
+## Î53 (aprobare + părere, punctele 8 și 9) — folclorul lui Alecsandri „gata”; subpaginile fără anul morții; resturile raftului
+Fișa: `rafturi/wikisource-ro.md` §9; rețeta `retete/alecsandri-1866/RETETA.md` (fără descărcare, sub 1 minut).
+**(1) Partea „folclor cules de Alecsandri (1866)” gata?** 189 de texte, 38.902 cuvinte; probele 28 / 30 (înainte de
+regula „Note”) și 29 / 30. **Variante:** (a) gata după ce Laboratorul confirmă sumele, apoi `PREDARE → kronos` ca adaos la
+raftul „literatură veche RO”; (b) întâi încă o probă după repararea `:`-ului de la `e25-pachete`. **Recomand (a):** 29 / 30 e
+peste prag, restul e un singur semn în 4 texte.
+**(2) Cererea către `e25-pachete` (prin centru, nu o trimit eu):** (i) în `drepturi`, anul morții și pentru subpaginile care
+au autorul scris (131 de texte, 554.098 de cuvinte, ~118 ar trece regula celor 70 de ani; MĂSURAT); (ii) `<poem>:` → fără
+`:` în desfacere (30 de texte pe raft, 4 la Alecsandri). Și (iii) pentru raftul deja predat: **217 texte** cu rândul
+„Note” gol la sfârșit — **recomand** ca la versiunea următoare a raftului (după (i)) să trecem `--fara-note-goale` în
+rețeta `wikisource-ro` (aceeași regulă, scrisă și încercată azi); până atunci, de spus lui Kronos ca rest știut (2,4 %).

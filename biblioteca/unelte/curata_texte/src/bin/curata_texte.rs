@@ -1,7 +1,14 @@
 //! ```text
 //! curata_texte --texte texte.jsonl [--camp text] [--doar regula_70=intra] [--lipeste] [--limba-ro]
-//!              [--scoate lista.jsonl …] --iesire <dosar>
+//!              [--scoate lista.jsonl …] [--lista ales.jsonl …] --iesire <dosar>
 //! ```
+//! `--fara-note-goale` (0.3.0): **singura regulă proprie**, înaintea regulilor `curatare`: dacă ultimul rând nevid al
+//! textului e exact „Note” (titlul secțiunii de note rămas fără note, după ce desfacerea a scos `<references/>`), rândul
+//! iese, cu rândurile goale și spațiile dinaintea lui; numărat la `reguli` → `proprii.note_goale` și scris în
+//! `jurnal.jsonl` (`{"id": …, "jurnal": {"regula": "proprii.note_goale", "la_octetul": n, "era": "…", "acum": ""}}`).
+//! `--lista` (0.3.0, 26 dec 2026): păstrează **doar** rândurile al căror `id` e într-unul din fișiere (același fel de
+//! fișier ca la `--scoate`); celelalte sunt sărite și numărate la `texte_sarite_de_filtru`. Fără `--lista`, ieșirea e la
+//! octet cea a lui 0.2.0 (și `numaratori.json`, cu „curata_texte 0.2.0”).
 //! `--scoate`: id-urile de scos (câmpul `id` al fiecărui rând JSON, de ex. `PREFIX.dubluri.jsonl` al lui
 //! `curata --dubluri`), înainte de curățare → `SCOS_DIN_LISTA`. `--limba-ro`: după curățare, regula `ALTA_LIMBA`
 //! (`curatare::limba` + semnele românești, vezi `alta_limba`). Ce iese merge în `afara.tsv` (id, motiv, cuvinte).
@@ -24,7 +31,9 @@ fn main() {
     let a: Vec<String> = std::env::args().skip(1).collect();
     let (mut texte, mut iesire, mut doar) = (None, None, None);
     let mut scoate: Vec<String> = Vec::new();
+    let mut lista: Vec<String> = Vec::new();
     let mut limba_ro = false;
+    let mut note_goale = false;
     let mut camp = String::from("text");
     let mut opt = curatare::Optiuni::default();
     let mut i = 0;
@@ -40,7 +49,12 @@ fn main() {
                 i += 1;
                 continue;
             }
-            "--texte" | "--iesire" | "--camp" | "--doar" | "--scoate" => {}
+            "--fara-note-goale" => {
+                note_goale = true;
+                i += 1;
+                continue;
+            }
+            "--texte" | "--iesire" | "--camp" | "--doar" | "--scoate" | "--lista" => {}
             x => opreste(&format!("argument necunoscut: {}", x)),
         }
         let v = a.get(i + 1).cloned().unwrap_or_else(|| opreste("lipsește o valoare"));
@@ -49,6 +63,7 @@ fn main() {
             "--iesire" => iesire = Some(v),
             "--camp" => camp = v,
             "--scoate" => scoate.push(v),
+            "--lista" => lista.push(v),
             _ => doar = Some(v),
         }
         i += 2;
@@ -61,6 +76,25 @@ fn main() {
         let (k, v) = d.split_once('=').unwrap_or_else(|| opreste("--doar cere cheie=valoare"));
         (k.to_string(), v.to_string())
     });
+    let ids_din = |fisiere: &[String]| -> HashSet<String> {
+        let mut h = HashSet::new();
+        for f in fisiere {
+            let t = std::fs::read_to_string(f).unwrap_or_else(|e| opreste(&format!("{}: {}", f, e)));
+            for (k, r) in t.lines().enumerate() {
+                if r.trim().is_empty() {
+                    continue;
+                }
+                match json::citeste(r).ok().and_then(|v| v.camp("id").and_then(|x| x.sir()).map(|s| s.to_string())) {
+                    Some(id) => {
+                        h.insert(id);
+                    }
+                    None => opreste(&format!("{}: rândul {} fără id", f, k + 1)),
+                }
+            }
+        }
+        h
+    };
+    let doar_lista: Option<HashSet<String>> = if lista.is_empty() { None } else { Some(ids_din(&lista)) };
     let mut de_scos: HashSet<String> = HashSet::new();
     for f in &scoate {
         let t = std::fs::read_to_string(f).unwrap_or_else(|e| opreste(&format!("{}: {}", f, e)));
@@ -100,12 +134,32 @@ fn main() {
             Some(json::Val::Num(x)) if *x >= 0.0 && x.fract() == 0.0 => format!("{}", *x as u64),
             _ => opreste(&format!("rândul {}: fără id", k + 1)),
         };
+        if let Some(l) = &doar_lista {
+            if !l.contains(&id) {
+                sarite += 1;
+                continue;
+            }
+        }
         let t = v.camp(&camp).and_then(|x| x.sir()).unwrap_or_else(|| opreste(&format!("rândul {}: fără {}", k + 1, camp)));
         if de_scos.contains(&id) {
             n.scoate("SCOS_DIN_LISTA", t.split_whitespace().count());
             writeln!(afa, "{}\tSCOS_DIN_LISTA\t{}", id, t.split_whitespace().count()).unwrap();
             continue;
         }
+        let mut taiat: Option<(usize, String)> = None;
+        let t: &str = if note_goale {
+            let tr = t.trim_end();
+            match tr.rfind('\n') {
+                Some(p) if tr[p + 1..].trim() == "Note" => {
+                    let inainte = tr[..p].trim_end();
+                    taiat = Some((inainte.len(), t[inainte.len()..].to_string()));
+                    inainte
+                }
+                _ => t,
+            }
+        } else {
+            t
+        };
         let rez = curatare::curata_cu(t, opt);
         if limba_ro {
             let tc = rez.text();
@@ -118,6 +172,20 @@ fn main() {
             }
         }
         n.adauga(&rez);
+        if let Some((la, era)) = &taiat {
+            let e = n.reguli.entry("proprii.note_goale").or_insert((0, 0));
+            e.0 += 1;
+            e.1 += 1;
+            if rez.intrare == rez.iesire {
+                n.texte_schimbate += 1;
+            }
+            let mut o = String::from("{\"id\": ");
+            json::scrie_sir(&mut o, &id);
+            o.push_str(&format!(", \"jurnal\": {{\"regula\": \"proprii.note_goale\", \"la_octetul\": {}, \"era\": ", la));
+            json::scrie_sir(&mut o, era);
+            o.push_str(", \"acum\": \"\"}}");
+            writeln!(jur, "{}", o).unwrap();
+        }
         let mut o = String::from("{\"id\": ");
         json::scrie_sir(&mut o, &id);
         for c in ["title", "autor"] {
@@ -146,6 +214,11 @@ fn main() {
     jur.flush().unwrap();
     afa.flush().unwrap();
     let fl = doar.unwrap_or_default();
-    std::fs::write(format!("{}/numaratori.json", iesire), n.json("curata_texte 0.2.0", opt.lipire, &fl, sarite))
+    std::fs::write(format!("{}/numaratori.json", iesire), n.json(match (doar_lista.is_some(), note_goale) {
+        (false, false) => "curata_texte 0.2.0",
+        (true, false) => "curata_texte 0.3.0 --lista",
+        (false, true) => "curata_texte 0.3.0 --fara-note-goale",
+        (true, true) => "curata_texte 0.3.0 --lista --fara-note-goale",
+    }, opt.lipire, &fl, sarite))
         .unwrap_or_else(|e| opreste(&e.to_string()));
 }

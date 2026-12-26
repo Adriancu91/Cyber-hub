@@ -1,7 +1,8 @@
 //! `curata_texte`: regulile scrise ale crate-ului `curatare` (e25-note, `REGULI-CURATARE.md` §1 diacritice și codări,
 //! §2 forma textului, §2b lipirea rândurilor de proză cu `--lipeste`) puse pe **fiecare text** dintr-un JSONL
 //! (tura a nouăsprezecea, 25 dec 2026; raftul Wikisource RO, `rafturi/wikisource-ro.md` §7).
-//! Programul nu are reguli proprii: doar adună numărătorile pe regulă, ca în rezumatul lui `curata`, pentru toată sursa.
+//! Programul adună numărătorile pe regulă, ca în rezumatul lui `curata`, pentru toată sursa; o singură regulă proprie,
+//! oprită implicit (`--fara-note-goale`, 0.3.0, în `src/bin/curata_texte.rs`).
 #![no_std]
 extern crate alloc;
 use alloc::collections::BTreeMap;

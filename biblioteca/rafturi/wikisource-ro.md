@@ -127,3 +127,39 @@ din texte), dar dacă centrul vrea, aștept reparația. Ordinea de citire rămâ
   (3) rămân stricate de desfacere, numărat, sub 0,4 % din texte: versuri lipite (`<br>`), eticheta „Pagină:…”, resturi de
   marcaj (§7; cererea către `e25-pachete` e la centru); (4) cele 7 `LEGE` stau pe raftul separat „legi istorice” (Î21).
 - **Ce intră în antrenare hotărăște Adrian**, după filtru; eu nu marchez nimic „aprobat”.
+
+## 9. Folclorul cules de Alecsandri (1866) — Î19 (a) (tura a douăzeci și patra, 26 dec 2026)
+**Starea: rețetă fără descărcare (`retete/alecsandri-1866/RETETA.md`), probele 28 / 30 și 29 / 30; NU „gata”** (cer
+centrului, punctul 8). Arhiva și pașii 2–3 ai rețetei `wikisource-ro` refăcuți aici: aceleași sume (`c2590b58…`, `24aa5277…`).
+- **Ce e:** 193 de pagini din grupul „neclar” (fără nume și fără an), toate în categoria „Vasile Alecsandri”, legate din
+  secțiunea „Poezii populare ale românilor (1866)” a paginii `Autor:Vasile Alecsandri` (citită de mine: cântece
+  bătrânești, doine, hore, cântece). Paginile scriu „Poezie populară culeasă de Vasile Alecsandri”; la „Miorița”:
+  „culeasă de Alecu Russo, prelucrată și publicată de Vasile Alecsandri”. Culegătorul a murit în 1890; anul 1866 e anul
+  scris pe pagina citită. Notele de subsol (260, MĂSURAT în wikitext) sunt ale lui Alecsandri (de ex. „Iașii… fostei
+  capitale”); desfacerea le lasă în text doar la câteva pagini (3).
+- **Rămân afară din cele 201 ale categoriei:** 8 subpagini din „Călătorie în Africa” (proză a lui Alecsandri, 33.604 de
+  cuvinte) — nu sunt folclor; sunt „neclar” dintr-o greșeală de clasare (mai jos), nu din drepturi.
+- **Ce iese (MĂSURAT):** 193 → curățate (16 texte cu spații la capăt de rând; **11 rânduri „Note” goale** scoase cu regula
+  nouă `--fara-note-goale`) → 4 dubluri (citate întregi în două studii ale lui Maiorescu de pe raft) → **189 de texte,
+  38.902 cuvinte** (sub 0,3 % din raftul „literatură veche RO”). Toate în română, `ALTA_LIMBA` 0.
+- **Proba 1 (sămânța 20261226, 30 de texte, începutul ~380 de semne și sfârșitul ~200, citite de mine), înainte de
+  regula „Note”: 28 curate / 2 cu resturi** (rândul „Note” gol la sfârșit) / 0 altă limbă / 0 text generat sau tradus /
+  0 dubluri / 0 greșite. Am scris regula (11 texte pe toată partea), apoi **proba 2 (sămânța 20261227): 29 / 30 curate**,
+  1 cu resturi: un `:` la începutul primului vers (semnul de alineat lipit de `<poem>`; 4 texte în toată partea).
+  Ce am citit e română veche firească, versuri populare, cu notele lui Alecsandri unde au rămas.
+- **Delicate (doar pomenite, nimic scos; punctul 3):** ballade cu turci și tătari ca dușmani (în 18 și 11 texte),
+  violență de baladă (capete tăiate, blesteme), un portret de „arap” cu trăsături batjocorite („Chira”), o „Hora
+  țigănească” (cântec de dragoste). Ca la restul raftului: de știut pentru filtrul lui Kronos.
+- **Corecturi de mână:** 0 (n-a fost nevoie).
+
+### 9b. Ce am găsit pe drum, pe tot raftul (pentru centru și `e25-pachete`)
+- **Subpaginile cu autorul scris, dar fără anul morții → „neclar”:** în `tv/texte.jsonl`, **131 de texte (554.098 de
+  cuvinte, MĂSURAT)** au `autor` scris (Paul Zarifopol 48, Alexandru Vlahuță 20, Garabet Ibrăileanu 15, Ion Ghica 14,
+  Ion Budai-Deleanu 13, Dimitrie Cantemir 13, Vasile Alecsandri 8) și `regula_70 = neclar`, „fără nume și fără an”, deși
+  același autor are anul morții pe alte pagini (1934, 1919, 1936, 1897, 1820, 1723, 1890). Sunt subpagini
+  („Scrisori către Vasile Alecsandri/…”, „Călătorie în Africa/…”): `pachet_kronos::drepturi` nu ia anul morții pentru
+  ele. Dacă `e25-pachete` îl ia (de la pagina-mamă sau de la autorul cu același nume), ~118 texte ar trece regula celor
+  70 de ani; la Cantemir (13) rămâne întrebarea traducătorului (a scris în latină). → **Î53**.
+- **Raftul „literatură veche RO” (deja predat lui Kronos) are aceleași două resturi:** **217 texte** din 9.088 se termină
+  cu rândul „Note” gol (MĂSURAT pe `p1/curat.jsonl`), iar **30 de texte** au un rând care începe cu `:` (33 de rânduri).
+  Proba de 30 a raftului (25 dec) nu le-a prins (2,4 % și 0,3 %). → Î53 (2).
