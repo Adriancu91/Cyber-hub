@@ -1,1 +1,1 @@
-ocupat · început 2026-12-26 18:08 · sarcina: verdictul nopții 2 (N2-1…N2-6) + vârful și urcarea pazei (nota C-210 17:10) · estimat gata: 19:30
+liber · terminat 2026-12-26 18:50 (sesiunea 521) · următorul pas: G-ul urcării pazei (Kronos / Adrian; propus 250); proba I16 și FS-3 (OS ia biblioteca `cb9f0e6`); CI pe `cb9f0e6` / `2ed1c25` de verificat
