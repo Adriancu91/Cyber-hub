@@ -16,6 +16,8 @@ pub mod flac;
 pub mod jpeg;
 mod num;
 pub mod ogg;
+pub mod opus;
+mod opus_tables;
 pub mod vorbis;
 pub mod vp8;
 mod vp8_tables;
