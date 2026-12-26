@@ -21,6 +21,7 @@ pub mod opus_dec;
 mod opus_tables;
 pub mod vorbis;
 pub mod vp8;
+pub mod vp8_dec;
 mod vp8_tables;
 pub mod wav;
 pub mod webm;

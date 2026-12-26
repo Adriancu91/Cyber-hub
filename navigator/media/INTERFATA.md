@@ -17,7 +17,7 @@ let canale = sunet.to_f32();      // Vec<Vec<f32>>, câte o listă pe canal, val
 - **Ordinea canalelor** e mereu cea din WAV / Web Audio: stânga, dreapta, centru, joase (LFE), spate stânga, spate dreapta (Vorbis e pus în ordinea asta de bibliotecă).
 
 ## Ce știe azi
-WAV (PCM 8–32 de biți, float 32 / 64, A-law, µ-law, RF64), FLAC (și în Ogg), Ogg Vorbis, **Opus** în Ogg și în WebM (doar stratul CELT: muzica și tot ce înregistrează `MediaRecorder` aici; un fișier cu vorbire SILK dă `None`). Nu știe încă: MP3, AAC, Opus SILK și nicio imagine de film (MP4 / WebM cu VP8, VP9, AV1, H.264) — vin în loturile următoare, în aceeași formă (`decode` pentru sunete; pentru filme va fi un decodor pe cadre, scris aici când apare).
+WAV (PCM 8–32 de biți, float 32 / 64, A-law, µ-law, RF64), FLAC (și în Ogg), Ogg Vorbis, **Opus** în Ogg și în WebM (doar stratul CELT: muzica și tot ce înregistrează `MediaRecorder` aici; un fișier cu vorbire SILK dă `None`). Nu știe încă: MP3, AAC, Opus SILK; din filme, doar cadrele-cheie VP8 (mai jos) — restul (cadrele intermediare VP8, VP9, AV1, H.264) vin în loturile următoare.
 
 ## Pozele JPEG
 `cyber_media::jpeg::decode(&octeti, maxim_pixeli)` → `Some(Picture { w, h, rgba })` (RGBA, alfa 255), sau `None` (nu e JPEG, e un fel rar, ori are mai mulți pixeli decât `maxim_pixeli`). Gazda îl poate folosi la `Pagina::decode_picture` / `picture_of` pentru `<img>`; `cyber_pagina` îl folosește singură la `createImageBitmap`. `cyber_media::jpeg::encode(w, h, &rgb, calitate)` scrie JPEG (îl folosește `<canvas>`).
@@ -34,3 +34,6 @@ Sunetul: `cyber_media::opus::Encoder::new(canale, biti_pe_secunda)` → `encode(
 
 ## Cum se verifică
 `cargo test --release` în `navigator/media/` (10 teste, fișiere mici în `tests/date/`). Setul mare, cu ffmpeg doar în cloud: `README.md` de lângă. Ce s-a decodat la bit și cu ce sursă: `PROVENIENTA.md`.
+
+## Decodorul VP8, partea întâi: cadrele-cheie (sesiunea 73)
+`cyber_media::vp8_dec::Decoder::new()` ține ce trece de la un cadru la altul; `decode(&octeții_cadrului)` → `Ok(Frame { width, height, y, u, v, show, … })` (Y la mărimea întreagă, U și V la jumătate rotunjit în sus, rând după rând, fără margini) sau `Err(Error::InterFrame)` pentru un cadru care se sprijină pe cele dinainte (încă nu e al nostru: rămâne decodorului gazdei), `Err(Error::Broken)`, `Err(Error::TooBig)`. Octeții unui cadru sunt cei ai unui bloc WebM (`SimpleBlock`) sau ai unui cadru IVF. Pe 234 de filme de probă (34 făcute de `libvpx`, 200 de codorul nostru cu filtrul de margini pus în antet), fiecare cadru e identic la octet cu ce dă ffmpeg. **De la gazdă: nimic obligatoriu**; filmele făcute doar din cadre-cheie (și primul cadru al oricărui film VP8, de pildă pentru o poză de previzualizare) se pot decoda de acum fără alt decodor.

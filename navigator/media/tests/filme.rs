@@ -56,3 +56,59 @@ fn webm_layout() {
     let n = f.windows(4).filter(|w| *w == [0x1F, 0x43, 0xB6, 0x75]).count();
     assert!(n >= 4, "{n} clusters");
 }
+
+/// The VP8 decoder (key frames): it shows what our encoder kept, and nothing broken brings it down.
+#[test]
+fn vp8_decoding_key_frames() {
+    use cyber_media::vp8_dec::{Decoder, Error};
+    let (w, h) = (37usize, 29usize);
+    let (cw, ch) = (w.div_ceil(2), h.div_ceil(2));
+    let mut seed = 99u32;
+    let mut next = || {
+        seed = seed.wrapping_mul(1_103_515_245).wrapping_add(12_345);
+        seed >> 8
+    };
+    let y: Vec<u8> = (0..w * h).map(|i| ((i % w) * 7 + (i / w) * 3 + (next() % 20) as usize) as u8).collect();
+    let u: Vec<u8> = (0..cw * ch).map(|i| (i * 5) as u8).collect();
+    let v: Vec<u8> = (0..cw * ch).map(|i| 255 - (i * 3) as u8).collect();
+    let mut frames = Vec::new();
+    for quality in [0.1, 0.5, 0.95] {
+        let mut enc = vp8::Encoder::new(w as u32, h as u32, quality).unwrap();
+        let f = enc.encode(&y, &u, &v).unwrap();
+        let got = Decoder::new().decode(&f).unwrap();
+        let (ry, ru, rv) = enc.reconstruction();
+        assert_eq!((got.width, got.height, got.show), (w, h, true));
+        assert!(got.y == ry && got.u == ru && got.v == rv, "quality {quality}");
+        // (A frame predicted from the one before is for the host, for now.)
+        let (next_frame, key) = enc.encode_frame(&y, &u, &v, false).unwrap();
+        assert!(!key);
+        assert_eq!(Decoder::new().decode(&next_frame), Err(Error::InterFrame));
+        frames.push(f);
+    }
+    assert_eq!(Decoder::new().decode(&[]), Err(Error::Broken));
+    assert_eq!(Decoder::new().decode(&[0x10, 0, 0, 0x9d, 0x01, 0x2a, 0, 0]), Err(Error::Broken));
+    let mut huge = frames[0].clone();
+    huge[6..10].copy_from_slice(&[0xff, 0x3f, 0xff, 0x3f]);
+    assert_eq!(Decoder::new().decode(&huge), Err(Error::TooBig));
+    // Broken frames: bytes changed, cut short, sizes made up. Any answer, but an answer.
+    let mut d = Decoder::new();
+    for i in 0..20_000 {
+        let mut f = frames[i % frames.len()].clone();
+        for _ in 0..1 + next() % 6 {
+            let at = next() as usize % f.len();
+            f[at] = next() as u8;
+        }
+        if i % 7 == 0 {
+            f.truncate(next() as usize % f.len());
+        }
+        if i % 11 == 0 && f.len() > 10 {
+            f[6] = next() as u8;
+            f[8] = next() as u8;
+            f[7] &= 0x01;
+            f[9] &= 0x01;
+        }
+        if let Ok(got) = d.decode(&f) {
+            assert_eq!(got.y.len(), got.width * got.height);
+        }
+    }
+}
