@@ -48,7 +48,7 @@ Scris 26 dec 2026, 13:04. Totul e SIMULARE pe procesor (Linux, 2 nuclee, Rust 1.
 4. Am verificat și celelalte 15 fișiere de teste care folosesc dosare temporare: n-am găsit alt nume dat de două teste.
 
 ## Pentru copia v4 a lui Kronos (`plan/hub_pachete_v4/`)
-- Se înlocuiește **doar** `echipa-25/e25-pachete/pachet_kronos/tests/w2_plin.rs` cu fișierul din hub, de la commitul `27e454ecd`
+- Se înlocuiește **doar** `echipa-25/e25-pachete/pachet_kronos/tests/w2_plin.rs` cu fișierul din hub, de la commitul `67528ad3e`
   (`e25-pachete: testul w2_plin pe Windows …`). Celelalte 555 de fișiere rămân. Le-am verificat față de commitul v4: 552 din
   552 de fișiere de cod la fel (cele 3 din `foi/` sunt doar de citit).
 - Rândul nou din `SHA256SUMS` (îl înlocuiește pe rândul 545):

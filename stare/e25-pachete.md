@@ -5,12 +5,8 @@
 - Rundele 1–18 și notele până la 08:40 (README.md): pachetul, lanțul W2, `wiki_nou`, `discutii`, Parquet/zstd, cititoarele
   bibliotecii, `anonimizeaza`, `--plin` v4–v9 (v8 = regresia habitatelor reparată, v9 = dbio / este / categoriile ascunse),
   `fraze_noi` v2, formulele, `PENTRU-KRONOS-PLIN.md`.
-- **Nota 07:07 (4) — `plin v10`, Î50 (i) de la bibliotecă, pas separat** (`SEMNE.md` §11): `[adresă]` fără etichetă → adresa
-  (24.751 în 10.180 de articole); adresa spre pagina / contribuțiile unui utilizator → `[NUME]` (85 în articole, 66 în 40 de
-  fire — pază adăugată după prima rulare, care ar fi scris nume de oameni); `mw` / `wmf` / `voy` nu mai sunt limbi; `{{f|X}}` /
-  `{{tl|X}}` → `{{X}}`, `{{ill2|A|…}}` → `A` (după paginile „Format:” din arhivă). MĂSURAT: 10.323 de articole schimbate,
-  `desface --plin` → `b268fe62…`; discuții 1.576 / 9.230 fire cu alt text (aceleași id-uri și replici), `[…]` 4.078 → 1.966,
-  `fire.jsonl` `ee57c102…`; desfacerea veche **la octet** (`2815edc2…`; `discutii` fără opțiune: `cmp`).
+- **Nota 07:07 (4) — `plin v10`, Î50 (i)** (`SEMNE.md` §11): adresele fără etichetă, `[NUME]` pentru adresele spre
+  utilizatori, `{{f}}` / `{{tl}}` / `{{ill2}}`; `desface --plin` → `b268fe62…`, `fire.jsonl` `ee57c102…`; desfacerea veche la octet.
 - **Nota 12:50 — testul `w2_plin` care pica pe Windows (S247): reparat** (`TEST-WINDOWS.md`). Vina era a testului: două teste
   scriau în același dosar temporar (`…_veche_<proces>`). Programul e neschimbat, deci A′ iese la fel. Reprodus pe Linux: 19 căderi
   exact ca la Kronos (rândul 122, 0 / 41) din 300. O pază nouă oprește orice nume temporar dat de două ori, la fel pe orice
@@ -19,7 +15,7 @@
 
 PREDARE → biblioteca (prin centru): Î50 (i) făcut — `discutii --desfacere plin --formule latex --cod pastrat` cu v10 (`RULARE-TUF.md` §S3; `DISCUTII.md` §9); `gauri_fire` se poate rula din nou pe el.
 PREDARE → laborator-tuf: `RULARE-TUF.md` §S — v10 (`b268fe62…`) și firele (`ee57c102…`); verificare `cargo test --release --offline --test plin --test discutii` (68 + 7).
-PREDARE → kronos (prin centru), S247: în copia v4 se înlocuiește doar `pachet_kronos/tests/w2_plin.rs` cu cel de la `27e454ecd`, iar rândul 545 din `SHA256SUMS` devine `3609c3f95eef1a18d6e3408ce364a54e256842e20f22103fe5764074f1823813`. Se verifică cu `cargo test --release --offline` (aici: 237 trec). Sfat: `--no-fail-fast` (`TEST-WINDOWS.md`).
+PREDARE → kronos (prin centru), S247: în copia v4 se înlocuiește doar `pachet_kronos/tests/w2_plin.rs` cu cel de la `67528ad3e`, iar rândul 545 din `SHA256SUMS` devine `3609c3f95eef1a18d6e3408ce364a54e256842e20f22103fe5764074f1823813`. Se verifică cu `cargo test --release --offline` (aici: 237 trec). Sfat: `--no-fail-fast` (`TEST-WINDOWS.md`).
 PREDARE → kronos (prin centru): `PENTRU-KRONOS-PLIN.md` §0 — rândul v10 (de măsurat; STRICAT neatins, nu trece încă).
 
 ## Ce urmează
