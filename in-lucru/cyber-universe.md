@@ -1,1 +1,1 @@
-liber · terminat 2026-12-26 02:22 · următorul pas: antrenare punct-nou să refuze un punct neterminat (§4 revizii); T-G4; restul „Primele 10” (Z4-2 p. 2, Z5-2)
+ocupat · început 2026-12-26 02:40 · sarcina: paza antrenare punct-nou pentru un punct neterminat (§4 revizii) + C-210 nota 01:04 p. 1 · estimat gata: 05:00
