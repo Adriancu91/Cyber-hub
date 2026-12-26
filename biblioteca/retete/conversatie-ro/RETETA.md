@@ -122,6 +122,14 @@ veche la octet). **Rețeta se reia de la pasul a, cum e scrisă mai sus**, cu tr
   10 (id-urile, pe TUF, de un cititor), înaintea probei de 30.
   Fără „da” la Î52, pasul c rămâne fără `--oameni` (ieșirea 0.5.1 fără opțiune e la octet cea a lui 0.3.1).
 
+**26 dec 2026, seara — a venit `plin v11` (`e25-pachete`, `RULARE-TUF.md` §T3): cu el `fire.jsonl` plin diferă de v10
+într-un singur fir din 9.230.** Rețeta se rulează cu `pachet_kronos` așa cum îl dă `git pull` (deci v11): în
+`fire_plin/manifest.json` scrie `pachet_kronos::plin v11`, iar `fire.jsonl` plin = **`94fc1ed0…`** (suma scrisă de
+`e25-pachete` pentru v11; `ee57c102…` rămâne bună doar dacă se rulează la commitul lui v10). Verificarea lor:
+`cargo test --release --offline --test plin --test discutii` verzi (73 + 7). **Predicția nu se schimbă** (un fir mai mult
+sau mai puțin pe listă e în marja ei): `fire_cu_gaura` între 2.400 și 2.900, oprire peste 3.200, cele 5 `GAURA` pe listă,
+9.230 de fire, id-urile aceleași. Restul, ca mai sus.
+
 ## Ce urmează (v1)
 - `anonimizeaza` (`echipa-25/e25-pachete/ANONIM.md`, `RULARE-TUF.md` §C) pe aceeași arhivă → firele `SEMN · NUME`
   (1.161, SOCOTIT din `citire.md`) recitite pe forma anonimizată → setul refăcut cu `--nou` (doar textele la octet

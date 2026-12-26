@@ -116,7 +116,7 @@ Wikisource-legi: toate cele 62 de pagini **întregi** (sunt puține); întâi ce
   ale Republicii Moldova (istorice)”, cu anul scris, după aceleași reguli ca §4; nu intră în niciun set până nu recitesc
   legea în vigoare și până nu hotărăște Adrian.
 
-## 8. Raftul „legi istorice” din Wikisource RO (tura a douăzeci și cincea, 26 dec 2026, 16:55) — regulile și predicția, scrise ÎNAINTE de rulare
+## 8. Raftul „legi istorice” din Wikisource RO (tura a douăzeci și cincea, 26 dec 2026, 16:40) — regulile și predicția, scrise ÎNAINTE de rulare
 Hotărârea: Î21 (a)+(b)+(c) (`HOTARARI.md`, 24 dec 20:40). Fără nicio aducere nouă: aceeași arhivă și aceleași două tabele
 ca rețeta `wikisource-ro` (pe TUF). Intrarea: `tv/texte.jsonl` scos de `texte_vechi` (`c2590b58…`, 12.689 de rânduri,
 MĂSURAT aici azi, la fel ca la rețeta `wikisource-ro`). Unealta nouă: `unelte/alege_legi` (doar alege și etichetează; nu
@@ -156,7 +156,7 @@ citesc toate (început, o fereastră din mijloc luată la întâmplare cu sămâ
 „Nr. 58”: e așa în sursă, se numără „greșit”, nu se îndreaptă). Raftul `md` nu se predă azi (vezi §9, întrebarea despre
 copiile de pe portalul lor).
 
-**Ce a ieșit (MĂSURAT, 26 dec 17:00–17:50; rețeta `retete/legi-istorice/RETETA.md`):**
+**Ce a ieșit (MĂSURAT, 26 dec 16:41–16:50; rețeta `retete/legi-istorice/RETETA.md`):**
 - **Alegerea a ieșit exact cum era prezisă:** 107 = 30 `ro` + 17 `md` + 52 `LISTA` + 3 `FARA_DIACRITICE` + 2 `SCURT` +
   2 `PARTID_NECLAR` + 1 `NERECUNOSCUT`; `alege_legi` la octet cu martorul Python (în afara hub-ului). Din cele 7 `LEGE`
   scoase din raftul de literatură, 5 sunt aici; actul de 66 de cuvinte din 1863 e `SCURT`, constituția din 1952 e

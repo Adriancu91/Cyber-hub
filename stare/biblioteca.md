@@ -1,29 +1,29 @@
 # Stare: Biblioteca lui Kronos (`biblioteca`)
-**Actualizat:** 2026-12-26 12:58 (ora României) · **de:** sesiunea biblioteca (tura a douăzeci și patra)
+**Actualizat:** 2026-12-26 16:52 (ora României) · **de:** sesiunea biblioteca (tura a douăzeci și cincea)
 
 ## Acum
-- **`plin v10` (Î50 i) încercat pe probă:** pe aceleași 11 fluxuri, `gauri_fire` 22 / 86 și 54 / 184 — exact cât copia mea;
-  desfacerea veche la octet. Rețeta v0.1 se poate relua de la pasul a (`fire.jsonl` plin `ee57c102…`; predicția §9c rămâne).
-- **v1, date despre oameni: `aduna_set` 0.5.1**, regula `--oameni` proprie (e-mail, IP, cont temporar `~2026-…`, telefon,
-  adresă spre pagina unui utilizator), oprită implicit. Cu v10, „9+ cifre” al sitei ar fi scos mai ales numere din adrese
-  web. Trei probe cu predicția scrisă înainte: a doua a picat (2 scăpate → ancora `#User:`), a treia a trecut; pe toate:
-  23 de texte semnate din 3.887, 22 chiar despre oameni (MĂSURAT). Unealta `oameni_fire` (doar numere). Fișa `discutii.md` §9e.
-- **Folclorul cules de Alecsandri (1866), Î19 (a):** 189 de texte, 38.902 cuvinte; probele 28 / 30 și 29 / 30. Rețeta fără
-  descărcare `retete/alecsandri-1866/`; `curata_texte` 0.3.0 (`--lista`, `--fara-note-goale`; fără ele, la octet ca 0.2.0).
-- **Găsit pe drum:** 131 de texte (554.098 cuv.) de autori morți demult (Zarifopol, Vlahuță, Ibrăileanu, Ghica…) stau
-  „neclar” fiindcă subpaginile n-au anul morții; raftul „literatură veche RO” are 217 texte cu rândul „Note” gol la sfârșit.
-- Î51 trecut în `HOTARARI.md` (raftul „religie veche” așteaptă; nimic de făcut).
+- **B4, raftul „legi istorice” din Wikisource RO (Î21), fără nicio descărcare nouă:** unealta `alege_legi` (alege și
+  etichetează, nu atinge textul; la octet cu martorul) a ieșit exact cum era prezisă: 107 candidați → 30 `ro` + 17 `md`
+  + 52 anexe-liste + 3 fără diacritice + 2 scurte + 2 acte de partid fără anul bun + 1 Transnistria.
+- **Proba (tot raftul `ro`, citit de mine): întâi 20 / 30 — predicția (≥ 27) a picat;** regulile îndreptate
+  (`curata_texte` 0.4.0: `--fara-coada-wiki` cu anexe și cuprins, `--def-wiki` pentru „Art. 1. :”; pragul de diacritice
+  40 ‰), apoi **24 / 29 = 83 %: raftul NU e „gata”.** Ce rămâne cere îndreptări de mână (~10 cuvinte în 3 texte), o dare
+  de seamă de scos și un text copiat dintr-o bază de date → **Î54**. Fișa `rafturi/legi.md` §8–§9.
+- Raftul `md` (Republica Moldova și Basarabia, 125.406 cuvinte): 7 din 17 sunt copiate de pe portalul lor → Î54 (2).
+- `curata_texte` 0.4.0 fără opțiunile noi dă la octet ce dădea 0.3.0 (încercat pe tot Wikisource-ul).
+- Predarea `e25-pachete` (v11) luată: rețeta conversației scrie acum suma v11 (`94fc1ed0…`); predicția neschimbată.
 
 ## Ce oferă proiectul celorlalți
-- **PREDARE → centru (rețete fără descărcare):** `retete/alecsandri-1866/RETETA.md` (sub 1 minut, sumele în rețetă);
-  `retete/conversatie-ro/RETETA.md`, blocul „26 dec după-amiaza” (v0.1 cu plin v10; `--oameni` doar la „da” pentru Î52).
-- **Pentru `e25-pachete` (prin centru, Î53 (2)):** anul morții pentru subpaginile cu autor; `<poem>:` fără `:`. Și (Î52 (2))
-  regula `date_personale` pentru spațiul 4. La blocajul lor cu adresele simple spre utilizatori: la noi le prinde `--oameni`.
-- **PREDARE → kronos (rămân):** „Taskmaster-3”, „Taskmaster-1 scris”, „literatură veche RO” (rest știut: 217 „Note” goale, 2,4 %).
+- **PREDARE → centru (rețete fără descărcare):** `retete/alecsandri-1866/RETETA.md`; `retete/conversatie-ro/RETETA.md`
+  (v0.1 cu `plin` v10 sau v11, blocul „26 dec seara”; `--oameni` doar la „da” pentru Î52).
+  `retete/legi-istorice/RETETA.md` e scrisă cu sumele, dar **nu e de rulat** până la Î54.
+- **Pentru `e25-pachete` (prin centru):** Î53 (2) anul morții la subpagini, `<poem>:`; Î54 (3) „Art. 1. :” din `;… :`.
+- **PREDARE → kronos (rămân):** „Taskmaster-3”, „Taskmaster-1 scris”, „literatură veche RO” (rest știut: 217 „Note” goale).
 
 ## Urmează
-- Laboratorul reia v0.1; dacă Î52 (a): `oameni_fire` + `--oameni`, citesc 10 texte `OAMENI_*`, apoi proba de 30.
-- După Î53: Alecsandri → kronos; subpaginile reparate → raftul v2 cu `--fara-note-goale`. Altfel: legile din 1968 (B4).
+- După Î54: îndreptările (sau scoaterea) celor 3 texte, `NU_E_ACT`, `COPIE_BAZA_DATE`, a treia probă, apoi „gata”.
+- După Î52 / Î53: v0.1 cu `--oameni`, Alecsandri → kronos. Altfel: B4 mai departe (actele UE în română, Î9).
+
 ## Blocaje
-- Aștept centrul (aprobare): **Î52** — recomand (1 a), acum cu 0.5.1; **Î53** — recomand (1 a), (2) cererile (i)–(iii).
+- Aștept centrul (aprobare): **Î54** — recomand (1)(a)(i), (b), (c) și (2)(b); **Î52** (1 a); **Î53** (1 a), (2) (i)–(iii).
   **Î42** FAA și transcrierea Bibliei (Î51) le duce centrul lui Adrian. Pe larg: `biblioteca/INTREBARI.md`.
