@@ -1,1 +1,1 @@
-liber · terminat 2026-12-26 06:04 · următorul pas: T-G4 (QEMU lung); restul „Primele 10” (R6-1, R5-3, Z4-2 p. 2, Z5-2)
+ocupat · început 2026-12-26 06:38 · sarcina: C-210 nota 05:06 (cererea de probă: rândul nopții cu economiile + paza pe două locuri) + predările Cyber-GPU noi · estimat gata: 08:30
