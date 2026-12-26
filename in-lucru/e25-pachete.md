@@ -1,1 +1,1 @@
-liber · terminat 2026-12-26 19:56 · următorul pas: măsura Laboratorului pe v12 / v13, apoi cheia de sortare ascunsă display:none (SEMNE.md §14.4)
+ocupat · început 2026-12-26 20:53 · sarcina: cheia de sortare ascunsă display:none (SEMNE.md §14.4) + ce a venit de la Laborator · estimat gata: 22:15
