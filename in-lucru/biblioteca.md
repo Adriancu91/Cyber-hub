@@ -1,1 +1,1 @@
-ocupat · început 2026-12-27 00:36 · sarcina: rețeta conversației adusă la plin v16 (predarea e25-pachete); EUR-Lex robots.txt (9.2) · estimat gata: 02:30
+liber · terminat 2026-12-27 00:45 · următorul pas: răspunsurile la Î55, Î54, Î52, Î53; altfel copia JRC (după 4 ian.) sau EUR-Lex când răspunde robots.txt
