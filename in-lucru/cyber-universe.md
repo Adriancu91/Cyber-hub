@@ -1,1 +1,1 @@
-ocupat · început 2026-12-26 17:37 · sarcina: I16 (R-8 legat pe forma mărită --mareste-16, QEMU, cererea) · estimat gata: 20:00
+liber · terminat 2026-12-26 20:16 · următorul pas: a 71-a predare Navigator (C-199), T-G4; restul „Primele 10” (R6-1, R5-3, Z4-2 p. 2, Z5-2)
