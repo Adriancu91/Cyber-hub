@@ -4,3 +4,14 @@
 **Retea:** conectata la 100 Mb/s, adresa primita prin DHCP. Toate discurile si stick-ul sunt montate.
 **Abateri:** nicio eroare si niciun avertisment. Un singur detaliu la placa de retea: semnalul „LAN_INIT_DONE” nu a venit la pornire, dar legatura merge. Cititorul de carduri e gol, ceea ce e normal.
 
+2026-12-27 00:26 tura 1
+**Acum:** lista automata e la ultimul pas, **[3/3] antrenarea punct-513**. In jurnal nu apar inca pasi, viteza, pierderi sau temperatura pentru ea. Calculatorul merge de circa 7,5 minute.
+
+**Testul placii video:** toti cei 17 pasi au trecut (32.940 scrieri), iar raportul a fost trimis cu succes pe GitHub.
+
+**Memorie si retea:** sunt folositi circa 5,2 GiB si mai sunt liberi circa 122 GiB. Reteaua e conectata la 100 Mb/s.
+
+**Abateri:**
+- Sistemul a blocat 11 scrieri pe care placa video le-a cerut in afara zonei permise, la pasul „i8e-golden”. Testul a trecut totusi.
+- Procesul nr. 9 s-a incheiat fortat (cod -9), fara alta explicatie in jurnal.
+
