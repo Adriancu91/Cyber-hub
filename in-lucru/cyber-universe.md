@@ -1,1 +1,1 @@
-ocupat · început 2026-12-26 13:38 · sarcina: R35-5 în simulare (--lungi) + cererea C-210 nota 12:49 (proba scurtă a căii + rândul nopții) · estimat gata: 15:30
+liber · terminat 2026-12-26 14:50 · următorul pas: ceasul ratei la pasul 2 (QEMU, martor ± --garda-scara), apoi I16 (R-8 cu --mareste-16, QEMU, cererea), T-G4; restul „Primele 10” (R6-1, R5-3, Z4-2 p. 2, Z5-2)
