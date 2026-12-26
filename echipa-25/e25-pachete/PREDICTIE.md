@@ -1200,3 +1200,17 @@ Prezic, pe arhiva 20261201: articole (551.002): legături `[adresă]` fără eti
 Discuții (`discutii --desfacere plin`, 9.230 de fire): fire cu alt text v9 → v10 **300–900** (3–10 %), aceleași id-uri, același
 număr de replici. Desfacerea veche: `desface` și `discutii` fără opțiune **la octet** ca înainte. Testele vechi verzi, afară de
 cele care scriu „plin v9” sau așteaptă să dispară o legătură fără etichetă în desfacerea plină.
+### Adăugat 26 dec ~11:30, DUPĂ prima rulare pe discuții, ÎNAINTEA rulării a doua (o pază nouă, nu un prag schimbat)
+Prima rulare v10 pe discuții a arătat că adresele puse acum în text duc uneori la **pagina sau la contribuțiile unui
+utilizator** (numele lui în adresă, scris și cu `%XX`, deci nevăzut de `anonimizeaza`): ~101 adrese în ~70 de fire. Paza
+nouă: o asemenea adresă → semnul `[NUME]` (al lui `anonimizeaza`), nu adresa. Prezic: discuții **80–120** de adrese → `[NUME]`;
+articole **sub 300**; restul cifrelor ca la prima rulare (fire cu alt text, adrese puse) cu cel mult ±2 %.
+### Rezultatele, scrise după rulări, 26 dec ~11:45 (`SEMNE.md` §11, `semne_plin_v10_20261201.json`)
+- Articole: adrese **24.751** ✓ (10.000–60.000) în **10.180** ✓ (5.000–30.000); `mw` / `wmf` / `voy` **4** ✓; `{{f}}` **5** ✓;
+  `{{ill2}}` **485** ✓; `[…]` −0,06 % ✓; articole cu alt text **10.323** ✓ (5.000–31.000); adrese → `[NUME]` **85** ✓ (sub 300).
+- Discuții: fire cu alt text **1.576** ✗ (prezis 300–900: n-am socotit `{{f}}` / `{{tl}}`, foarte dese în discuții — ~2.130;
+  golurile scad 4.078 → 1.966); id-urile și replicile la fel ✓; `[NUME]` **66** ✗ (prezis 80–120: socoteala de 101 număra și
+  adrese de servere cu IP și jurnale cu `user=` gol, pe care paza nu le ia). Rularea a doua față de prima: 40 de fire schimbate,
+  1.576 tot 1.576 ✓ (±2 %).
+- Desfacerea veche la octet ✓ (`desface` `2815edc2…`; `discutii` fără opțiune, `cmp`). Testele: cele 4 noi verzi din prima;
+  1 veche schimbată (`{{f|X}}` în `tests/discutii.rs`) ✗ — n-o prezisesem. **279 verzi** + 4 la cerere.

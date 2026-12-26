@@ -318,6 +318,10 @@ pub fn fara_sabloane(s: &str) -> String {
     o
 }
 
+/// v10 (plin, Î50 i): prefixele de 2–3 litere care nu sunt limbi, ci alte proiecte (MediaWiki, Fundația Wikimedia,
+/// Wikivoyage): legătura lor se vede în frază cu textul ei, nu se mută în margine.
+pub const NU_LIMBI_PLIN: &[&str] = &["mw", "wmf", "voy"];
+
 fn e_limba(p: &str) -> bool {
     // prefixul unei legături spre alt limbaj: 2–3 litere mici, poate cu „-…” (en, de, fr, zh-yue, be-tarask)
     let (a, rest) = match p.find('-') {
@@ -335,6 +339,12 @@ fn e_limba(p: &str) -> bool {
 /// afișat: ce e după primul `|`, sau ținta (fără `:` de la început) dacă nu e `|` sau textul e gol. Literele lipite după
 /// `]]` rămân lipite. O legătură neînchisă rămâne cum e scrisă.
 pub fn fara_legaturi(s: &str) -> String {
+    fara_legaturi_opt(s, false, &mut 0)
+}
+
+/// [`fara_legaturi`]; cu `plin_v10`, prefixele din [`NU_LIMBI_PLIN`] nu sunt luate drept limbi (legătura rămâne cu textul
+/// ei) și se numără în `pastrate`. Fără `plin_v10`: la octet [`fara_legaturi`] (desfacerea veche).
+pub fn fara_legaturi_opt(s: &str, plin_v10: bool, pastrate: &mut usize) -> String {
     let b = s.as_bytes();
     let mut o = String::with_capacity(s.len());
     let mut i = 0;
@@ -387,7 +397,11 @@ pub fn fara_legaturi(s: &str) -> String {
                         categorie = Some(t[p + 1..].trim());
                         false
                     } else {
-                        FARA_TEXT.contains(&pre.as_str()) || e_limba(&pre)
+                        let alt_proiect = plin_v10 && NU_LIMBI_PLIN.contains(&pre.as_str());
+                        if alt_proiect {
+                            *pastrate += 1;
+                        }
+                        FARA_TEXT.contains(&pre.as_str()) || (e_limba(&pre) && !alt_proiect)
                     }
                 }
                 None => false,
@@ -397,7 +411,7 @@ pub fn fara_legaturi(s: &str) -> String {
             o.push_str(c);
         } else if !fara {
             let afisat = match text {
-                Some(x) if !x.trim().is_empty() => fara_legaturi(x),
+                Some(x) if !x.trim().is_empty() => fara_legaturi_opt(x, plin_v10, pastrate),
                 _ => String::from(t.trim_start_matches(':')),
             };
             o.push_str(&afisat);
@@ -413,6 +427,60 @@ const SCHEME: &[&str] = &["http://", "https://", "//", "ftp://", "ftps://", "mai
 
 /// 6. Legăturile externe `[url text]` → `text`; `[url]` → nimic. Adresele scrise simplu rămân.
 pub fn fara_externe(s: &str) -> String {
+    fara_externe_opt(s, false, &mut 0, &mut 0)
+}
+
+/// Adresa duce la o pagină de utilizator, la discuția ei sau la contribuțiile cuiva (numele sau IP-ul unui om), după
+/// decodarea `%XX`, `+` / `_` → spațiu, litere mici: `utilizator:`, `utilizatoare:`, `user:`, `user talk:`,
+/// `discuție utilizator…:` (și cu ţ), `special:contribuții/` (și ţ, `contributions/`), sau parametrul `user=` cu valoare.
+pub fn adresa_de_utilizator(url: &str) -> bool {
+    let b = url.as_bytes();
+    let mut d: Vec<u8> = Vec::with_capacity(b.len());
+    let hex = |c: u8| match c {
+        b'0'..=b'9' => Some(c - b'0'),
+        b'a'..=b'f' => Some(c - b'a' + 10),
+        b'A'..=b'F' => Some(c - b'A' + 10),
+        _ => None,
+    };
+    let mut i = 0;
+    while i < b.len() {
+        if b[i] == b'%' && i + 2 < b.len() {
+            if let (Some(x), Some(y)) = (hex(b[i + 1]), hex(b[i + 2])) {
+                d.push(x * 16 + y);
+                i += 3;
+                continue;
+            }
+        }
+        d.push(if b[i] == b'+' || b[i] == b'_' { b' ' } else { b[i] });
+        i += 1;
+    }
+    let t: String = String::from_utf8_lossy(&d).chars().flat_map(|c| c.to_lowercase()).collect();
+    const SEMNE: &[&str] = &[
+        "utilizator:", "utilizatoare:", "user:", "user talk:", "discuție utilizator", "discuţie utilizator",
+        "special:contribuții/", "special:contribuţii/", "special:contributions/",
+    ];
+    if SEMNE.iter().any(|x| t.contains(x)) {
+        return true;
+    }
+    // `…&user=Nume` / `?user=Nume` (jurnalele): doar cu o valoare
+    for pre in ["?user=", "&user="] {
+        let mut de = 0;
+        while let Some(k) = t[de..].find(pre) {
+            let v = &t[de + k + pre.len()..];
+            if v.chars().next().map_or(false, |c| c != '&' && c != ' ' && c != ')') {
+                return true;
+            }
+            de += k + pre.len();
+        }
+    }
+    false
+}
+
+/// [`fara_externe`]; cu `adresa` (desfacerea plină v10, Î50 i): `[url]` fără etichetă (sau cu eticheta goală) → adresa,
+/// numărată în `puse`; `[mailto:…]` fără etichetă dispare și atunci (o adresă de e-mail nu se scrie în text); o adresă
+/// care duce la pagina sau la contribuțiile unui utilizator ([`adresa_de_utilizator`]) → semnul `[NUME]` (ca la
+/// `anonimizeaza`), numărată în `oameni`. Fără `adresa`: la octet [`fara_externe`] (desfacerea veche).
+pub fn fara_externe_opt(s: &str, adresa: bool, puse: &mut usize, oameni: &mut usize) -> String {
     let b = s.as_bytes();
     let m = mic(s);
     let mut o = String::with_capacity(s.len());
@@ -433,8 +501,20 @@ pub fn fara_externe(s: &str) -> String {
         }
         o.push_str(&s[ultim..i]);
         let inter = &s[i + 1..k];
-        if let Some(p) = inter.find([' ', '\t']) {
-            o.push_str(inter[p..].trim_start_matches([' ', '\t']));
+        let eticheta = inter.find([' ', '\t']).map(|p| inter[p..].trim_start_matches([' ', '\t']));
+        match eticheta {
+            Some(e) if !(adresa && e.trim().is_empty()) => o.push_str(e),
+            _ if adresa && !m[i + 1..].starts_with(b"mailto:") => {
+                let url = inter.find([' ', '\t']).map_or(inter, |p| &inter[..p]);
+                if adresa_de_utilizator(url) {
+                    o.push_str(crate::anonim::SEMN_NUME);
+                    *oameni += 1;
+                } else {
+                    o.push_str(url);
+                    *puse += 1;
+                }
+            }
+            _ => {}
         }
         i = k + 1;
         ultim = i;

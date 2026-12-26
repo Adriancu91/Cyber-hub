@@ -135,3 +135,8 @@ MĂSURAT pe arhiva 20261201 (multistream, `5294ee26…`), cu `--formule latex --
 identice, același număr de replici în fiecare fir; **2.131 de fire** (23,1 %) au alt text (3.265 din 62.367 de texte);
 `[…]` 9 → **4.070**, în 1.888 de fire (șabloanele care dispăreau fără urmă sunt acum vizibile); 52 de formule LaTeX, 125 de
 blocuri de cod; cuvinte 3.339.708 → 3.347.066; 1 replică goală doar pe plin. Test: `tests/discutii.rs` `desfacerea_plina_pastreaza_firele`.
+**v10 (26 dec, Î50 i de la bibliotecă, `SEMNE.md` §11):** `[adresă]` fără etichetă → adresa; spre pagina / contribuțiile unui
+utilizator → `[NUME]` (66, în 40 de fire); `mw` / `wmf` / `voy` nu mai sunt limbi; `{{f|X}}` / `{{tl|X}}` → `{{X}}`. MĂSURAT
+față de v9: **1.576 / 9.230 fire cu alt text**, aceleași id-uri și replici; `[…]` 4.078 → **1.966**; `fire.jsonl` `ee57c102…`.
+Fără opțiune: la octet ca înainte. **Rămas:** 80 de adrese spre utilizatori scrise ca text simplu (68 de fire), și în
+desfacerea veche — nevăzute de `anonimizeaza` (numele e în adresă, adesea cu `%XX`).

@@ -417,3 +417,24 @@ Cititorii: o paranteză lipsă după nume (datele scoase fiindcă lipseau din ca
 |---|---|
 | `articole_plin_v9.jsonl`, `de_citit_v9/*` | TUF |
 | `semne_v9.json`, `masura_v9.json`, `de_citit_v9_sumar.json` (doar numere și sume) | **hub** |
+
+## S. Desfacerea plină v10 — Î50 (i): legăturile fără etichetă, `mw` / `wmf` / `voy`, `{{f}}` / `{{ill2}}` (26 dec 2026, nota centrului 07:07, punctul 4; `SEMNE.md` §11)
+Aceleași variabile ca la E și O3. v10 schimbă **10.323** de articole față de v9 (1,9 %) și **1.576** de fire de discuție din 9.230
+(17,1 %); desfacerea veche rămâne la octet. ~6 min articolele, ~3 min discuțiile.
+```sh
+cd $P && git -C $H pull --ff-only && cargo build --release --offline --bin desface --bin discutii --bin semne_stricaciuni --bin fraze_noi --example masura_v10
+cargo test --release --offline --test plin --test discutii           # trebuie: 68 + 7 (1 la cerere)
+# S1. articolele cu v10; pe arhiva 20261201 trebuie: v9 84892f80…, v10 b268fe62…; „goluri” 743855 → 743425
+$R $P/target/release/desface --plin $A > $D/articole_plin_v10.jsonl
+$R $P/target/release/semne_stricaciuni $D/articole_plin_v9.jsonl $D/articole_plin_v10.jsonl > $D/semne_v10.json
+# S2. numărătorile (doar numere): adrese 24.751 în 10.180 articole, 85 → [NUME], mw/wmf/voy 4, f 5, ill2 485
+$R $P/target/release/examples/masura_v10 $D/w.jsonl > $D/masura_v10.json
+# S3. discuțiile pentru setul de conversație (cererea bibliotecii); trebuie: fire.jsonl ee57c102…, 9.230 de fire, aceleași id-uri
+$R $P/target/release/discutii --arhiva $A --sha256-sursa $S --desfacere plin --formule latex --cod pastrat --iesire $D/fire_plin_v10
+# S4. eșantionul: aceleași 12 felii, doar frazele schimbate față de textele citite (ca la P2 / Q3), cu articole_plin_v10.jsonl
+```
+Cititorii: o adresă scrisă în frază („Conform http://…”) nu e STRICAT — e cererea bibliotecii; `[NUME]` = adresă spre un utilizator, scoasă.
+| ieșire | unde |
+|---|---|
+| `articole_plin_v10.jsonl`, `fire_plin_v10/*`, `de_citit_v10/*` | TUF |
+| `semne_v10.json`, `masura_v10.json`, `fire_plin_v10/manifest.json`, `de_citit_v10_sumar.json` (doar numere și sume) | **hub** |

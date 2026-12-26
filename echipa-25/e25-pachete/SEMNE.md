@@ -312,3 +312,38 @@ Din cele 573 de texte, cele cu `[…]` sunt SEMN · `GAURA` (nu se citesc), deci
 schimbă direct cifra STRICAT a celor citite; Keith Lee („([…]) […] un wrestler”) iese din lista celor 17 rămase dacă are
 categoriile. **Nu** prezic cifra de < 5 %: cele 47 de texte STRICAT neatinse de v7 nu sunt atinse nici de v8 / v9 (lista lor
 pe titluri și feluri lipsește din hub — Blocaje).
+
+## 11. `plin v10` — Î50 (i) de la bibliotecă: legăturile fără etichetă, `mw` / `wmf` / `voy`, `{{f}}` / `{{ill2}}` (nota centrului 26 dec 07:07, punctul 4)
+Pas separat, cum a cerut centrul. Predicția: `PREDICTIE.md` (commitul de la ~11:00, înaintea codului; adaosul de la ~11:30,
+înaintea rulării a doua). Cifrele: `semne_plin_v10_20261201.json`. Unealta de măsură: `examples/masura_v10.rs`. SIMULARE pe procesor.
+Doar desfacerea plină se schimbă: `desface` fără `--plin` dă **la octet** același fișier (`2815edc2…`), iar `discutii` fără
+`--desfacere` aceleași `fire.jsonl` / `perechi.jsonl` / manifest (`cmp`).
+### 11.1 Ce face v10 (`src/wikitext.rs` `fara_externe_opt`, `fara_legaturi_opt`, `adresa_de_utilizator`; `src/plin.rs` `r_f`, `r_ill2`; teste `v10_*`, 4 noi)
+- **`[adresă]` fără etichetă** (sau cu eticheta goală) → adresa scrisă în text. `[mailto:…]` rămâne scos (o adresă de e-mail
+  nu intră în text). **Paza adăugată după prima rulare:** o adresă spre pagina, discuția sau contribuțiile unui utilizator
+  (`Utilizator:`, `User:`, `Discuție Utilizator`, `Special:Contribuții/…`, și scrise cu `%XX`; parametrul `user=` cu valoare)
+  → semnul `[NUME]` al lui `anonimizeaza`, nu adresa (prima rulare ar fi scris nume de oameni în ~70 de fire).
+- **`mw`, `wmf`, `voy`** nu mai sunt luate drept limbi: legătura rămâne cu textul ei (ca pe pagină).
+- **`{{f|X}}`** (și `Tl`, `T1`, `T`, redirecționări spre `Format:F`) → `{{X}}`, cu parametrii 2–5 fără nume și `subst:`, ca
+  pagina „Format:F” din arhivă; acoladele sunt ferite (nu se mai desfac). **`{{ill2|A|…}}`** → `A` (pagina „Format:Ill2” arată
+  `[[A]]` și apoi trimiterile spre alte limbi, ca `{{ill}}`, căruia îi dăm deja doar titlul românesc).
+### 11.2 MĂSURAT, v9 → v10
+| | articole (551.002) | discuții (`--desfacere plin --formule latex --cod pastrat`, 9.230 de fire) |
+|---|---|---|
+| adrese scrise în text / texte | **24.751** / 10.180 | ~1.487 de adrese noi |
+| adrese spre utilizatori → `[NUME]` | **85** | **66**, în 40 de fire |
+| legături `mw:` / `wmf:` / `voy:` păstrate | 4 | nenumărate separat |
+| `{{f}}` / `{{tl}}` desfăcute | 5 | ~2.130 de `{{` noi în text |
+| `{{ill2}}` desfăcute | 485 (139 de articole) | — |
+| `[…]` | 743.855 → **743.425** (−0,06 %) | 4.078 → **1.966** (−51,8 %) |
+| texte cu alt text | **10.323** (1,9 %) | **1.576** (17,1 %); id-urile și numărul de replici la fel la toate 9.230 |
+| `semne`: dublări „X X” | 71.458 → 71.467 (+9, copii scrise de autori: „[adresă] adresă”) | — |
+Versiunea: `desfacere` = `pachet_kronos::plin v10 …`; pe arhiva 20261201, `desface --plin` → SHA-256 **`b268fe62…`** (v9 `84892f80…`
+refăcut aici, neschimbat). `discutii --desfacere plin …` → `fire.jsonl` `ee57c102…` (v9 `b062b2b4…`). `cargo test --release --offline`:
+**279 verzi** + 4 la cerere (1 așteptare schimbată în `tests/discutii.rs`: `{{f|X}}` dădea `[…]`, acum `{{X}}`).
+### 11.3 Ce n-a făcut v10 (găsit, pentru centru)
+- **Adresele spre utilizatori scrise ca text simplu** (nu `[adresă]`) erau deja în discuții, și în desfacerea veche: **80 de adrese
+  în 68 de fire** (MĂSURAT pe `fire.jsonl` v9 și pe cel vechi, aceleași). `anonimizeaza` nu le vede (numele e în adresă, adesea
+  cu `%XX`). Aceeași pază (`adresa_de_utilizator`) se poate pune și pe adresele simple; n-am făcut-o, fiindcă ar schimba și
+  desfacerea veche, pe care se hotărăște ce fir intră (Blocaje).
+- Alte prefixe de 2–3 litere care nu sunt limbi: n-am căutat (cererea a numit trei).

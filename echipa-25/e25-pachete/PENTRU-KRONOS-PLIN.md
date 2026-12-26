@@ -19,6 +19,7 @@ din manifest spune versiunea; A′ și B trebuie să scrie **aceeași**.
 | v7 | 26 dec 2026, sesiunea a douăzeci și noua (`SEMNE.md` §8) | `9e32259c…` | **9,2 %** (Laboratorul, M-69) — nu pleacă; are o regresie: scoate un habitat din 340 de liste (§9) |
 | v8 | 26 dec 2026, sesiunea a treizecea (`SEMNE.md` §9) | `eb942e37…` | **de măsurat** (`RULARE-TUF.md` §Q); socoteala mea: tot ~9,2 % (regresia reparată, STRICAT neatins) — nu trece încă |
 | v9 | 26 dec 2026, sesiunea a treizecea (`SEMNE.md` §10) | `84892f80…` | **de măsurat** (`RULARE-TUF.md` §R): v8 + `{{dbio}}` / `{{este}}` din categoriile paginii + toate categoriile ascunse; `[…]` −12,1 % — STRICAT neatins, nu trece încă după socoteală |
+| v10 | 26 dec 2026, sesiunea a treizeci și una (`SEMNE.md` §11) | `b268fe62…` | **de măsurat** (`RULARE-TUF.md` §S): v9 + Î50 (i) de la bibliotecă: `[adresă]` fără etichetă → adresa (spre un utilizator → `[NUME]`), `mw` / `wmf` / `voy` nu sunt limbi, `{{f}}` / `{{ill2}}`; 10.323 de articole schimbate — STRICAT neatins, nu trece încă după socoteală |
 Cum se ia o versiune veche: `git -C <hub> worktree add --detach ../hub-vN <commit>`, apoi `cargo build --release --offline`
 acolo. Ce a reparat fiecare: v3 / v4 `SEMNE.md` §1–§5; v5 §6 (casetele de succesiune, tabelele deschise de șabloane, țara din
 steag); v6 §7 (repetările exacte, capul întins peste coloane, echipele naționale `{{fb}}`, `nowrap|`, `{{s|2}}`). **Din cele

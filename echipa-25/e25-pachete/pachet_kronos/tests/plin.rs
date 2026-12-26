@@ -678,3 +678,54 @@ fn v9_categoriile_ascunse_ies() {
     assert!(plin_repetari::e_categorie_ascunsa("Articole despre sportivi create automat"));
     assert!(!plin_repetari::e_categorie_ascunsa("Actori americani"));
 }
+
+// ---- plin v10 (Î50 i de la bibliotecă, nota centrului 26 dec 07:07, punctul 4): doar desfacerea plină. Inventate de noi.
+
+#[test]
+fn v10_legatura_externa_fara_eticheta_devine_adresa() {
+    let w = "Conform [http://exemplu.ro/raport], cifrele cresc. Vezi pe situl lor: [https://exemplu.org/a?b=1 ].";
+    let d = desface_plin(w);
+    assert_eq!(d.text, "Conform http://exemplu.ro/raport, cifrele cresc. Vezi pe situl lor: https://exemplu.org/a?b=1.");
+    assert_eq!(d.adrese, 2);
+    // cu etichetă: doar eticheta, ca înainte
+    assert_eq!(desface_plin("Vezi [http://exemplu.ro situl oficial].").text, "Vezi situl oficial.");
+    // e-mailul nu se scrie în text
+    let d = desface_plin("Scrieți la [mailto:cineva@exemplu.ro].");
+    assert_eq!((d.text.as_str(), d.adrese), ("Scrieți la .", 0));
+    // desfacerea veche rămâne la octet: legătura fără etichetă dispare
+    assert_eq!(wikitext::desface(w), "Conform , cifrele cresc. Vezi pe situl lor: .");
+}
+
+#[test]
+fn v10_adresa_spre_un_utilizator_devine_nume() {
+    // pagina, discuția sau contribuțiile unui om (și scrise cu %XX): nu se scrie adresa, ci semnul pentru cititor
+    let w = "Vezi [http://ro.wikipedia.org/wiki/Utilizator:Exemplu], [http://ro.wikipedia.org/w/index.php?title=Discu%C5%A3ie_Utilizator%3AExemplu&diff=1] și [http://ro.wikipedia.org/wiki/Special:Contributions/192.0.2.15].";
+    let d = desface_plin(w);
+    assert_eq!(d.text, "Vezi [NUME], [NUME] și [NUME].");
+    assert_eq!((d.adrese, d.adrese_oameni), (0, 3));
+    // jurnalul cu `user=` gol nu duce la un om; o adresă cu un IP de server rămâne
+    let d = desface_plin("Jurnal: [http://exemplu.org/index.php?title=Special%3ALog&type=block&user=&page=]; copie [http://192.0.2.1/search?q=x].");
+    assert_eq!(d.text, "Jurnal: http://exemplu.org/index.php?title=Special%3ALog&type=block&user=&page=; copie http://192.0.2.1/search?q=x.");
+    assert!(wikitext::adresa_de_utilizator("https://exemplu.org/x?action=log&user=Cineva"));
+    assert!(!wikitext::adresa_de_utilizator("https://ro.wikipedia.org/wiki/Utilizare_casnic%C4%83"));
+}
+
+#[test]
+fn v10_mw_wmf_voy_nu_sunt_limbi() {
+    let w = "Citiți [[mw:Help:Formatting|ajutorul despre formatare]], [[wmf:Privacy policy|politica]] și [[voy:Brașov]]. [[en:Brașov]]";
+    let d = desface_plin(w);
+    assert_eq!(d.text, "Citiți ajutorul despre formatare, politica și voy:Brașov.");
+    assert_eq!(d.alte_proiecte, 3);
+    // desfacerea veche: dispar ca legăturile spre alte limbi
+    assert_eq!(wikitext::desface(w), "Citiți ,  și .");
+}
+
+#[test]
+fn v10_f_tl_si_ill2() {
+    let d = desface_plin("Puneți {{f|Ciot}} sau {{tl|Citat web|url}} în articol; {{Format:T1|subst=da|Bun venit}}.");
+    assert_eq!(d.text, "Puneți {{Ciot}} sau {{Citat web|url}} în articol; {{subst:Bun venit}}.");
+    assert_eq!((d.sabloane_f, d.goluri), (3, 0));
+    let d = desface_plin("Ea a jucat cu {{ill2|Ion Pop|en|John Pop|fr}} și {{ill2|Ana{{!}}Ana Ionescu|de}}.");
+    assert_eq!(d.text, "Ea a jucat cu Ion Pop și Ana Ionescu.");
+    assert_eq!((d.ill2, d.goluri), (2, 0));
+}

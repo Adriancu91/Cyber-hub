@@ -180,7 +180,8 @@ fn desfacerea_plina_pastreaza_firele() {
     assert_eq!(vechi.iter().map(|f| f.nr).collect::<Vec<_>>(), plin.iter().map(|f| f.nr).collect::<Vec<_>>());
     assert_eq!(vechi[0].raspunsuri.len(), plin[0].raspunsuri.len());
     assert_eq!(vechi[0].intrebare, "Cum scriu  și  aici?");
-    assert_eq!(plin[0].intrebare, "Cum scriu […] și \\(a^2+b^2\\) aici?");
+    // v10 (Î50 i): `{{f|X}}` arată numele șablonului, ca pagina (până la v9: `[…]`)
+    assert_eq!(plin[0].intrebare, "Cum scriu {{Formular ștergere}} și \\(a^2+b^2\\) aici?");
     assert_eq!(texte(&plin[0])[0].0, "Așa: `x = 1`.");
     // replica doar cu un șablon: goală pe desfacerea veche → afară în amândouă
     assert_eq!(plin[0].raspunsuri.len(), 1);

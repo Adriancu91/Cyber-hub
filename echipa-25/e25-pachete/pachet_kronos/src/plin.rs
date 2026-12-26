@@ -20,13 +20,13 @@ use crate::wikitext;
 pub use crate::plin_piese::tara;
 
 /// Ce scriu programele la `desfacere` când folosesc desfacerea plină.
-pub const DESFACERE_PLIN: &str = "pachet_kronos::plin v9 (TABELE-SABLOANE.md, peste wikitext v1; formule: gol)";
+pub const DESFACERE_PLIN: &str = "pachet_kronos::plin v10 (TABELE-SABLOANE.md, peste wikitext v1; formule: gol)";
 
 /// Ce scriu programele la `desfacere` pentru felul de formule ales (`--formule gol|latex`, nota centrului 25 dec 03:41).
 pub fn desfacere_plin(f: Formule) -> &'static str {
     match f {
         Formule::Gol => DESFACERE_PLIN,
-        Formule::Latex => "pachet_kronos::plin v9 (TABELE-SABLOANE.md, peste wikitext v1; formule: latex)",
+        Formule::Latex => "pachet_kronos::plin v10 (TABELE-SABLOANE.md, peste wikitext v1; formule: latex)",
     }
 }
 
@@ -57,8 +57,8 @@ impl Formule {
 pub fn desfacere_plin_opt(o: Optiuni) -> &'static str {
     match (o.formule, o.cod) {
         (f, false) => desfacere_plin(f),
-        (Formule::Gol, true) => "pachet_kronos::plin v9 (TABELE-SABLOANE.md, peste wikitext v1; formule: gol; cod: pastrat)",
-        (Formule::Latex, true) => "pachet_kronos::plin v9 (TABELE-SABLOANE.md, peste wikitext v1; formule: latex; cod: pastrat)",
+        (Formule::Gol, true) => "pachet_kronos::plin v10 (TABELE-SABLOANE.md, peste wikitext v1; formule: gol; cod: pastrat)",
+        (Formule::Latex, true) => "pachet_kronos::plin v10 (TABELE-SABLOANE.md, peste wikitext v1; formule: latex; cod: pastrat)",
     }
 }
 
@@ -162,6 +162,14 @@ pub struct Desfacut {
     pub repetari: crate::plin_repetari::Repetari,
     /// v9: `{{dbio}}` / `{{este}}` din categoriile paginii (`plin_bio`)
     pub biografii: crate::plin_bio::Biografii,
+    /// v10 (Î50 i): legături `[url]` fără etichetă scrise ca adresa; legături `[[mw:…]]` / `[[wmf:…]]` / `[[voy:…]]`
+    /// păstrate cu textul lor; `{{f}}` / `{{tl}}` și `{{ill2}}` desfăcute
+    pub adrese: usize,
+    /// v10: `[url]` fără etichetă spre pagina / contribuțiile unui utilizator → `[NUME]` (nu adresa: ar purta numele omului)
+    pub adrese_oameni: usize,
+    pub alte_proiecte: usize,
+    pub sabloane_f: usize,
+    pub ill2: usize,
 }
 
 #[derive(Clone, Copy, Debug, PartialEq, Eq)]
@@ -502,6 +510,31 @@ fn r_mp(p: &Parametri) -> Option<String> {
 fn r_ill_wd(p: &Parametri) -> Option<String> {
     numit(p, "3").or_else(|| numit(p, "text")).or_else(|| p.poz.get(2).map(|x| String::from(x.trim())).filter(|x| !x.is_empty()))
 }
+/// v10 (Î50 i, `Format:F`; `Tl`, `T1`, `T` sunt redirecționări spre el): pagina arată numele șablonului între acolade,
+/// cu parametrii 2–5 după `|` (doar cei fără nume, ca pagina): `{{f|Ciot}}` → `{{Ciot}}`, `{{f|subst=da|X}}` → `{{subst:X}}`.
+/// Textul e ferit (acoladele nu se mai desfac), pus la loc la sfârșit.
+fn r_f(p: &Parametri) -> Option<String> {
+    let mut t = String::from("{{");
+    if numit(p, "subst").is_some() {
+        t.push_str("subst:");
+    }
+    t.push_str(&param(p, 1).unwrap_or_else(|| String::from("f")));
+    for k in 2..=5 {
+        if let Some(x) = param(p, k) {
+            t.push('|');
+            t.push_str(&x);
+        }
+    }
+    t.push_str("}}");
+    let mut o = String::with_capacity(t.len() * 2);
+    wikitext::fereste(&t, &mut o);
+    Some(o)
+}
+/// v10 (Î50 i, `Format:Ill2`): pagina arată `[[A]]`, apoi (dacă articolul românesc lipsește) trimiterile spre alte limbi:
+/// rămâne doar `A`, ca la `{{ill}}`.
+fn r_ill2(p: &Parametri) -> Option<String> {
+    param(p, 1).map(|t| dupa_bara(&t))
+}
 fn r_ill(p: &Parametri) -> Option<String> {
     // v4 (M-57, „rest de legătură cu bară, textul legăturii dublat”): `{{ill|en|Țintă{{!}}Text afișat|…}}` — titlul
     // local poate purta textul de afișat după `{{!}}`, ca o legătură `[[Țintă|Text]]`: se vede doar textul
@@ -743,6 +776,8 @@ pub fn regula(n: &str) -> Option<Regula> {
         "Mp" => r_mp,
         "Ill-wd" | "Ill-WD" => r_ill_wd,
         "Ill" => r_ill,
+        "Ill2" => r_ill2,
+        "F" | "Tl" | "T1" | "T" => r_f,
         "Dată" => r_data,
         "Dts-ro" => r_dts_ro,
         "Dim" => r_dim,
@@ -849,6 +884,9 @@ struct Stare {
     cod_sabloane: usize,
     /// v5: steaguri singure în celulă scrise ca numele țării
     steaguri: usize,
+    /// v10: `{{f}}` / `{{tl}}` și `{{ill2}}` desfăcute
+    sabloane_f: usize,
+    ill2: usize,
 }
 
 /// Rândul pe care stă poziția `a` în `s`: are text (altceva decât spații / semne de listă) înainte, pe același rând?
@@ -937,6 +975,11 @@ fn sabloane_plin(s: &str, st: &mut Stare, adanc: usize, in_text: bool) -> String
                         match t {
                             Some(t) if adanc < ADANC => {
                                 st.sabloane_desfacute += 1;
+                                match n.as_str() {
+                                    "F" | "Tl" | "T1" | "T" => st.sabloane_f += 1,
+                                    "Ill2" => st.ill2 += 1,
+                                    _ => {}
+                                }
                                 o.push_str(&sabloane_plin(&t, st, adanc + 1, true));
                             }
                             _ if in_rand => {
@@ -1832,8 +1875,12 @@ pub fn desface_plin_opt(w: &str, opt: Optiuni) -> Desfacut {
     // v7: golul `[…]` lăsat de un șablon chiar înainte de `]]` / `]` (`[[Fișier:X|… {{legendă|…}}]]`) închidea legătura
     // cu paranteza lui, iar `]` rămânea în text (684 de articole); cât se scot legăturile, golul stă sub un semn privat
     let t = t.replace(GOL, F_GOL_LEG);
-    let t = wikitext::fara_legaturi(&t);
-    let t = wikitext::fara_externe(&t);
+    // v10 (Î50 i): `mw` / `wmf` / `voy` nu sunt limbi; `[url]` fără etichetă → adresa (doar aici, nu în desfacerea veche)
+    let mut alte_proiecte = 0;
+    let mut adrese = 0;
+    let mut adrese_oameni = 0;
+    let t = wikitext::fara_legaturi_opt(&t, true, &mut alte_proiecte);
+    let t = wikitext::fara_externe_opt(&t, true, &mut adrese, &mut adrese_oameni);
     let t = t.replace(F_GOL_LEG, GOL);
     let t = wikitext::fara_magice(&t);
     let t = wikitext::randuri(&t);
@@ -1934,6 +1981,11 @@ pub fn desface_plin_opt(w: &str, opt: Optiuni) -> Desfacut {
         steaguri: st.steaguri,
         repetari,
         biografii,
+        adrese,
+        adrese_oameni,
+        alte_proiecte,
+        sabloane_f: st.sabloane_f,
+        ill2: st.ill2,
     }
 }
 

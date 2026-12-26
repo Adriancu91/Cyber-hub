@@ -167,3 +167,8 @@ let pachet = pachet_kronos::reteta::pachet_os(&intrare /* rezultat.json, harta, 
   paranteza lui când lipsesc date (29.770; 24.843 cu paranteza), `{{este}}` → „este” / „a fost” (31.582 / 7.740), toate categoriile
   ascunse scoase (3.300 de categorii, 49.446 de legături); `[…]` 846.625 → 743.855; `desface --plin` → `84892f80…`. `src/plin_bio.rs`,
   `src/plin_ascunse.rs` (din `proba/categorii_ascunse.py`), `tests/plin.rs` (`v9_*`), `RULARE-TUF.md` §R, `semne_plin_v9_20261201.json`.
+- **Nota 07:07 (26 dec), punctul 4 — `plin v10`, Î50 (i) de la bibliotecă** (`SEMNE.md` §11), pas separat: `[adresă]` fără etichetă →
+  adresa (24.751 în articole; spre pagina / contribuțiile unui utilizator → `[NUME]`, 85 + 66 în discuții), `mw` / `wmf` / `voy` nu
+  mai sunt limbi, `{{f}}` / `{{tl}}` → `{{X}}`, `{{ill2|A|…}}` → `A`; desfacerea veche la octet; discuții: 1.576 / 9.230 fire cu alt
+  text, `[…]` 4.078 → 1.966; `desface --plin` → `b268fe62…`. `examples/masura_v10.rs`, `tests/plin.rs` (`v10_*`), `RULARE-TUF.md` §S,
+  `semne_plin_v10_20261201.json`.
