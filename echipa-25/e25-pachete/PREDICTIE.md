@@ -1274,3 +1274,14 @@ text, primul fără semn de sfârșit (`.!?:;`) → scos, ca paragraful să răm
 din arhivă arată că afișează numele țării: codul → numele țării, cu tabelul „Country data” pe care îl avem deja.
 Prezic: (1) cele 5 texte reparate; (2) pe arhivă, articole schimbate: (a) 3.000–25.000, (b) 2.000–10.000, (c) 3.000–30.000,
 (d) sub 3.000; (3) desfacerea veche la octet aceeași (`2815edc2…`); (4) 0 dublări „X X” noi; (5) testele vechi trec neschimbate.
+### Rezultatele, scrise după probe, 26 dec ~18:10 (`SEMNE.md` §13)
+- (1) ✗ parțial: **3 din 5** reparate (Faraoani, Nemzeti, Royal Rumble). Roderick Strong nu: regula „după `)`” scotea și
+  exponenți adevărați (`(3.n)<sup>2</sup>`), am scos-o. (d) Handbal: neaplicat — „Format:FRA” afișează doar steagul, „Format:SWE”
+  steagul și numele: nu se poate o regulă unică fără să scot din arhivă ce afișează fiecare din cele ~600 de pagini.
+- (2) articole schimbate (MĂSURAT, v11 → v12, forma finală): 1.763 în total; (a) `<br>` 1.133 articole (prezis 3.000–25.000 ✗,
+  mai rare), (b) 426 articole (prezis 2.000–10.000 ✗), (c) 486 articole (prezis 3.000–30.000 ✗: după ce am cerut ca
+  primul rând să nu se termine cu o frază — fără notele de la coadă — au rămas puține).
+- (3) ✓ desfacerea veche la octet (`2815edc2…`). (4) ✓ practic: dublări „X X” 71.467 → 71.468 — singura nouă e refrenul unei poezii populare, scris de două ori în sursă pe două rânduri (`<br>`). (5) ✓ testele vechi trec neschimbate (doar numele versiunii în
+  `formule.rs` și `proverbe_dictionar.rs`); 288 trec, 0 picate, 4 la cerere.
+- N-am prezis: patru rulări pe arhivă până la forma finală, fiecare oprită de o greșeală văzută la citirea a 14 articole la
+  întâmplare: paragrafe lipite după note, exponentul după `)`, `E = mc<sup>2</sup>`, `DOOM<sup>2</sup>`, `1 milă<sup>2</sup>`.

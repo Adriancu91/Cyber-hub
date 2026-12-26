@@ -1,0 +1,55 @@
+{
+ "unealta": "pachet_kronos plin v12 (SEMNE.md §13, cele 14 texte necercetate din M-70); semne_stricaciuni v11 → v12 + examples/masura_v12 + diferența la octet v11 → v12; discutii --desfacere plin --formule latex --cod pastrat",
+ "arhiva": "rowiki-20261201-pages-articles-multistream.xml.bz2 (SHA-256 5294ee26…; v11 refăcut din ea la octet: cb0dba6a…; desfacerea veche refăcută la octet: 2815edc2…)",
+ "semne": [
+  {
+   "fisier": "v11.jsonl",
+   "sha256": "cb0dba6ab09895ad712ba9846a44a4883e7914120fff8da11e924a81fb7fd75e",
+   "texte": 551002,
+   "texte_cu_semne": 33088,
+   "texte_cu_dublari": 26539,
+   "dublari": 71467,
+   "in_in": 174,
+   "rand_incepe_gol": 16768,
+   "celula_goala": 179014,
+   "goluri": 740941
+  },
+  {
+   "fisier": "v12.jsonl",
+   "sha256": "3e86b1ca64491cd23c81265147f6987903a9e824afae9e8139c3e30d39804f94",
+   "texte": 551002,
+   "texte_cu_semne": 33089,
+   "texte_cu_dublari": 26540,
+   "dublari": 71468,
+   "in_in": 174,
+   "rand_incepe_gol": 16768,
+   "celula_goala": 179014,
+   "goluri": 740941
+  }
+ ],
+ "masura_v12": {
+  "articole": 551002,
+  "note_sus": 1302,
+  "articole_note_sus": 426,
+  "br_spatii": 4976,
+  "articole_br_spatii": 1133,
+  "randuri_fisier": 589,
+  "articole_randuri_fisier": 486,
+  "goluri": 728769
+ },
+ "articole_schimbate_v11_v12": 1763,
+ "dublari_noi": {
+  "numar": 1,
+  "de_unde": "refrenul unei poezii populare, scris de două ori în sursă, pe două rânduri despărțite cu <br> (acum cu spațiu)"
+ },
+ "discutii": {
+  "fire": 9230,
+  "aceleasi_id": true,
+  "fire_v11_sha256": "94fc1ed034d19c57…",
+  "fire_v12_sha256": "640c8289cf86e81d…",
+  "fire_schimbate": 59,
+  "doar_albe": 55,
+  "semne_de_nota_scoase": 4
+ },
+ "rulari_pana_la_forma_finala": 4
+}

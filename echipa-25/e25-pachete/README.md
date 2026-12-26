@@ -182,3 +182,8 @@ let pachet = pachet_kronos::reteta::pachet_os(&intrare /* rezultat.json, harta, 
   scoasă și din capul scris cu `|`; `p.<ref/>.` → `p.`; `{{nbsp}}` → spațiu. 15 din cele 47 schimbate, 11 `SURSA`; arhiva: 4.166
   articole, rânduri cu „ | ” în față 25.531 → 16.768, 0 dublări noi; `desface --plin` → `cb0dba6a…`; desfacerea veche la octet.
   `examples/masura_v11.rs`, `tests/plin.rs` (`v11_*`), `RULARE-TUF.md` §T, `semne_plin_v11_20261201.json`.
+- **Nota 08:40 (26 dec), pasul 2, partea a doua — `plin v12`, cele 14 texte necercetate din M-70** (`SEMNE.md` §13): `<br>` din
+  textul obișnuit → spațiu (Faraoani); semnul de notă `<sup>1</sup>` lipit de un nume scos, exponenții păstrați (Nemzeti
+  Bajnokság II); rândul doar cu o imagine din mijlocul unui paragraf scos (Royal Rumble). 3 reparate, 9 `SURSA`, Roderick Strong
+  nereparat (după `)` poate fi exponent), 3 nelămurite; arhiva: 1.763 articole, `desface --plin` → `3e86b1ca…`; desfacerea veche
+  la octet. `src/plin_v12.rs`, `examples/masura_v12.rs`, `tests/plin.rs` (`v12_*`), `RULARE-TUF.md` §U, `semne_plin_v12_20261201.json`.

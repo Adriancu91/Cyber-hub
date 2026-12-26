@@ -416,3 +416,67 @@ Discuțiile (`discutii --desfacere plin --formule latex --cod pastrat`): 9.230 d
 Din cele 53 de texte cu STRICAT pe v7, v11 schimbă 15. Dacă toate 15 trec, rămân 38 (6,6 %); dacă se socotesc și cele 11 `SURSA`
 (5 de mai înainte, 6 de azi), rămân **27 (4,7 %)** — sub țintă **doar** dacă cititorul primește `SURSA`-urile de azi. v11 atinge
 0,76 % din articole, deci pe cele 573 de texte cam 4 texte schimbate în afara listei: de recitit (`fraze_noi`), pot aduce STRICAT nou.
+
+## 13. `plin v12` — cele 14 texte necercetate din §12.2 (+ 2 rânduri), lista M-70 (nota centrului 26 dec 08:40, pasul 2)
+Predicția: `PREDICTIE.md` (commitul de dinaintea codului). Cifrele: `semne_plin_v12_20261201.json`. Unealta de măsură:
+`examples/masura_v12.rs`. SIMULARE pe procesor. Am citit în sursă (arhiva 20261201) toate cele 16 pagini. Desfacerea veche:
+la octet aceeași (`2815edc2…`, refăcută aici); v11 refăcut aici: `cb0dba6a…`.
+### 13.1 Ce face v12 (`src/plin_v12.rs`; teste `v12_*`, 3 noi)
+- **(a) `<br>` din textul obișnuit → un spațiu**, doar între două semne care nu sunt albe (în tabele se desface ca înainte):
+  „Bál<br>int<br>már<br>ton” dădea „Bálintmárton”; acum „Bál int már ton”, cum anunță fraza de dinainte.
+- **(b) Semnul de notă `<sup>1</sup>`** (1–2 cifre) lipit după un nume (cuvânt de cel puțin 3 litere care nu e unitate; la o
+  legătură `[[…|X]]` contează eticheta X; sau după ghilimele) **se scoate**: „CA Oradea1” → „CA Oradea”, „Arabia Saudită2” →
+  „Arabia Saudită”. Exponenții rămân: după cifre (`10<sup>8</sup>`), după o literă singură (`x<sup>2</sup>`), după unități și
+  funcții (`km<sup>2</sup>`, `[[…|km]]<sup>2</sup>`, `sin<sup>2</sup>`); literele scrise sus nu. **După `)` nu se scoate:** prima
+  rulare pe arhivă scotea și exponentul din „(3.n)<sup>2</sup>” (Icosidodecaedru), așa că Roderick Strong („(1)1”) rămâne;
+  **cel puțin 3 litere și nu doar majuscule:** a doua rulare (discuțiile) scotea exponentul din „E = mc<sup>2</sup>”, a treia
+  ediția din „DOOM<sup>2</sup>” (a doua ediție a dicționarului), a patra exponentul din „1 milă<sup>2</sup>” (unitățile scrise cu
+  numele lor: milă, picior, inch, țol, yard, leghe, metru intră în listă). Am citit câte 14 articole schimbate, alese la
+  întâmplare, după fiecare rulare.
+- **(c) Rândul doar cu imagini în mijlocul unui paragraf se scoate** (în afara șabloanelor și tabelelor, între două rânduri de
+  text, primul fără semn de sfârșit de frază — după ce i se scot notele și șabloanele de la coadă): „Mai” / rând gol / „multe
+  femei …” → „Mai” / „multe femei …”, fără rândul gol care rupea fraza. Prima formă nu scotea notele de la coadă și lipea
+  paragrafe întregi („… în 1933.<ref>…</ref>” / imagine / „Cu toate că …”): am văzut-o în 14 articole luate la întâmplare și am
+  strâns regula înainte de măsura de mai jos.
+- **(d) neaplicat:** șabloanele-țară cu cod (`{{FRA}}`, `{{SWE}}`) nu afișează la fel: „Format:SWE” și „Format:ITA” scriu steagul
+  și numele, „Format:FRA” doar steagul (numele e doar textul alternativ al imaginii), „Format:ROU” trece prin alt șablon. Ca să nu
+  ghicesc, ar trebui scos din arhivă, pentru fiecare din cele ~600 de pagini „Format:XXX”, ce text afișează (ca la `plin_date`).
+### 13.2 Cele 14 texte + 2 rânduri, unul câte unul (citit de mine în sursă și în ieșirea v12; de recitit de Laborator)
+| Articol | Rândul cititorului | Ce am găsit | v12 |
+|---|---|---|---|
+| Biserica de lemn „Sfântul Martin” din Faraoani | inscripția lipită | `<br>` între silabe, în text | **reparat** (a) |
+| Nemzeti Bajnokság II 1916–1917 | trimiterea la notă lipită de nume | `[[…]]<sup>1</sup>` în tabel | **reparat** (b) |
+| Roderick Strong | trimitere la notă lipită în listă | `(1)<sup>1</sup>`, după paranteză | nereparat: după `)` poate fi exponent (`(3.n)<sup>2</sup>`) |
+| Royal Rumble (2025) | fraze rupte în paragrafe | o imagine pusă pe rândul ei în mijlocul frazei, de două ori | **reparat** (c) |
+| Boală virală | coloane unite | lipsește o bară `\|` în sursă: lista „Boli” e în celula „Transmitere” (2 rânduri) | `SURSA` |
+| Bătălia de la Kurahove | cuvânt lipit, terminație greșită | „acumulareului” e scris așa în sursă | `SURSA` |
+| Cele șapte peceți | versetul înaintea titlului | citatul e înaintea titlului în sursă | `SURSA` |
+| Dellamorte Dellamore | bucată dublată lipită | „Severin Films.[[Severin Films]].” în sursă | `SURSA` |
+| Franz Boehm | bucată dublată | fraza e de două ori în sursă | `SURSA` |
+| Fenomenul orfanilor … | valoare trunchiată | „24,97” în sursă | `SURSA` |
+| Neyron | trimitere la notă rămasă | „[a 10]” scris de mână în sursă | `SURSA` |
+| Cărți de identitate în SEE (cele 2 rânduri rămase) | adresa / „Față” în coloane; rând dublat | celulele au legături `[adresă Față]` și o adresă goală; Irlanda e de două ori în sursă | `SURSA` |
+| Campionatul Mondial de Handbal Feminin 2023 | un nume și în rândul altei țări | Herbert Müller e în două rânduri în sursă; dar coloana „Țară” iese `[…]` (`{{FRA}}`) | `SURSA` + (d) neaplicat |
+| Râul Kir | rest de șablon de hartă la legături | „Static image” e eticheta legăturii în sursă; citările din listă (`{{Cite web}}`) dau `[…]` | nelămurit (citările din liste: neatinse) |
+| Sclavia copiilor | tabelul rezumat pus ca rânduri | n-am găsit niciun tabel în sursă (nici `{\|`, nici o casetă) | nelămurit: de cerut rândul |
+| Refugiat urban (rândul cu anii) | rânduri cu mai puține celule decât coloanele | celulele goale de la coada rândului se scot (de la v1) | neschimbat: o alegere (vezi Blocaje) |
+Pe scurt: **3 texte reparate** (Faraoani, Nemzeti, Royal Rumble), **9 texte `SURSA`** + 2 rânduri din Cărți de identitate,
+Roderick Strong nereparat, 3 nelămurite. Din cele 47 ale listei M-70: 18 schimbate de v11 + v12, 20 `SURSA`, 9 rămase (DD-WRT,
+Suzy Favor Hamilton, Singularitate goală, Hidrogen verde, Keith Lee — lămurite în §8.2 / §12.2 —, Roderick Strong, Râul Kir,
+Sclavia copiilor, Refugiat urban).
+### 13.3 MĂSURAT pe toată arhiva (551.002 articole), v11 → v12 (`semne_plin_v12_20261201.json`)
+| | v11 | v12 |
+|---|---|---|
+| articole cu alt text | — | **1.763** (0,32 %) |
+| semne de notă `<sup>N</sup>` scoase / articole | — | 1.302 / 426 |
+| `<br>` din text scrise ca spațiu / articole | — | 4.976 / 1.133 |
+| rânduri doar cu imagini scoase din mijlocul paragrafelor / articole | — | 589 / 486 |
+| `semne`: texte cu semne / dublări „X X” / rânduri cu „ \| ” în față / `[…]` | 33.088 / 71.467 / 16.768 / 740.941 | 33.089 / **71.468** / 16.768 / 740.941 |
+Singura dublare nouă: refrenul unei poezii populare, scris de două ori în sursă pe două rânduri (`<br>`), acum pe același rând.
+Versiunea: `desfacere` = `pachet_kronos::plin v12 …`; pe arhiva 20261201, `desface --plin` → SHA-256 **`3e86b1ca…`** (v11 `cb0dba6a…`
+refăcut aici, neschimbat). Discuțiile: 9.230 de fire, aceleași id-uri, **59** fire cu alt text (55 doar albul, din `<br>`; 4 semne
+de notă), `fire.jsonl` v11 `94fc1ed0…` refăcut, v12 `640c8289…`.
+### 13.4 Ce aștept pe eșantion (SOCOTIT, nu măsurat)
+Din cele 53 de texte cu STRICAT pe v7: v11 schimbă 15, v12 încă 3; cu `SURSA` de la v11 (11) și de azi (9), ar rămâne **15
+(2,6 %)** — sub țintă doar dacă cititorul primește toate cele 20 de `SURSA` și dacă cele 18 schimbate trec. v12 atinge 0,32 % din
+articole: pe cele 573 de texte, cam 2 schimbate în afara listei, de recitit cu `fraze_noi`.

@@ -461,3 +461,26 @@ celula goală din față nu e „coloană mutată” (tabelul n-are cap).
 |---|---|
 | `articole_plin_v11.jsonl`, `fire_plin_v11/*`, `de_citit_v11/*` | TUF |
 | `semne_v11.json`, `masura_v11.json`, `fire_plin_v11/manifest.json`, `de_citit_v11_sumar.json` (doar numere și sume) | **hub** |
+
+## U. Desfacerea plină v12 — cele 14 texte necercetate (M-70): `<br>` din text, semnul de notă `<sup>1</sup>`, imaginea din mijlocul paragrafului (26 dec 2026, nota centrului 08:40, pasul 2; `SEMNE.md` §13)
+Aceleași variabile ca la E și O3. v12 schimbă **1.763** articole față de v11 și **59** fire de discuție din 9.230;
+desfacerea veche rămâne la octet (`2815edc2…`). ~7 min articolele, ~3 min discuțiile.
+```sh
+cd $P && git -C $H pull --ff-only && cargo build --release --offline --bin desface --bin discutii --bin semne_stricaciuni --bin fraze_noi --example masura_v12
+cargo test --release --offline --test plin --test discutii           # trebuie: 76 + 7 (1 la cerere)
+# U1. articolele cu v12; pe arhiva 20261201 trebuie: v11 cb0dba6a…, v12 3e86b1ca…
+$R $P/target/release/desface --plin $A > $D/articole_plin_v12.jsonl
+$R $P/target/release/semne_stricaciuni $D/articole_plin_v11.jsonl $D/articole_plin_v12.jsonl > $D/semne_v12.json
+# U2. numărătorile (doar numere): semne de notă scoase 1302 (426 articole), <br> → spațiu 4976 (1133), rânduri cu imagini scoase 589 (486)
+$R $P/target/release/examples/masura_v12 $D/w.jsonl > $D/masura_v12.json
+# U3. discuțiile; trebuie: fire.jsonl 640c8289…, 9.230 de fire, aceleași id-uri
+$R $P/target/release/discutii --arhiva $A --sha256-sursa $S --desfacere plin --formule latex --cod pastrat --iesire $D/fire_plin_v12
+# U4. eșantionul: aceleași 12 felii, doar frazele schimbate față de textele citite (ca la T4), cu articole_plin_v12.jsonl;
+#     măsura întreagă (573 de texte) — cu semnul SURSA pentru cele 9 texte noi din SEMNE.md §13.2
+```
+Cititorii: „Bál int már ton csi nálta.” e inscripția despărțită în silabe din sursă (`<br>`), nu STRICAT; un paragraf care
+continuă pe rândul următor după ce a ieșit o imagine nu e „frază ruptă”.
+| ieșire | unde |
+|---|---|
+| `articole_plin_v12.jsonl`, `fire_plin_v12/*`, `de_citit_v12/*` | TUF |
+| `semne_v12.json`, `masura_v12.json`, `fire_plin_v12/manifest.json`, `de_citit_v12_sumar.json` (doar numere și sume) | **hub** |

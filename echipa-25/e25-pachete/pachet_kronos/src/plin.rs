@@ -20,13 +20,13 @@ use crate::wikitext;
 pub use crate::plin_piese::tara;
 
 /// Ce scriu programele la `desfacere` când folosesc desfacerea plină.
-pub const DESFACERE_PLIN: &str = "pachet_kronos::plin v11 (TABELE-SABLOANE.md, peste wikitext v1; formule: gol)";
+pub const DESFACERE_PLIN: &str = "pachet_kronos::plin v12 (TABELE-SABLOANE.md, peste wikitext v1; formule: gol)";
 
 /// Ce scriu programele la `desfacere` pentru felul de formule ales (`--formule gol|latex`, nota centrului 25 dec 03:41).
 pub fn desfacere_plin(f: Formule) -> &'static str {
     match f {
         Formule::Gol => DESFACERE_PLIN,
-        Formule::Latex => "pachet_kronos::plin v11 (TABELE-SABLOANE.md, peste wikitext v1; formule: latex)",
+        Formule::Latex => "pachet_kronos::plin v12 (TABELE-SABLOANE.md, peste wikitext v1; formule: latex)",
     }
 }
 
@@ -57,8 +57,8 @@ impl Formule {
 pub fn desfacere_plin_opt(o: Optiuni) -> &'static str {
     match (o.formule, o.cod) {
         (f, false) => desfacere_plin(f),
-        (Formule::Gol, true) => "pachet_kronos::plin v11 (TABELE-SABLOANE.md, peste wikitext v1; formule: gol; cod: pastrat)",
-        (Formule::Latex, true) => "pachet_kronos::plin v11 (TABELE-SABLOANE.md, peste wikitext v1; formule: latex; cod: pastrat)",
+        (Formule::Gol, true) => "pachet_kronos::plin v12 (TABELE-SABLOANE.md, peste wikitext v1; formule: gol; cod: pastrat)",
+        (Formule::Latex, true) => "pachet_kronos::plin v12 (TABELE-SABLOANE.md, peste wikitext v1; formule: latex; cod: pastrat)",
     }
 }
 
@@ -181,6 +181,11 @@ pub struct Desfacut {
     pub puncte_dublate: usize,
     /// v11: coloanele goale în toate rândurile de date, scoase și din capul scris cu `|` (primul rând, fără `!`)
     pub coloane_cap_simplu: usize,
+    /// v12 (`plin_v12`): semnele de notă `<sup>1</sup>` scoase; `<br>` din text scrise ca spațiu; rândurile doar cu
+    /// imagini scoase din mijlocul paragrafelor
+    pub note_sus: usize,
+    pub br_spatii: usize,
+    pub randuri_fisier: usize,
 }
 
 #[derive(Clone, Copy, Debug, PartialEq, Eq)]
@@ -2151,6 +2156,9 @@ pub fn desface_plin_opt(w: &str, opt: Optiuni) -> Desfacut {
         w
     };
     let t = wikitext::fara_comentarii(w0);
+    // v12 (M-70, Royal Rumble: „fraze rupte în paragrafe la mijloc”): rândul doar cu o imagine nu mai rupe paragraful
+    let mut randuri_fisier = 0;
+    let t = crate::plin_v12::fara_randuri_de_fisier(&t, &mut randuri_fisier);
     // v9: `{{dbio}}` / `{{este}}` din categoriile paginii (`plin_bio`), înaintea oricărui alt pas
     let mut biografii = crate::plin_bio::Biografii::default();
     let t = crate::plin_bio::biografii(&t, &mut biografii);
@@ -2165,6 +2173,9 @@ pub fn desface_plin_opt(w: &str, opt: Optiuni) -> Desfacut {
     let t = formule(&t, fel);
     // v11 (M-70, „punct dublat după valori”): `196 p.<ref …/>.` se vede „196 p.[1].”; fără notă ar rămâne „p..”
     let t = punct_dupa_note(&t, &mut st);
+    // v12 (M-70, Nemzeti Bajnokság II, Roderick Strong: „trimiterea la notă lipită de nume”): `X<sup>1</sup>` → `X`
+    let mut note_sus = 0;
+    let t = crate::plin_v12::fara_note_sus(&t, &mut note_sus);
     let t = wikitext::fara_scoase(&t);
     // v5: șabloanele-piesă de tabel (`{{S-start}}` …) puse la loc, ca tabelul să se desfacă întreg
     let (t, puse) = crate::plin_piese::pune_piese(&t);
@@ -2184,6 +2195,9 @@ pub fn desface_plin_opt(w: &str, opt: Optiuni) -> Desfacut {
     let t = wikitext::fara_magice(&t);
     let t = wikitext::randuri(&t);
     let t = wikitext::fara_apostrofuri(&t);
+    // v12 (M-70, Faraoani: „inscripția lipită, fără despărțirea în silabe anunțată”): `<br>` din text → spațiu
+    let mut br_spatii = 0;
+    let t = crate::plin_v12::br_spatiu(&t, &mut br_spatii);
     let t = wikitext::fara_html(&t);
     // v7: și entitățile HTML cu nume din standard care lipseau (`&nu;`, `&rho;`, `&isin;` …)
     let t = wikitext::entitati_cu(&t, ENTITATI_HTML);
@@ -2290,6 +2304,9 @@ pub fn desface_plin_opt(w: &str, opt: Optiuni) -> Desfacut {
         randuri_repetate: st.randuri_repetate,
         puncte_dublate: st.puncte_dublate,
         coloane_cap_simplu: st.coloane_cap_simplu,
+        note_sus,
+        br_spatii,
+        randuri_fisier,
     }
 }
 

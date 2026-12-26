@@ -804,3 +804,56 @@ fn v11_nbsp_e_spatiu() {
     assert_eq!(d.text, "Ordin: Anseriformes Familie: Anatidae; 5 km.");
     assert_eq!(d.goluri, 0);
 }
+
+#[test]
+fn v12_semnul_de_nota_sus_nu_se_lipeste_de_nume() {
+    // M-70 (Nemzeti Bajnokság II, Roderick Strong): `<sup>1</sup>` după un nume e semnul unei note de sub tabel
+    let w = "{| class=\"wikitable\"\n! Loc !! Echipă\n|-\n| 6 || [[Clubul Sportiv Lunca|CS Lunca]]<sup>1</sup>\n|}\n<sup>1</sup> S-a retras.";
+    let d = desface_plin(w);
+    assert_eq!(d.text, "Loc | Echipă\n6 | CS Lunca\n\n1 S-a retras.");
+    assert_eq!(d.note_sus, 1);
+    // după o paranteză rămâne (prima rulare pe arhivă: `(3.n)<sup>2</sup>` e exponent); și după o legătură spre o unitate
+    let d = desface_plin("Configurația (3.n)<sup>2</sup>, are 3 [[kilometru pătrat|km]]<sup>2</sup> și [[Lunca]]<sup>2</sup>.");
+    assert_eq!(d.text, "Configurația (3.n)2, are 3 km2 și Lunca.");
+    assert_eq!(desface_plin("Ecuația E = mc<sup>2</sup> și ab<sup>2</sup>.").text, "Ecuația E = mc2 și ab2.");
+    assert_eq!(desface_plin("1 milă<sup>2</sup> = 2,59 km<sup>2</sup>.").text, "1 milă2 = 2,59 km2.");
+    // o siglă cu ediția ei rămâne (DOOM2 e a doua ediție)
+    assert_eq!(desface_plin("Regulile din DOOM<sup>2</sup> și din [[Dicționar|DEX]]<sup>1</sup>.").text, "Regulile din DOOM2 și din DEX1.");
+    assert_eq!(d.note_sus, 1);
+    // exponenții rămân: după cifre, după o literă singură, după unități, după o funcție, după două litere
+    let d = desface_plin("Are 120 km<sup>2</sup>, adică 1,2·10<sup>8</sup> m<sup>2</sup>; x<sup>2</sup> + sin<sup>2</sup>a; H<sub>2</sub>O.");
+    assert_eq!(d.text, "Are 120 km2, adică 1,2·108 m2; x2 + sin2a; H2O.");
+    assert_eq!(d.note_sus, 0);
+    // literele scrise sus (ordinalele) nu se ating
+    assert_eq!(desface_plin("secolul XIX<sup>e</sup> și Lunca<sup>a</sup>.").text, "secolul XIXe și Luncaa.");
+}
+
+#[test]
+fn v12_br_din_text_e_spatiu() {
+    // M-70 (Faraoani): inscripția „despărțită în silabe” se lipea într-un singur cuvânt
+    let d = desface_plin("Pe ușă scrie:\n\nLun<br>ca<br/>Ma<br />re.\n\nSfârșit<br>\nrând.");
+    assert_eq!(d.text, "Pe ușă scrie:\n\nLun ca Ma re.\n\nSfârșit\nrând.");
+    assert_eq!(d.br_spatii, 3);
+    // în tabele, `<br>` se desface ca înainte (v4: „, ” între bucăți)
+    assert_eq!(desface_plin("{|\n! A !! B\n|-\n| Ion<br>Dan || 3\n|}").br_spatii, 0);
+}
+
+#[test]
+fn v12_randul_cu_imagine_nu_rupe_paragraful() {
+    // M-70 (Royal Rumble): imaginea pusă între două rânduri ale aceleiași fraze
+    let w = "Au început meciul doi luptători. Mai \n[[Fișier:Lupta.jpg|miniatura|[[Ion Pop]], care revine]]\nmulți au intrat apoi.\n\nAlt paragraf.";
+    let d = desface_plin(w);
+    assert_eq!(d.text, "Au început meciul doi luptători. Mai \nmulți au intrat apoi.\n\nAlt paragraf.");
+    assert_eq!(d.randuri_fisier, 1);
+    // după un sfârșit de frază, după un titlu, lângă o listă, în tabel sau în șablon: ca înainte
+    for w in [
+        "Fraza se termină aici.\n[[Fișier:A.jpg|miniatura|A]]\nAlt paragraf.",
+        // și cu notele / șabloanele de după punct
+        "Fraza se termină aici.<ref name=\"a\">Carte, p. 3.</ref><ref name=\"b\" />{{sfn|Pop|1990}}\n[[Fișier:A.jpg|miniatura|A]]\nAlt paragraf.",
+        "== Istoric ==\n[[Fișier:A.jpg|miniatura|A]]\nText.",
+        "* unu\n[[Fișier:A.jpg|miniatura|A]]\n* doi",
+        "{{Casetă|\ntext\n[[Fișier:A.jpg|miniatura|A]]\nalt text}}\nRând.",
+    ] {
+        assert_eq!(desface_plin(w).randuri_fisier, 0, "{w}");
+    }
+}
