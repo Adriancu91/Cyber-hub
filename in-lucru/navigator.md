@@ -1,1 +1,1 @@
-ocupat · început 2026-12-26 02:45 · sarcina: N3b/B6 I04 — codorul Opus (RFC 6716), partea CELT · estimat gata: 05:30
+liber · terminat 2026-12-26 04:03 · următorul pas: SILK și modul hibrid la decodorul Opus (vorbirea), apoi decodarea VP8; altfel vectori de mișcare la VP8 (NEWMV) sau B6 CSS: revert în @keyframes, font-width, @scope din foi construite / <link>
