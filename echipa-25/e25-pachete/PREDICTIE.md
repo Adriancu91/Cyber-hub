@@ -1233,3 +1233,15 @@ vechi pică pe Linux **de fiecare dată** (determinist), iar cu numele făcute u
   cea bănuită, dar cursa e mai rară decât credeam când rulează toate testele.
 - (2) ✓ paza cu numele vechi: **30 / 30** picate, de fiecare dată; cu numele unice: 0 / 300, 0 / 100, 0 / 50.
 - (3) ✓ programul neschimbat; un singur fișier schimbat; v4 cu fișierul nou: **237 trec, 0 picate, 4 sărite**; hub-ul: 279 / 0 / 4.
+
+## `plin v11` — cele 47 de texte (M-70), întâi tabelele de traseu „Autostrada … (Franța)”; scrisă 26 dec ~15:05, ÎNAINTEA codului
+Citit în sursă (arhiva 20261201, cele 47 de pagini): tabelele de traseu **nu au cap nici în sursă**; prima coloană are doar o
+pictogramă cu text alternativ (`[[File:AB-AS.svg|30px|Ieșire]] 18 - …`, `…|Intersecție]]`) sau nimic, deci v10 scrie rânduri
+care încep cu „ | ” și pierde „Ieșire” / „Intersecție”. Rândurile dublate din A63 („25 - Cestas”, „De la ieșirea 17 …”) sunt
+**în sursă** (SURSA); „A50 / A50” din A50 sunt două pictograme diferite (început / sfârșit), cu același număr scris.
+Ce fac: (a) pictograma mică (≤ 50 px) dintr-o celulă, cu text alternativ, → textul ei; (b) în tabelele fără nicio celulă de cap
+și fără titlu, celulele goale nu se mai scriu (nici „ | ” la început); (c) în aceleași tabele, un rând scris la fel ca cel de
+dinaintea lui iese.
+Prezic: (1) toate cele 10 tabele de traseu din listă fără „ | ” la început și cu „Ieșire” / „Intersecție”; (2) pe arhiva
+întreagă (551.002) se schimbă **între 15.000 și 60.000** de articole, aproape toate din (b); (c) scoate **sub 5.000** de rânduri;
+(3) desfacerea veche rămâne la octet aceeași; (4) testele vechi trec toate, poate 1–3 așteptări de schimbat la (b).
