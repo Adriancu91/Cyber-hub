@@ -80,7 +80,7 @@ Timpul pe feluri de lansări (853 de lansări pe pas): **nu avem încă tabelul*
 
 **26 dec 04:48 — PAZA și L-3 probate pe placă:** paza `--garda-scara` trece de 90.290 (pas refăcut la S = 2.048, urcă înapoi singură; 97.297 de pași, nimic scris); economiile merg pe `--faza-bucati` și pe faza a doua a rândului de noapte. **Rămâne pentru noapte: rândul cu economiile + paza în forma cu două locuri și puncte cu cheile pazei (sesiunea OS) și regula lui Kronos.**
 
-**26 dec 07:06 — R-8 „triunghiul împăturit” PROBAT pe placă (05:58–06:11, `cand-834j`):** aceleași sume ca martorul (aceiași biți), arena −378 MiB, liber după arenă 2.024 → **2.402 MiB**, 0 ms (`rezultate/2026-12-26-workstation-r8p/REZULTAT.md`). Cu R-1 + D-1 + R-3 + R-8: +1.498 MiB față de forma fără economii (904 MiB). De măsurat: R-8 + R-3 în același rând, pe forma de noapte, și la 16 straturi.
+**26 dec 07:06 — R-8 „triunghiul împăturit” PROBAT pe placă (05:58–06:11, `cand-834j`):** aceleași sume ca martorul (aceiași biți), arena −378 MiB, liber după arenă 2.024 → **2.402 MiB**, 0 ms (`rezultate/2026-12-26-workstation-r8p/REZULTAT.md`). Cu R-1 + D-1 + R-8 (fără R-3; îndreptat 09:25): +1.498 MiB față de forma fără economii (904 MiB); toate patru împreună nemăsurat (socotit ~2.630 MiB liberi). De măsurat: R-8 + R-3 în același rând, pe forma de noapte, și la 16 straturi.
 
 **26 dec 09:15 — paza pe două locuri (P624) PROBATĂ pe placă (08:44–09:03, `cand-834l`):** la bit cu martorul, cost **+0,67 %** pe pas (273,472 → 275,307 ms), față de +24 % în forma cu un loc (`rezultate/2026-12-26-workstation-p624/REZULTAT.md`). Pentru noapte mai trebuie: rândul de noapte cu economiile (R-1, D-1, R-3, R-8) + paza împreună, probat scurt; apoi „da”-ul lui Adrian pentru paza în rețetă.
 

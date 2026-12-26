@@ -22,6 +22,6 @@ Rândul `NU TRECE (vezi randurile de mai sus)` apare la ambele, ca la toate rân
 `punct.ck`, pasul 88000 din 170000, `sha256 e01eb2b4f55cdf0f4742b96915f6f1e6f843b75ad76dbd164c2d8a35794fde9a` la ambele citiri. Windows înapoi, `laborator-ocupat` LIBER.
 
 ## Ce înseamnă
-Cu R-1 + D-1 + R-3 + R-8, la 12 × 768 lot 6 rămân liberi **2.402 MiB** după arenă (904 fără nicio economie: **+1.498 MiB**). Nemăsurat încă: R-8 împreună cu R-3 în același rând, pe forma de noapte (`--ferestre-pachet --faza-bucati`) și la 16 straturi.
+**Îndreptat de centru la 09:25:** rândul R8P are R-1 + D-1 + R-8, **fără R-3** (`--fara-zone-moarte` nu e în rând). Deci la 12 × 768 lot 6: **2.402 MiB liberi cu R-1 + D-1 + R-8** (904 fără nicio economie: +1.498 MiB); cu R-1 + D-1 + R-3, măsurat ieri: 2.252 MiB. **Toate patru împreună: nemăsurat** (socotit ~2.630 MiB = 2.402 + 228). De măsurat: R-8 + R-3 în același rând, pe forma de noapte (`--ferestre-pachet --faza-bucati`) și la 16 straturi.
 
 *Scris de centru, 26 dec 07:05.*
