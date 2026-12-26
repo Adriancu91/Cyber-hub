@@ -1,0 +1,10 @@
+2026-12-26 08:53:17: randurile procesorului, si separat (P6-534): /disk/raport/ciclu-auto-20261226-0853-procesorul-513.txt (22 randuri, 7629 octeti)
+2026-12-26 08:53:17: randurile rularii, scrise inainte de eliberarea memoriei (P6-507), pe discul propriu: /disk/raport/ciclu-auto-20261226-0853-randuri-513.txt (1389 randuri, 201355 octeti, 20 ms); urmeaza copia pe stick
+2026-12-26 08:53:18: #513: randurile rularii, scrise inainte de eliberarea memoriei (P6-507), pe discul propriu: /disk/raport/ciclu-auto-20261226-0853-randuri-513.txt (1389 randuri, 201355 octeti, 20 ms); copia pe stick: /usb/raport/ciclu-auto-20261226-0853-randuri-513.txt (440 ms)
+2026-12-26 08:53:18: #513: randurile procesorului, si separat (P6-534): /disk/raport/ciclu-auto-20261226-0853-procesorul-513.txt (22 randuri, 7629 octeti); copia pe stick: /usb/raport/ciclu-auto-20261226-0853-procesorul-513.txt
+2026-12-26 08:53:18: #513: rezumatul gata (1391 randuri); eliberez memoria pasilor
+2026-12-26 08:53:18: #513: memoria pasilor eliberata; heap 313 / 4941 MiB; opresc lantul placii
+2026-12-26 08:53:20: lantul placii inchis; scriu 1475 randuri in jurnalul nucleului (P6-506)
+2026-12-26 08:53:21: cele 1475 randuri scrise in 900 ms (ecranul mutat de 202 ori); urmeaza raportul programului
+2026-12-26 08:53:22: test-placa nr. 1: testul s-a intors (kronos: lant: gpu0: rezultat lant: toti pasii au trecut (94322 scrieri); kronos: PE PLACA: 16 simboluri, fiecare comparat in nucleu cu procesorul (dupa placa, motorul rapid al OS-ului) (lantul intreg + textul in 521700 ms); antrenare mini pe placa (arena in VRAM): TRECE (antrenarea cu arena in VRAM = oracolul); antrenare #513 pe placa (arena in VRAM): NU TRECE (vezi randurile de mai sus); rularea lunga (--pasi-513 1000, P6-431): 1000 / 1000 pasi, toate pierderile si normele numere: DA; pierderea medie pe ferestre de 100: prima 10.2910, ultima 9.7091); scriu copia raportului (P6-444)
+2026-12-26 08:53:23: test-placa nr. 1: copia raportului scrisa (/usb/raport/ciclu-auto-20261226-0853.txt); trimit rapoartele in hub (P6-444)
