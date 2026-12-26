@@ -1,30 +1,35 @@
 # Agentul de bord — starea live (Cyber Universe OS)
 
-**Actualizat:** 2026-12-27 00:26 (ceasul OS-ului) · tura 4 · fara abateri noi
+**Actualizat:** 2026-12-27 00:26 (ceasul OS-ului) · tura 1 · fara abateri noi
 
-## Rezumatul lui Claude (2026-12-27 00:19; urmatorul la abatere sau la ~10 min)
-**Ce ruleaza:** calculatorul e pornit de 36 de secunde. Lista automata e la testul 2 din 3, un test pe placa video cu 200 de pasi (raport in /usb/auto/raport-20261227-0019.txt). Nu exista alte lucrari.
-**Cifre:** jurnalul nu arata inca pasi facuti, viteza, pierderi sau temperatura pentru acest test. Memorie: libera ~130.700 MiB, folosita ~57 MiB.
-**Retea:** conectata la 100 Mb/s, adresa primita prin DHCP. Toate discurile si stick-ul sunt montate.
-**Abateri:** nicio eroare si niciun avertisment. Un singur detaliu la placa de retea: semnalul „LAN_INIT_DONE” nu a venit la pornire, dar legatura merge. Cititorul de carduri e gol, ceea ce e normal.
+## Rezumatul lui Claude (2026-12-27 00:26, acum)
+**Acum:** lista automata e la ultimul pas, **[3/3] antrenarea punct-513**. In jurnal nu apar inca pasi, viteza, pierderi sau temperatura pentru ea. Calculatorul merge de circa 7,5 minute.
+
+**Testul placii video:** toti cei 17 pasi au trecut (32.940 scrieri), iar raportul a fost trimis cu succes pe GitHub.
+
+**Memorie si retea:** sunt folositi circa 5,2 GiB si mai sunt liberi circa 122 GiB. Reteaua e conectata la 100 Mb/s.
+
+**Abateri:**
+- Sistemul a blocat 11 scrieri pe care placa video le-a cerut in afara zonei permise, la pasul „i8e-golden”. Testul a trecut totusi.
+- Procesul nr. 9 s-a incheiat fortat (cod -9), fara alta explicatie in jurnal.
 
 ## Abateri noi
 - niciuna
 
-## Cifrele brute (la fiecare 2 min, fara Claude)
+## Cifrele brute (la fiecare 0 min, fara Claude)
 ```
 $ uptime
-pornit de 422.50 s
+pornit de 453.94 s
 $ mem
-memorie: libera 125405 MiB, folosita 5466256 KiB (heap 34157 / 5237364 KiB)
+memorie: libera 125405 MiB, folosita 5466256 KiB (heap 29993 / 5237364 KiB)
 $ lucrare stare
 lucrarile din /usb/lucrari:
   niciuna (fisele: <nume>.txt; vezi docs/LUCRARI.md)
 $ net
   I219-LM  MAC xx:xx:xx:xx:xx:xx
-  pachete trimise 1770, primite 1880
+  pachete trimise 1850, primite 1960
   legatura: da, 100 Mb/s, full duplex; PHY 015400a6 (BMSR 796d); bloc DMA 0x23b0000
-  registre: CTRL 00100240, STATUS 40080443, CTRL_EXT 815a1027, EXTCNF_CTRL 002c0089, PHY_CTRL 0004000c, FWSM 60000040, FEXTNVM 08430a02, FEXTNVM4 20000007, RCTL 04008002, TCTL 000400fa, RDBAL 023b0000, RDBAH 00000000, RDH 00000018, RDT 00000017, TDH 0000000a, TDT 0000000a (pasii de pornire: log e1000)
+  registre: CTRL 00100240, STATUS 40080443, CTRL_EXT 815a1027, EXTCNF_CTRL 002c0089, PHY_CTRL 0004000c, FWSM 60000040, FEXTNVM 08430a02, FEXTNVM4 20000007, RCTL 04008002, TCTL 000400fa, RDBAL 023b0000, RDBAH 00000000, RDH 00000008, RDT 00000007, TDH 0000001a, TDT 0000001a (pasii de pornire: log e1000)
   IPv4 x.x.x.x  masca x.x.x.x  ruta x.x.x.x  DNS x.x.x.x
 $ lista automata
 in lucru (/usb/auto/raport-20261227-0019.txt); ultimul rand pornit: [3/3] antrenare punct-513
