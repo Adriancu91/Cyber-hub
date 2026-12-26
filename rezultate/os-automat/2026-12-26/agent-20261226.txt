@@ -252,3 +252,37 @@ Nu sunt erori sau avertismente. O singura abatere minora la pornire: placa de re
 
 **Abateri:** nicio eroare sau avertisment, toate citirile placii au reusit.
 
+2026-12-26 15:22 tura 21
+**Ce ruleaza:** lista automata e la pasul 3 din 4, un test pe placa video (170000 de pasi, lot 6). Calculatorul e pornit de aproximativ 44 de minute. Nu exista alte lucrari in coada.
+
+**Pasi, viteza, pierderi:** randurile noi nu contin aceste cifre. Apar doar mesaje tehnice ale placii video.
+
+**Placa video:**
+- temperatura: 67,4 °C
+- incarcare: nucleu 100%, memorie 69%
+- putere: 278 W din limita de 290 W
+- ceasuri: nucleu 1905 MHz, memorie 9501 MHz, mod de performanta maxima
+
+**Incetinire:** placa raporteaza un motiv de incetinire (cod 0x04), dar nu e cel termic.
+
+**Memoria calculatorului:** sunt folositi aproximativ 6,6 GiB, iar liberi raman aproximativ 121 GiB. Reteaua merge la 100 Mb/s.
+
+**Abateri:** nu apar erori sau avertismente. Testul inca ruleaza.
+
+2026-12-26 15:33 tura 26
+**Ce ruleaza:** lista automata e la testul 3 din 4 (test-placa, tinta 170000 pasi, lot 6), pornit de ~54 de minute. Jurnalul nu arata inca pasi, viteza sau pierderi.
+**Placa video:** 67 °C, ceas nucleu 1920 MHz, memorie 9501 MHz, stare de performanta maxima (P0), incarcare nucleu 88 si memorie 64 (valori brute). Consum ~277 W din limita de 290 W.
+**Incetinire:** placa raporteaza un motiv de incetinire (cod 0x4), dar nu e termic. Toate citirile placii au reusit.
+**Memorie:** ~121 GiB libera, ~6,6 GiB folosita.
+**Retea:** conectata la 100 Mb/s.
+**Abateri:** nicio eroare si niciun avertisment. Notele „scriere fara recitire” sunt doar informative.
+
+2026-12-26 15:44 tura 31
+**Ce ruleaza:** lista automata, pasul 3 din 4: testul pe placa video (170000 de pasi, lot 6, punct de salvare la 4000). Calculatorul e pornit de aproximativ 65 de minute.
+
+**Placa video:** lucreaza la maximum (stare P0, nucleu 100%, memorie 69%), la 67 °C. Ceasurile sunt 1920 MHz la nucleu si 9501 MHz la memorie. Consuma circa 277–279 W din limita de 290 W.
+
+**Memoria calculatorului:** aproximativ 6,6 GiB folositi, 121 GiB liberi. Reteaua e conectata la 100 Mb/s.
+
+**Abateri:** nu apar erori sau avertismente. Placa e incetinita usor (motiv 0x4), dar nu din cauza temperaturii, ci probabil din cauza limitei de putere. In jurnalul nou nu apar inca pasii facuti, viteza sau pierderile, iar testul nu s-a terminat.
+
