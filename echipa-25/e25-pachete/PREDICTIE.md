@@ -1321,3 +1321,14 @@ ascuns, eticheta neînchisă pe rând = neatinsă); (2) pe arhivă: 120–230 de
 scad cu 50–1.500 (cheia de sortare e de cele mai multe ori chiar textul văzut: „335 335 î.Hr.”); (4) `[…]` aproape neschimbat
 (±300); (5) desfacerea veche la octet aceeași (`2815edc2…`); (6) discuțiile: cel mult 20 de fire schimbate din 9.230;
 (7) testele vechi trec neschimbate (doar numele versiunii).
+### Rezultatele, scrise după probe, 26 dec ~21:20 (`SEMNE.md` §15; predicția e din commitul `382169d01`, 20:58 — ora „~21:05” de sus e greșită)
+- (1) ✓ testele noi trec (2 teste `v14_*`, 6 cazuri), din prima.
+- (2) ✓ articole schimbate: **203** (prezis 120–230); etichete scoase 5.073 în 226 de articole (o parte erau în note și
+  tabele lăsate deoparte, deci n-au schimbat textul).
+- (3) ✗ dublări „X X”: 71.474 → 71.469 (−5; prezis −50 … −1.500). Cheia stătea de cele mai multe ori **lipită** de textul văzut,
+  fără spațiu („18648 ianuarie”, „j5 ani”), deci numărătorul nu o vedea ca dublare; ce s-a reparat se vede în diferențe, nu în el.
+- (4) ✓ `[…]`: 666.486 → 666.460 (−26).
+- (5) ✓ desfacerea veche la octet aceeași (`2815edc2…`, refăcută aici).
+- (6) ✓ discuțiile: 1 fir schimbat din 9.230 (aceleași id-uri).
+- (7) ✓ testele vechi trec (doar numele versiunii în `formule.rs` și `proverbe_dictionar.rs`); 292 trec, 0 picate, 4 la cerere.
+- N-am prezis: **13 celule goale noi** (5 articole) — celule cu doar cheia ascunsă, goale și pe pagină.

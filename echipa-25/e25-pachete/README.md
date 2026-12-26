@@ -192,3 +192,8 @@ let pachet = pachet_kronos::reteta::pachet_os(&intrare /* rezultat.json, harta, 
   (`proba/sabloane_tara.py` → `src/plin_tari_cod.rs`); paza „alături” (`{{RUS}} [[Rusia]]` → o dată). Arhiva: 2.785 articole,
   `[…]` 740.941 → 666.486, 6 dublări noi (toate așa și pe pagină); `desface --plin` → `dd4591cf…`; desfacerea veche la octet.
   `examples/masura_v13.rs`, `tests/plin.rs` (`v13_*`), `RULARE-TUF.md` §V, `semne_plin_v13_20261201.json`.
+- **`plin v14` — conținutul ascuns** (`SEMNE.md` §15; §14.4): etichetele cu `display:none` / `visibility:hidden` (cheile de
+  sortare din tabele, resturile uneltei de traducere, semnele puse doar pentru aliniere) scoase cu tot conținutul, cu
+  imbricare; neînchise pe rând = neatinse. Arhiva: 203 articole, 5.073 etichete, dublări 71.474 → 71.469, 13 celule goale ca pe
+  pagină; `desface --plin` → `88fe45a8…`. `src/plin_v14.rs`, `examples/masura_v14.rs`, `tests/plin.rs` (`v14_*`),
+  `RULARE-TUF.md` §W, `semne_plin_v14_20261201.json`.

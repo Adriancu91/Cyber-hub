@@ -1,0 +1,65 @@
+{
+ "unealta": "pachet_kronos plin v14 (SEMNE.md §15, conținutul ascuns display:none / visibility:hidden); semne_stricaciuni v13 → v14 + examples/masura_v14 + diferența la octet v13 → v14; discutii --desfacere plin --formule latex --cod pastrat",
+ "arhiva": "rowiki-20261201-pages-articles-multistream.xml.bz2 (SHA-256 5294ee26…; v13 refăcut din ea la octet: dd4591cf…); desfacerea veche refăcută la octet: 2815edc2…",
+ "in_wikitext_inainte_de_cod": {
+  "span_display_none": 4857,
+  "articole_span": 175,
+  "div_display_none": 103,
+  "articole_div": 41,
+  "sup_display_none": 3,
+  "span_visibility_hidden": 117,
+  "articole_span_hidden": 12,
+  "div_visibility_hidden": 1
+ },
+ "semne": [
+  {
+   "fisier": "v13.jsonl",
+   "sha256": "dd4591cfa8613fb8183c46d40a1c32fb0ed4ba3f711283736599c7b539a7129d",
+   "texte": 551002,
+   "texte_cu_semne": 33091,
+   "texte_cu_dublari": 26543,
+   "dublari": 71474,
+   "in_in": 174,
+   "rand_incepe_gol": 16768,
+   "celula_goala": 179016,
+   "goluri": 666486
+  },
+  {
+   "fisier": "v14.jsonl",
+   "sha256": "88fe45a8bc84282147d3666c58d47eeb4a220c7f17583539ac9c017c52d1733b",
+   "texte": 551002,
+   "texte_cu_semne": 33090,
+   "texte_cu_dublari": 26541,
+   "dublari": 71469,
+   "in_in": 174,
+   "rand_incepe_gol": 16774,
+   "celula_goala": 179023,
+   "goluri": 666460
+  }
+ ],
+ "masura_v14": {
+  "articole": 551002,
+  "ascunse_scoase": 5073,
+  "articole_ascunse": 226,
+  "invizibile": 118,
+  "articole_invizibile": 13,
+  "refuzate": 3,
+  "articole_refuzate": 3,
+  "goluri": 655820
+ },
+ "articole_schimbate_v13_v14": 203,
+ "celule_goale_noi": "13 (rand_incepe_gol +6, celula_goala +7), în 5 articole: celula avea doar cheia ascunsă; pe pagină e goală",
+ "discutii": {
+  "fire": 9230,
+  "aceleasi_id": true,
+  "fire_schimbate": 1,
+  "fire_jsonl_v13": "8eab93c30e166aee668a24bb920f15b1637a524d8951d5ef315e7c484b4c0c7b",
+  "fire_jsonl_v14": "9d176b1b3cc36d9186a94fc95c31e73fd0986dee533d32cb9c33deace1525c38"
+ },
+ "v14_sha256": "88fe45a8bc84282147d3666c58d47eeb4a220c7f17583539ac9c017c52d1733b",
+ "teste": {
+  "trec": 292,
+  "pica": 0,
+  "la_cerere": 4
+ }
+}

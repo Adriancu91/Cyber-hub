@@ -885,3 +885,32 @@ fn v13_steagul_langa_numele_scris_nu_dubleaza() {
     assert_eq!(d.text, "Rusia: înlocuit. Și Suedia, apoi Suedia; dar Suedia Suedezii.");
     assert_eq!((d.tari_cod, d.tari_cod_alaturi), (1, 3));
 }
+
+#[test]
+fn v14_cheile_de_sortare_ascunse_nu_intra_in_text() {
+    // SEMNE.md §14.4 (Alexandru cel Mare, Lista jucătorilor …): cheia de sortare `display:none` ieșea lângă textul văzut
+    // („335 335 î.Hr.”, „Mount Haemus Bătălia de la Munții Haemus”); pe pagină nu se vede
+    let w = "{| class=\"wikitable sortable\"\n! Data !! Bătălia !! Aliați\n|-\n| <span style=\"display:none\">335</span> 335 î.Hr.\n| <span style=\"display:none\">Mount Haemus</span> [[Bătălia de la Munții Haemus]]\n| <span style = \"DISPLAY: none;\">.</span>[[Tebani]], [[Atenieni]]\n|}\nMasa e de <span class=\"sortkey\" style=\"display:none\">7003120000000000000♠</span>1200 kg, anul 1990 <span style=\"display:none\">x</span>.";
+    let d = desface_plin(w);
+    assert_eq!(d.text, "Data | Bătălia | Aliați\n335 î.Hr. | Bătălia de la Munții Haemus | Tebani, Atenieni\n\nMasa e de 1200 kg, anul 1990.");
+    assert_eq!((d.ascunse.scoase, d.ascunse.invizibile, d.ascunse.refuzate), (5, 0, 0));
+    // desfacerea veche rămâne cum era (cheia scrisă)
+    assert!(wikitext::desface(w).contains("anul 1990 x."), "{}", wikitext::desface(w)); // vechea: tabelele lipsesc, cheia scrisă
+}
+
+#[test]
+fn v14_div_de_traducere_semn_invizibil_imbricare_si_refuz() {
+    // resturile uneltei de traducere: `div` ascuns pe mai multe rânduri, cu sursa unui șablon înăuntru
+    let w = "Text.\n<div style=\"display: none;\" class=\"cx-template-editor-source-container\"><div class=\"cx-template-editor-source\">{{Infobox|nume=X}}\n<div>alt</div>\n</div></div>\nRest.";
+    let d = desface_plin(w);
+    assert_eq!(d.text, "Text.\n\nRest.");
+    assert_eq!(d.ascunse.scoase, 1);
+    // `visibility:hidden` (semnul pus doar ca să alinieze coloana) și imbricarea pe același nume
+    let d = desface_plin("{|\n| <span style=\"visibility:hidden;color: transparent\">&nbsp;†</span>[[Finala Cupei Angliei 1875|1–1]] *\n| <span style=\"display:none\"><span class=\"a\">a</span>b</span>vizibil\n|}");
+    assert_eq!(d.text, "1–1 * | vizibil");
+    assert_eq!((d.ascunse.scoase, d.ascunse.invizibile), (2, 1));
+    // `span` ascuns neînchis pe rândul lui: nu ating nimic (conținutul rămâne, ca înainte de v14)
+    let d = desface_plin("Nume <span style=\"display:none\">cheie\nRest.</span>");
+    assert_eq!(d.text, "Nume cheie\nRest.");
+    assert_eq!((d.ascunse.scoase, d.ascunse.refuzate), (0, 1));
+}

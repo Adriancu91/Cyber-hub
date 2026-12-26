@@ -515,9 +515,49 @@ Versiunea: `desfacere` = `pachet_kronos::plin v13 …`; pe arhiva 20261201, `des
 rulare, fără paza „alături”: `6843001e…`). Discuțiile: 9.230 de fire, aceleași id-uri, **3** fire cu alt text (un steag pus în
 frază, „un anonim din Bosnia și Herțegovina”), `fire.jsonl` v12 `640c8289…` refăcut, v13 `8eab93c3…`. `cargo test`: 290 / 0 / 4.
 ### 14.4 Ce n-a făcut v13 (găsit, pentru centru)
-- Cheia de sortare ascunsă `<span style="display:none">…</span>` e scrisă ca text de toate versiunile (de aici 3 din dublări).
+- Cheia de sortare ascunsă `<span style="display:none">…</span>` e scrisă ca text de toate versiunile (de aici 3 din dublări). **Făcut în v14 (§15).**
 - În unele tabele refuzate rămâne marcajul `||` („| Webb||Regatul Unit||13”, Doi ani de vacanță): neatins de v13, de la v1.
 - Decorațiile din infocasete ies „Italia Ordinul de Merit al Republicii Italiene” — așa arată și pagina (steag + nume + ordin).
 ### 14.5 Ce aștept pe eșantion (SOCOTIT, nu măsurat)
 v13 atinge 0,51 % din articole: pe cele 573 de texte, cam 3 schimbate, cele mai multe tabele; Handbal 2023 rămâne `SURSA`
 (Herbert Müller e în două rânduri în sursă), dar fără `[…]` în coloana „Țară”. Nu schimbă socoteala din §13.4 (15 / 573 = 2,6 %).
+
+## 15. `plin v14` — conținutul pe care pagina nu-l arată (`display:none`, `visibility:hidden`), §14.4
+Predicția: `PREDICTIE.md` (commitul `382169d01`, înaintea codului). Cifrele: `semne_plin_v14_20261201.json`. Unealta de măsură:
+`examples/masura_v14.rs`. SIMULARE pe procesor. v13 refăcut aici la octet (`dd4591cf…`).
+### 15.1 Ce am găsit în arhivă (wikitextul brut, numărat înaintea codului)
+`<span … display:none>` 4.857 (175 de articole: chei de sortare din tabele, scrise înaintea textului văzut — „338-08-02”,
+„.”, „ZZZ-municipality”, „7019120000000000000♠”; virgula ascunsă a șablonului de nume japoneze; terminații ascunse
+„Câștigăto<ascuns>a</ascuns>r<ascuns>e</ascuns>”); `<div … display:none>` 103 (41: resturi ale uneltei de traducere, cu sursa
+șabloanelor înăuntru, pe mai multe rânduri); `<sup … display:none>` 3; `<span … visibility:hidden>` 117 (12: „&nbsp;†” pus doar
+ca să alinieze coloana); `<div … visibility:hidden>` 1.
+### 15.2 Ce face v14 (`src/plin_v14.rs`, pas pus după `literal`, înaintea formulelor și șabloanelor; teste `v14_*`, 2 noi)
+- Eticheta `span` / `sup` / `sub` / `small` / `font` / `div` al cărei `style` spune `display:none` sau `visibility:hidden` (fără
+  albi, litere mici sau mari) **se scoate cu tot conținutul**, cu imbricare pe același nume.
+- La etichetele din rând închiderea trebuie să fie pe același rând; altfel nu ating nimic (conținutul rămâne, ca la v13) și
+  număr refuzul. `div` poate ține mai multe rânduri.
+- Albul nu se dublează: după alb, `|`, `!` sau început de rând, albul de după bucata scoasă nu se mai scrie; „X <ascuns>.” → „X.”.
+- Desfacerea veche: codul ei (`wikitext.rs`) neatins; refăcută aici, la octet aceeași (`2815edc2…`).
+### 15.3 MĂSURAT pe toată arhiva (551.002 articole), v13 → v14
+| | v13 | v14 |
+|---|---|---|
+| articole cu alt text | — | **203** (0,04 %) |
+| etichete ascunse scoase / articole (`masura_v14`) | — | 5.073 / 226 (din ele `visibility:hidden` 118 / 13) |
+| etichete ascunse neînchise pe rând, lăsate | — | 3 / 3 |
+| `semne`: texte cu semne / dublări „X X” / `[…]` | 33.091 / 71.474 / 666.486 | 33.090 / **71.469** / 666.460 |
+| rânduri cu „ \| ” în față / celule goale | 16.768 / 179.016 | **16.774 / 179.023** |
+Cele 13 celule goale noi (5 articole: Lista primelor doamne ale SUA, clădirile din New York, Botnet, două campionate de handbal)
+sunt celule care aveau **doar** cheia ascunsă: pe pagină sunt goale. Dublările scad doar cu 5: cheia stătea de cele mai multe ori
+lipită de textul văzut, fără spațiu („18648 ianuarie, 1864”, „j5 ani”, „ZZZ-municipalitymunicipal”), deci numărătorul „X X” nu
+le vedea; după v14 ies „8 ianuarie, 1864”, „5 ani”, „municipal”. Am citit diferențele a 28 de articole luate la întâmplare (două
+rulări, câte 14): tabele de medalii, de calificări („0018 martie 2016” → „18 martie 2016”), de cutremure („1910050400001910-05-04”
+→ data o dată), liste de stele, de orașe, de secretari generali, infocasete cu datele ISO ascunse („(2020-03-06)” scos),
+numele japoneze (virgula ascunsă), resturile uneltei de traducere („Official websiteURL…” scos). N-am găsit nicio bucată
+văzută pe pagină care să fi dispărut; am verificat în sursă cele trei care păreau ciudate („Câștigătoare” → „Câștigător”,
+„20” → „2”, virgula de la numele japoneze): toate sunt ascunse în sursă.
+Versiunea: `desfacere` = `pachet_kronos::plin v14 …`; pe arhiva 20261201, `desface --plin` → SHA-256 **`88fe45a8…`**.
+Discuțiile: 9.230 de fire, aceleași id-uri, **1** fir cu alt text (un spațiu invizibil arătat ca exemplu: „( )” → „()”),
+`fire.jsonl` v13 `8eab93c3…` refăcut, v14 `9d176b1b…`. `cargo test --release --offline`: 292 / 0 / 4.
+### 15.4 Ce aștept pe eșantion (SOCOTIT, nu măsurat)
+v14 atinge 0,04 % din articole: pe cele 573 de texte, cam 0–1 schimbat. Nu schimbă socoteala din §13.4 (15 / 573 = 2,6 %).
+Pentru cititori: o celulă goală unde sursa avea doar cheia de sortare ascunsă e cum arată pagina, nu STRICAT.
