@@ -143,3 +143,21 @@ Memoria: libera aproape 128 GB (130686 MiB), folosita circa 57 MB. Pornirea a du
 Reteaua merge: 100 Mb/s, adresa primita automat. Discurile si stick-ul USB sunt montate, cu scriere permisa.
 Nu apar erori sau avertismente. Singura abatere: la placa de retea, semnalul de initializare (LAN_INIT_DONE) nu a venit, dar legatura functioneaza. Cititorul de carduri e gol si a fost sarit, ceea ce e normal.
 
+2026-12-26 08:55 tura 6
+**Acum ruleaza** testul 3 din 4 din lista automata: test pe placa video, programat la 1000 de pasi (lot 6). Calculatorul e pornit de aproximativ 11 minute.
+
+**Cifre:** memoria folosita e de circa 5,2 GB, iar libera de circa 122 GB. Randurile noi nu arata pasi parcursi, viteza, pierderi sau temperatura, asa ca nu se vede cat a avansat testul.
+
+**Jurnalul** contine doar mesaje informative. Placa video repeta acelasi ciclu cam la fiecare 10 secunde (640, 649 si 660 s). Nu apar erori sau avertismente.
+
+**Retea:** functioneaza (100 Mb/s, 2311 pachete trimise si 2500 primite). In folderul de lucrari nu exista nicio lucrare.
+
+2026-12-26 09:03 tura 1
+**Acum:** lista automata ruleaza ultimul rand, [4/4] antrenare punct-513. In jurnal nu apar inca pasi, viteza sau pierderi pentru ea. Calculatorul e pornit de circa 19,5 minute.
+
+**Testul placii video nr. 2:** toti cei 17 pasi au trecut (109346 scrieri). Rapoartele au fost copiate pe stick si trimise in hub.
+
+**Memoria:** libera circa 123,5 GiB, folosita circa 7 GiB. Temperatura nu apare in date.
+
+**Abateri:** protectia sistemului a refuzat 11 scrieri cerute in afara zonei permise, toate la pasul i8e-golden. Firul 9 a fost oprit fortat (codul -9), iar datele nu spun ce era.
+
