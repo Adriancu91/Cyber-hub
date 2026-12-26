@@ -24,6 +24,7 @@ WAV (PCM 8–32 de biți, float 32 / 64, A-law, µ-law, RF64), FLAC (și în Ogg
 
 ## Filmele scrise de noi (VP8, WebM)
 `cyber_media::vp8::Encoder::new(w, h, calitate)` → `encode(&y, &u, &v)` / `encode_rgba(&rgba)` dă un cadru-cheie VP8, `encode_frame(&y, &u, &v, cheie)` / `encode_rgba_frame(&rgba, cheie)` și cadre intermediare; `cyber_media::webm::file(&piste, &cadre)` (sau `header` + `cluster`) scrie fișierul .webm. `cyber_pagina` le folosește singură la `MediaRecorder`; **gazda nu are nimic de făcut.**
+Sunetul: `cyber_media::opus::Encoder::new(canale, biti_pe_secunda)` → `encode(&esantioane)` (960 pe canal, intercalate, între -1 și 1, la 48 kHz) dă un pachet Opus de 20 ms; `opus::DELAY` (120) = `pre_skip`; `opus::ogg_file` scrie un .opus, `webm::Track::Opus` o pistă WebM. OS-ul îl poate folosi și singur (de exemplu pentru sunetul înregistrării ecranului).
 
 ## Ce face OS-ul (gazda)
 1. **`decodeAudioData`** din pagini: nimic de făcut — `cyber_pagina` cheamă singură `cyber_media` înainte de `Pagina::decode_sound`. Gazda răspunde la `decode_sound` doar pentru ce nu știe biblioteca (azi MP3, AAC, Opus), sau `None`.

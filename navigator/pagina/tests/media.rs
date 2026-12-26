@@ -37,6 +37,11 @@ fn recording_a_canvas() {
 }
 
 #[test]
+fn recording_with_sound() {
+    assert_eq!(run(include_str!("media/inregistrare-sunet.html")), ["ok 9"]);
+}
+
+#[test]
 fn films_and_subtitles() {
     assert_eq!(run(include_str!("media/film.html")), ["ok 16"]);
 }
