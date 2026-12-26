@@ -14,4 +14,4 @@ Format: `### A-<număr> · <data ora> · stare: nou|preluat|gata|refuzat` + text
 - 7 · refuzat · jurnal 6 #513 · 2026-12-14 18:03 · rezultat: cuvantul poate avea doar litere, cifre, - _ .
 - 8 · gata · jurnal 10 pasul · 2026-12-26 15:07 · rezultat: (niciun rand)
 - 9 · gata · jurnal 10 paza · 2026-12-26 15:08 · rezultat: (niciun rand)
-- 10 · nou · jurnal 6 deoparte
+- 10 · preluat · jurnal 6 deoparte · 2026-12-26 15:08
