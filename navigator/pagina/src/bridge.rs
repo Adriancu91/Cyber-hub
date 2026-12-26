@@ -86,6 +86,7 @@ const PRELUDE: &[&str] = &[
     include_str!("js/87-cadre-film.js"),
     include_str!("js/87-bucati.js"),
     include_str!("js/87-decodor.js"),
+    include_str!("js/87-codor.js"),
     include_str!("js/87-webgl-nume.js"),
     include_str!("js/87-webgl.js"),
     include_str!("js/87-sunet.js"),
@@ -186,6 +187,8 @@ pub struct Bridge<P: Pagina> {
     feeds: (BTreeMap<u32, crate::media::Feed>, u32),
     /// The VP8 decoders of `VideoDecoder` (87-decodor.js), by number.
     vp8: BTreeMap<u32, cyber_media::vp8_dec::Decoder>,
+    /// The VP8 encoders of `VideoEncoder` (87-codor.js), by number.
+    vp8_enc: BTreeMap<u32, cyber_media::vp8::Encoder>,
     /// `CompressionStream` and `DecompressionStream` at work, and the last number given.
     packs: (BTreeMap<u32, Pack>, u32),
     /// The cleaning rules used last (65-curat.js), by number, and the parsers of the HTML that comes in pieces.
@@ -823,6 +826,34 @@ impl<P: Pagina + 'static> Bridge<P> {
             }
             "vp8 drop" => {
                 self.vp8.remove(&(num(a, 1) as u32));
+                V::Undefined
+            }
+            // A frame for the VP8 encoder number [1] (made when first asked, [2] x [3] of quality [4]): [5] = I420 (or RGBA
+            // if [7]), a key frame if [6] → [the frame, is it a key frame], or null.
+            "vp8 encode" => {
+                let (id, w, h) = (num(a, 1) as u32, num(a, 2) as u32, num(a, 3) as u32);
+                if self.vp8_enc.get(&id).is_none_or(|e| e.size() != (w, h)) {
+                    let Some(e) = cyber_media::vp8::Encoder::new(w, h, num(a, 4) as f32) else { return V::Null };
+                    self.vp8_enc.insert(id, e);
+                }
+                let Some(e) = self.vp8_enc.get_mut(&id) else { return V::Null };
+                let px = bytes(a, 5);
+                let done = if flag(a, 7) {
+                    e.encode_rgba_frame(px, flag(a, 6))
+                } else {
+                    let (ys, cs) = (w as usize * h as usize, w.div_ceil(2) as usize * h.div_ceil(2) as usize);
+                    match (px.get(..ys), px.get(ys..ys + cs), px.get(ys + cs..ys + 2 * cs)) {
+                        (Some(y), Some(u), Some(v)) => e.encode_frame(y, u, v, flag(a, 6)),
+                        _ => None,
+                    }
+                };
+                match done {
+                    Some((b, key)) => V::List(alloc::vec![V::Bytes(b), V::Bool(key)]),
+                    None => V::Null,
+                }
+            }
+            "vp8 encoder drop" => {
+                self.vp8_enc.remove(&(num(a, 1) as u32));
                 V::Undefined
             }
             // A recorder's file (MediaRecorder): the start of a WebM with one VP8 track of [1] x [2].
@@ -2961,7 +2992,7 @@ impl<P: Pagina + 'static> Page<P> {
 
     /// The same, with the prelude kept in `cache` (first `None`) for the next pages: they start twice as fast.
     pub fn with_prelude(page: P, limits: Limits, cache: &mut Option<Prelude>) -> Result<Self, JsError> {
-        let mut engine = Engine::new(Bridge { page, hooks: BTreeMap::new(), selectors: Vec::new(), watch: 0, mirrors: false, targets: BTreeMap::new(), loose: Vec::new(), loose_mark: LOOSE, closed: 0, loose_groups: Vec::new(), hosts: BTreeMap::new(), shadows: BTreeMap::new(), focus: Rc::default(), maps: BTreeMap::new(), map_of: 0, drawings: Drawings::default(), shown: BTreeMap::new(), vp8: BTreeMap::new(),
+        let mut engine = Engine::new(Bridge { page, hooks: BTreeMap::new(), selectors: Vec::new(), watch: 0, mirrors: false, targets: BTreeMap::new(), loose: Vec::new(), loose_mark: LOOSE, closed: 0, loose_groups: Vec::new(), hosts: BTreeMap::new(), shadows: BTreeMap::new(), focus: Rc::default(), maps: BTreeMap::new(), map_of: 0, drawings: Drawings::default(), shown: BTreeMap::new(), vp8: BTreeMap::new(), vp8_enc: BTreeMap::new(),
             sounds: Sounds::default(), feeds: Default::default(), rules: Default::default(), streams: Default::default(), packs: Default::default(), local: Local::default(), news: VecDeque::new(), marked: Vec::new(), apart: BTreeMap::new(), doubled: BTreeSet::new(), policed: false, work: Work::default() }, limits);
         let compiled = match cache {
             Some(p) => p.clone(),

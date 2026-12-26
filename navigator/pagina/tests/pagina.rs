@@ -4811,3 +4811,24 @@ fn decoding_vp8_with_webcodecs() {
         assert_eq!(lines(&mut p), [format!("true | false | DataError | queue 1 | out I420 32 16 7 {first} | dequeue 0 | error EncodingError | flush EncodingError | closed")]);
     });
 }
+
+/// WebCodecs: VideoEncoder with VP8 (our encoder), then back through VideoDecoder.
+#[test]
+fn encoding_vp8_with_webcodecs() {
+    run(|| {
+        let mut p = open("<script>const log = []; (async () => {\
+            log.push((await VideoEncoder.isConfigSupported({ codec: 'vp8', width: 32, height: 16 })).supported, (await VideoEncoder.isConfigSupported({ codec: 'vp8', width: 32, height: 16, scalabilityMode: 'L1T3' })).supported);\
+            try { new VideoEncoder({}).configure({}) } catch (e) { log.push(e.name) }\
+            const dec = new VideoDecoder({ output: (f) => { const b = new Uint8Array(f.allocationSize()); f.copyTo(b); log.push('frame ' + f.timestamp + ' ' + f.codedWidth + 'x' + f.codedHeight + ' ' + (Math.abs(b[0] - 81) < 6)); f.close(); }, error: (e) => log.push('dec ' + e.name) });\
+            const enc = new VideoEncoder({ output: (c, m) => { log.push(c.type + ' ' + c.timestamp + ' ' + (m.decoderConfig ? m.decoderConfig.codec + ' ' + m.decoderConfig.codedWidth : '-')); if (m.decoderConfig) dec.configure(m.decoderConfig); dec.decode(c); }, error: (e) => log.push('enc ' + e.name) });\
+            enc.configure({ codec: 'vp8', width: 32, height: 16, bitrate: 2000000 });\
+            const cv = new OffscreenCanvas(32, 16), g = cv.getContext('2d'); g.fillStyle = 'rgb(255, 0, 0)'; g.fillRect(0, 0, 32, 16);\
+            for (let i = 0; i < 3; i++) { const f = new VideoFrame(cv, { timestamp: i * 10 }); enc.encode(f, { keyFrame: i === 2 }); f.close(); }\
+            log.push('queue ' + enc.encodeQueueSize);\
+            await enc.flush(); await dec.flush();\
+            const f = new VideoFrame(cv, { timestamp: 0, rotation: 90 }); try { enc.encode(f) } catch (e) { log.push(e.name) }\
+            console.log(log.join(' | '));\
+          })();</script>");
+        assert_eq!(lines(&mut p), ["true | false | TypeError | queue 3 | key 0 vp8 32 | delta 10 - | key 20 - | frame 0 32x16 true | frame 10 32x16 true | frame 20 32x16 true | DataError"]);
+    });
+}
