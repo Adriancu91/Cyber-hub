@@ -874,10 +874,10 @@ impl<P: Pagina + 'static> Bridge<P> {
                         let x = self.sounds.contexts.get_mut(&c);
                         if let Some(x) = x {
                             if jumped {
-                                x.feed(n, None);
+                                x.feed(n, rate, None);
                             }
                             if !foreign {
-                                x.feed(n, Some(&ch));
+                                x.feed(n, rate, Some(&ch));
                             }
                         }
                     }
@@ -1136,7 +1136,8 @@ impl<P: Pagina + 'static> Bridge<P> {
                             match ear {
                                 Some((c, n, _)) if jumped && !ended => {
                                     if let Some(x) = self.sounds.contexts.get_mut(&c) {
-                                        x.feed(n, None);
+                                        let r = x.rate;
+                                        x.feed(n, r, None);
                                     }
                                 }
                                 Some(_) => {}
@@ -1167,7 +1168,8 @@ impl<P: Pagina + 'static> Bridge<P> {
         self.twins.remove(&el);
         if let Some(&(c, n, _)) = self.ears.get(&el) {
             if let Some(x) = self.sounds.contexts.get_mut(&c) {
-                x.feed(n, None);
+                let r = x.rate;
+                x.feed(n, r, None);
             }
         }
     }
@@ -2739,6 +2741,24 @@ impl<P: Pagina + 'static> Bridge<P> {
                 } else {
                     c.taps.remove(&u(2));
                 }
+            }
+            // A node's output for another context: [2] node, [3] the listener's number, [4] on or off; what came since
+            // (its channels); more for a feed node ([2] node, [3] their rate, then the channels).
+            "send" => {
+                if flag(a, 4) {
+                    c.sends.entry((u(2), u(3))).or_default();
+                } else {
+                    c.sends.remove(&(u(2), u(3)));
+                }
+            }
+            "sent" => return c.sends.get_mut(&(u(2), u(3))).map_or(V::Null, |t| V::List(t.iter_mut().map(|t| float_bytes(&core::mem::take(t))).collect())),
+            "feed" => {
+                let ch: Vec<Vec<f32>> = rest(4).iter().map(floats).collect();
+                c.feed(u(2), num(a, 3), Some(&ch));
+            }
+            "unfeed" => {
+                let r = c.rate;
+                c.feed(u(2), r, None);
             }
             "tapped" => return c.taps.get_mut(&u(2)).map_or(V::Null, |t| V::List(t.iter_mut().map(|t| float_bytes(&core::mem::take(t))).collect())),
             "heard" => return V::List(c.heard(u(2)).iter().map(|c| float_bytes(c)).collect()),

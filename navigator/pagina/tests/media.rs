@@ -284,6 +284,11 @@ fn an_element_heard_by_web_audio() {
 }
 
 #[test]
+fn sound_from_another_context() {
+    assert_eq!(run(include_str!("media/doua-contexte.html")), ["ok 3"]);
+}
+
+#[test]
 fn audio_encoder() {
     assert_eq!(run(include_str!("media/codor-sunet.html")), ["ok 6"]);
 }

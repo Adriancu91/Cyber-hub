@@ -618,14 +618,39 @@ class MediaStreamAudioDestinationNode extends AudioNode {
   get stream() { return N_(this).stream; }
 }
 idl(MediaStreamAudioDestinationNode);
-/** (Sound that comes from the same context is heard; one of another context is silence.) */
-function hear(o, c, track) { const s = S(o), { from } = S(track).info; s.track = track; if (from?.c === c) hSound(c.cid, 'connect', from.n, 0, s.n, 0, false, true); }
+/** The node that hears a track: the track's node joined to it when both are of the same context; a feed, given the other
+ * context's output as it is made (`render`, `sendOn`), when they are not. */
+const kindToHear = (c, track) => { const { from } = S(track).info ?? {}; return from?.c && from.c !== c ? 'feed' : 'gain'; };
+let sendKeys = 0;
+function hear(o, c, track) {
+  const s = S(o), { from } = S(track).info ?? {};
+  s.track = track;
+  if (from?.c === c) hSound(c.cid, 'connect', from.n, 0, s.n, 0, false, true);
+  else if (from?.c && from.c.state !== 'closed') {
+    const key = ++sendKeys;
+    (from.c.sends ??= new Map()).set(key, { c, n: s.n, from: from.n, track });
+    hSound(from.c.cid, 'send', from.n, key, true);
+  }
+}
+/** What a context has made goes to the nodes of other contexts that hear it (while their track lives and is on). */
+function sendOn(c) {
+  for (const [key, l] of c.sends) {
+    if (l.c.state === 'closed') { c.sends.delete(key); hSound(c.cid, 'send', l.from, key, false); continue; }
+    const got = hSound(c.cid, 'sent', l.from, key);
+    const t = S(l.track);
+    if (t.state === 'live' && t.enabled) { if (got && got.length && got[0].byteLength) hSound(l.c.cid, 'feed', l.n, c.rate, ...got); }
+    // (A track stopped or turned off is silence at once: what was on its way is forgotten.)
+    else hSound(l.c.cid, 'unfeed', l.n);
+  }
+}
+/** A context closes: those that heard it hear nothing more, at once. */
+function unsend(c) { for (const l of c.sends?.values() ?? []) if (l.c.state !== 'closed') hSound(l.c.cid, 'unfeed', l.n); c.sends?.clear(); }
 class MediaStreamAudioSourceNode extends AudioNode {
   constructor(context, options) {
     if (arguments.length < 2) few(2, arguments.length);
     const c = onlineArg(context), { mediaStream } = dict(options), l = [...M_(mediaStream).tracks].filter((x) => S(x).kind === 'audio').sort((a, b) => (S(a).uuid < S(b).uuid ? -1 : 1));
     if (l.length === 0) fail('InvalidStateError', 'The stream has no sound');
-    prepare(c, 'gain', [], 0, 1);
+    prepare(c, kindToHear(c, l[0]), [], 0, 1);
     super(); adopt(this);
     S(this).mediaStream = mediaStream;
     hear(this, c, l[0]);
@@ -638,7 +663,7 @@ class MediaStreamTrackAudioSourceNode extends AudioNode {
     if (arguments.length < 2) few(2, arguments.length);
     const c = onlineArg(context), { mediaStreamTrack } = dict(options);
     if (trackArg(mediaStreamTrack).kind !== 'audio') fail('InvalidStateError', 'The track is not a sound');
-    prepare(c, 'gain', [], 0, 1);
+    prepare(c, kindToHear(c, mediaStreamTrack), [], 0, 1);
     super(); adopt(this);
     hear(this, c, mediaStreamTrack);
   }
@@ -749,6 +774,7 @@ function render(c, frames) {
     if (kind === 1) runScript(c, n); else if (kind === 2) runWorklet(c, n); else break;
     if (c.state === 'closed') break;
   }
+  if (c.sends?.size) sendOn(c);
   for (const n of hSound(c.cid, 'ended')) {
     const o = c.playing.get(n);
     c.playing.delete(n);
@@ -823,7 +849,7 @@ function startClock(c) {
   tick();
 }
 function stopClock(c) { if (c.timer !== undefined) timers.delete(c.timer); c.timer = undefined; }
-function closeContext(c) { stopClock(c); liveContexts.delete(c); c.lastTime = now(c); setState(c, 'closed'); c.playing.clear(); }
+function closeContext(c) { stopClock(c); liveContexts.delete(c); c.lastTime = now(c); setState(c, 'closed'); c.playing.clear(); unsend(c); }
 
 class OfflineAudioCompletionEvent extends Event {
   constructor(type, init) { if (arguments.length < 2) few(2, arguments.length); super(type, init); const d = dict(init); if (d.renderedBuffer === undefined || bufferArg(d.renderedBuffer) === null) throw new TypeError('renderedBuffer is needed'); S(this).renderedBuffer = d.renderedBuffer; }

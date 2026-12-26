@@ -1,1 +1,1 @@
-ocupat · început 2026-12-26 20:45 · sarcina: N3b B6 părțile 263–265 (AudioEncoder Opus, MediaElementAudioSourceNode pentru filmele noastre) · estimat gata: 23:30
+liber · terminat 2026-12-26 22:16 · următorul pas: lumile AudioWorklet eliberate la închiderea contextului; srcObject și captureStream cu sunet pentru MediaRecorder
