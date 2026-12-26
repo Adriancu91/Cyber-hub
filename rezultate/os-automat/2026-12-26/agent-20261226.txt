@@ -348,3 +348,21 @@ Nu sunt erori sau avertismente. O singura abatere minora la pornire: placa de re
 
 **Abateri:** fara erori sau avertismente. Notele repetate despre scrierea fara recitire sunt doar informative.
 
+2026-12-26 16:58 tura 66
+Calculatorul merge de aproximativ 2 ore si 19 minute. Lista automata e la pasul 3 din 4: un test pe placa video, planificat pentru 170.000 de pasi (raportul se scrie in /usb/auto/raport-20261226-1439.txt).
+Jurnalul nu arata inca pasul atins, viteza, pierderile sau temperatura. Se vad doar comenzi trimise placii video, care se repeta la cateva sutimi de secunda.
+Memorie: folosita circa 6,6 GB, libera circa 121 GB.
+Reteaua e conectata la 100 Mb/s. In folderul de lucrari nu e nimic programat.
+Nu apar erori sau avertismente. Toate randurile noi sunt informative, iar testul inca ruleaza.
+
+2026-12-26 17:05 tura 1
+**Acum:** lista automata e la ultimul pas, [4/4] antrenare punct-513. Jurnalul nu arata inca pasi, viteza, pierderi sau temperatura pentru ea. Calculatorul merge de aproximativ 2 ore si 27 de minute.
+
+**Testul placii video (gpu0):** toti cei 17 pasi au trecut, cu 3.000.959 scrieri. Raportul e salvat pe stick (/usb/raport/ciclu-auto-20261226-1704.txt) si a fost trimis in hub fara erori.
+
+**Abateri:**
+- Sistemul a refuzat 11 scrieri cerute in afara zonei permise, toate la pasul i8e-golden.
+- Firul 9 s-a oprit cu codul -9, adica a fost oprit fortat, nu a iesit normal.
+
+**Memorie:** libera 124.148 MiB, folosita circa 6,4 GiB. Reteaua e conectata la 100 Mb/s.
+
