@@ -113,3 +113,11 @@ Scris 23 dec 2026. Fiecare risc: ce e, cât de rău, ce am făcut, ce rămâne d
   TUF (`9fb6a110…66f5`) și „rămân 65 (acolo 65)”; altă sumă = stop, fără notare (`PREINREGISTRARE.md` §3, adaosul).
 - Raportul TUF din hub poartă doar nume de grupuri și numere (nimic din texte); suma lui e scrisă în `MANIFEST.json`
   (`grupuri_scoase_din.sha256_raport`), ca să se vadă după ce listă s-a tăiat.
+
+## Versiunea 1.11 (26 dec 2026): ieșirea în UTF-8 pe Windows
+- S245 s-a oprit pe workstation la pasul 0: 11 teste au picat cu `UnicodeEncodeError` (cp1252, litera „ț”), fiindcă pe
+  Windows țeava scrie în cp1252, iar `-I` ignoră `PYTHONUTF8`. Îndreptarea stă în program (`comun.iesire_utf8`, chemată
+  la începutul fiecărui `main`), nu în consolă. Riscul rămas: o consolă care afișează UTF-8 ca semne ciudate — doar
+  afișarea, nu fișierele; fișierele erau deja scrise cu `encoding="utf-8"`.
+- Nimic din tăiere, aducere sau paze nu s-a schimbat: `itemi_r4.jsonl` trebuie să iasă tot `9fb6a110…66f5`; testul
+  `TestWindowsCp1252111` are o contra-probă, ca să nu treacă degeaba pe Linux.

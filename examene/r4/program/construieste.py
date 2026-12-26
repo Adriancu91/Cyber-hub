@@ -43,10 +43,10 @@ from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 from comun import (DATA_REGULII, TEMEI, alta_proba_e_c, cheie_pereche, normalizeaza, prompt_alegere, scrie_jsonl,  # noqa: E402
-                   sha256_fisier)
+                   iesire_utf8, sha256_fisier)
 from pdftext import _SYMBOL, PdfNecitit, text_pdf  # noqa: E402
 
-VERSIUNE = "1.10"
+VERSIUNE = "1.11"
 ITEMI = "itemi_r4.jsonl"
 MANIFEST_SURSE = "MANIFEST_R4_SURSE.json"
 LITERE = "abcd"
@@ -666,6 +666,7 @@ def construieste(dest: Path, extractor: str, al_doilea: str | None = None, grupu
 
 
 def main() -> None:
+    iesire_utf8()                                    # 1.11: UTF-8 și pe Windows
     p = argparse.ArgumentParser(description=__doc__.splitlines()[0])
     p.add_argument("--dest", type=Path, required=True)
     p.add_argument("--extractor", default="propriu", choices=["propriu", "pdftotext", "pypdf", "auto"],
