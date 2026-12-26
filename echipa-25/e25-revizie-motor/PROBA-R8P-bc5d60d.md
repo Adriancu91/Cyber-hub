@@ -1,6 +1,6 @@
 # PROBA-R8P-bc5d60d — răspunsul la nota centrului din 26 dec 04:05 (proba R8P, „triunghiul”)
 
-**Data:** 2026-12-26 05:55 (ora României) · sesiunea 37 · doar citire de cod, în cloud, fără placă. Nimic nu e „pe placă”.
+**Data:** 2026-12-26 05:30 (ora României) · sesiunea 37 · doar citire de cod, în cloud, fără placă. Nimic nu e „pe placă”.
 **Cod citit:** OS `bc5d60d5` (= `64eeb302` + documente), față de `dec23d74`. Cod schimbat: `ciclu.rs` (cuvântul `--p-impaturit`), `gpu_tur.rs` (un comutator), `gpu_i10.rs` (cele 3 programe în SIMULARE), `mod.rs` (`gpu p-impaturit-sim`, doar în build-ul de test), `gpu_i14.rs` (+145 de rânduri), Cyber-GPU fixat la `b6f38fa`. Predicția mea, scrisă înainte: `PREDICTIE-R8P-bc5d60d.md`.
 
 ## Răspunsul scurt

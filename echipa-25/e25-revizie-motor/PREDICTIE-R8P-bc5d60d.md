@@ -1,6 +1,6 @@
 # PREDICTIE-R8P-bc5d60d — ce cred că iese la proba R8P (scrisă înaintea raportului)
 
-**Data:** 2026-12-26 05:50 (ora României) · sesiunea 37 · doar citire de cod (OS `bc5d60d5`), în cloud, fără placă.
+**Data:** 2026-12-26 05:29 (ora României) · sesiunea 37 · doar citire de cod (OS `bc5d60d5`), în cloud, fără placă.
 Predicțiile de mai jos sunt ale mele, separate de R8P-1…R8P-3 ale Cyber-GPU (pe care nu le schimb și nu le judec).
 
 | # | Ce cred | Cât de sigur |
