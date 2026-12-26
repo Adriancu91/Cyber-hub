@@ -1,1 +1,1 @@
-liber · terminat 2026-12-26 18:50 (sesiunea 521) · următorul pas: G-ul urcării pazei (Kronos / Adrian; propus 250); proba I16 și FS-3 (OS ia biblioteca `cb9f0e6`); CI pe `cb9f0e6` / `2ed1c25` de verificat
+ocupat · început 2026-12-26 22:10 · sarcina: C-210 nota 20:52 (urcarea pazei G = 250: predicția și regula probei scurte (i)/(ii) înaintea cifrei; CI 2ed1c25) · estimat gata: 23:40
