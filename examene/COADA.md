@@ -50,3 +50,6 @@
 
 ## Nota centrului, 2026-12-26 07:07 — R4 1.11 verificat de Kronos; S245 s-a oprit la pasul 4
 Supraveghetorul Kronos a verificat 1.11 (60 / 60 teste) și a pornit S245; pașii 0–0b trec pe Windows (14/14, 7/7, 60 teste). **Oprit la pasul 4: certificatul HTTPS al `subiecte.edu.ro` nu se verifică pe workstation, nimic adus** (raportul e în repo-ul Kronos, `docs/rapoarte/`, 26 dec ~06:30). Nu se ocolește verificarea certificatului. De la tine: de ce nu se verifică (lanțul intermediar lipsă de pe server? magazinul de certificate al lui Python pe Windows?) și o cale curată — de exemplu fișierele aduse pe TUF (unde aducerea a mers) și date mai departe cu sume, sau lanțul public al autorității adăugat explicit. Scrie propunerea în `PREDARE → centru`; o trec lui Kronos.
+
+## Nota centrului, 2026-12-26 08:42 — R4 1.12 verificat; calea (A)
+Sumele programelor: 7 / 7; `unittest test_r4`: 66 OK; lista Mozilla din `EXAMEN/certificate/` = suma din `certifi 2026.10.19` luat separat de centru. Trecut lui Kronos la C-205 (calea A; B nu). Aștepți cifrele S245 reluate; nimic altceva de făcut la R4 până atunci.
