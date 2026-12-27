@@ -17,6 +17,9 @@ pub struct Bus {
     silent: bool,
 }
 
+/// How long the sound that comes from another context is held before it plays, in seconds.
+const FEED_HELD: f64 = 0.08;
+
 impl Bus {
     fn quiet(n: usize, q: usize) -> Bus {
         Bus { ch: vec![vec![0.0; q]; n.max(1)], silent: true }
@@ -445,7 +448,8 @@ enum Kind {
     /// `MediaElementAudioSourceNode`, and a `MediaStreamAudioSourceNode` of another context: samples given from outside
     /// (a film's sound, another context's output) at the rate `from`, played as they come; `pos` = where we are between
     /// the first two.
-    Feed { data: Vec<VecDeque<f32>>, from: f64, pos: f64 },
+    /// `going`: enough has come to play without gaps (otherwise it waits, silent, until a little is held).
+    Feed { data: Vec<VecDeque<f32>>, from: f64, pos: f64, going: bool },
     /// `AudioWorkletNode`: the script makes every block.
     Worklet { outs: Vec<usize>, ready: bool, given: Vec<Bus>, alive: bool },
 }
@@ -534,7 +538,7 @@ impl Audio {
         let (k, ins, outs, params) = match kind {
             "gain" => (Kind::Gain, 1, 1, vec![any(1.0)]),
             "constant" => (Kind::Constant, 0, 1, vec![any(1.0)]),
-            "feed" => (Kind::Feed { data: Vec::new(), from: rate, pos: 0.0 }, 0, 1, vec![]),
+            "feed" => (Kind::Feed { data: Vec::new(), from: rate, pos: 0.0, going: false }, 0, 1, vec![]),
             "oscillator" => (Kind::Oscillator { wave: Rc::new(Wave { tables: vec![vec![0.0; TURN + 1]], pure: true }), phase: 0.0 }, 0, 1, vec![param(440.0, -nyquist, nyquist, false), param(0.0, -cents, cents, false)]),
             "buffer" => (
                 Kind::Buffer { sound: None, looped: false, from: 0.0, to: 0.0, place: 0.0, begun: false, offset: 0.0, length: None, played: 0.0 },
@@ -665,19 +669,24 @@ impl Audio {
     /// More samples for a feed node (one list per channel, at `rate`); `None` = what it has is forgotten.
     pub fn feed(&mut self, id: u32, rate: f64, ch: Option<&[Vec<f32>]>) {
         let most = (rate.clamp(1.0, 1e6) * 1.0) as usize;
-        let Some(Kind::Feed { data, from, pos }) = self.nodes.get_mut(&id).map(|n| &mut n.kind) else { return };
+        let Some(Kind::Feed { data, from, pos, going }) = self.nodes.get_mut(&id).map(|n| &mut n.kind) else { return };
         let Some(ch) = ch else {
             data.iter_mut().for_each(VecDeque::clear);
             *pos = 0.0;
+            *going = false;
             return;
         };
         if ch.is_empty() || ch.len() > 32 || !(rate > 0.0 && rate.is_finite()) {
             return;
         }
-        if data.len() != ch.len() || *from != rate {
-            // (Another number of channels or another rate: from now on, these.)
+        if *from != rate {
+            // (Another rate: from now on, this.)
             *data = vec![VecDeque::new(); ch.len()];
-            (*from, *pos) = (rate, 0.0);
+            (*from, *pos, *going) = (rate, 0.0, false);
+        } else if data.len() != ch.len() {
+            // (Another number of channels: what is held stays, the new channels begin like the first one.)
+            let first = data.first().cloned().unwrap_or_default();
+            data.resize(ch.len(), first);
         }
         for (d, c) in data.iter_mut().zip(ch) {
             d.extend(c.iter().copied());
@@ -881,7 +890,9 @@ impl Audio {
                             let _ = l;
                             match b {
                                 Some(b) if !b.silent => {
-                                    keep.resize(b.ch.len(), Vec::new());
+                                    // (Channels that come now begin with what the first one had: silence, as it was.)
+                                    let had = keep.first().cloned().unwrap_or_default();
+                                    keep.resize(b.ch.len(), had);
                                     for (k, c) in keep.iter_mut().zip(&b.ch) {
                                         k.extend_from_slice(c);
                                     }
@@ -1037,8 +1048,15 @@ impl Audio {
                     }
                 }
             }
-            Kind::Feed { data, from, pos } => {
-                if data.iter().all(VecDeque::is_empty) {
+            Kind::Feed { data, from, pos, going } => {
+                // The other context makes its sound in steps of its own clock: what it gives is held a little (FEED_HELD
+                // seconds) before it plays, so that the two clocks do not make gaps in it.
+                let held = data.iter().map(VecDeque::len).min().unwrap_or(0) as f64;
+                if !*going && held >= (*from * FEED_HELD).max(1.0) {
+                    *going = true;
+                }
+                if !*going || data.iter().all(VecDeque::is_empty) {
+                    *going = false;
                     out[0] = Bus::quiet(data.len().max(1), q);
                 } else {
                     out[0].fresh(data.len(), q);
@@ -1050,6 +1068,7 @@ impl Audio {
                         let f = (p - i as f64) as f32;
                         // (Nothing more yet: silence for the rest of the block.)
                         if i >= len || (f != 0.0 && i + 1 >= len) {
+                            *going = false;
                             break;
                         }
                         for (o, d) in out[0].ch.iter_mut().zip(data.iter()) {

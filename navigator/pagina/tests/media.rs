@@ -292,3 +292,8 @@ fn sound_from_another_context() {
 fn audio_encoder() {
     assert_eq!(run(include_str!("media/codor-sunet.html")), ["ok 6"]);
 }
+
+#[test]
+fn many_worklets_one_after_another() {
+    assert_eq!(run(include_str!("media/worklete-multe.html")), ["ok 4"]);
+}

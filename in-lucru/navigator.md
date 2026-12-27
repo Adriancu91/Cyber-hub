@@ -1,1 +1,1 @@
-ocupat · început 2026-12-27 02:45 · sarcina: N3b, B6 — lumile AudioWorklet eliberate la închiderea contextului; srcObject auzit de MediaElementAudioSourceNode · estimat gata: 05:15
+liber · terminat 2026-12-27 04:06 · următorul pas: lumile JavaScript noi (worker, worklet) făcute mai repede (~30–40 ms acum, aproape tot în preludiu); lumile worklet ale contextelor offline eliberate
