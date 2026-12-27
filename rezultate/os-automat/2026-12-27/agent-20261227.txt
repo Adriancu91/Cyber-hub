@@ -83,3 +83,25 @@ Nu apar erori sau avertismente. Toate citirile de la placa au reusit.
 - **Retea:** placa de retea merge la 100 Mb/s, cu 187 de pachete trimise si 183 primite. Discurile si stick-ul sunt montate cu scriere permisa.
 - **Abateri:** nu sunt erori sau avertismente. Doua mici notite: placa de retea nu a dat semnalul de initializare (LAN_INIT_DONE), desi legatura functioneaza. Ultimul rand din jurnal despre test e taiat la jumatate. Cititorul de carduri gol a fost sarit, iar asta e normal.
 
+2026-12-27 19:05 tura 6
+**Acum:** lista automata ruleaza pasul 2 din 3, un test pe placa video de 4000 de pasi. Calculatorul e pornit de circa 11 minute. Nu ai lucrari in asteptare.
+
+**Progres:** in randurile noi nu apar inca pasi facuti, viteza sau pierderi. Jurnalul arata doar comenzile trimise repetat catre placa video.
+
+**Placa video:** 60 °C, incarcare 98%, putere 243 W din limita de 290 W. Ruleaza la viteza maxima (1950 MHz), fara incetinire din cauza caldurii.
+
+**Memorie:** folosita circa 5,9 GiB, libera circa 122 GiB.
+
+**Abateri:** nicio eroare sau avertisment. Reteaua merge la 100 Mb/s.
+
+2026-12-27 19:11 tura 1
+**Ce ruleaza:** lista automata e in lucru. Acum a pornit pasul 3 din 3, antrenarea „punct-513”. Pentru ea nu au aparut inca pasi, viteza, pierderi sau temperatura in jurnal.
+
+**Testul placii video (nr. 1):** toti cei 17 pasi au trecut, cu 549.450 scrieri. 16 simboluri au fost calculate pe placa si verificate cu procesorul. Rapoartele au fost trimise in hub fara eroare.
+
+**Abateri:**
+- Sistemul a blocat 11 scrieri pe care placa le-a cerut in afara zonei permise, toate la pasul „i8e-golden”. Testul a trecut totusi.
+- Firul 9 a fost oprit fortat (cod -9). Jurnalul nu spune ce era.
+
+**Calculatorul:** pornit de circa 17 minute. Memorie folosita circa 5,7 GiB, libera circa 122 GiB. Reteaua e conectata la 100 Mb/s.
+
