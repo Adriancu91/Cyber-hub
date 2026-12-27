@@ -151,3 +151,11 @@ Scris 23 dec 2026. Fiecare risc: ce e, cât de rău, ce am făcut, ce rămâne d
   orice altă lipsă, sumă diferită sau fișier în plus = tot oprire. Manifestul TUF din hub rămâne neschimbat (e dovada
   rulării de atunci). Riscul rămas: dacă regula 1.6 ar scoate vreodată un fișier bun, `--compara` l-ar arăta doar pe
   nume, nu ca oprire — de aceea numărul așteptat (6) e scris dinainte în `PASUL_WORKSTATION.md`; alt număr = stop.
+
+## După S245 (27 dec 2026)
+- **Scurgere probabil falsă, dar regula rămâne:** EN 2026 (publicat iunie 2026) a fost găsit în surse din cel mult
+  aprilie 2024, deci bucățile găsite sunt aproape sigur formule de instrucțiuni comune sau pasaje literare vechi, nu
+  itemii. Pentru linia de azi nu se schimbă nimic (R4 doar scris). Diagnosticul doar-numere: `diagnostic/`; propunerea:
+  `DUPA_S245.md`.
+- **Riscul liniei noi (Kronos de la zero):** regula datei de azi ar scoate tot anul 2026 de îndată ce intră un text scris
+  în decembrie 2026 (textul lui Adrian). De hotărât în pre-înregistrarea liniei noi, înainte de orice cifră.
