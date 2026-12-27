@@ -14,7 +14,11 @@ ALESE = [  # fără ÎnceputTabelRAN / SfârșitTabelRAN și Handball table star
          'MedalTop', 'MedalBottom', 'MedalGold', 'MedalSilver', 'MedalBronze', 'OlimpicTop', 'OlimpicBottom',
          'MMA record start', 'International goals header',
          'Sfârșit tabel localități', 'Officeholder table end',
-         'AchievementTable']  # v7 (eșantionul v4, „fără cap”): capul tabelelor de rezultate ale sportivilor
+         'AchievementTable',  # v7 (eșantionul v4, „fără cap”): capul tabelelor de rezultate ale sportivilor
+         # v17 (SEMNE.md §18): tabelele deschise de un șablon care nu era piesă (rândurile scrise de mână după el ieșeau
+         # ca marcaj `||`); doar cele fără `#expr` / `#ifexpr` și fără HTML
+         'Tabel cast', 'Awards table', 'Fb cl header', 'Fb cl footer', 'International goals collapsed header',
+         'ÎnceputTabelRamsar', 'Monarhi - table header', 'Tabel standard', 'Filmography table begin']
 ns_ = '{http://www.mediawiki.org/xml/export-0.11/}'
 sab, red = {}, {}
 for ev, el in ET.iterparse(bz2.open(sys.argv[1]), events=('end',)):

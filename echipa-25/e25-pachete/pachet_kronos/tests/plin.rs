@@ -977,3 +977,77 @@ fn v16_semnele_din_titluri_si_distributia() {
     assert_eq!(d.text, "„La cazinou”‡ și †. Rezumat. Distribuție: A ca B.");
     assert_eq!(d.goluri, 0);
 }
+
+#[test]
+fn v17_sablon_neinchis_in_celula() {
+    // `Lista țărilor după emisiile de dioxid de carbon`: `{{nts|11.675 ||` fără `}}` ținea tot tabelul nedesfăcut
+    let w = "Început.\n{| class=\"wikitable\"\n! Țară !! 1990 !! 2005\n|-\n| [[Oceania]] || {{nts|11.675 || {{nts|10.187}}\n|-\n| [[Europa]] || 8 || 7\n|}\nSfârșit.";
+    let d = desface_plin(w);
+    // celula ruptă arată ce arată pagina (`11.675`, fără `{{nts`); `{{nts|10.187}}` e desfăcut ca număr românesc
+    assert_eq!(d.text, "Început.\n\nȚară | 1990 | 2005\nOceania | 11.675 | 10,187\nEuropa | 8 | 7\n\nSfârșit.");
+    assert_eq!(d.acolade.litere, 2);
+}
+
+#[test]
+fn v17_acolada_ramasa_din_trei() {
+    // `{{{Abbr|c}}` (trei deschise, două închise): o acoladă e literă, `{{Abbr|c}}` e șablon
+    let w = "{| class=\"wikitable\"\n! Loc !! Nume\n|-\n| 1 || A\n|}\nText {{{Abbr|c}} după.";
+    let d = desface_plin(w);
+    assert!(d.text.starts_with("Loc | Nume\n1 | A\n\nText {"), "{}", d.text);
+    assert_eq!(d.acolade.litere, 1);
+}
+
+#[test]
+fn v17_tabel_neinchis_inainte_de_titlu() {
+    // `Top Model of the World`: tabelul nu are `|}`; analizorul îl închide la sfârșit, aici înaintea titlului
+    let w = "{| class=\"wikitable\"\n! An !! Câștigătoare\n|-\n| 2018 || Ana\n|-\n| 2019 || Maria\n|-\n\n==Note==\nText după.";
+    let d = desface_plin(w);
+    assert_eq!(d.text, "An | Câștigătoare\n2018 | Ana\n2019 | Maria\n\nNote\nText după.");
+    assert_eq!(d.acolade.tabele_inchise, 1);
+}
+
+#[test]
+fn v17_tabel_cast_ca_piesa() {
+    // `{{Tabel cast}}` scrie `{|` și capul (Actor, Personaj); rândurile sunt scrise de mână, `|}` la sfârșit
+    let w = "Distribuția:\n{{Tabel cast}}\n|-\n| [[Henry Fonda]] || Juratul 8\n|-\n| [[Lee J. Cobb]] || Juratul 3\n|}";
+    let d = desface_plin(w);
+    assert_eq!(d.text, "Distribuția:\n\nActor | Personaj\nHenry Fonda | Juratul 8\nLee J. Cobb | Juratul 3");
+}
+
+#[test]
+fn v17_text_fara_tabel_neschimbat() {
+    // în afara tabelelor, acolada fără pereche rămâne literă, ca la v16
+    let d = desface_plin("Un text cu {{nts|5 rămas deschis.");
+    assert!(d.text.contains("{{nts|5"), "{}", d.text);
+    assert_eq!(d.acolade.tabele_inchise, 0);
+}
+
+#[test]
+fn v17_tabel_vazut_dar_refuzat_ramane_ca_v16() {
+    // tabelul din jur se vede abia după (a), dar are un tabel înăuntru (refuzat, ar ieși cu totul): articolul rămâne
+    // ca la v16 — marcajul exterior în text, tabelul dinăuntru desfăcut
+    let w = "{| class=\"wikitable\"\n! A !! B\n|-\n| {{nts|5 || x\n|-\n|\n{|\n! C\n|-\n| y\n|}\n|}\nDupă.";
+    let d = desface_plin(w);
+    assert!(d.acolade.inapoi);
+    assert!(d.text.contains("{{nts|5") && d.text.contains("y") && d.text.contains("După."), "{}", d.text);
+}
+
+#[test]
+fn v17_inchiderea_nu_taie_un_sablon_pe_mai_multe_randuri() {
+    // `Se vuol ballare`: celula are un șablon pe mai multe rânduri; `|}` pus după capătul lui, nu în mijloc
+    let w = "{|\n| style=\"padding-right: 3em;\" |<poem>{{Lang|it|Se vuol ballare,\nil chitarrino}}</poem>\n\n== Legături ==\nText.";
+    let d = desface_plin(w);
+    // (titlul de secțiune păstrează spațiul de dinainte de `==`, ca în toate versiunile)
+    assert_eq!(d.text, "Se vuol ballare,\nil chitarrino\n\nLegături \nText.");
+    assert_eq!(d.acolade.tabele_inchise, 1);
+}
+
+#[test]
+fn v17_text_inaintea_celulelor_tine_tabelul_neinchis() {
+    // `Simfonia nr. 9`: rânduri de text după `{|` / `|-`, înaintea oricărei celule; desfacerea tabelului le-ar scoate,
+    // deci tabelul rămâne neînchis, ca la v16
+    let w = "{|\n|-\n:O Freunde, nicht diese Töne!\n|\n|-\n:Freude, schöner Götterfunken\n\n== Note ==\nText.";
+    let d = desface_plin(w);
+    assert!(d.text.contains("O Freunde") && d.text.contains("Freude, schöner"), "{}", d.text);
+    assert_eq!(d.acolade.tabele_inchise, 0);
+}

@@ -570,3 +570,25 @@ unde sursa dă parametrul gol e goală și pe pagină. În 4 articole (MainList 
 |---|---|
 | `articole_plin_v16.jsonl`, `fire_plin_v16/*`, `de_citit_v16/*` | TUF |
 | `semne_v16.json`, `fire_plin_v16/manifest.json`, `de_citit_v16_sumar.json` (doar numere și sume) | **hub** |
+
+## Z. Desfacerea plină v17 — tabelele ascunse de acoladele fără pereche, piese noi, tabelele neînchise (27 dec 2026, `SEMNE.md` §18)
+Aceleași variabile ca la E și O3. v17 schimbă **499** articole față de v16 (rândurile cu `||`: 4.982 → 1.194) și **15** fire de discuție;
+desfacerea veche rămâne la octet (`2815edc2…`). ~8 min articolele, ~3,5 min discuțiile.
+```sh
+cd $P && git -C $H pull --ff-only && cargo build --release --offline --bin desface --bin discutii --bin semne_stricaciuni --bin fraze_noi
+cargo test --release --offline --test plin --test discutii           # trebuie: 93 + 7 (1 la cerere)
+# Z1. articolele cu v17; pe arhiva 20261201 trebuie: v16 30f6ba9f…, v17 46b8e285…
+$R $P/target/release/desface --plin $A > $D/articole_plin_v17.jsonl
+$R $P/target/release/semne_stricaciuni $D/articole_plin_v16.jsonl $D/articole_plin_v17.jsonl > $D/semne_v17.json
+# Z2. discuțiile; trebuie: fire.jsonl b69e4eb8… (v16: 9d176b1b…; 15 fire schimbate)
+$R $P/target/release/discutii --arhiva $A --sha256-sursa $S --desfacere plin --formule latex --cod pastrat --iesire $D/fire_plin_v17
+# Z3. eșantionul: aceleași 12 felii, doar frazele schimbate față de textele citite (ca la W4), cu articole_plin_v17.jsonl
+```
+Cititorii: tabelele care ieșeau ca marcaj („|Agrigent || 084001 || …”, „! rowspan=3 | Țară || colspan=10 | …”) ies acum ca rânduri
+(„Agrigent | 084001 | Provincia Agrigent | 244 | …”). O celulă cu un șablon neînchis în sursă arată ce arată pagina (`{{nts|11.675`
+→ „11.675”; `{{FormatZahl|{{#expr:IT-82|…` rămâne literal, e greșeala sursei: `SURSA`). Infocasetele scrise cu `{{{!}}` și
+`{{footballbox}}`-urile care până la v16 ieșeau ca marcaj ies acum ca toate celelalte (scoase). 2 articole au rămas la octet ca v16.
+| ieșire | unde |
+|---|---|
+| `articole_plin_v17.jsonl`, `fire_plin_v17/*`, `de_citit_v17/*` | TUF |
+| `semne_v17.json`, `fire_plin_v17/manifest.json`, `de_citit_v17_sumar.json` (doar numere și sume) | **hub** |

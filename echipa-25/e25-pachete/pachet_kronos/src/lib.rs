@@ -100,6 +100,7 @@ pub mod plin_v12;
 pub mod plin_v14;
 pub mod plin_v15;
 pub mod plin_v16;
+pub mod plin_v17;
 pub mod semne;
 pub mod verdicte;
 pub mod fraze;

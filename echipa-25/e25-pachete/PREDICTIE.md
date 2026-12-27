@@ -1385,7 +1385,7 @@ vor avea rezumate pe care pagina nu le arată (le număr, nu le repar: desfacere
 - N-am prezis: `{{Episode table}}` în mijlocul rândului (`….<onlyinclude>{{Episode table`, 7 articole) și rândurile lipite
   `}}{{Episode list` (Intrusul): prima rulare le lăsa; reparate, rulate din nou.
 
-## plin v17 — rândurile cu `||` rămase (4.982 în 419 articole, `SEMNE.md` §17.4), scrisă 27 dec ~01:45, înaintea codului
+## plin v17 — rândurile cu `||` rămase (4.982 în 419 articole, `SEMNE.md` §17.4), scrisă 27 dec ~01:20 (commitul predicției), înaintea codului
 Ce știu deja (numărat pe ieșirea v16 refăcută aici la octet, `30f6ba9f…`, și pe textul pregătit al celor 419 articole, cu
 `examples/bare_pricini.rs`, înaintea oricărei schimbări în desfacere): rândurile cu `||` vin din tabele pe care desfacerea nu le
 vede ca tabele. Pricinile, pe rânduri: (1) `{|` fără pereche **2.511** (83 de articole) — de cele mai multe ori un șablon
@@ -1409,3 +1409,14 @@ Prezic: (1) testele noi trec, cele vechi trec (doar numele versiunii); (2) rând
 schimbate **450–900** (cele mai multe dintre cele 331 + ~300 cu piese noi); (4) `[…]` −1.000 … −6.000; dublări „X X” ±150;
 (5) desfacerea veche la octet (`2815edc2…`); discuțiile: 0–5 fire schimbate; (6) din cele 419 de articole, cel puțin 300 au mai
 puține rânduri cu `||`; niciun articol cu text pierdut în afara marcajului (citesc diferențele a 15 articole luate la întâmplare).
+### Rezultatele, scrise după probe, 27 dec ~02:15 (`SEMNE.md` §18)
+- (1) ✓ testele noi trec (8 teste `v17_*`; două așteptări corectate de mine: `{{nts|10.187}}` iese „10,187”, titlul păstrează
+  spațiul de dinainte de `==`); cele vechi trec (doar numele versiunii): 305 / 0 / 4.
+- (2) ✓ rânduri cu `||`: 4.982 → **1.194** (prezis 1.000–1.800). (3) ✓ articole schimbate **499** (prezis 450–900).
+- (4) ✗ `[…]`: **−5** (prezis −1.000 … −6.000: n-am prezis că golurile câștigate în tabele se scad cu cele din infocasetele care acum
+  se împerechează și ies); ✓ dublări −3 (±150).
+- (5) ✓ desfacerea veche la octet (`2815edc2…`); ✗ discuțiile: **15** fire schimbate (prezis 0–5; tabelele de așezare din jurul
+  mesajelor).
+- (6) ✗ din cele 419 articole, **180** au mai puține rânduri cu `||` (prezis cel puțin 300: cele mari s-au rezolvat, multe mici nu);
+  ✗ la prima rulare **am pierdut text** în ~20 de articole (tabelul neînchis înghițea textul de până la titlu) — găsit cu numărarea
+  cuvintelor lipsă, reparat înaintea rulării finale (`SEMNE.md` §18.3); la rularea finală, pe 15 articole citite: nimic pierdut.

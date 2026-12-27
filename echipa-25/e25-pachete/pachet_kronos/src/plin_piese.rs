@@ -24,6 +24,21 @@ use crate::plin_date::{PIESE, PIESE_ALIAS, RANDURI, TARI};
 /// Cât de adânc punem piese în piese (`{{Cutie succesiune}}` → `{{s-bef}}` …).
 const ADANC: usize = 4;
 
+/// v17 (`../SEMNE.md` §18): piesele adăugate de v17; desfacerea „ca v16” (`pune_piese_v(…, false)`) nu le pune.
+pub const PIESE_V17: &[&str] = &["Tabel cast", "Awards table", "Fb cl header", "Fb cl footer",
+    "International goals collapsed header", "ÎnceputTabelRamsar", "Monarhi - table header", "Tabel standard",
+    "Filmography table begin"];
+
+/// Piesele v17 care la v16 erau „șabloane de rânduri” (corpul începe cu `|`): ca v16, ele țin articolul neatins.
+const RANDURI_V16: &[&str] = &["Fb cl footer"];
+
+fn piesa_v(n: &str, v17: bool) -> Option<&'static str> {
+    if !v17 && PIESE_V17.contains(&tinta(n)) {
+        return None;
+    }
+    piesa(n)
+}
+
 /// Corpul șablonului-piesă `n` (numele dat de [`nume`]), cu redirecționările.
 pub fn piesa(n: &str) -> Option<&'static str> {
     let n = PIESE_ALIAS.iter().find(|(a, _)| *a == n).map_or(n, |x| x.1);
@@ -293,7 +308,7 @@ const DUPA_DESCHIDERE: &[&str] = &["AchievementTable"];
 
 /// Tabelul `t` (de la `{|`) începe cu `{| {{P|…}}`, cu P în [`DUPA_DESCHIDERE`]? → (începutul și sfârșitul lui `{{P}}`
 /// în `t`, corpul pus).
-fn piesa_dupa_deschidere(t: &str) -> Option<(usize, usize, String)> {
+fn piesa_dupa_deschidere(t: &str, v17: bool) -> Option<(usize, usize, String)> {
     let rest = &t[2..];
     let a = 2 + rest.len() - rest.trim_start_matches([' ', '\t']).len();
     let r = &t[a..];
@@ -309,7 +324,7 @@ fn piesa_dupa_deschidere(t: &str) -> Option<(usize, usize, String)> {
     if !DUPA_DESCHIDERE.contains(&n_.as_str()) {
         return None;
     }
-    let corp = piesa(&n_)?;
+    let corp = piesa_v(&n_, v17)?;
     Some((a, a + b0.z, expandeaza(corp, &argumente(inner))))
 }
 
@@ -356,12 +371,20 @@ pub struct Puse {
     pub piese: usize,
     /// articolul avea piese, dar punerea lăsa tabele neînchise: a rămas ca la v4
     pub refuzat: bool,
+    /// v17: câte dintre piesele puse sunt noi la v17 ([`PIESE_V17`])
+    pub piese_v17: usize,
 }
 
 /// Pune piesele de tabel (doar cele aflate la început de rând). Întoarce textul (neschimbat, dacă nu e nicio piesă
 /// sau dacă punerea ar strica echilibrul tabelelor).
 pub fn pune_piese(s: &str) -> (String, Puse) {
-    let (o, n) = pune(s, 0);
+    pune_piese_v(s, true)
+}
+
+/// Ca [`pune_piese`]; cu `v17 = false`, fără piesele lui v17 (ieșirea e cea de la v16).
+pub fn pune_piese_v(s: &str, v17: bool) -> (String, Puse) {
+    let mut noi = 0;
+    let (o, n) = pune(s, 0, v17, &mut noi);
     if n == 0 {
         return (String::from(s), Puse::default());
     }
@@ -369,32 +392,33 @@ pub fn pune_piese(s: &str) -> (String, Puse) {
     let (d1, f1) = dezechilibru(&o);
     // un șablon care scrie rânduri de tabel, dar nu e printre piese (`{{ElementRAN|…}}`, echipele de handbal): fără el
     // tabelul ar ieși doar cu capul și cu golurile lui lipite de ultima celulă → articolul rămâne ca la v4
-    if d1 > d0 || f1 > f0 || are_randuri_necunoscute(&o) {
-        return (String::from(s), Puse { piese: 0, refuzat: true });
+    if d1 > d0 || f1 > f0 || are_randuri_necunoscute(&o, v17) {
+        return (String::from(s), Puse { piese: 0, refuzat: true, piese_v17: 0 });
     }
-    (o, Puse { piese: n, refuzat: false })
+    (o, Puse { piese: n, refuzat: false, piese_v17: noi })
 }
 
 /// Are șabloane de rânduri de tabel (nepuse) la început de rând?
-fn are_randuri_necunoscute(s: &str) -> bool {
+fn are_randuri_necunoscute(s: &str, v17: bool) -> bool {
     // și înăuntrul tabelelor: orice rând care începe cu `{{`
     s.split('\n').any(|r| {
         let r = r.trim_start();
         r.starts_with("{{") && !r.starts_with("{{{") && {
             let cap = r[2..].find(['|', '}', '\n']).map_or(r.len(), |k| k + 2);
-            RANDURI.binary_search_by(|a| a.as_bytes().cmp(nume(&r[2..cap]).as_bytes())).is_ok()
+            let n = nume(&r[2..cap]);
+            RANDURI.binary_search_by(|a| a.as_bytes().cmp(n.as_bytes())).is_ok() || (!v17 && RANDURI_V16.contains(&tinta(&n)))
         }
     })
 }
 
-fn pune(s: &str, adanc: usize) -> (String, usize) {
+fn pune(s: &str, adanc: usize, v17: bool, noi: &mut usize) -> (String, usize) {
     let mut o = String::with_capacity(s.len());
     let mut ultim = 0;
     let mut n = 0;
     for bu in bucati(s) {
         if bu.fel == Fel::Tabel {
             // v7: o piesă care scrie atributele și capul tabelului stă chiar după `{|` (`{| {{AchievementTable|…}}`)
-            if let Some((a, z, e)) = piesa_dupa_deschidere(&s[bu.a..bu.z]) {
+            if let Some((a, z, e)) = piesa_dupa_deschidere(&s[bu.a..bu.z], v17) {
                 o.push_str(&s[ultim..bu.a + a]);
                 o.push_str(&e);
                 ultim = bu.a + z;
@@ -410,7 +434,10 @@ fn pune(s: &str, adanc: usize) -> (String, usize) {
             continue;
         }
         let inner = &x[2..x.len() - 2];
-        let Some(corp) = piesa(&nume(inner)) else { continue };
+        let Some(corp) = piesa_v(&nume(inner), v17) else { continue };
+        if PIESE_V17.contains(&tinta(&nume(inner))) {
+            *noi += 1;
+        }
         let args = argumente(inner);
         // v15 (`../SEMNE.md` §16): pagina-index a planetelor minore (`header1|main=yes`) e făcută doar din subpagini
         // transcluse (`{{:Lista planetelor minore/5001–5100}}`, articole separate în arhivă): rămâne ca la v14
@@ -419,7 +446,7 @@ fn pune(s: &str, adanc: usize) -> (String, usize) {
         }
         let mut e = expandeaza(corp, &args);
         if adanc + 1 < ADANC {
-            let (e2, k) = pune(&e, adanc + 1);
+            let (e2, k) = pune(&e, adanc + 1, v17, noi);
             n += k;
             e = e2;
         }

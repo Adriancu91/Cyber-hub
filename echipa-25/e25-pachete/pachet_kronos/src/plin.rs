@@ -20,13 +20,13 @@ use crate::wikitext;
 pub use crate::plin_piese::tara;
 
 /// Ce scriu programele la `desfacere` când folosesc desfacerea plină.
-pub const DESFACERE_PLIN: &str = "pachet_kronos::plin v16 (TABELE-SABLOANE.md, peste wikitext v1; formule: gol)";
+pub const DESFACERE_PLIN: &str = "pachet_kronos::plin v17 (TABELE-SABLOANE.md, peste wikitext v1; formule: gol)";
 
 /// Ce scriu programele la `desfacere` pentru felul de formule ales (`--formule gol|latex`, nota centrului 25 dec 03:41).
 pub fn desfacere_plin(f: Formule) -> &'static str {
     match f {
         Formule::Gol => DESFACERE_PLIN,
-        Formule::Latex => "pachet_kronos::plin v16 (TABELE-SABLOANE.md, peste wikitext v1; formule: latex)",
+        Formule::Latex => "pachet_kronos::plin v17 (TABELE-SABLOANE.md, peste wikitext v1; formule: latex)",
     }
 }
 
@@ -57,8 +57,8 @@ impl Formule {
 pub fn desfacere_plin_opt(o: Optiuni) -> &'static str {
     match (o.formule, o.cod) {
         (f, false) => desfacere_plin(f),
-        (Formule::Gol, true) => "pachet_kronos::plin v16 (TABELE-SABLOANE.md, peste wikitext v1; formule: gol; cod: pastrat)",
-        (Formule::Latex, true) => "pachet_kronos::plin v16 (TABELE-SABLOANE.md, peste wikitext v1; formule: latex; cod: pastrat)",
+        (Formule::Gol, true) => "pachet_kronos::plin v17 (TABELE-SABLOANE.md, peste wikitext v1; formule: gol; cod: pastrat)",
+        (Formule::Latex, true) => "pachet_kronos::plin v17 (TABELE-SABLOANE.md, peste wikitext v1; formule: latex; cod: pastrat)",
     }
 }
 
@@ -196,6 +196,8 @@ pub struct Desfacut {
     pub etichete_includere: usize,
     /// v16 (`plin_v16`, `../SEMNE.md` §17): `<includeonly>` scos; rândurile și tabelele de episoade
     pub episoade: crate::plin_v16::Episoade,
+    /// v17 (`plin_v17`, `../SEMNE.md` §18): acoladele fără pereche făcute litere; tabelele neînchise închise
+    pub acolade: crate::plin_v17::Acolade,
 }
 
 #[derive(Clone, Copy, Debug, PartialEq, Eq)]
@@ -212,7 +214,7 @@ pub struct Bucata {
     pub fel: Fel,
 }
 
-fn la_inceput_de_rand(b: &[u8], i: usize) -> bool {
+pub(crate) fn la_inceput_de_rand(b: &[u8], i: usize) -> bool {
     let mut k = i;
     while k > 0 {
         match b[k - 1] {
@@ -1209,6 +1211,11 @@ fn celula(x: &str) -> (&str, &str) {
     if p.len() >= 2 {
         let a = p[0];
         if !a.contains("[[") && !a.contains("{{") && (a.contains('=') || a.trim().is_empty()) {
+            return (a, &x[a.len() + 1..]);
+        }
+        // v17 (`SEMNE.md` §18): înaintea barei, un șablon neînchis din sursă (`| {{nts|11.675`): analizorul ia partea
+        // fără `[[` drept atribute (nevalide, nu se văd) și arată restul
+        if !a.contains("[[") && a.contains(crate::plin_v17::ACOLADA) {
             return (a, &x[a.len() + 1..]);
         }
         // v6 (eșantionul v4, „rest de șablon în celulele tabelelor”: `|nowrap|{{flagicon|ARG}} [[X]]`): atributul fără
@@ -2285,6 +2292,24 @@ pub fn desface_plin_cu(w: &str, fel: Formule) -> Desfacut {
 
 /// Wikitext → text, desfacerea plină, cu opțiunile alese (formulele: `../FORMULE.md`; codul: `../COD.md`).
 pub fn desface_plin_opt(w: &str, opt: Optiuni) -> Desfacut {
+    let d = desface_plin_v(w, opt, true);
+    // v17 (`SEMNE.md` §18): un tabel pe care v17 îl face vizibil, dar pe care desfacerea nu-l poate scrie în rânduri
+    // (un tabel înăuntru), ar fi scos cu totul; la v16 marcajul lui rămânea în text. În articolele atinse de v17 care au
+    // așa ceva (mai multe tabele refuzate decât la v16), articolul rămâne la octet ca la v16.
+    let atins = d.acolade.litere > 0 || d.acolade.tabele_inchise > 0 || d.acolade.piese_v17 > 0;
+    if !atins {
+        return d;
+    }
+    let v16 = desface_plin_v(w, opt, false);
+    if d.tabele_complexe > v16.tabele_complexe {
+        let mut v16 = v16;
+        v16.acolade.inapoi = true;
+        return v16;
+    }
+    d
+}
+
+fn desface_plin_v(w: &str, opt: Optiuni, v17: bool) -> Desfacut {
     let fel = opt.formule;
     let mut st = Stare { cod: opt.cod, ..Stare::default() };
     let pre;
@@ -2325,9 +2350,18 @@ pub fn desface_plin_opt(w: &str, opt: Optiuni) -> Desfacut {
     let mut note_sus = 0;
     let t = crate::plin_v12::fara_note_sus(&t, &mut note_sus);
     let t = wikitext::fara_scoase(&t);
+    // v17 (`SEMNE.md` §18): acoladele pe care analizorul nu le împerechează sunt litere (tabelul din jur se vede)
+    let mut acolade = crate::plin_v17::Acolade::default();
+    let t = if v17 { crate::plin_v17::acolade_litera(&t, &mut acolade) } else { t };
     // v5: șabloanele-piesă de tabel (`{{S-start}}` …) puse la loc, ca tabelul să se desfacă întreg
-    let (t, puse) = crate::plin_piese::pune_piese(&t);
+    let (t, puse) = crate::plin_piese::pune_piese_v(&t, v17);
+    if v17 {
+        acolade.piese_v17 = puse.piese_v17;
+    }
+    // v17: un `{|` rămas fără pereche se închide după ultimul lui rând de tabel (`plin_v17::inchide_tabele`)
+    let t = if v17 { crate::plin_v17::inchide_tabele(&t, &mut acolade) } else { t };
     let t = sabloane_plin(&t, &mut st, 0, false);
+    let t = if v17 { crate::plin_v17::acolade_la_loc(&t) } else { t };
     // v5: rândurile de marcaj de tabel rămase singure (`|-`, `|}`) nu mai ajung în text
     let (t, resturi_tabel) = crate::plin_piese::fara_resturi_de_tabel(&t);
     // v7: golul `[…]` lăsat de un șablon chiar înainte de `]]` / `]` (`[[Fișier:X|… {{legendă|…}}]]`) închidea legătura
@@ -2460,6 +2494,7 @@ pub fn desface_plin_opt(w: &str, opt: Optiuni) -> Desfacut {
         ascunse,
         etichete_includere,
         episoade,
+        acolade,
     }
 }
 

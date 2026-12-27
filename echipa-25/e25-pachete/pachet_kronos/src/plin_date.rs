@@ -459,6 +459,59 @@ pub const PIESE: &[(&str, &str)] = &[
 {{#if: {{{Event|}}} | !Eveniment | }}
 {{#if: {{{NotesOff|}}} | | !Note }}
 |-"###),
+    (r###"Tabel cast"###, r###"{| class="wikitable sortable"
+|-
+! [[Actor]]
+! [[Personaj fictiv|Personaj]]{{#if:{{{coloană3|}}}|!!class="unsortable"{{!}}{{{coloană3}}}}}{{#if:{{{coloană4|}}}|!!class="unsortable"{{!}}{{{coloană4}}}}}
+|-"###),
+    (r###"Awards table"###, r###"{| class="{{#ifeq:{{{sortable|}}}|yes|sortable|}} wikitable plainrowheaders" style="table-layout: fixed; margin-right:0"
+|-
+! scope="col" width="6%"  | An
+! scope="col" width="35%" | Beneficiar
+! scope="col" width="43%" | Premiu
+! scope="col" width="11%" | Rezultat"###),
+    (r###"Fb cl header"###, r###"{| class="{{#if:{{{sortable|}}}|wikitable sortable|wikitable}}" style="text-align: center"
+|+ {{#if:{{{title|}}}|{{{title}}}}}
+!style="width:28px"|{{Tooltip|Poz|Poziția}}<br />
+!style="width:190px"|Echipa<br />
+!style="width:28px"|{{Tooltip|MJ|Meciuri jucate}}<br />
+!style="width:28px"|{{Tooltip|V|Victorii}}<br />
+!style="width:28px"|{{Tooltip|E|Egaluri}}<br />
+!style="width:28px"|{{Tooltip|Î|Înfrângeri}}<br />
+!style="width:28px"|{{Tooltip|GM|Goluri marcate}}<br />
+!style="width:28px"|{{Tooltip|GP|Goluri primite}}<br />
+!style="width:28px"|{{#if:{{{gavg|}}}|{{Tooltip|Medgol|Medie goluri}}|{{Tooltip|G|Golaveraj}}}}<br />
+{{#if:{{{bp|}}}|!BP}}
+!style="width:28px"{{!}}{{Tooltip|Pct|Puncte}}<br />{{#if:{{{noqr|}}}
+|
+|!! style="text-align:center;{{#if:{{{qr-width|}}}|width:{{{qr-width}}}px;}}"{{!}}{{#if:{{{promoted|{{{promovat|}}}}}}|Calificare|Promovare}} sau {{#if:{{{qualification|{{{calificare|}}}}}}|calificare|retrogradare}}<br />}}{{#if:{{{hth|}}}
+|!!Rezultat direct<br />
+}}"###),
+    (r###"Fb cl footer"###, r###"|}
+<small>
+{{#if:{{{u|}}}|Ultima actualizare: {{{u}}}<br />}}Sursa: {{#if:{{{s|}}}|{{{s}}}|{{{date|}}}}}<br />Reguli de clasare:{{Unicode| }}
+{{#if:{{{orfc|}}}|{{{orfc}}}|{{#if:{{{p&mw|}}}|1) puncte; 2) meciuri câștigate; dacă echipele mai sunt în situație, este organizat un playoff
+|{{#if:{{{wins|}}}|1) puncte; 2) meciuri câștigate; 3) puncte în meciurile directe; 4) diferența de goluri în meciurile directe; 5) goluri marcate în meciurile directe; 6) diferența de goluri; 7) goluri marcate|{{#if:{{{hth|}}}|1) puncte; 2) puncte în meciurile directe; 3) diferența de goluri în meciurile directe; 4) goluri marcate în meciurile directe; 5) diferența de goluri; 6) goluri marcate|{{#if:{{{belpo|}}}|1) puncte; 2) puncte după scăderea (posibilelor) jumătăți de puncte adăugate; 3) meciuri câștigate; 4) diferența de goluri; 5) goluri marcate; 6) goluri marcate în deplasare; 7) meciuri câștigate în deplasare
+|{{#if:{{{gavg|}}}|1) puncte; 2) media de goluri|1) puncte; 2) diferența de goluri; 3) goluri marcate}}}}}}}}}}}}.<br />{{#if:{{{nt|}}}|{{{nt}}}<br />}}{{#if:{{{other|}}}| |'''POZ''' = Poziția în clasament; '''(C)''' = Campioană; '''(R)''' = Retrogradată; '''(P)''' = Promovată; '''(E)''' = Eliminată; '''(O)''' = Câștigătoare de play-off; '''(A)''' = Avansează în runda următoare. <br />{{#if:{{{season_over|}}}||Aplicabil doar când sezonul nu este terminat: <br />'''(Q)''' = Calificare în faza competiției indicată; '''(TQ)''' = Calificare în competiție, dar încă nu în faza indicată; '''(RQ)''' = Calificată în competiția de retrogradare indicată; '''(DQ)''' = Descalificată din competiție.<br />}}}}
+{{#if:{{{hth|}}}|Head-to-Head: rezultatele în meciurile directe sunt folosite pentru a departaja echipele.<br />}}</small>"###),
+    (r###"International goals collapsed header"###, r###"{| class="wikitable collapsible collapsed"
+|-
+! Gol !! Data !! Stadion !! Oponent !! Scor !! Rezultat !! Competiția"###),
+    (r###"ÎnceputTabelRamsar"###, r###"{| class="wikitable datatable" style="text-align:left; margin:1em auto 1em auto; width:100%"
+!style="background-color:#f0f8ff"|'''Nr.'''!!style="background-color:#f0f8ff"|'''Numele ariei protejate'''!!style="background-color:#f0f8ff"|'''Cod: RMS'''!!style="background-color:#f0f8ff"|'''Localizare''' - județ!!style="background-color:#f0f8ff"|'''Suprafață  - ha'''!!style="background-color:#f0f8ff"|'''Data desemnării'''"###),
+    (r###"Monarhi - table header"###, r###"{| style="text-align:center; width:100%" class="wikitable"
+! width=22% | Nume !! width=105px | Portret !! Naștere !! width=25% | Căsătorie !! width=19% | Deces
+|-"###),
+    (r###"Tabel standard"###, r###"{| class="wikitable" cellpadding="0" cellspacing="0" style="margin: 1em {{{1}}}em {{{1}}}em {{{1}}}em;"
+|-align="center" bgcolor="#ddffdd""###),
+    (r###"Filmography table begin"###, r###"{| class="wikitable"
+|-
+{{#if:{{{1|}}}| ! style="background-color: #b0c4de" {{!}} {{{1}}}
+}}{{#if:{{{2|}}}| !! style="background-color: #b0c4de" {{!}} {{{2}}}
+}}{{#if:{{{3|}}}| !! style="background-color: #b0c4de" {{!}} {{{3}}}
+}}{{#if:{{{4|}}}| !! style="background-color: #b0c4de" {{!}} {{{4}}}
+}}{{#if:{{{5|}}}| !! style="background-color: #b0c4de" {{!}} {{{5}}}
+}}{{#if:{{{6|}}}| !! style="background-color: #b0c4de" {{!}} {{{6}}}}}"###),
     (r###"Lista planetelor minore/header1"###, r###"{| class="wikitable sortable"
 ! Nume
 ! [[Denumire provizorie|Denumire <br>provizorie]]
@@ -623,7 +676,6 @@ pub const RANDURI: &[&str] = &[
     r###"Fb cap footer"###,
     r###"Fb cap player"###,
     r###"Fb cl echipa"###,
-    r###"Fb cl footer"###,
     r###"Fb cl team"###,
     r###"Fb cl team 2pts"###,
     r###"Fb cl team2"###,

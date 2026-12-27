@@ -656,3 +656,64 @@ intermediare: `9b11b41b…`, `a4f8d3fc…`, în `semne_plin_v16_20261201.json`).
 ### 17.5 Ce aștept pe eșantion (SOCOTIT, nu măsurat)
 v16 atinge 0,12 % din articole (aproape toate liste de episoade și filme); pe cele 573 de texte, cam 0–1 schimbat. Socoteala din §13.4
 rămâne 15 / 573 (2,6 %).
+
+## 18. `plin v17` — rândurile cu `||` rămase (4.982 în 419 articole), §17.4
+Predicția: `PREDICTIE.md` (commitul `e25-pachete: predictia plin v17`, înaintea codului). Cifrele: `semne_plin_v17_20261201.json`.
+Unelte de măsură: `examples/bare_pricini.rs` (pricinile), `examples/masura_v17.rs`, `examples/plin_jsonl.rs` (probe pe o parte din
+arhivă). SIMULARE pe procesor. v16 refăcut aici la octet (`30f6ba9f…`), din arhiva multistream.
+### 18.1 Ce am găsit (textul pregătit al celor 419 articole, înaintea codului)
+Rândurile cu `||` vin din tabele pe care desfacerea **nu le vedea ca tabele**: (1) `{|` fără pereche, 2.511 rânduri (83 de
+articole) — aproape mereu un **șablon neînchis în sursă** înăuntru (`{{nts|11.675 ||`, `{{flagathlete| … ||`, `{{centrat|</center>`,
+`{{FormatZahl|{{#expr:…`), o rundă `{{{Abbr|c}}` (trei deschise, două închise) sau un tabel fără `|}` până la sfârșit; (2) tabele
+deschise de un șablon care nu era piesă: `{{Tabel cast}}` 913 (68), `{{awards table}}` 290 (21), apoi câte 10–20; (3) tabel în
+tabel 289 (4); (4) restul. Stiva desfacerii lua un `{{` fără pereche drept deschis până la sfârșitul articolului, deci tabelul din
+jur nu mai avea capăt.
+### 18.2 Ce face v17 (`src/plin_v17.rs`; regula celulei și întoarcerea în `src/plin.rs`; `pune_piese_v` în `src/plin_piese.rs`)
+- **(a)** Acoladele pe care analizorul nu le împerechează (runda de pe vârful stivei, 3 dacă sunt de o parte și de alta, altfel 2;
+  ce rămâne din rundă și ce rămâne deschis la sfârșit = literă) primesc un semn privat înaintea pieselor și redevin `{` după
+  șabloane. Tabelul din jur se vede; o celulă `| {{nts|11.675` iese `11.675` (partea dinaintea barei, fără `[[`, e atribut, ca pe
+  pagină); în afara tabelelor rămâne literal, ca la v16. `{{{!}}` / `{{!}}}` (un tabel scris în parametrul unei infocasete) se
+  împerechează acum ca pe pagină, deci infocaseta e tratată ca toate infocasetele (până la v16 ieșea ca marcaj).
+- **(b)** 9 piese noi, din paginile arhivei (`proba/plin_date.py`): `Tabel cast`, `Awards table`, `Fb cl header`, `Fb cl footer`,
+  `International goals collapsed header`, `ÎnceputTabelRamsar`, `Monarhi - table header`, `Tabel standard`, `Filmography table
+  begin`. Piesele vechi și țările: la octet aceleași; din `RANDURI` iese `Fb cl footer` (acum piesă).
+- **(c)** Un `{|` rămas fără pereche se închide după **ultimul lui rând de tabel** dinaintea primului titlu de secțiune sau a
+  următorului `{|` (un șablon început pe rând e ținut întreg). Nu se închide dacă înăuntru e un rând de text înaintea oricărei
+  celule (desfacerea tabelului l-ar scoate): rămâne ca la v16.
+- **Paza:** dacă un articol atins de v17 are mai multe tabele refuzate decât la v16 (un tabel văzut acum, dar cu alt tabel
+  înăuntru, ar ieși cu totul), articolul rămâne **la octet ca la v16** (`Acolade::inapoi`; 2 articole).
+- Desfacerea veche: cod neatins; refăcută aici, la octet aceeași (`2815edc2…`).
+### 18.3 MĂSURAT pe toată arhiva (551.002 articole), v16 → v17
+| | v16 | v17 |
+|---|---|---|
+| articole cu alt text | — | **499** (0,09 %) |
+| rânduri cu marcaj `\|\|` / articole | 4.982 / 419 | **1.194 / 242** (180 de articole cu mai puține, 0 cu mai multe) |
+| acolade făcute litere / articole (`masura_v17`) | — | 959 / 256 |
+| tabele neînchise închise / articole | — | 366 / 276 |
+| piese noi puse / articole | — | 213 / 110 |
+| articole lăsate ca la v16 (paza) | — | 2 (Canelo Álvarez, Lista medaliaților olimpici la box) |
+| `semne`: texte cu semne / dublări „X X” / `[…]` | 33.166 / 71.533 / 659.319 | 33.185 / 71.530 / 659.314 |
+| rânduri cu „ \| ” în față / celule goale | 16.770 / 179.442 | 16.814 / 179.901 |
+Octeții celor 499 de articole: 4,95 MB → 4,74 MB (439 mai scurte: marcajul `style=`, `align=`, `||` și infocasetele de mai sus ies).
+**Prima rulare (`0e337677…`, nefolosită)** închidea tabelul neînchis înaintea titlului, cu tot ce era între: în ~20 de articole
+textul dintre `{|` și primul rând (Linia 41 de tramvai: tot articolul; Robert Downey, Jr.: filmografia, cu un al doilea tabel
+înăuntru) se pierdea. Le-am găsit numărând cuvintele care lipsesc din v17 față de v16 în fiecare articol schimbat (`23.929` în
+prima rulare, **2.817** acum), apoi am pus regula „după ultimul rând”, oprirea la următorul `{|`, șablonul pe mai multe rânduri
+ținut întreg, paza textului dinaintea celulelor și întoarcerea la v16. Cuvintele care lipsesc acum le-am cercetat pe primele 25 de
+articole: marcaj (`italic`, `value`, `position`, `flagathlete`, culori), infocasete și `{{footballbox}}` care acum se împerechează
+(ies ca toate celelalte), o notă `{{{efn|…}}` și un `{{Citat}}` împerecheat (ies ca peste tot în v16). Am citit diferențele a 15
+articole luate la întâmplare (sămânța 20261227): tabele ieșite ca rânduri (Naruto: „1 | Naruto Uzumaki 1. Naruto Uzumaki! … | 3 martie
+2000”, A PFG 1988-1989, Pharrell Williams, Cupa României 1978-1979, rezervele internaționale: 194 → 0), nicio bucată de text pierdută.
+Celulele goale noi (+459) și rândurile cu „ | ” în față (+44) sunt din tabelele care acum se văd (celule goale și în sursă).
+Versiunea: `desfacere` = `pachet_kronos::plin v17 …`; pe arhiva 20261201, `desface --plin` → SHA-256 **`46b8e285…`**. Discuțiile:
+9.230 de fire, **15 schimbate** (tabele de așezare în jurul mesajelor: marcajul iese, textul rămâne; un `{{{ut|…}}` cu un nume de
+utilizator devine `[…]`), `fire.jsonl` → `b69e4eb8…` (v16 refăcut aici: `9d176b1b…`). `cargo test --release --offline`: **305 / 0 / 4**.
+### 18.4 Ce n-a făcut v17 (găsit, pentru centru)
+- Rămân 1.194 de rânduri cu `||` în 242 de articole: tabel în tabel 299 (3 articole), câte un rând după un `|}` singur 82 (82 de
+  articole, între ele districte din Thailanda), casete de succesiune neînchise 114, `{{Handball table start}}` 56, alte șabloane care
+  deschid tabele cu `#expr` / HTML 176 (`Fb rbr pos header`, `Football player statistics 1` …), 467 nevăzute de unealta de pricini
+  (în cele 2 articole lăsate ca la v16 și în tabele din parametri de șabloane).
+- `{{Fb cl header}}` are 183 de apeluri, dar se pune doar unde rândurile sunt scrise de mână; unde rândurile vin din `{{Fb cl team}}`
+  (șablon de rânduri) articolul rămâne ca la v16.
+### 18.5 Ce aștept pe eșantion (SOCOTIT, nu măsurat)
+v17 atinge 0,09 % din articole; pe cele 573 de texte, cam 0–1 schimbat. Socoteala din §13.4 rămâne 15 / 573 (2,6 %).

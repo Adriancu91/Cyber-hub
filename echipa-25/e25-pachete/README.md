@@ -207,3 +207,8 @@ let pachet = pachet_kronos::reteta::pachet_os(&intrare /* rezultat.json, harta, 
   cu tot conținutul, `{{Start date}}`, `{{StoryTeleplay}}`, crucile, `{{Episode cast}}`. Arhiva: 657 articole, 11.586 de rânduri de
   episod în 375 de articole, `[…]` −7.104; `desface --plin` → `30f6ba9f…`; desfacerea veche și discuțiile la octet.
   `src/plin_v16.rs`, `examples/masura_v16.rs`, `tests/plin.rs` (`v16_*`), `RULARE-TUF.md` §Y, `semne_plin_v16_20261201.json`.
+- **`plin v17` — rândurile cu `||` rămase** (`SEMNE.md` §18; §17.4): acoladele fără pereche din sursă ca litere (tabelul din jur
+  se vede; celula ruptă arată ce arată pagina), 9 piese noi (`Tabel cast`, `Awards table`, `Fb cl header` …), tabelele neînchise
+  închise după ultimul rând, paza textului și întoarcerea la v16. Arhiva: 499 articole, rânduri cu `||` 4.982 → 1.194; `desface
+  --plin` → `46b8e285…`; desfacerea veche la octet; 15 fire de discuție schimbate. `src/plin_v17.rs`, `examples/masura_v17.rs`,
+  `examples/bare_pricini.rs`, `tests/plin.rs` (`v17_*`), `RULARE-TUF.md` §Z, `semne_plin_v17_20261201.json`.
