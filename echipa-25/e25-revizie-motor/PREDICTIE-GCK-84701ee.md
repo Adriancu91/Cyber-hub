@@ -1,6 +1,6 @@
 # Predicția pentru citirea `84701ee` (P6-636, cheia G în punct): proba GC și „noaptea cu G = 250 din 117.064” (scrisă înainte de citirea codului)
 
-e25-revizie-motor, sesiunea 46, 2026-12-27 08:35 (ora României). Cloud, fără placă, fără QEMU.
+e25-revizie-motor, sesiunea 46, 2026-12-27 08:27 (ora României; îndreptat: scrisesem 08:35, estimat). Cloud, fără placă, fără QEMU.
 **Cinstit:** am văzut deja concluzia `e25-revizie-os` (trecerea 42, 08:15): pe `84701ee` proba GC e tot refuzată (R40-1), nimic scris, și R42-1.
 Pentru PG-1 și PG-2 predicția nu e oarbă. Pentru PG-3 … PG-6 (noaptea din 117.064) n-am văzut nicio citire de cod a nimănui.
 
