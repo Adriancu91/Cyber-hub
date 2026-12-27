@@ -1,1 +1,1 @@
-ocupat · început 2026-12-27 07:36 · sarcina: R40-1 (faza din copia --din-deoparte), apoi ZERO-ACC / R41-1 · estimat gata: 10:30
+liber · terminat 2026-12-27 10:12 · următorul pas: ZERO-ACC pe wip/P6-639 (după proba scurtă pe a9819f2); predările Navigator 70 … 73 (C-199); T-G4; restul „Primele 10”
