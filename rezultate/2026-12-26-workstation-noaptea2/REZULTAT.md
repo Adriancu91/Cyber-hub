@@ -54,3 +54,8 @@ Raportul: `D:\auto\raport-20261226-1713.txt` — `REZULTAT: 1 rulate, 0 refuzate
 Româna e cea mai bună notă de până acum pe modelul 12 × 768 (în OS). **Verdictul (valabilă / informativă) îl dă Kronos** după S248 + regula reluării; notele de conversație (N1–N5) le ia Kronos în Windows. Windows înapoi 18:54; `laborator-ocupat` LIBER.
 
 *Adaos scris de centru, 26 dec 19:15.*
+
+## Adaos — MODELUL PE STICK (27 dec 07:14–07:52, lista `ceas 20` · `antrenare model-pe-stick 117064`, pe `cand-857e`)
+Raportul: `D:\auto\raport-20261227-0714.txt` — `REZULTAT: 1 rulate, 0 refuzate, 2257 s`. `/usb/kgr-din-os/model_513_pas_117064.kgr: COPIAT SI RECITIT de pe stick, ACEIASI OCTETI (392361952 octeti; SHA-256 2e4ee35e52856766854779dcc031b7dbce5b4ef9ac2dd19c1b8824e467d06f82; 2255 s)` — aceeași sumă ca modelul notat de OS. În Windows: `D:\kgr-din-os\model_513_pas_117064.kgr`. Verdictul lui Kronos pe noaptea 2 (26 dec 20:20): „informativă”.
+
+*Adaos scris de centru, 27 dec 08:42.*
