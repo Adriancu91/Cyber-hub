@@ -12,6 +12,9 @@ Scris de centru, 27 27 dec 11:07, după angajamentul lui Adrian de la 11:06 (DEC
 7. **Ceasul ratei** (diferența de ~63 s între rânduri, 26 dec) lămurit; întrebările deschise ale reviziilor închise (R36-2, R40-1, R41-1 …).
 8. Fiecare candidat nou: CI verde, `verifica-rand.py` compilat, lista reviziei cu sha256.
 
+9. **Adaosul Cyber-GPU (27 dec, `integrare/cyber-gpu/C-210/raspuns_C-210_p*.md`):** L-1 tokenizerul liniei noi rămâne la **vocabular 16.384, fereastră 512** (biblioteca nu primește altceva; alt vocabular = muncă nouă + probă, nu încape până pe 5 ianuarie) — Kronos spune V-ul până pe 29 dec; L-2 proba A3 trece și peste trecerea bucăți → simboluri și dă liberul pe ambele faze; L-3 proba A6 numără refacerile pazei din primii ~2.000 de pași, cu regulă scrisă înainte; L-4 ZERO-ACC doar cu condiția ei (rând fără `--zone-comune` = păstrează scrierea sau REFUZAT); L-5 notele la 16 straturi: OS spune dacă folosesc placa.
+- **Făcut:** A1 urcarea pazei — TRECE (27 dec 11:44–12:44, `rezultate/2026-12-27-workstation-gc/REZULTAT.md`).
+
 ## B. Kronos (supraveghetorul)
 1. **Pre-înregistrarea liniei noi**, scrisă înaintea oricărei cifre: mărimea, rețeta, G-ul pazei, bugetul nopților, regulile de verdict, examenele.
 2. **Constructorul de pachet pentru amestecul nou**: textul lui Adrian apăsat (~16 treceri: un sfert la început, un sfert pe drum, jumătate la sfârșit), prieteni, cărți, Wikipedia + web, cod; fără texte scrise de alte AI și fără conversația din șabloane.
