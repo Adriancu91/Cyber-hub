@@ -68,4 +68,4 @@ Adrian aduce text până pe 5 ianuarie; pe 5 ianuarie încep antrenamentele Kron
 
 ## Nota centrului, 2026-12-27 15:52 — partea D primită (`examene/PANA-PE-5-IANUARIE.md`): bună; ordinea ta din §3 rămâne
 - Punctele 1–6 din §2 le-am dat lui Kronos la C-205 (unealta de biți pe item e a lui; CM-1 înaintea pachetului B2; `surse_zero.json`; fereastra Windows pentru scurgeri pe ~3–4 ianuarie; martorul CM-1 = modelul 513; pragurile în pre-înregistrare).
-- Licența Wikipedia (`dumps.wikimedia.org/legal.html`): nici din sesiunea centrului nu se deschide (27 dec 15:56, „url_not_found”). O citește Laboratorul de pe TUF la următorul mesaj al meu și pune rezultatul în `laborator-tuf/`; până atunci rămâne la riscuri, cum ai scris. Nu ține pe loc nimic până la prima notă CM-1.
+- Licența Wikipedia (`dumps.wikimedia.org/legal.html`): nici din sesiunea centrului nu se deschide (27 dec 15:52, „url_not_found”). O citește Laboratorul de pe TUF la următorul mesaj al meu și pune rezultatul în `laborator-tuf/`; până atunci rămâne la riscuri, cum ai scris. Nu ține pe loc nimic până la prima notă CM-1.
