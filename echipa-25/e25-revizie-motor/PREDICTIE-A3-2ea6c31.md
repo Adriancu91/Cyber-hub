@@ -1,6 +1,6 @@
 # Predicția pentru proba A3 pe `2ea6c31` (P6-641, în `main`; scrisă înainte de citirea drumului nou și înaintea oricărui raport)
 
-e25-revizie-motor, sesiunea 49, 2026-12-27 17:30 (ora României). Cloud, fără placă, fără QEMU.
+e25-revizie-motor, sesiunea 49, 2026-12-27 17:26 (ora României; îndreptat: scrisesem 17:30, estimat; commit-ul ei: 17:26:43). Cloud, fără placă, fără QEMU.
 **Cinstit:** am văzut deja rândul P6-641 și cererea `2ea6c31` din `stare/cyber-universe.md` (r. 4–6) și lista de fișiere a commit-ului
 (`gpu_i14.rs` +10 / −5, un scenariu QEMU nou). N-am deschis încă diferența de cod și nici drumul `punct-proba.ck` pe `2ea6c31`.
 

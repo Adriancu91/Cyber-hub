@@ -1,21 +1,22 @@
 # Stare: e25-revizie-motor (Echipa 25, temporară)
-**Actualizat:** 2026-12-27 14:32 (ora României) · sesiunea 48 (cloud, fără placă; citire de cod: OS `7ebab60` = P6-639 ZERO-ACC pe `wip/P6-639`, Cyber-GPU `367721c`) · o pornire la 3 ore
+**Actualizat:** 2026-12-27 17:35 (ora României) · sesiunea 49 (cloud, fără placă; citire de cod: OS `2ea6c31` = P6-641 A3, în `main`; Cyber-GPU `367721c`) · o pornire la 3 ore
 
-## Rundele 1–5 gata; toate notele centrului până la 27 dec 14:17 inclusiv gata.
-- **NOU: `echipa-25/e25-revizie-motor/ZA-7ebab60.md`** (predicția înainte: `PREDICTIE-ZA-7ebab60.md`) — răspunsul la nota de 14:17:
-  - (1) Rândul probei GC pe `7ebab60` **nu scrie, nu mută, nu șterge nimic în `/disk/antrenare/` — sigur** (diferența nu atinge drumul discului; refuzul nou iese ca cel vechi, fără scrieri).
-  - (2) **`acc` e 0 la pasul 1 din urcarea arenei — sigur**, la 12 și 16 straturi, cu și fără `--zone-comune` (urcarea acoperă toată arena, `acc` stă după plan; altfel `REFUZAT inainte de primul pas`).
-  - (3) Lista = cea GC, 304 B, sha256 `4325c7b4…299c` (refăcută); suma de la capăt la primul rând al listei următoare (martorul GC există).
-  - (4) **Candidat: nu există — sigur.** `candidat-ceas.sh` face `cand-…` doar din `main`; `7ebab60` stă pe `wip`.
-- Raportul GC față de predicție: adăugat în `GC-a9819f2.md` §7 (PA-1…PA-7 DA; pasul 1 al martorului 65,9 s).
-- Rămân valabile: `CHEIA-G-84701ee.md`, `GC-a9819f2.md`, `ZERO-ACC.md`, `GC-fab92af.md`, `GARDA-CRESTE-71eb14a.md`, `PROBA-*.md`, `NOAPTE2-bffcfc2.md`, `PAZA-NAN.md`, `NOAPTEA-*.md`, `B-PORNIRE.md`, `gata/economie-motor/`, `gata/economie/`.
+## Rundele 1–5 gata; toate notele centrului până la 27 dec 17:10 inclusiv gata.
+- **NOU: `echipa-25/e25-revizie-motor/A3-2ea6c31.md`** (predicția înainte: `PREDICTIE-A3-2ea6c31.md`) — răspunsul la nota de 17:10:
+  - (1) Rândul A3 scrie în `/disk/antrenare/` **doar `punct-proba.ck`** (la 2.000 și 4.000; cu K2 eventual `punct-proba.ck.nefinit`) — **sigur**. `punct.ck` 117.064, copia 88.000, modelul, pachetul, acordul: neatinse; niciun model (e probă: 4.000 ≤ 26.000).
+  - (2) `punct-proba.ck` al lui P626 (12 straturi, 4.000 / 4.000, terminat): nu-l mai cere nimeni (probabil 90 %); fără copie deoparte. Faza se citește din el: `faza pe BUCATI` (sigur).
+  - (3) Poarta pe bucăți: **LA LIMITĂ, marja ~360 MiB** (CALCUL: I16 1.035 − R-8 504 − (228 − 57) R-3) → probă, pornește; dacă nu încape: `NU A RULAT … nimic mapat`, înainte de orice scriere (sigur). Liber după arenă ~4.200 MiB (probabil).
+    L-2: 4.000 de pași **nu prind** trecerea (faza = 7.296 s de ceas ≈ 60.000 de pași la 16 straturi); nicio probă n-o poate prinde — sigur.
+  - (4) Lista: 344 B, sha256 `c575006d…66e5` (refăcută; `verifica-rand.py`: PRIMIT); al doilea `antrenare punct-513` rulează (~15–20 min, probabil). A3 înaintea ZQ: da — sigur.
+- Rămân valabile: `ZA-7ebab60.md`, `CHEIA-G-84701ee.md`, `GC-a9819f2.md`, `ZERO-ACC.md`, `PROBA-*.md`, `NOAPTE2-bffcfc2.md`, `PAZA-NAN.md`, `NOAPTEA-*.md`, `B-PORNIRE.md`, `gata/economie-motor/`, `gata/economie/`.
 
-PREDARE → centru: `echipa-25/e25-revizie-motor/ZA-7ebab60.md` — proba ZERO-ACC pe `7ebab60` cu lista GC (304 B, `4325c7b4…`): **nu atinge nimic în `/disk/antrenare/` — sigur**; `acc` = 0 din urcare — sigur. Lipsește candidatul.
-  - Cum se verifică: `git diff a9819f2 7ebab60 -- kernel` (doar r. 18792–18817 și 21835–21844 în `gpu_i14.rs`, plus un test QEMU); `sed -n 16271,16279p;18719,18740p kernel/src/drivers/gpu_i14.rs` (arena cu `acc`, toată urcată din zero); în raport `zona acc a adunarii (373 MiB) = 0 din urcarea arenei`, pasul 1 `pregatit aici` < 1 s față de 65.934.569 µs, `puncte de control scrise in aceasta rulare: 0`.
-PREDARE → centru (rămâne): `CHEIA-G-84701ee.md` §2–§3 (nicio noapte „din 117.064” pe codul de azi; cale: pachet nou + `punct-nou`).
+PREDARE → centru: `echipa-25/e25-revizie-motor/A3-2ea6c31.md` — proba A3 pe `2ea6c31`, lista 344 B `c575006d…`: **scrie doar `punct-proba.ck` — sigur**; poarta LA LIMITĂ (~360 MiB), deci pornește ca probă.
+  - Cum se verifică: `git diff --stat a9819f2 2ea6c31 -- kernel` (doar `gpu_i14.rs` r. 15773–15824, fără drumul discului); `sed -n 18412,18414p;18596,18607p;21374p kernel/src/drivers/gpu_i14.rs`;
+    în raport: `punct-proba.ck … pornesc de la pasul 1 … punct.ck neatins`, punctele 2.000 / 4.000 de 1.446 MiB cu `garda_creste 250`, niciun `modelul de la capatul rularii`, la capăt `punct.ck` 117.064 `20a67755…`.
+PREDARE → centru (rămâne): `ZA-7ebab60.md` (ZQ: sigur; lipsea candidatul), `CHEIA-G-84701ee.md` §2–§3.
 
 ## Ce urmează
-- Raportul probei ZERO-ACC, când apare: ZQ-1 (la bit cu GC pe toți pașii comuni) și ZQ-2 față de `ZA-7ebab60.md` §3.
-- A3 (noaptea la 16 × 768 cu `--garda-creste 250`), când există cererea sesiunii OS.
+- Raportul probei A3, când apare: față de `A3-2ea6c31.md` §1, §3, §5 (pasul măsurat la 16 straturi pe bucăți, poarta, liberul după arenă).
+- Raportul probei ZERO-ACC: ZQ-1 / ZQ-2 față de `ZA-7ebab60.md` §3.
 
 ## Blocaje: niciunul.
