@@ -602,3 +602,11 @@ nu în loc.
 text simplu” din discuții sunt prinse la noi de `PAGINA_UTILIZATOR` (regula se uită la orice cuvânt-adresă, cu sau fără
 paranteze), deci în setul de conversație ies cu `--oameni` oricum ar hotărî ei desfacerea; pentru Kronos (pachetul
 direct din discuții) hotărârea rămâne a lor.
+
+## 7b. MultiWOZ 2.0: „gata” (tura a treizeci și una, 27 dec 2026, Î59 (1))
+- **Î59 (1): da** (centrul, 27 dec 14:17). Laboratorul a confirmat deja totul la octet (zip, `LICENSE`, cele 3 fișiere,
+  `numaratori.json`, `dialoguri.jsonl`, `oprite.tsv`; `posta/centru.md`, tabelul aducerilor din 25 dec).
+- **PREDARE → kronos: MultiWOZ 2.0, dialoguri scrise de oameni (en), treapta 2:** `dialoguri.jsonl` pe TUF (SHA-256
+  `5810689c…20e43`), **7.473 de dialoguri, 1.362.213 cuvinte** (MĂSURAT), proba 29 / 30 (§7). Licența MIT, cu textul
+  `LICENSE` lângă date (Î31). **De știut pentru filtrul lui Kronos:** MultiWOZ e folosit des ca probă de notare în lume;
+  partea de validare și de test a autorilor e deja scoasă (MW0, 2.000 de dialoguri) — rămâne doar partea de antrenare.

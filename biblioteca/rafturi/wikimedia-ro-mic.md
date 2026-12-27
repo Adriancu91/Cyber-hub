@@ -162,3 +162,14 @@ locul golului lăsat de `byline`. **Nicio îndreptare de mână** în tura asta 
   antrenare hotărăște Adrian**, după filtru; eu nu marchez nimic „aprobat”.
 - **Wikiștiri** (544 / 108.032, 28 / 30): pe raftul separat „știri vechi” (Î5), în niciun set implicit; nu se predă.
 - **Wikimanuale** (166 / 110.642, 23 / 30): nu e gata; rămâne întreg pentru cititori (Î45), când revin.
+
+## 12. Wikiștiri și proverbele: „gata” (tura a treizeci și una, 27 dec 2026, Î59 (1))
+- **Î59 (1): da** (nota centrului, 27 dec 14:17). Sumele erau deja confirmate pe TUF (M-62: `curat.jsonl` la octet, rețeta §6).
+- **PREDARE → kronos: Wikiștiri RO, raftul separat „știri vechi”** (Î5): `curat.jsonl` al proiectului `stiri` pe TUF
+  (SHA-256 `cdd49335…42bc4`), 544 de știri, 108.032 de cuvinte (MĂSURAT), proba 28 / 30 (§10). Data e cea scrisă de autori,
+  prim rând; în niciun set implicit („fapte datate”); atribuirea din rețetă §7 (CC BY 2.5; înainte de 25 sep 2005 domeniu public).
+- **PREDARE → kronos: proverbe românești (Wikicitat), raftul `t1-povesti-folclor`:** din ieșirea `proverbe` de pe TUF
+  (`laborator-tuf/biblioteca/b2b3-20261224/`, arhiva `rowikiquote-20261201` SHA-256 `569a0f38…1f99`) doar pagina
+  „Proverbe românești”: **1.145 de proverbe** (501 cu explicație; MĂSURAT), proba 28 / 30 (§3). „Proverbele altor popoare”
+  rămân afară (Î3, 23 / 30). Licența: CC BY-SA 4.0, „Text de la contribuitorii Wikicitat în limba română (`ro.wikiquote.org`)”.
+- Ce intră în antrenare hotărăște Adrian, după filtrul lui Kronos; nimic „aprobat” de mine.

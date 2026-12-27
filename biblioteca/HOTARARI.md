@@ -220,3 +220,14 @@ centrului:** dacă centrul spune altfel, se întorc (fiecare e scrisă ca să se
 | Î58 (1) | legi istorice `ro` „gata” | **(a):** gata după sumele Laboratorului, cu eticheta anului și „niciodată legea de azi” | **făcut:** 9 / 9 sume (M-72) → **gata**, `PREDARE → kronos` |
 | Î58 (2) | `md` | **(a):** Codul silvic iese; `md` în afara oricărui set până hotărăște Adrian | **făcut:** rețeta v0.4, `md_4.jsonl` — au ieșit și Constituția R. Moldova și legea limbilor, după aceeași regulă (note ale bazei lor de date, găsite la recitire); 4 acte, 2.360 de cuvinte, proba 3 / 4 |
 | C3 (11:39) | ce alte rafturi mari pot fi „gata” până pe 3 ianuarie și cât text aduc | de scris în `PREDARE → centru`, în ordinea mărimii | **făcut:** `PANA-PE-5-IANUARIE.md` §2 |
+
+## 2026-12-27 14:17 și 15:38 — Î59, Î61, Î60, felia de copii (trecute de tura a treizeci și una, 27 dec 2026)
+| # | ce s-a întrebat | hotărârea | ce urmează pentru mine |
+|---|---|---|---|
+| Î59 (1) | MultiWOZ 2.0, Wikiștiri („știri vechi”), proverbele „gata” | **da** (centrul, 14:17) | **făcut:** `PREDARE → kronos` (`rafturi/discutii.md` §7b, `rafturi/wikimedia-ro-mic.md` §12) |
+| Î59 (2) | programare EN cu P3, raționament EN cu G13n, Alecsandri „gata” după rularea pe TUF | **da**, după rulare și sume | **făcut:** Laboratorul a rulat (M-73, 16:20), sumele la octet → `PREDARE → kronos` (`rafturi/programare.md` §7, `rafturi/rationament-fapte.md`, `rafturi/wikisource-ro.md` §10) |
+| Î59 (3) | manualele M1 / M2 aduse în sesiune pentru `latex_text` și proba de 30 | **da** (537 MB, în aprobarea din 25 dec 09:47); copia bibliotecii rămâne a Laboratorului | de făcut (următorul pas) |
+| Î61 | rețeta G4 (Gutenberg 6 + 7) și „gata” | **da la amândouă**; „gata” la sumele Laboratorului → raftul „științe și scris (en, vechi)”, cu anul morții | Laboratorul aduce de la 16:22 (M-73); aștept sumele §4 |
+| Î60 | discuțiile articolelor Wikipediei RO (~1,04 GB, 1–6 ian) | **(a) da** — Adrian, 27 dec 15:37 („1 da”); doar sumele în hub; raftul după 5 ianuarie | **făcut:** rețeta de aducere `retete/discutii-articole/ADUCERE-2027-01.md` (termen 31 dec) |
+| Gutenberg treapta 11 | o felie | **doar „literatură pentru copii”** — Adrian, 15:37 („2 da”); restul treptei 11 nu e aprobat (după 5 ianuarie) | **făcut:** rețeta G5 `RETETA-T11-COPII.md`, cu regula G18 → **Î62** |
+| Î51, Î42 | Biblia 1688, FAA | rămân la Adrian | nimic |

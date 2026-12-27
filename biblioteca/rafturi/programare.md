@@ -97,3 +97,12 @@ tutorial → ghiduri (`howto/`, „Tutorial” PostgreSQL) → referința limbaj
 ## 6. Ce urmează pe raft
 Cărțile Rust: rețetă gata (`RETETA-RUST.md`). Python 3.11.1 și PostgreSQL 15.1: rețetă gata (`RETETA-PY-PG.md`).
 Urmează MDN (întâi măsurat). ArchWiki doar catalogat (GFDL).
+
+## 7. Programare EN: „gata” (tura a treizeci și una, 27 dec 2026, Î59 (2))
+- **Î59 (2): da, după rularea pe TUF.** Laboratorul a rulat Python 3.11.1 cu P3 (M-73, 27 dec 16:20): `texte.jsonl`
+  **`0ce4b160…7b45`, la octet cu rețeta** (`RETETA-PY-PG.md` §C), 409 pagini, 1.261.113 cuvinte, P3 a scos 2.278 de
+  atribuiri (`laborator-tuf/biblioteca/programare-en-python-p3/`). Celelalte (SICP, Go, cele 4 cărți Rust, PostgreSQL 15.1)
+  erau deja la octet (M-59; sumele în `manifeste/programare-en.json`, `programare-rust.json`, `programare-en-c.json`).
+- **PREDARE → kronos: raftul „programare (en)”**: SICP, documentația Go, 4 cărți Rust, Python 3.11.1 (cu P3),
+  PostgreSQL 15.1 — **~3.031.437 de cuvinte** (MĂSURAT pe bucăți, adunat de mine). Licențele permisive cu textul lor lângă
+  sursă (Î31). Codul din pagini rămâne în blocurile lui.

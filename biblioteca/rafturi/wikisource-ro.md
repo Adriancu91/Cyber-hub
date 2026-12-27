@@ -163,3 +163,9 @@ centrului, punctul 8). Arhiva și pașii 2–3 ai rețetei `wikisource-ro` refă
 - **Raftul „literatură veche RO” (deja predat lui Kronos) are aceleași două resturi:** **217 texte** din 9.088 se termină
   cu rândul „Note” gol (MĂSURAT pe `p1/curat.jsonl`), iar **30 de texte** au un rând care începe cu `:` (33 de rânduri).
   Proba de 30 a raftului (25 dec) nu le-a prins (2,4 % și 0,3 %). → Î53 (2).
+
+## 10. Folclorul lui Alecsandri: „gata” (tura a treizeci și una, 27 dec 2026, Î53 a, Î59 (2))
+- Laboratorul a rulat rețeta `retete/alecsandri-1866/` pe TUF fără descărcare (M-73, 27 dec 16:20): **toate cele 9 sume la
+  fel cu rețeta**; a doua trecere `texte_schimbate: 0` (`laborator-tuf/biblioteca/alecsandri-1866-20261201/`).
+- **PREDARE → kronos: adaos la raftul „literatură veche RO”**: `raft/curat.jsonl` (SHA-256 `a5b9a9fb…`), **189 de texte**,
+  38.902 de cuvinte (MĂSURAT), cu anul și pagina culegerii (1866) citite; licența și atribuirea ca la raftul „literatură veche RO” (§8).

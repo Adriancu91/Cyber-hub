@@ -120,3 +120,24 @@ din listă (sămânța 20261227; `retete/gutenberg-en/t6t7/proba-30-alese.tsv`),
 - Rafturile deja predate (literatura veche, G1 rațiunea) **nu se schimbă**: G17 e oprită implicit. Pentru G1 (cele 33 de
   cărți), G17 ar fi o versiune nouă a raftului — doar dacă cere centrul.
 → **PREDARE → centru:** rețeta G4 (aducere sub 1 GB) — **Î61**.
+
+## 8. Treapta 11, felia „literatură pentru copii”: rețeta G5 și două probe (tura a treizeci și una, 27 dec 2026, 16:37–17:05)
+Aprobarea: Adrian, 27 dec 15:37 („2 da”, prin centru, `DECIZII.md`) — doar felia, restul treptei 11 nu. Rețeta:
+`retete/gutenberg-en/RETETA-T11-COPII.md`. Lista: raftul `t11-literatura-copii` din manifest, **3.151**, minus **18 fără
+niciun an al morții** (în catalog doar ilustratorul sau „Anonymous” / „Various”; regula mai strictă C1) = **3.133** (MĂSURAT).
+Proba: 30 de cărți la întâmplare (sămânța 20261231; `t11copii/proba-30-alese.tsv`), aduse din oglinda oficială, câte una
+la 2 s: **30 / 30 cu text simplu**, 8.317.035 o. (MĂSURAT) → ~0,87 GB pe toată felia (SOCOTIT).
+- **Cuvintele (MĂSURAT, `gutenberg_text` 0.2.0 cu G13n, G16, G17, ca la G4):** 29 de cărți intră, **1.393.344 de cuvinte**
+  (afară 49624, prea scurtă). G17 a scos 109 paragrafe de reclamă, 5 liste, 3 paragrafe franceze; G7 424 de ilustrații.
+- **Proba 1 (toate cele 29; 30 de bucăți de 500–800 de semne, sămânța 20261231): 29 / 30 curate**, 1 cu resturi (un cuprins
+  cu rezumatele capitolelor). 0 altă limbă, 0 generat / tradus automat, 0 dubluri, 0 greșite. Îndreptări de-ale mele: 0.
+  De știut: 2 / 30 sunt predici creștine în poveste (cărți morale ale secolului XIX) — le-am numărat curate, sunt ficțiune.
+- **Semnele de ură din text (punctul 3):** am numărat pe fișierele aduse insultele rasiale tari: **2 cărți din 30** le au
+  (23263: 10; 37357: 2) — cărți de aventuri din secolul XIX; catalogul nu le-a prins (subiectele nu spun nimic de rase).
+  Am scris regula **G18** (§3a din rețetă, o comandă `grep` cu lista de cuvinte): cartea cu măcar un semn stă **deoparte**,
+  nimic șters, până hotărăște centrul (**Î62**). Cuvintele mai slabe („savage” 111, „redskin” 10, „coon” 7 — și ratonul) rămân.
+- **Proba 2 (cele 27 de cărți fără semne, ce intră de fapt pe raft; sămânța 20261232): 30 / 30 curate** (dialoguri, versuri,
+  un titlu de capitol; un vechi „I'll you what” al autorului lăsat cum e). **Cât aduce (SOCOTIT):** 1.246.356 de cuvinte din
+  30 alese → ~41.500 pe carte din listă → **~130 mil. de cuvinte** (plaja 100–160 mil.), ~7 % din cărți deoparte la G18.
+- **Se poate „gata” până pe 3 ianuarie: da** — aducerea ține ~2,5–3,5 ore, curățarea câteva minute; rămân sumele.
+→ **PREDARE → centru:** rețeta G5 (Î62).

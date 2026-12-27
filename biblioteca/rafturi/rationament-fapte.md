@@ -264,3 +264,12 @@ jocuri au trei sferturi; restul, câte 1–28 pe carte.
 - **Ce propun (Î38 b):** G13n în locul lui G13 la G1. Paragrafele întoarse sunt 0,5 % din raft, deci probele 4 și 6 (28/30 și
   27/30) rămân valabile. Până răspunde centrul, rețeta rămâne cu G13 (fără `--g13-strans`); amândouă cifrele sunt în rețetă.
 
+
+## G1 „gata” cu G13n (tura a treizeci și una, 27 dec 2026, Î59 (2), Î38 b)
+- **Î59 (2): da, după rularea pe TUF.** Laboratorul a rulat G1 cu `--g13-strans` (M-73, 27 dec 16:20): **33 de cărți,
+  2.517.085 de cuvinte** (+36.288 față de G13), `texte.jsonl` `bf0f7397…13c5`, `numaratori.json` `c516fa41…3093`
+  (`laborator-tuf/biblioteca/gutenberg-ratiune-g13n/`); fără opțiune, unealta dă la octet ieșirea M-59. Cele 3 culegeri de
+  ghicitori rămân deoparte (Î36 d). Plaja mea de aici (36 de cărți, +36.740) se potrivește: diferența e de 3 cărți lăsate deoparte.
+- **PREDARE → kronos: raftul „raționament (en, vechi)”**: G1 cu G13n (2.517.085), Boole (2 cărți, 148.128), Rouse Ball
+  (117.022), *forall x* 1.40 (39.790; CC BY 4.0, cu numele autorilor) — **2.822.025 de cuvinte** (MĂSURAT pe bucăți, adunat
+  de mine). Cu anul morții autorului la fiecare carte veche, niciodată ca „știința de azi” (Î36 b, Î43 b).

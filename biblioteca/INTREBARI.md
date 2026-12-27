@@ -720,3 +720,12 @@ cu licența citită (aprobarea lui Adrian din 25 dec 09:47); (2) la sumele Labor
 cele două sume ale probei, apoi plaja), „gata” → `PREDARE → kronos`, raft „științe și scris (en, vechi)”, cu anul morții
 autorului la fiecare carte („niciodată știința de azi”, Î43 b). **Recomand da la amândouă.** Treapta 11 (literatura,
 ~1,5 mld. de cuvinte, peste 5 GB) rămâne pentru Adrian (punctul 7), în felii.
+
+## Î62 (părere, punctele 3 și 8) — Gutenberg EN, felia „literatură pentru copii”: regula G18 și „gata”
+Rețeta `retete/gutenberg-en/RETETA-T11-COPII.md`; fișa `rafturi/gutenberg-en.md` §8. **3.133 de cărți** (3.151 minus 18
+fără niciun an al morții), **~0,87 GB**, **~130 mil. de cuvinte** pe raft (SOCOTIT); probele 29 / 30 și 30 / 30. **(1) G18:**
+în 2 din 30 de cărți apar insulte rasiale tari (aventuri din secolul XIX), pe care catalogul nu le-a prins. **Variante:**
+(a) cartea cu măcar un semn stă deoparte, nimic șters (~7 %, SOCOTIT); (b) intră, cu semnul pe raft; (c) se scot doar
+paragrafele cu semne. **Recomand (a)** — e varianta strictă și e scrisă așa în rețetă; (c) ar lăsa cartea întreagă cu
+același fel de a vorbi despre oameni. **(2)** „Gata” la sumele Laboratorului (§4), apoi `PREDARE → kronos`, raftul
+„literatură pentru copii (en, vechi)”, cu anul morții autorului. **Recomand da.** Laboratorul o poate aduce de azi.
