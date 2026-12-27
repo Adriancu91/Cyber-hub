@@ -16,6 +16,15 @@ Kronos le numără Laboratorul la pachet). „Gata” = proba de 30 trecută + �
 | legi istorice `ro` (Wikisource), 1848–2017 | ro | **65.844** (MĂSURAT) | gata azi (Î58; M-72) — eticheta anului |
 | **împreună** | | **≈40,5 mil.** (**38,0 mil. în română**) | |
 
+## 1b. La zi, 27 dec 2026, 16:55 (tura a treizeci și una)
+- **„Gata” acum și predate lui Kronos** (Î59): MultiWOZ 2.0 (1.362.213), Wikiștiri „știri vechi” (108.032), proverbele
+  românești (1.145 de proverbe), programarea EN cu P3 (3.031.437), raționamentul EN cu G13n (2.822.025), folclorul lui
+  Alecsandri (38.902) — **+~7,36 mil. de cuvinte** (MĂSURAT pe bucăți). Împreună cu §1: **≈47,9 mil.** (**≈38,15 mil. în română**).
+- **În lucru la Laborator:** Gutenberg 6 + 7 (aducerea a pornit la 16:22; ~72 mil., SOCOTIT); după sume, „gata” (Î61).
+- **Rețete noi, de rulat:** M2 Kuphaldt fără descărcare (618.971, MĂSURAT; `retete/manuale-en/RETETA-TEXT.md`); felia
+  „literatură pentru copii” (~130 mil., SOCOTIT; `RETETA-T11-COPII.md`, Î62) — se poate gata până pe 3 ianuarie.
+- **Discuțiile Wikipediei RO:** copia veche din ianuarie nu va exista; exportul nou din 1 dec e acolo acum (Î63).
+
 ## 2. Ce mai poate ajunge „gata” până pe 3 ianuarie, în ordinea mărimii
 | # | raftul | limba | cuvinte | ce lipsește | cine | se poate până pe 3? |
 |---|---|---|---|---|---|---|

@@ -15,9 +15,13 @@ de licență citită (adresa e în fișa raftului); nimic din memorie.
 | Wikivoyage RO | „Text de la contribuitorii Wikivoyage în limba română (ro.wikivoyage.org), CC BY-SA 4.0, copia din 1 dec 2026.” | `retete/wikimedia-ro-mic/RETETA.md` §7 |
 | Taskmaster-1 scris (en) | „Taskmaster-1 (2019), Google Research, github.com/google-research-datasets/Taskmaster, CC BY 4.0; dialogurile scrise, alese și curățate prin program (reguli TM0–TM8), nimic rescris.” Fișierul `README.md` al autorilor (licența) stă lângă date. | `retete/dialog-en/RETETA-TM1.md` |
 | Taskmaster-3 (en) | „Taskmaster-3, Google Research, github.com/google-research-datasets/Taskmaster, CC BY 4.0; alese și curățate prin program, nimic rescris.” | `retete/dialog-en/RETETA-TM3.md` |
+| MultiWOZ 2.0 (en) | „MultiWOZ 2.0 (Budzianowski et al., 2018), github.com/budzianowski/multiwoz, licența MIT (textul `LICENSE` lângă date); doar partea de antrenare, curățată prin program (MW0–MW6), nimic rescris.” | `rafturi/discutii.md` §7, §7b |
+| Wikiștiri RO („știri vechi”) | „Text de la contribuitorii Wikiștiri în limba română (ro.wikinews.org), CC BY 2.5 (publicat înainte de 25 sep 2005: domeniu public), copia din 1 dec 2026.” | `retete/wikimedia-ro-mic/RETETA.md` §7 |
+| proverbe românești (Wikicitat) | „Text de la contribuitorii Wikicitat în limba română (ro.wikiquote.org), CC BY-SA 4.0, copia din 1 dec 2026.” | `rafturi/wikimedia-ro-mic.md` §3, §12 |
+| programare (en) | SICP (CC BY-SA 4.0), documentația Go (CC BY 4.0), cărțile Rust (MIT / Apache-2.0), Python 3.11.1 (PSF v2), PostgreSQL 15.1 (licența PostgreSQL) — fiecare cu numele autorilor și textul licenței lângă date; curățat prin program, nimic rescris. | `rafturi/programare.md` §7 |
+| raționament (en, vechi) | Cărțile Gutenberg (domeniu public; fără numele site-ului în text), Boole, Rouse Ball; *forall x* 1.4 (P. D. Magnus, CC BY 4.0). | `rafturi/rationament-fapte.md` |
+| folclorul lui Alecsandri (1866) | ca la „literatură veche RO” (Wikisource, CC BY-SA 4.0; textul în domeniul public). | `rafturi/wikisource-ro.md` §10 |
 
-**Ce urmează aici, când ajung „gata”:** MultiWOZ (MIT: textul licenței lângă date), programarea EN (CC BY-SA 4.0 la SICP,
-CC BY 4.0 la Go, MIT / Apache-2.0 la Rust, PSF v2 la Python, licența PostgreSQL — textul fiecăreia lângă date),
-raționamentul EN și Gutenberg (domeniu public: nu cere nimic, dar fără numele site-ului în text), Wikiștiri (CC BY 2.5),
-proverbele (CC BY-SA 4.0), Alecsandri (ca literatura veche).
+**Ce urmează aici, când ajung „gata”:** Gutenberg 6 + 7 și felia pentru copii (domeniu public: fără numele site-ului în
+text), M2 Kuphaldt (CC BY 4.0, cu numele autorului).
 **Textul lui Adrian și al prietenilor nu intră aici** (nu e public).

@@ -1,1 +1,1 @@
-ocupat · început 2026-12-27 16:36 · sarcina: Î59/Î61 (gata, predări), rețeta Î60 (discuții Wikipedia RO), felia Gutenberg copii · estimat gata: 18:30
+liber · terminat 2026-12-27 16:57 · următorul pas: Î62–Î64 (răspunsurile), sumele Gutenberg 6+7, Î64 (b) la M1

@@ -271,5 +271,5 @@ jocuri au trei sferturi; restul, câte 1–28 pe carte.
   (`laborator-tuf/biblioteca/gutenberg-ratiune-g13n/`); fără opțiune, unealta dă la octet ieșirea M-59. Cele 3 culegeri de
   ghicitori rămân deoparte (Î36 d). Plaja mea de aici (36 de cărți, +36.740) se potrivește: diferența e de 3 cărți lăsate deoparte.
 - **PREDARE → kronos: raftul „raționament (en, vechi)”**: G1 cu G13n (2.517.085), Boole (2 cărți, 148.128), Rouse Ball
-  (117.022), *forall x* 1.40 (39.790; CC BY 4.0, cu numele autorilor) — **2.822.025 de cuvinte** (MĂSURAT pe bucăți, adunat
+  (117.022), *forall x* 1.4 (39.790; P. D. Magnus, CC BY 4.0) — **2.822.025 de cuvinte** (MĂSURAT pe bucăți, adunat
   de mine). Cu anul morții autorului la fiecare carte veche, niciodată ca „știința de azi” (Î36 b, Î43 b).

@@ -738,3 +738,11 @@ nicio copie în forma veche** — deci planul Î2 / Î60 („aducerea în 1–6 
 de acum (~5 min, o conexiune), ca parte din „da”-ul lui Adrian de la 15:37 (aceeași arhivă de discuții, ~1,04 GB, doar alt
 fișier și altă zi); (b) se așteaptă copia 2027-01-01 din același loc (~10 ianuarie). **Recomand (a)**: mărimea și
 conținutul sunt cele aprobate, iar fereastra de ianuarie nu mai există. Raftul rămâne pentru după 5 ianuarie.
+
+## Î64 (părere, punctele 8 și 9) — manualul M1 (Crowell): arhiva surselor e „făcută din nou” în 2023
+Fișa `rafturi/manuale.md` §9. Licența e limpede (CC BY-SA 3.0, fără pozele altora), dar singurul commit e din 25 ian 2023
+și fișierele din 2025, deci nu pot arăta cu arhiva că textul e dinainte de 2023 (Î28). **Variante:** (a) se ia așa (om
+cunoscut, retras din 2021, PDF-uri din 2020–2021); (b) **o verificare scrisă înainte:** 30 de paragrafe luate la întâmplare
+din sursele „Light and Matter” căutate în textul PDF-ului din 2 ian 2022 de pe archive.org (2,3 MB) — la cel puțin 29 / 30
+găsite cuvânt cu cuvânt (sau cu diferențe doar de marcaj), M1 se ia; altfel doar cărțile care trec; (c) M1 rămâne afară.
+**Recomand (b)** (o fac eu, în sesiune: textul PDF-ului e mic și public). Fizica rămâne oricum acoperită de M2 și M3.

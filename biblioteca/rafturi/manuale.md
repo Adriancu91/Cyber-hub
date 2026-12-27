@@ -219,3 +219,12 @@ Licența CC BY 4.0 (citită 24 dec în pagina cărții). Scrisă de un om, cu 4 
   `numaratori.json` `8187998ab0b9214a6c180ef4237cc08923bca500c1fde88c004857a423d47edb`. Subiecte delicate: securitatea
   sistemelor industriale (Stuxnet, ca istorie) și centrifugele de gaz (ca mașini rotative) — explicații de manual, fără rețete.
 → **PREDARE → centru:** rularea pe TUF fără descărcare (`retete/manuale-en/RETETA-TEXT.md` §M2); „gata” la sume (punctul 8).
+
+## 9. M1 — *Light and Matter* (Crowell): data textului nu se poate vedea în arhivă (tura a treizeci și una, 27 dec 2026)
+Adusă în sesiune (Î59 (3)): 230.187.504 o., SHA-1 `4abc1211…4304` — **la fel cu sursa și cu manifestul** (MĂSURAT).
+`LICENSE` din arhivă (citit azi): CC BY-SA 3.0, **fără fotografiile și desenele altor autori** (lista „photo credits”).
+**Problema:** istoria `.git` are un singur commit, „fresh setup of git repository”, 25 ian 2023, iar fișierele au data
+4 iun 2025 (împachetarea); toate cele 1.865 de fișiere `.tex` sunt „după 2022” după dată. Deci arhiva nu arată ce text e
+dinainte de 2023 (regula Î28). Ce știm din alte locuri (fișa §2): autorul scrie că s-a retras în 2021 și nu mai schimbă
+cărțile; PDF-urile au revizii din 2020–2021; archive.org are textul cărții „Light and Matter” scos din PDF-ul din
+2 ian 2022 (`lm_20220102`). **N-am scos textul încă** → **Î64**.
