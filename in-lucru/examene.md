@@ -1,1 +1,1 @@
-ocupat · început 2026-12-27 08:17 · sarcina: R4 pentru Kronos de la zero — pre-înregistrarea scurgerilor (fără formule comune) + examenul mic de conversație (note centru 02:17 și 07:07) · estimat gata: 10:30
+liber · terminat 2026-12-27 08:31 · următorul pas: aștept centrul / Kronos la regula R4 zero și la CM-1; apoi, dacă e primit, construirea CM-1 pe workstation
