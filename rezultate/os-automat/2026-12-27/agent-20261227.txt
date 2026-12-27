@@ -76,3 +76,10 @@ Nu apar erori sau avertismente. Toate citirile de la placa au reusit.
 
 **Memorie:** 124 GiB libere, aproximativ 6,4 GiB folosite. Calculatorul e pornit de aproximativ o ora, iar reteaua merge (100 Mb/s). Temperatura nu apare in date.
 
+2026-12-27 18:54 tura 1
+- **Ce ruleaza:** calculatorul e pornit de 36 de secunde. Lista automata e in lucru, la randul 2 din 3: un test pe placa video. Testul abia porneste si are planificati 4000 de pasi.
+- **Cifre:** inca nu exista pasi facuti, viteza sau pierderi. Temperatura nu apare in date.
+- **Memorie:** sunt libere aproximativ 130.700 MiB (~128 GB). Sistemul foloseste doar ~57 MiB.
+- **Retea:** placa de retea merge la 100 Mb/s, cu 187 de pachete trimise si 183 primite. Discurile si stick-ul sunt montate cu scriere permisa.
+- **Abateri:** nu sunt erori sau avertismente. Doua mici notite: placa de retea nu a dat semnalul de initializare (LAN_INIT_DONE), desi legatura functioneaza. Ultimul rand din jurnal despre test e taiat la jumatate. Cititorul de carduri gol a fost sarit, iar asta e normal.
+
