@@ -1,0 +1,40 @@
+# Planul până pe 5 ianuarie 2027 — „tot ce mai trebuie terminat și reparat”
+
+Scris de centru, 27 27 dec 11:07, după angajamentul lui Adrian de la 11:06 (DECIZII.md): el aduce text de calitate până pe 5 ianuarie; noi terminăm și reparăm; **5 ianuarie = începutul antrenamentelor Kronos-ului nou** (cu „da”-ul lui). Fără idei noi de arhitectură; textul vechi de învățare nu se mai repară. O linie = un lucru care trebuie să fie „gata, probat” înainte de pornire; cine îl face; cum se vede că e gata.
+
+## A. Motorul și sistemul (sesiunea OS + Cyber-GPU; reviziile citesc; centrul rulează probele)
+1. **Urcarea pazei `--garda-creste 250`** — probă pe placă: la bit fără depășire; din copia 88.000 trece de 90.290 și urcă la loc în ~750 de pași. *(Adrian, 26 dec 20:52)*
+2. **ZERO-ACC** (a doua scriere a zerourilor la pornire scoasă: ~66–85 s la fiecare pornire) — la bit pe placă.
+3. **Rândul adevărat al nopții la 16 × 768**: cu faza pe bucăți și ferestrele pachetului nou, toate economiile + paza, puncte de control cu amprenta datelor și cheile pazei — probă scurtă (câteva mii de pași, `punct-proba.ck`).
+4. **Oprire și reluare la 16 straturi** (`ore-max`, a doua pornire a aceleiași liste) — probată, ca la 12 straturi pe 25 dec.
+5. **Drumul de după noapte la 16 straturi**: notele (`run kronos --note-kronos`) și modelul pe stick merg pe modelul mărit.
+6. **Pornirea unei linii noi de la zero** (fără `start_f32` al nopții 1): cum se face modelul de pornire, `antrenare punct-nou` pe discul de azi fără să piardă punctul 117.064 și copia 88.000 (se pun deoparte întâi).
+7. **Ceasul ratei** (diferența de ~63 s între rânduri, 26 dec) lămurit; întrebările deschise ale reviziilor închise (R36-2, R40-1, R41-1 …).
+8. Fiecare candidat nou: CI verde, `verifica-rand.py` compilat, lista reviziei cu sha256.
+
+## B. Kronos (supraveghetorul)
+1. **Pre-înregistrarea liniei noi**, scrisă înaintea oricărei cifre: mărimea, rețeta, G-ul pazei, bugetul nopților, regulile de verdict, examenele.
+2. **Constructorul de pachet pentru amestecul nou**: textul lui Adrian apăsat (~16 treceri: un sfert la început, un sfert pe drum, jumătate la sfârșit), prieteni, cărți, Wikipedia + web, cod; fără texte scrise de alte AI și fără conversația din șabloane.
+3. **Setul de validare pus deoparte** din textul lui Adrian (1 din 10 fișiere întregi) + măsura „recită sau a înțeles”.
+4. **Examenele liniei noi**: R4 zero (regula scurgerilor), CM-1 (conversația mică) — primite sau schimbate; româna și examenul vechi ca repere păzite.
+5. Cele **patru alegeri de la pornire** pregătite pentru Adrian, fiecare cu recomandare și cifră: tokenizerul, 16 straturi din prima, economiile + paza din primul pas, numerele făcute de program.
+
+## C. Biblioteca (+ Laboratorul pentru rulări pe TUF)
+1. **Primirea textului lui Adrian** (`retete/text-adrian/`, unealta `primire_text`): gata de rulat pe TUF, cu raport pe care îl citește Adrian; drumul de la telefonul lui până în `<biblioteca>/primire/adrian/` scris pas cu pas.
+2. **Raftul `prieteni`**: voia fiecăruia, cititorul doar cu „da”-ul lui Adrian.
+3. **Cărți și alt text scris de oameni** (pârghia cea mai mare): rafturile aduse la „gata” cu licența citită; descărcări publice sub 1 GB (aprobarea din 25 dec 09:47); peste 1 GB → întrebare la Adrian. Ținta: cât mai mult text nou față de cele ~590 de milioane de simboluri de azi; numărătoarea în hub, textul nu.
+
+## D. Examene
+1. R4 zero și CM-1 construite pe workstation când le primește Kronos; totul cu sume.
+
+## E. Centrul
+1. Probele pe placă la rând (A1 → A2 → A3 …), fiecare doar cu „sigur” de la ambele revizii, LIBER, fără sarcini Kronos `in_lucru`; placa nu stă degeaba când e ceva de măsurat.
+2. **Reviziile `e25-revizie-os` și `e25-revizie-motor` rămân până pe 5 ianuarie** (fără ele nu pornesc probe); restul Echipei 25 se închide luni 28 dec 19:30.
+3. Lui Adrian, în jurul datei de **3 ianuarie**: lista „gata / nu e gata”, cele patru alegeri de la pornire și întrebarea pentru „da”-ul pornirii. Până atunci doar ce e important.
+4. Datoriile vechi (COMENZI.md, SIM-8 / SIM-C / SIM-G3 / SIM-1b, Telecomanda T6): după A–D, nu înaintea lor.
+
+## Ce nu depinde de noi
+Câte pagini aduce Adrian (pragul lui Kronos: ~200 de pagini, ~100 de fișiere). Dacă sunt mai puține pe 5 ianuarie, Kronos spune dinainte ce se poate porni cu ele și ce se amână — fără să schimbăm regula după cifre.
+
+## Mai târziu
+Upgrade de hardware: discuție după ~o lună de antrenamente (începutul lui februarie). De știut de pe acum: sursa stației (950 W) nu are cabluri libere pentru încă o placă.
