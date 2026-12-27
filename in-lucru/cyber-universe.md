@@ -1,1 +1,1 @@
-ocupat · început 2026-12-27 13:37 · sarcina: C-210 A2/A3 (PLAN-5-IANUARIE) — cererile de probă ZERO-ACC și rândul nopții 16 × 768 · estimat gata: 16:30
+liber · terminat 2026-12-27 16:21 · următorul pas: candidatul 7ebab60 (laboratorul) și proba ZQ, apoi unirea wip/P6-639; A3 (predicția Cyber-GPU); A5 notele pe 16 straturi (note-mare); predările Navigator 70 … 74
