@@ -1,1 +1,1 @@
-ocupat · început 2026-12-27 00:52 · sarcina: rândurile cu || rămase (SEMNE.md §17.4) și ce a venit de la Laborator · estimat gata: 02:30
+liber · terminat 2026-12-27 02:09 · următorul pas: măsura Laboratorului pe v12–v17, apoi casetele de succesiune neînchise și rândul după |} singur (SEMNE.md §18.4)

@@ -1409,7 +1409,7 @@ Prezic: (1) testele noi trec, cele vechi trec (doar numele versiunii); (2) rând
 schimbate **450–900** (cele mai multe dintre cele 331 + ~300 cu piese noi); (4) `[…]` −1.000 … −6.000; dublări „X X” ±150;
 (5) desfacerea veche la octet (`2815edc2…`); discuțiile: 0–5 fire schimbate; (6) din cele 419 de articole, cel puțin 300 au mai
 puține rânduri cu `||`; niciun articol cu text pierdut în afara marcajului (citesc diferențele a 15 articole luate la întâmplare).
-### Rezultatele, scrise după probe, 27 dec ~02:15 (`SEMNE.md` §18)
+### Rezultatele, scrise după probe, 27 dec ~02:00 (`SEMNE.md` §18)
 - (1) ✓ testele noi trec (8 teste `v17_*`; două așteptări corectate de mine: `{{nts|10.187}}` iese „10,187”, titlul păstrează
   spațiul de dinainte de `==`); cele vechi trec (doar numele versiunii): 305 / 0 / 4.
 - (2) ✓ rânduri cu `||`: 4.982 → **1.194** (prezis 1.000–1.800). (3) ✓ articole schimbate **499** (prezis 450–900).
