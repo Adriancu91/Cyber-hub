@@ -19,3 +19,10 @@ Rețeta: `biblioteca/retete/legi-istorice/RETETA.md` v0.3; uneltele luate din hu
 - Dublurile: `d.dubluri.jsonl` e gol la `ro` și la `md` (27 / 27 și 7 / 7 păstrate).
 - `md` e rulat după rețeta v0.3, cu toate cele 7 acte. Î58 (2) scoate Codul silvic, dar rețeta încă nu are lista nouă.
   `md` rămâne oricum în afara oricărui set.
+
+## `md` v0.4 (M-73), 27 dec 16:18
+Am rulat cu `md_4.jsonl` din commitul `9df37456d`, cu suma `e32b62ce…c7ee`, la fel cu rețeta.
+- `p_md_v04/curat.jsonl`: `ab0288822bf7b05df0ba20191e977d9efc18a7adef13bfcfdb0297a1722e7d27`, 4 texte.
+- `numaratori.json`: `6c62f2bffbc25fb1ffb53b0acf805153ffd36ede73c060fbda3195dc1a5ebb0b`.
+- Amândouă sumele sunt la fel cu rețeta v0.4. `afara.tsv` și `d.dubluri.jsonl` sunt goale.
+- Ieșirea v0.3 (`p_md/`, 7 acte) rămâne pe TUF ca istorie.

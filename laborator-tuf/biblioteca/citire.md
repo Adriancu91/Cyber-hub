@@ -55,3 +55,4 @@ Controlul: feliile 10, 30, 50, 70 (una din 20) citite a doua oară, de un citito
 - 2026-12-26 11:09 · M-70: lista celor 47 de texte cu STRICAT neatinse de v7 (51 de rânduri) în stricat-esantion-v4.md; 5 sunt SURSA după SEMNE §8.2 (→ 48, 8,4 %); 0 jetoane.
 - 2026-12-27 12:21 · M-72: drept UE adus (93 MB), 7/7 sume = rețeta, martorul la octet: 15.436 acte, 22.340.464 cuvinte; legi istorice 9/9 sume (ro 27, md 7); primire_text gata (8 teste, dosarele făcute, rulare pe gol); CGQ-2/CGQ-3 --lungi pornit pe 84701ee.
 - 2026-12-27 12:32 · M-72 (3): --lungi -513-garda-cheia-lipsa pe 84701ee TRECUT (28 verificări, 22 min).
+- 2026-12-27 16:25 · M-73: Alecsandri 9/9 sume, md v0.4 2/2, Python P3 la octet (1.261.113 cuvinte), raționament G13n măsurat (33 cărți, 2.517.085 cuvinte, +36.288); Gutenberg 6+7 se aduce (1.429 cărți).

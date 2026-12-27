@@ -1,0 +1,16 @@
+{
+  "program": "curata_texte 0.2.0",
+  "lipire_randuri": false,
+  "filtru": "",
+  "texte_sarite_de_filtru": 0,
+  "texte": 189,
+  "texte_schimbate": 0,
+  "caractere_intrare": 221658,
+  "caractere_iesire": 221658,
+  "semne_pierdute_U+FFFD": 0,
+  "reguli": {},
+  "ambigue": {},
+  "afara": {
+    "SCOS_DIN_LISTA": {"texte": 4, "cuvinte": 390}
+  }
+}
