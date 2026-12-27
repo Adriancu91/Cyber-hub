@@ -1,1 +1,1 @@
-liber · terminat 2026-12-27 14:13 (sesiunea 528) · următorul pas: V-ul tokenizerului de la Kronos (L-1); ZQ-1…3 la proba ZERO-ACC (reperul 98032138); predicția A3 înaintea probei; CGQ-1 / CGQ-3 la prima noapte cu cheia
+ocupat · început 2026-12-27 18:12 · sarcina: predicția și regula A3 (cererea OS 2ea6c31, rândul nopții la 16 × 768 pe bucăți) scrise înaintea probei · estimat gata: 19:45
