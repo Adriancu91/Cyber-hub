@@ -1,4 +1,4 @@
-# test_proba.py /home/claude/os 9cc7becb x5, R35_PE=bffcfc24 (trecerea 40, 2026-12-27, cu R40-2): 38 / 38
+# test_proba.py /home/claude/os 2ea6c312 x6 (trecerea 46, 2026-12-27, cu T46-1 / T46-2): 37 / 38 — cazul 35 cere un OS fara `antrenare punct-deoparte` (dinainte de P6-627); pe 2ea6c312 comanda exista, deci 35 nu se poate judeca aici (bibliotecile vechi nu se aduc in aceasta sesiune); nu e o regresie
 DA   1 etichete, din istoria hub-ului, fara pachet cerut -> lista exacta (cod 0)
 DA   2 aceeasi lista pe pachetul cu bucati -> refuz dinainte (cod 1)
 DA   3 fara ceas -> eroare (cod 2)
@@ -21,9 +21,8 @@ DA   31b ... fara `#`: prima, cu nota (cod 0)
 DA   32 nefinit cu economiile + --p-impaturit = randul reluat (cuvinte in afara semnaturii) (R35-1) (cod 0)
 DA   33 randul noptii care scrie puncte, pe un punct fara amprenta -> refuz chiar cu --permite (R35-2) (cod 1)
 DA   33b ... fara raportul K5: doar notele R31-2 (cod 0)
-DA   34 --pastreaza pe OS-ul cu R35-5: randul noptii primit, cu nota (R35-5) (cod 0)
-DA   36 --pastreaza pe f27fa26 (cuvantul fara primire) -> randul noptii tot refuzat (R36-3) (cod 1)
-DA   35 --pastreaza pe OS-ul de azi -> refuz (comanda nu exista) (cod 1)
+SARIT 34 (R35_PE = un commit OS cu P6-628, de ex. bffcfc24)
+NU   35 --pastreaza pe OS-ul de azi -> refuz (comanda nu exista) (cod 0)
 DA   12 cerere fara rand -> eroare (cod 2)
 DA   13 cinci teste pe placa -> refuz (cel mult 4) (cod 1)
 DA   14 eticheta lipsa -> eroare cu etichetele cererii (cod 2)
@@ -36,5 +35,7 @@ DA   21 eticheta cu cratima `(Z-R3) același cu ...` = randul (Z) cu cuvantul in
 DA   22 `același ...` fara eticheta recunoscuta -> eroare, nu un rand pierdut in tacere (R24-1) (cod 2)
 DA   23 eticheta cu cratima pe linia de comanda: `6666666:Z-R3` = doar randul (Z-R3) (R27-1) (cod 0)
 DA   24 doua cereri intr-o lista: M / Z / O + Z-R3 = patru randuri, in ordine (R27-1) (cod 0)
+DA   37 A4: 26.000 de pasi la 16 x 768 pe bucati cu `ore-max 1` = proba, taiata pe la ~22.000 (T46-1) (cod 0, taierea ~22183)
+DA   37b ... cu 26.001 de pasi: NU e proba, scrie punct.ck -> refuz, cu motivul modelului scos (R31-2, T46-2) (cod 1)
 DA   18 randurile din `## Urmează` nu sunt luate (cod 0)
-TOATE TREC
+PICA: 1

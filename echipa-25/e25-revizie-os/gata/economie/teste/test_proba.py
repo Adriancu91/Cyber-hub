@@ -22,6 +22,11 @@ PE_RATA = sys.argv[4] if len(sys.argv) > 4 else None
 PE_R3 = sys.argv[5] if len(sys.argv) > 5 else None
 # R30-1: an OS commit that knows `--garda-scara` (0bdc50d1, P6-616); without it case 29 is skipped.
 PE_GARDA = sys.argv[6] if len(sys.argv) > 6 else None
+# T46-1 (trecerea 46): an OS commit that knows `--mareste-16` on `--faza-bucati` (2ea6c312, P6-641); without it case 37 is skipped.
+PE_A3 = sys.argv[7] if len(sys.argv) > 7 else None
+A4 = ("test-placa --baza --pas-q8-adunare-2 --viteza-513 --lot-513 6 --pasi-513 26000 --punct-513 2000 --rata-kronos --start-pachet"
+      " --adunare-loturi-4 --ferestre-pachet --faza-bucati --zone-comune --greutati-o-data --mareste-16 --fara-zone-moarte --p-impaturit"
+      " --garda-scara --garda-creste 250")
 RATA = "test-placa --baza --pas-q8-adunare-2 --viteza-513 --lot-513 6 --pasi-513 200 --rata-kronos --start-pachet --adunare-loturi-4"
 
 ROW = "test-placa --baza --pas-q8-adunare-2 --viteza-513 --lot-513 6 --pasi-513 20 --rata-kronos --start-pachet --adunare-loturi-4 --ferestre-pachet --zone-comune"
@@ -51,7 +56,9 @@ STATE_1 = STATE_1.replace("GATA DE TEST", """CERERE DE PROBĂ: abcdef1 — **pri
 CERERE DE PROBĂ: abcdef1 — **a doua a commitului**, `ceas 20`: `%s --mareste-16`.
 CERERE DE PROBĂ: abcdef2 — **economii pe randul noptii**, `ceas 30`: `%s --p-impaturit --nefinit-unde`.
 CERERE DE PROBĂ: abcdef3 — **noaptea reluata**, `ceas 30`: `%s --p-impaturit --garda-scara`.
-GATA DE TEST""" % (ROW, ROW, LONG + ECO, LONG + ECO), 1)
+CERERE DE PROBĂ: abcdef4 — **A4 la 16 straturi**, `ceas 30`: `%s`.
+CERERE DE PROBĂ: abcdef5 — **A4 cu un pas prea mult**, `ceas 30`: `%s`.
+GATA DE TEST""" % (ROW, ROW, LONG + ECO, LONG + ECO, A4, A4.replace("26000", "26001")), 1)
 STATE_2 = "# stare noua: cererea aaaaaaa a iesit din fisier\nCERERE DE PROBĂ: 3333333 — **alta** `test-placa --ram-vram --stare-ram` cu `ceas 10`.\n"
 
 REPORT_PHASE = """== test pe placa
@@ -152,7 +159,7 @@ def main():
              has=["PERMIS DE MANA", "NU e proba"])
         # R31-2: over 26.000 steps the row writes punct.ck (the night's point): `--permite --punct-513` alone does not lift it.
         case("30 rand de 170.000 de pasi cu --punct-513 si doar --permite --punct-513 -> refuz: scrie in punct.ck (R31-2)", 1,
-             ["fffffff", "--ore-max", "4", "--ceas", "30", "--permite", "--punct-513"], has=["NU e proba", "punct.ck", "(R31-2)"])
+             ["fffffff", "--ore-max", "4", "--ceas", "30", "--permite", "--punct-513"], has=["NU e proba", "punct.ck", "(R31-2"])
         # R28-1: `reia` with a checkpoint row says that the list's clock does not cut a working board test.
         case("25 `reia` cu --punct-513: nota ca `ceas N` nu taie un test-placa care face pasi (R28-1)", 0,
              ["fffffff", "--ore-max", "4", "--ceas", "30", "--reia", "1", "--permite", "--punct-513", "--permite", "punct.ck"], has=["NU taie un test-placa"])
@@ -237,6 +244,21 @@ def main():
                  + " --zone-comune --greutati-o-data --rata-pe-pas\n" + RATA + " --zone-comune --fara-zone-moarte --rata-pe-pas\n" + P)
         else:
             print("SARIT 21 … 24 (--fara-zone-moarte: da al cincilea argument, un commit OS cu P6-613)")
+        if PE_A3:
+            # T46-1: the A4 list (16 x 768 on patches, 26.000 steps, `ore-max 1`): cut near step ~22.000, not ~11.000 (12 layers on tokens).
+            code, out = run(h1, "abcdef4", "--ore-max", "1", "--permite", "--punct-513", pe=PE_A3)
+            import re
+            m = re.search(r"pe la pasul ~(\d+) din 26000", out)
+            cut = int(m.group(1)) if m else -1
+            ok = code == 0 and 20000 <= cut <= 24000 and "socoteala taierii (T46-1): 16 x 768" in out and "NU e proba" not in out
+            print("%-4s %s (cod %d, taierea ~%d)" % ("DA" if ok else "NU", "37 A4: 26.000 de pasi la 16 x 768 pe bucati cu `ore-max 1` = proba, taiata pe la ~22.000 (T46-1)", code, cut))
+            if not ok:
+                fails += 1
+                print("     " + out.replace("\n", "\n     ")[-1500:])
+            case("37b ... cu 26.001 de pasi: NU e proba, scrie punct.ck -> refuz, cu motivul modelului scos (R31-2, T46-2)", 1,
+                 ["abcdef5", "--ore-max", "1", "--permite", "--punct-513"], pe=PE_A3, has=["NU e proba", "modelul lui e scos", "T46-2"])
+        else:
+            print("SARIT 37 (A4: dati al saptelea argument, un commit OS cu P6-641)")
         case("18 randurile din `## Urmează` nu sunt luate", 0, ["3333333"], exact="ceas 10\n" + P + "test-placa --ram-vram --stare-ram\n" + P)
     finally:
         shutil.rmtree(tmp, ignore_errors=True)

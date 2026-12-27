@@ -42,6 +42,9 @@ def git_grep(osrepo, commit, needle, path):
     return r.returncode == 0
 
 
+# T46-1: the patch phase of recipe 1 (the package on the disk since 24 Dec: `faza pe bucati 7296 s` in every report).
+PATCH_PHASE_S = 7296
+
 STOPPED = [
     # (word in a row, why): the centre's note C-213 (19:04)
     ("antrenare punct-nou", "muta acordul punctului de control (punctul 88.000 nu are voie sa fie atins)"),
@@ -519,7 +522,7 @@ def main(argv):
                 if "punct.ck" in allow:
                     notes.append("PERMIS DE MANA: `--pasi-513 %d` > %d: NU e proba, punctele se scriu in punct.ck (R31-2)" % (n_steps, no_ckpt_max))
                 else:
-                    refused.append("`%s`: `--pasi-513 %d` > %d = NU e proba: punctele merg in /disk/antrenare/punct-513/punct.ck, punctul noptii (cu un acord `punct-nou` pe disc se pierde la primul punct; fara, randul e refuzat pe placa) (R31-2)" % (l[:60], n_steps, no_ckpt_max))
+                    refused.append("`%s`: `--pasi-513 %d` > %d = NU e proba: punctele merg in /disk/antrenare/punct-513/punct.ck, punctul noptii (se pierde la primul punct cand modelul lui e scos langa el, ca la punctul 117.064 din 26 dec, sau cand e pe disc un acord `punct-nou` pentru el; altfel randul e refuzat pe placa: gpu_i14.rs ckpt_513_guard) (R31-2, T46-2)" % (l[:60], n_steps, no_ckpt_max))
     # R28-1 (e25-revizie-os, trecerea 28): `reia N` works only after a real cut; the list's `ceas N` never cuts a board test
     # that makes steps (auto.rs board_start pushes it to 20 min, gpu_i14.rs every step to 5 min ahead).
     if reia is not None and any(r.startswith("test-placa") and "--punct-513" in r.split() for r in commands):
@@ -543,14 +546,36 @@ def main(argv):
             # R30-2: a `--nefinit-unde` row writes no checkpoint (gpu_i14.rs ckpt_at: `!nf_where`), so no checkpoint time,
             # and the cut leaves nothing to resume: a second list starts again from the checkpoint the row resumed from.
             nf = "--nefinit-unde" in ws
-            per_step = 0.27 + (0.0 if nf else 54.0 / every)
-            secs = steps * per_step + 300
+            # T46-1 (e25-revizie-os, trecerea 46): the speed depends on the shape and the phase (measured on the board):
+            # 12 x 768 on tokens ~0.27 s a step (25 Dec), on patches ~0.0885 (P626, 26 Dec); 16 x 768 (`--mareste-16`) on
+            # patches ~0.1147 (A3, 27 Dec 18:53), on tokens ~0.3495 (I16, 27 Dec 00:19); a checkpoint of 1,121 MiB ~54 s,
+            # of 1,446 MiB (16 layers) ~60 s; ~5 min (12) / ~6,5 min (16) before the first step. A `--faza-bucati` row
+            # that starts at step 1 (no `--nefinit-unde`, no `--din-deoparte`) is on patches for the phase's 7,296 s of clock.
+            big = "--mareste-16" in ws
+            tok_s, pat_s, ck_s, pre = (0.3495, 0.1147, 60.0, 390) if big else (0.27, 0.0885, 54.0, 300)
+            ck = 0.0 if nf else ck_s / every
+            from_one = "--faza-bucati" in ws and not nf and "--din-deoparte" not in ws
+            left = int(ore) * 3600 - pre
+            phase_steps = int(PATCH_PHASE_S / (pat_s + ck)) if from_one else 0
+            if from_one and steps <= phase_steps:
+                per_step, cut_at = pat_s + ck, int(left / (pat_s + ck))
+            elif from_one:
+                per_step = None
+                after = left - PATCH_PHASE_S
+                cut_at = int(left / (pat_s + ck)) if after <= 0 else phase_steps + int(after / (tok_s + ck))
+            else:
+                per_step, cut_at = tok_s + ck, int(left / (tok_s + ck))
+            cut_at = max(0, cut_at)
+            secs = (steps * per_step if per_step is not None else PATCH_PHASE_S + (steps - phase_steps) * (tok_s + ck)) + pre
+            if secs > int(ore) * 3600 and from_one:
+                notes.append("socoteala taierii (T46-1): %s, de la pasul 1: ~%.4f s pe pas pe bucati%s + %.0f s la fiecare punct de %d pasi, ~%d s inainte de pasul 1; lista ar avea nevoie de ~%d min, `ore-max %s` = %d min; marja ~%d min (estimare dupa probele de pe placa, nu masurata pe acest rand)"
+                             % ("16 x 768" if big else "12 x 768", pat_s, "" if steps <= phase_steps else " (apoi ~%.4f pe simboluri)" % tok_s, ck_s, every, pre, secs / 60, ore, int(ore) * 60, (secs - int(ore) * 3600) / 60))
             if secs > int(ore) * 3600 and nf:
                 notes.append("`ore-max %s` va TAIA randul `%s...` dupa ~%d pasi (numarati de la pasul de pornire; la un rand reluat, de la punct; pe placa, 25 dec, proba (b): 88.000 -> 97.927 intr-o ora) (oprirea de urgenta nivelul 1, lista INCHISA si redenumita); cu `--nefinit-unde` NU se scrie niciun punct de control: pe disc ramane punctul de la care s-a reluat, iar o a doua lista ar porni iar de la el, nu de unde s-a oprit; ultimul `antrenare punct-513` din lista nu ruleaza (R29-1, R30-2)"
-                             % (ore, r[:40], max(0, int((int(ore) * 3600 - 300) / per_step))))
+                             % (ore, r[:40], cut_at))
             elif secs > int(ore) * 3600:
                 notes.append("`ore-max %s` va TAIA randul `%s...` pe la pasul ~%d din %d (oprirea de urgenta nivelul 1: punctul de control scris, lista INCHISA si redenumita, repornire); `reia N` nu-l reia: restul ruleaza doar dintr-o a doua lista cu ACELASI rand, litera cu litera (raportul spune `REIAU de la punctul ... dupa pasul K`, nu `== RELUARE`) (R29-1)"
-                             % (ore, r[:40], max(0, int((int(ore) * 3600 - 300) / per_step)), steps))
+                             % (ore, r[:40], cut_at, steps))
     if reia is not None and any("--nefinit-unde" in r.split() for r in commands):
         notes.append("`reia %s` cu `--nefinit-unde`: dupa o pana de curent proba se reia din acelasi punct (nimic scris), de cel mult %s ori" % (reia, reia))
 

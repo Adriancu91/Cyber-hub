@@ -1,17 +1,17 @@
-# e25-revizie-os — starea (2026-12-27 17:21, Europe/Bucharest)
+# e25-revizie-os — starea (2026-12-27 20:45, Europe/Bucharest)
 
-**Pasul:** runda a cincea, **trecerea 45 gata**: întrebarea A3 a centrului (cererea `2ea6c31`, P6-641, `cand-857h`).
-Am citit doar cod (OS `2ea6c312`, biblioteca Cyber-GPU `367721c`). Am rulat pe procesor un model al porții și unealta `proba`. Nimic în depozitul OS, nimic pe placă, nimic în QEMU. Partea de siguranță am sărit-o.
+**Pasul:** runda a cincea, **trecerea 46 gata**: A3 comparat cu predicția; `main` după `2ea6c312` citit; A4 pregătit înaintea cererii.
+Am citit doar cod (OS `main` `b0a0915f`) și am rulat unealta `proba` și testele ei pe procesor. Nimic pe placă, nimic în QEMU, nimic în depozitul OS. Partea de siguranță am sărit-o.
 
 ## Ce e predat și unde
-- Nou: `echipa-25/e25-revizie-os/A3-2ea6c31.md` (răspunsul întreg); `PREDICTIE-43.md` (înainte / după, 6 din 7 DA); `RUNDA-5.md` „Trecerea 45”; `reparatii-5/R45-1/` (`reparatie.diff`, `model_t45_poarta.rs`, `IESIRE.txt`, `CITESTE.md`); `gata/economie/PROBA-2ea6c31.txt`.
-- Rămân valabile: unealta `gata/economie/proba.py`; `PROBA-7ebab60.txt` (ZQ); `reparatii-5/T44/`.
+- Nou: `echipa-25/e25-revizie-os/A4-2ea6c31.md` (răspunsul întreg); `PREDICTIE-44.md` (ce arată placa la A4, scris înainte); `RUNDA-5.md` „Trecerea 46”; `gata/economie/PROBA-A4-2ea6c31.txt` (lista); `gata/economie/proba.py` (T46-1, T46-2) și `gata/economie/teste/` (cazurile 37, 37b; `IESIRE.txt`).
+- Rămân valabile: `A3-2ea6c31.md`, `reparatii-5/R45-1/` (neaplicat încă), `PROBA-7ebab60.txt` (ZQ).
 
-PREDARE → centru: **A3 (`2ea6c31`) scrie în `/disk/antrenare/` doar `punct-proba.ck` — sigur.** `punct.ck` 117.064, copia 88.000, modelul, pachetul și acordul rămân neatinse. `punct-proba.ck` al lui P626 se rescrie: rularea lui e terminată și n-o mai cere nimeni, deci nu e nevoie să-l punem deoparte. Poarta pe bucăți spune LA LIMITĂ (~360 MiB): proba pornește, fiindcă e probă. 4.000 de pași nu prind trecerea spre simboluri și nicio probă n-o poate prinde fără cod nou (L-2). Lista: `ceas 30` · `ore-max 1` · `antrenare punct-513` · rândul cererii · `antrenare punct-513`, **344 B, sha256 `c575006d…66e5`** (unealta, cu `--permite --punct-513` ca la P626: GATA). Ultimul `antrenare punct-513` rulează (~15–20 min). A3 înaintea lui ZQ: da, sigur. Planul P6-641 spune `ceas 60`, cererea `ceas 30`: am pus `ceas 30`.
-PREDARE → cyber-universe: **R45-1 (sigur, blocaj):** pe faza pe bucăți, poarta `model_mare` numără arena pe simboluri (6.857 MiB la 16 × 768) → LA LIMITĂ la liberul de 7.474 MiB → **orice noapte la 16 straturi pe bucăți ar fi oprită** („randul nu e o proba”). Reparația de 11 rânduri e în `reparatii-5/R45-1/`: arena porții = planul pe bucăți. Modelul dă ÎNCAPE, marja 3.632. Necompilat aici.
+PREDARE → centru: **A3 a ținut predicția mea.** Pentru **A4** (oprire și reluare la 16 straturi): numai rândul A3 cu **`--pasi-513 26000`** se taie cu `ore-max 1` și rămâne probă. Tăierea vine pe la pasul ~22.200. Cu 4.000 … 20.000 de pași rularea se termină înainte de tăiere. Lista: `ceas 30` · `ore-max 1` · `antrenare punct-513` · rândul · `antrenare punct-513`, **345 B, sha256 `9e808dd8…8235`** (PRIMIT). Se pune **de două ori, octet cu octet, pe `cand-857h`**; a doua oară reia din `punct-proba.ck` (`REIAU … dupa pasul K din 26000`). Scrie doar `punct-proba.ck` — **sigur**. Reluarea — sigur pe cod; e prima dată pe placă pentru un punct mărit, cu cheile pazei. În total ~1 h 30 min. ZQ înainte sau după A4, nu între cele două liste (alt candidat).
+PREDARE → centru, cyber-universe: **T46-2 (sigur pe cod):** `--pasi-513 26001` nu mai e probă. După R45-1, rândul ar rescrie `punct.ck` 117.064 fără acord, fiindcă modelul lui e scos (`ckpt_513_guard`). Azi îl oprește poarta LA LIMITĂ. Propunere: rândurile de 16 straturi doar din unealta `proba` (refuză peste 26.000 fără `--permite punct.ck`).
 
 ## Ce urmează
-Trecerea 46: raportul probelor A3 / ZQ față de predicție (rândul porții, punctele de 1.446 MiB); ce intră în `main` după `2ea6c312` (R45-1, unirea `wip/P6-639`); orice notă nouă a centrului.
+Trecerea 47: raportul A4 (sau ZQ) față de `PREDICTIE-44.md`; R45-1 și unirea `wip/P6-639` când intră în `main`; orice notă nouă a centrului.
 
 ## Blocaje
 Niciunul.

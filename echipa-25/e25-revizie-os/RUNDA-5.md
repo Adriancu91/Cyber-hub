@@ -914,3 +914,10 @@ Răspunsul întreg: `A3-2ea6c31.md` (predicția înainte: `PREDICTIE-43.md`, 6 d
 
 ### Primele 10, acum
 1. **R45-1** (fără ea nu pornește nicio noapte la 16 straturi pe bucăți) · 2. **R31-1** (legat ca P6-623, neprobat pe placă) · 3. **R36-2** (legat ca P6-630, neprobat pe placă) · 4. **R6-1** · 5. **R5-3** · apoi R5-2, SC-2, R6-2, R42-1, R40-3.
+
+## Trecerea 46 (2026-12-27 20:12–20:45) — A3 față de predicție; ce a intrat în `main` după `2ea6c312`; pregătirea A4
+- **A3 a trecut** (`rezultate/2026-12-27-workstation-a3/REZULTAT.md`): `PREDICTIE-43` ținută (poarta LA LIMITĂ, marja 360; doar `punct-proba.ck`; `punct.ck` 117.064 neatins).
+- **`main` `b0a0915f`:** P6-642 (testul QEMU al notelor la 16 straturi) și P6-643 (navigatorul). Nucleul e neschimbat pe drumul antrenării. R45-1 nu e încă în `main`.
+- **A4 citit dinainte:** `A4-2ea6c31.md`. Lista: `gata/economie/PROBA-A4-2ea6c31.txt` (345 B, `9e808dd8…8235`, `--pasi-513 26000`, `ore-max 1`, de două ori). Predicția pentru placă: `PREDICTIE-44.md`.
+- **T46-2 (sigur pe cod):** `--pasi-513 26001` nu mai e probă. După R45-1 ar rescrie `punct.ck` 117.064 fără acord, pentru că modelul lui e scos (`ckpt_513_guard`). Azi îl oprește poarta LA LIMITĂ.
+- **T46-1 (mărunt):** unealta `proba` socotește tăierea după formă și fază (testele 37 și 37b; 37 / 38, vezi `gata/economie/teste/IESIRE.txt`).

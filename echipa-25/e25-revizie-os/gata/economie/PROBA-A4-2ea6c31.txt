@@ -1,0 +1,17 @@
+proba A4 (trecerea 46, e25-revizie-os): lista scrisa de mana, fiindca A4 nu are inca o CERERE DE PROBA in stare/cyber-universe.md
+  = lista A3 (PROBA-2ea6c31.txt, 344 B, c575006d...) cu un singur schimb: --pasi-513 4000 -> 26000 (cea mai lunga proba: 26000 = TRAIN_513_STEPS_NO_CKPT_MAX)
+  randul: tools/verifica-rand.py pe 2ea6c312: PRIMIT (si 26001 e PRIMIT: un singur pas in plus NU e proba si scrie punct.ck -> vezi A4-2ea6c31.md, T46-2)
+  socoteala taierii (proba.py T46-1, testul 37): ore-max 1 taie pe la pasul ~22.200 din 26.000
+
+----- teste.txt (inceput; sfarsit de rand LF) -----
+ceas 30
+ore-max 1
+antrenare punct-513
+test-placa --baza --pas-q8-adunare-2 --viteza-513 --lot-513 6 --pasi-513 26000 --punct-513 2000 --rata-kronos --start-pachet --adunare-loturi-4 --ferestre-pachet --faza-bucati --zone-comune --greutati-o-data --mareste-16 --fara-zone-moarte --p-impaturit --garda-scara --garda-creste 250
+antrenare punct-513
+----- teste.txt (sfarsit): 345 octeti, sha256 9e808dd86d836b32bcb7b8d36c0050fee286b72e1a386ba3143ea235bf648235 -----
+
+Aceeasi lista, octet cu octet, de DOUA ori: lista 1 e taiata de ore-max 1 (oprirea de urgenta nivelul 1 inchide si redenumeste lista, apoi reporneste);
+lista 2 = acelasi fisier, pus din nou pe stick, pe ACELASI candidat (cand-857h). Intre ele: nimic care scrie punct-proba.ck sau pachetul.
+
+De verificat cu mana: versiunea de pe stick = 2ea6c31 la ambele liste; laboratorul LIBER; niciun job Kronos in_lucru; randul din registru; teste.txt recitit (345 B, sha256 de mai sus); niciun copiaza-pachet de la A3.
