@@ -1,1 +1,1 @@
-liber · terminat 2026-12-27 00:45 · următorul pas: răspunsurile la Î55, Î54, Î52, Î53; altfel copia JRC (după 4 ian.) sau EUR-Lex când răspunde robots.txt
+ocupat · început 2026-12-27 04:36 · sarcina: raftul adrian/prieteni — rețeta de primire, setul de validare, cărțile (nota 27 dec 02:11/02:17) · estimat gata: 06:00
