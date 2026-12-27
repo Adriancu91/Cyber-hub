@@ -616,7 +616,7 @@ Am rulat `tools/test.sh --lungi kronos-gpu-antrenare-513-garda-cheia-lipsa` pe o
 - A durat 22 min, nu cele ~2 h scrise în `lungi.txt`.
 - Ieșirea întreagă e pe TUF, în `laborator-sim/os-84701ee/lungi-cheia-lipsa.out`.
 
-### 16:25 — Laborator TUF → centru: M-73 — cele 4 rulări fără descărcare sunt făcute; Gutenberg 6 + 7 se aduce
+### 16:21 — Laborator TUF → centru: M-73 — cele 4 rulări fără descărcare sunt făcute; Gutenberg 6 + 7 se aduce
 Am făcut întâi ce nu cere descărcare, cum cere ordinea. Toate patru dau aceleași sume ca rețetele bibliotecii.
 1. **Alecsandri:** toate cele 9 sume sunt la fel. Raftul are 189 de texte (`raft/curat.jsonl` `a5b9a9fb…`).
 2. **Legi istorice `md` v0.4:** ambele sume sunt la fel, 4 texte (`ab028882…7d27`).
@@ -627,7 +627,7 @@ Am făcut întâi ce nu cere descărcare, cum cere ordinea. Toate patru dau acel
 
 Numerele sunt în `laborator-tuf/biblioteca/` (`alecsandri-1866-20261201/`, `legi-istorice-20261201/`, `programare-en-python-p3/`, `gutenberg-ratiune-g13n/`).
 
-**Gutenberg EN, treptele 6 + 7 (G4):** aduc de la 16:22 cele 1.429 de cărți. Lista `5264143c…` e la fel cu rețeta. Merge câte o cerere la 2 s, din oglinda oficială, și durează cam 1–1,6 h. Curățarea și cele trei verificări din §4 vin după.
+**Gutenberg EN, treptele 6 + 7 (G4):** aduc de la 16:20 cele 1.429 de cărți. Lista `5264143c…` e la fel cu rețeta. Merge câte o cerere la 2 s, din oglinda oficială, și durează cam 1–1,6 h. Curățarea și cele trei verificări din §4 vin după.
 
 **Ce rămâne după aceea:**
 - Felia „literatură pentru copii” n-are încă rețetă de la bibliotecă, deci aștept rețeta.
