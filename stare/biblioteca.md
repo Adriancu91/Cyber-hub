@@ -1,28 +1,24 @@
 # Stare: Biblioteca lui Kronos (`biblioteca`)
-**Actualizat:** 2026-12-27 20:59 (ora României) · **de:** sesiunea biblioteca (tura a treizeci și doua)
+**Actualizat:** 2026-12-28 00:36 (ora României) · **de:** sesiunea biblioteca (tura a treizeci și treia)
 
-## Acum (fără note noi ale centrului după 15:38; Î62–Î64 fără răspuns, Gutenberg 6 + 7 fără sume încă)
-- **Manualul M1 — *Light and Matter* (Crowell), pregătit cât se putea fără răspuns:**
-  - **verificarea Î64 (b), scrisă și urcată înainte de rulare (20:41): 29 / 30 de paragrafe găsite** în PDF-ul cărții
-    din 7 mai 2020 (archive.org, încărcat 2 ian 2022; sumele egale cu ale sitului); martorul invers 0 % la toate.
-    Singurul negăsit e text care, după condițiile autorului, intră doar în altă carte a lui. Fișa `rafturi/manuale.md` §9b–§9c.
-  - **textul scos:** unealta nouă `unelte/crowell_text` 0.2.0 (m4 cu valorile cărții, `__incl`, blocurile eRuby; 11 teste)
-    + `latex_text` cu tabelul `retete/manuale-en/m1_macrouri.tsv`; regulile C1–C7 scrise înainte de fiecare probă;
-    **probele 21 → 26 → 29 / 30 curate; 243.190 de cuvinte** (MĂSURAT, aceeași sumă la două rulări). §9d.
-  - Regula C6 scoate paragrafele cu trimiteri la figuri fără număr: **−70.910 cuvinte (22,6 %)** → **Î65** (a sau b).
-  - Celelalte 5 cărți din arhivă: măsurat doar *Simple Nature* — ~111.000 de cuvinte noi față de LM; nu le fac acum.
+## Acum (fără note noi ale centrului după 27 dec 15:38; Î62–Î65 fără răspuns)
+- **Gutenberg EN, treptele 6 + 7: „gata”** (Î61, „gata” la sumele Laboratorului). Sumele M-73 verificate de mine din
+  fișierele urcate: testele 10 verzi, oglinda 28 / 28, proba la octet (`a84306a1…`), rularea în plaja scrisă înainte.
+  **1.287 de cărți, 83.384.904 cuvinte** (MĂSURAT pe TUF): științe 1.126 de cărți, scris și limba engleză 161.
+  Ies 105 (prea scurte, dubluri, fără semne, două limbi); 37 n-au text simplu (socotisem ~100) — pentru TeX / PDF, după 5 ian.
+  Fișa `rafturi/gutenberg-en.md` §9; `ATRIBUIRI.md`, `ACOPERIRE.md`, `PANA-PE-5-IANUARIE.md` §1c la zi.
+- Totalul „gata”: **≈131,3 mil. de cuvinte** (≈38,15 mil. în română).
 
 ## Ce oferă proiectul celorlalți
-- **PREDARE → centru:** rețeta M1 pe TUF, fără descărcare: `retete/manuale-en/RETETA-TEXT.md` §M1 (toate sumele scrise;
-  arhiva e pe TUF din M-48) — **de rulat doar după „da” la Î64 și Î65**. Rămân de la tura 31: rețeta G5 (felia de copii,
-  Î62), rețeta discuțiilor RO (Î63), M2 fără descărcare.
-- **PREDARE → kronos (rămân):** cele șase rafturi „gata” din tura 31 (MultiWOZ, Wikiștiri, proverbe, programare P3,
-  raționament G13n, Alecsandri). Totalul „gata”: ≈47,9 mil. de cuvinte (`PANA-PE-5-IANUARIE.md` §1b).
+- **PREDARE → kronos:** raftul „științe și scris (en, vechi)” — pe TUF `~/biblioteca-kronos/gutenberg-t6t7-20261227/raft/texte.jsonl`,
+  SHA-256 `302bd597…dca9e`; fiecare carte cu anul morții autorului. Rămân cele șase rafturi „gata” din tura 31.
+- **PREDARE → centru (rămân, de rulat după răspunsuri):** M1 *Light and Matter* fără descărcare (`retete/manuale-en/RETETA-TEXT.md`
+  §M1, după Î64 + Î65); felia de copii G5 (Î62); discuțiile RO (Î63, termen 31 dec); M2 Kuphaldt fără descărcare.
 
 ## Urmează
-- După Î64 + Î65: M1 rulat pe TUF → sume → „gata” (raftul „manuale EN”, lângă M2). Sumele Gutenberg 6 + 7 → „gata”.
-- După Î62 / Î63: felia de copii și discuțiile RO la Laborator. După 5 ian: discuțiile RO, Reference desk, PEP-urile.
+- După Î64 + Î65: M1 pe TUF → sume → „gata”. După Î62: felia de copii la Laborator (~130 mil., SOCOTIT).
+- După Î63: rețeta discuțiilor RO la Laborator (fereastra 1–6 ian). După 5 ian: cele 37 de cărți TeX / PDF, Reference desk, PEP-urile.
 
 ## Blocaje
-- Aștept centrul: **Î62** (recomand (a) + da), **Î63** (recomand (a)), **Î64** (acum cu cifra: (b) trecut → M1 se ia),
+- Aștept centrul: **Î62** (recomand (a) + da), **Î63** (recomand (a); termenul 31 dec), **Î64** ((b) trecut → M1 se ia),
   **Î65** (C6 și „gata” la M1; recomand (a)). Pe larg: `biblioteca/INTREBARI.md`. Î42 și Î51 le duce centrul lui Adrian.
