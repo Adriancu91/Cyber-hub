@@ -1,1 +1,1 @@
-ocupat · început 2026-12-27 14:08 · sarcina: verdictul probei GC (GC-1…5, CGQ-2′) pe cand-857g, C-210 A1 · estimat gata: 15:10
+liber · terminat 2026-12-27 14:13 (sesiunea 528) · următorul pas: V-ul tokenizerului de la Kronos (L-1); ZQ-1…3 la proba ZERO-ACC (reperul 98032138); predicția A3 înaintea probei; CGQ-1 / CGQ-3 la prima noapte cu cheia
