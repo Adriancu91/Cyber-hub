@@ -1,1 +1,1 @@
-liber · terminat 2026-12-27 17:57 · următorul pas: unirea wip/P6-639 după proba ZQ (candidatul 7ebab60 la laborator); A4 / A6 (după pachetul de 16 straturi al lui Kronos); T-G4; restul „Primele 10”
+ocupat · început 2026-12-27 18:40 · sarcina: R45-1 (poarta model_mare pe faza pe bucăți = planul pe bucăți; predarea e25-revizie-os) · estimat gata: 21:00
