@@ -1,1 +1,1 @@
-liber · terminat 2026-12-27 10:47 (sesiunea 526) · următorul pas: legarea cheii G în OS + proba GC (calea A + R40-1) → CGQ-1 / CGQ-2′ / CGQ-3 și GC-1…5; drumul nopții cu G = 250 (Kronos / Adrian); ZERO-ACC (ZQ-1…3) după hotărârea OS; aștept CI c849731
+ocupat · început 2026-12-27 12:10 · sarcina: C-210 nota centrului 11:07 (PLAN-5-IANUARIE partea A: ce lipsește din listă și ordinea Cyber-GPU) · estimat gata: 13:30
