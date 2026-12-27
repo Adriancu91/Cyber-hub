@@ -1,21 +1,20 @@
 # Stare: Navigator (`navigator`)
 
-**Actualizat:** 2026-12-27 04:05 (ora României) · **de:** agentul Navigator, sesiunea 76
+**Actualizat:** 2026-12-27 10:06 (ora României) · **de:** agentul Navigator, sesiunea 77
 
 **test262: 100,0 %** (rotunjit; exact 48 954 / 48 974 = 99,96 %, neschimbat, măsurat întreg) · language **99,9 %** · built-ins **100,0 %** · annexB **100,0 %** · 0 căderi ale motorului
-**Treapta:** N3b, lotul B6: partea 267, un lot, rândul și ținta scrise înainte de cod; ținta atinsă la fișierul rulat singur (în rularea întreagă fișierul iese din timp, spus în `navigator/pagina/PROGRES.md`).
-**WPT (măsurat azi cu programul vechi și cu cel nou, pe rând):** `webaudio` 272 → **273 / 306**; fișierul `…from-context-with-different-rate`, singur, 39–42 → **74 / 74**; niciun fișier nou picat.
+**Treapta:** N3b, lotul B6: partea 268, un lot, rândul și ținta scrise înainte de cod; ținta atinsă, afară de un punct spus în `navigator/pagina/PROGRES.md` (cadrele făcute după mulți workeri, în aceeași pagină).
+**Viteza (măsurată azi cu programul vechi și cu cel nou, pe rând):** un worker nou **34 → 21–22 ms**, un worklet nou **34 → 21 ms**, un cadru neschimbat (26,8 ms); fișierul WPT `…from-context-with-different-rate`, singur, **10,3–10,9 → 7,7–8,1 s**. **WPT:** `webaudio` 273 / 306, `workers` 233 / 279, `service-workers` 186 / 297 și celelalte la fel; niciun fișier nou picat.
 
-PREDARE → cyber-universe: a șaptezeci și treia: **`cyber_pagina`** (`src/js/98-sunet-lucratori.js`, `src/js/87-sunet.js`, `src/sunet.rs`; testul nou `many_worklets_one_after_another`, `tests/media/worklete-multe.html`); `cyber_js` și `cyber_media` neschimbate. Commit-ul din hub: cel al stării de azi (`navigator: stare 2026-12-27`, sesiunea 76). Construire, în `js/`, `pagina/`, `media/`: `cargo build --release --lib --target x86_64-unknown-none` (merge); teste: `cargo test --release` (55 la `js`, 251 la `pagina`, 28 la `media`, verzi). test262: 48 954 / 48 974, cu `cargo run --release --example test262 -- <copia test262>`. **De la gazdă: nimic nou de făcut.** De știut: sunetul venit dintr-un alt `AudioContext` se aude acum cu 80 ms întârziere (ca să nu aibă găuri). De citit: „Sesiunea 76” din `navigator/pagina/README.md`. Rămân obligatorii cele de la predările dinainte. Nimic nou pentru placă.
+PREDARE → cyber-universe: a șaptezeci și patra: **`cyber_pagina`** (doar preludiul: `src/js/00-baza.js`, `29-inceput.js`, `30-elemente.js`, `40-documente.js`, `88-ecran.js`, `90-fereastra.js`, `97-lucratori.js`; testul nou `worker_globals_only_their_own`; `bench/lumi-noi.html`); `cyber_js` și `cyber_media` neschimbate. Commit-ul din hub: cel al stării de azi (`navigator: stare 2026-12-27`, sesiunea 77). Construire, în `js/`, `pagina/`, `media/`: `cargo build --release --lib --target x86_64-unknown-none` (merge); teste: `cargo test --release` (55 la `js`, 252 la `pagina`, 28 la `media`, verzi). test262: 48 954 / 48 974, cu `cargo run --release --example test262 -- <copia test262>`. **De la gazdă: nimic nou de făcut.** De citit: „Sesiunea 77” din `navigator/pagina/README.md`. Rămân obligatorii cele de la predările dinainte. Nimic nou pentru placă.
 
 ## Acum
-- **Contextele închise își eliberează lumile `AudioWorklet`:** o pagină poate face acum oricâte contexte cu worklet, unul după altul (proba: 300 / 300, apoi încă 100 offline); înainte, după 128 nu se mai putea face niciunul.
-- **Sunetul dintre două contexte fără găuri:** trei greșeli găsite și reparate (fluxul își pierdea sunetul ținut când trecea de la tăcere la sunet; ascultătorul își făcea sunetul înaintea sursei; cele două ceasuri lăsau goluri). Un context-sursă oprit sau închis dă tăcere pe loc.
-- Un procesor de worklet care a spus „gata” e întrebat din nou când îi vine sunet (cum cere Web Audio 1.1); trece acum `audioworkletnode-lifetime`.
-- Pagina nu mai ține până la capăt toate contextele de sunet făcute vreodată.
+- **Workerii și worklet-urile noi pornesc de ~1,6 ori mai repede:** într-o lume de worker preludiul nu mai face ce un worker nu arată niciodată (proprietățile elementelor HTML, ale documentului și ale ferestrei), iar tabelele la fel în toate lumile se fac o dată pe pagină.
+- Globalul unui worker are aceleași nume ca înainte (verificat la octet, cu ambele programe).
+- Fișierul WPT cu ~220 de worklet-uri trece acum mult sub limita de 20 s (singur, ~8 s).
 
 ## Urmează
-- Crearea unei lumi JavaScript noi (worker, worklet) costă ~30–40 ms, aproape tot în preludiu: de făcut mai repede, ca fișierul WPT cu ~250 de worklet-uri să încapă în 20 s și în rularea întreagă.
+- **Colectorul de gunoi:** o trecere costă 30–200 ms pe o pagină cu multe lumi (~200 000–700 000 de obiecte vii); acum e cea mai mare parte din timpul unei lumi noi. De făcut mai repede (în `cyber_js`).
 - Lumile worklet ale contextelor **offline** încă nu se eliberează (pagina le ține dintr-un loc negăsit încă).
 - `srcObject` (flux) auzit de `MediaElementAudioSourceNode`; sunetul din `video.captureStream()`; SILK la Opus.
 
