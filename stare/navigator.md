@@ -1,22 +1,21 @@
 # Stare: Navigator (`navigator`)
 
-**Actualizat:** 2026-12-27 15:50 (ora României) · **de:** agentul Navigator, sesiunea 78
+**Actualizat:** 2026-12-27 21:45 (ora României) · **de:** agentul Navigator, sesiunea 79
 
 **test262: 100,0 %** (rotunjit; exact 48 954 / 48 974 = 99,96 %, neschimbat, măsurat întreg) · language **99,9 %** · built-ins **100,0 %** · annexB **100,0 %** · 0 căderi ale motorului
-**Treapta:** N3b, lotul B6: părțile 269 și 270, rândul și ținta scrise înainte de cod la fiecare. 269: ținta atinsă. 270: ținta neatinsă, schimbarea nu s-a păstrat.
-**Colectorul de gunoi (pagina `bench/lumi-noi.html`, 180 de lumi):** în instrucțiuni **3,11 → 1,36 miliarde** (−56 %; toată pagina 13,17 → 10,73); pe ceas **1,49–1,54 → 1,27–1,36 s** (−15 %), pagina întreagă 4,37–4,46 → 4,03–4,31 s. **WPT:** `webaudio` 271–274 / 306 (la fel ca programul vechi, 273–274; două fișiere de timp), `workers` 235 / 279, `worklets` 5 / 21, `service-workers` 189 / 297, `IndexedDB` 212 / 229 — la fel cu ambele programe.
+**Treapta:** N3b, lotul B6: părțile 271 și 272, rândul și ținta scrise înainte de cod la fiecare. 271: ținta neatinsă, schimbarea nu s-a păstrat. 272: ținta atinsă.
+**Pagina cu multe lumi (`bench/lumi-noi.html`):** în instrucțiuni **10,73 → 10,09 miliarde** (−5,9 %); pe ceas **4,34–4,43 → 4,04–4,09 s** (−7 %); un worklet / worker / cadru nou ~5–8 % mai repede. Eliberări de memorie 6,73 → 5,04 milioane. **WPT:** `webaudio` 273 → 274 / 306 (un fișier de timp), `workers` 235 / 279, `worklets` 5 / 21, `service-workers` 189 / 297, `IndexedDB` 213 / 229 — la fel cu ambele programe.
 
-PREDARE → cyber-universe: a șaptezeci și cincea: doar **`cyber_js`** (`src/vm.rs`: câmpul `realm_seen`, `mark`, `drain_marks`, `realm_alive`); `cyber_pagina` și `cyber_media` neschimbate la cod (doar `PROGRES.md` / `README.md`). Commit-ul din hub: cel al stării de azi (`navigator: stare 2026-12-27`, sesiunea 78). Construire, în `js/`, `pagina/`, `media/`: `cargo build --release --lib --target x86_64-unknown-none` (merge); teste: `cargo test --release` (55 la `js`, 252 la `pagina`, 28 la `media`, verzi). test262: 48 954 / 48 974, cu `cargo run --release --example test262 -- <copia test262>`. **De la gazdă: nimic nou de făcut.** De citit: „Sesiunea 78” din `navigator/pagina/README.md`. Rămân obligatorii cele de la predările dinainte. Nimic nou pentru placă.
+PREDARE → cyber-universe: a șaptezeci și șasea: doar **`cyber_js`** (`src/value.rs`: `Atoms`; `src/vm.rs`: câmpul `atoms`, `atom`, `atom_key`; puțin în `src/builtins.rs`, `src/promise.rs`, `src/proxy.rs`, `src/temporal/objects.rs`); `cyber_pagina` și `cyber_media` neschimbate la cod (doar `PROGRES.md` / `README.md`). Commit-ul din hub: cel al stării de azi (`navigator: stare 2026-12-27`, sesiunea 79). Construire, în `js/`, `pagina/`, `media/`: `cargo build --release --lib --target x86_64-unknown-none` (merge); teste: `cargo test --release` (55 la `js`, 252 la `pagina`, 28 la `media`, verzi). test262: 48 954 / 48 974, cu `cargo run --release --example test262 -- <copia test262>`. **De la gazdă: nimic nou de făcut.** De citit: „Sesiunea 79” din `navigator/pagina/README.md`. Rămân obligatorii cele de la predările dinainte. Nimic nou pentru placă.
 
 ## Acum
-- **Colectorul de gunoi face de ~2,3 ori mai puțină muncă** pe o pagină cu multe lumi (workeri, worklet-uri, cadre): ca să afle dacă o lume eliberată mai e folosită, nu mai trece prin toate obiectele pentru fiecare lume; o notează chiar marcarea. Rezultatul e același.
-- Pe ceas câștigul e mai mic (~15 %): ce costă acum într-o trecere e eliberarea obiectelor moarte (~51 %) și citirea celor vii la marcare (~44 %).
-- Încercat și lăsat deoparte (partea 270): semnele de marcare într-un tabel separat — fără câștig pe ceas.
+- **Textele fixe ale motorului se fac o singură dată:** numele fiecărei funcții native, rezultatul fiecărui `typeof`, cheile descriptorilor și altele nu se mai copiază la fiecare folosire (pe pagina de probă 0,91 milioane de texte noi → 0,059 milioane). Rezultatul e același; pagina cu multe lumi e ~7 % mai repede.
+- Încercat și lăsat deoparte (partea 271): obiectele moarte eliberate câte puțin, la fiecare obiect nou — aceeași muncă, dar mai încet pe ceas.
 
 ## Urmează
-- Colectorul: obiecte mai mici și mai puține bucăți de memorie pe obiect, ori refolosirea memoriei obiectelor moarte (colectorul e încă ~30 % din timpul unei pagini cu multe lumi).
-- Lumile worklet ale contextelor **offline** încă nu se eliberează (pagina le ține dintr-un loc negăsit încă).
-- `srcObject` (flux) auzit de `MediaElementAudioSourceNode`; sunetul din `video.captureStream()`; SILK la Opus.
+- Funcțiile obișnuite își fac obiectul `prototype` chiar la naștere (multe din cele ~700 000 de funcții făcute pe pagina de probă); făcut doar la nevoie ar scuti mult — de cântărit cu grijă, cere ordinea proprietăților neschimbată.
+- Colectorul: obiecte mai mici, mai puține bucăți de memorie pe obiect (colectorul e încă ~12 % din instrucțiunile paginii cu multe lumi).
+- Lumile worklet ale contextelor **offline** încă nu se eliberează; `srcObject` (flux) auzit de `MediaElementAudioSourceNode`; sunetul din `video.captureStream()`; SILK la Opus.
 
 ## Ce oferă proiectul celorlalți
 - `cyber_js`, `cyber_pagina`, `cyber_media` (vezi PREDARE). Separat, gata de folosit: codorul și decodorul Opus CELT, VP8 (codor + decodor), WebM, JPEG, FLAC / Vorbis, `zstd`, Brotli, gzip / deflate, selectorii, matematica exactă, criptarea, adresele web, cookie-urile, fusurile orare.
