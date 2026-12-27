@@ -33,6 +33,14 @@
 //! - **G8c** de la titlul indicelui de la sfârșit (`INDEX`) până la capăt, totul iese; **G15** paragrafele scurte care
 //!   nu sunt text (rânduri de cuprins sau de indice, un număr singur, „By G. Name”, o bucată începută cu literă mică) ies;
 //! - **G16** (`--g16`, oprită implicit): titlul gol al unei liste de desene și trimiterile de bibliografie scurte ies;
+//! - **G17** (`--g17`, oprită implicit; proba treptelor 6 și 7 din 27 dec): (a) semnele de scriere îngroșată `+…+` și
+//!   `~…~` se scot (cuvântul rămâne); (b) blocul-listă cu rânduri scurte care încep cu un număr (lista desenelor, a
+//!   paginilor) iese; (c) reclamele editurii (șiruri de cel puțin 3 paragrafe cu preț, format `8vo` sau „By NUME”) ies,
+//!   iar în a doua jumătate a cărții un astfel de șir taie tot până la capăt (catalogul editurii); (d) paragraful cu o
+//!   adresă de e-mail sau „Transcribed from …” (nota unui voluntar) iese; (e) semnele de pagină `{123}` se scot;
+//!   (f) trimiterile scurte la planșe (`(Plate XVII.)`, `pl. 70`) și notele de bibliografie de la sfârșit (`[79]Bulletin …`)
+//!   ies; (g) paragraful cu multe cuvinte franceze (cărțile vechi de conversație în două limbi) iese, iar cartea în care
+//!   ele au cel puțin un sfert din cuvinte iese întreagă;
 //! - **G14** semnele de pagină ale fișierelor vechi (`<p 37>`) ies, cu lipirea cuvântului rupt în jurul lor;
 //! - **G12** paragraful care anunță un tabel sau un desen scos (se termină în `:` sau fără semn de sfârșit) iese;
 //! - **G13** paragraful care trimite la un desen (`the diagram`, `in the illustration`; **G13b** „Diagram” cu literă
@@ -68,6 +76,13 @@ pub struct Num {
     pub g8c_indice_final: usize,
     pub g15_scurte: usize,
     pub g16_resturi: usize,
+    pub g17_marcaj: usize,
+    pub g17_liste: usize,
+    pub g17_reclame: usize,
+    pub g17_voluntari: usize,
+    pub g17_trimiteri: usize,
+    pub g17_franceza: usize,
+    pub g17_carti_franceza: usize,
 }
 
 impl Num {
@@ -81,6 +96,7 @@ impl Num {
         self.g7e_transliterari += o.g7e_transliterari; self.g14_semne_pagina += o.g14_semne_pagina;
         self.g7g_note_margine += o.g7g_note_margine;
         self.g8c_indice_final += o.g8c_indice_final; self.g15_scurte += o.g15_scurte; self.g16_resturi += o.g16_resturi;
+        self.g17_marcaj += o.g17_marcaj; self.g17_liste += o.g17_liste; self.g17_reclame += o.g17_reclame; self.g17_voluntari += o.g17_voluntari; self.g17_trimiteri += o.g17_trimiteri; self.g17_franceza += o.g17_franceza; self.g17_carti_franceza += o.g17_carti_franceza;
     }
 }
 
@@ -475,6 +491,170 @@ pub fn g16_rest(p: &str) -> bool {
     puncte >= 3 && !verb
 }
 
+/// **G17a**: scoate semnele `+…+` și `~…~` (îngroșat, litere mici-mari) din fișierele vechi. Perechea se scoate doar
+/// când semnul de deschidere stă la început de cuvânt (după început, spațiu, `(` sau ghilimele) și e urmat de o literă
+/// sau cifră, iar cel de închidere vine după o literă, cifră sau `.` și e urmat de sfârșit, spațiu sau punctuație; între
+/// ele cel mult 8 cuvinte și niciun alt semn la fel — `2+2`, `a + b` și `~ 5` rămân. Întoarce textul și câte perechi.
+pub fn g17_marcaj(p: &str) -> (String, usize) {
+    let c: Vec<char> = p.chars().collect();
+    let mut o = String::new(); let mut i = 0; let mut n = 0;
+    while i < c.len() {
+        let m = c[i];
+        if (m == '+' || m == '~') && (i == 0 || c[i - 1].is_whitespace() || matches!(c[i - 1], '(' | '"' | '“' | '\'' | '‘' | '[')) && i + 1 < c.len() && c[i + 1].is_alphanumeric() {
+            let mut j = i + 1; let mut gasit = None;
+            while j < c.len() && c[j] != '\n' {
+                if c[j] == m { gasit = Some(j); break; }
+                j += 1;
+            }
+            if let Some(j) = gasit {
+                let inainte = c[j - 1];
+                let dupa = if j + 1 < c.len() { c[j + 1] } else { ' ' };
+                let interior: String = c[i + 1..j].iter().collect();
+                if (inainte.is_alphanumeric() || inainte == '.') && (dupa.is_whitespace() || matches!(dupa, '.' | ',' | ';' | ':' | ')' | '!' | '?' | '"' | '”' | '\'' | '’' | ']' | '-' | '—'))
+                    && interior.split_whitespace().count() <= 8 {
+                    o.push_str(&interior); n += 1; i = j + 1; continue;
+                }
+            }
+        }
+        o.push(m); i += 1;
+    }
+    (o, n)
+}
+
+/// **G17b**: blocul (încă nelipit) e o listă numerotată: cel puțin 5 rânduri, iar cel puțin 7 din 10 încep cu un număr
+/// urmat de spațiu, virgulă sau punct și au cel mult 12 cuvinte (lista desenelor, a portretelor, a paginilor).
+pub fn g17_lista(b: &str) -> bool {
+    let r: Vec<&str> = b.lines().map(|l| l.trim()).filter(|l| !l.is_empty()).collect();
+    if r.len() < 5 { return false; }
+    let nr = r.iter().filter(|l| {
+        let k = l.chars().take_while(|c| c.is_ascii_digit()).count();
+        k > 0 && l[k..].chars().next().map(|c| c == ' ' || c == ',' || c == '.').unwrap_or(false) && cuvinte(l) <= 12
+    }).count();
+    nr * 10 >= r.len() * 7
+}
+
+fn e_bani(w: &str) -> bool {
+    let x = w.trim_matches(|c: char| matches!(c, ',' | ';' | ')' | '(' | '.'));
+    let k = x.chars().take_while(|c| c.is_ascii_digit()).count();
+    (x.starts_with('$') && x.len() > 1 && x[1..].chars().next().map(|c| c.is_ascii_digit()).unwrap_or(false))
+        || (k > 0 && matches!(&x[k..], "s" | "d" | "s." | "d." | "/-" | "/"))
+}
+
+/// **G17c**, felul paragrafului: 2 = reclamă sigură (preț, format de tipar, „By NUME” scurt), 1 = poate fi din reclamă
+/// (titlu scris tot cu majuscule, părere de ziar scurtă terminată în `--Nume.`), 0 = text.
+pub fn g17_fel_reclama(p: &str) -> u8 {
+    let w: Vec<&str> = p.split_whitespace().collect();
+    let n = w.len();
+    if n == 0 { return 0; }
+    let pret = w.iter().enumerate().any(|(i, x)| { let y = x.trim_matches(|c: char| !c.is_alphabetic()); (y == "Price" || y == "price" || y == "PRICE") && w[i + 1..].iter().take(3).any(|z| e_bani(z)) });
+    let format = w.iter().any(|x| { let y = x.trim_matches(|c: char| matches!(c, ',' | ';' | '.' | ')' | '(')); matches!(y, "8vo" | "12mo" | "16mo" | "18mo" | "24mo" | "32mo" | "4to" | "Folio" | "fcap" | "Fcap") });
+    let by_nume = n <= 30 && w.iter().enumerate().any(|(i, x)| (*x == "By" || *x == "BY") && i + 1 < n && {
+        let y = w[i + 1].trim_matches(|c: char| !c.is_alphabetic());
+        y.chars().count() >= 2 && y.chars().all(|c| c.is_uppercase()) && y != "I" });
+    let autorul = n <= 40 && (p.contains("By the Author of") || p.contains("BY THE AUTHOR OF") || p.contains("By the author of"));
+    if (pret && n <= 60) || (format && n <= 60) || by_nume || autorul { return 2; }
+    let litere: Vec<char> = p.chars().filter(|c| c.is_alphabetic()).collect();
+    let mari = litere.iter().filter(|c| c.is_uppercase()).count();
+    if n <= 40 && litere.len() >= 6 && mari * 10 >= litere.len() * 9 { return 1; }
+    let t = p.trim_end();
+    if n <= 80 && t.ends_with('.') {
+        if let Some(k) = t.rfind("--").or_else(|| t.rfind('—')) {
+            let coada = t[k..].trim_start_matches('-').trim_start_matches('—').trim_end_matches('.');
+            if !coada.is_empty() && coada.split_whitespace().count() <= 4 && coada.chars().next().map(|c| c.is_uppercase()).unwrap_or(false) { return 1; }
+        }
+    }
+    0
+}
+
+/// **G17c**: șirurile de paragrafe de reclamă (fel 1 sau 2, unul după altul) cu cel puțin 3 paragrafe de fel 2 ies
+/// întregi; un astfel de șir care începe în a doua jumătate a cărții (socotită în cuvinte) e catalogul editurii și
+/// iese cu tot ce urmează după el. Întoarce paragrafele rămase și câte au ieșit.
+pub fn g17_reclame(ps: Vec<String>) -> (Vec<String>, usize) {
+    let f: Vec<u8> = ps.iter().map(|p| g17_fel_reclama(p)).collect();
+    // câte cuvinte are cartea înaintea fiecărui paragraf (locul în carte se socotește în cuvinte, nu în paragrafe)
+    let mut inainte = Vec::with_capacity(ps.len()); let mut total = 0usize;
+    for p in &ps { inainte.push(total); total += cuvinte(p); }
+    let mut afara = alloc::vec![false; ps.len()];
+    let mut i = 0;
+    while i < ps.len() {
+        if f[i] == 0 { i += 1; continue; }
+        let mut j = i; let mut sigure = 0;
+        while j < ps.len() && f[j] > 0 { if f[j] == 2 { sigure += 1; } j += 1; }
+        if sigure >= 3 {
+            // în a doua jumătate a cărții, un astfel de șir e începutul catalogului editurii: iese tot până la capăt
+            let pana = if 2 * inainte[i] >= total { ps.len() } else { j };
+            for k in i..pana { afara[k] = true; }
+            if pana == ps.len() { break; }
+        }
+        i = j;
+    }
+    let n = afara.iter().filter(|x| **x).count();
+    (ps.into_iter().zip(afara).filter(|(_, a)| !*a).map(|(p, _)| p).collect(), n)
+}
+
+/// **G17d**: paragraful cu o adresă de e-mail (`nume@loc.ro`) sau care începe cu „Transcribed from” / „This etext was”
+/// (nota unui voluntar, cu numele lui) iese: date despre oameni, scrise azi.
+pub fn g17_voluntar(p: &str) -> bool {
+    let t = p.trim_start();
+    if t.starts_with("Transcribed from") || t.starts_with("This etext was") || t.starts_with("This eBook was") { return true; }
+    p.split_whitespace().any(|w| {
+        let w = w.trim_matches(|c: char| matches!(c, '(' | ')' | '<' | '>' | ',' | ';' | '.' | '[' | ']' | '"'));
+        match w.find('@') { Some(k) => k > 0 && w[k + 1..].contains('.') && w[k + 1..].chars().next().map(|c| c.is_alphanumeric()).unwrap_or(false), None => false }
+    })
+}
+
+/// **G17e**: scoate semnele de pagină `{123}` (cifre între acolade) din text.
+pub fn g17_pagini(p: &str) -> (String, usize) {
+    let c: Vec<char> = p.chars().collect();
+    let mut o = String::new(); let mut i = 0; let mut n = 0;
+    while i < c.len() {
+        if c[i] == '{' {
+            let mut j = i + 1;
+            while j < c.len() && c[j].is_ascii_digit() { j += 1; }
+            if j > i + 1 && j < c.len() && c[j] == '}' { n += 1; i = j + 1; continue; }
+        }
+        o.push(c[i]); i += 1;
+    }
+    (o, n)
+}
+
+fn e_roman_sau_cifra(w: &str) -> bool {
+    let w = w.trim_matches(|c: char| matches!(c, '.' | ')' | '(' | ',' | ':'));
+    !w.is_empty() && (w.chars().all(|c| c.is_ascii_digit()) || w.chars().all(|c| matches!(c, 'I' | 'V' | 'X' | 'L' | 'C')))
+}
+
+/// **G17f**: (1) paragraful care e doar trimiterea la o planșă (`(Plate XVII.)`, `PLATE XVII.`, `Plate 3`); (2) trimiterea
+/// scurtă de bibliografie cu `pl.` + cifră (ca G16 cu `p.`: cel puțin trei cuvinte terminate în punct, niciun verb de
+/// legătură); (3) nota de la sfârșit lipită de numărul ei (`[79]Bulletin …`), sub 40 de cuvinte, fără verb de legătură.
+pub fn g17_trimitere(p: &str) -> bool {
+    let w: Vec<&str> = p.split_whitespace().collect();
+    if w.is_empty() { return false; }
+    let verb = w.iter().any(|x| { let y = x.trim_matches(|c: char| !c.is_alphabetic()); matches!(y, "is" | "was" | "are" | "were" | "has" | "have" | "had") });
+    let w0 = w[0].trim_start_matches('(');
+    if w.len() <= 3 && (w0 == "Plate" || w0 == "PLATE" || w0 == "Plates" || w0 == "PLATES") && w.len() >= 2 && e_roman_sau_cifra(w[1]) { return true; }
+    if w.len() < 25 && !verb {
+        let pl = (0..w.len()).any(|i| (w[i] == "pl." || w[i] == "Pl." || w[i] == "pls.") && i + 1 < w.len() && w[i + 1].chars().next().map(|c| c.is_ascii_digit()).unwrap_or(false));
+        if pl && w.iter().filter(|x| x.ends_with('.')).count() >= 3 { return true; }
+    }
+    let t = p.trim_start();
+    if t.starts_with('[') && w.len() < 40 && !verb {
+        let k = t[1..].chars().take_while(|c| c.is_ascii_digit()).count();
+        if k > 0 && t[1 + k..].starts_with(']') && t[2 + k..].chars().next().map(|c| !c.is_whitespace()).unwrap_or(false) { return true; }
+    }
+    false
+}
+
+const FRANCEZE: &[&str] = &["le", "la", "les", "de", "du", "des", "et", "est", "il", "ils", "ne", "que", "qui", "en", "ung", "une", "un", "pour", "sont", "au", "aux", "je", "vous", "nous", "estoit", "sur", "dans", "avec", "ou", "mais", "pas", "ce", "cette", "sa", "ses"];
+
+/// **G17g**: paragraful de cel puțin 15 cuvinte în care cel puțin 12 % din cuvinte sunt cuvinte mărunte franceze
+/// (`le`, `et`, `est`, `qui` …) iese: cărțile vechi de conversație în două limbi, citatele lungi în franceză.
+pub fn g17_franceza(p: &str) -> bool {
+    let w: Vec<String> = p.split_whitespace().map(|x| x.trim_matches(|c: char| !c.is_alphabetic()).to_lowercase()).filter(|x| !x.is_empty()).collect();
+    if w.len() < 15 { return false; }
+    let f = w.iter().filter(|x| FRANCEZE.contains(&x.as_str())).count();
+    f * 100 >= w.len() * 12
+}
+
 /// O carte întreagă → paragrafele păstrate (fără G9, care se face peste toate cărțile, în program).
 pub fn carte(text: &str) -> (Vec<String>, Num) { carte_cu(text, false) }
 
@@ -482,7 +662,10 @@ pub fn carte(text: &str) -> (Vec<String>, Num) { carte_cu(text, false) }
 pub fn carte_cu(text: &str, g13_strans: bool) -> (Vec<String>, Num) { carte_cu2(text, g13_strans, false) }
 
 /// Ca [`carte_cu`]; `g16` = și regula G16 (oprită implicit).
-pub fn carte_cu2(text: &str, g13_strans: bool, g16: bool) -> (Vec<String>, Num) {
+pub fn carte_cu2(text: &str, g13_strans: bool, g16: bool) -> (Vec<String>, Num) { carte_cu3(text, g13_strans, g16, false) }
+
+/// Ca [`carte_cu2`]; `g17` = și regula G17 (oprită implicit).
+pub fn carte_cu3(text: &str, g13_strans: bool, g16: bool, g17: bool) -> (Vec<String>, Num) {
     let mut n = Num::default();
     let r = match corp(text) { Some(r) => r, None => { n.fara_semne = 1; return (Vec::new(), n); } };
     let mut tot = r.join("\n");
@@ -500,6 +683,7 @@ pub fn carte_cu2(text: &str, g13_strans: bool, g16: bool) -> (Vec<String>, Num) 
     // `ultim_pus`: paragraful de dinainte a intrat chiar acum (pentru G12)
     let mut ultim_pus = false;
     let mut in_indice = false;
+    let mut fr_cuv = 0usize;
     for b in tot.split("\n\n") {
         if b.trim().is_empty() { continue; }
         let t = b.trim();
@@ -522,6 +706,7 @@ pub fn carte_cu2(text: &str, g13_strans: bool, g16: bool) -> (Vec<String>, Num) 
         if e_despartitor(b) { n.g6_despartitoare += 1; continue; }
         if e_tabel(b) { n.g4_tabele += 1; continue; }
         if e_cuprins(b) { n.g8_cuprins_index += 1; continue; }
+        if g17 && g17_lista(b) { n.g17_liste += 1; continue; }
         let b2 = match nota(b) { Some(x) => { n.g7_note += 1; x } None => String::from(b) };
         let (b3, sn) = scoate_semne_nota(&b2);
         n.g7_semne_nota += sn;
@@ -529,13 +714,23 @@ pub fn carte_cu2(text: &str, g13_strans: bool, g16: bool) -> (Vec<String>, Num) 
         n.g14_semne_pagina += sp;
         let b4 = scoate_inclinat(&b3);
         let (p, vers) = lipeste(&b4);
+        let p = if g17 { let (q, k) = g17_marcaj(&p); n.g17_marcaj += k; let (q, k) = g17_pagini(&q); n.g14_semne_pagina += k; String::from(q.trim()) } else { p };
         let p = paranteze_rupte(&p);
         if transliterare(&p) { n.g7e_transliterari += 1; continue; }
         if vers { n.g3_versuri += 1; }
         if !p.is_empty() && (if g13_strans { trimite_la_desen_strans(&p) } else { trimite_la_desen(&p) }) { n.g13_trimite_la_desen += 1; continue; }
         if !p.is_empty() && scurt_fara_text(&p) { n.g15_scurte += 1; continue; }
         if g16 && !p.is_empty() && g16_rest(&p) { n.g16_resturi += 1; continue; }
+        if g17 && !p.is_empty() && g17_voluntar(&p) { n.g17_voluntari += 1; continue; }
+        if g17 && !p.is_empty() && g17_trimitere(&p) { n.g17_trimiteri += 1; continue; }
+        if g17 && !p.is_empty() && g17_franceza(&p) { n.g17_franceza += 1; fr_cuv += cuvinte(&p); continue; }
         if !p.is_empty() { out.push(p); ultim_pus = true; }
+    }
+    if g17 {
+        // G17g pe carte: dacă paragrafele franceze au cel puțin un sfert din cuvinte, cartea e în două limbi și iese întreagă
+        let ramase: usize = out.iter().map(|p| cuvinte(p)).sum();
+        if fr_cuv > 0 && fr_cuv * 4 >= fr_cuv + ramase { n.g17_carti_franceza = 1; return (Vec::new(), n); }
+        let (o, k) = g17_reclame(out); n.g17_reclame = k; return (o, n);
     }
     (out, n)
 }

@@ -709,3 +709,14 @@ cea a Laboratorului. **Recomand da la toate trei.**
 aprobarea din 25 dec 09:47 — și e ultima copie de felul ei. **Variante:** (a) Adrian dă „da” înainte de 1 ianuarie;
 Laboratorul o aduce în fereastră, o pune deoparte (doar sumele în hub), iar raftul îl fac după 5 ianuarie; (b) nu se ia
 (pierdem singurele discuții libere în română dincolo de Oracol și Cafenea). **Recomand (a).**
+
+## Î61 (aprobare, punctele 5 și 7) — Gutenberg EN, treptele 6 și 7: rețeta G4 și regula nouă G17
+Rețeta `retete/gutenberg-en/RETETA-T6T7.md`; fișa `rafturi/gutenberg-en.md` §7. **1.429 de cărți** (științe și scris,
+lista din 25 dec, Î43 deja aplicat), **~0,52 GB** (SOCOTIT), **~72 mil. de cuvinte** (SOCOTIT; plaja 60–85 mil.).
+Proba 3 pe cărțile aduse de mine: **28 / 30**, după regula nouă **G17** (oprită implicit; scoate doar marcaj, liste,
+reclame, note de voluntari, trimiteri la planșe, paragrafe franceze — nimic rescris; −2,5 % din cuvinte, verificat
+30 / 30 pe ce scoate). **Cer:** (1) verificarea rețetei și trimiterea ei la Laborator, ca descărcare publică sub 1 GB
+cu licența citită (aprobarea lui Adrian din 25 dec 09:47); (2) la sumele Laboratorului (rețeta §4: cele 28 de fișiere și
+cele două sume ale probei, apoi plaja), „gata” → `PREDARE → kronos`, raft „științe și scris (en, vechi)”, cu anul morții
+autorului la fiecare carte („niciodată știința de azi”, Î43 b). **Recomand da la amândouă.** Treapta 11 (literatura,
+~1,5 mld. de cuvinte, peste 5 GB) rămâne pentru Adrian (punctul 7), în felii.

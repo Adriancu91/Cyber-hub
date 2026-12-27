@@ -1,9 +1,9 @@
-//! `gutenberg_text --iesire <dosar> --sursa <nume> --licenta <text> [--min-cuvinte N] [--min-paragraf N] [--g13-strans] [--g16] <fișiere…>`
+//! `gutenberg_text --iesire <dosar> --sursa <nume> --licenta <text> [--min-cuvinte N] [--min-paragraf N] [--g13-strans] [--g16] [--g17] <fișiere…>`
 //!
 //! Fișierele se dau **în ordinea de întâietate** (G9: la două ediții ale aceleiași cărți rămâne cea dată prima).
 //! Scrie în `<dosar>`: `texte.jsonl` (un rând pe carte: `id`, `sursa`, `licenta`, `cuvinte`, `text`) și
 //! `numaratori.json` (doar cifre). Doar `numaratori.json` merge în hub; textele rămân lângă date (pe TUF).
-use gutenberg_text::{amprente, carte_cu2, cuvinte, json_sir, Num};
+use gutenberg_text::{amprente, carte_cu3, cuvinte, json_sir, Num};
 use std::collections::HashSet;
 use std::fs;
 use std::io::Write;
@@ -12,7 +12,7 @@ use std::path::Path;
 fn main() {
     let a: Vec<String> = std::env::args().skip(1).collect();
     let mut iesire = None; let mut sursa = String::from("gutenberg"); let mut licenta = String::new();
-    let mut min_cuv = 2000usize; let mut min_par = 1usize; let mut fisiere = Vec::new(); let mut g13_strans = false; let mut g16 = false;
+    let mut min_cuv = 2000usize; let mut min_par = 1usize; let mut fisiere = Vec::new(); let mut g13_strans = false; let mut g16 = false; let mut g17 = false;
     let mut i = 0;
     while i < a.len() {
         match a[i].as_str() {
@@ -22,6 +22,7 @@ fn main() {
             "--min-cuvinte" => { min_cuv = a[i + 1].parse().expect("--min-cuvinte"); i += 2; }
             "--g13-strans" => { g13_strans = true; i += 1; }
             "--g16" => { g16 = true; i += 1; }
+            "--g17" => { g17 = true; i += 1; }
             "--min-paragraf" => { min_par = a[i + 1].parse().expect("--min-paragraf"); i += 2; }
             _ => { fisiere.push(a[i].clone()); i += 1; }
         }
@@ -40,7 +41,7 @@ fn main() {
         let b = match fs::read(f) { Ok(b) => b, Err(_) => { necitite += 1; continue; } };
         let text = gutenberg_text::decodeaza(&b);
         let id = Path::new(f).file_stem().unwrap().to_string_lossy().split('-').next().unwrap().to_string();
-        let (pars, mut n) = carte_cu2(&text, g13_strans, g16);
+        let (pars, mut n) = carte_cu3(&text, g13_strans, g16, g17);
         let c_carte: usize = pars.iter().map(|p| cuvinte(p)).sum();
         cuv_in += c_carte;
         // G9: dublurile (în ordinea dată)
@@ -59,6 +60,7 @@ fn main() {
         let am: HashSet<u64> = amprente(&pastrate.join("\n")).into_iter().collect();
         let comune = am.iter().filter(|h| ampr_vazute.contains(h)).count();
         if !am.is_empty() && comune * 2 > am.len() { dubluri_g9b += 1; ids_afara.push(alloc_fmt(&id, "dublura-g9b")); continue; }
+        if n.g17_carti_franceza > 0 { ids_afara.push(alloc_fmt(&id, "doua-limbi-g17g")); continue; }
         if c < min_cuv { prea_scurte += 1; ids_afara.push(alloc_fmt(&id, "prea-scurta")); continue; }
         for p in noi { vazute.insert(p); }
         ampr_vazute.extend(am);
@@ -72,6 +74,7 @@ fn main() {
         json_sir(&sursa), fisiere.len(), necitite, intra, tot.fara_semne, dubluri_carti, dubluri_g9b, prea_scurte, min_cuv, cuv_in, cuv_intra, par_intra,
         tot.blocuri, tot.g2_voluntari, tot.g3_versuri, tot.g4_tabele, tot.g6_despartitoare, tot.g7_ilustratii, tot.g7_note,
         tot.g7_semne_nota, tot.g8_cuprins_index, tot.g9_dubluri, tot.g0_ghilimele_vechi, tot.g12_anunta_desen, tot.g13_trimite_la_desen, tot.g7e_transliterari, tot.g14_semne_pagina, tot.g7g_note_margine, tot.g8c_indice_final, tot.g15_scurte, tot.g16_resturi, afara.join(","));
+    let num = if g17 { format!("{},\"g17_marcaj\":{},\"g17_liste\":{},\"g17_reclame\":{},\"g17_voluntari\":{},\"g17_trimiteri\":{},\"g17_franceza\":{},\"g17_carti_franceza\":{}}}\n", num.trim_end().trim_end_matches('}'), tot.g17_marcaj, tot.g17_liste, tot.g17_reclame, tot.g17_voluntari, tot.g17_trimiteri, tot.g17_franceza, tot.g17_carti_franceza) } else { num };
     fs::write(Path::new(&iesire).join("numaratori.json"), &num).expect("numaratori.json");
     print!("{}", num);
 }

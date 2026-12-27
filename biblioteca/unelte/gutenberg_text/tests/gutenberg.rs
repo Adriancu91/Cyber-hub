@@ -114,3 +114,49 @@ fn g16_resturi() {
     assert_eq!(p1, vec![String::from("A plain sentence of text stays here.")]);
     assert!(p0.len() >= 2);
 }
+
+#[test]
+fn g17_marcaj_reclame_liste() {
+    // inventat de noi
+    assert_eq!(g17_marcaj("The +nominative case+ is used. +88.+ Then 2+2 and a + b."), (String::from("The nominative case is used. 88. Then 2+2 and a + b."), 2));
+    assert_eq!(g17_marcaj("~Un titlu.~ By ION POP."), (String::from("Un titlu. By ION POP."), 1));
+    assert_eq!(g17_marcaj("about ~ 5 or ~5 miles"), (String::from("about ~ 5 or ~5 miles"), 0));
+    assert!(g17_lista("1 Primul nume\n2 Al doilea\n3 Al treilea\n4 Al patrulea\n5 Al cincilea\n6 Al saselea"));
+    assert!(!g17_lista("10. A long sentence that wraps over the line and goes\non with more words here and there and so\non, until 11. Another one ends."));
+    let ps: Vec<String> = ["A real paragraph of text that says something useful about the world.", "UN TITLU DE CARTE", "By ION POPESCU.", "Crown 8vo. cloth, Price 3s. 6d.", "\"A charming book.\"--Times.", "~Alt titlu~ By VASILE ION.", "Back to the real text, which stays."].iter().map(|s| String::from(*s)).collect();
+    let (o, k) = g17_reclame(ps);
+    assert_eq!(k, 5);
+    assert_eq!(o.len(), 2);
+    // fără --g17, ieșirea e aceeași ca înainte
+    let t = decodeaza(CARTE.as_bytes());
+    assert_eq!(carte_cu3(&t, false, false, false), carte(&t));
+}
+
+#[test]
+fn g17_catalog_si_voluntari() {
+    // inventat de noi: catalogul editurii în a doua jumătate taie tot până la capăt
+    let mut ps: Vec<String> = (0..6).map(|i| alloc_text(i)).collect();
+    for s in ["~Un titlu~ By ION POP.", "Crown 8vo, cloth, 3s. 6d.", "~Alt titlu~ By VASILE ION.", "O descriere lungă a cărții care nu are niciun semn de reclamă în ea și merge mai departe cu vorbe.", "~Al treilea~ By ANA POP."] { ps.push(String::from(s)); }
+    let (o, k) = g17_reclame(ps);
+    assert_eq!((o.len(), k), (6, 5));
+    assert!(g17_voluntar("Transcribed from the 1846 edition by Cineva."));
+    assert!(g17_voluntar("Scrie la cineva@exemplu.ro pentru greseli."));
+    assert!(!g17_voluntar("The sign @ is used in old accounts, at 3s. each."));
+}
+
+fn alloc_text(i: usize) -> String { format!("Paragraful {} al cărții, cu text adevărat despre plante și animale.", i) }
+
+#[test]
+fn g17_pagini_trimiteri_franceza() {
+    // inventat de noi
+    assert_eq!(g17_pagini("on the rocks. {280}During the night"), (String::from("on the rocks. During the night"), 1));
+    assert_eq!(g17_pagini("the set {a, b} and {12 x}"), (String::from("the set {a, b} and {12 x}"), 0));
+    assert!(g17_trimitere("(Plate XVII.)"));
+    assert!(g17_trimitere("PLATE 3."));
+    assert!(g17_trimitere("Simia rara, male; F. Cuv., Hist. Nat., pl. 70."));
+    assert!(g17_trimitere("[79]Buletinul 513, Ministerul Agriculturii."));
+    assert!(!g17_trimitere("[12] This note was written by the author himself."));
+    assert!(!g17_trimitere("The plate is broken."));
+    assert!(g17_franceza("Je croy quil me doibt ce que il est et le roy de la terre et ses gens sont la bas ou il va."));
+    assert!(!g17_franceza("The sailor came back to the harbour with his friends, and they sang all the night long by the fire."));
+}

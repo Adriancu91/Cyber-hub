@@ -96,3 +96,27 @@ text adevărat, dar vechi — de ținut minte pentru treapta 7. **27/30 = 9/10:*
 - G0c (marcajul `~…~`) și rețeta de aducere pe TUF (peste 5 GB → aprobare, punctul 7),
   în felii: întâi treapta 6 și 7 (mici), apoi literatura.
 - Ordinea de citire pentru cititori: treapta 7 întreagă (183 de cărți), treapta 6 întreagă; literatura doar pe probă.
+
+## 7. Treptele 6 și 7: rețeta G4 și trei probe de text (tura a treizecea, 27 dec 2026, 12:45–13:05)
+Rețeta: `retete/gutenberg-en/RETETA-T6T7.md` (1.429 de cărți, ~0,52 GB SOCOTIT). Proba: 30 de cărți alese la întâmplare
+din listă (sămânța 20261227; `retete/gutenberg-en/t6t7/proba-30-alese.tsv`), aduse aici din oglinda oficială, câte una la
+2 s: **28 cu text simplu, 2 doar TeX / PDF** (29782, 56506). Cele 28: 10.949.985 o. (MĂSURAT, sumele în `t6t7/`).
+- **Proba 1 (G1–G16, ca la G1; 30 de bucăți de 600–1.300 de semne, sămânța 20261228): 20 / 30 curate.** Resturi: liste
+  de portrete și de pagini numerotate (2), marcajul `+…+` / `~…~` (3), reclamele editurii de la sfârșit (3), o carte
+  veche de conversație franceză–engleză cu numerele rândurilor (1), trimiteri scurte pe margine (1). 0 bănuieli de
+  text generat sau tradus automat, 0 dubluri; o idee depășită (canalele de pe Marte), ca la Î43 (b): se ia, cu anul.
+- **Regula nouă G17** în `gutenberg_text` 0.2.0 (`--g17`, oprită implicit: fără ea, ieșirea e la octet cea de până acum
+  — încercat pe cele 28 și în test), cu 3 teste noi (10 în total). Pe cele 28 (MĂSURAT): marcaj scos 1.355, liste 7,
+  paragrafe de reclamă 921 (cu catalogul de la sfârșit al 4 cărți), note de voluntar cu nume / e-mail 2, trimiteri la
+  planșe și note de bibliografie 205, paragrafe franceze 160, o carte în două limbi afară întreagă; semne `{123}` 417.
+  Pierdut: **1.557.000 → 1.518.809 cuvinte (−2,5 %)**. Verificat ce scoate: **30 / 30** dintre paragrafele de reclamă
+  scoase erau reclame; **30 / 30** dintre trimiteri și paragrafele franceze scoase erau într-adevăr resturi.
+- **Proba 2** (G17 (a)–(d), încă fără semnele `{123}`, planșe și franceză; sămânța 20261229): **25 / 30**.
+- **Proba 3** (G17 întreagă; sămânța 20261230; 30 de bucăți de 500–800 de semne): **28 / 30 curate** (MĂSURAT, citite de
+  mine): 1 listă de desene cu intrări pe mai multe rânduri, 1 trimitere de bibliografie cu „p.” rămasă la început de
+  bucată. 0 altă limbă, 0 generat / tradus automat, 0 dubluri, 0 greșite. **28 / 30 ≥ 9 / 10.**
+- **Cât aduce (SOCOTIT):** 26 de cărți, 1.518.809 cuvinte din 30 alese → ~50.600 de cuvinte pe carte din listă →
+  **~72 mil. de cuvinte** pe toată lista (plaja 60–85 mil.; rețeta §4).
+- Rafturile deja predate (literatura veche, G1 rațiunea) **nu se schimbă**: G17 e oprită implicit. Pentru G1 (cele 33 de
+  cărți), G17 ar fi o versiune nouă a raftului — doar dacă cere centrul.
+→ **PREDARE → centru:** rețeta G4 (aducere sub 1 GB) — **Î61**.

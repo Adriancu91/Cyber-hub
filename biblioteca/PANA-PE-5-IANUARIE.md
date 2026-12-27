@@ -19,7 +19,7 @@ Kronos le numără Laboratorul la pachet). „Gata” = proba de 30 trecută + �
 ## 2. Ce mai poate ajunge „gata” până pe 3 ianuarie, în ordinea mărimii
 | # | raftul | limba | cuvinte | ce lipsește | cine | se poate până pe 3? |
 |---|---|---|---|---|---|---|
-| 1 | **Gutenberg EN, treptele 6 și 7** (științe 1.246 + scris și limbă 183 de cărți, autori morți până în 1955) | en | **~89 mil.** (SOCOTIT din 36 de cărți; ~0,6 GB de text, SOCOTIT) | regula G0c în `gutenberg_text`; rețeta cu lista (Î43 deja hotărât: cele 316 cu semne afară, știința cu anul); proba de 30 pe cărți aduse de mine; aducerea pe TUF (sub 1 GB) | eu 28–29 dec; centrul verifică; Laboratorul aduce (~1.430 de cereri, încet) | **da**, dacă rețeta trece la centru până pe 30 dec |
+| 1 | **Gutenberg EN, treptele 6 și 7** (științe 1.246 + scris și limbă 183 de cărți, autori morți până în 1955) | en | **~72 mil.** (SOCOTIT din proba de 30 de cărți; plaja 60–85 mil.; ~0,52 GB) | **rețeta e gata azi** (`retete/gutenberg-en/RETETA-T6T7.md`, regula nouă G17, proba 3: 28 / 30); lipsesc: verificarea centrului (**Î61**), aducerea pe TUF (sub 1 GB, ~1–1,6 ore), sumele | centrul, apoi Laboratorul | **da** |
 | 1b | Gutenberg EN, treapta 11 (literatură, eseuri, copii, poezie, teatru…) | en | ~1,5 mld. (SOCOTIT) | peste 1 GB (peste 5 GB) → **întrebare la Adrian** (punctul 7); felii, întâi „literatura pentru copii” (3.151 de cărți) | Adrian, prin centru | doar o felie, și doar cu „da”-ul lui până pe ~30 dec |
 | 2 | **programare EN**: SICP, documentația Go, 4 cărți Rust, Python 3.11.1, PostgreSQL 15.1 | en | **~3,03 mil.** (MĂSURAT: 3.046.569 fără P3, minus 15.132 de la P3 = 3.031.437) | e deja pe TUF (M-59); doar rularea din nou a Python cu P3 (`RETETA-PY-PG.md` §C, fără descărcare, ~1 min) + „gata” | Laboratorul (rularea), centrul („gata”) | **da** |
 | 3 | **raționament EN**: 33 de cărți vechi de logică și gândire, Boole (2), Rouse Ball, *forall x* | en | **~2,8 mil.** (MĂSURAT: 2.480.797 + 148.128 + 117.022 + 39.790; cu G13n +~36.700) | e deja pe TUF (M-59); doar rularea G1 cu `--g13-strans` (Î38 b, fără descărcare) + „gata” | Laboratorul, centrul | **da** |
@@ -31,7 +31,7 @@ Kronos le numără Laboratorul la pachet). „Gata” = proba de 30 trecută + �
 | 9 | proverbe românești (Wikicitat) | ro | 1.145 de proverbe (MĂSURAT pe TUF; cuvintele nemăsurate, puține) | proba 28 / 30; lipsește „gata” | centrul | da |
 | — | `md` (Basarabia și R. Moldova), 4 acte | ro | 2.360 (MĂSURAT) | rămâne în afara oricărui set (Î58) | — | nu contează |
 
-**Cu 2, 3, 5, 7, 8, 9 (fără nimic nou de adus): +~7,3 mil. de cuvinte**; cu Gutenberg 6 + 7: **+~96 mil.**; cu o felie
+**Cu 2, 3, 5, 7, 8, 9 (fără nimic nou de adus): +~7,3 mil. de cuvinte**; cu Gutenberg 6 + 7: **+~80 mil.**; cu o felie
 din treapta 11: mai mult, cât hotărăște Adrian. **În română, până pe 3 ianuarie, se mai adaugă puțin (~0,15 mil.):**
 textul liber scris de oameni în română pe care îl găsesc e aproape tot deja pe raft (Wikipedia, Wikisource, legile, actele UE).
 
