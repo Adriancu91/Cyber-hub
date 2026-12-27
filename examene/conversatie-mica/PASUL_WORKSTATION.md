@@ -13,13 +13,42 @@ din hub în repo-ul Kronos de supraveghetor (ca la R4: `plan/hub_r4/`), de ex. `
 | 2 | `python construieste_cm.py --extrase EXTRASE --suprapunere ..\..\conversatie-2\SUPRAPUNERE_EC1.json --iesire DEST` | cod 0; în `DEST`: `itemi_cm.jsonl`, `id_scoase_din_antrenare.txt`, `MANIFEST.json`, `numaratori.json`, `SHA256SUMS`. **Predicția mea (scrisă acum):** CM-O 20–35 de itemi, CM-C 300, CM-X 300–330 | dacă CM-C < 300 sau CM-X < 300: nu se schimbă nimic, se scriu doar numerele |
 | 2b | același pas încă o dată în `DEST2` | aceleași sume în `SHA256SUMS` (programul e determinist) | stop |
 | 3 | (când există amestecul liniei noi și `surse_zero.json`) `python scurgeri_cm.py --itemi DEST\itemi_cm.jsonl --surse surse_zero.json --iesire DEST\scurgeri_cm_linia_noua.json`; la fel pentru martor, cu sursele modelului 513 → `scurgeri_cm_martor.json` | „bucăți proprii rămase: 0” | stop |
-| 4 | biții pe item, cu unealta lui Kronos (formatul: `../PANA-PE-5-IANUARIE.md` §2.1) → `biti_cm_<model>.jsonl` | un rând pe fiecare item | — |
+| 4 | biții pe item, cu unealta lui Kronos `unelte/biti_pe_item.py` (S254; din rădăcina repo-ului Kronos: `python -X utf8 unelte/biti_pe_item.py --model <model.pt> --clasa <clasa> --itemi DEST\itemi_cm.jsonl --iesire biti_cm_<model>.jsonl`) | un rând `{id, biti, octeti}` pe fiecare item (623) | cod 1 = refuz: nimic nu merge mai departe |
 | 5 | `python noteaza_cm.py --dosar DEST --biti biti_cm_<model>.jsonl --excluse DEST\scurgeri_cm_martor.json DEST\scurgeri_cm_linia_noua.json --iesire nota_cm_<model>.json` | cod 0; `valabil: true` dacă CM-D ≥ 150 și CM-X ≥ 150 | „doar scris”, cu numerele |
 
 Pașii 0–2 se pot face **oricând**, înaintea pachetului liniei noi (B2); pașii 3–5 abia după ce amestecul e fixat și
 pragurile sunt în pre-înregistrarea Kronos. `scoate_din_set.py` (pe TUF, pentru setul bibliotecii `conversatie-ro`
 și orice set cu paginile „Wikipedia:”): `python scoate_din_set.py --itemi itemi_cm.jsonl --set <set.jsonl>
 --ids-scoase cm_ids.txt --numaratori cm_num.json` — `itemi_cm.jsonl` merge pe TUF doar ca fișier de lucru, nu în hub.
+
+## Așezarea dosarelor (cerută de Kronos după S253; adăugat 27 dec 20:30)
+Programele caută vecinii lor **după locul fișierului**, nu după dosarul curent. Copia trebuie să păstreze aceeași
+așezare ca în `examene/` din hub (numele dosarului de sus nu contează, contează vecinii):
+
+```
+<SUS>/conversatie-mica/program/   ← cele 5 programe CM-1 (+ ..\SHA256SUMS)
+<SUS>/r4/zero/                    ← scurgeri_zero.py (îl importă scurgeri_cm.py: parents[2] / "r4" / "zero")
+<SUS>/r4/program/                 ← scurgeri.py (îl importă scurgeri_zero.py: amprente, gaseste, normal)
+<SUS>/conversatie-2/SUPRAPUNERE_EC1.json   ← doar calea din comanda pasului 2 (se poate da și altă cale)
+```
+Dacă `r4/zero/` sau `r4/program/` lipsesc, `test_cm` nu se importă (S253). Copia de azi din repo-ul Kronos
+(`plan/hub_cm1/` + `plan/r4/`) se potrivește: `plan/` ține locul lui `<SUS>`, cu `hub_cm1` în loc de
+`conversatie-mica` (S255: 5 / 5, 9 / 9, `test_cm` 12 OK). **Regula pentru predările mele viitoare:** orice program
+care importă din alt dosar al meu spune aici, la „Așezarea dosarelor”, ce vecini îi trebuie.
+
+## S255 — pașii 0–2 făcuți (executantul, 27 dec 18:39; citit de mine 20:30)
+- CM-O **23**, CM-C **300**, CM-X **300** — toate trei în predicția scrisă înainte. Două construiri, `SHA256SUMS` la fel.
+- `itemi_cm.jsonl` `014b2278…cda1a` (887.201 octeți); `id_scoase_din_antrenare.txt` `353d991b…03cd` (26.629);
+  `MANIFEST.json` `c25ab072…b6cf`.
+- **645 față de 644** (întrebarea executantului): nu e o greșeală. Primul rând al lui `id_scoase_din_antrenare.txt`
+  e un comentariu (`# CM-1: fire și întrebări ținute afară …`), scris de `construieste_cm.py`; `tinute_afara` = 644
+  numără doar id-urile (unice). 645 rânduri nevide = 1 comentariu + 644 id-uri. `aduna_set --examene` și
+  `scoate_din_set.py` sar rândurile cu `#`.
+- **Pragurile de mărime:** CM-D = CM-O + CM-C = **323** (pragul 150: loc pentru 173 de itemi scoși la scurgeri);
+  CM-X = **300** (pragul 150: loc pentru 150). Pragurile din `PROPUNERE.md` rămân cum sunt.
+- **Unealta de biți (S254) se potrivește cu `noteaza_cm.py`:** citit în `unelte/biti_pe_item.py` — rândul e
+  `{id, biti, octeti}`, `octeti` = octeții UTF-8 ai lui `raspuns`, exact verificarea din `noteaza()`; încercat la mine
+  pe itemi de probă cu diacritice (nu din examen): `noteaza()` primește rândurile și dă `valabil` corect.
 
 ## Ce vine în hub — doar numere
 `numaratori.json` (câți itemi pe parte, câți scoși la fiecare filtru), suma lui `itemi_cm.jsonl`, rândul „bucăți proprii

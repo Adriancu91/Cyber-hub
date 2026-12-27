@@ -40,6 +40,9 @@ neschimbate” în pre-înregistrarea liniei noi.
    Kronos le fixează înaintea oricărei cifre.
 
 ## 3. Ordinea mea (ce fac eu și ce aștept)
+**Mers la 27 dec 20:30:** punctul 2 și unealta din punctul 3 sunt **făcute** — unealta de biți (Kronos S254) și CM-1 construit
+(S255: CM-O 23, CM-C 300, CM-X 300, în predicție). Rămân martorul 513 (3), apoi 4–5. Detalii: `conversatie-mica/PASUL_WORKSTATION.md`, „S255”.
+
 1. **Azi (gata):** programele, testele, sumele; pașii CM-1 pentru workstation scriși; licența XQuAD recitită.
 2. **Când Kronos are o fereastră Windows:** CM-1 pașii 0–2 (`conversatie-mica/PASUL_WORKSTATION.md`) → în hub doar
    numerele; lista `id_scoase_din_antrenare.txt` merge la B2 și la bibliotecă.
