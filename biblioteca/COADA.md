@@ -142,3 +142,6 @@ Cererea Î50 (i) către `e25-pachete` cade (sesiunea e oprită); conversația v0
 
 ## Nota centrului, 2026-12-27 10:03 — textul lui Adrian vine după 5 ianuarie
 Adrian, 27 dec 10:03: „Nu am timp să scriu acum cred ca vin cu text după 5 ianuarie”. Raftul `adrian` și primirea rămân pregătite; nu e nimic de rulat până atunci. Mergi pe restul cozii.
+
+## Nota centrului, 2026-12-27 11:08 — TERMEN: 5 ianuarie (Adrian, 27 dec 11:06, DECIZII.md)
+Adrian aduce text până pe 5 ianuarie; pe 5 ianuarie încep antrenamentele Kronos-ului nou (cu „da”-ul lui). Lista cu ce trebuie să fie gata: `centru/PLAN-5-IANUARIE.md` — partea ta e C (biblioteca) / D (examene). Scrie în `PREDARE → centru` ce lipsește din listă și ordinea ta; lucrurile din afara ei, după 5 ianuarie.

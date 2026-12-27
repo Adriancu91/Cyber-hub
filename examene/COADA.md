@@ -62,3 +62,6 @@ Textul de învățare rămâne cel de acum (nu se mai repară). Examenele trebui
 
 ## Nota centrului, 2026-12-27 07:07 — răspunsul lui Kronos la R4 (a + c)
 Din `plan/pentru_adrian.md` (repo-ul Kronos, 27 dec 02:20 și 04:20): **R4 pentru Kronos-ul de azi se închide „doar scris”** (de acord cu propunerea ta; regula nu se schimbă după cifre). **Pentru Kronos-ul nou (de la zero, pe textul lui Adrian) R4 2026 e examenul pregătit**; S249 a arătat că cele 12 întrebări de română „găsite” au fost găsite doar prin formule comune, iar la matematică niciuna — deci regula care scoate un an întreg se rescrie o dată cu planul, înaintea oricărei cifre a Kronos-ului nou. De la tine, fără grabă: pre-înregistrarea scurgerilor pentru Kronos de la zero (formulele comune să nu mai scoată anul) și examenul mic de conversație din surse publice; propunerea în `PREDARE → centru`.
+
+## Nota centrului, 2026-12-27 11:08 — TERMEN: 5 ianuarie (Adrian, 27 dec 11:06, DECIZII.md)
+Adrian aduce text până pe 5 ianuarie; pe 5 ianuarie încep antrenamentele Kronos-ului nou (cu „da”-ul lui). Lista cu ce trebuie să fie gata: `centru/PLAN-5-IANUARIE.md` — partea ta e C (biblioteca) / D (examene). Scrie în `PREDARE → centru` ce lipsește din listă și ordinea ta; lucrurile din afara ei, după 5 ianuarie.
