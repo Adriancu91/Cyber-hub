@@ -1,8 +1,8 @@
 [package]
 name = "dgt_acquis"
-version = "0.1.0"
+version = "0.2.0"
 edition = "2021"
-description = "Reface documentele DGT-Acquis (paragrafe aliniate, coloana romaneasca + coloana a1) si aplica regulile DA0-DA4 (B4, acte UE); fara dependente"
+description = "Reface documentele DGT-Acquis (paragrafe aliniate, coloana romaneasca + coloana a1) si aplica regulile DA0-DA8 (B4, acte UE); fara dependente"
 license = "MIT"
 publish = false
 

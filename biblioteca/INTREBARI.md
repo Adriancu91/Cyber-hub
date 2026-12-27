@@ -668,3 +668,17 @@ Adrian trebuie să știe că sesiunea are acces la dosar. **Recomand:** centrul 
 **(5) Formatul (`FORMAT-TEXT-ADRIAN.md`).** Am adăugat doar ce cere rețeta: numele prietenilor cu cod, „un fișier
 schimbat păstrează numele”, „unul din zece e pus deoparte pentru măsurare”, cuvintele cu literă mare. **Cer doar să-l
 citiți**; dacă e prea lung pentru Adrian, scurtați-l voi.
+
+## Î57 (aprobare + părere, punctele 2 și 8) — raftul „drept UE (traducere oficială)” (DGT-Acquis, seria L) „gata”?
+Fișa: `rafturi/legi.md` §11; rețeta `retete/legi-ue/RETETA.md` v1 (~93 MB de adus, 15 s de program); manifestul
+`manifeste/legi-ue-dgt.json`. Raftul: **15.436 de acte, 22.340.464 de cuvinte** (MĂSURAT), seria L, 2004–2011.
+**(1) „Gata” (punctul 8).** Șase probe de 30, regulile îndreptate între ele (DA9–DA13: titlul dublat, titlurile lipite,
+formula de semnare în 23 de limbi, sedila, actele-șablon); ultima, pe ieșirea finală: **29 / 30**, 0 bănuieli de traducere
+automată. **Variante:** (a) gata după ce Laboratorul aduce cele două arhive și confirmă cele 5 sume (rețeta §1 și §3), apoi
+`PREDARE → kronos` ca raft separat, cu eticheta anului; (b) întâi o probă de 30 citită întreg (nu pe bucăți) de un cititor
+pe TUF. **Recomand (a)**: probele pe bucăți au prins tot ce s-a îndreptat, iar ce rămâne (~3.600 de lipituri, cele mai
+multe nume de firme) e sub o miime din cuvinte.
+**(2) Semnăturile (punctul 2).** ~7.300 de acte se încheie cu numele demnitarului care semnează (comisar, președintele
+Parlamentului European) — oameni publici, în funcția lor; listele de persoane (sancțiuni, numiri) au ieșit întregi (877).
+**Variante:** (a) le lăsăm, ca la legile românești; (b) un program scoate ultimul rând când penultimul e „Pentru …”.
+**Recomand (a).**

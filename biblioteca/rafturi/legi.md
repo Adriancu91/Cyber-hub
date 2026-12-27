@@ -252,3 +252,37 @@ verificare de mână. → **Î55 (2)**; recomand să nu-l luăm.
 **EUR-Lex (9.2):** `robots.txt` a răspuns azi **202 fără conținut** (azi nu se poate citi; pe 24 dec avea `Crawl-delay: 10`)
 → nimic de făcut acum. Actele 2004–2011 sunt oricum în DGT-Acquis; ce ar aduce în plus EUR-Lex până în 2012 sunt actele din
 2012 și ediția specială în română a acquis-ului vechi — **DE RECITIT** când răspunde.
+
+## 11. Raftul „drept UE (traducere oficială)” din DGT-Acquis (tura a douăzeci și noua, 27 dec 2026, 08:40–09:20) — adus pentru probă, rețeta v1
+**Hotărârea:** Î55 (27 dec 07:06): (1)(a) cele două arhive aduse în sesiunea mea pentru unealtă și probă; (2) JRC-Acquis „nu”
+(→ `NU-SE-POATE.md`); (3)(a)–(d). Rețeta: `retete/legi-ue/RETETA.md` v1; manifestul: `manifeste/legi-ue-dgt.json`; unealta
+`unelte/dgt_acquis` 0.2.0 (12 teste pe texte inventate), martorul `retete/legi-ue/martor/dgt_martor.py` — la octet pe date și
+pe două probe inventate (cu și fără `--serii`). Datele stau în afara hub-ului, în sesiunea mea; nimic din text nu intră aici.
+- **Licența:** citită 26 dec în pagina JRC (§10); recitirea de azi n-a mers (unealta de citire n-a primit voie la timp).
+- **Ce e în sursă (MĂSURAT):** 4.900.254 de rânduri (= pagina), 45,6 % rânduri românești goale, 174.023 de documente în `a1`,
+  niciun nume reluat; seriile L 2,57 mil. rânduri, C 1,09, CE 1,06, CA 0,18; **nu există seria LM** în date. Numele are forma
+  `serie-an-număr-…`; 65.146 au în coadă `-doc` (aproape toate gemene cu cel fără `-doc`, iar 64.601 n-au text românesc) și
+  `-toc` e cuprinsul unui număr al Jurnalului Oficial.
+- **Proba 1** (unealta cu SERIE, CUPRINS, NU_E_PROZA_RO, DUBLURA; 17.961 de acte; sămânța 20261227): la cele mai multe
+  regulamente titlul întreg stă de două ori la început (o dată pe un rând, apoi pe 3–4 rânduri) → **DA9**; un `-doc` e o
+  bucată ruptă dintr-o listă; semnătura demnitarului la 14 din 30.
+- **Proba 2** (după DA9; sămânța 271220262): **27 / 30** — 3 cu titlul unui articol lipit de text („ObiectivSe stabilește”)
+  → **DA10** (întâi cu 10 cuvinte de început). **Proba 3** (sămânța 3112027): **25 / 30** — lipiturile sunt mai multe
+  decât cele 10 cuvinte → DA10 cu lista din date (cuvintele care deschid ≥ 50 de paragrafe; 1.418 cuvinte). **Proba 4**
+  (sămânța 4271226): **26 / 30** — 3 cu câte o lipitură rămasă, 1 cu formula de semnare în 23 de limbi la sfârșit → **DA11**
+  (prima formă scotea și „Articolul 11” și liste de instituții străine: pragul urcat la 10 semne, cuvintele de titlu
+  românești păstrate). **Proba 5** (sămânța 51227): **21 / 30** — 5 acte-șablon aproape la fel („valorile forfetare de
+  import”, cu alte date), 3 cu sedilă amestecată cu virgulă, 2 cu câte o lipitură → **DA12** și **DA13**.
+- **Proba 6, pe ieșirea finală** (15.436 de acte; sămânța 6271226; început + trei locuri din mijloc + sfârșit, ~700 de semne
+  din fiecare act — actele lungi nu le-am citit întregi): **29 curate · 1 cu resturi** (un cuvânt lipit, „bugetarePachetul”,
+  într-un act de 3.461 de cuvinte) · 0 altă limbă · **0 bănuieli de text generat sau tradus automat** (`MASINA`) · 0 dubluri ·
+  0 greșite. **29 / 30 → peste prag.** Îndreptări de mână: 0. Greșeli ale omului lăsate cum sunt (1 % e voie, dar nu
+  le-am atins): „ajutorului de pentru operare”, „T2 ou T2F”.
+- **Ce rămâne știut:** ~3.600 de lipituri în tot raftul, cele mai multe nume de firme scrise lipit (corect); formularele-model
+  cu „…” de completat (sunt textul actului); multe acte sunt abrogate de atunci — eticheta anului, „niciodată legea de azi”.
+- **`NUME` (punctul 2):** actele se încheie cu numele demnitarului care semnează (comisar, președintele Parlamentului
+  European) — la ~7.300 de acte (SOCOTIT: penultimul rând „Pentru …” și ultimul nu e „Președintele”); oameni publici, în
+  funcția lor, ca la legile românești. Listele de persoane (sancțiuni, numiri) au ieșit întregi: 877. Firmele (ajutoare de
+  stat) rămân. → **Î57** (2).
+- **Ce înseamnă pentru Kronos (SOCOTIT):** 22,3 mil. de cuvinte de limbă juridică scrisă îngrijit, ~1,4 × raftul de
+  literatură veche; e traducere de om (oficială), deci un raft separat, cu greutatea hotărâtă de Adrian.

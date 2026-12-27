@@ -1,0 +1,17 @@
+{
+ "sursa": "DGT-Acquis (Comisia Europeană, DG Traducere + Centrul Comun de Cercetare), pachetul „paragraph level in column-file format”, româna",
+ "pagina": "https://joint-research-centre.ec.europa.eu/language-technology-resources/dgt-acquis_en",
+ "licenta": "cesiune gratuită „for all kinds of use” după Decizia Comisiei din 12 dec. 2011 (JO L 330/39); citită în pagina sursei 26 dec 2026 (recitirea din 27 dec n-a mers: unealta de citire n-a primit voie la timp)",
+ "mentiune_ceruta": "adresa paginii; data ultimei actualizări a fișierelor (15 mar. 2024, antetul serverului); „datele DGT-Acquis sunt proprietatea Comisiei Europene”",
+ "adus": "2026-12-27, în sesiunea biblioteca, pentru unealtă și probă (Î55 (1 a)); nu e copia bibliotecii — aceea o aduce Laboratorul după rețetă",
+ "fisiere": [
+  {"nume": "data.ro.txt.zip", "adresa": "https://wt-public.emm4u.eu/Resources/DGT-Acquis-2012/data.ro.txt.zip", "octeti": 96284001, "sha256": "211957b9da82ff65e04d3f406750ea38233f8cb45370b5fb9a2ca2df379aecd0", "etag": "65f454eb-5bd2d61", "inauntru": "data.ro.txt", "octeti_dezarhivat": 427121092, "sha256_dezarhivat": "20317a333f542de8329296189342e0edf99c501a382902c225c66cfa468686bb"},
+  {"nume": "data.a1.txt.zip", "adresa": "https://wt-public.emm4u.eu/Resources/DGT-Acquis-2012/data.a1.txt.zip", "octeti": 840278, "sha256": "f3f26c396d5ed0d75ef19c88bc9d50e6294cdf7c8914d5c2b909486d04a02c70", "inauntru": "a1.txt", "octeti_dezarhivat": 99415146, "sha256_dezarhivat": "7fadb8b98960cb593f917275432f26a8f25aa91f4c1acfd6bcd18902f3b6b8c7"}
+ ],
+ "masurat_in_sursa": {"randuri": 4900254, "randuri_ro_goale": 2236303, "documente_in_a1": 174023, "documente_reluate": 0, "serii_randuri": {"l": 2573847, "c": 1089784, "ce": 1058693, "ca": 177930}},
+ "rulare": "dgt_acquis 0.2.0 --persoane --serii l (martorul Python dă aceleași trei fișiere, la octet)",
+ "iesire": {"docs.jsonl": {"octeti": 163399044, "sha256": "b7ed29742a919a824a6bcf31f09e0185b0907e4d91922d95f1d1d0daefd23bf9"}, "afara.tsv": {"octeti": 2787834, "sha256": "562892c0d9326d656fcd2b5bcae1afc8c32f0e8b4a8e134dfab58195becbbaf7"}, "numaratori.json": {"octeti": 594, "sha256": "57ff8234df966d521c6f72646209e02e919281a56de209f204dd51293de8af4c"}},
+ "numaratori": {"documente_scrise": 15436, "cuvinte_scrise": 22340464, "afara_SERIE": 57520, "afara_CUPRINS": 1596, "afara_SCURT": 23679, "afara_PERSOANE": 877, "afara_NU_E_PROZA_RO": 478, "afara_DUBLURA": 67, "afara_APROAPE_DUBLURA": 2508, "titlu_dublu_scos": 21970, "lista_inceputuri": 1418, "lipite_despartite": 39997, "formule_paragrafe_scoase": 10907, "formule_cuvinte_scoase": 53487, "sedile_virgula": 629992},
+ "proba_citita": "a șasea probă, 30 de acte (sămânța 6271226), pe bucăți: 29 curate / 1 cu resturi (un cuvânt lipit) / 0 altă limbă / 0 bănuială de text generat sau tradus automat / 0 dubluri / 0 greșite; detaliile în rafturi/legi.md §11",
+ "starea": "rețetă gata; „gata” cerut centrului (Î57); raft separat „drept UE (traducere oficială)”, în niciun set fără Adrian"
+}

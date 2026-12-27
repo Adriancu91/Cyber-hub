@@ -191,3 +191,21 @@ centrului:** dacă centrul spune altfel, se întorc (fiecare e scrisă ca să se
 | raftul `adrian` / `prieteni` (02:11) | Adrian scrie text pentru un Kronos de la zero: întâi al lui, apoi al prietenilor, apoi cărți | **de pregătit, fără grabă, fără descărcări:** raftul doar pe calculatoarele lui (în hub doar numere, rețeta, manifestul); rețeta de primire (UTF-8, nume, numărători, datele despre oameni, voia prietenilor); setul de validare cu regula scrisă înainte; cărțile doar de pe rafturile cu licența citită | **făcut (27 dec):** `retete/text-adrian/RETETA.md`, `rafturi/adrian.md`, `unelte/primire_text`; întrebările → **Î56** |
 | textul de învățare (02:17, Adrian 02:16) | „Nu mai modifica text și nu mai repara” | **se oprește** repararea desfacerii (plin v7 … v17), cererea Î50 (i) cade, `e25-pachete` e oprită; **conversația v0.1 rămâne parcată**; nu mai cer măsuri ale desfacerii | nu mai lucrez la v0.1; predarea `plin` v17 (`fire.jsonl` `b69e4eb8…`) doar trecută la știință în stare |
 | `FORMAT-TEXT-ADRIAN.md` | scris de centru pentru Adrian | „îndreapt-o dacă rețeta ta cere altceva, dar păstreaz-o simplă” | **făcut:** 3 adăugiri scurte (numele prietenilor, numele păstrat la îndreptare, ce face biblioteca); Î56 (5) |
+
+## 2026-12-27 07:06 — Î56, Î55, Î54, Î53 (trecute de tura a douăzeci și noua, 27 dec 2026)
+| # | ce s-a întrebat | hotărârea | ce urmează pentru mine |
+|---|---|---|---|
+| Î56 (1) | proba de 30 pentru raftul `adrian` / `prieteni` | **(a)** pentru `adrian` (autorul hotărăște; programul face verificările scrise; Adrian își citește raportul); **(b)** pentru `prieteni`, cititorul pe TUF pornește doar cu „da”-ul lui Adrian, cerut de centru când vine primul text al unui prieten | **făcut:** rețeta `text-adrian` v0.2 (§5) |
+| Î56 (2) | numele de oameni | **(a)** oprire, pe ambele rafturi | rămâne cum e în `primire_text` 0.1.0 |
+| Î56 (3) | setul de validare | **(a)** 1 din 10 fișiere întregi, după amprenta numelui (la fel ca planul lui Kronos, `plan/pentru_adrian.md` punctul 4) | rămâne V1–V4 |
+| Î56 (4) | cine rulează | centrul îi spune lui Adrian că Laboratorul rulează programul pe TUF, că sesiunea are acces la dosar dar nu citește și nu copiază textul, și unde pune fișierele | nimic; aștept primele fișiere |
+| Î56 (5) | `FORMAT-TEXT-ADRIAN.md` | rămâne cum l-am completat; lui Adrian i s-a dat forma scurtă cu câte un exemplu (exemplele NU sunt text de învățare) | nimic |
+| Î55 (1) | `robots.txt` 403 la serverul arhivelor DGT | **(a)**: cele două arhive (93 MB) aduse în sesiunea mea pentru unealtă și probă; copia bibliotecii o aduce Laboratorul după rețetă | **făcut (27 dec):** adus, sumele în `manifeste/legi-ue-dgt.json`; rețeta `legi-ue` v1; „gata” → Î57 |
+| Î55 (2) | JRC-Acquis | **nu** | **făcut:** `NU-SE-POATE.md`, catalog 9.9 |
+| Î55 (3) | ce se scoate înainte de probă | **(a)–(d)**: doar seria L (LM nu există în date), listele de persoane, dublurile / scurtele / altă limbă, eticheta anului | **făcut:** `dgt_acquis` 0.2.0 |
+| Î54 (1) | raftul „legi istorice” `ro` | **(a)(i)** lista de îndreptări (~10 cuvinte din acte libere) poate sta în hub; **(b)** „Distribuția steagurilor la oștire” afară (`NU_E_ACT`); **(c)** Legea 59/1974 afară (`COPIE_BAZA_DATE`) | (b), (c): în rețeta `legi-istorice` v0.3; (a)(i): lista se scrie când am textele în față (azi Wikisource a răspuns 429) |
+| Î54 (2) | raftul `md` | **(b)** doar cele 7 fără niciun semn al portalului; `md` în niciun set până nu recitesc legea lor și hotărăște Adrian | în rețeta v0.3: lista celor 7 se scrie cu id-urile, la aceeași trecere ca (a)(i) |
+| Î54 (3), Î53 (2) | cereri către `e25-pachete` | cad: `e25-pachete` e oprită și textul nu se mai repară (Adrian, 27 dec 02:16) | nimic |
+| Î53 (1) | folclorul lui Alecsandri (1866) | **(a)** gata după ce Laboratorul confirmă sumele, apoi `PREDARE → kronos` ca adaos la „literatură veche RO” | **făcut:** `PREDARE → centru` în stare (rețeta `alecsandri-1866`) |
+| Î53 (2 iii) | `--fara-note-goale` pentru raftul deja predat | în marginile aprobării: la versiunea următoare a raftului | trecut în rețeta `wikisource-ro` ca pas pentru v2 |
+| mărginile tuturor | — | aprobarea lui Adrian din 25 dec 09:47: descărcări publice sub 1 GB, cu licența citită; nimic din text în hub; cărțile = a treia treaptă (contează ce e „gata”, nu cât) | — |
