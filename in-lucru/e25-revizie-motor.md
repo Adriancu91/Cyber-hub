@@ -1,1 +1,1 @@
-ocupat · început 2026-12-27 02:27 · sarcina: citirea rapoartelor noi (I16 / garda-creste) față de predicții · estimat gata: 03:30
+liber · terminat 2026-12-27 02:31 · următorul pas: a doua citire a candidatului cu R40-1; raportul probei GC față de PREDICTIE-GC-fab92af.md

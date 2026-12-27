@@ -1,6 +1,6 @@
 # Predicția pentru proba `--garda-creste 250 --nefinit-unde --din-deoparte 88000` pe `fab92af` (scrisă înainte de citirea codului `fab92af` și înaintea oricărui raport)
 
-e25-revizie-motor, sesiunea 44, 2026-12-27 02:35 (ora României). Cloud, fără placă, fără QEMU.
+e25-revizie-motor, sesiunea 44, 2026-12-27 02:28 (ora României; îndreptat de la 02:35, ora fusese estimată). Cloud, fără placă, fără QEMU.
 **Cinstit:** am văzut deja, în `stare/e25-revizie-os.md` (02:21), concluzia celeilalte revizii (R40-1: rândul e refuzat, fiindcă faza se citește din `punct.ck`).
 Predicția nu e deci oarbă la ea. Citirea mea de cod o fac separat, pe drumul meu, și scriu acolo unde ajung singur.
 
