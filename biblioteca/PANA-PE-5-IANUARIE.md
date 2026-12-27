@@ -24,6 +24,8 @@ Kronos le numără Laboratorul la pachet). „Gata” = proba de 30 trecută + �
 - **Rețete noi, de rulat:** M2 Kuphaldt fără descărcare (618.971, MĂSURAT; `retete/manuale-en/RETETA-TEXT.md`); felia
   „literatură pentru copii” (~130 mil., SOCOTIT; `RETETA-T11-COPII.md`, Î62) — se poate gata până pe 3 ianuarie.
 - **Discuțiile Wikipediei RO:** copia veche din ianuarie nu va exista; exportul nou din 1 dec e acolo acum (Î63).
+- **Tura 32 (27 dec seara):** manualul M1 *Light and Matter* (Crowell): verificarea Î64 (b) 29 / 30 în PDF-ul din 2020,
+  textul scos (proba 29 / 30), **243.190 de cuvinte** (MĂSURAT), rețeta pe TUF fără descărcare → „gata” după Î64 + Î65.
 
 ## 2. Ce mai poate ajunge „gata” până pe 3 ianuarie, în ordinea mărimii
 | # | raftul | limba | cuvinte | ce lipsește | cine | se poate până pe 3? |

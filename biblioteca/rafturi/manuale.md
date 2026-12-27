@@ -316,3 +316,9 @@ Pregătire (Î59 (3): arhiva în sesiune doar pentru unealtă și probă); „ga
   păstra cu o regulă care pune în locul trimiterii un cuvânt fix (de ex. „figure [ref]”) — asta adaugă cuvinte, deci e
   punctul 5 → **Î65**. Până la răspuns rămâne varianta care doar scoate.
 → Rețeta de rulare pe TUF, fără descărcare: `retete/manuale-en/RETETA-TEXT.md` §M1. „Gata” doar după Î64 și Î65.
+- **Celelalte cărți din arhivă, măsurat doar cât aduc (27 dec, 20:57):** *Simple Nature* cu aceleași reguli (`crowell_text
+  carte --carte sn --definitii lm.m4,sn/sn.m4`, 15 capitole): 248.501 cuvinte după C6, dar **doar ~111.000 (44 %) în
+  paragrafe noi față de „Light and Matter”** (restul e textul comun din `share/`; MĂSURAT cu un martor Python în afara
+  hub-ului). *Mechanics*, *Fields and Circuits*, *Modern Physics* sunt felii din aceleași texte, *Conceptual Physics* e mai
+  mică. Martori ar exista (archive.org are PDF-urile, încărcate pe 2–3 ian 2022: `simple_nature`, `me_20220102`,
+  `fac_20220102`, `mod_20220102`, `cp_20220102`), dar câștigul e mic; nu le fac acum.

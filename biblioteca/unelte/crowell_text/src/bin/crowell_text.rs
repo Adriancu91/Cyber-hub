@@ -2,7 +2,7 @@
 //!   ia `<radacina>/lm/<capitol>.rbtex`, scoate `<% … %>`, desface `__incl(cale)` și scrie `<dosar>/<dir>_<nume>.tex`.
 //!   Căutarea: `../../share/x/y` → `<radacina>/share/x/y.tex`; altfel `<radacina>/share/*/<cale>.tex` (o singură
 //!   potrivire; zero = lipsă, două = „doua”, amândouă numărate și lăsate afară). Pe ieșire: numărătorile.
-//! `crowell_text carte --radacina <arhiva/lm> --iesire <dosar> [--definitii lm.m4,lmseries.m4] <capitol>…` (0.2.0, C1):
+//! `crowell_text carte --radacina <arhiva/lm> --iesire <dosar> [--carte lm] [--definitii lm.m4,lmseries.m4] <capitol>…` (0.2.0, C1):
 //!   la fel, dar întâi m4 cu definițiile cărții (implicit `lm.m4` și `lmseries.m4`, citite din `<radacina>`): condițiile
 //!   `m4_ifelse` alese pentru „Light and Matter”, `__incl` desfăcut în ordinea lui m4; apoi blocurile `<% … %>` scoase.
 //! `crowell_text fara-semn --texte <texte.jsonl din latex_text> --iesire <dosar>` (0.2.0, C6b): paragrafele cu semnul
@@ -128,6 +128,7 @@ fn carte_cmd(a: &[String]) {
     let rad = PathBuf::from(arg(a, "--radacina").unwrap_or_else(|| { eprintln!("lipsește --radacina"); std::process::exit(2) }));
     let ies = PathBuf::from(arg(a, "--iesire").unwrap_or_else(|| { eprintln!("lipsește --iesire"); std::process::exit(2) }));
     let defs = arg(a, "--definitii").unwrap_or_else(|| "lm.m4,lmseries.m4".into());
+    let cartea = arg(a, "--carte").unwrap_or_else(|| "lm".into());
     let mut dt = String::new();
     for f in defs.split(',') {
         dt.push_str(&String::from_utf8_lossy(&fs::read(rad.join(f.trim())).unwrap_or_else(|e| { eprintln!("{}: {}", f, e); std::process::exit(2) })));
@@ -137,14 +138,14 @@ fn carte_cmd(a: &[String]) {
     let mut cap = Vec::new();
     let mut i = 0;
     while i < a.len() {
-        if a[i] == "--radacina" || a[i] == "--iesire" || a[i] == "--definitii" { i += 2; continue; }
+        if a[i] == "--radacina" || a[i] == "--iesire" || a[i] == "--definitii" || a[i] == "--carte" { i += 2; continue; }
         cap.push(a[i].clone());
         i += 1;
     }
     let mut tot = Numar::default();
     let (mut absente, mut conditii) = (0u32, 0u32);
     for c in &cap {
-        let f = rad.join("lm").join(format!("{}.rbtex", c));
+        let f = rad.join(&cartea).join(format!("{}.rbtex", c));
         let Ok(b) = fs::read(&f) else { absente += 1; println!("{}\tABSENT", c); continue; };
         let t = String::from_utf8_lossy(&b);
         let (o, n, k) = carte(&t, &dt, &mut |x| cauta(&rad, x));
