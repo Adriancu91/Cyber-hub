@@ -1063,6 +1063,13 @@ fn workers_of_plain_http() {
     assert_eq!(lines(&mut p), ["false undefined false,undefined"]);
 }
 
+/// A worker shows only what is its own: what the prelude no longer makes there (part 268) is not missed.
+#[test]
+fn worker_globals_only_their_own() {
+    let mut p = open("<script>const w = new Worker(URL.createObjectURL(new Blob([\"postMessage([typeof HTMLElement, typeof SVGLength, 'onclick' in self, typeof onmessage, typeof indexedDB, typeof OffscreenCanvas, typeof AudioContext, typeof new DOMMatrix().a, Object.getOwnPropertyNames(self).filter((k) => /^(SVG|HTML|on)/.test(k)).length].join())\"]))); w.onmessage = (e) => console.log(e.data)</script>");
+    assert_eq!(lines(&mut p), ["undefined,undefined,false,object,object,function,undefined,number,9"]);
+}
+
 /// The hash that an import map gives for a file counts for `import` too; each window has a map of its own.
 #[test]
 fn import_map_hashes() {

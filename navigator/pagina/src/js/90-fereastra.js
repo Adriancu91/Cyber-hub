@@ -784,7 +784,8 @@ if (frame) { const s = S(document); s.url = frame.url; s.view = win; s.fallbackB
   S(win).api.registry = () => registry;
   oDefine(win, 'console', { value: console, writable: true, configurable: true });
 }
-handlerAccessors(win, [...GLOBAL_HANDLERS, ...WINDOW_HANDLERS]);
+// (A worker gets its own, at its end: 97-lucratori.js.)
+if (!frame?.worker) handlerAccessors(win, [...GLOBAL_HANDLERS, ...WINDOW_HANDLERS]);
 
 const constructorFor = (name, X, tag) => {
   const f = { [name](...args) { if (!new.target) throw new TypeError(`${name} needs 'new'`); return X(args); } }[name];
