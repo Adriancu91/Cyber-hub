@@ -881,3 +881,14 @@ Predicția înainte: `PREDICTIE-40.md` (6 din 6 DA). Doar citire de cod și mode
 
 ### Primele 10, acum
 1. **R40-1** (fără ea proba `84701ee` nu pornește) · 2. **R31-1** (legat ca P6-623, neprobat pe placă) · 3. **R36-2** (legat ca P6-630, neprobat pe placă) · 4. **R6-1** · 5. **R5-3** · apoi R5-2, SC-2, R6-2, R42-1, R40-3.
+
+## Trecerea 43 (2026-12-27 11:12–11:20) — OS `main` `84701eef..ecb937d6` (P6-637 = R40-1, P6-638 = R41-1, P6-640 = R42-2)
+Predicția înainte: `PREDICTIE-41.md` (5 din 5 DA; al 6-lea punct nu se numără). Doar citire de cod și un model pe procesor; nimic pe placă, nimic în QEMU, nimic în depozitul OS.
+- **R40-1 a intrat cum am scris-o (sigur).** P6-637 `a9819f24` = `reparatii-5/R40-1/reparatie.diff`, literă cu literă. Doar citește. Blocajul probei scurte e ridicat.
+- **R41-1 a intrat cum am scris-o (sigur).** P6-638 `ad38aec3`: aceleași indexuri de fișier ca diff-ul meu. E doar în testul QEMU.
+- **R42-2 a intrat bine (sigur).** P6-640 `ecb937d6`: rândul G apare doar când se termină în `NU`. `reparatii-5/T43/model_t43.py`: 0 greșeli din 94 (înainte 14). Doar textul.
+- **Proba scurtă `a9819f2`, cererea nouă:** nu scrie, nu mută, nu șterge nimic în `/disk/antrenare/` — sigur. Cele trei commit-uri noi nu adaugă scrieri. Scrierile rândului rămân închise de `--nefinit-unde`, ca la trecerile 40 și 42. Unealta `proba` pe `a9819f2`: PRIMIT de `ciclu.rs`, R10-1 trece, pachetul se potrivește, lista e aceeași (304 B, `4325c7b4…`), GATA. Rândul de pornire așteptat: `garda_creste: punct lipsa, rand 250: DA`. `ecb937d6` (`main`) e la fel de bun pentru probă: în plus are doar testul și textul.
+- **ERATĂ la trecerea 42 (sigur, drumul urmărit independent, de acord cu `e25-revizie-motor/CHEIA-G-84701ee.md` §2):** am scris „`punct.ck` 117.064 cu G 250: primit” și „noaptea cu G 250 din 117.064”. E adevărat doar pentru cheia G luată singură. Dar la **o noapte din 117.064 nu se ajunge** acolo. Punctul are `oprit: buget`, deci `reluare::row_phase` (`reluare.rs` r. 103–104) alege faza pe BUCĂȚI. Semnătura nu se potrivește, iar `ckpt_513_row_done` îl vede ca faza a doua gata. Rezultatul e `REFUZAT inainte de primul pas: ambele lui faze sunt gata` (`gpu_i14.rs` r. 18582–18590). Nimic scris. **R42-1 rămâne valabil, dar pentru următoarea noapte cu paza** (pachet nou + `antrenare punct-nou`): `--garda-creste 250` de la prima pornire și la orice a doua pornire.
+
+### Primele 10, acum
+1. **R31-1** (legat ca P6-623, neprobat pe placă) · 2. **R36-2** (legat ca P6-630, neprobat pe placă) · 3. **R40-1** (legat ca P6-637, se vede la proba scurtă `a9819f2`) · 4. **R6-1** · 5. **R5-3** · apoi R5-2, SC-2, R6-2, R42-1 (îndreptat mai sus), R40-3.

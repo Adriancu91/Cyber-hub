@@ -1,0 +1,4 @@
+refuzuri modelate: 94
+inainte de P6-640: randul G gresit (DA langa un refuz din alt motiv) in 14 cazuri
+dupa P6-640:       randul G gresit in 0 cazuri
+REZULTAT: TRECE
