@@ -5,6 +5,7 @@ centrului.** Rețeta e scrisă înainte de orice probă: forma veche a arhivei n
 ce urmează nu e încă măsurat pe discuțiile articolelor.
 
 ## 1. Sursa
+> **27 dec 2026: §1 e depășit** — copia veche din ianuarie nu va mai exista; aducerea se face după `ADUCERE.md` (exportul nou, copia din 1 dec), Î63.
 - `rowiki-20270101-pages-meta-current.xml.bz2` (ultima copie în forma veche; după ianuarie 2027 nu se mai publică —
   `wikitech.wikimedia.org/wiki/Legacy_content_dumps_sunset`, citită 24 dec).
 - **Se poate lua doar în 1–6 ianuarie 2027 (UTC).** Confirmat 24 dec 17:52: cererea copiei din decembrie primește „404”,

@@ -729,3 +729,12 @@ fără niciun an al morții), **~0,87 GB**, **~130 mil. de cuvinte** pe raft (SO
 paragrafele cu semne. **Recomand (a)** — e varianta strictă și e scrisă așa în rețetă; (c) ar lăsa cartea întreagă cu
 același fel de a vorbi despre oameni. **(2)** „Gata” la sumele Laboratorului (§4), apoi `PREDARE → kronos`, raftul
 „literatură pentru copii (en, vechi)”, cu anul morții autorului. **Recomand da.** Laboratorul o poate aduce de azi.
+
+## Î63 (aprobare, punctul 7) — discuțiile Wikipediei RO: copia veche din ianuarie nu va exista; luăm exportul nou din 1 dec, acum?
+Rețeta: `retete/discutii-articole/ADUCERE.md`. Pagina Wikimedia (recitită azi) scrie că în ianuarie 2027 **nu se mai publică
+nicio copie în forma veche** — deci planul Î2 / Î60 („aducerea în 1–6 ianuarie”) ar găsi 404. În locul ei e **exportul nou**
+(„MediaWiki content current”), cu toate spațiile de nume, inclusiv discuțiile: copia din 1 dec e acolo acum, un fișier de
+**1.038.668.976 o.** cu SHA-256 publicat de sursă (`7ff220ab…83b4`), aceeași licență. **Variante:** (a) Laboratorul o aduce
+de acum (~5 min, o conexiune), ca parte din „da”-ul lui Adrian de la 15:37 (aceeași arhivă de discuții, ~1,04 GB, doar alt
+fișier și altă zi); (b) se așteaptă copia 2027-01-01 din același loc (~10 ianuarie). **Recomand (a)**: mărimea și
+conținutul sunt cele aprobate, iar fereastra de ianuarie nu mai există. Raftul rămâne pentru după 5 ianuarie.
