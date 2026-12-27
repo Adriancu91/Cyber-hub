@@ -1,1 +1,1 @@
-ocupat · început 2026-12-27 14:12 · sarcina: runda a cincea, trecerea 44 (main OS nou, ZERO-ACC, raportul a9819f2) · estimat gata: 15:15
+liber · terminat 2026-12-27 14:42 · următorul pas: trecerea 45 (raportul probei ZQ; ce intră în main după 2dd4f152; notele noi ale centrului)

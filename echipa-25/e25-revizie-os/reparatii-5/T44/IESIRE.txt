@@ -1,0 +1,5 @@
+T44 ZERO-ACC: 4800 cazuri (400 de forme x reluare da/nu x adunare-loturi da/nu x 3 marimi de bucata), VRAM cu resturi
+  codul vechi (a doua scriere a zerourilor): acc murdar la pasul 1 in 0
+  P6-639 (fara a doua scriere):             acc murdar la pasul 1 in 0, refuzate 0
+  contra-proba (urcarea taiata la inceputul lui acc): MURDAR
+TRECE
