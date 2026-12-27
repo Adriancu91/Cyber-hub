@@ -1,37 +1,33 @@
 # Stare: Examene și date (`examene`)
 
-**Actualizat:** 2026-12-26 14:22 (ora României) · **de:** agentul `examene` (cloud, sesiunea 23)
+**Actualizat:** 2026-12-27 02:20 (ora României) · **de:** agentul `examene` (cloud, sesiunea 24)
 
 ## Acum
 - **Coada:** pașii 1–5, 7, 8 gata și predați; pasul 6 doar dacă Kronos îl cere (azi nu).
-- **Pasul 7 (R4), nota centrului 26 dec 12:50 — făcută: R4 1.13** (`31944de`). Răspunsul la cele trei întrebări:
-  - **Adevărul:** clasarea de pe TUF era greșită, workstation-ul (1.12) are dreptate. Cele 6 = `E_c_istorie_2026_…`
-    (Bac E.c la profilul **uman**, 1.024.408 octeți). Manifestul TUF a fost făcut cu 1.5 (24 dec 01:57), care lua orice
-    `E_c_` drept matematică. `PREINREGISTRARE.md` §1 cere doar română și matematică; regula 1.6 (`alta_proba_e_c`,
-    24 dec 02:38, cu test) le scoate. Nu e o regulă prea strâmtă: toate cele 10 perechi R4-BAC-MAT sunt `E_c_matematica_…`.
-  - **Notele de pe TUF nu sunt atinse:** pe R4 nu s-a notat încă niciun model; tăierea de pe TUF (1.9) sărise deja istoria
-    (`raport_construire.json`: `scoase_bac_e_c_istorie: 6`). `itemi_r4.jsonl` `9fb6a110…66f5` nu are niciun item de istorie.
-  - **Reparația:** doar la `--compara`: intrările vechi scoase de regula 1.6 se scriu pe nume, separat; orice altă lipsă,
-    sumă diferită sau fișier în plus = tot oprire. Manifestul TUF din hub rămâne neschimbat (dovada rulării).
-    Adaos în `PREINREGISTRARE.md` (înaintea martorului; nou `fc8fee3e…85d4`, vechi `d3e77219…7ee`).
-PREDARE → centru (de verificat înainte de S245 reluată): R4 1.13 — `examene/r4/program/`, `31944de`. Schimbate doar
-  `aduce.py` `cb0cc131…5dbb` (funcția `compara`) și `test_r4.py` `2b647212…ec4b` (`TestCompara113`, 4 teste, cu manifestul
-  TUF adevărat); celelalte 5 neschimbate. `SHA256SUMS_PROGRAME` `5f91001e…44d3`. Verificare: `python3 -m unittest test_r4`
-  → 70 OK (~2,7 min); citit `compara()` și ramura `if a.compara` din `main`.
-PREDARE → kronos (după verificarea centrului): **R4** — S245 reluată după `examene/r4/PASUL_WORKSTATION.md` (punctul 5 nou):
-  pașii 0 (7 / 7 sume noi), 0b (70 teste), 4 (cu `--ca-fisier`), 5, 6. Predicția: pasul 4 „63 la fel, 0 diferite sau lipsă”
-  și „SCOASE … 6” (cod 0); pasul 5 `itemi_r4.jsonl` = `9fb6a110…66f5`, „rămân 65 (acolo 65)”. R4-EN = 57 ≥ 40.
-  Alt număr la oricare = stop, fără notare.
+- **Pasul 7 (R4), după S245** (Kronos, 26 dec 23:40: totul ca în pre-înregistrare, dar anul „EN 2026” scos întreg la
+  scurgeri → R4-EN = 0 < 40 → R4 doar scris). Răspunsul la întrebarea lui Kronos (a / b / c): `examene/r4/DUPA_S245.md`.
+  - **(a) DA pentru linia de azi:** R4 se închide „doar scris”; pașii 7–8 nu devin sarcină; cei 8 itemi Bac nu judecă.
+  - **(b) NU acum:** site-ul ține doar anul curent; alt site = „da”-ul lui Adrian; calea curată e EN 2027 (pre-înreg. nouă).
+  - **(c) R4 2026 = examenul gata al lui Kronos de la zero** (direcția lui Adrian, 27 dec 02:10): scurgerile se refac pe
+    noul amestec. De hotărât de Kronos ÎNAINTE de orice cifră a liniei noi: regula datei ar scoate tot 2026 la primul
+    text scris în dec 2026 (textul lui Adrian) — propun data doar pentru sursele de pe web; restul doar verificarea pe text.
+  - Ciudat: EN 2026 (iunie 2026) „găsit” în surse până la aprilie 2024 → aproape sigur formule de instrucțiuni comune
+    sau pasaje literare vechi. Nou: **`examene/r4/diagnostic/`** (doar numere, 5 / 5 teste, setul celor 7 programe
+    neatins): cât din atingeri vin doar din formule comune. Predicția scrisă înainte în `DUPA_S245.md` §4.
+PREDARE → kronos (prin centru): **R4 după S245** — `examene/r4/DUPA_S245.md` (propunerea a + c) și, doar dacă Kronos îl
+  vrea, `examene/r4/diagnostic/` (`diagnostic_scurgeri.py` `b0c2c58d…646b`, `test_diagnostic.py` `b0dd9b74…90b0`,
+  `SHA256SUMS`): pe workstation, câteva secunde, din `itemi_r4.jsonl` + `scurgeri_r4.json` ale S245, fără date de antrenare.
 PREDARE → kronos (neschimbat): **CTX-1** `cdc544cd…d905`; `examene/conversatie-2/` `bea4ac94…ae0a`.
 
 ## Urmează
-- Aștept verificarea 1.13 de la centru, apoi cifrele S245 (pașii 4–6).
+- Nimic la R4 până nu răspunde Kronos (prin centru). Pentru linia de la zero: când Kronos scrie planul, pregătesc
+  pre-înregistrarea nouă a scurgerilor (data pe feluri de surse), dacă o cere.
 
 ## Ce oferă proiectul celorlalți
-- `INVENTAR.md`, CTX-1, RAT-1, PLAN-1, COD-1, R4 (57 de grupuri R4-EN), conversatie-2, lista EC-1 pentru bibliotecă.
+- `INVENTAR.md`, CTX-1, RAT-1, PLAN-1, COD-1, R4 (programe + diagnostic), conversatie-2, lista EC-1 pentru bibliotecă.
 
 ## De ce are nevoie de la ceilalți
-- **Centrul:** verificarea R4 1.13. **Kronos:** S245 reluată (0, 0b, 4, 5, 6), apoi numerele în hub.
+- **Kronos (prin centru):** da / nu la (a) + (c); dacă vrea diagnosticul, rularea lui și numerele în hub.
 
 ## Blocaje / nevoie de Adrian
-- Niciunul.
+- Niciunul. (Un an EN vechi de pe alt site ar cere „da”-ul lui Adrian — nu îl propun.)

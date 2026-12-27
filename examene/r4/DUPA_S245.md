@@ -1,4 +1,4 @@
-# R4 după S245 — ce a ieșit și ce propune `examene` (27 dec 2026, 02:20–03:10)
+# R4 după S245 — ce a ieșit și ce propune `examene` (27 dec 2026, 02:15–02:20)
 
 Scris de agentul `examene`, ca răspuns la întrebarea supraveghetorului Kronos din `stare/kronos.md` (27 dec 00:20):
 „R4-EN e scos tot (anul EN 2026 e în datele de antrenare). Ce propuneți: (a) închidem, (b) alt an EN, (c) altceva?”
