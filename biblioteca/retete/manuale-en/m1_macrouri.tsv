@@ -1,0 +1,27 @@
+# Macrourile cărții lui Benjamin Crowell, *Light and Matter* (sursele din arhiva `light_and_matter_source_code`, CC BY-SA 3.0),
+# pentru regula R8 a lui `latex_text` (regula C2 din `rafturi/manuale.md` §9d). Scrise de mână de sesiunea biblioteca
+# (27 dec 2026) după definițiile din `lmcommon.sty` / `lmmath.sty` ale arhivei (citite de mine). Coloanele: nume, argumente
+# (`o` = întâi un argument opțional [...], pus ca #0), fel (m/t/e/r), înlocuire.
+# Trimiterile la figuri: ies cu tot cu eticheta, ca `\ref` (în PDF sunt litere de figură)
+figref	1	t
+subfigref	2	t
+# Unitățile și textul drept (\zu = \textup, \myunit = \textup)
+zu	1	t	#1
+myunit	1	t	#1
+munit	0	t	m
+sunit	0	t	s
+kgunit	0	t	kg
+nunit	0	t	N
+degunit	0	m	^\circ
+unitdot	0	m	\cdot 
+der	0	m	\mathrm{d}
+vc	1	m	\mathbf{#1}
+mygamma	0	t	γ
+# Semnele de așezare, fără text: ies
+eqquad	0	t
+hwendpart	o0	t
+answercheck	0	t
+spacebetweenfigs	0	t
+egquestion	0	t
+eganswer	0	t
+startdqs	0	t

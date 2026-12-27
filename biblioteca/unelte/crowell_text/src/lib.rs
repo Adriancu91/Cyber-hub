@@ -14,6 +14,8 @@ extern crate alloc;
 use alloc::string::String;
 use alloc::vec::Vec;
 
+pub mod m4;
+
 /// Câte niveluri de `__incl` se desfac (în arhivă: capitol → text comun → exemplu).
 pub const ADANCIME: u32 = 4;
 
@@ -194,4 +196,214 @@ pub fn trage(n: usize, k: usize, samanta: u64) -> Vec<usize> {
     }
     v.truncate(k);
     v
+}
+
+/// **C1** (0.2.0): textul unui capitol pentru cartea aleasă — întâi m4 (cu definițiile cărții, de ex. `lm.m4` +
+/// `lmseries.m4`, și cu `__incl` prin `cauta`), apoi blocurile `<% … %>` scoase. Întoarce și câte condiții s-au ales.
+pub fn carte(t: &str, definitii: &str, cauta: &mut dyn FnMut(&str) -> Gasire) -> (String, Numar, u32) {
+    let mut m = m4::M4::nou(cauta);
+    let _ = m.desface(definitii);
+    let o = m.desface(t);
+    let (o, be) = fara_eruby(&o);
+    let (o, _) = titluri_eg(&o);
+    let (o, _) = rame_trimiteri(&o);
+    let (o, _, _) = index_si_trimiteri(&o);
+    let mut nr = m.nr.clone();
+    nr.blocuri_eruby = be;
+    (o, nr, m.conditii)
+}
+
+/// Sfârșitul grupului `{…}` care începe la `i` (acolada deschisă), cu acolade în acolade; `None` dacă nu se închide.
+fn grup(b: &[u8], i: usize) -> Option<usize> {
+    let mut n = 0i32;
+    let mut j = i;
+    while j < b.len() {
+        match b[j] {
+            b'\\' => { j += 2; continue; }
+            b'{' => n += 1,
+            b'}' => { n -= 1; if n == 0 { return Some(j + 1); } }
+            _ => {}
+        }
+        j += 1;
+    }
+    None
+}
+
+/// **C4** (0.2.0): titlul unui exemplu, `\begin{eg}{Titlu}`, devine paragraf de sine (rând gol înainte și după), ca să
+/// nu se lipească de prima frază. Nimic nu se schimbă în titlu. Întoarce textul și câte titluri.
+pub fn titluri_eg(t: &str) -> (String, u32) {
+    let b = t.as_bytes();
+    let cheie = b"\\begin{eg}{";
+    let mut o = String::with_capacity(t.len() + 64);
+    let (mut i, mut s, mut n) = (0usize, 0usize, 0u32);
+    while i + cheie.len() <= b.len() {
+        if &b[i..i + cheie.len()] == cheie {
+            let a = i + cheie.len() - 1;
+            if let Some(f) = grup(b, a) {
+                o.push_str(&t[s..a]);
+                o.push_str("\n\n");
+                o.push_str(&t[a + 1..f - 1]);
+                o.push_str("\n\n");
+                n += 1;
+                i = f;
+                s = f;
+                continue;
+            }
+        }
+        i += 1;
+    }
+    o.push_str(&t[s..]);
+    (o, n)
+}
+
+/// Numele trimiterilor (`\figref{a}`, `\subfigref{a}{b}`, `\ref{a}`, `\pageref{a}`); întoarce sfârșitul trimiterii
+/// care începe la `i`, dacă e una.
+fn trimitere(b: &[u8], i: usize) -> Option<usize> {
+    for (nume, args) in [(&b"\\subfigref"[..], 2), (&b"\\figref"[..], 1), (&b"\\pageref"[..], 1), (&b"\\ref"[..], 1)] {
+        if b[i..].starts_with(nume) && b.get(i + nume.len()) == Some(&b'{') {
+            let mut j = i + nume.len();
+            for _ in 0..args {
+                if b.get(j) != Some(&b'{') { return None; }
+                j = grup(b, j)?;
+            }
+            return Some(j);
+        }
+    }
+    None
+}
+
+/// Cuvintele care stau lângă o trimitere doar ca s-o poarte (scrise de autor, dar fără înțeles fără numărul ei).
+const PURTATOARE: &[&str] = &["figure", "figures", "fig.", "figs.", "see", "and", "p.", "page", "on", "also", "e.g.,", "cf."];
+
+/// **C5** (0.2.0): ramele trimiterilor, care ar rămâne goale după ce trimiterea iese (numerele figurilor și ale
+/// paginilor nu există în surse: le face LaTeX). Doar scoate:
+/// - o paranteză al cărei conținut, fără trimiteri, `~`, virgule și cuvintele din [`PURTATOARE`], e gol
+///   (`(figure \figref{a})`, `(p.~\pageref{b})`) — cu spațiul dinainte;
+/// - `, \figref{a},` (trimiterea pusă între virgule) — amândouă virgulele;
+/// - `on p.~\pageref{a}`, `on page \pageref{a}`, `, p.~\pageref{a}` — cu spațiul dinainte.
+/// Restul trimiterilor le scoate apoi `latex_text` (R8 / `ARG_AFARA`). Întoarce textul și câte rame au ieșit.
+pub fn rame_trimiteri(t: &str) -> (String, u32) {
+    let b = t.as_bytes();
+    let mut o = String::with_capacity(t.len());
+    let mut n = 0u32;
+    let mut i = 0usize;
+    let mut s = 0usize;
+    while i < b.len() {
+        // (… trimiteri …)
+        if b[i] == b'(' {
+            if let Some(f) = t[i + 1..].find(')').map(|k| i + 1 + k) {
+                let inner = &t[i + 1..f];
+                if inner.contains('\\') && !inner.contains('(') && gol_fara_trimiteri(inner) {
+                    let mut st = i;
+                    while st > s && b[st - 1] == b' ' { st -= 1; }
+                    o.push_str(&t[s..st]);
+                    n += 1;
+                    i = f + 1;
+                    s = i;
+                    continue;
+                }
+            }
+        }
+        // , \figref{a},
+        if b[i] == b',' {
+            let mut j = i + 1;
+            while j < b.len() && (b[j] == b' ' || b[j] == b'\n' || b[j] == b'~') { j += 1; }
+            if j < b.len() && (b[j..].starts_with(b"\\figref{") || b[j..].starts_with(b"\\subfigref{")) {
+                if let Some(f) = trimitere(b, j) {
+                    if b.get(f) == Some(&b',') {
+                        o.push_str(&t[s..i]);
+                        n += 1;
+                        i = f + 1;
+                        s = i;
+                        continue;
+                    }
+                }
+            }
+        }
+        // on p.~\pageref{a} / on page \pageref{a} / , p.~\pageref{a}
+        let mut sarit = false;
+        for pre in [&b" on p.~"[..], b" on p. ", b" on page ", b" on page~", b", p.~", b", p. "] {
+            if b[i..].starts_with(pre) && b[i + pre.len()..].starts_with(b"\\pageref{") {
+                if let Some(f) = trimitere(b, i + pre.len()) {
+                    o.push_str(&t[s..i]);
+                    n += 1;
+                    i = f;
+                    s = i;
+                    sarit = true;
+                    break;
+                }
+            }
+        }
+        if sarit { continue; }
+        i += 1;
+        while i < b.len() && !t.is_char_boundary(i) { i += 1; }
+    }
+    o.push_str(&t[s.min(t.len())..]);
+    (o, n)
+}
+
+fn gol_fara_trimiteri(inner: &str) -> bool {
+    let b = inner.as_bytes();
+    let mut rest = String::new();
+    let mut i = 0;
+    let mut avea = false;
+    while i < b.len() {
+        if b[i] == b'\\' {
+            if let Some(f) = trimitere(b, i) { avea = true; rest.push(' '); i = f; continue; }
+            return false;
+        }
+        let c = inner[i..].chars().next().unwrap();
+        rest.push(if c == '~' || c == ',' || c == ';' { ' ' } else { c });
+        i += c.len_utf8();
+    }
+    avea && rest.split_whitespace().all(|w| PURTATOARE.contains(&w.to_lowercase().as_str()))
+}
+
+/// Semnul pus în locul unei trimiteri rămase după C5 (C6); `latex_text` îl lasă în text ca pe un cuvânt.
+pub const SEMN_TRIMITERE: &str = "TRIMITERELIPSA";
+
+/// **C7** (0.2.0): `\index{…}` iese peste tot (intrările de indice nu se tipăresc în pagină; autorul le pune și în
+/// formule, `$\index{…}cuvânt$`). **C6a:** orice trimitere rămasă (`\figref`, `\subfigref`, `\ref`, `\pageref`) devine
+/// [`SEMN_TRIMITERE`] — paragraful ei iese apoi întreg ([`fara_paragrafe_cu_semn`]), fiindcă numărul la care trimite nu
+/// există în surse. Întoarce textul, câte `\index` și câte trimiteri.
+pub fn index_si_trimiteri(t: &str) -> (String, u32, u32) {
+    let b = t.as_bytes();
+    let mut o = String::with_capacity(t.len());
+    let (mut i, mut s, mut ni, mut nt) = (0usize, 0usize, 0u32, 0u32);
+    while i < b.len() {
+        if b[i] == b'\\' {
+            if b[i..].starts_with(b"\\index{") {
+                if let Some(f) = grup(b, i + 6) { o.push_str(&t[s..i]); ni += 1; i = f; s = i; continue; }
+            }
+            if let Some(f) = trimitere(b, i) {
+                o.push_str(&t[s..i]);
+                o.push_str(SEMN_TRIMITERE);
+                nt += 1;
+                i = f;
+                s = i;
+                continue;
+            }
+            i += 2;
+            continue;
+        }
+        i += 1;
+    }
+    o.push_str(&t[s.min(t.len())..]);
+    (o, ni, nt)
+}
+
+/// **C6b:** după `latex_text`, paragrafele (despărțite de un rând gol) cu [`SEMN_TRIMITERE`] ies întregi. Întoarce
+/// textul rămas, câte paragrafe au ieșit și câte cuvinte aveau (numărate ca `latex_text`: bucăți cu cel puțin o literă).
+pub fn fara_paragrafe_cu_semn(t: &str) -> (String, u32, usize) {
+    let mut o: Vec<&str> = Vec::new();
+    let (mut n, mut w) = (0u32, 0usize);
+    for p in t.split("\n\n") {
+        if p.contains(SEMN_TRIMITERE) {
+            n += 1;
+            w += p.split_whitespace().filter(|x| x.chars().any(|c| c.is_alphabetic())).count();
+        } else {
+            o.push(p);
+        }
+    }
+    (o.join("\n\n"), n, w)
 }

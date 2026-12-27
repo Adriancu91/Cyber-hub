@@ -753,3 +753,15 @@ altă carte a lui (*Mechanics*). Martorul e PDF-ul întreg (85,9 MB, sumele egal
 **Întrebarea rămâne aceeași, cu o cifră în plus:** recomand acum „(b) trecut → M1 se ia, doar cartea «Light and Matter»”;
 celelalte 5 cărți din arhivă rămân afară (n-au martor). Scoaterea textului (C1 condițiile m4, C2 trimiterile la figuri)
 și proba de 30 a raftului le pregătesc între timp; „gata” cere oricum „da”-ul tău (punctul 8).
+
+## Î65 (aprobare + părere, punctele 5, 6 și 8) — M1 „Light and Matter”: textul e scos, proba 29 / 30; ce facem cu trimiterile la figuri
+Fișa `rafturi/manuale.md` §9d, rețeta `retete/manuale-en/RETETA-TEXT.md` §M1 (fără descărcare: arhiva e pe TUF). Legată de Î64.
+Am scris regulile C1–C7 înainte de fiecare probă (m4 cu valorile cărții, macrourile ei, titlurile exemplelor, ramele
+trimiterilor, indicele) și am citit trei probe: **21 → 26 → 29 / 30 curate**. Ies **243.190 de cuvinte** în engleză.
+**Problema:** sursele nu au numerele figurilor și ale paginilor (le face LaTeX la tipar), deci „as shown in figure \figref{x}”
+rămâne „as shown in figure ,”. Azi regula C6 **scoate întreg paragraful** cu o asemenea trimitere: **−70.910 de cuvinte (22,6 %)**.
+**Variante:** (a) așa: 243.190 de cuvinte, nimic adăugat; (b) o regulă care pune în locul trimiterii un semn fix
+(„figure [ref]”) și păstrează paragraful: ~314.100 de cuvinte, dar adaugă un semn care nu e al autorului (punctul 5),
+cu proba de 30 refăcută; (c) M1 afară.
+**Recomand (a) acum** („gata” cu sumele Laboratorului, dacă Î64 e „da”), iar (b) doar dacă vrei mai mult text din M1 după
+5 ianuarie. Întreb și „gata” (punctul 8): raftul „manuale EN”, lângă M2, cu atribuirea CC BY-SA 3.0 și aceeași licență mai departe.

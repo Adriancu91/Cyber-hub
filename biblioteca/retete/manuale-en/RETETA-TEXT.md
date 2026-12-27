@@ -20,5 +20,29 @@ sha256sum raft/*
 Altă sumă → oprire și scris centrului. În hub vine doar `numaratori.json`. Timp: câteva secunde.
 Atribuirea pe raft: „Tony R. Kuphaldt, *Lessons In Industrial Instrumentation*, v2.32, CC BY 4.0 (`ibiblio.org/kuphaldt/socratic/sinst/`)”.
 
-## M1 — *Light and Matter* (Crowell)
-Încă nu: vezi `rafturi/manuale.md` (data singurului commit din arhivă, 2023-01-25, și macro-urile lui Crowell).
+## M1 — *Light and Matter* (Crowell), doar cartea „Light and Matter” (CC BY-SA 3.0, fără fotografiile altora)
+**De rulat doar după „da”-ul centrului la Î64 și Î65** (fișa `rafturi/manuale.md` §9–§9d). Arhiva e pe TUF din 24 dec (M-48).
+```sh
+B=<biblioteca-kronos>/manuale-en; cd $B; mkdir -p m1 && cd m1
+sha1sum ../lm.tar.gz                                          # 4abc121157fe169de4ff569848c411adae664304 (manifestul M-48)
+tar xzf ../lm.tar.gz                                          # dosarul lm/
+(cd $H/biblioteca/unelte/crowell_text && cargo test --release --offline)   # 11 teste verzi
+CAP="pr/a pr/b n1/a n1/b n1/c n1/d n3/a n3/b n3/c n3/d n3/e cl/a cl/b cl/c cl/d cl/e cl/f vw/a vw/b vw/c vw/d em/a em/b em/c em/d em/e em/f em/g op/a op/b op/c op/d op/e qm/a qm/b qm/c qm/d qm/e"
+$H/biblioteca/unelte/crowell_text/target/release/crowell_text carte --radacina lm --iesire carte $CAP > carte.log
+sha256sum carte.log; (cd carte && cat $(ls | sort) | sha256sum)
+$H/biblioteca/unelte/latex_text/target/release/latex_text --iesire raft4 --sursa manuale-en-m1 \
+  --licenta "CC BY-SA 3.0; Benjamin Crowell, Light and Matter" \
+  --macrouri $H/biblioteca/retete/manuale-en/m1_macrouri.tsv --medii-afara reading,vocab,notation,othernotation \
+  --medii-formula "equation*,equation,align*,align,multline*,gather*" carte/*.tex
+$H/biblioteca/unelte/crowell_text/target/release/crowell_text fara-semn --texte raft4/texte.jsonl --iesire raft
+sha256sum raft4/texte.jsonl raft/*
+```
+**Trebuie să iasă (MĂSURAT aici, 27 dec, de două ori):** `carte.log` `b13035f47f7081705f8c138a22384ef1a690bd088b50e5d71d4a04acdcf5d8e1`
+(ultimul rând: 37 de capitole, 1 absent `qm/e`, 653 incluse, 1 lipsă, 10 cu două potriviri, 314 condiții m4); capitolele
+desfăcute, la un loc în ordinea numelor, `dd5137223929bbf24007d840a7ad6da2744855e654695163df1944af0e2b4779`;
+`raft4/texte.jsonl` `5acd6f07ef0a132eebb4fe51851533bec7195e619912ba0401410c71f5226bbd`; `raft/texte.jsonl`
+`3340f3cc1f4dd4d26b969f19ee0daf4547cffd3a8815fccda16f62e0567254e4`, `raft/numaratori.json`
+`95e720cb34b65f15394c946f93dc05d3c8adb57155cefd4482e00c80579ff6cd` (37 de texte, 243.190 de cuvinte). Tabelul de macrouri:
+`f544d5881fd80a0067542edc20a7b8cf64347decee8bff17ed16f7a5084a1d4f`. Altă sumă → oprire și scris centrului. În hub vin doar
+cele două `numaratori.json`. Timp: câteva secunde. Atribuirea pe raft: „Benjamin Crowell, *Light and Matter*, CC BY-SA 3.0
+(`lightandmatter.com`), fără fotografiile și desenele altor autori (nu intră: e doar text)”; aceeași licență mai departe.

@@ -270,3 +270,49 @@ Rulat exact după §9b (unealta nouă `unelte/crowell_text` 0.1.0, 6 teste; `lat
   Matter”, altfel intră text al altor cărți. Și 596 de `\figref{…}` rămân ca nume de figură („coin-no-p”). Ambele → regulile
   C1, C2 de mai jos, înainte de proba de 30 a raftului.
 → Î64: recomand acum **(b) trecut → M1 („Light and Matter”) se ia**; celelalte 5 cărți din arhivă rămân afară.
+
+## 9d. M1 — scoaterea textului: regulile C1–C3, **scrise înainte de proba de 30 a raftului** (27 dec 2026, ~20:48)
+Pregătire (Î59 (3): arhiva în sesiune doar pentru unealtă și probă); „gata” rămâne după Î64 și „da”-ul centrului.
+- **C1 — m4 cu valorile cărții** (`crowell_text carte`, 0.2.0, 8 teste): definițiile din `lm.m4` + `lmseries.m4` ale arhivei
+  (`__lm_series` = 1, `__me` = `__sn` = `__mod` = `__problems` = … = 0, `__pe` = PE); `m4_ifelse` / `m4_eval` alese după ele
+  (314 condiții), `__incl` și `m4_include` desfăcute în ordinea lui m4; comentariile `//%` ies; apoi blocurile `<% … %>`.
+  Rulat (MĂSURAT): 37 de capitole, 653 de texte comune puse în loc, 1 negăsit, 10 cu două potriviri (toate probleme de
+  la sfârșit de capitol, lăsate afară).
+- **C2 — macrourile cărții** (R8 din `latex_text`, tabelul `retete/manuale-en/m1_macrouri.tsv`, scris de mână după
+  `lmcommon.sty` / `lmmath.sty`): trimiterile la figuri ies ca `\ref`; unitățile (`\munit` → m …) și `\zu` / `\myunit`
+  (text drept) își pun textul; semnele de așezare fără text ies.
+- **C3 — mediile:** formulele afișate (`equation*`, `align*`, `multline*`, `gather*` …) rămân întregi, în LaTeX (R4c);
+  ies întregi listele de lecturi (`reading`: cărțile altora) și glosarele de la sfârșit de capitol (`vocab`, `notation`,
+  `othernotation`: tabele de termeni). Rest: regulile de azi ale lui `latex_text`.
+- **Ce iese (MĂSURAT):** 37 de texte (capitole), **313.404 cuvinte**; 4.459 de macrouri desfăcute, 5.610 formule păstrate.
+- **Proba 1:** 30 de paragrafe cu cel puțin 20 de cuvinte în afara formulelor, sămânța **20261237** (`crowell_text proba`,
+  cu acoperirea față de PDF-ul din 2020 alături), citite de mine: curate / cu resturi / altă limbă / bănuială de text
+  generat sau tradus automat / dubluri / greșite sau învechite. Pragul obișnuit: ≥ 27 / 30 curate.
+- **Proba 1 (MĂSURAT, citite de mine): 21 / 30 curate — NU trece.** 9 cu resturi: 4 titluri de exemplu lipite de prima
+  frază („…Snell's law A submarine…”), 4 rame goale de trimiteri („In figure in on page ,”, „flute, , is”, „problem on p. .”),
+  1 `\cdotm` (macroul de unitate lipit de litera următoare); un `\$` (bani) ajuns „$” printre formule. 0 altă limbă,
+  0 generat / tradus, 0 dubluri, 0 greșite (un rând din lista de „idei greșite” a autorului e greșit doar scos din listă).
+- **Regulile noi, scrise înainte de proba 2** (sămânța **20261238**, aceeași tragere): **C4** titlul `\begin{eg}{…}` devine
+  paragraf de sine; **C5** ramele trimiterilor ies (paranteza care rămâne goală fără trimitere, `, \figref{…},`,
+  `on p.~\pageref{…}`) — doar scot, nu adaug cuvinte; **C2b** `\unitdot` → `\cdot ` cu spațiu.
+- **Proba 2 (MĂSURAT, citite de mine): 26 / 30 curate — NU trece (pragul 27).** 4 cu resturi: 3 „figure” rămas fără
+  număr („panel of figure ,”, „shown in figure, so”, „Figure shows a way”), 1 `$\index{…}neutral$` (indicele pus de
+  autor într-o formulă). Celelalte categorii: 0. Titlurile de exemplu (C4) și ramele (C5) n-au mai apărut.
+- **Regulile noi, scrise înainte de proba 3** (sămânța **20261239**): **C7** `\index{…}` iese peste tot (nu se tipărește
+  niciodată); **C6** orice trimitere rămasă după C5 (`\figref`, `\ref`, `\pageref`) devine un semn, iar **paragraful cu
+  semnul iese întreg** (ca R5: trimite la un număr care nu există în surse; nu adaug și nu schimb cuvinte).
+  Cât costă (MĂSURAT): **719 paragrafe, 70.910 cuvinte (22,6 %)**; rămân **243.190 de cuvinte** în 37 de capitole.
+- **Proba 3 (MĂSURAT, citite de mine): 29 / 30 curate — trece.** 1 cu resturi: titlul opțional al unei casete
+  („[Newton's second law]”) rămas lângă formulă, cu un `\hspace{45mm}` în formula păstrată. De știut, numărate curate:
+  2 locuri „years.(a)” (literele subîntrebărilor lipite de punct, fără spațiu). 0 altă limbă, 0 generat / tradus automat,
+  0 dubluri, 0 greșite (o problemă cu o greșeală de algebră pusă intenționat de autor: „găsește greșeala”).
+  Subiecte delicate: un exercițiu despre radiații și cancer (întrebare de fizică), unul despre topirea ghețarilor (ipoteză
+  de calcul) — explicații de manual, fără sfaturi. Date despre oameni: doar oameni de știință, cu numele lor istorice.
+- **Ce iese (MĂSURAT; aceeași sumă la două rulări):** 37 de texte, **243.190 de cuvinte**; `texte.jsonl` SHA-256
+  `3340f3cc1f4dd4d26b969f19ee0daf4547cffd3a8815fccda16f62e0567254e4`, `numaratori.json`
+  `95e720cb34b65f15394c946f93dc05d3c8adb57155cefd4482e00c80579ff6cd`. Paragrafe de ≥ 20 de cuvinte repetate întocmai: 17
+  din 2.963 (0,6 %; autorul își repetă explicațiile, ca la M2) — rămân. Îndreptări de mână: 0.
+- **Ce pierdem cu C6: 70.910 de cuvinte (22,6 %)** — paragrafe bune la care doar numărul figurii lipsește. Le-am putea
+  păstra cu o regulă care pune în locul trimiterii un cuvânt fix (de ex. „figure [ref]”) — asta adaugă cuvinte, deci e
+  punctul 5 → **Î65**. Până la răspuns rămâne varianta care doar scoate.
+→ Rețeta de rulare pe TUF, fără descărcare: `retete/manuale-en/RETETA-TEXT.md` §M1. „Gata” doar după Î64 și Î65.

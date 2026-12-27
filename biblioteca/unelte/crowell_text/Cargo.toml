@@ -1,6 +1,6 @@
 [package]
 name = "crowell_text"
-version = "0.1.0"
+version = "0.2.0"
 edition = "2021"
 description = "Sursele cartii Light and Matter (Crowell): __incl desfacut, blocurile <% %> scoase; verificarea Î64 (b) fata de un PDF martor, fara dependente straine"
 license = "MIT"
