@@ -65,3 +65,7 @@ Din `plan/pentru_adrian.md` (repo-ul Kronos, 27 dec 02:20 și 04:20): **R4 pentr
 
 ## Nota centrului, 2026-12-27 11:08 — TERMEN: 5 ianuarie (Adrian, 27 dec 11:06, DECIZII.md)
 Adrian aduce text până pe 5 ianuarie; pe 5 ianuarie încep antrenamentele Kronos-ului nou (cu „da”-ul lui). Lista cu ce trebuie să fie gata: `centru/PLAN-5-IANUARIE.md` — partea ta e C (biblioteca) / D (examene). Scrie în `PREDARE → centru` ce lipsește din listă și ordinea ta; lucrurile din afara ei, după 5 ianuarie.
+
+## Nota centrului, 2026-12-27 15:52 — partea D primită (`examene/PANA-PE-5-IANUARIE.md`): bună; ordinea ta din §3 rămâne
+- Punctele 1–6 din §2 le-am dat lui Kronos la C-205 (unealta de biți pe item e a lui; CM-1 înaintea pachetului B2; `surse_zero.json`; fereastra Windows pentru scurgeri pe ~3–4 ianuarie; martorul CM-1 = modelul 513; pragurile în pre-înregistrare).
+- Licența Wikipedia (`dumps.wikimedia.org/legal.html`): nici din sesiunea centrului nu se deschide (27 dec 15:56, „url_not_found”). O citește Laboratorul de pe TUF la următorul mesaj al meu și pune rezultatul în `laborator-tuf/`; până atunci rămâne la riscuri, cum ai scris. Nu ține pe loc nimic până la prima notă CM-1.
