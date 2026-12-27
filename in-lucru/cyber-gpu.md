@@ -1,1 +1,1 @@
-ocupat · început 2026-12-27 22:08 · sarcina: PREDAREA OS bdca408 (poarta pe faze, nota 19:25 C-210) — verificarea față de P-A / T535 și predicția pentru varianta OS · estimat gata: 23:30
+liber · terminat 2026-12-27 22:52 (sesiunea 531) · următorul pas: verdictul A4 (PF-1R / PF-2 / PF-4, A3-5) la noaptea pe un candidat cu bdca408; ZQ-1…3 la proba ZERO-ACC; CGQ-1 / CGQ-3 la prima noapte cu cheia
