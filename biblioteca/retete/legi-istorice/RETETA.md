@@ -1,8 +1,11 @@
-# Rețeta „legi istorice” din Wikisource RO v0.2 (tura a douăzeci și cincea, 26 dec 2026) — FĂRĂ DESCĂRCARE, NU E ÎNCĂ DE RULAT
+# Rețeta „legi istorice” din Wikisource RO v0.3 (tura a douăzeci și noua, 27 dec 2026) — FĂRĂ DESCĂRCARE NOUĂ; `ro` de rulat după „gata” (Î58)
 
-Fișa: `biblioteca/rafturi/legi.md` §8–§9. Hotărârea: Î21 (24 dec 20:40). **Starea: raftul `ro` nu e „gata”** (proba a
-doua 24 / 29, sub 9 din 10); rețeta e scrisă ca să se poată verifica sumele, dar **nu se predă Laboratorului** până nu
-răspunde centrul la Î54. Raftul `md` așteaptă Î54 (2).
+Fișa: `biblioteca/rafturi/legi.md` §8–§9 și §12. Hotărârile: Î21 (24 dec 20:40) și **Î54 (27 dec 07:06, „cum recomanzi”)**:
+(1)(a)(i) îndreptările de mână în hub, în `corecturi.tsv` (3 acte, 9 cuvinte), puse de `curata_texte` 0.5.0
+`--corecturi`; (1)(b) „Distribuția steagurilor la oștire” (1863) afară, `NU_E_ACT`, și (1)(c) Legea 59/1974 afară,
+`COPIE_BAZA_DATE` — amândouă în `scoase.jsonl` (id + motiv); (2)(b) raftul `md` = doar `md_7.jsonl` (cele 7 acte fără
+niciun semn al portalului), în niciun set până nu recitesc legea lor și hotărăște Adrian. **Starea:** `ro` — proba a treia
+27 / 27, „gata” cerut centrului (**Î58**); `md` — proba întâi 4 / 7, rămâne în lucru (Î58 (2)).
 
 ## 1. Sursa și licența
 - Aceeași arhivă și aceleași două tabele ca rețeta `wikisource-ro` (§1 acolo: adresele, octeții, SHA-1 și SHA-256);
@@ -16,32 +19,34 @@ răspunde centrul la Î54. Raftul `md` așteaptă Î54 (2).
 ```sh
 L=<dosarul bibliotecii>/legi-istorice-20261201; mkdir -p $L     # dosar nou, gol
 (cd $H/biblioteca/unelte/alege_legi && cargo test --release --offline)                                  # 4 teste verzi
-(cd $H/biblioteca/unelte/curata_texte && cargo test --release --offline && sh tests/proba/ruleaza.sh)   # 6 verzi, „proba trece”
+(cd $H/biblioteca/unelte/curata_texte && cargo test --release --offline && sh tests/proba/ruleaza.sh)   # 7 verzi, „proba trece”
 (cd $H/echipa-25/e25-note/curatare && cargo build --release --offline)
 AL=$H/biblioteca/unelte/alege_legi/target/release/alege_legi; CT=$H/biblioteca/unelte/curata_texte/target/release/curata_texte
 CU=$H/echipa-25/e25-note/curatare/target/release/curata; R=$H/biblioteca/retete/legi-istorice
 # 0. dacă $D/tv/texte.jsonl lipsește: pașii 0–2 din rețeta wikisource-ro (11 s)
 # 1. alegerea și etichetele (sub 1 s)
 $AL --texte $D/tv/texte.jsonl --ani $R/ani.tsv --iesire $L/ales
-# 2. curățarea, pe fiecare raft (câteva secunde)
-for r in ro md; do $CT --texte $D/tv/texte.jsonl --lista $L/ales/$r.jsonl --limba-ro --fara-note-goale --fara-coada-wiki \
-  --def-wiki --iesire $L/p_$r && $CU --dubluri $L/p_$r/curat.jsonl $L/p_$r/d; done
+# 2. curățarea (câteva secunde): `ro` cu cele 2 scoase și cele 3 îndreptări de mână; `md` doar cele 7
+O="--limba-ro --fara-note-goale --fara-coada-wiki --def-wiki"
+$CT --texte $D/tv/texte.jsonl --lista $L/ales/ro.jsonl --scoate $R/scoase.jsonl --corecturi $R/corecturi.tsv $O --iesire $L/p_ro
+$CT --texte $D/tv/texte.jsonl --lista $R/md_7.jsonl $O --iesire $L/p_md
+for r in ro md; do $CU --dubluri $L/p_$r/curat.jsonl $L/p_$r/d; done
 ```
 Memorie: sub 100 MB. Timp: sub 15 s după `tv/`.
 
-## 3. Cum se verifică (MĂSURATE aici, 26 dec 2026; hub la commitul acestei rețete, `pachet_kronos` la `367d85297`, `curatare` la `bd4f59703`)
+## 3. Cum se verifică (MĂSURATE aici, 27 dec 2026: arhiva și tabelele aduse din nou, sumele = `wikisource-ro` §1; `pachet_kronos` și `curatare` la HEAD-ul hub-ului de azi)
 | fișier | SHA-256 | numere |
 |---|---|---|
-| `D/tv/texte.jsonl` | `c2590b586d7cee96489c928d478f8fee711016ba8af681c57578a8acefa6f368` | 12.689 rânduri (ca la `wikisource-ro`) |
-| `ales/ro.jsonl` | `d3ab298b4756b9dca256bf9dbe833ca2617be48a139729c4f4cc55d47ad58f3a` | 29 de acte |
-| `ales/md.jsonl` | `2fcaebc1bd6aef829c974818d197e269e38851487841afb9bea9c322a14ed91f` | 17 acte |
-| `ales/afara.tsv` | `50295f56606a5b7c77d6df970d5b3e6333ba8f6d778d21b61230495d7754a361` | 61: `LISTA` 52, `FARA_DIACRITICE` 4, `SCURT` 2, `PARTID_NECLAR` 2, `NERECUNOSCUT` 1 |
-| `ales/numaratori.json` | `d9eebb2d689af16b1d877b4a6dd4decfb3a3045016b854413caf8bbca17784c6` | `candidati` 107 |
-| **`p_ro/curat.jsonl`** | **`000b666522c9e83108e171f99cfdeb04b4bec927b34015035802194fa66b44df`** | **29 de texte, 72.447 de cuvinte**, 535.275 o.; `d.dubluri.jsonl` gol |
-| `p_ro/jurnal.jsonl` | `7835420a8a80a2a853455e9b7bf26fa41d35bd8a95d8fc8fd0a45e17c090c821` | rămâne pe TUF |
-| `p_ro/numaratori.json` | `d0f4dfad8e97ca279d8fba3b3b1b19cda105023d4473ead8d86020863ca7935c` | `proprii.coada_wiki` 4, `cap_wiki` 1, `def_wiki` 2 texte |
-| `p_md/curat.jsonl` | `b295f127e81cc14a708b5531fb40b87e3aeb082691e6bead4c928d8ca8403505` | 17 texte, 125.406 cuvinte; `d.dubluri.jsonl` (`a9a144db…`): 1 cuprins (forma din 2001 în cea cu modificări) |
-Altă sumă → oprire și scris centrului. În hub vin doar cele trei `numaratori.json` și `d.dubluri-rezumat.json`.
+| `D/tv/texte.jsonl` | `c2590b586d7cee96489c928d478f8fee711016ba8af681c57578a8acefa6f368` | 12.689 rânduri (= v0.2) |
+| `ales/ro.jsonl`, `ales/md.jsonl` | `d3ab298b…8f3a`, `2fcaebc1…f91f` | 29 și 17 acte (= v0.2) |
+| **`p_ro/curat.jsonl`** | **`9546869922401b83c5ab68b6ef2c6c38624c724828971672766a485b424e5248`** | **27 de texte, 65.844 de cuvinte**; `afara.tsv` 2 × `SCOS_DIN_LISTA` (`7f054ff1…7618`); `d.dubluri.jsonl` gol |
+| `p_ro/numaratori.json` | `e192957350d4e8022c06d3bd346dbda41e615b22e454db2244575397172fc339` | `proprii.corectura_mana` 3 texte / 3 îndreptări; `coada_wiki` 4, `cap_wiki` 1, `def_wiki` 2 |
+| `p_ro/jurnal.jsonl` | `5fb5f3eeae3bafa4689f0bf693043b2c219956173fd9822d2febe1c60a6e566e` | rămâne pe TUF (are și cele 3 îndreptări: locul, cum era, cum e) |
+| `p_md/curat.jsonl` | `64a4d9569dab9217e3abea915aa83caad07a0aa507fac263a33c3d75df288b56` | 7 texte, 26.143 de cuvinte; `d.dubluri.jsonl` gol |
+| `p_md/numaratori.json` | `362418e5531793e28fb845b07e22c8f0a2abf294808e4bea537ecc2a51a6eb3b` | — |
+Fără `--corecturi`, `curata_texte` 0.5.0 dă la octet ieșirea lui 0.4.0 (încercat azi: `p_ro` fără cele două liste noi =
+`000b6665…44df`, ca în v0.2). Altă sumă → oprire și scris centrului. În hub vin doar `numaratori.json` și
+`d.dubluri-rezumat.json`.
 
 ## 4. Ordinea de citire (`CITITOR.md`)
 Toate textele întregi (sunt puține): întâi cele 29 `ro`, în ordinea anilor; `md` doar după Î54 (2).

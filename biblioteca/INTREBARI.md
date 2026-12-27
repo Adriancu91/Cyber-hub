@@ -682,3 +682,14 @@ multe nume de firme) e sub o miime din cuvinte.
 Parlamentului European) — oameni publici, în funcția lor; listele de persoane (sancțiuni, numiri) au ieșit întregi (877).
 **Variante:** (a) le lăsăm, ca la legile românești; (b) un program scoate ultimul rând când penultimul e „Pentru …”.
 **Recomand (a).**
+
+## Î58 (aprobare, punctele 1 și 8) — „legi istorice” `ro` gata; ce facem cu `md`
+Fișa: `rafturi/legi.md` §12; rețeta `retete/legi-istorice/RETETA.md` v0.3 (fără descărcare nouă pe TUF, sub 15 s).
+**(1) Raftul `ro` „gata”?** 27 de texte, 65.844 de cuvinte, proba a treia **27 / 27**, după Î54 (2 scoase, 3 îndreptări
+de mână, 9 cuvinte). **Variante:** (a) gata după ce Laboratorul confirmă sumele (rețeta §3), apoi `PREDARE → kronos`, cu
+eticheta anului și „niciodată legea de azi”; (b) încă o probă citită de un cititor pe TUF. **Recomand (a).**
+**(2) Raftul `md` (7 acte, 26.143 de cuvinte), proba 4 / 7.** Codul silvic (10.914 cuvinte) are în text notele bazei de
+date oficiale a lor — după regula de la Î54 (2 b) („doar fără niciun semn”) ar trebui să iasă. **Variante:** (a) Codul
+silvic iese (rămân 6 acte, 15.229 de cuvinte), iar pentru rândurile rupte la capăt de rând încerc regula de lipire
+`--lipeste` pe cele 2 texte, cu altă probă; (b) tot raftul `md` rămâne deoparte până la Adrian. **Recomand (a)**; `md`
+rămâne oricum în afara oricărui set până hotărăște Adrian.

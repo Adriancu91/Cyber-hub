@@ -24,9 +24,14 @@
 //! (o valoare șir), curăță fiecare text cu `curatare::curata_cu` (§1 + §2, plus §2b dacă `--lipeste`) și scrie:
 //! `curat.jsonl` (`id`, `title` și `autor` dacă sunt șiruri, `text`), `jurnal.jsonl` (un rând pe corectură:
 //! `{"id": …, "jurnal": <rândul din jurnalul lui curata>}` — de aici se pot întoarce), `numaratori.json` (doar numere).
+//! `--corecturi f.tsv` (0.5.0, 27 dec 2026; Î54 (1)(a)(i)): îndreptările de mână (`id ⇥ era ⇥ acum`, vezi
+//! `curata_texte::citeste_corecturi`), puse **la sfârșit**, pe textul deja curățat; fiecare `era` trebuie să apară o
+//! singură dată, iar fiecare id din fișier trebuie să fie printre textele scrise — altfel oprire. În jurnal câte un rând
+//! (`proprii.corectura_mana`, cu `la_octetul`, `era`, `acum`); numărate la `proprii.corectura_mana`. Fără opțiune,
+//! ieșirea e la octet cea a lui 0.4.0.
 //! Cod 0; 1 la o eroare de citire sau un rând stricat (nu sare nimic pe tăcute).
 use aduna_set::json;
-use curata_texte::{alta_limba, semne_ro_la_mie, Numaratori};
+use curata_texte::{alta_limba, aplica_corecturi, citeste_corecturi, semne_ro_la_mie, Corectura, Numaratori};
 use std::collections::HashSet;
 use std::io::{BufRead, BufReader, BufWriter, Write};
 
@@ -45,6 +50,7 @@ fn main() {
     let mut coada = false;
     let mut def = false;
     let mut camp = String::from("text");
+    let mut corecturi: Option<String> = None;
     let mut opt = curatare::Optiuni::default();
     let mut i = 0;
     while i < a.len() {
@@ -74,7 +80,7 @@ fn main() {
                 i += 1;
                 continue;
             }
-            "--texte" | "--iesire" | "--camp" | "--doar" | "--scoate" | "--lista" => {}
+            "--texte" | "--iesire" | "--camp" | "--doar" | "--scoate" | "--lista" | "--corecturi" => {}
             x => opreste(&format!("argument necunoscut: {}", x)),
         }
         let v = a.get(i + 1).cloned().unwrap_or_else(|| opreste("lipsește o valoare"));
@@ -84,6 +90,7 @@ fn main() {
             "--camp" => camp = v,
             "--scoate" => scoate.push(v),
             "--lista" => lista.push(v),
+            "--corecturi" => corecturi = Some(v),
             _ => doar = Some(v),
         }
         i += 2;
@@ -130,6 +137,12 @@ fn main() {
             }
         }
     }
+    let cor: Vec<Corectura> = match &corecturi {
+        Some(f) => citeste_corecturi(&std::fs::read_to_string(f).unwrap_or_else(|e| opreste(&format!("{}: {}", f, e))))
+            .unwrap_or_else(|e| opreste(&format!("{}: {}", f, e))),
+        None => Vec::new(),
+    };
+    let mut folosite: HashSet<String> = HashSet::new();
     let tab = curatare::limba::Tabel::nou();
     std::fs::create_dir_all(&iesire).unwrap_or_else(|e| opreste(&e.to_string()));
     let cr = |n: &str| BufWriter::new(std::fs::File::create(format!("{}/{}", iesire, n)).unwrap_or_else(|e| opreste(&e.to_string())));
@@ -239,7 +252,27 @@ fn main() {
             }
         }
         o.push_str(", \"text\": ");
-        json::scrie_sir(&mut o, &rez.text());
+        let mut final_t = rez.text();
+        let ale_lui: Vec<&Corectura> = cor.iter().filter(|c| c.id == id).collect();
+        if !ale_lui.is_empty() {
+            let (nt, unde) = aplica_corecturi(&final_t, &ale_lui).unwrap_or_else(|e| opreste(&e));
+            for (c, la) in ale_lui.iter().zip(unde.iter()) {
+                let e = n.reguli.entry("proprii.corectura_mana").or_insert((0, 0));
+                e.1 += 1;
+                let mut j = String::from("{\"id\": ");
+                json::scrie_sir(&mut j, &id);
+                j.push_str(&format!(", \"jurnal\": {{\"regula\": \"proprii.corectura_mana\", \"la_octetul\": {}, \"era\": ", la));
+                json::scrie_sir(&mut j, &c.era);
+                j.push_str(", \"acum\": ");
+                json::scrie_sir(&mut j, &c.acum);
+                j.push_str("}}");
+                writeln!(jur, "{}", j).unwrap();
+            }
+            n.reguli.entry("proprii.corectura_mana").or_insert((0, 0)).0 += 1;
+            folosite.insert(id.clone());
+            final_t = nt;
+        }
+        json::scrie_sir(&mut o, &final_t);
         o.push('}');
         writeln!(cur, "{}", o).unwrap();
         for l in rez.jurnal().lines() {
@@ -254,6 +287,11 @@ fn main() {
             writeln!(jur, "{}", o).unwrap();
         }
     }
+    for c in &cor {
+        if !folosite.contains(&c.id) {
+            opreste(&format!("--corecturi: id {} nu e printre textele scrise", c.id));
+        }
+    }
     cur.flush().unwrap();
     jur.flush().unwrap();
     afa.flush().unwrap();
@@ -264,6 +302,7 @@ fn main() {
         (l, ng, c) if c || def => format!("curata_texte 0.4.0{}{}{}{}", if l { " --lista" } else { "" }, if ng { " --fara-note-goale" } else { "" }, if c { " --fara-coada-wiki" } else { "" }, if def { " --def-wiki" } else { "" }),
         (_, _, _) => unreachable!(),
     };
+    let program = if corecturi.is_some() { format!("curata_texte 0.5.0{} --corecturi", &program["curata_texte 0.4.0".len()..]) } else { program };
     std::fs::write(format!("{}/numaratori.json", iesire), n.json(&program, opt.lipire, &fl, sarite))
         .unwrap_or_else(|e| opreste(&e.to_string()));
 }

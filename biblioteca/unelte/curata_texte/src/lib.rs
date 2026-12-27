@@ -272,3 +272,66 @@ pub fn def_wiki(t: &str) -> (String, usize) {
     }
     (o, n)
 }
+
+/// O îndreptare de mână (`--corecturi`, 0.5.0; `retete/legi-istorice/corecturi.tsv`, Î54 (1)(a)(i)): în textul cu `id`,
+/// șirul `era` (care trebuie să apară **o singură dată**) devine `acum`.
+#[derive(Debug, PartialEq, Eq, Clone)]
+pub struct Corectura {
+    pub id: String,
+    pub era: String,
+    pub acum: String,
+}
+
+fn desface_tsv(c: &str) -> Result<String, String> {
+    let mut o = String::new();
+    let mut it = c.chars();
+    while let Some(x) = it.next() {
+        if x != '\\' {
+            o.push(x);
+            continue;
+        }
+        match it.next() {
+            Some('n') => o.push('\n'),
+            Some('t') => o.push('\t'),
+            Some('\\') => o.push('\\'),
+            _ => return Err(String::from("„\\” urmat de altceva decât n, t sau \\")),
+        }
+    }
+    Ok(o)
+}
+
+/// Citește fișierul de îndreptări: rânduri `id ⇥ era ⇥ acum` (`\n`, `\t`, `\\` scrise așa); rândurile goale și cele care
+/// încep cu `#` se sar. Orice alt rând stricat → eroare (nu se sare nimic pe tăcute).
+pub fn citeste_corecturi(s: &str) -> Result<alloc::vec::Vec<Corectura>, String> {
+    let mut v = alloc::vec::Vec::new();
+    for (k, r) in s.lines().enumerate() {
+        if r.trim().is_empty() || r.starts_with('#') {
+            continue;
+        }
+        let c: alloc::vec::Vec<&str> = r.split('\t').collect();
+        if c.len() != 3 || c[0].is_empty() || c[1].is_empty() {
+            return Err(alloc::format!("rândul {}: trebuie id ⇥ era ⇥ acum", k + 1));
+        }
+        let era = desface_tsv(c[1]).map_err(|e| alloc::format!("rândul {}: {}", k + 1, e))?;
+        let acum = desface_tsv(c[2]).map_err(|e| alloc::format!("rândul {}: {}", k + 1, e))?;
+        v.push(Corectura { id: String::from(c[0]), era, acum });
+    }
+    Ok(v)
+}
+
+/// Pune îndreptările unui text, în ordinea din fișier. Fiecare `era` trebuie să apară exact o dată în textul de atunci.
+/// Întoarce textul nou și, pentru fiecare îndreptare, octetul unde a fost pusă.
+pub fn aplica_corecturi(t: &str, c: &[&Corectura]) -> Result<(String, alloc::vec::Vec<usize>), String> {
+    let mut s = String::from(t);
+    let mut unde = alloc::vec::Vec::new();
+    for x in c {
+        let n = s.matches(x.era.as_str()).count();
+        if n != 1 {
+            return Err(alloc::format!("id {}: „{}” apare de {} ori (trebuie o dată)", x.id, x.era, n));
+        }
+        let i = s.find(x.era.as_str()).unwrap_or(0);
+        s.replace_range(i..i + x.era.len(), &x.acum);
+        unde.push(i);
+    }
+    Ok((s, unde))
+}

@@ -286,3 +286,20 @@ pe două probe inventate (cu și fără `--serii`). Datele stau în afara hub-ul
   stat) rămân. → **Î57** (2).
 - **Ce înseamnă pentru Kronos (SOCOTIT):** 22,3 mil. de cuvinte de limbă juridică scrisă îngrijit, ~1,4 × raftul de
   literatură veche; e traducere de om (oficială), deci un raft separat, cu greutatea hotărâtă de Adrian.
+
+## 12. „Legi istorice” v0.3 (tura a douăzeci și noua, 27 dec 2026, după Î54) — proba a treia
+Arhiva Wikisource și cele două tabele aduse din nou în sesiunea mea (sumele = rețeta `wikisource-ro` §1); `tv/`, `ales/` și
+ieșirea v0.2 refăcute la octet. Apoi, după Î54: `scoase.jsonl` (2: `NU_E_ACT`, `COPIE_BAZA_DATE`), `corecturi.tsv` (3 acte)
+puse de `curata_texte` 0.5.0 `--corecturi` (opțiune nouă, cu test; fără ea, ieșirea e la octet cea a lui 0.4.0), `md_7.jsonl`.
+- **Îndreptările de mână (regula de 1 %):** 3 texte, **9 cuvinte** din 65.844 ale raftului (0,014 %; cel mai mult într-un
+  text: 4 din 1.237 = 0,32 %) — coperta „Statutu / PartiduluiComunist” (1945), coperta „STATUTU / PARTIDULU / … / ROMÂ”
+  (1948), semnăturile lipite ale legii stemei (1921), despărțite pe rânduri fără nicio literă schimbată. Locul, cum era și
+  cum e acum: în `corecturi.tsv` (în hub, cu „da”-ul de la Î54) și în `jurnal.jsonl` (pe TUF).
+- **Proba a treia, `ro` (27 de texte, toate):** 24 la octet ca la proba a doua (curate atunci), cele 3 îndreptate recitite
+  (început și locul îndreptat) → **27 / 27 curate** (MĂSURAT). Cifrele raftului: **27 de texte, 65.844 de cuvinte**.
+  → „gata” cerut: **Î58** (1).
+- **Proba întâi, `md` (toate cele 7; început, un loc din mijloc ales cu sămânța 20261227, sfârșit): 4 / 7 curate.** Cu
+  resturi: legea limbilor (1989) și declarația suveranității (1990) au rândurile rupte la capăt de rând (de la tipar), iar
+  declarația începe cu „Declarați” (cuvânt ciuntit); **Codul silvic** are, în corpul textului, notele bazei de date
+  oficiale a lor („[Art.12 în redacția LP327 din 18.07.03, MO200/19.09.03, art.771]”) — un semn al portalului pe care
+  primele 600 de semne nu-l arătau. → **Î58** (2).

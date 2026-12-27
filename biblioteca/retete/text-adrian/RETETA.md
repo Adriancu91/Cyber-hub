@@ -1,10 +1,16 @@
-# Rețeta „textul lui Adrian” (rafturile `adrian` și `prieteni`) v0.1 — propunere (tura a douăzeci și opta, 27 dec 2026)
+# Rețeta „textul lui Adrian” (rafturile `adrian` și `prieteni`) v0.2 — aprobată de centru (Î56, 27 dec 07:06); se pornește când vin fișierele
 
 De ce: nota centrului din 27 dec 02:11 și 02:17 (direcția lui Adrian din 27 dec 02:10 și 02:16, `DECIZII.md`): Adrian
 scrie el text pentru un Kronos pornit de la zero — întâi și cel mai mult textul lui, apoi al testerilor și prietenilor,
 apoi cărți. Forma textului: `biblioteca/FORMAT-TEXT-ADRIAN.md`. Unealta: `biblioteca/unelte/primire_text` 0.1.0 (8 teste
-pe texte inventate). Fișa raftului: `biblioteca/rafturi/adrian.md`. Întrebările deschise: **Î56** (`INTREBARI.md`).
-**Nimic de rulat încă:** nu există text; rețeta se pornește doar după răspunsul la Î56 și când Adrian a pus fișierele.
+pe texte inventate). Fișa raftului: `biblioteca/rafturi/adrian.md`. Hotărârile: **Î56** (`HOTARARI.md`, 27 dec 07:06).
+**Nimic de rulat încă:** nu există text; Laboratorul pornește rețeta când Adrian a pus primele fișiere în
+`<biblioteca>/primire/adrian/` pe TUF (centrul i-a spus unde și că Laboratorul rulează programul fără să citească textul).
+- **v0.2 (27 dec, după Î56):** (1) raftul `adrian` nu are probă citită — autorul hotărăște, programul face verificările
+  scrise, Adrian își citește raportul; raftul `prieteni` are proba de 30 a unui cititor pe TUF, care pornește **doar cu
+  „da”-ul lui Adrian**, cerut de centru când vine primul text al unui prieten (până atunci textele prietenilor stau în
+  primire, numărate, nefolosite); (2) `NUME_OAMENI` oprește fișierul pe ambele rafturi (Adrian îl ridică cu „lasă”);
+  (3) setul de validare: V1–V4 din §4, neschimbate. Restul rețetei e ca în v0.1.
 
 ## 0. Legea, pe scurt
 - Textul lui Adrian și al prietenilor **nu intră niciodată în hub sau în vreun depozit** (sunt publice). Stă doar pe
@@ -109,4 +115,5 @@ față de cărți, și în ce ordine). Asta e o hotărâre a planului de antrena
 - Pe fișierele inventate de mine (în afara hub-ului, 8 fișiere + 1 `.docx`): 3 primite, 1 `DATE_OAMENI`, 1 `NUME_OAMENI`,
   1 `FARA_TITLU`, 1 `DUBLURA`, 1 „alt fișier”; cu rândurile „lasă” și o listă veche, V2 + V3 au dus 2 la validare;
   raftul `prieteni` fără voie → `FARA_VOIE`. MĂSURAT aici azi.
-- **Proba de 30 citită:** pe textul lui Adrian nu o pot face eu (textul nu iese de pe calculatoarele lui) → **Î56 (1)**.
+- **Proba de 30 citită (Î56 (1)):** `adrian` — fără probă citită (hotărârea (a)); `prieteni` — un cititor pe TUF,
+  doar după „da”-ul lui Adrian, scrie în hub doar numărătoarea (curate / cu resturi / date despre alții / altele).

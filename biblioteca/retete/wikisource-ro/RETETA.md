@@ -69,3 +69,10 @@ Altă sumă → oprire și scris centrului (nu se predă nimic). **În hub vin d
   partid din 1945 și 1948), alese după regula din `rafturi/legi.md` §4 (categoriile și începutul titlului) → raftul de legi.
 - **Nu se folosește `--lipeste` (§2b):** pe Wikisource lipește versurile lungi (13 din 15 lipiri luate la întâmplare erau
   în poezii) — fișa §7.
+
+## 5. Pentru versiunea următoare a raftului (Î53 (2 iii), hotărât 27 dec 07:06 „cum recomanzi”) — NU se rulează acum
+Raftul v1 rămâne cel predat (sumele din §3 nu se schimbă). La versiunea următoare a raftului (oricând se reface, de exemplu
+la o arhivă Wikisource nouă), pasul 5 primește `--fara-note-goale` (regula din `curata_texte`, încercată 26 dec): ies
+rândurile „Note” goale de la sfârșitul a **217 texte** (2,4 % din raft, MĂSURAT). Partea (i) a lui Î53 (anul morții la
+subpagini, în `drepturi`) a căzut odată cu oprirea lui `e25-pachete` (Adrian, 27 dec 02:16). Până atunci, restul e de spus
+lui Kronos ca rest știut.

@@ -5,6 +5,8 @@ Alecsandri (cu anul și pagina citite)”. Unealta: `biblioteca/unelte/curata_te
 `--fara-note-goale`; fără ele ieșirea e la octet cea a lui 0.2.0 — încercat azi pe rețetele `wikisource-ro` și
 `religie-veche`: aceleași sume).
 **PREDARE → centru (rețetă fără descărcare):** totul e deja pe TUF; trei programe peste ieșirea rețetei `wikisource-ro` v1.
+**Î53 (1): DA (a)** (centrul, 27 dec 07:06) — partea e „gata” după ce Laboratorul rulează §2 și confirmă sumele din §3
+(întâi `raft/curat.jsonl` `a5b9a9fb…7903`, 189 de texte); apoi `PREDARE → kronos` ca adaos la „literatură veche RO”.
 
 ## 1. Sursa, anul și licența
 - Intrarea: `tv/texte.jsonl` (SHA-256 `c2590b586d7cee96489c928d478f8fee711016ba8af681c57578a8acefa6f368`) și `p1/curat.jsonl`

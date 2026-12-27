@@ -83,3 +83,22 @@ fn def_wiki_doar_art_numar_doua_puncte() {
     assert_eq!(def_wiki("Art. 1. :Statul.\n Art. II. : Altul.\nArt. 3: ceva"), ("Art. 1. Statul.\n Art. II. Altul.\nArt. 3: ceva".to_string(), 2));
     assert_eq!(def_wiki("Art. unu: nu\nArticolul 1: nu\nText: nu"), ("Art. unu: nu\nArticolul 1: nu\nText: nu".to_string(), 0));
 }
+
+#[test]
+fn corecturile_de_mana() {
+    let f = "# comentariu\n7\tStatutu\\nPartidu\tStatutul\\nPartidul\n7\tab\\tc\ta\\\\b\n\n8\tx\ty\n";
+    let v = citeste_corecturi(f).unwrap();
+    assert_eq!(v.len(), 3);
+    assert_eq!(v[0].era, "Statutu\nPartidu");
+    assert_eq!(v[1], Corectura { id: "7".into(), era: "ab\tc".into(), acum: "a\\b".into() });
+    let c7: Vec<&Corectura> = v.iter().filter(|x| x.id == "7").collect();
+    let (t, unde) = aplica_corecturi("Statutu\nPartidu Muncitor; ab\tc.", &c7).unwrap();
+    assert_eq!(t, "Statutul\nPartidul Muncitor; a\\b.");
+    assert_eq!(unde, vec![0, 28]);
+    // de două ori sau deloc: eroare
+    assert!(aplica_corecturi("x x", &[&v[2]]).is_err());
+    assert!(aplica_corecturi("nimic", &[&v[2]]).is_err());
+    // rânduri stricate
+    assert!(citeste_corecturi("7\tdoar doua").is_err());
+    assert!(citeste_corecturi("7\tab\\q\tc").is_err());
+}
