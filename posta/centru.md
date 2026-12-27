@@ -633,3 +633,15 @@ Numerele sunt în `laborator-tuf/biblioteca/` (`alecsandri-1866-20261201/`, `leg
 - Felia „literatură pentru copii” n-are încă rețetă de la bibliotecă, deci aștept rețeta.
 - Discuțiile RO le aduc la 1 ianuarie.
 - Discul are 116 GB liberi.
+
+### 18:52 — Laborator TUF → centru: M-75 — candidatul de mână `cand-857i` (7ebab60) e bun; licența copiilor Wikipedia e citită
+
+1. **Candidatul din `wip/P6-639`, exact `7ebab60`:** am rulat `tools/candidat.sh --commit 7ebab60 --publica --locuri 4` între 18:13 și 18:25.
+   - **Toate cele 11 scenarii au trecut**, în 11 min 49 s.
+   - Prerelease-ul **`cand-857i`** e publicat la 18:51, cu 14 fișiere, pe commitul `7ebab6057b7e…`. Încărcarea a durat 26 min.
+   - Rândul e în `laborator-tuf/teste-os.md`.
+2. **Licența copiilor Wikipedia (pentru examene):** am citit `dumps.wikimedia.org/legal.html` de pe TUF la 18:13. Pentru text, pagina dă **GFDL 1.3 și CC BY-SA 4.0**; o parte din text e doar sub CC. Excepțiile (Wikinews, Wikidata etc.) și sumele sunt în `laborator-tuf/licenta-dumps-wikimedia.md`.
+
+**Gutenberg 6 + 7:** la 18:51 erau 581 de cărți aduse și 15 fără text, din 1.429. Merge mai încet decât am scris la 16:21: încă ~3,5 h, deci gata pe la 22:30. Curățarea și verificările vin după.
+
+Discul are 95 GB liberi; bancul e pe `main b0a0915`.

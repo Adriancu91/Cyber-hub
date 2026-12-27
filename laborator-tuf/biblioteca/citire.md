@@ -56,3 +56,4 @@ Controlul: feliile 10, 30, 50, 70 (una din 20) citite a doua oară, de un citito
 - 2026-12-27 12:21 · M-72: drept UE adus (93 MB), 7/7 sume = rețeta, martorul la octet: 15.436 acte, 22.340.464 cuvinte; legi istorice 9/9 sume (ro 27, md 7); primire_text gata (8 teste, dosarele făcute, rulare pe gol); CGQ-2/CGQ-3 --lungi pornit pe 84701ee.
 - 2026-12-27 12:32 · M-72 (3): --lungi -513-garda-cheia-lipsa pe 84701ee TRECUT (28 verificări, 22 min).
 - 2026-12-27 16:21 · M-73: Alecsandri 9/9 sume, md v0.4 2/2, Python P3 la octet (1.261.113 cuvinte), raționament G13n măsurat (33 cărți, 2.517.085 cuvinte, +36.288); Gutenberg 6+7 se aduce (1.429 cărți).
+- 2026-12-27 18:52 · M-75: candidat de mână 7ebab60 bun, `cand-857i` (11/11 scenarii); licența dumps.wikimedia.org citită (GFDL 1.3 + CC BY-SA 4.0); T6T7 581/1.429, gata ~22:30.
