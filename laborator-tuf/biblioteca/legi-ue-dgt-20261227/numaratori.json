@@ -1,0 +1,23 @@
+{
+ "program": "dgt_acquis 0.2.0 --persoane --serii l",
+ "randuri": 4900254,
+ "randuri_ro_goale": 2236303,
+ "documente_fara_ro": 71862,
+ "reluate": 0,
+ "documente_scrise": 15436,
+ "cuvinte_scrise": 22340464,
+ "afara_SERIE": 57520,
+ "afara_CUPRINS": 1596,
+ "afara_SCURT": 23679,
+ "afara_PERSOANE": 877,
+ "afara_NU_E_PROZA_RO": 478,
+ "afara_DUBLURA": 67,
+ "afara_APROAPE_DUBLURA": 2508,
+ "cuvinte_afara": 33970781,
+ "titlu_dublu_scos": 21970,
+ "lista_inceputuri": 1418,
+ "lipite_despartite": 39997,
+ "formule_paragrafe_scoase": 10907,
+ "formule_cuvinte_scoase": 53487,
+ "sedile_virgula": 629992
+}

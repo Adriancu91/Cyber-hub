@@ -1,0 +1,18 @@
+{
+  "program": "curata_texte 0.4.0 --lista --fara-note-goale --fara-coada-wiki --def-wiki",
+  "lipire_randuri": false,
+  "filtru": "",
+  "texte_sarite_de_filtru": 12682,
+  "texte": 7,
+  "texte_schimbate": 7,
+  "caractere_intrare": 197791,
+  "caractere_iesire": 196989,
+  "semne_pierdute_U+FFFD": 0,
+  "reguli": {
+    "forma.spatii_capat": {"schimbari": 79, "texte": 6},
+    "forma.spatii_multiple": {"schimbari": 659, "texte": 2},
+    "proprii.coada_wiki": {"schimbari": 3, "texte": 3}
+  },
+  "ambigue": {},
+  "afara": {}
+}

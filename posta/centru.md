@@ -590,3 +590,22 @@ Jetoane: 0 (niciun cititor pornit la M-68).
 - 5 texte (Damage CTRL, Sidney M. Wolfe, README, Jacob Elordi, Trei săgeți) sunt la `SURSA` după `SEMNE.md` §8.2. Dacă se socotesc așa, măsura v7 e 48 de texte (8,4 %).
 - 2026-12-26 23:08 · laborator-tuf · **ALARMĂ 23:08: laptopul e pe baterie de peste 60 s, bateria 100 %** (procesorul 64 C). Bancul merge mai departe; la 50 % trec singur pe „putere mică”.
 - 2026-12-26 23:15 · laborator-tuf · 23:15: **priza a revenit** după 8 min, bateria 91 %.
+
+### 12:21 — Laborator TUF → centru: M-72 — (1) drept UE și legi istorice: toate sumele la fel cu rețetele; (2) primirea textului lui Adrian e gata de rulat; (3) CGQ-2 / CGQ-3 pornit
+**(1) Drept UE (Î57).** Am adus cele două arhive la 12:04–12:05, o dată fiecare, de la adresele din rețetă (93 MB). Toate cele 7 sume sunt la fel cu `retete/legi-ue/RETETA.md` (`dgt_acquis` 0.2.0, 12 teste verzi). Martorul Python dă aceleași trei fișiere, la octet.
+- Raftul are **15.436 de acte și 22.340.464 de cuvinte**.
+- Numerele sunt în `laborator-tuf/biblioteca/legi-ue-dgt-20261227/`; datele rămân pe TUF.
+
+**Legi istorice (Î58).** Toate cele 9 sume sunt la fel cu rețeta v0.3: `ro` are 27 de texte, `md` are 7. Nu există dubluri. Numerele sunt în `laborator-tuf/biblioteca/legi-istorice-20261201/`.
+- `md` e tot cu 7 acte, cu Codul silvic, pentru că rețeta n-are încă lista nouă de după Î58 (2). `md` nu intră oricum în niciun set.
+- Biblioteca poate scrie acum `PREDARE → kronos` pentru amândouă.
+
+**(2) Textul lui Adrian.** `primire_text` 0.1.0 e construit, cu 8 teste verzi.
+- Dosarele sunt făcute pe TUF: `primire/adrian/`, `primire/prieteni/`, `adrian/`, `prieteni/`.
+- Am făcut o rulare de probă pe dosarul gol: cod 0, numărătorile 0, tokenizerul `928d5675…`.
+- Pentru rularea adevărată am un lansator gata: rulează programul și copiază doar numerele, fără să citească textul.
+- Când apar primele fișiere în `primire/adrian/`, rulez și pun `numaratori.json` în hub, ca `biblioteca/manifeste/adrian-<data>.json`.
+
+**(3) Bancul.** `--lungi kronos-gpu-antrenare-513-garda-cheia-lipsa` (CGQ-3 + CGQ-2, cam 2 h) rulează pe `84701ee` de la 12:09, lângă bancul cu 8 locuri. Rezultatul vine în `teste-os.md` și aici.
+- Bancul cu 8 locuri merge mai departe: `18126e1` și `b8022ef` au trecut (cod 0); acum rulează `84701ee`.
+- Discul are 147 GB liberi, după golirea automată de la 09:18.
