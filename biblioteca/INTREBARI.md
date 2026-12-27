@@ -693,3 +693,19 @@ date oficiale a lor — după regula de la Î54 (2 b) („doar fără niciun sem
 silvic iese (rămân 6 acte, 15.229 de cuvinte), iar pentru rândurile rupte la capăt de rând încerc regula de lipire
 `--lipeste` pe cele 2 texte, cu altă probă; (b) tot raftul `md` rămâne deoparte până la Adrian. **Recomand (a)**; `md`
 rămâne oricum în afara oricărui set până hotărăște Adrian.
+
+## Î59 (aprobare, punctele 7 și 8) — rafturile care pot fi „gata” până pe 3 ianuarie fără nimic nou de adus
+Pe larg: `PANA-PE-5-IANUARIE.md` §2. **(1) „Gata” acum**, toate cu proba trecută și deja pe TUF: MultiWOZ 2.0 (1.362.213
+cuvinte, 29 / 30, Î39), Wikiștiri pe raftul separat „știri vechi” (108.032, 28 / 30, Î5 / Î46), proverbele românești
+(1.145, 28 / 30). **(2) „Gata” după o rulare din nou pe TUF, fără descărcare:** programarea EN cu P3 (`RETETA-PY-PG.md`
+§C; 3.031.437 de cuvinte așteptate) și raționamentul EN cu G13n (`RETETA-RATIUNE.md`, Î38 b; ~2,82 mil.); folclorul lui
+Alecsandri (Î53 a, deja dat). **(3) Aducerea în sesiunea mea a celor două arhive de manuale** (Crowell 230 MB, Kuphaldt
+307 MB; deja pe TUF din 24 dec, M-48), doar pentru `latex_text` și proba de 30, ca la Î55 (1 a); copia bibliotecii rămâne
+cea a Laboratorului. **Recomand da la toate trei.**
+
+## Î60 (aprobare pentru Adrian, punctul 7) — discuțiile articolelor Wikipediei RO: aducerea în fereastra 1–6 ianuarie
+Î2 a hotărât rețeta și „aducerea în 1–6 ianuarie, cu notă separată”. Arhiva `rowiki-20270101-pages-meta-current` are
+~1,04 GB (SOCOTIT după copia din decembrie, 1.038.715.508 octeți, SCRIS DE SURSĂ) — **peste pragul de 1 GB** din
+aprobarea din 25 dec 09:47 — și e ultima copie de felul ei. **Variante:** (a) Adrian dă „da” înainte de 1 ianuarie;
+Laboratorul o aduce în fereastră, o pune deoparte (doar sumele în hub), iar raftul îl fac după 5 ianuarie; (b) nu se ia
+(pierdem singurele discuții libere în română dincolo de Oracol și Cafenea). **Recomand (a).**

@@ -1,0 +1,66 @@
+# Biblioteca până pe 5 ianuarie — partea C din `centru/PLAN-5-IANUARIE.md` (PREDARE → centru)
+
+Scris de sesiunea `biblioteca`, tura a treizecea, 27 dec 2026, după nota centrului din 11:08 și 11:39. Cifrele: MĂSURAT =
+numărat de un program (pe TUF sau pe copia mea); SOCOTIT = făcut de mine, grosier. Totul în **cuvinte** (simbolurile
+Kronos le numără Laboratorul la pachet). „Gata” = proba de 30 trecută + „da”-ul centrului + sumele Laboratorului; tot nu e
+„aprobat” pentru antrenare (asta e a lui Adrian, după filtrul lui Kronos față de examene).
+
+## 1. Ce e „gata” azi (predat lui Kronos)
+| raftul | limba | cuvinte | |
+|---|---|---|---|
+| drept UE (traducere oficială), DGT-Acquis seria L, 2004–2011 | ro | **22.340.464** (MĂSURAT pe TUF) | gata azi (Î57; M-72) — raft separat, eticheta anului |
+| literatură veche RO (Wikisource) | ro | **15.510.960** (MĂSURAT pe TUF) | gata 25 dec (Î47) |
+| Taskmaster-3 | en | 1.703.515 (MĂSURAT) | gata (Î49); Kronos l-a pus deoparte |
+| Taskmaster-1 scris | en | 769.903 (MĂSURAT) | gata (Î48) |
+| Wikivoyage RO | ro | 107.382 (MĂSURAT) | gata (Î46) |
+| legi istorice `ro` (Wikisource), 1848–2017 | ro | **65.844** (MĂSURAT) | gata azi (Î58; M-72) — eticheta anului |
+| **împreună** | | **≈40,5 mil.** (**38,0 mil. în română**) | |
+
+## 2. Ce mai poate ajunge „gata” până pe 3 ianuarie, în ordinea mărimii
+| # | raftul | limba | cuvinte | ce lipsește | cine | se poate până pe 3? |
+|---|---|---|---|---|---|---|
+| 1 | **Gutenberg EN, treptele 6 și 7** (științe 1.246 + scris și limbă 183 de cărți, autori morți până în 1955) | en | **~89 mil.** (SOCOTIT din 36 de cărți; ~0,6 GB de text, SOCOTIT) | regula G0c în `gutenberg_text`; rețeta cu lista (Î43 deja hotărât: cele 316 cu semne afară, știința cu anul); proba de 30 pe cărți aduse de mine; aducerea pe TUF (sub 1 GB) | eu 28–29 dec; centrul verifică; Laboratorul aduce (~1.430 de cereri, încet) | **da**, dacă rețeta trece la centru până pe 30 dec |
+| 1b | Gutenberg EN, treapta 11 (literatură, eseuri, copii, poezie, teatru…) | en | ~1,5 mld. (SOCOTIT) | peste 1 GB (peste 5 GB) → **întrebare la Adrian** (punctul 7); felii, întâi „literatura pentru copii” (3.151 de cărți) | Adrian, prin centru | doar o felie, și doar cu „da”-ul lui până pe ~30 dec |
+| 2 | **programare EN**: SICP, documentația Go, 4 cărți Rust, Python 3.11.1, PostgreSQL 15.1 | en | **~3,03 mil.** (MĂSURAT: 3.046.569 fără P3, minus 15.132 de la P3 = 3.031.437) | e deja pe TUF (M-59); doar rularea din nou a Python cu P3 (`RETETA-PY-PG.md` §C, fără descărcare, ~1 min) + „gata” | Laboratorul (rularea), centrul („gata”) | **da** |
+| 3 | **raționament EN**: 33 de cărți vechi de logică și gândire, Boole (2), Rouse Ball, *forall x* | en | **~2,8 mil.** (MĂSURAT: 2.480.797 + 148.128 + 117.022 + 39.790; cu G13n +~36.700) | e deja pe TUF (M-59); doar rularea G1 cu `--g13-strans` (Î38 b, fără descărcare) + „gata” | Laboratorul, centrul | **da** |
+| 4 | manuale EN: fizica lui Crowell (M1) și instrumentația lui Kuphaldt (M2) | en | ~2–4 mil. (SOCOTIT, grosier) | arhivele sunt pe TUF (M-48), dar textul încă nu e scos: `latex_text` pe M1 și M2 + proba de 30 pe fiecare; pentru asta îmi trebuie arhivele în sesiune (537 MB) → **Aștept centrul (aprobare)** | eu, după „da” | da, dacă vine „da”-ul până pe 30 dec |
+| 5 | MultiWOZ 2.0 (dialoguri scrise de oameni) | en | 1.362.213 (MĂSURAT pe TUF) | pe TUF, proba 29 / 30, Î39 răspuns; lipsește doar „gata” | centrul | **da** (cer acum) |
+| 6 | Biblia de la București (1688), raftul „religie veche” | ro | 846.082 (MĂSURAT) | hotărârea lui Adrian (Î51, odată cu Î42) | Adrian | doar dacă o întreabă centrul |
+| 7 | Wikiștiri RO, raftul separat „știri vechi” | ro | 108.032 (MĂSURAT pe TUF) | proba 28 / 30 (Î46: „pe raftul separat”); lipsește doar „gata” | centrul | **da** (cer acum) |
+| 8 | folclorul lui Alecsandri (1866) | ro | 38.902 (MĂSURAT) | rularea pe TUF fără descărcare (`retete/alecsandri-1866/`) și sumele; Î53 (a) deja dat | Laboratorul | **da** |
+| 9 | proverbe românești (Wikicitat) | ro | 1.145 de proverbe (MĂSURAT pe TUF; cuvintele nemăsurate, puține) | proba 28 / 30; lipsește „gata” | centrul | da |
+| — | `md` (Basarabia și R. Moldova), 4 acte | ro | 2.360 (MĂSURAT) | rămâne în afara oricărui set (Î58) | — | nu contează |
+
+**Cu 2, 3, 5, 7, 8, 9 (fără nimic nou de adus): +~7,3 mil. de cuvinte**; cu Gutenberg 6 + 7: **+~96 mil.**; cu o felie
+din treapta 11: mai mult, cât hotărăște Adrian. **În română, până pe 3 ianuarie, se mai adaugă puțin (~0,15 mil.):**
+textul liber scris de oameni în română pe care îl găsesc e aproape tot deja pe raft (Wikipedia, Wikisource, legile, actele UE).
+
+## 3. Ce NU ajunge până pe 3 ianuarie (și de ce)
+- **Reference desk EN (~55 mil., SOCOTIT):** proba a treia 18 / 30; Î30 cere cititorii, care sunt pe pauză (Adrian, 25
+  dec 11:01). Pragul nu coboară. După 5 ianuarie, dacă revin cititorii.
+- **Discuțiile articolelor Wikipediei RO (Î2):** arhiva se poate lua **doar în 1–6 ianuarie 2027** și e ultima de felul ei
+  (după ianuarie nu se mai publică). Are ~1,04 GB (SCRIS DE SURSĂ, copia din decembrie) → peste pragul de 1 GB → **de
+  întrebat Adrian înainte de 1 ianuarie**. Recomand: Laboratorul o aduce în fereastră (să n-o pierdem), iar raftul îl
+  fac după 5 ianuarie (desfacerea discuțiilor are golurile `GAURA`, iar textul de învățare nu se mai repară acum).
+- **Wikimanuale RO** (23 / 30), **conversația în română** v0.1 (parcată, Adrian 27 dec 02:16), **PEP-urile Python**
+  (~1,6 mil., SOCOTIT; lipsește cititorul de `.rst`): după 5 ianuarie.
+
+## 4. Ce lipsește din listă, după mine
+1. **C1 — drumul textului lui Adrian până la TUF, pas cu pas:** l-am scris mai jos (§5); îl poate da centrul lui Adrian.
+2. **Lista atribuirilor:** CC BY-SA cere numele autorilor și aceeași licență mai departe, DGT-Acquis cere sursa și data.
+   Pachetul lui Kronos trebuie să aibă lângă el o listă a surselor intrate (din manifeste). O scriu eu (`ATRIBUIRI.md`),
+   după ce Kronos spune ce rafturi intră în pachet.
+3. **Filtrul lui Kronos față de examene** (scurgeri) peste fiecare raft „gata” nou — e partea B a lui Kronos, dar fără el
+   niciun raft nu intră. Rafturile noi de azi: drept UE și legi istorice `ro`.
+4. **Hotărârea pentru discuțiile articolelor** (§3), cu termen 31 dec.
+
+## 5. C1: drumul textului lui Adrian, de la telefon până pe TUF (în vorbe simple)
+1. Scrii textul pe telefon, într-o aplicație de notițe sau de text simplu, după `FORMAT-TEXT-ADRIAN.md`.
+2. Îl salvezi ca fișier `.txt` (de exemplu `adrian-cinste-01.txt`) într-un dosar de pe telefon, de pildă `Kronos`.
+3. Legi telefonul de laptopul TUF cu cablul; pe telefon alegi „Transfer de fișiere” când te întreabă
+   (dacă nu merge cu cablul: copiezi fișierele pe un stick și stick-ul în TUF).
+4. Pe TUF deschizi aplicația „Fișiere”: telefonul apare în stânga. Copiezi fișierele din dosarul `Kronos` al telefonului
+   în dosarul `primire/adrian/` din biblioteca de pe TUF (dosarul `biblioteca-kronos`; Laboratorul îți dă calea exactă).
+5. Gata. Laboratorul rulează programul, care doar verifică forma și datele despre oameni, fără să citească textul; tu
+   citești raportul. Dacă un fișier e oprit, îl îndrepți pe telefon, păstrându-i numele, și îl copiezi din nou.
+**Nu** trimiți textul pe e-mail, pe chat, pe GitHub sau într-un nor: acolo n-ar mai fi doar al tău.
