@@ -1,1 +1,1 @@
-liber · terminat 2026-12-27 02:31 · următorul pas: a doua citire a candidatului cu R40-1; raportul probei GC față de PREDICTIE-GC-fab92af.md
+ocupat · început 2026-12-27 05:27 · sarcina: a doua citire R40-1 / raportul GC, dacă au apărut; altfel un pas mic de citire · estimat gata: 06:45
