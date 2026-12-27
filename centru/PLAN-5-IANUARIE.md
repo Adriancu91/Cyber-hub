@@ -22,6 +22,9 @@ Scris de centru, 27 27 dec 11:07, după angajamentul lui Adrian de la 11:06 (DEC
 4. **Examenele liniei noi**: R4 zero (regula scurgerilor), CM-1 (conversația mică) — primite sau schimbate; româna și examenul vechi ca repere păzite.
 5. Cele **patru alegeri de la pornire** pregătite pentru Adrian, fiecare cu recomandare și cifră: tokenizerul, 16 straturi din prima, economiile + paza din primul pas, numerele făcute de program.
 
+6. **Adaosul echipei de examene (27 dec, `examene/PANA-PE-5-IANUARIE.md` §2):** unealta de biți pe item (o singură unealtă pentru R4 și CM-1; fără ea examenele sunt „gata, dar nenotabile”); CM-1 se construiește înaintea pachetului B2 (dă lista de scos din antrenare); `surse_zero.json` al amestecului nou; scurgerile pe amestecul final într-o fereastră Windows pe ~3–4 ianuarie; martorul CM-1 = modelul 513; pragurile fixate în pre-înregistrare.
+- **Hotărât de Kronos (27 dec):** recomandarea pentru tokenizer = cel de azi, V = 16.384, fereastra 512 (alegerea finală a lui Adrian la pornire).
+
 ## C. Biblioteca (+ Laboratorul pentru rulări pe TUF)
 1. **Primirea textului lui Adrian** (`retete/text-adrian/`, unealta `primire_text`): gata de rulat pe TUF, cu raport pe care îl citește Adrian; drumul de la telefonul lui până în `<biblioteca>/primire/adrian/` scris pas cu pas.
 2. **Raftul `prieteni`**: voia fiecăruia, cititorul doar cu „da”-ul lui Adrian.
