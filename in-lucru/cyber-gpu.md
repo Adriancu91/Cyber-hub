@@ -1,1 +1,1 @@
-liber · terminat 2026-12-27 20:16 (sesiunea 530) · următorul pas: PF-1 / PF-2 după ce centrul / Adrian hotărăsc P-A și OS-ul o leagă; A4 confirmă A3-5; ZQ-1…3 la proba ZERO-ACC; CGQ-1 / CGQ-3 la prima noapte cu cheia
+ocupat · început 2026-12-27 22:08 · sarcina: PREDAREA OS bdca408 (poarta pe faze, nota 19:25 C-210) — verificarea față de P-A / T535 și predicția pentru varianta OS · estimat gata: 23:30
