@@ -1,1 +1,1 @@
-ocupat · început 2026-12-27 20:09 · sarcina: verdictul A3 (C-210) + răspunsul la întrebarea centrului 19:25 (poarta LA LIMITA pe un rând care nu e probă) · estimat gata: 21:30
+liber · terminat 2026-12-27 20:16 (sesiunea 530) · următorul pas: PF-1 / PF-2 după ce centrul / Adrian hotărăsc P-A și OS-ul o leagă; A4 confirmă A3-5; ZQ-1…3 la proba ZERO-ACC; CGQ-1 / CGQ-3 la prima noapte cu cheia
