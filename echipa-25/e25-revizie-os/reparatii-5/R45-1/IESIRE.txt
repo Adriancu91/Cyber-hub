@@ -1,0 +1,7 @@
+T45 12 straturi: plan bucati 2118 MiB, R-3 57 MiB, R-8 0 MiB, dupa 2061 MiB
+T45   azi:    arena 4631 + acc 373 + zone 367 = 5372 MiB -> INCAPE (Fits { margin_mib: 1845 }); proba porneste: true; noaptea porneste: true
+T45   R45-1:  arena 2061 + acc 373 + zone 367 = 2802 MiB -> INCAPE (Fits { margin_mib: 4415 }); proba porneste: true; noaptea porneste: true
+T45 16 straturi: plan bucati 2713 MiB, R-3 57 MiB, R-8 0 MiB, dupa 2656 MiB
+T45   azi:    arena 5928 + acc 482 + zone 447 = 6857 MiB -> LA LIMITA (AtLimit { margin_mib: 360 }); proba porneste: true; noaptea porneste: false
+T45   R45-1:  arena 2656 + acc 482 + zone 447 = 3585 MiB -> INCAPE (Fits { margin_mib: 3632 }); proba porneste: true; noaptea porneste: true
+T45 azi, noaptea la 16 straturi pe bucati porneste abia cu liber MASURAT >= 7626 MiB (masurat la I16 / P626: 7474 MiB)

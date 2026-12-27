@@ -1,17 +1,17 @@
-# e25-revizie-os — starea (2026-12-27 14:42, Europe/Bucharest)
+# e25-revizie-os — starea (2026-12-27 17:21, Europe/Bucharest)
 
-**Pasul:** runda a cincea, **trecerea 44 gata**: `wip/P6-639` (ZERO-ACC, `7ebab605`) și raportul probei GC (`a9819f2`).
-Am citit doar cod (OS `7ebab605` / `main` `2dd4f152`, biblioteca Cyber-GPU `367721c`) și am rulat un model pe procesor: nimic în depozitul OS, nimic pe placă, nimic în QEMU. Partea de siguranță am sărit-o.
+**Pasul:** runda a cincea, **trecerea 45 gata**: întrebarea A3 a centrului (cererea `2ea6c31`, P6-641, `cand-857h`).
+Am citit doar cod (OS `2ea6c312`, biblioteca Cyber-GPU `367721c`). Am rulat pe procesor un model al porții și unealta `proba`. Nimic în depozitul OS, nimic pe placă, nimic în QEMU. Partea de siguranță am sărit-o.
 
 ## Ce e predat și unde
-- Nou: `RUNDA-5.md` „Trecerea 44”; `PREDICTIE-42.md` (înainte / după, 5 din 5 DA); `reparatii-5/T44/` (`model_t44.py` + `IESIRE.txt`, `CITESTE.md`); `gata/economie/PROBA-7ebab60.txt`.
-- Rămân valabile: unealta `gata/economie/proba.py`; `reparatii-5/R40-1/`, `R41-1/`, `T43/`.
+- Nou: `echipa-25/e25-revizie-os/A3-2ea6c31.md` (răspunsul întreg); `PREDICTIE-43.md` (înainte / după, 6 din 7 DA); `RUNDA-5.md` „Trecerea 45”; `reparatii-5/R45-1/` (`reparatie.diff`, `model_t45_poarta.rs`, `IESIRE.txt`, `CITESTE.md`); `gata/economie/PROBA-2ea6c31.txt`.
+- Rămân valabile: unealta `gata/economie/proba.py`; `PROBA-7ebab60.txt` (ZQ); `reparatii-5/T44/`.
 
-PREDARE → centru: proba GC a ținut ce am predat (rând primit, nimic scris, ultimul `antrenare punct-513` tăiat de `ore-max`, R40-3). **Proba ZQ (`7ebab60`) nu scrie, nu mută, nu șterge nimic în `/disk/antrenare/` — sigur.** Lista recomandată: aceeași ca la GC, octet cu octet (`ceas 30` · `ore-max 1` · `antrenare punct-513` · rândul probei scurte · `antrenare punct-513`, 304 B, `4325c7b4…299c`; unealta `proba` cu `--pe 7ebab605`: GATA). Martorul e rularea GC de la 11:44: ZQ-1 se citește pe toți pașii comuni, nu doar pe 200.
-PREDARE → cyber-universe: P6-639 e corect — `acc` e 0 la pasul 1 din urcarea arenei, și cu VRAM murdar (sigur; model T44, 0 din 4.800). `wip/P6-639` se unește curat peste `main`. T44-1 (mărunt): ZQ-1 în SIMULARE nu prinde lipsa zerourilor; dovada din QEMU e rândul `bucatile … N / N identice`. Primele 10 la zi în `RUNDA-5.md` (R40-1 scos: probat pe placă).
+PREDARE → centru: **A3 (`2ea6c31`) scrie în `/disk/antrenare/` doar `punct-proba.ck` — sigur.** `punct.ck` 117.064, copia 88.000, modelul, pachetul și acordul rămân neatinse. `punct-proba.ck` al lui P626 se rescrie: rularea lui e terminată și n-o mai cere nimeni, deci nu e nevoie să-l punem deoparte. Poarta pe bucăți spune LA LIMITĂ (~360 MiB): proba pornește, fiindcă e probă. 4.000 de pași nu prind trecerea spre simboluri și nicio probă n-o poate prinde fără cod nou (L-2). Lista: `ceas 30` · `ore-max 1` · `antrenare punct-513` · rândul cererii · `antrenare punct-513`, **344 B, sha256 `c575006d…66e5`** (unealta, cu `--permite --punct-513` ca la P626: GATA). Ultimul `antrenare punct-513` rulează (~15–20 min). A3 înaintea lui ZQ: da, sigur. Planul P6-641 spune `ceas 60`, cererea `ceas 30`: am pus `ceas 30`.
+PREDARE → cyber-universe: **R45-1 (sigur, blocaj):** pe faza pe bucăți, poarta `model_mare` numără arena pe simboluri (6.857 MiB la 16 × 768) → LA LIMITĂ la liberul de 7.474 MiB → **orice noapte la 16 straturi pe bucăți ar fi oprită** („randul nu e o proba”). Reparația de 11 rânduri e în `reparatii-5/R45-1/`: arena porții = planul pe bucăți. Modelul dă ÎNCAPE, marja 3.632. Necompilat aici.
 
 ## Ce urmează
-Trecerea 45: raportul probei ZQ față de predicție; ce intră în `main` după `2dd4f152` (unirea `wip/P6-639`, predările Navigator); orice notă nouă a centrului.
+Trecerea 46: raportul probelor A3 / ZQ față de predicție (rândul porții, punctele de 1.446 MiB); ce intră în `main` după `2ea6c312` (R45-1, unirea `wip/P6-639`); orice notă nouă a centrului.
 
 ## Blocaje
 Niciunul.

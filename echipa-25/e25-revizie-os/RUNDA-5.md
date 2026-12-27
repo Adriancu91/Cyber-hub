@@ -904,3 +904,13 @@ Predicția înainte: `PREDICTIE-42.md` (5 puncte numărate; 2 nu se numără, le
 
 ### Primele 10, acum
 1. **R31-1** (legat ca P6-623, neprobat pe placă) · 2. **R36-2** (legat ca P6-630, neprobat pe placă) · 3. **R6-1** · 4. **R5-3** · 5. **R5-2** · apoi SC-2, R6-2, R42-1, R40-3, T44-1.
+
+## Trecerea 45 (2026-12-27 17:12–17:40) — nota centrului 17:10 (A3, cererea `2ea6c31` = P6-641, `cand-857h`)
+Răspunsul întreg: `A3-2ea6c31.md` (predicția înainte: `PREDICTIE-43.md`, 6 din 7 DA). Doar citire de cod și un model pe procesor; nimic pe placă, nimic în QEMU, nimic în depozitul OS.
+- **(1)** A3 scrie în `/disk/antrenare/` doar `punct-proba.ck` (al lui P626 se rescrie: `al altui rand`, de la pasul 1). `punct.ck` 117.064, copia 88.000, modelul, pachetul și acordul rămân neatinse — **sigur**. Punctele noi au ~1.446 MiB.
+- **(2)** `punct-proba.ck` al lui P626 nu-l mai vrea nimeni. Rularea lui e terminată, deci nu se poate relua (sigur). Nicio cerere nu-l citește (probabil).
+- **(3)** Poarta pe bucăți spune **LA LIMITĂ (~360 MiB)**, iar proba pornește. **R45-1 (sigur, blocaj):** aceeași poartă oprește orice noapte pe bucăți la 16 straturi. Reparația e în `reparatii-5/R45-1/` (diff + model: LA LIMITĂ → ÎNCAPE, marja 3.632). L-2: nicio probă nu prinde trecerea spre simboluri fără cod nou (faza ține 7.296 s; `--rata-pe-pas` e oprit cu puncte).
+- **(4)** Lista: 344 B, `c575006d…66e5` (`gata/economie/PROBA-2ea6c31.txt`, cu `--permite --punct-513`). Ultimul `antrenare punct-513` rulează (~15–20 min, sub `ore-max 1`). A3 înaintea lui ZQ: da. `ceas 30` (cererea) față de `ceas 60` (planul): de lămurit un singur număr, nu oprește proba.
+
+### Primele 10, acum
+1. **R45-1** (fără ea nu pornește nicio noapte la 16 straturi pe bucăți) · 2. **R31-1** (legat ca P6-623, neprobat pe placă) · 3. **R36-2** (legat ca P6-630, neprobat pe placă) · 4. **R6-1** · 5. **R5-3** · apoi R5-2, SC-2, R6-2, R42-1, R40-3.
