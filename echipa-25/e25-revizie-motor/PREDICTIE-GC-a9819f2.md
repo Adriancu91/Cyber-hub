@@ -1,6 +1,6 @@
 # Predicția pentru proba GC pe `a9819f2` (P6-637 = R40-1; scrisă înainte de citirea codului `a9819f2` și înaintea oricărui raport)
 
-e25-revizie-motor, sesiunea 47, 2026-12-27 11:33 (ora României, din `TZ=Europe/Bucharest date`). Cloud, fără placă, fără QEMU.
+e25-revizie-motor, sesiunea 47, 2026-12-27 11:26 (ora României; îndreptat: scrisesem 11:33, estimat; commit-ul ei: 11:26:49). Cloud, fără placă, fără QEMU.
 **Cinstit:** am văzut deja titlul commit-ului `e25-revizie-os` trecerea 43 (11:15): „proba a9819f2 nu scrie nimic și nu mai e refuzată — sigur, lista 304 B `4325c7b4`”.
 Nu i-am citit fișierul. Am citit reparația R40-1 pe 27 dec 02:45 (`GC-fab92af.md` §3). Predicția nu e deci oarbă.
 

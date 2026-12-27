@@ -1,1 +1,1 @@
-ocupat · început 2026-12-27 11:28 · sarcina: a doua citire a candidatului cu R40-1 (OS a9819f2 / cand-857g, proba GC) · estimat gata: 12:45
+liber · terminat 2026-12-27 11:31 · următorul pas: raportul probei GC (a9819f2) față de PREDICTIE-GC-fab92af.md și GC-a9819f2.md §4; apoi ZERO-ACC (wip/P6-639) când intră în main
