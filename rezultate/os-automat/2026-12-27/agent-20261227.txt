@@ -139,3 +139,34 @@ Nu apar erori sau avertismente. Toate citirile de la placa au reusit.
 **Memorie:** sunt folositi circa 3,6 GiB si raman liberi circa 124 GiB. Reteaua e conectata la 100 Mb/s.
 **Abateri:** nicio eroare si niciun avertisment in jurnal. Toate citirile placii au reusit.
 
+2026-12-27 23:36 tura 21
+**Ce ruleaza:** lista automata, pasul 2 din 3: testul placii pe 170.000 de pasi, pornit de la pasul 88.000. In jurnal nu apar inca pasi, viteza sau pierderi pentru acest test.
+
+**Placa video:** 64,5 °C, nucleul la 1935 MHz, memoria la 9501 MHz, la performanta maxima (P0). Incarcare nucleu 92, memorie 64. Consuma ~246 W din limita de 290 W.
+
+**Incetinire:** codul 0x4 arata o incetinire, dar nu din cauza temperaturii. Toate citirile placii au reusit.
+
+**Calculatorul:** pornit de ~43 de minute. Memorie folosita ~3,6 GiB, libera ~124 GiB. Reteaua merge (100 Mb/s).
+
+**Abateri:** nicio eroare si niciun avertisment.
+
+2026-12-27 23:47 tura 26
+**Acum:** lista automata e la testul 2 din 3 (test-placa, 170000 pasi, reluat de la pasul 88000). Calculatorul e pornit de circa 53 de minute. Nu exista lucrari in /usb/lucrari.
+
+**Placa video:** 64 °C, in starea de performanta maxima (P0). Nucleul merge la 1935 MHz si memoria la 9501 MHz. Incarcarea bruta este 89 la nucleu si 63 la memorie. Consuma 243 W din limita de 290 W. Exista un motiv de incetinire (cod 0x04), dar nu e cel termic.
+
+**Memoria si reteaua:** sunt folositi circa 3,6 GiB si raman liberi circa 124 GiB. Reteaua e conectata la 100 Mb/s.
+
+**Abateri:** nu apar erori sau avertismente. In jurnalul nou nu apar pasul curent, viteza sau pierderile testului, asa ca progresul nu se poate confirma. Nota „scriere fara recitire” la canalul de lucru e doar o mentiune.
+
+2026-12-27 23:55 tura 1
+**Acum:** lista automata merge de ~61 de minute. A pornit randul 2 din 3, un nou test pe placa video, planificat la 170.000 de pasi. Inca nu are cifre de pasi, viteza sau pierderi.
+
+**Testul 1 s-a terminat bine:** toti cei 17 pasi au trecut, cu 967.199 scrieri. Cele 16 simboluri calculate pe placa au fost verificate cu procesorul. Rapoartele au fost trimise in hub fara eroare.
+
+**Abateri:**
+- Sistemul a blocat 11 scrieri cerute in afara zonei permise, toate la pasul i8e-golden. Protectia a functionat, dar e de urmarit.
+- Firul 9 a fost oprit fortat (cod -9).
+
+**Memorie:** ~3,4 GiB folositi, ~124 GiB liberi. Temperatura nu apare in date. Reteaua e conectata la 100 Mb/s.
+
