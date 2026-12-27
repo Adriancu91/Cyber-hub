@@ -1,0 +1,15 @@
+capatul fazei pe bucati                        azi        : punct-nou -> ACORD             rand -> PASUL 1 (peste punctul 70000: acordul folosit) PIERDE NOAPTEA
+capatul fazei pe bucati                        cu reparatia: punct-nou -> REFUZAT (P6-623)  rand -> REIA simboluri 70000                     BINE
+taiere ore-max pe simboluri, model scris       azi        : punct-nou -> ACORD             rand -> PASUL 1 (peste punctul 90000: modelul lui e scos) PIERDE NOAPTEA
+taiere ore-max pe simboluri, model scris       cu reparatia: punct-nou -> REFUZAT (P6-623)  rand -> REIA simboluri 90000                     BINE
+taiere ore-max pe bucati, model scris          azi        : punct-nou -> ACORD             rand -> REIA bucati 30000                        BINE
+taiere ore-max pe bucati, model scris          cu reparatia: punct-nou -> REFUZAT (P6-623)  rand -> REIA bucati 30000                        BINE
+lista cu pasul 117064, capatul fazei           azi        : punct-nou -> REFUZAT (alt pas) rand -> REIA simboluri 70000                     BINE
+lista cu pasul 117064, capatul fazei           cu reparatia: punct-nou -> REFUZAT (alt pas) rand -> REIA simboluri 70000                     BINE
+lista cu pasul 117064, taiere pe simboluri     azi        : punct-nou -> REFUZAT (alt pas) rand -> REIA simboluri 90000                     BINE
+lista cu pasul 117064, taiere pe simboluri     cu reparatia: punct-nou -> REFUZAT (alt pas) rand -> REIA simboluri 90000                     BINE
+prima pornire, pasul None                      azi        : punct-nou -> ACORD             rand -> PASUL 1 (peste punctul 117064: acordul folosit) BINE
+prima pornire, pasul None                      cu reparatia: punct-nou -> ACORD             rand -> PASUL 1 (peste punctul 117064: acordul folosit) BINE
+prima pornire, pasul 117064                    azi        : punct-nou -> ACORD             rand -> PASUL 1 (peste punctul 117064: acordul folosit) BINE
+prima pornire, pasul 117064                    cu reparatia: punct-nou -> ACORD             rand -> PASUL 1 (peste punctul 117064: acordul folosit) BINE
+azi: 2 din 5 cazuri pierd noaptea; cu reparatia: 0 gresite

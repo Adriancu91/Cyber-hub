@@ -1,4 +1,4 @@
-# test_proba.py /home/claude/os 2ea6c312 x6 (trecerea 46, 2026-12-27, cu T46-1 / T46-2): 37 / 38 — cazul 35 cere un OS fara `antrenare punct-deoparte` (dinainte de P6-627); pe 2ea6c312 comanda exista, deci 35 nu se poate judeca aici (bibliotecile vechi nu se aduc in aceasta sesiune); nu e o regresie
+# test_proba.py /home/claude/os fe56b610 x6 (trecerea 47, 2026-12-27, cu T47-3 --acord-nou): 41 / 42 — cazul 35 cere un OS fara `antrenare punct-deoparte` (dinainte de P6-627); pe fe56b610 comanda exista, deci 35 nu se poate judeca aici; nu e o regresie (la fel ca la trecerea 46)
 DA   1 etichete, din istoria hub-ului, fara pachet cerut -> lista exacta (cod 0)
 DA   2 aceeasi lista pe pachetul cu bucati -> refuz dinainte (cod 1)
 DA   3 fara ceas -> eroare (cod 2)
@@ -23,6 +23,20 @@ DA   33 randul noptii care scrie puncte, pe un punct fara amprenta -> refuz chia
 DA   33b ... fara raportul K5: doar notele R31-2 (cod 0)
 SARIT 34 (R35_PE = un commit OS cu P6-628, de ex. bffcfc24)
 NU   35 --pastreaza pe OS-ul de azi -> refuz (comanda nu exista) (cod 0)
+     rimul lui punct inlocuieste punct.ck, copia ramane in /disk/antrenare/deoparte/punct-513-pas<N>.ck (R35-2)
+     NOTA: PERMIS DE MANA: `--pasi-513 170000` > 26000: NU e proba, punctele se scriu in punct.ck (R31-2)
+     NOTA: socoteala taierii (T46-1): 12 x 768, de la pasul 1: ~0.0885 s pe pas pe bucati (apoi ~0.2700 pe simboluri) + 54 s la fiecare punct de 4000 pasi, ~300 s inainte de pasul 1; lista ar avea nevoie de ~591 min, `ore-max 4` = 240 min; marja ~351 min (estimare dupa probele de pe placa, nu masurata pe acest rand)
+     NOTA: `ore-max 4` va TAIA randul `test-placa --baza --pas-q8-adunare-2 --v...` pe la pasul ~95528 din 170000 (oprirea de urgenta nivelul 1: punctul de control scris, lista INCHISA si redenumita, repornire); `reia N` nu-l reia: restul ruleaza doar dintr-o a doua lista cu ACELASI rand, litera cu litera (raportul spune `REIAU de la punctul ... dupa pasul K`, nu `== RELUARE`) (R29-1)
+     
+     De verificat cu mana, in acelasi pas cu scrierea pe stick:
+       [ ] versiunea de pe stick (D:\VERSIUNE) = fe56b61
+       [ ] laboratorul LIBER (laborator-ocupat.txt) si niciun job Kronos `in_lucru` (plan/coada.md al lui Kronos)
+       [ ] randul din registru (DECIZII.md / placa/COADA.md) scris, cu aprobarea care il acopera
+       [ ] teste.txt recitit de pe stick: aceiasi 339 octeti si acelasi sha256
+       [ ] pachetul de pe disc e cel de mai sus (niciun `copiaza-pachet` de la ultimul raport din hub)
+     
+     GATA: lista e buna dupa regulile de mai sus.
+     
 DA   12 cerere fara rand -> eroare (cod 2)
 DA   13 cinci teste pe placa -> refuz (cel mult 4) (cod 1)
 DA   14 eticheta lipsa -> eroare cu etichetele cererii (cod 2)
@@ -37,5 +51,8 @@ DA   23 eticheta cu cratima pe linia de comanda: `6666666:Z-R3` = doar randul (Z
 DA   24 doua cereri intr-o lista: M / Z / O + Z-R3 = patru randuri, in ordine (R27-1) (cod 0)
 DA   37 A4: 26.000 de pasi la 16 x 768 pe bucati cu `ore-max 1` = proba, taiata pe la ~22.000 (T46-1) (cod 0, taierea ~22183)
 DA   37b ... cu 26.001 de pasi: NU e proba, scrie punct.ck -> refuz, cu motivul modelului scos (R31-2, T46-2) (cod 1)
+DA   38 --acord-nou 117064 + --permite punct.ck: `antrenare punct-nou 117064` chiar inaintea randului (T47-3) (cod 0)
+DA   38b --acord-nou fara numar -> eroare (T47-3) (cod 2)
+DA   38c `--permite "antrenare punct-nou"` nu pune acordul fara pas (lista fara el; T47-3) (cod 1)
 DA   18 randurile din `## Urmează` nu sunt luate (cod 0)
 PICA: 1

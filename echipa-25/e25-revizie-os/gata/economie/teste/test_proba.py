@@ -257,6 +257,13 @@ def main():
                 print("     " + out.replace("\n", "\n     ")[-1500:])
             case("37b ... cu 26.001 de pasi: NU e proba, scrie punct.ck -> refuz, cu motivul modelului scos (R31-2, T46-2)", 1,
                  ["abcdef5", "--ore-max", "1", "--permite", "--punct-513"], pe=PE_A3, has=["NU e proba", "modelul lui e scos", "T46-2"])
+            # T47-3 (trecerea 47): the 16-layer night list's agreement, always with the step, right before the row.
+            case("38 --acord-nou 117064 + --permite punct.ck: `antrenare punct-nou 117064` chiar inaintea randului (T47-3)", 0,
+                 ["abcdef5", "--ore-max", "1", "--pastreaza", "--acord-nou", "117064", "--permite", "--punct-513", "--permite", "punct.ck"], pe=PE_A3,
+                 has=["antrenare punct-513\nantrenare punct-deoparte\nantrenare punct-nou 117064\ntest-placa ", "T47-3", "pasul 117064 = pasul lui punct.ck"])
+            case("38b --acord-nou fara numar -> eroare (T47-3)", 2, ["abcdef5", "--ore-max", "1", "--acord-nou", "x"], pe=PE_A3, has=["--acord-nou cere pasul"])
+            case("38c `--permite \"antrenare punct-nou\"` nu pune acordul fara pas (lista fara el; T47-3)", 1,
+                 ["abcdef5", "--ore-max", "1", "--permite", "antrenare punct-nou", "--permite", "--punct-513"], pe=PE_A3, lacks=["antrenare punct-nou\n"])
         else:
             print("SARIT 37 (A4: dati al saptelea argument, un commit OS cu P6-641)")
         case("18 randurile din `## Urmează` nu sunt luate", 0, ["3333333"], exact="ceas 10\n" + P + "test-placa --ram-vram --stare-ram\n" + P)

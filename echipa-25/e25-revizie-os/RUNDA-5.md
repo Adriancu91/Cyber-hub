@@ -921,3 +921,35 @@ Răspunsul întreg: `A3-2ea6c31.md` (predicția înainte: `PREDICTIE-43.md`, 6 d
 - **A4 citit dinainte:** `A4-2ea6c31.md`. Lista: `gata/economie/PROBA-A4-2ea6c31.txt` (345 B, `9e808dd8…8235`, `--pasi-513 26000`, `ore-max 1`, de două ori). Predicția pentru placă: `PREDICTIE-44.md`.
 - **T46-2 (sigur pe cod):** `--pasi-513 26001` nu mai e probă. După R45-1 ar rescrie `punct.ck` 117.064 fără acord, pentru că modelul lui e scos (`ckpt_513_guard`). Azi îl oprește poarta LA LIMITĂ.
 - **T46-1 (mărunt):** unealta `proba` socotește tăierea după formă și fază (testele 37 și 37b; 37 / 38, vezi `gata/economie/teste/IESIRE.txt`).
+
+## Trecerea 47 (2026-12-27 23:12–23:40) — ce a intrat în `main` după `b0a0915f`: P6-644 (R45-1), P6-645 (T46-2), P6-646 (navigatorul)
+Am făcut doar citire de cod (OS `main` `6ec7e3ed`). Nimic pe placă, nimic în QEMU, nimic în depozitul OS. Partea de siguranță am sărit-o.
+Raportul ZQ (pornit 22:49 pe `cand-857i`) nu era încă în hub; îl compar data viitoare.
+- **R45-1 a intrat literă cu literă (sigur).** Am pus diff-ul meu (`reparatii-5/R45-1/reparatie.diff`) lângă `git show bdca4084`: aceleași rânduri, aceeași condiție (`board && patch_k > 0`), același text în raport.
+  Sesiunea OS a mutat doar comentariul „In SIMULARE …” în ramura `else if`, iar așa e corect: în diff-ul meu comentariul stătea între `}` și `else`.
+- **T46-2 e reparat bine în P6-645 `fe56b610` (sigur, drumul urmărit de două ori).** Drumul nopții de 16 straturi peste `punct.ck` 117.064:
+  - semnătura rândului e făcută din `a` cel mărit (`gpu_i14.rs` r. 15768–15831, apoi r. 18426), deci spune `straturi 16`; punctul spune `straturi 12`;
+  - `ckpt_513_find` nu se potrivește, iar ramurile `nf_where`, `after_k` și `row_done` nu se aplică (r. 18583–18607);
+  - urmează `ckpt_513_guard` cu semnătura rândului (r. 18612): forma diferă, deci „modelul e scos” nu mai ajunge (r. 23496–23503);
+  - fără acord: `REFUZAT inainte de primul pas … (T46-2)`, punctul neatins (r. 23515–23520). Cu acordul `antrenare punct-nou` pentru exact acest punct, rândul pornește, iar acordul se mută și se folosește o singură dată (r. 23505–23513).
+  - `ckpt_513_sig_layers` ia primul `straturi N`, adică pe cel din capul semnăturii. Cuvintele adăugate după (`marit 12 -> 16 printre`, amprenta K5) nu conțin `straturi `.
+  - Probele (≤ 26.000 de pași) nu trec prin pază (r. 18609), deci A4 nu se schimbă. Rândurile de 12 straturi merg ca înainte.
+- **A4 pe `cand-857j` / `fe56b61` (sigur):** se schimbă doar rândurile porții. Rândul nou e `poarta pe faza pe bucati (R45-1) …`, iar poarta dă `INCAPE` cu marja ~3.632, în loc de LA LIMITĂ 360.
+  Verdictul porții e folosit doar de `may_start` (r. 16340), iar o probă pornește oricum. Lista rămâne `PROBA-A4-2ea6c31.txt` (345 B, `9e808dd8…8235`), de două ori pe același candidat. Adaosul la predicție, scris înainte de rulare: `PREDICTIE-45.md`.
+- **Noaptea de 16 straturi după `fe56b61`, cum ar arăta lista (doar cu „da”-ul lui Adrian pentru pierderea m / v a punctului 117.064):**
+  `ceas 30` · `ore-max N` · `antrenare punct-513` · `antrenare punct-deoparte` · `antrenare punct-nou 117064` · rândul · `antrenare punct-513`. **Acordul se scrie cu pasul** (T47-3, mai jos). Am urmărit codul pentru cele două porniri:
+  - **Prima pornire (sigur):** `punct-deoparte` copiază 117.064 la `deoparte/punct-513-pas117064.ck` și îl recitește. Numele e altul decât al copiei 88.000, iar discul are 214.704 MiB liberi (raportul A3).
+    `punct-nou 117064` scrie acordul: pasul se potrivește, iar punctul e terminat (`oprit` = buget, `run_end` = DA). Rândul folosește acordul și pornește de la pasul 1.
+  - **A doua pornire, după o tăiere cu `ore-max` (sigur pe cod):** `punct-nou 117064` e REFUZAT, fiindcă pasul nu mai e al lui `punct.ck` (P6-623); nu se scrie nimic. Asta nu oprește lista: un rând refuzat e sărit (`auto.rs` r. 268–400, `continue`). Rândul își reia propriul punct.
+  - **T47-1 (mărunt, sigur):** la fiecare pornire nouă a listei, `punct-deoparte` mai face o copie, a punctului de 16 straturi de atunci (~1,5 GiB, alt nume după pas, ~25 s). Nu strică nimic, doar ocupă loc pe disc. Dacă vrem să scăpăm de ea, a doua listă se scrie fără acel rând (ar fi o altă listă, cu altă sumă).
+  - **Dacă tăierea vine înainte de primul punct (pasul 4.000):** `punct.ck` e tot 117.064, deci `punct-nou 117064` scrie din nou acordul și rândul pornește iar de la pasul 1. Se pierde doar timp (sigur).
+- **T47-3 (sigur pe cod, PIERDERE DE DATE: munca unei nopți) — `antrenare punct-nou` FĂRĂ pas în lista nopții.** Să zicem că lista e pornită a doua oară. La a doua pornire, acordul fără pas se dă pentru punctul nopții înseși, în două cazuri: (a) punctul e capătul fazei pe bucăți (`run_end` ia orice `oprit` drept capăt); (b) punctul e o tăiere `ore-max` pe simboluri (tăierea scrie și modelul, iar refuzul P6-623 cere model nescos). Rândul `--faza-bucati` vede acordul. `row_phase` spune atunci „rulare nouă”, iar paza îl lasă să pornească de la pasul 1. La pasul 4.000, punctul nopții e scris peste.
+  - Pe procesor (`reparatii-5/T47-3/model_t47_acord.py`): azi, 2 din 5 cazuri pierd noaptea; cu reparația, 0.
+  - **Până la reparație:** acordul se scrie mereu cu pasul (`antrenare punct-nou 117064`). Unealta face asta cu `--acord-nou 117064` și refuză forma fără pas.
+  - **Reparația în OS:** `reparatii-5/T47-3/reparatie.diff` (`run_end`: capătul fazei nu e capăt; acord fără pas refuzat pentru orice punct neterminat). Diff-ul trece `git apply --check` și `cargo check`; în QEMU: `boot` + `antrenare-513-punct-pazit`.
+  - Același lucru era valabil și pentru lista „de la capăt” din 26 dec (nota 13:24), care avea `antrenare punct-nou` fără pas. La lista lui `bffcfc2` pasul era trecut (`88000`).
+- **T47-2 (mărunt, făcut):** unealta `proba` tot refuză un rând de peste 26.000 de pași fără `--permite punct.ck`, cum e bine. Textul refuzului l-am adus la zi după `fe56b61`. Am adăugat și `--acord-nou <pas>` (testele 38, 38b, 38c; 41 / 42 pe `fe56b610`, `gata/economie/teste/IESIRE.txt`). Lista A4 rămâne PRIMITĂ pe `main` (`verifica-rand.py`; `ciclu.rs` și `auto.rs` nu s-au schimbat de la `2ea6c312`).
+- **P6-646 (navigatorul):** nu atinge drumul antrenării, nici discul (doar `js/`). L-am sărit.
+
+### Primele 10, acum
+1. **T47-3** (acordul fără pas pierde noaptea la a doua pornire; reparația în `reparatii-5/T47-3/`, până atunci acordul cu pas) · 2. **R31-1** (P6-623, neprobat pe placă) · 3. **R36-2** (P6-630, neprobat pe placă) · 4. **R6-1** · 5. **R5-3** · apoi R5-2, SC-2, R6-2, R42-1, T47-1.

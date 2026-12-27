@@ -92,3 +92,9 @@ nu știe dacă o cerere vrea liste separate (ex. M-1 și M-2, „fiecare cu `cea
 - `proba.py fab92af --pe 18126e15 --ore-max 1`: lista `ceas 30` · `ore-max 1` · `antrenare punct-513` · rândul · `antrenare punct-513`, **304 B, sha256 `4325c7b4…`**, REFUZAT (R40-1). Pe `18126e15` + reparația: aceeași listă, GATA. Ieșirile: `reparatii-5/R40-1/IESIRE-proba.txt`.
 - `ore-max` lipsea din cerere ca setare a uneltei (cererea îl scrie în listă): fără `--ore-max 1` unealta refuză, cum trebuie. Cu `ore-max 1`, ultimul `antrenare punct-513` nu rulează (R29-1): sha-ul de la capăt se citește din Windows sau dintr-o listă următoare.
 - Testele vechi: 38 / 38 (`teste/IESIRE.txt`).
+
+## Trecerea 47 (2026-12-27) — `--acord-nou <pas>` (T47-3)
+- **`--acord-nou <pas>`:** pune `antrenare punct-nou <pas>` chiar înaintea primului rând `test-placa` (după `antrenare punct-deoparte`, dacă e cerut cu `--pastreaza`). Acordul are mereu pasul. Pentru noaptea de 16 straturi: `--acord-nou 117064 --pastreaza --permite --punct-513 --permite punct.ck`. Se folosește doar cu „da”-ul lui Adrian.
+- `antrenare punct-nou` fără pas e refuzat chiar și cu `--permite "antrenare punct-nou"`. La a doua pornire a aceleiași liste, el ar putea porni noaptea de la pasul 1 (T47-3, `reparatii-5/T47-3/`).
+- Unealta verifică și că OS-ul de pe stick primește forma cu pas (P6-623). Ca listă de bifat, tipărește: pasul = cel din ultimul `antrenare punct-513`.
+- Textul refuzului pentru un rând de peste 26.000 de pași e adus la zi după P6-645 `fe56b61` (T46-2). Testele: 41 / 42 pe `fe56b610` (`teste/IESIRE.txt`; cazul 35 nu se poate judeca pe un OS care are deja `punct-deoparte`, ca la trecerea 46).

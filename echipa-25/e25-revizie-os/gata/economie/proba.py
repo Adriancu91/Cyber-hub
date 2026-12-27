@@ -6,7 +6,7 @@ It never writes to the stick, never starts anything, never touches keys.
 
   python3 proba.py --hub <hub clone> --os <OS clone> <commit>[:<labels>] [<commit>[:<labels>] ...]
                    [--pe <commit>] [--ceas N] [--ore-max N] [--reia N] [--raport-pana AAAAMMZZ-HHMM]
-                   [--fara-punct] [--pastreaza] [--permite <word>]
+                   [--fara-punct] [--pastreaza] [--acord-nou <pas>] [--permite <word>]
 
   <commit>[#N]        the commit of a "CERERE DE PROBA:" line (#N: its N-th request, when one commit has several, R35-3) in stare/cyber-universe.md (7+ hex characters);
                       the newest version of that file in the hub's history that still has the request is used
@@ -21,6 +21,10 @@ It never writes to the stick, never starts anything, never touches keys.
   --fara-punct        without `antrenare punct-513` first and last
   --pastreaza         `antrenare punct-deoparte` right after the first `antrenare punct-513` (R35-5 as P6-627 / P6-628,
                       R36-3; only on an OS that has the command and takes the point with its copy)
+  --acord-nou <pas>   `antrenare punct-nou <pas>` right before the first board row (T47-3, trecerea 47): the agreement that
+                      punct.ck, at step <pas>, may be written over (the 16-layer night over the 12-layer 117.064, T46-2);
+                      always with the step, never bare: on a second start of the same list the step no longer matches and
+                      the OS refuses it, nothing written (P6-623). Only with a decision of the centre (Adrian's "da")
   --permite <word>    lets one stopped word through (printed as PERMIS DE MANA); only with a decision of the centre
 
 Exit code: 0 = the list is ready (the manual checks are still printed); 1 = refused (each reason printed);
@@ -360,6 +364,7 @@ def main(argv):
     ceas = ore = reia = None
     punct = True
     keep_copy = False  # R35-5 / R36-3: `antrenare punct-deoparte` after the first `antrenare punct-513`
+    acord = None  # T47-3: the step of `antrenare punct-nou <pas>`
     allow = []
     wants = []
     i = 0
@@ -369,7 +374,7 @@ def main(argv):
         if a in ("-h", "--help"):
             print(__doc__)
             return 0
-        if a in ("--hub", "--os", "--pe", "--ceas", "--ore-max", "--reia", "--raport-pana", "--permite"):
+        if a in ("--hub", "--os", "--pe", "--ceas", "--ore-max", "--reia", "--raport-pana", "--permite", "--acord-nou"):
             if val is None:
                 die("%s cere o valoare" % a)
             if a == "--hub":
@@ -388,6 +393,10 @@ def main(argv):
                 if not re.fullmatch(r"\d{8}-\d{4}", val):
                     die("--raport-pana AAAAMMZZ-HHMM")
                 until = val
+            elif a == "--acord-nou":
+                if not val.isdigit() or int(val) <= 0:
+                    die("--acord-nou cere pasul punctului (un numar > 0), de ex. --acord-nou 117064 (T47-3)")
+                acord = int(val)
             else:
                 allow.append(val)
             i += 2
@@ -476,12 +485,29 @@ def main(argv):
         commands = ["antrenare punct-513"] + ([KEEP] if keep_copy else []) + commands + ["antrenare punct-513"]
     elif keep_copy:
         commands = [KEEP] + commands
+    # T47-3 (e25-revizie-os, trecerea 47): the agreement always names the step. A bare `antrenare punct-nou` on a second
+    # start of the night's list (after an `ore-max` cut) agrees to the night's own checkpoint (a patch phase's end counts as
+    # a run's end, `antrenare_model513::run_end`; a cut that wrote its model too), and the `--faza-bucati` row then starts
+    # again from step 1 (`reluare::row_phase`: agreed = new run): the night's work lost. With the step it is refused there.
+    ACORD = "antrenare punct-nou"
+    if acord is not None:
+        at = next((i for i, c in enumerate(commands) if c.startswith("test-placa")), None)
+        if at is None:
+            refused.append("--acord-nou: lista nu are niciun rand `test-placa` inaintea caruia sa stea acordul")
+        else:
+            commands = commands[:at] + ["%s %d" % (ACORD, acord)] + commands[at:]
+            allow.append(ACORD)
+            notes.append("`%s %d` (T47-3): acordul se scrie doar daca punct.ck e chiar la pasul %d; la o a doua pornire a aceleiasi liste punct.ck e al noptii (alt pas): REFUZAT, nimic scris, randul isi reia punctul (P6-623). Fara pas (`%s` gol) a doua pornire ar putea porni noaptea de la pasul 1" % (ACORD, acord, acord, ACORD))
+    if any(c == ACORD for c in commands) and ACORD in allow:
+        refused.append("`%s` fara pas: la a doua pornire a listei ar da acordul pentru punctul noptii insesi (capatul fazei pe bucati sau o taiere cu model scris) si randul `--faza-bucati` ar porni de la pasul 1; scrie-l cu pasul: --acord-nou <pas> (T47-3)" % ACORD)
     # R36-3 (trecerea 36): the OS session took R35-5 as `antrenare punct-deoparte` (P6-627, auto.rs list) + the point's
     # acceptance with that copy (P6-628, `ckpt_513_kept_before_k5` in gpu_i14.rs). The word alone (f27fa26) copies but the
     # night row is still refused; both are needed.
     has_word = git_grep(osrepo, full, '["antrenare", "punct-deoparte"]', "kernel/src/shell/auto.rs")
     has_take = git_grep(osrepo, full, "fn ckpt_513_kept_before_k5", "kernel/src/drivers/gpu_i14.rs")
     has_keep = has_word and has_take
+    if acord is not None and not git_grep(osrepo, full, '["antrenare", "punct-nou", pas]', "kernel/src/shell/auto.rs"):
+        refused.append("`antrenare punct-nou <pas>` (P6-623) nu exista in OS-ul de pe stick (%s): lista ar fi refuzata la citire (T47-3)" % full[:9])
     if keep_copy and not has_word:
         refused.append("`%s` (R35-5, P6-627) nu exista in OS-ul de pe stick (%s): lista ar fi refuzata la citire" % (KEEP, full[:9]))
     lines = settings + commands
@@ -522,7 +548,7 @@ def main(argv):
                 if "punct.ck" in allow:
                     notes.append("PERMIS DE MANA: `--pasi-513 %d` > %d: NU e proba, punctele se scriu in punct.ck (R31-2)" % (n_steps, no_ckpt_max))
                 else:
-                    refused.append("`%s`: `--pasi-513 %d` > %d = NU e proba: punctele merg in /disk/antrenare/punct-513/punct.ck, punctul noptii (se pierde la primul punct cand modelul lui e scos langa el, ca la punctul 117.064 din 26 dec, sau cand e pe disc un acord `punct-nou` pentru el; altfel randul e refuzat pe placa: gpu_i14.rs ckpt_513_guard) (R31-2, T46-2)" % (l[:60], n_steps, no_ckpt_max))
+                    refused.append("`%s`: `--pasi-513 %d` > %d = NU e proba: punctele merg in /disk/antrenare/punct-513/punct.ck, punctul noptii (se pierde la primul punct cand e pe disc un acord `punct-nou` pentru el, sau cand modelul lui e scos langa el si randul are acelasi numar de straturi, ca la punctul 117.064 din 26 dec; de la P6-645 `fe56b61` un rand de alta forma e refuzat pe placa fara acord; altfel randul e refuzat pe placa: gpu_i14.rs ckpt_513_guard) (R31-2, T46-2)" % (l[:60], n_steps, no_ckpt_max))
     # R28-1 (e25-revizie-os, trecerea 28): `reia N` works only after a real cut; the list's `ceas N` never cuts a board test
     # that makes steps (auto.rs board_start pushes it to 20 min, gpu_i14.rs every step to 5 min ahead).
     if reia is not None and any(r.startswith("test-placa") and "--punct-513" in r.split() for r in commands):
@@ -653,6 +679,8 @@ def main(argv):
     print("  [ ] laboratorul LIBER (laborator-ocupat.txt) si niciun job Kronos `in_lucru` (plan/coada.md al lui Kronos)")
     print("  [ ] randul din registru (DECIZII.md / placa/COADA.md) scris, cu aprobarea care il acopera")
     print("  [ ] teste.txt recitit de pe stick: aceiasi %d octeti si acelasi sha256" % len(data))
+    if acord is not None:
+        print("  [ ] pasul %d = pasul lui punct.ck din ultimul `antrenare punct-513` (si \"da\"-ul lui Adrian pentru pierderea lui m / v, T46-2)" % acord)
     if needs:
         print("  [ ] pachetul de pe disc e cel de mai sus (niciun `copiaza-pachet` de la ultimul raport din hub)")
     if refused:
