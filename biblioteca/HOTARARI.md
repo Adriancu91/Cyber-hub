@@ -209,3 +209,14 @@ centrului:** dacă centrul spune altfel, se întorc (fiecare e scrisă ca să se
 | Î53 (1) | folclorul lui Alecsandri (1866) | **(a)** gata după ce Laboratorul confirmă sumele, apoi `PREDARE → kronos` ca adaos la „literatură veche RO” | **făcut:** `PREDARE → centru` în stare (rețeta `alecsandri-1866`) |
 | Î53 (2 iii) | `--fara-note-goale` pentru raftul deja predat | în marginile aprobării: la versiunea următoare a raftului | trecut în rețeta `wikisource-ro` ca pas pentru v2 |
 | mărginile tuturor | — | aprobarea lui Adrian din 25 dec 09:47: descărcări publice sub 1 GB, cu licența citită; nimic din text în hub; cărțile = a treia treaptă (contează ce e „gata”, nu cât) | — |
+
+## 2026-12-27 10:03, 11:08, 11:39 — termenul și Î57, Î58 (trecute de tura a treizecea, 27 dec 2026)
+| # | ce s-a întrebat / spus | hotărârea | ce urmează pentru mine |
+|---|---|---|---|
+| textul lui Adrian (10:03) | când vine | după 5 ianuarie; raftul `adrian` și primirea rămân pregătite, nimic de rulat până atunci | nimic; Laboratorul a făcut dosarele și o rulare pe gol (M-72 (2)) |
+| termenul (11:08; Adrian 11:06, `DECIZII.md`) | ce trebuie gata până pe 5 ianuarie | lista `centru/PLAN-5-IANUARIE.md`, partea C; lucrurile din afara ei după 5 ianuarie | **făcut:** `PREDARE → centru` cu ce lipsește și ordinea mea (`biblioteca/PANA-PE-5-IANUARIE.md`) |
+| Î57 (1) | drept UE „gata” | **(a):** gata după ce Laboratorul aduce cele 2 arhive (93 MB, în aprobarea lui Adrian din 25 dec 09:47) și confirmă cele 5 sume; apoi `PREDARE → kronos`, raft separat, cu eticheta anului | **făcut:** Laboratorul a confirmat 7 / 7 sume (M-72, 12:21) → **gata**, `PREDARE → kronos` (`rafturi/legi.md` §13) |
+| Î57 (2) | semnăturile demnitarilor | **(a):** rămân (oameni publici, în funcția lor) | nimic (așa e rețeta) |
+| Î58 (1) | legi istorice `ro` „gata” | **(a):** gata după sumele Laboratorului, cu eticheta anului și „niciodată legea de azi” | **făcut:** 9 / 9 sume (M-72) → **gata**, `PREDARE → kronos` |
+| Î58 (2) | `md` | **(a):** Codul silvic iese; `md` în afara oricărui set până hotărăște Adrian | **făcut:** rețeta v0.4, `md_4.jsonl` — au ieșit și Constituția R. Moldova și legea limbilor, după aceeași regulă (note ale bazei lor de date, găsite la recitire); 4 acte, 2.360 de cuvinte, proba 3 / 4 |
+| C3 (11:39) | ce alte rafturi mari pot fi „gata” până pe 3 ianuarie și cât text aduc | de scris în `PREDARE → centru`, în ordinea mărimii | **făcut:** `PANA-PE-5-IANUARIE.md` §2 |

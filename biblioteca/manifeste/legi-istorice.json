@@ -1,0 +1,25 @@
+{
+ "sursa": "Wikisource RO, copia rowikisource-20261201 (aceeași arhivă ca raftul „literatură veche RO”)",
+ "reteta": "biblioteca/retete/legi-istorice/RETETA.md v0.4",
+ "licenta": "paginile CC BY-SA 4.0 + GFDL (https://dumps.wikimedia.org/legal.html); actele oficiale românești fără drept de autor (Legea 8/1996 art. 9 lit. b); ale R. Moldova: Legea 139/2010 art. 8 lit. a) (forma în vigoare DE RECITIT)",
+ "mentiune_ceruta": "Text de la contribuitorii Wikisource în limba română (ro.wikisource.org), CC BY-SA 4.0; actele oficiale nu sunt ocrotite de dreptul de autor (Legea 8/1996, art. 9 lit. b).",
+ "ro": {
+  "curat_jsonl_sha256": "9546869922401b83c5ab68b6ef2c6c38624c724828971672766a485b424e5248",
+  "texte": 27,
+  "cuvinte": 65844,
+  "ani": "1848–2017",
+  "proba": "27 / 27 (a treia, 27 dec)",
+  "sume_laborator": "9 / 9 = rețeta v0.3, M-72, 27 dec 12:21 (`laborator-tuf/biblioteca/legi-istorice-20261201/SUME.md`); v0.4 nu schimbă nimic la `ro`",
+  "starea": "**gata** (Î58 (1) (a)); PREDARE → kronos 27 dec, cu eticheta anului și „niciodată legea de azi”"
+ },
+ "md": {
+  "lista": "md_4.jsonl (e32b62ce…c7ee)",
+  "curat_jsonl_sha256": "ab0288822bf7b05df0ba20191e977d9efc18a7adef13bfcfdb0297a1722e7d27",
+  "texte": 4,
+  "cuvinte": 2360,
+  "proba": "3 / 4",
+  "scoase_fata_de_v0_3": "Codul silvic (Î58 (2) (a)); Constituția R. Moldova și legea limbilor din 1989 (aceeași regulă Î54 (2 b): note ale bazei lor de date găsite la proba din 27 dec, după 600 de semne)",
+  "starea": "în lucru; în afara oricărui set până hotărăște Adrian"
+ },
+ "masurat": "27 dec 2026, în sesiunea biblioteca (arhiva și tabelele aduse din nou, sumele = rețeta wikisource-ro §1)"
+}

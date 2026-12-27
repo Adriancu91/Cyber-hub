@@ -303,3 +303,26 @@ puse de `curata_texte` 0.5.0 `--corecturi` (opțiune nouă, cu test; fără ea, 
   declarația începe cu „Declarați” (cuvânt ciuntit); **Codul silvic** are, în corpul textului, notele bazei de date
   oficiale a lor („[Art.12 în redacția LP327 din 18.07.03, MO200/19.09.03, art.771]”) — un semn al portalului pe care
   primele 600 de semne nu-l arătau. → **Î58** (2).
+
+## 13. „Gata” la drept UE și la legi istorice `ro`; `md` v0.4 (tura a treizecea, 27 dec 2026, 12:36–)
+Hotărârile centrului din 27 dec 11:39 (Î57 și Î58, „(a) la toate”), în `HOTARARI.md`. Laboratorul a lucrat la 12:04–12:21
+(M-72): `laborator-tuf/biblioteca/legi-ue-dgt-20261227/SUME.md` și `…/legi-istorice-20261201/SUME.md`.
+- **Drept UE (traducere oficială), DGT-Acquis seria L:** cele două arhive aduse pe TUF (93 MB), **7 / 7 sume = rețeta v1**,
+  martorul Python la octet → **15.436 de acte, 22.340.464 de cuvinte** (MĂSURAT pe TUF). Semnăturile demnitarilor rămân
+  (Î57 (2) (a)). → **gata**; `PREDARE → kronos` (în stare): raft separat, eticheta anului (2004–2011), „niciodată
+  legea de azi”, în niciun set fără Adrian.
+- **Legi istorice `ro` (Wikisource):** **9 / 9 sume = rețeta v0.3** → **27 de texte, 65.844 de cuvinte**, 1848–2017
+  (MĂSURAT). → **gata**; `PREDARE → kronos`: raft separat, eticheta anului, „niciodată legea de azi”.
+- **`md` v0.4 (Î58 (2) (a)):** arhiva Wikisource și tabelele aduse din nou în sesiune (sumele = rețeta `wikisource-ro` §1),
+  `tv/`, `ales/` și ieșirea `md` v0.3 refăcute la octet. Codul silvic (id 27143) iese. **La recitire am găsit același
+  semn și în alte două acte pe care proba întâi le socotise curate** (primele 600 de semne nu-l arătau): Constituția
+  R. Moldova (id 4923, 10.162 de cuvinte) are **65** de note „[Art.… în redacția Legii nr.…]”, iar legea limbilor din 1989
+  (id 6006, 2.707 cuvinte) are în cap „Notă: vezi Hot. Parl. …” — note ale bazei lor de date oficiale. După regula deja
+  hotărâtă (Î54 (2 b): doar actele fără niciun semn al portalului) ies și ele; n-am mai cerut o hotărâre nouă, fiindcă e
+  varianta mai strictă a aceleiași reguli. **Rămân 4 acte, 2.360 de cuvinte** (MĂSURAT): declarația de independență
+  (1991), declarația suveranității (1990), actul unirii (1918), hotărârea zemstvei din Bălți (1918). `--lipeste` nu mai
+  schimbă nimic (rândurile rupte erau doar în legea limbilor; încercat, la octet). **Proba (toate 4, întregi): 3 / 4** —
+  declarația suveranității începe cu titlul ciuntit „Declarați” (o literă lipsă); n-o îndrept de mână, fiindcă lista de
+  îndreptări ar aduce în hub text din actele R. Moldova, a căror lege e încă DE RECITIT. `md` rămâne în afara oricărui set.
+- **Ce mai e de rulat pe TUF:** doar pasul 2 al rețetei v0.4 pentru `md` (sub 1 s, fără descărcare): suma nouă
+  `p_md/curat.jsonl` = `ab028882…7d27`. Nu e grabă (`md` nu intră în niciun set).
