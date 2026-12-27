@@ -1,1 +1,1 @@
-liber · terminat 2026-12-27 12:40 (sesiunea 527) · următorul pas: verdictul probei GC (GC-1…5, CGQ-2′) când apare REZULTAT.md; V-ul tokenizerului de la Kronos (L-1); ZQ-1…3 la proba ZERO-ACC; predicția A3 înaintea probei
+ocupat · început 2026-12-27 14:08 · sarcina: verdictul probei GC (GC-1…5, CGQ-2′) pe cand-857g, C-210 A1 · estimat gata: 15:10
