@@ -24,3 +24,27 @@
 
 **Erori sau avertismente** nu sunt. Singura nota: placa de retea a semnalat la pornire ca un pas de initializare nu a raspuns ("LAN_INIT_DONE nu a venit"), dar legatura a pornit. Cititorul de carduri e gol si a fost sarit, ceea ce e normal.
 
+2026-12-27 11:55 tura 6
+**Acum ruleaza** testul automat pe placa video, pasul 2 din 3 (pana la 170.000 de pasi). Calculatorul e pornit de aproximativ 11 minute.
+
+**Cifre:** jurnalul nu arata inca pasul curent, viteza, pierderile sau temperatura. Memorie: libera aproximativ 121 GiB, folosita aproximativ 6,6 GiB. Reteaua merge (100 Mb/s).
+
+**Jurnal:** placa video primeste aceleasi comenzi la fiecare 20-40 ms, toate marcate ca informatii obisnuite. Nu apar erori sau avertismente.
+
+2026-12-27 12:05 tura 11
+Ruleaza lista automata, testul 2 din 3 (test pe placa video, planificat la 170000 de pasi). Calculatorul e pornit de aproximativ 21,6 minute.
+In randurile noi nu apar pasii facuti, viteza sau pierderile, asa ca nu se vede cat a avansat testul.
+Placa video: 63,9 °C, nucleu la 1935 MHz, memorie la 9501 MHz, la performanta maxima (P0). Incarcarea bruta e 72 la nucleu si 52 la memorie.
+Puterea medie e de 244 W, din limita de 290 W. Placa e incetinita usor, dar nu din cauza temperaturii.
+Memoria calculatorului: 6,6 GiB folositi, aproximativ 121 GiB liberi. Reteaua e conectata la 100 Mb/s.
+Nu apar erori sau avertismente. Toate citirile de la placa au reusit.
+
+2026-12-27 12:16 tura 16
+**Ruleaza:** lista automata, pasul 2 din 3: testul pe placa video (170.000 de pasi, reluat de la pasul 88.000). Calculatorul e pornit de circa 32 de minute.
+
+**Cifre:** jurnalul nou nu arata pasul curent, viteza sau pierderile. Placa video are 63 °C, ceas nucleu 1950 MHz, ceas memorie 9501 MHz, incarcare bruta 90 nucleu / 66 memorie, putere 246 W din limita de 290 W, stare P0.
+
+**Memorie:** folositi circa 6,6 GiB, liberi circa 121 GiB.
+
+**Abateri:** nicio eroare si niciun avertisment. Placa raporteaza un motiv de incetinire cu codul 0x4, care nu e de la temperatura. Toate valorile placii s-au citit fara blocaje. Reteaua e legata la 100 Mb/s.
+
