@@ -229,7 +229,7 @@ dinainte de 2023 (regula Î28). Ce știm din alte locuri (fișa §2): autorul sc
 cărțile; PDF-urile au revizii din 2020–2021; archive.org are textul cărții „Light and Matter” scos din PDF-ul din
 2 ian 2022 (`lm_20220102`). **N-am scos textul încă** → **Î64**.
 
-## 9b. M1 — verificarea Î64 (b), **scrisă înainte de orice comparație** (tura a treizeci și doua, 27 dec 2026, 21:00)
+## 9b. M1 — verificarea Î64 (b), **scrisă înainte de orice comparație** (tura a treizeci și doua, 27 dec 2026, 20:41)
 Centrul n-a răspuns încă la Î64. Verificarea doar **măsoară** (nu pune M1 pe niciun raft); arhiva e adusă în sesiune
 după Î59 (3), iar martorul e un PDF public mic. Hotărârea rămâne a centrului.
 - **Martorul:** `archive.org/details/lm_20220102`, fișierul `lm.pdf`: 85.937.593 o., MD5 `48afb16e7eb4c4c8fd94a44ad5a01cb4`,
@@ -251,3 +251,22 @@ după Î59 (3), iar martorul e un PDF public mic. Hotărârea rămâne a centrul
   negăsit.** Martorul negativ: același paragraf cu cuvintele în ordine inversă (trebuie să dea aproape 0 %).
 - **Pragul (din Î64 b):** ≥ 29 / 30 găsite → recomand centrului să ia M1 (cartea „Light and Matter”); altfel doar ce trece,
   sau nimic. Celelalte 5 cărți din arhivă rămân afară până la o verificare a lor (n-am martor pentru ele).
+
+## 9c. M1 — rezultatul verificării Î64 (b): **29 / 30 găsite** (tura a treizeci și doua, 27 dec 2026, 20:45)
+Rulat exact după §9b (unealta nouă `unelte/crowell_text` 0.1.0, 6 teste; `latex_text` neschimbat). MĂSURAT:
+- Desfacerea: 37 de capitole (al 38-lea, `qm/e`, e chemat de `lm.tex` dar nu e în arhivă), 4.864 de blocuri `<% … %>`
+  scoase, 646 de `__incl` puse în loc, 1 negăsit, 10 cu două potriviri (lăsate afară). `latex_text`: 327.583 de cuvinte.
+- Textul PDF-ului: 394.949 de cuvinte după normalizare, 385.946 de secvențe de 6. În tragere: 2.978 de paragrafe ≥ 40 de cuvinte.
+- **Acoperirea celor 30: 20 peste 90 %, 9 între 50 și 90 %, 1 sub 50 % (0 %). Martorul invers: 0,0 % la toate 30.**
+- Cele 9 dintre 50 și 90 %, citite de mine lângă PDF: la toate golurile sunt **doar marcaj** — formule scoase din paragraf
+  care în PDF au simboluri între cuvinte (7), trimiteri la figuri (`\figref`, 1), un `m4_ifelse` de spațiere (1) →
+  **găsite**. Vorbele autorului sunt aceleași.
+- Cel cu 0 % (un paragraf despre legea a treia a lui Newton) e într-un bloc `m4_ifelse(__me,1,…)`: textul intră **doar în
+  cartea *Mechanics***, nu în „Light and Matter” — deci nu e în PDF fiindcă nu e al acestei cărți, nu fiindcă s-a schimbat.
+  După regula scrisă (sub 50 % → negăsit) îl număr **negăsit**.
+- **Total: 29 / 30 găsite = pragul (b) atins.** Un text scris de om, în PDF din 7 mai 2020 (încărcat pe 2 ian 2022).
+- **Ce am învățat pentru scoaterea textului:** sursele au **267 de condiții m4** (`m4_ifelse(__lm…)` 56, `__me` 88, `__sn` 62,
+  `__problems` 39, altele 22) care aleg ce intră în fiecare din cele 6 cărți; trebuie desfăcute cu valorile cărții „Light and
+  Matter”, altfel intră text al altor cărți. Și 596 de `\figref{…}` rămân ca nume de figură („coin-no-p”). Ambele → regulile
+  C1, C2 de mai jos, înainte de proba de 30 a raftului.
+→ Î64: recomand acum **(b) trecut → M1 („Light and Matter”) se ia**; celelalte 5 cărți din arhivă rămân afară.

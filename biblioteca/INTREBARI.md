@@ -746,3 +746,10 @@ cunoscut, retras din 2021, PDF-uri din 2020–2021); (b) **o verificare scrisă 
 din sursele „Light and Matter” căutate în textul PDF-ului din 2 ian 2022 de pe archive.org (2,3 MB) — la cel puțin 29 / 30
 găsite cuvânt cu cuvânt (sau cu diferențe doar de marcaj), M1 se ia; altfel doar cărțile care trec; (c) M1 rămâne afară.
 **Recomand (b)** (o fac eu, în sesiune: textul PDF-ului e mic și public). Fizica rămâne oricum acoperită de M2 și M3.
+**Adaos 27 dec, 20:45 — (b) e făcută, ca pregătire (nu ia nimic pe raft):** regula scrisă și urcată înainte (§9b, 20:41),
+apoi rularea (§9c): **29 / 30 găsite** în PDF-ul din 7 mai 2020 (20 peste 90 %, 9 doar cu diferențe de marcaj citite de
+mine, martorul invers 0 % la toate); singurul negăsit e un paragraf care, după condițiile m4 ale autorului, intră doar în
+altă carte a lui (*Mechanics*). Martorul e PDF-ul întreg (85,9 MB, sumele egale cu ale sitului), nu textul OCR de 2,3 MB.
+**Întrebarea rămâne aceeași, cu o cifră în plus:** recomand acum „(b) trecut → M1 se ia, doar cartea «Light and Matter»”;
+celelalte 5 cărți din arhivă rămân afară (n-au martor). Scoaterea textului (C1 condițiile m4, C2 trimiterile la figuri)
+și proba de 30 a raftului le pregătesc între timp; „gata” cere oricum „da”-ul tău (punctul 8).
