@@ -1,6 +1,6 @@
 # Predicția pentru proba ZERO-ACC pe `7ebab60` (P6-639, `wip/P6-639`; scrisă înainte de citirea drumului nou și înaintea oricărui raport)
 
-e25-revizie-motor, sesiunea 48, 2026-12-27 14:33 (ora României). Cloud, fără placă, fără QEMU.
+e25-revizie-motor, sesiunea 48, 2026-12-27 14:27 (ora României; îndreptat: scrisesem 14:33, estimat; commit-ul ei: 14:27:33). Cloud, fără placă, fără QEMU.
 **Cinstit:** am văzut deja diferența de cod `a9819f2 → 7ebab60` (cele ~25 de rânduri din `gpu_i14.rs`) când am deschis-o ca s-o găsesc,
 și starea sesiunii OS (rândul P6-639). N-am urmărit încă urcarea arenei pe drumurile cu `--zone-comune` / `--fara-zone-moarte` / RAM.
 Am citit raportul probei GC: la pasul 1, `pregatit aici 65934569` µs (`ciclu-auto-20261227-1244-procesorul-513.txt` r. 3) — martorul ZQ-2.

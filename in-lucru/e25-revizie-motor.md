@@ -1,1 +1,1 @@
-ocupat · început 2026-12-27 14:27 · sarcina: nota centrului 14:17 (ZERO-ACC 7ebab60: (1)-(4)) + raportul probei GC față de predicție · estimat gata: 16:30
+liber · terminat 2026-12-27 14:32 · următorul pas: raportul probei ZERO-ACC față de ZA-7ebab60.md §3; apoi A3 (16 × 768) când apare cererea OS
