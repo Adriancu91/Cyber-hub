@@ -105,3 +105,11 @@ Nu apar erori sau avertismente. Toate citirile de la placa au reusit.
 
 **Calculatorul:** pornit de circa 17 minute. Memorie folosita circa 5,7 GiB, libera circa 122 GiB. Reteaua e conectata la 100 Mb/s.
 
+2026-12-27 22:54 tura 1
+- **Ce ruleaza:** calculatorul a pornit acum 40 de secunde. Lista automata e la testul 2 din 3 (test pe placa, planificat la 170.000 de pasi), dar jurnalul nu arata inca pasi, viteza sau pierderi.
+- **Lucrari:** nu e nicio lucrare in /usb/lucrari.
+- **Memorie si temperatura:** memorie libera 130.686 MiB, folosita circa 57 MiB. Temperatura nu apare in date.
+- **Discuri si stick:** toate au fost gasite si montate (NVMe 512 GB, SATA Kingston 240 GB, stick 30 GB). Cititorul de carduri e gol si a fost sarit, ceea ce nu e o eroare.
+- **Retea:** functioneaza la 100 Mb/s si a primit adresa prin DHCP. Placa de retea a raportat ca un pas de pornire (LAN_INIT_DONE) nu a venit, totusi legatura a pornit. Pasii de pornire pentru acest tip de placa sunt testati doar pe model, nu pe hardware real.
+- **Abateri:** nu sunt erori sau avertismente in jurnal.
+
