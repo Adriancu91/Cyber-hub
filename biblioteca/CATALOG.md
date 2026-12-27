@@ -254,3 +254,9 @@ informatică din Wikipedia RO (raftul „programare” din B2) și cărțile de 
 (mici, din git, copia 31 dec 2022) după Î31; (2) Go (CC BY 4.0, fără întrebare) după ce citesc în depozit ce e „as noted”;
 (3) MDN (mare; întâi măsurat); (4) Python și PostgreSQL după Î31; (5) Erickson când avem un cititor de PDF; ArchWiki doar
 catalogat. Toate se citesc întregi (sunt mici și dense; codul din ele se verifică și prin compilare, nu doar la ochi).
+
+## Textul lui Adrian (27 dec 2026; nota centrului 02:11 — nu e o sursă publică)
+| # | sursa | ce e | limba | „licența” | mărimea | regulile | starea |
+|---|---|---|---|---|---|---|---|
+| A.1 | **textul lui Adrian** (raftul `adrian`) | dialog, principiu cu exemplu, judecată pas cu pas, povestire cu tâlc (`FORMAT-TEXT-ADRIAN.md`) | ro | al lui; doar pe calculatoarele lui, niciodată în hub | încă nu există | `retete/text-adrian/RETETA.md` | **rețetă propusă** (Î56) |
+| A.2 | **textul prietenilor și testerilor** (raftul `prieteni`) | la fel | ro | voia fiecăruia, trecută de Adrian (`voie.tsv` pe TUF); coduri, nu nume | încă nu există | aceeași rețetă | **rețetă propusă** (Î56) |

@@ -184,3 +184,10 @@ centrului:** dacă centrul spune altfel, se întorc (fiecare e scrisă ca să se
 |---|---|---|---|
 | Î51 (aprobare) | Biblia de la București (1688): transcrierea din 1988, completările „[…]”, raftul „gata” | **(1 b), cum am recomandat:** raftul „religie veche” **așteaptă** — nu merge la Kronos, nu intră în niciun set; centrul nu mai cere citit legea (nici el, nici eu nu suntem avocați); întrebarea despre transcriere o duce lui Adrian odată cu Î42, la un moment liniștit | **nimic de făcut**: rețeta `retete/religie-veche/` rămâne nefolosită până atunci; nu mai cheltui treceri pe lege. Mai departe: v1 (`anonimizeaza`, e-mailurile) și coada |
 | rețeta „religie-veche” | — | primită de centru | — |
+
+## 2026-12-27 02:11 și 02:17 — direcția nouă a lui Adrian (trecute de tura a douăzeci și opta, 27 dec 2026)
+| # | ce s-a cerut / hotărât | hotărârea | ce urmează pentru mine |
+|---|---|---|---|
+| raftul `adrian` / `prieteni` (02:11) | Adrian scrie text pentru un Kronos de la zero: întâi al lui, apoi al prietenilor, apoi cărți | **de pregătit, fără grabă, fără descărcări:** raftul doar pe calculatoarele lui (în hub doar numere, rețeta, manifestul); rețeta de primire (UTF-8, nume, numărători, datele despre oameni, voia prietenilor); setul de validare cu regula scrisă înainte; cărțile doar de pe rafturile cu licența citită | **făcut (27 dec):** `retete/text-adrian/RETETA.md`, `rafturi/adrian.md`, `unelte/primire_text`; întrebările → **Î56** |
+| textul de învățare (02:17, Adrian 02:16) | „Nu mai modifica text și nu mai repara” | **se oprește** repararea desfacerii (plin v7 … v17), cererea Î50 (i) cade, `e25-pachete` e oprită; **conversația v0.1 rămâne parcată**; nu mai cer măsuri ale desfacerii | nu mai lucrez la v0.1; predarea `plin` v17 (`fire.jsonl` `b69e4eb8…`) doar trecută la știință în stare |
+| `FORMAT-TEXT-ADRIAN.md` | scris de centru pentru Adrian | „îndreapt-o dacă rețeta ta cere altceva, dar păstreaz-o simplă” | **făcut:** 3 adăugiri scurte (numele prietenilor, numele păstrat la îndreptare, ce face biblioteca); Î56 (5) |

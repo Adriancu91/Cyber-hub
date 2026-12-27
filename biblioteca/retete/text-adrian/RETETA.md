@@ -1,0 +1,112 @@
+# Rețeta „textul lui Adrian” (rafturile `adrian` și `prieteni`) v0.1 — propunere (tura a douăzeci și opta, 27 dec 2026)
+
+De ce: nota centrului din 27 dec 02:11 și 02:17 (direcția lui Adrian din 27 dec 02:10 și 02:16, `DECIZII.md`): Adrian
+scrie el text pentru un Kronos pornit de la zero — întâi și cel mai mult textul lui, apoi al testerilor și prietenilor,
+apoi cărți. Forma textului: `biblioteca/FORMAT-TEXT-ADRIAN.md`. Unealta: `biblioteca/unelte/primire_text` 0.1.0 (8 teste
+pe texte inventate). Fișa raftului: `biblioteca/rafturi/adrian.md`. Întrebările deschise: **Î56** (`INTREBARI.md`).
+**Nimic de rulat încă:** nu există text; rețeta se pornește doar după răspunsul la Î56 și când Adrian a pus fișierele.
+
+## 0. Legea, pe scurt
+- Textul lui Adrian și al prietenilor **nu intră niciodată în hub sau în vreun depozit** (sunt publice). Stă doar pe
+  calculatoarele lui (TUF). În hub vin doar: această rețetă, programul, `numaratori.json` (doar numere și sume SHA-256).
+- Doar text scris de oameni (de el sau dictat de el), niciun text făcut sau rescris de un AI. Programul nu schimbă niciun
+  cuvânt; nici eu, nici Laboratorul nu corectăm textul lui (greșelile le vede el în raport și le îndreaptă singur).
+- Textul prietenilor intră **doar cu voia fiecăruia, trecută de Adrian** în lista voilor (`voie.tsv`, pe TUF, nu în hub).
+  Prietenii au **coduri** (`p01`, `p02` …), nu nume: numele lor nu apar nici în numele fișierelor, nici în hub.
+- Validarea (§4) nu se dă niciodată la învățare. Examenele lui Kronos rămân separate: filtrul lui Kronos (scurgeri) trece
+  și peste textul lui Adrian înainte de orice antrenare.
+
+## 1. Dosarele (pe TUF, în dosarul bibliotecii, în afara hub-ului)
+```text
+<biblioteca>/primire/adrian/       ← aici pune Adrian fișierele lui .txt (de pe telefon sau laptop, cu cablul/stick-ul)
+<biblioteca>/primire/prieteni/     ← fișierele prietenilor, cu numele `<cod>-<tema>-<număr>.txt`
+<biblioteca>/primire/voie.tsv      ← scris de Adrian: `cod⇥data voii⇥cum și-a dat-o` (un prieten pe rând)
+<biblioteca>/primire/lasa.txt      ← scris de Adrian: rândurile „lasă așa” copiate din raport (§3)
+<biblioteca>/primire/cuvinte.txt   ← scris de Adrian (dacă vrea): cuvinte cu literă mare care nu sunt nume de oameni
+<biblioteca>/adrian/AAAA-LL-ZZ/    ← ieșirea unei rulări (o rulare = un dosar nou, nimic nu se scrie peste)
+<biblioteca>/adrian/validare.txt   ← lista de validare de până acum (doar crește; §4)
+```
+Drumul fișierelor până la TUF îl alege Adrian (cablu, stick, chiar pe laptop). **Nu prin GitHub, hub, e-mail sau vreun
+nor**: acolo ar deveni publice sau ar ieși de pe calculatoarele lui.
+
+## 2. Pașii (Laboratorul, prioritate mică; `H` = hub-ul la commitul care are rețeta asta)
+```sh
+B=<dosarul bibliotecii>; Z=$(date +%F); D=$B/adrian/$Z; mkdir -p $D      # dosar nou, gol
+(cd $H/biblioteca/unelte/primire_text && cargo test --release --offline)  # 8 teste verzi (altfel oprire)
+P=$H/biblioteca/unelte/primire_text/target/release/primire_text
+(cd $H/biblioteca/unelte/primire_text && cargo build --release --offline)
+$P --raft adrian --dosar $B/primire/adrian --iesire $D \
+   --lasa $B/primire/lasa.txt --cuvinte-lasate $B/primire/cuvinte.txt \
+   --validare-veche $B/adrian/validare.txt --tokenizer $H/integrare/kronos/vectori/mic_f32.kgr
+cp $D/validare.txt $B/adrian/validare.txt                                # lista nouă = cea veche + cele noi
+# la fel pentru prieteni, cu --raft prieteni --voie $B/primire/voie.tsv, ieșirea în $B/prieteni/$Z, lista în $B/prieteni/
+```
+- În hub urcă **doar** `$D/numaratori.json` → `biblioteca/manifeste/adrian-<data>.json` (și `prieteni-<data>.json`).
+  `raport.txt` rămâne lângă date: e pentru Adrian (îl deschide pe TUF, ori i-l arată Laboratorul pe ecran).
+- Laboratorul **nu citește și nu copiază textul**: rulează programul și copiază numerele. Dacă un pas dă eroare, se
+  oprește și scrie în hub doar mesajul programului (care nu conține text).
+- Un fișier care nu e `.txt` (Word, PDF) se numără la `alte_fisiere` și nu se atinge: raportul îi spune lui Adrian să-l
+  salveze ca text simplu.
+
+## 3. Regulile programului (aceleași la fiecare rulare; pe larg în `unelte/primire_text/src/lib.rs`)
+**Îndreptări prin program (nu ating cuvintele, se numără):** N1 semnul BOM; N2 `\r\n` → `\n`; N3 ş ţ cu sedilă → ș ț cu
+virgulă, și literele compuse din semne separate (a + ˘ → ă); N4 tab și spațiu neîntrerupt → spațiu, spațiile de la
+capetele rândurilor, rândurile goale în plus (rămâne una între paragrafe); N5 caractere nevăzute; N6 semnele de aranjare
+de la început de rând (`#`, `- `, `* `, `• `, `> `) și `**`, `__`; N7 emoji. Linia de dialog din cărți („— ”) rămâne.
+
+**Opriri** (fișierul nu intră; raportul spune de ce, cu rândul; primul motiv câștigă):
+| motiv | când | cum se ridică |
+|---|---|---|
+| `NUME` | numele nu e `<cod>-<tema>-<număr>.txt`, sau pe raftul `adrian` nu începe cu `adrian-` | Adrian redenumește |
+| `FARA_VOIE` | raftul `prieteni`: codul nu e în `voie.tsv` | Adrian trece voia |
+| `CODARE` | nu e UTF-8 sau are caractere de control | salvat din nou ca text UTF-8 |
+| `FARA_TITLU` | fără titlu, sau fără linie goală după el | Adrian îndreaptă |
+| `SCURT` | sub 10 cuvinte sub titlu | — |
+| `DUBLURA` | același text (după îndreptări) ca alt fișier | rămâne primul, după nume |
+| `LEGATURA` | o adresă de internet (poate fi text copiat) | Adrian scoate legătura, sau rândul „lasă” |
+| `DATE_OAMENI` | e-mail, adresă IP, 9+ cifre la rând (telefon, CNP), IBAN, „str./nr./bl./ap.” urmat de număr | la fel |
+| `NUME_OAMENI` | două cuvinte cu literă mare la rând, în afara titlului (nu după „La”, „În”, „Apoi”… — lista din program), dacă nu sunt amândouă în `cuvinte.txt` | la fel (**Î56 (2)**: oprire sau doar notă?) |
+
+Rândul „lasă” e `<nume fișier> <amprentă>`, scris gata în raport; amprenta e a textului de acum, deci un text schimbat
+după „lasă” se verifică din nou. **Note** (fișierul intră, raportul i le arată): `DIALOG_STRAMB` („Întrebare:” fără
+„Răspuns:” pe rândul următor), `FARA_DIACRITICE` (de la 100 de cuvinte, sub 10 litere ă â î ș ț la mia de litere),
+`PRESCURTARI` („pt”, „dc” …).
+
+**Numărătorile** (în `numaratori.json`, separat pentru învățare și validare): fișiere, caractere, cuvinte, paragrafe,
+perechi de dialog, **simboluri Kronos** (tokenizerul W2 de azi, `mic_f32.kgr`, cu suma lui scrisă lângă; un Kronos de la
+zero poate avea alt tokenizer, deci simbolurile sunt SOCOTITE pentru azi, caracterele și cuvintele rămân), opririle și
+notele pe motiv, îndreptările pe fel, sumele SHA-256 ale celor două fișiere JSONL și ale listei de validare.
+
+## 4. Setul de validare (regula scrisă înainte de orice text; **Î56 (3)**)
+- **V1 — fișiere întregi, după nume:** un fișier merge la validare dacă primii 8 octeți ai SHA-256 al numelui lui, ca
+  număr, se împart exact la 10 (≈ 1 din 10). Nu după conținut, nu după lungime, nu „după gust”; nu bucăți de fișier
+  (jumătatea unui text ar învăța cealaltă jumătate).
+- **V2 — lista doar crește:** un fișier ajuns la validare rămâne acolo la toate rulările următoare (`validare.txt`),
+  chiar dacă Adrian îl schimbă. Nimic nu se mută înapoi la învățare.
+- **V3 — textele apropiate merg și ele:** un fișier care are peste 20 % din „șindrilele” lui (8 cuvinte la rând) în
+  textele de validare merge și el la validare (o a doua variantă a aceluiași text nu are voie să-l „învețe” pe primul).
+- **V4 — cel puțin unul:** de la 10 fișiere primite, dacă V1 n-a ales niciunul, merge cel cu cheia cea mai mică.
+- Raftul `prieteni` are lista lui, după aceleași reguli. Validarea stă în `DOAR-PENTRU-MASURARE/` și nu se dă la învățare.
+- Ce se măsoară cu ea (pierderea pe textul lui, nevăzut) o hotărăște Kronos în planul lui de antrenare.
+
+## 5. Cărțile (punctul 4 al notei): doar de pe rafturile cu licența citită
+Propunerea pentru partea „apoi multe cărți”, din ce e azi în hub (`seturi/README.md`, a doua trecere; mărimi MĂSURATE pe TUF):
+| raftul | mărimea | starea |
+|---|---|---|
+| literatură veche RO (Wikisource; autori morți de peste 70 de ani) | 8.902 texte, 15.510.960 cuvinte | **gata → kronos** (Î47) |
+| folclorul lui Alecsandri (1866) | 189 de texte, 38.902 cuvinte (MĂSURAT în sesiune) | așteaptă **Î53** |
+| Wikivoyage RO (ghiduri, nu cărți) | 241 de pagini, 107.382 cuvinte | **gata → kronos** (Î46) |
+| Biblia de la București (1688) | 86 de texte, 846.082 cuvinte (MĂSURAT în sesiune) | așteaptă Adrian (Î51) |
+| cărți vechi în engleză (Gutenberg: logică, raționament) | `manifeste/gutenberg-*.json` | rețete gata; engleza e a doua limbă |
+Nimic nou de adus pentru asta; nicio carte modernă cu drepturi (`NU-SE-POATE.md`).
+
+**De știut pentru planul lui Kronos (SOCOTIT, nu măsurat):** dacă Adrian scrie ~2.000 de cuvinte pe zi, într-un an are
+~730.000 de cuvinte, adică ~4,7 % din raftul de literatură veche de mai sus. „Cea mai mare parte” din textul lui **ca
+număr de cuvinte** nu se poate atinge lângă cărți; se poate doar ca **greutate** (de câte ori trece Kronos prin textul lui
+față de cărți, și în ce ordine). Asta e o hotărâre a planului de antrenare (Kronos + „da”-ul lui Adrian), nu a bibliotecii.
+
+## 6. Predicția și proba
+- Pe fișierele inventate de mine (în afara hub-ului, 8 fișiere + 1 `.docx`): 3 primite, 1 `DATE_OAMENI`, 1 `NUME_OAMENI`,
+  1 `FARA_TITLU`, 1 `DUBLURA`, 1 „alt fișier”; cu rândurile „lasă” și o listă veche, V2 + V3 au dus 2 la validare;
+  raftul `prieteni` fără voie → `FARA_VOIE`. MĂSURAT aici azi.
+- **Proba de 30 citită:** pe textul lui Adrian nu o pot face eu (textul nu iese de pe calculatoarele lui) → **Î56 (1)**.

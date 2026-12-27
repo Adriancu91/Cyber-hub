@@ -640,3 +640,31 @@ anunțuri, comunicări, rezumate de cauze cu numele părților); (b) din L, acte
 date de naștere, pașapoarte; numiri) scoase întregi după tipare scrise; (c) dubluri, texte scurte, `ALTA_LIMBA` afară;
 (d) eticheta anului, „niciodată legea de azi” (ca Î21). Raft separat „drept UE (traducere oficială)”, nu pe treapta 1, în
 niciun set fără Adrian. **Recomand (a)–(d)**; seria C doar după o probă separată, mai târziu.
+
+## Î56 (aprobare + părere, punctele 2, 7, 8 și 9) — raftul `adrian` / `prieteni`: primirea textului lui Adrian
+Nota centrului din 27 dec 02:11 și 02:17. Propunerea: `retete/text-adrian/RETETA.md` (v0.1), fișa `rafturi/adrian.md`,
+unealta `unelte/primire_text` 0.1.0 (8 teste pe texte inventate, încercată de la capăt la capăt pe fișiere inventate).
+Nimic de rulat până nu există text; întrebările sunt ca rețeta să fie gata când vine.
+**(1) Proba de 30 citită (punctul 8).** Regula bibliotecii cere o probă citită de mine înainte de „gata”; textul lui Adrian
+nu iese de pe calculatoarele lui, deci nu-l pot citi. **Variante:** (a) raftul `adrian` fără probă citită: autorul e chiar
+cel care hotărăște, programul face doar verificările scrise (forma, codarea, datele despre oameni), iar Adrian își
+citește singur raportul; (b) un cititor pe TUF (cum sunt cititorii din `CITITOR.md`), cu voia lui Adrian, citește 30 de
+texte lângă date și scrie în hub doar numărătoarea; (c) deloc „gata” până nu-l citește cineva. **Recomand (a) pentru
+`adrian`** și **(b) pentru `prieteni`** (acolo sunt texte ale altor oameni, cu mai multe șanse de nume și date despre
+terți), doar cu „da”-ul lui Adrian pentru cititor.
+**(2) Numele de oameni (punctul 2).** `NUME_OAMENI` (două cuvinte cu literă mare la rând) prinde nume, dar și locuri
+(„Marea Neagră”): la ele Adrian scrie rândul „lasă” sau trece cuvintele în `cuvinte.txt`. **Variante:** (a) oprire,
+cum e acum (mai strict); (b) doar notă în raport, fișierul intră. **Recomand (a)** pentru ambele rafturi; dacă Adrian
+găsește prea multe opriri degeaba, (b) doar pentru `adrian`.
+**(3) Setul de validare (punctul 9, „scris înainte”).** Regulile V1–V4 din rețetă §4: fișiere întregi, ~1 din 10 după
+amprenta numelui, lista doar crește, variantele apropiate (peste 20 % din șirurile de 8 cuvinte) merg și ele la validare,
+cel puțin unul de la 10 fișiere. **Variante:** (a) așa; (b) 1 din 5 (măsură mai sigură, mai puțin text de învățat);
+(c) validarea aleasă pe teme (o temă întreagă deoparte — măsoară dacă Kronos înțelege o temă nouă, dar o pierde la
+învățare). **Recomand (a).**
+**(4) Cine rulează (punctul 7).** Laboratorul rulează programul pe TUF și urcă în hub doar `numaratori.json`; nu citește
+și nu copiază textul. Laboratorul e tot o sesiune Claude: o rulare a programului nu-l face autor sau profesor, dar
+Adrian trebuie să știe că sesiunea are acces la dosar. **Recomand:** centrul îi spune lui Adrian asta odată cu „gata”,
+și îi spune unde pune fișierele (`<biblioteca>/primire/adrian/` pe TUF; rețeta §1).
+**(5) Formatul (`FORMAT-TEXT-ADRIAN.md`).** Am adăugat doar ce cere rețeta: numele prietenilor cu cod, „un fișier
+schimbat păstrează numele”, „unul din zece e pus deoparte pentru măsurare”, cuvintele cu literă mare. **Cer doar să-l
+citiți**; dacă e prea lung pentru Adrian, scurtați-l voi.

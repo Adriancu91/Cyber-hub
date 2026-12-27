@@ -5,6 +5,8 @@ Dat lui Adrian de centru la 27 dec 2026 (cererea lui de la 02:16). Aici e doar f
 ## Fișierul
 - Text simplu (`.txt`), nu Word, nu PDF. Un fișier = o temă.
 - Numele: `adrian-<tema>-<număr>.txt`, fără diacritice și fără spații în nume (de exemplu `adrian-cinste-01.txt`).
+  Textul unui prieten: codul lui în loc de „adrian” (`p01-gradina-01.txt`), nu numele lui.
+- Când îndrepți un text deja dat, păstrează-i numele. Un text nou = un nume nou.
 - Prima linie = titlul. Apoi o linie goală. Apoi textul.
 - Între paragrafe, o linie goală. Un paragraf = un gând dus la capăt.
 - Română cu diacritice (ă, â, î, ș, ț), punctuație obișnuită, propoziții întregi.
@@ -21,6 +23,14 @@ Dat lui Adrian de centru la 27 dec 2026 (cererea lui de la 02:16). Aici e doar f
 - Nume întregi, telefoane, adrese, date despre alți oameni fără voia lor.
 - Parole, chei, date de bancă.
 - Text copiat din cărți sau de pe internet (cărțile vin separat, pe raftul lor, cu licența citită).
+
+## Ce face biblioteca cu ele (adăugat de sesiunea `biblioteca`, 27 dec)
+- Un program le verifică: forma de mai sus, ș și ț scrise bine, numere de telefon, e-mailuri, adrese, nume și prenume.
+  Dacă găsește ceva, nu ia fișierul și îți spune în raport rândul. Dacă e în regulă așa (de exemplu „Marea Neagră” nu e
+  un om), copiezi rândul „lasă” din raport în `lasa.txt`.
+- Cam **unul din zece fișiere** e pus deoparte, ca să măsurăm cât de bine te înțelege Kronos pe un text pe care nu l-a
+  învățat. Îl alege programul, după nume, nu după cât de bun e.
+- Textul prietenilor intră doar cu voia fiecăruia, pe care o treci tu (cine, când, cum și-a dat-o).
 
 ## Unde le pui
 Deocamdată într-un singur dosar al tău (pe telefon sau pe laptop). Raftul din bibliotecă și primirea le pregătește sesiunea `biblioteca`; centrul îți spune când e gata și unde le muți.
