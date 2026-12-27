@@ -332,6 +332,11 @@ Model de urmat: `src/arbore.rs` (arborele de probă) și `examples/pagina.rs`.
 - Locurile din `@keyframes` pot fi scrise cu `calc()` (`calc(10%)`, `entry calc(10%)`).
 - `cyber_js` **nu s-a schimbat** în sesiunea asta.
 
+### Sesiunea 78 (27 dec 2026)
+- **Schimbat doar `cyber_js`** (`src/vm.rs`: câmpul `realm_seen`, `mark`, `drain_marks`, `realm_alive`); `cyber_pagina` și `cyber_media` neschimbate. **De la gazdă: nimic.**
+- **Colectorul de gunoi face de ~2,3 ori mai puține instrucțiuni pe o pagină cu multe lumi** (workeri, worklet-uri, cadre): ca să afle dacă o lume eliberată mai e folosită, nu mai trece prin toate obiectele, pentru fiecare lume, la fiecare pas; marcarea notează singură lumile ale căror funcții le atinge. Rezultatul e același. Pe ceas, colectorul e ~15 % mai repede (o trecere ~100 → ~87 ms pe pagina de probă).
+- **Știut:** ce rămâne scump într-o trecere e eliberarea obiectelor (~60 % din instrucțiuni) și citirea lor din memorie la marcare; colectorul e încă ~30 % din timpul paginii cu multe lumi.
+
 ### Sesiunea 77 (27 dec 2026)
 - **`cyber_js` nu s-a schimbat.** Fișiere: aici doar preludiul — `src/js/00-baza.js` (`WORKER_GLOBALS`, ținută în `X`; `lazy` nu mai face într-un worker nume pe care acesta nu le arată), `src/js/29-inceput.js` (`START_VALUES` făcut o dată pe pagină, în `X`), `src/js/30-elemente.js` (`reflect` și `on…` ale elementelor HTML / SVG / MathML nu se fac într-un worker), `src/js/40-documente.js`, `src/js/88-ecran.js`, `src/js/90-fereastra.js` (la fel: `on…` ale documentului și ale ferestrei, ARIA pe `Element`), `src/js/97-lucratori.js` (lista numelor unui worker luată din `WORKER_GLOBALS`); testul nou `worker_globals_only_their_own`; pagina de viteză `bench/lumi-noi.html`.
 - **Un worker sau un worklet nou se face de ~1,6 ori mai repede** (~34 → ~21 ms pe mașina din cloud): într-o lume de worker preludiul nu mai face ce un worker nu arată niciodată (proprietățile elementelor, ale documentului, ale ferestrei), iar tabelele care sunt la fel în toate lumile se fac o dată pe pagină. Globalul unui worker are **aceleași** nume ca înainte. Un cadru (`<iframe>`) nu s-a schimbat.
