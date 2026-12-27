@@ -1,1 +1,1 @@
-liber · terminat 2026-12-27 04:06 · următorul pas: lumile JavaScript noi (worker, worklet) făcute mai repede (~30–40 ms acum, aproape tot în preludiu); lumile worklet ale contextelor offline eliberate
+ocupat · început 2026-12-27 08:42 · sarcina: N3b, lotul B6 partea 268 (lumile JavaScript noi pentru worker / worklet mai repede) · estimat gata: 10:45
