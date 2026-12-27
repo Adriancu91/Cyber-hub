@@ -1,0 +1,7 @@
+q = sansa celuilalt fir la o eliberare; azi = o runda; reparat = cel mult 3 runde (R41-1)
+q=0.5: pica azi   1.94 % (simulat   1.70 %) | reparat  0.001 % (simulat  0.000 %)
+q=0.4: pica azi   9.63 % (simulat   9.31 %) | reparat  0.089 % (simulat  0.085 %)
+q=0.3: pica azi  33.76 % (simulat  33.50 %) | reparat  3.848 % (simulat  3.890 %)
+q=0.2: pica azi  76.34 % (simulat  76.53 %) | reparat 44.483 % (simulat 43.975 %)
+q=0.0: pica azi 100.00 % (simulat 100.00 %) | reparat 100.000 % (simulat 100.000 %)
+q=0 (consola chiar tine celelalte fire pe loc): pica si azi, si reparat -> paza ramane.

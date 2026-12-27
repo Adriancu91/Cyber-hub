@@ -860,3 +860,12 @@ Predicțiile: 1 DA, 2 DA, 3 DA, 4 DA (nimic scris), 5 DA, 6 nu era nicio pierder
 
 ### Primele 10, acum
 1. **R40-1** (fără ea proba `fab92af` nu pornește) · 2. **R31-1** (legat ca P6-623, neprobat pe placă) · 3. **R36-2** (legat ca P6-630, neprobat pe placă) · 4. **R6-1** · 5. **R5-3** · apoi R5-2, SC-2, R6-2, R40-3, R39-2.
+
+## Trecerea 41 (2026-12-27 05:12–05:17) — OS `main` tot `18126e15`; laboratorul: `main` roșu pe `0c7b63f`
+Predicția înainte: `PREDICTIE-39.md` (4 din 4 DA). Doar citire de cod și un model pe procesor; nimic pe placă, nimic în QEMU, nimic în depozitul OS.
+- `main` nu s-a mișcat de la trecerea 40. R40-1 nu e legată încă: proba `fab92af` rămâne de nepornit. `reparatii-5/R40-1/reparatie.diff` se aplică încă pe `18126e15`. Nicio notă nouă a centrului, legările lui `e25-integrator` sunt neschimbate.
+- Laboratorul: `515b191` picat doar la `verifica-rand`. Asta e R39-1, reparată în P6-635 = `18126e15`, care încă nu e trecut prin laborator. `0c7b63f` picat la `raport-lung`.
+- **R41-1 (mărunt, probabil):** `raport-lung` pică uneori la încărcarea gazdei, nu din cod: „consola nu ajunge la celelalte fire”, a treia oară (17, 23, 26 dec). Codul nou nu atinge consola (sigur). Lacătul consolei n-are rând, iar testul ia o singură rundă de 10. Reparația: testul reia măsurarea de cel mult 3 ori. Diferența, modelul și proba QEMU sunt în `reparatii-5/R41-1/`.
+
+### Primele 10, acum
+1. **R40-1** (fără ea proba `fab92af` nu pornește) · 2. **R31-1** (legat ca P6-623, neprobat pe placă) · 3. **R36-2** (legat ca P6-630, neprobat pe placă) · 4. **R6-1** · 5. **R5-3** · apoi R5-2, SC-2, R6-2, R40-3, R41-1.
