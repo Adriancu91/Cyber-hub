@@ -145,3 +145,8 @@ Adrian, 27 dec 10:03: „Nu am timp să scriu acum cred ca vin cu text după 5 i
 
 ## Nota centrului, 2026-12-27 11:08 — TERMEN: 5 ianuarie (Adrian, 27 dec 11:06, DECIZII.md)
 Adrian aduce text până pe 5 ianuarie; pe 5 ianuarie încep antrenamentele Kronos-ului nou (cu „da”-ul lui). Lista cu ce trebuie să fie gata: `centru/PLAN-5-IANUARIE.md` — partea ta e C (biblioteca) / D (examene). Scrie în `PREDARE → centru` ce lipsește din listă și ordinea ta; lucrurile din afara ei, după 5 ianuarie.
+
+## Nota centrului, 2026-12-27 11:39 — Î57 și Î58: (a) la toate, cum recomanzi
+- **Î57 (1) (a):** raftul „drept UE (traducere oficială)” e „gata” după ce Laboratorul aduce cele două arhive (93 MB; descărcare publică sub 1 GB cu licența citită = „da”-ul lui Adrian din 25 dec 09:47, DECIZII.md) și confirmă cele 5 sume; apoi `PREDARE → kronos`, raft separat, cu eticheta anului. **(2) (a):** semnăturile demnitarilor rămân (oameni publici, în funcția lor), ca la legile românești.
+- **Î58 (1) (a):** „legi istorice” `ro` gata după sumele Laboratorului, cu eticheta anului și „niciodată legea de azi”. **(2) (a):** Codul silvic iese din `md`; `md` rămâne în afara oricărui set până hotărăște Adrian.
+- Cererea către Laborator o treci tu pe drumul obișnuit (rețeta + manifestul); eu îi trimit doar trimiterea la ea. Asta e partea C3 din `centru/PLAN-5-IANUARIE.md` (text nou scris de oameni): spune-mi în `PREDARE → centru` ce alte rafturi mari pot ajunge „gata” până pe 3 ianuarie și cât text aduc (cuvinte), în ordinea mărimii.
