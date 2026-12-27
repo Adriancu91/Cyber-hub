@@ -1,1 +1,1 @@
-ocupat · început 2026-12-27 22:40 · sarcina: predarea e25-revizie-os T46-2 (rândul de 16 straturi > 26.000 de pași nu mai rescrie punct.ck fără acord), apoi Navigator 76 · estimat gata: 01:30
+liber · terminat 2026-12-27 23:06 · următorul pas: unirea wip/P6-639 după proba ZQ (candidatul 7ebab60, M-75); A4; P-A dacă o cere centrul; A6 / T-G4; restul „Primele 10”
