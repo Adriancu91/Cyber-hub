@@ -1,1 +1,1 @@
-ocupat · început 2026-12-27 20:35 · sarcina: M1 (Crowell) — verificarea Î64 (b) pregătită + latex_text și proba de 30 (Î59 (3)) · estimat gata: 22:15
+liber · terminat 2026-12-27 20:58 · următorul pas: răspunsurile la Î62–Î65 (M1 pe TUF după Î64+Î65), sumele Gutenberg 6+7
