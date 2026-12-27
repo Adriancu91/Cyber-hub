@@ -15,3 +15,12 @@
 - Sistemul a blocat 11 scrieri pe care placa video le-a cerut in afara zonei permise, la pasul „i8e-golden”. Testul a trecut totusi.
 - Procesul nr. 9 s-a incheiat fortat (cod -9), fara alta explicatie in jurnal.
 
+2026-12-27 11:44 tura 1
+**Acum ruleaza** lista automata, pasul 2 din 3: un test pe placa (`test-placa`) planificat la 170000 de pasi. Jurnalul nu arata inca niciun progres pentru el (pasi facuti, viteza, pierderi).
+
+**Calculatorul** e pornit de doar 37 de secunde. Are 130686 MiB memorie libera si foloseste circa 57 MiB. Temperatura nu apare in date. Fisa de lucrari e goala.
+
+**Reteaua** merge: cablu legat la 100 Mb/s, adresa primita automat.
+
+**Erori sau avertismente** nu sunt. Singura nota: placa de retea a semnalat la pornire ca un pas de initializare nu a raspuns ("LAN_INIT_DONE nu a venit"), dar legatura a pornit. Cititorul de carduri e gol si a fost sarit, ceea ce e normal.
+
