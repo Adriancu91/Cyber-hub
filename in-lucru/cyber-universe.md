@@ -1,1 +1,1 @@
-ocupat · început 2026-12-27 01:38 · reînnoit 2026-12-27 06:25 · sarcina: P6-635 R39-1 gata; P6-636 cheia G a pazei în punct (QEMU) · estimat gata: 07:15
+liber · terminat 2026-12-27 06:48 · următorul pas: --lungi -513-garda-cheia-lipsa pe TUF; a 71-a / 72-a predare Navigator (C-199), T-G4; restul „Primele 10” (R6-1, R5-3, Z4-2 p. 2, Z5-2)
