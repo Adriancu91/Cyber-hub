@@ -228,3 +228,26 @@ Adusă în sesiune (Î59 (3)): 230.187.504 o., SHA-1 `4abc1211…4304` — **la 
 dinainte de 2023 (regula Î28). Ce știm din alte locuri (fișa §2): autorul scrie că s-a retras în 2021 și nu mai schimbă
 cărțile; PDF-urile au revizii din 2020–2021; archive.org are textul cărții „Light and Matter” scos din PDF-ul din
 2 ian 2022 (`lm_20220102`). **N-am scos textul încă** → **Î64**.
+
+## 9b. M1 — verificarea Î64 (b), **scrisă înainte de orice comparație** (tura a treizeci și doua, 27 dec 2026, 21:00)
+Centrul n-a răspuns încă la Î64. Verificarea doar **măsoară** (nu pune M1 pe niciun raft); arhiva e adusă în sesiune
+după Î59 (3), iar martorul e un PDF public mic. Hotărârea rămâne a centrului.
+- **Martorul:** `archive.org/details/lm_20220102`, fișierul `lm.pdf`: 85.937.593 o., MD5 `48afb16e7eb4c4c8fd94a44ad5a01cb4`,
+  SHA-1 `b4da9ba6a89adf018f6597c2aafe947bb3b9f0f6` — **egale cu metadatele sitului** (MĂSURAT); încărcat pe 2 ian 2022
+  (data fișierului în metadate); PDF-ul scrie singur „pdfTeX-1.40.20, 7 mai 2020”, 1.062 de pagini. Textul lui:
+  `pdftotext -enc UTF-8` → 2.257.985 o., 399.516 cuvinte, SHA-256 `34f0535460fc3afbd10549ec70cb3f769ecd02329f12f3d330b7cb397c3944d9`.
+  `archive.org/robots.txt` (citit azi): oprește doar `/control/` și `/report/`. Arhiva M1 adusă din nou azi: SHA-1 și MD5 egale cu §9.
+- **Populația = cartea „Light and Matter” din arhivă** (arhiva are încă 5 cărți: *Conceptual Physics*, *Fields and Circuits*,
+  *Mechanics*, *Modern Physics*, *Simple Nature* — PDF-ul e doar al primei, deci verificarea vorbește doar de ea):
+  fișierele de capitol chemate de `lm/lm.tex` — `pr`, `n1`, `n3`, `cl`, `vw`, `em`, `op`, `qm` (fără `end1`, `end2`:
+  răspunsuri, tabele, mulțumiri pentru poze) —, cu fișierele din `share/` chemate prin `__incl(…)` (căutate după nume;
+  cele cu două potriviri sau niciuna se numără și se lasă afară); blocurile de program `<% … %>` scoase; apoi `latex_text`
+  cu regulile de azi, fără opțiuni. Intră în tragere paragrafele cu **cel puțin 40 de cuvinte în afara formulelor**.
+- **Tragerea:** 30 de paragrafe, sămânța **20261236**, fără înlocuire (unealta nouă `crowell_text proba`).
+- **Potrivirea (prin program):** cuvintele cu litere mici, doar litere și cifre (cratima și apostroful lipesc cuvântul),
+  formulele `$…$` scoase din paragraf; „acoperirea” = partea din secvențele de 6 cuvinte la rând ale paragrafului care
+  se găsesc în textul PDF-ului. **≥ 90 % → găsit. 50–90 % → îl citesc lângă locul din PDF:** dacă diferă doar marcajul
+  (formule, figuri pe margine, rupturi de pagină, titluri) → găsit; dacă diferă vorbele autorului → negăsit. **Sub 50 % →
+  negăsit.** Martorul negativ: același paragraf cu cuvintele în ordine inversă (trebuie să dea aproape 0 %).
+- **Pragul (din Î64 b):** ≥ 29 / 30 găsite → recomand centrului să ia M1 (cartea „Light and Matter”); altfel doar ce trece,
+  sau nimic. Celelalte 5 cărți din arhivă rămân afară până la o verificare a lor (n-am martor pentru ele).
