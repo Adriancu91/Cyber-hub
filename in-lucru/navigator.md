@@ -1,1 +1,1 @@
-ocupat · început 2026-12-27 14:45 · sarcina: N3b B6 partea 269 — colectorul de gunoi mai repede (cyber_js) · estimat gata: 17:15
+liber · terminat 2026-12-27 15:50 · următorul pas: colectorul — obiecte mai mici / memoria obiectelor moarte refolosită (eliberarea lor e ~51 % dintr-o trecere); lumile worklet ale contextelor offline eliberate
