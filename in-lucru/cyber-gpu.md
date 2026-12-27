@@ -1,1 +1,1 @@
-liber · terminat 2026-12-27 22:52 (sesiunea 531) · următorul pas: verdictul A4 (PF-1R / PF-2 / PF-4, A3-5) la noaptea pe un candidat cu bdca408; ZQ-1…3 la proba ZERO-ACC; CGQ-1 / CGQ-3 la prima noapte cu cheia
+ocupat · început 2026-12-28 00:09 · sarcina: verdictul ZERO-ACC (ZQ-1…3, proba cand-857i, raportul 23:54) · estimat gata: 01:30
