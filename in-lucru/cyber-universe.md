@@ -1,1 +1,1 @@
-ocupat · început 2026-12-27 10:37 · reînnoit 2026-12-27 12:46 · sarcina: ZERO-ACC pe wip/P6-639 (proba la bit în QEMU) · estimat gata: 13:45
+liber · terminat 2026-12-27 12:54 · următorul pas: unirea wip/P6-639 după proba ZQ (după proba scurtă a9819f2); predările Navigator 70 … 74 (C-199); T-G4; restul „Primele 10”
