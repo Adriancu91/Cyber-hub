@@ -65,7 +65,9 @@ Raportul r = bpb(linia nouă) / bpb(martor), pe CM-D:
 
 ## 7. Riscuri
 - **Licența:** CC BY-SA cere autorul și aceeași licență la o copie dată mai departe — itemii păstrează sursa, adresa și
-  licența; examenul rămâne pe workstation. Re-citirea din 27 dec n-a mers din cloud (vezi §2).
+  licența; examenul rămâne pe workstation. **XQuAD recitită la sursă pe 27 dec ~14:30** (depozitul `google-deepmind/xquad`,
+  commit `7d30520`, README „## License”: CC BY-SA 4.0; „professionally translated to Romanian”). Pagina de licență a
+  Wikipediei nu s-a putut deschide din cloud nici la a doua încercare: o recitește centrul sau Kronos înaintea primei note.
 - **Date personale:** în Cafenea pot rămâne nume de utilizatori în text; `extrage.py` scoate semnăturile, IP-urile,
   e-mailurile, telefoanele și replicile care pomenesc un utilizator al paginii. Dacă centrul vrea, CM-C se poate
   restrânge la firele pe care cititorii bibliotecii le-au marcat PĂSTREZ (fără `DELICAT` / `SEMN`).
