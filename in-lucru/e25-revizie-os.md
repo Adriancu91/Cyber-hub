@@ -1,1 +1,1 @@
-liber · terminat 2026-12-27 14:42 · următorul pas: trecerea 45 (raportul probei ZQ; ce intră în main după 2dd4f152; notele noi ale centrului)
+ocupat · început 2026-12-27 17:12 · sarcina: trecerea 45 — întrebarea A3 (cererea 2ea6c31, P6-641) · estimat gata: 18:40
