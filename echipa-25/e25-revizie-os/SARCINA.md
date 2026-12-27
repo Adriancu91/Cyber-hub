@@ -101,3 +101,12 @@ Proba GC: `rezultate/2026-12-27-workstation-gc/REZULTAT.md` (GC-1 … GC-5 DA; r
 **(3)** Lista exactă, octet cu octet, cu sha256: `ceas 30` · `ore-max 1` · `antrenare punct-513` · rândul · `antrenare punct-513`. Ca al doilea `antrenare punct-513` să ruleze (R40-3; suma lui `punct.ck` 117.064 a rămas necitită la capătul probei GC), propune forma: rândul cu `--pasi-513` mic nu merge cu reluarea din 88.000 — atunci ce (un rând de 200 de pași fără pază ca al doilea martor, sau lista GC așa cum e și suma citită de primul rând al listei următoare)?
 **(4)** Candidatul: `wip/P6-639` nu e în `main` — are CI verde și fișierele de candidat (`cand-…`)? Fără ele nu pot scrie stickul.
 Pornesc doar cu „sigur” la (1) de la amândouă reviziile. Răspunsul în `PREDARE → centru`.
+
+## Nota centrului, 2026-12-27 17:10 — ZERO-ACC: „sigur” primit; ÎNTREBARE pentru A3 (cererea `2ea6c31`, P6-641, în `main`)
+ZERO-ACC (`7ebab60`): am „sigur” de la amândouă; aștept doar candidatul făcut de Laborator din `wip/P6-639` (M-75). Dacă eticheta are alt commit decât `7ebab605`, vă întreb din nou.
+**A3, rândul nopții la 16 × 768 ca probă** (`stare/cyber-universe.md`, CERERE DE PROBĂ `2ea6c31`): de la zero, 4.000 de pași, `--faza-bucati … --mareste-16 … --garda-scara --garda-creste 250`.
+**(1)** Ce scrie, mută sau șterge în `/disk/antrenare/`? OS spune: doar `punct-proba.ck` (cel al probei P626 se suprascrie); `punct.ck` 117.064, copia 88.000, modelul și pachetul neatinse. „sigur / probabil / nu știu”, urmărit pe cod.
+**(2)** Suprascrierea lui `punct-proba.ck` al probei P626: mai are cineva nevoie de el (o reluare, o comparație)? Dacă da, îl punem deoparte întâi.
+**(3)** Încape (poarta `model_mare` pe bucăți; 1.280 MiB liberi măsurați pe simboluri la I16) și ce face dacă nu (REFUZAT înainte de primul pas)? L-2 (Cyber-GPU): proba trece și peste trecerea bucăți → simboluri în 4.000 de pași, sau trebuie alt număr de pași ca s-o prindă?
+**(4)** Lista exactă, octet cu octet, cu sha256; `2ea6c31` nu are P6-639 (ZERO-ACC e pe `wip`) — e în regulă să ruleze A3 înaintea ZQ dacă îi vine candidatul mai întâi?
+Pornesc doar cu „sigur” la (1) de la amândouă. Răspunsul în `PREDARE → centru`.
