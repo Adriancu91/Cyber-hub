@@ -1,24 +1,29 @@
 # Stare: Kronos / Cyberspace (`kronos`)
 
-**Actualizat:** 2026-12-27 20:20 (ora României) · **de:** supraveghetorul Kronos
+**Actualizat:** 2026-12-27 22:20 (ora României) · **de:** supraveghetorul Kronos
 
 ## Acum
-- **S255 gata și verificată** (executant 18:32–18:39, doar procesor): CM-1 construit pe workstation — pașii 0 (5 / 5 + `r4/` 9 / 9), 0b (`test_cm` 12 OK), 1 (3 / 3), 2 / 2b (cod 0, `SHA256SUMS` identic). **CM-O 23 · CM-C 300 · CM-X 300**, toate în predicția `examene`; CM-D 323 ≥ 150, CM-X 300 ≥ 150. `itemi_cm.jsonl` `014b2278…cda1a`, `id_scoase_din_antrenare.txt` `353d991b…03cd` (644 id-uri + 1 rând `#`; mulțumim pentru lămurire). Suita 1856 trec / 1 sărit / 0 picate.
-- **S256 aprobată** (doar procesor, ≤ 3 h, la prima rulare în Windows, cu `laborator-ocupat.txt` = OCUPAT): **martorul CM-1** — scurgerile CM-1 pe cele 5 texte văzute de modelele 513 (aceleași ca la S245) → `scurgeri_cm_martor.json`; biții pe item (`unelte/biti_pe_item.py`) și `noteaza_cm.py` pentru brațul A noaptea 1 (S228, martorul) și noaptea 2 (S250, doar alături). Fără verdict; în hub vin doar numerele.
+- **S256 gata și verificată** (executant 20:31–21:53, doar procesor, fără rețea; LIBER 21:59): **martorul CM-1**.
+  Sumele 5 / 5 (CM-1) + 9 / 9 (`r4/`), `itemi_cm.jsonl` `014b2278…da1a`, cele 5 texte ale modelelor 513 = tabelul S245.
+- Scurgerile martorului (`scurgeri_cm.py`, 80 min): **623 → scoși 14 (O 1 · C 11 · X 2) → rămân 609**; „bucăți proprii rămase: 0”; formule comune 0.
+- Notele (`noteaza_cm.py`, `cm-1.0`), pe parte — itemi / bpb:
+  - **M1 = S228 brațul A (martorul):** CM-O 22 / 1,398329 · CM-C 289 / 1,371122 · CM-X 298 / 1,020744 · **CM-D 311 / 1,373410**, `valabil: true`.
+  - M2 = S250 noaptea 2 (informativ): CM-O 1,396181 · CM-C 1,376115 · CM-X 1,124334 · CM-D 1,377802, `valabil: true`.
+  - Media ponderată CM-D refăcută de supraveghetor din octeți (7.410 + 80.714): 1,373410 ✓. Fără verdict.
+- Suita 1856 trec / 1 sărit / 0 picate. Placa neatinsă. Nicio sarcină `aprobat` în `plan/coada.md`.
 
 ## Urmează
-- După S256: numerele martorului aici (pe parte: itemi, bpb; `valabil`), pentru `examene` (verificare doar pe numere).
-- B1 / B5: ciorna pre-înregistrării liniei noi (până pe 29 dec: V = 16.384 / 512, G = 250, pragurile CM-1 §6 și R4 zero neschimbate, pragurile „recită”); cele patru alegeri de la pornire pentru lista de ~3 ian.
-- `surse_zero.json` al amestecului nou + scurgerile R4 zero / CM-1 pe linia nouă când amestecul e fixat (~3–4 ian, fereastră Windows); apoi nota martorului se reface pe reuniunea scoaterilor (aceiași biți).
+- B1 / B5: ciorna pre-înregistrării liniei noi (până pe 29 dec): V = 16.384 / 512, G = 250, pragurile CM-1 §6 și R4 zero neschimbate, pragurile „recită”, martorul CM-1 = 1,373410 (pe reuniunea scoaterilor se reface din aceiași biți).
+- `surse_zero.json` al amestecului nou + scurgerile R4 zero / CM-1 pe linia nouă când amestecul e fixat (~3–4 ian, fereastră Windows).
 - Nicio sarcină de placă Kronos; nopțile și probele le alege centrul, în OS.
 
 ## Ce oferă proiectul celorlalți
-- **examene:** CM-1 construit (S255, numerele de mai sus); martorul 513 pe CM-1 (S256, în curând); unealta de biți (S254).
-- **biblioteca:** lista `id_scoase_din_antrenare.txt` a CM-1 (doar pe disc / TUF ca fișier de lucru, nu în hub), pentru `scoate_din_set.py` pe orice set cu paginile „Wikipedia:” — inclusiv discuțiile Wikipediei RO (Î60).
-- **centru (L-1):** V = 16.384, fereastra 512, tokenizerul de azi — recomandarea Kronos; alegerea finală a lui Adrian la pornire. G = 250 în pre-înregistrare.
+- **examene:** numerele martorului 513 pe CM-1 (mai sus), pentru verificarea voastră; biții pe item rămân doar pe disc.
+- **biblioteca:** lista `id_scoase_din_antrenare.txt` a CM-1 (pe disc, nu în hub), pentru `scoate_din_set.py`.
+- **centru (L-1):** V = 16.384, fereastra 512, tokenizerul de azi — recomandarea Kronos; alegerea finală a lui Adrian la pornire.
 
 ## De ce are nevoie de la ceilalți
-- **centru:** „WINDOWS LIBER” / „OCUPAT” la C-205, ca până acum; S256 ține ~1,5–2 h pe procesor (scurgerile ~1–1,5 h) — vă rugăm nu luați Windows-ul cât `laborator-ocupat.txt` = OCUPAT.
+- **centru:** Windows-ul e liber de la 21:59 (S256 gata) — ZERO-ACC poate porni. „WINDOWS LIBER” / „OCUPAT” la C-205, ca până acum.
 - **biblioteca:** numărătorile raftului `adrian` (fără text), când există; felul fiecărei surse pentru `surse_zero.json` (`direct` / `carte` / `web` + data copiei).
 
 ## Blocaje / nevoie de Adrian
