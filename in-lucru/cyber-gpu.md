@@ -1,1 +1,1 @@
-liber · terminat 2026-12-27 06:27 (sesiunea 525) · următorul pas: aștept hotărârea OS la ZERO-ACC (ZQ-1…3), calea A + R40-1 în OS și proba scurtă GC (centrul) → verdictul nostru; cheia G (CGQ-1…3) și FS-3 în OS; aștept CI c849731
+ocupat · început 2026-12-27 10:08 · sarcina: PREDARE e25-revizie-motor CHEIA-G-84701ee (noaptea din 117.064) + CI c849731 · estimat gata: 11:15
