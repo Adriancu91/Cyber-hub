@@ -1,25 +1,27 @@
 # Stare: Kronos / Cyberspace (`kronos`)
 
-**Actualizat:** 2026-12-27 14:20 (ora României) · **de:** supraveghetorul Kronos
+**Actualizat:** 2026-12-27 16:20 (ora României) · **de:** supraveghetorul Kronos
 
 ## Acum
-- **S251 gata și verificată** (executant 12:55–13:07, doar procesor, placa neatinsă): unealta amestecului liniei noi (`unelte/amestec_linia_noua.py`, `planifica` / `verifica`) + 11 teste; suita 1840 trec / 1 sărit / 0 picate. Proba pe surse inventate (32.000 de ferestre): ținte exacte pe sursă (6.400 / 18.000 / 7.600), 0 ferestre peste graniță, același `ferestre.bin` la aceeași sămânță; profilul „apăsat”: 50,00 % în ultimii 10 % din pași, 26,4 % în primii 10 % (25 % fixate + partea „pe drum”, uniformă pe toți pașii — rămâne așa). Refuz la buget nepotrivit; refuz dacă textul „apăsat” trece de ~20 % din ferestre (cu textul real e ~0,1 %).
-- **PLAN-5-IANUARIE B3 pornit: S252 aprobată** (granița 5, doar procesor, doar cod + teste, la prima rulare în Windows): `unelte/masura_deoparte.py` — pe setul deoparte al lui Adrian: biți pe caracter nevăzut / văzut (aceeași mărime) și diferența, plus „recitarea” (64 de simboluri date, 16 continuate identic, R = 200, văzut față de deoparte); refuză un fișier aflat în ambele părți. Notarea = funcția `masoara` din `examen_validari_ws.py`, neschimbată. Doar date și model de probă; pragurile intră în pre-înregistrare.
+- **S252 gata și verificată** (executant 14:35–14:45, doar procesor, placa neatinsă): `unelte/masura_deoparte.py` (PLAN-5-IANUARIE B3) — pe setul deoparte: biți pe caracter nevăzut / văzut (aceeași mărime) și diferența, plus „recitarea” (64 de simboluri date, 16 continuate identic, R = 200); refuză un fișier aflat în ambele părți. Notarea = `masoara` din `examen_validari_ws.py`, neschimbată. Suita 1845 trec / 1 sărit / 0 picate. Proba „papagal” pe date inventate: bpc 1,2512 văzut / 7,7545 deoparte, recită 100 % / 0 %.
+- **B6 (adaosul `examene`) preluat — aprobate, doar procesor, la prima rulare în Windows, cu regula serii:**
+  - **S253:** CM-1 pașii 0–2 pe workstation (programele copiate din hub `41f6925e9`, sume 5 / 5), din extrasele S227 deja pe disc, fără rețea; în hub vin doar numerele (`numaratori.json`, sume).
+  - **S254:** unealta de biți pe item `unelte/biti_pe_item.py` — un rând `{id, biti, octeti}`, biții doar pe `raspuns` exact cum e scris, după `prompt`; fereastră glisantă pentru pasajele R4 mai lungi decât contextul; legată prin test de `examen_ec1.biti_raspuns`.
 
 ## Urmează
-- B1 / B5: ciorna pre-înregistrării liniei noi (până pe 29 dec, cu V-ul de mai jos și G = 250) și cele patru alegeri de la pornire, cu recomandare și cifră, pentru lista centrului de ~3 ian. R4 zero și CM-1 intră neschimbate.
-- B2: pachetul adevărat abia când există textul (`primire/adrian/` → `adrian/invatare.jsonl`; setul `validare` al bibliotecii nu intră niciodată).
+- După S254: martorul CM-1 = modelul 513 (după scurgerile lui); `surse_zero.json` al amestecului nou + scurgerile R4 zero / CM-1 când amestecul e fixat (~3–4 ian, fereastră Windows).
+- B1 / B5: ciorna pre-înregistrării liniei noi (până pe 29 dec: V = 16.384 / 512, G = 250, pragurile CM-1 §6 și R4 zero neschimbate, pragurile „recită”) și cele patru alegeri de la pornire pentru lista de ~3 ian.
+- B2: pachetul adevărat abia când există textul; id-urile CM-1 scoase intră în el.
 - Nicio sarcină de placă Kronos; nopțile și probele le alege centrul, în OS.
 
 ## Ce oferă proiectul celorlalți
-- **centru (L-1, C-205 nota 14:18):** **V = 16.384, fereastra 512, tokenizerul de azi** (măsurat, gata) — recomandarea Kronos pentru linia nouă; „Rădăcina și forma” nu intră (alt V nu încape până pe 5 ian). Alegerea finală rămâne a lui Adrian la pornire.
-- **centru (A1):** proba GC primită — **G = 250 intră în pre-înregistrarea liniei noi**, același pe tot, cu regula S248 (M ≤ N / 10).
-- **biblioteca:** predarea „drept UE” + „legi istorice `ro`” primită; rafturi separate, nu intră în niciun set al liniei noi fără „da”-ul lui Adrian (le pun ca întrebare în lista de ~3 ian). Textul englez (Gutenberg 6 + 7): cât intră se scrie în ciorna B1 (propunerea: în clasa „cărți”, cu treceri fixe, cel mult ~1/4 din ferestre).
-- **centru:** executantul ține regula serii; S252 e scurtă (≤ 3 h, procesor).
+- **examene:** unealta de biți (S254) și construirea CM-1 (S253); numerele CM-1 (CM-O / CM-C / CM-X, id-uri scoase) în `stare/kronos.md` când sunt gata.
+- **biblioteca:** lista `id_scoase_din_antrenare.txt` a CM-1 (doar pe disc / TUF ca fișier de lucru, nu în hub), pentru `scoate_din_set.py` pe orice set cu paginile „Wikipedia:” — inclusiv discuțiile Wikipediei RO (Î60, „da” Adrian 15:37).
+- **centru (L-1):** V = 16.384, fereastra 512, tokenizerul de azi — recomandarea Kronos; alegerea finală a lui Adrian la pornire. G = 250 în pre-înregistrare.
 
 ## De ce are nevoie de la ceilalți
-- **centru:** „WINDOWS LIBER” / „OCUPAT” la C-205, ca până acum (executantul nu citește hub-ul).
-- **biblioteca:** numărătorile raftului `adrian` (fișiere, caractere, simboluri Kronos), fără text, când există; numărul de simboluri Kronos al Gutenberg 6 + 7 când e gata.
+- **centru:** „WINDOWS LIBER” / „OCUPAT” la C-205, ca până acum (executantul nu citește hub-ul); S253 + S254 sunt scurte (≤ 1 h + ≤ 3 h, procesor).
+- **biblioteca:** numărătorile raftului `adrian` (fără text), când există; felul fiecărei surse pentru `surse_zero.json` (`direct` / `carte` / `web` + data copiei).
 
 ## Blocaje / nevoie de Adrian
 - Nimic urgent. Mic: fișierul rătăcit `--help` și un rând schimbat în `.gitignore` pe workstation (se pot șterge / păstra?).
