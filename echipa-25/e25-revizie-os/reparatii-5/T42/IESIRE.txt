@@ -1,0 +1,11 @@
+DA  (A) copia 88.000 (cand-801k, fara chei) + --garda-creste 250 (proba fab92af, dupa R40-1): PRIMIT; randul din raport `garda_creste ...: DA`
+DA  (A) punct.ck 117.064 (noaptea 2: scara 16384, buni 20775, refaceri 3, fara G) + G 250: PRIMIT; randul din raport `garda_creste ...: DA`
+DA  (A) punct.ck 117.064 + randul fara --garda-creste (G 2000): PRIMIT; randul din raport `garda_creste ...: DA`
+DA  (A) punct scris de noaptea cu G 250, la plafon, reluat cu G 250 (a doua pornire, aceeasi lista): PRIMIT; randul din raport `garda_creste ...: DA`
+DA  (A) acelasi punct, sub plafon (8192, buni 100), reluat cu G 250: PRIMIT; randul din raport `garda_creste ...: DA`
+DA  (A) punct G 250 reluat de un rand scris de mana fara --garda-creste (CGQ-1): REFUZAT (alt G); randul din raport `garda_creste ...: NU`
+DA  (A) punct scris pe 84701ee cu paza fara --garda-creste (cheia 2000) reluat cu G 250: REFUZAT (alt G); randul din raport `garda_creste ...: NU`
+DA  (A) punct vechi fara cheie G sub plafon (8192, buni 120) reluat cu G 250: REFUZAT (fara cheie, sub plafon); randul din raport `garda_creste ...: NU`
+DA  (A) punct G 250 sub plafon cu buni 260 >= G (nu se poate scrie asa) reluat cu G 250: EROARE; randul din raport `garda_creste ...: DA`
+DA  (B) first_inside + scutirea 0x708 + cautarea binara = vechea bucla: 20000 incercari, 0 deosebiri
+TOATE DA

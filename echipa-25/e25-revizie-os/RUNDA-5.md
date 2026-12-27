@@ -869,3 +869,15 @@ Predicția înainte: `PREDICTIE-39.md` (4 din 4 DA). Doar citire de cod și un m
 
 ### Primele 10, acum
 1. **R40-1** (fără ea proba `fab92af` nu pornește) · 2. **R31-1** (legat ca P6-623, neprobat pe placă) · 3. **R36-2** (legat ca P6-630, neprobat pe placă) · 4. **R6-1** · 5. **R5-3** · apoi R5-2, SC-2, R6-2, R40-3, R41-1.
+
+## Trecerea 42 (2026-12-27 08:11–08:20) — OS `main` `18126e15..84701eef` (P6-636, cheia G a pazei în punct; biblioteca `b6f38fa` → `367721c`)
+Predicția înainte: `PREDICTIE-40.md` (6 din 6 DA). Doar citire de cod și modele pe procesor; nimic pe placă, nimic în QEMU, nimic în depozitul OS.
+- **R40-1 tot nelegată (sigur, blocaj).** Cererea nouă `84701ee` (proba scurtă `--garda-creste 250`, în locul lui `fab92af`) va fi **REFUZATĂ** pe placă înainte de primul pas, nimic scris: `row_phase_513` (r. 23554) citește faza tot din `punct.ck`. `reparatii-5/R40-1/reparatie.diff` se aplică pe `84701ee` (deplasare 21). Unealta `proba` pe `84701ee#2` o refuză cu R40-1; lista e aceeași (304 B, `4325c7b4…`). `verifica-rand.py`: PRIMIT. Sesiunea OS lucrează acum la R40-1 (hub, 07:36).
+- **P6-636 nu scrie nimic nou (sigur, citit de două ori).** Refuzul pentru alt G (r. 18640) iese din ramura care doar citește punctul; mesajul „punctul neatins” e adevărat. Fără `--garda-scara`: neschimbat.
+- **Ce va spune placa (sigur, `reparatii-5/T42/model_t42.py` (A), 9 / 9):** copia 88.000 (fără chei) cu G 250: `garda_creste: punct lipsa, rand 250: DA` (după R40-1). `punct.ck` 117.064 (`scara 16384` = plafonul) cu G 250: primit. Noaptea cu G 250 scrie `garda_creste 250` și se reia doar cu G 250.
+- **R42-1 (sigur, de știut, nu e greșeală):** de la `84701ee`, orice rând cu `--garda-scara` **fără** `--garda-creste` scrie în punct `garda_creste 2000`. Dacă noaptea pornește așa, nu mai poate fi continuată cu `--garda-creste 250` (REFUZAT, punctul neatins). Deci G 250 trebuie pus **de la prima pornire**, și la fel la a doua pornire după `ore-max`.
+- **R42-2 (mărunt, sigur):** când punctul e refuzat din alt motiv (de exemplu `garda_buni` ≥ G sub plafon), în același mesaj apare `garda_creste … : DA`. Poate încurca cititorul. Motivul adevărat e scris în paranteză, înainte. Reparația: rândul G se pune doar când eroarea e chiar cea a cheii G.
+- **`cb9f0e6` (`finish_folded`, căutarea binară):** aceleași refuzuri ca înainte, și cu scutirea de la 0x708 — sigur, `model_t42.py` (B), 20.000 de încercări, 0 deosebiri.
+
+### Primele 10, acum
+1. **R40-1** (fără ea proba `84701ee` nu pornește) · 2. **R31-1** (legat ca P6-623, neprobat pe placă) · 3. **R36-2** (legat ca P6-630, neprobat pe placă) · 4. **R6-1** · 5. **R5-3** · apoi R5-2, SC-2, R6-2, R42-1, R40-3.
