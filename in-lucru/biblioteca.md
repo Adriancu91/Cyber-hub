@@ -1,1 +1,1 @@
-liber · terminat 2026-12-27 12:58 · următorul pas: răspunsurile la Î59–Î61 (gata la rafturile de pe TUF, rețeta Gutenberg 6+7); manualele M1/M2
+ocupat · început 2026-12-27 16:36 · sarcina: Î59/Î61 (gata, predări), rețeta Î60 (discuții Wikipedia RO), felia Gutenberg copii · estimat gata: 18:30
