@@ -196,3 +196,26 @@ mult raportul). **Îndreptări de mână:** 0 (nu s-a scos încă nimic pentru b
 
 **Ce ar cere o rețetă (după Î42):** un cititor PDF al nostru (Rust, `no_std`: desfacerea fluxurilor comprimate, textul
 din pagină, tabelele de litere ale fonturilor) — o unealtă mare, nouă; până atunci nici rețeta, nici aducerea.
+
+## 8. M2 — *Lessons In Industrial Instrumentation* (Kuphaldt, 2.32, 2019): textul scos și trei probe (tura a treizeci și una, 27 dec 2026)
+Î59 (3): da — arhiva adusă în sesiune doar pentru unealtă și probă (copia bibliotecii e a Laboratorului, M-48). Adusă azi
+de la `ibiblio.org` (`robots.txt` recitit: `Crawl-delay: 2`, o cerere): 306.863.538 o., SHA-256 `1c8d163d…ad2c` — **la fel
+cu manifestul Laboratorului** (MĂSURAT). Un singur fișier de text, `liii_2v32.latex` (5.357.391 o., 4 ian 2019; SHA-256
+`2d02302a87e3eb85b995f44e081e1efbfc6f86e2ca57f3105d16bef2acc61d38`); restul sunt desene (2.833 `.eps`, 763 `.jpg`).
+Licența CC BY 4.0 (citită 24 dec în pagina cărții). Scrisă de un om, cu 4 ani înainte de 2023.
+- **Proba 1 (`latex_text` așa cum e; sămânța 20261233): 27 / 30.** Rele: un citat lung dintr-un ziar (2008) — nu e al
+  autorului, deci nu e sub licența cărții (Î24); textul licenței CC din anexă; un rest `5pt` din marcaj. Am văzut în carte
+  și capitolul „Contributors” (nume de oameni care au ajutat, punctul 2) și „Flip-book animations” (cadre de desen).
+- **Regulile noi M2-a…d** (`retete/manuale-en/m2_taie.awk`, înainte de `latex_text`; scot doar, nu rescriu nimic):
+  (a) capitolele „Flip-book animations” și, de la „Contributors” până la sfârșit, numele ajutoarelor și licența;
+  (b) cele 5 blocuri citate `{\narrower … \baselineskip5pt … \par}` — 3 sunt vorbele altora (un ziar, un manual cu drepturi),
+  2 întrebări scurte ale autorului, pierdute odată cu ele (strict); (c) cele 35 de secțiuni `References` (liste de cărți);
+  (d) rândurile `\lstset` (rămânea „language=pseudocode”). Tăiate: 5.567 de rânduri; **631.107 → 618.971 de cuvinte (−1,9 %)**.
+- **Proba 2** (M2-a, M2-b; sămânța 20261234): 28 / 30 (o listă de cărți, `language=pseudocode`) → de aici (c) și (d).
+- **Proba 3 (M2-a…d; sămânța 20261235): 30 / 30 curate** (MĂSURAT, citite de mine). 0 altă limbă, 0 generat / tradus
+  automat, 0 dubluri, 0 greșite; formulele rămân în LaTeX (R4, ca la M3). Îndreptări de mână: 0. De știut: 36 de paragrafe
+  lungi apar de două ori în carte (autorul își repetă explicațiile în capitole diferite) — rămân, sunt ale lui.
+- **Ce iese (MĂSURAT):** un text, **618.971 de cuvinte**; `texte.jsonl` SHA-256 `8007d44b0769237cb1d1ca0f4087b6adf841c02fddcf6dca5ab3c9d69dba30db`,
+  `numaratori.json` `8187998ab0b9214a6c180ef4237cc08923bca500c1fde88c004857a423d47edb`. Subiecte delicate: securitatea
+  sistemelor industriale (Stuxnet, ca istorie) și centrifugele de gaz (ca mașini rotative) — explicații de manual, fără rețete.
+→ **PREDARE → centru:** rularea pe TUF fără descărcare (`retete/manuale-en/RETETA-TEXT.md` §M2); „gata” la sume (punctul 8).
