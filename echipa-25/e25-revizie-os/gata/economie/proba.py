@@ -317,7 +317,9 @@ def sig_words(row):
     out = []
     i = 0
     while i < len(ws):
-        if ws[i] == "--scara-513":
+        # R40-2 (trecerea 40): `--garda-creste N` (P6-633, the guard's own key) and `--din-deoparte N` (P6-634, which
+        # file is read) are not in the signature either; both take a number.
+        if ws[i] in ("--scara-513", "--garda-creste", "--din-deoparte"):
             i += 2
             continue
         if ws[i] not in NOT_IN_SIG:
@@ -579,6 +581,15 @@ def main(argv):
                     refused.append("(%s): `--ferestre-pachet` fara `--faza-bucati` cere un pachet FARA faza pe bucati; pe disc reteta %s are faza pe bucati: randul va fi REFUZAT pe placa (`NU A RULAT`, nimic trimis)" % (lab, k[1]))
                 if need == "bucati" and k[0] == "fara":
                     refused.append("(%s): `--faza-bucati` cere un pachet CU faza pe bucati; pe disc reteta %s nu are: randul va fi REFUZAT pe placa" % (lab, k[1]))
+
+    # 6a. R40-1 (e25-revizie-os, trecerea 40): on 18126e15 a `--faza-bucati ... --nefinit-unde --din-deoparte N` row reads
+    # its phase from punct.ck (row_phase_513), not from the copy: with punct.ck = another run, finished (117.064, at its
+    # budget), the phase is "patches", the signature is not the copy's, and the row is refused before its first step.
+    fixed_aside = git_grep(osrepo, full, "aside_path(path, from_aside)", "kernel/src/drivers/gpu_i14.rs")
+    for lab, r in rows:
+        ws = r.split()
+        if "--din-deoparte" in ws and "--faza-bucati" in ws and not fixed_aside:
+            refused.append("(%s): `--din-deoparte` cu `--faza-bucati` pe %s: faza se citeste din punct.ck, nu din copie (row_phase_513); cu punct.ck al altei rulari, terminata, randul va fi REFUZAT pe placa inainte de primul pas, nimic scris (R40-1; reparatia in reparatii-5/R40-1)" % (lab, full[:9]))
 
     # 6b. R10-1 (e25-revizie-os, RUNDA-5 trecerea 10): a `--nefinit-unde` row must be the cut row word for word + the word,
     # else it starts from step 1 (the probe lost) or moves the `punct-nou` agreement.

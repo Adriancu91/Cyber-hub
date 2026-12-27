@@ -85,3 +85,10 @@ nu știe dacă o cerere vrea liste separate (ex. M-1 și M-2, „fiecare cu `cea
 - **R35-4:** fiecare notă se tipărește o singură dată.
 - **`--pastreaza`:** pune `antrenare punct-pastreaza` după primul `antrenare punct-513`. Pe un OS fără comandă: refuz.
 - Testele: `R35_PE=<commit OS cu R35-5> python3 -I teste/test_proba.py <os> 9cc7becb 9cc7becb 9cc7becb 9cc7becb 9cc7becb` → **37 / 37**. Cu unealta de ieri pică 31, 31b, 32 și 33.
+
+## Trecerea 40 (2026-12-27): R40-2 + verificarea R40-1; cererea `fab92af` — `PROBA-fab92af.txt`
+- **R40-2:** `--garda-creste N` (P6-633) și `--din-deoparte N` (P6-634) nu sunt în semnătura punctului; unealta le lua drept deosebire și refuza greșit rândul `fab92af` pe motivul R10-1. Acum le scoate (ca pe `--scara-513 S`).
+- **R40-1:** pe un OS fără reparația din `reparatii-5/R40-1`, un rând `--faza-bucati … --nefinit-unde --din-deoparte N` e refuzat dinainte: pe placă faza s-ar citi din `punct.ck` (azi 117.064, terminat) și rândul ar fi REFUZAT înainte de primul pas.
+- `proba.py fab92af --pe 18126e15 --ore-max 1`: lista `ceas 30` · `ore-max 1` · `antrenare punct-513` · rândul · `antrenare punct-513`, **304 B, sha256 `4325c7b4…`**, REFUZAT (R40-1). Pe `18126e15` + reparația: aceeași listă, GATA. Ieșirile: `reparatii-5/R40-1/IESIRE-proba.txt`.
+- `ore-max` lipsea din cerere ca setare a uneltei (cererea îl scrie în listă): fără `--ore-max 1` unealta refuză, cum trebuie. Cu `ore-max 1`, ultimul `antrenare punct-513` nu rulează (R29-1): sha-ul de la capăt se citește din Windows sau dintr-o listă următoare.
+- Testele vechi: 38 / 38 (`teste/IESIRE.txt`).

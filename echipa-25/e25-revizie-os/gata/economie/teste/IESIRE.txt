@@ -1,4 +1,4 @@
-# test_proba.py /home/claude/os 9cc7becb x5, R35_PE=bffcfc24 (P6-628) (trecerea 36, 2026-12-26): 38 / 38
+# test_proba.py /home/claude/os 9cc7becb x5, R35_PE=bffcfc24 (trecerea 40, 2026-12-27, cu R40-2): 38 / 38
 DA   1 etichete, din istoria hub-ului, fara pachet cerut -> lista exacta (cod 0)
 DA   2 aceeasi lista pe pachetul cu bucati -> refuz dinainte (cod 1)
 DA   3 fara ceas -> eroare (cod 2)

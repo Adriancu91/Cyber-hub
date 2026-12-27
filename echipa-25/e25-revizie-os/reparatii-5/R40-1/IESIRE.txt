@@ -1,0 +1,7 @@
+azi    : REFUZAT inainte de primul pas (R10-1): punctul de pe disc e al altui rand (reteta S230; 170000 pasi; lot 6; adunare 4; ferestre pachet; dupa bucati 4); faza aleasa: BUCATI
+reparat : REIAU de la /disk/antrenare/deoparte/punct-513-pas88000.ck (dupa pasul 88000), faza pe SIMBOLURI, PRIMIT DOAR pentru --nefinit-unde
+scrieri pe disc: 0
+fara --din-deoparte, aceeasi faza azi / reparat: True
+fara --nefinit-unde, aceeasi faza azi / reparat: True
+TRECE
+cod 0

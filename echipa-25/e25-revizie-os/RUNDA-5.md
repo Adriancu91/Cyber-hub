@@ -847,3 +847,16 @@ Răspunsul întreg: `I16-2e57096.md` (predicția înainte: `PREDICTIE-37.md`). D
 
 ### Primele 10, acum
 1. **R39-1** (oprește orice candidat nou) · 2. **R31-1** (legat ca P6-623, neprobat pe placă) · 3. **R36-2** (legat ca P6-630, neprobat pe placă) · 4. **R6-1** · 5. **R5-3** · apoi R5-2, SC-2, R6-2, R6-3, R39-2.
+
+## Trecerea 40 (2026-12-27 02:12–02:21) — raportul I16 și OS `main` `0c7b63f..18126e1` (P6-634 `--din-deoparte`, P6-635 = R39-1)
+Predicția înainte: `PREDICTIE-38.md`. Doar citire de cod și modele pe procesor; nimic pe placă, nimic în QEMU, nimic în depozitul OS.
+- **I16 față de trecerea 39:** (1)–(3) au ținut: `punct.ck` 117.064 același sha la capete, modelul mărit nescris, rândul îndreptat primit, INCAPE, liber după arenă 1.280 MiB (socoteala mea: ~1,2–1,4 GiB).
+- **P6-635 = R39-1 intrat** (plus `FROM_ASIDE_RANGE`, cu aceeași formă), și cu rânduri noi în CI. `tools/verifica-rand.py` pe `18126e15`: rândul I16 + `--garda-creste 250` și rândul `fab92af` PRIMIT, codul 0 — sigur, rulat.
+- **P6-634 (`--din-deoparte N`), întrebarea „scrie ceva?”:** nu. Fără copie / alt pas / fără `--nefinit-unde`: refuz înainte de primul pas. Copia doar citită (`file_sha` în bucăți de 4 MiB, apoi `ckpt_513_find`, care doar citește). Scrierile rămân închise de `--nefinit-unde` — sigur.
+- **R40-1 (sigur, blocaj):** proba `fab92af` va fi **REFUZATĂ** pe placă. `row_phase_513` citește faza din `punct.ck` (117.064, oprit la buget → „bucăți”), nu din copie (faza a doua). Semnătura nu se mai potrivește cu copia → „REFUZAT inainte de primul pas”, nimic scris. QEMU n-a prins: scenariul n-are `--faza-bucati`. Nicio ocolire fără cod. Reparația (6 rânduri) + modelul + ieșirile: `reparatii-5/R40-1/`.
+- **R40-2 (unealta `proba`):** refuza greșit rândul pe R10-1 (`--garda-creste N`, `--din-deoparte N` luate drept semnătură). Reparat; verifică acum și R40-1. Lista `PROBA-fab92af.txt` (304 B, `4325c7b4…`). 38 / 38.
+- **R40-3 (mărunt):** cu `ore-max 1`, rândul `--nefinit-unde` merge până îl taie ceasul (pe 25 dec: 88.000 → 97.927), deci ultimul `antrenare punct-513` din listă nu rulează (R29-1). „La capăt același `punct.ck`” din cerere se citește din Windows (sha) sau dintr-o listă următoare.
+Predicțiile: 1 DA, 2 DA, 3 DA, 4 DA (nimic scris), 5 DA, 6 nu era nicio pierdere de date (DA), dar a ieșit un blocaj neprevăzut (R40-1).
+
+### Primele 10, acum
+1. **R40-1** (fără ea proba `fab92af` nu pornește) · 2. **R31-1** (legat ca P6-623, neprobat pe placă) · 3. **R36-2** (legat ca P6-630, neprobat pe placă) · 4. **R6-1** · 5. **R5-3** · apoi R5-2, SC-2, R6-2, R40-3, R39-2.
