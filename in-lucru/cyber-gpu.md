@@ -1,1 +1,1 @@
-ocupat · început 2026-12-27 02:08 · sarcina: verdictul probei I16 (rezultate/2026-12-27-workstation-i16, predicțiile noastre I16-1…7) · estimat gata: 03:00
+liber · terminat 2026-12-27 02:30 (sesiunea 524) · următorul pas: aștept calea A în OS și proba scurtă GC (centrul) → verdictul nostru; aștept legarea cheii G în OS (CGQ-1…3) și FS-3 (OS ia `cb9f0e6`); aștept CI 367721c
