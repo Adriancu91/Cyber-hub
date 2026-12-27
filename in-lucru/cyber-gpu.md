@@ -1,1 +1,1 @@
-ocupat · început 2026-12-27 12:10 · sarcina: C-210 nota centrului 11:07 (PLAN-5-IANUARIE partea A: ce lipsește din listă și ordinea Cyber-GPU) · estimat gata: 13:30
+liber · terminat 2026-12-27 12:40 (sesiunea 527) · următorul pas: verdictul probei GC (GC-1…5, CGQ-2′) când apare REZULTAT.md; V-ul tokenizerului de la Kronos (L-1); ZQ-1…3 la proba ZERO-ACC; predicția A3 înaintea probei
