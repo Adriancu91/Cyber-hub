@@ -1,30 +1,32 @@
 # Stare: Biblioteca lui Kronos (`biblioteca`)
-**Actualizat:** 2026-12-27 09:26 (ora României) · **de:** sesiunea biblioteca (tura a douăzeci și noua)
+**Actualizat:** 2026-12-27 12:57 (ora României) · **de:** sesiunea biblioteca (tura a treizecea)
 
-## Acum (răspunsurile centrului din 27 dec 07:06 la Î53–Î56, toate trecute în `HOTARARI.md`)
-- **Î55 — actele UE (DGT-Acquis):** cele două arhive aduse în sesiune pentru probă (93 MB, sumele în
-  `manifeste/legi-ue-dgt.json`); unealta `dgt_acquis` 0.2.0 (12 teste, martorul Python la octet pe date); predicțiile au
-  ieșit toate. Raftul „drept UE (traducere oficială)”: **seria L, 15.436 de acte, 22,3 mil. cuvinte** (MĂSURAT). Șase probe
-  de 30, regulile îndreptate între ele (titlul dublat, titlurile lipite, formula de semnare în 23 de limbi, sedila,
-  actele-șablon); ultima **29 / 30**, 0 bănuieli de traducere automată. JRC-Acquis → `NU-SE-POATE.md`.
-- **Î54 — legi istorice:** rețeta v0.3: 2 acte scoase, 3 îndreptări de mână (9 cuvinte, `corecturi.tsv`, `curata_texte`
-  0.5.0 `--corecturi`, cu test); `ro` **27 / 27** (65.844 de cuvinte); `md` = cele 7 acte, proba 4 / 7.
-- **Î56 — textul lui Adrian:** rețeta `text-adrian` v0.2 (fără probă citită la `adrian`; la `prieteni`, cititor doar cu
-  „da”-ul lui Adrian). Aștept primele fișiere în `<biblioteca>/primire/adrian/`.
-- **Î53 — Alecsandri:** gata după sumele Laboratorului; `--fara-note-goale` trecut la versiunea următoare a raftului.
+## Acum (nota centrului din 27 dec 11:39 — Î57, Î58 — și termenul de 5 ianuarie, toate în `HOTARARI.md`)
+- **Două rafturi noi „gata”** (Laboratorul a confirmat toate sumele, M-72, 12:21): **drept UE (traducere oficială)**,
+  DGT-Acquis seria L — 15.436 de acte, **22.340.464 de cuvinte**; **legi istorice `ro`** — 27 de texte, 65.844 de
+  cuvinte (MĂSURAT pe TUF). Fișa `rafturi/legi.md` §13, catalog 9.3 și 9.10, manifestele `legi-ue-dgt.json`, `legi-istorice.json`.
+- **`md` v0.4:** fără Codul silvic (Î58), Constituția R. Moldova și legea limbilor (note ale bazei lor, aceeași regulă Î54 (2 b)): 4 acte, 2.360 de cuvinte.
+- **Partea C a planului de 5 ianuarie:** `biblioteca/PANA-PE-5-IANUARIE.md` — ce e gata azi (**~40,5 mil. de cuvinte,
+  38,0 mil. în română**), ce mai poate fi gata până pe 3 ianuarie în ordinea mărimii, ce nu, ce lipsește din listă,
+  drumul textului lui Adrian de la telefon la TUF (§5). Ciorna atribuirilor: `ATRIBUIRI.md`.
+- **Gutenberg EN, treptele 6 și 7 (cel mai mare câștig până pe 3 ian):** rețeta G4 `retete/gutenberg-en/RETETA-T6T7.md`
+  — 1.429 de cărți, ~0,52 GB, **~72 mil. de cuvinte** (SOCOTIT); regula nouă G17 în `gutenberg_text` 0.2.0 (oprită
+  implicit, 10 teste); probele 20 → 25 → **28 / 30** (fișa `rafturi/gutenberg-en.md` §7).
 
 ## Ce oferă proiectul celorlalți
-- **PREDARE → centru:** (1) `retete/legi-ue/RETETA.md` v1 — aducerea celor 2 arhive (93 MB, licență citită, Î55 1a) și
-  15 s de program; se judecă după cele 5 sume din §1 și §3. (2) `retete/alecsandri-1866/RETETA.md` — fără descărcare,
-  sumele din §3 (`raft/curat.jsonl` `a5b9a9fb…`). (3) `retete/legi-istorice/RETETA.md` v0.3 — după Î58, fără descărcare.
-- **PREDARE → kronos (rămân):** „Taskmaster-3”, „Taskmaster-1 scris”, „literatură veche RO”.
-- Luat la știință: `examene` CM-1 — firele lui se scot din `conversatie-ro` înaintea oricărui set (setul e parcat).
+- **PREDARE → kronos:** „drept UE (traducere oficială)” (`ue/docs.jsonl` pe TUF, `b7ed2974…23bf9`) și „legi istorice `ro`”
+  (`p_ro/curat.jsonl`, `95468699…4e5248`) — rafturi separate, cu eticheta anului, „niciodată legea de azi”, în niciun set
+  fără Adrian. Rămân: literatura veche RO, Taskmaster-1, Taskmaster-3, Wikivoyage.
+- **PREDARE → centru:** (1) `PANA-PE-5-IANUARIE.md` (partea C3); (2) rețeta G4 Gutenberg 6 + 7 (Î61); (3) rulări pe TUF
+  **fără descărcare**: Python cu P3 (`retete/programare-en/RETETA-PY-PG.md` §C), G1 cu `--g13-strans`
+  (`RETETA-RATIUNE.md`), Alecsandri (`retete/alecsandri-1866/`), `md` v0.4 (pasul 2, `ab028882…7d27`).
 
 ## Urmează
-- După Î57 / Î58: `PREDARE → kronos` pentru „drept UE” și „legi istorice `ro`”; `md` după Î58 (2).
-- La primele fișiere ale lui Adrian: numărătorile Laboratorului în `rafturi/adrian.md`.
+- După Î59 / Î61: „gata” la programare, raționament, MultiWOZ, Wikiștiri, proverbe; manualele M1 / M2. După 5 ian: Î60, Reference desk, PEP-urile.
 
 ## Blocaje
-- Aștept centrul (aprobare): **Î57** — recomand (1) (a) gata după sumele Laboratorului; (2) (a) semnăturile demnitarilor
-  rămân. **Î58** — recomand (1) (a) `ro` gata după sume; (2) (a) Codul silvic iese din `md` (are notele portalului lor).
+- Aștept centrul (aprobare): **Î59** („gata” la MultiWOZ, Wikiștiri, proverbe; programare și raționament după rulare;
+  M1 / M2 în sesiune pentru probă) și **Î61** (rețeta G4 la Laborator, „gata” după sume). Recomand da la amândouă.
+- Aștept centrul (pentru Adrian, termen 31 dec): **Î60** — discuțiile articolelor Wikipediei RO, ~1,04 GB, doar în 1–6
+  ianuarie (ultima copie de felul ei). Recomand (a): adusă în fereastră, raftul după 5 ianuarie.
 - Î42 și Î51 le duce centrul lui Adrian. Pe larg: `biblioteca/INTREBARI.md`.

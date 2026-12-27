@@ -48,8 +48,8 @@ textul liber scris de oameni în română pe care îl găsesc e aproape tot deja
 ## 4. Ce lipsește din listă, după mine
 1. **C1 — drumul textului lui Adrian până la TUF, pas cu pas:** l-am scris mai jos (§5); îl poate da centrul lui Adrian.
 2. **Lista atribuirilor:** CC BY-SA cere numele autorilor și aceeași licență mai departe, DGT-Acquis cere sursa și data.
-   Pachetul lui Kronos trebuie să aibă lângă el o listă a surselor intrate (din manifeste). O scriu eu (`ATRIBUIRI.md`),
-   după ce Kronos spune ce rafturi intră în pachet.
+   Pachetul lui Kronos trebuie să aibă lângă el o listă a surselor intrate (din manifeste). Ciorna e scrisă: `ATRIBUIRI.md` (cele 6
+   rafturi „gata”); se taie la ce rafturi ia Kronos în pachet.
 3. **Filtrul lui Kronos față de examene** (scurgeri) peste fiecare raft „gata” nou — e partea B a lui Kronos, dar fără el
    niciun raft nu intră. Rafturile noi de azi: drept UE și legi istorice `ro`.
 4. **Hotărârea pentru discuțiile articolelor** (§3), cu termen 31 dec.
