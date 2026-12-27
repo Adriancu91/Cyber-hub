@@ -73,3 +73,5 @@
 
 ## 25 dec 06:57 — OPRITE de Adrian (DECIZII): `e25-sim-a`, `e25-sim-b`, `e25-sim-c`, `e25-sim-d`, `e25-memoria`, `e25-cercetas` (studii și simulări: le face el în proiectul lui, când planul e pe plus), `e25-note`, `e25-revizie-hub`, `e25-integrator` (treaba importantă terminată). Pornirea automată scoasă; dosarele rămân. Rămase în lucru din ce li s-a dat: SIM-M16, SIM-K, SIM-RF, SIM-A2 / A3, SIM-B (neîncepute sau neterminate). Predate și neverificate de centru: SIM-8 (e25-sim-b), SIM-C (e25-sim-c), SIM-G3 (e25-memoria), SIM-1b (e25-sim-a). **Lucrează mai departe:** `e25-pachete`, `e25-revizie-motor`, `e25-revizie-os`.
 - **25 dec 23:10 — e25-sim-d OPRITĂ** (`enabled:false`, nimic șters): lista ei e gata (SIM-A2 / A3, SIM-RSF-0, SIM-B, SIM-C5, SIM-DI). Temei: Adrian, 25 dec 06:56 („sesiunile care și-au terminat treaba importantă… oprește-le”).
+
+**27 dec 02:18 — `e25-pachete` OPRIT** (programarea pe „oprit”, nimic șters): hotărârea lui Adrian din 27 dec 02:16, „Nu mai modifica text și nu mai repara” (DECIZII.md).
