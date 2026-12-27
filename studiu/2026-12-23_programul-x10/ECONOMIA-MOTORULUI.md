@@ -86,6 +86,8 @@ Timpul pe feluri de lansări (853 de lansări pe pas): **nu avem încă tabelul*
 
 **26 dec 13:48 — rândul nopții cu economiile + paza (P626 + P626b) PROBAT pe placă (12:53–13:41, `cand-834m`):** faza pe bucăți cu paza pe două locuri 4.000 / 4.000, puncte cu cheile pazei, cost în zgomot; faza a doua din 88.000 cu R-8 + R-3 = −606 MiB, +3 % pe pas față de L3-B (de lămurit) (`rezultate/2026-12-26-workstation-p626/REZULTAT.md`).
 
+**28 dec 00:06 — ZERO-ACC PROBAT pe placă (27 dec 22:53–23:54, `cand-857i`):** pornirea cu ~66 s mai scurtă (pasul 1: 0,046 s în loc de 65,9 s), la bit cu martorul (91 / 91); `rezultate/2026-12-27-workstation-zq/REZULTAT.md`.
+
 **27 dec 19:25 — rândul nopții la 16 × 768 PROBAT pe placă (A3, 18:53–19:11, `cand-857h`):** faza pe bucăți, 114,7 ms pe pas, 4.020 MiB liberi după arenă, 4.000 de pași fără nicio refacere; `rezultate/2026-12-27-workstation-a3/REZULTAT.md`.
 
 **27 dec 12:55 — urcarea pazei la 250 PROBATĂ pe placă (GC, 11:44–12:44, `cand-857g`):** la bit până la depășire, 750 de pași sub plafon în loc de 6.000, nicio depășire nouă până la 97.119; `rezultate/2026-12-27-workstation-gc/REZULTAT.md`.

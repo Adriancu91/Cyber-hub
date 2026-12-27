@@ -13,7 +13,7 @@ Scris de centru, 27 27 dec 11:07, după angajamentul lui Adrian de la 11:06 (DEC
 8. Fiecare candidat nou: CI verde, `verifica-rand.py` compilat, lista reviziei cu sha256.
 
 9. **Adaosul Cyber-GPU (27 dec, `integrare/cyber-gpu/C-210/raspuns_C-210_p*.md`):** L-1 tokenizerul liniei noi rămâne la **vocabular 16.384, fereastră 512** (biblioteca nu primește altceva; alt vocabular = muncă nouă + probă, nu încape până pe 5 ianuarie) — Kronos spune V-ul până pe 29 dec; L-2 proba A3 trece și peste trecerea bucăți → simboluri și dă liberul pe ambele faze; L-3 proba A6 numără refacerile pazei din primii ~2.000 de pași, cu regulă scrisă înainte; L-4 ZERO-ACC doar cu condiția ei (rând fără `--zone-comune` = păstrează scrierea sau REFUZAT); L-5 notele la 16 straturi: OS spune dacă folosesc placa.
-- **Făcut:** A1 urcarea pazei — TRECE (27 dec 11:44–12:44, `rezultate/2026-12-27-workstation-gc/REZULTAT.md`). **A3 rândul nopții la 16 × 768 pe faza pe bucăți — TRECE** (27 dec 18:53–19:11, `rezultate/2026-12-27-workstation-a3/REZULTAT.md`; rămân: poarta LA LIMITĂ pentru un rând care nu e probă, trecerea la simboluri doar în QEMU).
+- **Făcut:** A1 urcarea pazei — TRECE (27 dec 11:44–12:44, `rezultate/2026-12-27-workstation-gc/REZULTAT.md`). **A2 ZERO-ACC — TRECE** (27 dec 22:53–23:54, `rezultate/2026-12-27-workstation-zq/REZULTAT.md`; de unit `wip/P6-639` în `main`). **A3 rândul nopții la 16 × 768 pe faza pe bucăți — TRECE** (27 dec 18:53–19:11, `rezultate/2026-12-27-workstation-a3/REZULTAT.md`; rămân: poarta LA LIMITĂ pentru un rând care nu e probă, trecerea la simboluri doar în QEMU).
 
 ## B. Kronos (supraveghetorul)
 1. **Pre-înregistrarea liniei noi**, scrisă înaintea oricărei cifre: mărimea, rețeta, G-ul pazei, bugetul nopților, regulile de verdict, examenele.
