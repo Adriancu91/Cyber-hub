@@ -4,6 +4,8 @@ Scris de `laborator-tuf/ci/nota-rosu.sh` la fiecare rulare roșie a lui `main` (
 
 <!-- note -->
 
+## 2026-12-27 03:46 · `515b191` · picat:  CANDIDAT PICAT: 515b191 — verifica-rand (dupa 165 min 10 s) 
+
 ## 2026-12-27 01:01 · `0c7b63f` · picat:  raport-lung lucrare telecomanda  
 - `raport-lung`:
   - - MOTIV: QEMU a iesit cu esec raportat de nucleu (35) dupa 14s, asteptat succes (33); texte gasite 8 din 10; panica: '[  10.730] ERR   PANIC: test: raport-lung: consola nu ajunge la celelalte fire (12 randuri de asteptat)'; liniste pe serial 0s; QEMU a avut 15s de procesor; incarcarea 12.9 pe 16 nuclee
