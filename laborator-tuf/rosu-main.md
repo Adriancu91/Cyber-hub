@@ -4,6 +4,13 @@ Scris de `laborator-tuf/ci/nota-rosu.sh` la fiecare rulare roșie a lui `main` (
 
 <!-- note -->
 
+## 2026-12-27 12:23 · `84701ee` · picat:  hw-lista  
+- `hw-lista`:
+  - - MOTIV: QEMU a iesit cu esec raportat de nucleu (35) dupa 12s, asteptat succes (33); texte gasite 1 din 40; panica: '[   2.060] ERR   PANIC: temporizator: [41, 43, 68] intreruperi intr-o secunda la 3 masuratori (asteptat 100)'; liniste pe serial 0s; QEMU a avut 5s de procesor; incarcarea 15.6 pe 16 nuclee
+  - - lipseste textul: 'TASTATURA: astept taste'
+  - - lipseste textul: '== hw lista (doar citiri, nicio scriere in dispozitive) =='
+  - - lipseste textul: 'procesor:'
+
 ## 2026-12-27 03:46 · `515b191` · picat:  CANDIDAT PICAT: 515b191 — verifica-rand (dupa 165 min 10 s) 
 
 ## 2026-12-27 01:01 · `0c7b63f` · picat:  raport-lung lucrare telecomanda  
