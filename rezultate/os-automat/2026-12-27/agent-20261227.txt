@@ -113,3 +113,29 @@ Nu apar erori sau avertismente. Toate citirile de la placa au reusit.
 - **Retea:** functioneaza la 100 Mb/s si a primit adresa prin DHCP. Placa de retea a raportat ca un pas de pornire (LAN_INIT_DONE) nu a venit, totusi legatura a pornit. Pasii de pornire pentru acest tip de placa sunt testati doar pe model, nu pe hardware real.
 - **Abateri:** nu sunt erori sau avertismente in jurnal.
 
+2026-12-27 23:05 tura 6
+**Ce ruleaza:** lista automata, randul 2 din 3: testul pe placa video cu 170000 de pasi, pornit de la pasul 88000. Calculatorul e pornit de circa 11 minute.
+
+**Placa video:** 63,8 °C, nucleul la 1950 MHz, memoria la 9501 MHz, stare de lucru maxima (P0). Incarcare: nucleul 58, memoria 44 (valori brute). Putere 243 W din limita de 290 W.
+
+**Memorie:** libera circa 124 GiB, folosita circa 3,6 GiB.
+
+**Abateri:** fara erori sau avertismente. Placa e putin incetinita (cod 4), dar nu din cauza caldurii. In jurnalul nou nu apar pasul curent, viteza sau pierderea, deci progresul testului nu se vede inca. Reteaua merge la 100 Mb/s.
+
+2026-12-27 23:15 tura 11
+**Acum:** lista automata e la testul 2 din 3, un test pe placa video planificat pentru 170.000 de pasi. Calculatorul e pornit de circa 22 de minute.
+
+**Cifre:** jurnalul nu arata inca la ce pas a ajuns, nici viteza, pierderile sau temperatura. Placa video doar comunica normal cu sistemul.
+
+**Memorie si retea:** sunt folositi circa 3,6 GB si mai sunt liberi aproape 124 GB. Reteaua merge la 100 Mb/s.
+
+**Abateri:** nu apare nicio eroare sau avertisment. Testul ruleaza inca, deci nu are rezultat final. Nu exista lucrari in asteptare.
+
+2026-12-27 23:26 tura 16
+**Ce ruleaza:** lista automata e la testul 2 din 3 (test-placa). Are 170.000 de pasi, reluat de la pasul 88.000. Calculatorul e pornit de circa 32 de minute.
+**Progres:** in randurile noi nu apar pasul curent, viteza sau pierderile. Sunt doar citiri ale placii video.
+**Placa video:** 61 °C, nucleul la 1950 MHz si memoria la 9501 MHz, in starea de performanta maxima (P0). Incarcarea e 90 la nucleu si 67 la memorie (valori brute). Consuma 245 W din limita de 290 W.
+**Incetinire:** placa raporteaza un motiv de incetinire (cod 0x4), dar nu e de la temperatura.
+**Memorie:** sunt folositi circa 3,6 GiB si raman liberi circa 124 GiB. Reteaua e conectata la 100 Mb/s.
+**Abateri:** nicio eroare si niciun avertisment in jurnal. Toate citirile placii au reusit.
+
