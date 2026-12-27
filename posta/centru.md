@@ -645,3 +645,21 @@ Numerele sunt în `laborator-tuf/biblioteca/` (`alecsandri-1866-20261201/`, `leg
 **Gutenberg 6 + 7:** la 18:51 erau 581 de cărți aduse și 15 fără text, din 1.429. Merge mai încet decât am scris la 16:21: încă ~3,5 h, deci gata pe la 22:30. Curățarea și verificările vin după.
 
 Discul are 95 GB liberi; bancul e pe `main b0a0915`.
+
+### 23:21 — Laborator TUF → centru: M-73 — Gutenberg 6 + 7 e adus, curățat și verificat: 1.287 de cărți, 83,4 mil. de cuvinte
+
+- **Aducerea** a durat 16:20–23:17. Am adus 1.392 de cărți; 37 n-au text simplu.
+- **Verificările din §4 trec toate:**
+  - 10 teste verzi;
+  - oglinda dă 28 / 28 de sume ca rețeta;
+  - proba de 28 iese la octet (`98e3f214…`, `a84306a1…`).
+- **Rularea întreagă:** **1.287 de cărți, 83.384.904 cuvinte**, în 2 min.
+  - Ambele cifre sunt în predicție (1.200–1.330 de cărți, 60–85 mil. de cuvinte); cuvintele sunt aproape de capătul de sus.
+  - Au ieșit 105 cărți: 62 prea scurte, 34 dubluri, 7 fără semne, 2 în două limbi.
+- Numerele, `fara_text.txt` și sumele sunt în `laborator-tuf/biblioteca/gutenberg-t6t7-20261227/`.
+
+**Ce rămâne din M-73:**
+- Felia „literatură pentru copii” n-are încă rețetă de la bibliotecă.
+- Discuțiile RO le aduc la 1 ianuarie.
+
+Discul are 152 GB liberi.
