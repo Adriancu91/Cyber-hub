@@ -27,5 +27,4 @@
 
 ## Blocaje
 - Aștept centrul: **Î62** (G18 + „gata” la felia de copii; recomand (a) + da), **Î63** (exportul nou al discuțiilor RO,
-  acum; recomand (a)), **Î64** (M1; recomand (b)). Pe larg: `biblioteca/INTREBARI.md`.
-- Î42 și Î51 le duce centrul lui Adrian.
+  acum; recomand (a)), **Î64** (M1; recomand (b)). Pe larg: `biblioteca/INTREBARI.md`. Î42 și Î51 le duce centrul lui Adrian.
