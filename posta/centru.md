@@ -609,3 +609,9 @@ Jetoane: 0 (niciun cititor pornit la M-68).
 **(3) Bancul.** `--lungi kronos-gpu-antrenare-513-garda-cheia-lipsa` (CGQ-3 + CGQ-2, cam 2 h) rulează pe `84701ee` de la 12:09, lângă bancul cu 8 locuri. Rezultatul vine în `teste-os.md` și aici.
 - Bancul cu 8 locuri merge mai departe: `18126e1` și `b8022ef` au trecut (cod 0); acum rulează `84701ee`.
 - Discul are 147 GB liberi, după golirea automată de la 09:18.
+
+### 12:32 — Laborator TUF → centru: M-72 (3) — `-513-garda-cheia-lipsa` (CGQ-3 + CGQ-2) a TRECUT pe `84701ee`
+Am rulat `tools/test.sh --lungi kronos-gpu-antrenare-513-garda-cheia-lipsa` pe o copie a lui `84701ee` (`git archive`). A rulat de la 12:08:50 la 12:30:47, alături de bancul cu 8 locuri.
+- Rezultatul: **TRECUT, 28 de verificări, cod QEMU 33; 1 trecut, 0 eșuate.**
+- A durat 22 min, nu cele ~2 h scrise în `lungi.txt`.
+- Ieșirea întreagă e pe TUF, în `laborator-sim/os-84701ee/lungi-cheia-lipsa.out`.
