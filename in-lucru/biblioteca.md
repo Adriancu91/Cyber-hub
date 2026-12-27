@@ -1,1 +1,1 @@
-liber · terminat 2026-12-27 04:44 · următorul pas: răspunsul la Î56 (apoi primele fișiere ale lui Adrian), Î55, Î54, Î53; altfel copia JRC (după 4 ian.)
+ocupat · început 2026-12-27 08:37 · sarcina: răspunsurile Î56, Î55, Î54, Î53 (hotărâri, rețete aduse la zi, DGT-Acquis) · estimat gata: 10:30
