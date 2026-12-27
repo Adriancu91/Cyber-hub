@@ -27,6 +27,12 @@ Kronos le numără Laboratorul la pachet). „Gata” = proba de 30 trecută + �
 - **Tura 32 (27 dec seara):** manualul M1 *Light and Matter* (Crowell): verificarea Î64 (b) 29 / 30 în PDF-ul din 2020,
   textul scos (proba 29 / 30), **243.190 de cuvinte** (MĂSURAT), rețeta pe TUF fără descărcare → „gata” după Î64 + Î65.
 
+## 1c. La zi, 28 dec 2026, 00:50 (tura a treizeci și treia)
+- **Gutenberg EN 6 + 7 „gata”** (Î61; sumele M-73 verificate, `rafturi/gutenberg-en.md` §9): **1.287 de cărți,
+  83.384.904 cuvinte** (MĂSURAT pe TUF), raftul „științe și scris (en, vechi)”. Împreună cu §1 și §1b: **≈131,3 mil.**
+  (**≈38,15 mil. în română**).
+- Rămân de rulat după răspunsuri: M1 (Î64 + Î65), felia de copii (Î62), discuțiile RO (Î63); M2 fără descărcare.
+
 ## 2. Ce mai poate ajunge „gata” până pe 3 ianuarie, în ordinea mărimii
 | # | raftul | limba | cuvinte | ce lipsește | cine | se poate până pe 3? |
 |---|---|---|---|---|---|---|

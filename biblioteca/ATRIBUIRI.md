@@ -21,7 +21,8 @@ de licență citită (adresa e în fișa raftului); nimic din memorie.
 | programare (en) | SICP (CC BY-SA 4.0), documentația Go (CC BY 4.0), cărțile Rust (MIT / Apache-2.0), Python 3.11.1 (PSF v2), PostgreSQL 15.1 (licența PostgreSQL) — fiecare cu numele autorilor și textul licenței lângă date; curățat prin program, nimic rescris. | `rafturi/programare.md` §7 |
 | raționament (en, vechi) | Cărțile Gutenberg (domeniu public; fără numele site-ului în text), Boole, Rouse Ball; *forall x* 1.4 (P. D. Magnus, CC BY 4.0). | `rafturi/rationament-fapte.md` |
 | folclorul lui Alecsandri (1866) | ca la „literatură veche RO” (Wikisource, CC BY-SA 4.0; textul în domeniul public). | `rafturi/wikisource-ro.md` §10 |
+| științe și scris (en, vechi), Gutenberg treptele 6 + 7 | „Cărți în domeniul public (autorii, traducătorii și editorii morți înainte de 1956), transcrise de voluntari; luate din oglinda oficială a arhivei, fără antetul și licența site-ului (de aceea fără numele lui în text). Curățat prin program (gutenberg_text 0.2.0, regulile G1–G17), nimic rescris.” Lângă date: lista numerelor de carte, cu autorul și anul morții. | `rafturi/gutenberg-en.md` §7, §9; `retete/gutenberg-en/RETETA-T6T7.md` |
 
-**Ce urmează aici, când ajung „gata”:** Gutenberg 6 + 7 și felia pentru copii (domeniu public: fără numele site-ului în
+**Ce urmează aici, când ajung „gata”:** felia pentru copii (domeniu public: fără numele site-ului în
 text), M2 Kuphaldt (CC BY 4.0, cu numele autorului).
 **Textul lui Adrian și al prietenilor nu intră aici** (nu e public).

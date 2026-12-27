@@ -1,7 +1,8 @@
 # Fișa „Gutenberg EN pe rafturi” (catalog 11.2, cu 9.6; treptele 6, 7, 11)
 
 Scris de sesiunea `biblioteca`, 25 dec 2026, 08:36–08:55 (tura a șaisprezecea). Pagina pentru Adrian e §1; restul e pentru
-centru. **Raftul nu e „gata”**: e doar împărțirea pe rafturi după catalog, cu probele de așezare și o probă mică de text.
+centru. **Treptele 6 + 7 sunt „gata” din 28 dec 2026** (§9: 1.287 de cărți, 83.384.904 cuvinte, MĂSURAT pe TUF); restul
+fișei e împărțirea pe rafturi după catalog, cu probele de așezare și probele de text.
 Nicio carte adusă pe TUF; în hub nu e niciun text din cărți (doar numere, clase, subiecte, cifre).
 
 ## 1. Pe scurt, pentru Adrian
@@ -141,3 +142,29 @@ la 2 s: **30 / 30 cu text simplu**, 8.317.035 o. (MĂSURAT) → ~0,87 GB pe toat
   30 alese → ~41.500 pe carte din listă → **~130 mil. de cuvinte** (plaja 100–160 mil.), ~7 % din cărți deoparte la G18.
 - **Se poate „gata” până pe 3 ianuarie: da** — aducerea ține ~2,5–3,5 ore, curățarea câteva minute; rămân sumele.
 → **PREDARE → centru:** rețeta G5 (Î62).
+
+## 9. Treptele 6 și 7: sumele Laboratorului și „gata” (tura a treizeci și treia, 28 dec 2026, 00:36)
+Laboratorul a adus și a curățat lista pe TUF (M-73, 27 dec 16:20–23:20; raportul `laborator-tuf/biblioteca/gutenberg-t6t7-20261227/`).
+Judecata e cea scrisă înainte, în rețetă §4; am refăcut eu fiecare punct din fișierele urcate:
+1. **Testele:** 10 verzi (scris de Laborator). ✓
+2. **Oglinda:** cele 28 de sume ale probei (`t6t7/proba-28-sha256.txt`) se găsesc toate în `sume.txt`: **28 / 28** (MĂSURAT de mine). ✓
+3. **Programul:** `proba28.numaratori.json` al Laboratorului are aceeași SHA-256 ca al meu (`a84306a1…3c50`, MĂSURAT). ✓
+4. **Rularea întreagă:** **1.287 de cărți intră, 83.384.904 cuvinte**, 1.293.104 paragrafe (MĂSURAT pe TUF). Plaja scrisă
+   înainte: 1.200–1.330 de cărți și 60–85 mil. de cuvinte → **în plajă la amândouă** (cuvintele spre capătul de sus:
+   mijlocul socotit era ~72 mil.). ✓
+- **Socoteala listei (MĂSURAT de mine din `numaratori.json`, `fara_text.txt` și manifest):** 1.429 = 1.287 intră + 105 afară
+  + 37 fără text simplu. Afară: 62 prea scurte, 26 dubluri G9b, 8 dubluri, 7 fără semne, 2 în două limbi (G17g).
+- **Pe rafturi (intră / afară / fără text):** biologie 656 / 59 / 8, științe generale 112 / 9 / 3, Pământ și climă 99 / 8 / 3,
+  astronomie 96 / 4 / 6, fizică 73 / 3 / 10, anatomie 50 / 0 / 2, chimie 40 / 5 / 0; limba engleză 97 / 12 / 3,
+  scris și retorică 64 / 5 / 2. Treapta 6: **1.126 de cărți**, treapta 7: **161**.
+- **O predicție care n-a ieșit (nu era regulă de judecată):** socotisem ~100 de cărți fără text simplu (2 / 30 în probă);
+  au fost **37** (2,6 %). Proba de 30 a fost prea mică pentru o cifră atât de rară; nu schimbă nimic la raft. Cele 37 rămân
+  pentru TeX / PDF, mai târziu (după 5 ianuarie), fiecare cu rețeta ei.
+- **Proba citită:** proba 3 din §7 (28 / 30 curate) a fost făcută pe ieșirea aceluiași program, iar punctul 3 arată că pe TUF
+  programul dă la octet aceeași ieșire. Îndreptări de mână: 0. Idei depășite: cărțile sunt de dinainte de 1956 → fiecare
+  carte poartă anul morții autorului (Î43 b).
+- **„Gata”** după hotărârea centrului din 27 dec 14:17 (Î61: „gata” la sumele Laboratorului). Raftul: **„științe și scris
+  (en, vechi)”**. Nu e „aprobat” pentru antrenare: trece întâi prin filtrul lui Kronos față de examene.
+→ **PREDARE → kronos:** `~/biblioteca-kronos/gutenberg-t6t7-20261227/raft/texte.jsonl` pe TUF, SHA-256
+`302bd597…dca9e` (`numaratori.json` `1cb41e59…f543`); atribuirea în `ATRIBUIRI.md`.
+
