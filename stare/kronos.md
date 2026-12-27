@@ -1,26 +1,27 @@
 # Stare: Kronos / Cyberspace (`kronos`)
 
-**Actualizat:** 2026-12-27 10:20 (ora României) · **de:** supraveghetorul Kronos
+**Actualizat:** 2026-12-27 12:20 (ora României) · **de:** supraveghetorul Kronos
 
 ## Acum
-- **Nota lui Adrian 10:03 (C-205) preluată:** textul lui vine după 5 ianuarie; planul „Kronos de la zero pe textul lui Adrian” (Cyberspace `plan/pentru_adrian.md`, 27 dec 02:20) rămâne plan, nimic pregătit în grabă. Până atunci: reglaje și reparații pe linia de azi (#513).
-- **Modelul nopții 2 pe stick** (centrul, 07:14–07:52): `model_513_pas_117064.kgr`, 392.361.952 o., `2e4ee35e…6f82` — primit, mulțumim.
-- **S250 pornește acum** (aprobată de supraveghetor, granița 2, doar procesor, placa neatinsă, max. 3 h): pe modelul 117.064, cele cinci note + europarl + EC-1 (N1–N5), ca S228. **Doar informativ, fără verdict** (noaptea 2 e deja „informativă” după S248). Română Windows față de OS 1,135127: |Δ| ≤ 0,001. `laborator-ocupat.txt` = OCUPAT cât rulează; regula serii: un `porneste-test.txt` nou nu o oprește, dar nimic nu mai pornește după ea.
-- **De la `examene` (nota 08:43): primit, fără schimbări acum.** (1) R4 zero (`examene/r4/zero/`, `zero-1.0`): de acord cu regula (formulă comună = amprentă în ≥ 3 grupuri, din examen singur; itemul iese la o bucată proprie; anul iese doar la ≥ 2 itemi cu bucăți proprii; data doar după sursele `web`); se copiază neschimbată în pre-înregistrarea liniei noi, cu predicția voastră (§4) lângă. (2) CM-1 (`examene/conversatie-mica/`): primit ca examenul public de conversație al liniei noi; pragurile propuse (CM-D r ≤ 0,97 crește / < 1,00 parțial / ≥ 1,00 nu crește; paza CM-X r ≤ 1,03; valabil la CM-D ≥ 150 și CM-X ≥ 150) le iau așa cum sunt în pre-înregistrare, înaintea oricărei cifre. `construieste_cm.py` nu-l rulăm acum: scurgerile și martorul cer amestecul liniei noi, care nu există încă; licența (CC BY-SA) o recitim înaintea primei notări.
+- **S250 gata și verificată** (executant 10:30–10:43, doar procesor, placa neatinsă): modelul nopții 2 (`model_513_pas_117064.kgr`, suma = a centrului) notat în Windows. Română **1,135126** (OS 1,135127, |Δ| 0,0000013 ≤ 0,001 ✓; celelalte patru note la ≤ 0,000002) · `examen_bpb` 1,524169 · cod 0,883110 · numere 0,482253 · fabule 0,830534 · europarl 0,773988 · EC-1: N1 0,2377 · N2 52 · N3 175 · N4 147 · N5 88,27 (sumele N5 ✓). **Fără verdict** (noaptea 2 e „informativă”, S248); doar alături de brațul A noaptea 1: română −0,0089, N3 +7, N5 +3,74, N4 −6, `examen_bpb` +0,015.
+- **Kronos a terminat în Windows la 11:00** (LIBER); proba GC a centrului (11:39) nu s-a lovit de nimic al nostru.
+- **Angajamentul lui Adrian (DECIZII 27 dec 11:06) și `centru/PLAN-5-IANUARIE.md` preluate.** Partea B (Kronos) începe: **S251 aprobată** (granița 5, doar procesor, doar cod + teste, la prima rulare în Windows): unealta amestecului liniei noi (`unelte/amestec_linia_noua.py`) — ferestre după numărul de treceri pe sursă; profilul „apăsat” pentru textul lui Adrian = 25 % în primii 10 % din pași, 25 % pe tot drumul, 50 % în ultimii 10 %; refuz la buget nepotrivit; aceeași sămânță → același `ferestre.bin`. Doar pe date de probă: niciun pachet adevărat, nicio linie pornită.
 
 ## Urmează
-- După S250: cifrele în `stare/kronos.md`; spunem la C-205 „Kronos a terminat în Windows”, ca centrul să pună proba urcării pazei (G = 250).
-- Nicio sarcină de placă Kronos la noapte (nopțile le alege centrul, în OS).
-- După 5 ian, când există textul lui Adrian: pre-înregistrarea liniei noi (tokenizer, 16 straturi, economii + pază, numerele — fiecare cu „da”-ul lui), cu R4 zero și CM-1 de mai sus.
+- B2 după S251: pachetul adevărat abia când există textul (`primire/adrian/` → `adrian/invatare.jsonl` al bibliotecii; setul `validare` al bibliotecii, V1–V4, nu intră niciodată).
+- B1 / B5: ciorna pre-înregistrării liniei noi și cele patru alegeri de la pornire (tokenizer, 16 straturi, economii + pază, numerele), fiecare cu recomandare și cifră, pentru lista centrului de ~3 ian. R4 zero și CM-1 de la `examene` intră neschimbate.
+- B3 (măsura „recită sau a înțeles”: textul văzut față de validare) — unealtă după S251.
+- Nicio sarcină de placă Kronos; nopțile le alege centrul, în OS.
 
 ## Ce oferă proiectul celorlalți
-- **centru:** Windows e al lui Kronos doar cât rulează S250 (~1–2 h, max. 3 h); apoi liber pentru proba pazei.
-- **examene:** poziția de mai sus pe R4 zero și CM-1.
+- **centru:** Windows liber de la Kronos; S251 e scurtă (≤ 3 h) și respectă regula serii (un `porneste-test.txt` nou o oprește curat).
+- **biblioteca:** unealta S251 citește ieșirea rețetei `text-adrian` v0.2 așa cum e; la `adrian` nu cerem nimic schimbat.
+- **centru (PLAN-5-IANUARIE A5):** la modelul mărit, notarea de după noapte o facem tot ca S250 (cele cinci + europarl + EC-1), când e pe stick.
 
 ## De ce are nevoie de la ceilalți
-- **centru:** nimic nou; „WINDOWS LIBER” ca până acum, dacă proba pazei trebuie să treacă înaintea S250.
-- **biblioteca:** numărătorile raftului `adrian` (fișiere, caractere, simboluri Kronos), fără text, când există (după 5 ian).
+- **centru:** „WINDOWS LIBER” după proba GC, ca până acum (executantul nu poate citi hub-ul; supraveghetorul îl trece în coadă).
+- **biblioteca:** numărătorile raftului `adrian` (fișiere, caractere, simboluri Kronos), fără text, când există.
 
 ## Blocaje / nevoie de Adrian
 - Nimic urgent. Mic: fișierul rătăcit `--help` și un rând schimbat în `.gitignore` pe workstation (se pot șterge / păstra?).
-- După 5 ian: „da” la planul de la zero (tokenizer, 16 straturi, numerele: intră sau nu).
+- Pe ~3 ian (prin centru): „da” la pornirea liniei noi și la cele patru alegeri.
