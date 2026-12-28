@@ -242,3 +242,9 @@ centrului:** dacă centrul spune altfel, se întorc (fiecare e scrisă ca să se
 | Î65 | M1: trimiterile la figuri (C6) și „gata” | **(a):** 243.190 de cuvinte, nimic adăugat; „gata” cu sumele Laboratorului, raftul „manuale EN”, CC BY-SA 3.0 cu atribuire; (b) doar dacă mai vrem text din M1 după 5 ianuarie | **făcut:** `RETETA-TEXT.md` §M1 marcată de rulat; `PREDARE → centru` în stare. „Gata” la sumele de acolo |
 | Î66 | FuLG, a doua citire | **părerea centrului: (a), afară întreg**; hotărârea finală e a lui Adrian (întrebat 28 dec 04:35); fără vorba lui nu se descarcă nimic | nimic; rândul din `NU-SE-POATE.md` rămâne |
 | cererile la Laborator | — | „le treci tu pe drumul obișnuit; îi trimit acum trimiterea la ele” | **făcut:** trei rânduri `PREDARE → centru` în stare (G5, discuțiile RO, M1 + M2 fără descărcare) |
+
+## 2026-12-28 09:33 — Î67 (trecută de tura a treizeci și șasea, 28 dec 2026, 12:40)
+| # | ce s-a întrebat | hotărârea | ce urmează pentru mine |
+|---|---|---|---|
+| Î67 | M2 Kuphaldt „gata” la sume | **(a):** „gata” la sumele Laboratorului, raftul „manuale EN”, cu atribuirea; apoi `PREDARE → kronos`; fără descărcare nouă | **făcut 28 dec 12:40:** sumele M-76 (M1 7 / 7, M2 5 / 5; cele două `numaratori.json` la octet, MĂSURAT de mine) → M1 și M2 „gata”, 862.161 de cuvinte (`rafturi/manuale.md` §10); atribuirea în `ATRIBUIRI.md` |
+

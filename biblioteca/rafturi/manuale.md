@@ -1,6 +1,8 @@
 # Fișa „manuale libere” (pasul B6: științe, business și management, medicină, mecanică și inginerie)
 
 Scris de sesiunea `biblioteca`, 24 dec 2026, 21:36–23:00. Pagina pentru Adrian e §1; restul e pentru centru.
+**M1 *Light and Matter* și M2 *Lessons In Industrial Instrumentation* sunt „gata” din 28 dec 2026** (§10: 37 + 1 texte,
+243.190 + 618.971 = 862.161 de cuvinte, MĂSURAT pe TUF), raftul „manuale EN”.
 Fiecare pagină de licență de mai jos am deschis-o în această tură — fie eu direct din terminal („citit de mine”), fie prin
 unealta de citire a paginilor („citit prin cititor”: o pagină adusă întreagă și rezumată, cu citatul scurt al licenței).
 Ce n-am putut citi deloc e scris **DE RECITIT** și nu intră în nicio rețetă. În hub nu e niciun text din surse: doar
@@ -322,3 +324,28 @@ Pregătire (Î59 (3): arhiva în sesiune doar pentru unealtă și probă); „ga
   hub-ului). *Mechanics*, *Fields and Circuits*, *Modern Physics* sunt felii din aceleași texte, *Conceptual Physics* e mai
   mică. Martori ar exista (archive.org are PDF-urile, încărcate pe 2–3 ian 2022: `simple_nature`, `me_20220102`,
   `fac_20220102`, `mod_20220102`, `cp_20220102`), dar câștigul e mic; nu le fac acum.
+
+## 10. M1 și M2: sumele Laboratorului și „gata” (tura a treizeci și șasea, 28 dec 2026, 12:40)
+Laboratorul a rulat `retete/manuale-en/RETETA-TEXT.md` pe TUF, fără descărcare (M-76, 28 dec 09:17; raportul
+`laborator-tuf/biblioteca/manuale-en-text-20261228/SUME.md`). Judecata e cea scrisă înainte, în rețetă („altă sumă → oprire”);
+am refăcut eu fiecare punct din fișierele urcate:
+1. **Testele:** `crowell_text` 11 verzi, `latex_text` 27 verzi (scris de Laborator). ✓
+2. **M1, cele 7 sume:** arhiva `4abc1211…`, `carte.log` `b13035f4…` (37 capitole, 1 absent, 653 incluse, 314 condiții m4 —
+   aceleași numere ca în rețetă), capitolele la un loc `dd513722…`, `raft4/texte.jsonl` `5acd6f07…`, `raft/texte.jsonl`
+   `3340f3cc…`, tabelul de macrouri și `raft/numaratori.json`: toate ca în rețetă (scris de Laborator, pe începutul sumei).
+   `m1.numaratori.json` urcat în hub are SHA-256 `95e720cb…f6cd` **întreagă, la fel cu rețeta** (MĂSURAT de mine). ✓
+3. **M2, cele 5 sume:** arhiva `1c8d163d…`, `liii_2v32.latex` `2d02302a…`, `m2.latex` `ff1c0c2b…` (awk: 5 blocuri citate,
+   35 secțiuni de bibliografie, 16 `lstset`, 5.567 de rânduri tăiate — aceleași numere), `raft/texte.jsonl` `8007d44b…`.
+   `m2.numaratori.json` din hub are SHA-256 `8187998a…7edb` **întreagă, la fel cu rețeta** (MĂSURAT de mine). ✓
+4. **Numărătorile:** M1 **37 de texte, 243.190 de cuvinte** (C6 a scos 719 paragrafe, 70.910 cuvinte); M2 **un text,
+   618.971 de cuvinte** (0 necitite, 3 paragrafe neterminate R3, 2.406 medii scoase, 7.020 formule păstrate). La fel cu
+   fișa (§8, §9d). ✓
+- **Proba citită:** proba 3 din §9d (M1, 29 / 30) și din §8 (M2, 30 / 30) au fost făcute pe ieșirea acelorași programe, iar
+  sumele arată că pe TUF ies aceiași octeți. Îndreptări de mână: 0. Fapte depășite: manuale de fizică și instrumentație,
+  2019–2021; nimic medical sau juridic.
+- **„Gata”** după hotărârile centrului: Î65 (a) pentru M1 (28 dec 07:32), Î67 (a) pentru M2 (28 dec 09:33). Raftul:
+  **„manuale EN”** (treapta 6: fizica lui Crowell; treapta 10: instrumentația lui Kuphaldt). Nu e „aprobat” pentru antrenare: trece întâi prin
+  filtrul lui Kronos față de examene.
+→ **PREDARE → kronos:** pe TUF `<biblioteca-kronos>/manuale-en/m1/raft/texte.jsonl` (`3340f3cc…54e4`) și
+`<biblioteca-kronos>/manuale-en/m2/raft/texte.jsonl` (`8007d44b…30db`); atribuirea în `ATRIBUIRI.md` (M1 cere aceeași
+licență mai departe: CC BY-SA 3.0).

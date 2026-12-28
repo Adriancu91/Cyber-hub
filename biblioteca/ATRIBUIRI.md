@@ -22,7 +22,9 @@ de licență citită (adresa e în fișa raftului); nimic din memorie.
 | raționament (en, vechi) | Cărțile Gutenberg (domeniu public; fără numele site-ului în text), Boole, Rouse Ball; *forall x* 1.4 (P. D. Magnus, CC BY 4.0). | `rafturi/rationament-fapte.md` |
 | folclorul lui Alecsandri (1866) | ca la „literatură veche RO” (Wikisource, CC BY-SA 4.0; textul în domeniul public). | `rafturi/wikisource-ro.md` §10 |
 | științe și scris (en, vechi), Gutenberg treptele 6 + 7 | „Cărți în domeniul public (autorii, traducătorii și editorii morți înainte de 1956), transcrise de voluntari; luate din oglinda oficială a arhivei, fără antetul și licența site-ului (de aceea fără numele lui în text). Curățat prin program (gutenberg_text 0.2.0, regulile G1–G17), nimic rescris.” Lângă date: lista numerelor de carte, cu autorul și anul morții. | `rafturi/gutenberg-en.md` §7, §9; `retete/gutenberg-en/RETETA-T6T7.md` |
+| manuale EN: M1 *Light and Matter* | „Benjamin Crowell, *Light and Matter* (lightandmatter.com), CC BY-SA 3.0; doar textul, fără fotografiile și desenele altor autori; curățat prin program (crowell_text 0.2.0, latex_text, regulile C1–C7), nimic rescris.” **Aceeași licență mai departe** (CC BY-SA 3.0): fișierul `LICENSE` din arhivă stă lângă date. | `rafturi/manuale.md` §9d, §10; `retete/manuale-en/RETETA-TEXT.md` §M1 |
+| manuale EN: M2 *Lessons In Industrial Instrumentation* | „Tony R. Kuphaldt, *Lessons In Industrial Instrumentation*, v2.32 (4 ian 2019), CC BY 4.0 (ibiblio.org/kuphaldt/socratic/sinst/); fără citatele altor autori, bibliografii și lista ajutoarelor; curățat prin program (m2_taie.awk, latex_text), nimic rescris.” | `rafturi/manuale.md` §8, §10; `retete/manuale-en/RETETA-TEXT.md` §M2 |
 
-**Ce urmează aici, când ajung „gata”:** felia pentru copii (domeniu public: fără numele site-ului în
-text), M2 Kuphaldt (CC BY 4.0, cu numele autorului).
+**Ce urmează aici, când ajunge „gata”:** felia pentru copii (domeniu public: fără numele site-ului în
+text).
 **Textul lui Adrian și al prietenilor nu intră aici** (nu e public).

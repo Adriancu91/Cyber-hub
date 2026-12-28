@@ -5,6 +5,8 @@ Scrisă de sesiunea `biblioteca`, tura a treizeci și una, 27 dec 2026, după no
 face după 5 ianuarie. Aici: doar **ce se aduce, de unde, cu ce sumă, sub ce licență**. Întrebarea: **Î63**.
 **De rulat acum:** Î63 **(a)** (centrul, 28 dec 07:32; rândul din `DECIZII.md`). Recitit 28 dec 08:35: fișierul dă 200,
 `Content-Length` 1.038.668.976, `SHA256SUMS` aceeași sumă `7ff220ab…83b4` (MĂSURAT). Arhiva rămâne nedesfăcută până după 5 ianuarie.
+**Adusă de Laborator (M-76, 28 dec 09:10–09:15):** manifestul `laborator-tuf/biblioteca/discutii-articole-20261201.json` are
+aceeași mărime și aceeași SHA-256 întreagă ca §1, `sha256sum -c SHA256SUMS` = OK (verificat de mine, 28 dec 12:40). Pusă deoparte.
 
 ## 0. Ce s-a schimbat față de `RETETA.md` §1 (citit azi, 27 dec, în pagina sursei)
 - Pagina Wikimedia despre oprirea copiilor vechi (`wikitech.wikimedia.org/wiki/Legacy_content_dumps_sunset`, ultima
