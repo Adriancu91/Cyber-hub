@@ -126,3 +126,23 @@ Nu apar erori sau avertismente. Doua lucruri minore: placa de retea a raportat c
 
 **Abateri:** nu apar erori sau avertismente. Placa raporteaza un motiv de incetinire (cod 0x4), dar nu e de la temperatura. Jurnalul nou nu contine pasi, viteza sau pierderi, asa ca progresul testului nu se vede inca.
 
+2026-12-28 19:07 tura 21
+**Acum ruleaza:** lista automata, testul 3 din 4 (test-placa, planificat pentru 8000 de pasi). Raportul se scrie in /usb/auto/raport-20261228-1823.txt.
+
+**Cifre:** calculatorul e pornit de circa 44 de minute. Memoria are ~124 GiB libera si ~6,2 GiB folosita. Reteaua functioneaza (100 Mb/s).
+
+**Lipsa:** randurile noi nu arata pasul atins, viteza, pierderile sau temperatura. Contin doar scrieri repetate in registrele placii video, de fiecare data cu aceleasi valori.
+
+**Abateri:** nicio eroare si niciun avertisment. Apare des nota „scriere fara recitire” la soneria canalului de lucru, marcata doar ca informatie. Mai apare repetat nota „C-55 gpu lant: fereastra cu Adrian (P6-42)”.
+
+2026-12-28 19:10 tura 1
+**Ce ruleaza:** lista automata e in lucru. Ultimul pas pornit e [4/4], antrenarea „punct-513”. Randurile noi nu arata inca pasi, viteza, pierderi sau temperatura pentru ea. Calculatorul merge de circa 47 de minute.
+
+**Testul placii video nr. 2 s-a terminat bine:** toti cei 17 pasi au trecut (390.430 scrieri). Rapoartele au fost copiate pe stick si trimise in hub fara eroare.
+
+**Memoria:** circa 6 GiB folositi, circa 121 GiB liberi.
+
+**De urmarit:**
+- Sistemul a blocat 11 scrieri incercate in afara zonei permise, toate la pasul „i8e-golden”. Protectia si-a facut treaba, dar e o abatere.
+- Un proces (firul 9) a fost oprit fortat (cod -9) cu putin inainte de final. Jurnalul nu spune care era.
+
