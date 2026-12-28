@@ -1,1 +1,1 @@
-liber · terminat 2026-12-28 16:15 (sesiunea 536) · următorul pas: verdictul PF-4 la proba trecerii (după codul OS al comutatorului și candidat) sau la prima noapte; CGQ-1 / CGQ-3 la prima noapte cu cheia G
+ocupat · început 2026-12-28 18:06 · sarcina: C-216 (E) a+c+d — regula la bit pentru „fără acc” și predicțiile de poartă 16/20/24 × 768 la 3 × 8 și 6 × 4 (CALCUL) · estimat gata: 19:40
