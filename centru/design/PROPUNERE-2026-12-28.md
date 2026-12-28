@@ -1,6 +1,6 @@
 # Propunere de înfățișare — chatul cu Kronos și desktopul (centrul, 28 dec 15:28)
 
-**Stare: PROPUNERE. Nu se pune în cod până la „da”-ul lui Adrian (C-215 partea B).** Desenele sunt la Adrian, în chatul centrului (trei planșe: chatul în OS 1280 × 800, desktopul cu meniul, chatul pe telefon 390 × 844).
+**Stare: APROBATĂ de Adrian (28 dec 15:41, `DECIZII.md`: „Da e OK designul”) — sesiunea OS o pune în cod (C-215 partea B).** Desenele sunt la Adrian, în chatul centrului (trei planșe: chatul în OS 1280 × 800, desktopul cu meniul, chatul pe telefon 390 × 844).
 
 ## Ce e azi (din capturile de probă ale OS-ului, 22 dec)
 Fereastră gri-deschis pe fond bleumarin, un singur font de puncte, bule albe / albastru-deschis, buton „Sterge conversatia” mare, fără stare „scrie…”, fără numele modelului vizibil ca titlu. Desktopul: meniu Start pe două coloane, titlul „Cyber Universe” în mijloc, bară jos.
