@@ -1,5 +1,5 @@
 # PREDICȚIE — a doua citire a P6-654 (Z4-2 p. 2, `d21e348`), scrisă înainte să citesc diferența de cod
-**Scrisă:** 2026-12-28 14:31 (ora României), sesiunea 56. Am citit doar rândul din `stare/cyber-universe.md` și titlul commitului; nu am deschis `gpu_i14.rs`, `docs/plans/P6-654.md` și nici trecerea 52 a `e25-revizie-os`.
+**Scrisă:** 2026-12-28 14:26 (ora României; îndreptat de la „14:31”, care era estimat), sesiunea 56. Am citit doar rândul din `stare/cyber-universe.md` și titlul commitului; nu am deschis `gpu_i14.rs`, `docs/plans/P6-654.md` și nici trecerea 52 a `e25-revizie-os`.
 
 Ce cred că voi găsi (fiecare se notează DA / NU după citire):
 - Z1 (80 %): punctul se scrie întâi într-un fișier alăturat și abia apoi ia locul lui `punct.ck`; de aceea o scriere ruptă lasă punctul vechi întreg. Dacă scrierea e chiar peste `punct.ck`, „punctul vechi rămâne” nu e adevărat la o scriere ruptă la jumătate.
