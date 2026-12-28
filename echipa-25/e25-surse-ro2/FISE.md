@@ -111,7 +111,7 @@ fișele 4 și 3 sunt doar **adăugiri** la ale ei; timpul rămas l-am dus la pa�
   (CC BY-SA), Agricultural Science, One Health & Risk Management, Journal of Social Sciences, Problems of the Regional
   Energetics. Celelalte 14 sunt doar în engleză sau au licențe NC / ND → nu.
 - **`robots.txt` al DOAJ:** citit — scrie limpede `ai-train=yes` (metadatele și rezumatele din DOAJ se pot folosi).
-- **`robots.txt` al revistelor** (citit la fiecare): **17** răspund curat, fără oprire (îndreptat la 18:55: scrisesem 19;
+- **`robots.txt` al revistelor** (citit la fiecare): **17** răspund curat, fără oprire (îndreptat la 18:53: scrisesem 19;
   am numărat din nou — 18 au răspuns, iar la Akademos răspunsul era de fapt o pagină de verificare); **`inj.md` scrie `ai-train=no`**
   → Revista INJ **nu trece**; `jss.utm.md` și `press.utm.md` au zidul „Just a moment…” (403) → nu se pot aduna;
   `revistestiintifice.md` (3 reviste) nu a răspuns.
@@ -292,6 +292,17 @@ teze. Cifrele despre licențe sunt MĂSURATE pe prima pagină de 100 de fișe da
 | Universitatea de Stat din Moldova, `msuir.usm.md` | 14.819 | nicio fișă cu câmp de drepturi | 66 ro, 18 en, 10 ru | nu (fără licență scrisă) |
 | UBB Cluj, `publications.openscience.ubbcluj.ro` | 3.840 | toate cele văzute: CC BY-NC-ND 4.0 (revistele Studia UBB), în engleză | 100 en | **nu trece** |
 | Univ. Transilvania Brașov, `repository.unitbv.ro` | — | catalogul n-a răspuns; pe o fișă deschisă e doar „licența de depunere” (acordul autorului cu depozitul, nu o licență pentru cititori) | — | necitit |
+| Univ. de Științele Vieții Iași, `repository.iuls.ro` | 6.582 | 67 fără drepturi, 10 CC BY-NC-SA, 5 CC BY 4.0, restul alte forme | 90 en, 9 ro | nu merită (engleză; licență liberă rar) |
+| SNSPA, `debdsfdi.snspa.ro` | 751 | nicio fișă cu drepturi | engleză | nu |
+| Academia de Studii Economice a Moldovei, `irek.ase.md` | 3.476 | nicio fișă cu drepturi | 66 „altă limbă”, 24 en | nu (fără licență scrisă) |
+| Univ. „B. P. Hasdeu” Cahul, `hapes.hasdeu.md` | 466 | nicio fișă cu drepturi | — | nu |
+- **A doua trecere (18:55–19:00)**, după lista de depozite din registrul ROAR (`roar.eprints.org`, paginile pentru România
+  și R. Moldova; `robots.txt` citit, oprește doar `/cgi/`): cele 4 rânduri de la sfârșitul tabelului. Alte 10 depozite
+  din listă **n-au dat catalogul** (fără răspuns sau altă adresă): `arthra.ugal.ro`, `dspace.incdecoind.ro`,
+  `aspeckt.unitbv.ro`, `dspace.usarb.md`, `dspace.uasm.md`, `cris.utm.md`, `dspace.aap.gov.md`, `repository.amtap.md`,
+  `rses.ince.md`, `dir.upsc.md` → necitite. Registrul OpenDOAR (`v2.sherpa.ac.uk`) refuză adresa din cloud (403).
+- **Concluzia fișei:** în 8 depozite citite (≈ 89.000 de fișe cu totul), **niciunul nu pune o licență liberă pe
+  lucrări** ca regulă; licența liberă apare doar la reviste, pe pagina articolului (6.1).
 - `robots.txt` citit la UTM, USMF, USM: fără semn împotriva antrenării (lista obișnuită de roboți răi).
 - **Tezele de doctorat din Moldova** (`anacec.md`): subsol „All rights reserved” → nu. Cele din România (platforma
   națională) n-am apucat să le citesc; din ce știu, sunt publice prin lege, dar fără licență de refolosire — **necitit azi**.

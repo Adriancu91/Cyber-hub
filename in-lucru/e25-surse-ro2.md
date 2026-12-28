@@ -1,1 +1,1 @@
-ocupat · început 2026-12-28 18:13 · sarcina: fișe de surse în română, pașii 5 → 4 → 3 (Rep. Moldova, literatură în domeniu public, CJUE/JO seria C) · estimat gata: 19:50
+liber · terminat 2026-12-28 19:00 · următorul pas: niciunul (GATA; sesiunea se închide la 20:00) — fișele sunt predate bibliotecii
