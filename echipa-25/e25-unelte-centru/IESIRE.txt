@@ -1,0 +1,53 @@
+##### tura — probă pe copia /tmp/hub-copie (HUB=… FARA_RETEA=1), 2026-12-28 19:17
+$ tura        (implicit 3 ore)
+== TURA · ora României 2026-12-28 19:17 · ultimele 3 ore (de la 2026-12-28 16:17) ==
+-- alarme în poștă --
+  2026-12-28 16:46 · ALARMĂ 16:46: laptopul e pe baterie de peste 60 s, bateria 100 %** (procesorul 66 C). Bancul merge mai departe; la 50 % trec singur pe „putere mi
+   scrisori noi în poștă: 3 (citește-le cu centru/unelte/posta)
+-- în lucru (ocupat: de când · estimat) --
+  cyber-universe         început 2026-12-28 18:38 · estimat gata: 21:30
+  e25-masura-adrian      început 2026-12-28 19:14 · estimat gata: 19:55
+  e25-revizie-motor      început 2026-12-28 19:15 · estimat gata: 19:55
+  e25-revizie-os         început 2026-12-28 19:15 · estimat gata: 19:55
+  e25-trei-ian           început 2026-12-28 19:15 · estimat gata: 19:55
+  e25-unelte-centru      început 2026-12-28 19:15 · estimat gata: 19:55
+   ocupate: 6 · libere: 21
+-- commit-uri (fără centru), pe sesiune: câte · ultimul --
+  e25-unelte-centru       1 · 19:15 pornire
+  e25-revizie-os          3 · 19:15 ocupat (trecerea 55)
+  e25-trei-ian            1 · 19:15 pornire, semn ocupat
+  e25-revizie-motor       4 · 19:14 ocupat
+  e25-masura-adrian       1 · 19:14 pornire, semn ocupat
+  agent                   6 · 19:11 starea live, tura 1
+  cyber-universe         15 · 19:10 raport din OS (ciclu-auto-20261228-1909-randuri-513-semne.txt, trimis automat)
+  e25-surse-ro            8 · 19:04 ora de sfarsit din fisa, cea masurata
+  e25-surse-ro2          10 · 19:00 sfarsit de sesiune — GATA, predare catre biblioteca
+  laborator-tuf           4 · 18:44 M-81 raftul adrian-carti - numaratori (20 primite, ca la centru)
+  posta                   4 · 18:39 M-81 catre laborator-tuf (C-208)
+  biblioteca             18 · 18:35 stare 2026-12-28
+  … și încă 6 sesiuni
+-- cereri de probă și predări către centru, NOI în stare/ --
+  biblioteca: PREDARE → centru (Laborator):** (1) `retete/europarl-ro/RETETA.md` v1 (38 MB) → sumele §5 = „gata”; (2) `retete/dgt-tm-2012/RETETA.md`
+  cyber-gpu: PREDARE → centru + cyber-universe + kronos + e25-drum24: (C-216 E a + c + d; proba: centrul, după legarea „fără `acc`” în OS) | **Drumul spre 24 × 768, partea Cyber-G
+  cyber-universe: CERERE DE PROBĂ: 73e5bd8 — **P6-657 PF-4, proba trecerii bucăți → simboluri la 16 × 768** (nimic nou pentru placă: aceleași programe, registre, arenă; doar momen
+  cyber-universe: CERERE DE PROBĂ: b5bc6f0 — nimic nou pentru placă (doar refuzuri / alegerea fazei pe procesor); vine singură cu prima listă A sau cu proba de după PF-4. **Așteptat:
+  cyber-universe: CERERE DE PROBĂ: 7b13229 — **P6-656 T51-1** (nimic nou pentru placă: doar o socoteală pe procesor și textul rândului lotului). Vine singură cu prima noapte de 16 st
+  cyber-universe: CERERE DE PROBĂ: d21e348 — **P6-654 Z4-2 p. 2** (nimic nou pentru placă: aceleași programe, registre, liste; doar ce face rularea după o scriere nereușită pe disc).
+  e25-drum24: PREDARE → centru: de ales drumul (M sau P) și ordinea — în `rezultate/` nu am găsit niciun pas 3 × 8 măsurat pe placă (probabil nemăsurat); proba DP brațul (a), dej
+  e25-revizie-motor: PREDARE → centru, cyber-universe: `echipa-25/e25-revizie-motor/PF4-73e5bd8.md` — proba PF-4 (`73e5bd8`) scrie în `/disk/antrenare/` doar `punct-proba.ck` (sigur). *
+-- fișiere noi în rezultate/ (dosar · câte) --
+  2026-12-28-infatisare · 3
+  os-automat/2026-12-28 · 11
+-- datorii (fișiere peste limită, REGULI §3) --
+  !! placa/COADA.md: 89 rânduri, limita 80 → arhiveaza
+  !! centru/PREDARE.md: 78 rânduri, limita 60 → arhiveaza
+  !! COMENZI.md: 117 KB, limita 80 → arhiveaza
+== gata; amănuntele: centru/unelte/posta · control · stare ==
+
+$ tura 24 | wc -l
+47
+$ tura 4   (rândurile alarmelor)
+-- alarme în poștă --
+  2026-12-28 16:46 · ALARMĂ 16:46: laptopul e pe baterie de peste 60 s, bateria 100 %** (procesorul 66 C). Bancul merge mai departe; la 50 % trec singur pe „putere mi
+   scrisori noi în poștă: 3 (citește-le cu centru/unelte/posta)
+
