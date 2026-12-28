@@ -1,4 +1,4 @@
-//! Teste pe fragmente inventate (niciun text din sursă).
+//! Teste pe fragmente inventate (niciun text din sursă; câteva denumiri scurte de tipul celor din acte).
 use dgt_tm::*;
 
 fn utf16(s: &str) -> Vec<u8> {
@@ -50,4 +50,26 @@ fn persoane_tm8() {
 
 fn alloc_s(i: usize) -> String {
     format!("Segmentul {}", i)
+}
+
+#[test]
+fn tabel_si_alfabet_tm10_tm11() {
+    assert!(tabel("Numele navei") && tabel("Articolul 202") && tabel("Lungime 150 mm ± 6 mm la 20") && !tabel("Lungime 150 mm ± 6 mm la 20 °C"));
+    assert!(!tabel("Adoptat la Bruxelles, 10 mai 2010.") && !tabel("Clasa 1.1.") && !tabel("se înlocuiește cu:"));
+    assert!(!tabel("Un segment destul de lung fără niciun punct la capăt"));
+    assert!(tabel("Un text (IGP)") && !tabel("text între ghilimele\u{201d}"));
+    assert!(alt_alfabet("GR-1 Πειραιάς") && alt_alfabet("«Фериботен комплекс» АД"));
+    assert!(!alt_alfabet("în greacă Ούζο și încă multe cuvinte românești aici") && !alt_alfabet("Jagnięcina podhalańska"));
+    let n = Numar::default();
+    assert!(n.json().contains("\"TM4_seg\": 0, \"TM11_seg_alfabet\": 0") && n.json().ends_with("\"cuv_raft\": 0}"));
+}
+
+#[test]
+fn jo_si_lipiri_tm4_tm12() {
+    assert!(de_scos("JO\u{a0}L\u{a0}1, 2.1.2012, p. 3.") && de_scos("JO L 2, 1.1.2000, p. 1.\u{201d}") && !de_scos("JOC de cuvinte, nu trimitere"));
+    assert_eq!(dezlipeste("articolul 185,având în vedere X"), (String::from("articolul 185, având în vedere X"), 1));
+    assert_eq!(dezlipeste("ceva [1];aditivii, [2],apoi"), (String::from("ceva [1]; aditivii, [2], apoi"), 2));
+    assert_eq!(dezlipeste("awot,ref și P1,măsurat; 2,4-D"), (String::from("awot,ref și P1,măsurat; 2,4-D"), 0));
+    assert_eq!(dezlipeste("deja , având în vedere"), (String::from("deja , având în vedere"), 0));
+    assert_eq!(dezlipeste("acord [2].Articolul 2 și [3].5 și 1.Ab"), (String::from("acord [2]. Articolul 2 și [3].5 și 1.Ab"), 1));
 }

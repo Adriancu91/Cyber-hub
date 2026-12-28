@@ -1,4 +1,4 @@
-//! `dgt_tm` — regulile TM1–TM8 ale rețetei `biblioteca/retete/dgt-tm-2012/RETETA.md` §3: partea română a memoriei de
+//! `dgt_tm` — regulile TM1–TM12 ale rețetei `biblioteca/retete/dgt-tm-2012/RETETA.md` §3: partea română a memoriei de
 //! traducere DGT-TM (fișiere TMX în UTF-16LE, un act pe fișier). Scris de sesiunea `biblioteca`, 28 dec 2026, după forma
 //! TMX descrisă de pagina JRC și văzută în fișiere. `no_std + alloc`; martorul: `retete/dgt-tm-2012/martor/tm_martor.py`.
 #![no_std]
@@ -88,9 +88,54 @@ pub fn segmente_ro(t: &str) -> Vec<String> {
     out
 }
 
-/// TM4: fără nicio literă, sau doar o trimitere la Jurnalul Oficial („JO L 196, 28.7.2011, p. 3.”).
+/// TM4: fără nicio literă, sau doar o trimitere la Jurnalul Oficial („JO L 196, 28.7.2011, p. 3.”; 0.3.0: și cu spațiul
+/// nedespărțitor U+00A0 după „JO”, cum apare în 129 de segmente ale ediției, și cu ghilimeaua de închidere a unei
+/// modificări după punct: „JO L 204, 11.8.2000, p. 1.”).
 pub fn de_scos(s: &str) -> bool {
-    !s.chars().any(litera) || (s.starts_with("JO ") && s.ends_with('.') && s.chars().count() < 60)
+    let jo = s.starts_with("JO ") || s.starts_with("JO\u{a0}");
+    !s.chars().any(litera) || (jo && (s.ends_with('.') || s.ends_with(".\u{201d}")) && s.chars().count() < 60)
+}
+
+/// TM12 (0.3.0): două bucăți lipite fără spațiu la cusătură — „…185,având în vedere”, „…[1];aditivii”, „[2].Articolul 2”
+/// — primesc un spațiu: după `,` sau `;` urmat de „având în vedere”, și după `],` / `];` / `].` urmat de o literă (după
+/// trimiterea la o notă). Nimic altceva (formulele tehnice ca „awot,ref” rămân). Întoarce textul și câte spații a pus.
+pub fn dezlipeste(s: &str) -> (String, u64) {
+    let c: Vec<char> = s.chars().collect();
+    let mut o = String::new();
+    let mut k = 0u64;
+    for i in 0..c.len() {
+        o.push(c[i]);
+        if matches!(c[i], ',' | ';' | '.') && i > 0 && i + 1 < c.len() && !matches!(c[i - 1], ' ' | '\u{a0}') {
+            let rest: String = c[i + 1..].iter().take(16).collect();
+            let lit = litera(c[i + 1]);
+            if (c[i] != '.' && rest.starts_with("având în vedere")) || (c[i - 1] == ']' && lit) {
+                o.push(' ');
+                k += 1;
+            }
+        }
+    }
+    (o, k)
+}
+
+/// TM10 (0.3.0): o celulă de tabel sau un titlu de rubrică — cel mult 8 cuvinte și fără semn de sfârșit de propoziție
+/// (`. ; : ? ! , ” "`) la capăt („Numele navei”, „acid elagic”, „Articolul 202”). Se scoate segmentul, nu actul.
+pub fn tabel(s: &str) -> bool {
+    cuvinte(s) <= 8 && !s.ends_with(['.', ';', ':', '?', '!', ',', '\u{201d}', '"'])
+}
+
+/// TM11 (0.3.0): alt alfabet — mai mult de 30 % din litere (cele numărate de `litera`) sunt după U+024F (greacă, chirilică
+/// ș.a.: denumiri de firme sau citate în limba lor). Se scoate segmentul.
+pub fn alt_alfabet(s: &str) -> bool {
+    let (mut l, mut a) = (0u64, 0u64);
+    for c in s.chars() {
+        if litera(c) {
+            l += 1;
+            if c as u32 > 0x24F {
+                a += 1;
+            }
+        }
+    }
+    a * 10 > l * 3
 }
 
 /// TM8 (0.2.0): un act cu o listă de persoane iese întreg (Î55 (3 b), ca DA4 la `dgt_acquis`, dar mai strâns: DA4 dădea
@@ -139,12 +184,13 @@ pub fn persoane(segs: &[String]) -> Option<&'static str> {
 /// Numărătorile, în ordinea din `numaratori.json`.
 #[derive(Default, Debug, Clone, PartialEq)]
 pub struct Numar {
-    pub v: [u64; 17],
+    pub v: [u64; 24],
 }
 
-pub const CHEI: [&str; 17] = [
-    "acte", "acte_cu_ro", "seg_ro", "cuv_ro", "TM3_acte_indreptare", "TM3_cuv", "TM8_acte_persoane", "TM8_cuv", "TM4_seg", "TM7_seg_ferite", "TM7_cuv",
-    "TM5_seg_dubluri", "TM5_cuv", "TM6_acte_scurte", "TM6_cuv", "acte_raft", "cuv_raft",
+pub const CHEI: [&str; 24] = [
+    "acte", "acte_cu_ro", "seg_ro", "cuv_ro", "TM3_acte_indreptare", "TM3_cuv", "TM8_acte_persoane", "TM8_cuv", "TM4_seg",
+    "TM11_seg_alfabet", "TM11_cuv", "TM10_seg_tabel", "TM10_cuv", "TM7_seg_ferite", "TM7_cuv", "TM12_spatii", "TM5_seg_dubluri", "TM5_cuv",
+    "TM9_acte_schelet", "TM9_cuv", "TM6_acte_scurte", "TM6_cuv", "acte_raft", "cuv_raft",
 ];
 
 impl Numar {

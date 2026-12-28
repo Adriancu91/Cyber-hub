@@ -3,7 +3,7 @@
 //! ```
 //! Fiecare dosar = o arhivă `Vol_2012_N.zip` desfăcută; fișierele `.tmx` în ordinea numelui. `--ferit`: `docs.jsonl` al
 //! raftului DGT-Acquis (paragrafele lui nu se mai iau, TM7). Ieșirea: `texte.jsonl`, `numaratori.json`. Cod 0; 1 la eroare.
-use dgt_tm::{cuvinte, de_scos, din_utf16le, json, persoane, rand_iesire, segmente_ro, virgula, Numar};
+use dgt_tm::{alt_alfabet, cuvinte, de_scos, dezlipeste, din_utf16le, json, persoane, rand_iesire, segmente_ro, tabel, virgula, Numar};
 use std::collections::HashSet;
 use std::io::{BufRead, BufReader, BufWriter, Write};
 
@@ -66,27 +66,57 @@ fn main() {
                 n.adauga("TM8_cuv", w);
                 continue;
             }
+            // TM4, TM11, TM10 pe segment; apoi TM7, TM12 și TM5. `inainte` = cuvintele după TM4/TM10/TM11 (TM9 le compară).
+            // O dublură (TM5) = un segment deja pus pe raft sau deja luat în acest act (0.3.0: doar actele păstrate intră
+            // în `vazute`, ca segmentele unui act scos de TM9 sau TM6 să nu scoată din actele următoare singura lor copie).
             let mut bune: Vec<String> = Vec::new();
+            let mut aici: HashSet<String> = HashSet::new();
+            let mut inainte = 0u64;
             for s in segs {
                 if de_scos(&s) {
                     n.adauga("TM4_seg", 1);
-                } else if ferit.contains(&s) {
+                    continue;
+                }
+                if alt_alfabet(&s) {
+                    n.adauga("TM11_seg_alfabet", 1);
+                    n.adauga("TM11_cuv", cuvinte(&s));
+                    continue;
+                }
+                if tabel(&s) {
+                    n.adauga("TM10_seg_tabel", 1);
+                    n.adauga("TM10_cuv", cuvinte(&s));
+                    continue;
+                }
+                inainte += cuvinte(&s);
+                if ferit.contains(&s) {
                     n.adauga("TM7_seg_ferite", 1);
                     n.adauga("TM7_cuv", cuvinte(&s));
-                } else if vazute.contains(&s) {
+                    continue;
+                }
+                // TM12 după TM7 (paragrafele DGT-Acquis se compară cum sunt), înainte de TM5.
+                let (s, k) = dezlipeste(&s);
+                n.adauga("TM12_spatii", k);
+                if vazute.contains(&s) || aici.contains(&s) {
                     n.adauga("TM5_seg_dubluri", 1);
                     n.adauga("TM5_cuv", cuvinte(&s));
                 } else {
-                    vazute.insert(s.clone());
+                    aici.insert(s.clone());
                     bune.push(s);
                 }
             }
             let w: u64 = bune.iter().map(|s| cuvinte(s)).sum();
+            // TM9: sub jumătate din cuvinte rămase după TM7 + TM5 → scheletul unei formule repetate; actul iese întreg.
+            if w * 2 < inainte {
+                n.adauga("TM9_acte_schelet", 1);
+                n.adauga("TM9_cuv", w);
+                continue;
+            }
             if w < 50 {
                 n.adauga("TM6_acte_scurte", 1);
                 n.adauga("TM6_cuv", w);
                 continue;
             }
+            vazute.extend(aici);
             n.adauga("acte_raft", 1);
             n.adauga("cuv_raft", w);
             writeln!(o, "{}", rand_iesire(&f[..f.len() - 4], &vol, w, &bune.join("\n"))).unwrap_or_else(|e| moare(&e.to_string()));

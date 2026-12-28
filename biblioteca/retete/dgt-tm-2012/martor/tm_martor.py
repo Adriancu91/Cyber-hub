@@ -1,7 +1,7 @@
 # Martorul Python al uneltei `dgt_tm` (rețeta `dgt-tm-2012`), sesiunea biblioteca, 28 dec 2026. Doar Python standard.
 # Folosire: python3 -I tm_martor.py <dosar-iesire> [--ferit docs.jsonl] <dosar_tmx_1> [<dosar_tmx_2> ...]
 # Fiecare dosar = o arhivă Vol_2012_N.zip desfăcută (`unzip -q`); fișierele .tmx în ordinea numelui (octeți).
-# Regulile TM1–TM8 (RETETA.md §3, §4b); albul, literele și cuvintele definite aici, la fel ca în Rust (fără funcțiile Unicode).
+# Regulile TM1–TM12 (RETETA.md §3, §4b, §4d); albul, literele și cuvintele definite aici, la fel ca în Rust (fără funcțiile Unicode).
 import json, os, sys
 
 SED = str.maketrans("şţŞŢ", "șțȘȚ")
@@ -69,8 +69,36 @@ def persoane(segs):
     return None
 
 
-def doar_trimitere(s):
-    return s.startswith("JO ") and s.endswith(".") and len(s) < 60
+# TM10 / TM11 (0.3.0, RETETA.md §4d): celula de tabel; alt alfabet (peste 30 % din litere după U+024F).
+FIN = (".", ";", ":", "?", "!", ",", "\u201d", '"')
+
+
+def tabel(s):
+    return cuvinte(s) <= 8 and not s.endswith(FIN)
+
+
+def alt_alfabet(s):
+    l = a = 0
+    for ch in s:
+        if litera(ch):
+            l += 1
+            if ord(ch) > 0x24F:
+                a += 1
+    return a * 10 > l * 3
+
+
+def doar_trimitere(s):  # 0.3.0: și „JO” + U+00A0, și „.”” la capăt
+    return (s.startswith("JO ") or s.startswith("JO\xa0")) and (s.endswith(".") or s.endswith(".\u201d")) and len(s) < 60
+
+
+def dezlipeste(s):  # TM12
+    o, k = [], 0
+    for i, ch in enumerate(s):
+        o.append(ch)
+        if ch in ",;." and 0 < i < len(s) - 1 and s[i - 1] not in " \xa0":
+            if (ch != "." and s[i + 1:i + 17].startswith("având în vedere")) or (s[i - 1] == "]" and litera(s[i + 1])):
+                o.append(" "); k += 1
+    return "".join(o), k
 
 
 def main():
@@ -83,8 +111,9 @@ def main():
                 ferit.add(p.strip(ALB).translate(SED))
     os.makedirs(ies, exist_ok=True)
     n = {"acte": 0, "acte_cu_ro": 0, "seg_ro": 0, "cuv_ro": 0, "TM3_acte_indreptare": 0, "TM3_cuv": 0,
-         "TM8_acte_persoane": 0, "TM8_cuv": 0, "TM4_seg": 0, "TM7_seg_ferite": 0, "TM7_cuv": 0, "TM5_seg_dubluri": 0, "TM5_cuv": 0, "TM6_acte_scurte": 0,
-         "TM6_cuv": 0, "acte_raft": 0, "cuv_raft": 0}
+         "TM8_acte_persoane": 0, "TM8_cuv": 0, "TM4_seg": 0, "TM11_seg_alfabet": 0, "TM11_cuv": 0, "TM10_seg_tabel": 0,
+         "TM10_cuv": 0, "TM7_seg_ferite": 0, "TM7_cuv": 0, "TM12_spatii": 0, "TM5_seg_dubluri": 0, "TM5_cuv": 0, "TM9_acte_schelet": 0, "TM9_cuv": 0,
+         "TM6_acte_scurte": 0, "TM6_cuv": 0, "acte_raft": 0, "cuv_raft": 0}
     vazute = set()
     with open(os.path.join(ies, "texte.jsonl"), "w", encoding="utf-8", newline="\n") as o:
         for d in a:
@@ -106,18 +135,27 @@ def main():
                 if persoane(segs):
                     n["TM8_acte_persoane"] += 1; n["TM8_cuv"] += w
                     continue
-                bune = []
+                bune, aici, inainte = [], set(), 0
                 for s in segs:
                     if not any(litera(ch) for ch in s) or doar_trimitere(s):
                         n["TM4_seg"] += 1; continue
+                    if alt_alfabet(s):
+                        n["TM11_seg_alfabet"] += 1; n["TM11_cuv"] += cuvinte(s); continue
+                    if tabel(s):
+                        n["TM10_seg_tabel"] += 1; n["TM10_cuv"] += cuvinte(s); continue
+                    inainte += cuvinte(s)
                     if s in ferit:
                         n["TM7_seg_ferite"] += 1; n["TM7_cuv"] += cuvinte(s); continue
-                    if s in vazute:
+                    s, k = dezlipeste(s); n["TM12_spatii"] += k
+                    if s in vazute or s in aici:
                         n["TM5_seg_dubluri"] += 1; n["TM5_cuv"] += cuvinte(s); continue
-                    vazute.add(s); bune.append(s)
+                    aici.add(s); bune.append(s)
                 w = sum(cuvinte(s) for s in bune)
+                if w * 2 < inainte:  # TM9: scheletul unei formule repetate
+                    n["TM9_acte_schelet"] += 1; n["TM9_cuv"] += w; continue
                 if w < 50:
                     n["TM6_acte_scurte"] += 1; n["TM6_cuv"] += w; continue
+                vazute |= aici
                 n["acte_raft"] += 1; n["cuv_raft"] += w
                 o.write(json.dumps({"id": nume[:-4], "vol": vol, "cuvinte": w, "text": "\n".join(bune)},
                                    ensure_ascii=False) + "\n")
