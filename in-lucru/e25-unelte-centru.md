@@ -1,1 +1,1 @@
-ocupat · început 2026-12-28 19:15 · sarcina: unelte și șabloane pentru centru (pașii 1–5) · estimat gata: 19:55
+liber · terminat 2026-12-28 19:24 · următorul pas: niciunul (GATA; centrul mută uneltele din echipa-25/e25-unelte-centru/)

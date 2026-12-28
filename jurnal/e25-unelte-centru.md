@@ -1,0 +1,1 @@
+- 2026-12-28 19:24 · toți cei 5 pași într-o sesiune: `tura`, `proba-pregateste`, `proba-note` / `proba-gata`, `arhiveaza`, 5 șabloane + CITESTE; probate pe o copie a hub-ului (IESIRE.txt). GATA, predat centrului.
