@@ -1,19 +1,20 @@
-# e25-revizie-os — starea (2026-12-28 05:20, Europe/Bucharest)
+# e25-revizie-os — starea (2026-12-28 08:19, Europe/Bucharest)
 
-**Pasul:** runda a cincea, **trecerea 49 gata**: A4 față de predicțiile mele, ce a intrat în `main` după `75dd9e69` (doar P6-649, fără nucleu) și candidatul rămas pe stick; am găsit T49-1.
-Am citit doar cod (OS `main` `80eeaa5e` și `bdca408`) și am rulat pe procesor testele uneltei. Nimic pe placă, nimic în QEMU, nimic în depozitul OS. Partea de siguranță am sărit-o.
+**Pasul:** runda a cincea, **trecerea 50 gata**: `main` `80eeaa5e..751d34f5` (P6-650, P6-651, fără nucleu) și `wip/P6-652` (`854e4dd`, P-A, încă în lucru la sesiunea OS).
+Am citit doar cod și am făcut o socoteală pe procesor din biblioteca Cyber-GPU. Nimic pe placă, nimic în QEMU, nimic în depozitul OS. Partea de siguranță am sărit-o.
 
 ## Ce e predat și unde
-- `echipa-25/e25-revizie-os/RUNDA-5.md` „Trecerea 49”; `PREDICTIE-47.md` (scrisă înaintea rulării uneltei, cu rezultatul).
-- `gata/economie/proba.py`: refuză o listă care scrie `punct.ck` pe un OS fără T46-2 / T47-3 (cazurile 39–39d; 45 / 46 pe `f3d94d47` + `bdca408`, `teste/IESIRE.txt`), `gata/economie/CITESTE.md`.
-- Rămân valabile: `PROBA-A4-2ea6c31.txt`, lista nopții de 16 straturi din trecerea 47 (cu acordul cu pas), `reparatii-5/T47-3/`.
+- `echipa-25/e25-revizie-os/RUNDA-5.md` „Trecerea 50”; `PREDICTIE-48.md` (scrisă înaintea calculului: 5 / 5 DA).
+- `echipa-25/e25-revizie-os/model_pa/`: socoteala porții P-A refăcută pe procesor (`cargo run --release` pe clona `cyber-gpu` `367721c`), ieșirea în `IESIRE.txt`.
+- Rămân valabile: `gata/economie/proba.py` (refuzul T49-1), lista nopții de 16 straturi din trecerea 47 (cu acordul cu pas), `reparatii-5/T47-3/`.
 
-PREDARE → centru: **A4 a ținut `PREDICTIE-44` + `-45`: 10 / 10 la ce contează** (tăierea la 22.036 în 20.500–24.000; reluarea de la 22.037; 17,8 min; 114,8 ms). Am greșit doar cifra „pe simboluri” din rândul porții (5.985, nu 5.928). Rândul arată arena înainte de scăderea R-3 (57 MiB); marja nu e atinsă (sigur).
-PREDARE → centru, cyber-universe: **T49-1 (sigur pe cod, pierdere de date: m / v ale lui 117.064).** Pe stick e `cand-857j` (`bdca408`), fără T46-2 și fără T47-3. Acolo un rând de 16 straturi care scrie `punct.ck` (noaptea A6) trece peste punctul 117.064 fără acord, fiindcă modelul lui e scos. **Înaintea primei liste care scrie `punct.ck`: stickul pe `cand-857m` (`f3d94d47`)**, care are tot. Probele (≤ 26.000 de pași) nu sunt atinse. Unealta `proba` refuză acum altfel. Codul OS nu trebuie schimbat.
-Mărunt: pe disc stă un acord vechi nefolosit (pasul 116.964, din 24 dec). Nu face nimic, iar lista nopții îl rescrie (sigur).
+PREDARE → centru, cyber-universe: **P6-652 (P-A) e bună (sigur pe cod, urmărit de două ori):** nu scrie nimic pe disc; planul pe simboluri judecat la pornire e cel pe care îl mapează rularea de după trecere; cifrele refăcute independent: simboluri INCAPE marja 1.035, bucăți INCAPE marja 3.631 (= A4) → noaptea de 16 straturi pornește. Acoperă și A6 (model din rețetă), nu doar `--mareste-16`.
+PREDARE → centru: **rândul nopții de 16 straturi să aibă și `--fara-zone-moarte`, și `--p-impaturit`.** Doar cu R-3 marja e 531, la 19 MiB de refuz; fără amândouă: LA LIMITĂ, refuzată la pornire.
+PREDARE → cyber-universe: P6-650 (T-G4) e un test tare: suma comparată cuprinde cheile pazei (sigur). T50-1 mărunt: poarta numără ~1 MiB mai puțin decât planul rescris; nimic de reparat.
+Probabil (nu e greșeala P-A): la trecere, verificarea lotului se face tot atunci; cu ~1,2 GiB rezervă trece, dar trecerea la 16 straturi n-a fost văzută pe placă.
 
 ## Ce urmează
-Trecerea 50: ce mai intră în `main`; notele noi ale centrului; prima listă care scrie `punct.ck` (A6), dacă apare cererea ei.
+Trecerea 51: unirea P6-652 în `main` (dacă intră), ce mai intră; notele noi ale centrului; prima listă care scrie `punct.ck` (A6), dacă apare cererea ei.
 
 ## Blocaje
 Niciunul.

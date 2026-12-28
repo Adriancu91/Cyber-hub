@@ -1,0 +1,8 @@
+[package]
+name = "pa"
+version = "0.1.0"
+edition = "2021"
+[dependencies]
+nvidia-ga104 = { path = "<clona cyber-gpu la 367721c>/crates/nvidia-ga104" }
+gpu-compute = { path = "<clona cyber-gpu la 367721c>/crates/gpu-compute" }
+[workspace]

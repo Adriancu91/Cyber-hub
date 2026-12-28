@@ -1007,3 +1007,28 @@ Am citit raportul A4 (`rezultate/2026-12-28-workstation-a4/REZULTAT.md` și rapo
 
 ### Primele 10, acum
 1. **T49-1** (stickul `cand-857j` fără T46-2 / T47-3; ocolit de unealtă, de schimbat stickul înaintea primei liste care scrie `punct.ck`) · 2. **T48-1** (ocolit de unealtă) · 3. **T47-3** (legat, neprobat pe placă) · 4. **R31-1** · 5. **R36-2** · apoi R6-1, R5-3, R5-2, SC-2, R6-2.
+
+## Trecerea 50 (2026-12-28 08:12–08:22) — `main` `80eeaa5e..751d34f5` (P6-650, P6-651) și `wip/P6-652` (`854e4dd`, P-A, încă `[~]` la sesiunea OS)
+
+Doar citire de cod și o socoteală pe procesor (`model_pa/`, biblioteca Cyber-GPU `367721c`); nimic în QEMU, nimic în depozitul OS. Predicția înainte: `PREDICTIE-48.md` (5 / 5 DA).
+
+### `main` după `80eeaa5e`
+- **P6-650 (T-G4)**: doar un scenariu nou în `tests/lungi.txt` + documente; nucleul neatins (sigur: `git diff --stat`). Scenariul e tare: suma comparată e a fișierului întreg al punctului, iar cheile pazei (`scara 8192` …) intră în fișier înainte de scriere (`gpu_i14.rs` r. 21427 `ck.meta.push`, apoi r. 21432 `save_with`; suma din r. 21438). O reluare care ar uita cheile (S înapoi la 16.384) ar da altă sumă → `NU`, chiar dacă greutățile ar ieși la fel (sigur, urmărit de două ori). Rularea tăiată nu strică martorul: își scrie suma doar la ultimul pas (r. 21437), iar ea se oprește după pasul 2.
+- **P6-651**: navigatorul (`js/vm.rs`); nu e în zonele mele. Nimic pentru placă.
+
+### `wip/P6-652` — P-A, poarta fazei pe bucăți judecă și faza pe simboluri de după trecere
+- **(1) Nu scrie nimic pe disc** (sigur): diferența atinge doar poarta din `train_513_resident` (planul pe simboluri e construit în memoria procesorului și aruncat, r. 16342–16374); niciun apel de fișiere; refuzul e `return Ok(false)` înainte de orice mapare (r. 16367, 16388). `/disk/antrenare/` neatins pe orice drum nou.
+- **(2) Planul de simboluri e cel pe care îl va mapa rularea de după trecere** (sigur, urmărit de două ori): aceleași rescrieri (`rewrite`, r. 16133; toate opțiunile ei sunt cuvinte globale ale rândului, nu țin de fază), R-3 (`dead_on = dead_req`, r. 16031, la fel pe ambele faze), R-8 cerut (`fold_req`; pe bucăți e oprit doar prin `fold_on`, r. 16058, iar rularea pe simboluri are `fold_on = fold_req`), același lot și `acc_n`, T = `ctx` = 512 (= `tl` al rulării pe simboluri pe placă). Ce scade poarta (R-3, R-8) depinde doar de formă, nu de simboluri (`train_step.rs` `with_dead_zones_out` / `with_folded_p`), deci zerourile din P-A dau aceleași cifre.
+- **(3) Cifrele refăcute independent** (`model_pa/IESIRE.txt`): simboluri 5.985 − 228 − 504 = 5.253 MiB, total 6.182, **INCAPE marja 1.035**; bucăți 2.656, total 3.586, **INCAPE marja 3.631** (= A4 pe placă). Cea mai rea: simboluri → noaptea pornește. Fără R-8: marja **531** (la 19 MiB de pragul LA LIMITĂ de 512); fără R-3 și R-8: **303 → LA LIMITĂ → noaptea refuzată la pornire** (exact ce vrea P-A).
+- **(4) Acoperă și A6** (sigur): poarta rulează pe `grow_on || recipe_shape` (r. 16303), deci și pe un model de 16 straturi din rețeta pachetului (B2), nu doar cu `--mareste-16`. QEMU vede doar ramura `--mareste-16` (în SIMULARE construiește planul de placă și doar raportează).
+- **(5) Ce nu acoperă P-A** (probabil, nu e greșeală a ei): verificarea lotului (`batch_fits`, r. 15560–15598) a rulării pe simboluri se face tot la trecere, cu planul întreg (fără R-3 / R-8, fără `acc`): ~5.986 + 256 MiB rezervă față de cea mai lungă bucată liberă; la liberul de 7.474 trece cu ~1,2 GiB. Ar cădea doar dacă faza pe bucăți lasă VRAM fărâmițat — iar atunci rularea trece pe lotul 2, nu se oprește. Trecerea la 16 straturi n-a fost văzută pe placă (A3: „prima dată o vede noaptea însăși”).
+
+### T50-1 (mărunt, sigur pe calcul) — poarta numără arena planului curat, nu a celui rescris
+- Planul după rescrierile drumului rapid are 5.986 MiB, bugetul `model_mare::budget` numără 5.985 (`Plan::new_tiles3` fără rescrieri); după R-3 / R-8: real 5.254, poarta 5.253. Marja e mai mare cu ~1 MiB decât cea adevărată. Era și înainte (P6-632); la marja 1.035 nu contează. Nimic de reparat; de știut la PF-1 (marja 1.035 ± 40 o cuprinde).
+
+### Pentru centru
+- **Rândul nopții de 16 straturi trebuie să aibă și `--fara-zone-moarte`, și `--p-impaturit`**: doar cu R-3 marja e 531, la 19 MiB de refuz; dacă liberul măsurat în noaptea aceea e mai mic cu 20 MiB decât 7.474, P-A o refuză la pornire (bine că la pornire, dar noaptea nu rulează).
+- P6-652 e încă `[~]` (QEMU-ul lung al sesiunii OS rulează); când intră în `main`, citesc unirea.
+
+### Primele 10, acum
+1. **T49-1** (stickul pe `cand-857m` înaintea primei liste care scrie `punct.ck`) · 2. **T48-1** · 3. **T47-3** (legat, neprobat pe placă) · 4. **R31-1** · 5. **R36-2** · apoi R6-1, R5-3, R5-2, SC-2, R6-2. (T50-1 e mărunt, nu intră.)

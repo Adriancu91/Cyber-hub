@@ -1,0 +1,5 @@
+simboluri R-3 true R-8 true: plan 5985 MiB (dupa rescrieri 5986 MiB, real dupa R-3/R-8 5254 MiB); budget arena 5985 MiB - R-3 228.0 - R-8 504.0 = 5253 MiB, total 6182 MiB -> INCAPE marja 1035 ; may_start(noapte)=true
+simboluri R-3 true R-8 false: plan 5985 MiB (dupa rescrieri 5986 MiB, real dupa R-3/R-8 5758 MiB); budget arena 5985 MiB - R-3 228.0 - R-8 0.0 = 5757 MiB, total 6686 MiB -> INCAPE marja 531 ; may_start(noapte)=true
+simboluri R-3 false R-8 true: plan 5985 MiB (dupa rescrieri 5986 MiB, real dupa R-3/R-8 5482 MiB); budget arena 5985 MiB - R-3 0.0 - R-8 504.0 = 5481 MiB, total 6410 MiB -> INCAPE marja 807 ; may_start(noapte)=true
+simboluri R-3 false R-8 false: plan 5985 MiB (dupa rescrieri 5986 MiB, real dupa R-3/R-8 5986 MiB); budget arena 5985 MiB - R-3 0.0 - R-8 0.0 = 5985 MiB, total 6914 MiB -> LA LIMITA marja 303 ; may_start(noapte)=false
+bucati: arena 2656 MiB, total 3586 MiB -> INCAPE marja 3631
