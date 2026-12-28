@@ -227,3 +227,103 @@ condițiile. Eu am citit aceleași două pagini ale Curții și confirm:
      (numele persoanelor fizice; documentele oprite în `robots.txt` rămân afară).
 - **Seria C a Jurnalului Oficial:** de acord — e deja în DGT-Acquis (`CATALOG.md` 9.3, care scrie seriile L, LM, C,
   CA, CE, mai 2004 – dec 2011); rămâne doar 2012 (Î69). Nimic nou.
+
+---
+
+## Fișa 7 — Texte religioase și clasice în română, sigur în domeniul public (ediții vechi)
+
+**Pe scurt: în afara Wikisource n-am găsit niciun text religios vechi, în română, care să fie și text (nu poză), și
+sigur liber.** Tot ce circulă ca „Biblie românească liberă” pe internet e ediția Cornilescu, care **nu** trece regula
+noastră. Rezultat negativ, dar închide o căutare.
+
+### 7.1 Ce avem deja (nu se reface)
+- **Biblia de la București (1688)** — în Wikisource, pe raft (`CATALOG.md` 11.6; 846.082 de cuvinte).
+- **UD Nonstandard / UAIC-RoDia** (`CATALOG.md` 1.6 și 11.4, „de verificat”) — am citit README-ul din depozit
+  (`raw.githubusercontent.com/UniversalDependencies/UD_Romanian-Nonstandard/master/README.md`), ca să ajut verificarea:
+  cuprinde **Noul Testament de la Bălgrad (1648) întreg**, Psaltirea în versuri a lui Dosoftei (1673), Floarea darurilor
+  (1592), Letopisețul lui Neculce (1743), Legiuirea Caragea (1818), balade și folclor din România și R. Moldova.
+  **Două lucruri de știut:** (a) textul din 1648 a fost trecut din chirilice în litere latine cu **un program de citit
+  literele** făcut la Chișinău, apoi revăzut de oameni (scrie în README) — nu e text făcut de un model, dar e bine de
+  spus în fișa raftului; (b) unele izvoare sunt **ediții moderne**: Neculce după ediția din 1982, Floarea darurilor
+  după o ediție din 1996, baladele după antologia din 1964, folclor după culegeri din 1962 și 1998. Operele sunt vechi
+  (și folclorul nu are drept de autor), dar munca editorului modern poate avea drepturi (ediție critică) → **de
+  întrebat centrul** dacă licența CC BY-SA 4.0 pusă pe corpus ne ajunge pentru aceste părți. Noul Testament 1648,
+  Dosoftei și Legiuirea Caragea (tipărituri vechi) nu au problema asta.
+
+### 7.2 Biblia Cornilescu (1921 / 1924) — **nu trece**
+- **Unde apare ca „liberă”:** `ebible.org/find/details.php?id=ron1924` (citit) o dă „public domain”, dar într-o formă
+  ciudată: **cu litere chirilice** (transliterare făcută de un program, pentru cititorii din stânga Nistrului);
+  CrossWire o are ca modulul „RomCor” (`crosswire.org/sword/modules/ModDisp.jsp?modType=Bibles`, citit);
+  corpusul paralel `christos-c/bible-corpus` (README citit) e făcut din Biblii adunate de pe internet.
+- **De ce nu:** regula noastră cere autorul **și traducătorul** morți de peste 70 de ani (`NU-SE-POATE.md`, la Biblia
+  1982). Dumitru Cornilescu a murit în 1975 (din ce știu eu, **necitit azi** într-o sursă — de verificat) → liberă abia
+  din 2046. Eticheta „public domain” de pe site-urile americane privește legea de acolo, nu a noastră.
+
+### 7.3 Traduceri noi puse „în domeniul public” de autorii lor — **nu trec**
+- **„Biblia Liberă”** (`ebible.org/find/details.php?id=ronbl` și pagina ei de drepturi, citite): Noul Testament, dat
+  „Public Domain” chiar de cei care îl fac. Dar: e o **ciornă** („Aceasta este o schiță de traducere”), modulul poartă
+  anul 2022, ultima schimbare e din 8 dec 2026 → **după tăietura noastră din 2022**, iar felul în care e tradusă (de
+  oameni? cu ajutorul unui program?) nu e scris nicăieri. **Nu trece.**
+- **„Biblia Traducerea Fidelă”** (`…details.php?id=ronbtf`, citit): „Copyright © 2015” al traducătorului → nu.
+- `ebible.org/robots.txt` (citit): oprește doar un robot anume; `crosswire.org/robots.txt`: pauză de 30 s, oprite
+  dosarele cu modulele brute.
+
+### 7.4 Edițiile vechi care ar trece, dar există doar ca poze
+- Biblia de la Blaj (1795), Biblia lui Șaguna (1856–1858), Biblia de la Iași / „britanică” (1874, cu revizuirile ei),
+  Biblia Sinodului (1914), Cazania lui Varlaam (1643), Coresi: **n-am găsit pentru niciuna un text electronic liber** —
+  căutările mele (două, azi) au dat doar studii despre ele și scanări. Dacă există transcrieri, sunt în ediții
+  academice moderne (cu drepturile editorului) sau în Wikisource (pe care îl aveți întreg pe TUF: acolo se vede
+  repede ce texte religioase mai sunt pe lângă Biblia 1688 — eu n-am putut număra, vezi 8.5).
+- **Verdict:** nimic de adus. Drumul cinstit ar fi transcrierea din scanări de către oameni — nu e treaba noastră.
+
+### 7.5 Clasici în traduceri vechi
+- Traducerile lui Coșbuc († 1918: Divina Comedie, Eneida, Odiseea), ale lui Eminescu, Caragiale, St. O. Iosif († 1913)
+  trec regula și sunt, câte sunt, în Wikisource. În afara lui n-am găsit nicio colecție cu text și licență scrisă.
+  Traducerile cunoscute de mai târziu (Murnu † 1957, Galaction † 1961, Stăniloae † 1993 — ani din memoria mea,
+  **necitiți azi**) nu trec încă.
+
+---
+
+## Fișa 8 — Alte proiecte Wikimedia în română, neluate încă
+
+Regulile sunt cele deja citite de `biblioteca` (`dumps.wikimedia.org/legal.html`: CC BY-SA 4.0 + GFDL). Eu am citit azi
+lista proiectelor (`dumps.wikimedia.org/backup-index.html`) și fișele de stare ale arhivelor din 1 dec 2026
+(`…/<proiect>/20261201/dumpstatus.json`). Mărimile sunt SCRISE DE SURSĂ (octeții arhivei `pages-articles`, comprimat).
+
+### 8.1 Ce mai există cu „ro” în nume și nu e în catalog
+| proiectul | ce e | arhiva | verdict |
+|---|---|---|---|
+| `roa_rupwiki` | Wikipedia în **aromână** (armânește) | 1.586.171 o. | **nu e română**: alt grai, altă scriere; doar dacă centrul vrea aromâna pe un raft separat (lângă UD ArT). Mică: SOCOTIT sub 1 milion de cuvinte |
+| `roa_rupwiktionary` | Wikționar în aromână | 193.788 o. | la fel; foarte mic |
+| `romdwikimedia` | site-ul asociației Wikimedia din R. Moldova | 48.906 o. | în română, dar neînsemnat (câteva pagini de organizare) → nu merită |
+| `roa_tarawiki` | Wikipedia în dialectul tarantin (Italia) | — | **nu e română** (numele înșală) |
+| `rowikinews` (închis) | Wikiștiri | — | deja în catalog (3.3) |
+- **Wikiversity, Wikispecies, Wikifunctions în română nu există** ca proiecte separate (în listă nu apar).
+- Wikipedia „moldovenească” cu chirilice (`mo`) nu mai apare în listă (`moswiki` din listă e altă limbă, mossi).
+
+### 8.2 Ce mai e de luat **din arhivele pe care le aveți deja** (cel mai ieftin câștig al fișei)
+- Arhiva `rowiki-20261201-pages-articles` are, pe lângă articole, **paginile proiectului** (catalogul spune asta la
+  regulile Wikimedia). Pe rafturi sunt articolele, Oracolul și Cafeneaua. **Neluate:** paginile „Ajutor:” (ghiduri pas
+  cu pas scrise de voluntari), restul spațiului „Wikipedia:” (politici, îndrumare, manual de stil — text explicativ
+  îngrijit), „Portal:” și „Proiect:”. Sunt scrise de oameni, CC BY-SA, **deja pe TUF**: costul e doar un filtru pe
+  spațiul de nume. Mărimea n-o pot măsura de aici (n-am voie să aduc arhiva) → **de măsurat pe TUF**; SOCOTIT de
+  mine, fără probă: câteva milioane de cuvinte, cu multe pagini tehnice de scos.
+- Arhiva `rowikisource`: paginile „Autor:” și „Index:” — puțin text, nu merită.
+- Fișa de stare a `rowiki` arată și arhiva `metacurrent` (1.038.715.508 o.), aceeași cifră ca în catalog la 2.2 —
+  discuțiile articolelor rămân cum le-a hotărât centrul (Î8), nimic nou.
+
+### 8.3 Text românesc în proiectele cu multe limbi — **nu merită**
+- **Wikidata** (CC0): etichetele și descrierile în română sunt frânturi de 2–5 cuvinte, cele mai multe puse de
+  roboți → nu e „text scris de oameni” în sensul nostru.
+- **Meta-Wiki, MediaWiki.org, Commons:** au pagini traduse în română de voluntari, dar împrăștiate în arhive de mulți
+  GB cu toate limbile; câștigul ar fi mic și greu de despărțit → nu.
+- **Incubator:** n-am citit nimic (fără timp); nu-l trec.
+
+### 8.4 Verdict (fișa 8)
+- **Trece și e gratis:** paginile „Ajutor:” și „Wikipedia:” din arhiva `rowiki` aflată deja pe TUF (de măsurat acolo).
+- **De întrebat:** aromâna (`roa_rupwiki`) — doar dacă se vrea.
+- Restul: nimic.
+
+### 8.5 O greșeală de-a mea, de știut
+Am cerut o pagină de categorie de pe `ro.wikisource.org` și am primit **429 „Too many requests”** (adresa din cloud
+e împărțită cu alții). M-am oprit și n-am mai cerut nimic de pe site-urile Wikimedia în afara serverului de arhive.
