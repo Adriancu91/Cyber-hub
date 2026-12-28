@@ -21,3 +21,4 @@ De adăugat la fiecare citire: câți cititori au mers și jetoanele lor (din `l
 - 28 dec 19:08 (poza lui Adrian): toate modelele 60 %, doar Fable 46 %, resetare 20:00. Adrian 19:11: „Accelerează la maxim … pornește mai multe sesiuni repede”.
 - 28 dec 19:28 (poza lui Adrian): toate modelele 62 %, doar Fable 49 %, resetare 20:00. Adrian 19:29: „Profită acum să economisim mai târziu / Lucrează și pregătește în avans”.
 - **28 dec 20:03 (poza lui Adrian), SĂPTĂMÂNĂ NOUĂ:** toate modelele 0 %, resetare luni 20:00; rândul „doar Fable” nu mai apare în poză. Săptămâna trecută s-a închis la 62 % / Fable 49 % (19:28) + ultima jumătate de oră cu ~16 sesiuni.
+- 28 dec 20:04 (a doua poză): rândul „doar Fable” există, era doar strâns: toate modelele 0 %, doar Fable 0 %, resetare luni 20:00.
