@@ -44,3 +44,5 @@ Câte pagini aduce Adrian (pragul lui Kronos: ~200 de pagini, ~100 de fișiere).
 
 ## Mai târziu
 Upgrade de hardware: discuție după ~o lună de antrenamente (începutul lui februarie). De știut de pe acum: sursa stației (950 W) nu are cabluri libere pentru încă o placă.
+
+- **28 dec 19:10 — PF-4 pe placă: trecerea bucăți → simboluri la 16 × 768 a mers** (`rezultate/2026-12-28-workstation-pf4/REZULTAT.md`; toate cifrele prezise ținute; verdictul îl scrie Cyber-GPU). Din partea A rămân: A5 / A6 (vin cu primul model de 16 straturi și cu pachetul lui Kronos) și candidatul cu toate reparațiile pe stick.
