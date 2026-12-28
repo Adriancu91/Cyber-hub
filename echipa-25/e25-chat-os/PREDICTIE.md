@@ -23,3 +23,12 @@ Proba pe procesor (`proba/t_raspuns.rs`: funcțiile `answer_text`, `answer_ended
 6. Fișierul scos (diff 01) cu un răspuns pe 3 rânduri e citit de `compara_chat` ca o singură pereche cu tot răspunsul: **probabil DA**.
 7. Construirea `kronos` cu diff-urile 01 + 02: **probabil DA**; posibil o eroare de împrumut la funcția dintre simboluri (fereastra), de reparat.
 Praguri: 1–5 trebuie să treacă toate; 6 e de știut, nu prag. Oprirea din Esc și numărătoarea pe rândul de jos NU se pot proba aici (țin de fereastră): rămân pentru QEMU.
+
+## Diff 03 — alegerea modelului din fereastră (2026-12-28 19:39, înainte de prima rulare a probei)
+Proba pe procesor (`proba/t_modele.rs`: `list_names`, `model_list`, `model_history`, `default_model` luate din fișierul schimbat, peste dosare în memorie). Ce cred că iese:
+1. Lista are modelele din dosarul în folosință, din `/disk/kronos`, `/usb/kronos` și din fiecare dosar de sub `/disk/antrenare` (modelul nopții 2), fără dubluri: **DA**.
+2. `default_model` alege tot `kronos_513_q8_0.kgr` → `_477` → `_459` → primul `.kgr`, la fel ca înainte, și cu modele antrenate pe disc: **DA** (funcția nu e atinsă).
+3. Fără niciun model pe disc: listă goală, fără eroare: **DA**.
+4. Istoricul unui model ales din listă are numele modelului (`conversatie-<model>.txt`): **DA**.
+5. Construirea `kronos` cu 01 + 02 + 03: **probabil DA**, cu 1–2 erori de împrumut de reparat la prima încercare.
+Praguri: 1–4 trebuie să treacă. Lista desenată, tastele (Ctrl+L, Sus / Jos, Enter) și pornirea ferestrei noi NU se pot proba aici: rămân pentru QEMU.

@@ -91,3 +91,31 @@ TRECE 8. citit dupa FORMA.md: aceleasi perechi ca in istoric — 3 perechi citit
 TRECE 9. toate numele luate: se opreste cu eroare — Err("sunt deja 10000 fisiere /usb/kronos/conversatie-scoasa-N.txt; muta-le sau sterge din ele")
 TOATE TREC
 cod de iesire: 0
+
+==================================================================================================================
+DOVADA — diff 03 (alegerea modelului din fereastra). SIMULARE pe procesor + construire; fara fereastra, fara model, nimic in OS / QEMU / pe placa.
+Data: 2026-12-28 19:40 (Bucuresti). OS: cyber-universe main e34476c + diff 01 + diff 02; un singur fisier schimbat: user/src/bin/kronos.rs.
+
+== 1. git apply pe o copie curata, in ordine ==
+01, 02, 03 in ordine pe e34476c: se aplica; fisierul rezultat e cel construit (cmp)
+
+== 2. construirea: cd user && cargo build --release --bin kronos (rustc 1.103.0-nightly (69d1f356e 2026-12-27)) ==
+cod de iesire: 0
+    Finished `release` profile [optimized] target(s) in 10.23s
+avertismente: 0
+
+== 3. proba pe procesor: python3 proba/ia-functiile.py <OS>/user/src/bin/kronos.rs luat.rs TRAINED_DIR list_names model_list model_file model_history default_model && rustc -O --edition 2021 t_modele.rs && ./t_modele ==
+TRECE 1. lista: dosarul in folosinta, /disk/kronos, /usb/kronos, modelele antrenate; fara dubluri — ["/usb/kronos/kronos_477_q8_0.kgr", "/usb/kronos/kronos_513_q8_0.kgr", "/disk/kronos/kronos_513_q8_0.kgr", "/disk/antrenare/punct-513/model_513_pas_117064.kgr"]
+TRECE 2. modelul implicit: 513, apoi 477, apoi primul .kgr; niciodata unul antrenat ales singur — Some("/usb/kronos/kronos_513_q8_0.kgr") / Some("/usb/kronos/kronos_477_q8_0.kgr") / Some("/usb/kronos/b.kgr") / None
+TRECE 3. niciun model / niciun dosar: lista goala — 0 si 0 modele
+TRECE 4. istoricul unui model ales: conversatie-<model>.txt — /usb/kronos/conversatie-model_513_pas_117064.txt ; /disk/kronos/conversatie-A.txt
+TRECE 5. 2000 de puncte intr-un dosar: nume intregi, cate incap in 16 KiB — 655 din 2000 in lista (restul nu se vad)
+TOATE TREC
+cod de iesire: 0
+
+== 4. ordinea implicita: functia default_model, comparata ca text ==
+default_model la e34476c si dupa 01+02+03: ACEEASI functie, la octet (1081 octeti)
+
+== 5. probele diff-urilor 01 si 02 rulate din nou pe fisierul cu 01 + 02 + 03 ==
+TOATE TREC
+TOATE TREC

@@ -8,7 +8,7 @@ Tot ce e aici e **SIMULARE pe procesor** (un disc în memorie) + construirea pro
 |---|---|---|---|
 | `diff/01-scoate-discutia.diff` | Toată discuția într-un fișier text nou, cu o tastă (Ctrl+S în fereastră) sau o comandă (`kronos --scoate`) | `proba/t_scoate.rs`: 9 / 9 trec; `git apply --check` trece; `cargo build --release --bin kronos` fără avertismente; fișierul scos e citit de `compara_chat` (3 perechi, 3 lăsate) | gata de revizie |
 | `diff/02-raspuns-lung.diff` (peste 01) | În fereastră: răspuns de până la 128 de simboluri (sau `--n`), pe cel mult 8 rânduri, oprit din Esc; numărătoarea simbolurilor pe rândul de jos | `proba/t_raspuns.rs`: 6 / 6 trec; proba lui 01 rulată din nou: 9 / 9; 01 apoi 02 se aplică pe `e34476c`; construire fără avertismente. **Esc și rândul de jos: neprobate** (țin de fereastră → QEMU) | gata de revizie |
-| 03 — alegerea modelului din fereastră | — | — | neînceput |
+| `diff/03-alege-modelul.diff` (peste 02) | Ctrl+L în fereastră: lista modelelor de pe disc și de pe stick, cu cele antrenate în OS; Sus / Jos, Enter deschide fereastra cu modelul ales | `proba/t_modele.rs`: 5 / 5 trec; `default_model` e la octet aceeași; probele 01 și 02 rulate din nou trec; 01, 02, 03 se aplică în ordine; construire fără avertismente. **Lista desenată, tastele și fereastra nouă: neprobate** (→ QEMU) | gata de revizie |
 | 04… — C215-2, -3, -5, -6 | — | — | neîncepute (C215-2 și -3 au deja `e25-revizie-os/reparatii-5/C215/reparatie.diff`, față de `c8d2cb75`) |
 
 ## Diff 01 — scoaterea discuției într-un fișier (Adrian, 28 dec 19:07)
@@ -95,3 +95,47 @@ istoricului pentru răspunsurile de un rând, „Sterge conversatia”, rezumatu
   acelui răspuns (înainte era sărit). Istoricul scris de program are mereu linia goală.
 - Un răspuns tăiat la buget în mijlocul cuvântului `Intrebare` (de pildă `Intreb`) rămâne ca ultim rând. Rar; nereparat.
 - `compara_chat` lipește rândurile unui răspuns cu un spațiu (regula N din `FORMA.md`): perechea e una singură (DOVADA, 4).
+
+## Diff 03 — alegerea modelului din fereastră (C215-9, punctul 7 din `docs/CHAT_KRONOS.md`)
+
+**Ce schimbă.**
+- **Ctrl+L** în fereastra de chat deschide lista modelelor (`.kgr`) găsite în: dosarul în folosință, `/disk/kronos`,
+  `/usb/kronos` și fiecare dosar de sub `/disk/antrenare/` (modelele antrenate în OS, de pildă cel al nopții 2). Fiecare
+  fișier o singură dată; cel în folosință e marcat „(in folosinta)”. **Sus / Jos** aleg, **Enter** deschide, **Esc** = înapoi.
+- **Enter pe alt model:** programul pornește o fereastră nouă cu modelul ales și o închide pe aceasta. Pornirea se face cu
+  un singur cuvânt, `--fereastra=<model>` (formă nouă, ca `--rezuma=<fișier>`), fiindcă OS-ul dă unui program pornit de
+  alt program un singur argument. Tot drumul de încărcare (suma, verificările, mesajele) e cel de azi, neatins.
+- **Istoric pe model:** un model ales din listă își ține discuția în `<dosar>/conversatie-<numele modelului>.txt`, ca
+  schimburile unui model să nu intre în promptul altuia și să nu apară ca ale lui (a doua jumătate din C215-9). Dacă
+  modelul ales e chiar cel implicit, fereastra se deschide ca din lansator (`--fereastra`, istoricul obișnuit).
+- **Antetul:** un model fără sumă publicată (antrenat în OS) apare cu numele fișierului, nu „model necunoscut”.
+
+**Ordinea implicită: neschimbată.** `default_model` (513 → 477 → 459 → primul `.kgr` din dosar) nu e atinsă: e la octet
+aceeași înainte și după (DOVADA, diff 03, punctul 4). Lansatorul `kronos-chat` deschide același model ca azi. Un model
+antrenat nu e ales niciodată singur (proba, cazul 2).
+
+**Ce NU atinge.** `kronos-chat.rs`, `--model`, `--dosar`, `--conversatie`, `--intreaba`, încărcarea și verificarea
+modelului, promptul. Nimic din placă sau antrenare (dosarul `/disk/antrenare` e doar citit, ca listă de nume).
+
+**Ce nu am putut proba (QEMU, sesiunea OS).**
+- Că fereastra primește Ctrl+L și săgețile (`KEY_UP` / `KEY_DOWN`); desenul listei (18 rânduri pe ecran, lista se mișcă
+  odată cu alegerea); pornirea ferestrei noi cu `spawn_with` și închiderea celei vechi. **Citit o dată, nerulat.**
+- Că programul are voie să citească numele din `/disk/antrenare` (drepturile de dosare ale lui `kronos`): **neverificat**.
+  Dacă nu are voie, lista arată doar modelele din dosarele Kronos (fără eroare).
+- Caz propus pentru `kronos-fereastra`: două modele mici în `/disk/kronos`, Ctrl+L → rândul din jurnal „lista de modele:
+  2 gasite”; Jos, Enter → „model ales din lista: …”, apoi fereastra nouă scrie „fereastra de conversatie cu …” și
+  istoricul `conversatie-<model>.txt`.
+
+**De știut.**
+- Fereastra nouă pornește cu setările obișnuite: un `--istoric`, `--dosar` sau `--n` dat ferestrei vechi nu se duce mai
+  departe (un singur argument la pornire). Din lansator nu se dau oricum.
+- Un dosar cu foarte multe puncte de antrenare: lista ține câte nume încap în 16 KiB (proba, cazul 5: 655 din 2.000);
+  restul nu se văd. Cazul 5 a fost adăugat la scrierea probei, înainte de prima rulare (nu era în predicție).
+- Un model F32 mare (16 straturi, ~0,5 GiB) se încarcă la fel ca din `--model`: durata și memoria nu sunt măsurate aici.
+- `sursa` din fișierul modelului nu e încă arătată în antet (C215-9 o cere): rămâne de făcut.
+
+## Ce a rămas nefăcut din sarcină (pasul 4)
+C215-2, C215-3, C215-5, C215-6 ca diff-uri separate: **nefăcute** (timpul). C215-2 și C215-3 există în
+`e25-revizie-os/reparatii-5/C215/reparatie.diff` (față de `c8d2cb75`; ating alte rânduri decât diff-urile de aici, dar
+nu am verificat că se aplică peste ele). Din C215-6, diff-ul 02 face oprirea din Esc și numărătoarea; răspunsul arătat
+cuvânt cu cuvânt în bulă nu e făcut. C215-5 (istoricul recitit la fiecare tastă) nu e atins.

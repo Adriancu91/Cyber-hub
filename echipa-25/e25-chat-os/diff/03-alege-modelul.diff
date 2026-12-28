@@ -1,0 +1,219 @@
+diff --git a/user/src/bin/kronos.rs b/user/src/bin/kronos.rs
+index 44ba14e..30228bc 100644
+--- a/user/src/bin/kronos.rs
++++ b/user/src/bin/kronos.rs
+@@ -47,6 +47,12 @@
+ //! `--n` is not given) and `ANSWER_LINES` lines, to the first empty line or to a line that begins a new exchange; Esc stops
+ //! it and keeps what was written. In the history the lines of an answer stay right under its `Raspuns:` line.
+ //!
++//! Ctrl+L in the window (hub `echipa-25/e25-chat-os`, diff 03): the list of the models on the disks (`model_list`: the
++//! folder in use, `/disk/kronos`, `/usb/kronos` and the folders of the models trained in the OS, `/disk/antrenare/*/`);
++//! Up / Down and Enter open a new window with the chosen model (`--fereastra=<model>`, one argument, as the launcher can
++//! give) and close this one. A model chosen this way keeps its own history, `<dosar>/conversatie-<model>.txt`. The model
++//! taken when nothing is chosen (`default_model`) is the same as before.
++//!
+ //! `--scoate` (hub `echipa-25/e25-chat-os`, diff 01): the whole conversation written to a new text file next to the
+ //! history, `<istoric>-scoasa-N.txt`: `Întrebare: …` / `Răspuns: …` pairs with an empty line between (the form read by
+ //! the hub's `compara_chat`). No model is loaded and the history is only read. In the window: Ctrl+S.
+@@ -355,6 +361,59 @@ fn default_model(dir: &str) -> Option<(String, String)> {
+     Some((alloc::format!("{}/{}", dir.trim_end_matches('/'), name), why))
+ }
+ 
++/// The names in a folder, as `list` gives them ('/' after folders); empty if it can not be read.
++fn list_names(dir: &str) -> Vec<String> {
++    let mut buf = alloc::vec![0u8; 16 * 1024];
++    let n = cyber_user::list(dir, &mut buf);
++    if n <= 0 {
++        return Vec::new();
++    }
++    String::from_utf8_lossy(&buf[..n as usize]).split(['\n', '\0']).filter(|l| !l.is_empty()).map(String::from).collect()
++}
++
++/// Where the OS keeps the models it trains: one folder per training (e.g. `punct-513/`).
++const TRAINED_DIR: &str = "/disk/antrenare";
++
++/// The models the window's list offers (whole paths): every `.kgr` in the folder in use, in `/disk/kronos`, in
++/// `/usb/kronos` and in each folder under `TRAINED_DIR`, in that order, each file once. Only the list: which model is
++/// taken when nothing is chosen stays with `default_model`.
++fn model_list(dir: &str) -> Vec<String> {
++    let mut dirs: Vec<String> = Vec::new();
++    for d in [dir, "/disk/kronos", "/usb/kronos"] {
++        let d = d.trim_end_matches('/');
++        if !dirs.iter().any(|x| x == d) {
++            dirs.push(d.into());
++        }
++    }
++    for sub in list_names(TRAINED_DIR) {
++        if let Some(name) = sub.strip_suffix('/') {
++            dirs.push(alloc::format!("{}/{}", TRAINED_DIR, name));
++        }
++    }
++    let mut models = Vec::new();
++    for d in &dirs {
++        for name in list_names(d) {
++            if name.to_ascii_lowercase().ends_with(".kgr") {
++                models.push(alloc::format!("{}/{}", d, name));
++            }
++        }
++    }
++    models
++}
++
++/// The file name of a model without its folders.
++fn model_file(path: &str) -> &str {
++    path.rsplit('/').next().unwrap_or(path)
++}
++
++/// The history of a model chosen from the list: `<dir>/conversatie-<model file without .kgr>.txt`, so the exchanges of
++/// one model are not shown, or put in the prompt, as another's (C215-9).
++fn model_history(dir: &str, model: &str) -> String {
++    let file = model_file(model);
++    let stem = if file.to_ascii_lowercase().ends_with(".kgr") { &file[..file.len() - 4] } else { file };
++    alloc::format!("{}/conversatie-{}.txt", dir.trim_end_matches('/'), stem)
++}
++
+ /// `--control`: the 3 control texts with the key/value cache, greedy, against the published tokens. Also the smallest
+ /// gap between the first and the second logit on the greedy steps (Kronos publishes it: below ~0.015 a tiny numeric
+ /// difference could change a token).
+@@ -440,6 +499,8 @@ struct Opts {
+     window: bool,
+     /// `--istoric <cale>`: the conversation file (default `<dosar>/conversatie.txt`).
+     history: Option<String>,
++    /// `--fereastra=<model>`: the window with a model chosen from the window's list (its own history).
++    picked: bool,
+     /// `--scoate`: write the conversation to a text file for people and leave (no model).
+     export: bool,
+     /// `--gpu` / `--gpu-sim` (P6-62 step 3): Some(false) = the board, Some(true) = the simulated board.
+@@ -527,6 +588,7 @@ fn parse_args() -> Result<Opts, String> {
+         chat: false,
+         window: false,
+         history: None,
++        picked: false,
+         export: false,
+         gpu: None,
+         kernel_check: false,
+@@ -603,6 +665,11 @@ fn parse_args() -> Result<Opts, String> {
+             "--note-ec1" => o.ec1_dir = Some(val()?.into()),
+             "--iesire" => o.ec1_report = Some(val()?.into()),
+             "--rezuma" => o.summarize = Some(val()?.into()),
++            _ if a.starts_with("--fereastra=") => {
++                o.model = Some(a["--fereastra=".len()..].into());
++                o.window = true;
++                o.picked = true;
++            }
+             _ if a.starts_with("--rezuma=") => {
+                 o.summarize = Some(a["--rezuma=".len()..].into());
+                 o.window = true;
+@@ -1530,6 +1597,9 @@ mod chat_win {
+     pub const CLEAR: (usize, usize) = (W - 250, 234);
+     const CHARS: usize = 46; // characters per bubble line at scale 2 (12 px each)
+     const MAX_INPUT: usize = 400;
++    /// Rows of the list of models (16 px each, under its title).
++    const PICK_ROWS: usize = 18;
++    const HELP: &str = "Enter: intreaba  Ctrl+S: scoate discutia  Ctrl+L: alt model  Esc: inchide";
+ 
+     const BG: u32 = 0x00_EE_F1_F5;
+     const TEXT: u32 = 0x00_10_18_20;
+@@ -1593,6 +1663,10 @@ mod chat_win {
+         pub status: String,
+         pub asking: bool,
+         pub busy: bool,
++        /// The path of the model in use.
++        pub model: &'a str,
++        /// Ctrl+L: the list of models on the screen and the row chosen in it.
++        pub picking: Option<(Vec<String>, usize)>,
+     }
+ 
+     impl Chat<'_> {
+@@ -1648,6 +1722,22 @@ mod chat_win {
+             if turns.is_empty() {
+                 c.text(16, TOP + 10, "Scrie o intrebare si apasa Enter.", DIM, 2);
+             }
++            if let Some((models, at)) = &self.picking {
++                // The list of models, over the bubbles: PICK_ROWS rows at a time, the chosen one always among them.
++                c.fill(12, TOP, W - 24, INPUT_Y - 12 - TOP, WHITE);
++                c.text(20, TOP + 6, "Alege modelul", TEXT, 2);
++                let first = (at + 1).saturating_sub(PICK_ROWS);
++                for (row, path) in models.iter().enumerate().skip(first).take(PICK_ROWS) {
++                    let y = TOP + 34 + (row - first) * 16;
++                    if row == *at {
++                        c.fill(16, y - 3, W - 32, 16, MINE);
++                    }
++                    let chars: Vec<char> = path.chars().collect();
++                    let tail: String = chars[chars.len().saturating_sub(96)..].iter().collect();
++                    let label = if path == self.model { alloc::format!("{}  (in folosinta)", tail) } else { tail };
++                    c.text(22, y, &label, TEXT, 1);
++                }
++            }
+             // The input line: the end of what was typed, and a cursor.
+             c.fill(12, INPUT_Y, W - 24, 32, WHITE);
+             let shown: Vec<char> = self.input.chars().collect();
+@@ -1724,12 +1814,53 @@ mod chat_win {
+         }
+     }
+ 
+-    pub fn run(win: Window, mut c: Canvas, m: &mut Model, tok: &Tokenizer, hist: &str, n: usize, context: usize, name: &str) -> i64 {
+-        let mut chat = Chat { hist, name, input: String::new(), status: String::from("Enter: intreaba   Ctrl+S: scoate discutia in fisier   Esc: inchide"), asking: false, busy: false };
++    /// `dir` = the folder of the models (for the list), `model` = the path of the one in use.
++    pub fn run(win: Window, mut c: Canvas, m: &mut Model, tok: &Tokenizer, hist: &str, n: usize, context: usize, name: &str, dir: &str, model: &str) -> i64 {
++        let mut chat = Chat { hist, name, input: String::new(), status: String::from(HELP), asking: false, busy: false, model, picking: None };
+         println!("kronos: fereastra de conversatie cu {} (istoric {})", name, hist);
+         chat.draw(&mut c, &win);
+         while let Some(e) = win.wait_event() {
++            if let Some((models, mut at)) = chat.picking.take() {
++                // The list of models is on the screen: the keys are its own until Enter or Esc.
++                match e {
++                    Event::Key('\u{1b}') => chat.status = String::from(HELP),
++                    Event::Key('\n') if models[at] == model => chat.status = String::from("acelasi model: ramane fereastra aceasta"),
++                    Event::Key('\n') => {
++                        // The model taken when nothing is chosen opens the usual way (the usual history).
++                        let usual = default_model(dir).is_some_and(|(p, _)| p == models[at]);
++                        let arg = if usual { String::from("--fereastra") } else { alloc::format!("--fereastra={}", models[at]) };
++                        let r = cyber_user::spawn_with("/bin/kronos", &arg);
++                        if r >= 0 {
++                            println!("kronos: fereastra: model ales din lista: {} (fereastra noua; aceasta se inchide)", models[at]);
++                            return 0;
++                        }
++                        chat.status = alloc::format!("nu pot porni Kronos cu {}: {}", model_file(&models[at]), cyber_user::error_text(r));
++                    }
++                    other => {
++                        match other {
++                            Event::Key(cyber_user::gfx::KEY_UP) => at = at.saturating_sub(1),
++                            Event::Key(cyber_user::gfx::KEY_DOWN) => at = (at + 1).min(models.len() - 1),
++                            _ => {}
++                        }
++                        chat.picking = Some((models, at));
++                    }
++                }
++                chat.draw(&mut c, &win);
++                continue;
++            }
+             match e {
++                Event::Ctrl('l') => {
++                    chat.asking = false;
++                    let models = model_list(dir);
++                    if models.is_empty() {
++                        chat.status = String::from("niciun model (.kgr) gasit pe disc sau pe stick");
++                    } else {
++                        let at = models.iter().position(|p| p == model).unwrap_or(0);
++                        println!("kronos: fereastra: lista de modele: {} gasite", models.len());
++                        chat.status = String::from("Sus / Jos: alege   Enter: deschide cu modelul ales   Esc: inapoi");
++                        chat.picking = Some((models, at));
++                    }
++                }
+                 Event::Key('\u{1b}') => break,
+                 Event::Key('\n') => {
+                     let q = String::from(chat.input.trim());
+@@ -2792,8 +2923,10 @@ fn run(held: &mut Held) -> i64 {
+         return code;
+     }
+     if let (Some((win, canvas)), Some(tok)) = (held.chat.take(), &tok) {
+-        let hist = o.history.clone().unwrap_or_else(|| alloc::format!("{}/conversatie.txt", dir));
+-        let code = chat_win::run(win, canvas, &mut m, tok, &hist, if o.n_given { o.n } else { ANSWER_N }, c.context, known.map(|k| k.name).unwrap_or("model necunoscut"));
++        // A model chosen from the window's list has its own history; C215-9: a model without a published sum (trained
++        // in the OS) is shown by its file name, not as "model necunoscut".
++        let hist = o.history.clone().unwrap_or_else(|| if o.picked { model_history(&dir, &path) } else { alloc::format!("{}/conversatie.txt", dir) });
++        let code = chat_win::run(win, canvas, &mut m, tok, &hist, if o.n_given { o.n } else { ANSWER_N }, c.context, known.map(|k| k.name).unwrap_or(model_file(&path)), &dir, &path);
+         kgr::stop_pool();
+         return code;
+     }
