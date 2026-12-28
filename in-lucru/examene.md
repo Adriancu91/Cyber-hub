@@ -1,1 +1,1 @@
-ocupat · început 2026-12-28 20:24 · sarcina: cifrele Laboratorului pe rafturile noi (scurgeri-rafturi) · estimat gata: 21:30
+liber · terminat 2026-12-28 20:31 · următorul pas: REZUMAT.json al Laboratorului (ruleaza_plan.py pe rafturile noi) verificat față de plan_tuf.json; programul de aducere a textului §9 după răspunsul bibliotecii

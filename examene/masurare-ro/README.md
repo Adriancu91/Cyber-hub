@@ -63,7 +63,7 @@ dă text, nu intră în verdictul §4. Nicio cifră nu există încă: niciun mo
 Predicția (cu procente) o scrie Kronos în hub **înainte** de pasul 2. Timpul (SOCOTIT): ~100.000 de simboluri pe model la
 500 kB → câteva minute pe procesor.
 
-## Adaos 28 dec 2026, 20:45 — copia de pe TUF (M-78) are aceleași sume
+## Adaos 28 dec 2026, 20:30 — copia de pe TUF (M-78) are aceleași sume
 Laboratorul a adus GPT-Neo Romanian 125M pe TUF (revizia `5b9beb89…`, `laborator-tuf/biblioteca/gpt-neo-ro-125m/sume.txt`).
 Verificat de mine, cu program: **8 / 8 sume = `SUME_GPT_NEO_RO_125M.txt`** (în plus acolo doar `README.md`-ul depozitului,
 care nu trebuie la măsurare). Deci la pasul 1 merge oricare: cache-ul workstation-ului sau copia de pe TUF; niciuna nu
