@@ -266,3 +266,9 @@ centrului:** dacă centrul spune altfel, se întorc (fiecare e scrisă ca să se
 | Î69 | DGT-TM doar 2012 | **(b): după 5 ianuarie** | nimic acum |
 | — | modelul de comparație | GPT-Neo Romanian 125M merge la Kronos; Adrian 17:45: „Adu GPT NEO ROMANIAN” → Laboratorul (M-78), doar măsurat, niciodată în antrenare | nimic de la mine |
 | C-216 (T) | text destul pentru 24 × 768 | (1) Europarl; (2) `GATA-PENTRU-KRONOS.md`; (3) rețete sub 1 GB în ordinea câștigului; tabelul „peste 1 GB”; (4) fișele `e25-surse-ro` / `e25-surse-en` | în lucru în tura 38 |
+
+## 2026-12-28 18:07 și 18:09 — 40 GB; întâi româna (trecute de tura a treizeci și opta, 28 dec 2026, 18:40)
+| # | ce s-a hotărât | ce urmează pentru mine |
+|---|---|---|
+| 18:07 | DA descărcări peste 1 GB, până la 40 GB, fiecare cu licența citită, puse deoparte nedesfăcute până au rețetă; Laboratorul a primit Wikisource EN (și Wikipedia EN dacă e loc) | **făcut:** socoteala celor 40 GB în `GATA-PENTRU-KRONOS.md` §3b; rețetele EN amânate (18:09) |
+| 18:09 | întâi tot ce e în română: (1) Europarl; (2) discuțiile Wikipediei RO — rețeta acum; (3) **Î69 = (a)**, DGT-TM 2012, întâi o arhivă de probă; (4) restul românesc „de verificat” → rețetă; (5) fișele `e25-surse-ro` / `e25-surse-ro2`; (6) engleza amânată | **făcut:** (1) §Î68; (2) `retete/discutii-articole/RETETA.md` §6 → Î71; (3) `retete/dgt-tm-2012/` v0; (5) `e25-surse-ro` (parțial, ce era scris la 18:30) → ELTeC Î72, CURIA Î73, RoDraCor, NU-SE-POATE; `e25-surse-ro2`: fișa nu exista încă; (4) rămâne |

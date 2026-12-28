@@ -1,11 +1,23 @@
 # Rafturile „gata de folosit” pentru Kronos — lista de semnat de centru (C-216 (T) 2)
 
-Scris de sesiunea `biblioteca`, tura a treizeci și opta, 28 dec 2026, 18:25. **„Gata”** = fișa de verificare cu proba de 30
+Scris de sesiunea `biblioteca`, tura a treizeci și opta, 28 dec 2026, 18:25 (la zi 18:40). **„Gata”** = fișa de verificare cu proba de 30
 trecută (≥ 27 / 30), hotărârea centrului (sau a lui Adrian) la întrebările raftului și sumele Laboratorului de pe TUF
 potrivite la octet cu rețeta. **Nu e „aprobat”**: ce intră în antrenare hotărăște Adrian, după filtrul lui Kronos față de
 examene. Coloana „propun” e propunerea mea; **centrul o semnează** (rândul de la sfârșit). Cuvintele: MĂSURAT pe TUF
 (bucăți despărțite de spații, ca în rețete). Datele stau pe TUF, în `~/biblioteca-kronos/`; în hub doar numerele.
 Atribuirile care stau lângă pachet: `ATRIBUIRI.md` (un rând pe raft, aceleași nume ca aici).
+
+## 0. Româna, pe scurt (nota centrului din 18:09: întâi româna; la zi 28 dec 18:40)
+| | cuvinte RO | cum |
+|---|---|---|
+| **gata azi** (§1, rândurile 1–6; fără „știri vechi”) | **38.063.552** | MĂSURAT pe TUF |
+| **pe drum, doar sumele lipsesc:** dezbateri UE (Europarl RO) | 9.569.243 | MĂSURAT pe copia mea, aceleași sume ca rețeta |
+| **pe drum, de adus + unealtă:** DGT-TM 2012 (Î69 a) | ~3,7 mil. | SOCOTIT din proba pe 1 / 6 arhive |
+| **adus, deoparte (numele):** discuțiile Wikipediei RO, până în 2022 (Î71) | ~3,9 mil. | SOCOTIT din probă (2,3 %) |
+| **de întrebat:** romanele ELTeC-rom (Î72, OCR) | ≤ 5,2 mil. | MĂSURAT (înainte de alegerea după citire) |
+| **de întrebat:** Curtea de Justiție a UE 2007–2012 (Î73, nume) | ~35 mil. | SOCOTIT de `e25-surse-ro` |
+| **dacă trec toate** | **~95 mil.** | SOCOTIT |
+Fără Î72–Î73: **~55 mil.** (38,1 + 9,6 + 3,7 + 3,9). Engleza (§1) e amânată, nu anulată.
 
 ## 1. Gata azi (15 rânduri)
 | # | raftul | limba | cuvinte | licența (citită în pagina sursei) | sumele (în hub) | propun |
@@ -42,11 +54,29 @@ Cu Europarl: română **≈47,6 mil.** de cuvinte „gata” (SOCOTIT).
 
 ## 3. Nu sunt gata (și de ce) — nu intră
 - Biblia de la București (1688), 846.082 de cuvinte: hotărârea lui Adrian (Î51).
-- Discuțiile Wikipediei RO: aduse pe TUF, puse deoparte; raftul după 5 ianuarie (Î63).
+- Discuțiile Wikipediei RO: aduse pe TUF, puse deoparte; rețeta v2 gata, dar 6 / 30 de fire mai au nume (Î71).
 - Wikimanuale RO (23 / 30), Reference desk EN (18 / 30), `md` (Basarabia, 4 acte, în afara oricărui set), conversația în
   română (parcată), PEP-urile Python: sub prag sau neterminate.
-- DGT-TM 2012: după 5 ianuarie (Î69).
+- DGT-TM 2012: aducerea acum (Î69 a), unealta Rust în tura următoare.
+- ELTeC-rom (Î72, proba 16 / 30 din cauza citirii literelor), Curtea de Justiție a UE (Î73, nume și folosirea comercială).
 - Tot ce e în `NU-SE-POATE.md` (FuLG, Stack Exchange, portalul legislativ, Senatul, DCEP, EUbookshop…).
+
+## 3b. Cei 40 GB (Adrian, 28 dec 18:06; întâi pentru română) — socoteala
+| arhiva | GB | starea |
+|---|---|---|
+| Europarl v7 `ro-en.tgz` | 0,04 | rețeta la Laborator (sub 1 GB) |
+| DGT-TM 2012, 6 arhive | 0,59 | rețeta de aducere la Laborator |
+| discuțiile Wikipediei RO | (1,04, adusă înainte de 18:06) | pe TUF, deoparte |
+| Wikisource EN (M-79, cerută de centru) | 3,45 (după centru; `e25-surse-en`: copia din 2021 are 2,84) | la Laborator, nedesfăcută |
+| Wikipedia EN (M-79, doar dacă e loc) | 26 (după centru; copia din 2021: 19,3) | — |
+| **folosiți / ceruți** | **~4,1** (fără Wikipedia EN) · **~30** (cu ea) | din 40 |
+
+## 3c. Peste 1 GB (C-216 (T) 3) — pentru întrebarea centrului către Adrian (engleza: amânată)
+| sursa | mărimea | cuvinte | cum | starea |
+|---|---|---|---|---|
+| Wikisource EN (copia 20 dec 2021) | 2,84 GB | ~570 mil. (430–710), poate la jumătate cu paginile „Page:” | SOCOTIT de `e25-surse-en` | cerută la Laborator (M-79); regula celor 70 de ani text cu text |
+| Wikipedia EN (copia 20 dec 2021) | 19,3 GB | ~3,9 mld. (2,9–4,8) | SOCOTIT de `e25-surse-en` | doar o felie, aleasă de mine după română |
+| Gutenberg EN, treapta 11 (restul) | > 5 GB | ~1,5 mld. | SOCOTIT | după felia de copii |
 
 ## 4. Semnătura centrului
 - [ ] semnat de centru (data, ora, ce schimbă față de coloana „propun”): …
