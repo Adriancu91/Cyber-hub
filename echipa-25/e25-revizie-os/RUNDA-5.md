@@ -1092,3 +1092,27 @@ Totul în `CHAT-KRONOS.md` (12 constatări, primele 10). Pe scurt: **C215-1 pier
 
 ### Primele 10, acum (antrenarea)
 Neschimbate: 1. **T49-1** · 2. **T48-1** · 3. **T47-3** · 4. **R31-1** · 5. **R36-2** · apoi R6-1, R5-3, R5-2, SC-2, R6-2. Ale ferestrei de chat: lista lor în `CHAT-KRONOS.md` (C215-1 e prima).
+
+## Trecerea 54 (2026-12-28 17:12–17:21) — `main` `c8d2cb75..d1adf89a` (P6-657 PF-4 + R56-1/2, P6-658 `docs/CHAT_KRONOS.md`, P6-659 `docs/LISTA-NOPTII.md`)
+
+Citire de cod; o probă pe procesor (`reparatii-5/T54/t54.rs`); `cargo check` al nucleului cu reparația; nimic în QEMU, nimic în depozitul OS, nimic pe placă. Predicția: `PREDICTIE-52.md`, scrisă înainte.
+
+### P6-657 `73e5bd80` [candidat] — PF-4, `--trecere-proba S`
+- **Ce scrie în `/disk/antrenare/` (sigur, urmărit de două ori):** doar `punct-proba.ck`. Paza din `train_513_resident` (r. 15636–15640) cere `long && steps_ask <= TRAIN_513_PROBE_MAX`, aceeași expresie cu care se alege locul punctelor (r. 18519 → `ckpt_513_place(.., probe)`). Forma (`ciclu.rs` r. 1285) mai cere N ≤ 26.000, fără `--nefinit-unde` (deci și fără `--din-deoparte`) și fără `--rata-pe-pas`. `--faza-bucati` cere deja `--rata-kronos` și `--punct-513` (r. 1190), deci paza din motor rulează mereu. `punct.ck`, acordul, modelele, copia 88.000 și pachetul: neatinse.
+- Se mută doar capătul fazei pe bucăți (`end_s(true)` → `patch_end_s`); bugetul și curba ratei rămân ale rețetei; ambele faze poartă `; trecere proba S`, iar `ckpt_513_after_patches` îl păstrează (testul de pornire o arată). De știut, nu e greșeală: cu S mic, faza pe simboluri a probei pornește cu rata aproape de vârf, nu cu cea de la ~7.296 s ca în noapte.
+- **T54-2 · blocaj · sigur, probat pe procesor:** după o probă PF-4 oprită la trecere (sau tăiată pe simboluri), orice probă `--faza-bucati` cu alt S sau fără S e REFUZATĂ, și nicio listă nu curăță `punct-proba.ck`. Reparația e în `reparatii-5/T54/`.
+- R56-1 / R56-2 (`1819610e`): schimbă doar textul rândurilor de eroare (bun la citire, probabil: citit o dată).
+
+### P6-659 `docs/LISTA-NOPTII.md` — lista primei nopți de 16 straturi
+- Rândurile așteptate din §4 se potrivesc cu codul în punctele pe care le-am urmărit (sigur): acordul folosit la rândul 1; rândul 2 pornește pe simboluri; la a doua pornire, `punct-nou 117064` e REFUZAT pentru pasul greșit; rândul 2 de la a doua pornire, după buget, e refuzat „ambele faze gata” (`ckpt_513_row_done`), fără să scrie nimic.
+- **T54-1 · pierdere de date · sigur, probat pe procesor:** în varianta A, un `antrenare punct-deoparte` care spune `NU` nu oprește nimic. `punct-nou 117064` scrie acordul, iar rândul scrie peste 117.064 fără copie, adică A devine B fără niciun cuvânt. Drumul cel mai probabil: o listă tăiată în timpul copiei și apoi pornită din nou (rămâne `.nou`). Reparația e în `reparatii-5/T54/`.
+- De știut (fără reparație): la a doua pornire a listei A, `punct-deoparte` copiază și punctul nou de 16 straturi (~1,4 GiB, ~20 s; e loc: ~214 GB liberi în ultimele rapoarte). Nu strică nimic.
+
+### P6-658 `docs/CHAT_KRONOS.md`
+Scris la 15:40, înaintea predării mele C215 (15:57), deci nu are C215-1 (istoricul pierdut la o scriere căzută) în lista „de reparat”. Pentru sesiunea OS: C215-1 trebuie trecut acolo (pierdere de date, gata de aplicat în `reparatii-5/C215/`). Restul inventarului nu contrazice ce am citit eu.
+
+### Predicția 52
+1 DA · 2 DA · 3 DA (3a, 3b, 3c: toate REFUZATE) · 4 DA · 5 DA → 5 / 5. (O greșeală de numărătoare în test, nu în cod, a fost îndreptată înainte de rularea păstrată în `IESIRE.txt`.)
+
+### Primele 10, acum (antrenarea)
+1. **T54-1** (pierdere, sigur; varianta A a nopții de 16 straturi) · 2. **T49-1** · 3. **T48-1** · 4. **T47-3** · 5. **R31-1** · 6. **R36-2** · 7. **T54-2** (blocaj al probelor, sigur) · apoi R6-1, R5-3, R5-2.

@@ -1,0 +1,75 @@
+diff --git a/kernel/src/drivers/gpu_i14.rs b/kernel/src/drivers/gpu_i14.rs
+index 3d0dedf8..059c0c0d 100644
+--- a/kernel/src/drivers/gpu_i14.rs
++++ b/kernel/src/drivers/gpu_i14.rs
+@@ -23773,10 +23773,24 @@ fn row_phase_513(board: bool, lines: &mut Vec<String>, p: &str) -> bool {
+     let point = h.as_ref().map(|h| (h.get("semnatura").unwrap_or("?"), h.get("oprit"), h.get("pas").and_then(|x| x.parse().ok()).unwrap_or(0)));
+     let agreed = h.as_ref().is_some_and(|h| crate::shell::antrenare_model513::agreed(dir, h));
+     let (tokens, why) = crate::shell::reluare::row_phase(point, steps, agreed);
++    // T54-2 (e25-revizie-os): a probe's checkpoint at the end (or in the middle) of the tokens of a probe with another
++    // `--trecere-proba` (P6-657; or one without it) is not this probe's: the probe starts on the patches from step 1 and
++    // writes over `punct-proba.ck`, as any probe of another signature (else it was refused, with no list to clear it).
++    let s_now = super::gpu_tur::TRAIN_513_PATCH_END_PROBE_S.load(SeqCst);
++    let (tokens, why) = if tokens && probe && point.is_some_and(|(sig, _, _)| probe_end_of(sig) != (s_now > 0).then(|| f64::from(s_now))) {
++        (false, "punctul probei e al altei probe (alt `--trecere-proba`, T54-2): pornesc pe bucati de la pasul 1, punct-proba.ck se rescrie")
++    } else {
++        (tokens, why)
++    };
+     lines.push(format!("{}: kronos --gpu: randul cere faza pe bucati (--faza-bucati, P6-519 pasul 5); acum: {} ({})", p, if tokens { "faza pe SIMBOLURI, din punctul fazei pe bucati" } else { "faza pe BUCATI" }, why));
+     tokens
+ }
+ 
++/// T54-2 (e25-revizie-os): the moved end of the patch phase a checkpoint's signature carries (`; trecere proba S`, P6-657).
++pub fn probe_end_of(sig: &str) -> Option<f64> {
++    sig.split("; ").find_map(|part| part.strip_prefix("trecere proba ")).and_then(|v| v.trim().parse::<f64>().ok())
++}
++
+ /// P6-519 step 5: is the checkpoint in `path` the finished token phase of the row whose patch phase is signed `patch`?
+ /// Not when a new run was agreed (`antrenare punct-nou`).
+ fn ckpt_513_row_done(dir: &str, path: &str, patch: &str) -> bool {
+diff --git a/kernel/src/shell/antrenare_model513.rs b/kernel/src/shell/antrenare_model513.rs
+index 3fa8f22c..b9c57b95 100644
+--- a/kernel/src/shell/antrenare_model513.rs
++++ b/kernel/src/shell/antrenare_model513.rs
+@@ -630,6 +630,10 @@ pub fn agree_state(dir: &str, h: &pc::Head) -> String {
+ /// P6-623 (R31-1): a checkpoint that is not its run's end and whose model is not out (the night A2's 88 000) is agreed
+ /// only when the list names its step (`antrenare punct-nou 88000`); else refused, nothing written.
+ pub fn punct_nou(step: Option<usize>) -> Vec<String> {
++    // T54-1 (e25-revizie-os): after a copy aside that did not come out, no agreement (the list's checkpoint stays whole).
++    if ASIDE_REFUSED.load(core::sync::atomic::Ordering::SeqCst) {
++        return vec![String::from("antrenare punct-nou: REFUZAT (T54-1): `antrenare punct-deoparte` de mai sus a spus NU, deci copia intreaga nu e deoparte; fara ea acordul nu se scrie (punctul ramane neatins, randul care ar scrie peste el e refuzat); o lista fara copie = fara `antrenare punct-deoparte`")];
++    }
+     let path = if fs::kind(CKPT_513_PATH).is_ok() || !cfg!(feature = "test-gpu-sim") { CKPT_513_PATH } else { CKPT_513_PATH_SIM };
+     punct_nou_at(path, step)
+ }
+@@ -918,9 +922,16 @@ fn guard_keys_row(h: &pc::Head) -> String {
+ /// `<copy>.nou`, is flushed, read back whole for its SHA-256, and only then renamed to its name.
+ pub fn punct_deoparte() -> Vec<String> {
+     let path = if fs::kind(CKPT_513_PATH).is_ok() || !cfg!(feature = "test-gpu-sim") { CKPT_513_PATH } else { CKPT_513_PATH_SIM };
+-    punct_deoparte_at(path)
++    let out = punct_deoparte_at(path);
++    // T54-1 (e25-revizie-os): a copy that did not come out (`NU`) is remembered, so the `antrenare punct-nou` after it in
++    // the same list does not agree to writing over the checkpoint that was meant to be kept whole (variant A).
++    ASIDE_REFUSED.store(out.first().is_some_and(|l| l.contains(": NU:")), core::sync::atomic::Ordering::SeqCst);
++    out
+ }
+ 
++/// T54-1 (e25-revizie-os): the last `antrenare punct-deoparte` of this list said `NU`; cleared at each list's start.
++pub static ASIDE_REFUSED: core::sync::atomic::AtomicBool = core::sync::atomic::AtomicBool::new(false);
++
+ /// P6-627: where `antrenare punct-deoparte` puts the copy of the checkpoint at `path` written after step `step`
+ /// (`<parent of its folder>/deoparte/punct-513-pas<step>.ck`).
+ pub fn aside_path(path: &str, step: usize) -> String {
+diff --git a/kernel/src/shell/auto.rs b/kernel/src/shell/auto.rs
+index 8370e8b3..56b1acf0 100644
+--- a/kernel/src/shell/auto.rs
++++ b/kernel/src/shell/auto.rs
+@@ -265,6 +265,8 @@ pub fn run_if_present() {
+     let mut results: Vec<String> = Vec::new();
+     let total = plan.commands.len();
+     LIST_LOOP.store(true, Ordering::Release);
++    // T54-1 (e25-revizie-os): a refused copy aside counts only for the `antrenare punct-nou` of the same list.
++    super::antrenare_model513::ASIDE_REFUSED.store(false, Ordering::SeqCst);
+     for (i, cmd) in plan.commands.iter().enumerate().skip(first_row) {
+         // P6-463 (C-200): a level-1 emergency stop from the hub: no further row; the list ends here.
+         if super::urgenta::stop_asked() {

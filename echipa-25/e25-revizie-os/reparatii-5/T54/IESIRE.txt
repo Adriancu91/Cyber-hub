@@ -1,0 +1,24 @@
+
+== COD DE AZI (d1adf89a) ==
+OK  1 varianta A, copia NU: antrenare punct-deoparte: NU: a ramas .nou / antrenare punct-nou: ACORD scris / rand: punct.ck scris dupa pasul 4000 | 117064 pierdut fara copie: true
+OK  2 varianta A, copia GATA: antrenare punct-deoparte: GATA / antrenare punct-nou: ACORD scris / rand: punct.ck scris dupa pasul 4000 | copie: true
+OK  2b varianta B: antrenare punct-nou: ACORD scris / rand: punct.ck scris dupa pasul 4000
+OK  3a proba fara --trecere-proba dupa PF-4: Refused
+OK  3b proba cu alt S (900) dupa PF-4: Refused
+OK  3c proba fara S dupa PF-4 taiata pe simboluri: Refused
+OK  4 aceeasi proba PF-4 (S 600): TokensResumed
+OK  4b aceeasi proba PF-4 taiata pe simboluri: TokensResumed
+OK  4c proba obisnuita, capatul ei: TokensResumed
+
+== CU REPARATIA ==
+OK  1 varianta A, copia NU: antrenare punct-deoparte: NU: a ramas .nou / antrenare punct-nou: REFUZAT (T54-1) / rand: REFUZAT (T46-2), nimic trimis | 117064 pierdut fara copie: false
+OK  2 varianta A, copia GATA: antrenare punct-deoparte: GATA / antrenare punct-nou: ACORD scris / rand: punct.ck scris dupa pasul 4000 | copie: true
+OK  2b varianta B: antrenare punct-nou: ACORD scris / rand: punct.ck scris dupa pasul 4000
+OK  3a proba fara --trecere-proba dupa PF-4: PatchesFromStep1
+OK  3b proba cu alt S (900) dupa PF-4: PatchesFromStep1
+OK  3c proba fara S dupa PF-4 taiata pe simboluri: PatchesFromStep1
+OK  4 aceeasi proba PF-4 (S 600): TokensResumed
+OK  4b aceeasi proba PF-4 taiata pe simboluri: TokensResumed
+OK  4c proba obisnuita, capatul ei: TokensResumed
+
+TOATE CA IN ASTEPTARE
