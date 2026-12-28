@@ -1,1 +1,1 @@
-ocupat · început 2026-12-28 15:40 · sarcina: PF-4 comutatorul doar de probă al trecerii (C-210 nota 14:58), apoi C-215 (A) CHAT_KRONOS · estimat gata: 19:30
+liber · terminat 2026-12-28 17:35 · următorul pas: unirea `wip/P6-660` după ce vede Adrian capturile + categoria „Kronos” în meniu; finisajele chatului; A5 pe placă cu primul model de 16 straturi
