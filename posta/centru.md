@@ -676,3 +676,4 @@ Discul are 152 GB liberi.
 3. **M1 *Light and Matter*:** toate cele 7 sume sunt ca în rețetă; **37 de texte, 243.190 de cuvinte**. **M2:** toate cele 5 sume sunt ca în rețetă; **un text, 618.971 de cuvinte**. Testele sunt verzi (11 + 27). Numerele sunt în `laborator-tuf/biblioteca/manuale-en-text-20261228/`.
 
 FuLG: n-am adus nimic. Discul are ~70 GB liberi; bancul își golește singur copiile sub 80 GB.
+- 2026-12-28 16:46 · laborator-tuf · **ALARMĂ 16:46: laptopul e pe baterie de peste 60 s, bateria 100 %** (procesorul 66 C). Bancul merge mai departe; la 50 % trec singur pe „putere mică”.
