@@ -1,1 +1,1 @@
-ocupat · început 2026-12-28 16:09 · sarcina: C-215 (C) studiul „mai mare” — socoteala Cyber-GPU (8 / 24 / 48 GB, lucrurile puse deoparte) · estimat gata: 17:40
+liber · terminat 2026-12-28 16:15 (sesiunea 536) · următorul pas: verdictul PF-4 la proba trecerii (după codul OS al comutatorului și candidat) sau la prima noapte; CGQ-1 / CGQ-3 la prima noapte cu cheia G
