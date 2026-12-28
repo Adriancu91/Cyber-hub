@@ -1,0 +1,9 @@
+2026-12-28 02:49 tura 1
+**Ce ruleaza:** calculatorul e pornit de 40 de secunde. Lista automata e in lucru, la testul 2 din 3 (test pe placa, planificat la 26000 de pasi). In jurnal nu apar inca pasi, viteza sau pierderi, deci nu se vede cat a avansat.
+
+**Memoria:** libera aproximativ 130 GB, folosita doar aproximativ 57 MB. Temperatura nu apare in date.
+
+**Retea si discuri:** reteaua merge (100 Mb/s, adresa primita automat). Discurile si stick-ul sunt montate cu scriere permisa.
+
+**Abateri:** nicio eroare sau avertisment. Exista doar o nota la placa de retea ("LAN_INIT_DONE nu a venit"), dar legatura functioneaza normal. Testul 2/3 nu e terminat inca.
+
