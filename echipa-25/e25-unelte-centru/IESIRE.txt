@@ -183,3 +183,19 @@ $ tura | (datoriile, după arhivare)
 
 Față de PREDICTIE.md: socoteala octeților iese la toate trei (da); COADA sub limită (da); PREDARE rămâne la 71 > 60 (predicția mea era greșită: jurnalul de la coadă are doar 14 rânduri); COMENZI rămâne peste 80 KB (cum am prezis).
 
+##### după mutare (simulată pe copie), 2026-12-28 19:23
+$ (uneltele copiate în centru/unelte/ pe copie, chemate FĂRĂ HUB=…: își găsesc singure hub-ul)
+$ centru/unelte/tura 1 | head -3
+== TURA · ora României 2026-12-28 19:23 · ultimele 1 ore (de la 2026-12-28 18:23) ==
+-- alarme în poștă --
+(niciuna)
+$ centru/unelte/arhiveaza --arata coada
+placa/COADA.md: 38241 o., 89 rânduri → rămân 60 rânduri (17501 o.) + mutate 29 rânduri (20740 o.); suma 38241 = 38241 ✓
+    ar muta: - 2026-12-24 00:15 · centru · 00:15 · **M-A, faza întâi GATA la 00:07, faza a doua MERGE.** Faza pe bucăți: 77
+$ centru/unelte/proba-gata    (fără nume)
+folosire: proba-note <nume> <cand> <lista> "<temei>"   ·   proba-gata <nume> ["ce a ieșit"]
+cod 1
+$ centru/unelte/tura abc
+folosire: tura [ore]
+cod 1
+
