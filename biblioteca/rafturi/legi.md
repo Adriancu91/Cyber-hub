@@ -338,5 +338,19 @@ Hotărârile centrului din 27 dec 11:39 (Î57 și Î58, „(a) la toate”), în
   octet, 3 teste); proba 2 **27 / 30**, date despre oameni obișnuiți 0. Totul în rețetă §4a–§4c.
 - **Corecturi de mână:** 0. Rămân de semnalat: segmentele lipite de sursă fără spațiu („[1].Acest”) și ordinea segmentelor în
   câteva acte foarte scurte — sub prag, nu le schimb.
-- **Ce mai trebuie:** rerularea §4 pe TUF cu 0.2.0 (11 s, fără descărcare) și sumele; apoi „gata” cu semnătura centrului
-  (punctul 8). Raft separat, lângă DGT-Acquis, cu eticheta anului 2012.
+- ~~Ce mai trebuie: rerularea cu 0.2.0~~ — făcută (mai jos, v2).
+
+### 14b. v2 la sume, proba pe arhivele nevăzute, v3 (tura a patruzeci și una, 29 dec 2026, 00:40–02:20)
+- **Sumele v2 (M-82, 20:55–20:57):** 3 teste, Rust = martorul (`cmp`), verificările §4c = rețeta; **2.362 de acte, 4.902.779 de
+  cuvinte** (MĂSURAT; `tm2/texte.jsonl` `24b664fd…e9a7`); TM8 180 de acte, în plaja 50–250; cuvintele puțin peste plaja
+  4,4–4,8 mil. (de ce: rețeta, după §4c). Am adus aici toate 6 arhivele: sumele = cele de pe TUF (6 / 6).
+- **Proba 3, pe arhivele 2, 3, 5, 6 (pe care nu le citise nimeni): 20 / 30** — tabele, „schelete” de acte rămase din formule
+  repetate, lipiri. Proba 2 (27 / 30) acoperea doar arhivele 1 + 4. → **nu era gata**.
+- **v3 = `dgt_tm` 0.3.0** (rețeta §4d): TM9 schelete, TM10 celule de tabel (≤ 8 cuvinte fără semn de sfârșit), TM11 alt
+  alfabet, TM12 lipiri (un spațiu la cusătură), TM4 îndreptat, TM5 doar față de actele păstrate, **TM8 lărgit** (proba 6 a
+  găsit încă o listă de sancțiuni, cu „născut la …” și „pașaport rusesc”). Probele 4–7 (sămânță nouă de fiecare dată,
+  regulile înghețate înainte): 25, 26, 28 (cu date despre oameni 1 → picat), **28 / 30** (oameni obișnuiți 0).
+- **Raftul v3, fără `--ferit` (MĂSURAT aici): 1.907 acte, 4.969.497 de cuvinte**; cu `--ferit` pe TUF: 4,2–4,7 mil. (predicție).
+  Ce iese în plus față de v2 (fără `--ferit`): TM10 351.450 de cuvinte, TM9 89.530, TM8 +61.082, TM11 2.562.
+- **Corecturi de mână:** 0. **Întrebare:** Î75 (TM8c: actele de „măsuri restrictive” care vorbesc de liste de persoane).
+- **Ce mai trebuie:** rerularea §4 cu 0.3.0 pe TUF (~15 s), sumele, apoi „gata” cu semnătura centrului (punctul 8).

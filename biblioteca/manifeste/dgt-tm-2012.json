@@ -60,7 +60,7 @@
   "cuv_raft": 219243,
   "cum": "MĂSURAT, martor/tm_martor.py"
  },
- "stare": "v2: de rerulat §4 pe TUF cu dgt_tm 0.2.0 (fără descărcare); „gata” la sume, cu semnătura centrului",
+ "stare": "v2 rulat pe TUF (M-82); proba 3 pe arhivele 2, 3, 5, 6 = 20 / 30 → v3 (dgt_tm 0.3.0), proba 7 = 28 / 30; de rulat v3 pe TUF (RETETA.md §4f); Î75",
  "tuf_v1": {
   "sume": "laborator-tuf/biblioteca/dgt-tm-2012/SUME.md",
   "unealta": "dgt_tm 0.1.0 = martorul (cmp)",
@@ -86,5 +86,40 @@
   },
   "proba_2": "27 / 30",
   "predictie_toate_6": "4,4–4,8 mil. de cuvinte (SOCOTIT)"
+ },
+ "v2_pe_TUF": {
+  "unealta": "dgt_tm 0.2.0, cu --ferit (TM7)",
+  "cum": "MĂSURAT pe TUF (M-82, 28 dec 2026 20:57)",
+  "texte_jsonl_sha256": "24b664fd6d77d2d05be3c67a2e7db1655a5befffe4848a517e6c4c974754e9a7",
+  "texte_jsonl_octeti": 35802611,
+  "numaratori_sha256": "aff5613552bd5182fb01c4479f3ddd8628ea928925d36b7a093af942d8fa94ae",
+  "acte_raft": 2362,
+  "cuv_raft": 4902779
+ },
+ "v3_asteptat": {
+  "unealta": "dgt_tm 0.3.0 (RETETA.md §4d)",
+  "cum": "MĂSURAT de sesiunea biblioteca, 29 dec 2026, pe arhivele aduse pentru probă (sumele = fisiere[])",
+  "fara_ferit": {
+   "Vol_2012_1": {
+    "texte": "9dd1306f5058410b29d3a8d73fd1447b2fc5bc00e667446493a511485b820e59",
+    "numaratori": "67b14f6bd9f18f058f6c14be6be2a5581a7a216dc2047035cca991838600453d"
+   },
+   "Vol_2012_1+4": {
+    "texte": "98a62ab420664fcad8ed62b2d72e4ec9aa259f528db8dd8713f175e110297fe2",
+    "numaratori": "6b63ce9584a313e258b4ce4db74d337f4f279962f8519f1d47af90745a5671ec"
+   },
+   "toate_6": {
+    "texte": "4b0c53b12dbe2e257f4fe1700a483ea79edeaaf7544a78c16b6bc137dc7fa485",
+    "numaratori": "1ca00f3bf927bac408c314f4385ba057cb94328163c35933c95559a659756a31",
+    "acte_raft": 1907,
+    "cuv_raft": 4969497
+   }
+  },
+  "cu_ferit_predictie": {
+   "acte_raft": "1700-1900",
+   "cuv_raft": "4,2-4,7 mil.",
+   "TM8_acte_persoane": 204,
+   "TM8_cuv": 393641
+  }
  }
 }

@@ -893,3 +893,18 @@ liberi după 5 ianuarie; altfel (b) — e proză românească lungă scrisă de 
 **(2) Anonimele:** am aplicat varianta mai strictă: intră 3 (ROM001, ROM033, ROM039); ROM013 / ROM014 (1865, din ediția din 1986)
 deoparte — o ediție nouă poate avea transcrierea editorului; cele 6 cu autor scris pe nume, fără anul morții, afară (nu sunt
 anonime; doi s-au născut în 1878 și 1880). Confirmați sau lărgiți?
+
+## Î75 (părere + aprobare, punctele 2 și 8) — DGT-TM 2012 v3: încă o regulă pentru listele de sancțiuni (TM8c)? și „gata” după sume
+`retete/dgt-tm-2012/RETETA.md` §4d–§4f, `rafturi/legi.md` §14b. Cu `dgt_tm` 0.3.0, proba 7 = 28 / 30, date despre oameni
+obișnuiți 0. Căutând prin program în toată ieșirea, rămân **19 acte de „măsuri restrictive”** care vorbesc de liste de
+persoane (41.024 de cuvinte, 0,8 %): numele din liste au ieșit (TM10, celule scurte), dar rămân motivele („Ministrul …;
+sub responsabilitatea acestuia …”) și, într-un act, **numele beneficiarului real al unei firme** puse pe listă.
+**(1) TM8c:** (a) scoate întreg orice act care are „măsuri restrictive” și „lista persoanelor” / „pe lista” (19 acte); (b) lasă
+— sunt oameni în funcții publice sau sancționați public, ca la Î57 (2) / Î68 (3). **Recomand (a)**: costă puțin, iar listele de
+sancțiuni sunt acuzații despre oameni. Dacă (a), o pun în 0.3.1 cu probă nouă înainte de rularea pe TUF (sau după, ca
+rerulare de 15 s).
+**(2) „gata”:** după sumele v3 (predicția §4f), propun rândul „drept UE 2012” în `GATA-PENTRU-KRONOS.md` §1, raft separat lângă
+DGT-Acquis, cu eticheta anului. TM8 0.3.0 e mai larg decât DA4 la DGT-Acquis (prinde „născut la …”, „pașaport rusesc”);
+la DGT-Acquis aceeași lărgire? Recomand: o căutare de 5 minute pe TUF (numărătoarea tiparelor noi în `ue/docs.jsonl`),
+apoi hotărâm.
+
