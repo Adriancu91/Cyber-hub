@@ -610,3 +610,16 @@ direct din discuții) hotărârea rămâne a lor.
   `5810689c…20e43`), **7.473 de dialoguri, 1.362.213 cuvinte** (MĂSURAT), proba 29 / 30 (§7). Licența MIT, cu textul
   `LICENSE` lângă date (Î31). **De știut pentru filtrul lui Kronos:** MultiWOZ e folosit des ca probă de notare în lume;
   partea de validare și de test a autorilor e deja scoasă (MW0, 2.000 de dialoguri) — rămâne doar partea de antrenare.
+
+## 10. Discuțiile articolelor Wikipediei RO, rularea v2 pe TUF — sumele (tura a patruzecea, 28 dec 2026, ~20:55; raftul rămâne deoparte, Î71)
+`laborator-tuf/biblioteca/discutii-articole-v2-20261228/SUME.md` (28 dec 19:26–19:30): arhiva `7ff220ab…83b4` (cea din M-76),
+`fire.jsonl` 18.008.445 o. `35af1d67…becb`. **5.436 de fire, 2.423.835 de cuvinte; până în 2022: 4.586 de fire, 2.128.152**
+(MĂSURAT pe TUF) — ~55 % din predicția mea (~3,9 mil. până în 2022, SOCOTIT din felii × 43). Nume rămase cu semnul NUME: 103,
+în 63 de fire; trecerea numelor globale la `--spatiu 1` încă lipsește (Î71).
+**Ce văd în numărători (fără text):** `fire_aruncate_telefon` = **3.191**, față de 96 pentru e-mail și 21 pentru adresă. Regula
+„telefon” e „9 cifre la rând” (§4 punctul 4 de mai sus). Bănuiala mea (NEVERIFICATĂ, n-am textul): în discuțiile Wikipediei
+prinde mai ales numere care nu sunt telefoane — legăturile spre versiuni vechi (`oldid=` / `diff=` au 9–10 cifre), ISBN-uri,
+coduri. Dacă e așa, regula aruncă mai mult decât fac toate celelalte la un loc. **Propunere pentru reluarea Î71** (nu schimb
+nimic acum; regula e a uneltei `pachet_kronos`): Laboratorul numără pe TUF, doar ca numere, câte din cele 3.191 de fire au cele
+9 cifre într-o legătură `oldid=` / `diff=` / `curid=` sau după „ISBN”; abia apoi se hotărăște o regulă mai strânsă, scrisă
+înainte, cu proba de 30.

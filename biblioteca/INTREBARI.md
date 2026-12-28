@@ -861,6 +861,8 @@ nume de utilizator** (la `--spatiu 1` programul nu caută numele din toate pagin
 **Variante:** (a) Laboratorul rulează v2 acum (cifrele adevărate), raftul deoparte; `PREDARE → e25-pachete`: trecerea
 numelor globale și la `--spatiu 1`; apoi a doua probă; (b) nimic până la reparare. **Recomand (a)**: rularea ține minute
 și nu scoate nimic din TUF.
+**Adaos 28 dec ~20:55 (tura 40):** v2 a rulat (5.436 de fire, 2,42 mil. de cuvinte, `rafturi/discutii.md` §10); 3.191 de fire au
+ieșit la regula „telefon” (9 cifre) — bănuiesc legături `oldid=` / ISBN; propun întâi o numărătoare pe TUF, apoi regula.
 
 ## Î72 (părere + aprobare, punctele 5, 6, 8) — ELTeC-rom (87 de romane românești 1840–1920, ~5,2 mil. de cuvinte): citirea literelor
 **Închisă 28 dec 19:26 (centrul): (a)** — și cele 12 romane anonime apărute până în 1920 intră; pragul scris înainte (`HOTARARI.md`).
