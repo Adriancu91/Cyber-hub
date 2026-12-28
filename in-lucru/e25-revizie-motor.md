@@ -1,1 +1,1 @@
-liber · terminat 2026-12-28 20:36 · următorul pas: rapoartele probelor 24 × 768 și „fără acc”; cele 10 liste e25-noaptea-1 după alegerea lui Adrian
+ocupat · început 2026-12-28 23:27 · sarcina: cererea de probă 24 × 768 drumul M (P6-662, 76e9279) + Cyber-GPU 542 R-4 pasul 3 · estimat gata: 00:30
