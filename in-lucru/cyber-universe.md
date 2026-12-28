@@ -1,1 +1,1 @@
-liber · terminat 2026-12-28 06:14 · următorul pas: A4 la centru (proba pe cand-857j); A6 după B2; P-A dacă o cere centrul; restul „Primele 10” (Z4-2 p. 2, Z5-2)
+ocupat · început 2026-12-28 06:40 · sarcina: P6-651 predarea Navigator 77 (cyber_js) + notele C-210 / C-205 · estimat gata: 08:10
