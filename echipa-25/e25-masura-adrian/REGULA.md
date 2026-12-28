@@ -44,7 +44,7 @@ Temeiul: hotărârea lui Adrian din 28 dec 19:07 (`DECIZII.md`), `idei/2026-12-2
 ## 5. Ce se numără
 - Unealta `noteaza` scoate `numaratori.json` — **doar numere**: bine / greșit / pe jumătate, pe total și pe fiecare fel, plus amprentele fișierelor — și un rând în tabelul rulărilor (`RULARI.md`).
 - **Numărul urmărit: greșelile = (greșit) + (pe jumătate) ÷ 2.** Scade = e mai bine.
-- Propunere de citire (de fixat de supraveghetor înainte de prima rulare): între două rulări în aceleași condiții, o diferență **mai mică de 4 greșeli** se scrie „la fel” (50 de întrebări sunt puține; atât poate mișca întâmplarea). „Scade” / „crește” se spune doar de la 4 în sus. Pe un singur fel (10 întrebări) nu se trag concluzii, doar se privește.
+- Propunere de citire (de fixat de supraveghetor înainte de prima rulare): între două rulări în aceleași condiții, o diferență **mai mică de 4 greșeli** se scrie „la fel” (50 de întrebări sunt puține: socoteala simplă √(50·½·½) ≈ 3,5 arată cât se poate mișca numărul de greșeli doar din întâmplare; e o socoteală, nu o măsurătoare pe Kronos). „Scade” / „crește” se spune doar de la 4 în sus. Pe un singur fel (10 întrebări) nu se trag concluzii, doar se privește.
 - În hub intră **numai** `numaratori.json` și rândul din tabel. Întrebările, răspunsurile și notele rămân pe calculatoarele lui Adrian.
 
 ## 6. Cum se ține lista în afara învățării

@@ -1,0 +1,1 @@
+- 2026-12-28 19:22: toți cei trei pași gata într-o sesiune — `REGULA.md` (înaintea oricărei cifre), unealta `noteaza.sh` cu 51 de verificări bune pe fișiere inventate (simulare pe procesor), `FOAIE-PENTRU-ADRIAN.md`. Predat către examene, kronos și centru; netestat cu gawk pe Windows.
