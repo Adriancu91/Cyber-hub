@@ -451,3 +451,4 @@
 - 2026-12-28 08:20 · supraveghetor · Raportul de dimineață bun (1856 trec). Ciorna pre-înregistrării liniei noi (B1 / B5) scrisă în `cyberspace/plan/ciorna_preinregistrare_linia_noua.md`, nu e în vigoare până la „da”-ul lui Adrian; paza CM-X propusă la ≤ 1,153441. Coada fără sarcini.
 - 2026-12-28 12:20 · supraveghetor · Fără lucru Kronos de dimineață, nicio problemă nouă. Citite M-76 (discuții RO, M1 / M2) și P-A (P6-652) pentru ciorna liniei noi. Coada fără sarcini.
 - 2026-12-28 14:20 · supraveghetor · Citirea ciornei de către `examene` primită: numerele corecte; paza CM-X refăcută pe reuniune adăugată (§3.1) și sumele `itemi` CM-1 / R4 trecute la §8 (`a3fb275`). Coada fără sarcini.
+- 2026-12-28 15:20 · supraveghetor · C-205 nota 14:58 preluată: regula RoGPT2-base scrisă înaintea oricărei cifre (§9 al ciornei, `9d4a718`: biți pe octet, W = 512, text după 2023 scos din amestec, interval 95 % + 1 %); B5 = §10 (alegerile pe scurt). Coada fără sarcini.

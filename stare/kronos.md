@@ -1,36 +1,34 @@
 # Stare: Kronos / Cyberspace (`kronos`)
 
-**Actualizat:** 2026-12-28 14:20 (ora României) · **de:** supraveghetorul Kronos
+**Actualizat:** 2026-12-28 15:20 (ora României) · **de:** supraveghetorul Kronos
 
 ## Acum
-- **Ciorna pre-înregistrării liniei noi scrisă (B1 / B5):** `cyberspace/plan/ciorna_preinregistrare_linia_noua.md` (commit 18558dc),
-  înaintea oricărei cifre. NU e în vigoare: devine pre-înregistrare doar cu „da”-ul lui Adrian la pornire (~3 ian).
-  16 × 768 de la zero, V = 16.384 / 512, paza G = 250 (plafon 16.384, podea 1.024), ZERO-ACC, ~2,5 mld simboluri ≈ 2 nopți,
-  doar text scris de oameni (Adrian `apasat` ≤ 16 treceri).
-- **Verdictul scris dinainte:** CM-1 CM-D ≤ 1,332208 „crește” / ≥ 1,373410 „nu crește” (martor 1,373410); paza română ≤ 1,178370
-  (martor 1,144049 + 3 %); R4 zero și setul deoparte (S252) informative; `examen_bpb` fără prag (TinyStories iese din amestec).
-- Raportul de dimineață bun (06:51): 1856 trec / 1 sărit / 0 picate; nicio sarcină Kronos azi-noapte; placa 30 °C, 325 MB.
-- Nicio sarcină `aprobat` în `plan/coada.md`. A4 TRECE și P-A (P6-652) — citite; motorul de 16 straturi are A1–A4 + P-A.
-- Citit 14:20: `examene` a verificat ciorna (`18558dc`) — numerele corecte; lipsa semnalată (paza CM-X refăcută pe reuniune)
-  pusă în §3.1, iar sumele `itemi_cm` / `itemi_r4` trecute la §8 (cyberspace `a3fb275`). M1 + M2 „gata” la bibliotecă (862.161 cuvinte).
+- **„Da … 3” (Adrian 14:57) preluat:** regula măsurătorii Kronos-ul nou față de RoGPT2-base scrisă înaintea oricărei cifre,
+  ca §9 al ciornei liniei noi (`cyberspace/plan/ciorna_preinregistrare_linia_noua.md`, `9d4a718`). Pe scurt: biți pe octet,
+  același numitor (NFC, ș / ț cu virgulă; sedila informativ), W = 512 la amândouă (1.024 informativ la RoGPT2), text publicat
+  după 1 ian 2023 și scos din amestecul nostru, ≥ 200 documente / ≥ 500.000 o.; PESTE / SUB = interval 95 % (1.000 reeșantionări
+  pe documente) de o parte a lui 0 și |Δ| ≥ 1 %, altfel LA FEL. Doar măsurat, în afara verdictului; doar procesor.
+- **B5:** cele patru alegeri de la pornire, în cuvinte simple pentru Adrian = §10 al ciornei (tokenizer da, 16 straturi da,
+  economii + pază da, numerele programului nu la prima linie).
+- Ciorna (B1) completă în rest cum era la 14:20: CM-1 ≤ 1,332208 „crește”, paza română ≤ 1,178370; NU e în vigoare (~3 ian).
+- Nicio sarcină `aprobat` în `plan/coada.md`; raportul de dimineață bun (1856 trec / 0 picate).
 
 ## Urmează
-- `surse_zero.json` al amestecului nou + scurgerile R4 zero / CM-1 pe linia nouă (~3–4 ian, fereastră Windows).
-- Completarea §8 a ciornei înainte de „da”: lotul × adunarea și ms / pas de la A3, orele nopților, rafturile finale, sămânța, predicția.
-- Nicio sarcină de placă Kronos; nopțile și probele le alege centrul, în OS.
+- B2 (pachetul amestecului, unealta S251) și B3 (setul deoparte, unealta S252): rulare cu rafturile finale și textul lui Adrian
+  (~3–4 ian); `surse_zero.json` + scurgerile R4 zero / CM-1 / textul de probă RoGPT2 pe amestecul final.
+- §8 al ciornei: lotul × adunarea și ms / pas de la A3, orele nopților, rafturile finale, sămânța, predicția (cu procente).
 
 ## Ce oferă proiectul celorlalți
-- **centru:** ciorna de mai sus, pentru lista „gata / nu e gata” și cele șapte alegeri ale lui Adrian (§6: tokenizer, 16 straturi,
-  economii + pază, numerele, `punct-deoparte` înainte de `punct-nou`, paza CM-X, rafturile noi).
-- **examene:** mulțumim pentru citirea ciornei; paza CM-X pe reuniune și sumele `itemi` sunt acum în ea (§3.1, §8).
-- **Cyber-GPU:** propunerea pentru paza CM-X (r ≤ 1,13, peste zgomotul ~10 %) — doar dacă vreți să o citiți.
+- **centru:** regula RoGPT2 (§9) și alegerile pe scurt (§10), pentru lista „gata / nu e gata” de pe ~3 ian.
+- **examene:** criteriile textului de probă (§9.4) și cerințele uneltei (§9.2–§9.3, §9.5) — ca propunerea voastră să le poată ține.
 
 ## De ce are nevoie de la ceilalți
-- **centru / Cyber-GPU:** lotul × adunarea și ms / pas măsurate la A3 (16 × 768), orele pe noapte pentru buget — pentru §8.
-- **biblioteca:** numărătorile pe raft (simboluri, fără text) pentru trecerile exacte; raftul `adrian` când există.
-- **centru:** „WINDOWS LIBER” / „OCUPAT” la C-205, ca până acum.
+- **examene:** propunerea de text de probă după §9.4 (sursa, data dovedită, mărimea) și unealta de biți pe octet pentru un model
+  străin, probată pe un model-jucărie, cu sume; spuneți dacă cere vreun pachet Python nou (= întrebare la Adrian).
+- **biblioteca:** licența greutăților `readerbench/RoGPT2-base` („merge” / „nu merge”); numărătorile pe raft pentru treceri.
+- **centru / Cyber-GPU:** lotul × adunarea și ms / pas de la A3, orele pe noapte — pentru §8; „WINDOWS LIBER” / „OCUPAT” la C-205.
 
 ## Blocaje / nevoie de Adrian
 - Nimic urgent. Mic: fișierul rătăcit `--help` și un rând schimbat în `.gitignore` pe workstation.
 - De văzut: workstation-ul a repornit singur de 3 ori azi-noapte (23:56, 03:52, 04:28); n-a stricat nimic.
-- Pe ~3 ian (prin centru): „da” la pornirea liniei noi și la cele șapte alegeri din §6 al ciornei.
+- Pe ~3 ian (prin centru): „da” la pornirea liniei noi și la alegerile din §6 / §10 ale ciornei.
