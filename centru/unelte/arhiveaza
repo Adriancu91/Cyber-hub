@@ -1,0 +1,115 @@
+#!/usr/bin/env python3
+"""Butonul „arhivează”: arhiveaza [--arata] [predare] [coada] [comenzi]   (fără nume = toate trei) — după REGULI.md §9.
+   Mută rândurile VECHI din centru/PREDARE.md (jurnalul datat de la coadă), placa/COADA.md (jurnalul plăcii) și notele vechi
+   ale centrului din COMENZI.md în arhiva/<data>/, fără să șteargă nimic:
+     1. copia ÎNTREAGĂ a fiecărui fișier în arhiva/<data>/<nume>-<HHMM>.md, verificată la număr de octeți — commit separat;
+     2. versiunea scurtă, cu rândul „Istoria până la <data>: <calea>” sub titlu — al doilea commit; apoi push.
+   Socoteala: octeții rămași + octeții mutați = octeții de la început (altfel se oprește fără să scrie nimic).
+Ce rămâne: PREDARE — ultimele PASTREAZA_PREDARE rânduri datate de la coadă (implicit 5) sau câte trebuie ca fișierul să aibă
+≤ 50 de rânduri; COADA — cele mai noi rânduri de jurnal, până la 60 de rânduri cu totul; COMENZI — notele centrului mai noi de
+ZILE zile (implicit 2), plus cea mai nouă notă a fiecărei comenzi și ultima notă „WINDOWS OCUPAT / LIBER”.
+NU rescrie secțiunile „Acum” (asta cere judecata centrului) și nu atinge rândurile sesiunilor din COMENZI.md.
+Un fișier sub limita lui (REGULI §3) nu e atins (ORICUM=1 îl scurtează totuși). --arata = doar spune ce ar muta. HUB=<cale> = alt hub (probe pe o copie); FARA_PUSH=1 = doar commit-uri locale.
+"""
+import os, re, subprocess, sys
+from datetime import datetime, timedelta
+from zoneinfo import ZoneInfo   # ora României, cu tot cu ora de vară
+
+RO = ZoneInfo('Europe/Bucharest'); ACUM = datetime.now(RO)
+ZILE = int(os.environ.get('ZILE', '2')); PASTREAZA = int(os.environ.get('PASTREAZA_PREDARE', '5'))
+FISIERE = {'predare': 'centru/PREDARE.md', 'coada': 'placa/COADA.md', 'comenzi': 'COMENZI.md'}
+LIMITE = {'centru/PREDARE.md': 60, 'placa/COADA.md': 80, 'COMENZI.md': 80}   # REGULI §3 (rânduri; COMENZI în KB)
+LUNI = 'ian|feb|mar|apr|mai|iun|iul|aug|sep|oct|noi|dec'
+
+
+def sh(*c, ok=True):
+    r = subprocess.run(c, capture_output=True, text=True)
+    if ok and r.returncode: sys.exit(f'!!! {" ".join(c[:3])} a eșuat: {(r.stdout + r.stderr).strip()[:200]}')
+    return r.returncode, r.stdout.strip()
+
+
+def predare(L):
+    """Mută din blocul de rânduri datate de la sfârșitul fișei (jurnalul), cele mai vechi întâi."""
+    dat = re.compile(rf'^- \*\*\d{{1,2}} ({LUNI}) \d\d:\d\d')
+    j = len(L)
+    while j > 0 and not L[j - 1].strip(): j -= 1
+    i = j
+    while i > 0 and dat.match(L[i - 1]): i -= 1
+    de_mutat = max(0, min(j - i - PASTREAZA, len(L) - 50)) if j - i > PASTREAZA else 0
+    return set(range(i, i + de_mutat))
+
+
+def coada(L):
+    """Mută cele mai vechi rânduri datate de sub „## Jurnalul plăcii”, până rămân 60 de rânduri cu totul."""
+    dat = re.compile(r'^- \d{4}-\d\d-\d\d \d\d:\d\d · ')
+    s = next((k for k, l in enumerate(L) if l.startswith('## Jurnalul')), None)
+    if s is None: return set()
+    idx = [k for k in range(s + 1, len(L)) if dat.match(L[k])]
+    return set(idx[:max(0, min(len(L) - 60, len(idx) - 10))])
+
+
+def comenzi(L):
+    """Mută notele centrului mai vechi de ZILE zile; rămân cea mai nouă notă a fiecărei comenzi și ultima «WINDOWS …»."""
+    nota = re.compile(r'^- \*\*notă centru \((\d{4}-\d\d-\d\d \d\d:\d\d)\):\*\*'); prag = ACUM - timedelta(days=ZILE)
+    muta, bloc = set(), []
+
+    def inchide():
+        if not bloc: return
+        tine = {bloc[-1][0]} | {[k for k, _, w in bloc if w][-1]} if any(w for _, _, w in bloc) else {bloc[-1][0]}
+        muta.update(k for k, t, _ in bloc if k not in tine and t < prag)
+    for k, l in enumerate(L):
+        if l.startswith('### '): inchide(); bloc = []
+        m = nota.match(l)
+        if m: bloc.append((k, datetime.strptime(m.group(1), '%Y-%m-%d %H:%M').replace(tzinfo=RO), 'WINDOWS OCUPAT' in l or 'WINDOWS LIBER' in l))
+    inchide()
+    return muta
+
+
+def main():
+    a = sys.argv[1:]; arata = '--arata' in a; a = [x for x in a if x != '--arata'] or list(FISIERE)
+    if any(x not in FISIERE for x in a): sys.exit('folosire: arhiveaza [--arata] [predare] [coada] [comenzi]')
+    aici = os.path.dirname(os.path.abspath(__file__))
+    os.chdir(os.environ.get('HUB') or sh('git', '-C', aici, 'rev-parse', '--show-toplevel')[1])
+    if not arata:
+        if sh('git', 'status', '--porcelain', '--', *FISIERE.values())[1]: sys.exit('!!! fișierele au schimbări necomise — comite-le întâi')
+        if not os.environ.get('FARA_PUSH') and sh('git', 'pull', '-q', '--rebase', ok=False)[0]: sys.exit('!!! PULL EȘUAT — nu arhivez pe un hub vechi')
+    zi, ora = f'{ACUM:%Y-%m-%d}', f'{ACUM:%H%M}'; plan = []
+    for n in a:
+        p = FISIERE[n]; B = open(p, 'rb').read(); L = B.decode('utf-8').splitlines(keepends=True)
+        lim = LIMITE[p]; peste = len(B) > lim * 1000 if n == 'comenzi' else len(L) > lim
+        if not peste and not os.environ.get('ORICUM'):
+            print(f'{p}: {len(L)} rânduri, {len(B)} o. — sub limită ({lim} {"KB" if n == "comenzi" else "rânduri"}), nu mut nimic (ORICUM=1 ca să muți totuși)'); continue
+        M = {'predare': predare, 'coada': coada, 'comenzi': comenzi}[n](L)
+        ram = [l for k, l in enumerate(L) if k not in M]; mut = [l for k, l in enumerate(L) if k in M]
+        r, m = len(''.join(ram).encode()), len(''.join(mut).encode())
+        print(f'{p}: {len(B)} o., {len(L)} rânduri → rămân {len(ram)} rânduri ({r} o.) + mutate {len(mut)} rânduri ({m} o.); '
+              f'suma {r + m} {"= " + str(len(B)) + " ✓" if r + m == len(B) else "≠ " + str(len(B)) + " ✗"}')
+        if r + m != len(B): sys.exit('!!! SOCOTEALA NU IESE — nu scriu nimic')
+        if arata:
+            for l in mut[:3] + (['  …\n'] if len(mut) > 4 else []) + mut[-1:] * (len(mut) > 3): print('    ar muta: ' + l.strip()[:110])
+        if mut: plan.append((p, B, ram, len(mut), f'arhiva/{zi}/{os.path.basename(p)[:-3]}-{ora}.md'))
+    if arata or not plan: print('(--arata: nimic scris)' if arata else 'nimic de mutat'); return
+    os.makedirs(f'arhiva/{zi}', exist_ok=True)
+    for p, B, ram, k, dest in plan:                                  # pasul 1: copiile întregi
+        if os.path.exists(dest): sys.exit(f'!!! {dest} există deja — mai încearcă peste un minut')
+        open(dest, 'wb').write(B)
+        if os.path.getsize(dest) != len(B): sys.exit(f'!!! copia {dest} nu are {len(B)} octeți — oprit înainte de scurtare')
+        print(f'  copia întreagă: {dest} · {os.path.getsize(dest)} o. = {len(B)} ✓')
+    sh('git', 'add', *[d for *_, d in plan]); sh('git', 'commit', '-qm', f'centru: arhiva {zi} — copiile intregi ({", ".join(os.path.basename(p) for p, *_ in plan)})')
+    for p, B, ram, k, dest in plan:                                  # pasul 2: versiunile scurte
+        rand = f'Istoria până la {zi} {ACUM:%H:%M}: `{dest}` (întreagă; {k} rânduri mutate de aici).\n'
+        t = 1 if ram and ram[0].startswith('# ') else 0
+        nou = ram[:t] + ([] if t == 0 else ['\n']) + [rand] + ([] if t and len(ram) > 1 and not ram[1].strip() else ['\n'] if t == 0 else []) + ram[t:]
+        open(p, 'w', encoding='utf-8', newline='').write(''.join(nou))
+        print(f'  {p}: acum {len(nou)} rânduri, {os.path.getsize(p)} o. (= rămase {len("".join(ram).encode())} + rândul «Istoria» {os.path.getsize(p) - len("".join(ram).encode())})')
+        lim = LIMITE[p]; peste = os.path.getsize(p) > lim * 1000 if p == 'COMENZI.md' else len(nou) > lim
+        if peste: print(f'  ?? {p} e tot peste limită ({lim} {"KB" if p == "COMENZI.md" else "rânduri"}): restul cere mâna centrului (secțiunile «Acum», rezultatele lungi) — unealta nu le rescrie')
+    sh('git', 'add', *[p for p, *_ in plan]); sh('git', 'commit', '-qm', f'centru: {", ".join(os.path.basename(p) for p, *_ in plan)} scurtate dupa REGULI 9 (istoria in arhiva/{zi}/)')
+    if os.environ.get('FARA_PUSH'): print('două commit-uri LOCALE (FARA_PUSH=1) — nimic împins'); return
+    for i in range(4):
+        if sh('git', 'push', '-q', ok=False)[0] == 0: print('arhivat + împins'); return
+        sh('git', 'pull', '-q', '--rebase', ok=False)
+    sys.exit('!!! PUSH EȘUAT de 4 ori — arhiva e doar local')
+
+
+main()

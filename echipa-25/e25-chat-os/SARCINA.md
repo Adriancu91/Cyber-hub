@@ -1,0 +1,8 @@
+# SARCINA — e25-chat-os (centrul, 2026-12-28 19:26; C-215 A + Adrian 19:07)
+**Scopul:** diff-uri gata de citit pentru chatul cu Kronos din OS (ca `e25-drum24`: tu nu scrii în depozitul OS-ului; OS-ul le aplică după „sigur” de la revizie). Citește `echipa-25/e25-revizie-os/CHAT-KRONOS.md` (cele 12 constatări), `echipa-25/e25-revizie-os/reparatii-5/C215/`, din depozitul OS (doar citire, `https://github.com/Adriancu91/cyber-universe`) `docs/CHAT_KRONOS.md`, `CLAUDE.md` și codul programului `kronos-chat`. Pentru fiecare diff: ce schimbă, de ce, testul lui (rulat de tine pe copia ta, cu ieșirea în `DOVADA.txt`), ce NU atinge.
+**Pași (în ordinea asta; commit după fiecare):**
+1. **Scoaterea discuției într-un fișier** (Adrian 19:07): o comandă / o tastă care scrie toată discuția într-un singur fișier text, perechi `Întrebare: …` / `Răspuns: …`, o linie goală între ele — exact forma din `echipa-25/e25-chat-unelte/` (citește-i `CITESTE.md`), scris prin adăugare + sincronizare, fără să rescrie istoricul.
+2. **Răspunsul mai lung de 32 de simboluri** și pe mai multe rânduri (limita ca parametru, cu o valoare implicită propusă și motivul), cu oprirea din tastă.
+3. **Alegerea modelului** din fereastră (lista modelelor de pe disc, inclusiv cele antrenate în OS — constatarea C215-9), fără să schimbe ordinea implicită de azi.
+4. Dacă mai e timp: C215-2, C215-3, C215-5, C215-6, câte un diff fiecare.
+**Livrabilul:** `echipa-25/e25-chat-os/diff/NN-<nume>.diff` + `CHAT-OS.md` (tabel: diff, ce face, testul, starea) + `PREDARE → cyber-universe` și `PREDARE → e25-revizie-os` în stare. Cod scris de tine, de la zero, în stilul depozitului; nimic care atinge placa sau antrenarea.

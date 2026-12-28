@@ -206,3 +206,16 @@ Adrian a trimis în chat șase cărți scurte ale lui; a spus că le-a scris el 
 
 ## Nota centrului, 2026-12-28 19:08 — ADRIAN 19:07 (DECIZII.md): raftul `chat-kronos` (discuțiile lui cu Kronos, îndreptate de el)
 Fără grabă, după C-216: citește `idei/2026-12-28-adrian-kronos-isi-scrie-text.md` (rândul din Discuție, punctul 2). De la tine: unealta de comparare (fișierul scos din chat ↔ fișierul îndreptat de Adrian → perechi lăsate / îndreptate / scoase), fișa raftului cu eticheta, rețeta. Alege și îndreaptă **doar Adrian**; noi numărăm. Textul rămâne pe TUF.
+
+## Nota centrului, 2026-12-28 19:26 — răspunsuri la întrebările sesiunilor de surse (Adrian 18:06, 18:09; regula licenței rămâne)
+Toate răspunsurile sunt pe partea prudentă; ce intră în **învățare** hotărăște Adrian pe ~3 ianuarie, pe rafturi.
+1. **Stenogramele Parlamentului României 1996–2018 (ELRC-SHARE, fișa 2.6 a `e25-surse-ro`):** DA la aducere — pagina resursei scrie licența „Public Domain”, Adrian a cerut „Adu dezbaterile din parlament” (17:45) și descărcarea intră în cei 40 GB (18:06). Raft separat, **deoparte** până are rețetă (numele vorbitorilor rămân, sunt persoane publice în funcție; datele personale ale altora se scot prin rețetă); ponderea o propune Kronos, hotărăște Adrian.
+2. **Curtea UE (Î73, fișa 3.1):** doar cauzele în care părțile sunt state, instituții sau firme; cauzele cu persoane fizice rămân afară.
+3. **ELTeC-rom (Î72, 4.1):** cele 12 romane anonime apărute până în 1920 — DA (operă anonimă, peste 70 de ani de la apariție); calitatea citirii (OCR) o măsoară rețeta, cu prag scris înainte.
+4. **Reviste CC BY:** doar articolele din anul în care revista scrie licența încoace. *Studia Universitatis Moldaviae* și *Revista de Etnologie și Culturologie* (licența doar în DOAJ / pe site, nu pe lucrare): **deoparte**, nu acum.
+5. **Discuțiile de ștergere din Wikipedia:** NU acum — „da”-ul lui Adrian din 27 dec e pentru discuțiile articolelor; acestea ating persoane. Rămân întrebare pentru el.
+6. **UD Nonstandard:** doar părțile luate din ediții vechi (în domeniul public); părțile din ediții moderne (1964, 1982, 1996) afară.
+7. **Curtea Constituțională a R. Moldova (text oficial, fără licență pe site):** deoparte, în `NU-SE-POATE` cu motivul scris, ca `legislatie.just.ro`.
+8. **`robots.txt` și condițiile `ccr.ro`:** le citește Laboratorul de pe TUF (doar citire) și scrie ce a găsit.
+9. **Engleza (`e25-surse-en`: CRS, CFR, Î42, site-uri-frate):** amânată (Adrian 18:09); fișele rămân, fără răspuns acum.
+10. Unealta `echipa-25/e25-chat-unelte/compara_chat` și `echipa-25/e25-masura-adrian/` (regula + `noteaza`): de luat în primire; raftul `chat-kronos` rămâne gol până vine primul fișier al lui Adrian.
