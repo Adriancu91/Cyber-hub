@@ -1,0 +1,36 @@
+diff --git a/user/src/bin/kronos.rs b/user/src/bin/kronos.rs
+index 1465684..2d3ea6b 100644
+--- a/user/src/bin/kronos.rs
++++ b/user/src/bin/kronos.rs
+@@ -1414,19 +1414,20 @@ fn export_history(hist: &str) -> Result<(String, usize), String> {
+ 
+ /// The prompt: as many of the latest exchanges as fit in about 3/4 of the context, then the question.
+ fn ask_prompt(tok: &Tokenizer, turns: &[(String, String)], question: &str, context: usize) -> (String, usize) {
+-    let tail = alloc::format!("{}{}\n{}", ASK_Q, question, ASK_A.trim_end());
+-    let mut first = 0;
+-    loop {
+-        let mut p = String::new();
+-        for (q, a) in &turns[first..] {
+-            p += &alloc::format!("{}{}\n{}{}\n\n", ASK_Q, q, ASK_A, a);
+-        }
+-        p += &tail;
+-        if first == turns.len() || tok.encode(&p).len() <= context * 3 / 4 {
+-            return (p, turns.len() - first);
++    // C215-3 (hub `echipa-25/e25-revizie-os/CHAT-KRONOS.md`): from the newest exchange backwards, one more while the
++    // prompt still fits. Before, the search began with the whole history and dropped the oldest exchange one at a
++    // time, encoding everything left at every step: with a long history, most of the wait before each answer.
++    let mut prompt = alloc::format!("{}{}\n{}", ASK_Q, question, ASK_A.trim_end());
++    let mut used = 0;
++    for (q, a) in turns.iter().rev() {
++        let longer = alloc::format!("{}{}\n{}{}\n\n{}", ASK_Q, q, ASK_A, a, prompt);
++        if tok.encode(&longer).len() > context * 3 / 4 {
++            break;
+         }
+-        first += 1;
++        prompt = longer;
++        used += 1;
+     }
++    (prompt, used)
+ }
+ 
+ /// One question typed at the keyboard: lines ending in `\\` continue on the next one (joined with a space). `None` = the

@@ -10,7 +10,8 @@ Tot ce e aici e **SIMULARE pe procesor** (un disc în memorie) + construirea pro
 | `diff/02-raspuns-lung.diff` (peste 01) | În fereastră: răspuns de până la 128 de simboluri (sau `--n`), pe cel mult 8 rânduri, oprit din Esc; numărătoarea simbolurilor pe rândul de jos | `proba/t_raspuns.rs`: 6 / 6 trec; proba lui 01 rulată din nou: 9 / 9; 01 apoi 02 se aplică pe `e34476c`; construire fără avertismente. **Esc și rândul de jos: neprobate** (țin de fereastră → QEMU) | gata de revizie |
 | `diff/03-alege-modelul.diff` (peste 02) | Ctrl+L în fereastră: lista modelelor de pe disc și de pe stick, cu cele antrenate în OS; Sus / Jos, Enter deschide fereastra cu modelul ales | `proba/t_modele.rs`: 5 / 5 trec; `default_model` e la octet aceeași; probele 01 și 02 rulate din nou trec; 01, 02, 03 se aplică în ordine; construire fără avertismente. **Lista desenată, tastele și fereastra nouă: neprobate** (→ QEMU) | gata de revizie |
 | `diff/04-c215-2-bula-inalta.diff` (peste 03) | C215-2: cea mai nouă bulă, mai înaltă decât fereastra, se desenează cu ultimele 14 rânduri (înainte: fereastra goală) | `proba/t_bula.rs`: 3 / 3 trec; probele 01–03 rulate din nou trec; 01–04 se aplică în ordine; construire fără avertismente. **Desenul adevărat: neprobat** (→ captură în QEMU) | gata de revizie |
-| 05… — C215-3, -5, -6 | — | — | nefăcute (vezi la sfârșit) |
+| `diff/05-c215-3-prompt-de-la-capat.diff` (peste 04) | C215-3: promptul se caută de la cel mai nou schimb înapoi (același prompt, mult mai puține codări la un istoric lung) | `proba/t_prompt.rs`: 3 / 3 trec (300 de istorice: același prompt; 300 de schimburi: 26 de codări în loc de 276) — cu un **tokenizer de probă**, nu cel al modelului; probele 01–04 rulate din nou trec; 01–05 se aplică în ordine; construire fără avertismente | gata de revizie |
+| C215-5, C215-6 | — | — | nefăcute (vezi la sfârșit) |
 
 ## Diff 01 — scoaterea discuției într-un fișier (Adrian, 28 dec 19:07)
 
@@ -155,8 +156,32 @@ Ideea reparației e a reviziei (`reparatii-5/C215/reparatie.diff`); codul de aic
 
 **Ce rămâne OS-ului (QEMU):** un istoric pus dinainte cu un răspuns de ~1.000 de caractere → captura arată bula.
 
+## Diff 05 — C215-3: promptul căutat de la cel mai nou schimb
+
+**Ce schimbă.** `ask_prompt` (folosită de fereastră, de `--conversatie` și de `--intreaba`) pornește de la întrebare și
+adaugă schimburi vechi, de la cel mai nou înapoi, cât timp promptul încape în 3/4 din context. Înainte pornea cu tot
+istoricul și scotea câte un schimb vechi, codând de fiecare dată tot ce rămânea.
+
+**De ce.** Constatarea C215-3: cu un istoric lung (care nu se golește singur), cea mai mare parte din așteptarea de
+dinaintea fiecărui răspuns era această căutare. Proba, 300 de schimburi: 276 de codări și 10,5 MB de text codat înainte;
+26 de codări și 64 KB acum. **Cât timp se câștigă în OS: nemăsurat** (viteza codării nu e măsurată aici).
+
+**Același prompt?** În probă, da: 300 din 300 de istorice (la 266 istoricul nu încăpea întreg) dau același text și același
+număr de schimburi folosite. **Probabil** și cu tokenizerul adevărat: cele două căutări dau același rezultat ori de câte
+ori un istoric mai lung nu se codează în mai puține simboluri decât unul mai scurt — adevărat pentru tokenizerul de probă,
+neverificat pentru BPE-ul modelului (nu am rulat modelul). Dacă undeva diferă, diferența e de un schimb vechi în plus sau în minus.
+
+**Ce NU atinge.** Textul promptului, etichetele, pragul de 3/4, istoricul de pe disc, răspunsul. Rândurile din jurnal
+„N schimburi … M folosite” rămân cu aceleași cifre (unde promptul e același).
+
+**Ce rămâne OS-ului (QEMU):** `kronos-kgr` (`--intreaba`: „1 schimburi … 1 folosite”) și `kronos-fereastra` neschimbate.
+Ideea e a reviziei (`reparatii-5/C215/reparatie.diff`); codul de aici e scris separat, peste diff-urile 01–04.
+
 ## Ce a rămas nefăcut din sarcină (pasul 4)
-C215-3, C215-5, C215-6 ca diff-uri separate: **nefăcute** (timpul). C215-3 există în
-`e25-revizie-os/reparatii-5/C215/reparatie.diff` (față de `c8d2cb75`; atinge `ask_prompt`, pe care diff-urile de aici nu o
-ating, dar nu am verificat că se aplică peste ele). Din C215-6, diff-ul 02 face oprirea din Esc și numărătoarea; răspunsul
-arătat cuvânt cu cuvânt în bulă nu e făcut. C215-5 (istoricul recitit la fiecare tastă) nu e atins.
+C215-5 și C215-6 ca diff-uri separate: **nefăcute** (timpul; echipa se închide la 20:00). Din C215-6, diff-ul 02 face
+oprirea din Esc, aruncarea tastelor apăsate între timp și numărătoarea de pe rândul de jos; răspunsul arătat cuvânt cu
+cuvânt în bulă nu e făcut. C215-5 (istoricul recitit de pe disc la fiecare tastă) nu e atins: cere ca fereastra să țină
+schimburile în memorie — o schimbare mai mare a lui `Chat`, de făcut de sesiunea OS.
+Din `reparatii-5/C215/reparatie.diff` al reviziei rămân neacoperite aici C215-1 (istoricul scris prin adăugare — cea mai
+gravă constatare) și C215-4: acel diff e față de `c8d2cb75` și **nu am verificat** că se aplică peste diff-urile de aici
+(atinge `answer_one` și `ask_prompt`, schimbate și de 02 și 05 — probabil cere potrivire de mână).

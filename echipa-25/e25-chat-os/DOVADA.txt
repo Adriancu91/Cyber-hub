@@ -143,3 +143,28 @@ cod de iesire: 0
 TOATE TREC
 TOATE TREC
 TOATE TREC
+
+==================================================================================================================
+DOVADA — diff 05 (C215-3: promptul cautat de la cel mai nou schimb). SIMULARE pe procesor + construire; tokenizer de proba (NU cel al modelului); nimic in OS / QEMU / pe placa.
+Data: 2026-12-28 19:44 (Bucuresti). OS: cyber-universe main e34476c + diff 01 + 02 + 03 + 04; un singur fisier schimbat: user/src/bin/kronos.rs.
+
+== 1. git apply pe o copie curata, in ordine ==
+01, 02, 03, 04, 05 in ordine pe e34476c: se aplica; fisierul rezultat e cel construit (cmp)
+
+== 2. construirea: cd user && cargo build --release --bin kronos (rustc 1.103.0-nightly (69d1f356e 2026-12-27)) ==
+cod de iesire: 0
+    Finished `release` profile [optimized] target(s) in 8.18s
+avertismente: 0
+
+== 3. proba pe procesor: python3 proba/ia-functiile.py <OS>/user/src/bin/kronos.rs luat.rs ask_prompt && rustc -O --edition 2021 t_prompt.rs && ./t_prompt ==
+TRECE 1. acelasi prompt si acelasi numar de schimburi ca functia veche — 300 din 300 la fel; la 266 dintre ele istoricul nu incapea intreg
+TRECE 2. 300 de schimburi, context 1024: mult mai putine codari — vechi: 276 codari, 10509983 octeti; nou: 26 codari, 63899 octeti; 25 schimburi folosite
+TRECE 3. fara istoric / intrebare care nu incape singura: ca inainte — promptul = doar intrebarea, 0 schimburi folosite
+TOATE TREC
+cod de iesire: 0
+
+== 4. probele diff-urilor 01-04 rulate din nou pe fisierul cu toate cele 5 diff-uri ==
+TOATE TREC
+TOATE TREC
+TOATE TREC
+TOATE TREC

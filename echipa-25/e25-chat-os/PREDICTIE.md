@@ -39,3 +39,11 @@ Proba pe procesor (`proba/t_bula.rs`: `bubble_skip` și `wrap` luate din fișier
 2. Istorice obișnuite (bule care încap): aceleași bule desenate ca înainte, pe 200 de istorice făcute de probă: **DA**.
 3. Construirea cu 01–04: **DA**.
 Praguri: 1 și 2 trebuie să treacă. Desenul adevărat (captura din QEMU) rămâne OS-ului.
+
+## Diff 05 — C215-3, promptul căutat de la cel mai nou schimb (2026-12-28 19:43, înainte de prima rulare a probei)
+Proba pe procesor (`proba/t_prompt.rs`: `ask_prompt` luată din fișierul schimbat; funcția veche copiată în probă; un tokenizer de probă care numără cuvinte și semne — NU cel adevărat). Ce cred că iese:
+1. Același prompt și același număr de schimburi folosite ca funcția veche, pe 300 de istorice făcute de probă (0–60 de schimburi, contexte 64–1024): **DA**.
+2. Istoric de 300 de schimburi, context 1024: funcția veche codează de peste 250 de ori, cea nouă de sub 30 de ori; octeții codați scad de peste 100 de ori: **DA**.
+3. Fără istoric / întrebare care nu încape singură: la fel ca înainte (promptul = doar întrebarea, 0 folosite): **DA**.
+4. Construirea cu 01–05: **DA**.
+Praguri: 1 și 3 trebuie să treacă (altfel diff-ul schimbă promptul și nu se predă); 2 e câștigul, numărat, nu măsurat în timp.
