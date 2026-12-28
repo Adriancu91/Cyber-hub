@@ -1,6 +1,6 @@
 [package]
 name = "primire_text"
-version = "0.1.0"
+version = "0.2.0"
 edition = "2021"
 description = "Primirea textului scris de Adrian si de prietenii lui (rafturile adrian / prieteni): forma, codarea, datele despre oameni, numaratorile, setul de validare pus deoparte; fara dependente din afara hub-ului"
 license = "MIT"
@@ -13,3 +13,4 @@ path = "src/lib.rs"
 aduna_set = { path = "../aduna_set" }
 sita_intern = { path = "../sita_intern" }
 pachet_kronos = { path = "../../../echipa-25/e25-pachete/pachet_kronos" }
+compara_chat = { path = "../compara_chat" }

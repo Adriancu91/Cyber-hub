@@ -23,11 +23,11 @@ primul fișier al lui Adrian. Rețeta: `retete/chat-kronos/RETETA.md`. Unealta: 
 - Întrebările **măsurătorii** (`lista-adrian-01`, `echipa-25/e25-masura-adrian/REGULA.md` §6) nu ajung pe raft: primirea refuză
   fișierele care încep cu `masura-`, `raspunsuri-`, `note-`; filtrul de scurgeri al lui Kronos trece peste amestec înaintea
   fiecărei antrenări (potriviri = 0).
-- Date despre oameni: după comparare, ambele părți trec prin `primire_text` (opririle `DATE_OAMENI`, `NUME_OAMENI`, `LEGATURA`),
-  ca la raftul `adrian`; Adrian ridică o oprire doar cu rândul „lasă”.
+- Date despre oameni: după comparare, ambele părți trec prin `primire_jsonl` (`primire_text` 0.2.0; opririle `DATE_OAMENI`,
+  `NUME_OAMENI`, `LEGATURA`, ca la raftul `adrian`; rețeta v0.2 §3); Adrian ridică o oprire doar cu rândul „lasă”.
 
 ## 3. Regulile de curățare
-Doar normalizarea N a uneltei (ș ț cu virgulă, spații) și N1–N7 ale `primire_text`. Niciun cuvânt schimbat de noi; nicio
+Doar normalizarea N a `compara_chat` (ș ț cu virgulă, spații); `primire_jsonl` nu schimbă nimic (copiază rândurile la octet). Niciun cuvânt schimbat de noi; nicio
 îndreptare „cu mâna” (1 %) pe acest raft: îndreptarea e chiar munca lui Adrian, iar numărul ei e măsura.
 
 ## 4. Proba

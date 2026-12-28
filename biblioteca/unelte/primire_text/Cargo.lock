@@ -7,14 +7,19 @@ name = "aduna_set"
 version = "0.5.1"
 
 [[package]]
+name = "compara_chat"
+version = "0.2.0"
+
+[[package]]
 name = "pachet_kronos"
 version = "0.1.0"
 
 [[package]]
 name = "primire_text"
-version = "0.1.0"
+version = "0.2.0"
 dependencies = [
  "aduna_set",
+ "compara_chat",
  "pachet_kronos",
  "sita_intern",
 ]

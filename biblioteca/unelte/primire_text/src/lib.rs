@@ -568,3 +568,47 @@ pub fn alege_validare(fis: &[(String, Vec<u64>)], vechi: &[String]) -> Vec<Optio
     }
     loc
 }
+
+// ---- 0.2.0: modul JSONL pentru ieșirea `compara_chat` (raftul `chat-kronos`; rețeta `chat-kronos` v0.2, sesiunea
+// `biblioteca`, 28 dec 2026). Aceleași trei căutări ca la fișiere (`LEGATURA`, `DATE_OAMENI`, `NUME_OAMENI`), pe
+// întrebarea și pe răspunsul fiecărei perechi; nimic nu se schimbă în text.
+
+/// Unde s-a găsit, într-o pereche.
+pub fn parte(rand: usize) -> &'static str {
+    if rand == 2 {
+        "întrebarea"
+    } else {
+        "răspunsul"
+    }
+}
+
+/// Motivele pentru care o pereche se oprește (în ordinea `LEGATURA`, `DATE_OAMENI`, `NUME_OAMENI`), fiecare cu ce s-a
+/// găsit. Textul de căutat e „\n<întrebare>\n<răspuns>”: rândul 1 e gol (căutarea numelor sare titlul), rândul 2 e
+/// întrebarea, rândul 3 răspunsul. Rândurile noi din interiorul unui răspuns sunt schimbate în spații doar pentru căutare.
+pub fn verifica_pereche(intrebare: &str, raspuns: &str, lasate: &[String]) -> Vec<(&'static str, Gasit)> {
+    let q: String = intrebare.chars().map(|c| if c == '\n' || c == '\r' { ' ' } else { c }).collect();
+    let r: String = raspuns.chars().map(|c| if c == '\n' || c == '\r' { ' ' } else { c }).collect();
+    let mut t = String::from("\n");
+    t.push_str(&q);
+    t.push('\n');
+    t.push_str(&r);
+    let mut o = Vec::new();
+    for g in legaturi(&t) {
+        o.push(("LEGATURA", g));
+    }
+    for g in date_oameni(&t) {
+        o.push(("DATE_OAMENI", g));
+    }
+    for g in nume_oameni(&t, lasate) {
+        o.push(("NUME_OAMENI", g));
+    }
+    o
+}
+
+/// Amprenta unei perechi pentru lista „lasă”: primele 12 cifre hex ale SHA-256 al „<întrebare>\n<răspuns>”.
+pub fn amprenta_pereche(intrebare: &str, raspuns: &str) -> String {
+    let mut t = String::from(intrebare);
+    t.push('\n');
+    t.push_str(raspuns);
+    amprenta(&t)
+}
