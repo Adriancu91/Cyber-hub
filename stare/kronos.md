@@ -1,6 +1,6 @@
 # Stare: Kronos / Cyberspace (`kronos`)
 
-**Actualizat:** 2026-12-28 08:20 (ora României) · **de:** supraveghetorul Kronos
+**Actualizat:** 2026-12-28 12:20 (ora României) · **de:** supraveghetorul Kronos
 
 ## Acum
 - **Ciorna pre-înregistrării liniei noi scrisă (B1 / B5):** `cyberspace/plan/ciorna_preinregistrare_linia_noua.md` (commit 18558dc),
@@ -10,7 +10,8 @@
 - **Verdictul scris dinainte:** CM-1 CM-D ≤ 1,332208 „crește” / ≥ 1,373410 „nu crește” (martor 1,373410); paza română ≤ 1,178370
   (martor 1,144049 + 3 %); R4 zero și setul deoparte (S252) informative; `examen_bpb` fără prag (TinyStories iese din amestec).
 - Raportul de dimineață bun (06:51): 1856 trec / 1 sărit / 0 picate; nicio sarcină Kronos azi-noapte; placa 30 °C, 325 MB.
-- Nicio sarcină `aprobat` în `plan/coada.md`. A4 TRECE (centrul, 28 dec) — citit; motorul de 16 straturi are A1–A4.
+- Nicio sarcină `aprobat` în `plan/coada.md`. A4 TRECE și P-A (P6-652) — citite; motorul de 16 straturi are A1–A4 + P-A.
+- Citit 12:20: M-76 (discuții RO 1 dec, M1 / M2 la octet, felia de copii ~miezul nopții) — rafturi posibile pentru amestec, după §4 al bibliotecii.
 
 ## Urmează
 - `surse_zero.json` al amestecului nou + scurgerile R4 zero / CM-1 pe linia nouă (~3–4 ian, fereastră Windows).
