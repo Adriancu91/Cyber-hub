@@ -68,3 +68,5 @@ pagina scrisă în `examene/*/SURSE.md`.
 ## Sunt examene (doar pentru notare, niciodată pe rafturi)
 Belebele, FLORES-200, Global PIQA, GSM8K **test**, ARC **test**, HumanEval(+), MBPP **test** și copiile lui, subiectele
 oficiale EN și Bac, EC-1, R1, COD-1, PL1/PL2, fișierul de test FineWeb-2 — ale agentului `examene` și ale lui Kronos.
+| bibliotecile digitale cu scanări (BCU Cluj `dspace.bcucluj.ro`, Biblioteca Digitală a Bucureștilor, Biblioteca Națională, Moldavica) | fără licență de refolosire scrisă (doar „Copyright ©”), text = citire brută de program; găsite și citite de `e25-surse-ro` (§4.3), 28 dec 2026 — drumul cinstit: o cerere scrisă a lui Adrian pentru cărțile vechi | ce pierdem: periodice și cărți vechi românești, nemăsurat |
+| `readerbench/ro-stories`, `littlewho/Rupert`, „The Romanian Language Repository” | eticheta de licență e pusă de cel care a adunat, nu de autori (printre ei oameni în viață; poezie „scraped from the web”); citite de `e25-surse-ro` (§4.4), 28 dec 2026 | ce pierdem: ~6 mil. de cuvinte de povestiri și poezie modernă |

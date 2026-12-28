@@ -867,3 +867,13 @@ numelor globale și la `--spatiu 1`; apoi a doua probă; (b) nimic până la rep
 curățat de mână doar în parte: **proba 1 = 16 / 30** (cuvinte rupte la capăt de rând în 8, litere greșite în 7).
 **Variante:** (a) EL4 (lipirea, prin program) + EL5 (alegerea romanelor după partea de cuvinte necunoscute, prag scris
 înainte), apoi proba 2; (b) îndreptarea de mână — prea mult; (c) afară. **Recomand (a).**
+
+## Î73 (părere + aprobare, punctele 1, 2, 7) — Curtea de Justiție a UE în română, 2007–2012 (~35 mil. de cuvinte, SOCOTIT): cea mai mare sursă RO nouă
+`CATALOG.md` 9.13 (găsită de `e25-surse-ro`). Pagina „Dreptul de autor” (citită azi): deciziile se pot reproduce cu sursa
+numită, fără a le denatura și **cu indicarea modificărilor**; **nu scrie nimic despre folosirea comercială** (ca la Europarl,
+politica de refolosire a Comisiei, Decizia 2011/833/UE, ar acoperi documentele luate de la Oficiul pentru Publicații — de
+citit pentru documentele Curții). **Numele persoanelor fizice** din cauze (până în 2018 nu erau ascunse).
+**Variante:** (a) se iau doar cauzele fără persoane fizice (între firme, state, instituții), cu lista modificărilor
+(curățarea prin program) lângă date; (b) toate, cu numele înlocuite prin program; (c) nu. **Recomand (a)**, după ce
+centrul confirmă că Decizia 2011/833/UE acoperă și documentele Curții de la Oficiul pentru Publicații; apoi o probă de 30
+și o rețetă de adus (document cu document, ritm blând).
