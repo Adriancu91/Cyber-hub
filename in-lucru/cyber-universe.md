@@ -1,1 +1,1 @@
-ocupat · început 2026-12-28 13:36 · sarcina: Z4-2 p. 2 (reluată, sesiunea 09:42 a căzut fără push) + predările e25 / navigator 78 · estimat gata: 15:45
+liber · terminat 2026-12-28 15:00 · următorul pas: Z5-2 (raportul listei) din „Primele 10”; A5 pe placă cu primul model de 16 straturi; A6 după B2 (Kronos)
