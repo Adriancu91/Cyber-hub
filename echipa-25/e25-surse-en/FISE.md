@@ -187,3 +187,74 @@ cuvinte de explicație scrisă de oameni, toate dinainte de 2022, cu listă și 
 nu sunt ale mele: **Î42** (dreptul de autor în afara SUA — la Adrian) și rezervarea împotriva antrenării de pe
 `congress.gov`. Arhivele mari, curate ca formă, sunt Federal Register și CFR (F2, F3), dar textul e sec. NASA și USGS
 sunt PDF cu drepturi pe document: nu acum. **Nicio sursă federală nu poate porni azi.**
+
+---
+
+## Fișa 4 — PubMed Central și arXiv, doar CC BY / CC BY-SA / CC0 și doar până în 2021 (10.6, 12.2, 12.3)
+
+Hotărârea deja luată (Î12, `biblioteca/HOTARARI.md`): doar aceste licențe, doar din surse gratuite, **ultimele la rând**.
+Fișa spune **cum** se aduce legal felia și **cât** ar fi.
+
+### 4a. PubMed Central (articole de biologie și medicină)
+**Ce e.** Arhiva de articole a Bibliotecii Naționale de Medicină a SUA: peste 10 milioane de articole (SCRIS DE SURSĂ,
+`pmc.ncbi.nlm.nih.gov/about/intro/`). Doar o parte au licență care lasă refolosirea.
+
+**Regulile, citite azi.** `pmc.ncbi.nlm.nih.gov/tools/openftlist/`: aducerea automată e îngăduită **numai** prin patru
+servicii — PMC Cloud Service, OAI-PMH, E-Utilities, BioC; orice altă adunare în masă e interzisă („is prohibited”);
+licența se citește la fiecare articol. `robots.txt` (`pmc.ncbi.nlm.nih.gov`): îngăduie `/articles/`, `/tools/`, `/api/`,
+restul oprit, `Crawl-delay: 1`; fără semne AI. **Serverul vechi de fișiere (`ftp.ncbi.nlm.nih.gov`) are
+`Disallow: /`** → nu se folosește (rețetele vechi care iau arhive de acolo nu mai sunt bune).
+
+**Calea legală: PMC Cloud Service** (`pmc.ncbi.nlm.nih.gov/tools/pmcaws/` și `README.txt` din depozit, citite azi).
+Un depozit public în nor, **gratuit, fără cont**, și prin HTTPS (`pmc-oa-opendata.s3.amazonaws.com`). Fiecare articol
+are dosarul lui (`PMC<număr>.<versiune>/`) cu: XML-ul, **un fișier de text simplu scos de ei din XML** (`.txt`) și o
+fișă JSON cu `license_code`, dacă e retras (`is_retracted`), dacă e text vechi citit de program (`is_historical_ocr`),
+dacă e doar manuscris de autor (cod `TDM`, fără licență liberă) și suma MD5 a fiecărui fișier. Lista articolelor se
+face cu serviciul de căutare E-Utilities, care are filtre de licență și de an — tot serviciu numit de ei.
+
+**Cât e (MĂSURAT azi prin E-Utilities, doar numărători):** acces deschis cu totul 8.514.523; **CC BY publicate până în
+2021: 2.615.974** (fără cele retrase: 2.615.913; intrate în arhivă până la 31 dec 2021: 2.549.880); **CC0 până în 2021:
+162.236**; CC BY-SA până în 2021: 714. Mărimea textului: `HEAD` pe 30 de articole CC BY (cele mai noi de până în 2021,
+nu o probă din toată plaja): 24 au fișierul `.txt` la versiunea 1, **media 46.548 o., mediana 45.503** (MĂSURAT) →
+~7.000 de cuvinte pe articol cu tot cu bibliografie (SOCOTIT). **Toată felia: ~120 GB de text, ~18 miliarde de
+cuvinte (SOCOTIT)** — de zeci de ori peste ce ne trebuie. **O felie de 1 GB = ~21.500 de articole = ~150 mil. de
+cuvinte brute**, poate ~100 mil. după scoaterea bibliografiei și a tabelelor (SOCOTIT).
+
+**Forma.** Text simplu făcut de sursă din XML (bun: fără PDF); XML JATS pentru cine vrea titlurile de secțiuni.
+
+**Riscuri.** (1) **Medicină** — Î11 și Î29: sfaturile medicale nu intră acum; articolele de cercetare nu sunt sfaturi,
+dar hotărârea e a centrului; se pot alege reviste de biologie, nu clinice. (2) **Atribuirea:** CC BY cere autorii și
+sursa fiecărui articol → lista de atribuiri are un rând pe articol (se face din fișa JSON). (3) Într-un articol CC BY
+pot fi figuri și citate ale altora; textul însuși e al autorilor. (4) Engleză științifică grea, multe prescurtări,
+bibliografii lungi (de scos prin regulă). (5) Până în 2021 nu e text de model, dar sunt articole traduse sau scrise
+de autori care nu au engleza ca limbă maternă — proba de 30 spune cât de curat e. (6) Nume de pacienți nu apar, dar
+apar numele autorilor și adresele lor de e-mail (de scos prin regulă). (7) Lucrări retrase: se scot după fișă.
+
+**Verdictul: trece** (licență pe articol, citită din fișa fiecăruia; cale de aducere numită de sursă, gratuită;
+`robots.txt` respectat), **în condițiile Î12** — adică ultimele la rând și doar o felie aleasă după reguli scrise
+(licența CC BY sau CC0, anul ≤ 2021, neretrase, fără text vechi citit de program). Felia de ~1 GB e sub prag.
+
+### 4b. arXiv (lucrări de matematică, fizică, informatică)
+**Regulile, citite azi.** `info.arxiv.org/help/license/index.html`: licența o alege autorul pentru fiecare versiune și
+nu se mai poate schimba; pe lângă CC BY și CC BY-SA există NC-SA, NC-ND și licența proprie arXiv (care nu lasă
+refolosirea) — acelea nu se iau. `info.arxiv.org/help/bulk_data/index.html`: textul întreg se ia de la **Amazon S3**
+(PDF și surse LaTeX) sau de la **Kaggle** (doar PDF); metadatele (cu licența fiecărei lucrări) prin interfața lor sau
+de la Kaggle; cere respectarea condițiilor interfeței și a licenței fiecărei lucrări.
+`info.arxiv.org/help/bulk_data_s3.html`: depozitele S3 sunt **„requester pays” — cel care descarcă plătește Amazon**;
+tot setul avea ~9,2 TB în aprilie 2025 (SCRIS DE SURSĂ), în arhive de ~500 MB care **amestecă toate licențele**.
+`robots.txt`: `arxiv.org` — `Crawl-delay: 15`, îngăduie `/abs`, `/pdf`, `/html`, **oprește `/e-print` și `/src`**
+(sursele LaTeX); `export.arxiv.org` — **`Disallow: /`**, deși pagina lor îl recomandă pentru felii mici (nelimpede).
+Condițiile interfeței (`info.arxiv.org/help/api/tou.html`): pagina s-a deschis, dar n-am apucat să scot din ea regula
+despre textul întreg → **DE RECITIT**.
+
+**Cât e.** Câte lucrări sunt CC BY / CC BY-SA / CC0 și până în 2021: **nemăsurat** — se numără doar din fișierul de
+metadate (câțiva GB), pe care nu l-am adus. Nu dau o cifră din memorie.
+
+**Riscuri.** (1) **Bani:** calea cu surse LaTeX costă (S3 plătit) — regula proiectului: nu plătim nimic fără Adrian.
+(2) Calea gratuită (Kaggle) dă doar PDF → ne trebuie un cititor de PDF bun, pe care nu-l avem; formulele ies stricate.
+(3) Ca să scoți doar lucrările CC BY trebuie aduse arhivele întregi și aruncat restul (zeci–sute de GB pentru puțin).
+(4) `robots.txt` oprește tocmai căile surselor pe site. (5) Text foarte greu, plin de formule: potrivit doar treptei 12.
+
+**Verdictul: de întrebat, și nu acum.** Licența e limpede pe fiecare lucrare, dar nu există azi o cale **gratuită și
+în formă de text** pentru felia noastră. Dacă centrul vrea totuși: întâi metadatele (numărătoarea pe licență și an),
+apoi întrebarea despre bani la Adrian. PubMed Central (4a) dă același fel de text, gratuit și gata scos.
