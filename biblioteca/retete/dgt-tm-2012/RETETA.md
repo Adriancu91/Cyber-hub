@@ -78,7 +78,7 @@ numirea”, „de numire a”. E DA4 de la `dgt_acquis` mai strâns: tiparele DA
 1 + 4: 179.592 de cuvinte în plus — „pașaportul” animalelor și al plantelor, „pașaportul electronic” dintr-o listă de
 mărfuri, „procedura de numire a personalului”, rubrica goală „data nașterii;” a unui formular). Rămân afară și două
 formulare cu rubrici „data nașterii: (zz/ll/aaaa)” (27.538 de cuvinte) — prudent, le las. Pe arhivele 1 + 4 TM8 scoate **37
-de acte, 149.094 de cuvinte** (8,6 % din cuvintele românești; 29 de liste de sancțiuni sau de persoane, 2 formulare, 6 acte de
+de acte, 149.094 de cuvinte** (8,6 % din cuvintele românești; 26 de liste de sancțiuni sau de persoane, 2 formulare, 9 acte de
 numire, MĂSURAT; lista citită de mine, fără să intre în hub).
 
 **Proba 2** (pe ieșirea 0.2.0, arhivele 1 + 4, 761 de acte, 1.271.247 de cuvinte; sămânța 2026122821, alte ferestre):
@@ -94,7 +94,7 @@ automată 0; dubluri 0. → **pragul (27) e atins.**
 | Vol_2012_1 + Vol_2012_4, fără `--ferit` | `6e32429f8f83b11bbfafd05f835cb6514690fc78187fd985f8d2a098eaf1a702` | `5bcc6a97c9d16c747792d543e328851a5fea49f07f9ae3e459ba26698e920f06` |
 | toate 6, cu `--ferit` (TM7) | suma o scrie Laboratorul; `cmp` Rust = martor | idem |
 **Predicția (scrisă înainte de rulare):** toate 6 cu TM7: **4,4–4,8 mil. de cuvinte** (SOCOTIT: 5.139.859 minus ~8,6 % din
-cuvintele românești ale ediției, cu dublurile TM5 schimbate puțin), `TM8_acte_persoane` 80–200. Dacă iese în afara plajei,
+cuvintele românești ale ediției, cu dublurile TM5 schimbate puțin), `TM8_acte_persoane` 50–250. Dacă iese în afara plajei,
 nu schimb regula după cifră: scriu de ce. Pașii: ca la §4, cu `cargo test` = **3 teste verzi** și ieșirile `$D/tm2`,
 `$D/tm2-martor`; `cmp` la fel; `sha256sum $D/tm2/*`. În hub: `tm2/numaratori.json` și sumele. „Gata” la sume: punctul 8
 (centrul semnează în `GATA-PENTRU-KRONOS.md`).

@@ -168,3 +168,22 @@ Judecata e cea scrisă înainte, în rețetă §4; am refăcut eu fiecare punct 
 → **PREDARE → kronos:** `~/biblioteca-kronos/gutenberg-t6t7-20261227/raft/texte.jsonl` pe TUF, SHA-256
 `302bd597…dca9e` (`numaratori.json` `1cb41e59…f543`); atribuirea în `ATRIBUIRI.md`.
 
+
+## 10. Treapta 11, felia „copii”: sumele Laboratorului (tura a patruzecea, 28 dec 2026, ~20:50) — engleza e amânată (Adrian 18:09), aici doar verificarea
+Laboratorul a adus și a rulat `RETETA-T11-COPII` (28 dec 09:16–19:59; `laborator-tuf/biblioteca/gutenberg-t11copii-20261227/SUME.md`).
+Judecata scrisă înainte (rețeta §4):
+1. testele: 10 verzi — **DA**; 2. oglinda: cele 30 de fișiere ale probei au sumele mele (30 / 30) — **DA**;
+3. G18 pe cele 30 = cifrele mele (23263 → 10, 37357 → 2) — **DA**; 4. proba28: `521bb089…a1669` / `2e430837…7ad11` = rețeta — **DA**;
+5. predicția rulării întregi — **NU**: G18 pune deoparte **601 din 3.116 cărți (19,3 %)**, nu 3–12 %; pe raft **2.340 de cărți**
+   (nu 2.700–3.000), **117.370.921 de cuvinte** (în plaja 100–160 mil.).
+**De ce a ieșit în afara plajei (m-am uitat, cum cere §4.5):** plaja mea era prea strânsă pentru o probă de 30. În probă au
+fost 2 cărți cu semne din 30: intervalul de 95 % pentru 2 / 30 e 0,8–22 % (Clopper–Pearson, SOCOTIT), iar dacă adevărul e
+19,3 %, să vezi 2 sau mai puține din 30 se întâmplă în ~5 % din probe (SOCOTIT). Greșeala e a predicției, nu a programului:
+pașii 1–4 dau la octet ce am dat eu. În `deoparte-g18.tsv` (601 rânduri, 3.196 de semne, MĂSURAT): 231 de cărți au un singur
+semn, 78 au 10 sau mai multe — literatura pentru copii de dinainte de 1930 folosește des aceste cuvinte, mai ales în dialoguri.
+**Regula nu se schimbă după cifră** (Î62 (a): deoparte, nimic șters). Variante pentru mai târziu (doar ale centrului): (a) cele
+601 rămân deoparte; (b) cititorii (`CITITOR.md`) citesc întâi cele 231 cu un singur semn, ca să vadă dacă semnul e al cărții sau
+al unui personaj judecat de carte.
+**Starea:** pașii 1–4 trecuți; raftul „literatură pentru copii (en)” e **candidat la „gata”** cu 2.340 de cărți / 117.370.921
+de cuvinte — „gata” cere centrul (punctul 8), cu predicția ratată spusă limpede. Engleza fiind amânată, nu-l trec în
+`GATA-PENTRU-KRONOS.md` §1 până nu spune centrul.
