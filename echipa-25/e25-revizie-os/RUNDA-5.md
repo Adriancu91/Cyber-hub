@@ -1163,3 +1163,25 @@ Doar citire de cod; diff-urile e25-drum24 aplicate pe o copie a lui `e34476c6` (
 
 ### Primele 10, acum (chatul)
 1. **RO56-1** (pierdere de date, sigur, pe `main`: aplicat 06) · 2. **RO56-2** (blocaj, sigur) · 3. RO55-3 / C215-2 (fereastra goală la răspuns lung: 04 sau reparația în desenul nou) · 4. RO56-3 (lent) · 5. RO56-4 (mărunt) · 6. ordinea lanț / P6-660 (conflicte) · 7. testul QEMU `kronos-fereastra --n 12` de reînregistrat după 02. Antrenarea: neschimbat față de trecerea 54 (T54-1 … R5-2) + RO55-1, RO55-2.
+
+## Trecerea 57 (2026-12-28 23:12–23:30) — unirea P6-662 în `main` (`76e92796`) și cererea de probă 24 × 768 (drumul M)
+Am citit cod, am construit nucleul cu `cargo check` și am rulat o probă pe procesor (SIMULARE). Nimic în QEMU, nimic pe placă, nimic în depozitul OS. Predicția: `PREDICTIE-55.md`, scrisă înainte (6 / 6).
+
+### Răspunsul la cererea `76e9279` (nota centrului 21:51: „sigur” pe commitul unit)
+- **(U) Unirea `76e92796` = `wip/P6-662`, sigur.** Arborele lui `76e92796` e identic cu `f31ceae5`; `git diff a33966c4 76e92796 -- kernel/ tools/` e gol (`f31ceae5` și `b1594976` sunt doar documente). Deci în `kernel/` sunt exact diff-urile e25-drum24 01–03, ca în trecerea 56.
+- **(1) Rândul probei scrie doar `punct-proba.ck`, sigur (urmărit de două ori).** `--pasi-513 4000` ≤ limita probei → `ckpt_513_place(true, true)` = `punct-proba.ck` (`gpu_i14.rs` r. 23674–23685); pe probă nu se cere acordul (r. 18747: „proba: punctele ei stau separat, punct.ck neatins”); `--mareste-24` e primit doar pe probă și nu scrie model (trecerile 55–56). Scrierea folosește doar `punct-proba.ck.nou` / `.vechi` lângă el. Cele două `antrenare punct-513` doar citesc. Loc pe disc: 214.372 MiB liberi (PF-4, raportul 19:09, r. 247), un punct cere 2.095 MiB.
+- **(2) Punctul PF-4 rămas pe disc nu e reluat, sigur.** Rândul 1: `row_phase` vede pasul 8.000 ≥ 4.000 → „punctul de pe disc e al unei rulari terminate” → faza pe BUCĂȚI de la pasul 1 (`reluare.rs` r. 103–105); `ckpt_513_find` dă eroare (alt rând) → „pornesc de la pasul 1”, iar `punct-proba.ck` se rescrie. Rândul 2: punctul de la capătul bucăților al rândului 1 are `trecere proba 300` = rândul → faza pe SIMBOLURI (T54-2, r. 23826 nu se aplică). Rândul așteptat la rândul 1: `acum: faza pe BUCATI (punctul de pe disc e al unei rulari terminate)`.
+- **(3) Lista** `gata/LISTA-PROBA-24-marire.txt`: 670 de octeți, doar LF, LF la capăt, sha256 `5d1531d69ddd4982a3c777855c64a7f0a711af5e1755a5fe1d6ca10000707f96`. Bună.
+- **(4) Heap-ul (R60-1 al reviziei motorului): de acord, sigur pe cod.** La fiecare punct „într-un fișier” sunt vii deodată 3 copii ale punctului (modelul meu: 3,00 ×). Dacă rândul 2 trece de plafon: PANIC, repornire, `INTRERUPT`; `punct.ck` rămâne neatins (sigur); pe disc poate rămâne un `punct-proba.ck.nou` de 2.095 MiB (probabil nu încurcă: următoarea scriere îl rescrie). **Reparația RO57-1 de mai jos scoate o copie (−2.095 MiB la 24 × 768).** Cu ea, proba are loc și cu ambele rânduri într-o pornire; fără ea, citirea lui N din PF-4 cerută de centru rămâne poarta.
+
+### Constatarea nouă
+- **RO57-1 · blocaj (oprirea probei de 24 × 768 sau a unei nopți mari) · sigur (urmărit de două ori), probat pe procesor:** `punct_control.rs` `save_inner`, ramura „un fișier” (r. 340–395 pe `76e92796`): (a) citește tot punctul vechi doar ca să afle generația (R60-2); (b) recitește punctul nou întreg în heap și îl decodează, deci punctul, fișierul și copia decodată sunt vii deodată. Calea pe bucăți face deja recitirea pe sume, bucată cu bucată. **Reparația** (`reparatii-5/T57/reparatie.diff`, +30 / −10, un singur fișier): recitirea pe SHA-256, câte 4 MiB (`file_sha`), și generația din primii 96 de octeți (`read_index`). Vârful scade de la 3 la 2 copii; Z4-1 rămâne întreg (octetul stricat e refuzat cu „recitit”, punctul vechi întreg). Proba: `reparatii-5/T57/` (azi 3,00 ×, reparat 2,02 ×; TOATE TREC). În QEMU: `antrenare-punct-bucati`, `-513-punct`, `-513-trecere-proba`, `--lungi -513-mareste-24-proba`.
+
+### Necitit încă
+`wip/P6-663` („fără `acc`” legat, `2842f3d6`, 22:01): nu e în `main` și nu are cerere de probă. Îl citesc la trecerea următoare (reparația T57 se aplică și peste el).
+
+### Predicția 55
+1 DA · 2 DA · 3 DA · 4 DA (3,00 ×) · 5 DA (2,02 ×) · 6 DA → 6 / 6.
+
+### Primele, acum (proba 24 × 768)
+1. **RO57-1** (blocaj, sigur, reparație gata) · 2. RO56-1 (pierdere de date în chat, sigur, pe `main`: diff 06) · 3. RO56-2 · 4. RO55-1 (probabil) · 5. RO55-2 (probabil) · restul ca în trecerea 56.

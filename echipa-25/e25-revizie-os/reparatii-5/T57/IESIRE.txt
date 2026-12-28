@@ -1,0 +1,5 @@
+azi (76e92796): varful heap-ului la scrierea punctului = 3.00 x punctul; la 24 x 768 (2095 MiB): ~6285 MiB; Z4-1 (octet stricat refuzat, punctul vechi intreg, fara rest): DA
+  asteptat: peste 2,1 x (testul pica pe codul de azi) -> TRECE
+reparat (reparatie.diff): varful heap-ului la scrierea punctului = 2.02 x punctul; la 24 x 768 (2095 MiB): ~4234 MiB; Z4-1 (octet stricat refuzat, punctul vechi intreg, fara rest): DA
+  asteptat: cel mult 2,1 x -> TRECE
+TOATE TREC
