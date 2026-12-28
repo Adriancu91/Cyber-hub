@@ -1,6 +1,6 @@
 # VERIFICARE-placa-COADA — varianta scurtă a `placa/COADA.md` (gata de pus; o pune doar stăpânul fișierului)
 
-Făcută de `taie.py` la 2026-12-28 19:40, pe hub `1f9ff8192`. **Dacă `placa/COADA.md` s-a schimbat între timp, se rulează din nou `python3 echipa-25/e25-economie-citire/taie.py .`** (fișierele se refac pe forma nouă).
+Făcută de `taie.py` la 2026-12-28 19:42, pe hub `7a7bd005e`. **Dacă `placa/COADA.md` s-a schimbat între timp, se rulează din nou `python3 echipa-25/e25-economie-citire/taie.py .`** (fișierele se refac pe forma nouă).
 
 - **Ce s-a mutat:** rândurile din jurnalul plăcii de dinainte de 27 dec. Rândurile 18–74 din fișierul de început (57 rânduri), un singur bloc, întregi.
 - **Primul rând mutat începe cu:** `- 2026-12-24 00:15 · centru · 00:15 · **M-A, faza întâi GATA la 0`

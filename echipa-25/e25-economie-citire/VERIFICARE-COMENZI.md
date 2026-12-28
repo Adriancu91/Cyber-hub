@@ -1,6 +1,6 @@
 # VERIFICARE-COMENZI — varianta scurtă a `COMENZI.md` (gata de pus; o pune doar stăpânul fișierului)
 
-Făcută de `taie.py` la 2026-12-28 19:40, pe hub `1f9ff8192`. **Dacă `COMENZI.md` s-a schimbat între timp, se rulează din nou `python3 echipa-25/e25-economie-citire/taie.py .`** (fișierele se refac pe forma nouă).
+Făcută de `taie.py` la 2026-12-28 19:42, pe hub `7a7bd005e`. **Dacă `COMENZI.md` s-a schimbat între timp, se rulează din nou `python3 echipa-25/e25-economie-citire/taie.py .`** (fișierele se refac pe forma nouă).
 
 - **Ce s-a mutat:** cele două liste de la sfârșit („Închise pe 23 dec” și „Mutate pe 24 dec”) — sunt doar trimiteri la arhivă, nicio comandă. **Nicio comandă nu are azi `- stare: gata` / `închis` pe rândul ei, deci după stare nu e nicio comandă închisă de mutat** (rezultat negativ, vezi `MASURA.md` și `PROPUNERI.md`). Rândurile 248–271 din fișierul de început (24 rânduri), un singur bloc, întregi.
 - **Primul rând mutat începe cu:** `## Închise pe 23 dec 2026 (întregi în `arhiva/2026-12-23/COMENZI.md`

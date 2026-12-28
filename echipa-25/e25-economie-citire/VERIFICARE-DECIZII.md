@@ -1,6 +1,6 @@
 # VERIFICARE-DECIZII — varianta scurtă a `DECIZII.md` (gata de pus; o pune doar stăpânul fișierului)
 
-Făcută de `taie.py` la 2026-12-28 19:40, pe hub `1f9ff8192`. **Dacă `DECIZII.md` s-a schimbat între timp, se rulează din nou `python3 echipa-25/e25-economie-citire/taie.py .`** (fișierele se refac pe forma nouă).
+Făcută de `taie.py` la 2026-12-28 19:42, pe hub `7a7bd005e`. **Dacă `DECIZII.md` s-a schimbat între timp, se rulează din nou `python3 echipa-25/e25-economie-citire/taie.py .`** (fișierele se refac pe forma nouă).
 
 - **Ce s-a mutat:** deciziile din 19–26 dec din „Decizii noi”. „În vigoare acum” rămâne sus, neatins; rămân și deciziile din 27–28 dec. Rândurile 53–191 din fișierul de început (139 rânduri), un singur bloc, întregi.
 - **Primul rând mutat începe cu:** `- 2026-12-19 05:21 — Adrian: **DA** pentru `reporneste` din `live/ur`

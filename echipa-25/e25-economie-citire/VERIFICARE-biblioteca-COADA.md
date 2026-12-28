@@ -1,6 +1,6 @@
 # VERIFICARE-biblioteca-COADA — varianta scurtă a `biblioteca/COADA.md` (gata de pus; o pune doar stăpânul fișierului)
 
-Făcută de `taie.py` la 2026-12-28 19:40, pe hub `1f9ff8192`. **Dacă `biblioteca/COADA.md` s-a schimbat între timp, se rulează din nou `python3 echipa-25/e25-economie-citire/taie.py .`** (fișierele se refac pe forma nouă).
+Făcută de `taie.py` la 2026-12-28 19:42, pe hub `7a7bd005e`. **Dacă `biblioteca/COADA.md` s-a schimbat între timp, se rulează din nou `python3 echipa-25/e25-economie-citire/taie.py .`** (fișierele se refac pe forma nouă).
 
 - **Ce s-a mutat:** notele centrului din 24–26 dec (de sub titlul „## Notele centrului” până la nota din 27 dec 11:08). Pașii B0–B9 și notele din 27–28 dec rămân. Rândurile 16–132 din fișierul de început (117 rânduri), un singur bloc, întregi.
 - **Primul rând mutat începe cu:** `> **2026-12-24 15:30 — pornirea.** Începi cu B0 și B1 în aceeași`

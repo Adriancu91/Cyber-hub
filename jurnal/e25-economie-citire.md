@@ -1,0 +1,1 @@
+- 2026-12-28 19:43 · toți cei 4 pași predați: MASURA.md, variantele scurte + VERIFICARE (proba la octet TRECE), PROPUNERI.md, unealta comenzi-mele + IESIRE.txt. Economia socotită: ~5,7 mil. simboluri pe zi pe drumul „pe larg” (plafon), ~0,34 mil. pe drumul cu fișa. COMENZI.md: nicio comandă închisă după stare (rezultat negativ).
