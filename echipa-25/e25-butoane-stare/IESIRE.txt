@@ -1,4 +1,5 @@
-== STARE · ora României 2026-12-28 19:35 · hub: 28 Dec 19:34 ==
+##### unelte/stare (probă pe o copie a hub-ului, 2026-12-28 19:37) #####
+== STARE · ora României 2026-12-28 19:37 · hub: 28 Dec 19:34 ==
 -- lucrează acum: 9 · libere: 24 --
   biblioteca           de la 19:30 → 21:00 · răspunsurile centrului 19:26 în HOTARARI, raftul adrian-carti (text-adrian v0.3), raftul chat-kronos
   cyber-universe       de la 18:38 → 21:30 · C-216 (cyber-universe) — diff-urile e25-drum24 01–03 (forma de 20 / 24 de straturi doar pe probă)
@@ -18,3 +19,77 @@
 -- așteaptă „da”-ul lui Adrian (din stări) --
   (nimic scris în stări)
    în ACUM.md, la „Așteaptă de la tine, Adrian”: 4 puncte (2026-12-27 14:18)
+
+##### unelte/stare-generala #####
+== STARE GENERALĂ · ora României 2026-12-28 19:37 ==
+-- sesiunile de durată: semnul · următoarea pornire după orarul din PREDARE · Acum / Urmează / Blocaje --
+kronos · fără semn · pornește: 28 Dec 20:15
+   Acum: Ciorna liniei 16, §11 (19:40, doar îndreptări de nume și fapte, niciun prag mișcat)** — după `e25-trei-ian/NEPOTRIVIRI.md`
+   Urmează: B2 / B3 (pachetul amestecului S251, setul deoparte S252) cu rafturile finale (~3–4 ian); `surse_zero.json` = unicul real.
+cyber-universe · OCUPAT de la 18:38 · pornește: 28 Dec 20:35
+   Acum: PF-4 (nota 14:58 (1), PREDAREA Cyber-GPU 535) — P6-657 `73e5bd8` [candidat], în `main`:** cuvântul doar de probă `--trecere-proba S` mută **doar** cap
+   Urmează: Unirea `wip/P6-660` după ce vede Adrian + categoria „Kronos” în meniu; finisajele chatului (`docs/CHAT_KRONOS.md` §3); A5 pe placă cu primul mod
+   Blocaj: E-mailul (C-209):** contul + **parola de aplicație** pe stick (`/usb/email.conf`, `/usb/email.parola`); și ce cont e (Gmail / Yahoo / altul), ca să șt
+cyber-gpu · liber, terminat 12-28 20:00 · pornește: 28 Dec 20:05
+   Acum: — C-216 (E), „fără `acc`” pe placă** (`integrare/cyber-gpu/C-216/predictie_C-216_fara_acc_proba.md`, `cyber-gpu` `32c16aa` predicția înainte, `79
+   Urmează: Următorul la noi: C-216 (E) b, R-4 pasul (2) — `Plan::with_act_recompute()` (loc comun, `refacere:gelu` înaintea `proj-dX+gelu`, arena mutată) + pa
+biblioteca · OCUPAT de la 19:30 · pornește: 28 Dec 22:33
+   Acum: Europarl RO** („dezbateri UE”, 9.569.243 de cuvinte): Î68 închisă (a, a, a), rețeta v1 de rulat; numele (b) MĂSURAT: 170 de
+   Urmează: La sumele Laboratorului: Europarl „gata”; DGT-TM proba de 30 pe ieșire; felia de copii §4. Răspunsurile Î70–Î73.
+   Blocaj: Aștept centrul (aprobare): **Î71** discuțiile RO (recomand a: rulare acum, raftul deoparte); **Î72** ELTeC (recomand a: EL4 + EL5);
+laborator-tuf · liber (semn vechi) · pornește: ?
+   Acum: Bancul (Adrian 12:38 „da”, nota centrului 12:39, M-34):** putere plină („performance”), 8 locuri, laptopul pe masa de răcire. Paza v3 pe baterie (
+   Urmează: C-202 MERGE (22 dec 12:04):** OS-ul lui Adrian legat la releul de pe TUF prin `/os/<semn>`; conectorul claude.ai legat (OAuth, token, `tools/list`, 6 un
+   Blocaj: Doar Adrian: Wi-Fi pasul 6 („DA” + firmware). Cheia de semnare: **făcută** (22 dec ~10:10); pentru proba e-mailului pe un cont adevărat, o parolă 
+examene · OCUPAT de la 19:42 · pornește: 28 Dec 20:23
+   Acum: Coada:** pașii 1–5, 7, 8 gata și predați; pasul 6 doar dacă Kronos îl cere. Azi: **nota centrului 14:58** (măsurătoarea
+   Urmează: După răspunsul bibliotecii (licența A / B): programul de aducere + construire a textului de probă, cu test (ca la R4).
+   Blocaj: Aștept centrul (părere): `legislatie.just.ro` („ai-train=no”, roboții de AI opriți) — îl lăsăm deoparte și pentru măsurare? Eu: da, deopart
+telecomanda · OCUPAT de la 19:22 · pornește: 28 Dec 20:34
+   Acum: Codul de control e scos** (Adrian, 25 dec, 09:47: rămâne doar cheia de azi): din pagină cu totul, din `PROTOCOL.md`, din coadă și din predări. `cod/` 
+   Urmează: Ce cer probele din QEMU și de pe workstation.
+   Blocaj: Aștept centrul: cine leagă `avertizare/` în OS, `e25-integrator` sau sesiunea OS (întrebarea e și în `stare/e25-integrator.md`); până atunci avert
+navigator · liber, terminat 12-28 15:57 · pornește: ?
+   Acum: Obiectele motorului sunt mai mici:** fiecare obiect ținea loc cât cel mai mare fel de obiect (`Map` / `Set`), deși cele mai multe sunt obiecte simple și
+   Urmează: Textele motorului: azi fiecare text cere două bucăți de memorie (453 000 de lipiri de texte pe pagina de probă); una singură ar fi de ajuns.
+suita-os · liber, terminat 12-28 10:59 · pornește: ?
+   Acum: Coada: pașii 1–6 GATA.** Azi pasul 6: `suita-os/COMPARATIE.md` — probele suitei față de aplicațiile din OS, după rapoartele laboratorului din hub (
+   Urmează: Coada e terminată. Refac `COMPARATIE.md` când apare `laborator-tuf/aplicatii/` sau un raport nou al laboratorului despre probe.
+suita-office · fără semn · pornește: ?
+   Acum: ERP Suran** (modul extra, cerut de Adrian pe 04.11, după specificația lui): **toate cele 6 etape din pachet sunt gata** (ultima: commit face4e8a). Are nom
+   Urmează: Studio: de verificat cu Adrian formularele pe hârtie (aviz, Anexa 3, nota de recepție, borderoul). După Studio: gestiunea de stocuri, pas cu pas, cu 
+   Blocaj: C-65 (ERP Suran pe primul loc):** sesiunile automate respectă limita de 1–2 șabloane pe sesiune, dar nu lucrează la ERP Suran: în PLAN.md scrie că 
+-- Echipa 25 (temporare) --
+  butoane-stare · OCUPAT de la 19:34 · uneltele stare / stare-generala / analiza (pașii 1–4) · estimat gata: 19:57
+  chat-os · OCUPAT de la 19:29 · diff-uri pentru chatul cu Kronos din OS (pasul 1: scoaterea discuției în fișier) · estimat gata: 20:00
+  economie-citire · OCUPAT de la 19:34 · economie la citire (pașii 1–4, cât încap până la 19:57) · estimat gata: 19:57
+  integrator · liber, terminat 12-25 06:57 · tura (4) — main OS, observații noi revizie-os, crate-uri schimbate; răspunsul centrului (avertizare, depozitul OS)
+  inventar · OCUPAT de la 19:34 · inventarul proiectului (INVENTAR, RECORDURI, CRONOLOGIE) · estimat gata: 19:57
+  pachete · liber, terminat 12-27 02:09 · măsura Laboratorului pe v12–v17, apoi casetele de succesiune neînchise și rândul după |} singur (SEMNE.md §18.4)
+  predare · OCUPAT de la 19:29 · ciorne pentru curățenia centrului (PREDARE, PLAN-5-IANUARIE, PENTRU-ADRIAN-3-IAN, ACUM) · estimat gata: 20:00
+  revizie-motor · liber, terminat 12-28 19:22 · rapoartele PF-4 și 24 × 768; cererea de probă OS pentru 24 × 768 / fără acc
+  revizie-os · liber, terminat 12-28 19:19 · Pasul: runda a cincea, trecerea 55 gata.
+  GATA: cercetas chat-unelte drum24 masura-adrian memoria note revizie-hub sim-a sim-b sim-c sim-d surse-en surse-ro surse-ro2 trei-ian unelte-centru
+-- cereri de probă deschise (căutare de text: „sigur” lângă cod în dosarele reviziilor; candidat = cod lângă un cand-…) --
+   în total: 18 (toate în stare/cyber-universe.md și stările care le cer); primele 6:
+  73e5bd8 · sigur OS: nu · sigur motor: da · candidat: cand-857q · P6-657 PF-4, proba trecerii bucăți → simboluri la 16 × 768 (nimic
+  854e4dd · sigur OS: da · sigur motor: da · candidat: lipsește · P6-652 P-A (nimic nou pentru placă: doar un plan construit pe proceso
+  1bf21e7 · sigur OS: da · sigur motor: nu · candidat: lipsește · P6-647 T47-3 (nimic nou pentru placă: doar un refuz în plus al cuvâ
+  24d04f6 · sigur OS: da · sigur motor: nu · candidat: lipsește · P6-631, rândul `ceasul retetei` (doar numere citite, nimic nou pentru
+  84701ee · sigur OS: da · sigur motor: da · candidat: lipsește · P6-636, cheia G în punct (nimic nou pentru placă: o cheie în plus �
+  fa2e17d · sigur OS: da · sigur motor: da · candidat: cand-834a · C-210 M-1 și M-2 reluate cu rânduri `pe parcurs` (înlocuiește cere
+-- întrebări deschise către centru („Aștept centrul” în stări) --
+  biblioteca: Aștept centrul (aprobare): Î71 discuțiile RO (recomand a: rulare acum, raftul deoparte); Î72 ELTeC (recomand a: EL4 + EL5);
+  biblioteca: Aștept centrul: citirea de pe TUF a `ccr.ro/robots.txt` și a condițiilor (CCR, din cloud nu se poate).
+  cyber-gpu: Aștept centrul: studiul „mai mare” (536) pus în `studiu/2026-12-28_mai-mare/`; răspunsul despre placa următoare dus lui Adrian (534; dacă alege o pl
+  e25-integrator: Aștept centrul: `telecomanda/avertizare` (T2-c) mi-a fost predată cu „da”-ul din 24 dec 22:39, dar atinge salutul și controlul, oprite de sarcina
+  e25-integrator: Aștept centrul: depozitul OS nu-l clonez fără un „da” scris aici (nota din 24 dec 23:13); până atunci `cargo check` și QEMU rămân sesiunii O
+  e25-pachete: Aștept centrul: 4 articole (124 de rânduri) cu `MainList` = propriul titlu: pagina ascunde rezumatele, desfacerea le scrie (nu știe titlul). Le las așa
+  … și încă 28
+-- planul 5 ianuarie pe părți (centru/PLAN-5-IANUARIE.md: câte puncte · rândul „Făcut”, cum e scris acolo) --
+  A. Motorul și sistemul (sesiunea OS + Cyber-GPU; reviziile citesc; centrul rulează probele) · 9 puncte · Făcut: A1 urcarea pazei — TRECE (27 dec 11:44–12:44, `rezultate/2026-12-27-workstation-gc/REZULTAT.md`). A4 oprire
+  B. Kronos (supraveghetorul) · 6 puncte · niciun rând „Făcut” în plan
+  C. Biblioteca (+ Laboratorul pentru rulări pe TUF) · 3 puncte · niciun rând „Făcut” în plan
+  D. Examene · 1 puncte · niciun rând „Făcut” în plan
+  E. Centrul · 4 puncte · niciun rând „Făcut” în plan
+  ultimul adaos: 28 dec 19:10 — PF-4 pe placă: trecerea bucăți → simboluri la 16 × 768 a mers (`rezultate/2026-12-28-workstation-pf4/REZULTAT.md`; toate cifrele prezise ținute; verdictul îl 
