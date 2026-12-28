@@ -7,23 +7,22 @@ examene. Coloana „propun” e propunerea mea; **centrul o semnează** (rândul
 (bucăți despărțite de spații, ca în rețete). Datele stau pe TUF, în `~/biblioteca-kronos/`; în hub doar numerele.
 Atribuirile care stau lângă pachet: `ATRIBUIRI.md` (un rând pe raft, aceleași nume ca aici).
 
-## 0. Româna, pe scurt (la zi 28 dec ~20:20, după pornirea centrului de la 19:28)
+## 0. Româna, pe scurt (la zi 28 dec ~21:00: Europarl gata la sumele Laboratorului; DGT-TM 2012 cu regula TM8)
 | | sursa | cuvinte RO | cum | ce lipsește |
 |---|---|---|---|---|
-| **gata** | §1, rândurile 1–6 (Wikisource, DGT-Acquis, legi istorice, Wikivoyage, proverbe, Alecsandri) | **38.063.552** | MĂSURAT pe TUF | semnătura centrului |
+| **gata** | §1, rândurile 1–6 și 16 (Wikisource, DGT-Acquis, legi istorice, Wikivoyage, proverbe, Alecsandri, **dezbateri UE**) | **47.632.795** | MĂSURAT pe TUF | semnătura centrului |
 | **gata, cu etichetă** (§1b) | `adrian-carti` („trecut printr-un AI pentru capitole și gramatică”) | 8.734 (+ 1.370 validare) | MĂSURAT (M-81) | semnătura centrului |
-| **pe drum** | dezbateri UE (Europarl RO, 2007–2011) | 9.569.243 | MĂSURAT pe copia mea | sumele Laboratorului |
-| **pe drum** | DGT-TM 2012 | ~3,7 mil. | SOCOTIT (1 / 6 arhive) | aducerea + proba de 30 |
+| **pe drum** | DGT-TM 2012 (adus pe TUF; 5.139.859 cu v1, MĂSURAT) | **~4,6 mil.** cu TM8 | SOCOTIT (arhivele 1 + 4: TM8 scoate 8,6 %) | rerularea v2 pe TUF (11 s) + sumele; proba 2 = 27 / 30 (cu TM8) |
 | **pe drum (la noapte)** | **Curtea UE 2007–2012, fără persoane fizice** (`retete/curia-ro`, 2.640 de documente, proba părților 30 / 30) | ~25 mil. (15–30) | SOCOTIT din 5 documente | aducerea (~7 h), apoi rețeta de curățare + proba pe text |
 | **pe drum (la noapte)** | **stenogramele Camerei Deputaților 1996–2018** (ELRC-SHARE, „Public Domain”) | 75 mil. | SCRIS DE SURSĂ | citirea `robots.txt` de pe TUF, aducerea, rețeta (numele oamenilor obișnuiți), `DELICAT` |
 | **deoparte** | discuțiile Wikipediei RO până în 2022 (Î71) | ~3,9 mil. | SOCOTIT | numele (6 / 30) |
 | **deoparte** | romanele ELTeC-rom (Î74; aducerea `retete/eltec-rom/ADUCERE.md`) | 4.456.581 | MĂSURAT pe copia mea | greșelile de citire (proba 2 = 16 / 30) |
 | **deoparte** | Biblia de la București 1688 (Î51) | 846.082 | MĂSURAT | hotărârea lui Adrian |
 | **de verificat** | reviste CC BY (9.21, 9.22 `bulmed`), politicile Wikipediei (2.10), RoDraCor, `old.gov.md` | ~15–30 mil. | SOCOTIT de `e25-surse-ro` / `-ro2` | licența recitită, rețete |
-**Gata azi: 38,07 mil.** · **cu ce e pe drum: ~151 mil.** (38,1 + 9,6 + 3,7 + 25 + 75; SOCOTIT) · **deoparte: ~9,2 mil.**
+**Gata azi: 47,63 mil.** · **cu ce e pe drum: ~152 mil.** (47,6 + 4,6 + 25 + 75; SOCOTIT) · **deoparte: ~9,2 mil.**
 Engleza (§1) e amânată, nu anulată. Cei 40 GB: §3b.
 
-## 1. Gata azi (15 rânduri)
+## 1. Gata azi (16 rânduri)
 | # | raftul | limba | cuvinte | licența (citită în pagina sursei) | sumele (în hub) | propun |
 |---|---|---|---|---|---|---|
 | 1 | literatură veche RO (Wikisource) | ro | 15.510.960 | CC BY-SA 4.0; operele în domeniul public (autori morți de peste 70 de ani) | `laborator-tuf/biblioteca/wikisource-ro-20261201/raft.numaratori.json`; fișa `rafturi/wikisource-ro.md` | **intră** |
@@ -42,10 +41,12 @@ Engleza (§1) e amânată, nu anulată. Cei 40 GB: §3b.
 | 14 | manuale EN: M1 *Light and Matter* (Crowell) | en | 243.190 | CC BY-SA 3.0 (aceeași licență mai departe) | `laborator-tuf/biblioteca/manuale-en-text-20261228/m1.numaratori.json` | **intră** |
 | 15 | manuale EN: M2 *Lessons In Industrial Instrumentation* (Kuphaldt) | en | 618.971 | CC BY 4.0 | `laborator-tuf/biblioteca/manuale-en-text-20261228/m2.numaratori.json` | **intră** |
 
+| 16 | **dezbateri UE (traducere oficială)**, Europarl v7, 2007–2011 | ro | 9.569.243 | avizul juridic al Parlamentului European (Î68 (1) a: refolosire cu sursa numită); mențiunea în `SURSA.txt` lângă date | `laborator-tuf/biblioteca/europarl-ro-v7/SUME.md` (4 / 4 sume = rețeta §1, §3; `cmp` la fel; 9 teste); fișa `rafturi/europarl-ro.md` §8 | **intră**, raft separat, cu anii; politică (Î68 (2)): în set doar cu hotărârea lui Adrian (17:45 „Adu dezbaterile din parlament”); numele rămân (Î68 (3)) |
+
 (Rândurile 14 și 15 sunt un singur raft, „manuale EN”, cu două surse.)
 
-**Împreună (SOCOTIT din cifrele MĂSURATE de mai sus):** **132.107.742 de cuvinte** — română **38.171.584**, engleză
-**93.936.158**. **Ce propun să intre:** **130.296.195** — română **38.063.552**, engleză **92.232.643** (fără „știri vechi” și
+**Împreună (SOCOTIT din cifrele MĂSURATE de mai sus):** **141.676.985 de cuvinte** — română **47.740.827**, engleză
+**93.936.158**. **Ce propun să intre:** **139.865.438** — română **47.632.795**, engleză **92.232.643** (fără „știri vechi” și
 Taskmaster-3). Simbolurile Kronos le numără Laboratorul la pachet; câte treceri pe raft socotește Kronos (C-216).
 
 ## 1b. Rafturile lui Adrian, cu etichetă (nu se adună la „scris de oameni” de mai sus)
@@ -57,25 +58,25 @@ Taskmaster-3). Simbolurile Kronos le numără Laboratorul la pachet; câte trece
 ## 2. Pe drum (gata în zilele următoare, dacă trec sumele)
 | raftul | limba | cuvinte | ce lipsește | propun |
 |---|---|---|---|---|
-| **dezbateri UE (traducere oficială)**, Europarl v7, 2007–2011 | ro | **9.569.243** (MĂSURAT pe copia mea, aceleași sume ca rețeta) | doar aducerea și sumele Laboratorului (`retete/europarl-ro/RETETA.md` §5; 38 MB, câteva minute) — Î68 închisă, Adrian 17:45 „Adu dezbaterile din parlament” | **intră**, raft separat, cu anii; numele oamenilor obișnuiți rămân (170 de rânduri, 0,05 %, fișa §7) |
+| **drept UE 2012 (traducere oficială)**, DGT-TM ediția 2013 | ro | ~4,6 mil. (SOCOTIT; v1 pe TUF: 2.526 de acte, 5.139.859, MĂSURAT) | rerularea cu `dgt_tm` 0.2.0 (TM8: actele cu liste de persoane afară) pe arhivele deja aduse, sumele (`retete/dgt-tm-2012/RETETA.md` §4, §4b) | **intră**, lângă DGT-Acquis, cu eticheta anului 2012 |
 | literatură pentru copii (Gutenberg, treapta 11, o felie) | en | ~130 mil. (SOCOTIT) | se aduce pe TUF (gata pe la miezul nopții), apoi verificarea mea §4 la sume | după §4 |
 
-Cu Europarl: română **≈47,6 mil.** de cuvinte „gata” (SOCOTIT).
+Europarl a trecut la §1 (rândul 16) la sumele Laboratorului din 28 dec 19:25.
 
 ## 3. Nu sunt gata (și de ce) — nu intră
 - Biblia de la București (1688), 846.082 de cuvinte: hotărârea lui Adrian (Î51).
 - Discuțiile Wikipediei RO: aduse pe TUF, puse deoparte; rețeta v2 gata, dar 6 / 30 de fire mai au nume (Î71).
 - Wikimanuale RO (23 / 30), Reference desk EN (18 / 30), `md` (Basarabia, 4 acte, în afara oricărui set), conversația în
   română (parcată), PEP-urile Python: sub prag sau neterminate.
-- DGT-TM 2012: aducerea acum (Î69 a), unealta Rust în tura următoare.
+- DGT-TM 2012 v1 (adus și prelucrat pe TUF, 19:41): proba 1 pe ieșire **24 / 30** — un act cu liste de sancțiuni (nume, pașapoarte) → regula TM8 (v2); după ea 27 / 30.
 - ELTeC-rom (Î72, proba 16 / 30 din cauza citirii literelor), Curtea de Justiție a UE (Î73, nume și folosirea comercială).
 - Tot ce e în `NU-SE-POATE.md` (FuLG, Stack Exchange, portalul legislativ, Senatul, DCEP, EUbookshop…).
 
 ## 3b. Cei 40 GB (Adrian, 28 dec 18:06; întâi pentru română) — socoteala
 | arhiva | GB | starea |
 |---|---|---|
-| Europarl v7 `ro-en.tgz` | 0,04 | rețeta la Laborator (sub 1 GB) |
-| DGT-TM 2012, 6 arhive | 0,59 | rețeta de aducere la Laborator |
+| Europarl v7 `ro-en.tgz` | 0,04 | adus (M-80), gata |
+| DGT-TM 2012, 6 arhive | 0,59 | adus (M-80); rerularea v2 |
 | discuțiile Wikipediei RO | (1,04, adusă înainte de 18:06) | pe TUF, deoparte |
 | Wikisource EN (M-79, cerută de centru) | 3,45 (după centru; `e25-surse-en`: copia din 2021 are 2,84) | la Laborator, nedesfăcută |
 | Curtea UE 2007–2012 (`retete/curia-ro`, 2.640 de fișiere) | ~0,7 (SOCOTIT) | rețeta la Laborator (la noapte) |

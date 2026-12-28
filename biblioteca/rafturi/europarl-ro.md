@@ -1,7 +1,7 @@
 # Fișa „dezbateri UE (traducere oficială)” — Europarl v7, partea română — sesiunea `biblioteca`, 28 dec 2026
 
-**Starea: verificat; Î68 închisă (a, a, a) — nota centrului 28 dec 17:11; Adrian 28 dec 17:45: „Adu dezbaterile din
-parlament” (C-216).** „Gata” la sumele Laboratorului (§7). Rețeta: `retete/europarl-ro/RETETA.md` v1. Niciun text din sursă în hub.
+**Starea: GATA (28 dec 2026, tura a patruzecea, §8): sumele Laboratorului = rețeta, la octet.** Î68 închisă (a, a, a) — nota
+centrului 28 dec 17:11; Adrian 28 dec 17:45: „Adu dezbaterile din parlament” (C-216). Rețeta: `retete/europarl-ro/RETETA.md` v1. Niciun text din sursă în hub.
 De ce acum: nota centrului din 28 dec 14:58 cere text **în română** scris de oameni, cu licență curată. Europarl e cea
 mai mare sursă românească nouă găsită azi care se poate aduce sub 1 GB: **~9,57 mil. de cuvinte** (MĂSURAT: 9.569.243), adică
 +~25 % față de cele ~38,15 mil. de cuvinte românești „gata”.
@@ -116,3 +116,12 @@ Subiecte delicate în probă (punctul 3, doar numărate): religie 1 (o moțiune 
   (deputați arestați, disidenți cunoscuți): e o margine de sus, nu o numărătoare de oameni obișnuiți.
 - **„Gata”:** când sumele Laboratorului (rețeta §5) se potrivesc cu §1 și §3, la octet. Fără altă probă: proba 3 e pe
   aceeași unealtă (0.2.0), 29 / 30.
+
+## 8. „Gata” (tura a patruzecea, 28 dec 2026, ~20:45)
+Laboratorul a adus și a rulat rețeta v1 pe TUF (M-80, 28 dec 19:23–19:25; `laborator-tuf/biblioteca/europarl-ro-v7/SUME.md`):
+**toate patru sumele = rețeta** (§1: `ro-en.tgz` `c7006977…ace5f`, `europarl-v7.ro-en.ro` `a1e93417…850d`; §3:
+`texte.jsonl` 66.522.876 o. `b5546d97…a782`, `numaratori.json` 424 o. `d963fba4…bf05`), martorul `cmp` la fel, 9 teste
+verzi; numărătorile de pe TUF = cele de aici (1.238 de texte, 9.569.243 de cuvinte, EP1–EP7 la fel). Mențiunea de sursă stă
+în `SURSA.txt` lângă date. Proba 3 (29 / 30) e pe aceeași unealtă 0.2.0, deci nu se repetă. Raftul trece în
+`GATA-PENTRU-KRONOS.md` §1, rândul 16, de semnat de centru. Rămân: avizul juridic principal de recitit când se deschide
+(§7); intrarea în set o hotărăște Adrian (politică, Î68 (2)).

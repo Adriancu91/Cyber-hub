@@ -22,7 +22,7 @@
   "cuvinte_wc": 9628010,
   "scris_de_sursa_cuvinte": 9628010
  },
- "stare": "rețeta v1, de rulat pe TUF de Laborator (C-216); „gata” la sumele Laboratorului",
+ "stare": "GATA (28 dec 2026): Laboratorul a adus și a rulat rețeta v1 pe TUF (M-80, 19:23–19:25); 4 / 4 sume = rețeta §1 și §3, martorul cmp la fel, 9 teste verzi",
  "iesire": {
   "unealta": "europarl_ro 0.2.0 (Rust) = martorul Python, la octet",
   "texte": 1238,
@@ -45,5 +45,12 @@
   "cuvinte_in_texte": 1108160,
   "cum": "MĂSURAT 28 dec 2026 18:12 pe ieșirea martorului (sumele = rețeta §3)",
   "hotarare": "rămân (Î68 (3) = (a))"
+ },
+ "tuf": {
+  "sume": "laborator-tuf/biblioteca/europarl-ro-v7/SUME.md",
+  "numaratori": "laborator-tuf/biblioteca/europarl-ro-v7/numaratori.json",
+  "texte": 1238,
+  "cuvinte": 9569243,
+  "cum": "MĂSURAT pe TUF"
  }
 }
