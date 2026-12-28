@@ -1,0 +1,1 @@
+- 2026-12-28 19:25 · pașii 1–3 gata: `GATA-NU-GATA.md`, `NEPOTRIVIRI.md` (19), `PENTRU-ADRIAN-propunere.md`; doar citire; PREDARE → centru. De reținut: PF-4 TRECE (5 probe pe placă), întrebarea ciornei Kronos de rescris (textul lui Adrian nu mai e condiție).
