@@ -1,0 +1,35 @@
+#!/usr/bin/env bash
+# Butonul „Stare” (nivelul 1): ce e activ ACUM, pe un singur ecran (cel mult 25 de rânduri). Doar citește; nu schimbă nimic.
+# Hub-ul: cel în care stă unealta, sau HUB=<cale> (pentru probe pe o copie). Nu face `git pull`: adu hub-ul la zi înainte.
+H=${HUB:-$(git -C "$(dirname "$0")" rev-parse --show-toplevel 2>/dev/null)}; cd "$H" 2>/dev/null || { echo "!!! nu găsesc hub-ul"; exit 1; }
+export TZ=Europe/Bucharest; ACUM=$(date '+%Y-%m-%d %H:%M'); VECHI=$(date -d '3 hours ago' '+%Y-%m-%d %H:%M'); IERI=$(date -d '24 hours ago' '+%Y-%m-%d %H:%M')
+t() { cut -c1-"${1:-150}"; }
+{
+echo "== STARE · ora României $ACUM · hub: $(git log -1 --format='%ad' --date=format-local:'%d %b %H:%M' 2>/dev/null) =="
+o=0; l=0; R=""
+for f in in-lucru/*.md; do n=$(basename "$f" .md); [ "$n" = README ] && continue; r=$(head -1 "$f")
+  case "$r" in ocupat*) o=$((o+1))
+      d=$(printf '%s' "$r" | grep -o '\(început\|reînnoit\) [0-9-]* [0-9:]*' | tail -1 | grep -o '[0-9-]* [0-9:]*$')
+      s=$(printf '%s' "$r" | sed 's/.*sarcina: *//; s/ · estimat gata.*//'); e=$(printf '%s' "$r" | grep -o 'estimat gata: [0-9:]*' | grep -o '[0-9:]*$')
+      p=""; [ -n "$d" ] && [ "$d" \< "$VECHI" ] && p=" !! peste 3 ore, poate căzută"
+      R="$R$(printf '  %-20s de la %s → %s%s · %s' "$n" "${d#* }" "${e:-?}" "$p" "$s" | t 150)"$'\n';;
+    *) l=$((l+1));; esac; done
+echo "-- lucrează acum: $o · libere: $l --"
+if [ $o -gt 8 ]; then printf '%s' "$R" | head -7; echo "  … și încă $((o-7)) (toate: stare-generala)"; else printf '%s' "$R"; fi
+[ $o = 0 ] && echo "  (nimeni)"
+echo "-- stația (ultimul rând de la C-205) --"
+grep -h 'WINDOWS \(OCUPAT\|LIBER\)' COMENZI.md 2>/dev/null | tail -1 | sed 's/^- \*\*notă centru (\([^)]*\)):\*\* */  \1 · /' | t 170 | grep . || echo "  (niciun rând OCUPAT / LIBER în COMENZI.md)"
+echo "-- ultimul rezultat de placă --"
+u=$(git log -1 --format= --name-only -- 'rezultate/*/REZULTAT.md' 2>/dev/null | grep . | head -1)
+[ -z "$u" ] && u=$(ls -d rezultate/20*/REZULTAT.md 2>/dev/null | tail -1)
+if [ -n "$u" ] && [ -f "$u" ]; then echo "  $(dirname "$u")/"; echo "  $(grep -m1 . "$u" | sed 's/^#* *//')" | t 170; else echo "  (niciun REZULTAT.md)"; fi
+echo "-- alarme (stări + poșta centrului, ultimele 24 de ore) --"
+{ grep -l '^ALARM\|ALARMĂ:' stare/*.md 2>/dev/null | sed 's/^/  în /'
+  awk -v p="$IERI" '(/^(## |### |- )/ && match($0,/[0-9]{4}-[0-9]{2}-[0-9]{2} [0-9]{2}:[0-9]{2}/)){a=substr($0,RSTART,16)} /ALARM/ && a>=p {print "  " a " · " substr($0,index($0,"ALARM"))}' posta/centru.md 2>/dev/null | tail -2; } | head -3 | t 160 | grep . || echo "  (niciuna)"
+echo "-- așteaptă „da”-ul lui Adrian (din stări) --"
+D=$(grep -iE 'a[sș]tept[ăa]?m? +(un +|pe +)?[„"]?da[”"]?([ -]|$)|AM NEVOIE DE TINE' stare/*.md 2>/dev/null | grep -v '_SABLON' | sed 's/^stare\/\([^:]*\)\.md:[-* ]*/  \1: /')
+n=$(printf '%s' "$D" | grep -c .)
+printf '%s\n' "$D" | head -4 | t 170 | grep . ; [ "$n" -gt 4 ] && echo "  … și încă $((n-4)) (toate: stare-generala)"; [ "$n" = 0 ] && echo "  (nimic scris în stări)"
+k=$(awk '/^## Așteaptă de la tine/{f=1;next} /^## /{f=0} f&&/^[0-9]+\./{n++} END{print n+0}' ACUM.md 2>/dev/null)
+echo "   în ACUM.md, la „Așteaptă de la tine, Adrian”: $k puncte ($(grep -m1 -o 'Actualizat:\** *[0-9-]* [0-9:]*' ACUM.md | grep -o '[0-9-]* [0-9:]*$'))"
+} | head -25

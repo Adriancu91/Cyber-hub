@@ -1,0 +1,44 @@
+#!/usr/bin/env bash
+# Butonul „Stare generală” (nivelul 2): toate sesiunile, ce urmează, cererile de probă, întrebările, planul 5 ianuarie. Cel mult 80 de rânduri.
+# Doar citește. Hub-ul: cel în care stă unealta, sau HUB=<cale>. Nu face `git pull`. Propunerile și cuvintele pentru Adrian le scrie centrul.
+H=${HUB:-$(git -C "$(dirname "$0")" rev-parse --show-toplevel 2>/dev/null)}; cd "$H" 2>/dev/null || { echo "!!! nu găsesc hub-ul"; exit 1; }
+export TZ=Europe/Bucharest; t() { cut -c1-"${1:-160}"; }
+# --- orarul: ultimul rând cu „Orare” / „ORAR NOU” din centru/PREDARE.md; se citește bucata sesiunii până la „;” ---
+ORAR=$(grep 'Orare după\|ORAR NOU\|Orar nou' centru/PREDARE.md 2>/dev/null | tail -1 | sed 's/.*\(Orare după\|ORAR NOU\|Orar nou\)//')
+urm() { # urm <nume în orar>  → „următoarea pornire” sau „?”
+  b=$(printf '%s' "$ORAR" | grep -o "$1[^;.]*" | head -1); [ -z "$b" ] && { echo "?"; return; }
+  tz=UTC; case "$b" in *Europe/Bucharest*) tz=Europe/Bucharest;; esac
+  if printf '%s' "$b" | grep -q 'oră în oră'; then m=$(printf '%s' "$b" | grep -o ':[0-9][0-9]' | head -1 | tr -d :); hs='*'
+  else c=$(printf '%s' "$b" | grep -o '[0-9][0-9]* [0-9*/,][0-9*/,]*' | head -1); m=${c% *}; hs=${c#* }; fi
+  [ -z "$m" ] && { echo "?"; return; }; m=$((10#$m)); acum=$(date +%s); baza=$(TZ=$tz date -d "$(TZ=$tz date '+%Y-%m-%d %H:00')" +%s)
+  for i in $(seq 0 50); do c=$((baza+i*3600+m*60)); [ $c -le $acum ] && continue; h=$(TZ=$tz date -d @$c +%-H); ok=0
+    case "$hs" in '*') ok=1;; '*/'*) [ $((h % ${hs#*/})) = 0 ] && ok=1;; *) case ",$hs," in *",$h,"*) ok=1;; esac;; esac
+    [ $ok = 1 ] && { date -d @$c '+%d %b %H:%M'; return; }; done; echo "?"; }
+sect() { awk -v r="$1" '$0~"^## "r{f=1;next} /^## /{f=0} f&&/^[-0-9*]/{sub(/^[-*0-9. ]+/,""); print; exit}' "$2" 2>/dev/null; }
+semn() { r=$(head -1 "in-lucru/$1.md" 2>/dev/null); case "$r" in ocupat*) echo "OCUPAT de la $(printf '%s' "$r" | grep -o '\(început\|reînnoit\) [0-9-]* [0-9:]*' | tail -1 | grep -o '[0-9:]*$')";;
+  liber*) echo "liber, terminat $(printf '%s' "$r" | grep -o 'terminat [0-9-]* [0-9:]*' | cut -c15-)";; '') echo "fără semn";; *) echo "liber (semn vechi)";; esac; }
+echo "== STARE GENERALĂ · ora României $(date '+%Y-%m-%d %H:%M') =="
+echo "-- sesiunile de durată: semnul · următoarea pornire după orarul din PREDARE · Acum / Urmează / Blocaje --"
+for p in "kronos:[Kk]ronos" "cyber-universe:\\bOS\\b" "cyber-gpu:Cyber-GPU" "biblioteca:[Bb]iblioteca" "laborator-tuf:Laborator" "examene:[Ee]xamene" "telecomanda:[Tt]elecomanda" "navigator:[Nn]avigator" "suita-os:Suita" "suita-office:suita-office"; do
+  n=${p%%:*}; [ -f "stare/$n.md" ] || [ -f "in-lucru/$n.md" ] || continue
+  echo "$n · $(semn "$n") · pornește: $(urm "${p#*:}")"
+  a=$(sect 'Acum' "stare/$n.md"); u=$(sect '(Urmează|Ce urmează)' "stare/$n.md"); b=$(sect 'Blocaje' "stare/$n.md")
+  echo "   Acum: ${a:-(fără rând „Acum” în stare)}" | t 165; echo "   Urmează: ${u:-(fără rând „Urmează”)}" | t 165
+  case "$b" in ''|[Nn]iciun*|\(sau*|[Nn]imic*) ;; *) echo "   Blocaj: $b" | t 165;; esac
+done | head -40
+echo "-- Echipa 25 (temporare) --"
+g=""; o=""; for f in in-lucru/e25-*.md stare/e25-*.md; do basename "$f" .md; done | sort -u | while read -r n; do s=$(head -1 "stare/$n.md" 2>/dev/null)
+  case "$s" in GATA*) echo "G $n";; OPRIT*) echo "O $n";; *) pas=$(grep -m1 -o '\*\*Pasul[^.]*\.' "stare/$n.md" 2>/dev/null | sed 's/\*//g'); [ -z "$pas" ] && pas=$(head -1 "in-lucru/$n.md" 2>/dev/null | sed 's/.*\(sarcina\|următorul pas\): *//')
+     echo "A $n · $(semn "$n") · ${pas:-?}";; esac; done > /dev/stdout | awk '/^G /{g=g" "substr($0,7)} /^O /{o=o" "substr($0,7)} /^A /{if(++k<=9)print "  " substr($0,3)} END{if(k>9)print "  … și încă " k-9; print "  GATA:" (g?g:" —"); if(o)print "  OPRIT:" o}' | sed 's/ e25-/ /g' | t 170
+echo "-- cereri de probă deschise (căutare de text: „sigur” lângă cod în dosarele reviziilor; candidat = cod lângă un cand-…) --"
+C=$(grep -h '^CERERE DE PROB' stare/*.md 2>/dev/null); echo "   în total: $(printf '%s\n' "$C" | grep -c .) (toate în stare/cyber-universe.md și stările care le cer); primele 6:"
+printf '%s\n' "$C" | head -6 | while IFS= read -r r; do h=$(printf '%s' "$r" | grep -o '[0-9a-f]\{7,\}' | head -1); [ -z "$h" ] && continue
+  so=nu; grep -rqs "$h.*sigur\|sigur.*$h" echipa-25/e25-revizie-os/ stare/e25-revizie-os.md && so=da; sm=nu; grep -rqs "$h.*sigur\|sigur.*$h" echipa-25/e25-revizie-motor/ stare/e25-revizie-motor.md && sm=da
+  ca=$(grep -hos "cand-[0-9a-z]*[^.;,]\{0,5\}$h" placa/COADA.md centru/PREDARE.md COMENZI.md | head -1 | grep -o 'cand-[0-9a-z]*')
+  echo "  $h · sigur OS: $so · sigur motor: $sm · candidat: ${ca:-lipsește} · $(printf '%s' "$r" | sed 's/^[^—]*— *//; s/\*//g' | cut -c1-70)"; done
+echo "-- întrebări deschise către centru („Aștept centrul” în stări) --"
+I=$(grep -H -E '^[-* ]*Aștept centrul' stare/*.md 2>/dev/null | sed 's/^stare\/\([^:]*\)\.md:[-* ]*/  \1: /; s/\*//g'); n=$(printf '%s' "$I" | grep -c .)
+printf '%s\n' "$I" | head -6 | t 170 | grep . || echo "  (niciuna)"; [ "$n" -gt 6 ] && echo "  … și încă $((n-6))"
+echo "-- planul 5 ianuarie pe părți (centru/PLAN-5-IANUARIE.md: câte puncte · rândul „Făcut”, cum e scris acolo) --"
+awk '/^## [A-E]\. /{if(s)print s " · " n " puncte · " (f?f:"niciun rând „Făcut” în plan"); s=substr($0,4); n=0; f=""; next} /^## /{if(s)print s " · " n " puncte · " (f?f:"niciun rând „Făcut” în plan"); s=""} s&&/^[0-9]+\. /{n++} s&&/Făcut:/{f=substr($0,index($0,"Făcut:"))} END{if(s)print s " · " n " puncte · " (f?f:"niciun rând „Făcut” în plan")}' centru/PLAN-5-IANUARIE.md 2>/dev/null | sed 's/\*//g; s/^/  /' | t 230 | head -6
+tail -1 centru/PLAN-5-IANUARIE.md 2>/dev/null | grep '^- ' | sed 's/\*//g; s/^- /  ultimul adaos: /' | t 200
