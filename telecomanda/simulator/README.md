@@ -30,6 +30,7 @@
 | `proba_t5b.py` | proba T5-b: butoanele grele deoparte, modul scris mereu, trasul dincolo de margine, harta mică |
 | `src/perechi.rs`, `src/bin/patrat.rs` | aparatele și împerecherea OS-ului de probă, cu `../imperechere` (`--impereche`, `--aparate`, `--tastatura`, `--lucru`, `--grabit`); unealta care dă probelor cheile și pătratul |
 | `proba_imperechere.py`, `proba_patrat.py` | împerecherea cap la cap, cu pagina aprinsă doar aici; pătratul citit de un cititor străin |
+| `src/capturi.rs`, `src/bin/capturi.rs`, `proba_t1f.py` | proba T1-f: capturile adevărate ale OS-ului (`rezultate/2026-12-28-infatisare/`), mișcate de program: prin codor și în pagină (`--scena kronos:DIR`, `intuneric:DIR`, `lumina:DIR`) |
 | `proba_t1.py` | proba T1, partea paginii: reluarea, potrivirea la ecran, clicul la pixel |
 
 **Cum se rulează** (cere `cargo`, `node`, Python cu `playwright` și Chromium):
@@ -51,6 +52,7 @@ python3 proba_imperechere.py                                     # ~2 minute
 python3 proba_t2c.py                                             # ~4 minute
 python3 proba_t2e.py                                             # ~4 minute; --doar s2 pentru una singură; --poze <dosar>
 python3 proba_cod.py                                             # câteva secunde
+python3 proba_t1f.py                                             # ~1 minut; cere și pillow; --dinainte <pagina>, --poze <dosar>
 pip install zxing-cpp numpy pillow && python3 proba_patrat.py    # câteva secunde; și proba dinainte îl cere
 ./target/release/ab                                              # ~30 de secunde, cu calculatorul liber
 xvfb-run -a -s "-screen 0 1280x1024x24" python3 proba_t5.py     # ~2 minute; cere Xvfb și Chromium-ul întreg
@@ -490,3 +492,40 @@ Predicțiile: `../predictii/T2f.md`. Hotărârea lui Adrian, 25 dec, 09:47: răm
 **Proba probei:** pagina stricată în 4 feluri. La prima încercare F4 a lăsat să treacă o pagină care cădea la mesajul `COD ` și se lega singură la loc; acum cere aceeași legătură și le prinde pe toate patru.
 **Nerulate din nou:** cele 8 minute din T1-b, fișierele de 30 MB (13 minute) și cele 10 minute adevărate din T1-d (~15 minute); ultima oară, la T2-e.
 **Neprobat aici:** iPhone-ul, un OS adevărat, QEMU.
+
+## T1-f: telecomanda pe înfățișarea nouă a OS-ului (28 dec 2026) — SIMULARE în cloud
+Predicțiile: `../predictii/T1f.md`. Prima dată pe pixeli adevărați ai OS-ului: cele trei capturi din QEMU din `rezultate/2026-12-28-infatisare/` (ramura `wip/P6-660`, 1280 × 800). Mișcările sunt făcute de program; ecranul de 1920 × 1080 e compus din bucățile capturilor. Codorul e cel predat, neschimbat.
+
+| Scena | `CEC3`, octeți pe cadru, 1280 × 800 | 1920 × 1080 | `CEC2` (azi), 1920 × 1080 | codor, 1920 × 1080, ms (mediana / cel mai rău, 2 rulări) |
+|---|---|---|---|---|
+| primul cadru: desktopul cu meniul | 16 922 | 25 789 | 613 952 | 4,1–4,2 |
+| primul cadru: tema luminoasă | 15 918 | 25 562 | 575 792 | 5,3–5,5 |
+| primul cadru: chatul cu Kronos | 12 715 | 26 641 | 544 220 | 4,3–4,5 |
+| mouse, peste chat și grilă | 84 | 88 | 1 930 | 0,6–0,7 / 1,0 |
+| meniu deschis / închis | 5 532 | 5 533 | 91 259 | 2,2–2,4 / 2,8 |
+| răspunsul lui Kronos: o literă | 51 | 51 | 2 140 | 0,6–0,8 / 3,5 |
+| răspunsul lui Kronos: conversația urcă un rând | 155 | 142 | 81 700 | 2,6–3,0 / 3,9 |
+| fereastra trasă peste grilă, cu indiciu | 785 | 759 | 141 844 | 1,2–1,3 / 2,6 |
+| fereastra trasă peste grilă, fără indiciu | 12 283 | 12 229 | 141 844 | 3,7–4,0 / 4,6 |
+| tema schimbată, tot ecranul | 16 420 | 25 675 | 594 872 | 12,1–12,9 / 14,7 |
+
+| Nr. | Ce | A ieșit | |
+|---|---|---|---|
+| N1 | dus-întors; ecranul compus față de captură | 0 pixeli diferiți | DA |
+| N2 | primul cadru, 1280 × 800 | 12 715–16 922 de octeți; de 8,7–17,9 ori mai mic decât `CEC2` | DA |
+| N3 | meniul | media 5 532, cel mai mare 8 336 | DA |
+| N4 | o literă; un rând în sus | cel mult 85; cel mult 237 | DA |
+| N5 | fereastra trasă, cu / fără indiciu | cu: cel mult 1 196; **fără: media 12 283, dar cel mai mare 12 941 (cerut ≤ 12 288)** | cu DA, fără **NU** |
+| N6 | tema schimbată | cel mult 25 789: un singur cadru | DA |
+| N7 | codorul: cadru obișnuit / cel mai rău | mediana 0,6–0,8 ms; **cel mai rău 13,1–14,7 ms (cerut ≤ 12), la schimbarea temei** | DA / **NU** |
+| N8 | răspunsul lui Kronos în pagină, local / legătura lentă | 14,9 / 14,9–15,0 cadre / s; mediana clicului 50–51 / 115–120 ms; copia identică | DA |
+| N9 | marginea ecranului pe tema întunecată | pagina dinainte: 1,13–1,18 la 1, **nu se vedea**; acum 8,5 la 1. Pe tema luminoasă se vedea și înainte | DA, după reparație |
+| N10 | locul și mărimea imaginii, barele, derularea, la cele patru așezări | la fel, la pixel | DA |
+| V | T0-d (`--scurt`), T1–T6, T2 în fereastră adevărată, T1-b – T1-e, T2-b, T2-c, T2-e, T2-f, T5-b, decodorul | trec din prima; C11 rămâne NU (6,4 cadre / s), știut | DA |
+
+**Greșeala găsită:** locul din jurul imaginii e negru, iar fondul nou al OS-ului e aproape negru; pe telefon nu se mai vedea unde se termină ecranul OS-ului. Pagina are acum o linie subțire în jurul imaginii, care nu ocupă loc.
+**Judecata, după regula scrisă înainte:** pagina se predă. Codorul rămâne cum e; cea mai grea scenă obișnuită are 12 941 de octeți, sub pragul de 32 KiB, deci DEFLATE rămâne afară.
+**De ținut minte la legarea în OS:** indiciul „fereastra s-a mutat” face trasul de ~16 ori mai mic (785 față de 12 283 de octeți).
+**Ce n-a ieșit din prima (în probă):** N10 compara și lățimea textului din antet, care se schimbă cu milisecundele legăturii, deci pagina dinainte ieșea diferită și de ea însăși; textul acela e scos. Apoi o pagină stricată anume (chenar în loc de linie, cu imaginea strânsă cu 2 pixeli) trecea; proba măsoară acum și interiorul, și prinde toate cele trei pagini stricate.
+**Nerulate din nou:** împerecherea și pătratul (oprite), probele lungi în fereastră (T1-b, T1-d, T2-e); schimbarea e o singură linie de înfățișare, scriptul paginii e același la octet.
+**Neprobat aici:** OS-ul adevărat, QEMU, iPhone-ul. Literele mărunte ale ferestrei Kronos pe un telefon adevărat rămân de văzut cu ochiul.

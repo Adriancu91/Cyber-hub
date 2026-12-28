@@ -1,1 +1,1 @@
-ocupat · început 2026-12-28 19:22 · sarcina: T1-f (telecomanda pe înfățișarea nouă a OS-ului, cu capturile adevărate din C-215; găsit de sesiune) · estimat gata: 20:52
+liber · terminat 2026-12-28 20:17 · următorul pas: aștept proba din QEMU (`telecomanda/predare/T2f-laborator-tuf.md` + `T1f-laborator-tuf.md`), legarea avertizării în OS și ferestrele pentru PROBA-T6.md

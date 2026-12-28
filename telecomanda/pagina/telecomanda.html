@@ -46,7 +46,8 @@
   #loc { flex: 1; min-height: 0; overflow: auto; display: flex; background: #000; }
   /* The fingers are read by the page (step T3): the browser must not scroll, enlarge or select by itself here. */
   #loc, #panza { touch-action: none; user-select: none; -webkit-user-select: none; -webkit-touch-callout: none; }
-  #panza { display: block; margin: auto; flex: none; }
+  /* The line around it: a dark desktop is nearly the black beside it (step T1-f). A shadow takes no room and moves nothing. */
+  #panza { display: block; margin: auto; flex: none; box-shadow: 0 0 0 1px var(--slab); }
   #panza.vechi, #panza.oprit { opacity: .45; }
   /* While the GPU works and the picture stands (step T6): over the picture, so that nothing moves under the finger. */
   #placa { position: absolute; top: 8px; left: 50%; transform: translateX(-50%); z-index: 1; width: max-content; max-width: calc(100% - 16px);

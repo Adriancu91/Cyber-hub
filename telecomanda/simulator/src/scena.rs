@@ -2,10 +2,14 @@
 
 #[path = "../../codec/examples/ecrane/mod.rs"]
 mod ecrane;
+#[path = "capturi.rs"]
+#[allow(dead_code)]
+mod capturi;
 
+use capturi::{Answer, Captures, copy};
 use cyber_telecomanda::Move;
 use cyber_telecomanda_intrari::{ALT, CTRL, Event, LEFT, META, SHIFT, WHEEL_STEP, us_character};
-use ecrane::{Desktop, photo};
+use ecrane::{Desktop, Picture, photo};
 use std::time::{Duration, Instant};
 
 /// Steps of the desktop in a second: twice the rhythm the page asks for, so that the number of frames says what the remote
@@ -26,17 +30,29 @@ pub struct Scene {
     click: Option<(Instant, u8, usize, usize)>,
     /// Where the page's mouse is; the scene moves the pointer too.
     mouse: (usize, usize),
+    /// The OS's own screen instead (step T1-f): the captures, what stands still of them, the answer being written.
+    shots: Option<(Captures, Picture, Answer)>,
     pub picture: Vec<u32>,
+}
+
+/// `intuneric:FOLDER`, `lumina:FOLDER` = the desktop; `kronos:FOLDER` = the window of Kronos on it, an answer being written.
+fn shots(name: &str, w: usize, h: usize) -> Option<(Captures, Picture, Answer)> {
+    let (kind, folder) = name.split_once(':')?;
+    let c = Captures::read(folder.as_ref()).unwrap();
+    let still = c.desktop(w, h, kind == "lumina", kind != "kronos");
+    let answer = Answer::new(&c);
+    Some((c, still, answer))
 }
 
 impl Scene {
     pub fn new(name: &str, w: usize, h: usize) -> Scene {
-        Scene { name: name.into(), desk: Desktop::new(w, h), step: 0, marks: vec![], typed: 0, dragged: None, held: None, click: None, mouse: (w / 2, h / 2), picture: vec![] }
+        Scene { name: name.into(), desk: Desktop::new(w, h), step: 0, marks: vec![], typed: 0, dragged: None, held: None, click: None, mouse: (w / 2, h / 2), shots: shots(name, w, h), picture: vec![] }
     }
 
     /// `tot` goes through all of them, 4 seconds each.
     fn part(&self) -> &str {
         match self.name.as_str() {
+            name if name.starts_with("kronos:") => "kronos",
             "tot" => ["mouse", "scris", "derulare", "fereastra", "meniu", "poza", "liniste"][(self.step / (4 * STEPS)) as usize % 7],
             name => name,
         }
@@ -47,6 +63,7 @@ impl Scene {
         match self.part() {
             "mouse" => self.desk.pointer = (w / 10 + s * 7 % (w * 8 / 10), h / 5 + s * 3 % (h / 2)),
             "scris" => self.write(char::from(b'a' + (s % 26) as u8)),
+            "kronos" => self.shots.iter_mut().for_each(|s| s.2.write()),
             "derulare" => self.desk.scroll(1),
             "fereastra" => {
                 self.drag(2, if s / 40 % 2 == 0 { -8 } else { 8 }, if s / 15 % 2 == 0 { -5 } else { 5 });
@@ -163,7 +180,18 @@ impl Scene {
 
     /// Draws the screen in `picture`; gives what moved since the last call (the window server's hint).
     pub fn draw(&mut self) -> Option<Move> {
-        self.picture = self.desk.show();
+        self.picture = match &self.shots {
+            None => self.desk.show(),
+            Some((c, still, answer)) => {
+                let (w, h) = (still.w, still.h);
+                let mut p = Picture { w, h, px: still.px.clone() };
+                if self.part() == "kronos" {
+                    copy(&mut p, ((w - answer.pic.w) / 2, (h - answer.pic.h) / 2), &answer.pic, (0, 0, answer.pic.w, answer.pic.h));
+                }
+                c.draw_pointer(&mut p, self.desk.pointer);
+                p.px
+            }
+        };
         if self.name == "tot" && self.part() == "meniu" && self.step / 12 % 2 == 0 {
             let (w, h) = (self.desk.w, self.desk.h);
             for r in 0..340 {
