@@ -34,3 +34,30 @@
 
 **Abateri:** nu sunt erori sau avertismente. Randurile noi nu arata pasul la care a ajuns testul, viteza sau pierderile, deci progresul nu se vede inca.
 
+2026-12-28 03:32 tura 21
+**Acum ruleaza:** lista automata, pasul 2 din 3, un test pe placa video de 26.000 de pasi. Jurnalul nu arata inca pasul atins, viteza sau pierderile.
+
+**Placa video:** 63 °C, ceas 1950 MHz (memorie 9501 MHz), la performanta maxima, fara incetinire din cauza caldurii. Consuma cam 250 W din limita de 290 W.
+
+**Calculatorul:** pornit de aproximativ 43 de minute. Memorie folosita aproape 6 GB, libera aproape 122 GB. Reteaua e conectata.
+
+**Abateri:** nicio eroare si niciun avertisment in randurile noi.
+
+2026-12-28 03:42 tura 26
+**Acum ruleaza:** lista automata, pasul 2 din 3: un test pe placa video, programat pentru 26.000 de pasi. Raportul se scrie in /usb/auto/raport-20261228-0248.txt.
+**Pasi, viteza, pierderi, temperatura:** randurile noi nu le arata inca. Jurnalul contine doar scrieri de pregatire pe placa video, toate de tip informativ.
+**Calculatorul:** pornit de aproximativ 54 de minute. Memoria e aproape toata libera: circa 122 GB liberi, aproape 6 GB folositi.
+**Reteaua:** conectata la 100 Mb/s (2.829 pachete trimise, 5.372 primite).
+**Abateri:** nicio eroare si niciun avertisment. Nu exista lucrari in asteptare.
+
+2026-12-28 03:51 tura 1
+Lista automata e in lucru: a pornit randul 2 din 3, un test pe placa video de 26000 de pasi. Pasii, viteza si pierderile lui nu apar inca in jurnal.
+
+Testul nr. 1 s-a terminat bine: toti cei 17 pasi au trecut (3.005.001 scrieri), iar cele 16 simboluri calculate pe placa au fost comparate cu procesorul. Raportul a fost copiat pe stick si trimis in hub.
+
+Abateri:
+- Gardul a blocat 11 scrieri cerute in afara zonei permise, toate la pasul i8e-golden.
+- Firul 9 s-a oprit cu codul -9, adica a fost oprit fortat, nu s-a incheiat normal. Jurnalul nu spune de ce.
+
+Memorie: aproximativ 5,7 GiB folositi, aproximativ 122 GiB liberi. Calculatorul e pornit de circa 62 de minute, iar reteaua merge la 100 Mb/s. Temperatura nu apare in date.
+
