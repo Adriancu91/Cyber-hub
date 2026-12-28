@@ -146,3 +146,80 @@ Fișele sunt în ordinea pașilor din sarcină (1–5). Tabelul „cuvinte bune 
 - **„The Romanian Language Repository”** (`lmidriganciochina.github.io/romaniancorpus`): ~5,5 milioane de cuvinte de
   la 381 de autori; pagina nu scrie nicio licență.
 - **Verdict: nu trec** (licența nu acoperă textele; aceeași judecată ca la FuLG).
+
+---
+
+## Pasul 2 — Hotărâri și texte oficiale românești, libere după lege
+
+**Ce am găsit, pe scurt:** legea le lasă libere (art. 9 lit. b din Legea 8/1996, citit de `biblioteca`), dar **aproape
+toate site-urile mari ale statului fie nu răspund din cloud, fie au scris „nu pentru antrenare”**. Din ce am putut citi
+azi nu iese nicio sursă mare gata de luat. Singura mare și probabil curată — Curtea Constituțională — trebuie citită
+de pe un calculator din România.
+
+### 2.1 Curtea Constituțională a României (`ccr.ro`) — **de întrebat: nu se poate citi din cloud**
+- **Ce e:** deciziile și hotărârile Curții, din 1992 încoace; text românesc original (nu traducere), argumentat.
+- **Licența:** textele instanțelor sunt libere după lege; condițiile site-ului **nu le-am putut citi**.
+- **`robots.txt`:** **necitit** — din terminal legătura e respinsă, iar unealta de citit pagini răspunde că regulile
+  site-ului nu se pot citi (două încercări, 18:16 și 18:27). Regula noastră: fără `robots.txt` citit, nu adunăm.
+- **Mărimea:** nemăsurată. Un singur reper citit: în 2021 Curtea a pronunțat 904 decizii (știre Agerpres din
+  28.03.2022 despre raportul de activitate, `agerpres.ro/justitie/2022/03/28/…892517`). Totalul pe 30 de ani nu l-am
+  citit nicăieri → nu-l scriu.
+- **Riscuri:** numele celor care ridică excepțiile (oameni obișnuiți) apar în decizii; teme politice (legi electorale,
+  justiție) → semnul `DELICAT`.
+- **Verdict: de întrebat.** Propunere: Laboratorul (TUF, din România) citește `ccr.ro/robots.txt` și pagina de
+  condiții; dacă sunt libere, e cea mai bună sursă de drept românesc original rămasă.
+
+### 2.2 Site-uri oficiale care nu răspund din cloud — **necitite**
+`scj.ro` (Înalta Curte), `rolii.ro` (hotărâri ale instanțelor), `data.gov.ro`, `gov.ro`, `sgg.gov.ro`, `presidency.ro`,
+`cdep.ro`, `clr.ro` (Consiliul Legislativ), `insse.ro`, `ier.gov.ro`, `mae.ro`, `consiliulconcurentei.ro`: legătura e
+respinsă (încercat azi 18:26, o singură dată fiecare). **Nu am aflat nimic despre ele** și nu le dau verdict.
+Hotărârile instanțelor obișnuite (`scj.ro`, `rolii.ro`) au oricum nume de părți → date personale.
+
+### 2.3 Site-uri oficiale care au scris „nu pentru antrenare” — **nu trec**
+| site | ce scrie `robots.txt` (citit de mine azi) |
+|---|---|
+| `just.ro` și `portal.just.ro` (Ministerul Justiției, portalul instanțelor) | `Content-Signal: search=yes,ai-train=no` + 7 roboți de antrenare opriți pe nume |
+| `curteadeconturi.ro` (rapoartele Curții de Conturi) | la fel |
+| `csm1909.ro` (Consiliul Superior al Magistraturii) | 7 roboți de antrenare opriți pe nume (regula R-AI) |
+| `monitoruloficial.ro` | oprește pentru toți roboții căile numerelor (`/Monitorul-Oficial--`) și cititorul de PDF (`/*viewflowpdf`); magazinul rămâne deschis — adică tocmai textul e oprit |
+
+### 2.4 Consilii cu hotărâri publicate și `robots.txt` liber — **de întrebat (valoare mică–medie)**
+- **CNCD** (`cncd.ro/hotarari`): `robots.txt` gol (nimic oprit); **~11.500 de hotărâri** (MĂSURAT: 1.446 de pagini a
+  câte 8), fișiere PDF; în subsol nicio licență. Sunt cauze de discriminare: subiect **delicat**, cu oameni (numele par
+  scoase, n-am verificat). Cuvinte: nemăsurat.
+- **CNSC** (`cnsc.ro/decizii`): `robots.txt` liber (oprește doar administrarea); decizii în achiziții publice, PDF,
+  pe site până în 2015, apoi pe un portal separat (necitit); subsol „Toate drepturile rezervate”. Părțile sunt firme
+  și autorități — puține date personale. Cuvinte: nemăsurat.
+- **Avocatul Poporului** (`avp.ro`): fără `robots.txt` (404); rapoarte anuale și speciale în PDF; „Copyright ©” în
+  subsol. Un raport nu e limpede „text oficial” în sensul art. 9.
+- **Verdict: de întrebat**, toate trei — mențiunea „drepturi rezervate” a site-ului față de art. 9 lit. b e aceeași
+  întrebare ca la Senat (acolo răspunsul a fost „nu”). PDF-urile cer scoaterea textului; unele pot fi scanate.
+
+### 2.5 Hotărârile CEDO traduse în română (HUDOC) — **nu trece**
+- **Citit de mine:** `echr.coe.int/disclaimer` — reproducerea e îngăduită doar pentru folosire privată sau pentru
+  informare și educație, gratuit; folosirea comercială cere voie scrisă. `echr.coe.int/en/case-law-translations-rum`:
+  traducerile în română nu sunt ale grefei și au drepturi de autor proprii; nu se pot republica fără voia titularului.
+- **Verdict: nu trece** (necomercial + drepturile traducătorilor).
+
+---
+
+## Pasul 5 — Republica Moldova (textele oficiale; revistele sunt la pasul 1)
+
+**Legea:** `biblioteca` a citit Legea 139/2010 (art. 8: documentele oficiale nu sunt ocrotite) și a notat că e
+„înlocuită”. Am aflat azi de ce lege: **Legea nr. 230 din 28.07.2022** privind dreptul de autor și drepturile conexe,
+în vigoare din 9 oct 2022, care abrogă Legea 139/2010 (citit prin unealta de citire pe
+`wipo.int/wipolex/en/legislation/details/21987`). **Textul ei nu l-am putut deschide** (fișierul nu se dă roboților),
+deci articolul despre documentele oficiale din legea nouă rămâne **DE RECITIT**. Până atunci, la tot ce e mai jos
+verdictul nu poate fi „trece”.
+
+| sursa | ce am citit azi | verdict |
+|---|---|---|
+| **Curtea Constituțională** (`constcourt.md`) — hotărâri, decizii, avize, sesizări, 1995–2026, în română (și rusă, engleză), baza „CCDOC” | `robots.txt`: `Allow: /` (oprite 3 dosare tehnice); subsol „Toate drepturile rezervate”; pagină de condiții nu există; lista bazei se încarcă doar în browser → mărime nemăsurată | **de întrebat** (legea nouă necitită; mențiunea din subsol). Cea mai curată sursă oficială moldovenească la care am ajuns |
+| **Monitorul Oficial al R. Moldova** (`monitorul.gov.md`) | `robots.txt`: nimic oprit; edițiile sunt listate, dar site-ul vinde abonamente („Cumpărați Monitorul”, autentificare); subsol „Toate drepturile rezervate” | **de întrebat**, mai degrabă nu (text cu plată) |
+| **Portalul legilor** (`legis.md`) | `robots.txt` → 403, pagină de verificare (la fel ca pe 24 dec) | **nu se adună** |
+| **Parlamentul** (`parlament.md`), **Guvernul** (`gov.md`) | pagină de verificare „nu ești robot” în locul site-ului (la `gov.md` `robots.txt` se citește, pagina nu) | **oprit** (regula noastră) |
+| **Portalul instanțelor** (`instante.justice.md`) | `robots.txt`: `Crawl-delay: 10`; hotărâri cu numele părților | **nu** (date personale) |
+| **Biroul Național de Statistică** (`statistica.gov.md`) | pagina de condiții (`/en/copyright-139.html`): conținutul site-ului e sub **CC BY 4.0**, și comercial, cu sursa; `robots.txt`: nimic oprit | **licența trece**; dar sunt mai ales cifre și comunicate scurte — puțin text bun; mărime nemăsurată |
+| **Portalul de date deschise** (`date.gov.md`) | 1.237 de seturi, 17.640 de resurse (SCRIS DE SURSĂ); folosire liberă, și comercială, cu licența fiecărui set; `robots.txt` liber | licența trece, dar sunt **tabele, nu text** |
+| **IBN** (`ibn.idsi.md`, biblioteca națională de articole științifice) | `robots.txt`: `Content-Signal: search=yes,ai-train=no` | **nu trece** — păcat: e locul unde stau toate revistele moldovenești la un loc; revistele rămân de luat una câte una, de pe site-urile lor (pasul 1) |
+| **Moldavica** (biblioteca digitală) | vezi 4.3 | nu deocamdată |
