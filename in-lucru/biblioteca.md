@@ -1,1 +1,1 @@
-liber · terminat 2026-12-28 18:37 · următorul pas: sumele Laboratorului (Europarl, DGT-TM 2012), răspunsurile Î70–Î73, RoDraCor / old.gov.md
+ocupat · început 2026-12-28 19:30 · sarcina: răspunsurile centrului 19:26 în HOTARARI, raftul adrian-carti (text-adrian v0.3), raftul chat-kronos (compara_chat, fișa, rețeta), sumele Laboratorului · estimat gata: 21:00
