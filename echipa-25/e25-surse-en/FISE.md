@@ -122,7 +122,7 @@ Octeții: ~6,5 octeți de fișier pe cuvânt păstrat (probele bibliotecii: 5,97
 | `t9` societate: psihologie veche (BF) 221, asistență socială și crimă (HV) 207, familie (HQ) 166, școală (LB) 82, economie (HB–HF) ~244, politică și drept (J, K) ~200, restul | 1.602 | ~93 mil. | ~0,6 GB | da | drept și economie depășite: anul pe carte; politică = `DELICAT` |
 | `t11-literatura-poezie` | 1.483 | până la ~105 mil. | până la ~0,7 GB | da | |
 | `t11-literatura-tradusa` (proză 808, alte 238, poezie 136, teatru 106) | 1.288 | ~91 mil. | ~0,6 GB | da | traducătorul scris în catalog și mort până în 1955 (regula e deja în program) |
-| `t10` meserii: grădină și fermă (S) ~330, medicină veche (R) ~254, tehnică (T) ~120, armată (U) ~104, restul | 1.148 | ~67 mil. | ~0,45 GB | da | **medicina veche poate face rău** (punctul 4 al bibliotecii): felia R cere hotărâre |
+| `t10` meserii: grădină și fermă (S) ≥ 330, medicină veche (R) ≥ 254, tehnică (T) ≥ 121, armată (U) ≥ 104, restul | 1.148 | ~67 mil. | ~0,45 GB | da | **medicina veche poate face rău** (punctul 4 al bibliotecii): felia R cere hotărâre |
 | `t11-jocuri-umor` | 788 | ~38 mil. | ~0,25 GB | da | reviste de umor din anii '20 (Î43 d) |
 | `t11-literatura-teatru` | 729 | până la ~52 mil. | până la ~0,35 GB | da | dialog scris de oameni — bun pentru conversație |
 | `t11-arta-arhitectura` | 667 | ~32 mil. | ~0,2 GB | da | multe trimiteri la planșe (regula G17 le scoate) |
@@ -132,13 +132,13 @@ Octeții: ~6,5 octeți de fișier pe cuvânt păstrat (probele bibliotecii: 5,97
 | `t11-povesti-folclor` | 135 | ~6,5 mil. | ~0,04 GB | da | |
 | `t4` matematică (QA) | 64 | ~3,7 mil. | ~0,02 GB | da | multe au formule doar în TeX (ca Boole) |
 | `t11-lingvistica` | 46 | ~2,2 mil. | ~0,01 GB | da | |
-| **împreună, neluat** | **27.456** | **~1,87 mld.** | **~12 GB** | | |
+| **împreună, neluat** | **29.460** | **~1,87 mld.** | **~12 GB** | | |
 
 În afara tabelului: 610 reviste vechi puse deoparte, 190 fără raft (cărți despre cărți), 316 cu semn (rase, sex; Î43),
 919 scoase, 37 de cărți de la treptele 6 + 7 fără text simplu (TeX / PDF), `t5` 21 (aproape toate luate la 5.7).
 
-**Cât ne trebuie față de cât e.** Ne lipsesc ~150–200 de milioane de cuvinte. **Trei felii sub 1 GB fără subiecte
-grele le acoperă:** `t9` + `t10` fără medicină (R) + `t2` + `t4` + `t11-literatura-teatru` + `t11-literatura-alte`
+**Cât ne trebuie față de cât e.** Ne lipsesc ~150–200 de milioane de cuvinte. **Câteva felii sub 1 GB, fără subiecte
+grele, le acoperă de două ori:** `t9` + `t10` fără medicină (R) + `t2` + `t4` + `t11-literatura-teatru` + `t11-literatura-alte`
 ≈ 93 + 52 + 11 + 3,7 + 52 + 136 ≈ **~350 mil.** (SOCOTIT) — sau doar `t11-literatura-alte` + teatrul + poezia (~290 mil.).
 
 **Riscuri.**
@@ -153,3 +153,37 @@ grele le acoperă:** `t9` + `t10` fără medicină (R) + `t2` + `t4` + `t11-lite
 **Verdictul: trece** (licența și regulile sunt deja citite și folosite; rețetele G4 / G5 se refolosesc schimbând doar
 raftul din listă). Fiecare felie cere totuși proba ei de 30 și, unde scrie mai sus, hotărârea centrului (religie,
 medicină veche, istorie). **Sub 1 GB, pot porni azi:** toate, în afară de proza întreagă, `t3` întreagă și clasa D.
+
+---
+
+## Fișa 1 — Lucrările guvernului federal al SUA
+
+**Regula care le leagă pe toate (citită azi).** `govinfo.gov/about/policies` redă legea (17 U.S.C. §105): o lucrare
+făcută de un angajat federal în slujba lui nu are drept de autor în SUA; aceeași pagină avertizează că o publicație
+oficială poate cuprinde material al altora, folosit cu voie, care rămâne al lor. `usa.gov/government-copyright` (citită
+azi) adaugă: **în afara SUA aceste lucrări pot fi ocrotite** de legile altor țări, iar guvernul își poate cere acolo
+drepturile. E exact întrebarea **Î42** a bibliotecii (manualele FAA), care **stă la Adrian** și până atunci e „nu”
+(`biblioteca/HOTARARI.md`). **De aceea niciuna dintre sursele de mai jos nu poate avea azi verdictul „trece”:** cel mai
+bun verdict e „de întrebat (Î42)”. Mai jos scriu ce s-ar putea lua **dacă** Î42 primește „da”, și ce nu merge oricum.
+
+| # | sursa | ce e | pagina de drepturi citită azi și ce spune | `robots.txt` (citit azi) | mărimea și forma | riscuri | verdict |
+|---|---|---|---|---|---|---|---|
+| F1 | **Rapoartele Serviciului de Cercetare al Congresului (CRS)**, prin `everycrsreport.com` | explicații neutre pentru parlamentari, pe toate subiectele (economie, drept, sănătate, apărare, știință) — proză limpede, de om | `everycrsreport.com/about.html`, `/download.html`: site-ul unei asociații care republică rapoartele „pentru analiză și refolosire”; șterge telefonul și e-mailul analiștilor; adaugă o notă despre drepturi. **Pagina oficială a CRS (`crsreports.congress.gov/Home/About`) a dat 403 → DE RECITIT** | `everycrsreport.com`: nu are (404). `crsreports.congress.gov`: necitibil (în loc de `robots.txt` vine o pagină). `www.congress.gov`: **oprește pe nume roboții de antrenare AI, cu `Disallow: /`** | lista lor `reports.csv` (6.792.157 o., adusă azi doar ca listă): **23.701 rapoarte**; cu ultima versiune **până la 31 dec 2021 și cu HTML: 17.559** (MĂSURAT). Mărimea medie a unui HTML: 108.448 o. (MĂSURAT prin `HEAD` pe 30 luate la întâmplare, sămânța 20261228) → **~1,9 GB de HTML, ~150 mil. de cuvinte (plaja 100–190; SOCOTIT)** | (1) Î42; (2) rapoartele pot avea figuri și citate ale altora; (3) numele analiștilor; (4) politică = `DELICAT`; (5) `congress.gov` rezervă împotriva antrenării — rapoartele vin din alt loc, dar e același proprietar: după regula bibliotecii (Î6: nu ocolim o rezervare prin copia altuia) cere părerea centrului | **de întrebat** (Î42 + regula R-AI). Ca text, e cea mai bună sursă din fișa asta |
+| F2 | **Federal Register**, arhivele anuale XML (`govinfo.gov/bulkdata/FR`) | monitorul oficial zilnic: reguli, propuneri, anunțuri | `govinfo.gov/about/policies` (mai sus); `govinfo.gov/bulkdata` e chiar depozitul lor pentru aducere în masă | `www.govinfo.gov`: fără semne AI; depozitul de arhive nu e oprit | **22 de arhive (2000–2021), 2.889.277.871 o.** (MĂSURAT din lista serverului); ~1,5–2,5 mld. de cuvinte (SOCOTIT, foarte grosier) | (1) Î42; (2) text sec, repetitiv, plin de trimiteri și tabele — puțin folositor unui model mic; (3) fiecare anunț are numele și telefonul unui funcționar | **de întrebat** (Î42); nu l-aș pune printre primele |
+| F3 | **Codul reglementărilor federale (CFR)**, ediția 2021 (`govinfo.gov/bulkdata/CFR/2021`) | toate regulile în vigoare, pe 50 de titluri | ca F2 | ca F2 | `CFR-2021.zip` **182.786.938 o.** (MĂSURAT); ~100 mil. de cuvinte (SOCOTIT); o singură ediție ajunge (edițiile se repetă) | (1) Î42; (2) text de lege, sec; (3) „niciodată legea de azi” — eticheta anului | **de întrebat** (Î42); sub 1 GB |
+| F4 | **Discursurile și actele președinților (PPP)**, 2009–2016 (`govinfo.gov/bulkdata/PPP`) | discursuri, conferințe de presă, mesaje | ca F2 | ca F2 | 26 de fișiere, **110.848.907 o.** (MĂSURAT); cuvintele nemăsurate | (1) Î42; (2) **politică, un om în viață** — punctul 3 al bibliotecii | **de întrebat**; nu recomand |
+| F5 | **CDC: seria MMWR** (rapoarte săptămânale de sănătate publică) | articole scurte de epidemiologie | `cdc.gov/mmwr/about.html`: tot materialul seriei e în domeniul public, se cere doar citarea; `cdc.gov/other/agencymaterials.html`: cea mai mare parte a site-ului e liberă, cu excepții (materiale ale contractorilor, imagini) | `www.cdc.gov`: oprește câteva dosare tehnice, `/travel/`; fără semne AI | nemăsurat; pagini HTML, fără arhivă pentru aducere în masă | (1) Î42; (2) **medicină** (Î11, Î29: sfaturile medicale nu intră acum); (3) fără arhivă → ar însemna adunat pagină cu pagină | **de întrebat**; după setul de medicină |
+| F6 | **NIH / NLM**: MedlinePlus (10.1), Institutul Național al Cancerului | pagini de sănătate pentru public | `nlm.nih.gov/web_policies.html`: lucrările guvernului de pe site-urile NLM se pot folosi liber **în SUA**, cu sursa; NLM nu garantează starea fiecărui material. `cancer.gov/policies/copyright-reuse`: textul NCI e liber dacă nu scrie altfel, cu sursa; imaginile sunt amestecate | `www.cancer.gov`: nimic oprit; `www.ncbi.nlm.nih.gov`: `Crawl-delay: 5`; MedlinePlus: `Disallow: /xml/` (Î11) | nemăsurat | (1) Î42; (2) medicină (Î11: „nu aducem acum”); (3) pagina de drepturi a NCBI Bookshelf nu s-a putut citi (JavaScript) → DE RECITIT | **de întrebat**; rămâne cum a hotărât centrul la Î11 |
+| F7 | **NASA, depozitul de rapoarte tehnice (NTRS)** | rapoarte tehnice, lucrări de conferință | `sti.nasa.gov/disclaimers/`: lucrările guvernului nu au drept de autor în SUA, dar pot cuprinde lucrări private folosite cu voie, care nu devin libere; `sti.nasa.gov/harvesting-data-from-ntrs/`: adunarea e îngăduită, printr-o interfață deschisă | `ntrs.nasa.gov`: `Allow: /` | **689.660 de înregistrări, 362.083 cu document** (MĂSURAT, interfața lor); aproape tot PDF | (1) Î42; (2) drepturile sunt **pe fiecare document** (mulți autori sunt contractori sau universități); (3) PDF, multe scanate → nu avem încă un cititor de PDF bun; (4) formule | **de întrebat**; nu acum (PDF + licență pe document) |
+| F8 | **USGS, depozitul de publicații** (`pubs.usgs.gov`) | geologie, ape, hărți, rapoarte | `usgs.gov/information-policies-and-instructions/copyrights-and-credits`: ce scrie sau produce USGS e socotit domeniu public în SUA; unele imagini și materiale ale altora sunt marcate și cer voie | `pubs.usgs.gov`: oprește doar `/archive/` | **187.547 de înregistrări** (MĂSURAT, interfața lor); PDF, multe vechi și scanate | (1) Î42; (2) PDF; (3) articolele din reviste trecute în depozit sunt ale editurilor | **de întrebat**; nu acum (PDF) |
+| F9 | **Biblioteca Congresului**: „Country Studies”, ziarele vechi „Chronicling America” | cărți despre țări; ziare istorice citite de program | `loc.gov/legal/`: biblioteca **nu deține drepturile** asupra colecțiilor; fiecare hotărăște singur dacă un material e liber. Pagina de drepturi a „Country Studies” a dat **403 → DE RECITIT** | `www.loc.gov`: `Crawl-Delay: 5`, căutarea oprită; `chroniclingamerica.loc.gov`: **403, necitibil → ne oprim** | nemăsurat | (1) drepturi necunoscute pe colecție; (2) ziarele sunt text citit de program (multe greșeli) | **nu trece azi** (pagini necitibile) |
+| F10 | **Vocea Americii (VOA)**, cu „Learning English” | știri; varianta în engleză simplă pentru cei care învață limba | `voanews.com/p/5338.html` (și aceeași pagină pe `learningenglish.voanews.com`): ce produce **doar** VOA e domeniu public, cu sursa; dar site-ul are și material al agențiilor AFP, AP și Reuters, sub licență doar pentru VOA | amândouă: oprite doar căi tehnice; fără semne AI | nemăsurat; fără arhivă de adus în masă | (1) Î42; (2) **amestec cu știri de agenție**, greu de despărțit sigur (multe articole sunt adaptări); (3) fără arhivă → adunat pagină cu pagină; (4) știri = politică | **de întrebat**; doar cu o regulă sigură de despărțire |
+| F11 | **GAO** (curtea de conturi a Congresului), rapoarte | rapoarte de control, proză limpede | — | `www.gao.gov`: **403, necitibil → ne oprim** | — | — | **nu trece azi** |
+| F12 | **`www.congress.gov`** (dezbateri, proiecte de lege) | — | — | **`Disallow: /` pentru roboții de antrenare AI, pe nume** (R-AI) | — | — | **nu trece** |
+| F13 | **Hotărârile instanțelor americane** (`static.case.law`, proiectul bibliotecii de drept Harvard) | — | pagina de licență necitită | **`Disallow: /` pentru toți roboții** | — | nume de oameni în fiecare hotărâre | **nu trece** (în afara listei din sarcină; trecut ca să nu fie căutat a doua oară) |
+
+**Pe scurt.** Colecția cea mai potrivită pentru Kronos din tot ce e federal sunt **rapoartele CRS** (F1): ~150 mil. de
+cuvinte de explicație scrisă de oameni, toate dinainte de 2022, cu listă și sume gata făcute. Dar are două piedici care
+nu sunt ale mele: **Î42** (dreptul de autor în afara SUA — la Adrian) și rezervarea împotriva antrenării de pe
+`congress.gov`. Arhivele mari, curate ca formă, sunt Federal Register și CFR (F2, F3), dar textul e sec. NASA și USGS
+sunt PDF cu drepturi pe document: nu acum. **Nicio sursă federală nu poate porni azi.**
