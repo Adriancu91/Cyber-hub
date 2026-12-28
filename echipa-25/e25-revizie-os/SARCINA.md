@@ -116,3 +116,6 @@ Citește comanda nouă **C-215** din `COMENZI.md`: partea ta e scrisă acolo ((A
 
 ## Nota centrului, 2026-12-28 17:48 — C-216 (Adrian 28 dec 17:45: ținta 24 de straturi)
 Citește comanda **C-216** din `COMENZI.md`. Partea ta: citești diff-ul sesiunii `e25-drum24` (`echipa-25/e25-drum24/`) și cererile de probă noi ale sesiunii OS pentru 20 × 768 / 24 × 768 și pentru „fără `acc`”; scrii „sigur” / „nu”. Rămâi până pe 5 ianuarie.
+
+## Nota centrului, 2026-12-28 19:12 — de citit acum (Adrian 19:11: „Accelerează la maxim”)
+Trecerea 55: `wip/P6-660` (înfățișarea nouă — Adrian a spus „Da e OK designul” la 18:38) înainte de unire: ce poate cădea sau arăta greșit; `P6-661` (T54); și diff-urile `echipa-25/e25-drum24/diff/` 01–03 din partea OS-ului (refuzurile pe rânduri care nu sunt probă rămân întregi?).

@@ -134,3 +134,6 @@ Citește comanda nouă **C-215** din `COMENZI.md`: partea ta e scrisă acolo ((C
 
 ## Nota centrului, 2026-12-28 17:48 — C-216 (Adrian 28 dec 17:45: ținta 24 de straturi)
 Citește comanda **C-216** din `COMENZI.md`. Partea ta: citești diff-ul sesiunii `e25-drum24` (`echipa-25/e25-drum24/`) și cererile de probă noi ale sesiunii OS pentru 20 × 768 / 24 × 768 și pentru „fără `acc`”; scrii „sigur” / „nu”. Rămâi până pe 5 ianuarie.
+
+## Nota centrului, 2026-12-28 19:12 — de citit acum (Adrian 19:11: „Accelerează la maxim”)
+`echipa-25/e25-drum24/DRUM-24.md` și `diff/` 01–03 (formele 20 și 24 de straturi doar ca probă; `--mareste-24`): scrie „sigur” / „nu” pe fiecare diff și pe rândul probei de 24 × 768 propus acolo; apoi partea (E) a Cyber-GPU din C-216 (sesiunea 538).

@@ -1,0 +1,8 @@
+# SARCINA — e25-chat-unelte (centrul, 2026-12-28 19:12; Adrian 28 dec 19:07, `DECIZII.md`)
+**Scopul:** unealta care numără greșelile lui Kronos din discuțiile îndreptate de Adrian. Citește `idei/2026-12-28-adrian-kronos-isi-scrie-text.md`, `biblioteca/FORMAT-TEXT-ADRIAN.md` (felul „Dialog”), `biblioteca/retete/text-adrian/RETETA.md` și unealta `biblioteca/unelte/primire_text` (același stil: Rust, fără dependențe din afară, teste pe texte inventate de tine — niciun text adevărat).
+**Pași:**
+1. `PREDICTIE.md` + forma fișierelor: discuția scoasă din chat (perechi `Întrebare: …` / `Răspuns: …`, o linie goală între perechi fără legătură) și fișierul îndreptat de Adrian (aceleași perechi; el poate lăsa răspunsul, îl poate rescrie, poate scoate perechea, poate adăuga perechi noi).
+2. Unealta `compara_chat` (în `echipa-25/e25-chat-unelte/compara_chat/`): potrivește perechile după întrebare (după normalizarea spațiilor și a ș / ț), numără **lăsate / îndreptate / scoase / adăugate**, cât de mult s-a schimbat fiecare răspuns îndreptat (în cuvinte), și scrie `numaratori.json` (doar numere + SHA-256) și un `raport.txt` pentru Adrian (fără să copieze textul: doar numărul perechii). Rata greșelilor = (îndreptate + scoase) / (lăsate + îndreptate + scoase).
+3. Etichete pe ieșire, ca biblioteca să știe ce e al cui: perechile lăsate = „răspuns al lui Kronos, primit de Adrian”; îndreptate / adăugate = „răspuns scris de Adrian”. Două fișiere JSONL separate.
+4. Teste (cel puțin 10, pe texte inventate): pereche mutată, întrebare ușor schimbată, răspuns gol, diacritice cu sedilă, fișier fără nicio schimbare, fișier gol.
+**Livrabilul:** unealta + `CITESTE.md` + `PREDARE → biblioteca` în stare. Unealta nu alege și nu judecă textul: doar compară și numără.
