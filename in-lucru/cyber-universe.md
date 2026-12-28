@@ -1,1 +1,1 @@
-ocupat · început 2026-12-28 18:38 · reînnoit 2026-12-28 19:41 · sarcina: C-216 (cyber-universe) — P6-662 pe wip/P6-662 (diff-urile e25-drum24); scenariile scurte TRECUT, scenariul lung -513-mareste-24-proba în QEMU · estimat gata: 22:00
+liber · terminat 2026-12-28 20:52 · următorul pas: după PF-4 unirea `wip/P6-662` + CERERE DE PROBĂ 24 × 768 (drumul ales de centru); „fără `acc`” în OS; unirea `wip/P6-660` după Adrian
