@@ -102,3 +102,8 @@ nu știe dacă o cerere vrea liste separate (ex. M-1 și M-2, „fiecare cu `cea
 ## Trecerea 48 (2026-12-28) — `--acord-nou` doar cu un rând care scrie `punct.ck` (T48-1)
 - `--acord-nou <pas>` e refuzat dacă după el nu vine niciun rând care scrie `punct.ck` (peste 26.000 de pași, fără `--nefinit-unde`). O probă scrie `punct-proba.ck` și nu folosește acordul, deci acordul ar rămâne pe disc și l-ar lua primul rând care scrie `punct.ck`, dintr-o listă de mai târziu (T48-1).
 - Testele: 41 / 42 pe `75dd9e69` (`main` cu T47-3 și ZERO-ACC), cu cazul nou 38d (`teste/IESIRE.txt`). Cazul 35 nu se poate judeca, ca la trecerile 46 și 47. Lista A4 și lista nopții de 16 straturi rămân PRIMITE.
+
+## Trecerea 49 (2026-12-28) — rândul care scrie `punct.ck` cere pazele T46-2 și T47-3 pe stick (T49-1)
+- O listă cu un rând care scrie `punct.ck` (peste 26.000 de pași, fără `--nefinit-unde`) e refuzată dacă OS-ul de pe stick n-are T46-2 (P6-645 `fe56b61`) sau T47-3 (P6-647 `1bf21e7`). Unealta le caută în codul acelui commit. `cand-857j` (`bdca408`, al probei A4) n-are niciuna; `cand-857m` (`f3d94d47`) le are.
+- `--permite garda-veche` lasă lista, cu o notă. Probele (≤ 26.000 de pași) nu sunt atinse.
+- Testele: 45 / 46 pe `f3d94d47` + `bdca408` (al optulea argument al `test_proba.py`), cu cazurile noi 39, 39b, 39c, 39d. Cazul 35 nu se poate judeca, ca la trecerile 46–48.

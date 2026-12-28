@@ -24,6 +24,8 @@ PE_R3 = sys.argv[5] if len(sys.argv) > 5 else None
 PE_GARDA = sys.argv[6] if len(sys.argv) > 6 else None
 # T46-1 (trecerea 46): an OS commit that knows `--mareste-16` on `--faza-bucati` (2ea6c312, P6-641); without it case 37 is skipped.
 PE_A3 = sys.argv[7] if len(sys.argv) > 7 else None
+# T49-1 (trecerea 49): an OS commit WITHOUT the guards T46-2 / T47-3 (bdca408 = cand-857j); without it case 39 is skipped.
+PE_VECHI = sys.argv[8] if len(sys.argv) > 8 else None
 A4 = ("test-placa --baza --pas-q8-adunare-2 --viteza-513 --lot-513 6 --pasi-513 26000 --punct-513 2000 --rata-kronos --start-pachet"
       " --adunare-loturi-4 --ferestre-pachet --faza-bucati --zone-comune --greutati-o-data --mareste-16 --fara-zone-moarte --p-impaturit"
       " --garda-scara --garda-creste 250")
@@ -267,6 +269,18 @@ def main():
             # T48-1 (trecerea 48): the agreement in a probe's list (A4, 26.000 steps) is never used and stays on disk.
             case("38d --acord-nou 117064 pe lista A4 (proba, 26.000 de pasi) -> refuz: acordul ar ramane nefolosit (T48-1)", 1,
                  ["abcdef4", "--ore-max", "1", "--acord-nou", "117064", "--permite", "--punct-513"], pe=PE_A3, has=["T48-1", "nu foloseste acordul"])
+            # T49-1 (trecerea 49): a row writing punct.ck on a stick OS without T46-2 / T47-3 is refused; with them it is not.
+            case("39b rand care scrie punct.ck pe un OS cu T46-2 si T47-3 -> fara refuzul T49-1", 0,
+                 ["abcdef5", "--ore-max", "1", "--permite", "--punct-513", "--permite", "punct.ck"], pe=PE_A3, lacks=["T49-1"])
+            if PE_VECHI:
+                case("39 rand care scrie punct.ck pe un OS fara T46-2 / T47-3 (cand-857j) -> refuz (T49-1)", 1,
+                     ["abcdef5", "--ore-max", "1", "--permite", "--punct-513", "--permite", "punct.ck"], pe=PE_VECHI, has=["T49-1", "T46-2 (P6-645"])
+                case("39c ... cu `--permite garda-veche` -> nota, nu refuz (T49-1)", 0,
+                     ["abcdef5", "--ore-max", "1", "--permite", "--punct-513", "--permite", "punct.ck", "--permite", "garda-veche"], pe=PE_VECHI, has=["PERMIS DE MANA: OS-ul de pe stick"])
+                case("39d proba A4 (26.000 de pasi) pe acelasi OS vechi -> neatinsa de T49-1", 0,
+                     ["abcdef4", "--ore-max", "1", "--permite", "--punct-513"], pe=PE_VECHI, lacks=["T49-1"])
+            else:
+                print("SARIT 39 (T49-1: dati al optulea argument, un commit OS fara P6-645, de ex. bdca408)")
         else:
             print("SARIT 37 (A4: dati al saptelea argument, un commit OS cu P6-641)")
         case("18 randurile din `## Urmează` nu sunt luate", 0, ["3333333"], exact="ceas 10\n" + P + "test-placa --ram-vram --stare-ram\n" + P)

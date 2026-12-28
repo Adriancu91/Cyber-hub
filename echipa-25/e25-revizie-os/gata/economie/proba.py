@@ -524,6 +524,28 @@ def main(argv):
         refused.append("`antrenare punct-nou <pas>` (P6-623) nu exista in OS-ul de pe stick (%s): lista ar fi refuzata la citire (T47-3)" % full[:9])
     if keep_copy and not has_word:
         refused.append("`%s` (R35-5, P6-627) nu exista in OS-ul de pe stick (%s): lista ar fi refuzata la citire" % (KEEP, full[:9]))
+    # T49-1 (e25-revizie-os, trecerea 49): a row that writes punct.ck needs the stick's OS to have the checkpoint's guards:
+    # T46-2 (P6-645 fe56b61: a row of another number of layers does not write over punct.ck without the list's agreement;
+    # before it, a model next to the point was enough, so the 16-layer night would lose m / v of 117.064 without a word) and
+    # T47-3 (P6-647 1bf21e7: the end of the patch phase is not a run's end). A4 ran on cand-857j = bdca408, which has neither.
+    def writes_ck_row(c):
+        ws = c.split()
+        if not c.startswith("test-placa") or "--pasi-513" not in ws or "--nefinit-unde" in ws:
+            return False
+        try:
+            return int(ws[ws.index("--pasi-513") + 1]) > no_ckpt_max
+        except (ValueError, IndexError):
+            return False
+    if any(writes_ck_row(c) for c in commands):
+        lacks = []
+        if not git_grep(osrepo, full, "fn ckpt_513_sig_layers", "kernel/src/drivers/gpu_i14.rs"):
+            lacks.append("T46-2 (P6-645 fe56b61)")
+        if not git_grep(osrepo, full, "CKPT_513_AT_PHASE_END => Some(false)", "kernel/src/shell/antrenare_model513.rs"):
+            lacks.append("T47-3 (P6-647 1bf21e7)")
+        if lacks and "garda-veche" in allow:
+            notes.append("PERMIS DE MANA: OS-ul de pe stick (%s) n-are %s, iar lista are un rand care scrie punct.ck (T49-1)" % (full[:9], " si ".join(lacks)))
+        elif lacks:
+            refused.append("OS-ul de pe stick (%s) n-are %s, iar lista are un rand care scrie punct.ck: fara T46-2 un rand de alta forma (16 straturi) scrie peste punct.ck 117.064 fara acord (m / v pierdute), fara T47-3 capatul fazei pe bucati e luat drept capat de rulare; pune un candidat care le are (de ex. cand-857m = f3d94d4) (T49-1)" % (full[:9], " si ".join(lacks)))
     lines = settings + commands
     boards = sum(1 for r in commands if r.startswith("test-placa"))
     if boards > max_boards:

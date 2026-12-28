@@ -970,3 +970,40 @@ Am făcut doar citire de cod și am rulat testele uneltei pe procesor. Nimic pe 
 
 ### Primele 10, acum
 1. **T48-1** (acordul pus într-o listă de probă rămâne pe disc; ocolit de unealtă) · 2. **T47-3** (legat ca P6-647, neprobat pe placă) · 3. **R31-1** (P6-623, neprobat pe placă) · 4. **R36-2** (P6-630, neprobat pe placă) · 5. **R6-1** · apoi R5-3, R5-2, SC-2, R6-2, R42-1.
+
+## Trecerea 49 (2026-12-28 05:10–05:20) — A4 față de predicții; `main` `80eeaa5e`; T49-1
+
+Am citit raportul A4 (`rezultate/2026-12-28-workstation-a4/REZULTAT.md` și rapoartele `os-automat/2026-12-28/ciclu-auto-20261228-0350*` / `-0425*`), ce a intrat în `main` după `75dd9e69` și codul pazei punctelor pe `bdca408` și `f3d94d47`. Doar citire de cod și rulări pe procesor ale uneltei; nimic în QEMU, nimic în depozitul OS.
+
+### A4 față de `PREDICTIE-44` + `-45` (A4 a rulat pe `cand-857j` = `bdca408`, deci se numără 44 cu punctul 2'; `PREDICTIE-46` nu se aplică: `bdca408` n-are P6-647 / P6-648)
+| # | Ce am scris înainte | Pe placă | |
+|---|---|---|---|
+| 1 | de la pasul 1, punctul A3 „al altui rând” | `pornesc de la pasul 1 (… al altui r…)` | DA |
+| 2' | rândul R45-1: arena pe bucăți 2.656 ± 5; „pe simboluri 5.928”; INCAPE marja 3.632 ± 40 | 2.657; **5.985**; INCAPE, marja 3.631 | DA la poartă; **NU** la cifra din paranteză |
+| 3 | tăierea între 20.500 și 24.000 (socoteala ~22.200) | 22.036 | DA |
+| 4 | `OPRITA DE URGENTA … punctul de control scris dupa el`, 1.446 MiB recitit, niciun model | toate | DA (al doilea `antrenare punct-513` al listei 1: nu l-am văzut în rapoartele din hub) |
+| 5 | `punct.ck` 117.064 neschimbat | `20a67755…1c8c` | DA |
+| 6 | `REIAU … dupa pasul K din 26000`, tot pe bucăți | `REIAU … 22036 din 26000`, `acum: faza pe BUCATI` | DA |
+| 7 | paza reia cu S = 16.384, `garda_creste: punct 250, rand 250: DA` | exact așa | DA |
+| 8 | 26.000 / 26.000, toate numere, lista 2 în 15–22 min | 26.000, 0 refaceri, 1.069 s = 17,8 min | DA |
+| 9 | `punct.ck` la fel la capetele listei 2 | DA | DA |
+| 10 | pasul median ±3 % de lista 1 | 114,8 / 114,8 ms | DA |
+
+- **Greșeala de la 2' (sigur, pe cod):** cifra „pe simboluri” din rând e `before = b.arena` (`gpu_i14.rs` r. 16313), adică arena bugetului **înainte** să se scadă R-3. Eu am pus în predicție arena cu R-3 scos (5.928). Diferența, 57 MiB, e chiar R-3 (`R-3 57,0 MiB scos deja` din același rând). Poarta judecă pe arena pe bucăți, deci marja nu e atinsă. Nimic de reparat în OS.
+
+### `main` după `75dd9e69`
+- `f3d94d47` (P6-649) + două commit-uri doar de documente: un rând de verificare în CI (rândul A4 PRIMIT), planul și TASKS. **Nimic în nucleu (sigur: `git diff --stat 75dd9e69 80eeaa5e` atinge doar `ci.yml`, `docs/` și `tests/screens/boot.png`).** Lista A4 din cerere = `PROBA-A4-2ea6c31.txt`, fără acord: T48-1 a fost luat cum l-am scris.
+
+### T49-1 (sigur, pe cod, drumul urmărit de două ori; pierdere de date: m și v ale lui 117.064) — stickul are acum `cand-857j` (`bdca408`), care n-are paza T46-2 și nici T47-3
+- **Starea de plecare:** pe stick e `cand-857j` (rămas de la A4). Pe disc: `punct.ck` 117.064 (12 straturi) și modelul lui scos (`model_513_pas_117064.kgr`).
+- **Rezultatul greșit:** pe `bdca408`, `ckpt_513_guard` (r. 23484) lasă orice rând care scrie `punct.ck` să treacă peste punct dacă modelul e scos (r. 23493: `exported_model` → `Ok`), fără să se uite la numărul de straturi. Un rând de 16 straturi care nu e probă (noaptea A6, sau orice rând de peste 26.000 de pași cu `--mareste-16`) scrie la primul lui punct peste `punct.ck` 117.064 **fără acordul listei și fără „da”-ul lui Adrian**: m și v pierdute. Pe `f3d94d47`, același rând e `REFUZAT … (T46-2)` (r. 23510–23524: `other_shape` trimite la acord). Tot pe `bdca408` lipsește T47-3: un `antrenare punct-nou` fără pas ar da acordul pentru capătul fazei pe bucăți.
+- **Cine e atins:** doar o listă care scrie `punct.ck`. A4 și orice probă (≤ 26.000 de pași) nu sunt atinse (scriu `punct-proba.ck`). Cu acordul cu pas în listă (forma din trecerea 47), pierderea e chiar cea cerută; diferența e doar când lista n-are acord sau Adrian spune „nu”.
+- **Reparația (fără cod OS):** orice listă care scrie `punct.ck` merge pe un candidat care are P6-645 și P6-647 — azi `cand-857m` (`f3d94d47`, făcut de Laborator la 03:26), care le are pe toate (R45-1, T46-2, T47-3, ZERO-ACC). Unealta `proba` refuză acum o asemenea listă pe un OS fără ele (cazurile 39 / 39b / 39c / 39d, `gata/economie/teste/IESIRE.txt`, 45 / 46 pe `f3d94d47` + `bdca408`); `--permite garda-veche` o lasă, cu notă.
+- **Proba în QEMU (dacă sesiunea OS o vrea):** nu e nevoie de una nouă — testul de pornire T46-2 (`ckpt_513_guard_self_test`, cu P6-645) arată deja refuzul; pe `bdca408` același scenariu ar trece peste punct.
+
+### Mărunt (sigur, pe cod) — acordul vechi de pe disc numește pasul 116.964
+- A4 a arătat `acord-punct-nou.txt` cu pasul 116.964 (capătul nopții 1 din 24 dec), nefolosit de atunci: e chiar mecanismul T48-1, văzut acum pe placă (un acord nefolosit rămâne pe disc zile întregi).
+- Nu face rău azi: `agreed` cere același pas **și** aceeași semnătură (`antrenare_model513.rs` r. 596–599), iar `antrenare punct-nou 117064` din lista nopții de 16 straturi îl golește și îl rescrie (r. 678). Nimic de reparat; de știut doar dacă cineva vede rândul „numește alt punct” în rapoarte.
+
+### Primele 10, acum
+1. **T49-1** (stickul `cand-857j` fără T46-2 / T47-3; ocolit de unealtă, de schimbat stickul înaintea primei liste care scrie `punct.ck`) · 2. **T48-1** (ocolit de unealtă) · 3. **T47-3** (legat, neprobat pe placă) · 4. **R31-1** · 5. **R36-2** · apoi R6-1, R5-3, R5-2, SC-2, R6-2.

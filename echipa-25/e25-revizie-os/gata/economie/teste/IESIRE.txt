@@ -1,4 +1,4 @@
-# test_proba.py /home/claude/os 75dd9e69 x6 (trecerea 48, 2026-12-28, cu T48-1 --acord-nou doar cu un rand care scrie punct.ck): 41 / 42 — cazul 35 cere un OS fara `antrenare punct-deoparte` (dinainte de P6-627); nu e o regresie (la fel ca la trecerile 46, 47)
+# test_proba.py /home/claude/os f3d94d47 x6 bdca408 (trecerea 49, 2026-12-28, cu T49-1: rand care scrie punct.ck refuzat pe un OS fara T46-2 / T47-3): 45 / 46 — cazul 35 cere un OS fara `antrenare punct-deoparte` (dinainte de P6-627); nu e o regresie (la fel ca la trecerile 46-48)
 DA   1 etichete, din istoria hub-ului, fara pachet cerut -> lista exacta (cod 0)
 DA   2 aceeasi lista pe pachetul cu bucati -> refuz dinainte (cod 1)
 DA   3 fara ceas -> eroare (cod 2)
@@ -29,7 +29,7 @@ NU   35 --pastreaza pe OS-ul de azi -> refuz (comanda nu exista) (cod 0)
      NOTA: `ore-max 4` va TAIA randul `test-placa --baza --pas-q8-adunare-2 --v...` pe la pasul ~95528 din 170000 (oprirea de urgenta nivelul 1: punctul de control scris, lista INCHISA si redenumita, repornire); `reia N` nu-l reia: restul ruleaza doar dintr-o a doua lista cu ACELASI rand, litera cu litera (raportul spune `REIAU de la punctul ... dupa pasul K`, nu `== RELUARE`) (R29-1)
      
      De verificat cu mana, in acelasi pas cu scrierea pe stick:
-       [ ] versiunea de pe stick (D:\VERSIUNE) = 75dd9e6
+       [ ] versiunea de pe stick (D:\VERSIUNE) = f3d94d4
        [ ] laboratorul LIBER (laborator-ocupat.txt) si niciun job Kronos `in_lucru` (plan/coada.md al lui Kronos)
        [ ] randul din registru (DECIZII.md / placa/COADA.md) scris, cu aprobarea care il acopera
        [ ] teste.txt recitit de pe stick: aceiasi 339 octeti si acelasi sha256
@@ -55,5 +55,9 @@ DA   38 --acord-nou 117064 + --permite punct.ck: `antrenare punct-nou 117064` ch
 DA   38b --acord-nou fara numar -> eroare (T47-3) (cod 2)
 DA   38c `--permite "antrenare punct-nou"` nu pune acordul fara pas (lista fara el; T47-3) (cod 1)
 DA   38d --acord-nou 117064 pe lista A4 (proba, 26.000 de pasi) -> refuz: acordul ar ramane nefolosit (T48-1) (cod 1)
+DA   39b rand care scrie punct.ck pe un OS cu T46-2 si T47-3 -> fara refuzul T49-1 (cod 0)
+DA   39 rand care scrie punct.ck pe un OS fara T46-2 / T47-3 (cand-857j) -> refuz (T49-1) (cod 1)
+DA   39c ... cu `--permite garda-veche` -> nota, nu refuz (T49-1) (cod 0)
+DA   39d proba A4 (26.000 de pasi) pe acelasi OS vechi -> neatinsa de T49-1 (cod 0)
 DA   18 randurile din `## Urmează` nu sunt luate (cod 0)
 PICA: 1
