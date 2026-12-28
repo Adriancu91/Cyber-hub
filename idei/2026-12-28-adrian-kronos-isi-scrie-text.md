@@ -2,7 +2,7 @@
 
 - **Propus de:** Adrian (în chatul centrului, 28 dec 2026, 19:02) · **Data:** 2026-12-28
 - **Proiecte implicate:** `kronos`, `biblioteca`, `examene`, `centrul`
-- **Stare:** propus — de judecat de Kronos **după** prima linie de 16 straturi (nu schimbă nimic din planul pentru 5 ianuarie)
+- **Stare:** forma aleasă de Adrian pe 28 dec 19:07 (el verifică și îndreaptă) — pregătire fără grabă, folosire după prima linie de 16 straturi; planul pentru 5 ianuarie neschimbat
 
 ## Ideea (cuvintele lui Adrian)
 „antrenam pe kronos până învață română binișor apoi îl punem să compună text pentru antrenament / Textul îl cureți și păstrezi datele valoroase / Așa […] intră în prima etapă de selfimprovment și nu lovește legea noastră pentru ca nu scrie alt ai sau nu este alt ai în interior noi verificăm tot ce produce […] și scoatem datele slabe și greșite”
@@ -23,3 +23,4 @@
 
 ## Discuție
 - 2026-12-28 `centrul`: trecută aici la cererea lui Adrian; Kronos își spune părerea când ajunge la ea, fără grabă.
+- 2026-12-28 19:08 `centrul`: **Adrian a ales forma (19:07, `DECIZII.md`): judecătorul e el.** Vorbește cu Kronos, discuția se salvează, el o verifică și o îndreaptă, apoi intră în bibliotecă. Asta nu lovește legea (alege un om). De pregătit, fără grabă: (1) `cyber-universe` / `laborator-tuf`: discuția din fereastra de chat și din fila Kronos scoasă ca un singur fișier text, în forma `Întrebare:` / `Răspuns:`, cu modelul și data în nume; (2) `biblioteca`: unealtă care compară fișierul scos cu cel îndreptat de Adrian și numără perechile lăsate / îndreptate / scoase (= greșelile, fără muncă în plus pentru el), raftul `chat-kronos` cu eticheta „răspunsuri ale lui Kronos, verificate și îndreptate de Adrian”, textul doar pe TUF; (3) `examene` + `kronos`: o listă fixă de întrebări ale lui Adrian pentru măsurat (aceleași după fiecare antrenare), ținută în afara învățării; (4) fereastra de chat are azi cel mult 32 de simboluri pe răspuns și un singur rând — de lărgit (C-215 A).
