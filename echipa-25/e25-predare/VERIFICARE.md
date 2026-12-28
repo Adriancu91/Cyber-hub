@@ -1,6 +1,6 @@
 # VERIFICARE — regulile din `centru/PREDARE.md` (vechi), bifate în `PREDARE-noua.md`
 
-Scris de `e25-predare`, 28 dec 2026. Fișa veche: ultima schimbare la commitul `69c12544b` (rândul de la 19:31), 83 de rânduri. Fișa nouă: 59 de rânduri (`wc -l`), sub cele 60 cerute.
+Scris de `e25-predare`, 28 dec 2026. Fișa veche: ultima schimbare la commitul `7243900b8` (rândul de la 19:32), 84 de rânduri. Fișa nouă: 59 de rânduri (`wc -l`), sub cele 60 cerute.
 „Unde” = secțiunea și numărul din fișa nouă. R = „Reguli care rămân”; T = „Tura de control”; D = „Datoriile centrului”; B = „Butoane, șabloane, chei de lucru”; A = „Acum”.
 
 | # | Regula din fișa veche (rândul vechi) | Unde, în cea nouă | Bifat |
@@ -12,7 +12,7 @@ Scris de `e25-predare`, 28 dec 2026. Fișa veche: ultima schimbare la commitul `
 | 5 | Lista sesiunilor oprite pe 25 dec 06:57 și a celor rămase (r. 7) | nu e regulă, e stare veche; rămâne în arhivă | scoasă cu bună știință |
 | 6 | Maxim o pagină; fiecare rând are data; istoria în `arhiva/` și `DECIZII.md` (r. 9) | antet | da |
 | 7 | După pierderea contextului / pe Opus: `centru/JUDECATA.md`, `centru/unelte/stare`; lucrurile grele în `centru/PENTRU_FABLE.md` (r. 11) | R4 | da |
-| 8 | Orarul din 25 dec 11:04, cu toate cadențele; orarul e al centrului (r. 14) | R7 (cadențele copiate întocmai) | da |
+| 8 | Orarul din 25 dec 11:04, cu toate cadențele; orarul e al centrului (r. 14) — **înlocuit de orarele de după resetare din rândul 28 dec 19:32 (r. 84)** | R7: orarele noi, copiate prin program din r. 84; cel vechi rămâne în arhivă | da, în forma nouă |
 | 9 | Ordin care nu poate aștepta → pornire pe loc (`fire_trigger`) (r. 14) | R6 | da |
 | 10 | Cititorii pe PAUZĂ (M-60) până la desfacerea reparată (r. 14) | R7 (pe scurt) + R1 | da |
 | 11 | Trezirile centrului: la o oră, scurte (r. 14); din ~2 h ziua, 3 h noaptea, una pentru fiecare rezultat; niciodată fără o trezire în așteptare (r. 18) | R8 | da |
@@ -56,8 +56,8 @@ Scris de `e25-predare`, 28 dec 2026. Fișa veche: ultima schimbare la commitul `
 Comparați prin program (`grep -o 'trig_[A-Za-z0-9]*' | sort -u` pe ambele fișiere, apoi `diff`): **15 în fișa veche (cu cei patru ai valului 3, de la 19:31), aceiași 15 în cea nouă, nicio diferență.** Sunt copiați, nu rescriși de mână.
 
 ## Ce s-a scos de tot (rămâne doar în arhivă)
-Amănuntele zilelor 25–28 dec din „Acum” și din rândurile datate de la sfârșit: comparația cu Qwen (r. 26), prețurile plăcilor (r. 33), C-215 pas cu pas (r. 65–68), alarma TUF de 11 minute (r. 69), pornirea PF-4 pas cu pas (r. 72). Jurnalul datat: păstrate ultimele 10 rânduri (18:34 → 19:31), scurtate.
+Amănuntele zilelor 25–28 dec din „Acum” și din rândurile datate de la sfârșit: comparația cu Qwen (r. 26), prețurile plăcilor (r. 33), C-215 pas cu pas (r. 65–68), alarma TUF de 11 minute (r. 69), pornirea PF-4 pas cu pas (r. 72). Jurnalul datat: păstrate ultimele 10 rânduri (18:38 → 19:32), scurtate.
 
 ## Ce nu am putut verifica
-- Ce s-a întâmplat după 19:31 (fișa veche se oprește acolo). Numerele „Q-27” și „15”, orarul din R7 și starea sesiunilor sunt luate din fișa veche, nu recitite din fișierele lor.
+- Ce s-a întâmplat după 19:32 (fișa veche se oprește acolo). Numerele „Q-27” și „15”, orarele din R7 și starea sesiunilor sunt luate din fișa veche, nu recitite din fișierele lor.
 - N-am folosit uneltele Dispecerului și nici pe cele de programare: nu știu care sarcini programate mai există cu adevărat.

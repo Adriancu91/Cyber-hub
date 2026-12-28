@@ -1,6 +1,6 @@
 # ACUM — unde suntem
 
-**CIORNĂ a sesiunii `e25-predare`, 2026-12-28 19:36**, după `centru/PREDARE.md` (până la rândul de la 19:31), `DECIZII.md` (până la rândul de la 19:30) și `stare/`. Centrul o citește și o pune la loc; versiunea de până azi se arhivează întâi (`arhiva/2026-12-28/ACUM.md`, `REGULI.md` §9). Amănuntele: `stare/`, `COMENZI.md`.
+**CIORNĂ a sesiunii `e25-predare`, 2026-12-28 19:36**, după `centru/PREDARE.md` (până la rândul de la 19:32), `DECIZII.md` (până la rândul de la 19:30) și `stare/`. Centrul o citește și o pune la loc; versiunea de până azi se arhivează întâi (`arhiva/2026-12-28/ACUM.md`, `REGULI.md` §9). Amănuntele: `stare/`, `COMENZI.md`.
 
 ## Azi, 28 dec
 - **5 ianuarie = începutul antrenamentelor Kronos-ului nou**, de la zero, la 16 straturi, cu „da”-ul lui Adrian. Lista: `centru/PLAN-5-IANUARIE.md`.
