@@ -1,0 +1,30 @@
+PRIMIT | [B] --lot-513 3 --pasi-513 4000 --punct-513 2000 [RS] --adunare-loturi-8 [FB] --zone-comune --mareste-24
+         -> I9 ...000 --rata-kronos --start-pachet --adunare-loturi-8 --ferestre-pachet --faza-bucati --zone-comune --mareste-24
+PRIMIT | [B] --lot-513 3 --pasi-513 4000 --punct-513 2000 [RS] --adunare-loturi-8 [FB] --zone-comune --greutati-o-data --mareste-24 --fara-zone-moarte --p-impaturit
+         -> I9 ... --ferestre-pachet --faza-bucati --zone-comune --greutati-o-data --fara-zone-moarte --p-impaturit --mareste-24
+PRIMIT | [B] --lot-513 3 --pasi-513 4000 --punct-513 2000 [RS] --adunare-loturi-8 [FB] --zone-comune --greutati-o-data --mareste-24 --fara-zone-moarte --p-impaturit --garda-scara --garda-creste 250 --trecere-proba 300
+         -> I9 ...tati-o-data --fara-zone-moarte --p-impaturit --mareste-24 --garda-scara --garda-creste 250 --trecere-proba 300
+PRIMIT | [B] --lot-513 3 --pasi-513 4000 --punct-513 2000 [RS] --adunare-loturi-8 [FB] --zone-comune --greutati-o-data --mareste-16 --fara-zone-moarte --p-impaturit
+         -> I9 ... --ferestre-pachet --faza-bucati --zone-comune --greutati-o-data --fara-zone-moarte --p-impaturit --mareste-16
+PRIMIT | [B] --lot-513 3 --pasi-513 4000 --punct-513 2000 [RS] --adunare-loturi-8 [FB] --zone-comune --greutati-o-data --fara-zone-moarte --p-impaturit --trecere-proba 300
+         -> I9 ...stre-pachet --faza-bucati --zone-comune --greutati-o-data --fara-zone-moarte --p-impaturit --trecere-proba 300
+REFUZAT | [B] --lot-513 3 --pasi-513 26001 --punct-513 2000 [RS] --adunare-loturi-8 [FB] --zone-comune --mareste-24
+         -> `--mareste-24` (C-216) sta in locul lui `--mareste-16` (unul singur din ele, o singura data: ultimul cuvant, imediat dupa `--zone-comune` sau `--zone-comune --greutati-o-data`, intr-un rand cu `--start-pachet`) si merge doar intr-o proba (`--pasi-513 N`, N cel mult 26000: punctele in punct-proba.ck, niciun model)
+REFUZAT | [B] --lot-513 3 --pasi-513 170000 --punct-513 4000 [RS] --adunare-loturi-8 [FB] --zone-comune --greutati-o-data --mareste-24 --fara-zone-moarte --p-impaturit
+         -> `--mareste-24` (C-216) sta in locul lui `--mareste-16` (unul singur din ele, o singura data: ultimul cuvant, imediat dupa `--zone-comune` sau `--zone-comune --greutati-o-data`, intr-un rand cu `--start-pachet`) si merge doar intr-o proba (`--pasi-513 N`, N cel mult 26000: punctele in punct-proba.ck, niciun model)
+REFUZAT | [B] --lot-513 3 --pasi-513 4000 --punct-513 2000 [RS] --adunare-loturi-8 [FB] --zone-comune --mareste-16 --mareste-24
+         -> `--mareste-24` (C-216) sta in locul lui `--mareste-16` (unul singur din ele, o singura data: ultimul cuvant, imediat dupa `--zone-comune` sau `--zone-comune --greutati-o-data`, intr-un rand cu `--start-pachet`) si merge doar intr-o proba (`--pasi-513 N`, N cel mult 26000: punctele in punct-proba.ck, niciun model)
+REFUZAT | [B] --lot-513 3 --pasi-513 4000 --punct-513 2000 [RS] --adunare-loturi-8 [FB] --zone-comune --mareste-24 --mareste-16
+         -> `--mareste-24` (C-216) sta in locul lui `--mareste-16` (unul singur din ele, o singura data: ultimul cuvant, imediat dupa `--zone-comune` sau `--zone-comune --greutati-o-data`, intr-un rand cu `--start-pachet`) si merge doar intr-o proba (`--pasi-513 N`, N cel mult 26000: punctele in punct-proba.ck, niciun model)
+REFUZAT | [B] --lot-513 3 --pasi-513 4000 --punct-513 2000 [RS] --adunare-loturi-8 [FB] --mareste-24
+         -> `--mareste-24` (C-216) sta in locul lui `--mareste-16` (unul singur din ele, o singura data: ultimul cuvant, imediat dupa `--zone-comune` sau `--zone-comune --greutati-o-data`, intr-un rand cu `--start-pachet`) si merge doar intr-o proba (`--pasi-513 N`, N cel mult 26000: punctele in punct-proba.ck, niciun model)
+REFUZAT | [B] --lot-513 3 --pasi-513 4000 --punct-513 2000 --rata-kronos --adunare-loturi-8 [FB] --zone-comune --mareste-24
+         -> `--mareste-24` (C-216) sta in locul lui `--mareste-16` (unul singur din ele, o singura data: ultimul cuvant, imediat dupa `--zone-comune` sau `--zone-comune --greutati-o-data`, intr-un rand cu `--start-pachet`) si merge doar intr-o proba (`--pasi-513 N`, N cel mult 26000: punctele in punct-proba.ck, niciun model)
+REFUZAT | [B] --lot-513 3 --pasi-513 4000 --punct-513 2000 [RS] --adunare-loturi-8 [FB] --zone-comune --mareste-24 --zone-comune
+         -> `--mareste-24` (C-216) sta in locul lui `--mareste-16` (unul singur din ele, o singura data: ultimul cuvant, imediat dupa `--zone-comune` sau `--zone-comune --greutati-o-data`, intr-un rand cu `--start-pachet`) si merge doar intr-o proba (`--pasi-513 N`, N cel mult 26000: punctele in punct-proba.ck, niciun model)
+PRIMIT | [B] --lot-513 6 --pasi-513 170000 --punct-513 4000 [RS] --adunare-loturi-4 [FB] --zone-comune --greutati-o-data --mareste-16 --fara-zone-moarte --p-impaturit --garda-scara --garda-creste 250
+         -> I9 ...--zone-comune --greutati-o-data --fara-zone-moarte --p-impaturit --mareste-16 --garda-scara --garda-creste 250
+PRIMIT | [B] --lot-513 6 --pasi-513 8000 --punct-513 1000 [RS] --adunare-loturi-4 [FB] --zone-comune --greutati-o-data --mareste-16 --fara-zone-moarte --p-impaturit --garda-scara --garda-creste 250 --trecere-proba 600
+         -> I9 ...tati-o-data --fara-zone-moarte --p-impaturit --mareste-16 --garda-scara --garda-creste 250 --trecere-proba 600
+PRIMIT | [B] --lot-513 6 --pasi-513 170000 --punct-513 4000 [RS] --adunare-loturi-4 [FB] --zone-comune --greutati-o-data --mareste-16
+         -> I9 ...--start-pachet --adunare-loturi-4 --ferestre-pachet --faza-bucati --zone-comune --greutati-o-data --mareste-16

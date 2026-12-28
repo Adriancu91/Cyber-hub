@@ -1,0 +1,30 @@
+REFUZAT | [B] --lot-513 3 --pasi-513 4000 --punct-513 2000 [RS] --adunare-loturi-8 [FB] --zone-comune --mareste-24
+         -> `--zone-comune` sta doar la sfarsitul randului (dupa toate celelalte cuvinte), urmat optional de `--greutati-o-data`, si doar intr-o rulare lunga cu `--pas-q8-adunare-2`; `--greutati-o-data` doar imediat dupa `--zone-comune`
+REFUZAT | [B] --lot-513 3 --pasi-513 4000 --punct-513 2000 [RS] --adunare-loturi-8 [FB] --zone-comune --greutati-o-data --mareste-24 --fara-zone-moarte --p-impaturit
+         -> `--fara-zone-moarte` sta imediat dupa `--zone-comune`, `--zone-comune --greutati-o-data` sau `--mareste-16` (inaintea lui `--p-impaturit` / `--nefinit-unde` / `--rata-pe-pas`), o singura data
+REFUZAT | [B] --lot-513 3 --pasi-513 4000 --punct-513 2000 [RS] --adunare-loturi-8 [FB] --zone-comune --greutati-o-data --mareste-24 --fara-zone-moarte --p-impaturit --garda-scara --garda-creste 250 --trecere-proba 300
+         -> `--fara-zone-moarte` sta imediat dupa `--zone-comune`, `--zone-comune --greutati-o-data` sau `--mareste-16` (inaintea lui `--p-impaturit` / `--nefinit-unde` / `--rata-pe-pas`), o singura data
+PRIMIT | [B] --lot-513 3 --pasi-513 4000 --punct-513 2000 [RS] --adunare-loturi-8 [FB] --zone-comune --greutati-o-data --mareste-16 --fara-zone-moarte --p-impaturit
+         -> I9 ... --ferestre-pachet --faza-bucati --zone-comune --greutati-o-data --fara-zone-moarte --p-impaturit --mareste-16
+PRIMIT | [B] --lot-513 3 --pasi-513 4000 --punct-513 2000 [RS] --adunare-loturi-8 [FB] --zone-comune --greutati-o-data --fara-zone-moarte --p-impaturit --trecere-proba 300
+         -> I9 ...stre-pachet --faza-bucati --zone-comune --greutati-o-data --fara-zone-moarte --p-impaturit --trecere-proba 300
+REFUZAT | [B] --lot-513 3 --pasi-513 26001 --punct-513 2000 [RS] --adunare-loturi-8 [FB] --zone-comune --mareste-24
+         -> `--zone-comune` sta doar la sfarsitul randului (dupa toate celelalte cuvinte), urmat optional de `--greutati-o-data`, si doar intr-o rulare lunga cu `--pas-q8-adunare-2`; `--greutati-o-data` doar imediat dupa `--zone-comune`
+REFUZAT | [B] --lot-513 3 --pasi-513 170000 --punct-513 4000 [RS] --adunare-loturi-8 [FB] --zone-comune --greutati-o-data --mareste-24 --fara-zone-moarte --p-impaturit
+         -> `--fara-zone-moarte` sta imediat dupa `--zone-comune`, `--zone-comune --greutati-o-data` sau `--mareste-16` (inaintea lui `--p-impaturit` / `--nefinit-unde` / `--rata-pe-pas`), o singura data
+REFUZAT | [B] --lot-513 3 --pasi-513 4000 --punct-513 2000 [RS] --adunare-loturi-8 [FB] --zone-comune --mareste-16 --mareste-24
+         -> `--mareste-16` sta doar la sfarsitul randului (ultimul cuvant), imediat dupa `--zone-comune` sau `--zone-comune --greutati-o-data`, si doar intr-un rand cu `--start-pachet`
+REFUZAT | [B] --lot-513 3 --pasi-513 4000 --punct-513 2000 [RS] --adunare-loturi-8 [FB] --zone-comune --mareste-24 --mareste-16
+         -> `--mareste-16` sta doar la sfarsitul randului (ultimul cuvant), imediat dupa `--zone-comune` sau `--zone-comune --greutati-o-data`, si doar intr-un rand cu `--start-pachet`
+REFUZAT | [B] --lot-513 3 --pasi-513 4000 --punct-513 2000 [RS] --adunare-loturi-8 [FB] --mareste-24
+         -> `--adunare-loturi-8` (8 loturi pe pas, P6-602) merge doar cu zonele comune: randul se termina cu `--zone-comune` (optional `--greutati-o-data`, `--mareste-16`)
+REFUZAT | [B] --lot-513 3 --pasi-513 4000 --punct-513 2000 --rata-kronos --adunare-loturi-8 [FB] --zone-comune --mareste-24
+         -> `--zone-comune` sta doar la sfarsitul randului (dupa toate celelalte cuvinte), urmat optional de `--greutati-o-data`, si doar intr-o rulare lunga cu `--pas-q8-adunare-2`; `--greutati-o-data` doar imediat dupa `--zone-comune`
+REFUZAT | [B] --lot-513 3 --pasi-513 4000 --punct-513 2000 [RS] --adunare-loturi-8 [FB] --zone-comune --mareste-24 --zone-comune
+         -> `--zone-comune` sta doar la sfarsitul randului (dupa toate celelalte cuvinte), urmat optional de `--greutati-o-data`, si doar intr-o rulare lunga cu `--pas-q8-adunare-2`; `--greutati-o-data` doar imediat dupa `--zone-comune`
+PRIMIT | [B] --lot-513 6 --pasi-513 170000 --punct-513 4000 [RS] --adunare-loturi-4 [FB] --zone-comune --greutati-o-data --mareste-16 --fara-zone-moarte --p-impaturit --garda-scara --garda-creste 250
+         -> I9 ...--zone-comune --greutati-o-data --fara-zone-moarte --p-impaturit --mareste-16 --garda-scara --garda-creste 250
+PRIMIT | [B] --lot-513 6 --pasi-513 8000 --punct-513 1000 [RS] --adunare-loturi-4 [FB] --zone-comune --greutati-o-data --mareste-16 --fara-zone-moarte --p-impaturit --garda-scara --garda-creste 250 --trecere-proba 600
+         -> I9 ...tati-o-data --fara-zone-moarte --p-impaturit --mareste-16 --garda-scara --garda-creste 250 --trecere-proba 600
+PRIMIT | [B] --lot-513 6 --pasi-513 170000 --punct-513 4000 [RS] --adunare-loturi-4 [FB] --zone-comune --greutati-o-data --mareste-16
+         -> I9 ...--start-pachet --adunare-loturi-4 --ferestre-pachet --faza-bucati --zone-comune --greutati-o-data --mareste-16

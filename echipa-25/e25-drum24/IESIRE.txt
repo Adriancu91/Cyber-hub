@@ -95,4 +95,26 @@
   [DA] D2: OS-ul de azi n-ar da 24 din 16 (tinta scrisa = dublul: 32); pe placa oricum refuza o reteta deja marita
   [DA] D3: 12 -> 20 nu se poate printre (12 / 8 nu e exact); 16 -> 20 si 20 -> 24 se pot
 
+== E. `--mareste-24` doar in proba (pasul 4, diff 03): tinta maririi (copie scoasa de program) si refuzurile (lantul `why`, copiat de mana) ==
+  reteta | cuvantul      | rand      | raspunsul                              | harta bibliotecii
+      12 | --mareste-16  | obisnuit  | marit 12 -> 16                         | se face (printre)
+      12 | --mareste-16  | proba     | marit 12 -> 16                         | se face (printre)
+      16 | --mareste-16  | obisnuit  | REFUZAT: modelul din reteta pachetului e deja marit | -
+      12 | --mareste-24  | proba     | marit 12 -> 24                         | se face (printre)
+      16 | --mareste-24  | proba     | marit 16 -> 24                         | se face (printre)
+      12 | --mareste-24  | obisnuit  | REFUZAT: merge doar intr-o proba       | -
+      16 | --mareste-24  | obisnuit  | REFUZAT: merge doar intr-o proba       | -
+      20 | --mareste-24  | proba     | REFUZAT: modelul din reteta pachetului e deja marit | -
+      24 | --mareste-24  | proba     | REFUZAT: modelul din reteta pachetului e deja marit | -
+      12 | amandoua      | proba     | REFUZAT: nu impreuna cu --mareste-16   | -
+  [DA] E1: `--mareste-16` raspunde ca azi (12 -> 16; reteta de 16 refuzata), cu sau fara proba
+  [DA] E2: `--mareste-24` da 24 din 12 si din 16 doar pe un rand-proba; pe un rand obisnuit e refuzat; 20 / 24 din reteta nu se mai maresc
+  [DA] E3: tinta de azi neschimbata fara cuvantul nou (12 -> 16, modelul mic 2 -> 4), iar modelul mic creste la fel si cu el (2 -> 4)
+
+== F. Marirea pastreaza functia la hartile noi (SIMULARE pe procesor, model mic; pragul bibliotecii DP1_TOL = 1e-5) ==
+  12 -> 16 straturi: pierderea 4.230574 -> 4.230574, |diferenta| 0.00e0 -> ACEEASI FUNCTIE
+  12 -> 24 straturi: pierderea 4.154415 -> 4.154415, |diferenta| 0.00e0 -> ACEEASI FUNCTIE
+  16 -> 24 straturi: pierderea 4.195220 -> 4.195220, |diferenta| 0.00e0 -> ACEEASI FUNCTIE
+  [DA] F1 (predictia D-9): 12 -> 24 si 16 -> 24 pastreaza functia in pragul DP1_TOL, ca martorul 12 -> 16
+
 TOATE VERIFICARILE: DA

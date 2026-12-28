@@ -5,6 +5,7 @@
 //!     (367721c), pe lantul planului new_tiles3 + mm_tile + colsum_split + fused_back + fused_gelu + R-3 + R-8; liber MASURAT 7 474 MiB.
 mod antrenare_reteta;
 mod azi;
+mod marire;
 mod nou;
 mod punct;
 
@@ -222,6 +223,78 @@ fn main() {
     check("D2: OS-ul de azi n-ar da 24 din 16 (tinta scrisa = dublul: 32); pe placa oricum refuza o reteta deja marita", os_to(16) == 32);
     // The first writing of this check expected 16 -> 20 refused too; the library takes it (16 / 4 = 4, exact). Kept as a fact.
     check("D3: 12 -> 20 nu se poate printre (12 / 8 nu e exact); 16 -> 20 si 20 -> 24 se pot", mm::grow_map(12, 20, mm::Placement::Spread).is_err() && mm::grow_map(16, 20, mm::Placement::Spread).is_ok() && mm::grow_map(20, 24, mm::Placement::Spread).is_ok());
+
+    println!("\n== E. `--mareste-24` doar in proba (pasul 4, diff 03): tinta maririi (copie scoasa de program) si refuzurile (lantul `why`, copiat de mana) ==");
+    // The `why` chain of the growth block after diff 03 (gpu_i14.rs, "REFUZAT inainte de primul pas"), on the board, with
+    // the row's other conditions met (--start-pachet, a long run, the shared zones, no --date-reale). Copied by hand.
+    let grow_verdict = |from: usize, g16: bool, g24: bool, probe: bool| -> Result<usize, &'static str> {
+        if g24 && g16 {
+            Err("nu impreuna cu --mareste-16")
+        } else if g24 && !probe {
+            Err("merge doar intr-o proba")
+        } else if from != 12 && !(g24 && from == 16) {
+            Err("modelul din reteta pachetului e deja marit")
+        } else {
+            Ok(marire::grow_to_513(from, g24))
+        }
+    };
+    println!("  reteta | cuvantul      | rand      | raspunsul                              | harta bibliotecii");
+    let mut e_ok = true;
+    for (from, g16, g24, probe, want) in [
+        (12usize, true, false, false, Ok(16usize)),
+        (12, true, false, true, Ok(16)),
+        (16, true, false, false, Err(())),
+        (12, false, true, true, Ok(24)),
+        (16, false, true, true, Ok(24)),
+        (12, false, true, false, Err(())),
+        (16, false, true, false, Err(())),
+        (20, false, true, true, Err(())),
+        (24, false, true, true, Err(())),
+        (12, true, true, true, Err(())),
+    ] {
+        let got = grow_verdict(from, g16, g24, probe);
+        let map = got.ok().map(|to| mm::grow_map(from, to, mm::Placement::Spread).is_ok());
+        e_ok &= got.map_err(|_| ()) == want && map != Some(false);
+        println!("  {:>6} | {:<13} | {:<9} | {:<38} | {}", from, match (g16, g24) { (true, true) => "amandoua", (true, false) => "--mareste-16", _ => "--mareste-24" }, if probe { "proba" } else { "obisnuit" }, match got { Ok(to) => format!("marit {} -> {}", from, to), Err(w) => format!("REFUZAT: {}", w) }, match map { Some(true) => "se face (printre)", Some(false) => "NU se face", None => "-" });
+    }
+    check("E1: `--mareste-16` raspunde ca azi (12 -> 16; reteta de 16 refuzata), cu sau fara proba", grow_verdict(12, true, false, false) == Ok(16) && grow_verdict(12, true, false, true) == Ok(16) && grow_verdict(16, true, false, true).is_err());
+    check("E2: `--mareste-24` da 24 din 12 si din 16 doar pe un rand-proba; pe un rand obisnuit e refuzat; 20 / 24 din reteta nu se mai maresc", e_ok);
+    check("E3: tinta de azi neschimbata fara cuvantul nou (12 -> 16, modelul mic 2 -> 4), iar modelul mic creste la fel si cu el (2 -> 4)", marire::grow_to_513(12, false) == 16 && marire::grow_to_513(2, false) == 4 && marire::grow_to_513(2, true) == 4 && marire::grow_to_513(16, false) == 32);
+
+    println!("\n== F. Marirea pastreaza functia la hartile noi (SIMULARE pe procesor, model mic; pragul bibliotecii DP1_TOL = {:e}) ==", mm::DP1_TOL);
+    // A small model of the family (E 32, 2 heads, context 16, vocabulary 64), weights and biases from a fixed generator
+    // (LayerNorm weights near 1), one batch of 4 x 16; the loss of the old model against the grown one (`model_mare::grow`,
+    // Spread, CopyBelow: the same call the OS makes), on the processor's reference (`train::loss_and_grad`).
+    let mut seed: u64 = 0x1163_2026_1228;
+    let mut rnd = move || {
+        seed = seed.wrapping_mul(6364136223846793005).wrapping_add(1442695040888963407);
+        ((seed >> 40) as f64 / (1u64 << 24) as f64) * 2.0 - 1.0
+    };
+    let mut f_ok = true;
+    for (from, to) in [(12usize, 16usize), (12, 24), (16, 24)] {
+        let a = Arch { vocab: 64, ctx: 16, n_emb: 32, heads: 2, layers: from };
+        let params: Vec<Vec<f32>> = a.tensors().iter().map(|t| {
+            let ln_w = t.name.contains("ln") && t.name.ends_with("weight");
+            (0..t.elements()).map(|_| if ln_w { 1.0 + 0.05 * rnd() as f32 } else { 0.08 * rnd() as f32 }).collect()
+        }).collect();
+        let inputs: Vec<u32> = (0..4 * 16).map(|_| ((rnd() + 1.0) * 31.9) as u32).collect();
+        let targets: Vec<u32> = (0..4 * 16).map(|_| ((rnd() + 1.0) * 31.9) as u32).collect();
+        let b = train::Batch { inputs: &inputs, targets: &targets, batch: 4, len: 16 };
+        let grown = mm::grow(&a, &params, to, mm::Placement::Spread, mm::NewLayer::CopyBelow);
+        let a2 = Arch { layers: to, ..a };
+        match (train::loss_and_grad(&a, &params, &b), grown.and_then(|g| train::loss_and_grad(&a2, &g, &b))) {
+            (Ok((l0, _)), Ok((l1, _))) => {
+                let d = (l1 as f64 - l0 as f64).abs();
+                f_ok &= d <= mm::DP1_TOL && l0.is_finite();
+                println!("  {:>2} -> {:>2} straturi: pierderea {:.6} -> {:.6}, |diferenta| {:.2e} -> {}", from, to, l0, l1, d, if d <= mm::DP1_TOL { "ACEEASI FUNCTIE" } else { "GRESIT" });
+            }
+            (x, y) => {
+                f_ok = false;
+                println!("  {:>2} -> {:>2} straturi: nu s-a putut socoti ({:?} / {:?})", from, to, x.err(), y.err());
+            }
+        }
+    }
+    check("F1 (predictia D-9): 12 -> 24 si 16 -> 24 pastreaza functia in pragul DP1_TOL, ca martorul 12 -> 16", f_ok);
 
     println!("\n{}", if bad == 0 { "TOATE VERIFICARILE: DA" } else { "VERIFICARI CU NU (vezi mai sus)" });
     if bad != 0 {

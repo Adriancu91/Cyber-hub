@@ -21,3 +21,8 @@ Citite până acum: cele trei studii din `SARCINA.md`, `shell/antrenare_mini.rs`
 5. Timp: 5 pași în ~80 de minute. Cred că termin 1–3 întregi și 4–5 în cuvinte; diff la mărire doar dacă e mic.
 
 Pragurile nu se schimbă după cifre.
+
+## Adăugat 28 dec 18:27, înaintea probei F (după ce probele A–E au rulat; pentru E — cuvântul `--mareste-24` — n-am scris o predicție separată, doar D-6)
+| # | Ce | Regula (DA dacă) | Predicția |
+|---|---|---|---|
+| D-9 | Mărirea păstrează funcția și la hărțile noi | pe un model mic (E 32, 2 capete, context 16, vocabular 64, bias-uri nenule), `model_mare::grow` printre, 12 → 24 și 16 → 24: pierderea aceluiași lot înainte și după diferă cu cel mult `DP1_TOL` = 1e-5 (pragul bibliotecii); martor 12 → 16 la fel | DA, 90 % |
