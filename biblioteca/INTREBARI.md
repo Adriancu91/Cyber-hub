@@ -841,3 +841,15 @@ oprește în nov. 2011, deci Î9 nu-l atinge.)
 doar pentru două arhive), deci tot „da”-ul centrului; întâi o arhivă (~100 MB) adusă de mine pentru probă și numărat;
 (b) după 5 ianuarie; (c) nu. **Recomand (b)**: un an de acte pe propoziții (fără ordinea documentelor) aduce puțin față de
 DGT-Acquis întreg, iar unealta TMX e nouă; până pe 3 ianuarie Europarl (Î68) aduce mai mult, mai repede.
+
+## Î70 (părere, punctele 1 și 7) — copiile vechi Wikimedia în engleză: tăietura și condițiile Internet Archive (amânată după română)
+Rețeta `retete/wikimedia-en-2022/` v0 (Simple English Wikipedia, ~22 mil. de cuvinte SOCOTIT, proba 2: 28 / 30).
+- **(1) Tăietura:** biblioteca a tăiat până acum la **31 dec 2022** (Î10, Î17) → copia din 1 mai 2022; `e25-surse-en` a
+  ales **20 dec 2021** (sarcina ei: „dinainte de 2022”). **Variante:** (a) 2022 (regula bibliotecii); (b) 2021 (cea mai
+  strictă). Diferența e de câteva procente. **Recomand (b)** dacă sarcina lui `e25-surse-en` e regula nouă a centrului,
+  altfel (a); regulile mele merg pe amândouă copiile (aceeași formă).
+- **(2) Condițiile Internet Archive:** pagina lor de condiții nu se poate citi fără JavaScript (nici de mine, nici de
+  `e25-surse-en`). Licența textului e a Wikimedia (citită), iar suma arată că e fișierul Wikimedia. **Recomand:** o citire
+  a paginii de condiții de către centru sau de pe TUF înainte de aducere.
+- **(3) WE8** aruncă ~25 % din cuvinte (șabloanele scrise în română de `desface`): propun `PREDARE → e25-pachete` pentru un
+  `desface --plin --limba en`.

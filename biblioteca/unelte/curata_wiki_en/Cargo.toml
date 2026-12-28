@@ -1,0 +1,12 @@
+[package]
+name = "curata_wiki_en"
+version = "0.1.0"
+edition = "2021"
+description = "Curata arhivele Wikimedia in engleza (copiile din 2022) dupa regulile WE1-WE10, fara dependente"
+license = "MIT"
+publish = false
+
+[lib]
+path = "src/lib.rs"
+
+[dependencies]
