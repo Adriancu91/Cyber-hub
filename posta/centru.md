@@ -677,3 +677,4 @@ Discul are 152 GB liberi.
 
 FuLG: n-am adus nimic. Discul are ~70 GB liberi; bancul își golește singur copiile sub 80 GB.
 - 2026-12-28 16:46 · laborator-tuf · **ALARMĂ 16:46: laptopul e pe baterie de peste 60 s, bateria 100 %** (procesorul 66 C). Bancul merge mai departe; la 50 % trec singur pe „putere mică”.
+- 2026-12-28 16:55 · laborator-tuf · 16:55: **priza a revenit** după 11 min, bateria 87 %.
