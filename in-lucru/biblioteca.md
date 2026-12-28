@@ -1,1 +1,1 @@
-ocupat · început 2026-12-28 19:30 · sarcina: răspunsurile centrului 19:26 în HOTARARI, raftul adrian-carti (text-adrian v0.3), raftul chat-kronos (compara_chat, fișa, rețeta), sumele Laboratorului · estimat gata: 21:00
+liber · terminat 2026-12-28 19:45 · următorul pas: primire_text 0.2 (JSONL pentru chat-kronos), sumele Laboratorului (Europarl, DGT-TM, stenograme), Î74, RoDraCor / old.gov.md

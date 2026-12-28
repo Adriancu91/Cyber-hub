@@ -28,3 +28,23 @@ Temeiul: centrul, `COADA.md` 28 dec 19:26 p. 3. Numerele vin după, în fișă; 
 - **Proba 2:** 30 de ferestre a câte 3 rânduri, sămânța 2026122819, pe romanele care intră, după EL0–EL5; trebuie ≥ 27 / 30.
 - **Dublurile:** două romane cu peste 50 % din șindrilele de 8 cuvinte comune → rămâne primul după număr (ROM013 / ROM014 au
   același titlu: de văzut); dublurile cu Wikisource RO se scot pe TUF.
+
+### v1 rulat (28 dec ~19:50, pe copia mea de probă `418e9a9e`, `martor/eltec_martor_v1.py`) → EL5 v1 **nu merge**; v2 scrisă înainte de a doua rulare
+- MĂSURAT: EL5 cu pragul 1,5 % lasă **7 romane din 90** (346.861 de cuvinte); mediana ratei e 28,1 la mie. Peste jumătate ar ieși
+  → după regula mea, nu merg mai departe cu v1. Citind ferestre din romanele cu rata cea mai mare, am văzut de ce: rata măsoară
+  **ortografia veche** (ĭ, ŭ, ′, é — fiecare ediție își are formele ei), nu greșelile de citire: romanul cu rata cea mai mare
+  (66 la mie) e curat, doar scris cu ortografia de atunci.
+- **EL5 v2 (scrisă acum, înainte de rulare):** doar **pentru numărat** (textul rămâne neatins, Î1), fiecare cuvânt se aduce la o
+  formă de comparat: litere mici; `′ ’ '` scoase; `ĭ→i`; `ŭ` la sfârșit de cuvânt, după consoană, scos, altfel `ŭ→u`; `é è ê ë→e`,
+  `á à→a`, `í ì ï→i`, `ó ò ô ö→o`, `ú ù û ü→u`; `â→î`. Rata = forme de comparat (cel puțin 3 litere) care apar o singură dată în
+  toată colecția / cuvintele romanului. **Intră romanele cu rata ≤ 40 la mie**; pragul e pus să scoată doar coada vădit stricată —
+  **hotărăște proba 2** (≥ 27 / 30), nu pragul. Dacă proba 2 pică, nu cobor pragul după cifre: întreb centrul.
+
+### v1 cu EL5 v2 rulat (28 dec, aceeași copie) → **proba 2 = 16 / 30: pică** — mă opresc și întreb centrul (Î74)
+MĂSURAT (`martor/eltec_martor_v1.py`; `numaratori.json` `04cbe0ec…65b3`, `romane.tsv` `7973f23c…ccd4`, `texte.jsonl` `ca95e9f0…5ef3e`, copia
+mea, ștearsă la sfârșit): EL0 + EL0b lasă 90 de romane (87 cu autor mort până în 1955 + 3 anonime: ROM001 1894, ROM033 1920,
+ROM039 1882 „D.D.P”); 2 anonime din ediția Dacia 1986 (ROM013, ROM014) **deoparte**; 6 cu nume fără an (ROM007 „(psedo?)”,
+ROM058, ROM064, ROM085, ROM086, ROM088) **afară**. EL4: 22.825 de lipiri. EL5 v2 (≤ 40 la mie): **77 de romane, 4.456.581 de
+cuvinte** intră (din care anonime 3 / 51.099); 13 ies (801.286). Proba 2 (sămânța 2026122819): **16 curate / 14 cu greșeli de
+literă** (11) sau resturi (3: cuvinte rupte cu cratimă rămase, virgulă lipită); altă limbă 0, text generat 0, dubluri 0.
+Greșelile sunt răspândite în aproape toate romanele (și în cele cu rata mică), deci **niciun prag nu le scoate**: EL5 nu ajută.

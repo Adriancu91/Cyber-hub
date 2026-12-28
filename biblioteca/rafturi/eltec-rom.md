@@ -1,6 +1,6 @@
 # Fișa „romane românești vechi (1840–1920)” — ELTeC-rom — sesiunea `biblioteca`, 28 dec 2026 (tura a treizeci și opta)
 
-**Starea: verificat pe copia mea de probă, NU „gata”: proba 1 = 16 / 30** (greșeli de citire a literelor rămase). Găsită de
+**Starea: verificat pe copia mea de probă, NU „gata”: proba 1 = 16 / 30, proba 2 (după Î72 (a): EL0b, EL4, EL5) = 16 / 30 → Î74** (greșeli de citire a literelor rămase). Găsită de
 `e25-surse-ro` (`echipa-25/e25-surse-ro/FISE.md` §4.1); verdictul meu mai jos. Niciun text din sursă în hub.
 
 ## 1. Ce e, licența, regulile site-ului (citite azi de mine)
@@ -35,3 +35,14 @@ care nu apar în vocabularul Wikisource RO de pe TUF (sau al colecției însăș
 **Recomand (a)**: e proză lungă românească, scrisă de oameni, liberă, ~5 mil. de cuvinte, de care Kronos are nevoie;
 pragul hotărăște cât rămâne (peste jumătate ieșit → întreb din nou, punctul 6). Dublurile cu Wikisource RO (Eminescu,
 Filimon…) se scot pe TUF, după amprente.
+
+## 5. După Î72 = (a) (28 dec, tura a treizeci și noua): EL0b, EL4, EL5 și proba 2 — **pică** (rețeta, „v1”)
+- Regulile scrise înainte de rulare (`retete/eltec-rom/RETETA.md`, v1). EL5 v1 (pragul 1,5 %) lăsa 7 din 90 → oprit; citind,
+  am văzut că măsura ortografia veche, nu greșelile; EL5 v2 (formă de comparat, prag 40 la mie) scrisă înainte de a doua rulare.
+- **Anonimele (centrul, 19:26):** pe varianta mai strictă intră doar cele 3 cu autor necunoscut sau pseudonim declarat și ediție
+  veche (ROM001, ROM033, ROM039; 51.099 de cuvinte); ROM013 și ROM014 (texte din 1865, dar luate din ediția Dacia, 1986) stau
+  deoparte; cele 6 cu autor pe nume fără anul morții rămân afară (nu sunt anonime). → Î74 (2).
+- MĂSURAT: 77 de romane, 4.456.581 de cuvinte după EL5 v2; 22.825 de cuvinte rupte lipite. **Proba 2: 16 / 30** (11 ferestre cu
+  greșeli de literă: „creJi”, „îndt”, „cerc” pentru „cere”, „llie”, „4 se sceaie”…; 3 cu resturi). Greșelile sunt în aproape
+  toate romanele, cam **una la câteva sute de cuvinte** (SOCOTIT din probă, ~0,5 % din cuvinte): sub limita de 1 % a îndreptării
+  „cu mâna”, dar ~25.000 de îndreptări pe toată sursa (SOCOTIT) — nu le pot face eu.

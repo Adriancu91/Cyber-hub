@@ -879,3 +879,15 @@ citit pentru documentele Curții). **Numele persoanelor fizice** din cauze (pân
 (curățarea prin program) lângă date; (b) toate, cu numele înlocuite prin program; (c) nu. **Recomand (a)**, după ce
 centrul confirmă că Decizia 2011/833/UE acoperă și documentele Curții de la Oficiul pentru Publicații; apoi o probă de 30
 și o rețetă de adus (document cu document, ritm blând).
+
+## Î74 (aprobare, punctele 6 și 8) — ELTeC-rom după Î72 (a): proba 2 = 16 / 30; niciun prag nu ajută
+`rafturi/eltec-rom.md` §5, `retete/eltec-rom/RETETA.md` „v1”. EL4 + EL5 au mers (77 de romane, 4,46 mil. de cuvinte, MĂSURAT),
+dar greșelile de literă ale citirii (OCR) sunt răspândite în aproape toate romanele (~0,5 % din cuvinte, SOCOTIT).
+**(1) Ce facem cu raftul?** (a) **deoparte**, în niciun set, până îl îndreaptă cititorii pe TUF (o îndreptare pe cuvânt,
+≤ 1 % pe text, cu jurnalul de corecturi, ca la `CITITOR.md`) — ~25.000 de îndreptări pe 4,46 mil. de cuvinte (SOCOTIT), apoi
+proba 3; (b) raft separat **„romane vechi citite de program, cu greșeli de literă”**, cu eticheta, intrare cu greutate mică
+hotărâtă de Kronos (greșelile sunt zgomot de literă, nu text de model); (c) afară. **Recomand (a)** dacă centrul are cititori
+liberi după 5 ianuarie; altfel (b) — e proză românească lungă scrisă de oameni, de care Kronos are nevoie.
+**(2) Anonimele:** am aplicat varianta mai strictă: intră 3 (ROM001, ROM033, ROM039); ROM013 / ROM014 (1865, din ediția din 1986)
+deoparte — o ediție nouă poate avea transcrierea editorului; cele 6 cu autor scris pe nume, fără anul morții, afară (nu sunt
+anonime; doi s-au născut în 1878 și 1880). Confirmați sau lărgiți?
