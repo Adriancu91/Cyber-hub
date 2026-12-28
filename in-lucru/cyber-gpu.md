@@ -1,1 +1,1 @@
-ocupat · început 2026-12-28 22:08 · sarcina: C-216 (E) b R-4 pasul (3) — h1 / h2 refăcute din LN (predicția întâi) + R60-1 din E-CYBERGPU-541 · estimat gata: 00:15
+liber · terminat 2026-12-28 22:31 (sesiunea 542) · următorul pas: coada goală (nr. 63 închis); verdictele „fără acc” (FA-1…FA-5), R-4 (R4P-1…R4P-4, LP-1…LP-4) la probele lor; CGQ-1 / CGQ-3 la prima noapte cu cheia G
