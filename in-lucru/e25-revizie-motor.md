@@ -1,1 +1,1 @@
-liber · terminat 2026-12-28 17:35 · următorul pas: raportul probei PF-4 față de PF4-73e5bd8.md §6; cereri noi ale sesiunii OS
+ocupat · început 2026-12-28 19:15 · sarcina: nota 19:12 — sigur/nu pe diff-urile e25-drum24 (01–03) și rândul probei 24 × 768 · estimat gata: 19:55
