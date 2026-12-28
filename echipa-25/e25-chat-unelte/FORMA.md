@@ -1,4 +1,4 @@
-# Forma fișierelor pentru `compara_chat` (pasul 1; scrisă înainte de cod, 28 dec 2026, 19:20)
+# Forma fișierelor pentru `compara_chat` (pasul 1; scrisă înainte de cod, 28 dec 2026, 19:17)
 
 Două fișiere text simplu (UTF-8), amândouă în felul „Dialog” din `biblioteca/FORMAT-TEXT-ADRIAN.md`:
 

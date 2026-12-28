@@ -1,0 +1,16 @@
+[package]
+name = "compara_chat"
+version = "0.1.0"
+edition = "2021"
+description = "Compara discutia scoasa din chatul lui Kronos cu fisierul indreptat de Adrian: numara perechile lasate / indreptate / scoase / adaugate si rata greselilor; fara dependente din afara"
+license = "MIT"
+publish = false
+
+[lib]
+path = "src/lib.rs"
+
+[[bin]]
+name = "compara_chat"
+path = "src/bin/compara_chat.rs"
+
+[dependencies]

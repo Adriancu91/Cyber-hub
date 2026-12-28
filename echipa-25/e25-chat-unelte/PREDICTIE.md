@@ -1,4 +1,4 @@
-# PREDICTIE — e25-chat-unelte (scrisă înainte de cod și de orice rulare, 28 dec 2026, 19:20)
+# PREDICTIE — e25-chat-unelte (scrisă înainte de cod și de orice rulare, 28 dec 2026, 19:17)
 
 Ce cred că iese (SIMULARE pe procesor, doar texte inventate de mine):
 1. Unealta se compilează fără nicio dependență din afară și fără avertismente.
