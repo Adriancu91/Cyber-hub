@@ -69,7 +69,7 @@ impl Desc {
 #[derive(Clone, Debug, Default)]
 pub struct PropMap {
     entries: Vec<Option<(PropKey, Prop)>>,
-    index: Option<Box<HashIndex>>,
+    index: Option<Box<PropIndex>>,
     live: u32,
     /// How many keys are array indices (lets array writes skip prototypes without index properties).
     indices: u32,
@@ -77,12 +77,26 @@ pub struct PropMap {
 
 const SMALL: usize = 8;
 
+/// The index of a big property table, with a stamp that changes whenever a key is added (part 277): one stamp is
+/// never given twice, so a table whose stamp is the one seen before has no key added since.
+#[derive(Clone, Debug)]
+struct PropIndex {
+    ix: HashIndex,
+    stamp: u64,
+}
+
+static STAMPS: core::sync::atomic::AtomicU64 = core::sync::atomic::AtomicU64::new(1);
+
+fn new_stamp() -> u64 {
+    STAMPS.fetch_add(1, core::sync::atomic::Ordering::Relaxed)
+}
+
 impl PropMap {
     /// The place of a key; it stays the same until a property is removed.
     #[inline]
     pub fn find(&self, k: &PropKey) -> Option<usize> {
         match &self.index {
-            Some(ix) => ix.find(k.hash(), |i| matches!(self.entries.get(i), Some(Some((x, _))) if x == k)),
+            Some(ix) => ix.ix.find(k.hash(), |i| matches!(self.entries.get(i), Some(Some((x, _))) if x == k)),
             None => self.entries.iter().position(|e| matches!(e, Some((x, _)) if x == k)),
         }
     }
@@ -114,7 +128,7 @@ impl PropMap {
             }
         }
         let i = match &self.index {
-            Some(ix) => ix.find(k.hash(), |i| matches!(self.entries.get(i), Some(Some((PropKey::Str(x), _))) if x == k))?,
+            Some(ix) => ix.ix.find(k.hash(), |i| matches!(self.entries.get(i), Some(Some((PropKey::Str(x), _))) if x == k))?,
             None => self.entries.iter().position(|e| matches!(e, Some((PropKey::Str(x), _)) if x == k))?,
         };
         if let Some(h) = hint {
@@ -127,6 +141,11 @@ impl PropMap {
         self.entries.iter().flatten()
     }
     /// How many places there are (the place of the next new property).
+    /// The stamp of a big table (see `PropIndex`); `None` for a small one.
+    #[inline]
+    pub fn stamp(&self) -> Option<u64> {
+        self.index.as_ref().map(|ix| ix.stamp)
+    }
     pub fn places(&self) -> usize {
         self.entries.len()
     }
@@ -178,7 +197,8 @@ impl PropMap {
             self.indices += 1;
         }
         if let Some(ix) = &mut self.index {
-            ix.insert(k.hash(), self.entries.len());
+            ix.ix.insert(k.hash(), self.entries.len());
+            ix.stamp = new_stamp();
         }
         self.entries.push(Some((k, p)));
         self.live += 1;
@@ -194,7 +214,7 @@ impl PropMap {
                     ix.insert(k.hash(), i);
                 }
             }
-            Box::new(ix)
+            Box::new(PropIndex { ix, stamp: new_stamp() })
         });
     }
     pub fn index_count(&self) -> u32 {
@@ -203,7 +223,7 @@ impl PropMap {
     pub fn remove(&mut self, k: &PropKey) -> bool {
         let Some(i) = self.find(k) else { return false };
         if let Some(ix) = &mut self.index {
-            ix.remove(k.hash(), i);
+            ix.ix.remove(k.hash(), i);
         }
         if k.array_index().is_some() {
             self.indices -= 1;

@@ -1036,30 +1036,63 @@ fn plain_desc(vm: &Vm, o: ObjId) -> Option<Desc> {
     if !matches!(obj.kind, Kind::Ordinary) || obj.proto != Some(top) || obj.props.places() > 6 {
         return None;
     }
+    // `Object.prototype` has none of the six keys: known from its stamp when no key was added since (part 277).
     let base = &vm.obj(top).props;
-    if vm.keys.desc.iter().any(|k| base.find(k).is_some()) {
-        return None;
+    let stamp = base.stamp();
+    if !matches!(stamp, Some(s) if vm.desc_base.get() == (top.0, s)) {
+        if vm.keys.desc.iter().any(|k| base.find(k).is_some()) {
+            return None;
+        }
+        if let Some(s) = stamp {
+            vm.desc_base.set((top.0, s));
+        }
     }
     let mut d = Desc::default();
     for (k, p) in obj.props.pairs() {
-        let at = vm.keys.desc.iter().position(|x| x == k)?;
+        let PropKey::Str(k) = k else { return None };
         let Slot::Data(v) = &p.slot else { return None };
-        match at {
+        match desc_key(k.units())? {
             0 => d.enumerable = Some(vm.to_boolean(v)),
             1 => d.configurable = Some(vm.to_boolean(v)),
             2 => d.value = Some(v.clone()),
             3 => d.writable = Some(vm.to_boolean(v)),
-            4 | 5 => {
+            at => {
                 if !v.is_undefined() && !vm.is_callable(v) {
                     return None;
                 }
                 let f = Some(v.as_obj());
                 if at == 4 { d.get = f } else { d.set = f }
             }
-            _ => return None,
         }
     }
     (!(d.is_accessor() && d.is_data())).then_some(d)
+}
+
+/// Which key of a property descriptor this is, in the order of `Keys::desc`.
+fn desc_key(u: &[u16]) -> Option<usize> {
+    const fn units<const N: usize>(s: &str) -> [u16; N] {
+        let (b, mut out, mut i) = (s.as_bytes(), [0u16; N], 0);
+        while i < N {
+            out[i] = b[i] as u16;
+            i += 1;
+        }
+        out
+    }
+    const ENUMERABLE: [u16; 10] = units("enumerable");
+    const CONFIGURABLE: [u16; 12] = units("configurable");
+    const VALUE: [u16; 5] = units("value");
+    const WRITABLE: [u16; 8] = units("writable");
+    const GET: [u16; 3] = units("get");
+    const SET: [u16; 3] = units("set");
+    match u.len() {
+        10 if u == ENUMERABLE => Some(0),
+        12 if u == CONFIGURABLE => Some(1),
+        5 if u == VALUE => Some(2),
+        8 if u == WRITABLE => Some(3),
+        3 if u == GET => Some(4),
+        3 if u == SET => Some(5),
+        _ => None,
+    }
 }
 
 pub fn to_desc(vm: &mut Vm, v: &Value) -> Res<Desc> {

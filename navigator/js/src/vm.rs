@@ -376,6 +376,9 @@ pub struct Vm {
     pub keys: Keys,
     /// The engine's fixed texts, made once (part 272).
     pub atoms: Atoms,
+    /// An `Object.prototype` (its number) and the stamp of its table when it was seen to have none of the keys of a
+    /// property descriptor (part 277; `builtins::plain_desc`).
+    pub desc_base: core::cell::Cell<(u32, u64)>,
     /// The one-unit strings of the first 256 units, made once.
     pub chars: Vec<JsStr>,
     /// While `generator_step` runs: how many frames there are when its generator is on top, and how that one
@@ -538,6 +541,7 @@ impl Vm {
             current_native: None,
             k_length: PropKey::from_str("length"),
             atoms: Atoms::default(),
+            desc_base: core::cell::Cell::new((u32::MAX, 0)),
             keys: Keys {
                 name: PropKey::from_str("name"),
                 prototype: PropKey::from_str("prototype"),

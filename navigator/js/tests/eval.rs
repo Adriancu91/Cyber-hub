@@ -437,3 +437,28 @@ fn texts_at_the_inline_edge() {
     let yes = vec!["true"; 12].join(",");
     assert_eq!(run(src), format!("{yes},true,24,true,1,524288,bab,true,true,8"));
 }
+
+#[test]
+fn descriptors_see_keys_added_to_object_prototype() {
+    // `Object.defineProperty` remembers that `Object.prototype` has no descriptor keys; a key added later must count.
+    let src = r#"
+        var out = [], o = {};
+        for (var i = 0; i < 3; i++) Object.defineProperty(o, 'a' + i, { value: i, enumerable: true });
+        out.push(Object.keys(o).join(''));
+        Object.prototype.enumerable = true;
+        Object.defineProperty(o, 'b', { value: 1 });
+        out.push(Object.keys(o).join(''));
+        delete Object.prototype.enumerable;
+        Object.defineProperty(o, 'c', { value: 2 });
+        out.push(Object.keys(o).join(''));
+        Object.prototype.get = function () { return 7; };
+        try { Object.defineProperty(o, 'd', { value: 3 }); } catch (e) { out.push(e.name); }
+        Object.defineProperty(o, 'e', {});
+        out.push(o.e);
+        delete Object.prototype.get;
+        Object.defineProperty(o, 'f', { get: function () { return 8; } });
+        out.push(o.f, Object.getOwnPropertyDescriptor(o, 'e').get !== undefined);
+        print(out.join());
+    "#;
+    assert_eq!(run(src), "a0a1a2,a0a1a2b,a0a1a2b,TypeError,7,8,true");
+}
