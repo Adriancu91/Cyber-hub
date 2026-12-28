@@ -1,0 +1,211 @@
+liberul: [7474, 23856, 48430]
+12 x 768, 6 x 4: 98.0 M greutati; simboluri 4826 MiB, bucati 2804 MiB (acc 373), M-1 simboluri 4078 MiB; pas simboluri ~275 ms, bucati ~91 ms; noaptea ~119548 pasi = 1469 M simboluri; pe simboluri 44642 simb/s; M-1 pasul ~397 ms
+    pe 3090: simboluri ~161..179 ms, bucati ~82..84 ms, noaptea ~148323..156528 pasi
+    pe A5000: simboluri ~206..218 ms, bucati ~86..87 ms, noaptea ~134210..137894 pasi
+    pe A6000: simboluri ~157..218 ms, bucati ~82..87 ms, noaptea ~134210..158515 pasi
+    8 GB (3070 Ti, MASURAT): simboluri INCAPE (+2392), bucati INCAPE (+4414), M-1 simboluri INCAPE (+3140)
+    24 GB (DEDUS): simboluri INCAPE (+18774), bucati INCAPE (+20796), M-1 simboluri INCAPE (+19522)
+    48 GB (DEDUS): simboluri INCAPE (+43348), bucati INCAPE (+45370), M-1 simboluri INCAPE (+44096)
+12 x 768, 3 x 8: 98.0 M greutati; simboluri 3450 MiB, bucati 2439 MiB (acc 373), M-1 simboluri 2702 MiB; pas simboluri ~317 ms, bucati ~91 ms; noaptea ~114266 pasi = 1404 M simboluri; pe simboluri 38711 simb/s; M-1 pasul ~439 ms
+    pe 3090: simboluri ~186..206 ms, bucati ~82..84 ms, noaptea ~140192..147504 pasi
+    pe A5000: simboluri ~238..251 ms, bucati ~86..87 ms, noaptea ~127538..130851 pasi
+    pe A6000: simboluri ~181..251 ms, bucati ~82..87 ms, noaptea ~127538..149271 pasi
+    8 GB (3070 Ti, MASURAT): simboluri INCAPE (+3768), bucati INCAPE (+4779), M-1 simboluri INCAPE (+4516)
+    24 GB (DEDUS): simboluri INCAPE (+20150), bucati INCAPE (+21161), M-1 simboluri INCAPE (+20898)
+    48 GB (DEDUS): simboluri INCAPE (+44724), bucati INCAPE (+45735), M-1 simboluri INCAPE (+45472)
+12 x 768, 12 x 2: 98.0 M greutati; simboluri 7576 MiB, bucati 3534 MiB (acc 373), M-1 simboluri 6828 MiB; pas simboluri ~254 ms, bucati ~91 ms; noaptea ~122846 pasi = 1510 M simboluri; pe simboluri 48346 simb/s; M-1 pasul ~376 ms
+    pe 3090: simboluri ~149..165 ms, bucati ~82..84 ms, noaptea ~153401..162163 pasi
+    pe A5000: simboluri ~191..201 ms, bucati ~86..87 ms, noaptea ~138376..142291 pasi
+    pe A6000: simboluri ~145..201 ms, bucati ~82..87 ms, noaptea ~138376..164287 pasi
+    8 GB (3070 Ti, MASURAT): simboluri NU INCAPE (-358), bucati INCAPE (+3684), M-1 simboluri LA LIMITA (+390)
+    24 GB (DEDUS): simboluri INCAPE (+16024), bucati INCAPE (+20066), M-1 simboluri INCAPE (+16772)
+    48 GB (DEDUS): simboluri INCAPE (+40598), bucati INCAPE (+44640), M-1 simboluri INCAPE (+41346)
+16 x 768, 6 x 4: 126.4 M greutati; simboluri 6185 MiB, bucati 3587 MiB (acc 482), M-1 simboluri 5220 MiB; pas simboluri ~356 ms, bucati ~116 ms; noaptea ~93578 pasi = 1150 M simboluri; pe simboluri 34501 simb/s; M-1 pasul ~513 ms
+    pe 3090: simboluri ~208..231 ms, bucati ~105..106 ms, noaptea ~115926..122289 pasi
+    pe A5000: simboluri ~267..282 ms, bucati ~109..110 ms, noaptea ~104972..107832 pasi
+    pe A6000: simboluri ~204..282 ms, bucati ~104..110 ms, noaptea ~104972..123829 pasi
+    8 GB (3070 Ti, MASURAT): simboluri INCAPE (+1033), bucati INCAPE (+3631), M-1 simboluri INCAPE (+1998)
+    24 GB (DEDUS): simboluri INCAPE (+17415), bucati INCAPE (+20013), M-1 simboluri INCAPE (+18380)
+    48 GB (DEDUS): simboluri INCAPE (+41989), bucati INCAPE (+44587), M-1 simboluri INCAPE (+42954)
+16 x 768, 3 x 8: 126.4 M greutati; simboluri 4429 MiB, bucati 3130 MiB (acc 482), M-1 simboluri 3465 MiB; pas simboluri ~411 ms, bucati ~116 ms; noaptea ~89496 pasi = 1100 M simboluri; pe simboluri 29917 simb/s; M-1 pasul ~567 ms
+    pe 3090: simboluri ~240..267 ms, bucati ~105..106 ms, noaptea ~109641..115314 pasi
+    pe A5000: simboluri ~308..325 ms, bucati ~109..110 ms, noaptea ~99815..102389 pasi
+    pe A6000: simboluri ~235..325 ms, bucati ~104..110 ms, noaptea ~99815..116685 pasi
+    8 GB (3070 Ti, MASURAT): simboluri INCAPE (+2789), bucati INCAPE (+4088), M-1 simboluri INCAPE (+3753)
+    24 GB (DEDUS): simboluri INCAPE (+19171), bucati INCAPE (+20470), M-1 simboluri INCAPE (+20135)
+    48 GB (DEDUS): simboluri INCAPE (+43745), bucati INCAPE (+45044), M-1 simboluri INCAPE (+44709)
+16 x 768, 12 x 2: 126.4 M greutati; simboluri 9696 MiB, bucati 4501 MiB (acc 482), M-1 simboluri 8732 MiB; pas simboluri ~329 ms, bucati ~116 ms; noaptea ~96128 pasi = 1181 M simboluri; pe simboluri 37363 simb/s; M-1 pasul ~485 ms
+    pe 3090: simboluri ~193..214 ms, bucati ~105..106 ms, noaptea ~119851..126644 pasi
+    pe A5000: simboluri ~247..260 ms, bucati ~109..110 ms, noaptea ~108192..111231 pasi
+    pe A6000: simboluri ~188..260 ms, bucati ~104..110 ms, noaptea ~108192..128291 pasi
+    8 GB (3070 Ti, MASURAT): simboluri NU INCAPE (-2478), bucati INCAPE (+2717), M-1 simboluri NU INCAPE (-1514)
+    24 GB (DEDUS): simboluri INCAPE (+13904), bucati INCAPE (+19099), M-1 simboluri INCAPE (+14868)
+    48 GB (DEDUS): simboluri INCAPE (+38478), bucati INCAPE (+43673), M-1 simboluri INCAPE (+39442)
+20 x 768, 6 x 4: 154.7 M greutati; simboluri 7544 MiB, bucati 4370 MiB (acc 590), M-1 simboluri 6363 MiB; pas simboluri ~437 ms, bucati ~141 ms; noaptea ~76884 pasi = 945 M simboluri; pe simboluri 28114 simb/s; M-1 pasul ~629 ms
+    pe 3090: simboluri ~256..284 ms, bucati ~127..129 ms, noaptea ~95153..100350 pasi
+    pe A5000: simboluri ~328..346 ms, bucati ~132..134 ms, noaptea ~86202..88540 pasi
+    pe A6000: simboluri ~250..346 ms, bucati ~126..134 ms, noaptea ~86202..101608 pasi
+    8 GB (3070 Ti, MASURAT): simboluri NU INCAPE (-326), bucati INCAPE (+2848), M-1 simboluri INCAPE (+855)
+    24 GB (DEDUS): simboluri INCAPE (+16056), bucati INCAPE (+19230), M-1 simboluri INCAPE (+17237)
+    48 GB (DEDUS): simboluri INCAPE (+40630), bucati INCAPE (+43804), M-1 simboluri INCAPE (+41811)
+20 x 768, 3 x 8: 154.7 M greutati; simboluri 5407 MiB, bucati 3820 MiB (acc 590), M-1 simboluri 4227 MiB; pas simboluri ~504 ms, bucati ~141 ms; noaptea ~73557 pasi = 904 M simboluri; pe simboluri 24378 simb/s; M-1 pasul ~696 ms
+    pe 3090: simboluri ~295..327 ms, bucati ~127..129 ms, noaptea ~90031..94666 pasi
+    pe A5000: simboluri ~378..399 ms, bucati ~132..134 ms, noaptea ~82000..84104 pasi
+    pe A6000: simboluri ~288..399 ms, bucati ~126..134 ms, noaptea ~82000..95785 pasi
+    8 GB (3070 Ti, MASURAT): simboluri INCAPE (+1811), bucati INCAPE (+3398), M-1 simboluri INCAPE (+2991)
+    24 GB (DEDUS): simboluri INCAPE (+18193), bucati INCAPE (+19780), M-1 simboluri INCAPE (+19373)
+    48 GB (DEDUS): simboluri INCAPE (+42767), bucati INCAPE (+44354), M-1 simboluri INCAPE (+43947)
+20 x 768, 12 x 2: 154.7 M greutati; simboluri 11816 MiB, bucati 5468 MiB (acc 590), M-1 simboluri 10635 MiB; pas simboluri ~404 ms, bucati ~141 ms; noaptea ~78962 pasi = 970 M simboluri; pe simboluri 30447 simb/s; M-1 pasul ~595 ms
+    pe 3090: simboluri ~236..262 ms, bucati ~127..129 ms, noaptea ~98351..103899 pasi
+    pe A5000: simboluri ~303..320 ms, bucati ~132..134 ms, noaptea ~88827..91310 pasi
+    pe A6000: simboluri ~231..320 ms, bucati ~126..134 ms, noaptea ~88827..105243 pasi
+    8 GB (3070 Ti, MASURAT): simboluri NU INCAPE (-4598), bucati INCAPE (+1750), M-1 simboluri NU INCAPE (-3417)
+    24 GB (DEDUS): simboluri INCAPE (+11784), bucati INCAPE (+18132), M-1 simboluri INCAPE (+12965)
+    48 GB (DEDUS): simboluri INCAPE (+36358), bucati INCAPE (+42706), M-1 simboluri INCAPE (+37539)
+24 x 768, 6 x 4: 183.1 M greutati; simboluri 8903 MiB, bucati 5153 MiB (acc 698), M-1 simboluri 7506 MiB; pas simboluri ~518 ms, bucati ~165 ms; noaptea ~65248 pasi = 802 M simboluri; pe simboluri 23722 simb/s; M-1 pasul ~745 ms
+    pe 3090: simboluri ~303..336 ms, bucati ~149..151 ms, noaptea ~80697..85089 pasi
+    pe A5000: simboluri ~388..410 ms, bucati ~155..157 ms, noaptea ~73130..75106 pasi
+    pe A6000: simboluri ~296..410 ms, bucati ~148..157 ms, noaptea ~73130..86152 pasi
+    8 GB (3070 Ti, MASURAT): simboluri NU INCAPE (-1685), bucati INCAPE (+2065), M-1 simboluri NU INCAPE (-288)
+    24 GB (DEDUS): simboluri INCAPE (+14697), bucati INCAPE (+18447), M-1 simboluri INCAPE (+16094)
+    48 GB (DEDUS): simboluri INCAPE (+39271), bucati INCAPE (+43021), M-1 simboluri INCAPE (+40668)
+24 x 768, 3 x 8: 183.1 M greutati; simboluri 6386 MiB, bucati 4511 MiB (acc 698), M-1 simboluri 4989 MiB; pas simboluri ~597 ms, bucati ~165 ms; noaptea ~62440 pasi = 767 M simboluri; pe simboluri 20570 simb/s; M-1 pasul ~824 ms
+    pe 3090: simboluri ~350..388 ms, bucati ~149..151 ms, noaptea ~76375..80293 pasi
+    pe A5000: simboluri ~448..473 ms, bucati ~155..157 ms, noaptea ~69583..71363 pasi
+    pe A6000: simboluri ~341..473 ms, bucati ~148..157 ms, noaptea ~69583..81239 pasi
+    8 GB (3070 Ti, MASURAT): simboluri INCAPE (+832), bucati INCAPE (+2707), M-1 simboluri INCAPE (+2229)
+    24 GB (DEDUS): simboluri INCAPE (+17214), bucati INCAPE (+19089), M-1 simboluri INCAPE (+18611)
+    48 GB (DEDUS): simboluri INCAPE (+41788), bucati INCAPE (+43663), M-1 simboluri INCAPE (+43185)
+24 x 768, 12 x 2: 183.1 M greutati; simboluri 13936 MiB, bucati 6436 MiB (acc 698), M-1 simboluri 12539 MiB; pas simboluri ~478 ms, bucati ~165 ms; noaptea ~67001 pasi = 823 M simboluri; pe simboluri 25691 simb/s; M-1 pasul ~705 ms
+    pe 3090: simboluri ~280..311 ms, bucati ~149..151 ms, noaptea ~83396..88084 pasi
+    pe A5000: simboluri ~359..379 ms, bucati ~155..157 ms, noaptea ~75344..77444 pasi
+    pe A6000: simboluri ~273..379 ms, bucati ~148..157 ms, noaptea ~75344..89220 pasi
+    8 GB (3070 Ti, MASURAT): simboluri NU INCAPE (-6718), bucati INCAPE (+782), M-1 simboluri NU INCAPE (-5321)
+    24 GB (DEDUS): simboluri INCAPE (+9664), bucati INCAPE (+17164), M-1 simboluri INCAPE (+11061)
+    48 GB (DEDUS): simboluri INCAPE (+34238), bucati INCAPE (+41738), M-1 simboluri INCAPE (+35635)
+28 x 768, 6 x 4: 211.4 M greutati; simboluri 10262 MiB, bucati 5935 MiB (acc 806), M-1 simboluri 8649 MiB; pas simboluri ~599 ms, bucati ~190 ms; noaptea ~56671 pasi = 696 M simboluri; pe simboluri 20517 simb/s; M-1 pasul ~861 ms
+    pe 3090: simboluri ~351..389 ms, bucati ~171..174 ms, noaptea ~70055..73858 pasi
+    pe A5000: simboluri ~449..474 ms, bucati ~179..181 ms, noaptea ~63501..65213 pasi
+    pe A6000: simboluri ~342..474 ms, bucati ~170..181 ms, noaptea ~63501..74779 pasi
+    8 GB (3070 Ti, MASURAT): simboluri NU INCAPE (-3044), bucati INCAPE (+1283), M-1 simboluri NU INCAPE (-1431)
+    24 GB (DEDUS): simboluri INCAPE (+13338), bucati INCAPE (+17665), M-1 simboluri INCAPE (+14951)
+    48 GB (DEDUS): simboluri INCAPE (+37912), bucati INCAPE (+42239), M-1 simboluri INCAPE (+39525)
+28 x 768, 3 x 8: 211.4 M greutati; simboluri 7365 MiB, bucati 5202 MiB (acc 806), M-1 simboluri 5752 MiB; pas simboluri ~691 ms, bucati ~190 ms; noaptea ~54243 pasi = 667 M simboluri; pe simboluri 17791 simb/s; M-1 pasul ~952 ms
+    pe 3090: simboluri ~404..449 ms, bucati ~171..174 ms, noaptea ~66317..69710 pasi
+    pe A5000: simboluri ~518..547 ms, bucati ~179..181 ms, noaptea ~60434..61976 pasi
+    pe A6000: simboluri ~395..547 ms, bucati ~170..181 ms, noaptea ~60434..70529 pasi
+    8 GB (3070 Ti, MASURAT): simboluri NU INCAPE (-147), bucati INCAPE (+2016), M-1 simboluri INCAPE (+1466)
+    24 GB (DEDUS): simboluri INCAPE (+16235), bucati INCAPE (+18398), M-1 simboluri INCAPE (+17848)
+    48 GB (DEDUS): simboluri INCAPE (+40809), bucati INCAPE (+42972), M-1 simboluri INCAPE (+42422)
+28 x 768, 12 x 2: 211.4 M greutati; simboluri 16055 MiB, bucati 7403 MiB (acc 806), M-1 simboluri 14442 MiB; pas simboluri ~553 ms, bucati ~190 ms; noaptea ~58188 pasi = 715 M simboluri; pe simboluri 22220 simb/s; M-1 pasul ~815 ms
+    pe 3090: simboluri ~324..359 ms, bucati ~171..174 ms, noaptea ~72390..76449 pasi
+    pe A5000: simboluri ~415..438 ms, bucati ~179..181 ms, noaptea ~65417..67235 pasi
+    pe A6000: simboluri ~316..438 ms, bucati ~170..181 ms, noaptea ~65417..77432 pasi
+    8 GB (3070 Ti, MASURAT): simboluri NU INCAPE (-8837), bucati NU INCAPE (-185), M-1 simboluri NU INCAPE (-7224)
+    24 GB (DEDUS): simboluri INCAPE (+7545), bucati INCAPE (+16197), M-1 simboluri INCAPE (+9158)
+    48 GB (DEDUS): simboluri INCAPE (+32119), bucati INCAPE (+40771), M-1 simboluri INCAPE (+33732)
+32 x 768, 6 x 4: 239.8 M greutati; simboluri 11621 MiB, bucati 6718 MiB (acc 914), M-1 simboluri 9791 MiB; pas simboluri ~680 ms, bucati ~215 ms; noaptea ~50088 pasi = 615 M simboluri; pe simboluri 18075 simb/s; M-1 pasul ~977 ms
+    pe 3090: simboluri ~398..442 ms, bucati ~193..197 ms, noaptea ~61894..65248 pasi
+    pe A5000: simboluri ~510..538 ms, bucati ~202..204 ms, noaptea ~56114..57624 pasi
+    pe A6000: simboluri ~388..538 ms, bucati ~193..204 ms, noaptea ~56114..66059 pasi
+    8 GB (3070 Ti, MASURAT): simboluri NU INCAPE (-4403), bucati LA LIMITA (+500), M-1 simboluri NU INCAPE (-2573)
+    24 GB (DEDUS): simboluri INCAPE (+11979), bucati INCAPE (+16882), M-1 simboluri INCAPE (+13809)
+    48 GB (DEDUS): simboluri INCAPE (+36553), bucati INCAPE (+41456), M-1 simboluri INCAPE (+38383)
+32 x 768, 3 x 8: 239.8 M greutati; simboluri 8344 MiB, bucati 5892 MiB (acc 914), M-1 simboluri 6514 MiB; pas simboluri ~784 ms, bucati ~215 ms; noaptea ~47949 pasi = 589 M simboluri; pe simboluri 15673 simb/s; M-1 pasul ~1081 ms
+    pe 3090: simboluri ~459..509 ms, bucati ~193..197 ms, noaptea ~58601..61593 pasi
+    pe A5000: simboluri ~588..621 ms, bucati ~202..204 ms, noaptea ~53411..54772 pasi
+    pe A6000: simboluri ~448..621 ms, bucati ~193..204 ms, noaptea ~53411..62315 pasi
+    8 GB (3070 Ti, MASURAT): simboluri NU INCAPE (-1126), bucati INCAPE (+1326), M-1 simboluri INCAPE (+704)
+    24 GB (DEDUS): simboluri INCAPE (+15256), bucati INCAPE (+17708), M-1 simboluri INCAPE (+17086)
+    48 GB (DEDUS): simboluri INCAPE (+39830), bucati INCAPE (+42282), M-1 simboluri INCAPE (+41660)
+32 x 768, 12 x 2: 239.8 M greutati; simboluri 18175 MiB, bucati 8371 MiB (acc 914), M-1 simboluri 16346 MiB; pas simboluri ~628 ms, bucati ~215 ms; noaptea ~51424 pasi = 632 M simboluri; pe simboluri 19576 simb/s; M-1 pasul ~925 ms
+    pe 3090: simboluri ~367..408 ms, bucati ~193..197 ms, noaptea ~63951..67530 pasi
+    pe A5000: simboluri ~471..497 ms, bucati ~202..204 ms, noaptea ~57801..59405 pasi
+    pe A6000: simboluri ~359..497 ms, bucati ~193..204 ms, noaptea ~57801..68397 pasi
+    8 GB (3070 Ti, MASURAT): simboluri NU INCAPE (-10957), bucati NU INCAPE (-1153), M-1 simboluri NU INCAPE (-9128)
+    24 GB (DEDUS): simboluri INCAPE (+5425), bucati INCAPE (+15229), M-1 simboluri INCAPE (+7254)
+    48 GB (DEDUS): simboluri INCAPE (+29999), bucati INCAPE (+39803), M-1 simboluri INCAPE (+31828)
+16 x 1024, 6 x 4: 218.8 M greutati; simboluri 9205 MiB, bucati 5790 MiB (acc 834), M-1 simboluri 7536 MiB; pas simboluri ~605 ms, bucati ~116..193 ms; noaptea ~65344 pasi = 803 M simboluri; pe simboluri 20317 simb/s; M-1 pasul ~876 ms
+    pe 3090: simboluri ~354..393 ms, bucati ~139..141 ms, noaptea ~79444..83382 pasi
+    pe A5000: simboluri ~454..479 ms, bucati ~145..147 ms, noaptea ~72592..74391 pasi
+    pe A6000: simboluri ~346..479 ms, bucati ~139..147 ms, noaptea ~72592..84332 pasi
+    8 GB (3070 Ti, MASURAT): simboluri NU INCAPE (-1987), bucati INCAPE (+1428), M-1 simboluri NU INCAPE (-318)
+    24 GB (DEDUS): simboluri INCAPE (+14395), bucati INCAPE (+17810), M-1 simboluri INCAPE (+16064)
+    48 GB (DEDUS): simboluri INCAPE (+38969), bucati INCAPE (+42384), M-1 simboluri INCAPE (+40638)
+16 x 1024, 3 x 8: 218.8 M greutati; simboluri 6912 MiB, bucati 5204 MiB (acc 834), M-1 simboluri 5243 MiB; pas simboluri ~697 ms, bucati ~116..193 ms; noaptea ~62941 pasi = 773 M simboluri; pe simboluri 17619 simb/s; M-1 pasul ~968 ms
+    pe 3090: simboluri ~408..453 ms, bucati ~139..141 ms, noaptea ~75745..79277 pasi
+    pe A5000: simboluri ~523..552 ms, bucati ~145..147 ms, noaptea ~69557..71187 pasi
+    pe A6000: simboluri ~399..552 ms, bucati ~139..147 ms, noaptea ~69557..80127 pasi
+    8 GB (3070 Ti, MASURAT): simboluri LA LIMITA (+306), bucati INCAPE (+2014), M-1 simboluri INCAPE (+1975)
+    24 GB (DEDUS): simboluri INCAPE (+16688), bucati INCAPE (+18396), M-1 simboluri INCAPE (+18357)
+    48 GB (DEDUS): simboluri INCAPE (+41262), bucati INCAPE (+42970), M-1 simboluri INCAPE (+42931)
+16 x 1024, 12 x 2: 218.8 M greutati; simboluri 13791 MiB, bucati 6961 MiB (acc 834), M-1 simboluri 12121 MiB; pas simboluri ~559 ms, bucati ~116..193 ms; noaptea ~66844 pasi = 821 M simboluri; pe simboluri 22001 simb/s; M-1 pasul ~829 ms
+    pe 3090: simboluri ~327..363 ms, bucati ~139..141 ms, noaptea ~81753..85945 pasi
+    pe A5000: simboluri ~419..442 ms, bucati ~145..147 ms, noaptea ~74487..76391 pasi
+    pe A6000: simboluri ~319..442 ms, bucati ~139..147 ms, noaptea ~74487..86957 pasi
+    8 GB (3070 Ti, MASURAT): simboluri NU INCAPE (-6573), bucati LA LIMITA (+257), M-1 simboluri NU INCAPE (-4903)
+    24 GB (DEDUS): simboluri INCAPE (+9809), bucati INCAPE (+16639), M-1 simboluri INCAPE (+11479)
+    48 GB (DEDUS): simboluri INCAPE (+34383), bucati INCAPE (+41213), M-1 simboluri INCAPE (+36053)
+20 x 1024, 6 x 4: 269.2 M greutati; simboluri 11281 MiB, bucati 7098 MiB (acc 1027), M-1 simboluri 9227 MiB; pas simboluri ~745 ms, bucati ~141..237 ms; noaptea ~53363 pasi = 656 M simboluri; pe simboluri 16490 simb/s; M-1 pasul ~1078 ms
+    pe 3090: simboluri ~436..484 ms, bucati ~170..173 ms, noaptea ~64837..68040 pasi
+    pe A5000: simboluri ~559..590 ms, bucati ~177..179 ms, noaptea ~59263..60727 pasi
+    pe A6000: simboluri ~426..590 ms, bucati ~169..179 ms, noaptea ~59263..68812 pasi
+    8 GB (3070 Ti, MASURAT): simboluri NU INCAPE (-4063), bucati LA LIMITA (+120), M-1 simboluri NU INCAPE (-2009)
+    24 GB (DEDUS): simboluri INCAPE (+12319), bucati INCAPE (+16502), M-1 simboluri INCAPE (+14373)
+    48 GB (DEDUS): simboluri INCAPE (+36893), bucati INCAPE (+41076), M-1 simboluri INCAPE (+38947)
+20 x 1024, 3 x 8: 269.2 M greutati; simboluri 8481 MiB, bucati 6389 MiB (acc 1027), M-1 simboluri 6427 MiB; pas simboluri ~859 ms, bucati ~141..237 ms; noaptea ~51413 pasi = 632 M simboluri; pe simboluri 14300 simb/s; M-1 pasul ~1193 ms
+    pe 3090: simboluri ~503..558 ms, bucati ~170..173 ms, noaptea ~61835..64708 pasi
+    pe A5000: simboluri ~644..680 ms, bucati ~177..179 ms, noaptea ~56800..58127 pasi
+    pe A6000: simboluri ~491..680 ms, bucati ~169..179 ms, noaptea ~56800..65399 pasi
+    8 GB (3070 Ti, MASURAT): simboluri NU INCAPE (-1263), bucati INCAPE (+829), M-1 simboluri INCAPE (+791)
+    24 GB (DEDUS): simboluri INCAPE (+15119), bucati INCAPE (+17211), M-1 simboluri INCAPE (+17173)
+    48 GB (DEDUS): simboluri INCAPE (+39693), bucati INCAPE (+41785), M-1 simboluri INCAPE (+41747)
+20 x 1024, 12 x 2: 269.2 M greutati; simboluri 16881 MiB, bucati 8515 MiB (acc 1027), M-1 simboluri 14827 MiB; pas simboluri ~688 ms, bucati ~141..237 ms; noaptea ~54581 pasi = 671 M simboluri; pe simboluri 17857 simb/s; M-1 pasul ~1021 ms
+    pe 3090: simboluri ~403..447 ms, bucati ~170..173 ms, noaptea ~66712..70120 pasi
+    pe A5000: simboluri ~516..545 ms, bucati ~177..179 ms, noaptea ~60801..62351 pasi
+    pe A6000: simboluri ~393..545 ms, bucati ~169..179 ms, noaptea ~60801..70943 pasi
+    8 GB (3070 Ti, MASURAT): simboluri NU INCAPE (-9663), bucati NU INCAPE (-1297), M-1 simboluri NU INCAPE (-7609)
+    24 GB (DEDUS): simboluri INCAPE (+6719), bucati INCAPE (+15085), M-1 simboluri INCAPE (+8773)
+    48 GB (DEDUS): simboluri INCAPE (+31293), bucati INCAPE (+39659), M-1 simboluri INCAPE (+33347)
+24 x 1024, 6 x 4: 319.6 M greutati; simboluri 13358 MiB, bucati 8406 MiB (acc 1219), M-1 simboluri 10919 MiB; pas simboluri ~886 ms, bucati ~165..280 ms; noaptea ~45096 pasi = 554 M simboluri; pe simboluri 13876 simb/s; M-1 pasul ~1281 ms
+    pe 3090: simboluri ~518..575 ms, bucati ~201..204 ms, noaptea ~54769..57467 pasi
+    pe A5000: simboluri ~664..701 ms, bucati ~209..212 ms, noaptea ~50071..51305 pasi
+    pe A6000: simboluri ~506..701 ms, bucati ~200..212 ms, noaptea ~50071..58118 pasi
+    8 GB (3070 Ti, MASURAT): simboluri NU INCAPE (-6140), bucati NU INCAPE (-1188), M-1 simboluri NU INCAPE (-3701)
+    24 GB (DEDUS): simboluri INCAPE (+10242), bucati INCAPE (+15194), M-1 simboluri INCAPE (+12681)
+    48 GB (DEDUS): simboluri INCAPE (+34816), bucati INCAPE (+39768), M-1 simboluri INCAPE (+37255)
+24 x 1024, 3 x 8: 319.6 M greutati; simboluri 10050 MiB, bucati 7574 MiB (acc 1219), M-1 simboluri 7612 MiB; pas simboluri ~1021 ms, bucati ~165..280 ms; noaptea ~43454 pasi = 534 M simboluri; pe simboluri 12033 simb/s; M-1 pasul ~1417 ms
+    pe 3090: simboluri ~598..663 ms, bucati ~201..204 ms, noaptea ~52242..54664 pasi
+    pe A5000: simboluri ~766..808 ms, bucati ~209..212 ms, noaptea ~47998..49116 pasi
+    pe A6000: simboluri ~584..808 ms, bucati ~200..212 ms, noaptea ~47998..55246 pasi
+    8 GB (3070 Ti, MASURAT): simboluri NU INCAPE (-2832), bucati NU INCAPE (-356), M-1 simboluri NU INCAPE (-394)
+    24 GB (DEDUS): simboluri INCAPE (+13550), bucati INCAPE (+16026), M-1 simboluri INCAPE (+15988)
+    48 GB (DEDUS): simboluri INCAPE (+38124), bucati INCAPE (+40600), M-1 simboluri INCAPE (+40562)
+24 x 1024, 12 x 2: 319.6 M greutati; simboluri 19972 MiB, bucati 10069 MiB (acc 1219), M-1 simboluri 17533 MiB; pas simboluri ~818 ms, bucati ~165..280 ms; noaptea ~46120 pasi = 567 M simboluri; pe simboluri 15027 simb/s; M-1 pasul ~1213 ms
+    pe 3090: simboluri ~479..531 ms, bucati ~201..204 ms, noaptea ~56346..59218 pasi
+    pe A5000: simboluri ~613..647 ms, bucati ~209..212 ms, noaptea ~51365..52671 pasi
+    pe A6000: simboluri ~467..647 ms, bucati ~200..212 ms, noaptea ~51365..59911 pasi
+    8 GB (3070 Ti, MASURAT): simboluri NU INCAPE (-12754), bucati NU INCAPE (-2851), M-1 simboluri NU INCAPE (-10315)
+    24 GB (DEDUS): simboluri INCAPE (+3628), bucati INCAPE (+13531), M-1 simboluri INCAPE (+6067)
+    48 GB (DEDUS): simboluri INCAPE (+28202), bucati INCAPE (+38105), M-1 simboluri INCAPE (+30641)
+32 x 1024, 6 x 4: 420.4 M greutati; simboluri 17510 MiB, bucati 11022 MiB (acc 1603), M-1 simboluri 14303 MiB; pas simboluri ~1166 ms, bucati ~215..368 ms; noaptea ~34429 pasi = 423 M simboluri; pe simboluri 10536 simb/s; M-1 pasul ~1687 ms
+    pe 3090: simboluri ~683..758 ms, bucati ~262..267 ms, noaptea ~41791..43843 pasi
+    pe A5000: simboluri ~875..923 ms, bucati ~274..277 ms, noaptea ~38216..39155 pasi
+    pe A6000: simboluri ~666..923 ms, bucati ~261..277 ms, noaptea ~38216..44338 pasi
+    8 GB (3070 Ti, MASURAT): simboluri NU INCAPE (-10292), bucati NU INCAPE (-3804), M-1 simboluri NU INCAPE (-7085)
+    24 GB (DEDUS): simboluri INCAPE (+6090), bucati INCAPE (+12578), M-1 simboluri INCAPE (+9297)
+    48 GB (DEDUS): simboluri INCAPE (+30664), bucati INCAPE (+37152), M-1 simboluri INCAPE (+33871)
+32 x 1024, 3 x 8: 420.4 M greutati; simboluri 13188 MiB, bucati 9944 MiB (acc 1603), M-1 simboluri 9981 MiB; pas simboluri ~1345 ms, bucati ~215..368 ms; noaptea ~33182 pasi = 408 M simboluri; pe simboluri 9137 simb/s; M-1 pasul ~1865 ms
+    pe 3090: simboluri ~787..874 ms, bucati ~262..267 ms, noaptea ~39872..41714 pasi
+    pe A5000: simboluri ~1009..1065 ms, bucati ~274..277 ms, noaptea ~36642..37494 pasi
+    pe A6000: simboluri ~769..1065 ms, bucati ~261..277 ms, noaptea ~36642..42157 pasi
+    8 GB (3070 Ti, MASURAT): simboluri NU INCAPE (-5970), bucati NU INCAPE (-2726), M-1 simboluri NU INCAPE (-2763)
+    24 GB (DEDUS): simboluri INCAPE (+10412), bucati INCAPE (+13656), M-1 simboluri INCAPE (+13619)
+    48 GB (DEDUS): simboluri INCAPE (+34986), bucati INCAPE (+38230), M-1 simboluri INCAPE (+38193)
+32 x 1024, 12 x 2: 420.4 M greutati; simboluri 26152 MiB, bucati 13177 MiB (acc 1603), M-1 simboluri 22945 MiB; pas simboluri ~1077 ms, bucati ~215..368 ms; noaptea ~35207 pasi = 433 M simboluri; pe simboluri 11410 simb/s; M-1 pasul ~1597 ms
+    pe 3090: simboluri ~630..700 ms, bucati ~262..267 ms, noaptea ~42989..45172 pasi
+    pe A5000: simboluri ~808..853 ms, bucati ~274..277 ms, noaptea ~39199..40193 pasi
+    pe A6000: simboluri ~615..853 ms, bucati ~261..277 ms, noaptea ~39199..45699 pasi
+    8 GB (3070 Ti, MASURAT): simboluri NU INCAPE (-18934), bucati NU INCAPE (-5959), M-1 simboluri NU INCAPE (-15727)
+    24 GB (DEDUS): simboluri NU INCAPE (-2552), bucati INCAPE (+10423), M-1 simboluri INCAPE (+655)
+    48 GB (DEDUS): simboluri INCAPE (+22022), bucati INCAPE (+34997), M-1 simboluri INCAPE (+25229)

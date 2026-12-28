@@ -1,0 +1,8 @@
+[package]
+name = "mai_mare"
+version = "0.1.0"
+edition = "2021"
+[dependencies]
+nvidia-ga104 = { path = "<clona cyber-gpu la 8099672>/crates/nvidia-ga104" }
+gpu-compute = { path = "<clona cyber-gpu la 8099672>/crates/gpu-compute" }
+[workspace]
