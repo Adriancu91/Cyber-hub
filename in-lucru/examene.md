@@ -1,1 +1,1 @@
-ocupat · început 2026-12-28 19:42 · sarcina: pornirea centrului 19:15 — C-216 (scurgerile față de rafturile noi), lista-adrian-01 (e25-masura-adrian) · estimat gata: 21:00
+liber · terminat 2026-12-28 19:41 · următorul pas: cifrele Laboratorului pe rafturile noi (tabelul din scurgeri-rafturi), apoi programul de aducere a textului §9 după răspunsul bibliotecii

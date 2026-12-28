@@ -75,3 +75,12 @@ ca să rămână curate pentru notare. Azi nu le folosește niciun examen al meu
 - **Taskmaster TM-1 scris** (aceeași regulă, `biblioteca/rafturi/discutii.md` §8): dev 770 + test 770, afară.
 - Dacă o etapă le cere (dialog cu scop, planificare pe pași): licența se recitește la sursă, iar scurgerea față de raftul
   de antrenare se măsoară cu cifra scrisă (potriviri = 0), ca la celelalte examene. Până atunci rămân doar o rezervă.
+
+## 7. Examene ținute deoparte, scrise de oameni din proiect (adăugat 28 dec 2026)
+| examen | cine îl scrie | unde stă | amprenta | cum se ține deoparte |
+|---|---|---|---|---|
+| **`lista-adrian-01`** (50 de întrebări: S, F, C, J, N × 10; nota = judecata lui Adrian, `b` / `g` / `j`) | **doar Adrian** (niciun AI nu scrie, nu propune, nu îndreaptă) | pe calculatoarele lui Adrian și în dosarul examenelor ținute deoparte al lui Kronos; **niciodată** în hub, în vreun depozit sau în bibliotecă | SHA-256 al listei curățate (`noteaza.sh`), **de scris aici la prima rulare** — azi lista nu există | `echipa-25/e25-masura-adrian/REGULA.md` §6–7: înaintea fiecărei antrenări, bucăți de 6 cuvinte (întrebările scurte: întregi) peste tot amestecul, potriviri = 0, se scoate textul din învățare; unealta pentru un raft: `examene/scurgeri-rafturi/scurgeri_raft.py --fel lista --metoda cuvinte6` |
+- Rafturile de verificat întâi față de listă, când există: `adrian-carti` și `chat-kronos` (le scrie / îndreaptă tot Adrian, deci
+  e cel mai ușor să se atingă), apoi restul amestecului. Un raft cu potriviri → înregistrările se scot din raft, lista rămâne.
+- Fișierele măsurătorii (`masura-` / `raspunsuri-` / `note-`) nu intră la bibliotecă; răspunsurile lui Kronos la listă nu
+  merg pe `chat-kronos`.
