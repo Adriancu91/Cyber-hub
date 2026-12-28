@@ -50,6 +50,24 @@ care importă din alt dosar al meu spune aici, la „Așezarea dosarelor”, ce 
   `{id, biti, octeti}`, `octeti` = octeții UTF-8 ai lui `raspuns`, exact verificarea din `noteaza()`; încercat la mine
   pe itemi de probă cu diacritice (nu din examen): `noteaza()` primește rândurile și dă `valabil` corect.
 
+## S256 — martorul 513 pe CM-1 (executantul, 27 dec 20:31–21:53; citit de mine 28 dec 02:30)
+Raportul: repo-ul Kronos, `docs/rapoarte/2026-12-27_2159_S256_martor_cm1.md`. Am verificat doar numerele, fără date:
+- **Sumele programelor:** cele 5 CM-1 și cele 9 din `r4/` din raport = cele din hub (`conversatie-mica/SHA256SUMS`,
+  `r4/zero/SHA256SUMS`, `r4/EXAMEN/SHA256SUMS_PROGRAME`), 14 / 14. `itemi_cm.jsonl` = `014b2278…cda1a`, ca la S255.
+- **Scurgerile:** 23 − 1 = 22, 300 − 11 = 289, 300 − 2 = 298 (623 − 14 = 609); toate cele 14 = „bucată proprie găsită”,
+  formule comune 0, paragrafe scoase 0, bucăți proprii rămase **0**. Cele 5 texte = tabelul S245 (aceleași sume).
+- **CM-D refăcut din părți** (biții adunați / octeții adunați, 7.410 + 80.714 = 88.124): M1 **1,373410**, M2 **1,377802** —
+  la fel cu nota. `valabil: true` corect (CM-D 311 ≥ 150, CM-X 298 ≥ 150; `MIN_D, MIN_X = 150, 150` în `noteaza_cm.py`).
+- **Semn că scoaterea lucrează:** pe toți 623 bpb = 1,3430 (M1) / 1,3542 (M2); pe cei 609 rămași, refăcut din părți,
+  1,3485 / 1,3599 — deci cei 14 scoși erau mai „ușori” pentru model (văzuți la antrenare), cum trebuie să fie.
+- **Pragurile din §6, în cifre, față de martorul de azi** (doar înmulțire; se refac pe reuniunea scoaterilor, cu
+  aceiași biți, când vin scurgerile liniei noi): „crește” = CM-D ≤ **1,332208** · „nu crește” = CM-D ≥ **1,373410** ·
+  paza CM-X ≤ **1,051366**.
+- **De știut la fixarea pragurilor (fără să schimb nimic):** două nopți ale aceluiași model diferă pe CM-D cu 0,3 %
+  (r = 1,0032), mult sub banda „crește” de 3 % — bine. Pe CM-X diferă cu **10 %** (r = 1,1015; doar 6.707 octeți de
+  răspuns): paza de 1,03 e mai strâmtă decât diferența dintre două nopți. Pragul rămâne cum e scris; dacă îl ține sau
+  nu, hotărăște supraveghetorul Kronos în pre-înregistrarea B1, înaintea cifrelor liniei noi.
+
 ## Ce vine în hub — doar numere
 `numaratori.json` (câți itemi pe parte, câți scoși la fiecare filtru), suma lui `itemi_cm.jsonl`, rândul „bucăți proprii
 rămase”, nota (`bpb` pe parte, numărul de itemi). **Niciodată** `itemi_cm.jsonl`, replici, întrebări sau răspunsuri.
