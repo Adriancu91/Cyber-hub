@@ -266,7 +266,13 @@ teze. Cifrele despre licențe sunt MĂSURATE pe prima pagină de 100 de fișe da
 | **Arta Medica** (`artamedica.md`, OAI) | 97 de fișe până în 2021, toate cu CC BY-SA 4.0 scris; dar 87 sunt în engleză, doar 17 în română | trece, **dar mică** în română (SOCOTIT ~50.000 de cuvinte) |
 | **One Health & Risk Management** | OAI dă doar 3 fișe, fără câmpul de drepturi | neverificat |
 | **Akademos** | `robots.txt` → pagină de verificare (zid) | nu se poate aduna |
-| Etnologie și Culturologie, Psihologie, Philologia, LLF, Dialogica, Tyragetia, Economica, EcoSoEn, Legea și Viața, Problems of the Regional Energetics | site-uri fără catalog OAI găsit; n-am deschis articole | **neverificate** (rămân „de întrebat”, ca în 5.6) |
+| **Revista de Etnologie și Culturologie** (`ethnology.ich.md`) | în subsolul site-ului, pe toate paginile: opera e pusă sub **CC BY 4.0** (cu legătura spre licență); arhiva: 28 de volume PDF întregi, 2006–2022 (MĂSURAT; 2,8–10,5 MB fiecare, după antet); ce scrie în volumul vechi n-am citit | **trece după o probă** (un volum vechi deschis); ~27 de volume până în 2021, română + rusă + engleză; SOCOTIT ~1 milion de cuvinte în română |
+| **Tyragetia** (Muzeul Național de Istorie a Moldovei) | pagina revistei are „Politica de acces deschis” cu **CC BY 4.0** (și comercial, cu numirea autorului); 439 de articole până în 2021 în DOAJ (MĂSURAT) | **trece după o probă**; arheologie și istorie, multe articole în rusă; partea română nemăsurată |
+| **Psihologie** (`key.upsc.md`) | pagina „Politica de acces deschis” numește **CC BY** (copiere, adaptare, și comercial); subsolul zice totuși „All rights reserved”; 103 articole până în 2021 în DOAJ | de întrebat (două texte care se bat cap în cap); mică |
+| **EcoSoEn** | pagina revistei: CC BY; apare din 2018, 103 articole în DOAJ | trece după probă; mică |
+| **Limbă, Literatură, Folclor** | „Politica de licențiere” (citită): autorii dau oricui dreptul de folosire liberă „în condițiile în care se respectă drepturile de autor” — nu numește o licență; apare din 2020 | de întrebat; foarte mică |
+| **Legea și Viața** | catalogul OAI (`reviste.academy.police.md/legea-si-viata/ro/oai`): 109 fișe cu CC BY 4.0, dar **toate din 2025–2026** — arhiva veche nu e acolo | **nimic dinainte de 2022** → nu |
+| Philologia, Dialogica, Economica, Problems of the Regional Energetics, One Health | n-am găsit nicio declarație de licență pe paginile deschise | **neverificate** (rămân „de întrebat”) |
 - **Articole până în 2021 înregistrate în DOAJ** (MĂSURAT; completează 5.6): Studia UM Științe Sociale 1.499;
   Buletinul AȘM Medicale 486 (DOAJ are doar o parte; catalogul revistei are 3.342); Economica 249; Psihologie 103;
   Arta Medica 106; Moldoscopie 92; Legea și Viața, Philologia, EcoSoEn, LLF, Akademos: 0 (DOAJ nu are anii lor vechi).
@@ -423,6 +429,7 @@ paginile. Toate orele sunt părerea mea (SOCOTIT), nu măsurători. Rândurile c
 | 6 | Comunicatele Guvernului R. Moldova 2014–2021 (`old.gov.md`) | 5.2 | ~1,6 mil. (SOCOTIT) | ~4 | ~0,4 mil. | trece, `DELICAT` | program simplu (HTML curat); 14 ore de adus singur |
 | 7 | `statistica.gov.md` (CC BY 4.0) | 5.3 | nemăsurat, puțin text | ~4 | mic | trece | măsurare de pe TUF |
 | 8 | Arta Medica (partea română) | 6.2 | ~50.000 (SOCOTIT) | ~2 | ~25.000 | trece, mică | doar odată cu rândul 3 (același fel de program) |
+| 8b | Revista de Etnologie și Culturologie + Tyragetia + EcoSoEn (CC BY scris pe site) | 6.2 | ~1–2 mil. în română (SOCOTIT larg) | ~8 | ~0,2 mil. | trec după o probă | un volum / articol vechi deschis din fiecare; despărțirea limbilor |
 | 9 | Curtea Constituțională a R. Moldova | 5.4 | nemăsurat | ~8 | ? | de întrebat | hotărârea „liber prin lege, fără licență pe site” |
 | — | Reviste moldovenești neverificate (10) | 6.2 | necunoscut | ~1 pe revistă, doar proba | — | de întrebat | câte un articol vechi deschis din fiecare |
 | — | Aromâna (`roa_rupwiki`) | 8.1 | < 1 mil., nu e română | ~2 | — | doar dacă se vrea | hotărârea centrului |
