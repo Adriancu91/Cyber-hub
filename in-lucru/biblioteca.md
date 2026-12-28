@@ -1,1 +1,1 @@
-ocupat · început 2026-12-28 20:36 · sarcina: sumele Laboratorului → rețetele de curățare (ce a sosit); primire_text 0.2 (JSONL) · estimat gata: 21:50
+liber · terminat 2026-12-28 20:48 · următorul pas: sumele DGT-TM v2 → gata; CURIA / stenograme la sume → rețetele de curățare; RoDraCor, old.gov.md
