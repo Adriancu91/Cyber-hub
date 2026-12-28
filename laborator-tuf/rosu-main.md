@@ -4,6 +4,18 @@ Scris de `laborator-tuf/ci/nota-rosu.sh` la fiecare rulare roșie a lui `main` (
 
 <!-- note -->
 
+## 2026-12-28 09:29 · `1a5ebc1` · picat:  navigator-public telecomanda  
+- `navigator-public`:
+  - - MOTIV: QEMU a iesit cum trebuia dupa 479s; texte gasite 6 din 14; ultimul rand: 'TEST READY'; liniste pe serial 0s; QEMU a avut 8s de procesor; incarcarea 10.8 pe 16 nuclee
+  - - lipseste textul: 'navigator: deschis https://example.com/ (200):'
+  - - lipseste textul: 'titlu: Example Domain'
+  - - lipseste textul: 'navigator: deschis https://docs.python.org/3/tutorial/introduction.html (200):'
+- `telecomanda`:
+  - - MOTIV: QEMU a iesit cum trebuia dupa 28s; texte gasite 31 din 32; ultimul rand: 'TEST READY'; liniste pe serial 0s; QEMU a avut 6s de procesor; incarcarea 8.4 pe 16 nuclee
+  - - lipseste textul: 'test: telecomanda: am scris 5 randuri pe ecran'
+  - | [  25.920] INFO  proces: firul 20 a iesit cu codul 0
+  - | [  25.920] INFO  test: ELF OK (hello a iesit cu 0, fisierele stricate refuzate, memoria eliberata)
+
 ## 2026-12-27 12:23 · `84701ee` · picat:  hw-lista  
 - `hw-lista`:
   - - MOTIV: QEMU a iesit cu esec raportat de nucleu (35) dupa 12s, asteptat succes (33); texte gasite 1 din 40; panica: '[   2.060] ERR   PANIC: temporizator: [41, 43, 68] intreruperi intr-o secunda la 3 masuratori (asteptat 100)'; liniste pe serial 0s; QEMU a avut 5s de procesor; incarcarea 15.6 pe 16 nuclee
