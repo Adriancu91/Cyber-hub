@@ -62,3 +62,24 @@ python3 -I ruleaza_plan.py --plan plan_tuf.json --dosar ~/scurgeri-rafturi-20261
 - **Centrului:** să pună rândurile tabelului în comanda Laboratorului, lângă sumele fiecărui raft (C-216). Programul e mic
   și doar citește; nu descarcă nimic.
 - **Lui Kronos:** rafturile noi trecute în `surse_zero.json` (R4) și în filtrul lui față de EC-1, înaintea amestecului.
+
+## Rezultatul rulării M-83 (Laboratorul, 28 dec seara) — verificat 29 dec 00:40
+`laborator-tuf/biblioteca/scurgeri-rafturi-20261228/REZUMAT.json` (rp-1.0, sr-1.1, planul `b6937eec…8e5c` = cel din hub),
+verificat cu **`verifica_rezumat.py`** (nou; doar citește cele două JSON; 7 teste, făcute pe un rezumat dat chiar de
+`ruleaza_plan.py`): **BUN — 10 / 10 rânduri ca în plan, așteptările neschimbate, sumele rafturilor = plan.**
+
+| examen × raft | înregistrări | atinse | itemi atinși | așteptat ≤ | verdict |
+|---|---|---|---|---|---|
+| R4 × europarl-ro | 1.238 | 0 | 0 / 69 | 0 | ÎN AȘTEPTARE |
+| R4 × dgt-tm-2012 | 2.526 | 0 | 0 / 69 | 0 | ÎN AȘTEPTARE |
+| R4 × discutii-articole-ro | 5.436 | 0 | 0 / 69 | 1 | ÎN AȘTEPTARE |
+| R4 × adrian-carti | 18 | 0 | 0 / 69 | 0 | ÎN AȘTEPTARE |
+| CM-1 × cele 4 rafturi | — | — | — | 0 / 0 / 10 / 0 | LIPSĂ (CM-1 e pe workstation, cum era scris) |
+| lista-adrian-01 × 2 rafturi | — | — | — | — | LIPSĂ (lista nu există încă) |
+
+- „69” = unitățile R4 căutate (grupurile + pasajele o singură dată), nu cei 65 de itemi notați; bucăți proprii 46.275,
+  comune 155 (formulele din ≥ 3 grupuri), aceleași pe toate rândurile R4.
+- **Ce înseamnă:** niciun item R4 nu apare în rafturile noi; nimic de scos din R4 pentru ele. Regula care hotărăște rămâne
+  `r4/zero/scurgeri_zero.py` pe workstation, cu `surse_zero.json` (~3–4 ian); cifra de aici e verificarea de dinainte.
+- **Rămân deschise:** CM-1 × rafturile noi (pasul 3 al CM-1, pe workstation) și `lista-adrian-01` (când există).
+- Pentru o rulare viitoare: `python3 -I verifica_rezumat.py --plan plan_tuf.json --rezumat <REZUMAT.json>` (cod 0 = bun).

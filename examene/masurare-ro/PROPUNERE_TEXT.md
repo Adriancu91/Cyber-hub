@@ -59,3 +59,15 @@ ajunge, intră C.
   întâi, pauză ≥ 2 s, plafoane, limită de viteză).
 - **Laboratorul (TUF):** rularea aducerii, după verificarea centrului; datele rămân pe TUF / workstation, nu în hub.
 - **Kronos:** scoaterea din amestec, unealta de scurgeri, predicția, apoi pașii din `README.md`.
+
+## 6. Ce s-a schimbat (29 dec 2026, 00:45 — după notele centrului din 28 dec 21:51; nicio cifră de model nu există)
+- **B (`ccr.ro`) iese:** Laboratorul a citit site-ul de pe TUF — `robots.txt` oprește doar `/wp-admin/`, dar **nicio pagină de
+  condiții**, doar „© 2026 Curtea Constituțională a României”; centrul: rămâne deoparte, nu se descarcă nimic (M-83, p. 4).
+- **`legislatie.just.ro`:** deoparte și pentru măsurare (centrul, 21:51) — cum propusesem.
+- **Deci, după regula din §2 (scrisă înainte):** A singură trebuie să ajungă la **≥ 200 de documente și ≥ 500.000 de octeți**
+  (§3.4 devine: până la 600.000 de octeți și ≥ 200 de documente din A; cel mult 1.000). Dacă A nu ajunge sau cade la licență /
+  reguli, intră **C** (stenogramele Camerei / Senatului după 7 apr 2024), iar pentru C îi trebuie bibliotecii, prin
+  Laborator, `robots.txt` și pagina de condiții ale `cdep.ro` / `senat.ro` (din cloud nu se citesc).
+- **De știut pentru C:** raftul `stenograme-ro` (ELRC-SHARE, 1996–2018) e încă neadus; dacă intră în amestec, stilul
+  stenogramelor e cunoscut lui Kronos și nu lui GPT-Neo (risc nou, `RISCURI.md` 12). Data > 2024-04-07 rămâne poarta.
+- Programul de aducere pentru A îl scriu după răspunsul bibliotecii (partea română în original? adresele, `robots.txt`).

@@ -37,3 +37,6 @@
 11. **Licența modelului:** MIT în fișă (citită de bibliotecă și de mine azi); MIT cere păstrarea notei de licență lângă copie —
     copia din cache are `README.md`? Nu: `compara_externe.py` n-a adus `README.md`. Nota de licență se scrie în raportul
     măsurătorii (numele modelului, autorii, „MIT”).
+12. **(29 dec) Stilul stenogramelor parlamentare, dacă intră C:** raftul `stenograme-ro` (1996–2018) l-ar face pe Kronos
+    obișnuit cu stilul, pe GPT-Neo nu (corpusul lui n-are, din ce se știe, stenogramele Camerei). Diferența ar arăta „mai
+    bun” fără să fie limba în general. Propun: dacă C intră, nota pe C se raportează separat (doar informativ), ca la A / B.
