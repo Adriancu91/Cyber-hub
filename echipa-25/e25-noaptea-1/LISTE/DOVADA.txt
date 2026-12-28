@@ -1,0 +1,118 @@
+DOVADA - listele din LISTE/ trecute prin tools/verifica-rand.py
+Depozitul OS la commitul: b5bc6f0 P6-661: T54-1 + T54-2 (e25-revizie-os, trecerea 54) - dupa un NU al lui `antrenare punct-deoparte`, `antrenare punct-nou` din aceeasi lista e REFUZAT (punctul ramane neatins); proba --faza-bucati cu alt --trecere-proba porneste pe bucati de la pasul 1; teste de pornire noi; QEMU boot [candidat]
+Cele trei randuri de la inceput (ceas / ore-max / reia) nu sunt randuri de comanda: le citeste lista automata
+(kernel/src/shell/auto.rs), nu unealta; de aceea nu apar mai jos. Tot restul listei e dat uneltei, rand cu rand.
+
+== Z-economii.txt  (641 octeti, sha256 cac7c1f68654632663cd9dd5f3905e3aa37c1fa95b1852e8288f86b3f025f420)
+PRIMIT   antrenare punct-513
+PRIMIT   test-placa --baza --pas-q8-adunare-2 --viteza-513 --lot-513 6 --pasi-513 170000 --punct-513 4000 --rata-kronos --start-pachet --adunare-loturi-4 --ferestre-pachet --faza-bucati --zone-comune --greutati-o-data --fara-zone-moarte --p-impaturit --garda-scara --garda-creste 250
+PRIMIT   test-placa --baza --pas-q8-adunare-2 --viteza-513 --lot-513 6 --pasi-513 170000 --punct-513 4000 --rata-kronos --start-pachet --adunare-loturi-4 --ferestre-pachet --faza-bucati --zone-comune --greutati-o-data --fara-zone-moarte --p-impaturit --garda-scara --garda-creste 250
+PRIMIT   antrenare punct-513
+PRIMIT   antrenare model-pe-stick
+verifica-rand: 5 primite, 0 refuzate (codul lui ciclu.rs)
+cod de iesire al uneltei: 0
+
+== A-economii.txt  (693 octeti, sha256 4a4d534a1251a5bc3197c77510e46e8c115c596b9ae8325e9a1a933119951a16)
+PRIMIT   antrenare punct-513
+PRIMIT   antrenare punct-deoparte
+PRIMIT   antrenare punct-nou 117064
+PRIMIT   test-placa --baza --pas-q8-adunare-2 --viteza-513 --lot-513 6 --pasi-513 170000 --punct-513 4000 --rata-kronos --start-pachet --adunare-loturi-4 --ferestre-pachet --faza-bucati --zone-comune --greutati-o-data --fara-zone-moarte --p-impaturit --garda-scara --garda-creste 250
+PRIMIT   test-placa --baza --pas-q8-adunare-2 --viteza-513 --lot-513 6 --pasi-513 170000 --punct-513 4000 --rata-kronos --start-pachet --adunare-loturi-4 --ferestre-pachet --faza-bucati --zone-comune --greutati-o-data --fara-zone-moarte --p-impaturit --garda-scara --garda-creste 250
+PRIMIT   antrenare punct-513
+PRIMIT   antrenare model-pe-stick
+verifica-rand: 7 primite, 0 refuzate (codul lui ciclu.rs)
+cod de iesire al uneltei: 0
+
+== B-economii.txt  (668 octeti, sha256 ee16d191db792736b3d53870459742f15ed49a3463211cf8b6c0349baf8b465b)
+PRIMIT   antrenare punct-513
+PRIMIT   antrenare punct-nou 117064
+PRIMIT   test-placa --baza --pas-q8-adunare-2 --viteza-513 --lot-513 6 --pasi-513 170000 --punct-513 4000 --rata-kronos --start-pachet --adunare-loturi-4 --ferestre-pachet --faza-bucati --zone-comune --greutati-o-data --fara-zone-moarte --p-impaturit --garda-scara --garda-creste 250
+PRIMIT   test-placa --baza --pas-q8-adunare-2 --viteza-513 --lot-513 6 --pasi-513 170000 --punct-513 4000 --rata-kronos --start-pachet --adunare-loturi-4 --ferestre-pachet --faza-bucati --zone-comune --greutati-o-data --fara-zone-moarte --p-impaturit --garda-scara --garda-creste 250
+PRIMIT   antrenare punct-513
+PRIMIT   antrenare model-pe-stick
+verifica-rand: 6 primite, 0 refuzate (codul lui ciclu.rs)
+cod de iesire al uneltei: 0
+
+== Z-fara-economii.txt  (319 octeti, sha256 7a05917ebfc411b3f4352f3fa2cb7521c9e1f8da742fae48918d7f182521a2a3)
+PRIMIT   antrenare punct-513
+PRIMIT   test-placa --baza --pas-q8-adunare-2 --viteza-513 --lot-513 6 --pasi-513 170000 --punct-513 4000 --rata-kronos --start-pachet --adunare-loturi-4 --ferestre-pachet --zone-comune --greutati-o-data --fara-zone-moarte --p-impaturit
+PRIMIT   antrenare punct-513
+PRIMIT   antrenare model-pe-stick
+verifica-rand: 4 primite, 0 refuzate (codul lui ciclu.rs)
+cod de iesire al uneltei: 0
+
+== A-fara-economii.txt  (371 octeti, sha256 f3961f4110738d1c272471b31140f7b770081042c7c94248149945aab2359059)
+PRIMIT   antrenare punct-513
+PRIMIT   antrenare punct-deoparte
+PRIMIT   antrenare punct-nou 117064
+PRIMIT   test-placa --baza --pas-q8-adunare-2 --viteza-513 --lot-513 6 --pasi-513 170000 --punct-513 4000 --rata-kronos --start-pachet --adunare-loturi-4 --ferestre-pachet --zone-comune --greutati-o-data --fara-zone-moarte --p-impaturit
+PRIMIT   antrenare punct-513
+PRIMIT   antrenare model-pe-stick
+verifica-rand: 6 primite, 0 refuzate (codul lui ciclu.rs)
+cod de iesire al uneltei: 0
+
+== B-fara-economii.txt  (346 octeti, sha256 df792edf7531b4fdc2f8f912c6437bc86d1faf060f921d54fa21ae943d8bc987)
+PRIMIT   antrenare punct-513
+PRIMIT   antrenare punct-nou 117064
+PRIMIT   test-placa --baza --pas-q8-adunare-2 --viteza-513 --lot-513 6 --pasi-513 170000 --punct-513 4000 --rata-kronos --start-pachet --adunare-loturi-4 --ferestre-pachet --zone-comune --greutati-o-data --fara-zone-moarte --p-impaturit
+PRIMIT   antrenare punct-513
+PRIMIT   antrenare model-pe-stick
+verifica-rand: 5 primite, 0 refuzate (codul lui ciclu.rs)
+cod de iesire al uneltei: 0
+
+== Z-economii-mareste16.txt  (667 octeti, sha256 fe3edfeb769ea23678a150e608d5bf9c77ce9c4fa77293ba7e5ccc9865b64443)
+PRIMIT   antrenare punct-513
+PRIMIT   test-placa --baza --pas-q8-adunare-2 --viteza-513 --lot-513 6 --pasi-513 170000 --punct-513 4000 --rata-kronos --start-pachet --adunare-loturi-4 --ferestre-pachet --faza-bucati --zone-comune --greutati-o-data --mareste-16 --fara-zone-moarte --p-impaturit --garda-scara --garda-creste 250
+PRIMIT   test-placa --baza --pas-q8-adunare-2 --viteza-513 --lot-513 6 --pasi-513 170000 --punct-513 4000 --rata-kronos --start-pachet --adunare-loturi-4 --ferestre-pachet --faza-bucati --zone-comune --greutati-o-data --mareste-16 --fara-zone-moarte --p-impaturit --garda-scara --garda-creste 250
+PRIMIT   antrenare punct-513
+PRIMIT   antrenare model-pe-stick
+verifica-rand: 5 primite, 0 refuzate (codul lui ciclu.rs)
+cod de iesire al uneltei: 0
+
+== A-economii-mareste16.txt  (719 octeti, sha256 752044f6429667b320500d3ff02d783f1df8e5ee803c98e7f9db153f8d37c84f)
+PRIMIT   antrenare punct-513
+PRIMIT   antrenare punct-deoparte
+PRIMIT   antrenare punct-nou 117064
+PRIMIT   test-placa --baza --pas-q8-adunare-2 --viteza-513 --lot-513 6 --pasi-513 170000 --punct-513 4000 --rata-kronos --start-pachet --adunare-loturi-4 --ferestre-pachet --faza-bucati --zone-comune --greutati-o-data --mareste-16 --fara-zone-moarte --p-impaturit --garda-scara --garda-creste 250
+PRIMIT   test-placa --baza --pas-q8-adunare-2 --viteza-513 --lot-513 6 --pasi-513 170000 --punct-513 4000 --rata-kronos --start-pachet --adunare-loturi-4 --ferestre-pachet --faza-bucati --zone-comune --greutati-o-data --mareste-16 --fara-zone-moarte --p-impaturit --garda-scara --garda-creste 250
+PRIMIT   antrenare punct-513
+PRIMIT   antrenare model-pe-stick
+verifica-rand: 7 primite, 0 refuzate (codul lui ciclu.rs)
+cod de iesire al uneltei: 0
+
+== B-economii-mareste16.txt  (694 octeti, sha256 62455d5124459ef99f200560e86e26f08bb748b3cda3d6090e59d691d4dff0a9)
+PRIMIT   antrenare punct-513
+PRIMIT   antrenare punct-nou 117064
+PRIMIT   test-placa --baza --pas-q8-adunare-2 --viteza-513 --lot-513 6 --pasi-513 170000 --punct-513 4000 --rata-kronos --start-pachet --adunare-loturi-4 --ferestre-pachet --faza-bucati --zone-comune --greutati-o-data --mareste-16 --fara-zone-moarte --p-impaturit --garda-scara --garda-creste 250
+PRIMIT   test-placa --baza --pas-q8-adunare-2 --viteza-513 --lot-513 6 --pasi-513 170000 --punct-513 4000 --rata-kronos --start-pachet --adunare-loturi-4 --ferestre-pachet --faza-bucati --zone-comune --greutati-o-data --mareste-16 --fara-zone-moarte --p-impaturit --garda-scara --garda-creste 250
+PRIMIT   antrenare punct-513
+PRIMIT   antrenare model-pe-stick
+verifica-rand: 6 primite, 0 refuzate (codul lui ciclu.rs)
+cod de iesire al uneltei: 0
+
+== Z-fara-economii-mareste16.txt  (332 octeti, sha256 40bb1ae00da7d06f683f32af18f016aee4a853b80eb29023d73a0887b4513f8d)
+PRIMIT   antrenare punct-513
+PRIMIT   test-placa --baza --pas-q8-adunare-2 --viteza-513 --lot-513 6 --pasi-513 170000 --punct-513 4000 --rata-kronos --start-pachet --adunare-loturi-4 --ferestre-pachet --zone-comune --greutati-o-data --mareste-16 --fara-zone-moarte --p-impaturit
+PRIMIT   antrenare punct-513
+PRIMIT   antrenare model-pe-stick
+verifica-rand: 4 primite, 0 refuzate (codul lui ciclu.rs)
+cod de iesire al uneltei: 0
+
+== A-fara-economii-mareste16.txt  (384 octeti, sha256 a40fd5e7d52f7ff260b16543bcd9bc2b49f1e64fb63a8c2fe6b0a0ded00fb682)
+PRIMIT   antrenare punct-513
+PRIMIT   antrenare punct-deoparte
+PRIMIT   antrenare punct-nou 117064
+PRIMIT   test-placa --baza --pas-q8-adunare-2 --viteza-513 --lot-513 6 --pasi-513 170000 --punct-513 4000 --rata-kronos --start-pachet --adunare-loturi-4 --ferestre-pachet --zone-comune --greutati-o-data --mareste-16 --fara-zone-moarte --p-impaturit
+PRIMIT   antrenare punct-513
+PRIMIT   antrenare model-pe-stick
+verifica-rand: 6 primite, 0 refuzate (codul lui ciclu.rs)
+cod de iesire al uneltei: 0
+
+== B-fara-economii-mareste16.txt  (359 octeti, sha256 6d4c6d360804ddd2eefe1c66356f65aa13419b9f2fa28812ced48f4d50f317c0)
+PRIMIT   antrenare punct-513
+PRIMIT   antrenare punct-nou 117064
+PRIMIT   test-placa --baza --pas-q8-adunare-2 --viteza-513 --lot-513 6 --pasi-513 170000 --punct-513 4000 --rata-kronos --start-pachet --adunare-loturi-4 --ferestre-pachet --zone-comune --greutati-o-data --mareste-16 --fara-zone-moarte --p-impaturit
+PRIMIT   antrenare punct-513
+PRIMIT   antrenare model-pe-stick
+verifica-rand: 5 primite, 0 refuzate (codul lui ciclu.rs)
+cod de iesire al uneltei: 0
