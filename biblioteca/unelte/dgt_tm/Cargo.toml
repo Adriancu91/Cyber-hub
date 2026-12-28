@@ -1,0 +1,12 @@
+[package]
+name = "dgt_tm"
+version = "0.1.0"
+edition = "2021"
+description = "Scoate partea romana din DGT-TM (TMX UTF-16) dupa regulile TM1-TM7, fara dependente"
+license = "MIT"
+publish = false
+
+[lib]
+path = "src/lib.rs"
+
+[dependencies]

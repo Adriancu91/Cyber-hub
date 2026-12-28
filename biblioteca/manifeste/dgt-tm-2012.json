@@ -14,5 +14,5 @@
  "adresa": "https://wt-public.emm4u.eu/Resources/DGT-TM-2013/Vol_2012_<N>.zip",
  "scris_de_sursa": {"RO_unitati": 393398, "RO_cuvinte": 6972275, "fisier": "DGT-TM-2013-Stats.txt (13.05.2013)"},
  "proba_Vol_2012_1": {"acte": 901, "acte_cu_ro": 371, "seg_ro": 22647, "cuv_ro": 411476, "TM3_acte_indreptare": 42, "TM3_cuv": 148663, "TM4_seg": 1114, "TM5_seg_dubluri": 4484, "TM5_cuv": 36887, "acte_raft": 329, "cuv_raft": 219243, "cum": "MĂSURAT, martor/tm_martor.py"},
- "stare": "rețeta v0: aducerea acum (Laboratorul), puse deoparte; unealta Rust și raftul în tura următoare"
+ "stare": "rețeta v1: aducerea acum (Laboratorul); unealta dgt_tm 0.1.0 = martorul la octet; prelucrarea pe TUF după aducere"
 }

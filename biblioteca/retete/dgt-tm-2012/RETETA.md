@@ -1,4 +1,4 @@
-# Rețeta `dgt-tm-2012` v0 — DGT-TM, ediția 2013 (actele UE din 2012, traducerea oficială în română) — ADUCEREA ACUM, RAFTUL DUPĂ
+# Rețeta `dgt-tm-2012` — DGT-TM, ediția 2013 (actele UE din 2012, traducerea oficială în română) v1 — ADUCEREA ȘI PRELUCRAREA ACUM (Î69 a)
 Scrisă de sesiunea `biblioteca`, 28 dec 2026 (tura a treizeci și opta), după nota centrului din 18:09 (Î69 → **(a)**:
 „da”-ul centrului pentru acest server, ca la Î55 (1); întâi o arhivă de probă numărată, apoi restul prin Laborator).
 Raft separat „drept UE (traducere oficială)”, ca DGT-Acquis, cu eticheta anului 2012. Tăietura Î9: doar ce a tradus
@@ -41,6 +41,17 @@ scrisă de traducători (0 bănuieli de traducere automată, 0 dubluri în ferea
 TM3), 2 ferestre doar cu trimiteri la Jurnalul Oficial (→ TM4) → **27 / 30**, iar după TM3–TM4 locurile acelea ies. Textul
 e foarte formular (formule repetate, liste de acte) — „mai slab decât actele întregi”, cum scrie Î69.
 
-## 4. Ce urmează (tura următoare)
-Unealta Rust `unelte/dgt_tm` (TMX în UTF-16, TM1–TM6 + scoaterea suprapunerilor cu DGT-Acquis), martorul la octet, proba
-de 30 pe toate cele 6 arhive → `PREDARE → centru` pentru rularea pe TUF (fără descărcare) → „gata” la sume.
+## 4. Prelucrarea pe TUF (după aducere; fără altă descărcare) — unealta `unelte/dgt_tm` 0.1.0 = martorul, la octet
+```sh
+cd $D && for N in 1 2 3 4 5 6; do unzip -q Vol_2012_$N.zip -d Vol_2012_$N; done      # ~3,4 GB desfăcut (UTF-16)
+cd $H/biblioteca/unelte/dgt_tm && cargo test --release --offline                       # 2 teste verzi
+F=<biblioteca-kronos>/legi-ue-dgt-20261227/ue/docs.jsonl                               # raftul DGT-Acquis (TM7)
+./target/release/dgt_tm $D/tm --ferit $F $D/Vol_2012_1 $D/Vol_2012_2 $D/Vol_2012_3 $D/Vol_2012_4 $D/Vol_2012_5 $D/Vol_2012_6
+python3 -I $H/biblioteca/retete/dgt-tm-2012/martor/tm_martor.py $D/tm-martor --ferit $F $D/Vol_2012_1 … $D/Vol_2012_6
+cmp $D/tm/texte.jsonl $D/tm-martor/texte.jsonl && cmp $D/tm/numaratori.json $D/tm-martor/numaratori.json
+sha256sum $D/tm/*
+```
+**TM7:** un segment identic cu un paragraf al raftului DGT-Acquis nu se mai ia (suprapunerea dintre cele două).
+Verificat aici pe Vol_2012_1: fără `--ferit`, `texte.jsonl` `6225bc70…a945056`, `numaratori.json` `18100bca…b214ef`
+(329 de acte, **217.189 de cuvinte**, cu cuvintele numărate ca la celelalte unelte); cu un `--ferit` de probă, tot la octet.
+În hub: `tm/numaratori.json` și sumele. Apoi proba mea de 30 pe ieșire și „gata” la sume (punctul 8).
