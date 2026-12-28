@@ -1,0 +1,10 @@
+2026-12-28 04:25:12: randurile procesorului, si separat (P6-534): /disk/raport/ciclu-auto-20261228-0425-procesorul-513.txt (52 randuri, 17765 octeti)
+2026-12-28 04:25:12: randurile rularii, scrise inainte de eliberarea memoriei (P6-507), pe discul propriu: /disk/raport/ciclu-auto-20261228-0425-randuri-513.txt (3110 randuri, 419543 octeti, 20 ms); urmeaza copia pe stick
+2026-12-28 04:25:13: #513: randurile rularii, scrise inainte de eliberarea memoriei (P6-507), pe discul propriu: /disk/raport/ciclu-auto-20261228-0425-randuri-513.txt (3110 randuri, 419543 octeti, 20 ms); copia pe stick: /usb/raport/ciclu-auto-20261228-0425-randuri-513.txt (540 ms)
+2026-12-28 04:25:13: #513: randurile procesorului, si separat (P6-534): /disk/raport/ciclu-auto-20261228-0425-procesorul-513.txt (52 randuri, 17765 octeti); copia pe stick: /usb/raport/ciclu-auto-20261228-0425-procesorul-513.txt
+2026-12-28 04:25:14: #513: rezumatul gata (3112 randuri); eliberez memoria pasilor
+2026-12-28 04:25:14: #513: memoria pasilor eliberata; heap 288 / 7163 MiB; opresc lantul placii
+2026-12-28 04:25:31: lantul placii inchis; scriu 3196 randuri in jurnalul nucleului (P6-506)
+2026-12-28 04:25:32: cele 3196 randuri scrise in 900 ms (ecranul mutat de 202 ori); urmeaza raportul programului
+2026-12-28 04:25:33: test-placa nr. 1: testul s-a intors (kronos: lant: gpu0: rezultat lant: toti pasii au trecut (544730 scrieri); kronos: PE PLACA: 16 simboluri, fiecare comparat in nucleu cu procesorul (dupa placa, motorul rapid al OS-ului) (lantul intreg + textul in 939230 ms); antrenare mini pe placa (arena in VRAM): TRECE (antrenarea cu arena in VRAM = oracolul); antrenare #513 pe placa (arena in VRAM): TRECE (pasul #513 cu arena in VRAM: pierderea porneste de la ln V si scade, toate numerele finite); rularea lunga (--pasi-513 26000, P6-431): 26000 / 26000 pasi, toate pierderile si normele numere: DA; pierderea medie pe ferestre de 500: prima 6.1495, ultima 4.9282); scriu copia raportului (P6-444)
+2026-12-28 04:25:37: test-placa nr. 1: copia raportului scrisa (/usb/raport/ciclu-auto-20261228-0425.txt); trimit rapoartele in hub (P6-444)
