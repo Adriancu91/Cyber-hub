@@ -1032,3 +1032,26 @@ Doar citire de cod și o socoteală pe procesor (`model_pa/`, biblioteca Cyber-G
 
 ### Primele 10, acum
 1. **T49-1** (stickul pe `cand-857m` înaintea primei liste care scrie `punct.ck`) · 2. **T48-1** · 3. **T47-3** (legat, neprobat pe placă) · 4. **R31-1** · 5. **R36-2** · apoi R6-1, R5-3, R5-2, SC-2, R6-2. (T50-1 e mărunt, nu intră.)
+
+## Trecerea 51 (2026-12-28 11:12–11:20) — `main` `751d34f5..31519f45` (P6-652 unit) și cererile noi
+
+Doar citire de cod și o socoteală pe procesor (`model_lot/`, biblioteca Cyber-GPU `367721c`); nimic în QEMU, nimic în depozitul OS. Predicția înainte: `PREDICTIE-49.md`.
+
+### `main` după `751d34f5`
+- **P6-652 a intrat exact cum l-am citit în trecerea 50** (sigur): `854e4dda` e chiar commitul din `wip/P6-652` (același obiect, părinte `751d34f5`); după el doar `docs/` (`STATE.md`, `TASKS.md`, jurnalul). Laboratorul a făcut din el `cand-857n` (11 scenarii, `laborator-tuf/teste-os.md`).
+- Legările lui `e25-integrator`: nimic nou de la 25 dec (tura 10). Nota centrului de la 10:38 (plăcile pentru upgrade) e pentru Cyber-GPU și sesiunea OS, nu pentru mine.
+
+### T51-1 (mărunt, sigur: cod + rândurile plăcii) — verificarea lotului socotește 12 straturi și când rândul are `--mareste-16`
+- `gpu_i14.rs` r. 15559–15600 (`need(6)`) folosește `a` de dinainte de mărire; forma de 16 straturi apare abia la r. 15766–15779. Pe placă: `lot 6 x 128 … arena 2119 MiB` e același în rulările de 12 straturi și în A3 / A4 (16 straturi). Pe procesor: 2.119 = 12 straturi; 16 straturi = 2.713 (T = 128), 5.986 (T = 512).
+- Azi nu strică nimic: lotul 6 încape și cu cifra corectă (6.242 ≤ 7.474, rezervă 1.232 MiB), iar poarta `model_mare` / P-A judecă forma adevărată. Dar rândul spune altceva decât face rularea.
+- **Îndrept ce am scris în trecerea 50 (5):** la noaptea cu `--mareste-16`, verificarea lotului de la trecere **nu** numără ~5.986 MiB, ci 4.689 (forma de 12); nu poate cădea pe lotul 2. Cu forma corectă (A6, model din rețetă) numără 5.986 și trece cu ~1,2 GiB. Și dacă vreodată ar cădea pe lotul 2 la trecere, rularea pe simboluri e refuzată înainte de primul pas, punctul neatins (sigur, urmărit de două ori): semnătura are `lot 2 x 512`, `ckpt_513_after_patches` (r. 23645–23657) păstrează lotul punctului (6), deci `ckpt_513_find` dă „al altui rând”, iar ramura `after_k > 0` (r. 18636–18643) refuză.
+- Reparația: `reparatii-5/T51-1/` (`reparatie.diff`, 4 rânduri, `git apply --check` pe `31519f45`; `CITESTE.md` cu proba în QEMU).
+
+### Predicția 49
+1. 2.119 DA; 4.689 → pe procesor 4.690 (1 MiB peste rândul plăcii, nelămurit; nicio variantă a planului nu dă 4.689) — NU, strict · 2. 5.986 DA · 3. 2.713, cu 594 peste 2.119, DA · 4. DA · 5. DA. → 4 / 5.
+
+### Pentru centru (la prima noapte de 16 straturi)
+- Rândul `lot 6 x 512 … arena N MiB` de la trecere: pe un candidat fără T51-1 N = 4.689 (cifra de 12 straturi), **nu e o dovadă de loc** la 16 straturi; dovada e rândul porții P-A (simboluri marja 1.035 ± 40) și `liber după arenă`. Rândul de heap (`… din N MiB mapati`, ~4.100) din `PA-HEAP-854e4dd.md` (revizia motorului) rămâne bun de citit.
+
+### Primele 10, acum
+1. **T49-1** · 2. **T48-1** · 3. **T47-3** (legat, neprobat pe placă) · 4. **R31-1** · 5. **R36-2** · apoi R6-1, R5-3, R5-2, SC-2, R6-2. (T50-1 și T51-1 sunt mărunte, nu intră.)

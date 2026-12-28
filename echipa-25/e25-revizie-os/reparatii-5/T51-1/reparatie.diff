@@ -1,0 +1,19 @@
+diff --git a/kernel/src/drivers/gpu_i14.rs b/kernel/src/drivers/gpu_i14.rs
+index 551452b8..ca1eef10 100644
+--- a/kernel/src/drivers/gpu_i14.rs
++++ b/kernel/src/drivers/gpu_i14.rs
+@@ -15566,10 +15566,13 @@ fn train_513_resident<V: Mmio + ?Sized, K: Clock + ?Sized>(
+             let t3 = super::gpu_tur::TRAIN_513_TILES3_IN_CYCLE.load(SeqCst);
+             let mt = t3 && super::gpu_tur::TRAIN_513_MM_TILE_IN_CYCLE.load(SeqCst);
+             let cs = mt && super::gpu_tur::TRAIN_513_COLSUM_SPLIT_IN_CYCLE.load(SeqCst);
++            // T51-1 (e25-revizie-os): with `--mareste-16` the run maps the grown shape (set below, P6-601), so the batch
++            // is checked on it too, not on the start's 12 layers.
++            let ag = if super::gpu_tur::TRAIN_513_GROW16.load(SeqCst) { train::Arch { layers: if a.layers == 12 { 16 } else { a.layers * 2 }, ..a } } else { a };
+             let need = |b: usize| -> GpuResult<(u64, u64)> {
+                 let x = alloc::vec![0u32; b * tl];
+                 let base = nvidia_ga104::mmu::VA_BASE;
+-                let pl = if t3 { Plan::new_tiles3(a, b, tl, &x, base)? } else { Plan::new(a, b, tl, &x, base)? };
++                let pl = if t3 { Plan::new_tiles3(ag, b, tl, &x, base)? } else { Plan::new(ag, b, tl, &x, base)? };
+                 let pl = if mt { pl.with_mm_tile() } else { pl };
+                 let pl = if cs { pl.with_colsum_split() } else { pl };
+                 let r = pl.resident()?;

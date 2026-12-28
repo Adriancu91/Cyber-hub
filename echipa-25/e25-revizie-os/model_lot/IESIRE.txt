@@ -1,0 +1,13 @@
+mm::arch(12) == train::M513: true
+   (varianta mm_tile false colsum false: arena 2118 MiB)
+   (varianta mm_tile true colsum false: arena 2118 MiB)
+12 straturi, lot 6 x 128: arena 2119 MiB, lansari pe pas 483, arena + 256 MiB = 2375 MiB din 7474 -> incap
+   (varianta mm_tile false colsum false: arena 4688 MiB)
+   (varianta mm_tile true colsum false: arena 4688 MiB)
+12 straturi, lot 6 x 512: arena 4690 MiB, lansari pe pas 483, arena + 256 MiB = 4946 MiB din 7474 -> incap
+   (varianta mm_tile false colsum false: arena 2713 MiB)
+   (varianta mm_tile true colsum false: arena 2713 MiB)
+16 straturi, lot 6 x 128: arena 2713 MiB, lansari pe pas 639, arena + 256 MiB = 2969 MiB din 7474 -> incap
+   (varianta mm_tile false colsum false: arena 5985 MiB)
+   (varianta mm_tile true colsum false: arena 5985 MiB)
+16 straturi, lot 6 x 512: arena 5986 MiB, lansari pe pas 639, arena + 256 MiB = 6242 MiB din 7474 -> incap
