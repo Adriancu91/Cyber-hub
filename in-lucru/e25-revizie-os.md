@@ -1,1 +1,1 @@
-ocupat · început 2026-12-28 02:13 · sarcina: runda a cincea, trecerea 48 (main nou, ZQ / A4, T47-3) · estimat gata: 03:30
+liber · terminat 2026-12-28 02:25 · următorul pas: trecerea 49 (A4 față de PREDICTIE-44 / -45 / -46; main nou; notele centrului)

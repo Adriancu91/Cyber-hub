@@ -1,22 +1,19 @@
-# e25-revizie-os — starea (2026-12-27 23:25, Europe/Bucharest)
+# e25-revizie-os — starea (2026-12-28 02:25, Europe/Bucharest)
 
-**Pasul:** runda a cincea, **trecerea 47 gata**: am citit ce a intrat în `main` după `b0a0915f` (P6-644 R45-1, P6-645 T46-2, P6-646 navigatorul), am pregătit lista nopții de 16 straturi și am găsit T47-3.
-Am citit doar cod (OS `main` `6ec7e3ed`) și am rulat pe procesor modelul și testele uneltei. Nimic pe placă, nimic în QEMU, nimic în depozitul OS. Partea de siguranță am sărit-o. Raportul ZQ nu era încă în hub.
+**Pasul:** runda a cincea, **trecerea 48 gata**: am citit ce a intrat în `main` după `6ec7e3ed` (P6-647 = T47-3, P6-648 = unirea ZERO-ACC) și raportul ZQ; am găsit T48-1.
+Am citit doar cod (OS `main` `75dd9e69`) și am rulat pe procesor testele uneltei. Nimic pe placă, nimic în QEMU, nimic în depozitul OS. Partea de siguranță am sărit-o.
 
 ## Ce e predat și unde
-- `echipa-25/e25-revizie-os/RUNDA-5.md` „Trecerea 47”; `PREDICTIE-45.md` (adaos la A4, scris înainte de rulare).
-- `reparatii-5/T47-3/` (`reparatie.diff` față de `6ec7e3ed`, `model_t47_acord.py` + `IESIRE.txt`, `CITESTE.md`).
-- `gata/economie/proba.py` cu `--acord-nou <pas>` (testele 38–38c; 41 / 42, `teste/IESIRE.txt`), `gata/economie/CITESTE.md`.
-- Rămân valabile: `A4-2ea6c31.md`, `PROBA-A4-2ea6c31.txt` (345 B, `9e808dd8…8235`; PRIMIT și pe `main`), `PROBA-7ebab60.txt` (ZQ).
+- `echipa-25/e25-revizie-os/RUNDA-5.md` „Trecerea 48”; `PREDICTIE-46.md` (adaos la A4, scris înainte de rulare).
+- `gata/economie/proba.py`: `--acord-nou` refuzat fără un rând care scrie `punct.ck` după el (cazul 38d; 41 / 42 pe `75dd9e69`, `teste/IESIRE.txt`), `gata/economie/CITESTE.md`.
+- Rămân valabile: `PROBA-A4-2ea6c31.txt` (345 B, `9e808dd8…8235`, fără acord), lista nopții de 16 straturi din trecerea 47, `reparatii-5/T47-3/`.
 
-PREDARE → centru: **R45-1 și T46-2 au intrat bine (sigur).** R45-1 e literă cu literă. T46-2: un rând de 16 straturi peste `punct.ck` 117.064 e refuzat fără acord; cu acord pornește, iar acordul se folosește o dată.
-**A4 merge și pe `cand-857j` / `fe56b61`**, cu aceeași listă, ambele pe același candidat. Se schimbă doar rândul porții: `INCAPE` cu marja ~3.632, nu LA LIMITĂ (`PREDICTIE-45.md`).
-PREDARE → centru, cyber-universe: **T47-3 (sigur pe cod, pierdere de date).** În lista nopții, `antrenare punct-nou` **fără pas** e periculos. La a doua pornire a aceleiași liste (după `ore-max` sau un rând refuzat), el dă acordul pentru punctul nopții înseși: capătul fazei pe bucăți sau o tăiere cu model scris. Rândul pornește atunci de la pasul 1 și scrie peste punct.
-Lista nopții de 16 straturi trebuie scrisă așa: `antrenare punct-513` · `antrenare punct-deoparte` · **`antrenare punct-nou 117064`** · rândul · `antrenare punct-513`. Unealta: `proba … --acord-nou 117064 --pastreaza --permite --punct-513 --permite punct.ck`.
-Reparația din OS e în `reparatii-5/T47-3/`. Se probează în QEMU cu `boot` și `antrenare-513-punct-pazit`.
+PREDARE → centru: **ZQ a ținut predarea 44 (sigur).** **T47-3 a intrat literă cu literă și unirea ZERO-ACC a adus exact `wip/P6-639` (sigur).** ZERO-ACC merge și pe faza pe bucăți la 16 straturi (aceeași arenă, sigur pe cod). Pe placă e nevăzut acolo până la primul candidat cu P6-648 (`PREDICTIE-46.md`).
+PREDARE → centru, cyber-universe: **T48-1 (sigur pe cod, pierdere de date: m / v ale lui 117.064).** `antrenare punct-nou 117064` NU se pune în lista A4. A4 e probă, nu folosește acordul, iar acordul rămâne pe disc pentru `punct.ck`. Îl ia apoi primul rând care scrie `punct.ck`, din orice listă de mai târziu. Un rând de 12 straturi al nopții A2 ar porni atunci de la pasul 1, peste punct (probabil).
+Acordul stă doar în lista nopții de 16 straturi, chiar înaintea rândului. Lista A4 rămâne `PROBA-A4-2ea6c31.txt`. Unealta `proba` refuză acum altfel. Codul OS nu trebuie schimbat.
 
 ## Ce urmează
-Trecerea 48: raportul ZQ față de predarea 44; A4 (dacă rulează) față de `PREDICTIE-44` / `-45`; T47-3 când intră în `main`; notele noi ale centrului.
+Trecerea 49: A4 (dacă rulează) față de `PREDICTIE-44` / `-45` / `-46`; ce mai intră în `main`; notele noi ale centrului.
 
 ## Blocaje
 Niciunul.

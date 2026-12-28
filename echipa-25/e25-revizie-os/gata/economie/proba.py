@@ -495,6 +495,20 @@ def main(argv):
         if at is None:
             refused.append("--acord-nou: lista nu are niciun rand `test-placa` inaintea caruia sa stea acordul")
         else:
+            # T48-1 (trecerea 48): a probe (<= TRAIN_513_STEPS_NO_CKPT_MAX steps) writes punct-proba.ck and never passes
+            # `ckpt_513_guard` (gpu_i14.rs: `if probe { ... punct.ck neatins }`), so it never uses the agreement: it would stay
+            # on disk, valid for punct.ck, and the first row of a later list that writes punct.ck would take it (a 12-layer
+            # row of night A2's signature would start from step 1: `ckpt_513_row_done` and `row_phase` read agreed = new run).
+            def writes_ck(c):
+                ws = c.split()
+                if not c.startswith("test-placa") or "--pasi-513" not in ws or "--nefinit-unde" in ws:
+                    return False
+                try:
+                    return int(ws[ws.index("--pasi-513") + 1]) > no_ckpt_max
+                except (ValueError, IndexError):
+                    return False
+            if not any(writes_ck(c) for c in commands[at:]):
+                refused.append("--acord-nou %d: niciun rand de dupa acord nu scrie punct.ck (o proba de <= %d pasi scrie punct-proba.ck si nu foloseste acordul): acordul ar ramane pe disc pentru punctul %d si l-ar folosi primul rand care scrie punct.ck dintr-o lista de mai tarziu (T48-1); pune acordul doar in lista noptii" % (acord, no_ckpt_max, acord))
             commands = commands[:at] + ["%s %d" % (ACORD, acord)] + commands[at:]
             allow.append(ACORD)
             notes.append("`%s %d` (T47-3): acordul se scrie doar daca punct.ck e chiar la pasul %d; la o a doua pornire a aceleiasi liste punct.ck e al noptii (alt pas): REFUZAT, nimic scris, randul isi reia punctul (P6-623). Fara pas (`%s` gol) a doua pornire ar putea porni noaptea de la pasul 1" % (ACORD, acord, acord, ACORD))

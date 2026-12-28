@@ -264,6 +264,9 @@ def main():
             case("38b --acord-nou fara numar -> eroare (T47-3)", 2, ["abcdef5", "--ore-max", "1", "--acord-nou", "x"], pe=PE_A3, has=["--acord-nou cere pasul"])
             case("38c `--permite \"antrenare punct-nou\"` nu pune acordul fara pas (lista fara el; T47-3)", 1,
                  ["abcdef5", "--ore-max", "1", "--permite", "antrenare punct-nou", "--permite", "--punct-513"], pe=PE_A3, lacks=["antrenare punct-nou\n"])
+            # T48-1 (trecerea 48): the agreement in a probe's list (A4, 26.000 steps) is never used and stays on disk.
+            case("38d --acord-nou 117064 pe lista A4 (proba, 26.000 de pasi) -> refuz: acordul ar ramane nefolosit (T48-1)", 1,
+                 ["abcdef4", "--ore-max", "1", "--acord-nou", "117064", "--permite", "--punct-513"], pe=PE_A3, has=["T48-1", "nu foloseste acordul"])
         else:
             print("SARIT 37 (A4: dati al saptelea argument, un commit OS cu P6-641)")
         case("18 randurile din `## Urmează` nu sunt luate", 0, ["3333333"], exact="ceas 10\n" + P + "test-placa --ram-vram --stare-ram\n" + P)

@@ -98,3 +98,7 @@ nu știe dacă o cerere vrea liste separate (ex. M-1 și M-2, „fiecare cu `cea
 - `antrenare punct-nou` fără pas e refuzat chiar și cu `--permite "antrenare punct-nou"`. La a doua pornire a aceleiași liste, el ar putea porni noaptea de la pasul 1 (T47-3, `reparatii-5/T47-3/`).
 - Unealta verifică și că OS-ul de pe stick primește forma cu pas (P6-623). Ca listă de bifat, tipărește: pasul = cel din ultimul `antrenare punct-513`.
 - Textul refuzului pentru un rând de peste 26.000 de pași e adus la zi după P6-645 `fe56b61` (T46-2). Testele: 41 / 42 pe `fe56b610` (`teste/IESIRE.txt`; cazul 35 nu se poate judeca pe un OS care are deja `punct-deoparte`, ca la trecerea 46).
+
+## Trecerea 48 (2026-12-28) — `--acord-nou` doar cu un rând care scrie `punct.ck` (T48-1)
+- `--acord-nou <pas>` e refuzat dacă după el nu vine niciun rând care scrie `punct.ck` (peste 26.000 de pași, fără `--nefinit-unde`). O probă scrie `punct-proba.ck` și nu folosește acordul, deci acordul ar rămâne pe disc și l-ar lua primul rând care scrie `punct.ck`, dintr-o listă de mai târziu (T48-1).
+- Testele: 41 / 42 pe `75dd9e69` (`main` cu T47-3 și ZERO-ACC), cu cazul nou 38d (`teste/IESIRE.txt`). Cazul 35 nu se poate judeca, ca la trecerile 46 și 47. Lista A4 și lista nopții de 16 straturi rămân PRIMITE.
