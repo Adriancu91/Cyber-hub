@@ -216,6 +216,17 @@ Hotărârile instanțelor obișnuite (`scj.ro`, `rolii.ro`) au oricum nume de p�
   „…in the public administration domain” — 9.064.764 de cuvinte de pe site-uri guvernamentale, **licența nu apărea**
   în pagina primită; stenogramele 2016–2018 ale Camerei (fișă fără licență vizibilă; sunt cuprinse în colecția mare).
 
+### 2.7 Alte resurse românești de pe ELRC-SHARE — **doar urme, de citit proaspăt**
+Citite prin unealta de citire, din copii păstrate și trunchiate (unde scriu „nu apărea”, câmpul lipsea din textul
+primit, nu neapărat din pagină):
+| resursa | ce scrie pagina | licența | părerea mea |
+|---|---|---|---|
+| „Monolingual Romanian corpus in the law domain” | 38.063.991 de cuvinte-semn; de unde sunt textele — nu apărea | nu apărea | de întrebat; dacă vine de pe portalul legislativ, e cazul Î22 |
+| „MAPA – Anonymization package – Romanian” (Pangeanic, proiect european) | 20.309.775 de cuvinte, 60 MB (cele două cifre nu prea se potrivesc), plus 10.000 de nume de persoane; făcută în februarie 2022; sursa textelor — nu apărea | CC-BY-4.0 | de întrebat: sursa necunoscută, an 2022, nume de persoane |
+| „Monolingual Romanian corpus in the public administration domain” | 9.064.764 de cuvinte, de pe site-uri guvernamentale | nu apărea | de întrebat |
+| „Monolingual Romanian corpus in the culture domain” | 2.922.196 de cuvinte-semn, 6.384 de fișiere XML, `cimec.ro`, 2016 | „Open Under-PSI” | probabil trece (informație publică); de citit licența proaspăt |
+| „Romanian – English literature corpus” (Academia Română, ICIA) | cărți „freely available”, aliniate cu engleza, verificate de mână; mărimea nu apărea | CC-BY 4.0 | mic; de văzut ce cărți și ce traduceri |
+
 ---
 
 ## Pasul 3 — Curtea de Justiție a UE, în română
