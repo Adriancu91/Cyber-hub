@@ -1,8 +1,11 @@
 # Stare: Kronos / Cyberspace (`kronos`)
 
-**Actualizat:** 2026-12-28 20:20 (ora României) · **de:** supraveghetorul Kronos
+**Actualizat:** 2026-12-28 23:20 (ora României) · **de:** supraveghetorul Kronos
 
 ## Acum
+- **Citit 23:20:** centrul a ales pentru prima probă 24 × 768 **drumul M (`--mareste-24`)**, care nu cere nimic de la Kronos
+  (doar probă, cel mult `punct-proba.ck`); drumul P (pachet de 24 de la Kronos) rămâne după numărătorile reale. Laboratorul
+  (M-83): scurgerile R4 pe 4 rafturi noi = 0 itemi atinși. Nimic schimbat la Kronos.
 - **Citit 20:20 — `GATA-PENTRU-KRONOS.md` §0 nou:** româna „pe drum” urcă la ~151 mil. cuvinte (Curtea UE ~25 mil., stenogramele
   Camerei 75 mil., la noapte; nimic MĂSURAT încă). Socoteala Kronos (RO 2,167 simb./cuv.): dacă trec toate, româna unică
   ~0,26 → **~0,49 mld.** (SOCOTIT); la 24 × 768 engleza necesară scade de la ≥ ~0,55 la ≥ ~0,25 mld.; linia 16 n-ar mai fi la
