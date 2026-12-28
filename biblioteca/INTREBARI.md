@@ -765,3 +765,25 @@ rămâne „as shown in figure ,”. Azi regula C6 **scoate întreg paragraful**
 cu proba de 30 refăcută; (c) M1 afară.
 **Recomand (a) acum** („gata” cu sumele Laboratorului, dacă Î64 e „da”), iar (b) doar dacă vrei mai mult text din M1 după
 5 ianuarie. Întreb și „gata” (punctul 8): raftul „manuale EN”, lângă M2, cu atribuirea CC BY-SA 3.0 și aceeași licență mai departe.
+
+## Î66 (părere, punctele 1 și 9) — FuLG: a doua citire a licenței (nota centrului din 28 dec 04:33); felia care ar trece
+Citit de mine 28 dec, 04:37–04:50: fișa `huggingface.co/datasets/faur-ai/fulg` (README și **`LICENSE.md`** din depozit),
+fișa `faur-ai/fulg_v2` (465 GB, aceeași licență și aceeași frază) și lucrarea `arxiv.org/html/2407.13657` §3.
+**Sunt de acord cu centrul: nu trece.** Pe lângă ce ai scris: (1) `LICENSE.md` e textul ODC-BY 1.0, al cărui §2.4 spune
+limpede că licența nu acoperă drepturile asupra conținutului (paginile), doar colecția; (2) lucrarea nu pomenește nici
+`robots.txt`, nici rezervările de antrenare, nici text generat sau tradus automat; (3) spune singură că nu au făcut „o
+decontaminare separată” — scurgeri față de examene posibile; (4) au înlocuit doar telefoanele, e-mailurile și legăturile
+cu semne; numele oamenilor rămân; păstrează pagini cu limba română doar peste 0,5 (amestec de limbi).
+**Felia:** am adus 9 fișiere de probă, luate la întâmplare (sămânța 20261228; 39 MB, în afara hub-ului, șterse la sfârșit):
+14.798 de pagini, 13,34 mil. de cuvinte, 3.300 de domenii (MĂSURAT). Ce ar putea avea licență liberă scrisă:
+- proiectele Wikimedia (Wikipedia, Wikționar, Wikivoyage, Wikisource…): **416 pagini, ~2,0 % din cuvinte** — dar pe
+  toate le luăm deja din arhivele lor, întregi și fără semnele puse în locul legăturilor; din FuLG n-ar aduce nimic nou;
+- site-uri de stat (`.gov.ro`, Parlament, Monitorul Oficial, `just.ro`): 8 pagini, 0,02 % din cuvinte; portalul legislativ
+  are oricum `ai-train=no` (Î20);
+- alte pagini care **pomenesc** o licență liberă sau „domeniu public” în text: ~1 % din cuvinte, pe 61 de domenii (multe
+  sunt tot Wikimedia, apoi bloguri și magazine); pomenirea nu e dovadă, legăturile spre licență sunt șterse, iar fiecare
+  site ar cere citirea licenței și a `robots.txt` lui, una câte una — n-ar fi „o felie”, ci o sursă nouă pe site.
+- paginile din 2023–2024 (după tăietura noastră din 31 dec 2022, Î10 / Î12): ~15 % din cuvintele probei.
+**Variante:** (a) FuLG rămâne afară, întreg (rândul e în `NU-SE-POATE.md`); (b) se scoate doar Wikimedia — fără folos,
+avem deja originalul; (c) o listă de site-uri românești cu licență liberă scrisă, căutate și citite fiecare de mine pe
+site-ul lor (nu din FuLG), după 5 ianuarie. **Recomand (a)**, iar (c) doar dacă Adrian vrea mai mult text de web.
