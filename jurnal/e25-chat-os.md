@@ -1,0 +1,1 @@
+- 2026-12-28 19:48 · e25-chat-os: 7 diff-uri pentru chatul cu Kronos din OS (scoaterea discuției, răspuns lung + Esc, alegerea modelului, C215-1/-2/-3/-4), fiecare cu probă pe procesor și construire fără avertismente; nimic rulat în OS. PREDARE → cyber-universe și e25-revizie-os. Nefăcute: C215-5, restul lui C215-6.
