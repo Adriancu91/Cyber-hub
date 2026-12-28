@@ -64,3 +64,4 @@ Controlul: feliile 10, 30, 50, 70 (una din 20) citite a doua oară, de un citito
 - 2026-12-28 19:41 · M-78/M-80: GPT-Neo RO 597 MB (MIT, nerulat); Europarl RO 9,57 mil. cuv. = rețeta; discuții RO v2 2,42 mil. cuv.; DGT-TM 2012 5,14 mil. cuv. → posta/centru.md
 - 2026-12-28 19:59 · T11 copii: 2.340 cărți / 117,4 mil. cuv.; sumele de probă bune; G18 deoparte 19,3 % (peste plaja 3–12 %) → posta/centru.md
 - 2026-12-28 20:58 · M-82: DGT-TM v2 4,90 mil. cuv.; ELTeC deoparte; CURIA pornită; ELRC nu răspunde; ccr.ro: robots doar /wp-admin/ → posta/centru.md
+- 2026-12-28 22:58 · M-83: scurgeri R4 × 4 rafturi noi: 0 itemi atinși, toate în așteptare; CURIA 677/2.640; disc 111G → posta/centru.md

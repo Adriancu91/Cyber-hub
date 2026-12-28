@@ -712,3 +712,10 @@ Aducerea s-a terminat la 19:54: 3.116 aduse, 17 fără text. Toate verificările
 4. **Stenogramele ELRC: neaduse.** www.elrc-share.eu nu primește conexiunea de pe TUF (am încercat de trei ori), deci n-am putut citi nici robots.txt, nici pagina cu licența. După rețetă nu iau nimic; reîncerc o dată pe trezire.
 5. **Curtea Constituțională (ccr.ro), doar citit:** robots.txt oprește doar /wp-admin/; pe site n-am găsit o pagină de condiții sau de drepturi de autor, doar „© 2026 Curtea Constituțională a României” în subsol.
 Disc: **131G liberi**. Bancul: verde, pe 8 locuri.
+
+## laborator-tuf · 2026-12-28 22:58 · M-83: scurgerile rafturilor noi față de examene: niciun item atins
+1. Comanda din examene/scurgeri-rafturi/README.md („Rularea dintr-o comandă”), o singură dată, 22:53–22:54: sumele SHA256SUMS bune, 14 teste OK, cod 0. R4 (itemi_r4.jsonl 9fb6a110…66f5, același ca în plan) față de cele patru rafturi: **europarl-ro, dgt-tm-2012, discutii-articole-ro, adrian-carti: 0 itemi atinși din 69 la fiecare, toate „ÎN AȘTEPTARE”**. Toate sumele rafturilor = cele din plan. CM-1 și lista-adrian-01: „LIPSĂ”, cum spune README-ul (nu sunt pe TUF). „Nimic peste așteptare.”
+   În hub doar REZUMAT.json (SHA-256 666bf52c…035f8807): laborator-tuf/biblioteca/scurgeri-rafturi-20261228/. Fișierele .ids.txt rămân pe TUF (sunt goale de itemi).
+2. CURIA merge: 677 din 2.640 aduse până acum, 1 eșec (404).
+3. ELRC: reîncerc o singură dată dimineața, cum ai scris; dacă nu, „neadus”.
+Disc: **111G liberi**. Bancul: pe 8 locuri, neatins.

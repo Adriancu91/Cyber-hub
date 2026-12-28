@@ -1,0 +1,142 @@
+{
+ "unealta": "ruleaza_plan",
+ "versiune": "rp-1.0",
+ "scurgeri_raft": "sr-1.1",
+ "plan": {
+  "nume": "plan_tuf.json",
+  "sha256": "b6937eec16510f0b70d01cfd6835da4a57a650c2246a3e124fae18708d548e5c",
+  "versiune": "plan-1"
+ },
+ "randuri": [
+  {
+   "examen": "R4",
+   "raft": "europarl-ro",
+   "astept_max_itemi": 0,
+   "sha256_examen": "9fb6a1105fe6b7179ccb67ac1d7d4c6d4294acdbc9a9df644818ea909b4666f5",
+   "sha256_raft": "b5546d9744988122c07ab2e8ec4155597f159e6d3ed31f58d34a05b81949a782",
+   "secunde": 31.7,
+   "metoda": "caractere50",
+   "fel": "r4",
+   "prag_comuna": 3,
+   "bucati_proprii": 46275,
+   "bucati_comune": 155,
+   "inregistrari": 1238,
+   "inregistrari_atinse": 0,
+   "itemi_atinsi": 0,
+   "ids_itemi_atinsi": [],
+   "itemi_examen": 69,
+   "verdict": "ÎN AȘTEPTARE"
+  },
+  {
+   "examen": "R4",
+   "raft": "dgt-tm-2012",
+   "astept_max_itemi": 0,
+   "sha256_examen": "9fb6a1105fe6b7179ccb67ac1d7d4c6d4294acdbc9a9df644818ea909b4666f5",
+   "sha256_raft": "30d8f9cd98e602eac520058abff627d3d2f3120481efa699700c195c808535c6",
+   "secunde": 16.6,
+   "metoda": "caractere50",
+   "fel": "r4",
+   "prag_comuna": 3,
+   "bucati_proprii": 46275,
+   "bucati_comune": 155,
+   "inregistrari": 2526,
+   "inregistrari_atinse": 0,
+   "itemi_atinsi": 0,
+   "ids_itemi_atinsi": [],
+   "itemi_examen": 69,
+   "verdict": "ÎN AȘTEPTARE"
+  },
+  {
+   "examen": "R4",
+   "raft": "discutii-articole-ro",
+   "astept_max_itemi": 1,
+   "sha256_examen": "9fb6a1105fe6b7179ccb67ac1d7d4c6d4294acdbc9a9df644818ea909b4666f5",
+   "sha256_raft": "35af1d67b1029f8e7181f912cf1c640e8d46a450003931b4c50aabfa2892becb",
+   "secunde": 7.9,
+   "metoda": "caractere50",
+   "fel": "r4",
+   "prag_comuna": 3,
+   "bucati_proprii": 46275,
+   "bucati_comune": 155,
+   "inregistrari": 5436,
+   "inregistrari_atinse": 0,
+   "itemi_atinsi": 0,
+   "ids_itemi_atinsi": [],
+   "itemi_examen": 69,
+   "verdict": "ÎN AȘTEPTARE"
+  },
+  {
+   "examen": "R4",
+   "raft": "adrian-carti",
+   "astept_max_itemi": 0,
+   "sha256_examen": "9fb6a1105fe6b7179ccb67ac1d7d4c6d4294acdbc9a9df644818ea909b4666f5",
+   "sha256_raft": "0b1f462cab9618a6632794afc5491ad028de55fc109b80e80535a5844a4cc516",
+   "secunde": 0.1,
+   "metoda": "caractere50",
+   "fel": "r4",
+   "prag_comuna": 3,
+   "bucati_proprii": 46275,
+   "bucati_comune": 155,
+   "inregistrari": 18,
+   "inregistrari_atinse": 0,
+   "itemi_atinsi": 0,
+   "ids_itemi_atinsi": [],
+   "itemi_examen": 69,
+   "verdict": "ÎN AȘTEPTARE"
+  },
+  {
+   "examen": "CM-1",
+   "raft": "europarl-ro",
+   "astept_max_itemi": 0,
+   "sha256_examen": null,
+   "sha256_raft": "b5546d9744988122c07ab2e8ec4155597f159e6d3ed31f58d34a05b81949a782",
+   "verdict": "LIPSĂ",
+   "de_ce": "CM-1"
+  },
+  {
+   "examen": "CM-1",
+   "raft": "dgt-tm-2012",
+   "astept_max_itemi": 0,
+   "sha256_examen": null,
+   "sha256_raft": "30d8f9cd98e602eac520058abff627d3d2f3120481efa699700c195c808535c6",
+   "verdict": "LIPSĂ",
+   "de_ce": "CM-1"
+  },
+  {
+   "examen": "CM-1",
+   "raft": "discutii-articole-ro",
+   "astept_max_itemi": 10,
+   "sha256_examen": null,
+   "sha256_raft": "35af1d67b1029f8e7181f912cf1c640e8d46a450003931b4c50aabfa2892becb",
+   "verdict": "LIPSĂ",
+   "de_ce": "CM-1"
+  },
+  {
+   "examen": "CM-1",
+   "raft": "adrian-carti",
+   "astept_max_itemi": 0,
+   "sha256_examen": null,
+   "sha256_raft": "0b1f462cab9618a6632794afc5491ad028de55fc109b80e80535a5844a4cc516",
+   "verdict": "LIPSĂ",
+   "de_ce": "CM-1"
+  },
+  {
+   "examen": "lista-adrian-01",
+   "raft": "adrian-carti",
+   "astept_max_itemi": null,
+   "sha256_examen": null,
+   "sha256_raft": "0b1f462cab9618a6632794afc5491ad028de55fc109b80e80535a5844a4cc516",
+   "verdict": "LIPSĂ",
+   "de_ce": "lista-adrian-01"
+  },
+  {
+   "examen": "lista-adrian-01",
+   "raft": "discutii-articole-ro",
+   "astept_max_itemi": null,
+   "sha256_examen": null,
+   "sha256_raft": "35af1d67b1029f8e7181f912cf1c640e8d46a450003931b4c50aabfa2892becb",
+   "verdict": "LIPSĂ",
+   "de_ce": "lista-adrian-01"
+  }
+ ]
+}
