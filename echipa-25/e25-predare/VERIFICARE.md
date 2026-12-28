@@ -1,6 +1,6 @@
 # VERIFICARE — regulile din `centru/PREDARE.md` (vechi), bifate în `PREDARE-noua.md`
 
-Scris de `e25-predare`, 28 dec 2026. Fișa veche: commitul hub-ului `aa2d35913` (19:28), 82 de rânduri, 25.067 de octeți. Fișa nouă: 59 de rânduri (`wc -l`), sub cele 60 cerute.
+Scris de `e25-predare`, 28 dec 2026. Fișa veche: ultima schimbare la commitul `69c12544b` (rândul de la 19:31), 83 de rânduri. Fișa nouă: 59 de rânduri (`wc -l`), sub cele 60 cerute.
 „Unde” = secțiunea și numărul din fișa nouă. R = „Reguli care rămân”; T = „Tura de control”; D = „Datoriile centrului”; B = „Butoane, șabloane, chei de lucru”; A = „Acum”.
 
 | # | Regula din fișa veche (rândul vechi) | Unde, în cea nouă | Bifat |
@@ -53,11 +53,11 @@ Scris de `e25-predare`, 28 dec 2026. Fișa veche: commitul hub-ului `aa2d35913` 
 | 46 | Probele: „sigur” de la ambele revizii, LIBER, niciun Kronos `in_lucru` (r. 72, PLAN E1) | R12 | da |
 
 ## Identificatorii sarcinilor programate
-Comparați prin program (`grep -o 'trig_[A-Za-z0-9]*' | sort -u` pe ambele fișiere, apoi `diff`): **11 în fișa veche, aceiași 11 în cea nouă, nicio diferență.** Sunt copiați, nu rescriși de mână.
+Comparați prin program (`grep -o 'trig_[A-Za-z0-9]*' | sort -u` pe ambele fișiere, apoi `diff`): **15 în fișa veche (cu cei patru ai valului 3, de la 19:31), aceiași 15 în cea nouă, nicio diferență.** Sunt copiați, nu rescriși de mână.
 
 ## Ce s-a scos de tot (rămâne doar în arhivă)
-Amănuntele zilelor 25–28 dec din „Acum” și din rândurile datate de la sfârșit: comparația cu Qwen (r. 26), prețurile plăcilor (r. 33), C-215 pas cu pas (r. 65–68), alarma TUF de 11 minute (r. 69), pornirea PF-4 pas cu pas (r. 72). Jurnalul datat: păstrate ultimele 10 rânduri (18:31 → 19:28), scurtate.
+Amănuntele zilelor 25–28 dec din „Acum” și din rândurile datate de la sfârșit: comparația cu Qwen (r. 26), prețurile plăcilor (r. 33), C-215 pas cu pas (r. 65–68), alarma TUF de 11 minute (r. 69), pornirea PF-4 pas cu pas (r. 72). Jurnalul datat: păstrate ultimele 10 rânduri (18:34 → 19:31), scurtate.
 
 ## Ce nu am putut verifica
-- Ce s-a întâmplat după 19:28 (fișa veche se oprește acolo). Numerele „Q-27” și „15”, orarul din R7 și starea sesiunilor sunt luate din fișa veche, nu recitite din fișierele lor.
+- Ce s-a întâmplat după 19:31 (fișa veche se oprește acolo). Numerele „Q-27” și „15”, orarul din R7 și starea sesiunilor sunt luate din fișa veche, nu recitite din fișierele lor.
 - N-am folosit uneltele Dispecerului și nici pe cele de programare: nu știu care sarcini programate mai există cu adevărat.
