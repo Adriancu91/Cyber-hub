@@ -23,9 +23,9 @@ Textele **nu sunt în hub** (sursele nu sunt în cloud azi); aici sunt regula, p
 | **CM-X** | XQuAD ro (`google-deepmind/xquad`, commit `7d30520`) | întrebare + paragraf + răspunsul luat din paragraf; „professionally translated” (oameni) | CC BY-SA 4.0 (README, § License) | ≥ 300, paragrafe întregi (~60–65 din 240) |
 **CM-D = CM-O + CM-C** e partea de dialog și **principala**. Fișierele de intrare sunt cele scoase de `extrage.py` la S227
 pe workstation (sumele lor = `iesiri_extrage_sha256` din `../conversatie-2/SUPRAPUNERE_EC1.json`, verificate 7 / 7 de
-Kronos pe 25 dec); `construieste_cm.py` refuză orice altă sumă. Re-citirea licențelor azi (27 dec) n-a fost posibilă
-din această rulare (pagina nu s-a putut deschide); octeții sunt aceiași cu cei din 23 dec, deci licența citită atunci
-se aplică — dar o scriu la riscuri și o recitește centrul sau Kronos înainte de prima notare.
+Kronos pe 25 dec); `construieste_cm.py` refuză orice altă sumă. Licența Wikipediei **recitită la sursă** de Laborator,
+de pe TUF (`dumps.wikimedia.org/legal.html`, 27 dec 18:13, HTTP 200, 6.765 octeți, SHA-256 `3c0d0485…653e`;
+`../../laborator-tuf/licenta-dumps-wikimedia.md`): textul e sub **GFDL 1.3 și CC BY-SA 4.0** — la fel ca pe 23 dec. Închis (28 dec).
 
 ## 3. Regula de construire (`program/construieste_cm.py`, scrisă înainte de orice cifră)
 - CM-O: toate firele anilor ≥ 2023, fără cele scoase pentru EC-1; întrebarea = prima replică, răspunsul = a doua.
@@ -66,8 +66,9 @@ Raportul r = bpb(linia nouă) / bpb(martor), pe CM-D:
 ## 7. Riscuri
 - **Licența:** CC BY-SA cere autorul și aceeași licență la o copie dată mai departe — itemii păstrează sursa, adresa și
   licența; examenul rămâne pe workstation. **XQuAD recitită la sursă pe 27 dec ~14:30** (depozitul `google-deepmind/xquad`,
-  commit `7d30520`, README „## License”: CC BY-SA 4.0; „professionally translated to Romanian”). Pagina de licență a
-  Wikipediei nu s-a putut deschide din cloud nici la a doua încercare: o recitește centrul sau Kronos înaintea primei note.
+  commit `7d30520`, README „## License”: CC BY-SA 4.0; „professionally translated to Romanian”). **Wikipedia recitită
+  la sursă de Laborator (27 dec 18:13, `../../laborator-tuf/licenta-dumps-wikimedia.md`): GFDL 1.3 + CC BY-SA 4.0** — riscul de licență
+  închis (28 dec). Rămâne doar ce spune pagina însăși: e un ghid; Termenii de folosire Wikimedia hotărăsc la nevoie.
 - **Date personale:** în Cafenea pot rămâne nume de utilizatori în text; `extrage.py` scoate semnăturile, IP-urile,
   e-mailurile, telefoanele și replicile care pomenesc un utilizator al paginii. Dacă centrul vrea, CM-C se poate
   restrânge la firele pe care cititorii bibliotecii le-au marcat PĂSTREZ (fără `DELICAT` / `SEMN`).

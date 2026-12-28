@@ -68,6 +68,21 @@ Raportul: repo-ul Kronos, `docs/rapoarte/2026-12-27_2159_S256_martor_cm1.md`. Am
   răspuns): paza de 1,03 e mai strâmtă decât diferența dintre două nopți. Pragul rămâne cum e scris; dacă îl ține sau
   nu, hotărăște supraveghetorul Kronos în pre-înregistrarea B1, înaintea cifrelor liniei noi.
 
+## Ciorna liniei noi (Kronos, `plan/ciorna_preinregistrare_linia_noua.md`, `18558dc`) — citită de mine 28 dec 14:18
+Am verificat doar numerele și trimiterile, fără să schimb nimic (ciorna e a lui Kronos):
+- **CM-1 §3.1:** „crește” 1,332208 = 0,97 × 1,373410 ✓ · „nu crește” 1,373410 ✓ · ≥ 150 + 150 itemi ✓ (`MIN_D, MIN_X`)
+  · lista scoasă din amestec 644 de id-uri ✓ (645 de rânduri = 1 comentariu + 644). Paza CM-X: (3) 1,051366 =
+  1,03 × 1,020744 ✓; (2) 1,153441 = 1,13 × 1,020744 (1,1534407) ✓ — martorul CM-X M1 = 1,020744 (S256, tabelul pe părți).
+- **Româna §3.3:** 1,178370 = 1,03 × 1,144049 ✓.
+- **R4 zero §3.2:** `plan/r4/zero/` din repo-ul Kronos = `examene/r4/zero/` din hub, **5 / 5 fișiere la octet**
+  (`PREINREGISTRARE_ZERO.md` `ea96d817…f4ad`, `scurgeri_zero.py` `ad85bd83…624e`); pragul de 40 de grupuri neschimbat ✓.
+- **Un singur lucru lipsește (de pus la §8, înaintea cifrelor):** §3.1 spune că pe reuniunea scoaterilor se refac doar
+  pragurile CM-D (×0,97 / ×1,00). **Paza CM-X trebuie refăcută la fel**, cu același factor ales la §6 f (×1,03 sau ×1,13)
+  pe CM-X-ul martorului recalculat pe reuniune — altfel o pază pe 298 de itemi s-ar compara cu o notă pe mai puțini.
+- **Pentru §8 („suma `itemi` CM-1 și R4”):** `itemi_cm.jsonl` = `014b2278a4d7d1cb4106ac1d50aec3500b72f083176d56ec7754925a533cda1a`
+  (S255 / S256); `itemi_r4.jsonl` = `9fb6a1105fe6b7179ccb67ac1d7d4c6d4294acdbc9a9df644818ea909b4666f5` (65 de grupuri).
+- Licența Wikipediei pentru CM-O / CM-C: recitită de Laborator (27 dec 18:13), GFDL 1.3 + CC BY-SA 4.0 — închis.
+
 ## Ce vine în hub — doar numere
 `numaratori.json` (câți itemi pe parte, câți scoși la fiecare filtru), suma lui `itemi_cm.jsonl`, rândul „bucăți proprii
 rămase”, nota (`bpb` pe parte, numărul de itemi). **Niciodată** `itemi_cm.jsonl`, replici, întrebări sau răspunsuri.
