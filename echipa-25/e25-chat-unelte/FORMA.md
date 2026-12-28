@@ -9,6 +9,9 @@ Două fișiere text simplu (UTF-8), amândouă în felul „Dialog” din `bibli
 ## Rândurile
 - `Întrebare: <text>` deschide o pereche. Rândul următor `Răspuns: <text>` o închide.
 - Se primesc și `Intrebare:` / `Raspuns:` (fără diacritice, de pe telefon). Literă mare la început, două puncte lipite.
+  *Lărgit la 19:22, înainte de orice fișier adevărat (doar cititorul, nu regulile de numărat):* se primesc și cu
+  literă mică și cu spațiu înaintea celor două puncte (`întrebare :`), ca o pereche nouă scrisă așa să nu fie lipită
+  pe tăcute de răspunsul de deasupra.
 - Un rând care nu e gol și nu începe cu unul din aceste cuvinte **continuă** întrebarea sau răspunsul de deasupra
   (când fereastra de chat va scrie răspunsuri pe mai multe rânduri).
 - O linie goală desparte două discuții fără legătură. Perechile una sub alta, fără linie goală, sunt aceeași discuție.

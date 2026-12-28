@@ -1,0 +1,1 @@
+- 2026-12-28 19:23: pașii 1–4 gata într-o sesiune — `compara_chat` (Rust, fără dependențe), FORMA + PREDICTIE + REZULTAT + CITESTE, 20 de teste pe texte inventate, toate trec. PREDARE → biblioteca; GATA.

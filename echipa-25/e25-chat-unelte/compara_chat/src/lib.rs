@@ -164,9 +164,19 @@ pub struct Citit {
     pub raspunsuri_fara_intrebare: usize,
 }
 
-fn dupa<'a>(r: &'a str, inceputuri: [&str; 2]) -> Option<&'a str> {
-    for i in inceputuri {
-        if let Some(rest) = r.strip_prefix(i) {
+/// Dacă rândul începe cu unul din cuvinte (cu literă mare sau mică), urmat de două puncte (cu sau fără spații
+/// înainte), dă restul rândului.
+fn dupa<'a>(r: &'a str, cuvinte: [&str; 2]) -> Option<&'a str> {
+    'cuvant: for cuv in cuvinte {
+        let mut rand = r.char_indices();
+        let mut sfarsit = 0;
+        for litera in cuv.chars() {
+            match rand.next() {
+                Some((loc, c)) if c.to_lowercase().eq(litera.to_lowercase()) => sfarsit = loc + c.len_utf8(),
+                _ => continue 'cuvant,
+            }
+        }
+        if let Some(rest) = r[sfarsit..].trim_start().strip_prefix(':') {
             return Some(rest);
         }
     }
@@ -193,14 +203,14 @@ pub fn citeste(text: &str) -> Citit {
             dupa_gol = true;
             continue;
         }
-        if let Some(rest) = dupa(r, ["Întrebare:", "Intrebare:"]) {
+        if let Some(rest) = dupa(r, ["întrebare", "intrebare"]) {
             if dupa_gol {
                 c.discutii += 1;
                 dupa_gol = false;
             }
             c.perechi.push(Pereche { intrebare: String::from(rest), raspuns: String::new(), discutie: c.discutii });
             stare = Stare::Intrebare;
-        } else if let Some(rest) = dupa(r, ["Răspuns:", "Raspuns:"]) {
+        } else if let Some(rest) = dupa(r, ["răspuns", "raspuns"]) {
             if stare == Stare::Intrebare {
                 if let Some(p) = c.perechi.last_mut() {
                     p.raspuns.push_str(rest);

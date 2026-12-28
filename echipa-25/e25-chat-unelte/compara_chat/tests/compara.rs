@@ -308,3 +308,17 @@ fn t19_programul_scrie_cele_patru_fisiere() {
     assert!(!d.join("iesire4").exists() && !d.join("iesire5").exists());
     let _ = std::fs::remove_dir_all(&d);
 }
+
+#[test]
+fn t20_inceput_de_rand_cu_litera_mica_sau_spatiu_inaintea_celor_doua_puncte() {
+    // o pereche nouă scrisă „întrebare :” nu trebuie lipită de răspunsul de deasupra
+    let a = "Întrebare: Ce este un râu?\nRăspuns: O apă care curge.\n";
+    let b = "Întrebare: Ce este un râu?\nRăspuns: O apă care curge.\nîntrebare : Ce este un lac?\nRASPUNS: O apă care stă.\n";
+    let i = ruleaza(a, b);
+    let n = &i.rezultat.numere;
+    assert_eq!((n.lasate, n.indreptate, n.scoase, n.adaugate), (1, 0, 0, 1));
+    assert!(i.adrian_scris.contains("\"intrebare\":\"Ce este un lac?\",\"raspuns\":\"O apă care stă.\""));
+    // un rând care doar începe cu cuvântul, fără două puncte, continuă răspunsul
+    let c = citeste("Întrebare: Ce urmează?\nRăspuns: Urmează un\nrăspuns mai lung.\n");
+    assert_eq!((c.perechi.len(), c.perechi[0].raspuns.as_str()), (1, "Urmează un răspuns mai lung."));
+}
