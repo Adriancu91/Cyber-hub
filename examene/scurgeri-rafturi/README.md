@@ -63,7 +63,7 @@ python3 -I ruleaza_plan.py --plan plan_tuf.json --dosar ~/scurgeri-rafturi-20261
   și doar citește; nu descarcă nimic.
 - **Lui Kronos:** rafturile noi trecute în `surse_zero.json` (R4) și în filtrul lui față de EC-1, înaintea amestecului.
 
-## Rezultatul rulării M-83 (Laboratorul, 28 dec seara) — verificat 29 dec 00:40
+## Rezultatul rulării M-83 (Laboratorul, 28 dec seara) — verificat 29 dec 00:27
 `laborator-tuf/biblioteca/scurgeri-rafturi-20261228/REZUMAT.json` (rp-1.0, sr-1.1, planul `b6937eec…8e5c` = cel din hub),
 verificat cu **`verifica_rezumat.py`** (nou; doar citește cele două JSON; 7 teste, făcute pe un rezumat dat chiar de
 `ruleaza_plan.py`): **BUN — 10 / 10 rânduri ca în plan, așteptările neschimbate, sumele rafturilor = plan.**

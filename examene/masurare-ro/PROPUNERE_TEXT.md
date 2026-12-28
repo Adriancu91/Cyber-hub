@@ -60,7 +60,7 @@ ajunge, intră C.
 - **Laboratorul (TUF):** rularea aducerii, după verificarea centrului; datele rămân pe TUF / workstation, nu în hub.
 - **Kronos:** scoaterea din amestec, unealta de scurgeri, predicția, apoi pașii din `README.md`.
 
-## 6. Ce s-a schimbat (29 dec 2026, 00:45 — după notele centrului din 28 dec 21:51; nicio cifră de model nu există)
+## 6. Ce s-a schimbat (29 dec 2026, 00:27 — după notele centrului din 28 dec 21:51; nicio cifră de model nu există)
 - **B (`ccr.ro`) iese:** Laboratorul a citit site-ul de pe TUF — `robots.txt` oprește doar `/wp-admin/`, dar **nicio pagină de
   condiții**, doar „© 2026 Curtea Constituțională a României”; centrul: rămâne deoparte, nu se descarcă nimic (M-83, p. 4).
 - **`legislatie.just.ro`:** deoparte și pentru măsurare (centrul, 21:51) — cum propusesem.
