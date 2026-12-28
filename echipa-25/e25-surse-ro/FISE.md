@@ -1,6 +1,6 @@
 # Fișe de surse — text românesc scris de oameni, cu licență curată
 
-Sesiunea `e25-surse-ro`, 28 dec 2026 (18:08–19:05). Comanda C-216. Livrabilul din `SARCINA.md`.
+Sesiunea `e25-surse-ro`, 28 dec 2026 (18:08–19:20). Comanda C-216. Livrabilul din `SARCINA.md`.
 
 **Cum citești fișele.** „Citit de mine” = am deschis pagina azi, din această sesiune (adresa e scrisă). „Citit de
 `biblioteca`” = e deja în `biblioteca/CATALOG.md` sau `NU-SE-POATE.md`, nu l-am recitit. MĂSURAT = număr luat azi
@@ -41,6 +41,7 @@ Fișele sunt în ordinea pașilor din sarcină (1–5). Tabelul „cuvinte bune 
 - **Licența pe site:** „confirmată pe site” = programul a găsit legătura sau numele licenței Creative Commons în pagina
   revistei; „doar pe fișa DOAJ” = pagina revistei n-a arătat-o programului meu (pagini care se încarcă doar în
   browser, fișiere PDF) — trebuie citită de un om înainte de rețetă.
+  La 5 reviste (Polis, Revista de Studii Financiare, Akademos, Economica, Arta Medica) am citit-o eu a doua oară, în textul paginii.
 
 **România**
 
@@ -48,7 +49,7 @@ Fișele sunt în ordinea pașilor din sarcină (1–5). Tabelul „cuvinte bune 
 |---|---|---|---|---|---|---|---|---|
 | Sociologie Românească (`revistasociologieromaneasca.ro`) | CC BY; confirmată pe site (BY 4.0) | 1990 | 1569 | 43 din 50 | 1349 | liber | da | **trece** |
 | Revista Transilvană de Ştiinţe Administrative (`rtsa.ro`) | CC BY; doar pe fișa DOAJ | 1998 | 598 | 47 din 48 | 586 | nu are (404) | da | de întrebat (licența doar pe DOAJ) |
-| Polis: Revista de Stiinte Politice (`revistapolis.ro`) | CC BY; doar pe fișa DOAJ | 2013 | 456 | 27 din 38 | 324 | liber | — | de întrebat (licența doar pe DOAJ) |
+| Polis: Revista de Stiinte Politice (`revistapolis.ro`) | CC BY; confirmată pe site (BY 4.0, în text) | 2013 | 456 | 27 din 38 | 324 | liber | — | **trece** |
 | Diacronia (`diacronia.ro`) | CC BY; confirmată pe site (BY 4.0) | 2015 | 331 | 30 din 50 | 199 | liber | — | **trece** |
 | Symbolon (`uartpress.ro`) | CC BY; doar pe fișa DOAJ | 2001 | 231 | 12 din 18 | 154 | nu are (404) | da | de întrebat (licența doar pe DOAJ) |
 | Medicamentul Veterinar (`veterinarypharmacon.com`) | CC BY; confirmată pe site (BY 2.0) | 2007 | 256 | 9 din 46 | 50 | liber | — | **trece** |
@@ -56,7 +57,7 @@ Fișele sunt în ordinea pașilor din sarcină (1–5). Tabelul „cuvinte bune 
 | Farmacist.ro (`medichub.ro`) | CC BY; doar pe fișa DOAJ | 2017 | 31 | 28 din 28 | 31 | liber | — | de întrebat (licența doar pe DOAJ) |
 | Psihiatru.ro (`medichub.ro`) | CC BY; doar pe fișa DOAJ | 2015 | 21 | 18 din 18 | 21 | liber | — | de întrebat (licența doar pe DOAJ) |
 | Journal of Humanistic and Social Studies (`jhss.ro`) | CC BY; confirmată pe site (BY 4.0) | 2010 | 214 | 3 din 42 | 15 | nu are (404) | — | probabil puțin în română |
-| Revista de Studii Financiare (`revista.isfin.ro`) | CC BY; doar pe fișa DOAJ | 2016 | 69 | 8 din 46 | 12 | liber | — | de întrebat (licența doar pe DOAJ) |
+| Revista de Studii Financiare (`revista.isfin.ro`) | CC BY; confirmată pe site (BY 4.0, în text) | 2016 | 69 | 8 din 46 | 12 | liber | — | **trece** |
 | Diversitate si Identitate Culturala in Europa (`diversite.eu`) | CC BY; confirmată pe site (BY 4.0) | 2007 | 303 | 1 din 30 | 10 | nu are (răspuns fără reguli) | — | probabil puțin în română |
 | Informatică economică (`revistaie.ase.ro`) | CC BY; confirmată pe site (BY 4.0) | 2017 | 885 | 0 din 39 | 0 | nu are (404) | — | probabil puțin în română |
 | Amfiteatru Economic (`amfiteatrueconomic.ro`) | CC BY; confirmată pe site (BY 4.0) | 2010 | 714 | 0 din 47 | 0 | liber | — | probabil puțin în română |
@@ -94,15 +95,15 @@ Fișele sunt în ordinea pașilor din sarcină (1–5). Tabelul „cuvinte bune 
 | Psihologie (`key.upsc.md`) | CC BY; confirmată pe site (CC-BY) | 2009 | 103 | 11 din 46 | 25 | liber | — | **trece** |
 | Dialogica: Revistă de Studii Culturale și Literatură (`dialogica.usm.md`) | CC BY; confirmată pe site (BY 4.0) | 2019 | 32 | 17 din 29 | 19 | liber | — | **trece** |
 | One Health & Risk Management (`journal.ohrm.bba.md`) | CC BY; doar pe fișa DOAJ | 2020 | 212 | 4 din 47 | 18 | necitit (503) | — | necitit (site-ul nu se deschide) |
-| Arta Medica (`artamedica.md`) | CC BY-SA; doar pe fișa DOAJ | 2016 | 106 | 5 din 47 | 11 | nu are (răspuns fără reguli) | — | probabil puțin în română |
-| Economica (`ase.md`) | CC BY; doar pe fișa DOAJ | 2006 | 249 | 0 din 50 | 0 | liber | — | probabil puțin în română |
+| Arta Medica (`artamedica.md`) | CC BY-SA; confirmată pe site (BY-SA 4.0 până în 2026) | 2016 | 106 | 5 din 47 | 11 | nu are (răspuns fără reguli) | — | probabil puțin în română |
+| Economica (`ase.md`) | CC BY; confirmată pe site (CC BY, în text) | 2006 | 249 | 0 din 50 | 0 | liber | — | probabil puțin în română |
 | Journal of Social Sciences (`jss.utm.md`) | CC BY; doar pe fișa DOAJ | 2019 | 164 | 0 din 45 | 0 | necitit (403) | — | necitit (site-ul nu se deschide) |
 | Supremația Dreptului (`suprematia.revistestiintifice.md`) | CC BY; doar pe fișa DOAJ | 2020 | 29 | 0 din 28 | 0 | necitit (000) | — | necitit (site-ul nu se deschide) |
 | Legea și Viața (`academy.police.md`) | CC BY; confirmată pe site (BY-SA 4.0) | 2016 | 0 | — | — | liber | — | de întrebat (nemăsurat) |
 | EcoSoEn: Ştiinţe Economice, Sociale şi Inginereşti = Economics (`ecosoen.ulim.md`) | CC BY; confirmată pe site (CC BY) | 2018 | 0 | — | — | liber | — | de întrebat (nemăsurat) |
 | Philologia (`philologia.usm.md`) | CC BY; confirmată pe site (BY 4.0) | 2013 | 0 | — | — | liber | — | de întrebat (nemăsurat) |
 | Limbă, Literatură, Folclor (`llf.usm.md`) | CC BY; confirmată pe site (BY 4.0) | 2020 | 0 | — | — | liber | — | de întrebat (nemăsurat) |
-| Akademos: Revista de Ştiinţă, Inovare, Cultură şi Artă (`akademos.asm.md`) | CC BY; doar pe fișa DOAJ | 2015 | 0 | — | — | liber | da | de întrebat (nemăsurat) |
+| Akademos: Revista de Ştiinţă, Inovare, Cultură şi Artă (`akademos.asm.md`) | CC BY; confirmată pe site (semnul „cc-by”) | 2015 | 0 | — | — | liber | da | de întrebat (nemăsurat) |
 | Moldoscopie (`revistestiintifice.md`) | CC BY; doar pe fișa DOAJ | 2000 | nemăsurat | — | — | necitit (000) | — | necitit (site-ul nu se deschide) |
 | Problems of the Regional Energetics (`journal.ie.asm.md`) | CC BY; confirmată pe site (BY 4.0) | 2005 | nemăsurat | — | — | liber | — | de întrebat (nemăsurat) |
 
@@ -111,8 +112,8 @@ Notă la „probabil puțin în română”: titlurile din DOAJ sunt englezești
 **Totaluri — SOCOTIT** (un articol ≈ 4.000 de cuvinte, presupunerea mea; între 3.000 și 5.000):
 | grupa | reviste | articole ≤ 2021 | articole românești | cuvinte românești |
 |---|---|---|---|---|
-| România, „trece” | 5 | 2.237 | ~1.640 | **~6,5 milioane** (4,9–8,2) |
-| România, licența doar pe DOAJ (de citit de om) | 6 | 1.406 | ~1.130 | ~4,5 milioane |
+| România, „trece” | 7 | 2.762 | ~1.970 | **~7,9 milioane** (5,9–9,9) |
+| România, licența doar pe DOAJ (de citit de om) | 4 | 881 | ~790 | ~3,2 milioane |
 | România, nemăsurat (11 reviste fără articole ≤ 2021 în DOAJ: Transilvania, Litua, Terra Sebus, Romanoslavica, Analele „Brâncuși” ș.a.) | 11 | ? | ? | ? |
 | R. Moldova, „trece” | 9 | 7.082 | ~6.070 | **~24 de milioane** (18–30) |
 | R. Moldova, site-ul nu se deschide din cloud | 6 | ≥ 1.045 | ≥ 535 | ≥ 2 milioane |
@@ -133,7 +134,7 @@ Notă la „probabil puțin în română”: titlurile din DOAJ sunt englezești
   Veterinar, Farmacist.ro, Psihiatru.ro) → punctul 4 / semnul obișnuit; (6) CC BY cere **numele autorilor** — se
   păstrează în manifest, nu se scot; (7) un site (`hui.uaic.ro`) are text de reclamă străină băgat în pagină
   (pare spart) → de ocolit.
-- **Verdict:** **trec 14 reviste** (5 din România, 9 din R. Moldova), cu întrebarea (1) pusă centrului; 6 cer un om
+- **Verdict:** **trec 16 reviste** (7 din România, 9 din R. Moldova), cu întrebarea (1) pusă centrului; 4 cer un om
   care să citească pagina de licență; 3 nu trec (`ai-train=no`: Noua Revistă de Drepturile Omului, Studia Antiqua et
   Archaeologica, Revista Institutului Național de Justiție); restul sunt mici, nemăsurate sau necitite.
 
@@ -142,9 +143,9 @@ Notă la „probabil puțin în română”: titlurile din DOAJ sunt englezești
 ## Pasul 2 — Hotărâri și texte oficiale românești, libere după lege
 
 **Ce am găsit, pe scurt:** legea le lasă libere (art. 9 lit. b din Legea 8/1996, citit de `biblioteca`), dar **aproape
-toate site-urile mari ale statului fie nu răspund din cloud, fie au scris „nu pentru antrenare”**. Din ce am putut citi
-azi nu iese nicio sursă mare gata de luat. Singura mare și probabil curată — Curtea Constituțională — trebuie citită
-de pe un calculator din România.
+toate site-urile mari ale statului fie nu răspund din cloud, fie au scris „nu pentru antrenare”**. De pe site-urile
+lor nu iese nicio sursă mare gata de luat; Curtea Constituțională trebuie citită de pe un calculator din România.
+Urma cea mai mare e o **colecție gata făcută** a stenogramelor Parlamentului, pe depozitul european ELRC-SHARE (2.6).
 
 ### 2.1 Curtea Constituțională a României (`ccr.ro`) — **de întrebat: nu se poate citi din cloud**
 - **Ce e:** deciziile și hotărârile Curții, din 1992 încoace; text românesc original (nu traducere), argumentat.
@@ -191,6 +192,30 @@ Hotărârile instanțelor obișnuite (`scj.ro`, `rolii.ro`) au oricum nume de p�
   traducerile în română nu sunt ale grefei și au drepturi de autor proprii; nu se pot republica fără voia titularului.
 - **Verdict: nu trece** (necomercial + drepturile traducătorilor).
 
+### 2.6 Stenogramele Parlamentului României 1996–2018 (colecția de pe ELRC-SHARE) — **de întrebat; cea mai mare urmă de azi**
+- **Ce e:** „Romanian Parliament Transcripts 1996–2018”: peste 500.000 de luări de cuvânt de la tribuna Camerei
+  Deputaților, luate de pe `cdep.ro`, într-un fișier CSV; pusă pe ELRC-SHARE (depozitul de date de limbă al Comisiei
+  Europene) în septembrie 2019. Text original românesc (nu traducere), vorbire consemnată de stenografi — felurile
+  (a) și (d). Totul e dinainte de 2019, deci fără text de modele.
+- **Licența, citită prin unealta de citire** (pagina mi-a venit dintr-o copie păstrată, nu proaspătă):
+  `elrc-share.eu/repository/browse/romanian-parliament-transcripts-1996-2018/bb6b7e66…` scrie licența „Public Domain”,
+  cu lămurirea că resursa e liberă de orice restricție legală cunoscută. Citat: „The resource is free of all known
+  legal restrictions.”
+- **Mărimea — SCRIS DE SURSĂ:** **75.000.000 de cuvinte** (cifră rotundă a lor; nemăsurată de mine).
+- **`robots.txt`:** al ELRC-SHARE **nu s-a putut citi** (nici din terminal, nici prin unealtă); al `cdep.ro` la fel
+  (și la `biblioteca`, pe 24 și 28 dec). Pagina nu spune dacă pentru descărcare trebuie cont.
+- **Riscuri:** (1) e o **copie a unui site al statului** ale cărui reguli nu le-am putut citi — precedentul Î22
+  (MARCELL) și hotărârea de la Senat („nu”, dar acolo site-ul scria el însuși „necomercial”); (2) **politică pe față**:
+  discursuri de partid, atacuri, promisiuni — semnul `DELICAT` pe tot raftul și pondere mică; (3) numele vorbitorilor
+  sunt ale unor oameni publici, dar în discursuri apar și oameni obișnuiți; (4) limbă vorbită, cu repetiții și
+  formule de procedură; (5) „Public Domain” e eticheta pusă de cine a urcat colecția, nu de Cameră.
+- **Verdict: de întrebat.** Dacă centrul o primește, singură acoperă jumătate din gol; cere o citire proaspătă a
+  paginii și a regulilor de pe TUF și o probă de 30. Alături, pe același depozit (citite la fel, din copii păstrate):
+  „Monolingual Romanian corpus in the culture domain” — 2.922.196 de cuvinte-semn, 6.384 de fișiere de pe `cimec.ro`
+  (Institutul Național al Patrimoniului), licență „Open Under-PSI” (informație a sectorului public), adunat în 2016;
+  „…in the public administration domain” — 9.064.764 de cuvinte de pe site-uri guvernamentale, **licența nu apărea**
+  în pagina primită; stenogramele 2016–2018 ale Camerei (fișă fără licență vizibilă; sunt cuprinse în colecția mare).
+
 ---
 
 ## Pasul 3 — Curtea de Justiție a UE, în română
@@ -234,7 +259,7 @@ Hotărârile instanțelor obișnuite (`scj.ro`, `rolii.ro`) au oricum nume de p�
   prea tare pe felul de a vorbi al lui Kronos → raft separat „drept UE”, cu pondere hotărâtă de centru; (4) părți de
   politică (azil, sancțiuni) — semnul `DELICAT` obișnuit.
 - **Verdict: trece**, dacă (a) centrul spune ce facem cu numele persoanelor fizice și (b) documentele oprite în
-  `robots.txt` rămân afară. E **cea mai mare sursă nouă găsită azi**.
+  `robots.txt` rămân afară. E **cea mai mare sursă cu verdictul „trece” găsită azi**.
 
 ### 3.2 Jurisprudența dinainte de 2007 tradusă în română — **mică; de luat odată cu 3.1**
 - **Ce e:** hotărârile „istorice” ale Curții (dinainte de aderare), traduse în română pentru aderare.
@@ -310,6 +335,9 @@ Hotărârile instanțelor obișnuite (`scj.ro`, `rolii.ro`) au oricum nume de p�
   de date”, necitită (pagina Bibliotecii Digitale mi-a dat eroare).
 - **Moldavica** (Biblioteca Națională a R. Moldova, `moldavica.bnrm.md`): „Copyright © BNRM”, fără licență scrisă,
   fără `robots.txt`.
+- **Colecțiile de PDF-uri de pe Zenodo din care s-a făcut ELTeC-rom** („Hajduks Library”, „PopLite_ShadowRepo”,
+  „Biblioteca DHL_Iasi”; citite 3 înregistrări): scanări PDF, la două dintre ele fișierele sunt închise (se cere
+  acces cu motivare); textul curat e deja în ELTeC-rom → nimic de luat de acolo.
 - **Verdict: nu trec deocamdată** — gratuit nu înseamnă liber (ca la Presa Universitară Clujeană), iar textul ar fi
   citire brută de program, autor cu autor neverificat. Dacă centrul le vrea, drumul cinstit e o **cerere scrisă** către
   bibliotecă pentru cărțile cu autor mort de peste 70 de ani — e treaba lui Adrian, nu a noastră.
@@ -356,13 +384,14 @@ burtă** (scrisul programului de adus, curățarea, proba de 30), nu măsurător
 
 | loc | sursa | fișa | cuvinte românești | ore (părerea mea) | cuvinte pe oră | verdict | ce o ține în loc |
 |---|---|---|---|---|---|---|---|
+| — | **Stenogramele Parlamentului 1996–2018** (ELRC-SHARE) | 2.6 | 75 mil. SCRIS DE SURSĂ | ~4 (un singur fișier CSV) | ~19 mil. | **de întrebat** | copie a `cdep.ro`; reguli necitite; politică |
 | 1 | Curtea de Justiție a UE, 2007–2012 (hotărâri, concluzii, ordonanțe) | 3.1 | ~35 mil. SOCOTIT (25–45); ~5.700 de documente MĂSURAT | ~12 | ~3 mil. | trece, cu condiții | hotărârea despre numele persoanelor fizice; pondere (registru juridic) |
 | 2 | ELTeC-rom, 86 de romane 1840–1920 | 4.1 | 5.336.764 SCRIS DE SURSĂ | ~3 | ~1,8 mil. | trece | proba de 30 (greșeli de literă); dublurile cu Wikisource |
-| 3 | *Studia Universitatis Moldaviae*, 4 serii | 1 | ~20 mil. SOCOTIT (16–27) | ~20 | ~1 mil. | trece, cu întrebare | licența pentru anii vechi; PDF; fără OAI |
+| 3 | *Studia Universitatis Moldaviae*, 4 serii | 1 | ~21,7 mil. SOCOTIT (16–27) | ~20 | ~1 mil. | trece, cu întrebare | licența pentru anii vechi; PDF; fără OAI |
 | 4 | *Sociologie Românească* | 1 | ~5,4 mil. SOCOTIT | ~6 | ~0,9 mil. | trece, cu întrebare | licența pentru anii vechi (acces deschis „din 1990”) |
-| 5 | Celelalte 5 reviste „trece” din R. Moldova și 4 din România (Buletinul AȘM medical, Tyragetia, Diacronia ș.a.) | 1 | ~3,8 mil. SOCOTIT, împreună | ~22 (câte un program mic pe site) | ~0,17 mil. | trece, cu întrebare | multe site-uri mici; medicina |
+| 5 | Celelalte 5 reviste „trece” din R. Moldova și 6 din România (Buletinul AȘM medical, Polis, Diacronia, Tyragetia ș.a.) | 1 | ~5,1 mil. SOCOTIT, împreună | ~27 (câte un program mic pe site) | ~0,19 mil. | trece, cu întrebare | multe site-uri mici; medicina |
 | 6 | RoDraCor, cele 40 de piese care nu vin din Wikisource | 4.2 | ~0,4 mil. SOCOTIT | ~2 | ~0,2 mil. | trece | anii morții autorilor, de citit pe Wikidata |
-| 7 | 6 reviste din România cu licența doar pe fișa DOAJ (RTSA, Polis, Symbolon…) | 1 | ~4,5 mil. SOCOTIT | ~15 + cititul licențelor de un om | ~0,3 mil. | de întrebat | pagina de licență |
+| 7 | 4 reviste din România cu licența doar pe fișa DOAJ (RTSA, Symbolon, Farmacist.ro, Psihiatru.ro) | 1 | ~3,2 mil. SOCOTIT | ~10 + cititul licențelor de un om | ~0,3 mil. | de întrebat | pagina de licență |
 | 8 | Jurisprudența UE dinainte de 2007, în română | 3.2 | sub 1,5 mil. SOCOTIT | ~1 (cu programul de la 3.1) | — | trece | se ia odată cu 3.1 |
 | — | Curtea Constituțională a României | 2.1 | nemăsurat (904 decizii doar în 2021) | ? | ? | de întrebat | site-ul nu se citește din cloud → de citit de pe TUF |
 | — | Curtea Constituțională a R. Moldova; CNCD; CNSC; Avocatul Poporului | 5, 2.4 | nemăsurat | ? | ? | de întrebat | „toate drepturile rezervate” pe site; legea nouă a R. Moldova necitită |
@@ -376,7 +405,8 @@ cele 55 + 5 reviste NC / ND, 3 reviste cu `ai-train=no`.
 
 **Socoteala mare (SOCOTIT, cu toate presupunerile de mai sus):** dacă trec locurile 1–6, se adună **în jur de 70 de
 milioane de cuvinte românești** (între ~50 și ~90). Din golul de 100–150 de milioane rămâne deci cam jumătate
-neacoperit, iar jumătate din ce am găsit e drept european tradus. Cele mai bune urme pentru rest: Curtea
+neacoperit, iar jumătate din ce am găsit e drept european tradus. Cele mai bune urme pentru rest: **stenogramele
+Parlamentului de pe ELRC-SHARE (75 de milioane, 2.6 — dacă centrul le primește, golul aproape se închide)**, Curtea
 Constituțională a României (de pe TUF) și revistele nemăsurate (Transilvania ș.a.).
 
 ## Întrebări pentru centru (le-am trecut și în stare)
@@ -386,7 +416,10 @@ Constituțională a României (de pe TUF) și revistele nemăsurate (Transilvani
 3. **ELTeC-rom: cele 12 romane fără anul morții autorului** (anonime din 1865–1920) — intră sau nu? Și: textul citit
    de program și curățat de mână înainte de 2021 e primit (ca la Wikisource)?
 4. **Curtea Constituțională a României:** poate Laboratorul să citească de pe TUF `robots.txt` și condițiile `ccr.ro`?
-5. **Mențiunea „toate drepturile rezervate” pe site-urile instituțiilor** (CCR Moldova, CNSC, Avocatul Poporului) față
+5. **Stenogramele Parlamentului de pe ELRC-SHARE** (2.6, 75 de milioane de cuvinte, etichetă „Public Domain”): le
+   primim, deși sunt copia unui site (`cdep.ro`) ale cărui reguli nu le putem citi din cloud? Și cu ce pondere, fiind
+   politică?
+6. **Mențiunea „toate drepturile rezervate” pe site-urile instituțiilor** (CCR Moldova, CNSC, Avocatul Poporului) față
    de legea care lasă libere textele oficiale: aceeași hotărâre ca la Senat („nu”)?
 
 ## Ce n-am făcut (cinstit)
@@ -399,3 +432,6 @@ Constituțională a României (de pe TUF) și revistele nemăsurate (Transilvani
 - Greșeală: la Zenodo am cerut o adresă `/api/…` înainte să citesc `robots.txt`, care o oprește (o singură cerere;
   n-am folosit răspunsul).
 - Hugging Face, GitHub și CLARIN nu le-am căutat sistematic pentru alte corpusuri românești; Internet Archive deloc.
+  ELRC-SHARE l-am atins abia la sfârșit (2.6): merită o trecere întreagă prin lista lui de resurse românești.
+- Fișele ELRC-SHARE și legea R. Moldova le-am citit prin unealta de citire, care mi-a dat **copii păstrate** ale
+  paginilor (nu proaspete) — de recitit înainte de orice rețetă.
