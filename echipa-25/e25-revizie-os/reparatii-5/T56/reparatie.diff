@@ -1,0 +1,109 @@
+diff --git a/user/src/bin/kronos.rs b/user/src/bin/kronos.rs
+index 164716f5..65a65cb2 100644
+--- a/user/src/bin/kronos.rs
++++ b/user/src/bin/kronos.rs
+@@ -174,11 +174,20 @@ fn append(path: &str, data: &[u8]) -> Result<(), String> {
+         cyber_user::close(fd);
+         return Err(alloc::format!("{}: scriere incompleta", path));
+     }
+-    let w = cyber_user::write(fd as u64, data);
++    // RO56-2 (hub `echipa-25/e25-revizie-os/RUNDA-5.md`): the kernel takes at most `WRITE_MAX` bytes in one `write`
++    // (bigger = refused whole), so the data goes in pieces; a piece written short stops here.
++    let mut w = 0usize;
++    for piece in data.chunks(WRITE_MAX) {
++        let r = cyber_user::write(fd as u64, piece);
++        w += r.max(0) as usize;
++        if r != piece.len() as i64 {
++            break;
++        }
++    }
+     cyber_user::close(fd);
+     let synced = cyber_user::sync(path);
+-    if w != data.len() as i64 {
+-        return Err(alloc::format!("{}: scriere incompleta ({} din {} octeti)", path, w.max(0), data.len()));
++    if w != data.len() {
++        return Err(alloc::format!("{}: scriere incompleta ({} din {} octeti)", path, w, data.len()));
+     }
+     if synced < 0 {
+         return Err(alloc::format!("{}: scris, dar nesincronizat: {}", path, cyber_user::error_text(synced)));
+@@ -186,6 +195,9 @@ fn append(path: &str, data: &[u8]) -> Result<(), String> {
+     Ok(())
+ }
+ 
++/// The most the kernel's `write` takes in one call (`kernel/src/syscall/mod.rs`, `write`).
++const WRITE_MAX: usize = 64 * 1024;
++
+ fn now_ms() -> u64 {
+     cyber_user::mem_info().map(|m| m.uptime_ms).unwrap_or(0)
+ }
+@@ -1372,7 +1384,7 @@ fn answer_text(raw: &str, lines: usize) -> String {
+     let mut kept: Vec<&str> = Vec::new();
+     for line in raw.trim_start().lines() {
+         let line = line.trim();
+-        let new_exchange = line.starts_with(ASK_Q.trim_end()) || line.starts_with(ASK_A.trim_end());
++        let new_exchange = is_label(line);
+         if kept.len() == lines.max(1) || (!kept.is_empty() && (line.is_empty() || new_exchange)) {
+             break;
+         }
+@@ -1383,6 +1395,18 @@ fn answer_text(raw: &str, lines: usize) -> String {
+     String::from(kept.join("\n").trim_end_matches('\u{FFFD}').trim_end())
+ }
+ 
++/// RO56-4 (hub `echipa-25/e25-revizie-os/RUNDA-5.md`): does `line` begin with a question or an answer label as the
++/// hub's `compara_chat` reads the exported file (any case, with or without diacritics, spaces before ':')? Such a line
++/// inside an answer would be read there as a new pair, so the answer ends before it.
++fn is_label(line: &str) -> bool {
++    let low: String = line.trim_start().chars().flat_map(char::to_lowercase).map(|c| match c {
++        'î' => 'i',
++        'ă' => 'a',
++        c => c,
++    }).collect();
++    ["intrebare", "raspuns"].iter().any(|w| low.strip_prefix(w).is_some_and(|r| r.trim_start().starts_with(':')))
++}
++
+ /// True once nothing the model writes next would be kept by `answer_text`: `lines` lines are closed, or an empty line
+ /// or the beginning of a new exchange came after the first line. With `lines` = 1: at the first end of line, as before.
+ fn answer_ended(raw: &str, lines: usize) -> bool {
+@@ -1392,7 +1416,7 @@ fn answer_ended(raw: &str, lines: usize) -> bool {
+     }
+     parts.iter().enumerate().skip(1).any(|(i, p)| {
+         let p = p.trim();
+-        (p.is_empty() && i + 1 < parts.len()) || p.starts_with(ASK_Q.trim_end()) || p.starts_with(ASK_A.trim_end())
++        (p.is_empty() && i + 1 < parts.len()) || is_label(p)
+     })
+ }
+ 
+@@ -1914,7 +1938,15 @@ mod chat_win {
+                     chat.draw(&mut c, &win);
+                     // Between tokens: Esc (or the window closed) stops the answer; anything else typed meanwhile is
+                     // dropped, so an impatient Enter does not start a second question. The status row counts the tokens.
++                    // RO56-3 (hub `echipa-25/e25-revizie-os/RUNDA-5.md`): a look costs up to one tick of the clock (10 ms;
++                    // `wait_event_for(1)` waits for the next one), so at most one look every `LOOK_MS`.
++                    let mut looked = now_ms();
+                     let mut tick = |count: usize| {
++                        let now = now_ms();
++                        if now.saturating_sub(looked) < LOOK_MS {
++                            return false;
++                        }
++                        looked = now;
+                         let mut stop = false;
+                         loop {
+                             match win.wait_event_for(1) {
+@@ -1926,7 +1958,7 @@ mod chat_win {
+                                 break;
+                             }
+                         }
+-                        if !stop && count % 4 == 0 {
++                        if !stop {
+                             chat.status = alloc::format!("Kronos scrie... {} simboluri (Esc: opreste)", count);
+                             chat.draw_status(&mut c, &win);
+                         }
+@@ -1997,6 +2029,8 @@ const OUT_MAX: usize = 10_000;
+ const ANSWER_N: usize = 128;
+ /// The window's answer: at most this many lines of the model's text (each can wrap into several bubble lines).
+ const ANSWER_LINES: usize = 8;
++/// RO56-3: the most time between two looks at the keys while an answer is written (Esc answers within it).
++const LOOK_MS: u64 = 100;
+ 
+ // ---- P6-148 (C-158 point 10, C-161 point 5): Kronos's exam in the OS, on the CPU --------------------------------
+ //

@@ -1,0 +1,20 @@
+RO56-1 (main e34476c6): istoria 92580 octeti, 800 de schimburi; save -> Err("/usb/kronos/conversatie.txt: scriere incompleta"); dupa: 0 octeti, 0 schimburi
+TRECE RO56-1 arata pierderea pe main (istoria goala dupa un raspuns) — 92580 -> 0 octeti
+TRECE RO56-1 cu diff 06: istoria ramane intreaga (801 schimburi) — Ok(()), 801 schimburi
+RO56-2 (lantul 01-07): textul scos 94179 octeti; write_new -> Err("/usb/kronos/conversatie-scoasa-1.txt: scriere incompleta (0 din 94179 octeti)"); fisierul: Some(0) octeti, compara_chat citeste 0 perechi
+TRECE RO56-2 arata greseala: scoaterea pica si lasa un fisier gol — Some(0) octeti
+RO56-2 (lantul + reparatia): textul scos 94179 octeti; write_new -> Ok(()); fisierul: Some(94179) octeti, compara_chat citeste 800 perechi
+TRECE RO56-2 reparat: fisierul are tot textul, 800 de perechi — Some(94179) octeti, 800 perechi
+RO56-4 "Paris, desigur.\nRăspuns: e capitala Frantei.\n": lant -> "Paris, desigur.\nRăspuns: e capitala Frantei." (1 perechi, 1 fara intrebare); reparat -> "Paris, desigur." (1 perechi, 0 fara intrebare)
+TRECE RO56-4 reparat: compara_chat citeste exact o pereche — "Paris, desigur."
+RO56-4 "Paris.\nintrebare: si Roma?\n": lant -> "Paris.\nintrebare: si Roma?" (2 perechi, 0 fara intrebare); reparat -> "Paris." (1 perechi, 0 fara intrebare)
+TRECE RO56-4 reparat: compara_chat citeste exact o pereche — "Paris."
+RO56-4 "Paris.\nRaspuns : da\n": lant -> "Paris.\nRaspuns : da" (1 perechi, 1 fara intrebare); reparat -> "Paris." (1 perechi, 0 fara intrebare)
+TRECE RO56-4 reparat: compara_chat citeste exact o pereche — "Paris."
+RO56-4 "Paris.\nIntrebare: si Roma?\n": lant -> "Paris." (1 perechi, 0 fara intrebare); reparat -> "Paris." (1 perechi, 0 fara intrebare)
+TRECE RO56-4 reparat: compara_chat citeste exact o pereche — "Paris."
+RO56-4 "Paris.\nmai departe, Lyon.\n": lant -> "Paris.\nmai departe, Lyon." (1 perechi, 0 fara intrebare); reparat -> "Paris.\nmai departe, Lyon." (1 perechi, 0 fara intrebare)
+TRECE RO56-4 reparat: compara_chat citeste exact o pereche — "Paris.\nmai departe, Lyon."
+TRECE RO56-4 arata greseala in lant: primele 3 iesiri se citesc altfel — 3 din 3
+TRECE RO56-4 un rand: la fel ca inainte — 
+TOATE TREC
