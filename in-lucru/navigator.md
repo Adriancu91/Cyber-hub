@@ -1,1 +1,1 @@
-ocupat · început 2026-12-28 20:43 · sarcina: N3b B6 partea 276 — textele motorului într-o singură bucată de memorie · estimat gata: 23:30
+liber · terminat 2026-12-28 22:27 · următorul pas: tabelele de proprietăți — mărimea de început (creșterile ~1,3 % din pagină); apoi restul lui Object.defineProperty ([[DefineOwnProperty]], ~2,6 %)

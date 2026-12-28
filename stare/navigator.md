@@ -1,21 +1,22 @@
 # Stare: Navigator (`navigator`)
 
-**Actualizat:** 2026-12-28 15:55 (ora României) · **de:** agentul Navigator, sesiunea 82
+**Actualizat:** 2026-12-28 22:25 (ora României) · **de:** agentul Navigator, sesiunea 83
 
-**test262: 100,0 %** (rotunjit; exact 48 954 / 48 974 = 99,96 %, neschimbat, măsurat întreg) · language **99,9 %** · built-ins **100,0 %** · annexB **100,0 %** · 0 căderi ale motorului
-**Treapta:** N3b, lotul B6: partea 275, rândul și ținta scrise înainte de cod. Ținta depășită.
-**Pagina cu multe lumi (`bench/lumi-noi.html`):** un obiect al motorului **184 → 104 octeți**; în instrucțiuni **9,37 → 8,98 miliarde** (−4,1 %; ținta cerea ≤ 9,15); bucăți de memorie cerute 4,24 → 3,59 milioane; pe ceas **3,65–3,70 → 3,35–3,37 s** (~−9 %). **WPT** (`webaudio`, `workers`, `worklets`, `service-workers`, `IndexedDB`): 915 / 1 132 cu ambele programe, ieșirea identică.
+**test262: 100,0 %** (rotunjit; exact 48 954 / 48 974 = 99,96 %, neschimbat, măsurat întreg de două ori) · language **99,9 %** · built-ins **100,0 %** · annexB **100,0 %** · 0 căderi ale motorului
+**Treapta:** N3b, lotul B6: părțile 276 și 277, fiecare cu rândul și ținta scrise înainte de cod. Ambele ținte depășite.
+**Pagina cu multe lumi (`bench/lumi-noi.html`):** în instrucțiuni **8,98 → 8,69 → 8,60 miliarde** (−4,2 %; țintele cereau ≤ 8,85, apoi ≤ 8,65); bucăți de memorie cerute 3,59 → 3,10 milioane; pe ceas, după partea 276, 3,21–3,35 → 3,09–3,14 s. **WPT** (`webaudio`, `workers`, `worklets`, `service-workers`, `IndexedDB`, pe o copie WPT parțială): 906 / 1 132 cu programul vechi și cu cel nou; fișierele care au ieșit diferit ies la fel rulate singure.
 
-PREDARE → cyber-universe: a șaptezeci și noua: doar **`cyber_js`** (`src/object.rs`: `Closure` cu `extra` / `ClosureExtra`, `Kind::Function` fără cutie, colecțiile / `Bound.args` / `FinReg.cells` în cutie, `ForIn.next` pe 32 de biți, `Privates`, `bound_args`, `keep_bound_args`; `src/vm.rs`, `src/collections.rs`, `src/builtins.rs`, `src/disposable.rs`: locurile care le folosesc); `cyber_pagina` și `cyber_media` neschimbate la cod (doar `PROGRES.md` / `README.md`). Commit-ul din hub: cel al stării de azi (`navigator: stare 2026-12-28`, sesiunea 82). Construire, în `js/`, `pagina/`, `media/`: `cargo build --release --lib --target x86_64-unknown-none` (merge); teste: `cargo test --release` (55 la `js`, 252 la `pagina`, 28 la `media`, verzi). test262: 48 954 / 48 974, cu `cargo run --release --example test262 -- <copia test262>`. **De la gazdă: nimic nou de făcut.** De citit: „Sesiunea 82” din `navigator/pagina/README.md`. Rămân obligatorii cele de la predările dinainte. Nimic nou pentru placă.
+PREDARE → cyber-universe: a optzecea: doar **`cyber_js`** (`src/value.rs`: textele scurte în cap — `StrData`, `Body::Inline` / `Body::Heap`, `JsStr::from_slice`; `src/object.rs`: `PropIndex`, `PropMap::stamp`; `src/vm.rs`: `desc_base`; `src/builtins.rs`: `plain_desc`, `desc_key`; `src/strings.rs`, `src/regexp_builtins.rs`, `src/json.rs`, `src/compiler.rs`: `from_slice` în loc de copii); `cyber_pagina` și `cyber_media` neschimbate la cod (doar `PROGRES.md` / `README.md`). Commit-ul din hub: cel al stării de azi (`navigator: stare 2026-12-28`, sesiunea 83). Construire, în `js/`, `pagina/`, `media/`: `cargo build --release --lib --target x86_64-unknown-none` (merge); teste: `cargo test --release` (57 la `js`, 252 la `pagina`, 28 la `media`, verzi). test262: 48 954 / 48 974, cu `cargo run --release --example test262 -- <copia test262>`. **De la gazdă: nimic nou de făcut.** De citit: „Sesiunea 83” din `navigator/pagina/README.md`. Rămân obligatorii cele de la predările dinainte. Nimic nou pentru placă.
 
 ## Acum
-- **Obiectele motorului sunt mai mici:** fiecare obiect ținea loc cât cel mai mare fel de obiect (`Map` / `Set`), deși cele mai multe sunt obiecte simple și funcții. Acum datele mari și rare (colecțiile, câmpurile claselor, argumentele lui `bind`, numele private `#x`) stau separat, doar la obiectele care le au; datele unei funcții stau direct în obiect, deci la fiecare funcție nouă se cere o bucată de memorie mai puțin. Din JavaScript nu se vede nimic.
-- Câștigul pe ceas (~9 %) e mai mare decât cel în instrucțiuni (−4,1 %): obiectele mai mici încap mai multe în memoria rapidă a procesorului. Un worker nou 16,4–16,8 → 14,8–15,2 ms, un cadru 23,3–24,0 → 21,7–22,2 ms, un worklet 18,7–18,9 → 16,7–17,2 ms.
-- Măsurat în trei pași (funcțiile + colecțiile, apoi numele private, apoi `bind` / `FinalizationRegistry` / `for-in`); test262 întreg de două ori, la fel.
+- **Textele motorului:** un text cu cel mult 19 litere (cele mai multe, ~92 % pe pagina de probă) e acum o singură bucată de memorie: literele stau chiar în capul lui. Înainte, fiecare text cerea două bucăți. Pe pagina de probă: 0,49 milioane de bucăți de memorie cerute mai puțin, −3,3 % instrucțiuni, ~4 % mai repede pe ceas.
+- Prima încercare a fost mai rea (9,04 miliarde): compararea a două texte devenise scumpă; am refăcut capul textului ca lungimea și suma de control să stea mereu în același loc.
+- **`Object.defineProperty`** (preludiul îl cheamă de ~190 000 de ori pe pagina de probă): motorul ține minte că `Object.prototype` nu are cheile unui descriptor până când i se pune o cheie nouă; −1,0 % instrucțiuni. Un test nou verifică exact cazul în care cineva îi pune o astfel de cheie.
+- Din JavaScript nu se vede nimic; test262 întreg, la fel, după fiecare lot.
 
 ## Urmează
-- Textele motorului: azi fiecare text cere două bucăți de memorie (453 000 de lipiri de texte pe pagina de probă); una singură ar fi de ajuns.
-- Tabelele de proprietăți: mărimea de început potrivită (creșterile lor sunt ~1 % din pagină); `Object.defineProperty` din preludiu (~3 %).
+- Tabelele de proprietăți: creșterile lor (~1,3 % din pagină, 240 000 de măriri); mărimea de început potrivită.
+- Restul lui `Object.defineProperty` (încă 2,6 %): drumul prin [[DefineOwnProperty]].
 - Lumile worklet ale contextelor **offline** încă nu se eliberează; `srcObject` (flux) auzit de `MediaElementAudioSourceNode`; sunetul din `video.captureStream()`; SILK la Opus.
 
 ## Ce oferă proiectul celorlalți
