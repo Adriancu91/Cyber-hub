@@ -1,6 +1,6 @@
 # Pentru Adrian, pe ~3 ianuarie — înainte de prima noapte adevărată
 
-*Propunere a sesiunii `e25-trei-ian` (28 dec, 19:30), pornită de la ciorna centrului de la 15:58 și adusă la zi cu ce e în hub. Dovezile fiecărui rând: `GATA-NU-GATA.md`, lângă acest fișier.*
+*Propunere a sesiunii `e25-trei-ian` (28 dec, 19:24), pornită de la ciorna centrului de la 15:58 și adusă la zi cu ce e în hub. Dovezile fiecărui rând: `GATA-NU-GATA.md`, lângă acest fișier.*
 **Nimic de aici nu e hotărât. Cifrele se reiau pe 3 ianuarie. Pornirea cere „da”-ul tău.**
 
 ## 1. Cele patru alegeri (recomandările sunt ale lui Kronos)
@@ -9,7 +9,7 @@
 3. **Economiile și paza de la primul pas** (pornirea rapidă, lucrul în două faze, paza care oprește căderile). *Recomandat: da.*
 4. **Exercițiile de socotit făcute de programul nostru** intră în învățare? *Recomandat: nu la prima linie*, ca orice creștere să vină sigur din text scris de oameni.
 
-Kronos mai are două alegeri mărunte în regulile lui (cât de strictă e a doua verificare de la examenul de conversație; care rafturi noi intră). Centrul îți spune dacă ajung la tine sau le închide el.
+Kronos mai are două alegeri în regulile lui: cât de strictă e a doua verificare de la examenul de conversație (centrul îți spune dacă ajunge la tine) și **care rafturi de text intră la învățare, da / nu pe fiecare** (vezi 6).
 
 ## 2. Un acord care nu se poate da înapoi
 Ca să pornim de la zero, pe disc se scrie peste „punctul” nopții 2 (locul din care noaptea 2 ar fi putut continua).
@@ -34,12 +34,12 @@ Ca să pornim de la zero, pe disc se scrie peste „punctul” nopții 2 (locul 
 
 ## 4. Textul
 - **În bibliotecă, propus să intre:** ~130 de milioane de cuvinte, din care ~38 de milioane în română. Cu dezbaterile Parlamentului European (~9,6 milioane, măsurate; mai lipsesc sumele de control): ~47,6 milioane în română. Lista așteaptă semnătura centrului.
-- **Textul tău:** din cele șase cărți scurte trimise pe 28 dec au fost alese 20 de capitole — ~8.700 de cuvinte la învățare și ~1.400 puse deoparte pentru verificare. Stau pe un raft separat, cu eticheta spusă de tine (scrise de tine, trecute printr-un AI pentru capitole și gramatică). Raftul cu text neatins de niciun AI e încă gol. Ținta lui Kronos ca textul tău să se simtă: ~200 de pagini, ~100 de fișiere; azi sunt 20 de fișiere.
+- **Textul tău:** ai spus pe 28 dec că îl faci mai târziu și că nu ne mai grăbim cu el; prima linie pornește fără să-l aștepte. Până acum: din cele șase cărți scurte trimise au fost alese 20 de capitole — ~8.700 de cuvinte la învățare și ~1.400 puse deoparte pentru verificare — pe un raft separat, cu eticheta spusă de tine (scrise de tine, trecute printr-un AI pentru capitole și gramatică). Raftul cu text neatins de niciun AI e încă gol. **Regulile lui Kronos mai întreabă „crește cu textul lui Adrian apăsat?” — întrebarea trebuie rescrisă înainte de „da”-ul tău.**
 - **Discuțiile tale cu Kronos, îndreptate de tine** (ideea de la 19:07): se pregătesc fără grabă, pentru după ce Kronos-ul nou știe româna binișor.
 
 ## 5. După prima noapte
 Măsurătoarea față de un model românesc public de aceeași mărime: **GPT-Neo Romanian 125M** (are licență scrisă; Kronos e de acord). E doar măsurat, cu regula scrisă înaintea oricărei cifre.
 
 ## 6. De confirmat și de știut
-- **Dezbaterile Parlamentului European:** ai spus „Adu dezbaterile din parlament”. Biblioteca a înțeles că și intră la învățare (pe raft separat, cu anii). E bine așa, sau le aducem și rămân deoparte?
-- **24 de straturi:** loc pe placă este, text nu. Prima linie rămâne la 16; drumul spre 24 se pregătește pe măsură ce vine text românesc nou.
+- **Rafturile care intră la învățare:** lista bibliotecii, cu „intră / rămâne deoparte” pe fiecare, vine la tine semnată de centru. Printre ele, **dezbaterile Parlamentului European** (text politic, tradus oficial de oameni): ai spus „Adu dezbaterile din parlament”; biblioteca propune să și intre la învățare, pe raft separat, cu anii. E bine așa?
+- **24 de straturi (ținta ta din 28 dec):** loc pe placă este, text nu încă. Prima linie rămâne la 16; economiile pentru 24 se pun în program și se probează pe rând; pornirea unei antrenări peste 16 straturi cere „da”-ul tău, pe cifre.
