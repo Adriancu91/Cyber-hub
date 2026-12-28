@@ -71,6 +71,7 @@ pagina scrisă în `examene/*/SURSE.md`.
 | hotărârile CEDO traduse în română (HUDOC) | `echr.coe.int/disclaimer`: doar folosire privată / educație, gratuit; traducerile au drepturile traducătorilor (`e25-surse-ro` §2.5) | ~ jurisprudența CEDO în română |
 | `legis.md`, `parlament.md`, `gov.md` (R. Moldova) | pagină „nu ești robot” / 403 în locul site-ului (`e25-surse-ro2` §5.1) — ca la `cdep.ro`, ne oprim | legile și stenogramele R. Moldova |
 | hotărârile instanțelor obișnuite (RO: `scj.ro`, `rolii.ro`; MD: `csj.md`, `instante.justice.md`) | numele părților (date personale) | jurisprudența obișnuită |
+| Curtea Constituțională a R. Moldova (`constcourt.md`) — **deoparte** (centrul, 28 dec 19:26 p. 7) | text oficial, liber după lege, dar site-ul nu scrie nicio licență, iar subsolul spune „Toate drepturile rezervate”; ca `legislatie.just.ro`, nu se ia până nu e limpede | hotărâri și decizii 1995– în română (mărime nemăsurată) |
 
 ## Sunt examene (doar pentru notare, niciodată pe rafturi)
 Belebele, FLORES-200, Global PIQA, GSM8K **test**, ARC **test**, HumanEval(+), MBPP **test** și copiile lui, subiectele

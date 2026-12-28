@@ -44,6 +44,12 @@ Fără Î72–Î73: **~55 mil.** (38,1 + 9,6 + 3,7 + 3,9). Engleza (§1) e amân
 **93.936.158**. **Ce propun să intre:** **130.296.195** — română **38.063.552**, engleză **92.232.643** (fără „știri vechi” și
 Taskmaster-3). Simbolurile Kronos le numără Laboratorul la pachet; câte treceri pe raft socotește Kronos (C-216).
 
+## 1b. Rafturile lui Adrian, cu etichetă (nu se adună la „scris de oameni” de mai sus)
+| raftul | limba | cuvinte | eticheta | sumele | propun |
+|---|---|---|---|---|---|
+| `adrian-carti` — 20 de capitole din cărțile scurte ale lui Adrian (alese de centru) | ro | 8.734 învățare + 1.370 validare | **„scris de Adrian, trecut printr-un AI pentru capitole și gramatică (spus de el)”** — excepția lui Adrian, `DECIZII.md` 28 dec 18:38 | `manifeste/adrian-carti-2026-12-28.json` (M-81, la fel ca rularea centrului); fișa `rafturi/adrian-carti.md` | **intră**, raft separat cu eticheta; greutatea o alege Kronos |
+| `chat-kronos` — discuțiile lui Adrian cu Kronos, îndreptate de el | ro | 0 (gol) | „răspuns al lui Kronos, verificat și primit de Adrian” / „răspuns scris de Adrian” | — (rețeta `retete/chat-kronos/RETETA.md` v0.1) | după prima linie (Adrian 19:07; condițiile Kronos 19:40) |
+
 ## 2. Pe drum (gata în zilele următoare, dacă trec sumele)
 | raftul | limba | cuvinte | ce lipsește | propun |
 |---|---|---|---|---|

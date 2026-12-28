@@ -272,3 +272,19 @@ centrului:** dacă centrul spune altfel, se întorc (fiecare e scrisă ca să se
 |---|---|---|
 | 18:07 | DA descărcări peste 1 GB, până la 40 GB, fiecare cu licența citită, puse deoparte nedesfăcute până au rețetă; Laboratorul a primit Wikisource EN (și Wikipedia EN dacă e loc) | **făcut:** socoteala celor 40 GB în `GATA-PENTRU-KRONOS.md` §3b; rețetele EN amânate (18:09) |
 | 18:09 | întâi tot ce e în română: (1) Europarl; (2) discuțiile Wikipediei RO — rețeta acum; (3) **Î69 = (a)**, DGT-TM 2012, întâi o arhivă de probă; (4) restul românesc „de verificat” → rețetă; (5) fișele `e25-surse-ro` / `e25-surse-ro2`; (6) engleza amânată | **făcut:** (1) §Î68; (2) `retete/discutii-articole/RETETA.md` §6 → Î71; (3) `retete/dgt-tm-2012/` v0; (5) `e25-surse-ro` (parțial, ce era scris la 18:30) → ELTeC Î72, CURIA Î73, RoDraCor, NU-SE-POATE; `e25-surse-ro2`: fișa nu exista încă; (4) rămâne |
+
+## 2026-12-28 18:38, 19:08 și 19:26 — `adrian-carti`, `chat-kronos`, răspunsurile la sesiunile de surse (trecute de tura a treizeci și noua, 28 dec 2026, ~19:40)
+| # | ce s-a hotărât | ce urmează pentru mine |
+|---|---|---|
+| 18:38 | raftul `adrian-carti` (excepția lui Adrian, 18:33 / 18:35): 20 de capitole alese de centru, eticheta „scris de Adrian, trecut printr-un AI pentru capitole și gramatică (spus de el)”; aceeași unealtă, listă de validare proprie | **făcut:** rețeta `text-adrian` v0.3 §7, fișa `rafturi/adrian-carti.md`, rândul în `GATA-PENTRU-KRONOS.md` §1b (numerele M-81) |
+| 19:08 | raftul `chat-kronos` (Adrian 19:07): alege și îndreaptă doar Adrian; noi numărăm; textul pe TUF | **făcut:** `unelte/compara_chat` 0.2.0 luat în primire (+ CK1), fișa `rafturi/chat-kronos.md`, rețeta `retete/chat-kronos/RETETA.md` v0.1 (raftul gol până la primul fișier și la modul JSONL al `primire_text`) |
+| 19:26 (1) | stenogramele Parlamentului României 1996–2018 (ELRC-SHARE): **DA la aducere** (licența „Public Domain” pe pagina resursei; Adrian 17:45 și 18:06); raft separat, deoparte până are rețetă; numele vorbitorilor rămân, datele personale ale altora se scot prin rețetă; ponderea o propune Kronos | catalog 9.20; aducerea în `retete/stenograme-ro/ADUCERE.md` |
+| 19:26 (2) = **Î73** | CURIA: doar cauzele cu părți state, instituții sau firme; cele cu persoane fizice afară | rețetă (alegerea după părți) — după română mai ușoară |
+| 19:26 (3) = **Î72** | ELTeC-rom: cele 12 romane anonime apărute până în 1920 — DA; calitatea citirii o măsoară rețeta, cu prag scris înainte (= varianta (a): EL4 + EL5) | EL4, EL5, regula anonimilor, proba 2 |
+| 19:26 (4) | reviste CC BY: doar articolele din anul de la care revista scrie licența; *Studia Universitatis Moldaviae* și *Revista de Etnologie și Culturologie*: deoparte | catalog 9.18 |
+| 19:26 (5) | discuțiile de ștergere din Wikipedia: NU acum (ating persoane); întrebare pentru Adrian | nimic |
+| 19:26 (6) | UD Nonstandard: doar părțile din ediții vechi (domeniul public); 1964, 1982, 1996 afară | catalog 11.4 |
+| 19:26 (7) | Curtea Constituțională a R. Moldova: deoparte, în `NU-SE-POATE` (ca `legislatie.just.ro`) | **făcut** |
+| 19:26 (8) | `ccr.ro`: `robots.txt` și condițiile le citește Laboratorul de pe TUF | aștept cifrele lui |
+| 19:26 (9) | engleza `e25-surse-en`: amânată | nimic |
+| 19:26 (10) | `compara_chat` și `e25-masura-adrian` în primire; `chat-kronos` gol până la primul fișier | **făcut** (vezi 19:08); din `e25-masura-adrian/REGULA.md` §6: primirea refuză fișierele `masura-` / `raspunsuri-` / `note-` (în rețeta `chat-kronos`) |

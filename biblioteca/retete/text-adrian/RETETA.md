@@ -1,4 +1,4 @@
-# Rețeta „textul lui Adrian” (rafturile `adrian` și `prieteni`) v0.2 — aprobată de centru (Î56, 27 dec 07:06); se pornește când vin fișierele
+# Rețeta „textul lui Adrian” (rafturile `adrian`, `prieteni` și `adrian-carti`) v0.3 — v0.2 aprobată de centru (Î56, 27 dec 07:06); v0.3 adaugă raftul `adrian-carti` (nota centrului 28 dec 18:38)
 
 De ce: nota centrului din 27 dec 02:11 și 02:17 (direcția lui Adrian din 27 dec 02:10 și 02:16, `DECIZII.md`): Adrian
 scrie el text pentru un Kronos pornit de la zero — întâi și cel mai mult textul lui, apoi al testerilor și prietenilor,
@@ -6,6 +6,10 @@ apoi cărți. Forma textului: `biblioteca/FORMAT-TEXT-ADRIAN.md`. Unealta: `bibl
 pe texte inventate). Fișa raftului: `biblioteca/rafturi/adrian.md`. Hotărârile: **Î56** (`HOTARARI.md`, 27 dec 07:06).
 **Nimic de rulat încă:** nu există text; Laboratorul pornește rețeta când Adrian a pus primele fișiere în
 `<biblioteca>/primire/adrian/` pe TUF (centrul i-a spus unde și că Laboratorul rulează programul fără să citească textul).
+- **v0.3 (28 dec, ~20:00, nota centrului 18:38; `DECIZII.md` 18:38, Adrian 18:33 / 18:35):** raftul nou **`adrian-carti`** — capitole
+  din cărțile scurte ale lui Adrian, **trecute printr-un AI pentru împărțirea pe capitole și gramatică (spus de autor)**; excepție
+  hotărâtă de Adrian la regula „niciun text rescris de un AI”, doar pentru aceste cărți. Aceeași unealtă, alt dosar, **listă de
+  validare proprie**, eticheta în fișă și în `GATA-PENTRU-KRONOS.md`. §7. Rafturile `adrian` și `prieteni` rămân ca în v0.2.
 - **v0.2 (27 dec, după Î56):** (1) raftul `adrian` nu are probă citită — autorul hotărăște, programul face verificările
   scrise, Adrian își citește raportul; raftul `prieteni` are proba de 30 a unui cititor pe TUF, care pornește **doar cu
   „da”-ul lui Adrian**, cerut de centru când vine primul text al unui prieten (până atunci textele prietenilor stau în
@@ -117,3 +121,27 @@ față de cărți, și în ce ordine). Asta e o hotărâre a planului de antrena
   raftul `prieteni` fără voie → `FARA_VOIE`. MĂSURAT aici azi.
 - **Proba de 30 citită (Î56 (1)):** `adrian` — fără probă citită (hotărârea (a)); `prieteni` — un cititor pe TUF,
   doar după „da”-ul lui Adrian, scrie în hub doar numărătoarea (curate / cu resturi / date despre alții / altele).
+
+## 7. Raftul `adrian-carti` (v0.3; nota centrului 28 dec 18:38)
+- **Ce e:** cele 20 de capitole alese de centru din cele șase cărți scurte trimise de Adrian în chat (dialog între oameni, o lecție,
+  viață de zi cu zi; fără capitolele cu violență), cuvânt cu cuvânt; doar semnele de aranjare scoase prin program (N6).
+  **Eticheta (din `DECIZII.md` 18:38):** „scris de Adrian, trecut printr-un AI pentru capitole și gramatică (spus de el)”.
+  În orice sumă a bibliotecii stă pe rând separat, cu eticheta, **nu** la „scris de oameni, neatins de AI”.
+- **Alegerea capitolelor** a făcut-o centrul, la cererea lui Adrian (18:35: „să extragi ce are valoare mai mare”); biblioteca nu
+  alege și nu adaugă capitole. Un capitol nou intră doar cu o notă nouă a centrului.
+- **Pașii** (Laboratorul; ca §2, alt dosar și altă listă de validare — cele două liste nu se amestecă niciodată):
+```sh
+B=<dosarul bibliotecii>; Z=$(date +%F); D=$B/adrian-carti/$Z; test ! -e $D && mkdir -p $D
+P=$H/biblioteca/unelte/primire_text/target/release/primire_text          # după cargo test (8 verzi) și cargo build, ca la §2
+V=$B/adrian-carti/validare.txt; test -e $V || : > $V                     # lista proprie a raftului (la prima rulare: goală)
+$P --raft adrian --dosar $B/primire/adrian-carti --iesire $D --lasa $B/primire/lasa-carti.txt \
+   --validare-veche $V --tokenizer $H/integrare/kronos/vectori/mic_f32.kgr
+cp $D/validare.txt $V
+```
+  `--raft adrian` e cerut de unealtă (regula numelui `adrian-…`); de aceea `numaratori.json` scrie `"raft": "adrian"`. Raftul e
+  cel din dosarul de ieșire și din numele manifestului: `manifeste/adrian-carti-<data>.json`.
+- **Proba:** ca la `adrian` (Î56 (1)): fără probă citită de noi; autorul a spus că „a trecut prin toate” (18:35). Opririle
+  `NUME_OAMENI` pe nume de personaje inventate se ridică prin `lasa-carti.txt`, scris pe TUF (la rularea centrului: 3 rânduri).
+- **MĂSURAT (Laboratorul, M-81, 28 dec 18:44, `manifeste/adrian-carti-2026-12-28.json`), la fel ca rularea centrului:** 20 primite,
+  0 oprite; învățare **18 fișiere, 8.734 de cuvinte, 15.299 de simboluri** (tokenizerul W2); validare **2 fișiere, 1.370 de
+  cuvinte** (`V1_CHEIE` 2); `invatare_jsonl` `0b1f462c…a4cc516`, `validare_jsonl` `b39e79e6…46c6030`.

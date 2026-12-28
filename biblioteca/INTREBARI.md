@@ -863,12 +863,14 @@ numelor globale și la `--spatiu 1`; apoi a doua probă; (b) nimic până la rep
 și nu scoate nimic din TUF.
 
 ## Î72 (părere + aprobare, punctele 5, 6, 8) — ELTeC-rom (87 de romane românești 1840–1920, ~5,2 mil. de cuvinte): citirea literelor
+**Închisă 28 dec 19:26 (centrul): (a)** — și cele 12 romane anonime apărute până în 1920 intră; pragul scris înainte (`HOTARARI.md`).
 `rafturi/eltec-rom.md`. Licența e limpede (domeniu public; marcajul CC BY 4.0), dar textul e citit de program (OCR) și
 curățat de mână doar în parte: **proba 1 = 16 / 30** (cuvinte rupte la capăt de rând în 8, litere greșite în 7).
 **Variante:** (a) EL4 (lipirea, prin program) + EL5 (alegerea romanelor după partea de cuvinte necunoscute, prag scris
 înainte), apoi proba 2; (b) îndreptarea de mână — prea mult; (c) afară. **Recomand (a).**
 
 ## Î73 (părere + aprobare, punctele 1, 2, 7) — Curtea de Justiție a UE în română, 2007–2012 (~35 mil. de cuvinte, SOCOTIT): cea mai mare sursă RO nouă
+**Închisă 28 dec 19:26 (centrul): (a)** — doar cauzele cu părți state, instituții sau firme (`HOTARARI.md`).
 `CATALOG.md` 9.13 (găsită de `e25-surse-ro`). Pagina „Dreptul de autor” (citită azi): deciziile se pot reproduce cu sursa
 numită, fără a le denatura și **cu indicarea modificărilor**; **nu scrie nimic despre folosirea comercială** (ca la Europarl,
 politica de refolosire a Comisiei, Decizia 2011/833/UE, ar acoperi documentele luate de la Oficiul pentru Publicații — de
