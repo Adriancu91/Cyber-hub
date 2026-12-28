@@ -231,3 +231,4 @@ centrului:** dacă centrul spune altfel, se întorc (fiecare e scrisă ca să se
 | Î60 | discuțiile articolelor Wikipediei RO (~1,04 GB, 1–6 ian) | **(a) da** — Adrian, 27 dec 15:37 („1 da”); doar sumele în hub; raftul după 5 ianuarie | **făcut:** rețeta de aducere `retete/discutii-articole/ADUCERE.md` (copia veche din ianuarie nu va exista; se ia exportul nou din 1 dec, acum) → **Î63** |
 | Gutenberg treapta 11 | o felie | **doar „literatură pentru copii”** — Adrian, 15:37 („2 da”); restul treptei 11 nu e aprobat (după 5 ianuarie) | **făcut:** rețeta G5 `RETETA-T11-COPII.md`, cu regula G18 → **Î62** |
 | Î51, Î42 | Biblia 1688, FAA | rămân la Adrian | nimic |
+| FuLG (nota 28 dec 04:33) | corpus de web RO, ODC-BY | **nu trece** (centrul, a doua citire a mea de acord); **nicio descărcare până la vorba lui Adrian**; schimbarea regulii e doar a lui | **făcut 28 dec 04:40:** rândul în `NU-SE-POATE.md`; felia → **Î66** (recomand (a): afară întreg) |

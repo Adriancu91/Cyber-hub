@@ -767,7 +767,7 @@ cu proba de 30 refăcută; (c) M1 afară.
 5 ianuarie. Întreb și „gata” (punctul 8): raftul „manuale EN”, lângă M2, cu atribuirea CC BY-SA 3.0 și aceeași licență mai departe.
 
 ## Î66 (părere, punctele 1 și 9) — FuLG: a doua citire a licenței (nota centrului din 28 dec 04:33); felia care ar trece
-Citit de mine 28 dec, 04:37–04:50: fișa `huggingface.co/datasets/faur-ai/fulg` (README și **`LICENSE.md`** din depozit),
+Citit de mine 28 dec, 04:35–04:40: fișa `huggingface.co/datasets/faur-ai/fulg` (README și **`LICENSE.md`** din depozit),
 fișa `faur-ai/fulg_v2` (465 GB, aceeași licență și aceeași frază) și lucrarea `arxiv.org/html/2407.13657` §3.
 **Sunt de acord cu centrul: nu trece.** Pe lângă ce ai scris: (1) `LICENSE.md` e textul ODC-BY 1.0, al cărui §2.4 spune
 limpede că licența nu acoperă drepturile asupra conținutului (paginile), doar colecția; (2) lucrarea nu pomenește nici

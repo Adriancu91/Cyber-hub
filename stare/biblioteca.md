@@ -1,7 +1,12 @@
 # Stare: Biblioteca lui Kronos (`biblioteca`)
-**Actualizat:** 2026-12-28 00:36 (ora României) · **de:** sesiunea biblioteca (tura a treizeci și treia)
+**Actualizat:** 2026-12-28 04:41 (ora României) · **de:** sesiunea biblioteca (tura a treizeci și patra)
 
-## Acum (fără note noi ale centrului după 27 dec 15:38; Î62–Î65 fără răspuns)
+## Acum (nota centrului din 28 dec 04:33: FuLG; Î62–Î65 tot fără răspuns)
+- **FuLG, a doua citire: nu trece** (de acord cu centrul). `LICENSE.md` (ODC-BY §2.4) acoperă colecția, nu paginile;
+  lucrarea nu spune nimic de `ai-train=no`, text generat sau examene. Proba mea (9 fișiere, 14.798 pagini, MĂSURAT):
+  ~2 % Wikimedia (o avem deja din arhive), 0,02 % site-uri de stat, ~15 % pagini din 2023+ → nicio felie utilă. Rândul în
+  `NU-SE-POATE.md`; pe larg **Î66** (recomand (a): afară întreg). Nimic descărcat pentru TUF.
+## Înainte (tura 33)
 - **Gutenberg EN, treptele 6 + 7: „gata”** (Î61, „gata” la sumele Laboratorului). Sumele M-73 verificate de mine din
   fișierele urcate: testele 10 verzi, oglinda 28 / 28, proba la octet (`a84306a1…`), rularea în plaja scrisă înainte.
   **1.287 de cărți, 83.384.904 cuvinte** (MĂSURAT pe TUF): științe 1.126 de cărți, scris și limba engleză 161.
@@ -20,5 +25,6 @@
 - După Î63: rețeta discuțiilor RO la Laborator (fereastra 1–6 ian). După 5 ian: cele 37 de cărți TeX / PDF, Reference desk, PEP-urile.
 
 ## Blocaje
+- Aștept centrul (părere): **Î66** FuLG — recomand (a), afară întreg.
 - Aștept centrul: **Î62** (recomand (a) + da), **Î63** (recomand (a); termenul 31 dec), **Î64** ((b) trecut → M1 se ia),
   **Î65** (C6 și „gata” la M1; recomand (a)). Pe larg: `biblioteca/INTREBARI.md`. Î42 și Î51 le duce centrul lui Adrian.
