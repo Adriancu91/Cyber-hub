@@ -8,7 +8,10 @@ o dă sursa) sau **SOCOTIT** (înmulțire dintr-o probă mică — poate greși 
 
 Ordinea: fișa 5 (Republica Moldova), fișa 4 (literatură în domeniul public), fișa 3 (Curtea de Justiție a UE), apoi
 tabelul final. Ce era deja în `biblioteca/CATALOG.md` și `biblioteca/NU-SE-POATE.md` nu am refăcut (spun unde se atinge).
-`echipa-25/e25-surse-ro/FISE.md` nu exista la 18:15, deci n-am avut ce compara cu sesiunea-soră.
+`echipa-25/e25-surse-ro/FISE.md` nu exista la 18:15, când am început; a apărut la 18:34, cu pașii 3, 4, 2 și 5 făcuți de
+sesiunea-soră. **De aceea:** fișa 5 de mai jos a fost scrisă fără s-o văd pe a ei (ne potrivim la `legis.md`, Curtea
+Constituțională, Monitorul, statistică, IBN; **noi la mine:** legea citită, `old.gov.md` cu CC BY-SA, revistele din DOAJ);
+fișele 4 și 3 sunt doar **adăugiri** la ale ei; timpul rămas l-am dus la pașii 6, 7 și 8, pe care îi am doar eu.
 
 ---
 
@@ -161,3 +164,66 @@ tabelul final. Ce era deja în `biblioteca/CATALOG.md` și `biblioteca/NU-SE-POA
 | `legis.md`, `parlament.md` | liber prin lege | zid (403) | — | nu se poate aduna acum |
 | `ibn.idsi.md`, `inj.md` | — | `ai-train=no` | — | **nu trece** |
 | instanțe (`csj.md`, `instante.justice.md`) | liber prin lege | curat | — | **nu** (date personale) |
+
+---
+
+## Fișa 4 — Literatură română în domeniul public, în afara Wikisource (adăugiri la `e25-surse-ro/FISE.md` §4)
+
+Sesiunea-soră a făcut pasul înaintea mea (ELTeC-rom, RoDraCor, bibliotecile cu scanări, culegerile de pe Hugging Face).
+Am citit aceleași pagini fără să știu de ea; **cifrele ies la fel**, ceea ce e o a doua numărătoare independentă:
+- **ELTeC-rom** (`raw.githubusercontent.com/COST-ELTeC/ELTeC-rom/master/README.md`, tabelul
+  `distantreading.github.io/ELTeC/rom/index.html`): 100 de texte, **5.951.910 cuvinte** (SCRIS DE SURSĂ; suma mea pe
+  rândurile tabelului dă același număr — MĂSURAT). Autor mort după 1955: 2 romane, 207.421 de cuvinte (Agârbiceanu
+  †1963, Cassvan †1978) → ies. Fără anul morții: 12 texte, 407.725 de cuvinte. Rămân sigure **86 de romane,
+  5.336.764 de cuvinte** — la fel ca la ea. **Verdict: trece** (de acord).
+- **Ce adaug eu:**
+  1. **Dublurile cu Wikisource, pe autori** (SOCOTIT din tabel): romanele lui Slavici, Rebreanu, Bolintineanu,
+     Zamfirescu, Negruzzi, Filimon, Vlahuță, Eminescu, Macedonski și Hasdeu fac împreună 982.854 de cuvinte; o bună
+     parte e probabil deja în Wikisource (n-am verificat titlu cu titlu). Câștigul **sigur nou** e deci ~4,3 milioane
+     de cuvinte: autorii populari pe care Wikisource nu-i are (N. D. Popescu, Moruzi, Sofia Nădejde, Radu Rosetti,
+     Baronzi, Aricescu, Pelimon…).
+  2. **Colecțiile de pe Zenodo din care s-a făcut ELTeC-rom** („Hajduks Library”, „RomanianNovel Library”,
+     „CityMysteries Library”) **nu sunt libere**: am deschis una (`zenodo.org/records/3545796`) — fișierele sunt
+     „Restricted”, se dau doar la cerere motivată. → nu trec; rămâne doar ce e în ELTeC.
+  3. **La fel ca ea, am cerut din greșeală o dată `zenodo.org/api/records/4662599`** înainte să citesc `robots.txt`
+     (care oprește `/api`). De acolo am doar mărimea arhivei: `ELTeC-rom-0.9.0.zip`, **13.662.173 octeți** (SCRIS DE
+     SURSĂ). N-am mai cerut nimic pe calea aceea.
+  4. **„The Romanian Language Repository”** (`lmidriganciochina.github.io/romaniancorpus`): eu am găsit în josul paginii
+     licența **CC BY-NC 4.0** (ea a notat „nicio licență”). Oricum **nu trece**: fără folosire comercială, 381 de
+     autori neverificați.
+  5. **`readerbench/ro-stories`** (README citit): 19 autori, 1.263 de texte, 12.516 paragrafe de ~200 de cuvinte
+     (≈ 2,5 milioane de cuvinte, SOCOTIT), etichetă Apache-2.0. Printre autori sunt doi în viață (o autoare de povești
+     pentru copii din R. Moldova și un autor de azi) → licența pusă de alții nu-i acoperă. **Nu trece** (de acord).
+  6. **BCU Cluj:** am citit și „politica de folosire a resurselor electronice”
+     (`bcucluj.ro/…/bcu-electronic_resource_use_policy.pdf`): interzice descărcarea „excesivă sau sistematică” (e
+     scrisă pentru bazele cu abonament, dar arată spiritul casei). Întărește verdictul „nu deocamdată”.
+  7. **RomDraCor nu e RoDraCor:** depozitul `dracor-org/romdracor` (README citit) e teatru **latin** (Plaut,
+     Terențiu, Seneca), nu românesc. Cel bun e `rodracor`, cum scrie sesiunea-soră.
+- **Necitite de mine** (nu le trec): condițiile Internet Archive (pagina vine goală fără JavaScript), Biblioteca
+  Digitală a Bucureștilor (doar un meniu), ELRC-SHARE (n-a răspuns din cloud).
+
+---
+
+## Fișa 3 — Curtea de Justiție a UE în română, 2007–2012 (adăugiri la `e25-surse-ro/FISE.md` §3)
+
+Sesiunea-soră a numărat documentele (≈5.700 cu fișier HTML în română, ~35 de milioane de cuvinte SOCOTIT) și a citit
+condițiile. Eu am citit aceleași două pagini ale Curții și confirm:
+- **Licența** (`curia.europa.eu/site/jcms/d2_5167/ro/drepturi-de-autor`, citită de mine): jurisprudența se poate
+  reproduce cu numirea sursei; documentele pot cuprinde lucruri ale altora (mărci, opere de artă) care nu sunt ale
+  Uniunii. Citat: „Conținutul editorial și jurisprudența pot fi reproduse cu condiția menționării sursei.”
+- **`robots.txt`** (`curia.europa.eu/robots.txt`, citit de mine): oprește 18 căi — câteva documente anume (după număr
+  de cauză / `docid`) și un dosar; restul liber; niciun semn împotriva antrenării. `op.europa.eu/robots.txt` (citit):
+  `Allow: /`, oprite paginile de cont, de căutare cu parametri și cererile RDF prin portal.
+- **Ce adaug eu — cum NU se pot aduce:**
+  1. **Nu există o arhivă gata cu hotărârile.** Pagina „European Legal Data Space” (`data.europa.eu/en/ELDS`, citită
+     printr-o unealtă de citire) numește o singură descărcare în masă: „EUR-Lex data dump”
+     (`datadump.publications.europa.eu`), care are doar **actele în vigoare** (sectorul 3, legislație), nu
+     jurisprudența, și cere cont „EU Login” → **nu e pentru noi** (cont = treaba lui Adrian, iar oricum nu are hotărâri).
+  2. Pagina Curții pe portalul de date (`data.europa.eu/en/partners/court-justice-european-union`): **nu listează
+     niciun set de date**; scrie că instituția încă își alege formatele de „date deschise”.
+  3. `eur-lex.europa.eu`: din cloud răspunde gol (cod 202) și la `robots.txt`, și la pagina de refolosire — nici
+     unealta de citire n-a putut-o deschide. Deci rămâne drumul găsit de sesiunea-soră: document cu document, de la
+     Oficiul pentru Publicații, după lista dintr-o interogare. **De acord cu verdictul ei: trece, cu cele două condiții**
+     (numele persoanelor fizice; documentele oprite în `robots.txt` rămân afară).
+- **Seria C a Jurnalului Oficial:** de acord — e deja în DGT-Acquis (`CATALOG.md` 9.3, care scrie seriile L, LM, C,
+  CA, CE, mai 2004 – dec 2011); rămâne doar 2012 (Î69). Nimic nou.
