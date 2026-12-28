@@ -384,11 +384,23 @@ lista proiectelor (`dumps.wikimedia.org/backup-index.html`) și fișele de stare
 
 ### 8.2 Ce mai e de luat **din arhivele pe care le aveți deja** (cel mai ieftin câștig al fișei)
 - Arhiva `rowiki-20261201-pages-articles` are, pe lângă articole, **paginile proiectului** (catalogul spune asta la
-  regulile Wikimedia). Pe rafturi sunt articolele, Oracolul și Cafeneaua. **Neluate:** paginile „Ajutor:” (ghiduri pas
-  cu pas scrise de voluntari), restul spațiului „Wikipedia:” (politici, îndrumare, manual de stil — text explicativ
-  îngrijit), „Portal:” și „Proiect:”. Sunt scrise de oameni, CC BY-SA, **deja pe TUF**: costul e doar un filtru pe
-  spațiul de nume. Mărimea n-o pot măsura de aici (n-am voie să aduc arhiva) → **de măsurat pe TUF**; SOCOTIT de
-  mine, fără probă: câteva milioane de cuvinte, cu multe pagini tehnice de scos.
+  regulile Wikimedia). Pe rafturi sunt articolele, Oracolul și Cafeneaua. Sunt deja pe TUF: costul e un filtru pe
+  spațiul de nume.
+- **Câte pagini sunt — MĂSURAT** (18:51, pe lista de titluri `rowiki-20261201-all-titles.gz`, 21,6 MB, citită în trecere,
+  fără s-o păstrez; numele spațiilor din `…-siteinfo-namespaces.json.gz`):
+  | spațiul | pagini | ce sunt |
+  |---|---|---|
+  | „Wikipedia:” (4) | **22.955** | din ele **17.079 sunt „Pagini de șters/…”** (discuții: de ce un articol rămâne sau se șterge), **1.100** propuneri și reevaluări de articole / liste de calitate (oameni care judecă un text cu argumente), 346 „Pagini de recuperat”, 451 candidaturi, 280 Cafenea (luată deja); restul ~3.700: politici, îndrumare, proiecte |
+  | „Ajutor:” (12) | **108** | ghiduri de folosire — **puține** (credeam că sunt multe; nu sunt) |
+  | „Portal:” (100) | 3.548 | pagini de prezentare pe teme, mai ales bucăți luate din articole → dubluri |
+  | „Proiect:” (102) | 1.726 | organizarea muncii voluntarilor |
+  | „Cod:” (108) | 91.208 | pagini tehnice de coduri, nu text |
+- **Ce înseamnă:** partea nouă adevărată sunt **discuțiile de ștergere și de calitate (~18.200 de pagini)** — text de
+  felul (d), argumente pentru și contra, pe toate subiectele. Dar au **semnături și nume de utilizatori** și vorbesc
+  uneori despre oameni în viață (articole despre persoane „fără notabilitate”) → aceleași condiții ca la Cafenea și la
+  discuțiile articolelor (Î2, Î8), plus grijă la persoane. Cuvintele: **nemăsurate** (nu am voie să aduc arhiva);
+  SOCOTIT fără probă, la ~150–300 de cuvinte pe discuție: 3–5 milioane. Politicile și îndrumările (~3.700 de pagini)
+  sunt text explicativ curat, fără problema numelor.
 - Arhiva `rowikisource`: paginile „Autor:” și „Index:” — puțin text, nu merită.
 - Fișa de stare a `rowiki` arată și arhiva `metacurrent` (1.038.715.508 o.), aceeași cifră ca în catalog la 2.2 —
   discuțiile articolelor rămân cum le-a hotărât centrul (Î8), nimic nou.
@@ -401,7 +413,8 @@ lista proiectelor (`dumps.wikimedia.org/backup-index.html`) și fișele de stare
 - **Incubator:** n-am citit nimic (fără timp); nu-l trec.
 
 ### 8.4 Verdict (fișa 8)
-- **Trece și e gratis:** paginile „Ajutor:” și „Wikipedia:” din arhiva `rowiki` aflată deja pe TUF (de măsurat acolo).
+- **Trece și e gratis:** politicile și îndrumările din „Wikipedia:” (+ cele 108 pagini „Ajutor:”) din arhiva `rowiki`
+  aflată deja pe TUF. **De întrebat** (nume, persoane): discuțiile de ștergere și de calitate, ~18.200 de pagini.
 - **De întrebat:** aromâna (`roa_rupwiki`) — doar dacă se vrea.
 - Restul: nimic.
 
@@ -421,7 +434,7 @@ paginile. Toate orele sunt părerea mea (SOCOTIT), nu măsurători. Rândurile c
 
 | loc | sursa | fișa | cuvinte bune | ore de muncă | cuvinte / oră | verdict | ce mai trebuie |
 |---|---|---|---|---|---|---|---|
-| 1 | Paginile „Ajutor:” și „Wikipedia:” din arhiva `rowiki` aflată deja pe TUF | 8.2 | nemăsurat (SOCOTIT: câteva milioane) | ~2 | foarte mare, **dar nemăsurat** | trece (aceeași licență ca articolele) | un filtru pe spațiul de nume + probă, pe TUF |
+| 1 | Spațiul „Wikipedia:” din arhiva `rowiki` aflată deja pe TUF: ~18.200 de discuții de ștergere / de calitate + ~3.700 de pagini de politici și îndrumare | 8.2 | nemăsurat (SOCOTIT fără probă: 3–5 mil.) | ~3 | ~1–1,5 mil., **dar nemăsurat** | politicile: trece; discuțiile: de întrebat (nume, persoane — ca Î2) | un filtru pe spațiul de nume + probă, pe TUF |
 | 2 ◦ | ELTeC-rom, 86 de romane | 4 (a ei 4.1) | 5,3 mil. (din care ~4,3 mil. sigur noi față de Wikisource — SOCOTIT de mine) | ~3 | ~1,5 mil. | trece | o arhivă de 13,7 MB; scoaterea dublurilor |
 | 3 | **Buletinul AȘM – Științe Medicale** (`bulmed.md`) | 6.1 | ~9–10 mil. (SOCOTIT) | ~10 | ~1 mil. | trece | program OAI + PDF → text; „ş/ţ” → „ș/ț”; probă pe cazurile clinice |
 | 4 ◦ | Curtea de Justiție a UE 2007–2012 | 3 (a ei 3.1) | ~35 mil. (SOCOTIT de ea) | ~30–40 | ~1 mil. | trece cu două condiții | hotărârea centrului despre nume; program document cu document |
@@ -439,12 +452,12 @@ paginile. Toate orele sunt părerea mea (SOCOTIT), nu măsurători. Rândurile c
 | 0 | Biblia Cornilescu, „Biblia Liberă”, „Traducerea Fidelă” | 7.2, 7.3 | — | — | 0 | **nu trec** | — |
 | 0 | instanțele R. Moldova, Monitorul Oficial al R. Moldova | 5.5, 5.8 | — | — | 0 | nu (nume de oameni) | — |
 
-**Ce aș face întâi, dacă ar fi după mine:** rândul 1 (e deja pe TUF, costă două ore), apoi 2 și 3 (împreună ~14 milioane
+**Ce aș face întâi, dacă ar fi după mine:** rândul 1 (e deja pe TUF, costă câteva ore; discuțiile doar cu voia centrului), apoi 2 și 3 (împreună ~14 milioane
 de cuvinte noi, literatură + medicină, cu licența scrisă pe lucrare), apoi 6. Rândul 5 merită **o singură întrebare**
 trimisă revistei: dacă răspunde „da, CC BY și pentru arhivă”, e cea mai mare sursă de text universitar românesc din
 această fișă.
 
 **Cât adună, cinstit:** sigur și nou, din fișele mele — **~11–12 milioane de cuvinte** (Buletinul AȘM + `old.gov.md`),
-plus paginile de ajutor ale Wikipediei (nemăsurate). Cu ale sesiunii-surori (ELTeC, Curtea de Justiție), **~50 de
+plus paginile de proiect ale Wikipediei (nemăsurate în cuvinte). Cu ale sesiunii-surori (ELTeC, Curtea de Justiție), **~50 de
 milioane**. Față de lipsa de 100–150 de milioane: nu ajunge; partea mare rămâne la revistele științifice (pasul 1 al
 sesiunii-surori pentru România; 6.2 aici pentru Moldova).
