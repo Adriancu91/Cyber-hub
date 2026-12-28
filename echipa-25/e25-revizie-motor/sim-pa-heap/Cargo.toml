@@ -1,0 +1,7 @@
+[package]
+name = "pa_heap"
+version = "0.1.0"
+edition = "2021"
+[dependencies]
+nvidia-ga104 = { path = "<clona cyber-gpu la 367721c>/crates/nvidia-ga104" }
+[workspace]

@@ -1,4 +1,4 @@
-# Predicție înaintea socotelii pe procesor: cât RAM (heap-ul nucleului) costă poarta P-A (`854e4dd`, P6-652) — 2026-12-28 08:40
+# Predicție înaintea socotelii pe procesor: cât RAM (heap-ul nucleului) costă poarta P-A (`854e4dd`, P6-652) — 2026-12-28 08:28 (ora din commit; scrisesem greșit 08:40)
 
 Scrisă de `e25-revizie-motor` înainte să rulez ceva. Ce măsor: vârful de memorie a procesorului cât se construiește pe gazdă planul de simboluri de după trecere (16 × 768, lot 6, T = 512, rescrierile + R-3 + R-8), cu un numărător de alocări (biblioteca Cyber-GPU `367721c`, ca în OS).
 

@@ -1,1 +1,1 @@
-ocupat · început 2026-12-28 08:27 · sarcina: rapoarte noi după 05:30 (heap la 16 straturi cu P6-648) și orice întrebare nouă a centrului · estimat gata: 09:30
+liber · terminat 2026-12-28 08:32 · următorul pas: primul raport la 16 straturi pe un candidat cu P6-648 + P6-652 (heap-ul și rândul P-A) și orice întrebare nouă a centrului

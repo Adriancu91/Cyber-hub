@@ -1,0 +1,7 @@
+16 straturi, lot 6, R-3 true R-8 true: dupa Plan::new_tiles3 0.04 MiB; planul gata (tinut) 0.04 MiB; varful 0.15 MiB; cea mai mare alocare 0.06 MiB; dupa drop 0 o; (R-3 228 MiB, R-8 504 MiB in VRAM, doar cifre)
+16 straturi, lot 6, R-3 false R-8 false: dupa Plan::new_tiles3 0.04 MiB; planul gata (tinut) 0.04 MiB; varful 0.15 MiB; cea mai mare alocare 0.06 MiB; dupa drop 0 o; (R-3 0 MiB, R-8 0 MiB in VRAM, doar cifre)
+12 straturi, lot 6, R-3 true R-8 true: dupa Plan::new_tiles3 0.04 MiB; planul gata (tinut) 0.04 MiB; varful 0.15 MiB; cea mai mare alocare 0.06 MiB; dupa drop 0 o; (R-3 228 MiB, R-8 378 MiB in VRAM, doar cifre)
+12 straturi, lot 6, R-3 false R-8 false: dupa Plan::new_tiles3 0.04 MiB; planul gata (tinut) 0.04 MiB; varful 0.15 MiB; cea mai mare alocare 0.06 MiB; dupa drop 0 o; (R-3 0 MiB, R-8 0 MiB in VRAM, doar cifre)
+16 straturi, lot 3, R-3 true R-8 true: dupa Plan::new_tiles3 0.03 MiB; planul gata (tinut) 0.03 MiB; varful 0.14 MiB; cea mai mare alocare 0.06 MiB; dupa drop 0 o; (R-3 114 MiB, R-8 252 MiB in VRAM, doar cifre)
+16 straturi, lot 3, R-3 false R-8 false: dupa Plan::new_tiles3 0.03 MiB; planul gata (tinut) 0.03 MiB; varful 0.14 MiB; cea mai mare alocare 0.06 MiB; dupa drop 0 o; (R-3 0 MiB, R-8 0 MiB in VRAM, doar cifre)
+bucati 16 straturi lot 6 K 4: planul tinut 0.02 MiB (cu x0 0.01 MiB), varful 0.17 MiB
