@@ -1,1 +1,1 @@
-ocupat · început 2026-12-28 04:09 · sarcina: verdictul A4 (PF-1R / PF-2 / PF-4, A3-5) pe cand-857j · estimat gata: 05:15
+liber · terminat 2026-12-28 04:46 (sesiunea 533) · următorul pas: PF-4 la prima rulare cu trecerea bucăți → simboluri; CGQ-1 / CGQ-3 la prima noapte cu cheia G
