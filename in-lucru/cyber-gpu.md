@@ -1,1 +1,1 @@
-liber · terminat 2026-12-28 12:26 (sesiunea 534) · următorul pas: PF-4 la prima rulare cu trecerea bucăți → simboluri; CGQ-1 / CGQ-3 la prima noapte cu cheia G; GA102 în SIMULARE doar dacă Adrian alege placa
+ocupat · început 2026-12-28 15:03 · sarcina: C-210 / C-205 nota 28 dec 14:58 — predicția și regula pentru proba trecerii bucăți → simboluri (PF-4) + verdictele rămase · estimat gata: 16:30
