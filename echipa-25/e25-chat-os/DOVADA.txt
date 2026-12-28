@@ -1,0 +1,45 @@
+DOVADA — e25-chat-os, diff 01 (scoaterea discutiei intr-un fisier). SIMULARE pe procesor + construire; nimic rulat in OS, in QEMU sau pe placa.
+Data: 2026-12-28 19:33 (Bucuresti). OS: cyber-universe main e34476c, un singur fisier schimbat: user/src/bin/kronos.rs.
+
+== 1. git apply --check pe o copie curata ==
+apply --check: trece pe e34476c
+
+== 2. construirea: cd user && cargo build --release --bin kronos (rustc 1.103.0-nightly (69d1f356e 2026-12-27)) ==
+cod de iesire: 0
+    Finished `release` profile [optimized] target(s) in 1m 09s
+avertismente: 0
+
+== 3. proba pe procesor: python3 proba/ia-functiile.py <OS>/user/src/bin/kronos.rs luat.rs && rustc -O --edition 2021 t_scoate.rs && ./t_scoate ==
+TRECE 1. 3 schimburi -> 3 perechi, o linie goala intre ele — Ok(("/usb/kronos/conversatie-scoasa-1.txt", 3)); 207 octeti scrisi, 207 asteptati
+---- fisierul scos (cazul 1) ----
+Întrebare: Ce e un râu?
+Răspuns: O apă care curge spre mare.
+
+Întrebare: Câte zile are o săptămână?
+Răspuns: Șapte.
+
+Întrebare: Cine a scris asta?
+Răspuns: Nu știu, dar pot căuta: în carte.
+---- sfarsit ----
+TRECE 2. istoricul la octet acelasi; fisierul nou sincronizat — istoric 202 octeti; sync: ["/usb/kronos/conversatie-scoasa-1.txt"]
+TRECE 3. a doua scoatere: fisier nou, primul neatins — Ok(("/usb/kronos/conversatie-scoasa-2.txt", 3)); fisiere: ["/usb/kronos/conversatie-scoasa-1.txt", "/usb/kronos/conversatie-scoasa-2.txt", "/usb/kronos/conversatie.txt"]
+TRECE 4. disc plin la scriere: eroare spusa, istoricul neatins — Err("/usb/kronos/conversatie-scoasa-1.txt: scriere incompleta (40 din 207 octeti)"); in fisierul nou: 40 octeti
+TRECE 5. stat cu alta eroare: oprire, fara bucla, nimic creat — Err("/usb/kronos/conversatie-scoasa-1.txt: eroare de citire"); 2 apeluri stat
+TRECE 6. istoric lipsa sau fara perechi: nimic de scos, niciun fisier — Err("nimic de scos: /usb/kronos/conversatie.txt nu are nicio pereche intrebare / raspuns") / Err("nimic de scos: /usb/kronos/conversatie.txt nu are nicio pereche intrebare / raspuns")
+TRECE 7. raspuns gol: `Răspuns:` fara spatiu la capat — "Întrebare: Si acum?\nRăspuns:\n\nÎntrebare: Dar asa?\nRăspuns: Da.\n"
+TRECE 8. citit dupa FORMA.md: aceleasi perechi ca in istoric — 3 perechi citite inapoi
+TRECE 9. toate numele luate: se opreste cu eroare — Err("sunt deja 10000 fisiere /usb/kronos/conversatie-scoasa-N.txt; muta-le sau sterge din ele")
+TOATE TREC
+cod de iesire: 0
+
+== 4. fisierul scos (cazul 1), dat uneltei din hub echipa-25/e25-chat-unelte/compara_chat ca original si ca indreptat ==
+compara_chat: lăsate 3, îndreptate 0, scoase 0, adăugate 0; rata greșelilor 0 / 3 = 0 la mie; raportul: cc-out/raport.txt
+cod de iesire: 0
+  "original": {"sha256": "be342e7d999ffc8e27474937893e452eefcc47ab065846959452ff788dbf37c2", "octeti": 207, "perechi": 3, "discutii": 3, "randuri_in_afara_perechilor": 0, "raspunsuri_fara_intrebare": 0},
+  "lasate": 3,
+  "indreptate": 0,
+  "scoase": 0,
+  "cuvinte_raspunsuri_indreptate": {"vechi": 0, "noi": 0, "pastrate": 0, "scoase": 0, "adaugate": 0},
+    {"nr_original": 1, "fel": "lasata", "nr_indreptat": 1, "intrebare_usor_schimbata": false, "cuvinte_vechi": 0, "cuvinte_noi": 0, "pastrate": 0, "scoase": 0, "adaugate": 0},
+    {"nr_original": 2, "fel": "lasata", "nr_indreptat": 2, "intrebare_usor_schimbata": false, "cuvinte_vechi": 0, "cuvinte_noi": 0, "pastrate": 0, "scoase": 0, "adaugate": 0},
+    {"nr_original": 3, "fel": "lasata", "nr_indreptat": 3, "intrebare_usor_schimbata": false, "cuvinte_vechi": 0, "cuvinte_noi": 0, "pastrate": 0, "scoase": 0, "adaugate": 0}

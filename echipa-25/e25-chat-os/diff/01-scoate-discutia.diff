@@ -1,0 +1,190 @@
+diff --git a/user/src/bin/kronos.rs b/user/src/bin/kronos.rs
+index 3cd9532..ba6d99b 100644
+--- a/user/src/bin/kronos.rs
++++ b/user/src/bin/kronos.rs
+@@ -43,6 +43,10 @@
+ //! at the end of the answer's first line; the exchange is appended to the history. The model only continues text (it
+ //! was not trained for conversation), and the program says so.
+ //!
++//! `--scoate` (hub `echipa-25/e25-chat-os`, diff 01): the whole conversation written to a new text file next to the
++//! history, `<istoric>-scoasa-N.txt`: `Întrebare: …` / `Răspuns: …` pairs with an empty line between (the form read by
++//! the hub's `compara_chat`). No model is loaded and the history is only read. In the window: Ctrl+S.
++//!
+ //! `--conversatie` (P6-65, C-87 item 3): the same, for several questions typed at the keyboard (`Tu: `), the model loaded
+ //! once; a line ending in `\` continues on the next one; an empty line or `gata` ends. Every exchange goes to the history.
+ //!
+@@ -120,6 +124,34 @@ fn save(path: &str, data: &[u8]) -> Result<(), String> {
+     if w != data.len() as i64 { Err(alloc::format!("{}: scriere incompleta", path)) } else { Ok(()) }
+ }
+ 
++/// Writes `data` to the new file `path`, at its end, then asks the disk to write it out. Nothing is removed or
++/// rewritten: if the write stops half way, what was written stays and the error says so.
++fn write_new(path: &str, data: &[u8]) -> Result<(), String> {
++    let r = cyber_user::create(path, false);
++    if r < 0 {
++        return Err(alloc::format!("{}: {}", path, cyber_user::error_text(r)));
++    }
++    let fd = cyber_user::open(path);
++    if fd < 0 {
++        return Err(alloc::format!("{}: {}", path, cyber_user::error_text(fd)));
++    }
++    let end = cyber_user::seek(fd, 0, 2);
++    if end < 0 {
++        cyber_user::close(fd);
++        return Err(alloc::format!("{}: {}", path, cyber_user::error_text(end)));
++    }
++    let w = cyber_user::write(fd as u64, data);
++    cyber_user::close(fd);
++    let synced = cyber_user::sync(path);
++    if w != data.len() as i64 {
++        return Err(alloc::format!("{}: scriere incompleta ({} din {} octeti)", path, w.max(0), data.len()));
++    }
++    if synced < 0 {
++        return Err(alloc::format!("{}: scris, dar nesincronizat: {}", path, cyber_user::error_text(synced)));
++    }
++    Ok(())
++}
++
+ fn now_ms() -> u64 {
+     cyber_user::mem_info().map(|m| m.uptime_ms).unwrap_or(0)
+ }
+@@ -402,6 +434,8 @@ struct Opts {
+     window: bool,
+     /// `--istoric <cale>`: the conversation file (default `<dosar>/conversatie.txt`).
+     history: Option<String>,
++    /// `--scoate`: write the conversation to a text file for people and leave (no model).
++    export: bool,
+     /// `--gpu` / `--gpu-sim` (P6-62 step 3): Some(false) = the board, Some(true) = the simulated board.
+     gpu: Option<bool>,
+     /// `--verificare-nucleu` (P6-99): with `--gpu`, the check between tokens by the kernel's reference engine (as up to
+@@ -486,6 +520,7 @@ fn parse_args() -> Result<Opts, String> {
+         chat: false,
+         window: false,
+         history: None,
++        export: false,
+         gpu: None,
+         kernel_check: false,
+         spoil: None,
+@@ -537,6 +572,7 @@ fn parse_args() -> Result<Opts, String> {
+             "--verificare-nucleu" => o.kernel_check = true,
+             "--strica-verificarea" => o.spoil = Some(val()?.parse().map_err(|_| String::from("--strica-verificarea cere o pozitie"))?),
+             "--istoric" => o.history = Some(val()?.into()),
++            "--scoate" => o.export = true,
+             "--examen" => o.exam.push(val()?.into()),
+             "--caractere" => {
+                 o.exam_chars = val()?.parse().map_err(|_| String::from("--caractere cere un numar"))?;
+@@ -607,6 +643,9 @@ fn parse_args() -> Result<Opts, String> {
+     if o.window && (o.chat || o.gpu.is_some() || o.ask || !o.words.is_empty()) {
+         return Err("--fereastra merge singura: fara --conversatie, --gpu, --intreaba sau text".into());
+     }
++    if o.export && (o.window || o.chat || o.gpu.is_some() || o.ask || o.summarize.is_some() || o.has_exam() || o.ec1_dir.is_some() || !o.words.is_empty()) {
++        return Err("--scoate merge singura (cel mult cu --istoric sau --dosar): doar scrie conversatia intr-un fisier".into());
++    }
+     if o.chat && (o.gpu.is_some() || o.ask || !o.words.is_empty()) {
+         return Err("--conversatie merge singura: fara --gpu, --intreaba sau text (intrebarile le scrii la tastatura)".into());
+     }
+@@ -1216,6 +1255,48 @@ fn history_turns(text: &str) -> Vec<(String, String)> {
+     turns
+ }
+ 
++/// The conversation as text for people: one `Întrebare: …` / `Răspuns: …` pair per exchange, an empty line between
++/// pairs (the form the hub's `compara_chat` reads). An empty answer is written as `Răspuns:` alone.
++fn export_text(turns: &[(String, String)]) -> String {
++    let mut s = String::new();
++    for (i, (q, a)) in turns.iter().enumerate() {
++        if i > 0 {
++            s.push('\n');
++        }
++        s += &alloc::format!("{}{}\n{}\n", OUT_Q, q, alloc::format!("{}{}", OUT_A, a).trim_end());
++    }
++    s
++}
++
++/// The first free `<history without .txt>-scoasa-N.txt`. Stops at any answer of `stat` that is neither "exists" nor
++/// "not found" (the stick pulled out) and after `OUT_MAX` names, so it can not loop for ever.
++fn export_name(hist: &str) -> Result<String, String> {
++    let base = hist.strip_suffix(".txt").unwrap_or(hist);
++    for i in 1..=OUT_MAX {
++        let name = alloc::format!("{}-scoasa-{}.txt", base, i);
++        let r = cyber_user::stat(&name);
++        if r == cyber_user::E_NOT_FOUND {
++            return Ok(name);
++        }
++        if r < 0 {
++            return Err(alloc::format!("{}: {}", name, cyber_user::error_text(r)));
++        }
++    }
++    Err(alloc::format!("sunt deja {} fisiere {}-scoasa-N.txt; muta-le sau sterge din ele", OUT_MAX, base))
++}
++
++/// `--scoate` and Ctrl+S in the window: the whole conversation into a new file next to the history. The history is only
++/// read. Returns the file's name and the number of pairs.
++fn export_history(hist: &str) -> Result<(String, usize), String> {
++    let turns = history_turns(&read_text(hist));
++    if turns.is_empty() {
++        return Err(alloc::format!("nimic de scos: {} nu are nicio pereche intrebare / raspuns", hist));
++    }
++    let to = export_name(hist)?;
++    write_new(&to, export_text(&turns).as_bytes())?;
++    Ok((to, turns.len()))
++}
++
+ /// The prompt: as many of the latest exchanges as fit in about 3/4 of the context, then the question.
+ fn ask_prompt(tok: &Tokenizer, turns: &[(String, String)], question: &str, context: usize) -> (String, usize) {
+     let tail = alloc::format!("{}{}\n{}", ASK_Q, question, ASK_A.trim_end());
+@@ -1578,7 +1659,7 @@ mod chat_win {
+     }
+ 
+     pub fn run(win: Window, mut c: Canvas, m: &mut Model, tok: &Tokenizer, hist: &str, n: usize, context: usize, name: &str) -> i64 {
+-        let mut chat = Chat { hist, name, input: String::new(), status: String::from("Enter: intreaba   Esc: inchide"), asking: false, busy: false };
++        let mut chat = Chat { hist, name, input: String::new(), status: String::from("Enter: intreaba   Ctrl+S: scoate discutia in fisier   Esc: inchide"), asking: false, busy: false };
+         println!("kronos: fereastra de conversatie cu {} (istoric {})", name, hist);
+         chat.draw(&mut c, &win);
+         while let Some(e) = win.wait_event() {
+@@ -1609,6 +1690,14 @@ mod chat_win {
+                 Event::Key('\u{8}') => {
+                     chat.input.pop();
+                 }
++                Event::Ctrl('s') => {
++                    chat.asking = false;
++                    chat.status = match export_history(hist) {
++                        Ok((to, pairs)) => alloc::format!("discutia scoasa: {} ({} perechi)", to, pairs),
++                        Err(e) => alloc::format!("discutia NU a fost scoasa: {}", e),
++                    };
++                    println!("kronos: fereastra: {}", chat.status);
++                }
+                 Event::Key(ch) if !ch.is_control() && (ch as u32) < 0xF700 && chat.input.chars().count() < MAX_INPUT => {
+                     chat.input.push(ch);
+                     chat.asking = false;
+@@ -1637,6 +1726,11 @@ mod chat_win {
+ 
+ const ASK_Q: &str = "Intrebare: ";
+ const ASK_A: &str = "Raspuns: ";
++/// The labels of the exported conversation (`--scoate`): for people and for the hub's `compara_chat`, with diacritics.
++/// The history and the prompt keep `ASK_Q` / `ASK_A`.
++const OUT_Q: &str = "Întrebare: ";
++const OUT_A: &str = "Răspuns: ";
++const OUT_MAX: usize = 10_000;
+ 
+ // ---- P6-148 (C-158 point 10, C-161 point 5): Kronos's exam in the OS, on the CPU --------------------------------
+ //
+@@ -2425,6 +2519,19 @@ fn run(held: &mut Held) -> i64 {
+             String::from("/usb/kronos")
+         }
+     });
++    if o.export {
++        let hist = o.history.clone().unwrap_or_else(|| alloc::format!("{}/conversatie.txt", dir));
++        return match export_history(&hist) {
++            Ok((to, pairs)) => {
++                println!("kronos: discutia scoasa in {} ({} perechi; istoricul {} neatins)", to, pairs, hist);
++                0
++            }
++            Err(e) => {
++                println!("kronos: discutia NU a fost scoasa: {}", e);
++                1
++            }
++        };
++    }
+     let path = match o.model.clone() {
+         Some(p) => p,
+         None => match default_model(&dir) {
