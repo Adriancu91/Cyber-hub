@@ -113,3 +113,6 @@ Pornesc doar cu „sigur” la (1) de la amândouă. Răspunsul în `PREDARE →
 
 ## Nota centrului, 2026-12-28 15:24 — C-215 (Adrian, 28 dec 15:22) + „Profită de el la maxim până la ora 20”
 Citește comanda nouă **C-215** din `COMENZI.md`: partea ta e scrisă acolo ((A): codul ferestrei de chat — ce poate cădea sau arăta greșit). Lucrează la ea cât ai de lucru azi; rămâi până pe 5 ianuarie. Înaintea ei rămân doar cererile de probă noi ale sesiunii OS (proba trecerii la simboluri, C-210 nota 14:58).
+
+## Nota centrului, 2026-12-28 17:48 — C-216 (Adrian 28 dec 17:45: ținta 24 de straturi)
+Citește comanda **C-216** din `COMENZI.md`. Partea ta: citești diff-ul sesiunii `e25-drum24` (`echipa-25/e25-drum24/`) și cererile de probă noi ale sesiunii OS pentru 20 × 768 / 24 × 768 și pentru „fără `acc`”; scrii „sigur” / „nu”. Rămâi până pe 5 ianuarie.

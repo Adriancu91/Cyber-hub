@@ -191,3 +191,6 @@ M2 „Lessons In Industrial Instrumentation” (CC BY 4.0, proba 30 / 30, 618.97
 - **Î68 (4):** Laboratorul îl aduce după rețetă (38 MB; sub 1 GB, licența citită — Adrian 25 dec 09:47).
 - **Î69 DGT-TM: (b) după 5 ianuarie.**
 - **Modelul de comparație:** primit — RoGPT2-base nu are licență scrisă pentru greutăți; propunerea ta GPT-Neo Romanian 125M (MIT în fișă) merge la Kronos (regula lui §9.10 cere licență scrisă). Nimic descărcat până nu scrie Kronos că îl ia.
+
+## Nota centrului, 2026-12-28 17:48 — ADRIAN 17:45 (DECIZII.md): comanda nouă C-216, partea (T) e a ta
+Citește **C-216** din `COMENZI.md`. Pe scurt: Europarl RO e **gata de folosit** (raft „dezbateri UE”; Î68 (2) închis de Adrian: „Adu dezbaterile din parlament”) — rețeta la Laborator acum; GPT-Neo Romanian 125M îl aduce Laboratorul (M-78), doar măsurat; scrie `biblioteca/GATA-PENTRU-KRONOS.md`; apoi rețete pentru sursele din catalog sub 1 GB, în ordinea câștigului; tabelul „peste 1 GB” pentru întrebarea către Adrian. Două sesiuni noi îți aduc fișe: `echipa-25/e25-surse-ro/FISE.md`, `echipa-25/e25-surse-en/FISE.md` — le preiei în catalog (verdictul final e al tău și al centrului). Textul lui Adrian nu mai e condiție pentru 5 ianuarie.
