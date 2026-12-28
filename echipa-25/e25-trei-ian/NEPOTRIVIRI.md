@@ -1,0 +1,60 @@
+# NEPOTRIVIRI — locuri unde două fișiere spun lucruri diferite despre același punct
+
+Scris de `e25-trei-ian`, 28 dec 2026, 19:19–19:30. Doar citire; hub-ul la `43fc5d5ae`, depozitul Kronos la `4b1680c`.
+Cele mai multe sunt **fișiere rămase în urmă** (scrise înaintea unei vești mai noi), nu greșeli. La fiecare: ambele căi, care pare mai nou și ce ar fi de îndreptat. Nu am schimbat niciun fișier al altcuiva.
+
+## Cele care ating pagina pentru Adrian
+1. **Trecerea între cele două faze, la 16 straturi.**
+   - `centru/PENTRU-ADRIAN-3-IAN.md` r. 24 (ciorna de la 15:58): „nu încă pe placă — proba e cerută”.
+   - `rezultate/2026-12-28-workstation-pf4/REZULTAT.md` r. 3 și `centru/PLAN-5-IANUARIE.md` r. 48 (19:10): proba a rulat pe placă, toate cifrele prezise s-au ținut; verdictul îl scrie Cyber-GPU.
+   - Mai nou: rezultatul. De îndreptat rândul din pagina lui Adrian (după verdict).
+2. **Textul lui Adrian.**
+   - `centru/PENTRU-ADRIAN-3-IAN.md` r. 32: „niciun fișier primit încă”.
+   - `DECIZII.md` r. 212 (18:38) și `biblioteca/COADA.md` r. 205: Adrian a trimis șase cărți scurte; 20 de capitole primite (la învățare 8.734 de cuvinte, deoparte 1.370), pe raftul separat `adrian-carti`, cu eticheta că au trecut printr-un AI pentru capitole și gramatică.
+   - Mai nou: hotărârea de la 18:38. Raftul `adrian` (text neatins de niciun AI) e într-adevăr gol — de spus limpede care raft.
+3. **Dezbaterile Parlamentului European: e întrebare pentru Adrian sau e hotărât?**
+   - `centru/PENTRU-ADRIAN-3-IAN.md` r. 37 (17:11): „Întrebarea pentru Adrian: intră în învățarea lui Kronos sau rămâne deoparte?”
+   - `biblioteca/GATA-PENTRU-KRONOS.md` r. 50 și `stare/biblioteca.md` r. 5: întrebarea Î68 e „închisă” cu vorba lui Adrian de la 17:45, „Adu dezbaterile din parlament” (`DECIZII.md` r. 208); biblioteca propune „intră”.
+   - De lămurit de centru: „adu” înseamnă și „intră în învățare”? Dacă da, întrebarea iese din pagina lui Adrian.
+4. **Modelul românesc de comparație.**
+   - Ciorna Kronos, `plan/ciorna_preinregistrare_linia_noua.md` r. 92 (titlul §9) și r. 146: „RoGPT2-base”; `centru/PENTRU-ADRIAN-3-IAN.md` r. 35: tot RoGPT2-base.
+   - `centru/PENTRU-ADRIAN-3-IAN.md` r. 39 și `stare/kronos.md` r. 12: GPT-Neo Romanian 125M (licență MIT), cu „da”-ul lui Kronos; Adrian: „Adu GPT NEO ROMANIAN” (`DECIZII.md` r. 208).
+   - Ciorna lui Kronos îngăduie alt model (r. 132–138), dar numele vechi a rămas în titlu și la alegerea 2. De îndreptat numele, fără nicio cifră.
+5. **Câte greutăți are modelul de 16 straturi.**
+   - Ciorna Kronos r. 14: „~126,44 milioane de parametri (~505,8 MB)”.
+   - Raportul de pe placă, `rezultate/os-automat/2026-12-28/ciclu-auto-20261228-1909-randuri-513.txt` r. 203: „126383616 greutati” (126,38 milioane).
+   - `centru/PENTRU-ADRIAN-3-IAN.md` r. 7 spune „~126 de milioane” (se potrivește cu amândouă). Diferența e mică (~0,06 milioane), dar ciorna devine regulă: de pus cifra de pe placă sau de spus de unde vine cealaltă.
+6. **Pornirea rapidă: la ce mărime e cifra.**
+   - `centru/PENTRU-ADRIAN-3-IAN.md` r. 22: „46 ms în loc de 66 s”.
+   - `rezultate/2026-12-27-workstation-zq/REZULTAT.md` r. 12 și r. 18: 0,046 s față de 65,9 s **măsurat la 12 straturi**; la 16 straturi câștigul e „~85 s socotit”, nu măsurat. `centru/PLAN-5-IANUARIE.md` r. 8 scrie „~66–85 s”.
+   - Nu se contrazic, dar pe pagina lui Adrian cifra stă lângă modelul de 16 straturi: de spus „măsurat la modelul de 12”.
+7. **Câte alegeri are Adrian de făcut.**
+   - `centru/PENTRU-ADRIAN-3-IAN.md` r. 5–9 și r. 11–16: patru alegeri + acordul pentru scrierea peste punctul 117.064.
+   - Ciorna Kronos §6 (r. 68–77): șapte, a–g. Lipsesc de pe pagină: **f** (cât de strictă e a doua pază a examenului de conversație: trei variante, Kronos o recomandă pe a doua) și **g** (rafturile noi: da / nu pe fiecare). `stare/kronos.md` r. 38 mai cere și răspunsul la textul din web FineWeb-2.
+   - De hotărât de centru: ajung f, g și FineWeb-2 la Adrian sau le închide centrul.
+
+## Ora de închidere și reviziile
+8. **Când se închide Echipa 25.**
+   - `ACUM.md` r. 21 și `centru/PLAN-5-IANUARIE.md` r. 38: luni 28 dec, **19:30**.
+   - `echipa-25/REGULI.md` r. 3 și r. 6, `DECIZII.md` r. 40: **20:00**.
+9. **Reviziile după 28 dec.**
+   - `centru/PLAN-5-IANUARIE.md` r. 38 și `stare/e25-revizie-motor.md` r. 2: cele două revizii rămân până pe 5 ianuarie.
+   - `echipa-25/REGULI.md` r. 6 (regula 1 de pornire): după 28 dec, 20:00, orice sesiune a echipei scrie „închis” și se oprește — fără excepție scrisă. `stare/e25-revizie-os.md` r. 16: „Echipa se închide azi la 20:00”.
+   - Dacă reviziile pornesc după 20:00 și urmează regula literă cu literă, se închid singure. Planul spune că fără ele nu pornesc probe. **De lămurit de centru înainte de 20:00 sau la prima lor pornire.**
+
+## Fișiere rămase în urmă
+10. **`ACUM.md` e din 27 dec, 14:18** (r. 3). Trei rânduri nu mai sunt adevărate:
+    - r. 24: stick `cand-857g` ↔ `centru/PREDARE.md` r. 79: stick `cand-857q`;
+    - r. 11: discuțiile Wikipediei române „se pot lua doar în 1–6 ianuarie” ↔ `DECIZII.md` r. 203: fereastra aceea „era greșită”, s-a adus exportul din 1 decembrie;
+    - r. 19: „Gutenberg științe ~72 mil. vine” ↔ `biblioteca/GATA-PENTRU-KRONOS.md` r. 37: 83.384.904 de cuvinte, gata.
+11. **`stare/laborator-tuf.md` e din 24 dec, 17:50** (r. 3). La r. 7 scrie că în biblioteca de pe TUF nu e „nimic adus până la o rețetă verificată de centru” ↔ `biblioteca/GATA-PENTRU-KRONOS.md` r. 3–4 și r. 22–37: 15 rafturi aduse și măsurate pe TUF, cu sumele Laboratorului (27–28 dec). Starea Laboratorului nu arată munca din ultimele patru zile.
+12. **Candidatul nopții.** Ciorna Kronos r. 19: „azi `cand-857m`” ↔ `centru/PREDARE.md` r. 79: pe stick e `cand-857q` (cu reparațiile de după). De pus numele candidatului abia la pornire.
+13. **Ce a rămas din proba A3.** `centru/PLAN-5-IANUARIE.md` r. 16 și `rezultate/2026-12-27-workstation-a3/REZULTAT.md` r. 25–26: rămân „poarta la limită” (marja 360 MiB) și trecerea „doar în QEMU” ↔ `rezultate/2026-12-28-workstation-a4/REZULTAT.md` r. 9 („INCAPE, marja 3.631 MiB”) și `rezultate/2026-12-28-workstation-pf4/REZULTAT.md` r. 10–11 (trecerea pe placă, marja 1.035 MiB). Rândul 16 al planului e depășit de rândul 48 al aceluiași plan.
+
+## Aceeași cifră, spusă în două feluri (nu sunt greșeli)
+14. **Româna „gata” în bibliotecă:** `biblioteca/GATA-PENTRU-KRONOS.md` r. 13 → 38.063.552 (ce se propune să intre); r. 43 → 38.171.584 (cu „știrile vechi”, puse deoparte). `stare/kronos.md` r. 14 scrie „38,2 mil.”, `stare/biblioteca.md` r. 6 „38,06 mil.”, pagina lui Adrian „~38”. De ales una pentru pagină: cea propusă, 38,06.
+15. **Poarta de încăpere la 16 straturi** are trei cifre după fază și candidat: 360 MiB (A3, candidat vechi), 3.631 MiB (pe bucăți), 1.035 MiB (pe simboluri). Pe pagina lui Adrian ajunge una singură, în cuvinte: „încape, cu rezervă”.
+
+## Ce n-am putut verifica
+- N-am deschis depozitele OS și Cyber-GPU (sarcina nu le cere): „unit în `main`”, „candidat”, „verde” sunt luate din fișierele de stare, nu din cod.
+- N-am citit toate cele 27 de stări rând cu rând: am citit întregi `kronos`, `examene`, `biblioteca`, `laborator-tuf`, cele două revizii, `e25-pachete` și începutul `cyber-universe` și `cyber-gpu`. Pot fi nepotriviri și în rest.
