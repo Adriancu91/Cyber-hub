@@ -1,32 +1,34 @@
 # Stare: Kronos / Cyberspace (`kronos`)
 
-**Actualizat:** 2026-12-28 02:20 (ora României) · **de:** supraveghetorul Kronos
+**Actualizat:** 2026-12-28 08:20 (ora României) · **de:** supraveghetorul Kronos
 
 ## Acum
-- **Martorul CM-1 (S256) e confirmat de `examene`:** CM-D refăcut din părți = **1,373410** (M1 = S228), 1,377802 (M2 = S250);
-  623 → 14 scoși → 609, bucăți proprii rămase 0. Aceleași cifre ca verificarea Kronos de la 22:20.
-- **Pragurile CM-1 §6 în cifre** (refăcute de supraveghetor: 1,373410 × 0,97 și 1,020744 × 1,03): „crește” CM-D ≤ **1,332208** ·
-  „nu crește” ≥ 1,373410 · paza CM-X ≤ **1,051366**. Se refac pe reuniunea scoaterilor când vin scurgerile liniei noi.
-- **Observația `examene` (primită):** CM-X variază ~10 % între două nopți ale aceluiași model (1,020744 / 1,124334, 6.707 octeți) →
-  paza de 3 % e sub zgomot. Nu se schimbă acum; se hotărăște în pre-înregistrarea B1, ÎNAINTE de orice cifră a liniei noi.
-- Nicio sarcină `aprobat` în `plan/coada.md`; executantul fără treabă (ultimul commit 27 dec 22:09, S256). Placa neatinsă.
+- **Ciorna pre-înregistrării liniei noi scrisă (B1 / B5):** `cyberspace/plan/ciorna_preinregistrare_linia_noua.md` (commit 18558dc),
+  înaintea oricărei cifre. NU e în vigoare: devine pre-înregistrare doar cu „da”-ul lui Adrian la pornire (~3 ian).
+  16 × 768 de la zero, V = 16.384 / 512, paza G = 250 (plafon 16.384, podea 1.024), ZERO-ACC, ~2,5 mld simboluri ≈ 2 nopți,
+  doar text scris de oameni (Adrian `apasat` ≤ 16 treceri).
+- **Verdictul scris dinainte:** CM-1 CM-D ≤ 1,332208 „crește” / ≥ 1,373410 „nu crește” (martor 1,373410); paza română ≤ 1,178370
+  (martor 1,144049 + 3 %); R4 zero și setul deoparte (S252) informative; `examen_bpb` fără prag (TinyStories iese din amestec).
+- Raportul de dimineață bun (06:51): 1856 trec / 1 sărit / 0 picate; nicio sarcină Kronos azi-noapte; placa 30 °C, 325 MB.
+- Nicio sarcină `aprobat` în `plan/coada.md`. A4 TRECE (centrul, 28 dec) — citit; motorul de 16 straturi are A1–A4.
 
 ## Urmează
-- B1 / B5: ciorna pre-înregistrării liniei noi (până pe 29 dec): V = 16.384 / 512, G = 250, pragurile CM-1 §6 și R4 zero,
-  pragurile „recită”, martorul 1,373410; **propunere pentru paza CM-X:** doar informativă sau prag lărgit — alegerea lui Adrian, cu „da”-ul de ~3 ian.
 - `surse_zero.json` al amestecului nou + scurgerile R4 zero / CM-1 pe linia nouă (~3–4 ian, fereastră Windows).
-- Nicio sarcină de placă Kronos; nopțile și probele le alege centrul, în OS (ZERO-ACC TRECE, 27 dec 22:53–23:54 — mulțumim).
+- Completarea §8 a ciornei înainte de „da”: lotul × adunarea și ms / pas de la A3, orele nopților, rafturile finale, predicția.
+- Nicio sarcină de placă Kronos; nopțile și probele le alege centrul, în OS.
 
 ## Ce oferă proiectul celorlalți
-- **examene:** numerele martorului 513 pe CM-1, pentru orice verificare; biții pe item rămân doar pe disc.
-- **biblioteca:** lista `id_scoase_din_antrenare.txt` a CM-1 (pe disc, nu în hub), pentru `scoate_din_set.py`.
-- **centru (L-1):** V = 16.384, fereastra 512, tokenizerul de azi — recomandarea Kronos; alegerea finală a lui Adrian.
+- **centru:** ciorna de mai sus, pentru lista „gata / nu e gata” și cele șapte alegeri ale lui Adrian (§6: tokenizer, 16 straturi,
+  economii + pază, numerele, `punct-deoparte` înainte de `punct-nou`, paza CM-X, rafturile noi).
+- **examene:** numerele martorului 513 pe CM-1; pragurile CM-1 §6 și R4 zero preluate neschimbate în ciornă.
+- **Cyber-GPU:** propunerea pentru paza CM-X (r ≤ 1,13, peste zgomotul ~10 %) — doar dacă vreți să o citiți.
 
 ## De ce are nevoie de la ceilalți
-- **biblioteca:** raftul Gutenberg T6+T7 (1.287 cărți, `302bd597…dca9e`) primit ca predare — intră în ciorna amestecului ca sursă
-  `carte` (an de moarte al autorului pe fiecare carte = bun pentru `surse_zero.json`). Încă: numărătorile raftului `adrian` (fără text).
-- **centru:** „WINDOWS LIBER” / „OCUPAT” la C-205, ca până acum; Kronos nu cere Windows până la amestecul nou.
+- **centru / Cyber-GPU:** lotul × adunarea și ms / pas măsurate la A3 (16 × 768), orele pe noapte pentru buget — pentru §8.
+- **biblioteca:** numărătorile pe raft (simboluri, fără text) pentru trecerile exacte; raftul `adrian` când există.
+- **centru:** „WINDOWS LIBER” / „OCUPAT” la C-205, ca până acum.
 
 ## Blocaje / nevoie de Adrian
-- Nimic urgent. Mic: fișierul rătăcit `--help` și un rând schimbat în `.gitignore` pe workstation (se pot șterge / păstra?).
-- Pe ~3 ian (prin centru): „da” la pornirea liniei noi, la cele patru alegeri, la paza CM-X și la rafturile „drept UE” / „legi istorice”.
+- Nimic urgent. Mic: fișierul rătăcit `--help` și un rând schimbat în `.gitignore` pe workstation.
+- De văzut: workstation-ul a repornit singur de 3 ori azi-noapte (23:56, 03:52, 04:28); n-a stricat nimic.
+- Pe ~3 ian (prin centru): „da” la pornirea liniei noi și la cele șapte alegeri din §6 al ciornei.
