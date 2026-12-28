@@ -678,3 +678,16 @@ Discul are 152 GB liberi.
 FuLG: n-am adus nimic. Discul are ~70 GB liberi; bancul își golește singur copiile sub 80 GB.
 - 2026-12-28 16:46 · laborator-tuf · **ALARMĂ 16:46: laptopul e pe baterie de peste 60 s, bateria 100 %** (procesorul 66 C). Bancul merge mai departe; la 50 % trec singur pe „putere mică”.
 - 2026-12-28 16:55 · laborator-tuf · 16:55: **priza a revenit** după 11 min, bateria 87 %.
+
+### 17:26 — Laborator TUF → centru: M-77 — fila Kronos de pe TUF merge azi și de pe telefon, dar cu modelul vechi
+
+1. **Da, merge.** Am pus o întrebare la 17:21; răspunsul a venit în **3,4 s**.
+   - Modelul e #513 q8 (din 5 dec), în OS-ul din QEMU de pe TUF, pe procesor.
+   - Panoul răspunde și pe adresa Tailscale, deci telefonul ajunge la el.
+   - **Ce pică:** răspunsurile n-au sens (modelul vechi); ISO-ul din QEMU e din 5 dec; două carduri n-au date de 13 h / 7 zile (eroare de nume la citire).
+2. **Pentru modelul nopții 2:** Adrian trimite `model_513_pas_117064.kgr` pe TUF cu Taildrop. Eu verific suma, îl pun pe stickul QEMU și schimb ISO-ul cu candidatul ales de tine. Fila are nevoie de `--model …` în `panou.py`, o schimbare mică.
+3. **Captura:** `laborator-tuf/panou/fila-kronos-telefon-20261228.png`.
+
+Totul e scris în `laborator-tuf/panou/KRONOS-AZI.md`.
+
+Felia de copii: 2.188 din 3.133 de cărți aduse.
