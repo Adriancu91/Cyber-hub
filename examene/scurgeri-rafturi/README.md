@@ -6,7 +6,7 @@ textul din învățare, nu itemul.** Aici doar: ce examen se verifică față de
 orice cifră) și unde stau sumele azi. Nimic din texte în hub.
 
 ## Unealta
-`scurgeri_raft.py` (doar Python standard, merge pe TUF lângă rafturi; 8 teste OK, unul arată că dă **aceleași** cifre și id-uri
+`scurgeri_raft.py` (doar Python standard, merge pe TUF lângă rafturi; sr-1.1: 10 teste OK, unul arată că dă **aceleași** cifre și id-uri
 ca `conversatie-mica/program/scoate_din_set.py` la CM-1). Două căutări, fiecare cu regula ei deja scrisă: `caractere50`
 (R4 / CM-1: bucăți de 50 de caractere, formulele din ≥ 3 itemi nu se numără) și `cuvinte6` (lista lui Adrian: 6 cuvinte la
 rând, întrebările scurte întregi, fără formule). Ieșirea: numere + id-urile itemilor atinși + (cu `--ids-scoase`) id-urile
@@ -15,18 +15,48 @@ rând, întrebările scurte întregi, fără formule). Ieșirea: numere + id-uri
 ## Tabelul (raft nou × examen ținut deoparte)
 | raftul nou (C-216) | sumele azi | examenul de verificat | unde / cine | comanda | aștept (scris acum) |
 |---|---|---|---|---|---|
-| **dezbateri UE** (Europarl RO 2007–2011) | „doar sumele lipsesc” (`biblioteca/GATA-PENTRU-KRONOS.md` §2) | CM-1 (623 de itemi) | TUF, Laboratorul, la sumele raftului (`itemi_cm.jsonl` e îngăduit pe TUF ca fișier de lucru) | `--examen itemi_cm.jsonl --fel cm --metoda caractere50 --raft <europarl>.jsonl --nume-raft dezbateri-ue` | **0** itemi atinși (CM = Oracol, Cafenea, XQuAD: altă lume) |
+| **dezbateri UE** (Europarl RO 2007–2011) | **MĂSURAT 19:25:** `ep/texte.jsonl` `b5546d97…a782` (= rețeta; 1.238 texte) | CM-1 (623 de itemi) | TUF, Laboratorul, la sumele raftului (`itemi_cm.jsonl` e îngăduit pe TUF ca fișier de lucru) | `--examen itemi_cm.jsonl --fel cm --metoda caractere50 --raft <europarl>.jsonl --nume-raft dezbateri-ue` | **0** itemi atinși (CM = Oracol, Cafenea, XQuAD: altă lume) |
 | | | R4 2026 | workstation, Kronos: raftul trecut în `surse_zero.json` | `scurgeri_zero.py` (neschimbat) | 0 (ani diferiți; regula zero nu scoate anul din formule) |
 | | | textul de probă §9 (sursa A = dezbaterile PE 2024–2026) | la construirea lui, înaintea fixării | `--fel text --metoda caractere50` | **multe formule de ședință** („Domnule președinte, …”): documentele scurte cu ele pot ieși; numărul se scrie înainte de fixare (`masurare-ro/RISCURI.md` 2) |
-| **DGT-TM 2012** (drept UE, traducere) | pe drum (aducere + unealtă Rust) | CM-1; R4 | ca mai sus | ca mai sus | 0; 0 |
-| **discuțiile articolelor Wikipediei RO** (spațiul 1, până în 2022; Î71) | aduse pe TUF (M-76: 1.038.668.976 o., `SHA256SUMS` OK), deoparte | **CM-1, mai ales CM-O / CM-C** (firele Oracolului și Cafenelei pot fi mutate sau citate în discuțiile articolelor) | TUF, Laboratorul, pe ieșirea v2 a rețetei (după Î71) | ca la Europarl, `--nume-raft discutii-articole-ro` | **câțiva** itemi atinși, ≤ 10 din 623 (mutări de fire); toate înregistrările atinse se scot din raft |
+| **DGT-TM 2012** (drept UE, traducere) | **MĂSURAT 19:41:** `tm/texte.jsonl` `30d8f9cd…35c6` (2.526 acte) | CM-1; R4 | ca mai sus | ca mai sus | 0; 0 |
+| **discuțiile articolelor Wikipediei RO** (spațiul 1, până în 2022; Î71) | **v2 MĂSURAT 19:30:** `fire-v2/fire.jsonl` `35af1d67…becb` (5.436 fire), deoparte | **CM-1, mai ales CM-O / CM-C** (firele Oracolului și Cafenelei pot fi mutate sau citate în discuțiile articolelor) | TUF, Laboratorul, pe ieșirea v2 a rețetei (după Î71) | ca la Europarl, `--nume-raft discutii-articole-ro` | **câțiva** itemi atinși, ≤ 10 din 623 (mutări de fire); toate înregistrările atinse se scot din raft |
 | | | EC-1 (Kronos) | workstation, filtrul Kronos (`unelte/scurgeri_examen.py`) | al lui Kronos | 0 la EC-1 răspunsuri (EC-1 vine din altă parte) |
-| **`adrian-carti`** (20 de capitole, 10.104 cuvinte; M-81) | primite pe TUF (M-81, 18:44) | CM-1; R4; **`lista-adrian-01`** (când există) | TUF | CM-1 ca mai sus; lista: `--examen lista-adrian-01.txt --fel lista --metoda cuvinte6 --raft <adrian-carti>.jsonl` | CM-1: 0; R4: 0; lista: **nu știu** — le scrie același om; e raftul cel mai de păzit |
+| **`adrian-carti`** (20 de capitole, 10.104 cuvinte; M-81) | `invatare.jsonl` `0b1f462c…c516` (M-81, 18:44) | CM-1; R4; **`lista-adrian-01`** (când există) | TUF | CM-1 ca mai sus; lista: `--examen lista-adrian-01.txt --fel lista --metoda cuvinte6 --raft <adrian-carti>.jsonl` | CM-1: 0; R4: 0; lista: **nu știu** — le scrie același om; e raftul cel mai de păzit |
 | Wikibooks EN / Simple English Wikipedia / Wikiversity EN / Wikivoyage EN (C-216 (T) 3) | rețete în lucru | **PLAN-1** (rețetele din Wikibooks Cookbook), **CTX-1** (Belebele = FLORES, articole din Wikivoyage / Wikinews EN) | workstation / TUF | `--fel prompt-raspuns` pe itemii PLAN-1 / CTX-1 | **da, se ating**: Kronos le-a pus deja deoparte (C-216, rezultatul lui de la 18:30) — cifra o scrie el la amestec |
 
 **Pe măsură ce apar sumele:** Laboratorul rulează rândul raftului (minute), pune numerele (doar JSON-ul, fără `--ids-scoase`
 în hub dacă id-urile ar avea nume de oameni) în `laborator-tuf/biblioteca/<raft>/`, iar eu verific la prima mea pornire că
 cifrele sunt în așteptarea de mai sus; dacă nu, scriu de ce, fără să schimb regula.
+
+## Rularea dintr-o comandă (sr-1.1 + `ruleaza_plan.py`, 28 dec seara) — **de dat Laboratorului acum**
+Toate rândurile de mai sus care se pot face pe TUF stau în `plan_tuf.json` (10 rânduri; sumele fișierelor și **așteptarea
+fiecărui rând, scrise acum, înainte de orice cifră**). Laboratorul rulează o singură dată (doar citește; ~30 s pe un raft de
+70 MB, MĂSURAT aici pe un raft de probă de 75 MB → **~3–4 minute** tot planul):
+
+```sh
+cd $H/examene/scurgeri-rafturi && sha256sum -c SHA256SUMS && python3 -m unittest test_scurgeri_raft test_ruleaza_plan  # 14 OK
+python3 -I ruleaza_plan.py --plan plan_tuf.json --dosar ~/scurgeri-rafturi-20261228 \
+  --loc R4=<dosarul R4>/itemi_r4.jsonl --loc europarl-ro=<D-europarl>/ep/texte.jsonl \
+  --loc dgt-tm-2012=<D-dgt>/tm/texte.jsonl --loc discutii-articole-ro=<D-discutii>/fire-v2/fire.jsonl \
+  --loc adrian-carti=<biblioteca>/adrian-carti/<data>/invatare.jsonl
+```
+În hub vine **doar** `REZUMAT.json` (numere, sume, verdicte, id-uri de itemi; niciun text, niciun id din raft), de pus în
+`laborator-tuf/biblioteca/scurgeri-rafturi-20261228/`. Fișierele `*.ids.txt` rămân pe TUF. Verdictele: `ÎN AȘTEPTARE`,
+`PESTE AȘTEPTARE`, `DOAR SCRIS`, `ALTĂ SUMĂ` (fișierul nu e cel din plan: nu se rulează), `LIPSĂ`. Cod 1 = de spus centrului.
+
+- **R4 pe TUF:** `itemi_r4.jsonl` (`9fb6a110…66f5`, `laborator-tuf/r4/SHA256SUMS`) e pe TUF, în dosarul construirii.
+  sr-1.1 are `--fel r4`: itemii pe **grup** (enunț + toate variantele; pasajul o dată), formulele comune ca la `r4/zero`
+  (≥ 3 grupuri). E o verificare de dinainte, **mai strictă** decât R4 la pasaje (o bucată ajunge); regula care hotărăște
+  rămâne `r4/zero/scurgeri_zero.py` pe workstation, cu `surse_zero.json`.
+- **CM-1 pe TUF: lipsește** (`itemi_cm.jsonl` `014b2278…cda1a` e pe workstation, S255). Rândurile CM-1 ies `LIPSĂ` și
+  **nu e nevoie să fie mutat**: pasul 3 al CM-1 (`conversatie-mica/PASUL_WORKSTATION.md`) le verifică pe workstation față
+  de tot `surse_zero.json`, când rafturile intră în amestec (~3–4 ian). Dacă centrul vrea cifra CM-1 mai devreme, e un
+  fișier de 887 kB de mutat de Adrian pe TUF; atunci aceeași comandă, cu `--loc CM-1=…`.
+- **`lista-adrian-01`:** încă nu există; rândurile ei ies `LIPSĂ` până atunci, apoi `DOAR SCRIS` (suma la prima rulare).
+- **Raftul cel mai de păzit de acum: `chat-kronos`** (biblioteca, Adrian 19:07: întrebările lui Adrian către Kronos). Dacă
+  Adrian îi pune lui Kronos în chat întrebări din `lista-adrian-01` sau din CM-1, ele ajung în raftul acesta. Propun: la
+  fiecare fișier nou al raftului, rândul `lista-adrian-01 × chat-kronos` (`cuvinte6`) înainte ca raftul să intre undeva.
+  Raftul e gol azi, deci nu e în plan.
 
 ## Ce cer
 - **Centrului:** să pună rândurile tabelului în comanda Laboratorului, lângă sumele fiecărui raft (C-216). Programul e mic

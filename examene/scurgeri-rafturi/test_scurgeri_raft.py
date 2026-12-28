@@ -130,6 +130,54 @@ class T(unittest.TestCase):
         self.assertEqual(sr.normal("ŞTIINŢĂ  \n și"), "știință și")
         self.assertEqual(sr.cuvinte("Ştiinţa, s\u0326i 2025!"), ["știința", "și", "2025"])
 
+    def test_r4_pe_grupuri(self):
+        """Variantele aceluiași grup nu fac din enunț o formulă comună; instrucțiunea din 3 grupuri da; pasajul o dată."""
+        instr = "Scrieți pe foaia de examen litera corespunzătoare răspunsului corect."
+        pas = "Era o dimineață liniștită de toamnă, iar frunzele ruginii acopereau aleea din parcul orașului."
+        rand = []
+        for g, enunt in (("g1", LUNG_A), ("g2", LUNG_B), ("g3", "Câte laturi are un pătrat desenat pe tablă?")):
+            for k, v in enumerate(("unu", "doi", "trei", "patru")):
+                pr = (f"Text: {pas}\nÎntrebare: " if g != "g3" else "Întrebare: ") + instr + " " + enunt + "\nRăspuns:"
+                rand.append({"id": f"{g}-v{k}", "grup": g, "conditie": "alegere", "prompt": pr, "raspuns": " " + v})
+        rand.append({"id": "b1-sI-doc", "grup": "b1-sI", "conditie": "biti", "prompt": "x", "raspuns": COMUN})
+        ex = jl(self.d / "itemi_r4.jsonl", rand)
+        unit = sr.unitati_r4([json.loads(x) for x in ex.read_text(encoding="utf-8").splitlines()])
+        self.assertEqual([u for u, _ in unit], ["g1", "g2", "g3", "b1-sI", "g1#pasaj"])
+        raft = jl(self.d / "dezbateri.jsonl", [
+            {"id": "e1", "text": "Domnule președinte, " + instr + " Mulțumesc."},  # doar formula comună: nu
+            {"id": "e2", "text": "Citez: " + LUNG_A},  # enunțul g1
+            {"id": "e3", "text": "Ieri: " + pas},  # pasajul, o singură dată
+        ])
+        ids = self.d / "r4s.txt"
+        cod, r = self.ruleaza("--examen", str(ex), "--fel", "r4", "--metoda", "caractere50", "--raft", str(raft),
+                              "--ids-scoase", str(ids))
+        self.assertEqual(cod, 0)
+        self.assertEqual(r["examen"]["itemi"], 5)
+        self.assertEqual(r["ids_itemi_atinsi"], ["g1", "g1#pasaj"])
+        self.assertEqual([x for x in ids.read_text(encoding="utf-8").splitlines() if not x.startswith("#")],
+                         ["e2", "e3"])
+
+    def test_scurte_ca_inainte(self):
+        """sr-1.1 caută întrebările scurte pe lungimi; rezultatul = căutarea veche, una câte una (sr-1.0)."""
+        import random
+        rnd = random.Random(20261228)
+        voc = ["ana", "are", "mere", "cât", "fac", "doi", "trei", "unde", "este", "gara", "azi", "ce"]
+        prop = {}
+        for n in range(40):
+            k = rnd.randint(1, 8)
+            prop[tuple(rnd.choice(voc) for _ in range(k)) if k < 6 else
+                 tuple(rnd.choice(voc) for _ in range(6))] = {f"i{n}"}
+        for _ in range(30):
+            text = " ".join(rnd.choice(voc) for _ in range(rnd.randint(0, 60)))
+            vechi = set()
+            c = sr.cuvinte(text)
+            for i in range(len(c) - 5):
+                vechi |= prop.get(tuple(c[i:i + 6]), set())
+            for b in (b for b in prop if len(b) < 6):
+                if any(tuple(c[i:i + len(b)]) == b for i in range(len(c) - len(b) + 1)):
+                    vechi |= prop[b]
+            self.assertEqual(sr.potriviri([text], prop, "cuvinte6"), vechi)
+
 
 if __name__ == "__main__":
     unittest.main()

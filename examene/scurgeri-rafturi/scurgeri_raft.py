@@ -16,7 +16,12 @@ Două feluri de căutare, fiecare cu regula lui deja scrisă (aici doar puse în
 
 Felul examenului (`--fel`): `cm` (itemii CM-1: întrebarea din `prompt` + `raspuns`, ca `scoate_din_set.py`),
 `prompt-raspuns` (orice `{id, prompt, raspuns}`), `text` (`{id, text}`, de ex. textul de probă §9), `lista`
-(`lista-adrian-NN.txt`: `NN F întrebarea` pe rând, `#` și rândurile goale se sar).
+(`lista-adrian-NN.txt`: `NN F întrebarea` pe rând, `#` și rândurile goale se sar), `r4` (sr-1.1: `itemi_r4.jsonl`,
+pe **grup**, ca `r4/program/scurgeri.texte_examen`: enunțul + toate variantele, sau textul notat la Bac; pasajul dat
+spre citire e o unitate a lui, `<grup>#pasaj`, o singură dată pentru același pasaj). La `r4` formulele comune se
+socotesc ca la `r4/zero` (bucată în întrebarea a ≥ 3 grupuri), doar din întrebări; o bucată de pasaj e comună doar dacă
+e și în lista aceea. Aici un pasaj atins de o singură bucată se numără (mai strict decât pragul de 50 % al R4): e o
+verificare de dinainte, pe TUF; regula R4 care hotărăște rămâne `r4/zero/scurgeri_zero.py`, pe workstation.
 
 Raftul (`--raft`, se poate da de mai multe ori): `.jsonl` (toate câmpurile text ale înregistrării, afară de `id`) sau
 `.txt` cu documentele despărțite de `<|endoftext|>`; oricare și `.gz` / `.bz2` / `.xz`. Id-ul înregistrării = `id`-ul ei,
@@ -47,7 +52,7 @@ from collections import defaultdict
 from pathlib import Path
 from typing import Iterator
 
-VERSIUNE = "sr-1.0"
+VERSIUNE = "sr-1.1"
 LUNGIME = 50
 CUVINTE = 6
 SEPARATOR = "<|endoftext|>"
@@ -81,13 +86,47 @@ def text_cm(it: dict) -> str:
     return q.removesuffix("\nRăspuns:") + "\n" + it["raspuns"].strip()
 
 
+PASAJ = "#pasaj"
+
+
+def unitati_r4(randuri: list[dict]) -> list[tuple[str, str]]:
+    """Ca `r4/program/scurgeri.texte_examen`, fără numpy: (grup, întrebarea) și (grup#pasaj, pasajul), în ordinea
+    din fișier; un pasaj identic cu unul de dinainte nu se mai pune (e același text, citit de mai mulți itemi)."""
+    intrebari: dict[str, str] = {}
+    pasaje: dict[str, str] = {}
+    for r in randuri:
+        g = r["grup"]
+        if r["conditie"] == "biti":
+            intrebari[g] = r["raspuns"]
+            continue
+        p = r["prompt"]
+        if p.startswith("Text: "):
+            pas, _, rest = p[len("Text: "):].partition("\nÎntrebare: ")
+            pasaje.setdefault(g, pas)
+        else:
+            rest = p[len("Întrebare: "):] if p.startswith("Întrebare: ") else p
+        intrebari[g] = intrebari.get(g, rest.replace("\nRăspuns:", "")) + "\n" + r["raspuns"]
+    vazute: set[str] = set()
+    unitati = list(intrebari.items())
+    for g, pas in pasaje.items():
+        if pas not in vazute:
+            vazute.add(pas)
+            unitati.append((g + PASAJ, pas))
+    return unitati
+
+
 def citeste_examen(cale: Path, fel: str) -> list[tuple[str, str]]:
     """(id, textul propriu) pentru fiecare item."""
     if not cale.is_file():
         raise Refuz(f"„{cale}” nu există")
     itemi: list[tuple[str, str]] = []
     linii = cale.read_text(encoding="utf-8-sig").splitlines()
-    if fel == "lista":
+    if fel == "r4":
+        try:
+            itemi = unitati_r4([json.loads(r) for r in linii if r.strip()])
+        except (KeyError, TypeError, AttributeError) as e:
+            raise Refuz(f"r4: lipsește câmpul {e}") from e
+    elif fel == "lista":
         for nr, rand in enumerate(linii, 1):
             rand = rand.strip()
             if not rand or rand.startswith("#"):
@@ -135,12 +174,16 @@ def bucati_item(text: str, metoda: str) -> set:
 def bucati_examen(itemi: list[tuple[str, str]], metoda: str, prag_comuna: int) -> tuple[dict, int]:
     """bucată proprie → id-urile itemilor care o au; și câte bucăți sunt formule comune."""
     al_cui: dict = defaultdict(set)
+    in_intrebari: dict = defaultdict(set)  # doar unitățile care nu sunt pasaje (la `r4`); la celelalte = al_cui
     for id_, text in itemi:
         for b in bucati_item(text, metoda):
             al_cui[b].add(id_)
+            if not id_.endswith(PASAJ):
+                in_intrebari[b].add(id_)
     if prag_comuna <= 0:
         return dict(al_cui), 0
-    proprii = {b: s for b, s in al_cui.items() if len(s) < prag_comuna}
+    comune = {b for b, s in in_intrebari.items() if len(s) >= prag_comuna}
+    proprii = {b: s for b, s in al_cui.items() if b not in comune}
     return proprii, len(al_cui) - len(proprii)
 
 
@@ -199,7 +242,9 @@ def inregistrari(cale: Path) -> Iterator[tuple[str, list[str]]]:
 def potriviri(texte: list[str], proprii: dict, metoda: str) -> set:
     """Id-urile itemilor atinși de această înregistrare (gol = curată)."""
     gasiti: set = set()
-    scurte = {b for b in proprii if metoda == "cuvinte6" and len(b) < CUVINTE}
+    # sr-1.1: întrebările scurte se caută pe lungimi (o fereastră de k cuvinte, căutată în mulțime), nu una câte una;
+    # același rezultat (testul `test_scurte_ca_inainte`), de sute de ori mai repede pe un raft mare.
+    lungimi = sorted({len(b) for b in proprii if len(b) < CUVINTE}) if metoda == "cuvinte6" else []
     for t in texte:
         if metoda == "caractere50":
             t = normal(t)
@@ -213,10 +258,11 @@ def potriviri(texte: list[str], proprii: dict, metoda: str) -> set:
                 s = proprii.get(tuple(c[i:i + CUVINTE]))
                 if s:
                     gasiti |= s
-            for b in scurte:  # întrebările scurte: toate cuvintele, la rând
-                k = len(b)
-                if any(tuple(c[i:i + k]) == b for i in range(len(c) - k + 1)):
-                    gasiti |= proprii[b]
+            for k in lungimi:  # întrebările scurte: toate cuvintele, la rând
+                for i in range(len(c) - k + 1):
+                    s = proprii.get(tuple(c[i:i + k]))
+                    if s:
+                        gasiti |= s
     return gasiti
 
 
@@ -235,7 +281,7 @@ def main(argv: list[str] | None = None) -> int:
         pass
     p = argparse.ArgumentParser(description=__doc__.splitlines()[0])
     p.add_argument("--examen", type=Path, required=True)
-    p.add_argument("--fel", choices=("cm", "prompt-raspuns", "text", "lista"), required=True)
+    p.add_argument("--fel", choices=("cm", "prompt-raspuns", "text", "lista", "r4"), required=True)
     p.add_argument("--metoda", choices=("caractere50", "cuvinte6"), required=True)
     p.add_argument("--prag-comuna", type=int, help="implicit: 3 la caractere50, 0 (fără formule) la cuvinte6")
     p.add_argument("--raft", type=Path, action="append", required=True)
