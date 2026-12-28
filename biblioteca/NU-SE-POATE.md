@@ -72,6 +72,9 @@ pagina scrisă în `examene/*/SURSE.md`.
 | `legis.md`, `parlament.md`, `gov.md` (R. Moldova) | pagină „nu ești robot” / 403 în locul site-ului (`e25-surse-ro2` §5.1) — ca la `cdep.ro`, ne oprim | legile și stenogramele R. Moldova |
 | hotărârile instanțelor obișnuite (RO: `scj.ro`, `rolii.ro`; MD: `csj.md`, `instante.justice.md`) | numele părților (date personale) | jurisprudența obișnuită |
 | Curtea Constituțională a R. Moldova (`constcourt.md`) — **deoparte** (centrul, 28 dec 19:26 p. 7) | text oficial, liber după lege, dar site-ul nu scrie nicio licență, iar subsolul spune „Toate drepturile rezervate”; ca `legislatie.just.ro`, nu se ia până nu e limpede | hotărâri și decizii 1995– în română (mărime nemăsurată) |
+| Colecțiile Zenodo din care s-a făcut ELTeC-rom („Hajduks Library”, „RomanianNovel Library”, „CityMysteries Library”) | fișierele sunt „Restricted”, date doar la cerere (`e25-surse-ro2` fișa 4, `zenodo.org/records/3545796`) | romanele dinafara celor 100 ale ELTeC |
+| Biblia Cornilescu (1921 / 1924), „Biblia Liberă”, „Traducerea Fidelă” | traducători din secolul XX / traduceri noi cu licență pusă de alții; regula textelor vechi (centrul, 24 dec 18:01) — `e25-surse-ro2` fișa 7 | Biblia în română modernă |
+| Depozitele universităților (UTM, USMF, USM, UBB) și tezele | „fără folosire comercială, fără schimbări” sau fără licență (MĂSURAT de `e25-surse-ro2` pe câte 100 de fișe, fișa 6.3) | cursuri și teze universitare în română |
 
 ## Sunt examene (doar pentru notare, niciodată pe rafturi)
 Belebele, FLORES-200, Global PIQA, GSM8K **test**, ARC **test**, HumanEval(+), MBPP **test** și copiile lui, subiectele

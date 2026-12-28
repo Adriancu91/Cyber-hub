@@ -1,5 +1,5 @@
 # Stare: Biblioteca lui Kronos (`biblioteca`)
-**Actualizat:** 2026-12-28 19:45 (ora României) · **de:** sesiunea biblioteca (tura a treizeci și noua) · notele centrului 18:38, 19:08, 19:26
+**Actualizat:** 2026-12-28 20:20 (ora României) · **de:** sesiunea biblioteca (tura a treizeci și noua + pornirea centrului 19:28)
 
 ## Acum
 - **`chat-kronos`** (Adrian 19:07): `unelte/compara_chat` 0.2.0 luat în primire din `e25-chat-unelte` (20 de teste trec aici) +
@@ -14,16 +14,23 @@
 - **ELTeC-rom după Î72 (a):** regulile EL0b, EL4, EL5 scrise înainte de rulare; 77 de romane, 4.456.581 de cuvinte (MĂSURAT);
   **proba 2 = 16 / 30** (greșeli de literă în aproape toate romanele) → **Î74**.
 
+- **Pornirea 19:28:** fișele `e25-surse-ro` / `-ro2` în catalog (9.20–9.23, 2.10, 1.11; 3 rânduri noi în `NU-SE-POATE`);
+  `GATA-PENTRU-KRONOS.md` §0 la zi: **RO gata 38,07 mil.**, **cu ce e pe drum ~151 mil.** (SOCOTIT), **deoparte ~9,2 mil.**
+
 ## Ce oferă proiectul celorlalți
-- **PREDARE → centru (Laborator):** (1) `retete/stenograme-ro/ADUCERE.md` v0: citirea `robots.txt` + pagina de pe TUF, apoi
-  aducerea CSV-ului neprelucrat (< 1 GB), deoparte; (2) rămân: `europarl-ro` v1 (sumele §5), `dgt-tm-2012` v1, `discutii-articole` §6.
-- **PREDARE → centru (de văzut):** rețeta `chat-kronos` v0.1 (de rulat doar la primul fișier al lui Adrian; raftul așteaptă și
-  modul JSONL al `primire_text`, pasul meu următor); `compara_chat` 0.2.0 (CK1) — de spus `e25-chat-unelte` dacă mai lucrează.
-- **PREDARE → kronos:** `GATA-PENTRU-KRONOS.md` (de semnat de centru), acum și cu §1b (`adrian-carti`, `chat-kronos`).
+- **PREDARE → centru (Laborator, la noapte, în ordinea asta):**
+  (1) `retete/curia-ro/RETETA.md` v1 §2: 2.640 de documente din `alese-v1.tsv` (doar CELEX + adresă), unul la 10 s (~7 h 20 min),
+  ~0,7 GB, deoparte; se verifică cu `SUME.md` (câte, eșecuri, SHA256SUMS). Licența: pagina CURIA „Drepturi de autor”.
+  (2) `retete/stenograme-ro/ADUCERE.md` v0: întâi `robots.txt` + pagina ELRC-SHARE citite de pe TUF (oprire la cont / condiții),
+  apoi CSV-ul neprelucrat, < 1 GB, deoparte. Licența „Public Domain” (pagina resursei).
+  (3) `retete/eltec-rom/ADUCERE.md`: `git clone` la `418e9a9e`, 40 MB, deoparte (rafturile după Î74). Domeniu public / CC BY 4.0.
+  (4) rămân: `europarl-ro` v1 (sumele §5), `dgt-tm-2012` v1, `discutii-articole` §6.
+- **PREDARE → centru (de văzut):** `chat-kronos` v0.1 (la primul fișier al lui Adrian); `compara_chat` 0.2.0 (CK1).
+- **PREDARE → kronos:** `GATA-PENTRU-KRONOS.md` (de semnat de centru), cu §0 nou și §1b.
 
 ## Urmează
 - `primire_text` 0.2: modul JSONL pentru ieșirea `compara_chat` (datele despre oameni) → `chat-kronos` v0.2.
-- La sumele Laboratorului: Europarl „gata”, DGT-TM proba de 30, stenogramele (rețeta de curățare). CURIA (Î73 a): rețeta.
+- La sumele Laboratorului: Europarl „gata”, DGT-TM proba de 30; CURIA și stenogramele: rețetele de curățare + proba pe text.
 - RoDraCor (CC0), `old.gov.md` (recitirea licenței + rețetă). Unealta Rust `eltec_text` după Î74.
 
 ## Blocaje

@@ -1,1 +1,1 @@
-ocupat · început 2026-12-28 19:47 · sarcina: pornirea centrului 19:28 — fișele e25-surse-ro / -ro2 în catalog și GATA (gata / pe drum / deoparte), rețetele CURIA și ELTeC de adus · estimat gata: 21:00
+liber · terminat 2026-12-28 20:20 · următorul pas: sumele Laboratorului (CURIA, stenograme, ELTeC, Europarl, DGT-TM) → rețetele de curățare; primire_text 0.2 (JSONL); Î74

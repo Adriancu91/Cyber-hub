@@ -7,17 +7,21 @@ examene. Coloana „propun” e propunerea mea; **centrul o semnează** (rândul
 (bucăți despărțite de spații, ca în rețete). Datele stau pe TUF, în `~/biblioteca-kronos/`; în hub doar numerele.
 Atribuirile care stau lângă pachet: `ATRIBUIRI.md` (un rând pe raft, aceleași nume ca aici).
 
-## 0. Româna, pe scurt (nota centrului din 18:09: întâi româna; la zi 28 dec 18:36)
-| | cuvinte RO | cum |
-|---|---|---|
-| **gata azi** (§1, rândurile 1–6; fără „știri vechi”) | **38.063.552** | MĂSURAT pe TUF |
-| **pe drum, doar sumele lipsesc:** dezbateri UE (Europarl RO) | 9.569.243 | MĂSURAT pe copia mea, aceleași sume ca rețeta |
-| **pe drum, de adus + unealtă:** DGT-TM 2012 (Î69 a) | ~3,7 mil. | SOCOTIT din proba pe 1 / 6 arhive |
-| **adus, deoparte (numele):** discuțiile Wikipediei RO, până în 2022 (Î71) | ~3,9 mil. | SOCOTIT din probă (2,3 %) |
-| **de întrebat:** romanele ELTeC-rom (Î72, OCR) | ≤ 5,2 mil. | MĂSURAT (înainte de alegerea după citire) |
-| **de întrebat:** Curtea de Justiție a UE 2007–2012 (Î73, nume) | ~35 mil. | SOCOTIT de `e25-surse-ro` |
-| **dacă trec toate** | **~95 mil.** | SOCOTIT |
-Fără Î72–Î73: **~55 mil.** (38,1 + 9,6 + 3,7 + 3,9). Engleza (§1) e amânată, nu anulată.
+## 0. Româna, pe scurt (la zi 28 dec ~20:20, după pornirea centrului de la 19:28)
+| | sursa | cuvinte RO | cum | ce lipsește |
+|---|---|---|---|---|
+| **gata** | §1, rândurile 1–6 (Wikisource, DGT-Acquis, legi istorice, Wikivoyage, proverbe, Alecsandri) | **38.063.552** | MĂSURAT pe TUF | semnătura centrului |
+| **gata, cu etichetă** (§1b) | `adrian-carti` („trecut printr-un AI pentru capitole și gramatică”) | 8.734 (+ 1.370 validare) | MĂSURAT (M-81) | semnătura centrului |
+| **pe drum** | dezbateri UE (Europarl RO, 2007–2011) | 9.569.243 | MĂSURAT pe copia mea | sumele Laboratorului |
+| **pe drum** | DGT-TM 2012 | ~3,7 mil. | SOCOTIT (1 / 6 arhive) | aducerea + proba de 30 |
+| **pe drum (la noapte)** | **Curtea UE 2007–2012, fără persoane fizice** (`retete/curia-ro`, 2.640 de documente, proba părților 30 / 30) | ~25 mil. (15–30) | SOCOTIT din 5 documente | aducerea (~7 h), apoi rețeta de curățare + proba pe text |
+| **pe drum (la noapte)** | **stenogramele Camerei Deputaților 1996–2018** (ELRC-SHARE, „Public Domain”) | 75 mil. | SCRIS DE SURSĂ | citirea `robots.txt` de pe TUF, aducerea, rețeta (numele oamenilor obișnuiți), `DELICAT` |
+| **deoparte** | discuțiile Wikipediei RO până în 2022 (Î71) | ~3,9 mil. | SOCOTIT | numele (6 / 30) |
+| **deoparte** | romanele ELTeC-rom (Î74; aducerea `retete/eltec-rom/ADUCERE.md`) | 4.456.581 | MĂSURAT pe copia mea | greșelile de citire (proba 2 = 16 / 30) |
+| **deoparte** | Biblia de la București 1688 (Î51) | 846.082 | MĂSURAT | hotărârea lui Adrian |
+| **de verificat** | reviste CC BY (9.21, 9.22 `bulmed`), politicile Wikipediei (2.10), RoDraCor, `old.gov.md` | ~15–30 mil. | SOCOTIT de `e25-surse-ro` / `-ro2` | licența recitită, rețete |
+**Gata azi: 38,07 mil.** · **cu ce e pe drum: ~151 mil.** (38,1 + 9,6 + 3,7 + 25 + 75; SOCOTIT) · **deoparte: ~9,2 mil.**
+Engleza (§1) e amânată, nu anulată. Cei 40 GB: §3b.
 
 ## 1. Gata azi (15 rânduri)
 | # | raftul | limba | cuvinte | licența (citită în pagina sursei) | sumele (în hub) | propun |
@@ -74,8 +78,11 @@ Cu Europarl: română **≈47,6 mil.** de cuvinte „gata” (SOCOTIT).
 | DGT-TM 2012, 6 arhive | 0,59 | rețeta de aducere la Laborator |
 | discuțiile Wikipediei RO | (1,04, adusă înainte de 18:06) | pe TUF, deoparte |
 | Wikisource EN (M-79, cerută de centru) | 3,45 (după centru; `e25-surse-en`: copia din 2021 are 2,84) | la Laborator, nedesfăcută |
+| Curtea UE 2007–2012 (`retete/curia-ro`, 2.640 de fișiere) | ~0,7 (SOCOTIT) | rețeta la Laborator (la noapte) |
+| stenogramele Camerei 1996–2018 (CSV) | < 1 (SOCOTIT) | `retete/stenograme-ro/ADUCERE.md` |
+| ELTeC-rom (git) | 0,04 | `retete/eltec-rom/ADUCERE.md`, deoparte |
 | Wikipedia EN (M-79, doar dacă e loc) | 26 (după centru; copia din 2021: 19,3) | — |
-| **folosiți / ceruți** | **~4,1** (fără Wikipedia EN) · **~30** (cu ea) | din 40 |
+| **folosiți / ceruți** | **~5,9** (fără Wikipedia EN) · **~32** (cu ea) | din 40 |
 
 ## 3c. Peste 1 GB (C-216 (T) 3) — pentru întrebarea centrului către Adrian (engleza: amânată)
 | sursa | mărimea | cuvinte | cum | starea |
