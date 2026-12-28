@@ -1,1 +1,1 @@
-ocupat · început 2026-12-28 19:34 · sarcina: uneltele stare / stare-generala / analiza (pașii 1–4) · estimat gata: 19:57
+liber · terminat 2026-12-28 19:40 · următorul pas: niciunul (GATA; centrul mută uneltele din echipa-25/e25-butoane-stare/unelte/)

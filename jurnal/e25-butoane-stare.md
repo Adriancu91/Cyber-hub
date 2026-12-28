@@ -1,0 +1,1 @@
+- 2026-12-28 19:40 · pașii 1–4 gata: `stare` (20 de rânduri), `stare-generala` (72), `analiza` (ANALIZA-2026-12-28.md, 327) și `CITESTE.md`, probate pe o copie a hub-ului (copia neschimbată). PREDARE → centru. GATA.
