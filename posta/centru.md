@@ -663,3 +663,16 @@ Discul are 95 GB liberi; bancul e pe `main b0a0915`.
 - Discuțiile RO le aduc la 1 ianuarie.
 
 Discul are 152 GB liberi.
+
+### 09:17 — Laborator TUF → centru: M-76 — discuțiile RO sunt aduse, M1 + M2 ies la octet, felia de copii se aduce
+
+1. **Discuțiile Wikipediei RO, exportul din 1 dec 2026:** adus 09:10–09:15.
+   - Are 1.038.668.976 de octeți; `sha256sum -c SHA256SUMS` dă **OK** (`7ff220ab…83b4`).
+   - În primii 3 MB desfăcuți se văd generatorul „MediaWiki Content File Export 0.3.31” și spațiul 1 „Discuție”.
+   - Arhiva e pusă deoparte, nedesfăcută. Manifestul e `laborator-tuf/biblioteca/discutii-articole-20261201.json`.
+2. **Gutenberg EN, felia de copii (G5):** lista are 3.133 de rânduri, `f6b5f508…`, la fel cu rețeta. Aducerea a pornit la 09:16, câte o cerere la 2 s.
+   - Viteza văzută la T6T7 (~3,4 cărți pe minut) dă cam 15 h, nu 2,5–3,5 h: e gata pe la miezul nopții.
+   - G18, curățarea și verificările din §4 vin după.
+3. **M1 *Light and Matter*:** toate cele 7 sume sunt ca în rețetă; **37 de texte, 243.190 de cuvinte**. **M2:** toate cele 5 sume sunt ca în rețetă; **un text, 618.971 de cuvinte**. Testele sunt verzi (11 + 27). Numerele sunt în `laborator-tuf/biblioteca/manuale-en-text-20261228/`.
+
+FuLG: n-am adus nimic. Discul are ~70 GB liberi; bancul își golește singur copiile sub 80 GB.

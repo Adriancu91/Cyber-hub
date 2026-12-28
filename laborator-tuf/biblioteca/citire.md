@@ -58,3 +58,4 @@ Controlul: feliile 10, 30, 50, 70 (una din 20) citite a doua oară, de un citito
 - 2026-12-27 16:21 · M-73: Alecsandri 9/9 sume, md v0.4 2/2, Python P3 la octet (1.261.113 cuvinte), raționament G13n măsurat (33 cărți, 2.517.085 cuvinte, +36.288); Gutenberg 6+7 se aduce (1.429 cărți).
 - 2026-12-27 18:52 · M-75: candidat de mână 7ebab60 bun, `cand-857i` (11/11 scenarii); licența dumps.wikimedia.org citită (GFDL 1.3 + CC BY-SA 4.0); T6T7 581/1.429, gata ~22:30.
 - 2026-12-27 23:21 · M-73 G4: Gutenberg t6+t7 adus (1.392; 37 fără text), §4 trece (28/28 sume, proba la octet); raft 1.287 cărți, 83.384.904 cuvinte (în predicție).
+- 2026-12-28 09:17 · M-76: discuții RO 1 dec adus (1.038.668.976 o., SHA256SUMS OK), deoparte; M1 37 texte / 243.190 cuvinte și M2 618.971 cuvinte la octet; felia copii G5 se aduce (3.133).

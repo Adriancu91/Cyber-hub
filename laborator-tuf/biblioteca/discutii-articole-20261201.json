@@ -1,0 +1,10 @@
+{"sursa": "Wikipedia RO, MediaWiki content current, copia din 2026-12-01",
+ "adresa": "https://dumps.wikimedia.org/other/mediawiki_content_current/rowiki/2026-12-01/xml/bzip2/rowiki-2026-12-01-p1p3420585.xml.bz2",
+ "adus": "2026-12-28 09:10:14-09:15:30 (ora Romaniei), TUF",
+ "octeti": 1038668976,
+ "sha256": "7ff220ab74445a09920ec0e305673bb35b34537620c9fa0b22b704e21f4483b4",
+ "sha256_sursa": "SHA256SUMS din acelasi dosar: OK",
+ "generator": "MediaWiki Content File Export 0.3.31",
+ "spatiul_1": "Discuție (prezent in primii 3 MB desfacuti)",
+ "licenta": "CC BY-SA 4.0 + GFDL 1.3 (dumps.wikimedia.org/legal.html)",
+ "stare": "pusa deoparte, nedesfacuta, pana dupa 5 ianuarie"}
