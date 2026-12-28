@@ -1,6 +1,7 @@
 #!/usr/bin/env python3
 """Takes functions out of the patched kronos.rs, as they are, into luat.rs (included by the t_*.rs tests).
 Usage: ia-functiile.py <cyber-universe>/user/src/bin/kronos.rs luat.rs [function | CONSTANT ...]   (no names = the ones of diff 01)"""
+import re
 import sys
 
 FUNCTIONS = ["history_turns", "read_text", "write_new", "export_text", "export_name", "export_history"]
@@ -8,7 +9,7 @@ CONSTS = ["ASK_Q", "ASK_A", "OUT_Q", "OUT_A", "OUT_MAX"]
 
 
 def function(src, name):
-    at = src.index("\nfn %s(" % name) + 1
+    at = re.search(r"\n *(pub )?fn %s\(" % name, src).start() + 1
     depth, i = 0, src.index("{", at)
     while True:
         depth += {"{": 1, "}": -1}.get(src[i], 0)

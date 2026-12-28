@@ -32,3 +32,10 @@ Proba pe procesor (`proba/t_modele.rs`: `list_names`, `model_list`, `model_histo
 4. Istoricul unui model ales din listă are numele modelului (`conversatie-<model>.txt`): **DA**.
 5. Construirea `kronos` cu 01 + 02 + 03: **probabil DA**, cu 1–2 erori de împrumut de reparat la prima încercare.
 Praguri: 1–4 trebuie să treacă. Lista desenată, tastele (Ctrl+L, Sus / Jos, Enter) și pornirea ferestrei noi NU se pot proba aici: rămân pentru QEMU.
+
+## Diff 04 — C215-2, fereastra goală la o bulă prea înaltă (2026-12-28 19:42, înainte de prima rulare a probei)
+Proba pe procesor (`proba/t_bula.rs`: `bubble_skip` și `wrap` luate din fișierul schimbat; bucla de desenare copiată în probă, fără ecran). Ce cred că iese:
+1. Un răspuns de ~980 de caractere (peste 15 rânduri de bulă): cu regula veche 0 bule desenate; cu cea nouă 1 bulă cu ultimele 14 rânduri: **DA**.
+2. Istorice obișnuite (bule care încap): aceleași bule desenate ca înainte, pe 200 de istorice făcute de probă: **DA**.
+3. Construirea cu 01–04: **DA**.
+Praguri: 1 și 2 trebuie să treacă. Desenul adevărat (captura din QEMU) rămâne OS-ului.

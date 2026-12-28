@@ -119,3 +119,27 @@ default_model la e34476c si dupa 01+02+03: ACEEASI functie, la octet (1081 octet
 == 5. probele diff-urilor 01 si 02 rulate din nou pe fisierul cu 01 + 02 + 03 ==
 TOATE TREC
 TOATE TREC
+
+==================================================================================================================
+DOVADA — diff 04 (C215-2: bula mai inalta decat fereastra). SIMULARE pe procesor + construire; fara ecran, nimic in OS / QEMU / pe placa.
+Data: 2026-12-28 19:42 (Bucuresti). OS: cyber-universe main e34476c + diff 01 + 02 + 03; un singur fisier schimbat: user/src/bin/kronos.rs.
+
+== 1. git apply pe o copie curata, in ordine ==
+01, 02, 03, 04 in ordine pe e34476c: se aplica; fisierul rezultat e cel construit (cmp)
+
+== 2. construirea: cd user && cargo build --release --bin kronos (rustc 1.103.0-nightly (69d1f356e 2026-12-27)) ==
+cod de iesire: 0
+    Finished `release` profile [optimized] target(s) in 8.66s
+avertismente: 0
+
+== 3. proba pe procesor: python3 proba/ia-functiile.py <OS>/user/src/bin/kronos.rs luat.rs bubble_skip wrap && rustc -O --edition 2021 t_bula.rs && ./t_bula ==
+TRECE 1. raspuns mai inalt decat fereastra: inainte nimic, acum ultimele 14 randuri — 1119 caractere, 28 randuri de bula; vechi [], nou [(false, 14)]
+TRECE 2. istorice obisnuite: aceleasi bule ca inainte — 134 din 200 istorice au cea mai noua bula incaputa; la toate acestea, aceleasi bule (celelalte 66 sunt cazul 1)
+TRECE 3. regula: incape = toata; cea mai noua prea inalta = ultimele 14; altfel oprire — 6 cazuri
+TOATE TREC
+cod de iesire: 0
+
+== 4. probele diff-urilor 01, 02, 03 rulate din nou pe fisierul cu 01 + 02 + 03 + 04 ==
+TOATE TREC
+TOATE TREC
+TOATE TREC

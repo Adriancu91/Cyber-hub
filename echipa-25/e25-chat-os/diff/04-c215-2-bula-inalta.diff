@@ -1,0 +1,37 @@
+diff --git a/user/src/bin/kronos.rs b/user/src/bin/kronos.rs
+index 30228bc..1465684 100644
+--- a/user/src/bin/kronos.rs
++++ b/user/src/bin/kronos.rs
+@@ -1643,6 +1643,20 @@ mod chat_win {
+         lines
+     }
+ 
++    /// C215-2 (hub `echipa-25/e25-revizie-os/CHAT-KRONOS.md`): how many of the first lines of a bubble of `len` lines are
++    /// left out when `drawn` rows of the `fit` that the window holds are taken. `Some(0)` = the whole bubble fits;
++    /// `None` = it does not, stop here (the older bubbles stay out). The newest bubble (`drawn` = 0), taller than the
++    /// window by itself, is drawn with its last `fit - 1` lines: before, nothing was drawn and the window looked empty.
++    pub fn bubble_skip(len: usize, drawn: usize, fit: usize) -> Option<usize> {
++        if drawn + len <= fit {
++            Some(0)
++        } else if drawn == 0 && fit > 1 {
++            Some(len - (fit - 1))
++        } else {
++            None
++        }
++    }
++
+     /// The first free `<dir>/conversatie-vechi-N.txt` next to the history.
+     pub fn aside_name(hist: &str) -> String {
+         let base = hist.strip_suffix(".txt").unwrap_or(hist);
+@@ -1705,9 +1719,8 @@ mod chat_win {
+                     j -= 1;
+                 }
+                 let lines = &rows[j..i - 1];
+-                if drawn + lines.len() > fit {
+-                    break;
+-                }
++                let Some(skip) = bubble_skip(lines.len(), drawn, fit) else { break };
++                let lines = &lines[skip..];
+                 let h = lines.len() * LINE + 6;
+                 y -= h + 6;
+                 let wid = lines.iter().map(|(_, l)| l.chars().count()).max().unwrap_or(0) * 12 + 16;

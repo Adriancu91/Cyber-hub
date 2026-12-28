@@ -9,7 +9,8 @@ Tot ce e aici e **SIMULARE pe procesor** (un disc în memorie) + construirea pro
 | `diff/01-scoate-discutia.diff` | Toată discuția într-un fișier text nou, cu o tastă (Ctrl+S în fereastră) sau o comandă (`kronos --scoate`) | `proba/t_scoate.rs`: 9 / 9 trec; `git apply --check` trece; `cargo build --release --bin kronos` fără avertismente; fișierul scos e citit de `compara_chat` (3 perechi, 3 lăsate) | gata de revizie |
 | `diff/02-raspuns-lung.diff` (peste 01) | În fereastră: răspuns de până la 128 de simboluri (sau `--n`), pe cel mult 8 rânduri, oprit din Esc; numărătoarea simbolurilor pe rândul de jos | `proba/t_raspuns.rs`: 6 / 6 trec; proba lui 01 rulată din nou: 9 / 9; 01 apoi 02 se aplică pe `e34476c`; construire fără avertismente. **Esc și rândul de jos: neprobate** (țin de fereastră → QEMU) | gata de revizie |
 | `diff/03-alege-modelul.diff` (peste 02) | Ctrl+L în fereastră: lista modelelor de pe disc și de pe stick, cu cele antrenate în OS; Sus / Jos, Enter deschide fereastra cu modelul ales | `proba/t_modele.rs`: 5 / 5 trec; `default_model` e la octet aceeași; probele 01 și 02 rulate din nou trec; 01, 02, 03 se aplică în ordine; construire fără avertismente. **Lista desenată, tastele și fereastra nouă: neprobate** (→ QEMU) | gata de revizie |
-| 04… — C215-2, -3, -5, -6 | — | — | neîncepute (C215-2 și -3 au deja `e25-revizie-os/reparatii-5/C215/reparatie.diff`, față de `c8d2cb75`) |
+| `diff/04-c215-2-bula-inalta.diff` (peste 03) | C215-2: cea mai nouă bulă, mai înaltă decât fereastra, se desenează cu ultimele 14 rânduri (înainte: fereastra goală) | `proba/t_bula.rs`: 3 / 3 trec; probele 01–03 rulate din nou trec; 01–04 se aplică în ordine; construire fără avertismente. **Desenul adevărat: neprobat** (→ captură în QEMU) | gata de revizie |
+| 05… — C215-3, -5, -6 | — | — | nefăcute (vezi la sfârșit) |
 
 ## Diff 01 — scoaterea discuției într-un fișier (Adrian, 28 dec 19:07)
 
@@ -134,8 +135,28 @@ modelului, promptul. Nimic din placă sau antrenare (dosarul `/disk/antrenare` e
 - Un model F32 mare (16 straturi, ~0,5 GiB) se încarcă la fel ca din `--model`: durata și memoria nu sunt măsurate aici.
 - `sursa` din fișierul modelului nu e încă arătată în antet (C215-9 o cere): rămâne de făcut.
 
+## Diff 04 — C215-2: fereastra goală când cea mai nouă bulă e prea înaltă
+
+**Ce schimbă.** În desenarea bulelor (`Chat::draw`), regula „încape / nu încape” e scoasă într-o funcție mică,
+`bubble_skip`: dacă bula încape, se desenează toată (ca azi); dacă e **cea mai nouă** și singură e mai înaltă decât
+fereastra (peste 15 rânduri), se desenează **ultimele ei 14 rânduri**; altfel desenarea se oprește acolo (ca azi).
+
+**De ce.** Constatarea C215-2 a reviziei: un răspuns lung lăsa fereastra complet goală. Cu diff-ul 02 (răspunsuri de până
+la 128 de simboluri) cazul devine posibil chiar din fereastră, deci 02 și 04 merg împreună.
+
+**Ce NU atinge.** Bulele care încap (proba, cazul 2: 134 de istorice făcute de probă, aceleași bule ca înainte), culorile,
+mărimile, câmpul de scris, butonul. Începutul unui răspuns prea lung nu se vede (nu există încă derulare: punctul 3 din
+`docs/CHAT_KRONOS.md`); e întreg în istoric și în fișierul scos cu Ctrl+S.
+
+**Cinstit despre probă.** Bucla de desenare e **copiată** în probă (fără ecran), nu luată din fișier — doar `bubble_skip`
+și `wrap` sunt cele din fișierul schimbat. La cazul 2 am adăugat, după prima rulare (care trecuse), numărătoarea „câte
+istorice au cea mai nouă bulă încăpută” și pragul ei (cel puțin 100 din 200): proba a devenit mai strictă, nu mai largă.
+Ideea reparației e a reviziei (`reparatii-5/C215/reparatie.diff`); codul de aici e scris separat, peste diff-urile 01–03.
+
+**Ce rămâne OS-ului (QEMU):** un istoric pus dinainte cu un răspuns de ~1.000 de caractere → captura arată bula.
+
 ## Ce a rămas nefăcut din sarcină (pasul 4)
-C215-2, C215-3, C215-5, C215-6 ca diff-uri separate: **nefăcute** (timpul). C215-2 și C215-3 există în
-`e25-revizie-os/reparatii-5/C215/reparatie.diff` (față de `c8d2cb75`; ating alte rânduri decât diff-urile de aici, dar
-nu am verificat că se aplică peste ele). Din C215-6, diff-ul 02 face oprirea din Esc și numărătoarea; răspunsul arătat
-cuvânt cu cuvânt în bulă nu e făcut. C215-5 (istoricul recitit la fiecare tastă) nu e atins.
+C215-3, C215-5, C215-6 ca diff-uri separate: **nefăcute** (timpul). C215-3 există în
+`e25-revizie-os/reparatii-5/C215/reparatie.diff` (față de `c8d2cb75`; atinge `ask_prompt`, pe care diff-urile de aici nu o
+ating, dar nu am verificat că se aplică peste ele). Din C215-6, diff-ul 02 face oprirea din Esc și numărătoarea; răspunsul
+arătat cuvânt cu cuvânt în bulă nu e făcut. C215-5 (istoricul recitit la fiecare tastă) nu e atins.
