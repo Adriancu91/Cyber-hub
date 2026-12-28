@@ -87,3 +87,69 @@ verdictul de mai jos e „de întrebat”, nu „trece”.
 - **De întrebat centrul (tăietura):** sarcina mea spune „dinainte de 2022”; biblioteca a tăiat până acum la 31 dec 2022.
   Am mers pe cea mai strictă (20 dec 2021). Cu tăietura bibliotecii s-ar putea lua și 20 apr 2022 (ultima copie de la
   Internet Archive, cu ~1–3 % mai mare) — câștig mic, nu recomand.
+
+---
+
+## Fișa 5 — Project Gutenberg în engleză: ce a rămas neluat (1.7, 9.6, 11.2; `biblioteca/rafturi/gutenberg-en.md`)
+
+**Ce e.** Cărți vechi în engleză, transcrise de voluntari. Biblioteca a pus deja pe rafturi 36.096 de cărți care trec
+regula celor 70 de ani (toți oamenii cărții morți până în 1955) și sunt puse pe site până la 31 dec 2022.
+**Luate până azi:** treptele 6 + 7 („gata”, 1.287 de cărți, 83.384.904 cuvinte MĂSURAT pe TUF), cele 36 de cărți de
+rațiune (2,6 mil.), Boole și Rouse Ball; **în lucru:** felia „literatură pentru copii” (3.133 de cărți, ~130 mil. SOCOTIT).
+
+**Numărătoarea, refăcută de mine azi (MĂSURAT).** Am adus doar catalogul (`gutenberg.org/cache/epub/feeds/pg_catalog.csv`,
+21.303.820 o., SHA-256 `585d9527f0e569be…` — același fișier ca în fișa bibliotecii din 25 dec) și am rulat programul
+bibliotecii `retete/gutenberg-en/rafturi_en.py` cu `potrivire/gutenberg_en.tsv`: **36.096 de cărți, aceleași cifre pe
+fiecare raft**. Treptele 3, 9, 10, 2 le-am împărțit eu după prima clasă de bibliotecă din catalog.
+
+**Licența și regulile (citite azi).** `gutenberg.org/policy/robot_access.html`: site-ul e doar pentru oameni; programele
+au voie doar prin oglindă (`rsync`), prin adresa `robot/harvest` cu `wget -w 2`, și la catalog. `gutenberg.org/help/
+mirroring.html`: recomandă `rsync` de la `rsync.ibiblio.org::gutenberg` sau `gutenberg.pglaf.org::gutenberg`, cu
+`--exclude` pentru ce nu vrei. `gutenberg.org/robots.txt` răspunde (200); biblioteca l-a citit: oprește doar căutarea.
+Licența textelor (domeniu public în SUA; se scot trimiterile la marca lor) e citită de bibliotecă în fișiere (5.7).
+
+**Feliile neluate.** Cuvintele sunt SOCOTITE din mediile bibliotecii pe **carte din listă** (nu toate cărțile din listă
+intră): literatură ~71.000 (proba de 36), restul treptei 11 ~48.000 (aceeași probă), celelalte trepte ~58.000 (media
+MĂSURATĂ la treptele 6 + 7: 83.384.904 / 1.429). Poezia și teatrul au cărți mai scurte → cifra lor e un capăt de sus.
+Octeții: ~6,5 octeți de fișier pe cuvânt păstrat (probele bibliotecii: 5,97 la copii, 7,03 la științe).
+
+| felia (raftul din manifest) | cărți (MĂSURAT) | cuvinte (SOCOTIT) | mărimea (SOCOTIT) | sub 1 GB? | de știut |
+|---|---|---|---|---|---|
+| `t11-literatura-proza` (romane, povestiri) | 9.862 | ~700 mil. | ~4,6 GB | **nu** | se poate tăia în felii după anul morții autorului sau după numărul cărții |
+| `t3` lumea: istorie universală (clasa D) 3.846, istoria SUA (E) 1.426, istorie locală a Americilor (F) 952, geografie și călătorii (G) 377, științe ajutătoare ale istoriei (C) 225, lucrări generale (A) 190 | 7.016 | ~410 mil. | ~2,7 GB | **nu** întreagă; **da** pe clase (D ~1,5 GB nu; E, F, G, C, A fiecare da) | istorie scrisă înainte de 1956: judecăți ale vremii despre popoare și colonii (semnul `DELICAT`, anul pe carte) |
+| `t11-literatura-alte` (eseuri, scrisori, critică) | 1.919 | ~136 mil. | ~0,9 GB | la limită (da, dacă se ia în două) | |
+| `t11-religie-teologie` | 1.840 | ~88 mil. | ~0,6 GB | da | **Î43 (c)** a bibliotecii: religia cere hotărâre |
+| `t9` societate: psihologie veche (BF) 221, asistență socială și crimă (HV) 207, familie (HQ) 166, școală (LB) 82, economie (HB–HF) ~244, politică și drept (J, K) ~200, restul | 1.602 | ~93 mil. | ~0,6 GB | da | drept și economie depășite: anul pe carte; politică = `DELICAT` |
+| `t11-literatura-poezie` | 1.483 | până la ~105 mil. | până la ~0,7 GB | da | |
+| `t11-literatura-tradusa` (proză 808, alte 238, poezie 136, teatru 106) | 1.288 | ~91 mil. | ~0,6 GB | da | traducătorul scris în catalog și mort până în 1955 (regula e deja în program) |
+| `t10` meserii: grădină și fermă (S) ~330, medicină veche (R) ~254, tehnică (T) ~120, armată (U) ~104, restul | 1.148 | ~67 mil. | ~0,45 GB | da | **medicina veche poate face rău** (punctul 4 al bibliotecii): felia R cere hotărâre |
+| `t11-jocuri-umor` | 788 | ~38 mil. | ~0,25 GB | da | reviste de umor din anii '20 (Î43 d) |
+| `t11-literatura-teatru` | 729 | până la ~52 mil. | până la ~0,35 GB | da | dialog scris de oameni — bun pentru conversație |
+| `t11-arta-arhitectura` | 667 | ~32 mil. | ~0,2 GB | da | multe trimiteri la planșe (regula G17 le scoate) |
+| `t11-filosofi-clasici` | 436 | ~21 mil. | ~0,14 GB | da | |
+| `t11-muzica` | 249 | ~12 mil. | ~0,08 GB | da | |
+| `t2` viața de zi cu zi: gătit (TX) 153, lucru de mână (TT) 35 | 188 | ~11 mil. | ~0,07 GB | da | rețete și pași — bun pentru „pas cu pas” |
+| `t11-povesti-folclor` | 135 | ~6,5 mil. | ~0,04 GB | da | |
+| `t4` matematică (QA) | 64 | ~3,7 mil. | ~0,02 GB | da | multe au formule doar în TeX (ca Boole) |
+| `t11-lingvistica` | 46 | ~2,2 mil. | ~0,01 GB | da | |
+| **împreună, neluat** | **27.456** | **~1,87 mld.** | **~12 GB** | | |
+
+În afara tabelului: 610 reviste vechi puse deoparte, 190 fără raft (cărți despre cărți), 316 cu semn (rase, sex; Î43),
+919 scoase, 37 de cărți de la treptele 6 + 7 fără text simplu (TeX / PDF), `t5` 21 (aproape toate luate la 5.7).
+
+**Cât ne trebuie față de cât e.** Ne lipsesc ~150–200 de milioane de cuvinte. **Trei felii sub 1 GB fără subiecte
+grele le acoperă:** `t9` + `t10` fără medicină (R) + `t2` + `t4` + `t11-literatura-teatru` + `t11-literatura-alte`
+≈ 93 + 52 + 11 + 3,7 + 52 + 136 ≈ **~350 mil.** (SOCOTIT) — sau doar `t11-literatura-alte` + teatrul + poezia (~290 mil.).
+
+**Riscuri.**
+1. **Viteza:** Laboratorul a măsurat ~3,4 cărți pe minut cu o cerere la 2 secunde → 1.000 de cărți ≈ 5 ore; proza
+   (9.862) ≈ 48 de ore. Pagina lor recomandă `rsync` de la oglindă pentru aduceri mari — de încercat de Laborator
+   (rețeta de azi folosește cereri una câte una).
+2. **Semnele de ură din text** pe care catalogul nu le vede (regula G18 a bibliotecii: ~7 % din cărțile pentru copii
+   puse deoparte) — de așteptat mai multe la istorie (`t3`) și la proză.
+3. **Fapte depășite** (medicină, drept, știință) — anul morții autorului pe fiecare carte (Î43 b).
+4. Cifrele de cuvinte sunt grosiere (±30 %): mediile vin din probe de 30–36 de cărți, iar cărțile sunt foarte inegale.
+
+**Verdictul: trece** (licența și regulile sunt deja citite și folosite; rețetele G4 / G5 se refolosesc schimbând doar
+raftul din listă). Fiecare felie cere totuși proba ei de 30 și, unde scrie mai sus, hotărârea centrului (religie,
+medicină veche, istorie). **Sub 1 GB, pot porni azi:** toate, în afară de proza întreagă, `t3` întreagă și clasa D.
