@@ -1,34 +1,39 @@
 # Stare: Examene și date (`examene`)
 
-**Actualizat:** 2026-12-28 14:18 (ora României) · **de:** agentul `examene` (cloud, sesiunea 29)
+**Actualizat:** 2026-12-28 19:35 (ora României) · **de:** agentul `examene` (cloud, sesiunea 30)
 
 ## Acum
-- **Coada:** pașii 1–5, 7, 8 gata și predați; pasul 6 doar dacă Kronos îl cere. Azi: nota centrului 09:34 (licența
-  Wikipediei) aplicată și **ciorna liniei noi a lui Kronos** (`plan/ciorna_preinregistrare_linia_noua.md`, `18558dc`) citită.
-- **Licența Wikipediei: închisă.** Citită de Laborator de pe TUF (27 dec 18:13, `laborator-tuf/licenta-dumps-wikimedia.md`):
-  text GFDL 1.3 + CC BY-SA 4.0, la fel ca pe 23 dec. Scoasă de la riscuri în `conversatie-mica/PROPUNERE.md` §2 și §7 și
-  în `PANA-PE-5-IANUARIE.md`. Programele neatinse (`conversatie-mica/SHA256SUMS` 5 / 5, `test_cm` 12 OK);
-  `conversatie-2/` neschimbat (`SHA256SUMS` 13 / 13, `bea4ac94…ae0a`).
-- **Ciorna Kronos, numerele: toate corecte.** CM-D 1,332208 / 1,373410 · CM-X 1,051366 (×1,03) și 1,153441 (×1,13) pe
-  martorul CM-X 1,020744 · româna 1,178370 · ≥ 150 + 150 · 644 de id-uri · `plan/r4/zero/` = `examene/r4/zero/` 5 / 5 la octet.
-- **Un lucru lipsă în ciornă (de pus la §8, înaintea cifrelor):** pe reuniunea scoaterilor §3.1 reface doar pragurile
-  CM-D; **paza CM-X trebuie refăcută la fel** (același factor din §6 f, pe CM-X-ul martorului recalculat pe reuniune).
-PREDARE → kronos (prin centru): **citirea ciornei** — `examene/conversatie-mica/PASUL_WORKSTATION.md`, „Ciorna liniei
-  noi”: numerele verificate, lipsa de la paza CM-X, sumele întregi pentru §8 (`itemi_cm.jsonl` `014b2278…cda1a`,
-  `itemi_r4.jsonl` `9fb6a110…66f5`).
-PREDARE → kronos (neschimbat): **CM-1 pașii 3–5** (după amestecul fixat); **R4 zero** `examene/r4/zero/`
-  (`scurgeri_zero.py` `ad85bd83…624e`); **CTX-1** `cdc544cd…d905`; `examene/conversatie-2/` `bea4ac94…ae0a`.
+- **Coada:** pașii 1–5, 7, 8 gata și predați; pasul 6 doar dacă Kronos îl cere. Azi: **nota centrului 14:58** (măsurătoarea
+  față de un model românesc public, ciorna Kronos §9 / §9.10; modelul ales de Kronos la 18:10: GPT-Neo Romanian 125M, MIT).
+- **Făcut: `examene/masurare-ro/`** — (2) unealta `program/bpo.py`: biți pe octet pe documente întregi, pentru un model
+  Hugging Face local (fără rețea) **și** pentru un model Kronos, aceeași regulă (NFC + ș / ț cu virgulă, separatorul nenotat,
+  ferestre consecutive de W, fiecare simbol o dată); `compara_bpo.py`: Δ, intervalul 95 % (1.000 × sămânța 20261228),
+  PESTE / LA FEL / SUB, „doar se scrie” sub 200 doc. / 500.000 o. **33 de teste OK**; pe un ModelGPT-jucărie adevărat al
+  lui Kronos biții = `biti_pentru` la 5·10⁻⁸. Nicio instalare: torch, transformers, tokenizers sunt deja pe workstation.
+  (1) `PROPUNERE_TEXT.md`: text **după 7 apr 2024** (prima urcare a modelului: 7 apr 2023 + 1 an, MĂSURAT), A = dezbaterile
+  PE din 2024–2026 doar în română + B = deciziile CCR, câte jumătate; regula de construire și de scoatere scrisă acum.
+  (3) `RISCURI.md` (11 puncte).
+- **De știut:** GPT-Neo 125M e **probabil deja pe workstation** (`compara_externe.py`, 17 oct, aceeași versiune `5b9beb89`;
+  inventarul S164: în `.cache\huggingface`) → dacă sumele se potrivesc cu `SUME_GPT_NEO_RO_125M.txt` (8 fișiere; greutățile
+  `a8536943…734e`), nu se descarcă nimic. `legislatie.just.ro` cere „ai-train=no” și oprește roboții de AI → nu-l propun.
+PREDARE → kronos (prin centru): **unealta măsurătorii §9** — `examene/masurare-ro/` (`README.md`: pașii 0–5 pe workstation),
+  `SHA256SUMS`: `bpo.py` `8a7fa3b8…6333`, `compara_bpo.py` `d92ba43c…a989`, `test_bpo.py` `382f7eae…11b2`; sumele modelului
+  `SUME_GPT_NEO_RO_125M.txt`; rularea abia după textul de probă fixat cu sumă și predicția ta scrisă.
+PREDARE → centru: **textul de probă** — `examene/masurare-ro/PROPUNERE_TEXT.md` (de fixat cu Kronos înainte de orice cifră);
+  pentru bibliotecă: licența și `robots.txt` la A (`europarl.europa.eu`) și B (`ccr.ro`, de citit de pe TUF).
+PREDARE → kronos (neschimbat): citirea ciornei (paza CM-X pe reuniune); CM-1 pașii 3–5; R4 zero `examene/r4/zero/`;
+  CTX-1 `cdc544cd…d905`; `examene/conversatie-2/` `bea4ac94…ae0a`.
 
 ## Urmează
-- După scurgerile pe amestecul nou (~3–4 ian): R4-EN ≥ 40, CM-D ≥ 150, CM-X ≥ 150 și nota martorului pe reuniune —
-  verific doar numerele, fără să schimb regula.
+- După răspunsul bibliotecii (licența A / B): programul de aducere + construire a textului de probă, cu test (ca la R4).
+- După scurgerile pe amestecul nou (~3–4 ian): R4-EN ≥ 40, CM-D ≥ 150, CM-X ≥ 150 — verific doar numerele.
 
 ## Ce oferă proiectul celorlalți
-- `INVENTAR.md`, CTX-1, RAT-1, PLAN-1, COD-1, R4 (programe, diagnostic, regula zero), conversatie-2, CM-1, planul D.
+- `INVENTAR.md`, CTX-1, RAT-1, PLAN-1, COD-1, R4, conversatie-2, CM-1, planul D, **bpO pentru un model străin**.
 
 ## De ce are nevoie de la ceilalți
-- **Kronos (prin centru):** `surse_zero.json`; scurgerile R4 zero + CM-1 pe linia nouă în fereastra Windows (~3–4 ian).
-- **Biblioteca (prin centru):** `scoate_din_set.py` cu lista CM-1 pe orice set cu paginile „Wikipedia:”, înaintea pachetului.
+- **biblioteca (prin centru):** licența și regulile site-ului pentru sursele A și B din `masurare-ro/PROPUNERE_TEXT.md`.
+- **Kronos (prin centru):** `surse_zero.json`; scurgerile R4 zero + CM-1 pe linia nouă (~3–4 ian); predicția §9.7.
 
 ## Blocaje / nevoie de Adrian
-- Niciunul.
+- Aștept centrul (părere): `legislatie.just.ro` („ai-train=no”, roboții de AI opriți) — îl lăsăm deoparte și pentru măsurare? Eu: da, deoparte.
