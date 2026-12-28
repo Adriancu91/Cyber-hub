@@ -38,13 +38,13 @@ FNR == 1 { fi++; sub(/^\357\273\277/, "") }
 { sub(/\r$/, "") }
 fi == 1 {
   if ($0 ~ /^[ \t]*$/ || $0 ~ /^#/) next
-  if ($0 !~ /^[0-9][0-9]*[ \t]+[SFCJN][ \t]+[^ \t]/) {
+  if ($0 !~ /^[0-9][0-9]*[ \t]+[SFCJNsfcjn][ \t]+[^ \t]/) {
     err(F1 ", randul " FNR ": nu are forma «numar litera intrebare» (litera: S, F, C, J sau N)"); next
   }
   nq++
   num = $0; sub(/[ \t].*$/, "", num)
   rest = $0; sub(/^[0-9]+[ \t]+/, "", rest)
-  qfel[nq] = substr(rest, 1, 1); qtxt[nq] = trim(substr(rest, 2)); nfel[qfel[nq]]++
+  qfel[nq] = toupper(substr(rest, 1, 1)); qtxt[nq] = trim(substr(rest, 2)); nfel[qfel[nq]]++
   if (num + 0 != nq) err(F1 ", randul " FNR ": are numarul " num ", dar ar trebui " doua(nq))
   next
 }
@@ -177,7 +177,7 @@ while [ $# -gt 0 ]; do
   esac
 done
 
-case "$cmd" in pregateste|numara) ;; *) sed -n '2,13p' "$0" | sed 's/^# \{0,1\}//'; exit 2;; esac
+case "$cmd" in pregateste|numara) ;; *) sed -n '2,12p' "$0" | sed 's/^# \{0,1\}//'; exit 2;; esac
 [ "${#poz[@]}" -eq 3 ] || moare "trebuie trei cai: intrebarile, raspunsurile si notele (la «numara») sau dosarul (la «pregateste»)"
 Q="${poz[0]}"; R="${poz[1]}"; N="${poz[2]}"
 nume_bun "$rulare" || moare "--rulare trebuie dat: doar litere fara diacritice, cifre, punct, liniuta (cel mult 64)"
@@ -185,7 +185,6 @@ case "$forma" in *[!SFCJN0-9=,]*|'') moare "--forma arata asa: S=10,F=10,C=10,J=
 [ -s "$Q" ] || moare "nu gasesc (sau e gol) fisierul de intrebari: $Q"
 [ -s "$R" ] || moare "nu gasesc (sau e gol) fisierul de raspunsuri: $R"
 [ -n "$lista" ] || { lista="$(basename "$Q")"; lista="${lista%.txt}"; }
-nume_bun "$lista" || moare "numele listei (numele fisierului de intrebari sau --lista) are semne nepotrivite"
 
 ruleaza() { # $1 = modul, restul = fisierele
   local mod="$1"; shift
@@ -209,9 +208,14 @@ fi
 # --- numara ---
 [ -s "$N" ] || moare "nu gasesc (sau e gol) fisierul de note: $N"
 nume_bun "$conditii" || moare "--conditii: doar litere, cifre, punct, liniuta (de exemplu c1)"
+nume_bun "$lista" || moare "numele listei se ia din numele fisierului de intrebari si are semne nepotrivite (spatii, diacritice); da-l cu --lista, de exemplu --lista lista-adrian-01"
 [ -n "$data" ] || data="$(date +%F)"
 case "$data" in [0-9][0-9][0-9][0-9]-[0-9][0-9]-[0-9][0-9]) ;; *) moare "--data arata asa: 2026-12-28";; esac
 
+[ ! -e "$iesire" ] || moare "exista deja $iesire — nu scriu peste el; da alt nume la --iesire sau muta-l"
+if [ -n "$tabel" ]; then for f in "$Q" "$R" "$N"; do
+  if [ "$tabel" = "$f" ] || [ "$tabel" -ef "$f" ]; then moare "--tabel nu poate fi unul dintre cele trei fisiere de intrare"; fi
+done; fi
 SHAL="$(ruleaza canon "$Q" | sha)" || exit 1
 SHAR="$(sha < "$R")"; SHAN="$(sha < "$N")"
 JSON="$(ruleaza json "$Q" "$R" "$N")" || exit 1

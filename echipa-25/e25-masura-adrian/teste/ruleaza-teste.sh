@@ -89,6 +89,15 @@ egal "foaia de citit are 8 perechi" 8 "$(grep -c '^Răspuns:' "$D/foi/masura-t1-
 refuza "nu sterge un fisier de note care exista" "exista deja" "$U" pregateste --rulare t1 --forma "$F" "$Q" "$R" "$D/foi"
 refuza "notele necompletate nu se numara" "fara litera" "$U" numara --rulare t11 --forma "$F" --iesire "$D/x.json" "$Q" "$R" "$D/foi/note-t1.txt"
 
+echo "7b. Paze marunte"
+sed 's/^\(0[0-9]\) \([SFCJN]\) /\1 \L\2 /' "$Q" > "$D/q-mici.txt"
+merge "litera felului scrisa mic e primita" "$U" numara --rulare t12 --data 2026-12-28 --lista lista-proba-01 --forma "$F" --iesire "$D/n12.json" "$D/q-mici.txt" "$R" "$N"
+egal "si da aceeasi amprenta a listei" "$(grep sha256_lista "$D/n1.json")" "$(grep sha256_lista "$D/n12.json")"
+refuza "nu scrie peste un numaratori.json care exista" "exista deja" "$U" numara --rulare t13 --forma "$F" --iesire "$D/n1.json" "$Q" "$R" "$N"
+cp "$Q" "$D/q-copie.txt"
+refuza "tabelul nu poate fi fisierul de intrebari" "nu poate fi" "$U" numara --rulare t14 --forma "$F" --tabel "$D/q-copie.txt" --iesire "$D/x.json" "$D/q-copie.txt" "$R" "$N"
+egal "fisierul de intrebari a ramas neatins" "$(sha256sum < "$Q")" "$(sha256sum < "$D/q-copie.txt")"
+
 echo "8. Forma adevarata a regulii: 50 de randuri, cate 10 din fiecare fel (fara --forma)"
 #   Note: g la 01–05 (felul S), j la 11–14 (felul F), restul b => bine 41, jumatate 4, gresit 5, jumatati 2*5+4 = 14, greseli 7
 : > "$D/lista-proba-50.txt"; : > "$D/r50.txt"; : > "$D/n50.txt"

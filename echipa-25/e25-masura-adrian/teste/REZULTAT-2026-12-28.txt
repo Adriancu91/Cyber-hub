@@ -1,5 +1,5 @@
 # Rezultatul testelor uneltei noteaza.sh — SIMULARE pe procesor, fișiere inventate
-# Rulat: 2026-12-28 19:20 · GNU bash, version 5.2.21(1)-release (x86_64-pc-linux-gnu) · mawk 1.3.4 20240123 · comanda: bash teste/ruleaza-teste.sh
+# Rulat: 2026-12-28 19:21 · GNU bash, version 5.2.21(1)-release (x86_64-pc-linux-gnu) · mawk 1.3.4 20240123 · comanda: bash teste/ruleaza-teste.sh
 
 1. Numaratoarea obisnuita
   bine   : ruleaza
@@ -49,6 +49,12 @@
   bine   : foaia de citit are 8 perechi
   bine   : nu sterge un fisier de note care exista
   bine   : notele necompletate nu se numara
+7b. Paze marunte
+  bine   : litera felului scrisa mic e primita
+  bine   : si da aceeasi amprenta a listei
+  bine   : nu scrie peste un numaratori.json care exista
+  bine   : tabelul nu poate fi fisierul de intrebari
+  bine   : fisierul de intrebari a ramas neatins
 8. Forma adevarata a regulii: 50 de randuri, cate 10 din fiecare fel (fara --forma)
   bine   : ruleaza
   bine   : total
@@ -56,4 +62,4 @@
   bine   : felul F
   bine   : greseli 7 in rand
 
-TESTE: 46 bune, 0 gresite
+TESTE: 51 bune, 0 gresite
