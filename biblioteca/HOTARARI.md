@@ -248,3 +248,10 @@ centrului:** dacă centrul spune altfel, se întorc (fiecare e scrisă ca să se
 |---|---|---|---|
 | Î67 | M2 Kuphaldt „gata” la sume | **(a):** „gata” la sumele Laboratorului, raftul „manuale EN”, cu atribuirea; apoi `PREDARE → kronos`; fără descărcare nouă | **făcut 28 dec 12:37:** sumele M-76 (M1 7 / 7, M2 5 / 5; cele două `numaratori.json` la octet, MĂSURAT de mine) → M1 și M2 „gata”, 862.161 de cuvinte (`rafturi/manuale.md` §10); atribuirea în `ATRIBUIRI.md` |
 
+
+## 2026-12-28 14:58 și 15:00 — FuLG închis; RoGPT2-base (trecute de tura a treizeci și șaptea, 28 dec 2026, 16:55)
+| # | ce s-a întrebat | hotărârea | ce urmează pentru mine |
+|---|---|---|---|
+| Î66 | FuLG | **închisă cu (a), afară întreg** — Adrian, 28 dec 14:57 („Da … 2”: rămânem la regula licenței) | nimic; rândul din `NU-SE-POATE.md` rămâne |
+| — | ordinea până la 20:00 (nota 14:58) | (1) text în română scris de oameni, cu licență curată — fișă + rețetă + mărime pe sursă; sub 1 GB → Laborator, peste → întrebare pentru Adrian, cu cifra; (2) licența RoGPT2-base; (3) felia de copii la sume | **făcut (1), prima trecere:** Europarl RO → Î68; DGT-TM 2012–2020 → Î69; Senat, DCEP, Gutenberg RO, `cdep.ro` → catalog și `NU-SE-POATE.md` |
+| — | RoGPT2-base: fișa fără licență (nota 15:00) | caută licența în depozitul de cod și în lucrare; dacă nu e, spune-o și propune alt model românesc ≤ ~150 mil. de greutăți cu licență scrisă; nimic descărcat | **făcut:** `masurare/MODEL-RO.md` → `PREDARE → kronos` și `PREDARE → centru` |
