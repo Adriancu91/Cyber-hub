@@ -1,1 +1,1 @@
-liber · terminat 2026-12-28 09:01 · următorul pas: A5 pe placă cu primul model de 16 straturi; A6 după B2; restul „Primele 10” (Z4-2 p. 2, Z5-2)
+ocupat · început 2026-12-28 09:42 · sarcina: Z4-2 p. 2 (oprirea la primul punct de control nereușit, „Primele 10” e25-revizie-os) + predările e25 citite · estimat gata: 12:30
