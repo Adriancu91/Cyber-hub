@@ -82,16 +82,16 @@ Fișele sunt în ordinea pașilor din sarcină (1–5). Tabelul „cuvinte bune 
 
 | revista (site) | licența | acces deschis din | articole ≤ 2021 în DOAJ | titluri românești în probă | articole românești, SOCOTIT | `robots.txt` | OAI-PMH | verdict |
 |---|---|---|---|---|---|---|---|---|
-| Studia Universitatis Moldaviae: Stiinte Sociale (`social.studiamsu.md`) | CC BY; confirmată pe site (BY 4.0) | 2007 | 1499 | 49 din 49 | 1499 | liber | — | **trece** |
-| Studia Universitatis Moldaviae: Stiinte Umanistice (`humanities.studiamsu.md`) | CC BY; confirmată pe site (BY 4.0) | 2007 | 1597 | 36 din 39 | 1474 | liber | — | **trece** |
-| Studia Universitatis Moldaviae: Stiinte ale Educatiei (`educational.studiamsu.md`) | CC BY; confirmată pe site (BY 4.0) | 2007 | 1692 | 34 din 41 | 1403 | liber | — | **trece** |
-| Studia Universitatis Moldaviae: Stiinte reale si ale naturii (`natural.studiamsu.md`) | CC BY; confirmată pe site (BY 4.0) | 2007 | 1160 | 35 din 39 | 1041 | nu are (răspuns fără reguli) | — | **trece** |
+| Studia Universitatis Moldaviae: Stiinte Sociale (`social.studiamsu.md`) | CC BY; confirmată pe site (BY 4.0) | 2007 | 1499 | 49 din 49 | 1499 | liber | — | de întrebat (pe articolul vechi scrie doar „©”: văzut de `e25-surse-ro2`, §6.2) |
+| Studia Universitatis Moldaviae: Stiinte Umanistice (`humanities.studiamsu.md`) | CC BY; confirmată pe site (BY 4.0) | 2007 | 1597 | 36 din 39 | 1474 | liber | — | de întrebat (pe articolul vechi scrie doar „©”: văzut de `e25-surse-ro2`, §6.2) |
+| Studia Universitatis Moldaviae: Stiinte ale Educatiei (`educational.studiamsu.md`) | CC BY; confirmată pe site (BY 4.0) | 2007 | 1692 | 34 din 41 | 1403 | liber | — | de întrebat (pe articolul vechi scrie doar „©”: văzut de `e25-surse-ro2`, §6.2) |
+| Studia Universitatis Moldaviae: Stiinte reale si ale naturii (`natural.studiamsu.md`) | CC BY; confirmată pe site (BY 4.0) | 2007 | 1160 | 35 din 39 | 1041 | nu are (răspuns fără reguli) | — | de întrebat (pe articolul vechi scrie doar „©”: văzut de `e25-surse-ro2`, §6.2) |
 | Buletinul Academiei de Ştiinţe a Moldovei: Ştiinţe Medicale (`bulmed.md`) | CC BY; confirmată pe site (BY 4.0) | 2005 | 486 | 45 din 47 | 465 | liber | da | **trece** |
 | Agricultural Science (`press.utm.md`) | CC BY; doar pe fișa DOAJ | 2005 | 537 | 21 din 27 | 418 | necitit (403) | — | necitit (site-ul nu se deschide) |
 | Revista Institutului Naţional de Justiţie (`inj.md`) | CC BY; doar pe fișa DOAJ | 2007 | 254 | 38 din 48 | 201 | `ai-train=no` | — | **nu** (`robots.txt`) |
 | Revista Naţională de Drept (`revistestiintifice.md`) | CC BY; doar pe fișa DOAJ | 2014 | 103 | 46 din 48 | 99 | necitit (000) | — | necitit (site-ul nu se deschide) |
 | Tyragetia (`nationalmuseum.md`) | CC BY; confirmată pe site (BY 4.0) | 2007 | 439 | 9 din 46 | 86 | nu are (răspuns fără reguli) | — | **trece** |
-| Revista de Etnologie şi Culturologie (`ethnology.ich.md`) | CC BY; confirmată pe site (BY 4.0) | 2006 | 74 | 32 din 43 | 55 | liber | — | **trece** |
+| Revista de Etnologie şi Culturologie (`ethnology.ich.md`) | CC BY; confirmată pe site (BY 4.0) | 2006 | 74 | 32 din 43 | 55 | liber | — | de întrebat (pe articolul vechi scrie doar „©”: văzut de `e25-surse-ro2`, §6.2) |
 | Psihologie (`key.upsc.md`) | CC BY; confirmată pe site (CC-BY) | 2009 | 103 | 11 din 46 | 25 | liber | — | **trece** |
 | Dialogica: Revistă de Studii Culturale și Literatură (`dialogica.usm.md`) | CC BY; confirmată pe site (BY 4.0) | 2019 | 32 | 17 din 29 | 19 | liber | — | **trece** |
 | One Health & Risk Management (`journal.ohrm.bba.md`) | CC BY; doar pe fișa DOAJ | 2020 | 212 | 4 din 47 | 18 | necitit (503) | — | necitit (site-ul nu se deschide) |
@@ -115,9 +115,19 @@ Notă la „probabil puțin în română”: titlurile din DOAJ sunt englezești
 | România, „trece” | 7 | 2.762 | ~1.970 | **~7,9 milioane** (5,9–9,9) |
 | România, licența doar pe DOAJ (de citit de om) | 4 | 881 | ~790 | ~3,2 milioane |
 | România, nemăsurat (11 reviste fără articole ≤ 2021 în DOAJ: Transilvania, Litua, Terra Sebus, Romanoslavica, Analele „Brâncuși” ș.a.) | 11 | ? | ? | ? |
-| R. Moldova, „trece” | 9 | 7.082 | ~6.070 | **~24 de milioane** (18–30) |
+| R. Moldova, „trece” | 4 | 1.060 | ~595 | **~2,4 milioane** după DOAJ — dar vezi nota despre Buletinul AȘM |
+| R. Moldova, de întrebat (*Studia Universitatis Moldaviae* ×4 și Revista de Etnologie: licența nu e pe articolele vechi) | 5 | 6.022 | ~5.470 | ~22 de milioane (16–27) |
 | R. Moldova, site-ul nu se deschide din cloud | 6 | ≥ 1.045 | ≥ 535 | ≥ 2 milioane |
 
+- **Îndreptare după sesiunea-soră `e25-surse-ro2`** (ea a deschis articole; eu nu): (a) la *Studia Universitatis
+  Moldaviae* și la *Revista de Etnologie și Culturologie* licența CC BY e pe site și în DOAJ, dar **pe articolul
+  vechi scrie doar „©”** → le-am mutat de la „trece” la „de întrebat”; (b) la *Buletinul AȘM – Științe Medicale*
+  licența e scrisă pe pagina fiecărui articol, iar site-ul are **3.342 de fișe până în 2021** (ea: ~9–10 milioane de
+  cuvinte) — de șapte ori mai mult decât cele 486 din DOAJ. **Deci numărătorile mele din DOAJ sunt un minim**, nu
+  mărimea adevărată a revistelor.
+- **Revista *Transilvania*** (Sibiu; „nemăsurat” în tabel): pagina ei `revistatransilvania.ro/open-access-statement/`
+  (citită de mine) scrie acces deschis din 2010 și CC BY 4.0, autorii își păstrează drepturile; are arhivă pe site.
+  Nu-și trimite articolele la DOAJ, deci n-am o numărătoare — merită măsurată pe site (revistă de cultură, în română).
 - **Cea mai mare bucată:** *Studia Universitatis Moldaviae* (Universitatea de Stat din Moldova), 4 serii cu titluri
   aproape toate românești: **5.948 de articole până în 2021** (MĂSURAT), ~5.400 românești (SOCOTIT) — în jur de
   20 de milioane de cuvinte. Site-urile seriilor sunt WordPress (fără OAI-PMH): articolele se iau ca PDF, pagină cu
@@ -134,7 +144,8 @@ Notă la „probabil puțin în română”: titlurile din DOAJ sunt englezești
   Veterinar, Farmacist.ro, Psihiatru.ro) → punctul 4 / semnul obișnuit; (6) CC BY cere **numele autorilor** — se
   păstrează în manifest, nu se scot; (7) un site (`hui.uaic.ro`) are text de reclamă străină băgat în pagină
   (pare spart) → de ocolit.
-- **Verdict:** **trec 16 reviste** (7 din România, 9 din R. Moldova), cu întrebarea (1) pusă centrului; 4 cer un om
+- **Verdict:** **trec 11 reviste** (7 din România, 4 din R. Moldova), cu întrebarea (1) pusă centrului; 5 din
+  R. Moldova (cele mai mari) sunt „de întrebat”; 4 cer un om
   care să citească pagina de licență; 3 nu trec (`ai-train=no`: Noua Revistă de Drepturile Omului, Studia Antiqua et
   Archaeologica, Revista Institutului Național de Justiție); restul sunt mici, nemăsurate sau necitite.
 
@@ -215,6 +226,12 @@ Hotărârile instanțelor obișnuite (`scj.ro`, `rolii.ro`) au oricum nume de p�
   (Institutul Național al Patrimoniului), licență „Open Under-PSI” (informație a sectorului public), adunat în 2016;
   „…in the public administration domain” — 9.064.764 de cuvinte de pe site-uri guvernamentale, **licența nu apărea**
   în pagina primită; stenogramele 2016–2018 ale Camerei (fișă fără licență vizibilă; sunt cuprinse în colecția mare).
+- **A doua urmă, aceeași sursă de bază:** lucrarea „ParlaMint-RO: Chamber of the Eternal Future” (atelierul
+  ParlaCLARIN, 2022; citită de mine: `aclanthology.org/2022.parlaclarin-1.19.pdf`) descrie un corpus al ședințelor
+  Camerei Deputaților **2000–2020: 1.832 de ședințe, peste 109 milioane de cuvinte** (SCRIS DE SURSĂ), făcut tot din
+  stenogramele de pe `cdep.ro`. Lucrarea nu scrie sub ce licență e dat corpusul și nici unde se descarcă (doar
+  programele, pe GitHub); `biblioteca` a găsit că ParlaMint-RO lipsește din ParlaMint 5.0. E o confirmare a mărimii
+  (zeci de milioane de cuvinte de stenograme există), nu o sursă gata.
 
 ### 2.7 Alte resurse românești de pe ELRC-SHARE — **doar urme, de citit proaspăt**
 Citite prin unealta de citire, din copii păstrate și trunchiate (unde scriu „nu apărea”, câmpul lipsea din textul
@@ -398,9 +415,9 @@ burtă** (scrisul programului de adus, curățarea, proba de 30), nu măsurător
 | — | **Stenogramele Parlamentului 1996–2018** (ELRC-SHARE) | 2.6 | 75 mil. SCRIS DE SURSĂ | ~4 (un singur fișier CSV) | ~19 mil. | **de întrebat** | copie a `cdep.ro`; reguli necitite; politică |
 | 1 | Curtea de Justiție a UE, 2007–2012 (hotărâri, concluzii, ordonanțe) | 3.1 | ~35 mil. SOCOTIT (25–45); ~5.700 de documente MĂSURAT | ~12 | ~3 mil. | trece, cu condiții | hotărârea despre numele persoanelor fizice; pondere (registru juridic) |
 | 2 | ELTeC-rom, 86 de romane 1840–1920 | 4.1 | 5.336.764 SCRIS DE SURSĂ | ~3 | ~1,8 mil. | trece | proba de 30 (greșeli de literă); dublurile cu Wikisource |
-| 3 | *Studia Universitatis Moldaviae*, 4 serii | 1 | ~21,7 mil. SOCOTIT (16–27) | ~20 | ~1 mil. | trece, cu întrebare | licența pentru anii vechi; PDF; fără OAI |
+| 3 | *Studia Universitatis Moldaviae*, 4 serii | 1 | ~21,7 mil. SOCOTIT (16–27) | ~20 | ~1 mil. | **de întrebat** | pe articolele vechi scrie doar „©” (`e25-surse-ro2`); PDF; fără OAI |
 | 4 | *Sociologie Românească* | 1 | ~5,4 mil. SOCOTIT | ~6 | ~0,9 mil. | trece, cu întrebare | licența pentru anii vechi (acces deschis „din 1990”) |
-| 5 | Celelalte 5 reviste „trece” din R. Moldova și 6 din România (Buletinul AȘM medical, Polis, Diacronia, Tyragetia ș.a.) | 1 | ~5,1 mil. SOCOTIT, împreună | ~27 (câte un program mic pe site) | ~0,19 mil. | trece, cu întrebare | multe site-uri mici; medicina |
+| 5 | Celelalte 4 reviste „trece” din R. Moldova și 6 din România (Buletinul AȘM medical, Polis, Diacronia, Tyragetia ș.a.) | 1 | ~4,9 mil. SOCOTIT după DOAJ, împreună (Buletinul AȘM singur: ~9–10 mil. după `e25-surse-ro2`) | ~27 (câte un program mic pe site) | ~0,19 mil. | trece, cu întrebare | multe site-uri mici; medicina |
 | 6 | RoDraCor, cele 40 de piese care nu vin din Wikisource | 4.2 | ~0,4 mil. SOCOTIT | ~2 | ~0,2 mil. | trece | anii morții autorilor, de citit pe Wikidata |
 | 7 | 4 reviste din România cu licența doar pe fișa DOAJ (RTSA, Symbolon, Farmacist.ro, Psihiatru.ro) | 1 | ~3,2 mil. SOCOTIT | ~10 + cititul licențelor de un om | ~0,3 mil. | de întrebat | pagina de licență |
 | 8 | Jurisprudența UE dinainte de 2007, în română | 3.2 | sub 1,5 mil. SOCOTIT | ~1 (cu programul de la 3.1) | — | trece | se ia odată cu 3.1 |
@@ -414,9 +431,10 @@ instanțelor / Curtea de Conturi / CSM (`ai-train=no` sau roboți AI opriți), M
 bibliotecile digitale cu scanări (fără licență scrisă), culegerile „libere” de pe Hugging Face cu autori în viață,
 cele 55 + 5 reviste NC / ND, 3 reviste cu `ai-train=no`.
 
-**Socoteala mare (SOCOTIT, cu toate presupunerile de mai sus):** dacă trec locurile 1–6, se adună **în jur de 70 de
-milioane de cuvinte românești** (între ~50 și ~90). Din golul de 100–150 de milioane rămâne deci cam jumătate
-neacoperit, iar jumătate din ce am găsit e drept european tradus. Cele mai bune urme pentru rest: **stenogramele
+**Socoteala mare (SOCOTIT, cu toate presupunerile de mai sus):** locurile 1, 2, 4, 5 și 6 (cele cu „trece”) adună
+**în jur de 55–60 de milioane de cuvinte românești** (35 + 5,3 + 5,4 + ~5–12 + 0,4), din care două treimi sunt drept
+european tradus; cu *Studia* (dacă revista confirmă licența) ar fi ~80. Din golul de 100–150 de milioane rămâne deci
+cam jumătate neacoperit. Cele mai bune urme pentru rest: **stenogramele
 Parlamentului de pe ELRC-SHARE (75 de milioane, 2.6 — dacă centrul le primește, golul aproape se închide)**, Curtea
 Constituțională a României (de pe TUF) și revistele nemăsurate (Transilvania ș.a.).
 
