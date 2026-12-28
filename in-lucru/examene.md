@@ -1,1 +1,1 @@
-liber · terminat 2026-12-28 20:31 · următorul pas: REZUMAT.json al Laboratorului (ruleaza_plan.py pe rafturile noi) verificat față de plan_tuf.json; programul de aducere a textului §9 după răspunsul bibliotecii
+ocupat · început 2026-12-29 00:25 · sarcina: verific REZUMAT.json al scurgerilor (M-83) față de plan_tuf.json; textul §9 după răspunsurile bibliotecii · estimat gata: 01:30
