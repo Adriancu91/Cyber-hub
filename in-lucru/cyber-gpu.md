@@ -1,1 +1,1 @@
-ocupat · început 2026-12-28 20:08 · sarcina: C-216 (E) b R-4 pasul (2) — Plan::with_act_recompute + SIMULARE la bit · estimat gata: 22:30
+liber · terminat 2026-12-28 20:31 (sesiunea 541) · următorul pas: C-216 (E) b R-4 pasul (3) — h1 / h2 refăcute din LN (predicția întâi); verdictul „fără acc” (FA-1…FA-5) și R4P-1…R4P-4 la probele lor; CGQ-1 / CGQ-3 la prima noapte cu cheia G
