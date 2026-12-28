@@ -1,0 +1,53 @@
+#!/usr/bin/env bash
+# Butonul „probă: pregătește”: proba-pregateste <cand> <fisier-lista> <nume> [depozit-OS]
+#   → partea de pe hârtie a unei probe de placă (placa/GHID_OPUS.md §2, pașii 1–4). NU atinge stația și NU scrie în hub.
+# Face: `candidat <cand>` (fișierele + sumele) → copia OS-ului la commitul din VERSIUNE → fiecare rând `test-placa` prin
+# tools/verifica-rand.py → `teste.txt` (cu rând nou la sfârșit), mărimea și SHA-256 → textul pentru `porneste-test.txt`.
+# Ieșirea: $IESIRI/<nume>/ (implicit /mnt/user-data/outputs/<nume>/); candidatul rămâne unde îl pune `candidat`. Depozitul OS: al patrulea parametru sau OS=<cale>.
+[ $# -lt 3 ] && { echo "folosire: proba-pregateste <cand> <fisier-lista> <nume> [depozit-OS]"; exit 1; }
+C=$1; L=$(readlink -f "$2"); NUME=$3; OS=${4:-${OS:-/home/claude/cyber-universe}}
+H=${HUB:-$(git -C "$(dirname "$0")" rev-parse --show-toplevel 2>/dev/null)}; IES=${IESIRI:-/mnt/user-data/outputs}; D=$IES/$NUME
+stop() { echo "!!! OPRIT la pasul $1: $2"; echo "    (nimic pe stație, nimic în hub; ce s-a pregătit până aici e în $D)"; exit "${3:-2}"; }
+case "$NUME" in *[!A-Za-z0-9._-]*|'') stop 0 "numele probei: doar litere, cifre, punct, liniuță" 1;; esac
+[ -f "$L" ] || stop 0 "nu găsesc lista $2" 1
+mkdir -p "$D" || stop 0 "nu pot face $D" 1
+echo "== 1. candidatul $C =="
+"${CANDIDAT:-$H/centru/unelte/candidat}" "$C" || stop 1 "candidatul $C nu a venit întreg sau sumele nu se potrivesc"
+V=${CANDIDATI:-/mnt/user-data/outputs}/$C/VERSIUNE; K=$(grep -oE '\b[0-9a-f]{7,40}\b' "$V" | head -1); [ -n "$K" ] || stop 1 "nu găsesc commitul în $V"
+echo "== 2. copia OS-ului la ${K:0:8} (din $OS, doar citire) =="
+git -C "$OS" cat-file -e "$K^{commit}" 2>/dev/null || git -C "$OS" fetch -q 2>/dev/null
+git -C "$OS" cat-file -e "$K^{commit}" 2>/dev/null || stop 2 "depozitul $OS nu are commitul $K (git fetch acolo, sau dă calea bună)"
+rm -rf "$D/os"; mkdir -p "$D/os" && git -C "$OS" archive "$K" | tar -x -C "$D/os" || stop 2 "nu am putut scoate copia"
+echo "   gata: $D/os"
+echo "== 3. lista, rând cu rând =="
+LC_ALL=C grep -q $'\r' "$L" && stop 3 "lista are sfârșit de rând de Windows (\\r) — refă-o cu rânduri simple"
+LC_ALL=C grep -qP '[^\x00-\x7F]' "$L" && stop 3 "lista are litere în afara ASCII (diacritice?)"
+head -1 "$L" | grep -qE '^ceas [0-9]+$' || echo "   ?? prima linie nu e «ceas N» (GHID §2.3: ceas 70, probe scurte ceas 60) — verifică"
+n=$(grep -c '^test-placa' "$L"); echo "   $(grep -c '' "$L") rânduri, din care $n «test-placa»"
+[ "$n" -gt 3 ] && echo "   ?? $n rânduri de placă: cât defectul E10 nu e reparat, martorul + cel mult 2 variante (GHID §2.3)"
+if [ "$n" -gt 0 ]; then
+  mapfile -t R < <(grep '^test-placa' "$L")
+  python3 "$D/os/tools/verifica-rand.py" "${R[@]}" > "$D/verifica-rand.txt" 2>&1; rc=$?
+  grep -E '^(PRIMIT|REFUZAT|verifica-rand)|motiv:' "$D/verifica-rand.txt" | cut -c1-150
+  [ $rc = 0 ] || stop 3 "verifica-rand a dat codul $rc (1 = rând refuzat, 2 = unealta n-a putut rula); întreg: $D/verifica-rand.txt"
+fi
+echo "== 4. teste.txt =="
+cp "$L" "$D/teste.txt"; [ -n "$(tail -c1 "$D/teste.txt")" ] && { echo >> "$D/teste.txt"; echo "   (am adăugat rândul nou de la sfârșit)"; }
+O=$(wc -c < "$D/teste.txt"); S=$(sha256sum "$D/teste.txt" | cut -d' ' -f1)
+echo "   $D/teste.txt · $O octeți · sha256 $S"
+echo "   pentru note (scurt): $O o. · ${S:0:8}…${S: -4}"
+echo "== 5. textul pentru porneste-test.txt (ASCII, \\r\\n) =="
+printf 'proba %s - candidat %s (%s) - lista %s octeti sha256 %s...%s - centrul %s\r\n' "$NUME" "$C" "${K:0:7}" "$O" "${S:0:8}" "${S: -4}" \
+  "$(TZ=Europe/Bucharest date '+%Y-%m-%d %H:%M')" | LC_ALL=C tr -cd '\11\12\15\40-\176' > "$D/porneste-test.txt"
+echo "   $D/porneste-test.txt · $(wc -c < "$D/porneste-test.txt") octeți: $(tr -d '\r\n' < "$D/porneste-test.txt")"
+printf 'proba=%s\ncandidat=%s\ncommit=%s\nlista=%s\nocteti=%s\nsha256=%s\n' "$NUME" "$C" "$K" "$2" "$O" "$S" > "$D/proba.txt"
+cat <<F
+== PREGĂTIT pe hârtie. Ce rămâne centrului (unealta NU le face; GHID §2, pașii 5–8) ==
+ 1. „da”-ul lui Adrian în chat pentru proba asta (temeiul din DECIZII) — fără el nu pornești.
+ 2. Pe stație: laborator-ocupat.txt = LIBER; în plan/coada.md al lui Kronos nicio sarcină in_lucru (în minutul pornirii).
+ 3. Scrierea pe stick, în ordine: VERSIUNE, BOOT\\kernel (= kernel-gpu-scrie), BOOT\\initrd.tar, auto\\teste.txt.
+ 4. Recitirea de pe stick și comparația la octet: centru/unelte/verifica-stick $C ; teste.txt = $O o., $S
+ 5. Notele: proba-note $NUME $C $2 "<temei>"   (DECIZII + COADA + C-205 «WINDOWS OCUPAT»)
+ 6. Pornirea: porneste-test.txt (textul de mai sus). Apoi trezirea la 10 minute și una la sfârșitul estimat.
+ 7. La sfârșit: proba-gata $NUME "<ce a ieșit>"   («WINDOWS LIBER» + rândul de sfârșit) și REZULTAT.md după șablon.
+F

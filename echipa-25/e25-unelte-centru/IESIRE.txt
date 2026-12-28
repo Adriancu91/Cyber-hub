@@ -51,3 +51,42 @@ $ tura 4   (rândurile alarmelor)
   2026-12-28 16:46 · ALARMĂ 16:46: laptopul e pe baterie de peste 60 s, bateria 100 %** (procesorul 66 C). Bancul merge mai departe; la 50 % trec singur pe „putere mi
    scrisori noi în poștă: 3 (citește-le cu centru/unelte/posta)
 
+##### proba-pregateste — probă pe copie (HUB=/tmp/hub-copie IESIRI=/tmp/proba-iesiri, depozitul OS clonat doar pentru citire), 2026-12-28 19:18
+$ proba-pregateste cand-857q echipa-25/e25-revizie-motor/gata/LISTA-PF4-73e5bd8.txt pf4-proba-unealta /home/claude/os-citire
+== 1. candidatul cand-857q ==
+initrd.tar: OK
+VERSIUNE: OK
+kernel-gpu-scrie: OK
+commit 73e5bd8097789ba52d327fa8a9e01204540f14c8
+data 2026-12-28T14:06:00Z
+gata în /mnt/user-data/outputs/cand-857q (kernel + initrd: SendUserFile → fileUuid; VERSIUNE: stagedPath)
+== 2. copia OS-ului la 73e5bd80 (din /home/claude/os-citire, doar citire) ==
+   gata: /tmp/proba-iesiri/pf4-proba-unealta/os
+== 3. lista, rând cu rând ==
+   6 rânduri, din care 2 «test-placa»
+PRIMIT   test-placa --baza --pas-q8-adunare-2 --viteza-513 --lot-513 6 --pasi-513 8000 --punct-513 1000 --rata-kronos --start-pachet --adunare-loturi-
+PRIMIT   test-placa --baza --pas-q8-adunare-2 --viteza-513 --lot-513 6 --pasi-513 8000 --punct-513 1000 --rata-kronos --start-pachet --adunare-loturi-
+verifica-rand: 2 primite, 0 refuzate (codul lui ciclu.rs)
+== 4. teste.txt ==
+   /tmp/proba-iesiri/pf4-proba-unealta/teste.txt · 670 octeți · sha256 0d1ba7a8…8798
+   pentru note (scurt): 670 o. · 0d1ba7a8…8798
+== 5. textul pentru porneste-test.txt (ASCII, \r\n) ==
+   /tmp/proba-iesiri/pf4-proba-unealta/porneste-test.txt · 125 octeți: proba pf4-proba-unealta - candidat cand-857q (73e5bd8) - lista 670 octeti sha256 0d1ba7a8...8798 - centrul 2026-12-28 19:18
+== PREGĂTIT pe hârtie. Ce rămâne centrului (unealta NU le face; GHID §2, pașii 5–8) ==
+ 1. „da”-ul lui Adrian în chat pentru proba asta (temeiul din DECIZII) — fără el nu pornești.
+ 2. Pe stație: laborator-ocupat.txt = LIBER; în plan/coada.md al lui Kronos nicio sarcină in_lucru (în minutul pornirii).
+ 3. Scrierea pe stick, în ordine: VERSIUNE, BOOT\kernel (= kernel-gpu-scrie), BOOT\initrd.tar, auto\teste.txt.
+ 4. Recitirea de pe stick și comparația la octet: centru/unelte/verifica-stick cand-857q ; teste.txt = 670 o., 0d1ba7a8…8798
+ 5. Notele: proba-note pf4-proba-unealta cand-857q echipa-25/e25-revizie-motor/gata/LISTA-PF4-73e5bd8.txt "<temei>"   (DECIZII + COADA + C-205 «WINDOWS OCUPAT»)
+ 6. Pornirea: porneste-test.txt (textul de mai sus). Apoi trezirea la 10 minute și una la sfârșitul estimat.
+ 7. La sfârșit: proba-gata pf4-proba-unealta "<ce a ieșit>"   («WINDOWS LIBER» + rândul de sfârșit) și REZULTAT.md după șablon.
+
+$ proba-pregateste cand-857q /tmp/lista-rea.txt proba-rea …   (un rând cu o opțiune inventată; de la pasul 3) → codul 2
+== 3. lista, rând cu rând ==
+   2 rânduri, din care 1 «test-placa»
+REFUZAT  test-placa --baza --optiune-care-nu-exista
+         motiv: `--optiune-care-nu-exista` nu e o optiune cunoscuta a lui `test-placa` (cuvantul 33 din rand)
+verifica-rand: 0 primite, 1 refuzate (codul lui ciclu.rs)
+!!! OPRIT la pasul 3: verifica-rand a dat codul 1 (1 = rând refuzat, 2 = unealta n-a putut rula); întreg: /tmp/proba-iesiri/proba-rea/verifica-rand.txt
+    (nimic pe stație, nimic în hub; ce s-a pregătit până aici e în /tmp/proba-iesiri/proba-rea)
+
