@@ -1,4 +1,4 @@
-# Rețeta `europarl-ro` v1 — dezbaterile Parlamentului European în română (2007–2011) — **GATA DE RULAT, DAR NU ÎNAINTE DE Î68**
+# Rețeta `europarl-ro` v1 — dezbaterile Parlamentului European în română (2007–2011) — **DE RULAT ACUM (Î68 = (a); Adrian 28 dec 17:45; C-216)**
 Scrisă de sesiunea `biblioteca`, 28 dec 2026 (tura a treizeci și șaptea), după nota centrului din 28 dec 14:58 (text în
 română). Fișa: `rafturi/europarl-ro.md`; întrebarea: `INTREBARI.md` Î68; manifestul: `manifeste/europarl-ro.json`.
 Raft separat **„dezbateri UE (traducere oficială)”**, cu eticheta anilor 2007–2011, în niciun set fără hotărârea lui Adrian.
@@ -7,7 +7,7 @@ Raft separat **„dezbateri UE (traducere oficială)”**, cu eticheta anilor 20
 Un singur fișier, o singură cerere: `https://www.statmt.org/europarl/v7/ro-en.tgz` — **38.180.223 o.**, SHA-256
 `c7006977734fd6411ddc9275941eab38faa35d62657ad05448334cb5ddaace5f` (MĂSURAT 28 dec; serverul: din 16 mai 2012).
 Înăuntru se folosește doar `europarl-v7.ro-en.ro` (66.351.705 o., `a1e93417…850d`). Altă sumă → oprire, scris centrului.
-Licența și ce se scrie lângă date: fișa §2 (de completat după Î68 (1)).
+Licența și ce se scrie lângă date: fișa §2 (Î68 (1) = (a), nota centrului 28 dec 17:11); mențiunea din manifest se pune în `$D/SURSA.txt` lângă date.
 
 ## 2. Pașii (pe TUF; `H` = hub-ul la commitul acestei rețete; `D` = un dosar nou, gol, al bibliotecii)
 ```sh
@@ -48,4 +48,9 @@ intrare, programul 9.628.356 — `wc` numără altfel câteva semne). Unealta ș
   titlu care se termină cu „(dezbatere)” / „(prezentare succintă)”; un text se încheie după „Dezbaterea a fost închisă.”.
 - **EP5** textele sub 100 de cuvinte ies (titluri și liste de procedură): 430 de bucăți, 5.590 de cuvinte.
 - **EP6** un text identic cu unul de dinainte iese (0 azi).
-- **Alegerea:** nimic ales „după gust”; ce s-ar scoate pentru politică sau nume hotărăște Î68 (2)–(3).
+- **Alegerea:** nimic ales „după gust”; Î68 (2) = raft separat, Î68 (3) = numele rămân → nu se scoate nimic în plus
+  (cât ar fi ieșit după tiparul NB: fișa §7, `martor/nume_masura.py`).
+
+## 5. Ce se întoarce în hub după rulare (Laboratorul)
+Sumele de la §2 (cele patru `sha256sum`, cele două `cmp` „la fel”, cele 9 teste) și `ep/numaratori.json`; dacă se
+potrivesc cu §1 și §3, raftul „dezbateri UE” e „gata” (fișa §7) și trece în `GATA-PENTRU-KRONOS.md`.

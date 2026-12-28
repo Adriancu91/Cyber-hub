@@ -1,8 +1,8 @@
 {
  "sursa": "Europarl v7 (Philipp Koehn), perechea română–engleză; doar partea română (dezbaterile Parlamentului European, ian. 2007 – nov. 2011)",
  "pagina": "https://www.statmt.org/europarl/",
- "licenta": "NECLARĂ (Î68 (1)): pagina corpusului scrie doar „We are not aware of any copyright restrictions of the material” (citit 28 dec 2026); avizul juridic de azi al Parlamentului răspunde 403; avizul vechi (europarl.europa.eu/guide/disclaimer/default_en.htm, 2005): „Reproduction is authorised, provided the source is acknowledged, save where otherwise stated.”",
- "mentiune_ceruta": "citarea lucrării Koehn, MT Summit 2005; „© Uniunea Europeană, sursa: Parlamentul European”",
+ "licenta": "SE IA (Î68 (1) = (a), nota centrului 28 dec 17:11; Adrian 28 dec 17:45: „Adu dezbaterile din parlament”). Avizul juridic al Parlamentului, citit de centru pe copia sub-site-ului creche.europarl.europa.eu („Legal notice”): refolosirea datelor textuale îngăduită, și comercial, cu sursa numită; la reproducere parțială se dă adresa întregului; mențiunile de sursă nu se scot. Avizul din 2005 (citit și de biblioteca, 28 dec): „Reproduction is authorised, provided the source is acknowledged, save where otherwise stated.” Pagina principală a avizului de azi: necitibilă (de recitit când se deschide).",
+ "mentiune_ceruta": "„Europarl v7 (statmt.org/europarl), după dezbaterile Parlamentului European 2007–2011, © Uniunea Europeană; sursa: Parlamentul European, https://www.europarl.europa.eu/” + citarea lucrării Koehn, MT Summit 2005",
  "robots": "statmt.org/robots.txt: 404 (nu există), citit 28 dec 2026",
  "adus": "2026-12-28, în sesiunea biblioteca, doar pentru probă și martor (în afara hub-ului, șters la sfârșit); nu e copia bibliotecii",
  "fisiere": [
@@ -22,7 +22,7 @@
   "cuvinte_wc": 9628010,
   "scris_de_sursa_cuvinte": 9628010
  },
- "stare": "rețeta v1, gata de rulat; nu se rulează înainte de Î68",
+ "stare": "rețeta v1, de rulat pe TUF de Laborator (C-216); „gata” la sumele Laboratorului",
  "iesire": {
   "unealta": "europarl_ro 0.2.0 (Rust) = martorul Python, la octet",
   "texte": 1238,
@@ -35,5 +35,15 @@
    "octeti": 424,
    "sha256": "d963fba4b1274e79ad1bac0d9fdc01191ded382eaa912b1db0ee2f768768bf05"
   }
+ },
+ "raft": "dezbateri UE (traducere oficială), anii 2007–2011",
+ "nume_Î68_3b": {
+  "regula": "retete/europarl-ro/martor/nume_masura.py (doar măsoară)",
+  "randuri_atinse": 170,
+  "cuvinte_in_randuri": 4448,
+  "texte_atinse": 97,
+  "cuvinte_in_texte": 1108160,
+  "cum": "MĂSURAT 28 dec 2026 18:12 pe ieșirea martorului (sumele = rețeta §3)",
+  "hotarare": "rămân (Î68 (3) = (a))"
  }
 }

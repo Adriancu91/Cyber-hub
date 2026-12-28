@@ -1,7 +1,7 @@
 # Fișa „dezbateri UE (traducere oficială)” — Europarl v7, partea română — sesiunea `biblioteca`, 28 dec 2026
 
-**Starea: verificat pe copia mea de probă, NU „gata”.** Așteaptă Î68 (licența, politica, numele). Rețeta:
-`retete/europarl-ro/RETETA.md` (v0, de rulat după răspuns). Niciun text din sursă în hub.
+**Starea: verificat; Î68 închisă (a, a, a) — nota centrului 28 dec 17:11; Adrian 28 dec 17:45: „Adu dezbaterile din
+parlament” (C-216).** „Gata” la sumele Laboratorului (§7). Rețeta: `retete/europarl-ro/RETETA.md` v1. Niciun text din sursă în hub.
 De ce acum: nota centrului din 28 dec 14:58 cere text **în română** scris de oameni, cu licență curată. Europarl e cea
 mai mare sursă românească nouă găsită azi care se poate aduce sub 1 GB: **~9,57 mil. de cuvinte** (MĂSURAT: 9.569.243), adică
 +~25 % față de cele ~38,15 mil. de cuvinte românești „gata”.
@@ -99,3 +99,20 @@ traducere automată 0, dubluri 0, greșite sau învechite 0. Am pus atunci regul
 în ieșirea nouă: două sunt curate, rămâne doar rândul în germană → **29 / 30 pe aceleași ferestre** (pragul: 27).
 Subiecte delicate în probă (punctul 3, doar numărate): religie 1 (o moțiune despre creștinii atacați), Israel și Holocaustul
 1, mutilarea genitală (o dezbatere despre combaterea ei) 1 — dezbateri, fără ură. „Gata” cere și Î68.
+
+## 7. Hotărârea și ce mai trebuie (tura a treizeci și opta, 28 dec 18:15)
+- **Licența (Î68 (1) = (a)):** se ia cu mențiunea sursei din manifest. Avizul juridic de azi a fost citit **de centru**, pe
+  copia unui sub-site oficial al Parlamentului (creche.europarl.europa.eu, „Legal notice”), nu pe pagina principală. Eu
+  n-am putut deschide azi nici pagina principală (eroare), nici sub-site-ul (`robots.txt` necitibil pentru unealta mea);
+  am recitit doar avizul din 2005 (aceeași propoziție ca la §2). **De recitit** pagina principală când se deschide.
+- **Politica (Î68 (2) = (a)):** raft separat „dezbateri UE (traducere oficială)”, anii 2007–2011. Adrian a cerut aducerea
+  (17:45); intrarea în amestec o socotește Kronos (C-216), centrul semnează lista.
+- **Numele (Î68 (3) = (a), rămân), cu (b) MĂSURAT** pe ieșirea martorului (aceleași sume ca rețeta §3), tiparul NB scris în
+  `retete/europarl-ro/martor/nume_masura.py` înainte de rulare: NB1 („cazul lui / dlui / dnei / domnului / doamnei”) 152 de
+  rânduri, NB2 („dl / dna / domnul / doamna …” + „a fost arestat / condamnat / ucis / închis / executat / răpit / torturat /
+  reținut / deținut / asasinat” în 80 de semne) 19 rânduri; **împreună 170 de rânduri, 4.448 de cuvinte (0,05 % din raft),
+  în 97 de texte**. Dacă s-ar scoate textele întregi: 97 din 1.238, **1.108.160 de cuvinte (11,6 %)** — de aceea (a) e
+  mai bună; dacă Adrian vrea totuși să iasă, se scot doar cele 170 de rânduri. Tiparul prinde și cazuri de oameni publici
+  (deputați arestați, disidenți cunoscuți): e o margine de sus, nu o numărătoare de oameni obișnuiți.
+- **„Gata”:** când sumele Laboratorului (rețeta §5) se potrivesc cu §1 și §3, la octet. Fără altă probă: proba 3 e pe
+  aceeași unealtă (0.2.0), 29 / 30.
