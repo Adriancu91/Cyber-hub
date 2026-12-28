@@ -1,1 +1,1 @@
-liber · terminat 2026-12-28 22:31 (sesiunea 542) · următorul pas: coada goală (nr. 63 închis); verdictele „fără acc” (FA-1…FA-5), R-4 (R4P-1…R4P-4, LP-1…LP-4) la probele lor; CGQ-1 / CGQ-3 la prima noapte cu cheia G
+ocupat · început 2026-12-29 00:10 · sarcina: C-216 (E) b R-4 — comparația listărilor ln_fwd_q8 / ln_fwd arbore cu arbore (propunerea e25-revizie-motor P662 §4), înaintea probei LP · estimat gata: 01:40
