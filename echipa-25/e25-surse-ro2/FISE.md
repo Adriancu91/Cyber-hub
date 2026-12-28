@@ -111,7 +111,8 @@ fișele 4 și 3 sunt doar **adăugiri** la ale ei; timpul rămas l-am dus la pa�
   (CC BY-SA), Agricultural Science, One Health & Risk Management, Journal of Social Sciences, Problems of the Regional
   Energetics. Celelalte 14 sunt doar în engleză sau au licențe NC / ND → nu.
 - **`robots.txt` al DOAJ:** citit — scrie limpede `ai-train=yes` (metadatele și rezumatele din DOAJ se pot folosi).
-- **`robots.txt` al revistelor** (citit la fiecare): 19 răspund curat, fără oprire; **`inj.md` scrie `ai-train=no`**
+- **`robots.txt` al revistelor** (citit la fiecare): **17** răspund curat, fără oprire (îndreptat la 18:55: scrisesem 19;
+  am numărat din nou — 18 au răspuns, iar la Akademos răspunsul era de fapt o pagină de verificare); **`inj.md` scrie `ai-train=no`**
   → Revista INJ **nu trece**; `jss.utm.md` și `press.utm.md` au zidul „Just a moment…” (403) → nu se pot aduna;
   `revistestiintifice.md` (3 reviste) nu a răspuns.
 - **Atenție mare — `ibn.idsi.md`** (Instrumentul Bibliometric Național, unde stau PDF-urile aproape tuturor revistelor
@@ -121,8 +122,8 @@ fișele 4 și 3 sunt doar **adăugiri** la ale ei; timpul rămas l-am dus la pa�
 - **Mărimea:** articole cu an ≤ 2021 înregistrate în DOAJ (MĂSURAT prin interfața DOAJ, doar pentru revistele la care a
   răspuns până la scrierea fișei): Studia UM Științe ale Educației 1.692; Studia UM Științe reale 1.160; Problems of the
   Regional Energetics 559; Agricultural Science 537; Tyragetia 439; One Health 212; Journal of Social Sciences 164;
-  Revista Națională de Drept 103; Etnologie și Culturologie 74; Dialogica 32; Supremația Dreptului 29. Restul: vezi
-  adăugirea de la sfârșitul fișei, dacă numărătoarea s-a terminat. Câte sunt **în română** (și nu în rusă sau engleză)
+  Revista Națională de Drept 103; Etnologie și Culturologie 74; Dialogica 32; Supremația Dreptului 29. Restul și
+  **proba de licență pe articolele vechi: în fișa 6, §6.1–6.2** (acolo e și îndreptarea socotelii de mai jos). Câte sunt **în română** (și nu în rusă sau engleză)
   nu știu: DOAJ nu spune limba pe articol. SOCOTIT foarte larg: 5.000–8.000 de articole românești × ~3.500 de cuvinte
   ≈ **15–25 de milioane de cuvinte**, dacă toate revistele ar trece.
 - **Forma:** PDF pe site-ul fiecărei reviste (câteva au OJS, cu interfață OAI-PMH — neverificat revistă cu revistă).
@@ -160,7 +161,7 @@ fișele 4 și 3 sunt doar **adăugiri** la ale ei; timpul rămas l-am dus la pa�
 |---|---|---|---|---|
 | `old.gov.md` comunicate 2014–2021 | CC BY-SA 4.0 (subsol) | curat, pauză 10 s | ~1,6 mil. (SOCOTIT) | **trece**, `DELICAT` |
 | `statistica.gov.md` | CC BY 4.0 (pagina de condiții) | curat | nemăsurat (puțin text) | **trece**, după măsurare |
-| reviste CC BY din DOAJ (Moldova) | CC BY / BY-SA (azi) | 19 din 24 curate | 15–25 mil. (SOCOTIT larg) | **de întrebat** (probă pe revistă) |
+| reviste CC BY din DOAJ (Moldova) | CC BY / BY-SA (azi) | 17 din 24 curate | vezi 6.1–6.2: sigur ~9–10 mil. (Buletinul AȘM), restul de întrebat | **una trece** (6.1), restul de întrebat |
 | Curtea Constituțională | liber prin lege; site „drepturi rezervate” | curat | nemăsurat | de întrebat |
 | Monitorul Oficial | liber prin lege; abonament | curat | nemăsurat | mai degrabă nu (nume) |
 | `legis.md`, `parlament.md` | liber prin lege | zid (403) | — | nu se poate aduna acum |
@@ -245,6 +246,8 @@ teze. Cifrele despre licențe sunt MĂSURATE pe prima pagină de 100 de fișe da
 - **Licența, scrisă pe fiecare articol:** în fișele de catalog (`bulmed.md/index.php/index/oai`) și pe pagina fiecărui
   articol stă adresa licenței **CC BY 4.0** — și la articolele din 2005–2006 (MĂSURAT: 99 din primele 100 de fișe;
   3 pagini de articol deschise, toate cu legătura spre `creativecommons.org/licenses/by/4.0`). În DOAJ: CC BY.
+  **A doua probă, pe alți ani** (18:53): paginile articolelor cu numerele 800, 1500, 2200, 2900 și 3300 (din 2009,
+  2012, 2015, 2017 și 2021) — toate în română, toate cu aceeași licență CC BY 4.0 pe pagină (MĂSURAT).
   De știut: licența stă pe pagina articolului, **nu și în PDF** (PDF-ul vechi nu scrie nimic despre drepturi).
 - **`robots.txt`** (`bulmed.md/robots.txt`, citit): oprit doar `/cache/`; niciun semn împotriva antrenării.
 - **Mărimea:** 4.023 de fișe în total, **3.342 cu ultima schimbare până la 31 dec 2021** (MĂSURAT; deci publicate
@@ -266,7 +269,7 @@ teze. Cifrele despre licențe sunt MĂSURATE pe prima pagină de 100 de fișe da
 | **Arta Medica** (`artamedica.md`, OAI) | 97 de fișe până în 2021, toate cu CC BY-SA 4.0 scris; dar 87 sunt în engleză, doar 17 în română | trece, **dar mică** în română (SOCOTIT ~50.000 de cuvinte) |
 | **One Health & Risk Management** | OAI dă doar 3 fișe, fără câmpul de drepturi | neverificat |
 | **Akademos** | `robots.txt` → pagină de verificare (zid) | nu se poate aduna |
-| **Revista de Etnologie și Culturologie** (`ethnology.ich.md`) | în subsolul site-ului, pe toate paginile: opera e pusă sub **CC BY 4.0** (cu legătura spre licență); arhiva: 28 de volume PDF întregi, 2006–2022 (MĂSURAT; 2,8–10,5 MB fiecare, după antet); ce scrie în volumul vechi n-am citit | **trece după o probă** (un volum vechi deschis); ~27 de volume până în 2021, română + rusă + engleză; SOCOTIT ~1 milion de cuvinte în română |
+| **Revista de Etnologie și Culturologie** (`ethnology.ich.md`) | în subsolul site-ului, pe toate paginile: opera e pusă sub **CC BY 4.0** (cu legătura spre licență); arhiva: 28 de volume PDF întregi, 2006–2022 (MĂSURAT; 2,8–10,5 MB fiecare, după antet). **Proba:** volumul dublu 11–12 (2012) deschis — 168.262 de cuvinte (MĂSURAT), ~26 % din cuvinte cu litere chirilice (rusă); în volum scrie doar „© Centrul de Etnologie, Institutul Patrimoniului Cultural”, **fără licență** | **de întrebat** — licența e scrisă azi pe tot site-ul de editorul însuși (mai aproape de „trece” decât Studia), dar nu în volumul vechi; ~27 de volume până în 2021, SOCOTIT ~1,4 milioane de cuvinte în română |
 | **Tyragetia** (Muzeul Național de Istorie a Moldovei) | pagina revistei are „Politica de acces deschis” cu **CC BY 4.0** (și comercial, cu numirea autorului); 439 de articole până în 2021 în DOAJ (MĂSURAT) | **trece după o probă**; arheologie și istorie, multe articole în rusă; partea română nemăsurată |
 | **Psihologie** (`key.upsc.md`) | pagina „Politica de acces deschis” numește **CC BY** (copiere, adaptare, și comercial); subsolul zice totuși „All rights reserved”; 103 articole până în 2021 în DOAJ | de întrebat (două texte care se bat cap în cap); mică |
 | **EcoSoEn** | pagina revistei: CC BY; apare din 2018, 103 articole în DOAJ | trece după probă; mică |
@@ -306,8 +309,9 @@ teze. Cifrele despre licențe sunt MĂSURATE pe prima pagină de 100 de fișe da
 ### 6.5 Greșeli de-ale mele, de știut
 - Am cerut o pagină de pe `unglue.it` (`/free/kw.Romania/by`) înainte să-i citesc `robots.txt`, care oprește tocmai
   calea aceea; a răspuns 404, n-am folosit nimic.
-- La `bulmed.md` și `humanities.studiamsu.md` am deschis **4 articole PDF** (3 + 1) ca să citesc ce scrie despre
-  drepturi și să le număr cuvintele; au rămas în dosarul de lucru al sesiunii, nu în hub.
+- La `bulmed.md`, `humanities.studiamsu.md` și `ethnology.ich.md` am deschis **4 articole PDF și un volum** (8,4 MB)
+  ca să citesc ce scrie despre drepturi și să le număr cuvintele; au rămas în dosarul de lucru al sesiunii (care se
+  șterge), nu în hub. Lista de titluri a Wikipediei (21,6 MB) am citit-o în trecere, fără s-o păstrez.
 
 ---
 
@@ -442,7 +446,7 @@ paginile. Toate orele sunt părerea mea (SOCOTIT), nu măsurători. Rândurile c
 | 6 | Comunicatele Guvernului R. Moldova 2014–2021 (`old.gov.md`) | 5.2 | ~1,6 mil. (SOCOTIT) | ~4 | ~0,4 mil. | trece, `DELICAT` | program simplu (HTML curat); 14 ore de adus singur |
 | 7 | `statistica.gov.md` (CC BY 4.0) | 5.3 | nemăsurat, puțin text | ~4 | mic | trece | măsurare de pe TUF |
 | 8 | Arta Medica (partea română) | 6.2 | ~50.000 (SOCOTIT) | ~2 | ~25.000 | trece, mică | doar odată cu rândul 3 (același fel de program) |
-| 8b | Revista de Etnologie și Culturologie + Tyragetia + EcoSoEn (CC BY scris pe site) | 6.2 | ~1–2 mil. în română (SOCOTIT larg) | ~8 | ~0,2 mil. | trec după o probă | un volum / articol vechi deschis din fiecare; despărțirea limbilor |
+| 8b | Revista de Etnologie și Culturologie + Tyragetia + EcoSoEn (CC BY scris pe site, nu pe lucrarea veche) | 6.2 | ~1,5–2 mil. în română (SOCOTIT larg) | ~8 | ~0,2 mil. | de întrebat (aproape de „trece”) | un volum / articol vechi deschis din fiecare; despărțirea limbilor |
 | 9 | Curtea Constituțională a R. Moldova | 5.4 | nemăsurat | ~8 | ? | de întrebat | hotărârea „liber prin lege, fără licență pe site” |
 | — | Reviste moldovenești neverificate (10) | 6.2 | necunoscut | ~1 pe revistă, doar proba | — | de întrebat | câte un articol vechi deschis din fiecare |
 | — | Aromâna (`roa_rupwiki`) | 8.1 | < 1 mil., nu e română | ~2 | — | doar dacă se vrea | hotărârea centrului |
