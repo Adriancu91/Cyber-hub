@@ -1,1 +1,1 @@
-liber · terminat 2026-12-28 17:51 · următorul pas: probele QEMU lungi ale T54 (banc TUF); unirea `wip/P6-660` după ce vede Adrian capturile + categoria „Kronos” în meniu; A5 pe placă cu primul model de 16 straturi
+ocupat · început 2026-12-28 18:38 · sarcina: C-216 (cyber-universe) — diff-urile e25-drum24 01–03 (forma de 20 / 24 de straturi doar pe probă) pe wip/P6-662, cu cargo check, verifica-rand și QEMU · estimat gata: 21:30
