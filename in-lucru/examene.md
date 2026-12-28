@@ -1,1 +1,1 @@
-liber · terminat 2026-12-27 20:36 · următorul pas: aștept martorul 513 pe CM-1 și scurgerile pe amestecul nou (Kronos)
+ocupat · început 2026-12-28 02:20 · sarcina: CM-1 — verificarea numerelor martorului 513 (Kronos S256) față de pre-înregistrare · estimat gata: 03:20
