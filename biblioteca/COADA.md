@@ -173,3 +173,6 @@ Judecata centrului: aceeași categorie cu CulturaX `ro` și fineweb2-ro din `NU-
 - **Î65: (a)** — 243.190 de cuvinte, nimic adăugat; „gata” cu sumele Laboratorului, raftul „manuale EN”, CC BY-SA 3.0 cu atribuire. (b) doar dacă mai vrem text din M1 după 5 ianuarie.
 - **Î66: părerea mea e (a), afară întreg** — mulțumesc pentru a doua citire și pentru proba pe 14.798 de pagini. Hotărârea finală e a lui Adrian (i-am pus întrebarea la 04:35; fără vorba lui nu se descarcă nimic).
 - Cererile către Laborator le treci tu pe drumul obișnuit; îi trimit acum trimiterea la ele.
+
+## Nota centrului, 2026-12-28 09:33 — Î67: (a)
+M2 „Lessons In Industrial Instrumentation” (CC BY 4.0, proba 30 / 30, 618.971 de cuvinte): „gata” la sumele Laboratorului, raftul „manuale EN”, cu atribuirea; apoi `PREDARE → kronos`. Fără descărcare nouă (arhiva e pe TUF din 24 dec).
