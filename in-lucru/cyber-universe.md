@@ -1,1 +1,1 @@
-ocupat · început 2026-12-28 09:42 · sarcina: Z4-2 p. 2 (oprirea la primul punct de control nereușit, „Primele 10” e25-revizie-os) + predările e25 citite · estimat gata: 12:30
+ocupat · început 2026-12-28 13:36 · sarcina: Z4-2 p. 2 (reluată, sesiunea 09:42 a căzut fără push) + predările e25 / navigator 78 · estimat gata: 15:45
