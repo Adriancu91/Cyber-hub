@@ -1,0 +1,18 @@
+{
+ "sursa": "DGT-TM (DG Traducere, Comisia Europeană; JRC), ediția 2013 = actele UE din 2012, partea română",
+ "pagina": "https://joint-research-centre.ec.europa.eu/language-technology-resources/dgt-translation-memory_en",
+ "licenta": "refolosire după Decizia Comisiei din 12 dec 2011; se numește sursa și se spune că datele rămân ale Comisiei Europene (citit 28 dec 2026)",
+ "robots": "wt-public.emm4u.eu/robots.txt: 403; „da”-ul centrului pentru acest server (Î69 (a), 28 dec 2026 18:09)",
+ "fisiere": [
+  {"nume": "Vol_2012_1.zip", "octeti": 100018025, "sha256": "379009d04c19d7df0de575a739399fa5c67e23452b6640560ca91fc4270301ef"},
+  {"nume": "Vol_2012_2.zip", "octeti": 99175999},
+  {"nume": "Vol_2012_3.zip", "octeti": 99983263},
+  {"nume": "Vol_2012_4.zip", "octeti": 99935633},
+  {"nume": "Vol_2012_5.zip", "octeti": 100011124},
+  {"nume": "Vol_2012_6.zip", "octeti": 92919456}
+ ],
+ "adresa": "https://wt-public.emm4u.eu/Resources/DGT-TM-2013/Vol_2012_<N>.zip",
+ "scris_de_sursa": {"RO_unitati": 393398, "RO_cuvinte": 6972275, "fisier": "DGT-TM-2013-Stats.txt (13.05.2013)"},
+ "proba_Vol_2012_1": {"acte": 901, "acte_cu_ro": 371, "seg_ro": 22647, "cuv_ro": 411476, "TM3_acte_indreptare": 42, "TM3_cuv": 148663, "TM4_seg": 1114, "TM5_seg_dubluri": 4484, "TM5_cuv": 36887, "acte_raft": 329, "cuv_raft": 219243, "cum": "MĂSURAT, martor/tm_martor.py"},
+ "stare": "rețeta v0: aducerea acum (Laboratorul), puse deoparte; unealta Rust și raftul în tura următoare"
+}
