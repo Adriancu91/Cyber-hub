@@ -1,1 +1,1 @@
-liber · terminat 2026-12-28 19:22 · următorul pas: rapoartele PF-4 și 24 × 768; cererea de probă OS pentru 24 × 768 / fără acc
+ocupat · început 2026-12-28 20:27 · sarcina: citirea raportului PF-4, a listelor e25-noaptea-1 (A/B-economii) și a predării Cyber-GPU 541 (R-4 pasul 2) · estimat gata: 21:45
