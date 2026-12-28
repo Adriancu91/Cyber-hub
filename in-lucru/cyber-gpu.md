@@ -1,1 +1,1 @@
-ocupat · început 2026-12-28 15:03 · sarcina: C-210 / C-205 nota 28 dec 14:58 — predicția și regula pentru proba trecerii bucăți → simboluri (PF-4) + verdictele rămase · estimat gata: 16:30
+liber · terminat 2026-12-28 16:00 (sesiunea 535) · următorul pas: verdictul PF-4 la proba trecerii (după codul OS al comutatorului și candidat) sau la prima noapte; CGQ-1 / CGQ-3 la prima noapte cu cheia G
