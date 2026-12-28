@@ -1,0 +1,3 @@
+#!/usr/bin/env bash
+# Butonul „probă: gata”: proba-gata <nume> ["ce a ieșit"]  → «WINDOWS LIBER» la C-205 + rândul de sfârșit din placa/COADA.md (perechea lui proba-note).
+exec python3 "$(dirname "$0")/proba-note" --gata "$@"

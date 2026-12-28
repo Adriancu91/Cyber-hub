@@ -90,3 +90,38 @@ verifica-rand: 0 primite, 1 refuzate (codul lui ciclu.rs)
 !!! OPRIT la pasul 3: verifica-rand a dat codul 1 (1 = rând refuzat, 2 = unealta n-a putut rula); întreg: /tmp/proba-iesiri/proba-rea/verifica-rand.txt
     (nimic pe stație, nimic în hub; ce s-a pregătit până aici e în /tmp/proba-iesiri/proba-rea)
 
+##### proba-note / proba-gata — probă pe copie (HUB=/tmp/hub-copie FARA_PUSH=1; copia nu are «origin»), 2026-12-28 19:20
+$ proba-note unealta-proba cand-857q <lista PF-4> "da"      (temei prea scurt)
+!!! temeiul e prea scurt: scrie ora și vorbele «da»-ului lui Adrian sau mandatul (rândul din DECIZII)
+cod 1
+$ proba-note unealta-proba cand-857q <lista PF-4> "TEMEI DE PROBĂ …"      (la C-205 scrie deja OCUPAT, de la PF-4 adevărată, 18:20)
+!!! la C-205 scrie deja «WINDOWS OCUPAT» — o probă e în mers; întâi proba-gata <numele ei>
+cod 1
+$ proba-gata pf4 "rând de probă al uneltei"
+4dd5ba0be centru: proba pf4 — sfarsit (COADA, C-205 LIBER)
+
+ COMENZI.md     | 1 +
+ placa/COADA.md | 1 +
+ 2 files changed, 2 insertions(+)
+scris + comis LOCAL (FARA_PUSH=1) — nimic împins
+cod 0
+$ proba-gata pf4      (a doua oară: nu mai e nimic de închis)
+!!! la C-205 ultima notă e «WINDOWS LIBER», nu OCUPAT — nu am ce închide (FORTAT=1 dacă știi de ce)
+cod 1
+$ proba-note unealta-proba cand-857q <lista PF-4> "TEMEI DE PROBĂ …"
+e2464ef15 centru: proba unealta-proba — pornire (DECIZII, COADA, C-205 OCUPAT)
+
+ COMENZI.md     | 1 +
+ DECIZII.md     | 1 +
+ placa/COADA.md | 1 +
+ 3 files changed, 3 insertions(+)
+scris + comis LOCAL (FARA_PUSH=1) — nimic împins
+cod 0
+$ git diff HEAD~2 HEAD   (rândurile adăugate, tăiate la 250 de semne)
++- **notă centru (2026-12-28 19:20):** WINDOWS LIBER de la 19:20 (centrul): proba pf4 s-a terminat. Placa e liberă pentru Kronos.
++- **notă centru (2026-12-28 19:20):** WINDOWS OCUPAT de la 19:20 (centrul): proba unealta-proba pe placă (cand-857q (73e5bd8)). Nu porni nimic pe workstation până scriu LIBER aici.
++- 2026-12-28 19:20 · centrul · CENTRUL, 28 dec 19:20: pornesc proba unealta-proba pe workstation — candidatul cand-857q (73e5bd8), lista echipa-25/e25-revizie-motor/gata/LISTA-PF4-73e5bd8.txt (670 o., sha256 0d1ba7a8…8798). Temei: TEMEI DE PRO
++- 2026-12-28 19:20 · centru · TERMINATĂ proba pf4: rând de probă al uneltei
++- 2026-12-28 19:20 · centru · PORNITĂ proba unealta-proba: cand-857q (73e5bd8), lista LISTA-PF4-73e5bd8.txt (670 o., sha256 0d1ba7a8…8798); temei: TEMEI DE PROBĂ al uneltei (rând inventat, scris doar pe copie)
+rânduri adăugate / scoase: 5 / 0
+

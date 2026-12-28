@@ -1,0 +1,100 @@
+#!/usr/bin/env python3
+"""Butonul „probă: notele”: proba-note <nume> <cand> <lista> "<temei>"   → pornirea unei probe de placă, pe hârtie, dintr-o comandă:
+     un rând în DECIZII.md (autor „centrul”), un rând în placa/COADA.md, nota „WINDOWS OCUPAT” la C-205; un commit, push.
+   Perechea: proba-gata <nume> ["ce a ieșit"]   → nota „WINDOWS LIBER” la C-205 + rândul de sfârșit din placa/COADA.md.
+Temeiul = „da”-ul lui Adrian pentru proba asta (ora și vorbele, cum stau în DECIZII) sau mandatul în vigoare; fără temei nu scrie.
+NU pornește nimic și nu atinge stația. HUB=<cale> = alt hub (probe pe o copie); FARA_PUSH=1 = doar commit local;
+FORTAT=1 = scrie și dacă ultima notă de la C-205 nu se potrivește (OCUPAT peste OCUPAT, LIBER fără OCUPAT).
+"""
+import hashlib, os, re, subprocess, sys
+from datetime import datetime, timedelta, timezone
+
+LUNI = 'ian feb mar apr mai iun iul aug sep oct noi dec'.split()
+COMANDA = 'C-205'
+PAZA = [(r'\b[0-9a-fA-F]{32,}\b', 'sumă sau cheie întreagă în hex'), (r'\b\d{1,3}(\.\d{1,3}){3}\b', 'adresă de rețea'),
+        (r'\b(ghp|gho|github_pat|sk)[-_][A-Za-z0-9_]{8,}', 'cheie'), (r'-----BEGIN', 'cheie')]
+
+
+def sh(*c, ok=True):
+    r = subprocess.run(c, capture_output=True, text=True)
+    if ok and r.returncode: sys.exit(f'!!! {" ".join(c[:3])} a eșuat: {(r.stdout + r.stderr).strip()[:200]}')
+    return r.returncode, r.stdout.strip()
+
+
+def gata_de_scris(text):
+    for rx, ce in PAZA:
+        if re.search(rx, text): sys.exit(f'!!! nu scriu: textul are {ce} — hub-ul e public (pune doar începutul și sfârșitul sumei)')
+    return text.replace('\n', ' ').strip()
+
+
+def nota_comanda(s, text, T):
+    """Pune nota centrului la comanda C-205, înaintea rândului «- rezultat:» (ca `nota comanda`)."""
+    i = s.find(f'### {COMANDA} ')
+    if i < 0: sys.exit(f'!!! nu găsesc comanda {COMANDA} în COMENZI.md')
+    j = s.find('- rezultat:', i); k = s.find('\n### ', i + 5)
+    if j < 0 or (0 < k < j): j = k + 1 if k > 0 else len(s)
+    return s[:j] + f'- **notă centru ({T}):** {text}\n' + s[j:]
+
+
+def starea_windows(s):
+    i = s.find(f'### {COMANDA} '); k = s.find('\n### ', i + 5); bloc = s[i:k if k > 0 else len(s)]
+    m = re.findall(r'notă centru \([^)]*\):\*\* WINDOWS (OCUPAT|LIBER)', bloc)
+    return m[-1] if m else None
+
+
+def adauga(p, rand):
+    s = open(p, encoding='utf-8').read()
+    open(p, 'w', encoding='utf-8').write(s + ('' if s.endswith('\n') else '\n') + rand + '\n')
+
+
+def main():
+    gata = os.path.basename(sys.argv[0]) == 'proba-gata' or '--gata' in sys.argv
+    a = [x for x in sys.argv[1:] if x != '--gata']
+    if (gata and not 1 <= len(a) <= 2) or (not gata and len(a) != 4):
+        sys.exit('folosire: proba-note <nume> <cand> <lista> "<temei>"   ·   proba-gata <nume> ["ce a ieșit"]')
+    aici = os.path.dirname(os.path.abspath(__file__))
+    H = os.environ.get('HUB') or sh('git', '-C', aici, 'rev-parse', '--show-toplevel')[1]
+    lista = os.path.abspath(a[2]) if not gata else None
+    os.chdir(H)
+    if sh('git', 'status', '--porcelain', '--', 'DECIZII.md', 'placa/COADA.md', 'COMENZI.md')[1]:
+        sys.exit('!!! DECIZII / COADA / COMENZI au schimbări necomise — comite-le sau aruncă-le întâi')
+    if not os.environ.get('FARA_PUSH') and sh('git', 'pull', '-q', '--rebase', ok=False)[0]:
+        sys.exit('!!! PULL EȘUAT — nu scriu pe un hub vechi')
+    acum = datetime.now(timezone(timedelta(hours=2))); T = f'{acum:%Y-%m-%d %H:%M}'; zi = f'{acum.day} {LUNI[acum.month - 1]} {acum:%H:%M}'
+    C = open('COMENZI.md', encoding='utf-8').read(); st = starea_windows(C); nume = a[0]
+    if not re.fullmatch(r'[A-Za-z0-9._-]+', nume): sys.exit('!!! numele probei: doar litere, cifre, punct, liniuță')
+    if gata:
+        if st != 'OCUPAT' and not os.environ.get('FORTAT'):
+            sys.exit(f'!!! la {COMANDA} ultima notă e «WINDOWS {st}», nu OCUPAT — nu am ce închide (FORTAT=1 dacă știi de ce)')
+        ce = gata_de_scris(a[1]) if len(a) > 1 else 'rezultatul: de scris în rezultate/ (REZULTAT.md)'
+        C = nota_comanda(C, f'WINDOWS LIBER de la {acum:%H:%M} (centrul): proba {nume} s-a terminat. Placa e liberă pentru Kronos.', T)
+        adauga('placa/COADA.md', f'- {T} · centru · TERMINATĂ proba {nume}: {ce}')
+        mesaj = f'centru: proba {nume} — sfarsit (COADA, {COMANDA} LIBER)'
+    else:
+        cand, temei = a[1], gata_de_scris(a[3])
+        if len(temei) < 12: sys.exit('!!! temeiul e prea scurt: scrie ora și vorbele «da»-ului lui Adrian sau mandatul (rândul din DECIZII)')
+        if st == 'OCUPAT' and not os.environ.get('FORTAT'):
+            sys.exit(f'!!! la {COMANDA} scrie deja «WINDOWS OCUPAT» — o probă e în mers; întâi proba-gata <numele ei>')
+        if not os.path.isfile(lista): sys.exit(f'!!! nu găsesc lista {a[2]}')
+        b = open(lista, 'rb').read(); b += b'' if b.endswith(b'\n') else b'\n'   # ca teste.txt: cu rând nou la sfârșit
+        s = hashlib.sha256(b).hexdigest(); suma = f'{len(b)} o., sha256 {s[:8]}…{s[-4:]}'
+        k = ''
+        v = os.path.join(os.environ.get('CANDIDATI', '/mnt/user-data/outputs'), cand, 'VERSIUNE')
+        if os.path.isfile(v):
+            m = re.search(r'\b[0-9a-f]{7,40}\b', open(v).read()); k = f' ({m.group(0)[:7]})' if m else ''
+        cale = os.path.relpath(lista, H) if lista.startswith(os.path.realpath(H) + os.sep) or lista.startswith(H + os.sep) else os.path.basename(lista)
+        adauga('DECIZII.md', f'- {T} · centrul · CENTRUL, {zi}: pornesc proba {nume} pe workstation — candidatul {cand}{k}, lista {cale} ({suma}). Temei: {temei}')
+        adauga('placa/COADA.md', f'- {T} · centru · PORNITĂ proba {nume}: {cand}{k}, lista {os.path.basename(lista)} ({suma}); temei: {temei}')
+        C = nota_comanda(C, f'WINDOWS OCUPAT de la {acum:%H:%M} (centrul): proba {nume} pe placă ({cand}{k}). Nu porni nimic pe workstation până scriu LIBER aici.', T)
+        mesaj = f'centru: proba {nume} — pornire (DECIZII, COADA, {COMANDA} OCUPAT)'
+    open('COMENZI.md', 'w', encoding='utf-8').write(C)
+    sh('git', 'add', 'DECIZII.md', 'placa/COADA.md', 'COMENZI.md'); sh('git', 'commit', '-qm', mesaj)
+    print(sh('git', 'show', '--stat', '--format=%h %s', 'HEAD')[1])
+    if os.environ.get('FARA_PUSH'): print('scris + comis LOCAL (FARA_PUSH=1) — nimic împins'); return
+    for i in range(4):
+        if sh('git', 'push', '-q', ok=False)[0] == 0: print(f'scris + împins ({T})'); return
+        sh('git', 'pull', '-q', '--rebase', ok=False)
+    sys.exit('!!! PUSH EȘUAT de 4 ori — rândurile NU au ajuns în hub')
+
+
+main()
