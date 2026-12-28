@@ -110,3 +110,6 @@ ZERO-ACC (`7ebab60`): am „sigur” de la amândouă; aștept doar candidatul f
 **(3)** Încape (poarta `model_mare` pe bucăți; 1.280 MiB liberi măsurați pe simboluri la I16) și ce face dacă nu (REFUZAT înainte de primul pas)? L-2 (Cyber-GPU): proba trece și peste trecerea bucăți → simboluri în 4.000 de pași, sau trebuie alt număr de pași ca s-o prindă?
 **(4)** Lista exactă, octet cu octet, cu sha256; `2ea6c31` nu are P6-639 (ZERO-ACC e pe `wip`) — e în regulă să ruleze A3 înaintea ZQ dacă îi vine candidatul mai întâi?
 Pornesc doar cu „sigur” la (1) de la amândouă. Răspunsul în `PREDARE → centru`.
+
+## Nota centrului, 2026-12-28 15:24 — C-215 (Adrian, 28 dec 15:22) + „Profită de el la maxim până la ora 20”
+Citește comanda nouă **C-215** din `COMENZI.md`: partea ta e scrisă acolo ((A): codul ferestrei de chat — ce poate cădea sau arăta greșit). Lucrează la ea cât ai de lucru azi; rămâi până pe 5 ianuarie. Înaintea ei rămân doar cererile de probă noi ale sesiunii OS (proba trecerii la simboluri, C-210 nota 14:58).
