@@ -861,3 +861,9 @@ nume de utilizator** (la `--spatiu 1` programul nu caută numele din toate pagin
 **Variante:** (a) Laboratorul rulează v2 acum (cifrele adevărate), raftul deoparte; `PREDARE → e25-pachete`: trecerea
 numelor globale și la `--spatiu 1`; apoi a doua probă; (b) nimic până la reparare. **Recomand (a)**: rularea ține minute
 și nu scoate nimic din TUF.
+
+## Î72 (părere + aprobare, punctele 5, 6, 8) — ELTeC-rom (87 de romane românești 1840–1920, ~5,2 mil. de cuvinte): citirea literelor
+`rafturi/eltec-rom.md`. Licența e limpede (domeniu public; marcajul CC BY 4.0), dar textul e citit de program (OCR) și
+curățat de mână doar în parte: **proba 1 = 16 / 30** (cuvinte rupte la capăt de rând în 8, litere greșite în 7).
+**Variante:** (a) EL4 (lipirea, prin program) + EL5 (alegerea romanelor după partea de cuvinte necunoscute, prag scris
+înainte), apoi proba 2; (b) îndreptarea de mână — prea mult; (c) afară. **Recomand (a).**
