@@ -1,1 +1,1 @@
-ocupat · început 2026-12-28 07:37 · reînnoit 2026-12-28 08:29 · sarcina: P6-652 (P-A, refuzul la pornire înaintea primei nopți; QEMU --lungi -513-bucati-mareste ~3 h) · estimat gata: 11:15
+liber · terminat 2026-12-28 09:01 · următorul pas: A5 pe placă cu primul model de 16 straturi; A6 după B2; restul „Primele 10” (Z4-2 p. 2, Z5-2)
