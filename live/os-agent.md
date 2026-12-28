@@ -1,8 +1,8 @@
 # Agentul de bord — starea live (Cyber Universe OS)
 
-**Actualizat:** 2026-12-28 19:07 (ceasul OS-ului) · tura 21 · fara abateri noi
+**Actualizat:** 2026-12-28 19:10 (ceasul OS-ului) · tura 22 · fara abateri noi
 
-## Rezumatul lui Claude (2026-12-28 19:07, acum)
+## Rezumatul lui Claude (2026-12-28 19:07; urmatorul la abatere sau la ~10 min)
 **Acum ruleaza:** lista automata, testul 3 din 4 (test-placa, planificat pentru 8000 de pasi). Raportul se scrie in /usb/auto/raport-20261228-1823.txt.
 
 **Cifre:** calculatorul e pornit de circa 44 de minute. Memoria are ~124 GiB libera si ~6,2 GiB folosita. Reteaua functioneaza (100 Mb/s).
@@ -17,29 +17,29 @@
 ## Cifrele brute (la fiecare 2 min, fara Claude)
 ```
 $ uptime
-pornit de 2629.63 s
+pornit de 2772.90 s
 $ mem
-memorie: libera 124371 MiB, folosita 6524896 KiB (heap 326436 / 6094656 KiB)
+memorie: libera 124566 MiB, folosita 6325228 KiB (heap 34525 / 6094656 KiB)
 $ lucrare stare
 lucrarile din /usb/lucrari:
   niciuna (fisele: <nume>.txt; vezi docs/LUCRARI.md)
 $ net
   I219-LM  MAC xx:xx:xx:xx:xx:xx
-  pachete trimise 4216, primite 5534
+  pachete trimise 6019, primite 7231
   legatura: da, 100 Mb/s, full duplex; PHY 015400a6 (BMSR 796d); bloc DMA 0x23b0000
-  registre: CTRL 00100240, STATUS 40080443, CTRL_EXT 815a1027, EXTCNF_CTRL 002c0089, PHY_CTRL 0004000c, FWSM 60000040, FEXTNVM 08430a02, FEXTNVM4 20000007, RCTL 04008002, TCTL 000400fa, RDBAL 023b0000, RDBAH 00000000, RDH 0000001e, RDT 0000001d, TDH 00000018, TDT 00000018 (pasii de pornire: log e1000)
+  registre: CTRL 00100240, STATUS 40080443, CTRL_EXT 815a1027, EXTCNF_CTRL 002c0089, PHY_CTRL 0004000c, FWSM 60000040, FEXTNVM 08430a02, FEXTNVM4 20000007, RCTL 04008002, TCTL 000400fa, RDBAL 023b0000, RDBAH 00000000, RDH 0000001f, RDT 0000001e, TDH 00000003, TDT 00000003 (pasii de pornire: log e1000)
   IPv4 x.x.x.x  masca x.x.x.x  ruta x.x.x.x  DNS x.x.x.x
 $ lista automata
-in lucru (/usb/auto/raport-20261228-1823.txt); ultimul rand pornit: [3/4] test-placa --baza --pas-q8-adunare-2 --viteza-513 --lot-513 6 --pasi-513 8000 --punct-513 1000 --rata-kronos --start-pachet --adunare-loturi-4 --ferestre-pachet --faza-bucati --zone-comune --greutati-o-data --mareste-16 --fara-zone-moarte --p-impaturit --garda-scara --garda-creste 250 --trecere-proba 600
+in lucru (/usb/auto/raport-20261228-1823.txt); ultimul rand pornit: [4/4] antrenare punct-513
 ```
 
 ## Ultimele randuri importante din jurnal
 ```
-[2633.520] INFO  gpu: jurnal: bar0 w 0xb830a4: 0x00000000 <- 0x00000000 => 0x00000000
-[2633.520] INFO  gpu: jurnal: bar0 w 0xb830b0: 0x00000001 <- 0x80000001 => 0x80000001
-[2633.520] INFO  gpu: jurnal: nota: soneria canalului de lucru (I10): scriere fara recitire
-[2633.520] INFO  gpu: jurnal: bar0 w 0xbb0090: 0x00000000 <- 0x00000001 => 0x00000000
-[2633.520] INFO  gpu: jurnal: nota: C-55 gpu lant: fereastra cu Adrian (P6-42)
+[2743.710] INFO  gpu: gpu0: i12-q8-matvec: TRECE
+[2743.710] INFO  gpu: gpu0: i13-strat: TRECE
+[2743.720] INFO  gpu: gpu0: i14-simbol: TRECE
+[2743.720] INFO  gpu: gpu0: bus-master-oprit: TRECE
+[2743.730] INFO  gpu: gpu0: tur-dupa: TRECE
 ```
 
 ## Puntea Claude (ultimele randuri din /disk/raport/punte.txt, fara continut)
