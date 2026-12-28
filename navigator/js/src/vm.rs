@@ -2607,7 +2607,7 @@ impl Vm {
             CtorKind::Base
         };
         let sloppy = !t.strict && t.kind == crate::ast::FnKind::Normal && !t.is_generator && !t.is_async && !t.is_arrow;
-        let o = self.alloc(Object::new(p, Kind::Function(Box::new(Closure { template: t.clone(), env, home: None, ctor, fields: Vec::new(), is_class_ctor: false, field_key: Value::Undefined }))));
+        let o = self.alloc(Object::new(p, Kind::Function(Closure { template: t.clone(), env, home: None, ctor, is_class_ctor: false, extra: None })));
         // Its own `length`, `name` (and, for a sloppy plain function, `arguments` / `caller` set to null, an
         // extension 17.1 allows, so reading them never reaches the throwing accessors of %Function.prototype%;
         // for a plain function or a generator, `prototype`) are put in `props` only when needed (`unbare`).
@@ -6280,7 +6280,7 @@ impl Vm {
                 if let Value::Obj(io) = init {
                     self.set_home(&init, &home);
                     if let Some(Object { kind: Kind::Function(c), .. }) = self.objects.get_mut(io.0 as usize).and_then(|x| x.as_mut()) {
-                        c.field_key = key.clone();
+                        c.set_field_key(key.clone());
                     }
                 }
                 let def = FieldDef { key, init: init.as_obj(), setter: None, kind, is_static };
@@ -6297,14 +6297,14 @@ impl Vm {
                 if let Some(Object { kind: Kind::Function(c), .. }) = self.objects.get_mut(fco.0 as usize).and_then(|x| x.as_mut()) {
                     let fo = f.as_obj();
                     if kind == 0 {
-                        c.fields.push(FieldDef { key: pn, init: fo, setter: None, kind: 2, is_static });
+                        c.fields_mut().push(FieldDef { key: pn, init: fo, setter: None, kind: 2, is_static });
                     } else {
-                        let existing = c.fields.iter_mut().find(|d| d.kind == 3 && d.is_static == is_static && matches!((&d.key, &pn), (Value::Sym(a), Value::Sym(b)) if a == b));
+                        let existing = c.fields_mut().iter_mut().find(|d| d.kind == 3 && d.is_static == is_static && matches!((&d.key, &pn), (Value::Sym(a), Value::Sym(b)) if a == b));
                         let d = match existing {
                             Some(d) => d,
                             None => {
-                                c.fields.push(FieldDef { key: pn, init: None, setter: None, kind: 3, is_static });
-                                match c.fields.last_mut() {
+                                c.fields_mut().push(FieldDef { key: pn, init: None, setter: None, kind: 3, is_static });
+                                match c.fields_mut().last_mut() {
                                     Some(d) => d,
                                     None => return Ok(()),
                                 }
@@ -6330,7 +6330,7 @@ impl Vm {
             Op::FieldKey => {
                 let fo = self.frames.last().and_then(|f| f.func);
                 let k = match fo.map(|o| &self.obj(o).kind) {
-                    Some(Kind::Function(c)) => c.field_key.clone(),
+                    Some(Kind::Function(c)) => c.field_key(),
                     _ => Value::Undefined,
                 };
                 self.push(k);
@@ -6828,7 +6828,7 @@ impl Vm {
         let Value::Obj(fo) = f else { return };
         if let Some(o) = self.obj_mut(*fo) {
             if let Kind::Function(c) = &mut o.kind {
-                c.fields.push(def);
+                c.fields_mut().push(def);
             }
         }
     }
@@ -6836,7 +6836,7 @@ impl Vm {
     fn class_fields(&self, f: &Value) -> Vec<FieldDef> {
         match f {
             Value::Obj(fo) => match &self.obj(*fo).kind {
-                Kind::Function(c) => c.fields.clone(),
+                Kind::Function(c) => c.fields().to_vec(),
                 _ => Vec::new(),
             },
             _ => Vec::new(),
@@ -6849,12 +6849,12 @@ impl Vm {
         let mut statics = Vec::new();
         if let Some(o) = self.obj_mut(*fo) {
             if let Kind::Function(c) = &mut o.kind {
-                let all = core::mem::take(&mut c.fields);
+                let all = core::mem::take(c.fields_mut());
                 for d in all {
                     if d.is_static {
                         statics.push(d);
                     } else {
-                        c.fields.push(d);
+                        c.fields_mut().push(d);
                     }
                 }
             }

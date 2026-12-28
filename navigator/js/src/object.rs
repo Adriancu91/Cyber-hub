@@ -271,11 +271,38 @@ pub struct Closure {
     pub env: crate::vm::EnvId,
     pub home: Option<ObjId>,
     pub ctor: CtorKind,
+    pub is_class_ctor: bool,
+    /// The rare parts (class fields, the key of a field initializer), apart so that a closure stays small.
+    pub extra: Option<Box<ClosureExtra>>,
+}
+
+/// The parts of a closure only some have.
+pub struct ClosureExtra {
     /// Class constructors: the instance fields and private methods to install (as closures over the class env).
     pub fields: Vec<crate::vm::FieldDef>,
-    pub is_class_ctor: bool,
     /// Field initializers: the field's property key (NamedEvaluation with computed keys).
     pub field_key: Value,
+}
+
+impl Default for ClosureExtra {
+    fn default() -> Self {
+        ClosureExtra { fields: Vec::new(), field_key: Value::Undefined }
+    }
+}
+
+impl Closure {
+    pub fn fields(&self) -> &[crate::vm::FieldDef] {
+        self.extra.as_ref().map_or(&[], |x| &x.fields)
+    }
+    pub fn fields_mut(&mut self) -> &mut Vec<crate::vm::FieldDef> {
+        &mut self.extra.get_or_insert_with(Default::default).fields
+    }
+    pub fn field_key(&self) -> Value {
+        self.extra.as_ref().map_or(Value::Undefined, |x| x.field_key.clone())
+    }
+    pub fn set_field_key(&mut self, k: Value) {
+        self.extra.get_or_insert_with(Default::default).field_key = k;
+    }
 }
 
 /// One step of the way to the place where an error was made.
@@ -294,7 +321,7 @@ pub enum Kind {
     /// An Array exotic object; its dense elements [0, len) live here (Value::Empty = not here: absent, or kept
     /// in `props` with other attributes). Every element here is { writable, enumerable, configurable }.
     Array(Vec<Value>),
-    Function(Box<Closure>),
+    Function(Closure),
     Native { f: NativeFn, ctor: bool, data: Value },
     Bound { target: ObjId, this: Value, args: Vec<Value> },
     /// Where it was made, the innermost function first.
@@ -328,10 +355,10 @@ pub enum Kind {
     IterWrap { it: Value, next: Value },
     /// %RegExpStringIteratorPrototype% instances (22.2.9).
     RegExpStringIter { r: ObjId, s: JsStr, global: bool, full: bool, done: bool },
-    Map(Coll<(Value, Value)>),
-    Set(Coll<Value>),
-    WeakMap(Coll<(Value, Value)>),
-    WeakSet(Coll<Value>),
+    Map(Box<Coll<(Value, Value)>>),
+    Set(Box<Coll<Value>>),
+    WeakMap(Box<Coll<(Value, Value)>>),
+    WeakSet(Box<Coll<Value>>),
     /// Map / Set iterators: (collection, cursor (see `Coll`), 0 keys / 1 values / 2 entries, Set iterator?).
     CollIter { obj: Option<ObjId>, next: u64, kind: u8, set: bool },
     WeakRef(Value),
@@ -456,6 +483,48 @@ impl<T> Coll<T> {
     }
 }
 
+/// The private names (`#x`) of an object with their values; apart, since most objects have none.
+#[derive(Default)]
+pub struct Privates(Option<Box<Vec<(crate::vm::PrivateName, Slot)>>>);
+
+impl core::ops::Deref for Privates {
+    type Target = [(crate::vm::PrivateName, Slot)];
+    fn deref(&self) -> &Self::Target {
+        self.0.as_deref().map_or(&[], |v| v.as_slice())
+    }
+}
+
+impl core::ops::DerefMut for Privates {
+    fn deref_mut(&mut self) -> &mut Self::Target {
+        match &mut self.0 {
+            Some(v) => v.as_mut_slice(),
+            None => &mut [],
+        }
+    }
+}
+
+impl Privates {
+    fn list(&mut self) -> &mut Vec<(crate::vm::PrivateName, Slot)> {
+        self.0.get_or_insert_with(|| Box::new(Vec::with_capacity(1)))
+    }
+    pub fn push(&mut self, e: (crate::vm::PrivateName, Slot)) {
+        self.list().push(e);
+    }
+    pub fn insert(&mut self, i: usize, e: (crate::vm::PrivateName, Slot)) {
+        let l = self.list();
+        let i = i.min(l.len());
+        l.insert(i, e);
+    }
+    pub fn retain(&mut self, f: impl FnMut(&(crate::vm::PrivateName, Slot)) -> bool) {
+        if let Some(v) = &mut self.0 {
+            v.retain(f);
+            if v.is_empty() {
+                self.0 = None;
+            }
+        }
+    }
+}
+
 pub struct Object {
     pub proto: Option<ObjId>,
     pub extensible: bool,
@@ -465,7 +534,7 @@ pub struct Object {
     pub props: PropMap,
     pub kind: Kind,
     /// Private names (`#x`): (name identity, value / accessor).
-    pub private: Vec<(crate::vm::PrivateName, Slot)>,
+    pub private: Privates,
     pub mark: bool,
     /// A closure whose own properties of its making (`length`, `name`, …) are not in `props` yet: `BARE` and
     /// which of them it has (`Vm::unbare` puts them in, in front).
@@ -495,7 +564,7 @@ pub fn born_key(k: &JsStr) -> u8 {
 
 impl Object {
     pub fn new(proto: Option<ObjId>, kind: Kind) -> Object {
-        Object { proto, extensible: true, fixed: 0, props: PropMap::default(), kind, private: Vec::new(), mark: false, bare: 0 }
+        Object { proto, extensible: true, fixed: 0, props: PropMap::default(), kind, private: Privates::default(), mark: false, bare: 0 }
     }
     pub fn is_callable(&self) -> bool {
         matches!(self.kind, Kind::Function(_) | Kind::Native { .. } | Kind::Bound { .. } | Kind::Proxy { call: true, .. } | Kind::Wrapped { .. })
@@ -510,7 +579,7 @@ pub fn trace_object(o: &Object, out: &mut Vec<Value>, envs: &mut Vec<crate::vm::
     for p in o.props.values() {
         trace_slot(&p.slot, out);
     }
-    for (_, s) in &o.private {
+    for (_, s) in o.private.iter() {
         trace_slot(s, out);
     }
     match &o.kind {
@@ -519,10 +588,12 @@ pub fn trace_object(o: &Object, out: &mut Vec<Value>, envs: &mut Vec<crate::vm::
             if let Some(h) = c.home {
                 out.push(Value::Obj(h));
             }
-            for f in &c.fields {
-                f.trace(out);
+            if let Some(x) = &c.extra {
+                for f in &x.fields {
+                    f.trace(out);
+                }
+                out.push(x.field_key.clone());
             }
-            out.push(c.field_key.clone());
         }
         Kind::Native { data, .. } => out.push(data.clone()),
         Kind::Bound { target, this, args } => {
