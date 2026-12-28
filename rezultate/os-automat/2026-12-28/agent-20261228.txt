@@ -70,3 +70,21 @@ Reteaua merge (100 Mb/s, adresa primita automat), iar discurile si stick-ul USB 
 
 Nu apar erori sau avertismente. Doua lucruri minore: placa de retea a raportat ca un semnal de initializare nu a venit, dar legatura functioneaza, iar cititorul de carduri e gol, ceea ce nu e o eroare.
 
+2026-12-28 04:20 tura 6
+**Acum ruleaza:** lista automata, testul 2 din 3 (test pe placa video, 26.000 de pasi planificati, lot 6). Raportul se scrie in /usb/auto/raport-20261228-0408.txt.
+
+**Cifre:** pornit de circa 11 minute. Pasii facuti, viteza, pierderile si temperatura nu apar inca in date. Memorie: libera aprox. 120 GiB, folosita aprox. 7,4 GiB. Reteaua merge la 100 Mb/s.
+
+**Jurnal:** doar mesaje normale de la placa video, care repeta acelasi ciclu de comenzi. Nu apar erori sau avertismente. Ultimul rand e de la secunda 617,8, deci de aproape un minut nu s-a mai scris nimic nou.
+
+**Abateri:** niciuna vizibila. Testul 2/3 nu e terminat, iar testul 3 urmeaza.
+
+2026-12-28 04:26 tura 1
+**Acum ruleaza:** lista automata, ultimul pas pornit e [3/3] antrenare punct-513. Inca nu apar cifre de antrenare (pasi, viteza, pierderi). Temperatura nu e raportata.
+
+**Testul placii video:** terminat cu bine, toti cei 17 pasi au trecut (544.730 scrieri). Sistemul a blocat 11 scrieri care ieseau din zona permisa, toate la pasul i8e-golden. Rapoartele au fost trimise in hub fara eroare.
+
+**Abatere:** un proces (firul 9) a fost oprit fortat (cod -9) la secunda 1053. Jurnalul nu spune ce era.
+
+**Calculatorul:** pornit de aproximativ 17,6 minute. Memorie folosita aproximativ 7,2 GiB, libera aproximativ 120 GiB. Reteaua merge (100 Mb/s).
+
