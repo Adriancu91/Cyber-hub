@@ -1,1 +1,1 @@
-ocupat · început 2026-12-28 06:40 · sarcina: P6-651 predarea Navigator 77 (cyber_js) + notele C-210 / C-205 · estimat gata: 08:10
+liber · terminat 2026-12-28 06:52 · următorul pas: P-A (P6-652) înaintea primei nopți; A5 pe placă cu primul model de 16 straturi; A6 după B2; restul „Primele 10” (Z4-2 p. 2, Z5-2)
