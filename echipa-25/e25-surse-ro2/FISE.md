@@ -58,7 +58,9 @@ fișele 4 și 3 sunt doar **adăugiri** la ale ei; timpul rămas l-am dus la pa�
   noiembrie 2024 (MĂSURAT: ultima pagină a listei) → **nu se ia** (după tăietura din 2022).
 - **Verdict: trece** (licență scrisă, robots curat, dinainte de 2022) — cu semnul `DELICAT` și cu filtrul de dată.
 - **Aceeași licență în subsol** am citit-o pe `cancelaria.gov.md` și `mediu.gov.md` (CC BY-SA 4.0); mărimea lor
-  nemăsurată, vechimea arhivei nevăzută → **de întrebat / de măsurat**. Pe `mec`, `mf`, `ms`, `maia`, `mfa`, `mded`
+  nemăsurată, vechimea arhivei nevăzută → **de întrebat / de măsurat**. La o a doua trecere (18:40) am găsit același
+  subsol CC BY-SA 4.0 și pe `army.md` (comunicatele armatei: doar 31 de pagini de listă, par recente) și `cnas.md`
+  (casa de asigurări sociale); restul de ~35 de site-uri de instituții citite scriu „Toate drepturile rezervate”. Pe `mec`, `mf`, `ms`, `maia`, `mfa`, `mded`
   (`.gov.md`) subsolul scrie doar „Copyright ©”, fără licență → **nu trec**.
 
 ### 5.3 `statistica.gov.md` — Biroul Național de Statistică
@@ -227,6 +229,78 @@ condițiile. Eu am citit aceleași două pagini ale Curții și confirm:
      (numele persoanelor fizice; documentele oprite în `robots.txt` rămân afară).
 - **Seria C a Jurnalului Oficial:** de acord — e deja în DGT-Acquis (`CATALOG.md` 9.3, care scrie seriile L, LM, C,
   CA, CE, mai 2004 – dec 2011); rămâne doar 2012 (Î69). Nimic nou.
+
+---
+
+## Fișa 6 — Teze, cursuri și cărți universitare cu CC BY / CC BY-SA scrisă pe lucrare (dinainte de 2022)
+
+**Pe scurt: depozitele universitare citite NU au licențe care trec** (sunt „fără folosire comercială, fără schimbări”
+sau n-au nicio licență). Ce trece e o **revistă** cu licența scrisă pe fiecare articol vechi (6.1), găsită căutând
+teze. Cifrele despre licențe sunt MĂSURATE pe prima pagină de 100 de fișe dată de interfața publică de catalog
+(OAI-PMH) a fiecărui depozit — o probă, nu tot depozitul.
+
+### 6.1 Buletinul Academiei de Științe a Moldovei – Științe Medicale (`bulmed.md`) ⭐ — **trece**
+- **Ce e:** revistă medicală a Academiei de Științe a Moldovei, din 2005; articole de cercetare și de sinteză,
+  aproape toate **în română**.
+- **Licența, scrisă pe fiecare articol:** în fișele de catalog (`bulmed.md/index.php/index/oai`) și pe pagina fiecărui
+  articol stă adresa licenței **CC BY 4.0** — și la articolele din 2005–2006 (MĂSURAT: 99 din primele 100 de fișe;
+  3 pagini de articol deschise, toate cu legătura spre `creativecommons.org/licenses/by/4.0`). În DOAJ: CC BY.
+  De știut: licența stă pe pagina articolului, **nu și în PDF** (PDF-ul vechi nu scrie nimic despre drepturi).
+- **`robots.txt`** (`bulmed.md/robots.txt`, citit): oprit doar `/cache/`; niciun semn împotriva antrenării.
+- **Mărimea:** 4.023 de fișe în total, **3.342 cu ultima schimbare până la 31 dec 2021** (MĂSURAT; deci publicate
+  sigur înainte de 2022). Limba în primele 100: 96 română, 2 rusă, 1 engleză (MĂSURAT). Trei articole deschise ca
+  probă: 2.609, 1.948 și 4.759 de cuvinte (MĂSURAT, cu tot cu bibliografie) → **~9–10 milioane de cuvinte în română**
+  (SOCOTIT: 3.342 × ~3.100 × 0,95; probă mică).
+- **Forma:** PDF cu text adevărat (nu poză); diacritice în forma veche („ş”, „ţ” cu sedilă) → de adus la „ș”, „ț”;
+  bibliografii, tabele și rezumate în engleză/rusă de tăiat. Lista vine din catalogul OAI, PDF-urile se iau unul câte
+  unul, cu pauză.
+- **Riscuri:** nume de autori (publicați, nu oameni obișnuiți); **cazuri clinice** — pot descrie pacienți (fără nume,
+  de obicei) → de văzut în proba de 30; limbaj medical greu; sfaturi medicale → eticheta obișnuită a raftului de
+  medicină; câteva articole în rusă de scos după limbă.
+- **Verdict: trece** — e singura sursă mare din această fișă cu licența liberă scrisă pe lucrarea veche.
+
+### 6.2 Celelalte reviste CC BY din Moldova — proba de licență pe articolul vechi (completează 5.6)
+| revista | ce am văzut pe un articol / o fișă veche | verdict |
+|---|---|---|
+| **Studia Universitatis Moldaviae** (4 serii; site WordPress, fără catalog OAI) | un articol din 2015 deschis (3.650 de cuvinte, MĂSURAT): scrie „© Universitatea de Stat din Moldova, 2015”, **nicio licență CC**; nici pagina „Despre” nu scrie licența | **de întrebat** — CC BY apare doar în DOAJ, nu pe lucrare; fără o declarație a revistei pentru arhivă, nu trece |
+| **Arta Medica** (`artamedica.md`, OAI) | 97 de fișe până în 2021, toate cu CC BY-SA 4.0 scris; dar 87 sunt în engleză, doar 17 în română | trece, **dar mică** în română (SOCOTIT ~50.000 de cuvinte) |
+| **One Health & Risk Management** | OAI dă doar 3 fișe, fără câmpul de drepturi | neverificat |
+| **Akademos** | `robots.txt` → pagină de verificare (zid) | nu se poate aduna |
+| Etnologie și Culturologie, Psihologie, Philologia, LLF, Dialogica, Tyragetia, Economica, EcoSoEn, Legea și Viața, Problems of the Regional Energetics | site-uri fără catalog OAI găsit; n-am deschis articole | **neverificate** (rămân „de întrebat”, ca în 5.6) |
+- **Articole până în 2021 înregistrate în DOAJ** (MĂSURAT; completează 5.6): Studia UM Științe Sociale 1.499;
+  Buletinul AȘM Medicale 486 (DOAJ are doar o parte; catalogul revistei are 3.342); Economica 249; Psihologie 103;
+  Legea și Viața, Philologia, EcoSoEn, LLF: 0 (DOAJ nu are anii lor vechi). Unde lipsește o revistă, DOAJ n-a răspuns.
+- **Îndreptare la 5.6:** socoteala mea „15–25 de milioane” presupunea că toate revistele trec. După această probă,
+  **sigur e doar Buletinul AȘM (~9–10 milioane)**; seriile Studia (≥ 4.300 de articole până în 2021, SOCOTIT ~12–15
+  milioane de cuvinte cu tot cu cele în rusă) atârnă de o întrebare pusă revistei.
+
+### 6.3 Depozitele universităților — **nu trec**
+| depozitul | fișe | ce scrie la drepturi în primele 100 (MĂSURAT) | limbi în probă | verdict |
+|---|---|---|---|---|
+| Universitatea Tehnică a Moldovei, `repository.utm.md` | 27.542 | **100 din 100: CC BY-NC-ND 3.0** (fără comercial, fără schimbări) | 57 ro, 35 en, 11 ru | **nu trece** |
+| Univ. de Medicină „N. Testemițanu”, `repository.usmf.md` | 31.723 | nicio fișă cu câmp de drepturi | 37 ro, 28 en | nu (fără licență scrisă) |
+| Universitatea de Stat din Moldova, `msuir.usm.md` | 14.819 | nicio fișă cu câmp de drepturi | 66 ro, 18 en, 10 ru | nu (fără licență scrisă) |
+| UBB Cluj, `publications.openscience.ubbcluj.ro` | 3.840 | toate cele văzute: CC BY-NC-ND 4.0 (revistele Studia UBB), în engleză | 100 en | **nu trece** |
+| Univ. Transilvania Brașov, `repository.unitbv.ro` | — | catalogul n-a răspuns; pe o fișă deschisă e doar „licența de depunere” (acordul autorului cu depozitul, nu o licență pentru cititori) | — | necitit |
+- `robots.txt` citit la UTM, USMF, USM: fără semn împotriva antrenării (lista obișnuită de roboți răi).
+- **Tezele de doctorat din Moldova** (`anacec.md`): subsol „All rights reserved” → nu. Cele din România (platforma
+  națională) n-am apucat să le citesc; din ce știu, sunt publice prin lege, dar fără licență de refolosire — **necitit azi**.
+
+### 6.4 Cărți universitare cu acces deschis — n-am putut număra din cloud
+- **DOAB** și **OAPEN** (cataloagele mari de cărți academice libere): interfața lor de căutare refuză adresa din
+  cloud („address is not allowed”, cod 403); `robots.txt` (citit la amândouă): pauză de 10 s, căutarea și răsfoirea
+  oprite roboților. → câte cărți **în română** cu CC BY au, **nu știu**. De numărat de pe TUF, printr-o singură
+  cerere la interfața lor de catalog, sau de un om, din navigator.
+- **Presa Universitară Clujeană** e deja în `NU-SE-POATE.md` („In Copyright”).
+- **Resursele educaționale deschise ale profesorilor** (proiectul CRED, `digital.educred.ro`): pagina de pornire nu
+  mi-a arătat nicio licență, `robots.txt` lipsește (404) → **necitit, netrecut**; de recitit de un om.
+- **Verdict:** nimic de adus acum; o întrebare deschisă (DOAB / OAPEN de pe TUF).
+
+### 6.5 Greșeli de-ale mele, de știut
+- Am cerut o pagină de pe `unglue.it` (`/free/kw.Romania/by`) înainte să-i citesc `robots.txt`, care oprește tocmai
+  calea aceea; a răspuns 404, n-am folosit nimic.
+- La `bulmed.md` și `humanities.studiamsu.md` am deschis **4 articole PDF** (3 + 1) ca să citesc ce scrie despre
+  drepturi și să le număr cuvintele; au rămas în dosarul de lucru al sesiunii, nu în hub.
 
 ---
 
