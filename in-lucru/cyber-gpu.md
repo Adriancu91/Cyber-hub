@@ -1,1 +1,1 @@
-ocupat · început 2026-12-28 19:40 · sarcina: C-216 (E) regula la bit pentru „fără acc” + rândul probei (pornirea centrului 19:17) · estimat gata: 20:20
+liber · terminat 2026-12-28 20:00 (sesiunea 540) · următorul pas: C-216 (E) b R-4 pasul (2) — Plan::with_act_recompute + SIMULARE la bit; verdictul „fără acc” (FA-1…FA-5) la proba lui; CGQ-1 / CGQ-3 la prima noapte cu cheia G
