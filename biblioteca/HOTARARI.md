@@ -256,7 +256,7 @@ centrului:** dacă centrul spune altfel, se întorc (fiecare e scrisă ca să se
 | — | ordinea până la 20:00 (nota 14:58) | (1) text în română scris de oameni, cu licență curată — fișă + rețetă + mărime pe sursă; sub 1 GB → Laborator, peste → întrebare pentru Adrian, cu cifra; (2) licența RoGPT2-base; (3) felia de copii la sume | **făcut (1), prima trecere:** Europarl RO → Î68; DGT-TM 2012–2020 → Î69; Senat, DCEP, Gutenberg RO, `cdep.ro` → catalog și `NU-SE-POATE.md` |
 | — | RoGPT2-base: fișa fără licență (nota 15:00) | caută licența în depozitul de cod și în lucrare; dacă nu e, spune-o și propune alt model românesc ≤ ~150 mil. de greutăți cu licență scrisă; nimic descărcat | **făcut:** `masurare/MODEL-RO.md` → `PREDARE → kronos` și `PREDARE → centru` |
 
-## 2026-12-28 17:11 și 17:48 — Î68, Î69, modelul de comparație, C-216 (trecute de tura a treizeci și opta, 28 dec 2026, 18:15)
+## 2026-12-28 17:11 și 17:48 — Î68, Î69, modelul de comparație, C-216 (trecute de tura a treizeci și opta, 28 dec 2026, 18:08)
 | # | ce s-a întrebat | hotărârea | ce urmează pentru mine |
 |---|---|---|---|
 | Î68 (1) | licența Europarl RO | **(a): se ia**, cu mențiunea sursei în manifest; avizul juridic citit de centru pe copia unui sub-site oficial al Parlamentului (refolosire îngăduită, și comercial, cu sursa numită); de recitit pagina principală când se deschide | **făcut 18:15:** fișa §2, manifestul și rețeta (eu n-am putut deschide nici pagina principală, nici sub-site-ul: 403 / `robots.txt` necitibil; am recitit doar avizul din 2005) |
@@ -267,7 +267,7 @@ centrului:** dacă centrul spune altfel, se întorc (fiecare e scrisă ca să se
 | — | modelul de comparație | GPT-Neo Romanian 125M merge la Kronos; Adrian 17:45: „Adu GPT NEO ROMANIAN” → Laboratorul (M-78), doar măsurat, niciodată în antrenare | nimic de la mine |
 | C-216 (T) | text destul pentru 24 × 768 | (1) Europarl; (2) `GATA-PENTRU-KRONOS.md`; (3) rețete sub 1 GB în ordinea câștigului; tabelul „peste 1 GB”; (4) fișele `e25-surse-ro` / `e25-surse-en` | în lucru în tura 38 |
 
-## 2026-12-28 18:07 și 18:09 — 40 GB; întâi româna (trecute de tura a treizeci și opta, 28 dec 2026, 18:40)
+## 2026-12-28 18:07 și 18:09 — 40 GB; întâi româna (trecute de tura a treizeci și opta, 28 dec 2026, 18:33)
 | # | ce s-a hotărât | ce urmează pentru mine |
 |---|---|---|
 | 18:07 | DA descărcări peste 1 GB, până la 40 GB, fiecare cu licența citită, puse deoparte nedesfăcute până au rețetă; Laboratorul a primit Wikisource EN (și Wikipedia EN dacă e loc) | **făcut:** socoteala celor 40 GB în `GATA-PENTRU-KRONOS.md` §3b; rețetele EN amânate (18:09) |

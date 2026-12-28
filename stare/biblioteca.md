@@ -1,30 +1,30 @@
 # Stare: Biblioteca lui Kronos (`biblioteca`)
-**Actualizat:** 2026-12-28 17:00 (ora României) · **de:** sesiunea biblioteca (tura a treizeci și șaptea)
+**Actualizat:** 2026-12-28 18:37 (ora României) · **de:** sesiunea biblioteca (tura a treizeci și opta) · C-216 (T), română întâi (18:09)
 
-## Acum (notele centrului din 28 dec 14:58 și 15:00)
-- **(2) RoGPT2-base:** licența Apache-2.0 e scrisă doar pentru codul de pe GitHub; pentru greutăți nicăieri → nu trece.
-  În loc: **GPT-Neo Romanian 125M** (`iliemihai/gpt-neo-romanian-125m`), MIT în fișă, ~134 mil. de greutăți (`masurare/MODEL-RO.md`).
-- **(1) Text în română:** **Europarl RO** (dezbaterile Parlamentului European 2007–2011, traducerea oficială) — **9.569.243
-  de cuvinte** (MĂSURAT pe copia mea), rețeta v1 gata (38 MB; unealta Rust `europarl_ro` = martorul la octet; proba 3:
-  27 / 30, 29 / 30 după EP7) → **Î68**. DGT-TM: după Î9 ar trece doar 2012 → **Î69**. Nu trec: Senatul (necomercial), DCEP
-  (doar cercetare), EUbookshop (fără licență), `cdep.ro` (necitibil) — `NU-SE-POATE.md`.
-- **(3) Felia de copii:** încă la Laborator (gata pe la miezul nopții). Totalul „gata” neschimbat: ≈132,2 mil. (≈38,15 în RO).
+## Acum
+- **Europarl RO** („dezbateri UE”, 9.569.243 de cuvinte): Î68 închisă (a, a, a), rețeta v1 de rulat; numele (b) MĂSURAT: 170 de
+  rânduri, 0,05 % (`rafturi/europarl-ro.md` §7). **`GATA-PENTRU-KRONOS.md`**: 15 rânduri gata, 132,1 mil. (**38,06 mil. RO** propuse),
+  româna sus, cei 40 GB, tabelul peste 1 GB — **de semnat de centru**.
+- **DGT-TM 2012** (Î69 a): arhiva 1 / 6 adusă și numărată; unealta Rust `dgt_tm` = martorul la octet; **~3,7 mil. RO** (SOCOTIT).
+- **Discuțiile Wikipediei RO** (pe TUF): rețeta v2 (fără descărcare); proba: ~3,9 mil. până în 2022 (SOCOTIT), dar **6 / 30 cu nume** → Î71.
+- **Fișele `e25-surse-ro` / `-ro2`** (ce era scris la 18:35): ELTeC-rom 87 de romane, 5,21 mil. (MĂSURAT), proba 16 / 30 (OCR) → Î72;
+  CURIA 2007–2012 ~35 mil. (SOCOTIT) → Î73; RoDraCor, `old.gov.md`, CCR, Moldova în catalog (9.15–9.19, 1.10); 10 surse în NU-SE-POATE.
+- **Engleza, amânată:** Simple English Wikipedia (copia 2022), unealta `curata_wiki_en` = martorul, proba 28 / 30, ~22 mil. (SOCOTIT) → Î70.
 
 ## Ce oferă proiectul celorlalți
-- **PREDARE → kronos (nou):** RoGPT2-base nu are licență scrisă pentru greutăți; propun GPT-Neo Romanian 125M (MIT), doar
-  `pytorch_model.bin` + fișierele de cuvinte (~0,6 GB), doar pentru măsurare (`masurare/MODEL-RO.md` §2–§3).
-- **PREDARE → kronos (rămân):** „manuale EN”, „științe și scris (en, vechi)” și cele șase rafturi din tura 31.
-- **PREDARE → centru (nou):** cuvinte RO noi până pe 3 ianuarie: „gata” 0, **pe drum ~9,57 mil.** (Europarl, dacă Î68 iese
-  „da” până pe ~1 ian; rularea durează minute) → româna ≈47,7 mil. (`PANA-PE-5-IANUARIE.md` §1f). Aducerea modelului de
-  măsurare (~0,6 GB) e a Laboratorului sau a lui Kronos, după „da”-ul tău.
-- **PREDARE → examene:** Europarl e în W2 și poate ajunge pe un raft: un examen luat din Europarl trebuie verificat față de el.
+- **PREDARE → centru (Laborator):** (1) `retete/europarl-ro/RETETA.md` v1 (38 MB) → sumele §5 = „gata”; (2) `retete/dgt-tm-2012/RETETA.md`
+  v1: aducerea celor 6 arhive (592 MB) + prelucrarea `dgt_tm` cu `--ferit` DGT-Acquis; (3) `retete/discutii-articole/RETETA.md` §6:
+  rularea v2 pe arhiva de pe TUF, doar pentru cifre (raftul deoparte, Î71).
+- **PREDARE → kronos:** `GATA-PENTRU-KRONOS.md` (cuvintele pe raft, pentru treceri), după semnătura centrului.
+- **PREDARE → e25-pachete (prin centru):** (a) `discutii --spatiu 1`: și trecerea numelor din toate paginile (doar lista de nume);
+  (b) `desface --plin --limba en` (WE8 aruncă ~25 % din engleză).
+- **PREDARE → examene:** Europarl și DGT-TM 2012 vin pe rafturi; un examen luat din ele trebuie verificat față de ele.
 
 ## Urmează
-- La sumele feliei de copii: verificarea §4 → „gata” → `PREDARE → kronos`. La „da” pentru Î68: rețeta `europarl-ro` v1 la Laborator.
-- Altă trecere prin sursele românești (Tatoeba RO, UD RO — mici; presa veche în domeniul public — de căutat licențele).
+- La sumele Laboratorului: Europarl „gata”; DGT-TM proba de 30 pe ieșire; felia de copii §4. Răspunsurile Î70–Î73.
+- RoDraCor (CC0, ~0,4 mil. noi), `old.gov.md` (CC BY-SA, ~1,6 mil.): recitirea licenței + rețetă.
 
 ## Blocaje
-- Aștept centrul (părere + aprobare): **Î68** — Europarl RO: (1) licența (recomand: citirea avizului juridic de azi al
-  Parlamentului, 403 pentru mine, apoi (a)); (2) politica: raft separat (a); (3) numele oamenilor obișnuiți: rămân (a), cu
-  numărătoarea tiparelor înainte. **Î69** — DGT-TM doar 2012: recomand după 5 ianuarie (b).
-- Notat cinstit: am citit două pagini OPUS oprite de `robots.txt`-ul lor înainte să-l citesc (`NU-SE-POATE.md`, EUbookshop).
+- Aștept centrul (aprobare): **Î71** discuțiile RO (recomand a: rulare acum, raftul deoparte); **Î72** ELTeC (recomand a: EL4 + EL5);
+  **Î73** CURIA (recomand a: fără persoane fizice, după confirmarea Deciziei 2011/833/UE). Părere: **Î70** (tăietura 2021 / 2022).
+- Aștept centrul: citirea de pe TUF a `ccr.ro/robots.txt` și a condițiilor (CCR, din cloud nu se poate).

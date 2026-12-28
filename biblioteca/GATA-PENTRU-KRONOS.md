@@ -1,13 +1,13 @@
 # Rafturile „gata de folosit” pentru Kronos — lista de semnat de centru (C-216 (T) 2)
 
-Scris de sesiunea `biblioteca`, tura a treizeci și opta, 28 dec 2026, 18:25 (la zi 18:40). **„Gata”** = fișa de verificare cu proba de 30
+Scris de sesiunea `biblioteca`, tura a treizeci și opta, 28 dec 2026, 18:25 (la zi 18:36). **„Gata”** = fișa de verificare cu proba de 30
 trecută (≥ 27 / 30), hotărârea centrului (sau a lui Adrian) la întrebările raftului și sumele Laboratorului de pe TUF
 potrivite la octet cu rețeta. **Nu e „aprobat”**: ce intră în antrenare hotărăște Adrian, după filtrul lui Kronos față de
 examene. Coloana „propun” e propunerea mea; **centrul o semnează** (rândul de la sfârșit). Cuvintele: MĂSURAT pe TUF
 (bucăți despărțite de spații, ca în rețete). Datele stau pe TUF, în `~/biblioteca-kronos/`; în hub doar numerele.
 Atribuirile care stau lângă pachet: `ATRIBUIRI.md` (un rând pe raft, aceleași nume ca aici).
 
-## 0. Româna, pe scurt (nota centrului din 18:09: întâi româna; la zi 28 dec 18:40)
+## 0. Româna, pe scurt (nota centrului din 18:09: întâi româna; la zi 28 dec 18:36)
 | | cuvinte RO | cum |
 |---|---|---|
 | **gata azi** (§1, rândurile 1–6; fără „știri vechi”) | **38.063.552** | MĂSURAT pe TUF |
