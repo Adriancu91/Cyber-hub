@@ -243,7 +243,7 @@ Comparați ca JSON, nu octet cu octet; `updatedAt` se schimbă la fiecare salvar
 13. ☐ `final`, `restrict`: deschide doar pentru citire; deblocarea cu parola după §5.3. Proba: `bogat.sdoc` + `parola-de-proba`.
 14. ☐ Căutarea prin tot textul, inclusiv notele de subsol, legendele pozelor și casetele de text.
 15. ☐ La scriere: `format`, `version: 1`, `content`, `page` doar dacă are ceva, `updatedAt` cu `Z`; păstrează **tot** ce n-ai schimbat (atribute, rețete, macrocomenzi), chiar dacă nu le înțelegi.
-16. ☐ Proba de nestricare: `bogat.sdoc` citit și scris înapoi fără schimbări → același conținut ca `bogat.salvat-de-suita.sdoc` (fără `updatedAt`).
+16. ☐ Proba de nestricare: `bogat.sdoc` citit și scris înapoi fără schimbări → fie exact ce s-a citit, fie același conținut ca `bogat.salvat-de-suita.sdoc` (atributele implicite scrise, ca la suită); amândouă se citesc la fel în suită (fără `updatedAt`). Precizat pe 28 dec, după proba laboratorului, care păstrează fișierul exact.
 
 ## 11. Observații pentru suită (nu le reparăm noi; centrul decide dacă le duce sesiunii suitei)
 - **Pierdere de date posibilă:** un `.sdoc` cu un singur nod sau semn necunoscut (de exemplu un fișier scris de o versiune mai nouă a suitei, sau de OS) se deschide gol, fără mesaj; după o editare și o salvare, fișierul pierde tot conținutul. Ar fi bine ca suita să spună că fișierul nu poate fi citit și să nu-l suprascrie.

@@ -100,7 +100,7 @@ Formatul fișierului: `suita-os/formate/docs.md` (documentul `.sdoc`); probele �
 ## Etapa 5 — Salvarea, salvarea automată și recuperarea
 | Cod | Funcția | Ce face omul | Unde e în suită | Tasta | În suită | Treapta | Proba |
 |---|---|---|---|---|---|---|---|
-| DOC-063 | Salvează | Scrie documentul pe disc, în formatul .sdoc | Fișier → Salvează | Ctrl+S | da | 1 | `bogat.sdoc` deschis și salvat fără schimbări are același conținut ca `bogat.salvat-de-suita.sdoc` (comparat ca JSON, fără data salvării). |
+| DOC-063 | Salvează | Scrie documentul pe disc, în formatul .sdoc | Fișier → Salvează | Ctrl+S | da | 1 | `bogat.sdoc` deschis și salvat fără schimbări are fie exact conținutul citit, fie pe cel din `bogat.salvat-de-suita.sdoc` (cu atributele implicite scrise); amândouă sunt corecte, comparat ca JSON, fără data salvării. |
 | DOC-064 | Salvează ca | Salvează sub alt nume sau în alt dosar | Fișier → Salvează ca… | Ctrl+Shift+S | da | 1 | Salvezi `minim.sdoc` ca „copie.sdoc”: ambele fișiere există, tabul poartă noul nume, originalul e neschimbat. |
 | DOC-065 | Întrebarea la închidere | Nu pierde munca: tabul cu modificări întreabă înainte să se închidă | închiderea tabului (×) | Ctrl+W | da | 1 | Scrii un cuvânt și închizi tabul: apare „Închizi fără să salvezi?”; „Rămân” lasă tabul și textul neatinse. |
 | DOC-066 | Salvarea înapoi în .docx | La primul Ctrl+S pe un .docx deschis, alege: înapoi în .docx sau ca .sdoc | Ctrl+S după Import .docx („Unde salvezi?”) | Ctrl+S | da | 2 | Deschizi un .docx, schimbi un cuvânt, Ctrl+S → în .docx: fișierul are cuvântul nou, iar copia veche apare în Versiuni. |

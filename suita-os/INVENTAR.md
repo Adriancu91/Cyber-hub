@@ -40,4 +40,4 @@ Formate interne, care **nu** sunt fișiere de schimb (nu le cere nimeni din OS d
 - **Sheets**: greutatea e în formule (≈ 500 de funcții, nume românești, virgulă zecimală); descrierea formatului trebuie să vină cu lista funcțiilor și regulile de calcul.
 - **Video**: fișierul e doar „rețeta” montajului; fără clipurile de pe disc nu se poate reface filmul.
 - **PDF** și **Imagini** n-au format propriu: în OS contează ce citesc și scriu din formatele publice (PDF, .png, .jpg…), adică lista de funcții (pasul 4).
-- Destinația laboratorului (`laborator-tuf/aplicatii/`) nu există încă în hub; comparația din pasul 6 așteaptă să apară.
+- Comparația cu aplicațiile din OS (pasul 6): `suita-os/COMPARATIE.md` (28 dec), făcută după rapoartele laboratorului din hub, pentru că `laborator-tuf/aplicatii/` nu există.
