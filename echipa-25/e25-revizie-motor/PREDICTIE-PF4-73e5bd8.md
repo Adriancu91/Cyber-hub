@@ -1,5 +1,5 @@
 # PREDICȚIE — a doua citire a P6-657 (PF-4, `--trecere-proba`, `73e5bd8`), scrisă înainte să urmăresc drumurile în cod
-**Scrisă:** 2026-12-28 17:36 (ora României), sesiunea 58. Am citit cererea de probă din `stare/cyber-universe.md`, `docs/plans/P6-657.md` și diferența commitului (`git show 73e5bd8`); NU am urmărit încă drumurile din `gpu_i14.rs` (punctul, oprirea, modelul, reluarea) și NU am deschis trecerea 54 a `e25-revizie-os`.
+**Scrisă:** 2026-12-28 17:28 (ora României, din commit; îndreptat de la „17:36”, care era estimat), sesiunea 58. Am citit cererea de probă din `stare/cyber-universe.md`, `docs/plans/P6-657.md` și diferența commitului (`git show 73e5bd8`); NU am urmărit încă drumurile din `gpu_i14.rs` (punctul, oprirea, modelul, reluarea) și NU am deschis trecerea 54 a `e25-revizie-os`.
 
 Ce cred că voi găsi (fiecare se notează DA / NU după citire):
 - F1 (85 %): rândul (de două ori) scrie, mută sau șterge în `/disk/antrenare/` doar `punct-proba.ck` (și fișierul lui alăturat `.nou`, dacă P6-654 îl folosește); `punct.ck` 117.064, copia 88.000, modelele și pachetul neatinse; niciun model scris la capătul fazei pe bucăți al unei probe.
