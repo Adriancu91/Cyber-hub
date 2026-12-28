@@ -1,0 +1,1 @@
+- 2026-12-28 18:30 · sesiunea 1 (cloud): C-216, pașii 1–5 gata — `DRUM-24.md`, diff-urile 01–03 pe OS `e34476c` (forma 20 / 24 doar pe rând-probă, lotul probei nu coboară, `--mareste-24` doar în probă), proba pe procesor 30 / 30 DA, listele probei în `gata/`; predicții 6 / 9. Poarta pe hârtie: 24 × 768 la 3 × 8 ÎNCAPE +833 MiB. QEMU nerulat; nimic pe placă.

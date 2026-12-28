@@ -99,7 +99,8 @@ fn main() {
     println!("  C1. Verificarea `--lot-513` (gpu_i14.rs r. 15574-15585): arena planului + zona lansarilor + rezerva 256 MiB <= liberul");
     println!("      straturi | lot x T   | arena MiB | zona KiB | incape?");
     let mut lot_ok_24 = true;
-    for (layers, b, t) in [(16usize, 6usize, 128usize), (16, 6, 512), (20, 6, 512), (20, 3, 128), (20, 3, 512), (24, 6, 512), (24, 3, 128), (24, 3, 512)] {
+    let mut control_12 = (0u64, 0u64);
+    for (layers, b, t) in [(12usize, 3usize, 512usize), (16, 6, 128), (16, 6, 512), (20, 6, 512), (20, 3, 128), (20, 3, 512), (24, 6, 512), (24, 3, 128), (24, 3, 512)] {
         let a = Arch { layers, ..base };
         let x = vec![0u32; b * t];
         let r = Plan::new_tiles3(a, b, t, &x, nvidia_ga104::mmu::VA_BASE).map(|p| p.with_mm_tile().with_colsum_split()).and_then(|p| p.resident());
@@ -112,12 +113,22 @@ fn main() {
                 if layers == 24 && b == 3 {
                     lot_ok_24 &= fits;
                 }
+                if (layers, b, t) == (12, 3, 512) {
+                    control_12 = (mib(arena), zone >> 10);
+                }
                 println!("      {:>8} | {:>2} x {:<4} | {:>9} | {:>8} | {}", layers, b, t, mib(arena), zone >> 10, if fits { "incap" } else { "NU INCAPE -> azi: revine la lotul vechi 2" });
             }
             Err(e) => println!("      {:>8} | {:>2} x {:<4} | planul nu se face: {:?}", layers, b, t, e),
         }
     }
+    println!("      control MASURAT: raportul placii din 24 dec 18:09 (rezultate/os-automat/2026-12-24/ciclu-auto-20261224-1809.txt r. 199) scrie la 12 straturi `lot 3 x 512 (--lot-513 3): arena 3093 MiB + zona lansarilor 1088 KiB`; aici {} MiB + {} KiB", control_12.0, control_12.1);
+    println!("      control CALCUL: LISTA-NOPTII (OS) asteapta la 16 straturi `lot 6 x 128 ... arena 2713 MiB` si `lot 6 x 512 ... arena 5986 MiB`");
+    check("C1a: controlul 12 x 768, lot 3 x 512 = randul placii (3093 MiB, 1088 KiB)", control_12 == (3093, 1088));
     check("C1: la 24 x 768 lotul 3 trece verificarea `--lot-513` pe ambele faze (T 128 si T 512)", lot_ok_24);
+    for layers in [12usize, 16, 20, 24] {
+        let n: usize = Arch { layers, ..base }.tensors().iter().map(|t| t.elements()).sum();
+        println!("      {} x 768: {} greutati; un punct de control (greutati + m + v, gpu_i14.rs r. 18712) = {} MiB", layers, n, (12 * n as u64) >> 20);
+    }
 
     println!("  C2. Poarta (gpu_i14.rs r. 16349-16436): model_mare::budget(arch(L), lot, adunari, zone comune) - R-3 - R-8, preflight, may_start");
     println!("      forma, lotul        | budget MiB | R-3 | R-8 | tine MiB | verdictul fazei pe simboluri | porneste ca proba / ca noapte");

@@ -1,5 +1,5 @@
 diff --git a/kernel/src/drivers/gpu_i14.rs b/kernel/src/drivers/gpu_i14.rs
-index 8aa69a6..049c7bc 100644
+index 8aa69a6..526daec 100644
 --- a/kernel/src/drivers/gpu_i14.rs
 +++ b/kernel/src/drivers/gpu_i14.rs
 @@ -14781,6 +14781,17 @@ const KT_513_BATCH: &str = "kt antrenare-513 lot (secvente pe pas)";
@@ -100,7 +100,17 @@ index 8aa69a6..049c7bc 100644
          ));
          // SIMULARE (the small model): the same function, checked on the processor before the board takes it (DP-1 in small).
          if !board {
-@@ -22094,7 +22116,9 @@ fn train_513_resident<V: Mmio + ?Sized, K: Clock + ?Sized>(
+@@ -16368,7 +16390,8 @@ fn train_513_resident<V: Mmio + ?Sized, K: Clock + ?Sized>(
+     let recipe_shape = board && pkg_start && !grow_on && a.layers != train::M513.layers;
+     if grow_on || recipe_shape {
+         use nvidia_ga104::model_mare as mm;
+-        let to = if board { a.layers } else { 16 };
++        // C-216: with `--mareste-24` the board's shape the SIMULARE gate reports is the 24 layers.
++        let to = if board { a.layers } else if grow24 { 24 } else { 16 };
+         let word = if grow_on { "marit" } else { "forma din reteta (L5, P6-605)" };
+         let free_mib = free >> 20;
+         let mut b = mm::budget(mm::arch(to), bsz, acc_n, true)?;
+@@ -22094,7 +22117,9 @@ fn train_513_resident<V: Mmio + ?Sized, K: Clock + ?Sized>(
          // against the arm's own DEDUS step (6 x 4: 356 ms, 3 x 8: 411 ms).
          let j = mm::judge_grow_probe(&none, &run, None);
          // Only 6 x 4 and 3 x 8 are arms of the probe; another accumulation (2 today) has no step of its own to compare.

@@ -44,6 +44,7 @@
 == C. Lotul 3 x 8 pe forma mare (CALCUL cu biblioteca 367721c; liber MASURAT 7474 MiB) ==
   C1. Verificarea `--lot-513` (gpu_i14.rs r. 15574-15585): arena planului + zona lansarilor + rezerva 256 MiB <= liberul
       straturi | lot x T   | arena MiB | zona KiB | incape?
+            12 |  3 x 512  |      3093 |     1088 | incap
             16 |  6 x 128  |      2713 |     1440 | incap
             16 |  6 x 512  |      5986 |     1440 | incap
             20 |  6 x 512  |      7283 |     1792 | NU INCAPE -> azi: revine la lotul vechi 2
@@ -52,7 +53,14 @@
             24 |  6 x 512  |      8580 |     2140 | NU INCAPE -> azi: revine la lotul vechi 2
             24 |  3 x 128  |      3348 |     2140 | incap
             24 |  3 x 512  |      5687 |     2140 | incap
+      control MASURAT: raportul placii din 24 dec 18:09 (rezultate/os-automat/2026-12-24/ciclu-auto-20261224-1809.txt r. 199) scrie la 12 straturi `lot 3 x 512 (--lot-513 3): arena 3093 MiB + zona lansarilor 1088 KiB`; aici 3093 MiB + 1088 KiB
+      control CALCUL: LISTA-NOPTII (OS) asteapta la 16 straturi `lot 6 x 128 ... arena 2713 MiB` si `lot 6 x 512 ... arena 5986 MiB`
+  [DA] C1a: controlul 12 x 768, lot 3 x 512 = randul placii (3093 MiB, 1088 KiB)
   [DA] C1: la 24 x 768 lotul 3 trece verificarea `--lot-513` pe ambele faze (T 128 si T 512)
+      12 x 768: 98032128 greutati; un punct de control (greutati + m + v, gpu_i14.rs r. 18712) = 1121 MiB
+      16 x 768: 126383616 greutati; un punct de control (greutati + m + v, gpu_i14.rs r. 18712) = 1446 MiB
+      20 x 768: 154735104 greutati; un punct de control (greutati + m + v, gpu_i14.rs r. 18712) = 1770 MiB
+      24 x 768: 183086592 greutati; un punct de control (greutati + m + v, gpu_i14.rs r. 18712) = 2095 MiB
   C2. Poarta (gpu_i14.rs r. 16349-16436): model_mare::budget(arch(L), lot, adunari, zone comune) - R-3 - R-8, preflight, may_start
       forma, lotul        | budget MiB | R-3 | R-8 | tine MiB | verdictul fazei pe simboluri | porneste ca proba / ca noapte
       16 x 768,  6 x 4 |       6914 | 228 | 504 |     6182 | INCAPE (marja 1035 MiB)      | da / da
