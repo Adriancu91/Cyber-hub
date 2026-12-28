@@ -1,0 +1,61 @@
+#!/usr/bin/env bash
+# Butonul „Analiza” (nivelul 3): scheletul celor șase capitole cerute de Adrian, umplut cu ce se poate scoate singur din hub.
+#   analiza            → scrie documentul pe ecran        analiza <fișier>  → îl scrie în fișier (de ex. ANALIZA-2026-12-28.md)
+# Doar citește hub-ul (HUB=<cale> pentru o copie; nu face `git pull`). Locurile pentru judecata centrului: `<centrul: …>`.
+H=${HUB:-$(git -C "$(dirname "$0")" rev-parse --show-toplevel 2>/dev/null)}; IES=$1; case "$IES" in ''|/*) ;; *) IES="$PWD/$IES";; esac
+cd "$H" 2>/dev/null || { echo "!!! nu găsesc hub-ul"; exit 1; }
+export TZ=Europe/Bucharest; t() { cut -c1-"${1:-220}"; }; curat() { sed 's/\*\*//g'; }
+prop() { # prima propoziție de descriere a unei unelte: primul comentariu de după #! sau primul rând din """…"""
+  awk 'NR==1&&/^#!/{next} /^#/{sub(/^# */,""); print; exit} /^"""/{sub(/^"""/,""); if(length($0)>3){print; exit} getline; print; exit} NR>6{exit}' "$1" 2>/dev/null | t 200; }
+sect() { awk -v r="$1" '$0~"^## "r{f=1;next} /^## /{f=0} f&&/^[-0-9*]/{sub(/^[-*0-9. ]+/,""); print; exit}' "$2" 2>/dev/null; }
+doc() {
+echo "# Analiza (nivelul 3) — $(date '+%Y-%m-%d %H:%M') · schelet scos din hub de unealta \`analiza\`"
+echo; echo "Tot ce e mai jos e copiat din fișierele hub-ului (calea e lângă fiecare rând), nu judecat. Cifrele sunt cele scrise în rapoarte; unealta nu măsoară nimic. Ce ține de judecată e marcat \`<centrul: …>\`."
+echo; echo "## 1. Inventarul: unelte, viteză, rețetă"; echo; echo "### 1a. Uneltele (o propoziție fiecare, din primul lor comentariu)"
+for d in centru/unelte unelte biblioteca/unelte $(ls -d */unelte echipa-25/*/unelte 2>/dev/null | grep -v '^\(centru\|biblioteca\)/unelte$'); do [ -d "$d" ] || continue; echo "- **\`$d/\`**"
+  find "$d" -maxdepth 2 -type f ! -name '*.md' ! -name '*.txt' ! -name '*.json' ! -name '*.csv' ! -name '.*' 2>/dev/null | sort | head -30 | while read -r f; do p=$(prop "$f"); echo "  - \`${f#$d/}\` — ${p:-(fără comentariu de început)}"; done; done
+echo; echo "### 1b. Viteza și recordurile măsurate (cu calea raportului)"
+if [ -f placa/record.json ]; then echo "- Recordul din \`placa/record.json\`: $(tr -d '\n' < placa/record.json | grep -o '"simboluri_s": *[0-9]*' | head -1 | grep -o '[0-9]*$') simboluri / s · $(tr -d '\n' < placa/record.json | grep -o '"procent_windows": *[0-9.]*' | head -1 | grep -o '[0-9.]*$') % din Windows · $(grep -m1 -o '"data": *"[^"]*"' placa/record.json | cut -d'"' -f4) · dovada: \`$(grep -m1 -o '"dovada": *"[^"]*"' placa/record.json | cut -d'"' -f4)\`"; fi
+echo "- Rezultatele de placă (cele mai noi 20 de dosare din \`rezultate/\`, primul rând din \`REZULTAT.md\`):"
+ls -d rezultate/20*/ 2>/dev/null | sort | tail -20 | while read -r d; do r="${d}REZULTAT.md"; [ -f "$r" ] && echo "  - \`$r\` — $(grep -m1 . "$r" | sed 's/^#* *//' | t 170)"; done
+echo "- Rânduri „TERMINATĂ / TRECE / ÎNCAPE” din \`placa/COADA.md\` (ultimele 8):"; grep -h 'TERMINAT\|TRECE\|ÎNCAPE' placa/COADA.md 2>/dev/null | tail -8 | curat | sed 's/^- /  - /' | t 230
+echo "- <centrul: care dintre acestea sunt recorduri în vigoare și care au fost depășite; factorul K de azi>"
+echo; echo "### 1c. Rețeta"
+for f in studiu/2026-12-23_programul-x10/ECONOMIA-MOTORULUI.md studiu/2026-12-23_programul-x10/PROBE-1.md centru/COADA-MARE.md centru/PLAN-5-IANUARIE.md; do [ -f "$f" ] && echo "- de citit: \`$f\` ($(wc -l < "$f") rânduri; schimbat ultima oară $(git log -1 --format=%ad --date=format-local:'%d %b %H:%M' -- "$f" 2>/dev/null))"; done
+echo "- Kronos, „Acum” (\`stare/kronos.md\`): $(sect 'Acum' stare/kronos.md | curat | t 260)"
+echo "- <centrul: rețeta în vigoare pe scurt — mărimea modelului, rata, loturile, paza, economiile; ce s-a schimbat de la analiza trecută ($(ls centru/ANALIZA-*.md 2>/dev/null | tail -1))>"
+echo; echo "## 2. Terminate"; echo; echo "### 2a. Comenzi cu părți „gata” în rândul de stare (\`COMENZI.md\`; unele sunt și la 3b, cu părți încă în lucru)"
+awk '/^### C-[0-9]/{c=$0; sub(/^### /,"",c)} /^- stare:/{print c " || " $0}' COMENZI.md 2>/dev/null > /dev/stdout | grep -i 'gata' | grep -vi 'blocat' | curat | awk -F' \\|\\| ' '{printf "- %s\n  - %s\n", substr($1,1,110), substr($2,3,240)}'
+echo; echo "### 2b. Sesiunile Echipei 25 cu \`GATA\` pe primul rând al stării (și predarea lor)"
+for f in stare/e25-*.md; do head -1 "$f" | grep -q '^GATA' || continue; echo "- \`$(basename "$f" .md)\` — $(grep -m1 'PREDARE →' "$f" | curat | t 200)"; done
+echo; echo "### 2c. Planul 5 ianuarie: rândurile „Făcut” (\`centru/PLAN-5-IANUARIE.md\`)"; grep -h 'Făcut:\|^- \*\*2[0-9] dec' centru/PLAN-5-IANUARIE.md 2>/dev/null | curat | t 400
+echo "- <centrul: ce din acestea e cu adevărat închis (măsurat pe placă) și ce e doar „gata în cod”>"
+echo; echo "## 3. Începute, în lucru"; echo; echo "### 3a. Cine lucrează în clipa asta (\`in-lucru/\`)"
+for f in in-lucru/*.md; do n=$(basename "$f" .md); head -1 "$f" | grep -q '^ocupat' && echo "- \`$n\` — $(head -1 "$f" | t 230)"; done
+echo; echo "### 3b. Comenzi „preluat” (fără „blocat”) în \`COMENZI.md\`"
+awk '/^### C-[0-9]/{c=$0; sub(/^### /,"",c)} /^- stare:/{print c " || " $0}' COMENZI.md 2>/dev/null | grep -i 'preluat' | grep -vi 'blocat' | curat | awk -F' \\|\\| ' '{printf "- %s\n  - %s\n", substr($1,1,110), substr($2,3,240)}'
+echo; echo "### 3c. „Urmează” din fiecare stare"
+for f in stare/*.md; do n=$(basename "$f" .md); case "$n" in _SABLON|e25-*) continue;; esac; u=$(sect '(Urmează|Ce urmează)' "$f"); [ -n "$u" ] && echo "- \`$n\` — $(printf '%s' "$u" | curat | t 230)"; done
+echo; echo "### 3d. Cereri de probă deschise: $(grep -h '^CERERE DE PROB' stare/*.md 2>/dev/null | grep -c .) (amănuntele, cu „sigur” și candidat: \`stare-generala\`)"
+echo "- <centrul: ordinea probelor pe placă și ce e de dus lui Adrian>"
+echo; echo "## 4. Parcate, pe pauză"; echo; echo "### 4a. Comenzi „blocat” / „așteaptă” în \`COMENZI.md\`"
+awk '/^### C-[0-9]/{c=$0; sub(/^### /,"",c)} /^- stare:/{print c " || " $0}' COMENZI.md 2>/dev/null | grep -i 'blocat\|stare: așteaptă' | curat | awk -F' \\|\\| ' '{printf "- %s\n  - %s\n", substr($1,1,110), substr($2,3,240)}'
+echo; echo "### 4b. Direcții închise sau parcate, cum sunt scrise în stări și la centru"
+for f in stare/*.md centru/COADA-MARE.md; do awk -v n="$f" '/^## .*([ÎI]nchise|nu se reiau|[Pp]arcat|[Pp]e pauză)/{f=1; print "- din `" n "`, „" substr($0,4) "”:"; next} /^## /{f=0} f&&/^[-0-9|]/{k++; if(k<=15) print "  " substr($0,1,230)}' "$f" 2>/dev/null; done | curat
+echo; echo "### 4c. Sesiuni cu \`OPRIT\` sus în stare"; grep -l '^OPRIT' stare/*.md 2>/dev/null | sed 's/^/- `/; s/$/`/' | grep . || echo "- (niciuna)"
+echo; echo "### 4d. Rânduri cu „parcat / pe pauză / amânat” din stări (primele 12)"; grep -H -i -m2 'parcat\|pe pauză\|PAUZĂ\|amânat' stare/*.md 2>/dev/null | grep -v _SABLON | head -12 | curat | sed 's/^stare\/\([^:]*\)\.md:[-* ]*/- `\1` — /' | t 240
+echo "- <centrul: cu ce se trezește fiecare și dacă mai merită ținută>"
+echo; echo "## 5. Analiza erorilor"; echo; echo "### 5a. Probe care NU au trecut sau NU au rulat (\`placa/COADA.md\`, \`rezultate/\`; ultimele 12)"
+{ grep -h 'NU TRECE\|NU A RULAT\|PICĂ\|REFUZAT\|a căzut\|EȘUAT' placa/COADA.md 2>/dev/null | tail -8; grep -l -m1 'NU TRECE\|NU A RULAT\|PICĂ' rezultate/20*/REZULTAT.md 2>/dev/null | tail -4 | sed 's|^|- raport în care apar cuvintele „NU TRECE”, „NU A RULAT” sau „PICĂ” (de citit: pot fi și într-un rând care spune că nu e cazul): `|; s|$|`|'; } | curat | t 240
+echo; echo "### 5b. Alarme în poșta centrului (ultimele 6)"; grep -h 'ALARM' posta/centru.md 2>/dev/null | tail -6 | curat | sed 's/^[-# ]*/- /' | t 220
+echo; echo "### 5c. Sesiuni cu semnul \`ocupat\` mai vechi de 3 ore (posibil căzute)"; V=$(date -d '3 hours ago' '+%Y-%m-%d %H:%M')
+for f in in-lucru/*.md; do r=$(head -1 "$f"); case "$r" in ocupat*) d=$(printf '%s' "$r" | grep -o '\(început\|reînnoit\) [0-9-]* [0-9:]*' | tail -1 | grep -o '[0-9-]* [0-9:]*$'); [ -n "$d" ] && [ "$d" \< "$V" ] && echo "- \`$(basename "$f" .md)\` — de la $d";; esac; done | grep . || echo "- (niciuna)"
+echo; echo "### 5d. Constatări ale reviziilor rămase deschise"; for n in e25-revizie-os e25-revizie-motor; do grep -h 'PREDARE →' "stare/$n.md" 2>/dev/null | head -5 | curat | sed "s/^/- \`$n\`: /" | t 260; done
+echo "- <centrul: ce erori se repetă, cauza comună, ce regulă sau unealtă le-ar fi prins mai devreme>"
+echo; echo "## 6. Propuneri de îmbunătățire și de implementare"; echo; echo "### 6a. Propuneri scrise de sesiuni în stările lor (primele 15)"
+grep -H -i -m2 'propun\|recomand' stare/*.md 2>/dev/null | grep -v _SABLON | head -15 | curat | sed 's/^stare\/\([^:]*\)\.md:[-* ]*/- `\1` — /' | t 240
+echo; echo "### 6b. Ideile din \`idei/\` (cele mai noi 8)"; ls idei/2*.md 2>/dev/null | sort | tail -8 | while read -r f; do echo "- \`$f\` — $(grep -m1 '^# ' "$f" | sed 's/^# *//' | t 150)"; done
+echo; echo "### 6c. Întrebări deschise către centru: $(grep -h -E '^[-* ]*Aștept centrul' stare/*.md 2>/dev/null | grep -c .) (lista: \`stare-generala\`)"
+echo "- <centrul: propunerile tale, în ordinea câștigului; ce cere „da”-ul lui Adrian>"
+}
+if [ -n "$IES" ]; then doc > "$IES" && echo "scris: $IES ($(wc -l < "$IES") rânduri)"; else doc; fi

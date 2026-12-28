@@ -1,5 +1,5 @@
-##### unelte/stare (probă pe o copie a hub-ului, 2026-12-28 19:37) #####
-== STARE · ora României 2026-12-28 19:37 · hub: 28 Dec 19:34 ==
+##### unelte/stare (probă pe o copie a hub-ului, 2026-12-28 19:39) #####
+== STARE · ora României 2026-12-28 19:39 · hub: 28 Dec 19:34 ==
 -- lucrează acum: 9 · libere: 24 --
   biblioteca           de la 19:30 → 21:00 · răspunsurile centrului 19:26 în HOTARARI, raftul adrian-carti (text-adrian v0.3), raftul chat-kronos
   cyber-universe       de la 18:38 → 21:30 · C-216 (cyber-universe) — diff-urile e25-drum24 01–03 (forma de 20 / 24 de straturi doar pe probă)
@@ -21,7 +21,7 @@
    în ACUM.md, la „Așteaptă de la tine, Adrian”: 4 puncte (2026-12-27 14:18)
 
 ##### unelte/stare-generala #####
-== STARE GENERALĂ · ora României 2026-12-28 19:37 ==
+== STARE GENERALĂ · ora României 2026-12-28 19:39 ==
 -- sesiunile de durată: semnul · următoarea pornire după orarul din PREDARE · Acum / Urmează / Blocaje --
 kronos · fără semn · pornește: 28 Dec 20:15
    Acum: Ciorna liniei 16, §11 (19:40, doar îndreptări de nume și fapte, niciun prag mișcat)** — după `e25-trei-ian/NEPOTRIVIRI.md`
@@ -93,3 +93,33 @@ suita-office · fără semn · pornește: ?
   D. Examene · 1 puncte · niciun rând „Făcut” în plan
   E. Centrul · 4 puncte · niciun rând „Făcut” în plan
   ultimul adaos: 28 dec 19:10 — PF-4 pe placă: trecerea bucăți → simboluri la 16 × 768 a mers (`rezultate/2026-12-28-workstation-pf4/REZULTAT.md`; toate cifrele prezise ținute; verdictul îl 
+
+##### unelte/analiza ANALIZA-2026-12-28.md  → fișierul întreg e alături: echipa-25/e25-butoane-stare/ANALIZA-2026-12-28.md; aici doar cuprinsul #####
+# Analiza (nivelul 3) — 2026-12-28 19:39 · schelet scos din hub de unealta `analiza`
+## 1. Inventarul: unelte, viteză, rețetă
+### 1a. Uneltele (o propoziție fiecare, din primul lor comentariu)
+### 1b. Viteza și recordurile măsurate (cu calea raportului)
+### 1c. Rețeta
+## 2. Terminate
+### 2a. Comenzi cu părți „gata” în rândul de stare (`COMENZI.md`; unele sunt și la 3b, cu părți încă în lucru)
+### 2b. Sesiunile Echipei 25 cu `GATA` pe primul rând al stării (și predarea lor)
+### 2c. Planul 5 ianuarie: rândurile „Făcut” (`centru/PLAN-5-IANUARIE.md`)
+## 3. Începute, în lucru
+### 3a. Cine lucrează în clipa asta (`in-lucru/`)
+### 3b. Comenzi „preluat” (fără „blocat”) în `COMENZI.md`
+### 3c. „Urmează” din fiecare stare
+### 3d. Cereri de probă deschise: 18 (amănuntele, cu „sigur” și candidat: `stare-generala`)
+## 4. Parcate, pe pauză
+### 4a. Comenzi „blocat” / „așteaptă” în `COMENZI.md`
+### 4b. Direcții închise sau parcate, cum sunt scrise în stări și la centru
+### 4c. Sesiuni cu `OPRIT` sus în stare
+### 4d. Rânduri cu „parcat / pe pauză / amânat” din stări (primele 12)
+## 5. Analiza erorilor
+### 5a. Probe care NU au trecut sau NU au rulat (`placa/COADA.md`, `rezultate/`; ultimele 12)
+### 5b. Alarme în poșta centrului (ultimele 6)
+### 5c. Sesiuni cu semnul `ocupat` mai vechi de 3 ore (posibil căzute)
+### 5d. Constatări ale reviziilor rămase deschise
+## 6. Propuneri de îmbunătățire și de implementare
+### 6a. Propuneri scrise de sesiuni în stările lor (primele 15)
+### 6b. Ideile din `idei/` (cele mai noi 8)
+### 6c. Întrebări deschise către centru: 34 (lista: `stare-generala`)
