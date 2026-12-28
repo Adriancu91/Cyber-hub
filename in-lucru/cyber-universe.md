@@ -1,1 +1,1 @@
-liber · terminat 2026-12-28 01:45 · următorul pas: A4 (cererea cu lista, acordul cu pas); P-A dacă o cere centrul; A6 / T-G4; restul „Primele 10”
+ocupat · început 2026-12-28 02:37 · sarcina: predarea e25-revizie-os T48-1 (acordul antrenare punct-nou rămas pe disc) + legarea predărilor ZQ · estimat gata: 05:00
