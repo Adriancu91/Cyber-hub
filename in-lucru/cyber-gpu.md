@@ -1,1 +1,1 @@
-liber · terminat 2026-12-28 16:00 (sesiunea 535) · următorul pas: verdictul PF-4 la proba trecerii (după codul OS al comutatorului și candidat) sau la prima noapte; CGQ-1 / CGQ-3 la prima noapte cu cheia G
+liber · terminat 2026-12-28 15:10 (sesiunea 535) · următorul pas: verdictul PF-4 la proba trecerii (după codul OS al comutatorului și candidat) sau la prima noapte; CGQ-1 / CGQ-3 la prima noapte cu cheia G
