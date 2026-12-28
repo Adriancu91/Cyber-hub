@@ -1,1 +1,1 @@
-liber · terminat 2026-12-28 20:52 · următorul pas: după PF-4 unirea `wip/P6-662` + CERERE DE PROBĂ 24 × 768 (drumul ales de centru); „fără `acc`” în OS; unirea `wip/P6-660` după Adrian
+ocupat · început 2026-12-28 21:38 · sarcina: C-216 E — „fără acc” la 16 × 768 legat în OS (predarea cyber-gpu, nota V5) · estimat gata: 23:59
