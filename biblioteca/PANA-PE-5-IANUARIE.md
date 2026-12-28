@@ -95,3 +95,14 @@ textul liber scris de oameni în română pe care îl găsesc e aproape tot deja
 5. Gata. Laboratorul rulează programul, care doar verifică forma și datele despre oameni, fără să citească textul; tu
    citești raportul. Dacă un fișier e oprit, îl îndrepți pe telefon, păstrându-i numele, și îl copiezi din nou.
 **Nu** trimiți textul pe e-mail, pe chat, pe GitHub sau într-un nor: acolo n-ar mai fi doar al tău.
+
+## 1f. La zi, 28 dec 2026, 17:00 (tura a treizeci și șaptea) — româna (nota centrului din 14:58)
+- **Cuvinte RO noi „gata” azi: 0.** **Pe drum: ~9,57 mil.** — Europarl RO (dezbaterile Parlamentului European 2007–2011,
+  traducerea oficială): rețeta v1 e gata (38 MB, sub 1 GB; unealta + martorul la octet; proba 3: 27 / 30, 29 / 30 după EP7),
+  **9.569.243 de cuvinte** (MĂSURAT pe copia mea). Așteaptă **Î68** (licența neclară, politica, numele). Dacă vine „da”
+  până pe ~1 ian, e „gata” până pe 3 ianuarie (aducerea + rularea: câteva minute) → româna ar urca de la ≈38,15 la
+  **≈47,7 mil.** (SOCOTIT).
+- **Discuțiile Wikipediei RO** (pe TUF, puse deoparte): raftul după 5 ianuarie, cum s-a hotărât.
+- **DGT-TM** (actele UE după 2011): după Î9 ar trece doar anul 2012 (~592 MB cu toate limbile) → **Î69**, recomand după 5 ian.
+- **Nu trec** (azi, citit): Senatul (doar necomercial), DCEP (doar cercetare), EUbookshop (licență nescrisă), `cdep.ro`
+  (necitibil); Gutenberg în română: doar 5 cărți, cele mai multe și în Wikisource.

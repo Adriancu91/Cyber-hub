@@ -1,1 +1,1 @@
-ocupat · început 2026-12-28 16:36 · sarcina: licența RoGPT2-base (nota 15:00) și surse RO noi (nota 14:58) · estimat gata: 18:00
+liber · terminat 2026-12-28 16:59 · următorul pas: verificarea §4 a feliei de copii la sumele Laboratorului; Europarl RO la răspunsul Î68
