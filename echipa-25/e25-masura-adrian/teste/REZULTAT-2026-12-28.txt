@@ -1,0 +1,59 @@
+# Rezultatul testelor uneltei noteaza.sh — SIMULARE pe procesor, fișiere inventate
+# Rulat: 2026-12-28 19:20 · GNU bash, version 5.2.21(1)-release (x86_64-pc-linux-gnu) · mawk 1.3.4 20240123 · comanda: bash teste/ruleaza-teste.sh
+
+1. Numaratoarea obisnuita
+  bine   : ruleaza
+  bine   : total
+  bine   : fara raspuns
+  bine   : jumatati
+  bine   : felul S
+  bine   : felul F
+  bine   : felul C
+  bine   : felul J
+  bine   : felul N
+  bine   : randul de tabel
+  bine   : amprenta are 16 semne
+  bine   : JSON valid (jq)
+  bine   : iesirile au doar numere (niciun cuvant din intrebari sau raspunsuri)
+2. Fisiere salvate din Windows (rand \r\n, semn de inceput), litere mari, numere fara zero
+  bine   : ruleaza
+  bine   : aceleasi numere
+  bine   : aceeasi amprenta a listei
+3. Raspunsuri in forma Întrebare: / Răspuns:
+  bine   : ruleaza
+  bine   : aceleasi numere
+  bine   : intrebare alta decat in lista
+4. Jumatatea de greseala
+  bine   : ruleaza
+  bine   : greseli 3,5 in rand
+5. Refuzuri
+  bine   : nota lipsa
+  bine   : numar fara litera
+  bine   : litera necunoscuta
+  bine   : nota dublata
+  bine   : nota in afara listei
+  bine   : raspuns lipsa
+  bine   : forma regulii (10 din fiecare) pe lista de 8
+  bine   : fel necunoscut
+  bine   : numar sarit in lista
+  bine   : nume de rulare cu semne nepotrivite
+  bine   : la refuz nu se scrie nimic
+6. Paza tabelului
+  bine   : aceeasi rulare de doua ori
+  bine   : lista schimbata (un punct in plus)
+  bine   : tabelul a ramas neatins
+  bine   : lista noua, cu nume nou, e primita
+7. Pregatirea foilor
+  bine   : ruleaza
+  bine   : fisierul de note are 8 numere
+  bine   : foaia de citit are 8 perechi
+  bine   : nu sterge un fisier de note care exista
+  bine   : notele necompletate nu se numara
+8. Forma adevarata a regulii: 50 de randuri, cate 10 din fiecare fel (fara --forma)
+  bine   : ruleaza
+  bine   : total
+  bine   : felul S
+  bine   : felul F
+  bine   : greseli 7 in rand
+
+TESTE: 46 bune, 0 gresite

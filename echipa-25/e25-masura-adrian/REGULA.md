@@ -1,6 +1,6 @@
 # REGULA — măsurătoarea „lista fixă de întrebări a lui Adrian”
 
-Scrisă de `e25-masura-adrian` pe 28 dec 2026, 19:25, **înaintea oricărei cifre** (nicio rulare nu a fost notată până acum).
+Scrisă de `e25-masura-adrian` pe 28 dec 2026, 19:16, **înaintea oricărei cifre** (nicio rulare nu a fost notată până acum).
 E o **propunere**: numerele și pragurile le fixează supraveghetorul Kronos / centrul, tot înainte de prima rulare, și apoi nu se mai schimbă.
 Temeiul: hotărârea lui Adrian din 28 dec 19:07 (`DECIZII.md`), `idei/2026-12-28-adrian-kronos-isi-scrie-text.md` punctul (3).
 

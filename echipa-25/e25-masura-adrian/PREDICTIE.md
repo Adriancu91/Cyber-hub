@@ -1,4 +1,4 @@
-# PREDICȚIE — e25-masura-adrian (28 dec 2026, 19:26, înaintea oricărei rulări)
+# PREDICȚIE — e25-masura-adrian (28 dec 2026, 19:16, înaintea oricărei rulări)
 
 Sesiunea aceasta **nu măsoară nimic la Kronos**: nu există încă nici lista, nici vreo rulare. Singura probă de aici e unealta `noteaza`, pe fișiere inventate (SIMULARE pe procesor).
 
