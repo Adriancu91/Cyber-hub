@@ -1,0 +1,31 @@
+Proba T52-1 (2026-12-28, 14:13–14:19, pe procesor, Linux, `cargo test --release --test t52 -- --nocapture` in js/)
+I = functie cu prototipul pus la null; J = prototipul pus la {} (in proba nu e strict: prefixul `own` sta inaintea lui 'use strict');
+K = aceeasi ca I, dar functia "dezbracata" intai (Object.getOwnPropertyNames); L = `prototype` (scriibil: proprietate noua e corect);
+M = `arguments` (functie sloppy); A = martorul obisnuit (prototipul functiei = Function.prototype).
+
+== inainte de P6-653 (3582227c^ = 31519f45)
+I false g false 0
+J no throw g
+K false g
+L true
+M false null
+A false g
+
+== main 3582227c (P6-653), fara reparatie
+I true x true 7      <- GRESIT: s-a creat o proprietate proprie peste `name`/`length` mostenite, nescriibile
+J no throw x         <- GRESIT (acelasi lucru)
+K false g
+L true
+M true 1             <- GRESIT (`arguments`, la fel)
+A false g
+
+== main 3582227c + reparatie.diff
+I false g false 0
+J no throw g
+K false g
+L true
+M false null
+A false g
+
+Testele motorului cu reparatia: cargo test --release in js/: 1 + 1 + 36 + 3 + 5 + 9 = 55 trecute, 0 picate (cifra 55 din P6-653).
+test262 n-a fost rulat aici.

@@ -1055,3 +1055,21 @@ Doar citire de cod și o socoteală pe procesor (`model_lot/`, biblioteca Cyber-
 
 ### Primele 10, acum
 1. **T49-1** · 2. **T48-1** · 3. **T47-3** (legat, neprobat pe placă) · 4. **R31-1** · 5. **R36-2** · apoi R6-1, R5-3, R5-2, SC-2, R6-2. (T50-1 și T51-1 sunt mărunte, nu intră.)
+
+## Trecerea 52 (2026-12-28 14:11–14:25) — `main` `31519f45..d21e348f` (P6-653 Navigator 78, P6-654 Z4-2 partea a doua)
+
+Citire de cod și o probă pe procesor doar pe motorul JS (`reparatii-5/T52-1/`); nimic în QEMU, nimic în depozitul OS, nimic pe placă. Predicția: `PREDICTIE-50.md` — **scrisă după probă** (abatere, spusă acolo).
+
+### P6-654 `d21e348f` [candidat] — primul punct de control nescris oprește rularea
+- **Pe o noapte în care punctele se scriu nu se schimbă nimic** (sigur, urmărit de două ori): codul nou rulează doar când `save_with` întoarce eroare (`save_err`, `gpu_i14.rs` r. 21486 / 21509); altfel doar textul rândului de eroare e altul. Comutatorul de test `TRAIN_513_CKPT_FAIL` e 0 pe placă (r. 18460: `if board { 0 }`) și pus la 0 de `ciclu.rs` r. 4261.
+- **Oprirea iese prin același loc ca oprirea K2** (sigur): `stopped = Some(...)` + `return Ok(())` din închiderea `run_steps` (r. 20538), cu un rând înaintea verificării K2 (r. 21521–21524); după buclă, aceleași rânduri ca la orice oprire (r. 21735+, seria lungă, jurnalul ferestrelor golit la r. 21796), niciun model scris (modelul se scrie doar la `step == last_step()`, r. 21446).
+- **Punctul vechi rămâne** (sigur pentru calea nouă): oprirea vine după ce `save_with` a refuzat; `save_inner` scrie lângă (`write_new`), recitește și abia apoi înlocuiește (`commit_new`) — cum am citit la Z4-1. Nimic nou scris, mutat sau șters în `/disk/antrenare/`.
+- **La buget / la capătul fazei pe bucăți nu oprește** (sigur): `last_step()` = `budget_last` când ceasul a spus stop (r. 19208), deci punctul de la buget e „ultimul pas”, ca înainte. Dacă punctul capătului fazei pe bucăți nu se scrie, următoarea pornire a listei reia din punctul vechi al fazei pe bucăți (`oprit` lipsă → nu trece la simboluri, `reluare.rs` r. 95) și reface bucata: nimic pierdut în afară de timp.
+- De știut (nu e greșeală, e spusă în plan): o eroare de scriere trecătoare oprește acum noaptea; pierderea e cel mult pașii de la ultimul punct bun. Lista dă și aici „toți pașii au trecut”: rândul care contează e `NU A TERMINAT`.
+
+### P6-653 `3582227c` — motorul JS (nelegat de nucleu)
+- Nimic în `kernel/` / `user/`: nu atinge antrenarea, discul sau lista (sigur).
+- **T52-1 (mărunt, sigur: probat pe procesor)** — `named_set` (`js/src/vm.rs` r. 8768–8773) nu se uită la `bare` pe prototipurile prin care trece: un obiect cu prototipul o funcție neatinsă al cărei prototip nu mai e `Function.prototype` primește o proprietate proprie la `o.name = …` / `o.length = …` / `o.arguments = …`, deși cea moștenită e nescriibilă (standard 10.1.9.2). Înainte de P6-653 era corect. Reparația (un rând), testul și ieșirea: `reparatii-5/T52-1/`; testele motorului cu reparația 55 / 55.
+
+### Primele 10, acum
+1. **T49-1** · 2. **T48-1** · 3. **T47-3** (legat, neprobat pe placă) · 4. **R31-1** · 5. **R36-2** · apoi R6-1, R5-3, R5-2, SC-2, R6-2. (T50-1, T51-1, T52-1 sunt mărunte, nu intră.) Z4-2 iese din listă: partea a doua e în `main` (P6-654), bună la citire.

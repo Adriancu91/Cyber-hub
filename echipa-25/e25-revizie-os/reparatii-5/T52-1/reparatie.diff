@@ -1,0 +1,14 @@
+diff --git a/js/src/vm.rs b/js/src/vm.rs
+index e68d7a5c..4e46ae8a 100644
+--- a/js/src/vm.rs
++++ b/js/src/vm.rs
+@@ -8767,7 +8767,8 @@ fn named_set(objects: &mut [Option<Object>], o: ObjId, k: &JsStr, v: &Value, hin
+     }
+     while let Some(p) = cur {
+         let Some(Some(po)) = objects.get(p.0 as usize) else { return false };
+-        if !plain_names(&po.kind) || po.props.find_str(k).is_some() {
++        // (A bare closure on the way may have one of its making by this name: the long path asks it.)
++        if !plain_names(&po.kind) || (po.bare != 0 && crate::object::born_key(k) != 0) || po.props.find_str(k).is_some() {
+             return false;
+         }
+         cur = po.proto;
