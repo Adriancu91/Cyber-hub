@@ -153,7 +153,9 @@ Erorile mari dinainte de 23 dec: fără dovadă găsită în fișierele citite (
 ---
 
 ## Ce n-am citit (timp scurt: o singură sesiune, 19:33–19:57)
-- `jurnal/*.md` (ultimele 30 de rânduri din fiecare) — necitite; m-am sprijinit pe `stare/*.md`.
+- `jurnal/*.md`: am citit doar ultimele 6 rânduri din `jurnal/laborator-tuf.md`, `jurnal/kronos.md`, `jurnal/biblioteca.md`, `jurnal/telecomanda.md`; restul necitite — m-am sprijinit pe `stare/*.md`.
+- De știut: `stare/laborator-tuf.md` și `jurnal/laborator-tuf.md` se opresc la 24 dec 17:50; `stare/telecomanda.md` la 25 dec 11:45. Ce au făcut de atunci nu se vede în aceste două fișiere.
+- Martorul `os-630` (70,334 ms): am căutat cifra în rapoartele brute din 5–12 dec (`rezultate/os-automat/`) și n-am găsit-o; rămâne doar în `stare/cyber-gpu.md`.
 - `idei/` — doar numele fișierelor (49 intrări); verdictele ideilor sunt luate din `centru/ANALIZA-2026-12-25.md` §6.
 - `rezultate/` dinainte de 24 dec (peste 150 de dosare) — doar `placa/record.json` și ce citează stările.
 - `COMENZI.md` — doar titlurile: deschise C-179, C-189, C-191…C-194, C-196…C-199, C-203, C-205, C-206, C-208…C-216; stările lor rând cu rând: necitite.
