@@ -88,3 +88,10 @@ Nu apar erori sau avertismente. Doua lucruri minore: placa de retea a raportat c
 
 **Calculatorul:** pornit de aproximativ 17,6 minute. Memorie folosita aproximativ 7,2 GiB, libera aproximativ 120 GiB. Reteaua merge (100 Mb/s).
 
+2026-12-28 18:24 tura 1
+**Acum:** calculatorul e pornit de 41 de secunde. Ruleaza lista automata, pasul 2 din 4: un test pe placa, programat la 8000 de pasi. Inca nu apare in jurnal niciun progres (pasi facuti, viteza sau pierderi).
+**Memorie:** libera aproape toata (~130.700 MiB), folosita doar ~57 MiB.
+**Temperatura:** nu apare in date.
+**Retea si discuri:** reteaua merge (100 Mb/s, adresa primita). Discurile si stick-ul sunt montate cu scriere permisa. Oprirea de urgenta e activa, cu limita de 2 ore.
+**Abateri:** nicio eroare si niciun avertisment. Placa de retea a raportat la pornire un pas care nu s-a confirmat ("LAN_INIT_DONE nu a venit"), dar legatura functioneaza. Cititorul de carduri e gol si a fost sarit, ceea ce e normal.
+
