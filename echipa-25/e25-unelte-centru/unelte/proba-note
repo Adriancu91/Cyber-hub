@@ -85,7 +85,7 @@ def main():
         cale = os.path.relpath(lista, H) if lista.startswith(os.path.realpath(H) + os.sep) or lista.startswith(H + os.sep) else os.path.basename(lista)
         adauga('DECIZII.md', f'- {T} · centrul · CENTRUL, {zi}: pornesc proba {nume} pe workstation — candidatul {cand}{k}, lista {cale} ({suma}). Temei: {temei}')
         adauga('placa/COADA.md', f'- {T} · centru · PORNITĂ proba {nume}: {cand}{k}, lista {os.path.basename(lista)} ({suma}); temei: {temei}')
-        C = nota_comanda(C, f'WINDOWS OCUPAT de la {acum:%H:%M} (centrul): proba {nume} pe placă ({cand}{k}). Nu porni nimic pe workstation până scriu LIBER aici.', T)
+        C = nota_comanda(C, f'WINDOWS OCUPAT de la {acum:%H:%M} (centrul): proba {nume} pe placă, candidatul {cand}{k}. Nu porni nimic pe workstation până scriu LIBER aici.', T)
         mesaj = f'centru: proba {nume} — pornire (DECIZII, COADA, {COMANDA} OCUPAT)'
     open('COMENZI.md', 'w', encoding='utf-8').write(C)
     sh('git', 'add', 'DECIZII.md', 'placa/COADA.md', 'COMENZI.md'); sh('git', 'commit', '-qm', mesaj)
