@@ -24,7 +24,7 @@ Ca să pornim de la zero, pe disc se scrie peste „punctul” nopții 2 (locul 
 | Paza care urcă singură după o cădere | gata, probat pe placă (27 dec, pe modelul de 12 straturi) |
 | Pornirea rapidă (sub o zecime de secundă în loc de ~66 de secunde; măsurat la modelul de 12 straturi) | gata, probat pe placă (27 dec) |
 | Modelul de 16 straturi încape și învață, cu oprire și reluare | gata, probat pe placă (28 dec, 26.000 de pași) |
-| Trecerea de la faza rapidă la faza fină, la 16 straturi | **rulată pe placă azi** (28 dec, 18:23–19:10): toate cifrele prezise s-au ținut; verdictul scris îl dă echipa motorului |
+| Trecerea de la faza rapidă la faza fină, la 16 straturi | gata, probat pe placă (28 dec, seara): toate cifrele prezise s-au ținut. A fost o probă scurtă; într-o noapte adevărată trecerea vine după ~2 ore |
 | Notele și modelul pe stick după noapte, la 16 straturi | doar în simulare; pe placă se pot proba abia după prima noapte |
 | Pornirea de la zero fără să pierdem ce e pe disc | lista de comenzi e scrisă și verificată de program; repetiția întreagă în simulare așteaptă la rând |
 | Programul cu toate reparațiile, pe stick | pe stick e versiunea probei de azi; ultimele reparații sunt probabil mai noi decât ea — de pus înainte de prima noapte |

@@ -1,7 +1,7 @@
 # GATA / NU E GATA — pentru hotărârea lui Adrian de pe ~3 ianuarie
 
 Scris de `e25-trei-ian`, 28 dec 2026, 19:15–19:35 (ora României). **Doar citire de fișiere**: n-am rulat nimic, nici pe placă, nici în simulare.
-Hub-ul citit la commitul `3f7a39dc8` (28 dec, 19:14), iar rândul A9 L-2 la `43fc5d5ae` (19:18, după ce a apărut rezultatul PF-4); depozitul Kronos (doar citire) la `4b1680c` (28 dec, 18:22).
+Hub-ul citit la commitul `3f7a39dc8` (28 dec, 19:14), iar rândurile A9 L-2 și L-4 la `ecb66ca69` (19:21, după rezultatul și verdictul PF-4); depozitul Kronos (doar citire) la `4b1680c` (28 dec, 18:22).
 Punctele sunt cele din `centru/PLAN-5-IANUARIE.md` (părțile A–E). „r.” = rândul din fișier. Unde n-am găsit o dovadă scriu **„fără dovadă găsită”** (nu înseamnă că nu există, doar că n-am găsit-o în fișierele cerute de sarcină).
 Stările: **GATA pe placă** · **GATA în simulare** · **în lucru** · **neînceput**. Verdictele sunt ale celor care au făcut probele; eu doar le arăt.
 
@@ -17,9 +17,9 @@ Stările: **GATA pe placă** · **GATA în simulare** · **în lucru** · **neî
 | A7 | Ceasul ratei (diferența de ~63 s) lămurit; întrebările reviziilor închise | **în lucru** | ceasul: `integrare/cyber-gpu/C-210/raspuns_C-210_plan_5_ianuarie.md` r. 17 („ceasul nu e în bibliotecă”) — o lămurire scrisă: **fără dovadă găsită**. R36-2 e încă în lista deschisă: `echipa-25/e25-revizie-os/RUNDA-5.md` r. 1118. R40-1, R41-1: **fără dovadă găsită** | sesiunea OS (ceasul) + reviziile (lista) |
 | A8 | Fiecare candidat nou: verificările automate verzi, unealta de verificat rândul, lista reviziei cu sumă | **în lucru** (se face la fiecare candidat) | verificările automate ale ultimelor schimbări sunt „la coadă”, nu verzi încă: `stare/cyber-universe.md` r. 4, `stare/cyber-gpu.md` r. 2; lista reviziei cu sumă pentru PF-4: `stare/e25-revizie-motor.md` r. 9 | verde pe candidatul nopții → OS + Cyber-GPU; lista nopții cu sumă → revizii |
 | A9 L-1 | Felul de tăiere a textului rămâne cel de azi (16.384 / 512) | **hotărât ca recomandare** (nu e probă) | `centru/PLAN-5-IANUARIE.md` r. 26; ciorna Kronos `plan/ciorna_preinregistrare_linia_noua.md` r. 15 | alegerea finală: Adrian (3 ian) |
-| A9 L-2 | Trecerea de la faza pe bucăți la faza pe simboluri, la 16 straturi (proba PF-4) | **rulată pe placă azi (18:23–19:10); citirea centrului: „toate cifrele prezise s-au ținut”; verdictul oficial încă nescris** | `rezultate/2026-12-28-workstation-pf4/REZULTAT.md` r. 3 (citirea centrului; verdictul îl dă Cyber-GPU), r. 10–13 (prezis / ieșit), r. 15 (`punct.ck` 117.064 neatins), r. 19 (ce rămâne); `centru/PLAN-5-IANUARIE.md` r. 48. Am găsit aceleași rânduri și în raportul din hub: `rezultate/os-automat/2026-12-28/ciclu-auto-20261228-1909-randuri-513.txt` r. 188 („acum: faza pe SIMBOLURI”), r. 198 („INCAPE (marja 1035 MiB)”), r. 244 (reia de la 5.175), r. 395 (punct după pasul 8.000) | **verdictul după regula scrisă înainte** (PT-2, PT-3, PT-4) → Cyber-GPU (sesiunea 539 a pornit pentru el la ~19:17, `in-lucru/cyber-gpu.md`); citirea raportului → revizia motorului. Eu nu dau verdictul. |
+| A9 L-2 | Trecerea de la faza pe bucăți la faza pe simboluri, la 16 straturi (proba PF-4) | **GATA pe placă** (28 dec, 18:23–19:10) | verdictul după regula scrisă înainte: `integrare/cyber-gpu/C-210/verdict_C-210_PF4.md` r. 20–23 (PT-1 … PT-4, toate „DA”) și `stare/cyber-gpu.md` r. 2 („TRECE”); rezumatul centrului: `rezultate/2026-12-28-workstation-pf4/REZULTAT.md` r. 10–13, r. 15 (`punct.ck` 117.064 neatins). Am găsit aceleași rânduri în raportul din hub: `rezultate/os-automat/2026-12-28/ciclu-auto-20261228-1909-randuri-513.txt` r. 188, r. 198, r. 244, r. 395 | citirea raportului de către revizia motorului (`REZULTAT.md` r. 19). De știut: proba a mutat trecerea la 600 de secunde; într-o noapte adevărată vine după ~2 ore — „noaptea întreagă rămâne DEDUSĂ” (`stare/cyber-gpu.md` r. 4) |
 | A9 L-3 | La prima noapte: numărarea refacerilor pazei în primii ~2.000 de pași, cu regulă scrisă înainte | **în lucru** | o întrebare deschisă la centru: `stare/cyber-universe.md` r. 38 („Aștept centrul (L-3)”) | răspunsul centrului; regula scrisă → Cyber-GPU |
-| A9 L-4 | ZERO-ACC doar cu condiția ei | **fără dovadă găsită** (în fișierele citite) | — | de arătat de OS / revizii |
+| A9 L-4 | ZERO-ACC doar cu condiția ei | **citit în cod de revizie** („sigur”); pe placă probat doar rândul cu zone comune | `echipa-25/e25-revizie-motor/ZA-7ebab60.md` r. 24 (zona e 0 la primul pas, cu și fără `--zone-comune`) și r. 41 (dacă n-ar fi, rândul e refuzat înainte de primul pas); condiția cerută: `integrare/cyber-gpu/C-210/raspuns_C-210_plan_5_ianuarie.md` r. 38–40 | nimic găsit de făcut |
 | A9 L-5 | Notele la 16 straturi: folosesc placa? | **probabil nu** (pe procesor) | `stare/cyber-universe.md` r. 11 („durata pe procesor … ~98 min”) | un răspuns scris limpede → sesiunea OS |
 
 ## B. Kronos
@@ -47,13 +47,13 @@ Stările: **GATA pe placă** · **GATA în simulare** · **în lucru** · **neî
 ## E. Centrul
 | # | Ce e | Starea | Dovada | Ce mai lipsește, la cine |
 |---|---|---|---|---|
-| E1 | Probele pe placă la rând, doar cu „sigur” de la ambele revizii | **în lucru** (A1–A4 făcute, PF-4 rulată) | `DECIZII.md` r. 201–202 (A4), r. 211 (PF-4); `centru/PLAN-5-IANUARIE.md` r. 48 (ce rămâne din partea A); „sigur”-urile: `stare/e25-revizie-os.md` r. 12, `stare/e25-revizie-motor.md` r. 9 | verdictul PF-4; apoi A5 și A6, care cer prima noapte sau acordul lui Adrian |
+| E1 | Probele pe placă la rând, doar cu „sigur” de la ambele revizii | **în lucru** (A1–A4 și PF-4 făcute) | `DECIZII.md` r. 201–202 (A4), r. 211 (PF-4); `centru/PLAN-5-IANUARIE.md` r. 48 (ce rămâne din partea A); „sigur”-urile: `stare/e25-revizie-os.md` r. 12, `stare/e25-revizie-motor.md` r. 9 | A5 și A6, care cer prima noapte sau acordul lui Adrian |
 | E2 | Reviziile rămân până pe 5 ianuarie | **nelămurit** | `centru/PLAN-5-IANUARIE.md` r. 38 spune că rămân; regulile echipei spun că după 28 dec, 20:00 orice sesiune a echipei se închide (`echipa-25/REGULI.md` §1) — vezi `NEPOTRIVIRI.md` nr. 9 și 10 | centrul: o notă în sarcinile celor două revizii sau o regulă nouă |
 | E3 | Lista „gata / nu e gata” și întrebările pentru Adrian (~3 ian) | **în lucru** | ciorna: `centru/PENTRU-ADRIAN-3-IAN.md`; fișierul de față și `PENTRU-ADRIAN-propunere.md` | aducerea la zi pe 3 ian → centrul |
 | E4 | Datoriile vechi (după A–D) | **neînceput** (așa cere planul) | Telecomanda: `stare/telecomanda.md` r. 9 („T1–T6 nu sunt închise”) | după A–D |
 
 ## Pe scurt
-- **Probat pe placă (4):** A1, A2, A3, A4. **Rulat pe placă, cifrele prezise ținute după citirea centrului, verdictul oficial nescris (1):** trecerea între faze (A9 L-2).
+- **Probat pe placă (5):** A1, A2, A3, A4 și trecerea între faze (A9 L-2, verdictul „TRECE” de la 19:20). A1 și A2 au fost pe modelul de 12 straturi; A3, A4 și trecerea pe cel de 16.
 - **Doar în simulare sau pe hârtie:** A5, A6, B2 și B3 (uneltele), B5.
 - **În lucru:** A7, A8, B1, B4, B6, C1, C3, D1, E1, E3. **Neînceput:** C2, E4, pachetul adevărat (B2).
-- **Fără dovadă găsită:** unirea ZERO-ACC în `main` (A2), modelul de pornire de la zero (A6), lămurirea ceasului ratei și R40-1 / R41-1 (A7), condiția ZERO-ACC (L-4), textul lui Adrian ajuns pe TUF (C1).
+- **Fără dovadă găsită:** unirea ZERO-ACC în `main` (A2), modelul de pornire de la zero (A6), lămurirea ceasului ratei și R40-1 / R41-1 (A7), textul lui Adrian ajuns pe TUF (C1).
