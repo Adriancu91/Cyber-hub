@@ -1,1 +1,1 @@
-ocupat · început 2026-12-28 18:38 · sarcina: C-216 (cyber-universe) — diff-urile e25-drum24 01–03 (forma de 20 / 24 de straturi doar pe probă) pe wip/P6-662, cu cargo check, verifica-rand și QEMU · estimat gata: 21:30
+ocupat · început 2026-12-28 18:38 · reînnoit 2026-12-28 19:41 · sarcina: C-216 (cyber-universe) — P6-662 pe wip/P6-662 (diff-urile e25-drum24); scenariile scurte TRECUT, scenariul lung -513-mareste-24-proba în QEMU · estimat gata: 22:00
