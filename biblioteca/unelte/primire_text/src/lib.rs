@@ -28,6 +28,8 @@ extern crate alloc;
 use alloc::string::String;
 use alloc::vec::Vec;
 
+/// Versiunea modului de fișiere, scrisă în `numaratori.json`. Rămâne „0.1.0”: pachetul 0.2.0 adaugă doar `primire_jsonl`, iar
+/// modul de fișiere dă aceleași ieșiri (sumele M-81 rămân bune).
 pub const VERSIUNE: &str = "primire_text 0.1.0";
 /// `SCURT`: sub atâtea cuvinte sub titlu.
 pub const MIN_CUVINTE: usize = 10;
