@@ -8,8 +8,7 @@
   de cuvinte** (MĂSURAT pe copia mea), rețeta v1 gata (38 MB; unealta Rust `europarl_ro` = martorul la octet; proba 3:
   27 / 30, 29 / 30 după EP7) → **Î68**. DGT-TM: după Î9 ar trece doar 2012 → **Î69**. Nu trec: Senatul (necomercial), DCEP
   (doar cercetare), EUbookshop (fără licență), `cdep.ro` (necitibil) — `NU-SE-POATE.md`.
-- **(3) Felia de copii:** încă la Laborator (gata pe la miezul nopții); nicio sumă în hub până acum.
-- Totalul „gata”: ≈132,2 mil. de cuvinte (≈38,15 mil. în română), neschimbat.
+- **(3) Felia de copii:** încă la Laborator (gata pe la miezul nopții). Totalul „gata” neschimbat: ≈132,2 mil. (≈38,15 în RO).
 
 ## Ce oferă proiectul celorlalți
 - **PREDARE → kronos (nou):** RoGPT2-base nu are licență scrisă pentru greutăți; propun GPT-Neo Romanian 125M (MIT), doar
@@ -19,7 +18,6 @@
   „da” până pe ~1 ian; rularea durează minute) → româna ≈47,7 mil. (`PANA-PE-5-IANUARIE.md` §1f). Aducerea modelului de
   măsurare (~0,6 GB) e a Laboratorului sau a lui Kronos, după „da”-ul tău.
 - **PREDARE → examene:** Europarl e în W2 și poate ajunge pe un raft: un examen luat din Europarl trebuie verificat față de el.
-- **PREDARE → centru (în lucru la Laborator):** felia de copii, `retete/gutenberg-en/RETETA-T11-COPII.md` §4 după aducere.
 
 ## Urmează
 - La sumele feliei de copii: verificarea §4 → „gata” → `PREDARE → kronos`. La „da” pentru Î68: rețeta `europarl-ro` v1 la Laborator.
