@@ -1,1 +1,1 @@
-ocupat · început 2026-12-28 10:57 · sarcina: pasul 6, comparația probelor cu aplicațiile din OS (după rapoartele laboratorului) · estimat gata: 12:30
+liber · terminat 2026-12-28 10:59 · următorul pas: coada terminată; refac COMPARATIE.md la un raport nou al laboratorului
