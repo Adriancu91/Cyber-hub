@@ -18,7 +18,7 @@ Regulile de la care pleacă: `placa/GHID_OPUS.md` §2 (procedura unei probe), `R
 ## 1. Pașii serii
 | # | Ce face centrul | Ce verifică | Ce „da” cere |
 |---|---|---|---|
-| 1 | `git pull` în hub; ora României | e între 17:00 și 19:00; noaptea a fost aleasă până la 17:15 | niciunul |
+| 1 | `git pull` în hub; ora României | noaptea (19:00–07:00) a fost aleasă până la 17:15 (`RESURSE.md`) | niciunul |
 | 2 | Citește `DECIZII.md` | rândurile 0.1–0.3 există, cu vorbele și ora lui Adrian; nimic marcat „aprobat” de altcineva | — (dacă lipsesc: se oprește aici și întreabă, §3 Î-1) |
 | 3 | Alege lista din `LISTE/CITESTE.md` (tabelul) | litera (A / B) = hotărârea 0.2; „cu / fără economii” = alegerea 3; coloana = forma pachetului (16 straturi → fără `--mareste-16`) | niciunul |
 | 4 | Pune cifrele adevărate (`--pasi-513`, `--punct-513`, `ceas`, `ore-max`, `reia`) și rulează `python3 LISTE/fa-listele.py <depozitul OS la commitul candidatului>` | în `DOVADA.txt`: toate rândurile `PRIMIT`, cod 0; commitul din capul dovezii = commitul candidatului; `antrenare punct-513` e **la ambele capete** ale listei | niciunul |
@@ -52,7 +52,7 @@ Cifrele de la 5 sunt măsurate pe pachetul vechi crescut la 16 (PF-4); pe un pac
 | `antrenare punct-deoparte` spune `NU`, apoi `antrenare punct-nou: REFUZAT (T54-1)` și rândul `REFUZAT … (T46-2)` | copia n-a reușit; nimic trimis la placă; punctul 117.064 neatins | **nu** trece singur la B. Citește de ce (de ex. un fișier `.nou` rămas); scrie lui Adrian dimineața; o pornire nouă = un „da” nou |
 | rândul `REFUZAT … (T46-2)` fără niciun acord înainte | lista n-a avut acordul (o listă Z pe discul de azi) | nimic pierdut; se alege lista A sau B |
 | rândul refuzat la listă (formă) | pe stick e alt program decât cel la care s-a făcut dovada | compară `VERSIUNE` cu commitul din `DOVADA.txt`; reface dovada |
-| `REFUZAT … NU A RULAT, nimic trimis` la pornirea rândului | rândul nu se potrivește cu pachetul (fază pe bucăți / mărire) | verifică pasul 7; nimic pierdut |
+| rândul refuzat la pornire, înainte de primul pas, fără niciun rând de mai sus (textul exact nu l-am verificat în cod) | probabil rândul nu se potrivește cu pachetul (fază pe bucăți / mărire; lecția din 24 dec, `GHID_OPUS.md` §7) | verifică pasul 7; nimic pierdut |
 | poarta nu spune `INCAPE` (sau `NU A RULAT (T55-1)`) | modelul nu încape cum s-a socotit | nu schimbă lotul singur; notă către Cyber-GPU cu rândurile porții |
 | `EROARE la scriere … (Z4-2: pasii se opresc aici; punctul vechi ramane)`, `NU A TERMINAT` | un punct de control nu s-a putut scrie; rularea s-a oprit sigur | punctul vechi e întreg, același rând îl reia; întâi se află de ce (loc pe disc); orice ștergere cere „da” |
 | paza: a cincea refacere la rând, `Stop` | regula din ciorna lui Kronos (§2.5, §5.2): „nevalid, fără verdict” | nu repornește; predă rândurile pazei lui Kronos și Cyber-GPU |
