@@ -7,3 +7,30 @@
 
 **Abateri:** nicio eroare sau avertisment. Exista doar o nota la placa de retea ("LAN_INIT_DONE nu a venit"), dar legatura functioneaza normal. Testul 2/3 nu e terminat inca.
 
+2026-12-28 03:00 tura 6
+**Acum ruleaza:** lista automata, pasul 2 din 3, un test pe placa video planificat la 26.000 de pasi. Calculatorul e pornit de circa 11 minute.
+
+**Cifre:** jurnalul nu arata inca pasi facuti, viteza, pierderi sau temperatura. Memorie libera circa 122 GiB, folosita circa 5,9 GiB. Reteaua merge la 100 Mb/s.
+
+**Jurnal:** doar scrieri de rutina in registrele placii video, in fereastra de lucru cu tine (P6-42). Soneria canalului de lucru a fost scrisa fara recitire, iar jurnalul noteaza asta ca fiind normal.
+
+**Abateri:** nicio eroare si niciun avertisment. Testul este inca in lucru.
+
+2026-12-28 03:10 tura 11
+**Acum ruleaza:** lista automata, pasul 2 din 3: testul pe placa video, planificat la 26000 de pasi (lot 6). Calculatorul e pornit de aproximativ 22 de minute.
+
+**Cifre:** jurnalul nu arata inca pasi facuti, viteza, pierderi sau temperatura. Contine doar scrieri repetate catre placa video, ceea ce inseamna ca aceasta primeste lucru in mod constant.
+
+**Memorie:** aproximativ 5,9 GiB folosita si aproximativ 122 GiB libera. Reteaua e conectata la 100 Mb/s.
+
+**Abateri:** nu apar erori sau avertismente, toate randurile sunt informative. Nu exista lucrari in asteptare in /usb/lucrari.
+
+2026-12-28 03:21 tura 16
+**Ce ruleaza:** lista automata e la testul 2 din 3, un test pe placa video de 26.000 de pasi, cu lot 6 si puncte de control la fiecare 2.000. Calculatorul e pornit de circa 32 de minute. Nu exista lucrari in coada.
+
+**Placa video:** lucreaza din plin (stare P0, nucleu la 98, memorie la 63), cu nucleul la 1950 MHz si memoria la 9501 MHz. Are 63 °C si consuma circa 240 W din limita de 290 W. Nu incetineste din cauza caldurii.
+
+**Memoria calculatorului:** sunt folositi circa 5,9 GiB si liberi circa 122 GiB. Reteaua merge la 100 Mb/s.
+
+**Abateri:** nu sunt erori sau avertismente. Randurile noi nu arata pasul la care a ajuns testul, viteza sau pierderile, deci progresul nu se vede inca.
+
