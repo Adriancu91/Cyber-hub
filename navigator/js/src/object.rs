@@ -323,7 +323,8 @@ pub enum Kind {
     Array(Vec<Value>),
     Function(Closure),
     Native { f: NativeFn, ctor: bool, data: Value },
-    Bound { target: ObjId, this: Value, args: Vec<Value> },
+    /// `args`: the bound arguments (None = none; apart, so that the object stays small).
+    Bound { target: ObjId, this: Value, args: Option<Box<Vec<Value>>> },
     /// Where it was made, the innermost function first.
     Error(Trace),
     Boolean(bool),
@@ -336,7 +337,7 @@ pub enum Kind {
     MappedArguments { env: crate::vm::EnvId, map: Vec<Option<u32>> },
     /// Iterators over arrays / strings / keys made by the engine: (iterated object, next index, kind).
     ArrayIter { obj: Value, next: u32, kind: u8, done: bool },
-    ForIn { keys: Vec<PropKey>, obj: ObjId, next: usize },
+    ForIn { keys: Vec<PropKey>, obj: ObjId, next: u32 },
     Generator(Box<crate::vm::GenState>),
     Promise(Box<crate::vm::PromiseState>),
     Date(f64),
@@ -363,7 +364,7 @@ pub enum Kind {
     CollIter { obj: Option<ObjId>, next: u64, kind: u8, set: bool },
     WeakRef(Value),
     /// FinalizationRegistry: the cleanup callback and the (target, held value, unregister token) cells.
-    FinReg { cleanup: Value, cells: Vec<(Value, Value, Value)> },
+    FinReg { cleanup: Value, cells: Box<Vec<(Value, Value, Value)>> },
     /// Host-defined object: reads / writes of its properties go to the host (N3b, DOM nodes).
     Host(u64),
     /// ArrayBuffer / SharedArrayBuffer data (25.1, 25.2).
@@ -525,6 +526,16 @@ impl Privates {
     }
 }
 
+/// The bound arguments of a bound function, as kept in `Kind::Bound`.
+pub fn bound_args(a: &Option<Box<Vec<Value>>>) -> &[Value] {
+    a.as_deref().map_or(&[], |v| v.as_slice())
+}
+
+/// `Kind::Bound`'s `args` from a list.
+pub fn keep_bound_args(v: Vec<Value>) -> Option<Box<Vec<Value>>> {
+    (!v.is_empty()).then(|| Box::new(v))
+}
+
 pub struct Object {
     pub proto: Option<ObjId>,
     pub extensible: bool,
@@ -599,7 +610,7 @@ pub fn trace_object(o: &Object, out: &mut Vec<Value>, envs: &mut Vec<crate::vm::
         Kind::Bound { target, this, args } => {
             out.push(Value::Obj(*target));
             out.push(this.clone());
-            out.extend(args.iter().cloned());
+            out.extend(bound_args(args).iter().cloned());
         }
         Kind::BigInt(v) => out.push(v.clone()),
         Kind::Wasm(w) => w.trace(out),

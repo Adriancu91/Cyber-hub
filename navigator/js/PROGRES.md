@@ -5,7 +5,7 @@ Comanda: `cargo run --release --example test262 -- <copia test262>` (din `naviga
 
 ## Ultima măsurătoare
 2026-12-28 · **48 954 / 48 974 = 100,0 %** · language 23 959 / 23 979 (99,9 %) · built-ins 23 909 / 23 909 (100,0 %) · annexB 1 086 / 1 086 (100,0 %)
-(100,0 % e rotunjit: 99,96 %; 0 căderi, 0 teste peste bugetul de pași; măsurată din nou întreagă în sesiunea 81, cu proprietățile de la naștere ale funcțiilor puse la nevoie: 341 s)
+(100,0 % e rotunjit: 99,96 %; 0 căderi, 0 teste peste bugetul de pași; măsurată din nou întreagă în sesiunea 82, cu obiectele mai mici: 325 s)
 (ce lipsește, 20 de teste: toate cer decoratorii `@nume`, o propunere care nu e în standard)
 Separat, nenumărat: `test/intl402/Temporal` 204 / 2 066 — cele picate cer `Intl` sau alte calendare; dintre cele care țin doar de fusuri pică unul, unde baza IANA 2026f spune altceva decât testul (`CST6CDT`).
 
@@ -173,3 +173,4 @@ Testul vechi de viteză (`--example viteza`, fixat la J4): 1 342 → ≈ 600–8
 | 2026-12-27 | N3b: B6, partea 272 (textele fixe ale motorului — numele funcțiilor native, rezultatele lui `typeof`, cheile descriptorilor — ținute o dată, în tabelul `Atoms`, nu făcute din nou la fiecare folosire: pe o pagină cu multe lumi −5,9 % instrucțiuni, −7 % pe ceas); partea 271 (obiectele moarte eliberate câte puțin) încercată, mai încet pe ceas, nepăstrată — sesiunea 79 | 48 954 / 48 974 | 100,0 % |
 | 2026-12-28 | N3b: B6, partea 273 (obiectul `prototype` al funcțiilor obișnuite și al generatoarelor făcut abia la prima citire; locul lui, în ordinea cheilor, pus la naștere: pe o pagină cu multe lumi −2,7 % instrucțiuni, colectorul −20 %); motorul schimbat doar în `src/vm.rs` — sesiunea 80 | 48 954 / 48 974 | 100,0 % |
 | 2026-12-28 | N3b: B6, partea 274 (proprietățile de la naștere ale funcțiilor — `length`, `name`, `arguments` / `caller`, locul lui `prototype` — puse în tabel abia când sunt schimbate, listate sau când e citit `prototype`; citirea lor răspunde din șablonul funcției; pe o pagină cu multe lumi −4,6 % instrucțiuni, colectorul −13 %, ~3,5 % mai repede pe ceas); motorul schimbat în `src/object.rs` și `src/vm.rs` — sesiunea 81 | 48 954 / 48 974 | 100,0 % |
+| 2026-12-28 | N3b: B6, partea 275 (obiectele motorului mai mici — 184 → 104 octeți: colecțiile, câmpurile claselor, argumentele lui `bind`, numele private în bucăți separate doar unde sunt; datele unei funcții direct în obiect, o bucată de memorie mai puțin la fiecare funcție; pe o pagină cu multe lumi −4,1 % instrucțiuni, 0,65 milioane de bucăți de memorie mai puțin, ~9 % mai repede pe ceas); motorul schimbat în `src/object.rs`, `src/vm.rs`, `src/collections.rs`, `src/builtins.rs`, `src/disposable.rs` — sesiunea 82 | 48 954 / 48 974 | 100,0 % |

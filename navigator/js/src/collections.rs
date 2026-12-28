@@ -836,7 +836,7 @@ pub fn finreg_construct(vm: &mut Vm, _t: Value, args: &[Value], nt: Option<ObjId
     }
     let d = vm.intr.finreg_proto;
     let proto = vm.proto_from_ctor(nt, d)?;
-    Ok(Value::Obj(vm.alloc(Object::new(proto, Kind::FinReg { cleanup, cells: Vec::new() }))))
+    Ok(Value::Obj(vm.alloc(Object::new(proto, Kind::FinReg { cleanup, cells: Box::default() }))))
 }
 
 fn this_finreg(vm: &mut Vm, t: &Value, name: &str) -> Res<ObjId> {
@@ -876,13 +876,13 @@ pub fn finreg_unregister(vm: &mut Vm, t: Value, args: &[Value], _n: Option<ObjId
         return vm.type_error("FinalizationRegistry.prototype.unregister: invalid unregister token");
     }
     let cells = match &vm.obj(o).kind {
-        Kind::FinReg { cells, .. } => cells.clone(),
+        Kind::FinReg { cells, .. } => cells.to_vec(),
         _ => Vec::new(),
     };
     let keep: Vec<(Value, Value, Value)> = cells.iter().filter(|c| !vm.same_value(&c.2, &token)).cloned().collect();
     let removed = keep.len() != cells.len();
     if let Some(Object { kind: Kind::FinReg { cells, .. }, .. }) = vm.obj_mut(o) {
-        *cells = keep;
+        **cells = keep;
     }
     Ok(Value::Bool(removed))
 }

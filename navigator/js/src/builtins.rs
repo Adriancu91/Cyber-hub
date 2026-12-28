@@ -1530,7 +1530,7 @@ fn fn_bind(vm: &mut Vm, t: Value, args: &[Value], _n: Option<ObjId>) -> Res<Valu
     let this = arg(args, 0);
     let bargs: Vec<Value> = args.iter().skip(1).cloned().collect();
     let proto = vm.obj(target).proto;
-    let b = vm.alloc(Object::new(proto, Kind::Bound { target, this, args: bargs.clone() }));
+    let b = vm.alloc(Object::new(proto, Kind::Bound { target, this, args: keep_bound_args(bargs.clone()) }));
     let mut len = 0.0;
     if vm.get_own_prop(target, &vm.key("length"))?.is_some() {
         if let Value::Num(n) = vm.get(target, &vm.key("length"))? {

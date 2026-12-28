@@ -2750,7 +2750,7 @@ impl Vm {
         let k = match &self.obj(fo).kind {
             Kind::Function(_) => K::Closure,
             Kind::Native { f, .. } => K::Native(*f),
-            Kind::Bound { target, this, args } => K::Bound(*target, this.clone(), args.clone()),
+            Kind::Bound { target, this, args } => K::Bound(*target, this.clone(), bound_args(args).to_vec()),
             Kind::Proxy { call: true, .. } => K::Proxy,
             Kind::Wrapped { .. } => K::Wrapped,
             _ => K::No,
@@ -2821,7 +2821,7 @@ impl Vm {
         let k = match &self.obj(fo).kind {
             Kind::Function(_) => K::Closure,
             Kind::Native { f, .. } => K::Native(*f),
-            Kind::Bound { target, args, .. } => K::Bound(*target, args.clone()),
+            Kind::Bound { target, args, .. } => K::Bound(*target, bound_args(args).to_vec()),
             Kind::Proxy { .. } => K::Proxy,
             _ => return self.type_error("not a constructor"),
         };
@@ -5815,11 +5815,12 @@ impl Vm {
                 loop {
                     let (k, obj) = match &mut self.obj_mut(eo).map(|o| &mut o.kind) {
                         Some(Kind::ForIn { keys, obj, next }) => {
-                            if *next >= keys.len() {
-                                (None, *obj)
-                            } else {
-                                *next += 1;
-                                (Some(keys[*next - 1].clone()), *obj)
+                            match keys.get(*next as usize) {
+                                None => (None, *obj),
+                                Some(k) => {
+                                    *next += 1;
+                                    (Some(k.clone()), *obj)
+                                }
                             }
                         }
                         _ => (None, ObjId(0)),
