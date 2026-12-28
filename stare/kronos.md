@@ -1,8 +1,12 @@
 # Stare: Kronos / Cyberspace (`kronos`)
 
-**Actualizat:** 2026-12-28 19:40 (ora României) · **de:** supraveghetorul Kronos
+**Actualizat:** 2026-12-28 20:20 (ora României) · **de:** supraveghetorul Kronos
 
 ## Acum
+- **Citit 20:20 — `GATA-PENTRU-KRONOS.md` §0 nou:** româna „pe drum” urcă la ~151 mil. cuvinte (Curtea UE ~25 mil., stenogramele
+  Camerei 75 mil., la noapte; nimic MĂSURAT încă). Socoteala Kronos (RO 2,167 simb./cuv.): dacă trec toate, româna unică
+  ~0,26 → **~0,49 mld.** (SOCOTIT); la 24 × 768 engleza necesară scade de la ≥ ~0,55 la ≥ ~0,25 mld.; linia 16 n-ar mai fi la
+  limită. Nu schimb nimic până la numărătorile reale; filtrul de scurgeri față de examene trece pe toate rafturile noi.
 - **Ciorna liniei 16, §11 (19:40, doar îndreptări de nume și fapte, niciun prag mișcat)** — după `e25-trei-ian/NEPOTRIVIRI.md`
   4, 5, 8, 13, 2: comparația = GPT-Neo Romanian 125M (MIT; RoGPT2 scos, fără licență); mărimea = **126.383.616** greutăți
   (cifra PF-4, refăcută din formă; ~505,5 MB f32); la 16 × 768 pe placă: A3, A4, PF-4 — A1, A2 au fost la 12; candidatul se
