@@ -1,7 +1,7 @@
 # Martorul Python al uneltei `dgt_tm` (rețeta `dgt-tm-2012`), sesiunea biblioteca, 28 dec 2026. Doar Python standard.
 # Folosire: python3 -I tm_martor.py <dosar-iesire> [--ferit docs.jsonl] <dosar_tmx_1> [<dosar_tmx_2> ...]
 # Fiecare dosar = o arhivă Vol_2012_N.zip desfăcută (`unzip -q`); fișierele .tmx în ordinea numelui (octeți).
-# Regulile TM1–TM7 (RETETA.md §3); albul, literele și cuvintele definite aici, la fel ca în Rust (fără funcțiile Unicode).
+# Regulile TM1–TM8 (RETETA.md §3, §4b); albul, literele și cuvintele definite aici, la fel ca în Rust (fără funcțiile Unicode).
 import json, os, sys
 
 SED = str.maketrans("şţŞŢ", "șțȘȚ")
@@ -45,6 +45,30 @@ def seg_ro(t):
         i = c
 
 
+# TM8 (0.2.0): ca DA4 la dgt_acquis (Î55 (3 b)), mai strâns (lib.rs); litere mici doar pentru A–Z și Ă Â Î Ș Ț.
+TIPARE_PERSOANE = ["data nașterii:", "data nasterii:", "locul nașterii:", "locul nasterii:", "data și locul nașterii",
+                   "locul și data nașterii", "număr de pașaport", "pașaport nr", "pașaport:"]
+TIPARE_NUMIRE = ["privind numirea", "de numire a"]
+MICI = {chr(c): chr(c + 32) for c in range(ord("A"), ord("Z") + 1)}
+MICI.update({"Ă": "ă", "Â": "â", "Î": "î", "Ș": "ș", "Ț": "ț"})
+
+
+def mici(t):
+    return "".join(MICI.get(ch, ch) for ch in t)
+
+
+def persoane(segs):
+    c = mici("\n".join(segs))
+    for p in TIPARE_PERSOANE:
+        if p in c:
+            return p
+    t = mici("\n".join(segs[:4]))
+    for p in TIPARE_NUMIRE:
+        if p in t:
+            return p
+    return None
+
+
 def doar_trimitere(s):
     return s.startswith("JO ") and s.endswith(".") and len(s) < 60
 
@@ -59,7 +83,7 @@ def main():
                 ferit.add(p.strip(ALB).translate(SED))
     os.makedirs(ies, exist_ok=True)
     n = {"acte": 0, "acte_cu_ro": 0, "seg_ro": 0, "cuv_ro": 0, "TM3_acte_indreptare": 0, "TM3_cuv": 0,
-         "TM4_seg": 0, "TM7_seg_ferite": 0, "TM7_cuv": 0, "TM5_seg_dubluri": 0, "TM5_cuv": 0, "TM6_acte_scurte": 0,
+         "TM8_acte_persoane": 0, "TM8_cuv": 0, "TM4_seg": 0, "TM7_seg_ferite": 0, "TM7_cuv": 0, "TM5_seg_dubluri": 0, "TM5_cuv": 0, "TM6_acte_scurte": 0,
          "TM6_cuv": 0, "acte_raft": 0, "cuv_raft": 0}
     vazute = set()
     with open(os.path.join(ies, "texte.jsonl"), "w", encoding="utf-8", newline="\n") as o:
@@ -78,6 +102,9 @@ def main():
                 n["acte_cu_ro"] += 1; n["seg_ro"] += len(segs); n["cuv_ro"] += w
                 if "R(" in nume:
                     n["TM3_acte_indreptare"] += 1; n["TM3_cuv"] += w
+                    continue
+                if persoane(segs):
+                    n["TM8_acte_persoane"] += 1; n["TM8_cuv"] += w
                     continue
                 bune = []
                 for s in segs:

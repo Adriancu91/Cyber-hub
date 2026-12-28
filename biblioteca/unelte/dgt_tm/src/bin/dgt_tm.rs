@@ -3,7 +3,7 @@
 //! ```
 //! Fiecare dosar = o arhivă `Vol_2012_N.zip` desfăcută; fișierele `.tmx` în ordinea numelui. `--ferit`: `docs.jsonl` al
 //! raftului DGT-Acquis (paragrafele lui nu se mai iau, TM7). Ieșirea: `texte.jsonl`, `numaratori.json`. Cod 0; 1 la eroare.
-use dgt_tm::{cuvinte, de_scos, din_utf16le, json, rand_iesire, segmente_ro, virgula, Numar};
+use dgt_tm::{cuvinte, de_scos, din_utf16le, json, persoane, rand_iesire, segmente_ro, virgula, Numar};
 use std::collections::HashSet;
 use std::io::{BufRead, BufReader, BufWriter, Write};
 
@@ -59,6 +59,11 @@ fn main() {
             if f.contains("R(") {
                 n.adauga("TM3_acte_indreptare", 1);
                 n.adauga("TM3_cuv", w);
+                continue;
+            }
+            if persoane(&segs).is_some() {
+                n.adauga("TM8_acte_persoane", 1);
+                n.adauga("TM8_cuv", w);
                 continue;
             }
             let mut bune: Vec<String> = Vec::new();

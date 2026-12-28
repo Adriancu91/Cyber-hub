@@ -326,3 +326,17 @@ Hotărârile centrului din 27 dec 11:39 (Î57 și Î58, „(a) la toate”), în
   îndreptări ar aduce în hub text din actele R. Moldova, a căror lege e încă DE RECITIT. `md` rămâne în afara oricărui set.
 - **Ce mai e de rulat pe TUF:** doar pasul 2 al rețetei v0.4 pentru `md` (sub 1 s, fără descărcare): suma nouă
   `p_md/curat.jsonl` = `ab028882…7d27`. Nu e grabă (`md` nu intră în niciun set).
+
+## 14. „Drept UE 2012” din DGT-TM, ediția 2013 (tura a patruzecea, 28 dec 2026, ~20:40–21:00) — sumele v1, proba pe ieșire, TM8
+- **Licența:** cesiunea Comisiei (Decizia din 12 dec 2011), aceeași ca la DGT-Acquis (§10); serverul: „da”-ul centrului
+  (Î69 a, 28 dec 18:09). Rețeta: `retete/dgt-tm-2012/RETETA.md` v2; manifestul `manifeste/dgt-tm-2012.json`.
+- **Sumele Laboratorului (M-80, 19:25–19:41):** 6 / 6 arhive cu mărimea din rețetă, Vol_2012_1 = suma mea; `dgt_tm` 0.1.0 =
+  martorul (`cmp`), 2 teste; **v1: 2.526 de acte, 5.139.859 de cuvinte** (MĂSURAT; 77 % din cuvintele românești, peste cele
+  53 % din arhiva 1: arhiva 1 are multe îndreptări TM3 — 147.354 din 407.610 cuvinte —, celelalte puține).
+- **Am adus eu arhivele 1 și 4** (în afara hub-ului, pentru probă; sumele = cele de pe TUF), am rulat unealta și am citit:
+  proba 1 **24 / 30**, cu **un act cu listă de sancțiuni (date despre oameni)** → regula **TM8** (`dgt_tm` 0.2.0, martorul la
+  octet, 3 teste); proba 2 **27 / 30**, date despre oameni obișnuiți 0. Totul în rețetă §4a–§4c.
+- **Corecturi de mână:** 0. Rămân de semnalat: segmentele lipite de sursă fără spațiu („[1].Acest”) și ordinea segmentelor în
+  câteva acte foarte scurte — sub prag, nu le schimb.
+- **Ce mai trebuie:** rerularea §4 pe TUF cu 0.2.0 (11 s, fără descărcare) și sumele; apoi „gata” cu semnătura centrului
+  (punctul 8). Raft separat, lângă DGT-Acquis, cu eticheta anului 2012.

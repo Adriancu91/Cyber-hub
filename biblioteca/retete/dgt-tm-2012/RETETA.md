@@ -1,4 +1,9 @@
-# Rețeta `dgt-tm-2012` — DGT-TM, ediția 2013 (actele UE din 2012, traducerea oficială în română) v1 — ADUCEREA ȘI PRELUCRAREA ACUM (Î69 a)
+# Rețeta `dgt-tm-2012` — DGT-TM, ediția 2013 (actele UE din 2012, traducerea oficială în română) v2 — DOAR RERULAREA §4 CU `dgt_tm` 0.2.0 (TM8)
+**v2 (tura a patruzecea, 28 dec 2026, ~20:50):** aducerea (§2) și prima prelucrare (v1) sunt făcute pe TUF (M-80, 19:25–19:41;
+`laborator-tuf/biblioteca/dgt-tm-2012/SUME.md`, 6 / 6 sume). Proba mea pe ieșire a găsit un act cu liste de sancțiuni (nume,
+date de naștere, pașapoarte) → regula nouă **TM8** (§4b) și unealta 0.2.0. **De rulat acum: doar §4 din nou** (fără nicio
+descărcare; arhivele desfăcute sunt deja pe TUF), cu ieșirea în `$D/tm2` și `$D/tm2-martor`; verificarea: §4c.
+
 Scrisă de sesiunea `biblioteca`, 28 dec 2026 (tura a treizeci și opta), după nota centrului din 18:09 (Î69 → **(a)**:
 „da”-ul centrului pentru acest server, ca la Î55 (1); întâi o arhivă de probă numărată, apoi restul prin Laborator).
 Raft separat „drept UE (traducere oficială)”, ca DGT-Acquis, cu eticheta anului 2012. Tăietura Î9: doar ce a tradus
@@ -55,3 +60,41 @@ sha256sum $D/tm/*
 Verificat aici pe Vol_2012_1: fără `--ferit`, `texte.jsonl` `6225bc70…a945056`, `numaratori.json` `18100bca…b214ef`
 (329 de acte, **217.189 de cuvinte**, cu cuvintele numărate ca la celelalte unelte); cu un `--ferit` de probă, tot la octet.
 În hub: `tm/numaratori.json` și sumele. Apoi proba mea de 30 pe ieșire și „gata” la sume (punctul 8).
+
+## 4a. Proba pe ieșirea v1 (tura a patruzecea; arhivele 1 și 4 aduse în afara hub-ului, sumele = §1 și `SUME.md` de pe TUF)
+Ieșirea `dgt_tm` 0.1.0 pe Vol_2012_1 + Vol_2012_4, fără `--ferit` (TM7 scoate doar segmente identice cu DGT-Acquis, deci
+nu schimbă ce se vede în ferestre): 798 de acte, 1.411.924 de cuvinte (MĂSURAT). **Proba 1** (30 de acte la întâmplare, câte
+4 segmente de la un loc întâmplător, sămânța 2026122820): **24 / 30 curate**; 5 cu resturi (2 liste — nume de rachiuri în
+greacă și bulgară, o listă de țări; 3 segmente lipite de sursă fără spațiu, „[1].Acest”, „…Articolul 2”, un formular cu
+„…”); **1 cu date despre oameni**: lista de sancțiuni a ONU (nume, pseudonime, date și locuri de naștere, numere de
+pașaport). Altă limbă (în afara numelor proprii) 0, bănuieli de traducere automată 0, dubluri 0. → sub 27, și datele despre
+oameni trebuie să fie 0 (la DGT-Acquis le scoate DA4, Î55 (3 b)).
+
+## 4b. Regula TM8 (`dgt_tm` 0.2.0 = martorul, la octet; scrisă înainte de proba 2)
+Un act (după TM3) iese întreg dacă textul lui românesc (litere mici: A–Z și Ă Â Î Ș Ț) are un tipar de **valoare** despre un
+om — „data nașterii:”, „locul nașterii:” (și fără diacritice), „data și locul nașterii”, „locul și data nașterii”, „număr de
+pașaport”, „pașaport nr”, „pașaport:” — sau, **în primele 4 segmente** (titlul), un tipar de **numire** — „privind
+numirea”, „de numire a”. E DA4 de la `dgt_acquis` mai strâns: tiparele DA4 scoteau și 14 acte fără nicio persoană (pe arhivele
+1 + 4: 179.592 de cuvinte în plus — „pașaportul” animalelor și al plantelor, „pașaportul electronic” dintr-o listă de
+mărfuri, „procedura de numire a personalului”, rubrica goală „data nașterii;” a unui formular). Rămân afară și două
+formulare cu rubrici „data nașterii: (zz/ll/aaaa)” (27.538 de cuvinte) — prudent, le las. Pe arhivele 1 + 4 TM8 scoate **37
+de acte, 149.094 de cuvinte** (8,6 % din cuvintele românești; 29 de liste de sancțiuni sau de persoane, 2 formulare, 6 acte de
+numire, MĂSURAT; lista citită de mine, fără să intre în hub).
+
+**Proba 2** (pe ieșirea 0.2.0, arhivele 1 + 4, 761 de acte, 1.271.247 de cuvinte; sămânța 2026122821, alte ferestre):
+**27 / 30 curate**; 3 cu resturi (două acte foarte scurte în care segmentele vin în altă ordine decât în act — titlul la
+urmă; o bucată de tabel, „(Produse alimentare)” / „Pomelo”); date despre oameni obișnuiți 0 (un nume de funcționar
+numit în funcție, într-o decizie — persoană publică în funcția ei, ca la Î57 (2) și Î68 (3)); altă limbă 0; traducere
+automată 0; dubluri 0. → **pragul (27) e atins.**
+
+## 4c. Ce trebuie să iasă (MĂSURAT aici cu 0.2.0)
+| intrarea | `texte.jsonl` | `numaratori.json` |
+|---|---|---|
+| Vol_2012_1 singur, fără `--ferit` | `6225bc70…a945056` (**la fel ca 0.1.0**: TM8 nu scoate nimic din arhiva 1) | `4f0a15a7b79b4a7f9b2bf6e2840c860b14380df2cf5abb323c6beb13fad9f59c` |
+| Vol_2012_1 + Vol_2012_4, fără `--ferit` | `6e32429f8f83b11bbfafd05f835cb6514690fc78187fd985f8d2a098eaf1a702` | `5bcc6a97c9d16c747792d543e328851a5fea49f07f9ae3e459ba26698e920f06` |
+| toate 6, cu `--ferit` (TM7) | suma o scrie Laboratorul; `cmp` Rust = martor | idem |
+**Predicția (scrisă înainte de rulare):** toate 6 cu TM7: **4,4–4,8 mil. de cuvinte** (SOCOTIT: 5.139.859 minus ~8,6 % din
+cuvintele românești ale ediției, cu dublurile TM5 schimbate puțin), `TM8_acte_persoane` 80–200. Dacă iese în afara plajei,
+nu schimb regula după cifră: scriu de ce. Pașii: ca la §4, cu `cargo test` = **3 teste verzi** și ieșirile `$D/tm2`,
+`$D/tm2-martor`; `cmp` la fel; `sha256sum $D/tm2/*`. În hub: `tm2/numaratori.json` și sumele. „Gata” la sume: punctul 8
+(centrul semnează în `GATA-PENTRU-KRONOS.md`).

@@ -1,4 +1,4 @@
-//! `dgt_tm` — regulile TM1–TM7 ale rețetei `biblioteca/retete/dgt-tm-2012/RETETA.md` §3: partea română a memoriei de
+//! `dgt_tm` — regulile TM1–TM8 ale rețetei `biblioteca/retete/dgt-tm-2012/RETETA.md` §3: partea română a memoriei de
 //! traducere DGT-TM (fișiere TMX în UTF-16LE, un act pe fișier). Scris de sesiunea `biblioteca`, 28 dec 2026, după forma
 //! TMX descrisă de pagina JRC și văzută în fișiere. `no_std + alloc`; martorul: `retete/dgt-tm-2012/martor/tm_martor.py`.
 #![no_std]
@@ -93,14 +93,57 @@ pub fn de_scos(s: &str) -> bool {
     !s.chars().any(litera) || (s.starts_with("JO ") && s.ends_with('.') && s.chars().count() < 60)
 }
 
+/// TM8 (0.2.0): un act cu o listă de persoane iese întreg (Î55 (3 b), ca DA4 la `dgt_acquis`, dar mai strâns: DA4 dădea
+/// afară și actele unde „data nașterii” e doar rubrica unui formular, iar „pașaport” e și pașaportul animalelor sau al
+/// plantelor). Tiparele de valoare — după ele urmează date despre un om — se caută în tot actul:
+pub const TIPARE_PERSOANE: [&str; 9] = [
+    "data nașterii:",
+    "data nasterii:",
+    "locul nașterii:",
+    "locul nasterii:",
+    "data și locul nașterii",
+    "locul și data nașterii",
+    "număr de pașaport",
+    "pașaport nr",
+    "pașaport:",
+];
+/// … iar tiparele de numire doar în titlu (primele 4 segmente): actele care numesc pe cineva.
+pub const TIPARE_NUMIRE: [&str; 2] = ["privind numirea", "de numire a"];
+
+/// Litere mici doar pentru A–Z și Ă Â Î Ș Ț (aceeași listă în martor; nu se scrie nicăieri, doar pentru căutare).
+pub fn mici(s: &str) -> String {
+    s.chars()
+        .map(|c| match c {
+            'A'..='Z' => ((c as u8) + 32) as char,
+            'Ă' => 'ă',
+            'Â' => 'â',
+            'Î' => 'î',
+            'Ș' => 'ș',
+            'Ț' => 'ț',
+            c => c,
+        })
+        .collect()
+}
+
+/// TM8: tiparul găsit în segmentele actului (după TM2), sau `None`.
+pub fn persoane(segs: &[String]) -> Option<&'static str> {
+    let c = mici(&segs.join("\n"));
+    if let Some(p) = TIPARE_PERSOANE.iter().find(|p| c.contains(**p)) {
+        return Some(*p);
+    }
+    let k = segs.len().min(4);
+    let t = mici(&segs[..k].join("\n"));
+    TIPARE_NUMIRE.iter().find(|p| t.contains(**p)).copied()
+}
+
 /// Numărătorile, în ordinea din `numaratori.json`.
 #[derive(Default, Debug, Clone, PartialEq)]
 pub struct Numar {
-    pub v: [u64; 15],
+    pub v: [u64; 17],
 }
 
-pub const CHEI: [&str; 15] = [
-    "acte", "acte_cu_ro", "seg_ro", "cuv_ro", "TM3_acte_indreptare", "TM3_cuv", "TM4_seg", "TM7_seg_ferite", "TM7_cuv",
+pub const CHEI: [&str; 17] = [
+    "acte", "acte_cu_ro", "seg_ro", "cuv_ro", "TM3_acte_indreptare", "TM3_cuv", "TM8_acte_persoane", "TM8_cuv", "TM4_seg", "TM7_seg_ferite", "TM7_cuv",
     "TM5_seg_dubluri", "TM5_cuv", "TM6_acte_scurte", "TM6_cuv", "acte_raft", "cuv_raft",
 ];
 
