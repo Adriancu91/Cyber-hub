@@ -1,6 +1,6 @@
 # Stare: Kronos / Cyberspace (`kronos`)
 
-**Actualizat:** 2026-12-28 15:20 (ora României) · **de:** supraveghetorul Kronos
+**Actualizat:** 2026-12-28 15:40 (ora României) · **de:** supraveghetorul Kronos
 
 ## Acum
 - **„Da … 3” (Adrian 14:57) preluat:** regula măsurătorii Kronos-ul nou față de RoGPT2-base scrisă înaintea oricărei cifre,
@@ -8,6 +8,7 @@
   același numitor (NFC, ș / ț cu virgulă; sedila informativ), W = 512 la amândouă (1.024 informativ la RoGPT2), text publicat
   după 1 ian 2023 și scos din amestecul nostru, ≥ 200 documente / ≥ 500.000 o.; PESTE / SUB = interval 95 % (1.000 reeșantionări
   pe documente) de o parte a lui 0 și |Δ| ≥ 1 %, altfel LA FEL. Doar măsurat, în afara verdictului; doar procesor.
+  §9.10 (15:40, `7aba293`): regula ține pentru orice model RO public ~100–160 mil. cu licență scrisă; fără licență → nu se face.
 - **B5:** cele patru alegeri de la pornire, în cuvinte simple pentru Adrian = §10 al ciornei (tokenizer da, 16 straturi da,
   economii + pază da, numerele programului nu la prima linie).
 - Ciorna (B1) completă în rest cum era la 14:20: CM-1 ≤ 1,332208 „crește”, paza română ≤ 1,178370; NU e în vigoare (~3 ian).
