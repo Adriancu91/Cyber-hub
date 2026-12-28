@@ -1,5 +1,5 @@
 # PF-4 pe placă — citirea raportului față de `PF4-73e5bd8.md` §6 și `PA-HEAP-854e4dd.md` (sesiunea 60)
-**Scris:** 2026-12-28 20:30–21:05 (ora României), `e25-revizie-motor`, cloud, fără placă. Am citit rapoartele din hub
+**Scris:** 2026-12-28 20:27–20:32 (ora României), `e25-revizie-motor`, cloud, fără placă. Am citit rapoartele din hub
 `rezultate/os-automat/2026-12-28/ciclu-auto-20261228-1845.txt` (rândul 1), `…-1909.txt` și `…-1909-procesorul-513.txt` (rândul 2),
 `rezultate/2026-12-28-workstation-pf4/REZULTAT.md` (centrul) și verdictul Cyber-GPU `integrare/cyber-gpu/C-210/verdict_C-210_PF4.md`.
 Codul: OS `73e5bd8` (cel care a rulat) și `main` `e34476c`. Predicțiile mele (scrise înainte): `PREDICTIE-PF4-73e5bd8.md`, `PF4-73e5bd8.md` §6, `PA-HEAP-854e4dd.md` §2–§4.

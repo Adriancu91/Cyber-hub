@@ -1,5 +1,5 @@
 # Listele primei nopți la 16 × 768 (`e25-noaptea-1/LISTE/`) — citirea reviziei motorului (sesiunea 60)
-**Scris:** 2026-12-28 21:05–21:25 (ora României), `e25-revizie-motor`, cloud, fără placă. Predarea `e25-noaptea-1` → `e25-revizie-motor` (`stare/e25-noaptea-1.md`): întâi `LISTE/A-economii.txt` și `LISTE/B-economii.txt`.
+**Scris:** 2026-12-28 20:32–20:34 (ora României), `e25-revizie-motor`, cloud, fără placă. Predarea `e25-noaptea-1` → `e25-revizie-motor` (`stare/e25-noaptea-1.md`): întâi `LISTE/A-economii.txt` și `LISTE/B-economii.txt`.
 Am citit: listele, `LISTE/CITESTE.md`, `LISTE/DOVADA.txt`, `CE-LIPSESTE.md`, `DIMINEATA-DE-6.md`; codul OS la `b5bc6f0` (candidatul listelor) și `main` `e34476c`; rapoartele PF-4 și ale nopții 2 (`rezultate/2026-12-26-workstation-noaptea2/REZULTAT.md`). Nimic nu pornește de aici.
 
 ## 1. Pe scurt

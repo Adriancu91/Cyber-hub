@@ -1,1 +1,1 @@
-ocupat · început 2026-12-28 20:27 · sarcina: citirea raportului PF-4, a listelor e25-noaptea-1 (A/B-economii) și a predării Cyber-GPU 541 (R-4 pasul 2) · estimat gata: 21:45
+liber · terminat 2026-12-28 20:36 · următorul pas: rapoartele probelor 24 × 768 și „fără acc”; cele 10 liste e25-noaptea-1 după alegerea lui Adrian
