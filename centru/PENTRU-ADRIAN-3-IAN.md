@@ -33,3 +33,8 @@ Ca să pornim de la zero pe locul de lucru de pe disc, se scrie peste „punctul
 
 ## 5. După prima noapte
 Măsurătoarea față de un model românesc public de aceeași mărime (doar măsurat, regula e scrisă de Kronos înaintea oricărei cifre). Modelul ales trebuie să aibă licență scrisă; RoGPT2-base nu are una pe fișa lui — biblioteca verifică.
+
+## 6. Adăugat 28 dec 17:11
+- **Dezbaterile Parlamentului European în română (2007–2011, ~9,6 milioane de cuvinte):** cea mai mare sursă românească nouă găsită. E text politic (partide, alegeri, Rusia, migrație), tradus oficial de oameni. Stă pe un raft separat. **Întrebarea pentru Adrian: intră în învățarea lui Kronos sau rămâne deoparte?**
+- **Modelul românesc de comparație:** RoGPT2-base nu are licență scrisă; propus în loc GPT-Neo Romanian 125M (licență MIT).
+- **Studiul „mai mare”:** `studiu/2026-12-28_mai-mare/REZUMAT.md` — loc pe placă este până la 24 de straturi, text nu.
