@@ -269,10 +269,11 @@ teze. Cifrele despre licențe sunt MĂSURATE pe prima pagină de 100 de fișe da
 | Etnologie și Culturologie, Psihologie, Philologia, LLF, Dialogica, Tyragetia, Economica, EcoSoEn, Legea și Viața, Problems of the Regional Energetics | site-uri fără catalog OAI găsit; n-am deschis articole | **neverificate** (rămân „de întrebat”, ca în 5.6) |
 - **Articole până în 2021 înregistrate în DOAJ** (MĂSURAT; completează 5.6): Studia UM Științe Sociale 1.499;
   Buletinul AȘM Medicale 486 (DOAJ are doar o parte; catalogul revistei are 3.342); Economica 249; Psihologie 103;
-  Legea și Viața, Philologia, EcoSoEn, LLF: 0 (DOAJ nu are anii lor vechi). Unde lipsește o revistă, DOAJ n-a răspuns.
+  Arta Medica 106; Moldoscopie 92; Legea și Viața, Philologia, EcoSoEn, LLF, Akademos: 0 (DOAJ nu are anii lor vechi).
 - **Îndreptare la 5.6:** socoteala mea „15–25 de milioane” presupunea că toate revistele trec. După această probă,
-  **sigur e doar Buletinul AȘM (~9–10 milioane)**; seriile Studia (≥ 4.300 de articole până în 2021, SOCOTIT ~12–15
-  milioane de cuvinte cu tot cu cele în rusă) atârnă de o întrebare pusă revistei.
+  **sigur e doar Buletinul AȘM (~9–10 milioane)**; seriile Studia — **5.948 de articole până în 2021** în DOAJ
+  (MĂSURAT: Educație 1.692, Umanistice 1.597, Sociale 1.499, Reale 1.160); SOCOTIT ~14 milioane de cuvinte în română
+  (× 3.650 de cuvinte, articolul deschis × ~2/3 în română, ca în depozitul universității) — atârnă de o întrebare pusă revistei.
 
 ### 6.3 Depozitele universităților — **nu trec**
 | depozitul | fișe | ce scrie la drepturi în primele 100 (MĂSURAT) | limbi în probă | verdict |
@@ -401,3 +402,42 @@ lista proiectelor (`dumps.wikimedia.org/backup-index.html`) și fișele de stare
 ### 8.5 O greșeală de-a mea, de știut
 Am cerut o pagină de categorie de pe `ro.wikisource.org` și am primit **429 „Too many requests”** (adresa din cloud
 e împărțită cu alții). M-am oprit și n-am mai cerut nimic de pe site-urile Wikimedia în afara serverului de arhive.
+
+---
+
+## Tabelul final — „cuvinte bune pe oră de muncă”
+
+**Cum am socotit:** „cuvinte bune” = cuvinte în română care ar trece regula (licență scrisă, `robots.txt` curat,
+dinainte de 2022), după ce scot ce se vede de pe acum că iese. „Ore de muncă” = munca unei sesiuni sau a unui om
+(rețeta, programul de adus și de curățat, proba de 30, citirea), **fără** timpul în care calculatorul aduce singur
+paginile. Toate orele sunt părerea mea (SOCOTIT), nu măsurători. Rândurile cu ◦ sunt ale sesiunii-surori
+(`e25-surse-ro/FISE.md`), puse aici doar ca să se vadă locul lor; cifrele lor nu le-am refăcut, doar le-am confirmat.
+
+| loc | sursa | fișa | cuvinte bune | ore de muncă | cuvinte / oră | verdict | ce mai trebuie |
+|---|---|---|---|---|---|---|---|
+| 1 | Paginile „Ajutor:” și „Wikipedia:” din arhiva `rowiki` aflată deja pe TUF | 8.2 | nemăsurat (SOCOTIT: câteva milioane) | ~2 | foarte mare, **dar nemăsurat** | trece (aceeași licență ca articolele) | un filtru pe spațiul de nume + probă, pe TUF |
+| 2 ◦ | ELTeC-rom, 86 de romane | 4 (a ei 4.1) | 5,3 mil. (din care ~4,3 mil. sigur noi față de Wikisource — SOCOTIT de mine) | ~3 | ~1,5 mil. | trece | o arhivă de 13,7 MB; scoaterea dublurilor |
+| 3 | **Buletinul AȘM – Științe Medicale** (`bulmed.md`) | 6.1 | ~9–10 mil. (SOCOTIT) | ~10 | ~1 mil. | trece | program OAI + PDF → text; „ş/ţ” → „ș/ț”; probă pe cazurile clinice |
+| 4 ◦ | Curtea de Justiție a UE 2007–2012 | 3 (a ei 3.1) | ~35 mil. (SOCOTIT de ea) | ~30–40 | ~1 mil. | trece cu două condiții | hotărârea centrului despre nume; program document cu document |
+| 5 | Studia Universitatis Moldaviae, 4 serii | 6.2 | ~14 mil. (SOCOTIT) **dacă** revista confirmă licența | ~15 + o scrisoare | ~0,9 mil. | **de întrebat** | întrebare scrisă către revistă (prin centru / Adrian); PDF-uri cu fonturi vechi |
+| 6 | Comunicatele Guvernului R. Moldova 2014–2021 (`old.gov.md`) | 5.2 | ~1,6 mil. (SOCOTIT) | ~4 | ~0,4 mil. | trece, `DELICAT` | program simplu (HTML curat); 14 ore de adus singur |
+| 7 | `statistica.gov.md` (CC BY 4.0) | 5.3 | nemăsurat, puțin text | ~4 | mic | trece | măsurare de pe TUF |
+| 8 | Arta Medica (partea română) | 6.2 | ~50.000 (SOCOTIT) | ~2 | ~25.000 | trece, mică | doar odată cu rândul 3 (același fel de program) |
+| 9 | Curtea Constituțională a R. Moldova | 5.4 | nemăsurat | ~8 | ? | de întrebat | hotărârea „liber prin lege, fără licență pe site” |
+| — | Reviste moldovenești neverificate (10) | 6.2 | necunoscut | ~1 pe revistă, doar proba | — | de întrebat | câte un articol vechi deschis din fiecare |
+| — | Aromâna (`roa_rupwiki`) | 8.1 | < 1 mil., nu e română | ~2 | — | doar dacă se vrea | hotărârea centrului |
+| 0 | `legis.md`, `parlament.md`, Akademos, 3 reviste UTM | 5.1, 6.2 | — | — | 0 | nu se pot aduna (zid) | de reîncercat de pe TUF, doar `robots.txt` |
+| 0 | `ibn.idsi.md`, `inj.md` | 5.6 | — | — | 0 | **nu trec** (`ai-train=no`) | — |
+| 0 | depozitele UTM, USMF, USM, UBB; tezele | 6.3 | — | — | 0 | **nu trec** (NC-ND sau fără licență) | — |
+| 0 | Biblia Cornilescu, „Biblia Liberă”, „Traducerea Fidelă” | 7.2, 7.3 | — | — | 0 | **nu trec** | — |
+| 0 | instanțele R. Moldova, Monitorul Oficial al R. Moldova | 5.5, 5.8 | — | — | 0 | nu (nume de oameni) | — |
+
+**Ce aș face întâi, dacă ar fi după mine:** rândul 1 (e deja pe TUF, costă două ore), apoi 2 și 3 (împreună ~14 milioane
+de cuvinte noi, literatură + medicină, cu licența scrisă pe lucrare), apoi 6. Rândul 5 merită **o singură întrebare**
+trimisă revistei: dacă răspunde „da, CC BY și pentru arhivă”, e cea mai mare sursă de text universitar românesc din
+această fișă.
+
+**Cât adună, cinstit:** sigur și nou, din fișele mele — **~11–12 milioane de cuvinte** (Buletinul AȘM + `old.gov.md`),
+plus paginile de ajutor ale Wikipediei (nemăsurate). Cu ale sesiunii-surori (ELTeC, Curtea de Justiție), **~50 de
+milioane**. Față de lipsa de 100–150 de milioane: nu ajunge; partea mare rămâne la revistele științifice (pasul 1 al
+sesiunii-surori pentru România; 6.2 aici pentru Moldova).
