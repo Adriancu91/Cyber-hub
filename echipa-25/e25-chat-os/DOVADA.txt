@@ -168,3 +168,32 @@ TOATE TREC
 TOATE TREC
 TOATE TREC
 TOATE TREC
+
+==================================================================================================================
+DOVADA — diff 06 (C215-1: istoricul scris prin adaugare). SIMULARE pe procesor (disc in memorie) + construire; nimic in OS / QEMU / pe placa.
+Data: 2026-12-28 19:46 (Bucuresti). OS: cyber-universe main e34476c + diff 01 ... 05; un singur fisier schimbat: user/src/bin/kronos.rs.
+
+== 1. git apply pe o copie curata, in ordine ==
+01 ... 06 in ordine pe e34476c: se aplica; fisierul rezultat e cel construit (cmp)
+
+== 2. construirea: cd user && cargo build --release --bin kronos (rustc 1.103.0-nightly (69d1f356e 2026-12-27)) ==
+cod de iesire: 0
+    Finished `release` profile [optimized] target(s) in 7.61s
+avertismente: 0
+
+== 3. proba pe procesor: python3 proba/ia-functiile.py <OS>/user/src/bin/kronos.rs luat.rs append write_new read_text history_turns && rustc -O --edition 2021 t_istoric.rs && ./t_istoric ==
+TRECE 1. disc plin la al 4-lea schimb: inainte tot istoricul pierdut, acum intreg — vechi: raman 0 din 150 octeti; nou: raman 150 din 150 (Err("/usb/kronos/conversatie.txt: scriere incompleta (0 din 50 octeti)"))
+TRECE 2. fara erori: fisierul e la octet cel scris de salvarea veche; sincronizat la fiecare schimb — 150 octeti, 3 sincronizari
+TRECE 3. istoric care nu exista: creat, cu schimbul in el — Ok(()); 50 octeti
+TRECE 4. istoric taiat la mijlocul unui rand: schimbul nou pe rand propriu, citit inapoi — 3 schimburi citite; ultimul: Some(("Întrebarea 3?", "Răspunsul 3."))
+TRECE 5. octeti care nu sunt UTF-8: neschimbati pe disc — 85 octeti vechi pastrati la octet
+TRECE 6. write_new: un nume luat e refuzat, fisierul neatins — Err("/usb/kronos/conversatie.txt: eroare")
+TOATE TREC
+cod de iesire: 0
+
+== 4. probele diff-urilor 01-05 rulate din nou pe fisierul cu toate cele 6 diff-uri (discul de proba mutat in proba/disc.rs) ==
+TOATE TREC
+TOATE TREC
+TOATE TREC
+TOATE TREC
+TOATE TREC

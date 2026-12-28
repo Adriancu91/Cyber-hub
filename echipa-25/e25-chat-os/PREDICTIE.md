@@ -47,3 +47,13 @@ Proba pe procesor (`proba/t_prompt.rs`: `ask_prompt` luată din fișierul schimb
 3. Fără istoric / întrebare care nu încape singură: la fel ca înainte (promptul = doar întrebarea, 0 folosite): **DA**.
 4. Construirea cu 01–05: **DA**.
 Praguri: 1 și 3 trebuie să treacă (altfel diff-ul schimbă promptul și nu se predă); 2 e câștigul, numărat, nu măsurat în timp.
+
+## Diff 06 — C215-1, istoricul scris prin adăugare (2026-12-28 19:45, înainte de prima rulare a probei)
+Proba pe procesor (`proba/t_istoric.rs`: `append`, `write_new`, `read_text`, `history_turns` luate din fișierul schimbat; discul în memorie din `t_scoate.rs`; salvarea veche copiată în probă). Ce cred că iese:
+1. Istoric cu 3 schimburi, discul plin la al 4-lea: cu salvarea veche rămân 0 octeți din istoric; cu `append` rămân toți octeții vechi: **DA**.
+2. Fără erori: fișierul după 3 adăugări e la octet același cu cel scris de salvarea veche: **DA**.
+3. Istoric care nu există: se creează și primește schimbul: **DA**.
+4. Istoric tăiat la mijlocul unui rând (o scriere oprită mai demult): schimbul nou începe pe rând propriu și se citește înapoi: **DA**.
+5. Octeți care nu sunt UTF-8 în istoricul vechi rămân neschimbați pe disc: **DA**.
+6. Proba diff-ului 01 (care folosește `write_new`, acum peste `append`) trece în continuare 9 / 9: **DA**.
+Praguri: 1–6 trebuie să treacă toate.
