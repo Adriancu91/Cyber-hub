@@ -554,7 +554,7 @@ impl Vm {
                 last_index: PropKey::from_str("lastIndex"),
                 desc: ["enumerable", "configurable", "value", "writable", "get", "set"].map(PropKey::from_str),
             },
-            chars: (0..256).map(|u| JsStr::from_units(vec![u])).collect(),
+            chars: (0..256).map(|u| JsStr::from_slice(&[u])).collect(),
             names: Default::default(),
             direct: (0, 0),
             local_zone: None,
@@ -867,7 +867,7 @@ impl Vm {
     pub fn unit_str(&self, u: u16) -> JsStr {
         match self.chars.get(u as usize) {
             Some(s) => s.clone(),
-            None => JsStr::from_units(vec![u]),
+            None => JsStr::from_slice(&[u]),
         }
     }
 
@@ -4104,7 +4104,7 @@ impl Vm {
                     if let [.., Value::Str(s), Value::Num(i)] = stack.as_slice() {
                         let at = *i as usize;
                         let Some(&u) = s.units().get(at).filter(|_| at as f64 == *i) else { break };
-                        let c = chars.get(u as usize).cloned().unwrap_or_else(|| JsStr::from_units(vec![u]));
+                        let c = chars.get(u as usize).cloned().unwrap_or_else(|| JsStr::from_slice(&[u]));
                         stack.pop();
                         if let Some(top) = stack.last_mut() {
                             *top = Value::Str(c);
@@ -5859,10 +5859,10 @@ impl Vm {
                 } else {
                     let Some(t) = code.templates.get(i as usize).cloned() else { return self.type_error("bad template") };
                     let cooked: Vec<Value> = t.cooked.iter().map(|c| match c {
-                        Some(s) => Value::Str(JsStr::from_units(s.clone())),
+                        Some(s) => Value::Str(JsStr::from_slice(s)),
                         None => Value::Undefined,
                     }).collect();
-                    let raw: Vec<Value> = t.raw.iter().map(|s| Value::Str(JsStr::from_units(s.clone()))).collect();
+                    let raw: Vec<Value> = t.raw.iter().map(|s| Value::Str(JsStr::from_slice(s))).collect();
                     let ro = self.new_array(raw);
                     self.freeze(ro);
                     let co = self.new_array(cooked);

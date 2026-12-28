@@ -2603,7 +2603,7 @@ fn array_iter_step(vm: &mut Vm, it: ObjId) -> Res<Option<Value>> {
         }
         let piece = match units.get(i) {
             Some(&u) if n == 1 => vm.unit_str(u),
-            _ => JsStr::from_units(units[i..(i + n).min(units.len())].to_vec()),
+            _ => JsStr::from_slice(&units[i..(i + n).min(units.len())]),
         };
         if let Some(o) = vm.obj_mut(it) {
             if let Kind::ArrayIter { next, .. } = &mut o.kind {
@@ -2691,7 +2691,7 @@ fn string_char_at(vm: &mut Vm, t: Value, args: &[Value], _n: Option<ObjId>) -> R
     if p < 0.0 || p >= s.len() as f64 {
         return Ok(Value::str(""));
     }
-    Ok(Value::Str(JsStr::from_units(vec![s.units()[p as usize]])))
+    Ok(Value::Str(JsStr::from_slice(&[s.units()[p as usize]])))
 }
 
 fn string_char_code_at(vm: &mut Vm, t: Value, args: &[Value], _n: Option<ObjId>) -> Res<Value> {
@@ -2749,7 +2749,7 @@ fn string_slice(vm: &mut Vm, t: Value, args: &[Value], _n: Option<ObjId>) -> Res
     if a >= b {
         return Ok(Value::str(""));
     }
-    Ok(Value::Str(JsStr::from_units(s.units()[a..b].to_vec())))
+    Ok(Value::Str(JsStr::from_slice(&s.units()[a..b])))
 }
 
 fn string_substring(vm: &mut Vm, t: Value, args: &[Value], _n: Option<ObjId>) -> Res<Value> {
@@ -2758,7 +2758,7 @@ fn string_substring(vm: &mut Vm, t: Value, args: &[Value], _n: Option<ObjId>) ->
     let a = vm.to_integer_or_infinity(&arg(args, 0))?.max(0.0).min(len);
     let b = if arg(args, 1).is_undefined() { len } else { vm.to_integer_or_infinity(&arg(args, 1))?.max(0.0).min(len) };
     let (x, y) = if a < b { (a, b) } else { (b, a) };
-    Ok(Value::Str(JsStr::from_units(s.units()[x as usize..y as usize].to_vec())))
+    Ok(Value::Str(JsStr::from_slice(&s.units()[x as usize..y as usize])))
 }
 
 fn string_to_upper(vm: &mut Vm, t: Value, _a: &[Value], _n: Option<ObjId>) -> Res<Value> {
@@ -2784,7 +2784,7 @@ fn string_trim(vm: &mut Vm, t: Value, _a: &[Value], _n: Option<ObjId>) -> Res<Va
         vm.charge()?;
         b -= 1;
     }
-    Ok(Value::Str(JsStr::from_units(u[a..b].to_vec())))
+    Ok(Value::Str(JsStr::from_slice(&u[a..b])))
 }
 
 fn string_split(vm: &mut Vm, t: Value, args: &[Value], _n: Option<ObjId>) -> Res<Value> {
@@ -2803,20 +2803,20 @@ fn string_split(vm: &mut Vm, t: Value, args: &[Value], _n: Option<ObjId>) -> Res
     let u = s.units();
     if sep.is_empty() {
         for &c in u.iter().take(lim as usize) {
-            out.push(Value::Str(JsStr::from_units(vec![c])));
+            out.push(Value::Str(JsStr::from_slice(&[c])));
         }
         return Ok(Value::Obj(vm.new_array(out)));
     }
     let mut start = 0;
     while let Some(i) = find_units(u, sep.units(), start) {
         vm.charge()?;
-        out.push(Value::Str(JsStr::from_units(u[start..i].to_vec())));
+        out.push(Value::Str(JsStr::from_slice(&u[start..i])));
         if out.len() as u32 >= lim {
             return Ok(Value::Obj(vm.new_array(out)));
         }
         start = i + sep.len();
     }
-    out.push(Value::Str(JsStr::from_units(u[start..].to_vec())));
+    out.push(Value::Str(JsStr::from_slice(&u[start..])));
     Ok(Value::Obj(vm.new_array(out)))
 }
 

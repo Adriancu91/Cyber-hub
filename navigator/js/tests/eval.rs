@@ -416,3 +416,24 @@ fn regexp_search_skips_and_shortcuts() {
     assert_eq!(run("var r = /a/g; print(r.flags, 'aXa'.replace(r, 'b')); Object.defineProperty(RegExp.prototype, 'global', { get() { return false; } }); print('aXa'.replace(/a/g, 'b'))"), "g bXb\nbXa");
     assert_eq!(run("var r = /a/; r.exec = function () { return null; }; print(r.test('a'), /a/.test('a')); RegExp.prototype.exec = function () { return { 0: 'z' }; }; print(/q/.test('a'))"), "false true\ntrue");
 }
+
+#[test]
+fn texts_at_the_inline_edge() {
+    // Texts kept in the header (up to 19 units) and the longer ones must compare, hash and join the same way.
+    let src = r#"
+        var out = [];
+        for (var n = 15; n <= 26; n++) {
+            var a = 'x'.repeat(n), b = '', c = 'x'.repeat(n - 1) + 'x', d = ('x'.repeat(n) + 'yz').slice(0, n);
+            for (var i = 0; i < n; i++) b += 'x';
+            var o = {}; o[a] = n; var m = new Map([[b, n]]);
+            out.push(a === b && b === c && c === d && o[b] === n && o[c] === n && m.get(d) === n && a !== c + 'x' && (a + 'q').length === n + 1);
+        }
+        var u = 'ăîșțâ€😀'.repeat(3), v = 'ăîșțâ€😀' + 'ăîșțâ€😀' + 'ăîșțâ€😀';
+        out.push(u === v, u.length, v.slice(0, 2) === 'ăî', { [u]: 1 }[v]);
+        var big = 'ab'; for (var k = 0; k < 18; k++) big = big + big;
+        out.push(big.length, big.slice(-3), big === 'ab'.repeat(1 << 18), '12' + '3' in { 123: 1 }, [9, 8][('1')]);
+        print(out.join());
+    "#;
+    let yes = vec!["true"; 12].join(",");
+    assert_eq!(run(src), format!("{yes},true,24,true,1,524288,bab,true,true,8"));
+}

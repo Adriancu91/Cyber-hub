@@ -332,6 +332,11 @@ Model de urmat: `src/arbore.rs` (arborele de probă) și `examples/pagina.rs`.
 - Locurile din `@keyframes` pot fi scrise cu `calc()` (`calc(10%)`, `entry calc(10%)`).
 - `cyber_js` **nu s-a schimbat** în sesiunea asta.
 
+### Sesiunea 83 (28 dec 2026)
+- **Schimbat doar `cyber_js`** (`src/value.rs`: `StrData` cu `Body::Inline` / `Body::Heap`, `JsStr::from_slice`; `src/strings.rs`, `src/builtins.rs`, `src/regexp_builtins.rs`, `src/json.rs`, `src/vm.rs`, `src/compiler.rs`: textele făcute din bucăți ale altora, cu `from_slice`); `cyber_pagina` și `cyber_media` neschimbate. **De la gazdă: nimic.**
+- **Un text scurt (până la 19 litere) e o singură bucată de memorie:** literele stau chiar în capul lui; cele mai lungi rămân ca înainte. Capul are 48 de octeți (înainte 56, plus bucata literelor). Din JavaScript nu se vede nimic. Pe pagina cu multe lumi: −3,3 % instrucțiuni, 0,49 milioane de bucăți de memorie cerute mai puțin (din 3,59), pe ceas ~4 % mai repede.
+- **De știut pentru cine scrie cod în `cyber_js`:** un text e „în cap” dacă și numai dacă are cel mult 19 litere (egalitatea se bizuie pe asta); un text nou din bucata altuia se face cu `JsStr::from_slice(&u[a..b])`, nu cu `from_units(u[a..b].to_vec())`. Prin API-ul `Engine` nu se vede nimic.
+
 ### Sesiunea 82 (28 dec 2026)
 - **Schimbat doar `cyber_js`** (`src/object.rs`: `Closure` cu `extra` / `ClosureExtra`, `Kind::Function(Closure)` fără cutie, `Kind::Map` / `Set` / `WeakMap` / `WeakSet` în cutie, `Kind::Bound { args }` și `Kind::FinReg { cells }` în cutie, `Kind::ForIn { next: u32 }`, tipul `Privates` pentru `Object::private`, `bound_args`, `keep_bound_args`; `src/vm.rs`, `src/collections.rs`, `src/builtins.rs`, `src/disposable.rs`: locurile care le folosesc); `cyber_pagina` și `cyber_media` neschimbate. **De la gazdă: nimic.**
 - **Un obiect al motorului ocupă 104 octeți în loc de 184:** datele mari și rare (colecțiile `Map` / `Set`, câmpurile claselor, argumentele legate de `bind`, numele private `#x`) stau într-o bucată separată doar la obiectele care le au; datele unei funcții obișnuite stau direct în obiect (o bucată de memorie mai puțin la fiecare funcție nouă). Din JavaScript nu se vede nimic. Pe pagina cu multe lumi: −4,1 % instrucțiuni, 0,65 milioane de bucăți de memorie cerute mai puțin (din 4,24), pe ceas ~10 % mai repede.
