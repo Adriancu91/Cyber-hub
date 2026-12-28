@@ -1,6 +1,6 @@
 # Fișe de surse — text românesc scris de oameni, cu licență curată
 
-Sesiunea `e25-surse-ro`, 28 dec 2026 (18:08–19:20). Comanda C-216. Livrabilul din `SARCINA.md`.
+Sesiunea `e25-surse-ro`, 28 dec 2026 (18:08–19:04). Comanda C-216. Livrabilul din `SARCINA.md`.
 
 **Cum citești fișele.** „Citit de mine” = am deschis pagina azi, din această sesiune (adresa e scrisă). „Citit de
 `biblioteca`” = e deja în `biblioteca/CATALOG.md` sau `NU-SE-POATE.md`, nu l-am recitit. MĂSURAT = număr luat azi
