@@ -1,0 +1,52 @@
+# Rafturile „gata de folosit” pentru Kronos — lista de semnat de centru (C-216 (T) 2)
+
+Scris de sesiunea `biblioteca`, tura a treizeci și opta, 28 dec 2026, 18:25. **„Gata”** = fișa de verificare cu proba de 30
+trecută (≥ 27 / 30), hotărârea centrului (sau a lui Adrian) la întrebările raftului și sumele Laboratorului de pe TUF
+potrivite la octet cu rețeta. **Nu e „aprobat”**: ce intră în antrenare hotărăște Adrian, după filtrul lui Kronos față de
+examene. Coloana „propun” e propunerea mea; **centrul o semnează** (rândul de la sfârșit). Cuvintele: MĂSURAT pe TUF
+(bucăți despărțite de spații, ca în rețete). Datele stau pe TUF, în `~/biblioteca-kronos/`; în hub doar numerele.
+Atribuirile care stau lângă pachet: `ATRIBUIRI.md` (un rând pe raft, aceleași nume ca aici).
+
+## 1. Gata azi (15 rânduri)
+| # | raftul | limba | cuvinte | licența (citită în pagina sursei) | sumele (în hub) | propun |
+|---|---|---|---|---|---|---|
+| 1 | literatură veche RO (Wikisource) | ro | 15.510.960 | CC BY-SA 4.0; operele în domeniul public (autori morți de peste 70 de ani) | `laborator-tuf/biblioteca/wikisource-ro-20261201/raft.numaratori.json`; fișa `rafturi/wikisource-ro.md` | **intră** |
+| 2 | drept UE (traducere oficială), DGT-Acquis seria L, 2004–2011 | ro | 22.340.464 | cesiunea Comisiei, Decizia din 12 dec 2011 (JO L 330/39), cu sursa și data | `laborator-tuf/biblioteca/legi-ue-dgt-20261227/SUME.md` (7 / 7) | **intră**, raft separat, cu eticheta anului (Î57) |
+| 3 | legi istorice `ro` (Wikisource), 1848–2017 | ro | 65.844 | CC BY-SA 4.0; acte oficiale (Legea 8/1996 art. 9 lit. b) | `laborator-tuf/biblioteca/legi-istorice-20261201/SUME.md` (9 / 9) | **intră**, cu eticheta anului, „niciodată legea de azi” (Î58) |
+| 4 | Wikivoyage RO | ro | 107.382 | CC BY-SA 4.0 | `laborator-tuf/biblioteca/wikimedia-mic-20261201/rowikivoyage.*` | **intră** |
+| 5 | proverbe românești (Wikicitat) | ro | 1.145 de proverbe (cuvintele nenumărate, puține) | CC BY-SA 4.0 | `laborator-tuf/biblioteca/b2b3-20261224/proverbe_manifest.json` | **intră** |
+| 6 | folclorul lui Alecsandri (1866, Wikisource) | ro | 38.902 | CC BY-SA 4.0; text în domeniul public | `laborator-tuf/biblioteca/alecsandri-1866-20261201/SUME.md` | **intră** |
+| 7 | „știri vechi” (Wikiștiri RO) | ro | 108.032 | CC BY 2.5 (înainte de 25 sep 2005: domeniu public) | `laborator-tuf/biblioteca/wikimedia-mic-20261201/rowikinews.*` | **pus deoparte** — Î5: „nu intră implicit în niciun set” (fapte datate) |
+| 8 | Taskmaster-1, dialoguri scrise | en | 769.903 | CC BY 4.0 (README-ul autorilor) | `laborator-tuf/biblioteca/dialog-en/taskmaster-1/` | **intră** |
+| 9 | Taskmaster-3 | en | 1.703.515 | CC BY 4.0 | `laborator-tuf/biblioteca/dialog-en/taskmaster-3/` | **pus deoparte** — așa l-a pus Kronos („învață acum română”, `HOTARARI.md`); se poate lua la modelul mare, dacă vrea Kronos |
+| 10 | MultiWOZ 2.0, doar partea de antrenare | en | 1.362.213 | MIT (fișierul `LICENSE` al depozitului) | `laborator-tuf/biblioteca/dialog-en/multiwoz-2.0-numaratori.json` | **intră**, după ce `examene` confirmă că validarea și testul nu sunt examene ale lui Kronos (sunt afară, MW0) |
+| 11 | programare EN: SICP, documentația Go, 4 cărți Rust, Python 3.11.1 (cu P3), PostgreSQL 15.1 | en | 3.031.437 | CC BY-SA 4.0 / CC BY 4.0 / MIT sau Apache-2.0 / PSF v2 / licența PostgreSQL | `laborator-tuf/biblioteca/programare-en-python-p3/SUME.md` (+ M-59); fișa `rafturi/programare.md` §7 | **intră** |
+| 12 | raționament EN (vechi): 33 de cărți Gutenberg cu G13n, Boole (2), Rouse Ball, *forall x* | en | 2.822.025 | domeniu public; *forall x* CC BY 4.0 | `laborator-tuf/biblioteca/gutenberg-ratiune-g13n/SUME.md` (+ M-59) | **intră** |
+| 13 | științe și scris (en, vechi), Gutenberg treptele 6 + 7 (1.287 de cărți) | en | 83.384.904 | domeniu public (autori morți înainte de 1956) | `laborator-tuf/biblioteca/gutenberg-t6t7-20261227/SUME.md`; `texte.jsonl` `302bd597…dca9e` | **intră** |
+| 14 | manuale EN: M1 *Light and Matter* (Crowell) | en | 243.190 | CC BY-SA 3.0 (aceeași licență mai departe) | `laborator-tuf/biblioteca/manuale-en-text-20261228/m1.numaratori.json` | **intră** |
+| 15 | manuale EN: M2 *Lessons In Industrial Instrumentation* (Kuphaldt) | en | 618.971 | CC BY 4.0 | `laborator-tuf/biblioteca/manuale-en-text-20261228/m2.numaratori.json` | **intră** |
+
+(Rândurile 14 și 15 sunt un singur raft, „manuale EN”, cu două surse.)
+
+**Împreună (SOCOTIT din cifrele MĂSURATE de mai sus):** **132.107.742 de cuvinte** — română **38.171.584**, engleză
+**93.936.158**. **Ce propun să intre:** **130.296.195** — română **38.063.552**, engleză **92.232.643** (fără „știri vechi” și
+Taskmaster-3). Simbolurile Kronos le numără Laboratorul la pachet; câte treceri pe raft socotește Kronos (C-216).
+
+## 2. Pe drum (gata în zilele următoare, dacă trec sumele)
+| raftul | limba | cuvinte | ce lipsește | propun |
+|---|---|---|---|---|
+| **dezbateri UE (traducere oficială)**, Europarl v7, 2007–2011 | ro | **9.569.243** (MĂSURAT pe copia mea, aceleași sume ca rețeta) | doar aducerea și sumele Laboratorului (`retete/europarl-ro/RETETA.md` §5; 38 MB, câteva minute) — Î68 închisă, Adrian 17:45 „Adu dezbaterile din parlament” | **intră**, raft separat, cu anii; numele oamenilor obișnuiți rămân (170 de rânduri, 0,05 %, fișa §7) |
+| literatură pentru copii (Gutenberg, treapta 11, o felie) | en | ~130 mil. (SOCOTIT) | se aduce pe TUF (gata pe la miezul nopții), apoi verificarea mea §4 la sume | după §4 |
+
+Cu Europarl: română **≈47,6 mil.** de cuvinte „gata” (SOCOTIT).
+
+## 3. Nu sunt gata (și de ce) — nu intră
+- Biblia de la București (1688), 846.082 de cuvinte: hotărârea lui Adrian (Î51).
+- Discuțiile Wikipediei RO: aduse pe TUF, puse deoparte; raftul după 5 ianuarie (Î63).
+- Wikimanuale RO (23 / 30), Reference desk EN (18 / 30), `md` (Basarabia, 4 acte, în afara oricărui set), conversația în
+  română (parcată), PEP-urile Python: sub prag sau neterminate.
+- DGT-TM 2012: după 5 ianuarie (Î69).
+- Tot ce e în `NU-SE-POATE.md` (FuLG, Stack Exchange, portalul legislativ, Senatul, DCEP, EUbookshop…).
+
+## 4. Semnătura centrului
+- [ ] semnat de centru (data, ora, ce schimbă față de coloana „propun”): …
