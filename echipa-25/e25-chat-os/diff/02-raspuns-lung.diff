@@ -1,0 +1,260 @@
+diff --git a/user/src/bin/kronos.rs b/user/src/bin/kronos.rs
+index ba6d99b..44ba14e 100644
+--- a/user/src/bin/kronos.rs
++++ b/user/src/bin/kronos.rs
+@@ -43,6 +43,10 @@
+ //! at the end of the answer's first line; the exchange is appended to the history. The model only continues text (it
+ //! was not trained for conversation), and the program says so.
+ //!
++//! In the window the answer can be longer (hub `echipa-25/e25-chat-os`, diff 02): up to `--n` tokens (`ANSWER_N` = 128 when
++//! `--n` is not given) and `ANSWER_LINES` lines, to the first empty line or to a line that begins a new exchange; Esc stops
++//! it and keeps what was written. In the history the lines of an answer stay right under its `Raspuns:` line.
++//!
+ //! `--scoate` (hub `echipa-25/e25-chat-os`, diff 01): the whole conversation written to a new text file next to the
+ //! history, `<istoric>-scoasa-N.txt`: `Întrebare: …` / `Răspuns: …` pairs with an empty line between (the form read by
+ //! the hub's `compara_chat`). No model is loaded and the history is only read. In the window: Ctrl+S.
+@@ -403,6 +407,8 @@ struct Opts {
+     reference: Option<String>,
+     ids: Vec<u32>,
+     n: usize,
++    /// `--n` was written on the command line (the window's answer has its own default, `ANSWER_N`).
++    n_given: bool,
+     threads: Option<usize>,
+     /// `--fire-proiectie <n>` (P6-39): threads of the projection while generating (wins over the tuning file).
+     proj_threads: Option<usize>,
+@@ -501,6 +507,7 @@ fn parse_args() -> Result<Opts, String> {
+         reference: None,
+         ids: Vec::new(),
+         n: 32,
++        n_given: false,
+         threads: None,
+         proj_threads: None,
+         pieces: None,
+@@ -550,7 +557,10 @@ fn parse_args() -> Result<Opts, String> {
+                     o.ids.push(s.trim().parse().map_err(|_| alloc::format!("simbol gresit: `{}`", s))?);
+                 }
+             }
+-            "--n" => o.n = val()?.parse().map_err(|_| String::from("--n cere un numar"))?,
++            "--n" => {
++                o.n = val()?.parse().map_err(|_| String::from("--n cere un numar"))?;
++                o.n_given = true;
++            }
+             "--bucati" => o.pieces = Some(val()?.parse().map_err(|_| String::from("--bucati cere un numar"))?),
+             "--fire-proiectie" => o.proj_threads = Some(val()?.parse().map_err(|_| String::from("--fire-proiectie cere un numar"))?),
+             "--fire" => o.threads = Some(val()?.parse().map_err(|_| String::from("--fire cere un numar"))?),
+@@ -1241,20 +1251,58 @@ fn profile_report(m: &Model, passes: usize, total: u64, screen: u64, pick: u64,
+     }
+ }
+ 
+-/// The history's exchanges, oldest first: `(question, answer)` from `Intrebare: ...` / `Raspuns: ...` lines.
++/// The history's exchanges, oldest first: `(question, answer)` from `Intrebare: ...` / `Raspuns: ...` lines. The lines
++/// right under a `Raspuns:` line, up to the first empty one, are the rest of that answer (joined with `\n`).
+ fn history_turns(text: &str) -> Vec<(String, String)> {
+-    let mut turns = Vec::new();
++    let mut turns: Vec<(String, String)> = Vec::new();
+     let mut q: Option<String> = None;
++    let mut open = false; // the newest answer can still get lines
+     for line in text.lines() {
+         if let Some(x) = line.strip_prefix(ASK_Q) {
+             q = Some(x.trim().into());
++            open = false;
+         } else if let (Some(x), Some(qq)) = (line.strip_prefix(ASK_A), q.take()) {
+             turns.push((qq, String::from(x.trim())));
++            open = true;
++        } else if line.trim().is_empty() || line.starts_with(ASK_A) {
++            open = false;
++        } else if let (true, Some(last)) = (open, turns.last_mut()) {
++            last.1.push('\n');
++            last.1 += line.trim();
+         }
+     }
+     turns
+ }
+ 
++/// The answer inside what the model wrote after `Raspuns:`: its first line, then the lines under it up to `lines` in
++/// all, to the first empty line or to a line that begins a new exchange (the model goes on with `Intrebare:` by itself).
++/// Every line is trimmed. With `lines` = 1 this is the first line, as before.
++fn answer_text(raw: &str, lines: usize) -> String {
++    let mut kept: Vec<&str> = Vec::new();
++    for line in raw.trim_start().lines() {
++        let line = line.trim();
++        let new_exchange = line.starts_with(ASK_Q.trim_end()) || line.starts_with(ASK_A.trim_end());
++        if kept.len() == lines.max(1) || (!kept.is_empty() && (line.is_empty() || new_exchange)) {
++            break;
++        }
++        kept.push(line);
++    }
++    kept.join("\n")
++}
++
++/// True once nothing the model writes next would be kept by `answer_text`: `lines` lines are closed, or an empty line
++/// or the beginning of a new exchange came after the first line. With `lines` = 1: at the first end of line, as before.
++fn answer_ended(raw: &str, lines: usize) -> bool {
++    let parts: Vec<&str> = raw.trim_start().split('\n').collect();
++    if parts.len() > lines.max(1) {
++        return true;
++    }
++    parts.iter().enumerate().skip(1).any(|(i, p)| {
++        let p = p.trim();
++        (p.is_empty() && i + 1 < parts.len()) || p.starts_with(ASK_Q.trim_end()) || p.starts_with(ASK_A.trim_end())
++    })
++}
++
+ /// The conversation as text for people: one `Întrebare: …` / `Răspuns: …` pair per exchange, an empty line between
+ /// pairs (the form the hub's `compara_chat` reads). An empty answer is written as `Răspuns:` alone.
+ fn export_text(turns: &[(String, String)]) -> String {
+@@ -1347,6 +1395,8 @@ struct Answer {
+     tokens: usize,
+     ms: u64,
+     save_error: Option<String>,
++    /// `tick` asked for the end (Esc in the window): the answer is what was written until then.
++    stopped: bool,
+ }
+ 
+ /// The whole text of a file, or empty (the history: read at every question, so not through `read_all`'s mapping).
+@@ -1374,8 +1424,9 @@ fn read_text(path: &str) -> String {
+ }
+ 
+ /// Asks the model one question: the prompt = the latest exchanges of the history that fit + the question; greedy until
+-/// the end of the answer's first line; the exchange is appended to the history.
+-fn answer_one(m: &mut Model, tok: &Tokenizer, hist: &str, q: &str, n: usize, context: usize) -> Result<Answer, String> {
++/// the end of the answer (`answer_ended`: at most `lines` lines) or `n` tokens; the exchange is appended to the history.
++/// `tick` is called after every token with their number; `true` = stop here (what was written is the answer).
++fn answer_one(m: &mut Model, tok: &Tokenizer, hist: &str, q: &str, n: usize, context: usize, lines: usize, tick: &mut dyn FnMut(usize) -> bool) -> Result<Answer, String> {
+     let old = read_text(hist);
+     let turns = history_turns(&old);
+     let (prompt, used) = ask_prompt(tok, &turns, q, context);
+@@ -1388,13 +1439,18 @@ fn answer_one(m: &mut Model, tok: &Tokenizer, hist: &str, q: &str, n: usize, con
+     let t0 = now_ms();
+     let mut logits = m.forward(&ids, false).map_err(|e| alloc::format!("{}", e))?;
+     let mut out: Vec<u32> = Vec::new();
++    let mut stopped = false;
+     while out.len() < budget {
+         let next = kgr::argmax(&logits);
+         if tok.is_special(next) {
+             break;
+         }
+         out.push(next);
+-        if out.len() == budget || tok.decode(&out).trim_start().contains('\n') {
++        if out.len() == budget || answer_ended(&tok.decode(&out), lines) {
++            break;
++        }
++        if tick(out.len()) {
++            stopped = true;
+             break;
+         }
+         logits = match m.forward(&[next], false) {
+@@ -1405,11 +1461,11 @@ fn answer_one(m: &mut Model, tok: &Tokenizer, hist: &str, q: &str, n: usize, con
+             }
+         };
+     }
+-    let text = String::from(tok.decode(&out).trim_start().lines().next().unwrap_or("").trim());
++    let text = answer_text(&tok.decode(&out), lines);
+     let ms = now_ms() - t0;
+     let all = old + &alloc::format!("{}{}\n{}{}\n\n", ASK_Q, q, ASK_A, text);
+     let save_error = save(hist, all.as_bytes()).err();
+-    Ok(Answer { text, used, tokens: out.len(), ms, save_error })
++    Ok(Answer { text, used, tokens: out.len(), ms, save_error, stopped })
+ }
+ 
+ /// `--conversatie` (P6-65, C-87 item 3): questions typed one after another, the model loaded once; each answer sees the
+@@ -1424,7 +1480,7 @@ fn conversation(m: &mut Model, tok: &Tokenizer, hist: &str, n: usize, context: u
+         if q.is_empty() || q.eq_ignore_ascii_case("gata") {
+             break;
+         }
+-        match answer_one(m, tok, hist, &q, n, context) {
++        match answer_one(m, tok, hist, &q, n, context, 1, &mut |_| false) {
+             Ok(a) => {
+                 println!("Kronos: {}", a.text);
+                 println!("kronos: ({} schimburi din istoric, {} simboluri, {} ms)", a.used, a.tokens, a.ms);
+@@ -1554,8 +1610,11 @@ mod chat_win {
+                     rows.push((true, l));
+                 }
+                 rows.push((true, String::new())); // marks the end of a bubble
+-                for l in wrap(if a.is_empty() { "(fara raspuns)" } else { a }, CHARS) {
+-                    rows.push((false, l));
++                let shown: &str = if a.is_empty() { "(fara raspuns)" } else { a };
++                for part in shown.lines() {
++                    for l in wrap(part, CHARS) {
++                        rows.push((false, l));
++                    }
+                 }
+                 rows.push((false, String::new()));
+             }
+@@ -1606,6 +1665,13 @@ mod chat_win {
+             win.present_all(c);
+         }
+ 
++        /// Only the status row: while an answer is being written (`draw` reads the whole history from the disk).
++        pub fn draw_status(&self, c: &mut Canvas, win: &Window) {
++            c.fill(0, BTN_Y, CLEAR.0, BTN_H, BG);
++            c.text(16, BTN_Y + 4, &self.status, DIM, 1);
++            win.present_all(c);
++        }
++
+         /// The second press of "Sterge conversatia": the history goes aside.
+         pub fn clear(&mut self) {
+             self.asking = false;
+@@ -1674,13 +1740,35 @@ mod chat_win {
+                     chat.busy = true;
+                     chat.status = String::from("Kronos se gandeste...");
+                     chat.draw(&mut c, &win);
+-                    match answer_one(m, tok, hist, &q, n, context) {
++                    // Between tokens: Esc (or the window closed) stops the answer; anything else typed meanwhile is
++                    // dropped, so an impatient Enter does not start a second question. The status row counts the tokens.
++                    let mut tick = |count: usize| {
++                        let mut stop = false;
++                        loop {
++                            match win.wait_event_for(1) {
++                                Ok(Some(Event::Key('\u{1b}'))) | Err(()) => stop = true,
++                                Ok(Some(_)) => {}
++                                Ok(None) => break,
++                            }
++                            if stop {
++                                break;
++                            }
++                        }
++                        if !stop && count % 4 == 0 {
++                            chat.status = alloc::format!("Kronos scrie... {} simboluri (Esc: opreste)", count);
++                            chat.draw_status(&mut c, &win);
++                        }
++                        stop
++                    };
++                    let answer = answer_one(m, tok, hist, &q, n, context, ANSWER_LINES, &mut tick);
++                    match answer {
+                         Ok(a) => {
+-                            println!("kronos: fereastra: Kronos: {}", a.text);
++                            println!("kronos: fereastra: Kronos: {}", a.text.replace('\n', " / "));
+                             chat.input.clear();
+-                            chat.status = match a.save_error {
+-                                Some(e) => alloc::format!("istoricul NU s-a salvat: {}", e),
+-                                None => alloc::format!("{} simboluri in {} ms ({} schimburi vechi in prompt)", a.tokens, a.ms, a.used),
++                            chat.status = match (a.save_error, a.stopped) {
++                                (Some(e), _) => alloc::format!("istoricul NU s-a salvat: {}", e),
++                                (None, true) => alloc::format!("oprit din Esc dupa {} simboluri; ce a scris ramane", a.tokens),
++                                (None, false) => alloc::format!("{} simboluri in {} ms ({} schimburi vechi in prompt)", a.tokens, a.ms, a.used),
+                             };
+                         }
+                         Err(e) => chat.status = e,
+@@ -1731,6 +1819,12 @@ const ASK_A: &str = "Raspuns: ";
+ const OUT_Q: &str = "Întrebare: ";
+ const OUT_A: &str = "Răspuns: ";
+ const OUT_MAX: usize = 10_000;
++/// The window's answer when `--n` is not given: 128 tokens = four times the old 32. Why 128: about 2 s on the
++/// processor at the ~73 tokens/s of the hub's measurement for #513 (a CALCULATION, not measured in the window), and
++/// about 450 characters = ~10 bubble lines of 46, under the 15 that fit in the window.
++const ANSWER_N: usize = 128;
++/// The window's answer: at most this many lines of the model's text (each can wrap into several bubble lines).
++const ANSWER_LINES: usize = 8;
+ 
+ // ---- P6-148 (C-158 point 10, C-161 point 5): Kronos's exam in the OS, on the CPU --------------------------------
+ //
+@@ -2699,7 +2793,7 @@ fn run(held: &mut Held) -> i64 {
+     }
+     if let (Some((win, canvas)), Some(tok)) = (held.chat.take(), &tok) {
+         let hist = o.history.clone().unwrap_or_else(|| alloc::format!("{}/conversatie.txt", dir));
+-        let code = chat_win::run(win, canvas, &mut m, tok, &hist, o.n, c.context, known.map(|k| k.name).unwrap_or("model necunoscut"));
++        let code = chat_win::run(win, canvas, &mut m, tok, &hist, if o.n_given { o.n } else { ANSWER_N }, c.context, known.map(|k| k.name).unwrap_or("model necunoscut"));
+         kgr::stop_pool();
+         return code;
+     }

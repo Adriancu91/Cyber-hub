@@ -43,3 +43,51 @@ cod de iesire: 0
     {"nr_original": 1, "fel": "lasata", "nr_indreptat": 1, "intrebare_usor_schimbata": false, "cuvinte_vechi": 0, "cuvinte_noi": 0, "pastrate": 0, "scoase": 0, "adaugate": 0},
     {"nr_original": 2, "fel": "lasata", "nr_indreptat": 2, "intrebare_usor_schimbata": false, "cuvinte_vechi": 0, "cuvinte_noi": 0, "pastrate": 0, "scoase": 0, "adaugate": 0},
     {"nr_original": 3, "fel": "lasata", "nr_indreptat": 3, "intrebare_usor_schimbata": false, "cuvinte_vechi": 0, "cuvinte_noi": 0, "pastrate": 0, "scoase": 0, "adaugate": 0}
+
+==================================================================================================================
+DOVADA — diff 02 (raspunsul mai lung, pe mai multe randuri, cu oprire din tasta). SIMULARE pe procesor + construire; fara model, fara fereastra, nimic in OS / QEMU / pe placa.
+Data: 2026-12-28 19:37 (Bucuresti). OS: cyber-universe main e34476c + diff 01; un singur fisier schimbat: user/src/bin/kronos.rs.
+
+== 1. git apply pe o copie curata, in ordine ==
+01 apoi 02 pe e34476c: se aplica; fisierul rezultat e cel construit (cmp)
+
+== 2. construirea: cd user && cargo build --release --bin kronos (rustc 1.103.0-nightly (69d1f356e 2026-12-27)) ==
+cod de iesire: 0
+    Finished `release` profile [optimized] target(s) in 8.41s
+avertismente: 0
+
+== 3. proba pe procesor: python3 proba/ia-functiile.py <OS>/user/src/bin/kronos.rs luat.rs history_turns answer_text answer_ended export_text && rustc -O --edition 2021 t_raspuns.rs && ./t_raspuns ==
+TRECE 1. cu 1 rand: la fel ca vechiul cod — 118 inceputuri de text comparate pe 6 texte
+TRECE 2. 3 randuri + linie goala: 3 pastrate, oprire la linia goala — "Unu, primul rând.\nDoi.\nTrei, ultimul.", oprit dupa 44 caractere din 75
+TRECE 3. modelul continua cu `Intrebare:`: taiat inaintea ei, generarea oprita — "Da, așa e.", oprit la " Da, așa e.\nIntrebare:"
+TRECE 4. limita de 8 randuri: al 9-lea nu intra — 8 randuri pastrate, oprit dupa 72 caractere din 111
+TRECE 5. istoricul pe mai multe randuri: scris -> citit la fel; istoricul vechi ca inainte — 4 perechi citite inapoi; istoricul vechi: 2 perechi
+---- fisierul scos (cazul 6) ----
+Întrebare: Ce e un râu?
+Răspuns: O apă care curge.
+Pornește din munte.
+Ajunge la mare.
+---- sfarsit ----
+TRECE 6. fisierul scos: randurile de continuare sub `Răspuns:` — 92 octeti
+TOATE TREC
+cod de iesire: 0
+
+== 4. fisierul scos din cazul 6 (raspuns pe 3 randuri), dat uneltei compara_chat ca original si ca indreptat ==
+compara_chat: lăsate 1, îndreptate 0, scoase 0, adăugate 0; rata greșelilor 0 / 1 = 0 la mie; raportul: cc6/raport.txt
+cod de iesire: 0
+  "original": {"sha256": "8f111a59eceb0686ab5f54896ade775d77872fac6a2c1b13b2b7cf9bb1cea310", "octeti": 92, "perechi": 1, "discutii": 1, "randuri_in_afara_perechilor": 0, "raspunsuri_fara_intrebare": 0},
+  "lasate": 1,
+raspunsul citit de unealta (text inventat de proba): "raspuns":"O apă care curge. Pornește din munte. Ajunge la mare."}
+
+== 5. proba diff-ului 01 rulata din nou pe fisierul cu 01 + 02 (history_turns s-a schimbat) ==
+TRECE 1. 3 schimburi -> 3 perechi, o linie goala intre ele — Ok(("/usb/kronos/conversatie-scoasa-1.txt", 3)); 207 octeti scrisi, 207 asteptati
+TRECE 2. istoricul la octet acelasi; fisierul nou sincronizat — istoric 202 octeti; sync: ["/usb/kronos/conversatie-scoasa-1.txt"]
+TRECE 3. a doua scoatere: fisier nou, primul neatins — Ok(("/usb/kronos/conversatie-scoasa-2.txt", 3)); fisiere: ["/usb/kronos/conversatie-scoasa-1.txt", "/usb/kronos/conversatie-scoasa-2.txt", "/usb/kronos/conversatie.txt"]
+TRECE 4. disc plin la scriere: eroare spusa, istoricul neatins — Err("/usb/kronos/conversatie-scoasa-1.txt: scriere incompleta (40 din 207 octeti)"); in fisierul nou: 40 octeti
+TRECE 5. stat cu alta eroare: oprire, fara bucla, nimic creat — Err("/usb/kronos/conversatie-scoasa-1.txt: eroare de citire"); 2 apeluri stat
+TRECE 6. istoric lipsa sau fara perechi: nimic de scos, niciun fisier — Err("nimic de scos: /usb/kronos/conversatie.txt nu are nicio pereche intrebare / raspuns") / Err("nimic de scos: /usb/kronos/conversatie.txt nu are nicio pereche intrebare / raspuns")
+TRECE 7. raspuns gol: `Răspuns:` fara spatiu la capat — "Întrebare: Si acum?\nRăspuns:\n\nÎntrebare: Dar asa?\nRăspuns: Da.\n"
+TRECE 8. citit dupa FORMA.md: aceleasi perechi ca in istoric — 3 perechi citite inapoi
+TRECE 9. toate numele luate: se opreste cu eroare — Err("sunt deja 10000 fisiere /usb/kronos/conversatie-scoasa-N.txt; muta-le sau sterge din ele")
+TOATE TREC
+cod de iesire: 0
