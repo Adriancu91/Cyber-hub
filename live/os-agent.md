@@ -1,15 +1,15 @@
 # Agentul de bord — starea live (Cyber Universe OS)
 
-**Actualizat:** 2026-12-28 04:18 (ceasul OS-ului) · tura 5 · fara abateri noi
+**Actualizat:** 2026-12-28 04:20 (ceasul OS-ului) · tura 6 · fara abateri noi
 
-## Rezumatul lui Claude (2026-12-28 04:09; urmatorul la abatere sau la ~10 min)
-Calculatorul a pornit acum 40 de secunde. Ruleaza lista automata, pasul 2 din 3: un test pe placa video de 26.000 de pasi. Jurnalul nu arata inca progres, viteza sau pierderi.
+## Rezumatul lui Claude (2026-12-28 04:20, acum)
+**Acum ruleaza:** lista automata, testul 2 din 3 (test pe placa video, 26.000 de pasi planificati, lot 6). Raportul se scrie in /usb/auto/raport-20261228-0408.txt.
 
-Memoria e aproape toata libera: circa 130.700 MiB liberi, iar sistemul foloseste doar circa 57 MiB. Temperatura nu apare in date.
+**Cifre:** pornit de circa 11 minute. Pasii facuti, viteza, pierderile si temperatura nu apar inca in date. Memorie: libera aprox. 120 GiB, folosita aprox. 7,4 GiB. Reteaua merge la 100 Mb/s.
 
-Reteaua merge (100 Mb/s, adresa primita automat), iar discurile si stick-ul USB sunt montate. Oprirea de urgenta e activa.
+**Jurnal:** doar mesaje normale de la placa video, care repeta acelasi ciclu de comenzi. Nu apar erori sau avertismente. Ultimul rand e de la secunda 617,8, deci de aproape un minut nu s-a mai scris nimic nou.
 
-Nu apar erori sau avertismente. Doua lucruri minore: placa de retea a raportat ca un semnal de initializare nu a venit, dar legatura functioneaza, iar cititorul de carduri e gol, ceea ce nu e o eroare.
+**Abateri:** niciuna vizibila. Testul 2/3 nu e terminat, iar testul 3 urmeaza.
 
 ## Abateri noi
 - niciuna
@@ -17,17 +17,17 @@ Nu apar erori sau avertismente. Doua lucruri minore: placa de retea a raportat c
 ## Cifrele brute (la fiecare 2 min, fara Claude)
 ```
 $ uptime
-pornit de 549.09 s
+pornit de 672.07 s
 $ mem
-memorie: libera 123157 MiB, folosita 7768428 KiB (heap 302672 / 7335764 KiB)
+memorie: libera 123157 MiB, folosita 7768428 KiB (heap 3264828 / 7335764 KiB)
 $ lucrare stare
 lucrarile din /usb/lucrari:
   niciuna (fisele: <nume>.txt; vezi docs/LUCRARI.md)
 $ net
   I219-LM  MAC xx:xx:xx:xx:xx:xx
-  pachete trimise 683, primite 879
+  pachete trimise 778, primite 1022
   legatura: da, 100 Mb/s, full duplex; PHY 015400a6 (BMSR 796d); bloc DMA 0x23b0000
-  registre: CTRL 00100240, STATUS 40080443, CTRL_EXT 815a1027, EXTCNF_CTRL 002c0089, PHY_CTRL 0004000c, FWSM 60000040, FEXTNVM 08430a02, FEXTNVM4 20000007, RCTL 04008002, TCTL 000400fa, RDBAL 023b0000, RDBAH 00000000, RDH 0000000f, RDT 0000000e, TDH 0000000b, TDT 0000000b (pasii de pornire: log e1000)
+  registre: CTRL 00100240, STATUS 40080443, CTRL_EXT 815a1027, EXTCNF_CTRL 002c0089, PHY_CTRL 0004000c, FWSM 60000040, FEXTNVM 08430a02, FEXTNVM4 20000007, RCTL 04008002, TCTL 000400fa, RDBAL 023b0000, RDBAH 00000000, RDH 0000001e, RDT 0000001d, TDH 0000000a, TDT 0000000a (pasii de pornire: log e1000)
   IPv4 x.x.x.x  masca x.x.x.x  ruta x.x.x.x  DNS x.x.x.x
 $ lista automata
 in lucru (/usb/auto/raport-20261228-0408.txt); ultimul rand pornit: [2/3] test-placa --baza --pas-q8-adunare-2 --viteza-513 --lot-513 6 --pasi-513 26000 --punct-513 2000 --rata-kronos --start-pachet --adunare-loturi-4 --ferestre-pachet --faza-bucati --zone-comune --greutati-o-data --mareste-16 --fara-zone-moarte --p-impaturit --garda-scara --garda-creste 250
@@ -35,11 +35,11 @@ in lucru (/usb/auto/raport-20261228-0408.txt); ultimul rand pornit: [2/3] test-p
 
 ## Ultimele randuri importante din jurnal
 ```
-[ 549.390] INFO  gpu: jurnal: valoare kd motivele incetinirii (masca; 0x20/0x40 = termic) = 0x00000000
-[ 549.390] INFO  gpu: jurnal: valoare kd puterea medie a placii (mW) = 0x0003c03c
-[ 549.390] INFO  gpu: jurnal: valoare kd limita de putere impusa (mW) = 0x00046cd0
-[ 549.390] INFO  gpu: jurnal: valoare kd sectiuni citite (biti: 0 ceasuri, 1 motive, 2 incarcare, 3 stare, 4 temperatura, 5 putere medie, 6 limita) = 0x0000007f
-[ 549.390] INFO  gpu: jurnal: valoare kd sectiuni ocupate dupa 10 incercari (aceiasi biti) = 0x00000000
+[ 617.830] INFO  gpu: jurnal: bar0 w 0xbb0090: 0x00000000 <- 0x00000001 => 0x00000000
+[ 617.830] INFO  gpu: jurnal: nota: C-55 gpu lant: fereastra cu Adrian (P6-42)
+[ 617.830] INFO  gpu: jurnal: bar0 w 0x001700: 0x0001fff0 <- 0x00001b33 => 0x00001b33
+[ 617.830] INFO  gpu: jurnal: bar0 w 0x001700: 0x00001b33 <- 0x0000101f => 0x0000101f
+[ 617.830] INFO  gpu: jurnal: bar0 w 0x001700: 0x0000101f <- 0x0001fff0 => 0x0001fff0
 ```
 
 ## Puntea Claude (ultimele randuri din /disk/raport/punte.txt, fara continut)
