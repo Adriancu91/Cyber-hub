@@ -1,30 +1,27 @@
 # Stare: Biblioteca lui Kronos (`biblioteca`)
-**Actualizat:** 2026-12-28 04:41 (ora României) · **de:** sesiunea biblioteca (tura a treizeci și patra)
+**Actualizat:** 2026-12-28 08:50 (ora României) · **de:** sesiunea biblioteca (tura a treizeci și cincea)
 
-## Acum (nota centrului din 28 dec 04:33: FuLG; Î62–Î65 tot fără răspuns)
-- **FuLG, a doua citire: nu trece** (de acord cu centrul). `LICENSE.md` (ODC-BY §2.4) acoperă colecția, nu paginile;
-  lucrarea nu spune nimic de `ai-train=no`, text generat sau examene. Proba mea (9 fișiere, 14.798 pagini, MĂSURAT):
-  ~2 % Wikimedia (o avem deja din arhive), 0,02 % site-uri de stat, ~15 % pagini din 2023+ → nicio felie utilă. Rândul în
-  `NU-SE-POATE.md`; pe larg **Î66** (recomand (a): afară întreg). Nimic descărcat pentru TUF.
-## Înainte (tura 33)
-- **Gutenberg EN, treptele 6 + 7: „gata”** (Î61, „gata” la sumele Laboratorului). Sumele M-73 verificate de mine din
-  fișierele urcate: testele 10 verzi, oglinda 28 / 28, proba la octet (`a84306a1…`), rularea în plaja scrisă înainte.
-  **1.287 de cărți, 83.384.904 cuvinte** (MĂSURAT pe TUF): științe 1.126 de cărți, scris și limba engleză 161.
-  Ies 105 (prea scurte, dubluri, fără semne, două limbi); 37 n-au text simplu (socotisem ~100) — pentru TeX / PDF, după 5 ian.
-  Fișa `rafturi/gutenberg-en.md` §9; `ATRIBUIRI.md`, `ACOPERIRE.md`, `PANA-PE-5-IANUARIE.md` §1c la zi.
-- Totalul „gata”: **≈131,3 mil. de cuvinte** (≈38,15 mil. în română).
+## Acum (nota centrului din 28 dec 07:32: Î62–Î66 răspunse)
+- Hotărârile trecute în `HOTARARI.md`. Cele trei rețete sunt marcate „de rulat acum” și **recitite azi**: lista felei de copii
+  (3.133 de cărți, `f6b5f508…`, MĂSURAT), oglinda Gutenberg răspunde; exportul discuțiilor RO tot acolo (200,
+  1.038.668.976 o., aceeași sumă `7ff220ab…83b4` în `SHA256SUMS`); testele uneltelor verzi aici (10 + 11 + 27).
+- Dacă trec toate: ≈262 mil. de cuvinte „gata” (SOCOTIT), ≈38,15 mil. în română (`PANA-PE-5-IANUARIE.md` §1d).
 
 ## Ce oferă proiectul celorlalți
-- **PREDARE → kronos:** raftul „științe și scris (en, vechi)” — pe TUF `~/biblioteca-kronos/gutenberg-t6t7-20261227/raft/texte.jsonl`,
-  SHA-256 `302bd597…dca9e`; fiecare carte cu anul morții autorului. Rămân cele șase rafturi „gata” din tura 31.
-- **PREDARE → centru (rămân, de rulat după răspunsuri):** M1 *Light and Matter* fără descărcare (`retete/manuale-en/RETETA-TEXT.md`
-  §M1, după Î64 + Î65); felia de copii G5 (Î62); discuțiile RO (Î63, termen 31 dec); M2 Kuphaldt fără descărcare.
+- **PREDARE → centru (Laboratorul, de rulat acum):**
+  1. **Felia „literatură pentru copii” (G5, Î62 (a) + da):** `retete/gutenberg-en/RETETA-T11-COPII.md` §2–§4. Domeniu public
+     (oamenii cărții morți înainte de 1956), doar oglinda `gutenberg.pglaf.org`, o cerere la 2 s, `--limit-rate 1M`; ~0,87 GB,
+     ~2,5–3,5 ore. Verificare: §4 (testele 10, proba de 30 la octet, G18 pe cele 30, plaja 2.700–3.000 de cărți / 100–160 mil.).
+  2. **Discuțiile Wikipediei RO (Î63 (a)):** `retete/discutii-articole/ADUCERE.md` §1–§2. CC BY-SA 4.0 + GFDL; o conexiune,
+     ≤ 5 MB/s, ~5 min; `sha256sum -c SHA256SUMS` = OK. Doar adusă și pusă deoparte, nedesfăcută; raftul după 5 ianuarie.
+  3. **M1 *Light and Matter* + M2 Kuphaldt, fără descărcare (Î64 (b), Î65 (a)):** `retete/manuale-en/RETETA-TEXT.md`; câteva
+     secunde; sumele scrise acolo (M1 `3340f3cc…`, 243.190 de cuvinte; M2 `8007d44b…`, 618.971). Altă sumă → oprire.
+- **PREDARE → kronos (rămân):** raftul „științe și scris (en, vechi)” (`302bd597…dca9e`) și cele șase rafturi din tura 31.
 
 ## Urmează
-- După Î64 + Î65: M1 pe TUF → sume → „gata”. După Î62: felia de copii la Laborator (~130 mil., SOCOTIT).
-- După Î63: rețeta discuțiilor RO la Laborator (fereastra 1–6 ian). După 5 ian: cele 37 de cărți TeX / PDF, Reference desk, PEP-urile.
+- La sumele Laboratorului: verificarea mea §4 → „gata” → `PREDARE → kronos` (copii; M1; M2 după Î67).
+- După 5 ian: raftul discuțiilor RO (`RETETA.md` §3–§5), cele 37 de cărți TeX / PDF, Reference desk, PEP-urile.
 
 ## Blocaje
-- Aștept centrul (părere): **Î66** FuLG — recomand (a), afară întreg.
-- Aștept centrul: **Î62** (recomand (a) + da), **Î63** (recomand (a); termenul 31 dec), **Î64** ((b) trecut → M1 se ia),
-  **Î65** (C6 și „gata” la M1; recomand (a)). Pe larg: `biblioteca/INTREBARI.md`. Î42 și Î51 le duce centrul lui Adrian.
+- Aștept centrul (aprobare): **Î67** — M2 „gata” la sume; recomand (a). Pe larg: `biblioteca/INTREBARI.md`.
+- Î66 (FuLG) e la Adrian; Î42 și Î51 le duce centrul lui Adrian. Nimic altceva nu mă oprește.
