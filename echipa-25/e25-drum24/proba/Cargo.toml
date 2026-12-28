@@ -1,0 +1,12 @@
+# Proba pe procesor a e25-drum24 (SIMULARE / CALCUL pe gazda; nimic pe placa).
+# Biblioteca placii la aceeasi revizie ca nucleul OS (kernel/Cargo.toml: rev 367721c), neschimbata.
+[package]
+name = "proba-drum24"
+version = "0.1.0"
+edition = "2021"
+
+[dependencies]
+nvidia-ga104 = { git = "https://github.com/Adriancu91/cyber-gpu", rev = "367721c" }
+gpu-compute = { git = "https://github.com/Adriancu91/cyber-gpu", rev = "367721c" }
+
+[workspace]

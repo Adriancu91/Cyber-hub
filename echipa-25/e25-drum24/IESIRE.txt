@@ -1,0 +1,98 @@
+== A. Lista formelor: azi fata de propus (E 768, 12 capete, context 512) ==
+  straturi | azi            | propus, rand obisnuit | propus, rand-proba
+         1 | REFUZAT        | REFUZAT               | REFUZAT
+         8 | REFUZAT        | REFUZAT               | REFUZAT
+        12 | primit (12)    | primit (12)           | primit (12)
+        16 | primit (16)    | primit (16)           | primit (16)
+        20 | REFUZAT        | REFUZAT               | primit (20)
+        24 | REFUZAT        | REFUZAT               | primit (24)
+        28 | REFUZAT        | REFUZAT               | REFUZAT
+        32 | REFUZAT        | REFUZAT               | REFUZAT
+  `--straturi 24 --capete 8`: azi REFUZAT, propus obisnuit REFUZAT, propus proba REFUZAT
+  [DA] `--straturi 24 --capete 8` refuzat si pe un rand-proba
+  `--straturi 24 --context 256`: azi REFUZAT, propus obisnuit REFUZAT, propus proba REFUZAT
+  [DA] `--straturi 24 --context 256` refuzat si pe un rand-proba
+  `--straturi 20 --n-emb 1024`: azi REFUZAT, propus obisnuit REFUZAT, propus proba REFUZAT
+  [DA] `--straturi 20 --n-emb 1024` refuzat si pe un rand-proba
+  `--capete 8`: azi REFUZAT, propus obisnuit REFUZAT, propus proba REFUZAT
+  [DA] `--capete 8` refuzat si pe un rand-proba
+  `--context 256`: azi REFUZAT, propus obisnuit REFUZAT, propus proba REFUZAT
+  [DA] `--context 256` refuzat si pe un rand-proba
+  [DA] A1: pe un rand care NU e proba, raspunsul propus = raspunsul de azi la toate formele (Ok la fel, textul refuzului octet cu octet)
+  [DA] A2: pe un rand-proba 20 si 24 de straturi sunt primite
+  [DA] A3: pe un rand-proba 12 si 16 raman primite
+  [DA] A4: 28 si 32 de straturi refuzate si pe un rand-proba
+  [DA] A5: fara proba 20 si 24 refuzate
+  textul de azi la 24 de straturi : modelul retetei are 24 straturi; pe placa doar 12 sau 16 (peste 16 x 768 cere „da”-ul lui Adrian, C-205)
+  propus, rand obisnuit, 24       : modelul retetei are 24 straturi; pe placa doar 12 sau 16 (peste 16 x 768 cere „da”-ul lui Adrian, C-205)
+  propus, rand-proba, 28          : modelul retetei are 28 straturi; pe placa doar 12 sau 16 (peste 16 x 768 cere „da”-ul lui Adrian, C-205); intr-o proba si 20 sau 24 (C-216)
+  testul nou din diff: Ok("forma din reteta pe un rand-proba (C-216, SIMULARE): in proba 12, 16, 20, 24 straturi primite, 28 si 32 refuzate; fara proba 20, 24 si 28 refuzate cu textul vechi; alte capete, alt context refuzate si in proba: MERGE")
+  [DA] A6: testul nou din diff (`recipe_arch_513_probe_self_test`) spune MERGE
+
+== B. Regula probei si locul punctului (pe placa) ==
+  pasii randului | proba? | 24 de straturi | punctul scris in
+  (fara --pasi-513) | nu     | REFUZAT        | - (nimic: randul nu ruleaza)
+              10 | da     | primit         | /disk/antrenare/punct-513/punct-proba.ck
+            4000 | da     | primit         | /disk/antrenare/punct-513/punct-proba.ck
+           26000 | da     | primit         | /disk/antrenare/punct-513/punct-proba.ck
+           26001 | nu     | REFUZAT        | - (nimic: randul nu ruleaza)
+          170000 | nu     | REFUZAT        | - (nimic: randul nu ruleaza)
+          600000 | nu     | REFUZAT        | - (nimic: randul nu ruleaza)
+  [DA] B1: de cate ori 24 de straturi e primit, randul e proba si punctul e punct-proba.ck (niciodata punct.ck)
+  [DA] B2: la 26 001 de pasi (primul rand care nu mai e proba) 24 de straturi e refuzat
+
+== C. Lotul 3 x 8 pe forma mare (CALCUL cu biblioteca 367721c; liber MASURAT 7474 MiB) ==
+  C1. Verificarea `--lot-513` (gpu_i14.rs r. 15574-15585): arena planului + zona lansarilor + rezerva 256 MiB <= liberul
+      straturi | lot x T   | arena MiB | zona KiB | incape?
+            16 |  6 x 128  |      2713 |     1440 | incap
+            16 |  6 x 512  |      5986 |     1440 | incap
+            20 |  6 x 512  |      7283 |     1792 | NU INCAPE -> azi: revine la lotul vechi 2
+            20 |  3 x 128  |      2835 |     1792 | incap
+            20 |  3 x 512  |      4822 |     1792 | incap
+            24 |  6 x 512  |      8580 |     2140 | NU INCAPE -> azi: revine la lotul vechi 2
+            24 |  3 x 128  |      3348 |     2140 | incap
+            24 |  3 x 512  |      5687 |     2140 | incap
+  [DA] C1: la 24 x 768 lotul 3 trece verificarea `--lot-513` pe ambele faze (T 128 si T 512)
+  C2. Poarta (gpu_i14.rs r. 16349-16436): model_mare::budget(arch(L), lot, adunari, zone comune) - R-3 - R-8, preflight, may_start
+      forma, lotul        | budget MiB | R-3 | R-8 | tine MiB | verdictul fazei pe simboluri | porneste ca proba / ca noapte
+      16 x 768,  6 x 4 |       6914 | 228 | 504 |     6182 | INCAPE (marja 1035 MiB)      | da / da
+      20 x 768,  6 x 4 |       8399 | 228 | 630 |     7541 | NU INCAPE (lipsesc 324 MiB)  | nu / nu
+      20 x 768,  3 x 8 |       5835 | 114 | 315 |     5406 | INCAPE (marja 1811 MiB)      | da / da
+      24 x 768,  6 x 4 |       9884 | 228 | 756 |     8900 | NU INCAPE (lipsesc 1683 MiB) | nu / nu
+      24 x 768,  3 x 8 |       6876 | 114 | 378 |     6384 | INCAPE (marja 833 MiB)       | da / da
+  C3. Poarta pe faza pe bucati (R45-1, gpu_i14.rs r. 16364-16371): arena = planul pe bucati (T 128, K 4, R-3 scos), + acc + zonele
+      forma, lotul        | arena bucati MiB | tine MiB | verdictul fazei pe bucati
+      16 x 768,  6 x 4 |             2656 |     3586 | INCAPE (marja 3631 MiB)
+      20 x 768,  3 x 8 |             2806 |     3819 | INCAPE (marja 3398 MiB)
+      24 x 768,  3 x 8 |             3320 |     4510 | INCAPE (marja 2707 MiB)
+      control: 16 x 768 la 6 x 4 pe bucati da marja 3631 MiB; raportul placii A4 scrie `INCAPE (marja 3631 MiB)` (MASURAT, dupa MAI-MARE.md par. 2)
+  [DA] C3a: controlul 16 x 768 la 6 x 4 pe bucati cade in 3631 +- 5 MiB
+  [DA] C3b: planul pe bucati se construieste la 20 si 24 de straturi (lot 3, K 4) si poarta spune INCAPE (marja >= 512)
+  C4. Lista de ferestre a pachetului (antrenare_mini.rs r. 1313-1315, `window_starts_513`; regula copiata de mana, 2 randuri)
+      ferestre.bin lot 12 x adunare 2, rularea lot 12 x 2 pe pas: primit
+      ferestre.bin lot 12 x adunare 2, rularea lot 6 x 4 pe pas: primit
+      ferestre.bin lot 12 x adunare 2, rularea lot 3 x 8 pe pas: primit
+      ferestre.bin lot 12 x adunare 2, rularea lot 2 x 4 pe pas: REFUZAT
+      ferestre.bin lot 12 x adunare 2, rularea lot 2 x 1 pe pas: REFUZAT
+      ferestre.bin lot 12 x adunare 2, rularea lot 4 x 6 pe pas: primit
+  [DA] C4: lista pachetului de azi (lot 12 x adunare 2) e primita la 3 x 8 si refuzata la lotul vechi 2 (x 4 sau x 1)
+      control: 16 x 768 la 6 x 4 da marja 1035 MiB; raportul asteptat al noptii spune 1035 +- 40 (LISTA-NOPTII, Cyber-GPU T536)
+  [DA] C2a: controlul 16 x 768 la 6 x 4 cade in 1035 +- 40 MiB (lantul simplu al probei = lantul noptii, in limita asta)
+  [DA] C2b: 24 x 768 la 3 x 8 e primit de model_mare::budget (biblioteca 367721c, fara schimbare) si poarta spune INCAPE
+  [DA] C2c: 20 x 768 la 3 x 8: poarta spune INCAPE
+  [DA] C2d: 20 si 24 x 768 la 6 x 4: poarta spune NU INCAPE (refuz curat inainte de orice mapare)
+  [DA] C2e: 28 de straturi: model_mare::budget refuza (limita bibliotecii ramane 24)
+
+== D. Marirea (pasul 4): harta bibliotecii 367721c (model_mare::grow_map, Spread) ==
+  12 -> 16: 1 2 3 nou(3) 4 5 6 nou(6) 7 8 9 nou(9) 10 11 12 nou(12)
+  16 -> 24: 1 2 nou(2) 3 4 nou(4) 5 6 nou(6) 7 8 nou(8) 9 10 nou(10) 11 12 nou(12) 13 14 nou(14) 15 16 nou(16)
+  12 -> 24: 1 nou(1) 2 nou(2) 3 nou(3) 4 nou(4) 5 nou(5) 6 nou(6) 7 nou(7) 8 nou(8) 9 nou(9) 10 nou(10) 11 nou(11) 12 nou(12)
+  16 -> 20: 1 2 3 4 nou(4) 5 6 7 8 nou(8) 9 10 11 12 nou(12) 13 14 15 16 nou(16)
+  12 -> 20: REFUZAT de biblioteca: InvalidArgument("marire: printre cere impartire exacta")
+  20 -> 24: 1 2 3 4 5 nou(5) 6 7 8 9 10 nou(10) 11 12 13 14 15 nou(15) 16 17 18 19 20 nou(20)
+  tinta scrisa azi in OS (`--mareste-16`): 12 -> 16, 16 -> 32, 2 -> 4 (modelul mic din SIMULARE)
+  [DA] D1: biblioteca stie 16 -> 24 si 12 -> 24 printre (Spread), fara schimbare
+  [DA] D2: OS-ul de azi n-ar da 24 din 16 (tinta scrisa = dublul: 32); pe placa oricum refuza o reteta deja marita
+  [DA] D3: 12 -> 20 nu se poate printre (12 / 8 nu e exact); 16 -> 20 si 20 -> 24 se pot
+
+TOATE VERIFICARILE: DA
