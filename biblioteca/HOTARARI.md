@@ -233,7 +233,7 @@ centrului:** dacă centrul spune altfel, se întorc (fiecare e scrisă ca să se
 | Î51, Î42 | Biblia 1688, FAA | rămân la Adrian | nimic |
 | FuLG (nota 28 dec 04:33) | corpus de web RO, ODC-BY | **nu trece** (centrul, a doua citire a mea de acord); **nicio descărcare până la vorba lui Adrian**; schimbarea regulii e doar a lui | **făcut 28 dec 04:40:** rândul în `NU-SE-POATE.md`; felia → **Î66** (recomand (a): afară întreg) |
 
-## 2026-12-28 07:32 — Î62–Î66 (trecute de tura a treizeci și cincea, 28 dec 2026, 08:40)
+## 2026-12-28 07:32 — Î62–Î66 (trecute de tura a treizeci și cincea, 28 dec 2026, 08:36)
 | # | ce s-a întrebat | hotărârea | ce urmează pentru mine |
 |---|---|---|---|
 | Î62 | felia „literatură pentru copii” (G5): regula G18 și „gata” | **(a) + da:** cartea cu măcar un semn G18 stă deoparte, nimic șters; „gata” la sumele Laboratorului → `PREDARE → kronos`, raftul „literatură pentru copii (en, vechi)”. Temei: Adrian 27 dec 15:37 („2 da”), doar felia pentru copii | **făcut:** rețeta `RETETA-T11-COPII.md` marcată de rulat; lista recitită azi (3.133, `f6b5f508…`), oglinda răspunde; `PREDARE → centru` în stare. „Gata” după verificările §4 pe sumele lui |

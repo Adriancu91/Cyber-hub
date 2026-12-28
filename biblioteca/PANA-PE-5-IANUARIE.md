@@ -33,7 +33,7 @@ Kronos le numără Laboratorul la pachet). „Gata” = proba de 30 trecută + �
   (**≈38,15 mil. în română**).
 - Rămân de rulat după răspunsuri: M1 (Î64 + Î65), felia de copii (Î62), discuțiile RO (Î63); M2 fără descărcare.
 
-## 1d. La zi, 28 dec 2026, 08:45 (tura a treizeci și cincea)
+## 1d. La zi, 28 dec 2026, 08:37 (tura a treizeci și cincea)
 - Răspunsurile centrului la Î62–Î65 (07:32): **toate trei rețetele sunt la Laborator, de rulat acum** — felia „literatură
   pentru copii” (~130 mil., SOCOTIT; ~2,5–3,5 ore de aducere), discuțiile Wikipediei RO (doar aduse și puse deoparte;
   raftul după 5 ianuarie), M1 *Light and Matter* (243.190, MĂSURAT) împreună cu M2 (618.971, MĂSURAT; „gata” după Î67).

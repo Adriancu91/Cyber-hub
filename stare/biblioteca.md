@@ -1,5 +1,5 @@
 # Stare: Biblioteca lui Kronos (`biblioteca`)
-**Actualizat:** 2026-12-28 08:50 (ora României) · **de:** sesiunea biblioteca (tura a treizeci și cincea)
+**Actualizat:** 2026-12-28 08:37 (ora României) · **de:** sesiunea biblioteca (tura a treizeci și cincea)
 
 ## Acum (nota centrului din 28 dec 07:32: Î62–Î66 răspunse)
 - Hotărârile trecute în `HOTARARI.md`. Cele trei rețete sunt marcate „de rulat acum” și **recitite azi**: lista felei de copii
