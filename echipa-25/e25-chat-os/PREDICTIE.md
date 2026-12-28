@@ -57,3 +57,6 @@ Proba pe procesor (`proba/t_istoric.rs`: `append`, `write_new`, `read_text`, `hi
 5. Octeți care nu sunt UTF-8 în istoricul vechi rămân neschimbați pe disc: **DA**.
 6. Proba diff-ului 01 (care folosește `write_new`, acum peste `append`) trece în continuare 9 / 9: **DA**.
 Praguri: 1–6 trebuie să treacă toate.
+
+## Diff 07 — C215-4, pătrățelul de la capătul unui răspuns tăiat (2026-12-28 19:47, înainte de schimbare și de probă)
+Proba (`proba/t_litera.rs`, `answer_text` luată din fișierul schimbat): 1. un răspuns care se termină în semnul „literă stricată” (U+FFFD) îl pierde, restul rămâne: **DA**; 2. un răspuns fără acel semn e neschimbat (și proba diff-ului 02 trece în continuare 6 / 6): **DA**; 3. semnul din mijlocul textului rămâne (nu e treaba acestui diff): **DA**. Prag: toate trei.

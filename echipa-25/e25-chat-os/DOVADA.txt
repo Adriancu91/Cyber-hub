@@ -197,3 +197,31 @@ TOATE TREC
 TOATE TREC
 TOATE TREC
 TOATE TREC
+
+==================================================================================================================
+DOVADA — diff 07 (C215-4: litera taiata la capatul raspunsului). SIMULARE pe procesor + construire; nimic in OS / QEMU / pe placa.
+Data: 2026-12-28 19:47 (Bucuresti). OS: cyber-universe main e34476c + diff 01 ... 06; un singur fisier schimbat: user/src/bin/kronos.rs.
+Prima rulare a probei s-a oprit cu o greseala A PROBEI (un numar de octeti scris gresit in t_litera.rs), nu a codului; indreptata, apoi rularea de mai jos.
+
+== 1. git apply pe o copie curata, in ordine ==
+01 ... 07 in ordine pe e34476c: se aplica; fisierul rezultat e cel construit (cmp)
+
+== 2. construirea: cd user && cargo build --release --bin kronos (rustc 1.103.0-nightly (69d1f356e 2026-12-27)) ==
+cod de iesire: 0
+    Finished `release` profile [optimized] target(s) in 7.59s
+avertismente: 0
+
+== 3. proba pe procesor: python3 proba/ia-functiile.py <OS>/user/src/bin/kronos.rs luat.rs answer_text && rustc -O --edition 2021 t_litera.rs && ./t_litera ==
+TRECE 1. raspuns taiat in mijlocul unei litere: fara semnul de litera stricata la capat — " Da, așa e, �" -> "Da, așa e,"; pe doua randuri: "Primul rând.\nDa, așa e,"
+TRECE 2. raspuns intreg: neschimbat — 4 texte
+TRECE 3. semnul din mijlocul textului ramane — "unu � doi"
+TOATE TREC
+cod de iesire: 0
+
+== 4. toate probele dinainte (01-06) rulate din nou pe fisierul cu toate cele 7 diff-uri ==
+TOATE TREC
+TOATE TREC
+TOATE TREC
+TOATE TREC
+TOATE TREC
+TOATE TREC

@@ -4,7 +4,7 @@ Diff-urile sunt față de OS `main` `e34476c` și se aplică **în ordinea numer
 `user/src/bin/kronos.rs`. Eu nu scriu în depozitul OS-ului: OS-ul le aplică după „sigur” de la `e25-revizie-os`.
 **Față de diff-ul reviziei** (`e25-revizie-os/reparatii-5/C215/reparatie.diff`): acela se aplică pe `e34476c` curat, dar **nu** peste
 diff-urile de aici (verificat cu `git apply --check`: pică). Diff-urile 04, 05 și 06 fac aceleași reparații (C215-2, C215-3,
-C215-1) peste 01–03, cu cod scris separat; lipsește doar C215-4. Deci: **ori lanțul de aici (01–06), ori diff-ul reviziei, nu amândouă.**
+C215-1) peste 01–03, iar 07 face C215-4, cu cod scris separat. Deci: **ori lanțul de aici (01–07), ori diff-ul reviziei, nu amândouă.**
 Tot ce e aici e **SIMULARE pe procesor** (un disc în memorie) + construirea programului; nimic rulat în OS, în QEMU sau pe placă.
 
 | Diff | Ce face | Testul (ieșirea în `DOVADA.txt`) | Starea |
@@ -15,7 +15,8 @@ Tot ce e aici e **SIMULARE pe procesor** (un disc în memorie) + construirea pro
 | `diff/04-c215-2-bula-inalta.diff` (peste 03) | C215-2: cea mai nouă bulă, mai înaltă decât fereastra, se desenează cu ultimele 14 rânduri (înainte: fereastra goală) | `proba/t_bula.rs`: 3 / 3 trec; probele 01–03 rulate din nou trec; 01–04 se aplică în ordine; construire fără avertismente. **Desenul adevărat: neprobat** (→ captură în QEMU) | gata de revizie |
 | `diff/05-c215-3-prompt-de-la-capat.diff` (peste 04) | C215-3: promptul se caută de la cel mai nou schimb înapoi (același prompt, mult mai puține codări la un istoric lung) | `proba/t_prompt.rs`: 3 / 3 trec (300 de istorice: același prompt; 300 de schimburi: 26 de codări în loc de 276) — cu un **tokenizer de probă**, nu cel al modelului; probele 01–04 rulate din nou trec; 01–05 se aplică în ordine; construire fără avertismente | gata de revizie |
 | `diff/06-c215-1-istoric-prin-adaugare.diff` (peste 05) | C215-1 (+1b, 1c): schimbul nou se **adaugă la capătul** istoricului și se sincronizează; istoricul vechi nu mai e șters și rescris la fiecare răspuns | `proba/t_istoric.rs`: 6 / 6 trec (disc plin: înainte 0 din 150 de octeți rămași, acum 150 din 150); probele 01–05 rulate din nou trec; 01–06 se aplică în ordine; construire fără avertismente | gata de revizie |
-| C215-5, C215-6 (restul), C215-4 | — | — | nefăcute (vezi la sfârșit) |
+| `diff/07-c215-4-litera-taiata.diff` (peste 06) | C215-4: un răspuns tăiat la buget în mijlocul unei litere (ș, ț, ă…) nu se mai termină într-un pătrățel | `proba/t_litera.rs`: 3 / 3 trec (prima rulare a căzut dintr-o greșeală a probei, îndreptată); probele 01–06 rulate din nou trec; 01–07 se aplică în ordine; construire fără avertismente | gata de revizie |
+| C215-5, C215-6 (restul) | — | — | nefăcute (vezi la sfârșit) |
 
 ## Diff 01 — scoaterea discuției într-un fișier (Adrian, 28 dec 19:07)
 
@@ -95,8 +96,8 @@ istoricului pentru răspunsurile de un rând, „Sterge conversatia”, rezumatu
   după primele simboluri → rândul „oprit din Esc”, istoricul are schimbul cu răspunsul scurtat.
 
 **De știut.**
-- **Merge împreună cu C215-2** (`e25-revizie-os/reparatii-5/C215/reparatie.diff`): un răspuns de 128 de simboluri cu
-  cuvinte lungi poate trece de 15 rânduri de bulă, iar fără C215-2 fereastra s-ar arăta goală. Recomand aplicarea lor împreună.
+- **Merge împreună cu diff-ul 04 (C215-2):** un răspuns de 128 de simboluri cu cuvinte lungi poate trece de 15 rânduri
+  de bulă, iar fără 04 fereastra s-ar arăta goală. 02 nu se aplică fără 04.
 - Un istoric editat de mână, cu un rând de text lipit sub un `Raspuns:` (fără linie goală), se citește acum ca rând al
   acelui răspuns (înainte era sărit). Istoricul scris de program are mereu linia goală.
 - Un răspuns tăiat la buget în mijlocul cuvântului `Intrebare` (de pildă `Intreb`) rămâne ca ultim rând. Rar; nereparat.
@@ -202,11 +203,17 @@ istoricul rescris doar cu schimbul nou), C215-1c (octeți ne-UTF-8 stricați la 
 fișierul pe discul de test și pe stick (aici doar disc în memorie); cazul reviziei: două răspunsuri, discul umplut, al
 treilea răspuns → istoricul începe tot cu primele două.
 
+## Diff 07 — C215-4: litera tăiată la capătul răspunsului
+
+**Ce schimbă.** O linie în `answer_text` (funcția adusă de diff-ul 02): dacă răspunsul se termină în semnul pe care
+decodarea îl pune pentru o literă pe jumătate (U+FFFD), semnul și spațiul dinaintea lui se scot. **De ce:** un răspuns
+oprit la buget după primul octet al unui `ș` arăta un pătrățel pe ecran și îl salva în istoric (C215-4).
+**Ce NU atinge.** Un răspuns întreg (proba, cazul 2); semnul din mijlocul unui text (cazul 3); `--intreaba` din terminal
+(are propriul rând de cod, lăsat cum e). Se aplică și la `--conversatie` (aceeași funcție).
+
 ## Ce a rămas nefăcut din sarcină (pasul 4)
 - **C215-5** (istoricul recitit de pe disc la fiecare tastă): neatins. Cere ca fereastra să țină schimburile în memorie —
   o schimbare mai mare a lui `Chat`, de făcut de sesiunea OS.
 - **C215-6:** diff-ul 02 face oprirea din Esc, aruncarea tastelor apăsate între timp și numărătoarea de pe rândul de jos.
   **Nefăcut:** răspunsul arătat cuvânt cu cuvânt în bulă și o limită de timp.
-- **C215-4** (pătrățelul de la capătul unui răspuns tăiat în mijlocul unei litere): nefăcut aici; e în diff-ul reviziei,
-  care nu se aplică peste lanț — o singură linie de adus de mână în `answer_text`.
 - Echipa 25 se închide la 20:00: nu mai urmează altă sesiune `e25-chat-os`.

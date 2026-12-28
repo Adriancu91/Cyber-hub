@@ -1,0 +1,15 @@
+diff --git a/user/src/bin/kronos.rs b/user/src/bin/kronos.rs
+index c6439fb..164716f 100644
+--- a/user/src/bin/kronos.rs
++++ b/user/src/bin/kronos.rs
+@@ -1378,7 +1378,9 @@ fn answer_text(raw: &str, lines: usize) -> String {
+         }
+         kept.push(line);
+     }
+-    kept.join("\n")
++    // C215-4 (hub `echipa-25/e25-revizie-os/CHAT-KRONOS.md`): an answer cut at the budget inside a letter of two bytes
++    // ends in U+FFFD after decoding; that half letter is not shown and not saved.
++    String::from(kept.join("\n").trim_end_matches('\u{FFFD}').trim_end())
+ }
+ 
+ /// True once nothing the model writes next would be kept by `answer_text`: `lines` lines are closed, or an empty line
