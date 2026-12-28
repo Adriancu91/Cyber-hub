@@ -1,1 +1,1 @@
-ocupat · început 2026-12-28 03:36 · sarcina: T-G4 (reluarea dintr-un punct scris de paza la S = 8192, scenariu QEMU) · estimat gata: 07:30
+liber · terminat 2026-12-28 06:14 · următorul pas: A4 la centru (proba pe cand-857j); A6 după B2; P-A dacă o cere centrul; restul „Primele 10” (Z4-2 p. 2, Z5-2)
