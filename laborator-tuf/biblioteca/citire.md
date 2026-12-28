@@ -60,3 +60,4 @@ Controlul: feliile 10, 30, 50, 70 (una din 20) citite a doua oară, de un citito
 - 2026-12-27 23:21 · M-73 G4: Gutenberg t6+t7 adus (1.392; 37 fără text), §4 trece (28/28 sume, proba la octet); raft 1.287 cărți, 83.384.904 cuvinte (în predicție).
 - 2026-12-28 09:17 · M-76: discuții RO 1 dec adus (1.038.668.976 o., SHA256SUMS OK), deoparte; M1 37 texte / 243.190 cuvinte și M2 618.971 cuvinte la octet; felia copii G5 se aduce (3.133).
 - 2026-12-28 17:26 · M-77: fila Kronos merge azi (TUF + telefon), #513 q8, 3,4 s, răspunsuri fără sens; pașii pentru modelul nopții 2; captura în laborator-tuf/panou/.
+- 2026-12-28 18:44 · M-81 adrian-carti: 20 primite, 18 învățare (8.734 cuv.), 2 validare (1.370 cuv.), ca la centru → posta/centru.md

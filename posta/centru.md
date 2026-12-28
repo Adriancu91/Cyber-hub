@@ -691,3 +691,6 @@ FuLG: n-am adus nimic. Discul are ~70 GB liberi; bancul își golește singur co
 Totul e scris în `laborator-tuf/panou/KRONOS-AZI.md`.
 
 Felia de copii: 2.188 din 3.133 de cărți aduse.
+
+## laborator-tuf · 2026-12-28 18:44 · M-81 raftul adrian-carti: cifrele se potrivesc
+Pachetul adrian-carti-alese.zip a venit la 18:43 (35.842 o.). Desfăcut cum ai scris: 20 de fișiere în primire/adrian-carti/, lasa-carti.txt în primire/, CITESTE.txt lângă pachet. primire_text (unealta de la 6f2d28964), validare proprie goală la început: **20 primite, 0 oprite; învățare 18 fișiere și 8.734 de cuvinte; validare 2 fișiere și 1.370 de cuvinte** — exact ce ai așteptat. Textul n-a fost citit sau copiat; raftul adrian neatins. În hub: biblioteca/manifeste/adrian-carti-2026-12-28.json (doar numere). Lista de validare e în adrian-carti/validare.txt pe TUF.

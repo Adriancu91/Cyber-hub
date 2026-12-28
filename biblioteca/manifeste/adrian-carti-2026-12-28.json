@@ -1,0 +1,15 @@
+{
+  "versiune": "primire_text 0.1.0",
+  "raft": "adrian",
+  "fisiere_txt": 20,
+  "alte_fisiere": 0,
+  "primite": 20,
+  "oprite": {},
+  "note": {},
+  "invatare": {"fisiere": 18, "caractere": 48892, "cuvinte": 8734, "paragrafe": 269, "perechi_dialog": 0, "simboluri": 15299},
+  "validare": {"fisiere": 2, "caractere": 7396, "cuvinte": 1370, "paragrafe": 26, "perechi_dialog": 0, "simboluri": 2419},
+  "validare_de_ce": {"V1_CHEIE": 2},
+  "indreptari": {"bom": 0, "cr": 0, "sedile": 1, "combinate": 0, "spatii": 18, "nevazute": 0, "marcaj": 3, "emoji": 0},
+  "sha256": {"invatare_jsonl": "0b1f462cab9618a6632794afc5491ad028de55fc109b80e80535a5844a4cc516", "validare_jsonl": "b39e79e60cf4487ae3f3ab0a961aa5dfe6725be94fb3af8cec325c90246c6030", "validare_txt": "ee0df378deee529d118a83f900f69d505da159f65fa167653c36773c67e02b4b"},
+  "tokenizer_sha256": "928d56753f69798e9d13e5b807237ba0d56c0d66e62e3abf95c7badf96b0384e"
+}
