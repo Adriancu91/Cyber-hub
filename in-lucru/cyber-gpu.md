@@ -1,1 +1,1 @@
-ocupat · început 2026-12-28 12:07 · sarcina: C-210 nota 10:38 (întrebarea lui Adrian: ce plăci după GA104) · estimat gata: 13:00
+liber · terminat 2026-12-28 12:26 (sesiunea 534) · următorul pas: PF-4 la prima rulare cu trecerea bucăți → simboluri; CGQ-1 / CGQ-3 la prima noapte cu cheia G; GA102 în SIMULARE doar dacă Adrian alege placa
