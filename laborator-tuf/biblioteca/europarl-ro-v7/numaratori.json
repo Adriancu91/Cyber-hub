@@ -1,0 +1,18 @@
+{
+ "EP0_rand_gol": 78,
+ "EP0_rand_gol_dupa": 2,
+ "EP1_litere_sedila": 709637,
+ "EP2_eticheta_scoasa": 14089,
+ "EP3_rol_scos": 10200,
+ "EP5_cuvinte_scurte": 5590,
+ "EP5_texte_scurte": 430,
+ "EP6_dubluri": 0,
+ "EP7_numar_scos": 2484,
+ "EP7_paranteza_scoasa": 1618,
+ "cuvinte_intrare": 9628356,
+ "cuvinte_raft": 9569243,
+ "randuri_intrare": 399375,
+ "texte_raft": 1238,
+ "texte_toate": 1668,
+ "versiune": "europarl_ro 0.2.0"
+}

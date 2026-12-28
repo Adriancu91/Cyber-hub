@@ -1,0 +1,66 @@
+{
+ "reguli": "pachet_kronos::discutii v1 (DISCUTII.md, reguli scrise de e25-pachete)",
+ "reteta": "biblioteca/retete/discutii-articole/RETETA.md §3",
+ "desfacere": "pachet_kronos::plin v17 (TABELE-SABLOANE.md, peste wikitext v1; formule: latex; cod: pastrat)",
+ "arhive": [
+  {
+   "fisier": "rowiki-2026-12-01-p1p3420585.xml.bz2",
+   "octeti": 1038668976,
+   "sha256": "7ff220ab74445a09920ec0e305673bb35b34537620c9fa0b22b704e21f4483b4"
+  }
+ ],
+ "pagini_citite": 3080028,
+ "pagini_luate": 353076,
+ "total": {
+  "fire": 5436,
+  "replici": 25040,
+  "replici_de_la_intrebator": 5590,
+  "perechi": 0
+ },
+ "pana_in_2022": {
+  "fire": 4586,
+  "replici": 21279,
+  "replici_de_la_intrebator": 4428,
+  "perechi": 0
+ },
+ "fire_fara_an": 10,
+ "lasate_deoparte": {
+  "sectiuni": 33744,
+  "fara_raspuns": 0,
+  "fara_intrebare": 9217,
+  "replici_goale": 418,
+  "semnaturi_scoase": 68021,
+  "nume_gasite": 4215
+ },
+ "articole": {
+  "pagini_aruncate_oameni_in_viata": 0,
+  "fire_aruncate_email": 96,
+  "fire_aruncate_telefon": 3191,
+  "fire_aruncate_adresa": 21,
+  "replici_robot": 8758,
+  "replici_doar_sablon": 444,
+  "replici_sub_3_cuvinte": 1219,
+  "fire_un_singur_vorbitor": 14270,
+  "fire_fara_raspuns_peste_20_de_cuvinte": 1513
+ },
+ "anonim": {
+  "reguli": "pachet_kronos::anonim v1 (ANONIM.md, reguli scrise de e25-pachete)",
+  "adresari_scoase": 2196,
+  "dupa_salut_scoase": 121,
+  "formule_scoase": 288,
+  "vocative_scoase": 923,
+  "pomeniri_inlocuite_cu_cuvant_neutru": 5482,
+  "apozitii_scoase": 747,
+  "resturi_de_semnatura_scoase": 1010,
+  "nume_cautate_din_toate_paginile": 0,
+  "nume_lasate_deoparte_fiind_si_cuvinte_obisnuite": 0,
+  "din_ele_grupuri_la_plural": 145,
+  "ramase_cu_semnul_NUME": 103,
+  "fire_cu_semnul_NUME": 63,
+  "bucati_de_nume_ale_vorbitorilor_gasite": 2800
+ },
+ "sha256": {
+  "fire.jsonl": "35af1d67b1029f8e7181f912cf1c640e8d46a450003931b4c50aabfa2892becb"
+ },
+ "replici_goale_doar_pe_plin_lasate_cu_textul_vechi": 50
+}

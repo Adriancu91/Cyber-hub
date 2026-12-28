@@ -1,0 +1,4 @@
+iliemihai/gpt-neo-romanian-125m, revizia 5b9beb8952ad97512e345d96c9e97387654562b5 (Hugging Face, ultima schimbare 2023-04-07).
+Licenta din fisa (README.md, campul license): MIT. Citita de laborator-tuf 28 dec 2026 19:38, in fisa adusa.
+Doar model de masurat (M-78, regula lui Kronos §9): nu se ruleaza, nu se scoate text, nu intra pe niciun raft.
+Adus doar: pytorch_model.bin, config, tokenizer, fisa. Lasate pe server: flax_model.msgpack (543.018.616 o., aceleasi greutati in alt format) si opt_state.msgpack (1.629.056.014 o., starea optimizatorului).
