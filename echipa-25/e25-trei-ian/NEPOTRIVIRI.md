@@ -1,6 +1,6 @@
 # NEPOTRIVIRI — locuri unde două fișiere spun lucruri diferite despre același punct
 
-Scris de `e25-trei-ian`, 28 dec 2026, 19:19–19:30. Doar citire; hub-ul la `ecb66ca69` (19:21), depozitul Kronos la `4b1680c`.
+Scris de `e25-trei-ian`, 28 dec 2026, 19:19–19:30. Doar citire; rândurile citate sunt cele de la commitul `80ea1ceb7` al hub-ului (19:22), depozitul Kronos la `4b1680c`.
 Cele mai multe sunt **fișiere rămase în urmă** (scrise înaintea unei vești mai noi), nu greșeli. La fiecare: ambele căi, care pare mai nou și ce ar fi de îndreptat. Nu am schimbat niciun fișier al altcuiva.
 
 ## Cele care ating pagina pentru Adrian
@@ -42,8 +42,8 @@ Cele mai multe sunt **fișiere rămase în urmă** (scrise înaintea unei vești
    - `ACUM.md` r. 21 și `centru/PLAN-5-IANUARIE.md` r. 38: luni 28 dec, **19:30**.
    - `echipa-25/REGULI.md` r. 3 și r. 6, `DECIZII.md` r. 40: **20:00**.
 10. **Reviziile după 28 dec.**
-   - `centru/PLAN-5-IANUARIE.md` r. 38 și `stare/e25-revizie-motor.md` r. 2: cele două revizii rămân până pe 5 ianuarie.
-   - `echipa-25/REGULI.md` r. 6 (regula 1 de pornire): după 28 dec, 20:00, orice sesiune a echipei scrie „închis” și se oprește — fără excepție scrisă. `stare/e25-revizie-os.md` r. 16: „Echipa se închide azi la 20:00”.
+   - `centru/PLAN-5-IANUARIE.md` r. 38: cele două revizii rămân până pe 5 ianuarie.
+   - `echipa-25/REGULI.md` r. 6 (regula 1 de pornire): după 28 dec, 20:00, orice sesiune a echipei scrie „închis” și se oprește — fără excepție scrisă. Reviziile au văzut și ele: `stare/e25-revizie-os.md` r. 15 („Echipa se închide azi la 20:00. Dacă centrul o prelungește …”), `stare/e25-revizie-motor.md` r. 14 („de hotărât de centru dacă pornește din nou”).
    - Dacă reviziile pornesc după 20:00 și urmează regula literă cu literă, se închid singure. Planul spune că fără ele nu pornesc probe. **De lămurit de centru înainte de 20:00 sau la prima lor pornire.**
 
 ## Fișiere rămase în urmă
