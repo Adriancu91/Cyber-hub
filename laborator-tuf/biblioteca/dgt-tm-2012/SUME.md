@@ -18,3 +18,14 @@ dgt_tm 0.1.0: 2 teste verzi; rulat cu `--ferit legi-ue-dgt-20261227/ue/docs.json
 Segmente RO 393.398 (= numărătoarea DG Traducere). **Raftul: 2.526 de acte, 5.139.859 de cuvinte**, după TM7 (81.920 de
 segmente, 717.357 de cuvinte, deja în DGT-Acquis). Peste socoteala rețetei (~3,7 mil. înainte de TM7): în ediția întreagă
 rămâne 77 % din cuvinte, în proba pe Vol_2012_1 rămăsese 53 %.
+
+## v2 — rerularea §4 cu dgt_tm 0.2.0 (TM8), 28 dec 2026 20:55–20:57 (hub c2cade908)
+3 teste verzi. Verificările §4c: Vol_2012_1 singur → 6225bc70…a945056 / 4f0a15a7…f59c (= rețeta); Vol_2012_1 + 4 →
+6e32429f…a702 / 5bcc6a97…0f06 (= rețeta). Toate 6 cu `--ferit` (TM7): Rust = martorul, `cmp` la fel.
+| ieșirea | SHA-256 (MĂSURAT) |
+|---|---|
+| tm2/texte.jsonl (35.802.611 o.) | 24b664fd6d77d2d05be3c67a2e7db1655a5befffe4848a517e6c4c974754e9a7 |
+| tm2/numaratori.json (351 o.) | aff5613552bd5182fb01c4479f3ddd8628ea928925d36b7a093af942d8fa94ae |
+
+**Raftul: 2.362 de acte, 4.902.779 de cuvinte**; TM8 scoate 180 de acte (332.559 de cuvinte) — în plaja 50–250.
+Cuvintele: puțin **peste** plaja 4,4–4,8 mil. (cu ~0,1 mil.).

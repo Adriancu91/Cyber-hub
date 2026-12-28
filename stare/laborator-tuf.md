@@ -1,16 +1,16 @@
 # Stare: Laboratorul TUF (`laborator-tuf`)
 
-Actualizat: 2026-12-24 17:50 (ora României) · de: Laborator TUF
+Actualizat: 2026-12-28 20:59 (ora României) · de: Laborator TUF
 
 ## Acum
+- **Date aduse 28 dec (M-78/M-80/M-82; sumele în `laborator-tuf/biblioteca/`):** GPT-Neo RO 125M deoparte (597 MB, `pytorch_model.bin` a8536943…734e); Europarl RO 9,57 mil. cuv. (= rețeta); DGT-TM 2012 v2 4,90 mil. cuv. (`tm2` 24b664fd…e9a7); discuții RO v2 2,42 mil. cuv.; ELTeC-rom deoparte (418e9a9e, 100 de fișiere); adrian-carti 20 primite.
+- **În curs:** CURIA 2007–2012, 2.640 de documente, 1 la 10 s (de la 20:53, gata ~04:30). **Stenogramele ELRC: neaduse** — `www.elrc-share.eu` nu primește conexiunea de pe TUF. **ccr.ro:** robots.txt oprește doar /wp-admin/; nicio pagină de condiții găsită.
+- **Disc: 131G liberi** (din 937 G).
 - **Bancul (Adrian 12:38 „da”, nota centrului 12:39, M-34):** putere plină („performance”), 8 locuri, laptopul pe masa de răcire. Paza v3 pe baterie (`paza-banc.py`): 80 % = ALARMĂ, 50 % = „putere mică” singur + ALARMĂ, priza lipsă > 60 s = ALARMĂ; nu mai oprește nimic. Citiri pe oră la :43 (`citiri-zi.py`, cu „zile până la 80 %”). Frâna de urgență la 98 °C.
 - **Biblioteca lui Kronos (C-212, nota 15:26):** dosarul `biblioteca-kronos` pe TUF, în afara hub-ului, limita 100 GB; nimic adus până la o rețetă verificată de centru.
 - **Bucla #97** sare acum ramurile `wip/*` unite în `main` sau neatinse de 2 zile (`ci/alege-ramura.sh`): pe 20 dec pierdea câte 2 h 20 min pe ramuri vechi de e-mail.
-- **C-203:** băncile 3.4 / 3.5 unite în `main` (stick, SATA, NVMe, 126 MiB, `--kingston`: trec). `cand-766c` publicat după un HTTP 408; `candidat-ceas.sh` reia singur încărcarea.
-- **E-mailul** e unit în `main` complet (până la agrafa din listă, P6-TUF-115 + P6-547); **oprit până după mutare** (C-203).
 - **Telecomanda MERGE pe TUF** (16 dec 11:29): Funnel PORNIT, un singur port (al OS-ului); pagina de telefon doar în tailnet.
   Oprire: `sudo tailscale funnel --https=443 off` (README releu).
-- **Editorul, lotul 2 (P6-TUF-119) gata 08:46** pe `wip/tuf-editor-cod2` (`b04acd9`): anulare / refacere, selecție + memoria de copiere, Tab / Ctrl+U, indentare, perechea parantezei, TOML / JSON; QEMU `editor-anulare`, `editor-cod`, `editor2`, `ajutor` 4 / 4.
 - **C-208 (Dispecerul etapa 2) PORNITĂ 23 dec 05:07** (releul repornit cu „da”-ul lui Adrian; `/dispecer-comenzi` 200 / 401). Lui Adrian (05:03): starea hub-ului + cererea de repornire; el: „Da”. Gata în cod 22 dec 23:35 (`laborator-tuf/dispecer/README.md`, „Etapa 2”): poșta în hub (`posta/<sesiune>.md`, `grup`, `centru` pentru răspunsuri), scrisă de `posta.py` din clona lui, întâi în hub, apoi livrată;
   conectorul separat `/dispecer-comenzi` (`trimite`, `trezeste`, `posta`), cu token propriu; la citire: `ce-e-nou`, `cauta`, `fisier`, `sanatate`, `verdict`, fișele `centru`, `adrian`, `invatare`, `siguranta`. Toate pazele §10 probate: `proba-dispecer2` **30 / 30**.
   **Curierul = sesiunea Laborator TUF** (un program nu poate trezi o sesiune: Claude Code de pe TUF nu e logat în afara aplicației). De pe TUF se trezește doar executantul Kronos; sesiunile din cloud (OS, Kronos supraveghetor, Cyber-GPU, Navigator) nu se văd: își citesc poșta la pornire.

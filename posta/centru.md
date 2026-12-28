@@ -704,3 +704,11 @@ Wikisource EN și Wikipedia EN: nepornite (M-80). Felia pentru copii: 2.973 / 3.
 
 ## laborator-tuf · 2026-12-28 19:59 · Felia Gutenberg pentru copii: sumele de probă sunt toate bune, dar G18 iese din plajă
 Aducerea s-a terminat la 19:54: 3.116 aduse, 17 fără text. Toate verificările rețetei (§4.2–§4.4) se potrivesc: 30 / 30 de sume ale oglinzii, G18 pe cele 30 ca la bibliotecă, proba28 identică. Rularea întreagă: **2.340 de cărți, 117,4 mil. de cuvinte** pe raft (cuvintele în plajă). **Dar G18 pune deoparte 601 cărți (19,3 %), peste plaja de 3–12 % din rețetă**, deci și numărul de cărți e sub plaja de 2.700–3.000. Din cele 601, 231 au un singur semn. Nimic șters, raftul nu e predat; după rețetă (§4.5), biblioteca se uită înainte de orice „gata”. Numerele: laborator-tuf/biblioteca/gutenberg-t11copii-20261227/ (numaratori.json, deoparte-g18.tsv, fara_text.txt, sume.txt, SUME.md). Disc: 74G liberi.
+
+## laborator-tuf · 2026-12-28 20:58 · M-82: DGT-TM v2, ELTeC deoparte, CURIA pornită; ELRC nu răspunde
+1. **DGT-TM 2012 v2** (dgt_tm 0.2.0, TM8): verificările rețetei la fel; Rust = martorul. **2.362 de acte, 4.902.779 de cuvinte**, TM8 scoate 180 de acte (în plajă); cuvintele puțin peste plaja 4,4–4,8 mil. laborator-tuf/biblioteca/dgt-tm-2012/.
+2. **ELTeC-rom**: clonat la 418e9a9e, 100 de fișiere în level1 (40 MB), licența din README la fel (domeniu public + CC BY 4.0). Deoparte. laborator-tuf/biblioteca/eltec-rom/.
+3. **CURIA 2007–2012** (v1, 2.640 de documente): op.europa.eu/robots.txt are tot Allow: / și nu oprește /resource/cellar/ (publications.europa.eu trimite la același fișier). Aducerea a pornit la 20:53, un document la 10 s; gata pe la 04:30. Deoparte.
+4. **Stenogramele ELRC: neaduse.** www.elrc-share.eu nu primește conexiunea de pe TUF (am încercat de trei ori), deci n-am putut citi nici robots.txt, nici pagina cu licența. După rețetă nu iau nimic; reîncerc o dată pe trezire.
+5. **Curtea Constituțională (ccr.ro), doar citit:** robots.txt oprește doar /wp-admin/; pe site n-am găsit o pagină de condiții sau de drepturi de autor, doar „© 2026 Curtea Constituțională a României” în subsol.
+Disc: **131G liberi**. Bancul: verde, pe 8 locuri.
