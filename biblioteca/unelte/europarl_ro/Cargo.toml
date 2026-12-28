@@ -1,0 +1,16 @@
+[package]
+name = "europarl_ro"
+version = "0.1.0"
+edition = "2021"
+description = "Partea romana din Europarl v7 (ro-en): regulile EP0-EP6, la fel ca martorul Python, fara dependente"
+license = "MIT"
+publish = false
+
+[lib]
+path = "src/lib.rs"
+
+[dependencies]
+aduna_set = { path = "../aduna_set" }
+
+[profile.release]
+debug = false

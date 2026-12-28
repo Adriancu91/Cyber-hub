@@ -3,7 +3,7 @@
 **Starea: verificat pe copia mea de probă, NU „gata”.** Așteaptă Î68 (licența, politica, numele). Rețeta:
 `retete/europarl-ro/RETETA.md` (v0, de rulat după răspuns). Niciun text din sursă în hub.
 De ce acum: nota centrului din 28 dec 14:58 cere text **în română** scris de oameni, cu licență curată. Europarl e cea
-mai mare sursă românească nouă găsită azi care se poate aduce sub 1 GB: **~9,57 mil. de cuvinte** (MĂSURAT), adică
+mai mare sursă românească nouă găsită azi care se poate aduce sub 1 GB: **~9,57 mil. de cuvinte** (MĂSURAT: 9.569.243), adică
 +~25 % față de cele ~38,15 mil. de cuvinte românești „gata”.
 
 ## 1. Ce e
@@ -72,20 +72,30 @@ proba mea nu e nicio urmă de traducere automată (§4). E același fișier din 
 - **Nume (punctul 2):** deputați, comisari, miniștri — oameni publici în funcția lor (ca la Î57 (2): rămân); dar și **nume
   de oameni obișnuiți** pomeniți în cazuri de drepturile omului (în probă: 2 nume, o victimă și un condamnat). → **Î68 (3)**.
 
-## 5. Ce iese din martor (MĂSURAT, `europarl_martor.py`, 28 dec 16:44, pe fișierul de mai sus)
+## 5. Ce iese (MĂSURAT 28 dec 16:56: unealta Rust `unelte/europarl_ro` 0.2.0 = martorul Python, la octet; 9 teste verzi)
 | ce | cât |
 |---|---|
 | **texte pe raft** | **1.238** (mediana ~5.700 de cuvinte; cel mai lung ~230.000 — o zi întreagă fără anunțuri) |
-| **cuvinte pe raft** | **9.573.237** (din 9.628.356 numărate la fel la intrare; 99,4 %) |
+| **cuvinte pe raft** | **9.569.243** (din 9.628.356 numărate la fel la intrare; 99,4 %) |
 | EP1 litere cu sedilă aduse la virgulă | 709.637 |
-| EP2 etichete de limbă scoase | 14.077 |
-| EP3 / EP3b resturi de rol scoase | 10.145 / 215 |
-| EP5 texte scurte scoase | 430 (5.627 de cuvinte) |
+| EP2 etichete de limbă scoase | 14.089 |
+| EP3 resturi de rol scoase | 10.200 |
+| EP7 numere de listă scoase / „(” de la capăt scoase | 2.484 / 1.618 |
+| EP5 texte scurte scoase | 430 (5.590 de cuvinte) |
 | EP6 dubluri întregi | 0 |
-| `texte.jsonl` | 66.535.913 o., `98915cf41e553fef00c510ce973222958542dcd159b2e97b018cfc61e215dd71` |
-| `numaratori.json` | 362 o., `08aabe1deb26b27334fd5cfc444d64426da6353970402a0e6d6d0f254d109cd7` |
+| `texte.jsonl` | 66.522.876 o., `b5546d9744988122c07ab2e8ec4155597f159e6d3ed31f58d34a05b81949a782` |
+| `numaratori.json` | 424 o., `d963fba4b1274e79ad1bac0d9fdc01191ded382eaa912b1db0ee2f768768bf05` |
 
-Rămân ~177 de rânduri cu un rest de rol pe care EP3 nu-l prinde (de ex. „în scri. - ”, „prim-ministrul … - ”), adică
-~0,04 % din rânduri (MĂSURAT): sub prag, le las.
-Unealta Rust (`biblioteca/unelte/europarl_ro`, `no_std + alloc`) o scriu **după** răspunsul la Î68, cu aceleași reguli
-și cu martorul la octet; acum e doar martorul, ca să nu scriu cod pentru un raft care poate nu se ia.
+Rulează în ~1,4 s (Rust) și ~18 s (martorul). Regulile sunt pe litere, fără expresii regulate, ca să fie aceleași în
+amândouă. Rămân câteva sute de rânduri cu un rest de rol pe care EP3 nu-l prinde (de ex. „membră a Comisiei-”, cu liniuța
+lipită) — mai puțin de 0,1 % din rânduri: sub prag, le las. EP3 nu taie o liniuță lipită de un cuvânt („Popescu-Ionescu”,
+„PPE-DE”) și nu ia drept rol o frază cu majusculă („Raportul anual … - ”, „Comisia propune - ”): verificat pe toate
+începuturile scoase (246 de feluri) și în teste.
+
+## 6. Proba a treia (pe ieșirea unealtei Rust 0.1.0, 30 de texte, câte 4 rânduri, sămânța 2026122803)
+**27 / 30 curate**, 3 cu resturi — toate trei din „votare”: numerele de listă („3.”) și titlurile tăiate la „(”, iar într-una
+un rând lăsat în germană de sursă („Damit ist die Abstimmungsstunde beendet.”, singurul rând în altă limbă). Bănuieli de
+traducere automată 0, dubluri 0, greșite sau învechite 0. Am pus atunci regula EP7 (0.2.0) și am recitit cele trei locuri
+în ieșirea nouă: două sunt curate, rămâne doar rândul în germană → **29 / 30 pe aceleași ferestre** (pragul: 27).
+Subiecte delicate în probă (punctul 3, doar numărate): religie 1 (o moțiune despre creștinii atacați), Israel și Holocaustul
+1, mutilarea genitală (o dezbatere despre combaterea ei) 1 — dezbateri, fără ură. „Gata” cere și Î68.

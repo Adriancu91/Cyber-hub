@@ -798,9 +798,10 @@ Laboratorului (`8007d44b…`, `8187998a…`), raftul „manuale EN”, cu atribu
 nepredat până la altă probă. **Recomand (a)** — e la fel ca M1, cu o probă mai bună.
 
 ## Î68 (părere + aprobare, punctele 1, 2, 3, 7, 8) — Europarl RO (dezbaterile Parlamentului European 2007–2011, ~9,57 mil. de cuvinte): îl luăm?
-Fișa `rafturi/europarl-ro.md`, rețeta-ciornă `retete/europarl-ro/RETETA.md`, manifestul `manifeste/europarl-ro.json`.
-Cea mai mare sursă românească nouă găsită azi sub 1 GB: o arhivă de 38 MB, **9.573.237 de cuvinte** după curățare
-(MĂSURAT pe copia mea de probă), traducerea oficială a Parlamentului, scrisă de oameni; proba 2: **28 / 30 curate**, 0
+Fișa `rafturi/europarl-ro.md`, rețeta v1 `retete/europarl-ro/RETETA.md` (unealta Rust `unelte/europarl_ro` 0.2.0 = martorul,
+la octet, 9 teste), manifestul `manifeste/europarl-ro.json`. Cea mai mare sursă românească nouă găsită azi sub 1 GB: o
+arhivă de 38 MB, **9.569.243 de cuvinte** după curățare (MĂSURAT pe copia mea de probă), traducerea oficială a
+Parlamentului, scrisă de oameni; proba 2: 28 / 30, proba 3: **27 / 30** (29 / 30 pe aceleași ferestre după EP7), 0
 bănuieli de traducere automată. Kronos îl are deja în W2 (vechiul amestec), dar pe niciun raft.
 - **(1) Licența (punctul 1):** pagina corpusului spune doar că nu știe de restricții (nu e o licență); avizul juridic de azi
   al Parlamentului e necitibil (403); avizul din 2005, citit: „Reproduction is authorised, provided the source is
@@ -819,9 +820,9 @@ bănuieli de traducere automată. Kronos îl are deja în W2 (vechiul amestec), 
   arestat / condamnat / ucis” (de măsurat cât); (c) cititorii le citesc (sunt pe pauză). **Recomand (a)** pentru „gata”, cu
   (b) măsurat de mine înainte de rulare, ca Adrian să vadă cât ar ieși.
 - **(4) Aducerea (punctul 7):** 38 MB, sub 1 GB, de pe `statmt.org` (`robots.txt` nu există): Laboratorul, după rețetă,
-  **doar după (1)**. „Gata” după proba a treia (pe ieșirea unealtei Rust) și sumele Laboratorului (punctul 8).
+  **doar după (1)**. „Gata” la sumele Laboratorului (punctul 8), dacă (1)–(3) ies „da”.
 
-## Î69 (aprobare, punctele 1, 7) — DGT-TM 2012–2020 (memoria de traducere a Comisiei, actele UE în română): peste 5 GB, întrebare pentru Adrian?
+## Î69 (aprobare, punctele 1, 7, 8) — DGT-TM 2012–2020 (memoria de traducere a Comisiei): doar anul 2012 ar trece Î9
 Pagina JRC `joint-research-centre.ec.europa.eu/language-technology-resources/dgt-translation-memory_en` (citită azi):
 aceeași cesiune ca DGT-Acquis, „for all kinds of use” (Decizia Comisiei din 12 dec. 2011), cu mențiunea sursei. Ar aduce
 actele UE în română **de după 2011** (DGT-Acquis, „gata”, are doar 2004–2011). **Dar:** (i) arhivele sunt pe același server
@@ -831,6 +832,12 @@ are **toate cele 24 de limbi** împreună, în TMX: 2012–2016 = 32 de arhive, 
 (iii) e o memorie de traducere: propoziții (unități), fără ordinea documentelor, fiecare propoziție o dată pe ediție — un
 text mai slab decât actele întregi; (iv) cuvintele în română: nescrise în pagină (statisticile sunt într-un PDF pe același
 server 403; necitit) — SOCOTIT grosier: zeci de milioane, de măsurat pe o arhivă.
-**Variante:** (a) întrebare la Adrian (peste 5 GB, server 403), cu propunerea: întâi **o singură arhivă** (~100 MB) adusă
-de mine pentru probă și măsurare, apoi hotărârea; (b) după 5 ianuarie; (c) nu. **Recomand (b)**: nu poate fi „gata” până
-pe 3 ianuarie (5 GB, unealtă TMX nouă, probă), iar până atunci Europarl (Î68) aduce mai mult, mai repede.
+**Și, mai ales, (v): Î9** (hotărârea centrului, anul citit 25 dec în pagina DG Traducere) lasă doar actele UE **până la
+sfârșitul lui 2012**: din 2013 Comisia folosește traducerea automată în lucru (sistemul intern 2013, eTranslation 2017).
+Din DGT-TM ar trece deci doar ediția 2013 = **actele din 2012: 6 arhive, 592.043.500 o.** (MĂSURAT, `HEAD`, toate limbile);
+restul (2013–2020, ~4,6 GB) **nu trece** legea lui Kronos (bănuială de traducere automată, punctul 8). (Europarl se
+oprește în nov. 2011, deci Î9 nu-l atinge.)
+**Variante:** (a) doar actele din 2012 (~592 MB, sub 1 GB) — dar serverul e același cu `robots.txt` 403 (Î55 (1) a fost
+doar pentru două arhive), deci tot „da”-ul centrului; întâi o arhivă (~100 MB) adusă de mine pentru probă și numărat;
+(b) după 5 ianuarie; (c) nu. **Recomand (b)**: un an de acte pe propoziții (fără ordinea documentelor) aduce puțin față de
+DGT-Acquis întreg, iar unealta TMX e nouă; până pe 3 ianuarie Europarl (Î68) aduce mai mult, mai repede.

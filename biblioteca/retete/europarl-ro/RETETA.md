@@ -1,4 +1,4 @@
-# Rețeta `europarl-ro` v0 — dezbaterile Parlamentului European în română (2007–2011) — **CIORNĂ: NU SE RULEAZĂ ÎNAINTE DE Î68**
+# Rețeta `europarl-ro` v1 — dezbaterile Parlamentului European în română (2007–2011) — **GATA DE RULAT, DAR NU ÎNAINTE DE Î68**
 Scrisă de sesiunea `biblioteca`, 28 dec 2026 (tura a treizeci și șaptea), după nota centrului din 28 dec 14:58 (text în
 română). Fișa: `rafturi/europarl-ro.md`; întrebarea: `INTREBARI.md` Î68; manifestul: `manifeste/europarl-ro.json`.
 Raft separat **„dezbateri UE (traducere oficială)”**, cu eticheta anilor 2007–2011, în niciun set fără hotărârea lui Adrian.
@@ -13,31 +13,39 @@ Licența și ce se scrie lângă date: fișa §2 (de completat după Î68 (1)).
 ```sh
 cd $D && curl -fsS -o ro-en.tgz https://www.statmt.org/europarl/v7/ro-en.tgz && sha256sum ro-en.tgz   # = §1
 tar xzf ro-en.tgz europarl-v7.ro-en.ro && sha256sum europarl-v7.ro-en.ro                             # = §1
-python3 -I $H/biblioteca/retete/europarl-ro/martor/europarl_martor.py $D/europarl-v7.ro-en.ro $D/ep   # ~30 s, <1 GB memorie
+cd $H/biblioteca/unelte/europarl_ro && cargo build --release --offline && cargo test --release --offline   # 9 teste verzi
+./target/release/europarl_ro $D/europarl-v7.ro-en.ro $D/ep                                          # ~2 s
+python3 -I $H/biblioteca/retete/europarl-ro/martor/europarl_martor.py $D/europarl-v7.ro-en.ro $D/ep-martor   # ~20 s
+for f in texte.jsonl numaratori.json; do cmp $D/ep/$f $D/ep-martor/$f; done                      # la fel
 sha256sum $D/ep/*                                                                                     # = §3
 ```
-(După Î68: unealta Rust `biblioteca/unelte/europarl_ro` + `cmp` cu martorul, ca la celelalte rețete.)
+Memorie: sub 1 GB (amândouă țin fișierul în memorie: ~0,4 GB).
 În hub vin doar `ep/numaratori.json` și sumele. `texte.jsonl` rămâne pe TUF.
 
-## 3. Ce trebuie să iasă (MĂSURAT aici, 28 dec 2026, martorul de la commitul rețetei)
+## 3. Ce trebuie să iasă (MĂSURAT aici, 28 dec 2026, 16:56: unealta Rust = martorul, la octet)
 | fișier | octeți | SHA-256 |
 |---|---|---|
-| `ep/texte.jsonl` | 66.535.913 | `98915cf41e553fef00c510ce973222958542dcd159b2e97b018cfc61e215dd71` |
-| `ep/numaratori.json` | 362 | `08aabe1deb26b27334fd5cfc444d64426da6353970402a0e6d6d0f254d109cd7` |
+| `ep/texte.jsonl` | 66.522.876 | `b5546d9744988122c07ab2e8ec4155597f159e6d3ed31f58d34a05b81949a782` |
+| `ep/numaratori.json` | 424 | `d963fba4b1274e79ad1bac0d9fdc01191ded382eaa912b1db0ee2f768768bf05` |
 
-**Raftul: 1.238 de texte, 9.573.237 de cuvinte** (numărate cu `split()` din Python; `wc` dă 9.628.010 la intrare).
+**Raftul: 1.238 de texte, 9.569.243 de cuvinte** (bucăți despărțite de spațiu, tab, `\r`, `\n`; `wc` dă 9.628.010 la
+intrare, programul 9.628.356 — `wc` numără altfel câteva semne). Unealta și martorul: `europarl_ro 0.2.0`.
 
-## 4. Regulile (scrise în `martor/europarl_martor.py`; niciun cuvânt nu se rescrie)
+## 4. Regulile (scrise în `unelte/europarl_ro/src/lib.rs`, aceleași în martor; niciun cuvânt nu se rescrie)
 - **EP0** rândurile goale ies (78 + 2 rămase goale după EP2–EP3).
 - **EP1** sedila → virgula (ş ţ Ş Ţ → ș ț Ș Ț), ca DA12 la `legi-ue`: aceeași literă, altă codare veche.
 - **EP2** eticheta limbii originale de la începutul rândului („(DE) ”, cele 24 de limbi ale UE) iese — e marcaj, nu text.
-- **EP3** restul rolului vorbitorului rămas după ce sursa a scos numele („în scris. - ”, „membră a Comisiei - ”,
-  „raportor. - ”, „în numele Grupului … - ”, „președinte în exercițiu al Consiliului. ”) iese, doar la începutul rândului;
-  **EP3b** la fel pentru alt început cu literă mică, de cel mult 70 de semne, care are un cuvânt de rol (grup, comisie,
-  consiliu, raportor, autor, supleant, deputat, parlament, președinte, membru, comisar) și se termină cu „ - ” urmat de
-  literă mare sau „(”. EP2 și EP3 se încearcă de două ori (pot sta în orice ordine).
-- **EP4** granițele: un text nou începe la „Următorul punct pe ordinea de zi…” sau la un rând de titlu care se termină cu
-  „(dezbatere)” / „(prezentare succintă)”; un text se încheie după „Dezbaterea a fost închisă.”.
-- **EP5** textele sub 100 de cuvinte ies (titluri și liste de procedură): 430 de bucăți, 5.627 de cuvinte.
+- **EP3** restul rolului vorbitorului rămas după ce sursa a scos numele („în scris. - ”, „membră a Comisiei - ”, „raportor.
+  - ”, „în numele Grupului … - ”, „președinte în exercițiu al Consiliului. - ”) iese, doar la începutul rândului: prima
+  liniuță din primele 92 de semne, despărțită (spațiu, tab, „.” sau „,” înaintea ei); înainte de ea 1–90 de semne, fără
+  `.!?()-–`, cu un cuvânt de rol (grup, comisi, consiliu, scris, raport, autor, supleant, deputat, parlament, președin,
+  membr, comisar, vicepre) și cu literă mică la început (sau „Membr…”, „Președin…”, „Vicepreședin…”, „Comisar…”,
+  „Raportor…”); după ea o majusculă sau „(”. Fără liniuță: doar „în scris.” + spațiu + majusculă. EP3 și EP2 se încearcă
+  de două ori (pot sta în orice ordine).
+- **EP7** resturi de listă: un rând care e doar un număr cu punct („3.”) iese; un „(” de la capătul rândului (titlu tăiat
+  de sursă unde a scos trimiterea) iese.
+- **EP4** granițele: un text nou începe la „Următorul punct … ordinea de zi” (în primele 80 de semne) sau la un rând de
+  titlu care se termină cu „(dezbatere)” / „(prezentare succintă)”; un text se încheie după „Dezbaterea a fost închisă.”.
+- **EP5** textele sub 100 de cuvinte ies (titluri și liste de procedură): 430 de bucăți, 5.590 de cuvinte.
 - **EP6** un text identic cu unul de dinainte iese (0 azi).
 - **Alegerea:** nimic ales „după gust”; ce s-ar scoate pentru politică sau nume hotărăște Î68 (2)–(3).
