@@ -1,0 +1,5 @@
+12 straturi, lot 6 x 128: verificarea ar scrie arena 2119 MiB, zona 1088 KiB (483 lansari); + acc 373 MiB = 2493 MiB; RAM pe gazda: varf 0.14 MiB, dupa 0 o
+12 straturi, lot 6 x 512: verificarea ar scrie arena 4689 MiB, zona 1088 KiB (483 lansari); + acc 373 MiB = 5063 MiB; RAM pe gazda: varf 0.19 MiB, dupa 0 o
+32 straturi (reteta 16 + --mareste-16, cu T51-1), lot 6 x 128: arena 5092 MiB -> incap in 7474 MiB
+16 straturi, lot 6 x 128: verificarea ar scrie arena 2713 MiB, zona 1440 KiB (639 lansari); + acc 482 MiB = 3196 MiB; RAM pe gazda: varf 0.15 MiB, dupa 0 o
+16 straturi, lot 6 x 512: verificarea ar scrie arena 5986 MiB, zona 1440 KiB (639 lansari); + acc 482 MiB = 6468 MiB; RAM pe gazda: varf 0.19 MiB, dupa 0 o

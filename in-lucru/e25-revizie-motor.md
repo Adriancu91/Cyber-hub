@@ -1,1 +1,1 @@
-ocupat · început 2026-12-28 11:28 · sarcina: citirea candidatului cand-857n (854e4dd) și a întrebărilor noi ale centrului · estimat gata: 12:40
+liber · terminat 2026-12-28 11:31 · următorul pas: primul raport la 16 straturi pe cand-857n (poarta P-A, arena aleasa 3.139 / ~5.736, heap) și orice întrebare nouă a centrului
