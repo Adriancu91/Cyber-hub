@@ -33,3 +33,4 @@
 - 2026-12-28 00:36 (tura 33): Gutenberg EN 6+7 „gata” — sumele M-73 verificate 4/4 (oglinda 28/28, proba la octet, în plajă): 1.287 de cărți, 83.384.904 cuvinte → kronos; totalul „gata” ≈131,3 mil.; Î62–Î65 tot fără răspuns.
 - 2026-12-28 04:35–04:41 (tura 34): FuLG — a doua citire (LICENSE.md ODC-BY §2.4, v2, lucrarea): nu trece; proba de 9 fișiere (~2 % Wikimedia, ~15 % din 2023+), nicio felie utilă; rândul în NU-SE-POATE, Î66.
 - 2026-12-28 08:35–08:37 (tura 35): Î62–Î66 în HOTARARI; rețetele G5 (copii), discuțiile RO (exportul din 1 dec, recitit: aceeași sumă) și M1 + M2 marcate de rulat și predate Laboratorului prin centru; testele uneltelor verzi; Î67 (M2 „gata”).
+- 2026-12-28 12:34–12:38 (tura 36): M1 + M2 „gata” — sumele M-76 verificate (7/7, 5/5, numărătorile la octet): 862.161 de cuvinte → kronos, raftul „manuale EN”; discuțiile RO puse deoparte (suma OK); totalul „gata” ≈132,2 mil.; felia de copii vine pe la miezul nopții.

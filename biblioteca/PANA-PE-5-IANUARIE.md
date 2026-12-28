@@ -39,7 +39,7 @@ Kronos le numără Laboratorul la pachet). „Gata” = proba de 30 trecută + �
   raftul după 5 ianuarie), M1 *Light and Matter* (243.190, MĂSURAT) împreună cu M2 (618.971, MĂSURAT; „gata” după Î67).
 - Dacă trec verificările lor: **≈131,3 + ~130 + 0,24 (+ 0,62) ≈ 262 mil. de cuvinte „gata”** (SOCOTIT), tot ≈38,15 mil. în română.
 
-## 1e. La zi, 28 dec 2026, 12:40 (tura a treizeci și șasea)
+## 1e. La zi, 28 dec 2026, 12:37 (tura a treizeci și șasea)
 - **Manualele EN „gata”** (Î65, Î67; sumele M-76 verificate, `rafturi/manuale.md` §10): M1 *Light and Matter* **243.190** și
   M2 Kuphaldt **618.971** = **862.161 de cuvinte** (MĂSURAT pe TUF). Împreună cu §1–§1c: **≈132,2 mil.** (**≈38,15 mil. în română**).
 - **Discuțiile Wikipediei RO** sunt pe TUF, puse deoparte: 1.038.668.976 o., SHA-256 întreagă la fel cu cea publicată de

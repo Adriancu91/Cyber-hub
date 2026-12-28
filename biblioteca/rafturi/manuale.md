@@ -325,7 +325,7 @@ Pregătire (Î59 (3): arhiva în sesiune doar pentru unealtă și probă); „ga
   mică. Martori ar exista (archive.org are PDF-urile, încărcate pe 2–3 ian 2022: `simple_nature`, `me_20220102`,
   `fac_20220102`, `mod_20220102`, `cp_20220102`), dar câștigul e mic; nu le fac acum.
 
-## 10. M1 și M2: sumele Laboratorului și „gata” (tura a treizeci și șasea, 28 dec 2026, 12:40)
+## 10. M1 și M2: sumele Laboratorului și „gata” (tura a treizeci și șasea, 28 dec 2026, 12:37)
 Laboratorul a rulat `retete/manuale-en/RETETA-TEXT.md` pe TUF, fără descărcare (M-76, 28 dec 09:17; raportul
 `laborator-tuf/biblioteca/manuale-en-text-20261228/SUME.md`). Judecata e cea scrisă înainte, în rețetă („altă sumă → oprire”);
 am refăcut eu fiecare punct din fișierele urcate:
