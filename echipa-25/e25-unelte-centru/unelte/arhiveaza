@@ -12,9 +12,10 @@ NU rescrie secțiunile „Acum” (asta cere judecata centrului) și nu atinge r
 Un fișier sub limita lui (REGULI §3) nu e atins (ORICUM=1 îl scurtează totuși). --arata = doar spune ce ar muta. HUB=<cale> = alt hub (probe pe o copie); FARA_PUSH=1 = doar commit-uri locale.
 """
 import os, re, subprocess, sys
-from datetime import datetime, timedelta, timezone
+from datetime import datetime, timedelta
+from zoneinfo import ZoneInfo   # ora României, cu tot cu ora de vară
 
-RO = timezone(timedelta(hours=2)); ACUM = datetime.now(RO)
+RO = ZoneInfo('Europe/Bucharest'); ACUM = datetime.now(RO)
 ZILE = int(os.environ.get('ZILE', '2')); PASTREAZA = int(os.environ.get('PASTREAZA_PREDARE', '5'))
 FISIERE = {'predare': 'centru/PREDARE.md', 'coada': 'placa/COADA.md', 'comenzi': 'COMENZI.md'}
 LIMITE = {'centru/PREDARE.md': 60, 'placa/COADA.md': 80, 'COMENZI.md': 80}   # REGULI §3 (rânduri; COMENZI în KB)

@@ -7,7 +7,8 @@ NU pornește nimic și nu atinge stația. HUB=<cale> = alt hub (probe pe o copie
 FORTAT=1 = scrie și dacă ultima notă de la C-205 nu se potrivește (OCUPAT peste OCUPAT, LIBER fără OCUPAT).
 """
 import hashlib, os, re, subprocess, sys
-from datetime import datetime, timedelta, timezone
+from datetime import datetime, timedelta
+from zoneinfo import ZoneInfo   # ora României, cu tot cu ora de vară
 
 LUNI = 'ian feb mar apr mai iun iul aug sep oct noi dec'.split()
 COMANDA = 'C-205'
@@ -60,7 +61,7 @@ def main():
         sys.exit('!!! DECIZII / COADA / COMENZI au schimbări necomise — comite-le sau aruncă-le întâi')
     if not os.environ.get('FARA_PUSH') and sh('git', 'pull', '-q', '--rebase', ok=False)[0]:
         sys.exit('!!! PULL EȘUAT — nu scriu pe un hub vechi')
-    acum = datetime.now(timezone(timedelta(hours=2))); T = f'{acum:%Y-%m-%d %H:%M}'; zi = f'{acum.day} {LUNI[acum.month - 1]} {acum:%H:%M}'
+    acum = datetime.now(ZoneInfo('Europe/Bucharest')); T = f'{acum:%Y-%m-%d %H:%M}'; zi = f'{acum.day} {LUNI[acum.month - 1]} {acum:%H:%M}'
     C = open('COMENZI.md', encoding='utf-8').read(); st = starea_windows(C); nume = a[0]
     if not re.fullmatch(r'[A-Za-z0-9._-]+', nume): sys.exit('!!! numele probei: doar litere, cifre, punct, liniuță')
     if gata:

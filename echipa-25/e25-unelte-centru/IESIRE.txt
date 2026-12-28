@@ -199,3 +199,4 @@ $ centru/unelte/tura abc
 folosire: tura [ore]
 cod 1
 
+(după probele de mai sus: `proba-note` și `arhiveaza` iau ora României din zona «Europe/Bucharest», nu dintr-un +2 fix; rulate din nou pe copie, 2026-12-28 19:24 — aceleași rânduri, socoteala octeților iese la fel.)
