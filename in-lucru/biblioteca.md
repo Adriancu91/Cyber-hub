@@ -1,1 +1,1 @@
-ocupat · început 2026-12-29 00:40 · sarcina: DGT-TM 2012 v2 la sume → propunerea „gata” (proba 3 pe arhivele 2, 3, 5, 6) · estimat gata: 02:10
+liber · terminat 2026-12-29 00:56 · următorul pas: sumele DGT-TM v3 (§4f) → Î75 → gata; CURIA la sume → rețeta de curățare; RoDraCor, old.gov.md

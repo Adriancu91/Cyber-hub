@@ -340,7 +340,7 @@ Hotărârile centrului din 27 dec 11:39 (Î57 și Î58, „(a) la toate”), în
   câteva acte foarte scurte — sub prag, nu le schimb.
 - ~~Ce mai trebuie: rerularea cu 0.2.0~~ — făcută (mai jos, v2).
 
-### 14b. v2 la sume, proba pe arhivele nevăzute, v3 (tura a patruzeci și una, 29 dec 2026, 00:40–02:20)
+### 14b. v2 la sume, proba pe arhivele nevăzute, v3 (tura a patruzeci și una, 29 dec 2026, 00:34–00:55)
 - **Sumele v2 (M-82, 20:55–20:57):** 3 teste, Rust = martorul (`cmp`), verificările §4c = rețeta; **2.362 de acte, 4.902.779 de
   cuvinte** (MĂSURAT; `tm2/texte.jsonl` `24b664fd…e9a7`); TM8 180 de acte, în plaja 50–250; cuvintele puțin peste plaja
   4,4–4,8 mil. (de ce: rețeta, după §4c). Am adus aici toate 6 arhivele: sumele = cele de pe TUF (6 / 6).

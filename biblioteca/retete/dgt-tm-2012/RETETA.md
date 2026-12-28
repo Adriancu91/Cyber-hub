@@ -1,5 +1,5 @@
 # Rețeta `dgt-tm-2012` — DGT-TM, ediția 2013 (actele UE din 2012, traducerea oficială în română) v3 — RERULAREA §4 CU `dgt_tm` 0.3.0 (TM8 mai larg, TM9–TM12)
-**v3 (tura a patruzeci și una, 29 dec 2026, ~02:15):** sumele v2 ale Laboratorului (M-82, 28 dec 20:57; 2.362 de acte, 4.902.779
+**v3 (tura a patruzeci și una, 29 dec 2026, ~00:50):** sumele v2 ale Laboratorului (M-82, 28 dec 20:57; 2.362 de acte, 4.902.779
 de cuvinte) sunt bune, dar proba mea pe arhivele **nevăzute** 2, 3, 5, 6 a dat **20 / 30** (§4e) → reguli noi de curățare
 (TM9–TM12, §4d), TM8 lărgit după o listă de sancțiuni scăpată, unealta 0.3.0; proba 7 pe toată ieșirea = **28 / 30**, date
 despre oameni obișnuiți 0. **De rulat acum: doar §4 din nou** (fără descărcare), ieșirea în `$D/tm3`; verificarea: §4f.
