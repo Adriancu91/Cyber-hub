@@ -1,0 +1,38 @@
+{
+ "sursa": "Europarl v7 (Philipp Koehn), perechea română–engleză; doar partea română (dezbaterile Parlamentului European, ian. 2007 – nov. 2011)",
+ "pagina": "https://www.statmt.org/europarl/",
+ "licenta": "NECLARĂ (Î68 (1)): pagina corpusului scrie doar „We are not aware of any copyright restrictions of the material” (citit 28 dec 2026); avizul juridic de azi al Parlamentului răspunde 403; avizul vechi (europarl.europa.eu/guide/disclaimer/default_en.htm, 2005): „Reproduction is authorised, provided the source is acknowledged, save where otherwise stated.”",
+ "mentiune_ceruta": "citarea lucrării Koehn, MT Summit 2005; „© Uniunea Europeană, sursa: Parlamentul European”",
+ "robots": "statmt.org/robots.txt: 404 (nu există), citit 28 dec 2026",
+ "adus": "2026-12-28, în sesiunea biblioteca, doar pentru probă și martor (în afara hub-ului, șters la sfârșit); nu e copia bibliotecii",
+ "fisiere": [
+  {
+   "nume": "ro-en.tgz",
+   "adresa": "https://www.statmt.org/europarl/v7/ro-en.tgz",
+   "octeti": 38180223,
+   "sha256": "c7006977734fd6411ddc9275941eab38faa35d62657ad05448334cb5ddaace5f",
+   "last_modified": "Wed, 16 May 2012 02:40:06 GMT",
+   "inauntru": "europarl-v7.ro-en.ro",
+   "octeti_dezarhivat": 66351705,
+   "sha256_dezarhivat": "a1e93417cfa092b185ae6637f9c7cfe3d96248b1a4f16fc7c813d7fc5a11850d"
+  }
+ ],
+ "numaratori_sursa": {
+  "randuri": 399375,
+  "cuvinte_wc": 9628010,
+  "scris_de_sursa_cuvinte": 9628010
+ },
+ "iesire_martor": {
+  "texte": 1238,
+  "cuvinte": 9573237,
+  "texte.jsonl": {
+   "octeti": 66535913,
+   "sha256": "98915cf41e553fef00c510ce973222958542dcd159b2e97b018cfc61e215dd71"
+  },
+  "numaratori.json": {
+   "octeti": 362,
+   "sha256": "08aabe1deb26b27334fd5cfc444d64426da6353970402a0e6d6d0f254d109cd7"
+  }
+ },
+ "stare": "ciornă; nu se rulează înainte de Î68"
+}

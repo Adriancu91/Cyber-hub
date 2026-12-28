@@ -796,3 +796,41 @@ scrisă de un om în 2019; proba a treia **30 / 30** (MĂSURAT, citite de mine);
 M1 și M2 e aceeași rețetă, câteva secunde, deci o cer Laboratorului împreună. **Variante:** (a) „gata” la sumele
 Laboratorului (`8007d44b…`, `8187998a…`), raftul „manuale EN”, cu atribuirea CC BY 4.0; (b) se rulează, dar rămâne
 nepredat până la altă probă. **Recomand (a)** — e la fel ca M1, cu o probă mai bună.
+
+## Î68 (părere + aprobare, punctele 1, 2, 3, 7, 8) — Europarl RO (dezbaterile Parlamentului European 2007–2011, ~9,57 mil. de cuvinte): îl luăm?
+Fișa `rafturi/europarl-ro.md`, rețeta-ciornă `retete/europarl-ro/RETETA.md`, manifestul `manifeste/europarl-ro.json`.
+Cea mai mare sursă românească nouă găsită azi sub 1 GB: o arhivă de 38 MB, **9.573.237 de cuvinte** după curățare
+(MĂSURAT pe copia mea de probă), traducerea oficială a Parlamentului, scrisă de oameni; proba 2: **28 / 30 curate**, 0
+bănuieli de traducere automată. Kronos îl are deja în W2 (vechiul amestec), dar pe niciun raft.
+- **(1) Licența (punctul 1):** pagina corpusului spune doar că nu știe de restricții (nu e o licență); avizul juridic de azi
+  al Parlamentului e necitibil (403); avizul din 2005, citit: „Reproduction is authorised, provided the source is
+  acknowledged, save where otherwise stated”; pentru DCEP (alt corpus) Parlamentul cedează drepturile doar „for research
+  purposes”; legea română (art. 9 lit. b) lasă libere textele oficiale politice și traducerile lor oficiale.
+  **Variante:** (a) se ia, cu mențiunea sursei (avizul 2005 + art. 9 lit. b); (b) nu se ia până se citește avizul de azi
+  (cine îl poate deschide: centrul, Adrian dintr-un navigator); (c) nu se ia (ca la DCEP). **Recomand (b)**, apoi (a) dacă
+  avizul de azi spune la fel ca cel din 2005 — e cel mai mare câștig în română, dar licența trebuie citită, nu presupusă.
+- **(2) Politica (punctul 3):** tot raftul e dezbatere politică (partide, alegeri, Rusia, migrație). **Variante:** (a) raft
+  separat „dezbateri UE”, cu eticheta anilor, la fel ca „drept UE” — Adrian hotărăște dacă intră în vreun set; (b) nu se
+  ia. **Recomand (a)**: sunt opinii ale aleșilor, rostite public și traduse oficial; Kronos le învață ca dezbatere, nu ca
+  adevăr.
+- **(3) Numele (punctul 2):** aleșii și comisarii rămân (oameni publici, ca la Î57 (2)). În discursuri apar și nume de
+  oameni obișnuiți (victime, condamnați, deținuți politici — 2 în proba de 30 de ferestre). **Variante:** (a) rămân (sunt
+  cazuri publice, citate de Parlament); (b) un program scoate textele cu tiparele „cazul lui …”, „dl / dna … a fost
+  arestat / condamnat / ucis” (de măsurat cât); (c) cititorii le citesc (sunt pe pauză). **Recomand (a)** pentru „gata”, cu
+  (b) măsurat de mine înainte de rulare, ca Adrian să vadă cât ar ieși.
+- **(4) Aducerea (punctul 7):** 38 MB, sub 1 GB, de pe `statmt.org` (`robots.txt` nu există): Laboratorul, după rețetă,
+  **doar după (1)**. „Gata” după proba a treia (pe ieșirea unealtei Rust) și sumele Laboratorului (punctul 8).
+
+## Î69 (aprobare, punctele 1, 7) — DGT-TM 2012–2020 (memoria de traducere a Comisiei, actele UE în română): peste 5 GB, întrebare pentru Adrian?
+Pagina JRC `joint-research-centre.ec.europa.eu/language-technology-resources/dgt-translation-memory_en` (citită azi):
+aceeași cesiune ca DGT-Acquis, „for all kinds of use” (Decizia Comisiei din 12 dec. 2011), cu mențiunea sursei. Ar aduce
+actele UE în română **de după 2011** (DGT-Acquis, „gata”, are doar 2004–2011). **Dar:** (i) arhivele sunt pe același server
+`wt-public.emm4u.eu` cu `robots.txt` 403 (Î55 (1) a dat „da” doar pentru cele două arhive DGT-Acquis); (ii) fiecare arhivă
+are **toate cele 24 de limbi** împreună, în TMX: 2012–2016 = 32 de arhive, **3.128.209.887 o.**, 2017–2020 = 12 arhive,
+**2.059.114.066 o.** → **~5,19 GB** (MĂSURAT: doar cereri `HEAD`, nimic descărcat), din care româna e cam 1 / 24;
+(iii) e o memorie de traducere: propoziții (unități), fără ordinea documentelor, fiecare propoziție o dată pe ediție — un
+text mai slab decât actele întregi; (iv) cuvintele în română: nescrise în pagină (statisticile sunt într-un PDF pe același
+server 403; necitit) — SOCOTIT grosier: zeci de milioane, de măsurat pe o arhivă.
+**Variante:** (a) întrebare la Adrian (peste 5 GB, server 403), cu propunerea: întâi **o singură arhivă** (~100 MB) adusă
+de mine pentru probă și măsurare, apoi hotărârea; (b) după 5 ianuarie; (c) nu. **Recomand (b)**: nu poate fi „gata” până
+pe 3 ianuarie (5 GB, unealtă TMX nouă, probă), iar până atunci Europarl (Î68) aduce mai mult, mai repede.

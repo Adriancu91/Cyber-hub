@@ -1,0 +1,91 @@
+# Fișa „dezbateri UE (traducere oficială)” — Europarl v7, partea română — sesiunea `biblioteca`, 28 dec 2026
+
+**Starea: verificat pe copia mea de probă, NU „gata”.** Așteaptă Î68 (licența, politica, numele). Rețeta:
+`retete/europarl-ro/RETETA.md` (v0, de rulat după răspuns). Niciun text din sursă în hub.
+De ce acum: nota centrului din 28 dec 14:58 cere text **în română** scris de oameni, cu licență curată. Europarl e cea
+mai mare sursă românească nouă găsită azi care se poate aduce sub 1 GB: **~9,57 mil. de cuvinte** (MĂSURAT), adică
++~25 % față de cele ~38,15 mil. de cuvinte românești „gata”.
+
+## 1. Ce e
+Dezbaterile din plenul Parlamentului European, ianuarie 2007 – noiembrie 2011, în română, aliniate pe propoziții cu
+engleza (Philipp Koehn, „Europarl: A Parallel Corpus for Statistical Machine Translation”, MT Summit 2005). Textul
+românesc e **traducerea oficială** a Parlamentului (făcută de traducătorii lui, oameni) pentru discursurile ținute în alte
+limbi, plus discursurile ținute în română. În 2007–2011 Parlamentul nu folosea traducere automată pentru dezbateri; în
+proba mea nu e nicio urmă de traducere automată (§4). E același fișier din care Kronos are deja „Europarl” în W2
+(`CE-AVEM.md` §1), dar Kronos-ul nou pornește de la zero, iar pe niciun raft nu stă încă.
+
+## 2. Licența și regulile site-urilor (citite azi, 28 dec)
+- **Pagina corpusului** `https://www.statmt.org/europarl/` (citită 16:40): la „Terms of Use” scrie doar „We are not aware
+  of any copyright restrictions of the material” și roagă să fie citată lucrarea. **Nu e o licență**, e o părere a celui
+  care a adunat textul. `robots.txt` al site-ului: **404** (nu există; RFC 9309: se poate aduna).
+- **Parlamentul European, avizul juridic**: pagina de azi (`europarl.europa.eu/legal-notice/en/`, `/ro/`) răspunde **403**
+  (și unealta mea de citire, și terminalul) → **necitibilă azi**. Pagina veche a Parlamentului
+  `https://www.europarl.europa.eu/guide/disclaimer/default_en.htm` (din 2005, copie din 23 oct 2026, citită de unealta
+  de citire): „Reproduction is authorised, provided the source is acknowledged, save where otherwise stated.” — fără
+  „necomercial”, fără nimic despre extragere sau antrenare. E pagina din anii în care s-au publicat dezbaterile.
+- **Dar:** pentru alt corpus al Parlamentului, DCEP (pagina JRC, citită azi), Parlamentul cedează drepturile „for research
+  purposes” — doar pentru cercetare. Asta arată că Parlamentul poate pune condiții mai strânse decât avizul general.
+- **`robots.txt` al Parlamentului** (citit azi): oprește `/debats/`, `/searchdeb/`, `/pv1/`, `/pv2/` pentru toți roboții —
+  adică paginile dezbaterilor nu se adună de pe site. Noi **nu** am lua nimic de pe site: doar arhiva gata făcută de pe
+  `statmt.org`.
+- **Legea română** (art. 9 lit. b, Legea 8/1996, citit 24 dec în `rafturi/legi.md` §1): „textele oficiale de natură
+  politică … şi traducerile oficiale ale acestora” nu sunt ocrotite. Dezbaterile din plen și traducerea lor oficială par să
+  intre aici, dar e citirea mea (nu sunt avocat) și e legea română, nu a Parlamentului European.
+- **Ce s-ar scrie lângă date și în atribuiri:** „Europarl v7 (statmt.org/europarl), după dezbaterile Parlamentului European
+  2007–2011, © Uniunea Europeană; sursa: Parlamentul European” + citarea lucrării lui Koehn (2005).
+→ Licență **neclară** (punctul 1): **Î68 (1)**.
+
+## 3. Ce am adus și ce am măsurat (proba în afara hub-ului, ștearsă la sfârșit)
+| fișier | octeți | SHA-256 | cum |
+|---|---|---|---|
+| `ro-en.tgz` (`https://www.statmt.org/europarl/v7/ro-en.tgz`, din 16 mai 2012) | 38.180.223 | `c7006977734fd6411ddc9275941eab38faa35d62657ad05448334cb5ddaace5f` | MĂSURAT |
+| înăuntru: `europarl-v7.ro-en.ro` | 66.351.705 | `a1e93417cfa092b185ae6637f9c7cfe3d96248b1a4f16fc7c813d7fc5a11850d` | MĂSURAT |
+| înăuntru: `europarl-v7.ro-en.en` (nu se folosește) | 58.685.385 | — | MĂSURAT |
+
+- 399.375 de rânduri (= SCRIS DE SURSĂ), **9.628.010 cuvinte** după `wc` (= SCRIS DE SURSĂ: 9.628.010), 78 de rânduri goale,
+  niciun rest XML (MĂSURAT).
+- **Diacriticele sunt amestecate:** 709.637 de litere cu sedilă (ş ţ, mai ales 2007–2010) lângă 440.346 cu virgulă (MĂSURAT).
+- **Resturi de marcaj:** sursa a scos numele vorbitorului, dar a lăsat începutul rolului lui („în scris. - ”, „membră a
+  Comisiei - ”, „raportor. - ”, „în numele Grupului ALDE. - ”…) la 8.759 de rânduri, și eticheta limbii originale
+  („(DE) ”, „(PL) ”) la 10.650 de rânduri (MĂSURAT).
+- **Granițele dezbaterilor lipsesc:** fișierul aliniat e un singur șir de propoziții; zilele și punctele de pe ordinea de
+  zi nu sunt marcate. Le refac după anunțurile scrise de Parlament („Următorul punct pe ordinea de zi…”, titlurile cu
+  „(dezbatere)”, „Dezbaterea a fost închisă.”) — regula EP4.
+- Repetiții: 2.665 de rânduri scurte de procedură apar de mai multe ori („(Aplauze)” 896, „Dezbaterea a fost închisă.” 479)
+  — rămân la locul lor (sunt partea firească a stenogramei); dubluri de text întreg: 0 (MĂSURAT după EP4).
+
+## 4. Proba citită de mine
+- **Proba 1** (fișierul brut, 30 de ferestre a câte 4 rânduri, sămânța 20261228): **25 / 30 curate, 5 cu resturi** (toate 5
+  = începutul de rol rămas de la numele scos). Altă limbă 0, bănuială de traducere automată 0, dubluri 0. → sub 27:
+  regula EP3 (scoate resturile de rol), apoi altă probă.
+- **Proba 2** (după EP0–EP3 și granițele EP4 fără titluri; 30 de texte luate la întâmplare, din fiecare 5 rânduri de la un
+  loc întâmplător, sămânța 2026122802): **28 / 30 curate**, 2 cu resturi (un titlu de punct nou lipit la capătul textului
+  dinainte; o listă de titluri trunchiate, text de 189 de cuvinte), altă limbă 0, bănuială de traducere automată 0,
+  dubluri 0, greșite sau învechite 0. După probă am pus și titlurile „(dezbatere)” / „(prezentare succintă)” ca graniță
+  (EP4) — schimbă doar unde se taie textele, nu literele; textele sub 100 de cuvinte ies (EP5: 430 de bucăți, 5.627 de
+  cuvinte, mai ales titluri și liste de procedură).
+- **Greșeli mărunte ale traducătorilor** văzute în probă (litere, acorduri: „unu raport”, „ar spus”, „sănătăți”, „ca” în loc
+  de „că”): puține, ale omului; **nu le îndrept acum** (îndreptarea de mână e doar pe TUF, cu jurnal; aici rămân cum sunt).
+- **Subiecte delicate (punctul 3):** totul e **politică** (dezbateri de partide, alegeri, Rusia, Kosovo, Zimbabwe, Libia);
+  în probă și violență relatată (o crimă de onoare citată dintr-un raport, pedeapsa cu moartea). Nimic pentru adulți, de ură
+  sau extremist în probă, dar într-un parlament apar și discursuri ale partidelor extreme. → **Î68 (2)**.
+- **Nume (punctul 2):** deputați, comisari, miniștri — oameni publici în funcția lor (ca la Î57 (2): rămân); dar și **nume
+  de oameni obișnuiți** pomeniți în cazuri de drepturile omului (în probă: 2 nume, o victimă și un condamnat). → **Î68 (3)**.
+
+## 5. Ce iese din martor (MĂSURAT, `europarl_martor.py`, 28 dec 16:44, pe fișierul de mai sus)
+| ce | cât |
+|---|---|
+| **texte pe raft** | **1.238** (mediana ~5.700 de cuvinte; cel mai lung ~230.000 — o zi întreagă fără anunțuri) |
+| **cuvinte pe raft** | **9.573.237** (din 9.628.356 numărate la fel la intrare; 99,4 %) |
+| EP1 litere cu sedilă aduse la virgulă | 709.637 |
+| EP2 etichete de limbă scoase | 14.077 |
+| EP3 / EP3b resturi de rol scoase | 10.145 / 215 |
+| EP5 texte scurte scoase | 430 (5.627 de cuvinte) |
+| EP6 dubluri întregi | 0 |
+| `texte.jsonl` | 66.535.913 o., `98915cf41e553fef00c510ce973222958542dcd159b2e97b018cfc61e215dd71` |
+| `numaratori.json` | 362 o., `08aabe1deb26b27334fd5cfc444d64426da6353970402a0e6d6d0f254d109cd7` |
+
+Rămân ~177 de rânduri cu un rest de rol pe care EP3 nu-l prinde (de ex. „în scri. - ”, „prim-ministrul … - ”), adică
+~0,04 % din rânduri (MĂSURAT): sub prag, le las.
+Unealta Rust (`biblioteca/unelte/europarl_ro`, `no_std + alloc`) o scriu **după** răspunsul la Î68, cu aceleași reguli
+și cu martorul la octet; acum e doar martorul, ca să nu scriu cod pentru un raft care poate nu se ia.
