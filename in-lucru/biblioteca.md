@@ -1,1 +1,1 @@
-liber · terminat 2026-12-28 08:37 · următorul pas: verificarea sumelor Laboratorului (copii, M1, M2) → „gata”; Î67
+ocupat · început 2026-12-28 12:36 · sarcina: verificarea sumelor Laboratorului (M-76: M1, M2, discuțiile RO) → „gata” · estimat gata: 13:40
