@@ -57,12 +57,43 @@ def mici(t):
     return "".join(MICI.get(ch, ch) for ch in t)
 
 
+TIPARE_PERSOANE_2 = ["născut la ", "născută la ", "nascut la ", "nascuta la "]  # 0.3.0 (după proba 6)
+TIPARE_CU_CIFRA = ["născut în ", "născută în ", "nascut in ", "data nașterii", "data nasterii", "data de naștere"]
+TIPARE_PERSOANE_3 = ["pașapoarte:", "pașaport rusesc"]
+
+
+def cifra_dupa(c, p):
+    i = c.find(p)
+    while i >= 0:
+        a = i + len(p)
+        if any("0" <= ch <= "9" for ch in c[a:a + 40]):
+            return True
+        i = c.find(p, a)
+    return False
+
+
+def alias(c):
+    i = c.find("alias")
+    while i >= 0:
+        ina = c[i - 1] if i > 0 else None
+        dup = c[i + 5] if i + 5 < len(c) else None
+        if (ina is None or ina in " \n([") and not (dup is not None and dup.isalnum()):
+            return True
+        i = c.find("alias", i + 5)
+    return False
+
+
 def persoane(segs):
     c = mici("\n".join(segs))
-    for p in TIPARE_PERSOANE:
+    for p in TIPARE_PERSOANE + TIPARE_PERSOANE_2 + TIPARE_PERSOANE_3:
         if p in c:
             return p
+    for p in TIPARE_CU_CIFRA:
+        if cifra_dupa(c, p):
+            return p
     t = mici("\n".join(segs[:4]))
+    if ("măsuri restrictive" in t or "măsurilor restrictive" in t) and alias(c):
+        return "alias"
     for p in TIPARE_NUMIRE:
         if p in t:
             return p

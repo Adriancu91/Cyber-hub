@@ -170,14 +170,54 @@ pub fn mici(s: &str) -> String {
         .collect()
 }
 
+/// TM8 (0.3.0, mai larg după proba 6, care a găsit o listă de sancțiuni scăpată: „născut la …”, „pașaport rusesc nr.”):
+/// tiparele „născut(ă) la” oriunde; „născut(ă) în” și „data nașterii” urmate în cel mult 40 de caractere de o cifră
+/// („născut în 1951”, „Născut în provincia Daraa, în 1964”; nu „„născut în țară” înseamnă …”); „pașapoarte:”, „pașaport
+/// rusesc”; și „alias” într-un act al cărui titlu (primele 4 segmente) vorbește de „măsuri restrictive” (listele de sancțiuni).
+pub const TIPARE_PERSOANE_2: [&str; 4] = ["născut la ", "născută la ", "nascut la ", "nascuta la "];
+pub const TIPARE_CU_CIFRA: [&str; 6] = ["născut în ", "născută în ", "nascut in ", "data nașterii", "data nasterii", "data de naștere"];
+pub const TIPARE_PERSOANE_3: [&str; 2] = ["pașapoarte:", "pașaport rusesc"];
+
+fn cifra_dupa(c: &str, p: &str) -> bool {
+    let mut i = 0;
+    while let Some(k) = c[i..].find(p) {
+        let a = i + k + p.len();
+        if c[a..].chars().take(40).any(|x| x.is_ascii_digit()) {
+            return true;
+        }
+        i = a;
+    }
+    false
+}
+
+fn alias(c: &str) -> bool {
+    let mut i = 0;
+    while let Some(k) = c[i..].find("alias") {
+        let a = i + k;
+        let inainte = c[..a].chars().next_back();
+        let dupa = c[a + 5..].chars().next();
+        if inainte.map(|x| matches!(x, ' ' | '\n' | '(' | '[')).unwrap_or(true) && !dupa.map(|x| x.is_alphanumeric()).unwrap_or(false) {
+            return true;
+        }
+        i = a + 5;
+    }
+    false
+}
+
 /// TM8: tiparul găsit în segmentele actului (după TM2), sau `None`.
 pub fn persoane(segs: &[String]) -> Option<&'static str> {
     let c = mici(&segs.join("\n"));
-    if let Some(p) = TIPARE_PERSOANE.iter().find(|p| c.contains(**p)) {
+    if let Some(p) = TIPARE_PERSOANE.iter().chain(TIPARE_PERSOANE_2.iter()).chain(TIPARE_PERSOANE_3.iter()).find(|p| c.contains(**p)) {
+        return Some(*p);
+    }
+    if let Some(p) = TIPARE_CU_CIFRA.iter().find(|p| cifra_dupa(&c, p)) {
         return Some(*p);
     }
     let k = segs.len().min(4);
     let t = mici(&segs[..k].join("\n"));
+    if (t.contains("măsuri restrictive") || t.contains("măsurilor restrictive")) && alias(&c) {
+        return Some("alias");
+    }
     TIPARE_NUMIRE.iter().find(|p| t.contains(**p)).copied()
 }
 

@@ -43,6 +43,17 @@ fn persoane_tm8() {
     e.push(String::from("procedura de numire a personalului"));
     assert_eq!(persoane(&e), None);
     assert_eq!(mici("ĂÂÎȘȚ Ab ş"), "ăâîșț ab ş");
+    let f = |x: &str| persoane(&[String::from(x)]);
+    assert_eq!(f("X, fost ministru, născut la Damasc"), Some("născut la "));
+    assert_eq!(f("Născut în provincia D, în 1964"), Some("născut în "));
+    assert_eq!(f("„născut în țară” înseamnă o persoană"), None);
+    assert_eq!(f("Data nașterii 3.1.1968."), Some("data nașterii"));
+    assert_eq!(f("Rubrica: data nașterii (zz/ll/aa)"), None);
+    assert_eq!(f("cu pașaport rusesc"), Some("pașaport rusesc"));
+    let r = vec![String::from("privind măsuri restrictive împotriva X"), String::from("Y (alias Z), Vaduz")];
+    assert_eq!(persoane(&r), Some("alias"));
+    let r2 = vec![String::from("privind etichetele"), String::from("Y (alias Z)")];
+    assert_eq!(persoane(&r2), None);
     let mut n = Numar::default();
     n.adauga("TM8_cuv", 3);
     assert!(n.json().contains("\"TM3_cuv\": 0, \"TM8_acte_persoane\": 0, \"TM8_cuv\": 3, \"TM4_seg\""));
