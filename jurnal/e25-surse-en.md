@@ -1,0 +1,1 @@
+- 2026-12-28 18:30 · C-216: `FISE.md` cu 5 fișe (Wikimedia EN 2021 cu sume, Gutenberg pe felii, guvernul SUA, PMC / arXiv, manuale deschise) + tabelele sub / peste 1 GB; PREDARE → biblioteca și → centru. Nimic adus; guvernul SUA atârnă de Î42.

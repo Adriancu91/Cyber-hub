@@ -258,3 +258,73 @@ metadate (câțiva GB), pe care nu l-am adus. Nu dau o cifră din memorie.
 **Verdictul: de întrebat, și nu acum.** Licența e limpede pe fiecare lucrare, dar nu există azi o cale **gratuită și
 în formă de text** pentru felia noastră. Dacă centrul vrea totuși: întâi metadatele (numărătoarea pe licență și an),
 apoi întrebarea despre bani la Adrian. PubMed Central (4a) dă același fel de text, gratuit și gata scos.
+
+---
+
+## Fișa 3 — Cărți și manuale deschise CC BY / CC BY-SA, cu text, dinainte de 2022, în afara catalogului
+
+În catalog sunt deja: OpenStax, *Light and Matter*, Kuphaldt, Mechanics Map, Open RN, Open Textbook Library (harta),
+*forall x*, SICP, Erickson, Open Data Structures, cărțile Rust, Go, Python, PostgreSQL. Aici sunt doar **altele**.
+**Spus cinstit de la început:** am găsit puține surse gata de luat. Colecția mare (OAPEN) e în PDF și are o piedică de
+reguli; cele limpezi la licență sunt mici. La mai multe n-am reușit să citesc licența azi — scrie DE RECITIT.
+
+| # | sursa | ce e | licența — pagina citită azi | `robots.txt` (citit azi) | mărimea, forma | riscuri | verdict |
+|---|---|---|---|---|---|---|---|
+| M1 | **OAPEN Library** (`library.oapen.org`) — cărți academice cu acces deschis | monografii și volume de la edituri universitare, toate domeniile | licența e **pe fiecare carte**; numărătoarea de pe prima pagină (SCRIS DE SURSĂ): **CC BY 15.935**, **CC BY-SA 2.782**, CC BY-NC-ND 22.690, CC BY-NC 4.060 — toate limbile și toți anii; 45.665 de cărți și 7.711 capitole. `oapen.org/article/metadata`: lista titlurilor (cu licența) se dă gratuit bibliotecilor și agregatorilor | `library.oapen.org`: oprește căutarea și filtrele; fără semne AI. **Dar catalogul-frate `doabooks.org` scrie `Content-Signal: … ai-train=no`** | nemăsurat; aproape tot **PDF** (făcut din text, nu scanat) | (1) rezervarea împotriva antrenării a catalogului-frate, aceeași fundație (regula R-AI); (2) PDF → ne trebuie un cititor bun; (3) cărți grele, multe note și bibliografii; (4) multe nu sunt în engleză | **DOAB: nu trece. OAPEN: de întrebat**, și nu acum (PDF) |
+| M2 | **Siyavula** (`siyavula.com/read`) — manualele școlare libere din Africa de Sud | matematică și științe, clasele 4–12: explicații, exemple rezolvate, exerciții | pagina de descărcare scrie licența lângă fiecare fișier: la mai multe manuale există **„ePUB (CC-BY)”** lângă „PDF (CC-BY-ND)”; clasele 7–9 doar CC-BY-ND; informatica nu e liberă | oprește doar căi tehnice ale contului; fără semne AI | nemăsurat; ePUB = text adevărat (XHTML) | (1) **doar fișierele marcate CC-BY** (ND = fără lucrări derivate → nu); (2) anul edițiilor și lista exactă a manualelor cu ePUB CC-BY: **DE RECITIT** pe pagină, fișier cu fișier; (3) programă sud-africană (unități, exemple locale) | **trece doar ePUB-urile CC-BY**, după recitirea listei; mic (sub 1 GB) |
+| M3 | ***The American Yawp*** (`americanyawp.com`) | manual de istorie a SUA scris de sute de istorici | `americanyawp.com/text/about/`: CC BY-SA 4.0, „Free Cultural Work” | oprește doar câteva dosare de imagini și de administrare | o carte, HTML; nemăsurat | (1) site viu, îndreptat în fiecare an → trebuie o copie de până în 2021 (de unde: DE RECITIT); (2) istorie și politică = `DELICAT` | **trece la licență**; de întrebat doar copia veche |
+| M4 | ***Dive into Deep Learning*** (`d2l.ai`) | manual despre rețele neuronale, cu cod | prima pagină: textul **CC BY-SA 4.0**, codul sub o licență MIT schimbată | `robots.txt` gol | o carte; sursa e într-un depozit git (copia de la sfârșitul lui 2021) | (1) carte vie → copia git ≤ 2021; (2) jumătate e cod și formule; (3) treapta 8 / 12, nu limbă de zi cu zi | **trece la licență**; mică; rețetă ca la cărțile Rust |
+| M5 | **PlanetMath** (`planetmath.org`) | enciclopedie de matematică scrisă de voluntari, în LaTeX | prima pagină: intrările sunt sub Creative Commons „By/Share-Alike” (versiunea nu e scrisă acolo) | lipsă (404) | nemăsurat | versiunea licenței și locul arhivei: DE RECITIT; nu e manual | **de întrebat** |
+| M6 | **Language Science Press** (`langsci-press.org`) | cărți de lingvistică | **DE RECITIT**: n-am găsit azi fraza de licență pe paginile deschise (`/about`, `/catalog`); catalogul arată **400 de titluri** (SCRIS DE SURSĂ) | `Crawl-delay: 5`; fără `ai-train` | PDF; surse LaTeX pomenite pe pagina lor de date deschise | licența necitită; text de specialitate | **de întrebat** (întâi licența) |
+| M7 | **Lista AIM de manuale deschise de matematică** (`textbooks.aimath.org`) | harta manualelor universitare de matematică verificate de un comitet | pagina de criterii citită; **licența fiecărei cărți: DE RECITIT** (la *Linear Algebra* a lui Hefferon pagina scrie doar că sursa LaTeX e liberă; pagina de licență n-am găsit-o; la Levin și OpenIntro n-am prins licența) | oprește doar administrarea | zeci de cărți, multe cu sursă LaTeX / PreTeXt | licență pe carte; unele sunt NC sau ND | **hartă bună, nimic de luat azi** |
+| M8 | **Stacks project** (`stacks.math.columbia.edu`) | tratat de geometrie algebrică | licența: DE RECITIT (n-am găsit pagina; depozitul a dat 403) | oprește căutarea și paginile de statistici | 7.760 de pagini (SCRIS DE SURSĂ) | mult prea greu pentru Kronos; viu | **nu acum** |
+| M9 | **LibreTexts** | mii de manuale, toate domeniile | pagina de condiții: adresa încercată a dat 404 → **DE RECITIT**; licența e pe fiecare pagină și e amestecată (multe NC) | `Crawl-delay: 5`, „Request-rate: 1/5”; fără semne AI | foarte mare, nemăsurat | licență pe pagină; fără arhivă; ar însemna adunat pagină cu pagină, încet | **de întrebat**; nu azi |
+| M10 | **Lumen / Boundless**, **Open Book Publishers**, **Citizendium** | manuale CC BY-SA, cărți academice, enciclopedie | — | paginile au dat **403 / 429 → ne oprim** (nu ocolim) | — | — | **nu trec azi** (necitibile din cloud; de reluat, poate de pe TUF) |
+| M11 | **Pressbooks Directory** | catalog de mii de cărți deschise, licență pe carte | catalogul e o aplicație care nu se citește din terminal | catalogul nu oprește nimic; gazdele cărților au dat 403 bibliotecii (`CATALOG.md` 10.9, 10.10) | — | — | de reluat de pe TUF |
+
+**Pe scurt.** Din pasul 3 nu iese azi nicio colecție mare gata de adus. Ies trei surse mici cu licență limpede
+(Siyavula ePUB CC-BY, *The American Yawp*, *Dive into Deep Learning*) și o colecție mare cu două piedici (OAPEN).
+Cea mai folositoare pentru un model mic ar fi Siyavula: explicații de nivel școlar, scrise de profesori.
+
+---
+
+## Tabelul 1 — sub 1 GB (pot porni azi, în ordinea în care le-aș lua)
+
+„Pot porni” = licența și regulile sunt citite și calea de aducere e cunoscută. Tot ce e aici cere apoi proba de 30.
+
+| # | sursa | mărimea | cuvinte (SOCOTIT) | verdict | ce mai lipsește |
+|---|---|---|---|---|---|
+| 1 | **Gutenberg EN, felii** (Fișa 5): `t9` societate; `t10` fără medicină; `t2`; `t4`; teatru; poezie; eseuri (în două); literatură tradusă; umor; artă; filosofi; muzică; povești; lingvistică; `t3` pe clase (E, F, G, C, A) | fiecare 0,01–0,7 GB (eseurile ~0,9) | de la 2 la ~136 mil. pe felie; împreună ~0,84 mld. | **trece** | rețeta există (G4 / G5): se schimbă doar raftul; ~5 ore la 1.000 de cărți |
+| 2 | **Cele patru Wikimedia mici, copia din 20 dec 2021** (Fișa 2): Simple English Wikipedia, Wikibooks, Wikiversity, Wikivoyage | **0,61 GB** împreună (4 fișiere, sume verificate) | ~120 mil. | trece la licență și sumă; **de întrebat** condițiile Internet Archive | o pagină de citit (condițiile); uneltele există |
+| 3 | **PubMed Central, o felie CC BY / CC0 ≤ 2021** (Fișa 4a) | ~1 GB = ~21.500 de articole | ~100–150 mil. | **trece** cu condițiile Î12 (ultimele la rând) | rețetă nouă: lista prin E-Utilities, aducerea prin PMC Cloud Service; alegerea revistelor |
+| 4 | **Manuale mici** (Fișa 3): Siyavula ePUB CC-BY, *The American Yawp*, *Dive into Deep Learning* | mici (nemăsurat) | nemăsurat (puține milioane) | trec la licență | lista fișierelor Siyavula; copiile de până în 2021; rețete |
+| 5 | **CFR, ediția 2021** (Fișa 1, F3) | 0,18 GB | ~100 mil. | **de întrebat (Î42)** | hotărârea lui Adrian la Î42; text sec |
+
+## Tabelul 2 — peste 1 GB (cu cifra, pentru întrebarea către Adrian)
+
+Adrian a îngăduit la 18:06 arhive peste 1 GB până la 40 GB cu totul, fiecare cu licența citită (`DECIZII.md`).
+
+| # | sursa | mărimea | cuvinte (SOCOTIT) | verdict | de știut |
+|---|---|---|---|---|---|
+| 1 | **Wikipedia EN, 20 dec 2021** (Fișa 2) | **19,31 GB** (un fișier; sau 61 de bucăți, 20,35 GB) — MĂSURAT | ~3,9 mld. | trece la licență și sumă; de întrebat condițiile Internet Archive | cea mai mare sursă sigură; date despre oameni în viață, politică |
+| 2 | **Gutenberg EN, proza** (Fișa 5) | ~4,6 GB (9.862 de cărți) | ~700 mil. | **trece** | ~48 de ore cu cereri una câte una; de încercat `rsync` |
+| 3 | **Wikisource EN, 20 dec 2021** (Fișa 2) | **2,84 GB** — MĂSURAT | ~570 mil. brut (unice: poate jumătate) | ca la 1 | regula celor 70 de ani text cu text; pagini necorectate |
+| 4 | **Federal Register 2000–2021** (Fișa 1, F2) | **2,89 GB** (22 de arhive) — MĂSURAT | ~1,5–2,5 mld. | de întrebat (Î42) | text sec; nu recomand |
+| 5 | **Gutenberg EN, `t3` întreagă** (istorie și geografie) | ~2,7 GB (7.016 cărți); doar clasa D ~1,5 GB | ~410 mil. | **trece** | judecăți vechi despre popoare: `DELICAT` |
+| 6 | **Rapoartele CRS ≤ 2021** (Fișa 1, F1) | ~1,9 GB de HTML (17.559 de fișiere) | ~150 mil. | de întrebat (Î42 + R-AI) | cel mai bun text federal |
+| 7 | **PubMed Central, toată felia CC BY + CC0 ≤ 2021** | ~120–130 GB | ~18 mld. | peste 40 GB → doar felii (Tabelul 1, rândul 3) | — |
+| 8 | **OAPEN** (cărți academice CC BY / CC BY-SA) | nemăsurat (18.717 titluri și capitole CC BY / CC BY-SA, PDF) | nemăsurat | de întrebat (R-AI); nu acum | — |
+| 9 | **arXiv** | 9,2 TB tot setul (SCRIS DE SURSĂ), plătit | nemăsurat | nu acum | calea cu text costă bani |
+
+**Socoteala celor 40 GB:** Wikipedia EN 19,31 + Wikisource EN 2,84 + tot Gutenbergul neluat ~12 + cele patru Wikimedia
+mici 0,61 ≈ **~35 GB** — încap. **Ce ne lipsește (~150–200 mil. de cuvinte) se acoperă deja din Tabelul 1**, rândurile
+1 și 2, fără nicio arhivă peste 1 GB.
+
+## Întrebări pentru centru (adunate)
+1. **Condițiile Internet Archive** (pagina n-am putut-o citi): o citește centrul sau Laboratorul de pe TUF? De ea
+   atârnă toate copiile Wikimedia din 2021.
+2. **Tăietura:** „dinainte de 2022” (sarcina mea) sau „până la 31 dec 2022” (biblioteca)? Am mers pe 2021.
+3. **Î42** (lucrările guvernului SUA în afara SUA) ține acum pe loc ~250 mil. de cuvinte bune (CRS + CFR), nu doar FAA.
+4. **Regula R-AI între site-uri-frate:** `congress.gov` rezervă, rapoartele CRS se iau din alt loc; `doabooks.org`
+   rezervă, cărțile stau pe `library.oapen.org`. Le socotim rezervate și pe acestea? (Eu am scris „de întrebat”.)
+5. **Medicina:** felia PMC și cărțile vechi de medicină din Gutenberg (`t10`, clasa R) — rămân pe mai târziu, ca la Î11?
