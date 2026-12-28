@@ -59,3 +59,31 @@ Aceleași reguli ca `echipa-25/e25-pachete/DISCUTII.md` (replicile, data semnăt
   fire au un singur vorbitor). La firele Oracolului și Cafenelei, `DISCUTII.md` a păstrat 6.870 din 9.230 cu răspuns lung
   (74 %), dar acolo fiecare pagină e făcută ca să întrebi.
 - Ce rămâne: **5–25 M simboluri** (SOCOTIT; firele Oracolului și Cafenelei: 5,49 M).
+
+## 6. v2 — rularea pe copia de pe TUF (tura a treizeci și opta, 28 dec 2026, 18:30; nota centrului din 18:09: „rețeta acum”)
+**Arhiva e deja pe TUF** (`ADUCERE.md`, M-76, 1.038.668.976 o., `7ff220ab…83b4`): nicio descărcare. Programul există:
+`discutii --spatiu 1` (`echipa-25/e25-pachete/pachet_kronos`, commitul `a69bf23cb`; `DISCUTII.md` §8–§9), cu regulile §3.
+```sh
+P=$H/echipa-25/e25-pachete/pachet_kronos; cd $P && cargo build --release --offline --bin discutii
+./target/release/discutii --spatiu 1 --arhiva $D/rowiki-2026-12-01-p1p3420585.xml.bz2 \
+  --vii <biblioteca-kronos>/wikipedia-ro/rafturi/rafturi.tsv --desfacere plin --formule latex --cod pastrat \
+  --sha256-sursa 7ff220ab74445a09920ec0e305673bb35b34537620c9fa0b22b704e21f4483b4 --iesire $D/fire-v2
+sha256sum $D/fire-v2/*
+```
+În hub vine doar `numaratori.json` (+ sumele). **Alegerea scrisă înainte (tăietura bibliotecii, Î10):** intră doar firele
+cu `an` ≤ 2022 (anul primei semnături); `an` lipsă → afară. Programul le numără deja (`pana_in_2022`).
+
+**Proba mea (în afara hub-ului, ștearsă la sfârșit):** 12 felii de câte 2 MB luate la întâmplare din arhivă (sămânța
+2026122806; ~2,3 % din ea), blocurile bz2 scoase cu `bzip2recover`, păstrate doar paginile întregi din spațiul 1: 5.293
+de pagini → **220 de fire, 105.911 cuvinte; până în 2022: 183 de fire, 90.442 de cuvinte** (MĂSURAT; filtrul oamenilor în
+viață gol în probă — pe TUF îl dă `rafturi.tsv`). **Toată arhiva: ~9.500 de fire, ~4,6 mil. de cuvinte; ~3,9 mil. până în
+2022** (SOCOTIT, × 43; minus paginile oamenilor în viață, necunoscut).
+**Citirea a 30 de fire până în 2022** (sămânța 2026122807): limba română firească, scrisă de oameni, 0 bănuieli de text
+generat, 0 altă limbă (două citate în franceză lăsate de autori), 0 dubluri. **Dar condiția (6) a lui Î2 NU trece: 6 / 30
+de fire mai au un nume de utilizator** scris de mână în text (vocative, semnături tastate, „propunerea lui X”), nu prin
+legătură. Cauza e scrisă de `e25-pachete` (`ANONIM.md` §1): **la `--spatiu 1` trecerea cu numele din toate paginile nu se
+face** (memoria). Afară de nume: ton aspru în 3 / 30 (certuri între editori), nimic de ură; politica și religia apar ca la
+discuțiile Oracolului.
+→ **Nu e „gata”.** Propunerea (Î71): Laboratorul rulează acum v2 (minute, fără descărcare) ca să avem cifrele adevărate;
+raftul rămâne **deoparte** până când `e25-pachete` face trecerea numelor globale și la `--spatiu 1` (o listă de nume ține
+puțină memorie: doar numele, nu paginile) și a doua probă de 30 dă 0 nume.

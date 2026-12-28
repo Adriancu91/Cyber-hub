@@ -853,3 +853,11 @@ Rețeta `retete/wikimedia-en-2022/` v0 (Simple English Wikipedia, ~22 mil. de cu
   a paginii de condiții de către centru sau de pe TUF înainte de aducere.
 - **(3) WE8** aruncă ~25 % din cuvinte (șabloanele scrise în română de `desface`): propun `PREDARE → e25-pachete` pentru un
   `desface --plin --limba en`.
+
+## Î71 (aprobare, punctele 2 și 8) — discuțiile articolelor Wikipediei RO: rularea v2 acum, raftul după repararea numelor
+`retete/discutii-articole/RETETA.md` §6. Arhiva e pe TUF; programul `discutii --spatiu 1` există. Proba mea (felii
+întâmplătoare, 2,3 % din arhivă): ~3,9 mil. de cuvinte până în 2022 (SOCOTIT), româna bună, dar **6 / 30 de fire mai au un
+nume de utilizator** (la `--spatiu 1` programul nu caută numele din toate paginile — `ANONIM.md` §1). Condiția (6) cere 0.
+**Variante:** (a) Laboratorul rulează v2 acum (cifrele adevărate), raftul deoparte; `PREDARE → e25-pachete`: trecerea
+numelor globale și la `--spatiu 1`; apoi a doua probă; (b) nimic până la reparare. **Recomand (a)**: rularea ține minute
+și nu scoate nimic din TUF.
