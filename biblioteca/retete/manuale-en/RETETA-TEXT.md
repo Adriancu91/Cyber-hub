@@ -4,6 +4,7 @@ Scrisă de sesiunea `biblioteca`, tura a treizeci și una, 27 dec 2026 (Î59 (3)
 În hub nu e niciun text: doar regulile, sumele, numărătorile. „Gata” e al centrului, după sumele de mai jos (punctul 8).
 
 ## M2 — *Lessons In Industrial Instrumentation* 2.32 (CC BY 4.0, Tony R. Kuphaldt, 2019)
+**De rulat acum, împreună cu M1** (fără descărcare, câteva secunde); „gata” abia după răspunsul la **Î67**.
 ```sh
 B=<biblioteca-kronos>/manuale-en; cd $B; mkdir -p m2 && cd m2
 tar xzf ../liii.tar.gz liii_2v32.latex                       # arhiva: SHA-256 1c8d163d…ad2c (manifestul M-48)
@@ -21,7 +22,7 @@ Altă sumă → oprire și scris centrului. În hub vine doar `numaratori.json`.
 Atribuirea pe raft: „Tony R. Kuphaldt, *Lessons In Industrial Instrumentation*, v2.32, CC BY 4.0 (`ibiblio.org/kuphaldt/socratic/sinst/`)”.
 
 ## M1 — *Light and Matter* (Crowell), doar cartea „Light and Matter” (CC BY-SA 3.0, fără fotografiile altora)
-**De rulat doar după „da”-ul centrului la Î64 și Î65** (fișa `rafturi/manuale.md` §9–§9d). Arhiva e pe TUF din 24 dec (M-48).
+**De rulat acum: „da”-ul centrului la Î64 ((b) trecut, doar „Light and Matter”) și la Î65 ((a)), 28 dec 07:32** (fișa `rafturi/manuale.md` §9–§9d). Arhiva e pe TUF din 24 dec (M-48).
 ```sh
 B=<biblioteca-kronos>/manuale-en; cd $B; mkdir -p m1 && cd m1
 sha1sum ../lm.tar.gz                                          # 4abc121157fe169de4ff569848c411adae664304 (manifestul M-48)

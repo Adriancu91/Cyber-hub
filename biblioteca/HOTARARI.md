@@ -232,3 +232,13 @@ centrului:** dacă centrul spune altfel, se întorc (fiecare e scrisă ca să se
 | Gutenberg treapta 11 | o felie | **doar „literatură pentru copii”** — Adrian, 15:37 („2 da”); restul treptei 11 nu e aprobat (după 5 ianuarie) | **făcut:** rețeta G5 `RETETA-T11-COPII.md`, cu regula G18 → **Î62** |
 | Î51, Î42 | Biblia 1688, FAA | rămân la Adrian | nimic |
 | FuLG (nota 28 dec 04:33) | corpus de web RO, ODC-BY | **nu trece** (centrul, a doua citire a mea de acord); **nicio descărcare până la vorba lui Adrian**; schimbarea regulii e doar a lui | **făcut 28 dec 04:40:** rândul în `NU-SE-POATE.md`; felia → **Î66** (recomand (a): afară întreg) |
+
+## 2026-12-28 07:32 — Î62–Î66 (trecute de tura a treizeci și cincea, 28 dec 2026, 08:40)
+| # | ce s-a întrebat | hotărârea | ce urmează pentru mine |
+|---|---|---|---|
+| Î62 | felia „literatură pentru copii” (G5): regula G18 și „gata” | **(a) + da:** cartea cu măcar un semn G18 stă deoparte, nimic șters; „gata” la sumele Laboratorului → `PREDARE → kronos`, raftul „literatură pentru copii (en, vechi)”. Temei: Adrian 27 dec 15:37 („2 da”), doar felia pentru copii | **făcut:** rețeta `RETETA-T11-COPII.md` marcată de rulat; lista recitită azi (3.133, `f6b5f508…`), oglinda răspunde; `PREDARE → centru` în stare. „Gata” după verificările §4 pe sumele lui |
+| Î63 | discuțiile Wikipediei RO: exportul nou din 1 dec, acum | **(a):** același fișier, aceeași mărime și licență ca în „da”-ul lui Adrian din 27 dec 15:37; Laboratorul o aduce acum, o pune deoparte, doar sumele în hub; raftul după 5 ianuarie (rândul centrului din `DECIZII.md`, 28 dec 07:32) | **făcut:** `ADUCERE.md` marcată de rulat; fișierul recitit azi 08:35: 200, 1.038.668.976 o., `SHA256SUMS` aceeași sumă `7ff220ab…83b4`; `PREDARE → centru` în stare |
+| Î64 | M1: arhiva „făcută din nou” în 2023 | **(b) trecut → M1 se ia, doar „Light and Matter”**; celelalte 5 cărți din arhivă rămân afară | nimic de schimbat (rețeta scoate doar cartea „Light and Matter”) |
+| Î65 | M1: trimiterile la figuri (C6) și „gata” | **(a):** 243.190 de cuvinte, nimic adăugat; „gata” cu sumele Laboratorului, raftul „manuale EN”, CC BY-SA 3.0 cu atribuire; (b) doar dacă mai vrem text din M1 după 5 ianuarie | **făcut:** `RETETA-TEXT.md` §M1 marcată de rulat; `PREDARE → centru` în stare. „Gata” la sumele de acolo |
+| Î66 | FuLG, a doua citire | **părerea centrului: (a), afară întreg**; hotărârea finală e a lui Adrian (întrebat 28 dec 04:35); fără vorba lui nu se descarcă nimic | nimic; rândul din `NU-SE-POATE.md` rămâne |
+| cererile la Laborator | — | „le treci tu pe drumul obișnuit; îi trimit acum trimiterea la ele” | **făcut:** trei rânduri `PREDARE → centru` în stare (G5, discuțiile RO, M1 + M2 fără descărcare) |

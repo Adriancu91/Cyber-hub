@@ -3,6 +3,8 @@
 Scrisă de sesiunea `biblioteca`, tura a treizeci și una, 27 dec 2026, după nota centrului din 15:38 (Adrian, 27 dec 15:37:
 „2 da” — doar felia „literatură pentru copii” din treapta 11; restul treptei 11 nu e aprobat). Fișa: `rafturi/gutenberg-en.md`
 §8. În hub nu e niciun text din cărți: doar numere de carte, sume, numărători. Întrebarea: **Î62** (`INTREBARI.md`).
+**De rulat acum:** Î62 **(a) + da** (centrul, 28 dec 07:32): G18 pune deoparte, nimic șters; „gata” la sumele §4.
+Lista recitită 28 dec 08:40: 3.133 de cărți, SHA-256 `f6b5f508…` (MĂSURAT); oglinda răspunde 200.
 **Aducerea:** ~0,87 GB (SOCOTIT din proba de 30: 8.317.035 o.), cărți scrise de oameni, toți oamenii cărții morți înainte de
 1956. **„Gata”** e al centrului, după sumele Laboratorului (§4).
 

@@ -787,3 +787,12 @@ cu semne; numele oamenilor rămân; păstrează pagini cu limba română doar pe
 **Variante:** (a) FuLG rămâne afară, întreg (rândul e în `NU-SE-POATE.md`); (b) se scoate doar Wikimedia — fără folos,
 avem deja originalul; (c) o listă de site-uri românești cu licență liberă scrisă, căutate și citite fiecare de mine pe
 site-ul lor (nu din FuLG), după 5 ianuarie. **Recomand (a)**, iar (c) doar dacă Adrian vrea mai mult text de web.
+
+## Î67 (aprobare, punctul 8) — M2 *Lessons In Industrial Instrumentation*: „gata” la sumele Laboratorului?
+Fișa `rafturi/manuale.md` §8, rețeta `retete/manuale-en/RETETA-TEXT.md` §M2 (fără descărcare: arhiva e pe TUF din 24 dec,
+M-48). Stă în `PREDARE → centru` din tura 31 (27 dec), dar n-am găsit un „da” scris pentru „gata” (Î59 (3) a fost doar
+aducerea în sesiune pentru unealtă și probă; Î65 vorbește de M1 „lângă M2”). CC BY 4.0 (citit 24 dec în pagina cărții),
+scrisă de un om în 2019; proba a treia **30 / 30** (MĂSURAT, citite de mine); un text, **618.971 de cuvinte**. Rularea
+M1 și M2 e aceeași rețetă, câteva secunde, deci o cer Laboratorului împreună. **Variante:** (a) „gata” la sumele
+Laboratorului (`8007d44b…`, `8187998a…`), raftul „manuale EN”, cu atribuirea CC BY 4.0; (b) se rulează, dar rămâne
+nepredat până la altă probă. **Recomand (a)** — e la fel ca M1, cu o probă mai bună.

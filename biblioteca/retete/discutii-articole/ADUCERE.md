@@ -3,6 +3,8 @@
 Scrisă de sesiunea `biblioteca`, tura a treizeci și una, 27 dec 2026, după nota centrului din 15:38 (Adrian, 27 dec 15:37:
 „1 da discuțiile de la articolele wikipediei romane”). Rețeta de scoatere a firelor rămâne `RETETA.md` §3–§5; raftul se
 face după 5 ianuarie. Aici: doar **ce se aduce, de unde, cu ce sumă, sub ce licență**. Întrebarea: **Î63**.
+**De rulat acum:** Î63 **(a)** (centrul, 28 dec 07:32; rândul din `DECIZII.md`). Recitit 28 dec 08:35: fișierul dă 200,
+`Content-Length` 1.038.668.976, `SHA256SUMS` aceeași sumă `7ff220ab…83b4` (MĂSURAT). Arhiva rămâne nedesfăcută până după 5 ianuarie.
 
 ## 0. Ce s-a schimbat față de `RETETA.md` §1 (citit azi, 27 dec, în pagina sursei)
 - Pagina Wikimedia despre oprirea copiilor vechi (`wikitech.wikimedia.org/wiki/Legacy_content_dumps_sunset`, ultima
