@@ -1,19 +1,18 @@
-# e25-revizie-os — starea (2026-12-28 14:19, Europe/Bucharest)
+# e25-revizie-os — starea (2026-12-28 15:57, Europe/Bucharest)
 
-**Pasul:** runda a cincea, **trecerea 52 gata**: `main` `31519f45..d21e348f` (P6-653 motorul JS al navigatorului, P6-654 Z4-2 partea a doua).
-Am citit doar cod și am rulat pe procesor testele motorului JS (copie, nu în depozitul OS). Nimic pe placă, nimic în QEMU. Partea de siguranță am sărit-o.
+**Pasul:** runda a cincea, **trecerea 53 gata** (`main` `d21e348f..c8d2cb75`, P6-656) + **C-215 (A)**: codul ferestrei de chat cu Kronos citit.
+Am citit doar cod și am rulat pe procesor logica ferestrei (copie, nu în depozitul OS). Nimic pe placă, nimic în QEMU. Partea de siguranță: neatinsă de acest cod.
 
 ## Ce e predat și unde
-- `echipa-25/e25-revizie-os/RUNDA-5.md` „Trecerea 52”; `PREDICTIE-50.md` (scrisă DUPĂ probă: abatere spusă acolo).
-- `echipa-25/e25-revizie-os/reparatii-5/T52-1/`: `reparatie.diff` (un rând, `git apply --check` pe `3582227c` și `d21e348f`), `t52.rs` (testul), `IESIRE.txt`, `CITESTE.md`.
-- Rămân valabile: `reparatii-5/T51-1/` (se aplică și pe `d21e348f`), `gata/economie/proba.py`, lista nopții de 16 straturi din trecerea 47 (cu acordul cu pas).
+- `echipa-25/e25-revizie-os/CHAT-KRONOS.md` — C-215 (A): 12 constatări (fișier și rând la `c8d2cb75`, sigur / probabil, proba în QEMU) + primele 10 + ce e azi (modelul ales, 32 de simboluri, fonturile, 16 straturi).
+- `echipa-25/e25-revizie-os/reparatii-5/C215/`: `reparatie.diff` (`kronos.rs`, `git apply --check` pe `c8d2cb75`, `cargo build` trece fără avertismente), `t_chat.rs` (proba), `IESIRE.txt`, `CITESTE.md`.
+- `RUNDA-5.md` „Trecerea 53”; `PREDICTIE-51.md` (scrisă înainte; 7 / 7).
 
-PREDARE → cyber-universe: **P6-654 (`d21e348f`) e bun la citire** (sigur): pe o noapte în care punctele se scriu nu schimbă nimic; la un punct nescris oprește prin același loc ca oprirea K2, punctul vechi rămâne, niciun model scris; la buget și la capătul fazei pe bucăți nu oprește (e „ultimul pas”).
-PREDARE → cyber-universe: **T52-1 (mărunt, sigur, probat pe procesor)** — P6-653: `named_set` (`js/src/vm.rs` r. 8770) nu se uită la `bare` pe prototipuri; cu prototipul funcției schimbat, `o.name = …` face o proprietate proprie (greșit; înainte era corect). Nu atinge nucleul (motorul e nelegat). Reparația + testul în `reparatii-5/T52-1/`; e cod al predării Navigator, poate merge înapoi la Navigator.
-PREDARE → centru: la prima noapte pe un candidat cu P6-654, un `EROARE la scriere` la un punct oprește noaptea (`NU A TERMINAT`) chiar dacă lista spune „toți pașii au trecut”; aceeași listă o reia din punctul vechi când e loc.
+PREDARE → cyber-universe: **C215-1 (pierdere de date, sigur, probat pe procesor)** — fereastra de chat și `kronos --intreaba` șterg istoricul și îl scriu întreg la fiecare răspuns (`save`, `kronos.rs` r. 108); disc plin / eroare de scriere / curent tăiat atunci = **toată conversația pierdută** (proba: 0 din 82 de octeți). Reparația: schimbul nou adăugat la capăt (+ `sync`), în `reparatii-5/C215/` împreună cu C215-2 (fereastră goală la un răspuns lung), C215-3 (prompt pătratic), C215-4. Pentru `docs/CHAT_KRONOS.md`: C215-5 … C215-10 (desenare la fiecare tastă, fereastra înghețată cât „se gândește”, bucla din „Sterge”, „model necunoscut” la modelele OS-ului, istoric comun tuturor modelelor) — reparații în cuvinte în `CHAT-KRONOS.md`.
+PREDARE → cyber-universe: **P6-656 (`7b132298`) bun la citire** (sigur): T51-1 intrat cum l-am scris; T55-2 = exact condiția de refuz a măririi; T55-1 oprește înainte de orice mapare. T53-1 mărunt (doar textul motivului), fără reparație.
 
 ## Ce urmează
-Trecerea 53: ce mai intră în `main`; notele noi ale centrului; prima listă care scrie `punct.ck` (A6), dacă apare cererea ei.
+Trecerea 54: ce mai intră în `main` (de urmărit: PF-4, proba trecerii la simboluri, și lucrul la fereastra de chat din C-215 B — dacă aplică C215, citesc aplicarea); notele noi ale centrului.
 
 ## Blocaje
 Niciunul.

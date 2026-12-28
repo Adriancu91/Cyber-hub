@@ -1,0 +1,13 @@
+== CODUL DE AZI (c8d2cb75) ==
+1 disc plin la scriere: eroare true; raman 0 din 82 octeti vechi; cele 3 schimburi vechi pastrate: NU
+2 deschiderea cade o data: eroare raportata false; schimburi in istoric dupa: 1 (inainte 3 + 1 nou); vechile pastrate: NU
+3 octet ne-UTF-8 in istoric: octetul 0xBA mai e pe disc: NU; U+FFFD scris pe disc: DA
+6 raspuns taiat in mijlocul lui s-virgula: textul se termina in U+FFFD: DA ("sunt la �")
+== CU REPARATII ==
+1 disc plin la scriere: eroare true; raman 82 din 82 octeti vechi; cele 3 schimburi vechi pastrate: DA
+2 deschiderea cade o data: eroare raportata false; schimburi in istoric dupa: 4 (inainte 3 + 1 nou); vechile pastrate: DA
+3 octet ne-UTF-8 in istoric: octetul 0xBA mai e pe disc: DA; U+FFFD scris pe disc: NU
+6 raspuns taiat in mijlocul lui s-virgula: textul se termina in U+FFFD: NU ("sunt la")
+4 raspuns de 419 caractere (10 randuri; incap 15): bule desenate azi [(false, 10), (true, 1), (false, 1)]; cu reparatia [(false, 10), (true, 1), (false, 1)]
+4 raspuns de 979 caractere (24 randuri; incap 15): bule desenate azi []; cu reparatia [(false, 14)]
+5 300 de schimburi: azi 288 codari, 5000846 octeti codati, 13 schimburi in prompt; cu reparatia 14 codari, 12047 octeti, 13 schimburi; acelasi prompt: DA

@@ -1073,3 +1073,22 @@ Citire de cod și o probă pe procesor doar pe motorul JS (`reparatii-5/T52-1/`)
 
 ### Primele 10, acum
 1. **T49-1** · 2. **T48-1** · 3. **T47-3** (legat, neprobat pe placă) · 4. **R31-1** · 5. **R36-2** · apoi R6-1, R5-3, R5-2, SC-2, R6-2. (T50-1, T51-1, T52-1 sunt mărunte, nu intră.) Z4-2 iese din listă: partea a doua e în `main` (P6-654), bună la citire.
+
+## Trecerea 53 (2026-12-28 15:44–15:56) — `main` `d21e348f..c8d2cb75` (P6-656) + C-215 (A), fereastra de chat
+
+Citire de cod; o probă pe procesor (logica ferestrei de chat, `reparatii-5/C215/`); nimic în QEMU, nimic în depozitul OS, nimic pe placă. Predicția: `PREDICTIE-51.md`, scrisă înainte.
+
+### P6-656 `7b132298` [candidat] — T51-1 + T55-1 + T55-2
+- **T51-1 a intrat cum l-am scris** (sigur): `need()` socotește pe `ag`; în plus rândul spune `socotit pe forma marita, N straturi (T51-1)`.
+- **T55-2** (sigur, urmărit de două ori): `grows` = `GROW16 && !(board && a.layers != M513.layers)` — exact condiția cu care mărirea refuză mai jos o rețetă deja de 16 straturi (r. 15791–15793 față de r. 15572), pe același `a` (nereatribuit între ele).
+- **T55-1** (sigur): forma mărită care nu încape = `return Ok(false)` înainte de orice mapare, ca celelalte `NU A RULAT`. De știut, mărunt (T53-1, fără reparație): cu `--mareste-16` și alt motiv de refuz al măririi (fără `--zone-comune`, fără `--start-pachet`), un lot care nu încape spune „NU INCAPE la forma marita” în locul motivului adevărat; tot nimic trimis.
+- Nimic nou pentru `/disk/antrenare/` (sigur): doar o socoteală pe procesor și textul unui rând.
+
+### C-215 (A) — fereastra de chat cu Kronos
+Totul în `CHAT-KRONOS.md` (12 constatări, primele 10). Pe scurt: **C215-1 pierdere de date, sigur, probat** — istoricul e șters și rescris întreg la fiecare răspuns; un disc plin sau o tăiere de curent atunci îl pierde tot. Reparația (adăugare la capăt) + C215-2 (fereastră goală la un răspuns lung), C215-3 (prompt pătratic în istoric), C215-4 (literă tăiată) în `reparatii-5/C215/reparatie.diff`.
+
+### Predicția 51
+1 DA · 2 DA · 3 DA · 4 DA (cazul de 10 rânduri n-a atins pragul de 15 din predicție; cel de 24 de rânduri: nicio bulă) · 5 DA (288 de codări, 5,0 MB; reparat 14, același prompt) · 6 DA · 7 DA → 7 / 7.
+
+### Primele 10, acum (antrenarea)
+Neschimbate: 1. **T49-1** · 2. **T48-1** · 3. **T47-3** · 4. **R31-1** · 5. **R36-2** · apoi R6-1, R5-3, R5-2, SC-2, R6-2. Ale ferestrei de chat: lista lor în `CHAT-KRONOS.md` (C215-1 e prima).

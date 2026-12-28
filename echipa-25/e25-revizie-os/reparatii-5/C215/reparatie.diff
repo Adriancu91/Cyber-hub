@@ -1,0 +1,124 @@
+diff --git a/user/src/bin/kronos.rs b/user/src/bin/kronos.rs
+index 3cd95322..a75e6c1a 100644
+--- a/user/src/bin/kronos.rs
++++ b/user/src/bin/kronos.rs
+@@ -120,6 +120,30 @@ fn save(path: &str, data: &[u8]) -> Result<(), String> {
+     if w != data.len() as i64 { Err(alloc::format!("{}: scriere incompleta", path)) } else { Ok(()) }
+ }
+ 
++/// C215-1 (e25-revizie-os): adds `data` at the end of the file (created if missing); the bytes already there are never
++/// removed or rewritten, so a full disk, a failed write or a cut of power loses at most the new exchange.
++fn append(path: &str, data: &[u8]) -> Result<(), String> {
++    if cyber_user::stat(path) < 0 {
++        let r = cyber_user::create(path, false);
++        if r < 0 {
++            return Err(alloc::format!("{}: {}", path, cyber_user::error_text(r)));
++        }
++    }
++    let fd = cyber_user::open(path);
++    if fd < 0 {
++        return Err(alloc::format!("{}: {}", path, cyber_user::error_text(fd)));
++    }
++    let end = cyber_user::seek(fd, 0, 2);
++    if end < 0 {
++        cyber_user::close(fd);
++        return Err(alloc::format!("{}: {}", path, cyber_user::error_text(end)));
++    }
++    let w = cyber_user::write(fd as u64, data);
++    cyber_user::close(fd);
++    let _ = cyber_user::sync(path);
++    if w != data.len() as i64 { Err(alloc::format!("{}: scriere incompleta", path)) } else { Ok(()) }
++}
++
+ fn now_ms() -> u64 {
+     cyber_user::mem_info().map(|m| m.uptime_ms).unwrap_or(0)
+ }
+@@ -1219,18 +1243,20 @@ fn history_turns(text: &str) -> Vec<(String, String)> {
+ /// The prompt: as many of the latest exchanges as fit in about 3/4 of the context, then the question.
+ fn ask_prompt(tok: &Tokenizer, turns: &[(String, String)], question: &str, context: usize) -> (String, usize) {
+     let tail = alloc::format!("{}{}\n{}", ASK_Q, question, ASK_A.trim_end());
+-    let mut first = 0;
+-    loop {
++    let build = |first: usize| {
+         let mut p = String::new();
+         for (q, a) in &turns[first..] {
+             p += &alloc::format!("{}{}\n{}{}\n\n", ASK_Q, q, ASK_A, a);
+         }
+-        p += &tail;
+-        if first == turns.len() || tok.encode(&p).len() <= context * 3 / 4 {
+-            return (p, turns.len() - first);
+-        }
+-        first += 1;
++        p + &tail
++    };
++    // C215-3 (e25-revizie-os): from the newest exchange backwards, one more while it fits (the same prompt as dropping
++    // the oldest one at a time, without encoding the whole history once per dropped exchange).
++    let mut first = turns.len();
++    while first > 0 && tok.encode(&build(first - 1)).len() <= context * 3 / 4 {
++        first -= 1;
+     }
++    (build(first), turns.len() - first)
+ }
+ 
+ /// One question typed at the keyboard: lines ending in `\\` continue on the next one (joined with a space). `None` = the
+@@ -1324,10 +1350,10 @@ fn answer_one(m: &mut Model, tok: &Tokenizer, hist: &str, q: &str, n: usize, con
+             }
+         };
+     }
+-    let text = String::from(tok.decode(&out).trim_start().lines().next().unwrap_or("").trim());
++    // C215-4: an answer cut at the budget inside a letter (a byte token of `ș`) does not end in U+FFFD.
++    let text = String::from(tok.decode(&out).trim_start().lines().next().unwrap_or("").trim().trim_end_matches('\u{FFFD}').trim_end());
+     let ms = now_ms() - t0;
+-    let all = old + &alloc::format!("{}{}\n{}{}\n\n", ASK_Q, q, ASK_A, text);
+-    let save_error = save(hist, all.as_bytes()).err();
++    let save_error = append(hist, alloc::format!("{}{}\n{}{}\n\n", ASK_Q, q, ASK_A, text).as_bytes()).err();
+     Ok(Answer { text, used, tokens: out.len(), ms, save_error })
+ }
+ 
+@@ -1490,9 +1516,13 @@ mod chat_win {
+                 while j > 0 && !rows[j - 1].1.is_empty() && rows[j - 1].0 == mine {
+                     j -= 1;
+                 }
+-                let lines = &rows[j..i - 1];
++                let mut lines = &rows[j..i - 1];
+                 if drawn + lines.len() > fit {
+-                    break;
++                    if drawn > 0 {
++                        break;
++                    }
++                    // C215-2: the newest bubble alone is taller than the window: its last lines, not an empty window.
++                    lines = &lines[lines.len() - (fit - 1)..];
+                 }
+                 let h = lines.len() * LINE + 6;
+                 y -= h + 6;
+@@ -2603,6 +2633,7 @@ fn run(held: &mut Held) -> i64 {
+         return code;
+     }
+     let mut ask_turns = 0;
++    let mut ask_total = 0;
+     if let (true, Some(tok)) = (o.ask, &tok) {
+         let question = text_of(&o.words).replace('\n', " ");
+         let hist = o.history.clone().unwrap_or_else(|| alloc::format!("{}/conversatie.txt", dir));
+@@ -2610,6 +2641,7 @@ fn run(held: &mut Held) -> i64 {
+         let turns = history_turns(&old);
+         let (prompt, used) = ask_prompt(tok, &turns, &question, c.context);
+         ask_turns = used;
++        ask_total = turns.len();
+         println!("kronos: intrebare cu {} schimburi din istoric ({}, {} in total)", used, hist, turns.len());
+         println!("kronos: (modelul continua text; nu e antrenat pentru conversatie, raspunsul poate fi fara legatura)");
+         o.words = alloc::vec![prompt];
+@@ -2747,10 +2779,10 @@ fn run(held: &mut Held) -> i64 {
+         if let (true, Some(hist)) = (o.ask, &o.history) {
+             let answer = String::from(t.decode(&out).trim_start().lines().next().unwrap_or("").trim());
+             println!("kronos: raspuns: {}", answer);
+-            let mut all = read_all(hist).ok().map(|b| String::from_utf8_lossy(b).into_owned()).unwrap_or_default();
+-            all += &alloc::format!("{}{}\n{}{}\n\n", ASK_Q, text_of(&o.words).rsplit(ASK_Q).next().unwrap_or("").split('\n').next().unwrap_or(""), ASK_A, answer);
+-            match save(hist, all.as_bytes()) {
+-                Ok(()) => println!("kronos: istoric salvat in {} ({} schimburi; {} folosite acum)", hist, history_turns(&all).len(), ask_turns),
++            // C215-1: the exchange is appended; the old history is never rewritten.
++            let one = alloc::format!("{}{}\n{}{}\n\n", ASK_Q, text_of(&o.words).rsplit(ASK_Q).next().unwrap_or("").split('\n').next().unwrap_or(""), ASK_A, answer);
++            match append(hist, one.as_bytes()) {
++                Ok(()) => println!("kronos: istoric salvat in {} ({} schimburi; {} folosite acum)", hist, ask_total + 1, ask_turns),
+                 Err(e) => println!("kronos: istoricul NU s-a salvat: {}", e),
+             }
+         }
