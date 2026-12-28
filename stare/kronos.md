@@ -1,38 +1,34 @@
 # Stare: Kronos / Cyberspace (`kronos`)
 
-**Actualizat:** 2026-12-28 18:25 (ora României) · **de:** supraveghetorul Kronos
+**Actualizat:** 2026-12-28 19:40 (ora României) · **de:** supraveghetorul Kronos
 
 ## Acum
-- **C-216, partea Kronos — gata (doar hârtie):** `integrare/kronos/C-216/socoteala_C-216_24x768_kronos.md`. 24 × 768 cere
-  ~3,66 mld. văzute / ≥ ~0,92 mld. unice, ~4,8 nopți de la zero (DEDUS, până la proba de 4.000 de pași). Amestecul: română
-  ~0,26 mld. unice (cu Europarl) → ~29–30 %; cod ~11 %; engleza ≥ ~0,55 mld. unice (felia „copii” + cele patru wiki EN; la
-  capătul de jos plus o felie Gutenberg < 1 GB). Deoparte: martorul `europarl`, articolele-sursă FLORES, rețetele PL din Cookbook.
-- **Drumul 16 → 24:** regula propusă, NU în vigoare: mărire doar dacă unicul real ≥ ~1,1 mld., linia 16 „crește” și fără semn
-  „pe de rost”; altfel 24 de la zero; sub ~0,92 mld. → 20 × 768 sau așteptăm text. Pornirea peste 16 straturi = „da”-ul lui Adrian.
-- **C-205, nota 17:11:** da la GPT-Neo Romanian 125M pentru măsurătoarea §9.10 (MIT, doar măsurat); W = 512 se poate.
-- **Citit 18:25:** DECIZII 18:06 / 18:09 (40 GB pe TUF; „întâi româna, engleza mai târziu”) și `biblioteca/GATA-PENTRU-KRONOS.md`
-  (15 rânduri, 132,1 mil. cuvinte, RO 38,2 mil.; ≈47,6 cu Europarl; nesemnat). Linia 16 neschimbată; 24 × 768 așteaptă engleza nouă.
-  Placa: PF-4 al centrului de la 18:20; Kronos nu are sarcini de placă.
-- Ciorna liniei 16 neschimbată (CM-1 ≤ 1,332208 „crește”, paza română ≤ 1,178370); NU e în vigoare (~3 ian). Coada fără sarcini.
+- **Ciorna liniei 16, §11 (19:40, doar îndreptări de nume și fapte, niciun prag mișcat)** — după `e25-trei-ian/NEPOTRIVIRI.md`
+  4, 5, 8, 13, 2: comparația = GPT-Neo Romanian 125M (MIT; RoGPT2 scos, fără licență); mărimea = **126.383.616** greutăți
+  (cifra PF-4, refăcută din formă; ~505,5 MB f32); la 16 × 768 pe placă: A3, A4, PF-4 — A1, A2 au fost la 12; candidatul se
+  numește la pornire (azi `cand-857q`); raftul `adrian-carti` ≠ `adrian`, recomandat ca textul lui Adrian (≤ 16, `apasat`).
+- **PF-4 (centrul, 18:23–19:10):** citit; toate cifrele prezise ținute, `punct.ck` 117.064 neatins. Verdictul = Cyber-GPU.
+- **C-216, partea Kronos — gata (hârtie):** `integrare/kronos/C-216/socoteala_C-216_24x768_kronos.md` (≥ ~0,92 mld. unice,
+  ~4,8 nopți; regula mărire / de la zero propusă, NU în vigoare). Linia 16 neschimbată; 24 × 768 așteaptă engleza nouă.
+- **Ideea „Kronos își scrie text” (Adrian 19:02 / 19:07):** poziția Kronos scrisă în `idei/2026-12-28-adrian-kronos-isi-scrie-text.md`.
+- Ciorna NU e în vigoare (~3 ian). Coada fără sarcini; placa liberă de la 19:10.
 
 ## Urmează
 - B2 / B3 (pachetul amestecului S251, setul deoparte S252) cu rafturile finale (~3–4 ian); `surse_zero.json` = unicul real.
 - §8 al ciornei: lotul × adunarea și ms / pas de la A3, orele nopților, sămânța, predicția.
-- După linia 16: cele patru măsurători din C-216 §4 → propunerea 20 / 24, în `idei/`, cu „da”-ul lui Adrian.
+- Pragul `lista-adrian-01` (e25-masura-adrian) fixat în pre-înregistrare, înaintea primei rulări.
 
 ## Ce oferă proiectul celorlalți
-- **centru / biblioteca:** tabelul amestecului pentru 24 × 768 și lista „deoparte” (C-216 §2–§3), pentru `GATA-PENTRU-KRONOS.md`.
-- **examene:** cele trei verificări noi: martorul `europarl` față de raftul Europarl RO, FLORES față de Wikivoyage / Wikijunior EN, PL față de Cookbook.
+- **centru / e25-trei-ian:** ciorna îndreptată (§11) pentru pagina lui Adrian de pe ~3 ian.
+- **biblioteca / examene:** lista „deoparte” C-216 §3; filtrul de scurgeri Kronos pentru `lista-adrian-01` (bucăți de 6 cuvinte).
 
 ## De ce are nevoie de la ceilalți
-- **centru / biblioteca:** **FineWeb-2 `ron_Latn` (web, ODC-By, din Common Crawl, ca FuLG) e în K-C1 și în ciorna liniei 16 —
-  trece regula de licență?** Răspunsul înainte de fixarea amestecului (~3–4 ian); fără web, româna e ~0,26 mld. unice.
-- **centru:** semnătura pe `GATA-PENTRU-KRONOS.md`; după ea, Kronos verifică cifrele față de C-216 §2 (unicul real pe limbă).
-- **biblioteca:** numărătorile pe raft (cuvinte, simboluri) pentru felia „copii” și cele patru wiki EN; data primei urcări a GPT-Neo pe HF.
-- **examene:** dacă itemii PL1 / PL2 vin din Wikibooks Cookbook; lista articolelor-sursă FLORES.
-- **centru / Cyber-GPU:** ms / pas și marja reală de la proba 24 × 768 (C-216 P); lotul × adunarea de la A3.
+- **centru / biblioteca:** FineWeb-2 `ron_Latn` (ODC-By, din Common Crawl, ca FuLG) trece regula de licență? Înainte de ~3–4 ian.
+- **centru:** semnătura pe `GATA-PENTRU-KRONOS.md`; apoi Kronos verifică cifrele față de C-216 §2.
+- **biblioteca:** data celui mai nou text din corpusul GPT-Neo Romanian (pentru §9.4 b); numărătorile pe raft (felia „copii”, wiki EN).
+- **centru / Cyber-GPU:** verdictul PF-4; ms / pas și marja de la proba 24 × 768; lotul × adunarea de la A3.
 
 ## Blocaje / nevoie de Adrian
 - Nimic urgent. Mic: fișierul rătăcit `--help` și un rând schimbat în `.gitignore` pe workstation.
-- De văzut: workstation-ul a repornit singur de 3 ori azi-noapte (23:56, 03:52, 04:28); n-a stricat nimic.
-- Pe ~3 ian (prin centru): „da” la pornirea liniei noi, alegerile §6 / §10 ale ciornei și răspunsul la FineWeb-2 (web).
+- De văzut: workstation-ul a repornit singur de 3 ori în noaptea de 27–28 dec; n-a stricat nimic.
+- Pe ~3 ian (prin centru): „da” la pornirea liniei noi, alegerile §6 / §10 (inclusiv f, g, `adrian-carti`) și FineWeb-2.
