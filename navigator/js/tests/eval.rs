@@ -676,3 +676,23 @@ fn memory_of_dead_objects_and_scopes_used_again() {
         assert_eq!(l, r#"{"x":1} x [9] 1 constructor,n 7 {"value":5,"done":false} value,done 0,1,2,3,4 undefined 0"#);
     }
 }
+
+#[test]
+fn split_pieces_found_again_stay_right() {
+    // Part 301: short pieces of `split` come from a table of recent texts; they must be the same letters, however
+    // many different ones go through it.
+    let src = r#"
+        var out = [];
+        var words = [];
+        for (var i = 0; i < 20000; i++) words.push('w' + i);
+        var back = words.join(',').split(',');
+        var same = back.length === words.length && back.every((w, i) => w === words[i]);
+        out.push(same, back[19999]);
+        for (var r = 0; r < 3; r++) out.push('a b ab ba  a'.split(' ').join('|'));
+        out.push('x\u00e9y,\ud83d\ude00,long-piece-of-more-than-nineteen-letters,'.split(',').map((s) => s.length).join());
+        var m = {}; 'k1 k2 k3'.split(' ').forEach((k, i) => { m[k] = i; });
+        out.push(JSON.stringify(m), 'k2' in m, Object.keys(m).join());
+        print(out.join(';'));
+    "#;
+    assert_eq!(run(src), "true;w19999;a|b|ab|ba||a;a|b|ab|ba||a;a|b|ab|ba||a;3,2,40,0;{\"k1\":0,\"k2\":1,\"k3\":2};true;k1,k2,k3");
+}

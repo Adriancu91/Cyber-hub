@@ -404,6 +404,8 @@ pub struct Vm {
     /// Emptied element lists of dead arrays (1 ..= 64 places, `spare_elems_n` in all), for new arrays (part 298).
     spare_elems: Vec<Vec<Value>>,
     spare_elems_n: usize,
+    /// Short texts made by `piece` lately, two places for each hash (part 301).
+    pieces: Vec<Option<JsStr>>,
     /// Annex B.3.6: the objects with an [[IsHTMLDDA]] slot (falsy, typeof "undefined", == null): `document.all` of every
     /// page, and the one of the test262 host.
     pub htmldda: Vec<ObjId>,
@@ -581,6 +583,7 @@ impl Vm {
             spare_props_n: 0,
             spare_elems: Vec::new(),
             spare_elems_n: 0,
+            pieces: Vec::new(),
             htmldda: Vec::new(),
             host_objects: BTreeMap::new(),
             jobs: alloc::collections::VecDeque::new(),
@@ -915,6 +918,34 @@ impl Vm {
         }
         names[slot] = Some((at, k.clone()));
         k
+    }
+
+    /// The text `u`, the same one as made lately when it is short and was made by `piece` (part 301): the pieces
+    /// of `split`, often the same words in every realm.
+    pub fn piece(&mut self, u: &[u16]) -> JsStr {
+        const PIECES: usize = 4096;
+        if u.is_empty() || u.len() > 19 {
+            return JsStr::from_slice(u);
+        }
+        let h = JsStr::hash_of(u);
+        if self.pieces.is_empty() {
+            self.pieces.resize(PIECES, None);
+        }
+        let i = (h as usize & (PIECES / 2 - 1)) * 2;
+        let Some(two) = self.pieces.get_mut(i..i + 2) else { return JsStr::from_slice_hashed(u, h) };
+        for j in 0..2 {
+            if let Some(s) = &two[j] {
+                if s.hash() == h && s.units() == u {
+                    let s = s.clone();
+                    two.swap(0, j);
+                    return s;
+                }
+            }
+        }
+        let s = JsStr::from_slice_hashed(u, h);
+        two[1] = two[0].take();
+        two[0] = Some(s.clone());
+        s
     }
 
     /// The one-unit string `u`.
