@@ -546,3 +546,23 @@ fn split_by_a_regexp_directly() {
         "4:a/b/c/ 7:a/1/b/2/c/3/ 3:a/b/c 1: 0: 2:a/b 2:\u{1F600}/x 3:1/1/1 3:/t/st 7:x/a/U/y/U/b/z 3:/b/B 3:a/b/c 2:x\n/y 3:a/b/c 3:a/b/c 5 2:p/q 7"
     );
 }
+
+#[test]
+fn own_keys_in_their_order() {
+    // Part 287: without index keys the list is made at once; strings, then symbols, as they were put; with them, indices first.
+    let src = r#"
+        var s1 = Symbol('a'), s2 = Symbol('b'), out = [];
+        var show = (o) => Reflect.ownKeys(o).map((k) => typeof k === 'symbol' ? k.description : k).join('');
+        var o = { x: 1, [s1]: 1, y: 1 }; o[s2] = 1; o.z = 1; delete o.y;
+        out.push(show(o), Object.keys(o).join(''));
+        o[2] = 1; o[0] = 1; o['01'] = 1;
+        out.push(show(o));
+        delete o[2]; delete o[0];
+        out.push(show(o));
+        var big = {}; for (var i = 0; i < 12; i++) { big['k' + i] = i; if (i == 5) big[s1] = 1; }
+        delete big.k3;
+        out.push(show(big), JSON.stringify(Object.getOwnPropertyNames(big)).length);
+        print(out.join('|'));
+    "#;
+    assert_eq!(run(src), "xzab|xz|02xz01ab|xz01ab|k0k1k2k4k5k6k7k8k9k10k11a|58");
+}

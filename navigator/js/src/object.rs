@@ -272,6 +272,13 @@ impl PropMap {
     /// Keys in OrdinaryOwnPropertyKeys order: array indices ascending, then strings, then symbols, each in
     /// insertion order.
     pub fn keys(&self) -> Vec<PropKey> {
+        // No array index among the keys (`indices` counts them): strings, then symbols, in one list of the right size.
+        if self.indices == 0 {
+            let mut out = Vec::with_capacity(self.live as usize);
+            out.extend(self.entries.iter().flatten().filter(|(k, _)| matches!(k, PropKey::Str(_))).map(|(k, _)| k.clone()));
+            out.extend(self.entries.iter().flatten().filter(|(k, _)| matches!(k, PropKey::Sym(_))).map(|(k, _)| k.clone()));
+            return out;
+        }
         let mut idx: Vec<(u32, PropKey)> = Vec::new();
         let mut strs = Vec::new();
         let mut syms = Vec::new();
