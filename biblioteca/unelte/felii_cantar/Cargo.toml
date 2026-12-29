@@ -1,0 +1,12 @@
+[package]
+name = "felii_cantar"
+version = "0.1.0"
+edition = "2021"
+description = "Feliile de ~10 MB din rafturi si busola pentru cantarul rafturilor (C-217 B), fara dependente"
+license = "MIT"
+publish = false
+
+[lib]
+path = "src/lib.rs"
+
+[dependencies]
