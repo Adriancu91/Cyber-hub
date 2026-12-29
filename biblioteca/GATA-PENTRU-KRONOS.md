@@ -93,4 +93,9 @@ Europarl a trecut la §1 (rândul 16) la sumele Laboratorului din 28 dec 19:25.
 | Gutenberg EN, treapta 11 (restul) | > 5 GB | ~1,5 mld. | SOCOTIT | după felia de copii |
 
 ## 4. Semnătura centrului
-- [ ] semnat de centru (data, ora, ce schimbă față de coloana „propun”): …
+- [x] **semnat de centru, 29 dec 2026, 21:35.** Față de coloana „propun”:
+  - **gata (47.632.795)** și **`adrian-carti`** (8.734 + 1.370, cu eticheta ei): semnate așa cum sunt.
+  - **Curtea UE 2007–2012, fără persoane fizice (11.799.586):** semnată „gata”, cu Î77 = (1) licența recitită de centru azi, (2) a, (3) a, (4) b; manifestul numește sursa și felurile de modificări; dacă Laboratorul găsește în `robots.txt` vreun CELEX oprit, acela iese și raftul se rulează din nou.
+  - **DGT-TM 2012 v3 (4.508.787):** NU încă „gata” — Î75 (1) = (a): întâi `dgt_tm` 0.3.1 (TM8c, fără cele 19 acte), probă nouă, sumele Laboratorului; apoi e „gata” fără altă semnătură, dacă sumele ies în plaja scrisă înainte.
+  - Rafturile „deoparte” și stenogramele Parlamentului rămân cum sunt scrise (stenogramele: neaduse, site-ul refuză, neocolit).
+  - Ce intră în amestecul nopții de 5 ianuarie nu se hotărăște aici (Adrian, ~3 ian; Kronos).
