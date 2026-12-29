@@ -9,3 +9,32 @@
 
 **Abateri:** nu sunt erori sau avertismente. Doua mici note la placa de retea: un semnal de pornire („LAN_INIT_DONE”) n-a venit, iar pasii ei sunt testati doar pe model. Totusi, legatura functioneaza. Testul 2/4 nu e terminat.
 
+2026-12-30 00:50 tura 6
+**Ce ruleaza:** lista automata e la pasul 2 din 4, testul de placa: 4000 de pasi, salvare la fiecare 2000, lot 3. Calculatorul e pornit de aproximativ 11 minute.
+
+**Jurnal:** placa video a terminat turul de citire C-54 (0 scrieri, pasul de dupa: ok). Acum isi descarca tabelul de pornire (randurile 000-037). Randul 012 lipseste din sir.
+
+**Cifre:** inca nu exista pasi, viteza, pierderi sau temperatura in jurnal. Memoria: folosit aproximativ 6,1 GiB, liber aproximativ 121 GiB. Reteaua merge (100 Mb/s).
+
+**Abateri:** nicio eroare sau avertisment. Testul e inca in lucru.
+
+2026-12-30 01:01 tura 11
+**Acum ruleaza:** lista automata, testul 3 din 4 pe placa video (test-placa, planificat la 4000 de pasi, cu oprire la pasul 2000). Calculatorul e pornit de aproximativ 22 de minute.
+
+**Cifre:** jurnalul nou nu arata inca pasi, viteza, pierderi sau temperatura, doar scrieri de pornire in placa video. Memoria: libera circa 120 GiB, folosita circa 7 GiB (din care programul in sine foloseste circa 320 MiB din 6,2 GiB rezervati).
+
+**Abateri:** nicio eroare si niciun avertisment. Toate randurile sunt INFO. Nota repetata „soneria canalului de lucru: scriere fara recitire” apare doar ca nota informativa.
+
+**Altele:** reteaua e conectata (100 Mb/s), iar in /usb/lucrari nu e nicio lucrare.
+
+2026-12-30 01:12 tura 16
+**Acum:** lista automata e la testul 3 din 4 (`test-placa`, programat la 4000 de pasi, lot 3), pornit de aproximativ 33 de minute. Nu e inca terminat.
+
+**Jurnal:** apar doar scrieri repetate pe placa video (la adresa 0x001700), cu valoarea care creste incet (0x19234 → 0x19235), plus nota „C-55 gpu lant: fereastra cu Adrian (P6-42)”. Nu sunt erori sau avertismente.
+
+**Cifre:** jurnalul nu arata pasii facuti, viteza, pierderile sau temperatura.
+
+**Memorie:** libera ~120 GiB, folosita ~7 GiB (zona de lucru: ~317 MiB din ~6,2 GiB).
+
+**Retea:** conectata la 100 Mb/s, 3404 pachete trimise si 5083 primite. Nu sunt lucrari in asteptare in /usb/lucrari.
+
