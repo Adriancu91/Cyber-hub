@@ -4,6 +4,18 @@ Scris de `laborator-tuf/ci/nota-rosu.sh` la fiecare rulare roșie a lui `main` (
 
 <!-- note -->
 
+## 2026-12-29 12:21 · `881b6cc` · picat:  telecomanda-cec3 telecomanda  
+- `telecomanda-cec3`:
+  - - MOTIV: QEMU a iesit cum trebuia dupa 56s; texte gasite 11 din 15; ultimul rand: 'TEST READY'; liniste pe serial 0s; QEMU a avut 6s de procesor; incarcarea 11.0 pe 16 nuclee
+  - - lipseste textul: 'telecomanda: ecranul ascuns cat parola e pe ecran'
+  - - lipseste textul: 'telecomanda: CONTROL PORNIT'
+  - - lipseste textul: 'clientul a spus gata'
+- `telecomanda`:
+  - - MOTIV: QEMU a iesit cum trebuia dupa 29s; texte gasite 31 din 32; ultimul rand: 'TEST READY'; liniste pe serial 0s; QEMU a avut 7s de procesor; incarcarea 9.1 pe 16 nuclee
+  - - lipseste textul: 'test: telecomanda: am scris 5 randuri pe ecran'
+  - | [  25.910] INFO  proces: firul 20 a iesit cu codul 0
+  - | [  25.910] INFO  test: ELF OK (hello a iesit cu 0, fisierele stricate refuzate, memoria eliberata)
+
 ## 2026-12-29 07:59 · `62a6ed6` · picat:  telecomanda https-real  
 - `telecomanda`:
   - - MOTIV: QEMU a iesit cum trebuia dupa 26s; texte gasite 31 din 32; ultimul rand: 'TEST READY'; liniste pe serial 0s; QEMU a avut 5s de procesor; incarcarea 6.3 pe 16 nuclee
