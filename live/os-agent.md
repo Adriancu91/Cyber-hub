@@ -1,47 +1,42 @@
 # Agentul de bord — starea live (Cyber Universe OS)
 
-**Actualizat:** 2026-12-29 08:49 (ceasul OS-ului) · tura 1 · fara abateri noi
+**Actualizat:** 2026-12-29 11:49 (ceasul OS-ului) · tura 1 · fara abateri noi
 
-## Rezumatul lui Claude (2026-12-29 08:49, acum)
-**Acum:** lista automată rulează ultimul pas, [4/4] antrenare punct-513. Jurnalul nu arată încă pași, viteză sau pierderi pentru ea, iar temperatura nu e raportată. Calculatorul e pornit de aproximativ 11 minute.
-
-**Placa video:** testul nr. 2 a trecut complet, toți cei 17 pași, cu 32375 scrieri. Rapoartele au fost trimise în hub fără eroare.
-
-**Memorie:** sunt folosiți aproximativ 1,9 GB, iar liberi aproximativ 126 GB. Rețeaua e conectată la 100 Mb/s.
-
-**Abateri:**
-- Protecția sistemului a blocat 11 scrieri cerute în afara zonei permise, toate la pasul i8e-golden. Testul a trecut totuși.
-- Firul 9 a fost oprit forțat (cod -9) la 644 s.
+## Rezumatul lui Claude (2026-12-29 11:49, acum)
+**Acum ruleaza:** lista automata, pasul 2 din 4: un test pe placa video de 200 de pasi. Calculatorul e pornit de abia 40 de secunde, iar in jurnal inca nu exista cifre de la test (pasi facuti, viteza, pierderi).
+**Memorie:** libere aproape 130.700 MiB, folosite doar ~58 MiB. Nu exista date despre temperatura.
+**Retea:** merge, cu fir la 100 Mb/s, cu adresa primita automat. Discurile si stick-ul sunt montate, cu scriere permisa.
+**Abateri:** nicio eroare si niciun avertisment. Placa de retea a raportat la pornire ca un pas de initializare n-a venit (LAN_INIT_DONE), dar legatura functioneaza normal. Cititorul de carduri e gol (nu e o eroare). In /usb/lucrari nu e nicio lucrare.
 
 ## Abateri noi
 - niciuna
 
-## Cifrele brute (la fiecare 0 min, fara Claude)
+## Cifrele brute (la fiecare 2 min, fara Claude)
 ```
 $ uptime
-pornit de 646.61 s
+pornit de 40.10 s
 $ mem
-memorie: libera 128878 MiB, folosita 1910084 KiB (heap 30203 / 1688132 KiB)
+memorie: libera 130686 MiB, folosita 58464 KiB (heap 29868 / 34884 KiB)
 $ lucrare stare
 lucrarile din /usb/lucrari:
   niciuna (fisele: <nume>.txt; vezi docs/LUCRARI.md)
 $ net
   I219-LM  MAC xx:xx:xx:xx:xx:xx
-  pachete trimise 3178, primite 3501
+  pachete trimise 58, primite 70
   legatura: da, 100 Mb/s, full duplex; PHY 015400a6 (BMSR 796d); bloc DMA 0x23b1000
-  registre: CTRL 00100240, STATUS 40080443, CTRL_EXT 815a1027, EXTCNF_CTRL 002c0089, PHY_CTRL 0004000c, FWSM 60000040, FEXTNVM 08430a02, FEXTNVM4 20000007, RCTL 04008002, TCTL 000400fa, RDBAL 023b1000, RDBAH 00000000, RDH 0000000d, RDT 0000000c, TDH 0000000a, TDT 0000000a (pasii de pornire: log e1000)
+  registre: CTRL 00100240, STATUS 40080443, CTRL_EXT 815a1027, EXTCNF_CTRL 002c0089, PHY_CTRL 0004000c, FWSM 60000040, FEXTNVM 08430a02, FEXTNVM4 20000007, RCTL 04008002, TCTL 000400fa, RDBAL 023b1000, RDBAH 00000000, RDH 00000006, RDT 00000005, TDH 0000001a, TDT 0000001a (pasii de pornire: log e1000)
   IPv4 x.x.x.x  masca x.x.x.x  ruta x.x.x.x  DNS x.x.x.x
 $ lista automata
-in lucru (/usb/auto/raport-20261229-0838.txt); ultimul rand pornit: [4/4] antrenare punct-513
+in lucru (/usb/auto/raport-20261229-1149.txt); ultimul rand pornit: [2/4] test-placa --baza --pas-q8-adunare-2 --viteza-513 --lot-513 6 --pasi-513 200 --rata-kronos --start-pachet --adunare-loturi-4 --zone-comune --greutati-o-data --mareste-16 --fara-zone-moarte --p-impaturit --garda-scara --garda-creste 250 --rata-pe-pas
 ```
 
 ## Ultimele randuri importante din jurnal
 ```
-[ 587.700] INFO  gpu: gpu0: i12-q8-matvec: TRECE
-[ 587.700] INFO  gpu: gpu0: i13-strat: TRECE
-[ 587.710] INFO  gpu: gpu0: i14-simbol: TRECE
-[ 587.710] INFO  gpu: gpu0: bus-master-oprit: TRECE
-[ 587.720] INFO  gpu: gpu0: tur-dupa: TRECE
+[  24.550] INFO  net: arp primit: cerere de la x.x.x.x (xx:xx:xx:xx:xx:xx) pentru x.x.x.x
+[  38.110] INFO  drepturi: agent a cerut /usb/github.token
+[  39.610] INFO  drepturi: agent a cerut /usb/claude.cheie
+[  39.710] INFO  ecran: randul mare inaintea placii video (P6-606): pus
+[  39.900] INFO  drepturi: gh-ia a cerut /usb/github.token
 ```
 
 ## Puntea Claude (ultimele randuri din /disk/raport/punte.txt, fara continut)
