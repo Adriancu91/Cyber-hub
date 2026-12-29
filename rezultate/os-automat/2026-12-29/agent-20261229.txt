@@ -77,3 +77,23 @@ Nu apar erori sau avertismente. Doua mici abateri: placa de retea a semnalat ca 
 
 **Abateri:** nu apare nicio eroare si niciun avertisment. Placa de retea a semnalat ca un pas de pornire nu a confirmat la timp, dar conexiunea functioneaza normal.
 
+2026-12-29 17:40 tura 6
+**Ce ruleaza:** lista automata e la pasul 4 din 5, un test pe placa grafica planificat pentru 200 de pasi. Raportul se scrie in /usb/auto/raport-20261229-1728.txt. Nu e nicio lucrare separata in /usb/lucrari.
+
+**Cifre:** calculatorul e pornit de aproximativ 11 minute (683 s). Memorie libera: circa 125 GiB, folosita: circa 2 GiB. Reteaua merge la 100 Mb/s, cu 3332 de pachete trimise si 3328 primite.
+
+**Lipsesc:** in jurnal nu apar inca pasi facuti, viteza, pierderi sau temperatura. Se vad doar scrieri repetate in placa grafica, care se tot reiau la aproximativ 0,8 secunde.
+
+**Abateri:** nicio eroare si niciun avertisment, toate randurile sunt informative. Testul 4/5 nu s-a terminat inca.
+
+2026-12-29 17:45 tura 1
+**Acum:** lista automată e la ultimul pas, **[5/5] antrenare punct-513**. În jurnal nu apar încă pași, viteză sau pierderi pentru antrenare. Temperatura nu e raportată. Calculatorul e pornit de **~16 minute**.
+
+**Placa video:** testul nr. 3 s-a încheiat, toți cei **17 pași au trecut** (32446 scrieri). Raportul a fost salvat pe stick și trimis în hub fără eroare.
+
+**Memorie:** liberă **~126 GiB**, folosită **~1,8 GiB**. Rețeaua e conectată (100 Mb/s).
+
+**Abateri:**
+- Sistemul a **refuzat 11 scrieri** cerute în afara zonei permise, toate la pasul i8e-golden. Testul a trecut totuși.
+- **Firul 9 a fost oprit forțat** (cod -9). Jurnalul nu spune ce era.
+
