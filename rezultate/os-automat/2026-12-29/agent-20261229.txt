@@ -1,0 +1,7 @@
+2026-12-29 03:09 tura 1
+Calculatorul a pornit acum 40 de secunde, iar lista automata ruleaza: testul 2 din 4 (test-placa, 4000 de pasi planificati). Raportul se scrie in /usb/auto/raport-20261229-0308.txt.
+Pentru acest test nu exista inca pasi facuti, viteza sau pierderi in jurnal. Temperatura nu apare in date.
+Memoria: aproape toata e libera (circa 130.686 MiB), sistemul foloseste doar circa 57 MiB.
+Reteaua merge (100 Mb/s, adresa primita prin DHCP), iar discurile si stick-ul USB sunt montate cu scriere permisa.
+Nu apar erori sau avertismente. Doua mici abateri: placa de retea a semnalat ca un pas de pornire nu s-a confirmat (LAN_INIT_DONE), dar legatura functioneaza, iar driverul ei e testat doar pe model, nu si pe acest tip de hardware.
+
