@@ -52,3 +52,5 @@ Upgrade de hardware: discuție după ~o lună de antrenamente (începutul lui fe
 - **29 dec 08:50 — proba „fără acc” (C-216, în paralel cu planul):** +434 MiB liberi pe placă la 16 × 768, exact cât s-a prezis; „la bit” nejudecabil pe lista asta (rata după ceas) → de reluat cu `--rata-pe-pas` (`rezultate/2026-12-29-workstation-fara-acc/REZULTAT.md`). Nu atinge pornirea din 5 ianuarie; dacă trece, economia poate intra în lanțul nopții doar cu hotărârea lui Adrian de pe 3 ian.
 
 - **29 dec 12:01 — „fără acc” reluată cu rata pe pas: IDENTIC la bit, +434 MiB liberi** (`rezultate/2026-12-29-workstation-fara-acc/REZULTAT-reluare.md`; verdictul: Cyber-GPU). Intră în lanțul nopții doar cu hotărârea lui Adrian de pe ~3 ian — de adăugat ca alegere în `centru/PENTRU-ADRIAN-3-IAN.md`.
+
+- **29 dec 12:30 — proba-24 reluată:** comenzile încap; 24 × 768 a făcut primii 10 pași pe placă (~237 ms pe bucăți), apoi oprire la pasul 11, identic la ambele rânduri (`rezultate/2026-12-29-workstation-proba-24/REZULTAT-reluare.md`). Rămâne în lucru la Cyber-GPU / OS; nu atinge pornirea de 16 straturi.
