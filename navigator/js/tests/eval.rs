@@ -593,3 +593,19 @@ fn array_iteration_sees_changes() {
     "#;
     assert_eq!(run(src), "6|3|10|6|9|0|7|3|6");
 }
+
+#[test]
+fn many_regexps_stay_right() {
+    // Part 291: the table of translated expressions keeps two places for each; whichever is kept, each gives its own matches.
+    let src = r#"
+        var ok = 0, n = 3000;
+        for (var round = 0; round < 2; round++)
+            for (var i = 0; i < n; i++) {
+                var r = new RegExp('^a' + i + '(b*)$', i % 2 ? 'i' : '');
+                var m = r.exec('a' + i + 'bb'), m2 = r.exec('A' + i + 'b');
+                if (m && m[1] === 'bb' && (i % 2 ? m2 && m2[1] === 'b' : m2 === null) && !r.test('a' + (i + 1) + 'x')) ok++;
+            }
+        print(ok);
+    "#;
+    assert_eq!(run(src), "6000");
+}
