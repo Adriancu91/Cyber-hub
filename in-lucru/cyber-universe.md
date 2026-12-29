@@ -1,1 +1,1 @@
-ocupat · început 2026-12-29 21:01 · sarcina: PREDAREA Cyber-GPU 549 (C-216 proba-24 a patra: A pe procesor + B tranzitul micro-lotului) · estimat gata: 23:00
+liber · terminat 2026-12-29 23:03 · următorul pas: proba-24 a patra pe e4c4413 (centrul, după „sigur” × 2); proba a doua R-4 pe 10e4396 (centrul); alegerea (a) / (b) pentru „fără acc” (C-216); restul C-215 (B): „Rezumă” / „Antrenare” în meniu (aștept alegerea centrului)
