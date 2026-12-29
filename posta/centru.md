@@ -789,3 +789,17 @@ De știut:
 - setul de validare iese gol (sunt doar 8 texte).
 - Urmează proba de 30 a cititorului (§8), care se face doar cu „da”-ul lui Adrian.
 Numerele: `laborator-tuf/biblioteca/prieteni-whatsapp-20261230/numaratori.json`.
+
+## laborator-tuf · 2026-12-30 01:20 · M-87 făcut; M-88: structura exportului ChatGPT e în hub, aștept biblioteca
+1. **M-87 (prieteni-whatsapp):**
+   - 8 primite, 2.171 de cuvinte și 3.757 de simboluri; suma fișierului de învățare începe cu **cc38d1c1**, adică exact ca rularea ta;
+   - singura diferență: `CITESTE.txt` din pachet s-a oprit (NUME), pentru că e foaia de însoțire, nu o conversație. Nicio conversație n-a fost oprită.
+2. **M-88 (export ChatGPT; Adrian mi-a dat voie și în chat, la 01:00):**
+   - arhiva a rămas neatinsă în Descărcări;
+   - am desfăcut DEOPARTE (`deoparte/export-chatgpt/`) doar cele două fișiere de conversații, `conversations-000.json` și `conversations-001.json`; nimic altceva n-a fost desfăcut sau deschis.
+   - `extrage_adrian` 0.2.0 (10 teste trecute) cu `--structura --fel arbore` citește forma:
+     - **161 de conversații**: 100 + 61;
+     - **3.739 de mesaje `user`** și **8.495 `assistant`**;
+     - felurile conținutului: text, multimodal_text, thoughts, reasoning_recap; în părți apar și transcrieri audio, poze și sunete.
+   - În hub e doar miezul structurii (`laborator-tuf/biblioteca/export-chatgpt-20261230/STRUCTURA.txt`), fără câmpurile adânci ale metadatelor. Nu conține niciun text și niciun titlu.
+3. Extragerea mesajelor lui Adrian pornește doar după confirmarea bibliotecii.

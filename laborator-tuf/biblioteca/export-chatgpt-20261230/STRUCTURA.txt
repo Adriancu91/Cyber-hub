@@ -1,0 +1,102 @@
+# exportul ChatGPT al lui Adrian (30 dec 2026): structura miezului (conversatie -> mapping -> nod -> message), din extrage_adrian 0.2.0 --structura --fel arbore (hub 903076315)
+# doar nume de campuri si numaratori; niciun text, niciun titlu; campurile adanci din metadata (widgeturi, citari) sunt lasate afara
+## conversations-000.json
+(sus) (listă)	1
+[].conversation_id (text)	100
+[].conversation_template_id (nul)	51
+[].conversation_template_id (text)	49
+[].create_time (număr)	100
+[].current_node (text)	100
+[].default_model_slug (nul)	2
+[].default_model_slug (text)	98
+[].id (text)	100
+[].is_archived (da/nu)	100
+[].is_do_not_remember (da/nu)	100
+[].is_read_only (nul)	100
+[].is_starred (da/nu)	1
+[].is_starred (nul)	99
+[].is_study_mode (da/nu)	100
+[].mapping (obiect)	100
+[].mapping.*.id (text)	9986
+[].mapping.*.message (nul)	100
+[].mapping.*.message (obiect)	9886
+[].mapping.*.message.author (obiect)	9886
+[].mapping.*.message.author.name (nul)	9886
+[].mapping.*.message.author.role (text)	9886
+[].mapping.*.message.content (obiect)	9886
+[].mapping.*.message.content.content (text)	2129
+[].mapping.*.message.content.content_type (text)	9886
+[].mapping.*.message.content.parts (listă)	5966
+[].mapping.*.message.content.source_analysis_msg_id (text)	1791
+[].mapping.*.message.content.thoughts (listă)	1791
+[].mapping.*.message.create_time (număr)	9886
+[].mapping.*.message.id (text)	9886
+[].mapping.*.message.metadata (obiect)	9498
+[].mapping.*.parent (nul)	100
+[].mapping.*.parent (text)	9886
+[].memory_scope (text)	100
+[].pinned_time (nul)	99
+[].pinned_time (număr)	1
+[].plugin_ids (nul)	100
+[].title (text)	100
+[].update_time (număr)	100
+[].voice (nul)	84
+[].voice (text)	16
+[].mapping.*.message.author.role = assistant	6999
+[].mapping.*.message.author.role = user	2887
+[].mapping.*.message.content.content_type = multimodal_text	1705
+[].mapping.*.message.content.content_type = reasoning_recap	2129
+[].mapping.*.message.content.content_type = text	4261
+[].mapping.*.message.content.content_type = thoughts	1791
+[].mapping.*.message.content.parts[].content_type = audio_asset_pointer	88
+[].mapping.*.message.content.parts[].content_type = audio_transcription	1312
+[].mapping.*.message.content.parts[].content_type = image_asset_pointer	423
+[].mapping.*.message.content.parts[].content_type = real_time_user_audio_video_asset_pointer	88
+## conversations-001.json
+(sus) (listă)	1
+[].conversation_id (text)	61
+[].conversation_template_id (nul)	60
+[].conversation_template_id (text)	1
+[].create_time (număr)	61
+[].current_node (text)	61
+[].default_model_slug (text)	61
+[].id (text)	61
+[].is_archived (da/nu)	61
+[].is_do_not_remember (da/nu)	61
+[].is_read_only (nul)	61
+[].is_starred (nul)	61
+[].is_study_mode (da/nu)	61
+[].mapping (obiect)	61
+[].mapping.*.id (text)	2409
+[].mapping.*.message (nul)	61
+[].mapping.*.message (obiect)	2348
+[].mapping.*.message.author (obiect)	2348
+[].mapping.*.message.author.name (nul)	2348
+[].mapping.*.message.author.role (text)	2348
+[].mapping.*.message.content (obiect)	2348
+[].mapping.*.message.content.content (text)	245
+[].mapping.*.message.content.content_type (text)	2348
+[].mapping.*.message.content.parts (listă)	1778
+[].mapping.*.message.content.source_analysis_msg_id (text)	325
+[].mapping.*.message.content.thoughts (listă)	325
+[].mapping.*.message.create_time (număr)	2348
+[].mapping.*.message.id (text)	2348
+[].mapping.*.message.metadata (obiect)	1979
+[].mapping.*.parent (nul)	61
+[].mapping.*.parent (text)	2348
+[].memory_scope (text)	61
+[].pinned_time (nul)	61
+[].plugin_ids (nul)	61
+[].title (text)	61
+[].update_time (număr)	61
+[].voice (nul)	49
+[].voice (text)	12
+[].mapping.*.message.author.role = assistant	1496
+[].mapping.*.message.author.role = user	852
+[].mapping.*.message.content.content_type = multimodal_text	950
+[].mapping.*.message.content.content_type = reasoning_recap	245
+[].mapping.*.message.content.content_type = text	828
+[].mapping.*.message.content.content_type = thoughts	325
+[].mapping.*.message.content.parts[].content_type = audio_transcription	929
+[].mapping.*.message.content.parts[].content_type = image_asset_pointer	23
+[].mapping.*.message.content.parts[].content_type = real_time_user_audio_video_asset_pointer	320
