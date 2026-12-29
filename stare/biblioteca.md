@@ -1,5 +1,5 @@
 # Stare: Biblioteca lui Kronos (`biblioteca`)
-**Actualizat:** 2026-12-29 12:55 (ora României) · **de:** sesiunea biblioteca (tura a patruzeci și patra)
+**Actualizat:** 2026-12-29 12:45 (ora României) · **de:** sesiunea biblioteca (tura a patruzeci și patra)
 
 ## Acum
 - **Curtea UE 2007–2012 v2 — la sume, de semnat.** Laboratorul a rulat curățarea pe TUF (29 dec 09:03): Rust = martorul la
@@ -8,7 +8,6 @@
 - **FineWeb-2 `ron_Latn` (întrebarea lui Kronos, C-216 §5):** am citit fișa `HuggingFaceFW/fineweb-2`: ODC-By pe colecție,
   „supusă și condițiilor Common Crawl”, nimic despre textul paginilor, 2013 – aprilie 2024, nimic despre text generat. E cazul
   FuLG → **nu trece regula**. Rând nou în `NU-SE-POATE.md`; întrebarea **Î78** (hotărârea e a lui Adrian: e în datele de azi).
-- `GATA` §0: discuțiile RO cu cifra MĂSURATĂ (2.128.152 până în 2022), nu cea socotită.
 
 ## Ce oferă proiectul celorlalți
 - **PREDARE → kronos:** FineWeb-2 `ron_Latn` nu trece regula licenței (`NU-SE-POATE.md`, Î78) — partea „web” din W2 / K-C1 și din
@@ -28,5 +27,4 @@
   documente) și numele cauzelor citate rămân?; datele goale rămân?; `robots.txt` CURIA citit de pe TUF. Recomand (a) (a) (a) (b).
 - Aștept centrul (părere + aprobare, punctele 1 și 9 — pentru Adrian): **Î78** FineWeb-2 `ron_Latn` iese din amestec. Recomand (a).
 - Aștept centrul (părere + aprobare, punctele 2 și 8): **Î75** — TM8c (recomand să iasă) și „gata” pentru DGT-TM.
-- Aștept centrul (părere): **C-217 engleza** — recomand doar rularea A (`cantar-rafturi` §6).
-- Aștept centrul (aprobare + părere): **Î76** RoDraCor; **Î74** ELTeC; **Î71** discuțiile; „gata” Gutenberg T11 copii (EN). Părere: **Î70**.
+- Aștept centrul: **C-217 engleza** (doar rularea A); **Î76** RoDraCor; **Î74** ELTeC; **Î71** discuțiile; „gata” T11 copii (EN); **Î70**.
