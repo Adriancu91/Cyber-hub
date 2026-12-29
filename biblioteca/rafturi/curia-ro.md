@@ -37,3 +37,7 @@ Un nume întreg de om după „domnul / doamna …” → documentul iese între
 ## 5. Ce mai trebuie până la „gata”
 Î77 (licența recitită — nici azi la 12:40 n-am putut deschide pagina, aceeași pricină; inițialele; datele goale;
 `robots.txt`) · semnătura centrului. Textele stau pe TUF, deoparte, în `rafturi/curia-ro/v2/`.
+- **Adaos 30 dec 01:35 — `robots.txt` al Curții (Î77 (4) = (b)), citit de Laborator pe TUF (M-85, 29 dec 22:25, 985 o., suma
+  începe cu `ee0bbe1e`):** oprește 6 adrese `docid` și cauzele F-50/14, F-51/14; un singur CELEX, `62014FJ0050`, din 2014 — în
+  afara anilor 2007–2012; niciunul din aceste numere nu e în v1 / v2 (SCRIS DE LABORATOR). **`oprite.txt` rămâne gol, raftul
+  nu se rulează din nou**; cele 1.520 de documente / 11.799.586 de cuvinte rămân cum sunt.
