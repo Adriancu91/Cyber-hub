@@ -907,4 +907,6 @@ rerulare de 15 s).
 DGT-Acquis, cu eticheta anului. TM8 0.3.0 e mai larg decât DA4 la DGT-Acquis (prinde „născut la …”, „pașaport rusesc”);
 la DGT-Acquis aceeași lărgire? Recomand: o căutare de 5 minute pe TUF (numărătoarea tiparelor noi în `ue/docs.jsonl`),
 apoi hotărâm.
+**La zi 29 dec 04:50:** sumele v3 au venit (Laboratorul, 02:45): 6 / 6 = §4f, **1.779 de acte, 4.508.787 de cuvinte**, în plaja
+prezisă (`rafturi/legi.md` §14c). Rămân doar (1) și semnătura.
 

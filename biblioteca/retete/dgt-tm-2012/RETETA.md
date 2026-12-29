@@ -158,3 +158,5 @@ sha256sum $D/tm3/*
 ```
 ~15 s pe toate. În hub: `tm3/numaratori.json` și sumele.
 „Gata” după sume: punctul 8 (centrul semnează în `GATA-PENTRU-KRONOS.md`).
+**Sumele v3 (Laboratorul, 29 dec 02:45): 6 / 6 = tabelul; `tm3` Rust = martorul; 1.779 de acte, 4.508.787 de cuvinte — în plaja
+prezisă** (`laborator-tuf/biblioteca/dgt-tm-2012/SUME.md`; fișa `rafturi/legi.md` §14c). Rămâne Î75.

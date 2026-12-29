@@ -60,7 +60,7 @@
   "cuv_raft": 219243,
   "cum": "MĂSURAT, martor/tm_martor.py"
  },
- "stare": "v2 rulat pe TUF (M-82); proba 3 pe arhivele 2, 3, 5, 6 = 20 / 30 → v3 (dgt_tm 0.3.0), proba 7 = 28 / 30; de rulat v3 pe TUF (RETETA.md §4f); Î75",
+ "stare": "v3 pe TUF (29 dec 02:45): sumele = rețeta §4f (6 / 6), Rust = martorul; 1.779 de acte, 4.508.787 de cuvinte, în plaja prezisă; așteaptă Î75 (TM8c) și semnătura centrului",
  "tuf_v1": {
   "sume": "laborator-tuf/biblioteca/dgt-tm-2012/SUME.md",
   "unealta": "dgt_tm 0.1.0 = martorul (cmp)",
@@ -121,5 +121,16 @@
    "TM8_acte_persoane": 204,
    "TM8_cuv": 393641
   }
+ },
+ "v3_pe_TUF": {
+  "unealta": "dgt_tm 0.3.0, cu --ferit (TM7)",
+  "cum": "MĂSURAT pe TUF (29 dec 2026 02:43–02:45)",
+  "sume": "laborator-tuf/biblioteca/dgt-tm-2012/SUME.md (v3)",
+  "fara_ferit_6_sume": "= v3_asteptat.fara_ferit (6 / 6)",
+  "texte_jsonl_sha256": "dc81975c22c1a120e134f515ec798be63a7292ee7bf2ed14b113347ad4e6cd7e",
+  "numaratori_sha256": "b09ca44c00e4b5620a239e1d4ca18c81723c7798906ed212e3e07e4a302e7f49",
+  "acte_raft": 1779,
+  "cuv_raft": 4508787,
+  "in_plaja_prezisa": true
  }
 }

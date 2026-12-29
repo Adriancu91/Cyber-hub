@@ -354,3 +354,17 @@ Hotărârile centrului din 27 dec 11:39 (Î57 și Î58, „(a) la toate”), în
   Ce iese în plus față de v2 (fără `--ferit`): TM10 351.450 de cuvinte, TM9 89.530, TM8 +61.082, TM11 2.562.
 - **Corecturi de mână:** 0. **Întrebare:** Î75 (TM8c: actele de „măsuri restrictive” care vorbesc de liste de persoane).
 - **Ce mai trebuie:** rerularea §4 cu 0.3.0 pe TUF (~15 s), sumele, apoi „gata” cu semnătura centrului (punctul 8).
+
+### 14c. v3 la sume (M-82 bis, Laboratorul, 29 dec 2026 02:43–02:45; citit de tura a patruzeci și doua, 04:45)
+- **Sumele:** 5 teste verzi; cele 3 rulări fără `--ferit` dau **exact cele 6 sume din rețeta §4f** (MĂSURAT pe TUF); raftul
+  `tm3` cu `--ferit`: Rust = martorul, la octet (`cmp`). `tm3/texte.jsonl` `dc81975c…cd7e`; `tm3/numaratori.json`
+  `b09ca44c…7f49` (în hub: `laborator-tuf/biblioteca/dgt-tm-2012/tm3.numaratori.json`).
+- **Pe raft: 1.779 de acte, 4.508.787 de cuvinte** (MĂSURAT pe TUF) — **în plaja scrisă înainte** (1.700–1.900; 4,2–4,7 mil.).
+  TM8 204 / 393.641, TM4 9.581, TM10 108.105 / 351.450, TM11 329 / 2.562, TM12 420 = exact ca fără `--ferit`, cum spunea
+  predicția. TM7 40.889 de segmente (593.399 de cuvinte), TM5 17.600, TM9 1.039 de acte (179.080; fără `--ferit` 911 — TM7
+  lasă mai multe acte schelet, cum s-a prezis).
+- **Socoteala mea pe numărători (SOCOTIT):** 3.140 de acte cu română − TM3 118 − TM8 204 − TM9 1.039 = **1.779** (= raftul).
+  Cuvintele: 6.713.577 − TM3 − TM8 − TM10 − TM11 − TM7 − TM5 − TM9 = 4.563.014; diferența de 54.227 față de raft sunt
+  segmentele TM4 (trimiteri la Jurnalul Oficial), pe care unealta le scoate fără să le numere cuvintele (DEDUS, nu MĂSURAT).
+- **Ce lipsește până la „gata”:** doar Î75 (TM8c: cele 19 acte de „măsuri restrictive”, 41.024 de cuvinte; recomand să iasă
+  — ar fi o rerulare de ~15 s cu 0.3.1) și semnătura centrului (punctul 8). Corecturi de mână: 0.
