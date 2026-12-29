@@ -1,1 +1,1 @@
-ocupat · început 2026-12-29 18:40 · sarcina: predarea Cyber-GPU 548 (C-216 R-4 împreună: --act-comun --ln-comun pe un rând) · estimat gata: 20:10
+liber · terminat 2026-12-29 19:10 · următorul pas: proba a doua R-4 pe 10e4396 (centrul); numele programului pe lansare dacă îl cere Cyber-GPU; alegerea (a) / (b) pentru „fără acc” (C-216); unirea wip/P6-660 + categoria Kronos
