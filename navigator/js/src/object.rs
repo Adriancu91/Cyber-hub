@@ -209,7 +209,8 @@ impl PropMap {
     /// Makes every configurable property enumerable, except those in `but`.
     pub fn make_enumerable(&mut self, but: &[&str]) {
         for (k, p) in self.entries.iter_mut().flatten() {
-            if p.configurable && !matches!(k, PropKey::Str(s) if but.iter().any(|b| s.eq_str(b))) {
+            // (The names in `but` are ASCII: a key of another length is none of them.)
+            if p.configurable && !matches!(k, PropKey::Str(s) if but.iter().any(|b| s.len() == b.len() && s.eq_str(b))) {
                 p.enumerable = matches!(k, PropKey::Str(_)) || p.enumerable;
             }
         }
