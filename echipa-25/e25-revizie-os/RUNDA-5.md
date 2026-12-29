@@ -1343,6 +1343,6 @@ Am citit cod (OS `032deedc` / `5f44a82c`; biblioteca Cyber-GPU `76a804e`: `gsp/n
 ### Primele, acum
 1. RO55-1 (probabil) · 2. RO55-2 (probabil) · restul ca în trecerea 59.
 
-### Adaos la trecerea 63 (2026-12-29 17:00–17:10) — pornirea centrului 16:20
+### Adaos la trecerea 63 (2026-12-29 16:58–16:59) — pornirea centrului 16:20
 - **(1) Lista R-4 cu rata pe pas** (`echipa-25/e25-revizie-motor/LISTA-R4-579ea67-rata-pe-pas.txt`, 831 o., sha256 `b91eac4f…1f2ee2`) pe `579ea67` / `cand-886f`: **nimic în `/disk/antrenare/` — sigur** (fără `--punct-513`; `--rata-pe-pas` refuză oricum un rând cu puncte, `ciclu.rs` r. 1305, `gpu_i14.rs` r. 18889). **Același ceas pe pași la toate trei — sigur:** cuvintele R-4 se scot din rând înaintea lui `--rata-pe-pas` (`ciclu.rs` r. 324–343); pasul k+1 ia rata de la k × 0,275 s (`gpu_i14.rs` r. 19569); un pas refăcut de pază își păstrează rata (r. 21319 / 21610); oprirea la buget e tot pe pași (r. 19527). Fără `--rata-pe-pas`, lista = `LISTA-R4-579ea67.txt` la octet. Rândurile PRIMITE la `579ea678`.
 - **(2) Cererea `0d3c0ef` (P6-672):** scrie cel mult `punct-proba.ck` — sigur; nou pentru placă doar citirea înapoi a înregistrărilor părții după o oprire, prin aceeași fereastră ca la așteptare — sigur. Rândurile PRIMITE la `0d3c0ef5`; `cargo check` trece cu `gpu-scrie` și `test-gpu-sim`. `032deed` îl cuprinde.
