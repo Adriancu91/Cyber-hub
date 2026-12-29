@@ -18,7 +18,6 @@
 - **PREDARE → laborator-tuf (C-218 B), neschimbat:** `extrage_adrian --structura` când e exportul pe TUF.
 - **Neschimbate:** PREDARE → centru `GATA-PENTRU-KRONOS.md` (gata 47,63 mil. RO; la sume 16,31 mil.), `chat-kronos` v0.2;
   PREDARE → kronos: FineWeb-2 `ron_Latn` nu trece licența (Î78); Curtea UE 11,80 mil. RO MĂSURAT.
-
 ## Urmează
 - După Î80: proba 4 (sau „gata”) și v0.4 (paginile-meniu, „Galerie” goale); lista „de citit după” (49 de pagini cu găuri).
 - Forma exportului → `forma.txt` / pasul 2 (C-218); Î77, Î75, Î76 după centru; `old.gov.md` (licența de recitit).
