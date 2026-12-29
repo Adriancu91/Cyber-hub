@@ -1,20 +1,20 @@
 # Stare: e25-revizie-motor (Echipa 25, temporară)
-**Actualizat:** 2026-12-28 23:35 (ora României) · sesiunea 61 (cloud, fără placă; OS `main` `76e92796`, Cyber-GPU `63954c1`, doar citire) · rămân până pe 5 ian 2027 (`echipa-25/INCHIDERE.md`)
+**Actualizat:** 2026-12-29 03:05 (ora României) · sesiunea 62 (cloud, fără placă; OS `main` `01e3b0b8` / `e0e85ea4`, Cyber-GPU `842fcc5`, doar citire) · rămân până pe 5 ian 2027 (`echipa-25/INCHIDERE.md`)
 
-## Rundele 1–5 și toate notele centrului până la 28 dec 21:51 (C-216) inclusiv: gata. Sesiunea 61:
-- **NOU: `echipa-25/e25-revizie-motor/P662-76e9279.md`** — „sigur” pe commitul unit (nota 21:51), cum s-a cerut:
-  - `76e92796` = diff-urile e25-drum24 01–03, nimic altceva în `kernel/` / `tools/` (**sigur**, pe două căi: arborele = `wip/P6-662`; diff-urile aplicate de mine pe `e34476c` dau 0 rânduri diferență).
-  - Proba 24 × 768 (drumul M) scrie în `/disk/antrenare/` doar `punct-proba.ck` (**sigur**); lista `gata/LISTA-PROBA-24-marire.txt` bună (sha256 `5d1531d6…7f96`), rândul PRIMIT la `verifica-rand.py` pe `76e9279`. Un `punct-proba.ck.nou` rămas după un PANIC e șters de `recover` (sigur).
-  - **Reparația T57 a `e25-revizie-os` (RO57-1 = R60-1): sigur bună la a doua citire** — 3 → 2 copii ale punctului în heap, Z4-1 întreg, generația din 96 de octeți (R60-2), nimic altceva schimbat. La 24 × 768 marja heap-ului crește de la ~78 MiB la ~1,6 GiB (CALCUL).
-  - **Cyber-GPU 542 (R-4 pasul 3, `h1` / `h2` comune): fără obiecții.** Precizare: proba SIMULARE e pe lista cu `ln_fwd` înainte; pe lanțul nopții (`ln_fwd_q8` înainte, `ln_fwd` la refacere) biții sunt la fel **probabil** (listările citite de mine: aceeași ordine a sumelor, aceleași constante). Propus: comparația arbore cu arbore ca la `gelu` (R4-1), altfel LP-1 judecă.
-- **NOU: `PREDICTIE-P662-76e9279.md`** — scrisă înaintea probei: fără T57 rămâne predicția din `PF4-RAPORT.md` §4; cu T57, H-1…H-5.
-- Rămân valabile: `PF4-RAPORT.md`, `LISTE-NOAPTEA-16.md`, `E-CYBERGPU-541.md`, `DRUM24-e34476c.md`, `E-CYBERGPU-538.md`, `MAI-MARE.md`, restul din `gata/` și rapoartele vechi.
+## Rundele 1–5 și toate notele centrului până la 28 dec 21:51 (C-216) inclusiv: gata. Sesiunea 62:
+- **NOU: `echipa-25/e25-revizie-motor/LN3B-842fcc5.md`** (predarea Cyber-GPU 543, R-4 pasul 3b, făcută la propunerea mea din `P662-76e9279.md` §4):
+  - Unealta `tools/nak/compara_ln_fwd.py` rulată de mine pe `842fcc5`: aceleași cifre ca studiul (LN-1, LN-2 0 diferite; martorii a/b/c prinși; SHA-256 listări = binare).
+  - Am căutat unde ar putea spune „la fel” pe nedrept (drumul întregilor simbolici, coada pe 8 biți neurmărită, bariere, așezarea cbuf-ului și ε, refacerea transformată în `ln_fwd_q8`): **nimic** (sonda `sim-ln3b/sonda.py`).
+  - Citirea mea, fără unealtă: aceeași ordine a sumelor, aceleași constante, același `ffma`. → **LN-ul refăcut = LN-ul nopții, sigur pe listări**; LP-1 rămâne judecătorul pe placă.
+  - **Candidatul OS `01e3b0b` = `76e9279` + T57 neschimbat (sigur, pe două căi)**; lista de 24 × 768 aceeași (`5d1531d6…`), rândul PRIMIT la `verifica-rand.py` pe `01e3b0b`.
+- **NOU: `PREDICTIE-LN3B-842fcc5.md`** — scrisă înainte: 3 / 3 DA, P3B-4 (unealta minte undeva) NU.
+- Rămân valabile: `P662-76e9279.md`, `PREDICTIE-P662-76e9279.md`, `PF4-RAPORT.md`, `LISTE-NOAPTEA-16.md`, `DRUM24-e34476c.md`, `MAI-MARE.md`, restul din `gata/` și rapoartele vechi.
 
-PREDARE → centru, cyber-universe: `echipa-25/e25-revizie-motor/P662-76e9279.md` §1–§3. **Ordinea propusă:** T57 aplicat (QEMU din `reparatii-5/T57/CITESTE.md`) → candidat nou → proba de 24 × 768 cu lista neschimbată. Dacă proba rulează pe `76e9279` fără T57: tot sigură pentru `punct.ck`; se poate pierde rândul 2 (PANIC) — citit N la rândul 1 (peste ~7.600 = rândul 2 nu are loc) sau cele două rânduri în porniri separate. Cum se verifică: `antrenare punct-513` cu aceeași sumă la capete; `proba: …/punct-proba.ck: pasul 4000`; rândul heap din `…-procesorul-513.txt`.
-PREDARE → centru, cyber-gpu: `P662-76e9279.md` §4 (R-4 pasul 3 fără obiecții; propunerea de comparație a listărilor LN înaintea probei LP).
+PREDARE → centru, cyber-gpu: `LN3B-842fcc5.md` §1–§3 — R-4 pasul 3b fără obiecții, sigur pe listări. Cum se verifică: comanda din §9 al studiului Cyber-GPU, pe `842fcc5`, cu `--c 768/1024/512/100` și `--plant a/b/c`.
+PREDARE → centru, cyber-universe: `LN3B-842fcc5.md` §4 — `01e3b0b` = `76e9279` + T57 (sigur); proba de 24 × 768 poate rula pe candidatul lui cu lista neschimbată; ce trebuie să iasă: `PREDICTIE-P662-76e9279.md` (cu T57: H-1…H-5). Cum se verifică: `git diff 76e9279 01e3b0b -- kernel tools` = doar `punct_control.rs`, la octet `reparatie.diff` al T57.
 
 ## Ce urmează
-- Raportul probei 24 × 768 față de `PREDICTIE-P662-76e9279.md` (și `DRUM24-e34476c.md` §4) când apare.
-- „Fără `acc`” (`wip/P6-663`): citire când are cerere de probă (FA-1…FA-5); celelalte liste `e25-noaptea-1` după alegerea lui Adrian.
+- Raportul probei 24 × 768 față de `PREDICTIE-P662-76e9279.md` când apare.
+- „Fără `acc`” (`wip/P6-663-b`): citire când are cerere de probă (FA-1…FA-5); celelalte liste `e25-noaptea-1` după alegerea lui Adrian.
 
 ## Blocaje: niciunul.
