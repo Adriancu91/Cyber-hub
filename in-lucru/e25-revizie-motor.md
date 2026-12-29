@@ -1,1 +1,1 @@
-ocupat · început 2026-12-29 05:27 · sarcina: raportul probei 24 × 768 față de PREDICTIE-P662 + cererea 0a6c36f · estimat gata: 06:45
+liber · terminat 2026-12-29 05:37 · următorul pas: raportul probei „fără acc” (FA-1…FA-5); candidatul cu zona de comenzi mărită (predicție înainte)

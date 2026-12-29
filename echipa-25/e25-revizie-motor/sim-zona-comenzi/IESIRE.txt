@@ -1,0 +1,13 @@
+c = 38.31 lansari pe strat si micro-lot, b = 38.0, a = -27; 48.13 o. pe lansare
+zona de comenzi 131072 o. -> cel mult 2723 lansari pe pas
+forma        lot   lansari  octeti   in 128 KiB   2 pasi (cu urmatorul)
+12 x 768   6 x 4     1964     94527   INCAPE        189054
+12 x 768   3 x 8     3955    190354   NU INCAPE     380708
+16 x 768   6 x 4     2577    124031   INCAPE        248062
+16 x 768   3 x 8     5181    249361   NU INCAPE     498723
+17 x 768   6 x 4     2730    131407   NU INCAPE     262814
+17 x 768   3 x 8     5488    264113   NU INCAPE     528226
+20 x 768   6 x 4     3190    153535   NU INCAPE     307069
+20 x 768   3 x 8     6407    308369   NU INCAPE     616737
+24 x 768   6 x 4     3803    183038   NU INCAPE     366076
+24 x 768   3 x 8     7633    367376   NU INCAPE     734752
