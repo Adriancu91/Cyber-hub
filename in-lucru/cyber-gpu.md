@@ -1,1 +1,1 @@
-liber · terminat 2026-12-29 22:40 (sesiunea 550) · următorul pas: coada goală (nr. 74 închis); R-4 TRECE (noaptea / 20 × 768: Adrian ~3 ian); proba-24: OS A (PRE-1) + B (a_stage), apoi proba a patra la centru (RP-1…RP-4); F7N după 5 ian
+ocupat · început 2026-12-30 00:10 · sarcina: predarea e25-revizie-motor P680 (R69-1 RP-4, R69-2) pentru proba-24 a patra · estimat gata: 01:10
