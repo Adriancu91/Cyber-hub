@@ -1,1 +1,1 @@
-liber · terminat 2026-12-29 00:16 (sesiunea 543) · următorul pas: coada goală (nr. 66 închis); verdictele „fără acc” (FA-1…FA-5), R-4 (R4P-1…R4P-4, LP-1…LP-4) la probele lor; CGQ-1 / CGQ-3 la prima noapte cu cheia G
+ocupat · început 2026-12-29 04:08 · sarcina: C-217 (D) testul 6 / F7 — răspuns pe hârtie (--pas-atentie-fa pe lanțul nopții, câștigul la 16 × 768) · estimat gata: 05:30
