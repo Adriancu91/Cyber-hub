@@ -4,6 +4,23 @@ Scris de `laborator-tuf/ci/nota-rosu.sh` la fiecare rulare roșie a lui `main` (
 
 <!-- note -->
 
+## 2026-12-30 00:45 · `b010337` · picat:  urgenta telecomanda-cec3 kronos-fereastra  
+- `urgenta`:
+  - - MOTIV: QEMU a iesit cu esec raportat de nucleu (35) dupa 11s, asteptat succes (33); texte gasite 7 din 19; panica: '[   8.540] ERR   PANIC: test: urgenta: runda 2: "live/urgenta.md nu s-a putut lua din hub (codul -1)"'; liniste pe serial 0s; QEMU a avut 5s de procesor; incarcarea 11.2 pe 16 nuclee
+  - - lipseste textul: 'test: urgenta: AS REPORNI acum (cererea 4, nivelul opreste-acum, repornire normala)'
+  - - lipseste textul: 'test: urgenta: AS REPORNI acum (cererea 5, nivelul reporneste, 0xCF9 intai)'
+  - - lipseste textul: 'oprire de urgenta: cererea 6 REFUZATA: nivel necunoscut'
+- `telecomanda-cec3`:
+  - - MOTIV: QEMU a iesit cum trebuia dupa 57s; texte gasite 11 din 15; ultimul rand: 'TEST READY'; liniste pe serial 0s; QEMU a avut 7s de procesor; incarcarea 12.0 pe 16 nuclee
+  - - lipseste textul: 'telecomanda: ecranul ascuns cat parola e pe ecran'
+  - - lipseste textul: 'telecomanda: CONTROL PORNIT'
+  - - lipseste textul: 'clientul a spus gata'
+- `kronos-fereastra`:
+  - - MOTIV: QEMU a iesit cu esec raportat de nucleu (35) dupa 8s, asteptat succes (33); texte gasite 1 din 12; panica: '[   5.930] ERR   PANIC: test kronos fereastra: n-am prins fereastra cat Kronos scrie'; liniste pe serial 0s; QEMU a avut 6s de procesor; incarcarea 8.8 pe 16 nuclee
+  - - lipseste textul: 'test: kronos fereastra: cat Kronos scrie, randul de scris e gol (RO65-1) OK'
+  - - lipseste textul: 'test: kronos fereastra: 2 intrebari tastate, 2 raspunsuri in istoric OK'
+  - - lipseste textul: 'KRONOS-FEREASTRA: captura'
+
 ## 2026-12-29 21:42 · `d972682` · picat:  navigator-public  
 - `navigator-public`:
   - - MOTIV: QEMU a iesit cum trebuia dupa 479s; texte gasite 12 din 14; ultimul rand: 'TEST READY'; liniste pe serial 0s; QEMU a avut 17s de procesor; incarcarea 13.5 pe 16 nuclee
