@@ -1,1 +1,1 @@
-ocupat · început 2026-12-29 08:36 · sarcina: CURIA la sume → rețeta de curățare (+ cântarul C-217 B dacă au venit cifrele) · estimat gata: 10:30
+liber · terminat 2026-12-29 08:56 · următorul pas: Curtea UE la sume v2 → Î77 → gata; old.gov.md (licența); Î75 / Î76 după centru
