@@ -1,1 +1,1 @@
-liber · terminat 2026-12-29 14:30 · următorul pas: cauza opririi de la pasul 11 după rândul „unde s-a oprit placa” al probei pe 0d3c0ef (cu Cyber-GPU); alegerea (a) / (b) pentru „fără acc” (C-216); unirea wip/P6-660 + categoria Kronos
+ocupat · început 2026-12-29 14:36 · sarcina: P6-673 predările e25 (RO62-1 numărul de părți pe paza cu două locuri; §3a eticheta mini după #513) · estimat gata: 16:06
