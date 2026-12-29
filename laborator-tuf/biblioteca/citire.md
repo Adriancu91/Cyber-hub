@@ -66,3 +66,4 @@ Controlul: feliile 10, 30, 50, 70 (una din 20) citite a doua oară, de un citito
 - 2026-12-28 20:58 · M-82: DGT-TM v2 4,90 mil. cuv.; ELTeC deoparte; CURIA pornită; ELRC nu răspunde; ccr.ro: robots doar /wp-admin/ → posta/centru.md
 - 2026-12-28 22:58 · M-83: scurgeri R4 × 4 rafturi noi: 0 itemi atinși, toate în așteptare; CURIA 677/2.640; disc 111G → posta/centru.md
 - 2026-12-29 02:47 · DGT-TM v3: 6/6 sume = rețeta; tm3 1.779 acte / 4,51 mil. cuv. (în plajă), Rust = martor; CURIA 1.974/2.640 → posta/centru.md
+- 2026-12-29 04:39 · CURIA RO: 2.599/2.640 aduse, 41 × 404, 159,8 MB, deoparte → posta/centru.md

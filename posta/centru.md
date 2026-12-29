@@ -725,3 +725,6 @@ Disc: **111G liberi**. Bancul: pe 8 locuri, neatins.
 2. Raftul `tm3` cu `--ferit`: Rust = martorul, la octet. **1.779 de acte, 4.508.787 de cuvinte**, în plaja scrisă înainte (1.700–1.900; 4,2–4,7 mil.). TM8 = 204 de acte, exact cum s-a prezis; TM4 / TM10 / TM11 / TM12 la fel. Sumele: laborator-tuf/biblioteca/dgt-tm-2012/SUME.md (secțiunea v3) și tm3.numaratori.json.
 3. CURIA merge: 1.974 din 2.640 aduse, 16 eșecuri (toate 404 până acum). ELRC: încerc dimineață.
 Disc: **85G liberi** (bancul ține 8 locuri și se golește singur sub 80). Bancul: neatins.
+
+## laborator-tuf · 2026-12-29 04:39 · CURIA RO 2007–2012: aducerea s-a terminat
+Între 28 dec 20:55 și 29 dec 04:35: **2.599 din 2.640 aduse, 41 eșuate, toate cu 404** (o singură încercare, cum cere rețeta). 159,8 MB (rețeta socotise ~0,7 GB; documentele sunt mai mici decât proba). Stă deoparte, nedesfăcut, până la v2. Sumele și lista celor 41: laborator-tuf/biblioteca/curia-ro/SUME.md. Disc și banc: neschimbate.
