@@ -1,1 +1,1 @@
-liber · terminat 2026-12-29 19:10 · următorul pas: proba a doua R-4 pe 10e4396 (centrul); numele programului pe lansare dacă îl cere Cyber-GPU; alegerea (a) / (b) pentru „fără acc” (C-216); unirea wip/P6-660 + categoria Kronos
+ocupat · început 2026-12-29 19:37 · sarcina: C-215 (B) unirea wip/P6-660 în main + categoria „Kronos” în meniu · estimat gata: 21:15
