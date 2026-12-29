@@ -1917,26 +1917,29 @@ impl Vm {
             return Ok(false);
         }
         let i = n as usize;
-        let (dense_len, has) = match &self.obj(o).kind {
-            Kind::Array(e) => (e.len(), e.get(i).is_some_and(|x| !matches!(x, Value::Empty))),
-            _ => return Ok(false),
-        };
-        if has {
+        // One look at the array for all that is needed of it (part 290); the same checks, in the same order.
+        let ob = self.obj(o);
+        let Kind::Array(e) = &ob.kind else { return Ok(false) };
+        if e.get(i).is_some_and(|x| !matches!(x, Value::Empty)) {
             if let Some(Object { kind: Kind::Array(e), .. }) = self.obj_mut(o) {
                 e[i] = v.clone();
             }
             return Ok(true);
         }
-        if i != dense_len || !self.obj(o).extensible || i >= (1 << 26) {
+        if i != e.len() || !ob.extensible || i >= (1 << 26) {
             return Ok(false);
         }
-        let len = self.array_len(o);
-        let lw = self.obj(o).props.get_at(0, &self.k_length).is_some_and(|p| p.writable);
-        if !lw || (i as f64) < len && self.obj(o).props.index_count() > 0 {
+        let (len, lw) = match ob.props.get_at(0, &self.k_length) {
+            Some(Prop { slot: Slot::Data(Value::Num(l)), writable, .. }) => (*l, *writable),
+            Some(p) => (0.0, p.writable),
+            None => (0.0, false),
+        };
+        let indexed = ob.props.index_count() > 0;
+        if !lw || (i as f64) < len && indexed {
             return Ok(false);
         }
         // No prototype may have an index property (it could be a setter or read-only).
-        let mut cur = self.obj(o).proto;
+        let mut cur = ob.proto;
         while let Some(c) = cur {
             let co = self.obj(c);
             let plain = match &co.kind {
@@ -1949,16 +1952,16 @@ impl Vm {
             }
             cur = co.proto;
         }
-        if self.obj(o).props.index_count() > 0 && self.obj(o).props.get(&PropKey::index(i as u32)).is_some() {
+        if indexed && ob.props.get(&PropKey::index(i as u32)).is_some() {
             return Ok(false);
         }
-        let kl = self.k_length.clone();
-        if let Some(obj) = self.obj_mut(o) {
+        let Vm { objects, k_length, .. } = self;
+        if let Some(Some(obj)) = objects.get_mut(o.0 as usize) {
             if let Kind::Array(e) = &mut obj.kind {
                 e.push(v.clone());
             }
             if (i as f64) >= len {
-                if let Some(p) = obj.props.get_at_mut(0, &kl) {
+                if let Some(p) = obj.props.get_at_mut(0, k_length) {
                     p.slot = Slot::Data(Value::Num(i as f64 + 1.0));
                 }
             }
