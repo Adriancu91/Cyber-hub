@@ -1,47 +1,45 @@
 # Agentul de bord — starea live (Cyber Universe OS)
 
-**Actualizat:** 2026-12-29 12:29 (ceasul OS-ului) · tura 1 · fara abateri noi
+**Actualizat:** 2026-12-29 17:29 (ceasul OS-ului) · tura 1 · fara abateri noi
 
-## Rezumatul lui Claude (2026-12-29 12:29, acum)
-**Acum:** lista automata e la ultimul pas, **[4/4] antrenare punct-513**. Calculatorul e pornit de aproximativ 10 minute. Inca nu apar pasi, viteza sau pierderi de la antrenare.
+## Rezumatul lui Claude (2026-12-29 17:29, acum)
+**Acum ruleaza:** lista automata, pasul 2 din 5: testul placii video, cu 200 de pasi planificati. Calculatorul e pornit de aproximativ 40 de secunde.
 
-**Testul pe placa video (nr. 2):** a trecut complet, toti cei 17 pasi au reusit (8367 scrieri). Raportul a fost salvat pe stick si trimis cu succes.
+**Cifre:** jurnalul nu arata inca pasi facuti, viteza, pierderi sau temperatura pentru test. Memoria e aproape toata libera: circa 130 GB liberi, aproximativ 57 MB folositi.
 
-**Memorie:** aproximativ 126 GiB libera, aproximativ 2 GiB folosita. Temperatura nu apare in date. Reteaua merge, la 100 Mb/s.
+**Restul:** reteaua merge (100 Mb/s), stick-ul si discurile sunt montate, iar oprirea de urgenta e activa. Nu e nicio lucrare in coada.
 
-**Abateri:**
-- Sistemul a blocat 11 scrieri ale placii video, cerute in afara zonei permise (la pasul i8e-golden).
-- Firul 9 a fost oprit fortat (codul -9). Din date nu reiese ce rula pe el.
+**Abateri:** nu apare nicio eroare si niciun avertisment. Placa de retea a semnalat ca un pas de pornire nu a confirmat la timp, dar conexiunea functioneaza normal.
 
 ## Abateri noi
 - niciuna
 
-## Cifrele brute (la fiecare 0 min, fara Claude)
+## Cifrele brute (la fiecare 2 min, fara Claude)
 ```
 $ uptime
-pornit de 602.96 s
+pornit de 40.41 s
 $ mem
-memorie: libera 128738 MiB, folosita 2053252 KiB (heap 30017 / 1639524 KiB)
+memorie: libera 130686 MiB, folosita 58464 KiB (heap 29889 / 34884 KiB)
 $ lucrare stare
 lucrarile din /usb/lucrari:
   niciuna (fisele: <nume>.txt; vezi docs/LUCRARI.md)
 $ net
   I219-LM  MAC xx:xx:xx:xx:xx:xx
-  pachete trimise 2621, primite 3421
+  pachete trimise 69, primite 127
   legatura: da, 100 Mb/s, full duplex; PHY 015400a6 (BMSR 796d); bloc DMA 0x23b1000
-  registre: CTRL 00100240, STATUS 40080443, CTRL_EXT 815a1027, EXTCNF_CTRL 002c0089, PHY_CTRL 0004000c, FWSM 60000040, FEXTNVM 08430a02, FEXTNVM4 20000007, RCTL 04008002, TCTL 000400fa, RDBAL 023b1000, RDBAH 00000000, RDH 0000001d, RDT 0000001c, TDH 0000001d, TDT 0000001d (pasii de pornire: log e1000)
+  registre: CTRL 00100240, STATUS 40080443, CTRL_EXT 815a1027, EXTCNF_CTRL 002c0089, PHY_CTRL 0004000c, FWSM 60000040, FEXTNVM 08430a02, FEXTNVM4 20000007, RCTL 04008002, TCTL 000400fa, RDBAL 023b1000, RDBAH 00000000, RDH 0000001f, RDT 0000001e, TDH 00000005, TDT 00000005 (pasii de pornire: log e1000)
   IPv4 x.x.x.x  masca x.x.x.x  ruta x.x.x.x  DNS x.x.x.x
 $ lista automata
-in lucru (/usb/auto/raport-20261229-1218.txt); ultimul rand pornit: [4/4] antrenare punct-513
+in lucru (/usb/auto/raport-20261229-1728.txt); ultimul rand pornit: [2/5] test-placa --baza --pas-q8-adunare-2 --viteza-513 --lot-513 6 --pasi-513 200 --rata-kronos --start-pachet --adunare-loturi-4 --zone-comune --greutati-o-data --mareste-16 --fara-zone-moarte --p-impaturit --garda-scara --garda-creste 250 --rata-pe-pas
 ```
 
 ## Ultimele randuri importante din jurnal
 ```
-[ 558.910] INFO  gpu: gpu0: i12-q8-matvec: TRECE
-[ 558.910] INFO  gpu: gpu0: i13-strat: TRECE
-[ 558.920] INFO  gpu: gpu0: i14-simbol: TRECE
-[ 558.920] INFO  gpu: gpu0: bus-master-oprit: TRECE
-[ 558.930] INFO  gpu: gpu0: tur-dupa: TRECE
+[   9.380] INFO  net: arp primit: cerere de la x.x.x.x (xx:xx:xx:xx:xx:xx) pentru x.x.x.x
+[  38.390] INFO  drepturi: agent a cerut /usb/github.token
+[  38.440] INFO  ecran: randul mare inaintea placii video (P6-606): pus
+[  39.940] INFO  drepturi: agent a cerut /usb/claude.cheie
+[  40.060] INFO  drepturi: gh-ia a cerut /usb/github.token
 ```
 
 ## Puntea Claude (ultimele randuri din /disk/raport/punte.txt, fara continut)
