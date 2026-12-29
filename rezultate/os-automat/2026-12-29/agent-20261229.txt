@@ -97,3 +97,12 @@ Nu apar erori sau avertismente. Doua mici abateri: placa de retea a semnalat ca 
 - Sistemul a **refuzat 11 scrieri** cerute în afara zonei permise, toate la pasul i8e-golden. Testul a trecut totuși.
 - **Firul 9 a fost oprit forțat** (cod -9). Jurnalul nu spune ce era.
 
+2026-12-29 18:09 tura 1
+**Ce ruleaza:** lista automata e la pasul 2 din 4, testul de placa (test-placa), planificat la 4000 de pasi. Calculatorul e pornit de doar 40 de secunde, deci testul abia a inceput. Nu am inca pasi facuti, viteza, pierderi sau temperatura.
+
+**Memoria:** 58 MiB folositi si aproximativ 130.700 MiB liberi, deci e in regula. Nicio alta lucrare nu e activa.
+
+**Reteaua:** merge la 100 Mb/s, cu adresa primita automat. Placa a raportat la pornire „LAN_INIT_DONE nu a venit”, dar legatura functioneaza.
+
+**Abateri:** nicio eroare si niciun avertisment. Cititorul de carduri e gol si a fost sarit, ceea ce e normal.
+
