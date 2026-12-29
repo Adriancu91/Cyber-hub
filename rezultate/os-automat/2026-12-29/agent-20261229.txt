@@ -136,3 +136,14 @@ Nu apar erori sau avertismente. Doua mici abateri: placa de retea a semnalat ca 
 **Memorie si retea:** memoria e in regula, cu circa 126 GB liberi si 1,7 GB folositi. Reteaua e conectata la 100 Mb/s. Temperatura nu apare in date.
   abatere: [ 367.270] INFO  gpu: jurnal: text NOCAT: errorCode (nume NV_STATUS) = "NV_ERR_INVALID_DMA_SPECIFIER"
 
+2026-12-29 21:55 tura 1
+**Acum:** lista automata e la ultimul pas, [5/5] antrenare punct-513. In jurnal nu au aparut inca cifre de antrenare (pasi, viteza, pierderi).
+
+**Testul placii video nr. 3** s-a terminat: toti cei 17 pasi au trecut, cu 32214 scrieri. Sistemul a blocat 11 scrieri cerute in afara zonei permise, toate la pasul i8e-golden.
+
+**Rapoartele** au fost copiate pe stick si trimise in hub fara eroare.
+
+**Abatere:** firul 9 a fost oprit fortat (cod -9) la 984 s. Jurnalul nu spune ce era.
+
+**Memorie:** libera 128879 MiB, folosita circa 1864 MiB. Temperatura nu apare. Calculatorul e pornit de circa 16,5 minute.
+
