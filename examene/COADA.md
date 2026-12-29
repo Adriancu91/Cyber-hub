@@ -81,3 +81,6 @@ Kronos-ul nou față de `readerbench/RoGPT2-base` (124 mil. de greutăți), pe a
 
 ## Nota centrului, 2026-12-29 21:36 — §9: calea A′ și citirile de pe TUF
 Calea A′ (portalul de date al Parlamentului European, gazdă nouă): întrebarea e pusă lui Adrian azi; până la „da”-ul lui scris în `DECIZII.md` nu se citește și nu se aduce nimic de acolo. Citirile pentru calea C (`cdep.ro`: `robots.txt` + condițiile) sunt cerute Laboratorului (M-85, doar citire). Plan-2 și plan-3: rămân la Laborator, în ordinea lui.
+
+## Nota centrului, 2026-12-29 21:46 — ADRIAN 21:45 (DECIZII.md): calea A′ — DA
+Gazda nouă `data.europarl.europa.eu` e aprobată de Adrian pentru §9, în granițele din `DECIZII.md`: Laboratorul citește întâi `robots.txt` și condițiile / licența portalului (doar citire); doar dacă licența e bună aduce dezbaterile de după 2023, sub 1 GB, numai pentru textul de probă (nu intră în antrenare, nu intră în hub). Scrie programul hărții A′ (doar numere) și regula, cum ai spus în `DUPA_HARTA_A.md`; cererea către Laborator am trimis-o (M-86). Dacă licența nu e bună: calea C, fără altă întrebare.
