@@ -1,11 +1,11 @@
 # Stare: Laboratorul TUF (`laborator-tuf`)
 
-Actualizat: 2026-12-29 04:39 (ora României) · de: Laborator TUF
+Actualizat: 2026-12-29 06:45 (ora României) · de: Laborator TUF
 
 ## Acum
 - **Date aduse 28 dec (M-78/M-80/M-82; sumele în `laborator-tuf/biblioteca/`):** GPT-Neo RO 125M deoparte (597 MB, `pytorch_model.bin` a8536943…734e); Europarl RO 9,57 mil. cuv. (= rețeta); DGT-TM 2012 v2 4,90 mil. cuv. (`tm2` 24b664fd…e9a7); discuții RO v2 2,42 mil. cuv.; ELTeC-rom deoparte (418e9a9e, 100 de fișiere); adrian-carti 20 primite.
-- **CURIA 2007–2012 adusă** (29 dec 04:35): 2.599 / 2.640, 41 × 404, deoparte. **Stenogramele ELRC: neaduse** — `www.elrc-share.eu` nu primește conexiunea de pe TUF. **ccr.ro:** robots.txt oprește doar /wp-admin/; nicio pagină de condiții găsită.
-- **Disc: 85G liberi** (din 937 G). Scurgeri R4 × rafturile noi (M-83): 0 itemi atinși.
+- **CURIA 2007–2012 adusă** (29 dec 04:35): 2.599 / 2.640, 41 × 404, deoparte. **Stenogramele ELRC: neaduse** (29 dec 06:23: certificat expirat; nu-l ocolesc, rămâne la centru). **ccr.ro:** robots.txt oprește doar /wp-admin/; nicio pagină de condiții găsită.
+- **Disc: 127G liberi** (din 937 G). Scurgeri R4 × rafturile noi (M-83): 0 itemi atinși. **C-217 (B) cântarul:** D1 trece, niciun raft adevărat bănuit (`laborator-tuf/biblioteca/cantar-rafturi-20261229/`).
 - **Bancul (Adrian 12:38 „da”, nota centrului 12:39, M-34):** putere plină („performance”), 8 locuri, laptopul pe masa de răcire. Paza v3 pe baterie (`paza-banc.py`): 80 % = ALARMĂ, 50 % = „putere mică” singur + ALARMĂ, priza lipsă > 60 s = ALARMĂ; nu mai oprește nimic. Citiri pe oră la :43 (`citiri-zi.py`, cu „zile până la 80 %”). Frâna de urgență la 98 °C.
 - **Biblioteca lui Kronos (C-212, nota 15:26):** dosarul `biblioteca-kronos` pe TUF, în afara hub-ului, limita 100 GB; nimic adus până la o rețetă verificată de centru.
 - **Bucla #97** sare acum ramurile `wip/*` unite în `main` sau neatinse de 2 zile (`ci/alege-ramura.sh`): pe 20 dec pierdea câte 2 h 20 min pe ramuri vechi de e-mail.

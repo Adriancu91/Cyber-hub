@@ -1,0 +1,16 @@
+== samanta 1
+1850 pasi masurati, 6 rafturi. Valoare = cat ajuta o fereastra din raft (minus = strica). Abateri = (valoare - mediana) / eroare.
+  martor-amestecat   -0.873 +- 0.104     -9.7 abateri  STRICA
+  eltec          -0.025 +- 0.103     -1.6 abateri  
+  dgt-acquis     +0.084 +- 0.104     -0.5 abateri  
+  europarl       +0.199 +- 0.103     +0.6 abateri  
+  dgt-tm-2012    +0.404 +- 0.102     +2.6 abateri  
+  wikisource     +0.441 +- 0.105     +2.9 abateri  
+== samanta 2
+1850 pasi masurati, 6 rafturi. Valoare = cat ajuta o fereastra din raft (minus = strica). Abateri = (valoare - mediana) / eroare.
+  martor-amestecat   -0.816 +- 0.114     -8.5 abateri  STRICA
+  eltec          -0.013 +- 0.112     -1.5 abateri  
+  europarl       +0.140 +- 0.119     -0.1 abateri  
+  wikisource     +0.164 +- 0.110     +0.1 abateri  
+  dgt-tm-2012    +0.326 +- 0.112     +1.5 abateri  
+  dgt-acquis     +0.388 +- 0.115     +2.1 abateri  

@@ -728,3 +728,11 @@ Disc: **85G liberi** (bancul ține 8 locuri și se golește singur sub 80). Banc
 
 ## laborator-tuf · 2026-12-29 04:39 · CURIA RO 2007–2012: aducerea s-a terminat
 Între 28 dec 20:55 și 29 dec 04:35: **2.599 din 2.640 aduse, 41 eșuate, toate cu 404** (o singură încercare, cum cere rețeta). 159,8 MB (rețeta socotise ~0,7 GB; documentele sunt mai mici decât proba). Stă deoparte, nedesfăcut, până la v2. Sumele și lista celor 41: laborator-tuf/biblioteca/curia-ro/SUME.md. Disc și banc: neschimbate.
+
+## laborator-tuf · 2026-12-29 06:45 · C-217 (B): cântarul rafturilor, treapta 1 — D1 trece, niciun raft adevărat bănuit
+1. **Feliile** (rețeta cantar-rafturi v0): Rust = martorul pe toate, ELTeC = exact sumele bibliotecii. **Scurgerile R4: 0 din 69** în toate cele 7 felii.
+2. **Antrenarea**, scrisă de mine de la zero: model mic 4 × 256, 2.000 de pași, 2 semințe, pe placa laptopului (paza 80/85/70 °C, fără oprire; bancul neatins), ~2 și ~6 minute.
+3. **D1 TRECE:** raftul-martor amestecat iese „STRICA” la ambele semințe (−9,7 și −8,5 abateri). **D2: niciun raft adevărat „STRICA”**; cel mai jos e ELTeC (−1,6 / −1,5), cum prezisese biblioteca. P4 (cele două rafturi DGT apropiate) iese doar la sămânța 2.
+4. **De știut:** simbolurile sunt octeții, nu tokenizerul lui Kronos (rețeta spunea „de preferat”). Tabelele, jurnalele și sumele: laborator-tuf/biblioteca/cantar-rafturi-20261229/. Codul: laborator-tuf/simulari/cantar/.
+5. **Stenogramele ELRC: neaduse.** Am mai încercat o singură dată, dimineață (06:23): acum site-ul răspunde, dar cu certificatul de securitate expirat. Nu l-am ocolit; rămâne la tine.
+Disc: **127G liberi**.
