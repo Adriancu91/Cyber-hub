@@ -5,3 +5,14 @@ Memoria: aproape toata e libera (circa 130.686 MiB), sistemul foloseste doar cir
 Reteaua merge (100 Mb/s, adresa primita prin DHCP), iar discurile si stick-ul USB sunt montate cu scriere permisa.
 Nu apar erori sau avertismente. Doua mici abateri: placa de retea a semnalat ca un pas de pornire nu s-a confirmat (LAN_INIT_DONE), dar legatura functioneaza, iar driverul ei e testat doar pe model, nu si pe acest tip de hardware.
 
+2026-12-29 03:18 tura 1
+**Acum:** lista automata e la ultimul pas, [4/4] antrenare punct-513. Jurnalul nu are inca pasi, viteza sau pierderi de la antrenare. Calculatorul e pornit de aproape 10 minute.
+
+**Testul placii video nr. 2** s-a terminat: toti cei 17 pasi au trecut (4649 scrieri). Rapoartele au fost trimise cu succes in hub.
+
+**De urmarit:**
+- Sistemul a blocat 12 scrieri cerute in afara zonei permise: 11 la pasul i8e-golden si 1 la i14-simbol. Protectia a functionat, dar e o abatere.
+- Procesul nr. 9 s-a oprit fortat (cod -9) la 581 s, fara alta explicatie in jurnal.
+
+**Cifre:** memorie libera ~125 GiB, folosita ~2 GiB. Reteaua e conectata la 100 Mb/s. Jurnalul nu are date despre temperatura.
+
