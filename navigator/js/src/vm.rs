@@ -406,6 +406,8 @@ pub struct Vm {
     spare_elems_n: usize,
     /// Short texts made by `piece` lately, two places for each hash (part 301).
     pieces: Vec<Option<JsStr>>,
+    /// The engine's own scripts (`eval_own`), translated once per machine (part 303).
+    own_code: Vec<(&'static str, Rc<Code>)>,
     /// Annex B.3.6: the objects with an [[IsHTMLDDA]] slot (falsy, typeof "undefined", == null): `document.all` of every
     /// page, and the one of the test262 host.
     pub htmldda: Vec<ObjId>,
@@ -584,6 +586,7 @@ impl Vm {
             spare_elems: Vec::new(),
             spare_elems_n: 0,
             pieces: Vec::new(),
+            own_code: Vec::new(),
             htmldda: Vec::new(),
             host_objects: BTreeMap::new(),
             jobs: alloc::collections::VecDeque::new(),
@@ -6691,6 +6694,39 @@ impl Vm {
         let code = match crate::compiler::Compiler::new().compile_eval(&prog, global, false) {
             Ok(c) => c,
             Err(e) => return self.fatal(JsError::Unsupported(e.0)),
+        };
+        let info = code.scopes.first().cloned();
+        let n = info.as_ref().map(|i| i.nslots).unwrap_or(0);
+        let genv = self.global_env;
+        let env = self.alloc_env(Some(genv), n, info);
+        let depth = self.frames.len();
+        self.frames.push(Frame { code, pc: 0, stack: Vec::new(), env, func: None, args: Vec::new(), argc: 0, handlers: Vec::new(), construct_this: None, is_construct: false, fn_env: env, generator: None, realm: self.cur_realm });
+        self.native_depth += 1;
+        let r = self.run(depth);
+        self.native_depth -= 1;
+        r
+    }
+
+    /// `eval_global(text, true)` of one of the engine's own scripts, read and translated only the first time
+    /// (part 303); each realm runs the same code in its own global environment.
+    pub fn eval_own(&mut self, text: &'static str) -> Res<Value> {
+        let code = match self.own_code.iter().find(|(t, _)| core::ptr::eq(*t, text)) {
+            Some((_, c)) => c.clone(),
+            None => {
+                let ctx = crate::parser::EvalCtx { strict: true, ..Default::default() };
+                let prog = match crate::parser::parse_eval(text, ctx, self.limits.max_nesting) {
+                    Ok(p) => p,
+                    Err(e) if e.unsupported => return self.fatal(JsError::Unsupported(e.msg)),
+                    Err(e) => return self.throw("SyntaxError", &e.msg),
+                };
+                prog.text.evaluated.set(true);
+                let code = match crate::compiler::Compiler::new().compile_eval(&prog, false, false) {
+                    Ok(c) => c,
+                    Err(e) => return self.fatal(JsError::Unsupported(e.0)),
+                };
+                self.own_code.push((text, code.clone()));
+                code
+            }
         };
         let info = code.scopes.first().cloned();
         let n = info.as_ref().map(|i| i.nslots).unwrap_or(0);
