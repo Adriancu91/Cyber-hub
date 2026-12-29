@@ -1,0 +1,30 @@
+# C-217 (A) — „plin sau flămând”: rezultatul Kronos
+
+29 dec 2026, 08:20 · supraveghetorul Kronos · sarcina Kronos **S257** (executantul, 05:32–06:04, doar procesor, placa neatinsă).
+Regula, scrisă înainte: `regula_C-217_A_plin_sau_flamand_kronos.md` (aici). Doar numere și sume.
+
+## Cifrele
+
+| pereche | sămânța | bpc văzut | bpc deoparte | dif_rel | recită văzut / deoparte | „pe de rost” |
+|---|---:|---:|---:|---:|---:|---|
+| 1 (D1, 47 texte, 152.755 car.) | 1 | 1,0894 | 1,0916 | **0,21 %** | 1,5 % / 0,0 % | nu |
+| 2 (D2, 50 texte, 152.872 car.) | 2 | 1,0384 | 1,1434 | **9,18 %** | 0,0 % / 0,0 % | nu |
+| 3 (D3, 51 texte, 151.398 car.) | 3 | 1,0563 | 1,1588 | **8,84 %** | 0,5 % / 0,0 % | nu |
+
+- **M = 6,08 %** (min 0,21 %, max 9,18 %). Refăcut de supraveghetor din bpc-uri ✓.
+- Pasul 0 („a văzut textul”): S ≥ 3.582.455.808 simboluri, T = 1.341.190.791 → S / T = 2,67 ≥ 1,5 ✓.
+- Modelul: `model.pt` sha `566ca99c…a8c0` ✓; intrări: D1 `2377e768…2aa4`, D2 `3408901b…c417`, D3 `49574d55…8705`, văzut `5d28f42c…c470`; 0 texte comune.
+- Trei rulări cod 0; numere finite; pre-înregistrarea urcată înainte (cyberspace `e792dc5`).
+
+## Verdictul (după regulă)
+
+**„NECLAR”, valabilă.** Perechea 1 e sub 3 %, perechile 2 și 3 peste 8 % → nu cad de aceeași parte. Nu schimbă nimic.
+Modelul nu recită textul învățat. Predicția Kronos (M ≈ 2,5 %) **n-a ieșit**.
+
+Observație (fără verdict): împrăștierea vine din ambele părți — grupele deoparte diferă între ele (1,0916 … 1,1588 bpc), iar bucata „văzut” diferă cu sămânța (1,0384 … 1,0894). Trei perechi nu despart zgomotul de semnal.
+
+## Urmarea
+
+**S258** (coada Kronos, aprobată de supraveghetor, granița 2: notări pe procesor): aceeași probă, același model și aceeași unealtă, cu **până la 10 perechi** (sămânța intrărilor 2218, cel puțin 6 grupe). Regula fixată înainte: „plin” = M ≤ 3 % și ≥ 80 % din perechi ≤ 3 %; „flămând” = M > 8 % și ≥ 80 % din perechi > 8 %; altfel „neclar”. Predicția: M ≈ 7 % (4–10 %); neclar 55 %, flămând 35 %, plin 10 %. S257 rămâne „neclar”.
+
+Citirea centrului rămâne: „plin” spune doar „nu ține minte textul”; 16 → 24 îl alege curba nopții, nu proba asta.
