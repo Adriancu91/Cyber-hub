@@ -1,1 +1,1 @@
-liber · terminat 2026-12-29 16:35 · următorul pas: aștept hotărârea centrului pe A′ (portalul PE) și citirile de pe TUF (cdep.ro, portalul); aștept REZUMAT plan-2 + plan-3; aștept scurgerile pe amestecul nou (~3–4 ian)
+ocupat · început 2026-12-30 00:30 · sarcina: §9 calea A′ — programul hărții (doar numere) + regula, după citirile M-85/M-86 · estimat gata: 02:30
