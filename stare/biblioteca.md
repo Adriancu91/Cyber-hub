@@ -1,30 +1,36 @@
 # Stare: Biblioteca lui Kronos (`biblioteca`)
-**Actualizat:** 2026-12-29 21:05 (ora României) · **de:** sesiunea biblioteca (tura a patruzeci și șasea)
+**Actualizat:** 2026-12-30 01:05 (ora României) · **de:** sesiunea biblioteca (tura a patruzeci și șaptea)
 
 ## Acum
-- **Catalog 2.10 — raftul `wikipedia-ro-proiect`** (politicile, îndrumările, eseurile și paginile de ajutor ale Wikipediei RO,
-  din arhiva `rowiki` deja pe TUF; fără descărcare nouă): rețeta `retete/wikipedia-ro-proiect/RETETA.md` v0.3, unealta
-  `unelte/proiect_wiki` 0.3.1 (Rust, 12 teste), fișa `rafturi/wikipedia-ro-proiect.md`, catalog 2.10, PROVENIENTA.
-- Pagini semnate → afară întregi; doar paginile cu semnul comunității (politică / îndrumare / eseu / ajutor); paginile cu găuri
-  de desfacere → deoparte. Probe citite de mine: **25/35 → 27/34 → 29/33** (29/32 după o îndreptare de program: semne
-  invizibile în numele categoriilor). 0 nume de utilizator și 0 contact în probele 2 și 3.
-- **MĂSURAT pe 2.800 din 3.021 de pagini: 98 de pagini / 91.075 de cuvinte pe raft, 49 / 74.387 deoparte.** Raft mic
-  (~0,1 mil.), dar gratis. Predicția P1 ratată la pagini (fișa §6). C-218 (A): aștept încă `--structura` de la Laborator.
+- **`prieteni-whatsapp` + familia „datele noastre”** (nota centrului 30 dec 00:24): fișa `rafturi/prieteni-whatsapp.md`, rețeta
+  `text-adrian` v0.5 §8 (forma `A:` / `B:`, titlul „Conversație”), `GATA-PENTRU-KRONOS.md` §1c (adrian 0 + adrian-carti 10.104 +
+  WhatsApp 2.171 = **12.275**, SOCOTIT; neatinse de AI 2.171). `primire_text` 0.2.1: `--fara-titlu` (implicit oprit; fără el = 0.2.0 la octet).
+- **C-218, a doua sursă** (nota 00:43): `extrage_adrian` 0.2.0 `--fel arbore` (forma PRESUPUSĂ; `D_VOCE`; 10 teste pe un export
+  inventat; forma „listă” neschimbată), rețeta `text-adrian-chat` v0.2 §8, dosar `adrian-chatgpt`, validare proprie.
+- **DGT-TM 2012, Î75 (1) = (a):** `dgt_tm` 0.3.1 cu TM8c (tiparele care găsiseră cele 19 acte; pe arhive 21 de acte), Rust =
+  martorul la octet pe toate 6 (aduse din nou, sumele = `SUME.md`); fără `--ferit` 1.887 de acte / 4.928.283 de cuvinte; **proba 8 = 28 / 30**,
+  oameni obișnuiți 0. Rețeta §4g, fișa `legi.md` §14d. HOTARARI la zi (Î75, Î77, 30 dec 00:24).
 
 ## Ce oferă proiectul celorlalți
-- **PREDARE → centru (Laborator, prioritate mică, ~10–20 min, fără descărcare):** `retete/wikipedia-ro-proiect/RETETA.md` §4 —
-  `proiect_wiki` 0.3.1 pe `rowiki-20261201-pages-articles.xml.bz2` → `biblioteca-kronos/wikipedia-ro-proiect/20261201`;
-  în hub doar `numaratori.json` (`intrare_sha256` = `94929cf0…5291a2`). Licența: CC BY-SA 4.0 + GFDL. Scrie < 50 MB (discul: 8 % liber).
-- **PREDARE → laborator-tuf (C-218 B), neschimbat:** `extrage_adrian --structura` când e exportul pe TUF.
-- **Neschimbate:** PREDARE → centru `GATA-PENTRU-KRONOS.md` (gata 47,63 mil. RO; la sume 16,31 mil.), `chat-kronos` v0.2;
-  PREDARE → kronos: FineWeb-2 `ron_Latn` nu trece licența (Î78); Curtea UE 11,80 mil. RO MĂSURAT.
+- **PREDARE → centru (Laborator, ~1 min, fără descărcare):** `retete/dgt-tm-2012/RETETA.md` §4g — `dgt_tm` 0.3.1 (6 teste) pe cele 6
+  arhive deja pe TUF: 3 rulări fără `--ferit` = tabelul §4g, apoi `tm31` cu `--ferit` + martorul (`cmp`). Predicția scrisă înainte:
+  TM8c 21 / 47.341; raft **1.755–1.762 de acte, 4.465.000–4.470.000 de cuvinte**; în plajă → „gata” (semnat 29 dec 21:35).
+- **PREDARE → centru (Laborator, M-87):** `prieteni-whatsapp` după rețeta `text-adrian` v0.5 §8, fără `--fara-titlu` (de așteptat
+  8 / 0 / 2.171 / `cc38d1c1…`); `numaratori.json` → `manifeste/prieteni-whatsapp-<data>.json`. A doua rulare cu `--fara-titlu` doar după Î81.
+- **PREDARE → centru (Laborator, C-218):** când e pe TUF arhiva celuilalt cont: `extrage_adrian --structura --fel arbore` (rețeta
+  `text-adrian-chat` v0.2 §8), ieșirea în hub (doar nume de câmpuri, sub 1 MB); nicio rulare cu text până nu confirm forma.
+- **Neschimbate:** `wikipedia-ro-proiect` (§4, ~10–20 min, fără descărcare); `extrage_adrian --structura` pentru exportul Claude (C-218 B);
+  FineWeb-2 nu trece licența (Î78); `GATA-PENTRU-KRONOS.md` (gata 47,63 mil. RO + Curtea UE 11,80 mil. semnate).
+
 ## Urmează
-- După Î80: proba 4 (sau „gata”) și v0.4 (paginile-meniu, „Galerie” goale); lista „de citit după” (49 de pagini cu găuri).
-- Forma exportului → `forma.txt` / pasul 2 (C-218); Î77, Î75, Î76 după centru; `old.gov.md` (licența de recitit).
+- Sumele M-87 → manifestul WhatsApp; sumele DGT-TM 0.3.1 → „gata” în `GATA` §1; `--structura` (arbore) → `forma-arbore.txt` dacă e cazul.
+- Î80 → proba 4 / v0.4 `wikipedia-ro-proiect`; Î76, Î79 după centru; `old.gov.md`.
 
 ## Blocaje
-- Aștept centrul (părere + aprobare, punctele 6, 8, 9): **Î80** `wikipedia-ro-proiect` — proba 4 (recomand), alegerea după
-  semnul comunității (a), fără tăietura „după 2022” (a), raft `INTERN` separat (da), eseul-listă `DELICAT` afară.
-- Aștept centrul (părere + aprobare, punctele 2, 6, 9): **Î79** C-218 — recomand da la toate.
-- Aștept centrul (părere + aprobare): **Î77** Curtea UE (a)(a)(a)(b); **Î78** FineWeb-2 iese (a); **Î75** TM8c + „gata” DGT-TM.
-- Aștept centrul: **C-217 engleza**; **Î76**; **Î74**; **Î71**; „gata” T11 copii (EN); **Î70**.
+- Aștept centrul (părere): **Î81** `prieteni-whatsapp` — titlul: (b) a doua rulare cu `--fara-titlu` (recomand); validarea: (a) V4 de la 10
+  neschimbat; de lămurit ~14 „cuvinte” (2.171 − 1.837 față de ~348 etichete + titluri).
+- Aștept centrul (părere + aprobare, punctele 2, 5, 9): **Î82** al doilea export — vocea lui Adrian `D_VOCE` deoparte (a); ramurile
+  rescrise luate o dată (a); instrucțiunile de cont afară (da); forma presupusă, de confirmat.
+- De știut (Î75): TM8c ia 21 de acte pe arhive, nu 19: unul era deja schelet (TM9), unul (32012D0723) e tot „măsuri restrictive împotriva
+  anumitor persoane”, cu „pe lista” într-o celulă de tabel. Pe raft ies 20 (−41.413 de cuvinte, +199 la TM5). Regula = cea aprobată.
+- Aștept centrul: **Î80**, **Î79**, **Î76**, **C-217 engleza**, **Î74**, **Î71**, „gata” T11 copii (EN), **Î70**.

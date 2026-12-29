@@ -1,1 +1,1 @@
-ocupat · început 2026-12-30 00:36 · sarcina: nota centrului 30.12 00:24 — fișa prieteni-whatsapp + familia „datele noastre” în GATA-PENTRU-KRONOS · estimat gata: 01:40
+liber · terminat 2026-12-30 01:05 · următorul pas: sumele M-87 (WhatsApp) și DGT-TM 0.3.1 → manifeste / „gata”; Î81, Î82, Î80 după centru
