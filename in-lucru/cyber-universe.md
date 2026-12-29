@@ -1,1 +1,1 @@
-liber · terminat 2026-12-29 15:04 · următorul pas: cauza opririi de la pasul 11 după rândul „unde s-a oprit placa” al probei-24 a treia (cu Cyber-GPU); alegerea (a) / (b) pentru „fără acc” (C-216); unirea wip/P6-660 + categoria Kronos
+ocupat · început 2026-12-29 15:36 · sarcina: P6-674 PREDAREA Cyber-GPU 547 (proba-24 lămuritoare: biblioteca 76a804e + lansările părții oprite, harta zonelor cu VA, RC_TRIGGERED în raport) · estimat gata: 17:45
