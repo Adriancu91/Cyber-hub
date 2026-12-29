@@ -1,1 +1,1 @@
-liber · terminat 2026-12-29 20:58 · următorul pas: proba a doua R-4 pe 10e4396 (centrul); numele programului pe lansare dacă îl cere Cyber-GPU; alegerea (a) / (b) pentru „fără acc” (C-216); restul C-215 (B): „Rezumă” / „Antrenare” în meniu (aștept alegerea centrului)
+ocupat · început 2026-12-29 21:01 · sarcina: PREDAREA Cyber-GPU 549 (C-216 proba-24 a patra: A pe procesor + B tranzitul micro-lotului) · estimat gata: 23:00
