@@ -609,3 +609,28 @@ fn many_regexps_stay_right() {
     "#;
     assert_eq!(run(src), "6000");
 }
+
+#[test]
+fn collections_from_lists_see_changed_adders() {
+    // Part 292: the engine's own `add` / `set` is done directly; any other one is still called, for each entry.
+    let src = r#"
+        var out = [];
+        var s = new Set([1, 2, 2, 'a', NaN, NaN, -0]);
+        out.push(s.size, s.has(0), [...s].join());
+        var m = new Map([[1, 'x'], [1, 'y'], ['k', 2]]);
+        out.push(m.size, m.get(1), m.get('k'));
+        var add = Set.prototype.add, seen = [];
+        Set.prototype.add = function (v) { seen.push(v); return add.call(this, v * 10); };
+        out.push([...new Set([1, 2])].join(), seen.join());
+        Set.prototype.add = add;
+        class S extends Set { add(v) { return super.add('s' + v); } }
+        out.push([...new S([1, 2])].join());
+        var set = Map.prototype.set;
+        Map.prototype.set = function (k, v) { return set.call(this, k, v + '!'); };
+        out.push(new Map([[1, 'a']]).get(1));
+        Map.prototype.set = set;
+        try { new Map([1]); } catch (e) { out.push(e.constructor.name); }
+        print(out.join('|'));
+    "#;
+    assert_eq!(run(src), "5|true|1,2,a,NaN,0|2|y|2|10,20|1,2|s1,s2|a!|TypeError");
+}
