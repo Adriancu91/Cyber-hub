@@ -2573,8 +2573,9 @@ fn array_iter_next(vm: &mut Vm, t: Value, _a: &[Value], _n: Option<ObjId>) -> Re
 pub fn iter_direct(vm: &mut Vm, it: &Value, next: &Value) -> Option<Res<Option<Value>>> {
     let (Value::Obj(io), Value::Obj(no)) = (it, next) else { return None };
     let Kind::Native { f, .. } = vm.obj(*no).kind else { return None };
-    // (One of another window makes its errors there.)
-    if !vm.realms.is_empty() && vm.fn_realm(*no) != vm.cur_realm {
+    // (One of another window makes its errors there.) The realm of one of the engine's own functions is read
+    // straight from the table, as `Vm::fn_realm` would for it (part 294).
+    if !vm.realms.is_empty() && vm.fn_realms.get(no.0 as usize).copied().unwrap_or(0) as u32 != vm.cur_realm {
         return None;
     }
     let is = |g: NativeFn| core::ptr::fn_addr_eq(f, g);

@@ -1,1 +1,1 @@
-ocupat · început 2026-12-29 14:43 · sarcina: N3b lotul B6, viteza paginii cu multe lumi (Symbol.iterator / next la for…of) · estimat gata: 17:20
+liber · terminat 2026-12-29 16:12 · următorul pas: alocatorul de memorie și colectorul; sărirea spațiilor făcută în scan
