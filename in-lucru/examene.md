@@ -1,1 +1,1 @@
-ocupat · început 2026-12-29 08:25 · sarcina: verificarea dinainte a scurgerilor R4 pe rafturile întregi ELTeC, legi UE (DGT-Acquis), Wikisource (plan-2 pentru TUF) · estimat gata: 10:00
+liber · terminat 2026-12-29 08:28 · următorul pas: aștept REZUMAT plan-2 de pe TUF; aștept harta A de pe TUF (apoi REGULA_A.json); aștept scurgerile pe amestecul nou (~3–4 ian)
