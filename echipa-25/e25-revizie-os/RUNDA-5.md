@@ -1286,3 +1286,35 @@ Niciuna de blocaj sau de pierdere de date.
 
 ### Primele, acum
 1. RO55-1 (probabil) · 2. RO55-2 (probabil) · restul ca în trecerea 59. RO60-1 e închis (P6-669).
+
+## Trecerea 62 (2026-12-29 14:12–14:30) — `main` `579ea678..d4c3953d` (P6-670 STATE, P6-671), cererea `579ea67` (R-4 la 16 × 768) și cele două rezultate de azi
+Am citit cod (OS `579ea678`, `d4c3953d`; biblioteca Cyber-GPU `e9c4ba4`, `gsp/work_queue.rs`), am rulat `tools/verifica-rand.py` pe rândurile R-4 la `579ea678` și `d4c3953d` și un model pe procesor al zonei de comenzi (`model_zona_comenzi.py`, ieșirea în `rezultat_model_zona_comenzi.txt`). Am căutat în rapoartele plăcii din hub. Nimic în QEMU, nimic pe placă, nimic în depozitul OS. Predicția: `PREDICTIE-60.md`, scrisă înainte. Partea de siguranță: neatinsă.
+
+### Ce a intrat în `main`
+- **P6-671 (`d4c3953d`): nimic în `kernel/` sau `tools/`, sigur** (`git diff --stat` gol pe ele); doar `js/`, `pagina/`, `docs/`. `318e92b0`: doar documente.
+
+### Cererea `579ea67` — R-4 la 16 × 768 (martorul I16 + V-R4 `--act-comun` + V-LN `--ln-comun`)
+- **(1) În `/disk/antrenare/` nu scrie, nu mută și nu șterge nimic, nici `punct-proba.ck`. Sigur.** Rândurile n-au `--punct-513`, deci punctele de control sunt oprite (ca în trecerea 61, `gpu_i14.rs` r. 18666–18679); diff-ul P6-670 (`05258bdc..579ea678`) nu adaugă nicio scriere pe disc. `punct.ck` 117.064, copia 88.000, modelul, pachetul, acordul: neatinse.
+- **(2) Toate patru rândurile PRIMITE** (martorul, V-R4, V-LN și forma comună `--act-comun --ln-comun`), la `579ea678` și la `d4c3953d`.
+- **(3) Zona de 128 KiB:** verificarea `need > l.push.size` (r. 21200) e la pasul 1, **înaintea oricărei trimiteri** (r. 21209): dacă CALCUL-ul de 96,7 % / 98,9 % ar greși în sus, rândul iese `NU A RULAT … nimic trimis`, nu oprit la jumătate (sigur). Cum `2 × need > 128 KiB` și la martor, toate trei rândurile au același regim („bucata pasului urmator asteapta locul”), deci „pasul ≤ +2 %” se compară cinstit.
+- **Lista** (cuvânt cu cuvânt din cerere, LF, fără CR): `LISTA-R4-579ea67.txt`, 789 o., sha256 `55cf6253cce43e103f5a607f5aa1bf305b5b06379bdf3d407b385552dfd208b0`.
+
+### „Fără `acc`” reluată (`REZULTAT-reluare.md`) față de trecerea 61
+- Sumele RP-1 egale (`b1e75b68…` / `e212f0c1…`) = la bit, cum am scris. Disc neatins, cum am scris (sigur, confirmat).
+
+### Proba-24 reluată: oprirea la partea 12 a pasului 11 — ce NU e (cauza n-o știu)
+- **Nu e zona de comenzi. Sigur** (drumul urmărit de două ori + modelul). Pe paza cu două locuri, la fiecare pas toate cele 30 de părți ale primei bucăți sunt așteptate înainte să se trimită a doua bucată; atunci zona e goală și `WorkQueue::place` pune a doua bucată la 0, iar prima bucată a pasului următor imediat după ea. Deci de la pasul 2 la pasul 11 **fiecare parte stă în același loc** (partea 12: octeții 136.608–148.880 din 1 MiB); zona folosește doar ~380 KiB și nu se întoarce niciodată. Ordinea așteptărilor e cea a trimiterilor, deci `retire` eliberează mereu (altfel s-ar fi oprit cu „nu are loc”, nu cu timeout).
+- **Nu sunt valorile înregistrărilor.** `0x2c1ff` = `0x10000 + 0x100 × 449 + 255` (449 de trimiteri, ultima de 255 de lansări); fără depășire. `0x0` = ultima înregistrare a părții 12 nescrisă: placa n-a terminat cele 255 de lansări (nu știm la care s-a oprit: se citește doar ultima, `gpu_i11.rs` r. 380–384).
+- **Probabil e pe placă, nu pe procesor:** după oprire, antrenarea mini pe același canal dă și ea timeout, deci canalul a rămas blocat (o lansare care nu se termină sau o greșeală a plăcii în partea 12), iar oprirea e identică la două rânduri.
+- **Ce e nou aici pentru placă:** în hub, **niciun rând cu 8 micro-loturi (`--lot-513 3 --adunare-loturi-8`) n-a trecut vreodată de pasul 10** (24 dec: refuzate înainte de primul pas; 29 dec: 0 și 10 pași). Toate nopțile bune au fost 6 × 4. Deci oprirea poate veni de la 3 × 8 pe drumul paza + două locuri după pasul 10, nu neapărat de la cele 24 de straturi. La 12 sau 16 straturi un rând 3 × 8 nu încape în 128 KiB, așa că azi nu se pot despărți cele două pe placă fără cod nou.
+- **De ce simularea n-a prins-o:** probabil pentru că e o oprire a plăcii, nu o greșeală de logică; un scenariu QEMU cu 12 pași ar arăta doar dacă drumul procesorului se schimbă după pasul 10 (eu n-am găsit nimic: rândurile ascunse după pasul 10 citesc la fel tabloul, `long_513_shown` schimbă doar unde ajunge textul).
+
+### Constatări noi
+- **RO62-1 · mărunt · probabil:** pe drumul pazei cu două locuri, rândul pasului scrie `(7 trimiteri)` și rândul de la capăt `(7 parti pe pas)`, din `n_parts = n_launch.div_ceil(split)` (r. 16786), deși pasul trimite 31 de părți (rândul `StepCut`: 30 + 1). Nu schimbă nimic; doar numărul din text e greșit. Reparația: pe drumul pazei, numărul din `p1.len() + p2.len()`.
+- Niciuna de blocaj sau de pierdere de date.
+
+### Predicția 60
+1 DA · 2 DA · 3 DA · 4 NU (nu e zona de comenzi) · 5 pe jumătate (simularea nu putea prinde, dar din alt motiv) · 6 nu s-a putut verifica fără placă (CALCUL-ul OS-ului nu l-am refăcut; oprirea ar fi oricum sigură) · 7 DA (0 de blocaj; 1 măruntă) → 4 / 7, una pe jumătate, una nedecisă.
+
+### Primele, acum
+1. RO55-1 (probabil) · 2. RO55-2 (probabil) · restul ca în trecerea 59; RO62-1 mărunt.
