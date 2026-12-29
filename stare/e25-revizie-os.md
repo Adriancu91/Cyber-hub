@@ -1,5 +1,7 @@
 # e25-revizie-os — starea (2026-12-29 16:58, Europe/Bucharest)
 
+**VERDICT (1), pornirea centrului 16:20 — lista R-4 cu rata pe pas** (`echipa-25/e25-revizie-motor/LISTA-R4-579ea67-rata-pe-pas.txt`, 831 o., sha256 `b91eac4f8d95cbbf018028f16a788616a0e9beed620e3f3afb0a419e4a1f2ee2`, recitită) pe `579ea67` / `cand-886f` (eticheta = `579ea67` după `laborator-tuf/teste-os.md`): **SIGUR că nu scrie, nu mută și nu șterge nimic în `/disk/antrenare/`** (fără `--punct-513` nu sunt puncte; `--rata-pe-pas` chiar refuză un rând cu puncte, `ciclu.rs` r. 1305, `gpu_i14.rs` r. 18889). **SIGUR că cele trei rânduri au același ceas pe pași:** cuvintele R-4 se scot primele, apoi `--rata-pe-pas` (`ciclu.rs` r. 324–343), deci e luat la toate trei; pasul k+1 ia rata de la k × 0,275 s (`gpu_i14.rs` r. 19569), un pas refăcut de pază își păstrează rata lui (r. 21319 / 21610), oprirea la buget e tot pe pași (r. 19527). `--act-comun` / `--ln-comun` nu ating rata. Toate cinci rândurile (fără antetul `ceas` / `ore-max`) PRIMITE de `verifica-rand.py` la `579ea678`; fără `--rata-pe-pas` lista = cea de 789 o. a mea, la octet.
+
 **Pasul:** runda a cincea, **trecerea 63 gata**. Am citit `main` `d4c3953d..5f44a82c` (P6-672, P6-673, P6-674) și cererea `032deed` (proba-24 lămuritoare, aceeași listă). Am citit cod (și biblioteca Cyber-GPU `76a804e`), am rulat `cargo check` (sim + `gpu-scrie`), `verifica-rand.py` și am căutat în jurnalul plăcii din 29 dec. Nimic pe placă, nimic în QEMU, nimic în depozitul OS. Partea de siguranță: neatinsă.
 
 ## Ce e predat și unde
