@@ -10,6 +10,24 @@
   "esuate_404": 41,
   "octeti": 159806752,
   "sha256sums_sha256": "608e4b3293b7371ecdddc6fb53f43f94a996ee52d73fa88094f50397a13219a4",
-  "stare": "deoparte, nedesfacut; reteta de curatare v2 (curia_text 0.1.0) la Laborator",
-  "masurat_de": "Laborator (laborator-tuf/biblioteca/curia-ro/SUME.md)"
+  "stare": "curatat v2 pe TUF (curia_text 0.1.0 = martorul la octet), deoparte in rafturi/curia-ro/v2/ pana la Î77 si semnatura centrului",
+  "masurat_de": "Laborator (laborator-tuf/biblioteca/curia-ro/SUME.md)",
+  "v2": {
+    "masurat": "2026-12-29 09:03, Laborator (laborator-tuf/biblioteca/curia-ro/SUME-v2.md)",
+    "unealta": "biblioteca/unelte/curia_text 0.1.0, alese-v1.tsv, fara oprite.txt",
+    "texte_jsonl_sha256": "b14649431f179df6ac892eb65e2003f31b3bc45268e69faaf8043057f69a902c",
+    "texte_jsonl_octeti": 83331455,
+    "pastrate": 1520,
+    "PASTRAT_F1": 880,
+    "PASTRAT_F2": 474,
+    "PASTRAT_F4": 166,
+    "SUMAR": 959,
+    "NUME_OM": 111,
+    "CU_INITIALE": 28,
+    "NECUNOSCUT": 9,
+    "FARA_PUNCT1": 0,
+    "CODARE": 0,
+    "cuvinte": 11799586,
+    "predictia": "toate in plaja (RETETA.md §9)"
+  }
 }

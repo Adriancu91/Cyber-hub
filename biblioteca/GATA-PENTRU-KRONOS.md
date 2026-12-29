@@ -7,19 +7,19 @@ examene. Coloana „propun” e propunerea mea; **centrul o semnează** (rândul
 (bucăți despărțite de spații, ca în rețete). Datele stau pe TUF, în `~/biblioteca-kronos/`; în hub doar numerele.
 Atribuirile care stau lângă pachet: `ATRIBUIRI.md` (un rând pe raft, aceleași nume ca aici).
 
-## 0. Româna, pe scurt (la zi 29 dec ~04:50: DGT-TM 2012 v3 la sume, 4.508.787, în plaja prezisă)
+## 0. Româna, pe scurt (la zi 29 dec 12:50: Curtea UE v2 la sume, 11.799.586, în plaja prezisă; DGT-TM 2012 v3, 4.508.787)
 | | sursa | cuvinte RO | cum | ce lipsește |
 |---|---|---|---|---|
 | **gata** | §1, rândurile 1–6 și 16 (Wikisource, DGT-Acquis, legi istorice, Wikivoyage, proverbe, Alecsandri, **dezbateri UE**) | **47.632.795** | MĂSURAT pe TUF | semnătura centrului |
 | **gata, cu etichetă** (§1b) | `adrian-carti` („trecut printr-un AI pentru capitole și gramatică”) | 8.734 (+ 1.370 validare) | MĂSURAT (M-81) | semnătura centrului |
 | **la sume, de semnat** | DGT-TM 2012 v3 (proba 7 = 28 / 30; sumele Laboratorului = rețeta §4f, 29 dec 02:45) | **4.508.787** | MĂSURAT pe TUF | Î75 (TM8c: −41.024 dacă (a)) + semnătura centrului |
-| **pe drum** | **Curtea UE 2007–2012, fără persoane fizice** (`retete/curia-ro`; adus pe TUF 2.599 de documente; curățarea v2 la Laborator, proba pe text 27 / 30) | **~13 mil. (11–15)** | SOCOTIT din proba de 62 (înainte: ~25 mil. din 5) | rularea v2 pe TUF, Î77, semnătura centrului |
+| **la sume, de semnat** | **Curtea UE 2007–2012, fără persoane fizice** (`retete/curia-ro` v2; 1.520 de documente din 2.599; proba pe text 27 / 30; Rust = martorul la octet, `laborator-tuf/biblioteca/curia-ro/SUME-v2.md`) | **11.799.586** | MĂSURAT pe TUF (29 dec 09:03) | Î77 (licența recitită, inițialele, datele goale, `robots.txt`) + semnătura centrului |
 | **pe drum (la noapte)** | **stenogramele Camerei Deputaților 1996–2018** (ELRC-SHARE, „Public Domain”) | 75 mil. | SCRIS DE SURSĂ | citirea `robots.txt` de pe TUF, aducerea, rețeta (numele oamenilor obișnuiți), `DELICAT` |
 | **deoparte** | discuțiile Wikipediei RO până în 2022 (Î71) | ~3,9 mil. | SOCOTIT | numele (6 / 30) |
 | **deoparte** | romanele ELTeC-rom (Î74; aducerea `retete/eltec-rom/ADUCERE.md`) | 4.456.581 | MĂSURAT pe copia mea | greșelile de citire (proba 2 = 16 / 30) |
 | **deoparte** | Biblia de la București 1688 (Î51) | 846.082 | MĂSURAT | hotărârea lui Adrian |
 | **de verificat** | reviste CC BY (9.21, 9.22 `bulmed`), politicile Wikipediei (2.10), RoDraCor, `old.gov.md` | ~15–30 mil. | SOCOTIT de `e25-surse-ro` / `-ro2` | licența recitită, rețete |
-**Gata azi: 47,63 mil.** · **cu ce e pe drum: ~152 mil.** (47,6 + 4,51 + 25 + 75; SOCOTIT) · **deoparte: ~9,2 mil.**
+**Gata azi: 47,63 mil.** · **la sume, de semnat: 16,31 mil.** (DGT-TM 4,51 + Curtea UE 11,80; MĂSURAT) · **cu stenogramele pe drum: ~139 mil.** (47,63 + 16,31 + 75; SOCOTIT) · **deoparte: ~9,2 mil.**
 Engleza (§1) e amânată, nu anulată. Cei 40 GB: §3b.
 
 ## 1. Gata azi (16 rânduri)
@@ -79,7 +79,7 @@ Europarl a trecut la §1 (rândul 16) la sumele Laboratorului din 28 dec 19:25.
 | DGT-TM 2012, 6 arhive | 0,59 | adus (M-80); v2 rulat (M-82); rerularea v3 |
 | discuțiile Wikipediei RO | (1,04, adusă înainte de 18:06) | pe TUF, deoparte |
 | Wikisource EN (M-79, cerută de centru) | 3,45 (după centru; `e25-surse-en`: copia din 2021 are 2,84) | la Laborator, nedesfăcută |
-| Curtea UE 2007–2012 (`retete/curia-ro`, 2.599 de fișiere) | 0,16 (MĂSURAT de Laborator) | adus, deoparte; curățarea v2 la Laborator |
+| Curtea UE 2007–2012 (`retete/curia-ro`, 2.599 de fișiere) | 0,16 (MĂSURAT de Laborator) | adus, deoparte; curățat v2 pe TUF (83.331.455 o. de text) |
 | stenogramele Camerei 1996–2018 (CSV) | < 1 (SOCOTIT) | `retete/stenograme-ro/ADUCERE.md` |
 | ELTeC-rom (git) | 0,04 | `retete/eltec-rom/ADUCERE.md`, deoparte |
 | Wikipedia EN (M-79, doar dacă e loc) | 26 (după centru; copia din 2021: 19,3) | — |

@@ -944,3 +944,8 @@ manifest; proba de 30 le-a socotit „greșite”, deci raftul e la prag (27 / 3
 (totul de la Oficiul pentru Publicații, `Allow: /`), iar legătura `docid` → CELEX nu se poate afla fără să deschid chiar
 paginile oprite. (a) lista CC8 rămâne goală, cu motivul scris; (b) Laboratorul citește `robots.txt` de pe TUF și, dacă se
 vede vreun CELEX, îl trecem în `oprite.txt`. Recomand (b), doar citire.
+**La zi 29 dec 12:50 (tura a patruzeci și patra):** sumele v2 au venit de la Laborator (09:03, `laborator-tuf/biblioteca/curia-ro/SUME-v2.md`):
+Rust = martorul la octet; **1.520 de documente, 11.799.586 de cuvinte**; CU_INITIALE 28, NUME_OM 111 (ieșite), toate în plaja scrisă
+înainte. Raftul e acum „la sume, de semnat” și așteaptă doar Î77 și semnătura. La (1): nici azi n-am putut deschide pagina CURIA
+(aceeași pricină: cererea de citire n-a primit încuviințare; n-am ocolit-o) → rămâne (a) centrul o recitește, dacă se poate.
+Dacă la (2) hotărâți (b), cele 28 de documente cu inițiale ies printr-un rând nou în rețetă (v2.1) și Laboratorul rulează din nou.

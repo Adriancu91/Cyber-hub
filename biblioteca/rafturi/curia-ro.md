@@ -1,5 +1,5 @@
 # Fișa raftului „drept UE (traducere oficială)” — Curtea de Justiție a UE în română, 2007–2012 (catalog 9.13)
-Sesiunea `biblioteca`, tura a patruzeci și treia, 29 dec 2026. Rețeta: `retete/curia-ro/RETETA.md` (v1 alegerea după părți,
+Sesiunea `biblioteca`, tura a patruzeci și treia, 29 dec 2026 (la zi în tura a patruzeci și patra, 12:50: sumele v2 de pe TUF). Rețeta: `retete/curia-ro/RETETA.md` (v1 alegerea după părți,
 v2 curățarea, §4–§9); unealta `unelte/curia_text` 0.1.0; martorul `retete/curia-ro/martor/curata_curia.py`; manifestul
 aducerii `manifeste/curia-ro-2007-2012.json`; întrebarea **Î77**. **Nu e „gata”.** Raft separat, cu anul, niciodată pe
 treapta 1 (ca DGT-Acquis); ce intră în antrenare hotărăște Adrian.
@@ -25,8 +25,15 @@ Un nume întreg de om după „domnul / doamna …” → documentul iese între
   schimbat după a doua citire). Oameni: 0 nume întregi; 1 document cu inițiale („domnul M.”, ascuns de Curte).
 - Rămân, din sursă: indici pierduți („NO x”), date goale („din , p. 3”) în 6 din 38 de documente.
 
-## 4. Cât (SOCOTIT din probă; MĂSURAT după rularea pe TUF)
-~13 mil. de cuvinte (11–15), ~1.590 de documente (61 %). Predicția și regula de judecată: `RETETA.md` §9.
+## 4. Cât — MĂSURAT pe TUF (Laboratorul, 29 dec 09:03, `laborator-tuf/biblioteca/curia-ro/SUME-v2.md`)
+- `curia_text` 0.1.0: 4 teste verzi; **Rust = martorul la octet** (`cmp`): `texte.jsonl` `b1464943…a902c`, 83.331.455 o.
+- **Păstrate 1.520** (F1 880, F2 474, F4 166) din 2.599; SUMAR 959; NUME_OM 111; CU_INITIALE 28; NECUNOSCUT 9;
+  FARA_PUNCT1 0, CODARE 0. **Cuvinte: 11.799.586.**
+- Față de predicția scrisă înainte (`RETETA.md` §9): **toate în plajă** (păstrate 1.400–1.800; SUMAR 750–1.150; NUME_OM
+  < 130; CU_INITIALE < 260; ultimele trei 9 < 26; cuvinte 11–15 mil.). Din probă socotisem ~13 mil. (11–15) și ~1.590 de
+  documente; a ieșit puțin mai jos, tot în plajă. Regula de judecată e îndeplinită → nu e nevoie de v3.
+- CU_INITIALE 28 din 1.520 (1,8 %) — documentele cu „domnul M.” de la Î77 (2); ele sunt **în** cele 1.520 (dacă (b), ies).
 
 ## 5. Ce mai trebuie până la „gata”
-Rularea v2 pe TUF (sumele, predicția §9) · Î77 (licența recitită, inițialele, datele goale, `robots.txt`) · semnătura centrului.
+Î77 (licența recitită — nici azi la 12:40 n-am putut deschide pagina, aceeași pricină; inițialele; datele goale;
+`robots.txt`) · semnătura centrului. Textele stau pe TUF, deoparte, în `rafturi/curia-ro/v2/`.

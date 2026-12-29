@@ -153,3 +153,6 @@ Păstrate 38 din 62 (61 %); 294.167 de cuvinte la 3.400.576 o. de intrare → pe
 CU_INITIALE sub 260 (10 %); FARA_PUNCT1 + NECUNOSCUT + CODARE sub 26 (1 %); CUVINTE între 11 și 15 mil. **Regula:** Rust =
 martorul la octet, altfel oprire. CUVINTE în afara plajei 9–18 mil. sau oricare din ultimele trei peste prag → nu e „gata”:
 citesc pricina (o formă nouă de fișier) și scriu v3.
+**Rezultatul (Laboratorul, 29 dec 09:03, `laborator-tuf/biblioteca/curia-ro/SUME-v2.md`, MĂSURAT):** Rust = martorul la octet
+(`b1464943…a902c`, 83.331.455 o.); păstrate 1.520 (880 + 474 + 166), SUMAR 959, NUME_OM 111, CU_INITIALE 28, NECUNOSCUT 9,
+FARA_PUNCT1 0, CODARE 0; CUVINTE 11.799.586 → **toate în plajă**, fără v3.
