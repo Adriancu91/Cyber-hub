@@ -910,3 +910,18 @@ apoi hotărâm.
 **La zi 29 dec 04:50:** sumele v3 au venit (Laboratorul, 02:45): 6 / 6 = §4f, **1.779 de acte, 4.508.787 de cuvinte**, în plaja
 prezisă (`rafturi/legi.md` §14c). Rămân doar (1) și semnătura.
 
+
+## Î76 (aprobare + părere, punctele 1, 5, 6 și 8) — RoDraCor (teatru românesc 1849–1944): 29 de piese, 321.875 de cuvinte, proba 3 = 24 / 30
+`rafturi/rodracor.md`, `retete/rodracor/RETETA.md`. Licența limpede (CC0 1.0 în `LICENSE`, citit; scanările CC BY 3.0 / CC0);
+53 de piese vin din Wikisource (le avem deja) și ies; 4 au replici pierdute la transcriere (DR3) și ies. Ce rămâne are
+**greșeli de literă ale citirii (OCR)**, mai ales la Iorga (Dacoromanica): proba 3 = 24 / 30 (Iorga 13 / 18, ceilalți 11 / 12).
+**(1)** (a) tot raftul **deoparte**, ca ELTeC (Î74), până îl îndreaptă cititorii (≤ 1 % pe text, cu jurnalul de corecturi);
+(b) **ceilalți 12** (140.764 de cuvinte: Alecsandri, Davila, Hașdeu, Herz) separat, cu o probă nouă de 30 doar pe ei, iar
+Iorga deoparte; (c) o regulă de program pentru greșeala cea mai deasă — cifra „1” lipită de litere → „l” (139 de locuri,
+0,04 %; punctul 5, schimbă litere, nu marcaj). **Recomand (b)**, apoi (a) pentru Iorga.
+**(2) Cei 6 autori fără anul morții citit** (`FARA_AN`, 105.584 de cuvinte): cinci au piese tipărite în 1849–1854 (Manio,
+Pelimon ×2, Istrati, Dumitrescu-Movileanu) — cine a tipărit o piesă în 1854 ar fi trebuit să trăiască peste 115 ani ca să
+moară după 1955. Propun regula „prima tipărire ≤ 1855 → autor socotit mort înainte de 1956” (punctul 1), sau îi caut pe rând
+într-o pagină; Ronetti Roman (1900) rămâne de citit (pagina lui nu s-a deschis azi). Recomand regula, scrisă în rețetă.
+**(3)** Patru ani ai morții (Goga, Iorga, Rebreanu, Slavici) sunt citiți pe o copie a Wikipediei: îi recitesc pe Wikipedia
+înainte de „gata”.
