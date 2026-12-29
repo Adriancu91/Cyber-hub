@@ -57,3 +57,14 @@ Nu apar erori sau avertismente. Doua mici abateri: placa de retea a semnalat ca 
 
 **Abateri:** nicio eroare si niciun avertisment. Placa de retea a semnalat la pornire ca un pas de initializare nu s-a confirmat ("LAN_INIT_DONE nu a venit"), dar legatura functioneaza normal. Cititorul de carduri e gol, iar asta nu e o problema.
 
+2026-12-29 12:29 tura 1
+**Acum:** lista automata e la ultimul pas, **[4/4] antrenare punct-513**. Calculatorul e pornit de aproximativ 10 minute. Inca nu apar pasi, viteza sau pierderi de la antrenare.
+
+**Testul pe placa video (nr. 2):** a trecut complet, toti cei 17 pasi au reusit (8367 scrieri). Raportul a fost salvat pe stick si trimis cu succes.
+
+**Memorie:** aproximativ 126 GiB libera, aproximativ 2 GiB folosita. Temperatura nu apare in date. Reteaua merge, la 100 Mb/s.
+
+**Abateri:**
+- Sistemul a blocat 11 scrieri ale placii video, cerute in afara zonei permise (la pasul i8e-golden).
+- Firul 9 a fost oprit fortat (codul -9). Din date nu reiese ce rula pe el.
+
