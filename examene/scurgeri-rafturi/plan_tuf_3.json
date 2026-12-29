@@ -1,0 +1,61 @@
+{
+ "versiune": "plan-3",
+ "scris": "2026-12-29 12:26 (ora României), agentul examene, ÎNAINTE de orice cifră R4 pe rafturile de mai jos (pentru niciunul nu s-a rulat vreodată R4); văzute doar sumele și numărătorile lor de cuvinte; așteptările nu se schimbă după cifre",
+ "examene": {
+  "R4": {
+   "fisier": "itemi_r4.jsonl",
+   "sha256": "9fb6a1105fe6b7179ccb67ac1d7d4c6d4294acdbc9a9df644818ea909b4666f5",
+   "fel": "r4",
+   "metoda": "caractere50",
+   "unde": "TUF, dosarul construirii R4 (laborator-tuf/r4/SHA256SUMS); același fișier ca la M-83, la cântar și la plan-2"
+  }
+ },
+ "rafturi": {
+  "curia-ro-v2": {
+   "fisier": "rafturi/curia-ro/v2/texte.jsonl (deoparte, doar citit)",
+   "sha256": "b14649431f179df6ac892eb65e2003f31b3bc45268e69faaf8043057f69a902c",
+   "suma_din": "laborator-tuf/biblioteca/curia-ro/SUME-v2.md (1.520 de documente, 83.331.455 o., 11.799.586 cuvinte; 29 dec 09:03)"
+  },
+  "dgt-tm-v3": {
+   "fisier": "dgt-tm-2012/tm3/texte.jsonl",
+   "sha256": "dc81975c22c1a120e134f515ec798be63a7292ee7bf2ed14b113347ad4e6cd7e",
+   "suma_din": "laborator-tuf/biblioteca/dgt-tm-2012/SUME.md, v3 (1.779 de acte, 4.508.787 cuvinte; 29 dec 02:45) — M-83 a verificat v1 (`30d8f9cd…35c6`), nu fișierul care intră acum în GATA"
+  },
+  "legi-istorice-ro": {
+   "fisier": "legi-istorice-20261201/p_ro/curat.jsonl",
+   "sha256": "9546869922401b83c5ab68b6ef2c6c38624c724828971672766a485b424e5248",
+   "suma_din": "laborator-tuf/biblioteca/legi-istorice-20261201/SUME.md (27 de texte; GATA §1 rândul 3, 65.844 cuvinte)"
+  },
+  "alecsandri-1866": {
+   "fisier": "alecsandri-1866-20261201/raft/curat.jsonl",
+   "sha256": "a5b9a9fbdf8c6241bc5b3bc27fefa08327d3c79a51f66d72be3ebec9dec57903",
+   "suma_din": "biblioteca/retete/alecsandri-1866/RETETA.md §3 (189 de texte, 38.902 cuvinte, 262.665 o.); Laboratorul: 9 / 9 sume la fel (laborator-tuf/biblioteca/alecsandri-1866-20261201/SUME.md)"
+  }
+ },
+ "randuri": [
+  {
+   "examen": "R4",
+   "raft": "curia-ro-v2",
+   "astept_max_itemi": 0,
+   "de_ce": "hotărâri și concluzii ale Curții UE 2007–2012 ≠ subiectele EN VIII / Bac 2026; formulele comune (≥ 3 grupuri) nu se numără"
+  },
+  {
+   "examen": "R4",
+   "raft": "dgt-tm-v3",
+   "astept_max_itemi": 0,
+   "de_ce": "aceleași acte UE 2012 ca v1, mai puține (1.779 din 2.526); v1 a dat 0 la M-83"
+  },
+  {
+   "examen": "R4",
+   "raft": "legi-istorice-ro",
+   "astept_max_itemi": 0,
+   "de_ce": "constituții și legi 1848–2017: nu sunt texte de citit la EN / Bac"
+  },
+  {
+   "examen": "R4",
+   "raft": "alecsandri-1866",
+   "astept_max_itemi": 1,
+   "de_ce": "„Poezii populare ale românilor” (1866): o baladă populară (de ex. Miorița, în varianta lui Alecsandri) poate fi text de citit la EN VIII / Bac; rar, iar subiectele 2026 aleg des texte de azi"
+  }
+ ]
+}

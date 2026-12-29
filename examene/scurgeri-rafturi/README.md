@@ -111,3 +111,30 @@ python3 -I ruleaza_plan.py --plan plan_tuf_2.json --dosar ~/scurgeri-rafturi-202
 `python3 -I verifica_rezumat.py --plan plan_tuf_2.json --rezumat <REZUMAT.json>` (cod 0 = bun). Regula care hotărăște rămâne
 `r4/zero/scurgeri_zero.py` pe workstation, cu `surse_zero.json` (~3–4 ian); cifra de aici e verificarea de dinainte, ca la M-83.
 `verifica_rezumat.py` vr-1.1 dă tot BUN pe rezumatul M-83 (10 / 10).
+
+## Plan-3: rafturile noi cu sume care n-au avut încă R4 (scris 29 dec 12:27, înainte de orice cifră a lor)
+De la plan-2 încoace au apărut sume pentru rafturi care **intră** sau pot intra (`biblioteca/GATA-PENTRU-KRONOS.md`) și
+pentru care R4 nu s-a rulat niciodată. `plan_tuf_3.json` (`d5002929…1373`), 4 rânduri, doar R4:
+
+| raft | fișierul (suma întreagă) | de ce acum | aștept ≤ |
+|---|---|---|---|
+| Curtea UE 2007–2012 **v2** (deoparte, Î77) | `v2/texte.jsonl` `b1464943…902c`, 83 MB | sumele v2 au venit azi, 09:03 | 0 |
+| DGT-TM **v3** (1.779 de acte) | `tm3/texte.jsonl` `dc81975c…6cd7e` | M-83 a verificat **v1** (`30d8f9cd…`, 2.526 de acte); în GATA intră v3 | 0 |
+| legi istorice `ro` (27 de texte) | `p_ro/curat.jsonl` `95468699…5248` | „intră” în GATA, fără R4 | 0 |
+| Alecsandri 1866 (189 de texte) | `raft/curat.jsonl` `a5b9a9fb…7903` | „intră” în GATA, fără R4 | 1 (o baladă populară poate fi text de citit) |
+
+**Nu sunt în plan:** Wikivoyage RO și proverbele (în hub doar arhiva și numărătorile, fără suma fișierului de raft) — intră
+în scurgerile finale de pe workstation, cu `surse_zero.json`; rafturile EN (Gutenberg, manuale, programare, dialoguri) —
+R4 e în română. Programele de pe TUF rămân cele de la M-83; nou: planul și `test_plan3.py` (4 teste). Pe TUF, ~1 minut
+(≈ 125 MB), doar citire, nimic descărcat. **Se poate rula imediat după plan-2, în aceeași trecere:**
+
+```sh
+cd $H/examene/scurgeri-rafturi && sha256sum -c SHA256SUMS && python3 -m unittest test_scurgeri_raft test_ruleaza_plan test_verifica_rezumat test_plan3  # 29 OK
+python3 -I ruleaza_plan.py --plan plan_tuf_3.json --dosar ~/scurgeri-rafturi-20261229-p3 \
+  --loc R4=<dosarul R4>/itemi_r4.jsonl --loc curia-ro-v2=<D-curia>/v2/texte.jsonl \
+  --loc dgt-tm-v3=<biblioteca>/dgt-tm-2012/tm3/texte.jsonl --loc legi-istorice-ro=<biblioteca>/legi-istorice-20261201/p_ro/curat.jsonl \
+  --loc alecsandri-1866=<biblioteca>/alecsandri-1866-20261201/raft/curat.jsonl
+```
+În hub doar `REZUMAT.json`, în `laborator-tuf/biblioteca/scurgeri-rafturi-20261229-p3/`; eu îl verific cu
+`python3 -I verifica_rezumat.py --plan plan_tuf_3.json --rezumat <REZUMAT.json>` (cod 0 = bun). Un item atins nu iese din
+examen: textul atins iese din învățare; id-urile rămân pe TUF.
