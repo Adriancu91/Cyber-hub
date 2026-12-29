@@ -1,1 +1,1 @@
-liber · terminat 2026-12-29 08:37 · următorul pas: raportul probei-24 reluate (PREDICTIE-P666-951105d) și al probei „fără acc” (FA-1…FA-5)
+ocupat · început 2026-12-29 11:28 · sarcina: citirea probei „fără acc” (FA-1…FA-5) + cererile noi (05258bd / 579ea67) · estimat gata: 12:40
