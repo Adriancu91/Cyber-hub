@@ -1227,3 +1227,34 @@ Am citit cod, am rulat `cargo check` al nucleului (cu și fără `test-gpu-sim`:
 
 ### Primele, acum
 1. **RO59-1** (reparat; lista bună: 549 B, `1c373397…`) · 2. RO55-1 (probabil) · 3. RO55-2 (probabil) · restul ca în trecerea 58. RO58-1, RO57-1, RO56-2 … 4: intrate.
+
+## Trecerea 60 (2026-12-29 08:13–08:23) — `main` `62a6ed68..9bad9c83` (P6-666 zona de comenzi 1 MiB; P6-667) și cererea de probă `fc01039` (proba-24 reluată)
+Am citit cod (OS `9bad9c83`, biblioteca Cyber-GPU `367721c` legată în nucleu), am rulat `cargo check` al nucleului (cu și fără `test-gpu-sim`), `tools/verifica-rand.py` și o probă pe procesor (`reparatii-5/T60/t60.py`). Nimic în QEMU, nimic pe placă, nimic în depozitul OS. Predicția: `PREDICTIE-58.md`, scrisă înainte. Partea de siguranță: neatinsă de acest cod.
+
+### Ce a intrat în `main`
+- **P6-667 (`5488f126`): doar `js/` și `pagina/`, sigur.** Nu atinge nucleul, antrenarea sau stickul.
+- **P6-666 (`fc010394`), sigur, urmărit de două ori:**
+  - Zona de comenzi e de 1 MiB **doar când `TRAIN_513_GROW24` e pus**. Se pune la fiecare rând (`ciclu.rs` r. 4391) numai cu `--mareste-24` + adunare + zone comune + `--start-pachet`, și se șterge după rând (r. 5219), deci nu trece la rândul următor. Se citește în `push_bytes()` la pasul I10 (`gpu_i10.rs` r. 106 / 289). I10 rulează în același lanț, înaintea antrenării, iar `Launched.push` e chiar zona folosită de `train_513_resident` (`l.push.size`). Toate celelalte rânduri au tot 128 KiB (ZR-4: rândul 16 × 768 6 × 4 rămâne 124.080 o. în 128 KiB).
+  - Zona vine din VRAM (`GpuMemory::alloc_mapped` → `alloc_phys`, biblioteca `mmu.rs` r. 518). E luată la I10, înaintea porții formei. **Probabil** poarta o vede deja ca VRAM ocupat; oricum ~1 MiB față de marja de 833 MiB nu schimbă nimic. Coada de lucru se ține după `push.size` (`work_queue.rs` r. 387), nu după vechea constantă. O intrare GPFIFO duce până la 2²¹ cuvinte (`push.rs` r. 157), iar o parte a pasului are ~12 KB: ajunge.
+  - Rândul ZR-1 se scrie exact cu `din zona de comenzi de 1024 KiB` (r. 21104). Cu 2 × 367.376 = 734.752 ≤ 1.048.576 nu apare `(bucata pasului urmator asteapta locul)`. Verificarea `mai multe parti decat zone de inregistrari` (r. 21099) a trecut deja pe placă la proba-24, înaintea opririi.
+  - `NU A RULAT` în rezumat pentru drumul `oprita:`: `train_verdicts` ia acum și `: oprita: `, iar `coada_lista::verdict` dă ESUAT. Am verificat pe toate rapoartele din hub: fiecare `antrenare mini pe placa: oprita: …` e o oprire adevărată (timeout, memorie, bufferul de comenzi, P6-307, profil). Niciun rând bun nu devine ESUAT. **De știut:** de acum, o asemenea oprire se numără la „2 eșecuri la rând” ale cozii (`coada.rs` r. 18 / 261), ceea ce e corect.
+  - Simularea: rândul `push_bound_line` e doar raportat (`!board`), nu oprește nimic.
+
+### Cererea `fc01039` (aceeași listă `LISTA-PROBA-24-marire.txt`)
+- **(1) Ce atinge în `/disk/antrenare/`: doar `punct-proba.ck`. Sigur.** `git diff 01e3b0b fc010394` nu atinge `punct_control.rs`, `reluare.rs` sau `fs/`. Singura schimbare la semnătura punctului (`; fara acc`) vine doar cu `--adunare-fara-acc`, care nu e în listă. Deci rămâne răspunsul din trecerea 57: `punct.ck` 117.064, copia 88.000, modelul, pachetul și acordul neatinse. Rândul 1 nu reia punctul PF-4 (pasul 8.000, „rulare terminată”), pornește pe bucăți de la pasul 1 și rescrie `punct-proba.ck`. Rândul 2 reia faza pe simboluri din punctul rândului 1.
+- **(2) Pornirea:** ambele rânduri PRIMITE (`verifica-rand.py` de la `9bad9c83`: 2 / 2). Lista: 670 de octeți, sha256 `5d1531d69ddd4982a3c777855c64a7f0a711af5e1755a5fe1d6ca10000707f96` (recitită acum). Unealta `proba` refuză cererea („niciun rând `test-placa`”: cererea spune doar „aceeași listă”). E un refuz cinstit, nu o listă greșită. Folosiți fișierul de mai sus.
+- **(3) După zona de comenzi, ce poate opri încă rândul la 24 × 8 (probabil):** heap-ul la scrierea punctului (RO57-1, reparat în `main` din P6-665, deci acum 2 copii, nu 3) și timpul: 4.000 de pași pe rând cu `ore-max 2`. Nimic nou pe disc pe vreunul din aceste drumuri.
+
+### Celelalte puncte din nota de la 04:11
+- **`ks: starea de performanta necitita: eroare hardware 0xffffffff`: cauza nu o știu; probabil e urmarea opririi.** Rândul vine din citirea stării de la capătul lanțului (`gpu_tur.rs` r. 2161–2176, `pstate_step` → un apel GSP-RM). `HardwareFault 0xffffffff` iese când o citire de pe placă întoarce numai biți de 1. Un exemplu este pointerul de citire al cozii GSP (biblioteca `msgq.rs` r. 233). Doar citire, după tot restul. Nimic pe disc. P6-666 nu o atinge. La proba reluată: dacă antrenarea rulează și rândul arată iar `P0` ca la PF-4, a fost urmarea opririi; dacă `0xffffffff` rămâne, e altceva și trebuie citit separat.
+- **Cele 12 scrieri blocate și procesul 9 (cod −9) din raportul agentului:** 11 la `i8e-golden` apar în fiecare raport de agent din 24 dec până azi, deci sunt obișnuite. Procesul 9 cu cod −9 apare și pe 25 dec. **Nou e doar 1 la `i14-simbol`.** Rândul brut nu e în hub (raportul agentului are 1.463 o., ciclul din hub nu are rândul), deci nu pot spune ce scriere a fost. **Probabil** ține de drumul de eroare al antrenării. Cer centrului rândul din raportul brut `D:\auto\raport-20261229-0308.txt` dacă se repetă la proba reluată.
+- **„0 pași fără `NU A RULAT`”:** reparat de P6-666 pentru oprire (`oprita:`), **dar nu pentru refuzuri**: vezi RO60-1.
+
+### Constatarea nouă
+- **RO60-1 · blocaj (o noapte din coadă refuzată apare GATA) · sigur, urmărit de două ori, probat pe procesor:** 12 drumuri de refuz ale lui `train_513_resident` dinaintea primului pas (faza pe bucăți, trecerea la simboluri, `--din-deoparte`, R10-1, P6-519 p. 5, C-201 p.1 = T46-2, GG-4, Z4-2 disc plin, poarta P-A) întorc `Ok(false)` fără rând de verdict. Apelantul (`gpu_i14.rs` r. 13851) aruncă valoarea, `train_verdicts` nu le vede, iar lista se încheie GATA cu 0 pași. Nu se pierd date. **Reparația** (`reparatii-5/T60/reparatie.diff`, +8 / −1): la apelant, pentru `false` fără verdict propriu, se adaugă rândul `NU A RULAT: refuzat inainte de primul pas`. Proba: `reparatii-5/T60/` (azi 13 PICĂ, reparat TOATE TREC); `cargo check` trece. În QEMU: `ghpush` + un scenariu de refuz.
+
+### Predicția 58
+1 DA · 2 DA · 3 DA · 4 încape DA; „nu e socotită în poartă” — probabil greșit (zona e luată înaintea porții) · 5 DA · 6 DA · 7 DA · 8 NU (1 constatare, RO60-1) → 6 / 8, una pe jumătate.
+
+### Primele, acum
+1. **RO60-1** (blocaj, sigur, reparație gata) · 2. RO55-1 (probabil) · 3. RO55-2 (probabil) · restul ca în trecerea 59.

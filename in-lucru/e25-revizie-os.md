@@ -1,1 +1,1 @@
-ocupat · început 2026-12-29 08:13 · sarcina: trecerea 60 (main 62a6ed68..9bad9c83: P6-666 proba-24, P6-667; rezultatul probei fara acc) · estimat gata: 09:30
+liber · terminat 2026-12-29 08:23 · următorul pas: trecerea 61 (rezultatele probei-24 reluate si fara acc; wip/P6-660; main dupa 9bad9c83)

@@ -1,0 +1,33 @@
+# t60.py pe main 9bad9c83 (azi, fara reparatie):
+PICA  GATA  {}: kronos --gpu: {}: faza pe bucati (P6-519) REFUZATA: {}; nimic trimis
+PICA  GATA  {}: kronos --gpu: {}: faza pe bucati (P6-519 pasul 3) REFUZATA: reteta are K = {} si {} s pe bucati, rularea K
+PICA  GATA  {}: kronos --gpu: {}: {}: poarta pe ambele faze (P-A, P6-652): planul fazei pe simboluri de dupa trecere nu se
+PICA  GATA  {}: kronos --gpu: {}: trecerea la simboluri (P6-519 pasul 4) REFUZATA inainte de primul pas: {}; nimic trimis
+PICA  GATA  {}: kronos --gpu: {}: --din-deoparte {} (P6-634) REFUZAT inainte de primul pas: nu pot citi copia {} ({}); cop
+PICA  GATA  {}: kronos --gpu: {}: --din-deoparte {} (P6-634) REFUZAT inainte de primul pas: copia {} e a pasului {}, nu {}
+PICA  GATA  {}: kronos --gpu: {}: unde e primul nefinit (--nefinit-unde, R10-1) REFUZAT inainte de primul pas: proba reia 
+PICA  GATA  {}: kronos --gpu: {}: trecerea la simboluri (P6-519 pasul 4) REFUZATA inainte de primul pas: in {} nu e punctu
+PICA  GATA  {}: kronos --gpu: {}: randul --faza-bucati (P6-519 pasul 5) REFUZAT inainte de primul pas: ambele lui faze sun
+PICA  GATA  {}: kronos --gpu: {}: punctele de control (C-201 p.1): REFUZAT inainte de primul pas: {}; nimic trimis la plac
+PICA  GATA  {}: kronos --gpu: {}: punctul de pe disc a fost scris de o rulare cu --garda-scara la S = {} (GG-4): o rulare 
+PICA  GATA  {}: kronos --gpu: {}: punctele de control (Z4-2): REFUZAT inainte de primul pas: pe disc sunt {} MiB liberi, p
+PICA  GATA  {}: kronos --gpu: {}: cursa mm: programele mapate cu o pagina de paza dupa cod (qmd::program_map_bytes, P6-194
+refuzuri inainte de primul pas fara rand de verdict: 13; reparatia in sursa: NU; 13 PICA
+cod 1
+
+# t60.py cu reparatie.diff aplicat peste 9bad9c83:
+TRECE ESUAT {}: kronos --gpu: {}: faza pe bucati (P6-519) REFUZATA: {}; nimic trimis
+TRECE ESUAT {}: kronos --gpu: {}: faza pe bucati (P6-519 pasul 3) REFUZATA: reteta are K = {} si {} s pe bucati, rularea K
+TRECE ESUAT {}: kronos --gpu: {}: {}: poarta pe ambele faze (P-A, P6-652): planul fazei pe simboluri de dupa trecere nu se
+TRECE ESUAT {}: kronos --gpu: {}: trecerea la simboluri (P6-519 pasul 4) REFUZATA inainte de primul pas: {}; nimic trimis
+TRECE ESUAT {}: kronos --gpu: {}: --din-deoparte {} (P6-634) REFUZAT inainte de primul pas: nu pot citi copia {} ({}); cop
+TRECE ESUAT {}: kronos --gpu: {}: --din-deoparte {} (P6-634) REFUZAT inainte de primul pas: copia {} e a pasului {}, nu {}
+TRECE ESUAT {}: kronos --gpu: {}: unde e primul nefinit (--nefinit-unde, R10-1) REFUZAT inainte de primul pas: proba reia 
+TRECE ESUAT {}: kronos --gpu: {}: trecerea la simboluri (P6-519 pasul 4) REFUZATA inainte de primul pas: in {} nu e punctu
+TRECE ESUAT {}: kronos --gpu: {}: randul --faza-bucati (P6-519 pasul 5) REFUZAT inainte de primul pas: ambele lui faze sun
+TRECE ESUAT {}: kronos --gpu: {}: punctele de control (C-201 p.1): REFUZAT inainte de primul pas: {}; nimic trimis la plac
+TRECE ESUAT {}: kronos --gpu: {}: punctul de pe disc a fost scris de o rulare cu --garda-scara la S = {} (GG-4): o rulare 
+TRECE ESUAT {}: kronos --gpu: {}: punctele de control (Z4-2): REFUZAT inainte de primul pas: pe disc sunt {} MiB liberi, p
+TRECE ESUAT {}: kronos --gpu: {}: cursa mm: programele mapate cu o pagina de paza dupa cod (qmd::program_map_bytes, P6-194
+refuzuri inainte de primul pas fara rand de verdict: 13; reparatia in sursa: DA; TOATE TREC
+cod 0

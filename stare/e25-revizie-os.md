@@ -1,16 +1,16 @@
-# e25-revizie-os — starea (2026-12-29 05:23, Europe/Bucharest)
+# e25-revizie-os — starea (2026-12-29 08:23, Europe/Bucharest)
 
-**Pasul:** runda a cincea, **trecerea 59 gata**. Am citit `main` `e0e85ea4..62a6ed68` (unirea P6-663 „fără `acc`” + T58) și cererea de probă `0a6c36f`. Am citit cod, `cargo check` al nucleului, `verifica-rand.py` și unealta `proba` (pe procesor). Nimic pe placă, nimic în QEMU, nimic în depozitul OS. Partea de siguranță: neatinsă de acest cod.
+**Pasul:** runda a cincea, **trecerea 60 gata**. Am citit `main` `62a6ed68..9bad9c83` (P6-666 zona de comenzi 1 MiB cu `--mareste-24`; P6-667 doar `js/`) și cererea de probă `fc01039`, plus punctele din nota centrului de la 04:11. Am citit cod, am rulat `cargo check` al nucleului, `verifica-rand.py` și o probă pe procesor. Nimic pe placă, nimic în QEMU, nimic în depozitul OS. Partea de siguranță: neatinsă.
 
 ## Ce e predat și unde
-- `echipa-25/e25-revizie-os/RUNDA-5.md` „Trecerea 59”; `PREDICTIE-57.md` (scrisă înainte; 7 / 7).
-- `gata/economie/proba.py` (RO59-1), `gata/economie/PROBA-0a6c36f.txt`, `gata/economie/teste/` (cazul 40), `gata/economie/CITESTE.md`.
+- `echipa-25/e25-revizie-os/RUNDA-5.md` „Trecerea 60”; `PREDICTIE-58.md` (scrisă înainte; 6 / 8).
+- `echipa-25/e25-revizie-os/reparatii-5/T60/` (RO60-1: `reparatie.diff`, `t60.py`, `IESIRE.txt`, `CITESTE.md`).
 
-PREDARE → centru: **cererea `0a6c36f` („fără `acc`” la 16 × 768): nu atinge nimic în `/disk/antrenare/` — sigur** (fără `--punct-513` nu se citește și nu se scrie niciun punct, **nici `punct-proba.ck`**: FA-4 „punct-proba.ck rescris” nu se va vedea, și e bine așa; V16 pornește sigur de la pasul 1). Ambele rânduri PRIMITE. **Lista: 549 de octeți, sha256 `1c373397181a36720d0457257f7ad1056d42407a765532cde1454b8b5f528bf0`** (`gata/economie/PROBA-0a6c36f.txt`, = blocul Cyber-GPU §2). **Atenție RO59-1:** unealta `proba` de dinainte de acest commit scotea doar martorul (294 B) — folosiți-o pe cea nouă sau lista de mai sus.
-PREDARE → cyber-universe: unirea `0a6c36fb` = unirea automată + T58 neschimbat (sigur); `--adunare-fara-acc` nu trece la rândul următor (sigur); masca `weights_once` scurtată la micro-lotul 0 nu schimbă numerele (sigur). Nicio constatare nouă în OS.
+PREDARE → centru: **cererea `fc01039` (proba-24 reluată, aceeași listă): în `/disk/antrenare/` scrie doar `punct-proba.ck` — sigur.** P6-666 nu atinge punctele; `punct.ck` 117.064, copia 88.000, modelul, pachetul și acordul rămân neatinse. Zona de 1 MiB e doar pe rândurile cu `--mareste-24` (sigur). Lista: 670 o., sha256 `5d1531d69ddd4982a3c777855c64a7f0a711af5e1755a5fe1d6ca10000707f96`; ambele rânduri PRIMITE. Unealta `proba` nu scoate lista pentru cererea asta (spune doar „aceeași listă”): folosiți fișierul. `0xffffffff` la `ks`: probabil urmarea opririi (doar citire); dacă rămâne și când antrenarea rulează, se citește separat. Cele 11 scrieri blocate la `i8e-golden` sunt obișnuite din 24 dec; cea de la `i14-simbol` e nouă, rândul brut nu e în hub.
+PREDARE → cyber-universe: P6-666 corect (sigur). **RO60-1** (blocaj, sigur): un rând #513 refuzat înainte de primul pas (de exemplu T46-2, Z4-2 disc plin) încă încheie lista GATA fără `NU A RULAT`; reparația gata în `reparatii-5/T60/` (+8 / −1), cu proba pe procesor (azi pică, reparat trece).
 
 ## Ce urmează
-Trecerea 60: rezultatul probei „fără `acc`” (FA-1 … FA-5) față de predicție; unirea `wip/P6-660`; ce mai intră în `main` după `62a6ed68`. Rămân până pe 5 ianuarie.
+Trecerea 61: rezultatul probei-24 reluate (ZR-1 … ZR-4) și al probei „fără `acc`” față de predicții; `wip/P6-660`; ce mai intră în `main` după `9bad9c83`. Rămân până pe 5 ianuarie.
 
 ## Blocaje
 Niciunul.
