@@ -4,6 +4,18 @@ Scris de `laborator-tuf/ci/nota-rosu.sh` la fiecare rulare roșie a lui `main` (
 
 <!-- note -->
 
+## 2026-12-29 07:59 · `62a6ed6` · picat:  telecomanda https-real  
+- `telecomanda`:
+  - - MOTIV: QEMU a iesit cum trebuia dupa 26s; texte gasite 31 din 32; ultimul rand: 'TEST READY'; liniste pe serial 0s; QEMU a avut 5s de procesor; incarcarea 6.3 pe 16 nuclee
+  - - lipseste textul: 'test: telecomanda: am scris 5 randuri pe ecran'
+  - | [  23.830] INFO  proces: firul 20 a iesit cu codul 0
+  - | [  23.830] INFO  test: ELF OK (hello a iesit cu 0, fisierele stricate refuzate, memoria eliberata)
+- `https-real`:
+  - - MOTIV: QEMU a iesit cum trebuia dupa 19s; texte gasite 2 din 7; ultimul rand: 'TEST READY'; liniste pe serial 0s; QEMU a avut 6s de procesor; incarcarea 10.2 pe 16 nuclee
+  - - lipseste textul: 'fetch: TLS 1.3 cu example.com (certificat verificat)'
+  - - lipseste textul: 'Example Domain'
+  - - lipseste textul: 'test: fetch https://example.com/ a iesit cu codul 0'
+
 ## 2026-12-28 09:29 · `1a5ebc1` · picat:  navigator-public telecomanda  
 - `navigator-public`:
   - - MOTIV: QEMU a iesit cum trebuia dupa 479s; texte gasite 6 din 14; ultimul rand: 'TEST READY'; liniste pe serial 0s; QEMU a avut 8s de procesor; incarcarea 10.8 pe 16 nuclee
