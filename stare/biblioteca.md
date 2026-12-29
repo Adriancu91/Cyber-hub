@@ -12,15 +12,13 @@
 
 ## Ce oferă proiectul celorlalți
 - **PREDARE → laborator-tuf (C-218 B):** când Adrian a pus exportul pe TUF: pasul 1 din `retete/text-adrian-chat/RETETA.md`
-  §5 — `extrage_adrian --structura` (doar numele câmpurilor, niciun text) → `laborator-tuf/biblioteca/structura-export.txt`.
-  Pasul 2 (rularea pe text) **doar după ce confirm eu forma**.
+  §5 — `extrage_adrian --structura` (doar numele câmpurilor) → `laborator-tuf/biblioteca/structura-export.txt`; pasul 2 doar după ce confirm forma.
 - **PREDARE → centru (de semnat, neschimbat):** `GATA-PENTRU-KRONOS.md`: gata 47,63 mil. RO; la sume 16,31 mil. (DGT-TM 4,51 +
   Curtea UE 11,80); rețeta `chat-kronos` v0.2.
-- **PREDARE → kronos (neschimbat):** FineWeb-2 `ron_Latn` nu trece regula licenței (Î78); Curtea UE 11,80 mil. RO MĂSURAT.
+- **PREDARE → kronos (neschimbat):** FineWeb-2 `ron_Latn` nu trece licența (Î78); Curtea UE 11,80 mil. RO MĂSURAT.
 
 ## Urmează
-- Forma exportului de la Laborator → `forma.txt` / v0.2 dacă diferă → pasul 2. Î77 → Curtea UE „gata”; Î75 → DGT-TM „gata”;
-  Î76 → RoDraCor; `old.gov.md` (licența și `robots.txt` de recitit); catalog 2.10 (politicile Wikipediei RO).
+- Forma exportului → `forma.txt` / pasul 2; Î77, Î75, Î76 după centru; `old.gov.md` (licența); catalog 2.10.
 
 ## Blocaje
 - Aștept centrul (părere + aprobare, punctele 2, 6, 9): **Î79** — forma o confirm eu?; regulile mai stricte (firmă / familie /
@@ -29,4 +27,4 @@
 - Aștept centrul (părere + aprobare, punctele 1, 2, 8): **Î77** Curtea UE. Recomand (a) (a) (a) (b).
 - Aștept centrul (părere + aprobare, punctele 1 și 9 — pentru Adrian): **Î78** FineWeb-2 `ron_Latn` iese din amestec. Recomand (a).
 - Aștept centrul (părere + aprobare, punctele 2 și 8): **Î75** — TM8c (recomand să iasă) și „gata” pentru DGT-TM.
-- Aștept centrul: **C-217 engleza** (doar rularea A); **Î76** RoDraCor; **Î74** ELTeC; **Î71** discuțiile; „gata” T11 copii (EN); **Î70**.
+- Aștept centrul: **C-217 engleza**; **Î76**; **Î74**; **Î71**; „gata” T11 copii (EN); **Î70**.
