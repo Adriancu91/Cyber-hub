@@ -1,1 +1,1 @@
-ocupat · început 2026-12-29 20:28 · sarcina: rapoartele R-4 și proba-24c față de predicții; cererea OS 10e4396 (proba a doua R-4) · estimat gata: 21:45
+liber · terminat 2026-12-29 20:31 · următorul pas: raportul probei a doua R-4 (10e4396)
