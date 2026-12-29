@@ -48,3 +48,5 @@ Upgrade de hardware: discuție după ~o lună de antrenamente (începutul lui fe
 - **28 dec 19:10 — PF-4 pe placă: trecerea bucăți → simboluri la 16 × 768 a mers** (`rezultate/2026-12-28-workstation-pf4/REZULTAT.md`; toate cifrele prezise ținute; verdictul îl scrie Cyber-GPU). Din partea A rămân: A5 / A6 (vin cu primul model de 16 straturi și cu pachetul lui Kronos) și candidatul cu toate reparațiile pe stick.
 
 - **29 dec 03:19 — proba-24 (în paralel cu planul, C-216):** 24 × 768 încape în memoria plăcii cum s-a prezis, dar n-a făcut niciun pas: comenzile unui pas nu încap în zona de comenzi (`rezultate/2026-12-29-workstation-proba-24/REZULTAT.md`). Nu atinge pornirea de 16 straturi din 5 ianuarie.
+
+- **29 dec 08:50 — proba „fără acc” (C-216, în paralel cu planul):** +434 MiB liberi pe placă la 16 × 768, exact cât s-a prezis; „la bit” nejudecabil pe lista asta (rata după ceas) → de reluat cu `--rata-pe-pas` (`rezultate/2026-12-29-workstation-fara-acc/REZULTAT.md`). Nu atinge pornirea din 5 ianuarie; dacă trece, economia poate intra în lanțul nopții doar cu hotărârea lui Adrian de pe 3 ian.
