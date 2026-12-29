@@ -566,3 +566,30 @@ fn own_keys_in_their_order() {
     "#;
     assert_eq!(run(src), "xzab|xz|02xz01ab|xz01ab|k0k1k2k4k5k6k7k8k9k10k11a|58");
 }
+
+#[test]
+fn array_iteration_sees_changes() {
+    // Part 288: the direct start of `for … of` over an array must still see every change of `Symbol.iterator` and `next`.
+    let src = r#"
+        var out = [], a = [1, 2, 3];
+        var sum = (x) => { var s = 0; for (var v of x) s += v; return s; };
+        out.push(sum(a), [...a].length);
+        a[Symbol.iterator] = function* () { yield 10; };
+        out.push(sum(a));
+        delete a[Symbol.iterator];
+        out.push(sum(a));
+        (function () { out.push(sum(arguments)); })(4, 5);
+        var api = Object.getPrototypeOf([][Symbol.iterator]()), next = api.next;
+        api.next = function () { return { done: true }; };
+        out.push(sum(a));
+        api.next = next;
+        var values = Array.prototype[Symbol.iterator];
+        Array.prototype[Symbol.iterator] = function () { return values.call([7]); };
+        out.push(sum(a));
+        Array.prototype[Symbol.iterator] = values;
+        var b = [1, 2]; Object.setPrototypeOf(b, { [Symbol.iterator]: values, __proto__: Array.prototype });
+        out.push(sum(b), sum(a));
+        print(out.join('|'));
+    "#;
+    assert_eq!(run(src), "6|3|10|6|9|0|7|3|6");
+}

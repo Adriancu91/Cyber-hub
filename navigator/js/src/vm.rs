@@ -382,6 +382,8 @@ pub struct Vm {
     /// An `Object.prototype` (its number) and the stamp of its table when it was seen to have none of the keys of a
     /// property descriptor (part 277; `builtins::plain_desc`).
     pub desc_base: core::cell::Cell<(u32, u64)>,
+    /// Where `Symbol.iterator` was last found in `Array.prototype` and `next` in %ArrayIteratorPrototype% (part 288).
+    iter_places: [core::cell::Cell<u32>; 2],
     /// The one-unit strings of the first 256 units, made once.
     pub chars: Vec<JsStr>,
     /// While `generator_step` runs: how many frames there are when its generator is on top, and how that one
@@ -545,6 +547,7 @@ impl Vm {
             k_length: PropKey::from_str("length"),
             atoms: Atoms::default(),
             desc_base: core::cell::Cell::new((u32::MAX, 0)),
+            iter_places: [core::cell::Cell::new(0), core::cell::Cell::new(0)],
             keys: Keys {
                 name: PropKey::from_str("name"),
                 prototype: PropKey::from_str("prototype"),
@@ -3312,6 +3315,11 @@ impl Vm {
     // ------------------------------------------------------------------ iterators
 
     pub fn get_iterator(&mut self, v: &Value) -> Res<(Value, Value)> {
+        if let Value::Obj(o) = v {
+            if let Some(r) = self.array_iterator_direct(*o) {
+                return Ok(r);
+            }
+        }
         let m = self.get_v(v, &PropKey::Sym(self.wk.iterator))?;
         if !self.is_callable(&m) {
             return self.not_iterable(v);
@@ -3322,6 +3330,33 @@ impl Vm {
         }
         let next = self.get_v(&it, &self.keys.next.clone())?;
         Ok((it, next))
+    }
+
+    /// GetIterator of an array or an arguments object whose `Symbol.iterator` is still this realm's own
+    /// `Array.prototype.values` (as a data property, own or on the realm's `Array.prototype`): what that function would
+    /// give (23.1.3.38: CreateArrayIterator(O, value)), without calling it, and `next` read from the prototype of array
+    /// iterators when it is a data property there (part 288). None = take the general path.
+    fn array_iterator_direct(&mut self, o: ObjId) -> Option<(Value, Value)> {
+        let (values, ap, ip) = (self.intr.array_values?, self.intr.array_proto?, self.intr.array_iter_proto?);
+        let key = PropKey::Sym(self.wk.iterator);
+        let ob = self.obj(o);
+        if ob.bare != 0 || !matches!(ob.kind, Kind::Array(_) | Kind::Arguments) {
+            return None;
+        }
+        let m = match ob.props.get(&key) {
+            Some(p) => &p.slot,
+            None if ob.proto == Some(ap) => &self.obj(ap).props.get_hinted(&key, &self.iter_places[0])?.slot,
+            None => return None,
+        };
+        if !matches!(m, Slot::Data(Value::Obj(f)) if *f == values) {
+            return None;
+        }
+        let next = match &self.obj(ip).props.get_hinted(&self.keys.next, &self.iter_places[1])?.slot {
+            Slot::Data(n) => n.clone(),
+            _ => return None,
+        };
+        let it = self.alloc(Object::new(Some(ip), Kind::ArrayIter { obj: Value::Obj(o), next: 0, kind: 1, done: false }));
+        Some((Value::Obj(it), next))
     }
 
     /// IteratorStep: Some(value) or None when done.
