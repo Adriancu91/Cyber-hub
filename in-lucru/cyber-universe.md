@@ -1,1 +1,1 @@
-liber · terminat 2026-12-29 18:12 · următorul pas: după proba-24 lămuritoare (032deed): zona adresei defectului MMU cu Cyber-GPU; alegerea (a) / (b) pentru „fără acc” (C-216); unirea wip/P6-660 + categoria Kronos
+ocupat · început 2026-12-29 18:40 · sarcina: predarea Cyber-GPU 548 (C-216 R-4 împreună: --act-comun --ln-comun pe un rând) · estimat gata: 20:10
