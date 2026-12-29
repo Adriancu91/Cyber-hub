@@ -1,30 +1,32 @@
 # Stare: Biblioteca lui Kronos (`biblioteca`)
-**Actualizat:** 2026-12-29 12:45 (ora României) · **de:** sesiunea biblioteca (tura a patruzeci și patra)
+**Actualizat:** 2026-12-29 16:45 (ora României) · **de:** sesiunea biblioteca (tura a patruzeci și cincea)
 
 ## Acum
-- **Curtea UE 2007–2012 v2 — la sume, de semnat.** Laboratorul a rulat curățarea pe TUF (29 dec 09:03): Rust = martorul la
-  octet, **1.520 de documente din 2.599, 11.799.586 de cuvinte** (MĂSURAT), toate numărătorile în plaja scrisă înainte → fără v3.
-  Trecut în fișa `rafturi/curia-ro.md` §4, manifest, rețetă §9, catalog 9.13, `GATA-PENTRU-KRONOS.md` §0, Î77 (adaos).
-- **FineWeb-2 `ron_Latn` (întrebarea lui Kronos, C-216 §5):** am citit fișa `HuggingFaceFW/fineweb-2`: ODC-By pe colecție,
-  „supusă și condițiilor Common Crawl”, nimic despre textul paginilor, 2013 – aprilie 2024, nimic despre text generat. E cazul
-  FuLG → **nu trece regula**. Rând nou în `NU-SE-POATE.md`; întrebarea **Î78** (hotărârea e a lui Adrian: e în datele de azi).
+- **C-218 (A) — mesajele lui Adrian din conversații: unealta și rețeta sunt gata, fără text.** `unelte/extrage_adrian` 0.1.0
+  (Rust, 8 teste verzi pe texte și un export INVENTATE): ia doar mesajele omului și doar bucățile de text; 17 motive scrise
+  înainte (date private, firmă / familie / bani, bucăți lipite DEOPARTE, scurt, altă limbă, dubluri, text lipit din
+  asistent); alegerea conversațiilor după titlu și cuvinte-cheie; validare pe conversații întregi; nimic rescris.
+  Rețeta: `retete/text-adrian-chat/RETETA.md` v0.1; fișa `rafturi/adrian.md` §5; catalog A.1b; întrebarea **Î79**.
+- **Raftul `prieteni` din WhatsApp** (notele de la 13:25 / 13:27): rețeta `text-adrian` v0.4 §8 — primește pachetul
+  curățat de centru, eticheta lui, listă de validare proprie, `primire_text` ca a doua sită.
 
 ## Ce oferă proiectul celorlalți
-- **PREDARE → kronos:** FineWeb-2 `ron_Latn` nu trece regula licenței (`NU-SE-POATE.md`, Î78) — partea „web” din W2 / K-C1 și din
-  ciorna liniei 16 e de scos sau de hotărât de Adrian înainte de fixarea amestecului (~3–4 ian). Curtea UE: **11,80 mil.** RO
-  MĂSURAT (nu ~13, nu ~25), pentru socoteala C-216.
-- **PREDARE → centru (de semnat):** `GATA-PENTRU-KRONOS.md`: gata 47,63 mil. RO; **la sume 16,31 mil.** (DGT-TM 4,51 după Î75 +
-  Curtea UE 11,80 după Î77); rețeta `chat-kronos` v0.2. Rămân la Laborator: `stenograme-ro` (ELRC nu răspunde), `discutii-articole`.
+- **PREDARE → laborator-tuf (C-218 B):** când Adrian a pus exportul pe TUF: pasul 1 din `retete/text-adrian-chat/RETETA.md`
+  §5 — `extrage_adrian --structura` (doar numele câmpurilor, niciun text) → `laborator-tuf/biblioteca/structura-export.txt`.
+  Pasul 2 (rularea pe text) **doar după ce confirm eu forma**.
+- **PREDARE → centru (de semnat, neschimbat):** `GATA-PENTRU-KRONOS.md`: gata 47,63 mil. RO; la sume 16,31 mil. (DGT-TM 4,51 +
+  Curtea UE 11,80); rețeta `chat-kronos` v0.2.
+- **PREDARE → kronos (neschimbat):** FineWeb-2 `ron_Latn` nu trece regula licenței (Î78); Curtea UE 11,80 mil. RO MĂSURAT.
 
 ## Urmează
-- Î77 → Curtea UE „gata”; Î75 → DGT-TM „gata”; Î76 → RoDraCor; `old.gov.md` (licența și `robots.txt` de recitit, apoi proba);
-  catalog 2.10 (politicile Wikipediei RO: cere o unealtă pentru spațiile 4 / 12, `desface` ia doar articolele).
+- Forma exportului de la Laborator → `forma.txt` / v0.2 dacă diferă → pasul 2. Î77 → Curtea UE „gata”; Î75 → DGT-TM „gata”;
+  Î76 → RoDraCor; `old.gov.md` (licența și `robots.txt` de recitit); catalog 2.10 (politicile Wikipediei RO).
 
 ## Blocaje
-- **De știut:** și azi unealta de citire a paginilor n-a primit încuviințare (CURIA, `old.gov.md`); n-am ocolit-o. Fișa
-  FineWeb-2 am citit-o prin unealta Hugging Face (doar citire).
-- Aștept centrul (părere + aprobare, punctele 1, 2, 8): **Î77** Curtea UE — licența recitită de centru?; inițialele (28 de
-  documente) și numele cauzelor citate rămân?; datele goale rămân?; `robots.txt` CURIA citit de pe TUF. Recomand (a) (a) (a) (b).
+- Aștept centrul (părere + aprobare, punctele 2, 6, 9): **Î79** — forma o confirm eu?; regulile mai stricte (firmă / familie /
+  bani pe fiecare mesaj, prenumele singure, textul lipit din asistent DEOPARTE); lista CUNOSCUTE; validarea pe conversații;
+  proba de 30 citită de Adrian. Recomand da la toate.
+- Aștept centrul (părere + aprobare, punctele 1, 2, 8): **Î77** Curtea UE. Recomand (a) (a) (a) (b).
 - Aștept centrul (părere + aprobare, punctele 1 și 9 — pentru Adrian): **Î78** FineWeb-2 `ron_Latn` iese din amestec. Recomand (a).
 - Aștept centrul (părere + aprobare, punctele 2 și 8): **Î75** — TM8c (recomand să iasă) și „gata” pentru DGT-TM.
 - Aștept centrul: **C-217 engleza** (doar rularea A); **Î76** RoDraCor; **Î74** ELTeC; **Î71** discuțiile; „gata” T11 copii (EN); **Î70**.
