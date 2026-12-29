@@ -60,7 +60,7 @@
   "cuv_raft": 219243,
   "cum": "MĂSURAT, martor/tm_martor.py"
  },
- "stare": "v3 pe TUF (29 dec 02:45): sumele = rețeta §4f (6 / 6), Rust = martorul; 1.779 de acte, 4.508.787 de cuvinte, în plaja prezisă; așteaptă Î75 (TM8c) și semnătura centrului",
+ "stare": "v3.1 (dgt_tm 0.3.1, TM8c = Î75 (1) a): măsurat fără --ferit în sesiune (30 dec), proba 8 = 28 / 30; de rulat pe TUF cu --ferit (rețeta §4g); în plajă → gata",
  "tuf_v1": {
   "sume": "laborator-tuf/biblioteca/dgt-tm-2012/SUME.md",
   "unealta": "dgt_tm 0.1.0 = martorul (cmp)",
@@ -132,5 +132,22 @@
   "acte_raft": 1779,
   "cuv_raft": 4508787,
   "in_plaja_prezisa": true
+ },
+ "v31_fara_ferit": {
+  "unealta": "dgt_tm 0.3.1 = martorul (cmp)",
+  "TM8c_acte_restrictive": 21,
+  "TM8c_cuv": 47341,
+  "acte_raft": 1887,
+  "cuv_raft": 4928283,
+  "texte.jsonl_sha256": "63260a702aea08c0bc2bf90c9dafdfa6c1a5a84743fb64c00b34499ddf9159de",
+  "numaratori.json_sha256": "3e2c7513949e04ab621606c2f12be04a1480174514bfcebcb174b041136f02a2",
+  "proba_8": "28 / 30 (sămânța 2026123000)",
+  "cum": "MĂSURAT în sesiunea biblioteca, 30 dec 2026, pe arhivele aduse din nou (6 / 6 sume = SUME.md)"
+ },
+ "v31_asteptat_cu_ferit": {
+  "TM8c_acte_restrictive": 21,
+  "acte_raft": "1.755–1.762",
+  "cuv_raft": "4.465.000–4.470.000",
+  "cum": "SOCOTIT, scris înainte (rețeta §4g)"
  }
 }

@@ -3,7 +3,7 @@
 //! ```
 //! Fiecare dosar = o arhivă `Vol_2012_N.zip` desfăcută; fișierele `.tmx` în ordinea numelui. `--ferit`: `docs.jsonl` al
 //! raftului DGT-Acquis (paragrafele lui nu se mai iau, TM7). Ieșirea: `texte.jsonl`, `numaratori.json`. Cod 0; 1 la eroare.
-use dgt_tm::{alt_alfabet, cuvinte, de_scos, dezlipeste, din_utf16le, json, persoane, rand_iesire, segmente_ro, tabel, virgula, Numar};
+use dgt_tm::{alt_alfabet, cuvinte, de_scos, dezlipeste, din_utf16le, json, persoane, rand_iesire, restrictive_cu_lista, segmente_ro, tabel, virgula, Numar};
 use std::collections::HashSet;
 use std::io::{BufRead, BufReader, BufWriter, Write};
 
@@ -64,6 +64,11 @@ fn main() {
             if persoane(&segs).is_some() {
                 n.adauga("TM8_acte_persoane", 1);
                 n.adauga("TM8_cuv", w);
+                continue;
+            }
+            if restrictive_cu_lista(&segs) {
+                n.adauga("TM8c_acte_restrictive", 1);
+                n.adauga("TM8c_cuv", w);
                 continue;
             }
             // TM4, TM11, TM10 pe segment; apoi TM7, TM12 și TM5. `inainte` = cuvintele după TM4/TM10/TM11 (TM9 le compară).

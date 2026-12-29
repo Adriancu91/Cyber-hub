@@ -100,6 +100,16 @@ def persoane(segs):
     return None
 
 
+# TM8c (0.3.1, Î75 (1) = (a)): actul de „măsuri restrictive” cu o listă de persoane iese întreg (RETETA.md §4g).
+TIPARE_RESTRICTIVE = ["măsuri restrictive", "măsurilor restrictive"]
+TIPARE_LISTA = ["lista persoanelor", "pe lista"]
+
+
+def restrictive_cu_lista(segs):
+    c = mici("\n".join(segs))
+    return any(p in c for p in TIPARE_RESTRICTIVE) and any(p in c for p in TIPARE_LISTA)
+
+
 # TM10 / TM11 (0.3.0, RETETA.md §4d): celula de tabel; alt alfabet (peste 30 % din litere după U+024F).
 FIN = (".", ";", ":", "?", "!", ",", "\u201d", '"')
 
@@ -142,7 +152,7 @@ def main():
                 ferit.add(p.strip(ALB).translate(SED))
     os.makedirs(ies, exist_ok=True)
     n = {"acte": 0, "acte_cu_ro": 0, "seg_ro": 0, "cuv_ro": 0, "TM3_acte_indreptare": 0, "TM3_cuv": 0,
-         "TM8_acte_persoane": 0, "TM8_cuv": 0, "TM4_seg": 0, "TM11_seg_alfabet": 0, "TM11_cuv": 0, "TM10_seg_tabel": 0,
+         "TM8_acte_persoane": 0, "TM8_cuv": 0, "TM8c_acte_restrictive": 0, "TM8c_cuv": 0, "TM4_seg": 0, "TM11_seg_alfabet": 0, "TM11_cuv": 0, "TM10_seg_tabel": 0,
          "TM10_cuv": 0, "TM7_seg_ferite": 0, "TM7_cuv": 0, "TM12_spatii": 0, "TM5_seg_dubluri": 0, "TM5_cuv": 0, "TM9_acte_schelet": 0, "TM9_cuv": 0,
          "TM6_acte_scurte": 0, "TM6_cuv": 0, "acte_raft": 0, "cuv_raft": 0}
     vazute = set()
@@ -165,6 +175,9 @@ def main():
                     continue
                 if persoane(segs):
                     n["TM8_acte_persoane"] += 1; n["TM8_cuv"] += w
+                    continue
+                if restrictive_cu_lista(segs):
+                    n["TM8c_acte_restrictive"] += 1; n["TM8c_cuv"] += w
                     continue
                 bune, aici, inainte = [], set(), 0
                 for s in segs:

@@ -221,14 +221,27 @@ pub fn persoane(segs: &[String]) -> Option<&'static str> {
     TIPARE_NUMIRE.iter().find(|p| t.contains(**p)).copied()
 }
 
+/// TM8c (0.3.1; Î75 (1) = (a), nota centrului din 29 dec 21:35): actul de „măsuri restrictive” care vorbește de o listă de
+/// persoane iese întreg (listele de sancțiuni sunt acuzații despre oameni). Tiparele, căutate în tot actul (litere mici, după
+/// TM2), sunt chiar cele ale căutării care a găsit cele 19 acte după proba 7 (`RETETA.md` §4e, §4g).
+pub const TIPARE_RESTRICTIVE: [&str; 2] = ["măsuri restrictive", "măsurilor restrictive"];
+pub const TIPARE_LISTA: [&str; 2] = ["lista persoanelor", "pe lista"];
+
+/// TM8c: `true` = actul iese întreg.
+pub fn restrictive_cu_lista(segs: &[String]) -> bool {
+    let c = mici(&segs.join("\n"));
+    TIPARE_RESTRICTIVE.iter().any(|p| c.contains(p)) && TIPARE_LISTA.iter().any(|p| c.contains(p))
+}
+
 /// Numărătorile, în ordinea din `numaratori.json`.
 #[derive(Default, Debug, Clone, PartialEq)]
 pub struct Numar {
-    pub v: [u64; 24],
+    pub v: [u64; 26],
 }
 
-pub const CHEI: [&str; 24] = [
-    "acte", "acte_cu_ro", "seg_ro", "cuv_ro", "TM3_acte_indreptare", "TM3_cuv", "TM8_acte_persoane", "TM8_cuv", "TM4_seg",
+pub const CHEI: [&str; 26] = [
+    "acte", "acte_cu_ro", "seg_ro", "cuv_ro", "TM3_acte_indreptare", "TM3_cuv", "TM8_acte_persoane", "TM8_cuv", "TM8c_acte_restrictive",
+    "TM8c_cuv", "TM4_seg",
     "TM11_seg_alfabet", "TM11_cuv", "TM10_seg_tabel", "TM10_cuv", "TM7_seg_ferite", "TM7_cuv", "TM12_spatii", "TM5_seg_dubluri", "TM5_cuv",
     "TM9_acte_schelet", "TM9_cuv", "TM6_acte_scurte", "TM6_cuv", "acte_raft", "cuv_raft",
 ];

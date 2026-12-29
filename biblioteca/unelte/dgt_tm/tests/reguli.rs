@@ -56,7 +56,7 @@ fn persoane_tm8() {
     assert_eq!(persoane(&r2), None);
     let mut n = Numar::default();
     n.adauga("TM8_cuv", 3);
-    assert!(n.json().contains("\"TM3_cuv\": 0, \"TM8_acte_persoane\": 0, \"TM8_cuv\": 3, \"TM4_seg\""));
+    assert!(n.json().contains("\"TM3_cuv\": 0, \"TM8_acte_persoane\": 0, \"TM8_cuv\": 3, \"TM8c_acte_restrictive\": 0, \"TM8c_cuv\": 0, \"TM4_seg\""));
 }
 
 fn alloc_s(i: usize) -> String {
@@ -83,4 +83,17 @@ fn jo_si_lipiri_tm4_tm12() {
     assert_eq!(dezlipeste("awot,ref și P1,măsurat; 2,4-D"), (String::from("awot,ref și P1,măsurat; 2,4-D"), 0));
     assert_eq!(dezlipeste("deja , având în vedere"), (String::from("deja , având în vedere"), 0));
     assert_eq!(dezlipeste("acord [2].Articolul 2 și [3].5 și 1.Ab"), (String::from("acord [2]. Articolul 2 și [3].5 și 1.Ab"), 1));
+}
+
+#[test]
+fn tm8c_restrictive_cu_lista() {
+    // fragmente inventate (0.3.1, Î75 (1) = (a))
+    let s = |v: &[&str]| v.iter().map(|x| String::from(*x)).collect::<Vec<String>>();
+    assert!(restrictive_cu_lista(&s(&["Regulament privind Măsuri Restrictive împotriva unei țări", "Se modifică lista persoanelor din anexă."])));
+    assert!(restrictive_cu_lista(&s(&["Decizie de modificare a măsurilor restrictive", "Persoanele puse pe lista din anexa II."])));
+    // fără listă de persoane, sau fără măsuri restrictive: rămâne
+    assert!(!restrictive_cu_lista(&s(&["Regulament privind măsuri restrictive", "Se modifică criteriile din anexă."])));
+    assert!(!restrictive_cu_lista(&s(&["Regulament privind etichetarea", "Produsele de pe lista din anexă."])));
+    // „pe listă” (cu diacritice) nu e în tiparele aprobate: rămâne (vezi RETETA.md §4g)
+    assert!(!restrictive_cu_lista(&s(&["Regulament privind măsuri restrictive", "criteriile de includere pe listă"])));
 }

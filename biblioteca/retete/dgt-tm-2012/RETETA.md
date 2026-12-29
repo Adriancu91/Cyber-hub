@@ -1,7 +1,7 @@
 # Rețeta `dgt-tm-2012` — DGT-TM, ediția 2013 (actele UE din 2012, traducerea oficială în română) v3 — RERULAREA §4 CU `dgt_tm` 0.3.0 (TM8 mai larg, TM9–TM12)
 **v3 (tura a patruzeci și una, 29 dec 2026, ~00:50):** sumele v2 ale Laboratorului (M-82, 28 dec 20:57; 2.362 de acte, 4.902.779
 de cuvinte) sunt bune, dar proba mea pe arhivele **nevăzute** 2, 3, 5, 6 a dat **20 / 30** (§4e) → reguli noi de curățare
-(TM9–TM12, §4d), TM8 lărgit după o listă de sancțiuni scăpată, unealta 0.3.0; proba 7 pe toată ieșirea = **28 / 30**, date
+(TM9–TM12, §4d), TM8 lărgit după o listă de sancțiuni scăpată, unealta 0.3.0 (**0.3.1 cu TM8c, §4g — de rulat acum**); proba 7 pe toată ieșirea = **28 / 30**, date
 despre oameni obișnuiți 0. **De rulat acum: doar §4 din nou** (fără descărcare), ieșirea în `$D/tm3`; verificarea: §4f.
 (v2: proba pe ieșirea v1 a găsit liste de sancțiuni → TM8, §4a–§4c.)
 
@@ -160,3 +160,41 @@ sha256sum $D/tm3/*
 „Gata” după sume: punctul 8 (centrul semnează în `GATA-PENTRU-KRONOS.md`).
 **Sumele v3 (Laboratorul, 29 dec 02:45): 6 / 6 = tabelul; `tm3` Rust = martorul; 1.779 de acte, 4.508.787 de cuvinte — în plaja
 prezisă** (`laborator-tuf/biblioteca/dgt-tm-2012/SUME.md`; fișa `rafturi/legi.md` §14c). Rămâne Î75.
+
+## 4g. TM8c (`dgt_tm` 0.3.1 = martorul, la octet; Î75 (1) = (a), nota centrului din 29 dec 21:35; tura a patruzeci și șaptea, 30 dec)
+- **Regula:** după TM8, un act iese întreg dacă textul lui (litere mici, după TM2) are „măsuri restrictive” sau „măsurilor
+  restrictive” **și** „lista persoanelor” sau „pe lista” — chiar tiparele căutării care a găsit cele 19 acte după proba 7
+  (refăcută azi pe ieșirea 0.3.0: **19 acte, 41.024 de cuvinte**, aceleași cifre, MĂSURAT). „pe listă” (cu diacritice) nu e
+  în tipare: ar mai lua un act de 239 de cuvinte (32012R0708, criteriile de includere pe listă, fără nume — citit), care rămâne.
+- **Pe toate 6 arhivele, fără `--ferit` (MĂSURAT aici, arhivele aduse din nou azi, 6 / 6 sume = `SUME.md`):** TM8c scoate
+  **21 de acte** (47.341 de cuvinte numărate înainte de celelalte reguli) — cele 19 + unul care era deja schelet TM9 + unul
+  (32012D0723, măsuri restrictive „împotriva anumitor persoane”) al cărui „pe lista” stătea într-o celulă scoasă de TM10.
+  Raftul: **1.887 de acte, 4.928.283 de cuvinte** (față de 1.907 / 4.969.497: −20 de acte, −41.413 de cuvinte în actele
+  ieșite, +199 în 23 de acte unde TM5 nu mai vede dublurile din actele scoase). TM3, TM8, TM11, TM12 la fel ca 0.3.0.
+- **Proba 8** (0.3.1, toate 6, fără `--ferit`, 30 de acte, câte 4 segmente de la un loc întâmplător, sămânța 2026123000):
+  **28 / 30 curate**; 1 lipire „[2]. Articolul 2” la capăt de segment; 1 listă de adrese de firme în engleză (un act antidumping).
+  Oameni obișnuiți 0, altă limbă 0 (în afara adresei), traducere automată 0, dubluri 0. Căutarea prin program după probă: niciun
+  „alias”; „lista persoanelor” în 4 acte — 2 decizii de scoatere de pe lista de terorism fără niciun nume rămas (citite), 2 despre
+  liste de firme (substanțe chimice, biocide); „data nașterii” în 2 (animale; un formular cu exemplu de rubrică).
+- **Ce trebuie să iasă** (MĂSURAT aici cu 0.3.1, fără `--ferit`):
+| intrarea | `texte.jsonl` | `numaratori.json` |
+|---|---|---|
+| Vol_2012_1 singur | `9dd1306f5058410b29d3a8d73fd1447b2fc5bc00e667446493a511485b820e59` (= 0.3.0) | `cb8b2e6620d5449c010371a94cbf587987b9cf9cf73865e56c3465eb2e53ce06` |
+| Vol_2012_1 + 4 | `e4e51560bab4ca57c363740533ebd0ac74633ba651cf593e084a1b6aeefaa630` | `314b3a6ba367a07d807f9c01776bf93ccd2017c1338858b9a4f21c96ab17fd51` |
+| toate 6 | `63260a702aea08c0bc2bf90c9dafdfa6c1a5a84743fb64c00b34499ddf9159de` | `3e2c7513949e04ab621606c2f12be04a1480174514bfcebcb174b041136f02a2` |
+  Rust = martorul la octet pe toate 6 (`cmp`, MĂSURAT; martorul ~27 s). `numaratori.json` are două chei noi, după `TM8_cuv`:
+  `TM8c_acte_restrictive`, `TM8c_cuv`.
+- **Predicția cu `--ferit` (raftul), scrisă înainte:** TM3, TM8, **TM8c = 21 / 47.341** exact (vin înainte de TM7); `acte_raft`
+  **1.755–1.762**, `cuv_raft` **4.465.000–4.470.000** (SOCOTIT: 1.779 − ~20 și 4.508.787 − ~41.200, cu câteva sute de cuvinte de
+  la TM5 / TM9). În afara plajei → nu schimb regula; scriu de ce. Dacă e în plajă: raftul e „gata” (centrul, 29 dec 21:35).
+```sh
+cd $H/biblioteca/unelte/dgt_tm && cargo test --release --offline          # 6 teste verzi
+./target/release/dgt_tm $D/v31-1 $D/Vol_2012_1;  ./target/release/dgt_tm $D/v31-14 $D/Vol_2012_1 $D/Vol_2012_4
+./target/release/dgt_tm $D/v31-6 $D/Vol_2012_1 … $D/Vol_2012_6;  sha256sum $D/v31-1/* $D/v31-14/* $D/v31-6/*   # = tabelul
+./target/release/dgt_tm $D/tm31 --ferit $F $D/Vol_2012_1 … $D/Vol_2012_6                 # raftul
+python3 -I $H/biblioteca/retete/dgt-tm-2012/martor/tm_martor.py $D/tm31-martor --ferit $F $D/Vol_2012_1 … $D/Vol_2012_6
+cmp $D/tm31/texte.jsonl $D/tm31-martor/texte.jsonl && cmp $D/tm31/numaratori.json $D/tm31-martor/numaratori.json
+sha256sum $D/tm31/*
+```
+  ~15 s (+ ~30 s martorul). În hub: `tm31/numaratori.json` (ca `laborator-tuf/biblioteca/dgt-tm-2012/tm31.numaratori.json`) și sumele.
+

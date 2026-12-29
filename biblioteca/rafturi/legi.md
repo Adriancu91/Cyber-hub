@@ -368,3 +368,11 @@ Hotărârile centrului din 27 dec 11:39 (Î57 și Î58, „(a) la toate”), în
   segmentele TM4 (trimiteri la Jurnalul Oficial), pe care unealta le scoate fără să le numere cuvintele (DEDUS, nu MĂSURAT).
 - **Ce lipsește până la „gata”:** doar Î75 (TM8c: cele 19 acte de „măsuri restrictive”, 41.024 de cuvinte; recomand să iasă
   — ar fi o rerulare de ~15 s cu 0.3.1) și semnătura centrului (punctul 8). Corecturi de mână: 0.
+
+### 14d. v3.1 = `dgt_tm` 0.3.1 cu TM8c (Î75 (1) = (a); tura a patruzeci și șaptea, 30 dec 2026, ~01:00)
+- **TM8c** (rețeta §4g): actul cu „măsuri restrictive” și „lista persoanelor” / „pe lista” iese întreg; tiparele = căutarea care
+  găsise cele 19 acte (refăcută azi: 19 / 41.024, MĂSURAT). Pe arhive (fără `--ferit`): 21 de acte la TM8c, raftul **1.887 de acte,
+  4.928.283 de cuvinte** (−20 de acte față de 0.3.0; MĂSURAT); Rust = martorul la octet; 6 teste.
+- **Proba 8: 28 / 30** (sămânța 2026123000; 1 lipire, 1 adrese de firme în engleză; oameni obișnuiți 0, traducere automată 0).
+- **Corecturi de mână:** 0. **Ce lipsește:** rularea Laboratorului cu `--ferit` (rețeta §4g, predicția 4.465.000–4.470.000 de
+  cuvinte, 1.755–1.762 de acte); în plajă → „gata” fără altă semnătură (centrul, 29 dec 21:35).

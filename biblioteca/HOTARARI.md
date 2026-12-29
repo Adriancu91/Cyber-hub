@@ -292,7 +292,7 @@ centrului:** dacă centrul spune altfel, se întorc (fiecare e scrisă ca să se
 ## 2026-12-29 21:35 și 2026-12-30 00:24 — Î75, Î77, semnătura; `prieteni-whatsapp` și familia „datele noastre” (trecute de tura a patruzeci și șaptea, 30 dec 2026, ~01:00)
 | # | ce s-a hotărât | ce urmează pentru mine |
 |---|---|---|
-| Î75 (1) | **(a)**: TM8c scoate întregi cele 19 acte de „măsuri restrictive” cu liste de persoane (−0,8 %); `dgt_tm` 0.3.1 cu probă nouă, Laboratorul rulează din nou; „gata” după sumele 0.3.1 (~4.467.763, SOCOTIT) fără altă semnătură, dacă ies în plaja scrisă înainte | `dgt_tm` 0.3.1 + proba (nefăcut încă) |
+| Î75 (1) | **(a)**: TM8c scoate întregi cele 19 acte de „măsuri restrictive” cu liste de persoane (−0,8 %); `dgt_tm` 0.3.1 cu probă nouă, Laboratorul rulează din nou; „gata” după sumele 0.3.1 (~4.467.763, SOCOTIT) fără altă semnătură, dacă ies în plaja scrisă înainte | **făcut:** `dgt_tm` 0.3.1 (TM8c; 21 de acte pe arhive, 19 + 2 de același fel), proba 8 = 28 / 30, rețeta §4g; aștept Laboratorul |
 | Î75 (2) | raft separat lângă DGT-Acquis, eticheta anului 2012: da; căutarea de 5 minute a tiparelor noi în `ue/docs.jsonl`: da, doar numărătoare | Laboratorul (M-85 (2)); hotărâm după cifră |
 | Î77 (1) | licența CURIA recitită de centru (29 dec 21:35): reproducere permisă cu sursa numită, fără denaturare, cu modificările arătate; nimic despre comercial sau extragere automată | manifestul numește sursa și felurile de modificări, cu numărătorile |
 | Î77 (2)(3)(4) | (a) inițialele rămân; (a) datele goale rămân, numărate; (b) `robots.txt` citit de Laborator de pe TUF, un CELEX oprit → `oprite.txt` și rulare din nou | aștept citirea Laboratorului (M-85 (1)) |

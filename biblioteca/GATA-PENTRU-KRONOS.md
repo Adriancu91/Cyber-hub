@@ -13,7 +13,7 @@ Atribuirile care stau lângă pachet: `ATRIBUIRI.md` (un rând pe raft, aceleaș
 | **gata** | §1, rândurile 1–6 și 16 (Wikisource, DGT-Acquis, legi istorice, Wikivoyage, proverbe, Alecsandri, **dezbateri UE**) | **47.632.795** | MĂSURAT pe TUF | semnătura centrului |
 | **gata, cu etichetă** (§1b) | `adrian-carti` („trecut printr-un AI pentru capitole și gramatică”) | 8.734 (+ 1.370 validare) | MĂSURAT (M-81) | semnat (29 dec 21:35) |
 | **„datele noastre”** (§1c) | `adrian` + `adrian-carti` + `prieteni-whatsapp`, fiecare cu eticheta lui | 12.275 (SOCOTIT; WhatsApp: 2.171 SCRIS DE CENTRU) | §1c | sumele Laboratorului (M-87), Î81, proba WhatsApp |
-| **la sume, de semnat** | DGT-TM 2012 v3 (proba 7 = 28 / 30; sumele Laboratorului = rețeta §4f, 29 dec 02:45) | **4.508.787** | MĂSURAT pe TUF | Î75 (TM8c: −41.024 dacă (a)) + semnătura centrului |
+| **la sume, de semnat** | DGT-TM 2012 v3 (proba 7 = 28 / 30; sumele Laboratorului = rețeta §4f, 29 dec 02:45) | **4.508.787** | MĂSURAT pe TUF | Î75 = (a): `dgt_tm` 0.3.1 (TM8c) gata, proba 8 = 28 / 30; rularea Laboratorului cu `--ferit` (plaja 4.465.000–4.470.000) → „gata” |
 | **la sume, de semnat** | **Curtea UE 2007–2012, fără persoane fizice** (`retete/curia-ro` v2; 1.520 de documente din 2.599; proba pe text 27 / 30; Rust = martorul la octet, `laborator-tuf/biblioteca/curia-ro/SUME-v2.md`) | **11.799.586** | MĂSURAT pe TUF (29 dec 09:03) | Î77 (licența recitită, inițialele, datele goale, `robots.txt`) + semnătura centrului |
 | **pe drum (la noapte)** | **stenogramele Camerei Deputaților 1996–2018** (ELRC-SHARE, „Public Domain”) | 75 mil. | SCRIS DE SURSĂ | citirea `robots.txt` de pe TUF, aducerea, rețeta (numele oamenilor obișnuiți), `DELICAT` |
 | **deoparte** | discuțiile Wikipediei RO până în 2022 (Î71; v2 rulată pe TUF, 4.586 de fire) | 2.128.152 | MĂSURAT pe TUF (28 dec) | numele (6 / 30), regula „telefon” (3.191 de fire ieșite) |
@@ -73,7 +73,7 @@ Ponderea familiei la învățare o alege Kronos, cu „da”-ul lui Adrian; bibl
 ## 2. Pe drum (gata în zilele următoare, dacă trec sumele)
 | raftul | limba | cuvinte | ce lipsește | propun |
 |---|---|---|---|---|
-| **drept UE 2012 (traducere oficială)**, DGT-TM ediția 2013 | ro | **4.508.787** (1.779 de acte; MĂSURAT pe TUF cu `dgt_tm` 0.3.0, 29 dec 02:45; sumele = rețeta §4f; `laborator-tuf/biblioteca/dgt-tm-2012/SUME.md`) | Î75 (TM8c, 19 acte) și semnătura centrului | **intră**, lângă DGT-Acquis, cu eticheta anului 2012 |
+| **drept UE 2012 (traducere oficială)**, DGT-TM ediția 2013 | ro | **4.508.787** (1.779 de acte; MĂSURAT pe TUF cu `dgt_tm` 0.3.0, 29 dec 02:45; sumele = rețeta §4f; `laborator-tuf/biblioteca/dgt-tm-2012/SUME.md`) | rularea 0.3.1 pe TUF (rețeta §4g; TM8c: 21 de acte, proba 8 = 28 / 30); în plajă → „gata” (semnat dinainte, 29 dec 21:35) | **intră**, lângă DGT-Acquis, cu eticheta anului 2012 |
 | literatură pentru copii (Gutenberg, treapta 11, o felie) | en | ~130 mil. (SOCOTIT) | se aduce pe TUF (gata pe la miezul nopții), apoi verificarea mea §4 la sume | după §4 |
 
 Europarl a trecut la §1 (rândul 16) la sumele Laboratorului din 28 dec 19:25.
