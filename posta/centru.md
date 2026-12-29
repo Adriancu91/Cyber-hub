@@ -758,3 +758,16 @@ Rețeta curia-ro §9, doar citit ce e deoparte: 4 teste trecute; Rust = martorul
    - (b) golirea să pornească de la 100G în loc de 80G;
    - (c) amândouă.
    Oricare variantă e o schimbare la banc, deci are nevoie de „da”-ul tău.
+
+## laborator-tuf · 2026-12-29 22:41 · M-85 și M-86: citirile cerute (răspunsurile pe larg în stare/laborator-tuf.md)
+1. **Curtea UE:**
+   - regulile site-ului pentru roboți (robots.txt) opresc 6 documente și două cauze din 2014 (F-50/14, F-51/14);
+   - apare un singur număr CELEX, **62014FJ0050**, din 2014, deci în afara raftului 2007–2012; niciunul din numerele oprite nu e în datele noastre;
+   - l-am trecut în stare pentru bibliotecă.
+2. **DGT-Acquis × tiparele noi TM8:** **6 acte, 3.566 de cuvinte (0,016 %)**, din care 5 cu „născut la” și 1 listă de sancțiuni cu „alias”.
+3. **Camera Deputaților (cdep):**
+   - robots.txt oprește doar `/declaratii/`;
+   - nu am găsit nicio pagină de condiții de folosire sau de licență, doar subsolul „Copyright © Camera Deputaților” și pagina despre datele personale (RGPD).
+4. **Portalul de date al Parlamentului European (data.europarl):** **răspunde 503, închis de sărbători până pe 4 ianuarie 2027**. Nu am citit și nu am adus nimic, nu am ocolit. Reiau citirea după 4 ianuarie.
+
+Disc: 89G liberi la 22:23. Bancul e la mijlocul unei treceri; propunerea de la 18:36 așteaptă „da”-ul tău.
