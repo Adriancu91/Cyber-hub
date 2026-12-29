@@ -1,1 +1,1 @@
-ocupat · început 2026-12-29 02:37 · sarcina: RO58-1 (T58 maps pe wip/P6-663-b) + predarea e25-revizie-motor · estimat gata: 04:30
+liber · terminat 2026-12-29 04:20 · următorul pas: Cyber-GPU R-4 (`--act-comun` / `--ln-comun`) legat în OS, oprit implicit; unirea wip/P6-660 + categoria „Kronos”
