@@ -1,0 +1,24 @@
+1. Formula fata de rapoarte (trebuie la octet):
+   12 x 768 (noaptea veche)              1949 lansari  9 parti:   93840 o. (raport   93840) LA OCTET
+   12 x 768                              1953 lansari  9 parti:   94032 o. (raport   94032) LA OCTET
+   12 x 768                              1964 lansari  9 parti:   94560 o. (raport   94560) LA OCTET
+   16 x 768 6x4 bucati (PF-4 r.1)        2573 lansari 12 parti:  123888 o. (raport  123888) LA OCTET
+   16 x 768 6x4 simboluri (PF-4 r.2)     2577 lansari 12 parti:  124080 o. (raport  124080) LA OCTET
+   24 x 768 3x8 bucati (proba-24)        7633 lansari 31 parti:  367376 o. (raport  367376) LA OCTET
+
+2. Proba-24 reluata, randul 1 (bucati), zona de 1 MiB:
+   need = 367376 o.; 2 x need = 734752 o.; rezerva = 681200 o.; fara '(bucata pasului urmator asteapta locul)'
+
+3. Randul 2 (dupa trecere, pe simboluri) - PROBABIL: la 16 x 768 6 x 4 simbolurile au +4 lansari
+   fata de bucati (2577 - 2573, MASURAT); presupun +1 pe micro-lot => +8 la 3 x 8; banda 0...+16:
+   7633 lansari in 31 parti: 367376 o., 2 x = 734752, rezerva in 1 MiB 681200, in 128 KiB -236304
+   7633 lansari in 32 parti: 367408 o., 2 x = 734816, rezerva in 1 MiB 681168, in 128 KiB -236336
+   7641 lansari in 31 parti: 367760 o., 2 x = 735520, rezerva in 1 MiB 680816, in 128 KiB -236688
+   7641 lansari in 32 parti: 367792 o., 2 x = 735584, rezerva in 1 MiB 680784, in 128 KiB -236720
+   7649 lansari in 31 parti: 368144 o., 2 x = 736288, rezerva in 1 MiB 680432, in 128 KiB -237072
+   7649 lansari in 32 parti: 368176 o., 2 x = 736352, rezerva in 1 MiB 680400, in 128 KiB -237104
+
+4. Pana unde tine 1 MiB (un pas intreg; 31-45 de parti):
+   cu 31 parti: cel mult 21824 lansari pe pas
+   cu 45 parti: cel mult 21815 lansari pe pas
+   cu 90 parti: cel mult 21785 lansari pe pas
