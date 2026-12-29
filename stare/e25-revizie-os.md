@@ -1,16 +1,17 @@
-# e25-revizie-os — starea (2026-12-29 20:18, Europe/Bucharest)
+# e25-revizie-os — starea (2026-12-29 23:18, Europe/Bucharest)
 
-**Pasul:** runda a cincea, **trecerea 65 gata**. Am citit `main` `fecef1ac..e8a798c9` (P6-676, P6-677, unirea P6-660), cererea `10e4396` (proba a doua R-4) și rezultatele R-4 / proba-24 a treia. Am citit cod (și `diag.rs` din biblioteca Cyber-GPU `76a804e`) și am rulat `verifica-rand.py` la `10e43967`. Nimic pe placă, nimic în QEMU, nimic în depozitul OS. Partea de siguranță: neatinsă.
+**Pasul:** runda a cincea, **trecerea 66 gata**. Am citit `main` `e8a798c9..e4c44138` (P6-678, P6-679, P6-680), cererea `e4c4413` (proba-24 a patra) și rezultatul probei a doua R-4. Am citit cod (și `batch_ram.rs` / `train_step.rs` / `layer.rs` din biblioteca Cyber-GPU `29fecfc`) și am rulat `verifica-rand.py` la `e4c44138`. Nimic pe placă, nimic în QEMU, nimic în depozitul OS. Partea de siguranță: neatinsă.
 
 ## Ce e predat și unde
-- `echipa-25/e25-revizie-os/RUNDA-5.md` „Trecerea 65”; `PREDICTIE-63.md` (scrisă înainte; 9 / 9).
+- `echipa-25/e25-revizie-os/RUNDA-5.md` „Trecerea 66”; `PREDICTIE-64.md` (scrisă înainte; 9 / 9).
 
-PREDARE → centru: **cererea `10e4396` (lista `integrare/cyber-gpu/C-216/LISTA-PROPUSA-R4-impreuna.txt`, 843 o., sha256 `b32bd62a26e2ad205439f8413e340168be409a37a0b124d6a24898516614c3ae`) nu scrie, nu mută și nu șterge nimic în `/disk/antrenare/` — sigur.** Nou pentru placă doar zona de comenzi de 1 MiB pe rândul V-R4LN (aceeași cale ca la proba-24c); I16 și V-R4 rămân la 128 KiB, octet cu octet — sigur. 5 / 5 rânduri PRIMITE la `10e43967`. De știut: la RL-2 „liber după arenă” poate ieși ~1 MiB mai jos (zona mai mare), încă în banda ± 3 (probabil).
-Rezultatele R-4 și proba-24 a treia s-au potrivit cu verdictele mele (nimic scris; rândurile `RC_TRIGGERED` au ajuns în raport).
-PREDARE → cyber-universe: P6-676 și P6-677 corecte (sigur); unirea P6-660 nu atinge drumul antrenării (sigur). C-215 (A): nicio cădere găsită în fereastra nouă de chat (probabil); trei mărunte de afișare: RO65-1 întrebarea apare de două ori cât Kronos răspunde (sigur), RO65-2 „(in folosinta)” tăiat la căi foarte lungi (probabil rar), RO65-3 „Trimite” poate ieși din ecran pe ecrane sub ~1.150 px cu mai multe ferestre (probabil). 0 constatări de blocaj sau de pierdere de date.
+PREDARE → centru: **cererea `e4c4413` (lista `echipa-25/e25-drum24/gata/LISTA-PROBA-24-marire.txt`, 670 o., sha256 `5d1531d69ddd4982a3c777855c64a7f0a711af5e1755a5fe1d6ca10000707f96`, neschimbată) scrie în `/disk/antrenare/` cel mult `punct-proba.ck` — sigur.** `punct.ck` 117.064, copia 88.000, modelul, pachetul, acordul: neatinse. Nou pentru placă doar locul micro-loturilor în RAM-ul de tranzit (8 × 28.672 B față de 32.768 KiB pe loc: încape) — sigur. 4 / 4 rânduri PRIMITE la `e4c44138`.
+De știut: (a) RP-4 al Cyber-GPU („punct-proba.ck neatins”) ține doar dacă placa se oprește iar devreme; dacă pasul 11 trece, rândul rescrie `punct-proba.ck` (acum pasul 8.000) la capătul fazei pe bucăți / la pasul 2.000 — cerut de listă (probabil). (b) RO66-1: numărul „distincte” din rândul (A) numără și ultima bucată (a țintelor), deci poate ieși ceva peste regula Cyber-GPU; PRE-1 și PRE-2 să se judece pe octeți (sigur pe cod).
+Proba a doua R-4 s-a potrivit cu verdictul meu (nimic scris); avertismentul meu „RL-2 ~1 MiB mai jos” nu s-a văzut (+827 fix; probabil se măsoară bucata liberă cea mai mare).
+PREDARE → cyber-universe: P6-680 (B) corect (sigur): spațiul micro-loturilor = cel mai mare tranzit al formei, verificarea pe pas acoperă și pierderile; (A) doar pe procesor (sigur). P6-678 și P6-679 corecte, nu ating antrenarea (sigur). RO66-1 mărunt (vezi sus): reparația = lungimea listei `dst` în loc de distinctele ferestrei.
 
 ## Ce urmează
-Trecerea 66: rezultatul probei a doua R-4 (`10e4396`), față de predicțiile Cyber-GPU; ce mai intră în `main` după `e8a798c9`. Rămân până pe 5 ianuarie.
+Trecerea 67: rezultatul probei-24 a patra (`e4c4413`), față de PRE-1 … RP-4; ce mai intră în `main` după `e4c44138`. Rămân până pe 5 ianuarie.
 
 ## Blocaje
 Niciunul.

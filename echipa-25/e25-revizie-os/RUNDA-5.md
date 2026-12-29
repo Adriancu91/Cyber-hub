@@ -1399,3 +1399,31 @@ Am citit cod (OS `10e43967` / `e8a798c9`; biblioteca Cyber-GPU `76a804e`: `gpu-c
 
 ### Primele, acum
 1. RO55-1 (probabil) · 2. RO55-2 (probabil) · restul ca în trecerea 59; RO65-1 … RO65-3 sunt mărunte, sub ele.
+
+## Trecerea 66 (2026-12-29 23:13–23:25) — `main` `e8a798c9..e4c44138` (P6-678, P6-679, P6-680), cererea `e4c4413` (proba-24 a patra) și rezultatul probei a doua R-4
+Am citit cod (OS `e4c44138`; biblioteca Cyber-GPU `29fecfc`: `batch_ram.rs` `staging_len_max` / `staged`, `train_step.rs` `batch_uploads`, `gpu-compute/layer.rs` `EmbSegments`), am rulat `tools/verifica-rand.py` la `e4c44138` pe rândurile listei și am recitit lista la octet. Nimic în QEMU, nimic pe placă, nimic în depozitul OS. Predicția: `PREDICTIE-64.md`, scrisă înainte. Partea de siguranță: neatinsă.
+
+### Ce a intrat în `main`
+- **P6-680 (B), spațiul micro-loturilor în RAM-ul de tranzit: corect, sigur.** `a_stage` = cel mai mare tranzit al formei (`staging_len_max`, rotunjit la 4 KiB), nu al primului lot (`gpu_i14.rs` r. 19556–19563). Tranzitul unui lot pe simboluri = intrări + ținte + `rows` (lungimi fixe) + `off` / `dst` (un rând pe simbol distinct): crește doar cu numărul de distincte, deci cel mai lung e cu toate distincte, până la vocabular — exact lotul pe care îl face `staging_len_max` (la fel pe bucăți: doar bucățile de intrare intră în liste). Zona pierderilor e în tranzit (`staged`, copiile înapoi la coadă), deci verificarea `staging.len() > a_stage` (r. 19951 ultimul micro-lot, r. 19982 ceilalți) acoperă și pierderile. Verificarea pică înaintea oricărei trimiteri a pasului (scrie doar în RAM-ul de tranzit al procesorului) — „nimic trimis pentru pas”, sigur; cu `staging_len_max` corect nu poate pica (e o plasă).
+- **P6-680 (A), socoteala pe procesor: nimic trimis, nimic scris pe disc — sigur.** Citește loturile pașilor 1–12 (`data.micro` / `data.get` sunt citiri după indice, fără stare care să schimbe loturile antrenării) și face tranzitul lor pe procesor. **De știut (mărunt, sigur pe cod):** citirile se adună la numărătoarea citirilor de loturi (`citiri()`, `antrenare_mini.rs` r. 321), cu 12 × 8 = 96 în plus la proba-24.
+- **RO66-1 (mărunt, sigur pe cod): numărul „distincte” din rândul (A) nu e cel al Cyber-GPU.** Pe bucăți, OS-ul numără distinctele pe toată fereastra (`xj` = ferestrele, cu ultima bucată, a țintelor), iar regula Cyber-GPU (PRE-2: „705…767”, pragul 769, testul `calc_c216_proba24_lansarea.rs` r. 360) numără doar bucățile de intrare. Numărul din raport poate ieși ceva mai mare (cel mult cu numărul simbolurilor din ultimele bucăți: lot 3 × mărimea bucății). **Ce citește centrul:** PRE-1 se hotărăște pe octeți (`capatul pierderilor` față de 20.480), nu pe număr, deci rămâne bun; PRE-2 să se judece pe tranzitul pasului 1 (20.480 B), nu pe „distincte”. Reparația în cuvinte: numărul să fie lungimea listei `dst` (sau distinctele fără ultima bucată a fiecărui text).
+- **P6-678 (categoria Kronos în meniu) și P6-679 (RO65-1 … RO65-3): corecte, nu ating drumul antrenării — sigur.** `git diff e8a798c9..e4c44138 -- kernel/src/drivers kernel/src/shell tools` = doar `gpu_i14.rs` (P6-680); în `main.rs` doar teste QEMU. RO65-1: rândul de scris gol cu `busy`; RO65-2: `tail` la `(right − left − 10) / 6 − 16` caractere (scăderea nu coboară sub zero la fereastra fixă de 960 px); RO65-3: `ui::place` ține fereastra întreagă pe ecran (cea mai mare decât ecranul pornește de la 0). „Modele Kronos” = `kronos --fereastra-modele`, cu test în `kronos-fereastra`.
+
+### Cererea `e4c4413` — proba-24 a patra (aceeași listă)
+- **(1) În `/disk/antrenare/` scrie cel mult `punct-proba.ck`, ca la `032deed` — sigur.** Diff-ul `e8a798c9..e4c44138` nu are nicio scriere, mutare sau ștergere de fișier (căutat pe `kernel/` și `tools/`); biblioteca `76a804e..29fecfc` doar adaugă. `punct.ck` 117.064, copia 88.000, modelul, pachetul și acordul: neatinse.
+- **De știut pentru RP-4 (probabil):** regula Cyber-GPU scrie „`punct.ck` / `punct-proba.ck` neatinse (95 %)”. Asta ține doar dacă placa se oprește iar devreme. Dacă pasul 11 trece (RP-1 DA), rândul ajunge la capătul fazei pe bucăți (`--trecere-proba 300`) și la pasul 2.000 (`--punct-513 2000`) și **rescrie `punct-proba.ck`** (acum pasul 8.000, `b384a116…`) — e scrierea pe care lista o cere, nu o greșeală. RP-4 să se citească „`punct.ck` neatins”; dacă cineva mai are nevoie de `punct-proba.ck` de acum, se pune deoparte întâi.
+- **(2) Nou pentru placă: doar locul micro-loturilor 1 … 6 în RAM-ul de tranzit — sigur.** Încape: 8 micro-loturi × 28.672 B = 229.376 B față de 32.768 KiB pe loc (rândul `fiecare loc cu jumatatea lui din bucata RAM pentru tranzit (32768 KiB)`, raportul `ciclu-auto-20261229-1813.txt`); ar pica abia peste 4 MiB pe micro-lot. Aceleași programe, aceleași copii.
+- **(3) Lista:** `echipa-25/e25-drum24/gata/LISTA-PROBA-24-marire.txt`, 670 o., sha256 `5d1531d69ddd4982a3c777855c64a7f0a711af5e1755a5fe1d6ca10000707f96` (recitită acum), neschimbată. La `e4c44138`: **4 / 4 rânduri PRIMITE** (`ceas` / `ore-max` sunt antetul).
+
+### Proba a doua R-4 (`cand-908d`), față de ce am spus
+- „Nimic în `/disk/antrenare/`” a ținut (`punct.ck` și `punct-proba.ck` neschimbate la ambele capete); V-R4LN pe zona de 1 MiB a mers 200 / 200, la bit.
+- **Avertismentul meu de la RL-2 („poate ieși ~1 MiB mai jos”) nu s-a văzut:** a ieșit fix +827. Probabil „liber după arenă” (`vram_free().0`, r. 19439) e bucata liberă cea mai mare, pe care zona de comenzi, pusă înaintea arenei, n-o micșorează. Nu am verificat a doua oară: probabil.
+
+### Constatări noi
+- Niciuna de blocaj sau de pierdere de date. Una măruntă de citire a raportului (RO66-1) și o precizare la RP-4.
+
+### Predicția 64
+1 DA · 2 DA · 3 DA · 4 DA (cu precizarea citirilor în plus) · 5 DA · 6 DA (4 / 4) · 7 DA · 8 DA · 9 DA (0) → 9 / 9.
+
+### Primele, acum
+1. RO55-1 (probabil) · 2. RO55-2 (probabil) · restul ca în trecerea 59; RO66-1 mărunt, sub ele.
