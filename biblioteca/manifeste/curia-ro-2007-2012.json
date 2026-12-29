@@ -1,0 +1,15 @@
+{
+  "sursa": "curia-ro-2007-2012",
+  "ce": "Curtea de Justitie a UE: hotarari si concluzii in romana, 2007-2012, fara persoane fizice printre parti (Î73 = (a)); fisierele (X)HTML de la Oficiul pentru Publicatii",
+  "adresa": "http://publications.europa.eu/resource/cellar/<id>/DOC_1 (lista: biblioteca/retete/curia-ro/alese-v1.tsv)",
+  "lista_sha256": "7c467f0fb9c0d6d1326051012f9c45953c0c093a3466d6ed885ce12ee4c77af7",
+  "licenta": "CURIA, pagina Drepturi de autor (curia.europa.eu/site/jcms/d2_5167/ro/drepturi-de-autor): reproducere cu sursa numita, fara denaturare, cu indicarea modificarilor",
+  "atribuire": "Sursa: Curtea de Justitie a Uniunii Europene, curia.europa.eu; text neautentic, modificat prin program: marcaj scos (regulile CC0-CC9 din biblioteca/retete/curia-ro/RETETA.md)",
+  "adus": "2026-12-28 20:55:49 - 2026-12-29 04:35:37 (ora Romaniei), Laboratorul, pe TUF",
+  "venite": 2599,
+  "esuate_404": 41,
+  "octeti": 159806752,
+  "sha256sums_sha256": "608e4b3293b7371ecdddc6fb53f43f94a996ee52d73fa88094f50397a13219a4",
+  "stare": "deoparte, nedesfacut; reteta de curatare v2 (curia_text 0.1.0) la Laborator",
+  "masurat_de": "Laborator (laborator-tuf/biblioteca/curia-ro/SUME.md)"
+}

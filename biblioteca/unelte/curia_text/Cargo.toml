@@ -1,0 +1,12 @@
+[package]
+name = "curia_text"
+version = "0.1.0"
+edition = "2021"
+description = "Textul hotararilor si concluziilor Curtii UE (HTML de la Oficiul pentru Publicatii) dupa regulile CC0-CC9, fara dependente"
+license = "MIT"
+publish = false
+
+[lib]
+path = "src/lib.rs"
+
+[dependencies]

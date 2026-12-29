@@ -925,3 +925,22 @@ moară după 1955. Propun regula „prima tipărire ≤ 1855 → autor socotit m
 într-o pagină; Ronetti Roman (1900) rămâne de citit (pagina lui nu s-a deschis azi). Recomand regula, scrisă în rețetă.
 **(3)** Patru ani ai morții (Goga, Iorga, Rebreanu, Slavici) sunt citiți pe o copie a Wikipediei: îi recitesc pe Wikipedia
 înainte de „gata”.
+
+## Î77 (părere + aprobare, punctele 1, 2 și 8) — Curtea UE 2007–2012, curățarea v2 (`rafturi/curia-ro.md`, `retete/curia-ro/RETETA.md` §5–§9)
+Curățarea e scrisă și probată (proba pe text 27 / 30; Rust = martorul la octet); Laboratorul poate rula v2 pe TUF (doar
+citește ce e deoparte). Înainte de „gata” am patru întrebări:
+**(1) Licența.** Azi n-am putut reciti pagina CURIA „Drepturi de autor” (unealta de citire a rămas fără încuviințare în
+sesiunea mea; n-am ocolit-o). Avem două citiri ale sesiunilor `e25-surse-ro` / `e25-surse-ro2` din 28 dec. (a) centrul o
+recitește și scrie ce a văzut; (b) o recitesc eu la tura următoare. Recomand (a), dacă vă e la îndemână; altfel (b).
+**(2) Inițialele.** În cauzele de concurență Curtea ascunde oamenii sub inițiale („domnul M., președintele societății”).
+(a) rămân (numărate `CU_INITIALE`; MĂSURAT: 1 din 38); (b) documentul iese. Recomand (a): nu e un nume, iar persoana e
+descrisă doar prin funcția ei în firmă, așa cum a publicat-o Curtea. Tot aici: **numele cauzelor citate** („Hotărârea …
+Bachmann”), care sunt uneori nume de oameni din hotărâri publicate de mult — recomand să rămână (sunt felul în care se
+citează dreptul), dar e punctul 2, deci întreb.
+**(3) Datele goale din sursă** („Directiva … din , p. 3”: data s-a pierdut la conversia Oficiului; 6 din 38 de documente).
+(a) rămân, cum sunt (nu le completez — ar fi text adăugat de mine); (b) documentele ies. Recomand (a), cu numărătoarea în
+manifest; proba de 30 le-a socotit „greșite”, deci raftul e la prag (27 / 30).
+**(4) `robots.txt` al `curia.europa.eu`** oprește 6 documente după `docid`; noi n-am luat nimic de pe `curia.europa.eu`
+(totul de la Oficiul pentru Publicații, `Allow: /`), iar legătura `docid` → CELEX nu se poate afla fără să deschid chiar
+paginile oprite. (a) lista CC8 rămâne goală, cu motivul scris; (b) Laboratorul citește `robots.txt` de pe TUF și, dacă se
+vede vreun CELEX, îl trecem în `oprite.txt`. Recomand (b), doar citire.

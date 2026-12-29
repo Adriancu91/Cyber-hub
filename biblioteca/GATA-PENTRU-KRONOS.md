@@ -13,7 +13,7 @@ Atribuirile care stau lângă pachet: `ATRIBUIRI.md` (un rând pe raft, aceleaș
 | **gata** | §1, rândurile 1–6 și 16 (Wikisource, DGT-Acquis, legi istorice, Wikivoyage, proverbe, Alecsandri, **dezbateri UE**) | **47.632.795** | MĂSURAT pe TUF | semnătura centrului |
 | **gata, cu etichetă** (§1b) | `adrian-carti` („trecut printr-un AI pentru capitole și gramatică”) | 8.734 (+ 1.370 validare) | MĂSURAT (M-81) | semnătura centrului |
 | **la sume, de semnat** | DGT-TM 2012 v3 (proba 7 = 28 / 30; sumele Laboratorului = rețeta §4f, 29 dec 02:45) | **4.508.787** | MĂSURAT pe TUF | Î75 (TM8c: −41.024 dacă (a)) + semnătura centrului |
-| **pe drum (la noapte)** | **Curtea UE 2007–2012, fără persoane fizice** (`retete/curia-ro`, 2.640 de documente, proba părților 30 / 30) | ~25 mil. (15–30) | SOCOTIT din 5 documente | aducerea (~7 h), apoi rețeta de curățare + proba pe text |
+| **pe drum** | **Curtea UE 2007–2012, fără persoane fizice** (`retete/curia-ro`; adus pe TUF 2.599 de documente; curățarea v2 la Laborator, proba pe text 27 / 30) | **~13 mil. (11–15)** | SOCOTIT din proba de 62 (înainte: ~25 mil. din 5) | rularea v2 pe TUF, Î77, semnătura centrului |
 | **pe drum (la noapte)** | **stenogramele Camerei Deputaților 1996–2018** (ELRC-SHARE, „Public Domain”) | 75 mil. | SCRIS DE SURSĂ | citirea `robots.txt` de pe TUF, aducerea, rețeta (numele oamenilor obișnuiți), `DELICAT` |
 | **deoparte** | discuțiile Wikipediei RO până în 2022 (Î71) | ~3,9 mil. | SOCOTIT | numele (6 / 30) |
 | **deoparte** | romanele ELTeC-rom (Î74; aducerea `retete/eltec-rom/ADUCERE.md`) | 4.456.581 | MĂSURAT pe copia mea | greșelile de citire (proba 2 = 16 / 30) |
@@ -79,11 +79,11 @@ Europarl a trecut la §1 (rândul 16) la sumele Laboratorului din 28 dec 19:25.
 | DGT-TM 2012, 6 arhive | 0,59 | adus (M-80); v2 rulat (M-82); rerularea v3 |
 | discuțiile Wikipediei RO | (1,04, adusă înainte de 18:06) | pe TUF, deoparte |
 | Wikisource EN (M-79, cerută de centru) | 3,45 (după centru; `e25-surse-en`: copia din 2021 are 2,84) | la Laborator, nedesfăcută |
-| Curtea UE 2007–2012 (`retete/curia-ro`, 2.640 de fișiere) | ~0,7 (SOCOTIT) | rețeta la Laborator (la noapte) |
+| Curtea UE 2007–2012 (`retete/curia-ro`, 2.599 de fișiere) | 0,16 (MĂSURAT de Laborator) | adus, deoparte; curățarea v2 la Laborator |
 | stenogramele Camerei 1996–2018 (CSV) | < 1 (SOCOTIT) | `retete/stenograme-ro/ADUCERE.md` |
 | ELTeC-rom (git) | 0,04 | `retete/eltec-rom/ADUCERE.md`, deoparte |
 | Wikipedia EN (M-79, doar dacă e loc) | 26 (după centru; copia din 2021: 19,3) | — |
-| **folosiți / ceruți** | **~5,9** (fără Wikipedia EN) · **~32** (cu ea) | din 40 |
+| **folosiți / ceruți** | **~5,4** (fără Wikipedia EN) · **~31,5** (cu ea; Curtea UE: 0,16 MĂSURAT în loc de 0,7 socotit) | din 40 |
 
 ## 3c. Peste 1 GB (C-216 (T) 3) — pentru întrebarea centrului către Adrian (engleza: amânată)
 | sursa | mărimea | cuvinte | cum | starea |
