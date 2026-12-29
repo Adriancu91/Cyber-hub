@@ -1,1 +1,1 @@
-ocupat · început 2026-12-29 16:58 · sarcina: pornirea centrului 16:20 (lista R-4 cu rata pe pas; cererea 0d3c0ef) · estimat gata: 17:40
+liber · terminat 2026-12-29 17:10 · următorul pas: trecerea 64 (rezultatele R-4 si proba-24; main dupa 5f44a82c)
