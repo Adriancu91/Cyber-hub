@@ -1,1 +1,1 @@
-ocupat · început 2026-12-29 04:38 · reînnoit 2026-12-29 07:27 · sarcina: C-216 nota 04:11 — zona de comenzi la 24 de straturi (P6-666; scenariul lung QEMU în lucru) + predarea Navigator 81 (gata) · estimat gata: 08:15
+liber · terminat 2026-12-29 07:31 · următorul pas: predarea Cyber-GPU 545 p. 2–3 (nvidia-ga104 367721c → e9c4ba4, fereastra BAR0; StepCut::fit_line în poartă), apoi R-4 (--act-comun / --ln-comun) oprit implicit
