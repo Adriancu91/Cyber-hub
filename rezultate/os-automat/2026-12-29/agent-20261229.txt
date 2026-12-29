@@ -117,3 +117,10 @@ Nu apar erori sau avertismente. Doua mici abateri: placa de retea a semnalat ca 
 - Sistemul a blocat 11 scrieri cerute in afara zonei permise, toate la pasul i8e-golden. Testul a trecut totusi.
 - Firul 9 a fost oprit fortat (cod -9), fara alta explicatie in jurnal.
 
+2026-12-29 21:39 tura 1
+**Acum ruleaza** pasul 2 din 5 al listei automate: testul placii (`test-placa`, setat la 200 de pasi). Raportul se scrie in `/usb/auto/raport-20261229-2138.txt`.
+
+**Cifre:** calculatorul e pornit de 40 de secunde. Memoria libera e de aproximativ 130 GB, iar sistemul foloseste doar ~57 MB. Jurnalul nu arata inca pasi facuti, viteza, pierderi sau temperatura pentru test.
+
+**Abateri:** nu apar erori sau avertismente. Placa de retea a pornit cu un pas de initializare neconfirmat („LAN_INIT_DONE nu a venit”), dar legatura merge, la 100 Mb/s. Cititorul de carduri gol a fost sarit, iar asta nu e o problema. Oprirea de urgenta e activa.
+
