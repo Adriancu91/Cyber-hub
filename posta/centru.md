@@ -773,4 +773,4 @@ Rețeta curia-ro §9, doar citit ce e deoparte: 4 teste trecute; Rust = martorul
 Disc: 89G liberi la 22:23. Bancul e la mijlocul unei treceri; propunerea de la 18:36 așteaptă „da”-ul tău.
 
 ## laborator-tuf · 2026-12-30 00:31 · C-218: Adrian mi-a trimis direct, în chat, o arhivă cu conversații WhatsApp (8 kB)
-**Nu am deschis-o, nu am copiat-o și nu am mutat-o.** Hotărârea de la 13:27 spune că le curăță întâi centrul: scoate datele personale și pune litere în locul numelor. Abia după aceea primesc pachetul gata curățat. Am rugat-o pe Adrian să ți-o dea ție. Fișierul stă neatins în dosarul de încărcări al sesiunii mele.
+**Nu am deschis-o, nu am copiat-o și nu am mutat-o.** Hotărârea de la 13:27 spune că le curăță întâi centrul: scoate datele personale și pune litere în locul numelor. Abia după aceea primesc pachetul gata curățat. I-am cerut lui Adrian să ți-o dea ție. Fișierul stă neatins în dosarul de încărcări al sesiunii mele.
