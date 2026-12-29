@@ -397,6 +397,10 @@ pub struct Vm {
     names: core::cell::RefCell<Vec<Option<((usize, usize), PropKey)>>>,
     /// Operand stacks and argument lists of finished frames, to be used again.
     spare: Vec<Vec<Value>>,
+    /// Emptied lists of places of property tables of dead objects, by capacity (1 ..= 8, then 9 ..= 64), for new
+    /// objects (part 297); `spare_props_n` = their places in all.
+    spare_props: Box<[Vec<PropStore>; 9]>,
+    spare_props_n: usize,
     /// Annex B.3.6: the objects with an [[IsHTMLDDA]] slot (falsy, typeof "undefined", == null): `document.all` of every
     /// page, and the one of the test262 host.
     pub htmldda: Vec<ObjId>,
@@ -570,6 +574,8 @@ impl Vm {
             local_zone: None,
             regexps: Vec::new(),
             spare: Vec::new(),
+            spare_props: Box::default(),
+            spare_props_n: 0,
             htmldda: Vec::new(),
             host_objects: BTreeMap::new(),
             jobs: alloc::collections::VecDeque::new(),
@@ -847,6 +853,40 @@ impl Vm {
         self.give_back(frame.args);
     }
 
+    /// An emptied list of at least `n` (1 ..= 64) places, left by a dead object (part 297).
+    #[inline]
+    fn spare_store(&mut self, n: usize) -> Option<PropStore> {
+        if self.spare_props_n == 0 || n == 0 {
+            return None;
+        }
+        let v = if n <= 8 {
+            match self.spare_props[n - 1..].iter_mut().find(|p| !p.is_empty()) {
+                Some(p) => p.pop(),
+                None => return None,
+            }
+        } else {
+            let big = &mut self.spare_props[8];
+            match big.last() {
+                Some(v) if v.capacity() >= n => big.pop(),
+                _ => return None,
+            }
+        }?;
+        self.spare_props_n -= v.capacity();
+        Some(v)
+    }
+
+    /// Gives the new object `o` a property table of `n` places, from a dead object's when there is one.
+    #[inline]
+    fn size_props(&mut self, o: ObjId, n: usize) {
+        let v = self.spare_store(n);
+        if let Some(obj) = self.obj_mut(o) {
+            match v {
+                Some(v) => obj.props.adopt(v),
+                None => obj.props.reserve(n),
+            }
+        }
+    }
+
     fn give_back(&mut self, mut v: Vec<Value>) {
         if v.capacity() > 0 && v.capacity() <= 256 && self.spare.len() < 256 {
             v.clear();
@@ -913,7 +953,10 @@ impl Vm {
         let p = self.intr.array_proto;
         let n = items.len();
         let mut arr = Object::new(p, Kind::Array(items));
-        arr.props.reserve(1);
+        match self.spare_store(1) {
+            Some(v) => arr.props.adopt(v),
+            None => arr.props.reserve(1),
+        }
         let a = self.alloc(arr);
         let k = self.k_length.clone();
         if let Some(o) = self.obj_mut(a) {
@@ -3403,6 +3446,7 @@ impl Vm {
 
     pub fn create_iter_result(&mut self, v: Value, done: bool) -> Value {
         let o = self.plain_object();
+        self.size_props(o, 2);
         let (kv, kd) = (self.keys.value.clone(), self.keys.done.clone());
         if let Some(obj) = self.obj_mut(o) {
             obj.props.insert_new(kv, Prop::data(v, true, true, true));
@@ -5514,9 +5558,7 @@ impl Vm {
             }
             Op::NewObject(n) => {
                 let o = self.plain_object();
-                if let Some(obj) = self.obj_mut(o) {
-                    obj.props.reserve(n as usize);
-                }
+                self.size_props(o, n as usize);
                 self.push(Value::Obj(o));
             }
             Op::NewArray => {
@@ -6856,6 +6898,7 @@ impl Vm {
         };
         let derived = heritage.is_some();
         let proto = self.new_object(proto_parent);
+        self.size_props(proto, 4);
         let name = match &name {
             Value::Sym(s) => match self.symbols.get(s.0 as usize).and_then(|i| i.description.clone()) {
                 Some(d) if self.symbols.get(s.0 as usize).is_some_and(|i| i.private != 0) => d,
@@ -7846,7 +7889,9 @@ impl Vm {
             match slot {
                 Some(o) if o.mark => o.mark = false,
                 Some(_) => {
-                    *slot = None;
+                    if let Some(o) = slot.take() {
+                        keep_store(&mut self.spare_props, &mut self.spare_props_n, o.props);
+                    }
                     self.free_objects.push(i as u32);
                     if let Some(r) = self.fn_realms.get_mut(i) {
                         *r = 0;
@@ -7859,8 +7904,18 @@ impl Vm {
             match slot {
                 Some(e) if e.mark => e.mark = false,
                 Some(e) if e.free => {}
-                Some(_) => {
-                    *slot = None;
+                Some(e) => {
+                    // Given back as `release_env` does, keeping a small list of slots for the next one (part 295).
+                    if e.slots.capacity() > 64 {
+                        e.slots = Vec::new();
+                    } else {
+                        e.slots.clear();
+                    }
+                    e.parent = None;
+                    e.scope = None;
+                    e.with_obj = None;
+                    e.extra = Vec::new();
+                    e.free = true;
                     self.free_envs.push(i as u32);
                 }
                 None => {}
@@ -8889,4 +8944,17 @@ fn is_global_ref(v: Option<&Value>, global: ObjId) -> bool {
         Some(Value::Bool(true)) => true,
         _ => false,
     }
+}
+
+/// Keeps the emptied list of places of a dead object's property table for a new one (part 297), within bounds:
+/// lists of 1 ..= 64 places, at most `SPARE_PLACES` places in all.
+fn keep_store(spare: &mut [Vec<PropStore>; 9], n: &mut usize, m: PropMap) {
+    const SPARE_PLACES: usize = 1 << 17;
+    let v = m.into_store();
+    let c = v.capacity();
+    if c == 0 || c > 64 || *n + c > SPARE_PLACES {
+        return;
+    }
+    *n += c;
+    spare[c.min(9) - 1].push(v);
 }
