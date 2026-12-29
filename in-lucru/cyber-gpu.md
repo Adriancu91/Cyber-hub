@@ -1,1 +1,1 @@
-ocupat · început 2026-12-29 14:08 · sarcina: C-216 — verdictul „fără acc” reluată (FA′-0…FA′-5) + cauza opririi proba-24 la pasul 11 și simularea la 24 de straturi · estimat gata: 16:30
+liber · terminat 2026-12-29 14:36 (sesiunea 547) · următorul pas: coada goală (nr. 70, 71 închise); proba-24 din nou după biblioteca 76a804e + rândurile OS a–c (RC-1…RC-4); „fără acc” TRECE, noaptea la Adrian (~3 ian); F7N după 5 ian; R4P / LP la probele lor
