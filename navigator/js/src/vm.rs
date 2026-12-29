@@ -5744,10 +5744,18 @@ impl Vm {
                         },
                         other => self.to_string(other)?,
                     };
-                    if prefix == 1 {
-                        name = self.atoms.get("get ").concat(&name);
-                    } else if prefix == 2 {
-                        name = self.atoms.get("set ").concat(&name);
+                    if prefix == 1 || prefix == 2 {
+                        // "get " / "set " and the key, found again when short (part 302).
+                        let p: &[u16; 4] = if prefix == 1 { &[103, 101, 116, 32] } else { &[115, 101, 116, 32] };
+                        let k = name.units();
+                        name = if k.len() <= 15 {
+                            let mut buf = [0u16; 19];
+                            buf[..4].copy_from_slice(p);
+                            buf[4..4 + k.len()].copy_from_slice(k);
+                            self.piece(&buf[..4 + k.len()])
+                        } else {
+                            JsStr::from_slice(p).concat(&name)
+                        };
                     }
                     let kn = self.keys.name.clone();
                     if self.obj(fo).bare != 0 {
