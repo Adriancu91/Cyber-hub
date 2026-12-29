@@ -401,6 +401,9 @@ pub struct Vm {
     /// objects (part 297); `spare_props_n` = their places in all.
     spare_props: Box<[Vec<PropStore>; 9]>,
     spare_props_n: usize,
+    /// Emptied element lists of dead arrays (1 ..= 64 places, `spare_elems_n` in all), for new arrays (part 298).
+    spare_elems: Vec<Vec<Value>>,
+    spare_elems_n: usize,
     /// Annex B.3.6: the objects with an [[IsHTMLDDA]] slot (falsy, typeof "undefined", == null): `document.all` of every
     /// page, and the one of the test262 host.
     pub htmldda: Vec<ObjId>,
@@ -576,6 +579,8 @@ impl Vm {
             spare: Vec::new(),
             spare_props: Box::default(),
             spare_props_n: 0,
+            spare_elems: Vec::new(),
+            spare_elems_n: 0,
             htmldda: Vec::new(),
             host_objects: BTreeMap::new(),
             jobs: alloc::collections::VecDeque::new(),
@@ -1998,9 +2003,15 @@ impl Vm {
         if indexed && ob.props.get(&PropKey::index(i as u32)).is_some() {
             return Ok(false);
         }
-        let Vm { objects, k_length, .. } = self;
+        let Vm { objects, k_length, spare_elems, spare_elems_n, .. } = self;
         if let Some(Some(obj)) = objects.get_mut(o.0 as usize) {
             if let Kind::Array(e) = &mut obj.kind {
+                if e.capacity() == 0 {
+                    if let Some(spare) = spare_elems.pop() {
+                        *spare_elems_n -= spare.capacity();
+                        *e = spare;
+                    }
+                }
                 e.push(v.clone());
             }
             if (i as f64) >= len {
@@ -2648,8 +2659,12 @@ impl Vm {
         let p = self.intr.function_proto;
         let o = self.alloc(Object::new(p, Kind::Native { f, ctor, data: Value::Undefined }));
         let (kl, kn, name) = (self.k_length.clone(), self.keys.name.clone(), self.atoms.get(name));
+        let spare = self.spare_store(2);
         if let Some(obj) = self.obj_mut(o) {
-            obj.props.reserve(2);
+            match spare {
+                Some(v) => obj.props.adopt(v),
+                None => obj.props.reserve(2),
+            }
             obj.props.insert_new(kl, Prop::data(Value::Num(length as f64), false, false, true));
             obj.props.insert_new(kn, Prop::data(Value::Str(name), false, false, true));
         }
@@ -2703,17 +2718,24 @@ impl Vm {
     pub fn unbare(&mut self, f: ObjId) {
         let (kl, kn, kp) = (self.k_length.clone(), self.keys.name.clone(), self.keys.prototype.clone());
         let (ka, kc) = (self.keys.arguments.clone(), self.keys.caller.clone());
-        let Some(obj) = self.obj_mut(f) else { return };
-        let Kind::Function(c) = &obj.kind else { return };
-        let bits = obj.bare;
-        if bits == 0 {
+        let Some(ob) = self.objects.get(f.0 as usize).and_then(|o| o.as_ref()) else { return };
+        let bits = ob.bare;
+        if bits == 0 || !matches!(ob.kind, Kind::Function(_)) {
             return;
         }
+        let n = 2 + 2 * (bits & crate::object::BARE_SLOPPY != 0) as usize + (bits & crate::object::BARE_PROTO != 0) as usize + ob.props.places();
+        // A table left by a dead object, when there is one (part 300).
+        let spare = if n <= 64 { self.spare_store(n) } else { None };
+        let Some(obj) = self.obj_mut(f) else { return };
+        let Kind::Function(c) = &obj.kind else { return };
         let (length, name) = (c.template.length, c.template.name.clone());
         obj.bare = 0;
         let rest = core::mem::take(&mut obj.props);
         let m = &mut obj.props;
-        m.reserve(2 + 2 * (bits & crate::object::BARE_SLOPPY != 0) as usize + (bits & crate::object::BARE_PROTO != 0) as usize + rest.places());
+        match spare {
+            Some(v) => m.adopt(v),
+            None => m.reserve(n),
+        }
         m.insert_new(kl, Prop::data(Value::Num(length as f64), false, false, true));
         m.insert_new(kn, Prop::data(Value::Str(name), false, false, true));
         if bits & crate::object::BARE_SLOPPY != 0 {
@@ -7891,6 +7913,14 @@ impl Vm {
                 Some(_) => {
                     if let Some(o) = slot.take() {
                         keep_store(&mut self.spare_props, &mut self.spare_props_n, o.props);
+                        if let Kind::Array(mut e) = o.kind {
+                            let c = e.capacity();
+                            if (1..=64).contains(&c) && self.spare_elems_n + c <= 1 << 18 {
+                                e.clear();
+                                self.spare_elems_n += c;
+                                self.spare_elems.push(e);
+                            }
+                        }
                     }
                     self.free_objects.push(i as u32);
                     if let Some(r) = self.fn_realms.get_mut(i) {
@@ -8947,9 +8977,9 @@ fn is_global_ref(v: Option<&Value>, global: ObjId) -> bool {
 }
 
 /// Keeps the emptied list of places of a dead object's property table for a new one (part 297), within bounds:
-/// lists of 1 ..= 64 places, at most `SPARE_PLACES` places in all.
+/// lists of 1 ..= 64 places, at most `SPARE_PLACES` places in all (part 299: as many as die in one collection of a big page).
 fn keep_store(spare: &mut [Vec<PropStore>; 9], n: &mut usize, m: PropMap) {
-    const SPARE_PLACES: usize = 1 << 17;
+    const SPARE_PLACES: usize = 1 << 19;
     let v = m.into_store();
     let c = v.capacity();
     if c == 0 || c > 64 || *n + c > SPARE_PLACES {
