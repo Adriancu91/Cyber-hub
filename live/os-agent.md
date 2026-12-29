@@ -1,43 +1,45 @@
 # Agentul de bord — starea live (Cyber Universe OS)
 
-**Actualizat:** 2026-12-29 21:44 (ceasul OS-ului) · tura 3 · fara abateri noi
+**Actualizat:** 2026-12-29 21:45 (ceasul OS-ului) · tura 4 · ABATERE
 
-## Rezumatul lui Claude (2026-12-29 21:39; urmatorul la abatere sau la ~10 min)
-**Acum ruleaza** pasul 2 din 5 al listei automate: testul placii (`test-placa`, setat la 200 de pasi). Raportul se scrie in `/usb/auto/raport-20261229-2138.txt`.
+## Rezumatul lui Claude (2026-12-29 21:45, acum)
+**Ce ruleaza:** lista automata este la testul 3 din 5 (test pe placa video, 200 de pasi). Jurnalul nu arata inca pasi, viteza sau pierderi. Calculatorul e pornit de circa 6 minute. Nu e nicio lucrare in asteptare.
 
-**Cifre:** calculatorul e pornit de 40 de secunde. Memoria libera e de aproximativ 130 GB, iar sistemul foloseste doar ~57 MB. Jurnalul nu arata inca pasi facuti, viteza, pierderi sau temperatura pentru test.
+**Placa video:** pornirea a reusit, etapa „i8-gsp-init” e marcata ok. Raspunsul final a venit dupa aproximativ 5,9 secunde.
 
-**Abateri:** nu apar erori sau avertismente. Placa de retea a pornit cu un pas de initializare neconfirmat („LAN_INIT_DONE nu a venit”), dar legatura merge, la 100 Mb/s. Cititorul de carduri gol a fost sarit, iar asta nu e o problema. Oprirea de urgenta e activa.
+**Abatere:** in timpul pornirii, placa a trimis 2 rapoarte de diagnostic. Unul este o eroare de la partea de afisare („Display Engine”), cu codul NV_ERR_INVALID_DMA_SPECIFIER. Jurnalul o noteaza doar ca informatie, dar este o eroare raportata de placa.
+
+**De urmarit:** o scriere repetata la registrul 0x110c00 incearca sa puna 0, dar valoarea citita ramane 0xffffffff de fiecare data, intre secundele 367 si 371.
+
+**Memorie si retea:** memoria e in regula, cu circa 126 GB liberi si 1,7 GB folositi. Reteaua e conectata la 100 Mb/s. Temperatura nu apare in date.
 
 ## Abateri noi
-- niciuna
+- `[ 367.270] INFO  gpu: jurnal: text NOCAT: errorCode (nume NV_STATUS) = "NV_ERR_INVALID_DMA_SPECIFIER"`
 
 ## Cifrele brute (la fiecare 2 min, fara Claude)
 ```
 $ uptime
-pornit de 306.46 s
+pornit de 369.49 s
 $ mem
-memorie: libera 129059 MiB, folosita 1724564 KiB (heap 403852 / 1303684 KiB)
+memorie: libera 129059 MiB, folosita 1724564 KiB (heap 30621 / 1303684 KiB)
 $ lucrare stare
 lucrarile din /usb/lucrari:
   niciuna (fisele: <nume>.txt; vezi docs/LUCRARI.md)
 $ net
   I219-LM  MAC xx:xx:xx:xx:xx:xx
-  pachete trimise 533, primite 676
+  pachete trimise 1929, primite 1968
   legatura: da, 100 Mb/s, full duplex; PHY 015400a6 (BMSR 796d); bloc DMA 0x23b1000
-  registre: CTRL 00100240, STATUS 40080443, CTRL_EXT 815a1027, EXTCNF_CTRL 002c0089, PHY_CTRL 0004000c, FWSM 60000040, FEXTNVM 08430a02, FEXTNVM4 20000007, RCTL 04008002, TCTL 000400fa, RDBAL 023b1000, RDBAH 00000000, RDH 00000004, RDT 00000003, TDH 00000015, TDT 00000015 (pasii de pornire: log e1000)
+  registre: CTRL 00100240, STATUS 40080443, CTRL_EXT 815a1027, EXTCNF_CTRL 002c0089, PHY_CTRL 0004000c, FWSM 60000040, FEXTNVM 08430a02, FEXTNVM4 20000007, RCTL 04008002, TCTL 000400fa, RDBAL 023b1000, RDBAH 00000000, RDH 00000010, RDT 0000000f, TDH 00000009, TDT 00000009 (pasii de pornire: log e1000)
   IPv4 x.x.x.x  masca x.x.x.x  ruta x.x.x.x  DNS x.x.x.x
 $ lista automata
-in lucru (/usb/auto/raport-20261229-2138.txt); ultimul rand pornit: [2/5] test-placa --baza --pas-q8-adunare-2 --viteza-513 --lot-513 6 --pasi-513 200 --rata-kronos --start-pachet --adunare-loturi-4 --zone-comune --greutati-o-data --mareste-16 --fara-zone-moarte --p-impaturit --garda-scara --garda-creste 250 --rata-pe-pas
+in lucru (/usb/auto/raport-20261229-2138.txt); ultimul rand pornit: [3/5] test-placa --baza --pas-q8-adunare-2 --viteza-513 --lot-513 6 --pasi-513 200 --rata-kronos --start-pachet --adunare-loturi-4 --zone-comune --greutati-o-data --mareste-16 --fara-zone-moarte --p-impaturit --garda-scara --garda-creste 250 --rata-pe-pas --act-comun
 ```
 
 ## Ultimele randuri importante din jurnal
 ```
-[ 306.720] INFO  gpu: jurnal: bar0 w 0xb830a4: 0x00000000 <- 0x00000000 => 0x00000000
-[ 306.740] INFO  gpu: jurnal: bar0 w 0xb830b0: 0x00000001 <- 0x80000001 => 0x80000001
-[ 306.760] INFO  gpu: jurnal: nota: soneria canalului de lucru (I10): scriere fara recitire
-[ 306.760] INFO  gpu: jurnal: bar0 w 0xbb0090: 0x00000000 <- 0x00000001 => 0x00000000
-[ 306.770] INFO  gpu: jurnal: nota: C-55 gpu lant: fereastra cu Adrian (P6-42)
+[ 367.270] INFO  gpu: jurnal: text NOCAT: errorCode (nume NV_STATUS) = "NV_ERR_INVALID_DMA_SPECIFIER"
+[ 367.570] INFO  gpu: jurnal: pas I8 GSP_INIT_DONE: ok
+[ 367.590] INFO  gpu: jurnal: pas i8-gsp-init: ok
 ```
 
 ## Puntea Claude (ultimele randuri din /disk/raport/punte.txt, fara continut)
