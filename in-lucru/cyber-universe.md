@@ -1,1 +1,1 @@
-ocupat · început 2026-12-29 16:38 · sarcina: predarea Navigator 83 (cyber_js în OS) · estimat gata: 17:40
+liber · terminat 2026-12-29 17:00 · următorul pas: după proba-24 lămuritoare (032deed): zona adresei defectului MMU cu Cyber-GPU; alegerea (a) / (b) pentru „fără acc” (C-216); unirea wip/P6-660 + categoria Kronos
