@@ -10,11 +10,14 @@
 //! - PW2 `SEMNATA` (orice urmă de semnătură sau de nume de utilizator în wikitext: [`semnata`]) — pagina întreagă afară;
 //! - PW3 `INVECHIT` / `PROPUNERE` / `UMOR` (șabloanele și categoriile din [`AFARA_SABLOANE`], [`AFARA_CATEGORII`]);
 //! - PW4 `FARA_MARCAJ` (în spațiul 4, pagina nu are niciun semn de politică / îndrumare / eseu / supliment / ajutor);
-//! - PW5 curățarea rândurilor ([`curata`]);
+//! - PW5 curățarea: (b, v0.2) secțiunile de legături / note scoase din wikitext ([`fara_sectiuni`]); desfacerea;
+//!   rândurile ([`curata`]); (c, v0.2) adresele web ([`fara_adrese`]);
 //! - PW6 `CONTACT` (adresă de e-mail sau șir de telefon în textul rămas);
-//! - PW7 `ALTA_LIMBA` (mai multe cuvinte mărunte englezești decât românești);
-//! - PW8 `GAURI` (5 sau mai multe `[…]` rămase), `SCURT` (sub [`MIN_CUVINTE`] cuvinte);
+//! - PW7 `ALTA_LIMBA` (mai multe cuvinte mărunte englezești decât românești), (b, v0.2) `FARA_DIACRITICE`;
+//! - PW8 (v0.2) `MARCAJ` (peste [`MAX_MARCAJ`] semne la 1.000 de caractere), `SCURT` (sub [`MIN_CUVINTE`] cuvinte);
+//!   `GAURA` (orice `[…]`): **deoparte**, nu pe raft (`gauri.jsonl`);
 //! - PW9 `DUBLURA` (același text ca o pagină de dinainte; o hotărăște programul).
+//! v0.2 (29 dec, după proba 1 = 25 / 35): PW2b, PW5b, PW5c, PW7b, PW8 noi; „GAURI ≥ 5” înlocuit de `GAURA` deoparte.
 #![no_std]
 extern crate alloc;
 use alloc::collections::BTreeMap;
@@ -182,7 +185,18 @@ pub fn semnata(w: &str) -> bool {
     let mut r = mic.as_str();
     while let Some(k) = r.find("[[") {
         r = &r[k + 2..];
-        let t = r.trim_start_matches(|c| c == ':' || c == ' ');
+        let mut t = r.trim_start_matches(|c| c == ':' || c == ' ');
+        // v0.2 (PW2b): legăturile spre alt proiect / altă limbă (`[[en:User:…]]`, `[[:m:User:…]]`)
+        for _ in 0..2 {
+            if let Some(k) = t.find(':') {
+                let pre = &t[..k];
+                if (pre.len() >= 1 && pre.len() <= 3 && pre.chars().all(|c| c.is_ascii_lowercase())) || pre == "meta" || pre == "wikt" || pre == "commons" {
+                    if !LEG.iter().any(|p| t.starts_with(p)) {
+                        t = t[k + 1..].trim_start_matches(|c| c == ':' || c == ' ');
+                    }
+                }
+            }
+        }
         if LEG.iter().any(|p| t.starts_with(p)) {
             return true;
         }
@@ -359,7 +373,133 @@ fn contact(t: &str) -> bool {
 const EN: &[&str] = &["the", "of", "and", "to", "is", "in", "that", "for", "with", "this", "you", "are", "be", "it", "not", "on", "as", "or"];
 const RO: &[&str] = &["și", "de", "la", "în", "că", "pe", "cu", "nu", "este", "sau", "un", "o", "se", "care", "din", "pentru", "mai", "sunt"];
 
-/// PW6–PW8 pe textul curățat.
+/// v0.2 (PW5b): secțiunile scoase din wikitext înainte de desfacere (liste de legături, note, surse), de la titlul lor
+/// până la următorul titlu de același nivel sau mai sus. Rândurile `[[Categorie:…]]` din ele rămân (forma W2).
+pub const SECTIUNI_AFARA: &[&str] = &[
+    "vezi și", "vezi si", "vezi", "legături externe", "legături", "linkuri externe", "linkuri utile", "link-uri externe",
+    "mai multe informații", "note", "referințe", "bibliografie", "surse", "resurse externe",
+];
+
+fn titlu_sectiune(r: &str) -> Option<(usize, String)> {
+    let t = r.trim_end();
+    if !t.starts_with("==") {
+        return None;
+    }
+    let st = t.chars().take_while(|c| *c == '=').count();
+    let dr = t.chars().rev().take_while(|c| *c == '=').count();
+    if dr < 2 || t.len() <= st + dr {
+        return None;
+    }
+    let niv = st.min(dr);
+    let interior = &t[niv..t.len() - niv];
+    Some((niv, forma(interior.trim().trim_matches('\'').trim())))
+}
+
+/// PW5b: wikitext-ul fără secțiunile din [`SECTIUNI_AFARA`]; al doilea număr = câte secțiuni scoase.
+pub fn fara_sectiuni(w: &str) -> (String, u64) {
+    let mut o = String::with_capacity(w.len());
+    let mut taie: Option<usize> = None;
+    let mut n = 0u64;
+    for r in w.split_inclusive('\n') {
+        if let Some((niv, nume)) = titlu_sectiune(r) {
+            if let Some(t) = taie {
+                if niv <= t {
+                    taie = None;
+                }
+            }
+            if taie.is_none() && SECTIUNI_AFARA.iter().any(|x| forma(x) == nume) {
+                taie = Some(niv);
+                n += 1;
+                continue;
+            }
+        }
+        if taie.is_some() {
+            let rr = r.trim_start();
+            if rr.starts_with("[[Categorie:") || rr.starts_with("[[Category:") {
+                o.push_str(r);
+            }
+            continue;
+        }
+        o.push_str(r);
+    }
+    (o, n)
+}
+
+/// v0.2 (PW5c): adresele web (`http://…`, `https://…`, `www.…`, până la primul spațiu) scoase din text; rândurile rămase
+/// sub 3 cuvinte se scot. Întoarce textul, câte adrese și câte rânduri.
+pub fn fara_adrese(t: &str) -> (String, u64, u64) {
+    let (mut na, mut nr) = (0u64, 0u64);
+    let mut o: Vec<String> = Vec::new();
+    for r in t.split('\n') {
+        if !(r.contains("http://") || r.contains("https://") || r.contains("www.")) {
+            o.push(String::from(r));
+            continue;
+        }
+        let mut s = String::new();
+        let mut rest = r;
+        loop {
+            let k = ["http://", "https://", "www."].iter().filter_map(|p| rest.find(p)).min();
+            match k {
+                None => {
+                    s.push_str(rest);
+                    break;
+                }
+                Some(k) => {
+                    s.push_str(&rest[..k]);
+                    let f = rest[k..].find(|c: char| c.is_whitespace()).map(|x| k + x).unwrap_or(rest.len());
+                    rest = &rest[f..];
+                    na += 1;
+                }
+            }
+        }
+        let s = String::from(s.trim_end());
+        if cuvinte(&s) < 3 {
+            nr += 1;
+            continue;
+        }
+        o.push(s);
+    }
+    let mut s = String::new();
+    for (i, r) in o.iter().enumerate() {
+        if i > 0 {
+            s.push('\n');
+        }
+        s.push_str(r);
+    }
+    (s, na, nr)
+}
+
+/// Semnele de marcaj rămase la 1.000 de caractere (`{{ }} [[ ]] < > =`).
+pub fn marcaj_la_mie(t: &str) -> f64 {
+    let n = t.chars().count();
+    if n == 0 {
+        return 0.0;
+    }
+    let m: usize = ["{{", "}}", "[[", "]]", "<", ">", "="].iter().map(|x| t.matches(x).count()).sum();
+    1000.0 * m as f64 / n as f64
+}
+
+/// Procentul literelor cu diacritice românești (ă â î ș ț) din toate literele.
+pub fn diacritice_la_suta(t: &str) -> f64 {
+    let (mut l, mut d) = (0usize, 0usize);
+    for c in t.chars() {
+        if c.is_alphabetic() {
+            l += 1;
+            if "ăâîșțĂÂÎȘȚ".contains(c) {
+                d += 1;
+            }
+        }
+    }
+    if l == 0 { 0.0 } else { 100.0 * d as f64 / l as f64 }
+}
+
+/// PW6: marcajul peste care pagina se scoate (`MARCAJ`): mai mult de 8 semne la 1.000 de caractere.
+pub const MAX_MARCAJ: f64 = 8.0;
+/// PW7b: sub 2 % litere cu diacritice → `FARA_DIACRITICE` (textul scris fără ă î ș ț).
+pub const MIN_DIACRITICE: f64 = 2.0;
+
+/// PW6–PW8 pe textul curățat (v0.2). `GAURA` (orice `[…]` rămas) nu e aici: textul nu se aruncă, merge deoparte
+/// (`gauri.jsonl`, „de citit după”, ca la `wiki_nou` și `CITITOR.md`) — o hotărăște programul.
 pub fn judeca_text(t: &str) -> Result<(), &'static str> {
     if contact(t) {
         return Err("CONTACT");
@@ -380,13 +520,21 @@ pub fn judeca_text(t: &str) -> Result<(), &'static str> {
     if en > ro {
         return Err("ALTA_LIMBA");
     }
-    if t.matches("[…]").count() >= 5 {
-        return Err("GAURI");
+    if diacritice_la_suta(t) < MIN_DIACRITICE {
+        return Err("FARA_DIACRITICE");
+    }
+    if marcaj_la_mie(t) > MAX_MARCAJ {
+        return Err("MARCAJ");
     }
     if cuvinte(t) < MIN_CUVINTE {
         return Err("SCURT");
     }
     Ok(())
+}
+
+/// Textul are o gaură lăsată de desfacere (`[…]`).
+pub fn are_gaura(t: &str) -> bool {
+    t.contains("[…]")
 }
 
 pub fn numar_cuvinte(t: &str) -> usize {

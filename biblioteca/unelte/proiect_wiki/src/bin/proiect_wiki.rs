@@ -4,6 +4,7 @@
 //! Citește arhiva `rowiki-…-pages-articles` (`.bz2` dezarhivat aici, cu `pachet_kronos::bz2`; `.xml` sau `-` = XML
 //! deja dezarhivat), pagină cu pagină, și scrie în `<dosar>`:
 //! - `pagini.jsonl`: `{"id", "title", "fel", "text"}` pentru paginile păstrate, în ordinea arhivei;
+//! - `gauri.jsonl`: la fel, pentru paginile care ar trece, dar au o gaură `[…]` (deoparte, „de citit după”);
 //! - `afara.tsv`: id, spațiu, motiv (fără titlu și fără text) pentru paginile din spațiile 4 și 12 scoase;
 //! - `numaratori.json`: doar numere (pagini citite, pe motive, pe feluri, cuvinte, rânduri scoase, sedile, suma SHA-256
 //!   a octeților citiți).
@@ -11,7 +12,7 @@
 use pachet_kronos::bz2::{Decodor, Sursa};
 use pachet_kronos::sha256::Sha256;
 use pachet_kronos::xml_wiki::{rand_jsonl, Pagini};
-use proiect_wiki::{curata, judeca_text, judeca_wikitext, numar_cuvinte, Numar};
+use proiect_wiki::{are_gaura, curata, fara_adrese, fara_sectiuni, judeca_text, judeca_wikitext, numar_cuvinte, Numar};
 use std::collections::{BTreeMap, HashSet};
 use std::io::{BufReader, BufWriter, Read, Write};
 
@@ -63,7 +64,9 @@ fn main() {
         let p = format!("{}/{}", ies, n);
         BufWriter::new(std::fs::File::create(&p).unwrap_or_else(|e| moare(&format!("{}: {}", p, e))))
     };
-    let (mut opag, mut oafara) = (fis("pagini.jsonl"), fis("afara.tsv"));
+    let (mut opag, mut oafara, mut ogauri) = (fis("pagini.jsonl"), fis("afara.tsv"), fis("gauri.jsonl"));
+    let mut randuri: Numar = BTreeMap::new();
+    let mut gauri: (u64, u64) = (0, 0);
 
     let mut num: Numar = BTreeMap::new();
     let mut feluri: BTreeMap<&'static str, (u64, u64)> = BTreeMap::new();
@@ -82,10 +85,15 @@ fn main() {
         let mot = match judeca_wikitext(&p.titlu, &p.ns, p.redirect.is_some(), &p.text) {
             Err(m) => Err(m),
             Ok(fel) => {
-                let d = pachet_kronos::plin::desface_plin_opt(&p.text, pachet_kronos::plin::Optiuni::default());
+                let (w, ns) = fara_sectiuni(&p.text);
+                *randuri.entry("sectiuni_scoase").or_insert(0) += ns;
+                let d = pachet_kronos::plin::desface_plin_opt(&w, pachet_kronos::plin::Optiuni::default());
                 let (t, s) = pachet_kronos::curatare::normalizeaza(&d.text);
                 sedile += s;
-                let t = curata(&t, num);
+                let t = curata(&t, &mut randuri);
+                let (t, na, nr) = fara_adrese(&t);
+                *randuri.entry("adrese_scoase").or_insert(0) += na;
+                *randuri.entry("rand_adresa").or_insert(0) += nr;
                 match judeca_text(&t) {
                     Err(m) => Err(m),
                     Ok(()) => {
@@ -104,6 +112,15 @@ fn main() {
             Err(m) => {
                 *num.entry(m).or_insert(0) += 1;
                 writeln!(oafara, "{}\t{}\t{}", p.id, p.ns, m).unwrap();
+            }
+            Ok((fel, t)) if are_gaura(&t) => {
+                *num.entry("GAURA_DEOPARTE").or_insert(0) += 1;
+                gauri.0 += 1;
+                gauri.1 += numar_cuvinte(&t) as u64;
+                let mut r = rand_jsonl(&p.id, &p.titlu, &t);
+                r.truncate(r.len() - 2);
+                r.push_str(&format!(", \"fel\": \"{}\"}}\n", fel.nume()));
+                ogauri.write_all(r.as_bytes()).unwrap();
             }
             Ok((fel, t)) => {
                 let w = numar_cuvinte(&t) as u64;
@@ -168,6 +185,7 @@ fn main() {
     drop(trateaza);
     opag.flush().unwrap();
     oafara.flush().unwrap();
+    ogauri.flush().unwrap();
 
     let mut j = String::from("{\n");
     j.push_str(&format!(" \"format\": \"proiect_wiki\",\n \"versiune\": \"{}\",\n", env!("CARGO_PKG_VERSION")));
@@ -179,7 +197,13 @@ fn main() {
         j.push_str(&format!("{}\"{}\": {}", if prim { "" } else { ", " }, k, v));
         prim = false;
     }
-    j.push_str("},\n \"pastrate\": {");
+    j.push_str("},\n \"curatare\": {");
+    prim = true;
+    for (k, v) in &randuri {
+        j.push_str(&format!("{}\"{}\": {}", if prim { "" } else { ", " }, k, v));
+        prim = false;
+    }
+    j.push_str(&format!("}},\n \"deoparte_gaura\": {{\"pagini\": {}, \"cuvinte\": {}}},\n \"pastrate\": {{", gauri.0, gauri.1));
     let (mut tp, mut tw) = (0u64, 0u64);
     prim = true;
     for (k, (p, w)) in &feluri {

@@ -61,7 +61,43 @@ fn text_contact_limba_scurt() {
     assert_eq!(judeca_text(&format!("{} sunați la 0722 123 456", lung)), Err("CONTACT"));
     assert_eq!(judeca_text(&"the of and to is ".repeat(30)), Err("ALTA_LIMBA"));
     assert_eq!(judeca_text("puține cuvinte și de la"), Err("SCURT"));
-    assert_eq!(judeca_text(&format!("{} […] […] […] […] […]", lung)), Err("GAURI"));
+    // v0.2: gaura nu mai scoate textul; îl trimite deoparte
+    assert_eq!(judeca_text(&format!("{} […]", lung)), Ok(()));
+    assert!(are_gaura(&format!("{} […]", lung)));
     // un an sau un număr de pagini nu e telefon
     assert_eq!(judeca_text(&format!("{} în 2015, la paginile 120–130", lung)), Ok(()));
+}
+
+#[test]
+fn v02_interwiki_utilizator() {
+    let w = "{{Eseu}}\nVezi [[en:User:Cineva/Pagina]].";
+    assert_eq!(judeca_wikitext("Wikipedia:A", "4", false, w), Err("SEMNATA"));
+    let w = "{{Eseu}}\nVezi [[:m:User:Cineva]].";
+    assert_eq!(judeca_wikitext("Wikipedia:A", "4", false, w), Err("SEMNATA"));
+    // o legătură spre alt proiect, fără utilizator, rămâne
+    let w = "{{Eseu}}\nVezi [[en:Wikipedia:Consensus]].";
+    assert_eq!(judeca_wikitext("Wikipedia:A", "4", false, w), Ok(Fel::Eseu));
+}
+
+#[test]
+fn v02_sectiuni() {
+    let w = "Text.\n== Despre ==\nRămâne.\n== Vezi și ==\n* [[X]]\n=== Sub ===\n* [[Y]]\n== Altă parte ==\nRămâne și asta.\n== Legături externe ==\n* [http://a.ro A]\n[[Categorie:Îndrumări Wikipedia]]\n";
+    let (o, n) = fara_sectiuni(w);
+    assert_eq!(n, 2);
+    assert_eq!(o, "Text.\n== Despre ==\nRămâne.\n== Altă parte ==\nRămâne și asta.\n[[Categorie:Îndrumări Wikipedia]]\n");
+}
+
+#[test]
+fn v02_adrese() {
+    let (o, na, nr) = fara_adrese("Citiți aici http://a.ro/x pentru mai multe detalii.\nhttp://b.ro\nAltceva.");
+    assert_eq!(o, "Citiți aici  pentru mai multe detalii.\nAltceva.");
+    assert_eq!((na, nr), (2, 1));
+}
+
+#[test]
+fn v02_diacritice_si_marcaj() {
+    let fara = "acesta este un text scris fara semne pe litere de la inceput pana la sfarsit ".repeat(10);
+    assert_eq!(judeca_text(&fara), Err("FARA_DIACRITICE"));
+    let cod = format!("{} {}", "cuvânt și de la ".repeat(30), "{{a|b}} [[c]] <d> = = = = ".repeat(20));
+    assert_eq!(judeca_text(&cod), Err("MARCAJ"));
 }

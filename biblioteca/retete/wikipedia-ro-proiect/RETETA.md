@@ -1,4 +1,4 @@
-# Rețeta „politicile, îndrumările și paginile de ajutor ale Wikipediei RO” (catalog 2.10) — v0, sesiunea `biblioteca`, 29 dec 2026
+# Rețeta „politicile, îndrumările și paginile de ajutor ale Wikipediei RO” (catalog 2.10) — v0.2, sesiunea `biblioteca`, 29 dec 2026
 
 Raftul: **`wikipedia-ro-proiect`** (text explicativ despre cum se scrie o enciclopedie: surse, neutralitate, titluri,
 note, conflict de interese, purtarea între editori). Fișa cu proba: `rafturi/wikipedia-ro-proiect.md`.
@@ -13,7 +13,7 @@ Felul de text: (a) explicație; limba: română. **Nicio descărcare nouă:** ar
   16.200.837 o., SHA-1 `be750a02…e3e1f9f9` = cel din `dumpstatus.json`; titlurile, fără text): **22.982 „Wikipedia:”**
   și **108 „Ajutor:”** (cu redirecționările). Din cele 22.982, 17.080 sunt „Pagini de șters/…” (cu ș și cu ş).
 
-## 2. Regulile (scrise înainte de probă; aceleași la fiecare rulare) — unealta `unelte/proiect_wiki` 0.1.0
+## 2. Regulile (scrise înainte de probă; aceleași la fiecare rulare) — unealta `unelte/proiect_wiki` 0.1.0 → **0.2.0** (§2b)
 Primul motiv câștigă. Pagina scoasă nu lasă nimic în urmă (doar id-ul și motivul, în `afara.tsv`, pe TUF).
 - **PW0** doar spațiile 4 („Wikipedia:”) și 12 („Ajutor:”); redirecționările afară.
 - **PW1 `TITLU`**: afară paginile ale căror titluri încep cu una din cele 36 de vorbe din `TITLURI_AFARA` (discuțiile de
@@ -42,6 +42,21 @@ Primul motiv câștigă. Pagina scoasă nu lasă nimic în urmă (doar id-ul și
   `pachet_kronos::xml_wiki`, iar articolele aceleiași arhive (`wiki_nou`) n-au avut-o. **Întreb centrul** (Î80).
 - Nimic rescris: nicio îndreptare de mână în v0.
 
+## 2b. v0.2 — regulile adăugate după proba 1 (25 / 35, §5), scrise înainte de proba 2
+- **PW2b**: și legăturile spre un utilizator al altui proiect (`[[en:User:…]]`, `[[:m:User:…]]`) → `SEMNATA` (proba 1:
+  un nume de utilizator rămas într-o listă de legături englezești).
+- **PW5b**: înainte de desfacere se scot din wikitext secțiunile „Vezi și”, „Legături externe”, „Linkuri utile”, „Note”,
+  „Referințe”, „Bibliografie”, „Surse”, „Mai multe informații” (14 nume, `SECTIUNI_AFARA`), până la titlul următor de
+  același nivel; rândurile `[[Categorie:…]]` din ele rămân (forma W2: categoriile pe rânduri la sfârșit).
+- **PW5c**: adresele web (`http…`, `www.…`, până la spațiu) se scot din text; rândul rămas sub 3 cuvinte se scoate.
+- **PW7b `FARA_DIACRITICE`**: sub 2 % litere ă â î ș ț din toate literele → afară (textul scris fără diacritice; în
+  proba 1, 1,32 % la pagina fără diacritice, cel puțin 2,92 % la celelalte 34).
+- **PW8 `MARCAJ`**: peste 8 semne de marcaj (`{{ }} [[ ]] < > =`) la 1.000 de caractere → afară (proba 1: pagina de
+  ajutor plină de cod 13,4; celelalte cel mult 4,4).
+- **`GAURA` (înlocuiește „GAURI ≥ 5”)**: orice `[…]` rămas → pagina **deoparte** (`gauri.jsonl`, „de citit după”), nu pe
+  raft și nici aruncată — ca la `wiki_nou` (`CITITOR.md`, 25 dec 02:36). Golurile vin din șabloane mărunte pe care
+  desfacerea nu le știe (de ex. linia lungă `{{mdash}}`): se întorc pe raft când le știe `pachet_kronos`.
+
 ## 3. Cum am făcut regulile (cinstit)
 Am citit întâi o **explorare** de 150 de titluri luate la întâmplare (sămânța 20261229) din cele 1.615 „Wikipedia:” fără
 „/” și 108 „Ajutor:”: 96 de redirecționări; din 54 de pagini, regulile de mai sus păstrează 20 (18.689 de cuvinte).
@@ -54,7 +69,7 @@ cd biblioteca/unelte/proiect_wiki && cargo build --release && cargo test --relea
 target/release/proiect_wiki ~/laborator-sim/wiki-nou/rowiki-20261201-pages-articles.xml.bz2 \
   --iesire ~/biblioteca-kronos/wikipedia-ro-proiect/20261201
 ```
-Ieșirea (pe TUF, deoparte): `pagini.jsonl`, `afara.tsv`, `numaratori.json`. **În hub doar** `numaratori.json`, în
+Ieșirea (pe TUF, deoparte): `pagini.jsonl` (raftul), `gauri.jsonl` (deoparte, „de citit după”), `afara.tsv`, `numaratori.json`. **În hub doar** `numaratori.json`, în
 `laborator-tuf/biblioteca/wikipedia-ro-proiect/` (are `intrare_sha256` = suma arhivei: trebuie `94929cf0…5291a2`).
 
 ## 5. Proba (înainte de orice `PREDARE → kronos`)
@@ -70,3 +85,14 @@ Ieșirea (pe TUF, deoparte): `pagini.jsonl`, `afara.tsv`, `numaratori.json`. **�
   păstrat la explorare × ~900 de cuvinte; subpaginile adaugă puțin). Sub 0,15 sau peste 0,8 mil. = predicție ratată.
 - **P2** motivul cel mai des, după redirecționări: `TITLU` (paginile de ștergere), apoi `FARA_MARCAJ`.
 - **P3** proba: ≥ 27 / 30 curate, 0 nume de oameni.
+- **P1 rămâne regula** și pentru v0.2: se judecă pe raft + deoparte (`pastrate_cuvinte` + `deoparte_gaura.cuvinte`).
+  Scris în plus, înainte de proba 2: din ce rămâne, **20–40 % merge deoparte** pentru găuri (SOCOTIT din proba 1).
+
+## 7. Proba 1 (v0.1.0) — rezultatul (MĂSURAT; citirea: `rafturi/wikipedia-ro-proiect.md` §3)
+- 400 + 300 de titluri (semințele 20261230 și 20261232; a doua tragere fiindcă din primele 400 au rămas doar 22 de
+  pagini): **35 de pagini păstrate, toate citite: 25 curate**, 10 cu resturi (găuri `[…]` 6, marcaj și adrese web 2, fără
+  diacritice 1, un rând rupt la început 1), **1 nume de utilizator rămas** (într-o legătură `en:User:`), 3 `DELICAT`.
+  **Sub 27 / 30 → regula se îndreaptă (§2b) și proba se repetă pe alte pagini.**
+- Proba 2 (v0.2.0): cadrul de la §5 fără cele 850 de titluri folosite; sămânța **20261233**, 700 de titluri; citesc
+  toate paginile de pe raft (fără cele deoparte), cel puțin 30.
+
