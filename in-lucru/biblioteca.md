@@ -1,1 +1,1 @@
-liber · terminat 2026-12-29 05:00 · următorul pas: CURIA la sume → rețeta de curățare; Î75 → DGT-TM gata; Î76 RoDraCor; old.gov.md; cifrele cântarului (C-217 B)
+ocupat · început 2026-12-29 08:36 · sarcina: CURIA la sume → rețeta de curățare (+ cântarul C-217 B dacă au venit cifrele) · estimat gata: 10:30
