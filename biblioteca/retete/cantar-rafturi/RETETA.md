@@ -87,3 +87,17 @@ Engleza: (a) doar rularea A acum (recomand: Adrian 28 dec 18:09 „română înt
 (b) A + rafturile EN gata în aceeași rulare, citite doar între ele; (c) o rulare B separată, doar EN, cu o busolă EN ținută
 deoparte (aleasă tot de mine, înainte). În hub, după rulare: sumele feliilor, scurgerile, cele două tabele ale
 `cantar_analiza.py`, D1 / D2 — **doar numere, niciun text**.
+
+## 7. Rularea A — rezultatul (Laboratorul, 29 dec 06:24–06:40; citit și refăcut de mine, 29 dec ~09:15)
+- Am refăcut tabelele din jurnalele din hub (`laborator-tuf/biblioteca/cantar-rafturi-20261229/jurnal-s1.csv` `16e3902d…`,
+  `jurnal-s2.csv` `68d27dd6…`) cu `cantar_analiza.py` din pachet (`4b689d37…`), primii 150 de pași săriți: **aceleași cifre
+  la a treia zecimală** ca în `SUME.md` §4 (MĂSURAT aici). Feliile ELTeC = sumele mele (`be98ccec…`); scurgerile: 0 din 69.
+- **D1 TRECE** (martorul −9,7 / −8,5 abateri, „STRICA” la ambele semințe). **D2: niciun raft adevărat bănuit** → după §5
+  nu se citește nicio fereastră; nimic nu se scoate și nimic nu se schimbă pe rafturi din cauza cântarului.
+- Predicția (scrisă înainte): **P1 da, P2 da, P3 da** (ELTeC cel mai jos dintre cele adevărate, −1,6 / −1,5, peste −4);
+  **P4 NU la sămânța 1** (DGT-TM − DGT-Acquis = 0,32 ≈ 3,1 erori, peste 2), da la sămânța 2 (−0,06). Cum spunea limita din §5:
+  rafturile bune nu se pot ordona după aceste cifre — ordinea lor se schimbă de la o sămânță la alta.
+- Abaterea spusă de Laborator (simbolurile = octeții, nu tokenizerul lui Kronos) nu schimbă D1 / D2: martorul se vede la fel
+  de limpede; cifrele nu se compară cu o rulare viitoare pe alt tokenizer.
+- **Ce rămâne:** cântarul nu spune că un raft e „bun”, doar că n-a fost prins stricând. Rafturile noi (Curtea UE după v2,
+  RoDraCor, discuțiile RO) pot intra într-o rulare A2 cu aceleași reguli, după ce au sume; engleza = întrebarea din §6.
