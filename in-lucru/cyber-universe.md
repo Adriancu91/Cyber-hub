@@ -1,1 +1,1 @@
-ocupat · început 2026-12-29 17:40 · sarcina: P6-676 PREDAREA e25-revizie-motor R67-1 (inelul jurnalului la rândul RC_TRIGGERED) · estimat gata: 18:40
+liber · terminat 2026-12-29 18:12 · următorul pas: după proba-24 lămuritoare (032deed): zona adresei defectului MMU cu Cyber-GPU; alegerea (a) / (b) pentru „fără acc” (C-216); unirea wip/P6-660 + categoria Kronos
