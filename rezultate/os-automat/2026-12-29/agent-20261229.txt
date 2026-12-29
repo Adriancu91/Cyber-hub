@@ -25,3 +25,14 @@ Nu apar erori sau avertismente. Doua mici abateri: placa de retea a semnalat ca 
 
 **Abateri:** nu exista erori sau avertismente. La placa de retea apare nota „LAN_INIT_DONE nu a venit”, dar legatura functioneaza. Cititorul de carduri e gol, ceea ce nu e o problema.
 
+2026-12-29 08:49 tura 1
+**Acum:** lista automată rulează ultimul pas, [4/4] antrenare punct-513. Jurnalul nu arată încă pași, viteză sau pierderi pentru ea, iar temperatura nu e raportată. Calculatorul e pornit de aproximativ 11 minute.
+
+**Placa video:** testul nr. 2 a trecut complet, toți cei 17 pași, cu 32375 scrieri. Rapoartele au fost trimise în hub fără eroare.
+
+**Memorie:** sunt folosiți aproximativ 1,9 GB, iar liberi aproximativ 126 GB. Rețeaua e conectată la 100 Mb/s.
+
+**Abateri:**
+- Protecția sistemului a blocat 11 scrieri cerute în afara zonei permise, toate la pasul i8e-golden. Testul a trecut totuși.
+- Firul 9 a fost oprit forțat (cod -9) la 644 s.
+
