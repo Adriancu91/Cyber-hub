@@ -38,3 +38,21 @@
 
 **Retea:** conectata la 100 Mb/s, 3404 pachete trimise si 5083 primite. Nu sunt lucrari in asteptare in /usb/lucrari.
 
+2026-12-30 01:23 tura 21
+**Acum ruleaza:** lista automata, pasul 3 din 4: un test pe placa video de 4000 de pasi, cu punct de control la pasul 2000. Raportul se scrie in /usb/auto/raport-20261230-0038.txt. Nu e nicio lucrare in /usb/lucrari.
+
+**Jurnal:** randurile noi arata doar ca placa video primeste comenzi la cateva sutimi de secunda, acelasi ciclu repetat. Nu apar pasi facuti, viteza, pierderi sau temperatura, deci pentru ele nu am cifre.
+
+**Calculator:** pornit de aproximativ 44 de minute. Memorie libera: circa 120 GiB, folosita: circa 7 GiB. Reteaua merge (100 Mb/s).
+
+**Abateri:** nicio eroare si niciun avertisment, toate randurile sunt informative. Testul 3/4 nu e terminat inca.
+
+2026-12-30 01:26 tura 1
+**Acum:** lista automata ruleaza ultimul pas, **[4/4] antrenare punct-513**. Jurnalul nu are inca cifre de antrenare (pasi, viteza, pierderi). Calculatorul e pornit de aproximativ 47 de minute.
+
+**Testul placii video (nr. 2):** toti cei 17 pasi au trecut, cu 952.792 scrieri. Sistemul a blocat 11 scrieri care ieseau din zona permisa, toate la pasul „i8e-golden”: protectia a functionat. Rapoartele au fost salvate pe stick si trimise in hub fara eroare.
+
+**Abatere:** procesul nr. 9 a fost oprit fortat (cod -9) la secunda 2825. Jurnalul nu spune ce era.
+
+**Memorie:** folosita circa 6,8 GiB, libera circa 121 GiB. Temperatura nu apare in date. Reteaua e conectata la 100 Mb/s.
+
