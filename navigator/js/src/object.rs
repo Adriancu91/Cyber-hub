@@ -77,9 +77,6 @@ pub struct PropMap {
 
 const SMALL: usize = 8;
 
-/// The memory of the list of places of a `PropMap` (kept by the collector for new tables, part 297).
-pub type PropStore = Vec<Option<(PropKey, Prop)>>;
-
 /// The index of a big property table, with a stamp that changes whenever a key is added (part 277): one stamp is
 /// never given twice, so a table whose stamp is the one seen before has no key added since.
 #[derive(Clone, Debug)]
@@ -155,18 +152,6 @@ impl PropMap {
     }
     pub fn reserve(&mut self, n: usize) {
         self.entries.reserve_exact(n);
-    }
-    /// The memory of its list of places, emptied, for another table (part 297).
-    pub fn into_store(self) -> PropStore {
-        let mut e = self.entries;
-        e.clear();
-        e
-    }
-    /// Takes `v` (empty) as the memory of its list of places, if it has none yet.
-    pub fn adopt(&mut self, v: PropStore) {
-        if self.entries.capacity() == 0 && v.is_empty() {
-            self.entries = v;
-        }
     }
     /// The property at place `i`, if its key is the string `k`.
     #[inline]

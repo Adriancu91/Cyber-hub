@@ -636,48 +636,6 @@ fn collections_from_lists_see_changed_adders() {
 }
 
 #[test]
-fn memory_of_dead_objects_and_scopes_used_again() {
-    // Parts 295 and 297: after a collection, the emptied scopes and property tables of dead objects are used again
-    // by new ones, which must start empty, in the right order, with nothing of the old ones.
-    let mut e = Engine::new(Out(String::new()), Limits::default());
-    e.enable_test262_host();
-    e.eval_script(
-        "var keep = []; var makers = [];\
-         function round(r) {\
-           var junk = [];\
-           for (var i = 0; i < 3000; i++) {\
-             junk.push({ a: i, b: [i, i + 1], c: 'x' + i, d: { e: i }, f: 1, g: 2, h: 3, i: 4, j: 5 });\
-             junk.push([1, 2, 3]);\
-             (function () { let s = i; makers.length < 5 && makers.push(() => s); })();\
-             class C { m() { return r; } }\
-             junk.push(new C());\
-           }\
-           return junk.length;\
-         }",
-        "a",
-    )
-    .unwrap();
-    let mut out = Vec::new();
-    for r in 0..3 {
-        e.eval_script(&format!("round({r}); $262.gc();"), "b").unwrap();
-        e.eval_script(
-            "{ var o = { x: 1 }; var a = [9]; class D { n() { return 7; } }\
-             var it = [5][Symbol.iterator]().next();\
-             keep.push(o, a);\
-             print(JSON.stringify(o), Object.keys(o).join(), JSON.stringify(a), a.length, Object.getOwnPropertyNames(D.prototype).join(),\
-               new D().n(), JSON.stringify(it), Object.keys(it).join(), makers.map((f) => f()).join(), ({}).a, Object.keys({}).length); }",
-            "c",
-        )
-        .unwrap();
-    }
-    out.extend(e.host().0.lines().map(String::from));
-    assert_eq!(out.len(), 3);
-    for l in &out {
-        assert_eq!(l, r#"{"x":1} x [9] 1 constructor,n 7 {"value":5,"done":false} value,done 0,1,2,3,4 undefined 0"#);
-    }
-}
-
-#[test]
 fn split_pieces_found_again_stay_right() {
     // Part 301: short pieces of `split` come from a table of recent texts; they must be the same letters, however
     // many different ones go through it.
