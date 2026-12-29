@@ -1,1 +1,1 @@
-liber · terminat 2026-12-29 04:48 · următorul pas: după harta A de pe TUF, fixez REGULA_A.json; verificarea scurgerilor pe amestecul nou (~3–4 ian)
+ocupat · început 2026-12-29 08:25 · sarcina: verificarea dinainte a scurgerilor R4 pe rafturile întregi ELTeC, legi UE (DGT-Acquis), Wikisource (plan-2 pentru TUF) · estimat gata: 10:00
