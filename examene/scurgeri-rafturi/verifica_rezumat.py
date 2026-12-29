@@ -8,7 +8,8 @@ e cel pe care trebuia să-l dea `ruleaza_plan.py` pe planul acesta.
 
 Ce verifică: (1) suma planului din rezumat = suma fișierului `--plan`, aceeași `versiune`; uneltele = versiunile din hub;
 (2) aceleași rânduri, în aceeași ordine, cu aceeași așteptare (nimic schimbat după cifre); (3) suma raftului / examenului
-= cea din plan (unde planul are una); (4) la rândurile rulate: metoda și felul din plan, `itemi_atinsi` = numărul de
+= cea din plan (unde planul are una; vr-1.1, 29 dec: unde planul are doar `sha256_scurt` „început…sfârșit”, suma scrisă
+la rulare trebuie să înceapă și să se termine așa); (4) la rândurile rulate: metoda și felul din plan, `itemi_atinsi` = numărul de
 id-uri, `inregistrari_atinse` ≤ `inregistrari`, aceleași numere ale examenului pe toate rândurile lui, verdictul refăcut
 din `astept_max_itemi` (aceeași regulă ca în `ruleaza_plan.py`); (5) niciun câmp de text: doar cheile știute; un rând `REFUZ` e greșeală.
 Cod 0 = rezumatul e bun (spune și câte rânduri sunt `ÎN AȘTEPTARE` / `PESTE AȘTEPTARE` / `LIPSĂ`); cod 1 = ceva nu se
@@ -30,6 +31,20 @@ CHEI_RULAT = {"examen", "raft", "astept_max_itemi", "sha256_examen", "sha256_raf
               "itemi_atinsi", "ids_itemi_atinsi", "itemi_examen", "verdict"}
 CHEI_NERULAT = {"examen", "raft", "astept_max_itemi", "sha256_examen", "sha256_raft", "verdict", "de_ce"}
 NERULAT = ("LIPSĂ", "ALTĂ SUMĂ")
+VERSIUNE = "vr-1.1"
+
+
+def suma_raftului_buna(suma: str | None, raft: dict) -> bool:
+    """Suma scrisă la rulare față de plan: egală cu `sha256`; dacă planul n-o are, la fel ca `sha256_scurt`
+    („început…sfârșit”); dacă planul n-are niciuna, orice sumă (se scrie la prima rulare)."""
+    if raft.get("sha256") is not None:
+        return suma == raft["sha256"]
+    scurt = raft.get("sha256_scurt")
+    if scurt is None:
+        return True
+    inceput, sep, sfarsit = scurt.partition("…")
+    return (bool(sep) and isinstance(suma, str) and len(suma) == 64 and len(inceput) >= 6 and len(sfarsit) >= 4
+            and suma.startswith(inceput) and suma.endswith(sfarsit))
 
 
 def verdict_asteptat(m: int | None, atinsi: int) -> str:
@@ -68,7 +83,7 @@ def verifica(plan_bytes: bytes, rez: dict) -> tuple[list[str], dict[str, int]]:
                 g.append(f"{eticheta}: chei necunoscute {sorted(set(r) - CHEI_NERULAT)}")
             if r.get("de_ce") not in (q["examen"], q["raft"]):
                 g.append(f"{eticheta}: „de_ce” nu numește examenul sau raftul")
-            if r.get("sha256_raft") not in (None, raft["sha256"]) and v != "ALTĂ SUMĂ":
+            if r.get("sha256_raft") is not None and not suma_raftului_buna(r["sha256_raft"], raft) and v != "ALTĂ SUMĂ":
                 g.append(f"{eticheta}: suma raftului ≠ plan")
             continue
         if v == "REFUZ":
@@ -78,7 +93,7 @@ def verifica(plan_bytes: bytes, rez: dict) -> tuple[list[str], dict[str, int]]:
             g.append(f"{eticheta}: cheile ≠ cele știute (lipsă {sorted(CHEI_RULAT - set(r))}, "
                      f"în plus {sorted(set(r) - CHEI_RULAT)})")
             continue
-        if r["sha256_raft"] != raft["sha256"]:
+        if not suma_raftului_buna(r["sha256_raft"], raft):
             g.append(f"{eticheta}: suma raftului ≠ plan")
         if ex.get("sha256") is not None and r["sha256_examen"] != ex["sha256"]:
             g.append(f"{eticheta}: suma examenului ≠ plan")

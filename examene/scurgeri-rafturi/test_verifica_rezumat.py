@@ -100,5 +100,67 @@ class T(unittest.TestCase):
         self.assertEqual(vr.main(["--plan", str(self.plan), "--rezumat", str(self.d / "nu-e.json")]), 2)
 
 
+class TSumaScurta(unittest.TestCase):
+    """vr-1.1: un raft cu suma doar scurtă în plan („început…sfârșit”, ca ELTeC în plan-2)."""
+
+    def setUp(self):
+        self.tmp = tempfile.TemporaryDirectory()
+        d = self.d = Path(self.tmp.name)
+        self.ex = jl(d / "ex.jsonl", [{"id": "p1", "text": LUNG_A}, {"id": "p2", "text": LUNG_B}])
+        self.r = jl(d / "r.jsonl", [{"id": "a", "text": "curat"}, {"id": "b", "text": "zis: " + LUNG_A}])
+
+    def tearDown(self):
+        self.tmp.cleanup()
+
+    def ruleaza(self, scurt):
+        s = sha(self.r)
+        p = {"versiune": "test-scurt",
+             "examene": {"E": {"sha256": sha(self.ex), "fel": "text", "metoda": "caractere50"}},
+             "rafturi": {"R": {"sha256": None, "sha256_scurt": scurt(s)}},
+             "randuri": [{"examen": "E", "raft": "R", "astept_max_itemi": 1}]}
+        plan = self.d / f"plan-{len(list(self.d.iterdir()))}.json"
+        plan.write_text(json.dumps(p), encoding="utf-8")
+        dosar = self.d / f"iesire-{plan.stem}"
+        self.assertEqual(rp.main(["--plan", str(plan), "--dosar", str(dosar),
+                                  "--loc", f"E={self.ex}", "--loc", f"R={self.r}"]), 0)
+        rez = json.loads((dosar / "REZUMAT.json").read_text(encoding="utf-8"))
+        self.assertEqual(rez["randuri"][0]["sha256_raft"], s)  # suma întreagă scrisă la rulare
+        return vr.verifica(plan.read_bytes(), rez)
+
+    def test_scurta_potrivita_e_buna(self):
+        g, numar = self.ruleaza(lambda s: s[:8] + "…" + s[-5:])
+        self.assertEqual(g, [])
+        self.assertEqual(numar, {"ÎN AȘTEPTARE": 1})
+
+    def test_scurta_nepotrivita_e_greseala(self):
+        g, _ = self.ruleaza(lambda s: ("0" if s[0] != "0" else "1") + s[1:8] + "…" + s[-5:])
+        self.assertTrue(any("suma raftului" in x for x in g))
+        g, _ = self.ruleaza(lambda s: s[:8] + s[-5:])  # fără „…”: nu se poate judeca → greșeală
+        self.assertTrue(any("suma raftului" in x for x in g))
+
+    def test_functia_direct(self):
+        s = "ab" * 32
+        self.assertTrue(vr.suma_raftului_buna(s, {"sha256": s}))
+        self.assertFalse(vr.suma_raftului_buna(s, {"sha256": "cd" * 32}))
+        self.assertTrue(vr.suma_raftului_buna(s, {"sha256": None}))  # nicio sumă în plan: se scrie la prima rulare
+        self.assertTrue(vr.suma_raftului_buna(s, {"sha256": None, "sha256_scurt": "ababab…abab"}))
+        self.assertFalse(vr.suma_raftului_buna(s, {"sha256": None, "sha256_scurt": "ab…ab"}))  # prea scurtă
+        self.assertFalse(vr.suma_raftului_buna("ab", {"sha256": None, "sha256_scurt": "ababab…abab"}))
+
+
+class TPlan2(unittest.TestCase):
+    """`plan_tuf_2.json` din hub: se citește cu `ruleaza_plan`, doar R4, fiecare raft fără sumă are suma scurtă."""
+
+    def test_plan2(self):
+        plan = rp.citeste_plan(AICI / "plan_tuf_2.json")
+        self.assertEqual(plan["versiune"], "plan-2")
+        self.assertEqual({r["examen"] for r in plan["randuri"]}, {"R4"})
+        self.assertEqual(plan["examene"]["R4"]["sha256"],
+                         "9fb6a1105fe6b7179ccb67ac1d7d4c6d4294acdbc9a9df644818ea909b4666f5")
+        for nume, raft in plan["rafturi"].items():
+            self.assertTrue(raft["sha256"] is not None or "…" in raft.get("sha256_scurt", ""), nume)
+        self.assertEqual([r["astept_max_itemi"] for r in plan["randuri"]], [2, 0, 2])
+
+
 if __name__ == "__main__":
     unittest.main()

@@ -83,3 +83,31 @@ verificat cu **`verifica_rezumat.py`** (nou; doar citește cele două JSON; 7 te
   `r4/zero/scurgeri_zero.py` pe workstation, cu `surse_zero.json` (~3–4 ian); cifra de aici e verificarea de dinainte.
 - **Rămân deschise:** CM-1 × rafturile noi (pasul 3 al CM-1, pe workstation) și `lista-adrian-01` (când există).
 - Pentru o rulare viitoare: `python3 -I verifica_rezumat.py --plan plan_tuf.json --rezumat <REZUMAT.json>` (cod 0 = bun).
+
+## Cântarul C-217 (B) (Laboratorul, 29 dec 06:24–06:40) — văzut 29 dec 08:25
+`laborator-tuf/biblioteca/cantar-rafturi-20261229/SUME.md` §2: `scurgeri_raft.py`, R4 `9fb6a110…66f5` (= plan-1),
+`caractere50`, pe cele 6 **felii de 10 MB** și pe busolă: **0 itemi atinși din 69, 0 înregistrări atinse**; CM-1 nu e pe TUF.
+Cum aștepta biblioteca. Laboratorul n-a dat `REZUMAT.json` (n-a rulat prin plan), deci doar cifra din `SUME.md`, nu o
+verificare cu `verifica_rezumat.py`. **Ce nu acoperă:** feliile sunt bucăți din rafturi — 10 MB din cei 100 MB ai
+Wikisource, 10 MB din cei 163 MB ai DGT-Acquis, 25 din cele 77 de romane ELTeC. Rafturile **întregi** Wikisource,
+DGT-Acquis și ELTeC nu au fost încă verificate față de R4 (M-83 a avut alte 4 rafturi).
+
+## Plan-2: rafturile întregi Wikisource, DGT-Acquis, ELTeC × R4 (scris 29 dec 08:27, înainte de cifra lor)
+`plan_tuf_2.json` (`8b83a19a…3d7a`): 3 rânduri, doar R4 (CM-1 rămâne la workstation). **Așteptările:** Wikisource ≤ 2,
+DGT-Acquis 0, ELTeC ≤ 2 itemi atinși (de ce: în plan). Le-am scris după ce am văzut felia de 10 MB (0), înainte de raftul
+întreg. Un item atins **nu se scoate din examen**: textul atins iese din învățare (regula dintotdeauna); id-urile rămân pe TUF.
+ELTeC are în hub doar suma scurtă a `texte.jsonl` (`ca95e9f0…5ef3e`): planul o ține ca `sha256_scurt`, `ruleaza_plan.py`
+scrie suma întreagă la rulare, iar `verifica_rezumat.py` vr-1.1 cere ca ea să înceapă și să se termine așa.
+Programele de pe TUF sunt **aceleași ca la M-83** (`scurgeri_raft.py` `45b3d3de…`, `ruleaza_plan.py` `4ad69f06…`); nou e
+doar planul. Pe TUF, ~2–3 minute (≈ 300 MB), doar citire, nimic descărcat:
+
+```sh
+cd $H/examene/scurgeri-rafturi && sha256sum -c SHA256SUMS && python3 -m unittest test_scurgeri_raft test_ruleaza_plan test_verifica_rezumat  # 25 OK
+python3 -I ruleaza_plan.py --plan plan_tuf_2.json --dosar ~/scurgeri-rafturi-20261229 \
+  --loc R4=<dosarul R4>/itemi_r4.jsonl --loc wikisource-ro=<D-wikisource>/raft/curat.jsonl \
+  --loc dgt-acquis=<biblioteca>/legi-ue-dgt-20261227/ue/docs.jsonl --loc eltec-rom=<D-cantar>/eltec-v1/texte.jsonl
+```
+În hub vine doar `REZUMAT.json`, în `laborator-tuf/biblioteca/scurgeri-rafturi-20261229/`; eu îl verific la prima pornire:
+`python3 -I verifica_rezumat.py --plan plan_tuf_2.json --rezumat <REZUMAT.json>` (cod 0 = bun). Regula care hotărăște rămâne
+`r4/zero/scurgeri_zero.py` pe workstation, cu `surse_zero.json` (~3–4 ian); cifra de aici e verificarea de dinainte, ca la M-83.
+`verifica_rezumat.py` vr-1.1 dă tot BUN pe rezumatul M-83 (10 / 10).
