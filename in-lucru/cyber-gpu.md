@@ -1,1 +1,1 @@
-liber · terminat 2026-12-29 06:35 (sesiunea 545) · următorul pas: coada goală (nr. 68 închis); proba-24 reluată după 1 MiB în OS (ZR-1…ZR-4); F7N după 5 ian; FA-1…FA-5, R4P / LP la probele lor; CGQ-1 / CGQ-3 la prima noapte cu cheia G
+ocupat · început 2026-12-29 10:10 · sarcina: C-216 verdictul probei „fără acc” (FA-1…FA-5) + regula adusă la zi pentru reluarea cu --rata-pe-pas · estimat gata: 11:40
