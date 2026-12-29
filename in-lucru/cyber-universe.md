@@ -1,1 +1,1 @@
-liber · terminat 2026-12-29 20:17 · următorul pas: proba a doua R-4 pe 10e4396 (centrul); numele programului pe lansare dacă îl cere Cyber-GPU; alegerea (a) / (b) pentru „fără acc” (C-216); restul C-215 (B): „Rezumă” / „Antrenare” în meniu (aștept alegerea centrului)
+ocupat · început 2026-12-29 20:38 · sarcina: PREDARE e25-revizie-os (RO65-1/2/3, afișarea ferestrei de chat Kronos) · estimat gata: 22:00
