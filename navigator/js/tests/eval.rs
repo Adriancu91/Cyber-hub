@@ -523,3 +523,26 @@ fn split_finds_every_separator() {
     "#;
     assert_eq!(run(src), "4:a/b//c 2:/a 3:// 3:x/y/z 1:ab 3:a/b/ 2:one/two 2:a/ 2:ab/ 2:/ab 2:a/b 2:/ 1:");
 }
+
+#[test]
+fn split_by_a_regexp_directly() {
+    // Part 284: with the engine's own RegExp and exec, @@split matches at each place directly; with a subclass, the steps as written.
+    let src = r#"
+        var show = (a) => a.length + ':' + a.map((x) => x === undefined ? 'U' : x).join('/');
+        var out = [
+            'a1b2c3'.split(/\d/), 'a1b2c3'.split(/(\d)/), 'abc'.split(/(?:)/), ''.split(/x/), ''.split(/(?:)/),
+            'a,b;c'.split(/[,;]/, 2), '\ud83d\ude00x'.split(/(?:)/u), '\ud83d\ude00x'.split(/(?:)/).map((x) => x.length), 'test'.split(/(t)?e/),
+            'xaybz'.split(/(a)|(b)/), 'AbAB'.split(/a/i), 'a b  c'.split(/ */), 'x\ny'.split(/^/m), 'aXbxc'.split(/x/iy),
+        ].map(show);
+        var calls = 0;
+        class R extends RegExp { exec(s) { calls++; return super.exec(s); } }
+        out.push(show('a-b-c'.split(new R('-'))), calls);
+        var re = /-/g; re.lastIndex = 7;
+        out.push(show('p-q'.split(re)), re.lastIndex);
+        print(out.join(' '));
+    "#;
+    assert_eq!(
+        run(src),
+        "4:a/b/c/ 7:a/1/b/2/c/3/ 3:a/b/c 1: 0: 2:a/b 2:\u{1F600}/x 3:1/1/1 3:/t/st 7:x/a/U/y/U/b/z 3:/b/B 3:a/b/c 2:x\n/y 3:a/b/c 3:a/b/c 5 2:p/q 7"
+    );
+}
