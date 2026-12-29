@@ -342,9 +342,9 @@ fn builtin_exec(vm: &mut Vm, r: ObjId, s: &JsStr) -> Res<Value> {
     if legacy {
         let last_paren = if indices.len() > 1 { indices.last().copied().flatten() } else { None };
         let spans = indices.iter().take(10).copied().collect();
-        vm.regexp_statics = Statics { subject: Some(s.clone()), input: None, spans, last_paren, invalid: false };
+        *vm.regexp_statics = Statics { subject: Some(s.clone()), input: None, spans, last_paren, invalid: false };
     } else {
-        vm.regexp_statics = Statics { invalid: true, ..Statics::default() };
+        *vm.regexp_statics = Statics { invalid: true, ..Statics::default() };
     }
     if has_indices {
         let ia = vm.new_array(Vec::new());
@@ -964,7 +964,7 @@ fn legacy_set_input(vm: &mut Vm, t: Value, args: &[Value], _n: Option<ObjId>) ->
 }
 
 fn setup_legacy(vm: &mut Vm, rc: ObjId) {
-    vm.regexp_statics = Statics::default();
+    *vm.regexp_statics = Statics::default();
     let mut list: Vec<(String, usize, bool)> = alloc::vec![
         ("input".into(), 0, true),
         ("$_".into(), 0, true),
