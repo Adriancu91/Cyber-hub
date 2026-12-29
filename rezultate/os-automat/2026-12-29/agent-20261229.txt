@@ -42,3 +42,9 @@ Nu apar erori sau avertismente. Doua mici abateri: placa de retea a semnalat ca 
 **Retea:** merge, cu fir la 100 Mb/s, cu adresa primita automat. Discurile si stick-ul sunt montate, cu scriere permisa.
 **Abateri:** nicio eroare si niciun avertisment. Placa de retea a raportat la pornire ca un pas de initializare n-a venit (LAN_INIT_DONE), dar legatura functioneaza normal. Cititorul de carduri e gol (nu e o eroare). In /usb/lucrari nu e nicio lucrare.
 
+2026-12-29 12:00 tura 1
+**Acum:** lista automata e in lucru, ultimul pas pornit este [4/4] antrenare punct-513. Jurnalul nu arata inca pasi, viteza, pierderi sau temperatura pentru ea. Calculatorul e pornit de circa 11 minute.
+**Testul pe placa video (nr. 2):** toti cei 17 pasi au trecut, cu 32375 scrieri. Placa are 8192 MiB memorie. Raportul e salvat pe stick si a fost trimis in hub (trimiterea s-a incheiat fara eroare).
+**Memorie:** libera 128879 MiB, folosita circa 1,8 GiB. Reteaua e conectata la 100 Mb/s.
+**Abateri:** sistemul a blocat 11 scrieri cerute in afara zonei permise, toate la pasul i8e-golden. Testul a trecut totusi. Firul 9 s-a oprit fortat (cod -9), iar jurnalul nu spune ce era.
+
