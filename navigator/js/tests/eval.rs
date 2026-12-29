@@ -490,3 +490,36 @@ fn defining_changes_a_found_key_in_its_place() {
          k0k2k3k4k5k6k7k8k9k10k11k1|k2k3k4k5k6k7k8k9k10k11k1|g|again|v|v|{\"value\":\"again\",\"writable\":false,\"enumerable\":true,\"configurable\":true}|false|true|last"
     );
 }
+
+#[test]
+fn a_remembered_place_is_checked_by_its_letters() {
+    // Part 282: the place remembered at `o.ab` is used only when the key there is `ab` (keys made elsewhere, of the same length).
+    let src = r#"
+        var k = (s) => s.split('').join('');
+        var objs = [{}, {}, {}, {}, {}];
+        objs[0][k('ab')] = 1;
+        objs[1][k('ba')] = 'x'; objs[1][k('ab')] = 2;
+        objs[2][k('ba')] = 'x';
+        objs[3][k('ab')] = 4; delete objs[3][k('ab')]; objs[3][k('cd')] = 'y'; objs[3][k('ab')] = 5;
+        objs[4] = Object.create(objs[1]); objs[4][k('ba')] = 'z';
+        var out = [];
+        for (var r = 0; r < 3; r++) for (var o of objs) out.push(o.ab);
+        for (var o of objs) o.ab = 'w' + out.length;
+        print(out.join(',') + '|' + objs.map((o) => o.ab + Object.keys(o).join('')).join(','));
+    "#;
+    assert_eq!(run(src), "1,2,,5,2,1,2,,5,2,1,2,,5,2|w15ab,w15baab,w15baab,w15cdab,w15baab");
+}
+
+#[test]
+fn split_finds_every_separator() {
+    // Part 283: the separator is looked for by its first unit, then compared whole.
+    let src = r#"
+        var out = [
+            'a,b,,c'.split(','), 'aaa'.split('aa'), 'abab'.split('ab'), 'xabyabz'.split('ab'), 'ab'.split('abc'),
+            'a\u00e9b\u00e9'.split('\u00e9'), 'one  two'.split('  '), 'aab'.split('ab'), 'abc'.split('c'), 'cab'.split('c'),
+            'a-b-c'.split('-', 2), 'x'.split('x'), ''.split('a'),
+        ];
+        print(out.map((a) => a.length + ':' + a.join('/')).join(' '));
+    "#;
+    assert_eq!(run(src), "4:a/b//c 2:/a 3:// 3:x/y/z 1:ab 3:a/b/ 2:one/two 2:a/ 2:ab/ 2:/ab 2:a/b 2:/ 1:");
+}
