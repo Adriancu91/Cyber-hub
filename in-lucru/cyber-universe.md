@@ -1,1 +1,1 @@
-ocupat · început 2026-12-29 07:39 · sarcina: predarea Cyber-GPU 545 p. 2–3 (biblioteca nvidia-ga104 367721c → e9c4ba4, fereastra BAR0; StepCut::fit_line în poarta formei) · estimat gata: 10:00
+liber · terminat 2026-12-29 08:17 · următorul pas: Cyber-GPU R-4 (--act-comun / --ln-comun) legat în OS, oprit implicit; apoi unirea wip/P6-660 + categoria Kronos
