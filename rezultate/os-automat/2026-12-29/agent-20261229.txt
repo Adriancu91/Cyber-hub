@@ -36,3 +36,9 @@ Nu apar erori sau avertismente. Doua mici abateri: placa de retea a semnalat ca 
 - Protecția sistemului a blocat 11 scrieri cerute în afara zonei permise, toate la pasul i8e-golden. Testul a trecut totuși.
 - Firul 9 a fost oprit forțat (cod -9) la 644 s.
 
+2026-12-29 11:49 tura 1
+**Acum ruleaza:** lista automata, pasul 2 din 4: un test pe placa video de 200 de pasi. Calculatorul e pornit de abia 40 de secunde, iar in jurnal inca nu exista cifre de la test (pasi facuti, viteza, pierderi).
+**Memorie:** libere aproape 130.700 MiB, folosite doar ~58 MiB. Nu exista date despre temperatura.
+**Retea:** merge, cu fir la 100 Mb/s, cu adresa primita automat. Discurile si stick-ul sunt montate, cu scriere permisa.
+**Abateri:** nicio eroare si niciun avertisment. Placa de retea a raportat la pornire ca un pas de initializare n-a venit (LAN_INIT_DONE), dar legatura functioneaza normal. Cititorul de carduri e gol (nu e o eroare). In /usb/lucrari nu e nicio lucrare.
+
