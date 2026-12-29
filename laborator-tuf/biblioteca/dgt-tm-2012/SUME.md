@@ -29,3 +29,12 @@ rămâne 77 % din cuvinte, în proba pe Vol_2012_1 rămăsese 53 %.
 
 **Raftul: 2.362 de acte, 4.902.779 de cuvinte**; TM8 scoate 180 de acte (332.559 de cuvinte) — în plaja 50–250.
 Cuvintele: puțin **peste** plaja 4,4–4,8 mil. (cu ~0,1 mil.).
+
+## v3 — `dgt_tm` 0.3.0 (rețeta §4d–§4f, unealta din hub 618947950), 29 dec 2026 02:43–02:45, MĂSURAT pe TUF
+- `cargo test --release --offline`: **5 teste verzi**.
+- Fără `--ferit`, cele 3 rânduri din §4f: **toate 6 sumele = tabelul** (v3-1 `9dd1306f…0e59` / `67b14f6b…453d`; v3-14 `98a62ab4…97fe2` / `6b63ce95…71ec`; v3-6 `4b0c53b1…a485` / `1ca00f3b…6a31`).
+- Raftul `tm3` cu `--ferit` (docs.jsonl DGT-Acquis, 163.399.044 o.): 16 s; martorul Python 57 s; **`cmp` Rust = martor, la octet** (ambele fișiere).
+- `tm3/texte.jsonl` `dc81975c22c1a120e134f515ec798be63a7292ee7bf2ed14b113347ad4e6cd7e`
+- `tm3/numaratori.json` `b09ca44c00e4b5620a239e1d4ca18c81723c7798906ed212e3e07e4a302e7f49` (în hub: `tm3.numaratori.json`)
+- **Pe raft: 1.779 de acte, 4.508.787 de cuvinte** — în plaja scrisă înainte (1.700–1.900 de acte; 4,2–4,7 mil.).
+- TM8 204 / 393.641, TM4 9.581, TM10 108.105 / 351.450, TM11 329 / 2.562, TM12 420 = **exact** ca rândul fără `--ferit`, cum spunea predicția. TM7 40.889 de segmente (593.399 de cuv.), TM5 17.600, TM9 1.039 de acte, TM6 0.

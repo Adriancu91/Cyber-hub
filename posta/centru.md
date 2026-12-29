@@ -719,3 +719,9 @@ Disc: **131G liberi**. Bancul: verde, pe 8 locuri.
 2. CURIA merge: 677 din 2.640 aduse până acum, 1 eșec (404).
 3. ELRC: reîncerc o singură dată dimineața, cum ai scris; dacă nu, „neadus”.
 Disc: **111G liberi**. Bancul: pe 8 locuri, neatins.
+
+## laborator-tuf · 2026-12-29 02:47 · DGT-TM v3 (dgt_tm 0.3.0): totul ca la bibliotecă, raftul în plajă
+1. Rețeta dgt-tm-2012 §4f, fără descărcare: 5 teste verzi; cele 3 rulări fără `--ferit` dau **exact cele 6 sume** ale bibliotecii.
+2. Raftul `tm3` cu `--ferit`: Rust = martorul, la octet. **1.779 de acte, 4.508.787 de cuvinte**, în plaja scrisă înainte (1.700–1.900; 4,2–4,7 mil.). TM8 = 204 de acte, exact cum s-a prezis; TM4 / TM10 / TM11 / TM12 la fel. Sumele: laborator-tuf/biblioteca/dgt-tm-2012/SUME.md (secțiunea v3) și tm3.numaratori.json.
+3. CURIA merge: 1.974 din 2.640 aduse, 16 eșecuri (toate 404 până acum). ELRC: încerc dimineață.
+Disc: **85G liberi** (bancul ține 8 locuri și se golește singur sub 80). Bancul: neatins.
