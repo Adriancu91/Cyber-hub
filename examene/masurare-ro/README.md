@@ -14,7 +14,8 @@ dă text, nu intră în verdictul §4. Nicio cifră nu există încă: niciun mo
 | `program/test_bpo.py` | 33 de teste (19 merg și fără PyTorch; 2 doar cu repo-ul Kronos / tokenizerul adevărat) |
 | `RISCURI.md` | (3) riscurile |
 | `SUME_GPT_NEO_RO_125M.txt` | sumele SHA-256 așteptate ale fișierelor modelului, versiunea `5b9beb89…` (pentru `--sume`) |
-| `SHA256SUMS` | sumele celor 3 programe |
+| `aducere/` | (29 dec) programul pentru sursa A a textului de probă: hartă, aducere, construire, 21 de teste (`aducere/README.md`) |
+| `SHA256SUMS` | sumele programelor (3 + 3 din `aducere/` + `REGULA_A.json`) |
 
 ## Ce am aflat azi (de știut înainte de orice rulare)
 - **Modelul e probabil deja pe workstation.** Kronos l-a mai folosit: `unelte/compara_externe.py` (17 oct 2026) fixează

@@ -40,3 +40,11 @@
 12. **(29 dec) Stilul stenogramelor parlamentare, dacă intră C:** raftul `stenograme-ro` (1996–2018) l-ar face pe Kronos
     obișnuit cu stilul, pe GPT-Neo nu (corpusul lui n-are, din ce se știe, stenogramele Camerei). Diferența ar arăta „mai
     bun” fără să fie limba în general. Propun: dacă C intră, nota pe C se raportează separat (doar informativ), ca la A / B.
+13. **(29 dec) Sursa A nu se vede din cloud.** Paginile răspund, dar conținutul nu ajunge; `robots.txt` necitit. Forma paginii
+    (semnul limbii, vorbitorul, procedura) nu e cunoscută → `REGULA_A.json` rămâne nefixată până la harta de pe TUF;
+    nimic nu se ghicește. Dacă pagina română nu arată limba ținută, condiția „în original” nu se poate dovedi → A iese, intră C.
+14. **(29 dec) Intervențiile scurte.** Pragul de 1.000 de octeți (scris pe 28 dec) taie multe intervenții de un minut; rămân
+    mai ales cele lungi (rapoarte, dezbateri), cu alt stil. Pragul nu se schimbă; numărătoarea `ro_scoase_sub_1000_octeti`
+    din raport arată cât s-a tăiat.
+15. **(29 dec) Nume în text.** Numele vorbitorului se scoate (regula `vorbitor`), dar în text rămân adresări („Doamnă
+    președintă”, nume de colegi, persoane publice). Textul nu iese de pe TUF / workstation; în hub nu intră nimic din el.

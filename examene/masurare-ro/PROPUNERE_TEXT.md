@@ -71,3 +71,8 @@ ajunge, intră C.
 - **De știut pentru C:** raftul `stenograme-ro` (ELRC-SHARE, 1996–2018) e încă neadus; dacă intră în amestec, stilul
   stenogramelor e cunoscut lui Kronos și nu lui GPT-Neo (risc nou, `RISCURI.md` 12). Data > 2024-04-07 rămâne poarta.
 - Programul de aducere pentru A îl scriu după răspunsul bibliotecii (partea română în original? adresele, `robots.txt`).
+
+## 7. Programul pentru A (29 dec 2026, 04:30–05:30; nicio cifră de model nu există)
+- `aducere/` (versiunea 0.1): `aduce_a.py` (hartă → aducere), `construieste_a.py` (regula §3 / §6, în cod), `REGULA_A.json`
+  (nefixată), 21 de teste. Din cloud site-ul nu se citește → întâi harta pe TUF (doar numere), apoi regula de citire fixată,
+  apoi aducerea. Pașii și predicția: `aducere/README.md`.

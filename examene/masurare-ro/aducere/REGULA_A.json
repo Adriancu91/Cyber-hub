@@ -1,0 +1,9 @@
+{
+ "fixat": false,
+ "nota": "NEFIXATĂ. Se completează DUPĂ harta de pe TUF (aduce_a.py --harta), din numărătorile ei, și se fixează de centru cu Kronos înainte de orice cifră. Valorile de mai jos sunt doar forma, nu ghicite.",
+ "bloc": {"tag": null, "clasa": null},
+ "vorbitor": {"tag": null, "clasa": null},
+ "procedura": {"tag": null, "clasa": null},
+ "semn_limba": {"fel": "paranteza_la_inceput", "regex": "^\\(([A-Z]{2})\\)\\s*"},
+ "fara_semn_inseamna": null
+}
