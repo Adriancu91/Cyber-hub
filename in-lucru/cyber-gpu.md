@@ -1,1 +1,1 @@
-ocupat · început 2026-12-29 18:08 · sarcina: C-216 verdictul R4P / LP (proba R-4, cand-886f) + tabelul „fără acc” + R-4 la 20 × 768 · estimat gata: 19:15
+liber · terminat 2026-12-29 18:17 (sesiunea 548) · următorul pas: coada goală (nr. 72 închis); proba R4P′ / RL (I16 + V-R4 + V-R4LN) la centru + OS (ambele opțiuni pe un rând); proba-24 după 76a804e + rândurile OS a–c (RC-1…RC-4); „fără acc” noaptea la Adrian (~3 ian); F7N după 5 ian
