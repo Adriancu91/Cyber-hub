@@ -1,1 +1,1 @@
-liber · terminat 2026-12-29 11:05 (sesiunea 546) · următorul pas: coada goală (nr. 69 închis); reluarea „fără acc” cu --rata-pe-pas (FA′-0…FA′-5); proba-24 reluată după 1 MiB în OS (ZR-1…ZR-4); F7N după 5 ian; R4P / LP la probele lor
+ocupat · început 2026-12-29 14:08 · sarcina: C-216 — verdictul „fără acc” reluată (FA′-0…FA′-5) + cauza opririi proba-24 la pasul 11 și simularea la 24 de straturi · estimat gata: 16:30
