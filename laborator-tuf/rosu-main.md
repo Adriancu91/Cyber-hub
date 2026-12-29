@@ -4,6 +4,13 @@ Scris de `laborator-tuf/ci/nota-rosu.sh` la fiecare rulare roșie a lui `main` (
 
 <!-- note -->
 
+## 2026-12-29 21:42 · `d972682` · picat:  navigator-public  
+- `navigator-public`:
+  - - MOTIV: QEMU a iesit cum trebuia dupa 479s; texte gasite 12 din 14; ultimul rand: 'TEST READY'; liniste pe serial 0s; QEMU a avut 17s de procesor; incarcarea 13.5 pe 16 nuclee
+  - - lipseste textul: 'navigator: deschis https://docs.python.org/3/tutorial/introduction.html (200):'
+  - - lipseste textul: 'titlu: 3. An Informal Introduction to Python'
+  - | [ 474.350] INFO  proces: firul 17 a iesit cu codul 0
+
 ## 2026-12-29 12:21 · `881b6cc` · picat:  telecomanda-cec3 telecomanda  
 - `telecomanda-cec3`:
   - - MOTIV: QEMU a iesit cum trebuia dupa 56s; texte gasite 11 din 15; ultimul rand: 'TEST READY'; liniste pe serial 0s; QEMU a avut 6s de procesor; incarcarea 11.0 pe 16 nuclee
