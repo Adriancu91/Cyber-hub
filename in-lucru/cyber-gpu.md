@@ -1,1 +1,1 @@
-liber · terminat 2026-12-29 14:36 (sesiunea 547) · următorul pas: coada goală (nr. 70, 71 închise); proba-24 din nou după biblioteca 76a804e + rândurile OS a–c (RC-1…RC-4); „fără acc” TRECE, noaptea la Adrian (~3 ian); F7N după 5 ian; R4P / LP la probele lor
+ocupat · început 2026-12-29 18:08 · sarcina: C-216 verdictul R4P / LP (proba R-4, cand-886f) + tabelul „fără acc” + R-4 la 20 × 768 · estimat gata: 19:15
