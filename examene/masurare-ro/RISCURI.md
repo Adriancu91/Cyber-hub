@@ -48,3 +48,8 @@
     din raport arată cât s-a tăiat.
 15. **(29 dec) Nume în text.** Numele vorbitorului se scoate (regula `vorbitor`), dar în text rămân adresări („Doamnă
     președintă”, nume de colegi, persoane publice). Textul nu iese de pe TUF / workstation; în hub nu intră nimic din el.
+16. **(29 dec, după hartă) Paravanul site-ului.** `europarl.europa.eu/doceo` dă 403 roboților (10 / 10 zile, M-84), deși
+    `robots.txt` îngăduie. Nu se ocolește (alt nume de program, browser, copii din alte locuri = nu). O cale prin altă gazdă
+    (portalul de date deschise, `DUPA_HARTA_A.md` §3) cere hotărârea centrului și „da”-ul lui Adrian pentru gazdă.
+17. **(29 dec) Licența portalului.** CC BY 4.0 e scrisă pentru datele portalului; dacă acoperă și textul stenogramei nu
+    știu. Până citește biblioteca, temeiul pentru text rămâne avizul juridic al Parlamentului (doar măsurare, sursa numită).

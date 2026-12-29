@@ -1,1 +1,1 @@
-ocupat · început 2026-12-29 16:30 · sarcina: §9 textul de probă — harta A a venit (0/10, HTTP 403): A cade după regula scrisă, pregătesc C · estimat gata: 18:00
+liber · terminat 2026-12-29 16:35 · următorul pas: aștept hotărârea centrului pe A′ (portalul PE) și citirile de pe TUF (cdep.ro, portalul); aștept REZUMAT plan-2 + plan-3; aștept scurgerile pe amestecul nou (~3–4 ian)

@@ -76,3 +76,9 @@ ajunge, intră C.
 - `aducere/` (versiunea 0.1): `aduce_a.py` (hartă → aducere), `construieste_a.py` (regula §3 / §6, în cod), `REGULA_A.json`
   (nefixată), 21 de teste. Din cloud site-ul nu se citește → întâi harta pe TUF (doar numere), apoi regula de citire fixată,
   apoi aducerea. Pașii și predicția: `aducere/README.md`.
+
+## 8. După harta A (29 dec 2026, 16:30; nicio cifră de model nu există)
+- Harta (M-84): 10 / 10 zile HTTP 403 (paravanul site-ului), 0 pagini → **A, cum e scrisă, cade la „reguli”**; predicția
+  hărții nu se poate judeca. După §6 intră C, din care `senat.ro` nu trece (doar necomercial) și `cdep.ro` e necitit.
+- O cale nouă pentru aceeași sursă (portalul de date deschise al Parlamentului, altă gazdă) și ordinea mea, scrisă înainte de
+  răspunsuri: `DUPA_HARTA_A.md`. Regula §3 / §6 și pragul (≥ 200 de documente, ≥ 500.000 o.) rămân neschimbate.

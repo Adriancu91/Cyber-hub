@@ -15,6 +15,7 @@ dă text, nu intră în verdictul §4. Nicio cifră nu există încă: niciun mo
 | `RISCURI.md` | (3) riscurile |
 | `SUME_GPT_NEO_RO_125M.txt` | sumele SHA-256 așteptate ale fișierelor modelului, versiunea `5b9beb89…` (pentru `--sume`) |
 | `aducere/` | (29 dec) programul pentru sursa A a textului de probă: hartă, aducere, construire, 21 de teste (`aducere/README.md`) |
+| `DUPA_HARTA_A.md` | (29 dec) harta A = 10 / 10 HTTP 403 → A cade; C (`cdep.ro`) necitit; calea nouă prin portalul de date al PE, de hotărât de centru |
 | `SHA256SUMS` | sumele programelor (3 + 3 din `aducere/` + `REGULA_A.json`) |
 
 ## Ce am aflat azi (de știut înainte de orice rulare)
