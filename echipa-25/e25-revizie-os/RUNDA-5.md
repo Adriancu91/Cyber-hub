@@ -1318,3 +1318,27 @@ Am citit cod (OS `579ea678`, `d4c3953d`; biblioteca Cyber-GPU `e9c4ba4`, `gsp/wo
 
 ### Primele, acum
 1. RO55-1 (probabil) · 2. RO55-2 (probabil) · restul ca în trecerea 59; RO62-1 mărunt.
+
+## Trecerea 63 (2026-12-29 16:50–16:58) — `main` `d4c3953d..5f44a82c` (P6-672, P6-673, P6-674) și cererea `032deed` (proba-24 lămuritoare)
+Am citit cod (OS `032deedc` / `5f44a82c`; biblioteca Cyber-GPU `76a804e`: `gsp/nocat.rs`, `gsp/golden.rs` `journal_skipped`, `gpu-core/diag.rs`, `mmu.rs`), am rulat `cargo check` al nucleului (cu `test-gpu-sim` și cu `gpu-scrie`: ambele trec), `tools/verifica-rand.py` pe lista cererii și am căutat în jurnalul plăcii din hub (`rezultate/os-automat/2026-12-29/gpu-jurnal-672.txt`). Nimic în QEMU, nimic pe placă, nimic în depozitul OS. Predicția: `PREDICTIE-61.md`, scrisă înainte. Partea de siguranță: neatinsă.
+
+### Ce a intrat în `main`
+- **P6-673 (RO62-1 + §3a): corect, sigur.** `parts_per_step = p1.len() + p2.len()` (r. 21511) doar pe drumul pazei cu două locuri; rândul pasului și rândul de la capăt îl folosesc; drumul fără pază rămâne la `n_parts`. §3a (r. 13852–13861): eroarea lui #513 primește eticheta lui și `return Ok(())`. **Nu schimbă drumul** (sigur): apelantul (r. 3590) prindea deja eroarea ca rând și era ultimul pas, deci lanțul merge la fel mai departe; `train_verdicts` ia rândul (`: oprita: `), lista iese ESUAT (testele din `ciclu.rs` / `coada_lista.rs`).
+- **P6-672 (rândul „unde s-a oprit placa”, rândul zonei pe toți pașii): corect, sigur.** După oprire se citesc înapoi cele `n + 1` înregistrări ale părții prin fereastra VRAM, exact ca la așteptare (`wait_records` → `wait_window`, aceeași fereastră mutată și pusă la loc); nimic trimis. Pasul de 16 o. = `launch_cost::RECORD`, ultima citită = cea așteptată de `wait_records` (sigur). O citire refuzată devine rând („nu se stie”), nu oprire. Socoteala zonei e doar pe procesor. Oprirea plantată (`gpu oprire513-sim`) are două garduri: `!board` și comanda care pe stickul plăcii doar spune „exista doar in build-ul de test”.
+- **P6-674 (harta zonelor, rândurile `RC_TRIGGERED`): corect, sigur.** Harta e scrisă o dată la pasul 1 din adresele pe care OS-ul le-a ales deja; căutarea în tabelele de pagini se face în evidența bibliotecii (`mmu.rs` r. 422 / 486, hărți în memorie, numai pagini de 4 KiB), fără nicio citire de pe placă. Scăderile din `zone_of_va_513` sunt păzite de filtre (nu pot da sub zero); `n_slots` ≥ 1 (r. 16718); `Event::Text` are cel mult 32 de octeți (`diag.rs` r. 77). Etichetele din OS sunt aceleași cu ale bibliotecii (`RC_FAULT_VA_HI` / `LO`, `RC_TRIGGERED: …`, `mesaj GSP-RM sarit (numele)`).
+
+### Cererea `032deed` — proba-24 lămuritoare (aceeași listă)
+- **(1) În `/disk/antrenare/` scrie doar `punct-proba.ck`, ca în trecerile 60 și 61. Sigur.** Diff-ul `d4c3953d..5f44a82c` nu are nicio scriere, mutare sau ștergere de fișier (căutat pe tot `kernel/` și `tools/`). `punct.ck` 117.064, copia 88.000, modelul, pachetul și acordul: neatinse.
+- **(2) Nimic nou trimis plăcii. Sigur.** Ce e nou pe placă: doar citirea înregistrărilor după oprire (ca la așteptare) și rânduri de text; codul de simulare nu rulează pe placă.
+- **(3) Lista:** `echipa-25/e25-drum24/gata/LISTA-PROBA-24-marire.txt`, 670 o., sha256 `5d1531d69ddd4982a3c777855c64a7f0a711af5e1755a5fe1d6ca10000707f96` (recitită acum). Ambele rânduri `test-placa` și cele două `antrenare punct-513` PRIMITE la `032deedc` și la `5f44a82c` (`ceas` / `ore-max` sunt antetul listei, nu rânduri de comandă: unealta le arată ca nefiind pe lista albă, ca întotdeauna).
+- **(4) Rândurile `RC_TRIGGERED` vor ajunge în raport? Da, dacă RM le trimite (sigur pe cod, confirmat pe jurnalul din 29 dec).** Pe 29 dec `MMU_FAULT_QUEUED` și `RC_TRIGGERED` au venit la apelul RM al ștergerii cererii de viteză (`ks`), după oprire. Același apel e și acum înaintea lui `rc_after_stop_lines` (`gpu_tur.rs` r. 2183 / 2240 față de r. 2261), iar semnul din jurnal se pune la oprire, înaintea lui. Jurnalul din memorie le păstrează: inelul de 4.096 nu le pierde (pe 29 dec, de la `RC_TRIGGERED` la capătul rândului: ~170 de evenimente). Dacă RM nu pune adresa în mesaj (VA și tipul 0), rândul cu adresa lipsește, iar restul rândurilor rămân (= RC-3 NU, cinstit). Ce nu pot verifica de aici: așezarea câmpurilor `rpc_rc_triggered_v17_02` (e a Cyber-GPU, cu testul lor).
+- **De știut (probabil, nu e greșeală):** harta e a pasului 1 al rulării; o rulare are un singur plan (trecerea la simboluri se face în rândul al doilea, care își scrie harta lui), deci pentru o oprire la pasul 11 e harta bună.
+
+### Constatări noi
+- Niciuna de blocaj sau de pierdere de date. Nimic mărunt care să schimbe ce citește centrul.
+
+### Predicția 61
+1 DA · 2 DA · 3 DA · 4 DA, cu o precizare (fereastra VRAM se mută și se pune la loc, ca la orice așteptare: nu e un registru nou) · 5 DA · 6 DA · 7 DA (0) → 7 / 7.
+
+### Primele, acum
+1. RO55-1 (probabil) · 2. RO55-2 (probabil) · restul ca în trecerea 59.
