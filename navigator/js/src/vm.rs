@@ -125,6 +125,9 @@ pub struct Keys {
     pub desc: [PropKey; 6],
 }
 
+/// What `typeof` can answer.
+const TYPE_NAMES: [&str; 8] = ["undefined", "object", "boolean", "number", "string", "symbol", "bigint", "function"];
+
 /// A class element kept on the class constructor ([[Fields]], [[PrivateMethods]], static elements).
 #[derive(Clone)]
 pub struct FieldDef {
@@ -585,7 +588,7 @@ impl Vm {
             last_thrown: None,
             stopping: None,
             lists: None,
-            type_names: ["undefined", "object", "boolean", "number", "string", "symbol", "bigint", "function"].map(JsStr::from_str),
+            type_names: TYPE_NAMES.map(JsStr::from_str),
             list_names: ["items", "ids", "compute", "version", "tree", "attrs", "type", "capture"].map(JsStr::from_str),
             in_jobs: false,
             prelude: None,
@@ -911,7 +914,7 @@ impl Vm {
         let a = self.alloc(arr);
         let k = self.k_length.clone();
         if let Some(o) = self.obj_mut(a) {
-            o.props.insert(k, Prop::data(Value::Num(n as f64), true, false, false));
+            o.props.insert_new(k, Prop::data(Value::Num(n as f64), true, false, false));
         }
         a
     }
@@ -1493,20 +1496,25 @@ impl Vm {
     }
 
     pub fn type_of(&self, v: &Value) -> &'static str {
+        TYPE_NAMES.get(self.type_index(v)).copied().unwrap_or("undefined")
+    }
+
+    /// The place of `typeof v` in `TYPE_NAMES`.
+    pub fn type_index(&self, v: &Value) -> usize {
         match v {
-            Value::Obj(o) if self.undetectable(*o) => "undefined",
-            Value::Undefined | Value::Empty => "undefined",
-            Value::Null => "object",
-            Value::Bool(_) => "boolean",
-            Value::Num(_) => "number",
-            Value::Str(_) => "string",
-            Value::Sym(_) => "symbol",
-            Value::BigInt(_) => "bigint",
+            Value::Obj(o) if self.undetectable(*o) => 0,
+            Value::Undefined | Value::Empty => 0,
+            Value::Null => 1,
+            Value::Bool(_) => 2,
+            Value::Num(_) => 3,
+            Value::Str(_) => 4,
+            Value::Sym(_) => 5,
+            Value::BigInt(_) => 6,
             Value::Obj(o) => {
                 if self.obj(*o).is_callable() {
-                    "function"
+                    7
                 } else {
-                    "object"
+                    1
                 }
             }
         }
@@ -1674,6 +1682,16 @@ impl Vm {
 
     /// ValidateAndApplyPropertyDescriptor via OrdinaryDefineOwnProperty, with the Array exotic rules.
     pub fn define_own_property(&mut self, o: ObjId, k: PropKey, d: Desc) -> Res<bool> {
+        // The kind is read once: an ordinary object goes straight to OrdinaryDefineOwnProperty (part 279).
+        let ob = self.obj(o);
+        if ob.fixed != 2
+            && !matches!(
+                ob.kind,
+                Kind::Proxy { .. } | Kind::Namespace(_) | Kind::TypedArray(_) | Kind::MappedArguments { .. } | Kind::Array(_) | Kind::String(_)
+            )
+        {
+            return Ok(self.ordinary_define(o, k, d));
+        }
         if crate::proxy::is_proxy(self, o) {
             return crate::proxy::define_own_property(self, o, k, d);
         }
@@ -1722,7 +1740,7 @@ impl Vm {
                 }
                 if let Some(idx) = s.array_index() {
                     let len = self.array_len(o);
-                    let len_writable = self.obj(o).props.get(&self.k_length).map(|p| p.writable).unwrap_or(true);
+                    let len_writable = self.obj(o).props.get_at(0, &self.k_length).map(|p| p.writable).unwrap_or(true);
                     if idx as f64 >= len && !len_writable {
                         return Ok(false);
                     }
@@ -1732,7 +1750,7 @@ impl Vm {
                     if idx as f64 >= len {
                         let kl = self.k_length.clone();
                         if let Some(obj) = self.obj_mut(o) {
-                            if let Some(p) = obj.props.get_mut(&kl) {
+                            if let Some(p) = obj.props.get_at_mut(0, &kl) {
                                 p.slot = Slot::Data(Value::Num(idx as f64 + 1.0));
                             }
                         }
@@ -1910,7 +1928,7 @@ impl Vm {
             return Ok(false);
         }
         let len = self.array_len(o);
-        let lw = self.obj(o).props.get(&self.k_length).is_some_and(|p| p.writable);
+        let lw = self.obj(o).props.get_at(0, &self.k_length).is_some_and(|p| p.writable);
         if !lw || (i as f64) < len && self.obj(o).props.index_count() > 0 {
             return Ok(false);
         }
@@ -1937,7 +1955,7 @@ impl Vm {
                 e.push(v.clone());
             }
             if (i as f64) >= len {
-                if let Some(p) = obj.props.get_mut(&kl) {
+                if let Some(p) = obj.props.get_at_mut(0, &kl) {
                     p.slot = Slot::Data(Value::Num(i as f64 + 1.0));
                 }
             }
@@ -1983,7 +2001,7 @@ impl Vm {
         let kl = self.k_length.clone();
         let obj = self.obj_mut(o)?;
         let Kind::Array(e) = &mut obj.kind else { return None };
-        let p = obj.props.get_mut(&kl)?;
+        let p = obj.props.get_at_mut(0, &kl)?;
         if !p.writable || e.len() as f64 != len || matches!(e.last(), None | Some(Value::Empty)) {
             return None;
         }
@@ -2012,7 +2030,8 @@ impl Vm {
     }
 
     pub fn array_len(&self, o: ObjId) -> f64 {
-        match self.obj(o).props.get(&self.k_length) {
+        // `length` is the first key of a new array (part 280).
+        match self.obj(o).props.get_at(0, &self.k_length) {
             Some(Prop { slot: Slot::Data(Value::Num(n)), .. }) => *n,
             _ => 0.0,
         }
@@ -2034,7 +2053,7 @@ impl Vm {
         if (len32 as f64) >= old {
             return Ok(self.ordinary_define(o, self.k_length.clone(), nd));
         }
-        let writable = self.obj(o).props.get(&self.k_length).map(|p| p.writable).unwrap_or(true);
+        let writable = self.obj(o).props.get_at(0, &self.k_length).map(|p| p.writable).unwrap_or(true);
         if !writable {
             return Ok(false);
         }
@@ -2081,11 +2100,16 @@ impl Vm {
 
     /// OrdinaryDefineOwnProperty (10.1.6.1 / 10.1.6.3).
     pub fn ordinary_define(&mut self, o: ObjId, k: PropKey, d: Desc) -> bool {
-        self.lazy_proto(o, &k);
-        self.unbare_for(o, &k);
+        let ob = self.obj(o);
+        if ob.bare != 0 || matches!(ob.kind, Kind::Function(_)) {
+            self.lazy_proto(o, &k);
+            self.unbare_for(o, &k);
+        }
         let extensible = self.obj(o).extensible;
-        let current = self.obj(o).props.get(&k).cloned();
-        let Some(cur) = current else {
+        // One search for the key: a new key goes in directly, a found one is changed in its place (part 278).
+        let place = self.obj(o).props.find(&k);
+        let current = place.and_then(|i| self.obj(o).props.prop_at(i)).cloned();
+        let (Some(i), Some(cur)) = (place, current) else {
             if !extensible {
                 return false;
             }
@@ -2105,7 +2129,7 @@ impl Vm {
                 }
             };
             if let Some(obj) = self.obj_mut(o) {
-                obj.props.insert(k, p);
+                obj.props.insert_new(k, p);
             }
             return true;
         };
@@ -2141,8 +2165,8 @@ impl Vm {
         if let Some(c) = d.configurable {
             p.configurable = c;
         }
-        if let Some(obj) = self.obj_mut(o) {
-            obj.props.insert(k, p);
+        if let Some(slot) = self.obj_mut(o).and_then(|obj| obj.props.prop_at_mut(i)) {
+            *slot = p;
         }
         true
     }
@@ -2577,8 +2601,8 @@ impl Vm {
         let (kl, kn, name) = (self.k_length.clone(), self.keys.name.clone(), self.atoms.get(name));
         if let Some(obj) = self.obj_mut(o) {
             obj.props.reserve(2);
-            obj.props.insert(kl, Prop::data(Value::Num(length as f64), false, false, true));
-            obj.props.insert(kn, Prop::data(Value::Str(name), false, false, true));
+            obj.props.insert_new(kl, Prop::data(Value::Num(length as f64), false, false, true));
+            obj.props.insert_new(kn, Prop::data(Value::Str(name), false, false, true));
         }
         o
     }
@@ -5083,11 +5107,14 @@ impl Vm {
             Op::TypeofName(n) => {
                 let name = self.kname(n);
                 let env = self.cur_env();
-                let t = match self.lookup_name(env, &name)? {
-                    Some(v) => self.type_of(&v),
-                    None => "undefined",
+                let i = match self.lookup_name(env, &name)? {
+                    Some(v) => self.type_index(&v),
+                    None => 0,
                 };
-                let t = self.atoms.get(t);
+                let t = match self.type_names.get(i) {
+                    Some(t) => t.clone(),
+                    None => self.atoms.get("undefined"),
+                };
                 self.push(Value::Str(t));
             }
             Op::DeleteName(n) => {
@@ -5440,8 +5467,11 @@ impl Vm {
             }
             Op::TypeOf => {
                 let v = self.pop();
-                let t = self.type_of(&v);
-                let t = self.atoms.get(t);
+                let i = self.type_index(&v);
+                let t = match self.type_names.get(i) {
+                    Some(t) => t.clone(),
+                    None => self.atoms.get(self.type_of(&v)),
+                };
                 self.push(Value::Str(t));
             }
             Op::NewObject(n) => {
@@ -5471,7 +5501,7 @@ impl Vm {
                     let len = self.array_len(ao);
                     let kl = self.k_length.clone();
                     if let Some(o) = self.obj_mut(ao) {
-                        if let Some(p) = o.props.get_mut(&kl) {
+                        if let Some(p) = o.props.get_at_mut(0, &kl) {
                             p.slot = Slot::Data(Value::Num(len + 1.0));
                         }
                     }

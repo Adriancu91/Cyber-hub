@@ -1140,29 +1140,33 @@ pub fn to_desc(vm: &mut Vm, v: &Value) -> Res<Desc> {
 
 pub fn from_desc(vm: &mut Vm, d: &Desc) -> Value {
     let o = vm.plain_object();
-    let add = |vm: &mut Vm, n: &str, v: Value| {
-        let k = vm.atom_key(n);
+    if let Some(obj) = vm.obj_mut(o) {
+        obj.props.reserve(4);
+    }
+    // A fresh object: each of its keys is new; the keys are the machine's own (`Keys::desc`, part 281).
+    let add = |vm: &mut Vm, n: usize, v: Value| {
+        let Some(k) = vm.keys.desc.get(n).cloned() else { return };
         if let Some(obj) = vm.obj_mut(o) {
-            obj.props.insert(k, Prop::data(v, true, true, true));
+            obj.props.insert_new(k, Prop::data(v, true, true, true));
         }
     };
     if let Some(v) = &d.value {
-        add(vm, "value", v.clone());
+        add(vm, 2, v.clone());
     }
     if let Some(w) = d.writable {
-        add(vm, "writable", Value::Bool(w));
+        add(vm, 3, Value::Bool(w));
     }
     if let Some(g) = d.get {
-        add(vm, "get", g.map(Value::Obj).unwrap_or(Value::Undefined));
+        add(vm, 4, g.map(Value::Obj).unwrap_or(Value::Undefined));
     }
     if let Some(s) = d.set {
-        add(vm, "set", s.map(Value::Obj).unwrap_or(Value::Undefined));
+        add(vm, 5, s.map(Value::Obj).unwrap_or(Value::Undefined));
     }
     if let Some(e) = d.enumerable {
-        add(vm, "enumerable", Value::Bool(e));
+        add(vm, 0, Value::Bool(e));
     }
     if let Some(c) = d.configurable {
-        add(vm, "configurable", Value::Bool(c));
+        add(vm, 1, Value::Bool(c));
     }
     Value::Obj(o)
 }
@@ -1930,7 +1934,7 @@ fn cdp_n(vm: &mut Vm, o: ObjId, i: f64, v: Value) -> Res<()> {
 fn set_len(vm: &mut Vm, o: ObjId, n: f64) -> Res<()> {
     // The length is usually right already.
     if let Object { kind: Kind::Array(_), props, .. } = vm.obj(o) {
-        if matches!(props.get(&vm.k_length), Some(Prop { slot: Slot::Data(Value::Num(x)), writable: true, .. }) if *x == n) {
+        if matches!(props.get_at(0, &vm.k_length), Some(Prop { slot: Slot::Data(Value::Num(x)), writable: true, .. }) if *x == n) {
             return Ok(());
         }
     }

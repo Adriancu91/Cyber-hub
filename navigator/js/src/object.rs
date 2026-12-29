@@ -167,6 +167,28 @@ impl PropMap {
             _ => None,
         }
     }
+    /// The property with key `k`, looked for first at place `i` (where it usually is), then everywhere.
+    #[inline]
+    pub fn get_at(&self, i: usize, k: &PropKey) -> Option<&Prop> {
+        match self.entries.get(i) {
+            Some(Some((x, p))) if x == k => Some(p),
+            _ => self.get(k),
+        }
+    }
+    #[inline]
+    pub fn get_at_mut(&mut self, i: usize, k: &PropKey) -> Option<&mut Prop> {
+        let i = if matches!(self.entries.get(i), Some(Some((x, _))) if x == k) { i } else { self.find(k)? };
+        self.prop_at_mut(i)
+    }
+    /// The property at place `i` (a place from `find`).
+    #[inline]
+    pub fn prop_at(&self, i: usize) -> Option<&Prop> {
+        self.entries.get(i)?.as_ref().map(|(_, p)| p)
+    }
+    #[inline]
+    pub fn prop_at_mut(&mut self, i: usize) -> Option<&mut Prop> {
+        self.entries.get_mut(i)?.as_mut().map(|(_, p)| p)
+    }
     pub fn get(&self, k: &PropKey) -> Option<&Prop> {
         self.entries.get(self.find(k)?)?.as_ref().map(|(_, p)| p)
     }

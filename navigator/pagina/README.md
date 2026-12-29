@@ -332,6 +332,12 @@ Model de urmat: `src/arbore.rs` (arborele de probă) și `examples/pagina.rs`.
 - Locurile din `@keyframes` pot fi scrise cu `calc()` (`calc(10%)`, `entry calc(10%)`).
 - `cyber_js` **nu s-a schimbat** în sesiunea asta.
 
+### Sesiunea 84 (29 dec 2026)
+- **Schimbat doar `cyber_js`**, patru loturi mici (părțile 278–281): `src/object.rs` (`PropMap::prop_at` / `prop_at_mut`, `get_at` / `get_at_mut`), `src/vm.rs` (`ordinary_define`, `define_own_property`, `make_native`, `new_array`, citirile lui `length` ale tablourilor, `type_index`, `TYPE_NAMES`, `Op::TypeOf` / `Op::TypeofName`), `src/builtins.rs` (`from_desc`, `len_of`), un test nou în `tests/eval.rs`; `cyber_pagina` și `cyber_media` neschimbate. **De la gazdă: nimic.**
+- **Mai puțină căutare în tabelele de proprietăți:** o cheie nouă e căutată o singură dată (înainte, de două ori), una găsită se schimbă pe locul ei; un obiect obișnuit trece direct la [[DefineOwnProperty]] obișnuit; lungimea unui tablou se ia de pe primul loc al tabelului; cheile descriptorilor și răspunsurile lui `typeof` sunt luate gata făcute. Din JavaScript nu se vede nimic. Pe pagina cu multe lumi: 8,60 → 8,34 miliarde de instrucțiuni (−3,0 %).
+- **De știut pentru cine scrie cod în `cyber_js`:** o cheie știută ca lipsă se pune cu `insert_new` (nu cu `insert`, care o caută întâi); `length` e prima cheie a unui tablou nou și se citește cu `props.get_at(0, &k_length)`. Prin API-ul `Engine` nu se vede nimic.
+- **Cântărit și lăsat:** „mărimea de început” a tabelelor de proprietăți nu e un cost: din 242 000 de măriri ale listei de chei, 162 000 sunt prima bucată de memorie a unui obiect gol; creșterile adevărate sunt ~80 000 (~0,3 % din pagină).
+
 ### Sesiunea 83 (28 dec 2026)
 - **Schimbat doar `cyber_js`**, două loturi (partea 276 — `src/value.rs`: `StrData` cu `Body::Inline` / `Body::Heap`, `JsStr::from_slice`; `src/strings.rs`, `src/builtins.rs`, `src/regexp_builtins.rs`, `src/json.rs`, `src/vm.rs`, `src/compiler.rs`: textele făcute din bucăți ale altora, cu `from_slice`; partea 277 — mai jos); `cyber_pagina` și `cyber_media` neschimbate. **De la gazdă: nimic.**
 - **Un text scurt (până la 19 litere) e o singură bucată de memorie:** literele stau chiar în capul lui; cele mai lungi rămân ca înainte. Capul are 48 de octeți (înainte 56, plus bucata literelor). Din JavaScript nu se vede nimic. Pe pagina cu multe lumi: −3,3 % instrucțiuni, 0,49 milioane de bucăți de memorie cerute mai puțin (din 3,59), pe ceas ~4 % mai repede.

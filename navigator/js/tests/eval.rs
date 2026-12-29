@@ -462,3 +462,31 @@ fn descriptors_see_keys_added_to_object_prototype() {
     "#;
     assert_eq!(run(src), "a0a1a2,a0a1a2b,a0a1a2b,TypeError,7,8,true");
 }
+
+#[test]
+fn defining_changes_a_found_key_in_its_place() {
+    // Part 278: a found key is changed where it is, a new one is put in once; small and big tables, with holes.
+    let src = r#"
+        var out = [];
+        for (var n of [3, 12]) {
+            var o = {};
+            for (var i = 0; i < n; i++) o['k' + i] = i;
+            delete o.k1;
+            Object.defineProperty(o, 'k0', { get: function () { return 'g'; }, enumerable: false });
+            Object.defineProperty(o, 'k2', { value: 'v', writable: false });
+            Object.defineProperty(o, 'k1', { value: 'new', enumerable: true, configurable: true });
+            Object.defineProperty(o, 'k1', { value: 'again' });
+            out.push(Object.getOwnPropertyNames(o).join(''), Object.keys(o).join(''), o.k0, o.k1, o.k2);
+            o.k2 = 'no';
+            out.push(o.k2, JSON.stringify(Object.getOwnPropertyDescriptor(o, 'k1')));
+            Object.preventExtensions(o);
+            out.push(Reflect.defineProperty(o, 'z', { value: 1 }), Reflect.defineProperty(o, 'k1', { value: 'last' }), o.k1);
+        }
+        print(out.join('|'));
+    "#;
+    assert_eq!(
+        run(src),
+        "k0k2k1|k2k1|g|again|v|v|{\"value\":\"again\",\"writable\":false,\"enumerable\":true,\"configurable\":true}|false|true|last|\
+         k0k2k3k4k5k6k7k8k9k10k11k1|k2k3k4k5k6k7k8k9k10k11k1|g|again|v|v|{\"value\":\"again\",\"writable\":false,\"enumerable\":true,\"configurable\":true}|false|true|last"
+    );
+}
