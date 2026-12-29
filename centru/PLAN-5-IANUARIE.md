@@ -56,3 +56,4 @@ Upgrade de hardware: discuție după ~o lună de antrenamente (începutul lui fe
 - **29 dec 12:30 — proba-24 reluată:** comenzile încap; 24 × 768 a făcut primii 10 pași pe placă (~237 ms pe bucăți), apoi oprire la pasul 11, identic la ambele rânduri (`rezultate/2026-12-29-workstation-proba-24/REZULTAT-reluare.md`). Rămâne în lucru la Cyber-GPU / OS; nu atinge pornirea de 16 straturi.
 
 - **29 dec 17:46 — proba R-4 (C-216):** `--act-comun` și `--ln-comun` identice la bit cu martorul; +557 și +270 MiB liberi la 16 × 768; pasul cu 3–4 % mai lent (`rezultate/2026-12-29-workstation-r4/REZULTAT.md`; verdictul: Cyber-GPU). Folosul e loc pentru un model mai mare; lanțul nopții de 16 straturi nu se schimbă.
+- **29 dec 18:19 — proba-24 a treia (lămuritoare):** 24 × 768 se oprește tot la pasul 11, la lansarea 2868 din 7633; defect MMU (Xid 0x1f), adresă în afara oricărei zone. Cauza: de găsit de Cyber-GPU. Linia de 16 straturi nu e atinsă.
