@@ -9,16 +9,15 @@
   de desfacere → deoparte. Probe citite de mine: **25/35 → 27/34 → 29/33** (29/32 după o îndreptare de program: semne
   invizibile în numele categoriilor). 0 nume de utilizator și 0 contact în probele 2 și 3.
 - **MĂSURAT pe 2.800 din 3.021 de pagini: 98 de pagini / 91.075 de cuvinte pe raft, 49 / 74.387 deoparte.** Raft mic
-  (~0,1 mil.), dar gratis. Predicția P1 ratată la pagini (scris în fișă §6).
-- C-218 (A): nimic nou — aștept încă de la Laborator ieșirea `--structura` a exportului.
+  (~0,1 mil.), dar gratis. Predicția P1 ratată la pagini (fișa §6). C-218 (A): aștept încă `--structura` de la Laborator.
 
 ## Ce oferă proiectul celorlalți
 - **PREDARE → centru (Laborator, prioritate mică, ~10–20 min, fără descărcare):** `retete/wikipedia-ro-proiect/RETETA.md` §4 —
   `proiect_wiki` 0.3.1 pe `rowiki-20261201-pages-articles.xml.bz2` → `biblioteca-kronos/wikipedia-ro-proiect/20261201`;
-  în hub doar `numaratori.json` (`intrare_sha256` trebuie `94929cf0…5291a2`). Licența: CC BY-SA 4.0 + GFDL (`legal.html`).
+  în hub doar `numaratori.json` (`intrare_sha256` = `94929cf0…5291a2`). Licența: CC BY-SA 4.0 + GFDL. Scrie < 50 MB (discul: 8 % liber).
 - **PREDARE → laborator-tuf (C-218 B), neschimbat:** `extrage_adrian --structura` când e exportul pe TUF.
-- **PREDARE → centru (de semnat, neschimbat):** `GATA-PENTRU-KRONOS.md` (gata 47,63 mil. RO; la sume 16,31 mil.); `chat-kronos` v0.2.
-- **PREDARE → kronos (neschimbat):** FineWeb-2 `ron_Latn` nu trece licența (Î78); Curtea UE 11,80 mil. RO MĂSURAT.
+- **Neschimbate:** PREDARE → centru `GATA-PENTRU-KRONOS.md` (gata 47,63 mil. RO; la sume 16,31 mil.), `chat-kronos` v0.2;
+  PREDARE → kronos: FineWeb-2 `ron_Latn` nu trece licența (Î78); Curtea UE 11,80 mil. RO MĂSURAT.
 
 ## Urmează
 - După Î80: proba 4 (sau „gata”) și v0.4 (paginile-meniu, „Galerie” goale); lista „de citit după” (49 de pagini cu găuri).
@@ -30,4 +29,3 @@
 - Aștept centrul (părere + aprobare, punctele 2, 6, 9): **Î79** C-218 — recomand da la toate.
 - Aștept centrul (părere + aprobare): **Î77** Curtea UE (a)(a)(a)(b); **Î78** FineWeb-2 iese (a); **Î75** TM8c + „gata” DGT-TM.
 - Aștept centrul: **C-217 engleza**; **Î76**; **Î74**; **Î71**; „gata” T11 copii (EN); **Î70**.
-- Notă pentru Laborator: discul TUF are ~76 GB liberi (8 %, `posta/centru.md` 18:36); rețeta de azi nu scrie mult (< 50 MB SOCOTIT).
