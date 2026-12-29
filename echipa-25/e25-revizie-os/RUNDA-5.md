@@ -1346,3 +1346,22 @@ Am citit cod (OS `032deedc` / `5f44a82c`; biblioteca Cyber-GPU `76a804e`: `gsp/n
 ### Adaos la trecerea 63 (2026-12-29 16:58–16:59) — pornirea centrului 16:20
 - **(1) Lista R-4 cu rata pe pas** (`echipa-25/e25-revizie-motor/LISTA-R4-579ea67-rata-pe-pas.txt`, 831 o., sha256 `b91eac4f…1f2ee2`) pe `579ea67` / `cand-886f`: **nimic în `/disk/antrenare/` — sigur** (fără `--punct-513`; `--rata-pe-pas` refuză oricum un rând cu puncte, `ciclu.rs` r. 1305, `gpu_i14.rs` r. 18889). **Același ceas pe pași la toate trei — sigur:** cuvintele R-4 se scot din rând înaintea lui `--rata-pe-pas` (`ciclu.rs` r. 324–343); pasul k+1 ia rata de la k × 0,275 s (`gpu_i14.rs` r. 19569); un pas refăcut de pază își păstrează rata (r. 21319 / 21610); oprirea la buget e tot pe pași (r. 19527). Fără `--rata-pe-pas`, lista = `LISTA-R4-579ea67.txt` la octet. Rândurile PRIMITE la `579ea678`.
 - **(2) Cererea `0d3c0ef` (P6-672):** scrie cel mult `punct-proba.ck` — sigur; nou pentru placă doar citirea înapoi a înregistrărilor părții după o oprire, prin aceeași fereastră ca la așteptare — sigur. Rândurile PRIMITE la `0d3c0ef5`; `cargo check` trece cu `gpu-scrie` și `test-gpu-sim`. `032deed` îl cuprinde.
+
+## Trecerea 64 (2026-12-29 17:12–17:14) — `main` `5f44a82c..fecef1ac` (P6-675) și candidatul `cand-908c`
+Am citit diff-ul întreg (`js/src/{vm,object,builtins,collections,regexp_builtins}.rs`, `js/tests/eval.rs`, `pagina/`, `docs/`), am căutat în toate `Cargo.toml` cine folosește `cyber_js` și am rulat `cargo test --test eval` în `js/` (46 / 46). Nimic în QEMU, nimic pe placă, nimic în depozitul OS. Predicția: `PREDICTIE-62.md`, scrisă înainte. Partea de siguranță: neatinsă.
+
+### Ce a intrat în `main`
+- **P6-675 (Navigator 83, motorul JS): nu atinge nucleul, `tools/` sau listele — sigur.** Fișierele schimbate sunt doar în `js/`, `pagina/`, `docs/`. `cyber_js` e dependența doar a lui `pagina` (`pagina/Cargo.toml` r. 9), iar `pagina` nu e dependența nimănui; nucleul (`kernel/Cargo.toml`) nu le are. Deci nimic din drumul antrenării, al listei sau al stickului nu se schimbă.
+- Codul nou (scurtături pentru iteratorul de tablouri, `Map` / `Set` umplute fără apel, două locuri pentru expresiile regulate ținute minte, indicii de loc la căutarea proprietăților): fiecare scurtătură se întoarce la drumul general când ceva nu se potrivește; indicii se verifică înainte de folosire (`entries.get(i)`, fără indexare oarbă). Nu văd o cale de cădere (probabil — e pagina, nu placa).
+
+### Candidatul `cand-908c`
+- Laboratorul: `cand-908c` = `032deed` (11 scenarii, candidat bun). `5f44a82c` și `fecef1ac` au același cod de nucleu ca `032deed` (doar `docs/`, `js/`, `pagina/`). **Verdictul trecerii 63 pe cererea `032deed` (proba-24 lămuritoare, `LISTA-PROBA-24-marire.txt`, 670 o., sha256 `5d1531d6…7f96`) rămâne întreg pe `cand-908c`: scrie doar `punct-proba.ck`, nimic nou trimis plăcii — sigur.**
+
+### Rezultate de pe placă
+- Încă nu sunt în hub rezultatele probei R-4 (`579ea67`, pornită 16:47) și ale proba-24 a treia. Le citesc la trecerea următoare.
+
+### Constatări noi
+- Niciuna.
+
+### Predicția 62
+1 DA · 2 DA · 3 DA · 4 DA · 5 DA · 6 DA (0) → 6 / 6.
