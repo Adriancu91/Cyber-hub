@@ -1185,3 +1185,21 @@ Am citit cod, am construit nucleul cu `cargo check` și am rulat o probă pe pro
 
 ### Primele, acum (proba 24 × 768)
 1. **RO57-1** (blocaj, sigur, reparație gata) · 2. RO56-1 (pierdere de date în chat, sigur, pe `main`: diff 06) · 3. RO56-2 · 4. RO55-1 (probabil) · 5. RO55-2 (probabil) · restul ca în trecerea 56.
+
+## Trecerea 58 (2026-12-29 02:13–02:17) — `main` `76e92796..e0e85ea4` (P6-664, P6-665) și `wip/P6-663-b` (`0f48d037`, „fără `acc`”)
+Am citit cod, am rulat `cargo check` al nucleului și o verificare pe textul codului (pe procesor). Nimic în QEMU, nimic pe placă, nimic în depozitul OS. Predicția: `PREDICTIE-56.md`, scrisă înainte (5 / 5 decise, una cere QEMU). Partea de siguranță: neatinsă de acest cod.
+
+### Ce a intrat în `main`
+- **P6-665 (`01e3b0b8`) = `reparatii-5/T57/reparatie.diff`, neschimbat, sigur.** Aplicat pe `76e92796`, `punct_control.rs` e identic octet cu octet cu cel din `01e3b0b8`. Restul commitului: doar `docs/plans/P6-665.md`.
+- **P6-664 (`ae64348f`) = lanțul `e25-chat-os/diff/` 01–07 + `reparatii-5/T56/reparatie.diff`, neschimbate, sigur.** Aplicate în ordine pe `76e92796`, `user/src/bin/kronos.rs` e identic cu cel din `ae64348f`. `ab222d4d` schimbă doar captura `tests/screens/kronos-fereastra.png`; `0ea7d9a4`, `e0e85ea4`: doar documente.
+- Cererea de probă `01e3b0b` (24 × 768, drumul M) = `76e9279` + T57: răspunsul din trecerea 57 („sigur”, scrie doar `punct-proba.ck`) rămâne, iar cu T57 heap-ul are 2 copii ale punctului, nu 3.
+
+### Constatarea nouă (`wip/P6-663-b`, nu e în `main`)
+- **RO58-1 · blocaj (rândul „fără `acc`” nu face pasul 1) · sigur pe cod (urmărit de două ori), probabil cauza opririi din SIMULARE, probat pe textul codului:** în `train_513_resident` (`gpu_i14.rs`), programul nou `colsum_tab_add` (`tab_add_map`, r. 17377) și pagina tabelului lui (`nog_zone`, r. 18405) **nu sunt puse în lista `maps`** (r. 18524–18630) pe care o primește fiecare trimitere (`run_records`, r. 18645, 21033, 21503). Vecinul `colsum_tab` e pus (r. 18537–18538). E aceeași greșeală ca la P6-231 și P6-275, cu același mesaj („SIM: program necunoscut la adresa din QMD”; pe placă: eroare de pagină), iar diagnosticul OS-ului arată exact un program în plus pe listele 1 … 3. **Reparația** (`reparatii-5/T58/reparatie.diff`, +4, un fișier): `maps.extend(tab_add_map); maps.extend(nog_zone);` după `cst_zone`. Fără `--adunare-fara-acc` nu schimbă nimic (ambele `None`). Proba: `reparatii-5/T58/t58.py` (azi 2 lipsă, reparat 0; `main` 0), `cargo check` trece. În QEMU: `--lungi -513-fara-acc`, `boot`.
+- Restul legării (refuzurile C-1, semnătura `; fara acc`, ultimul micro-lot fără `g = acc + g`, paza `check_no_g` înaintea trimiterii, rândul C-4): citit, nimic de pierdere de date; nicio scriere nouă pe disc. Masca lui `weights_once` scurtată la micro-lotul 0 („o lansare mai puțin”): n-am urmărit-o până la capăt, o văd la proba din QEMU.
+
+### Predicția 56
+1 DA · 2 DA · 3 DA (exact `tab_add_map` și `nog_zone`) · 4 nedecisă aici (cere QEMU) · 5 DA · 6 DA → 5 / 5 decise, 1 nedecisă.
+
+### Primele, acum
+1. **RO58-1** (blocaj pentru proba „fără `acc`”, reparație gata) · 2. RO56-2 / RO56-3 / RO56-4: intrate (P6-664) · 3. RO57-1: intrat (P6-665) · 4. RO55-1 (probabil) · 5. RO55-2 (probabil) · restul ca în trecerea 56.

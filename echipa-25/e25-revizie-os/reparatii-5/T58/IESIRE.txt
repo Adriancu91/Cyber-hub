@@ -1,0 +1,18 @@
+# T58 — iesirea probei pe procesor (citire de cod; SIMULARE nu s-a rulat aici), 2026-12-29 02:16
+
+$ python3 -I t58.py <76e92796 main> <0f48d037 wip/P6-663-b, azi>
+main 76e92796: 34 zone / programe Option<Mapping> declarate; lipsesc din maps: 0
+wip/P6-663-b 0f48d037: 36 zone / programe Option<Mapping> declarate; lipsesc din maps: 2
+  LIPSA din maps: tab_add_map
+  LIPSA din maps: nog_zone
+LIPSESC
+
+$ python3 -I t58.py <0f48d037 + reparatie.diff>
+0f48d037 + reparatie.diff: 36 zone / programe Option<Mapping> declarate; lipsesc din maps: 0
+TOATE IN maps
+
+$ cd kernel && cargo check --features test-gpu-sim   (0f48d037 + reparatie.diff; nightly din rust-toolchain.toml)
+Finished, 108 avertismente (aceleasi 108 ca fara reparatie); cargo check fara feature: Finished, 45 avertismente
+
+$ git apply --check reparatie.diff
+0f48d037 (wip/P6-663-b): se aplica; 0746ffeb: se aplica; e20a35f7: se aplica; 2842f3d6 (wip/P6-663): se aplica
