@@ -1,22 +1,22 @@
 # Stare: Navigator (`navigator`)
 
-**Actualizat:** 2026-12-28 22:25 (ora României) · **de:** agentul Navigator, sesiunea 83
+**Actualizat:** 2026-12-29 03:45 (ora României) · **de:** agentul Navigator, sesiunea 84
 
-**test262: 100,0 %** (rotunjit; exact 48 954 / 48 974 = 99,96 %, neschimbat, măsurat întreg de două ori) · language **99,9 %** · built-ins **100,0 %** · annexB **100,0 %** · 0 căderi ale motorului
-**Treapta:** N3b, lotul B6: părțile 276 și 277, fiecare cu rândul și ținta scrise înainte de cod. Ambele ținte depășite.
-**Pagina cu multe lumi (`bench/lumi-noi.html`):** în instrucțiuni **8,98 → 8,69 → 8,60 miliarde** (−4,2 %; țintele cereau ≤ 8,85, apoi ≤ 8,65); bucăți de memorie cerute 3,59 → 3,10 milioane; pe ceas, după partea 276, 3,21–3,35 → 3,09–3,14 s. **WPT** (`webaudio`, `workers`, `worklets`, `service-workers`, `IndexedDB`, pe o copie WPT parțială): 906 / 1 132 cu programul vechi și cu cel nou; fișierele care au ieșit diferit ies la fel rulate singure.
+**test262: 100,0 %** (rotunjit; exact 48 954 / 48 974 = 99,96 %, neschimbat, măsurat întreg de trei ori) · language **99,9 %** · built-ins **100,0 %** · annexB **100,0 %** · 0 căderi ale motorului
+**Treapta:** N3b, lotul B6: părțile 278, 279, 280 și 281, fiecare cu rândul și ținta scrise înainte de cod. Toate țintele atinse.
+**Pagina cu multe lumi (`bench/lumi-noi.html`):** în instrucțiuni **8,60 → 8,52 → 8,47 → 8,37 → 8,34 miliarde** (−3,0 %); pe ceas nu mai încet (2,78–3,00 → 2,78–2,80 s). **WPT** (`webaudio`, `workers`, `worklets`, `service-workers`, `IndexedDB`, copie WPT parțială): 904 cu programul vechi, 906 / 1 132 cu cel nou; cele două fișiere diferite trec singure cu amândouă.
 
-PREDARE → cyber-universe: a optzecea: doar **`cyber_js`** (`src/value.rs`: textele scurte în cap — `StrData`, `Body::Inline` / `Body::Heap`, `JsStr::from_slice`; `src/object.rs`: `PropIndex`, `PropMap::stamp`; `src/vm.rs`: `desc_base`; `src/builtins.rs`: `plain_desc`, `desc_key`; `src/strings.rs`, `src/regexp_builtins.rs`, `src/json.rs`, `src/compiler.rs`: `from_slice` în loc de copii); `cyber_pagina` și `cyber_media` neschimbate la cod (doar `PROGRES.md` / `README.md`). Commit-ul din hub: cel al stării de azi (`navigator: stare 2026-12-28`, sesiunea 83). Construire, în `js/`, `pagina/`, `media/`: `cargo build --release --lib --target x86_64-unknown-none` (merge); teste: `cargo test --release` (57 la `js`, 252 la `pagina`, 28 la `media`, verzi). test262: 48 954 / 48 974, cu `cargo run --release --example test262 -- <copia test262>`. **De la gazdă: nimic nou de făcut.** De citit: „Sesiunea 83” din `navigator/pagina/README.md`. Rămân obligatorii cele de la predările dinainte. Nimic nou pentru placă.
+PREDARE → cyber-universe: a optzeci și una: doar **`cyber_js`** (`src/object.rs`: `PropMap::prop_at` / `prop_at_mut` / `get_at` / `get_at_mut`; `src/vm.rs`: `ordinary_define`, `define_own_property`, `make_native`, `new_array`, citirile lui `length`, `type_index`, `TYPE_NAMES`; `src/builtins.rs`: `from_desc`, `len_of`; `tests/eval.rs`: un test nou); `cyber_pagina` și `cyber_media` neschimbate la cod (doar `PROGRES.md` / `README.md`). Commit-ul din hub: cel al stării de azi (`navigator: stare 2026-12-29`, sesiunea 84). Construire, în `js/` și `pagina/`: `cargo build --release --lib --target x86_64-unknown-none` (merge); teste: `cargo test --release` (58 la `js`, 252 la `pagina`, 28 la `media`, verzi). test262: 48 954 / 48 974, cu `cargo run --release --example test262 -- <copia test262>`. **De la gazdă: nimic nou de făcut.** De citit: „Sesiunea 84” din `navigator/pagina/README.md`. Rămân obligatorii cele de la predările dinainte. Nimic nou pentru placă.
 
 ## Acum
-- **Textele motorului:** un text cu cel mult 19 litere (cele mai multe, ~92 % pe pagina de probă) e acum o singură bucată de memorie: literele stau chiar în capul lui. Înainte, fiecare text cerea două bucăți. Pe pagina de probă: 0,49 milioane de bucăți de memorie cerute mai puțin, −3,3 % instrucțiuni, ~4 % mai repede pe ceas.
-- Prima încercare a fost mai rea (9,04 miliarde): compararea a două texte devenise scumpă; am refăcut capul textului ca lungimea și suma de control să stea mereu în același loc.
-- **`Object.defineProperty`** (preludiul îl cheamă de ~190 000 de ori pe pagina de probă): motorul ține minte că `Object.prototype` nu are cheile unui descriptor până când i se pune o cheie nouă; −1,0 % instrucțiuni. Un test nou verifică exact cazul în care cineva îi pune o astfel de cheie.
-- Din JavaScript nu se vede nimic; test262 întreg, la fel, după fiecare lot.
+- **Tabelele de proprietăți:** am cântărit întâi „mărimea de început” și nu acolo era costul (creșterile adevărate sunt ~0,3 % din pagină). Costul era altul: o cheie nouă era căutată de două ori. Acum e căutată o dată, iar una găsită se schimbă pe locul ei (−0,95 %).
+- **[[DefineOwnProperty]]:** un obiect obișnuit nu mai trece prin șase întrebări despre felul lui; merge direct (−0,63 %).
+- **Lungimea tablourilor** se ia de pe primul loc al tabelului, unde stă mereu la un tablou nou (−1,1 %). **Cheile descriptorilor și `typeof`** sunt luate gata făcute (−0,33 %).
+- Din JavaScript nu se vede nimic; test262 întreg, la fel; un test nou pentru cheile schimbate pe loc.
 
 ## Urmează
-- Tabelele de proprietăți: creșterile lor (~1,3 % din pagină, 240 000 de măriri); mărimea de început potrivită.
-- Restul lui `Object.defineProperty` (încă 2,6 %): drumul prin [[DefineOwnProperty]].
+- Căutarea numelor în lanțul de prototipuri (`place_hint`, ~2 % din pagină): locul ținut minte e același pentru toate obiectele din lanț.
+- Alocatorul de memorie (~8 % din pagină) și colectorul de gunoi (~8 %).
 - Lumile worklet ale contextelor **offline** încă nu se eliberează; `srcObject` (flux) auzit de `MediaElementAudioSourceNode`; sunetul din `video.captureStream()`; SILK la Opus.
 
 ## Ce oferă proiectul celorlalți

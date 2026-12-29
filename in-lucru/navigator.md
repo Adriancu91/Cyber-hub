@@ -1,1 +1,1 @@
-ocupat · început 2026-12-29 02:42 · sarcina: N3b lotul B6 — tabelele de proprietăți, mărimea de început · estimat gata: 05:20
+liber · terminat 2026-12-29 03:46 · următorul pas: căutarea numelor în lanțul de prototipuri (place_hint, ~2 % din pagină); apoi alocatorul și colectorul
