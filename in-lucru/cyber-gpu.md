@@ -1,1 +1,1 @@
-ocupat · început 2026-12-29 22:08 · sarcina: C-216 verdictul probei a doua R-4 (cand-908d) + tabelul formelor + R68-1…3 · estimat gata: 23:30
+liber · terminat 2026-12-29 22:40 (sesiunea 550) · următorul pas: coada goală (nr. 74 închis); R-4 TRECE (noaptea / 20 × 768: Adrian ~3 ian); proba-24: OS A (PRE-1) + B (a_stage), apoi proba a patra la centru (RP-1…RP-4); F7N după 5 ian
