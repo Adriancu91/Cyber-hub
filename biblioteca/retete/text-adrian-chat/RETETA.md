@@ -1,9 +1,15 @@
-# Rețeta „mesajele lui Adrian din conversații” (raftul `adrian`) v0.1 — comanda C-218 (A); propusă, de verificat de centru
+# Rețeta „mesajele lui Adrian din conversații” (raftul `adrian`) v0.2 — comanda C-218 (A); propusă, de verificat de centru
+
+- **v0.2 (30 dec 2026, ~01:30; nota centrului la C-218 din 30 dec 00:43, `DECIZII.md` 30 dec 00:43, Adrian 00:42):** a doua sursă —
+  exportul celuilalt cont al lui Adrian (arhivă de ~600 MB, textul în `conversations.json`), în **forma „arbore”** (§8).
+  `extrage_adrian` 0.2.0: `--fel arbore` (forma „listă” din v0.1 rămâne implicită și iese la fel la octet, în afară de
+  versiune și de rândul nou `D_VOCE` cu 0 în numărători); motivul nou `D_VOCE`. Aceleași reguli (§2–§4), alt dosar
+  (`adrian-chatgpt`), listă de validare proprie, numărătorile pe sursă. Întrebarea **Î82**.
 
 De ce: `DECIZII.md`, 29 dec 2026 13:21 (Adrian, 13:20): raftul „scris de Adrian” se redeschide pentru **mesajele lui din
 conversații — doar vorbele lui, cuvânt cu cuvânt**; răspunsurile asistentului nu se iau. Drumul (C-218): Adrian își cere
 exportul datelor contului și îl lasă pe TUF; Laboratorul îl desface **deoparte**, în afara hub-ului, și rulează unealta.
-Unealta: `biblioteca/unelte/extrage_adrian` 0.1.0 (Rust, `no_std + alloc` în bibliotecă, 8 teste pe texte și un export
+Unealta: `biblioteca/unelte/extrage_adrian` 0.1.0 (Rust, `no_std + alloc` în bibliotecă; 0.2.0: 10 teste pe texte și două exporturi
 **inventate**). Regulile de mai jos sunt scrise **înainte** de orice rulare și nu se schimbă după ce se văd cifrele; o
 schimbare = versiune nouă a rețetei, cu motivul.
 
@@ -44,6 +50,7 @@ rulare cu text până nu confirm forma.**
 | `D_COD` | un bloc ``` ori 2+ rânduri care arată a cod (`;` `{` `}` la capăt, `$ `, `fn `, `def `, `import ` …) | **DEOPARTE** |
 | `D_JURNAL` | un rând de 100+ caractere cu sub 70 % litere (căi, sume, jurnale), ori 3+ rânduri care încep cu o oră / dată | **DEOPARTE** |
 | `D_LUNG` | un paragraf (între două linii goale) de peste 400 de cuvinte | **DEOPARTE** |
+| `D_VOCE` | (0.2.0, doar forma „arbore”) mesajul are o transcriere de voce: Adrian a vorbit, iar textul l-a scris o mașină de transcris — vorbele sunt ale lui, literele nu (legea lui Kronos, punctul 9: Î82) | **DEOPARTE** |
 | `D_COPIAT` | peste 20 % din șirurile de 8 cuvinte ale mesajului se găsesc într-un mesaj al asistentului scris **înaintea** lui (oriunde în export): Adrian a lipit text al asistentului | **DEOPARTE** |
 | `SCURT` | sub 8 cuvinte („da”, „stare”, „continuă”) | afară |
 | `LIMBA` | nu e română: cuvintele românești dese (listă de 72, fără diacritice la comparare) sub 15 % din cuvinte, ori nu de 2 ori mai multe decât cele englezești dese | afară |
@@ -72,7 +79,7 @@ Căutarea: litere mici, fără diacritice, la început de cuvânt („kronosul�
 ## 5. Pașii (Laboratorul, prioritate mică; `H` = hub-ul la commitul care are rețeta asta)
 ```sh
 B=<dosarul bibliotecii>; E=<dosarul DEOPARTE cu exportul desfăcut>; Z=$(date +%F); D=$B/adrian-chat/$Z
-(cd $H/biblioteca/unelte/extrage_adrian && cargo test --release --offline)   # 8 teste verzi (altfel oprire)
+(cd $H/biblioteca/unelte/extrage_adrian && cargo test --release --offline)   # toate verzi (0.2.0: 10; altfel oprire)
 (cd $H/biblioteca/unelte/extrage_adrian && cargo build --release --offline)
 P=$H/biblioteca/unelte/extrage_adrian/target/release/extrage_adrian
 # pasul 1 — doar forma; ieșirea (fără text) vine în hub: laborator-tuf/biblioteca/structura-export.txt
@@ -101,3 +108,43 @@ au rămas cu ceva ce n-ar vrea să intre — întrebarea Î79 (5).
 ## 7. Întrebări (Î79 în `INTREBARI.md`)
 Forma presupusă; regulile mai stricte (`S_*` pe mesaje, `P_NUME` (b), `D_COPIAT`); lista `CUNOSCUTE`; validarea pe
 conversații întregi; proba de 30 citită de Adrian.
+
+## 8. A doua sursă: exportul celuilalt cont (forma „arbore”; v0.2, nota centrului la C-218 din 30 dec 00:43)
+- **De unde:** Adrian și-a descărcat datele celuilalt cont de conversații (Adrian, 30 dec 00:42: „extrage de acolo doar text scris
+  de mine”). Arhiva (~600 MB, mai ales atașări) merge **pe TUF prin Adrian**, nu prin chat; Laboratorul o desface **DEOPARTE** și
+  citește doar `conversations.json`; **atașările nu se deschid**. Nimic din export nu se copiază altundeva și nu se șterge.
+- **Forma PRESUPUSĂ** (de confirmat cu `--structura --fel arbore`; doar nume de câmpuri): fișierul e o listă de conversații, fiecare
+  cu `title`, `create_time` (număr: secunde de la 1970), `conversation_id` (sau `id`) și `mapping` — un obiect cu nodurile
+  (id → `{message, parent, children}`). Un mesaj are `author.role` (`user` = Adrian, `assistant`, `system`, `tool`), `create_time`,
+  `content.content_type` și `content.parts` (o listă de șiruri și de obiecte cu `content_type`), `metadata` (cu `attachments`).
+  Dacă numele diferă: `forma.txt` cu rânduri `cheie=valoare` (cheile din `FormaArbore`, `src/lib.rs`), fără schimbare de program.
+- **Ce se ia** (aceleași reguli (1)–(6) ale C-218 și §2–§4 de mai sus, pe mesajele cu rolul omului):
+  1. **Fiecare nod o singură dată**, și cele de pe ramurile părăsite sau rescrise (un mesaj rescris de Adrian e tot vorba lui);
+     ordinea: în adâncime, de la rădăcină, copiii în ordinea din export. Același text de două ori → `DUBLURA` (al doilea iese).
+  2. Text doar din conținutul de tip `text` și `multimodal_text`, doar părțile-șir; **părțile-obiect** (imagini, sunete, fișiere)
+     se numără după tip (`parte:<tip>` în `tipuri_bucati`) și nu se iau. Alt tip de conținut la om (de ex. instrucțiunile lui
+     puse deoparte de program, `user_editable_context`) → `FARA_TEXT`, ca și mesajele însemnate „nevăzute în conversație”.
+  3. **Transcrierile de voce:** ale asistentului nu se iau niciodată (se citesc doar pentru `D_COPIAT`, ca orice text al lui);
+     ale lui Adrian merg **DEOPARTE** (`D_VOCE`), nu la învățare, până hotărăște centrul (Î82 (1)).
+  4. Alegerea conversațiilor (§3): **implicit doar proiectele**; după numărători, centrul îl întreabă pe Adrian dacă lărgește
+     (acolo sunt și proiectele mai vechi).
+- **Pașii** (Laboratorul, după ce Adrian scrie că arhiva e pe TUF):
+```sh
+E2=<dosarul DEOPARTE cu arhiva desfăcută>; D=$B/adrian-chatgpt/$Z                 # alt dosar decât adrian-chat
+$P --structura --fel arbore --export $E2/conversations.json > structura-export-arbore.txt   # în hub: laborator-tuf/biblioteca/
+# DOAR după ce biblioteca a confirmat forma (cu forma.txt, dacă e cazul):
+mkdir -p $D; V=$B/adrian-chatgpt/validare.txt; test -e $V || : > $V
+$P --fel arbore --export $E2/conversations.json --iesire $D [--forma $H/biblioteca/retete/text-adrian-chat/forma-arbore.txt] \
+   --cuvinte-lasate $B/primire/cuvinte.txt --validare-veche $V
+cp $D/validare.txt $V
+```
+  `--structura --fel arbore` scrie cheile nodurilor ca `*` (altfel ar fi o linie pe nod); înainte de urcare, Laboratorul se uită că
+  ieșirea are doar nume de câmpuri și e sub 1 MB. În hub: `biblioteca/manifeste/adrian-chatgpt-<data>.json` (doar `numaratori.json`).
+- **Validarea:** listă proprie (`<biblioteca>/adrian-chatgpt/validare.txt`), separată de `adrian-chat`, `primire/adrian`,
+  `adrian-carti`; aceleași reguli V1–V4 (§4), pe conversații întregi.
+- **Memoria:** `conversations.json` poate avea zeci sau sute de MB (arhiva are ~600 MB cu atașări); programul îl desface în memorie
+  (de ~5–10 ori mărimea). Laboratorul scrie întâi mărimea fișierului în hub; dacă e peste ~1 GB, mă oprește și fac citirea pe bucăți.
+- **Predicția** (regula de judecată, ca §6): testele trec; `mesaje_om + mesaje_asistent + mesaje_alt_vorbitor = mesaje`; suma pe
+  motive + luate + validare = mesajele omului din conversațiile alese; `tipuri_bucati` fără tipuri pe care nu le cunosc (altfel
+  oprire și v0.3); peste jumătate scoase → întreb centrul înainte de „gata”.
+

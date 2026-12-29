@@ -24,7 +24,7 @@ use alloc::string::String;
 use alloc::vec::Vec;
 use pachet_kronos::json::Json;
 
-pub const VERSIUNE: &str = "extrage_adrian 0.1.0";
+pub const VERSIUNE: &str = "extrage_adrian 0.2.0";
 /// R2 `SCURT`: sub atâtea cuvinte.
 pub const MIN_CUVINTE: usize = 8;
 /// R2 `D_LUNG`: un paragraf (bucată între două linii goale) cu peste atâtea cuvinte.
@@ -212,6 +212,8 @@ pub struct MesajOm {
     pub atasari: usize,
     /// Câte bucăți de text au fost (pentru numărători).
     pub bucati_text: usize,
+    /// 0.2.0, forma „arbore”: mesajul are o transcriere de voce (dictat, transcris de o mașină) → `D_VOCE` (DEOPARTE).
+    pub voce: bool,
 }
 
 #[derive(Debug, Clone, Default)]
@@ -329,6 +331,7 @@ pub fn citeste_export(j: &Json, f: &Forma) -> Result<(Vec<Conversatie>, Vazut), 
                     bucati_lasate: n_alt,
                     atasari: atas,
                     bucati_text: n_text,
+                    voce: false,
                 });
                 cv.poz_oameni.push(poz);
             } else if vorb == f.asistent {
@@ -339,6 +342,305 @@ pub fn citeste_export(j: &Json, f: &Forma) -> Result<(Vec<Conversatie>, Vazut), 
                 vz.mesaje_alt_vorbitor += 1;
                 cv.alti_vorbitori += 1;
             }
+        }
+        o.push(cv);
+    }
+    Ok((o, vz))
+}
+
+// ------------------------------------------------------------------------------------------------ forma „arbore” (0.2.0)
+
+/// A doua formă de export (0.2.0; nota centrului la C-218 din 30 dec 2026, 00:43 — exportul celui de-al doilea cont al lui
+/// Adrian): fiecare conversație are un **arbore de mesaje** (un obiect „noduri”: id → nod cu mesaj, părinte și copii),
+/// autorul are un **rol**, textul e într-o listă de **părți**. Numele câmpurilor sunt **PRESUPUSE**; Laboratorul le confirmă
+/// cu `--structura --fel arbore` (doar nume de câmpuri), iar dacă diferă se scrie `--forma` cu rânduri `cheie=valoare`.
+#[derive(Debug, Clone, PartialEq, Eq)]
+pub struct FormaArbore {
+    /// Cheia listei de conversații în obiectul de sus; gol = fișierul e chiar lista.
+    pub conversatii: String,
+    /// Id-ul conversației; dacă lipsește, se încearcă `id_conv_2`.
+    pub id_conv: String,
+    pub id_conv_2: String,
+    pub titlu: String,
+    pub data_conv: String,
+    /// Obiectul cu nodurile (id → nod).
+    pub noduri: String,
+    pub mesaj: String,
+    pub parinte: String,
+    pub copii: String,
+    pub autor: String,
+    pub rol: String,
+    pub om: String,
+    pub asistent: String,
+    pub data_mesaj: String,
+    pub continut: String,
+    pub tip: String,
+    /// Tipurile de conținut din care se ia text (celelalte: `FARA_TEXT` la om).
+    pub tipuri_text: Vec<String>,
+    pub parti: String,
+    /// Tipul unei părți-obiect care e transcriere de voce (câmpul ei de text: `text_parte`).
+    pub tip_voce: String,
+    pub text_parte: String,
+    pub metadate: String,
+    /// Câmpul din metadate care spune că mesajul nu se vede în conversație (pus de program) → nu se ia.
+    pub ascuns: String,
+    /// Câmpurile atașărilor din metadate (doar numărate).
+    pub atasari: Vec<String>,
+}
+
+impl Default for FormaArbore {
+    fn default() -> Self {
+        let s = String::from;
+        FormaArbore {
+            conversatii: String::new(),
+            id_conv: s("conversation_id"),
+            id_conv_2: s("id"),
+            titlu: s("title"),
+            data_conv: s("create_time"),
+            noduri: s("mapping"),
+            mesaj: s("message"),
+            parinte: s("parent"),
+            copii: s("children"),
+            autor: s("author"),
+            rol: s("role"),
+            om: s("user"),
+            asistent: s("assistant"),
+            data_mesaj: s("create_time"),
+            continut: s("content"),
+            tip: s("content_type"),
+            tipuri_text: alloc::vec![s("text"), s("multimodal_text")],
+            parti: s("parts"),
+            tip_voce: s("audio_transcription"),
+            text_parte: s("text"),
+            metadate: s("metadata"),
+            ascuns: s("is_visually_hidden_from_conversation"),
+            atasari: alloc::vec![s("attachments")],
+        }
+    }
+}
+
+/// Rândurile `cheie=valoare` pentru forma „arbore” (`tipuri_text` și `atasari` iau liste despărțite prin virgule).
+pub fn citeste_forma_arbore(t: &str, f: &mut FormaArbore) -> Result<(), String> {
+    let lista = |v: &str| -> Vec<String> { v.split(',').map(|x| String::from(x.trim())).filter(|x| !x.is_empty()).collect() };
+    for r in t.lines() {
+        let r = r.trim();
+        if r.is_empty() || r.starts_with('#') {
+            continue;
+        }
+        let (k, v) = r.split_once('=').ok_or_else(|| alloc::format!("forma: rând fără „=”: {}", r))?;
+        let v = v.trim();
+        let c = match k.trim() {
+            "conversatii" => &mut f.conversatii,
+            "id_conv" => &mut f.id_conv,
+            "id_conv_2" => &mut f.id_conv_2,
+            "titlu" => &mut f.titlu,
+            "data_conv" => &mut f.data_conv,
+            "noduri" => &mut f.noduri,
+            "mesaj" => &mut f.mesaj,
+            "parinte" => &mut f.parinte,
+            "copii" => &mut f.copii,
+            "autor" => &mut f.autor,
+            "rol" => &mut f.rol,
+            "om" => &mut f.om,
+            "asistent" => &mut f.asistent,
+            "data_mesaj" => &mut f.data_mesaj,
+            "continut" => &mut f.continut,
+            "tip" => &mut f.tip,
+            "parti" => &mut f.parti,
+            "tip_voce" => &mut f.tip_voce,
+            "text_parte" => &mut f.text_parte,
+            "metadate" => &mut f.metadate,
+            "ascuns" => &mut f.ascuns,
+            "tipuri_text" => {
+                f.tipuri_text = lista(v);
+                continue;
+            }
+            "atasari" => {
+                f.atasari = lista(v);
+                continue;
+            }
+            x => return Err(alloc::format!("forma: cheie necunoscută: {}", x)),
+        };
+        *c = String::from(v);
+    }
+    Ok(())
+}
+
+/// O dată ca text care se poate sorta: numerele (secunde de la 1970) cu lățime fixă; textul rămâne cum e; altfel gol.
+pub fn data_sortabila(j: Option<&Json>) -> String {
+    match j {
+        Some(Json::Real(x)) if *x >= 0.0 => alloc::format!("{:017.6}", x),
+        Some(Json::Int(x)) if *x >= 0 => alloc::format!("{:017.6}", *x as f64),
+        Some(Json::Text(s)) => s.clone(),
+        _ => String::new(),
+    }
+}
+
+/// Ordinea nodurilor: din fiecare rădăcină (nod fără părinte cunoscut), în adâncime, copiii în ordinea din export; fiecare
+/// nod **o singură dată** (și cele de pe ramurile părăsite sau rescrise); nodurile neatinse (arbore stricat) la sfârșit,
+/// în ordinea din export.
+fn ordinea_nodurilor(noduri: &[(String, Json)], f: &FormaArbore) -> Vec<usize> {
+    let poz = |id: &str| noduri.iter().position(|(k, _)| k == id);
+    let mut vazut = alloc::vec![false; noduri.len()];
+    let mut o = Vec::with_capacity(noduri.len());
+    for (i, (_, n)) in noduri.iter().enumerate() {
+        let are_parinte = match n.cheie(&f.parinte) {
+            Some(Json::Text(p)) => poz(p).is_some(),
+            _ => false,
+        };
+        if are_parinte || vazut[i] {
+            continue;
+        }
+        let mut stiva = alloc::vec![i];
+        while let Some(x) = stiva.pop() {
+            if vazut[x] {
+                continue;
+            }
+            vazut[x] = true;
+            o.push(x);
+            if let Some(Json::Lista(c)) = noduri[x].1.cheie(&f.copii) {
+                for y in c.iter().rev() {
+                    if let Json::Text(id) = y {
+                        if let Some(p) = poz(id) {
+                            if !vazut[p] {
+                                stiva.push(p);
+                            }
+                        }
+                    }
+                }
+            }
+        }
+    }
+    for (i, v) in vazut.iter().enumerate() {
+        if !v {
+            o.push(i);
+        }
+    }
+    o
+}
+
+/// Textul unui mesaj în forma „arbore”: (textul, bucăți de text, bucăți lăsate, are voce). Părțile-text (șiruri) se lipesc cu
+/// o linie goală între ele; părțile-obiect se numără după tip (`parte:<tip>`), iar transcrierile de voce se iau ca text, dar
+/// mesajul e însemnat `voce` (merge DEOPARTE: `D_VOCE`).
+fn text_arbore(m: &Json, f: &FormaArbore, vz: &mut Vazut) -> (String, usize, usize, bool) {
+    let c = match m.cheie(&f.continut) {
+        Some(c) => c,
+        None => {
+            adauga_tip(&mut vz.tipuri, "(fără conținut)");
+            return (String::new(), 0, 0, false);
+        }
+    };
+    let tip = sir(c, &f.tip);
+    adauga_tip(&mut vz.tipuri, if tip.is_empty() { "(fără tip)" } else { tip });
+    let ascuns = matches!(m.cheie(&f.metadate).and_then(|x| x.cheie(&f.ascuns)), Some(Json::Bool(true)));
+    if ascuns {
+        adauga_tip(&mut vz.tipuri, "(ascuns)");
+    }
+    let mut t = String::new();
+    let (mut n_text, mut n_alt, mut voce) = (0usize, 0usize, false);
+    let parti = match c.cheie(&f.parti) {
+        Some(Json::Lista(p)) => p.as_slice(),
+        _ => &[],
+    };
+    let ia_text = !ascuns && f.tipuri_text.iter().any(|x| x == tip);
+    for p in parti {
+        let (s, e_voce) = match p {
+            Json::Text(s) => (s.as_str(), false),
+            Json::Obiect(_) => {
+                let tp = sir(p, &f.tip);
+                adauga_tip(&mut vz.tipuri, &alloc::format!("parte:{}", if tp.is_empty() { "(fără tip)" } else { tp }));
+                if tp == f.tip_voce {
+                    (sir(p, &f.text_parte), true)
+                } else {
+                    n_alt += 1;
+                    continue;
+                }
+            }
+            _ => {
+                n_alt += 1;
+                continue;
+            }
+        };
+        if !ia_text || s.trim().is_empty() {
+            if !s.trim().is_empty() {
+                n_alt += 1;
+            }
+            continue;
+        }
+        if !t.is_empty() {
+            t.push_str("\n\n");
+        }
+        t.push_str(s);
+        n_text += 1;
+        voce |= e_voce;
+    }
+    (t, n_text, n_alt, voce)
+}
+
+/// Citește un export în forma „arbore” (0.2.0) în aceleași [`Conversatie`] ca forma obișnuită; regulile de după sunt aceleași.
+pub fn citeste_export_arbore(j: &Json, f: &FormaArbore) -> Result<(Vec<Conversatie>, Vazut), String> {
+    let lista = if f.conversatii.is_empty() { Some(j) } else { j.cheie(&f.conversatii) };
+    let lista = match lista {
+        Some(Json::Lista(v)) => v,
+        _ => return Err(String::from("exportul nu are lista de conversații în locul scris în forma")),
+    };
+    let mut vz = Vazut::default();
+    let mut o = Vec::with_capacity(lista.len());
+    for c in lista {
+        if !matches!(c, Json::Obiect(_)) {
+            return Err(String::from("o conversație nu e obiect JSON"));
+        }
+        vz.conversatii += 1;
+        let mut id = String::from(sir(c, &f.id_conv));
+        if id.is_empty() {
+            id = String::from(sir(c, &f.id_conv_2));
+        }
+        if id.is_empty() {
+            id = alloc::format!("fara-id-{}", vz.conversatii);
+        }
+        let mut cv = Conversatie {
+            id,
+            titlu: String::from(sir(c, &f.titlu)),
+            data: data_sortabila(c.cheie(&f.data_conv)),
+            ..Default::default()
+        };
+        let noduri: &[(String, Json)] = match c.cheie(&f.noduri) {
+            Some(Json::Obiect(v)) => v.as_slice(),
+            Some(_) => return Err(String::from("câmpul nodurilor nu e obiect")),
+            None => &[],
+        };
+        let mut poz = 0usize;
+        for i in ordinea_nodurilor(noduri, f) {
+            let m = match noduri[i].1.cheie(&f.mesaj) {
+                Some(m @ Json::Obiect(_)) => m,
+                _ => continue, // nod fără mesaj (rădăcina): nu e mesaj
+            };
+            vz.mesaje += 1;
+            let rol = m.cheie(&f.autor).map(|a| sir(a, &f.rol)).unwrap_or("");
+            let mut atas = 0usize;
+            if let Some(md) = m.cheie(&f.metadate) {
+                for a in &f.atasari {
+                    if let Some(Json::Lista(v)) = md.cheie(a) {
+                        atas += v.len();
+                    }
+                }
+            }
+            vz.atasari += atas;
+            let data = data_sortabila(m.cheie(&f.data_mesaj));
+            if rol == f.om {
+                vz.mesaje_om += 1;
+                let (t, n_text, n_alt, voce) = text_arbore(m, f, &mut vz);
+                cv.oameni.push(MesajOm { text: t, data, bucati_lasate: n_alt, atasari: atas, bucati_text: n_text, voce });
+                cv.poz_oameni.push(poz);
+            } else if rol == f.asistent {
+                vz.mesaje_asistent += 1;
+                let (t, _, _, _) = text_arbore(m, f, &mut vz);
+                cv.asistent.push((poz, data, t));
+            } else {
+                vz.mesaje_alt_vorbitor += 1;
+                cv.alti_vorbitori += 1;
+            }
+            poz += 1;
         }
         o.push(cv);
     }
@@ -758,9 +1060,9 @@ pub fn e_romana(t: &str) -> bool {
 
 // ------------------------------------------------------------------------------------------------ judecata unui mesaj
 
-pub const MOTIVE: [&str; 17] = [
+pub const MOTIVE: [&str; 18] = [
     "FARA_TEXT", "P_CHEIE", "P_RETEA", "P_DATE", "P_BANI", "P_SERIE", "P_NUME", "S_FAMILIE", "S_FIRMA", "S_BANI", "D_COD",
-    "D_JURNAL", "D_LUNG", "D_COPIAT", "SCURT", "LIMBA", "DUBLURA",
+    "D_JURNAL", "D_LUNG", "D_VOCE", "D_COPIAT", "SCURT", "LIMBA", "DUBLURA",
 ];
 
 /// Mesajele cu motivele acestea merg DEOPARTE (păstrate pe TUF, nefolosite), nu se aruncă.
@@ -918,6 +1220,9 @@ pub fn ruleaza(conv: &[Conversatie], lasate: &[String], vechi: &[String]) -> Rul
         for (k, m) in c.oameni.iter().enumerate() {
             let text = String::from(m.text.trim());
             let mut motiv = judeca(&text, lasate);
+            if motiv.is_none() && m.voce {
+                motiv = Some("D_VOCE");
+            }
             if motiv.is_none() && copiat[ci][k] {
                 motiv = Some("D_COPIAT");
             }

@@ -1021,3 +1021,19 @@ octet, încercat azi pe fișiere inventate; M-87 rămâne cum l-a scris centrul)
    ~1.837 (numărate de centru). Etichetele + titlurile ar fi ~348 (SOCOTIT din 340 de mesaje + 8), nu 334: ~14 nelămurite. Centrul
    are textul și poate spune de unde vin (mesaje fără etichetă? etichete lipite?); dacă sunt mesaje fără `A:` / `B:`, pachetul
    următor ar trebui să le aibă pe toate. În sume scriu deocamdată ambele cifre, fiecare cu cine a numărat-o.
+
+## Î82 (părere + aprobare, punctele 2, 5 și 9) — C-218, a doua sursă: exportul celuilalt cont (forma „arbore”)
+Nota centrului la C-218 din 30 dec 00:43. Unealta `extrage_adrian` 0.2.0 (`--fel arbore`, 10 teste pe un export inventat; forma
+„listă” iese la fel la octet), rețeta `retete/text-adrian-chat/RETETA.md` v0.2 §8, fișa `rafturi/adrian.md` §6. Nimic nu rulează
+până nu e arhiva pe TUF și nu vine `--structura`.
+1. **Vocea lui Adrian.** Exportul are mesaje dictate (transcrise de o mașină). Vorbele sunt ale lui, dar literele (și greșelile
+   de auz) le-a pus programul de transcris. Variante: (a) **DEOPARTE** (`D_VOCE`), ca bucățile lipite, până hotărâți; (b) la
+   învățare, cu eticheta „dictat, transcris de o mașină”; (c) afară. Recomand **(a)** acum; după numărători, (b) doar dacă Adrian
+   vrea și cu probă citită de el (punctul 9: e la marginea „scris de om”).
+2. **Ramurile părăsite / rescrise.** Nota spune „se iau o singură dată”: iau fiecare nod o dată, deci și mesajul pe care Adrian
+   l-a rescris (prima variantă și a doua), dacă nu sunt la fel. Variante: (a) așa (amândouă sunt ale lui; V3 le duce împreună la
+   validare dacă una e acolo); (b) doar ramura rămasă la sfârșit. Recomand **(a)**.
+3. **Instrucțiunile lui de cont** (textul pe care programul îl pune singur la începutul conversațiilor) ies ca `FARA_TEXT`:
+   scrise de el, dar repetate în fiecare conversație și puse de program. De acord? Recomand **da** (afară).
+4. **Forma PRESUPUSĂ:** numele câmpurilor sunt din cunoștințele mele despre formă, nu din export; `--structura --fel arbore` le
+   confirmă (cheile nodurilor apar ca `*`, doar nume de câmpuri și valorile de rol și de tip). Dacă diferă, scriu `forma-arbore.txt`.

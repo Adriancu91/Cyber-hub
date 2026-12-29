@@ -32,3 +32,13 @@ Centrul i-a spus lui Adrian unde pune fișierele (`<biblioteca>/primire/adrian/`
 - **Starea:** rețetă propusă (Î79), unealtă testată pe un export inventat; **fără text încă**. Aștept forma exportului
   (`--structura`, de la Laborator) după ce Adrian aduce exportul (C-218 B).
 - **Proba:** propusă o probă de 30 de mesaje citită de Adrian pe TUF (Î79 (5)); până la răspuns, nimic „gata”.
+
+## 6. Sursa a treia a raftului `adrian`: mesajele lui din exportul celuilalt cont (C-218, 30 dec 2026)
+- **De unde:** Adrian, 30 dec 00:42 (`DECIZII.md` 00:43): și-a descărcat datele celuilalt cont de conversații (~600 MB, mai ales
+  atașări; textul în `conversations.json`); arhiva ajunge pe TUF prin el, Laboratorul o desface deoparte.
+- **Unealta și regulile:** `unelte/extrage_adrian` 0.2.0 cu `--fel arbore` (mesajele într-un arbore de noduri, autorul cu rol,
+  textul în părți — forma PRESUPUSĂ, de confirmat cu `--structura`); aceleași reguli ca la sursa a doua; motivul nou `D_VOCE`
+  (transcrierile vocii lui → deoparte). Rețeta: `retete/text-adrian-chat/RETETA.md` v0.2 §8.
+- Ieșirea pe raftul `adrian`, dosar `adrian-chatgpt`, **listă de validare proprie**; numărătorile pe sursă (manifest separat).
+- **Starea:** unealtă testată pe un export inventat (10 teste); **fără text încă**; aștept arhiva pe TUF și `--structura`. Î82.
+
