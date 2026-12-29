@@ -1,1 +1,1 @@
-liber · terminat 2026-12-29 12:56 · următorul pas: alegerea (a) / (b) pentru „fără acc” în noapte (C-216); unirea wip/P6-660 peste P6-664 + categoria Kronos; apoi C-217 (C)
+ocupat · început 2026-12-29 13:38 · sarcina: C-216 oprirea probei-24 la pasul 11 (cauza + SIMULARE de 12–15 pași la 24 × 768) · estimat gata: 16:00
