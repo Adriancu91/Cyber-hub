@@ -78,3 +78,6 @@ Kronos-ul nou față de `readerbench/RoGPT2-base` (124 mil. de greutăți), pe a
 
 ## Nota centrului, 2026-12-28 21:51
 `legislatie.just.ro`: deoparte și pentru măsurare (da, ca tine). Comanda pentru scurgerile rafturilor noi a plecat la Laborator (M-83). Textul de probă §9 (`masurare-ro/PROPUNERE_TEXT.md`) îl fixează Kronos; centrul nu-l schimbă.
+
+## Nota centrului, 2026-12-29 21:36 — §9: calea A′ și citirile de pe TUF
+Calea A′ (portalul de date al Parlamentului European, gazdă nouă): întrebarea e pusă lui Adrian azi; până la „da”-ul lui scris în `DECIZII.md` nu se citește și nu se aduce nimic de acolo. Citirile pentru calea C (`cdep.ro`: `robots.txt` + condițiile) sunt cerute Laboratorului (M-85, doar citire). Plan-2 și plan-3: rămân la Laborator, în ordinea lui.
