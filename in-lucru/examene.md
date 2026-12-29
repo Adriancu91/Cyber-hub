@@ -1,1 +1,1 @@
-liber · terminat 2026-12-29 08:28 · următorul pas: aștept REZUMAT plan-2 de pe TUF; aștept harta A de pe TUF (apoi REGULA_A.json); aștept scurgerile pe amestecul nou (~3–4 ian)
+ocupat · început 2026-12-29 12:26 · sarcina: partea D p.4 — plan-3 (R4 × rafturile noi cu sume: Curtea UE v2, DGT-TM v3, legi istorice, Alecsandri) · estimat gata: 13:16
