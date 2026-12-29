@@ -1365,3 +1365,37 @@ Am citit diff-ul întreg (`js/src/{vm,object,builtins,collections,regexp_builtin
 
 ### Predicția 62
 1 DA · 2 DA · 3 DA · 4 DA · 5 DA · 6 DA (0) → 6 / 6.
+
+## Trecerea 65 (2026-12-29 20:12–20:18) — `main` `fecef1ac..e8a798c9` (P6-676, P6-677, unirea P6-660), cererea `10e4396` (proba a doua R-4) și rezultatele R-4 / proba-24 a treia
+Am citit cod (OS `10e43967` / `e8a798c9`; biblioteca Cyber-GPU `76a804e`: `gpu-core/diag.rs` `pushed` / `events_since`), am rulat `tools/verifica-rand.py` la `10e43967` pe rândurile listei și am recitit lista la octet. Nimic în QEMU, nimic pe placă, nimic în depozitul OS. Predicția: `PREDICTIE-63.md`, scrisă înainte. Partea de siguranță: neatinsă.
+
+### Ce a intrat în `main`
+- **P6-676 (evenimentele pierdute din inelul jurnalului): corect, sigur.** `lost = pushed() − mark − seen` (`gpu_i14.rs` r. 15595): `events_since(mark)` dă exact evenimentele de după semn încă ținute (`diag.rs` r. 389–395), iar `seen` le numără pe toate, nu doar pe cele RC; deci `lost` = cele aruncate de inel. Scăderile sunt cu `saturating_sub`. Doar text în raport, după oprire: nimic trimis plăcii, nimic scris pe disc.
+- **P6-677 (zona de comenzi de 1 MiB pe rândul cu ambele cuvinte R-4): corect, sigur.** `push_bytes()` (`gpu_i10.rs` r. 112–120) ia 1 MiB doar când `TRAIN_513_ACT_SHARED` și `TRAIN_513_LN_SHARED` sunt amândouă puse (sau `--mareste-24`, ca înainte). Semnele se pun la începutul rândului (`ciclu.rs` r. 4435–4436), înainte de lanț, și se șterg la capătul lui (r. 5270–5271), deci rândurile I16 și V-R4 din aceeași listă rămân la 128 KiB, octet cu octet. Zona se alege într-un singur loc (`add64_step`, r. 297), aceeași pe care o folosesc #513 și verificarea P6-307 (rândul nou arată `l.push.size`, mărimea adevărată).
+- **Unirea P6-660 (înfățișarea nouă): nu atinge drumul antrenării, al listei sau al punctelor — sigur.** `git diff 10e43967..e8a798c9 -- kernel/src/drivers kernel/src/shell tools` e gol; în nucleu doar culorile ferestrelor (`ui/server.rs`) și culorile / coordonatele a trei teste QEMU (`main.rs`). Restul: `user/src/bin/{kronos,desktop}.rs`, `user/src/tema.rs`.
+
+### C-215 (A): fereastra de chat și desktopul nou — ce poate cădea sau arăta greșit
+- **Nicio cădere găsită (probabil).** Bulele: `bubble_skip` primește rândurile + 2 (eticheta și marginea), iar fiecare bulă ocupă cel mult (rânduri + 2) × 22 px, deci `y` nu coboară sub bara de sus (socotit: `fit` = 19 la 960 × 600, fix). Scăderile din `room`, `iw`, `sw − 84` sunt pe constante pozitive. Clepsidra și grila nu ies din pânzele lor.
+- **RO65-1 (mărunt, sigur):** cât Kronos răspunde, întrebarea apare de două ori: ca bulă „TU” (nou, `kronos.rs` diff r. 243–246) și tot în rândul de scris (se golește abia după răspuns). Reparația în cuvinte: în `draw`, cu `busy`, rândul de scris se arată gol (sau bula nu se mai adaugă).
+- **RO65-2 (mărunt, probabil rar):** în lista modelelor (Ctrl+L) eticheta „(in folosinta)” nu mai încape pentru o cale mai lungă de ~93 de caractere: textul pornește de la x = 290 și are cel mult 112 × 6 = 672 px, peste marginea panoului (948) și a ferestrei (960). Înainte încăpea (22 + 672 < 720). Reparația: `tail` la (right − left − 10) / 6 − 16 caractere.
+- **RO65-3 (mărunt, probabil):** fereastra are acum 960 px lățime; `create_window` (`ui/mod.rs` r. 42) o mută cu 30 px la fiecare fereastră deschisă (până la 210). Pe un ecran sub ~1.150 px lățime, cu două-trei ferestre deschise, „Trimite” iese parțial din ecran (Enter merge mai departe). Nu știu rezoluția ecranului de pe workstation; proba: QEMU cu `-g 1024x768` și trei ferestre deschise înainte.
+- **De știut (mărunt):** „Pastrate: N” numără doar copiile `-vechi-1, -2, …` fără goluri (`kept`), pe când `aside_name` umple primul gol; cu o copie ștearsă de mână numărul iese mai mic. Coloana scrie mereu „Azi”, oricât de vechi ar fi istoricul.
+
+### Cererea `10e4396` — proba a doua R-4 (lista Cyber-GPU neschimbată)
+- **(1) Nimic scris, mutat sau șters în `/disk/antrenare/` — sigur.** Niciun rând nu are `--punct-513`, iar `--rata-pe-pas` refuză oricum un rând cu puncte (trecerea 63); diff-ul `579ea67..10e4396` nu adaugă nicio scriere de fișier în nucleu (căutat în `kernel/`). `punct.ck` 117.064, copia 88.000, `punct-proba.ck`, modelul, pachetul și acordul: neatinse.
+- **(2) Nou pentru placă: doar mărimea zonei de comenzi pe rândul V-R4LN (1 MiB, aceeași cale ca la proba-24c, care a rulat pe placă) — sigur.** I16 și V-R4: la octet ca la proba R-4 de azi.
+- **(3) Lista:** `integrare/cyber-gpu/C-216/LISTA-PROPUSA-R4-impreuna.txt`, 843 o., sha256 `b32bd62a26e2ad205439f8413e340168be409a37a0b124d6a24898516614c3ae` (recitită acum), LF, `ceas 30` · `ore-max 1` · `antrenare punct-513` · I16 · V-R4 · V-R4LN · `antrenare punct-513`. La `10e43967`: **5 / 5 rânduri PRIMITE** (`ceas` / `ore-max` sunt antetul, nu rânduri de comandă).
+- **De știut pentru RL-2 (probabil):** zona de comenzi stă în memoria plăcii din I10, înaintea arenei, iar „liber după arenă” e memoria rămasă; pe V-R4LN zona mai mare ia 896 KiB în plus, deci „liber după arenă” poate ieși cu ~1 MiB sub martor + 557 + 270 (încă în banda ± 3). Nu e o greșeală.
+
+### Rezultatele de pe placă (față de verdictele mele)
+- **Proba R-4 (`cand-886f`):** la bit la toate trei rândurile, 200 / 200, `punct.ck` neatins la ambele capete — cum am spus (nimic în `/disk/antrenare/`, același ceas pe pași). Cei +17 MiB ai V-R4 nu țin de ce am citit eu (Cyber-GPU: zona `-pmax`).
+- **Proba-24 a treia (`cand-908c`):** a oprit iar la partea 12 a pasului 11, cu `MMU_FAULT_QUEUED` / `RC_TRIGGERED`, Xid 0x1f, adresa nenulă în afara oricărei zone a hărții — rândurile P6-674 au ajuns în raport, cum am spus („dacă RM le trimite”). `punct.ck` neatins; `punct-proba.ck` neschimbat (cu 10 pași nu s-a ajuns la pasul 2.000: „scrie cel mult `punct-proba.ck`” a ținut).
+
+### Constatări noi
+- Niciuna de blocaj sau de pierdere de date. Trei mărunte de afișare (RO65-1 … RO65-3).
+
+### Predicția 63
+1 DA · 2 DA · 3 DA · 4 DA (5 / 5) · 5 DA · 6 DA (mărunte, nicio cădere) · 7 DA · 8 DA · 9 DA (0) → 9 / 9.
+
+### Primele, acum
+1. RO55-1 (probabil) · 2. RO55-2 (probabil) · restul ca în trecerea 59; RO65-1 … RO65-3 sunt mărunte, sub ele.
