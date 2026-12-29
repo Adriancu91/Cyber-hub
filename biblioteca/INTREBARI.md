@@ -1003,3 +1003,21 @@ semne invizibile în numele categoriilor). 0 nume de utilizator și 0 contact î
 5. **`DELICAT` pe raft** (proba 1): un eseu-listă cu ideologii, religii și etnii („Nu am nevoie”) și exemplul din politica de
    neutralitate cu doi politicieni numiți. Variante: (a) rămân (scrise cuviincios, despre neutralitate); (b) le scot pe
    lista `SCOASE_LICENTA` lărgită la „scoase de centru”. Recomand **(a)** pentru politică, **(b)** pentru eseul-listă.
+
+## Î81 (părere, punctele 2 și 9) — raftul `prieteni-whatsapp`: titlul „Conversație”, validarea, numărătoarea cuvintelor
+Nota centrului din 30 dec 00:24. Fișa `rafturi/prieteni-whatsapp.md`, rețeta `retete/text-adrian/RETETA.md` v0.5 §8,
+`unelte/primire_text` 0.2.1 (11 teste; opțiunea nouă `--fara-titlu`, implicit oprită — fără ea ieșirea e cea din 0.2.0 la
+octet, încercat azi pe fișiere inventate; M-87 rămâne cum l-a scris centrul).
+1. **Titlul „Conversație” (pus de centru, nu al lui Adrian) în textul de învățat.** Variante: (a) rămâne, iar Kronos îl taie la
+   pachet (rândul 1 al fiecărui text); (b) după sumele M-87 (care trebuie să iasă la fel ca la centru), Laboratorul mai rulează
+   o dată, cu `--fara-titlu`, într-un dosar nou; predicția scrisă înainte: −8 cuvinte, −104 caractere, aceleași fișiere și
+   paragrafe; acela devine raftul; (c) rămâne și la învățare (8 cuvinte din 2.171). Recomand **(b)**: raftul iese curat din
+   bibliotecă, fără să depindă de cum taie altcineva, iar prima rulare rămâne dovada că pachetul e cel al centrului.
+2. **Validarea.** Nota nu spune câte fișiere au mers la `DOAR-PENTRU-MASURARE`. Cu 8 fișiere, V4 („cel puțin unul”) nu lucrează
+   (pornește de la 10), deci V1 poate da 0: raftul ar rămâne fără text de măsurat până vin pachetele următoare. Variante: (a) așa,
+   regula nu se schimbă (V4 lucrează singur de la 10 fișiere); (b) V4 de la 8 fișiere, doar pentru acest raft. Recomand **(a)**:
+   regula a fost scrisă înainte de text, iar 2.000 de cuvinte nu măsoară oricum mare lucru.
+3. **De știut (fără variante):** cele 2.171 de „cuvinte” cuprind etichetele `A:` / `B:` și titlurile; vorbele oamenilor sunt
+   ~1.837 (numărate de centru). Etichetele + titlurile ar fi ~348 (SOCOTIT din 340 de mesaje + 8), nu 334: ~14 nelămurite. Centrul
+   are textul și poate spune de unde vin (mesaje fără etichetă? etichete lipite?); dacă sunt mesaje fără `A:` / `B:`, pachetul
+   următor ar trebui să le aibă pe toate. În sume scriu deocamdată ambele cifre, fiecare cu cine a numărat-o.

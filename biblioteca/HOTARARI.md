@@ -288,3 +288,14 @@ centrului:** dacă centrul spune altfel, se întorc (fiecare e scrisă ca să se
 | 19:26 (8) | `ccr.ro`: `robots.txt` și condițiile le citește Laboratorul de pe TUF | aștept cifrele lui |
 | 19:26 (9) | engleza `e25-surse-en`: amânată | nimic |
 | 19:26 (10) | `compara_chat` și `e25-masura-adrian` în primire; `chat-kronos` gol până la primul fișier | **făcut** (vezi 19:08); din `e25-masura-adrian/REGULA.md` §6: primirea refuză fișierele `masura-` / `raspunsuri-` / `note-` (în rețeta `chat-kronos`) |
+
+## 2026-12-29 21:35 și 2026-12-30 00:24 — Î75, Î77, semnătura; `prieteni-whatsapp` și familia „datele noastre” (trecute de tura a patruzeci și șaptea, 30 dec 2026, ~01:00)
+| # | ce s-a hotărât | ce urmează pentru mine |
+|---|---|---|
+| Î75 (1) | **(a)**: TM8c scoate întregi cele 19 acte de „măsuri restrictive” cu liste de persoane (−0,8 %); `dgt_tm` 0.3.1 cu probă nouă, Laboratorul rulează din nou; „gata” după sumele 0.3.1 (~4.467.763, SOCOTIT) fără altă semnătură, dacă ies în plaja scrisă înainte | `dgt_tm` 0.3.1 + proba (nefăcut încă) |
+| Î75 (2) | raft separat lângă DGT-Acquis, eticheta anului 2012: da; căutarea de 5 minute a tiparelor noi în `ue/docs.jsonl`: da, doar numărătoare | Laboratorul (M-85 (2)); hotărâm după cifră |
+| Î77 (1) | licența CURIA recitită de centru (29 dec 21:35): reproducere permisă cu sursa numită, fără denaturare, cu modificările arătate; nimic despre comercial sau extragere automată | manifestul numește sursa și felurile de modificări, cu numărătorile |
+| Î77 (2)(3)(4) | (a) inițialele rămân; (a) datele goale rămân, numărate; (b) `robots.txt` citit de Laborator de pe TUF, un CELEX oprit → `oprite.txt` și rulare din nou | aștept citirea Laboratorului (M-85 (1)) |
+| semnătura | `GATA-PENTRU-KRONOS.md` §4: gata 47.632.795 + `adrian-carti` + Curtea UE 11.799.586 semnate; DGT-TM 2012 după 0.3.1 | — |
+| 30 dec 00:24 | primul pachet `prieteni-whatsapp` (8 conversații, 340 de mesaje, curățate de centru; rularea lui: 8 / 0, 2.171 de cuvinte, `cc38d1c1…`); familia **„datele noastre”** = `adrian` + `adrian-carti` + `prieteni-whatsapp`, fiecare cu eticheta lui, plus un rând de total; proba cititorului doar cu „da”-ul lui Adrian | **făcut:** fișa `rafturi/prieteni-whatsapp.md`, rețeta v0.5 §8, `GATA` §1c, `primire_text` 0.2.1 (`--fara-titlu`); Î81; manifestul după M-87 |
+

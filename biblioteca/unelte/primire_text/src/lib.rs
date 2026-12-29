@@ -314,6 +314,17 @@ pub fn titlu_corp(t: &str) -> Option<(&str, &str)> {
     Some((titlu, corp))
 }
 
+/// Textul care merge în JSONL și în numărători: tot textul îndreptat (implicit) sau, cu `--fara-titlu`, doar corpul
+/// (fără titlu și fără linia goală de după el). Folosit la rafturile la care titlul nu e al autorului (de ex.
+/// `prieteni-whatsapp`: „Conversație”, pus de centru; nota centrului din 30 dec 2026, 00:24).
+pub fn text_de_scris<'a>(text: &'a str, corp: &'a str, fara_titlu: bool) -> &'a str {
+    if fara_titlu {
+        corp
+    } else {
+        text
+    }
+}
+
 /// Paragrafele corpului (despărțite de o linie goală).
 pub fn paragrafe(corp: &str) -> usize {
     corp.split("\n\n").filter(|p| !p.trim().is_empty()).count()

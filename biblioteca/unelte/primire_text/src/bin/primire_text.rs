@@ -1,7 +1,7 @@
 //! ```text
 //! primire_text --raft adrian|prieteni --dosar <dosarul cu .txt> --iesire <dosar>
 //!              [--voie voie.tsv] [--lasa lasa.txt] [--cuvinte-lasate cuvinte.txt] [--validare-veche validare.txt]
-//!              [--tokenizer mic_f32.kgr]
+//!              [--tokenizer mic_f32.kgr] [--fara-titlu]
 //! ```
 //! Rulează doar pe calculatoarele lui Adrian (rețeta `biblioteca/retete/text-adrian/RETETA.md`). Scrie în `--iesire`:
 //! - `invatare/<raft>.jsonl` — `{"id","raft","text"}` pe rând, în ordinea numelor (doar textele primite, fără validare);
@@ -9,6 +9,8 @@
 //! - `validare.txt` — lista de validare (cea veche + cele noi; un nume pe rând, sortată);
 //! - `raport.txt` — pentru Adrian, în română: fiecare fișier, primit sau oprit, cu rândul și ce s-a găsit;
 //! - `numaratori.json` — doar numere și sume SHA-256 (singurul fișier care poate merge în hub).
+//! `--fara-titlu` (0.2.1; implicit oprit, deci ieșirea fără el e aceeași la octet): în JSONL și în numărători intră doar
+//! corpul, fără titlu — pentru rafturile la care titlul nu e al autorului; `numaratori.json` scrie atunci `"fara_titlu": true`.
 //! Cod 0; 1 la o eroare (nu sare nimic pe tăcute).
 use aduna_set::json::scrie_sir;
 use primire_text::*;
@@ -71,6 +73,7 @@ fn main() {
     if raft == "prieteni" && ia("--voie").is_none() {
         opreste("raftul prieteni cere --voie");
     }
+    let fara_titlu = a.iter().any(|x| x == "--fara-titlu");
     let lasa: Vec<String> = citeste_lista(&ia("--lasa"));
     let lasate: Vec<String> = citeste_lista(&ia("--cuvinte-lasate")).iter().map(|w| w.to_lowercase()).collect();
     let vechi = citeste_lista(&ia("--validare-veche"));
@@ -141,7 +144,8 @@ fn main() {
             opreste_f("SCURT", format!("sub {} cuvinte sub titlu", MIN_CUVINTE), &mut raport);
             continue;
         }
-        if let Some(prim) = vazute_text.get(&text) {
+        // DUBLURA pe ce se scrie (cu `--fara-titlu`: două corpuri la fel sub titluri diferite sunt tot o dublură)
+        if let Some(prim) = vazute_text.get(text_de_scris(&text, corp, fara_titlu)) {
             opreste_f("DUBLURA", format!("același text ca „{}”", prim), &mut raport);
             continue;
         }
@@ -169,7 +173,7 @@ fn main() {
         if oprit {
             continue;
         }
-        vazute_text.insert(text.clone(), n.clone());
+        vazute_text.insert(text_de_scris(&text, corp, fara_titlu).to_string(), n.clone());
         ind_tot.aduna(&ind);
         let (perechi, stramb) = dialog(corp);
         let mut n_note = Vec::new();
@@ -186,11 +190,12 @@ fn main() {
             n_note.push(format!("PRESCURTARI ({} cuvinte ca „pt”, „dc”)", p));
             *note.entry("PRESCURTARI").or_insert(0) += 1;
         }
-        let simboluri = tok.as_ref().map(|(t, _)| t.codifica(&text).len()).unwrap_or(0);
+        let scris = text_de_scris(&text, corp, fara_titlu).to_string();
+        let simboluri = tok.as_ref().map(|(t, _)| t.codifica(&scris).len()).unwrap_or(0);
         let cifre = Cifre {
             fisiere: 1,
-            caractere: text.chars().count(),
-            cuvinte: cuvinte(&text),
+            caractere: scris.chars().count(),
+            cuvinte: cuvinte(&scris),
             paragrafe: paragrafe(corp),
             perechi,
             simboluri,
@@ -200,7 +205,7 @@ fn main() {
             let _ = write!(raport, " — de văzut: {}", n_note.join("; "));
         }
         raport.push('\n');
-        primite.push(Primit { nume: n.clone(), sindrile: sindrile(corp), text, cifre });
+        primite.push(Primit { nume: n.clone(), sindrile: sindrile(corp), text: scris, cifre });
     }
 
     // setul de validare
@@ -263,9 +268,10 @@ fn main() {
     let sha = |t: &str| pachet_kronos::sha256::sha256_hex(t.as_bytes());
     let i = &ind_tot;
     let num = format!(
-        "{{\n  \"versiune\": \"{}\",\n  \"raft\": \"{}\",\n  \"fisiere_txt\": {},\n  \"alte_fisiere\": {},\n  \"primite\": {},\n  \"oprite\": {},\n  \"note\": {},\n  \"invatare\": {},\n  \"validare\": {},\n  \"validare_de_ce\": {},\n  \"indreptari\": {{\"bom\": {}, \"cr\": {}, \"sedile\": {}, \"combinate\": {}, \"spatii\": {}, \"nevazute\": {}, \"marcaj\": {}, \"emoji\": {}}},\n  \"sha256\": {{\"invatare_jsonl\": \"{}\", \"validare_jsonl\": \"{}\", \"validare_txt\": \"{}\"}},\n  \"tokenizer_sha256\": {}\n}}\n",
+        "{{\n  \"versiune\": \"{}\",\n  \"raft\": \"{}\",\n{}  \"fisiere_txt\": {},\n  \"alte_fisiere\": {},\n  \"primite\": {},\n  \"oprite\": {},\n  \"note\": {},\n  \"invatare\": {},\n  \"validare\": {},\n  \"validare_de_ce\": {},\n  \"indreptari\": {{\"bom\": {}, \"cr\": {}, \"sedile\": {}, \"combinate\": {}, \"spatii\": {}, \"nevazute\": {}, \"marcaj\": {}, \"emoji\": {}}},\n  \"sha256\": {{\"invatare_jsonl\": \"{}\", \"validare_jsonl\": \"{}\", \"validare_txt\": \"{}\"}},\n  \"tokenizer_sha256\": {}\n}}\n",
         VERSIUNE,
         raft,
+        if fara_titlu { "  \"fara_titlu\": true,\n" } else { "" },
         intrari.len() - alte,
         alte,
         primite.len(),

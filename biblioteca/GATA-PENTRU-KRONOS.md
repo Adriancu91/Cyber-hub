@@ -1,6 +1,6 @@
 # Rafturile „gata de folosit” pentru Kronos — lista de semnat de centru (C-216 (T) 2)
 
-Scris de sesiunea `biblioteca`, tura a treizeci și opta, 28 dec 2026, 18:25 (la zi 18:36). **„Gata”** = fișa de verificare cu proba de 30
+Scris de sesiunea `biblioteca`, tura a treizeci și opta, 28 dec 2026, 18:25 (la zi 18:36; §1c adăugat în tura a patruzeci și șaptea, 30 dec ~01:00). **„Gata”** = fișa de verificare cu proba de 30
 trecută (≥ 27 / 30), hotărârea centrului (sau a lui Adrian) la întrebările raftului și sumele Laboratorului de pe TUF
 potrivite la octet cu rețeta. **Nu e „aprobat”**: ce intră în antrenare hotărăște Adrian, după filtrul lui Kronos față de
 examene. Coloana „propun” e propunerea mea; **centrul o semnează** (rândul de la sfârșit). Cuvintele: MĂSURAT pe TUF
@@ -11,7 +11,8 @@ Atribuirile care stau lângă pachet: `ATRIBUIRI.md` (un rând pe raft, aceleaș
 | | sursa | cuvinte RO | cum | ce lipsește |
 |---|---|---|---|---|
 | **gata** | §1, rândurile 1–6 și 16 (Wikisource, DGT-Acquis, legi istorice, Wikivoyage, proverbe, Alecsandri, **dezbateri UE**) | **47.632.795** | MĂSURAT pe TUF | semnătura centrului |
-| **gata, cu etichetă** (§1b) | `adrian-carti` („trecut printr-un AI pentru capitole și gramatică”) | 8.734 (+ 1.370 validare) | MĂSURAT (M-81) | semnătura centrului |
+| **gata, cu etichetă** (§1b) | `adrian-carti` („trecut printr-un AI pentru capitole și gramatică”) | 8.734 (+ 1.370 validare) | MĂSURAT (M-81) | semnat (29 dec 21:35) |
+| **„datele noastre”** (§1c) | `adrian` + `adrian-carti` + `prieteni-whatsapp`, fiecare cu eticheta lui | 12.275 (SOCOTIT; WhatsApp: 2.171 SCRIS DE CENTRU) | §1c | sumele Laboratorului (M-87), Î81, proba WhatsApp |
 | **la sume, de semnat** | DGT-TM 2012 v3 (proba 7 = 28 / 30; sumele Laboratorului = rețeta §4f, 29 dec 02:45) | **4.508.787** | MĂSURAT pe TUF | Î75 (TM8c: −41.024 dacă (a)) + semnătura centrului |
 | **la sume, de semnat** | **Curtea UE 2007–2012, fără persoane fizice** (`retete/curia-ro` v2; 1.520 de documente din 2.599; proba pe text 27 / 30; Rust = martorul la octet, `laborator-tuf/biblioteca/curia-ro/SUME-v2.md`) | **11.799.586** | MĂSURAT pe TUF (29 dec 09:03) | Î77 (licența recitită, inițialele, datele goale, `robots.txt`) + semnătura centrului |
 | **pe drum (la noapte)** | **stenogramele Camerei Deputaților 1996–2018** (ELRC-SHARE, „Public Domain”) | 75 mil. | SCRIS DE SURSĂ | citirea `robots.txt` de pe TUF, aducerea, rețeta (numele oamenilor obișnuiți), `DELICAT` |
@@ -54,6 +55,20 @@ Taskmaster-3). Simbolurile Kronos le numără Laboratorul la pachet; câte trece
 |---|---|---|---|---|---|
 | `adrian-carti` — 20 de capitole din cărțile scurte ale lui Adrian (alese de centru) | ro | 8.734 învățare + 1.370 validare | **„scris de Adrian, trecut printr-un AI pentru capitole și gramatică (spus de el)”** — excepția lui Adrian, `DECIZII.md` 28 dec 18:38 | `manifeste/adrian-carti-2026-12-28.json` (M-81, la fel ca rularea centrului); fișa `rafturi/adrian-carti.md` | **intră**, raft separat cu eticheta; greutatea o alege Kronos |
 | `chat-kronos` — discuțiile lui Adrian cu Kronos, îndreptate de el | ro | 0 (gol) | „răspuns al lui Kronos, verificat și primit de Adrian” / „răspuns scris de Adrian” | — (rețeta `retete/chat-kronos/RETETA.md` v0.1) | după prima linie (Adrian 19:07; condițiile Kronos 19:40) |
+
+## 1c. Familia „datele noastre” (Adrian, 30 dec 00:19; `DECIZII.md` 30 dec 00:24) — nu depind de licențele altora
+Adrian: „ca mai târziu când avem bibliotecă mare doar de la mine care nu depinde de alte licențe să facem pachete din datele
+noastre”. Citirea centrului: o **familie** de rafturi, fiecare cu **eticheta și rândul lui** (cărțile au trecut printr-un AI,
+conversațiile nu), plus un rând de total. Textul stă doar pe TUF; în hub doar numere. Nu se adună la §1 („scris de oameni”, din
+surse publice) și nu înlocuiește §1b (rândurile de acolo rămân, cu semnătura lor).
+| raftul | ce e | eticheta | cuvinte (învățare + validare) | cum | starea |
+|---|---|---|---|---|---|
+| `adrian` | textul scris sau dictat de Adrian (`primire/adrian`) + mesajele lui din conversațiile cu asistentul (C-218, `extrage_adrian`) | „scris de Adrian, neatins de AI” | **0** (încă niciun fișier; exportul C-218 neadus) | — | rețetă gata (Î56; Î79 pentru C-218) |
+| `adrian-carti` | 20 de capitole din cărțile lui, alese de centru | „scris de Adrian, trecut printr-un AI pentru capitole și gramatică (spus de el)” | **8.734 + 1.370** | MĂSURAT (M-81) | semnat de centru (29 dec 21:35) |
+| `prieteni-whatsapp` | 8 conversații WhatsApp cu prieteni, cu acordul lor (340 de mesaje) | „conversații ale lui Adrian cu prieteni, cu acordul lor; datele personale scoase de centru (doar scoateri)” | **2.171** (cu etichetele `A:` / `B:` și titlurile; vorbele oamenilor ~1.837, numărate de centru); validarea: nescrisă | SCRIS DE CENTRU (rularea lui, 30 dec); Laboratorul: aștept (M-87) | nu e gata: sumele Laboratorului, Î81, proba cititorului (doar cu „da”-ul lui Adrian) |
+| **familia, total** | | (fiecare cu eticheta lui) | **12.275** = 8.734 + 1.370 + 2.171 (SOCOTIT); din ele **neatinse de AI: 2.171** | | — |
+Raftul `chat-kronos` (§1b; răspunsuri ale lui Kronos primite de Adrian) **nu** e în familie: are text de model, cu eticheta lui.
+Ponderea familiei la învățare o alege Kronos, cu „da”-ul lui Adrian; biblioteca doar numără.
 
 ## 2. Pe drum (gata în zilele următoare, dacă trec sumele)
 | raftul | limba | cuvinte | ce lipsește | propun |

@@ -1,4 +1,4 @@
-# Rețeta „textul lui Adrian” (rafturile `adrian`, `prieteni` și `adrian-carti`) v0.3 — v0.2 aprobată de centru (Î56, 27 dec 07:06); v0.3 adaugă raftul `adrian-carti` (nota centrului 28 dec 18:38)
+# Rețeta „textul lui Adrian” (rafturile `adrian`, `prieteni`, `adrian-carti` și `prieteni-whatsapp`) v0.5 — v0.2 aprobată de centru (Î56, 27 dec 07:06); v0.3 adaugă raftul `adrian-carti` (nota centrului 28 dec 18:38); v0.5 forma reală a pachetului WhatsApp (nota centrului 30 dec 00:24)
 
 De ce: nota centrului din 27 dec 02:11 și 02:17 (direcția lui Adrian din 27 dec 02:10 și 02:16, `DECIZII.md`): Adrian
 scrie el text pentru un Kronos pornit de la zero — întâi și cel mai mult textul lui, apoi al testerilor și prietenilor,
@@ -6,6 +6,10 @@ apoi cărți. Forma textului: `biblioteca/FORMAT-TEXT-ADRIAN.md`. Unealta: `bibl
 pe texte inventate). Fișa raftului: `biblioteca/rafturi/adrian.md`. Hotărârile: **Î56** (`HOTARARI.md`, 27 dec 07:06).
 **Nimic de rulat încă:** nu există text; Laboratorul pornește rețeta când Adrian a pus primele fișiere în
 `<biblioteca>/primire/adrian/` pe TUF (centrul i-a spus unde și că Laboratorul rulează programul fără să citească textul).
+- **v0.5 (30 dec, ~01:00, nota centrului 30 dec 00:24; `DECIZII.md` 30 dec 00:24, Adrian 00:19):** §8 după pachetul primit de
+  centru: forma `A: ` / `B: ` (nu `Întrebare:` / `Răspuns:`), titlul „Conversație” pus de centru, un fișier pe conversație cu o
+  linie goală la pauza de peste 6 ore; cifrele de așteptat (M-87); `primire_text` 0.2.1 cu opțiunea `--fara-titlu`
+  (implicit oprită; ieșirea fără ea = 0.2.0 la octet), folosită doar după Î81. Familia „datele noastre”. Restul neschimbat.
 - **v0.4 (29 dec, notele centrului la C-218, 13:25 și 13:27):** raftul `prieteni` primește și conversațiile WhatsApp
   curățate de centru (§8), cu eticheta lor și listă de validare proprie; restul neschimbat.
 - **v0.3 (28 dec, ~20:00, nota centrului 18:38; `DECIZII.md` 18:38, Adrian 18:33 / 18:35):** raftul nou **`adrian-carti`** — capitole
@@ -44,7 +48,7 @@ nor**: acolo ar deveni publice sau ar ieși de pe calculatoarele lui.
 ## 2. Pașii (Laboratorul, prioritate mică; `H` = hub-ul la commitul care are rețeta asta)
 ```sh
 B=<dosarul bibliotecii>; Z=$(date +%F); D=$B/adrian/$Z; mkdir -p $D      # dosar nou, gol
-(cd $H/biblioteca/unelte/primire_text && cargo test --release --offline)  # 8 teste verzi (altfel oprire)
+(cd $H/biblioteca/unelte/primire_text && cargo test --release --offline)  # toate verzi (0.2.1: 11; altfel oprire)
 P=$H/biblioteca/unelte/primire_text/target/release/primire_text
 (cd $H/biblioteca/unelte/primire_text && cargo build --release --offline)
 $P --raft adrian --dosar $B/primire/adrian --iesire $D \
@@ -134,7 +138,7 @@ față de cărți, și în ce ordine). Asta e o hotărâre a planului de antrena
 - **Pașii** (Laboratorul; ca §2, alt dosar și altă listă de validare — cele două liste nu se amestecă niciodată):
 ```sh
 B=<dosarul bibliotecii>; Z=$(date +%F); D=$B/adrian-carti/$Z; test ! -e $D && mkdir -p $D
-P=$H/biblioteca/unelte/primire_text/target/release/primire_text          # după cargo test (8 verzi) și cargo build, ca la §2
+P=$H/biblioteca/unelte/primire_text/target/release/primire_text          # după cargo test (toate verzi) și cargo build, ca la §2
 V=$B/adrian-carti/validare.txt; test -e $V || : > $V                     # lista proprie a raftului (la prima rulare: goală)
 $P --raft adrian --dosar $B/primire/adrian-carti --iesire $D --lasa $B/primire/lasa-carti.txt \
    --validare-veche $V --tokenizer $H/integrare/kronos/vectori/mic_f32.kgr
@@ -148,20 +152,34 @@ cp $D/validare.txt $V
   0 oprite; învățare **18 fișiere, 8.734 de cuvinte, 15.299 de simboluri** (tokenizerul W2); validare **2 fișiere, 1.370 de
   cuvinte** (`V1_CHEIE` 2); `invatare_jsonl` `0b1f462c…a4cc516`, `validare_jsonl` `b39e79e6…46c6030`.
 
-## 8. Raftul `prieteni` din conversațiile WhatsApp (v0.4; notele centrului la C-218, 29 dec 13:25 și 13:27)
-- **Ce e:** conversații ale lui Adrian cu prieteni care **și-au dat acordul spus lui** (`DECIZII.md` 29 dec 13:25, 13:27).
-  **Le curăță centrul** (scoate datele personale, pune litere în locul numelor; doar scoateri, nimic rescris) și îi dă lui
-  Adrian pachetul, pe care îl duce el pe TUF, în `<biblioteca>/primire/prieteni-whatsapp/` — ca la `adrian-carti`.
-  Biblioteca nu citește exportul WhatsApp (cititorul din nota de la 13:25 nu mai e nevoie).
+## 8. Raftul `prieteni-whatsapp` (conversațiile WhatsApp; v0.4, la zi în v0.5 — notele centrului la C-218, 29 dec 13:25 și 13:27, și nota din 30 dec 00:24)
+- **Ce e:** conversații ale lui Adrian cu prieteni care **și-au dat acordul spus lui** (`DECIZII.md` 29 dec 13:25, 13:27 și
+  30 dec 00:24). **Le curăță centrul** (scoate datele personale, pune litere în locul numelor; doar scoateri, nimic rescris) și îi
+  dă lui Adrian pachetul, pe care îl duce el pe TUF, în `<biblioteca>/primire/prieteni-whatsapp/` — ca la `adrian-carti`.
+  Biblioteca nu citește exportul WhatsApp și nici textul curățat. Fișa: `rafturi/prieteni-whatsapp.md`.
 - **Eticheta** (în fișă și în orice sumă, pe rând separat): „conversații ale lui Adrian cu prieteni, cu acordul lor; datele
-  personale scoase de centru (doar scoateri)”.
-- **Forma așteptată a pachetului:** un fișier `.txt` pe conversație (sau pe bucată de conversație ruptă la o pauză de peste
-  6 ore), numele `<cod>-<tema>-<număr>.txt` (codul = al conversației, de ex. `w01`, nu un nume), prima linie titlul, apoi
-  o linie goală, apoi dialogul în felul „Dialog” din `FORMAT-TEXT-ADRIAN.md`. `voie.tsv` al pachetului are un rând pe cod
-  (`cod⇥data acordului⇥„spus lui Adrian”`) — fără nume de oameni; câți oameni și-au dat acordul ține centrul.
-- **Pașii:** ca la §2 pentru `prieteni`, cu `--dosar $B/primire/prieteni-whatsapp --voie $B/primire/prieteni-whatsapp/voie.tsv`,
-  ieșirea în `$B/prieteni-whatsapp/$Z`, **listă de validare proprie** `$B/prieteni-whatsapp/validare.txt`. Verificările lui
-  `primire_text` rămân toate (`DATE_OAMENI`, `NUME_OAMENI`, `LEGATURA`): sunt a doua sită după centru; un fișier oprit nu se
-  ridică cu „lasă” de bibliotecă, ci se întoarce la centru.
-- **Proba de 30** (ca la `prieteni`, Î56 (1)): un cititor pe TUF, doar cu „da”-ul lui Adrian; numărătoarea „mai rămâne vreun
-  nume / vreo dată despre o persoană” trebuie să fie 0. Nimic nu pornește până nu aduce Adrian pachetul.
+  personale scoase de centru (doar scoateri)”. Face parte din familia **„datele noastre”** (`GATA-PENTRU-KRONOS.md` §1c).
+- **Forma pachetului (primul pachet, 30 dec):** un fișier `.txt` pe conversație, numele `<cod>-<tema>-<număr>.txt` (codul
+  `w01`…`w08`, nu un nume); prima linie **„Conversație”** (titlul cerut de formă, **pus de centru, nu e text al lui Adrian**), apoi
+  o linie goală; rândurile `A: ` (Adrian, în toate) / `B: ` (celălalt); un mesaj pe mai multe rânduri își păstrează rândurile;
+  o linie goală la o pauză de peste 6 ore. Nu sunt perechi `Întrebare:` / `Răspuns:` (`perechi_dialog` = 0). `voie.tsv` al
+  pachetului: un rând pe cod (`cod⇥data acordului⇥„spus lui Adrian”`), fără nume de oameni.
+- **Pașii** (Laboratorul, M-87; `P` = `primire_text` după `cargo test` — 11 verzi în 0.2.1 — și `cargo build`, ca la §2):
+```sh
+B=<dosarul bibliotecii>; Z=$(date +%F); D=$B/prieteni-whatsapp/$Z; test ! -e $D && mkdir -p $D
+V=$B/prieteni-whatsapp/validare.txt; test -e $V || : > $V                 # lista proprie a raftului (prima rulare: goală)
+$P --raft prieteni --dosar $B/primire/prieteni-whatsapp --voie $B/primire/prieteni-whatsapp/voie.tsv --iesire $D \
+   --validare-veche $V --tokenizer $H/integrare/kronos/vectori/mic_f32.kgr
+cp $D/validare.txt $V
+```
+  În hub urcă doar `$D/numaratori.json` → `biblioteca/manifeste/prieteni-whatsapp-<data>.json`. Fără `--lasa`: un fișier oprit
+  **nu se ridică** de bibliotecă sau de Laborator, ci se întoarce la centru. Verificările `DATE_OAMENI`, `NUME_OAMENI`,
+  `LEGATURA` rămân toate: sunt a doua sită după centru.
+- **De așteptat (rularea centrului, `primire_text` 0.1.0 — aceeași ieșire ca 0.2.1 fără `--fara-titlu`):** 8 primite, 0 oprite;
+  2.171 de cuvinte, 3.757 de simboluri, 69 de paragrafe; `invatare_jsonl` începe cu `cc38d1c1`. Orice abatere = oprire.
+- **Titlul (cererea centrului: „dacă se poate, să nu intre”) — doar după Î81:** cu `--fara-titlu` în comanda de mai sus (alt
+  dosar `$D`, aceeași listă de validare, care nu se schimbă: V1 merge după nume), în JSONL intră doar corpul. Predicția: cuvintele
+  scad cu exact 8, caracterele cu exact 104, fișierele și paragrafele rămân; `numaratori.json` scrie `"fara_titlu": true`.
+- **Proba de 30** (ca la `prieteni`, Î56 (1)): un cititor pe TUF, doar cu „da”-ul lui Adrian (neîntrebat încă); numărătoarea
+  „mai rămâne vreun nume / vreo dată despre o persoană” trebuie să fie 0. Pachetele următoare: aceeași rețetă, aceeași listă de
+  validare (doar crește), codurile continuă.
