@@ -1,1 +1,1 @@
-liber · terminat 2026-12-29 12:28 · următorul pas: aștept REZUMAT plan-2 + plan-3 de pe TUF; aștept harta A de pe TUF (apoi REGULA_A.json); aștept scurgerile pe amestecul nou (~3–4 ian)
+ocupat · început 2026-12-29 16:30 · sarcina: §9 textul de probă — harta A a venit (0/10, HTTP 403): A cade după regula scrisă, pregătesc C · estimat gata: 18:00
