@@ -1,0 +1,11 @@
+2026-12-30 00:39 tura 1
+**Acum ruleaza** lista automata, pasul 2 din 4: un test pe placa video de 4000 de pasi, cu salvare la pasul 2000.
+
+**Cifre:** calculatorul e pornit de 40 de secunde. Jurnalul nu arata inca pasi, viteza sau pierderi pentru test. Temperatura nu apare.
+
+**Memoria:** aproape toata e libera (circa 130.000 MiB). Sistemul foloseste doar ~58 MiB.
+
+**Retea si discuri:** reteaua merge (100 Mb/s, adresa primita), iar discurile si stick-ul sunt montate.
+
+**Abateri:** nu sunt erori sau avertismente. Doua mici note la placa de retea: un semnal de pornire („LAN_INIT_DONE”) n-a venit, iar pasii ei sunt testati doar pe model. Totusi, legatura functioneaza. Testul 2/4 nu e terminat.
+
