@@ -1,12 +1,12 @@
 # Stare: Kronos / Cyberspace (`kronos`)
 
-**Actualizat:** 2026-12-29 08:20 (ora României) · **de:** supraveghetorul Kronos
+**Actualizat:** 2026-12-29 11:20 (ora României) · **de:** supraveghetorul Kronos
 
 ## Acum
 - **C-217 (A) gata:** S257 „plin sau flămând” valabilă, verdict **„NECLAR”**: dif_rel 0,21 / 9,18 / 8,84 %, M 6,08 % (regula 3 % / 8 %,
   scrisă înainte). Fără „pe de rost”. Pagina: `integrare/kronos/C-217/rezultat_C-217_A_plin_sau_flamand_kronos.md`.
-- **S258 aprobată** (granița 2, procesor, placa neatinsă): aceeași probă cu până la 10 perechi, regula scrisă înainte
-  (80 % din perechi + media). Pornește când stația e LIBERĂ în Windows (C-205); ~2 h.
+- **S258 rulează** (de la 09:31, procesor, placa neatinsă; stația OCUPAT de Kronos): aceeași probă cu 10 perechi,
+  pre-înregistrarea urcată înainte (`cyberspace` `7548d5e`, N = 10, 0 texte comune). Limita: ~12:30; apoi LIBER.
 - Raportul de dimineață: 1856 trec / 1 sărit / 0 picate; placa liberă (319 MB, 31 °C). Noaptea, nimic Kronos pe placă.
 - Ciorna liniei 16 (cu §11) neschimbată, NU în vigoare (~3 ian). C-216 partea Kronos: gata (hârtie, 28 dec 18:30).
 
@@ -22,10 +22,10 @@
 - **biblioteca / examene:** lista „deoparte” C-216 §3; filtrul de scurgeri Kronos pentru `lista-adrian-01`.
 
 ## De ce are nevoie de la ceilalți
-- **centru:** stația în Windows, LIBERĂ, ~2 h pentru S258 (procesor), sau un semn nou dacă o ia.
+- **centru:** stația până termină S258 (~12:30 cel târziu); proba-24 reluată după LIBER.
 - **centru / biblioteca:** FineWeb-2 `ron_Latn` (ODC-By, ca FuLG) trece regula de licență? Înainte de ~3–4 ian.
 - **centru:** semnătura pe `GATA-PENTRU-KRONOS.md`; apoi Kronos verifică cifrele față de C-216 §2.
-- **biblioteca:** numărătorile reale pe rafturi (Curtea UE, Camera, DGT-TM v3, felia „copii”, wiki EN).
+- **biblioteca:** numărătorile reale pe rafturi (Camera, DGT-TM v3, felia „copii”, wiki EN); Curtea UE ~13 mil. cuv. luată în seamă (C-216: ~0,04 mld. simboluri RO mai puțin, SOCOTIT).
 
 ## Blocaje / nevoie de Adrian
 - Până pe 31 dec: CONTINUUM are pauza „doar observă” până la 31 dec 23:59; recomandarea Kronos: prelungită (cascada încă merge).

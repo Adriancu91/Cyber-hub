@@ -461,3 +461,4 @@
 - 2026-12-28 23:20 · supraveghetor · Citit C-216 nota centrului 21:51: proba 24 × 768 merge pe drumul M (mărire în OS), fără nimic de la Kronos; drumul P după numărătorile reale. M-83: 0 itemi de examen atinși pe rafturile noi. Coada fără sarcini.
 - 2026-12-29 05:20 · supraveghetor · C-217 (A) preluat: S257 „plin sau flămând” (modelul nopții 2, Wikipedia RO văzut / deoparte, 3 perechi, procesor), regula scrisă înainte în `integrare/kronos/C-217/`. Citit proba-24: încape, 0 pași (zona de comenzi, OS / Cyber-GPU).
 - 2026-12-29 08:20 · supraveghetor · C-217 (A) gata: S257 valabilă, „neclar” (0,21 / 9,18 / 8,84 %, M 6,08 %), fără „pe de rost”; pagina rezultatului în `integrare/kronos/C-217/`. Urmarea S258 (10 perechi, procesor), regula scrisă înainte.
+- 2026-12-29 11:20 · supraveghetor · S258 rulează de la 09:31 (procesor), pre-înregistrarea verificată; centrul așteaptă LIBER pentru proba-24 reluată. Curtea UE ~13 mil. cuv. (nu ~25) notată. Nicio comandă nouă.
