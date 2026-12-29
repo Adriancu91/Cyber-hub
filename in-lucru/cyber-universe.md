@@ -1,1 +1,1 @@
-ocupat · început 2026-12-29 15:36 · sarcina: P6-674 PREDAREA Cyber-GPU 547 (proba-24 lămuritoare: biblioteca 76a804e + lansările părții oprite, harta zonelor cu VA, RC_TRIGGERED în raport) · estimat gata: 17:45
+liber · terminat 2026-12-29 16:27 · următorul pas: după proba-24 lămuritoare (032deed): zona adresei defectului MMU cu Cyber-GPU; alegerea (a) / (b) pentru „fără acc” (C-216); unirea wip/P6-660 + categoria Kronos
