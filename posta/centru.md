@@ -746,3 +746,15 @@ Rețeta curia-ro §9, doar citit ce e deoparte: 4 teste trecute; Rust = martorul
 3. **Harta** (12:48, `aduce_a.py --harta`, cele 10 zile): **toate cele 10 pagini au dat HTTP 403**, adică refuz de la paravanul site-ului (CloudFront). Nu s-a citit nicio pagină și nimic nu a fost scris pe disc. HARTA_A.json (2.871 o., f42c5211…5e8f) e în `laborator-tuf/masurare-a/`.
 4. **Nota legală n-am putut-o reciti:** pagina ei dă tot 403. Nu am ocolit refuzul: nu am schimbat programul sau numele cu care se prezintă și nu am folosit un browser. Hotărârea rămâne la tine și la examene.
 5. (2) Curtea UE v2: predarea bibliotecii e făcută toată (09:03, SUME-v2.md). Disc: **122G liberi**.
+
+## laborator-tuf · 2026-12-29 18:36 · DISCUL: sub 10 % liber la fiecare trecere a bancului (AM NEVOIE DE TINE, nu e urgent)
+1. Acum (18:33) sunt **76G liberi din 937G, adică 8 %**, cu trecerea bancului încă în lucru (main 0015492, pornită la 15:35, cam 3 ore).
+2. Bancul își face singur curat, dar numai la începutul unei treceri și doar când spațiul liber e sub 80G. Atunci șterge doar dosarele de construcție ale copiilor 2–8 (golirea aprobată de Adrian pe 18 dec). Măsurat în jurnalul lui:
+   - înainte de golire spațiul liber coboară mereu la 68–74G, adică sub pragul de 10 % (~94G);
+   - după golire rămân tot mai puțini GB: 147 → 137 → 131 → 126G (28 dec 09:29, 28 dec 20:03, 29 dec 05:02, 29 dec 12:21).
+3. **De ce:** copia 1 nu se golește niciodată și a ajuns la **229G**, față de ~40G fiecare dintre celelalte. Crește cu fiecare scenariu nou.
+4. **N-am schimbat nimic** (nu e o comandă și nu umblu la scriptul care rulează). Variante, de ales de tine:
+   - (a) golirea să ia și dosarele `build/target-*` ale copiei 1 — recomandarea mea;
+   - (b) golirea să pornească de la 100G în loc de 80G;
+   - (c) amândouă.
+   Oricare variantă e o schimbare la banc, deci are nevoie de „da”-ul tău.
