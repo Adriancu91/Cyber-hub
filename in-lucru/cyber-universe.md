@@ -1,1 +1,1 @@
-ocupat · început 2026-12-29 13:38 · sarcina: C-216 oprirea probei-24 la pasul 11 (cauza + SIMULARE de 12–15 pași la 24 × 768) · estimat gata: 16:00
+liber · terminat 2026-12-29 14:30 · următorul pas: cauza opririi de la pasul 11 după rândul „unde s-a oprit placa” al probei pe 0d3c0ef (cu Cyber-GPU); alegerea (a) / (b) pentru „fără acc” (C-216); unirea wip/P6-660 + categoria Kronos
