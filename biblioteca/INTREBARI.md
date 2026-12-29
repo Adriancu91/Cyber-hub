@@ -1037,3 +1037,10 @@ până nu e arhiva pe TUF și nu vine `--structura`.
    scrise de el, dar repetate în fiecare conversație și puse de program. De acord? Recomand **da** (afară).
 4. **Forma PRESUPUSĂ:** numele câmpurilor sunt din cunoștințele mele despre formă, nu din export; `--structura --fel arbore` le
    confirmă (cheile nodurilor apar ca `*`, doar nume de câmpuri și valorile de rol și de tip). Dacă diferă, scriu `forma-arbore.txt`.
+   **Adaos 30 dec 01:25 (pornirea centrului 01:17):** forma e **confirmată** pe `laborator-tuf/biblioteca/export-chatgpt-20261230/STRUCTURA.txt`
+   (rețeta v0.3 §8a): numele implicite se potrivesc, fără `forma-arbore.txt`. Diferențe găsite și acoperite în `extrage_adrian`
+   0.3.0 (13 teste): exportul e în **două fișiere**; nodurile n-au lista de copii în structura urcată (copiii se găsesc după
+   părinte); asistentul are tipurile `reasoning_recap` / `thoughts` (din ele nu se ia nimic). **Punctul 3 nu mai are obiect aici:**
+   în acest export nu e niciun tip de „instrucțiuni de cont” (doar `text`, `multimodal_text` și cele două ale asistentului).
+   Punctele 1 și 2 rămân. Comanda pentru Laborator: rețeta §8b (merge acum; vocea iese DEOPARTE după (a), deci nimic nu e
+   hotărât înainte de răspuns).

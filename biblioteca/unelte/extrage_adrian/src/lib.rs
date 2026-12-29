@@ -19,12 +19,12 @@
 //! DEOPARTE).
 #![no_std]
 extern crate alloc;
-use alloc::collections::BTreeSet;
+use alloc::collections::{BTreeMap, BTreeSet};
 use alloc::string::String;
 use alloc::vec::Vec;
 use pachet_kronos::json::Json;
 
-pub const VERSIUNE: &str = "extrage_adrian 0.2.0";
+pub const VERSIUNE: &str = "extrage_adrian 0.3.0";
 /// R2 `SCURT`: sub atâtea cuvinte.
 pub const MIN_CUVINTE: usize = 8;
 /// R2 `D_LUNG`: un paragraf (bucată între două linii goale) cu peste atâtea cuvinte.
@@ -241,6 +241,41 @@ pub struct Vazut {
     pub atasari: usize,
     /// Tipurile bucăților (numele tipului, câte), în ordine alfabetică.
     pub tipuri: Vec<(String, usize)>,
+    /// 0.3.0, forma „arbore”: nodurile fără listă de copii în export, ai căror copii s-au găsit după câmpul părintelui.
+    pub copii_din_parinte: usize,
+    /// 0.3.0: conversațiile cu un id deja văzut (în același fișier sau în altul); se iau o singură dată.
+    pub conversatii_repetate: usize,
+    /// 0.3.0: câte fișiere de export s-au citit.
+    pub fisiere: usize,
+}
+
+/// 0.3.0: adaugă ce s-a văzut într-un fișier de export la ce s-a văzut în celelalte (exportul poate fi împărțit în
+/// mai multe fișiere, de ex. `conversations-000.json`, `conversations-001.json`). Numerele din `Vazut` rămân „ce era în
+/// fișiere” (adunate întregi); o conversație cu un id deja văzut (în același fișier sau în altul) **nu** se ia a doua oară
+/// și se numără în `conversatii_repetate`.
+pub fn uneste(conv: &mut Vec<Conversatie>, vz: &mut Vazut, conv_nou: Vec<Conversatie>, vz_nou: Vazut, ids: &mut BTreeSet<String>) {
+    vz.fisiere += 1;
+    vz.conversatii += vz_nou.conversatii;
+    vz.mesaje += vz_nou.mesaje;
+    vz.mesaje_om += vz_nou.mesaje_om;
+    vz.mesaje_asistent += vz_nou.mesaje_asistent;
+    vz.mesaje_alt_vorbitor += vz_nou.mesaje_alt_vorbitor;
+    vz.atasari += vz_nou.atasari;
+    vz.copii_din_parinte += vz_nou.copii_din_parinte;
+    vz.conversatii_repetate += vz_nou.conversatii_repetate;
+    for (k, n) in vz_nou.tipuri {
+        match vz.tipuri.binary_search_by(|(x, _)| x.as_str().cmp(k.as_str())) {
+            Ok(i) => vz.tipuri[i].1 += n,
+            Err(i) => vz.tipuri.insert(i, (k, n)),
+        }
+    }
+    for c in conv_nou {
+        if ids.insert(c.id.clone()) {
+            conv.push(c);
+        } else {
+            vz.conversatii_repetate += 1;
+        }
+    }
 }
 
 fn sir<'a>(j: &'a Json, k: &str) -> &'a str {
@@ -478,17 +513,48 @@ pub fn data_sortabila(j: Option<&Json>) -> String {
 
 /// Ordinea nodurilor: din fiecare rădăcină (nod fără părinte cunoscut), în adâncime, copiii în ordinea din export; fiecare
 /// nod **o singură dată** (și cele de pe ramurile părăsite sau rescrise); nodurile neatinse (arbore stricat) la sfârșit,
-/// în ordinea din export.
-fn ordinea_nodurilor(noduri: &[(String, Json)], f: &FormaArbore) -> Vec<usize> {
-    let poz = |id: &str| noduri.iter().position(|(k, _)| k == id);
+/// în ordinea din export. 0.3.0: un nod **fără listă de copii** în export își primește copiii după câmpul părintelui
+/// (nodurile care îl numesc părinte, în ordinea din export); al doilea număr întors = câte noduri au fost așa.
+fn ordinea_nodurilor(noduri: &[(String, Json)], f: &FormaArbore) -> (Vec<usize>, usize) {
+    let mut idx: BTreeMap<&str, usize> = BTreeMap::new();
+    for (i, (k, _)) in noduri.iter().enumerate() {
+        idx.entry(k.as_str()).or_insert(i);
+    }
+    let parinte = |n: &Json| -> Option<usize> {
+        match n.cheie(&f.parinte) {
+            Some(Json::Text(p)) => idx.get(p.as_str()).copied(),
+            _ => None,
+        }
+    };
+    // copiii găsiți după părinte (pentru nodurile fără listă proprie)
+    let mut din_parinte: Vec<Vec<usize>> = alloc::vec![Vec::new(); noduri.len()];
+    for (i, (_, n)) in noduri.iter().enumerate() {
+        if let Some(p) = parinte(n) {
+            din_parinte[p].push(i);
+        }
+    }
+    let mut fara_lista = 0usize;
+    let copii: Vec<Vec<usize>> = noduri
+        .iter()
+        .enumerate()
+        .map(|(i, (_, n))| match n.cheie(&f.copii) {
+            Some(Json::Lista(c)) => c
+                .iter()
+                .filter_map(|y| match y {
+                    Json::Text(id) => idx.get(id.as_str()).copied(),
+                    _ => None,
+                })
+                .collect(),
+            _ => {
+                fara_lista += 1;
+                din_parinte[i].clone()
+            }
+        })
+        .collect();
     let mut vazut = alloc::vec![false; noduri.len()];
     let mut o = Vec::with_capacity(noduri.len());
     for (i, (_, n)) in noduri.iter().enumerate() {
-        let are_parinte = match n.cheie(&f.parinte) {
-            Some(Json::Text(p)) => poz(p).is_some(),
-            _ => false,
-        };
-        if are_parinte || vazut[i] {
+        if parinte(n).is_some() || vazut[i] {
             continue;
         }
         let mut stiva = alloc::vec![i];
@@ -498,15 +564,9 @@ fn ordinea_nodurilor(noduri: &[(String, Json)], f: &FormaArbore) -> Vec<usize> {
             }
             vazut[x] = true;
             o.push(x);
-            if let Some(Json::Lista(c)) = noduri[x].1.cheie(&f.copii) {
-                for y in c.iter().rev() {
-                    if let Json::Text(id) = y {
-                        if let Some(p) = poz(id) {
-                            if !vazut[p] {
-                                stiva.push(p);
-                            }
-                        }
-                    }
+            for &y in copii[x].iter().rev() {
+                if !vazut[y] {
+                    stiva.push(y);
                 }
             }
         }
@@ -516,7 +576,7 @@ fn ordinea_nodurilor(noduri: &[(String, Json)], f: &FormaArbore) -> Vec<usize> {
             o.push(i);
         }
     }
-    o
+    (o, fara_lista)
 }
 
 /// Textul unui mesaj în forma „arbore”: (textul, bucăți de text, bucăți lăsate, are voce). Părțile-text (șiruri) se lipesc cu
@@ -550,7 +610,12 @@ fn text_arbore(m: &Json, f: &FormaArbore, vz: &mut Vazut) -> (String, usize, usi
                 let tp = sir(p, &f.tip);
                 adauga_tip(&mut vz.tipuri, &alloc::format!("parte:{}", if tp.is_empty() { "(fără tip)" } else { tp }));
                 if tp == f.tip_voce {
-                    (sir(p, &f.text_parte), true)
+                    let tv = sir(p, &f.text_parte);
+                    if tv.trim().is_empty() {
+                        // 0.3.0: transcriere fără text în câmpul scris în forma (alt nume de câmp?) — numărată
+                        adauga_tip(&mut vz.tipuri, &alloc::format!("parte:{} (fără text)", tp));
+                    }
+                    (tv, true)
                 } else {
                     n_alt += 1;
                     continue;
@@ -610,7 +675,9 @@ pub fn citeste_export_arbore(j: &Json, f: &FormaArbore) -> Result<(Vec<Conversat
             None => &[],
         };
         let mut poz = 0usize;
-        for i in ordinea_nodurilor(noduri, f) {
+        let (ordinea, fara_lista) = ordinea_nodurilor(noduri, f);
+        vz.copii_din_parinte += fara_lista;
+        for i in ordinea {
             let m = match noduri[i].1.cheie(&f.mesaj) {
                 Some(m @ Json::Obiect(_)) => m,
                 _ => continue, // nod fără mesaj (rădăcina): nu e mesaj
@@ -629,6 +696,9 @@ pub fn citeste_export_arbore(j: &Json, f: &FormaArbore) -> Result<(Vec<Conversat
             let data = data_sortabila(m.cheie(&f.data_mesaj));
             if rol == f.om {
                 vz.mesaje_om += 1;
+                // 0.3.0: tipul conținutului la om, separat (`om:<tip>`), ca să se vadă dacă omul are tipuri neașteptate
+                let tip_om = m.cheie(&f.continut).map(|c| sir(c, &f.tip)).unwrap_or("");
+                adauga_tip(&mut vz.tipuri, &alloc::format!("om:{}", if tip_om.is_empty() { "(fără tip)" } else { tip_om }));
                 let (t, n_text, n_alt, voce) = text_arbore(m, f, &mut vz);
                 cv.oameni.push(MesajOm { text: t, data, bucati_lasate: n_alt, atasari: atas, bucati_text: n_text, voce });
                 cv.poz_oameni.push(poz);

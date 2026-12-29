@@ -1,6 +1,6 @@
 [package]
 name = "extrage_adrian"
-version = "0.2.0"
+version = "0.3.0"
 edition = "2021"
 description = "Scoate din exportul conversatiilor lui Adrian doar mesajele scrise de el (raftul adrian, C-218): fara mesajele asistentului, fara unelte si atasari; reguli scrise inainte; in hub doar numerele; fara dependente din afara hub-ului"
 license = "MIT"

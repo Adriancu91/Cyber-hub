@@ -1,10 +1,12 @@
 //! ```text
-//! extrage_adrian --structura --export <conversations.json> [--fel lista|arbore] [--forma forma.txt]
-//! extrage_adrian --export <conversations.json> --iesire <dosar nou> [--fel lista|arbore]
+//! extrage_adrian --structura --export <conversations.json> [--export <al doilea> …] [--fel lista|arbore] [--forma forma.txt]
+//! extrage_adrian --export <conversations.json> [--export <al doilea> …] --iesire <dosar nou> [--fel lista|arbore]
 //!                [--forma forma.txt] [--cuvinte-lasate cuvinte.txt] [--validare-veche validare.txt]
 //! ```
 //! `--fel` (0.2.0): `lista` (implicit; forma din 0.1.0, mesajele într-o listă) sau `arbore` (mesajele într-un arbore de
 //! noduri, autorul cu rol, textul în părți — al doilea export al lui Adrian, nota centrului la C-218 din 30 dec 00:43).
+//! 0.3.0: `--export` se poate da de mai multe ori (exportul împărțit în `conversations-000.json`, `conversations-001.json`,
+//! …): fișierele se citesc pe rând, în ordinea dată, și se socotesc împreună ca un singur export.
 //! Rulează doar pe TUF (rețeta `biblioteca/retete/text-adrian-chat/RETETA.md`).
 //! - `--structura`: tipărește doar **numele câmpurilor** exportului (cu câte apariții) și valorile câmpurilor de
 //!   vorbitor și de tip (scurte, fixe, nu text); niciun text din conversații. E ce trimite Laboratorul bibliotecii.
@@ -90,7 +92,11 @@ fn scrie(cale: String, b: &[u8]) {
 fn main() {
     let a: Vec<String> = std::env::args().skip(1).collect();
     let ia = |n: &str| a.iter().position(|x| x == n).and_then(|i| a.get(i + 1).cloned());
-    let export = ia("--export").unwrap_or_else(|| opreste("lipsește --export"));
+    let exporturi: Vec<String> =
+        a.iter().enumerate().filter(|(_, x)| *x == "--export").filter_map(|(i, _)| a.get(i + 1).cloned()).collect();
+    if exporturi.is_empty() {
+        opreste("lipsește --export");
+    }
     let arbore = match ia("--fel").as_deref() {
         None | Some("lista") => false,
         Some("arbore") => true,
@@ -106,27 +112,38 @@ fn main() {
             citeste_forma(&t, &mut f).unwrap_or_else(|e| opreste(&e));
         }
     }
-    let b = std::fs::read(&export).unwrap_or_else(|_| opreste("nu pot citi exportul"));
-    let sha_export = sha_hex(&b);
-    let t = std::str::from_utf8(&b).unwrap_or_else(|_| opreste("exportul nu e UTF-8"));
-    let j = pachet_kronos::json::citeste(t).unwrap_or_else(|e| opreste(&e));
-    drop(b);
+    let citeste_fisier = |cale: &str| -> (String, Json) {
+        let b = std::fs::read(cale).unwrap_or_else(|_| opreste(&format!("nu pot citi exportul {}", cale)));
+        let sha = sha_hex(&b);
+        let t = std::str::from_utf8(&b).unwrap_or_else(|_| opreste("exportul nu e UTF-8"));
+        let j = pachet_kronos::json::citeste(t).unwrap_or_else(|e| opreste(&e));
+        (sha, j)
+    };
 
     if a.iter().any(|x| x == "--structura") {
-        let mut campuri = BTreeMap::new();
-        let mut valori = BTreeMap::new();
-        *campuri.entry(format!("(sus) ({})", tip(&j))).or_insert(0) += 1;
-        let chei: Vec<&str> = if arbore { vec![fa.rol.as_str(), fa.tip.as_str()] } else { vec![f.vorbitor.as_str(), f.tip.as_str()] };
-        let stea = if arbore { fa.noduri.as_str() } else { "" };
-        structura(&j, "", &chei, stea, &mut campuri, &mut valori);
-        let mut o = String::from("# structura exportului: doar numele câmpurilor, niciun text\n");
-        for (c, n) in &campuri {
-            let _ = writeln!(o, "{}\t{}", c, n);
-        }
-        o.push_str("# valorile câmpurilor de vorbitor și de tip\n");
-        for (c, v) in &valori {
-            for (s, n) in v {
-                let _ = writeln!(o, "{} = {}\t{}", c, s, n);
+        let mut o = String::new();
+        let mai_multe = exporturi.len() > 1;
+        for cale in &exporturi {
+            let (_, j) = citeste_fisier(cale);
+            let mut campuri = BTreeMap::new();
+            let mut valori = BTreeMap::new();
+            *campuri.entry(format!("(sus) ({})", tip(&j))).or_insert(0) += 1;
+            let chei: Vec<&str> = if arbore { vec![fa.rol.as_str(), fa.tip.as_str()] } else { vec![f.vorbitor.as_str(), f.tip.as_str()] };
+            let stea = if arbore { fa.noduri.as_str() } else { "" };
+            structura(&j, "", &chei, stea, &mut campuri, &mut valori);
+            if mai_multe {
+                let nume = std::path::Path::new(cale).file_name().map(|x| x.to_string_lossy().to_string()).unwrap_or_default();
+                let _ = writeln!(o, "## {}", nume);
+            }
+            o.push_str("# structura exportului: doar numele câmpurilor, niciun text\n");
+            for (c, n) in &campuri {
+                let _ = writeln!(o, "{}\t{}", c, n);
+            }
+            o.push_str("# valorile câmpurilor de vorbitor și de tip\n");
+            for (c, v) in &valori {
+                for (s, n) in v {
+                    let _ = writeln!(o, "{} = {}\t{}", c, s, n);
+                }
             }
         }
         print!("{}", o);
@@ -137,10 +154,23 @@ fn main() {
     if std::path::Path::new(&iesire).join("numaratori.json").exists() {
         opreste("dosarul de ieșire are deja o rulare (o rulare = un dosar nou)");
     }
+    let mut shas: Vec<String> = Vec::new();
+    let mut conv: Vec<Conversatie> = Vec::new();
+    let mut vz = Vazut::default();
+    let mut ids = std::collections::BTreeSet::new();
+    for cale in &exporturi {
+        let (sha, j) = citeste_fisier(cale);
+        if shas.contains(&sha) {
+            opreste(&format!("același fișier de export dat de două ori: {}", cale));
+        }
+        shas.push(sha);
+        let (c, v) = if arbore { citeste_export_arbore(&j, &fa) } else { citeste_export(&j, &f) }.unwrap_or_else(|e| opreste(&e));
+        drop(j);
+        uneste(&mut conv, &mut vz, c, v, &mut ids);
+    }
+    let sha_export = shas.join(",");
     let lasate = citeste_lista(&ia("--cuvinte-lasate"));
     let vechi = citeste_lista(&ia("--validare-veche"));
-    let (conv, vz) = if arbore { citeste_export_arbore(&j, &fa) } else { citeste_export(&j, &f) }.unwrap_or_else(|e| opreste(&e));
-    drop(j);
     let r = ruleaza(&conv, &lasate, &vechi);
 
     let (mut j_inv, mut j_val, mut j_dep) = (String::new(), String::new(), String::new());
@@ -221,6 +251,14 @@ fn main() {
         "  \"export\": {{\"conversatii\": {}, \"mesaje\": {}, \"mesaje_om\": {}, \"mesaje_asistent\": {}, \"mesaje_alt_vorbitor\": {}, \"atasari\": {}}},",
         vz.conversatii, vz.mesaje, vz.mesaje_om, vz.mesaje_asistent, vz.mesaje_alt_vorbitor, vz.atasari
     );
+    if arbore {
+        // 0.3.0 (doar la forma „arbore”; forma „listă” iese ca în 0.2.0)
+        let _ = writeln!(
+            o,
+            "  \"export_fisiere\": {}, \"conversatii_repetate\": {}, \"noduri_copii_din_parinte\": {},",
+            vz.fisiere, vz.conversatii_repetate, vz.copii_din_parinte
+        );
+    }
     o.push_str("  \"tipuri_bucati\": {");
     for (i, (k, n)) in vz.tipuri.iter().enumerate() {
         if i > 0 {

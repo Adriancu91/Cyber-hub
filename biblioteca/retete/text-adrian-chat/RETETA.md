@@ -1,4 +1,14 @@
-# Rețeta „mesajele lui Adrian din conversații” (raftul `adrian`) v0.2 — comanda C-218 (A); propusă, de verificat de centru
+# Rețeta „mesajele lui Adrian din conversații” (raftul `adrian`) v0.3 — comanda C-218 (A); propusă, de verificat de centru
+
+- **v0.3 (30 dec 2026, 01:25; pornirea centrului 01:17, `centru/PREDARE.md`):** forma „arbore” **confirmată** pe
+  `laborator-tuf/biblioteca/export-chatgpt-20261230/STRUCTURA.txt` (§8a). Trei lucruri din export nu erau cum le presupusesem:
+  exportul e **împărțit în două fișiere** (`conversations-000.json`, `conversations-001.json`), nodurile **nu arată o listă de
+  copii** în structura urcată (doar `parent`), iar asistentul are două tipuri noi (`reasoning_recap`, `thoughts`).
+  `extrage_adrian` **0.3.0**: `--export` de mai multe ori (fișierele socotite împreună; o conversație cu id repetat se ia o dată);
+  copiii găsiți după părinte când lipsește lista; tipul conținutului la om numărat separat (`om:<tip>`); transcrierea de voce
+  fără câmpul de text numărată (`parte:audio_transcription (fără text)`). Forma „listă” și un singur fișier „arbore” ies ca în
+  0.2.0 la octet (în afară de versiune; la „arbore”, un rând nou de numere și cheile `om:` în `tipuri_bucati`) — MĂSURAT pe
+  exporturile inventate. 13 teste. **Fără `forma.txt`**: numele câmpurilor sunt cele implicite.
 
 - **v0.2 (30 dec 2026, ~01:30; nota centrului la C-218 din 30 dec 00:43, `DECIZII.md` 30 dec 00:43, Adrian 00:42):** a doua sursă —
   exportul celuilalt cont al lui Adrian (arhivă de ~600 MB, textul în `conversations.json`), în **forma „arbore”** (§8).
@@ -79,7 +89,7 @@ Căutarea: litere mici, fără diacritice, la început de cuvânt („kronosul�
 ## 5. Pașii (Laboratorul, prioritate mică; `H` = hub-ul la commitul care are rețeta asta)
 ```sh
 B=<dosarul bibliotecii>; E=<dosarul DEOPARTE cu exportul desfăcut>; Z=$(date +%F); D=$B/adrian-chat/$Z
-(cd $H/biblioteca/unelte/extrage_adrian && cargo test --release --offline)   # toate verzi (0.2.0: 10; altfel oprire)
+(cd $H/biblioteca/unelte/extrage_adrian && cargo test --release --offline)   # toate verzi (0.3.0: 13; altfel oprire)
 (cd $H/biblioteca/unelte/extrage_adrian && cargo build --release --offline)
 P=$H/biblioteca/unelte/extrage_adrian/target/release/extrage_adrian
 # pasul 1 — doar forma; ieșirea (fără text) vine în hub: laborator-tuf/biblioteca/structura-export.txt
@@ -128,18 +138,8 @@ conversații întregi; proba de 30 citită de Adrian.
      ale lui Adrian merg **DEOPARTE** (`D_VOCE`), nu la învățare, până hotărăște centrul (Î82 (1)).
   4. Alegerea conversațiilor (§3): **implicit doar proiectele**; după numărători, centrul îl întreabă pe Adrian dacă lărgește
      (acolo sunt și proiectele mai vechi).
-- **Pașii** (Laboratorul, după ce Adrian scrie că arhiva e pe TUF):
-```sh
-E2=<dosarul DEOPARTE cu arhiva desfăcută>; D=$B/adrian-chatgpt/$Z                 # alt dosar decât adrian-chat
-$P --structura --fel arbore --export $E2/conversations.json > structura-export-arbore.txt   # în hub: laborator-tuf/biblioteca/
-# DOAR după ce biblioteca a confirmat forma (cu forma.txt, dacă e cazul):
-mkdir -p $D; V=$B/adrian-chatgpt/validare.txt; test -e $V || : > $V
-$P --fel arbore --export $E2/conversations.json --iesire $D [--forma $H/biblioteca/retete/text-adrian-chat/forma-arbore.txt] \
-   --cuvinte-lasate $B/primire/cuvinte.txt --validare-veche $V
-cp $D/validare.txt $V
-```
-  `--structura --fel arbore` scrie cheile nodurilor ca `*` (altfel ar fi o linie pe nod); înainte de urcare, Laboratorul se uită că
-  ieșirea are doar nume de câmpuri și e sub 1 MB. În hub: `biblioteca/manifeste/adrian-chatgpt-<data>.json` (doar `numaratori.json`).
+- **Pașii** (Laboratorul; arhiva e pe TUF, desfăcută DEOPARTE — M-88): vezi §8b (forma e confirmată; comanda de acolo).
+
 - **Validarea:** listă proprie (`<biblioteca>/adrian-chatgpt/validare.txt`), separată de `adrian-chat`, `primire/adrian`,
   `adrian-carti`; aceleași reguli V1–V4 (§4), pe conversații întregi.
 - **Memoria:** `conversations.json` poate avea zeci sau sute de MB (arhiva are ~600 MB cu atașări); programul îl desface în memorie
@@ -148,3 +148,50 @@ cp $D/validare.txt $V
   motive + luate + validare = mesajele omului din conversațiile alese; `tipuri_bucati` fără tipuri pe care nu le cunosc (altfel
   oprire și v0.3); peste jumătate scoase → întreb centrul înainte de „gata”.
 
+### 8a. Forma confirmată (30 dec 01:25, pe `STRUCTURA.txt` urcată de Laborator la 01:17 — doar nume de câmpuri)
+- **Fișierele:** `conversations-000.json` (100 de conversații) și `conversations-001.json` (61) — MĂSURAT de Laborator; fiecare e
+  o listă de conversații (sus = listă). Câmpurile conversației: `conversation_id`, `id`, `title`, `create_time` (număr),
+  `mapping` (obiect), plus câmpuri care nu ne trebuie (`current_node`, `default_model_slug`, `is_archived`, `voice` …).
+- **Nodurile** (`mapping.*`): `id`, `message` (nul la rădăcină: câte unul pe conversație, 100 + 61), `parent`. Mesajul:
+  `author.role`, `author.name` (mereu nul), `content.content_type`, `content.parts`, `create_time`, `metadata`.
+- **Rolurile:** doar `user` (2.887 + 852 = **3.739**) și `assistant` (6.999 + 1.496 = **8.495**); niciun `system` / `tool` —
+  MĂSURAT de Laborator. Mesaje 9.886 + 2.348 = 12.234 = 3.739 + 8.495 (SOCOTIT: se închide).
+- **Tipurile de conținut:** `text`, `multimodal_text`, `reasoning_recap` (cu `content.content`), `thoughts` (cu
+  `content.thoughts`); cele două din urmă sunt ale asistentului (câte unul la fiecare `source_analysis_msg_id`) — din ele nu se ia
+  nimic (nu sunt în `tipuri_text`). **Părțile-obiect:** `audio_transcription`, `audio_asset_pointer`, `image_asset_pointer`,
+  `real_time_user_audio_video_asset_pointer` — doar numărate; transcrierile de voce ale omului → `D_VOCE` (DEOPARTE, Î82 (1)).
+- **Ce nu se vede în structura urcată** (Laboratorul a lăsat afară câmpurile adânci): lista `children` a nodurilor, câmpurile
+  din părțile-obiect (numele câmpului cu textul transcrierii), câmpurile din `metadata` (`attachments`,
+  `is_visually_hidden_from_conversation`). De aceea 0.3.0 nu se bizuie pe ele: copiii se găsesc după `parent` dacă lista lipsește
+  (numărat în `noduri_copii_din_parinte`), o transcriere fără câmpul `text` e numărată (`(fără text)`) și oprește rularea (P5).
+  Nu mai trebuie o a doua structură înainte de rulare.
+
+### 8b. Comanda pentru Laborator (v0.3, `extrage_adrian` 0.3.0)
+```sh
+H=<copia hub-ului, la commitul cu 0.3.0>; B=<dosarul bibliotecii>; E2=<dosarul DEOPARTE cu exportul desfăcut>; Z=$(date +%F)
+ls -l $E2/conversations-*.json                       # mărimile → în hub, lângă numere; dacă un fișier e peste ~1 GB: oprire
+(cd $H/biblioteca/unelte/extrage_adrian && cargo test --release --offline && cargo build --release --offline)   # 13 verzi
+P=$H/biblioteca/unelte/extrage_adrian/target/release/extrage_adrian
+X=""; for f in $E2/conversations-*.json; do X="$X --export $f"; done   # toate fișierele, în ordinea numelor
+D=$B/adrian-chatgpt/$Z; mkdir -p $D; V=$B/adrian-chatgpt/validare.txt; test -e $V || : > $V
+$P --fel arbore $X --iesire $D --cuvinte-lasate $B/primire/cuvinte.txt --validare-veche $V
+cp $D/validare.txt $V
+```
+- În hub: **doar** `$D/numaratori.json` → `biblioteca/manifeste/adrian-chatgpt-<data>.json` (+ mărimile fișierelor). `raport.txt`
+  (fără text) rămâne lângă date, pentru Adrian. Textul nu se citește, nu se copiază, nu se urcă. Exportul nu se schimbă, nu se șterge.
+- Dacă `$B/primire/cuvinte.txt` nu există, rularea merge fără el (lista „lăsate” e goală; regula `P_NUME` e mai strictă, nu
+  mai blândă).
+
+### 8c. Predicția (scrisă înainte de cifre; dacă un punct cade → oprire, numerele în hub, eu fac v0.4)
+- **P1** testele: 13 / 13.
+- **P2** `export`: `conversatii` 161, `mesaje` 12.234, `mesaje_om` 3.739, `mesaje_asistent` 8.495, `mesaje_alt_vorbitor` 0;
+  `export_fisiere` 2, `conversatii_repetate` 0.
+- **P3** `noduri_copii_din_parinte` = **0** (lista `children` e în export, doar n-a fost urcată) **sau 12.395** (lipsește peste
+  tot: 9.986 + 2.409 noduri); altă cifră = arbore amestecat → oprire.
+- **P4** la om doar `om:text` și `om:multimodal_text`, cu suma **3.739**; orice alt `om:…` (de ex. `om:thoughts`) → oprire.
+- **P5** `parte:audio_transcription (fără text)` lipsește (0); altfel numele câmpului e altul → oprire (Laboratorul urcă doar
+  numele câmpurilor din părțile-obiect, eu scriu `forma.txt`).
+- **P6** ca §6 (3): suma pe motive + luate + validare = `mesaje_om` din conversațiile alese (`alegere_conversatii`).
+- **De știut (nu oprește):** `real_time_user_audio_video_asset_pointer` apare de 88 + 320 = 408 ori (MĂSURAT) — semn că o parte
+  din mesajele lui Adrian sunt vorbite; ele merg la `D_VOCE` (DEOPARTE), nu la învățare, până la Î82 (1). Dacă `LIMBA` + `SCURT`
+  + `P_*` + `S_*` + `D_*` scot peste jumătate din mesajele conversațiilor alese, întreb centrul înainte de „gata” (punctul 6).

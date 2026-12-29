@@ -40,5 +40,8 @@ Centrul i-a spus lui Adrian unde pune fișierele (`<biblioteca>/primire/adrian/`
   textul în părți — forma PRESUPUSĂ, de confirmat cu `--structura`); aceleași reguli ca la sursa a doua; motivul nou `D_VOCE`
   (transcrierile vocii lui → deoparte). Rețeta: `retete/text-adrian-chat/RETETA.md` v0.2 §8.
 - Ieșirea pe raftul `adrian`, dosar `adrian-chatgpt`, **listă de validare proprie**; numărătorile pe sursă (manifest separat).
-- **Starea:** unealtă testată pe un export inventat (10 teste); **fără text încă**; aștept arhiva pe TUF și `--structura`. Î82.
+- **Starea (30 dec 01:25):** arhiva e pe TUF (Adrian, 00:51); structura urcată de Laborator (161 de conversații în două fișiere,
+  3.739 de mesaje ale lui, 8.495 ale asistentului — MĂSURAT de Laborator) **confirmă forma**; `extrage_adrian` 0.3.0 (13 teste)
+  citește ambele fișiere și găsește copiii după părinte. Rețeta v0.3 §8b–§8c: comanda pentru Laborator și predicția.
+  **Fără text încă** (nicio rulare); fără probă citită; nimic „gata”. Î82 (1), (2) rămân.
 
