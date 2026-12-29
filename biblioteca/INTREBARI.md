@@ -981,3 +981,25 @@ rulează pe text până nu vine forma exportului de la Laborator (`--structura`,
    Recomand **proba**: aici textul nu e scris anume pentru Kronos, ci în conversații de lucru.
 6. **Titlurile conversațiilor** nu intră în text (le pune de obicei programul, nu omul); se folosesc doar la alegere.
    Recomand **așa**.
+
+## Î80 (părere + aprobare, punctele 6, 8 și 9) — raftul `wikipedia-ro-proiect` (catalog 2.10: politici, îndrumări, eseuri, ajutor)
+Rețeta `retete/wikipedia-ro-proiect/RETETA.md` v0.3, unealta `proiect_wiki` 0.3.1, fișa `rafturi/wikipedia-ro-proiect.md`.
+Nicio descărcare nouă (arhiva `rowiki` e pe TUF). MĂSURAT pe 2.800 din 3.021 de pagini: **98 / 91.075 de cuvinte pe raft**,
+49 / 74.387 deoparte (găuri). Probe: 25/35 → 27/34 → **29/33 cu 0.3.0, 29/32 cu 0.3.1** (îndreptare de program, nu de regulă:
+semne invizibile în numele categoriilor). 0 nume de utilizator și 0 contact în probele 2 și 3.
+1. **Proba 3 se socotește** cu 0.3.1 (90,6 %), sau fac **proba 4** pe cele 221 de titluri neaduse, cu 0.3.1 neschimbat?
+   Recomand **proba 4** (îndreptarea a venit după citire; 221 de titluri dau ~8 pagini pe raft (SOCOTIT), deci o adun cu ce rămâne pe TUF:
+   30 de pagini luate la întâmplare din ieșirea TUF, citite de mine din `pagini.jsonl` prin Laborator — Î15).
+2. **Alegerea după semnul comunității** (PW4) aruncă ~60 % din paginile nedirecționate ale cadrului (761 din 1.269, MĂSURAT) (liste, proiecte,
+   concursuri, discuții): punctul 6. Variante: (a) așa; (b) și paginile fără semn, dacă nu sunt semnate (ar intra liste și
+   pagini de proiect, mult `INTERN`). Recomand **(a)**.
+3. **Fără tăietura „după 2022”** (Î17 era pentru cele trei proiecte mici; aceeași arhivă la `wiki_nou` n-a avut-o). Din
+   probă: o pagină din 2026 despre folosirea chatboților — scrisă de om (greșeli de tastare, vorbă de zi cu zi), deoparte
+   pentru un gol. Variante: (a) fără tăietură, ca `wiki_nou`; (b) tăietura (cere data reviziei, pe care `xml_wiki` n-o
+   citește: unealta ar trebui lărgită). Recomand **(a)**.
+4. **Tot raftul e `INTERN`** (vorbește despre Wikipedia). E bun pentru „explicație” și „cum se scrie corect” (punctuație,
+   titluri, surse), dar învață și treburile site-ului. Raft separat, cu eticheta lui; ponderea o propune Kronos. De acord?
+   Recomand **da**.
+5. **`DELICAT` pe raft** (proba 1): un eseu-listă cu ideologii, religii și etnii („Nu am nevoie”) și exemplul din politica de
+   neutralitate cu doi politicieni numiți. Variante: (a) rămân (scrise cuviincios, despre neutralitate); (b) le scot pe
+   lista `SCOASE_LICENTA` lărgită la „scoase de centru”. Recomand **(a)** pentru politică, **(b)** pentru eseul-listă.

@@ -112,3 +112,11 @@ fn v03_gol_ascuns_si_licenta() {
     assert!(scoasa_licenta("839573"));
     assert!(!scoasa_licenta("1"));
 }
+
+#[test]
+fn v031_spatii_si_semne_invizibile() {
+    assert_eq!(forma("Vezi\u{00A0}și"), forma("vezi și"));
+    assert_eq!(judeca_wikitext("Wikipedia:A", "4", false, "{{Îndrumare}}[[Categorie:Propuneri pentru îndrumări Wikipedia\u{200E}]]"), Err("PROPUNERE"));
+    let (o, n) = fara_sectiuni("A.\n==Vezi\u{00A0}și==\n* [[X]]\n");
+    assert_eq!((o.as_str(), n), ("A.\n", 1));
+}

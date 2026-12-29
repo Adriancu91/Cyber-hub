@@ -102,13 +102,19 @@ pub const SEMNE_CATEGORII: &[(&str, Fel)] = &[
 pub const MIN_CUVINTE: usize = 80;
 
 /// Numele unui șablon sau al unei categorii, adus la o formă de comparat: `_` → spațiu, spațiile strânse, prima literă
-/// mică, ș/ț cu virgulă.
+/// mică, ș/ț cu virgulă. 0.3.1: spațiul de nedespărțire (U+00A0) și celelalte spații Unicode → spațiu; semnele
+/// invizibile de direcție (U+200E, U+200F) și de lățime zero (U+200B–U+200D, U+FEFF) se scot (proba 3: „Vezi și” cu
+/// U+00A0 și o categorie terminată în U+200E nu erau recunoscute — o greșeală de program, regula rămâne aceeași).
 pub fn forma(s: &str) -> String {
     let mut o = String::new();
     let mut sp = false;
     for c in s.trim().chars() {
+        if matches!(c, '\u{200B}' | '\u{200C}' | '\u{200D}' | '\u{200E}' | '\u{200F}' | '\u{FEFF}') {
+            continue;
+        }
         let c = match c {
             '_' => ' ',
+            x if x.is_whitespace() => ' ',
             'ş' => 'ș',
             'ţ' => 'ț',
             'Ş' => 'Ș',

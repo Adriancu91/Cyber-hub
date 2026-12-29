@@ -112,3 +112,12 @@ Ieșirea (pe TUF, deoparte): `pagini.jsonl` (raftul), `gauri.jsonl` (deoparte, �
   `{{tlx|…}}` nu se socotesc (desfacerea scrie numele șablonului). Pe proba 2: prinde cele 5 goluri, nicio pagină bună.
 - **Proba 3 (v0.3.0)**: cadrul de la §5 fără cele 1.750 de titluri folosite până acum (rămân 1.271); sămânța
   **20261235**, 900 de titluri; citesc toate paginile de pe raft. Prag: ≥ 90 % curate, 0 nume, 0 contact.
+
+## 9. Proba 3 (v0.3.0 → 0.3.1) și cifrele pe aproape tot cadrul (MĂSURAT; fișa §5–§6)
+- 900 + 150 de titluri (semințele 20261235 și 20261236): **33 de pagini pe raft, 29 curate (87,9 %)** cu 0.3.0. O
+  greșeală de program (semne invizibile U+200E / U+00A0 în numele categoriilor și ale titlurilor) lăsase o propunere pe
+  raft și liste „Vezi și”; **0.3.1** o îndreaptă fără să schimbe vreo regulă scrisă → **29 / 32 = 90,6 %**. Întrebarea
+  dacă proba se socotește: Î80.
+- Cu 0.3.1 pe toate cele 2.800 de pagini aduse (din 3.021 ale cadrului): **98 de pagini / 91.075 de cuvinte pe raft**,
+  49 / 74.387 deoparte. Predicțiile §6 judecate în fișă §6 (P1 ratată la pagini, P2 ratată, „20–40 %” ratată).
+- Rularea pe TUF se face cu **0.3.1** (comanda din §4 neschimbată).
