@@ -1,1 +1,1 @@
-liber · terminat 2026-12-29 20:55 (sesiunea 549) · următorul pas: coada goală (nr. 73 închis); proba-24: OS A (PRE-1 pe procesor) + B (a_stage din staging_len_max), apoi proba a patra la centru (RP-1…RP-4); R4P′ / RL la centru + OS; „fără acc” noaptea la Adrian (~3 ian); F7N după 5 ian
+ocupat · început 2026-12-29 22:08 · sarcina: C-216 verdictul probei a doua R-4 (cand-908d) + tabelul formelor + R68-1…3 · estimat gata: 23:30
