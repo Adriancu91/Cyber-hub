@@ -48,3 +48,12 @@ Nu apar erori sau avertismente. Doua mici abateri: placa de retea a semnalat ca 
 **Memorie:** libera 128879 MiB, folosita circa 1,8 GiB. Reteaua e conectata la 100 Mb/s.
 **Abateri:** sistemul a blocat 11 scrieri cerute in afara zonei permise, toate la pasul i8e-golden. Testul a trecut totusi. Firul 9 s-a oprit fortat (cod -9), iar jurnalul nu spune ce era.
 
+2026-12-29 12:19 tura 1
+**Acum ruleaza:** lista automata, testul 2 din 4 (test pe placa video, 4000 de pasi, salvare la pasul 2000). Calculatorul e pornit de doar 40 de secunde, iar testul abia a inceput.
+
+**Cifre:** inca nu exista pasi, viteza sau pierderi in jurnal, iar temperatura nu apare. Memoria e aproape toata libera: circa 130 GB liberi, sistemul foloseste doar ~57 MB.
+
+**Restul:** discurile, stick-ul, mouse-ul si tastatura merg. Internetul e conectat (100 Mb/s).
+
+**Abateri:** nicio eroare si niciun avertisment. Placa de retea a semnalat la pornire ca un pas de initializare nu s-a confirmat ("LAN_INIT_DONE nu a venit"), dar legatura functioneaza normal. Cititorul de carduri e gol, iar asta nu e o problema.
+
