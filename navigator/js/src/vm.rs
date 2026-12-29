@@ -408,6 +408,8 @@ pub struct Vm {
     pieces: Vec<Option<JsStr>>,
     /// The engine's own scripts (`eval_own`), translated once per machine (part 303).
     own_code: Vec<(&'static str, Rc<Code>)>,
+    /// Names written in the engine's code, by their address (`static_atom`, part 305).
+    static_atoms: Vec<Option<((usize, usize), JsStr)>>,
     /// Annex B.3.6: the objects with an [[IsHTMLDDA]] slot (falsy, typeof "undefined", == null): `document.all` of every
     /// page, and the one of the test262 host.
     pub htmldda: Vec<ObjId>,
@@ -587,6 +589,7 @@ impl Vm {
             spare_elems_n: 0,
             pieces: Vec::new(),
             own_code: Vec::new(),
+            static_atoms: Vec::new(),
             htmldda: Vec::new(),
             host_objects: BTreeMap::new(),
             jobs: alloc::collections::VecDeque::new(),
@@ -2690,9 +2693,35 @@ impl Vm {
     // ------------------------------------------------------------------ functions
 
     pub fn make_native(&mut self, name: &str, length: u32, f: NativeFn, ctor: bool) -> ObjId {
+        let name = self.atoms.get(name);
+        self.make_native_named(name, length, f, ctor)
+    }
+
+    /// The text of the name `s`, written in the engine's code: found by its address first (part 305).
+    pub fn static_atom(&mut self, s: &'static str) -> JsStr {
+        const SLOTS: usize = 4096;
+        let at = (s.as_ptr() as usize, s.len());
+        let i = (at.0 >> 3 ^ at.0 >> 12 ^ at.1.wrapping_mul(0x9E37)) & (SLOTS - 1);
+        if let Some(Some((a, j))) = self.static_atoms.get(i) {
+            if *a == at {
+                return j.clone();
+            }
+        }
+        let j = self.atoms.get(s);
+        if self.static_atoms.is_empty() {
+            self.static_atoms.resize(SLOTS, None);
+        }
+        if let Some(slot) = self.static_atoms.get_mut(i) {
+            *slot = Some((at, j.clone()));
+        }
+        j
+    }
+
+    /// `make_native` with its name already made.
+    pub fn make_native_named(&mut self, name: JsStr, length: u32, f: NativeFn, ctor: bool) -> ObjId {
         let p = self.intr.function_proto;
         let o = self.alloc(Object::new(p, Kind::Native { f, ctor, data: Value::Undefined }));
-        let (kl, kn, name) = (self.k_length.clone(), self.keys.name.clone(), self.atoms.get(name));
+        let (kl, kn) = (self.k_length.clone(), self.keys.name.clone());
         let spare = self.spare_store(2);
         if let Some(obj) = self.obj_mut(o) {
             match spare {
