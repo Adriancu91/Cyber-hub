@@ -101,3 +101,14 @@ fn v02_diacritice_si_marcaj() {
     let cod = format!("{} {}", "cuvânt și de la ".repeat(30), "{{a|b}} [[c]] <d> = = = = ".repeat(20));
     assert_eq!(judeca_text(&cod), Err("MARCAJ"));
 }
+
+#[test]
+fn v03_gol_ascuns_si_licenta() {
+    assert!(gol_ascuns("Text.\nCaseta arată astfel:\n{{casetă}}\nMai departe."));
+    assert!(gol_ascuns("Exemple:\n\n* {{citat|Ceva}}\n"));
+    assert!(gol_ascuns("Iată un exemplu:\n[[Fișier:A.png|mic]]\n"));
+    assert!(!gol_ascuns("Formate:\n* {{f|cine}}\n"));
+    assert!(!gol_ascuns("Pașii sunt:\n* primul\n* al doilea"));
+    assert!(scoasa_licenta("839573"));
+    assert!(!scoasa_licenta("1"));
+}

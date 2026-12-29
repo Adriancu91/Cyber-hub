@@ -12,7 +12,7 @@
 use pachet_kronos::bz2::{Decodor, Sursa};
 use pachet_kronos::sha256::Sha256;
 use pachet_kronos::xml_wiki::{rand_jsonl, Pagini};
-use proiect_wiki::{are_gaura, curata, fara_adrese, fara_sectiuni, judeca_text, judeca_wikitext, numar_cuvinte, Numar};
+use proiect_wiki::{are_gaura, gol_ascuns, scoasa_licenta, curata, fara_adrese, fara_sectiuni, judeca_text, judeca_wikitext, numar_cuvinte, Numar};
 use std::collections::{BTreeMap, HashSet};
 use std::io::{BufReader, BufWriter, Read, Write};
 
@@ -82,7 +82,13 @@ fn main() {
             return;
         }
         if p.ns == "4" { sp4 += 1 } else { sp12 += 1 }
-        let mot = match judeca_wikitext(&p.titlu, &p.ns, p.redirect.is_some(), &p.text) {
+        let jw = judeca_wikitext(&p.titlu, &p.ns, p.redirect.is_some(), &p.text);
+        let jw = match jw {
+            Ok(_) if scoasa_licenta(&p.id) => Err("LICENTA"),
+            x => x,
+        };
+        let ascuns = gol_ascuns(&p.text);
+        let mot = match jw {
             Err(m) => Err(m),
             Ok(fel) => {
                 let (w, ns) = fara_sectiuni(&p.text);
@@ -113,8 +119,8 @@ fn main() {
                 *num.entry(m).or_insert(0) += 1;
                 writeln!(oafara, "{}\t{}\t{}", p.id, p.ns, m).unwrap();
             }
-            Ok((fel, t)) if are_gaura(&t) => {
-                *num.entry("GAURA_DEOPARTE").or_insert(0) += 1;
+            Ok((fel, t)) if are_gaura(&t) || ascuns => {
+                *num.entry(if are_gaura(&t) { "GAURA_DEOPARTE" } else { "GOL_ASCUNS_DEOPARTE" }).or_insert(0) += 1;
                 gauri.0 += 1;
                 gauri.1 += numar_cuvinte(&t) as u64;
                 let mut r = rand_jsonl(&p.id, &p.titlu, &t);

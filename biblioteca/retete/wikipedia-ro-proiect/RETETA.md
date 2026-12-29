@@ -1,4 +1,4 @@
-# Rețeta „politicile, îndrumările și paginile de ajutor ale Wikipediei RO” (catalog 2.10) — v0.2, sesiunea `biblioteca`, 29 dec 2026
+# Rețeta „politicile, îndrumările și paginile de ajutor ale Wikipediei RO” (catalog 2.10) — v0.3, sesiunea `biblioteca`, 29 dec 2026
 
 Raftul: **`wikipedia-ro-proiect`** (text explicativ despre cum se scrie o enciclopedie: surse, neutralitate, titluri,
 note, conflict de interese, purtarea între editori). Fișa cu proba: `rafturi/wikipedia-ro-proiect.md`.
@@ -13,7 +13,7 @@ Felul de text: (a) explicație; limba: română. **Nicio descărcare nouă:** ar
   16.200.837 o., SHA-1 `be750a02…e3e1f9f9` = cel din `dumpstatus.json`; titlurile, fără text): **22.982 „Wikipedia:”**
   și **108 „Ajutor:”** (cu redirecționările). Din cele 22.982, 17.080 sunt „Pagini de șters/…” (cu ș și cu ş).
 
-## 2. Regulile (scrise înainte de probă; aceleași la fiecare rulare) — unealta `unelte/proiect_wiki` 0.1.0 → **0.2.0** (§2b)
+## 2. Regulile (scrise înainte de probă; aceleași la fiecare rulare) — unealta `unelte/proiect_wiki` 0.1.0 → 0.2.0 (§2b) → **0.3.0** (§2c)
 Primul motiv câștigă. Pagina scoasă nu lasă nimic în urmă (doar id-ul și motivul, în `afara.tsv`, pe TUF).
 - **PW0** doar spațiile 4 („Wikipedia:”) și 12 („Ajutor:”); redirecționările afară.
 - **PW1 `TITLU`**: afară paginile ale căror titluri încep cu una din cele 36 de vorbe din `TITLURI_AFARA` (discuțiile de
@@ -96,3 +96,19 @@ Ieșirea (pe TUF, deoparte): `pagini.jsonl` (raftul), `gauri.jsonl` (deoparte, �
 - Proba 2 (v0.2.0): cadrul de la §5 fără cele 850 de titluri folosite; sămânța **20261233**, 700 de titluri; citesc
   toate paginile de pe raft (fără cele deoparte), cel puțin 30.
 
+
+## 8. Proba 2 (v0.2.0) — rezultatul (MĂSURAT; citirea: fișa §4)
+- 700 + 200 de titluri noi (semințele 20261233 și 20261234; a doua tragere ca să ajung la 30): **34 de pagini pe raft,
+  toate citite: 27 curate**, 0 nume de utilizator, 0 date de contact. Cele 7: **5 „goluri ascunse”** (exemplul anunțat
+  cu „…astfel:” / „…următor:” e un șablon sau o imagine pe care desfacerea o pierde fără `[…]`), **1 copie dintr-o lucrare
+  cu drepturi** (pagina spune singură că e copia unui tabel dintr-un dicționar din 2005), 1 listă goală lăsată de autori.
+  **27 / 34 = 79 % → sub prag; regula se îndreaptă (§2c), proba 3 pe alte pagini.**
+
+## 2c. v0.3 — regulile adăugate după proba 2, scrise înainte de proba 3
+- **PW3b `LICENTA`**: paginile de pe lista `SCOASE_LICENTA` (azi 1: id 839573, copia unui tabel dintr-un dicționar cu
+  drepturi) → afară, cu motivul scris în cod. Lista crește doar cu pagini citite, fiecare cu motivul; **o arăt centrului**.
+- **PW8b `GOL_ASCUNS`**: un rând de wikitext care se termină în „:”, urmat (după semnele de listă) de un șablon, o
+  imagine, o galerie sau un tabel → pagina **deoparte**, ca `GAURA` (nu pe raft, nu aruncată). `{{f|…}}`, `{{tl|…}}`,
+  `{{tlx|…}}` nu se socotesc (desfacerea scrie numele șablonului). Pe proba 2: prinde cele 5 goluri, nicio pagină bună.
+- **Proba 3 (v0.3.0)**: cadrul de la §5 fără cele 1.750 de titluri folosite până acum (rămân 1.271); sămânța
+  **20261235**, 900 de titluri; citesc toate paginile de pe raft. Prag: ≥ 90 % curate, 0 nume, 0 contact.

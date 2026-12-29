@@ -1,6 +1,6 @@
 [package]
 name = "proiect_wiki"
-version = "0.2.0"
+version = "0.3.0"
 edition = "2021"
 description = "Paginile de politici, indrumari, eseuri si ajutor ale Wikipediei RO (spatiile 4 si 12) din arhiva rowiki, dupa regulile PW0-PW9 scrise inainte; fara pagini semnate; in hub doar numerele"
 license = "MIT"

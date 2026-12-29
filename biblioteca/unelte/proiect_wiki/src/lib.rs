@@ -18,6 +18,8 @@
 //!   `GAURA` (orice `[…]`): **deoparte**, nu pe raft (`gauri.jsonl`);
 //! - PW9 `DUBLURA` (același text ca o pagină de dinainte; o hotărăște programul).
 //! v0.2 (29 dec, după proba 1 = 25 / 35): PW2b, PW5b, PW5c, PW7b, PW8 noi; „GAURI ≥ 5” înlocuit de `GAURA` deoparte.
+//! v0.3 (29 dec, după proba 2 = 27 / 34): PW3b `LICENTA` (lista [`SCOASE_LICENTA`]) și PW8b `GOL_ASCUNS`
+//! ([`gol_ascuns`]: pagina merge deoparte, ca la `GAURA`).
 #![no_std]
 extern crate alloc;
 use alloc::collections::BTreeMap;
@@ -72,6 +74,13 @@ pub const AFARA_CATEGORII: &[(&str, &str)] = &[
     ("Pagini învechite", "INVECHIT"), ("Propuneri Wikipedia", "PROPUNERE"),
     ("Propuneri pentru îndrumări Wikipedia", "PROPUNERE"), ("Propuneri pentru politici Wikipedia", "PROPUNERE"),
     ("Umor Wikipedia", "UMOR"),
+];
+
+/// v0.3 (PW3b): paginile scoase pentru licență, cu id-ul paginii și motivul (citit de mine în pagină, proba 2).
+pub const SCOASE_LICENTA: &[(&str, &str)] = &[
+    // „Wikipedia:Alfabetul fonetic românesc”: pagina spune că e copia unui tabel (și a unei note) dintr-un dicționar
+    // cu drepturi de autor (ediția 2005); licența paginii nu acoperă textul copiat.
+    ("839573", "copia unui tabel dintr-un dicționar cu drepturi"),
 ];
 
 /// PW4: semnele unei pagini păstrate — șabloanele (numele de la `{{`) și categoriile puse de mână, cu felul lor.
@@ -243,6 +252,7 @@ pub fn judeca_wikitext(titlu: &str, ns: &str, redirect: bool, w: &str) -> Result
     if semnata(w) {
         return Err("SEMNATA");
     }
+    // PW3b (v0.3) se aplică după id, în program: vezi [`scoasa_licenta`].
     let sab = sabloane(w);
     let cat = categorii(w);
     for (n, m) in AFARA_SABLOANE {
@@ -530,6 +540,42 @@ pub fn judeca_text(t: &str) -> Result<(), &'static str> {
         return Err("SCURT");
     }
     Ok(())
+}
+
+/// PW3b: pagina e pe lista [`SCOASE_LICENTA`].
+pub fn scoasa_licenta(id: &str) -> bool {
+    SCOASE_LICENTA.iter().any(|(i, _)| *i == id)
+}
+
+/// PW8b (v0.3) `GOL_ASCUNS`: în wikitext, un rând care se termină în „:” și al cărui rând următor (după semnele de
+/// listă `* # : ;`) începe cu un șablon, o imagine, o galerie sau un tabel — exemplul anunțat se pierde la desfacere
+/// fără să lase `[…]` („Această casetă arată astfel:” și apoi nimic). Șabloanele care doar scriu numele unui șablon
+/// (`{{f|…}}`, `{{tl|…}}`, `{{tlx|…}}`) nu se socotesc: desfacerea le scrie.
+pub fn gol_ascuns(w: &str) -> bool {
+    let r: Vec<&str> = w.split('\n').map(|x| x.trim()).collect();
+    for i in 0..r.len() {
+        if !r[i].ends_with(':') {
+            continue;
+        }
+        let mut j = i + 1;
+        while j < r.len() && r[j].is_empty() {
+            j += 1;
+        }
+        if j >= r.len() {
+            continue;
+        }
+        let n = r[j].trim_start_matches(|c| c == '*' || c == '#' || c == ':' || c == ';' || c == ' ');
+        let mic = n.to_lowercase();
+        if mic.starts_with("{{f|") || mic.starts_with("{{tl|") || mic.starts_with("{{tlx|") {
+            continue;
+        }
+        if n.starts_with("{{") || n.starts_with("{|") || mic.starts_with("<gallery")
+            || ["[[fișier:", "[[file:", "[[imagine:", "[[image:"].iter().any(|p| mic.starts_with(p))
+        {
+            return true;
+        }
+    }
+    false
 }
 
 /// Textul are o gaură lăsată de desfacere (`[…]`).
