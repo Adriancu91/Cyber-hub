@@ -123,6 +123,7 @@ def rows_of(req):
     # backticks inside a label's own parentheses like `(m) memoria ... (`DRUMUL-B.md`: ...)` are not rows
     out, owned, n = [], set(), 0
     first_labelled = None
+    first_row = None  # RO59-1: the first row of all, for an unlabelled `același rând + ` --x`` (P6-663's request)
     for pos, t in ticks:
         row = " ".join(t.split())
         before = [l for l in labels if l[0] < pos and l[1] not in owned]
@@ -135,18 +136,26 @@ def rows_of(req):
                 label = str(n)
             owned.add(label)
             out.append((label, row))
+            if first_row is None:
+                first_row = row
             if first_labelled is None and not label.isdigit():
                 first_labelled = row
         elif row.startswith("--") and (label is None or first_labelled is None):
             # R24-1: words after `același cu` / `același +` that no label owns would be a row lost in silence: stop.
-            if re.search(r"acela[șs]i\s*(?:\+|cu)\s*$", req[:pos]):
+            # RO59-1 (P6-663's request `0a6c36f`): `același rând + ` --x`` in a request without labels = the first row +
+            # the words, numbered like the others; before, the word `rând` hid it and the row was dropped in silence.
+            if first_labelled is None and first_row is not None and re.search(r"acela[șs]i(?:\s+r[âa]nd)?\s*\+\s*$", req[:pos]):
+                n += 1
+                out.append((str(n), first_row + " " + row))
+                continue
+            if re.search(r"acela[șs]i(?:\s+r[âa]nd)?\s*(?:\+|cu)\s*$", req[:pos]):
                 die("cererea: `%s` dupa `același` nu are o eticheta (X) a lui (sau eticheta e deja folosita); scrie randul de mana" % row)
         elif row.startswith("--"):
             between = req[before[-1][0]:pos]
-            if re.search(r"acela[șs]i\s*\+\s*$", between):
+            if re.search(r"acela[șs]i(?:\s+r[âa]nd)?\s*\+\s*$", between):
                 owned.add(label)
                 out.append((label, first_labelled + " " + row))
-            elif re.search(r"acela[șs]i\s+cu\s*$", between):
+            elif re.search(r"acela[șs]i(?:\s+r[âa]nd)?\s+cu\s*$", between):
                 # R22-2 (P6-612's request): `(Z) același cu ` --x` înainte de ` --y`` = the first labelled row with the
                 # words put right before its last word(s) ` --y`; without `înainte de` = the words at the end.
                 end = req.index("`", pos + 1) + 1

@@ -61,6 +61,9 @@ CERERE DE PROBĂ: abcdef3 — **noaptea reluata**, `ceas 30`: `%s --p-impaturit 
 CERERE DE PROBĂ: abcdef4 — **A4 la 16 straturi**, `ceas 30`: `%s`.
 CERERE DE PROBĂ: abcdef5 — **A4 cu un pas prea mult**, `ceas 30`: `%s`.
 GATA DE TEST""" % (ROW, ROW, LONG + ECO, LONG + ECO, A4, A4.replace("26000", "26001")), 1)
+# RO59-1 (trecerea 59; forma cererii `0a6c36f`, P6-663): fara etichete, `același rând + ` --x`` = randul al doilea.
+STATE_1 = STATE_1.replace("GATA DE TEST", """CERERE DE PROBĂ: abcdef6 — **fara etichete, același rând**: `ceas 30` · `ore-max 1` · `antrenare punct-513` · `%s` · același rând + ` --zone-comune` · `antrenare punct-513`. **Așteptat:** doua randuri.
+GATA DE TEST""" % RATA, 1)
 STATE_2 = "# stare noua: cererea aaaaaaa a iesit din fisier\nCERERE DE PROBĂ: 3333333 — **alta** `test-placa --ram-vram --stare-ram` cu `ceas 10`.\n"
 
 REPORT_PHASE = """== test pe placa
@@ -283,6 +286,9 @@ def main():
                 print("SARIT 39 (T49-1: dati al optulea argument, un commit OS fara P6-645, de ex. bdca408)")
         else:
             print("SARIT 37 (A4: dati al saptelea argument, un commit OS cu P6-641)")
+        # RO59-1 (trecerea 59): the unlabelled `același rând + ` --x`` was dropped in silence (one row instead of two).
+        case("40 fara etichete: `același rând + ` --zone-comune`` = al doilea rand, nu pierdut (RO59-1)", 0, ["abcdef6", "--ore-max", "1"], pe=PE_A3 or PE,
+             has=["\n" + RATA + "\n" + RATA + " --zone-comune\n"])
         case("18 randurile din `## Urmează` nu sunt luate", 0, ["3333333"], exact="ceas 10\n" + P + "test-placa --ram-vram --stare-ram\n" + P)
     finally:
         shutil.rmtree(tmp, ignore_errors=True)

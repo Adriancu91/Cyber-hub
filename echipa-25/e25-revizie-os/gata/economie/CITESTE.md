@@ -107,3 +107,8 @@ nu știe dacă o cerere vrea liste separate (ex. M-1 și M-2, „fiecare cu `cea
 - O listă cu un rând care scrie `punct.ck` (peste 26.000 de pași, fără `--nefinit-unde`) e refuzată dacă OS-ul de pe stick n-are T46-2 (P6-645 `fe56b61`) sau T47-3 (P6-647 `1bf21e7`). Unealta le caută în codul acelui commit. `cand-857j` (`bdca408`, al probei A4) n-are niciuna; `cand-857m` (`f3d94d47`) le are.
 - `--permite garda-veche` lasă lista, cu o notă. Probele (≤ 26.000 de pași) nu sunt atinse.
 - Testele: 45 / 46 pe `f3d94d47` + `bdca408` (al optulea argument al `test_proba.py`), cu cazurile noi 39, 39b, 39c, 39d. Cazul 35 nu se poate judeca, ca la trecerile 46–48.
+
+## Trecerea 59 (2026-12-29) — RO59-1: `același rând + ` --x`` fără etichete (cererea `0a6c36f`, P6-663)
+- **RO59-1 (blocaj pentru o pornire, sigur, probat):** cererea „fără `acc`” scrie al doilea rând ca „același rând + ` --adunare-fara-acc`”, fără etichete. Unealta de ieri nu recunoștea cuvântul „rând” și **pierdea rândul pe tăcute**: lista ieșea cu un singur `test-placa` (martorul), 294 de octeți, `GATA`. Pe placă FA-1 și FA-2 n-ar fi avut cu ce compara (pornire pierdută).
+- Acum: fără etichete, „același [rând] + ` --x`” = primul rând + cuvintele; cu etichete, „rând” e primit și în formele vechi. `proba.py 0a6c36f --ore-max 1` → lista întreagă, **549 de octeți, sha256 `1c373397…8bf0`**, aceeași cu blocul din `integrare/cyber-gpu/C-216/predictie_C-216_fara_acc_proba.md` §2 (`cmp`): `PROBA-0a6c36f.txt`.
+- Testele: `python3 -I teste/test_proba.py <OS> f3d94d47 f3d94d47 f3d94d47 f3d94d47 f3d94d47 f3d94d47 bdca408` → 46 / 47 (cazul nou 40; cu unealta de ieri pică; cazul 35 nu se poate judeca, ca la trecerile 46–49). `teste/IESIRE.txt`.

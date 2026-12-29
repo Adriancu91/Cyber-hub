@@ -1203,3 +1203,27 @@ Am citit cod, am rulat `cargo check` al nucleului și o verificare pe textul cod
 
 ### Primele, acum
 1. **RO58-1** (blocaj pentru proba „fără `acc`”, reparație gata) · 2. RO56-2 / RO56-3 / RO56-4: intrate (P6-664) · 3. RO57-1: intrat (P6-665) · 4. RO55-1 (probabil) · 5. RO55-2 (probabil) · restul ca în trecerea 56.
+
+## Trecerea 59 (2026-12-29 05:12–05:23) — `main` `e0e85ea4..62a6ed68` (unirea P6-663 „fără `acc`” + T58) și cererea de probă `0a6c36f`
+Am citit cod, am rulat `cargo check` al nucleului (cu și fără `test-gpu-sim`: trec), `t58.py`, `tools/verifica-rand.py` și unealta `proba` (pe procesor). Nimic în QEMU, nimic pe placă, nimic în depozitul OS. Predicția: `PREDICTIE-57.md`, scrisă înainte. Partea de siguranță: neatinsă de acest cod.
+
+### Ce a intrat în `main`
+- **`dbf2e416` = `reparatii-5/T58/reparatie.diff`, neschimbat, sigur** (diff-ul commitului e același octet cu octet). `t58.py` pe `main` `0a6c36fb`: 36 de zone / programe, 0 lipsă din `maps`.
+- **Unirea `0a6c36fb` = unirea automată `e0e85ea4` + `dbf2e416`, sigur.** Refăcută aici: singurul conflict e în `docs/TASKS.md`; codul (`kernel/`, `tests/`) e identic cu `0a6c36fb`. T57 (`punct_control.rs`), lanțul de chat (`kronos.rs`), scrierea modelului și `fs/` nu se schimbă la unire.
+- **Cuvântul `--adunare-fara-acc` nu trece de la un rând la altul (sigur):** `TRAIN_513_NO_ACC` se pune la fiecare rând (`ciclu.rs` r. 4379) și se șterge după (r. 5212). Martorul din aceeași listă nu-l moștenește.
+- **Masca lui `weights_once` scurtată la micro-lotul 0 (lăsată deschisă la trecerea 58): fără efect pe numere, sigur.** În bibliotecă (`grad_accum.rs` r. 460, la `367721c`, cea legată în `kernel/Cargo.toml`), pentru `i == 0` lista iese neschimbată (0 scoase). Masca se uită doar la lungime și la forma blocului. Tăierea ei la lungimea listei nu poate strica forma. Pentru micro-loturile 1 … 3, o mască nepotrivită dă „NU A RULAT, nimic trimis”, nu numere greșite. Scenariul QEMU `-513-fara-acc` are „greutățile o dată = DA” (după OS: 10 / 10).
+
+### Cererea `0a6c36f` (M16, apoi V16 = același rând + `--adunare-fara-acc`; 200 de pași, fără `--punct-513`)
+- **(1) Ce atinge în `/disk/antrenare/`: nimic, nici `punct-proba.ck`. Sigur, drumul urmărit de două ori pe `0a6c36fb`.** Fără `--punct-513`, `ckpt_every = 0` → `ckpt_on` fals (`gpu_i14.rs` r. 18666–18679). Sub `if ckpt_on` stau `create_dirs` și `recover` (r. 18788–18796), căutarea punctului și paza acordului (r. 18953 …). Scrierea punctului și a modelului (`write_model`, r. 21790) cer `ckpt_at`, iar `ckpt_at` cere `ckpt_on` (r. 19219). `row_phase_513` (al doilea `recover`) se cheamă doar cu `--faza-bucati` (r. 15437). Deci `punct.ck` 117.064, copia 88.000, modelul, pachetul și acordul nu sunt nici citite, nici scrise. Ca la I16 (`I16-2e57096.md`).
+- **De știut la citirea rezultatului:** FA-4 din predicția Cyber-GPU spune „doar `punct-proba.ck` rescris”, iar C-2 se teme că V16 ar relua punctul martorului. Pe lista aceasta **nu se scrie și nu se citește niciun punct**: `punct-proba.ck` rămâne cum e (aceeași sumă), iar V16 pornește sigur de la pasul 1. Semnătura cu `; fara acc` (r. 18696) e bună, dar contează abia pe un rând cu `--punct-513`.
+- **(2) Pornirea: ambele rânduri PRIMITE, sigur.** `verifica-rand.py` de la `0a6c36fb`: 2 / 2. Pe placă, C-1 nu-l refuză pe V16 (r. 16198–16222): are adunarea pe 4, zonele comune, `-cst` din `--baza`, fără `--faza-bucati`, fără `-pf` / F7 / `--nefinit-unde`. În raport se citesc: `adunare fara acc: tab … MiB (in loc de acc … MiB), … de semne aplicate` (r. 14966), `liber dupa arena` la ambele rânduri (FA-2), `poarta fara acc … tab … in locul lui acc` (C-5, r. 16472), cele 200 de pierderi la ambele (FA-1).
+- **(3) Lista, octet cu octet:** `ceas 30` · `ore-max 1` · `antrenare punct-513` · M16 · M16 + ` --adunare-fara-acc` · `antrenare punct-513`, LF, **549 de octeți, sha256 `1c373397181a36720d0457257f7ad1056d42407a765532cde1454b8b5f528bf0`** (`gata/economie/PROBA-0a6c36f.txt`; aceeași cu blocul Cyber-GPU §2, `cmp`). Durata: I16, același rând o dată, a ținut 8 minute (00:19–00:27). Două rânduri încap ușor în `ore-max 1`, deci și ultimul `antrenare punct-513` rulează (probabil). Estimarea de 45–50 de minute e largă.
+
+### Constatarea nouă (în unealta mea, nu în OS)
+- **RO59-1 · blocaj pentru o pornire · sigur, probat:** `proba.py` de ieri pierdea pe tăcute al doilea rând al cererii `0a6c36f` („același rând + …” fără etichete). Lista ar fi ieșit doar cu martorul (294 de octeți, `GATA`), iar FA-1 / FA-2 n-ar fi avut cu ce compara. **Reparat** în `gata/economie/proba.py`, cu testul 40 (pică pe unealta de ieri, trece acum; 46 / 47, cazul 35 nejudecabil ca înainte). Cine a scos deja o listă cu unealta pentru `0a6c36f`: trebuie să aibă 549 de octeți, nu 294.
+
+### Predicția 57
+1 DA · 2 DA · 3 DA, mai mult decât am prezis (nici `punct-proba.ck` nu e scris) · 4 DA, dar nu din motivul prezis (pe lista asta nu se caută niciun punct) · 5 DA · 6 DA · 7 DA (0 constatări în OS; una în unealta mea) → 7 / 7.
+
+### Primele, acum
+1. **RO59-1** (reparat; lista bună: 549 B, `1c373397…`) · 2. RO55-1 (probabil) · 3. RO55-2 (probabil) · restul ca în trecerea 58. RO58-1, RO57-1, RO56-2 … 4: intrate.

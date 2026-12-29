@@ -1,0 +1,22 @@
+proba: cererile din hub (5fe2ec8fd)
+  0a6c36f (din stare/cyber-universe.md la 16e7913fd): P6-663 „fără `acc`” la 16 × 768
+proba: regulile listei din versiunea de pe stick 0a6c36fb9 (ciclu.rs, auto.rs, verifica-rand.py de acolo)
+  0a6c36f:1    PRIMIT de ciclu.rs
+  0a6c36f:2    PRIMIT de ciclu.rs
+
+----- teste.txt (inceput; sfarsit de rand LF) -----
+ceas 30
+ore-max 1
+antrenare punct-513
+test-placa --baza --pas-q8-adunare-2 --viteza-513 --lot-513 6 --pasi-513 200 --rata-kronos --start-pachet --adunare-loturi-4 --zone-comune --greutati-o-data --mareste-16 --fara-zone-moarte --p-impaturit --garda-scara --garda-creste 250
+test-placa --baza --pas-q8-adunare-2 --viteza-513 --lot-513 6 --pasi-513 200 --rata-kronos --start-pachet --adunare-loturi-4 --zone-comune --greutati-o-data --mareste-16 --fara-zone-moarte --p-impaturit --garda-scara --garda-creste 250 --adunare-fara-acc
+antrenare punct-513
+----- teste.txt (sfarsit): 549 octeti, sha256 1c373397181a36720d0457257f7ad1056d42407a765532cde1454b8b5f528bf0 -----
+
+De verificat cu mana, in acelasi pas cu scrierea pe stick:
+  [ ] versiunea de pe stick (D:\VERSIUNE) = 0a6c36f
+  [ ] laboratorul LIBER (laborator-ocupat.txt) si niciun job Kronos `in_lucru` (plan/coada.md al lui Kronos)
+  [ ] randul din registru (DECIZII.md / placa/COADA.md) scris, cu aprobarea care il acopera
+  [ ] teste.txt recitit de pe stick: aceiasi 549 octeti si acelasi sha256
+
+GATA: lista e buna dupa regulile de mai sus.

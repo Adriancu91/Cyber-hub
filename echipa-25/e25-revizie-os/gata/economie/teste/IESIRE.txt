@@ -1,4 +1,3 @@
-# test_proba.py /home/claude/os f3d94d47 x6 bdca408 (trecerea 49, 2026-12-28, cu T49-1: rand care scrie punct.ck refuzat pe un OS fara T46-2 / T47-3): 45 / 46 — cazul 35 cere un OS fara `antrenare punct-deoparte` (dinainte de P6-627); nu e o regresie (la fel ca la trecerile 46-48)
 DA   1 etichete, din istoria hub-ului, fara pachet cerut -> lista exacta (cod 0)
 DA   2 aceeasi lista pe pachetul cu bucati -> refuz dinainte (cod 1)
 DA   3 fara ceas -> eroare (cod 2)
@@ -59,5 +58,6 @@ DA   39b rand care scrie punct.ck pe un OS cu T46-2 si T47-3 -> fara refuzul T49
 DA   39 rand care scrie punct.ck pe un OS fara T46-2 / T47-3 (cand-857j) -> refuz (T49-1) (cod 1)
 DA   39c ... cu `--permite garda-veche` -> nota, nu refuz (T49-1) (cod 0)
 DA   39d proba A4 (26.000 de pasi) pe acelasi OS vechi -> neatinsa de T49-1 (cod 0)
+DA   40 fara etichete: `același rând + ` --zone-comune`` = al doilea rand, nu pierdut (RO59-1) (cod 0)
 DA   18 randurile din `## Urmează` nu sunt luate (cod 0)
 PICA: 1
