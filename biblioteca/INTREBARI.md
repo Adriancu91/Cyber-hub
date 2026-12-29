@@ -949,3 +949,15 @@ Rust = martorul la octet; **1.520 de documente, 11.799.586 de cuvinte**; CU_INIT
 înainte. Raftul e acum „la sume, de semnat” și așteaptă doar Î77 și semnătura. La (1): nici azi n-am putut deschide pagina CURIA
 (aceeași pricină: cererea de citire n-a primit încuviințare; n-am ocolit-o) → rămâne (a) centrul o recitește, dacă se poate.
 Dacă la (2) hotărâți (b), cele 28 de documente cu inițiale ies printr-un rând nou în rețetă (v2.1) și Laboratorul rulează din nou.
+
+## Î78 (părere + aprobare, punctele 1 și 9; hotărârea e a lui Adrian) — FineWeb-2 `ron_Latn` e în datele de azi ale lui Kronos și nu trece regula licenței
+Întrebarea lui Kronos (`integrare/kronos/C-216/socoteala_C-216_24x768_kronos.md` §5): partea „web” din W2 / K-C1 (~513 MB) și din
+ciorna liniei 16 („web 3–4 treceri”) e FineWeb-2 `ron_Latn`. Am citit azi (29 dec, 13:05) fișa `HuggingFaceFW/fineweb-2` (README):
+ODC-By 1.0 pe colecție, „folosirea e supusă și condițiilor Common Crawl”; despre textul paginilor, nimic; 2013 – aprilie 2024;
+nimic despre text generat sau tradus automat; telefoanele și numele rămân. E **exact cazul FuLG** (închis de Adrian 28 dec 14:57:
+„rămânem la regula licenței”) și al `fineweb2-ro` din `NU-SE-POATE.md`. Rândul nou e în `NU-SE-POATE.md`.
+**Variante:** (a) iese și din amestecul de 5 ianuarie (româna scade; Kronos a socotit ~0,26 mld. unice fără web); (b) rămâne doar
+pentru linia de 5 ianuarie, ca text deja învățat, și iese de la 24 × 768 încolo; (c) Adrian schimbă regula pentru web (nu recomand:
+deschide și FuLG, CulturaX). **Recomand (a)**, la fel ca la FuLG: regula e una singură. O felie care să treacă nu văd: fișa nu dă
+licența paginilor; doar o tăietură „până în nov. 2022” ar scădea bănuiala de text generat, nu problema licenței. Ce pierde româna
+se poate umple parțial din ce e „la sume” (DGT-TM 4,51 mil. + Curtea UE 11,80 mil.) și din stenograme (75 mil., pe drum).

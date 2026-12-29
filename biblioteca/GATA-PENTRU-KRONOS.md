@@ -15,11 +15,11 @@ Atribuirile care stau lângă pachet: `ATRIBUIRI.md` (un rând pe raft, aceleaș
 | **la sume, de semnat** | DGT-TM 2012 v3 (proba 7 = 28 / 30; sumele Laboratorului = rețeta §4f, 29 dec 02:45) | **4.508.787** | MĂSURAT pe TUF | Î75 (TM8c: −41.024 dacă (a)) + semnătura centrului |
 | **la sume, de semnat** | **Curtea UE 2007–2012, fără persoane fizice** (`retete/curia-ro` v2; 1.520 de documente din 2.599; proba pe text 27 / 30; Rust = martorul la octet, `laborator-tuf/biblioteca/curia-ro/SUME-v2.md`) | **11.799.586** | MĂSURAT pe TUF (29 dec 09:03) | Î77 (licența recitită, inițialele, datele goale, `robots.txt`) + semnătura centrului |
 | **pe drum (la noapte)** | **stenogramele Camerei Deputaților 1996–2018** (ELRC-SHARE, „Public Domain”) | 75 mil. | SCRIS DE SURSĂ | citirea `robots.txt` de pe TUF, aducerea, rețeta (numele oamenilor obișnuiți), `DELICAT` |
-| **deoparte** | discuțiile Wikipediei RO până în 2022 (Î71) | ~3,9 mil. | SOCOTIT | numele (6 / 30) |
+| **deoparte** | discuțiile Wikipediei RO până în 2022 (Î71; v2 rulată pe TUF, 4.586 de fire) | 2.128.152 | MĂSURAT pe TUF (28 dec) | numele (6 / 30), regula „telefon” (3.191 de fire ieșite) |
 | **deoparte** | romanele ELTeC-rom (Î74; aducerea `retete/eltec-rom/ADUCERE.md`) | 4.456.581 | MĂSURAT pe copia mea | greșelile de citire (proba 2 = 16 / 30) |
 | **deoparte** | Biblia de la București 1688 (Î51) | 846.082 | MĂSURAT | hotărârea lui Adrian |
 | **de verificat** | reviste CC BY (9.21, 9.22 `bulmed`), politicile Wikipediei (2.10), RoDraCor, `old.gov.md` | ~15–30 mil. | SOCOTIT de `e25-surse-ro` / `-ro2` | licența recitită, rețete |
-**Gata azi: 47,63 mil.** · **la sume, de semnat: 16,31 mil.** (DGT-TM 4,51 + Curtea UE 11,80; MĂSURAT) · **cu stenogramele pe drum: ~139 mil.** (47,63 + 16,31 + 75; SOCOTIT) · **deoparte: ~9,2 mil.**
+**Gata azi: 47,63 mil.** · **la sume, de semnat: 16,31 mil.** (DGT-TM 4,51 + Curtea UE 11,80; MĂSURAT) · **cu stenogramele pe drum: ~139 mil.** (47,63 + 16,31 + 75; SOCOTIT) · **deoparte: ~7,4 mil.** (2,13 + 4,46 + 0,85)
 Engleza (§1) e amânată, nu anulată. Cei 40 GB: §3b.
 
 ## 1. Gata azi (16 rânduri)
