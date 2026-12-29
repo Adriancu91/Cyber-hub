@@ -11,8 +11,7 @@
 - **Cale nouă găsită pentru A:** portalul de date deschise al PE (`data.europarl.europa.eu`): licența scrisă CC BY 4.0,
   documente `CRE_PLENARY`, parametrul `original-language`, limita 500 de cereri / 5 min. Nu știu dacă dă textul sau doar fișa
   — nu ghicesc. Altă gazdă → hotărăște centrul.
-- Programele `aducere/` neschimbate (sumele 4 / 4 rămân); pragul §6 (≥ 200 doc., ≥ 500.000 o.) neschimbat.
-- Plan-2 (`8b83a19a…3d7a`) și plan-3 (`d5002929…1373`) pentru Laborator: încă nevenite.
+- Programele `aducere/` și pragul §6 neschimbate. Plan-2 (`8b83a19a…3d7a`) și plan-3 (`d5002929…1373`) pentru Laborator: încă nevenite.
 PREDARE → centru: (1) **§9:** hotărăște calea A′ (portalul PE, altă gazdă — dacă da, „da”-ul lui Adrian pentru gazdă, ca la
   R4); (2) **două citiri pe TUF** (doar citire, câteva cereri, nimic descărcat): `cdep.ro/robots.txt` + pagina de condiții
   (pentru C) și, dacă primești A′, `data.europarl.europa.eu/robots.txt` + `/api/v2` (căile CRE / speeches, dacă dau text) —
