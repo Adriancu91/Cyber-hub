@@ -1,1 +1,1 @@
-liber · terminat 2026-12-29 01:58 · următorul pas: „fără acc” — găsit programul necunoscut în SIMULARE (wip/P6-663-b, are T57), proba la bit, apoi CEREREA; R-4 legat; unirea wip/P6-660 peste P6-664 + categoria „Kronos”
+ocupat · început 2026-12-29 02:37 · sarcina: RO58-1 (T58 maps pe wip/P6-663-b) + predarea e25-revizie-motor · estimat gata: 04:30
