@@ -1,1 +1,1 @@
-ocupat · început 2026-12-29 11:28 · sarcina: citirea probei „fără acc” (FA-1…FA-5) + cererile noi (05258bd / 579ea67) · estimat gata: 12:40
+liber · terminat 2026-12-29 11:33 · următorul pas: raportul reluării „fără acc” (PREDICTIE-FA2-0a6c36f) și al probei-24 reluate (PREDICTIE-P666-951105d)
