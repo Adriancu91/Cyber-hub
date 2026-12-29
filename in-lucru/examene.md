@@ -1,1 +1,1 @@
-liber · terminat 2026-12-29 00:27 · următorul pas: programul de aducere a textului §9 (sursa A) după răspunsul bibliotecii; verificarea scurgerilor pe amestecul nou (~3–4 ian)
+ocupat · început 2026-12-29 04:27 · sarcina: §9 sursa A — programul de aducere și construire a textului de probă (Europarl, după 2024), cu mod --harta și teste · estimat gata: 06:30
