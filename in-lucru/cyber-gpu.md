@@ -1,1 +1,1 @@
-ocupat · început 2026-12-29 06:08 · sarcina: C-216 nota 04:11 — zona de comenzi la 24 × 768 (3 × 8): de ce SIMULAREA n-a prins oprirea + cum încap comenzile · estimat gata: 08:30
+liber · terminat 2026-12-29 06:35 (sesiunea 545) · următorul pas: coada goală (nr. 68 închis); proba-24 reluată după 1 MiB în OS (ZR-1…ZR-4); F7N după 5 ian; FA-1…FA-5, R4P / LP la probele lor; CGQ-1 / CGQ-3 la prima noapte cu cheia G
