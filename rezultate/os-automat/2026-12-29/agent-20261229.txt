@@ -16,3 +16,12 @@ Nu apar erori sau avertismente. Doua mici abateri: placa de retea a semnalat ca 
 
 **Cifre:** memorie libera ~125 GiB, folosita ~2 GiB. Reteaua e conectata la 100 Mb/s. Jurnalul nu are date despre temperatura.
 
+2026-12-29 08:39 tura 1
+**Acum ruleaza:** lista automata, pasul 2 din 4: testul pe placa video (200 de pasi). A pornit de curand, iar jurnalul nu arata inca pasi facuti, viteza sau pierderi.
+
+**Calculatorul:** pornit de aproximativ 40 de secunde. Memorie libera ~130 GB, folosita ~57 MB. Temperatura nu apare in date.
+
+**Retea:** merge, cablu la 100 Mb/s, adresa primita automat. Discurile (NVMe, SATA si stick-ul /usb) sunt montate normal.
+
+**Abateri:** nu exista erori sau avertismente. La placa de retea apare nota „LAN_INIT_DONE nu a venit”, dar legatura functioneaza. Cititorul de carduri e gol, ceea ce nu e o problema.
+
