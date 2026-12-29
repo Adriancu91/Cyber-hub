@@ -1,1 +1,1 @@
-ocupat · început 2026-12-29 08:38 · sarcina: PREDAREA e25-revizie-os RO60-1 (rândul #513 refuzat înainte de primul pas → NU A RULAT în lista GATA) · estimat gata: 10:30
+liber · terminat 2026-12-29 09:35 · următorul pas: Cyber-GPU R-4 (--act-comun / --ln-comun) legat în OS, oprit implicit; apoi unirea wip/P6-660 + categoria Kronos
