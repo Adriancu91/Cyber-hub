@@ -124,3 +124,15 @@ Nu apar erori sau avertismente. Doua mici abateri: placa de retea a semnalat ca 
 
 **Abateri:** nu apar erori sau avertismente. Placa de retea a pornit cu un pas de initializare neconfirmat („LAN_INIT_DONE nu a venit”), dar legatura merge, la 100 Mb/s. Cititorul de carduri gol a fost sarit, iar asta nu e o problema. Oprirea de urgenta e activa.
 
+2026-12-29 21:45 tura 4 ABATERE
+**Ce ruleaza:** lista automata este la testul 3 din 5 (test pe placa video, 200 de pasi). Jurnalul nu arata inca pasi, viteza sau pierderi. Calculatorul e pornit de circa 6 minute. Nu e nicio lucrare in asteptare.
+
+**Placa video:** pornirea a reusit, etapa „i8-gsp-init” e marcata ok. Raspunsul final a venit dupa aproximativ 5,9 secunde.
+
+**Abatere:** in timpul pornirii, placa a trimis 2 rapoarte de diagnostic. Unul este o eroare de la partea de afisare („Display Engine”), cu codul NV_ERR_INVALID_DMA_SPECIFIER. Jurnalul o noteaza doar ca informatie, dar este o eroare raportata de placa.
+
+**De urmarit:** o scriere repetata la registrul 0x110c00 incearca sa puna 0, dar valoarea citita ramane 0xffffffff de fiecare data, intre secundele 367 si 371.
+
+**Memorie si retea:** memoria e in regula, cu circa 126 GB liberi si 1,7 GB folositi. Reteaua e conectata la 100 Mb/s. Temperatura nu apare in date.
+  abatere: [ 367.270] INFO  gpu: jurnal: text NOCAT: errorCode (nume NV_STATUS) = "NV_ERR_INVALID_DMA_SPECIFIER"
+
