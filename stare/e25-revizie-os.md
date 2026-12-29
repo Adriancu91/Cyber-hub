@@ -1,16 +1,15 @@
-# e25-revizie-os — starea (2026-12-29 08:23, Europe/Bucharest)
+# e25-revizie-os — starea (2026-12-29 11:25, Europe/Bucharest)
 
-**Pasul:** runda a cincea, **trecerea 60 gata**. Am citit `main` `62a6ed68..9bad9c83` (P6-666 zona de comenzi 1 MiB cu `--mareste-24`; P6-667 doar `js/`) și cererea de probă `fc01039`, plus punctele din nota centrului de la 04:11. Am citit cod, am rulat `cargo check` al nucleului, `verifica-rand.py` și o probă pe procesor. Nimic pe placă, nimic în QEMU, nimic în depozitul OS. Partea de siguranță: neatinsă.
+**Pasul:** runda a cincea, **trecerea 61 gata**. Am citit `main` `9bad9c83..579ea678` (P6-668, P6-669, P6-670), lista „fără `acc`” cu `--rata-pe-pas` și proba-24 reluată. Am citit cod, am rulat `cargo check` al nucleului, `verifica-rand.py` și am căutat în jurnalele plăcii din hub. Nimic pe placă, nimic în QEMU, nimic în depozitul OS. Partea de siguranță: neatinsă.
 
 ## Ce e predat și unde
-- `echipa-25/e25-revizie-os/RUNDA-5.md` „Trecerea 60”; `PREDICTIE-58.md` (scrisă înainte; 6 / 8).
-- `echipa-25/e25-revizie-os/reparatii-5/T60/` (RO60-1: `reparatie.diff`, `t60.py`, `IESIRE.txt`, `CITESTE.md`).
+- `echipa-25/e25-revizie-os/RUNDA-5.md` „Trecerea 61”; `PREDICTIE-59.md` (scrisă înainte; 6 / 8, două pe jumătate).
 
-PREDARE → centru: **cererea `fc01039` (proba-24 reluată, aceeași listă): în `/disk/antrenare/` scrie doar `punct-proba.ck` — sigur.** P6-666 nu atinge punctele; `punct.ck` 117.064, copia 88.000, modelul, pachetul și acordul rămân neatinse. Zona de 1 MiB e doar pe rândurile cu `--mareste-24` (sigur). Lista: 670 o., sha256 `5d1531d69ddd4982a3c777855c64a7f0a711af5e1755a5fe1d6ca10000707f96`; ambele rânduri PRIMITE. Unealta `proba` nu scoate lista pentru cererea asta (spune doar „aceeași listă”): folosiți fișierul. `0xffffffff` la `ks`: probabil urmarea opririi (doar citire); dacă rămâne și când antrenarea rulează, se citește separat. Cele 11 scrieri blocate la `i8e-golden` sunt obișnuite din 24 dec; cea de la `i14-simbol` e nouă, rândul brut nu e în hub.
-PREDARE → cyber-universe: P6-666 corect (sigur). **RO60-1** (blocaj, sigur): un rând #513 refuzat înainte de primul pas (de exemplu T46-2, Z4-2 disc plin) încă încheie lista GATA fără `NU A RULAT`; reparația gata în `reparatii-5/T60/` (+8 / −1), cu proba pe procesor (azi pică, reparat trece).
+PREDARE → centru: **(A) lista „fără `acc`” cu `--rata-pe-pas`** (`rezultate/2026-12-29-workstation-fara-acc/LISTA-PROPUSA-rata-pe-pas.txt`, 577 o., sha256 `dde4ea2cb93ebfc330961243b361e10cf90039e3cef081c3cf24e844175dab06`) pe `cand-886c` (`0a6c36f`): **nu scrie, nu mută și nu șterge nimic în `/disk/antrenare/`, nici `punct-proba.ck` — sigur** (fără `--punct-513` nu sunt puncte de control). Ambele rânduri PRIMITE; V16 primește și rata pe pas, și „fără `acc`” (sigur). De citit în plus: rândul `rata pe pas (RP-1): … SHA-256 …; cu greutatile … SHA-256 …` la M16 și V16. Sume egale = la bit. **(B) proba-24 reluată** (`LISTA-PROBA-24-marire.txt`, 670 o., `5d1531d6…7f96`): **pe `951105d`, `05258bd` sau `579ea67`, în `/disk/antrenare/` scrie doar `punct-proba.ck` — sigur.** `punct.ck` 117.064, copia 88.000, modelul, pachetul și acordul neatinse. Ambele rânduri PRIMITE. Recomand `cand-886e` (`05258bd`) sau mai nou: o oprire înaintea pasului 1 apare atunci `NU A RULAT`.
+PREDARE → cyber-universe: P6-669 = T60 litera cu literă (sigur). P6-668 corect (sigur): biblioteca doar adaugă; garda ferestrei nu schimbă nimic pe o rulare bună (în jurnalele plăcii, registrele de golire n-au citit niciodată `0xffffffff` / PRIV). P6-670 corect fără cuvintele noi (sigur). Mărunt: refuzul R-4 scrie `; NU A RULAT,`, iar T60 adaugă al doilea rând (lista tot ESUAT, corect).
 
 ## Ce urmează
-Trecerea 61: rezultatul probei-24 reluate (ZR-1 … ZR-4) și al probei „fără `acc`” față de predicții; `wip/P6-660`; ce mai intră în `main` după `9bad9c83`. Rămân până pe 5 ianuarie.
+Trecerea 62: rezultatele probei „fără `acc`” cu rata pe pas și ale probei-24 reluate, față de predicții; `wip/P6-660`; ce mai intră în `main` după `579ea678` (rândurile R-4 când vin la probă). Rămân până pe 5 ianuarie.
 
 ## Blocaje
 Niciunul.

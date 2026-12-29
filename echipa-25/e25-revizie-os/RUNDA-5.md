@@ -1258,3 +1258,31 @@ Am citit cod (OS `9bad9c83`, biblioteca Cyber-GPU `367721c` legată în nucleu),
 
 ### Primele, acum
 1. **RO60-1** (blocaj, sigur, reparație gata) · 2. RO55-1 (probabil) · 3. RO55-2 (probabil) · restul ca în trecerea 59.
+
+## Trecerea 61 (2026-12-29 11:13–11:25) — `main` `9bad9c83..579ea678` (P6-668, P6-669, P6-670), lista „fără `acc`” cu `--rata-pe-pas` și proba-24 reluată
+Am citit cod (OS `951105de`, `05258bdc`, `579ea678`; biblioteca Cyber-GPU `367721c..e9c4ba4`), am rulat `cargo check` al nucleului la `579ea678` (cu și fără `test-gpu-sim`: trec) și `tools/verifica-rand.py` pe cele 4 rânduri ale celor două liste la `0a6c36fb`, `9bad9c83`, `951105de`, `05258bdc`, `579ea678` (toate PRIMITE, ieșirea la fel la fiecare commit). Am căutat în toate jurnalele plăcii din hub (`rezultate/os-automat/`) valorile citite înaintea scrierilor în registrele ferestrei. Nimic în QEMU, nimic pe placă, nimic în depozitul OS. Predicția: `PREDICTIE-59.md`, scrisă înainte. Partea de siguranță: neatinsă de acest cod.
+
+### Ce a intrat în `main`
+- **P6-669 (`05258bdc`) = `reparatii-5/T60/reparatie.diff` litera cu literă în `gpu_i14.rs`, sigur** (comparat rând cu rând); în plus doar două teste de pornire (`ciclu.rs`, `coada_lista.rs`).
+- **P6-668 (`951105de`), sigur, urmărit de două ori:**
+  - Biblioteca `367721c → e9c4ba4`: în `crates/*/src` **nu e niciun rând șters**, doar adăugiri. Singura schimbare de purtare: `vram_window.rs` nu mai scrie în registrul ferestrei (și în cele trei de golire a tabelei) când citirea dinainte e `0xffffffff` sau un cuvânt de eroare PRIV; întoarce aceeași eroare `HardwareFault` ca înainte (înainte scria, recitea `0xffffffff` și cădea tot acolo). Pe toate jurnalele plăcii din hub: registrele de golire (`0xb830a0 / a4 / b0`, ~146.000 de scrieri fiecare) n-au avut niciodată `0xffffffff` sau PRIV înainte; fereastra (`0x001700`) le-a avut doar de 16 ori, toate după o oprire. Deci pe o rulare bună nu se schimbă nimic.
+  - Rândul `StepCut` se scrie o singură dată pe rând (la `k == start`), din aceleași numere ca rândul OS (`qmds.len()`, `cut`, `split`); `guard` / `one_piece` întorc eroare în loc să cadă, iar eroarea devine doar un rând de text. Nu oprește și nu schimbă comenzile.
+- **P6-670 (`579ea678`), sigur pentru rândurile fără cuvintele noi:** `--act-comun` / `--ln-comun` se scot din rând doar dacă sunt chiar ultimele cuvinte (înaintea lui `--adunare-fara-acc`); altfel nimic nu se schimbă în textul I9. Steagurile se pun doar pe un rând #513 lung și se șterg după rând (`ciclu.rs` r. 5270–5271). În `train_513_resident`, `plan0.act_shared()` / `ln_shared()` sunt `None` dacă planul n-a trecut prin `with_act_recompute` / `with_ln_recompute` (biblioteca: câmpurile pornesc `None`), deci semnătura punctului, poarta și rapoartele rămân la fel. Refuzul R-4 întoarce `Ok(false)`; după P6-669 rândul `NU A RULAT: refuzat inainte de primul pas` se adaugă și acolo (rândul R-4 scrie `; NU A RULAT,`, nu `: NU A RULAT`), deci lista iese ESUAT. E corect, doar cu două rânduri în loc de unul (mărunt, fără reparație).
+
+### Lista „fără `acc`” cu `--rata-pe-pas` (`LISTA-PROPUSA-rata-pe-pas.txt`, 577 o., sha256 `dde4ea2cb93ebfc330961243b361e10cf90039e3cef081c3cf24e844175dab06`, 6 rânduri, LF, fără CR), pe `0a6c36f` (`cand-886c`)
+- **(1) Ce atinge în `/disk/antrenare/`: nimic. Sigur.** Rândurile n-au `--punct-513`, deci `ckpt_every = 0` → `ckpt_off_why = Some("")` → `ckpt_on = false` (`gpu_i14.rs` r. 18666–18679): niciun punct scris, niciun punct citit, nici `punct-proba.ck`. `--rata-pe-pas` nu schimbă asta (r. 18770–18786: doar refuză dacă ar fi puncte). Ca la proba de azi dimineață (FA-4 DA).
+- **(2) Ratele la bit: da, sigur.** Textul I9 pune `--rata-pe-pas` înaintea lui `--adunare-fara-acc` (`ciclu.rs` r. 1295, apoi r. 1313), iar `board_test` le scoate în ordine inversă (r. 3389, apoi r. 3402). Deci V16 primește și „fără `acc`”, și rata pe pas. Pasul k ia rata de la (k − 1) × 0,275 s pe ambele rânduri; o refacere a pazei păstrează k.
+- **(3) De citit în plus în raport (nu schimbă regula Cyber-GPU):** cu `--rata-pe-pas`, fiecare rând scrie la capăt `rata pe pas (RP-1): 200 pasi, pierderile si normele SHA-256 …; cu greutatile de la capat SHA-256 …` (r. 22311). Aceste două sume la M16 și la V16 sunt dovada la bit (cifrele cu 6 zecimale din rândurile pașilor nu arată o diferență de câțiva biți). FA′-1 pe cifre poate trece și când sumele diferă; dacă sumele sunt egale, FA′-1 e sigur DA.
+
+### Proba-24 reluată (`LISTA-PROBA-24-marire.txt`, 670 o., `5d1531d6…7f96`), pe `951105d`, `05258bd` sau `579ea67`
+- **(1) În `/disk/antrenare/` scrie doar `punct-proba.ck`. Sigur, pe oricare din cele trei.** `git diff fc010394 579ea678 -- kernel/` nu atinge `punct_control.rs`, `reluare.rs` sau `fs/`; singurele adăugiri la semnătura punctului (`; act comun`, `; ln comun`) vin doar cu cuvintele noi, care nu sunt în listă. Restul ca în trecerea 60: `punct.ck` 117.064, copia 88.000, modelul, pachetul și acordul neatinse.
+- **(2)** Ambele rânduri PRIMITE pe toate cele trei. ZR-1 are acum și rândul bibliotecii `… -> INCAPE (rezerva … octeti) (biblioteca StepCut, Cyber-GPU 545)`, fără `NEPOTRIVIRE`. Cu `05258bd` sau mai nou, o oprire înaintea pasului 1 apare `NU A RULAT` și lista ESUAT (RO60-1).
+
+### Constatări noi
+Niciuna de blocaj sau de pierdere de date.
+
+### Predicția 59
+1 DA · 2 DA · 3 DA · 4 DA · 5 DA · 6 pe jumătate (ratele la fel DA; dar nu scrie nici `punct-proba.ck`, nu „doar `punct-proba.ck`”) · 7 DA ca rezultat, cu alt motiv (nu se reia nimic, pentru că rândurile n-au puncte) · 8 DA (0) → 6 / 8, două pe jumătate.
+
+### Primele, acum
+1. RO55-1 (probabil) · 2. RO55-2 (probabil) · restul ca în trecerea 59. RO60-1 e închis (P6-669).
