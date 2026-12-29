@@ -1,1 +1,1 @@
-ocupat · început 2026-12-29 20:08 · sarcina: C-216 proba-24 a treia (lansarea 2868 a pasului 11, cererea următoare) · estimat gata: 22:30
+liber · terminat 2026-12-29 20:55 (sesiunea 549) · următorul pas: coada goală (nr. 73 închis); proba-24: OS A (PRE-1 pe procesor) + B (a_stage din staging_len_max), apoi proba a patra la centru (RP-1…RP-4); R4P′ / RL la centru + OS; „fără acc” noaptea la Adrian (~3 ian); F7N după 5 ian
