@@ -1,1 +1,1 @@
-liber · terminat 2026-12-29 00:56 · următorul pas: sumele DGT-TM v3 (§4f) → Î75 → gata; CURIA la sume → rețeta de curățare; RoDraCor, old.gov.md
+ocupat · început 2026-12-29 04:40 · sarcina: sumele DGT-TM v3 în fișă + C-217 (B) rețeta cântarului (busola, feliile, raftul-martor) · estimat gata: 06:10
