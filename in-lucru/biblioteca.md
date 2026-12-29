@@ -1,1 +1,1 @@
-ocupat · început 2026-12-29 04:40 · sarcina: sumele DGT-TM v3 în fișă + C-217 (B) rețeta cântarului (busola, feliile, raftul-martor) · estimat gata: 06:10
+liber · terminat 2026-12-29 05:00 · următorul pas: CURIA la sume → rețeta de curățare; Î75 → DGT-TM gata; Î76 RoDraCor; old.gov.md; cifrele cântarului (C-217 B)
