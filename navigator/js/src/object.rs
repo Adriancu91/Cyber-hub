@@ -123,7 +123,8 @@ impl PropMap {
     fn place_hint(&self, k: &JsStr, hint: Option<&Cell<u32>>) -> Option<usize> {
         if let Some(h) = hint {
             let i = h.get() as usize;
-            if matches!(self.entries.get(i), Some(Some((PropKey::Str(x), _))) if x.ptr_eq(k)) {
+            // By the letters, not only the same copy: the keys of objects seldom share the copy of the name in the code.
+            if matches!(self.entries.get(i), Some(Some((PropKey::Str(x), _))) if x == k) {
                 return Some(i);
             }
         }
