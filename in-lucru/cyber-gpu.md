@@ -1,1 +1,1 @@
-liber · terminat 2026-12-29 04:20 (sesiunea 544) · următorul pas: coada goală (nr. 67 închis); F7N după 5 ian (OS + centrul); verdictele FA-1…FA-5, R4P / LP la probele lor; CGQ-1 / CGQ-3 la prima noapte cu cheia G
+ocupat · început 2026-12-29 06:08 · sarcina: C-216 nota 04:11 — zona de comenzi la 24 × 768 (3 × 8): de ce SIMULAREA n-a prins oprirea + cum încap comenzile · estimat gata: 08:30
