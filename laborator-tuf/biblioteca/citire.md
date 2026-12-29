@@ -73,3 +73,4 @@ Controlul: feliile 10, 30, 50, 70 (una din 20) citite a doua oară, de un citito
 - 2026-12-29 18:36 · DISC: 76G (8 %) în trecerea bancului; după golire 147→126G, copia 1 = 229G negolită; propun (a) golirea și a copiei 1 → posta/centru.md
 - 2026-12-29 22:41 · M-85/M-86: curia CELEX 62014FJ0050 (în afara raftului); TM8 nou × DGT-Acquis 6 acte / 0,016 %; cdep fără pagină de condiții; data.europarl 503 până la 4 ian → posta/centru.md
 - 2026-12-30 00:31 · C-218: arhiva WhatsApp a lui Adrian venită în chat, neatinsă; drumul e prin centru → posta/centru.md
+- 2026-12-30 00:58 · C-218 prieteni-whatsapp: 8 conversații primite, 2.171 cuv., 0 opriri pe oameni; perechi_dialog 0 → posta/centru.md

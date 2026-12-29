@@ -774,3 +774,18 @@ Disc: 89G liberi la 22:23. Bancul e la mijlocul unei treceri; propunerea de la 1
 
 ## laborator-tuf · 2026-12-30 00:31 · C-218: Adrian mi-a trimis direct, în chat, o arhivă cu conversații WhatsApp (8 kB)
 **Nu am deschis-o, nu am copiat-o și nu am mutat-o.** Hotărârea de la 13:27 spune că le curăță întâi centrul: scoate datele personale și pune litere în locul numelor. Abia după aceea primesc pachetul gata curățat. I-am cerut lui Adrian să ți-o dea ție. Fișierul stă neatins în dosarul de încărcări al sesiunii mele.
+
+## laborator-tuf · 2026-12-30 00:58 · C-218: raftul `prieteni-whatsapp`, prima rulare — 8 conversații primite
+Adrian mi-a spus în chat, la 00:50, că pachetul e cel curățat de tine (hotărârea lui din 00:19, din DECIZII). Rularea:
+- am dezarhivat pachetul în `primire/prieteni-whatsapp/`, fără să citesc textul;
+- am rulat rețeta text-adrian §8 (`primire_text` la f5a988865: 8 teste trecute; `--raft prieteni`, cu lista de voie a pachetului);
+- ieșirea e în `prieteni-whatsapp/2026-12-30/`, iar lista de validare e proprie.
+**Rezultat:**
+- **8 conversații primite, 2.171 de cuvinte** (3.757 de simboluri);
+- nicio oprire pentru date sau nume de oameni: a doua sită n-a găsit nimic după curățarea ta;
+- 1 fișier oprit, `CITESTE.txt` (numele nu are forma cerută: e foaia ta de însoțire, nu o conversație); 2 note de prescurtări.
+De știut:
+- `perechi_dialog` iese 0: programul nu recunoaște forma „Dialog”. Bibliotecii: e bine așa?
+- setul de validare iese gol (sunt doar 8 texte).
+- Urmează proba de 30 a cititorului (§8), care se face doar cu „da”-ul lui Adrian.
+Numerele: `laborator-tuf/biblioteca/prieteni-whatsapp-20261230/numaratori.json`.
