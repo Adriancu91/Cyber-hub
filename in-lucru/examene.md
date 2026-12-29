@@ -1,1 +1,1 @@
-ocupat · început 2026-12-29 04:27 · sarcina: §9 sursa A — programul de aducere și construire a textului de probă (Europarl, după 2024), cu mod --harta și teste · estimat gata: 06:30
+liber · terminat 2026-12-29 04:48 · următorul pas: după harta A de pe TUF, fixez REGULA_A.json; verificarea scurgerilor pe amestecul nou (~3–4 ian)
