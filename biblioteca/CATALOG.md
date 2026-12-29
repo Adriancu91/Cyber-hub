@@ -277,4 +277,5 @@ catalogat. Toate se citesc întregi (sunt mici și dense; codul din ele se verif
 | # | sursa | ce e | limba | „licența” | mărimea | regulile | starea |
 |---|---|---|---|---|---|---|---|
 | A.1 | **textul lui Adrian** (raftul `adrian`) | dialog, principiu cu exemplu, judecată pas cu pas, povestire cu tâlc (`FORMAT-TEXT-ADRIAN.md`) | ro | al lui; doar pe calculatoarele lui, niciodată în hub | încă nu există | `retete/text-adrian/RETETA.md` | **rețetă propusă** (Î56) |
+| A.1b | **mesajele lui Adrian din conversații** (raftul `adrian`, C-218) | doar mesajele lui, cuvânt cu cuvânt | ro | ale lui; exportul contului, doar pe TUF, niciodată în hub | încă nu e adus | `retete/text-adrian-chat/RETETA.md` (`unelte/extrage_adrian`) | **rețetă propusă** (Î79); aștept forma exportului |
 | A.2 | **textul prietenilor și testerilor** (raftul `prieteni`) | la fel | ro | voia fiecăruia, trecută de Adrian (`voie.tsv` pe TUF); coduri, nu nume | încă nu există | aceeași rețetă | **rețetă propusă** (Î56) |

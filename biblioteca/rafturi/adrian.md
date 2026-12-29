@@ -22,3 +22,13 @@ cerut de centru la primul text al unui prieten. Unealta e încercată pe fișier
 ## 4. Ce urmează
 Centrul i-a spus lui Adrian unde pune fișierele (`<biblioteca>/primire/adrian/` pe TUF); la primele fișiere, Laboratorul rulează rețeta și urcă
 `numaratori.json` în `manifeste/`; eu scriu aici numărătorile (MĂSURAT) și, la „da”, `PREDARE → kronos`.
+
+## 5. Sursa a doua a raftului `adrian`: mesajele lui din conversații (C-218, 29 dec 2026)
+- **De unde:** exportul datelor contului lui Adrian (îl cere doar el), lăsat pe TUF, desfăcut deoparte de Laborator.
+  Hotărârea: `DECIZII.md` 29 dec 13:21 (Adrian 13:20) — doar vorbele lui, cuvânt cu cuvânt; răspunsurile asistentului nu.
+- **Unealta și regulile:** `unelte/extrage_adrian` 0.1.0; `retete/text-adrian-chat/RETETA.md` v0.1 (17 motive, alegerea
+  conversațiilor, validarea pe conversații întregi). Ieșirea pe raftul `adrian`, cu **listă de validare proprie**
+  (`<biblioteca>/adrian-chat/validare.txt`), separată de fișierele din `primire/adrian` și de `adrian-carti`.
+- **Starea:** rețetă propusă (Î79), unealtă testată pe un export inventat; **fără text încă**. Aștept forma exportului
+  (`--structura`, de la Laborator) după ce Adrian aduce exportul (C-218 B).
+- **Proba:** propusă o probă de 30 de mesaje citită de Adrian pe TUF (Î79 (5)); până la răspuns, nimic „gata”.

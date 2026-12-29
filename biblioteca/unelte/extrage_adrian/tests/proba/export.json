@@ -1,0 +1,226 @@
+[
+ {
+  "uuid": "conv-inventata-1",
+  "name": "Planul lui Kronos",
+  "created_at": "2026-12-01T10:00:00Z",
+  "chat_messages": [
+   {
+    "uuid": "m-10:00:01Z",
+    "sender": "human",
+    "created_at": "2026-12-01T10:00:01Z",
+    "attachments": [],
+    "files": [],
+    "text": "  Vreau să facem planul pentru Kronos așa încât să învețe întâi limba și apoi raționamentul.\n",
+    "content": [
+     {
+      "type": "text",
+      "text": "  Vreau să facem planul pentru Kronos așa încât să învețe întâi limba și apoi raționamentul.\n"
+     }
+    ]
+   },
+   {
+    "uuid": "a-10:01:00Z",
+    "sender": "assistant",
+    "created_at": "2026-12-01T10:01:00Z",
+    "text": "ASISTENT: Planul are trei părți: întâi limba română scrisă de oameni, apoi dialogul, apoi judecata pas cu pas pe probleme mici. Spune-mi dacă vrei să continui.",
+    "content": [
+     {
+      "type": "text",
+      "text": "ASISTENT: Planul are trei părți: întâi limba română scrisă de oameni, apoi dialogul, apoi judecata pas cu pas pe probleme mici. Spune-mi dacă vrei să continui."
+     }
+    ],
+    "attachments": [],
+    "files": []
+   },
+   {
+    "uuid": "m-10:02:00Z",
+    "sender": "human",
+    "created_at": "2026-12-01T10:02:00Z",
+    "attachments": [],
+    "files": [],
+    "text": "Da, continuă.",
+    "content": [
+     {
+      "type": "text",
+      "text": "Da, continuă."
+     }
+    ]
+   },
+   {
+    "uuid": "a-10:02:30Z",
+    "sender": "assistant",
+    "created_at": "2026-12-01T10:02:30Z",
+    "text": "ASISTENT: bine.",
+    "content": [
+     {
+      "type": "text",
+      "text": "ASISTENT: bine."
+     }
+    ],
+    "attachments": [],
+    "files": []
+   },
+   {
+    "uuid": "m-10:03:00Z",
+    "sender": "human",
+    "created_at": "2026-12-01T10:03:00Z",
+    "attachments": [],
+    "files": [],
+    "text": "Planul are trei părți: întâi limba română scrisă de oameni, apoi dialogul, apoi judecata pas cu pas pe probleme mici.",
+    "content": [
+     {
+      "type": "text",
+      "text": "Planul are trei părți: întâi limba română scrisă de oameni, apoi dialogul, apoi judecata pas cu pas pe probleme mici."
+     }
+    ]
+   },
+   {
+    "uuid": "m-10:04:00Z",
+    "sender": "human",
+    "created_at": "2026-12-01T10:04:00Z",
+    "attachments": [
+     {
+      "file_name": "x.txt",
+      "extracted_content": "UNEALTA"
+     }
+    ],
+    "files": [],
+    "text": "",
+    "content": [
+     {
+      "type": "tool_result",
+      "content": "UNEALTA a scris ceva lung aici, care nu e al omului deloc."
+     }
+    ]
+   },
+   {
+    "uuid": "m-10:05:00Z",
+    "sender": "human",
+    "created_at": "2026-12-01T10:05:00Z",
+    "attachments": [],
+    "files": [],
+    "text": "  Vreau să facem planul pentru Kronos așa încât să învețe întâi limba și apoi raționamentul.\n",
+    "content": [
+     {
+      "type": "text",
+      "text": "  Vreau să facem planul pentru Kronos așa încât să învețe întâi limba și apoi raționamentul.\n"
+     }
+    ]
+   },
+   {
+    "uuid": "a-10:06:00Z",
+    "sender": "assistant",
+    "created_at": "2026-12-01T10:06:00Z",
+    "text": "ASISTENT: gata.",
+    "content": [
+     {
+      "type": "text",
+      "text": "ASISTENT: gata."
+     }
+    ],
+    "attachments": [],
+    "files": []
+   }
+  ]
+ },
+ {
+  "uuid": "conv-inventata-2",
+  "name": "Factura lunii",
+  "created_at": "2026-12-02T10:00:00Z",
+  "chat_messages": [
+   {
+    "uuid": "m-10:00:00Z",
+    "sender": "human",
+    "created_at": "2026-12-01T10:00:00Z",
+    "attachments": [],
+    "files": [],
+    "text": "Cât e factura de luna asta pentru Kronos și pentru placa cea nouă de acasă?",
+    "content": [
+     {
+      "type": "text",
+      "text": "Cât e factura de luna asta pentru Kronos și pentru placa cea nouă de acasă?"
+     }
+    ]
+   },
+   {
+    "uuid": "a-10:00:10Z",
+    "sender": "assistant",
+    "created_at": "2026-12-01T10:00:10Z",
+    "text": "ASISTENT: nu știu.",
+    "content": [
+     {
+      "type": "text",
+      "text": "ASISTENT: nu știu."
+     }
+    ],
+    "attachments": [],
+    "files": []
+   },
+   {
+    "uuid": "m-10:00:20Z",
+    "sender": "human",
+    "created_at": "2026-12-01T10:00:20Z",
+    "attachments": [],
+    "files": [],
+    "text": "Bine, atunci vedem mâine ce mai e de făcut cu Kronos pe placă.",
+    "content": [
+     {
+      "type": "text",
+      "text": "Bine, atunci vedem mâine ce mai e de făcut cu Kronos pe placă."
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "uuid": "conv-inventata-3",
+  "name": "Întrebare scurtă",
+  "created_at": "2026-12-03T10:00:00Z",
+  "chat_messages": [
+   {
+    "uuid": "m-10:00:00Z",
+    "sender": "human",
+    "created_at": "2026-12-01T10:00:00Z",
+    "attachments": [],
+    "files": [],
+    "text": "Ce mai face Kronos azi, a terminat proba lungă pe placă sau încă lucrează?"
+   },
+   {
+    "uuid": "a-10:00:10Z",
+    "sender": "assistant",
+    "created_at": "2026-12-01T10:00:10Z",
+    "text": "ASISTENT: lucrează.",
+    "content": [
+     {
+      "type": "text",
+      "text": "ASISTENT: lucrează."
+     }
+    ],
+    "attachments": [],
+    "files": []
+   },
+   {
+    "uuid": "m-10:00:20Z",
+    "sender": "human",
+    "created_at": "2026-12-01T10:00:20Z",
+    "attachments": [],
+    "files": [],
+    "text": "Ieri am vorbit cu Vasile Ionescu despre Kronos și i-a plăcut mult cum merge."
+   },
+   {
+    "uuid": "a-10:00:30Z",
+    "sender": "assistant",
+    "created_at": "2026-12-01T10:00:30Z",
+    "text": "ASISTENT: bine.",
+    "content": [
+     {
+      "type": "text",
+      "text": "ASISTENT: bine."
+     }
+    ],
+    "attachments": [],
+    "files": []
+   }
+  ]
+ }
+]

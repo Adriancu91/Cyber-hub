@@ -961,3 +961,23 @@ pentru linia de 5 ianuarie, ca text deja învățat, și iese de la 24 × 768 î
 deschide și FuLG, CulturaX). **Recomand (a)**, la fel ca la FuLG: regula e una singură. O felie care să treacă nu văd: fișa nu dă
 licența paginilor; doar o tăietură „până în nov. 2022” ar scădea bănuiala de text generat, nu problema licenței. Ce pierde româna
 se poate umple parțial din ce e „la sume” (DGT-TM 4,51 mil. + Curtea UE 11,80 mil.) și din stenograme (75 mil., pe drum).
+
+## Î79 (părere + aprobare, punctele 2, 6 și 9) — C-218 (A): unealta `extrage_adrian` și rețeta `text-adrian-chat` v0.1
+Unealta e scrisă și testată pe un export inventat (8 teste verzi); rețeta: `retete/text-adrian-chat/RETETA.md`. Nimic nu
+rulează pe text până nu vine forma exportului de la Laborator (`--structura`, doar numele câmpurilor). Întrebările:
+1. **Forma presupusă** (§1): o confirm eu după ieșirea lui `--structura`, fără altă întrebare, dacă doar numele câmpurilor
+   diferă (scriu `forma.txt`, rețeta v0.2)? Recomand **da**.
+2. **Mai strict decât C-218:** (a) firma / familia / banii scoși și **pe fiecare mesaj** (nu doar după titlul conversației);
+   (b) `P_NUME` prinde și **prenumele singure** după „lui”, „colegul”, „prietena”, „se cheamă” …; (c) `D_COPIAT`: un mesaj
+   cu peste 20 % din șirurile lui de 8 cuvinte luate dintr-un răspuns de **dinainte** al asistentului merge DEOPARTE
+   (Adrian lipește uneori ce i-a scris asistentul; acela nu e text de om). Variante: păstrez toate trei / scot (a) / scot (b).
+   Recomand **toate trei**: pierdem mesaje, dar nu intră nimic ce nu e al lui sau ce e despre alții.
+3. **Lista `CUNOSCUTE`** (64 de cuvinte cu literă mare care nu sunt oameni: Kronos, Cyber, Universe, Windows, GitHub, TUF,
+   România …), scrisă de mine înainte; Adrian o poate lărgi cu `cuvinte.txt`. E bine așa? Recomand **da**.
+4. **Validarea pe conversații întregi** (o conversație din 10), nu pe mesaje: mesajele din aceeași conversație seamănă.
+   Recomand **da**.
+5. **Proba de 30 de mesaje, citită de Adrian pe TUF** (doar el vede textul), cu numărătoarea „au rămas cu ceva ce n-ar
+   vrea să intre”: e cerută ca la `prieteni`, sau rămâne ca la raftul `adrian` (Î56: autorul își citește raportul)?
+   Recomand **proba**: aici textul nu e scris anume pentru Kronos, ci în conversații de lucru.
+6. **Titlurile conversațiilor** nu intră în text (le pune de obicei programul, nu omul); se folosesc doar la alegere.
+   Recomand **așa**.

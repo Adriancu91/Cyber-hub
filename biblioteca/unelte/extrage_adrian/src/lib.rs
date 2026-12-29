@@ -1,0 +1,1006 @@
+//! `extrage_adrian`: din exportul conversațiilor contului lui Adrian scoate **doar mesajele scrise de el** (raftul
+//! `adrian`), comanda C-218 (A) din `COMENZI.md` (Adrian, 29 dec 2026, 13:20). Rețeta, cu regulile scrise înainte de
+//! orice rulare: `biblioteca/retete/text-adrian-chat/RETETA.md`. Rulează **doar pe TUF**, lângă export; în hub ajung
+//! doar numerele (`numaratori.json`).
+//!
+//! Ce face, pe scurt (fiecare regulă are un cod, numărat în `numaratori.json`):
+//! - **R1 (doar omul):** se iau doar mesajele cu vorbitorul „om” și, din ele, doar bucățile de text scrise (blocurile de
+//!   tip „text”); mesajele asistentului, rezultatele uneltelor și atașările nu intră niciodată. Textele asistentului se
+//!   citesc doar ca să prindem ce a lipit Adrian din ele (`D_COPIAT`), nu se scriu nicăieri.
+//! - **R4 (alegerea conversațiilor):** implicit doar conversațiile despre Kronos / Cyber Universe / Cyber-GPU / bibliotecă
+//!   ([`CHEI_PROIECT`]); cele cu un cuvânt din [`CHEI_AFARA_TITLU`] în titlu rămân afară.
+//! - **R3 (date private, afară):** `P_CHEIE`, `P_RETEA`, `P_DATE`, `P_BANI`, `P_SERIE`, `P_NUME`; apoi subiectele care
+//!   rămân afară până spune Adrian altfel: `S_FAMILIE`, `S_FIRMA`, `S_BANI`.
+//! - **R2 (bucăți lipite, DEOPARTE — nu aruncate):** `D_COD`, `D_JURNAL`, `D_LUNG`, `D_COPIAT`.
+//! - **R2 (afară):** `SCURT` (sub 8 cuvinte), `LIMBA` (nu e română), `DUBLURA`.
+//! - **R5 (nimic rescris):** textul iese octet cu octet cum e în export; se taie doar albul de la capete.
+//!
+//! Primul motiv găsit câștigă, în ordinea de mai sus (datele private întâi: un mesaj cu date private nu ajunge nici
+//! DEOPARTE).
+#![no_std]
+extern crate alloc;
+use alloc::collections::BTreeSet;
+use alloc::string::String;
+use alloc::vec::Vec;
+use pachet_kronos::json::Json;
+
+pub const VERSIUNE: &str = "extrage_adrian 0.1.0";
+/// R2 `SCURT`: sub atâtea cuvinte.
+pub const MIN_CUVINTE: usize = 8;
+/// R2 `D_LUNG`: un paragraf (bucată între două linii goale) cu peste atâtea cuvinte.
+pub const MAX_CUVINTE_BUCATA: usize = 400;
+/// R2 `D_JURNAL`: un rând de cel puțin atâtea caractere …
+pub const RAND_LUNG: usize = 100;
+/// … în care literele sunt sub atâtea procente din caracterele care nu sunt spații.
+pub const LITERE_LA_SUTA: usize = 70;
+/// R2 `D_JURNAL`: de la atâtea rânduri care încep cu o oră sau o dată.
+pub const RANDURI_CU_ORA: usize = 3;
+/// R2 `D_COD`: de la atâtea rânduri care arată a cod.
+pub const RANDURI_COD: usize = 2;
+/// R2 `D_COPIAT`: peste atâtea procente din șindrilele de 8 cuvinte ale mesajului se găsesc într-un mesaj al
+/// asistentului scris ÎNAINTEA lui.
+pub const PRAG_COPIAT: usize = 20;
+/// R3 `P_CHEIE`: un „cuvânt” de cel puțin atâtea caractere din litere, cifre și `_-+/=`, cu litere și cu cifre.
+pub const CHEIE_LUNGIME: usize = 24;
+/// R2 `LIMBA`: cuvintele de pe [`CUVINTE_RO`] trebuie să fie cel puțin atâtea procente din cuvinte …
+pub const RO_LA_SUTA: usize = 15;
+/// … și de cel puțin [`RO_FATA_DE_EN`] ori mai multe decât cele de pe [`CUVINTE_EN`].
+pub const RO_FATA_DE_EN: usize = 2;
+/// Validarea: o conversație din atâtea merge întreagă la validare (V1, după amprenta id-ului ei).
+pub const LA_ZECE: u64 = 10;
+/// V4: de la atâtea conversații cu mesaje luate, validarea are cel puțin una.
+pub const MIN_PENTRU_VALIDARE: usize = 10;
+/// V3: peste atâtea procente din șindrile găsite în validare → mesajul trece și el la validare.
+pub const PRAG_APROPIAT: usize = 20;
+
+/// R4: cuvintele-cheie ale proiectelor alese (căutate în textul „pliat”: litere mici, fără diacritice; la început de
+/// cuvânt).
+pub const CHEI_PROIECT: [&str; 11] = [
+    "kronos", "cyber universe", "cyber-universe", "cyberuniverse", "cyber gpu", "cyber-gpu", "cybergpu", "cyberspace",
+    "cyber hub", "cyber-hub", "biblioteca",
+];
+/// R4: o conversație e aleasă după cuvinte dacă cel puțin atâtea mesaje ale omului au un cuvânt din [`CHEI_PROIECT`].
+pub const MIN_MESAJE_CU_CHEIE: usize = 2;
+/// R4: un cuvânt de aici în titlu → conversația rămâne afară (firma, familia, banii, celelalte proiecte).
+pub const CHEI_AFARA_TITLU: [&str; 22] = [
+    "suita", "office", "erp", "suran", "company control", "firma", "firmei", "factur", "contabil", "angajat", "client",
+    "famil", "sotie", "sotia", "copil", "bani", "salari", "credit", "impozit", "taxe", "medic", "sanatate",
+];
+
+/// R3 `S_FAMILIE`: cuvinte despre familie (la început de cuvânt, pliat).
+pub const CHEI_FAMILIE: [&str; 16] = [
+    "sotia", "sotie", "sotul", "nevasta", "copilul", "copiii", "copiilor", "fiul", "fiica", "mama ", "mamei", "tata ",
+    "tatal", "fratele", "sora mea", "familia",
+];
+/// R3 `S_FIRMA`: firma și celelalte proiecte.
+pub const CHEI_FIRMA: [&str; 12] = [
+    "firma", "firmei", "suran", "erp", "company control", "suita", "office studio", "factur", "contabil", "angajat",
+    "clientul", "clientii",
+];
+/// R3 `S_BANI`: banii (cuvinte, fără sume; sumele sunt `P_BANI`).
+pub const CHEI_BANI: [&str; 9] = ["bani", "salari", "datori", "credit", "imprumut", "impozit", "cont bancar", "card", "chiria"];
+/// R3 `P_CHEIE`: cuvinte care spun că urmează o parolă sau o cheie (pliat, la început de cuvânt).
+pub const CHEI_PAROLA: [&str; 9] =
+    ["parola", "parole", "password", "passwd", "api key", "apikey", "cheia api", "access token", "tokenul de acces"];
+/// R3 `P_BANI`: monedele (după sau înaintea unui număr, cel mult un cuvânt între ele).
+pub const MONEDE: [&str; 12] = ["lei", "leu", "ron", "euro", "eur", "€", "$", "usd", "dolari", "dolar", "bani", "mii"];
+/// R3 `P_SERIE`: cuvinte după care, în cel mult 3 cuvinte, vine un cuvânt cu cifre.
+pub const CHEI_SERIE: [&str; 6] = ["seria", "serie", "cnp", "buletin", "pasaport", "numarul de inmatriculare"];
+/// R3 `P_NUME`: cuvinte după care un singur cuvânt cu literă mare e, foarte probabil, numele unui om.
+pub const MARCATORI_NUME: [&str; 32] = [
+    "domnul", "doamna", "domnului", "doamnei", "dl", "dna", "d-l", "d-na", "prietenul", "prietena", "prietenului",
+    "colegul", "colega", "colegului", "fratele", "fratelui", "sora", "mama", "tata", "sotia", "sotul", "fiul", "fiica",
+    "vecinul", "vecina", "seful", "sefa", "lui", "cheama", "numeste", "zice", "spunea",
+];
+/// R3 `P_NUME`: cuvinte cu literă mare care nu sunt nume de oameni (proiecte, unelte, locuri, firme de programe), pliate.
+/// Lista e scrisă înainte de rulare; Adrian o poate lărgi cu `--cuvinte-lasate`.
+pub const CUNOSCUTE: [&str; 64] = [
+    "kronos", "cyber", "universe", "gpu", "os", "hub", "cyberspace", "biblioteca", "laboratorul", "laborator", "tuf",
+    "centrul", "dispecerul", "navigator", "navigatorul", "examene", "telecomanda", "echipa", "claude", "opus", "sonnet",
+    "haiku", "fable", "windows", "linux", "ubuntu", "github", "git", "rust", "python", "kingston", "nvidia", "amd",
+    "intel", "radeon", "geforce", "cuda", "vulkan", "bios", "uefi", "qemu", "wikipedia", "wikisource", "wikimedia",
+    "romania", "romana", "romaneste", "bucuresti", "europa", "europei", "uniunea", "europeana", "internet", "chat",
+    "chatul", "chatgpt", "openai", "anthropic", "hugging", "face", "workstation", "release", "plan", "planul",
+];
+
+/// R2 `LIMBA`: cuvinte românești foarte dese (pliate), scrise de noi.
+pub const CUVINTE_RO: [&str; 72] = [
+    "si", "sa", "ca", "nu", "de", "la", "cu", "pe", "ce", "un", "o", "este", "e", "sunt", "mai", "din", "pentru", "dar",
+    "sau", "care", "se", "am", "ai", "ar", "fi", "tot", "toate", "doar", "acum", "asta", "acesta", "aceasta", "cum",
+    "daca", "vreau", "poti", "poate", "trebuie", "fac", "facem", "face", "faci", "ma", "mi", "te", "ne", "va", "lui",
+    "ei", "el", "ea", "eu", "noi", "voi", "ii", "le", "cand", "unde", "deci", "apoi", "iar", "foarte", "bine", "da",
+    "nici", "mult", "putin", "dupa", "inainte", "pana", "fara", "zi",
+];
+/// R2 `LIMBA`: cuvinte englezești foarte dese.
+pub const CUVINTE_EN: [&str; 30] = [
+    "the", "and", "is", "of", "to", "you", "that", "it", "with", "for", "this", "are", "what", "how", "was", "be", "have",
+    "not", "can", "will", "your", "from", "they", "we", "an", "or", "if", "my", "do", "would",
+];
+
+// ------------------------------------------------------------------------------------------------ forma exportului
+
+/// Numele câmpurilor exportului. Valorile implicite sunt **presupuse** (forma obișnuită a fișierului `conversations.json`
+/// din exportul unui cont); Laboratorul le confirmă de pe TUF (doar numele câmpurilor) și, dacă diferă, scrie un fișier
+/// `--forma` cu rânduri `cheie=valoare` — programul nu se schimbă.
+#[derive(Debug, Clone, PartialEq, Eq)]
+pub struct Forma {
+    /// Cheia listei de conversații în obiectul de sus; gol = fișierul e chiar lista.
+    pub conversatii: String,
+    pub id_conv: String,
+    pub titlu: String,
+    pub data_conv: String,
+    pub mesaje: String,
+    pub vorbitor: String,
+    /// Valoarea vorbitorului pentru om.
+    pub om: String,
+    /// Valoarea vorbitorului pentru asistent (doar pentru `D_COPIAT`).
+    pub asistent: String,
+    pub data_mesaj: String,
+    /// Textul mesajului, când nu are listă de bucăți.
+    pub text: String,
+    /// Lista de bucăți a mesajului.
+    pub continut: String,
+    pub tip: String,
+    pub tip_text: String,
+    /// Câmpul textului într-o bucată de tip text.
+    pub text_bucata: String,
+    /// Câmpurile atașărilor (doar numărate).
+    pub atasari: Vec<String>,
+}
+
+impl Default for Forma {
+    fn default() -> Self {
+        Forma {
+            conversatii: String::new(),
+            id_conv: String::from("uuid"),
+            titlu: String::from("name"),
+            data_conv: String::from("created_at"),
+            mesaje: String::from("chat_messages"),
+            vorbitor: String::from("sender"),
+            om: String::from("human"),
+            asistent: String::from("assistant"),
+            data_mesaj: String::from("created_at"),
+            text: String::from("text"),
+            continut: String::from("content"),
+            tip: String::from("type"),
+            tip_text: String::from("text"),
+            text_bucata: String::from("text"),
+            atasari: alloc::vec![String::from("attachments"), String::from("files")],
+        }
+    }
+}
+
+/// Rândurile `cheie=valoare` (`#` = comentariu); `atasari` ia o listă despărțită prin virgule.
+pub fn citeste_forma(t: &str, f: &mut Forma) -> Result<(), String> {
+    for r in t.lines() {
+        let r = r.trim();
+        if r.is_empty() || r.starts_with('#') {
+            continue;
+        }
+        let (k, v) = r.split_once('=').ok_or_else(|| alloc::format!("forma: rând fără „=”: {}", r))?;
+        let v = String::from(v.trim());
+        match k.trim() {
+            "conversatii" => f.conversatii = v,
+            "id_conv" => f.id_conv = v,
+            "titlu" => f.titlu = v,
+            "data_conv" => f.data_conv = v,
+            "mesaje" => f.mesaje = v,
+            "vorbitor" => f.vorbitor = v,
+            "om" => f.om = v,
+            "asistent" => f.asistent = v,
+            "data_mesaj" => f.data_mesaj = v,
+            "text" => f.text = v,
+            "continut" => f.continut = v,
+            "tip" => f.tip = v,
+            "tip_text" => f.tip_text = v,
+            "text_bucata" => f.text_bucata = v,
+            "atasari" => f.atasari = v.split(',').map(|x| String::from(x.trim())).filter(|x| !x.is_empty()).collect(),
+            x => return Err(alloc::format!("forma: cheie necunoscută: {}", x)),
+        }
+    }
+    Ok(())
+}
+
+/// Un mesaj al omului, așa cum e în export.
+#[derive(Debug, Clone, Default)]
+pub struct MesajOm {
+    /// Bucățile de text, lipite cu o linie goală între ele (de obicei e una singură).
+    pub text: String,
+    pub data: String,
+    /// Câte bucăți de alt tip (unelte, imagini, documente) s-au lăsat.
+    pub bucati_lasate: usize,
+    pub atasari: usize,
+    /// Câte bucăți de text au fost (pentru numărători).
+    pub bucati_text: usize,
+}
+
+#[derive(Debug, Clone, Default)]
+pub struct Conversatie {
+    pub id: String,
+    pub titlu: String,
+    pub data: String,
+    /// Mesajele omului, în ordinea din export.
+    pub oameni: Vec<MesajOm>,
+    /// (poziția în conversație, data, textul) pentru mesajele asistentului — doar pentru `D_COPIAT`.
+    pub asistent: Vec<(usize, String, String)>,
+    /// Poziția fiecărui mesaj al omului în conversație.
+    pub poz_oameni: Vec<usize>,
+    pub alti_vorbitori: usize,
+}
+
+/// Ce s-a văzut în export, pentru `numaratori.json` (doar numere și nume de câmpuri).
+#[derive(Debug, Clone, Default)]
+pub struct Vazut {
+    pub conversatii: usize,
+    pub mesaje: usize,
+    pub mesaje_om: usize,
+    pub mesaje_asistent: usize,
+    pub mesaje_alt_vorbitor: usize,
+    pub atasari: usize,
+    /// Tipurile bucăților (numele tipului, câte), în ordine alfabetică.
+    pub tipuri: Vec<(String, usize)>,
+}
+
+fn sir<'a>(j: &'a Json, k: &str) -> &'a str {
+    match j.cheie(k) {
+        Some(Json::Text(s)) => s.as_str(),
+        _ => "",
+    }
+}
+
+fn adauga_tip(v: &mut Vec<(String, usize)>, t: &str) {
+    match v.binary_search_by(|(x, _)| x.as_str().cmp(t)) {
+        Ok(i) => v[i].1 += 1,
+        Err(i) => v.insert(i, (String::from(t), 1)),
+    }
+}
+
+fn text_bucati(m: &Json, f: &Forma, vz: &mut Vazut) -> (String, usize, usize) {
+    // (textul, bucăți de text, bucăți lăsate)
+    if let Some(Json::Lista(b)) = m.cheie(&f.continut) {
+        let mut t = String::new();
+        let (mut n_text, mut n_alt) = (0usize, 0usize);
+        for x in b {
+            let tip = sir(x, &f.tip);
+            adauga_tip(&mut vz.tipuri, if tip.is_empty() { "(fără tip)" } else { tip });
+            if tip == f.tip_text {
+                let s = sir(x, &f.text_bucata);
+                if !s.trim().is_empty() {
+                    if !t.is_empty() {
+                        t.push_str("\n\n");
+                    }
+                    t.push_str(s);
+                    n_text += 1;
+                }
+            } else {
+                n_alt += 1;
+            }
+        }
+        return (t, n_text, n_alt);
+    }
+    let s = sir(m, &f.text);
+    (String::from(s), if s.trim().is_empty() { 0 } else { 1 }, 0)
+}
+
+/// Citește exportul (deja desfăcut de [`pachet_kronos::json::citeste`]).
+pub fn citeste_export(j: &Json, f: &Forma) -> Result<(Vec<Conversatie>, Vazut), String> {
+    let lista = if f.conversatii.is_empty() { Some(j) } else { j.cheie(&f.conversatii) };
+    let lista = match lista {
+        Some(Json::Lista(v)) => v,
+        _ => return Err(String::from("exportul nu are lista de conversații în locul scris în forma")),
+    };
+    let mut vz = Vazut::default();
+    let mut o = Vec::with_capacity(lista.len());
+    for c in lista {
+        if !matches!(c, Json::Obiect(_)) {
+            return Err(String::from("o conversație nu e obiect JSON"));
+        }
+        vz.conversatii += 1;
+        let mut cv = Conversatie {
+            id: String::from(sir(c, &f.id_conv)),
+            titlu: String::from(sir(c, &f.titlu)),
+            data: String::from(sir(c, &f.data_conv)),
+            ..Default::default()
+        };
+        if cv.id.is_empty() {
+            cv.id = alloc::format!("fara-id-{}", vz.conversatii);
+        }
+        let mesaje = match c.cheie(&f.mesaje) {
+            Some(Json::Lista(v)) => v.as_slice(),
+            Some(_) => return Err(String::from("câmpul mesajelor nu e listă")),
+            None => &[],
+        };
+        for (poz, m) in mesaje.iter().enumerate() {
+            vz.mesaje += 1;
+            let vorb = sir(m, &f.vorbitor);
+            let mut atas = 0usize;
+            for a in &f.atasari {
+                if let Some(Json::Lista(v)) = m.cheie(a) {
+                    atas += v.len();
+                }
+            }
+            vz.atasari += atas;
+            if vorb == f.om {
+                vz.mesaje_om += 1;
+                let (t, n_text, n_alt) = text_bucati(m, f, &mut vz);
+                cv.oameni.push(MesajOm {
+                    text: t,
+                    data: String::from(sir(m, &f.data_mesaj)),
+                    bucati_lasate: n_alt,
+                    atasari: atas,
+                    bucati_text: n_text,
+                });
+                cv.poz_oameni.push(poz);
+            } else if vorb == f.asistent {
+                vz.mesaje_asistent += 1;
+                let (t, _, _) = text_bucati(m, f, &mut vz);
+                cv.asistent.push((poz, String::from(sir(m, &f.data_mesaj)), t));
+            } else {
+                vz.mesaje_alt_vorbitor += 1;
+                cv.alti_vorbitori += 1;
+            }
+        }
+        o.push(cv);
+    }
+    Ok((o, vz))
+}
+
+// ------------------------------------------------------------------------------------------------ cuvintele
+
+/// „Pliat”: litere mici, fără diacriticele românești (ă â → a, î → i, ș ş → s, ț ţ → t). Doar pentru căutare.
+pub fn pliat(t: &str) -> String {
+    let mut s = String::with_capacity(t.len());
+    for c in t.chars() {
+        for l in c.to_lowercase() {
+            s.push(match l {
+                'ă' | 'â' => 'a',
+                'î' => 'i',
+                'ș' | 'ş' => 's',
+                'ț' | 'ţ' => 't',
+                x => x,
+            });
+        }
+    }
+    s
+}
+
+fn fara_punctuatie(w: &str) -> &str {
+    w.trim_matches(|c: char| !c.is_alphanumeric())
+}
+
+pub fn cuvinte(t: &str) -> usize {
+    t.split_whitespace().count()
+}
+
+/// `cheie` apare în `p` (deja pliat) la început de cuvânt (înainte nu e literă sau cifră).
+pub fn are_cheie(p: &str, cheie: &str) -> bool {
+    let mut de = 0;
+    while let Some(i) = p[de..].find(cheie) {
+        let k = de + i;
+        let inainte = p[..k].chars().next_back();
+        if inainte.map(|c| !c.is_alphanumeric()).unwrap_or(true) {
+            return true;
+        }
+        de = k + cheie.len();
+        if de >= p.len() {
+            break;
+        }
+    }
+    false
+}
+
+pub fn are_vreo_cheie(p: &str, chei: &[&str]) -> bool {
+    chei.iter().any(|c| are_cheie(p, c))
+}
+
+// ------------------------------------------------------------------------------------------------ R4: alegerea
+
+#[derive(Debug, Clone, Copy, PartialEq, Eq)]
+pub enum Alegere {
+    /// Titlul are un cuvânt din [`CHEI_PROIECT`].
+    Titlu,
+    /// Cel puțin [`MIN_MESAJE_CU_CHEIE`] mesaje ale omului au un cuvânt din [`CHEI_PROIECT`].
+    Cuvinte,
+    /// Titlul are un cuvânt din [`CHEI_AFARA_TITLU`].
+    AfaraTitlu,
+    /// Nu e despre proiectele alese.
+    Nealeasa,
+}
+
+impl Alegere {
+    pub fn nume(self) -> &'static str {
+        match self {
+            Alegere::Titlu => "ALEASA_TITLU",
+            Alegere::Cuvinte => "ALEASA_CUVINTE",
+            Alegere::AfaraTitlu => "AFARA_TITLU",
+            Alegere::Nealeasa => "NEALEASA",
+        }
+    }
+    pub fn aleasa(self) -> bool {
+        matches!(self, Alegere::Titlu | Alegere::Cuvinte)
+    }
+}
+
+pub fn alege(c: &Conversatie) -> Alegere {
+    let t = pliat(&c.titlu);
+    if are_vreo_cheie(&t, &CHEI_AFARA_TITLU) {
+        return Alegere::AfaraTitlu;
+    }
+    if are_vreo_cheie(&t, &CHEI_PROIECT) {
+        return Alegere::Titlu;
+    }
+    let n = c.oameni.iter().filter(|m| are_vreo_cheie(&pliat(&m.text), &CHEI_PROIECT)).count();
+    if n >= MIN_MESAJE_CU_CHEIE {
+        Alegere::Cuvinte
+    } else {
+        Alegere::Nealeasa
+    }
+}
+
+// ------------------------------------------------------------------------------------------------ R3: date private
+
+/// `P_CHEIE`: un cuvânt care pare cheie sau token (lung, cu litere și cifre), un bloc de cheie (`-----BEGIN`), ori un
+/// cuvânt din [`CHEI_PAROLA`].
+pub fn are_cheie_secreta(t: &str) -> bool {
+    if t.contains("-----BEGIN") {
+        return true;
+    }
+    for w in t.split_whitespace() {
+        let w = w.trim_matches(|c: char| matches!(c, '"' | '\'' | '`' | '(' | ')' | ',' | '.' | ';' | ':' | '„' | '”'));
+        if w.chars().count() >= CHEIE_LUNGIME
+            && w.chars().all(|c| c.is_ascii_alphanumeric() || matches!(c, '_' | '-' | '+' | '/' | '='))
+            && w.chars().any(|c| c.is_ascii_digit())
+            && w.chars().any(|c| c.is_ascii_alphabetic())
+        {
+            return true;
+        }
+    }
+    are_vreo_cheie(&pliat(t), &CHEI_PAROLA)
+}
+
+fn e_mac(w: &str) -> bool {
+    let p: Vec<&str> = w.split(|c| c == ':' || c == '-').collect();
+    p.len() == 6 && p.iter().all(|x| x.len() == 2 && x.bytes().all(|b| b.is_ascii_hexdigit()))
+}
+
+fn e_ipv6(w: &str) -> bool {
+    let p: Vec<&str> = w.split(':').collect();
+    p.len() >= 4
+        && p.iter().filter(|x| !x.is_empty()).count() >= 3
+        && p.iter().all(|x| x.len() <= 4 && x.bytes().all(|b| b.is_ascii_hexdigit()))
+        && p.iter().any(|x| x.bytes().any(|b| b.is_ascii_alphabetic()) || x.len() >= 3)
+}
+
+/// `P_RETEA`: adrese de internet (`http://`, `https://`, `www.`), adrese IP (v4 și v6), adrese MAC, `localhost`, nume de
+/// calculatoare din rețeaua de acasă (`.local`, `.lan`, `\\calculator\`).
+pub fn are_retea(t: &str) -> bool {
+    for w in t.split_whitespace() {
+        let m = pliat(w);
+        if m.contains("http://") || m.contains("https://") || m.contains("www.") || m.contains("localhost") {
+            return true;
+        }
+        if w.starts_with("\\\\") || m.contains("ssh://") || m.contains("ftp://") {
+            return true;
+        }
+        let x = fara_punctuatie(w);
+        let xm = pliat(x);
+        if e_mac(x) || e_ipv6(x) || xm.ends_with(".local") || xm.ends_with(".lan") {
+            return true;
+        }
+        // IPv4 cu port (`192.168.1.5:8080`)
+        let fara_port = x.split(':').next().unwrap_or(x);
+        let p: Vec<&str> = fara_port.split('.').collect();
+        if p.len() == 4 && p.iter().all(|y| !y.is_empty() && y.len() <= 3 && y.bytes().all(|b| b.is_ascii_digit())) {
+            return true;
+        }
+    }
+    false
+}
+
+/// `P_DATE`: e-mail, adresă IP, șir de 9+ cifre (telefon, CNP), IBAN, adresă de stradă cu număr (regulile din
+/// `primire_text::date_oameni`, ale noastre).
+pub fn are_date(t: &str) -> bool {
+    let mut s = String::from("\n");
+    s.push_str(t);
+    !primire_text::date_oameni(&s).is_empty()
+}
+
+fn are_cifra(w: &str) -> bool {
+    w.chars().any(|c| c.is_ascii_digit())
+}
+
+/// `P_BANI`: o sumă — un număr lângă o monedă din [`MONEDE`] (cel mult un cuvânt între ele), ori `€` / `$` lipit de cifre.
+pub fn are_bani(t: &str) -> bool {
+    let w: Vec<String> = t.split_whitespace().map(|x| pliat(x.trim_matches(|c: char| matches!(c, ',' | '.' | ';' | ':' | '(' | ')' | '!' | '?')))).collect();
+    for (i, x) in w.iter().enumerate() {
+        if (x.contains('€') || x.contains('$')) && are_cifra(x) {
+            return true;
+        }
+        if are_cifra(x) {
+            let de = i.saturating_sub(2);
+            let pana = (i + 3).min(w.len());
+            for (k, y) in w[de..pana].iter().enumerate() {
+                if de + k != i && MONEDE.contains(&y.as_str()) {
+                    return true;
+                }
+            }
+        }
+    }
+    false
+}
+
+fn e_serie_lipita(w: &str) -> bool {
+    // două litere mari + 6 cifre (seria unui act), ori numărul unei mașini (1–2 litere, 2–3 cifre, 3 litere)
+    let c: Vec<char> = w.chars().collect();
+    if c.len() == 8 && c[..2].iter().all(|x| x.is_ascii_uppercase()) && c[2..].iter().all(|x| x.is_ascii_digit()) {
+        return true;
+    }
+    let litere1 = c.iter().take_while(|x| x.is_ascii_uppercase()).count();
+    if (1..=2).contains(&litere1) {
+        let cifre = c[litere1..].iter().take_while(|x| x.is_ascii_digit()).count();
+        let rest = &c[litere1 + cifre..];
+        if (2..=3).contains(&cifre) && rest.len() == 3 && rest.iter().all(|x| x.is_ascii_uppercase()) {
+            return true;
+        }
+    }
+    false
+}
+
+/// `P_SERIE`: CNP, serii de acte, numere de mașină.
+pub fn are_serie(t: &str) -> bool {
+    let w: Vec<&str> = t.split_whitespace().collect();
+    for (i, x) in w.iter().enumerate() {
+        let x = fara_punctuatie(x);
+        if e_serie_lipita(x) {
+            return true;
+        }
+        // „B 123 ABC”
+        if i + 2 < w.len() {
+            let (a, b, c) = (x, fara_punctuatie(w[i + 1]), fara_punctuatie(w[i + 2]));
+            if (1..=2).contains(&a.len())
+                && a.bytes().all(|y| y.is_ascii_uppercase())
+                && (2..=3).contains(&b.len())
+                && b.bytes().all(|y| y.is_ascii_digit())
+                && c.len() == 3
+                && c.bytes().all(|y| y.is_ascii_uppercase())
+            {
+                return true;
+            }
+        }
+    }
+    let p = pliat(t);
+    let pw: Vec<&str> = p.split_whitespace().collect();
+    for (i, x) in pw.iter().enumerate() {
+        let x = fara_punctuatie(x);
+        if x == "cnp" {
+            return true;
+        }
+        for c in CHEI_SERIE {
+            if !c.contains(' ') && x == c && pw[i + 1..pw.len().min(i + 4)].iter().any(|y| are_cifra(y)) {
+                return true;
+            }
+        }
+    }
+    p.contains("numarul de inmatriculare")
+}
+
+fn cu_majuscula(w: &str) -> Option<&str> {
+    let s = w.trim_start_matches(|c: char| matches!(c, '(' | '„' | '"' | '«' | '\''));
+    let miez = s.trim_end_matches(|c: char| !c.is_alphanumeric());
+    let mut ch = miez.chars();
+    let p = ch.next()?;
+    if !p.is_uppercase() {
+        return None;
+    }
+    let rest: Vec<char> = ch.collect();
+    if rest.is_empty() || !rest.iter().all(|c| c.is_lowercase() || *c == '-') {
+        return None;
+    }
+    Some(miez)
+}
+
+/// `P_NUME`: (a) două cuvinte cu literă mare la rând, ca în `primire_text::nume_oameni` (al nostru), cu lista
+/// [`CUNOSCUTE`] + `lasate` drept cuvinte lăsate (o pereche trece dacă amândouă sunt pe listă); (b) un cuvânt cu literă
+/// mare imediat după un cuvânt din [`MARCATORI_NUME`] („lui Mihai”, „colegul Dan”), dacă nu e pe listă.
+pub fn are_nume(t: &str, lasate: &[String]) -> bool {
+    let mut lista: Vec<String> = CUNOSCUTE.iter().map(|x| String::from(*x)).collect();
+    lista.extend(lasate.iter().map(|x| pliat(x)));
+    let pe_lista = |w: &str| {
+        let p = pliat(w);
+        lista.iter().any(|x| *x == p)
+    };
+    // (a): `nume_oameni` compară cu litere mici, cu diacritice; îi dăm cuvintele pliate și pe cele cu diacritice
+    let mut lasate_a: Vec<String> = Vec::new();
+    for w in t.split_whitespace() {
+        if let Some(m) = cu_majuscula(w) {
+            if pe_lista(m) {
+                let mut l = String::new();
+                for c in m.chars() {
+                    for x in c.to_lowercase() {
+                        l.push(x);
+                    }
+                }
+                lasate_a.push(l);
+            }
+        }
+    }
+    let mut s = String::from("\n");
+    s.push_str(t);
+    if !primire_text::nume_oameni(&s, &lasate_a).is_empty() {
+        return true;
+    }
+    // (b)
+    let w: Vec<&str> = t.split_whitespace().collect();
+    for k in 1..w.len() {
+        let inainte = pliat(fara_punctuatie(w[k - 1]));
+        if MARCATORI_NUME.contains(&inainte.as_str()) && !w[k - 1].ends_with(|c: char| matches!(c, ',' | '.' | ':' | ';' | '!' | '?')) {
+            if let Some(m) = cu_majuscula(w[k]) {
+                if !pe_lista(m) {
+                    return true;
+                }
+            }
+        }
+    }
+    false
+}
+
+// ------------------------------------------------------------------------------------------------ R2: bucăți lipite
+
+fn incepe_cu_ora(r: &str) -> bool {
+    let b = r.trim_start().trim_start_matches('[').as_bytes();
+    // „12:34”, „2026-12-29”, „29.12.2026”
+    (b.len() >= 5 && b[0].is_ascii_digit() && b[1].is_ascii_digit() && b[2] == b':' && b[3].is_ascii_digit() && b[4].is_ascii_digit())
+        || (b.len() >= 10 && b[..4].iter().all(|c| c.is_ascii_digit()) && b[4] == b'-' && b[7] == b'-')
+        || (b.len() >= 10 && b[0].is_ascii_digit() && b[1].is_ascii_digit() && b[2] == b'.' && b[5] == b'.')
+}
+
+const INCEPUT_COD: [&str; 16] = [
+    "$ ", "PS ", ">>> ", "#include", "fn ", "def ", "import ", "let ", "const ", "pub ", "use ", "</", "<div", "class ",
+    "return ", "sudo ",
+];
+
+fn rand_de_cod(r: &str) -> bool {
+    let x = r.trim();
+    if x.is_empty() {
+        return false;
+    }
+    x.ends_with(';') || x.ends_with('{') || x == "}" || x.ends_with("};") || INCEPUT_COD.iter().any(|p| x.starts_with(p))
+}
+
+/// `D_COD`: un bloc ``` sau cel puțin [`RANDURI_COD`] rânduri care arată a cod.
+pub fn e_cod(t: &str) -> bool {
+    t.contains("```") || t.lines().filter(|r| rand_de_cod(r)).count() >= RANDURI_COD
+}
+
+/// `D_JURNAL`: un rând lung cu prea puține litere (căi, jurnale, sume, JSON), ori cel puțin [`RANDURI_CU_ORA`] rânduri
+/// care încep cu o oră sau o dată.
+pub fn e_jurnal(t: &str) -> bool {
+    for r in t.lines() {
+        if r.chars().count() >= RAND_LUNG {
+            let ne_spatii = r.chars().filter(|c| !c.is_whitespace()).count();
+            let litere = r.chars().filter(|c| c.is_alphabetic()).count();
+            if ne_spatii > 0 && litere * 100 < LITERE_LA_SUTA * ne_spatii {
+                return true;
+            }
+        }
+    }
+    t.lines().filter(|r| incepe_cu_ora(r)).count() >= RANDURI_CU_ORA
+}
+
+/// `D_LUNG`: un paragraf (între linii goale) cu peste [`MAX_CUVINTE_BUCATA`] cuvinte.
+pub fn e_bucata_lunga(t: &str) -> bool {
+    let mut n = 0usize;
+    for r in t.lines() {
+        if r.trim().is_empty() {
+            n = 0;
+            continue;
+        }
+        n += cuvinte(r);
+        if n > MAX_CUVINTE_BUCATA {
+            return true;
+        }
+    }
+    false
+}
+
+fn fnv(t: &str) -> u64 {
+    let mut h: u64 = 0xcbf29ce484222325;
+    for b in t.bytes() {
+        h ^= b as u64;
+        h = h.wrapping_mul(0x100000001b3);
+    }
+    h
+}
+
+/// Șindrilele de 8 cuvinte (pliate, fără punctuație la capete), ca amprente FNV-1a; sortate, fără dubluri.
+pub fn sindrile(t: &str) -> Vec<u64> {
+    let w: Vec<String> = t.split_whitespace().map(|x| pliat(fara_punctuatie(x))).filter(|x| !x.is_empty()).collect();
+    let mut o = Vec::new();
+    if w.len() >= 8 {
+        for i in 0..=w.len() - 8 {
+            o.push(fnv(&w[i..i + 8].join(" ")));
+        }
+    }
+    o.sort_unstable();
+    o.dedup();
+    o
+}
+
+/// Procentul (întreg, în jos) din `a` aflat în `b`.
+pub fn procent_in(a: &[u64], b: &BTreeSet<u64>) -> usize {
+    if a.is_empty() {
+        return 0;
+    }
+    a.iter().filter(|x| b.contains(x)).count() * 100 / a.len()
+}
+
+// ------------------------------------------------------------------------------------------------ R2: limba
+
+/// `LIMBA`: e română? (cuvintele de pe [`CUVINTE_RO`] cel puțin [`RO_LA_SUTA`] % și de [`RO_FATA_DE_EN`] ori mai multe
+/// decât cele de pe [`CUVINTE_EN`]).
+pub fn e_romana(t: &str) -> bool {
+    let (mut n, mut ro, mut en) = (0usize, 0usize, 0usize);
+    for w in t.split_whitespace() {
+        let p = pliat(fara_punctuatie(w));
+        if p.is_empty() {
+            continue;
+        }
+        n += 1;
+        if CUVINTE_RO.contains(&p.as_str()) {
+            ro += 1;
+        }
+        if CUVINTE_EN.contains(&p.as_str()) {
+            en += 1;
+        }
+    }
+    n > 0 && ro * 100 >= RO_LA_SUTA * n && ro >= RO_FATA_DE_EN * en
+}
+
+// ------------------------------------------------------------------------------------------------ judecata unui mesaj
+
+pub const MOTIVE: [&str; 17] = [
+    "FARA_TEXT", "P_CHEIE", "P_RETEA", "P_DATE", "P_BANI", "P_SERIE", "P_NUME", "S_FAMILIE", "S_FIRMA", "S_BANI", "D_COD",
+    "D_JURNAL", "D_LUNG", "D_COPIAT", "SCURT", "LIMBA", "DUBLURA",
+];
+
+/// Mesajele cu motivele acestea merg DEOPARTE (păstrate pe TUF, nefolosite), nu se aruncă.
+pub fn e_deoparte(m: &str) -> bool {
+    m.starts_with("D_")
+}
+
+/// Judecata unui mesaj (fără `DUBLURA` și `D_COPIAT`, care cer celelalte mesaje). `None` = se ia.
+pub fn judeca(t: &str, lasate: &[String]) -> Option<&'static str> {
+    if t.trim().is_empty() {
+        return Some("FARA_TEXT");
+    }
+    if are_cheie_secreta(t) {
+        return Some("P_CHEIE");
+    }
+    if are_retea(t) {
+        return Some("P_RETEA");
+    }
+    if are_date(t) {
+        return Some("P_DATE");
+    }
+    if are_bani(t) {
+        return Some("P_BANI");
+    }
+    if are_serie(t) {
+        return Some("P_SERIE");
+    }
+    if are_nume(t, lasate) {
+        return Some("P_NUME");
+    }
+    let p = pliat(t);
+    if are_vreo_cheie(&p, &CHEI_FAMILIE) {
+        return Some("S_FAMILIE");
+    }
+    if are_vreo_cheie(&p, &CHEI_FIRMA) {
+        return Some("S_FIRMA");
+    }
+    if are_vreo_cheie(&p, &CHEI_BANI) {
+        return Some("S_BANI");
+    }
+    if e_cod(t) {
+        return Some("D_COD");
+    }
+    if e_jurnal(t) {
+        return Some("D_JURNAL");
+    }
+    if e_bucata_lunga(t) {
+        return Some("D_LUNG");
+    }
+    None
+}
+
+/// După `D_COPIAT`: `SCURT`, `LIMBA`.
+pub fn judeca_dupa(t: &str) -> Option<&'static str> {
+    if cuvinte(t) < MIN_CUVINTE {
+        return Some("SCURT");
+    }
+    if !e_romana(t) {
+        return Some("LIMBA");
+    }
+    None
+}
+
+// ------------------------------------------------------------------------------------------------ amprentele
+
+pub fn sha_hex(t: &[u8]) -> String {
+    pachet_kronos::sha256::sha256_hex(t)
+}
+
+/// Id-ul unui mesaj: `chat-<12 hex din SHA-256 al id-ului conversației>-<numărul mesajului omului, 4 cifre>`.
+pub fn id_mesaj(id_conv: &str, k: usize) -> String {
+    let h = sha_hex(id_conv.as_bytes());
+    alloc::format!("chat-{}-{:04}", &h[..12], k + 1)
+}
+
+/// Id-ul scurt al conversației (pentru listă și raport): `c-<12 hex>`.
+pub fn id_conv_scurt(id_conv: &str) -> String {
+    let h = sha_hex(id_conv.as_bytes());
+    alloc::format!("c-{}", &h[..12])
+}
+
+/// V1: cheia unei conversații = primii 8 octeți ai SHA-256 al id-ului ei.
+pub fn cheie(id_conv: &str) -> u64 {
+    let d = pachet_kronos::sha256::sha256(id_conv.as_bytes());
+    let mut v = 0u64;
+    for b in &d[..8] {
+        v = (v << 8) | *b as u64;
+    }
+    v
+}
+
+pub fn la_validare(id_conv: &str) -> bool {
+    cheie(id_conv) % LA_ZECE == 0
+}
+
+// ------------------------------------------------------------------------------------------------ toată rularea
+
+/// Un mesaj judecat.
+#[derive(Debug, Clone)]
+pub struct Judecat {
+    pub conv: usize,
+    pub k: usize,
+    pub id: String,
+    /// Textul fără albul de la capete (R5: altceva nu se schimbă).
+    pub text: String,
+    /// `None` = luat.
+    pub motiv: Option<&'static str>,
+    /// `Some("V1_CHEIE" | "V2_LISTA" | "V3_APROPIAT" | "V4_MINIM")` = la validare.
+    pub validare: Option<&'static str>,
+}
+
+pub struct Rulare {
+    pub alegeri: Vec<Alegere>,
+    pub mesaje: Vec<Judecat>,
+}
+
+/// Toate regulile, pe toate conversațiile. `vechi` = lista de validare de până acum (rânduri `c-…` sau `chat-…`).
+pub fn ruleaza(conv: &[Conversatie], lasate: &[String], vechi: &[String]) -> Rulare {
+    let alegeri: Vec<Alegere> = conv.iter().map(alege).collect();
+    // Ordinea în timp a tuturor mesajelor (data, conversația, poziția), pentru `D_COPIAT`.
+    // 0 = asistent, 1 = om (la aceeași dată și poziție, asistentul e „înainte”: e mai prudent).
+    let mut timp: Vec<(String, usize, usize, u8, usize)> = Vec::new();
+    for (ci, c) in conv.iter().enumerate() {
+        for (ai, (poz, d, _)) in c.asistent.iter().enumerate() {
+            let d = if d.is_empty() { c.data.clone() } else { d.clone() };
+            timp.push((d, ci, *poz, 0, ai));
+        }
+        for (k, m) in c.oameni.iter().enumerate() {
+            let d = if m.data.is_empty() { c.data.clone() } else { m.data.clone() };
+            timp.push((d, ci, c.poz_oameni[k], 1, k));
+        }
+    }
+    // întâi data; la aceeași dată, aceeași conversație după poziție
+    timp.sort();
+    let mut copiat: Vec<Vec<bool>> = conv.iter().map(|c| alloc::vec![false; c.oameni.len()]).collect();
+    let mut vazute: BTreeSet<u64> = BTreeSet::new();
+    for (_, ci, _, fel, i) in &timp {
+        if *fel == 0 {
+            for s in sindrile(&conv[*ci].asistent[*i].2) {
+                vazute.insert(s);
+            }
+        } else if alegeri[*ci].aleasa() {
+            let s = sindrile(&conv[*ci].oameni[*i].text);
+            if procent_in(&s, &vazute) > PRAG_COPIAT {
+                copiat[*ci][*i] = true;
+            }
+        }
+    }
+    let mut mesaje = Vec::new();
+    let mut texte_luate: BTreeSet<String> = BTreeSet::new();
+    for (ci, c) in conv.iter().enumerate() {
+        if !alegeri[ci].aleasa() {
+            continue;
+        }
+        for (k, m) in c.oameni.iter().enumerate() {
+            let text = String::from(m.text.trim());
+            let mut motiv = judeca(&text, lasate);
+            if motiv.is_none() && copiat[ci][k] {
+                motiv = Some("D_COPIAT");
+            }
+            if motiv.is_none() {
+                motiv = judeca_dupa(&text);
+            }
+            if motiv.is_none() {
+                if texte_luate.contains(&text) {
+                    motiv = Some("DUBLURA");
+                } else {
+                    texte_luate.insert(text.clone());
+                }
+            }
+            mesaje.push(Judecat { conv: ci, k, id: id_mesaj(&c.id, k), text, motiv, validare: None });
+        }
+    }
+    // Validarea: V1 / V2 pe conversații întregi, V4 cel puțin una, V3 apropiații.
+    let mut conv_val: Vec<Option<&'static str>> = alloc::vec![None; conv.len()];
+    let mut cu_luate: Vec<usize> = Vec::new();
+    for (ci, c) in conv.iter().enumerate() {
+        if !mesaje.iter().any(|m| m.conv == ci && m.motiv.is_none()) {
+            continue;
+        }
+        cu_luate.push(ci);
+        let scurt = id_conv_scurt(&c.id);
+        if vechi.iter().any(|v| *v == scurt) {
+            conv_val[ci] = Some("V2_LISTA");
+        } else if la_validare(&c.id) {
+            conv_val[ci] = Some("V1_CHEIE");
+        }
+    }
+    if cu_luate.len() >= MIN_PENTRU_VALIDARE && cu_luate.iter().all(|ci| conv_val[*ci].is_none()) {
+        let mut best = cu_luate[0];
+        for ci in &cu_luate {
+            if cheie(&conv[*ci].id) < cheie(&conv[best].id) {
+                best = *ci;
+            }
+        }
+        conv_val[best] = Some("V4_MINIM");
+    }
+    for m in mesaje.iter_mut() {
+        if m.motiv.is_none() {
+            if let Some(v) = conv_val[m.conv] {
+                m.validare = Some(v);
+            } else if vechi.iter().any(|x| *x == m.id) {
+                m.validare = Some("V2_LISTA");
+            }
+        }
+    }
+    loop {
+        let mut multime: BTreeSet<u64> = BTreeSet::new();
+        for m in mesaje.iter().filter(|m| m.motiv.is_none() && m.validare.is_some()) {
+            for s in sindrile(&m.text) {
+                multime.insert(s);
+            }
+        }
+        let mut mutat = false;
+        for m in mesaje.iter_mut().filter(|m| m.motiv.is_none() && m.validare.is_none()) {
+            if procent_in(&sindrile(&m.text), &multime) > PRAG_APROPIAT {
+                m.validare = Some("V3_APROPIAT");
+                mutat = true;
+            }
+        }
+        if !mutat {
+            break;
+        }
+    }
+    Rulare { alegeri, mesaje }
+}
+
+/// Lista de validare nouă: cea veche + conversațiile (`c-…`) și mesajele mutate de V3 (`chat-…`); sortată, fără dubluri.
+pub fn lista_validare(conv: &[Conversatie], r: &Rulare, vechi: &[String]) -> Vec<String> {
+    let mut o: BTreeSet<String> = vechi.iter().cloned().collect();
+    for m in r.mesaje.iter().filter(|m| m.motiv.is_none()) {
+        match m.validare {
+            Some("V3_APROPIAT") => {
+                o.insert(m.id.clone());
+            }
+            Some(_) => {
+                o.insert(id_conv_scurt(&conv[m.conv].id));
+            }
+            None => {}
+        }
+    }
+    o.into_iter().collect()
+}
