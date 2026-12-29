@@ -1,1 +1,1 @@
-liber · terminat 2026-12-29 08:56 · următorul pas: Curtea UE la sume v2 → Î77 → gata; old.gov.md (licența); Î75 / Î76 după centru
+ocupat · început 2026-12-29 12:38 · sarcina: Curtea UE sumele v2 (fișa, manifestul, GATA) + licența CURIA recitită; old.gov.md (licența, robots, proba) · estimat gata: 14:30
