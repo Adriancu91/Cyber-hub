@@ -1,5 +1,5 @@
 # Stare: e25-revizie-motor (Echipa 25, temporară)
-**Actualizat:** 2026-12-29 03:05 (ora României) · sesiunea 62 (cloud, fără placă; OS `main` `01e3b0b8` / `e0e85ea4`, Cyber-GPU `842fcc5`, doar citire) · rămân până pe 5 ian 2027 (`echipa-25/INCHIDERE.md`)
+**Actualizat:** 2026-12-29 02:33 (ora României) · sesiunea 62 (cloud, fără placă; OS `main` `01e3b0b8` / `e0e85ea4`, Cyber-GPU `842fcc5`, doar citire) · rămân până pe 5 ian 2027 (`echipa-25/INCHIDERE.md`)
 
 ## Rundele 1–5 și toate notele centrului până la 28 dec 21:51 (C-216) inclusiv: gata. Sesiunea 62:
 - **NOU: `echipa-25/e25-revizie-motor/LN3B-842fcc5.md`** (predarea Cyber-GPU 543, R-4 pasul 3b, făcută la propunerea mea din `P662-76e9279.md` §4):

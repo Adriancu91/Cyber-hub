@@ -1,6 +1,6 @@
 # LN3B-842fcc5 — a doua citire a predării Cyber-GPU 543 (R-4 pasul 3b: LN-ul refăcut = LN-ul nopții) + candidatul OS `01e3b0b`
 
-Sesiunea 62 a `e25-revizie-motor`, 2026-12-29 02:30–03:10 (ora României), în cloud, fără placă. Doar citire de cod și rulări pe procesor (CALCUL / SIMULARE).
+Sesiunea 62 a `e25-revizie-motor`, 2026-12-29 02:26–02:33 (ora României), în cloud, fără placă. Doar citire de cod și rulări pe procesor (CALCUL / SIMULARE).
 Depozite citite: Cyber-GPU `g0-g2-fundatie` @ `842fcc5`; OS `main` @ `e0e85ea4` (candidatul `01e3b0b8`). Predicția, scrisă înainte: `PREDICTIE-LN3B-842fcc5.md`.
 
 ## Pe scurt
