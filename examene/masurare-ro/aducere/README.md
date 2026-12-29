@@ -11,6 +11,9 @@ Pentru măsurătoarea §9 (Kronos-ul nou față de GPT-Neo Romanian 125M, doar m
 | `construieste_a.py` | paginile → `proba_a.jsonl` + `proba_a.raport.json`, după `PROPUNERE_TEXT.md` §3 / §6 |
 | `REGULA_A.json` | cum se citește pagina (blocul-intervenție, vorbitorul, procedura, semnul limbii) — **NEFIXATĂ**: se completează după hartă |
 | `test_a.py` | 21 de teste, pe un site inventat pe 127.0.0.1 (`python -m unittest test_a`, ~11 s, doar biblioteca standard) |
+| `harta_a2.py` | **calea A′** (portalul de date al PE, 30 dec): `--descriere` → `HARTA_A2_DESCRIERE.json`; `--fise` → `HARTA_A2.json`; doar numere — pașii și regula în `../REGULA_A2.md` |
+| `CAI_A2.json` | căile pentru `--fise` — **NEFIXAT**: se completează doar din descriere, se fixează de centru |
+| `test_a2.py` | 19 teste, pe un portal inventat pe 127.0.0.1 (`python -m unittest test_a2`, ~8 s) |
 
 ## De ce în doi timpi (hartă, apoi aducere)
 Din cloud site-ul nu se citește (29 dec, 04:30: paginile răspund 200, dar conținutul nu ajunge; `robots.txt` nu s-a putut

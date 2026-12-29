@@ -53,3 +53,11 @@
     (portalul de date deschise, `DUPA_HARTA_A.md` §3) cere hotărârea centrului și „da”-ul lui Adrian pentru gazdă.
 17. **(29 dec) Licența portalului.** CC BY 4.0 e scrisă pentru datele portalului; dacă acoperă și textul stenogramei nu
     știu. Până citește biblioteca, temeiul pentru text rămâne avizul juridic al Parlamentului (doar măsurare, sursa numită).
+18. **(30 dec) Portalul PE e închis până pe 4 ian 2027** (503, M-86). Harta A′ se rulează cel mai devreme pe 4 ian; până
+    atunci §9 n-are text de probă. Nu ține pe loc antrenarea din 5 ian: textul trebuie fixat doar înaintea primei rulări
+    `bpo.py`. Nu se caută între timp altă gazdă sau o copie (`REGULA_A2.md` §2).
+19. **(30 dec) `cdep.ro` fără condiții scrise** (doar „Copyright © Camera Deputaților”, M-85) → C nu intră, ca B. Se poate
+    redeschide doar dacă biblioteca citește la sursă legea dreptului de autor (art. 9, textele oficiale) și spune că
+    stenogramele intră acolo; eu nu hotărăsc asta.
+20. **(30 dec) Traduceri în loc de original.** Portalul poate da toate intervențiile în română, traduse. Regula A′ cere ca
+    limba ținută să se vadă dintr-un câmp al datelor (`REGULA_A2.md` §4.4), nu din text; altfel A′ cade.

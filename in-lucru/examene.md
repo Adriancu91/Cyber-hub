@@ -1,1 +1,1 @@
-ocupat · început 2026-12-30 00:30 · sarcina: §9 calea A′ — programul hărții (doar numere) + regula, după citirile M-85/M-86 · estimat gata: 02:30
+liber · terminat 2026-12-30 00:40 · următorul pas: după 4 ian, HARTA_A2_DESCRIERE.json de pe TUF → completez CAI_A2.json; aștept REZUMAT plan-2 + plan-3; scurgerile pe amestecul nou (~3–4 ian)

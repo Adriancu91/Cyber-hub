@@ -1,0 +1,8 @@
+{
+ "fixat": false,
+ "nota": "NEFIXAT. Se completează DUPĂ timpul 1 (harta_a2.py --descriere, rulat pe TUF), doar cu căi și parametri care apar în HARTA_A2_DESCRIERE.json; programul refuză orice altceva. Se fixează de centru (fixat: true + suma descrierii). Valorile de mai jos sunt doar forma, nu ghicite.",
+ "descriere_sha256": null,
+ "cereri": [
+  {"cale": null, "parametri": {}, "accept": null}
+ ]
+}

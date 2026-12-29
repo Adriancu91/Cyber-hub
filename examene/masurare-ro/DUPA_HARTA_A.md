@@ -50,3 +50,7 @@ A′ (dacă vine „da” pentru gazdă și dacă dă text în original) → alt
 Pragul rămâne cel din §6: **≥ 200 de documente și ≥ 500.000 de octeți** după scoateri, data > 2024-04-07; nimic din regula
 §3 nu se schimbă. Dacă A′ și C ar intra amândouă, A′ e principala și C rezerva (nu se amestecă, ca să nu schimb verdictul
 după ce văd mărimile).
+
+## 6. După citirile de pe TUF (30 dec, 00:30)
+Portalul PE: 503, închis până pe 4 ian; `cdep.ro`: fără condiții scrise → C nu intră. Programul hărții A′ (doar numere) și
+regula de judecată, scrise înainte de orice număr: **`REGULA_A2.md`** (programul: `aducere/harta_a2.py`).
