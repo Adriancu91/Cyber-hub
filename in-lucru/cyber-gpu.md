@@ -1,1 +1,1 @@
-ocupat · început 2026-12-29 10:10 · sarcina: C-216 verdictul probei „fără acc” (FA-1…FA-5) + regula adusă la zi pentru reluarea cu --rata-pe-pas · estimat gata: 11:40
+liber · terminat 2026-12-29 11:05 (sesiunea 546) · următorul pas: coada goală (nr. 69 închis); reluarea „fără acc” cu --rata-pe-pas (FA′-0…FA′-5); proba-24 reluată după 1 MiB în OS (ZR-1…ZR-4); F7N după 5 ian; R4P / LP la probele lor
