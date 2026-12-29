@@ -68,3 +68,4 @@ Controlul: feliile 10, 30, 50, 70 (una din 20) citite a doua oară, de un citito
 - 2026-12-29 02:47 · DGT-TM v3: 6/6 sume = rețeta; tm3 1.779 acte / 4,51 mil. cuv. (în plajă), Rust = martor; CURIA 1.974/2.640 → posta/centru.md
 - 2026-12-29 04:39 · CURIA RO: 2.599/2.640 aduse, 41 × 404, 159,8 MB, deoparte → posta/centru.md
 - 2026-12-29 06:45 · C-217 (B) cântarul: D1 trece (martor −9,7 / −8,5), niciun raft adevărat bănuit; scurgeri 0; ELRC neadus (certificat expirat) → posta/centru.md
+- 2026-12-29 09:06 · CURIA v2: 1.520 păstrate, 11,80 mil. cuv., Rust = martor, în plajă → posta/centru.md

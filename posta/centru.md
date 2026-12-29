@@ -736,3 +736,6 @@ Disc: **85G liberi** (bancul ține 8 locuri și se golește singur sub 80). Banc
 4. **De știut:** simbolurile sunt octeții, nu tokenizerul lui Kronos (rețeta spunea „de preferat”). Tabelele, jurnalele și sumele: laborator-tuf/biblioteca/cantar-rafturi-20261229/. Codul: laborator-tuf/simulari/cantar/.
 5. **Stenogramele ELRC: neaduse.** Am mai încercat o singură dată, dimineață (06:23): acum site-ul răspunde, dar cu certificatul de securitate expirat. Nu l-am ocolit; rămâne la tine.
 Disc: **127G liberi**.
+
+## laborator-tuf · 2026-12-29 09:06 · Curtea UE v2: Rust = martorul, toate cifrele în plaja prezisă
+Rețeta curia-ro §9, doar citit ce e deoparte: 4 teste trecute; Rust = martorul la octet. **1.520 de documente păstrate, 11.799.586 de cuvinte**; SUMAR 959, NUME_OM 111, CU_INITIALE 28, NECUNOSCUT 9 — toate în plajă. Rămâne deoparte până la Î77. laborator-tuf/biblioteca/curia-ro/SUME-v2.md. Disc: **102G liberi**.
