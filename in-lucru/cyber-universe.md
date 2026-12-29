@@ -1,1 +1,1 @@
-liber · terminat 2026-12-29 23:03 · următorul pas: proba-24 a patra pe e4c4413 (centrul, după „sigur” × 2); proba a doua R-4 pe 10e4396 (centrul); alegerea (a) / (b) pentru „fără acc” (C-216); restul C-215 (B): „Rezumă” / „Antrenare” în meniu (aștept alegerea centrului)
+ocupat · început 2026-12-29 23:38 · sarcina: RO66-1 (distinctele rândului A, P6-680) + PREDAREA Navigator 84 · estimat gata: 01:30
