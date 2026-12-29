@@ -1,0 +1,72 @@
+# Rețeta „politicile, îndrumările și paginile de ajutor ale Wikipediei RO” (catalog 2.10) — v0, sesiunea `biblioteca`, 29 dec 2026
+
+Raftul: **`wikipedia-ro-proiect`** (text explicativ despre cum se scrie o enciclopedie: surse, neutralitate, titluri,
+note, conflict de interese, purtarea între editori). Fișa cu proba: `rafturi/wikipedia-ro-proiect.md`.
+Felul de text: (a) explicație; limba: română. **Nicio descărcare nouă:** arhiva e deja pe TUF.
+
+## 1. Sursa și licența
+- Arhiva de pe TUF: `rowiki-20261201-pages-articles.xml.bz2`, 796.568.860 o., SHA-256 `94929cf0…5291a2` (din
+  `echipa-25/e25-pachete/RULARE-TUF.md`, aceeași arhivă ca `wiki_nou`). Ea are și paginile proiectului (spațiile 4 și 12).
+- Licența: CC BY-SA 4.0 + GFDL, ca la 2.1 (`dumps.wikimedia.org/legal.html`, citită 24 dec). Atribuirea:
+  „contribuitorii Wikipediei în limba română”, `ro.wikipedia.org`; aceeași licență mai departe.
+- Câte pagini sunt (MĂSURAT azi pe indexul copiei `rowiki-20261201-pages-articles-multistream-index.txt.bz2`,
+  16.200.837 o., SHA-1 `be750a02…e3e1f9f9` = cel din `dumpstatus.json`; titlurile, fără text): **22.982 „Wikipedia:”**
+  și **108 „Ajutor:”** (cu redirecționările). Din cele 22.982, 17.080 sunt „Pagini de șters/…” (cu ș și cu ş).
+
+## 2. Regulile (scrise înainte de probă; aceleași la fiecare rulare) — unealta `unelte/proiect_wiki` 0.1.0
+Primul motiv câștigă. Pagina scoasă nu lasă nimic în urmă (doar id-ul și motivul, în `afara.tsv`, pe TUF).
+- **PW0** doar spațiile 4 („Wikipedia:”) și 12 („Ajutor:”); redirecționările afară.
+- **PW1 `TITLU`**: afară paginile ale căror titluri încep cu una din cele 36 de vorbe din `TITLURI_AFARA` (discuțiile de
+  ștergere și de recuperare — centrul 28 dec 19:26 p. 5: NU acum —, voturi, candidaturi, cereri, reclamații, arbitraj,
+  concursuri, întâlniri, comunicate, căsuțe de utilizator, Cafeneaua și Oracolul, luate deja) și orice „/Arhivă…”.
+- **PW2 `SEMNATA`**: pagina întreagă afară dacă wikitext-ul are **orice** urmă de om anume: legătură spre o pagină de
+  utilizator (Utilizator:, User:, Discuție Utilizator:, User talk:) sau spre contribuțiile cuiva, șabloanele de chemare
+  (`{{u}}`, `{{ping}}`, `{{re}}`, `{{nesemnat}}` …), ora unei semnături („12:34 (EET)”). Mai strict decât la discuții:
+  aici nu înlocuim nume, scoatem pagina (Î2 p. 2, CLAUDE.md p. 2).
+- **PW3**: afară paginile inactive (`{{Pagină învechită}}`, categoria „Pagini învechite” → `INVECHIT`; punctul 4: o regulă
+  veche, depășită, nu se învață ca regulă de azi), propunerile neadoptate (`{{Propunere}}` → `PROPUNERE`), glumele
+  (`{{Umor}}`, „Umor Wikipedia” → `UMOR`).
+- **PW4 `FARA_MARCAJ`** (doar spațiul 4): rămân numai paginile cu semnul comunității pus pe ele — șabloanele
+  `{{Politica Wikipedia}}` / `{{Policy}}` → politică, `{{Îndrumare}}` / `{{Guideline}}` → îndrumare, `{{Eseu}}` /
+  `{{Eseu ghid}}` → eseu, `{{Supliment}}` → supliment, sau categoriile puse de mână „Politica oficială Wikipedia”,
+  „Îndrumări Wikipedia”, „Îndrumări de stil Wikipedia”, „Wikipedia:Eseuri”, „Wikipedia:Eseuri ghid”, „Suplimente politici
+  și îndrumări Wikipedia”, „Ajutor Wikipedia”, „Wikipedia cum-se-face” (→ ajutor). Numele din șabloanele aflate în arhivă
+  (`Format:…`, citite azi). Paginile „Ajutor:” intră toate la pasul acesta. Criteriul e un semn pus de oameni, nu gustul meu
+  (CLAUDE.md, „Ales”); arunc peste jumătate din spațiu, dar partea aruncată e mai ales discuții și liste (punctul 6: întreb).
+- **PW5 curățarea**: desfacerea plină `pachet_kronos::plin` (cea de la `wiki_nou`, formulele `[…]`, codul cum e azi),
+  apoi `curatare::normalizeaza` (ș/ț cu virgulă, rânduri); se scot rândurile care sunt doar comenzi rapide (`WP:PDVN`) și
+  rândurile cu `[…]` sub 4 cuvinte.
+- **PW6 `CONTACT`** (e-mail sau telefon în text), **PW7 `ALTA_LIMBA`** (mai multe cuvinte mărunte englezești decât
+  românești), **PW8 `GAURI`** (≥ 5 `[…]`) și **`SCURT`** (sub 80 de cuvinte), **PW9 `DUBLURA`** (text identic).
+- **Fără tăietura „după 2022”** (cea de la Î17 era pentru cele trei proiecte mici): arhiva nu are data reviziei în
+  `pachet_kronos::xml_wiki`, iar articolele aceleiași arhive (`wiki_nou`) n-au avut-o. **Întreb centrul** (Î80).
+- Nimic rescris: nicio îndreptare de mână în v0.
+
+## 3. Cum am făcut regulile (cinstit)
+Am citit întâi o **explorare** de 150 de titluri luate la întâmplare (sămânța 20261229) din cele 1.615 „Wikipedia:” fără
+„/” și 108 „Ajutor:”: 96 de redirecționări; din 54 de pagini, regulile de mai sus păstrează 20 (18.689 de cuvinte).
+De acolo am luat numele șabloanelor și ale categoriilor. **Proba (§5) e pe alte pagini**, alese după ce regulile au fost
+scrise și urcate în hub.
+
+## 4. Rularea pe TUF (Laboratorul, prioritate mică; ~10–20 min, memorie < 200 MB SOCOTIT)
+```
+cd biblioteca/unelte/proiect_wiki && cargo build --release && cargo test --release
+target/release/proiect_wiki ~/laborator-sim/wiki-nou/rowiki-20261201-pages-articles.xml.bz2 \
+  --iesire ~/biblioteca-kronos/wikipedia-ro-proiect/20261201
+```
+Ieșirea (pe TUF, deoparte): `pagini.jsonl`, `afara.tsv`, `numaratori.json`. **În hub doar** `numaratori.json`, în
+`laborator-tuf/biblioteca/wikipedia-ro-proiect/` (are `intrare_sha256` = suma arhivei: trebuie `94929cf0…5291a2`).
+
+## 5. Proba (înainte de orice `PREDARE → kronos`)
+- Cadrul: titlurile din index care trec PW1 (2.871, din care 1.404 subpagini), fără cele 150 ale explorării. Sămânța
+  **20261230**: 400 de titluri; aduc din copia multistream doar fluxurile lor (cereri pe bucăți, câțiva zeci de MB,
+  în afara hub-ului, șterse la sfârșit), rulez unealta, iar din paginile păstrate citesc **30** luate cu sămânța
+  **20261231** (toate, dacă sunt mai puține de 40), după `CITITOR.md`.
+- Numărătoarea: curate / cu resturi / altă limbă / `MASINA` (bănuială de text generat sau tradus automat) / dubluri /
+  învechite / **un nume de om anume** (trebuie 0). Sub 27 / 30 curate → regula se îndreaptă și proba se repetă pe altele.
+
+## 6. Predicția (scrisă înainte de probă și de rularea pe TUF; regula de judecată nu se schimbă după cifre)
+- **P1** pe toată arhiva: rămân **200–450 de pagini**, **0,15–0,5 mil. de cuvinte** (SOCOTIT: ~13 % din cadrul de sus
+  păstrat la explorare × ~900 de cuvinte; subpaginile adaugă puțin). Sub 0,15 sau peste 0,8 mil. = predicție ratată.
+- **P2** motivul cel mai des, după redirecționări: `TITLU` (paginile de ștergere), apoi `FARA_MARCAJ`.
+- **P3** proba: ≥ 27 / 30 curate, 0 nume de oameni.

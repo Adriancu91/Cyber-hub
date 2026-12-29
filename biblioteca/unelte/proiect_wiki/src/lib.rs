@@ -1,0 +1,394 @@
+//! `proiect_wiki`: paginile de **politici, îndrumări, eseuri, suplimente și ajutor** ale Wikipediei în română (spațiile
+//! „Wikipedia:” = 4 și „Ajutor:” = 12) din arhiva `rowiki-…-pages-articles`, după regulile PW0–PW9 scrise în
+//! `biblioteca/retete/wikipedia-ro-proiect/RETETA.md` (sesiunea `biblioteca`, 29 dec 2026), aceleași la fiecare rulare.
+//! Programul **nu scrie niciun cuvânt nou**: alege pagini, scoate rânduri, pune ș/ț cu virgulă în locul celor cu sedilă
+//! (`pachet_kronos::curatare::normalizeaza`). Desfacerea wikitext-ului e a lui `pachet_kronos::plin` (nu o schimbăm).
+//!
+//! Ordinea (primul motiv câștigă):
+//! - PW0 `SPATIU` (alt spațiu decât 4 / 12), `REDIRECT`;
+//! - PW1 `TITLU` (paginile de discuții, de vot, de cereri, arhivele: lista [`TITLURI_AFARA`]);
+//! - PW2 `SEMNATA` (orice urmă de semnătură sau de nume de utilizator în wikitext: [`semnata`]) — pagina întreagă afară;
+//! - PW3 `INVECHIT` / `PROPUNERE` / `UMOR` (șabloanele și categoriile din [`AFARA_SABLOANE`], [`AFARA_CATEGORII`]);
+//! - PW4 `FARA_MARCAJ` (în spațiul 4, pagina nu are niciun semn de politică / îndrumare / eseu / supliment / ajutor);
+//! - PW5 curățarea rândurilor ([`curata`]);
+//! - PW6 `CONTACT` (adresă de e-mail sau șir de telefon în textul rămas);
+//! - PW7 `ALTA_LIMBA` (mai multe cuvinte mărunte englezești decât românești);
+//! - PW8 `GAURI` (5 sau mai multe `[…]` rămase), `SCURT` (sub [`MIN_CUVINTE`] cuvinte);
+//! - PW9 `DUBLURA` (același text ca o pagină de dinainte; o hotărăște programul).
+#![no_std]
+extern crate alloc;
+use alloc::collections::BTreeMap;
+use alloc::string::String;
+use alloc::vec::Vec;
+
+pub type Numar = BTreeMap<&'static str, u64>;
+
+fn adauga(n: &mut Numar, k: &'static str, c: u64) {
+    *n.entry(k).or_insert(0) += c;
+}
+
+/// Felul paginii păstrate (după semnul ei).
+#[derive(Clone, Copy, PartialEq, Eq, Debug)]
+pub enum Fel {
+    Politica,
+    Indrumare,
+    Eseu,
+    Supliment,
+    Ajutor,
+}
+
+impl Fel {
+    pub fn nume(self) -> &'static str {
+        match self {
+            Fel::Politica => "politica",
+            Fel::Indrumare => "indrumare",
+            Fel::Eseu => "eseu",
+            Fel::Supliment => "supliment",
+            Fel::Ajutor => "ajutor",
+        }
+    }
+}
+
+/// PW1: începuturile de titlu (după „Wikipedia:”) care se scot: discuții, voturi, cereri, candidaturi, jurnale, arhive
+/// de discuții (oameni care semnează), plus Cafeneaua și Oracolul (luate deja pe raftul discuțiilor).
+pub const TITLURI_AFARA: &[&str] = &[
+    "Pagini de șters", "Pagini de recuperat", "Cafenea", "Oracol", "Candidați", "Candidaturi", "Propuneri",
+    "Reevaluări", "Reevaluare", "Nominalizări", "Afișierul", "Cereri", "Sondaj", "Destituiri", "Reclamații",
+    "Checkuser", "Schimbarea numelui de utilizator", "Welcome log", "Raport", "Vot", "Alegeri", "Arbitraj",
+    "Mediere", "Sfatul Bătrânilor", "Concurs", "Pariu", "Întâlniri", "Comunicate de presă", "Căsuțe de utilizator",
+    "Administratori", "Birocrați", "Roboți/Cereri", "Bot/Cereri", "Vandalism", "Unde întreb", "Ajutor nou-venit",
+];
+
+/// PW3: șabloanele care scot pagina (inactivă, propunere neadoptată, glumă).
+pub const AFARA_SABLOANE: &[(&str, &str)] = &[
+    ("Pagină învechită", "INVECHIT"), ("Historical", "INVECHIT"), ("Inactiv", "INVECHIT"),
+    ("Propunere", "PROPUNERE"), ("Proposed", "PROPUNERE"), ("Umor", "UMOR"), ("Humor", "UMOR"),
+];
+/// PW3: categoriile care scot pagina.
+pub const AFARA_CATEGORII: &[(&str, &str)] = &[
+    ("Pagini învechite", "INVECHIT"), ("Propuneri Wikipedia", "PROPUNERE"),
+    ("Propuneri pentru îndrumări Wikipedia", "PROPUNERE"), ("Propuneri pentru politici Wikipedia", "PROPUNERE"),
+    ("Umor Wikipedia", "UMOR"),
+];
+
+/// PW4: semnele unei pagini păstrate — șabloanele (numele de la `{{`) și categoriile puse de mână, cu felul lor.
+/// Numele șabloanelor sunt cele din arhivă (`Format:Politica Wikipedia`, `Format:Îndrumare`, `Format:Eseu`,
+/// `Format:Eseu ghid`, `Format:Supliment`) și redirecționările lor găsite în arhivă (`Policy`, `Guideline`).
+pub const SEMNE_SABLOANE: &[(&str, Fel)] = &[
+    ("Politica Wikipedia", Fel::Politica), ("Policy", Fel::Politica),
+    ("Îndrumare", Fel::Indrumare), ("Guideline", Fel::Indrumare),
+    ("Eseu", Fel::Eseu), ("Eseu ghid", Fel::Eseu), ("Supliment", Fel::Supliment),
+];
+pub const SEMNE_CATEGORII: &[(&str, Fel)] = &[
+    ("Politica oficială Wikipedia", Fel::Politica), ("Îndrumări Wikipedia", Fel::Indrumare),
+    ("Îndrumări de stil Wikipedia", Fel::Indrumare), ("Wikipedia:Eseuri", Fel::Eseu),
+    ("Wikipedia:Eseuri ghid", Fel::Eseu), ("Suplimente politici și îndrumări Wikipedia", Fel::Supliment),
+    ("Ajutor Wikipedia", Fel::Ajutor), ("Wikipedia cum-se-face", Fel::Ajutor),
+];
+
+/// PW8: cel mai mic număr de cuvinte al unei pagini păstrate.
+pub const MIN_CUVINTE: usize = 80;
+
+/// Numele unui șablon sau al unei categorii, adus la o formă de comparat: `_` → spațiu, spațiile strânse, prima literă
+/// mică, ș/ț cu virgulă.
+pub fn forma(s: &str) -> String {
+    let mut o = String::new();
+    let mut sp = false;
+    for c in s.trim().chars() {
+        let c = match c {
+            '_' => ' ',
+            'ş' => 'ș',
+            'ţ' => 'ț',
+            'Ş' => 'Ș',
+            'Ţ' => 'Ț',
+            x => x,
+        };
+        if c == ' ' {
+            sp = true;
+            continue;
+        }
+        if sp && !o.is_empty() {
+            o.push(' ');
+        }
+        sp = false;
+        if o.is_empty() {
+            for l in c.to_lowercase() {
+                o.push(l);
+            }
+        } else {
+            o.push(c);
+        }
+    }
+    o
+}
+
+/// Numele șabloanelor folosite în wikitext (`{{Nume|…}}`, `{{Format:Nume}}`), fără cele care încep cu `#` sau `{`.
+pub fn sabloane(w: &str) -> Vec<String> {
+    let mut v = Vec::new();
+    let b = w.as_bytes();
+    let mut i = 0;
+    while i + 1 < b.len() {
+        if b[i] == b'{' && b[i + 1] == b'{' {
+            let mut j = i + 2;
+            while j < b.len() && b[j] == b'{' {
+                j += 1;
+            }
+            let st = j;
+            while j < b.len() && !matches!(b[j], b'|' | b'}' | b'\n' | b'{') {
+                j += 1;
+            }
+            if let Some(n) = w.get(st..j) {
+                let n = n.trim();
+                let n = n.strip_prefix("Format:").or_else(|| n.strip_prefix("Template:")).unwrap_or(n);
+                if !n.is_empty() && !n.starts_with('#') {
+                    v.push(forma(n));
+                }
+            }
+            i = j;
+        } else {
+            i += 1;
+        }
+    }
+    v
+}
+
+/// Categoriile puse în wikitext (`[[Categorie:Nume|cheie]]`, `[[Category:Nume]]`).
+pub fn categorii(w: &str) -> Vec<String> {
+    let mut v = Vec::new();
+    for pre in ["[[Categorie:", "[[Category:", "[[categorie:", "[[category:"] {
+        let mut r = w;
+        while let Some(k) = r.find(pre) {
+            r = &r[k + pre.len()..];
+            let f = r.find(|c| c == '|' || c == ']' || c == '\n').unwrap_or(r.len());
+            v.push(forma(&r[..f]));
+        }
+    }
+    v
+}
+
+fn are(lista: &[String], nume: &str) -> bool {
+    let f = forma(nume);
+    lista.iter().any(|x| *x == f)
+}
+
+/// PW2: orice urmă de semnătură sau de nume de utilizator: legătură spre o pagină de utilizator sau spre contribuțiile
+/// cuiva, șabloanele de chemare a unui utilizator, ora unei semnături („12:34 (EET)”).
+pub fn semnata(w: &str) -> bool {
+    const LEG: &[&str] = &[
+        "utilizator:", "utilizatoare:", "user:", "discuție utilizator:", "discuţie utilizator:", "user talk:",
+        "discuție utilizatoare:", "special:contribuții/", "special:contribuţii/", "special:contributions/",
+    ];
+    let mic = w.to_lowercase();
+    let mut r = mic.as_str();
+    while let Some(k) = r.find("[[") {
+        r = &r[k + 2..];
+        let t = r.trim_start_matches(|c| c == ':' || c == ' ');
+        if LEG.iter().any(|p| t.starts_with(p)) {
+            return true;
+        }
+    }
+    let sab = sabloane(w);
+    const CHEMARI: &[&str] = &["u", "ping", "re", "reply to", "utilizator", "user", "nesemnat", "unsigned", "semnătură"];
+    if CHEMARI.iter().any(|c| are(&sab, c)) {
+        return true;
+    }
+    for z in [" (EET)", " (EEST)", " (UTC)", " (CET)", " (CEST)"] {
+        let mut r = w;
+        while let Some(k) = r.find(z) {
+            let ina = &r.as_bytes()[..k];
+            let n = ina.len();
+            if n >= 5 && ina[n - 3] == b':' && ina[n - 1].is_ascii_digit() && ina[n - 2].is_ascii_digit()
+                && ina[n - 4].is_ascii_digit()
+            {
+                return true;
+            }
+            r = &r[k + z.len()..];
+        }
+    }
+    false
+}
+
+/// PW0–PW4 pe wikitext: felul paginii sau motivul scoaterii.
+pub fn judeca_wikitext(titlu: &str, ns: &str, redirect: bool, w: &str) -> Result<Fel, &'static str> {
+    if ns != "4" && ns != "12" {
+        return Err("SPATIU");
+    }
+    if redirect || w.trim_start().to_lowercase().starts_with("#redirect") {
+        return Err("REDIRECT");
+    }
+    if ns == "4" {
+        let r = titlu.strip_prefix("Wikipedia:").unwrap_or(titlu);
+        let r = forma(r);
+        if TITLURI_AFARA.iter().any(|p| r.starts_with(forma(p).as_str())) {
+            return Err("TITLU");
+        }
+    }
+    if titlu.contains("/Arhiv") || titlu.contains("/arhiv") {
+        return Err("TITLU");
+    }
+    if semnata(w) {
+        return Err("SEMNATA");
+    }
+    let sab = sabloane(w);
+    let cat = categorii(w);
+    for (n, m) in AFARA_SABLOANE {
+        if are(&sab, n) {
+            return Err(m);
+        }
+    }
+    for (n, m) in AFARA_CATEGORII {
+        if are(&cat, n) {
+            return Err(m);
+        }
+    }
+    if ns == "12" {
+        return Ok(Fel::Ajutor);
+    }
+    for (n, f) in SEMNE_SABLOANE {
+        if are(&sab, n) {
+            return Ok(*f);
+        }
+    }
+    for (n, f) in SEMNE_CATEGORII {
+        if are(&cat, n) {
+            return Ok(*f);
+        }
+    }
+    Err("FARA_MARCAJ")
+}
+
+fn cuvinte(s: &str) -> usize {
+    s.split_whitespace().filter(|w| w.chars().any(|c| c.is_alphabetic())).count()
+}
+
+/// O „comandă rapidă” (`WP:NPOV`, `WP:PDVN`, `AJ:X`): un cuvânt cu două-trei litere mari, `:` și litere mari / cifre.
+fn scurtatura(w: &str) -> bool {
+    let w = w.trim_matches(|c: char| c == ',' || c == ';' || c == '.' || c == '(' || c == ')');
+    match w.split_once(':') {
+        Some((a, b)) => {
+            matches!(a, "WP" | "W" | "AJ" | "H" | "Wikipedia" | "Ajutor" | "WT" | "MOS")
+                && !b.is_empty()
+                && b.chars().all(|c| c.is_uppercase() || c.is_ascii_digit() || c == '-' || c == '/' || c == '#')
+        }
+        None => false,
+    }
+}
+
+/// PW5: curățarea rândurilor textului desfăcut (după `normalizeaza`): scoate rândurile care sunt doar comenzi rapide,
+/// rândurile cu `[…]` și sub 4 cuvinte, rândurile casetelor de sus („Această pagină este…” ale șabloanelor rămase în
+/// text), rândurile goale de la capete. Întoarce textul și numărătorile pe regulă.
+pub fn curata(t: &str, n: &mut Numar) -> String {
+    let mut o: Vec<&str> = Vec::new();
+    for r in t.split('\n') {
+        let rr = r.trim();
+        if rr.is_empty() {
+            if !o.is_empty() && !o.last().map(|x| x.is_empty()).unwrap_or(true) {
+                o.push("");
+            }
+            continue;
+        }
+        let ws: Vec<&str> = rr.split_whitespace().collect();
+        if ws.iter().all(|w| scurtatura(w) || *w == "Scurtătură:" || *w == "Scurtături:" || *w == "Prescurtare:"
+            || *w == "Prescurtări:" || *w == "Comandă" || *w == "rapidă:" || *w == "Comenzi" || *w == "rapide:")
+        {
+            adauga(n, "rand_scurtaturi", 1);
+            continue;
+        }
+        if rr.contains("[…]") && cuvinte(rr) < 4 {
+            adauga(n, "rand_gaura", 1);
+            continue;
+        }
+        o.push(rr);
+    }
+    while o.last().map(|x| x.is_empty()).unwrap_or(false) {
+        o.pop();
+    }
+    let mut s = String::new();
+    for (i, r) in o.iter().enumerate() {
+        if i > 0 {
+            s.push('\n');
+        }
+        s.push_str(r);
+    }
+    s
+}
+
+fn contact(t: &str) -> bool {
+    // e-mail: litere@litere.litere
+    for (k, _) in t.match_indices('@') {
+        let a = t[..k].chars().rev().take_while(|c| c.is_alphanumeric() || *c == '.' || *c == '_' || *c == '-').count();
+        let d = &t[k + 1..];
+        let b: String = d.chars().take_while(|c| c.is_alphanumeric() || *c == '.' || *c == '-').collect();
+        if a > 0 && b.contains('.') && !b.ends_with('.') {
+            return true;
+        }
+    }
+    // telefon: 9 sau mai multe cifre, cu cel mult un semn (spațiu . - /) între ele, sau +40 / 07 urmat de cifre
+    let v: Vec<char> = t.chars().collect();
+    let mut i = 0;
+    while i < v.len() {
+        if v[i].is_ascii_digit() || (v[i] == '+' && v.get(i + 1).map(|c| c.is_ascii_digit()).unwrap_or(false)) {
+            let mut j = i;
+            let mut cif = 0;
+            let mut sep = 0;
+            while j < v.len() {
+                if v[j].is_ascii_digit() {
+                    cif += 1;
+                    sep = 0;
+                } else if (v[j] == ' ' || v[j] == '.' || v[j] == '-' || v[j] == '/') && sep == 0 && cif > 0 {
+                    sep = 1;
+                } else if v[j] == '+' && j == i {
+                } else {
+                    break;
+                }
+                j += 1;
+            }
+            let bucata: String = v[i..j].iter().collect();
+            let are_sep = bucata.trim().contains(|c| c == ' ' || c == '-' || c == '/');
+            if cif >= 9 && (are_sep || bucata.starts_with("+4") || bucata.starts_with("07")) {
+                return true;
+            }
+            i = j.max(i + 1);
+        } else {
+            i += 1;
+        }
+    }
+    false
+}
+
+const EN: &[&str] = &["the", "of", "and", "to", "is", "in", "that", "for", "with", "this", "you", "are", "be", "it", "not", "on", "as", "or"];
+const RO: &[&str] = &["și", "de", "la", "în", "că", "pe", "cu", "nu", "este", "sau", "un", "o", "se", "care", "din", "pentru", "mai", "sunt"];
+
+/// PW6–PW8 pe textul curățat.
+pub fn judeca_text(t: &str) -> Result<(), &'static str> {
+    if contact(t) {
+        return Err("CONTACT");
+    }
+    let (mut en, mut ro) = (0usize, 0usize);
+    for w in t.split(|c: char| !c.is_alphabetic()) {
+        if w.is_empty() {
+            continue;
+        }
+        let m = w.to_lowercase();
+        if EN.contains(&m.as_str()) {
+            en += 1;
+        }
+        if RO.contains(&m.as_str()) {
+            ro += 1;
+        }
+    }
+    if en > ro {
+        return Err("ALTA_LIMBA");
+    }
+    if t.matches("[…]").count() >= 5 {
+        return Err("GAURI");
+    }
+    if cuvinte(t) < MIN_CUVINTE {
+        return Err("SCURT");
+    }
+    Ok(())
+}
+
+pub fn numar_cuvinte(t: &str) -> usize {
+    cuvinte(t)
+}

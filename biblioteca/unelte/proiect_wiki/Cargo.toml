@@ -1,0 +1,17 @@
+[package]
+name = "proiect_wiki"
+version = "0.1.0"
+edition = "2021"
+description = "Paginile de politici, indrumari, eseuri si ajutor ale Wikipediei RO (spatiile 4 si 12) din arhiva rowiki, dupa regulile PW0-PW9 scrise inainte; fara pagini semnate; in hub doar numerele"
+license = "MIT"
+publish = false
+
+[lib]
+path = "src/lib.rs"
+
+[[bin]]
+name = "proiect_wiki"
+path = "src/bin/proiect_wiki.rs"
+
+[dependencies]
+pachet_kronos = { path = "../../../echipa-25/e25-pachete/pachet_kronos" }
