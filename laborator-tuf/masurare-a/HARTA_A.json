@@ -1,0 +1,85 @@
+{
+ "sursa": "A — stenogramele Parlamentului European, legislatura 10, pagina în română",
+ "gazda": "europarl.europa.eu",
+ "data_rularii": "2026-12-29T10:48:15Z",
+ "program": "aduce_a.py 0.1",
+ "agent": "Kronos-examene-masurare-A/0.1 (stenograme, aducere unica, doar masurare; fara antrenare)",
+ "robots": {
+  "cod": 200,
+  "octeti": 1778,
+  "sha256": "831eb4158c90e9a23e17224fc3aa12a71fc4559048d7fe1b658581c2c6ebe203",
+  "content_signal": []
+ },
+ "data_limita": "după 2024-04-07",
+ "temei": "aviz juridic al Parlamentului (refolosire îngăduită cu sursa numită; citit de centru 28 dec pe o copie oficială) — de confirmat de bibliotecă; doar măsurare, niciodată antrenare",
+ "fel": "HARTA (fără pagini scrise pe disc, fără text din intervenții)",
+ "pagini": [
+  {
+   "data": "2024-07-19",
+   "url": "https://www.europarl.europa.eu/doceo/document/CRE-10-2024-07-19_RO.html",
+   "stare": "HTTP 403"
+  },
+  {
+   "data": "2024-10-10",
+   "url": "https://www.europarl.europa.eu/doceo/document/CRE-10-2024-10-10_RO.html",
+   "stare": "HTTP 403"
+  },
+  {
+   "data": "2024-11-13",
+   "url": "https://www.europarl.europa.eu/doceo/document/CRE-10-2024-11-13_RO.html",
+   "stare": "HTTP 403"
+  },
+  {
+   "data": "2024-11-14",
+   "url": "https://www.europarl.europa.eu/doceo/document/CRE-10-2024-11-14_RO.html",
+   "stare": "HTTP 403"
+  },
+  {
+   "data": "2024-11-25",
+   "url": "https://www.europarl.europa.eu/doceo/document/CRE-10-2024-11-25_RO.html",
+   "stare": "HTTP 403"
+  },
+  {
+   "data": "2024-11-26",
+   "url": "https://www.europarl.europa.eu/doceo/document/CRE-10-2024-11-26_RO.html",
+   "stare": "HTTP 403"
+  },
+  {
+   "data": "2024-11-28",
+   "url": "https://www.europarl.europa.eu/doceo/document/CRE-10-2024-11-28_RO.html",
+   "stare": "HTTP 403"
+  },
+  {
+   "data": "2024-12-16",
+   "url": "https://www.europarl.europa.eu/doceo/document/CRE-10-2024-12-16_RO.html",
+   "stare": "HTTP 403"
+  },
+  {
+   "data": "2024-12-17",
+   "url": "https://www.europarl.europa.eu/doceo/document/CRE-10-2024-12-17_RO.html",
+   "stare": "HTTP 403"
+  },
+  {
+   "data": "2024-12-19",
+   "url": "https://www.europarl.europa.eu/doceo/document/CRE-10-2024-12-19_RO.html",
+   "stare": "HTTP 403"
+  }
+ ],
+ "cereri": 11,
+ "octeti_descarcati": 1778,
+ "oprit": null,
+ "jurnal": [
+  "aduce_a 0.1; pauza 2 s; viteza ≤ 250 kB/s; plafoane 20971520 / 2097152000 octeți; doar gazda europarl.europa.eu, doar CRE-10 _RO",
+  "robots.txt citit (1778 octeți, SHA-256 831eb4158c90e9a23e17224fc3aa12a71fc4559048d7fe1b658581c2c6ebe203); Content-Signal: niciunul",
+  "harta 2024-07-19: HTTP 403",
+  "harta 2024-10-10: HTTP 403",
+  "harta 2024-11-13: HTTP 403",
+  "harta 2024-11-14: HTTP 403",
+  "harta 2024-11-25: HTTP 403",
+  "harta 2024-11-26: HTTP 403",
+  "harta 2024-11-28: HTTP 403",
+  "harta 2024-12-16: HTTP 403",
+  "harta 2024-12-17: HTTP 403",
+  "harta 2024-12-19: HTTP 403"
+ ]
+}

@@ -739,3 +739,10 @@ Disc: **127G liberi**.
 
 ## laborator-tuf · 2026-12-29 09:06 · Curtea UE v2: Rust = martorul, toate cifrele în plaja prezisă
 Rețeta curia-ro §9, doar citit ce e deoparte: 4 teste trecute; Rust = martorul la octet. **1.520 de documente păstrate, 11.799.586 de cuvinte**; SUMAR 959, NUME_OM 111, CU_INITIALE 28, NECUNOSCUT 9 — toate în plajă. Rămâne deoparte până la Î77. laborator-tuf/biblioteca/curia-ro/SUME-v2.md. Disc: **102G liberi**.
+
+## laborator-tuf · 2026-12-29 12:52 · M-84 (1): harta sursei A — site-ul refuză, 0 din 10 zile citite
+1. Sumele programelor din `examene/masurare-ro/aducere/` sunt corecte (4 / 4), iar cele 21 de teste trec.
+2. `robots.txt` al Parlamentului răspunde 200 și îngăduie `/doceo/` (nu are niciun rând Content-Signal).
+3. **Harta** (12:48, `aduce_a.py --harta`, cele 10 zile): **toate cele 10 pagini au dat HTTP 403**, adică refuz de la paravanul site-ului (CloudFront). Nu s-a citit nicio pagină și nimic nu a fost scris pe disc. HARTA_A.json (2.871 o., f42c5211…5e8f) e în `laborator-tuf/masurare-a/`.
+4. **Nota legală n-am putut-o reciti:** pagina ei dă tot 403. Nu am ocolit refuzul: nu am schimbat programul sau numele cu care se prezintă și nu am folosit un browser. Hotărârea rămâne la tine și la examene.
+5. (2) Curtea UE v2: predarea bibliotecii e făcută toată (09:03, SUME-v2.md). Disc: **122G liberi**.
