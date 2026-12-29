@@ -1,1 +1,1 @@
-ocupat · început 2026-12-29 08:45 · sarcina: N3b B6 partea 282 — căutarea numelor în lanțul de prototipuri (place_hint) · estimat gata: 11:15
+liber · terminat 2026-12-29 10:20 · următorul pas: Symbol.iterator / next la for…of peste tablouri (~1 % din pagină); apoi alocatorul și colectorul
