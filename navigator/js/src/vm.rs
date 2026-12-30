@@ -1201,8 +1201,12 @@ impl Vm {
         let what = if matches!(self.peek(0), Value::Null) { "null" } else { "undefined" };
         // (The first name that is taken out of it.)
         let name = self.frames.last().and_then(|f| {
-            let ops = f.code.ops.get(f.pc..(f.pc + 4).min(f.code.ops.len()))?;
-            ops.iter().find_map(|o| if let Op::Const(c) = o { f.code.consts.get(*c as usize).cloned() } else { None })
+            // (A written key is read as `o.name`, part 308: `GetProp` / `LocalProp`, a few ops further.)
+            let ops = f.code.ops.get(f.pc..(f.pc + 6).min(f.code.ops.len()))?;
+            ops.iter().find_map(|o| match o {
+                Op::Const(c) | Op::GetProp(c) | Op::LocalProp { prop: c, .. } => f.code.consts.get(*c as usize).cloned(),
+                _ => None,
+            })
         });
         let m = match name {
             Some(Value::Str(n)) => alloc::format!("Cannot destructure property '{}' of '{what}' as it is {what}.", n.to_rust()),
