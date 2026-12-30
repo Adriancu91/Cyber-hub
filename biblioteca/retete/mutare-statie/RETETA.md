@@ -44,7 +44,7 @@ GPT-Neo (doar măsurat), nimic din `examene`.
 - **MS4** cuvintele la învățare pe stație (numărate de Kronos la `surse_zero`, bucăți despărțite de spații): A 63.904.484 (+ proverbele),
   B 83.326, C 92.232.643. O diferență de numărare (alt fel de a tăia cuvintele) nu oprește; o sumă diferită oprește.
 
-## 4. v1 (tura a cincizeci și cincea, 30 dec ~20:50): sumele de la plecare trecute în `LISTA.tsv`; MS1 și MS3 judecate
+## 4. v1 (tura a cincizeci și cincea, 30 dec ~20:37): sumele de la plecare trecute în `LISTA.tsv`; MS1 și MS3 judecate
 `LISTA.tsv` v1 are **aceleași 50 de rânduri ca `PLECARE.tsv`** (Laborator M-95), cu calea exactă, octeții și SHA-256 din plecare
 la fiecare rând; rândurile 21 și 23 sunt despărțite pe surse (21a–21g, 23a–23d), iar fișierele de licență sunt rânduri
 `insotitor` (7i, 18i, 19i, 20i, 21bi…23di; nu intră la învățare). Coloana nouă `suma_din` spune de unde e suma.
@@ -58,4 +58,4 @@ la fiecare rând; rândurile 21 și 23 sunt despărțite pe surse (21a–21g, 23
 - **Totaluri v1 (SOCOTIT din rânduri):** A **63.904.484** (+ proverbele), B **83.326**, C **92.232.647** (+4 față de v0). Octeții
   fișierelor: A 448.361.275, B 673.434, C 555.249.369 = **1.004.284.078** (arhiva `tar` are 1.004.369.920: + `CAI.tsv`, `PLECARE.tsv`,
   `ATRIBUIRI.md` și antetele `tar` — se potrivește).
-- **MS2** (sosire = plecare) și **MS4** (cuvintele pe stație) le dă executantul Kronos în `SOSIRE.tsv` (S261) — încă nesosite la 20:50.
+- **MS2** (sosire = plecare) și **MS4** (cuvintele pe stație) le dă executantul Kronos în `SOSIRE.tsv` (S261) — încă nesosite la 20:37.

@@ -35,7 +35,7 @@ Engleza (§1) e amânată, nu anulată. Cei 40 GB: §3b.
 | 8 | Taskmaster-1, dialoguri scrise | en | 769.903 | CC BY 4.0 (README-ul autorilor) | `laborator-tuf/biblioteca/dialog-en/taskmaster-1/` | **intră** |
 | 9 | Taskmaster-3 | en | 1.703.515 | CC BY 4.0 | `laborator-tuf/biblioteca/dialog-en/taskmaster-3/` | **pus deoparte** — așa l-a pus Kronos („învață acum română”, `HOTARARI.md`); se poate lua la modelul mare, dacă vrea Kronos |
 | 10 | MultiWOZ 2.0, doar partea de antrenare | en | 1.362.213 | MIT (fișierul `LICENSE` al depozitului) | `laborator-tuf/biblioteca/dialog-en/multiwoz-2.0-numaratori.json` | **intră**, după ce `examene` confirmă că validarea și testul nu sunt examene ale lui Kronos (sunt afară, MW0) |
-| 11 | programare EN: SICP, documentația Go, 4 cărți Rust, Python 3.11.1 (cu P3), PostgreSQL 15.1 | en | 3.031.441 (îndreptat 30 dec 20:50, era 3.031.437 SOCOTIT; acum suma bucăților MĂSURATE) | CC BY-SA 4.0 / CC BY 4.0 / MIT sau Apache-2.0 / PSF v2 / licența PostgreSQL | `laborator-tuf/biblioteca/programare-en-python-p3/SUME.md` (+ M-59); fișa `rafturi/programare.md` §7 | **intră** |
+| 11 | programare EN: SICP, documentația Go, 4 cărți Rust, Python 3.11.1 (cu P3), PostgreSQL 15.1 | en | 3.031.441 (îndreptat 30 dec 20:37, era 3.031.437 SOCOTIT; acum suma bucăților MĂSURATE) | CC BY-SA 4.0 / CC BY 4.0 / MIT sau Apache-2.0 / PSF v2 / licența PostgreSQL | `laborator-tuf/biblioteca/programare-en-python-p3/SUME.md` (+ M-59); fișa `rafturi/programare.md` §7 | **intră** |
 | 12 | raționament EN (vechi): 33 de cărți Gutenberg cu G13n, Boole (2), Rouse Ball, *forall x* | en | 2.822.025 | domeniu public; *forall x* CC BY 4.0 | `laborator-tuf/biblioteca/gutenberg-ratiune-g13n/SUME.md` (+ M-59) | **intră** |
 | 13 | științe și scris (en, vechi), Gutenberg treptele 6 + 7 (1.287 de cărți) | en | 83.384.904 | domeniu public (autori morți înainte de 1956) | `laborator-tuf/biblioteca/gutenberg-t6t7-20261227/SUME.md`; `texte.jsonl` `302bd597…dca9e` | **intră** |
 | 14 | manuale EN: M1 *Light and Matter* (Crowell) | en | 243.190 | CC BY-SA 3.0 (aceeași licență mai departe) | `laborator-tuf/biblioteca/manuale-en-text-20261228/m1.numaratori.json` | **intră** |
@@ -48,7 +48,7 @@ Engleza (§1) e amânată, nu anulată. Cei 40 GB: §3b.
 (Rândurile 14 și 15 sunt un singur raft, „manuale EN”, cu două surse.)
 
 **Împreună (SOCOTIT din cifrele MĂSURATE de mai sus):** **157.948.678 de cuvinte** — română **64.012.516**, engleză
-**93.936.162**. **Ce propun să intre:** **156.137.131** — română **63.904.484**, engleză **92.232.647** (+4 la r. 11, 30 dec 20:50) (fără „știri vechi” și
+**93.936.162**. **Ce propun să intre:** **156.137.131** — română **63.904.484**, engleză **92.232.647** (+4 la r. 11, 30 dec 20:37) (fără „știri vechi” și
 Taskmaster-3). Simbolurile Kronos le numără Laboratorul la pachet; câte treceri pe raft socotește Kronos (C-216).
 
 ## 1b. Rafturile lui Adrian, cu etichetă (nu se adună la „scris de oameni” de mai sus)
@@ -125,5 +125,5 @@ Rețeta: `retete/mutare-statie/RETETA.md` v0; lista, un rând pe fișier (cale p
 (6.896), ținute separat. **C** engleza propusă (§1 r. 8, 10–15): 9 fișiere, **92.232.647** (v1; v0 scria 92.232.643) — semnată de centru pentru mutare (17:36);
 intrarea în antrenare la „da”-ul pornirii. Cu totul < 1,1 GB (SOCOTIT). 23 de fișiere au suma în hub; la 3 (proverbe, ieșirile M-59) o scrie Laboratorul la plecare.
 Nu pleacă: „pus deoparte”, „deoparte”, WhatsApp (Î81), FineWeb-2 (Î78 = a), GPT-Neo, examenele.
-**La zi 30 dec 20:50 (v1):** arhiva A + B + C a plecat (M-96, 18:55–19:55) și a sosit pe stație (20:00). `LISTA.tsv` v1 = cele 50 de
+**La zi 30 dec 20:37 (v1):** arhiva A + B + C a plecat (M-96, 18:55–19:55) și a sosit pe stație (20:00). `LISTA.tsv` v1 = cele 50 de
 rânduri din `PLECARE.tsv`; **MS1 23 / 23**, **MS3 6 / 7** (rândul 4: octeții greșiți de mine în v0, suma bună) — `RETETA.md` §4. MS2, MS4: la `SOSIRE.tsv`.

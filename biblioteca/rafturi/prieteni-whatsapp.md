@@ -5,7 +5,7 @@ Scrisă de sesiunea `biblioteca`, tura a patruzeci și șaptea, 30 dec 2026, ~01
 **Starea (30 dec 01:35): pachetul e curățat și numărat de centru; sumele Laboratorului (M-87) sunt aceleași, la octet
 (manifestul `manifeste/prieteni-whatsapp-2026-12-30.json`); aștept proba cititorului (doar cu „da”-ul lui Adrian, neîntrebat
 încă) și Î81. Nu e „gata”.** Rețeta: `retete/text-adrian/RETETA.md` v0.6 §8.
-**La zi 30 dec ~21:00 (Î81, nota centrului 17:36):** (1) **b** — a doua rulare, cu `--fara-titlu`, în dosar nou, devine raftul
+**La zi 30 dec ~20:38 (Î81, nota centrului 17:36):** (1) **b** — a doua rulare, cu `--fara-titlu`, în dosar nou, devine raftul
 (comanda și predicția: rețeta §8, „A doua rulare”; `PREDARE → centru`); (2) **a** — validarea nu se schimbă; (3) vorbele
 oamenilor = **1.822** (centrul, `wc -w`); etichete + titluri = 340 + 8 = **348**; cele 24 de rânduri fără etichetă sunt
 rândurile următoare ale mesajelor scrise pe mai multe rânduri. Raftul rămâne în afara primei linii până la proba cititorului.

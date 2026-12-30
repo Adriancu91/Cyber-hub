@@ -6,7 +6,7 @@ apoi cărți. Forma textului: `biblioteca/FORMAT-TEXT-ADRIAN.md`. Unealta: `bibl
 pe texte inventate). Fișa raftului: `biblioteca/rafturi/adrian.md`. Hotărârile: **Î56** (`HOTARARI.md`, 27 dec 07:06).
 **Nimic de rulat încă:** nu există text; Laboratorul pornește rețeta când Adrian a pus primele fișiere în
 `<biblioteca>/primire/adrian/` pe TUF (centrul i-a spus unde și că Laboratorul rulează programul fără să citească textul).
-- **v0.6 (30 dec, ~21:00, nota centrului 30 dec 17:36, Î81):** §8: (1) **b** — a doua rulare, cu `--fara-titlu`, într-un dosar nou
+- **v0.6 (30 dec, ~20:38, nota centrului 30 dec 17:36, Î81):** §8: (1) **b** — a doua rulare, cu `--fara-titlu`, într-un dosar nou
   (`<data>-fara-titlu`); **aceea devine raftul**, prima rămâne dovada că pachetul e al centrului; (2) **a** — validarea nu se
   schimbă; (3) vorbele oamenilor = **1.822** (centrul, `wc -w`). Comanda și predicția: §8, „A doua rulare”. Restul neschimbat.
 - **v0.5 (30 dec, ~01:00, nota centrului 30 dec 00:24; `DECIZII.md` 30 dec 00:24, Adrian 00:19):** §8 după pachetul primit de
