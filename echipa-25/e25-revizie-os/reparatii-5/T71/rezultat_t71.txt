@@ -1,0 +1,3 @@
+citire 15 s, 5 citiri (prima + r): VECHI shell-uri 5, citiri deodata 1, ['ok', 'ok', 'ok', 'ok', 'ok'] | NOU shell-uri 1, citiri deodata 1, ['ok', 'ok', 'ok', 'ok', 'ok']
+citire 250 s, 3 citiri (prima + r): VECHI shell-uri 3, citiri deodata 2, ['err', 'err', 'err'] | NOU shell-uri 1, citiri deodata 1, ['err', 'ok', 'err']
+TOATE TREC

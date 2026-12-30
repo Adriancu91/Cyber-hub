@@ -1523,3 +1523,23 @@ De cântărit de centru: reparația e mică și închisă (sigur); B-007 poate a
 
 ### Primele, acum
 1. RO55-1 (probabil) · 2. RO55-2 (probabil) · 3. RO70-2 (lent, probabil) · 4. RO70-1 (lent, sigur; reparat în `T70`) · restul ca în trecerea 59; RO69-1 … 5 intrate (P6-689).
+
+## Trecerea 71 (2026-12-30 14:12–14:20) — `main` `18f9a796..7cfb89da` (P6-694, P6-695)
+Am citit cod (OS `7cfb89da`), am construit pe procesor programul reparat și am rulat un model al terminalelor. Nimic în QEMU, nimic pe placă, nimic în depozitul OS. Predicția: `PREDICTIE-69.md`, scrisă înainte. Partea de siguranță: neatinsă.
+
+### Ce a intrat în `main`
+- **Nimic pentru placă și pentru antrenare — sigur.** Nimic în `drivers/`, în drumul listei, al punctelor sau al discului (`git diff --stat 18f9a796 7cfb89da`: doar `kronos.rs`, `ui/server.rs`, `kronos-antrenare.rs` nou, teste, documente).
+- **P6-694 (predarea T70):** cele 2 rânduri ale `RO70-1-3.diff` (`chat.hold()` după `Resize`; `&& !top.maximized()` la bară) intrate neschimbate — sigur (am comparat rând cu rând). În plus doar numărătoarea pentru test (`BUSY_READS`), pusă exact pe ramura care recitește istoricul.
+- **P6-695 („Antrenare Kronos”):** fereastra doar citește — sigur. Cere shell-ului `antrenare punct-513` (`shell/mod.rs` r. 335 → `punct_513`, r. 838–909): numai `head`, `file_sha` (bucăți de 4 MiB, fără tot fișierul în memorie), `kept_aside` (doar citiri) și `agree_state`; nicio scriere, mutare, ștergere, niciun acord. Testul QEMU care șterge și pune un punct de probă e sub `#[cfg(feature = "test-kronos-fereastra")]`, pe discul lui de test — nu intră într-un candidat.
+- Suprapunerea cu o noapte: probabil imposibilă din meniu (lista automată rulează înainte de desktop, `shell/auto.rs` r. 3); și dacă s-ar suprapune, fereastra doar citește, iar scrierea punctului merge prin `.nou` + redenumire.
+
+### Constatări noi (fără pierderi de date, fără blocaje)
+- **RO71-1 — `kronos-antrenare.rs` r. 45–86, lent / mărunt, sigur pe cod.** Fiecare citire (`r`) pornește un shell nou (`term::open`), care rămâne până se închide fereastra; după o așteptare tăiată la 180 s, `r` pornește a doua citire SHA-256 de 1,1 GB lângă prima. Reparația + proba: `reparatii-5/T71/`.
+- **RO71-2 — `kronos-antrenare.rs` r. 168, mărunt, sigur pe cod.** Cât citește (~15–30 s pe punctul mare, până la 180 s), fereastra nu ia nicio tastă: Esc și închiderea merg abia după. Reparația: un rând „Esc merge după citire” sau citirea pe un fir separat.
+- **RO71-3 — `antrenare_model513.rs` r. 841 / 859, mărunt, probabil.** Antetul și SHA-256 se citesc la momente diferite; dacă punctul ar fi înlocuit între ele, fereastra ar arăta pasul unui fișier și suma altuia. Doar afișare; contează numai dacă o rulare scrie în același timp (vezi mai sus).
+
+### Predicția 69
+1 DA · 2 DA · 3 DA · 4 DA (probabil, nu se suprapun) · 5 DA (rândul lipsă / stricat dă text, nu cădere) · 6 DA (0 pierderi / blocaje; 3 mărunte) → 6 / 6.
+
+### Primele, acum
+1. RO55-1 (probabil) · 2. RO55-2 (probabil) · 3. RO70-2 (lent, probabil) · 4. RO71-1 (lent, sigur; reparat în `T71`) · restul ca în trecerea 59; RO70-1 / RO70-3 intrate (P6-694).

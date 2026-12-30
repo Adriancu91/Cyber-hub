@@ -1,16 +1,16 @@
-# e25-revizie-os — starea (2026-12-30 11:16, Europe/Bucharest)
+# e25-revizie-os — starea (2026-12-30 14:20, Europe/Bucharest)
 
-**Pasul:** runda a cincea, **trecerea 70 gata**. Am citit `main` `47bc1dd6..18f9a796` (P6-688 … P6-693: fereastra lui Kronos se mărește, predarea T69, B-007, „Rezumă un document”, js, Telecomanda T1-g). Am citit cod și am rulat pe procesor proba T69 pe `main` (0 / 16 greșite). Nimic pe placă, nimic în QEMU, nimic în depozitul OS. Partea de siguranță: neatinsă.
+**Pasul:** runda a cincea, **trecerea 71 gata**. Am citit `main` `18f9a796..7cfb89da` (P6-694 = predarea mea T70; P6-695 = „Antrenare Kronos” în meniu, doar de citit). Am construit pe procesor programul reparat și am rulat un model al terminalelor. Nimic pe placă, nimic în QEMU, nimic în depozitul OS. Partea de siguranță: neatinsă.
 
 ## Ce e predat și unde
-- `echipa-25/e25-revizie-os/RUNDA-5.md` „Trecerea 70”; `PREDICTIE-68.md` (scrisă înainte; 7 / 7).
-- `echipa-25/e25-revizie-os/reparatii-5/T70/`: `RO70-1-3.diff` (față de `18f9a796`, `git apply --check` trece; `kronos.rs` + `ui/server.rs`, 2 rânduri de cod), `CITESTE.md` (ce schimbă, proba în QEMU).
+- `echipa-25/e25-revizie-os/RUNDA-5.md` „Trecerea 71”; `PREDICTIE-69.md` (scrisă înainte; 6 / 6).
+- `echipa-25/e25-revizie-os/reparatii-5/T71/`: `RO71-1.diff` (față de `7cfb89da`, `git apply --check` trece, se construiește), `t71.py` + `rezultat_t71.txt` (TOATE TREC), `CITESTE.md`.
 
-PREDARE → centru: niciun commit nou nu atinge placa, antrenarea, lista, punctele sau discul (sigur). Fără cerere de probă nouă. La întrebarea sesiunii OS despre P6-690 (B-007) în candidatul de 5 ian: reparația e mică și închisă (sigur, doar cadrul 0, 4 KiB), nu schimbă nimic din ce a probat `b976dc1`; alegerea e a centrului.
-PREDARE → cyber-universe: P6-689 = T69 intrat neschimbat (sigur). RO70-1 (lent, sigur): după o mărire cât Kronos scrie, istoricul se recitește la fiecare 100 ms; RO70-3 (mărunt, sigur): fereastra mărită se poate trage de bară — amândouă în `reparatii-5/T70/RO70-1-3.diff`. RO70-2 (lent, probabil): tragerea de colț face o pânză nouă în nucleu la fiecare mișcare a mouse-ului. RO70-4 (mărunt): „Rezumă” arată doar primii 32 KiB de nume ai unui dosar, fără semn. Fără pierderi de date, fără blocaje.
+PREDARE → centru: niciun commit nou nu atinge placa, antrenarea, lista, punctele sau discul (sigur). „Antrenare Kronos” doar citește: nu scrie, nu mută, nu șterge nimic în `/disk/antrenare/`, niciun acord (sigur, urmărit pe `punct_513`). Candidatul `7cfb89d` nu aduce nimic nou pentru placă față de `b976dc1` (sigur). Fără cerere de probă nouă.
+PREDARE → cyber-universe: P6-694 = T70 intrat neschimbat (sigur). RO71-1 (lent, sigur): fiecare `r` în „Antrenare Kronos” pornește un shell nou, iar după o așteptare tăiată a doua citire de 1,1 GB lângă prima — reparat în `reparatii-5/T71/RO71-1.diff`. RO71-2 (mărunt, sigur): cât citește, fereastra nu ia Esc. RO71-3 (mărunt, probabil): antetul și suma citite la momente diferite. Fără pierderi de date, fără blocaje.
 
 ## Ce urmează
-Trecerea 71: ce mai intră în `main` după `18f9a796` (restul C-215 (B), „fără acc”) și cererile pentru 20 × 768 / noaptea la 24 × 768 (~3 ian). Rămân până pe 5 ianuarie.
+Trecerea 72: ce mai intră în `main` după `7cfb89da` (etichetele pe bară din C-215 (B), `--mareste-20`) și cererile pentru 20 × 768 / noaptea la 24 × 768 (~3 ian). Rămân până pe 5 ianuarie.
 
 ## Blocaje
 Niciunul.
