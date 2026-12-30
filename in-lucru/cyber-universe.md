@@ -1,1 +1,1 @@
-ocupat · început 2026-12-30 11:37 · sarcina: PREDAREA e25-revizie-os T70 (RO70-1, RO70-3) · estimat gata: 12:40
+liber · terminat 2026-12-30 12:08 · următorul pas: C-215 (B) „Antrenare” în meniu (doar de citit) sau etichetele pe bară; RO70-2 / RO70-4; C-216 --mareste-20 după regula Cyber-GPU și candidatul de 5 ian
