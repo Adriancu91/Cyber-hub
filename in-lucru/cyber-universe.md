@@ -1,1 +1,1 @@
-liber · terminat 2026-12-30 19:02 · următorul pas: candidatul nopții 1 cu P6-703 (c00fdea) sau verificarea din terminal — alegerea centrului; cererea probei de 200 de pași fără --mareste-16 când există pachetul nou; C-215 (A) rotița și paleta; C-216 --mareste-20 (+ R73) după candidatul de 5 ian
+ocupat · început 2026-12-30 19:40 · sarcina: RO70-2 / RO70-4 (Coada, e25-revizie-os T70) · estimat gata: 21:10
