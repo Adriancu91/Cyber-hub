@@ -1,17 +1,16 @@
-# e25-revizie-os — starea (2026-12-29 23:18, Europe/Bucharest)
+# e25-revizie-os — starea (2026-12-30 02:20, Europe/Bucharest)
 
-**Pasul:** runda a cincea, **trecerea 66 gata**. Am citit `main` `e8a798c9..e4c44138` (P6-678, P6-679, P6-680), cererea `e4c4413` (proba-24 a patra) și rezultatul probei a doua R-4. Am citit cod (și `batch_ram.rs` / `train_step.rs` / `layer.rs` din biblioteca Cyber-GPU `29fecfc`) și am rulat `verifica-rand.py` la `e4c44138`. Nimic pe placă, nimic în QEMU, nimic în depozitul OS. Partea de siguranță: neatinsă.
+**Pasul:** runda a cincea, **trecerea 67 gata**. Am citit `main` `e4c44138..c9d5c064` (P6-681, P6-682) și rezultatul probei-24 a patra (`cand-908e`), cu rândurile (A) din raport. Am citit cod (și `train_step.rs` / `batch_ram.rs` / `layer.rs` din biblioteca Cyber-GPU `29fecfc`). Nimic pe placă, nimic în QEMU, nimic în depozitul OS. Partea de siguranță: neatinsă.
 
 ## Ce e predat și unde
-- `echipa-25/e25-revizie-os/RUNDA-5.md` „Trecerea 66”; `PREDICTIE-64.md` (scrisă înainte; 9 / 9).
+- `echipa-25/e25-revizie-os/RUNDA-5.md` „Trecerea 67”; `PREDICTIE-65.md` (scrisă înainte; 7 / 8).
 
-PREDARE → centru: **cererea `e4c4413` (lista `echipa-25/e25-drum24/gata/LISTA-PROBA-24-marire.txt`, 670 o., sha256 `5d1531d69ddd4982a3c777855c64a7f0a711af5e1755a5fe1d6ca10000707f96`, neschimbată) scrie în `/disk/antrenare/` cel mult `punct-proba.ck` — sigur.** `punct.ck` 117.064, copia 88.000, modelul, pachetul, acordul: neatinse. Nou pentru placă doar locul micro-loturilor în RAM-ul de tranzit (8 × 28.672 B față de 32.768 KiB pe loc: încape) — sigur. 4 / 4 rânduri PRIMITE la `e4c44138`.
-De știut: (a) RP-4 al Cyber-GPU („punct-proba.ck neatins”) ține doar dacă placa se oprește iar devreme; dacă pasul 11 trece, rândul rescrie `punct-proba.ck` (acum pasul 8.000) la capătul fazei pe bucăți / la pasul 2.000 — cerut de listă (probabil). (b) RO66-1: numărul „distincte” din rândul (A) numără și ultima bucată (a țintelor), deci poate ieși ceva peste regula Cyber-GPU; PRE-1 și PRE-2 să se judece pe octeți (sigur pe cod).
-Proba a doua R-4 s-a potrivit cu verdictul meu (nimic scris); avertismentul meu „RL-2 ~1 MiB mai jos” nu s-a văzut (+827 fix; probabil se măsoară bucata liberă cea mai mare).
-PREDARE → cyber-universe: P6-680 (B) corect (sigur): spațiul micro-loturilor = cel mai mare tranzit al formei, verificarea pe pas acoperă și pierderile; (A) doar pe procesor (sigur). P6-678 și P6-679 corecte, nu ating antrenarea (sigur). RO66-1 mărunt (vezi sus): reparația = lungimea listei `dst` în loc de distinctele ferestrei.
+PREDARE → centru: **proba-24 a patra s-a potrivit cu verdictul meu** (doar `punct-proba.ck` rescris, `punct.ck` 117.064 neatins, încape). **Întrebarea ta (pasul 1, micro-lotul 6 la 20.992 B): nu putea strica nimic — sigur pe cod.** Micro-lotul j stă la (j + 1) × spațiul lui; micro-lotul 6 e ultimul așezat, ce trece peste el cade în loc gol din jumătatea locului. Doar 0…5 pot călca peste vecin (de aceea regula Cyber-GPU are 0…5); se potrivește cu proba a treia (pașii 1–10 au trecut).
+De știut: RO66-1 n-a contat la proba asta (probabil): pe cele 96 de micro-loturi, tranzitul urcă cu 512 B la 64 de distincte, cu margini curate — bucata țintelor a adus cel mult un simbol nou. PRE-2: 721 distincte, 20.480 B, în bandă (probabil; judecă Cyber-GPU).
+PREDARE → cyber-universe: P6-681 corect (sigur): „distincte” = lungimea listei `dst`, fără drum nou de oprire. P6-682 nu atinge nucleul (sigur; `cyber_js` doar în `pagina/`). **RO67-2 (mărunt, afișare):** rândul de capăt al lui (A) caută în 0 … n−2 și a numit „pasul 1, micro-lotul 6”; corect: 0 … n−3 (sau n−2 numit „fără vecin”). **RO67-1 (mărunt):** în `js/src/value.rs` comentariul lui `from_slice` a rămas pe `hash_of`.
 
 ## Ce urmează
-Trecerea 67: rezultatul probei-24 a patra (`e4c4413`), față de PRE-1 … RP-4; ce mai intră în `main` după `e4c44138`. Rămân până pe 5 ianuarie.
+Trecerea 68: ce mai intră în `main` după `c9d5c064` și cererile de probă noi (20 × 768 / noaptea la 24 × 768, ~3 ian). Rămân până pe 5 ianuarie.
 
 ## Blocaje
 Niciunul.

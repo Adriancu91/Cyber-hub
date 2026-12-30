@@ -1427,3 +1427,26 @@ Am citit cod (OS `e4c44138`; biblioteca Cyber-GPU `29fecfc`: `batch_ram.rs` `sta
 
 ### Primele, acum
 1. RO55-1 (probabil) · 2. RO55-2 (probabil) · restul ca în trecerea 59; RO66-1 mărunt, sub ele.
+
+## Trecerea 67 (2026-12-30 02:13–02:20) — `main` `e4c44138..c9d5c064` (P6-681, P6-682) și rezultatul probei-24 a patra
+Am citit cod (OS `c9d5c064`; biblioteca Cyber-GPU `29fecfc`: `train_step.rs` `batch_uploads_patches` / `batch_uploads`, `batch_ram.rs` `via_ram*`, `gpu-compute/layer.rs` `EmbSegments::patch_tokens`), rezultatul `rezultate/2026-12-29-workstation-proba-24/REZULTAT-a-patra.md` și rândurile (A) din `rezultate/os-automat/2026-12-30/ciclu-auto-20261230-0050-randuri-513.txt`. Nimic în QEMU, nimic pe placă, nimic în depozitul OS. Predicția: `PREDICTIE-65.md`, scrisă înainte. Partea de siguranță: neatinsă.
+
+### Ce a intrat în `main`
+- **P6-681 (RO66-1): corect, sigur.** În bucla (A) (`gpu_i14.rs` r. 19584–19603) „distincte” = lungimea urcării de la `seg_tok.dst` / 4. Pe bucăți, `batch_uploads_patches` pune `(seg_tok.dst, dst în octeți u32)`, iar `dst` vine din `patch_tokens`, care numără doar bucățile de intrare (`n = bucăți − 1`), fără bucata țintelor; pe simboluri, `batch_uploads` pune același rând. Niciun drum nou de oprire: `via_ram` / `via_ram_patches` cheamă deja aceeași `batch_uploads*` (urmărit de două ori). Doar textul unui rând pe procesor, înaintea pasului 1; verificarea (B) pe pas neatinsă.
+- **P6-682 (`js/`, `pagina/`): nu atinge nucleul — sigur.** `cyber_js` e cerut doar de `pagina/Cargo.toml`; `kernel/` are doar `cyber_json`. Am citit diff-ul: cache-ul de texte scurte (`piece`) și al numelor (`static_atom`) compară textul / adresa înainte să dea înapoi ceva, iar `hash_of` e aceeași socoteală ca `JsStr::hash` (sigur). **RO67-1 (mărunt, doar în cod):** în `js/src/value.rs` comentariul „A string with a copy of these units.” a rămas lipit de `hash_of`, iar `from_slice` a rămas fără el.
+
+### Proba-24 a patra (`cand-908e`), față de ce am spus
+- „Scrie cel mult `punct-proba.ck`” a ținut: `punct.ck` 117.064 la ambele capete, `punct-proba.ck` rescris (pasul 4.000, 24 × 768), nimic altceva. Precizarea mea la RP-4 (rescris dacă pasul 11 trece) s-a văzut; Cyber-GPU a despărțit-o în RP-4a / RP-4b.
+- „Încape” a ținut: 8 × 28.672 B pe bucăți și 8 × 40.960 B pe simboluri, față de 32.768 KiB pe loc.
+- **RO66-1 n-a schimbat nimic la proba asta (probabil).** Din cele 96 de micro-loturi ale pașilor 1–12, tranzitul crește cu 512 B la fiecare 64 de distincte, cu margini curate la 516 + 64·k (17.920: 425–447 · 18.432: 483–502 · 18.944: 516–575 · 19.456: 581–639 · 19.968: 649–707 · 20.480: 709–767 · 20.992: 781–820) — MĂSURAT din raport. Unde numărul stă lângă o margine (516, 581, 709), bucata țintelor a adus cel mult un simbol nou. Deci PRE-1 / PRE-2 ies la fel pe octeți și pe numărul din raport. PRE-2 (lotul planului la pasul 1): 721 distincte, 20.480 B — în banda 705…767: DA (probabil; Cyber-GPU judecă).
+- **Întrebarea centrului (pasul 1, micro-lotul 6 la 20.992 B, în afara șirului 0…5): nu putea strica nimic — sigur pe cod.** Micro-lotul j (0 … n−2) stă la `(j + 1) · a_stage` în jumătatea locului (r. 19979; la fel înainte, cu spațiul vechi). Cu n = 8, micro-lotul 6 stă ultimul, la 7 · 20.480; ce trece peste el cade la 8 · 20.480, unde nu stă niciun micro-lot (cel de la capăt, al planului, e la 0), tot în jumătatea locului (verificarea `at + tranzit ≤ stage_cap`). Doar 0…5 pot călca peste lotul următor; de aceea regula Cyber-GPU are 0…5. Se potrivește cu proba a treia: pașii 1–10 au trecut, deși micro-lotul 6 a trecut de 20.480 B la pașii 1 și 4.
+- **RO67-2 (mărunt, afișare, sigur pe cod):** rândul de capăt al lui (A) caută „primul micro-lot 0-{n−2}” (r. 19598, `j + 1 < acc_n`), deci a scris „pasul 1, micro-lotul 6”, nu pasul 11, micro-lotul 2 (cel care a oprit placa). Reparația: șirul 0 … n−3 (cele care pot călca peste lotul următor), sau micro-lotul n−2 numit separat „fără vecin”.
+
+### Constatări noi
+- Niciuna de blocaj sau de pierdere de date. Două mărunte: RO67-1 (comentariu mutat în `js/`), RO67-2 (rândul de capăt al lui A).
+
+### Predicția 65
+1 DA · 2 DA · 3 DA · 4 DA · 5 DA · 6 DA (RP-4b) · 7 NU (numărul din raport n-a ieșit peste regulă din cauza bucății țintelor) · 8 DA (0) → 7 / 8.
+
+### Primele, acum
+1. RO55-1 (probabil) · 2. RO55-2 (probabil) · restul ca în trecerea 59; RO66-1 închis (P6-681); RO67-2 și RO67-1 mărunte, sub ele.
