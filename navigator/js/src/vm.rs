@@ -960,13 +960,10 @@ impl Vm {
         let p = self.intr.array_proto;
         let n = items.len();
         let mut arr = Object::new(p, Kind::Array(items));
-        arr.props.reserve(1);
-        let a = self.alloc(arr);
-        let k = self.k_length.clone();
-        if let Some(o) = self.obj_mut(a) {
-            o.props.insert_new(k, Prop::data(Value::Num(n as f64), true, false, false));
-        }
-        a
+        // Its `length` waits in the array itself until `unbare` puts it in `props` (part 318).
+        arr.bare = crate::object::BARE;
+        arr.alen = n as u32;
+        self.alloc(arr)
     }
 
     pub fn new_symbol(&mut self, description: Option<JsStr>) -> SymId {
@@ -1805,9 +1802,7 @@ impl Vm {
                     if idx as f64 >= len {
                         let kl = self.k_length.clone();
                         if let Some(obj) = self.obj_mut(o) {
-                            if let Some(p) = obj.props.get_at_mut(0, &kl) {
-                                p.slot = Slot::Data(Value::Num(idx as f64 + 1.0));
-                            }
+                            put_array_len(obj, &kl, idx as f64 + 1.0);
                         }
                     }
                     return Ok(true);
@@ -1941,7 +1936,7 @@ impl Vm {
         let Kind::Proxy { target: Some(t), .. } = &self.obj(p).kind else { return None };
         let PropKey::Str(k) = &self.k_length else { return None };
         let t = self.obj(*t);
-        if t.props.find_str(k).is_some() {
+        if t.props.find_str(k).is_some() || t.bare != 0 && matches!(t.kind, Kind::Array(_)) {
             return None;
         }
         match self.obj(t.proto?).props.find_str(k) {
@@ -1982,6 +1977,7 @@ impl Vm {
             return Ok(false);
         }
         let (len, lw) = match ob.props.get_at(0, &self.k_length) {
+            _ if ob.bare != 0 => (ob.alen as f64, true),
             Some(Prop { slot: Slot::Data(Value::Num(l)), writable, .. }) => (*l, *writable),
             Some(p) => (0.0, p.writable),
             None => (0.0, false),
@@ -2013,9 +2009,7 @@ impl Vm {
                 e.push(v.clone());
             }
             if (i as f64) >= len {
-                if let Some(p) = obj.props.get_at_mut(0, k_length) {
-                    p.slot = Slot::Data(Value::Num(i as f64 + 1.0));
-                }
+                put_array_len(obj, k_length, i as f64 + 1.0);
             }
         }
         Ok(true)
@@ -2059,11 +2053,18 @@ impl Vm {
         let kl = self.k_length.clone();
         let obj = self.obj_mut(o)?;
         let Kind::Array(e) = &mut obj.kind else { return None };
-        let p = obj.props.get_at_mut(0, &kl)?;
-        if !p.writable || e.len() as f64 != len || matches!(e.last(), None | Some(Value::Empty)) {
+        if e.len() as f64 != len || matches!(e.last(), None | Some(Value::Empty)) {
             return None;
         }
-        p.slot = Slot::Data(Value::Num(len - 1.0));
+        if obj.bare != 0 {
+            obj.alen -= 1;
+        } else {
+            let p = obj.props.get_at_mut(0, &kl)?;
+            if !p.writable {
+                return None;
+            }
+            p.slot = Slot::Data(Value::Num(len - 1.0));
+        }
         let v = e.pop();
         // The dense part never ends with a hole.
         while matches!(e.last(), Some(Value::Empty)) {
@@ -2088,8 +2089,13 @@ impl Vm {
     }
 
     pub fn array_len(&self, o: ObjId) -> f64 {
+        let ob = self.obj(o);
+        // A bare array keeps it beside (part 318).
+        if ob.bare != 0 && matches!(ob.kind, Kind::Array(_)) {
+            return ob.alen as f64;
+        }
         // `length` is the first key of a new array (part 280).
-        match self.obj(o).props.get_at(0, &self.k_length) {
+        match ob.props.get_at(0, &self.k_length) {
             Some(Prop { slot: Slot::Data(Value::Num(n)), .. }) => *n,
             _ => 0.0,
         }
@@ -2106,6 +2112,10 @@ impl Vm {
             return self.throw("RangeError", "Invalid array length");
         }
         let old = self.array_len(o);
+        if self.obj(o).bare != 0 && d.get.is_none() && d.set.is_none() && d.writable != Some(false) && d.enumerable != Some(true) && d.configurable != Some(true) {
+            // A bare array (part 318) whose `length` keeps its kind: only the number changes, beside.
+            return Ok(self.bare_set_length(o, len32, old));
+        }
         let mut nd = d.clone();
         nd.value = Some(Value::Num(len32 as f64));
         if (len32 as f64) >= old {
@@ -2121,39 +2131,37 @@ impl Vm {
             return Ok(false);
         }
         // Delete indices >= new length, from the end (the dense ones are all configurable).
-        if let Some(Object { kind: Kind::Array(e), .. }) = self.obj_mut(o) {
-            if e.len() > len32 as usize {
-                e.truncate(len32 as usize);
-            }
-        }
-        let mut idx: Vec<u32> = self.obj(o).props.keys().iter().filter_map(|k| k.array_index()).filter(|i| *i >= len32).collect();
-        idx.sort_unstable();
-        while let Some(i) = idx.pop() {
-            let key = PropKey::index(i);
-            let configurable = self.obj(o).props.get(&key).map(|p| p.configurable).unwrap_or(true);
-            if !configurable {
-                if let Some(obj) = self.obj_mut(o) {
-                    if let Some(p) = obj.props.get_mut(&PropKey::from_str("length")) {
-                        p.slot = Slot::Data(Value::Num(i as f64 + 1.0));
-                        if !new_writable {
-                            p.writable = false;
-                        }
-                    }
+        let stop = self.obj_mut(o).and_then(|obj| cut_elements(obj, len32));
+        if let Some(obj) = self.obj_mut(o) {
+            if let Some(p) = obj.props.get_mut(&PropKey::from_str("length")) {
+                if let Some(i) = stop {
+                    p.slot = Slot::Data(Value::Num(i as f64 + 1.0));
                 }
-                return Ok(false);
-            }
-            if let Some(obj) = self.obj_mut(o) {
-                obj.props.remove(&key);
-            }
-        }
-        if !new_writable {
-            if let Some(obj) = self.obj_mut(o) {
-                if let Some(p) = obj.props.get_mut(&PropKey::from_str("length")) {
+                if !new_writable {
                     p.writable = false;
                 }
             }
         }
+        if stop.is_some() {
+            return Ok(false);
+        }
         Ok(true)
+    }
+
+    /// ArraySetLength (10.4.2.4) steps 11–19 for a bare array (part 318), whose `length` stays writable: the elements
+    /// at `len` and above go, from the end; one that cannot go stops it there (false).
+    fn bare_set_length(&mut self, o: ObjId, len: u32, old: f64) -> bool {
+        let Some(obj) = self.obj_mut(o) else { return false };
+        if len as f64 >= old {
+            obj.alen = len;
+            return true;
+        }
+        if let Some(i) = cut_elements(obj, len) {
+            obj.alen = i + 1;
+            return false;
+        }
+        obj.alen = len;
+        true
     }
 
     /// OrdinaryDefineOwnProperty (10.1.6.1 / 10.1.6.3).
@@ -2735,6 +2743,21 @@ impl Vm {
         let (kl, kn, kp) = (self.k_length.clone(), self.keys.name.clone(), self.keys.prototype.clone());
         let (ka, kc) = (self.keys.arguments.clone(), self.keys.caller.clone());
         let Some(obj) = self.obj_mut(f) else { return };
+        if let Kind::Array(_) = &obj.kind {
+            // A new array (part 318): `length`, in front.
+            if obj.bare == 0 {
+                return;
+            }
+            obj.bare = 0;
+            let rest = core::mem::take(&mut obj.props);
+            let m = &mut obj.props;
+            m.reserve(1 + rest.places());
+            m.insert_new(kl, Prop::data(Value::Num(obj.alen as f64), true, false, false));
+            for (k, p) in rest.pairs() {
+                m.insert(k.clone(), p.clone());
+            }
+            return;
+        }
         if let Kind::Native { name, length, .. } = &mut obj.kind {
             // A function of the engine (part 315): `length`, `name`, in front.
             let (Some(name), length) = (name.take(), *length) else {
@@ -2781,6 +2804,10 @@ impl Vm {
     #[inline(never)]
     fn bare_own(&self, obj: &Object, k: &PropKey) -> Option<Option<Desc>> {
         let PropKey::Str(s) = k else { return None };
+        if let Kind::Array(_) = &obj.kind {
+            // A new array's `length` (part 318); any other key is in `props`.
+            return (crate::object::born_key(s) == 1).then(|| Some(Desc::data(Value::Num(obj.alen as f64), true, false, false)));
+        }
         if let Kind::Native { name, length, .. } = &obj.kind {
             let name = name.as_ref()?;
             return match crate::object::born_key(s) {
@@ -3442,7 +3469,7 @@ impl Vm {
         let (values, ap, ip) = (self.intr.array_values?, self.intr.array_proto?, self.intr.array_iter_proto?);
         let key = PropKey::Sym(self.wk.iterator);
         let ob = self.obj(o);
-        if ob.bare != 0 || !matches!(ob.kind, Kind::Array(_) | Kind::Arguments) {
+        if !matches!(ob.kind, Kind::Array(_) | Kind::Arguments) {
             return None;
         }
         let m = match ob.props.get(&key) {
@@ -5638,9 +5665,7 @@ impl Vm {
                     let len = self.array_len(ao);
                     let kl = self.k_length.clone();
                     if let Some(o) = self.obj_mut(ao) {
-                        if let Some(p) = o.props.get_at_mut(0, &kl) {
-                            p.slot = Slot::Data(Value::Num(len + 1.0));
-                        }
+                        put_array_len(o, &kl, len + 1.0);
                     }
                 }
             }
@@ -8953,10 +8978,63 @@ fn named_get<'a>(objects: &'a [Option<Object>], o: ObjId, k: &JsStr, hint: Optio
 #[inline]
 fn value_prop<'a>(base: &Value, k: &JsStr, objects: &'a [Option<Object>], string_proto: Option<ObjId>, k_length: &PropKey, hint: Option<&core::cell::Cell<u32>>) -> Option<Got<'a>> {
     match base {
-        Value::Obj(o) => named_get(objects, *o, k, hint).map(Got::Ref),
+        Value::Obj(o) => match named_get(objects, *o, k, hint) {
+            Some(v) => Some(Got::Ref(v)),
+            None => bare_array_len(objects, *o, k, k_length),
+        },
         Value::Str(s) if matches!(k_length, PropKey::Str(l) if l == k) => Some(Got::Num(s.len() as f64)),
         Value::Str(_) => named_get(objects, string_proto?, k, hint).map(Got::Ref),
         _ => None,
+    }
+}
+
+/// ArraySetLength (10.4.2.4) step 17 on the elements of `obj`: those at `len` and above are deleted from the end; the
+/// first that cannot be (not configurable; the dense ones all can) stops it, and its index is given. Elements below it
+/// stay, dense ones too (part 318: before, the dense part was cut at `len` even then).
+fn cut_elements(obj: &mut Object, len: u32) -> Option<u32> {
+    let mut stop = None;
+    if obj.props.index_count() > 0 {
+        let mut idx: Vec<u32> = obj.props.keys().iter().filter_map(|k| k.array_index()).filter(|i| *i >= len).collect();
+        idx.sort_unstable();
+        while let Some(i) = idx.pop() {
+            let key = PropKey::index(i);
+            if !obj.props.get(&key).map(|p| p.configurable).unwrap_or(true) {
+                stop = Some(i);
+                break;
+            }
+            obj.props.remove(&key);
+        }
+    }
+    let keep = stop.map_or(len as usize, |i| i as usize + 1);
+    if let Kind::Array(e) = &mut obj.kind {
+        if e.len() > keep {
+            e.truncate(keep);
+            // The dense part never ends with a hole.
+            while matches!(e.last(), Some(Value::Empty)) {
+                e.pop();
+            }
+        }
+    }
+    stop
+}
+
+/// `a.length` of a bare array (part 318), which `named_get` leaves to the long path.
+#[inline]
+fn bare_array_len<'a>(objects: &'a [Option<Object>], o: ObjId, k: &JsStr, k_length: &PropKey) -> Option<Got<'a>> {
+    let obj = objects.get(o.0 as usize)?.as_ref()?;
+    if obj.bare != 0 && matches!(obj.kind, Kind::Array(_)) && matches!(k_length, PropKey::Str(l) if l == k) {
+        return Some(Got::Num(obj.alen as f64));
+    }
+    None
+}
+
+/// Sets the `length` of an array, bare (part 318) or not (its first key, part 280); its writability is not looked at.
+#[inline]
+pub(crate) fn put_array_len(obj: &mut Object, kl: &PropKey, n: f64) {
+    if obj.bare != 0 {
+        obj.alen = n as u32;
+    } else if let Some(p) = obj.props.get_at_mut(0, kl) {
+        p.slot = Slot::Data(Value::Num(n));
     }
 }
 

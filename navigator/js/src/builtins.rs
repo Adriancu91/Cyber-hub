@@ -1815,7 +1815,10 @@ fn array_construct(vm: &mut Vm, _t: Value, args: &[Value], nt: Option<ObjId>) ->
             if len as f64 != n {
                 return vm.throw("RangeError", "Invalid array length");
             }
-            value_prop(vm, a, "length", Value::Num(n), true, false, false);
+            // (A new array is bare: its `length` waits beside, part 318.)
+            if let Some(o) = vm.obj_mut(a) {
+                o.alen = len;
+            }
             return Ok(Value::Obj(a));
         }
     }
@@ -1946,8 +1949,8 @@ fn cdp_n(vm: &mut Vm, o: ObjId, i: f64, v: Value) -> Res<()> {
 
 fn set_len(vm: &mut Vm, o: ObjId, n: f64) -> Res<()> {
     // The length is usually right already.
-    if let Object { kind: Kind::Array(_), props, .. } = vm.obj(o) {
-        if matches!(props.get_at(0, &vm.k_length), Some(Prop { slot: Slot::Data(Value::Num(x)), writable: true, .. }) if *x == n) {
+    if let Object { kind: Kind::Array(_), props, bare, alen, .. } = vm.obj(o) {
+        if *bare != 0 && *alen as f64 == n || matches!(props.get_at(0, &vm.k_length), Some(Prop { slot: Slot::Data(Value::Num(x)), writable: true, .. }) if *x == n) {
             return Ok(());
         }
     }
@@ -2611,10 +2614,8 @@ pub fn own_array_iter(vm: &Vm, it: &Value, next: &Value) -> Option<(ObjId, ObjId
         return None;
     }
     let Kind::ArrayIter { obj: Value::Obj(src), next: 0, kind: 1, done: false } = &vm.obj(*io).kind else { return None };
-    let a = vm.obj(*src);
-    let Kind::Array(_) = &a.kind else { return None };
-    let Some(Prop { slot: Slot::Data(Value::Num(len)), .. }) = a.props.get_at(0, &vm.k_length) else { return None };
-    Some((*io, *src, *len))
+    let Kind::Array(_) = &vm.obj(*src).kind else { return None };
+    Some((*io, *src, vm.array_len(*src)))
 }
 
 /// A step of a values iterator over a plain array, when the element is there below the length: one look at the array
@@ -2624,8 +2625,13 @@ fn array_iter_quick(vm: &mut Vm, it: ObjId) -> Option<Value> {
     let (src, idx) = (*src, *idx);
     let a = vm.obj(src);
     let Kind::Array(e) = &a.kind else { return None };
-    let Some(Prop { slot: Slot::Data(Value::Num(len)), .. }) = a.props.get_at(0, &vm.k_length) else { return None };
-    if idx as f64 >= *len {
+    let len = if a.bare != 0 {
+        a.alen as f64
+    } else {
+        let Some(Prop { slot: Slot::Data(Value::Num(len)), .. }) = a.props.get_at(0, &vm.k_length) else { return None };
+        *len
+    };
+    if idx as f64 >= len {
         return None;
     }
     let v = match e.get(idx as usize) {
