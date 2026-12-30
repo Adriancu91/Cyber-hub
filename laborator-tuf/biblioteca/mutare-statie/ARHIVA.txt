@@ -11,4 +11,4 @@ continut: 53 de fisiere
   ATRIBUIRI.md  = biblioteca/ATRIBUIRI.md din hub (la commitul de la 18:37)
 cai: A/<raft>/..., B/<raft>/..., C/<raft>/... (raftul "programare-en sicp" -> C/programare-en/sicp/), masurare/<raft>/adrian.jsonl
 
-trimiterea: 18:38:10 PICATA, inainte de orice octet (vezi posta/centru.md 30 dec 18:50).
+trimiterea: 18:38:10 picata (drept de administrator); dupa setarea data de Adrian: 18:54:50 -> 19:54:45, cod 0, primita intreaga de statie.

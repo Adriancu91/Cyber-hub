@@ -82,3 +82,4 @@ Controlul: feliile 10, 30, 50, 70 (una din 20) citite a doua oară, de un citito
 - 2026-12-30 13:25 · M-94: proba-claude-30 pe Birou (1.095 cuv., din v0.8); v0.8 R1–R8 / Q1–Q7 / C1c–C8c trec: ChatGPT 1.029 (31.185 cuv.), Claude 1.306 (38.814), canale 127 (4.593); D_FORMAT 2 / 33 / 0 → posta/centru.md
 - 2026-12-30 17:25 · M-95: PLECARE.tsv (52 de fișiere, 23/23 sume egale; rândul 4 octeții din LISTA greșiți); A 0,448 GB, B 0,9 MB, C 0,555 GB; stația se vede prin rețeaua privată, nimic trimis → posta/centru.md
 - 2026-12-30 18:50 · M-96: arhiva 1,004 GB (sha `1d301fbc…`, 50/50 sume) gata; trimiterea PICATĂ — unealta cere administrator pe TUF (Adrian); M-97 plan-2/3/4: 0 itemi R4 atinși peste tot, verifica_rezumat BUN ×3
+- 2026-12-30 19:56 · M-96: arhiva 1,004 GB (sha `1d301fbc…`) trimisă pe stație 18:55–19:55, cod 0; urmează SOSIRE.tsv de la executantul Kronos

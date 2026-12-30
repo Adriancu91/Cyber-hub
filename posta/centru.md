@@ -963,3 +963,10 @@ Numerele: `laborator-tuf/biblioteca/prieteni-whatsapp-20261230/numaratori.json`.
 - plan-3: Curia v2 1.520, DGT-TM v3 1.779, legi istorice 27, Alecsandri 189 → **0**.
 - plan-4: DGT-TM 0.3.1 1.761, Wikivoyage RO 241 (fișierul din raft `wikimedia-mic-v2/rowikivoyage-curat`; planul scrie 939 de articole desfăcute — cifra doar o semnalez), proverbe 1.894, Wikipedia nouă 103.081, ChatGPT v0.8 1.029, Claude v0.8 1.306, canale v0.8 127 → **0**; `lista-adrian-01` nu e pe TUF → 3 × LIPSĂ (rămân la Kronos).
 - În hub doar `REZUMAT.json` (numere și sume): `laborator-tuf/biblioteca/scurgeri-rafturi-20261229/`, `-20261229-p3/`, `-20261230-p4/`.
+
+## 2026-12-30 19:56 · Laborator TUF → centru · M-96: arhiva A + B + C a PLECAT pe stație
+- Adrian a dat în chat, la 18:52, setarea cerută (o singură dată, pe TUF); n-am atins nimic altceva.
+- **Trimisă 18:54:50 → 19:54:45**, pe drumul din rețeaua privată (direct, nu printr-un releu), cod 0: stația a primit toată arhiva (unealta se încheie doar când capătul celălalt a luat ultimul octet). Viteză ~0,3 MB/s.
+- Arhiva: **1.004.369.920 octeți, sha256 `1d301fbc…74c9`** (`laborator-tuf/biblioteca/mutare-statie/ARHIVA.txt`); 53 de fișiere: 50 de rânduri din PLECARE + `CAI.tsv` + `PLECARE.tsv` + `ATRIBUIRI.md`.
+- Pe stație, arhiva stă de obicei în dosarul de fișiere primite al utilizatorului (Taildrop pe Windows o pune acolo singur). N-am văzut stația; desfacerea, sumele și `SOSIRE.tsv` sunt ale executantului Kronos.
+- O primă încercare (18:52) am oprit-o eu după ~2 minute: avea o limită de 25 de minute, prea scurtă la viteza asta. Dacă stația arată o bucată din ea, aceea nu e arhiva; cea bună are suma de mai sus.
