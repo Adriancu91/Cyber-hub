@@ -1,5 +1,5 @@
 # Stare: Biblioteca lui Kronos (`biblioteca`)
-**Actualizat:** 2026-12-30 23:52 (ora României) · **de:** sesiunea biblioteca (tura a cincizeci și șasea; C-219, pornită de centru la 23:31)
+**Actualizat:** 2026-12-30 23:59 (ora României) · **de:** sesiunea biblioteca (tura a cincizeci și șasea; C-219, pornită de centru la 23:31)
 ## Acum
 - **C-219 (A) preluat.** `biblioteca/DOMENII.md`: (3) **catalogul pe domenii** al bibliotecii „gata” (domeniu · raft · cuvinte ·
   licență) și (1) **sursele pe domeniile lui Adrian**, cu licența citită azi. Româna „gata” (63,9 mil.) = drept 60,5 %, literatură
@@ -15,11 +15,12 @@
 Fără descărcare, ~5 min, un fir. Intrările: `articole.jsonl` `acc9fdf9…`, `w2_id_titlu.tsv` `e8d226b4…`, B2 `categorii.jsonl`/`arbore.tsv`,
 potrivirea `fdc52ada…`, domeniile `b601d878…`, calitatea `dca0aca0…`. În hub doar cele două `numaratori.json`
 (`laborator-tuf/biblioteca/wikipedia-ro-domenii-20261201/`). Judecata: V1–V8 (§5).
-**Rămase de ieri:** a doua rulare WhatsApp (`retete/text-adrian/RETETA.md` v0.6 §8); **PREDARE → kronos:** `LISTA.tsv` v1 pentru `SOSIRE.tsv` / MS2, MS4.
+**Mutarea pe stație, judecată (23:58):** **MS2 50 / 50** egale (`SOSIRE_S261.tsv` comparat de mine cu `LISTA.tsv`), **MS4 trece**
+(diferențe de numărare: A +37.512 cu proverbele, C +41.444; sumele egale) — `retete/mutare-statie/RETETA.md` §5. Rămasă: a doua rulare WhatsApp (`retete/text-adrian/RETETA.md` v0.6 §8).
 ## Urmează
 - La numere: tabelul pe domenii în `DOMENII.md`, apoi probele de 30 pe domenii (după Î88 (2)–(4)).
 - La Î89 (a): rețeta Bibliei 1914 (raft separat „religie”); *Sociologie Românească*: licența recitită de mine (DE RECITIT).
-- MS2 / MS4 la `SOSIRE.tsv`; manifestul WhatsApp `…-fara-titlu`.
+- Manifestul WhatsApp `…-fara-titlu` (la numerele Laboratorului).
 ## Blocaje
 - Aștept centrul (aprobare): **Î88** — Wikipedia RO pe domenii: numărătoarea (recomand da); apoi ce intră (recomand (a) toate, cu eticheta W2).
 - Aștept centrul (aprobare): **Î89** — Biblia 1914: regulile se bat (fără nume > 70 de ani vs. traducere fără traducător); recomand raft separat „religie”.

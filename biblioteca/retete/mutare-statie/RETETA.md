@@ -59,3 +59,13 @@ la fiecare rând; rândurile 21 și 23 sunt despărțite pe surse (21a–21g, 23
   fișierelor: A 448.361.275, B 673.434, C 555.249.369 = **1.004.284.078** (arhiva `tar` are 1.004.369.920: + `CAI.tsv`, `PLECARE.tsv`,
   `ATRIBUIRI.md` și antetele `tar` — se potrivește).
 - **MS2** (sosire = plecare) și **MS4** (cuvintele pe stație) le dă executantul Kronos în `SOSIRE.tsv` (S261) — încă nesosite la 20:37.
+
+## 5. MS2 și MS4 judecate (tura a cincizeci și șasea, 30 dec ~23:58), după `integrare/kronos/C-216/SOSIRE_S261.tsv` (S261)
+- **MS2 (scris înainte: sosire = plecare, la octet): 50 / 50 egale — TRECE.** Am comparat eu, rând cu rând, octeții și SHA-256 din
+  `SOSIRE_S261.tsv` cu `LISTA.tsv` v1 (= `PLECARE.tsv`): **50 de rânduri, 50 egale, 0 lipsă, 0 diferite** (MĂSURAT, program de
+  comparație rulat azi); coloana „rezultat” a executantului: 50 × „egal”.
+- **MS4 (cuvintele la învățare pe stație, numărate de Kronos; `stare/kronos.md`, 30 dec):** A **63.941.996** (cu proverbele) față de
+  63.904.484 + proverbele (**+37.512**, din care o parte sunt chiar proverbele, nenumărate de noi); B **83.326** = 83.326 (la fel);
+  C **92.274.087** față de 92.232.647 (**+41.444**, +0,045 %). Regula scrisă înainte: „o diferență de numărare nu oprește; o sumă
+  diferită oprește” — sumele sunt toate egale (MS2), deci **MS4 TRECE**; diferențele vin din felul de a tăia cuvintele, nu din
+  fișiere. Mutarea e încheiată din partea bibliotecii: MS1 23 / 23, MS2 50 / 50, MS3 7 / 7 (după îndreptarea rândului 4), MS4 trece.

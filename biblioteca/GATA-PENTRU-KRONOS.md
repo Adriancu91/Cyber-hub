@@ -126,4 +126,4 @@ Rețeta: `retete/mutare-statie/RETETA.md` v0; lista, un rând pe fișier (cale p
 intrarea în antrenare la „da”-ul pornirii. Cu totul < 1,1 GB (SOCOTIT). 23 de fișiere au suma în hub; la 3 (proverbe, ieșirile M-59) o scrie Laboratorul la plecare.
 Nu pleacă: „pus deoparte”, „deoparte”, WhatsApp (Î81), FineWeb-2 (Î78 = a), GPT-Neo, examenele.
 **La zi 30 dec 20:37 (v1):** arhiva A + B + C a plecat (M-96, 18:55–19:55) și a sosit pe stație (20:00). `LISTA.tsv` v1 = cele 50 de
-rânduri din `PLECARE.tsv`; **MS1 23 / 23**, **MS3 6 / 7** (rândul 4: octeții greșiți de mine în v0, suma bună) — `RETETA.md` §4. MS2, MS4: la `SOSIRE.tsv`.
+rânduri din `PLECARE.tsv`; **MS1 23 / 23**, **MS3 6 / 7** (rândul 4: octeții greșiți de mine în v0, suma bună) — `RETETA.md` §4. **La zi 30 dec 23:58:** **MS2 50 / 50** egale (`SOSIRE_S261.tsv`, comparat de mine), **MS4 trece** (Kronos: A 63.941.996 cu proverbele, B 83.326, C 92.274.087; diferențe de numărare, sumele egale) — `RETETA.md` §5.
