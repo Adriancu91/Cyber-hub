@@ -22,8 +22,7 @@ $P --export $E3/conversations-000/conversations.json --iesire $D --validare-vech
 ```
 În hub doar `numaratori-v06.json` + `wc -l` (în `laborator-tuf/biblioteca/export-claude-20261230/`); `cp $D/validare.txt $V` doar
 dacă trec C1–C8 (§9c). **Tot Laboratorului, doar numere:** N1–N5 din §9d (cele 2 sesiuni fără rutină, sesiunile canalelor,
-tabelul autorilor din `channels/messages.json`, dublurile între ele, lista `feedback`).
-- **PREDARE → kronos:** `adrian-chatgpt` (v0.5) și `adrian-chatgpt-voce`, în familia „datele noastre”, fiecare cu eticheta lui.
+tabelul autorilor din `channels/messages.json`, dublurile între ele, lista `feedback`). **PREDARE → kronos:** `adrian-chatgpt` v0.5 și `-voce` („datele noastre”).
 ## Urmează
 - Numerele v0.6 → C1–C8, manifestul `adrian-claude`; după N1–N5 și Î86: `extrage_adrian` 0.7.0 pentru canale (dacă da); apoi Î80, `old.gov.md`.
 ## Blocaje
