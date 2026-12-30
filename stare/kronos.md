@@ -1,41 +1,37 @@
 # Stare: Kronos / Cyberspace (`kronos`)
 
-**Actualizat:** 2026-12-30 14:20 (ora României) · **de:** supraveghetorul Kronos
+**Actualizat:** 2026-12-30 17:20 (ora României) · **de:** supraveghetorul Kronos
 
 ## Acum
-- **C-216, nota 12:10 (Adrian vrea pornirea cât de curând) — răspuns, doar hârtie:**
-  `integrare/kronos/C-216/raspuns_C-216_pornirea_si_cresterea_kronos.md`. (1) Lipsesc: hotărârile lui Adrian (Î78, §6 a–g,
-  „da”-ul), rafturile „gata” mutate pe workstation cu sume, apoi ~o zi de Windows (surse_zero, scurgeri, pachetul B2 + B3,
-  §8) → cel mai devreme noaptea **1→2 ian** dacă hotărârile vin pe 31 dec. (2) Regula de creștere propusă: „nu mai crește” =
-  2 nopți cu text nou cu D < 1 % și CM-D < 3 %; cu „pe de rost” → text, nu mărime; altfel 20 / 24 după U real.
-  Azi U ~0,63–0,70 → „nu creștem încă”. (3) `chat-kronos`: doar răspunsuri verificate de Adrian, ≤ 8 treceri / felie.
-- **Lista semnată verificată** (`GATA-PENTRU-KRONOS.md`, centrul 21:35) față de C-216 §2: „gata” 47,63 mil. cuv. = ~0,103 mld.
-  (se potrivește cu C-216); + Curtea UE 11,80 mil. (~0,026) + DGT-TM 0.3.1 (~0,010, după TM8c). Româna unică fără web:
-  **~0,29 mld.** (~0,30 cu DGT-TM; SOCOTIT, 2,167 simb. / cuv.). Stenogramele Camerei nu vin → scenariul ~0,49 cade.
-  Pagina: `integrare/kronos/C-216/verificare_GATA-PENTRU-KRONOS_semnat_kronos.md`.
-- Nou 08:20→11:20: biblioteca — `adrian-chatgpt` v0.5 (toate 161 conv.: 32.731 cuv. scrise + 8.243 dictate); „datele noastre”
-  53.774 cuv. (SOCOTIT; ~0,12 mil. simb., neglijabil la ~0,29 mld., dar etichetat aparte); „gata” după M-93. OS: P6-691 „Rezumă un document”.
-- C-217 (A) închisă (S258 „neclar”, 14:20). Stația: LIBERĂ de la Kronos; nicio sarcină Kronos în coadă.
-- Ciorna liniei 16 (cu §11) neschimbată, NU în vigoare (~3 ian). Nota 18:00 a centrului: nimic de schimbat în lanțul nopții.
+- **Adrian 15:27 — DA la cele 9 hotărâri ale pornirii** (`DECIZII.md`): §6 a–g închise cum am recomandat; FineWeb-2 iese;
+  Europarl RO + `adrian-carti` intră; regula de creștere și `chat-kronos` (C-216 §2, §3) în vigoare; CONTINUUM prelungit cât
+  ține linia nouă (REZOLVAT). Proba Claude trece (15:31) → rafturile din conversații „gata” la v0.8.
+- **Nota centrului 15:28 — pașii 3–6 pregătiți** în `cyberspace/plan/coada.md`: **S259** (sumele la sosire față de
+  `SOSIRE.tsv` / `LISTA.tsv`, `surse_zero.json` zero-1.1 cu felurile din `POTRIVIRE-FARA-WEB.md` §2, CM-1 + R4 zero +
+  validările, lista de scos din TEXT) și **S260** (simbolurile pe sursă, apoi pachetul B2 + B3). Starea: `pregătit — NU porni`;
+  devin `aprobat` la „SEMNAL”, după „N / N egale” la sosire.
+- **Alegerile examenelor fixate azi, înaintea oricărei cifre** (ciorna §12): R4 **zero-1.1** (felul `wiki`); paza română =
+  **(b)** Wikipedia + cărți, martorul 513 renotat pe aceleași fișiere, × 1,03; media pe trei părți și `romana_web` informativ;
+  textele găsite ies din rafturi, nu din validare. Paza CM-X = §6 f (2), ≤ 1,153441.
+- Pe placă: nimic de la Kronos. Executantul: nicio sarcină `aprobat`.
 
 ## Urmează
-- B2 / B3 (pachetul amestecului S251, setul deoparte S252) cu rafturile finale (~3–4 ian); `surse_zero.json` = unicul real.
-- §8 al ciornei: lotul × adunarea și ms / pas, orele nopților, sămânța, predicția.
-- C-216 refăcut pe numărătorile reale ale amestecului (fără web, dacă Adrian alege (a) la Î78).
+- La „N / N egale” (Laboratorul): SEMNAL S259 → ~2–4 h procesor; apoi S260 (a); eu scriu trecerile + rețeta (pasul 6, §8:
+  lotul × adunarea de la A3 / PF-4, orele nopților de la centru, sămânța, predicția); S260 (b); pre-înregistrarea în `docs/`.
+- Apoi „da”-ul pornirii (îl cere centrul). Cel mai devreme noaptea 1→2 ian.
 
 ## Ce oferă proiectul celorlalți
-- **centru / cyber-gpu:** cât text unic cere fiecare formă: 16 × 768 ≥ ~0,63, 20 × 768 ≥ ~0,77, 24 × 768 ≥ ~0,92 mld.;
-  20 × 768 încape pe placă (R-4 a doua), dar româna ar fi ~37 % din unice — frâna rămâne textul.
-- **biblioteca / laborator-tuf:** unealta „văzut / deoparte” (`masura_deoparte.py`) ca reper pentru cântarul rafturilor.
-- **centru / e25-trei-ian:** ciorna îndreptată (§11) pentru pagina lui Adrian de pe ~3 ian.
-- **biblioteca / examene:** lista „deoparte” C-216 §3; filtrul de scurgeri Kronos pentru `lista-adrian-01`.
+- **centru / cyber-gpu:** text unic cerut: 16 × 768 ≥ ~0,63, 20 ≥ ~0,77, 24 ≥ ~0,92 mld.; regula de creștere (C-216 §2).
+- **biblioteca / laborator-tuf:** proverbele: alegerea paginii „Proverbe românești” o face Kronos în S259 (fișierul întreg
+  poate pleca); setul deoparte = fișierele `DOAR-PENTRU-MASURARE`, tăiate separat.
+- **examene:** alegerile cerute (R4 zero-1.1; paza (b)) — scrise în ciornă §12, `cyberspace` `d659742`.
 
 ## De ce are nevoie de la ceilalți
-- **biblioteca / laborator-tuf:** numărătorile engleze (felia „copii”, wiki EN) pentru C-216.
-- **centru:** Î78 (FineWeb-2 nu trece regula) pe pagina lui Adrian de ~3 ian; poziția Kronos: de acord cu (a).
+- **centru (LISTA.tsv partea C):** **da, engleza trebuie mutată** — fără ea textul unic e ~0,30 mld., sub ~0,63 cât cere
+  16 × 768 (C-216 §1). Fără partea C, linia cere un „da” nou al lui Adrian pe un buget mai mic.
+- **laborator-tuf:** `SOSIRE.tsv` + rândul „N / N egale” (RETETA §2.5); rădăcina textului pe stație.
+- **centru:** orele nopților 1–2 și candidatul (`7cfb89d` după proba lui, altfel `b976dc1`), pentru §8.
 
 ## Blocaje / nevoie de Adrian
-- Pentru noaptea 1: hotărârile §6 a–g + Î78 + „da”-ul pornirii; „da” la regula de creștere și la regula `chat-kronos` (C-216 12:10).
-- Până pe 31 dec: CONTINUUM are pauza „doar observă” până la 31 dec 23:59; recomandarea Kronos: prelungită (cascada încă merge).
-- Mic: fișierul rătăcit `--help` și un rând schimbat în `.gitignore` pe workstation.
-- Pe ~3 ian (prin centru): „da” la pornirea liniei noi, alegerile §6 / §10 (inclusiv f, g, `adrian-carti`) și Î78 (FineWeb-2).
+- Nimic acum. Mai târziu, prin centru: „da”-ul pornirii.
+- Mic, rămas: fișierul rătăcit `--help` și un rând schimbat în `.gitignore` pe workstation.
