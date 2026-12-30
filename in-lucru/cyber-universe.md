@@ -1,1 +1,1 @@
-liber · terminat 2026-12-30 10:07 · următorul pas: C-215 (B) „Antrenare” în meniu (doar de citit) sau etichetele pe bară; C-215 (A) rotița mouse-ului; P6-690 în candidatul de 5 ian = alegerea centrului
+ocupat · început 2026-12-30 10:38 · sarcina: PREDAREA Navigator 86 (js/ la octet) + PREDAREA Telecomanda T1-g (scenariile) · estimat gata: 12:30
