@@ -1,0 +1,17 @@
+calibrare 24 x 768 3 x 128: 544 -> (18944, 18688) (MASURAT 18944 / 18688)
+calibrare 24 x 768 3 x 128: 746 -> (20480, 20224) (MASURAT 20480 / 20224)
+calibrare 24 x 768 3 x 128: 786 -> (20992, 20736) (MASURAT 20992 / 20736)
+calibrare 24 x 768 3 x 128: 425 -> (17920, 17664) (MASURAT 17920 / 17664)
+calibrare 24 x 768 3 x 128: 820 -> (20992, 20736) (MASURAT 20992 / 20736)
+calibrare 24 x 768 3 x 128: 721 -> (20480, 20224) (MASURAT 20480 / 20224)
+calibrare 24 x 768 3 x 128: 483 -> (18432, 18176) (MASURAT 18432 / 18176)
+calibrare 24 x 768 3 x 128: 447 -> (17920, 17664) (MASURAT 17920 / 17664)
+calibrare: 8 / 8
+staging_len_max 24 x 768 3 x 128 = 26880
+12 straturi 6 x 128: tranzitul 38400 B la Some(1217)...Some(1279) distincte
+12 straturi 6 x 128: tranzitul 38912 B la Some(1281)...Some(1343) distincte
+12 straturi 6 x 128: spatiul vechi 40960: capatul pierderilor peste el de la Some((1601, 41472, 41216)); tranzitul peste el de la Some((1600, 41216, 40960)); staging_len_max 52992 -> spatiul nou 53248
+16 straturi 6 x 128: tranzitul 38400 B la Some(1217)...Some(1279) distincte
+16 straturi 6 x 128: tranzitul 38912 B la Some(1281)...Some(1343) distincte
+16 straturi 6 x 128: spatiul vechi 40960: capatul pierderilor peste el de la Some((1601, 41472, 41216)); tranzitul peste el de la Some((1600, 41216, 40960)); staging_len_max 52992 -> spatiul nou 53248
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.53s
