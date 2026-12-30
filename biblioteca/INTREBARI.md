@@ -1140,7 +1140,8 @@ mare și liberă pentru ele e Wikipedia RO, deja pe TUF. **Întâi doar numără
 
 ## Î89 (aprobare, punctele 1, 3, 5 și 9) — C-219 D10: Biblia 1914, ediția Sfântului Sinod (Wikisource RO)
 Găsită azi în lista titlurilor `rowikisource-20261201` (citită 30 dec 23:45): **81 de pagini, 7.288.830 de octeți de wikitext**
-(MĂSURAT, tabelul `page`), **~0,9 mil. de cuvinte** (SOCOTIT). E în arhiva deja pe TUF; raftul Wikisource n-a luat-o.
+(MĂSURAT, tabelul `page`), **854.113 de cuvinte în 80 de cărți** (SOCOTIT cu un program de probă, fără trimiteri și
+marcaj; Evangheliile 79.643, Psaltirea 39.778, Pildele 15.663). E în arhiva deja pe TUF; raftul Wikisource n-a luat-o.
 Am citit pagina de titlu și primele capitole din *Facerea* și *Matei*: text curat, ș/ț corecte, scrierea din 1914 („erà”,
 „pre”, „Avraàm”), trimiteri între versete (de scos prin program); pagina nu spune după ce exemplar s-a cules.
 1. **Regulile se bat:** „publicat fără nume acum peste 70 de ani → intră” față de „traducere fără traducător scris → afară”

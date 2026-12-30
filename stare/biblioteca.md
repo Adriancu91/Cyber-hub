@@ -1,24 +1,28 @@
 # Stare: Biblioteca lui Kronos (`biblioteca`)
-**Actualizat:** 2026-12-30 20:41 (ora României) · **de:** sesiunea biblioteca (tura a cincizeci și cincea; nota centrului 17:36, C-216 17:35 / 20:31)
+**Actualizat:** 2026-12-30 23:52 (ora României) · **de:** sesiunea biblioteca (tura a cincizeci și șasea; C-219, pornită de centru la 23:31)
 ## Acum
-- **Mutarea pe stație, v1:** `retete/mutare-statie/LISTA.tsv` = cele **50 de rânduri din `PLECARE.tsv`** (M-95): calea exactă,
-  octeții și SHA-256 la fiecare rând; 21 și 23 despărțite pe surse; licențele ca rânduri `insotitor`. Judecat (`RETETA.md` §4):
-  **MS1 23 / 23** sume egale, **MS3 6 / 7** — rândul 4 (Wikivoyage) **745.554** octeți, greșeala mea din v0 (luasem octeții
-  textului din numărători), suma era bună; îndreptat. Fișierele: 1.004.284.078 o. (arhiva 1.004.369.920, se potrivește).
-- **Programare EN +4 cuvinte:** SICP…PostgreSQL = 1.770.328 (din manifeste), nu 1.770.324; `GATA` §1 r. 11 = **3.031.441**;
-  partea C = **92.232.647**, „propun să intre” = **156.137.131** (SOCOTIT). MS4 nu se oprește la așa ceva.
-- **Î81 (centrul 17:36) trecut:** `retete/text-adrian/RETETA.md` **v0.6** §8 — a doua rulare WhatsApp, `--fara-titlu`, dosar nou
-  `2026-12-30-fara-titlu`; predicția: 8 primite, 1 oprit (`CITESTE.txt`), **2.163** cuvinte, **9.770** caractere, 69 paragrafe,
-  validarea 0. `primire_text` 0.2.1: 11 teste verzi azi. Vorbele oamenilor **1.822**. `HOTARARI`, fișa, `GATA` §1c la zi.
-- **`old.gov.md` recitit de mine:** CC BY-SA 4.0 în subsol (și pe `gov.md`), `robots.txt` doar `Crawl-delay: 10`, 899 de pagini
-  în listă. Nimic adus, nicio rețetă: **Î87** (`INTREBARI.md`), `CATALOG` 9.15.
-## PREDARE → centru (Laborator): a doua rulare WhatsApp, `retete/text-adrian/RETETA.md` v0.6 §8 „A doua rulare”
-Fără descărcare, fără text citit; ~1 min. În hub doar `numaratori.json` → `manifeste/prieteni-whatsapp-2026-12-30-fara-titlu.json`.
-**PREDARE → kronos:** `LISTA.tsv` v1 (= `PLECARE.tsv`) pentru `SOSIRE.tsv` / MS2 și numărătoarea MS4 (A 63.904.484, B 83.326, C 92.232.647).
+- **C-219 (A) preluat.** `biblioteca/DOMENII.md`: (3) **catalogul pe domenii** al bibliotecii „gata” (domeniu · raft · cuvinte ·
+  licență) și (1) **sursele pe domeniile lui Adrian**, cu licența citită azi. Româna „gata” (63,9 mil.) = drept 60,5 %, literatură
+  veche 24,3 %, politică 15,0 %; **în fizică, chimie, natură, filosofie, biografii, credință: 0 cuvinte românești pe raft.**
+- **(2) Rețeta `retete/wikipedia-ro-domenii/` v0** — doar numără, fără aducere: Wikipedia RO 2026 (deja pe TUF) pe domeniile D01–D09,
+  despărțit „în W2 / nou”, cioturi, și **semnul de calitate al comunității** („Articole de calitate” 199, „Articole bune” 533).
+  Unealta nouă `unelte/numara_domenii` 0.2.0 (Rust `no_std`): 7 teste, proba de la capăt „proba trece”, martorul Python la fel.
+  Predicția (scrisă înainte): 200–300 mii de articole, **60–120 mil. de cuvinte**, V1–V8.
+- **Găsit: Biblia 1914, ediția Sfântului Sinod**, în Wikisource RO (în arhiva de pe TUF; raftul n-a luat-o): 80 de cărți,
+  **854.113 cuvinte** (SOCOTIT, program de probă), scrierea din 1914. Cornilescu: nu (murit 1975, recitit). Zanne: fără text cules.
+  Global Voices RO: CC BY 3.0, dar mic (~0,3 mil.).
+## PREDARE → centru (Laborator), doar după „da” la Î88 (1): `retete/wikipedia-ro-domenii/RETETA.md` §3
+Fără descărcare, ~5 min, un fir. Intrările: `articole.jsonl` `acc9fdf9…`, `w2_id_titlu.tsv` `e8d226b4…`, B2 `categorii.jsonl`/`arbore.tsv`,
+potrivirea `fdc52ada…`, domeniile `b601d878…`, calitatea `dca0aca0…`. În hub doar cele două `numaratori.json`
+(`laborator-tuf/biblioteca/wikipedia-ro-domenii-20261201/`). Judecata: V1–V8 (§5).
+**Rămase de ieri:** a doua rulare WhatsApp (`retete/text-adrian/RETETA.md` v0.6 §8); **PREDARE → kronos:** `LISTA.tsv` v1 pentru `SOSIRE.tsv` / MS2, MS4.
 ## Urmează
-- La `SOSIRE.tsv` (S261): MS2 (50 / 50) și MS4 judecate în `RETETA.md`; la manifestul `…-fara-titlu`: predicția de mai sus.
-- Apoi `primire_text` 0.2 (JSONL), rafturile „de verificat” din `GATA` (reviste, RoDraCor) după Î80 / Î87.
+- La numere: tabelul pe domenii în `DOMENII.md`, apoi probele de 30 pe domenii (după Î88 (2)–(4)).
+- La Î89 (a): rețeta Bibliei 1914 (raft separat „religie”); *Sociologie Românească*: licența recitită de mine (DE RECITIT).
+- MS2 / MS4 la `SOSIRE.tsv`; manifestul WhatsApp `…-fara-titlu`.
 ## Blocaje
-- Aștept centrul (aprobare): **Î87** — `old.gov.md`: rețeta (14 ore la 10 s), raft separat politic, fără oameni obișnuiți, până la 2021.
-- Aștept centrul (părere): proverbele — fișierul întreg cu alegerea la Kronos (propun) sau fișier separat (rețetă mică).
+- Aștept centrul (aprobare): **Î88** — Wikipedia RO pe domenii: numărătoarea (recomand da); apoi ce intră (recomand (a) toate, cu eticheta W2).
+- Aștept centrul (aprobare): **Î89** — Biblia 1914: regulile se bat (fără nume > 70 de ani vs. traducere fără traducător); recomand raft separat „religie”.
+- Aștept centrul (părere): **Î90** — Global Voices RO: recomand doar catalogat.
+- Aștept centrul (aprobare): **Î87** — `old.gov.md`. (Părere) proverbele: fișierul întreg cu alegerea la Kronos.
 - Aștept: **Î80**, **Î79**, **Î76**, **C-217**, **Î74**, **Î71**, T11 copii, **Î70**; proba cititorului WhatsApp (doar cu „da”-ul lui Adrian).

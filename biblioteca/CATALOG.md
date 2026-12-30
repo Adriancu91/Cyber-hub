@@ -286,6 +286,6 @@ catalogat. Toate se citesc întregi (sunt mici și dense; codul din ele se verif
 | # | sursa | licența (citită 30 dec) | mărimea | starea |
 |---|---|---|---|---|
 | 3.1d | Wikipedia RO pe domeniile D01–D09 (rafturile B2 → `potrivire/domenii_c219.tsv`), cu semnul de calitate al comunității | CC BY-SA 4.0 + GFDL (`legal.html`, 23:44) | 60–120 mil. de cuvinte cu tot (SOCOTIT) | rețeta de numărat `retete/wikipedia-ro-domenii/` v0; **Î88** |
-| 11.7 | Wikisource RO: Biblia 1914, ediția Sfântului Sinod (81 de pagini) | paginile CC BY-SA 4.0; tipăritura din 1914, fără traducători numiți | 7.288.830 o. de wikitext (MĂSURAT), ~0,9 mil. de cuvinte (SOCOTIT) | în arhiva de pe TUF; **Î89** |
+| 11.7 | Wikisource RO: Biblia 1914, ediția Sfântului Sinod (81 de pagini) | paginile CC BY-SA 4.0; tipăritura din 1914, fără traducători numiți | 7.288.830 o. de wikitext (MĂSURAT), 854.113 de cuvinte în 80 de cărți (SOCOTIT, program de probă) | în arhiva de pe TUF; **Î89** |
 | 3.7 | Global Voices în română | CC BY 3.0 (pagina de republicare; subsolul `ro.globalvoices.org`); `Crawl-delay: 10` | ~350 de articole ≤ 2022, ~0,3 mil. (SOCOTIT) | doar catalogat; **Î90** |
 | 1.11 | proverbele lui Zanne (1895–1912) | domeniu public, dar fără text cules | — | `NU-SE-POATE.md` |
