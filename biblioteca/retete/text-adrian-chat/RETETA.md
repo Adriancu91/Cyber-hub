@@ -1,6 +1,6 @@
 # Rețeta „mesajele lui Adrian din conversații” (raftul `adrian`) v0.6 — comanda C-218 (A); propusă, de verificat de centru
 
-- **v0.6 (30 dec 2026, ~09:20; nota centrului 08:31, structura exportului Claude M-91):** forma „listă” (§1) **confirmată** pe
+- **v0.6 (30 dec 2026, ~08:45; nota centrului 08:31, structura exportului Claude M-91):** forma „listă” (§1) **confirmată** pe
   `conversations` (42 de conversații, 2.944 de mesaje ale omului); `extrage_adrian` **0.6.0**: la om se numără tipul bucăților
   (`om:<tip>`), bucata de text ascunsă (`hidden_in_chat`) nu se ia, motivul nou **`D_SISTEM`** (DEOPARTE); 24 de teste, doar pe date
   inventate; comanda și predicția C1–C8 (§9b, §9c). `claude_code_cloud`: regula CC1–CC5 scrisă înainte + numărătorile N1–N5;
