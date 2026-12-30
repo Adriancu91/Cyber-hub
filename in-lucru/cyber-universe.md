@@ -1,1 +1,1 @@
-liber · terminat 2026-12-30 20:40 · următorul pas: candidatul nopții 1 cu P6-703 (c00fdea) sau verificarea din terminal — alegerea centrului; C-215 (A) rotița și paleta; C-216 --mareste-20 (+ R73) după candidatul de 5 ian
+ocupat · început 2026-12-30 20:37 · sarcina: RO73-2 / RO73-3 (predările e25-revizie-os) + lista probei C-216 nota 20:31 (3) · estimat gata: 22:30
