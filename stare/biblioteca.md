@@ -1,30 +1,26 @@
 # Stare: Biblioteca lui Kronos (`biblioteca`)
-**Actualizat:** 2026-12-30 08:47 (ora României) · **de:** sesiunea biblioteca (tura a cincizeci și una, din orar; nota centrului 08:31)
+**Actualizat:** 2026-12-30 09:40 (ora României) · **de:** sesiunea biblioteca (tura a cincizeci și doua; nota centrului 08:58)
 ## Acum
-- **ChatGPT v0.5 (M-92):** manifestele `manifeste/adrian-chatgpt-2026-12-30-v05.json` (scris: 1.031 + 12 mesaje, 32.731 + 331 de
-  cuvinte; înlocuiește v0.4) și `adrian-chatgpt-voce-2026-12-30.json` (dictat prin sită: 288 + 13, 8.243 + 194). `GATA` §1c:
-  „datele noastre” **53.774** (SOCOTIT), din care neatinse de AI 35.233. „Gata” doar după probele de 30 ale lui Adrian (M-93).
-- **Exportul Claude, `conversations`:** forma „listă” confirmată pe structura M-91 (42 de conversații, 2.944 de mesaje ale omului).
-  `extrage_adrian` **0.6.0** (24 de teste, doar pe date inventate): la om tipurile numărate (`om:<tip>`), bucata de text ascunsă
-  (`hidden_in_chat`) nu se ia, motivul nou **`D_SISTEM`** (DEOPARTE: etichete de sistem, notificări, sarcini programate,
-  rezumate de continuare). Celelalte ieșiri la octet ca 0.5.0 (MĂSURAT). Rețeta `text-adrian-chat` **v0.6 §9**; alegerea: doar proiectele.
-- **`claude_code_cloud`:** din structură, 3.701 din 3.703 sesiuni sunt rutine și **toate** cele 3.283 de texte ale omului din
-  `session_transcripts` sunt în ele → nu rămâne nimic. Regula CC1–CC5 scrisă înainte (§9d); **nimic luat** până la N1–N5 și Î86.
-  `channels/messages.json` are 270 de mesaje cu autor un cont de om — probabil ce tastează Adrian în canal (Î86).
-- **Celelalte** (`memories`, `reflections`, `feedback`, `frames`, `light_metadata`): nu se iau (§9e); `light_metadata` (e-mail,
-  IP-uri, plăți) niciodată.
-## PREDARE → centru (Laborator, ~3 min, fără descărcare, fără citit text) — rețeta v0.6 §9b, hub ≥ `d017a2c5d`
+- **Exportul Claude, `conversations` (Adrian 08:57: „regulile la fel ca la gpt”):** rețeta `text-adrian-chat` **v0.7** — comanda
+  §9f cu **`--alegere toate`**, aceeași listă `--cuvinte-lasate` și aceeași listă de cuvinte ca la ChatGPT; predicția **C1–C9** §9g,
+  scrisă înainte. Înlocuiesc §9b–§9c (v0.6 nerulată). `extrage_adrian` rămâne **0.6.0**; test nou → **25** (doar date inventate).
+  MĂSURAT pe exportul inventat: cu „toate” ieșirile la octet la fel, în numărători doar rândul `alegere`. Găsit și îndreptat: §9c C2
+  aștepta cheile formei „arbore” (`export_fisiere` …), care la forma „listă” nu apar.
+- **Î85 = a / a / a, Î86 = (a)** — trecute în `HOTARARI.md`. Canalele: după N1–N5, cu 0.7.0 și predicția lor; din cloud nimic până atunci.
+- **ChatGPT v0.5:** manifestele `adrian-chatgpt` (1.031 / 32.731) și `-voce` (288 / 8.243); „gata” doar după probele de 30 ale lui Adrian (M-93).
+## PREDARE → centru (Laborator, în ritmul lui, ~3 min, fără descărcare, fără citit text) — rețeta v0.7 §9f, hub ≥ `8ac8c6637`
 ```sh
 H=<hub>; B=<dosarul bibliotecii>; E3=<exportul Claude desfăcut, DEOPARTE>; P=$H/biblioteca/unelte/extrage_adrian/target/release/extrage_adrian
-(cd $H/biblioteca/unelte/extrage_adrian && cargo test --release --offline && cargo build --release --offline)   # 24 verzi
-mkdir -p $B/adrian-claude; V=$B/adrian-claude/validare.txt; touch $V; wc -l $V; D=$B/adrian-claude/2026-12-30-v06
-$P --export $E3/conversations-000/conversations.json --iesire $D --validare-veche $V
+(cd $H/biblioteca/unelte/extrage_adrian && cargo test --release --offline && cargo build --release --offline)   # 25 verzi
+L=$B/liste/cuvinte-ro-v1.txt; sha256sum $L   # = 65be39c6…a3dc54 (M-92), altfel oprire
+K=$B/primire/cuvinte.txt; sha256sum $K 2>/dev/null || echo "fara $K"
+mkdir -p $B/adrian-claude; V=$B/adrian-claude/validare.txt; touch $V; wc -l $V; D=$B/adrian-claude/2026-12-30-v07
+$P --export $E3/conversations-000/conversations.json --iesire $D --alegere toate --lista-cuvinte $L --cuvinte-lasate $K --validare-veche $V
 ```
-În hub doar `numaratori-v06.json` + `wc -l` (în `laborator-tuf/biblioteca/export-claude-20261230/`); `cp $D/validare.txt $V` doar
-dacă trec C1–C8 (§9c). **Tot Laboratorului, doar numere:** N1–N5 din §9d (cele 2 sesiuni fără rutină, sesiunile canalelor,
-tabelul autorilor din `channels/messages.json`, dublurile între ele, lista `feedback`). **PREDARE → kronos:** `adrian-chatgpt` v0.5 și `-voce` („datele noastre”).
+În hub doar `numaratori-v07.json` + cele trei rânduri (în `laborator-tuf/biblioteca/export-claude-20261230/`); `cp $D/validare.txt $V`
+doar dacă trec C1–C9. **Tot Laboratorului, doar numere:** N1–N5 (§9d). **PREDARE → kronos:** `adrian-chatgpt` v0.5 și `-voce` („datele noastre”).
 ## Urmează
-- Numerele v0.6 → C1–C8, manifestul `adrian-claude`; după N1–N5 și Î86: `extrage_adrian` 0.7.0 pentru canale (dacă da); apoi Î80, `old.gov.md`.
+- Numerele v0.7 → C1–C9, manifestul `adrian-claude-2026-12-30-v07`; după N1–N5: `extrage_adrian` 0.7.0 pentru canale; apoi Î80, `old.gov.md`.
 ## Blocaje
-- Aștept centrul (părere + aprobare): **Î86** — mesajele lui Adrian din `channels/messages.json` (CC4); recomand (a), după N3–N4.
-- Aștept centrul (părere): **Î85** (sita vocii; recomand a), **Î81** `prieteni-whatsapp`. Aștept: **Î80**, **Î79**, **Î76**, **C-217**, **Î74**, **Î71**, T11 copii, **Î70**.
+- Aștept Laboratorul: rularea v0.7 și N1–N5 (în ritmul lui, fără grabă).
+- Aștept centrul (părere): **Î81** `prieteni-whatsapp`. Aștept: **Î80**, **Î79**, **Î76**, **C-217**, **Î74**, **Î71**, T11 copii, **Î70**.
