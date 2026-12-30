@@ -50,4 +50,9 @@ Centrul i-a spus lui Adrian unde pune fișierele (`<biblioteca>/primire/adrian/`
   numărătorile se schimbă) și rețeta **v0.4 §8d** (rularea din nou, predicția P1–P8). Motivele scot 304 din 614 mesaje după
   lista din §8c (49,5 %) și 366 cu `FARA_TEXT` și `DUBLURA` (59,6 %); după cuvinte, `P_CHEIE` singur scoate 37.652 — numărătorile pe tipar
   vin cu v0.4 (nota centrului 04:41; Î84). Î82 = (1) a, (2) a (centrul, 04:41).
-
+- **30 dec 2026, 13:30 (tura a cincizeci și treia):** ChatGPT scris — proba de 30 citită de Adrian **trece** (12:00); dictatul —
+  **oprit de Adrian** (11:59: „Nu mai pune dictatul”; proba lui nu trecuse la 11:55): tot rămâne `D_VOCE`, deoparte.
+  Exportul Claude (`conversations`, alegerea „toate”) rulat de Laborator (09:42, C1–C9): 1.325 + 173 de mesaje, 43.527 + 7.064 de
+  cuvinte (MĂSURAT); manifestul `adrian-claude-2026-12-30-v07`. Gaura rapoartelor lipite (nota centrului 11:31): `extrage_adrian`
+  **0.7.0** cu `D_FORMAT` (DEOPARTE, doar scoate) și canalele (`--fel canale`, CC4); rețeta v0.8 §10, cu trei rulări noi și
+  predicțiile lor. Proba: a lui Adrian (scris trece; Claude: M-94); a cititorului bibliotecii nu se face (textul nu se citește).

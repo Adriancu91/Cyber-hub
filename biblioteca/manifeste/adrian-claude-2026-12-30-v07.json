@@ -1,0 +1,203 @@
+{
+ "raft": "adrian",
+ "ieșire": "adrian-claude (scris)",
+ "eticheta": "scris de Adrian, neatins de AI (doar mesajele lui, tastate, cuvânt cu cuvânt; răspunsurile asistentului nu se iau)",
+ "sursa": "exportul contului Claude al lui Adrian, `conversations` (42 de conversații), pe TUF, DEOPARTE (C-218; structura M-91; Adrian 30 dec 08:57)",
+ "licenta": "textul lui Adrian, dat de el pentru bibliotecă (DECIZII.md 29 dec 13:21, 30 dec 08:57); nu depinde de licențe străine",
+ "reteta": "biblioteca/retete/text-adrian-chat/RETETA.md v0.7 §9f (comanda), §9g (predicția)",
+ "unealta": "extrage_adrian 0.6.0",
+ "hub_unealta": "8ac8c6637 (Laboratorul a rulat de pe b91d2c17a)",
+ "rulare": "Laboratorul, 30 dec 2026 09:42 (M-93), dosarul adrian-claude/2026-12-30-v07 pe TUF; 3 s, cod 0",
+ "alegere": "toate (42 de conversații; AFARA_TITLU rămâne: 3 conversații, 36 de mesaje ale lui)",
+ "predictia": "C1–C9 trec toate (laborator-tuf/biblioteca/export-claude-20261230/N1-N5-si-v07.txt); citite din nou de biblioteca 30 dec 12:40: închiderea 1.410 + 1.325 + 173 = 2.908 = 2.944 − 36 (SOCOTIT din numere); la C9, cheile din `forma` și tipurile ne-`om:` diferă de ChatGPT după formă, cum scria C3 — în predicție",
+ "hotarari": "Î85 a / a / a; Î86 (a) doar pentru canale; Adrian 30 dec 08:57 (aceleași reguli ca la ChatGPT), 11:59 (fără dictat; aici nu e voce)",
+ "cifre": "MĂSURAT pe TUF (numaratori-v07.json, sha256 a602719006d4be1c0a306332480609c0f9ec21b87dcd996f05a7b2e9f08a9c4a)",
+ "lista_cuvinte_lasate": "fără primire/cuvinte.txt (ca la ChatGPT v0.5); lista de cuvinte a sitei dată, nefolosită (forma „listă” n-are voce)",
+ "export_sha256": "e112cbde4f2129ac77f5bdd2ca5bdb65bfb89314de83f9e403a2d55ab0dc48ea",
+ "export": {
+  "conversatii": 42,
+  "mesaje": 7027,
+  "mesaje_om": 2944,
+  "mesaje_asistent": 4083,
+  "mesaje_alt_vorbitor": 0,
+  "atasari": 2420
+ },
+ "alegere_conversatii": {
+  "AFARA_TITLU": {
+   "conversatii": 3,
+   "mesaje_om": 36
+  },
+  "ALEASA_CUVINTE": {
+   "conversatii": 8,
+   "mesaje_om": 2144
+  },
+  "ALEASA_TITLU": {
+   "conversatii": 3,
+   "mesaje_om": 505
+  },
+  "ALEASA_TOATE": {
+   "conversatii": 28,
+   "mesaje_om": 259
+  }
+ },
+ "motive": {
+  "DUBLURA": {
+   "mesaje": 3,
+   "cuvinte": 443
+  },
+  "D_COD": {
+   "mesaje": 12,
+   "cuvinte": 4390
+  },
+  "D_COPIAT": {
+   "mesaje": 11,
+   "cuvinte": 1193
+  },
+  "D_JURNAL": {
+   "mesaje": 5,
+   "cuvinte": 1856
+  },
+  "D_LUNG": {
+   "mesaje": 0,
+   "cuvinte": 0
+  },
+  "D_SISTEM": {
+   "mesaje": 0,
+   "cuvinte": 0
+  },
+  "D_VOCE": {
+   "mesaje": 0,
+   "cuvinte": 0
+  },
+  "FARA_TEXT": {
+   "mesaje": 436,
+   "cuvinte": 0
+  },
+  "LIMBA": {
+   "mesaje": 17,
+   "cuvinte": 203
+  },
+  "P_BANI": {
+   "mesaje": 12,
+   "cuvinte": 1781
+  },
+  "P_CHEIE": {
+   "mesaje": 29,
+   "cuvinte": 4542
+  },
+  "P_DATE": {
+   "mesaje": 6,
+   "cuvinte": 2118
+  },
+  "P_NUME": {
+   "mesaje": 66,
+   "cuvinte": 14798
+  },
+  "P_RETEA": {
+   "mesaje": 18,
+   "cuvinte": 2797
+  },
+  "P_SERIE": {
+   "mesaje": 1,
+   "cuvinte": 323
+  },
+  "SCURT": {
+   "mesaje": 743,
+   "cuvinte": 2745
+  },
+  "S_BANI": {
+   "mesaje": 15,
+   "cuvinte": 711
+  },
+  "S_FAMILIE": {
+   "mesaje": 6,
+   "cuvinte": 323
+  },
+  "S_FIRMA": {
+   "mesaje": 22,
+   "cuvinte": 1661
+  },
+  "S_SANATATE": {
+   "mesaje": 8,
+   "cuvinte": 1298
+  }
+ },
+ "motive_scot": "1.410 din 2.908 (48,5 %, sub jumătate; SOCOTIT)",
+ "starea": "NU e „gata”: (1) rularea din nou cu D_FORMAT (rapoartele lipite; nota centrului 11:31; rețeta v0.8 §10b, Q1–Q7) — mesajele de aici doar pot scădea; (2) proba de 30 citită de Adrian pe TUF (M-94 (1)). Nimic aprobat — ce intră în antrenare hotărăște Adrian, după filtrul lui Kronos",
+ "invatare": {
+  "mesaje": 1325,
+  "cuvinte": 43527,
+  "caractere": 233084
+ },
+ "validare": {
+  "mesaje": 173,
+  "cuvinte": 7064,
+  "de_ce": {
+   "V1_CHEIE": 173
+  }
+ },
+ "lista_validare": 1,
+ "luate_pe_alegere": {
+  "ALEASA_CUVINTE": 1103,
+  "ALEASA_TITLU": 275,
+  "ALEASA_TOATE": 120
+ },
+ "P_CHEIE_fel": {
+  "BEGIN": {
+   "mesaje": 0,
+   "cuvinte": 0,
+   "cu_semne_lipit": 0
+  },
+  "TOKEN": {
+   "mesaje": 10,
+   "cuvinte": 3012,
+   "cu_semne_lipit": 6
+  },
+  "PAROLA": {
+   "mesaje": 16,
+   "cuvinte": 1478,
+   "cu_semne_lipit": 1
+  },
+  "DOAR_HEX": {
+   "mesaje": 3,
+   "cuvinte": 52,
+   "cu_semne_lipit": 2
+  },
+  "DOAR_CALE": {
+   "mesaje": 0,
+   "cuvinte": 0,
+   "cu_semne_lipit": 0
+  },
+  "HEX_SI_CALE": {
+   "mesaje": 0,
+   "cuvinte": 0,
+   "cu_semne_lipit": 0
+  }
+ },
+ "tipuri_bucati": {
+  "document": 199,
+  "image": 569,
+  "injected_prompt_block": 120,
+  "om:document": 199,
+  "om:image": 569,
+  "om:injected_prompt_block": 120,
+  "om:text": 2898,
+  "om:tool_result": 46,
+  "text": 7956,
+  "thinking": 12002,
+  "tool_result": 22230,
+  "tool_use": 22252
+ },
+ "sha256": {
+  "invatare_jsonl": "abdddf902dbe21d29a12148446aec967040efd4097150e511fc805d51db8b5db",
+  "validare_jsonl": "b15ed79ec37f89a15c284b5125e1f7960b5ad01321e61af3142084b4635a93e9",
+  "deoparte_jsonl": "5f221d99c4f11d22075e5e343164ef561c748414c1df639d5935b4612ad8b457",
+  "validare_txt": "f8251a8c3601726c8f80f6af908d70ece1391e238df6965be9e9868caef2d1c5",
+  "invatare_voce_jsonl": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "validare_voce_jsonl": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+ },
+ "deoparte_sanatate": {
+  "mesaje": 8,
+  "cuvinte": 1298
+ }
+}

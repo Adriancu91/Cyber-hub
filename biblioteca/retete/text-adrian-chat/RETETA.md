@@ -1,4 +1,12 @@
-# Rețeta „mesajele lui Adrian din conversații” (raftul `adrian`) v0.7 — comanda C-218 (A); propusă, de verificat de centru
+# Rețeta „mesajele lui Adrian din conversații” (raftul `adrian`) v0.8 — comanda C-218 (A); propusă, de verificat de centru
+
+- **v0.8 (30 dec 2026, ~13:30; notele centrului 11:31, 11:59, 12:00; Adrian 11:59 și 12:00, `DECIZII.md`):** `extrage_adrian`
+  **0.7.0** (hub `d38f1cd50`, 28 de teste, doar pe date inventate). (1) Motivul nou **`D_FORMAT` → DEOPARTE** (rapoartele altor
+  sesiuni lipite de Adrian), cu semnele și pragurile scrise **înainte** de numărătorile M-94 (2), judecat după toate celelalte
+  reguli, deci **doar scoate** mesaje (§10a). (2) **Vocea oprită** (Adrian 11:59: „Nu mai pune dictatul”): comenzile nu mai dau
+  `--lista-cuvinte`; tot dictatul rămâne `D_VOCE`. (3) **Canalele** (`--fel canale`, Î86 = a, regula CC4, §10c). (4) Trei rulări
+  noi, cu predicțiile scrise înainte (§10b, §10d): ChatGPT și Claude din nou (cu `--iesire-veche`, care arată la octet că
+  nimic nu s-a adăugat și nu s-a schimbat), apoi canalele. Comenzile v0.5 §8e (7) și v0.7 §9f nu se mai rulează.
 
 - **v0.7 (30 dec 2026, ~09:14; Adrian 30 dec 08:57, `DECIZII.md`; nota centrului 08:58 din `COADA.md`):** la exportul Claude
   (`conversations`) **aceleași reguli ca la ChatGPT**: `--alegere toate`, `--cuvinte-lasate` și lista de cuvinte ca la v0.5;
@@ -545,3 +553,134 @@ Ce știu din structură (M-91, MĂSURAT de Laborator): 42 de conversații, 2.944
   ChatGPT. Manifestul: `manifeste/adrian-claude-2026-12-30-v07.json`; rândul în `GATA` §1c, familia „datele noastre”.
 - **Canalele** (`channels/messages.json`, Î86 = a): separat, după N1–N5, cu `extrage_adrian` 0.7.0 și predicția lor scrisă înainte;
   ieșirea `adrian-claude-canale`, validarea pe fir, aceeași alegere „toate”. Nimic din cloud până atunci.
+
+## 10. v0.8: `D_FORMAT`, vocea oprită, canalele (`extrage_adrian` 0.7.0; notele centrului 30 dec 11:31, 11:59, 12:00)
+Scris **înainte** de orice rulare cu 0.7.0 și înainte de numărătorile Laboratorului de la M-94 (2); după ce se văd cifrele nu se
+schimbă nimic (o schimbare = v0.9, cu motivul). Unealta: hub `d38f1cd50` sau mai nou.
+
+### 10a. `D_FORMAT` (DEOPARTE): semnele de formatare de mașină
+De ce: Adrian lipește uneori în mesajul lui răspunsul altei sesiuni (un raport, un studiu, „a doua părere”) — text scris de un
+model, cu rol de om, venit din altă conversație: `D_COPIAT` nu-l prinde, iar sub 400 de cuvinte nici `D_LUNG` (nota centrului
+11:31). Un mesaj cu **oricare** semn de mai jos merge `D_FORMAT` (păstrat pe TUF, în `deoparte/adrian.jsonl`, nefolosit):
+| semn | ce caută (pe rând; pragul) |
+|---|---|
+| `F_INGROSARE` | pe un rând, `**` lipit de un cuvânt și apoi încă un `**` lipit de un cuvânt (`**așa**`); `2**3` sau `** x **` nu |
+| `F_LISTA` | **cel puțin 3** rânduri care încep (după spații) cu `- `, `* `, `• `, `– ` ori cu 1–3 cifre urmate de `. ` sau `) ` |
+| `F_TITLU` | un rând care începe cu 1–6 `#` și un spațiu (`## Starea`); `#kronos` nu |
+| `F_TABEL` | un rând care, fără albul de la capete, începe cu `|` și are cel puțin 3 bare |
+| `F_COD_SCURT` | **cel puțin 2** bucăți de cod în rând (o pereche de apostrofuri întoarse pe același rând = o bucată) |
+| `F_RAPORT` | vorbele rapoartelor sesiunilor, scrise exact așa: `MĂSURAT`, `SOCOTIT`, `SCRIS DE SURSĂ`, `PREDARE →`, `Aștept centrul` (și cu `ş`), `Raportat centrului` |
+| `F_SAGEATA` | **cel puțin 2** săgeți `→` / `⇒` (tastatura nu le are; le scriu modelele) |
+- **Locul în ordine:** după `FARA_TEXT`, `P_*`, `S_*`, `D_SISTEM`, `D_COD`, `D_JURNAL`, `D_LUNG`, `D_VOCE`, `D_COPIAT`, `SCURT`, `LIMBA`
+  și **înainte** de `DUBLURA`. Deci regula **doar scoate**: un mesaj care fără ea ar fi căzut la alt motiv cade la același motiv;
+  doar unul care altfel s-ar fi luat merge `D_FORMAT` (și dublurile lui, care altfel ar fi fost `DUBLURA`). Validarea nu poate
+  crește (lista veche rămâne, V3 doar scade), deci nimic nu trece din validare la învățare. MĂSURAT pe exporturile inventate:
+  cu `--fara-format` (doar pentru comparații) ieșirile sunt la octet ca la 0.6.0; testul `d_format_doar_scoate_mesaje`.
+- **De ce aceste praguri, alese fără cifre:** centrul a scris semnele (îngroșarea, ≥ 3 rânduri de listă, titlul cu diez, tabelul)
+  și „eventual începuturi tipice de raport”; am adăugat bucățile de cod, vorbele rapoartelor din hub și săgețile, pe care Adrian
+  nu le tastează. Greșeala merge spre DEOPARTE (nu se pierde nimic; Adrian poate elibera un semn). Probat pe 10 texte inventate
+  obișnuite (o listă de 2 rânduri, `5**2`, o săgeată, o bucată de cod, `#kronos`, „măsurat” cu litere mici …): niciunul prins.
+- **Numerele noi** (`numaratori.json`): `motive.D_FORMAT`; `D_FORMAT_semne` (pe fiecare semn, mesajele `D_FORMAT` care îl au și
+  cuvintele lor; un mesaj poate avea mai multe semne) — sunt chiar numerele cerute la M-94 (2), pe ieșire; `D_FORMAT_reguli`
+  (pragurile). Cu `--iesire-veche <dosar>`: `fata_de_iesirea_veche` — fiecare mesaj scris luat acum e căutat după id în
+  `invatare/adrian.jsonl` și `DOAR-PENTRU-MASURARE/adrian.jsonl` ale rulării vechi, cu SHA-256 al textului: `la_fel`, `mutate`
+  (alt fișier), `schimbate` (alt text), `noi` (lipsă în vechi), `scoase` (cele vechi negăsite acum). Fără niciun text.
+- **Vocea:** fără `--lista-cuvinte` toate mesajele dictate rămân `D_VOCE` (`sita_voce.OPRITA`); codul sitei rămâne, nefolosit.
+
+### 10b. Comenzile pentru Laborator: ChatGPT și Claude din nou (~5 min, fără descărcare, fără citit text)
+```sh
+H=<hub ≥ d38f1cd50>; B=<dosarul bibliotecii>; E2=<exportul ChatGPT desfăcut>; E3=<exportul Claude desfăcut>
+P=$H/biblioteca/unelte/extrage_adrian/target/release/extrage_adrian
+(cd $H/biblioteca/unelte/extrage_adrian && cargo test --release --offline && cargo build --release --offline)   # 28 verzi (6+10+5+4+3)
+K=$B/primire/cuvinte.txt; KL=""; [ -f $K ] && { sha256sum $K; KL="--cuvinte-lasate $K"; } || echo "fara $K"   # ca la v0.5 / v0.7: „fara”
+# (1) ChatGPT
+X=""; for f in $E2/conversations-*.json; do X="$X --export $f"; done
+V=$B/adrian-chatgpt/validare.txt; wc -l $V; sha256sum $V          # lista de după v0.5 (9 conversații)
+D=$B/adrian-chatgpt/2026-12-30-v08                                 # dosar nou; dacă există, oprire
+$P --fel arbore $X --iesire $D --alegere toate $KL --validare-veche $V --iesire-veche $B/adrian-chatgpt/2026-12-30-v05
+# (2) Claude
+V3=$B/adrian-claude/validare.txt; wc -l $V3; sha256sum $V3          # lista de după v0.7 (1 conversație)
+D3=$B/adrian-claude/2026-12-30-v08
+$P --export $E3/conversations-000/conversations.json --iesire $D3 --alegere toate $KL --validare-veche $V3 --iesire-veche $B/adrian-claude/2026-12-30-v07
+```
+În hub: `numaratori-v08.json` al fiecăreia (lângă `-v05` / `-v07`, în dosarele lor din `laborator-tuf/biblioteca/`) și rândurile
+`sha256sum` / `wc -l`. `cp $D/validare.txt $V` și `cp $D3/validare.txt $V3` **doar dacă trec R1–R8, respectiv Q1–Q7**. Ieșirile
+v0.5 și v0.7 rămân pe TUF, nefolosite (nu se șterg). **Fără nicio probă nouă** pentru ChatGPT (Adrian 12:00: proba scrisului a
+trecut); proba Claude (`proba-claude-30.txt`, M-94 (1)) se face din ieșirea **v0.8** dacă nu e făcută încă, altfel rămâne cea din
+v0.7 (v0.8 doar scoate mesaje din ea).
+
+**Predicția ChatGPT (R1–R8; față de `numaratori-v05.json`, sha `a8859f73…01adc`; un punct căzut → oprire, numerele în hub, v0.9):**
+- **R1** testele 28 / 28; `versiune` = `extrage_adrian 0.7.0`; `$K` tot „fara” (altfel oprire: `P_NUME` s-ar schimba).
+- **R2** `export`, `export_fisiere`, `conversatii_repetate`, `noduri_copii_din_parinte`, `tipuri_bucati`, `alegere_conversatii`,
+  `P_CHEIE_fel`, `dictate` (1.035 / 16.195): toate = v0.5.
+- **R3** `motive`: **fiecare** cheie = v0.5, în afară de trei: `D_VOCE` = **909** (= 608 + 301: cele 301 care treceau sita rămân
+  acum deoparte; SOCOTIT: 1.035 − 126 căzute înainte la `P_*` / `S_*`), `D_FORMAT` = F (nou, oricât), `DUBLURA` ≤ 5.
+  `motive_dictate` = v0.5 la `P_*` / `S_*` (126), `D_VOCE` 909, restul 0; `sita_voce.OPRITA` = 909, celelalte 0;
+  `invatare_voce` și `validare_voce` 0.
+- **R4** închiderea: suma `motive` + `invatare` + `validare` (mesaje) = **3.737**; `invatare` + `validare` + `D_FORMAT` +
+  `DUBLURA` (mesaje) = **1.048** (= 1.031 + 12 + 5).
+- **R5** `fata_de_iesirea_veche`: `vechi_invatare` 1.031, `vechi_validare` 12, **`noi` 0, `mutate` 0, `schimbate` 0**,
+  `la_fel` = `invatare` + `validare`, `scoase` = 1.043 − `la_fel`. (Acesta e „doar scoate” al lui Adrian, 12:00.) Două feluri
+  în care ar putea ieși altfel, amândouă rare și amândouă **oprire**: un mesaj scris identic cu unul dictat luat la v0.5 (acolo
+  `DUBLURA`, acum luat: `noi` > 0), ori `D_FORMAT` care scoate toate cele 12 de la validare (V4 ar muta o conversație: `mutate` > 0).
+- **R6** `validare.de_ce` doar `V2_LISTA` (toate cele 9 conversații sunt acum în listă), ≤ 12; `lista_validare` = 9.
+- **R7** `luate_pe_alegere`: fiecare ≤ v0.5 la scris (`ALEASA_CUVINTE` ≤ 243, `ALEASA_TITLU` ≤ 3, `ALEASA_TOATE` ≤ 1.098 − ce era
+  voce); suma = `invatare` + `validare` (mesaje).
+- **R8** `D_FORMAT_semne`: fiecare semn ≤ `D_FORMAT.mesaje`; suma lor ≥ `D_FORMAT.mesaje` (fiecare mesaj are cel puțin un semn).
+- **De știut (nu oprește):** dacă `D_FORMAT` scoate peste 10 % din cele 1.043 (peste 104 mesaje), spun centrului înainte de
+  „gata” ce semne le-au prins (din `D_FORMAT_semne`), ca să hotărască dacă un semn prinde vorbirea lui Adrian. Altfel, după R1–R8,
+  `adrian-chatgpt` (scris) e **„gata”**, cum a hotărât Adrian la 12:00 (manifestul `adrian-chatgpt-2026-12-30-v08`).
+
+**Predicția Claude (Q1–Q7; față de `numaratori-v07.json`, sha `a6027190…a9c4a`):**
+- **Q1** ca R1. **Q2** `export`, `tipuri_bucati`, `alegere_conversatii`, `P_CHEIE_fel`: = v0.7; `dictate` 0.
+- **Q3** `motive`: fiecare = v0.7, în afară de `D_FORMAT` (nou) și `DUBLURA` ≤ 3; `D_SISTEM` 0, `D_VOCE` 0.
+- **Q4** închiderea: suma `motive` + `invatare` + `validare` = **2.908**; `invatare` + `validare` + `D_FORMAT` + `DUBLURA` = **1.501**
+  (= 1.325 + 173 + 3).
+- **Q5** `fata_de_iesirea_veche`: `vechi_invatare` 1.325, `vechi_validare` 173, `noi` 0, `mutate` 0, `schimbate` 0.
+- **Q6** `validare.de_ce` doar `V2_LISTA`, ≤ 173; `lista_validare` = 1. **Q7** ca R8; `sita_voce_reguli.lista_cuvinte_forme` 0.
+- **De știut:** pragul de 10 % ca la ChatGPT (150 de mesaje). „Gata” pentru `adrian-claude` doar după proba lui Adrian (M-94 (1)).
+
+### 10c. Canalele (`channels/messages.json`; Î86 = a, regula CC4 din §9d; `--fel canale`)
+Ce ia unealta (0.7.0, `citeste_canale`): o „conversație” = un **fir** (`thread_root_message_id`), cu titlul = numele canalului
+(`channels.json`, `content.name`), pentru alegerea §3 cu „toate”; mesajele firului în ordinea `created_at`. La om **doar** mesajele
+cu `author_account_uuid` = contul cu rolul `owner` din `memberships.json`; nu ajung la om, numărate în `canale.excluse` (primul
+câștigă): `C_ALT_CONT` (alt cont), `C_AGENT` (are și `author_agent_id` / `author_routine_id` / `relayed_from_routine_id`),
+`C_NOTICE`, `C_ATASARI` (are atașări: textul poate vorbi despre ele; mai strict decât „atașările nu se iau”), `C_FARA_TEXT`,
+`C_RUTINA` (textul, fără albul de la capete, identic după SHA-256 cu `prompt`-ul unei rutine din `routines.json` — dat mereu).
+La asistent (doar pentru `D_COPIAT`): mesajele agenților cu text. Apoi **toate** regulile pe mesaj, ca la celelalte exporturi
+(datele private întâi, `S_*`, `D_SISTEM`, …, `D_FORMAT`); `D_COPIAT` față de **toate** mesajele agenților scrise înainte (mai strict
+decât „același canal”). Validarea pe fire (V1–V4), listă proprie. Ieșirea: `adrian-claude-canale`.
+
+**Răspunsul pentru centru (11:31: câte mesaje are contul `owner` cu text), după tabelul N3 întreg:** **256** (MĂSURAT de Laborator:
+`autor cont | fara notice | text are` = 256; toate cele 270 cu autor cont sunt ale contului `owner`, 14 fără text); dintre cele 270,
+**30 au atașări** (`C_ATASARI`, nu se iau); cuvintele celor 256: **15.069**. Deci la om ajung cel mult 256 − cele cu atașări și text.
+N4: 10 din cele 256 au textul identic cu un text al omului din `session_transcripts` — dacă sunt prompturi de rutine, `C_RUTINA` le
+scoate; ce rămâne din cele 10 se vede în numere (mai jos).
+
+### 10d. Comanda pentru canale și predicția (C1c–C8c; ~1 min)
+```sh
+C=$E3/claude_code_cloud-000/claude_code_cloud; sha256sum $C/channels/messages.json $C/channels/channels.json $C/channels/memberships.json $C/routines.json
+mkdir -p $B/adrian-claude-canale; V4=$B/adrian-claude-canale/validare.txt; touch $V4; wc -l $V4     # aștept 0
+D4=$B/adrian-claude-canale/2026-12-30-v08
+$P --fel canale --export $C/channels/messages.json --canale $C/channels/channels.json --membri $C/channels/memberships.json \
+   --rutine $C/routines.json --iesire $D4 --alegere toate $KL --validare-veche $V4
+```
+În hub (`laborator-tuf/biblioteca/export-claude-20261230/`): `numaratori-canale-v08.json` și rândurile; `cp $D4/validare.txt $V4`
+doar dacă trec C1c–C8c. Textul, raportul și `deoparte/` rămân pe TUF, necitite.
+- **C1c** ca R1. **C2c** `canale`: `canale` 3, `conturi_owner` 1, `mesaje` 2.538, `cu_cont` 270, `cu_agent` 2.222, `fara_autor` 46,
+  `rutine` 773 (MĂSURAT în STRUCTURA / N3); `export.mesaje` 2.538, `export.conversatii` = `canale.fire` (între 3 și 2.538).
+- **C3c** `canale.excluse`: `C_ALT_CONT` 0, `C_AGENT` 0, `C_NOTICE` 0, **`C_ATASARI` 30**; `C_FARA_TEXT` ≤ 14; `C_RUTINA` ≤ 256;
+  `export.mesaje_om` + suma `excluse` = 270.
+- **C4c** `export.mesaje_om` + `C_RUTINA` ≤ **256** (cele cu text, minus cele cu atașări și text), iar
+  `export.mesaje_om` + `C_FARA_TEXT` + `C_RUTINA` = **240** (= 270 − 30).
+- **C5c** închiderea: suma `motive` + `invatare` + `validare` = mesajele omului din firele alese (`mesaje_om` minus `AFARA_TITLU`);
+  suma `alegere_conversatii` = `canale.fire` fire și `mesaje_om` mesaje; `alegere` = `toate`; `NEALEASA` nu apare.
+- **C6c** `D_SISTEM` 0 (N3: niciun semn de sistem la mesajele contului); `D_VOCE` 0; `dictate` 0.
+- **C7c** cuvintele luate (`invatare` + `validare`) ≤ **15.069**; `canale.cuvinte_owner` = 15.069 (aceeași numărătoare ca N3; dacă
+  diferă puțin, nu oprește, explic eu de ce).
+- **C8c** `validare.de_ce.V2_LISTA` 0; `lista_validare` ≥ 1 dacă sunt ≥ 10 fire cu mesaje luate; R8 la `D_FORMAT_semne`.
+- **De știut (nu oprește):** dacă motivele scot peste jumătate din `mesaje_om`, întreb centrul înainte de „gata”; dacă `C_RUTINA`
+  < 10, spun centrului câte din cele 10 de la N4 au rămas (pot fi texte ale lui Adrian pornite ca sesiune, ori prompturi lipite).
+  Un mesaj din canal identic cu unul din exportul `conversations` nu e prins aici (alt export): dublurile între rafturi le
+  prinde filtrul lui Kronos / `aduna_set`. „Gata” pentru `adrian-claude-canale`: doar după o probă de 30 citită de Adrian pe TUF
+  (ca la Claude), cerută de centru.
