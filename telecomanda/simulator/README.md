@@ -588,3 +588,27 @@ Predicțiile: `../predictii/T1f.md`. Prima dată pe pixeli adevărați ai OS-ulu
 **G7, cinstit:** o rulare întreagă a dat 8,9 cadre / s (sub 9), alta 9,2. Am pus pagina dinainte și pe cea nouă alternativ, de 13 ori fiecare: sub prag veche de 3 ori, nouă de 2. Deci nu vine din schimbare: „antrenarea” de probă e tulburată de procesorul împărțit al mașinii din cloud și regula coboară la treapta de 5 cadre. Pragul nu l-am mutat. Tot acolo proba citea antetul și în pauza de o clipă în care se măsoară antrenarea; acum așteaptă vorba „placa lucrează”.
 **De spus sesiunii OS, fără grabă:** căutarea „kronos” din bară pornește cu Enter programul de consolă, care iese pe loc cu codul 2, nu „Vorbeste cu Kronos”; de pe telefon pare că nu se întâmplă nimic.
 **Neprobat aici:** iPhone-ul (Safari), degetele și tastatura adevărate, Firefox, viteza adevărată, un model Kronos adevărat.
+
+## T3-c, telefonul și desktopul nou al OS-ului (30 dec 2026, seara) — SIMULARE în cloud, cu OS-ul în QEMU
+`cyber-universe`, `main` la `13efb1b`, QEMU fără KVM pe 2 procesoare virtuale; telefonul imitat de Chromium (390 × 844, doar degete); pagina predată la T3-b, **neschimbată**. **Nu e un telefon adevărat și nu ține locul probei Laboratorului.** Predicțiile: `../predictii/T3c.md`. Programul: `proba_t3c.py`.
+
+| Nr. | Ce | Cifra | Verdict |
+|---|---|---|---|
+| S1 | `proba_t1g.py`, neschimbată, pe `main` de azi | O1–O11 trec; 11,7 cadre / s | DA |
+| S2 | `proba_t3b.py`, neschimbată | F1–F11, F13 trec; mediana 90 ms | DA |
+| S3 | „kronos” + Enter | se deschide „Vorbeste cu Kronos” | DA |
+| S4 | atinsă eticheta ferestrei din spate | vine în față, controlul rămâne | DA |
+| S5 | 20 de atingeri cu până la ± 6 pixeli pe lângă (presupunerea mea, nu o măsurătoare pe degete) | ecranul întreg (eticheta 7,3 pixeli): 12 din 20; „Citeț” (16,8): 20 din 20 | DA |
+| S6 | marginea de jos și puțin sub ea | „Start”, „Cauta”, etichetele: niciun răspuns, 0 din 9 | DA (e o greșeală a OS-ului) |
+| S7 | fereastra micșorată din colț cu degetul | abatere 0,5 puncte din 4 | DA, după ce am reparat proba |
+| S8 | OS-ul la 1920 × 1080: legarea, copia, un rând scris | `CEC3`, identică, textul întreg | DA |
+| S9 | la 1920 × 1080, de la atingere la imagine | mediana 126 ms, p95 239 ms (procesor emulat) | DA |
+| S10 | la 1920 × 1080, eticheta | ecranul întreg 4,9 pixeli, „Citeț” 16,8, nimerită din prima | DA |
+| S11 | „Start”, apoi Esc, cu o fereastră deschisă | se închide fereastra, nu meniul | DA (greșeală a OS-ului) |
+| S12 | „Start” cu fereastra Kronos pe tot ecranul | meniul e deschis, dar nu se vede | DA (greșeală a OS-ului) |
+| S13 | OS-ul cu `../predare/T3c-meniu.diff` | S6 9 din 9, S5 16 din 20, S11 și S12 se întorc; `proba_t3b.py` trece; 7 scenarii ale OS-ului trec | DA, a doua oară |
+
+**Judecata, după regula scrisă înainte:** nimic de reparat în pagină, deci ea nu se schimbă și probele vecine nu s-au rulat din nou. Pentru OS: `../predare/T3c-cyber-universe.md`.
+**Greșeli ale probei, găsite la primele rulări:** la S7 săgeata mouse-ului intra în măsurătoarea ferestrei (abatere 9,6, apoi 208,5, amândouă false); la S6 Esc-ul probei închidea fereastra Kronos (așa am găsit S11); la S12 poza dinainte era luată cât fereastra încă se desena. La S13 pasul nou din scenariul `desktop` punea fereastra peste bară și a picat o dată; reparat pasul, nu OS-ul.
+**La 1920 × 1080** VGA-ul obișnuit din QEMU nu dă ecran OS-ului; merge cu `bochs-display`.
+**Neprobat aici:** iPhone-ul, degetele adevărate, meniul reparat la 1920 × 1080 (acolo cu diff-ul au trecut doar S8–S10), cele 11 minute (F12) pe `main` de seara, releul adevărat, placa.

@@ -1,1 +1,1 @@
-ocupat · început 2026-12-30 20:35 · sarcina: T3-c, telefonul cu OS-ul de azi (etichetele de pe bară, colțul tras, „kronos” + Enter), în QEMU, în cloud · estimat gata: 23:00
+liber · terminat 2026-12-30 21:36 · următorul pas: aștept sesiunea OS (`telecomanda/predare/T3c-cyber-universe.md`), proba Laboratorului (`telecomanda/predare/T3b-laborator-tuf.md`) și ferestrele pentru PROBA-T6.md

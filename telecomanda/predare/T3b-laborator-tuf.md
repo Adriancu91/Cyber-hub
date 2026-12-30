@@ -11,12 +11,14 @@ Ce are program se face singur. Toate cer Playwright cu Chromium; OS-ul se constr
 |---|---|---|---|
 | 1–7 | `python3 telecomanda/simulator/proba_t1g.py --os <dosar>` (~3 minute): legarea, controlul, textul, fișierele, fila ascunsă, reluarea, ca de pe un calculator | „proba: OK” | trece |
 | 8–10 | `python3 telecomanda/simulator/proba_t3b.py --os <dosar> --poze <dosar>` (~2 minute): telefonul imitat; editorul și Kronos deschise și scrise cu degetul; controlul luat și refuzat când apare lista automată; cele 4 cifre | „proba: OK” | trece, de 2 ori |
+| 10a | **nou, 30 dec seara:** `python3 telecomanda/simulator/proba_t3c.py --os <dosar>` (~2 minute; cu `--meniu` după ce `T3c-meniu.diff` e în `main`): etichetele de pe bară, colțul ferestrei, marginea ecranului, meniul Start | „proba: OK” | trece |
+| 10b | **nou:** aceeași, cu `--mare`: OS-ul la 1920 × 1080 (placa `bochs-display` din QEMU) | „proba: OK” | trece |
 | 11 | `xvfb-run -a python3 telecomanda/simulator/proba_t3b.py --os <dosar> --minute 11` | „proba: OK” | trece |
 | 12 | de mână, în Firefox: legarea, „Verifică”, un rând scris, un fișier dus și luat | la fel ca în Chromium | neprobat |
 | 13 | cifrele din antet la mouse, scris, fereastră trasă | doar scrise. Predicția mea la 1280 × 800, cu KVM: ≥ 13 cadre / s, 65 % | doar pe procesor emulat |
 | 14 | dacă aveți un telefon la îndemână, pe copia de probă: tastatura lui deschisă, o atingere pe „Comenzi” | panoul se deschide din prima | doar imitat |
 
-Predicția mea: 1–11 din prima, 85 %.
+Predicția mea: 1–11 din prima, 85 %. Pe `main` de seara (`13efb1b`) 1–10b trec aici; 11 n-a fost rulat din nou.
 
 ## Un rând la rezultat, vă rog
 Dacă `telecomanda` sau `telecomanda-cec3` mai cad după P6-693 (reparația e în `main` din 30 dec, 11:02): rândurile cu `telecomanda:` din jurnalul serial al acelei rulări.

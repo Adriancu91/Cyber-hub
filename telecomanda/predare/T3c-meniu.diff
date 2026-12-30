@@ -1,0 +1,280 @@
+diff --git a/kernel/src/main.rs b/kernel/src/main.rs
+index 6b3ffd26..cf5d3d93 100644
+--- a/kernel/src/main.rs
++++ b/kernel/src/main.rs
+@@ -12185,8 +12185,19 @@ fn test_desktop() {
+     wait_for("eticheta lui demo nu apare pe bara", &|| label(196, true));
+     let other = ui::create_window(0, "Proba bara", 200, 100).expect("test desktop: a doua fereastra");
+     wait_for("a doua eticheta nu apare (in fata)", &|| label(196, false) && label(376, true));
+-    click(260, h - 16); // demo's label
++    click(260, h - 1); // demo's label, at the very edge of the screen
+     wait_for("clicul pe eticheta nu aduce demo in fata", &|| ui::top_window().is_some_and(|(o, _)| o == demo) && label(196, true) && label(376, false));
++    // With a window over its place, the menu is above it and has the keys: Escape closes the menu, not the window in front.
++    let (sw, _) = ui::screen_size().unwrap();
++    // `ui::place` with three windows open: 244 / 2 + 3 * 30 from the top = its bottom edge is the bar's top edge.
++    let over = ui::create_window(0, "Peste meniu", sw - 2, h - 23 - 244).expect("test desktop: fereastra peste meniu");
++    assert!(screen(4, h - 32 - 60) == Some(0xF0F0F0) && screen(10, h - 16) == Some(START), "test desktop: fereastra nu acopera doar locul meniului");
++    click(46, h - 1);
++    wait_for("meniul nu e deasupra ferestrei", &|| screen(150, h - 32 - 6) == Some(MENU));
++    push_key(Key::Escape);
++    wait_for("Esc nu inchide meniul de deasupra ferestrei", &|| screen(150, h - 32 - 6) != Some(MENU));
++    assert!(ui::top_window().is_some_and(|(o, _)| o == 0), "test desktop: Esc a ajuns la fereastra din fata");
++    ui::close_window(0, over).expect("test desktop: inchid fereastra de peste meniu");
+     ui::close_window(0, other).expect("test desktop: inchid a doua fereastra");
+     wait_for("eticheta ferestrei inchise ramane", &|| label(196, true) && screen(376, h - 16) == Some(BAR));
+     push_key(Key::Char('q'));
+diff --git a/kernel/src/syscall/mod.rs b/kernel/src/syscall/mod.rs
+index 796f32dd..907cc83f 100644
+--- a/kernel/src/syscall/mod.rs
++++ b/kernel/src/syscall/mod.rs
+@@ -98,7 +98,9 @@ pub const SYS_FUTEX: u64 = 58;
+ /// P6-696 (C-215 (B), the program labels on the desktop's bar): taskbar(op, a, b). op 0 = the open windows into `a`
+ /// (at most `b` bytes) as `id<TAB>1|0<TAB>title` lines (1 = the one with the focus), in the order they were opened, without
+ /// the desktop; returns the full length (call again with a bigger buffer if it is larger). op 1 = window `a` in front with
+-/// the focus (E_NOT_FOUND: no such window, the desktop, or the screen is locked). Only the system's own programs: an
++/// the focus (E_NOT_FOUND: no such window, the desktop, or the screen is locked). op 2 = the menu of
++/// the caller's desktop is open at `a` = x | y << 16, `b` = width | height << 16, above the windows and with the keys
++/// (`b` = 0: closed). Only the system's own programs: an
+ /// installed app may not read other programs' window titles or move them (E_DENIED).
+ pub const SYS_TASKBAR: u64 = 59;
+ 
+diff --git a/kernel/src/syscall/ui.rs b/kernel/src/syscall/ui.rs
+index c7c7f5dd..08ad7d0d 100644
+--- a/kernel/src/syscall/ui.rs
++++ b/kernel/src/syscall/ui.rs
+@@ -170,6 +170,10 @@ pub fn taskbar(op: u64, a: u64, b: u64) -> i64 {
+             Ok(()) => 0,
+             Err(e) => ui_error(e),
+         },
++        2 => match ui::desktop_menu(sched::current_id(), (a & 0xFFFF) as usize, (a >> 16 & 0xFFFF) as usize, (b & 0xFFFF) as usize, (b >> 16 & 0xFFFF) as usize) {
++            Ok(()) => 0,
++            Err(e) => ui_error(e),
++        },
+         _ => E_INVALID,
+     }
+ }
+diff --git a/kernel/src/ui/mod.rs b/kernel/src/ui/mod.rs
+index 239a096b..4b0107d1 100644
+--- a/kernel/src/ui/mod.rs
++++ b/kernel/src/ui/mod.rs
+@@ -217,6 +217,17 @@ pub fn raise_window(id: WindowId) -> Result<(), UiError> {
+     Ok(())
+ }
+ 
++/// The desktop's menu (of the program on thread `owner`) open over the windows at (x, y), `w` x `h`; `w` = 0: closed.
++pub fn desktop_menu(owner: u64, x: usize, y: usize, w: usize, h: usize) -> Result<(), UiError> {
++    let mut guard = SERVER.lock();
++    let s = guard.as_mut().ok_or(UiError::NoWindow)?;
++    if !s.set_menu(owner, (w > 0 && h > 0).then(|| Rect::new(x, y, w, h))) {
++        return Err(UiError::NoWindow);
++    }
++    s.present();
++    Ok(())
++}
++
+ /// Closes every window of a program that ended (called by `proc::on_exit`).
+ pub fn close_owned(owner: u64) {
+     if !RUNNING.load(Ordering::Acquire) {
+diff --git a/kernel/src/ui/server.rs b/kernel/src/ui/server.rs
+index e695848a..a4b05d36 100644
+--- a/kernel/src/ui/server.rs
++++ b/kernel/src/ui/server.rs
+@@ -185,6 +185,8 @@ pub struct Server {
+     help_for: Option<u64>,
+     /// P6-TUF-56: the lock screen, while the screen is locked.
+     lock: Option<Lock>,
++    /// The desktop's open menu: this part of the desktop's window is drawn above the other windows and has the keys.
++    menu: Option<Rect>,
+ }
+ 
+ /// P6-TUF-56 (coada #54): the lock screen. While it is up no window is drawn or gets input; the vault's password
+@@ -228,6 +230,7 @@ impl Server {
+             sizing: None,
+             help_for: None,
+             lock: None,
++            menu: None,
+             damage: Some(Rect::new(0, 0, w, h)),
+         })
+     }
+@@ -368,6 +371,9 @@ impl Server {
+         if let Some(i) = self.index(id) {
+             let win = self.windows.remove(i);
+             self.add_damage(win.outer());
++            if win.background {
++                self.menu = None;
++            }
+             if let Some(top) = self.focus_index().map(|i| &self.windows[i]) {
+                 self.add_damage(top.title_bar()); // gains the focus color
+             }
+@@ -380,6 +386,19 @@ impl Server {
+         }
+     }
+ 
++    /// The desktop's menu opened over the other windows at `area` of its window, or closed (`None`). False = `owner` has no
++    /// desktop.
++    pub fn set_menu(&mut self, owner: u64, area: Option<Rect>) -> bool {
++        if !self.windows.iter().any(|w| w.background && w.owner == owner) {
++            return false;
++        }
++        for r in [self.menu, area].into_iter().flatten() {
++            self.add_damage(r);
++        }
++        self.menu = area;
++        true
++    }
++
+     fn index(&self, id: WindowId) -> Option<usize> {
+         self.windows.iter().position(|w| w.id == id)
+     }
+@@ -555,7 +574,14 @@ impl Server {
+         self.buttons = e.buttons;
+         let (cx, cy) = self.cursor;
+         if pressed {
+-            if let Some(mut i) = self.windows.iter().rposition(|w| w.outer().contains(cx, cy)) {
++            let on_menu = self.menu.is_some_and(|m| m.contains(cx, cy));
++            if let Some(mut i) = self.windows.iter().rposition(|w| if on_menu { w.background || w.overlay && w.outer().contains(cx, cy) } else { w.outer().contains(cx, cy) }) {
++                if self.menu.is_some() && !self.windows[i].background && !self.windows[i].overlay {
++                    // A press on another window closes the menu, as Escape does.
++                    if let Some(d) = self.windows.iter_mut().find(|w| w.background) {
++                        d.events.push_back(Event::Key(Key::Escape));
++                    }
++                }
+                 if self.windows[i].overlay {
+                     // P6-451: an overlay is never raised or focused and gets no clicks; it can only be moved.
+                     let w = &self.windows[i];
+@@ -708,7 +734,9 @@ impl Server {
+             self.help_for = self.focus_index().map(|i| self.windows[i].owner);
+             return;
+         }
+-        if let Some(i) = self.focus_index() {
++        // The desktop's menu, while it is open, has the keys.
++        let menu = self.menu.and_then(|_| self.windows.iter().position(|w| w.background));
++        if let Some(i) = menu.or_else(|| self.focus_index()) {
+             self.windows[i].events.push_back(Event::Key(k));
+         }
+     }
+@@ -796,7 +824,7 @@ impl Server {
+         }
+         let s = &mut self.screen;
+         s.set_clip(Some(area));
+-        draw_windows(s, &self.windows, area);
++        draw_windows(s, &self.windows, self.menu, area);
+         for (row, line) in CURSOR.iter().enumerate() {
+             for (col, b) in line.bytes().enumerate() {
+                 match b {
+@@ -815,12 +843,16 @@ static LAST_OUT_US: core::sync::atomic::AtomicU64 = core::sync::atomic::AtomicU6
+ const PACED_FRAME_US: u64 = 100_000;
+ 
+ /// Draws the desktop and `windows` (bottom to top; the topmost one that is not an overlay has the focus color) into `area`
+-/// of `s`. P6-451: overlays have a yellow title bar.
+-fn draw_windows<W: core::borrow::Borrow<Window>>(s: &mut Canvas, windows: &[W], area: Rect) {
++/// of `s`. P6-451: overlays have a yellow title bar. `menu`: the part of the desktop that is above every window but them.
++fn draw_windows<W: core::borrow::Borrow<Window>>(s: &mut Canvas, windows: &[W], menu: Option<Rect>, area: Rect) {
+     let (desktop, frame, idle, idle_text) = look();
+     s.fill(area, desktop);
+     let top = windows.iter().rposition(|w| !w.borrow().overlay).unwrap_or(usize::MAX);
++    let mut menu = menu.and_then(|m| m.intersect(area));
+     for (i, w) in windows.iter().map(|w| w.borrow()).enumerate() {
++        if w.overlay {
++            draw_menu(s, windows, menu.take(), area);
++        }
+         let o = w.outer();
+         if o.intersect(area).is_none() {
+             continue;
+@@ -871,6 +903,16 @@ fn draw_windows<W: core::borrow::Borrow<Window>>(s: &mut Canvas, windows: &[W],
+             }
+         }
+     }
++    draw_menu(s, windows, menu, area);
++}
++
++/// The desktop's own pixels in `menu`, again, over what was drawn there; then the clip is `area` as before.
++fn draw_menu<W: core::borrow::Borrow<Window>>(s: &mut Canvas, windows: &[W], menu: Option<Rect>, area: Rect) {
++    if let (Some(m), Some(d)) = (menu, windows.iter().map(|w| w.borrow()).find(|w| w.background)) {
++        s.set_clip(Some(m));
++        s.copy(d.x, d.y, d.client.width, d.client.height, d.client.pixels());
++        s.set_clip(Some(area));
++    }
+ }
+ 
+ impl Server {
+@@ -891,7 +933,7 @@ impl Server {
+         let mut s = Canvas::new(w, h, look().0);
+         // P6-451: overlays (the one-time password) never go into a picture.
+         let kept: Vec<&Window> = self.windows.iter().filter(|x| !x.overlay && !skip(x)).collect();
+-        draw_windows(&mut s, &kept, Rect::new(0, 0, w, h));
++        draw_windows(&mut s, &kept, self.menu.filter(|_| !window), Rect::new(0, 0, w, h));
+         let all = s.pixels();
+         if !window {
+             return Some((w, h, all.to_vec()));
+diff --git a/user/src/bin/desktop.rs b/user/src/bin/desktop.rs
+index 86c61b2f..08bb334a 100644
+--- a/user/src/bin/desktop.rs
++++ b/user/src/bin/desktop.rs
+@@ -296,6 +296,7 @@ impl Desktop {
+         self.draw_logo();
+         if self.menu_open {
+             self.draw_menu();
++            self.menu_on_top();
+         }
+         self.draw_bar();
+     }
+@@ -609,15 +610,23 @@ impl Desktop {
+         self.win.draw(&c, x, y);
+     }
+ 
++    /// The open menu above the windows, with the keys.
++    fn menu_on_top(&self) {
++        let (x, y, w, h) = self.menu_rect();
++        cyber_user::taskbar::menu(x, y, w, h);
++    }
++
+     fn set_menu(&mut self, open: bool) {
+         let was = self.menu_open;
+         self.menu_open = open;
+         if open {
+             (self.item, self.in_items) = (0, false);
+             self.draw_menu();
++            self.menu_on_top();
+             println!("desktop: meniu deschis ({} categorii, {} programe): {}", programe::CATEGORIES.len(), self.apps.count(), programe::CATEGORIES[self.group].1);
+         } else if was {
+             let (x, y, w, h) = self.menu_rect();
++            cyber_user::taskbar::menu(0, 0, 0, 0);
+             self.paint_bg(x, y, w, h);
+             self.draw_logo(); // the menu is wide enough to cover a part of it
+         }
+@@ -680,7 +689,7 @@ impl Desktop {
+         let (mx, my, mw, mh) = self.menu_rect();
+         let l = self.lay();
+         let label = self.labels.iter().find(|(_, from, to)| (*from..*to).contains(&x)).map(|t| t.0);
+-        if let (true, Some(id)) = (y >= self.bar_y() + 4 && y < self.bar_y() + BAR_H - 4, label) {
++        if let (true, Some(id)) = (y >= self.bar_y() + 4, label) {
+             // P6-696: the label's window comes in front (the menu closes first).
+             if self.menu_open {
+                 self.set_menu(false);
+@@ -688,9 +697,9 @@ impl Desktop {
+             let r = cyber_user::taskbar::raise(id);
+             println!("desktop: eticheta -> fereastra in fata{}", if r < 0 { " (refuzat)" } else { "" });
+             self.draw_bar();
+-        } else if y >= self.bar_y() + 4 && y < self.bar_y() + BAR_H - 4 && (START_X..START_X + l.start_w).contains(&x) {
++        } else if y >= self.bar_y() + 4 && (START_X..START_X + l.start_w).contains(&x) {
+             self.set_menu(!self.menu_open);
+-        } else if y >= self.bar_y() + 4 && y < self.bar_y() + BAR_H - 4 && (l.search_x..l.search_x + l.search_w).contains(&x) {
++        } else if y >= self.bar_y() + 4 && (l.search_x..l.search_x + l.search_w).contains(&x) {
+             self.set_menu(false);
+             launcher("");
+         } else if y >= self.bar_y() && x >= self.notice_at - 8 && self.crashes > self.crashes_seen {
+diff --git a/user/src/lib.rs b/user/src/lib.rs
+index 7501e208..3a96c53f 100644
+--- a/user/src/lib.rs
++++ b/user/src/lib.rs
+@@ -958,4 +958,9 @@ pub mod taskbar {
+     pub fn raise(id: u32) -> i64 {
+         syscall3(SYS_TASKBAR, 1, id as u64, 0)
+     }
++
++    /// The caller's desktop has its menu open at (x, y), `w` x `h`, above the windows and with the keys; `w` = 0: closed.
++    pub fn menu(x: usize, y: usize, w: usize, h: usize) -> i64 {
++        syscall3(SYS_TASKBAR, 2, (x | y << 16) as u64, (w | h << 16) as u64)
++    }
+ }
