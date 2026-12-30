@@ -10,7 +10,20 @@ Planul și pragurile: `navigator/js/docs/PLAN-N3b.md` (aprobat de centru, C-199,
 - Comanda, din `navigator/pagina/`: `cargo run --release --example wpt -- <copia WPT> dom/nodes`.
 - Pragurile: B1 = `dom/nodes` ≥ 50 %; B2 = `dom/events` ≥ 50 %.
 
-## Ultima măsurătoare (30 dec 2026, sesiunea 88)
+## Ultima măsurătoare (30 dec 2026, sesiunea 89)
+Cinci loturi mici în `cyber_js` (părțile 313–317), fiecare cu rândul și ținta scrise înainte de cod, măsurate pe rând în `callgrind`, iar la sfârșit și pe ceas. Păstrate 313 (`replace` cu expresie regulată neschimbată — a doua țintă atinsă doar la rotunjire), 315 (funcțiile motorului fără tabel de proprietăți până e nevoie), 316 (sărirea corpurilor de funcții la citirea preludiului), 317 (`new Set(tablou)` dintr-o privire); scoasă 314 (țintă ratată). Găsit pe drum și reparat: `replace` / `match` cu un `flags` schimbat puteau umple memoria calculatorului (o buclă fără sfârșit cerută chiar de standard); acum motorul se oprește curat.
+
+| Ce | Înainte | Acum |
+|---|---|---|
+| Toată pagina `bench/lumi-noi.html` (30 de lumi din fiecare fel), în instrucțiuni (`callgrind`) | 7,289 miliarde | 7,235 după 313, 7,194 după 315, 7,157 după 316, **7,113 miliarde** după 317 (−2,4 %) |
+| `s.replace(/…/, …)` (`sym_replace`), la fel | 170,4 milioane | **107,5 milioane** |
+| Funcțiile motorului (`make_native_named`) | 53,1 milioane, 80 260 de tabele | atât de mică încât nu mai apare singură; ~3 000 de tabele, făcute la nevoie |
+| Sărirea corpurilor (`Lexer::skip_body`) | 172,1 milioane | **136,0 milioane** |
+| `new Set(tablou)` (`collections::fill`) | 112,6 milioane | **68,1 milioane** |
+| Pagina întreagă pe ceas (60 din fiecare, timpul procesorului, de 12 ori, pe rând, programul de la începutul sesiunii și cel de acum) | 3,62–4,51 s (media 3,89) | **3,48–4,12 s** (media 3,80; ~2 % mai repede, în zgomotul mare al acestui calculator) |
+| WPT | — | nemăsurat (nicio schimbare nu atinge ce vede o pagină; testele paginii, 252, verzi) |
+
+## Măsurătoarea din sesiunea 88 (30 dec 2026)
 Șapte loturi mici în `cyber_js` (părțile 306–312), fiecare cu rândul și ținta scrise înainte de cod, măsurate pe rând în `callgrind`, iar la sfârșit și pe ceas. Păstrate 306 (semnele colectorului într-o hartă de biți), 307 (și mediile; strângerea după hărți — pe jumătate), 308 (destructurarea cu chei scrise — pe jumătate), 309 (numele metodelor cu nume calculat); scoase 310, 311, 312 (ținte ratate). Ca lecție: harta de biți a dat pe ceas de ~7 ori mai mult decât în instrucțiuni (−1,0 % instrucțiuni, −7,5 % pe ceas) — colectorul e legat de memorie, nu de calcul.
 
 | Ce | Înainte | Acum |

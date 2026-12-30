@@ -1,1 +1,1 @@
-ocupat · început 2026-12-30 08:45 · sarcina: N3b lotul B6 (părțile 313+: căutarea cheilor care lipsesc, tablourile noi) + RO67-1 (comentariul din value.rs) · estimat gata: 11:15
+liber · terminat 2026-12-30 10:20 · următorul pas: tablourile noi fără tabel pentru `length` (ca funcțiile motorului din partea 315); în preludiu `lazy` și ștergerea numelor în lumile worker
