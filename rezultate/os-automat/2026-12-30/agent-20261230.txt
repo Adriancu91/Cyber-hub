@@ -76,3 +76,12 @@ Rețeaua merge (100 Mb/s), discurile și stick-ul sunt montate. Nu apare nicio e
 - Sistemul a blocat 11 scrieri ale placii video care incercau sa iasa din zona permisa, toate la pasul i8e-golden. Testul a trecut totusi.
 - Firul 9 s-a oprit fortat (cod -9), la 405,8 s.
 
+2026-12-30 17:39 tura 1
+**Ce ruleaza:** calculatorul a pornit acum ~50 de secunde si e la testul automat 2 din 3 (test pe placa, 200 de pasi). Nu are inca rezultate: nu apar pasi facuti, viteza sau pierderi. Alte lucrari nu sunt.
+
+**Memoria:** aproape toata e libera (~130 GB), sistemul foloseste ~57 MB. Temperatura nu apare in date.
+
+**Internet:** merge (100 Mb/s, adresa primita). Discurile si stick-ul USB sunt montate cu scriere permisa, iar oprirea de urgenta e activa.
+
+**Abateri:** nu sunt erori sau avertismente. Doua mici observatii din jurnal: placa de retea nu a trimis semnalul ca a terminat initializarea (totusi functioneaza), iar pasii ei de pornire au fost testati doar pe simulare. Cititorul de carduri e gol, ceea ce e normal.
+
