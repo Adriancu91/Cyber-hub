@@ -1,0 +1,4 @@
+1 loc destul: azi 25 panze, cu reparatia 25 (cel mult 26); marimea la eliberare (840, 600) / (840, 600): TRECE
+2 latimea la margine: azi 185 panze, cu reparatia 25 (cel mult 27); marimea la eliberare (650, 600) / (650, 600): TRECE
+3 sub inaltimea minima: azi 225 panze, cu reparatia 50 (cel mult 60); marimea la eliberare (840, 200) / (840, 200): TRECE
+TOATE TREC
