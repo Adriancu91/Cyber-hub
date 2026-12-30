@@ -1,1 +1,1 @@
-liber · terminat 2026-12-30 10:25 (sesiunea 555) · următorul pas: coada goală; P683 confirmat (T555); N-3b / N-1 la prima noapte (5 ian, OS + centrul); R-4 / „fără acc”: Adrian ~3 ian; F7N după 5 ian
+ocupat · început 2026-12-30 12:06 · sarcina: C-216 nota 11:31 — regula și lista probei 20 × 768 (6 × 4, fără acc + R-4) · estimat gata: 13:30
