@@ -1,0 +1,183 @@
+{
+ "raft": "adrian",
+ "ieșire": "adrian-chatgpt (scris)",
+ "eticheta": "scris de Adrian, neatins de AI (doar mesajele lui, tastate, cuvânt cu cuvânt; răspunsurile asistentului nu se iau)",
+ "înlocuiește": "manifeste/adrian-chatgpt-2026-12-30.json (v0.4, doar cele 4 conversații despre proiecte; mesajele lor sunt și aici)",
+ "sursa": "exportul celuilalt cont de conversații al lui Adrian (ChatGPT), 2 fișiere, pe TUF, DEOPARTE (C-218; Adrian 30 dec 00:42, 00:51, 06:11)",
+ "licenta": "textul lui Adrian, dat de el pentru bibliotecă (DECIZII.md 29 dec 13:21, 30 dec 00:43, 06:11); nu depinde de licențe străine",
+ "reteta": "biblioteca/retete/text-adrian-chat/RETETA.md v0.5 §8e",
+ "unealta": "extrage_adrian 0.5.0",
+ "hub_unealta": "d025cec57",
+ "rulare": "Laboratorul, 30 dec 2026 07:27 (M-92), dosarul adrian-chatgpt/2026-12-30-v05 pe TUF",
+ "alegere": "toate (161 de conversații; AFARA_TITLU rămâne: 1)",
+ "predictia": "P1–P10 trec toate (laborator-tuf/biblioteca/adrian-chatgpt-20261230/MARIMI.txt, rularea a treia)",
+ "hotarari": "Î82 (1) a, (2) a; Î84 (a); Adrian 30 dec 06:11 (toate conversațiile, S_SANATATE deoparte, vocea „scrisă corect”); Î85 așteaptă centrul",
+ "cifre": "MĂSURAT pe TUF (numaratori-v05.json, sha256 a8859f732aa39fd58fa64569999c5ab776a15c2282d7288455ade37649d01adc)",
+ "export_sha256": "842d977a1a0b0dfa42c22b78d62e89592591d24c3ae10a0821623a8f45487b8e,3dfe2bd6ee2555d0bbaabeae67e3b7be11e71395944db14594fc3220606ae26b",
+ "export": {
+  "conversatii": 161,
+  "mesaje": 12234,
+  "mesaje_om": 3739,
+  "mesaje_asistent": 8495,
+  "mesaje_alt_vorbitor": 0,
+  "atasari": 515
+ },
+ "alegere_conversatii": {
+  "AFARA_TITLU": {
+   "conversatii": 1,
+   "mesaje_om": 2
+  },
+  "ALEASA_CUVINTE": {
+   "conversatii": 3,
+   "mesaje_om": 605
+  },
+  "ALEASA_TITLU": {
+   "conversatii": 1,
+   "mesaje_om": 9
+  },
+  "ALEASA_TOATE": {
+   "conversatii": 156,
+   "mesaje_om": 3123
+  }
+ },
+ "motive": {
+  "DUBLURA": {
+   "mesaje": 5,
+   "cuvinte": 369
+  },
+  "D_COD": {
+   "mesaje": 36,
+   "cuvinte": 6514
+  },
+  "D_COPIAT": {
+   "mesaje": 11,
+   "cuvinte": 439
+  },
+  "D_JURNAL": {
+   "mesaje": 5,
+   "cuvinte": 440
+  },
+  "D_LUNG": {
+   "mesaje": 0,
+   "cuvinte": 0
+  },
+  "D_VOCE": {
+   "mesaje": 608,
+   "cuvinte": 4424
+  },
+  "FARA_TEXT": {
+   "mesaje": 301,
+   "cuvinte": 0
+  },
+  "LIMBA": {
+   "mesaje": 108,
+   "cuvinte": 11326
+  },
+  "P_BANI": {
+   "mesaje": 27,
+   "cuvinte": 3984
+  },
+  "P_CHEIE": {
+   "mesaje": 376,
+   "cuvinte": 111876
+  },
+  "P_DATE": {
+   "mesaje": 36,
+   "cuvinte": 10729
+  },
+  "P_NUME": {
+   "mesaje": 141,
+   "cuvinte": 15410
+  },
+  "P_RETEA": {
+   "mesaje": 25,
+   "cuvinte": 6167
+  },
+  "P_SERIE": {
+   "mesaje": 1,
+   "cuvinte": 15
+  },
+  "SCURT": {
+   "mesaje": 619,
+   "cuvinte": 2057
+  },
+  "S_BANI": {
+   "mesaje": 35,
+   "cuvinte": 2255
+  },
+  "S_FAMILIE": {
+   "mesaje": 14,
+   "cuvinte": 302
+  },
+  "S_FIRMA": {
+   "mesaje": 29,
+   "cuvinte": 2884
+  },
+  "S_SANATATE": {
+   "mesaje": 16,
+   "cuvinte": 3681
+  }
+ },
+ "starea": "NU e „gata”: doar după proba de 30 citită de Adrian pe TUF (M-93); nimic aprobat — ce intră în antrenare hotărăște Adrian, după filtrul lui Kronos",
+ "invatare": {
+  "mesaje": 1031,
+  "cuvinte": 32731,
+  "caractere": 178324
+ },
+ "validare": {
+  "mesaje": 12,
+  "cuvinte": 331,
+  "de_ce": {
+   "V1_CHEIE": 9,
+   "V2_LISTA": 3
+  }
+ },
+ "lista_validare": 9,
+ "luate_pe_alegere": {
+  "ALEASA_CUVINTE": 243,
+  "ALEASA_TITLU": 3,
+  "ALEASA_TOATE": 1098
+ },
+ "P_CHEIE_fel": {
+  "BEGIN": {
+   "mesaje": 0,
+   "cuvinte": 0,
+   "cu_semne_lipit": 0
+  },
+  "TOKEN": {
+   "mesaje": 149,
+   "cuvinte": 46069,
+   "cu_semne_lipit": 79
+  },
+  "PAROLA": {
+   "mesaje": 10,
+   "cuvinte": 282,
+   "cu_semne_lipit": 2
+  },
+  "DOAR_HEX": {
+   "mesaje": 205,
+   "cuvinte": 60393,
+   "cu_semne_lipit": 146
+  },
+  "DOAR_CALE": {
+   "mesaje": 3,
+   "cuvinte": 962,
+   "cu_semne_lipit": 2
+  },
+  "HEX_SI_CALE": {
+   "mesaje": 9,
+   "cuvinte": 4170,
+   "cu_semne_lipit": 2
+  }
+ },
+ "deoparte_sanatate": {
+  "mesaje": 16,
+  "cuvinte": 3681
+ },
+ "sha256": {
+  "invatare_jsonl": "23193eecf366a543a3bb24e464e37c664d6604e39e0303ec08383ddad8f97c01",
+  "validare_jsonl": "d94d73f2f2c2abbd57d4351c806994e3a371d83dcdd90a43988af63b096277ea",
+  "deoparte_jsonl": "499960fbcfa283d0aa92a7a9709fa86ddc2eaa4119d24eb124892877e1671ad9",
+  "validare_txt": "dae421f4a6cef6f1f81545dcf4d33caf203641bdf24347097c32f43de6f48892"
+ }
+}

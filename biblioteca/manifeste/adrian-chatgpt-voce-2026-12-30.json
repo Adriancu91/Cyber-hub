@@ -1,0 +1,255 @@
+{
+ "raft": "adrian",
+ "ieșire": "adrian-chatgpt-voce (dictat)",
+ "eticheta": "dictat de Adrian, transcris de o mașină (vorbele lui; literele le-a scris programul de transcriere); doar mesajele care au trecut sita vocii",
+ "sursa": "exportul celuilalt cont de conversații al lui Adrian (ChatGPT), 2 fișiere, pe TUF, DEOPARTE (C-218; Adrian 30 dec 00:42, 00:51, 06:11)",
+ "licenta": "textul lui Adrian, dat de el pentru bibliotecă (DECIZII.md 29 dec 13:21, 30 dec 00:43, 06:11); nu depinde de licențe străine",
+ "reteta": "biblioteca/retete/text-adrian-chat/RETETA.md v0.5 §8e",
+ "unealta": "extrage_adrian 0.5.0",
+ "hub_unealta": "d025cec57",
+ "rulare": "Laboratorul, 30 dec 2026 07:27 (M-92), dosarul adrian-chatgpt/2026-12-30-v05 pe TUF",
+ "alegere": "toate (161 de conversații; AFARA_TITLU rămâne: 1)",
+ "predictia": "P1–P10 trec toate (laborator-tuf/biblioteca/adrian-chatgpt-20261230/MARIMI.txt, rularea a treia)",
+ "hotarari": "Î82 (1) a, (2) a; Î84 (a); Adrian 30 dec 06:11 (toate conversațiile, S_SANATATE deoparte, vocea „scrisă corect”); Î85 așteaptă centrul",
+ "cifre": "MĂSURAT pe TUF (numaratori-v05.json, sha256 a8859f732aa39fd58fa64569999c5ab776a15c2282d7288455ade37649d01adc)",
+ "export_sha256": "842d977a1a0b0dfa42c22b78d62e89592591d24c3ae10a0821623a8f45487b8e,3dfe2bd6ee2555d0bbaabeae67e3b7be11e71395944db14594fc3220606ae26b",
+ "export": {
+  "conversatii": 161,
+  "mesaje": 12234,
+  "mesaje_om": 3739,
+  "mesaje_asistent": 8495,
+  "mesaje_alt_vorbitor": 0,
+  "atasari": 515
+ },
+ "alegere_conversatii": {
+  "AFARA_TITLU": {
+   "conversatii": 1,
+   "mesaje_om": 2
+  },
+  "ALEASA_CUVINTE": {
+   "conversatii": 3,
+   "mesaje_om": 605
+  },
+  "ALEASA_TITLU": {
+   "conversatii": 1,
+   "mesaje_om": 9
+  },
+  "ALEASA_TOATE": {
+   "conversatii": 156,
+   "mesaje_om": 3123
+  }
+ },
+ "motive": {
+  "DUBLURA": {
+   "mesaje": 5,
+   "cuvinte": 369
+  },
+  "D_COD": {
+   "mesaje": 36,
+   "cuvinte": 6514
+  },
+  "D_COPIAT": {
+   "mesaje": 11,
+   "cuvinte": 439
+  },
+  "D_JURNAL": {
+   "mesaje": 5,
+   "cuvinte": 440
+  },
+  "D_LUNG": {
+   "mesaje": 0,
+   "cuvinte": 0
+  },
+  "D_VOCE": {
+   "mesaje": 608,
+   "cuvinte": 4424
+  },
+  "FARA_TEXT": {
+   "mesaje": 301,
+   "cuvinte": 0
+  },
+  "LIMBA": {
+   "mesaje": 108,
+   "cuvinte": 11326
+  },
+  "P_BANI": {
+   "mesaje": 27,
+   "cuvinte": 3984
+  },
+  "P_CHEIE": {
+   "mesaje": 376,
+   "cuvinte": 111876
+  },
+  "P_DATE": {
+   "mesaje": 36,
+   "cuvinte": 10729
+  },
+  "P_NUME": {
+   "mesaje": 141,
+   "cuvinte": 15410
+  },
+  "P_RETEA": {
+   "mesaje": 25,
+   "cuvinte": 6167
+  },
+  "P_SERIE": {
+   "mesaje": 1,
+   "cuvinte": 15
+  },
+  "SCURT": {
+   "mesaje": 619,
+   "cuvinte": 2057
+  },
+  "S_BANI": {
+   "mesaje": 35,
+   "cuvinte": 2255
+  },
+  "S_FAMILIE": {
+   "mesaje": 14,
+   "cuvinte": 302
+  },
+  "S_FIRMA": {
+   "mesaje": 29,
+   "cuvinte": 2884
+  },
+  "S_SANATATE": {
+   "mesaje": 16,
+   "cuvinte": 3681
+  }
+ },
+ "starea": "NU e „gata”: doar după proba de 30 citită de Adrian pe TUF (M-93); nimic aprobat — ce intră în antrenare hotărăște Adrian, după filtrul lui Kronos",
+ "dictate": {
+  "mesaje": 1035,
+  "cuvinte": 16195
+ },
+ "motive_dictate": {
+  "DUBLURA": {
+   "mesaje": 0,
+   "cuvinte": 0
+  },
+  "D_COD": {
+   "mesaje": 0,
+   "cuvinte": 0
+  },
+  "D_COPIAT": {
+   "mesaje": 0,
+   "cuvinte": 0
+  },
+  "D_JURNAL": {
+   "mesaje": 0,
+   "cuvinte": 0
+  },
+  "D_LUNG": {
+   "mesaje": 0,
+   "cuvinte": 0
+  },
+  "D_VOCE": {
+   "mesaje": 608,
+   "cuvinte": 4424
+  },
+  "FARA_TEXT": {
+   "mesaje": 0,
+   "cuvinte": 0
+  },
+  "LIMBA": {
+   "mesaje": 0,
+   "cuvinte": 0
+  },
+  "P_BANI": {
+   "mesaje": 6,
+   "cuvinte": 141
+  },
+  "P_CHEIE": {
+   "mesaje": 0,
+   "cuvinte": 0
+  },
+  "P_DATE": {
+   "mesaje": 0,
+   "cuvinte": 0
+  },
+  "P_NUME": {
+   "mesaje": 88,
+   "cuvinte": 2214
+  },
+  "P_RETEA": {
+   "mesaje": 0,
+   "cuvinte": 0
+  },
+  "P_SERIE": {
+   "mesaje": 0,
+   "cuvinte": 0
+  },
+  "SCURT": {
+   "mesaje": 0,
+   "cuvinte": 0
+  },
+  "S_BANI": {
+   "mesaje": 9,
+   "cuvinte": 300
+  },
+  "S_FAMILIE": {
+   "mesaje": 9,
+   "cuvinte": 139
+  },
+  "S_FIRMA": {
+   "mesaje": 12,
+   "cuvinte": 388
+  },
+  "S_SANATATE": {
+   "mesaje": 2,
+   "cuvinte": 152
+  }
+ },
+ "sita_voce": {
+  "TRECE": {
+   "mesaje": 301,
+   "cuvinte": 8437
+  },
+  "SCURT": {
+   "mesaje": 488,
+   "cuvinte": 1672
+  },
+  "LIMBA": {
+   "mesaje": 52,
+   "cuvinte": 1354
+  },
+  "V_STRICAT": {
+   "mesaje": 5,
+   "cuvinte": 136
+  },
+  "V_NECUNOSCUTE": {
+   "mesaje": 50,
+   "cuvinte": 843
+  },
+  "V_NECUNOSCUTE_TRECE_FARA_DIACRITICE": {
+   "mesaje": 13,
+   "cuvinte": 419
+  },
+  "OPRITA": {
+   "mesaje": 0,
+   "cuvinte": 0
+  }
+ },
+ "sita_voce_reguli": {
+  "prag_cunoscute": 90,
+  "lista_cuvinte_forme": 113402,
+  "lista_cuvinte_sha256": "65be39c6b5c894dd4979812b804fcc19b366d6d71f103762c9630cc151a3dc54"
+ },
+ "lista_cuvinte": "cuvinte-ro-v1, făcută pe TUF din Wikisource RO + Europarl RO (doar listă, nu la învățare; laborator-tuf/biblioteca/adrian-chatgpt-20261230/cuvinte-ro-v1.numaratori.json)",
+ "invatare": {
+  "mesaje": 288,
+  "cuvinte": 8243,
+  "caractere": 43005
+ },
+ "validare": {
+  "mesaje": 13,
+  "cuvinte": 194,
+  "de_ce": {
+   "V1_CHEIE": 13
+  }
+ },
+ "sha256": {
+  "invatare_voce_jsonl": "c690c2976a3dedf4560fb932d7fe5117cc7e9ad4ffc808e85f0d343f985c8723",
+  "validare_voce_jsonl": "16100fc60f96f18553c68083fa22f48dc11e15ad01fc145b1799fd57a1343820"
+ }
+}
