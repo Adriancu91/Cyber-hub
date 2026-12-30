@@ -1,1 +1,1 @@
-ocupat · început 2026-12-30 16:40 · sarcina: C-216 nota 15:28 (CERERE DE PROBĂ 7cfb89d + lista nopții 1 în SIMULARE), apoi PREDAREA Navigator 87 · estimat gata: 18:30
+liber · terminat 2026-12-30 17:15 · următorul pas: proba 7cfb89d (centrul) + „sigur” ×2; răspunsul la „fără acc” (a/b); RO70-2 / RO70-4; C-215 (A) rotița și paleta; C-216 --mareste-20 (+ R73) după candidatul de 5 ian
