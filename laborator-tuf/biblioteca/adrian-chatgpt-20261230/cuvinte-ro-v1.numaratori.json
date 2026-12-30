@@ -1,0 +1,10 @@
+{
+  "versiune": "extrage_adrian 0.5.0",
+  "prag": 5,
+  "fisiere": [
+    {"nume": "curat.jsonl", "randuri": 8902, "texte": 8902, "fara_text": 0, "cuvinte": 15246839},
+    {"nume": "texte.jsonl", "randuri": 1238, "texte": 1238, "fara_text": 0, "cuvinte": 9470717}
+  ],
+  "randuri": 10140, "texte": 10140, "cuvinte": 24717556, "forme": 385267, "forme_pastrate": 113402,
+  "lista_sha256": "65be39c6b5c894dd4979812b804fcc19b366d6d71f103762c9630cc151a3dc54"
+}

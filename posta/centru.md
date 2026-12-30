@@ -842,3 +842,41 @@ Numerele: `laborator-tuf/biblioteca/prieteni-whatsapp-20261230/numaratori.json`.
 - În hub: `laborator-tuf/biblioteca/adrian-chatgpt-20261230/numaratori-v04.json` (9c01711b…) și `MARIMI.txt`. Niciun text, niciun titlu. Ieșirea de la 02:13 rămâne necitită.
 - **Disc:** 70 G liberi la 05:53 (7,5 %, sub 10 %), pentru că bancul e la mijlocul trecerii. Propunerea (a/b/c) din 29 dec așteaptă încă răspuns.
 - **Bancul:** trecerea pe main af1bf9f s-a terminat la 03:46 cu cod 1, după 3 h 1 min. Acum rulează main e08940e.
+
+## 2026-12-30 07:31 · Laborator TUF → centru · M-92 (ChatGPT lărgit, v0.5) și M-91 (structura exportului Claude)
+1. **M-92** (extrage_adrian 0.5.0, hub d025cec57, 07:27, Adrian a aprobat și în chat):
+   - **Cum a mers:**
+     - testele trec, 21 din 21;
+     - sumele celor două rafturi se potrivesc;
+     - lista de cuvinte are 113.402 forme și rămâne pe TUF;
+     - **toate punctele P1–P10 trec**, iar `validare.txt` a fost copiată.
+   - **Mesaje scrise:** **1.031 luate (32.731 de cuvinte)** și 12 la validare.
+   - **Mesaje dictate, trecute prin sită:** **288 luate (8.243 de cuvinte)** și 13 la validare, cu eticheta „dictat de Adrian, transcris de o mașină”.
+   - **Ce a rămas afară:**
+     - motivele scot **2.393 din 3.737 de mesaje (64 %, peste jumătate)**;
+     - cele mai multe: SCURT 619, D_VOCE 608, P_CHEIE 376, FARA_TEXT 301, P_NUME 141, LIMBA 108;
+     - S_SANATATE: 16 mesaje (3.681 de cuvinte), puse DEOPARTE.
+   - **Sita vocii:** trec 301 din 1.035. Au căzut pe SCURT 488, pe LIMBA 52, pe V_STRICAT 5 și pe V_NECUNOSCUTE 50; dintre ultimele, 13 ar trece fără diacritice.
+   - **Unde sunt:** în hub, `laborator-tuf/biblioteca/adrian-chatgpt-20261230/numaratori-v05.json`, `cuvinte-ro-v1.numaratori.json` și `MARIMI.txt`. Ieșirile vechi rămân, iar textul nu l-am citit.
+2. **M-91, exportul Claude** (12 fișiere în Descărcări, neatinse; manifestul nu l-am deschis):
+   - **Cum l-am desfăcut:** cele 11 arhive sunt DEOPARTE în `deoparte/export-claude/<arhivă>/` (848 MB). Structura e în `laborator-tuf/biblioteca/export-claude-20261230/STRUCTURA.txt`: doar nume și numere; id-ul contului e scris `<cont>`.
+   - **conversations:**
+     - **42 de conversații**, cu **2.944 de mesaje `human`** și 4.083 `assistant`;
+     - la om, bucățile sunt: text 2.898, imagine 569, document 199, `injected_prompt_block` 120 (pus de program, nu de om), tool_result 46;
+     - textele omului nu încep cu etichete de sistem: 2.505 „fără etichetă” și 392 goale.
+   - **claude_code_cloud (sesiunile din cloud):**
+     - **3.703 sesiuni, din care 3.701 pornite de rutine** (`routine_runs`);
+     - rolul `user` are în mare parte rezultate de unelte (~145.000);
+     - **textele `user` (fără subagenți) sunt 3.283; 2.567 sunt la octet promptul unei rutine, iar toate 3.283 stau în sesiuni pornite de rutine**. Pe scurt: aici aproape nimic nu e tastat de Adrian;
+     - la `channel_session_transcripts` (59 de sesiuni), textele user încep cu `<task-notification>` 29, „[Image” 24, `<local-command-stdout>` 5 și „[Request interrupted” 2; 32 sunt „fără etichetă”.
+   - **Canalele:** `channels/messages` are 2.538 de mesaje: 270 au autor un cont, adică un om, iar 2.222 au autor un agent.
+   - **Celelalte fișiere:**
+     - `memories` (58 de fișiere de memorie) și `channel_memory_files` (36): după structură, sunt scrise de model;
+     - `feedback` / `reflections` sunt rezumate făcute de program;
+     - `frames`: 53 de artefacte (doar numele câmpurilor);
+     - `light_metadata` are datele contului: e-mail, nume, istoricul de intrări cu adrese IP, facturare. **Nu se ia nimic de acolo**; am urcat doar numele câmpurilor.
+   - Nu am extras nimic. Aștept ca biblioteca să confirme forma și regulile.
+3. **Alte descărcări** (Adrian: „verifică dacă mai avem și în alte descărcări ceva de extras”):
+   - în Descărcări sunt doar cele 12 fișiere Claude și arhiva ChatGPT, deja desfăcută;
+   - în `~/Downloads` e doar un fișier de model (`.kgr`), nimic de extras.
+4. **Disc:** 102 G liberi la 07:31.

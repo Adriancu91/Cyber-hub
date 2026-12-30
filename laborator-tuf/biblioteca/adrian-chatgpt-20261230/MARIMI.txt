@@ -42,3 +42,18 @@ P_CHEIE_fel (mesaje / cuvinte / cu semne de lipit):
   DOAR_HEX   46 / 12.784 / 20   (26 fără semne de lipit)
   BEGIN, PAROLA, DOAR_CALE, HEX_SI_CALE: 0
 validare.txt copiată în lista proprie (toate punctele trec). Ieșirea de la 02:13 rămâne necitită, neștearsă.
+
+--- Rularea a treia (M-92), rețeta v0.5 §8e (7), extrage_adrian 0.5.0 (hub d025cec57), 30 dec 2026 07:27 ---
+Teste 21 / 21 (6 + 10 + 5). Rafturile pentru listă: sumele = §7 (Wikisource edc0bdea…, Europarl b5546d97…).
+Lista cuvinte-ro-v1 (rămâne pe TUF): 10.140 de texte, 24.717.556 de cuvinte, 385.267 de forme, 113.402 păstrate (≥ 5), 65be39c6…dc54.
+wc -l validare.txt înainte de rulare: 1. Fără cuvinte.txt (nu există pe TUF).
+numaratori-v05.json: a8859f732aa39fd58fa64569999c5ab776a15c2282d7288455ade37649d01adc
+P1 21/21 · P2 sume, 10.140, fara_text 0, 24.717.556 (< 25.080.203, > 80 %), 113.402 · P3 = M-90 · P4 toate, 1/2, 1/9, 3/605, 156/3.123
+P5 2.393 + 1.031 + 12 + 288 + 13 = 3.737 · P6 dictate 1.035; 734 + 288 + 13 = 1.035; sita 909 = 608 + 0 + 288 + 13; OPRITA 0; 113.402 / 65be39c6
+P7 243 + 3 = 246 ≤ 248; 2 ≤ 16 · P8 376 / 111.876 · P9 V2_LISTA 3, lista 9 · P10 0.5.0, doar cheile de la punctul 6
+TOATE TREC. validare.txt copiată în lista proprie.
+Scris: 1.031 luate (32.731 cuv.), validare 12 (331). Dictat trecut prin sită: 288 luate (8.243 cuv.), validare 13 (194).
+Pe alegere (luate + validare): ALEASA_TOATE 1.098, ALEASA_CUVINTE 243, ALEASA_TITLU 3.
+Motivele scot 2.393 din 3.737 (64 %): peste jumătate. S_SANATATE 16 mesaje (3.681 cuv.) DEOPARTE.
+Sita vocii (1.035 dictate; 734 opriți înainte de sită de alte reguli, dintre care 608 D_VOCE): TRECE 301, SCURT 488, LIMBA 52, V_STRICAT 5,
+  V_NECUNOSCUTE 50, din care ar trece fără diacritice 13 (419 cuv.).

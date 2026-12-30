@@ -1,0 +1,824 @@
+Exportul contului Claude (C-218 / M-91), 30 dec 2026 07:31. Doar nume de fișiere, mărimi, nume de câmpuri și numărători.
+Niciun text, niciun titlu, nicio valoare de câmp în afară de rol / tip / stare. Id-ul contului din numele fișierelor e scris <cont>.
+Arhivele rămân neatinse în Descărcări; manifestul (legături de 24 h) nu a fost deschis, copiat sau urcat.
+
+== Arhivele (octeți, SHA-256) și fișierele dinăuntru (octeți)
+claude_code_cloud-000.zip  37875022  6900c3578c33380c61abefc88518425825951ee01f3b5320da8131c5223050d0
+    claude_code_cloud/project_files.json  200043
+    claude_code_cloud/channel_memory_files.json  135726
+    claude_code_cloud/channels/channels.json  4673
+    claude_code_cloud/channels/memberships.json  541
+    claude_code_cloud/channels/messages.json  2497455
+    claude_code_cloud/agents.json  3342
+    claude_code_cloud/routines.json  1319675
+    claude_code_cloud/routine_runs.json  1060883
+    claude_code_cloud/session_transcripts.json  140477683
+claude_code_cloud-001.zip  45082475  b32616812b7071b04ae0397de4f84fcb42f618149183534d49765a1ca4d1fe33
+    claude_code_cloud/session_transcripts.json  172828217
+claude_code_cloud-002.zip  42478396  c06cc156d081ea532c3db70b7c2fc8a8e1613c76d67175dc1b605ef8fcf93081
+    claude_code_cloud/session_transcripts.json  168609267
+claude_code_cloud-003.zip  33242139  903fc47059cb713d2b4421da3c032ff8954223bce16594fb5a4b45fa0d46bb3e
+    claude_code_cloud/session_transcripts.json  140928777
+claude_code_cloud-004.zip  34069911  6b52b6519dcaa808c351357dc06818a41f17c684ce133a8978c2ab686b0682ea
+    claude_code_cloud/session_transcripts.json  113178698
+    claude_code_cloud/channel_session_transcripts.json  24847860
+claude_code_cloud-005.zip  1050285  3833ac95acb9df8b21b4636778282becf728181384fb4ad747e0a6c8db97b52a
+    claude_code_cloud/channel_session_transcripts.json  4200724
+conversations-000.zip  24965960  4a5eec6cc9da1dea93c115e976b1676a2efdbf4a71783c2f7c0aeb8cc68b282c
+    conversations.json  117779788
+feedback-000.zip  2366  97db45d661ec08f61e9a4a040034d85ddedace2ba2f2bcb97f6dde7d5e597cc9
+    reflections/<cont>.json  4567
+frames-000.zip  6199  1a2a590a4245fb456618f1f1a1ca3a5d9c493e2e3754561e1133aaa2b20d3805
+    artifacts/artifacts.json  33262
+light_metadata-000.zip  1590  5f63a4e7610402250fab75d999a23cb39a26da2dbf319c4aeab7aa09974c1315
+    users.json  145
+    login_history.json  12228
+    billing.json  131
+memories-000.zip  59953  90c0362eff3ef5b573f46cb1886d4a227f08fa59d667020b1f0cac6601a50314
+    memories/<cont>.json  175155
+reflections-000.zip  1611  f8ef3120cff994054768c1dee3f0e0949f3d9081bfca97f0b3598288aab8b380
+    reflections/<cont>/time_spent.json  6528
+    reflections/<cont>/recap_chats.json  310
+
+== conversations-000/conversations.json — extrage_adrian 0.5.0 --structura (forma listă); doar miezul: câmpurile conversației, ale mesajului și ale bucății, fără sub-câmpurile adânci ale uneltelor / citărilor / afișării
+(sus) (listă)	1
+[].account (obiect)	42
+[].account.uuid (text)	42
+[].chat_messages (listă)	42
+[].chat_messages[].attachments (listă)	7027
+[].chat_messages[].attachments[].extracted_content (text)	156
+[].chat_messages[].attachments[].file_name (text)	156
+[].chat_messages[].attachments[].file_size (număr)	156
+[].chat_messages[].attachments[].file_type (text)	156
+[].chat_messages[].content (listă)	7027
+[].chat_messages[].content[].alternative_display_type (nul)	12002
+[].chat_messages[].content[].approval_key (nul)	22252
+[].chat_messages[].content[].approval_key_legacy (nul)	22252
+[].chat_messages[].content[].approval_options (nul)	22252
+[].chat_messages[].content[].citations (listă)	7956
+[].chat_messages[].content[].citations_grouping_mode (text)	37
+[].chat_messages[].content[].content (listă)	22230
+[].chat_messages[].content[].context (nul)	22252
+[].chat_messages[].content[].cut_off (da/nu)	12002
+[].chat_messages[].content[].display_content (nul)	44470
+[].chat_messages[].content[].display_content (obiect)	12
+[].chat_messages[].content[].file_uuid (text)	768
+[].chat_messages[].content[].flags (nul)	65328
+[].chat_messages[].content[].hidden (da/nu)	12002
+[].chat_messages[].content[].hidden_in_chat (da/nu)	1073
+[].chat_messages[].content[].hidden_in_chat (nul)	43409
+[].chat_messages[].content[].icon_name (nul)	44482
+[].chat_messages[].content[].id (text)	22252
+[].chat_messages[].content[].initial_turn_only (da/nu)	120
+[].chat_messages[].content[].injection_source (text)	120
+[].chat_messages[].content[].input (obiect)	22252
+[].chat_messages[].content[].integration_icon_url (nul)	44482
+[].chat_messages[].content[].integration_name (nul)	161
+[].chat_messages[].content[].integration_name (text)	44321
+[].chat_messages[].content[].is_error (da/nu)	22230
+[].chat_messages[].content[].is_mcp_app (da/nu)	2
+[].chat_messages[].content[].is_mcp_app (nul)	22250
+[].chat_messages[].content[].mcp_server_url (nul)	44358
+[].chat_messages[].content[].mcp_server_url (text)	124
+[].chat_messages[].content[].message (nul)	44420
+[].chat_messages[].content[].message (text)	62
+[].chat_messages[].content[].meta (nul)	21597
+[].chat_messages[].content[].meta (obiect)	633
+[].chat_messages[].content[].name (text)	44482
+[].chat_messages[].content[].prompt (text)	120
+[].chat_messages[].content[].sandbox_upload_name (text)	5
+[].chat_messages[].content[].sandbox_upload_size (număr)	3
+[].chat_messages[].content[].signature (nul)	12002
+[].chat_messages[].content[].skip_on_truncated_continuation (da/nu)	120
+[].chat_messages[].content[].source (nul)	569
+[].chat_messages[].content[].start_timestamp (nul)	53180
+[].chat_messages[].content[].start_timestamp (text)	12148
+[].chat_messages[].content[].stop_timestamp (nul)	53196
+[].chat_messages[].content[].stop_timestamp (text)	12132
+[].chat_messages[].content[].structured_content (nul)	22141
+[].chat_messages[].content[].structured_content (obiect)	89
+[].chat_messages[].content[].summaries (listă)	12002
+[].chat_messages[].content[].text (text)	7956
+[].chat_messages[].content[].thinking (text)	12002
+[].chat_messages[].content[].thinking_hidden (da/nu)	12002
+[].chat_messages[].content[].title (text)	97
+[].chat_messages[].content[].tool_identifier (nul)	22252
+[].chat_messages[].content[].tool_origin (text)	181
+[].chat_messages[].content[].tool_use_id (text)	22230
+[].chat_messages[].content[].truncated (da/nu)	12002
+[].chat_messages[].content[].type (text)	65328
+[].chat_messages[].created_at (text)	7027
+[].chat_messages[].files (listă)	7027
+[].chat_messages[].files[].file_name (text)	2264
+[].chat_messages[].files[].file_uuid (text)	2264
+[].chat_messages[].parent_message_uuid (text)	7027
+[].chat_messages[].sender (text)	7027
+[].chat_messages[].text (text)	7027
+[].chat_messages[].updated_at (text)	7027
+[].chat_messages[].uuid (text)	7027
+[].created_at (text)	42
+[].name (text)	42
+[].summary (text)	42
+[].updated_at (text)	42
+[].uuid (text)	42
+# valorile câmpurilor de vorbitor și de tip
+[].chat_messages[].content[].type = document	199
+[].chat_messages[].content[].type = image	569
+[].chat_messages[].content[].type = injected_prompt_block	120
+[].chat_messages[].content[].type = text	7956
+[].chat_messages[].content[].type = thinking	12002
+[].chat_messages[].content[].type = tool_result	22230
+[].chat_messages[].content[].type = tool_use	22252
+[].chat_messages[].sender = assistant	4083
+[].chat_messages[].sender = human	2944
+
+# structura: claude_code_cloud-000/claude_code_cloud/agents.json - doar nume de câmpuri și numărători, niciun text
+(sus) (obiect)	1
+.claude_code_cloud (listă)	1
+.claude_code_cloud[] (obiect)	4
+.claude_code_cloud[].agent_id (text)	4
+.claude_code_cloud[].created_at (text)	4
+.claude_code_cloud[].deleted_at (nul)	4
+.claude_code_cloud[].description (nul)	4
+.claude_code_cloud[].instructions (nul)	2
+.claude_code_cloud[].instructions (text)	2
+.claude_code_cloud[].instructions_app_text_left_out (da/nu)	4
+.claude_code_cloud[].instructions_withheld (da/nu)	4
+.claude_code_cloud[].name (text)	4
+.claude_code_cloud[].updated_at (text)	4
+# valorile câmpurilor de rol și tip
+
+# structura: claude_code_cloud-000/claude_code_cloud/channel_memory_files.json - doar nume de câmpuri și numărători, niciun text
+(sus) (obiect)	1
+.claude_code_cloud (listă)	1
+.claude_code_cloud[] (obiect)	36
+.claude_code_cloud[].account_uuid (text)	36
+.claude_code_cloud[].channel (text)	36
+.claude_code_cloud[].content (text)	36
+.claude_code_cloud[].created_at (text)	36
+.claude_code_cloud[].memory (text)	36
+.claude_code_cloud[].path (text)	36
+.claude_code_cloud[].updated_at (text)	36
+# valorile câmpurilor de rol și tip
+
+# structura: claude_code_cloud-000/claude_code_cloud/channels/channels.json - doar nume de câmpuri și numărători, niciun text
+(sus) (obiect)	1
+.claude_code_cloud (listă)	1
+.claude_code_cloud[] (obiect)	3
+.claude_code_cloud[].agent (nul)	3
+.claude_code_cloud[].archived_at (nul)	3
+.claude_code_cloud[].browser_access_granted_at (nul)	3
+.claude_code_cloud[].browser_access_granted_by_account_uuid (nul)	3
+.claude_code_cloud[].channel_id (text)	3
+.claude_code_cloud[].content (obiect)	3
+.claude_code_cloud[].content.color (text)	3
+.claude_code_cloud[].content.context_sources (listă)	3
+.claude_code_cloud[].content.housekeeper (nul)	3
+.claude_code_cloud[].content.migrated_routines (listă)	3
+.claude_code_cloud[].content.name (text)	3
+.claude_code_cloud[].content.owner_instructions (nul)	3
+.claude_code_cloud[].content.owner_let_claude_read_from_elsewhere (listă)	3
+.claude_code_cloud[].content.owner_standing_allows (listă)	3
+.claude_code_cloud[].content.owner_turned_computer_use_off (da/nu)	3
+.claude_code_cloud[].content.owner_turned_project_messages_off (da/nu)	3
+.claude_code_cloud[].content.owner_work_function (text)	3
+.claude_code_cloud[].content.remote_control_starts_in_new_git_worktree (da/nu)	3
+.claude_code_cloud[].content.sort_order (număr)	3
+.claude_code_cloud[].content.topic (text)	3
+.claude_code_cloud[].created_at (text)	3
+.claude_code_cloud[].created_by_account_uuid (text)	3
+.claude_code_cloud[].deleted_at (nul)	3
+.claude_code_cloud[].limit_auto_continue (nul)	3
+.claude_code_cloud[].memory_enabled (da/nu)	3
+.claude_code_cloud[].memory_sensitive_topic_filter_enabled (da/nu)	3
+.claude_code_cloud[].owner_account_uuid (text)	3
+.claude_code_cloud[].paused_at (nul)	3
+.claude_code_cloud[].proactivity_level (nul)	3
+.claude_code_cloud[].tasks_enabled (da/nu)	3
+.claude_code_cloud[].updated_at (text)	3
+.claude_code_cloud[].visibility (text)	3
+# valorile câmpurilor de rol și tip
+
+# structura: claude_code_cloud-000/claude_code_cloud/channels/memberships.json - doar nume de câmpuri și numărători, niciun text
+(sus) (obiect)	1
+.claude_code_cloud (listă)	1
+.claude_code_cloud[] (obiect)	3
+.claude_code_cloud[].account_uuid (text)	3
+.claude_code_cloud[].channel_id (text)	3
+.claude_code_cloud[].joined_at (text)	3
+.claude_code_cloud[].left_at (nul)	3
+.claude_code_cloud[].role (text)	3
+# valorile câmpurilor de rol și tip
+.claude_code_cloud[].role = owner	3
+
+# structura: claude_code_cloud-000/claude_code_cloud/channels/messages.json - doar nume de câmpuri și numărători, niciun text
+(sus) (obiect)	1
+.claude_code_cloud (listă)	1
+.claude_code_cloud[] (obiect)	2538
+.claude_code_cloud[].attachments (listă)	2538
+.claude_code_cloud[].attachments[] (obiect)	193
+.claude_code_cloud[].attachments[].created_at (text)	193
+.claude_code_cloud[].attachments[].declared_by_message_id (nul)	40
+.claude_code_cloud[].attachments[].declared_by_message_id (text)	153
+.claude_code_cloud[].attachments[].extracted_content (nul)	192
+.claude_code_cloud[].attachments[].extracted_content (text)	1
+.claude_code_cloud[].attachments[].image_height (nul)	161
+.claude_code_cloud[].attachments[].image_height (număr)	32
+.claude_code_cloud[].attachments[].image_width (nul)	161
+.claude_code_cloud[].attachments[].image_width (număr)	32
+.claude_code_cloud[].attachments[].index (număr)	193
+.claude_code_cloud[].attachments[].is_output (da/nu)	193
+.claude_code_cloud[].attachments[].mime_type (nul)	37
+.claude_code_cloud[].attachments[].mime_type (text)	156
+.claude_code_cloud[].attachments[].name (text)	193
+.claude_code_cloud[].attachments[].output_kind (nul)	40
+.claude_code_cloud[].attachments[].output_kind (text)	153
+.claude_code_cloud[].attachments[].size_bytes (nul)	30
+.claude_code_cloud[].attachments[].size_bytes (număr)	163
+.claude_code_cloud[].author_account_uuid (nul)	2268
+.claude_code_cloud[].author_account_uuid (text)	270
+.claude_code_cloud[].author_agent_id (nul)	316
+.claude_code_cloud[].author_agent_id (text)	2222
+.claude_code_cloud[].author_routine_id (nul)	2538
+.claude_code_cloud[].body_format (nul)	14
+.claude_code_cloud[].body_format (text)	2524
+.claude_code_cloud[].channel_id (text)	2538
+.claude_code_cloud[].created_at (text)	2538
+.claude_code_cloud[].edited_at (nul)	2508
+.claude_code_cloud[].edited_at (text)	30
+.claude_code_cloud[].in_reply_to_message_id (nul)	2392
+.claude_code_cloud[].in_reply_to_message_id (text)	146
+.claude_code_cloud[].in_timeline (da/nu)	2538
+.claude_code_cloud[].mentions (listă)	2538
+.claude_code_cloud[].message_id (text)	2538
+.claude_code_cloud[].notice (nul)	946
+.claude_code_cloud[].notice (obiect)	1592
+.claude_code_cloud[].notice.text (text)	1592
+.claude_code_cloud[].reactions (listă)	2538
+.claude_code_cloud[].reactions[] (obiect)	30
+.claude_code_cloud[].reactions[].created_at (text)	30
+.claude_code_cloud[].reactions[].emoji (text)	30
+.claude_code_cloud[].reactions[].reactor_account_uuid (nul)	30
+.claude_code_cloud[].reactions[].reactor_kind (text)	30
+.claude_code_cloud[].relayed_from_routine_id (nul)	2538
+.claude_code_cloud[].resolved_at (nul)	2527
+.claude_code_cloud[].resolved_at (text)	11
+.claude_code_cloud[].resolved_by_account_uuid (nul)	2538
+.claude_code_cloud[].text (nul)	1606
+.claude_code_cloud[].text (text)	932
+.claude_code_cloud[].thread_root_message_id (text)	2538
+# valorile câmpurilor de rol și tip
+
+# structura: claude_code_cloud-000/claude_code_cloud/project_files.json - doar nume de câmpuri și numărători, niciun text
+(sus) (obiect)	1
+.claude_code_cloud (listă)	1
+.claude_code_cloud[] (obiect)	899
+.claude_code_cloud[].account_uuid (text)	899
+.claude_code_cloud[].folder (da/nu)	899
+.claude_code_cloud[].path (text)	899
+.claude_code_cloud[].project_id (text)	899
+.claude_code_cloud[].saved_at (text)	899
+.claude_code_cloud[].size_bytes (nul)	101
+.claude_code_cloud[].size_bytes (număr)	798
+# valorile câmpurilor de rol și tip
+
+# structura: claude_code_cloud-000/claude_code_cloud/routine_runs.json - doar nume de câmpuri și numărători, niciun text
+(sus) (obiect)	1
+.claude_code_cloud (listă)	1
+.claude_code_cloud[] (obiect)	4431
+.claude_code_cloud[].finished_at (nul)	1
+.claude_code_cloud[].finished_at (text)	4430
+.claude_code_cloud[].routine_id (text)	4431
+.claude_code_cloud[].scheduled_for (text)	4431
+.claude_code_cloud[].session_id (text)	4431
+.claude_code_cloud[].started_at (text)	4431
+.claude_code_cloud[].status (text)	4431
+# valorile câmpurilor de rol și tip
+.claude_code_cloud[].status = abandoned	1
+.claude_code_cloud[].status = pending	1
+.claude_code_cloud[].status = succeeded	4429
+
+# structura: claude_code_cloud-000/claude_code_cloud/routines.json - doar nume de câmpuri și numărători, niciun text
+(sus) (obiect)	1
+.claude_code_cloud (listă)	1
+.claude_code_cloud[] (obiect)	773
+.claude_code_cloud[].agent_id (nul)	773
+.claude_code_cloud[].created_at (text)	773
+.claude_code_cloud[].enabled (da/nu)	773
+.claude_code_cloud[].ended_at (nul)	29
+.claude_code_cloud[].ended_at (text)	744
+.claude_code_cloud[].name (text)	773
+.claude_code_cloud[].prompt (text)	773
+.claude_code_cloud[].prompt_withheld (da/nu)	773
+.claude_code_cloud[].routine_id (text)	773
+.claude_code_cloud[].schedule (obiect)	773
+.claude_code_cloud[].schedule.cron (nul)	747
+.claude_code_cloud[].schedule.cron (text)	26
+.claude_code_cloud[].schedule.run_once_at (nul)	26
+.claude_code_cloud[].schedule.run_once_at (text)	747
+.claude_code_cloud[].updated_at (text)	773
+# valorile câmpurilor de rol și tip
+
+# structura: claude_code_cloud-000/claude_code_cloud/session_transcripts.json - doar nume de câmpuri și numărători, niciun text
+(sus) (obiect)	1
+.claude_code_cloud (listă)	1
+.claude_code_cloud[] (obiect)	58286
+.claude_code_cloud[].content (listă)	58286
+.claude_code_cloud[].content[] (obiect)	58303
+.claude_code_cloud[].content[].content (listă)	27785
+.claude_code_cloud[].content[].content (nul)	30518
+.claude_code_cloud[].content[].content[] (text)	27751
+.claude_code_cloud[].content[].continues_previous_block (da/nu)	58303
+.claude_code_cloud[].content[].continues_previous_item (da/nu)	58303
+.claude_code_cloud[].content[].file_uuid (nul)	58303
+.claude_code_cloud[].content[].input (nul)	30517
+.claude_code_cloud[].content[].input (text)	27786
+.claude_code_cloud[].content[].is_error (da/nu)	27785
+.claude_code_cloud[].content[].is_error (nul)	30518
+.claude_code_cloud[].content[].mime_type (nul)	58286
+.claude_code_cloud[].content[].mime_type (text)	17
+.claude_code_cloud[].content[].name (nul)	30517
+.claude_code_cloud[].content[].name (text)	27786
+.claude_code_cloud[].content[].text (nul)	55588
+.claude_code_cloud[].content[].text (text)	2715
+.claude_code_cloud[].content[].tool_origin (nul)	58303
+.claude_code_cloud[].content[].tool_use_id (nul)	2715
+.claude_code_cloud[].content[].tool_use_id (text)	55588
+.claude_code_cloud[].content[].type (text)	58303
+.claude_code_cloud[].created_at (text)	58286
+.claude_code_cloud[].parent_tool_use_id (nul)	58002
+.claude_code_cloud[].parent_tool_use_id (text)	284
+.claude_code_cloud[].part (număr)	58286
+.claude_code_cloud[].parts (număr)	58286
+.claude_code_cloud[].role (text)	58286
+.claude_code_cloud[].session_id (text)	58286
+.claude_code_cloud[].session_title (text)	58286
+# valorile câmpurilor de rol și tip
+.claude_code_cloud[].content[].type = image	17
+.claude_code_cloud[].content[].type = text	2715
+.claude_code_cloud[].content[].type = tool_result	27785
+.claude_code_cloud[].content[].type = tool_use	27786
+.claude_code_cloud[].role = assistant	29844
+.claude_code_cloud[].role = user	28442
+
+# structura: claude_code_cloud-001/claude_code_cloud/session_transcripts.json - doar nume de câmpuri și numărători, niciun text
+(sus) (obiect)	1
+.claude_code_cloud (listă)	1
+.claude_code_cloud[] (obiect)	60061
+.claude_code_cloud[].content (listă)	60061
+.claude_code_cloud[].content[] (obiect)	60107
+.claude_code_cloud[].content[].content (listă)	28404
+.claude_code_cloud[].content[].content (nul)	31703
+.claude_code_cloud[].content[].content[] (text)	28335
+.claude_code_cloud[].content[].continues_previous_block (da/nu)	60107
+.claude_code_cloud[].content[].continues_previous_item (da/nu)	60107
+.claude_code_cloud[].content[].file_uuid (nul)	60107
+.claude_code_cloud[].content[].input (nul)	31702
+.claude_code_cloud[].content[].input (text)	28405
+.claude_code_cloud[].content[].is_error (da/nu)	28404
+.claude_code_cloud[].content[].is_error (nul)	31703
+.claude_code_cloud[].content[].mime_type (nul)	60061
+.claude_code_cloud[].content[].mime_type (text)	46
+.claude_code_cloud[].content[].name (nul)	31702
+.claude_code_cloud[].content[].name (text)	28405
+.claude_code_cloud[].content[].text (nul)	56855
+.claude_code_cloud[].content[].text (text)	3252
+.claude_code_cloud[].content[].tool_origin (nul)	60107
+.claude_code_cloud[].content[].tool_use_id (nul)	3252
+.claude_code_cloud[].content[].tool_use_id (text)	56855
+.claude_code_cloud[].content[].type (text)	60107
+.claude_code_cloud[].created_at (text)	60061
+.claude_code_cloud[].parent_tool_use_id (nul)	58701
+.claude_code_cloud[].parent_tool_use_id (text)	1360
+.claude_code_cloud[].part (număr)	60061
+.claude_code_cloud[].parts (număr)	60061
+.claude_code_cloud[].role (text)	60061
+.claude_code_cloud[].session_id (text)	60061
+.claude_code_cloud[].session_title (text)	60061
+# valorile câmpurilor de rol și tip
+.claude_code_cloud[].content[].type = image	46
+.claude_code_cloud[].content[].type = text	3252
+.claude_code_cloud[].content[].type = tool_result	28404
+.claude_code_cloud[].content[].type = tool_use	28405
+.claude_code_cloud[].role = assistant	30949
+.claude_code_cloud[].role = user	29112
+
+# structura: claude_code_cloud-002/claude_code_cloud/session_transcripts.json - doar nume de câmpuri și numărători, niciun text
+(sus) (obiect)	1
+.claude_code_cloud (listă)	1
+.claude_code_cloud[] (obiect)	61577
+.claude_code_cloud[].content (listă)	61577
+.claude_code_cloud[].content[] (obiect)	61594
+.claude_code_cloud[].content[].content (listă)	28310
+.claude_code_cloud[].content[].content (nul)	33284
+.claude_code_cloud[].content[].content[] (text)	28278
+.claude_code_cloud[].content[].continues_previous_block (da/nu)	61594
+.claude_code_cloud[].content[].continues_previous_item (da/nu)	61594
+.claude_code_cloud[].content[].file_uuid (nul)	61594
+.claude_code_cloud[].content[].input (nul)	33285
+.claude_code_cloud[].content[].input (text)	28309
+.claude_code_cloud[].content[].is_error (da/nu)	28310
+.claude_code_cloud[].content[].is_error (nul)	33284
+.claude_code_cloud[].content[].mime_type (nul)	61577
+.claude_code_cloud[].content[].mime_type (text)	17
+.claude_code_cloud[].content[].name (nul)	33285
+.claude_code_cloud[].content[].name (text)	28309
+.claude_code_cloud[].content[].text (nul)	56636
+.claude_code_cloud[].content[].text (text)	4958
+.claude_code_cloud[].content[].tool_origin (nul)	61594
+.claude_code_cloud[].content[].tool_use_id (nul)	4958
+.claude_code_cloud[].content[].tool_use_id (text)	56636
+.claude_code_cloud[].content[].type (text)	61594
+.claude_code_cloud[].created_at (text)	61577
+.claude_code_cloud[].parent_tool_use_id (nul)	60889
+.claude_code_cloud[].parent_tool_use_id (text)	688
+.claude_code_cloud[].part (număr)	61577
+.claude_code_cloud[].parts (număr)	61577
+.claude_code_cloud[].role (text)	61577
+.claude_code_cloud[].session_id (text)	61577
+.claude_code_cloud[].session_title (text)	61577
+# valorile câmpurilor de rol și tip
+.claude_code_cloud[].content[].type = image	17
+.claude_code_cloud[].content[].type = text	4958
+.claude_code_cloud[].content[].type = tool_result	28310
+.claude_code_cloud[].content[].type = tool_use	28309
+.claude_code_cloud[].role = assistant	32493
+.claude_code_cloud[].role = user	29084
+
+# structura: claude_code_cloud-003/claude_code_cloud/session_transcripts.json - doar nume de câmpuri și numărători, niciun text
+(sus) (obiect)	1
+.claude_code_cloud (listă)	1
+.claude_code_cloud[] (obiect)	67254
+.claude_code_cloud[].content (listă)	67254
+.claude_code_cloud[].content[] (obiect)	67254
+.claude_code_cloud[].content[].content (listă)	30821
+.claude_code_cloud[].content[].content (nul)	36433
+.claude_code_cloud[].content[].content[] (text)	30583
+.claude_code_cloud[].content[].continues_previous_block (da/nu)	67254
+.claude_code_cloud[].content[].continues_previous_item (da/nu)	67254
+.claude_code_cloud[].content[].file_uuid (nul)	67254
+.claude_code_cloud[].content[].input (nul)	36433
+.claude_code_cloud[].content[].input (text)	30821
+.claude_code_cloud[].content[].is_error (da/nu)	30821
+.claude_code_cloud[].content[].is_error (nul)	36433
+.claude_code_cloud[].content[].mime_type (nul)	67254
+.claude_code_cloud[].content[].name (nul)	36433
+.claude_code_cloud[].content[].name (text)	30821
+.claude_code_cloud[].content[].text (nul)	61642
+.claude_code_cloud[].content[].text (text)	5612
+.claude_code_cloud[].content[].tool_origin (nul)	67254
+.claude_code_cloud[].content[].tool_use_id (nul)	5612
+.claude_code_cloud[].content[].tool_use_id (text)	61642
+.claude_code_cloud[].content[].type (text)	67254
+.claude_code_cloud[].created_at (text)	67254
+.claude_code_cloud[].parent_tool_use_id (nul)	67178
+.claude_code_cloud[].parent_tool_use_id (text)	76
+.claude_code_cloud[].part (număr)	67254
+.claude_code_cloud[].parts (număr)	67254
+.claude_code_cloud[].role (text)	67254
+.claude_code_cloud[].session_id (text)	67254
+.claude_code_cloud[].session_title (text)	67254
+# valorile câmpurilor de rol și tip
+.claude_code_cloud[].content[].type = text	5612
+.claude_code_cloud[].content[].type = tool_result	30821
+.claude_code_cloud[].content[].type = tool_use	30821
+.claude_code_cloud[].role = assistant	35546
+.claude_code_cloud[].role = user	31708
+
+# structura: claude_code_cloud-004/claude_code_cloud/channel_session_transcripts.json - doar nume de câmpuri și numărători, niciun text
+(sus) (obiect)	1
+.claude_code_cloud (listă)	1
+.claude_code_cloud[] (obiect)	13571
+.claude_code_cloud[].content (listă)	13571
+.claude_code_cloud[].content[] (obiect)	13571
+.claude_code_cloud[].content[].content (listă)	5435
+.claude_code_cloud[].content[].content (nul)	8136
+.claude_code_cloud[].content[].content[] (text)	5312
+.claude_code_cloud[].content[].continues_previous_block (da/nu)	13571
+.claude_code_cloud[].content[].continues_previous_item (da/nu)	13571
+.claude_code_cloud[].content[].input (nul)	5518
+.claude_code_cloud[].content[].input (text)	8053
+.claude_code_cloud[].content[].is_error (da/nu)	5435
+.claude_code_cloud[].content[].is_error (nul)	8136
+.claude_code_cloud[].content[].name (nul)	5518
+.claude_code_cloud[].content[].name (text)	8053
+.claude_code_cloud[].content[].text (nul)	13488
+.claude_code_cloud[].content[].text (text)	83
+.claude_code_cloud[].content[].tool_origin (nul)	11174
+.claude_code_cloud[].content[].tool_origin (text)	2397
+.claude_code_cloud[].content[].tool_use_id (nul)	83
+.claude_code_cloud[].content[].tool_use_id (text)	13488
+.claude_code_cloud[].content[].type (text)	13571
+.claude_code_cloud[].created_at (text)	13571
+.claude_code_cloud[].part (număr)	13571
+.claude_code_cloud[].parts (număr)	13571
+.claude_code_cloud[].role (text)	13571
+.claude_code_cloud[].session_id (text)	13571
+# valorile câmpurilor de rol și tip
+.claude_code_cloud[].content[].type = text	83
+.claude_code_cloud[].content[].type = tool_result	5435
+.claude_code_cloud[].content[].type = tool_use	8053
+.claude_code_cloud[].role = assistant	8053
+.claude_code_cloud[].role = user	5518
+
+# structura: claude_code_cloud-004/claude_code_cloud/session_transcripts.json - doar nume de câmpuri și numărători, niciun text
+(sus) (obiect)	1
+.claude_code_cloud (listă)	1
+.claude_code_cloud[] (obiect)	51706
+.claude_code_cloud[].content (listă)	51706
+.claude_code_cloud[].content[] (obiect)	51727
+.claude_code_cloud[].content[].content (listă)	24304
+.claude_code_cloud[].content[].content (nul)	27423
+.claude_code_cloud[].content[].content[] (text)	23988
+.claude_code_cloud[].content[].continues_previous_block (da/nu)	51727
+.claude_code_cloud[].content[].continues_previous_item (da/nu)	51727
+.claude_code_cloud[].content[].file_uuid (nul)	51726
+.claude_code_cloud[].content[].file_uuid (text)	1
+.claude_code_cloud[].content[].input (nul)	27422
+.claude_code_cloud[].content[].input (text)	24305
+.claude_code_cloud[].content[].is_error (da/nu)	24304
+.claude_code_cloud[].content[].is_error (nul)	27423
+.claude_code_cloud[].content[].mime_type (nul)	51707
+.claude_code_cloud[].content[].mime_type (text)	20
+.claude_code_cloud[].content[].name (nul)	27421
+.claude_code_cloud[].content[].name (text)	24306
+.claude_code_cloud[].content[].text (nul)	48630
+.claude_code_cloud[].content[].text (text)	3097
+.claude_code_cloud[].content[].tool_origin (nul)	51727
+.claude_code_cloud[].content[].tool_use_id (nul)	3098
+.claude_code_cloud[].content[].tool_use_id (text)	48629
+.claude_code_cloud[].content[].type (text)	51727
+.claude_code_cloud[].created_at (text)	51706
+.claude_code_cloud[].parent_tool_use_id (nul)	51588
+.claude_code_cloud[].parent_tool_use_id (text)	118
+.claude_code_cloud[].part (număr)	51706
+.claude_code_cloud[].parts (număr)	51706
+.claude_code_cloud[].role (text)	51706
+.claude_code_cloud[].session_id (text)	51706
+.claude_code_cloud[].session_title (text)	51706
+# valorile câmpurilor de rol și tip
+.claude_code_cloud[].content[].type = file	1
+.claude_code_cloud[].content[].type = image	20
+.claude_code_cloud[].content[].type = text	3097
+.claude_code_cloud[].content[].type = tool_result	24304
+.claude_code_cloud[].content[].type = tool_use	24305
+.claude_code_cloud[].role = assistant	27145
+.claude_code_cloud[].role = user	24561
+
+# structura: claude_code_cloud-005/claude_code_cloud/channel_session_transcripts.json - doar nume de câmpuri și numărători, niciun text
+(sus) (obiect)	1
+.claude_code_cloud (listă)	1
+.claude_code_cloud[] (obiect)	2373
+.claude_code_cloud[].content (listă)	2373
+.claude_code_cloud[].content[] (obiect)	2373
+.claude_code_cloud[].content[].content (listă)	1003
+.claude_code_cloud[].content[].content (nul)	1370
+.claude_code_cloud[].content[].content[] (text)	989
+.claude_code_cloud[].content[].continues_previous_block (da/nu)	2373
+.claude_code_cloud[].content[].continues_previous_item (da/nu)	2373
+.claude_code_cloud[].content[].input (nul)	1012
+.claude_code_cloud[].content[].input (text)	1361
+.claude_code_cloud[].content[].is_error (da/nu)	1003
+.claude_code_cloud[].content[].is_error (nul)	1370
+.claude_code_cloud[].content[].name (nul)	1012
+.claude_code_cloud[].content[].name (text)	1361
+.claude_code_cloud[].content[].text (nul)	2364
+.claude_code_cloud[].content[].text (text)	9
+.claude_code_cloud[].content[].tool_origin (nul)	2067
+.claude_code_cloud[].content[].tool_origin (text)	306
+.claude_code_cloud[].content[].tool_use_id (nul)	9
+.claude_code_cloud[].content[].tool_use_id (text)	2364
+.claude_code_cloud[].content[].type (text)	2373
+.claude_code_cloud[].created_at (text)	2373
+.claude_code_cloud[].part (număr)	2373
+.claude_code_cloud[].parts (număr)	2373
+.claude_code_cloud[].role (text)	2373
+.claude_code_cloud[].session_id (text)	2373
+# valorile câmpurilor de rol și tip
+.claude_code_cloud[].content[].type = text	9
+.claude_code_cloud[].content[].type = tool_result	1003
+.claude_code_cloud[].content[].type = tool_use	1361
+.claude_code_cloud[].role = assistant	1361
+.claude_code_cloud[].role = user	1012
+
+# structura: memories-000/memories/<cont>.json - doar nume de câmpuri și numărători, niciun text
+(sus) (obiect)	1
+.account_uuid (text)	1
+.memory_files (listă)	1
+.memory_files[] (obiect)	58
+.memory_files[].content (text)	58
+.memory_files[].path (text)	58
+.memory_files[].updated_at (text)	58
+# valorile câmpurilor de rol și tip
+
+# structura: feedback-000/reflections/<cont>.json - doar nume de câmpuri și numărători, niciun text
+(sus) (obiect)	1
+.account_uuid (text)	1
+.feedback (listă)	1
+.reflections (listă)	1
+.reflections[] (obiect)	1
+.reflections[].content (obiect)	1
+.reflections[].content.about_your_time (listă)	1
+.reflections[].content.about_your_time[] (obiect)	3
+.reflections[].content.about_your_time[].body (text)	3
+.reflections[].content.about_your_time[].title (text)	3
+.reflections[].content.expanding_your_skills (listă)	1
+.reflections[].content.expanding_your_skills[] (obiect)	4
+.reflections[].content.expanding_your_skills[].body (text)	4
+.reflections[].content.expanding_your_skills[].skill (text)	4
+.reflections[].content.expanding_your_skills[].title (text)	4
+.reflections[].content.hero_body (text)	1
+.reflections[].content.hero_title (text)	1
+.reflections[].content.period (text)	1
+.reflections[].content.stats (listă)	1
+.reflections[].content.stats[] (obiect)	3
+.reflections[].content.stats[].label (text)	3
+.reflections[].content.stats[].n (text)	3
+.reflections[].content.stats[].sublabel (text)	3
+.reflections[].content.topics (listă)	1
+.reflections[].content.topics[] (obiect)	5
+.reflections[].content.topics[].description (text)	5
+.reflections[].content.topics[].percent (număr)	5
+.reflections[].content.topics[].title (text)	5
+.reflections[].content.worth_thinking_about (listă)	1
+.reflections[].content.worth_thinking_about[] (obiect)	1
+.reflections[].content.worth_thinking_about[].body (text)	1
+.reflections[].content.worth_thinking_about[].title (text)	1
+.reflections[].created_at (text)	1
+.reflections[].period (text)	1
+.reflections[].updated_at (text)	1
+# valorile câmpurilor de rol și tip
+
+# structura: reflections-000/reflections/<cont>/recap_chats.json - doar nume de câmpuri și numărători, niciun text
+(sus) (obiect)	1
+.account_uuid (text)	1
+.reflections (listă)	1
+.reflections[] (obiect)	1
+.reflections[].conversation_uuids (listă)	1
+.reflections[].conversation_uuids[] (text)	5
+.reflections[].period (text)	1
+# valorile câmpurilor de rol și tip
+
+# structura: reflections-000/reflections/<cont>/time_spent.json - doar nume de câmpuri și numărători, niciun text
+(sus) (obiect)	1
+.account_uuid (text)	1
+.reflections (listă)	1
+.reflections[] (obiect)	104
+.reflections[].date (text)	104
+.reflections[].seconds (număr)	104
+.reflections[].unfocused_seconds (nul)	64
+.reflections[].unfocused_seconds (număr)	40
+# valorile câmpurilor de rol și tip
+
+# structura: frames-000/artifacts/artifacts.json - doar nume de câmpuri și numărători, niciun text
+(sus) (obiect)	1
+.artifacts (listă)	1
+.artifacts[] (obiect)	53
+.artifacts[].created_at (text)	53
+.artifacts[].description (text)	43
+.artifacts[].id (text)	53
+.artifacts[].kind (text)	53
+.artifacts[].last_used_on (text)	52
+.artifacts[].link (text)	53
+.artifacts[].owner_account (text)	53
+.artifacts[].public_view_count (număr)	53
+.artifacts[].title (text)	53
+.artifacts[].type (text)	53
+.artifacts[].unique_viewer_count (număr)	53
+.artifacts[].updated_at (text)	53
+.artifacts[].view_count (număr)	53
+.artifacts[].visibility (text)	53
+# valorile câmpurilor de rol și tip
+.artifacts[].kind = artifact	18
+.artifacts[].kind = page	35
+.artifacts[].type = claude_design	1
+.artifacts[].type = claude_docs	35
+.artifacts[].type = claude_slides	5
+.artifacts[].type = code	12
+
+# structura: light_metadata-000/billing.json - doar nume de câmpuri și numărători, niciun text
+(sus) (obiect)	1
+.billing_details (obiect)	1
+.billing_details.fields (listă)	1
+.billing_details.history (listă)	1
+.billing_method (text)	1
+.payment_card (nul)	1
+.subscription (nul)	1
+# valorile câmpurilor de rol și tip
+
+# structura: light_metadata-000/login_history.json - doar nume de câmpuri și numărători, niciun text
+(sus) (obiect)	1
+.login_events (listă)	1
+.login_events[] (obiect)	33
+.login_events[].account_uuid (text)	33
+.login_events[].ip_address (text)	33
+.login_events[].location_info (obiect)	33
+.login_events[].location_info.city (nul)	33
+.login_events[].location_info.country (text)	33
+.login_events[].location_info.region (nul)	33
+.login_events[].method (text)	33
+.login_events[].timestamp (text)	33
+.login_events[].user_agent (obiect)	33
+.login_events[].user_agent.browser_family (text)	33
+.login_events[].user_agent.browser_version (text)	33
+.login_events[].user_agent.device_family (text)	33
+.login_events[].user_agent.os_family (text)	33
+.login_events[].user_agent.os_version (nul)	3
+.login_events[].user_agent.os_version (text)	30
+# valorile câmpurilor de rol și tip
+
+# structura: light_metadata-000/users.json - doar nume de câmpuri și numărători, niciun text
+(sus) (listă)	1
+[] (obiect)	1
+[].email_address (text)	1
+[].full_name (text)	1
+[].uuid (text)	1
+[].verified_phone_number (nul)	1
+# valorile câmpurilor de rol și tip
+
+== Rol × tip și ce fel de intrări au rolul de om (doar numele etichetei de început, ori „fără etichetă”)
+# conversations-000/conversations.json | conversatii 42
+  rol assistant | tip text | 5058
+  rol assistant | tip thinking | 12002
+  rol assistant | tip tool_result | 22184
+  rol assistant | tip tool_use | 22252
+  rol human | tip document | 199
+  rol human | tip image | 569
+  rol human | tip injected_prompt_block | 120
+  rol human | tip text | 2898
+  rol human | tip tool_result | 46
+  textele omului, dupa eticheta de inceput:
+    fără etichetă 2505
+    gol 392
+    [Cau 1
+# claude_code_cloud-000/claude_code_cloud/session_transcripts.json | sesiuni 657 | intrari 58286
+  intrari din subagenti (parent_tool_use_id): {'assistant': 142, 'user': 142}
+  rol assistant | tip text | 2058
+  rol assistant | tip tool_use | 27786
+  rol user | tip image | 17
+  rol user | tip text | 657
+  rol user | tip tool_result | 27785
+  textele omului, dupa eticheta de inceput:
+    fără etichetă 657
+# claude_code_cloud-001/claude_code_cloud/session_transcripts.json | sesiuni 708 | intrari 60061
+  intrari din subagenti (parent_tool_use_id): {'assistant': 680, 'user': 680}
+  rol assistant | tip text | 2544
+  rol assistant | tip tool_use | 28405
+  rol user | tip image | 46
+  rol user | tip text | 708
+  rol user | tip tool_result | 28404
+  textele omului, dupa eticheta de inceput:
+    fără etichetă 708
+# claude_code_cloud-002/claude_code_cloud/session_transcripts.json | sesiuni 772 | intrari 61577
+  intrari din subagenti (parent_tool_use_id): {'assistant': 344, 'user': 344}
+  rol assistant | tip text | 4184
+  rol assistant | tip tool_use | 28309
+  rol user | tip image | 17
+  rol user | tip text | 774
+  rol user | tip tool_result | 28310
+  textele omului, dupa eticheta de inceput:
+    fără etichetă 773
+    <local-command-stdout> 1
+# claude_code_cloud-003/claude_code_cloud/session_transcripts.json | sesiuni 888 | intrari 67254
+  intrari din subagenti (parent_tool_use_id): {'assistant': 38, 'user': 38}
+  rol assistant | tip text | 4725
+  rol assistant | tip tool_use | 30821
+  rol user | tip text | 887
+  rol user | tip tool_result | 30821
+  textele omului, dupa eticheta de inceput:
+    fără etichetă 887
+# claude_code_cloud-004/claude_code_cloud/channel_session_transcripts.json | sesiuni 56 | intrari 13571
+  intrari din subagenti (parent_tool_use_id): {}
+  rol assistant | tip tool_use | 8053
+  rol user | tip text | 83
+  rol user | tip tool_result | 5435
+  textele omului, dupa eticheta de inceput:
+    <task-notification> 29
+    [Image 24
+    fără etichetă 23
+    <local-command-stdout> 5
+    [Request interrupted by user 2
+# claude_code_cloud-004/claude_code_cloud/session_transcripts.json | sesiuni 682 | intrari 51706
+  intrari din subagenti (parent_tool_use_id): {'assistant': 59, 'user': 59}
+  rol assistant | tip text | 2840
+  rol assistant | tip tool_use | 24305
+  rol user | tip file | 1
+  rol user | tip image | 20
+  rol user | tip text | 257
+  rol user | tip tool_result | 24304
+  textele omului, dupa eticheta de inceput:
+    fără etichetă 254
+    <local-command-stdout> 2
+    [Request interrupted by user 1
+# claude_code_cloud-005/claude_code_cloud/channel_session_transcripts.json | sesiuni 3 | intrari 2373
+  intrari din subagenti (parent_tool_use_id): {}
+  rol assistant | tip tool_use | 1361
+  rol user | tip text | 9
+  rol user | tip tool_result | 1003
+  textele omului, dupa eticheta de inceput:
+    fără etichetă 9
+sesiuni distincte (toate fisierele): 3703
+rutine: 773 prompturi distincte: 766 | rulari: 4431 sesiuni pornite de rutine: 3701
+texte user (fara subagenti): 3283 | = promptul unei rutine: 2567 | in sesiune pornita de rutina: 3283 | ambele: 2567
+ramase (nici rutina, nici sesiune de rutina): 0
+sesiuni cu texte user: 1 text 3268 | 2+ texte 4
