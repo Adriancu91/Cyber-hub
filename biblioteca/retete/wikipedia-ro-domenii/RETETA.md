@@ -1,0 +1,77 @@
+# Rețeta `wikipedia-ro-domenii` v0 — câte cuvinte are Wikipedia RO pe domeniile lui Adrian (C-219)
+
+Scrisă de sesiunea `biblioteca`, 30 dec 2026, ~23:45 (tura a cincizeci și șasea). **Doar numără**: nu aduce nimic, nu scrie
+niciun text, nu alege nimic pentru antrenare. Răspunde la întrebarea din C-219 (A)(1) „mărimea așteptată în cuvinte” pentru
+cea mai mare sursă sigură pe care o avem deja pe TUF: Wikipedia în română, copia din 1 dec 2026.
+
+## 1. De ce asta întâi
+- Domeniile lui Adrian (fizică, chimie, geografie, natură, filosofie, biografii, credință, cultură generală) au în română,
+  cu licență liberă, **o singură sursă mare**: Wikipedia RO. Restul (Wikisource, reviste, ELTeC) e mic sau e deja pe raft
+  (`biblioteca/DOMENII.md`). Arhiva e deja pe TUF și împărțită pe rafturi (B2, 24 dec): costul e o numărătoare de minute.
+- Licența: text CC BY-SA 4.0 + GFDL (`dumps.wikimedia.org/legal.html`, recitit 30 dec 23:44: „all original textual content is licensed under the GFDL and the CC BY-SA 4.0”). Cere numele sursei
+  („contribuitorii Wikipediei în limba română”, `ro.wikipedia.org`) și aceeași licență mai departe.
+- **De știut:** W2 (antrenarea de până acum) avea Wikipedia RO din 1 nov 2023 **întreagă**. Numărătoarea desparte ce e în W2
+  (după id) de ce e nou, ca centrul să vadă cât din domenii Kronos a văzut deja (altă formă: copia nouă e mai lungă și
+  desfăcută „plin”).
+
+## 2. Intrările (toate pe TUF; nimic nou de adus)
+| fișierul | de unde | verificarea |
+|---|---|---|
+| `articole.jsonl` | ieșirea `desface --plin` din `wiki_nou` (`laborator-tuf/biblioteca/wiki_nou_20261201_plin/manifest.json`) | SHA-256 `acc9fdf919a71f090798b22ffa6c45b2725fa100523c84d1e49afbb20a2549ef`, 551.002 rânduri |
+| `w2_id_titlu.tsv` | același manifest | SHA-256 `e8d226b4e32cd75b5eb7c3995b5593cfb08c6f3baaa158f7260ee5f43325e31c`, 442.389 rânduri |
+| `categorii.jsonl`, `arbore.tsv` | rularea B2 din 24 dec (`biblioteca-kronos/wikipedia-ro/categorii/`) | cele din `b2b3-20261224` |
+| `biblioteca/potrivire/wikipedia_ro.tsv` | hub | SHA-256 `fdc52ada7fa4263b384ae5a3e793efe64f37ebf147a9a8d389f39e2eb759cc5d` (2.413 reguli, cu Natura 2000) |
+| `biblioteca/potrivire/calitate_wikipedia_ro.txt` | hub (nou): „Articole de calitate”, „Articole bune” (categoriile puse de comunitate după votare; în tabelul `category` al copiei: 199 și 533 de pagini, SCRIS DE SURSĂ, `rowiki-20261201-category.sql.gz` SHA-256 `0589ee24…95fb`, citit 30 dec 23:46) | SHA-256 `dca0aca09c9640d2d75ee91de95ba4a8fe05d8fda0b8ef885e2afcd3b75f33df` |
+| `biblioteca/potrivire/domenii_c219.tsv` | hub (nou) | SHA-256 `b601d878e2ebccfb4eb4a4ec264da512c69d60caf6862a491cc1d6a1fed8ae11`, 25 de rânduri raft → domeniu |
+
+## 3. Pașii (prioritate mică, un fir, fără rețea; ~5 minute SOCOTIT)
+```sh
+B=<hub>/biblioteca; W=<dosarul wiki_nou plin>; R=~/biblioteca-kronos/wikipedia-ro
+sha256sum $W/articole.jsonl $W/w2_id_titlu.tsv $B/potrivire/wikipedia_ro.tsv $B/potrivire/domenii_c219.tsv   # = tabelul de la §2
+# (1) rafturile din nou, cu potrivirea de azi (cea din 24 dec era 0be6a547…, fără Natura 2000); ~3 s
+raft --categorii $R/categorii/categorii.jsonl --arbore $R/categorii/arbore.tsv --potrivire $B/potrivire/wikipedia_ro.tsv --iesire $R/rafturi-fdc52ada
+sh $B/potrivire/test/ruleaza.sh <raft>                                         # trebuie: „PROBA TRECE (12/12)”
+# (2) unealta, proba ei, numărătoarea
+(cd $B/unelte/numara_domenii && cargo test --offline -q && sh tests/proba/ruleaza.sh)   # 7 teste + „proba trece”
+nice -n 19 $B/unelte/numara_domenii/target/release/numara_domenii --rafturi $R/rafturi-fdc52ada/rafturi.tsv \
+  --domenii $B/potrivire/domenii_c219.tsv --articole $W/articole.jsonl --w2 $W/w2_id_titlu.tsv \
+  --categorii $R/categorii/categorii.jsonl --calitate $B/potrivire/calitate_wikipedia_ro.txt > numaratori.json
+```
+**În hub vin doar:** `rafturi-fdc52ada/numaratori.json` (al lui `raft`) și `numaratori.json` (al uneltei), în
+`laborator-tuf/biblioteca/wikipedia-ro-domenii-20261201/`. Fără titluri, fără text.
+
+## 4. Regulile uneltei (`biblioteca/unelte/numara_domenii` 0.2.0; scrise în `src/lib.rs`, aceleași la fiecare rulare)
+Pe articol, primul motiv câștigă: `AFARA_AUTOMAT` (făcut de program, Î13 + Natura 2000) → `IN_VIATA` (om în viață; afară de
+peste tot, nu doar de la biografii) → `PREA_SCURT` (sub 300 de caractere, ca `wiki_nou`) → `FARA_DOMENIU` → altfel se numără
+la fiecare domeniu al rafturilor lui și o dată la total. Domeniile `Dx-` (matematică, așezări, politică) se numără doar ca
+să se vadă; nu intră în total. „Ciot” = sub 100 de cuvinte: numărat, nu scos. Cuvinte = bucăți despărțite de spații.
+**Semnul de calitate dat de oameni** (0.2.0): articolele numărate care au categoria „Articole de calitate” sau „Articole
+bune” (scrise sau puse de un format) se numără și separat, pe domeniu — e criteriul „ales” cel mai curat pe care îl am
+(alegerea e a comunității, după votare, nu a mea); nu scoate nimic. Martorul în Python (`tests/proba/martor.py`) dă
+aceleași numere pe proba inventată.
+
+## 5. Predicția (scrisă înainte de rulare; SOCOTIT din numărul de articole pe raft din 24 dec, cu 150–450 de cuvinte pe articol)
+**Verificările (trebuie să treacă toate; altfel rularea nu se folosește și mă uit de ce):**
+V1 sumele de la §2 · V2 „PROBA TRECE (12/12)” și „proba trece” · V3 `citite` = 551.002 · V4 `randuri_stricate` = 0 ·
+V5 `fara_rand_raft` ≤ 100 · V6 `AFARA_AUTOMAT` între 70.000 și 72.000 (45.954 + Natura 2000 24.500–25.600) ·
+V7 `IN_VIATA` între 23.500 și 24.800 · V8 `randuri_categorii` = 551.002.
+**Semnul de calitate:** `articole_cu_semn_calitate` între 600 și 730 dacă formatele stau pe articole; **0** ar însemna că
+stau pe paginile de discuție (atunci semnul se ia din discuții, în ianuarie, Î2) — oricare iese, îl scriu, nu e „pică”.
+**Plajele (nu se judecă „trece / pică”; arată cât de bine știu sursa — abaterea o explic, plajele nu se schimbă):**
+| domeniu | articole | cuvinte |
+|---|---|---|
+| D01 povești, proverbe, tâlc | 600 – 850 | 0,2 – 0,8 mil. |
+| D02 raționament, filosofie | 7.000 – 9.500 | 2,5 – 6 mil. |
+| D03 cultură generală, fapte | 45.000 – 56.000 | 15 – 30 mil. |
+| D04 fizică, chimie, știința de bază (cu astronomia) | 20.000 – 45.000 | 6 – 15 mil. |
+| D05 geografie | 40.000 – 58.000 | 8 – 20 mil. |
+| D06 natură | 25.000 – 60.000 | 5 – 15 mil. |
+| D07 socializare (psihologie, sociologie) | 8.000 – 10.000 | 3 – 7 mil. |
+| D08 biografii (fără oameni în viață) | 65.000 – 78.000 | 20 – 40 mil. |
+| D09 credință, religie | 15.000 – 19.000 | 4 – 10 mil. |
+| **total (reuniunea D01–D09)** | **200.000 – 300.000** | **60 – 120 mil.**, din care în W2: 70 – 90 % din articole |
+
+## 6. Ce urmează după numere (nu acum)
+Numărătoarea nu pune nimic pe raft. Un raft „Wikipedia RO pe domenii” cere: proba de 30 pe fiecare domeniu, citită
+(`CITITOR.md`), întrebarea despre partea deja văzută în W2 și despre cioturi (Î88), apoi rețeta de tăiere. Domeniile
+delicate (D08 biografii — nume și fapte despre oameni; D09 credință) au regulile de la punctele 2–3 din `CLAUDE.md`.

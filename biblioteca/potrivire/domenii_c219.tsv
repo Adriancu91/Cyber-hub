@@ -1,0 +1,29 @@
+# Domeniile comenzii C-219 (Adrian, 30 dec 23:25) <- rafturile B2 ale Wikipediei RO (rafturi/wikipedia-ro.md §2).
+# raft<TAB>domeniu. Un raft poate da mai multe domenii; un articol se numara o data pe domeniu si o data la total.
+# Rafturile care nu sunt aici (sport, film, muzica, locuri, ani, militar, transport ...) nu se numara: FARA_DOMENIU.
+# D01..D09 = domeniile lui Adrian; Dx-* = rafturi apropiate, numarate separat ca sa se vada (nu intra in D01..D09).
+t1-povesti-folclor	D01-povesti-proverbe-talc
+t5-logica-rationament	D02-rationament-filosofie
+t9-filosofie-etica	D02-rationament-filosofie
+t3-istorie	D03-cultura-generala-fapte
+t3-societate	D03-cultura-generala-fapte
+t3-inventii	D03-cultura-generala-fapte
+t3-timp-masuri	D03-cultura-generala-fapte
+t9-economie-business	D03-cultura-generala-fapte
+t6-fizica	D04-fizica-chimie-stiinta-de-baza
+t6-chimie	D04-fizica-chimie-stiinta-de-baza
+t6-stiinta-generala	D04-fizica-chimie-stiinta-de-baza
+t6-astronomie	D04-fizica-chimie-stiinta-de-baza
+t6-pamant-clima	D04-fizica-chimie-stiinta-de-baza
+t6-pamant-clima	D05-geografie
+t3-geografie	D05-geografie
+t3-natura	D06-natura
+t6-biologie	D06-natura
+t6-anatomie-fiziologie	D06-natura
+t9-psihologie-sociologie	D07-socializare-oameni-impreuna
+t3-oameni	D08-biografii
+t11-religie-teologie	D09-credinta-religie
+t3-religii-mitologii	D09-credinta-religie
+t4-matematica	Dx-matematica
+t3-locuri	Dx-locuri-asezari
+t9-politica-administratie	Dx-politica

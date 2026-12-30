@@ -1,0 +1,259 @@
+//! `numara_domenii`: câte articole și câte cuvinte are Wikipedia RO pe fiecare domeniu al comenzii C-219
+//! (româna de calitate pe domenii), din rafturile pasului B2 (`raft` din `e25-pachete`, fișierul `rafturi.tsv`).
+//! Rețeta: `biblioteca/retete/wikipedia-ro-domenii/RETETA.md`. Doar numără: nu scrie niciun text și nu alege nimic.
+//!
+//! Regulile (aceleași la fiecare rulare; primul motiv găsit câștigă, pe articol):
+//! 1. `AFARA_AUTOMAT` — raftul sau semnul `AFARA-automat` (articol făcut de un program, Î13): afară de peste tot;
+//! 2. `IN_VIATA` — semnul `SEMN-in-viata` (articol despre un om în viață): afară de peste tot (date despre oameni);
+//! 3. `PREA_SCURT` — textul desfăcut are sub 300 de caractere (același prag ca `wiki_nou`);
+//! 4. `FARA_DOMENIU` — niciunul dintre rafturile articolului nu e în fișierul de domenii;
+//! 5. altfel articolul se numără la **fiecare** domeniu al rafturilor lui (o dată pe domeniu) și **o singură dată** la
+//!    total („reuniunea”); lângă fiecare număr: câte sunt și în W2 (id-ul în `w2_id_titlu.tsv`) și câte sunt noi, și
+//!    câte sunt cioturi (sub 100 de cuvinte; se numără, nu se scot). Domeniile al căror nume începe cu `Dx-` (rafturi
+//!    apropiate, numărate doar ca să se vadă) **nu** intră în total; un articol doar pe `Dx-` e numărat la `DOAR_DX`.
+//! 6. (0.2.0, doar dacă se dau `--categorii` și `--calitate`) **semnul de calitate dat de oameni:** articolele numărate
+//!    la regula 5 care au una din categoriile listei (de ex. „Articole de calitate”, „Articole bune”, puse de comunitate
+//!    după o votare) se numără și separat, pe domeniu (`calitate`, `cuvinte_calitate`). Nu scoate și nu alege nimic.
+//! Cuvinte = bucăți despărțite de spații albe (`char::is_whitespace`), ca în celelalte rețete.
+#![no_std]
+extern crate alloc;
+use alloc::string::String;
+use alloc::vec::Vec;
+
+/// Pragul de caractere sub care un text e `PREA_SCURT` (regula 3).
+pub const MINIM_CARACTERE: usize = 300;
+/// Sub atâtea cuvinte un articol e „ciot” (numărat separat, nu scos).
+pub const CIOT_CUVINTE: u64 = 100;
+
+/// Fișierul de domenii: `raft⇥domeniu`, câte unul pe rând; `#` = comentariu; rânduri goale ignorate.
+pub fn citeste_domenii(t: &str) -> Vec<(String, String)> {
+    let mut o = Vec::new();
+    for l in t.lines() {
+        let l = l.trim_end_matches('\r');
+        if l.trim().is_empty() || l.starts_with('#') { continue; }
+        let mut p = l.split('\t');
+        if let (Some(r), Some(d)) = (p.next(), p.next()) {
+            let (r, d) = (r.trim(), d.trim());
+            if !r.is_empty() && !d.is_empty() { o.push((String::from(r), String::from(d))); }
+        }
+    }
+    o
+}
+
+/// Lista ordonată a domeniilor (în ordinea primei apariții în fișier).
+pub fn nume_domenii(dom: &[(String, String)]) -> Vec<String> {
+    let mut o: Vec<String> = Vec::new();
+    for (_, d) in dom { if !o.iter().any(|x| x == d) { o.push(d.clone()); } }
+    o
+}
+
+/// Un rând din `rafturi.tsv`: `id⇥titlu⇥raft1,raft2⇥semn1,semn2` (coloana a patra poate lipsi).
+pub struct RandRaft { pub id: String, pub rafturi: Vec<String>, pub semne: Vec<String> }
+
+pub fn rand_raft(l: &str) -> Option<RandRaft> {
+    let l = l.trim_end_matches('\r');
+    let mut p = l.split('\t');
+    let id = p.next()?.trim();
+    if id.is_empty() { return None; }
+    let _titlu = p.next()?;
+    let lista = |s: Option<&str>| -> Vec<String> {
+        s.unwrap_or("").split(',').map(|x| x.trim()).filter(|x| !x.is_empty()).map(String::from).collect()
+    };
+    let rafturi = lista(p.next());
+    let semne = lista(p.next());
+    Some(RandRaft { id: String::from(id), rafturi, semne })
+}
+
+/// Motivul de scoatere (regulile 1–4) sau lista indicilor de domeniu (regula 5) pentru un articol.
+#[derive(Debug, PartialEq, Eq, Clone)]
+pub enum Loc { AfaraAutomat, InViata, PreaScurt, FaraDomeniu, Domenii(Vec<usize>) }
+
+pub fn loc(r: &RandRaft, caractere: usize, dom: &[(String, String)], nume: &[String]) -> Loc {
+    let are = |x: &str| r.rafturi.iter().any(|y| y == x) || r.semne.iter().any(|y| y == x);
+    if are("AFARA-automat") { return Loc::AfaraAutomat; }
+    if are("SEMN-in-viata") { return Loc::InViata; }
+    if caractere < MINIM_CARACTERE { return Loc::PreaScurt; }
+    let mut d: Vec<usize> = Vec::new();
+    for raft in &r.rafturi {
+        for (rr, dd) in dom {
+            if rr == raft {
+                if let Some(i) = nume.iter().position(|n| n == dd) { if !d.contains(&i) { d.push(i); } }
+            }
+        }
+    }
+    if d.is_empty() { return Loc::FaraDomeniu; }
+    d.sort_unstable();
+    Loc::Domenii(d)
+}
+
+/// Cuvintele unui text (bucăți despărțite de spații albe).
+pub fn cuvinte(t: &str) -> u64 { t.split(char::is_whitespace).filter(|w| !w.is_empty()).count() as u64 }
+
+/// O valoare JSON de pe primul nivel al unui rând: șir, listă de șiruri sau altceva (număr, `true`…, ca text).
+#[derive(Debug, PartialEq, Eq, Clone)]
+pub enum Val { Sir(String), Lista(Vec<String>), Alt(String) }
+
+/// Câmpurile de pe primul nivel ale unui rând JSONL (`{"id": "...", "title": "...", "text": "...", "categorii": [...]}`),
+/// cu șirurile decodate după standardul JSON (RFC 8259: `\"` `\\` `\/` `\b` `\f` `\n` `\r` `\t` `\uXXXX`, perechi
+/// surogat). Listele pot avea doar șiruri. `None` dacă rândul nu e un astfel de obiect.
+pub fn campuri(l: &str) -> Option<Vec<(String, Val)>> {
+    let b = l.as_bytes();
+    let mut i = sari(b, 0);
+    if b.get(i) != Some(&b'{') { return None; }
+    i += 1;
+    let mut o = Vec::new();
+    loop {
+        i = sari(b, i);
+        match b.get(i) { Some(b'}') => break, Some(b',') => { i += 1; continue; } Some(b'"') => {}, _ => return None }
+        let (cheie, j) = sir(l, i)?;
+        i = sari(b, j);
+        if b.get(i) != Some(&b':') { return None; }
+        i = sari(b, i + 1);
+        let (val, j) = match b.get(i) {
+            Some(b'"') => { let (v, j) = sir(l, i)?; (Val::Sir(v), j) }
+            Some(b'[') => {
+                let mut v = Vec::new();
+                let mut k = i + 1;
+                loop {
+                    k = sari(b, k);
+                    match b.get(k) {
+                        Some(b']') => { k += 1; break }
+                        Some(b',') => { k += 1; }
+                        Some(b'"') => { let (x, kk) = sir(l, k)?; v.push(x); k = kk; }
+                        _ => return None,
+                    }
+                }
+                (Val::Lista(v), k)
+            }
+            _ => {
+                let mut k = i;
+                while k < b.len() && !matches!(b[k], b',' | b'}' | b' ' | b'\t' | b'\n' | b'\r') { k += 1; }
+                if k == i { return None; }
+                (Val::Alt(String::from(&l[i..k])), k)
+            }
+        };
+        i = j;
+        o.push((cheie, val));
+    }
+    Some(o)
+}
+
+fn camp_text(c: &[(String, Val)], n: &str) -> Option<String> {
+    c.iter().find(|(k, _)| k == n).and_then(|(_, v)| match v { Val::Sir(s) | Val::Alt(s) => Some(s.clone()), _ => None })
+}
+
+/// `id` și `text` dintr-un rând al lui `articole.jsonl`; `id` poate fi și număr.
+pub fn id_si_text(l: &str) -> Option<(String, String)> {
+    let c = campuri(l)?;
+    Some((camp_text(&c, "id")?, camp_text(&c, "text")?))
+}
+
+/// `id` și toate categoriile (`categorii` + `din_formate`) dintr-un rând al lui `categorii.jsonl`; `_` → spațiu.
+pub fn id_si_categorii(l: &str) -> Option<(String, Vec<String>)> {
+    let c = campuri(l)?;
+    let id = camp_text(&c, "id")?;
+    let mut v = Vec::new();
+    for (k, x) in &c {
+        if k == "categorii" || k == "din_formate" {
+            if let Val::Lista(xs) = x { for s in xs { v.push(s.replace('_', " ")); } }
+        }
+    }
+    Some((id, v))
+}
+
+/// Semnul de calitate dat de oameni (regula 6): articolul are una din categoriile din listă (comparate cu `_` → spațiu).
+pub fn are_calitate(cat: &[String], lista: &[String]) -> bool {
+    cat.iter().any(|c| lista.iter().any(|x| x.replace('_', " ") == *c))
+}
+
+fn sari(b: &[u8], mut i: usize) -> usize { while i < b.len() && matches!(b[i], b' ' | b'\t' | b'\n' | b'\r') { i += 1; } i }
+
+fn hex4(s: &str) -> Option<u32> { if s.len() < 4 { return None; } u32::from_str_radix(s.get(..4)?, 16).ok() }
+
+/// Un șir JSON care începe la `i` (pe ghilimele); întoarce șirul decodat și poziția de după ghilimeaua de închidere.
+fn sir(l: &str, i: usize) -> Option<(String, usize)> {
+    let mut o = String::new();
+    let mut r = l.get(i + 1..)?;
+    let mut poz = i + 1;
+    loop {
+        let k = r.find(|c| c == '"' || c == '\\')?;
+        o.push_str(&r[..k]);
+        let c = r.as_bytes()[k];
+        if c == b'"' { return Some((o, poz + k + 1)); }
+        let e = *r.as_bytes().get(k + 1)?;
+        let mut lung = 2;
+        match e {
+            b'"' => o.push('"'), b'\\' => o.push('\\'), b'/' => o.push('/'), b'b' => o.push('\u{8}'),
+            b'f' => o.push('\u{c}'), b'n' => o.push('\n'), b'r' => o.push('\r'), b't' => o.push('\t'),
+            b'u' => {
+                let a = hex4(r.get(k + 2..)?)?;
+                lung = 6;
+                if (0xD800..0xDC00).contains(&a) && r.get(k + 6..k + 8) == Some("\\u") {
+                    let z = hex4(r.get(k + 8..)?)?;
+                    if (0xDC00..0xE000).contains(&z) {
+                        o.push(char::from_u32(0x10000 + ((a - 0xD800) << 10) + (z - 0xDC00)).unwrap_or('\u{FFFD}'));
+                        lung = 12;
+                    } else { o.push('\u{FFFD}'); }
+                } else { o.push(char::from_u32(a).unwrap_or('\u{FFFD}')); }
+            }
+            _ => return None,
+        }
+        r = &r[k + lung..];
+        poz += k + lung;
+    }
+}
+
+/// Numerele unui domeniu (sau ale totalului).
+#[derive(Default, Clone, Debug, PartialEq, Eq)]
+pub struct Numere { pub articole: u64, pub cuvinte: u64, pub articole_w2: u64, pub cuvinte_w2: u64, pub cioturi: u64, pub cuvinte_cioturi: u64, pub calitate: u64, pub cuvinte_calitate: u64 }
+
+impl Numere {
+    pub fn adauga(&mut self, cuv: u64, in_w2: bool, calit: bool) {
+        self.articole += 1; self.cuvinte += cuv;
+        if calit { self.calitate += 1; self.cuvinte_calitate += cuv; }
+        if in_w2 { self.articole_w2 += 1; self.cuvinte_w2 += cuv; }
+        if cuv < CIOT_CUVINTE { self.cioturi += 1; self.cuvinte_cioturi += cuv; }
+    }
+    pub fn json(&self) -> String {
+        alloc::format!("{{\"articole\": {}, \"cuvinte\": {}, \"articole_w2\": {}, \"cuvinte_w2\": {}, \"articole_noi\": {}, \"cuvinte_noi\": {}, \"cioturi\": {}, \"cuvinte_cioturi\": {}, \"calitate\": {}, \"cuvinte_calitate\": {}}}",
+            self.articole, self.cuvinte, self.articole_w2, self.cuvinte_w2, self.articole - self.articole_w2, self.cuvinte - self.cuvinte_w2, self.cioturi, self.cuvinte_cioturi, self.calitate, self.cuvinte_calitate)
+    }
+}
+
+/// Socoteala întreagă: un `Numere` pe domeniu, totalul (reuniunea) și motivele de scoatere.
+#[derive(Default, Clone, Debug)]
+pub struct Socoteala {
+    pub pe_domeniu: Vec<Numere>, pub total: Numere,
+    pub afara_automat: u64, pub in_viata: u64, pub prea_scurt: u64, pub fara_domeniu: u64,
+    pub fara_rand_raft: u64, pub randuri_stricate: u64, pub citite: u64, pub doar_dx: u64,
+    pub la_total: Vec<bool>,
+}
+
+impl Socoteala {
+    pub fn noua(nume: &[String]) -> Self {
+        Socoteala { pe_domeniu: alloc::vec![Numere::default(); nume.len()], la_total: nume.iter().map(|n| !n.starts_with("Dx-")).collect(), ..Default::default() }
+    }
+    pub fn pune(&mut self, l: &Loc, cuv: u64, in_w2: bool, calit: bool) {
+        match l {
+            Loc::AfaraAutomat => self.afara_automat += 1,
+            Loc::InViata => self.in_viata += 1,
+            Loc::PreaScurt => self.prea_scurt += 1,
+            Loc::FaraDomeniu => self.fara_domeniu += 1,
+            Loc::Domenii(d) => {
+                for &i in d { self.pe_domeniu[i].adauga(cuv, in_w2, calit); }
+                if d.iter().any(|&i| self.la_total[i]) { self.total.adauga(cuv, in_w2, calit); } else { self.doar_dx += 1; }
+            }
+        }
+    }
+    pub fn json(&self, nume: &[String], antet: &str) -> String {
+        let mut o = String::from("{\n");
+        o.push_str(antet);
+        o.push_str(&alloc::format!("  \"citite\": {},\n  \"randuri_stricate\": {},\n  \"fara_rand_raft\": {},\n  \"AFARA_AUTOMAT\": {},\n  \"IN_VIATA\": {},\n  \"PREA_SCURT\": {},\n  \"FARA_DOMENIU\": {},\n  \"DOAR_DX\": {},\n  \"pe_domeniu\": {{\n",
+            self.citite, self.randuri_stricate, self.fara_rand_raft, self.afara_automat, self.in_viata, self.prea_scurt, self.fara_domeniu, self.doar_dx));
+        for (i, n) in nume.iter().enumerate() {
+            o.push_str(&alloc::format!("    \"{}\": {}{}\n", n, self.pe_domeniu[i].json(), if i + 1 < nume.len() { "," } else { "" }));
+        }
+        o.push_str(&alloc::format!("  }},\n  \"total_reuniune\": {}\n}}\n", self.total.json()));
+        o
+    }
+}

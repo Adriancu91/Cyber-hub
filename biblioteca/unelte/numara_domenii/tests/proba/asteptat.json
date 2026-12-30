@@ -1,0 +1,33 @@
+{
+  "format": "numara_domenii",
+  "versiune": "0.2.0",
+  "randuri_rafturi": 8,
+  "randuri_w2": 2,
+  "reguli_domenii": 25,
+  "randuri_categorii": 4,
+  "categorii_calitate": 2,
+  "articole_cu_semn_calitate": 3,
+  "citite": 10,
+  "randuri_stricate": 1,
+  "fara_rand_raft": 1,
+  "AFARA_AUTOMAT": 1,
+  "IN_VIATA": 1,
+  "PREA_SCURT": 1,
+  "FARA_DOMENIU": 1,
+  "DOAR_DX": 1,
+  "pe_domeniu": {
+    "D01-povesti-proverbe-talc": {"articole": 0, "cuvinte": 0, "articole_w2": 0, "cuvinte_w2": 0, "articole_noi": 0, "cuvinte_noi": 0, "cioturi": 0, "cuvinte_cioturi": 0, "calitate": 0, "cuvinte_calitate": 0},
+    "D02-rationament-filosofie": {"articole": 0, "cuvinte": 0, "articole_w2": 0, "cuvinte_w2": 0, "articole_noi": 0, "cuvinte_noi": 0, "cioturi": 0, "cuvinte_cioturi": 0, "calitate": 0, "cuvinte_calitate": 0},
+    "D03-cultura-generala-fapte": {"articole": 0, "cuvinte": 0, "articole_w2": 0, "cuvinte_w2": 0, "articole_noi": 0, "cuvinte_noi": 0, "cioturi": 0, "cuvinte_cioturi": 0, "calitate": 0, "cuvinte_calitate": 0},
+    "D04-fizica-chimie-stiinta-de-baza": {"articole": 2, "cuvinte": 192, "articole_w2": 1, "cuvinte_w2": 120, "articole_noi": 1, "cuvinte_noi": 72, "cioturi": 1, "cuvinte_cioturi": 72, "calitate": 1, "cuvinte_calitate": 120},
+    "D05-geografie": {"articole": 0, "cuvinte": 0, "articole_w2": 0, "cuvinte_w2": 0, "articole_noi": 0, "cuvinte_noi": 0, "cioturi": 0, "cuvinte_cioturi": 0, "calitate": 0, "cuvinte_calitate": 0},
+    "D06-natura": {"articole": 1, "cuvinte": 200, "articole_w2": 1, "cuvinte_w2": 200, "articole_noi": 0, "cuvinte_noi": 0, "cioturi": 0, "cuvinte_cioturi": 0, "calitate": 1, "cuvinte_calitate": 200},
+    "D07-socializare-oameni-impreuna": {"articole": 0, "cuvinte": 0, "articole_w2": 0, "cuvinte_w2": 0, "articole_noi": 0, "cuvinte_noi": 0, "cioturi": 0, "cuvinte_cioturi": 0, "calitate": 0, "cuvinte_calitate": 0},
+    "D08-biografii": {"articole": 1, "cuvinte": 72, "articole_w2": 0, "cuvinte_w2": 0, "articole_noi": 1, "cuvinte_noi": 72, "cioturi": 1, "cuvinte_cioturi": 72, "calitate": 0, "cuvinte_calitate": 0},
+    "D09-credinta-religie": {"articole": 0, "cuvinte": 0, "articole_w2": 0, "cuvinte_w2": 0, "articole_noi": 0, "cuvinte_noi": 0, "cioturi": 0, "cuvinte_cioturi": 0, "calitate": 0, "cuvinte_calitate": 0},
+    "Dx-matematica": {"articole": 1, "cuvinte": 60, "articole_w2": 0, "cuvinte_w2": 0, "articole_noi": 1, "cuvinte_noi": 60, "cioturi": 1, "cuvinte_cioturi": 60, "calitate": 0, "cuvinte_calitate": 0},
+    "Dx-locuri-asezari": {"articole": 0, "cuvinte": 0, "articole_w2": 0, "cuvinte_w2": 0, "articole_noi": 0, "cuvinte_noi": 0, "cioturi": 0, "cuvinte_cioturi": 0, "calitate": 0, "cuvinte_calitate": 0},
+    "Dx-politica": {"articole": 0, "cuvinte": 0, "articole_w2": 0, "cuvinte_w2": 0, "articole_noi": 0, "cuvinte_noi": 0, "cioturi": 0, "cuvinte_cioturi": 0, "calitate": 0, "cuvinte_calitate": 0}
+  },
+  "total_reuniune": {"articole": 3, "cuvinte": 392, "articole_w2": 2, "cuvinte_w2": 320, "articole_noi": 1, "cuvinte_noi": 72, "cioturi": 1, "cuvinte_cioturi": 72, "calitate": 2, "cuvinte_calitate": 320}
+}
