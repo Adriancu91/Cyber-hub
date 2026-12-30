@@ -75,7 +75,7 @@ fn ctor(vm: &mut Vm, name: &'static str, len: u32, f: NativeFn, proto: ObjId) ->
 pub fn setup(vm: &mut Vm) {
     let object_proto = vm.alloc(Object::new(None, Kind::Ordinary));
     vm.intr.object_proto = Some(object_proto);
-    let function_proto = vm.alloc(Object::new(Some(object_proto), Kind::Native { f: fn_proto_call, ctor: false, data: Value::Undefined }));
+    let function_proto = vm.alloc(Object::new(Some(object_proto), Kind::Native { f: fn_proto_call, ctor: false, data: Value::Undefined, name: None, length: 0 }));
     vm.intr.function_proto = Some(function_proto);
     value_prop(vm, function_proto, "length", Value::Num(0.0), false, false, true);
     value_prop(vm, function_proto, "name", Value::str(""), false, false, true);
@@ -97,6 +97,7 @@ pub fn setup(vm: &mut Vm) {
 
     // %ThrowTypeError%
     let tte = vm.make_native("", 0, throw_type_error, false);
+    vm.unbare(tte);
     if let Some(o) = vm.obj_mut(tte) {
         o.extensible = false;
         if let Some(p) = o.props.get_mut(&PropKey::from_str("length")) {
