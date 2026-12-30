@@ -3574,19 +3574,40 @@ fn cdp(vm: &mut Vm, o: ObjId, k: PropKey, v: Value) -> Res<()> {
 }
 
 /// ArrayCreate(length) with the RangeError for lengths over 2^32 - 1.
+/// Would ArraySpeciesCreate (10.4.2.3) with `original` reach ArrayCreate without running any code (part 319)? Yes when
+/// it is a plain array of this realm: its prototype is this realm's `Array.prototype`, whose `constructor` is still
+/// this realm's `Array` (a data property, and none of its own), and `Array[Symbol.species]` is still the engine's getter.
+fn plain_species(vm: &Vm, original: ObjId) -> bool {
+    let (Some(ap), Some(ac)) = (vm.intr.array_proto, vm.intr.array_ctor) else { return false };
+    let o = vm.obj(original);
+    if !matches!(o.kind, Kind::Array(_)) || o.proto != Some(ap) || !o.props.is_empty() && o.props.get(&vm.keys.constructor).is_some() {
+        return false;
+    }
+    if !matches!(vm.obj(ap).props.get_hinted(&vm.keys.constructor, &vm.iter_places[2]), Some(Prop { slot: Slot::Data(Value::Obj(c)), .. }) if *c == ac) {
+        return false;
+    }
+    let Some(Prop { slot: Slot::Accessor { get: Some(g), .. }, .. }) = vm.obj(ac).props.get_hinted(&PropKey::Sym(vm.wk.species), &vm.iter_places[3]) else { return false };
+    matches!(vm.obj(*g).kind, Kind::Native { f, .. } if core::ptr::fn_addr_eq(f, return_this as NativeFn))
+}
+
 fn array_create(vm: &mut Vm, len: f64) -> Res<ObjId> {
     if len > 4294967295.0 {
         return vm.throw("RangeError", "Invalid array length");
     }
-    let a = vm.new_array(Vec::new());
-    if len > 0.0 {
-        set_len(vm, a, len)?;
+    // Room for the elements that usually follow (part 319).
+    let a = vm.new_array(Vec::with_capacity((len as usize).min(4096)));
+    // A new array is bare: its `length` is set beside (part 318), no code can see it yet.
+    if let Some(o) = vm.obj_mut(a) {
+        o.alen = len as u32;
     }
     Ok(a)
 }
 
 /// ArraySpeciesCreate(originalArray, length).
 fn array_species_create(vm: &mut Vm, original: ObjId, len: f64) -> Res<ObjId> {
+    if plain_species(vm, original) {
+        return array_create(vm, len);
+    }
     if !vm.is_array(&Value::Obj(original))? {
         return array_create(vm, len);
     }

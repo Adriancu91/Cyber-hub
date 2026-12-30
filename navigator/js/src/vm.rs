@@ -382,7 +382,9 @@ pub struct Vm {
     /// property descriptor (part 277; `builtins::plain_desc`).
     pub desc_base: core::cell::Cell<(u32, u64)>,
     /// Where `Symbol.iterator` was last found in `Array.prototype` and `next` in %ArrayIteratorPrototype% (part 288).
-    iter_places: [core::cell::Cell<u32>; 2],
+    /// Places last found of: `Symbol.iterator` on `Array.prototype`, `next` on %ArrayIteratorPrototype% (part 288),
+    /// `constructor` on `Array.prototype`, `Symbol.species` on `Array` (part 319).
+    pub(crate) iter_places: [core::cell::Cell<u32>; 4],
     /// The one-unit strings of the first 256 units, made once.
     pub chars: Vec<JsStr>,
     /// While `generator_step` runs: how many frames there are when its generator is on top, and how that one
@@ -559,7 +561,7 @@ impl Vm {
             k_length: PropKey::from_str("length"),
             atoms: Atoms::default(),
             desc_base: core::cell::Cell::new((u32::MAX, 0)),
-            iter_places: [core::cell::Cell::new(0), core::cell::Cell::new(0)],
+            iter_places: [core::cell::Cell::new(0), core::cell::Cell::new(0), core::cell::Cell::new(0), core::cell::Cell::new(0)],
             keys: Keys {
                 name: PropKey::from_str("name"),
                 prototype: PropKey::from_str("prototype"),
