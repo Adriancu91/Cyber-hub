@@ -281,3 +281,11 @@ catalogat. Toate se citesc întregi (sunt mici și dense; codul din ele se verif
 | A.1c | **mesajele lui Adrian din exportul celuilalt cont** (raftul `adrian`, C-218, 30 dec) | doar mesajele lui, cuvânt cu cuvânt; forma „arbore” | ro | ale lui; arhiva (~600 MB) doar pe TUF, niciodată în hub | scris 32.731 + 331 (MĂSURAT M-92); dictatul: **oprit de Adrian** (11:59), rămâne deoparte | `retete/text-adrian-chat/RETETA.md` v0.8 §10b (`extrage_adrian` 0.7.0) | **rulat** v0.5; proba scrisului **trece** (Adrian 12:00); „gata” după rularea cu `D_FORMAT` (R1–R8) |
 | A.2 | **textul prietenilor și testerilor** (raftul `prieteni`) | la fel | ro | voia fiecăruia, trecută de Adrian (`voie.tsv` pe TUF); coduri, nu nume | încă nu există | aceeași rețetă | **rețetă propusă** (Î56) |
 | A.2b | **conversațiile WhatsApp ale lui Adrian cu prieteni, cu acordul lor** (raftul `prieteni-whatsapp`, familia „datele noastre”) | mesaje `A:` / `B:`, curățate de centru (doar scoateri) | ro | acordul spus lui Adrian; doar pe TUF, niciodată în hub | 8 conversații, 340 de mesaje, 2.171 de cuvinte (SCRIS DE CENTRU, 30 dec) | `retete/text-adrian/RETETA.md` v0.5 §8 | **numărat de centru**; aștept sumele Laboratorului (M-87), Î81, proba (doar cu „da”-ul lui Adrian) |
+
+## C-219 (30 dec 2026, tura a cincizeci și șasea) — româna pe domeniile lui Adrian; tabelul întreg în `DOMENII.md`
+| # | sursa | licența (citită 30 dec) | mărimea | starea |
+|---|---|---|---|---|
+| 3.1d | Wikipedia RO pe domeniile D01–D09 (rafturile B2 → `potrivire/domenii_c219.tsv`), cu semnul de calitate al comunității | CC BY-SA 4.0 + GFDL (`legal.html`, 23:44) | 60–120 mil. de cuvinte cu tot (SOCOTIT) | rețeta de numărat `retete/wikipedia-ro-domenii/` v0; **Î88** |
+| 11.7 | Wikisource RO: Biblia 1914, ediția Sfântului Sinod (81 de pagini) | paginile CC BY-SA 4.0; tipăritura din 1914, fără traducători numiți | 7.288.830 o. de wikitext (MĂSURAT), ~0,9 mil. de cuvinte (SOCOTIT) | în arhiva de pe TUF; **Î89** |
+| 3.7 | Global Voices în română | CC BY 3.0 (pagina de republicare; subsolul `ro.globalvoices.org`); `Crawl-delay: 10` | ~350 de articole ≤ 2022, ~0,3 mil. (SOCOTIT) | doar catalogat; **Î90** |
+| 1.11 | proverbele lui Zanne (1895–1912) | domeniu public, dar fără text cules | — | `NU-SE-POATE.md` |

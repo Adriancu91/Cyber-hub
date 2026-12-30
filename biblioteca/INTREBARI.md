@@ -1124,3 +1124,35 @@ Nimic adus, nicio rețetă scrisă.
 4. **Data:** doar comunicatele datate până la 31 dec 2021 (tăietura de dinainte de textul de model); grafia veche („sînt”, „î”)
    rămâne cum e scrisă (fără aducere la zi, punctul 5). De acord? Recomand **da**.
 
+
+## Î88 (aprobare, punctele 6 și 7) — C-219: Wikipedia RO pe domeniile lui Adrian (`retete/wikipedia-ro-domenii/` v0)
+Pe scurt: româna „gata” n-are nimic din fizică, chimie, natură, filosofie, biografii, credință (`DOMENII.md` §1); singura sursă
+mare și liberă pentru ele e Wikipedia RO, deja pe TUF. **Întâi doar numărăm** (fără aducere, fără text în hub, ~5 min).
+1. **Numărătoarea:** pot da rețeta Laboratorului (§3 din rețetă; verificările V1–V8 și plajele scrise înainte, §5)? Recomand **da**.
+2. **După numere — ce intră pe raft:** (a) toate articolele domeniilor din copia 2026, cu eticheta „văzut în W2 (2023)” pe
+   cele vechi, iar Kronos alege dacă le pune în locul blocului vechi (nu de două ori); (b) doar cele noi (după id); (c) doar
+   cele cu semnul de calitate al comunității. Recomand **(a)**: doar așa se apropie ținta de 20–50 mil., și textul din 2026 e
+   mai lung și desfăcut „plin”; (b) dă puțin. Ponderea rămâne a lui Kronos și a lui Adrian.
+3. **Cioturile** (sub 100 de cuvinte, multe specii și așezări): (a) rămân, numărate și etichetate; (b) afară din raft.
+   Recomand **(a)** acum, hotărârea după numere (dacă sunt peste jumătate dintr-un domeniu, întreb iar — punctul 6).
+4. **Delicate:** D08 biografii (oamenii în viață sunt scoși de regulă; restul are fapte despre oameni morți) și D09 credință —
+   proba de 30 pe fiecare, cu `DELICAT` urmărit. De acord?
+
+## Î89 (aprobare, punctele 1, 3, 5 și 9) — C-219 D10: Biblia 1914, ediția Sfântului Sinod (Wikisource RO)
+Găsită azi în lista titlurilor `rowikisource-20261201` (citită 30 dec 23:45): **81 de pagini, 7.288.830 de octeți de wikitext**
+(MĂSURAT, tabelul `page`), **~0,9 mil. de cuvinte** (SOCOTIT). E în arhiva deja pe TUF; raftul Wikisource n-a luat-o.
+Am citit pagina de titlu și primele capitole din *Facerea* și *Matei*: text curat, ș/ț corecte, scrierea din 1914 („erà”,
+„pre”, „Avraàm”), trimiteri între versete (de scos prin program); pagina nu spune după ce exemplar s-a cules.
+1. **Regulile se bat:** „publicat fără nume acum peste 70 de ani → intră” față de „traducere fără traducător scris → afară”
+   (e25-p 3). Variante: (a) intră ca **raft separat „religie”**, ca Biblia 1688 (Î19), în niciun set până hotărăște Adrian;
+   (b) afară. Recomand **(a)**: e ediția unei instituții, tipărită acum 112 ani, și e cea mai apropiată de „vorbele de azi”
+   dintre Bibliile libere (Cornilescu e liberă abia din 2046).
+2. **Scrierea din 1914 rămâne cum e** (fără aducere la zi; punctul 5). De acord? (Adrian a cerut „forma cuvintelor moderne”:
+   1914 e mai aproape decât 1688, dar nu e limba de azi — îi spune centrul.)
+3. Dacă (a): scriu rețeta (desfacere din arhiva de pe TUF, scoaterea trimiterilor și a cuprinsului, proba de 30). Cât e
+   „câteva pasaje” (toată Biblia sau o alegere, de ex. Evangheliile, Psalmii, Pildele) hotărăște Adrian; eu număr pe cărți.
+
+## Î90 (părere, punctul 1) — C-219 D03: Global Voices în română
+CC BY 3.0 (pagina de republicare și subsolul `ro.globalvoices.org`, citite 30 dec; fotografiile altora afară), `robots.txt`
+cu `Crawl-delay: 10`. Dar e **mic** (~350 de articole până în 2022, ~0,3 mil. de cuvinte, SOCOTIT din harta site-ului) și
+sunt **traduceri ale voluntarilor** din engleză (cum se traduce, nescris). Recomand: **doar catalogat**, fără rețetă acum.
