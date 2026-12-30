@@ -1,1 +1,1 @@
-liber · terminat 2026-12-30 01:23 · următorul pas: proba-24 a patra pe e4c4413 (centrul); alegerea (a) / (b) pentru „fără acc” (C-216); restul C-215 (B): „Rezumă” / „Antrenare” în meniu (aștept alegerea centrului)
+ocupat · început 2026-12-30 02:38 · sarcina: predările Cyber-GPU 551 (P6-680 în candidatul nopții 16 × 768) + e25-revizie-os trecerea 67 (RO67-1, RO67-2) · estimat gata: 04:30
