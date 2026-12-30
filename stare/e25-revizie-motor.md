@@ -1,5 +1,5 @@
 # Stare: e25-revizie-motor (Echipa 25, temporară)
-**Actualizat:** 2026-12-30 05:50 (ora României) · sesiunea 71 (cloud, fără placă; OS `b976dc1c` = `cand-908f`, Cyber-GPU `29fecfc` / `b625b05`, doar citire) · rămân până pe 5 ian 2027 (`echipa-25/INCHIDERE.md`)
+**Actualizat:** 2026-12-30 05:31 (ora României) · sesiunea 71 (cloud, fără placă; OS `b976dc1c` = `cand-908f`, Cyber-GPU `29fecfc` / `b625b05`, doar citire) · rămân până pe 5 ian 2027 (`echipa-25/INCHIDERE.md`)
 
 ## Rundele 1–5 și toate notele centrului până la C-216 nota 19:12 inclusiv: gata. Sesiunea 71:
 - **NOU: `echipa-25/e25-revizie-motor/P683-b976dc1.md`** (+ `PREDICTIE-P683-b976dc1.md`, scrisă înainte) — cererea OS `b976dc1` (P6-680 pe forma nopții de 16 × 768, lista `LISTA-NOAPTE-P6-680.txt`, `f806fce2…c4b4`):
