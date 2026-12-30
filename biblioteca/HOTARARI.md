@@ -341,3 +341,10 @@ centrului:** dacă centrul spune altfel, se întorc (fiecare e scrisă ca să se
 | 11:56 | sita a doua pentru voce | **anulată** la 11:59, nefăcută |
 | 11:59 | Adrian: „Nu mai pune dictatul” → tot dictatul `D_VOCE`, deoparte, la toate exporturile; `adrian-chatgpt-voce` oprit, afară din familie; nimic șters | manifestul vocii „oprit de Adrian”; scos din `GATA` §1c și din total; comenzile v0.8 fără `--lista-cuvinte` |
 | 12:00 | Adrian: proba scrisului ChatGPT **trece**; `adrian-chatgpt` „gata” după rularea cu `D_FORMAT`, fără altă probă, dacă regula doar scoate mesaje | predicția R1–R8 (§10b) cu `fata_de_iesirea_veche`: `noi`, `mutate`, `schimbate` = 0 |
+
+## 2026-12-30 15:27–15:31 — ADRIAN: pornirea (9 puncte), Î78, proba Claude (trecute de tura a cincizeci și patra, 30 dec 2026, ~16:55)
+| când | ce a hotărât | ce am făcut |
+|---|---|---|
+| 15:27 (Î78) | Adrian: „Da cum recomanzi” → **Î78 = (a)**: paginile web românești fără licență limpede (FineWeb-2 `ron_Latn`) **ies din amestec**; dezbaterile PE în română **intră**; textul bibliotecii trece de pe TUF pe stație prin legătura dintre ele, altfel cu stick-ul | Î78 închisă; FineWeb-2 rămâne în `NU-SE-POATE` / afară; `GATA` §5 (lista de mutat pe stație) |
+| 15:28 (C-216) | centrul: lista rafturilor gata de mutat pe stație, cu sume și mărimi, pentru Laborator | `GATA-PENTRU-KRONOS.md` §5 |
+| 15:31 | Adrian: „Am citit textul Claude probă e ok” → proba Claude **trece**; rafturile din conversații **„gata” la numerele v0.8**: ChatGPT 1.029 / 31.185, Claude 1.306 / 38.814, canalele 127 / 4.593 (aceeași unealtă, aceleași reguli; **fără probă separată** la canale); dictatul afară | R1–R8, Q1–Q7, C1c–C8c recitite de mine pe numere (toate trec); manifestele `adrian-chatgpt-…-v08`, `adrian-claude-…-v08`, `adrian-claude-canale-…-v08` („gata”); `GATA` §0, §1c (familia: 85.497 la învățare, gata 83.326 fără WhatsApp) |

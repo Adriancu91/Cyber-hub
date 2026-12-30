@@ -1,0 +1,200 @@
+{
+ "raft": "adrian",
+ "ieșire": "adrian-claude-canale (scris)",
+ "eticheta": "scris de Adrian, neatins de AI (doar mesajele contului owner, tastate, în chatul centrului; mesajele agenților nu se iau)",
+ "sursa": "exportul contului Claude, `claude_code_cloud/channels` (3 canale, 854 de fire), pe TUF, DEOPARTE (Î86 = a, regula CC4)",
+ "licenta": "textul lui Adrian, dat de el pentru bibliotecă (DECIZII.md 29 dec 13:21, 30 dec 08:57); nu depinde de licențe străine",
+ "unealta": "extrage_adrian 0.7.0 (28 / 28 de teste)",
+ "hub_unealta": "d38f1cd50 (Laboratorul a rulat de pe a04852ccf)",
+ "reteta": "biblioteca/retete/text-adrian-chat/RETETA.md v0.8",
+ "rulare": "Laboratorul, 30 dec 2026 13:20 (laborator-tuf/biblioteca/export-claude-20261230/V08.txt), fără --cuvinte-lasate, fără --lista-cuvinte",
+ "starea": "GATA (Adrian 30 dec 15:31, DECIZII.md; nota centrului din COADA.md 15:31): predicția trece toată, verificată din nou de biblioteca pe numere (30 dec 16:50). Nu e „aprobat”: ce intră în antrenare hotărăște Adrian, după filtrul lui Kronos; ponderea o alege Kronos",
+ "dictatul": "afară (Adrian 30 dec 11:59): tot dictatul e D_VOCE, deoparte, nefolosit",
+ "deoparte": "deoparte_jsonl rămâne pe TUF, necitit și nefolosit (S_SANATATE, D_FORMAT, P_* etc.)",
+ "dosar_tuf": "adrian-claude-canale/2026-12-30-v08",
+ "predictia": "C1c–C8c trec toate (§10d): 240 de mesaje ale omului (270 − 30 cu atașări), C_RUTINA 0, D_FORMAT 0",
+ "cifre": "MĂSURAT pe TUF (numaratori-canale-v08.json, sha256 9a31acf66bbc3e148469ecf647ac8d21ab3d03490899903ddb8d16bffbe78fb2)",
+ "proba_lui_Adrian": "fără probă separată: aceeași unealtă și aceleași reguli ca la Claude (nota centrului 15:31, „implicit nu”)",
+ "de_stiut": "motivele scot 94 din 240 (39 %, sub jumătate); C_RUTINA 0 — niciunul din cele 10 de la N4 nu e promptul unei rutine (rămân la reguli); S_FIRMA 11 deoparte",
+ "export_sha256": "853a559d6eae7b95540d5ef0fe2e986601fc6a9599089d0b63b51f4293b1b3fa",
+ "export": {
+  "conversatii": 854,
+  "mesaje": 2538,
+  "mesaje_om": 240,
+  "mesaje_asistent": 2222,
+  "mesaje_alt_vorbitor": 76,
+  "atasari": 193
+ },
+ "alegere_conversatii": {
+  "ALEASA_CUVINTE": {
+   "conversatii": 4,
+   "mesaje_om": 32
+  },
+  "ALEASA_TOATE": {
+   "conversatii": 850,
+   "mesaje_om": 208
+  }
+ },
+ "motive": {
+  "DUBLURA": {
+   "mesaje": 1,
+   "cuvinte": 143
+  },
+  "D_COD": {
+   "mesaje": 0,
+   "cuvinte": 0
+  },
+  "D_COPIAT": {
+   "mesaje": 0,
+   "cuvinte": 0
+  },
+  "D_FORMAT": {
+   "mesaje": 0,
+   "cuvinte": 0
+  },
+  "D_JURNAL": {
+   "mesaje": 0,
+   "cuvinte": 0
+  },
+  "D_LUNG": {
+   "mesaje": 0,
+   "cuvinte": 0
+  },
+  "D_SISTEM": {
+   "mesaje": 0,
+   "cuvinte": 0
+  },
+  "D_VOCE": {
+   "mesaje": 0,
+   "cuvinte": 0
+  },
+  "FARA_TEXT": {
+   "mesaje": 0,
+   "cuvinte": 0
+  },
+  "LIMBA": {
+   "mesaje": 2,
+   "cuvinte": 65
+  },
+  "P_BANI": {
+   "mesaje": 0,
+   "cuvinte": 0
+  },
+  "P_CHEIE": {
+   "mesaje": 6,
+   "cuvinte": 3865
+  },
+  "P_DATE": {
+   "mesaje": 0,
+   "cuvinte": 0
+  },
+  "P_NUME": {
+   "mesaje": 4,
+   "cuvinte": 4149
+  },
+  "P_RETEA": {
+   "mesaje": 2,
+   "cuvinte": 30
+  },
+  "P_SERIE": {
+   "mesaje": 0,
+   "cuvinte": 0
+  },
+  "SCURT": {
+   "mesaje": 66,
+   "cuvinte": 219
+  },
+  "S_BANI": {
+   "mesaje": 2,
+   "cuvinte": 213
+  },
+  "S_FAMILIE": {
+   "mesaje": 0,
+   "cuvinte": 0
+  },
+  "S_FIRMA": {
+   "mesaje": 11,
+   "cuvinte": 918
+  },
+  "S_SANATATE": {
+   "mesaje": 0,
+   "cuvinte": 0
+  }
+ },
+ "invatare": {
+  "mesaje": 127,
+  "cuvinte": 4593,
+  "caractere": 24239
+ },
+ "validare": {
+  "mesaje": 19,
+  "cuvinte": 682,
+  "de_ce": {
+   "V1_CHEIE": 19
+  }
+ },
+ "lista_validare": 12,
+ "luate_pe_alegere": {
+  "ALEASA_CUVINTE": 25,
+  "ALEASA_TOATE": 121
+ },
+ "D_FORMAT_semne": {
+  "F_INGROSARE": {
+   "mesaje": 0,
+   "cuvinte": 0
+  },
+  "F_LISTA": {
+   "mesaje": 0,
+   "cuvinte": 0
+  },
+  "F_TITLU": {
+   "mesaje": 0,
+   "cuvinte": 0
+  },
+  "F_TABEL": {
+   "mesaje": 0,
+   "cuvinte": 0
+  },
+  "F_COD_SCURT": {
+   "mesaje": 0,
+   "cuvinte": 0
+  },
+  "F_RAPORT": {
+   "mesaje": 0,
+   "cuvinte": 0
+  },
+  "F_SAGEATA": {
+   "mesaje": 0,
+   "cuvinte": 0
+  }
+ },
+ "sha256": {
+  "invatare_jsonl": "79dcb392fec652e2e40683388e17ff7b68f9ea7847fea1327ea4cc37a60df938",
+  "validare_jsonl": "884b6f000f160ebcb80a11b252bb3f4c0bcb910a44991c74694dfe9f46a1ba2e",
+  "deoparte_jsonl": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "validare_txt": "9facebb893ebb3ee457b55a1082e98ac943218beadcc5da4e0cafe899275e962",
+  "invatare_voce_jsonl": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "validare_voce_jsonl": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+ },
+ "canale": {
+  "fisiere_sha256": "5d730909aca116994eb707fffdef049c2da0a057786854dc113fc7b1328f9f5b,b389d771ccf084255bc6cf65a625086f8f6b632dfaf68862d3431518c3d10c83,87cb07027fed5e3d2446e8daefb911cb9d7c202e99a4dc4b2f5d75fdc15106cb",
+  "canale": 3,
+  "fire": 854,
+  "conturi_owner": 1,
+  "mesaje": 2538,
+  "cu_cont": 270,
+  "cu_agent": 2222,
+  "fara_autor": 46,
+  "rutine": 773,
+  "cuvinte_owner": 15069,
+  "excluse": {
+   "C_ALT_CONT": 0,
+   "C_AGENT": 0,
+   "C_NOTICE": 0,
+   "C_ATASARI": 30,
+   "C_FARA_TEXT": 0,
+   "C_RUTINA": 0
+  }
+ },
+ "motive_scot": "94 din 240 (39,2 %; SOCOTIT)"
+}
