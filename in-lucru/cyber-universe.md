@@ -1,1 +1,1 @@
-ocupat · început 2026-12-30 09:38 · sarcina: C-215 (B) „Rezumă un document” în meniul Start (P6-691) · estimat gata: 11:30
+liber · terminat 2026-12-30 10:07 · următorul pas: C-215 (B) „Antrenare” în meniu (doar de citit) sau etichetele pe bară; C-215 (A) rotița mouse-ului; P6-690 în candidatul de 5 ian = alegerea centrului
