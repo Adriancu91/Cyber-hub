@@ -1,10 +1,10 @@
-# Mutarea rafturilor „gata” de pe TUF pe stație (C-216, nota centrului 30 dec 15:28; Adrian 15:27, punctul 9) — v0
+# Mutarea rafturilor „gata” de pe TUF pe stație (C-216, nota centrului 30 dec 15:28; Adrian 15:27, punctul 9) — v1
 
 Scris de sesiunea `biblioteca`, tura a cincizeci și patra, 30 dec 2026, ~16:40. **Doar copiere**: nicio descărcare, niciun text
 citit, nimic schimbat în fișiere. Pe stație textul îl ia Kronos (`surse_zero.json`, scurgerile CM-1 + R4, pachetul B2 / B3);
 biblioteca doar spune **ce** se mută și **cum se verifică**. Ce intră în antrenare hotărăște Adrian, după filtrul lui Kronos.
 
-## 1. Ce se mută: `LISTA.tsv` (26 de fișiere, 3 părți)
+## 1. Ce se mută: `LISTA.tsv` (v0: 26 de fișiere, 3 părți; v1: 50 de rânduri, ca `PLECARE.tsv` — vezi §4)
 `LISTA.tsv` (lângă fișierul acesta; SHA-256 îl scrie commitul) are un rând pe fișier: raftul, limba, calea pe TUF (față de
 dosarul bibliotecii, `~/biblioteca-kronos/`), rolul, octeții și SHA-256 (MĂSURAT, din hub) sau `-` (nu sunt în hub), cuvintele
 (MĂSURAT pe TUF), propunerea.
@@ -43,3 +43,19 @@ GPT-Neo (doar măsurat), nimic din `examene`.
   mută): sosire = plecare, la octet. **MS3** octeții cunoscuți (rândurile 1, 2, 4, 6, 7, 8, 22) = `LISTA.tsv`.
 - **MS4** cuvintele la învățare pe stație (numărate de Kronos la `surse_zero`, bucăți despărțite de spații): A 63.904.484 (+ proverbele),
   B 83.326, C 92.232.643. O diferență de numărare (alt fel de a tăia cuvintele) nu oprește; o sumă diferită oprește.
+
+## 4. v1 (tura a cincizeci și cincea, 30 dec ~20:50): sumele de la plecare trecute în `LISTA.tsv`; MS1 și MS3 judecate
+`LISTA.tsv` v1 are **aceleași 50 de rânduri ca `PLECARE.tsv`** (Laborator M-95), cu calea exactă, octeții și SHA-256 din plecare
+la fiecare rând; rândurile 21 și 23 sunt despărțite pe surse (21a–21g, 23a–23d), iar fișierele de licență sunt rânduri
+`insotitor` (7i, 18i, 19i, 20i, 21bi…23di; nu intră la învățare). Coloana nouă `suma_din` spune de unde e suma.
+- **MS1 (scris înainte):** cele 23 de rânduri cu sumă în hub: **23 / 23 egale** la plecare (MĂSURAT de Laborator, judecat de mine).
+- **MS3:** octeții cunoscuți (rândurile 1, 2, 4, 6, 7, 8, 22): **6 / 7 egali**; rândul 4 (Wikivoyage) **745.554**, nu 723.043 — greșeala
+  era a mea: 723.043 sunt octeții textului din `rowikivoyage.numaratori.json`, nu ai fișierului `curat.jsonl` (suma e aceeași, deci
+  fișierul e cel bun). Îndreptat (nota centrului 17:36).
+- **Cuvintele pe rânduri noi** (din manifestele pe sursă, MĂSURAT): SICP 177.929, Go 427.099, Rust book 176.796, reference 85.020,
+  nomicon 43.336, by-example 48.319, PostgreSQL 811.829 (= **1.770.328**; în v0 scrisesem 1.770.324, din totalul §1 r. 11 socotit
+  cu P3 „minus 15.132”, dar P3 măsurat dă 1.261.113, nu 1.261.109); Boole 126.705 + 21.423, Rouse Ball 117.022, *forall x* 39.790.
+- **Totaluri v1 (SOCOTIT din rânduri):** A **63.904.484** (+ proverbele), B **83.326**, C **92.232.647** (+4 față de v0). Octeții
+  fișierelor: A 448.361.275, B 673.434, C 555.249.369 = **1.004.284.078** (arhiva `tar` are 1.004.369.920: + `CAI.tsv`, `PLECARE.tsv`,
+  `ATRIBUIRI.md` și antetele `tar` — se potrivește).
+- **MS2** (sosire = plecare) și **MS4** (cuvintele pe stație) le dă executantul Kronos în `SOSIRE.tsv` (S261) — încă nesosite la 20:50.
