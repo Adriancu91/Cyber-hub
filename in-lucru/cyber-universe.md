@@ -1,1 +1,1 @@
-liber · terminat 2026-12-30 11:02 · următorul pas: C-215 (B) „Antrenare” în meniu (doar de citit) sau etichetele pe bară; C-215 (A) rotița mouse-ului; avertizare/ (T2-c) după C-205 / C-210; P6-690 în candidatul de 5 ian = alegerea centrului
+ocupat · început 2026-12-30 11:37 · sarcina: PREDAREA e25-revizie-os T70 (RO70-1, RO70-3) · estimat gata: 12:40
