@@ -1,0 +1,46 @@
+diff --git a/user/src/bin/kronos.rs b/user/src/bin/kronos.rs
+index abc5cb25..3bb871da 100644
+--- a/user/src/bin/kronos.rs
++++ b/user/src/bin/kronos.rs
+@@ -1452,6 +1452,13 @@ fn cut_at_sentence(text: &str) -> Option<String> {
+         if !matches!(c, '.' | '!' | '?' | '…') || !seen_word {
+             continue;
+         }
++        // RO69-1: digits and a `.` at the start of a line, or after `:` or the end of a sentence, number a list ("1.").
++        if c == '.' {
++            let before = text[..i].trim_end_matches(|d: char| d.is_ascii_digit());
++            if before.len() < i && before.trim_end_matches([' ', '\t']).chars().next_back().is_none_or(|p| matches!(p, '\n' | ':' | '.' | '!' | '?' | '…')) {
++                continue;
++            }
++        }
+         let mut at = i + c.len_utf8();
+         while let Some(&(j, q)) = it.peek() {
+             if matches!(q, '.' | '!' | '?' | '…') {
+@@ -1652,6 +1659,7 @@ fn answer_one(m: &mut Model, tok: &Tokenizer, hist: &str, q: &str, n: usize, con
+     let mut logits = m.forward(&ids, false).map_err(|e| alloc::format!("{}", e))?;
+     let mut out: Vec<u32> = Vec::new();
+     let mut stopped = false;
++    let mut ended = false;
+     while out.len() < budget {
+         let next = kgr::argmax(&logits);
+         if tok.is_special(next) {
+@@ -1659,7 +1667,9 @@ fn answer_one(m: &mut Model, tok: &Tokenizer, hist: &str, q: &str, n: usize, con
+         }
+         out.push(next);
+         let so_far = tok.decode(&out);
+-        if out.len() == budget || answer_ended(&so_far, lines) {
++        // RO69-2: an answer that ends by itself on the budget's last token is not cut back.
++        ended = answer_ended(&so_far, lines);
++        if out.len() == budget || ended {
+             break;
+         }
+         // P6-687: the answer so far, as the window shows it while Kronos writes.
+@@ -1678,7 +1688,7 @@ fn answer_one(m: &mut Model, tok: &Tokenizer, hist: &str, q: &str, n: usize, con
+     let mut text = answer_text(&tok.decode(&out), lines);
+     let mut cut = 0;
+     // P6-685: only an answer stopped by the budget is cut back; one that ended by itself or by Esc stays as written.
+-    if out.len() == budget && !stopped {
++    if out.len() == budget && !stopped && !ended {
+         if let Some(whole) = cut_at_sentence(&text) {
+             cut = text.len() - whole.len();
+             text = whole;

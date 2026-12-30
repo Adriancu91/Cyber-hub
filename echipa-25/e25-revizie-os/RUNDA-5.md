@@ -1472,3 +1472,28 @@ Am citit cod (OS `b976dc1` și `1aa9648c`), lista din hub `integrare/cyber-unive
 
 ### Primele, acum
 1. RO55-1 (probabil) · 2. RO55-2 (probabil) · restul ca în trecerea 59; RO67-2 închis (P6-683); RO67-1 mărunt, la Navigator.
+
+## Trecerea 69 (2026-12-30 08:13–08:45) — `main` `1aa9648c..47bc1dd6` (P6-685, P6-686, P6-687: C-215 (A) p. 2, 3, 6) și rezultatul probei `b976dc1`
+Am citit cod (OS `47bc1dd6`) și rezultatul probei (`rezultate/2026-12-30-workstation-n680/REZULTAT.md`). Am rulat pe procesor tăierea la propoziție, luată direct din `kronos.rs` (`reparatii-5/T69/proba.sh`). Nimic în QEMU, nimic pe placă, nimic în depozitul OS. Predicția: `PREDICTIE-67.md`, scrisă înainte. Partea de siguranță: neatinsă.
+
+### Proba `b976dc1`
+Cum am spus în trecerea 68: nimic scris (`punct.ck` 117.064 `20a67755…` la ambele capete, `punct-proba.ck` neatins); rândul PRIMIT; N-2 la bit, N-3 77.824 B.
+
+### Ce a intrat în `main`
+- **Nimic pentru placă și pentru antrenare — sigur.** Cele trei commituri schimbă `user/src/bin/kronos.rs` (fereastra și `--conversatie`) și, în nucleu, doar `test_kronos_window` (`kernel/src/main.rs` r. 9669…), care rulează numai cu `feature = "test-kronos-fereastra"` (r. 486–487).
+- **P6-685 (tăierea la ultima propoziție întreagă):** UTF-8 corect (indicii merg pe `char_indices` și `len_utf8`), nu dă niciodată răspuns gol (un sfârșit cere o literă sau o cifră înainte) — sigur. Două greșeli, mai jos (RO69-1, RO69-2).
+- **P6-686 (derularea):** `scrolled` nu trece de capete (saturare, `count − 1`), istoria goală nu derulează; `older = bubbles.len() − skipped − shown` nu poate da sub zero; în lista de modele Sus / Jos rămân ale listei (ramura `picking` e înainte) — sigur. Rândul de ajutor (93 de caractere × 6 px = 558 px) încape în cei 664 px ai stării. O măruntă (RO69-4).
+- **P6-687 (răspunsul pe parcurs):** desenul la primul simbol și apoi cel mult o dată la 100 ms; la capăt `partial` se golește și fereastra se redesenează din istoric — sigur. O încetinire posibilă (RO69-3) și o măruntă (RO69-5).
+
+### Constatări noi
+- **RO69-1 — `kronos.rs` r. 1443–1478 (`cut_at_sentence`), arată greșit, SIGUR (probat pe procesor).** Un răspuns tăiat la buget care începe cu o listă numerotată („1. Deschizi fereastra și…”) rămâne doar „1.”, iar așa se scrie și în istoric: „1.” e luat drept sfârșit de propoziție. La fel „…\n2.” la capăt. Reparația: un număr urmat de `.` la început de rând, după `:` sau după sfârșitul unei propoziții nu e sfârșit („în 2026. Apoi” rămâne). Diff + proba: `reparatii-5/T69/` (pe `main`: 3 / 16 greșite; reparat: 0 / 16). În QEMU: cazurile 13–16 în `--test-taiere`.
+- **RO69-2 — `kronos.rs` r. 1662 și 1681, mărunt, sigur pe cod.** Dacă răspunsul se încheie singur (rândul gol, `ANSWER_LINES`) exact pe ultimul simbol al bugetului, condiția `out.len() == budget` îl taie totuși înapoi: se poate pierde ultimul rând întreg, fără punct. Reparația: ține minte `answer_ended` din buclă și nu tăia atunci (în același diff). Nu se poate proba fără model.
+- **RO69-3 — `kronos.rs` r. 2009 (`draw`) chemat din `tick` la fiecare 100 ms, lent, probabil.** Fiecare desen recitește tot istoricul de pe disc și rupe în rânduri toate schimburile, și cele nevăzute; acum asta se face și în timpul generării, în aceeași buclă. Cu un istoric mic nu se simte; cu unul de sute de KiB pe stick ar încetini scrisul simbolurilor. Reparația: istoricul citit o dată la începutul întrebării, ținut în `Chat` cât `busy`. În QEMU: un istoric de ~1 MiB și simbolurile pe secundă cu și fără desen.
+- **RO69-4 — `kronos.rs` r. 1832–1840 (`scrolled`, Home), mărunt, sigur pe cod.** Home duce `scroll` la `count − 1`: pe ecran rămâne o singură bulă (prima întrebare), jos, iar fereastra e goală deasupra; la fel ultimele apăsări pe Sus. Reparația: plafonul lui `scroll` = cel mai mic număr la care „^ N mai vechi” ajunge la 0 (fereastra rămâne plină).
+- **RO69-5 — `kronos.rs` r. 2320–2324, mărunt, sigur pe cod.** Când istoricul nu se poate salva, răspunsul văzut crescând dispare de pe ecran la capăt (fereastra se redesenează din istoric); rămâne doar „istoricul NU s-a salvat”. Înainte de P6-687 nu se vedea deloc, acum apare și dispare. Reparația: la `save_error`, ultima pereche rămâne în `Chat` și se desenează sub istoric.
+
+### Predicția 67
+1 DA · 2 DA · 3 DA · 4 DA (UTF-8 și răspuns gol; lista numerotată e altă greșeală) · 5 DA · 6 nedecisă (capătul DA; încetinirea depinde de mărimea istoricului, RO69-3) · 7 DA (0 de pierdere / blocaj, 5 mărunte / lente) → 6 / 6 decise (7 cu una nedecisă).
+
+### Primele, acum
+1. RO55-1 (probabil) · 2. RO55-2 (probabil) · 3. RO69-1 (sigur, arată greșit; reparat în `T69`) · 4. RO69-3 (lent, probabil) · restul ca în trecerea 59; RO67-1 la Navigator.
