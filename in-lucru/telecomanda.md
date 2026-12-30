@@ -1,1 +1,1 @@
-liber · terminat 2026-12-28 20:17 · următorul pas: aștept proba din QEMU (`telecomanda/predare/T2f-laborator-tuf.md` + `T1f-laborator-tuf.md`), legarea avertizării în OS și ferestrele pentru PROBA-T6.md
+ocupat · început 2026-12-30 08:35 · sarcina: T1-g, pagina față de telecomanda legată acum în `main` (CEC3, intrări, fișiere) și pricina scenariilor `telecomanda` / `telecomanda-cec3` · estimat gata: 11:05
