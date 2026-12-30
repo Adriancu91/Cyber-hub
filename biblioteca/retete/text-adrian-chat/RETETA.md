@@ -1,4 +1,10 @@
-# Rețeta „mesajele lui Adrian din conversații” (raftul `adrian`) v0.5 — comanda C-218 (A); propusă, de verificat de centru
+# Rețeta „mesajele lui Adrian din conversații” (raftul `adrian`) v0.6 — comanda C-218 (A); propusă, de verificat de centru
+
+- **v0.6 (30 dec 2026, ~09:20; nota centrului 08:31, structura exportului Claude M-91):** forma „listă” (§1) **confirmată** pe
+  `conversations` (42 de conversații, 2.944 de mesaje ale omului); `extrage_adrian` **0.6.0**: la om se numără tipul bucăților
+  (`om:<tip>`), bucata de text ascunsă (`hidden_in_chat`) nu se ia, motivul nou **`D_SISTEM`** (DEOPARTE); 24 de teste, doar pe date
+  inventate; comanda și predicția C1–C8 (§9b, §9c). `claude_code_cloud`: regula CC1–CC5 scrisă înainte + numărătorile N1–N5;
+  **de acolo nu se ia nimic** până la ele și la Î86 (§9d). Celelalte arhive: nu se iau (§9e).
 
 - **v0.5 (30 dec 2026, ~07:10; Adrian 30 dec 06:11, `DECIZII.md`; nota centrului 06:11 din `COADA.md`):** la exportul ChatGPT
   **alegerea = toate conversațiile** (comutatorul `--alegere toate`; implicitul rămâne „doar proiectele”, pentru exportul Claude);
@@ -366,3 +372,114 @@ $P --fel arbore $X --iesire $D --alegere toate --lista-cuvinte $L --cuvinte-lasa
   la Î84; ce scoate `S_SANATATE` și cât pierde vocea din cauza diacriticelor se văd în numere și le duc centrului.
 - **După rulare:** manifestele `manifeste/adrian-chatgpt-2026-12-30-v05.json` (scris) și rândul vocii în `GATA` §1c ca „pe drum,
   aștept proba lui Adrian”; propunerea mea pentru `V_NECUNOSCUTE_TRECE_FARA_DIACRITICE` și pentru `S_SANATATE` după cifre.
+
+## 9. v0.6: exportul contului Claude (nota centrului 30 dec 08:31; structura M-91; `extrage_adrian` 0.6.0)
+Structura (doar nume de câmpuri și numărători): `laborator-tuf/biblioteca/export-claude-20261230/STRUCTURA.txt` (Laborator,
+30 dec 07:31; 12 arhive, sumele lor acolo). Regulile de mai jos sunt scrise **înainte** de orice rulare pe acest export.
+
+### 9a. `conversations` — forma „listă” din §1, confirmată (fără `forma.txt`)
+Lista de conversații (42) cu `uuid`, `name`, `created_at`, `chat_messages`; mesajul cu `sender` (`human` 2.944, `assistant`
+4.083, alt vorbitor 0), `content` (listă de bucăți cu `type`), `attachments`, `files`: exact numele presupuse în §1. Ce era
+nou față de §1 și cum se tratează (0.6.0; 24 de teste, doar pe exportul inventat `tests/proba/export-lista-v06.json`):
+1. **La om sunt și alte bucăți decât textul:** `image` 569, `document` 199, `injected_prompt_block` 120 (câmpurile `prompt`,
+   `injection_source`: text pus de program în rolul omului, nu tastat), `tool_result` 46. **Nu se ia niciuna** (se ia doar
+   `type = text`, câmpul `text`, ca până acum); 0.6.0 le numără separat, `om:<tip>`, ca la „arbore”.
+2. **`hidden_in_chat`** (adevărat / fals la 1.073 de bucăți; structura nu spune ale cui și de ce tip): **o bucată de text a
+   omului cu `hidden_in_chat` = adevărat nu se ia** (nu e ce a văzut și a tastat el în fereastră) și se numără
+   `om:text (ascuns)`. Mai strict: la îndoială, afară.
+3. **Motivul nou `D_SISTEM` (DEOPARTE),** pentru toate formele: textul are, **oriunde**, un semn pus de program în rolul omului
+   (`SEMNE_SISTEM` din `src/lib.rs`: `<system-reminder`, `<task-notification`, `<local-command-`, `<command-name>`,
+   `[SCHEDULED TASK`, `[Request interrupted`, `[Image #`, rezumatul de continuare „This session is being continued…” ș.a.,
+   16 semne). Tot mesajul merge DEOPARTE (nu tai bucata). Locul: după `S_SANATATE`, înainte de `D_COD` (datele private câștigă).
+   Aici structura arată doar începutul textelor omului (2.505 fără etichetă, 392 goale, 1 care începe cu „[Cau”); semnele din
+   interior se numără abia la rulare.
+4. **Ce nu se ia niciodată:** `summary` (rezumatul conversației, scris de program), `thinking` / `tool_use` / `tool_result` ale
+   asistentului, `attachments[].extracted_content` (156: conținut lipit sau atașat — doar numărat), `files` (2.264, doar numărate).
+   Titlul (`name`) doar la alegere (§3).
+5. **Ramurile** (`parent_message_uuid`): lista are toate mesajele, și cele dintr-o ramură părăsită (mesaj editat, răspuns
+   refăcut). Fiecare variantă a unui mesaj al lui e tot textul lui; cele identice cad la `DUBLURA`; cele aproape identice rămân
+   amândouă (nu aleg eu „varianta bună”). Se vede în numere doar dacă Adrian a editat mult.
+6. **Alegerea:** implicit **doar proiectele** (§3), cum a cerut centrul; `--alegere toate` doar după o notă nouă a centrului cu
+   „da”-ul lui Adrian.
+
+### 9b. Comanda pentru Laborator (~3 min, fără descărcare, fără citit text; hub ≥ commitul cu 0.6.0)
+```sh
+H=<hub>; B=<dosarul bibliotecii>; E3=<exportul Claude desfăcut, DEOPARTE>; P=$H/biblioteca/unelte/extrage_adrian/target/release/extrage_adrian
+(cd $H/biblioteca/unelte/extrage_adrian && cargo test --release --offline && cargo build --release --offline)   # 24 verzi (6+10+5+3)
+mkdir -p $B/adrian-claude; V=$B/adrian-claude/validare.txt; touch $V; wc -l $V; D=$B/adrian-claude/2026-12-30-v06
+$P --export $E3/conversations-000/conversations.json --iesire $D --validare-veche $V [--cuvinte-lasate $B/primire/cuvinte.txt, dacă există]
+```
+În hub (`laborator-tuf/biblioteca/export-claude-20261230/`) doar `numaratori-v06.json` și rândul `wc -l`; `cp $D/validare.txt $V`
+**doar dacă trec C1–C8**. Textul, raportul și `deoparte/` rămân pe TUF, necitite. Memoria: fișierul are 117.779.788 de octeți
+(MĂSURAT de Laborator); desfăcut ~0,6–1,2 GB (SOCOTIT, ca în §5).
+
+### 9c. Predicția (scrisă înainte; un punct căzut → oprire, numerele în hub, eu fac v0.7)
+- **C1** testele 24 / 24.
+- **C2** `export`: `conversatii` 42, `mesaje` 7.027, `mesaje_om` 2.944, `mesaje_asistent` 4.083, `mesaje_alt_vorbitor` 0;
+  `atasari` 2.420 (= 156 `attachments` + 2.264 `files`, SOCOTIT din structură); `export_fisiere` 1; `conversatii_repetate` 0.
+- **C3** `tipuri_bucati`, cheile fără `om:` = structura la bucată: `document` 199, `image` 569, `injected_prompt_block` 120,
+  `text` 7.956, `thinking` 12.002, `tool_result` 22.230, `tool_use` 22.252 (nicio altă cheie). Cele `om:`: `om:text` 2.898,
+  `om:image` 569, `om:document` 199, `om:injected_prompt_block` 120, `om:tool_result` 46; `om:text (ascuns)` între 0 și 2.898
+  (nu știu; doar se numără).
+- **C4** `alegere` = `proiecte`; suma `alegere_conversatii` = 42 conversații și 2.944 de mesaje ale omului.
+- **C5** închiderea: suma `motive` + `invatare` + `validare` (mesaje) = mesajele omului din conversațiile alese (`ALEASA_TITLU` +
+  `ALEASA_CUVINTE`); `dictate.mesaje` 0 și toată vocea 0 (forma „listă” n-are transcrieri).
+- **C6** `FARA_TEXT` ≥ mesajele omului din cele alese minus bucățile `om:text` nevide din ele (nu se vede în numere; verificarea
+  grosieră: `FARA_TEXT` ≥ 0 și ≤ mesajele alese). `D_SISTEM` ≤ 10 % din mesajele alese; **peste → oprire** (ar însemna că și aici
+  rolul omului are mult text pus de program, iar regula trebuie văzută din nou).
+- **C7** `validare.de_ce.V2_LISTA` 0 (lista nouă e goală); `lista_validare` ≥ 1 dacă sunt ≥ 10 conversații cu mesaje luate.
+- **C8** `versiune` = `extrage_adrian 0.6.0`; față de 0.5.0, cheile noi sunt doar `om:*` în `tipuri_bucati` și `D_SISTEM` în
+  `motive` / `motive_dictate` (MĂSURAT pe exporturile inventate: toate celelalte fișiere de ieșire la octet la fel).
+- **De știut (nu oprește):** dacă motivele scot peste jumătate din mesajele alese, întreb centrul înainte de „gata” (ca la Î84);
+  „gata” doar după proba de 30 citită de Adrian pe TUF (ca la ChatGPT). Manifestul: `manifeste/adrian-claude-2026-12-30.json`.
+
+### 9d. `claude_code_cloud` — regula scrisă înainte; **până la numărătorile de mai jos și Î86, de aici nu se ia nimic**
+Ce arată structura (MĂSURAT de Laborator): **3.703** de sesiuni, din care **3.701** pornite de o sarcină programată (sesiunea e în
+`routine_runs.json`); intrările de tip text ale omului din `session_transcripts.json` (fără subagenți) sunt **3.283**, **toate** în
+sesiuni de rutină (2.567 sunt chiar promptul unei rutine) — rândul „rămase: 0”. Deci din `session_transcripts` nu rămâne nimic nici
+înainte de regulile pe text. Neclare: (i) unde sunt cele 2 sesiuni care nu sunt rutine și ce au; (ii) `channel_session_transcripts`
+(56 + 3 sesiuni, 92 de texte ale omului: 29 `<task-notification>`, 24 `[Image`, 5 `<local-command-stdout>`, 2 `[Request
+interrupted`, 32 fără etichetă) — „rămase: 0” pare socotit doar pe `session_transcripts` (3.283 = 657 + 708 + 774 + 887 + 257);
+(iii) **`channels/messages.json`**: 2.538 de mesaje, din care **270 au autor un cont de om** (`author_account_uuid`), 2.222 un
+agent, 1.592 au `notice` (anunț de sistem), 932 au `text` — acolo pare să stea ce tastează Adrian într-un canal (Î86).
+**Regula (CC1–CC5), aceeași pentru orice rulare viitoare:**
+- **CC1 — afară întregi:** `routines.json` (promptul sarcinilor programate), `routine_runs.json`, `agents.json` (instrucțiuni),
+  `channel_memory_files.json` (memoria scrisă de model), `project_files.json` (doar căi), `channels.json`, `memberships.json`.
+- **CC2 — sesiunile:** o sesiune al cărei `session_id` e în `routine_runs.json` → afară toată (numărată). O intrare cu
+  `parent_tool_use_id` (subagent) → afară. Din rest: doar `role = user`, bucata `type = text`, câmpul `text`; `tool_result`,
+  `image`, `file`, `tool_use` niciodată. `continues_previous_block` / `_item` = adevărat: bucata se lipește de cea dinainte doar
+  dacă amândouă sunt text ale omului; altfel afară.
+- **CC3 — textul:** cu un semn din `SEMNE_SISTEM` oriunde → `D_SISTEM` (DEOPARTE); identic (după tăierea albului, SHA-256) cu
+  promptul unei rutine → afară (`RUTINA`); apoi regulile §2 (datele private întâi); `D_COPIAT` față de textele asistentului din
+  aceeași sesiune.
+- **CC4 — `channels/messages.json`, doar dacă Î86 = da:** doar mesajele cu `author_account_uuid` = contul cu rolul `owner` din
+  `memberships.json`, cu `author_agent_id`, `author_routine_id`, `relayed_from_routine_id` și `notice` goale și cu `text`; atașările
+  niciodată; apoi CC3; `D_COPIAT` față de mesajele agenților din același canal, scrise înainte. Unitatea validării = firul
+  (`thread_root_message_id`), cum e conversația la §4; alegerea (§3) pe numele canalului.
+- **CC5:** nicio rulare până nu sunt (1) numărătorile N1–N5 în hub, (2) răspunsul la Î86, (3) `extrage_adrian` 0.7.0 cu forma
+  aceasta și teste pe date inventate, (4) predicția scrisă înainte. La îndoială, DEOPARTE.
+**Numărătorile cerute Laboratorului (doar numere, niciun text, niciun titlu):**
+- **N1** cele 2 sesiuni care nu sunt rutine: în ce fișier(e), câte intrări; intrările omului pe tip; textele omului după eticheta
+  de început (ca în STRUCTURA) **și** câte au oriunde un semn din `SEMNE_SISTEM`; câte au `parent_tool_use_id`; câte au
+  `continues_previous_block` sau `_item` = adevărat.
+- **N2** `channel_session_transcripts` (004 + 005): sesiuni distincte; câte sunt în `routine_runs.json`; pentru celelalte, ca la N1.
+- **N3** `channels/messages.json`: tabelul autor (cont / agent / niciunul) × `notice` (are / nu) × `text` (are / gol / lipsă);
+  valorile `body_format` și `in_timeline`, cu numărători; la mesajele cu autor cont: câte au contul = `owner` din
+  `memberships.json`, câte au atașări, `edited_at`, `in_reply_to_message_id`, câte au oriunde un semn din `SEMNE_SISTEM`, și
+  cuvintele lor (despărțite de spații), în total.
+- **N4** câte mesaje cu autor cont din N3 au textul (după tăierea albului) identic, după SHA-256, cu un text al omului din
+  `channel_session_transcripts` sau `session_transcripts` (același text în două locuri?).
+- **N5** `feedback-000`: lungimea listei `.feedback` (în structură nu apare niciun element: aștept 0).
+
+### 9e. Celelalte arhive (după structură; **implicit nu se iau**, cum a cerut centrul)
+- **`memories`** (58 de fișiere: cale, conținut, data): notele de memorie ale asistentului despre Adrian și lucrul lui — scrise
+  de model (PRESUPUS, după forma lor) și cu date personale → nu.
+- **`reflections`**: `time_spent` (104 zile: secunde de folosire) și `recap_chats` (5 id-uri de conversații) — doar date de
+  folosire → nu.
+- **`feedback`** (fișierul dinăuntru e tot `reflections/<cont>.json`): o „reflecție” a perioadei (titlu, subiecte cu procente,
+  statistici, „despre timpul tău”, „de gândit”) — scrisă de program / model → nu; lista `feedback` n-are niciun element (N5).
+- **`frames`** (`artifacts.json`, 53: titlu, descriere, adresă, numărători de vizite, felul: 35 documente, 5 prezentări, 12 cod,
+  1 design): lista artefactelor, **nu** conținutul lor; titlurile și descrierile le pune de obicei modelul → nu.
+- **`light_metadata`** (`users.json`: e-mail și nume; `login_history.json`: 33 de autentificări cu adresa IP, țara, navigatorul;
+  `billing.json`): date de cont și personale → **niciodată**, nici în hub, nici în bibliotecă; propun ca arhiva să rămână
+  nedesfăcută mai departe.

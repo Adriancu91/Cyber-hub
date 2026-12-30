@@ -1087,3 +1087,16 @@ inventate (21 de teste). Ce aleg și de ce (nu opresc rularea; dacă vreți altf
    făcută pe TUF, doar listă, nu în hub, nu la învățare. Nicio sursă nouă, nicio descărcare. Recomand (a) așa.
 4. **`S_SANATATE`** prinde și „diagnosticul erorii”, „tratamentul datelor” (vorbire de lucru); greșeala merge spre DEOPARTE, deci
    nu se pierde nimic. După numere pot propune strângerea, cu probă scrisă înainte. Recomand (a) așa acum.
+
+## Î86 (părere + aprobare, punctele 2 și 9) — exportul Claude: mesajele din canale (`channels/messages.json`)
+Structura (M-91) arată că în `claude_code_cloud` **sesiunile nu au aproape nimic al lui Adrian** (3.701 din 3.703 sunt rutine;
+toate cele 3.283 de texte ale omului sunt în ele), dar `channels/messages.json` are **270 de mesaje cu autor un cont de om**
+(2.538 în total; restul de la agenți sau anunțuri de sistem). Acolo pare să stea ce tastează Adrian într-un canal cu agenții.
+Regula e scrisă înainte (rețeta v0.6 §9d, CC4): doar mesajele contului `owner`, fără `notice`, fără agent / rutină, cu `text`,
+fără atașări, apoi `D_SISTEM` și toate regulile §2; validarea pe fir. Variante:
+- **(a)** se iau după CC4, după numărătorile N3–N4 ale Laboratorului și `extrage_adrian` 0.7.0 (recomand: e text tastat de el,
+  iar regula e la fel de strictă ca la conversații);
+- **(b)** nu se iau acum (doar `conversations`), rămân în export.
+Întrebare alăturată: canalul e chiar chatul centrului de comandă (unde Adrian vorbește despre toate proiectele)? Dacă da, are mult
+despre firmă și familie — `S_*` le scot, dar alegerea „doar proiectele” pe numele canalului poate lăsa canalul întreg afară; spun
+după N3 cât rămâne.
