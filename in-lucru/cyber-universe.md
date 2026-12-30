@@ -1,1 +1,1 @@
-liber · terminat 2026-12-30 17:15 · următorul pas: proba 7cfb89d (centrul) + „sigur” ×2; răspunsul la „fără acc” (a/b); RO70-2 / RO70-4; C-215 (A) rotița și paleta; C-216 --mareste-20 (+ R73) după candidatul de 5 ian
+ocupat · început 2026-12-30 17:39 · sarcina: PREDAREA e25-revizie-motor R74-1 (reluarea alege primul din două rânduri identice) · estimat gata: 19:30
