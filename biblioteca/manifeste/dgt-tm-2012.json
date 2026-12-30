@@ -60,7 +60,7 @@
   "cuv_raft": 219243,
   "cum": "MĂSURAT, martor/tm_martor.py"
  },
- "stare": "v3.1 (dgt_tm 0.3.1, TM8c) rulat pe TUF cu --ferit (M-89, 30 dec 02:15): 1.761 acte (în plajă), 4.472.103 cuvinte (2.103 peste plaja scrisă înainte; de ce: rețeta §4h); nu e „gata” de la sine — Î83",
+ "stare": "gata (centrul, 30 dec 04:41): v3.1 (dgt_tm 0.3.1, TM8c) rulat pe TUF cu --ferit (M-89, 30 dec 02:15): 1.761 acte (în plajă), 4.472.103 cuvinte (2.103 peste plaja scrisă înainte; explicat în rețeta §4h)",
  "tuf_v1": {
   "sume": "laborator-tuf/biblioteca/dgt-tm-2012/SUME.md",
   "unealta": "dgt_tm 0.1.0 = martorul (cmp)",

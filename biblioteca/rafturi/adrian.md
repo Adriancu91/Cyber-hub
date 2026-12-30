@@ -46,7 +46,8 @@ Centrul i-a spus lui Adrian unde pune fișierele (`<biblioteca>/primire/adrian/`
   **Fără text încă** (nicio rulare); fără probă citită; nimic „gata”. Î82 (1), (2) rămân.
 - **Rularea M-89 (Laboratorul, 30 dec 02:13; citită de tura a patruzeci și noua, 04:50):** P1–P4 și P6 trec, **P5 cade** (o
   transcriere a omului cu câmpul `text` gol — numele câmpului e bun); oprită, ieșirea nefolosită. 4 conversații alese, 245 de
-  mesaje / 9.087 de cuvinte luate, 3 la validare (MĂSURAT de Laborator, doar numere). `extrage_adrian` **0.4.0** (15 teste; doar
+  mesaje / 9.087 de cuvinte luate, 3 la validare (MĂSURAT de Laborator, doar numere). `extrage_adrian` **0.4.0** (16 teste; doar
   numărătorile se schimbă) și rețeta **v0.4 §8d** (rularea din nou, predicția P1–P8). Motivele scot 304 din 614 mesaje după
-  lista din §8c (49,5 %) și 366 cu `FARA_TEXT` și `DUBLURA` (59,6 %); după cuvinte, `P_CHEIE` singur scoate 37.652 — **Î84**.
+  lista din §8c (49,5 %) și 366 cu `FARA_TEXT` și `DUBLURA` (59,6 %); după cuvinte, `P_CHEIE` singur scoate 37.652 — numărătorile pe tipar
+  vin cu v0.4 (nota centrului 04:41; Î84). Î82 = (1) a, (2) a (centrul, 04:41).
 

@@ -299,3 +299,12 @@ centrului:** dacă centrul spune altfel, se întorc (fiecare e scrisă ca să se
 | semnătura | `GATA-PENTRU-KRONOS.md` §4: gata 47.632.795 + `adrian-carti` + Curtea UE 11.799.586 semnate; DGT-TM 2012 după 0.3.1 | — |
 | 30 dec 00:24 | primul pachet `prieteni-whatsapp` (8 conversații, 340 de mesaje, curățate de centru; rularea lui: 8 / 0, 2.171 de cuvinte, `cc38d1c1…`); familia **„datele noastre”** = `adrian` + `adrian-carti` + `prieteni-whatsapp`, fiecare cu eticheta lui, plus un rând de total; proba cititorului doar cu „da”-ul lui Adrian | **făcut:** fișa `rafturi/prieteni-whatsapp.md`, rețeta v0.5 §8, `GATA` §1c, `primire_text` 0.2.1 (`--fara-titlu`); Î81; manifestul după M-87 |
 
+## 2026-12-30 04:41 — Î82, P5 ChatGPT, `P_CHEIE`, DGT-TM 0.3.1 (trecute de tura a patruzeci și noua, 30 dec 2026, ~05:15)
+| # | ce s-a hotărât | ce urmează pentru mine |
+|---|---|---|
+| Î82 (1) | vocea: **(a)** DEOPARTE (`D_VOCE`); intrarea cu eticheta „dictat, transcris de o mașină” o hotărăște Adrian după lărgire (proba o citește el) | nimic acum |
+| Î82 (2), (3) | (2) **(a)**: fiecare nod o dată, și ramurile rescrise; (3) fără obiect | — |
+| P5 (M-89) | transcrierea goală se numără ca `FARA_TEXT`, nu oprește raftul; unealta și predicția schimbate, cu test pe fișier inventat; Laboratorul rulează din nou; ieșirea de la 02:13 necitită | **făcut:** `extrage_adrian` 0.4.0 (16 teste), rețeta v0.4 §8d |
+| `P_CHEIE` | de verificat înainte de „gata”: numărători pe tipar și câte au semne de bucată lipită, fără text; un tipar care prinde vorbire obișnuită se strânge cu probă scrisă înainte; nimic lărgit pe ghicite | **făcut:** `P_CHEIE_fel` + `cu_semne_lipit` în 0.4.0; aștept numerele (Î84) |
+| DGT-TM 0.3.1 | 4.472.103 (+2.103 peste plajă): explicată diferența într-un rând → „gata”, fără altă semnătură | **făcut:** rețeta §4h, `GATA` §1 rândul 18 |
+

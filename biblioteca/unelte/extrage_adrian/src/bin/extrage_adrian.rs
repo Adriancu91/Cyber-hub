@@ -181,7 +181,7 @@ fn main() {
     let (mut inv_m, mut inv_w, mut inv_c, mut val_m, mut val_w) = (0usize, 0usize, 0usize, 0usize, 0usize);
     let mut val_de_ce: BTreeMap<&str, usize> = BTreeMap::new();
     // 0.4.0: felurile lui P_CHEIE (doar numărate; judecata nu se schimbă)
-    let mut fel_ch: Vec<(&str, usize, usize)> = FELURI_CHEIE.iter().map(|k| (*k, 0usize, 0usize)).collect();
+    let mut fel_ch: Vec<(&str, usize, usize, usize)> = FELURI_CHEIE.iter().map(|k| (*k, 0usize, 0usize, 0usize)).collect();
     let mut raport = String::from(
         "Raportul extragerii mesajelor tale (rețeta text-adrian-chat). Aici nu e niciun text: doar ce s-a luat și de ce.\n\
          Textele sunt în invatare/adrian.jsonl, DOAR-PENTRU-MASURARE/adrian.jsonl și deoparte/adrian.jsonl.\n\n",
@@ -201,6 +201,9 @@ fn main() {
                         if let Some(z) = fel_ch.iter_mut().find(|z| z.0 == fc) {
                             z.1 += 1;
                             z.2 += w;
+                            if m.semn_lipit {
+                                z.3 += 1;
+                            }
                         }
                     }
                     let _ = writeln!(raport, "    {}  {}  {}", m.id, if e_deoparte(x) { "DEOPARTE" } else { "LĂSAT" }, x);
@@ -291,11 +294,11 @@ fn main() {
         let _ = write!(o, "\"{}\": {{\"mesaje\": {}, \"cuvinte\": {}}}", k, m, w);
     }
     o.push_str("},\n  \"P_CHEIE_fel\": {");
-    for (i, (k, m, w)) in fel_ch.iter().enumerate() {
+    for (i, (k, m, w, l)) in fel_ch.iter().enumerate() {
         if i > 0 {
             o.push_str(", ");
         }
-        let _ = write!(o, "\"{}\": {{\"mesaje\": {}, \"cuvinte\": {}}}", k, m, w);
+        let _ = write!(o, "\"{}\": {{\"mesaje\": {}, \"cuvinte\": {}, \"cu_semne_lipit\": {}}}", k, m, w, l);
     }
     let _ = writeln!(o, "}},\n  \"invatare\": {{\"mesaje\": {}, \"cuvinte\": {}, \"caractere\": {}}},", inv_m, inv_w, inv_c);
     let _ = write!(o, "  \"validare\": {{\"mesaje\": {}, \"cuvinte\": {}, \"de_ce\": {{", val_m, val_w);

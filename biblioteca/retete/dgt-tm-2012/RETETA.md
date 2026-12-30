@@ -204,7 +204,8 @@ sha256sum $D/tm31/*
   `e907109d…c115`, `tm31/numaratori.json` `d49f1252…aeb8`.
 - **Față de predicție:** TM3, TM8 și **TM8c = 21 / 47.341 exact**; `acte_raft` **1.761** (în plaja 1.755–1.762); `cuv_raft`
   **4.472.103 — cu 2.103 peste plaja 4.465.000–4.470.000** (0,05 %). Regula nu se schimbă (pragurile nu se mută după cifre);
-  raftul **nu** e „gata” de la sine. Întrebarea: **Î83** (`INTREBARI.md`).
+  raftul **nu** e „gata” de la sine. Întrebarea: **Î83** (`INTREBARI.md`). **Răspunsul centrului (nota din 30 dec 04:41): diferența
+  explicată mai jos → „gata”, fără altă semnătură** (`GATA-PENTRU-KRONOS.md` §1, rândul 18).
 - **De ce (SOCOTIT din numărătorile 0.3.0 și 0.3.1, ambele cu `--ferit`):** cele 47.341 de cuvinte ale actelor TM8c se numără
   **înainte** de celelalte reguli. În rularea cu `--ferit`, o parte din ele ieșeau deja din raft și în 0.3.0, prin alte reguli:
   TM7 −6.164 de cuvinte (segmente identice cu DGT-Acquis), TM5 −2.166, TM10 −1.671, TM9 −392 (3 acte schelet mai puțin), restul

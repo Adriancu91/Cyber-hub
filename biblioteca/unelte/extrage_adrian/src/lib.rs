@@ -833,8 +833,8 @@ pub fn are_cheie_secreta(t: &str) -> bool {
     are_vreo_cheie(&pliat(t), &CHEI_PAROLA)
 }
 
-/// 0.4.0 (rețeta v0.4 §8d): felul în care un mesaj a căzut la `P_CHEIE` — doar pentru numărători (`P_CHEIE_fel` în
-/// `numaratori.json`), **nu schimbă judecata**. Ordinea: `BEGIN` (bloc de cheie); `TOKEN` (un cuvânt lung care nu e nici doar
+/// 0.4.0 (rețeta v0.4 §8d): felul (tiparul) în care un mesaj a căzut la `P_CHEIE` — doar pentru numărători (`P_CHEIE_fel`
+/// în `numaratori.json`, cu câte au și semne de bucată lipită, [`Judecat::semn_lipit`]), **nu schimbă judecata**. Ordinea: `BEGIN` (bloc de cheie); `TOKEN` (un cuvânt lung care nu e nici doar
 /// cifre hexazecimale, nici o cale); `PAROLA` (un cuvânt din [`CHEI_PAROLA`]); altfel toate cuvintele lungi sunt `DOAR_HEX`
 /// (doar 0–9 a–f: sume SHA, commit-uri — dar și unele chei), `DOAR_CALE` (au `/`, fiecare bucată dintre `/` sub
 /// [`CHEIE_LUNGIME`] caractere și fără `+` `=`: căi de fișiere) sau `HEX_SI_CALE` (din amândouă). `None` dacă nu e `P_CHEIE`.
@@ -1292,6 +1292,9 @@ pub struct Judecat {
     pub motiv: Option<&'static str>,
     /// `Some("V1_CHEIE" | "V2_LISTA" | "V3_APROPIAT" | "V4_MINIM")` = la validare.
     pub validare: Option<&'static str>,
+    /// 0.4.0, doar pentru numărători (nota centrului 30 dec 04:41): mesajul are și semne de bucată lipită — ar fi prins de
+    /// `D_COD`, `D_JURNAL`, `D_LUNG` sau `D_COPIAT` dacă n-ar fi căzut înainte la alt motiv. Nu schimbă judecata.
+    pub semn_lipit: bool,
 }
 
 pub struct Rulare {
@@ -1356,7 +1359,8 @@ pub fn ruleaza(conv: &[Conversatie], lasate: &[String], vechi: &[String]) -> Rul
                     texte_luate.insert(text.clone());
                 }
             }
-            mesaje.push(Judecat { conv: ci, k, id: id_mesaj(&c.id, k), text, motiv, validare: None });
+            let semn_lipit = copiat[ci][k] || e_cod(&text) || e_jurnal(&text) || e_bucata_lunga(&text);
+            mesaje.push(Judecat { conv: ci, k, id: id_mesaj(&c.id, k), text, motiv, validare: None, semn_lipit });
         }
     }
     // Validarea: V1 / V2 pe conversații întregi, V4 cel puțin una, V3 apropiații.

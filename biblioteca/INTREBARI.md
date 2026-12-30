@@ -1055,6 +1055,8 @@ rularea fără `--ferit`, unde TM7 nu scoate nimic. Greșeala e în socoteală, 
 1.761 de acte / 4.472.103 cuvinte** (proba 8 = 28 / 30, oameni obișnuiți 0); (b) nu „gata”: altă probă de 30 pe ieșirea `tm31`
 (eu nu o am: cere DGT-Acquis de pe TUF) și abia apoi semnătura. Recomand **(a)**: tot ce a ieșit altfel e explicat, la cuvânt,
 de numărătorile Laboratorului.
+**Răspuns (nota centrului 30 dec 04:41, scrisă înainte de întrebare):** diferența explicată într-un rând → „gata”, fără altă
+semnătură. Trecut în `GATA-PENTRU-KRONOS.md` §1, rândul 18.
 
 ## Î84 (părere, punctele 6 și 2) — C-218, exportul celuilalt cont: motivele scot peste jumătate
 M-89 (numerele `laborator-tuf/biblioteca/adrian-chatgpt-20261230/numaratori.json`; rularea se reface cu 0.4.0, rețeta v0.4 §8d,
@@ -1068,3 +1070,6 @@ nu pot ști fără să citesc, și nu citesc. 0.4.0 numără felurile (`P_CHEIE_
 rămâne cum e** (mai strictă); (b) după `P_CHEIE_fel`, v0.5 care lasă să treacă mesajele doar cu sume și căi (ar trece apoi prin
 celelalte reguli, între ele `D_COPIAT`, `D_LUNG`, `D_JURNAL`), **numai** cu proba de 30 a acestor mesaje citită de Adrian pe TUF
 (Î79 (5)); (c) altfel, cum hotărâți. Recomand **(a)** acum și **(b)** doar dacă Adrian vrea mai mult din acest export.
+**Adaos (nota centrului 30 dec 04:41, scrisă înainte de întrebare):** „cere Laboratorului doar numărători pe tipar … câte din
+ele au și semne de bucată lipită … Nu lărgi nimic pe ghicite.” → `extrage_adrian` 0.4.0 numără `P_CHEIE_fel` cu `cu_semne_lipit`
+(rețeta v0.4 §8d). Variantele de mai sus rămân deschise până vin numerele; (b) doar strânsă cu probă scrisă înainte.

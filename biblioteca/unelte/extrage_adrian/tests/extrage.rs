@@ -190,3 +190,22 @@ fn felurile_cheii_doar_numarate() {
         assert!(!k.is_empty());
     }
 }
+
+#[test]
+fn semnele_de_bucata_lipita_doar_numarate() {
+    // inventat: un mesaj cu o sumă și un bloc de cod (ar fi fost D_COD), unul cu o sumă și vorbă obișnuită
+    let mut c = Conversatie { id: String::from("lipit-inventat"), titlu: String::from("Kronos"), ..Default::default() };
+    for (i, t) in [
+        "Kronos: am rulat asta\n```\nsha256sum 2f17bc468aa0b1c2d3e4f5061728394a5b6c7d8e\n```\nsi a mers bine pana la capat",
+        "Kronos are commitul 2f17bc468aa0b1c2d3e4f5061728394a5b6c7d8e pe care il vreau verificat azi de tine",
+    ]
+    .iter()
+    .enumerate()
+    {
+        c.oameni.push(MesajOm { text: String::from(*t), ..Default::default() });
+        c.poz_oameni.push(i);
+    }
+    let r = ruleaza(&[c], &[], &[]);
+    let v: Vec<(Option<&str>, bool)> = r.mesaje.iter().map(|m| (m.motiv, m.semn_lipit)).collect();
+    assert_eq!(v, [(Some("P_CHEIE"), true), (Some("P_CHEIE"), false)]);
+}
