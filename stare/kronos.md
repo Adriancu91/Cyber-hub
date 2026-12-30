@@ -1,6 +1,6 @@
 # Stare: Kronos / Cyberspace (`kronos`)
 
-**Actualizat:** 2026-12-30 08:20 (ora României) · **de:** supraveghetorul Kronos
+**Actualizat:** 2026-12-30 11:20 (ora României) · **de:** supraveghetorul Kronos
 
 ## Acum
 - **Lista semnată verificată** (`GATA-PENTRU-KRONOS.md`, centrul 21:35) față de C-216 §2: „gata” 47,63 mil. cuv. = ~0,103 mld.
@@ -12,6 +12,8 @@
 - Nou 05:20→08:20: proba P6-680 pe forma nopții (centrul 05:42–05:54, `cand-908f` = `b976dc1`) TRECE (Cyber-GPU 554):
   reparația tranzitului e gata pentru linia 16 × 768 de 5 ian. Raportul de dimineață Kronos: 1.856 teste trec, 0 picate;
   pornirile nopții ale stației = întoarceri în Windows după probele OS (nu defect). Socoteala textului (~0,29–0,30 mld.) neschimbată.
+- Nou 08:20→11:20: biblioteca — `adrian-chatgpt` v0.5 (toate 161 conv.: 32.731 cuv. scrise + 8.243 dictate); „datele noastre”
+  53.774 cuv. (SOCOTIT; ~0,12 mil. simb., neglijabil la ~0,29 mld., dar etichetat aparte); „gata” după M-93. OS: P6-691 „Rezumă un document”.
 - C-217 (A) închisă (S258 „neclar”, 14:20). Stația: LIBERĂ de la Kronos; nicio sarcină Kronos în coadă.
 - Ciorna liniei 16 (cu §11) neschimbată, NU în vigoare (~3 ian). Nota 18:00 a centrului: nimic de schimbat în lanțul nopții.
 
