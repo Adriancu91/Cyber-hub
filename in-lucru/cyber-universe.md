@@ -1,1 +1,1 @@
-ocupat · început 2026-12-30 21:41 · sarcina: C-215 (A) rotița mouse-ului în fereastra lui Kronos (P6-706) · estimat gata: 23:15
+liber · terminat 2026-12-30 22:09 · următorul pas: lista probei de 200 de pași finală după numele pachetului de la Kronos (nota 20:31 (4)); C-215 (A) chatul pe paleta temei; C-216 --mareste-20 (+ R73) după candidatul de 5 ian
