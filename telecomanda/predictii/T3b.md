@@ -20,8 +20,12 @@
 | F12 | 11 minute adevărate în spatele altei file, cu control, fereastră adevărată de Chromium | la 10 minute pagina închide ea; la întoarcere se leagă singură, fără control, și spune cât a stat ascunsă | DA 80 % |
 | F13 | de la atingere la imagine, pe telefon | mediana ≤ 250 ms. Procesorul e emulat: cifra nu spune nimic despre workstation | DA 60 % |
 | F14 | `proba_t1g.py`, întreagă, pe `main` de acum | O1–O11 trec din nou | DA 85 % |
+| F15 | **adăugat la 12:49, după prima rulare (F8 s-a oprit aici) și înainte de reparație:** cu tastatura telefonului deschisă, O SINGURĂ atingere pe „Comenzi”, în picioare și culcat | pagina de acum: panoul nu se deschide (bara se rearanjează sub deget, atingerea se pierde); reparată: se deschide din prima și tastatura se închide; „Închide” merge și el din prima | DA 90 % |
+| F16 | **adăugat la 12:49, înainte de reparație** (rămas de la T1-g): cinci fișiere alese deodată, cel mare primul | pleacă în ordinea din listă, 10 din 10; pagina dinainte: nu mereu | DA 85 % |
 
 **Regula de judecată (nu se schimbă după cifre):** ce iese NU din pricina paginii se repară în pagină și se rulează din nou proba întreagă și probele vecine; ce iese NU din pricina OS-ului se scrie ca notă pentru sesiunea OS, cu rândul de cod; ce iese NU din pricina probei se repară în probă și se spune. T3 **nu** se închide de aici: rămân telefonul adevărat, Laboratorul și workstation-ul.
 **Ce nu pot proba aici:** iPhone-ul (Safari), degetele și tastatura adevărate, Firefox, placa, releul adevărat, viteza adevărată.
 
 **Rezultatele:** `../simulator/README.md`, „T3-b”.
+
+**Îndreptare la F5, 12:49, după ce am citit codul OS-ului:** predicția e greșită din capul locului. În OS clicul dreapta nu ajunge la niciun program (serverul de ferestre se uită doar la butonul stâng; scris încă din `../predare/T2b-cyber-universe.md`), deci niciun meniu nu poate apărea. Rămâne scrisă și se judecă NU; proba verifică doar că pagina o spune.

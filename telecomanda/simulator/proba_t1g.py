@@ -41,7 +41,9 @@ def sh(*args):
 class RealOs:
     """QEMU with the OS, the relay's test copy, and the bridge between them."""
 
-    def __init__(self, repo):
+    def __init__(self, repo, extra=(), stick=()):
+        """`extra`: more arguments for QEMU; `stick`: (a file here, its path on the stick)."""
+        self.extra = list(extra)
         self.repo, self.dir = repo, tempfile.mkdtemp(prefix="telecomanda-qemu-")
         self.key = hashlib.sha256(os.urandom(32)).hexdigest()[:40]
         self.os_port, self.osp, self.telp = port(), port(), port()
@@ -55,6 +57,9 @@ class RealOs:
             sh("mcopy", "-o", "-i", image + "@@1M", self.path("cyber.rw"), "::/cyber.rw")
         sh("mcopy", "-o", "-i", self.disk + "@@1M", self.path("cheie"), "::/telecomanda.cheie")
         sh("mmd", "-i", self.stick + "@@1M", "::/auto")
+        for here, there in stick:
+            sh("mmd", "-D", "s", "-i", self.stick + "@@1M", "::" + os.path.dirname(there))
+            sh("mcopy", "-o", "-i", self.stick + "@@1M", here, "::" + there)
         self.relay = self.qemu = None
         self.relay_page()
         self.url = f"http://127.0.0.1:{self.telp}/telecomanda.html"
@@ -85,7 +90,7 @@ class RealOs:
             ["qemu-system-x86_64", *args, "-display", "none", "-serial", f"file:{self.serial}", "-device", "qemu-xhci",
              "-drive", f"if=none,id=stk,format=raw,snapshot=off,file={self.stick}", "-device", "usb-storage,drive=stk",
              "-monitor", f"unix:{self.monitor},server,nowait",
-             "-nic", f"user,model=e1000e,hostfwd=tcp:127.0.0.1:{self.os_port}-:2324"], stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
+             "-nic", f"user,model=e1000e,hostfwd=tcp:127.0.0.1:{self.os_port}-:2324", *self.extra], stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
         self.said("telecomanda: pornit", 300)
 
     def log(self):

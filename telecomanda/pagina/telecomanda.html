@@ -3032,14 +3032,22 @@ if (typeof document !== "undefined") (() => {
     return cap.join("") + coada;
   }
 
+  let citire = Promise.resolve();
   async function trimiteFisier(fisier) {
     if (!poate("fisiere")) return mesaj("fișierele merg doar cu control");
     if (fisier.size > Ecran.Schimb.FISIER) return mesaj(`„${fisier.name}” e prea mare (cel mult 64 MB)`);
     const j = { spre: true, nume: numeBun(fisier.name), fisier }, nr = plecari;
+    // Files chosen together are read one after the other, so that they leave in the order of the list.
+    const inainte = citire;
+    let citit;
+    citire = new Promise((gata) => { citit = gata; });
+    await inainte;
     try {
       j.octeti = new Uint8Array(await fisier.arrayBuffer());
     } catch (e) {
       return mesaj(`„${fisier.name}” nu se poate citi (e un dosar?)`);
+    } finally {
+      citit();
     }
     if (!poate("fisiere")) return mesaj("fișierele merg doar cu control");
     if (nr !== plecari) {      // left while the browser was still reading it
@@ -3451,7 +3459,14 @@ if (typeof document !== "undefined") (() => {
     $("b-verifica").onclick = () => trimite("verifica");
     $("b-gata").onclick = inchide;
     $("b-reia").onclick = reia;
-    $("b-comenzi").onclick = () => comenzi($("comenzi").hidden);
+    // With the phone's keyboard open the bar has fewer buttons: if the press closed it, the bar would change under the finger
+    // and the tap would be lost. So the press leaves the keyboard as it is, and the button closes it.
+    $("bara").addEventListener("mousedown", (e) => { if (scriu()) e.preventDefault(); });
+    $("b-comenzi").onclick = () => {
+      const da = $("comenzi").hidden;
+      if (scriu()) $("scris").blur();
+      comenzi(da);
+    };
     // A touch anywhere else closes the drawer of the two dangerous buttons.
     document.addEventListener("click", (e) => { if (!e.target.closest("#grele")) $("grele").open = false; });
     $("b-marime").onclick = altaMarime;

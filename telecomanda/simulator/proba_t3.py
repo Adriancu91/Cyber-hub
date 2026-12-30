@@ -462,6 +462,27 @@ def layout(browser, pictures):
         p.end()
 
 
+def bar(browser):
+    """F15 (../predictii/T3b.md): with the phone's keyboard open, one tap is enough for the buttons of the bar."""
+    for name, size in [("in picioare", UP), ("culcat", LYING)]:
+        p = Phone(browser, size=size)
+        p.page.tap("#b-tastatura")
+        time.sleep(0.3)
+        writing = p.page.evaluate("document.activeElement.id === 'scris'")
+        p.page.tap("#b-comenzi")
+        time.sleep(0.3)
+        opened = p.page.locator("#comenzi").is_visible() and p.page.evaluate("document.activeElement.id !== 'scris'")
+        if p.page.locator("#comenzi").is_visible():
+            p.page.tap("#b-comenzi")
+        p.page.tap("#b-tastatura")
+        time.sleep(0.3)
+        p.page.tap("#b-gata")
+        time.sleep(0.5)
+        closed = p.page.inner_text("#stare").startswith("deconectat")
+        p.end(close=False)
+        check(f"F15 tastatura deschisa, {name}: „Comenzi” si „Închide” din prima atingere", writing and opened and closed, (writing, opened, closed))
+
+
 def left(browser):
     for name, args in [("legatura cade", ["--pica", "8"]), ("Doar vedere", []), ("gestul luat de telefon", []), ("pagina ascunsa", [])]:
         p = Phone(browser, *args)
@@ -540,7 +561,7 @@ def main():
     ap.add_argument("--doar", help="numele unei singure parti")
     a = ap.parse_args()
     parts = {"taps": lambda b: taps(b, a.poze), "drags": drags, "two": two, "zoom": lambda b: zoom(b, a.poze), "keyboard": lambda b: keyboard(b, a.poze),
-             "layout": lambda b: layout(b, a.poze), "left": left, "times": times, "old": old}
+             "layout": lambda b: layout(b, a.poze), "bar": bar, "left": left, "times": times, "old": old}
     with sync_playwright() as pw:
         browser = pw.chromium.launch()
         print(f"proba: Chromium {browser.version}")

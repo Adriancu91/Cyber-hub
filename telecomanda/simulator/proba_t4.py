@@ -431,13 +431,31 @@ def phone(browser):
     check("C2, C5 pe telefonul imitat: un fisier trimis, un text pus si lipit; butoanele incap", fits and r["text"] == "din telefon, ăâîșț", r["text"])
 
 
+def order(browser):
+    """F16 (../predictii/T3b.md): files chosen together leave in the order of the list, the largest first in it."""
+    good, seen = 0, []
+    for k in range(10):
+        s = Desk(browser)
+        src = tempfile.mkdtemp(prefix="telecomanda-ordine-")
+        names = [f"{i}-{n}.bin" for i, n in enumerate((6_000_000, 300, 900_000, 20, 60_000))]
+        for n in names:
+            with open(os.path.join(src, n), "wb") as f:
+                f.write(random.randbytes(int(n[2:-4])))
+        s.page.set_input_files("#alege", [os.path.join(src, n) for n in names])
+        until(s.page, "cifre.schimb.length === 5", 60)
+        seen.append("".join(d[1][0] if d[1] else "?" for d in s.page.evaluate("cifre.schimb")))
+        good += seen[-1] == "01234"
+        s.end()
+    check("F16 cinci fisiere alese deodata pleaca in ordinea din lista: 10 din 10", good == 10, " ".join(seen))
+
+
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--poze")
     ap.add_argument("--doar", help="numele unei singure parti")
     a = ap.parse_args()
     parts = {"clipboard": lambda b: clipboard(b, a.poze), "last_wins": last_wins, "files": lambda b: files(b, a.poze), "stopped": stopped,
-             "busy": busy, "quality": quality, "adapts": adapts, "before": before, "phone": phone}
+             "busy": busy, "quality": quality, "adapts": adapts, "before": before, "phone": phone, "order": order}
     with sync_playwright() as pw:
         browser = pw.chromium.launch()
         print(f"proba: Chromium {browser.version}")
