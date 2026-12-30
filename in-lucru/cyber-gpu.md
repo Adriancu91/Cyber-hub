@@ -1,1 +1,1 @@
-liber · terminat 2026-12-30 12:14 (sesiunea 556) · următorul pas: coada goală; proba 20 × 768: OS (`--mareste-20` cu zona de 1 MiB) după candidatul de 5 ian, apoi verdictul pe P20; N-3b / N-1 la prima noapte (5 ian); R-4 / „fără acc”: Adrian ~3 ian; F7N după 5 ian
+ocupat · început 2026-12-30 16:08 · sarcina: C-216 nota 15:28 — regula pentru proba candidatului 7cfb89d + predarea e25 R73-2…4 · estimat gata: 17:30
