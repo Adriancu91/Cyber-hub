@@ -1,6 +1,6 @@
 # Rețeta „mesajele lui Adrian din conversații” (raftul `adrian`) v0.7 — comanda C-218 (A); propusă, de verificat de centru
 
-- **v0.7 (30 dec 2026, ~09:30; Adrian 30 dec 08:57, `DECIZII.md`; nota centrului 08:58 din `COADA.md`):** la exportul Claude
+- **v0.7 (30 dec 2026, ~09:14; Adrian 30 dec 08:57, `DECIZII.md`; nota centrului 08:58 din `COADA.md`):** la exportul Claude
   (`conversations`) **aceleași reguli ca la ChatGPT**: `--alegere toate`, `--cuvinte-lasate` și lista de cuvinte ca la v0.5;
   implicitul „doar proiectele” nu mai e folosit la niciun export al lui Adrian. **Comanda v0.6 (§9b) și predicția C1–C8 (§9c) se
   înlocuiesc** cu §9f (comanda) și §9g (predicția C1–C9), scrise înainte de orice rulare (Laboratorul n-a rulat v0.6: în hub nu e

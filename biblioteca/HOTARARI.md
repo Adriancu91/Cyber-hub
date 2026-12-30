@@ -326,7 +326,7 @@ centrului:** dacă centrul spune altfel, se întorc (fiecare e scrisă ca să se
 | 08:31 (2) | `claude_code_cloud`: regula înainte, pe structură; doar sesiunile care nu sunt rutine, doar text tastat, la îndoială DEOPARTE; fără regulă sigură nu se ia nimic | **făcut:** §9d CC1–CC5 + numărătorile N1–N5; nimic luat; Î86 (canalele) |
 | 08:31 (3) | `memories`, `reflections`, `frames`, `light_metadata`, `feedback`: ce sunt; implicit nu se iau | **făcut:** §9e — niciuna nu se ia; `light_metadata` niciodată |
 
-## 2026-12-30 08:58 — ADRIAN 08:57: exportul Claude cu regulile ChatGPT; Î85, Î86 (trecute de tura a cincizeci și doua, 30 dec 2026, ~09:35)
+## 2026-12-30 08:58 — ADRIAN 08:57: exportul Claude cu regulile ChatGPT; Î85, Î86 (trecute de tura a cincizeci și doua, 30 dec 2026, ~09:14)
 | # | ce s-a hotărât | ce am făcut |
 |---|---|---|
 | 08:57 | Adrian: „Aplică și la extragerea din claude regulile la fel ca la gpt” → `conversations` din exportul Claude cu **`--alegere toate`**, `S_SANATATE` DEOPARTE, dictatul doar prin sită; `D_SISTEM` rămâne; implicitul „doar proiectele” nu mai e folosit la niciun export al lui Adrian | **făcut:** rețeta `text-adrian-chat` v0.7 — comanda §9f și predicția C1–C9 §9g (înlocuiesc §9b–§9c, înainte de rulare); test nou (25); `extrage_adrian` rămâne 0.6.0 |

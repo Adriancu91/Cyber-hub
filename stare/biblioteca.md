@@ -1,5 +1,5 @@
 # Stare: Biblioteca lui Kronos (`biblioteca`)
-**Actualizat:** 2026-12-30 09:40 (ora României) · **de:** sesiunea biblioteca (tura a cincizeci și doua; nota centrului 08:58)
+**Actualizat:** 2026-12-30 09:15 (ora României) · **de:** sesiunea biblioteca (tura a cincizeci și doua; nota centrului 08:58)
 ## Acum
 - **Exportul Claude, `conversations` (Adrian 08:57: „regulile la fel ca la gpt”):** rețeta `text-adrian-chat` **v0.7** — comanda
   §9f cu **`--alegere toate`**, aceeași listă `--cuvinte-lasate` și aceeași listă de cuvinte ca la ChatGPT; predicția **C1–C9** §9g,
