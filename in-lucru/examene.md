@@ -1,1 +1,1 @@
-ocupat · început 2026-12-30 16:28 · sarcina: C-216 nota 15:28 — potrivirea examenelor cu amestecul fără web (R4 zero, CM-1, paza română, plan-4 pe TUF) · estimat gata: 18:00
+liber · terminat 2026-12-30 16:37 · următorul pas: REZUMAT plan-2/3/4 de la Laborator → verifica_rezumat; alegerea Kronos (zero-1.1, paza); după 4 ian HARTA_A2_DESCRIERE → CAI_A2.json

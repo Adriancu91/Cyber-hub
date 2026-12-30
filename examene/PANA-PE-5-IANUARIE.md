@@ -8,7 +8,7 @@ neschimbate” în pre-înregistrarea liniei noi.
 | ce | unde | teste | ce mai trebuie ca să dea o notă |
 |---|---|---|---|
 | **R4** (EN VIII + Bac 2026), programele 1.12 | `r4/program/`, `r4/PASUL_WORKSTATION.md` | 70 (pe Windows: S245) | fișierele sunt deja pe workstation (S245); lipsesc biții (§2.1) și scurgerile pe amestecul nou |
-| **R4 zero** — regula scurgerilor pentru linia nouă | `r4/zero/` (`scurgeri_zero.py`, `PREINREGISTRARE_ZERO.md`) | 11 / 11 | `surse_zero.json` al amestecului nou (§2.3), apoi o rulare |
+| **R4 zero** — regula scurgerilor pentru linia nouă | `r4/zero/` (`scurgeri_zero.py`, `PREINREGISTRARE_ZERO.md`) | 11 / 11 (din 30 dec: `zero-1.1`, 13 / 13 — `POTRIVIRE-FARA-WEB.md` §2) | `surse_zero.json` al amestecului nou (§2.3), apoi o rulare |
 | **CM-1** — examenul mic de conversație | `conversatie-mica/` (5 programe), pașii: `conversatie-mica/PASUL_WORKSTATION.md` (nou azi) | 12 / 12 | construirea pe workstation (secunde), biții, scurgerile |
 | Licențe | XQuAD **recitită azi la sursă**: depozitul `google-deepmind/xquad`, commit `7d30520`, README „## License”: CC BY-SA 4.0; „professionally translated to Romanian” — la fel ca pe 23 dec. Wikipedia (`dumps.wikimedia.org/legal.html`): recitită de Laborator de pe TUF (27 dec 18:13, `laborator-tuf/licenta-dumps-wikimedia.md`): GFDL 1.3 + CC BY-SA 4.0 | — | **închis** (28 dec) |
 
