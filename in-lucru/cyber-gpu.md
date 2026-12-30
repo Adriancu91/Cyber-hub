@@ -1,1 +1,1 @@
-ocupat · început 2026-12-30 06:07 · sarcina: C-216 verdictul probei P6-680 pe forma nopții (cand-908f) + lămurirea 73728 / 74240 B față de 61440 B · estimat gata: 07:30
+liber · terminat 2026-12-30 07:05 (sesiunea 554) · următorul pas: coada goală; P6-680 TRECE pe forma nopții — N-3b / N-1 la prima noapte (5 ian, OS + centrul); R-4 / „fără acc”: Adrian ~3 ian; F7N după 5 ian
