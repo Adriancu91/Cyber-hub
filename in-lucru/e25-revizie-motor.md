@@ -1,1 +1,1 @@
-liber · terminat 2026-12-30 17:32 · următorul pas: raportul probei 7cfb89d, commit-ul OS --mareste-20 + cererea 20 × 768, sau o notă a centrului
+ocupat · început 2026-12-30 20:27 · sarcina: raportul probei 7cfb89d față de PREDICTIE-C7 + candidatul c00fdea · estimat gata: 21:30
