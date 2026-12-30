@@ -1,12 +1,14 @@
 # Stare: Kronos / Cyberspace (`kronos`)
 
-**Actualizat:** 2026-12-29 23:20 (ora României) · **de:** supraveghetorul Kronos
+**Actualizat:** 2026-12-30 02:20 (ora României) · **de:** supraveghetorul Kronos
 
 ## Acum
 - **Lista semnată verificată** (`GATA-PENTRU-KRONOS.md`, centrul 21:35) față de C-216 §2: „gata” 47,63 mil. cuv. = ~0,103 mld.
   (se potrivește cu C-216); + Curtea UE 11,80 mil. (~0,026) + DGT-TM 0.3.1 (~0,010, după TM8c). Româna unică fără web:
   **~0,29 mld.** (~0,30 cu DGT-TM; SOCOTIT, 2,167 simb. / cuv.). Stenogramele Camerei nu vin → scenariul ~0,49 cade.
   Pagina: `integrare/kronos/C-216/verificare_GATA-PENTRU-KRONOS_semnat_kronos.md`.
+- Proba-24 a patra (centrul, 00:33–01:35): 24 × 768 MERGE, 4.000 / 4.000 pași; 566,9 ms / pas pe simboluri
+  (~21.700 simb. / s), liber 1.079 MiB. Pentru Kronos: placa nu mai e frâna nici la 24; textul (~0,29 RO vs ≥ ~0,92) da.
 - C-217 (A) închisă (S258 „neclar”, 14:20). Stația: LIBERĂ de la Kronos; nicio sarcină Kronos în coadă.
 - Ciorna liniei 16 (cu §11) neschimbată, NU în vigoare (~3 ian). Nota 18:00 a centrului: nimic de schimbat în lanțul nopții.
 
