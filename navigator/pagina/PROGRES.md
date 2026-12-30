@@ -10,7 +10,18 @@ Planul și pragurile: `navigator/js/docs/PLAN-N3b.md` (aprobat de centru, C-199,
 - Comanda, din `navigator/pagina/`: `cargo run --release --example wpt -- <copia WPT> dom/nodes`.
 - Pragurile: B1 = `dom/nodes` ≥ 50 %; B2 = `dom/events` ≥ 50 %.
 
-## Ultima măsurătoare (29 dec 2026, sesiunea 87)
+## Ultima măsurătoare (30 dec 2026, sesiunea 88)
+Șapte loturi mici în `cyber_js` (părțile 306–312), fiecare cu rândul și ținta scrise înainte de cod, măsurate pe rând în `callgrind`, iar la sfârșit și pe ceas. Păstrate 306 (semnele colectorului într-o hartă de biți), 307 (și mediile; strângerea după hărți — pe jumătate), 308 (destructurarea cu chei scrise — pe jumătate), 309 (numele metodelor cu nume calculat); scoase 310, 311, 312 (ținte ratate). Ca lecție: harta de biți a dat pe ceas de ~7 ori mai mult decât în instrucțiuni (−1,0 % instrucțiuni, −7,5 % pe ceas) — colectorul e legat de memorie, nu de calcul.
+
+| Ce | Înainte | Acum |
+|---|---|---|
+| Toată pagina `bench/lumi-noi.html` (30 de lumi din fiecare fel), în instrucțiuni (`callgrind`) | 7,543 miliarde | 7,465 după 306, 7,442 după 307, 7,361 după 308, **7,289 miliarde** după 309 (−3,4 %) |
+| Colectorul (`Vm::gc`), la fel | 684,8 milioane | **597,0 milioane** (semnarea, cu tot cu grupurile de noduri, 364,0 → 273,7) |
+| Desfacerea funcțiilor (`Vm::unbare`), la fel | 105,9 milioane | **~27 milioane** |
+| Pagina întreagă pe ceas (60 din fiecare, timpul procesorului, de șase ori, pe rând, la sfârșit) | 3,26–3,34 s (de obicei ~3,29) | **2,97–3,22 s** (de obicei ~3,12; ~5 % mai repede) |
+| WPT | — | nemăsurat (nicio schimbare nu atinge ce vede o pagină; testele paginii, 252, verzi) |
+
+## Măsurătoarea din sesiunea 87 (29 dec 2026)
 Unsprezece loturi mici în `cyber_js` (părțile 295–305), fiecare cu rândul și ținta scrise înainte de cod, măsurate pe rând în `callgrind`, iar la sfârșit și pe ceas. **Lecția sesiunii:** cinci părți (295, 297–300) foloseau din nou memoria lăsată de colector (medii, tabele de proprietăți, liste de elemente): în instrucțiuni −4,0 %, toate țintele lor atinse sau aproape, dar **pe ceas pagina mergea cu ~6 % mai încet** (de fiecare dată, în orice ordine), deși `cachegrind` nu arată mai multe ratări de cache sau de ramuri — memoria luată din nou e împrăștiată, cea nouă vine de la alocator la rând. Au fost scoase toate cinci. Rămân 301, 302, 303 și 305 (296 și 304 ratate și scoase).
 
 | Ce | Înainte | Acum |
