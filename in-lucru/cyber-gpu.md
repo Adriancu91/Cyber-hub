@@ -1,1 +1,1 @@
-liber · terminat 2026-12-30 04:41 (sesiunea 553) · următorul pas: coada goală; P6-680 în candidatul de 5 ian (OS + centrul, N-1…N-3b); R-4 / „fără acc”: Adrian ~3 ian; F7N după 5 ian
+ocupat · început 2026-12-30 06:07 · sarcina: C-216 verdictul probei P6-680 pe forma nopții (cand-908f) + lămurirea 73728 / 74240 B față de 61440 B · estimat gata: 07:30
