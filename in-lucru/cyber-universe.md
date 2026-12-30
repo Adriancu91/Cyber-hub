@@ -1,1 +1,1 @@
-ocupat · început 2026-12-30 18:40 · sarcina: nota C-216 17:35 (3) — RO72-1: lista nopții 1 începe cu antrenare verifica-pachet --forma 16x768 (QEMU) + legarea probei cand-908g TRECE · estimat gata: 19:40
+liber · terminat 2026-12-30 19:02 · următorul pas: candidatul nopții 1 cu P6-703 (c00fdea) sau verificarea din terminal — alegerea centrului; cererea probei de 200 de pași fără --mareste-16 când există pachetul nou; C-215 (A) rotița și paleta; C-216 --mareste-20 (+ R73) după candidatul de 5 ian
