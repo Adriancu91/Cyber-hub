@@ -1,6 +1,6 @@
 # Stare: Kronos / Cyberspace (`kronos`)
 
-**Actualizat:** 2026-12-30 02:20 (ora României) · **de:** supraveghetorul Kronos
+**Actualizat:** 2026-12-30 05:20 (ora României) · **de:** supraveghetorul Kronos
 
 ## Acum
 - **Lista semnată verificată** (`GATA-PENTRU-KRONOS.md`, centrul 21:35) față de C-216 §2: „gata” 47,63 mil. cuv. = ~0,103 mld.
@@ -9,6 +9,9 @@
   Pagina: `integrare/kronos/C-216/verificare_GATA-PENTRU-KRONOS_semnat_kronos.md`.
 - Proba-24 a patra (centrul, 00:33–01:35): 24 × 768 MERGE, 4.000 / 4.000 pași; 566,9 ms / pas pe simboluri
   (~21.700 simb. / s), liber 1.079 MiB. Pentru Kronos: placa nu mai e frâna nici la 24; textul (~0,29 RO vs ≥ ~0,92) da.
+- Nou 02:20→05:20: DGT-TM 0.3.1 „gata” (4,47 mil. cuv., sume în plajă după nota 04:41) → româna „gata” 63,90 mil. cuv.
+  (= socoteala ~0,29–0,30 mld., neschimbată). ChatGPT, prima extragere: 9.087 cuv. (neglijabil). P6-680 e în candidatul
+  nopții 16 × 768 (`b976dc1`, cerere de probă I16) — bine pentru linia de 5 ian (fără el un lot ≥ 1.473 distincte ar opri noaptea).
 - C-217 (A) închisă (S258 „neclar”, 14:20). Stația: LIBERĂ de la Kronos; nicio sarcină Kronos în coadă.
 - Ciorna liniei 16 (cu §11) neschimbată, NU în vigoare (~3 ian). Nota 18:00 a centrului: nimic de schimbat în lanțul nopții.
 
@@ -25,7 +28,7 @@
 - **biblioteca / examene:** lista „deoparte” C-216 §3; filtrul de scurgeri Kronos pentru `lista-adrian-01`.
 
 ## De ce are nevoie de la ceilalți
-- **biblioteca / laborator-tuf:** sumele DGT-TM 0.3.1; numărătorile engleze (felia „copii”, wiki EN) pentru C-216.
+- **biblioteca / laborator-tuf:** numărătorile engleze (felia „copii”, wiki EN) pentru C-216.
 - **centru:** Î78 (FineWeb-2 nu trece regula) pe pagina lui Adrian de ~3 ian; poziția Kronos: de acord cu (a).
 
 ## Blocaje / nevoie de Adrian
