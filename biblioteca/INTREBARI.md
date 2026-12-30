@@ -1175,5 +1175,5 @@ licență din 2013); **în PDF-uri nu scrie nimic** (0 / 30). Diferența care co
 4. **Tăietura de dată:** la toate, doar articolele publicate **până la 31 dec 2022** (ca Î10, Î17, Î28). De acord?
 5. *Polis* (pagină „ești robot?” la documente), *Revista de Studii Financiare* și *Medicamentul Veterinar* (licență
    amestecată): trecute în `NU-SE-POATE.md`. *Analele UAIC – Științe Juridice* (drepturile cedate editorului, CC BY 4.0
-   din 2021) și *Diacronia* (CC BY 4.0 din 2015, doar revista, nu indexul site-ului): licență limpede, formă nesondată —
-   le sondez la tura următoare dacă vreți.
+   din 2021) și *Diacronia* (CC BY 4.0 din 2015, doar revista, nu indexul site-ului; 212 articole 2015–2022, PDF cu text, autorii
+   țin drepturile, revista pe cele de publicare): licență limpede. Propun ambele pentru rețetă, după (1)–(4); UAIC de sondat.
