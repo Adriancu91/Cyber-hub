@@ -138,3 +138,28 @@ python3 -I ruleaza_plan.py --plan plan_tuf_3.json --dosar ~/scurgeri-rafturi-202
 În hub doar `REZUMAT.json`, în `laborator-tuf/biblioteca/scurgeri-rafturi-20261229-p3/`; eu îl verific cu
 `python3 -I verifica_rezumat.py --plan plan_tuf_3.json --rezumat <REZUMAT.json>` (cod 0 = bun). Un item atins nu iese din
 examen: textul atins iese din învățare; id-urile rămân pe TUF.
+
+## Plan-2, plan-3, plan-4 rulate de Laborator (M-97, 30 dec 18:39–18:44) — verificate 30 dec 20:26
+Laboratorul: `SHA256SUMS` OK, 34 / 34 teste; în hub doar `REZUMAT.json` (numere, sume) în
+`laborator-tuf/biblioteca/scurgeri-rafturi-20261229/` (plan-2), `-20261229-p3/` (plan-3), `-20261230-p4/` (plan-4).
+Verificat aici cu `verifica_rezumat.py` (neschimbat): **BUN la toate trei** (plan-2: 3 ÎN AȘTEPTARE; plan-3: 4; plan-4: 7 +
+3 LIPSĂ = `lista-adrian-01`, care nu există încă, cum era scris). **Niciun item R4 atins** în niciunul din cele 14 rafturi.
+
+| plan | raft (înregistrări) | itemi R4 atinși / așteptat ≤ |
+|---|---|---|
+| plan-2 | Wikisource RO (8.902), DGT-Acquis (15.436), ELTeC (77) | 0 / 2, 0 / 0, 0 / 2 |
+| plan-3 | Curtea UE v2 (1.520), DGT-TM v3 (1.779), legi istorice (27), Alecsandri (189) | 0 / 0, 0 / 0, 0 / 0, 0 / 1 |
+| plan-4 | DGT-TM 0.3.1 (1.761), Wikivoyage (241), proverbe (1.894), Wikipedia nouă (103.081), ChatGPT v0.8 (1.029), Claude v0.8 (1.306), canale v0.8 (127) | 0 la toate (așteptat 0, Wikipedia ≤ 2) |
+
+- **Wikivoyage 241, nu 939:** planul meu scria „939 de articole desfăcute”; raftul curățat păstrează 241 din 939
+  (`biblioteca/retete/wikimedia-ro-mic/RETETA.md`, rândul Wikivoyage „241 / 939”). Suma rulată `3e6b6da8…a8c9` = cea din
+  `mutare-statie/LISTA.tsv` rândul 4: e fișierul care pleacă pe stație. Greșeala e doar în textul planului.
+- **Proverbele:** s-a rulat fișierul întreg (1.894, 24 de pagini); raftul ia doar pagina „Proverbe românești” (1.145).
+  0 pe tot fișierul ⇒ 0 pe orice parte din el.
+- **Acoperirea mutării** (`acoperire_plecare.py` ap-1.0, nou, 4 teste; caută după **sumă**, nu după nume): toate
+  **13 / 13** fișierele de învățare românești din `mutare-statie/PLECARE.tsv` (A 1–9, B 10/12/14/16) au o cifră R4 de pe TUF,
+  toate **0**. Partea C (18 fișiere, engleză) e în afara R4 / CM-1; examenele englezești (PLAN-1, CTX-1, RAT-1, COD-1) le
+  păzește Kronos la amestec. Comanda (cod 0 = bun):
+  `python3 -I acoperire_plecare.py --plecare ../../laborator-tuf/biblioteca/mutare-statie/PLECARE.tsv --rezumat <fiecare REZUMAT.json>`
+- **Rămân:** regula care hotărăște = `r4/zero/scurgeri_zero.py` (`zero-1.1`) pe stație, la S259, cu `surse_zero.json`;
+  CM-1 × rafturi (pasul 3 al CM-1, pe stație); `lista-adrian-01` × raftul `adrian` (când există lista).
