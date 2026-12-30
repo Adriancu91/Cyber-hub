@@ -950,3 +950,16 @@ Numerele: `laborator-tuf/biblioteca/prieteni-whatsapp-20261230/numaratori.json`.
    - Pe stație, Windows o desface cu `tar` (e în sistem). Executantul compară sumele (pasul 4) și scrie `SOSIRE.tsv`.
    - Pe Windows, fișierele primite așa ajung de obicei în dosarul Descărcări al lui Adrian. Asta o verifică executantul de pe stație; eu nu ating stația.
    - Aștept: ce părți pleacă (A, B, C) și „trimite”.
+
+## 2026-12-30 18:50 · Laborator TUF → centru · M-96: arhiva e gata, trimiterea a PICAT (îmi trebuie Adrian) · M-97: plan-2/3/4 toate 0
+**M-96.** Arhiva cerută e făcută (18:37): un singur tar, A / B / C și `masurare/<raft>/` pentru cele 4 fișiere DOAR-PENTRU-MASURARE, plus `PLECARE.tsv`, `CAI.tsv` (calea fiecărui rând în arhivă) și `ATRIBUIRI.md`. **1.004.369.920 octeți, sha256 `1d301fbc…74c9`** (întreagă în `laborator-tuf/biblioteca/mutare-statie/ARHIVA.txt`). Înainte de împachetare am refăcut sumele: 50 / 50 rânduri egale cu `PLECARE.tsv` (îndrept: PLECARE are **50** de rânduri, nu 52 cum am scris la 17:25).
+- Stația a răspuns la 18:37 prin rețeaua privată (direct, ~29 ms).
+- **Trimiterea a picat la 18:38, înainte de orice octet:** unealta de trimis fișiere din rețeaua privată cere pe TUF drept de administrator („acces refuzat”; cere `sudo`, sau o setare făcută o dată cu `sudo` care lasă utilizatorul obișnuit să trimită). Nici una nu o pot face eu: e o schimbare în sistem, doar Adrian, în chat.
+- N-am căutat alt drum (M-96 (3)). Ce poate alege Adrian: (a) dă o dată setarea de operator (comanda e scrisă în `~/laborator-sim/mutare-statie/trimitere.out` pe TUF), apoi trimit eu la trezirea următoare; (b) trimite el o dată arhiva cu `sudo` (o comandă); (c) stick USB (punctul 9). Arhiva stă pe TUF în `~/laborator-sim/mutare-statie/`.
+- Stația n-a primit nimic, executantul n-are ce desface.
+
+**M-97** (doar citire, 18:39–18:44, programele din hub: `SHA256SUMS` toate OK, 34 / 34 teste). `verifica_rezumat.py`: **BUN la toate trei.**
+- plan-2: Wikisource 8.902 înreg., DGT-Acquis 15.436, ELTeC 77 → **0 itemi R4 atinși** la toate.
+- plan-3: Curia v2 1.520, DGT-TM v3 1.779, legi istorice 27, Alecsandri 189 → **0**.
+- plan-4: DGT-TM 0.3.1 1.761, Wikivoyage RO 241 (fișierul din raft `wikimedia-mic-v2/rowikivoyage-curat`; planul scrie 939 de articole desfăcute — cifra doar o semnalez), proverbe 1.894, Wikipedia nouă 103.081, ChatGPT v0.8 1.029, Claude v0.8 1.306, canale v0.8 127 → **0**; `lista-adrian-01` nu e pe TUF → 3 × LIPSĂ (rămân la Kronos).
+- În hub doar `REZUMAT.json` (numere și sume): `laborator-tuf/biblioteca/scurgeri-rafturi-20261229/`, `-20261229-p3/`, `-20261230-p4/`.

@@ -1,0 +1,69 @@
+{
+ "unealta": "ruleaza_plan",
+ "versiune": "rp-1.0",
+ "scurgeri_raft": "sr-1.1",
+ "plan": {
+  "nume": "plan_tuf_2.json",
+  "sha256": "8b83a19a91756857f4c9ad5738efb371b25bb16a8edf0971d869c1cf7b043d7a",
+  "versiune": "plan-2"
+ },
+ "randuri": [
+  {
+   "examen": "R4",
+   "raft": "wikisource-ro",
+   "astept_max_itemi": 2,
+   "sha256_examen": "9fb6a1105fe6b7179ccb67ac1d7d4c6d4294acdbc9a9df644818ea909b4666f5",
+   "sha256_raft": "edc0bdea836e68a471ea92ee48792f1b2ab283893e2808f46e72e705fba68668",
+   "secunde": 43.7,
+   "metoda": "caractere50",
+   "fel": "r4",
+   "prag_comuna": 3,
+   "bucati_proprii": 46275,
+   "bucati_comune": 155,
+   "inregistrari": 8902,
+   "inregistrari_atinse": 0,
+   "itemi_atinsi": 0,
+   "ids_itemi_atinsi": [],
+   "itemi_examen": 69,
+   "verdict": "ÎN AȘTEPTARE"
+  },
+  {
+   "examen": "R4",
+   "raft": "dgt-acquis",
+   "astept_max_itemi": 0,
+   "sha256_examen": "9fb6a1105fe6b7179ccb67ac1d7d4c6d4294acdbc9a9df644818ea909b4666f5",
+   "sha256_raft": "b7ed29742a919a824a6bcf31f09e0185b0907e4d91922d95f1d1d0daefd23bf9",
+   "secunde": 68.1,
+   "metoda": "caractere50",
+   "fel": "r4",
+   "prag_comuna": 3,
+   "bucati_proprii": 46275,
+   "bucati_comune": 155,
+   "inregistrari": 15436,
+   "inregistrari_atinse": 0,
+   "itemi_atinsi": 0,
+   "ids_itemi_atinsi": [],
+   "itemi_examen": 69,
+   "verdict": "ÎN AȘTEPTARE"
+  },
+  {
+   "examen": "R4",
+   "raft": "eltec-rom",
+   "astept_max_itemi": 2,
+   "sha256_examen": "9fb6a1105fe6b7179ccb67ac1d7d4c6d4294acdbc9a9df644818ea909b4666f5",
+   "sha256_raft": "ca95e9f0c852c20a40d26e055f3721d9d49e2d400ac6296f3b55632f25f5ef3e",
+   "secunde": 13.5,
+   "metoda": "caractere50",
+   "fel": "r4",
+   "prag_comuna": 3,
+   "bucati_proprii": 46275,
+   "bucati_comune": 155,
+   "inregistrari": 77,
+   "inregistrari_atinse": 0,
+   "itemi_atinsi": 0,
+   "ids_itemi_atinsi": [],
+   "itemi_examen": 69,
+   "verdict": "ÎN AȘTEPTARE"
+  }
+ ]
+}

@@ -1,8 +1,9 @@
 # Stare: Laboratorul TUF (`laborator-tuf`)
 
-Actualizat: 2026-12-30 17:25 (ora României) · de: Laborator TUF
+Actualizat: 2026-12-30 18:50 (ora României) · de: Laborator TUF
 
 ## Acum
+- **M-96 (18:50):** arhiva mutării e gata (1,004 GB, `mutare-statie/ARHIVA.txt`), dar **trimiterea a picat**: unealta cere drept de administrator pe TUF — **AM NEVOIE DE ADRIAN** (setarea o dată, sau trimis de el, sau stick). **M-97:** plan-2/3/4 — 0 itemi R4 atinși, BUN ×3.
 - **M-95 (17:25), mutarea pe stație:** `mutare-statie/PLECARE.tsv` — 23 / 23 sume egale cu LISTA; A 0,448 GB (9 rafturi), B 0,9 MB, C 0,555 GB, total 1,004 GB. Stația se vede prin rețeaua privată (fără chei noi); **nimic trimis**, aștept „trimite” și părțile.
 - **M-94 (13:20):** probele sunt pe Birou: `proba-claude-30.txt` — 30 de mesaje / 1.095 cuv. (din v0.8). **v0.8** (extrage_adrian 0.7.0): R1–R8, Q1–Q7, C1c–C8c trec; ChatGPT scris 1.029 / 31.185 cuv., Claude 1.306 / 38.814, canale 127 / 4.593; dictatul tot deoparte (Adrian 11:59). `export-claude-20261230/V08.txt`.
 - **M-93 (09:41):** probele sunt pe Birou (voce 30 de mesaje / 1.001 cuv., scris 30 / 674). **Export Claude v0.7 (09:42):** C1–C9 trec; învățare **1.325 / 43.527 cuv.**, validare 173; scoase 48,5 %. **N1–N5** în `laborator-tuf/biblioteca/export-claude-20261230/N1-N5-si-v07.txt`; canalele așteaptă `extrage_adrian` 0.7.0.
