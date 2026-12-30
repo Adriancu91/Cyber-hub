@@ -1497,3 +1497,29 @@ Cum am spus în trecerea 68: nimic scris (`punct.ck` 117.064 `20a67755…` la am
 
 ### Primele, acum
 1. RO55-1 (probabil) · 2. RO55-2 (probabil) · 3. RO69-1 (sigur, arată greșit; reparat în `T69`) · 4. RO69-3 (lent, probabil) · restul ca în trecerea 59; RO67-1 la Navigator.
+
+## Trecerea 70 (2026-12-30 11:12–11:17) — `main` `47bc1dd6..18f9a796` (P6-688 … P6-693)
+Am citit cod (OS `18f9a796`) și am rulat pe procesor proba T69 pe `main`. Nimic în QEMU, nimic pe placă, nimic în depozitul OS. Predicția: `PREDICTIE-68.md`, scrisă înainte. Partea de siguranță: neatinsă (la P6-693 am citit doar partea de test).
+
+### Ce a intrat în `main`
+- **Nimic pentru placă și pentru antrenare — sigur.** Niciun fișier din drumul GPU, al listei, al punctelor sau al discului (`git diff --name-only 47bc1dd6 18f9a796`).
+- **P6-689 (predarea T69):** `cut_at_sentence` identică cu `RO69-1-2.diff` (aceeași sumă a corpului funcției); `proba.sh` pe `main`: 0 / 16 greșite. RO69-2 (`answer_ended` ținut minte) intrat. RO69-3 (`Held`, istoricul citit o dată la întrebare), RO69-4 (`scroll_top` + `shown_of`, același calcul ca desenul), RO69-5 (`unsaved`, inserate la locul lor; golite la „Sterge”) — cum le-am propus, sigur pe cod.
+- **P6-690 (B-007, cadrul 0):** sigur. Cadrul 0 se pune liber doar pe două drumuri (`free_frame`, `reclaim_bootloader`; singurele `set(f, false)` în afară de `init`) și amândouă îl opresc acum; `init` îl ținea deja. `alloc_huge` / `alloc_contiguous_*` nu-l pot lua (e ocupat). Se pierd 4 KiB, altceva nu.
+- **P6-688 (fereastra se mărește / se trage de colț):** fără scriere în afara memoriei — sigur: Kronos ia pixeli pentru tot ecranul la deschidere și taie înălțimea la cât încape; serverul taie desenul unei ferestre micșorate între timp (`present`). Trei mărunte, mai jos.
+- **P6-691 („Rezumă un document”):** doar citește (`list`, apoi pornește `kronos --rezuma=<cale>`, un singur argument, deci și numele cu spații merg); fișierul e plafonat la 16 MiB în `doc_text` — sigur. O măruntă (RO70-4).
+- **P6-692** (`js/`) și **P6-693** (Telecomanda: așteptarea din scenariul de test + rândul „primul cadru”): nu ating pornirea obișnuită în afară de acel rând de jurnal. Partea de rețea sărită.
+
+### Constatări noi (fără pierderi de date, fără blocaje)
+- **RO70-1 — `kronos.rs` r. 2111 + `tick` (r. ~2448), lent, sigur pe cod.** O mărire / micșorare cât Kronos scrie schimbă `chars()`; `held` nu mai trece filtrul și fiecare desen la 100 ms recitește tot istoricul până la capăt. Reparația: `chat.hold()` după `resized` (`reparatii-5/T70/`).
+- **RO70-2 — `ui/server.rs` `size_to` / `set_client_size`, lent, probabil.** Cât se trage de colț, fiecare mișcare a mouse-ului face în nucleu o pânză nouă cât fereastra (până la ~8 MiB la 1920 × 1080), copiază vechea și trimite un `Resize`, la care Kronos redesenează tot. Tragerea poate fi greoaie, iar memoria nucleului crește cu blocuri de mărimi diferite. Reparația: mărimea nouă doar la eliberarea butonului (până atunci un contur), sau cel mult o dată la 50 ms / la 8 px. QEMU: 200 de mișcări de 1 px pe colț, timpul și heap-ul înainte / după.
+- **RO70-3 — `ui/server.rs` r. 554, mărunt, sigur pe cod.** O fereastră mărită se poate trage de bară (nicio oprire pentru `maximized()`): iese pe jumătate din ecran, cu butonul tot „înapoi”. Reparația în `reparatii-5/T70/`.
+- **RO70-4 — `kronos-rezuma.rs` r. 54, mărunt, sigur pe cod.** Lista unui dosar se ia într-un tampon de 32 KiB; nucleul taie la ultimul nume întreg (r. 1179), deci la un dosar mare (sute de rapoarte) restul documentelor lipsesc fără niciun semn. Reparația: dacă tamponul s-a umplut aproape, încă o dată cu dublu, sau un rând „lista e tăiată”.
+
+### Pentru întrebarea sesiunii OS (P6-690 în candidatul de 5 ian)
+De cântărit de centru: reparația e mică și închisă (sigur); B-007 poate atinge orice program pornit (și rândurile de după noapte care pornesc `kronos`), rar și fără legătură cu placa. Nu schimbă nimic din ce a probat `b976dc1` pe placă.
+
+### Predicția 68
+1 DA · 2 DA · 3 DA · 4 DA · 5 DA · 6 DA · 7 DA (0 pierderi / blocaje; 4 mărunte / lente) → 7 / 7.
+
+### Primele, acum
+1. RO55-1 (probabil) · 2. RO55-2 (probabil) · 3. RO70-2 (lent, probabil) · 4. RO70-1 (lent, sigur; reparat în `T70`) · restul ca în trecerea 59; RO69-1 … 5 intrate (P6-689).

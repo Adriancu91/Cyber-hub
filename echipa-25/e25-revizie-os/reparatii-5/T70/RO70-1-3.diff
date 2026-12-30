@@ -1,0 +1,27 @@
+diff --git a/kernel/src/ui/server.rs b/kernel/src/ui/server.rs
+index 78a0a25b..a98d0579 100644
+--- a/kernel/src/ui/server.rs
++++ b/kernel/src/ui/server.rs
+@@ -551,7 +551,8 @@ impl Server {
+             self.toggle_maximized(id);
+         } else if top.grip().contains(cx, cy) {
+             self.sizing = Some((id, cx, cy, top.client.width, top.client.height));
+-        } else if top.title_bar().contains(cx, cy) {
++        } else if top.title_bar().contains(cx, cy) && !top.maximized() {
++            // RO70-3: a maximized window stays where it is (the restore button brings it back).
+             self.drag = Some((id, cx - top.x, cy - top.y));
+         } else if Rect::new(ox, oy, top.client.width, top.client.height).contains(cx, cy) {
+             top.events.push_back(Event::Click { x: cx - ox, y: cy - oy, buttons });
+diff --git a/user/src/bin/kronos.rs b/user/src/bin/kronos.rs
+index 9f69adf8..fa3a7732 100644
+--- a/user/src/bin/kronos.rs
++++ b/user/src/bin/kronos.rs
+@@ -2447,6 +2447,8 @@ mod chat_win {
+                             // P6-688: the window can change size while Kronos writes; it is drawn again at once.
+                             Ok(Some(Event::Resize { w, h })) => {
+                                 resized(&mut win, &mut c, w, h);
++                                // RO70-1: the held history broken again for the new width (once), not read every look.
++                                chat.hold();
+                                 new_size = true;
+                             }
+                             Ok(Some(_)) => {}
