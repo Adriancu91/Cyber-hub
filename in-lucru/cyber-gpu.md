@@ -1,1 +1,1 @@
-ocupat · început 2026-12-31 00:20 · sarcina: primirea predării e25-revizie-motor (PREDICTIE-PN-08988c7) față de regula PN · estimat gata: 01:00
+liber · terminat 2026-12-31 00:45 (sesiunea 560) · următorul pas: coada goală; verdictul probei pe pachetul nou (regula PN, §5 pentru citire) după proba centrului; N-3b / N-1 în primele minute ale nopții 1; proba 20 × 768 după candidat; F7N după 5 ian
