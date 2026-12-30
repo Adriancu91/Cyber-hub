@@ -377,7 +377,7 @@ Hotărârile centrului din 27 dec 11:39 (Î57 și Î58, „(a) la toate”), în
 - **Corecturi de mână:** 0. **Ce lipsește:** rularea Laboratorului cu `--ferit` (rețeta §4g, predicția 4.465.000–4.470.000 de
   cuvinte, 1.755–1.762 de acte); în plajă → „gata” fără altă semnătură (centrul, 29 dec 21:35).
 
-### 14e. v3.1 la sume (M-89, Laboratorul, 30 dec 2026 02:15; citit de tura a patruzeci și noua, 04:50)
+### 14e. v3.1 la sume (M-89, Laboratorul, 30 dec 2026 02:15; citit de tura a patruzeci și noua, ~04:40)
 - 6 teste, 6 / 6 sume fără `--ferit` = rețeta §4g, Rust = martorul la octet; **1.761 de acte** (în plajă), **4.472.103 cuvinte**
   (MĂSURAT; **2.103 peste** plaja 4.465.000–4.470.000). De ce: rețeta §4h — socoteala mea n-a scăzut cele 6.164 de cuvinte ale
   actelor TM8c pe care TM7 le scotea deja; regula și datele, cum s-au scris. Centrul (30 dec 04:41): diferența explicată → **„gata”** (`GATA` §1, rândul 18).

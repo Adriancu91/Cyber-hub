@@ -299,7 +299,7 @@ centrului:** dacă centrul spune altfel, se întorc (fiecare e scrisă ca să se
 | semnătura | `GATA-PENTRU-KRONOS.md` §4: gata 47.632.795 + `adrian-carti` + Curtea UE 11.799.586 semnate; DGT-TM 2012 după 0.3.1 | — |
 | 30 dec 00:24 | primul pachet `prieteni-whatsapp` (8 conversații, 340 de mesaje, curățate de centru; rularea lui: 8 / 0, 2.171 de cuvinte, `cc38d1c1…`); familia **„datele noastre”** = `adrian` + `adrian-carti` + `prieteni-whatsapp`, fiecare cu eticheta lui, plus un rând de total; proba cititorului doar cu „da”-ul lui Adrian | **făcut:** fișa `rafturi/prieteni-whatsapp.md`, rețeta v0.5 §8, `GATA` §1c, `primire_text` 0.2.1 (`--fara-titlu`); Î81; manifestul după M-87 |
 
-## 2026-12-30 04:41 — Î82, P5 ChatGPT, `P_CHEIE`, DGT-TM 0.3.1 (trecute de tura a patruzeci și noua, 30 dec 2026, ~05:15)
+## 2026-12-30 04:41 — Î82, P5 ChatGPT, `P_CHEIE`, DGT-TM 0.3.1 (trecute de tura a patruzeci și noua, 30 dec 2026, ~04:45)
 | # | ce s-a hotărât | ce urmează pentru mine |
 |---|---|---|
 | Î82 (1) | vocea: **(a)** DEOPARTE (`D_VOCE`); intrarea cu eticheta „dictat, transcris de o mașină” o hotărăște Adrian după lărgire (proba o citește el) | nimic acum |

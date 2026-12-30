@@ -44,7 +44,7 @@ Centrul i-a spus lui Adrian unde pune fișierele (`<biblioteca>/primire/adrian/`
   3.739 de mesaje ale lui, 8.495 ale asistentului — MĂSURAT de Laborator) **confirmă forma**; `extrage_adrian` 0.3.0 (13 teste)
   citește ambele fișiere și găsește copiii după părinte. Rețeta v0.3 §8b–§8c: comanda pentru Laborator și predicția.
   **Fără text încă** (nicio rulare); fără probă citită; nimic „gata”. Î82 (1), (2) rămân.
-- **Rularea M-89 (Laboratorul, 30 dec 02:13; citită de tura a patruzeci și noua, 04:50):** P1–P4 și P6 trec, **P5 cade** (o
+- **Rularea M-89 (Laboratorul, 30 dec 02:13; citită de tura a patruzeci și noua, ~04:40):** P1–P4 și P6 trec, **P5 cade** (o
   transcriere a omului cu câmpul `text` gol — numele câmpului e bun); oprită, ieșirea nefolosită. 4 conversații alese, 245 de
   mesaje / 9.087 de cuvinte luate, 3 la validare (MĂSURAT de Laborator, doar numere). `extrage_adrian` **0.4.0** (16 teste; doar
   numărătorile se schimbă) și rețeta **v0.4 §8d** (rularea din nou, predicția P1–P8). Motivele scot 304 din 614 mesaje după

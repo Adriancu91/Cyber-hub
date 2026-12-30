@@ -7,7 +7,7 @@ examene. Coloana „propun” e propunerea mea; **centrul o semnează** (rândul
 (bucăți despărțite de spații, ca în rețete). Datele stau pe TUF, în `~/biblioteca-kronos/`; în hub doar numerele.
 Atribuirile care stau lângă pachet: `ATRIBUIRI.md` (un rând pe raft, aceleași nume ca aici).
 
-## 0. Româna, pe scurt (la zi 30 dec 05:00: Curtea UE „gata” — semnată 29 dec 21:35, `robots.txt` fără CELEX din raft; DGT-TM 2012 v3.1 „gata”, 4.472.103 — centrul 30 dec 04:41)
+## 0. Româna, pe scurt (la zi 30 dec 04:45: Curtea UE „gata” — semnată 29 dec 21:35, `robots.txt` fără CELEX din raft; DGT-TM 2012 v3.1 „gata”, 4.472.103 — centrul 30 dec 04:41)
 | | sursa | cuvinte RO | cum | ce lipsește |
 |---|---|---|---|---|
 | **gata** | §1, rândurile 1–6 și 16–18 (Wikisource, DGT-Acquis, legi istorice, Wikivoyage, proverbe, Alecsandri, **dezbateri UE**, **Curtea UE**, **DGT-TM 2012**) | **63.904.484** | MĂSURAT pe TUF | — (semnat 29 dec 21:35; DGT-TM 30 dec 04:41) |

@@ -1,6 +1,6 @@
 # Rețeta „mesajele lui Adrian din conversații” (raftul `adrian`) v0.4 — comanda C-218 (A); propusă, de verificat de centru
 
-- **v0.4 (30 dec 2026, ~05:00; după M-89, rularea Laboratorului din 02:13):** P5 din §8c **a căzut** (o transcriere numărată
+- **v0.4 (30 dec 2026, ~04:40; după M-89, rularea Laboratorului din 02:13):** P5 din §8c **a căzut** (o transcriere numărată
   „(fără text)”), iar rularea s-a oprit, cum scria. Laboratorul a văzut (doar nume de câmpuri): câmpul se numește chiar `text` la
   **toate** cele 2.241 de transcrieri; una singură (a omului) are textul **gol**. Deci forma e bună și nu trebuie `forma.txt`;
   0.3.0 număra la fel câmpul lipsă și câmpul gol. `extrage_adrian` **0.4.0**: `(fără câmp)` (oprire) se desparte de `(gol)` (nu

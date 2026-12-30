@@ -198,7 +198,7 @@ sha256sum $D/tm31/*
 ```
   ~15 s (+ ~30 s martorul). În hub: `tm31/numaratori.json` (ca `laborator-tuf/biblioteca/dgt-tm-2012/tm31.numaratori.json`) și sumele.
 
-## 4h. Sumele 0.3.1 cu `--ferit` (M-89, Laboratorul, 30 dec 2026 02:14–02:15; citite de tura a patruzeci și noua, 04:50)
+## 4h. Sumele 0.3.1 cu `--ferit` (M-89, Laboratorul, 30 dec 2026 02:14–02:15; citite de tura a patruzeci și noua, ~04:40)
 - **MĂSURAT pe TUF** (`laborator-tuf/biblioteca/dgt-tm-2012/SUME.md`, `tm31.numaratori.json`): 6 teste verzi; cele 3 rulări fără
   `--ferit` = **toate 6 sumele din tabelul §4g**; `tm31` cu `--ferit`: Rust = martorul, la octet (`cmp`). `tm31/texte.jsonl`
   `e907109d…c115`, `tm31/numaratori.json` `d49f1252…aeb8`.
