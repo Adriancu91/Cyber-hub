@@ -2736,7 +2736,7 @@ impl Vm {
         if bits == 0 {
             return;
         }
-        let (length, name) = (c.template.length, c.template.name.clone());
+        let (length, name) = (c.template.length, c.extra.as_ref().and_then(|x| x.name.clone()).unwrap_or_else(|| c.template.name.clone()));
         obj.bare = 0;
         let rest = core::mem::take(&mut obj.props);
         let m = &mut obj.props;
@@ -2765,7 +2765,7 @@ impl Vm {
         Some(match crate::object::born_key(s) {
             0 => return None,
             1 => Some(Desc::data(Value::Num(c.template.length as f64), false, false, true)),
-            2 => Some(Desc::data(Value::Str(c.template.name.clone()), false, false, true)),
+            2 => Some(Desc::data(Value::Str(c.extra.as_ref().and_then(|x| x.name.clone()).unwrap_or_else(|| c.template.name.clone())), false, false, true)),
             3 if bits & crate::object::BARE_SLOPPY != 0 => Some(Desc::data(Value::Null, false, false, false)),
             4 if bits & crate::object::BARE_SLOPPY != 0 => Some(Desc::data(Value::Undefined, false, false, false)),
             5 if bits & crate::object::BARE_PROTO != 0 => Some(Desc::data(Value::Empty, true, false, false)),
@@ -5733,11 +5733,15 @@ impl Vm {
                         };
                     }
                     let kn = self.keys.name.clone();
-                    if self.obj(fo).bare != 0 {
-                        self.unbare(fo);
-                    }
-                    if let Some(o) = self.obj_mut(fo) {
-                        o.props.insert(kn, Prop::data(Value::Str(name), false, false, true));
+                    match self.obj_mut(fo) {
+                        // Still bare: the name waits in the rare part (part 309).
+                        Some(Object { bare, kind: Kind::Function(c), .. }) if *bare != 0 => {
+                            c.extra.get_or_insert_with(Default::default).name = Some(name);
+                        }
+                        Some(o) => {
+                            o.props.insert(kn, Prop::data(Value::Str(name), false, false, true));
+                        }
+                        None => {}
                     }
                 }
             }

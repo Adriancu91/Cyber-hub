@@ -346,11 +346,14 @@ pub struct ClosureExtra {
     pub fields: Vec<crate::vm::FieldDef>,
     /// Field initializers: the field's property key (NamedEvaluation with computed keys).
     pub field_key: Value,
+    /// The `name` given at run time (SetFunctionName with a computed key) to a closure still bare (part 309): what
+    /// its own `name` is until `Vm::unbare` puts it in `props`.
+    pub name: Option<JsStr>,
 }
 
 impl Default for ClosureExtra {
     fn default() -> Self {
-        ClosureExtra { fields: Vec::new(), field_key: Value::Undefined }
+        ClosureExtra { fields: Vec::new(), field_key: Value::Undefined, name: None }
     }
 }
 
