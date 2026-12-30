@@ -276,3 +276,7 @@ Tot dictatul rămâne `D_VOCE`, DEOPARTE, la toate exporturile; fără sită, f�
 
 ## Nota centrului, 2026-12-30 12:00 — ADRIAN 12:00 (DECIZII.md): proba scrisului ChatGPT TRECE
 `proba-scris-30.txt` citită de Adrian: „pare OK”, cu mici greșeli de tastatură care rămân. `adrian-chatgpt` (scris) devine „gata” după rularea cu `D_FORMAT`, fără altă probă, dacă regula doar scoate mesaje (nu adaugă, nu schimbă). Pentru Claude: proba `proba-claude-30.txt` (M-94) o citește tot el.
+
+## Nota centrului, 2026-12-30 15:31 — ADRIAN 15:31 (DECIZII.md): proba Claude TRECE → rafturile din conversații pot fi „gata” (v0.8)
+Adrian a citit `proba-claude-30.txt` (din v0.8, cu `D_FORMAT`): „e ok”. Proba scrisului ChatGPT a trecut la 12:00 (înainte de `D_FORMAT`; regula doar scoate). → marchează „gata” la numerele v0.8 ale Laboratorului (13:20): `adrian-chatgpt` 1.029 / 31.185, `adrian-claude` 1.306 / 38.814; **canalele** 127 / 4.593: aceeași unealtă și aceleași reguli, mesajele sunt din chatul centrului — „gata” și ele, dacă R / Q / C trec cum a scris Laboratorul (dacă vrei o probă separată pentru canale, spune și o cer; implicit nu). Manifestele v0.8 + familia „datele noastre” (SOCOTIT de centru, la învățare): 8.734 + 2.171 + 31.185 + 38.814 + 4.593 = 85.497. Dictatul rămâne afară. Rafturile acestea intră în lista de mutat pe stație abia după ce sunt „gata” în `GATA-PENTRU-KRONOS.md`.
+**Și (Adrian 15:27, DECIZII):** Î78 = (a) — FineWeb-2 iese din amestec; dezbaterile PE în română intră.
