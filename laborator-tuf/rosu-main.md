@@ -4,6 +4,13 @@ Scris de `laborator-tuf/ci/nota-rosu.sh` la fiecare rulare roșie a lui `main` (
 
 <!-- note -->
 
+## 2026-12-31 01:09 · `103cfa4` · picat:  kronos-fereastra  
+- `kronos-fereastra`:
+  - - MOTIV: QEMU a iesit cu esec raportat de nucleu (35) dupa 8s, asteptat succes (33); texte gasite 4 din 53; panica: '[   5.580] ERR   PANIC: test kronos fereastra: n-am prins fereastra cat Kronos scrie'; liniste pe serial 0s; QEMU a avut 5s de procesor; incarcarea 10.7 pe 16 nuclee
+  - - lipseste textul: 'test: kronos fereastra: cat Kronos scrie, randul de scris e gol (RO65-1) OK'
+  - - lipseste textul: 'kronos: fereastra: marime noua'
+  - - lipseste textul: 'kronos: fereastra: 1 schimbari de marime cat a scris, istoricul recitit in desen de 0 ori (RO70-1)'
+
 ## 2026-12-30 22:08 · `8c2fc59` · picat:  navigator-public kronos-fereastra  
 - `navigator-public`:
   - - MOTIV: QEMU a iesit cum trebuia dupa 482s; texte gasite 12 din 14; ultimul rand: 'TEST READY'; liniste pe serial 0s; QEMU a avut 7s de procesor; incarcarea 10.8 pe 16 nuclee
