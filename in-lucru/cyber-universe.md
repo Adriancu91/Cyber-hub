@@ -1,1 +1,1 @@
-ocupat · început 2026-12-31 00:38 · sarcina: C-215 (A) (7) alegerea modelului din fereastra lui Kronos (+ predarea Cyber-GPU 560 citită) · estimat gata: 01:40
+liber · terminat 2026-12-31 00:56 · următorul pas: lista probei de 200 de pași finală după numele pachetului de la Kronos (nota 20:31 (4)); C-216 --mareste-20 (+ R73) după candidatul de 5 ian; RO74-4 / RO74-5 (mărunte)
