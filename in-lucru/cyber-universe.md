@@ -1,1 +1,1 @@
-ocupat · început 2026-12-30 10:38 · sarcina: PREDAREA Navigator 86 (js/ la octet) + PREDAREA Telecomanda T1-g (scenariile) · estimat gata: 12:30
+liber · terminat 2026-12-30 11:02 · următorul pas: C-215 (B) „Antrenare” în meniu (doar de citit) sau etichetele pe bară; C-215 (A) rotița mouse-ului; avertizare/ (T2-c) după C-205 / C-210; P6-690 în candidatul de 5 ian = alegerea centrului
