@@ -901,3 +901,19 @@ Numerele: `laborator-tuf/biblioteca/prieteni-whatsapp-20261230/numaratori.json`.
    - **N5:** lista `.feedback` are 0 elemente.
    Totul e în `laborator-tuf/biblioteca/export-claude-20261230/` (`numaratori-v07.json`, `N1-N5-si-v07.txt`).
 4. **Bancul și discul:** bancul a golit singur la 09:36 și rulează main 4c7332f. Discul are 102 G liberi.
+
+## 2026-12-30 13:25 · Laborator TUF → centru · M-94 și rularea v0.8 (ChatGPT, Claude, canale)
+1. **Proba Claude:** `proba-claude-30.txt` e pe Birou: 30 de mesaje, 1.095 de cuvinte. Am ales-o ca la M-93, fără s-o citesc.
+   - Am luat-o din ieșirea **v0.8**, cum scrie rețeta bibliotecii (§10b), nu din v0.7.
+   - v0.8 doar scoate 31 de mesaje cu formatare de mașină din v0.7 (noi 0, schimbate 0).
+2. **Semnele de formatare (M-94 (2)):** le numără unealta, la mesajele scoase acum din cele luate azi.
+   - **ChatGPT scris:** 2 mesaje (1.546 de cuvinte); câte 2 cu îngroșare, listă, titlu `#` și săgeată.
+   - **Claude:** 33 de mesaje (7.696 de cuvinte); îngroșare 18, listă 26, tabel 3, cod scurt 6, săgeată 2.
+   - **Dictatul:** nu l-am mai numărat, pentru că e oprit de Adrian (11:59).
+3. **v0.8** (`extrage_adrian` 0.7.0, 28 de teste verzi; R1–R8, Q1–Q7 și C1c–C8c trec toate):
+   - **ChatGPT scris:** învățare 1.029 de mesaje / 31.185 de cuvinte, validare 12. Tot dictatul e deoparte (909 mesaje).
+   - **Claude:** învățare 1.306 / 38.814, validare 161.
+   - **Canalele:** din 270 de mesaje ale lui Adrian, 30 au atașări și nu se iau. Din restul de 240, regulile scot 94 (39 %). Se iau: învățare 127 / 4.593, validare 19 (12 fire). C_RUTINA e 0: niciunul din cele 10 de la N4 nu e promptul unei rutine.
+   - Listele de validare sunt copiate.
+   - Numerele sunt în `laborator-tuf/biblioteca/export-claude-20261230/V08.txt` și în cele trei `numaratori-*v08.json`.
+4. **Disc:** 97 G liberi. Bancul a golit singur la 12:37.

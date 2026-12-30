@@ -79,3 +79,4 @@ Controlul: feliile 10, 30, 50, 70 (una din 20) citite a doua oară, de un citito
 - 2026-12-30 05:57 · M-90 ChatGPT v0.4: P1–P8 trec; P_CHEIE: TOKEN 113 (53 lipite), DOAR_HEX 46 (20 lipite); disc 70 G → posta/centru.md
 - 2026-12-30 07:31 · M-92 ChatGPT v0.5: P1–P10 trec; scris 1.031 luate (32.731 cuv.), dictat 288 (8.243); M-91 Claude: 42 conv. / 2.944 human; cloud 3.703 sesiuni, 3.701 de rutine → posta/centru.md
 - 2026-12-30 09:45 · M-93 probele de 30 pe Birou (voce 1.001 cuv., scris 674); Claude v0.7: C1–C9 trec, 1.325 luate (43.527 cuv.) + 173 validare; N1–N5: 256 mesaje de canal cu text ale lui Adrian (15.069 cuv.) → posta/centru.md
+- 2026-12-30 13:25 · M-94: proba-claude-30 pe Birou (1.095 cuv., din v0.8); v0.8 R1–R8 / Q1–Q7 / C1c–C8c trec: ChatGPT 1.029 (31.185 cuv.), Claude 1.306 (38.814), canale 127 (4.593); D_FORMAT 2 / 33 / 0 → posta/centru.md

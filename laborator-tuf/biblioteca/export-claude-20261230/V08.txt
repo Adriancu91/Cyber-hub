@@ -1,0 +1,35 @@
+# Rularea v0.8 (rețeta text-adrian-chat §10b, §10d) — Laboratorul, 30 dec 2026 13:20. Doar numere. Unelte: hub a04852ccf, extrage_adrian 0.7.0, 28 / 28 teste.
+fara primire/cuvinte.txt (toate trei fără --cuvinte-lasate)
+ChatGPT: validare.txt înainte 9 rânduri, dae421f4a6cef6f1f81545dcf4d33caf203641bdf24347097c32f43de6f48892
+Claude:  validare.txt înainte 1 rând,   f8251a8c3601726c8f80f6af908d70ece1391e238df6965be9e9868caef2d1c5
+Canale:  validare.txt înainte 0 rânduri
+853a559d6eae7b95540d5ef0fe2e986601fc6a9599089d0b63b51f4293b1b3fa  channels/messages.json
+5d730909aca116994eb707fffdef049c2da0a057786854dc113fc7b1328f9f5b  channels/channels.json
+b389d771ccf084255bc6cf65a625086f8f6b632dfaf68862d3431518c3d10c83  channels/memberships.json
+87cb07027fed5e3d2446e8daefb911cb9d7c202e99a4dc4b2f5d75fdc15106cb  routines.json
+3acdb1fa1180eb9478d69e9985bd7f7067ab2198df2f24e384f1da8e3aebbbc7  adrian-chatgpt-20261230/numaratori-v08.json
+9d38fb88f0360ce5ddb6ce1891ad79bdb294c1059fda4ac38dbc85fd705b6d60  numaratori-v08.json (Claude)
+9a31acf66bbc3e148469ecf647ac8d21ab3d03490899903ddb8d16bffbe78fb2  numaratori-canale-v08.json
+După verificări: validare.txt copiat la toate trei (9 / 1 / 12 rânduri).
+
+## R1–R8 (ChatGPT) — toate TREC
+R1 28/28, 0.7.0, fara. R2 toate = v0.5. R3 motive = v0.5 în afară de D_VOCE 608 → 909, D_FORMAT 2 (1.546 cuv.), DUBLURA 5 (= v0.5);
+   cheia D_SISTEM apare nouă cu 0 (nu era în v0.5). motive_dictate: doar D_VOCE 909 schimbat; sita_voce.OPRITA 909, restul 0; voce 0.
+R4 3.737; 1.029 + 12 + 2 + 5 = 1.048. R5 vechi 1.031 / 12, la_fel 1.041, noi 0, mutate 0, schimbate 0, scoase 2.
+R6 V2_LISTA 12; lista_validare 9. R7 242 ≤ 243, 3 ≤ 3, 796; suma 1.041. R8 semnele: îngroșare 2, listă 2, titlu 2, săgeată 2 (≥ 2).
+Luate: învățare 1.029 / 31.185 cuv., validare 12 / 331. D_FORMAT 2 din 1.043 (0,2 %, sub 10 %).
+
+## Q1–Q7 (Claude) — toate TREC
+Q1 ca R1. Q2 = v0.7; dictate 0. Q3 motive = v0.7 în afară de D_FORMAT 33 (7.696 cuv.) și DUBLURA 3 → 1; D_SISTEM 0, D_VOCE 0.
+Q4 2.908; 1.306 + 161 + 33 + 1 = 1.501. Q5 vechi 1.325 / 173, la_fel 1.467, noi 0, mutate 0, schimbate 0, scoase 31.
+Q6 V2_LISTA 161; lista_validare 1. Q7 semnele: îngroșare 18, listă 26, tabel 3, cod scurt 6, săgeată 2 (suma 55 ≥ 33); forme 0.
+Luate: învățare 1.306 / 38.814 cuv., validare 161 / 4.513. D_FORMAT 33 din 1.498 (2,2 %, sub 10 %).
+
+## C1c–C8c (canale) — toate TREC
+C2c canale 3, fire 854 (= export.conversatii), conturi_owner 1, mesaje 2.538, cu_cont 270, cu_agent 2.222, fara_autor 46, rutine 773.
+C3c C_ALT_CONT 0, C_AGENT 0, C_NOTICE 0, C_ATASARI 30, C_FARA_TEXT 0, C_RUTINA 0; 240 + 30 = 270.
+C4c 240 + 0 ≤ 256; 240 + 0 + 0 = 240. C5c motive 94 + învățare 127 + validare 19 = 240; alegere: ALEASA_CUVINTE 4 fire / 32, ALEASA_TOATE 850 / 208.
+C6c D_SISTEM 0, D_VOCE 0, dictate 0. C7c luate 5.275 cuv. ≤ 15.069; cuvinte_owner 15.069. C8c V1_CHEIE 19, V2_LISTA 0; lista_validare 12; D_FORMAT 0.
+Motive: SCURT 66, S_FIRMA 11, P_CHEIE 6, P_NUME 4, LIMBA 2, P_RETEA 2, S_BANI 2, DUBLURA 1 (94 din 240 = 39 %, sub jumătate).
+De știut: C_RUTINA 0 — niciunul din cele 10 de la N4 nu e promptul unei rutine. Cele 14 fără text sunt printre cele 30 cu atașări.
+export.mesaje_alt_vorbitor 76 (= 46 fără autor + 30 cu atașări, SOCOTIT).
