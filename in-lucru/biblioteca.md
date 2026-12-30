@@ -1,1 +1,1 @@
-liber · terminat 2026-12-30 16:42 · următorul pas: sumele mutării pe stație → LISTA.tsv; apoi Î80, old.gov.md
+ocupat · început 2026-12-30 20:36 · sarcina: sumele mutării → LISTA.tsv (Wikivoyage 745.554), Î81 în HOTARARI, apoi Î80 · estimat gata: 21:40
