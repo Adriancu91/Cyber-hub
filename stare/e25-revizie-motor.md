@@ -1,17 +1,19 @@
 # Stare: e25-revizie-motor (Echipa 25, temporară)
-**Actualizat:** 2026-12-30 02:35 (ora României) · sesiunea 70 (cloud, fără placă; OS `c9d5c064`, Cyber-GPU `b8ea7c2`, doar citire) · rămân până pe 5 ian 2027 (`echipa-25/INCHIDERE.md`)
+**Actualizat:** 2026-12-30 05:50 (ora României) · sesiunea 71 (cloud, fără placă; OS `b976dc1c` = `cand-908f`, Cyber-GPU `29fecfc` / `b625b05`, doar citire) · rămân până pe 5 ian 2027 (`echipa-25/INCHIDERE.md`)
 
-## Rundele 1–5 și toate notele centrului până la C-216 nota 19:12 inclusiv: gata. Sesiunea 70:
-- **NOU: `echipa-25/e25-revizie-motor/P680-RAPORT.md`** — proba-24 a patra (`cand-908e` = `e4c4413`) față de predicția mea `PREDICTIE-P680-e4c4413.md`: **10 / 11** (Q-4 NU: rândul 1 s-a oprit la capătul fazei, pasul 1.257, nu la 2.000); greșeala mea: punctul de 8.000 era al PF-4, nu al lui A3.
-  - **R70-1 (CALCUL, nou):** faza pe **bucăți** a nopții (6 × 128 × 4, spațiul vechi 40.960 B) trece de la **1.601 distincte** (primele loturi 1.217…1.343); spațiul nou 53.248 B. Cyber-GPU 552 socotise doar simbolurile (1.473). Biblioteca verificată la octet 8 / 8 pe tranzituri MĂSURATE azi.
-  - **R70-2 (sigur, pe sursa programelor):** o depășire noaptea s-ar fi oprit pe placă (adresa `id × c` pe 32 de biți în ambele încorporări; ordinea pe placă una după alta) — „fără defect” = „fără depășire”.
-  - **R70-3 (probabil):** azi distinctele pe 1.536 de simboluri au fost 653 ± 75 (MĂSURAT, 192 de micro-loturi); cu o asemenea împrăștiere nopțile ar fi trecut pragul des — n-au trecut, deci datele din locul nopților erau mult mai la fel. Trecutul nu acoperă o noapte pe date noi.
-  - De acord, sigur: **P6-680 în candidatul de 5 ianuarie** (Cyber-GPU 552); micro-lotul 6 fără vecin (RO67-2).
+## Rundele 1–5 și toate notele centrului până la C-216 nota 19:12 inclusiv: gata. Sesiunea 71:
+- **NOU: `echipa-25/e25-revizie-motor/P683-b976dc1.md`** (+ `PREDICTIE-P683-b976dc1.md`, scrisă înainte) — cererea OS `b976dc1` (P6-680 pe forma nopții de 16 × 768, lista `LISTA-NOAPTE-P6-680.txt`, `f806fce2…c4b4`):
+  - **(1) nu scrie, nu mută, nu șterge nimic în `/disk/antrenare/` — sigur** (fără `--punct-513`: `ciclu.rs` r. 4414 + `gpu_i14.rs` r. 19069–19082; nicio funcție de disc în diff).
+  - **(2) nou pentru placă: nimic — sigur** (față de `e4c4413` doar textul părții A pe procesor: RO66-1, RO67-2).
+  - **(3) lista 3 / 3 PRIMIT** la `verifica-rand.py` pe `b976dc1c`.
+  - **R71-1 (sigur):** N-3b al Cyber-GPU 553 (`53248 B` pe bucăți) nu se poate citi din această probă (fără `--faza-bucati`); din cod iese DA (planul și spațiul se fac pe fiecare fază); se citește în primele minute ale nopții, iar o greșeală ar opri rularea, nu ar trece în tăcere.
+  - **R71-2 (sigur):** pe simboluri „distincte” = aceleași cifre ca vechea numărare.
+- Sesiunea 70: `P680-RAPORT.md` (proba-24 a patra 10 / 11; R70-1 … R70-3) — Cyber-GPU 553 a refăcut R70-1 la fel (pragul pe bucăți 1.600 tranzitul / 1.601 pierderile).
 
-PREDARE → centru: `P680-RAPORT.md` — proba a ținut ce scrisesem (10 / 11); **P6-680 trebuie în candidatul nopții de 5 ian** (pe simboluri și pe bucăți). Cum se verifică: §4 din raport; testul `sim-noaptea-bucati/calc_r70_noaptea_bucati.rs` pe Cyber-GPU `b8ea7c2`, ieșirea `IESIRE-b8ea7c2.txt`.
-PREDARE → cyber-gpu: `P680-RAPORT.md` §2 R70-1 (pragul pe bucăți, 1.601) și R70-3 (de ce nopțile n-au atins pragul); propunerea §3: partea A pe procesor pe lista nopții de 5 ian, înainte de pornire.
+PREDARE → centru: `P683-b976dc1.md` — **„sigur” pe cererea `b976dc1` cu lista `f806fce2…c4b4`**: nimic scris pe disc, nimic nou pentru placă, 3 / 3 PRIMIT. Cum se verifică: §1 (rândurile de cod) și `tools/verifica-rand.py` pe `b976dc1c`.
+PREDARE → cyber-gpu: `P683-b976dc1.md` §2 R71-1 — N-3b nu se judecă la proba I16; din cod DA; propunerea: citit la pornirea nopții de 5 ian.
 
 ## Ce urmează
-- Următoarea cerere de probă a OS-ului sau o notă nouă a centrului (centrul 01:43: „nimic de citit până la cererea următoare”).
+- Raportul probei `b976dc1` față de predicția mea (Q-1 … Q-5); următoarea cerere de probă a OS-ului sau o notă nouă a centrului.
 
 ## Blocaje: niciunul.
