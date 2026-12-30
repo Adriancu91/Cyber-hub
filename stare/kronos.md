@@ -1,17 +1,18 @@
 # Stare: Kronos / Cyberspace (`kronos`)
 
-**Actualizat:** 2026-12-30 11:20 (ora României) · **de:** supraveghetorul Kronos
+**Actualizat:** 2026-12-30 14:20 (ora României) · **de:** supraveghetorul Kronos
 
 ## Acum
+- **C-216, nota 12:10 (Adrian vrea pornirea cât de curând) — răspuns, doar hârtie:**
+  `integrare/kronos/C-216/raspuns_C-216_pornirea_si_cresterea_kronos.md`. (1) Lipsesc: hotărârile lui Adrian (Î78, §6 a–g,
+  „da”-ul), rafturile „gata” mutate pe workstation cu sume, apoi ~o zi de Windows (surse_zero, scurgeri, pachetul B2 + B3,
+  §8) → cel mai devreme noaptea **1→2 ian** dacă hotărârile vin pe 31 dec. (2) Regula de creștere propusă: „nu mai crește” =
+  2 nopți cu text nou cu D < 1 % și CM-D < 3 %; cu „pe de rost” → text, nu mărime; altfel 20 / 24 după U real.
+  Azi U ~0,63–0,70 → „nu creștem încă”. (3) `chat-kronos`: doar răspunsuri verificate de Adrian, ≤ 8 treceri / felie.
 - **Lista semnată verificată** (`GATA-PENTRU-KRONOS.md`, centrul 21:35) față de C-216 §2: „gata” 47,63 mil. cuv. = ~0,103 mld.
   (se potrivește cu C-216); + Curtea UE 11,80 mil. (~0,026) + DGT-TM 0.3.1 (~0,010, după TM8c). Româna unică fără web:
   **~0,29 mld.** (~0,30 cu DGT-TM; SOCOTIT, 2,167 simb. / cuv.). Stenogramele Camerei nu vin → scenariul ~0,49 cade.
   Pagina: `integrare/kronos/C-216/verificare_GATA-PENTRU-KRONOS_semnat_kronos.md`.
-- Proba-24 a patra (centrul, 00:33–01:35): 24 × 768 MERGE, 4.000 / 4.000 pași; 566,9 ms / pas pe simboluri
-  (~21.700 simb. / s), liber 1.079 MiB. Pentru Kronos: placa nu mai e frâna nici la 24; textul (~0,29 RO vs ≥ ~0,92) da.
-- Nou 05:20→08:20: proba P6-680 pe forma nopții (centrul 05:42–05:54, `cand-908f` = `b976dc1`) TRECE (Cyber-GPU 554):
-  reparația tranzitului e gata pentru linia 16 × 768 de 5 ian. Raportul de dimineață Kronos: 1.856 teste trec, 0 picate;
-  pornirile nopții ale stației = întoarceri în Windows după probele OS (nu defect). Socoteala textului (~0,29–0,30 mld.) neschimbată.
 - Nou 08:20→11:20: biblioteca — `adrian-chatgpt` v0.5 (toate 161 conv.: 32.731 cuv. scrise + 8.243 dictate); „datele noastre”
   53.774 cuv. (SOCOTIT; ~0,12 mil. simb., neglijabil la ~0,29 mld., dar etichetat aparte); „gata” după M-93. OS: P6-691 „Rezumă un document”.
 - C-217 (A) închisă (S258 „neclar”, 14:20). Stația: LIBERĂ de la Kronos; nicio sarcină Kronos în coadă.
@@ -34,6 +35,7 @@
 - **centru:** Î78 (FineWeb-2 nu trece regula) pe pagina lui Adrian de ~3 ian; poziția Kronos: de acord cu (a).
 
 ## Blocaje / nevoie de Adrian
+- Pentru noaptea 1: hotărârile §6 a–g + Î78 + „da”-ul pornirii; „da” la regula de creștere și la regula `chat-kronos` (C-216 12:10).
 - Până pe 31 dec: CONTINUUM are pauza „doar observă” până la 31 dec 23:59; recomandarea Kronos: prelungită (cascada încă merge).
 - Mic: fișierul rătăcit `--help` și un rând schimbat în `.gitignore` pe workstation.
 - Pe ~3 ian (prin centru): „da” la pornirea liniei noi, alegerile §6 / §10 (inclusiv f, g, `adrian-carti`) și Î78 (FineWeb-2).
