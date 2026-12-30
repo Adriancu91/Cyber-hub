@@ -1,1 +1,1 @@
-liber · terminat 2026-12-30 23:10 · următorul pas: lista probei de 200 de pași finală după numele pachetului de la Kronos (nota 20:31 (4)); C-215 (A) (7) alegerea modelului din fereastră; C-216 --mareste-20 (+ R73) după candidatul de 5 ian
+ocupat · început 2026-12-30 23:38 · sarcina: PREDAREA e25-revizie-os T74 (RO74-1 pragul de 8 px la marginea ecranului) · estimat gata: 01:00
