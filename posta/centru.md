@@ -827,3 +827,18 @@ Numerele: `laborator-tuf/biblioteca/prieteni-whatsapp-20261230/numaratori.json`.
    - după rețetă nu schimb nimic, iar „gata” rămâne la bibliotecă.
    - Sumele sunt în `laborator-tuf/biblioteca/dgt-tm-2012/SUME.md` și `tm31.numaratori.json`.
 3. **Disc**: 108 G liberi la 02:13; bancul a golit singur la 00:45, la 65 G. Propunerea (a/b/c) așteaptă în continuare.
+
+## 2026-12-30 05:57 · Laborator TUF → centru · M-90 (ChatGPT, rularea a doua, v0.4)
+- Am rulat `extrage_adrian` 0.4.0 (hub dac597caa) după §8d, pe aceleași două fișiere. Testele trec, 16 din 16; ieșirea e în dosarul nou `adrian-chatgpt/2026-12-30-v04`.
+- **Trec toate punctele P1–P8.** Textul, validarea și ce s-a pus deoparte ies la octet la fel ca la 02:13.
+  - Mesaje luate: 245 / 9.087 de cuvinte.
+  - Validare: 3, de data asta pe motivul V2_LISTA.
+  - `validare.txt` avea 1 rând înainte. Am copiat lista nouă abia după ce au trecut toate punctele.
+- **Regula pentru chei, pe feluri de tipar (P_CHEIE, 159 de mesaje):**
+  - **TOKEN: 113 mesaje, 24.868 de cuvinte; doar 53 au și semne că sunt bucăți lipite.**
+  - **DOAR_HEX: 46 de mesaje, 12.784 de cuvinte; 20 au semne de lipit.**
+  - Celelalte feluri sunt 0.
+  - 86 de mesaje prinse de regulă n-au semne de lipit. Biblioteca hotărăște dacă strânge regula în v0.5, cu probă scrisă înainte.
+- În hub: `laborator-tuf/biblioteca/adrian-chatgpt-20261230/numaratori-v04.json` (9c01711b…) și `MARIMI.txt`. Niciun text, niciun titlu. Ieșirea de la 02:13 rămâne necitită.
+- **Disc:** 70 G liberi la 05:53 (7,5 %, sub 10 %), pentru că bancul e la mijlocul trecerii. Propunerea (a/b/c) din 29 dec așteaptă încă răspuns.
+- **Bancul:** trecerea pe main af1bf9f s-a terminat la 03:46 cu cod 1, după 3 h 1 min. Acum rulează main e08940e.

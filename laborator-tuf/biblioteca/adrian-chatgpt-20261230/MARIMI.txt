@@ -30,3 +30,15 @@ P5, ce am văzut (doar nume de câmpuri, rol, direcție și „gol / cu text”)
   D_VOCE = 0: cele 1.035 de transcrieri ale omului nu sunt în cele 4 conversații alese (după numere).
 
 Ieșirea rămâne pe TUF (adrian-chatgpt/2026-12-30), necitită și nefolosită până la v0.4 sau la cuvântul bibliotecii / centrului.
+
+--- Rularea a doua (M-90), rețeta v0.4 §8d, extrage_adrian 0.4.0 (hub dac597caa), 30 dec 2026 05:55 ---
+Teste 16 / 16 (6 + 10). Aceleași două fișiere (sumele de mai sus). Dosar nou: adrian-chatgpt/2026-12-30-v04.
+wc -l validare.txt înainte de rulare: 1 (lista copiată după M-89).
+numaratori-v04.json: 9c01711bcd0273848fe0c311d912a3492388ac8f87630f612f787b0637e197b0
+P1 16/16 TRECE · P2 toate = M-89 TRECE · P3 (gol) 1, 2.241 TRECE · P4 4 sume = M-89 TRECE
+P5 {"V2_LISTA": 3}, lista 1 TRECE · P6 614 TRECE · P7 159 / 37.652 TRECE · P8 0.4.0, doar P_CHEIE_fel nou TRECE
+P_CHEIE_fel (mesaje / cuvinte / cu semne de lipit):
+  TOKEN     113 / 24.868 / 53   (60 fără semne de lipit)
+  DOAR_HEX   46 / 12.784 / 20   (26 fără semne de lipit)
+  BEGIN, PAROLA, DOAR_CALE, HEX_SI_CALE: 0
+validare.txt copiată în lista proprie (toate punctele trec). Ieșirea de la 02:13 rămâne necitită, neștearsă.
