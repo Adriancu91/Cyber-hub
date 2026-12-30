@@ -8715,6 +8715,69 @@ pub fn among(vm: &mut Vm, _t: Value, args: &[Value], _n: Option<ObjId>) -> Res<V
     Ok(Value::Obj(vm.new_array(out)))
 }
 
+/// `lazy(target, names, run, only)` of the prelude (part 320): for each name of the array `names` (and of the Set `only`, if given), an accessor of `target`
+/// (not enumerable, configurable) whose getter calls `run()` and then gives `target[name]`, and whose setter calls
+/// `run()` and then does `target[name] = v` (strictly): what the prelude's `lazy` made with two closures and
+/// `Object.defineProperty` for every name. Both are functions of the engine, `get` (0) and `set` (1), holding
+/// `[run, target, name]`.
+pub fn lazy_names(vm: &mut Vm, _t: Value, args: &[Value], _n: Option<ObjId>) -> Res<Value> {
+    let (Some(Value::Obj(target)), Some(Value::Obj(list)), Some(run)) = (args.first(), args.get(1), args.get(2)) else {
+        return vm.type_error("lazy(target, names, run)");
+    };
+    if !vm.is_callable(run) {
+        return vm.not_a_function(run);
+    }
+    let (target, run) = (*target, run.clone());
+    let names: Vec<Value> = match &vm.obj(*list).kind {
+        Kind::Array(v) => v.clone(),
+        _ => Vec::new(),
+    };
+    // `only`: a Set; the names that are not in it are left out (a worker's global object, part 320).
+    let only = args.get(3).filter(|v| matches!(v, Value::Obj(_))).cloned();
+    let (gn, sn) = (vm.atom("get"), vm.atom("set"));
+    for k in names {
+        let Value::Str(name) = k else { continue };
+        if let Some(set) = &only {
+            if !crate::collections::set_has(vm, set.clone(), &[Value::Str(name.clone())], None)?.truthy() {
+                continue;
+            }
+        }
+        let held = Value::Obj(vm.new_array(alloc::vec![run.clone(), Value::Obj(target), Value::Str(name.clone())]));
+        let (g, s) = (vm.make_native_named(gn.clone(), 0, lazy_get, false), vm.make_native_named(sn.clone(), 1, lazy_set, false));
+        for f in [g, s] {
+            if let Some(Object { kind: Kind::Native { data, .. }, .. }) = vm.obj_mut(f) {
+                *data = held.clone();
+            }
+        }
+        let d = Desc { get: Some(Some(g)), set: Some(Some(s)), enumerable: Some(false), configurable: Some(true), ..Desc::default() };
+        vm.define_or_throw(target, PropKey::Str(name), d)?;
+    }
+    Ok(Value::Undefined)
+}
+
+/// What a getter or setter of `lazy_names` holds: (run, target, name).
+fn lazy_held(vm: &Vm) -> Option<(Value, ObjId, PropKey)> {
+    let Some(Kind::Native { data: Value::Obj(h), .. }) = vm.current_native.map(|f| &vm.obj(f).kind) else { return None };
+    let Kind::Array(v) = &vm.obj(*h).kind else { return None };
+    match v.as_slice() {
+        [run, Value::Obj(t), Value::Str(k)] => Some((run.clone(), *t, PropKey::Str(k.clone()))),
+        _ => None,
+    }
+}
+
+fn lazy_get(vm: &mut Vm, _t: Value, _a: &[Value], _n: Option<ObjId>) -> Res<Value> {
+    let Some((run, target, k)) = lazy_held(vm) else { return Ok(Value::Undefined) };
+    vm.call(&run, Value::Undefined, &[])?;
+    vm.get(target, &k)
+}
+
+fn lazy_set(vm: &mut Vm, _t: Value, a: &[Value], _n: Option<ObjId>) -> Res<Value> {
+    let Some((run, target, k)) = lazy_held(vm) else { return Ok(Value::Undefined) };
+    vm.call(&run, Value::Undefined, &[])?;
+    vm.put(&Value::Obj(target), k, a.first().cloned().unwrap_or(Value::Undefined), true)?;
+    Ok(Value::Undefined)
+}
+
 /// `collectSoon()` of the prelude: the collector runs as soon as it can.
 pub fn collect_soon(vm: &mut Vm, _t: Value, _a: &[Value], _n: Option<ObjId>) -> Res<Value> {
     vm.allocs_since_gc = usize::MAX / 2;
