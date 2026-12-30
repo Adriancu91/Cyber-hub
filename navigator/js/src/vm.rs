@@ -402,6 +402,8 @@ pub struct Vm {
     own_code: Vec<(&'static str, Rc<Code>)>,
     /// Names written in the engine's code, by their address (`static_atom`, part 305).
     static_atoms: Vec<Option<((usize, usize), JsStr)>>,
+    /// Where `RegExp.prototype` held `flags`, the eight flag getters and `exec` the last time they were looked for (part 313).
+    pub flag_places: [core::cell::Cell<u32>; 10],
     /// Annex B.3.6: the objects with an [[IsHTMLDDA]] slot (falsy, typeof "undefined", == null): `document.all` of every
     /// page, and the one of the test262 host.
     pub htmldda: Vec<ObjId>,
@@ -583,6 +585,7 @@ impl Vm {
             pieces: Vec::new(),
             own_code: Vec::new(),
             static_atoms: Vec::new(),
+            flag_places: Default::default(),
             htmldda: Vec::new(),
             host_objects: BTreeMap::new(),
             jobs: alloc::collections::VecDeque::new(),
