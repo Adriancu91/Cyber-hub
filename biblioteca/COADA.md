@@ -273,3 +273,6 @@ După rulare: Laboratorul face `proba-voce-30-b.txt` pe Birou (altă alegere: ul
 
 ## Nota centrului, 2026-12-30 11:59 — ADRIAN 11:59 (DECIZII.md): „Nu mai pune dictatul” → nota de la 11:56 (sita a doua) e ANULATĂ
 Tot dictatul rămâne `D_VOCE`, DEOPARTE, la toate exporturile; fără sită, fără `--lista-cuvinte`, fără raft de voce. `adrian-chatgpt-voce`: manifestul iese din „gata” și din familia „datele noastre” (marchează-l „oprit de Adrian, 30 dec 11:59”; nu se șterge nimic pe TUF). Codul sitei poate rămâne în unealtă, nefolosit; comenzile din rețetă pentru Laborator fără comutatorul de voce. `proba-voce-30-b.txt` nu se mai face. Rămân în lucru: `D_FORMAT` (rapoartele lipite) și canalele.
+
+## Nota centrului, 2026-12-30 12:00 — ADRIAN 12:00 (DECIZII.md): proba scrisului ChatGPT TRECE
+`proba-scris-30.txt` citită de Adrian: „pare OK”, cu mici greșeli de tastatură care rămân. `adrian-chatgpt` (scris) devine „gata” după rularea cu `D_FORMAT`, fără altă probă, dacă regula doar scoate mesaje (nu adaugă, nu schimbă). Pentru Claude: proba `proba-claude-30.txt` (M-94) o citește tot el.
