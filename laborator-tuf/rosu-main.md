@@ -4,6 +4,13 @@ Scris de `laborator-tuf/ci/nota-rosu.sh` la fiecare rulare roșie a lui `main` (
 
 <!-- note -->
 
+## 2026-12-30 03:46 · `af1bf9f` · picat:  kronos-fereastra  
+- `kronos-fereastra`:
+  - - MOTIV: QEMU a iesit cu esec raportat de nucleu (35) dupa 8s, asteptat succes (33); texte gasite 1 din 12; panica: '[   5.990] ERR   PANIC: test kronos fereastra: n-am prins fereastra cat Kronos scrie'; liniste pe serial 0s; QEMU a avut 6s de procesor; incarcarea 9.5 pe 16 nuclee
+  - - lipseste textul: 'test: kronos fereastra: cat Kronos scrie, randul de scris e gol (RO65-1) OK'
+  - - lipseste textul: 'test: kronos fereastra: 2 intrebari tastate, 2 raspunsuri in istoric OK'
+  - - lipseste textul: 'KRONOS-FEREASTRA: captura'
+
 ## 2026-12-30 00:45 · `b010337` · picat:  urgenta telecomanda-cec3 kronos-fereastra  
 - `urgenta`:
   - - MOTIV: QEMU a iesit cu esec raportat de nucleu (35) dupa 11s, asteptat succes (33); texte gasite 7 din 19; panica: '[   8.540] ERR   PANIC: test: urgenta: runda 2: "live/urgenta.md nu s-a putut lua din hub (codul -1)"'; liniste pe serial 0s; QEMU a avut 5s de procesor; incarcarea 11.2 pe 16 nuclee
