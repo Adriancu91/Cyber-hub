@@ -32,6 +32,7 @@
 | `proba_imperechere.py`, `proba_patrat.py` | împerecherea cap la cap, cu pagina aprinsă doar aici; pătratul citit de un cititor străin |
 | `src/capturi.rs`, `src/bin/capturi.rs`, `proba_t1f.py` | proba T1-f: capturile adevărate ale OS-ului (`rezultate/2026-12-28-infatisare/`), mișcate de program: prin codor și în pagină (`--scena kronos:DIR`, `intuneric:DIR`, `lumina:DIR`) |
 | `proba_t1g.py` | proba T1-g: pagina cu OS-ul adevărat, pornit în QEMU (`--os` = un `cyber-universe` construit cu `tools/build.sh`) |
+| `proba_t3b.py` | proba T3-b: telefonul imitat, cu același OS adevărat în QEMU (`--minute 11` = fila cu adevărat ascunsă) |
 | `proba_t1.py` | proba T1, partea paginii: reluarea, potrivirea la ecran, clicul la pixel |
 
 **Cum se rulează** (cere `cargo`, `node`, Python cu `playwright` și Chromium):
@@ -55,6 +56,8 @@ python3 proba_t2e.py                                             # ~4 minute; --
 python3 proba_cod.py                                             # câteva secunde
 python3 proba_t1f.py                                             # ~1 minut; cere și pillow; --dinainte <pagina>, --poze <dosar>
 python3 proba_t1g.py --os DIR                                    # ~3 minute; cere și QEMU, OVMF, mtools; --doar "o3 o7", --poze <dosar>
+python3 proba_t3b.py --os DIR                                    # ~2 minute; la fel; --doar "f3 f8"
+xvfb-run -a python3 proba_t3b.py --os DIR --minute 11            # ~12 minute
 pip install zxing-cpp numpy pillow && python3 proba_patrat.py    # câteva secunde; și proba dinainte îl cere
 ./target/release/ab                                              # ~30 de secunde, cu calculatorul liber
 xvfb-run -a -s "-screen 0 1280x1024x24" python3 proba_t5.py     # ~2 minute; cere Xvfb și Chromium-ul întreg
@@ -556,3 +559,32 @@ Predicțiile: `../predictii/T1f.md`. Prima dată pe pixeli adevărați ai OS-ulu
 **Greșeli ale probei, găsite la primele rulări:** la O3 literele românești nu plecau (Playwright nu apasă nicio tastă pentru ele; acum pleacă taste ca de la o tastatură română); la O4 tastele mergeau la butonul „Verifică”, apăsat înainte; la O7 căutam greșit bara „a rămas la rând”, iar fișierul de 32 MB nu încăpea pe stick (OS-ul l-a refuzat corect, pagina a spus de ce).
 **Mic, nereparat:** două fișiere alese deodată pot pleca în altă ordine decât cea din listă (pleacă întâi cel citit mai repede de navigator). De îndreptat la următoarea schimbare a paginii.
 **Neprobat aici:** Firefox, telefonul, viteza adevărată (KVM, workstation), cele 10 minute adevărate cu acest OS, controlul refuzat cât lucrează lista.
+
+## T3-b, telefonul cu OS-ul adevărat (30 dec 2026) — SIMULARE în cloud, cu OS-ul în QEMU
+`cyber-universe`, `main` la `48e9b5b` (cu reparația T1-g, P6-693), QEMU fără KVM pe 2 procesoare virtuale, 1280 × 800; telefonul imitat de Chromium (390 × 844, doar degete). **Nu e un telefon adevărat și nu ține locul probei Laboratorului.** Predicțiile: `../predictii/T3b.md`. F1–F11 și F13: două rulări întregi cu pagina care se predă (12:54 și 14:10).
+
+| Nr. | Ce | Cifra | Verdict |
+|---|---|---|---|
+| F1 | legarea, „Verifică” | `CEC3`, niciun „REFUZAT”, copia identică | DA |
+| F2 | controlul cu parola de pe ecran, cu degetul | „conectat, cu control” | DA |
+| F3 | editorul deschis din căutare, două rânduri scrise cu tastatura telefonului (ă â î ș ț, un cuvânt corectat, unul șters), citite înapoi cu Ctrl + A, Ctrl + C | textul întreg | DA |
+| F4 | mărit × 4, plimbat, atins „×”-ul ferestrei | nimic schimbat în OS; fereastra se închide | DA |
+| F5 | ținut apăsat = meniu de clic dreapta | meniul nu există: OS-ul nu dă programelor clicul dreapta; pagina o spune | **NU**, predicție greșită |
+| F6 | fereastra trasă de titlu | abatere 0,5 puncte din 4 | DA |
+| F7 | două degete împreună | pagina spune că OS-ul nu știe rotița; controlul rămâne | DA |
+| F8 | Kronos (model mic de probă, cuvinte fără înțeles): întrebarea scrisă de pe telefon | bula crește, 7–8 imagini diferite; copia identică | DA |
+| F9 | „Încape” apăsat o dată; culcat; „Tot ecranul” | literele Kronos de la 6 la 14 pixeli; culcat 624 × 390; pe tot ecranul doar imaginea și „✕” | DA |
+| F10 | oprirea și repornirea | cer 4 cifre; cu cod greșit nu pleacă nimic | DA |
+| F11 | `auto/teste.txt` apare pe stick cât am controlul | luat în 0,3–0,6 s, cu motivul; „Cere control”: refuzat, cu motivul, fără câmp de parolă; privitul merge | DA |
+| F12 | 11 minute adevărate în spatele altei file | închisă de pagină la 601 s; legată singură, fără control; „a stat ascunsă 11 min” | DA |
+| F13 | de la atingere la imagine | mediana 86–87 ms, p95 122–141 (procesor emulat) | DA |
+| F14 | `proba_t1g.py` pe `main` de acum, cu pagina nouă | O1–O11 trec din prima; 12,0 cadre / s; reluare în 5,0 s | DA |
+| F15 | tastatura deschisă, o atingere pe „Comenzi” | pagina dinainte: pierdută, în picioare și culcat; acum din prima | DA, după reparație |
+| F16 | cinci fișiere alese deodată | pagina dinainte: în ordine 0 din 10; acum 10 din 10 | DA, după reparație |
+| V | probele vecine: decodorul, T0-d (`--scurt`), T1, T1-b – T1-f, T2 (amândouă), T2-b, T2-c, T2-e, T2-f, T3, T4, T5, T5-b, T6 | trec, în afară de două cifre: C11 rămâne NU (6,4 cadre / s), știut; la T6, G7 „9–10,5 cadre / s cât lucrează placa” stă la limită pe mașina de azi | DA, cu G7 de mai jos |
+
+**Greșeala găsită:** cu tastatura telefonului deschisă bara de jos are trei butoane. Apăsarea pe „Comenzi” închidea tastatura, bara se umplea la loc cu cinci butoane sub deget, iar ridicarea cădea pe alt buton: nu se întâmpla nimic și omul trebuia să mai atingă o dată. N-o prindea proba T3, pentru că nu trecea niciodată de la tastatură direct la „Comenzi”; acum are partea `bar`.
+**Ce n-a ieșit din prima (în probă):** căutarea „kronos” deschide unealta de consolă, nu fereastra („vorbeste” o deschide); un avertisment al navigatorului venea din citirea imaginii de către probă; „privitul merge” se uita la un ecran nemișcat (acum cineva apasă taste la tastatura OS-ului).
+**G7, cinstit:** o rulare întreagă a dat 8,9 cadre / s (sub 9), alta 9,2. Am pus pagina dinainte și pe cea nouă alternativ, de 13 ori fiecare: sub prag veche de 3 ori, nouă de 2. Deci nu vine din schimbare: „antrenarea” de probă e tulburată de procesorul împărțit al mașinii din cloud și regula coboară la treapta de 5 cadre. Pragul nu l-am mutat. Tot acolo proba citea antetul și în pauza de o clipă în care se măsoară antrenarea; acum așteaptă vorba „placa lucrează”.
+**De spus sesiunii OS, fără grabă:** căutarea „kronos” din bară pornește cu Enter programul de consolă, care iese pe loc cu codul 2, nu „Vorbeste cu Kronos”; de pe telefon pare că nu se întâmplă nimic.
+**Neprobat aici:** iPhone-ul (Safari), degetele și tastatura adevărate, Firefox, viteza adevărată, un model Kronos adevărat.

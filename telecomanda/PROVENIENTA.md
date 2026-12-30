@@ -37,3 +37,4 @@ Tot codul din `telecomanda/` e scris de la zero de sesiunea `telecomanda`. Făr�
 | Pătratul de scanat (`imperechere/src/qr.rs`) | ISO/IEC 18004, scris de la zero după standard (mărimile 1–9, nivelul M); corecția Reed–Solomon: matematică de manual |
 | Citirea pătratului în probă | un pachet Python străin, instalat doar pentru `proba_patrat.py`; nu face parte din proiect |
 | Proba cu OS-ul din QEMU (T1-g) | poza ecranului: formatul PPM al monitorului QEMU (netpbm, descriere publică); cifrele parolei: litera OS-ului nostru (`kernel/src/gfx/font.rs`), citită la rulare; QEMU și OVMF, instalate doar pentru probă |
+| Proba telefonului cu OS-ul din QEMU (T3-b) | la fel ca T1-g; culoarea butonului „×”: codul OS-ului nostru (`kernel/src/ui/server.rs`); modelul mic de probă: al OS-ului (`tests/kronos/`), citit la rulare, nu e copiat aici |

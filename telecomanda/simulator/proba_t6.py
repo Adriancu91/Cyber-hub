@@ -92,6 +92,11 @@ def works(browser, pictures):
     began = waits(page, "lucreaza", 5)
     slow, part = rate(page, 15)
     click = clicks(page, 24)
+    # In the short pauses in which the training is measured the header has other words: it may take a moment.
+    said = "document.getElementById('cifre').textContent.indexOf('placa lucrează, cel mult') >= 0"
+    end = time.time() + 5
+    while not page.evaluate(said) and time.time() < end:
+        time.sleep(0.05)
     header = page.inner_text("#cifre")
     if pictures:
         page.screenshot(path=os.path.join(pictures, "lucreaza.png"))

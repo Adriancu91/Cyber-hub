@@ -1,1 +1,1 @@
-ocupat · început 2026-12-30 12:36 · reînnoit 2026-12-30 13:07 · sarcina: T3-b, telefonul (emulat) cu OS-ul adevărat în QEMU · estimat gata: 14:15
+liber · terminat 2026-12-30 14:12 · următorul pas: aștept proba Laboratorului (`telecomanda/predare/T3b-laborator-tuf.md`) și ferestrele pentru PROBA-T6.md
