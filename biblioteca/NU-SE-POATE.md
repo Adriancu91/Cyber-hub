@@ -17,6 +17,8 @@ pagina scrisă în `examene/*/SURSE.md`.
 ## Licență care nu lasă folosirea, sau nelimpede
 | sursa | de ce nu | unde e scris |
 |---|---|---|
+| ***Revista de Studii Financiare*** (`revista.isfin.ro`) | licență amestecată: „Drepturile de proprietate intelectuală aparțin integral autorilor” și licența CC o alege autorul, dar subsolul pune CC BY 4.0 pe tot (citit 31 dec) | `rafturi/reviste-ro.md` §5, Î91 |
+| ***Medicamentul Veterinar*** (`veterinarypharmacon.com`) | licență amestecată: „CC BY 2.0 Generic” pe pagina revistei, dar „© 2026. Toate drepturile rezervate.” în subsolul aceluiași site (citit 31 dec) | `rafturi/reviste-ro.md` §5, Î91 |
 | **Definițiile de pe dexonline** | definițiile sunt copiate „ad litteram” din dicționare cu autori; proiectul spune că a ales dicționare făcute cu bani publici și că pentru unele a primit voie de la autori — **nu e o licență liberă scrisă pentru fiecare definiție**; datele „în cea mai mare parte” sub GNU GPL (licență de program, nu pe lista noastră pentru text) | citit: `blog.dexonline.ro/?p=838` (articolul din 2020 despre istoria proiectului); pagina de licență de azi n-am găsit-o — dacă centrul vrea, se recitește |
 | **Wikționarul în română** (`rowiktionary`), toată sursa | 81 % din intrări scriu la referințe „DEX '98 via dexonline” (definiții dintr-un dicționar cu drepturi; hotărârea centrului 24 dec 18:01); pe celelalte, **proba Î4: 14 din 30 de intrări fără DEX au definiții identice, cuvânt cu cuvânt, cu dicționarul mare** (pragul: 3) | proba mea, 24 dec 18:43 (`rafturi/wikimedia-ro-mic.md` §4); înlocuitor de căutat: dicționare vechi cu autori morți de peste 70 de ani |
 | **JRC-Acquis** (actele UE 1958–2006, v3.0; în română 6.573 de texte + colecția „ro-19211”, ~40 mil. cuvinte SCRIS DE SURSĂ) | licență amestecată pe aceeași pagină: cesiunea „for all kinds of use” după 2011, dar și condiții vechi „non-commercial dissemination” și „research partners for non-commercial use”; unele traduceri doar provizorii; textele lăsate în engleză scoase cu un program, fără verificare de mână. **Hotărârea centrului (Î55 (2), 27 dec 07:06): nu.** Ce pierdem: acquis-ul de dinainte de 2004 (actele din 2004–2011 le avem din DGT-Acquis) | `rafturi/legi.md` §10 (pagina JRC citită 26 dec) |
@@ -50,6 +52,7 @@ pagina scrisă în `examene/*/SURSE.md`.
 ## Nu se pot aduna (deocamdată)
 | sursa | de ce | unde e scris |
 |---|---|---|
+| ***Polis: Revista de Științe Politice*** (`revistapolis.ro`, CC BY 4.0 scrisă pe prima pagină) | documentele site-ului dau o pagină „verifică dacă ești robot” (31 dec); nu o ocolim | `rafturi/reviste-ro.md` §5, Î91 |
 | ***forall x: Calgary*** (Open Logic Project, CC BY 4.0) | `robots.txt` (citit 25 dec) oprește pe nume un robot de antrenare AI; regula R-AI: citit ca „nu pentru antrenare” (Î34 a, mers pe recomandare 25 dec 16:58) | `rafturi/rationament-fapte.md`; `HOTARARI.md` |
 | 3 cărți Gutenberg puse pe site după 2022 (Jevons, *The Principles of Science*; Markun; Swinburne) | textul e vechi, dar transcrierea e după tăietura din 31 dec 2022 (poate trecută printr-un program de citit literele) (Î36 c) | `retete/gutenberg-en/RETETA-RATIUNE.md` |
 | 3 culegeri de ghicitori (Pearson 63884 și 67886; Stearns 53847), 152.681 de cuvinte | unele ghicitori au alți autori, fără anii lor: regula celor 70 de ani nu se poate verifica pe fiecare (Î36 d) | idem |

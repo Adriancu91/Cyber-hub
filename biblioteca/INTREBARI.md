@@ -1157,3 +1157,23 @@ Am citit pagina de titlu și primele capitole din *Facerea* și *Matei*: text cu
 CC BY 3.0 (pagina de republicare și subsolul `ro.globalvoices.org`, citite 30 dec; fotografiile altora afară), `robots.txt`
 cu `Crawl-delay: 10`. Dar e **mic** (~350 de articole până în 2022, ~0,3 mil. de cuvinte, SOCOTIT din harta site-ului) și
 sunt **traduceri ale voluntarilor** din engleză (cum se traduce, nescris). Recomand: **doar catalogat**, fără rețetă acum.
+
+## Î91 (aprobare, punctele 1, 2, 3, 4 și 8) — revistele românești CC BY: licența pusă de site pe arhiva veche (catalog 9.21, 9.22)
+Fișa: `rafturi/reviste-ro.md` (31 dec, licențele recitite de mine, revistă cu revistă; nicio rețetă, nicio aducere).
+Pe scurt: **licența stă pe pagina articolului, pusă de programul site-ului, și la articole din 1990–2005** (CC BY 4.0, o
+licență din 2013); **în PDF-uri nu scrie nimic** (0 / 30). Diferența care contează: cine ține drepturile.
+1. **Buletinul AȘM – Științe Medicale:** drepturile sunt **ale revistei** („Copyright (c) <anul> Bulletin…” pe fiecare
+   articol, DOAJ „author_retains: false”), deci ea poate licenția și arhiva. Propun: articolele **2005–2022**, doar română
+   (după litere; 2 / 18 la probă erau în rusă), raft separat „medicină (articole)” cu anul pe fiecare text, în niciun set
+   până hotărăște Adrian; proba de 30 cu `DELICAT` (nume de pacienți, doze): trebuie 0 nume. Recomand **da la rețetă**.
+2. ***Studii de istorie a filosofiei românești*** (D02): politica scrie „versiunea online … CC-BY”, fără an; DOAJ: 2020.
+   (a) volumele 2015–2022 (82 de PDF-uri) sau (b) 2020–2022 (39). Recomand **(b)** (regula din 30 dec 19:26 (4)).
+3. ***Sociologie Românească*:** site-ul spune și „Authors retain copyright”, și „All content … CC BY 4.0”; DOAJ spune
+   „author_retains: false” și „oa_start 1990”. 1990–2003 sunt scanări fără text; din 2019 cele mai multe sunt în engleză.
+   (a) românești 2004–2022 (licența dată de revistă pe toată arhiva); (b) doar 2020–2022 (de la intrarea în DOAJ);
+   (c) doar catalogată. Recomand **(b)**: puțin, dar limpede.
+4. **Tăietura de dată:** la toate, doar articolele publicate **până la 31 dec 2022** (ca Î10, Î17, Î28). De acord?
+5. *Polis* (pagină „ești robot?” la documente), *Revista de Studii Financiare* și *Medicamentul Veterinar* (licență
+   amestecată): trecute în `NU-SE-POATE.md`. *Analele UAIC – Științe Juridice* (drepturile cedate editorului, CC BY 4.0
+   din 2021) și *Diacronia* (CC BY 4.0 din 2015, doar revista, nu indexul site-ului): licență limpede, formă nesondată —
+   le sondez la tura următoare dacă vreți.

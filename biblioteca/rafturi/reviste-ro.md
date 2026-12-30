@@ -1,0 +1,92 @@
+# Fișa „reviste științifice în română, CC BY” (catalog 9.21, 9.22; C-219 D02, D07, medicină)
+
+Scris de sesiunea `biblioteca`, 31 dec 2026, 00:37–01:30 (tura a cincizeci și șaptea). **Doar licența și forma, citite de
+mine; nicio rețetă, nicio aducere.** Pe raft nu e nimic. În hub nu e niciun text din reviste: doar adrese, cifre și câte un
+citat scurt din paginile de licență. Probele (PDF-uri, pagini) le-am adus doar în sesiune, în afara hub-ului, și nu rămân.
+Cum am citit: din terminal, `curl` cu un nume de robot cinstit („biblioteca-kronos; verificare licenta”), câte o pagină la
+2 secunde; `robots.txt` citit întâi la fiecare site; fișele DOAJ prin `doaj.org/api` (DOAJ scrie în `robots.txt`
+`Content-signal: … ai-train=yes`). Programul de probă (Python, martor de citire, nu unealtă de rețetă) numără în PDF:
+cuvintele din stratul de text, cuvintele românești de legătură („și”, „să”, „în”, „care”…) ca parte din total, și orice
+rând cu „Creative Commons / CC BY / © / copyright”.
+
+## 1. Pe scurt, pentru Adrian
+- Revistele **scriu toate „CC BY 4.0”**, dar **la cele vechi licența e pusă pe pagina articolului de programul site-ului,
+  nu în articol**: un articol din 1990 apare „CC BY 4.0”, o licență care există abia din 2013. **În niciun PDF cu text citit (30)
+  nu scrie vreo licență.** Când revista (editorul) ține drepturile, ea poate da licența și pe arhiva veche; când autorii
+  își păstrează drepturile, nu e limpede că ei au dat-o. Asta o întreb la centru (**Î91**).
+- **Cea mai bună pentru Kronos medicină: Buletinul AȘM – Științe Medicale** (Chișinău): drepturile sunt ale revistei
+  („Copyright (c) 2005 Bulletin of the Academy…” pe fiecare articol, cu CC BY 4.0), text în PDF la toți anii, **16 din 18
+  articole luate la întâmplare sunt în română** (2 din 2005–2006 în rusă). Delicat: sfaturi medicale, cazuri de pacienți,
+  fapte care se învechesc.
+- **Pentru filosofie (D02): *Studii de istorie a filosofiei românești*** — mică (130 de articole online, 2015–2026), dar
+  numai română, despre Conta, Maiorescu, Noica, Blaga ș.a.; politica revistei: „versiunea online … CC-BY”, iar cea
+  tipărită e a Editurii Academiei. Are și o politică scrisă: redacția nu folosește programe de generat text.
+- ***Sociologie Românească* e mai mică decât credeam**: 1990–2003 sunt **scanări fără text** (6 din 6 la probă), iar din
+  2019 încoace **cele mai multe articole sunt în engleză** (6 din 10 cu text). Rămân articolele românești 2004–2022.
+- **Nu se iau acum** (licență amestecată sau site care oprește programele): *Polis*, *Revista de Studii Financiare*,
+  *Medicamentul Veterinar* (§5, `NU-SE-POATE.md`).
+
+## 2. Buletinul AȘM – Științe Medicale (`bulmed.md`, catalog 9.22) — medicină, română
+- **`robots.txt`** (citit 31 dec 00:42): oprește doar `/cache/`. Site OJS 3.3.0.8.
+- **Licența pe pagina articolului** (citită pe 18 articole, câte unul din 18 numere 2005–2026): la toate, „Copyright (c)
+  <anul> Bulletin of the Academy of Sciences of Moldova. Medical Sciences” și „This work is licensed under a Creative
+  Commons Attribution 4.0 International License” (MĂSURAT). Drepturile sunt **ale revistei**, nu ale autorilor.
+- **DOAJ** (fișa revistei, citită 31 dec): CC BY, „oa_start” 2005, „author_retains: false”, în DOAJ din 25 mai 2022.
+- **Ce e slab:** pagina „Despre” nu scrie licența în cuvinte și spune încă „soon to be indexed in DOAJ” și „download …
+  for their own academic use”; licența apare doar pe articole și în subsol (sigla CC). **În PDF-uri: nicio licență** (0 / 18).
+- **Forma:** PDF cu strat de text la toți anii (18 / 18; 1.736–25.411 cuvinte, MĂSURAT); limba: **16 / 18 română**, 2 rusă
+  (2005, 2006; MĂSURAT după literele chirilice). Câmpul de limbă al site-ului spune „ro” și la cele rusești — nu e de crezut.
+- **Mărimea:** 85 de numere în arhivă (MĂSURAT, paginile de arhivă); 3.342 de articole până în 2021 și ~9–10 mil. de
+  cuvinte (după `e25-surse-ro2`, nerefăcut de mine).
+- **Delicate (punctele 2, 3, 4):** cazuri clinice (pacienți descriși, de verificat că fără nume), sfaturi și doze, fapte
+  medicale care se învechesc (2005 → 2026).
+
+## 3. Studii de istorie a filosofiei românești (SIFR, `filosofieromaneasca.institutuldefilosofie.ro/sifr/`) — D02, română
+- **`robots.txt`** (31 dec 00:43): WordPress obișnuit (doar `/wp-admin/`).
+- **Licența:** subsolul fiecărei pagini: „SIFR is licensed under a Creative Commons Attribution 4.0 International License”;
+  pagina „Politica SIFR” (`…/sifr/politica-sifr/`): „Versiunea online a SIFR deține licența Creative Commons Open Access
+  license CC-BY”; tot acolo: versiunea tipărită e a Editurii Academiei Române, cu drepturi. Fără an de început scris.
+- **DOAJ:** CC BY, „oa_start” 2020, „author_retains: true”, în DOAJ din 26 mai 2023.
+- **Politica GenAI** (`…/sifr/politica-genai/`): redacția scrie că nu folosește programe de generat text pentru site sau
+  volume. (Pentru autori: reguli, nu o garanție.)
+- **Forma:** 12 volume online (11/2015 … 22/2026), **130 de PDF-uri de articole** fără cuprinsuri (MĂSURAT pe paginile
+  volumelor); 2 PDF-uri citite: text curat, 7.013 și 4.602 cuvinte, română (MĂSURAT); nicio licență în PDF. Câteva
+  „articole” sunt bibliografii (liste) sau antologii de texte vechi — de scos sau de despărțit prin regulă.
+- **Mărimea:** ~0,6–0,8 mil. de cuvinte cu tot (SOCOTIT: 130 × 4.600–6.000).
+
+## 4. Sociologie Românească (`revistasociologieromaneasca.ro/sr/`, catalog 9.21) — D07, română și engleză
+- **`robots.txt`** (31 dec 00:38): doar `/cache/`. Site OJS.
+- **Licența:** prima pagină și „Editorial policies”: „All content published in Sociologie Românească is licensed under the
+  Creative Commons Attribution 4.0 International (CC BY 4.0) License”; tot acolo: „Authors retain copyright” și dau revistei
+  o licență neexclusivă de publicare. Pe pagina fiecărui articol: „This work is licensed under a Creative Commons
+  Attribution 4.0 International License” — **și la articolele din 1990, 1999, 2001, 2003** (MĂSURAT: 15 din 16 pagini; a 16-a, din numărul 2/2026,
+  nu arată licența).
+- **DOAJ:** CC BY, „oa_start” **1990**, „author_retains: **false**” (pagina revistei spune invers), în DOAJ din 14 aug 2020.
+- **Forma, proba de 16 articole din 10 numere (1990–2026):** 1990–2003: **6 din 6 PDF-uri sunt scanări fără text**
+  (0 cuvinte); 2004–2026: 10 cu text, din care **4 în română** (2004 × 2, 2021, 2025) și **6 în engleză** (2021, 2023 × 2,
+  2025, 2026, 2020). Nicio licență în PDF (0 / 10).
+- **Mărimea:** cifra de ~5,4 mil. (din DOAJ, de la `e25-surse-ro`) numără și scanările și articolele englezești: **e prea
+  mare**. Partea românească cu text, 2004–2022, e nemăsurată (SOCOTIT, cu grijă: cel mult ~1,5–2,5 mil.; de numărat).
+- Arhiva are 5 pagini de numere (MĂSURAT; numărul exact de numere, nenumărat); un articol din 1990 e despre moartea lui
+  Iorga — subiecte politice și istorice delicate apar (punctul 3).
+
+## 5. Celelalte din lista „trece” a lui `e25-surse-ro` (citite azi, pe scurt)
+| revista | ce am citit (31 dec) | ce iese |
+|---|---|---|
+| *Analele UAIC, Științe Juridice* (`pub.law.uaic.ro`) | „Informații generale”: autorii **cedează drepturile** editorului; „This work is licensed under a Creative Commons Attribution 4.0 International License”; DOAJ: din 2021; `robots.txt` doar `/themes/admin/` | licență limpede din 2021; articolele nesondate (pagina volumului nu dă PDF-uri direct) → DE RECITIT forma; drept (setul „Kronos avocat”) |
+| *Diacronia* (`diacronia.ro`) | „Policies”: drepturile rămân la autori, termenii sunt „governed by the Creative Commons Attribution Licence 4.0”; subsolul: „© 2014–2026 Diacronia. All rights reserved.”; `robots.txt` oprește căutarea și profilurile, lasă paginile articolelor; DOAJ din 2015 | licența revistei limpede din 2015; **atenție:** site-ul e și un index al altor reviste (cu „Toate drepturile rezervate”) → doar revista *Diacronia*, nu tot site-ul; nesondate articolele |
+| *Polis* (`revistapolis.ro`) | prima pagină: „Revista POLIS utilizează Licenţa Atribuire 4.0 Internațional Creative Commons”; DOAJ din 2013; **dar documentele dau o pagină „verifică dacă ești robot”** (contractul de editare, formularul de cedare) | **nu acum**: nu ocolim pagina de verificare; politică (punctul 3) |
+| *Revista de Studii Financiare* (`revista.isfin.ro`) | „Acces direct”: „Autorii pot folosi licențe de tipul Creative Commons…”, „Drepturile de proprietate intelectuală aparțin integral autorilor”, dar subsolul: „Această operă este pusă la dispoziție sub Licență Creative Commons Atribuire 4.0” | **amestecat** (licența pe articol o alege autorul) → `NU-SE-POATE.md`; oricum ~12 articole românești |
+| *Medicamentul Veterinar* (`veterinarypharmacon.com`) | „CC BY 2.0 Generic”, „Year of Open Access Content Began: 2007”, formular de cedare a drepturilor; dar subsolul site-ului: „© 2026. Toate drepturile rezervate.” și „electronic & print editing & layout are BELONGING to Prof. Romeo T. Cristina” | **amestecat** → `NU-SE-POATE.md`; oricum ~50 de articole românești (din 256) |
+
+## 6. Ce propun (Î91, la centru) — nimic din asta nu e hotărât
+- Tăietura de dată a proiectului (Î10, Î17, Î28: „după 31 dec 2022 → afară”, pentru textul care poate fi scris de
+  programe) și la reviste: **doar articolele publicate până la 31 dec 2022**.
+- **Buletinul AȘM:** 2005–2022, doar română (după litere), cu anul pe fiecare text și raft separat „medicină (articole)”,
+  în niciun set până hotărăște Adrian; proba de 30 cu `DELICAT` urmărit (nume de pacienți: trebuie 0).
+- **SIFR:** (a) toate volumele online până în 2022 (11–18: 82 de PDF-uri), după politica „versiunea online … CC-BY”, sau
+  (b) doar de la anul DOAJ (2020: volumele 16–18, 39 de PDF-uri). Regula centrului din 30 dec 19:26 (4) spune „anul de la
+  care revista scrie licența”: pagina nu scrie un an, DOAJ scrie 2020. Recomand **(b)**, mai strict.
+- ***Sociologie Românească*:** doar articolele românești cu text, **2004–2022**, și doar dacă centrul socotește valabilă
+  licența dată de revistă pe arhivă deși autorii își păstrează drepturile. Recomand: **după anul DOAJ (2020–2022)**, ca la
+  SIFR — puțin, dar limpede; arhiva veche doar catalogată.
