@@ -135,11 +135,42 @@ fn tipurile_omului_separat_si_vocea_fara_text() {
     .unwrap();
     let (conv, vz) = citeste_export_arbore(&j, &FormaArbore::default()).unwrap();
     let tip = |k: &str| vz.tipuri.iter().find(|(x, _)| x == k).map(|(_, n)| *n);
-    assert_eq!(tip("parte:audio_transcription (fără text)"), Some(1));
+    // 0.4.0: câmpul lipsă se numește „(fără câmp)” (în 0.3.0, „(fără text)”, la fel ca o transcriere goală)
+    assert_eq!(tip("parte:audio_transcription (fără câmp)"), Some(1));
+    assert_eq!(tip("parte:audio_transcription (fără text)"), None);
+    assert_eq!(tip("parte:audio_transcription (gol)"), None);
     assert_eq!(tip("parte:real_time_user_audio_video_asset_pointer"), Some(1));
     assert_eq!(tip("reasoning_recap"), Some(1));
     assert_eq!(vz.copii_din_parinte, 3);
     assert!(conv[0].oameni[0].text.is_empty() && !conv[0].oameni[0].voce);
     let r = ruleaza(&conv, &[], &[]);
     assert_eq!(r.mesaje[0].motiv, Some("FARA_TEXT"));
+}
+
+// ---------------------------------------------------------------- 0.4.0: transcrierea goală (M-89, P5 din rețeta v0.3 §8c)
+
+#[test]
+fn transcrierea_goala_se_numara_altfel_decat_campul_lipsa() {
+    // inventat: o transcriere cu câmpul `text` gol (ca singura văzută de Laborator în M-89) și una fără câmp
+    let j = pachet_kronos::json::citeste(
+        r#"[{"conversation_id": "voce-goala", "title": "Kronos", "create_time": 1.0, "mapping": {
+            "r": {"id": "r", "message": null, "parent": null},
+            "u": {"id": "u", "parent": "r", "message": {"author": {"role": "user"}, "create_time": 2.0,
+                  "content": {"content_type": "multimodal_text", "parts": [{"content_type": "audio_transcription", "text": "", "direction": "in"}]}}},
+            "v": {"id": "v", "parent": "u", "message": {"author": {"role": "user"}, "create_time": 3.0,
+                  "content": {"content_type": "multimodal_text", "parts": [{"content_type": "audio_transcription", "text": "   "},
+                  "Planul pentru Kronos îl scriem mâine dimineață, după ce vine proba de pe placă."]}}}}}]"#,
+    )
+    .unwrap();
+    let (conv, vz) = citeste_export_arbore(&j, &FormaArbore::default()).unwrap();
+    let tip = |k: &str| vz.tipuri.iter().find(|(x, _)| x == k).map(|(_, n)| *n);
+    assert_eq!(tip("parte:audio_transcription (gol)"), Some(2));
+    assert_eq!(tip("parte:audio_transcription (fără câmp)"), None);
+    assert_eq!(tip("parte:audio_transcription"), Some(2));
+    // o transcriere goală nu aduce nimic: mesajul doar cu ea e fără text, iar cel cu text scris nu e însemnat „voce”
+    assert!(conv[0].oameni[0].text.is_empty() && !conv[0].oameni[0].voce);
+    assert!(conv[0].oameni[1].text.starts_with("Planul pentru Kronos") && !conv[0].oameni[1].voce);
+    let r = ruleaza(&conv, &[], &[]);
+    assert_eq!(r.mesaje[0].motiv, Some("FARA_TEXT"));
+    assert_eq!(r.mesaje[1].motiv, None);
 }

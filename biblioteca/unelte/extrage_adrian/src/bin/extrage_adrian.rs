@@ -180,6 +180,8 @@ fn main() {
     }
     let (mut inv_m, mut inv_w, mut inv_c, mut val_m, mut val_w) = (0usize, 0usize, 0usize, 0usize, 0usize);
     let mut val_de_ce: BTreeMap<&str, usize> = BTreeMap::new();
+    // 0.4.0: felurile lui P_CHEIE (doar numărate; judecata nu se schimbă)
+    let mut fel_ch: Vec<(&str, usize, usize)> = FELURI_CHEIE.iter().map(|k| (*k, 0usize, 0usize)).collect();
     let mut raport = String::from(
         "Raportul extragerii mesajelor tale (rețeta text-adrian-chat). Aici nu e niciun text: doar ce s-a luat și de ce.\n\
          Textele sunt în invatare/adrian.jsonl, DOAR-PENTRU-MASURARE/adrian.jsonl și deoparte/adrian.jsonl.\n\n",
@@ -194,6 +196,13 @@ fn main() {
                     let e = motive.get_mut(x).unwrap();
                     e.0 += 1;
                     e.1 += w;
+                    if x == "P_CHEIE" {
+                        let fc = fel_cheie(&m.text).unwrap_or("TOKEN");
+                        if let Some(z) = fel_ch.iter_mut().find(|z| z.0 == fc) {
+                            z.1 += 1;
+                            z.2 += w;
+                        }
+                    }
                     let _ = writeln!(raport, "    {}  {}  {}", m.id, if e_deoparte(x) { "DEOPARTE" } else { "LĂSAT" }, x);
                     if e_deoparte(x) {
                         j_dep.push_str("{\"id\": ");
@@ -276,6 +285,13 @@ fn main() {
     }
     o.push_str("},\n  \"motive\": {");
     for (i, (k, (m, w))) in motive.iter().enumerate() {
+        if i > 0 {
+            o.push_str(", ");
+        }
+        let _ = write!(o, "\"{}\": {{\"mesaje\": {}, \"cuvinte\": {}}}", k, m, w);
+    }
+    o.push_str("},\n  \"P_CHEIE_fel\": {");
+    for (i, (k, m, w)) in fel_ch.iter().enumerate() {
         if i > 0 {
             o.push_str(", ");
         }

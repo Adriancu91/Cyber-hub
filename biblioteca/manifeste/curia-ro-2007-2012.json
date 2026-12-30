@@ -10,7 +10,7 @@
   "esuate_404": 41,
   "octeti": 159806752,
   "sha256sums_sha256": "608e4b3293b7371ecdddc6fb53f43f94a996ee52d73fa88094f50397a13219a4",
-  "stare": "curatat v2 pe TUF (curia_text 0.1.0 = martorul la octet), deoparte in rafturi/curia-ro/v2/ pana la Î77 si semnatura centrului",
+  "stare": "gata (semnat de centru 29 dec 21:35, Î77); robots.txt citit de Laborator (M-85): niciun CELEX din raft oprit, oprite.txt gol, fără rulare nouă; v2 = 1.520 de documente, 11.799.586 cuvinte",
   "masurat_de": "Laborator (laborator-tuf/biblioteca/curia-ro/SUME.md)",
   "v2": {
     "masurat": "2026-12-29 09:03, Laborator (laborator-tuf/biblioteca/curia-ro/SUME-v2.md)",

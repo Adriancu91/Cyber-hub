@@ -24,7 +24,7 @@ use alloc::string::String;
 use alloc::vec::Vec;
 use pachet_kronos::json::Json;
 
-pub const VERSIUNE: &str = "extrage_adrian 0.3.0";
+pub const VERSIUNE: &str = "extrage_adrian 0.4.0";
 /// R2 `SCURT`: sub atâtea cuvinte.
 pub const MIN_CUVINTE: usize = 8;
 /// R2 `D_LUNG`: un paragraf (bucată între două linii goale) cu peste atâtea cuvinte.
@@ -611,9 +611,12 @@ fn text_arbore(m: &Json, f: &FormaArbore, vz: &mut Vazut) -> (String, usize, usi
                 adauga_tip(&mut vz.tipuri, &alloc::format!("parte:{}", if tp.is_empty() { "(fără tip)" } else { tp }));
                 if tp == f.tip_voce {
                     let tv = sir(p, &f.text_parte);
-                    if tv.trim().is_empty() {
-                        // 0.3.0: transcriere fără text în câmpul scris în forma (alt nume de câmp?) — numărată
-                        adauga_tip(&mut vz.tipuri, &alloc::format!("parte:{} (fără text)", tp));
+                    // 0.4.0 (rețeta v0.4, M-89 P5): câmpul lipsă (alt nume de câmp? → oprire) se numără altfel decât
+                    // câmpul de față, dar gol (o transcriere goală: nu e nimic de luat). În 0.3.0 amândouă erau „(fără text)”.
+                    if !matches!(p.cheie(&f.text_parte), Some(Json::Text(_))) {
+                        adauga_tip(&mut vz.tipuri, &alloc::format!("parte:{} (fără câmp)", tp));
+                    } else if tv.trim().is_empty() {
+                        adauga_tip(&mut vz.tipuri, &alloc::format!("parte:{} (gol)", tp));
                     }
                     (tv, true)
                 } else {
@@ -829,6 +832,53 @@ pub fn are_cheie_secreta(t: &str) -> bool {
     }
     are_vreo_cheie(&pliat(t), &CHEI_PAROLA)
 }
+
+/// 0.4.0 (rețeta v0.4 §8d): felul în care un mesaj a căzut la `P_CHEIE` — doar pentru numărători (`P_CHEIE_fel` în
+/// `numaratori.json`), **nu schimbă judecata**. Ordinea: `BEGIN` (bloc de cheie); `TOKEN` (un cuvânt lung care nu e nici doar
+/// cifre hexazecimale, nici o cale); `PAROLA` (un cuvânt din [`CHEI_PAROLA`]); altfel toate cuvintele lungi sunt `DOAR_HEX`
+/// (doar 0–9 a–f: sume SHA, commit-uri — dar și unele chei), `DOAR_CALE` (au `/`, fiecare bucată dintre `/` sub
+/// [`CHEIE_LUNGIME`] caractere și fără `+` `=`: căi de fișiere) sau `HEX_SI_CALE` (din amândouă). `None` dacă nu e `P_CHEIE`.
+pub fn fel_cheie(t: &str) -> Option<&'static str> {
+    if t.contains("-----BEGIN") {
+        return Some("BEGIN");
+    }
+    let (mut hex, mut cale, mut token) = (false, false, false);
+    for w in t.split_whitespace() {
+        let w = w.trim_matches(|c: char| matches!(c, '"' | '\'' | '`' | '(' | ')' | ',' | '.' | ';' | ':' | '„' | '”'));
+        if w.chars().count() >= CHEIE_LUNGIME
+            && w.chars().all(|c| c.is_ascii_alphanumeric() || matches!(c, '_' | '-' | '+' | '/' | '='))
+            && w.chars().any(|c| c.is_ascii_digit())
+            && w.chars().any(|c| c.is_ascii_alphabetic())
+        {
+            if w.chars().all(|c| c.is_ascii_hexdigit()) {
+                hex = true;
+            } else if w.contains('/')
+                && !w.contains('+')
+                && !w.contains('=')
+                && w.split('/').all(|b| b.chars().count() < CHEIE_LUNGIME)
+            {
+                cale = true;
+            } else {
+                token = true;
+            }
+        }
+    }
+    if token {
+        return Some("TOKEN");
+    }
+    if are_vreo_cheie(&pliat(t), &CHEI_PAROLA) {
+        return Some("PAROLA");
+    }
+    match (hex, cale) {
+        (true, true) => Some("HEX_SI_CALE"),
+        (true, false) => Some("DOAR_HEX"),
+        (false, true) => Some("DOAR_CALE"),
+        _ => None,
+    }
+}
+
+/// Felurile din [`fel_cheie`], în ordinea din `numaratori.json`.
+pub const FELURI_CHEIE: [&str; 6] = ["BEGIN", "TOKEN", "PAROLA", "DOAR_HEX", "DOAR_CALE", "HEX_SI_CALE"];
 
 fn e_mac(w: &str) -> bool {
     let p: Vec<&str> = w.split(|c| c == ':' || c == '-').collect();

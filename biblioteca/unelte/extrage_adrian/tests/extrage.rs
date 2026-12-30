@@ -163,3 +163,30 @@ fn validarea_tine_conversatiile_intregi() {
     let v2: Vec<bool> = r2.mesaje.iter().map(|m| m.validare.is_some()).collect();
     assert_eq!(v1, v2);
 }
+
+// ---------------------------------------------------------------- 0.4.0: felurile lui P_CHEIE (doar numărate)
+
+#[test]
+fn felurile_cheii_doar_numarate() {
+    let hex = "commitul 2f17bc468aa0b1c2d3e4f5061728394a5b6c7d8e e bun";
+    let cale = "vezi dosarul laborator-tuf/biblioteca/dgt-tm-2012 pentru sume";
+    let tok = "cheia mea e sk_test_51HaBcDeFgHiJkLmNoPqRsTuVwXyZ0123456789 de pus";
+    // judecata nu se schimbă: toate trei sunt P_CHEIE, ca în 0.3.0
+    for t in [hex, cale, tok] {
+        assert_eq!(judeca(t, &[]), Some("P_CHEIE"), "{}", t);
+    }
+    assert_eq!(fel_cheie(hex), Some("DOAR_HEX"));
+    assert_eq!(fel_cheie(cale), Some("DOAR_CALE"));
+    assert_eq!(fel_cheie(tok), Some("TOKEN"));
+    assert_eq!(fel_cheie(&format!("{} și {}", hex, cale)), Some("HEX_SI_CALE"));
+    assert_eq!(fel_cheie("-----BEGIN OPENSSH PRIVATE KEY----- și restul"), Some("BEGIN"));
+    assert_eq!(fel_cheie("ți-am scris parola pe hârtie, nu aici"), Some("PAROLA"));
+    // o cheie cu „/” și „+” (base64) nu e cale; o bucată lungă între „/” nici ea
+    assert_eq!(fel_cheie("aB3dE5fG7hI9jK1lM3nO5p/Q7rS9tU1vW3xY5z+A="), Some("TOKEN"));
+    assert_eq!(fel_cheie("x/aB3dE5fG7hI9jK1lM3nO5pQ7rS9tU1"), Some("TOKEN"));
+    // pentru orice mesaj judecat P_CHEIE, felul există
+    assert_eq!(fel_cheie("un mesaj obișnuit despre Kronos, fără nimic lung"), None);
+    for k in FELURI_CHEIE {
+        assert!(!k.is_empty());
+    }
+}

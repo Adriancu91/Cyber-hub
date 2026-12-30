@@ -1044,3 +1044,27 @@ până nu e arhiva pe TUF și nu vine `--structura`.
    în acest export nu e niciun tip de „instrucțiuni de cont” (doar `text`, `multimodal_text` și cele două ale asistentului).
    Punctele 1 și 2 rămân. Comanda pentru Laborator: rețeta §8b (merge acum; vocea iese DEOPARTE după (a), deci nimic nu e
    hotărât înainte de răspuns).
+
+## Î83 (aprobare, punctul 8) — DGT-TM 2012 v3.1: actele în plajă, cuvintele cu 2.103 peste plaja scrisă înainte
+Sumele M-89 (`laborator-tuf/biblioteca/dgt-tm-2012/SUME.md`): 6 / 6 sume fără `--ferit` = rețeta §4g, Rust = martorul la octet,
+TM8c = 21 / 47.341 exact; raftul **1.761 de acte** (plaja 1.755–1.762) și **4.472.103 cuvinte** (plaja 4.465.000–4.470.000:
+**+2.103**, 0,05 %). Semnătura din 29 dec 21:35 spunea „gata” doar în plajă, deci nu-l declar eu. De ce a ieșit peste (rețeta
+§4h, SOCOTIT din numărătorile 0.3.0 și 0.3.1): din cele 47.341 de cuvinte ale actelor TM8c, 10.657 ieșeau deja și în 0.3.0, prin
+TM7 (6.164, segmente identice cu DGT-Acquis), TM5, TM10, TM9 și TM4; raftul a pierdut 36.684, iar eu socotisem ~41.200 din
+rularea fără `--ferit`, unde TM7 nu scoate nimic. Greșeala e în socoteală, nu în date sau în regulă. Variante: (a) **„gata” cu
+1.761 de acte / 4.472.103 cuvinte** (proba 8 = 28 / 30, oameni obișnuiți 0); (b) nu „gata”: altă probă de 30 pe ieșirea `tm31`
+(eu nu o am: cere DGT-Acquis de pe TUF) și abia apoi semnătura. Recomand **(a)**: tot ce a ieșit altfel e explicat, la cuvânt,
+de numărătorile Laboratorului.
+
+## Î84 (părere, punctele 6 și 2) — C-218, exportul celuilalt cont: motivele scot peste jumătate
+M-89 (numerele `laborator-tuf/biblioteca/adrian-chatgpt-20261230/numaratori.json`; rularea se reface cu 0.4.0, rețeta v0.4 §8d,
+fiindcă P5 a căzut — textul ar ieși la fel). Din cele 614 mesaje ale lui Adrian din cele 4 conversații alese: **luate 245**
+(9.087 de cuvinte) + validare 3; **scoase 366** = 59,6 %, dar 61 sunt `FARA_TEXT` (n-au text) și 1 `DUBLURA`; după lista din §8c
+(`LIMBA` + `SCURT` + `P_*` + `S_*` + `D_*`) sunt 304 = **49,5 %**. După cuvinte e altfel: `P_CHEIE` singur scoate **159 de mesaje,
+37.652 de cuvinte** (de 4 ori cât se ia), restul motivelor 8.215. `P_CHEIE` prinde orice „cuvânt” de 24+ caractere cu litere și
+cifre — și sume SHA-256, commit-uri, căi de dosare fără punct (`laborator-tuf/biblioteca/dgt-tm-2012`) —, deci probabil multe
+mesaje lungi în care Adrian a lipit texte din hub sau din alte sesiuni (scrise de un model, nu de el: n-ar trebui luate oricum);
+nu pot ști fără să citesc, și nu citesc. 0.4.0 numără felurile (`P_CHEIE_fel`) fără să mute nimic. Variante: (a) **regula
+rămâne cum e** (mai strictă); (b) după `P_CHEIE_fel`, v0.5 care lasă să treacă mesajele doar cu sume și căi (ar trece apoi prin
+celelalte reguli, între ele `D_COPIAT`, `D_LUNG`, `D_JURNAL`), **numai** cu proba de 30 a acestor mesaje citită de Adrian pe TUF
+(Î79 (5)); (c) altfel, cum hotărâți. Recomand **(a)** acum și **(b)** doar dacă Adrian vrea mai mult din acest export.

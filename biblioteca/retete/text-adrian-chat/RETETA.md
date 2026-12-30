@@ -1,4 +1,11 @@
-# Rețeta „mesajele lui Adrian din conversații” (raftul `adrian`) v0.3 — comanda C-218 (A); propusă, de verificat de centru
+# Rețeta „mesajele lui Adrian din conversații” (raftul `adrian`) v0.4 — comanda C-218 (A); propusă, de verificat de centru
+
+- **v0.4 (30 dec 2026, ~05:00; după M-89, rularea Laboratorului din 02:13):** P5 din §8c **a căzut** (o transcriere numărată
+  „(fără text)”), iar rularea s-a oprit, cum scria. Laboratorul a văzut (doar nume de câmpuri): câmpul se numește chiar `text` la
+  **toate** cele 2.241 de transcrieri; una singură (a omului) are textul **gol**. Deci forma e bună și nu trebuie `forma.txt`;
+  0.3.0 număra la fel câmpul lipsă și câmpul gol. `extrage_adrian` **0.4.0**: `(fără câmp)` (oprire) se desparte de `(gol)` (nu
+  e nimic de luat); numărătoarea nouă `P_CHEIE_fel` (doar numere, **judecata nu se schimbă**), pentru Î84. Ieșirea M-89 rămâne
+  nefolosită; rularea nouă: §8d (comanda + predicția P1–P8).
 
 - **v0.3 (30 dec 2026, 01:25; pornirea centrului 01:17, `centru/PREDARE.md`):** forma „arbore” **confirmată** pe
   `laborator-tuf/biblioteca/export-chatgpt-20261230/STRUCTURA.txt` (§8a). Trei lucruri din export nu erau cum le presupusesem:
@@ -195,3 +202,43 @@ cp $D/validare.txt $V
 - **De știut (nu oprește):** `real_time_user_audio_video_asset_pointer` apare de 88 + 320 = 408 ori (MĂSURAT) — semn că o parte
   din mesajele lui Adrian sunt vorbite; ele merg la `D_VOCE` (DEOPARTE), nu la învățare, până la Î82 (1). Dacă `LIMBA` + `SCURT`
   + `P_*` + `S_*` + `D_*` scot peste jumătate din mesajele conversațiilor alese, întreb centrul înainte de „gata” (punctul 6).
+
+### 8d. v0.4: rularea din nou cu `extrage_adrian` 0.4.0 (după M-89; tura a patruzeci și noua, 30 dec 2026)
+- **De ce din nou, deși textul ar ieși la fel:** în 0.3.0 o transcriere goală are aceleași efecte ca în 0.4.0 (nu dă text;
+  mesajul doar cu ea e `FARA_TEXT`; nu e însemnat „voce”) — dar predicția a căzut, deci ieșirea M-89 nu se folosește (regula din
+  §8c). 0.4.0 schimbă **doar numărătorile**: pe cele 4 exporturi inventate, `invatare`, `DOAR-PENTRU-MASURARE`, `deoparte`,
+  `validare.txt` și `raport.txt` ies **la octet ca la 0.3.0** (MĂSURAT aici, `cmp`); în `numaratori.json` se schimbă doar
+  versiunea, cheia nouă `P_CHEIE_fel` și numele `(fără câmp)` / `(gol)` (în loc de `(fără text)`). 15 teste (6 + 9).
+- **`P_CHEIE_fel`** (pentru Î84; un mesaj `P_CHEIE` e numărat la primul fel care se potrivește): `BEGIN` (bloc de cheie);
+  `TOKEN` (un cuvânt lung care nu e nici doar hexazecimal, nici cale); `PAROLA` (cuvintele „parolă”, „password” …); altfel
+  `DOAR_HEX` (doar 0–9 a–f: sume SHA-256, commit-uri — **dar și unele chei**), `DOAR_CALE` (cu `/`, fiecare bucată sub 24 de
+  caractere, fără `+` `=`: căi de dosare), `HEX_SI_CALE`. Nu mută niciun mesaj; e doar ca centrul să vadă ce fel de „chei” ies.
+- **Comanda** (ca §8b, alt dosar de ieșire; hub-ul la commitul cu 0.4.0):
+```sh
+H=<copia hub-ului, la commitul cu 0.4.0>; B=<dosarul bibliotecii>; E2=<dosarul DEOPARTE cu exportul desfăcut>
+(cd $H/biblioteca/unelte/extrage_adrian && cargo test --release --offline && cargo build --release --offline)   # 15 verzi
+P=$H/biblioteca/unelte/extrage_adrian/target/release/extrage_adrian
+X=""; for f in $E2/conversations-*.json; do X="$X --export $f"; done
+D=$B/adrian-chatgpt/2026-12-30-v04; mkdir -p $D; V=$B/adrian-chatgpt/validare.txt; test -e $V || : > $V
+wc -l $V                                              # → în hub: câte rânduri avea lista înainte (0 sau 1)
+$P --fel arbore $X --iesire $D --cuvinte-lasate $B/primire/cuvinte.txt --validare-veche $V
+```
+  `cp $D/validare.txt $V` **doar dacă trec P1–P8**. În hub: `$D/numaratori.json` (ca
+  `laborator-tuf/biblioteca/adrian-chatgpt-20261230/numaratori-v04.json`) și rândul `wc -l`. Textul nu se citește, nu se urcă.
+- **Predicția (scrisă înainte; un punct căzut → oprire, numerele în hub, eu fac v0.5):**
+  - **P1** testele 15 / 15.
+  - **P2** `export`, `export_fisiere`, `conversatii_repetate`, `noduri_copii_din_parinte` (12.395), `alegere_conversatii`,
+    `motive`, `invatare` (245 / 9.087 / 51.796), `validare.mesaje` (3) și `validare.cuvinte` (63): **toate = M-89**.
+  - **P3** `tipuri_bucati` = M-89, cu o singură schimbare: `parte:audio_transcription (fără text)` 1 → `parte:audio_transcription
+    (gol)` 1; `(fără câmp)` lipsește; `parte:audio_transcription` = 2.241.
+  - **P4** cele 4 sume din `sha256` = M-89 (`invatare_jsonl` `32c976c0197b5e2f90c4dd7fbba412512705691943dd6080e40fc5cac55c53d3`,
+    `validare_jsonl` `43f23fe9e9d0a087cc43c2e732f4cc060714060688348218919f1616db978e29`, `deoparte_jsonl`
+    `f097f341d0b345ee653f4dfbda7abb0cd652c902b31930e5a013e9c6c0a8d800`, `validare_txt`
+    `66b0316c98be399550f53a33284a02b2d9c7b11b5fedaf5b84cff979c131e3ad`).
+  - **P5** `validare.de_ce` = `{"V1_CHEIE": 3}` dacă `$V` era gol, ori `{"V2_LISTA": 3}` dacă avea deja lista din M-89 (V2 vine
+    înaintea lui V1; aceleași conversații); `lista_validare` = 1.
+  - **P6** suma pe motive + luate + validare = 614 = mesajele omului din conversațiile alese (ca §8c P6).
+  - **P7** `P_CHEIE_fel`: suma mesajelor = **159**, suma cuvintelor = **37.652** (= `motive.P_CHEIE`).
+  - **P8** `versiune` = `extrage_adrian 0.4.0`; nicio altă cheie nouă în afară de `P_CHEIE_fel`.
+- **După rulare:** dacă trec toate, manifestul `manifeste/adrian-chatgpt-2026-12-30.json` (numerele) și Î84 cu `P_CHEIE_fel`.
+  „Gata” doar după Î84 și Î82 (punctul 8: centrul).

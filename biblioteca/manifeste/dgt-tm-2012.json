@@ -60,7 +60,7 @@
   "cuv_raft": 219243,
   "cum": "MĂSURAT, martor/tm_martor.py"
  },
- "stare": "v3.1 (dgt_tm 0.3.1, TM8c = Î75 (1) a): măsurat fără --ferit în sesiune (30 dec), proba 8 = 28 / 30; de rulat pe TUF cu --ferit (rețeta §4g); în plajă → gata",
+ "stare": "v3.1 (dgt_tm 0.3.1, TM8c) rulat pe TUF cu --ferit (M-89, 30 dec 02:15): 1.761 acte (în plajă), 4.472.103 cuvinte (2.103 peste plaja scrisă înainte; de ce: rețeta §4h); nu e „gata” de la sine — Î83",
  "tuf_v1": {
   "sume": "laborator-tuf/biblioteca/dgt-tm-2012/SUME.md",
   "unealta": "dgt_tm 0.1.0 = martorul (cmp)",
@@ -149,5 +149,23 @@
   "acte_raft": "1.755–1.762",
   "cuv_raft": "4.465.000–4.470.000",
   "cum": "SOCOTIT, scris înainte (rețeta §4g)"
+ },
+ "v31_pe_TUF": {
+  "unealta": "dgt_tm 0.3.1, cu --ferit (TM7)",
+  "cum": "MĂSURAT pe TUF (M-89, 30 dec 2026 02:14–02:15)",
+  "sume": "laborator-tuf/biblioteca/dgt-tm-2012/SUME.md (0.3.1)",
+  "fara_ferit_6_sume": "= rețeta §4g (6 / 6)",
+  "texte_jsonl_sha256": "e907109d3b34d3522bb462e29dc396c5b9d90770734aa036ff1b93675644c115",
+  "numaratori_sha256": "d49f1252f6b2d0e23dd24542fd0bad0c905eacb41ab907c729f5daae1260aeb8",
+  "TM8c_acte_restrictive": 21,
+  "TM8c_cuv": 47341,
+  "acte_raft": 1761,
+  "cuv_raft": 4472103,
+  "in_plaja_prezisa": {
+   "acte": true,
+   "cuvinte": false,
+   "peste": 2103
+  },
+  "de_ce": "rețeta §4h (SOCOTIT): din cele 47.341 de cuvinte TM8c, 6.164 ieșeau deja prin TM7, 2.166 prin TM5, 1.671 prin TM10, 392 prin TM9, 264 în TM4 → raftul −36.684, nu ~−41.200"
  }
 }

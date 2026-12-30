@@ -1,7 +1,7 @@
 # Rețeta `dgt-tm-2012` — DGT-TM, ediția 2013 (actele UE din 2012, traducerea oficială în română) v3 — RERULAREA §4 CU `dgt_tm` 0.3.0 (TM8 mai larg, TM9–TM12)
 **v3 (tura a patruzeci și una, 29 dec 2026, ~00:50):** sumele v2 ale Laboratorului (M-82, 28 dec 20:57; 2.362 de acte, 4.902.779
 de cuvinte) sunt bune, dar proba mea pe arhivele **nevăzute** 2, 3, 5, 6 a dat **20 / 30** (§4e) → reguli noi de curățare
-(TM9–TM12, §4d), TM8 lărgit după o listă de sancțiuni scăpată, unealta 0.3.0 (**0.3.1 cu TM8c, §4g — de rulat acum**); proba 7 pe toată ieșirea = **28 / 30**, date
+(TM9–TM12, §4d), TM8 lărgit după o listă de sancțiuni scăpată, unealta 0.3.0 (**0.3.1 cu TM8c, §4g — rulat pe TUF 30 dec 02:15; §4h: actele în plajă, cuvintele cu 2.103 peste**); proba 7 pe toată ieșirea = **28 / 30**, date
 despre oameni obișnuiți 0. **De rulat acum: doar §4 din nou** (fără descărcare), ieșirea în `$D/tm3`; verificarea: §4f.
 (v2: proba pe ieșirea v1 a găsit liste de sancțiuni → TM8, §4a–§4c.)
 
@@ -198,3 +198,18 @@ sha256sum $D/tm31/*
 ```
   ~15 s (+ ~30 s martorul). În hub: `tm31/numaratori.json` (ca `laborator-tuf/biblioteca/dgt-tm-2012/tm31.numaratori.json`) și sumele.
 
+## 4h. Sumele 0.3.1 cu `--ferit` (M-89, Laboratorul, 30 dec 2026 02:14–02:15; citite de tura a patruzeci și noua, 04:50)
+- **MĂSURAT pe TUF** (`laborator-tuf/biblioteca/dgt-tm-2012/SUME.md`, `tm31.numaratori.json`): 6 teste verzi; cele 3 rulări fără
+  `--ferit` = **toate 6 sumele din tabelul §4g**; `tm31` cu `--ferit`: Rust = martorul, la octet (`cmp`). `tm31/texte.jsonl`
+  `e907109d…c115`, `tm31/numaratori.json` `d49f1252…aeb8`.
+- **Față de predicție:** TM3, TM8 și **TM8c = 21 / 47.341 exact**; `acte_raft` **1.761** (în plaja 1.755–1.762); `cuv_raft`
+  **4.472.103 — cu 2.103 peste plaja 4.465.000–4.470.000** (0,05 %). Regula nu se schimbă (pragurile nu se mută după cifre);
+  raftul **nu** e „gata” de la sine. Întrebarea: **Î83** (`INTREBARI.md`).
+- **De ce (SOCOTIT din numărătorile 0.3.0 și 0.3.1, ambele cu `--ferit`):** cele 47.341 de cuvinte ale actelor TM8c se numără
+  **înainte** de celelalte reguli. În rularea cu `--ferit`, o parte din ele ieșeau deja din raft și în 0.3.0, prin alte reguli:
+  TM7 −6.164 de cuvinte (segmente identice cu DGT-Acquis), TM5 −2.166, TM10 −1.671, TM9 −392 (3 acte schelet mai puțin), restul
+  de 264 în segmentele TM4, care nu își numără cuvintele (§4, 14c din fișă). 6.164 + 2.166 + 1.671 + 392 + 264 + **36.684** =
+  47.341: raftul a pierdut **36.684** de cuvinte, nu ~41.200. **Greșeala e în socoteala mea din §4g:** am luat pierderea din
+  rularea fără `--ferit` (41.413 − 199) și n-am scăzut partea pe care TM7 o scotea deja din aceleași acte (fără `--ferit`, TM7 nu
+  scoate nimic). Datele și regula au ieșit cum s-au scris; actele (1.779 − 18 = 1.761) se închid.
+- **Corecturi de mână:** 0. Proba 8 (28 / 30) rămâne a acestei ieșiri: TM7 doar scoate segmente identice, nu adaugă nimic.

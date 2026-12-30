@@ -7,23 +7,22 @@ examene. Coloana „propun” e propunerea mea; **centrul o semnează** (rândul
 (bucăți despărțite de spații, ca în rețete). Datele stau pe TUF, în `~/biblioteca-kronos/`; în hub doar numerele.
 Atribuirile care stau lângă pachet: `ATRIBUIRI.md` (un rând pe raft, aceleași nume ca aici).
 
-## 0. Româna, pe scurt (la zi 29 dec 12:50: Curtea UE v2 la sume, 11.799.586, în plaja prezisă; DGT-TM 2012 v3, 4.508.787)
+## 0. Româna, pe scurt (la zi 30 dec 05:00: Curtea UE trecută la „gata” — semnată 29 dec 21:35, `robots.txt` fără CELEX din raft; DGT-TM 2012 v3.1, 4.472.103, Î83)
 | | sursa | cuvinte RO | cum | ce lipsește |
 |---|---|---|---|---|
-| **gata** | §1, rândurile 1–6 și 16 (Wikisource, DGT-Acquis, legi istorice, Wikivoyage, proverbe, Alecsandri, **dezbateri UE**) | **47.632.795** | MĂSURAT pe TUF | semnătura centrului |
+| **gata** | §1, rândurile 1–6, 16 și 17 (Wikisource, DGT-Acquis, legi istorice, Wikivoyage, proverbe, Alecsandri, **dezbateri UE**, **Curtea UE**) | **59.432.381** | MĂSURAT pe TUF | — (semnat 29 dec 21:35) |
 | **gata, cu etichetă** (§1b) | `adrian-carti` („trecut printr-un AI pentru capitole și gramatică”) | 8.734 (+ 1.370 validare) | MĂSURAT (M-81) | semnat (29 dec 21:35) |
 | **„datele noastre”** (§1c) | `adrian` + `adrian-carti` + `prieteni-whatsapp`, fiecare cu eticheta lui | 12.275 (SOCOTIT; WhatsApp: 2.171 MĂSURAT de Laborator = centrul) | §1c | Î81, proba WhatsApp |
-| **la sume, de semnat** | DGT-TM 2012 v3 (proba 7 = 28 / 30; sumele Laboratorului = rețeta §4f, 29 dec 02:45) | **4.508.787** | MĂSURAT pe TUF | Î75 = (a): `dgt_tm` 0.3.1 (TM8c) gata, proba 8 = 28 / 30; rularea Laboratorului cu `--ferit` (plaja 4.465.000–4.470.000) → „gata” |
-| **la sume, de semnat** | **Curtea UE 2007–2012, fără persoane fizice** (`retete/curia-ro` v2; 1.520 de documente din 2.599; proba pe text 27 / 30; Rust = martorul la octet, `laborator-tuf/biblioteca/curia-ro/SUME-v2.md`) | **11.799.586** | MĂSURAT pe TUF (29 dec 09:03) | Î77 (licența recitită, inițialele, datele goale, `robots.txt`) + semnătura centrului |
+| **la sume, de semnat** | DGT-TM 2012 v3.1 (`dgt_tm` 0.3.1, TM8c; proba 8 = 28 / 30; sumele Laboratorului M-89, 30 dec 02:15, Rust = martorul) | **4.472.103** | MĂSURAT pe TUF | 1.761 de acte, în plajă; cuvintele **+2.103** peste plaja scrisă înainte (socoteala mea, rețeta §4h) → **Î83** |
 | **pe drum (la noapte)** | **stenogramele Camerei Deputaților 1996–2018** (ELRC-SHARE, „Public Domain”) | 75 mil. | SCRIS DE SURSĂ | citirea `robots.txt` de pe TUF, aducerea, rețeta (numele oamenilor obișnuiți), `DELICAT` |
 | **deoparte** | discuțiile Wikipediei RO până în 2022 (Î71; v2 rulată pe TUF, 4.586 de fire) | 2.128.152 | MĂSURAT pe TUF (28 dec) | numele (6 / 30), regula „telefon” (3.191 de fire ieșite) |
 | **deoparte** | romanele ELTeC-rom (Î74; aducerea `retete/eltec-rom/ADUCERE.md`) | 4.456.581 | MĂSURAT pe copia mea | greșelile de citire (proba 2 = 16 / 30) |
 | **deoparte** | Biblia de la București 1688 (Î51) | 846.082 | MĂSURAT | hotărârea lui Adrian |
 | **de verificat** | reviste CC BY (9.21, 9.22 `bulmed`), politicile Wikipediei (2.10), RoDraCor, `old.gov.md` | ~15–30 mil. | SOCOTIT de `e25-surse-ro` / `-ro2` | licența recitită, rețete |
-**Gata azi: 47,63 mil.** · **la sume, de semnat: 16,31 mil.** (DGT-TM 4,51 + Curtea UE 11,80; MĂSURAT) · **cu stenogramele pe drum: ~139 mil.** (47,63 + 16,31 + 75; SOCOTIT) · **deoparte: ~7,4 mil.** (2,13 + 4,46 + 0,85)
+**Gata azi: 59,43 mil.** (cu Curtea UE 11,80) · **la sume, de semnat: 4,47 mil.** (DGT-TM; MĂSURAT) · **cu stenogramele pe drum: ~139 mil.** (59,43 + 4,47 + 75; SOCOTIT) · **deoparte: ~7,4 mil.** (2,13 + 4,46 + 0,85)
 Engleza (§1) e amânată, nu anulată. Cei 40 GB: §3b.
 
-## 1. Gata azi (16 rânduri)
+## 1. Gata azi (17 rânduri)
 | # | raftul | limba | cuvinte | licența (citită în pagina sursei) | sumele (în hub) | propun |
 |---|---|---|---|---|---|---|
 | 1 | literatură veche RO (Wikisource) | ro | 15.510.960 | CC BY-SA 4.0; operele în domeniul public (autori morți de peste 70 de ani) | `laborator-tuf/biblioteca/wikisource-ro-20261201/raft.numaratori.json`; fișa `rafturi/wikisource-ro.md` | **intră** |
@@ -43,11 +42,12 @@ Engleza (§1) e amânată, nu anulată. Cei 40 GB: §3b.
 | 15 | manuale EN: M2 *Lessons In Industrial Instrumentation* (Kuphaldt) | en | 618.971 | CC BY 4.0 | `laborator-tuf/biblioteca/manuale-en-text-20261228/m2.numaratori.json` | **intră** |
 
 | 16 | **dezbateri UE (traducere oficială)**, Europarl v7, 2007–2011 | ro | 9.569.243 | avizul juridic al Parlamentului European (Î68 (1) a: refolosire cu sursa numită); mențiunea în `SURSA.txt` lângă date | `laborator-tuf/biblioteca/europarl-ro-v7/SUME.md` (4 / 4 sume = rețeta §1, §3; `cmp` la fel; 9 teste); fișa `rafturi/europarl-ro.md` §8 | **intră**, raft separat, cu anii; politică (Î68 (2)): în set doar cu hotărârea lui Adrian (17:45 „Adu dezbaterile din parlament”); numele rămân (Î68 (3)) |
+| 17 | **Curtea UE 2007–2012, fără persoane fizice** (hotărâri, concluzii, ordonanțe; `retete/curia-ro` v2; 1.520 de documente din 2.599; proba pe text 27 / 30) | ro | 11.799.586 | pagina „Drepturi de autor” a Curții (recitită de centru, 29 dec 21:35): reproducere cu sursa numită, fără denaturare, cu modificările arătate (`atribuire` din manifest) | `laborator-tuf/biblioteca/curia-ro/SUME-v2.md`; manifest `manifeste/curia-ro-2007-2012.json`; fișa `rafturi/curia-ro.md` §5 (`robots.txt`: niciun CELEX din raft) | **intră**, raft separat, cu anii; inițialele și datele goale rămân (Î77 (2), (3) = a) |
 
 (Rândurile 14 și 15 sunt un singur raft, „manuale EN”, cu două surse.)
 
-**Împreună (SOCOTIT din cifrele MĂSURATE de mai sus):** **141.676.985 de cuvinte** — română **47.740.827**, engleză
-**93.936.158**. **Ce propun să intre:** **139.865.438** — română **47.632.795**, engleză **92.232.643** (fără „știri vechi” și
+**Împreună (SOCOTIT din cifrele MĂSURATE de mai sus):** **153.476.571 de cuvinte** — română **59.540.413**, engleză
+**93.936.158**. **Ce propun să intre:** **151.665.024** — română **59.432.381**, engleză **92.232.643** (fără „știri vechi” și
 Taskmaster-3). Simbolurile Kronos le numără Laboratorul la pachet; câte treceri pe raft socotește Kronos (C-216).
 
 ## 1b. Rafturile lui Adrian, cu etichetă (nu se adună la „scris de oameni” de mai sus)
@@ -73,7 +73,7 @@ Ponderea familiei la învățare o alege Kronos, cu „da”-ul lui Adrian; bibl
 ## 2. Pe drum (gata în zilele următoare, dacă trec sumele)
 | raftul | limba | cuvinte | ce lipsește | propun |
 |---|---|---|---|---|
-| **drept UE 2012 (traducere oficială)**, DGT-TM ediția 2013 | ro | **4.508.787** (1.779 de acte; MĂSURAT pe TUF cu `dgt_tm` 0.3.0, 29 dec 02:45; sumele = rețeta §4f; `laborator-tuf/biblioteca/dgt-tm-2012/SUME.md`) | rularea 0.3.1 pe TUF (rețeta §4g; TM8c: 21 de acte, proba 8 = 28 / 30); în plajă → „gata” (semnat dinainte, 29 dec 21:35) | **intră**, lângă DGT-Acquis, cu eticheta anului 2012 |
+| **drept UE 2012 (traducere oficială)**, DGT-TM ediția 2013 | ro | **4.472.103** (1.761 de acte; MĂSURAT pe TUF cu `dgt_tm` 0.3.1, 30 dec 02:15; Rust = martorul; `laborator-tuf/biblioteca/dgt-tm-2012/SUME.md`) | actele în plajă, cuvintele +2.103 peste (rețeta §4h: socoteala mea, nu datele) → semnătura centrului, **Î83** | **intră**, lângă DGT-Acquis, cu eticheta anului 2012 |
 | literatură pentru copii (Gutenberg, treapta 11, o felie) | en | ~130 mil. (SOCOTIT) | se aduce pe TUF (gata pe la miezul nopții), apoi verificarea mea §4 la sume | după §4 |
 
 Europarl a trecut la §1 (rândul 16) la sumele Laboratorului din 28 dec 19:25.
