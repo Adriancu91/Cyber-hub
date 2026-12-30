@@ -1,0 +1,16 @@
+{
+  "versiune": "extrage_adrian 0.3.0",
+  "raft": "adrian",
+  "export_sha256": "842d977a1a0b0dfa42c22b78d62e89592591d24c3ae10a0821623a8f45487b8e,3dfe2bd6ee2555d0bbaabeae67e3b7be11e71395944db14594fc3220606ae26b",
+  "export": {"conversatii": 161, "mesaje": 12234, "mesaje_om": 3739, "mesaje_asistent": 8495, "mesaje_alt_vorbitor": 0, "atasari": 515},
+  "export_fisiere": 2, "conversatii_repetate": 0, "noduri_copii_din_parinte": 12395,
+  "tipuri_bucati": {"multimodal_text": 2655, "om:multimodal_text": 1450, "om:text": 2289, "parte:audio_asset_pointer": 88, "parte:audio_transcription": 2241, "parte:audio_transcription (fără text)": 1, "parte:image_asset_pointer": 446, "parte:real_time_user_audio_video_asset_pointer": 408, "reasoning_recap": 2374, "text": 5089, "thoughts": 2116},
+  "alegere_conversatii": {"AFARA_TITLU": {"conversatii": 1, "mesaje_om": 2}, "ALEASA_CUVINTE": {"conversatii": 3, "mesaje_om": 605}, "ALEASA_TITLU": {"conversatii": 1, "mesaje_om": 9}, "NEALEASA": {"conversatii": 156, "mesaje_om": 3123}},
+  "motive": {"DUBLURA": {"mesaje": 1, "cuvinte": 187}, "D_COD": {"mesaje": 4, "cuvinte": 437}, "D_COPIAT": {"mesaje": 0, "cuvinte": 0}, "D_JURNAL": {"mesaje": 0, "cuvinte": 0}, "D_LUNG": {"mesaje": 0, "cuvinte": 0}, "D_VOCE": {"mesaje": 0, "cuvinte": 0}, "FARA_TEXT": {"mesaje": 61, "cuvinte": 0}, "LIMBA": {"mesaje": 9, "cuvinte": 987}, "P_BANI": {"mesaje": 5, "cuvinte": 1319}, "P_CHEIE": {"mesaje": 159, "cuvinte": 37652}, "P_DATE": {"mesaje": 2, "cuvinte": 44}, "P_NUME": {"mesaje": 14, "cuvinte": 3510}, "P_RETEA": {"mesaje": 4, "cuvinte": 1078}, "P_SERIE": {"mesaje": 0, "cuvinte": 0}, "SCURT": {"mesaje": 99, "cuvinte": 368}, "S_BANI": {"mesaje": 4, "cuvinte": 190}, "S_FAMILIE": {"mesaje": 0, "cuvinte": 0}, "S_FIRMA": {"mesaje": 4, "cuvinte": 95}},
+  "invatare": {"mesaje": 245, "cuvinte": 9087, "caractere": 51796},
+  "validare": {"mesaje": 3, "cuvinte": 63, "de_ce": {"V1_CHEIE": 3}},
+  "lista_validare": 1,
+  "cuvinte_lasate_adaugate": 0,
+  "forma": {"fel": "arbore", "conversatii": "", "noduri": "mapping", "rol": "role", "om": "user", "continut": "content", "tipuri_text": "text,multimodal_text", "parti": "parts"},
+  "sha256": {"invatare_jsonl": "32c976c0197b5e2f90c4dd7fbba412512705691943dd6080e40fc5cac55c53d3", "validare_jsonl": "43f23fe9e9d0a087cc43c2e732f4cc060714060688348218919f1616db978e29", "deoparte_jsonl": "f097f341d0b345ee653f4dfbda7abb0cd652c902b31930e5a013e9c6c0a8d800", "validare_txt": "66b0316c98be399550f53a33284a02b2d9c7b11b5fedaf5b84cff979c131e3ad"}
+}

@@ -38,3 +38,12 @@ Cuvintele: puțin **peste** plaja 4,4–4,8 mil. (cu ~0,1 mil.).
 - `tm3/numaratori.json` `b09ca44c00e4b5620a239e1d4ca18c81723c7798906ed212e3e07e4a302e7f49` (în hub: `tm3.numaratori.json`)
 - **Pe raft: 1.779 de acte, 4.508.787 de cuvinte** — în plaja scrisă înainte (1.700–1.900 de acte; 4,2–4,7 mil.).
 - TM8 204 / 393.641, TM4 9.581, TM10 108.105 / 351.450, TM11 329 / 2.562, TM12 420 = **exact** ca rândul fără `--ferit`, cum spunea predicția. TM7 40.889 de segmente (593.399 de cuv.), TM5 17.600, TM9 1.039 de acte, TM6 0.
+
+## dgt_tm 0.3.1 (TM8c, rețeta §4g; hub edcfb61d9; 30 dec 02:14–02:15)
+- 6 teste verzi. Fără `--ferit`, cele 3 rânduri din §4g: **toate 6 sumele = tabelul** (v31-1 `9dd1306f…0e59` / `cb8b2e66…ce06`; v31-14 `e4e51560…a630` / `314b3a6b…fd51`; v31-6 `63260a70…59de` / `3e2c7513…02a2`).
+- Raftul `tm31` cu `--ferit` (docs.jsonl DGT-Acquis): 21 s; martorul Python 33 s; **`cmp` Rust = martor, la octet** (ambele fișiere).
+- `tm31/texte.jsonl` `e907109d3b34d3522bb462e29dc396c5b9d90770734aa036ff1b93675644c115`
+- `tm31/numaratori.json` `d49f1252f6b2d0e23dd24542fd0bad0c905eacb41ab907c729f5daae1260aeb8` (în hub: `tm31.numaratori.json`)
+- TM3 118 / 253.075, TM8 204 / 393.641, **TM8c 21 / 47.341** = exact predicția.
+- **Pe raft: 1.761 de acte** (în plaja 1.755–1.762) și **4.472.103 cuvinte — cu 2.103 PESTE plaja scrisă înainte (4.465.000–4.470.000)**. Nu am schimbat nimic; e al bibliotecii să spună de ce.
+- Față de `tm3`: −18 acte, −36.684 de cuvinte. TM7 40.360 seg. / 587.235 cuv., TM5 17.465 / 375.190, TM9 1.036 / 178.688, TM10 107.630 / 349.779, TM6 0.

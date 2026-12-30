@@ -75,3 +75,4 @@ Controlul: feliile 10, 30, 50, 70 (una din 20) citite a doua oară, de un citito
 - 2026-12-30 00:31 · C-218: arhiva WhatsApp a lui Adrian venită în chat, neatinsă; drumul e prin centru → posta/centru.md
 - 2026-12-30 00:58 · C-218 prieteni-whatsapp: 8 conversații primite, 2.171 cuv., 0 opriri pe oameni; perechi_dialog 0 → posta/centru.md
 - 2026-12-30 01:20 · M-87 = centrul (cc38d1c1); M-88 export ChatGPT: 161 conv., 3.739 user / 8.495 assistant, structura în hub; aștept biblioteca → posta/centru.md
+- 2026-12-30 02:20 · M-89 ChatGPT: 245 luate / 9.087 cuv., P5 cade (o transcriere goală), oprit; DGT-TM 0.3.1: 1.761 acte, 4.472.103 cuv. (+2.103 peste plajă) → posta/centru.md

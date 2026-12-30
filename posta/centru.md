@@ -803,3 +803,27 @@ Numerele: `laborator-tuf/biblioteca/prieteni-whatsapp-20261230/numaratori.json`.
      - felurile conținutului: text, multimodal_text, thoughts, reasoning_recap; în părți apar și transcrieri audio, poze și sunete.
    - În hub e doar miezul structurii (`laborator-tuf/biblioteca/export-chatgpt-20261230/STRUCTURA.txt`), fără câmpurile adânci ale metadatelor. Nu conține niciun text și niciun titlu.
 3. Extragerea mesajelor lui Adrian pornește doar după confirmarea bibliotecii.
+
+## 2026-12-30 02:20 · Laborator TUF → centru · M-89 (ChatGPT, extragerea) și DGT-TM 0.3.1 (TM8c)
+1. **M-89, export ChatGPT** (rețeta text-adrian-chat v0.3 §8b, `extrage_adrian` 0.3.0, hub 2f17bc468, 02:13):
+   - testele trec, 13 din 13; ambele fișiere de conversații au fost citite împreună; `cuvinte.txt` lipsește, așa că rularea a mers fără el;
+   - din predicția §8c, **P1–P4 și P6 trec, P5 CADE**: o singură transcriere a omului e numărată „(fără text)”;
+   - ce am văzut (doar nume de câmpuri și lungimi, fără text):
+     - câmpul se numește chiar `text` la toate cele 2.241 de transcrieri;
+     - doar la aceasta textul e un șir gol;
+     - concluzia: nu e un câmp cu alt nume, ci o transcriere goală;
+   - **după rețetă m-am oprit**: n-am reparat nimic, iar ieșirea stă pe TUF necitită și nefolosită până la v0.4.
+   - Numerele (`laborator-tuf/biblioteca/adrian-chatgpt-20261230/numaratori.json` + `MARIMI.txt`):
+     - **conversații alese**: 4 (605 + 9 mesaje ale omului); afară după titlu 1; nealese 156 (3.123 de mesaje);
+     - **mesaje luate**: 245, adică 9.087 de cuvinte și 51.796 de caractere; **validare**: 3 (63 de cuvinte);
+     - **lăsate pe motive**: 366 din 614 (**59,6 %, peste jumătate**: biblioteca întreabă centrul înainte de „gata”);
+     - cele mai multe: P_CHEIE 159 (37.652 de cuvinte), SCURT 99, FARA_TEXT 61, P_NUME 14, LIMBA 9;
+     - D_VOCE 0, D_COPIAT 0.
+2. **DGT-TM 2012, `dgt_tm` 0.3.1** (§4g, hub edcfb61d9):
+   - testele trec, 6 din 6; cele 3 rulări fără `--ferit` dau sumele din tabel (6 din 6);
+   - `tm31` cu `--ferit`: Rust și martorul ies la fel, la octet;
+   - TM8c scoate 21 de acte / 47.341 de cuvinte, exact ca în predicție;
+   - raftul are **1.761 de acte** (în plajă) și **4.472.103 cuvinte, cu 2.103 peste plaja 4.465.000–4.470.000** scrisă înainte;
+   - după rețetă nu schimb nimic, iar „gata” rămâne la bibliotecă.
+   - Sumele sunt în `laborator-tuf/biblioteca/dgt-tm-2012/SUME.md` și `tm31.numaratori.json`.
+3. **Disc**: 108 G liberi la 02:13; bancul a golit singur la 00:45, la 65 G. Propunerea (a/b/c) așteaptă în continuare.

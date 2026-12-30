@@ -1,0 +1,32 @@
+Extragerea ChatGPT (C-218 / M-89), rețeta text-adrian-chat v0.3 §8b, extrage_adrian 0.3.0 (hub 2f17bc468), 30 dec 2026 02:13.
+Doar numere și nume de câmpuri. Niciun text, niciun titlu.
+
+Fișierele (DEOPARTE, neschimbate):
+  conversations-000.json  25.537.524 o.  842d977a1a0b0dfa42c22b78d62e89592591d24c3ae10a0821623a8f45487b8e
+  conversations-001.json   4.906.427 o.  3dfe2bd6ee2555d0bbaabeae67e3b7be11e71395944db14594fc3220606ae26b
+Teste: 13 / 13 verzi (5 + 8). Fără cuvinte.txt (nu există pe TUF).
+numaratori.json: acb6b6b91139d3507e50def0255648b155a900d3393622bbefc7045c7926cef6
+
+Predicția §8c:
+  P1 13/13                                   TRECE
+  P2 161 / 12.234 / 3.739 / 8.495 / 0; 2 fișiere, 0 repetate   TRECE
+  P3 noduri_copii_din_parinte = 12.395       TRECE (lista children lipsește peste tot)
+  P4 om:text 2.289 + om:multimodal_text 1.450 = 3.739   TRECE
+  P5 parte:audio_transcription (fără text) = 1          CADE
+  P6 366 pe motive + 245 luate + 3 validare = 614 = 605 + 9 (ALEASA_CUVINTE + ALEASA_TITLU)   TRECE
+  De știut: motivele scot 366 din 614 mesaje ale conversațiilor alese (59,6 %): peste jumătate.
+
+P5, ce am văzut (doar nume de câmpuri, rol, direcție și „gol / cu text”):
+  Părțile audio_transcription au aceleași câmpuri peste tot: content_type, decoding_id, direction, text.
+    assistant, direction out, cu text      1.205
+    user,      direction in,  cu text      1.035
+    user,      direction in,  text GOL         1
+  Deci câmpul se numește chiar `text`; transcrierea numărată „(fără text)” are textul gol (șir gol), nu alt câmp.
+  Celelalte părți-obiect (câmpuri):
+    audio_asset_pointer (assistant, 88): asset_pointer, content_type, expiry_datetime, format, metadata, size_bytes, tool_audio_direction
+    image_asset_pointer (user, 431): asset_pointer, content_type, fovea, height, metadata, size_bytes, width
+    image_asset_pointer (user, 15): aceleași + mime_type
+    real_time_user_audio_video_asset_pointer (user, 408): audio_asset_pointer, audio_start_timestamp, content_type, expiry_datetime, frames_asset_pointers, video_container_asset_pointer
+  D_VOCE = 0: cele 1.035 de transcrieri ale omului nu sunt în cele 4 conversații alese (după numere).
+
+Ieșirea rămâne pe TUF (adrian-chatgpt/2026-12-30), necitită și nefolosită până la v0.4 sau la cuvântul bibliotecii / centrului.
