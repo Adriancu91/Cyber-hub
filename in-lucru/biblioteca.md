@@ -1,1 +1,1 @@
-liber · terminat 2026-12-30 23:59 · următorul pas: la Î88 numărătoarea pe TUF → tabelul pe domenii; Î89 Biblia 1914; manifestul WhatsApp fara-titlu
+ocupat · început 2026-12-31 00:37 · sarcina: recitirea licențelor revistelor românești CC BY (Sociologie Românească, Buletinul AȘM ș.a., C-219 D04/D07/D08) · estimat gata: 02:00
