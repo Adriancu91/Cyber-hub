@@ -1,4 +1,4 @@
-# Rețeta „textul lui Adrian” (rafturile `adrian`, `prieteni`, `adrian-carti` și `prieteni-whatsapp`) v0.5 — v0.2 aprobată de centru (Î56, 27 dec 07:06); v0.3 adaugă raftul `adrian-carti` (nota centrului 28 dec 18:38); v0.5 forma reală a pachetului WhatsApp (nota centrului 30 dec 00:24)
+# Rețeta „textul lui Adrian” (rafturile `adrian`, `prieteni`, `adrian-carti` și `prieteni-whatsapp`) v0.6 — v0.2 aprobată de centru (Î56, 27 dec 07:06); v0.3 adaugă raftul `adrian-carti` (nota centrului 28 dec 18:38); v0.5 forma reală a pachetului WhatsApp (nota centrului 30 dec 00:24); v0.6 a doua rulare WhatsApp, cu `--fara-titlu` (Î81, nota centrului 30 dec 17:36)
 
 De ce: nota centrului din 27 dec 02:11 și 02:17 (direcția lui Adrian din 27 dec 02:10 și 02:16, `DECIZII.md`): Adrian
 scrie el text pentru un Kronos pornit de la zero — întâi și cel mai mult textul lui, apoi al testerilor și prietenilor,
@@ -6,6 +6,9 @@ apoi cărți. Forma textului: `biblioteca/FORMAT-TEXT-ADRIAN.md`. Unealta: `bibl
 pe texte inventate). Fișa raftului: `biblioteca/rafturi/adrian.md`. Hotărârile: **Î56** (`HOTARARI.md`, 27 dec 07:06).
 **Nimic de rulat încă:** nu există text; Laboratorul pornește rețeta când Adrian a pus primele fișiere în
 `<biblioteca>/primire/adrian/` pe TUF (centrul i-a spus unde și că Laboratorul rulează programul fără să citească textul).
+- **v0.6 (30 dec, ~21:00, nota centrului 30 dec 17:36, Î81):** §8: (1) **b** — a doua rulare, cu `--fara-titlu`, într-un dosar nou
+  (`<data>-fara-titlu`); **aceea devine raftul**, prima rămâne dovada că pachetul e al centrului; (2) **a** — validarea nu se
+  schimbă; (3) vorbele oamenilor = **1.822** (centrul, `wc -w`). Comanda și predicția: §8, „A doua rulare”. Restul neschimbat.
 - **v0.5 (30 dec, ~01:00, nota centrului 30 dec 00:24; `DECIZII.md` 30 dec 00:24, Adrian 00:19):** §8 după pachetul primit de
   centru: forma `A: ` / `B: ` (nu `Întrebare:` / `Răspuns:`), titlul „Conversație” pus de centru, un fișier pe conversație cu o
   linie goală la pauza de peste 6 ore; cifrele de așteptat (M-87); `primire_text` 0.2.1 cu opțiunea `--fara-titlu`
@@ -180,6 +183,21 @@ cp $D/validare.txt $V
 - **Titlul (cererea centrului: „dacă se poate, să nu intre”) — doar după Î81:** cu `--fara-titlu` în comanda de mai sus (alt
   dosar `$D`, aceeași listă de validare, care nu se schimbă: V1 merge după nume), în JSONL intră doar corpul. Predicția: cuvintele
   scad cu exact 8, caracterele cu exact 104, fișierele și paragrafele rămân; `numaratori.json` scrie `"fara_titlu": true`.
+- **A doua rulare, cu `--fara-titlu` (v0.6; Î81 (1) = b, nota centrului 30 dec 17:36) — aceasta devine raftul.** Același pachet
+  (`primire/prieteni-whatsapp/`, neatins), aceeași unealtă (`primire_text` 0.2.1, 11 teste verzi), aceeași listă de validare
+  (nu se copiază nimic peste ea), dosar nou; prima ieșire (`$B/prieteni-whatsapp/2026-12-30/`) rămâne neatinsă:
+```sh
+B=<dosarul bibliotecii>; D=$B/prieteni-whatsapp/2026-12-30-fara-titlu; test ! -e $D && mkdir -p $D
+V=$B/prieteni-whatsapp/validare.txt
+$P --raft prieteni --dosar $B/primire/prieteni-whatsapp --voie $B/primire/prieteni-whatsapp/voie.tsv --iesire $D \
+   --validare-veche $V --tokenizer $H/integrare/kronos/vectori/mic_f32.kgr --fara-titlu
+```
+  **Predicția (scrisă înainte, față de M-87):** 8 primite, 1 oprit (`NUME`: `CITESTE.txt`, ca la M-87); învățare **8 fișiere,
+  2.163 de cuvinte (−8), 9.770 de caractere (−104), 69 de paragrafe**; validarea 0 (Î81 (2) = a); note `PRESCURTARI` 2;
+  îndreptările la fel (12 / 7 / 26); `"fara_titlu": true`; simbolurile scad (cifra nu o prezic); `invatare_jsonl` altă sumă.
+  **Regula:** orice altă abatere (alte fișiere oprite, cuvinte ≠ 2.163, caractere ≠ 9.770, paragrafe ≠ 69) = oprire, nimic
+  nu devine raft, se scrie în hub. În hub urcă doar `$D/numaratori.json` → `manifeste/prieteni-whatsapp-2026-12-30-fara-titlu.json`.
+  Raftul rămâne în afara primei linii până la proba cititorului (doar cu „da”-ul lui Adrian); nu ține pornirea.
 - **Proba de 30** (ca la `prieteni`, Î56 (1)): un cititor pe TUF, doar cu „da”-ul lui Adrian (neîntrebat încă); numărătoarea
   „mai rămâne vreun nume / vreo dată despre o persoană” trebuie să fie 0. Pachetele următoare: aceeași rețetă, aceeași listă de
   validare (doar crește), codurile continuă.

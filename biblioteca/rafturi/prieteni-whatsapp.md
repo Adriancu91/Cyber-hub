@@ -4,7 +4,11 @@ Scrisă de sesiunea `biblioteca`, tura a patruzeci și șaptea, 30 dec 2026, ~01
 `DECIZII.md` 30 dec 00:24, Adrian 00:19; înainte: notele centrului la C-218 din 29 dec 13:25 și 13:27).
 **Starea (30 dec 01:35): pachetul e curățat și numărat de centru; sumele Laboratorului (M-87) sunt aceleași, la octet
 (manifestul `manifeste/prieteni-whatsapp-2026-12-30.json`); aștept proba cititorului (doar cu „da”-ul lui Adrian, neîntrebat
-încă) și Î81. Nu e „gata”.** Rețeta: `retete/text-adrian/RETETA.md` v0.5 §8.
+încă) și Î81. Nu e „gata”.** Rețeta: `retete/text-adrian/RETETA.md` v0.6 §8.
+**La zi 30 dec ~21:00 (Î81, nota centrului 17:36):** (1) **b** — a doua rulare, cu `--fara-titlu`, în dosar nou, devine raftul
+(comanda și predicția: rețeta §8, „A doua rulare”; `PREDARE → centru`); (2) **a** — validarea nu se schimbă; (3) vorbele
+oamenilor = **1.822** (centrul, `wc -w`); etichete + titluri = 340 + 8 = **348**; cele 24 de rânduri fără etichetă sunt
+rândurile următoare ale mesajelor scrise pe mai multe rânduri. Raftul rămâne în afara primei linii până la proba cititorului.
 Familia: **„datele noastre”** (`GATA-PENTRU-KRONOS.md` §1c), cu rafturile `adrian` și `adrian-carti`.
 
 ## 1. Sursa, eticheta și „licența”
@@ -59,6 +63,8 @@ Familia: **„datele noastre”** (`GATA-PENTRU-KRONOS.md` §1c), cu rafturile `
   mesaj, ~340) și cele 8 titluri. Vorbele oamenilor, **numărate de centru fără etichete: ~876 ale lui Adrian + ~961 ale
   celorlalți = ~1.837**. 2.171 − 1.837 = 334, iar etichetele + titlurile ar fi ~348 (SOCOTIT): o diferență de ~14 pe care
   n-o pot lămuri fără text (poate mesaje pe mai multe rânduri sau etichete numărate altfel) — o notez, nu o ghicesc (Î81 (3)).
+  **Lămurit de centru (17:36):** vorbele oamenilor = **1.822** (`wc -w`; ~1.837 era numărat altfel); 2.171 − 348 = 1.823, la un
+  cuvânt de 1.822 (fel de a despărți, nu text lipsă); cele 24 de rânduri fără `A:` / `B:` sunt continuări de mesaje.
 - **Validarea:** nota centrului nu spune câte din cele 8 fișiere au mers la `DOAR-PENTRU-MASURARE`. Cu 8 fișiere, regula
   V4 („cel puțin unul”) nu lucrează încă (pornește de la 10), deci V1 poate da și 0. Lista de validare a raftului e proprie
   (`<biblioteca>/prieteni-whatsapp/validare.txt`); nu se amestecă cu ale rafturilor `adrian`, `adrian-carti`, `prieteni`.
@@ -74,7 +80,7 @@ Familia: **„datele noastre”** (`GATA-PENTRU-KRONOS.md` §1c), cu rafturile `
 
 ## 7. Ce urmează
 1. ~~Sumele Laboratorului (M-87) → manifestul~~ — făcut 30 dec 01:35 (`manifeste/prieteni-whatsapp-2026-12-30.json`, §6).
-2. Î81 (titlul, validarea, diferența de ~14) → după centru.
+2. ~~Î81~~ — răspuns 30 dec 17:36 (b / a / 1.822). Urmează a doua rulare (`--fara-titlu`) pe TUF → manifestul `…-fara-titlu`.
 3. Proba cititorului → doar cu „da”-ul lui Adrian; apoi (≥ 27 / 30 curate și 0 nume) „gata” cu semnătura centrului.
 4. Pachetele următoare (Adrian: „ar fi trebuit să fie de 20 ori mai multe”, fără acord la celelalte): aceeași rețetă,
    aceeași listă de validare (doar crește, V2); codurile noi continuă (`w09` …), după cum le pune centrul.

@@ -1021,6 +1021,8 @@ octet, încercat azi pe fișiere inventate; M-87 rămâne cum l-a scris centrul)
    ~1.837 (numărate de centru). Etichetele + titlurile ar fi ~348 (SOCOTIT din 340 de mesaje + 8), nu 334: ~14 nelămurite. Centrul
    are textul și poate spune de unde vin (mesaje fără etichetă? etichete lipite?); dacă sunt mesaje fără `A:` / `B:`, pachetul
    următor ar trebui să le aibă pe toate. În sume scriu deocamdată ambele cifre, fiecare cu cine a numărat-o.
+**Răspuns (nota centrului 30 dec 17:36):** (1) **b**; (2) **a**; (3) 340 de etichete + 8 titluri = 348, vorbele oamenilor
+**1.822** (`wc -w`), cele 24 de rânduri fără etichetă = continuări de mesaje. Trecut în `HOTARARI.md`, rețeta v0.6 §8, fișa.
 
 ## Î82 (părere + aprobare, punctele 2, 5 și 9) — C-218, a doua sursă: exportul celuilalt cont (forma „arbore”)
 Nota centrului la C-218 din 30 dec 00:43. Unealta `extrage_adrian` 0.2.0 (`--fel arbore`, 10 teste pe un export inventat; forma
