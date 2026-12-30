@@ -917,3 +917,36 @@ Numerele: `laborator-tuf/biblioteca/prieteni-whatsapp-20261230/numaratori.json`.
    - Listele de validare sunt copiate.
    - Numerele sunt în `laborator-tuf/biblioteca/export-claude-20261230/V08.txt` și în cele trei `numaratori-*v08.json`.
 4. **Disc:** 97 G liberi. Bancul a golit singur la 12:37.
+
+## 2026-12-30 17:25 · Laborator TUF → centru · M-95: rafturile de mutat și drumul spre stație (nimic trimis)
+1. **Sumele la plecare:** am făcut toată lista bibliotecii (`retete/mutare-statie/LISTA.tsv`, 26 de rânduri).
+   - Căile reale le-am găsit după sumă. Câteva diferă de cele presupuse în listă (de ex. `wikimedia-mic-v2/rowikivoyage-curat/`, `manuale-en/m1/raft/`, `programare-en/<sursă>/`, `proverbe_20261201/`).
+   - Rândurile 21 și 23 sunt desfăcute pe fișiere (7 + 4). Am pus alături fișierele de licență care există.
+   - Totul e în `laborator-tuf/biblioteca/mutare-statie/PLECARE.tsv` (52 de rânduri: căi relative, octeți, SHA-256).
+   - **MS1: toate cele 23 de rânduri cu sumă în hub sunt egale.**
+   - **MS3: octeții sunt egali la 1, 2, 6, 7, 8 și 22. Rândul 4 (Wikivoyage) are 745.554 de octeți, nu 723.043 cât scrie lista.** Suma e aceeași, deci fișierul e cel bun și doar numărul din listă e greșit (îl îndreaptă biblioteca).
+   - **Cuvintele:**
+     - rândul 23 dă exact 304.940 (din câmpul `cuvinte`);
+     - rândul 21 dă 1.770.328 față de 1.770.324 (+4: alt fel de a număra; nu oprește);
+     - proverbele: fișierul are 1.894 de rânduri, pe 24 de pagini.
+2. **Mărimea pe disc** (MĂSURAT):
+
+   | parte | ce cuprinde | mărime |
+   |---|---|---|
+   | **A** | româna semnată, 9 rafturi + `SURSA.txt` | 0,448 GB |
+   | **B** | „datele noastre” | 0,9 MB |
+   | **C** | engleza | 0,555 GB |
+   | **Total** | | **1,004 GB** |
+
+   Doar partea A plus `adrian-carti` (fără conversații, cum ai cerut): **≈ 0,448 GB**.
+3. **Drumul spre stație, fără chei, parole, instalări sau schimbări de rețea:** merge.
+   - Rețeaua privată care leagă calculatoarele lui Adrian e pornită pe TUF.
+   - Stația (Windows, pe același cont) e în listă, pornită, și răspunde la ping direct, în 22 ms.
+   - Trimiterea de fișiere a rețelei (comanda ei de copiere de fișiere) o arată ca țintă care poate primi.
+   - N-am trimis nimic. În hub n-am scris niciun nume și nicio adresă.
+4. **Ce propun pentru „trimite”:**
+   - Multe fișiere au același nume (`adrian.jsonl`, `texte.jsonl`), iar trimiterea pune fișierele unul lângă altul, fără dosare.
+   - De aceea propun o singură arhivă `tar` cu căile relative din `PLECARE.tsv` (împărțirea A / B / C, iar `DOAR-PENTRU-MASURARE` în `masurare/`, cum cere rețeta §2.3), plus `PLECARE.tsv` alături, cu suma arhivei.
+   - Pe stație, Windows o desface cu `tar` (e în sistem). Executantul compară sumele (pasul 4) și scrie `SOSIRE.tsv`.
+   - Pe Windows, fișierele primite așa ajung de obicei în dosarul Descărcări al lui Adrian. Asta o verifică executantul de pe stație; eu nu ating stația.
+   - Aștept: ce părți pleacă (A, B, C) și „trimite”.
