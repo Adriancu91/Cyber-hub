@@ -4,6 +4,7 @@ Scrise de `laborator-tuf/ci/ci-tuf.sh`: build + toate scenariile QEMU, pe vârfu
 
 | Când | Ramura | Commit | Rezultat | Ce a picat | Durata |
 |---|---|---|---|---|---|
+| 30.12 03:49 | `main` [candidat] | `b976dc1` | **candidat bun** `cand-908f` (11 scenarii) | — | 41 min |
 | 30.12 00:45 | `main` | `af1bf9f` | **roșu** (480 trecute) | kronos-fereastra  | 3 h 1 min |
 | 29.12 21:42 | `main` | `b010337` | **roșu** (478 trecute) | urgenta telecomanda-cec3 kronos-fereastra  | 3 h 2 min |
 | 29.12 23:04 | `main` [candidat] | `e4c4413` | **candidat bun** `cand-908e` (11 scenarii) | — | 40 min |
