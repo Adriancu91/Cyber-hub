@@ -1102,3 +1102,25 @@ fără atașări, apoi `D_SISTEM` și toate regulile §2; validarea pe fir. Vari
 Întrebare alăturată: canalul e chiar chatul centrului de comandă (unde Adrian vorbește despre toate proiectele)? Dacă da, are mult
 despre firmă și familie — `S_*` le scot, dar alegerea „doar proiectele” pe numele canalului poate lăsa canalul întreg afară; spun
 după N3 cât rămâne.
+
+## Î87 (aprobare + părere, punctele 2, 3 și 7) — catalog 9.15: comunicatele Guvernului R. Moldova 2014–2021 (`old.gov.md`)
+**Recitit de mine azi, 30 dec 2026 ~20:45** (paginile deschise, nu din memorie): subsolul `old.gov.md/ro/comunicate-presa` și
+`gov.md/ro` — „Toate materialele de pe acest site sunt disponibile sub licența” **CC BY-SA 4.0** (legătura spre
+`creativecommons.org/licenses/by-sa/4.0/deed.ro`); fără condiții de folosire care să oprească refolosirea sau adunarea.
+`old.gov.md/robots.txt`: un singur grup `User-agent: *`, **`Crawl-delay: 10`**, oprite doar căile de administrare, căutarea și
+conturile; nimic despre AI sau antrenare. Lista are **899 de pagini** (cea mai nouă: 7 mai 2025; MĂSURAT azi). Cifrele de mărime
+rămân cele ale `e25-surse-ro2` (~4.800 de comunicate până la 31 dec 2021, ~1,6 mil. de cuvinte, SOCOTIT din 3 comunicate).
+Nimic adus, nicio rețetă scrisă.
+1. **Sursă nouă de adus pe TUF (punctul 7):** ~4.800 de pagini HTML, una la 10 secunde ≈ 14 ore, < 100 MB (SOCOTIT). Pot scrie
+   rețeta (lista paginilor ~297–898, corpul comunicatului, data din pagină, proba mea pe ~40 de pagini aduse de mine, la 10 s)?
+   Recomand **da**, după răspunsul la 2–4.
+2. **Politic (punctul 3):** comunicate ale unui guvern. Variante: (a) raft separat `comunicate-gov-md`, cu anul, în set doar cu
+   hotărârea lui Adrian (ca dezbaterile PE, Î68 (2)); (b) nu se ia. Recomand **(a)**: e română de stat scrisă de oameni, cu
+   licență limpede, dar ponderea și intrarea le hotărăște Adrian.
+3. **Oameni obișnuiți (punctul 2):** demnitarii sunt persoane publice; dar unele comunicate numesc premianți, victime,
+   condoleanțe. Variante: (a) se scot prin program comunicatele cu semne scrise înainte (condoleanțe, deces, accident,
+   victimă, decorare/premiere cu liste de nume), iar proba de 30 numără „nume de om obișnuit”: trebuie 0; (b) rămân toate, ca la
+   Europarl (Î68 (3)). Recomand **(a)** (ca la Curtea UE, „fără persoane fizice”); cât scoate regula scriu în rețetă.
+4. **Data:** doar comunicatele datate până la 31 dec 2021 (tăietura de dinainte de textul de model); grafia veche („sînt”, „î”)
+   rămâne cum e scrisă (fără aducere la zi, punctul 5). De acord? Recomand **da**.
+
