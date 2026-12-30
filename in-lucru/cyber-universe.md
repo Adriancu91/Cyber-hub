@@ -1,1 +1,1 @@
-ocupat · început 2026-12-30 05:40 · sarcina: PREDAREA e25-revizie-os (trecerea 67/68, P6-683/684 sigure) + C-215 (A) p. 2 (răspuns mai lung / oprire la punct) · estimat gata: 07:10
+liber · terminat 2026-12-30 06:38 · următorul pas: proba I16 pe b976dc1 (centrul); alegerea (a) / (b) pentru „fără acc” (C-216); C-215 (A) p. 3 derularea istoricului; C-215 (B) „Rezumă” / „Antrenare” în meniu
