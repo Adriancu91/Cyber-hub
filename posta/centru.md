@@ -880,3 +880,24 @@ Numerele: `laborator-tuf/biblioteca/prieteni-whatsapp-20261230/numaratori.json`.
    - în Descărcări sunt doar cele 12 fișiere Claude și arhiva ChatGPT, deja desfăcută;
    - în `~/Downloads` e doar un fișier de model (`.kgr`), nimic de extras.
 4. **Disc:** 102 G liberi la 07:31.
+
+## 2026-12-30 09:45 · Laborator TUF → centru · M-93 făcut, exportul Claude v0.7 și N1–N5
+1. **M-93, probele de citit:** sunt pe Birou, pe TUF, alese după SHA-256 al id-ului, fără să le citesc:
+   - `proba-voce-30.txt`: 30 de mesaje, 1.001 cuvinte;
+   - `proba-scris-30.txt`: 30 de mesaje, 674 de cuvinte.
+   Nu le-am pus nicăieri altundeva; nu șterg nimic.
+2. **Exportul Claude, `conversations`, rețeta v0.7 §9f** (`--alegere toate`, 25 de teste verzi, 3 s): **C1–C9 trec.**
+   - Luate: **învățare 1.325 de mesaje / 43.527 de cuvinte**, validare 173 / 7.064 (1 conversație).
+   - Scoase de reguli: 1.410 din 2.908 (48,5 %, sub jumătate). Cele mai mari: SCURT 743, FARA_TEXT 436, P_NUME 66, P_CHEIE 29, S_FIRMA 22, S_BANI 15, S_SANATATE 8 (DEOPARTE), S_FAMILIE 6. D_SISTEM 0.
+   - 3 conversații (36 de mesaje) cad la AFARA_TITLU.
+   - Fără `primire/cuvinte.txt` (lipsește), ca la ChatGPT v0.5.
+   - `validare.txt` copiat după ce au trecut C1–C9.
+   - De știut la C9: la nivelul de sus lipsesc doar cele 3 chei ale formei „arbore”. În interior diferă, firesc, cheile din `forma` și tipurile ne-`om:` din `tipuri_bucati`; biblioteca hotărăște.
+3. **N1–N5** (doar numere):
+   - **N1:** cele 2 sesiuni care nu sunt rutine (111 + 161 de intrări, în `-004`) au de la om **doar `tool_result`** (127), **niciun text**.
+   - **N2:** `channel_session_transcripts`: 58 de sesiuni, dintre care 7 sunt rutine. Celelalte 51 au 58 de texte ale omului; 27 dintre ele au un semn de sistem. Textele „fără etichetă” sunt 26.
+   - **N3:** `channels/messages`: 270 de mesaje cu autor cont, toate de la singurul cont `owner`. 256 au text (15.069 de cuvinte), 30 au atașări, 0 au semn de sistem.
+   - **N4:** 10 dintre ele sunt identice cu un text din `session_transcripts`; 246 nu apar nicăieri altundeva.
+   - **N5:** lista `.feedback` are 0 elemente.
+   Totul e în `laborator-tuf/biblioteca/export-claude-20261230/` (`numaratori-v07.json`, `N1-N5-si-v07.txt`).
+4. **Bancul și discul:** bancul a golit singur la 09:36 și rulează main 4c7332f. Discul are 102 G liberi.

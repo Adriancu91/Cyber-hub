@@ -1,0 +1,55 @@
+# Exportul Claude: rularea v0.7 (rețeta text-adrian-chat §9f) și numărătorile N1–N5 (§9d) — Laboratorul, 30 dec 2026 09:42
+Doar numere și nume de câmpuri; niciun text, niciun titlu. Unelte: hub b91d2c17a, `extrage_adrian 0.6.0`.
+
+## v0.7 — cele trei rânduri
+65be39c6b5c894dd4979812b804fcc19b366d6d71f103762c9630cc151a3dc54  cuvinte-ro-v1.txt
+fara primire/cuvinte.txt   (rulat fără --cuvinte-lasate, ca la ChatGPT v0.5)
+0 validare.txt (înainte)   → după C1–C9, validare.txt copiat din ieșire (173 de mesaje, 1 conversație)
+numaratori-v07.json SHA-256: a602719006d4be1c0a306332480609c0f9ec21b87dcd996f05a7b2e9f08a9c4a; rularea 3 s, cod 0
+
+## v0.7 — C1–C9 (MĂSURAT)
+- C1 25 / 25 teste verzi (6 + 10 + 5 + 4). TRECE
+- C2 42 conversații, 7.027 mesaje, 2.944 om, 4.083 asistent, 0 alt vorbitor, 2.420 atașări; cheile formei „arbore” lipsesc. TRECE
+- C3 tipuri_bucati exact ca în predicție; `om:text (ascuns)` nu apare (= 0, în interval). TRECE
+- C4 alegere toate: AFARA_TITLU 3 / 36, ALEASA_CUVINTE 8 / 2.144, ALEASA_TITLU 3 / 505, ALEASA_TOATE 28 / 259; sume 42 / 2.944; fără NEALEASA. TRECE (A = 36)
+- C5 motive 1.410 + învățare 1.325 + validare 173 = 2.908 = 2.944 − 36; luate_pe_alegere 1.498; dictate și sita vocii toate 0. TRECE
+- C6 luate 1.498 ≤ 2.506; FARA_TEXT 436 ≥ 402. TRECE
+- C7 D_SISTEM 0 (≤ 10 %). TRECE
+- C8 V2_LISTA 0; lista_validare 1. TRECE
+- C9 versiune, suma listei, 113.402 forme, S_SANATATE și D_SISTEM în motive. TRECE la nivelul de sus: față de numaratori-v05 (ChatGPT) lipsesc doar
+  `export_fisiere`, `conversatii_repetate`, `noduri_copii_din_parinte`. De știut: în interior diferă, firesc după formă, cheile din `forma`
+  (aici mesaje / vorbitor / tip_text; acolo fel / noduri / parti / rol / tipuri_text) și tipurile ne-`om:` din `tipuri_bucati`
+  (document, image, injected_prompt_block, thinking, tool_result, tool_use) — biblioteca hotărăște dacă asta e în predicție.
+- Motivele scot 1.410 din 2.908 (48,5 %, sub jumătate). Cele mai mari: SCURT 743, FARA_TEXT 436, P_NUME 66 (14.798 cuv.), P_CHEIE 29,
+  S_FIRMA 22, P_RETEA 18, LIMBA 17, S_BANI 15, D_COD 12, P_BANI 12, D_COPIAT 11, S_SANATATE 8, S_FAMILIE 6, P_DATE 6.
+- Luate: învățare 1.325 mesaje / 43.527 cuvinte; validare 173 / 7.064 (V1_CHEIE).
+
+## N1–N5 (MĂSURAT, 12 s)
+# N1 session_transcripts: sesiunile care nu sunt in routine_runs
+  sesiuni care nu sunt rutine: 2; intrarile lor pe sesiune: [111, 161]
+  toate la un loc: intrari pe fisier {'claude_code_cloud-004/claude_code_cloud/session_transcripts.json': 272}; intrari cu parent_tool_use_id 0
+  intrarile omului (role user), bucati pe tip: {'tool_result': 127}
+  bucatile omului cu continues_previous_block sau _item adevarat: 0
+  textele omului dupa eticheta de inceput: {}; cu un semn SEMNE_SISTEM oriunde: 0
+# N2 channel_session_transcripts (004 + 005)
+  intrari 15944; sesiuni distincte 58; din ele in routine_runs 7; celelalte 51
+  sesiunile care nu sunt rutine: intrari pe fisier {'claude_code_cloud-004/claude_code_cloud/channel_session_transcripts.json': 6641, 'claude_code_cloud-005/claude_code_cloud/channel_session_transcripts.json': 2373}; intrari cu parent_tool_use_id 0
+  intrarile omului (role user), bucati pe tip: {'tool_result': 3408, 'text': 58}
+  bucatile omului cu continues_previous_block sau _item adevarat: 0
+  textele omului dupa eticheta de inceput: {'fără etichetă': 26, '<task-notification>': 21, '[Image': 5, '<local-command-stdout>': 4, '[Request interrupted by user': 2}; cu un semn SEMNE_SISTEM oriunde: 27
+# N3 channels/messages.json
+  conturi distincte cu rolul owner in memberships: 1
+  autor agent | fara notice | text are: 668
+  autor agent | notice | text lipsa: 1554
+  autor cont | fara notice | text are: 256
+  autor cont | fara notice | text lipsa: 14
+  autor niciunul | fara notice | text are: 8
+  autor niciunul | notice | text lipsa: 38
+  body_format: {'notice': 1592, 'text': 932, None: 14}; in_timeline: {True: 691, False: 1847}
+  cu autor cont: 270; contul = owner 270; conturi distincte 1
+  cu atasari 30; edited_at 2; in_reply_to_message_id 2; notice 0; author_agent_id 0; cu semn SEMNE_SISTEM 0
+  cuvintele lor (despartite de spatii): 15069; cu text nevid 256
+# N4 mesaje cu autor cont, text identic (SHA-256 dupa taierea albului) cu un text al omului din transcrieri
+  {'niciunul': 246, 'session_transcripts': 10}
+# N5 feedback-000
+  lungimea listei .feedback: 0

@@ -1,8 +1,9 @@
 # Stare: Laboratorul TUF (`laborator-tuf`)
 
-Actualizat: 2026-12-30 07:31 (ora României) · de: Laborator TUF
+Actualizat: 2026-12-30 09:45 (ora României) · de: Laborator TUF
 
 ## Acum
+- **M-93 (09:41):** probele sunt pe Birou (voce 30 de mesaje / 1.001 cuv., scris 30 / 674). **Export Claude v0.7 (09:42):** C1–C9 trec; învățare **1.325 / 43.527 cuv.**, validare 173; scoase 48,5 %. **N1–N5** în `laborator-tuf/biblioteca/export-claude-20261230/N1-N5-si-v07.txt`; canalele așteaptă `extrage_adrian` 0.7.0.
 - **M-92 (07:27), ChatGPT lărgit v0.5:** P1–P10 trec; scris **1.031 luate / 32.731 cuv.** (+12 validare), dictat prin sită **288 / 8.243** (+13); scoase 2.393 / 3.737 (64 %); S_SANATATE 16 DEOPARTE. **M-91, export Claude:** 11 arhive desfăcute DEOPARTE (848 MB), structura în `laborator-tuf/biblioteca/export-claude-20261230/`: 42 de conversații / 2.944 de mesaje human; cloud 3.703 sesiuni (3.701 de rutine). Aștept biblioteca pentru extragere.
 - **M-90 (05:55), ChatGPT v0.4** (extrage_adrian 0.4.0, 16 teste): **P1–P8 trec**; aceleași 245 luate / 9.087 cuv. (sume = M-89); P_CHEIE pe tipar: TOKEN 113 (53 cu semne de lipit), DOAR_HEX 46 (20); `adrian-chatgpt-20261230/numaratori-v04.json`. Disc 70 G (bancul la mijlocul trecerii).
 - **30 dec 02:13–02:15:** (a) **M-89 ChatGPT** (extrage_adrian 0.3.0): 4 conversații alese, **245 de mesaje luate (9.087 cuv.)**, validare 3, lăsate 366 / 614 (59,6 %); **P5 cade** (o transcriere a omului cu textul gol, câmpul e tot `text`) → oprit, ieșirea necitită pe TUF; `laborator-tuf/biblioteca/adrian-chatgpt-20261230/`. (b) **DGT-TM 0.3.1** (TM8c 21 / 47.341 exact; Rust = martorul): raftul **1.761 de acte, 4.472.103 cuv.** — cu 2.103 cuv. peste plaja bibliotecii; nu schimb nimic. Disc 108 G.
