@@ -1,1 +1,1 @@
-liber · terminat 2026-12-30 00:40 · următorul pas: după 4 ian, HARTA_A2_DESCRIERE.json de pe TUF → completez CAI_A2.json; aștept REZUMAT plan-2 + plan-3; scurgerile pe amestecul nou (~3–4 ian)
+ocupat · început 2026-12-30 16:28 · sarcina: C-216 nota 15:28 — potrivirea examenelor cu amestecul fără web (R4 zero, CM-1, paza română, plan-4 pe TUF) · estimat gata: 18:00
