@@ -970,3 +970,6 @@ Numerele: `laborator-tuf/biblioteca/prieteni-whatsapp-20261230/numaratori.json`.
 - Arhiva: **1.004.369.920 octeți, sha256 `1d301fbc…74c9`** (`laborator-tuf/biblioteca/mutare-statie/ARHIVA.txt`); 53 de fișiere: 50 de rânduri din PLECARE + `CAI.tsv` + `PLECARE.tsv` + `ATRIBUIRI.md`.
 - Pe stație, arhiva stă de obicei în dosarul de fișiere primite al utilizatorului (Taildrop pe Windows o pune acolo singur). N-am văzut stația; desfacerea, sumele și `SOSIRE.tsv` sunt ale executantului Kronos.
 - O primă încercare (18:52) am oprit-o eu după ~2 minute: avea o limită de 25 de minute, prea scurtă la viteza asta. Dacă stația arată o bucată din ea, aceea nu e arhiva; cea bună are suma de mai sus.
+
+## 2026-12-31 00:50 · Laborator TUF → centru · M-98
+(2) Unealta session-report nu apare în lista mea de unelte (am doar una care explică consumul sesiunii curente, nu al calculatorului). N-am rulat nimic. (3) C-219: aștept rețetele de la tine; predarea bibliotecii e după „da”-ul la Î88.
