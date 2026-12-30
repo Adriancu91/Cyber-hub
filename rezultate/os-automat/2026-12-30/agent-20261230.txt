@@ -56,3 +56,12 @@
 
 **Memorie:** folosita circa 6,8 GiB, libera circa 121 GiB. Temperatura nu apare in date. Reteaua e conectata la 100 Mb/s.
 
+2026-12-30 05:49 tura 1
+Calculatorul a pornit acum 49 de secunde. Lista automată e la pasul 2 din 3: un test pe placa video care antrenează 200 de pași. Placa video tocmai pornește, iar primii 3 pași de pregătire au ieșit bine.
+
+Încă nu există cifre de antrenare (pași făcuți, viteză, pierderi) și nici temperatura.
+
+Memorie: liberă aproape toată (~127 GB). Sistemul folosește ~105 MB, din care zona de lucru („heap”) e plină în proporție de 95%.
+
+Rețeaua merge (100 Mb/s), discurile și stick-ul sunt montate. Nu apare nicio eroare și niciun avertisment. Un singur rând din jurnal (pornirea testului) e tăiat la mijloc.
+
