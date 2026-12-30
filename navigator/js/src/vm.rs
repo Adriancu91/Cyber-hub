@@ -2008,6 +2008,10 @@ impl Vm {
         let Vm { objects, k_length, .. } = self;
         if let Some(Some(obj)) = objects.get_mut(o.0 as usize) {
             if let Kind::Array(e) = &mut obj.kind {
+                // The first element of an array without room: room for 8 at once (part 323).
+                if e.capacity() == 0 {
+                    e.reserve_exact(8);
+                }
                 e.push(v.clone());
             }
             if (i as f64) >= len {
