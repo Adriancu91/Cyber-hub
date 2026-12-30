@@ -1,6 +1,6 @@
 # Rețeta „mesajele lui Adrian din conversații” (raftul `adrian`) v0.8 — comanda C-218 (A); propusă, de verificat de centru
 
-- **v0.8 (30 dec 2026, ~13:30; notele centrului 11:31, 11:59, 12:00; Adrian 11:59 și 12:00, `DECIZII.md`):** `extrage_adrian`
+- **v0.8 (30 dec 2026, ~12:45; notele centrului 11:31, 11:59, 12:00; Adrian 11:59 și 12:00, `DECIZII.md`):** `extrage_adrian`
   **0.7.0** (hub `d38f1cd50`, 28 de teste, doar pe date inventate). (1) Motivul nou **`D_FORMAT` → DEOPARTE** (rapoartele altor
   sesiuni lipite de Adrian), cu semnele și pragurile scrise **înainte** de numărătorile M-94 (2), judecat după toate celelalte
   reguli, deci **doar scoate** mesaje (§10a). (2) **Vocea oprită** (Adrian 11:59: „Nu mai pune dictatul”): comenzile nu mai dau

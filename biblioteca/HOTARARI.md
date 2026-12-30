@@ -335,7 +335,7 @@ centrului:** dacă centrul spune altfel, se întorc (fiecare e scrisă ca să se
 | ritmul | Laboratorul lucrează în ritmul lui; fără semnale de trezire pentru asta | — |
 
 ## 2026-12-30, 11:31–12:00 — notele centrului din `COADA.md` (exportul Claude, rapoartele lipite, vocea)
-| când | hotărârea | ce am făcut (tura a cincizeci și treia, 13:30) |
+| când | hotărârea | ce am făcut (tura a cincizeci și treia, 12:45) |
 |---|---|---|
 | 11:31 | Claude v0.7 a ieșit (C1–C9 trec): manifestul `adrian-claude` + rândul din familie; **`D_FORMAT` → DEOPARTE** pentru rapoartele altor sesiuni lipite de Adrian, la toate exporturile, rulat din nou înainte de „gata”; la canale: câte mesaje are contul `owner` cu text | manifestul `adrian-claude-2026-12-30-v07`; `extrage_adrian` 0.7.0 (`D_FORMAT`, semnele și pragurile scrise înainte de M-94 (2), doar scoate; `--iesire-veche`); rețeta v0.8 §10a–§10b; canalele: **256** (§10c) |
 | 11:56 | sita a doua pentru voce | **anulată** la 11:59, nefăcută |

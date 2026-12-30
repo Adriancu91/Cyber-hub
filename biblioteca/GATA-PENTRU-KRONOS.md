@@ -1,6 +1,6 @@
 # Rafturile „gata de folosit” pentru Kronos — lista de semnat de centru (C-216 (T) 2)
 
-Scris de sesiunea `biblioteca`, tura a treizeci și opta, 28 dec 2026, 18:25 (la zi 18:36; §1c adăugat în tura a patruzeci și șaptea, 30 dec ~01:00; §1c la zi 30 dec 13:30: Claude intră, vocea oprită de Adrian). **„Gata”** = fișa de verificare cu proba de 30
+Scris de sesiunea `biblioteca`, tura a treizeci și opta, 28 dec 2026, 18:25 (la zi 18:36; §1c adăugat în tura a patruzeci și șaptea, 30 dec ~01:00; §1c la zi 30 dec 12:45: Claude intră, vocea oprită de Adrian). **„Gata”** = fișa de verificare cu proba de 30
 trecută (≥ 27 / 30), hotărârea centrului (sau a lui Adrian) la întrebările raftului și sumele Laboratorului de pe TUF
 potrivite la octet cu rețeta. **Nu e „aprobat”**: ce intră în antrenare hotărăște Adrian, după filtrul lui Kronos față de
 examene. Coloana „propun” e propunerea mea; **centrul o semnează** (rândul de la sfârșit). Cuvintele: MĂSURAT pe TUF
