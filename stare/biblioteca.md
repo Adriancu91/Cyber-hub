@@ -21,8 +21,7 @@
 
 ## Urmează
 - Numerele v0.5 → P1–P10, manifestul `adrian-chatgpt-2026-12-30-v05.json`, rândul vocii („pe drum, aștept proba lui Adrian”);
-  propunerile pentru `S_SANATATE` și pentru dictatele fără diacritice, după cifre.
-- Î80 → proba 4 / v0.4 `wikipedia-ro-proiect`; Î76, Î79 după centru; `old.gov.md`.
+  propunerile pentru `S_SANATATE` și dictatele fără diacritice, după cifre. Apoi Î80 → `wikipedia-ro-proiect`; `old.gov.md`.
 
 ## Blocaje
 - Aștept centrul (părere): **Î85** — sita vocii: P = 90 %, diacriticele contează, lista din Wikisource + Europarl, `S_SANATATE` larg
