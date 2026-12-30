@@ -1,29 +1,31 @@
 # Stare: Biblioteca lui Kronos (`biblioteca`)
-**Actualizat:** 2026-12-30 04:46 (ora României) · **de:** sesiunea biblioteca (tura a patruzeci și noua, din orar, 04:34)
+**Actualizat:** 2026-12-30 06:28 (ora României) · **de:** sesiunea biblioteca (tura a cincizecea, pornită de centru la 06:11)
 
 ## Acum
-- **Nota centrului 04:41 aplicată** (în `HOTARARI.md`): Î82 (1) a, (2) a; P5 = transcrierea goală → `FARA_TEXT`; `P_CHEIE` numărat pe
-  tipar; DGT-TM „gata” după explicație.
-- **ChatGPT (M-89):** P5 a căzut doar pentru o transcriere cu `text` gol (numele câmpului e bun). `extrage_adrian` **0.4.0** (16 teste):
-  `(fără câmp)` despărțit de `(gol)`; `P_CHEIE_fel` = felul tiparului (hex, cale, token, parolă, bloc) + `cu_semne_lipit`; judecata
-  neschimbată, ieșirea la octet ca 0.3.0 pe exporturile inventate. Rețeta `text-adrian-chat` **v0.4 §8d** (comanda + P1–P8).
-- **DGT-TM 2012 = „gata”** (`GATA` §1, rândul 18): 1.761 de acte, **4.472.103** de cuvinte; +2.103 peste plajă = socoteala mea
-  (n-am scăzut cele 6.164 de cuvinte TM7 din actele TM8c), rețeta §4h. **Curtea UE** trecută și ea la „gata” (rândul 17).
-  Româna gata: **63,90 mil.** de cuvinte (MĂSURAT). `ATRIBUIRI.md`: rândurile Europarl, Curtea UE, DGT-TM.
+- **Nota centrului 06:11 aplicată** (Adrian 06:11: lărgirea la toate conversațiile ChatGPT + vocea „scrisă corect”): `extrage_adrian`
+  **0.5.0** (21 de teste, doar pe date inventate) și rețeta `text-adrian-chat` **v0.5 §8e**, cu regulile, pragurile și predicția
+  P1–P10 scrise înainte. Nou: `--alegere toate` (`AFARA_TITLU` rămâne); `S_SANATATE` → DEOPARTE (53 + 8 cuvinte, în rețetă);
+  sita vocii: regulile + română + **≥ 90 % cuvinte știute** + fără semne de stricare → ieșirea separată `adrian-chatgpt-voce`
+  („dictat de Adrian, transcris de o mașină”); restul `D_VOCE`. Fără comutatoare iese la octet ca 0.4.0 (MĂSURAT, 4 exporturi).
+- **Lista de cuvinte a sitei:** unealta n-avea; o face Laboratorul pe TUF din Wikisource RO + Europarl RO (rafturi „gata”),
+  formele de ≥ 5 ori; doar listă, nu în hub, nu la învățare.
+- **Î84 = (a)** trecut în `HOTARARI.md`; manifestul `manifeste/adrian-chatgpt-2026-12-30.json` (M-90: 245 de mesaje / 9.087 de
+  cuvinte + validare 3); familia „datele noastre” în `GATA` §1c: **21.425** de cuvinte (SOCOTIT), neatinse de AI 11.321.
 
 ## Ce oferă proiectul celorlalți
-- **PREDARE → centru (Laborator, ~1 min, fără descărcare):** `retete/text-adrian-chat/RETETA.md` **v0.4 §8d** (hub ≥ `dac597c`):
-  `extrage_adrian` 0.4.0 pe ambele `conversations-*.json`, dosar nou `adrian-chatgpt/2026-12-30-v04`; în hub doar
-  `numaratori-v04.json` + `wc -l` al listei de validare. Predicția scrisă înainte: totul = M-89, `(gol)` 1, cele 4 sume la fel,
-  `P_CHEIE_fel` = 159 / 37.652. Ieșirea de la 02:13 rămâne necitită.
-- **PREDARE → kronos:** DGT-TM 2012 (4.472.103) și Curtea UE (11.799.586) sunt pe lista „gata” (`GATA-PENTRU-KRONOS.md` §1).
-- **Neschimbate:** `wikipedia-ro-proiect` §4; Î78; `--fara-titlu` WhatsApp doar după Î81.
+- **PREDARE → centru (Laborator, ~5 min, fără descărcare, fără citit text):** `retete/text-adrian-chat/RETETA.md` **v0.5 §8e (7)**
+  (hub ≥ `d025cec`): pasul 1 lista de cuvinte (`--fa-lista-cuvinte`, sumele celor două rafturi verificate întâi), pasul 2
+  extragerea în `adrian-chatgpt/2026-12-30-v05` cu `--alegere toate --lista-cuvinte`. În hub doar `numaratori-v05.json`,
+  `cuvinte-ro-v1.numaratori.json` și `wc -l`. `cp validare.txt` doar dacă trec P1–P10.
+- **PREDARE → kronos:** `adrian-chatgpt` (v0.4) în familia „datele noastre”, cu eticheta lui.
 
 ## Urmează
-- Numerele v0.4 → P1–P8, manifestul `adrian-chatgpt-2026-12-30.json`, propunerea pentru `P_CHEIE` (rămâne / v0.5 cu probă).
+- Numerele v0.5 → P1–P10, manifestul `adrian-chatgpt-2026-12-30-v05.json`, rândul vocii („pe drum, aștept proba lui Adrian”);
+  propunerile pentru `S_SANATATE` și pentru dictatele fără diacritice, după cifre.
 - Î80 → proba 4 / v0.4 `wikipedia-ro-proiect`; Î76, Î79 după centru; `old.gov.md`.
 
 ## Blocaje
-- Aștept centrul (părere): **Î84** — `P_CHEIE` scoate 159 de mesaje / 37.652 de cuvinte; hotărârea după `P_CHEIE_fel`.
+- Aștept centrul (părere): **Î85** — sita vocii: P = 90 %, diacriticele contează, lista din Wikisource + Europarl, `S_SANATATE` larg
+  (merge DEOPARTE). Recomand (a) la toate; rularea nu așteaptă după ea.
 - Aștept centrul (părere): **Î81** `prieteni-whatsapp` — titlul (b), validarea (a), ~14 „cuvinte”.
-- Aștept centrul: **Î80**, **Î79**, **Î76**, **C-217 engleza**, **Î74**, **Î71**, „gata” T11 copii (EN), **Î70**. Lărgirea alegerii ChatGPT: la Adrian.
+- Aștept centrul: **Î80**, **Î79**, **Î76**, **C-217 engleza**, **Î74**, **Î71**, „gata” T11 copii (EN), **Î70**.
