@@ -85,3 +85,10 @@ Rețeaua merge (100 Mb/s), discurile și stick-ul sunt montate. Nu apare nicio e
 
 **Abateri:** nu sunt erori sau avertismente. Doua mici observatii din jurnal: placa de retea nu a trimis semnalul ca a terminat initializarea (totusi functioneaza), iar pasii ei de pornire au fost testati doar pe simulare. Cititorul de carduri e gol, ceea ce e normal.
 
+2026-12-30 17:45 tura 1
+- **Acum ruleaza** lista automata, la ultimul pas: **[3/3] antrenarea punct-513**. In jurnal nu apar inca cifre de antrenare (pasi, viteza, pierderi). Calculatorul e pornit de aproximativ 7 minute.
+- **Testul placii video a trecut complet:** toti cei 17 pasi au mers, cu 32.456 scrieri, iar cele 16 simboluri calculate pe placa au fost verificate cu procesorul. Raportul e salvat pe stick si a fost trimis cu succes in hub.
+- **Abatere:** in pasul „i8e-golden”, sistemul a blocat 11 scrieri cerute in afara zonei permise. Testul a trecut totusi.
+- **Abatere:** un proces (firul 9) a fost oprit fortat (cod -9), la 405 s.
+- **Memorie:** sunt libere aproximativ 126 GB, iar aproximativ 1,5 GB sunt folositi. Reteaua e conectata (100 Mb/s). Temperatura nu apare in date.
+
