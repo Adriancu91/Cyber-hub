@@ -1,4 +1,14 @@
-# Rețeta „mesajele lui Adrian din conversații” (raftul `adrian`) v0.6 — comanda C-218 (A); propusă, de verificat de centru
+# Rețeta „mesajele lui Adrian din conversații” (raftul `adrian`) v0.7 — comanda C-218 (A); propusă, de verificat de centru
+
+- **v0.7 (30 dec 2026, ~09:30; Adrian 30 dec 08:57, `DECIZII.md`; nota centrului 08:58 din `COADA.md`):** la exportul Claude
+  (`conversations`) **aceleași reguli ca la ChatGPT**: `--alegere toate`, `--cuvinte-lasate` și lista de cuvinte ca la v0.5;
+  implicitul „doar proiectele” nu mai e folosit la niciun export al lui Adrian. **Comanda v0.6 (§9b) și predicția C1–C8 (§9c) se
+  înlocuiesc** cu §9f (comanda) și §9g (predicția C1–C9), scrise înainte de orice rulare (Laboratorul n-a rulat v0.6: în hub nu e
+  `numaratori-v06.json`). Unealta rămâne **0.6.0** (comutatorul exista de la 0.5.0, merge la ambele forme); un test nou,
+  `alegerea_toate_pe_forma_lista` (25 de teste, doar pe date inventate). Am găsit și o greșeală în §9c C2 (cheile formei „arbore”). MĂSURAT pe exportul inventat: cu și fără `--alegere toate`,
+  toate fișierele de ieșire la octet la fel, iar în `numaratori.json` diferă doar rândul `alegere` (și, cu lista de
+  cuvinte dată, `sita_voce_reguli`: forma comenzii din §9f încercată întreagă, cu o listă de `--cuvinte-lasate` care lipsește). Î85 = a / a / a; Î86 = (a),
+  pentru canale, mai târziu (0.7.0, §9d CC4).
 
 - **v0.6 (30 dec 2026, ~08:45; nota centrului 08:31, structura exportului Claude M-91):** forma „listă” (§1) **confirmată** pe
   `conversations` (42 de conversații, 2.944 de mesaje ale omului); `extrage_adrian` **0.6.0**: la om se numără tipul bucăților
@@ -401,8 +411,10 @@ nou față de §1 și cum se tratează (0.6.0; 24 de teste, doar pe exportul inv
    amândouă (nu aleg eu „varianta bună”). Se vede în numere doar dacă Adrian a editat mult.
 6. **Alegerea:** implicit **doar proiectele** (§3), cum a cerut centrul; `--alegere toate` doar după o notă nouă a centrului cu
    „da”-ul lui Adrian.
+   **v0.7: „da”-ul a venit** (Adrian 30 dec 08:57, nota centrului 08:58) → `--alegere toate` (§9f).
 
 ### 9b. Comanda pentru Laborator (~3 min, fără descărcare, fără citit text; hub ≥ commitul cu 0.6.0)
+**Înlocuită de §9f (v0.7). Nu se mai rulează.**
 ```sh
 H=<hub>; B=<dosarul bibliotecii>; E3=<exportul Claude desfăcut, DEOPARTE>; P=$H/biblioteca/unelte/extrage_adrian/target/release/extrage_adrian
 (cd $H/biblioteca/unelte/extrage_adrian && cargo test --release --offline && cargo build --release --offline)   # 24 verzi (6+10+5+3)
@@ -414,6 +426,7 @@ $P --export $E3/conversations-000/conversations.json --iesire $D --validare-vech
 (MĂSURAT de Laborator); desfăcut ~0,6–1,2 GB (SOCOTIT, ca în §5).
 
 ### 9c. Predicția (scrisă înainte; un punct căzut → oprire, numerele în hub, eu fac v0.7)
+**Înlocuită de §9g (v0.7), odată cu comanda.**
 - **C1** testele 24 / 24.
 - **C2** `export`: `conversatii` 42, `mesaje` 7.027, `mesaje_om` 2.944, `mesaje_asistent` 4.083, `mesaje_alt_vorbitor` 0;
   `atasari` 2.420 (= 156 `attachments` + 2.264 `files`, SOCOTIT din structură); `export_fisiere` 1; `conversatii_repetate` 0.
@@ -483,3 +496,52 @@ agent, 1.592 au `notice` (anunț de sistem), 932 au `text` — acolo pare să st
 - **`light_metadata`** (`users.json`: e-mail și nume; `login_history.json`: 33 de autentificări cu adresa IP, țara, navigatorul;
   `billing.json`): date de cont și personale → **niciodată**, nici în hub, nici în bibliotecă; propun ca arhiva să rămână
   nedesfăcută mai departe.
+
+### 9f. v0.7: comanda pentru Laborator — `conversations` cu **alegerea „toate”** (Adrian 08:57; ~3 min, fără descărcare, fără citit text)
+Aceleași reguli ca la exportul ChatGPT (§8e): alegerea „toate” (`AFARA_TITLU` rămâne, cele despre proiecte își păstrează numele,
+restul `ALEASA_TOATE`); toate regulile pe mesaj, în ordinea §2 + `S_SANATATE` (§8e (3)) + `D_SISTEM` (§9a (3)), cu **aceeași listă**
+`--cuvinte-lasate` ca la ChatGPT; lista de cuvinte a sitei vocii dată la fel (aici nu e voce: forma „listă” n-are transcrieri, deci
+nu schimbă nimic, dar regulile și numerele stau ca la ChatGPT). Hub-ul la commitul cu rețeta v0.7 (sau mai nou).
+```sh
+H=<hub>; B=<dosarul bibliotecii>; E3=<exportul Claude desfăcut, DEOPARTE>; P=$H/biblioteca/unelte/extrage_adrian/target/release/extrage_adrian
+(cd $H/biblioteca/unelte/extrage_adrian && cargo test --release --offline && cargo build --release --offline)   # 25 verzi (6+10+5+4)
+L=$B/liste/cuvinte-ro-v1.txt; sha256sum $L     # = 65be39c6b5c894dd4979812b804fcc19b366d6d71f103762c9630cc151a3dc54 (M-92); altă sumă → oprire
+K=$B/primire/cuvinte.txt; sha256sum $K 2>/dev/null || echo "fara $K"   # aceeași listă ca la rularea ChatGPT v0.5; rândul → în hub
+mkdir -p $B/adrian-claude; V=$B/adrian-claude/validare.txt; touch $V; wc -l $V    # → în hub (aștept 0: listă nouă)
+D=$B/adrian-claude/2026-12-30-v07      # dosar nou; dacă există, oprire
+$P --export $E3/conversations-000/conversations.json --iesire $D --alegere toate --lista-cuvinte $L --cuvinte-lasate $K --validare-veche $V
+```
+În hub (`laborator-tuf/biblioteca/export-claude-20261230/`) doar `numaratori-v07.json` și cele trei rânduri (`sha256sum $L`, `$K`,
+`wc -l $V`); `cp $D/validare.txt $V` **doar dacă trec C1–C9**. Textul, raportul și `deoparte/` rămân pe TUF, necitite. Ieșirea
+`2026-12-30-v06`, dacă a fost făcută între timp, rămâne nefolosită (nu se șterge).
+
+### 9g. Predicția v0.7 (scrisă înainte; un punct căzut → oprire, numerele în hub, eu fac v0.8)
+Ce știu din structură (M-91, MĂSURAT de Laborator): 42 de conversații, 2.944 de mesaje ale omului, 2.898 de bucăți `om:text`
+(2.505 fără etichetă la început, 392 goale, 1 care începe cu „[Cau”). Titlurile nu le știe nimeni din hub, deci câte cad la
+`AFARA_TITLU` nu se poate spune dinainte; îl notez cu **A** (mesajele omului din conversațiile `AFARA_TITLU`).
+- **C1** testele 25 / 25.
+- **C2** `export`: `conversatii` 42, `mesaje` 7.027, `mesaje_om` 2.944, `mesaje_asistent` 4.083, `mesaje_alt_vorbitor` 0;
+  `atasari` 2.420 (SOCOTIT: 156 + 2.264). Cheile `export_fisiere`, `conversatii_repetate`, `noduri_copii_din_parinte` **nu apar**
+  (le scrie doar forma „arbore”; MĂSURAT pe exportul inventat — §9c C2 le aștepta greșit, încă un motiv că se înlocuiește).
+- **C3** `tipuri_bucati` ca la §9c C3 (fără `om:`: `document` 199, `image` 569, `injected_prompt_block` 120, `text` 7.956,
+  `thinking` 12.002, `tool_result` 22.230, `tool_use` 22.252; cu `om:`: `om:text` 2.898, `om:image` 569, `om:document` 199,
+  `om:injected_prompt_block` 120, `om:tool_result` 46, iar `om:text (ascuns)` între 0 și 2.898 — cele ascunse sunt numărate **și**
+  în `om:text`, MĂSURAT pe exportul inventat: 5 și 1); nicio altă cheie.
+- **C4** `alegere` = `toate`; în `alegere_conversatii` doar cheile `AFARA_TITLU`, `ALEASA_TITLU`, `ALEASA_CUVINTE`, `ALEASA_TOATE`
+  (oricare poate lipsi; **`NEALEASA` nu apare**); suma lor = 42 de conversații și 2.944 de mesaje ale omului.
+- **C5** închiderea: suma `motive` + `invatare` + `validare` (mesaje) = **2.944 − A**; suma `luate_pe_alegere` = `invatare` +
+  `validare` (mesaje); `dictate.mesaje` 0, `motive_dictate` toate 0, `sita_voce` toate 0, `invatare_voce` și `validare_voce` 0.
+- **C6** luate (`invatare` + `validare`, mesaje) ≤ **2.506** (bucățile `om:text` nevide, 2.505 + 1; un mesaj luat are cel puțin una);
+  `FARA_TEXT` ≥ **438 − A** (= 2.944 − 2.506, SOCOTIT; bucățile ascunse doar îl măresc).
+- **C7** `D_SISTEM` ≤ 10 % din cele 2.944 − A; **peste → oprire** (ca la §9c C6).
+- **C8** `validare.de_ce.V2_LISTA` 0 (lista e nouă, `wc -l` 0); `lista_validare` ≥ 1 dacă sunt ≥ 10 conversații cu mesaje luate.
+- **C9** `versiune` = `extrage_adrian 0.6.0`; `sita_voce_reguli.lista_cuvinte_sha256` = suma lui `$L` de mai sus și
+  `lista_cuvinte_forme` = **113.402** (M-92); `motive` are și `S_SANATATE`, și `D_SISTEM`; nicio cheie în plus față de
+  `numaratori-v05.json` al ChatGPT, în afară de cheile `om:*` din `tipuri_bucati` și `D_SISTEM` (MĂSURAT pe exportul inventat:
+  față de ea lipsesc doar cele trei chei ale formei „arbore” de la C2).
+- **De știut (nu oprește):** dacă motivele scot peste jumătate din cele 2.944 − A, întreb centrul înainte de „gata” (punctul 6 din
+  `CLAUDE.md`, ca la Î84); ce scot `S_SANATATE`, `S_FAMILIE`, `S_FIRMA`, `S_BANI` se vede în numere (acum intră și conversațiile din
+  afara proiectelor, unde sunt cele mai multe) și le duc centrului. **„Gata”** doar după proba de 30 citită de Adrian pe TUF, ca la
+  ChatGPT. Manifestul: `manifeste/adrian-claude-2026-12-30-v07.json`; rândul în `GATA` §1c, familia „datele noastre”.
+- **Canalele** (`channels/messages.json`, Î86 = a): separat, după N1–N5, cu `extrage_adrian` 0.7.0 și predicția lor scrisă înainte;
+  ieșirea `adrian-claude-canale`, validarea pe fir, aceeași alegere „toate”. Nimic din cloud până atunci.

@@ -74,3 +74,25 @@ fn rularea_pe_exportul_inventat() {
     assert_eq!(motive, vec![None, None, Some("D_SISTEM"), Some("FARA_TEXT"), Some("FARA_TEXT"), Some("FARA_TEXT")]);
     assert_eq!(r.mesaje[1].text, "Pune deoparte tot ce nu am tastat eu în fereastră, chiar dacă pare scris de mine la prima vedere.");
 }
+
+#[test]
+fn alegerea_toate_pe_forma_lista() {
+    // rețeta v0.7 §9f (Adrian 30 dec 08:57: „aceleași reguli ca la ChatGPT”): `--alegere toate` și la forma „listă”.
+    // Aceeași conversație inventată, cu un titlu fără proiecte (un singur mesaj cu cuvânt-cheie: sub prag).
+    let (c, _) = exportul();
+    let mut c2 = c[0].clone();
+    c2.titlu = "Planuri de vacanță la munte".into();
+    assert_eq!(alege_cu(&c2, false), Alegere::Nealeasa);
+    assert_eq!(alege_cu(&c2, true), Alegere::Toate);
+    // regulile pe mesaj rămân aceleași: aceleași motive ca la conversația aleasă după titlu
+    let a = ruleaza_cu(&c, &[], &[], &Optiuni { toate: false, lexicon: None });
+    let b = ruleaza_cu(&[c2.clone()], &[], &[], &Optiuni { toate: true, lexicon: None });
+    assert_eq!(b.alegeri, vec![Alegere::Toate]);
+    let ma: Vec<Option<&str>> = a.mesaje.iter().map(|m| m.motiv).collect();
+    let mb: Vec<Option<&str>> = b.mesaje.iter().map(|m| m.motiv).collect();
+    assert_eq!(ma, mb);
+    // `AFARA_TITLU` rămâne și la „toate”
+    let mut c3 = c[0].clone();
+    c3.titlu = "Factura firmei pe decembrie".into();
+    assert_eq!(alege_cu(&c3, true), Alegere::AfaraTitlu);
+}

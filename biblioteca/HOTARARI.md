@@ -325,3 +325,11 @@ centrului:** dacă centrul spune altfel, se întorc (fiecare e scrisă ca să se
 | 08:31 (1) | `conversations`: confirm forma listă și dau comanda; alegerea implicit doar proiectele | **făcut:** rețeta v0.6 §9a–§9c, `extrage_adrian` 0.6.0 (`om:<tip>`, bucata ascunsă lăsată, `D_SISTEM`), predicția C1–C8 |
 | 08:31 (2) | `claude_code_cloud`: regula înainte, pe structură; doar sesiunile care nu sunt rutine, doar text tastat, la îndoială DEOPARTE; fără regulă sigură nu se ia nimic | **făcut:** §9d CC1–CC5 + numărătorile N1–N5; nimic luat; Î86 (canalele) |
 | 08:31 (3) | `memories`, `reflections`, `frames`, `light_metadata`, `feedback`: ce sunt; implicit nu se iau | **făcut:** §9e — niciuna nu se ia; `light_metadata` niciodată |
+
+## 2026-12-30 08:58 — ADRIAN 08:57: exportul Claude cu regulile ChatGPT; Î85, Î86 (trecute de tura a cincizeci și doua, 30 dec 2026, ~09:35)
+| # | ce s-a hotărât | ce am făcut |
+|---|---|---|
+| 08:57 | Adrian: „Aplică și la extragerea din claude regulile la fel ca la gpt” → `conversations` din exportul Claude cu **`--alegere toate`**, `S_SANATATE` DEOPARTE, dictatul doar prin sită; `D_SISTEM` rămâne; implicitul „doar proiectele” nu mai e folosit la niciun export al lui Adrian | **făcut:** rețeta `text-adrian-chat` v0.7 — comanda §9f și predicția C1–C9 §9g (înlocuiesc §9b–§9c, înainte de rulare); test nou (25); `extrage_adrian` rămâne 0.6.0 |
+| Î85 | (1) **a**, pragul 90 %; (2) **a**, diacriticele contează, cele fără ele se numără și nu trec (a doua etichetă doar dacă cere Adrian); (3) **a**, lista din cele două rafturi; probele de 30 hotărăsc dacă sita a ales bine | nimic de schimbat (așa e în §8e) |
+| Î86 | **(a)**: mesajele din canale se iau după CC4 (doar contul `owner`, cu text, fără `notice`, agent, rutină, atașări; apoi `D_SISTEM` și regulile pe mesaj, alegerea „toate”), după N3–N4 și `extrage_adrian` 0.7.0; canalul e cel mai probabil chatul centrului; `S_*` și `P_*` rămân sita; ieșire separată `adrian-claude-canale`, validare pe fir | după numărătorile N1–N5 ale Laboratorului: 0.7.0 + predicția |
+| ritmul | Laboratorul lucrează în ritmul lui; fără semnale de trezire pentru asta | — |
