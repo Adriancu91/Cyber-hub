@@ -1,0 +1,18 @@
+{
+ "claude_code_cloud": [
+  {
+   "account_uuid": "cont-proprietar-inventat",
+   "channel_id": "canal-1",
+   "role": "owner",
+   "joined_at": "2026-12-01T00:00:00Z",
+   "left_at": null
+  },
+  {
+   "account_uuid": "cont-proprietar-inventat",
+   "channel_id": "canal-2",
+   "role": "owner",
+   "joined_at": "2026-12-01T00:00:00Z",
+   "left_at": null
+  }
+ ]
+}

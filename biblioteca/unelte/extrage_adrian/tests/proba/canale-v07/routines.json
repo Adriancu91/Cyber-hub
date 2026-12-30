@@ -1,0 +1,10 @@
+{
+ "claude_code_cloud": [
+  {
+   "routine_id": "r1",
+   "name": "inventat",
+   "prompt": "Ești sesiunea inventată care citește regulile și lucrează mai departe la biblioteca lui Kronos.",
+   "prompt_withheld": false
+  }
+ ]
+}

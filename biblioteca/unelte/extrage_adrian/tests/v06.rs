@@ -67,7 +67,7 @@ fn semnele_de_sistem_merg_deoparte() {
 #[test]
 fn rularea_pe_exportul_inventat() {
     let (c, _) = exportul();
-    let r = ruleaza_cu(&c, &[], &[], &Optiuni { toate: false, lexicon: None });
+    let r = ruleaza_cu(&c, &[], &[], &Optiuni { toate: false, lexicon: None, fara_format: false });
     assert_eq!(r.alegeri.len(), 1);
     assert!(r.alegeri[0].aleasa());
     let motive: Vec<Option<&str>> = r.mesaje.iter().map(|m| m.motiv).collect();
@@ -85,8 +85,8 @@ fn alegerea_toate_pe_forma_lista() {
     assert_eq!(alege_cu(&c2, false), Alegere::Nealeasa);
     assert_eq!(alege_cu(&c2, true), Alegere::Toate);
     // regulile pe mesaj rămân aceleași: aceleași motive ca la conversația aleasă după titlu
-    let a = ruleaza_cu(&c, &[], &[], &Optiuni { toate: false, lexicon: None });
-    let b = ruleaza_cu(&[c2.clone()], &[], &[], &Optiuni { toate: true, lexicon: None });
+    let a = ruleaza_cu(&c, &[], &[], &Optiuni { toate: false, lexicon: None, fara_format: false });
+    let b = ruleaza_cu(&[c2.clone()], &[], &[], &Optiuni { toate: true, lexicon: None, fara_format: false });
     assert_eq!(b.alegeri, vec![Alegere::Toate]);
     let ma: Vec<Option<&str>> = a.mesaje.iter().map(|m| m.motiv).collect();
     let mb: Vec<Option<&str>> = b.mesaje.iter().map(|m| m.motiv).collect();

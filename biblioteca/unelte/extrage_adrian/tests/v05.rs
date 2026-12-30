@@ -114,7 +114,7 @@ fn implicit_ca_inainte_doar_proiectele_si_vocea_deoparte() {
 #[test]
 fn toate_conversatiile_cu_sita_vocii() {
     let conv = exportul();
-    let opt = Optiuni { toate: true, lexicon: Some(lexicon()) };
+    let opt = Optiuni { toate: true, lexicon: Some(lexicon()), fara_format: false };
     let r = ruleaza_cu(&conv, &[], &[], &opt);
     let al: Vec<&str> = r.alegeri.iter().map(|a| a.nume()).collect();
     assert_eq!(al, ["ALEASA_TITLU", "ALEASA_TOATE", "AFARA_TITLU"]); // AFARA_TITLU rămâne
@@ -143,7 +143,7 @@ fn toate_conversatiile_cu_sita_vocii() {
         assert!(v.windows(2).all(|w| w[0] == w[1]), "conversația {} e ruptă la validare", ci);
     }
     // aceeași rulare fără listă de cuvinte: toate mesajele dictate rămân D_VOCE, scrisul la fel
-    let r2 = ruleaza_cu(&conv, &[], &[], &Optiuni { toate: true, lexicon: None });
+    let r2 = ruleaza_cu(&conv, &[], &[], &Optiuni { toate: true, lexicon: None, fara_format: false });
     for (a, b) in r.mesaje.iter().zip(r2.mesaje.iter()) {
         if a.voce {
             assert_eq!((b.motiv, b.sita), (Some("D_VOCE"), Some("OPRITA")));

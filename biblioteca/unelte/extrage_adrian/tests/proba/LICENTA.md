@@ -14,3 +14,7 @@ sesiunea `biblioteca` (exportul făcut de un program al nostru, lista și textel
 `export-lista-v06.json` (30 dec 2026) e tot **inventat** de sesiunea `biblioteca`, după forma „listă” **confirmată** pe
 structura exportului Claude urcată de Laborator (`laborator-tuf/biblioteca/export-claude-20261230/STRUCTURA.txt`: doar nume
 de câmpuri și numărători); niciun rând real. Licența: MIT.
+
+`canale-v07/` (`messages.json`, `channels.json`, `memberships.json`, `routines.json`; 30 dec 2026, 0.7.0) sunt tot **inventate** de
+sesiunea `biblioteca` (scrise de un program al nostru, după numele câmpurilor din `STRUCTURA.txt` a exportului Claude: doar nume de
+câmpuri); niciun rând real, niciun id real. Licența: MIT.

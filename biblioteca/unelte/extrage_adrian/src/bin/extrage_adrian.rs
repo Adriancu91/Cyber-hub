@@ -3,8 +3,14 @@
 //! extrage_adrian --export <conversations.json> [--export <al doilea> …] --iesire <dosar nou> [--fel lista|arbore]
 //!                [--forma forma.txt] [--cuvinte-lasate cuvinte.txt] [--validare-veche validare.txt]
 //!                [--alegere proiecte|toate] [--lista-cuvinte lista.txt]
+//! extrage_adrian --fel canale --export <channels/messages.json> --canale <channels.json> --membri <memberships.json>
+//!                [--rutine <routines.json>] --iesire <dosar nou> [ca mai sus]
+//!                [--iesire-veche <dosarul unei rulări vechi>] [--fara-format]
 //! extrage_adrian --fa-lista-cuvinte --din <texte.jsonl> [--din <altele.jsonl> …] --lista <lista.txt nouă> [--prag 5]
 //! ```
+//! 0.7.0 (rețeta v0.8 §10): motivul `D_FORMAT` (DEOPARTE, pornit mereu; `--fara-format` doar pentru comparații);
+//! `--fel canale` (CC4: mesajele contului `owner` din canale, pe fire); `--iesire-veche` compară mesajele luate acum cu
+//! cele luate de o rulare veche (după id și SHA-256 al textului; doar numere, `fata_de_iesirea_veche`).
 //! 0.6.0 (rețeta v0.6 §9): forma „listă” a exportului Claude confirmată; `om:<tip>`, bucățile ascunse ale omului lăsate, `D_SISTEM`.
 //! 0.5.0 (rețeta v0.5 §8e): `--alegere toate` = toate conversațiile (implicit `proiecte`, ca înainte; `AFARA_TITLU`
 //! rămâne); `--lista-cuvinte` pornește sita vocii (fără ea, mesajele dictate rămân toate `D_VOCE`, ca în 0.4.0); cele care
@@ -176,10 +182,11 @@ fn main() {
     if exporturi.is_empty() {
         opreste("lipsește --export");
     }
-    let arbore = match ia("--fel").as_deref() {
-        None | Some("lista") => false,
-        Some("arbore") => true,
-        Some(_) => opreste("--fel e lista sau arbore"),
+    let (arbore, canale) = match ia("--fel").as_deref() {
+        None | Some("lista") => (false, false),
+        Some("arbore") => (true, false),
+        Some("canale") => (false, true),
+        Some(_) => opreste("--fel e lista, arbore sau canale"),
     };
     let mut f = Forma::default();
     let mut fa = FormaArbore::default();
@@ -237,15 +244,41 @@ fn main() {
     let mut conv: Vec<Conversatie> = Vec::new();
     let mut vz = Vazut::default();
     let mut ids = std::collections::BTreeSet::new();
-    for cale in &exporturi {
-        let (sha, j) = citeste_fisier(cale);
-        if shas.contains(&sha) {
-            opreste(&format!("același fișier de export dat de două ori: {}", cale));
+    let mut vcan: Option<VazutCanale> = None;
+    let mut shas_canale: Vec<String> = Vec::new();
+    if canale {
+        if exporturi.len() != 1 {
+            opreste("--fel canale: un singur --export (channels/messages.json)");
         }
+        let (sha, j) = citeste_fisier(&exporturi[0]);
         shas.push(sha);
-        let (c, v) = if arbore { citeste_export_arbore(&j, &fa) } else { citeste_export(&j, &f) }.unwrap_or_else(|e| opreste(&e));
+        let mut alte = Vec::new();
+        for k in ["--canale", "--membri"] {
+            let c = ia(k).unwrap_or_else(|| opreste(&format!("--fel canale cere {}", k)));
+            let (s2, j2) = citeste_fisier(&c);
+            shas_canale.push(s2);
+            alte.push(j2);
+        }
+        let rut = ia("--rutine").map(|c| {
+            let (s3, j3) = citeste_fisier(&c);
+            shas_canale.push(s3);
+            j3
+        });
+        let (c, v, vc) = citeste_canale(&j, &alte[0], &alte[1], rut.as_ref()).unwrap_or_else(|e| opreste(&e));
         drop(j);
         uneste(&mut conv, &mut vz, c, v, &mut ids);
+        vcan = Some(vc);
+    } else {
+        for cale in &exporturi {
+            let (sha, j) = citeste_fisier(cale);
+            if shas.contains(&sha) {
+                opreste(&format!("același fișier de export dat de două ori: {}", cale));
+            }
+            shas.push(sha);
+            let (c, v) = if arbore { citeste_export_arbore(&j, &fa) } else { citeste_export(&j, &f) }.unwrap_or_else(|e| opreste(&e));
+            drop(j);
+            uneste(&mut conv, &mut vz, c, v, &mut ids);
+        }
     }
     let sha_export = shas.join(",");
     let lasate = citeste_lista(&ia("--cuvinte-lasate"));
@@ -268,7 +301,8 @@ fn main() {
         }
     };
     let n_lex = lexicon.as_ref().map(|l| l.forme.len()).unwrap_or(0);
-    let r = ruleaza_cu(&conv, &lasate, &vechi, &Optiuni { toate, lexicon });
+    let fara_format = a.iter().any(|x| x == "--fara-format");
+    let r = ruleaza_cu(&conv, &lasate, &vechi, &Optiuni { toate, lexicon, fara_format });
 
     let (mut j_inv, mut j_val, mut j_dep) = (String::new(), String::new(), String::new());
     let (mut j_inv_v, mut j_val_v) = (String::new(), String::new());
@@ -287,6 +321,8 @@ fn main() {
     let mut val_de_ce: BTreeMap<&str, usize> = BTreeMap::new();
     // 0.4.0: felurile lui P_CHEIE (doar numărate; judecata nu se schimbă)
     let mut fel_ch: Vec<(&str, usize, usize, usize)> = FELURI_CHEIE.iter().map(|k| (*k, 0usize, 0usize, 0usize)).collect();
+    // 0.7.0: semnele mesajelor `D_FORMAT` (un mesaj poate avea mai multe)
+    let mut semne_f: Vec<(&str, usize, usize)> = SEMNE_FORMAT.iter().map(|k| (*k, 0usize, 0usize)).collect();
     let mut raport = String::from(
         "Raportul extragerii mesajelor tale (rețeta text-adrian-chat). Aici nu e niciun text: doar ce s-a luat și de ce.\n\
          Textele sunt în invatare/adrian.jsonl, DOAR-PENTRU-MASURARE/adrian.jsonl și deoparte/adrian.jsonl.\n\n",
@@ -318,6 +354,14 @@ fn main() {
                     let e = motive.get_mut(x).unwrap();
                     e.0 += 1;
                     e.1 += w;
+                    if x == "D_FORMAT" {
+                        for (i, z) in semne_f.iter_mut().enumerate() {
+                            if m.format & (1 << i) != 0 {
+                                z.1 += 1;
+                                z.2 += w;
+                            }
+                        }
+                    }
                     if x == "P_CHEIE" {
                         let fc = fel_cheie(&m.text).unwrap_or("TOKEN");
                         if let Some(z) = fel_ch.iter_mut().find(|z| z.0 == fc) {
@@ -393,6 +437,40 @@ fn main() {
     scrie(format!("{}/validare.txt", iesire), j_lista.as_bytes());
     scrie(format!("{}/raport.txt", iesire), raport.as_bytes());
 
+    // 0.7.0: comparația cu o rulare veche (doar numere): fiecare mesaj scris luat acum, căutat după id în ieșirea veche.
+    let fata = ia("--iesire-veche").map(|d| {
+        let mut vechi_m: BTreeMap<String, (u8, String)> = BTreeMap::new();
+        let mut n_vechi = [0usize; 2];
+        for (fel, nume) in [(0u8, "invatare"), (1u8, "DOAR-PENTRU-MASURARE")] {
+            let cale = format!("{}/{}/adrian.jsonl", d, nume);
+            let t = std::fs::read_to_string(&cale).unwrap_or_else(|_| opreste(&format!("nu pot citi {}", cale)));
+            for r in t.lines().filter(|r| !r.trim().is_empty()) {
+                let j = pachet_kronos::json::citeste(r).unwrap_or_else(|e| opreste(&e));
+                let id = match j.cheie("id") { Some(Json::Text(x)) => x.clone(), _ => opreste("ieșirea veche: rând fără id") };
+                let tx = match j.cheie("text") { Some(Json::Text(x)) => x.clone(), _ => opreste("ieșirea veche: rând fără text") };
+                n_vechi[fel as usize] += 1;
+                vechi_m.insert(id, (fel, sha_hex(tx.as_bytes())));
+            }
+        }
+        let (mut la_fel, mut mutate, mut schimbate, mut noi) = (0usize, 0usize, 0usize, 0usize);
+        for m in r.mesaje.iter().filter(|m| m.motiv.is_none() && !m.voce) {
+            let fel = if m.validare.is_some() { 1u8 } else { 0u8 };
+            match vechi_m.get(&m.id) {
+                None => noi += 1,
+                Some((f0, h)) if *h != sha_hex(m.text.as_bytes()) => {
+                    let _ = f0;
+                    schimbate += 1
+                }
+                Some((f0, _)) if *f0 != fel => mutate += 1,
+                Some(_) => la_fel += 1,
+            }
+        }
+        let scoase = n_vechi[0] + n_vechi[1] - la_fel - mutate - schimbate;
+        format!(
+            "{{\"vechi_invatare\": {}, \"vechi_validare\": {}, \"la_fel\": {}, \"mutate\": {}, \"schimbate\": {}, \"noi\": {}, \"scoase\": {}}}",
+            n_vechi[0], n_vechi[1], la_fel, mutate, schimbate, noi, scoase
+        )
+    });
     let mut alegeri: BTreeMap<&str, (usize, usize)> = BTreeMap::new(); // (conversații, mesaje ale omului)
     for (ci, al) in r.alegeri.iter().enumerate() {
         let e = alegeri.entry(al.nume()).or_insert((0, 0));
@@ -451,7 +529,9 @@ fn main() {
         }
         let _ = write!(o, "\"{}\": {}", k, n);
     }
-    let forma = if arbore {
+    let forma = if canale {
+        String::from("{\"fel\": \"canale\", \"mesaje\": \"claude_code_cloud[]\", \"fir\": \"thread_root_message_id\", \"om\": \"author_account_uuid = owner (memberships)\", \"text\": \"text\"}")
+    } else if arbore {
         format!(
             "{{\"fel\": \"arbore\", \"conversatii\": \"{}\", \"noduri\": \"{}\", \"rol\": \"{}\", \"om\": \"{}\", \"continut\": \"{}\", \"tipuri_text\": \"{}\", \"parti\": \"{}\"}}",
             fa.conversatii, fa.noduri, fa.rol, fa.om, fa.continut, fa.tipuri_text.join(","), fa.parti
@@ -509,6 +589,36 @@ fn main() {
         let _ = write!(o, "\"{}\": {}", k, n);
     }
     o.push_str("}},\n");
+    // 0.7.0: D_FORMAT (semnele, pragurile), canalele, comparația cu rularea veche
+    o.push_str("  \"D_FORMAT_semne\": {");
+    for (i, (k, m, w)) in semne_f.iter().enumerate() {
+        if i > 0 {
+            o.push_str(", ");
+        }
+        let _ = write!(o, "\"{}\": {{\"mesaje\": {}, \"cuvinte\": {}}}", k, m, w);
+    }
+    let _ = writeln!(
+        o,
+        "}},\n  \"D_FORMAT_reguli\": {{\"oprita\": {}, \"randuri_lista\": {}, \"bucati_cod_scurt\": {}, \"sageti\": {}, \"semne_raport\": {}}},",
+        fara_format, RANDURI_LISTA, BUCATI_COD_SCURT, SAGETI, SEMNE_RAPORT.len()
+    );
+    if let Some(vc) = &vcan {
+        let _ = write!(
+            o,
+            "  \"canale\": {{\"fisiere_sha256\": \"{}\", \"canale\": {}, \"fire\": {}, \"conturi_owner\": {}, \"mesaje\": {}, \"cu_cont\": {}, \"cu_agent\": {}, \"fara_autor\": {}, \"rutine\": {}, \"cuvinte_owner\": {}, \"excluse\": {{",
+            shas_canale.join(","), vc.canale, vc.fire, vc.conturi_owner, vc.mesaje, vc.cu_cont, vc.cu_agent, vc.fara_autor, vc.rutine, vc.cuvinte_owner
+        );
+        for (i, (k, n)) in vc.excluse.iter().enumerate() {
+            if i > 0 {
+                o.push_str(", ");
+            }
+            let _ = write!(o, "\"{}\": {}", k, n);
+        }
+        o.push_str("}},\n");
+    }
+    if let Some(x) = &fata {
+        let _ = writeln!(o, "  \"fata_de_iesirea_veche\": {},", x);
+    }
     let _ = writeln!(
         o,
         "  \"sha256\": {{\"invatare_jsonl\": \"{}\", \"validare_jsonl\": \"{}\", \"deoparte_jsonl\": \"{}\", \"validare_txt\": \"{}\", \"invatare_voce_jsonl\": \"{}\", \"validare_voce_jsonl\": \"{}\"}}\n}}",

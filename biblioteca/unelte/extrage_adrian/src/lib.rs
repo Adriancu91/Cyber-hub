@@ -25,6 +25,11 @@
 //!   însemnată ascunsă (`hidden_in_chat` = adevărat) **nu se ia** (`om:text (ascuns)`); motivul nou **`D_SISTEM`**
 //!   (DEOPARTE): textul are un semn pus de sistem, nu tastat de om ([`SEMNE_SISTEM`]).
 //!
+//! - **0.7.0 (rețeta v0.8 §10; notele centrului 30 dec 11:31, 11:59, 12:00):** motivul nou **`D_FORMAT`** (DEOPARTE):
+//!   mesajul are semne de formatare de mașină ([`SEMNE_FORMAT`], [`semne_format`]) — un raport al altei sesiuni lipit de
+//!   Adrian; se judecă **după** toate celelalte reguli și înainte de `DUBLURA`, deci doar scoate mesaje care altfel s-ar fi
+//!   luat. A treia formă de export, **canalele** ([`citeste_canale`], `channels/messages.json`, Î86 = a, regula CC4).
+//!
 //! Primul motiv găsit câștigă, în ordinea de mai sus (datele private întâi: un mesaj cu date private nu ajunge nici
 //! DEOPARTE).
 #![no_std]
@@ -34,7 +39,7 @@ use alloc::string::String;
 use alloc::vec::Vec;
 use pachet_kronos::json::Json;
 
-pub const VERSIUNE: &str = "extrage_adrian 0.6.0";
+pub const VERSIUNE: &str = "extrage_adrian 0.7.0";
 /// R2 `SCURT`: sub atâtea cuvinte.
 pub const MIN_CUVINTE: usize = 8;
 /// R2 `D_LUNG`: un paragraf (bucată între două linii goale) cu peste atâtea cuvinte.
@@ -418,6 +423,178 @@ pub fn citeste_export(j: &Json, f: &Forma) -> Result<(Vec<Conversatie>, Vazut), 
         o.push(cv);
     }
     Ok((o, vz))
+}
+
+// ------------------------------------------------------------------------------------------------ canalele (0.7.0)
+
+/// 0.7.0: ce s-a văzut la canale (rețeta v0.8 §10c, regula CC4), pentru `numaratori.json`; doar numere.
+#[derive(Debug, Clone, Default)]
+pub struct VazutCanale {
+    pub canale: usize,
+    pub fire: usize,
+    pub conturi_owner: usize,
+    pub mesaje: usize,
+    /// mesajele cu autor un cont (oricare)
+    pub cu_cont: usize,
+    /// mesajele cu autor un agent (și fără cont)
+    pub cu_agent: usize,
+    pub fara_autor: usize,
+    /// prompturile rutinelor citite (pentru `C_RUTINA`)
+    pub rutine: usize,
+    /// mesajele contului care nu se iau, pe motiv: [`MOTIVE_CANALE`]
+    pub excluse: Vec<(&'static str, usize)>,
+    /// cuvintele tuturor mesajelor contului owner cu text (ca la N3: despărțite de spații)
+    pub cuvinte_owner: usize,
+}
+
+/// 0.7.0 (CC4): de ce un mesaj al unui cont **nu** ajunge la om (în ordinea aceasta; primul câștigă):
+/// `C_ALT_CONT` (contul nu e cel cu rolul `owner`), `C_AGENT` (are și agent, rutină sau „trimis de la o rutină”),
+/// `C_NOTICE` (anunț de sistem), `C_ATASARI` (are atașări: textul poate vorbi despre ele, iar ele nu se iau),
+/// `C_FARA_TEXT` (fără text), `C_RUTINA` (textul, fără albul de la capete, e identic cu promptul unei rutine).
+pub const MOTIVE_CANALE: [&str; 6] = ["C_ALT_CONT", "C_AGENT", "C_NOTICE", "C_ATASARI", "C_FARA_TEXT", "C_RUTINA"];
+
+fn lista_sus<'a>(j: &'a Json) -> &'a [Json] {
+    match j {
+        Json::Lista(v) => v.as_slice(),
+        Json::Obiect(p) => {
+            for (_, v) in p {
+                if let Json::Lista(l) = v {
+                    return l.as_slice();
+                }
+            }
+            &[]
+        }
+        _ => &[],
+    }
+}
+
+fn plin(j: &Json, k: &str) -> bool {
+    match j.cheie(k) {
+        None | Some(Json::Nul) => false,
+        Some(Json::Text(s)) => !s.is_empty(),
+        Some(Json::Lista(v)) => !v.is_empty(),
+        Some(_) => true,
+    }
+}
+
+/// 0.7.0: citește canalele (`channels/messages.json`, `channels.json`, `memberships.json`, iar `routines.json` dacă e dat),
+/// după regula CC4 (rețeta v0.8 §10c). O „conversație” = un **fir** (`thread_root_message_id`), cu titlul = numele canalului
+/// (pentru alegerea §3). La om: doar mesajele contului cu rolul `owner`, fără agent / rutină, fără `notice`, fără atașări,
+/// cu text, neidentice cu promptul unei rutine. La asistent (doar pentru `D_COPIAT`): mesajele cu autor agent și text.
+/// Mesajele din fir se pun în ordinea datei (`created_at`), apoi a locului din fișier.
+pub fn citeste_canale(mesaje: &Json, canale: &Json, membri: &Json, rutine: Option<&Json>) -> Result<(Vec<Conversatie>, Vazut, VazutCanale), String> {
+    let lm = lista_sus(mesaje);
+    if lm.is_empty() && !matches!(mesaje, Json::Lista(_) | Json::Obiect(_)) {
+        return Err(String::from("canalele: fișierul mesajelor nu are lista"));
+    }
+    let mut vc = VazutCanale::default();
+    let mut nume_canal: BTreeMap<String, String> = BTreeMap::new();
+    for c in lista_sus(canale) {
+        vc.canale += 1;
+        let nume = c.cheie("content").map(|x| String::from(sir(x, "name"))).unwrap_or_default();
+        nume_canal.insert(String::from(sir(c, "channel_id")), nume);
+    }
+    let mut owner: BTreeSet<String> = BTreeSet::new();
+    for m in lista_sus(membri) {
+        if sir(m, "role") == "owner" && !sir(m, "account_uuid").is_empty() {
+            owner.insert(String::from(sir(m, "account_uuid")));
+        }
+    }
+    vc.conturi_owner = owner.len();
+    let mut prompturi: BTreeSet<String> = BTreeSet::new();
+    if let Some(r) = rutine {
+        for x in lista_sus(r) {
+            vc.rutine += 1;
+            let p = sir(x, "prompt").trim();
+            if !p.is_empty() {
+                prompturi.insert(sha_hex(p.as_bytes()));
+            }
+        }
+    }
+    let mut exc: BTreeMap<&'static str, usize> = MOTIVE_CANALE.iter().map(|k| (*k, 0usize)).collect();
+    let mut vz = Vazut::default();
+    // firul → (canalul, mesajele: (data, locul, 0 = asistent / 1 = om, textul))
+    let mut fire: BTreeMap<String, (String, Vec<(String, usize, u8, String)>)> = BTreeMap::new();
+    for (loc, m) in lm.iter().enumerate() {
+        vc.mesaje += 1;
+        vz.mesaje += 1;
+        if let Some(Json::Lista(a)) = m.cheie("attachments") {
+            vz.atasari += a.len();
+        }
+        let fir = {
+            let f = sir(m, "thread_root_message_id");
+            if f.is_empty() { String::from(sir(m, "message_id")) } else { String::from(f) }
+        };
+        let e = fire.entry(fir).or_insert_with(|| (String::from(sir(m, "channel_id")), Vec::new()));
+        let data = String::from(sir(m, "created_at"));
+        let text = String::from(sir(m, "text"));
+        let cont = plin(m, "author_account_uuid");
+        let agent = plin(m, "author_agent_id") || plin(m, "author_routine_id") || plin(m, "relayed_from_routine_id");
+        if cont {
+            vc.cu_cont += 1;
+            let motiv = if !owner.contains(sir(m, "author_account_uuid")) {
+                Some("C_ALT_CONT")
+            } else if agent {
+                Some("C_AGENT")
+            } else if plin(m, "notice") {
+                Some("C_NOTICE")
+            } else if plin(m, "attachments") {
+                Some("C_ATASARI")
+            } else if text.trim().is_empty() {
+                Some("C_FARA_TEXT")
+            } else if prompturi.contains(&sha_hex(text.trim().as_bytes())) {
+                Some("C_RUTINA")
+            } else {
+                None
+            };
+            if owner.contains(sir(m, "author_account_uuid")) && !text.trim().is_empty() {
+                vc.cuvinte_owner += text.split_whitespace().count();
+            }
+            match motiv {
+                Some(x) => {
+                    *exc.get_mut(x).unwrap() += 1;
+                    vz.mesaje_alt_vorbitor += 1;
+                }
+                None => {
+                    vz.mesaje_om += 1;
+                    adauga_tip(&mut vz.tipuri, "om:text");
+                    e.1.push((data, loc, 1, text));
+                }
+            }
+        } else if agent {
+            vc.cu_agent += 1;
+            vz.mesaje_asistent += 1;
+            if !text.trim().is_empty() {
+                e.1.push((data, loc, 0, text));
+            }
+        } else {
+            vc.fara_autor += 1;
+            vz.mesaje_alt_vorbitor += 1;
+        }
+    }
+    let mut o = Vec::with_capacity(fire.len());
+    for (fir, (canal, mut v)) in fire {
+        vc.fire += 1;
+        vz.conversatii += 1;
+        v.sort();
+        let mut cv = Conversatie {
+            id: fir,
+            titlu: nume_canal.get(&canal).cloned().unwrap_or_default(),
+            data: v.first().map(|x| x.0.clone()).unwrap_or_default(),
+            ..Default::default()
+        };
+        for (poz, (d, _, fel, t)) in v.into_iter().enumerate() {
+            if fel == 1 {
+                cv.oameni.push(MesajOm { text: t, data: d, bucati_lasate: 0, atasari: 0, bucati_text: 1, voce: false });
+                cv.poz_oameni.push(poz);
+            } else {
+                cv.asistent.push((poz, d, t));
+            }
+        }
+        o.push(cv);
+    }
+    vc.excluse = MOTIVE_CANALE.iter().map(|k| (*k, exc[k])).collect();
+    Ok((o, vz, vc))
 }
 
 // ------------------------------------------------------------------------------------------------ forma „arbore” (0.2.0)
@@ -1229,9 +1406,9 @@ pub fn e_romana(t: &str) -> bool {
 
 // ------------------------------------------------------------------------------------------------ judecata unui mesaj
 
-pub const MOTIVE: [&str; 20] = [
+pub const MOTIVE: [&str; 21] = [
     "FARA_TEXT", "P_CHEIE", "P_RETEA", "P_DATE", "P_BANI", "P_SERIE", "P_NUME", "S_FAMILIE", "S_FIRMA", "S_BANI", "S_SANATATE", "D_SISTEM", "D_COD",
-    "D_JURNAL", "D_LUNG", "D_VOCE", "D_COPIAT", "SCURT", "LIMBA", "DUBLURA",
+    "D_JURNAL", "D_LUNG", "D_VOCE", "D_COPIAT", "SCURT", "LIMBA", "D_FORMAT", "DUBLURA",
 ];
 
 /// Mesajele cu motivele acestea merg DEOPARTE (păstrate pe TUF, nefolosite), nu se aruncă: `D_*` și (0.5.0) `S_SANATATE`.
@@ -1333,6 +1510,103 @@ pub fn judeca_dupa(t: &str) -> Option<&'static str> {
         return Some("LIMBA");
     }
     None
+}
+
+// ------------------------------------------------------------------------------------------------ D_FORMAT (0.7.0)
+
+/// 0.7.0 `D_FORMAT` (DEOPARTE; nota centrului 30 dec 11:31): semnele de formatare de mașină. Un mesaj cu **oricare** din ele
+/// merge deoparte. Pragurile sunt scrise în rețeta v0.8 §10 **înainte** de numărătorile Laboratorului (M-94 (2)) și nu se
+/// schimbă după ele (o schimbare = versiune nouă). Ordinea de aici e și ordinea biților din [`semne_format`].
+/// - `F_INGROSARE`: pe un rând, `**` lipit de un cuvânt, apoi încă un `**` lipit de un cuvânt (îngroșare);
+/// - `F_LISTA`: cel puțin [`RANDURI_LISTA`] rânduri care încep (după spații) cu `- `, `* `, `• `, `– ` ori cu 1–3 cifre și
+///   `. ` / `) `;
+/// - `F_TITLU`: un rând care începe cu 1–6 `#` și un spațiu;
+/// - `F_TABEL`: un rând care, fără albul de la capete, începe cu `|` și are cel puțin 3 bare;
+/// - `F_COD_SCURT`: cel puțin [`BUCATI_COD_SCURT`] bucăți de cod în rând (`` `x` ``, câte o pereche de apostrofuri întoarse
+///   pe același rând);
+/// - `F_RAPORT`: unul din [`SEMNE_RAPORT`], scris exact așa (litere mari, cu diacritice): vorbele rapoartelor sesiunilor;
+/// - `F_SAGEATA`: cel puțin [`SAGETI`] săgeți `→` / `⇒` (tastatura nu le are; le scriu modelele).
+pub const SEMNE_FORMAT: [&str; 7] = ["F_INGROSARE", "F_LISTA", "F_TITLU", "F_TABEL", "F_COD_SCURT", "F_RAPORT", "F_SAGEATA"];
+pub const RANDURI_LISTA: usize = 3;
+pub const BUCATI_COD_SCURT: usize = 2;
+pub const SAGETI: usize = 2;
+pub const SEMNE_RAPORT: [&str; 7] =
+    ["MĂSURAT", "SOCOTIT", "SCRIS DE SURSĂ", "PREDARE →", "Aștept centrul", "Aştept centrul", "Raportat centrului"];
+
+fn ingrosare(r: &str) -> bool {
+    let b = r.as_bytes();
+    let mut i = 0usize;
+    while i + 1 < b.len() {
+        if b[i] == b'*' && b[i + 1] == b'*' {
+            // după `**` trebuie un caracter care nu e alb și nu e `*`
+            let dupa = r[i + 2..].chars().next();
+            if matches!(dupa, Some(c) if !c.is_whitespace() && c != '*') {
+                let rest = &r[i + 2..];
+                if let Some(j) = rest.find("**") {
+                    let inainte = rest[..j].chars().last();
+                    if j > 0 && matches!(inainte, Some(c) if !c.is_whitespace() && c != '*') {
+                        return true;
+                    }
+                }
+            }
+            i += 2;
+        } else {
+            i += 1;
+        }
+    }
+    false
+}
+
+fn rand_de_lista(r: &str) -> bool {
+    let t = r.trim_start_matches([' ', '\t']);
+    if t.starts_with("- ") || t.starts_with("* ") || t.starts_with("• ") || t.starts_with("– ") {
+        return true;
+    }
+    let cifre = t.bytes().take_while(|c| c.is_ascii_digit()).count();
+    if (1..=3).contains(&cifre) {
+        let rest = &t[cifre..];
+        return rest.starts_with(". ") || rest.starts_with(") ");
+    }
+    false
+}
+
+fn rand_de_titlu(r: &str) -> bool {
+    let t = r.trim_start_matches([' ', '\t']);
+    let n = t.bytes().take_while(|c| *c == b'#').count();
+    (1..=6).contains(&n) && t[n..].starts_with(' ')
+}
+
+fn rand_de_tabel(r: &str) -> bool {
+    let t = r.trim();
+    t.starts_with('|') && t.matches('|').count() >= 3
+}
+
+/// 0.7.0: semnele de formatare ale unui text, ca biți (bitul `i` = `SEMNE_FORMAT[i]`); 0 = niciunul.
+pub fn semne_format(t: &str) -> u8 {
+    let (mut ingr, mut lista, mut titlu, mut tabel, mut cod) = (false, 0usize, false, false, 0usize);
+    for r in t.lines() {
+        ingr = ingr || ingrosare(r);
+        if rand_de_lista(r) {
+            lista += 1;
+        }
+        titlu = titlu || rand_de_titlu(r);
+        tabel = tabel || rand_de_tabel(r);
+        cod += r.matches('`').count() / 2;
+    }
+    let raport = SEMNE_RAPORT.iter().any(|s| t.contains(s));
+    let sageti = t.matches('→').count() + t.matches('⇒').count();
+    let mut b = 0u8;
+    for (i, da) in [ingr, lista >= RANDURI_LISTA, titlu, tabel, cod >= BUCATI_COD_SCURT, raport, sageti >= SAGETI].iter().enumerate() {
+        if *da {
+            b |= 1 << i;
+        }
+    }
+    b
+}
+
+/// 0.7.0: textul are cel puțin un semn din [`SEMNE_FORMAT`].
+pub fn e_format(t: &str) -> bool {
+    semne_format(t) != 0
 }
 
 // ------------------------------------------------------------------------------------------------ sita vocii (0.5.0)
@@ -1524,7 +1798,11 @@ pub struct Optiuni {
     /// Alegerea „toate conversațiile” (`--alegere toate`).
     pub toate: bool,
     /// Lista de cuvinte pentru sita vocii (`--lista-cuvinte`); fără ea, mesajele dictate rămân toate `D_VOCE`.
+    /// (Adrian, 30 dec 11:59: „Nu mai pune dictatul” — rețeta v0.8 nu o mai dă; codul rămâne, nefolosit.)
     pub lexicon: Option<Lexicon>,
+    /// 0.7.0: fără regula `D_FORMAT` (doar pentru teste și comparații: arată că regula doar scoate mesaje). Implicit
+    /// regula e pornită.
+    pub fara_format: bool,
 }
 
 // ------------------------------------------------------------------------------------------------ amprentele
@@ -1580,6 +1858,8 @@ pub struct Judecat {
     pub voce: bool,
     /// 0.5.0: ce a spus sita vocii (doar la mesajele dictate care au ajuns la ea), [`SITA_VOCE`].
     pub sita: Option<&'static str>,
+    /// 0.7.0: semnele de formatare ale textului ([`semne_format`]), pentru numărători; judecă doar `D_FORMAT`.
+    pub format: u8,
 }
 
 pub struct Rulare {
@@ -1660,6 +1940,11 @@ pub fn ruleaza_cu(conv: &[Conversatie], lasate: &[String], vechi: &[String], opt
             if motiv.is_none() && !m.voce {
                 motiv = judeca_dupa(&text);
             }
+            // 0.7.0: `D_FORMAT` după toate celelalte reguli, înainte de `DUBLURA`: scoate doar ce altfel s-ar fi luat.
+            let format = semne_format(&text);
+            if motiv.is_none() && !opt.fara_format && format != 0 {
+                motiv = Some("D_FORMAT");
+            }
             if motiv.is_none() {
                 if texte_luate.contains(&text) {
                     motiv = Some("DUBLURA");
@@ -1668,7 +1953,7 @@ pub fn ruleaza_cu(conv: &[Conversatie], lasate: &[String], vechi: &[String], opt
                 }
             }
             let semn_lipit = copiat[ci][k] || e_cod(&text) || e_jurnal(&text) || e_bucata_lunga(&text);
-            mesaje.push(Judecat { conv: ci, k, id: id_mesaj(&c.id, k), text, motiv, validare: None, semn_lipit, voce: m.voce, sita });
+            mesaje.push(Judecat { conv: ci, k, id: id_mesaj(&c.id, k), text, motiv, validare: None, semn_lipit, voce: m.voce, sita, format });
         }
     }
     // Validarea: V1 / V2 pe conversații întregi, V4 cel puțin una, V3 apropiații.

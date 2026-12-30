@@ -1,0 +1,20 @@
+{
+ "claude_code_cloud": [
+  {
+   "channel_id": "canal-1",
+   "content": {
+    "name": "Kronos lucru",
+    "topic": "inventat"
+   },
+   "owner_account_uuid": "cont-proprietar-inventat"
+  },
+  {
+   "channel_id": "canal-2",
+   "content": {
+    "name": "Diverse",
+    "topic": "inventat"
+   },
+   "owner_account_uuid": "cont-proprietar-inventat"
+  }
+ ]
+}
