@@ -1,1 +1,1 @@
-ocupat · început 2026-12-30 18:08 · sarcina: verdictul probei candidatului 7cfb89d (regula C7, rezultate/2026-12-30-workstation-c7) · estimat gata: 19:00
+liber · terminat 2026-12-30 18:20 (sesiunea 558) · următorul pas: coada goală; N-3b / N-1 în primele minute ale nopții 1 (candidatul 7cfb89d TRECE); proba 20 × 768: OS (`--mareste-20` = 12 → 16 → 20, zona de 1 MiB, lista v2) după candidat; F7N după 5 ian
