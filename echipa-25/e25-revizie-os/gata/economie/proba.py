@@ -6,7 +6,7 @@ It never writes to the stick, never starts anything, never touches keys.
 
   python3 proba.py --hub <hub clone> --os <OS clone> <commit>[:<labels>] [<commit>[:<labels>] ...]
                    [--pe <commit>] [--ceas N] [--ore-max N] [--reia N] [--raport-pana AAAAMMZZ-HHMM]
-                   [--fara-punct] [--pastreaza] [--acord-nou <pas>] [--permite <word>]
+                   [--fara-punct] [--pastreaza] [--acord-nou <pas>] [--verifica-pachet LxE] [--permite <word>]
 
   <commit>[#N]        the commit of a "CERERE DE PROBA:" line (#N: its N-th request, when one commit has several, R35-3) in stare/cyber-universe.md (7+ hex characters);
                       the newest version of that file in the hub's history that still has the request is used
@@ -25,6 +25,9 @@ It never writes to the stick, never starts anything, never touches keys.
                       punct.ck, at step <pas>, may be written over (the 16-layer night over the 12-layer 117.064, T46-2);
                       always with the step, never bare: on a second start of the same list the step no longer matches and
                       the OS refuses it, nothing written (P6-623). Only with a decision of the centre (Adrian's "da")
+  --verifica-pachet LxE  `antrenare verifica-pachet --forma LxE` as the list's first row (RO72-1, P6-703 c00fdea): without
+                      its BUN the rows that read the package do not run and `punct-nou` writes no agreement. Refused on an
+                      OS without P6-703 (there the row is refused and the night rows run anyway, T73-1)
   --permite <word>    lets one stopped word through (printed as PERMIS DE MANA); only with a decision of the centre
 
 Exit code: 0 = the list is ready (the manual checks are still printed); 1 = refused (each reason printed);
@@ -374,6 +377,7 @@ def main(argv):
     punct = True
     keep_copy = False  # R35-5 / R36-3: `antrenare punct-deoparte` after the first `antrenare punct-513`
     acord = None  # T47-3: the step of `antrenare punct-nou <pas>`
+    forma = None  # T73-1: `antrenare verifica-pachet --forma LxE` first (RO72-1, P6-703)
     allow = []
     wants = []
     i = 0
@@ -383,7 +387,7 @@ def main(argv):
         if a in ("-h", "--help"):
             print(__doc__)
             return 0
-        if a in ("--hub", "--os", "--pe", "--ceas", "--ore-max", "--reia", "--raport-pana", "--permite", "--acord-nou"):
+        if a in ("--hub", "--os", "--pe", "--ceas", "--ore-max", "--reia", "--raport-pana", "--permite", "--acord-nou", "--verifica-pachet"):
             if val is None:
                 die("%s cere o valoare" % a)
             if a == "--hub":
@@ -406,6 +410,10 @@ def main(argv):
                 if not val.isdigit() or int(val) <= 0:
                     die("--acord-nou cere pasul punctului (un numar > 0), de ex. --acord-nou 117064 (T47-3)")
                 acord = int(val)
+            elif a == "--verifica-pachet":
+                if not re.fullmatch(r"[1-9][0-9]*x[1-9][0-9]*", val):
+                    die("--verifica-pachet cere forma straturi x latime, de ex. --verifica-pachet 16x768 (T73-1)")
+                forma = val
             else:
                 allow.append(val)
             i += 2
@@ -555,6 +563,23 @@ def main(argv):
             notes.append("PERMIS DE MANA: OS-ul de pe stick (%s) n-are %s, iar lista are un rand care scrie punct.ck (T49-1)" % (full[:9], " si ".join(lacks)))
         elif lacks:
             refused.append("OS-ul de pe stick (%s) n-are %s, iar lista are un rand care scrie punct.ck: fara T46-2 un rand de alta forma (16 straturi) scrie peste punct.ck 117.064 fara acord (m / v pierdute), fara T47-3 capatul fazei pe bucati e luat drept capat de rulare; pune un candidat care le are (de ex. cand-857m = f3d94d4) (T49-1)" % (full[:9], " si ".join(lacks)))
+    # T73-1 (e25-revizie-os, trecerea 73): RO72-1 as P6-703 (c00fdea): the package check first. On an OS without P6-703
+    # the row is not on the automatic list's allow-list (REFUZAT, the list goes on) and nothing holds the night rows back.
+    VERIFY = "antrenare verifica-pachet"
+    if forma is not None:
+        has_verify = (git_grep(osrepo, full, '["antrenare", "verifica-pachet", ..]', "kernel/src/shell/auto.rs")
+                      and git_grep(osrepo, full, "LIST_REFUSED", "kernel/src/shell/auto.rs"))
+        if not has_verify:
+            refused.append("`%s --forma %s` (P6-703 c00fdea) nu e in OS-ul de pe stick (%s): randul ar fi REFUZAT, iar randurile noptii ar rula oricum, pe orice pachet (T73-1, RO72-1)" % (VERIFY, forma, full[:9]))
+        if not any(" --start-pachet" in " " + c or " --ferestre-pachet" in " " + c for c in commands if c.startswith("test-placa")):
+            notes.append("`%s`: niciun rand `test-placa` al listei nu citeste pachetul (`--start-pachet` / `--ferestre-pachet`): verdictul nu opreste nimic, doar se citeste in raport (T73-1)" % VERIFY)
+        commands = ["%s --forma %s" % (VERIFY, forma)] + commands
+        notes.append("`%s --forma %s` (RO72-1): in primul minut `...: BUN: pachetul se poate folosi pentru noapte`; altfel randurile care citesc pachetul scriu `NU A RULAT: pachetul noptii REFUZAT`, `punct-nou` nu scrie acordul, lista ESUAT. Randul real n-a spus inca BUN nicaieri pe un pachet adevarat de %s (QEMU: `--forma 2x16 --vocabular 64`): un refuz pe un pachet bun = noapte pierduta, nimic stricat (T73-1)" % (VERIFY, forma, forma))
+    if any(c.startswith(VERIFY) for c in commands):
+        at_v = next(i for i, c in enumerate(commands) if c.startswith(VERIFY))
+        at_a = next((i for i, c in enumerate(commands) if c.startswith("antrenare punct-nou")), None)
+        if at_a is not None and at_a < at_v:
+            refused.append("`antrenare punct-nou` sta inaintea lui `%s`: acordul s-ar scrie inainte de verdict si ar ramane pe disc dupa un pachet REFUZAT, pentru prima lista de mai tarziu care scrie punct.ck (T73-2)" % VERIFY)
     lines = settings + commands
     boards = sum(1 for r in commands if r.startswith("test-placa"))
     if boards > max_boards:
@@ -659,6 +684,12 @@ def main(argv):
             refused.append("(%s) refuzat de ciclu.rs la %s: %s" % (lab, full[:9], why[:300]))
     if punct and commands and not judged.get("antrenare punct-513", (False,))[0]:
         refused.append("`antrenare punct-513` nu e pe lista alba la %s" % full[:9])
+    if forma is not None:
+        vrow = "antrenare verifica-pachet --forma %s" % forma
+        ok, why = judged.get(vrow, (False, "nu a fost judecat"))
+        print("  %-12s %s" % ("verifica", "PRIMIT de verifica-rand.py" if ok else "REFUZAT de verifica-rand.py: " + why[:300]))
+        if not ok:
+            refused.append("`%s` refuzat de verifica-rand.py la %s: %s (T73-1)" % (vrow, full[:9], why[:300]))
 
     # 6. the package on the disk
     pk = package_on_disk(hub, until)

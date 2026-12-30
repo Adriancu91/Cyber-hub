@@ -289,6 +289,18 @@ def main():
         # RO59-1 (trecerea 59): the unlabelled `același rând + ` --x`` was dropped in silence (one row instead of two).
         case("40 fara etichete: `același rând + ` --zone-comune`` = al doilea rand, nu pierdut (RO59-1)", 0, ["abcdef6", "--ore-max", "1"], pe=PE_A3 or PE,
              has=["\n" + RATA + "\n" + RATA + " --zone-comune\n"])
+        # T73-1 / T73-2 (trecerea 73): `--verifica-pachet LxE` = RO72-1 as P6-703 (c00fdea), first row; refused on an OS without it.
+        t73_new, t73_old = os.environ.get("T73_NOU"), os.environ.get("T73_VECHI")
+        if t73_new and t73_old:
+            A4ARGS = ["abcdef4", "--ore-max", "1", "--permite", "--punct-513"]
+            case("43 --verifica-pachet 16x768 pe un OS cu P6-703 -> primul rand al listei, PRIMIT (T73-1)", 0, A4ARGS + ["--verifica-pachet", "16x768"],
+                 pe=t73_new, has=["\nantrenare verifica-pachet --forma 16x768\nantrenare punct-513\n", "PRIMIT de verifica-rand.py", "RO72-1"])
+            case("43b ... pe un OS fara P6-703 (7cfb89d) -> refuz: randurile noptii ar rula oricum (T73-1)", 1, A4ARGS + ["--verifica-pachet", "16x768"],
+                 pe=t73_old, has=["T73-1", "nu e in OS-ul de pe stick"])
+            case("43c --verifica-pachet 16 (fara latime) -> eroare (T73-1)", 2, A4ARGS + ["--verifica-pachet", "16"], pe=t73_new, has=["--verifica-pachet cere forma"])
+            case("43d fara --verifica-pachet -> lista neschimbata, fara randul (T73-1)", 0, A4ARGS, pe=t73_new, lacks=["verifica-pachet"])
+        else:
+            print("SARIT 43 (T73-1: T73_NOU = un commit OS cu P6-703, de ex. c00fdea9; T73_VECHI = unul fara, de ex. 7cfb89da)")
         case("18 randurile din `## Urmează` nu sunt luate", 0, ["3333333"], exact="ceas 10\n" + P + "test-placa --ram-vram --stare-ram\n" + P)
     finally:
         shutil.rmtree(tmp, ignore_errors=True)
