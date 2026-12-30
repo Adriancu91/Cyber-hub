@@ -2602,6 +2602,21 @@ pub fn iter_direct(vm: &mut Vm, it: &Value, next: &Value) -> Option<Res<Option<V
     }
 }
 
+/// `it` a values iterator of the engine over an array, not started, and `next` the engine's own (as `iter_direct`
+/// would see them): the iterator, the array and its `length` (part 317).
+pub fn own_array_iter(vm: &Vm, it: &Value, next: &Value) -> Option<(ObjId, ObjId, f64)> {
+    let (Value::Obj(io), Value::Obj(no)) = (it, next) else { return None };
+    let Kind::Native { f, .. } = vm.obj(*no).kind else { return None };
+    if !core::ptr::fn_addr_eq(f, array_iter_next as NativeFn) || (!vm.realms.is_empty() && vm.fn_realms.get(no.0 as usize).copied().unwrap_or(0) as u32 != vm.cur_realm) {
+        return None;
+    }
+    let Kind::ArrayIter { obj: Value::Obj(src), next: 0, kind: 1, done: false } = &vm.obj(*io).kind else { return None };
+    let a = vm.obj(*src);
+    let Kind::Array(_) = &a.kind else { return None };
+    let Some(Prop { slot: Slot::Data(Value::Num(len)), .. }) = a.props.get_at(0, &vm.k_length) else { return None };
+    Some((*io, *src, *len))
+}
+
 /// A step of a values iterator over a plain array, when the element is there below the length: one look at the array
 /// (part 289). None = take the general path (23.1.5.1 %ArrayIteratorPrototype%.next, the same result).
 fn array_iter_quick(vm: &mut Vm, it: ObjId) -> Option<Value> {

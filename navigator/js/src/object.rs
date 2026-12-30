@@ -488,6 +488,11 @@ impl<T> Coll<T> {
     pub fn iter(&self) -> impl Iterator<Item = &T> {
         self.list.iter().flatten()
     }
+    /// Room for `n` more entries, so that adding them grows nothing (part 317).
+    pub fn reserve(&mut self, n: usize) {
+        self.list.reserve(n);
+        self.index.reserve(self.list.len() + n);
+    }
     pub fn push(&mut self, hash: u32, e: T) {
         self.index.insert(hash, self.list.len());
         self.list.push(Some(e));

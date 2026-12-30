@@ -742,3 +742,28 @@ fn endless_regexp_loops_end_cleanly() {
         assert_eq!(e.eval_script(src, "t.js"), Err(JsError::OutOfMemory), "{src}");
     }
 }
+
+#[test]
+fn sets_from_arrays_directly_and_by_the_steps() {
+    // Part 317: `new Set(array)` takes the elements in one go while nothing can see it; holes, a changed iterator or
+    // a changed `add` go on by the steps of the standard.
+    let src = r#"
+        var out = [];
+        var show = (s) => [...s].map(String).join(',') + '/' + s.size;
+        out.push(show(new Set([3, 1, 3, -0, 0, NaN, NaN, 'a', 'a'])), Object.is([...new Set([-0])][0], 0));
+        Array.prototype[1] = 'p'; out.push(show(new Set([1, , 3]))); delete Array.prototype[1];
+        var a = [1, 2]; a.length = 4; out.push(show(new Set(a)));
+        out.push(show(new Set([])), show(new Set(new Array(3))));
+        var calls = 0, add = Set.prototype.add;
+        Set.prototype.add = function (v) { calls++; return add.call(this, v); };
+        out.push(show(new Set([5, 6, 5])), calls); Set.prototype.add = add;
+        var next = Object.getPrototypeOf([][Symbol.iterator]()).next, seen = 0;
+        Object.getPrototypeOf([][Symbol.iterator]()).next = function () { seen++; return next.call(this); };
+        out.push(show(new Set([7, 8])), seen); Object.getPrototypeOf([][Symbol.iterator]()).next = next;
+        var b = [9, 10]; b[Symbol.iterator] = function* () { yield 11; }; out.push(show(new Set(b)));
+        class S extends Set {} out.push(show(new S([1, 1, 2])), new S([1]) instanceof S);
+        var big = []; for (var i = 0; i < 5000; i++) big.push(i % 1000); var bs = new Set(big); out.push(bs.size, bs.has(999), bs.has(1000));
+        print(out.join(';'));
+    "#;
+    assert_eq!(run(src), "3,1,0,NaN,a/5;true;1,p,3/3;1,2,undefined/3;/0;undefined/1;5,6/2;3;7,8/2;3;11/1;1,2/2;true;1000;true;false");
+}
