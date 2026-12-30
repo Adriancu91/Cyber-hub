@@ -1,0 +1,27 @@
+nr	parte	raft	limba	fisier_pe_TUF	rol	octetii	sha256	cuvinte	propun	unde_e_gata
+1	A	wikisource-ro	ro	wikisource-ro-20261201/raft/curat.jsonl	invatare	100893951	edc0bdea836e68a471ea92ee48792f1b2ab283893e2808f46e72e705fba68668	15510960	intra	GATA §1 r.1
+2	A	dgt-acquis	ro	legi-ue-dgt-20261227/ue/docs.jsonl	invatare	163399044	b7ed29742a919a824a6bcf31f09e0185b0907e4d91922d95f1d1d0daefd23bf9	22340464	intra (eticheta anului)	GATA §1 r.2
+3	A	legi-istorice	ro	legi-istorice-20261201/p_ro/curat.jsonl	invatare	-	9546869922401b83c5ab68b6ef2c6c38624c724828971672766a485b424e5248	65844	intra (eticheta anului)	GATA §1 r.3
+4	A	wikivoyage-ro	ro	wikimedia-mic-20261201/<proiectul calatorii>/curat.jsonl	invatare	723043	3e6b6da8de37ded74f966f50ce58315b852da10773eecbc5ffbdf7c7732aa8c9	107382	intra	GATA §1 r.4
+5	A	proverbe-ro	ro	b2b3-20261224/<iesirea proverbe>	invatare (doar pagina Proverbe românești)	-	-	-	intra (1.145 de proverbe)	GATA §1 r.5
+6	A	alecsandri-1866	ro	alecsandri-1866-20261201/raft/curat.jsonl	invatare	262665	a5b9a9fbdf8c6241bc5b3bc27fefa08327d3c79a51f66d72be3ebec9dec57903	38902	intra	GATA §1 r.6
+7	A	europarl-ro	ro	europarl-ro-v7/ep/texte.jsonl	invatare	66522876	b5546d9744988122c07ab2e8ec4155597f159e6d3ed31f58d34a05b81949a782	9569243	intra (Adrian 30 dec 15:27, punctul 5); cu SURSA.txt alaturi	GATA §1 r.16
+8	A	curia-ro	ro	rafturi/curia-ro/v2/texte.jsonl	invatare	83331455	b14649431f179df6ac892eb65e2003f31b3bc45268e69faaf8043057f69a902c	11799586	intra (anii)	GATA §1 r.17
+9	A	dgt-tm-2012	ro	dgt-tm-2012/tm31/texte.jsonl	invatare	-	e907109d3b34d3522bb462e29dc396c5b9d90770734aa036ff1b93675644c115	4472103	intra (anul 2012)	GATA §1 r.18
+10	B	adrian-carti	ro	adrian-carti/2026-12-28/invatare/adrian.jsonl	invatare	-	0b1f462cab9618a6632794afc5491ad028de55fc109b80e80535a5844a4cc516	8734	intra (eticheta lui)	GATA §1b
+11	B	adrian-carti	ro	adrian-carti/2026-12-28/DOAR-PENTRU-MASURARE/adrian.jsonl	DOAR-PENTRU-MASURARE	-	b39e79e60cf4487ae3f3ab0a961aa5dfe6725be94fb3af8cec325c90246c6030	1370	niciodata la invatare	GATA §1b
+12	B	adrian-chatgpt	ro	adrian-chatgpt/2026-12-30-v08/invatare/adrian.jsonl	invatare	-	b395361f0d94a67d5d4365f97b059e5dc999cd119b9485d8778d23d474495eb1	31185	intra (eticheta lui)	GATA §1c
+13	B	adrian-chatgpt	ro	adrian-chatgpt/2026-12-30-v08/DOAR-PENTRU-MASURARE/adrian.jsonl	DOAR-PENTRU-MASURARE	-	d94d73f2f2c2abbd57d4351c806994e3a371d83dcdd90a43988af63b096277ea	331	niciodata la invatare	GATA §1c
+14	B	adrian-claude	ro	adrian-claude/2026-12-30-v08/invatare/adrian.jsonl	invatare	-	face3753e037e8c68544f167409d20dfdeb400e8dafc1dab1487547dd8c77c37	38814	intra (eticheta lui)	GATA §1c
+15	B	adrian-claude	ro	adrian-claude/2026-12-30-v08/DOAR-PENTRU-MASURARE/adrian.jsonl	DOAR-PENTRU-MASURARE	-	4d3786972c2220c766083c9906b4f48082a7ade43a990a4ff7e39baef448b542	4513	niciodata la invatare	GATA §1c
+16	B	adrian-claude-canale	ro	adrian-claude-canale/2026-12-30-v08/invatare/adrian.jsonl	invatare	-	79dcb392fec652e2e40683388e17ff7b68f9ea7847fea1327ea4cc37a60df938	4593	intra (eticheta lui)	GATA §1c
+17	B	adrian-claude-canale	ro	adrian-claude-canale/2026-12-30-v08/DOAR-PENTRU-MASURARE/adrian.jsonl	DOAR-PENTRU-MASURARE	-	884b6f000f160ebcb80a11b252bb3f4c0bcb910a44991c74694dfe9f46a1ba2e	682	niciodata la invatare	GATA §1c
+18	C	taskmaster-1	en	dialog-en/taskmaster-1/raft/dialoguri.jsonl	invatare	-	7c05e8da2aac6a6fd7619482d5ce4b131c4908ee3573cbf09a4036ae42bae7dd	769903	intra; README.md (licenta) alaturi	GATA §1 r.8
+19	C	multiwoz-2.0	en	dialog-en/<multiwoz>/dialoguri.jsonl	invatare	-	5810689c7e9f3e3a0290471f6e7973314133218d0e292e9ad2780083fda20e43	1362213	intra (doar antrenarea; MW0 afara); LICENSE alaturi	GATA §1 r.10
+20	C	programare-en (Python 3.11.1, P3)	en	programare-en-python-p3/texte.jsonl	invatare	-	0ce4b16056d93f551609f5b2d97ce8fd375e54b8d7d719784b1d5c2bd43e7b45	1261113	intra	GATA §1 r.11
+21	C	programare-en (SICP, Go, 4 carti Rust, PostgreSQL 15.1)	en	<iesirile M-59>	invatare	-	-	1770324	intra; licentele alaturi	GATA §1 r.11
+22	C	ratiune-en (33 de carti, G13n)	en	gutenberg-ratiune-g13n/texte.jsonl	invatare	14850025	bf0f73977e6af785f14b6251166ca078fbc8168cd99ba3244fb9b406e7e413c5	2517085	intra	GATA §1 r.12
+23	C	ratiune-en (Boole x2, Rouse Ball, forall x)	en	<iesirile M-59>	invatare	-	-	304940	intra	GATA §1 r.12
+24	C	gutenberg-t6t7	en	gutenberg-t6t7-20261227/raft/texte.jsonl	invatare	-	302bd59731b87efe3bd37aaf85b5ea7f8e4bc03cc97ae81a16e2dd3ee15dca9e	83384904	intra	GATA §1 r.13
+25	C	manuale-en M1	en	manuale-en-text-20261228/<m1>/raft/texte.jsonl	invatare	-	3340f3cc1f4dd4d26b969f19ee0daf4547cffd3a8815fccda16f62e0567254e4	243190	intra; LICENSE (CC BY-SA 3.0) alaturi	GATA §1 r.14
+26	C	manuale-en M2	en	manuale-en-text-20261228/<m2>/raft/texte.jsonl	invatare	-	8007d44b0769237cb1d1ca0f4087b6adf841c02fddcf6dca5ab3c9d69dba30db	618971	intra	GATA §1 r.15

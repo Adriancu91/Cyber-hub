@@ -117,3 +117,11 @@ Europarl a trecut la §1 (rândul 16) la sumele Laboratorului din 28 dec 19:25; 
   - **DGT-TM 2012 v3 (4.508.787):** NU încă „gata” — Î75 (1) = (a): întâi `dgt_tm` 0.3.1 (TM8c, fără cele 19 acte), probă nouă, sumele Laboratorului; apoi e „gata” fără altă semnătură, dacă sumele ies în plaja scrisă înainte.
   - Rafturile „deoparte” și stenogramele Parlamentului rămân cum sunt scrise (stenogramele: neaduse, site-ul refuză, neocolit).
   - Ce intră în amestecul nopții de 5 ianuarie nu se hotărăște aici (Adrian, ~3 ian; Kronos).
+
+## 5. Lista de mutat pe stație (C-216, nota centrului 30 dec 15:28; Adrian 15:27, punctul 9) — tura a cincizeci și patra, 30 dec ~17:00
+Rețeta: `retete/mutare-statie/RETETA.md` v0; lista, un rând pe fișier (cale pe TUF, rol, octeți, SHA-256, cuvinte):
+`retete/mutare-statie/LISTA.tsv` (26 de fișiere). **A** româna semnată (§1 r. 1–6, 16–18): 9 fișiere, **63.904.484** de cuvinte
+(+ 1.145 de proverbe). **B** „datele noastre” gata (§1b, §1c): 4 fișiere de învățare (**83.326**) + 4 `DOAR-PENTRU-MASURARE`
+(6.896), ținute separat. **C** engleza propusă (§1 r. 8, 10–15): 9 fișiere, **92.232.643** — nesemnată anume; centrul spune dacă
+pleacă. Cu totul < 1,1 GB (SOCOTIT). 23 de fișiere au suma în hub; la 3 (proverbe, ieșirile M-59) o scrie Laboratorul la plecare.
+Nu pleacă: „pus deoparte”, „deoparte”, WhatsApp (Î81), FineWeb-2 (Î78 = a), GPT-Neo, examenele.

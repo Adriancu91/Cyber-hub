@@ -1,0 +1,45 @@
+# Mutarea rafturilor „gata” de pe TUF pe stație (C-216, nota centrului 30 dec 15:28; Adrian 15:27, punctul 9) — v0
+
+Scris de sesiunea `biblioteca`, tura a cincizeci și patra, 30 dec 2026, ~17:00. **Doar copiere**: nicio descărcare, niciun text
+citit, nimic schimbat în fișiere. Pe stație textul îl ia Kronos (`surse_zero.json`, scurgerile CM-1 + R4, pachetul B2 / B3);
+biblioteca doar spune **ce** se mută și **cum se verifică**. Ce intră în antrenare hotărăște Adrian, după filtrul lui Kronos.
+
+## 1. Ce se mută: `LISTA.tsv` (26 de fișiere, 3 părți)
+`LISTA.tsv` (lângă fișierul acesta; SHA-256 îl scrie commitul) are un rând pe fișier: raftul, limba, calea pe TUF (față de
+dosarul bibliotecii, `~/biblioteca-kronos/`), rolul, octeții și SHA-256 (MĂSURAT, din hub) sau `-` (nu sunt în hub), cuvintele
+(MĂSURAT pe TUF), propunerea.
+| parte | ce | fișiere | cuvinte la învățare | starea |
+|---|---|---|---|---|
+| **A** | româna din surse publice, rândurile 1–6 și 16–18 din `GATA-PENTRU-KRONOS.md` §1 | 9 | **63.904.484** (+ 1.145 de proverbe) | semnat de centru (29 dec 21:35; DGT-TM 30 dec 04:41) |
+| **B** | „datele noastre”: `adrian-carti`, `adrian-chatgpt`, `adrian-claude`, `adrian-claude-canale` (v0.8) | 8 (4 de învățare + 4 `DOAR-PENTRU-MASURARE`) | **83.326** (+ 6.896 validare) | cărțile semnate (29 dec); conversațiile „gata” (Adrian 15:31) |
+| **C** | engleza propusă „intră” (§1 rândurile 8, 10–15) | 9 | **92.232.643** | **nesemnată anume de centru** (semnătura din §4 numește româna și cărțile); Kronos o socotește în amestec („cu engleza «gata» și codul”) — **centrul spune dacă se mută** |
+Mărimea pe disc (SOCOTIT): A ~0,45 GB, B < 2 MB, C ~0,55 GB — **sub 1,1 GB** cu totul.
+**Nu se mută:** rândurile „pus deoparte” (Wikiștiri, Taskmaster-3), tot ce e „deoparte” (discuțiile RO, ELTeC, Biblia 1688,
+voce, `deoparte/` din fiecare ieșire `adrian-*`), `prieteni-whatsapp` (Î81), FineWeb-2 (iese din amestec, Î78 = a, Adrian 15:27),
+GPT-Neo (doar măsurat), nimic din `examene`.
+
+## 2. Pașii (Laboratorul, pe TUF; apoi pe stație)
+1. **La plecare**, pe TUF: pentru fiecare rând, `sha256sum` și `stat -c %s` pe fișier; **unde `LISTA.tsv` are suma, trebuie să
+   fie aceeași** (altfel rândul nu pleacă, se scrie în hub). Unde are `-`, suma de la plecare devine suma rândului (o scrie
+   Laboratorul în `laborator-tuf/biblioteca/mutare-statie/PLECARE.tsv`, aceleași coloane).
+2. Rândurile cu cale `<…>` (4, 5, 19, 21, 23, 25, 26): Laboratorul pune calea exactă, cum o are pe disc (doar numele, nimic citit).
+   - **Rândul 5 (proverbe):** ieșirea `proverbe` are 1.894 de proverbe pe 24 de pagini; raftul e **doar pagina „Proverbe
+     românești”, 1.145** (Î3, fișa `rafturi/wikimedia-ro-mic.md` §12). Laboratorul mută fișierul întreg, iar alegerea paginii o
+     face Kronos la `surse_zero` după câmpul paginii — sau, dacă centrul vrea fișier separat, îl scriu eu ca rețetă mică (v0.1).
+   - **Rândurile 21 și 23:** ieșirile M-59 (SICP, Go, cele 4 cărți Rust, PostgreSQL; Boole × 2, Rouse Ball, *forall x*), câte un
+     fișier pe sursă; cuvintele pe sursă sunt în `manifeste/programare-en.json`, `programare-rust.json`, `programare-en-c.json`,
+     `gutenberg-boole.json`, `gutenberg-rouse-ball.json`, `forallx-1.40.json`.
+3. **Pe stație** se păstrează aceeași împărțire: `biblioteca/<parte>/<raft>/…`, fișierele **`DOAR-PENTRU-MASURARE` într-un dosar
+   separat** (`biblioteca/masurare/<raft>/`), niciodată lângă cele de învățare. Lângă fiecare raft: rândul lui din
+   `ATRIBUIRI.md` și fișierele cerute de licență (`SURSA.txt` la Europarl, `README.md` la Taskmaster-1, `LICENSE` la MultiWOZ și M1,
+   licențele programării).
+4. **La sosire**, pe stație: aceleași `sha256sum` și octeți; **toate rândurile trebuie să fie egale cu plecarea**. Un rând diferit
+   se copiază încă o dată; a doua oară diferit → oprire, se scrie în hub.
+5. În hub (`laborator-tuf/biblioteca/mutare-statie/`): `PLECARE.tsv`, `SOSIRE.tsv` (doar căi relative, octeți, sume) și un rând
+   „N / 26 egale”. Niciun text, nicio cale de rețea.
+
+## 3. Cum se judecă (scris înainte de copiere)
+- **MS1** rândurile cu sumă în hub: la plecare = `LISTA.tsv` (23 de rânduri; fără sumă în hub: 5, 21, 23). **MS2** toate cele 26 (sau 17, dacă partea C nu se
+  mută): sosire = plecare, la octet. **MS3** octeții cunoscuți (rândurile 1, 2, 4, 6, 7, 8, 22) = `LISTA.tsv`.
+- **MS4** cuvintele la învățare pe stație (numărate de Kronos la `surse_zero`, bucăți despărțite de spații): A 63.904.484 (+ proverbele),
+  B 83.326, C 92.232.643. O diferență de numărare (alt fel de a tăia cuvintele) nu oprește; o sumă diferită oprește.
