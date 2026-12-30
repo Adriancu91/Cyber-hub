@@ -1,0 +1,167 @@
+[
+ {
+  "uuid": "conv-claude-inventata-1",
+  "name": "Biblioteca lui Kronos",
+  "summary": "REZUMAT INVENTAT scris de program, nu se ia.",
+  "created_at": "2026-12-02T09:00:00Z",
+  "updated_at": "2026-12-02T09:30:00Z",
+  "account": {
+   "uuid": "cont-inventat"
+  },
+  "chat_messages": [
+   {
+    "uuid": "h1",
+    "sender": "human",
+    "created_at": "2026-12-02T09:00:01Z",
+    "updated_at": "2026-12-02T09:00:01Z",
+    "parent_message_uuid": "p",
+    "text": "",
+    "content": [
+     {
+      "type": "injected_prompt_block",
+      "prompt": "PROMPT INJECTAT inventat, pus de program.",
+      "injection_source": "x",
+      "initial_turn_only": true,
+      "skip_on_truncated_continuation": false
+     },
+     {
+      "type": "text",
+      "text": "Vreau ca biblioteca lui Kronos să aibă întâi texte vechi în română, scrise de oameni, apoi discuțiile."
+     }
+    ],
+    "attachments": [],
+    "files": []
+   },
+   {
+    "uuid": "a1",
+    "sender": "assistant",
+    "created_at": "2026-12-02T09:01:00Z",
+    "updated_at": "2026-12-02T09:01:00Z",
+    "parent_message_uuid": "p",
+    "text": "ASISTENT INVENTAT: Bine, încep cu textele vechi din biblioteca liberă de texte în română, apoi trec la discuții.",
+    "content": [
+     {
+      "type": "thinking",
+      "thinking": "GANDIRE INVENTATA a asistentului, nu se ia."
+     },
+     {
+      "type": "tool_use",
+      "name": "unealta",
+      "input": {}
+     },
+     {
+      "type": "tool_result",
+      "name": "unealta",
+      "content": [],
+      "is_error": false
+     },
+     {
+      "type": "text",
+      "text": "ASISTENT INVENTAT: Bine, încep cu textele vechi din biblioteca liberă de texte în română, apoi trec la discuții."
+     }
+    ],
+    "attachments": [],
+    "files": []
+   },
+   {
+    "uuid": "h2",
+    "sender": "human",
+    "created_at": "2026-12-02T09:02:00Z",
+    "updated_at": "2026-12-02T09:02:00Z",
+    "parent_message_uuid": "p",
+    "text": "",
+    "content": [
+     {
+      "type": "image",
+      "file_uuid": "f1"
+     },
+     {
+      "type": "text",
+      "text": "  Pune deoparte tot ce nu am tastat eu în fereastră, chiar dacă pare scris de mine la prima vedere.\n",
+      "hidden_in_chat": false
+     }
+    ],
+    "attachments": [],
+    "files": []
+   },
+   {
+    "uuid": "h3",
+    "sender": "human",
+    "created_at": "2026-12-02T09:03:00Z",
+    "updated_at": "2026-12-02T09:03:00Z",
+    "parent_message_uuid": "p",
+    "text": "",
+    "content": [
+     {
+      "type": "text",
+      "text": "Uite ce mi-a ieșit <system-reminder>text pus de program, inventat</system-reminder> și spune-mi ce crezi despre el."
+     }
+    ],
+    "attachments": [],
+    "files": []
+   },
+   {
+    "uuid": "h4",
+    "sender": "human",
+    "created_at": "2026-12-02T09:04:00Z",
+    "updated_at": "2026-12-02T09:04:00Z",
+    "parent_message_uuid": "p",
+    "text": "",
+    "content": [
+     {
+      "type": "text",
+      "text": "Textul acesta e ascuns în conversație și nu l-a tastat nimeni, chiar dacă stă în rolul omului aici.",
+      "hidden_in_chat": true
+     }
+    ],
+    "attachments": [],
+    "files": []
+   },
+   {
+    "uuid": "h5",
+    "sender": "human",
+    "created_at": "2026-12-02T09:05:00Z",
+    "updated_at": "2026-12-02T09:05:00Z",
+    "parent_message_uuid": "p",
+    "text": "",
+    "content": [
+     {
+      "type": "text",
+      "text": ""
+     },
+     {
+      "type": "document",
+      "file_uuid": "f2"
+     }
+    ],
+    "attachments": [
+     {
+      "file_name": "lipit.txt",
+      "file_size": 10,
+      "file_type": "txt",
+      "extracted_content": "CONTINUT LIPIT INVENTAT, nu se ia niciodată."
+     }
+    ],
+    "files": []
+   },
+   {
+    "uuid": "h6",
+    "sender": "human",
+    "created_at": "2026-12-02T09:06:00Z",
+    "updated_at": "2026-12-02T09:06:00Z",
+    "parent_message_uuid": "p",
+    "text": "",
+    "content": [
+     {
+      "type": "tool_result",
+      "name": "u",
+      "content": [],
+      "is_error": false
+     }
+    ],
+    "attachments": [],
+    "files": []
+   }
+  ]
+ }
+]

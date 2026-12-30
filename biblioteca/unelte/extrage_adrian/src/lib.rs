@@ -20,6 +20,11 @@
 //!   ([`sita_voce`], cu lista de cuvinte românești [`Lexicon`], făcută pe TUF din rafturile „gata”): mesajele dictate care trec
 //!   merg într-o ieșire separată, cu eticheta „dictat de Adrian, transcris de o mașină”; celelalte rămân `D_VOCE`.
 //!
+//! - **0.6.0 (rețeta v0.6 §9; nota centrului 30 dec 08:31, exportul Claude):** forma „listă” confirmată pe structura
+//!   urcată de Laborator; la om se numără tipul fiecărei bucăți (`om:<tip>`, ca la „arbore”); o bucată de text a omului
+//!   însemnată ascunsă (`hidden_in_chat` = adevărat) **nu se ia** (`om:text (ascuns)`); motivul nou **`D_SISTEM`**
+//!   (DEOPARTE): textul are un semn pus de sistem, nu tastat de om ([`SEMNE_SISTEM`]).
+//!
 //! Primul motiv găsit câștigă, în ordinea de mai sus (datele private întâi: un mesaj cu date private nu ajunge nici
 //! DEOPARTE).
 #![no_std]
@@ -29,7 +34,7 @@ use alloc::string::String;
 use alloc::vec::Vec;
 use pachet_kronos::json::Json;
 
-pub const VERSIUNE: &str = "extrage_adrian 0.5.0";
+pub const VERSIUNE: &str = "extrage_adrian 0.6.0";
 /// R2 `SCURT`: sub atâtea cuvinte.
 pub const MIN_CUVINTE: usize = 8;
 /// R2 `D_LUNG`: un paragraf (bucată între două linii goale) cu peste atâtea cuvinte.
@@ -164,6 +169,9 @@ pub struct Forma {
     pub text_bucata: String,
     /// Câmpurile atașărilor (doar numărate).
     pub atasari: Vec<String>,
+    /// 0.6.0: câmpul care arată că o bucată nu se vede în conversație (pusă de sistem); o bucată de text a omului cu el
+    /// adevărat nu se ia.
+    pub ascuns: String,
 }
 
 impl Default for Forma {
@@ -184,6 +192,7 @@ impl Default for Forma {
             tip_text: String::from("text"),
             text_bucata: String::from("text"),
             atasari: alloc::vec![String::from("attachments"), String::from("files")],
+            ascuns: String::from("hidden_in_chat"),
         }
     }
 }
@@ -212,6 +221,7 @@ pub fn citeste_forma(t: &str, f: &mut Forma) -> Result<(), String> {
             "tip" => f.tip = v,
             "tip_text" => f.tip_text = v,
             "text_bucata" => f.text_bucata = v,
+            "ascuns" => f.ascuns = v,
             "atasari" => f.atasari = v.split(',').map(|x| String::from(x.trim())).filter(|x| !x.is_empty()).collect(),
             x => return Err(alloc::format!("forma: cheie necunoscută: {}", x)),
         }
@@ -310,15 +320,24 @@ fn adauga_tip(v: &mut Vec<(String, usize)>, t: &str) {
     }
 }
 
-fn text_bucati(m: &Json, f: &Forma, vz: &mut Vazut) -> (String, usize, usize) {
+fn text_bucati(m: &Json, f: &Forma, vz: &mut Vazut, e_om: bool) -> (String, usize, usize) {
     // (textul, bucăți de text, bucăți lăsate)
     if let Some(Json::Lista(b)) = m.cheie(&f.continut) {
         let mut t = String::new();
         let (mut n_text, mut n_alt) = (0usize, 0usize);
         for x in b {
             let tip = sir(x, &f.tip);
-            adauga_tip(&mut vz.tipuri, if tip.is_empty() { "(fără tip)" } else { tip });
-            if tip == f.tip_text {
+            let tip_n = if tip.is_empty() { "(fără tip)" } else { tip };
+            adauga_tip(&mut vz.tipuri, tip_n);
+            // 0.6.0: tipul bucății la om, separat (`om:<tip>`); o bucată de text ascunsă (pusă de sistem) nu se ia.
+            let ascunsa = e_om && tip == f.tip_text && matches!(x.cheie(&f.ascuns), Some(Json::Bool(true)));
+            if e_om {
+                adauga_tip(&mut vz.tipuri, &alloc::format!("om:{}", tip_n));
+                if ascunsa {
+                    adauga_tip(&mut vz.tipuri, "om:text (ascuns)");
+                }
+            }
+            if tip == f.tip_text && !ascunsa {
                 let s = sir(x, &f.text_bucata);
                 if !s.trim().is_empty() {
                     if !t.is_empty() {
@@ -377,7 +396,7 @@ pub fn citeste_export(j: &Json, f: &Forma) -> Result<(Vec<Conversatie>, Vazut), 
             vz.atasari += atas;
             if vorb == f.om {
                 vz.mesaje_om += 1;
-                let (t, n_text, n_alt) = text_bucati(m, f, &mut vz);
+                let (t, n_text, n_alt) = text_bucati(m, f, &mut vz, true);
                 cv.oameni.push(MesajOm {
                     text: t,
                     data: String::from(sir(m, &f.data_mesaj)),
@@ -389,7 +408,7 @@ pub fn citeste_export(j: &Json, f: &Forma) -> Result<(Vec<Conversatie>, Vazut), 
                 cv.poz_oameni.push(poz);
             } else if vorb == f.asistent {
                 vz.mesaje_asistent += 1;
-                let (t, _, _) = text_bucati(m, f, &mut vz);
+                let (t, _, _) = text_bucati(m, f, &mut vz, false);
                 cv.asistent.push((poz, String::from(sir(m, &f.data_mesaj)), t));
             } else {
                 vz.mesaje_alt_vorbitor += 1;
@@ -1210,8 +1229,8 @@ pub fn e_romana(t: &str) -> bool {
 
 // ------------------------------------------------------------------------------------------------ judecata unui mesaj
 
-pub const MOTIVE: [&str; 19] = [
-    "FARA_TEXT", "P_CHEIE", "P_RETEA", "P_DATE", "P_BANI", "P_SERIE", "P_NUME", "S_FAMILIE", "S_FIRMA", "S_BANI", "S_SANATATE", "D_COD",
+pub const MOTIVE: [&str; 20] = [
+    "FARA_TEXT", "P_CHEIE", "P_RETEA", "P_DATE", "P_BANI", "P_SERIE", "P_NUME", "S_FAMILIE", "S_FIRMA", "S_BANI", "S_SANATATE", "D_SISTEM", "D_COD",
     "D_JURNAL", "D_LUNG", "D_VOCE", "D_COPIAT", "SCURT", "LIMBA", "DUBLURA",
 ];
 
@@ -1225,6 +1244,33 @@ pub fn e_deoparte(m: &str) -> bool {
 pub fn e_sanatate(p: &str) -> bool {
     are_vreo_cheie(p, &CHEI_SANATATE)
         || p.split(|c: char| !c.is_alphanumeric()).any(|w| !w.is_empty() && CUVINTE_SANATATE.contains(&w))
+}
+
+/// 0.6.0 `D_SISTEM` (DEOPARTE): semne puse în rolul omului de program, nu tastate de om (etichetele de sistem ale sesiunilor
+/// de cod, notificările, ieșirea comenzilor locale, sarcinile programate, rezumatele de continuare, întreruperile, locul unei
+/// imagini). Se caută **oriunde** în text, exact cum sunt scrise (mai strict: tot mesajul merge DEOPARTE, nu doar bucata).
+pub const SEMNE_SISTEM: [&str; 16] = [
+    "<system-reminder",
+    "</system-reminder>",
+    "<task-notification",
+    "<local-command-",
+    "<command-name>",
+    "<command-message>",
+    "<command-args>",
+    "<user-prompt-submit-hook",
+    "<bash-input>",
+    "<bash-stdout>",
+    "[SCHEDULED TASK",
+    "[Request interrupted",
+    "[Image #",
+    "This session is being continued from a previous conversation",
+    "Caveat: The messages below were generated by the user while running local commands",
+    "<routine_summary>",
+];
+
+/// 0.6.0: textul are un semn din [`SEMNE_SISTEM`].
+pub fn e_sistem(t: &str) -> bool {
+    SEMNE_SISTEM.iter().any(|s| t.contains(s))
 }
 
 /// Judecata unui mesaj (fără `DUBLURA` și `D_COPIAT`, care cer celelalte mesaje). `None` = se ia.
@@ -1262,6 +1308,9 @@ pub fn judeca(t: &str, lasate: &[String]) -> Option<&'static str> {
     }
     if e_sanatate(&p) {
         return Some("S_SANATATE");
+    }
+    if e_sistem(t) {
+        return Some("D_SISTEM");
     }
     if e_cod(t) {
         return Some("D_COD");

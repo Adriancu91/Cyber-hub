@@ -5,6 +5,7 @@
 //!                [--alegere proiecte|toate] [--lista-cuvinte lista.txt]
 //! extrage_adrian --fa-lista-cuvinte --din <texte.jsonl> [--din <altele.jsonl> …] --lista <lista.txt nouă> [--prag 5]
 //! ```
+//! 0.6.0 (rețeta v0.6 §9): forma „listă” a exportului Claude confirmată; `om:<tip>`, bucățile ascunse ale omului lăsate, `D_SISTEM`.
 //! 0.5.0 (rețeta v0.5 §8e): `--alegere toate` = toate conversațiile (implicit `proiecte`, ca înainte; `AFARA_TITLU`
 //! rămâne); `--lista-cuvinte` pornește sita vocii (fără ea, mesajele dictate rămân toate `D_VOCE`, ca în 0.4.0); cele care
 //! trec merg în `invatare/voce.jsonl` / `DOAR-PENTRU-MASURARE/voce.jsonl`, cu eticheta „dictat de Adrian, transcris de o

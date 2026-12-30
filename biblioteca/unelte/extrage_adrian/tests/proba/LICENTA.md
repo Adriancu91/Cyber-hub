@@ -10,3 +10,7 @@ fișiere, cu o conversație repetată): tot **inventate**, niciun rând real. Li
 
 `export-arbore-v05.json`, `lista-cuvinte-inventata.txt` și `texte-inventate.jsonl` (30 dec 2026, 0.5.0) sunt tot **inventate** de
 sesiunea `biblioteca` (exportul făcut de un program al nostru, lista și textele scrise de mână); niciun rând real. Licența: MIT.
+
+`export-lista-v06.json` (30 dec 2026) e tot **inventat** de sesiunea `biblioteca`, după forma „listă” **confirmată** pe
+structura exportului Claude urcată de Laborator (`laborator-tuf/biblioteca/export-claude-20261230/STRUCTURA.txt`: doar nume
+de câmpuri și numărători); niciun rând real. Licența: MIT.
