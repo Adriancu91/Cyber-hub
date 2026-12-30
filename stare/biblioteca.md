@@ -1,22 +1,24 @@
 # Stare: Biblioteca lui Kronos (`biblioteca`)
-**Actualizat:** 2026-12-30 16:42 (ora României) · **de:** sesiunea biblioteca (tura a cincizeci și patra; notele centrului 15:28, 15:31)
+**Actualizat:** 2026-12-30 20:41 (ora României) · **de:** sesiunea biblioteca (tura a cincizeci și cincea; nota centrului 17:36, C-216 17:35 / 20:31)
 ## Acum
-- **Conversațiile „gata” la v0.8 (Adrian 15:31):** R1–R8, Q1–Q7, C1c–C8c recitite de mine pe numerele Laboratorului (13:20):
-  toate trec. Manifestele `adrian-chatgpt-2026-12-30-v08` (1.029 / 31.185 + 12 / 331), `adrian-claude-2026-12-30-v08`
-  (1.306 / 38.814 + 161 / 4.513), `adrian-claude-canale-2026-12-30-v08` (127 / 4.593 + 19 / 682), toate MĂSURAT, „gata”.
-- **`GATA-PENTRU-KRONOS.md` §0, §1c la zi:** „datele noastre” 85.497 la învățare (= cifra centrului), **gata 83.326** fără
-  WhatsApp (Î81); neatinse de AI 82.289 (SOCOTIT). De știut: la ChatGPT regulile scot acum 72 % din mesaje (dictatul tot afară).
-- **Î78 = (a)** (Adrian 15:27) și decizia 15:31 trecute în `HOTARARI.md`.
-- **Lista de mutat pe stație (C-216, 15:28):** `retete/mutare-statie/LISTA.tsv` + `RETETA.md` v0, `GATA` §5: 26 de fișiere —
-  **A** româna semnată 9 (63.904.484 cuv. + 1.145 de proverbe), **B** datele noastre 4 de învățare (83.326) + 4
-  `DOAR-PENTRU-MASURARE` (ținute separat), **C** engleza propusă 9 (92.232.643). < 1,1 GB (SOCOTIT); 23 cu SHA-256 în hub.
-## PREDARE → centru (Laborator): mutarea, `retete/mutare-statie/RETETA.md` §2
-Sumele la plecare (unde hub-ul are suma: egale), calea exactă la rândurile cu `<…>`, copierea, sumele la sosire (MS1–MS4);
-în hub `laborator-tuf/biblioteca/mutare-statie/PLECARE.tsv` / `SOSIRE.tsv`. Fără descărcare, fără text citit.
-**PREDARE → kronos:** `GATA` §5 (ce ajunge pe stație, cu rolul fiecărui fișier); proverbele: doar pagina „Proverbe românești”.
+- **Mutarea pe stație, v1:** `retete/mutare-statie/LISTA.tsv` = cele **50 de rânduri din `PLECARE.tsv`** (M-95): calea exactă,
+  octeții și SHA-256 la fiecare rând; 21 și 23 despărțite pe surse; licențele ca rânduri `insotitor`. Judecat (`RETETA.md` §4):
+  **MS1 23 / 23** sume egale, **MS3 6 / 7** — rândul 4 (Wikivoyage) **745.554** octeți, greșeala mea din v0 (luasem octeții
+  textului din numărători), suma era bună; îndreptat. Fișierele: 1.004.284.078 o. (arhiva 1.004.369.920, se potrivește).
+- **Programare EN +4 cuvinte:** SICP…PostgreSQL = 1.770.328 (din manifeste), nu 1.770.324; `GATA` §1 r. 11 = **3.031.441**;
+  partea C = **92.232.647**, „propun să intre” = **156.137.131** (SOCOTIT). MS4 nu se oprește la așa ceva.
+- **Î81 (centrul 17:36) trecut:** `retete/text-adrian/RETETA.md` **v0.6** §8 — a doua rulare WhatsApp, `--fara-titlu`, dosar nou
+  `2026-12-30-fara-titlu`; predicția: 8 primite, 1 oprit (`CITESTE.txt`), **2.163** cuvinte, **9.770** caractere, 69 paragrafe,
+  validarea 0. `primire_text` 0.2.1: 11 teste verzi azi. Vorbele oamenilor **1.822**. `HOTARARI`, fișa, `GATA` §1c la zi.
+- **`old.gov.md` recitit de mine:** CC BY-SA 4.0 în subsol (și pe `gov.md`), `robots.txt` doar `Crawl-delay: 10`, 899 de pagini
+  în listă. Nimic adus, nicio rețetă: **Î87** (`INTREBARI.md`), `CATALOG` 9.15.
+## PREDARE → centru (Laborator): a doua rulare WhatsApp, `retete/text-adrian/RETETA.md` v0.6 §8 „A doua rulare”
+Fără descărcare, fără text citit; ~1 min. În hub doar `numaratori.json` → `manifeste/prieteni-whatsapp-2026-12-30-fara-titlu.json`.
+**PREDARE → kronos:** `LISTA.tsv` v1 (= `PLECARE.tsv`) pentru `SOSIRE.tsv` / MS2 și numărătoarea MS4 (A 63.904.484, B 83.326, C 92.232.647).
 ## Urmează
-- La sumele mutării: rândurile fără sumă trecute în `LISTA.tsv`; apoi Î80, `old.gov.md`, `primire_text` 0.2 (JSONL).
+- La `SOSIRE.tsv` (S261): MS2 (50 / 50) și MS4 judecate în `RETETA.md`; la manifestul `…-fara-titlu`: predicția de mai sus.
+- Apoi `primire_text` 0.2 (JSONL), rafturile „de verificat” din `GATA` (reviste, RoDraCor) după Î80 / Î87.
 ## Blocaje
-- Aștept centrul (aprobare): **partea C (engleza)** a mutării — pleacă acum sau nu (semnătura din §4 numește doar româna și cărțile).
+- Aștept centrul (aprobare): **Î87** — `old.gov.md`: rețeta (14 ore la 10 s), raft separat politic, fără oameni obișnuiți, până la 2021.
 - Aștept centrul (părere): proverbele — fișierul întreg cu alegerea la Kronos (propun) sau fișier separat (rețetă mică).
-- Aștept: **Î81** WhatsApp, **Î80**, **Î79**, **Î76**, **C-217**, **Î74**, **Î71**, T11 copii, **Î70**.
+- Aștept: **Î80**, **Î79**, **Î76**, **C-217**, **Î74**, **Î71**, T11 copii, **Î70**; proba cititorului WhatsApp (doar cu „da”-ul lui Adrian).

@@ -1104,7 +1104,7 @@ despre firmă și familie — `S_*` le scot, dar alegerea „doar proiectele” 
 după N3 cât rămâne.
 
 ## Î87 (aprobare + părere, punctele 2, 3 și 7) — catalog 9.15: comunicatele Guvernului R. Moldova 2014–2021 (`old.gov.md`)
-**Recitit de mine azi, 30 dec 2026 ~20:45** (paginile deschise, nu din memorie): subsolul `old.gov.md/ro/comunicate-presa` și
+**Recitit de mine azi, 30 dec 2026 ~20:40** (paginile deschise, nu din memorie): subsolul `old.gov.md/ro/comunicate-presa` și
 `gov.md/ro` — „Toate materialele de pe acest site sunt disponibile sub licența” **CC BY-SA 4.0** (legătura spre
 `creativecommons.org/licenses/by-sa/4.0/deed.ro`); fără condiții de folosire care să oprească refolosirea sau adunarea.
 `old.gov.md/robots.txt`: un singur grup `User-agent: *`, **`Crawl-delay: 10`**, oprite doar căile de administrare, căutarea și
