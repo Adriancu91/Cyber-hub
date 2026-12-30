@@ -1,1 +1,1 @@
-ocupat · început 2026-12-30 16:08 · sarcina: C-216 nota 15:28 — regula pentru proba candidatului 7cfb89d + predarea e25 R73-2…4 · estimat gata: 17:30
+liber · terminat 2026-12-30 16:50 (sesiunea 557) · următorul pas: coada goală; verdictul probei candidatului 7cfb89d (regula C7) când o rulează centrul; proba 20 × 768: OS (`--mareste-20` = 12 → 16 → 20, zona de 1 MiB, lista v2) după candidat; N-3b / N-1 la prima noapte; F7N după 5 ian
