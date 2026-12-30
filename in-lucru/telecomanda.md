@@ -1,1 +1,1 @@
-ocupat · început 2026-12-30 08:35 · sarcina: T1-g, pagina față de telecomanda legată acum în `main` (CEC3, intrări, fișiere) și pricina scenariilor `telecomanda` / `telecomanda-cec3` · estimat gata: 11:05
+liber · terminat 2026-12-30 09:58 · următorul pas: aștept proba Laboratorului (`telecomanda/predare/T1g-laborator-tuf.md`), reparația scenariilor în OS și ferestrele pentru PROBA-T6.md

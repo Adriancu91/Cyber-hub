@@ -31,6 +31,7 @@
 | `src/perechi.rs`, `src/bin/patrat.rs` | aparatele și împerecherea OS-ului de probă, cu `../imperechere` (`--impereche`, `--aparate`, `--tastatura`, `--lucru`, `--grabit`); unealta care dă probelor cheile și pătratul |
 | `proba_imperechere.py`, `proba_patrat.py` | împerecherea cap la cap, cu pagina aprinsă doar aici; pătratul citit de un cititor străin |
 | `src/capturi.rs`, `src/bin/capturi.rs`, `proba_t1f.py` | proba T1-f: capturile adevărate ale OS-ului (`rezultate/2026-12-28-infatisare/`), mișcate de program: prin codor și în pagină (`--scena kronos:DIR`, `intuneric:DIR`, `lumina:DIR`) |
+| `proba_t1g.py` | proba T1-g: pagina cu OS-ul adevărat, pornit în QEMU (`--os` = un `cyber-universe` construit cu `tools/build.sh`) |
 | `proba_t1.py` | proba T1, partea paginii: reluarea, potrivirea la ecran, clicul la pixel |
 
 **Cum se rulează** (cere `cargo`, `node`, Python cu `playwright` și Chromium):
@@ -53,6 +54,7 @@ python3 proba_t2c.py                                             # ~4 minute
 python3 proba_t2e.py                                             # ~4 minute; --doar s2 pentru una singură; --poze <dosar>
 python3 proba_cod.py                                             # câteva secunde
 python3 proba_t1f.py                                             # ~1 minut; cere și pillow; --dinainte <pagina>, --poze <dosar>
+python3 proba_t1g.py --os DIR                                    # ~3 minute; cere și QEMU, OVMF, mtools; --doar "o3 o7", --poze <dosar>
 pip install zxing-cpp numpy pillow && python3 proba_patrat.py    # câteva secunde; și proba dinainte îl cere
 ./target/release/ab                                              # ~30 de secunde, cu calculatorul liber
 xvfb-run -a -s "-screen 0 1280x1024x24" python3 proba_t5.py     # ~2 minute; cere Xvfb și Chromium-ul întreg
@@ -529,3 +531,28 @@ Predicțiile: `../predictii/T1f.md`. Prima dată pe pixeli adevărați ai OS-ulu
 **Ce n-a ieșit din prima (în probă):** N10 compara și lățimea textului din antet, care se schimbă cu milisecundele legăturii, deci pagina dinainte ieșea diferită și de ea însăși; textul acela e scos. Apoi o pagină stricată anume (chenar în loc de linie, cu imaginea strânsă cu 2 pixeli) trecea; proba măsoară acum și interiorul, și prinde toate cele trei pagini stricate.
 **Nerulate din nou:** împerecherea și pătratul (oprite), probele lungi în fereastră (T1-b, T1-d, T2-e); schimbarea e o singură linie de înfățișare, scriptul paginii e același la octet.
 **Neprobat aici:** OS-ul adevărat, QEMU, iPhone-ul. Literele mărunte ale ferestrei Kronos pe un telefon adevărat rămân de văzut cu ochiul.
+
+## T1-g, pagina cu telecomanda din OS (30 dec 2026) — SIMULARE în cloud, cu OS-ul adevărat în QEMU
+`cyber-universe`, `main` la `72f9ec5`, varianta obișnuită, QEMU fără KVM pe 2 procesoare virtuale, 1280 × 800; pagina predată la T1-f, **neschimbată**; releul de probă; parola unică citită din poza ecranului. **Nu ține locul probei Laboratorului.** Predicțiile: `../predictii/T1g.md`. Partea A: rulată întreagă de două ori la rând, la fel.
+
+| Nr. | Ce | Cifra | Verdict |
+|---|---|---|---|
+| O1 | legarea | `CEC3`; niciun „REFUZAT” | DA |
+| O2 | copia, după schimbări | identică, 3 din 3 | DA |
+| O3 | parola de pe ecran, clic, text cu ă â î ș ț, Enter | textul întreg, citit înapoi din editorul OS-ului | DA |
+| O4 | rotița, F2, Page Up, Alt + X | pagina o spune la fiecare; controlul rămâne | DA |
+| O5 | text copiat, în ambele sensuri | identic | DA |
+| O6 | fișier de 300 KB | SHA-256 la fel; 0,5 s dus, 1,1 s întors | DA |
+| O7 | fila ascunsă cu fișiere în drum | sub limită: cel început ajunge, al doilea așteaptă omul; peste limită (scurtată la 4 s): OS-ul șterge fișierul început, pagina spune | DA |
+| O8 | „doar privesc” | niciun buton, nimic cerut OS-ului | DA |
+| O9 | QEMU oprit și pornit | legată singură în 2,2 și 10,6 s, fără control | DA |
+| O10 | mouse-ul mișcat 10 s; de la tastă la imagine | 11,8–12,1 cadre / s, ~100 de octeți pe cadru; mediana 105–114 ms, p95 188–210 | DA |
+| O11 | 700 ms pe sens | vine întâi un cadru vechi (271 KB), apoi pagina trece singură pe `CEC3`; copia identică | DA |
+| R1 | scenariul `telecomanda` al OS-ului | cu procesorul încărcat cade 5 din 5, cu rândul care lipsește și pe TUF; reparat, 5 din 5 trec | DA |
+| R2 | `telecomanda-cec3`: „gata” pierdut la închidere | nevăzut în 13 rulări bune (o a 14-a s-a oprit la pornire, la ceasul mașinii) | **NU** |
+| R3 | `telecomanda-cec3`: `salut` întârziat peste 1 s | aceleași rânduri lipsă ca pe TUF, 11 din 15; reparat, 3 din 3 cu întârzierea și 3 din 3 fără | DA |
+
+**Judecata, după regula scrisă înainte:** nimic de reparat în pagină, deci ea nu se schimbă și probele vecine nu s-au rulat din nou. Pentru OS: `../predare/T1g-cyber-universe.md`, cu `T1g-scenarii.diff`.
+**Greșeli ale probei, găsite la primele rulări:** la O3 literele românești nu plecau (Playwright nu apasă nicio tastă pentru ele; acum pleacă taste ca de la o tastatură română); la O4 tastele mergeau la butonul „Verifică”, apăsat înainte; la O7 căutam greșit bara „a rămas la rând”, iar fișierul de 32 MB nu încăpea pe stick (OS-ul l-a refuzat corect, pagina a spus de ce).
+**Mic, nereparat:** două fișiere alese deodată pot pleca în altă ordine decât cea din listă (pleacă întâi cel citit mai repede de navigator). De îndreptat la următoarea schimbare a paginii.
+**Neprobat aici:** Firefox, telefonul, viteza adevărată (KVM, workstation), cele 10 minute adevărate cu acest OS, controlul refuzat cât lucrează lista.
