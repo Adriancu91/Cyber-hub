@@ -1,6 +1,6 @@
 # Mutarea rafturilor „gata” de pe TUF pe stație (C-216, nota centrului 30 dec 15:28; Adrian 15:27, punctul 9) — v0
 
-Scris de sesiunea `biblioteca`, tura a cincizeci și patra, 30 dec 2026, ~17:00. **Doar copiere**: nicio descărcare, niciun text
+Scris de sesiunea `biblioteca`, tura a cincizeci și patra, 30 dec 2026, ~16:40. **Doar copiere**: nicio descărcare, niciun text
 citit, nimic schimbat în fișiere. Pe stație textul îl ia Kronos (`surse_zero.json`, scurgerile CM-1 + R4, pachetul B2 / B3);
 biblioteca doar spune **ce** se mută și **cum se verifică**. Ce intră în antrenare hotărăște Adrian, după filtrul lui Kronos.
 

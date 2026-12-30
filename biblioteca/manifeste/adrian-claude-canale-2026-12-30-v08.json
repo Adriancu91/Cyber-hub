@@ -8,7 +8,7 @@
  "hub_unealta": "d38f1cd50 (Laboratorul a rulat de pe a04852ccf)",
  "reteta": "biblioteca/retete/text-adrian-chat/RETETA.md v0.8",
  "rulare": "Laboratorul, 30 dec 2026 13:20 (laborator-tuf/biblioteca/export-claude-20261230/V08.txt), fără --cuvinte-lasate, fără --lista-cuvinte",
- "starea": "GATA (Adrian 30 dec 15:31, DECIZII.md; nota centrului din COADA.md 15:31): predicția trece toată, verificată din nou de biblioteca pe numere (30 dec 16:50). Nu e „aprobat”: ce intră în antrenare hotărăște Adrian, după filtrul lui Kronos; ponderea o alege Kronos",
+ "starea": "GATA (Adrian 30 dec 15:31, DECIZII.md; nota centrului din COADA.md 15:31): predicția trece toată, verificată din nou de biblioteca pe numere (30 dec 16:30). Nu e „aprobat”: ce intră în antrenare hotărăște Adrian, după filtrul lui Kronos; ponderea o alege Kronos",
  "dictatul": "afară (Adrian 30 dec 11:59): tot dictatul e D_VOCE, deoparte, nefolosit",
  "deoparte": "deoparte_jsonl rămâne pe TUF, necitit și nefolosit (S_SANATATE, D_FORMAT, P_* etc.)",
  "dosar_tuf": "adrian-claude-canale/2026-12-30-v08",

@@ -342,7 +342,7 @@ centrului:** dacă centrul spune altfel, se întorc (fiecare e scrisă ca să se
 | 11:59 | Adrian: „Nu mai pune dictatul” → tot dictatul `D_VOCE`, deoparte, la toate exporturile; `adrian-chatgpt-voce` oprit, afară din familie; nimic șters | manifestul vocii „oprit de Adrian”; scos din `GATA` §1c și din total; comenzile v0.8 fără `--lista-cuvinte` |
 | 12:00 | Adrian: proba scrisului ChatGPT **trece**; `adrian-chatgpt` „gata” după rularea cu `D_FORMAT`, fără altă probă, dacă regula doar scoate mesaje | predicția R1–R8 (§10b) cu `fata_de_iesirea_veche`: `noi`, `mutate`, `schimbate` = 0 |
 
-## 2026-12-30 15:27–15:31 — ADRIAN: pornirea (9 puncte), Î78, proba Claude (trecute de tura a cincizeci și patra, 30 dec 2026, ~16:55)
+## 2026-12-30 15:27–15:31 — ADRIAN: pornirea (9 puncte), Î78, proba Claude (trecute de tura a cincizeci și patra, 30 dec 2026, ~16:35)
 | când | ce a hotărât | ce am făcut |
 |---|---|---|
 | 15:27 (Î78) | Adrian: „Da cum recomanzi” → **Î78 = (a)**: paginile web românești fără licență limpede (FineWeb-2 `ron_Latn`) **ies din amestec**; dezbaterile PE în română **intră**; textul bibliotecii trece de pe TUF pe stație prin legătura dintre ele, altfel cu stick-ul | Î78 închisă; FineWeb-2 rămâne în `NU-SE-POATE` / afară; `GATA` §5 (lista de mutat pe stație) |

@@ -1,6 +1,6 @@
 # Rafturile „gata de folosit” pentru Kronos — lista de semnat de centru (C-216 (T) 2)
 
-Scris de sesiunea `biblioteca`, tura a treizeci și opta, 28 dec 2026, 18:25 (la zi 18:36; §1c adăugat în tura a patruzeci și șaptea, 30 dec ~01:00; §1c la zi 30 dec 12:45: Claude intră, vocea oprită de Adrian; §1c la zi 30 dec 16:55: conversațiile „gata” la v0.8, Adrian 15:31; §5 nou: lista de mutat pe stație). **„Gata”** = fișa de verificare cu proba de 30
+Scris de sesiunea `biblioteca`, tura a treizeci și opta, 28 dec 2026, 18:25 (la zi 18:36; §1c adăugat în tura a patruzeci și șaptea, 30 dec ~01:00; §1c la zi 30 dec 12:45: Claude intră, vocea oprită de Adrian; §1c la zi 30 dec 16:35: conversațiile „gata” la v0.8, Adrian 15:31; §5 nou: lista de mutat pe stație). **„Gata”** = fișa de verificare cu proba de 30
 trecută (≥ 27 / 30), hotărârea centrului (sau a lui Adrian) la întrebările raftului și sumele Laboratorului de pe TUF
 potrivite la octet cu rețeta. **Nu e „aprobat”**: ce intră în antrenare hotărăște Adrian, după filtrul lui Kronos față de
 examene. Coloana „propun” e propunerea mea; **centrul o semnează** (rândul de la sfârșit). Cuvintele: MĂSURAT pe TUF
@@ -64,7 +64,7 @@ conversațiile nu), plus un rând de total. Textul stă doar pe TUF; în hub doa
 surse publice) și nu înlocuiește §1b (rândurile de acolo rămân, cu semnătura lor).
 | raftul | ce e | eticheta | cuvinte (învățare + validare) | cum | starea |
 |---|---|---|---|---|---|
-| `adrian` (scris), ChatGPT | mesajele **tastate** de Adrian în toate cele 161 de conversații ChatGPT (C-218, `extrage_adrian` 0.7.0, cu `D_FORMAT`) | „scris de Adrian, neatins de AI” | **31.185 + 331** (1.029 + 12 mesaje) | MĂSURAT (v0.8, Laborator 13:20; R1–R8 trec, recitite de mine 16:50); `manifeste/adrian-chatgpt-2026-12-30-v08.json` | **gata** (proba lui Adrian 12:00; Adrian 15:31) |
+| `adrian` (scris), ChatGPT | mesajele **tastate** de Adrian în toate cele 161 de conversații ChatGPT (C-218, `extrage_adrian` 0.7.0, cu `D_FORMAT`) | „scris de Adrian, neatins de AI” | **31.185 + 331** (1.029 + 12 mesaje) | MĂSURAT (v0.8, Laborator 13:20; R1–R8 trec, recitite de mine 16:30); `manifeste/adrian-chatgpt-2026-12-30-v08.json` | **gata** (proba lui Adrian 12:00; Adrian 15:31) |
 | `adrian` (scris), Claude | mesajele tastate de el în toate cele 42 de conversații Claude | „scris de Adrian, neatins de AI” | **38.814 + 4.513** (1.306 + 161 mesaje) | MĂSURAT (v0.8; Q1–Q7 trec, recitite); `manifeste/adrian-claude-2026-12-30-v08.json` | **gata** (proba lui Adrian trece, 15:31) |
 | `adrian` (scris), canale | mesajele contului lui în chatul centrului (`channels`, CC4: fără atașări, agenți, rutine) | „scris de Adrian, neatins de AI” | **4.593 + 682** (127 + 19 mesaje) | MĂSURAT (v0.8; C1c–C8c trec, recitite); `manifeste/adrian-claude-canale-2026-12-30-v08.json` | **gata** (aceleași reguli; fără probă separată, nota centrului 15:31) |
 | ~~`adrian-chatgpt-voce`~~ | mesajele **dictate** de Adrian care treceau sita vocii | „dictat de Adrian, transcris de o mașină” | ~~8.243 + 194~~ → **0** (nu se socotește) | MĂSURAT (M-92) | **oprit de Adrian, 30 dec 11:59** („Nu mai pune dictatul”); ieșirea rămâne pe TUF, deoparte, nefolosită; tot dictatul rămâne `D_VOCE` |
@@ -118,7 +118,7 @@ Europarl a trecut la §1 (rândul 16) la sumele Laboratorului din 28 dec 19:25; 
   - Rafturile „deoparte” și stenogramele Parlamentului rămân cum sunt scrise (stenogramele: neaduse, site-ul refuză, neocolit).
   - Ce intră în amestecul nopții de 5 ianuarie nu se hotărăște aici (Adrian, ~3 ian; Kronos).
 
-## 5. Lista de mutat pe stație (C-216, nota centrului 30 dec 15:28; Adrian 15:27, punctul 9) — tura a cincizeci și patra, 30 dec ~17:00
+## 5. Lista de mutat pe stație (C-216, nota centrului 30 dec 15:28; Adrian 15:27, punctul 9) — tura a cincizeci și patra, 30 dec ~16:40
 Rețeta: `retete/mutare-statie/RETETA.md` v0; lista, un rând pe fișier (cale pe TUF, rol, octeți, SHA-256, cuvinte):
 `retete/mutare-statie/LISTA.tsv` (26 de fișiere). **A** româna semnată (§1 r. 1–6, 16–18): 9 fișiere, **63.904.484** de cuvinte
 (+ 1.145 de proverbe). **B** „datele noastre” gata (§1b, §1c): 4 fișiere de învățare (**83.326**) + 4 `DOAR-PENTRU-MASURARE`
