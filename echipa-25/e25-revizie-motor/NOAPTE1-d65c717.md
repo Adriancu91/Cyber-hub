@@ -1,4 +1,4 @@
-# Cererea `7cfb89d` și lista nopții 1 (P6-699 `d65c717`) — citire de cod, sesiunea 74 (30 dec 2026, 17:28–17:50)
+# Cererea `7cfb89d` și lista nopții 1 (P6-699 `d65c717`) — citire de cod, sesiunea 74 (30 dec 2026, 17:28–17:32)
 
 Doar citire: OS `7cfb89da` (candidatul) și `d65c7173` (lista repetată în QEMU), Cyber-GPU `g0-g2-fundatie`. Nimic rulat pe placă, nimic în QEMU. Predicția pentru proba candidatului: `PREDICTIE-C7-7cfb89d.md`, scrisă înainte. Am citit trecerea 72 a `e25-revizie-os` abia după ce mi-am făcut drumurile de mai jos; ce a găsit ea nu repet, doar confirm.
 
