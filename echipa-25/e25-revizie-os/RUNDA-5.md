@@ -1543,3 +1543,32 @@ Am citit cod (OS `7cfb89da`), am construit pe procesor programul reparat și am 
 
 ### Primele, acum
 1. RO55-1 (probabil) · 2. RO55-2 (probabil) · 3. RO70-2 (lent, probabil) · 4. RO71-1 (lent, sigur; reparat în `T71`) · restul ca în trecerea 59; RO70-1 / RO70-3 intrate (P6-694).
+
+## Trecerea 72 (2026-12-30 17:12–17:20) — `main` `7cfb89da..1f26fb0c` (P6-696 … P6-700), cererea `7cfb89d` și lista nopții 1 repetată în QEMU (P6-699)
+Am citit cod (OS `1f26fb0c`) și am pus `RO71-1.diff` peste `7cfb89da` ca să-l compar cu ce a intrat. Nimic în QEMU, nimic pe placă, nimic în depozitul OS. Predicția: `PREDICTIE-70.md`, scrisă înainte. Partea de siguranță: neatinsă (dreptul apelului 59 pentru aplicațiile instalate nu l-am citit).
+
+### Ce a intrat în `main`
+- **Nimic pentru placă — sigur.** `git diff --stat 7cfb89da 1f26fb0c -- kernel/src/drivers kernel/src/fs kernel/src/shell`: doar 5 rânduri în `shell/antrenare_model513.rs` (RO71-3: un al doilea `pc::head` după sumă și un rând `ATENTIE`; doar citire). Între `b976dc1` și `7cfb89da` nimic în `drivers/`, `shell/`, `fs/` (același `git diff`, gol).
+- **P6-697 (T71):** `RO71-1.diff` intrat neschimbat — sigur (aplicat de mine peste `7cfb89da` și comparat rând cu rând cu `0d5bc0ed`). În plus RO71-2 (`win.wait_event_for(20)` în loc de `sleep_ms(20)`; Esc = ieșire) și RO71-3 (de mai sus). Testul QEMU numără shell-urile (`term::opened_total`, doar număr).
+- **P6-696 (etichetele pe bară, apelul 59):** lista și „în față” doar citesc / mută ferestre; titlul cu tab sau rând nou e curățat (`ui/mod.rs` `task_list`); lista tăiată la 4 KiB pierde doar ultimul rând (`desktop.rs` `task_text`). Nimic pe disc.
+- **P6-698 (căutarea „kronos”):** doar ordinea în lansator și deschiderea uneltelor de text într-un terminal. **P6-700:** doar `js/` și `pagina/` (nu intră în nucleu). **P6-699:** doar teste QEMU, `tools/test.sh` (`disk-mb=N`) și documente.
+
+### Cererea `7cfb89d` (lista `LISTA-NOAPTE-P6-680.txt`, 308 o., `f806fce2…c4b4`, recitită acum)
+Nu scrie, nu mută, nu șterge nimic în `/disk/antrenare/` — **sigur** (rândul și drumul sunt cele de la `b976dc1`, trecerea 68: 200 de pași fără `--punct-513` = niciun punct, nici `punct-proba.ck`; `antrenare punct-513` la capete doar citește). Nou pentru placă față de `b976dc1`: nimic (B-007 e în `mem/frame.rs`, nu în drumul plăcii).
+
+### Lista nopții 1 repetată în QEMU (P6-699) — ce dovedește și ce nu
+- **Dovedește, sigur:** cuvintele de listă pe calea adevărată `/disk/antrenare/punct-513/`: `punct-deoparte` (copie `.nou` → recitire → redenumire, `antrenare_model513.rs` r. 978–1060), `punct-nou 117064` (acordul cu semnătura punctului), refuzul T54-1 când copia spune `NU` (disc fără loc), ordinea și `REZULTAT: 7 rulate`.
+- **NU dovedește (de știut la citirea raportului nopții), sigur pe cod:** rândurile `test-placa-sim` lucrează în `/tmp/punct-513/` (`gpu_i14.rs` r. 24414) și cel mult 4 pași (`SIM_STEPS_513_MAX`, r. 24117): **acordul nu e folosit în repetiție** (la rândul [6/7] scenariul cere `acord-punct-nou.txt PENTRU ACEST PUNCT`). În noaptea adevărată rândul 1 folosește acordul (`ckpt_513_guard`, r. 24574: mutat în `acord-punct-nou-folosit.txt`) și scrie peste `punct.ck`; la `antrenare punct-513` de la capăt se așteaptă deci punctul NOU (16 straturi), copia 117.064 întreagă și acordul folosit — nu rândurile scenariului. Nici `model-pe-stick` nu e văzut cu un model (REFUZAT în test), nici trecerea rândului 2 din punctul rândului 1.
+- **RO72-1 — `gpu_i14.rs` r. 24559–24566 + r. 16201–16218, o noapte pe forma greșită (fără pierdere de date), sigur pe cod / probabil în fapt (depinde de pachet).** „16 din prima” = rândul fără `--mareste-16`. Dacă pachetul de pe disc e tot de 12 straturi (azi S230), rândul NU e refuzat: forma vine din rețetă (12), paza lasă scrierea peste `punct.ck` fără acord (aceeași formă, modelul 117.064 e scos) și noaptea antrenează 12 straturi; acordul rămâne nefolosit pe disc. Invers (pachet de 16 cu `--mareste-16`): REFUZAT înainte de primul pas, nimic pierdut. **Reparația, în cuvinte:** fără cod — înaintea listei, `antrenare verifica-pachet --forma 16x768` (din terminal; în listă nu e primit) și, în primul minut al nopții, rândul `forma din reteta pachetului (L2, P6-605): 16 straturi` din raport; cu cod — un cuvânt de rând care cere numărul de straturi (refuz înainte de primul pas dacă rețeta are altul). **Proba în QEMU:** nu se poate (ramura e doar pe placă, `board && a_from.layers != M513.layers`).
+- **Nevăzut pe placă:** în rapoartele din hub (`rezultate/os-automat/`) toate rândurile `forma din reteta pachetului (L2, P6-605)` spun 12 straturi. Pornirea plăcii dintr-un start de 16 straturi din pachet (fără mărire) n-a rulat niciodată; proba `7cfb89d` (cu `--mareste-16` pe S230) n-o acoperă. Propun: aceeași probă de 200 de pași, fără `--mareste-16`, pe pachetul liniei noi, înaintea nopții (~12 min).
+- Locul pe disc nu e o problemă (Kingston 223,5 GiB; copia 117.064 ≈ 1.122 MiB ca a lui 88.000, punctul de 16 straturi ≈ 1,4 GiB prin `.nou`). Mărunt: `LISTA-NOPTII.md` §8 scrie „copia cere ~1,4 GB” — copia e a punctului de 12 straturi, ~1,1 GiB.
+
+### Constatări noi mărunte
+- **RO72-2 — `kronos-antrenare.rs` r. 56–118 (bucla din `run`), mărunt, probabil.** `waited += 20` la fiecare întoarcere a lui `wait_event_for(20)`, care se întoarce mai devreme la orice eveniment: cu mișcări / clicuri în fereastră, așteptarea de 180 s se termină mai repede („comanda inca citeste…”); fără a doua citire (RO71-1 ține `pending`). Tot acolo, un `Resize` venit cât citește e aruncat: fereastra rămâne la desenul vechi până la răspuns. Reparația: timpul din ceas (`uptime`), nu din numărătoare; `Resize` păstrat pentru după.
+- **RO72-3 — `desktop.rs` r. 521 (`draw_labels`), mărunt, probabil.** Când locul e sub 64 px (anunț lung + ecran îngust), `shown = 0` și caseta „+n” se desenează oricum, peste `right` (spre ceas). Reparația: „+n” doar dacă încape.
+
+### Predicția 70
+1 DA · 2 DA · 3 DA · 4 DA · 5 DA (acordul nefolosit în repetiție, punctul de 368 o., `model-pe-stick` fără model) · 6 sărit în partea de drepturi (siguranță), DA la lista tăiată · 7 DA (0 pierderi / blocaje; RO72-1 = o noapte pe forma greșită, plus 2 mărunte) → 6 / 6 decise.
+
+### Primele, acum
+1. **RO72-1 (o noapte pe forma greșită, dacă pachetul nu e de 16)** · 2. RO55-1 (probabil) · 3. RO55-2 (probabil) · 4. RO70-2 (lent, probabil) · restul ca în trecerea 59; RO71-1/2/3 intrate (P6-697).
