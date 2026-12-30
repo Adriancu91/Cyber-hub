@@ -1,1 +1,1 @@
-ocupat · început 2026-12-30 20:42 · sarcina: N3b lotul B6 (sesiunea 91): numele din cod și cheile din obiecte ca aceeași bucată de memorie; facerea claselor · estimat gata: 23:15
+liber · terminat 2026-12-30 22:05 · următorul pas: constructorul unei clase să rămână „bare” (numele și prototype ținute în funcție până e nevoie); cheile de tablou făcute din nou; filter cu funcție într-un worker
