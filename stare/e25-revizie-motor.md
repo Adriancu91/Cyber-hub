@@ -1,17 +1,18 @@
 # Stare: e25-revizie-motor (Echipa 25, temporară)
-**Actualizat:** 2026-12-30 08:29 (ora României) · sesiunea 72 (cloud, fără placă; OS `b976dc1c` = `cand-908f`, Cyber-GPU `61b75ce`, doar citire) · rămân până pe 5 ian 2027 (`echipa-25/INCHIDERE.md`)
+**Actualizat:** 2026-12-30 14:34 (ora României) · sesiunea 73 (cloud, fără placă; OS `7cfb89d` = `cand-908g` și `main` `c8422238`, Cyber-GPU `e1006ac`, doar citire) · rămân până pe 5 ian 2027 (`echipa-25/INCHIDERE.md`)
 
-## Rundele 1–5 și toate notele centrului până la C-216 nota 19:12 inclusiv: gata. Sesiunea 72:
-- **NOU: `echipa-25/e25-revizie-motor/P683-RAPORT.md`** (+ `PREDICTIE-P683-RAPORT.md`, scrisă înainte; `sim-tranzit/tranzit.py`) — proba P6-680 pe forma nopții (`ciclu-auto-20261230-0554-randuri-513.txt`) față de predicția mea de la 05:29:
-  - **9 / 10 DA, Q-3 NU** (luasem pragul de 61.440 B al datelor nopții pentru un rând cu loturi sintetice — aceeași greșeală ca N-1 la Cyber-GPU 554). Disc neatins (D-2 DA), sumele RP-1 la bit (Q-1), 77.824 B (Q-2), pasul 345,9–347,3 ms (Q-5).
-  - **Lămurirea 73.728 / 61.440 B refăcută independent din cod — 5 / 5 DA (sigur):** `tranzit(d) = 49.408 + 256 · (⌈d/64⌉ + ⌈(d+1)/64⌉)` (`batch_ram.rs` r. 117–162, `train_step.rs` r. 2896–2904, `layer.rs` r. 1268–1300) reface la octet toate 48 de perechi din raport; d = 3.072 → 74.240 B; pragurile 3.009 (I16), 1.473 și 1.536 (noaptea) ies la fel ca T554 / 552 / 553.
-  - **R72-1 (sigur):** pe simboluri P6-680 acoperă orice lot (3.584 B rezervă). **R72-2 (probabil):** N-3b / N-1b se citesc în primele minute ale nopții de 5 ian; o greșeală oprește rularea.
-- Sesiunea 71: `P683-b976dc1.md` („sigur” pe cererea `b976dc1`, 3 / 3 PRIMIT; R71-1).
+## Rundele 1–5 și toate notele centrului până la C-216 nota 19:12 inclusiv: gata. Sesiunea 73:
+- **NOU: `echipa-25/e25-revizie-motor/P20-SI-7cfb89d.md`** (+ `sim-lista20/ordinea.py`, `sim-lista20/LISTA-20x768-ordinea-buna.txt`):
+  - **R73-1 (sigur):** candidatul `7cfb89d` = `b976dc1` pe drumul plăcii (nimic în `drivers/`, `shell/`, biblioteca tot `29fecfc`); în plus B-007 închis (cadrul 0, 4 KiB); „Antrenare Kronos” doar citește punctul și nu poate rula în timpul nopții (lista rulează înaintea desktopului). Niciun motiv de motor pentru `b976dc1`.
+  - **R73-2 (sigur, trei dovezi, ultima cu `tools/verifica-rand.py` al OS-ului):** lista propusă 20 × 768 (`ec554a6c…`) are `--adunare-fara-acc` la mijloc → ambele rânduri REFUZATE înainte de primul pas. Lista cu ordinea bună: `sim-lista20/LISTA-20x768-ordinea-buna.txt` (`29342b8c…76517`), ambele PRIMITE.
+  - **R73-3 (sigur):** de la pachetul de 12 straturi, mărirea „printre” 12 → 20 dă eroare (`grow_map`: 12 nu se împarte la 8); `--mareste-20` nu poate copia `--mareste-24` — căi: 12 → 16 → 20, altă așezare, sau un pachet de 16.
+  - **R73-4:** cele 5 locuri din OS pe care `--mareste-20` trebuie să le atingă (zona de 1 MiB pentru rândul 1 etc.).
+  - Cifrele T556 (161.376 / 165.024 o., −pmax 21,38 MiB, poarta ~559 / ~1.243) refăcute cu mâna din cifrele MĂSURATE la 16: la octet. Răspunsul Cyber-GPU 555 la P683: citit, nimic de adăugat.
 
-PREDARE → cyber-gpu: `P683-RAPORT.md` §2 — confirmarea independentă a lui T554 (formula din cod, 48 / 48 la octet pe raport). Cum se verifică: `python3 -I echipa-25/e25-revizie-motor/sim-tranzit/tranzit.py rezultate/os-automat/2026-12-30/ciclu-auto-20261230-0554-randuri-513.txt`.
-PREDARE → centru: `P683-RAPORT.md` §1 — predicția mea 9 / 10 (Q-3 NU, cu motivul); nimic de făcut pentru placă.
+PREDARE → centru: `P20-SI-7cfb89d.md` §1 (R73-1) — pentru placă cele două candidate sunt la fel; alegerea e a centrului.
+PREDARE → cyber-gpu + cyber-universe: `P20-SI-7cfb89d.md` §2 — R73-2 (lista cu ordinea bună; cum se verifică: `python3 tools/verifica-rand.py "<rândul>"` în OS, cu `--mareste-24` în locul lui `--mareste-20` până există cuvântul), R73-3, R73-4. „Sigur” pe probă: după commit-ul `--mareste-20`.
 
 ## Ce urmează
-- Următoarea cerere de probă a OS-ului (candidatul nopții de 5 ian) sau o notă nouă a centrului; la noapte: citirea N-3b / N-1b.
+- Commit-ul OS `--mareste-20` + cererea de probă 20 × 768 (după candidatul de 5 ian): „sigur” / „nu” pe commit și pe listă; la prima noapte: N-3b / N-1b.
 
 ## Blocaje: niciunul.
