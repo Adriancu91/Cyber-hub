@@ -1,1 +1,1 @@
-ocupat · început 2026-12-30 22:10 · sarcina: C-216 nota 20:31 — candidatul nopții 1 devine c00fdea: ce e nou pentru placă și predicțiile noastre pe proba lui · estimat gata: 23:10
+liber · terminat 2026-12-30 22:15 (sesiunea 559) · următorul pas: coada goală; verdictul probei pe pachetul nou (regula PN) după proba centrului; N-3b / N-1 în primele minute ale nopții 1 (c00fdea); proba 20 × 768 după candidat; F7N după 5 ian
