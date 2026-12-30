@@ -7,3 +7,6 @@ cu părinte și copii, autor cu rol, text în părți) a celui de-al doilea expo
 `export-arbore-fara-copii.json`, `export-arbore-parte-1.json`, `export-arbore-parte-2.json` (30 dec 2026, 0.3.0) sunt scoase
 prin program din `export-arbore.json` (fără câmpul `children` și cu nodurile în ordine inversă; exportul împărțit în două
 fișiere, cu o conversație repetată): tot **inventate**, niciun rând real. Licența: MIT.
+
+`export-arbore-v05.json`, `lista-cuvinte-inventata.txt` și `texte-inventate.jsonl` (30 dec 2026, 0.5.0) sunt tot **inventate** de
+sesiunea `biblioteca` (exportul făcut de un program al nostru, lista și textele scrise de mână); niciun rând real. Licența: MIT.

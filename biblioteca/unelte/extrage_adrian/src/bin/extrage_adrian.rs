@@ -2,7 +2,14 @@
 //! extrage_adrian --structura --export <conversations.json> [--export <al doilea> …] [--fel lista|arbore] [--forma forma.txt]
 //! extrage_adrian --export <conversations.json> [--export <al doilea> …] --iesire <dosar nou> [--fel lista|arbore]
 //!                [--forma forma.txt] [--cuvinte-lasate cuvinte.txt] [--validare-veche validare.txt]
+//!                [--alegere proiecte|toate] [--lista-cuvinte lista.txt]
+//! extrage_adrian --fa-lista-cuvinte --din <texte.jsonl> [--din <altele.jsonl> …] --lista <lista.txt nouă> [--prag 5]
 //! ```
+//! 0.5.0 (rețeta v0.5 §8e): `--alegere toate` = toate conversațiile (implicit `proiecte`, ca înainte; `AFARA_TITLU`
+//! rămâne); `--lista-cuvinte` pornește sita vocii (fără ea, mesajele dictate rămân toate `D_VOCE`, ca în 0.4.0); cele care
+//! trec merg în `invatare/voce.jsonl` / `DOAR-PENTRU-MASURARE/voce.jsonl`, cu eticheta „dictat de Adrian, transcris de o
+//! mașină”. `--fa-lista-cuvinte` face lista de cuvinte din fișiere JSONL cu câmpul `text` (rafturile „gata”, pe TUF): un
+//! cuvânt pe rând, formele care apar de cel puțin `--prag` ori; tipărește doar numere și suma SHA-256 a listei.
 //! `--fel` (0.2.0): `lista` (implicit; forma din 0.1.0, mesajele într-o listă) sau `arbore` (mesajele într-un arbore de
 //! noduri, autorul cu rol, textul în părți — al doilea export al lui Adrian, nota centrului la C-218 din 30 dec 00:43).
 //! 0.3.0: `--export` se poate da de mai multe ori (exportul împărțit în `conversations-000.json`, `conversations-001.json`,
@@ -89,8 +96,79 @@ fn scrie(cale: String, b: &[u8]) {
     std::fs::write(&cale, b).unwrap_or_else(|_| opreste(&format!("nu pot scrie {}", cale)));
 }
 
+/// 0.5.0 `--fa-lista-cuvinte`: citește fișierele rând cu rând (un obiect JSON pe rând, câmpul `text`), numără formele și
+/// scrie lista. Nu scrie niciun text; tipărește doar numere.
+fn fa_lista(a: &[String]) {
+    use std::io::BufRead;
+    let din: Vec<String> = a.iter().enumerate().filter(|(_, x)| *x == "--din").filter_map(|(i, _)| a.get(i + 1).cloned()).collect();
+    if din.is_empty() {
+        opreste("lipsește --din");
+    }
+    let ia = |n: &str| a.iter().position(|x| x == n).and_then(|i| a.get(i + 1).cloned());
+    let lista = ia("--lista").unwrap_or_else(|| opreste("lipsește --lista"));
+    if std::path::Path::new(&lista).exists() {
+        opreste("--lista există deja (o listă = un fișier nou)");
+    }
+    let prag: u64 = match ia("--prag") {
+        None => PRAG_LEXICON,
+        Some(x) => x.parse().unwrap_or_else(|_| opreste("--prag e un număr")),
+    };
+    let mut n: BTreeMap<String, u64> = BTreeMap::new();
+    let mut o = String::from("{\n");
+    let _ = writeln!(o, "  \"versiune\": \"{}\",\n  \"prag\": {},\n  \"fisiere\": [", VERSIUNE, prag);
+    let (mut tot_r, mut tot_t, mut tot_w) = (0usize, 0usize, 0usize);
+    for (fi, cale) in din.iter().enumerate() {
+        let fis = std::fs::File::open(cale).unwrap_or_else(|_| opreste(&format!("nu pot citi {}", cale)));
+        let (mut r, mut t, mut w, mut fara) = (0usize, 0usize, 0usize, 0usize);
+        for rand in std::io::BufReader::new(fis).lines() {
+            let rand = rand.unwrap_or_else(|_| opreste(&format!("{}: rând care nu e UTF-8", cale)));
+            if rand.trim().is_empty() {
+                continue;
+            }
+            r += 1;
+            let j = pachet_kronos::json::citeste(&rand).unwrap_or_else(|e| opreste(&format!("{} rândul {}: {}", cale, r, e)));
+            match j.cheie("text") {
+                Some(Json::Text(x)) => {
+                    t += 1;
+                    w += numara_forme(x, &mut n);
+                }
+                _ => fara += 1,
+            }
+        }
+        let nume = std::path::Path::new(cale).file_name().map(|x| x.to_string_lossy().to_string()).unwrap_or_default();
+        let _ = writeln!(
+            o,
+            "    {{\"nume\": \"{}\", \"randuri\": {}, \"texte\": {}, \"fara_text\": {}, \"cuvinte\": {}}}{}",
+            nume, r, t, fara, w, if fi + 1 < din.len() { "," } else { "" }
+        );
+        tot_r += r;
+        tot_t += t;
+        tot_w += w;
+    }
+    let mut l = String::from("# lista de cuvinte a sitei vocii (extrage_adrian --fa-lista-cuvinte); un cuvânt pe rând\n");
+    let mut pastrate = 0usize;
+    for (k, v) in &n {
+        if *v >= prag {
+            l.push_str(k);
+            l.push('\n');
+            pastrate += 1;
+        }
+    }
+    scrie(lista.clone(), l.as_bytes());
+    let _ = writeln!(
+        o,
+        "  ],\n  \"randuri\": {}, \"texte\": {}, \"cuvinte\": {}, \"forme\": {}, \"forme_pastrate\": {},\n  \"lista_sha256\": \"{}\"\n}}",
+        tot_r, tot_t, tot_w, n.len(), pastrate, sha_hex(l.as_bytes())
+    );
+    print!("{}", o);
+}
+
 fn main() {
     let a: Vec<String> = std::env::args().skip(1).collect();
+    if a.iter().any(|x| x == "--fa-lista-cuvinte") {
+        fa_lista(&a);
+        return;
+    }
     let ia = |n: &str| a.iter().position(|x| x == n).and_then(|i| a.get(i + 1).cloned());
     let exporturi: Vec<String> =
         a.iter().enumerate().filter(|(_, x)| *x == "--export").filter_map(|(i, _)| a.get(i + 1).cloned()).collect();
@@ -171,13 +249,39 @@ fn main() {
     let sha_export = shas.join(",");
     let lasate = citeste_lista(&ia("--cuvinte-lasate"));
     let vechi = citeste_lista(&ia("--validare-veche"));
-    let r = ruleaza(&conv, &lasate, &vechi);
+    let toate = match ia("--alegere").as_deref() {
+        None | Some("proiecte") => false,
+        Some("toate") => true,
+        Some(_) => opreste("--alegere e proiecte sau toate"),
+    };
+    let (lexicon, lex_sha) = match ia("--lista-cuvinte") {
+        None => (None, String::new()),
+        Some(c) => {
+            let b = std::fs::read(&c).unwrap_or_else(|_| opreste("nu pot citi --lista-cuvinte"));
+            let t = std::str::from_utf8(&b).unwrap_or_else(|_| opreste("--lista-cuvinte nu e UTF-8"));
+            let l = Lexicon::din_text(t);
+            if l.forme.is_empty() {
+                opreste("--lista-cuvinte e goală");
+            }
+            (Some(l), sha_hex(&b))
+        }
+    };
+    let n_lex = lexicon.as_ref().map(|l| l.forme.len()).unwrap_or(0);
+    let r = ruleaza_cu(&conv, &lasate, &vechi, &Optiuni { toate, lexicon });
 
     let (mut j_inv, mut j_val, mut j_dep) = (String::new(), String::new(), String::new());
+    let (mut j_inv_v, mut j_val_v) = (String::new(), String::new());
     let mut motive: BTreeMap<&str, (usize, usize)> = BTreeMap::new(); // (mesaje, cuvinte)
+    let mut motive_d: BTreeMap<&str, (usize, usize)> = BTreeMap::new(); // 0.5.0: doar mesajele dictate
     for m in MOTIVE {
         motive.insert(m, (0, 0));
+        motive_d.insert(m, (0, 0));
     }
+    let mut sita_n: BTreeMap<&str, (usize, usize)> = SITA_VOCE.iter().map(|k| (*k, (0usize, 0usize))).collect();
+    let (mut dict_m, mut dict_w) = (0usize, 0usize);
+    let (mut inv_vm, mut inv_vw, mut inv_vc, mut val_vm, mut val_vw) = (0usize, 0usize, 0usize, 0usize, 0usize);
+    let mut luate_al: BTreeMap<&str, usize> = BTreeMap::new();
+    let mut val_de_ce_v: BTreeMap<&str, usize> = BTreeMap::new();
     let (mut inv_m, mut inv_w, mut inv_c, mut val_m, mut val_w) = (0usize, 0usize, 0usize, 0usize, 0usize);
     let mut val_de_ce: BTreeMap<&str, usize> = BTreeMap::new();
     // 0.4.0: felurile lui P_CHEIE (doar numărate; judecata nu se schimbă)
@@ -191,6 +295,23 @@ fn main() {
         let _ = writeln!(raport, "{}  {}  mesaje ale tale: {}", id_conv_scurt(&c.id), al.nume(), c.oameni.len());
         for m in r.mesaje.iter().filter(|m| m.conv == ci) {
             let w = cuvinte(&m.text);
+            if m.voce {
+                dict_m += 1;
+                dict_w += w;
+                if let Some(s) = m.sita {
+                    let e = sita_n.get_mut(s).unwrap();
+                    e.0 += 1;
+                    e.1 += w;
+                }
+                if let Some(x) = m.motiv {
+                    let e = motive_d.get_mut(x).unwrap();
+                    e.0 += 1;
+                    e.1 += w;
+                }
+            }
+            if m.motiv.is_none() {
+                *luate_al.entry(al.nume()).or_insert(0) += 1;
+            }
             match m.motiv {
                 Some(x) => {
                     let e = motive.get_mut(x).unwrap();
@@ -215,6 +336,25 @@ fn main() {
                         j_dep.push_str(", \"text\": ");
                         scrie_sir(&mut j_dep, &m.text);
                         j_dep.push_str("}\n");
+                    }
+                }
+                None if m.voce => {
+                    let dest = if m.validare.is_some() { &mut j_val_v } else { &mut j_inv_v };
+                    dest.push_str("{\"id\": ");
+                    scrie_sir(dest, &m.id);
+                    dest.push_str(", \"raft\": \"adrian-chatgpt-voce\", \"eticheta\": \"dictat de Adrian, transcris de o mașină\", \"text\": ");
+                    scrie_sir(dest, &m.text);
+                    dest.push_str("}\n");
+                    if let Some(v) = m.validare {
+                        val_vm += 1;
+                        val_vw += w;
+                        *val_de_ce_v.entry(v).or_insert(0) += 1;
+                        let _ = writeln!(raport, "    {}  LUAT (DICTAT), LA VALIDARE ({})", m.id, v);
+                    } else {
+                        inv_vm += 1;
+                        inv_vw += w;
+                        inv_vc += m.text.chars().count();
+                        let _ = writeln!(raport, "    {}  LUAT (DICTAT)", m.id);
                     }
                 }
                 None => {
@@ -247,6 +387,8 @@ fn main() {
     scrie(format!("{}/invatare/adrian.jsonl", iesire), j_inv.as_bytes());
     scrie(format!("{}/DOAR-PENTRU-MASURARE/adrian.jsonl", iesire), j_val.as_bytes());
     scrie(format!("{}/deoparte/adrian.jsonl", iesire), j_dep.as_bytes());
+    scrie(format!("{}/invatare/voce.jsonl", iesire), j_inv_v.as_bytes());
+    scrie(format!("{}/DOAR-PENTRU-MASURARE/voce.jsonl", iesire), j_val_v.as_bytes());
     scrie(format!("{}/validare.txt", iesire), j_lista.as_bytes());
     scrie(format!("{}/raport.txt", iesire), raport.as_bytes());
 
@@ -326,13 +468,55 @@ fn main() {
         lasate.len(),
         forma
     );
+    // 0.5.0: cheile noi (doar numere): alegerea, cele luate pe fel de alegere, motivele mesajelor dictate, sita vocii,
+    // ieșirea vocii
+    let _ = writeln!(o, "  \"alegere\": \"{}\",", if toate { "toate" } else { "proiecte" });
+    o.push_str("  \"luate_pe_alegere\": {");
+    for (i, (k, n)) in luate_al.iter().enumerate() {
+        if i > 0 {
+            o.push_str(", ");
+        }
+        let _ = write!(o, "\"{}\": {}", k, n);
+    }
+    let _ = writeln!(o, "}},\n  \"dictate\": {{\"mesaje\": {}, \"cuvinte\": {}}},", dict_m, dict_w);
+    o.push_str("  \"motive_dictate\": {");
+    for (i, (k, (m, w))) in motive_d.iter().enumerate() {
+        if i > 0 {
+            o.push_str(", ");
+        }
+        let _ = write!(o, "\"{}\": {{\"mesaje\": {}, \"cuvinte\": {}}}", k, m, w);
+    }
+    o.push_str("},\n  \"sita_voce\": {");
+    for (i, k) in SITA_VOCE.iter().enumerate() {
+        if i > 0 {
+            o.push_str(", ");
+        }
+        let (m, w) = sita_n[k];
+        let _ = write!(o, "\"{}\": {{\"mesaje\": {}, \"cuvinte\": {}}}", k, m, w);
+    }
     let _ = writeln!(
         o,
-        "  \"sha256\": {{\"invatare_jsonl\": \"{}\", \"validare_jsonl\": \"{}\", \"deoparte_jsonl\": \"{}\", \"validare_txt\": \"{}\"}}\n}}",
+        "}},\n  \"sita_voce_reguli\": {{\"prag_cunoscute\": {}, \"lista_cuvinte_forme\": {}, \"lista_cuvinte_sha256\": \"{}\"}},",
+        PRAG_CUNOSCUTE, n_lex, lex_sha
+    );
+    let _ = writeln!(o, "  \"invatare_voce\": {{\"mesaje\": {}, \"cuvinte\": {}, \"caractere\": {}}},", inv_vm, inv_vw, inv_vc);
+    let _ = write!(o, "  \"validare_voce\": {{\"mesaje\": {}, \"cuvinte\": {}, \"de_ce\": {{", val_vm, val_vw);
+    for (i, (k, n)) in val_de_ce_v.iter().enumerate() {
+        if i > 0 {
+            o.push_str(", ");
+        }
+        let _ = write!(o, "\"{}\": {}", k, n);
+    }
+    o.push_str("}},\n");
+    let _ = writeln!(
+        o,
+        "  \"sha256\": {{\"invatare_jsonl\": \"{}\", \"validare_jsonl\": \"{}\", \"deoparte_jsonl\": \"{}\", \"validare_txt\": \"{}\", \"invatare_voce_jsonl\": \"{}\", \"validare_voce_jsonl\": \"{}\"}}\n}}",
         sha_hex(j_inv.as_bytes()),
         sha_hex(j_val.as_bytes()),
         sha_hex(j_dep.as_bytes()),
-        sha_hex(j_lista.as_bytes())
+        sha_hex(j_lista.as_bytes()),
+        sha_hex(j_inv_v.as_bytes()),
+        sha_hex(j_val_v.as_bytes())
     );
     scrie(format!("{}/numaratori.json", iesire), o.as_bytes());
     print!("{}", o);

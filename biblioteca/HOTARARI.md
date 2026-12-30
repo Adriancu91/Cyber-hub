@@ -308,3 +308,12 @@ centrului:** dacă centrul spune altfel, se întorc (fiecare e scrisă ca să se
 | `P_CHEIE` | de verificat înainte de „gata”: numărători pe tipar și câte au semne de bucată lipită, fără text; un tipar care prinde vorbire obișnuită se strânge cu probă scrisă înainte; nimic lărgit pe ghicite | **făcut:** `P_CHEIE_fel` + `cu_semne_lipit` în 0.4.0; aștept numerele (Î84) |
 | DGT-TM 0.3.1 | 4.472.103 (+2.103 peste plajă): explicată diferența într-un rând → „gata”, fără altă semnătură | **făcut:** rețeta §4h, `GATA` §1 rândul 18 |
 
+
+## 2026-12-30 06:00 și 06:11 — Î84; lărgirea ChatGPT la toate conversațiile și vocea „scrisă corect” (trecute de tura a cincizecea, 30 dec 2026, ~06:30)
+| # | ce s-a hotărât | ce urmează pentru mine |
+|---|---|---|
+| Î84 | **(a)**: `P_CHEIE` rămâne cum e (`TOKEN` poate fi o cheie adevărată; mesajele prinse sunt probabil rapoarte lipite); (b) doar pentru `DOAR_HEX` fără semne de lipit (26), doar dacă Adrian cere, cu proba lui pe TUF | manifestul `adrian-chatgpt` (245 / 9.087, validare 3) și rândul din „datele noastre” |
+| 06:11 (1) | Adrian: „Da lărgim și la conversațiile în afara proiectelor” → la exportul ChatGPT alegerea = **toate**; `AFARA_TITLU` rămâne; exportul Claude rămâne „doar proiectele” până spune Adrian | **făcut:** `--alegere toate`, rețeta v0.5 §8e (1) |
+| 06:11 (2)(3) | regulile pe mesaj rămân toate; nou **`S_SANATATE` → DEOPARTE**, numărat (listă de cuvinte scrisă în rețetă) | **făcut:** §8e (3), 53 + 8 cuvinte |
+| 06:11 (4) | Adrian: „Cuvintele dictate cu vocea le pui pe cele scrise corect” → un dictat trece doar dacă trece regulile, e în română, are ≥ P % cuvinte știute și nu are semne de stricare; cele care trec în ieșirea separată `adrian-chatgpt-voce` („dictat de Adrian, transcris de o mașină”), cu validare proprie; restul DEOPARTE; nimic îndreptat; „gata” doar după proba de 30 citită de Adrian | **făcut:** §8e (4): P = 90, lista din Wikisource + Europarl (pe TUF), semnele (d); proba lui Adrian după rulare |
+| 06:11 (5) | numărătorile pe sursă și pe motiv, separat scris / dictat; predicția înainte; în hub doar numere | **făcut:** §8e (6), (8) P1–P10 |

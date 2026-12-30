@@ -1,4 +1,11 @@
-# Rețeta „mesajele lui Adrian din conversații” (raftul `adrian`) v0.4 — comanda C-218 (A); propusă, de verificat de centru
+# Rețeta „mesajele lui Adrian din conversații” (raftul `adrian`) v0.5 — comanda C-218 (A); propusă, de verificat de centru
+
+- **v0.5 (30 dec 2026, ~07:10; Adrian 30 dec 06:11, `DECIZII.md`; nota centrului 06:11 din `COADA.md`):** la exportul ChatGPT
+  **alegerea = toate conversațiile** (comutatorul `--alegere toate`; implicitul rămâne „doar proiectele”, pentru exportul Claude);
+  motivul nou **`S_SANATATE` → DEOPARTE**; **sita vocii „scrisă corect”**: mesajele dictate care trec merg într-o ieșire separată
+  (`adrian-chatgpt-voce`, eticheta „dictat de Adrian, transcris de o mașină”), celelalte rămân `D_VOCE`. `extrage_adrian` **0.5.0**,
+  21 de teste (6 + 10 + 5), doar pe date inventate. Regulile, pragurile și predicția: **§8e**, scrise înainte de rulare.
+  Î84 = (a), `P_CHEIE` neschimbată (centrul, 06:00).
 
 - **v0.4 (30 dec 2026, ~04:40; după M-89, rularea Laboratorului din 02:13):** P5 din §8c **a căzut** (o transcriere numărată
   „(fără text)”), iar rularea s-a oprit, cum scria. Laboratorul a văzut (doar nume de câmpuri): câmpul se numește chiar `text` la
@@ -247,3 +254,115 @@ $P --fel arbore $X --iesire $D --cuvinte-lasate $B/primire/cuvinte.txt --validar
   - **P8** `versiune` = `extrage_adrian 0.4.0`; nicio altă cheie nouă în afară de `P_CHEIE_fel`.
 - **După rulare:** dacă trec toate, manifestul `manifeste/adrian-chatgpt-2026-12-30.json` (numerele) și, după `P_CHEIE_fel`,
   propunerea pentru `P_CHEIE` (rămâne, ori v0.5 strânsă cu probă). „Gata” doar cu centrul (punctul 8); lărgirea alegerii e la Adrian.
+
+### 8e. v0.5: toate conversațiile, `S_SANATATE`, sita vocii (`extrage_adrian` 0.5.0; Adrian 30 dec 06:11, nota centrului 06:11)
+Scris **înainte** de orice rulare; după ce se văd cifrele nu se schimbă nimic (o schimbare = v0.6, cu motivul).
+
+**1. Alegerea.** `--alegere toate` (doar la exportul ChatGPT): `AFARA_TITLU` rămâne (§3 (1)); conversațiile despre proiecte își
+păstrează numele (`ALEASA_TITLU`, `ALEASA_CUVINTE`); toate celelalte devin `ALEASA_TOATE` (în locul lui `NEALEASA`). Fără
+comutator (implicit `proiecte`), totul e ca în 0.4.0 — MĂSURAT aici: pe cele 4 exporturi inventate, `invatare`,
+`DOAR-PENTRU-MASURARE`, `deoparte`, `validare.txt` și `raport.txt` ies **la octet ca la 0.4.0** (`cmp`); în `numaratori.json` doar
+versiunea și cheile noi (punctul 6).
+
+**2. Regulile pe mesaj rămân toate** (§2, aceeași ordine): `FARA_TEXT`, `P_*` (cu `P_CHEIE` neschimbată, Î84 a), `S_FAMILIE`,
+`S_FIRMA`, `S_BANI`, apoi **`S_SANATATE`** (nou), `D_COD`, `D_JURNAL`, `D_LUNG`, `D_VOCE`, `D_COPIAT`, `SCURT`, `LIMBA`, `DUBLURA`.
+
+**3. `S_SANATATE` → DEOPARTE** (păstrat pe TUF, în `deoparte/adrian.jsonl`, nefolosit; Adrian îl poate elibera). Se aplică la
+**orice** rulare (și la „proiecte”: e mai strict). Vine **după** datele private și după `S_FAMILIE` / `S_FIRMA` / `S_BANI`: un mesaj
+despre sănătate cu o sumă, un nume sau o adresă iese afară, nu ajunge deoparte. Căutarea, ca la §3: litere mici, fără diacritice.
+- **la început de cuvânt** (`CHEI_SANATATE`, 53): boala, bolnav, medic (și medicament, medical …), pastil, diagnost, tratament,
+  spital, doctor, farmaci, simptom, durere, dureri, „ma doare”, analizele, „analize de”, sange, glicemi, colesterol, diabet,
+  cancer, tumor, chirurg, infarct, depresi, anxiet, psiholog, psihiatr, terapi, vaccin, covid, raceal, sanatat, alergi, dentist,
+  stomatolog, cardiolog, neurolog, oftalmolog, pediatr, antibiotic, paracetamol, ibuprofen, aspirin, insulin, migren, ameteal,
+  fractur, „tensiunea arteriala”, „tensiune arteriala”, ecografi, radiografi, reumat, artrit;
+- **cuvinte întregi** (`CUVINTE_SANATATE`, 8; ca început de cuvânt ar prinde altceva — „bolid”, „februarie”): boli, bolii, bolile,
+  bolilor, analize, febra, gripa, gripei.
+- Lăsate dinadins afară (ar prinde vorbirea de lucru): „operație”, „tensiune” singur, „virus”, „injecție”, „rețetă”, „analiză”.
+  Știu că „diagnostic” și „tratament” prind și vorbire tehnică („diagnosticul erorii”); le-am păstrat fiindcă centrul le-a numit
+  și fiindcă greșeala merge spre DEOPARTE (nu se pierde nimic). Probă pe texte inventate: 5 prinse, 4 neprinse (testul
+  `sanatatea_merge_deoparte`).
+
+**4. Vocea „scrisă corect” (citirea centrului la vorbele lui Adrian).** Un mesaj e **dictat** dacă are o transcriere de voce cu text
+(§8 (3)). El trece doar dacă, în ordine: (a) trece toate regulile de la 2–3 (altfel iese cu motivul lor: afară, ori DEOPARTE la
+`S_SANATATE` / `D_*`) și nu e lipit (`D_COPIAT`); (b) `SCURT` și `LIMBA` (română); (c) **cel puțin 90 %** din cuvintele lui sunt în
+lista de cuvinte (`PRAG_CUNOSCUTE`); (d) nu are semne de transcriere stricată. Cine nu trece la (b)–(d) **rămâne `D_VOCE`**
+(DEOPARTE), cu felul căderii numărat în `sita_voce`. Nimic îndreptat, nimic rescris.
+- **(c) cuvintele:** un „cuvânt” = bucată între spații, fără punctuația de la capete, doar litere și `-` înăuntru (cele cu cifre sau
+  semne nu se numără); litere mici; `ş ţ` cu sedilă = `ș ț` cu virgulă; **diacriticele contează** („sa” ≠ „să”). Știut = în listă,
+  ori cu `-` și toate bucățile în listă („într-o”, „s-a”), ori pe `CUNOSCUTE` / `--cuvinte-lasate`. Un mesaj care ar trece **fără**
+  diacritice e numărat separat (`V_NECUNOSCUTE_TRECE_FARA_DIACRITICE`), dar **nu trece** — ca centrul să vadă cât se pierde din
+  cauza lor și să hotărască, fără să citească nimeni.
+- **(d) semnele de stricare** (`V_STRICAT`): același cuvânt de 4 ori la rând; același șir de 2–3 cuvinte de 3 ori la rând; aceeași
+  literă de 5 ori la rând; un cuvânt numai din litere de peste 30 de litere; un cuvânt de 4+ litere mici fără nicio vocală
+  (a e i o u y, după scoaterea diacriticelor). Cele scrise cu litere mari (GPU, HTML) nu se socotesc.
+- **Lista de cuvinte** (răspunsul la „are licență? de unde vine?”): unealta **nu are** o listă, iar dicționarele cu drepturi nu se
+  iau (Î4, `NU-SE-POATE.md`). O facem **pe TUF, din două rafturi „gata”** ale bibliotecii, scrise de oameni, cu licența citită:
+  **Wikisource RO** (`raft/curat.jsonl`, 8.902 texte, CC BY-SA 4.0, operele în domeniul public; `GATA` §1 rândul 1) — limba scrisă,
+  și **Europarl v7 RO** (`ep/texte.jsonl`, 1.238 de texte, refolosire cu sursa numită; rândul 16) — limba vorbită de azi, ținută
+  în scris. Intră o formă care apare de **cel puțin 5 ori** în cele două la un loc (`PRAG_LEXICON`; greșelile de tipar rar ajung de
+  5 ori). Lista e **doar o listă de cuvinte** (fără fraze, fără numere de apariții), stă pe TUF lângă date, **nu vine în hub** și nu
+  intră la învățare; în hub doar `lista_sha256` și numerele. Atribuirea (cele două surse) se scrie în manifestul raftului vocii.
+  Știu că Wikisource are și ortografie veche („sînt”): lista primește câteva forme în plus, deci sita e cu atât mai puțin strictă
+  la ele — de știut, nu oprește.
+- **Validarea vocii, proprie:** fișierele ei (`invatare/voce.jsonl`, `DOAR-PENTRU-MASURARE/voce.jsonl`) sunt separate de cele scrise,
+  dar conversațiile se împart **o dată pentru amândouă** (V1–V4 ca la §4): o conversație de validare își duce la validare și
+  mesajele scrise, și pe cele dictate, ca să nu se scurgă una în alta. V4 se aplică și separat vocii (de la 10 conversații cu
+  mesaje dictate luate, cel puțin una la validare). Lista `validare.txt` e una singură.
+- **„Gata”** pentru `adrian-chatgpt-voce`: doar după proba de 30 citită de Adrian pe TUF (nota centrului 06:11 (4)); eu nu o
+  marchez.
+
+**5. Ieșirea** (dosar nou): ca §8b, plus `invatare/voce.jsonl` și `DOAR-PENTRU-MASURARE/voce.jsonl` — `{"id","raft":
+"adrian-chatgpt-voce","eticheta":"dictat de Adrian, transcris de o mașină","text"}`. În `raport.txt` (fără text) dictatele luate
+apar „LUAT (DICTAT)”. **6. Cheile noi în `numaratori.json`** (doar numere; cele vechi rămân, cu același înțeles — `motive`,
+`invatare`, `validare` sunt ale tuturor mesajelor, ca înainte, iar `invatare` / `validare` doar ale celor scrise): `alegere`;
+`luate_pe_alegere` (luate + validare, scris + dictat, pe fel de alegere); `dictate` (mesaje, cuvinte); `motive_dictate` (aceleași
+motive, doar pentru dictate; scrisele = `motive` − `motive_dictate`); `sita_voce` (TRECE, SCURT, LIMBA, V_STRICAT, V_NECUNOSCUTE,
+V_NECUNOSCUTE_TRECE_FARA_DIACRITICE, OPRITA); `sita_voce_reguli` (pragul, câte forme are lista, suma ei); `invatare_voce`,
+`validare_voce`; în `sha256`: `invatare_voce_jsonl`, `validare_voce_jsonl`; în `motive`: `S_SANATATE`.
+
+**7. Comanda (Laboratorul; hub-ul la commitul cu 0.5.0; ~5 min, fără descărcare, fără citit text):**
+```sh
+H=<copia hub-ului, la commitul cu 0.5.0>; B=<dosarul bibliotecii>; E2=<dosarul DEOPARTE cu exportul desfăcut>
+(cd $H/biblioteca/unelte/extrage_adrian && cargo test --release --offline && cargo build --release --offline)   # 21 verzi
+P=$H/biblioteca/unelte/extrage_adrian/target/release/extrage_adrian
+# pasul 1 — lista de cuvinte, din cele două rafturi „gata” (găsite după sumă; altă sumă → oprire)
+WS=<…>/wikisource-ro-20261201/raft/curat.jsonl; EP=<…>/europarl-ro-v7/ep/texte.jsonl
+sha256sum $WS $EP    # = edc0bdea836e68a471ea92ee48792f1b2ab283893e2808f46e72e705fba68668 și b5546d9744988122c07ab2e8ec4155597f159e6d3ed31f58d34a05b81949a782
+mkdir -p $B/liste; L=$B/liste/cuvinte-ro-v1.txt
+$P --fa-lista-cuvinte --din $WS --din $EP --prag 5 --lista $L > $B/liste/cuvinte-ro-v1.numaratori.json
+# pasul 2 — extragerea
+X=""; for f in $E2/conversations-*.json; do X="$X --export $f"; done
+D=$B/adrian-chatgpt/2026-12-30-v05; mkdir -p $D; V=$B/adrian-chatgpt/validare.txt
+wc -l $V                                              # → în hub (1, lista de după M-90)
+$P --fel arbore $X --iesire $D --alegere toate --lista-cuvinte $L --cuvinte-lasate $B/primire/cuvinte.txt --validare-veche $V
+```
+`cp $D/validare.txt $V` **doar dacă trec P1–P10**. În hub (`laborator-tuf/biblioteca/adrian-chatgpt-20261230/`):
+`numaratori-v05.json`, `cuvinte-ro-v1.numaratori.json` și rândul `wc -l`. Lista, textul și raportul rămân pe TUF; nimic citit.
+
+**8. Predicția (scrisă înainte; un punct căzut → oprire, numerele în hub, eu fac v0.6):**
+- **P1** testele 21 / 21.
+- **P2** lista: cele două sume = §7; `texte` 8.902 + 1.238 = 10.140 (MĂSURAT de Laborator la rafturi), `fara_text` 0; `cuvinte`
+  sub 25.080.203 (= 15.510.960 + 9.569.243: bucățile cu cifre sau semne nu se numără) și peste 80 % din el; `forme_pastrate` între
+  100.000 și 600.000 (SOCOTIT, o plajă largă: nu știu încă).
+- **P3** `export`, `export_fisiere`, `conversatii_repetate`, `noduri_copii_din_parinte`, `tipuri_bucati`: **toate = M-90**
+  (`numaratori-v04.json`).
+- **P4** `alegere` = `toate`; `alegere_conversatii`: `AFARA_TITLU` 1 / 2, `ALEASA_TITLU` 1 / 9, `ALEASA_CUVINTE` 3 / 605,
+  `ALEASA_TOATE` 156 / 3.123; `NEALEASA` lipsește.
+- **P5** închiderea: suma `motive` + `invatare` + `validare` + `invatare_voce` + `validare_voce` (mesaje) = **3.737** (= 9 + 605 +
+  3.123).
+- **P6** vocea: `dictate.mesaje` ≤ **1.035** (transcrierile omului cu text, M-89); `dictate.mesaje` = suma `motive_dictate` +
+  `invatare_voce.mesaje` + `validare_voce.mesaje`; suma `sita_voce` = `motive_dictate.D_VOCE` + `motive_dictate.DUBLURA` +
+  `invatare_voce.mesaje` + `validare_voce.mesaje`; `sita_voce.OPRITA` = 0; `sita_voce_reguli.lista_cuvinte_forme` =
+  `forme_pastrate` și `lista_cuvinte_sha256` = `lista_sha256` de la pasul 1.
+- **P7** proiectele: `luate_pe_alegere.ALEASA_TITLU` + `ALEASA_CUVINTE` ≤ **248** (= 245 + 3 din M-90; acolo nu e voce, deci se
+  schimbă doar prin `S_SANATATE`), iar 248 minus ele ≤ `motive.S_SANATATE.mesaje`.
+- **P8** `P_CHEIE_fel`: suma mesajelor = `motive.P_CHEIE.mesaje`, a cuvintelor = `motive.P_CHEIE.cuvinte`; la fiecare fel
+  `cu_semne_lipit` ≤ `mesaje`.
+- **P9** `validare.de_ce.V2_LISTA` între 1 și 3 (conversația veche din listă rămâne la validare cu cele 3 mesaje de la M-90, minus
+  câte ar cădea la `S_SANATATE`); `lista_validare` ≥ 1.
+- **P10** `versiune` = `extrage_adrian 0.5.0`; nicio cheie nouă în afară de cele de la punctul 6.
+- **De știut (nu oprește):** `lista_validare` așteptată ~10–20 (SOCOTIT: ~1 din 10 conversații cu mesaje luate); dacă motivele scot
+  peste jumătate din cele 3.737 (la M-90: 59,6 % din cele 614), întreb centrul înainte de „gata” (punctul 6 din `CLAUDE.md`), ca
+  la Î84; ce scoate `S_SANATATE` și cât pierde vocea din cauza diacriticelor se văd în numere și le duc centrului.
+- **După rulare:** manifestele `manifeste/adrian-chatgpt-2026-12-30-v05.json` (scris) și rândul vocii în `GATA` §1c ca „pe drum,
+  aștept proba lui Adrian”; propunerea mea pentru `V_NECUNOSCUTE_TRECE_FARA_DIACRITICE` și pentru `S_SANATATE` după cifre.

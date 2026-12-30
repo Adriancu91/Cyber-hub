@@ -15,6 +15,11 @@
 //! - **R2 (afară):** `SCURT` (sub 8 cuvinte), `LIMBA` (nu e română), `DUBLURA`.
 //! - **R5 (nimic rescris):** textul iese octet cu octet cum e în export; se taie doar albul de la capete.
 //!
+//! - **0.5.0 (rețeta v0.5 §8e; Adrian 30 dec 06:11, nota centrului 06:11):** alegerea „toate conversațiile” (comutator,
+//!   [`Optiuni::toate`]); `S_SANATATE` (mesajele despre sănătate) **DEOPARTE**, numărat; sita vocii „scrisă corect”
+//!   ([`sita_voce`], cu lista de cuvinte românești [`Lexicon`], făcută pe TUF din rafturile „gata”): mesajele dictate care trec
+//!   merg într-o ieșire separată, cu eticheta „dictat de Adrian, transcris de o mașină”; celelalte rămân `D_VOCE`.
+//!
 //! Primul motiv găsit câștigă, în ordinea de mai sus (datele private întâi: un mesaj cu date private nu ajunge nici
 //! DEOPARTE).
 #![no_std]
@@ -24,7 +29,7 @@ use alloc::string::String;
 use alloc::vec::Vec;
 use pachet_kronos::json::Json;
 
-pub const VERSIUNE: &str = "extrage_adrian 0.4.0";
+pub const VERSIUNE: &str = "extrage_adrian 0.5.0";
 /// R2 `SCURT`: sub atâtea cuvinte.
 pub const MIN_CUVINTE: usize = 8;
 /// R2 `D_LUNG`: un paragraf (bucată între două linii goale) cu peste atâtea cuvinte.
@@ -79,6 +84,19 @@ pub const CHEI_FIRMA: [&str; 12] = [
 ];
 /// R3 `S_BANI`: banii (cuvinte, fără sume; sumele sunt `P_BANI`).
 pub const CHEI_BANI: [&str; 9] = ["bani", "salari", "datori", "credit", "imprumut", "impozit", "cont bancar", "card", "chiria"];
+/// 0.5.0, R3 `S_SANATATE` (DEOPARTE, nu aruncat): cuvinte despre sănătate, căutate pliat, **la început de cuvânt**
+/// (rețeta v0.5 §8e: boli, medicamente, analize, medic, diagnostic …). Scrise înainte de rulare.
+pub const CHEI_SANATATE: [&str; 53] = [
+    "boala", "bolnav", "medic", "pastil", "diagnost", "tratament", "spital", "doctor", "farmaci", "simptom", "durere",
+    "dureri", "ma doare", "analizele", "analize de", "sange", "glicemi", "colesterol", "diabet", "cancer", "tumor",
+    "chirurg", "infarct", "depresi", "anxiet", "psiholog", "psihiatr", "terapi", "vaccin", "covid", "raceal", "sanatat",
+    "alergi", "dentist", "stomatolog", "cardiolog", "neurolog", "oftalmolog", "pediatr", "antibiotic", "paracetamol",
+    "ibuprofen", "aspirin", "insulin", "migren", "ameteal", "fractur", "tensiunea arteriala", "tensiune arteriala",
+    "ecografi", "radiografi", "reumat", "artrit",
+];
+/// 0.5.0, R3 `S_SANATATE`: cuvinte care se caută **întregi** (pliat; ca prefix ar prinde altceva: „boli” → „bolid”).
+pub const CUVINTE_SANATATE: [&str; 8] = ["boli", "bolii", "bolile", "bolilor", "analize", "febra", "gripa", "gripei"];
+
 /// R3 `P_CHEIE`: cuvinte care spun că urmează o parolă sau o cheie (pliat, la început de cuvânt).
 pub const CHEI_PAROLA: [&str; 9] =
     ["parola", "parole", "password", "passwd", "api key", "apikey", "cheia api", "access token", "tokenul de acces"];
@@ -780,6 +798,8 @@ pub enum Alegere {
     AfaraTitlu,
     /// Nu e despre proiectele alese.
     Nealeasa,
+    /// 0.5.0: alegerea „toate conversațiile” ([`Optiuni::toate`]): nu e despre proiecte, dar e luată (fără `AFARA_TITLU`).
+    Toate,
 }
 
 impl Alegere {
@@ -789,14 +809,22 @@ impl Alegere {
             Alegere::Cuvinte => "ALEASA_CUVINTE",
             Alegere::AfaraTitlu => "AFARA_TITLU",
             Alegere::Nealeasa => "NEALEASA",
+            Alegere::Toate => "ALEASA_TOATE",
         }
     }
     pub fn aleasa(self) -> bool {
-        matches!(self, Alegere::Titlu | Alegere::Cuvinte)
+        matches!(self, Alegere::Titlu | Alegere::Cuvinte | Alegere::Toate)
     }
 }
 
+/// Alegerea implicită („doar proiectele”).
 pub fn alege(c: &Conversatie) -> Alegere {
+    alege_cu(c, false)
+}
+
+/// 0.5.0: `toate` = alegerea „toate conversațiile” (Adrian, 30 dec 06:11, pentru exportul ChatGPT): `AFARA_TITLU` rămâne,
+/// conversațiile despre proiecte își păstrează numele (`ALEASA_TITLU`, `ALEASA_CUVINTE`), restul devin `ALEASA_TOATE`.
+pub fn alege_cu(c: &Conversatie, toate: bool) -> Alegere {
     let t = pliat(&c.titlu);
     if are_vreo_cheie(&t, &CHEI_AFARA_TITLU) {
         return Alegere::AfaraTitlu;
@@ -807,6 +835,8 @@ pub fn alege(c: &Conversatie) -> Alegere {
     let n = c.oameni.iter().filter(|m| are_vreo_cheie(&pliat(&m.text), &CHEI_PROIECT)).count();
     if n >= MIN_MESAJE_CU_CHEIE {
         Alegere::Cuvinte
+    } else if toate {
+        Alegere::Toate
     } else {
         Alegere::Nealeasa
     }
@@ -1180,14 +1210,21 @@ pub fn e_romana(t: &str) -> bool {
 
 // ------------------------------------------------------------------------------------------------ judecata unui mesaj
 
-pub const MOTIVE: [&str; 18] = [
-    "FARA_TEXT", "P_CHEIE", "P_RETEA", "P_DATE", "P_BANI", "P_SERIE", "P_NUME", "S_FAMILIE", "S_FIRMA", "S_BANI", "D_COD",
+pub const MOTIVE: [&str; 19] = [
+    "FARA_TEXT", "P_CHEIE", "P_RETEA", "P_DATE", "P_BANI", "P_SERIE", "P_NUME", "S_FAMILIE", "S_FIRMA", "S_BANI", "S_SANATATE", "D_COD",
     "D_JURNAL", "D_LUNG", "D_VOCE", "D_COPIAT", "SCURT", "LIMBA", "DUBLURA",
 ];
 
-/// Mesajele cu motivele acestea merg DEOPARTE (păstrate pe TUF, nefolosite), nu se aruncă.
+/// Mesajele cu motivele acestea merg DEOPARTE (păstrate pe TUF, nefolosite), nu se aruncă: `D_*` și (0.5.0) `S_SANATATE`.
 pub fn e_deoparte(m: &str) -> bool {
-    m.starts_with("D_")
+    m.starts_with("D_") || m == "S_SANATATE"
+}
+
+/// 0.5.0 `S_SANATATE`: textul (deja pliat) are un cuvânt din [`CHEI_SANATATE`] (la început de cuvânt) ori un cuvânt întreg
+/// din [`CUVINTE_SANATATE`].
+pub fn e_sanatate(p: &str) -> bool {
+    are_vreo_cheie(p, &CHEI_SANATATE)
+        || p.split(|c: char| !c.is_alphanumeric()).any(|w| !w.is_empty() && CUVINTE_SANATATE.contains(&w))
 }
 
 /// Judecata unui mesaj (fără `DUBLURA` și `D_COPIAT`, care cer celelalte mesaje). `None` = se ia.
@@ -1223,6 +1260,9 @@ pub fn judeca(t: &str, lasate: &[String]) -> Option<&'static str> {
     if are_vreo_cheie(&p, &CHEI_BANI) {
         return Some("S_BANI");
     }
+    if e_sanatate(&p) {
+        return Some("S_SANATATE");
+    }
     if e_cod(t) {
         return Some("D_COD");
     }
@@ -1244,6 +1284,198 @@ pub fn judeca_dupa(t: &str) -> Option<&'static str> {
         return Some("LIMBA");
     }
     None
+}
+
+// ------------------------------------------------------------------------------------------------ sita vocii (0.5.0)
+
+/// Sita vocii: cel puțin atâtea procente din cuvintele unui mesaj dictat trebuie să fie în [`Lexicon`] (rețeta v0.5 §8e (c)).
+pub const PRAG_CUNOSCUTE: usize = 90;
+/// Semnele de transcriere stricată (§8e (d)): același cuvânt de atâtea ori la rând …
+pub const REPETARI_CUVANT: usize = 4;
+/// … același șir de 2 sau 3 cuvinte de atâtea ori la rând …
+pub const REPETARI_SIR: usize = 3;
+/// … aceeași literă de atâtea ori la rând …
+pub const LITERA_REPETATA: usize = 5;
+/// … un cuvânt (doar litere) mai lung de atâtea litere …
+pub const CUVANT_PREA_LUNG: usize = 30;
+/// … ori un cuvânt scris cu litere mici, de cel puțin atâtea litere, fără nicio vocală.
+pub const FARA_VOCALA: usize = 4;
+/// Lista de cuvinte: o formă intră dacă apare de cel puțin atâtea ori în textele din care se face (§8e (c)).
+pub const PRAG_LEXICON: u64 = 5;
+
+/// Forma unui cuvânt pentru lista de cuvinte: fără punctuația de la capete, litere mici, `ş ţ` (cu sedilă) aduse la `ș ț`
+/// (cu virgulă); **diacriticele rămân**. `None` dacă are cifre sau alte semne în afară de litere și `-` înăuntru, ori nu
+/// are nicio literă.
+pub fn forma_lexicon(w: &str) -> Option<String> {
+    let w = w.trim_matches(|c: char| !c.is_alphabetic());
+    if w.is_empty() || !w.chars().all(|c| c.is_alphabetic() || c == '-') {
+        return None;
+    }
+    let mut o = String::with_capacity(w.len());
+    for c in w.chars() {
+        for l in c.to_lowercase() {
+            o.push(match l {
+                'ş' => 'ș',
+                'ţ' => 'ț',
+                x => x,
+            });
+        }
+    }
+    Some(o)
+}
+
+/// Numără formele de cuvinte dintr-un text (pentru facerea listei, `--fa-lista-cuvinte`).
+pub fn numara_forme(t: &str, n: &mut BTreeMap<String, u64>) -> usize {
+    let mut k = 0usize;
+    for w in t.split_whitespace() {
+        if let Some(f) = forma_lexicon(w) {
+            if f.chars().count() <= CUVANT_PREA_LUNG {
+                *n.entry(f).or_insert(0) += 1;
+                k += 1;
+            }
+        }
+    }
+    k
+}
+
+/// Lista de cuvinte românești a sitei (un cuvânt pe rând, în forma [`forma_lexicon`]); se face pe TUF din rafturile
+/// „gata” (scrise de oameni, cu licența citită), nu vine în hub.
+#[derive(Debug, Clone, Default)]
+pub struct Lexicon {
+    pub forme: BTreeSet<String>,
+    /// Aceleași, pliate (fără diacritice): doar pentru numărătoarea `V_NECUNOSCUTE_TRECE_FARA_DIACRITICE`.
+    pub pliate: BTreeSet<String>,
+}
+
+impl Lexicon {
+    pub fn din_text(t: &str) -> Lexicon {
+        let mut l = Lexicon::default();
+        for r in t.lines() {
+            let r = r.trim();
+            if r.is_empty() || r.starts_with('#') {
+                continue;
+            }
+            if let Some(f) = forma_lexicon(r) {
+                l.pliate.insert(pliat(&f));
+                l.forme.insert(f);
+            }
+        }
+        l
+    }
+
+    fn are(&self, f: &str, fara_diacritice: bool) -> bool {
+        if fara_diacritice {
+            self.pliate.contains(&pliat(f))
+        } else {
+            self.forme.contains(f)
+        }
+    }
+
+    /// (cuvinte cunoscute, cuvinte numărate). Se numără doar cuvintele cu [`forma_lexicon`]; un cuvânt e cunoscut dacă e
+    /// în listă, ori are `-` și toate bucățile lui sunt în listă („într-o”, „s-a”), ori e pe [`CUNOSCUTE`] / `lasate`.
+    pub fn numara(&self, t: &str, lasate: &[String], fara_diacritice: bool) -> (usize, usize) {
+        let (mut c, mut n) = (0usize, 0usize);
+        for w in t.split_whitespace() {
+            let f = match forma_lexicon(w) {
+                Some(f) => f,
+                None => continue,
+            };
+            n += 1;
+            let p = pliat(&f);
+            let stiut = self.are(&f, fara_diacritice)
+                || (f.contains('-') && f.split('-').all(|b| !b.is_empty() && self.are(b, fara_diacritice)))
+                || CUNOSCUTE.contains(&p.as_str())
+                || lasate.iter().any(|x| pliat(x) == p);
+            if stiut {
+                c += 1;
+            }
+        }
+        (c, n)
+    }
+}
+
+/// Semnele de transcriere stricată (§8e (d)), scrise înainte de rulare: [`REPETARI_CUVANT`], [`REPETARI_SIR`],
+/// [`LITERA_REPETATA`], [`CUVANT_PREA_LUNG`], [`FARA_VOCALA`].
+pub fn transcriere_stricata(t: &str) -> bool {
+    let w: Vec<String> = t.split_whitespace().map(|x| pliat(fara_punctuatie(x))).filter(|x| !x.is_empty()).collect();
+    // același cuvânt de REPETARI_CUVANT ori la rând
+    let mut la_rand = 1usize;
+    for i in 1..w.len() {
+        la_rand = if w[i] == w[i - 1] { la_rand + 1 } else { 1 };
+        if la_rand >= REPETARI_CUVANT {
+            return true;
+        }
+    }
+    // același șir de 2 sau 3 cuvinte de REPETARI_SIR ori la rând
+    for l in 2..=3usize {
+        for i in 0..w.len() {
+            let mut k = 1usize;
+            while i + (k + 1) * l <= w.len() && w[i..i + l] == w[i + k * l..i + (k + 1) * l] {
+                k += 1;
+            }
+            if k >= REPETARI_SIR {
+                return true;
+            }
+        }
+    }
+    for x in t.split_whitespace() {
+        let x = fara_punctuatie(x);
+        // aceeași literă de LITERA_REPETATA ori la rând
+        let c: Vec<char> = x.chars().collect();
+        let mut r = 1usize;
+        for i in 1..c.len() {
+            r = if c[i] == c[i - 1] && c[i].is_alphabetic() { r + 1 } else { 1 };
+            if r >= LITERA_REPETATA {
+                return true;
+            }
+        }
+        if c.iter().all(|y| y.is_alphabetic()) {
+            if c.len() > CUVANT_PREA_LUNG {
+                return true;
+            }
+            let p = pliat(x);
+            if c.len() >= FARA_VOCALA && c.iter().all(|y| y.is_lowercase()) && !p.chars().any(|y| "aeiouy".contains(y)) {
+                return true;
+            }
+        }
+    }
+    false
+}
+
+/// Sita vocii pe un mesaj dictat care a trecut regulile private și subiectele (`judeca`) și n-a fost lipit (`D_COPIAT`):
+/// `TRECE`, ori de ce nu trece — `SCURT`, `LIMBA`, `V_STRICAT`, `V_NECUNOSCUTE`, `V_NECUNOSCUTE_TRECE_FARA_DIACRITICE`
+/// (aceeași cădere, doar numărată deosebit: ar fi trecut dacă se comparau cuvintele fără diacritice). Nimic nu se îndreaptă.
+pub fn sita_voce(t: &str, lex: &Lexicon, lasate: &[String]) -> &'static str {
+    if let Some(x) = judeca_dupa(t) {
+        return x;
+    }
+    if transcriere_stricata(t) {
+        return "V_STRICAT";
+    }
+    let (c, n) = lex.numara(t, lasate, false);
+    if n > 0 && c * 100 >= PRAG_CUNOSCUTE * n {
+        return "TRECE";
+    }
+    let (c2, n2) = lex.numara(t, lasate, true);
+    if n2 > 0 && c2 * 100 >= PRAG_CUNOSCUTE * n2 {
+        "V_NECUNOSCUTE_TRECE_FARA_DIACRITICE"
+    } else {
+        "V_NECUNOSCUTE"
+    }
+}
+
+/// Felurile sitei vocii, în ordinea din `numaratori.json` (`OPRITA` = rularea fără listă de cuvinte: toate rămân `D_VOCE`).
+pub const SITA_VOCE: [&str; 7] =
+    ["TRECE", "SCURT", "LIMBA", "V_STRICAT", "V_NECUNOSCUTE", "V_NECUNOSCUTE_TRECE_FARA_DIACRITICE", "OPRITA"];
+
+/// Ce se poate schimba la o rulare (0.5.0). Implicit: doar proiectele, fără listă de cuvinte (= 0.4.0, în afară de
+/// `S_SANATATE`).
+#[derive(Debug, Clone, Default)]
+pub struct Optiuni {
+    /// Alegerea „toate conversațiile” (`--alegere toate`).
+    pub toate: bool,
+    /// Lista de cuvinte pentru sita vocii (`--lista-cuvinte`); fără ea, mesajele dictate rămân toate `D_VOCE`.
+    pub lexicon: Option<Lexicon>,
 }
 
 // ------------------------------------------------------------------------------------------------ amprentele
@@ -1295,6 +1527,10 @@ pub struct Judecat {
     /// 0.4.0, doar pentru numărători (nota centrului 30 dec 04:41): mesajul are și semne de bucată lipită — ar fi prins de
     /// `D_COD`, `D_JURNAL`, `D_LUNG` sau `D_COPIAT` dacă n-ar fi căzut înainte la alt motiv. Nu schimbă judecata.
     pub semn_lipit: bool,
+    /// 0.5.0: mesajul e dictat (are o transcriere de voce cu text). Numărat separat; dacă e luat, merge în ieșirea vocii.
+    pub voce: bool,
+    /// 0.5.0: ce a spus sita vocii (doar la mesajele dictate care au ajuns la ea), [`SITA_VOCE`].
+    pub sita: Option<&'static str>,
 }
 
 pub struct Rulare {
@@ -1304,7 +1540,12 @@ pub struct Rulare {
 
 /// Toate regulile, pe toate conversațiile. `vechi` = lista de validare de până acum (rânduri `c-…` sau `chat-…`).
 pub fn ruleaza(conv: &[Conversatie], lasate: &[String], vechi: &[String]) -> Rulare {
-    let alegeri: Vec<Alegere> = conv.iter().map(alege).collect();
+    ruleaza_cu(conv, lasate, vechi, &Optiuni::default())
+}
+
+/// 0.5.0: ca [`ruleaza`], cu [`Optiuni`] (alegerea „toate”, sita vocii).
+pub fn ruleaza_cu(conv: &[Conversatie], lasate: &[String], vechi: &[String], opt: &Optiuni) -> Rulare {
+    let alegeri: Vec<Alegere> = conv.iter().map(|c| alege_cu(c, opt.toate)).collect();
     // Ordinea în timp a tuturor mesajelor (data, conversația, poziția), pentru `D_COPIAT`.
     // 0 = asistent, 1 = om (la aceeași dată și poziție, asistentul e „înainte”: e mai prudent).
     let mut timp: Vec<(String, usize, usize, u8, usize)> = Vec::new();
@@ -1343,13 +1584,31 @@ pub fn ruleaza(conv: &[Conversatie], lasate: &[String], vechi: &[String]) -> Rul
         for (k, m) in c.oameni.iter().enumerate() {
             let text = String::from(m.text.trim());
             let mut motiv = judeca(&text, lasate);
+            let mut sita = None;
             if motiv.is_none() && m.voce {
-                motiv = Some("D_VOCE");
+                match &opt.lexicon {
+                    // fără listă de cuvinte (ca în 0.4.0): toate mesajele dictate rămân DEOPARTE
+                    None => {
+                        motiv = Some("D_VOCE");
+                        sita = Some("OPRITA");
+                    }
+                    Some(lx) => {
+                        if copiat[ci][k] {
+                            motiv = Some("D_COPIAT");
+                        } else {
+                            let s = sita_voce(&text, lx, lasate);
+                            sita = Some(s);
+                            if s != "TRECE" {
+                                motiv = Some("D_VOCE");
+                            }
+                        }
+                    }
+                }
             }
-            if motiv.is_none() && copiat[ci][k] {
+            if motiv.is_none() && !m.voce && copiat[ci][k] {
                 motiv = Some("D_COPIAT");
             }
-            if motiv.is_none() {
+            if motiv.is_none() && !m.voce {
                 motiv = judeca_dupa(&text);
             }
             if motiv.is_none() {
@@ -1360,7 +1619,7 @@ pub fn ruleaza(conv: &[Conversatie], lasate: &[String], vechi: &[String]) -> Rul
                 }
             }
             let semn_lipit = copiat[ci][k] || e_cod(&text) || e_jurnal(&text) || e_bucata_lunga(&text);
-            mesaje.push(Judecat { conv: ci, k, id: id_mesaj(&c.id, k), text, motiv, validare: None, semn_lipit });
+            mesaje.push(Judecat { conv: ci, k, id: id_mesaj(&c.id, k), text, motiv, validare: None, semn_lipit, voce: m.voce, sita });
         }
     }
     // Validarea: V1 / V2 pe conversații întregi, V4 cel puțin una, V3 apropiații.
@@ -1381,6 +1640,19 @@ pub fn ruleaza(conv: &[Conversatie], lasate: &[String], vechi: &[String]) -> Rul
     if cu_luate.len() >= MIN_PENTRU_VALIDARE && cu_luate.iter().all(|ci| conv_val[*ci].is_none()) {
         let mut best = cu_luate[0];
         for ci in &cu_luate {
+            if cheie(&conv[*ci].id) < cheie(&conv[best].id) {
+                best = *ci;
+            }
+        }
+        conv_val[best] = Some("V4_MINIM");
+    }
+    // 0.5.0, V4 și pentru ieșirea vocii (validarea ei proprie): de la MIN_PENTRU_VALIDARE conversații cu mesaje dictate
+    // luate, cel puțin una merge (întreagă) la validare.
+    let cu_voce: Vec<usize> =
+        cu_luate.iter().copied().filter(|ci| mesaje.iter().any(|m| m.conv == *ci && m.motiv.is_none() && m.voce)).collect();
+    if cu_voce.len() >= MIN_PENTRU_VALIDARE && cu_voce.iter().all(|ci| conv_val[*ci].is_none()) {
+        let mut best = cu_voce[0];
+        for ci in &cu_voce {
             if cheie(&conv[*ci].id) < cheie(&conv[best].id) {
                 best = *ci;
             }

@@ -1,0 +1,330 @@
+[
+ {
+  "title": "Planul pentru Kronos",
+  "create_time": 1700001000.0,
+  "conversation_id": "v05-inventat-a",
+  "id": "v05-inventat-a",
+  "mapping": {
+   "r": {
+    "id": "r",
+    "message": null,
+    "parent": null,
+    "children": [
+     "a1"
+    ]
+   },
+   "a1": {
+    "id": "a1",
+    "message": {
+     "id": "a1",
+     "author": {
+      "role": "user"
+     },
+     "create_time": 1700001001.0,
+     "content": {
+      "content_type": "text",
+      "parts": [
+       "Vreau ca biblioteca lui Kronos să aibă texte bune, scrise de oameni, și verificate cu grijă."
+      ]
+     },
+     "metadata": {}
+    },
+    "parent": "r",
+    "children": [
+     "a2"
+    ]
+   },
+   "a2": {
+    "id": "a2",
+    "message": {
+     "id": "a2",
+     "author": {
+      "role": "user"
+     },
+     "create_time": 1700001002.0,
+     "content": {
+      "content_type": "text",
+      "parts": [
+       "Azi am fost la medic și nu am putut lucra la Kronos cum voiam, mâine continuăm planul."
+      ]
+     },
+     "metadata": {}
+    },
+    "parent": "a1",
+    "children": [
+     "a3"
+    ]
+   },
+   "a3": {
+    "id": "a3",
+    "message": {
+     "id": "a3",
+     "author": {
+      "role": "user"
+     },
+     "create_time": 1700001003.0,
+     "content": {
+      "content_type": "multimodal_text",
+      "parts": [
+       {
+        "content_type": "audio_transcription",
+        "text": "Vreau să facem astăzi pașii următori pentru bibliotecă și să verificăm fiecare text cu atenție.",
+        "direction": "in",
+        "decoding_id": null
+       },
+       {
+        "content_type": "real_time_user_audio_video_asset_pointer",
+        "audio_asset_pointer": {
+         "asset_pointer": "sunet-inventat"
+        }
+       }
+      ]
+     },
+     "metadata": {}
+    },
+    "parent": "a2",
+    "children": [
+     "a4"
+    ]
+   },
+   "a4": {
+    "id": "a4",
+    "message": {
+     "id": "a4",
+     "author": {
+      "role": "user"
+     },
+     "create_time": 1700001004.0,
+     "content": {
+      "content_type": "multimodal_text",
+      "parts": [
+       {
+        "content_type": "audio_transcription",
+        "text": "Vreau vreau vreau vreau să facem pașii pentru bibliotecă astăzi și să verificăm.",
+        "direction": "in",
+        "decoding_id": null
+       },
+       {
+        "content_type": "real_time_user_audio_video_asset_pointer",
+        "audio_asset_pointer": {
+         "asset_pointer": "sunet-inventat"
+        }
+       }
+      ]
+     },
+     "metadata": {}
+    },
+    "parent": "a3",
+    "children": [
+     "a5"
+    ]
+   },
+   "a5": {
+    "id": "a5",
+    "message": {
+     "id": "a5",
+     "author": {
+      "role": "assistant"
+     },
+     "create_time": 1700001005.0,
+     "content": {
+      "content_type": "text",
+      "parts": [
+       "ASISTENT: un răspuns inventat, care nu se ia niciodată."
+      ]
+     },
+     "metadata": {}
+    },
+    "parent": "a4",
+    "children": []
+   }
+  }
+ },
+ {
+  "title": "Drumul spre munte",
+  "create_time": 1700002000.0,
+  "conversation_id": "v05-inventat-b",
+  "id": "v05-inventat-b",
+  "mapping": {
+   "r": {
+    "id": "r",
+    "message": null,
+    "parent": null,
+    "children": [
+     "b1"
+    ]
+   },
+   "b1": {
+    "id": "b1",
+    "message": {
+     "id": "b1",
+     "author": {
+      "role": "user"
+     },
+     "create_time": 1700002001.0,
+     "content": {
+      "content_type": "text",
+      "parts": [
+       "Mi-ar plăcea să merg la munte în vacanța de iarnă, dacă vremea este bună și drumul liber."
+      ]
+     },
+     "metadata": {}
+    },
+    "parent": "r",
+    "children": [
+     "b2"
+    ]
+   },
+   "b2": {
+    "id": "b2",
+    "message": {
+     "id": "b2",
+     "author": {
+      "role": "user"
+     },
+     "create_time": 1700002002.0,
+     "content": {
+      "content_type": "multimodal_text",
+      "parts": [
+       {
+        "content_type": "audio_transcription",
+        "text": "Mi-ar placea sa merg la munte in vacanta de iarna daca vremea este buna.",
+        "direction": "in",
+        "decoding_id": null
+       },
+       {
+        "content_type": "real_time_user_audio_video_asset_pointer",
+        "audio_asset_pointer": {
+         "asset_pointer": "sunet-inventat"
+        }
+       }
+      ]
+     },
+     "metadata": {}
+    },
+    "parent": "b1",
+    "children": [
+     "b3"
+    ]
+   },
+   "b3": {
+    "id": "b3",
+    "message": {
+     "id": "b3",
+     "author": {
+      "role": "user"
+     },
+     "create_time": 1700002003.0,
+     "content": {
+      "content_type": "multimodal_text",
+      "parts": [
+       {
+        "content_type": "audio_transcription",
+        "text": "Am vorbit despre xilofoane zburătoare și despre gramofoane cuantice din altă galaxie.",
+        "direction": "in",
+        "decoding_id": null
+       },
+       {
+        "content_type": "real_time_user_audio_video_asset_pointer",
+        "audio_asset_pointer": {
+         "asset_pointer": "sunet-inventat"
+        }
+       }
+      ]
+     },
+     "metadata": {}
+    },
+    "parent": "b2",
+    "children": [
+     "b4"
+    ]
+   },
+   "b4": {
+    "id": "b4",
+    "message": {
+     "id": "b4",
+     "author": {
+      "role": "user"
+     },
+     "create_time": 1700002004.0,
+     "content": {
+      "content_type": "multimodal_text",
+      "parts": [
+       {
+        "content_type": "audio_transcription",
+        "text": "Da, mergem.",
+        "direction": "in",
+        "decoding_id": null
+       },
+       {
+        "content_type": "real_time_user_audio_video_asset_pointer",
+        "audio_asset_pointer": {
+         "asset_pointer": "sunet-inventat"
+        }
+       }
+      ]
+     },
+     "metadata": {}
+    },
+    "parent": "b3",
+    "children": [
+     "b5"
+    ]
+   },
+   "b5": {
+    "id": "b5",
+    "message": {
+     "id": "b5",
+     "author": {
+      "role": "assistant"
+     },
+     "create_time": 1700002005.0,
+     "content": {
+      "content_type": "text",
+      "parts": [
+       "ASISTENT: alt răspuns inventat."
+      ]
+     },
+     "metadata": {}
+    },
+    "parent": "b4",
+    "children": []
+   }
+  }
+ },
+ {
+  "title": "Bani și salariu",
+  "create_time": 1700003000.0,
+  "conversation_id": "v05-inventat-c",
+  "id": "v05-inventat-c",
+  "mapping": {
+   "r": {
+    "id": "r",
+    "message": null,
+    "parent": null,
+    "children": [
+     "c1"
+    ]
+   },
+   "c1": {
+    "id": "c1",
+    "message": {
+     "id": "c1",
+     "author": {
+      "role": "user"
+     },
+     "create_time": 1700003001.0,
+     "content": {
+      "content_type": "text",
+      "parts": [
+       "Aici vorbim despre ceva ce nu se ia niciodată, fiindcă titlul spune că rămâne afară."
+      ]
+     },
+     "metadata": {}
+    },
+    "parent": "r",
+    "children": []
+   }
+  }
+ }
+]
