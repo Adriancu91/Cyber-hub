@@ -1,1 +1,1 @@
-ocupat · început 2026-12-30 05:11 · sarcina: runda a cincea, trecerea 68 (OS main c9d5c064..1aa9648c: P6-683, P6-684) · estimat gata: 06:30
+liber · terminat 2026-12-30 05:13 · următorul pas: trecerea 69 (main dupa 1aa9648c; rezultatul probei b976dc1; cererile pentru 20 x 768 / noaptea 24 x 768)

@@ -1450,3 +1450,25 @@ Am citit cod (OS `c9d5c064`; biblioteca Cyber-GPU `29fecfc`: `train_step.rs` `ba
 
 ### Primele, acum
 1. RO55-1 (probabil) · 2. RO55-2 (probabil) · restul ca în trecerea 59; RO66-1 închis (P6-681); RO67-2 și RO67-1 mărunte, sub ele.
+
+## Trecerea 68 (2026-12-30 05:11–05:20) — `main` `c9d5c064..1aa9648c` (P6-683, P6-684) și cererea `b976dc1` (P6-680 pe forma nopții de 16 × 768)
+Am citit cod (OS `b976dc1` și `1aa9648c`), lista din hub `integrare/cyber-universe/C-216/LISTA-NOAPTE-P6-680.txt`, lista Cyber-GPU `integrare/cyber-gpu/C-216/LISTA-PROPUSA-R4-impreuna.txt` și rapoartele R-4 din `rezultate/os-automat/2026-12-29/`. Am rulat `tools/verifica-rand.py` la `b976dc1` (pe procesor). Nimic în QEMU, nimic pe placă, nimic în depozitul OS. Predicția: `PREDICTIE-66.md`, scrisă înainte. Partea de siguranță: neatinsă.
+
+### Ce a intrat în `main`
+- **P6-683 (RO67-2): corect, sigur.** În bucla (A) (`gpu_i14.rs` r. 19573–19625): micro-loturile cu `j + 2 < n` merg la „primul micro-lot 0-(n−3) (cu vecin dupa el)” = PRE-1; micro-lotul n−2 (`j + 1 < n`) merge separat la „fara vecin dupa el”; ultimul (n−1, coada sub micro-lotul 0) ca înainte. Doar textul unui rând pe procesor, înaintea pasului 1; nimic trimis, verificarea (B) pe pas neatinsă. `acc_n` e cel puțin 2 (r. 16099), deci nu există caz fără micro-lot n−2. Față de `c9d5c064`, nucleul diferă doar prin aceste 17 rânduri (`git diff --stat`): nimic nou pentru placă. Scenariul `-513-q8-adunare-4` așteaptă la 4 micro-loturi „0-1 (cu vecin dupa el)” + „fara vecin dupa el, RO67-2)”: se potrivește cu codul.
+- **P6-684 (`js/`, `pagina/`): nu atinge nucleul, sigur.** `cyber_js` e cerut doar de `pagina/Cargo.toml` (r. 9). RO67-1 e încă acolo (`js/src/value.rs` r. 181–183: comentariul lui `from_slice` deasupra lui `hash_of`), cum spune și starea OS (intră cu predarea Navigatorului).
+
+### Cererea `b976dc1` (centrul o va rula după „sigur” × 2)
+- **(1) Ce scrie în `/disk/antrenare/`: nimic — sigur.** Rândul n-are `--punct-513`: `ckpt_every = 0` → `ckpt_off_why = Some("")` → `ckpt_on = false` (r. 19069–19082), deci niciun punct, nici `punct-proba.ck`; cu `--rata-pe-pas` orice punct ar fi oricum refuzat înainte de primul pas (r. 19183–19188). Drumurile de scriere sunt cele de la `e4c4413` (trecerea 66: le-am urmărit), plus doar P6-681 / P6-683 (text). `punct.ck` 117.064, copia 88.000, modelul, pachetul și acordul: neatinse; cele două `antrenare punct-513` doar citesc.
+- **(2) Pornirea e primită — sigur pe cod, MĂSURAT pe procesor.** `verifica-rand.py` la `b976dc1`: `PRIMIT`, 1 / 0. Rândul e literă cu literă primul rând (martorul I16) al listei R-4 a Cyber-GPU, care a rulat pe placă pe 29 dec (sumele RP-1 `b1e75b686157278d` / `e212f0c14e9f9797` sunt în `ciclu-auto-20261229-1154*` și `-2144*`…`-2154*`). Refuzul nou al lui P6-680 la pornire ((n−1)·spațiu + cel mai mare tranzit > bucata locului) nu se poate atinge: 3 × 77.824 + 74.240 = 307.712 B față de 32 MiB. 77.824 = 74.240 rotunjit în sus la 4 KiB (19 × 4.096): se potrivește cu N-3.
+- **(3) Lista: bună.** 308 octeți, LF, fără CR, sha256 `f806fce2900269087fec13e5c64ca6d91747697622daac9cce970c6e9c4dc4b4` (am socotit-o), `ceas 30` · `ore-max 1` · `antrenare punct-513` · rândul · `antrenare punct-513`. Fără `punct-nou`, fără `copiaza-pachet`.
+- **Ce se citește (de știut):** N-1 pe două rânduri după RO67-2: „primul micro-lot 0-1 (cu vecin dupa el)” și „micro-lotul 2 (fara vecin dupa el, RO67-2)”; „ultimul micro-lot peste el” e separat și nu intră în N-1. N-2: sumele RP-1 nu depind de locul micro-loturilor în RAM-ul de tranzit (aceleași date, același drum spre arenă) — probabil, judecă Cyber-GPU. `liber dupa arena` nu se mișcă din cauza lui P6-680: tranzitul stă în RAM, nu în VRAM (probabil).
+
+### Constatări noi
+- Niciuna.
+
+### Predicția 66
+1 DA · 2 DA · 3 DA (niciun punct deloc) · 4 DA · 5 DA · 6 DA (paranteza greșită: aici sunt 4 micro-loturi, nu 8) · 7 DA · 8 DA · 9 DA (0) → 9 / 9.
+
+### Primele, acum
+1. RO55-1 (probabil) · 2. RO55-2 (probabil) · restul ca în trecerea 59; RO67-2 închis (P6-683); RO67-1 mărunt, la Navigator.
