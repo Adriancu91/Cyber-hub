@@ -1,1 +1,1 @@
-liber · terminat 2026-12-30 18:15 · următorul pas: RO72-1 (răspunsul centrului: cuvânt de rând pentru straturi?); „fără acc” (a/b); RO70-2 / RO70-4; C-215 (A) rotița și paleta; C-216 --mareste-20 (+ R73) după candidatul de 5 ian
+ocupat · început 2026-12-30 18:40 · sarcina: nota C-216 17:35 (3) — RO72-1: lista nopții 1 începe cu antrenare verifica-pachet --forma 16x768 (QEMU) + legarea probei cand-908g TRECE · estimat gata: 19:40
