@@ -1,1 +1,1 @@
-ocupat · început 2026-12-30 10:08 · sarcina: predarea e25-revizie-motor P683-RAPORT §2 (confirmarea lui T554) — verificare și răspuns · estimat gata: 10:50
+liber · terminat 2026-12-30 10:25 (sesiunea 555) · următorul pas: coada goală; P683 confirmat (T555); N-3b / N-1 la prima noapte (5 ian, OS + centrul); R-4 / „fără acc”: Adrian ~3 ian; F7N după 5 ian
