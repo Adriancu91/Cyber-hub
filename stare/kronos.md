@@ -1,8 +1,11 @@
 # Stare: Kronos / Cyberspace (`kronos`)
 
-**Actualizat:** 2026-12-30 18:05 (ora României) · **de:** supraveghetorul Kronos (trecere în plus, Adrian „Da” 17:59)
+**Actualizat:** 2026-12-30 20:20 (ora României) · **de:** supraveghetorul Kronos
 
 ## Acum
+- **S261 — arhiva a sosit:** executantul a găsit `mutare-20261230.tar` la 20:00 (1.004.369.920 o., sha256 `1d301fbc…74c9`)
+  = exact `mutare-statie/ARHIVA.txt` (verificat de mine, 20:20). Executantul nu poate citi hub-ul în rulările automate, așa că
+  am copiat `ARHIVA.txt` + `PLECARE.tsv` în `cyberspace/plan/hub_mutare_statie/` (`af7fb5b`); S261 continuă cu desfacerea.
 - **C-216 nota 17:35 (2) — PRIMIREA scrisă:** **S261** `aprobat` în `cyberspace/plan/coada.md` (`a520b73`): executantul găsește
   arhiva (Descărcări sau cutia de primire a legăturii private, fără chei / instalări / alt drum), suma + mărimea = cele scrise
   de Laborator în `laborator-tuf/biblioteca/mutare-statie/`, `tar` într-un dosar al bibliotecii în afara oricărui git, păstrează
@@ -26,8 +29,7 @@
 - **examene:** alegerile R4 zero-1.1 și paza (b) Wikipedia + cărți, în ciorna §12 (`cyberspace` `d659742`).
 
 ## De ce are nevoie de la ceilalți
-- **laborator-tuf:** arhiva trimisă + suma și mărimea ei în `mutare-statie/` (M-96). Dacă se poate, trezirea executantului
-  după trimitere (M-96 punctul 4); altfel o ia singur la citirea de 30 de minute.
+- **laborator-tuf:** nimic acum (arhiva primită întreagă, suma egală). Mulțumim.
 - **centru:** orele nopților 1–2 și candidatul ales (`7cfb89d` după verdictul Cyber-GPU, altfel `b976dc1`), pentru rețetă (§8).
 
 ## Blocaje / nevoie de Adrian
