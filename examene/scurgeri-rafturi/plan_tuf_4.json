@@ -1,0 +1,120 @@
+{
+ "versiune": "plan-4",
+ "scris": "2026-12-30 16:32 (ora României), agentul examene, ÎNAINTE de orice cifră R4 / lista-adrian-01 pe rafturile de mai jos (pentru niciunul nu s-a rulat vreodată); văzute doar sumele, manifestele și numărătorile lor; așteptările nu se schimbă după cifre",
+ "de_ce": "C-216, nota centrului 30 dec 15:28 („EXAMENE: potrivirea cu amestecul fără web”): rafturile amestecului fără FineWeb-2 (Adrian 15:27) care n-au avut încă nicio verificare R4 pe TUF; plan-2 și plan-3 rămân cum sunt (nerulate încă)",
+ "examene": {
+  "R4": {
+   "fisier": "itemi_r4.jsonl",
+   "sha256": "9fb6a1105fe6b7179ccb67ac1d7d4c6d4294acdbc9a9df644818ea909b4666f5",
+   "fel": "r4",
+   "metoda": "caractere50",
+   "unde": "TUF, dosarul construirii R4 (laborator-tuf/r4/SHA256SUMS); același fișier ca la M-83, plan-2 și plan-3"
+  },
+  "lista-adrian-01": {
+   "fisier": "lista-adrian-01.txt",
+   "sha256": null,
+   "fel": "lista",
+   "metoda": "cuvinte6",
+   "unde": "doar dacă lista e deja pe TUF, în dosarul examenelor ținute deoparte (INVENTAR.md §7); altfel rândurile ies LIPSĂ și le face Kronos pe workstation (REGULA.md §6)"
+  }
+ },
+ "rafturi": {
+  "dgt-tm-0.3.1": {
+   "fisier": "dgt-tm-2012/tm31/texte.jsonl",
+   "sha256": "e907109d3b34d3522bb462e29dc396c5b9d90770734aa036ff1b93675644c115",
+   "suma_din": "laborator-tuf/biblioteca/dgt-tm-2012/SUME.md, „dgt_tm 0.3.1” (30 dec 02:14; GATA §1 rândul 18, 4.472.103 cuvinte) — plan-3 are v3 (`dc81975c…`), care NU e fișierul care intră"
+  },
+  "wikivoyage-ro": {
+   "fisier": "wikimedia-mic-20261201: rowikivoyage, articolele desfăcute (939; RETETA.md §3.1)",
+   "sha256": null,
+   "suma_din": "în hub doar arhiva (`1e1410ef…d4ff`, rowikivoyage.manifest.json), nu fișierul raftului: suma se scrie la rulare"
+  },
+  "proverbe": {
+   "fisier": "b2b3-20261224: ieșirea `proverbe` (1.894 de proverbe, 24 de pagini)",
+   "sha256": null,
+   "suma_din": "în hub doar arhiva (`569a0f38…1e99`, proverbe_manifest.json): suma se scrie la rulare"
+  },
+  "wiki-nou": {
+   "fisier": "wiki-nou: partea de antrenare a `wiki_nou` (103.081 de texte, 205.225.719 o.)",
+   "sha256": "4e5c2b3660a4938ef8d75880eff815f2e94c639c0a9c25ecd148bfb546f3ba6b",
+   "suma_din": "laborator-tuf/wiki-nou/rulare-20261224/wiki_nou_manifest.json (`sha256_antrenare`); doar dacă Kronos ia Wikipedia nouă în amestec"
+  },
+  "adrian-chatgpt-v08": {
+   "fisier": "raftul `adrian`, ChatGPT, învățarea din rularea v0.8 (1.029 de mesaje, 31.185 de cuvinte)",
+   "sha256": null,
+   "suma_din": "laborator-tuf/biblioteca/export-claude-20261230/V08.txt (doar numerele; suma fișierului de învățare nu e în hub): se scrie la rulare"
+  },
+  "adrian-claude-v08": {
+   "fisier": "raftul `adrian`, Claude, învățarea din rularea v0.8 (1.306 mesaje, 38.814 cuvinte)",
+   "sha256": null,
+   "suma_din": "ca mai sus (V08.txt); se scrie la rulare"
+  },
+  "adrian-canale-v08": {
+   "fisier": "raftul `adrian`, canalele, învățarea din rularea v0.8 (127 de mesaje, 4.593 de cuvinte)",
+   "sha256": null,
+   "suma_din": "ca mai sus (V08.txt, numaratori-canale-v08.json); se scrie la rulare"
+  }
+ },
+ "randuri": [
+  {
+   "examen": "R4",
+   "raft": "dgt-tm-0.3.1",
+   "astept_max_itemi": 0,
+   "de_ce": "aceleași acte UE 2012 ca v1 (0 la M-83) și v3, mai puține; nimic din subiectele 2026"
+  },
+  {
+   "examen": "R4",
+   "raft": "wikivoyage-ro",
+   "astept_max_itemi": 0,
+   "de_ce": "ghiduri de călătorie; subiectele EN / Bac 2026 nu sunt luate de acolo"
+  },
+  {
+   "examen": "R4",
+   "raft": "proverbe",
+   "astept_max_itemi": 0,
+   "de_ce": "proverbele sunt mai scurte de 50 de caractere aproape toate; explicațiile nu sunt texte de examen"
+  },
+  {
+   "examen": "R4",
+   "raft": "wiki-nou",
+   "astept_max_itemi": 2,
+   "de_ce": "articole noi (după W2, 1 dec 2026): un articol despre un autor poate cita versurile date spre citire la EN / Bac; aici o singură bucată de pasaj se numără (mai strict decât R4); W2 a dat 0 bucăți proprii la S249"
+  },
+  {
+   "examen": "R4",
+   "raft": "adrian-chatgpt-v08",
+   "astept_max_itemi": 0,
+   "de_ce": "mesaje tastate de Adrian; textul copiat e scos de rețetă (D_COPIAT)"
+  },
+  {
+   "examen": "R4",
+   "raft": "adrian-claude-v08",
+   "astept_max_itemi": 0,
+   "de_ce": "la fel"
+  },
+  {
+   "examen": "R4",
+   "raft": "adrian-canale-v08",
+   "astept_max_itemi": 0,
+   "de_ce": "la fel"
+  },
+  {
+   "examen": "lista-adrian-01",
+   "raft": "adrian-chatgpt-v08",
+   "astept_max_itemi": null,
+   "de_ce": "nu știu: lista și mesajele le scrie același om (cel mai de păzit, INVENTAR.md §7)"
+  },
+  {
+   "examen": "lista-adrian-01",
+   "raft": "adrian-claude-v08",
+   "astept_max_itemi": null,
+   "de_ce": "nu știu: la fel"
+  },
+  {
+   "examen": "lista-adrian-01",
+   "raft": "adrian-canale-v08",
+   "astept_max_itemi": null,
+   "de_ce": "nu știu: la fel"
+  }
+ ]
+}
