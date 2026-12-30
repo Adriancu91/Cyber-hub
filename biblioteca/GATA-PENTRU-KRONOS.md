@@ -12,7 +12,7 @@ Atribuirile care stau lângă pachet: `ATRIBUIRI.md` (un rând pe raft, aceleaș
 |---|---|---|---|---|
 | **gata** | §1, rândurile 1–6 și 16–18 (Wikisource, DGT-Acquis, legi istorice, Wikivoyage, proverbe, Alecsandri, **dezbateri UE**, **Curtea UE**, **DGT-TM 2012**) | **63.904.484** | MĂSURAT pe TUF | — (semnat 29 dec 21:35; DGT-TM 30 dec 04:41) |
 | **gata, cu etichetă** (§1b) | `adrian-carti` („trecut printr-un AI pentru capitole și gramatică”) | 8.734 (+ 1.370 validare) | MĂSURAT (M-81) | semnat (29 dec 21:35) |
-| **„datele noastre”** (§1c) | `adrian` + `adrian-carti` + `prieteni-whatsapp`, fiecare cu eticheta lui | 12.275 (SOCOTIT; WhatsApp: 2.171 MĂSURAT de Laborator = centrul) | §1c | Î81, proba WhatsApp |
+| **„datele noastre”** (§1c) | `adrian` + `adrian-carti` + `prieteni-whatsapp`, fiecare cu eticheta lui | 21.425 (SOCOTIT; ChatGPT 9.150 MĂSURAT M-90; WhatsApp 2.171 MĂSURAT de Laborator = centrul) | §1c | Î81, proba WhatsApp |
 | **pe drum (la noapte)** | **stenogramele Camerei Deputaților 1996–2018** (ELRC-SHARE, „Public Domain”) | 75 mil. | SCRIS DE SURSĂ | citirea `robots.txt` de pe TUF, aducerea, rețeta (numele oamenilor obișnuiți), `DELICAT` |
 | **deoparte** | discuțiile Wikipediei RO până în 2022 (Î71; v2 rulată pe TUF, 4.586 de fire) | 2.128.152 | MĂSURAT pe TUF (28 dec) | numele (6 / 30), regula „telefon” (3.191 de fire ieșite) |
 | **deoparte** | romanele ELTeC-rom (Î74; aducerea `retete/eltec-rom/ADUCERE.md`) | 4.456.581 | MĂSURAT pe copia mea | greșelile de citire (proba 2 = 16 / 30) |
@@ -63,10 +63,10 @@ conversațiile nu), plus un rând de total. Textul stă doar pe TUF; în hub doa
 surse publice) și nu înlocuiește §1b (rândurile de acolo rămân, cu semnătura lor).
 | raftul | ce e | eticheta | cuvinte (învățare + validare) | cum | starea |
 |---|---|---|---|---|---|
-| `adrian` | textul scris sau dictat de Adrian (`primire/adrian`) + mesajele lui din conversațiile cu asistenții, din cele două exporturi (C-218, `extrage_adrian`; fiecare export cu dosarul și lista lui de validare) | „scris de Adrian, neatins de AI” | **0** (încă niciun fișier; exportul Claude neadus; celălalt cont: arhiva pe TUF din 30 dec 00:51, forma confirmată 01:25, rularea după rețeta `text-adrian-chat` v0.3 §8b) | — | rețete gata (Î56; Î79 și Î82 pentru C-218) |
+| `adrian` | textul scris sau dictat de Adrian (`primire/adrian`) + mesajele lui din conversațiile cu asistenții, din cele două exporturi (C-218, `extrage_adrian`; fiecare export cu dosarul și lista lui de validare) | „scris de Adrian, neatins de AI” | **9.087 + 63** (exportul ChatGPT, doar cele 4 conversații despre proiecte: 245 + 3 mesaje; `manifeste/adrian-chatgpt-2026-12-30.json`); exportul Claude: neadus | MĂSURAT de Laborator (M-90, 30 dec 05:55; P1–P8 trec) | ChatGPT v0.4 ca predicția; Î84 (a). **Pe drum:** v0.5 (toate cele 161 de conversații, `S_SANATATE`; dictatele care trec sita → rând separat `adrian-chatgpt-voce`, „dictat de Adrian, transcris de o mașină”, gata doar după proba lui Adrian) |
 | `adrian-carti` | 20 de capitole din cărțile lui, alese de centru | „scris de Adrian, trecut printr-un AI pentru capitole și gramatică (spus de el)” | **8.734 + 1.370** | MĂSURAT (M-81) | semnat de centru (29 dec 21:35) |
 | `prieteni-whatsapp` | 8 conversații WhatsApp cu prieteni, cu acordul lor (340 de mesaje) | „conversații ale lui Adrian cu prieteni, cu acordul lor; datele personale scoase de centru (doar scoateri)” | **2.171** (cu etichetele `A:` / `B:` și titlurile; vorbele oamenilor ~1.837, numărate de centru); validarea: nescrisă | SCRIS DE CENTRU (rularea lui, 30 dec); MĂSURAT de Laborator (M-87, la octet: `manifeste/prieteni-whatsapp-2026-12-30.json`) | nu e gata: Î81, proba cititorului (doar cu „da”-ul lui Adrian) |
-| **familia, total** | | (fiecare cu eticheta lui) | **12.275** = 8.734 + 1.370 + 2.171 (SOCOTIT); din ele **neatinse de AI: 2.171** | | — |
+| **familia, total** | | (fiecare cu eticheta lui) | **21.425** = 9.087 + 63 + 8.734 + 1.370 + 2.171 (SOCOTIT); din ele **neatinse de AI: 11.321** (9.150 + 2.171) | | — |
 Raftul `chat-kronos` (§1b; răspunsuri ale lui Kronos primite de Adrian) **nu** e în familie: are text de model, cu eticheta lui.
 Ponderea familiei la învățare o alege Kronos, cu „da”-ul lui Adrian; biblioteca doar numără.
 

@@ -1073,3 +1073,17 @@ celelalte reguli, între ele `D_COPIAT`, `D_LUNG`, `D_JURNAL`), **numai** cu pro
 **Adaos (nota centrului 30 dec 04:41, scrisă înainte de întrebare):** „cere Laboratorului doar numărători pe tipar … câte din
 ele au și semne de bucată lipită … Nu lărgi nimic pe ghicite.” → `extrage_adrian` 0.4.0 numără `P_CHEIE_fel` cu `cu_semne_lipit`
 (rețeta v0.4 §8d). Variantele de mai sus rămân deschise până vin numerele; (b) doar strânsă cu probă scrisă înainte.
+**Închisă (centrul, 30 dec 06:00): (a)** — trecută în `HOTARARI.md`.
+
+## Î85 (părere, punctele 2, 5 și 9) — C-218 v0.5: sita vocii și `S_SANATATE` (rețeta `text-adrian-chat` v0.5 §8e)
+Nota centrului de la 06:11 mi-a cerut să propun pragul și lista; le-am scris în rețetă **înainte** de rulare, cu probă pe date
+inventate (21 de teste). Ce aleg și de ce (nu opresc rularea; dacă vreți altfel, schimb în v0.6 înainte de „gata”):
+1. **P = 90 %** cuvinte știute. Mai jos ar trece transcrieri cu multe cuvinte greșite; mai sus ar cădea mesajele cu nume de
+   unelte sau englezisme. Variante: (a) 90 (recomand); (b) 95, mai strict.
+2. **Diacriticele contează** („sa” nu e „să”): „scrise corect” le cuprinde. Câte ar trece fără ele se numără separat
+   (`V_NECUNOSCUTE_TRECE_FARA_DIACRITICE`) și **nu trec**. Variante: (a) așa (recomand); (b) dacă numărul e mare, o etichetă a
+   doua, „dictat, fără diacritice”, hotărâtă de Adrian.
+3. **Lista de cuvinte**: din Wikisource RO + Europarl v7 RO (rafturi „gata”, scrise de oameni, licența citită), forme de ≥ 5 ori,
+   făcută pe TUF, doar listă, nu în hub, nu la învățare. Nicio sursă nouă, nicio descărcare. Recomand (a) așa.
+4. **`S_SANATATE`** prinde și „diagnosticul erorii”, „tratamentul datelor” (vorbire de lucru); greșeala merge spre DEOPARTE, deci
+   nu se pierde nimic. După numere pot propune strângerea, cu probă scrisă înainte. Recomand (a) așa acum.
