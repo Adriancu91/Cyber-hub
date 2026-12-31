@@ -1,1 +1,1 @@
-liber · terminat 2026-12-31 08:17 · următorul pas: trecerea 78 (main dupa 7c210775; cererile de proba pentru pachetul nou / noaptea 1)
+ocupat · început 2026-12-31 11:12 · sarcina: trecerea 78 (main 7c210775..e87269aa: P6-718..720) · estimat gata: 12:10
