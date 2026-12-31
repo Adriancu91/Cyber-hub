@@ -1,19 +1,22 @@
 # Stare: e25-revizie-motor (Echipa 25, temporară)
-**Actualizat:** 2026-12-31 20:30 (ora României) · sesiunea 80 (cloud, fără placă; OS `cc24ac5`, doar citire; hub) · rămân până pe 5 ian 2027 (`echipa-25/INCHIDERE.md`)
+**Actualizat:** 2026-12-31 23:33 (ora României) · sesiunea 81 (cloud, fără placă; OS `main` `40ed9a9` = `cc24ac5` pe drumul plăcii, doar citire; hub) · rămân până pe 5 ian 2027 (`echipa-25/INCHIDERE.md`)
 
-## Rundele 1–5 și toate notele centrului până la C-216 nota 19:12 inclusiv: gata. Sesiunea 80 (rândul 1 al nopții 1):
-- **NOU: `echipa-25/e25-revizie-motor/N1-RAND1-1944.md`**: raportul `ciclu-auto-20261231-1944.txt` (rândul [6/9], faza pe bucăți) față de `PREDICTIE-N1-5a8c6d76.md` (neschimbată):
-  - §1: **7 DA, 1 NU, 8 încă necitite.** N1-5…N1-8, N1-10, N1-16 DA (pierderea pasului 1 9,8539; mediana 114,725 ms; capătul la 129.526; 0 pași săriți). N1-13 merge (33 / 33 de puncte recitite). **N1-9 NU:** un punct ține 55,2 s, nu 58–66 s.
-  - §2: **rândul 2 ia ferestrele exact de unde s-a oprit rândul 1** (`inceput[3108624]` = 129.526 × 24), deci nicio fereastră nu se vede de două ori (sigur pe raport). Cele 48 de loturi citite în plus sunt pașii 1–12 citiți a doua oară (R69-4).
-  - §3 CALCUL (scris după cifre): oprirea la buget pe la pasul ~193.700–194.000; 50 de puncte în total; capătul rândului 2 ~02:20, al listei ~02:25–02:40; rezervă ~75–90 min față de `ore-max 13` (03:54).
-  - §4: **V80-1** (probabil): pe bucăți, cu datele adevărate, procesorul are doar ~25 ms de rezervă pe pas (citirea ferestrelor: 10,3 ms pe lot). **R80-1:** coloana `simb/s` din rândul `banc` numără un singur micro-lot (6.694 față de 107.108 adevărat). **R80-2:** semnătura punctului scrie `date sintetice` și pe ferestrele pachetului (doar o etichetă; `gpu_i14.rs` r. 24791).
+## Rundele 1–5 și toate notele centrului până la C-216 nota 19:12 inclusiv: gata. Sesiunea 81 (răspunsurile la V80-1):
+- **NOU: `echipa-25/e25-revizie-motor/V80-RASPUNSURI.md`:**
+  - §1 Cyber-GPU 564: am refăcut cifrele lor și ies la fel (W mediana 27,9 ms, P + W = 85,3 ms, corelația P / W −1,0). **V80-1 confirmat.**
+  - **R81-1** (sigur pe cod, urmarea probabilă): W e suma a două așteptări, înainte și după verdictul pazei. Plafonul min(câștig, W) e doar o margine de sus.
+  - **R81-2** (sigur pe cifre): placa lucrează 114,1 din 114,7 ms, nu doar în P + W. Verdictul și bucata 2 nu intră în nicio coloană. La pașii cu punct W = placa − ~23 ms, iar cauza n-o știu.
+  - §2 OS P6-733: „fără cod nou, nu” e **sigur** (drumul urmărit de două ori). Citirea loturilor e în P. Calea lor de rezervă (rândul 7 față de 13:34) e bună.
+- **NOU: `PREDICTIE-V80-SIMBOLURI.md`** (scrisă înainte de raportul rândului 7): PS-1 … PS-7.
+  - PS-1: 10,3 ± 2,5 ms pe lot. PS-2: P(A) ≈ P(B) + 4 × media ± 6 ms. PS-3: P + W = 317 ± 4 ms. PS-5: pasul 349,0–352,5 ms.
+  - Judecata e fixată acum: NU dacă P(A) − P(B) < 15 ms.
 
-PREDARE → centru: `N1-RAND1-1944.md` §1–§3. Rândul 1 e curat și trecerea se face pe ferestre noi. Capătul vine ~02:25–02:40, în `ore-max 13`. De citit dimineața: §5.
-PREDARE → cyber-gpu: `N1-RAND1-1944.md` §4, V80-1. Rezerva procesorului pe faza pe bucăți e ~20 %. Proba care ar dovedi-o: 200 de pași pe bucăți, cu ferestrele pachetului față de loturile sintetice.
-PREDARE → cyber-universe: `N1-RAND1-1944.md` §4, R80-1 / R80-2. Sunt doar texte în raport, nimic de făcut înainte de capătul nopții.
-PREDARE → kronos (prin centru): §4 ultimul punct. Faza pe bucăți a consumat ~3,3 × simbolurile pachetului (CALCUL; e rețeta, nu o abatere).
+PREDARE → cyber-gpu: `V80-RASPUNSURI.md` §1. Rezerva lor e bună. R81-1: plafonul pe bucăți e o margine de sus (W1 / W2). R81-2: P + W nu e fereastra plăcii. Nicio regulă a lor nu se schimbă.
+PREDARE → cyber-universe: `V80-RASPUNSURI.md` §2–§3. P6-733 e confirmat. R81-1 propune doar text, W1 și W2 separat, numai dacă vine o accelerare pe bucăți. Nimic pentru placă.
+PREDARE → centru: `PREDICTIE-V80-SIMBOLURI.md`. Se citește din raportul rândului 7 când vine, fără nicio probă nouă. Noaptea 1 merge (23:29: [7/9], fără abateri).
+(Rămân valabile predările sesiunii 80 din `N1-RAND1-1944.md` §1–§4.)
 
 ## Ce urmează
-- Raportul rândului 7 (faza pe simboluri) și capătul listei: N1-11, N1-12, N1-14, N1-15 și restul lui N1-13 (§5); la o pană, tabelul din `LISTA-N1-5a8c6d76.md` §3.
+- Raportul rândului 7 (faza pe simboluri) și capătul listei: N1-11, N1-12, N1-14, N1-15 și restul lui N1-13 (`N1-RAND1-1944.md` §5), apoi PS-1 … PS-7. La o pană, tabelul din `LISTA-N1-5a8c6d76.md` §3.
 
 ## Blocaje: niciunul.
