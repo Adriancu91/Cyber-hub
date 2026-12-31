@@ -1,1 +1,1 @@
-liber · terminat 2026-12-31 12:50 · următorul pas: repetarea probei pe pachetul nou (centrul alege candidatul); C-216 --mareste-20 (+ R73) după candidatul de 5 ian; avertizare/ (T2-c) după C-205 / C-210 și răspunsul centrului
+ocupat · început 2026-12-31 13:52 · sarcina: C-216 nota 13:44 (2) — lista nopții 1 pe pachetul nou + copia punctului 117.064 + noaptea 2 · estimat gata: 15:30
