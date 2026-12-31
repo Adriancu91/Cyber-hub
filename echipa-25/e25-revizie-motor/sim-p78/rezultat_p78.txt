@@ -1,0 +1,17 @@
+index.json: sha256 adevarat e54b86c8bc5bef24855fde5b3c2c3abe9351b377f6cfb78de84b65a7500ea84b, in reteta.sha256 Some("e54b86c8bc5bef24855fde5b3c2c3abe9351b377f6cfb78de84b65a7500ea84b") -> LA FEL
+== biblioteca (antrenare verifica-pachet, fara start): BUN ==
+  bun     SHA256SUMS: 43 din 43 sume la fel, 44 fișiere în dosar (34581 octeți)
+  bun     index.json: 482623688 simboluri (int16), 38 bucăți, sha256_tot 8a4a7d8f7c19…
+  bun     ferestre.bin: 196607 pași × 4 × 6 = 4718568 ferestre de 512 + 4, începuturile 0 … 263316918 (ultima se termină la 263317434 ≤ 482623688)
+  bun     reteta.json: rețeta 1, 16 straturi × 768 (12 capete), context 512, lot 6 × adunare 4, 625 minute (bucăți 250 min, K 4); comanda = argumentele
+  ATENTIE rețeta e 16 × 768: OS-ul de azi (main / cand-801k) pornește din pachet (--start-pachet) doar 12 × 768; BUN aici nu înseamnă că noaptea pornește — trebuie candidatul care ia forma din rețetă (L2)
+== KronosArgs (antrenare pachet / copiaza-pachet / --start-pachet) ==
+  aparitii ale cheii in text: 1
+  comanda: python -X utf8 unelte/laborator_date.py --reteta 1 --minute 625.0 --minute-bucati 250.0 --samanta 20261231 --iesire lucru/linia_noua_16x768 --straturi 16 --lot 6 --adunare 4 --incalzire-minute 31.25 --racire-minute 156.25 --fara-r1 --martori (are \: false)
+  KronosArgs { reteta: 1, minute: 625.0, k: 4, minute_bucati: 250.0, straturi: 16, capete: 12, n_emb: 768, context: 512, lot: 6, adunare: 4, rata: 0.0006, incalzire_minute: 31.25, racire_minute: 156.25, secunde_intre_randuri: 60.0 }
+  buget 37500 s, bucati 15000 s, incalzire 1875 s, racire 9375 s, varf 0.0006, micro 4, lot 6, ctx 512, k_bucata 4
+  check_windows: Ok(())
+  --pasi-513 170000: capatul la ceasul 28693 s (478.2 min din 625), rata 5.636e-4 = 93.9 % din varf
+  --pasi-513 180000: capatul la ceasul 32184 s (536.4 min din 625), rata 3.402e-4 = 56.7 % din varf
+  --pasi-513 196607: capatul la ceasul 37500 s (625.0 min din 625), rata 0.000e0 = 0.0 % din varf
+  pasi pe bucati in 15000 s: 130775 ; pe simboluri pana la buget: 64451

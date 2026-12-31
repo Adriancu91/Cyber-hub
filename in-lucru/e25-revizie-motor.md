@@ -1,1 +1,1 @@
-ocupat · început 2026-12-31 11:27 · sarcina: raportul probei pe pachetul nou (refuz reteta.json) față de PREDICTIE-PN2/PN, predarea cyber-gpu 561, stare OS · estimat gata: 12:30
+liber · terminat 2026-12-31 11:39 · următorul pas: raportul repetării probei pe pachetul nou (PREDICTIE-PN3-repetare + PREDICTIE-PN-08988c7), lista nopții 1, sau o notă a centrului

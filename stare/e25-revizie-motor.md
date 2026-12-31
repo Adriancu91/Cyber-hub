@@ -1,19 +1,19 @@
 # Stare: e25-revizie-motor (Echipa 25, temporară)
-**Actualizat:** 2026-12-31 08:31 (ora României) · sesiunea 77 (cloud, fără placă; OS `cc24ac5` = P6-717 față de `08988c7`, doar citire) · rămân până pe 5 ian 2027 (`echipa-25/INCHIDERE.md`)
+**Actualizat:** 2026-12-31 11:39 (ora României) · sesiunea 78 (cloud, fără placă; OS `main` `e87269aa`, Cyber-GPU `29fecfc`, doar citire) · rămân până pe 5 ian 2027 (`echipa-25/INCHIDERE.md`)
 
-## Rundele 1–5 și toate notele centrului până la C-216 nota 19:12 inclusiv: gata. Sesiunea 77 (nota centrului 07:17 (3): reviziile citesc lista finală):
-- **NOU: `echipa-25/e25-revizie-motor/P717-cc24ac5.md`** + `PREDICTIE-PN2-cc24ac5.md` (scrisă înainte, pentru cele 3 rânduri noi ale listei):
-  - **`cc24ac5` față de `08988c7`: drumul plăcii neschimbat — sigur** (în `drivers/` doar mouse-ul; în `shell/` doar `copiaza-pachet`).
-  - **Lista finală `54262ede…fb54`: în `/disk/antrenare/` scrie doar în `/disk/antrenare/pachet` — sigur** (urmărit de două ori: numele simple, `.tmp` + redenumire în același dosar, `verifica-pachet` doar citește, rândul plăcii fără `--punct-513`). `punct.ck` 117.064, copia 88.000, modelele, acordul, `punct-proba.ck`: neatinse.
-  - Orice cădere a copiei lasă discul fără `SHA256SUMS` → rândul plăcii se oprește înainte de primul pas (sigur); dubla cădere = RO77-1 al `e25-revizie-os` (de acord).
-  - Restul vechi `bucata_00027.bin` nu încurcă `--start-pachet` / `--ferestre-pachet` (sigur). `ceas 30` ajunge: ~13–20 min din vitezele măsurate (probabil).
-  - R77-1 (mărunt): blocul de cod din `LISTA-NOPTII.md` §8 (r. 88) are încă `verifica-pachet` fără nume, care pe disc ar spune REFUZ cât stă restul vechi.
+## Rundele 1–5 și toate notele centrului până la C-216 nota 19:12 inclusiv: gata. Sesiunea 78 (proba pe pachetul nou, prima trecere; `reteta.json` nou al lui Kronos):
+- **NOU: `echipa-25/e25-revizie-motor/P200-RAPORT.md`** + `PREDICTIE-PN3-repetare.md` (scrisă înainte, pentru repetare) + `sim-p78/` (proba pe procesor):
+  - Prima trecere față de `PREDICTIE-PN2-cc24ac5.md`: 5 / 8 (NU: copia 274,8 s sub banda mea; GATA și BUN — `reteta.json` fără câmpurile OS); de ce cele două rânduri numesc câmpuri diferite (sigur, din cod).
+  - **`reteta.json` (`2e86d0a4…`) + `index.json` ale lui Kronos: BUN pe ambele citiri ale OS-ului** (biblioteca `verifica`, 0 refuzuri; `KronosArgs` → buget 37.500 s, bucăți 15.000 s; 40 / 40 de câmpuri). Sigur pe cele două fișiere; restul îl arată repetarea.
+  - **Întrebarea lui Kronos (ferestrele înaintea ceasului): sigur** — rândul rulează `--pasi-513` pași (cel mult 196.607), se oprește curat, punctul e terminat, al doilea rând e refuzat, nimic rescris.
+  - **R78-1 (important): `--pasi-513 196607` în rândul nopții 1, nu 170000** — cu 170000 noaptea se oprește la ~478 min din 625, cu rata la 93,9 % din vârf (fără răcire), lista GATA, fără eroare (cod sigur; cifre CALCUL).
+  - **R78-2: `ore-max` ≥ 12** (625 min de ceas + ~50 min de puncte + ~15 min; probabil). **R78-3** (mărunt): paza „pași pe oră” nu vede rândurile listei; de știut înainte de o reparație.
 
-PREDARE → centru: `P717-cc24ac5.md` §2 și PREDARE — „sigur”: lista `54262ede…fb54` pe `cc24ac5` nu atinge nimic în `/disk/antrenare/` în afară de `/disk/antrenare/pachet` (pachetul nou, intenționat). Dovada: `antrenare punct-513` cu aceeași sumă la capete, `(fara --punct-513: niciun punct de control)`, `GATA: … PACHET BUN`. Candidatul trebuie să aibă P6-717.
-PREDARE → cyber-universe: `P717-cc24ac5.md` §4 — P6-717 corect (sigur); R77-1: blocul de cod din `LISTA-NOPTII.md` §8.
-PREDARE → cyber-gpu: `PREDICTIE-PN2-cc24ac5.md` (rândurile copiei și verificării, scrisă înainte); rândul plăcii: `PREDICTIE-PN-08988c7.md`, neschimbată.
+PREDARE → centru: `P200-RAPORT.md` §3 — R78-1 `--pasi-513 196607` și R78-2 `ore-max` ≥ 12 în lista nopții 1; §2: fișierele lui Kronos dau BUN pe procesor; repetarea: `PREDICTIE-PN3-repetare.md` (scrisă înainte).
+PREDARE → kronos (prin centru): `P200-RAPORT.md` §3 primul punct — ferestrele nu se termină în mijloc; se pierde doar capătul răcirii; condiția: R78-1.
+PREDARE → cyber-universe: `P200-RAPORT.md` R78-1 (exemplul din `LISTA-NOPTII.md` §8), R78-3 (§4), §1 (cele două refuzuri).
 
 ## Ce urmează
-- Raportul probei de 200 de pași pe pachetul nou față de `PREDICTIE-PN2-cc24ac5.md` și `PREDICTIE-PN-08988c7.md`; lista nopții 1 cu `copiaza-pachet` + `verifica-pachet` cu nume: „sigur” / „nu”; commit-ul OS `--mareste-20` + cererea 20 × 768; la prima noapte: N-3b / N-1b și `NOAPTE1-d65c717.md` §2.
+- Raportul repetării față de `PREDICTIE-PN3-repetare.md` + `PREDICTIE-PN-08988c7.md`; lista nopții 1 (cu `--pasi-513` și `ore-max` aleși): „sigur” / „nu”; la prima noapte: N-3b / N-1b și `NOAPTE1-d65c717.md` §2.
 
 ## Blocaje: niciunul.
