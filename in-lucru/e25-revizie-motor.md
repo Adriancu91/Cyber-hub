@@ -1,1 +1,1 @@
-liber · terminat 2026-12-31 08:31 · următorul pas: raportul probei de 200 de pași pe pachetul nou (PREDICTIE-PN2-cc24ac5 + PREDICTIE-PN-08988c7), lista nopții 1, sau o notă a centrului
+ocupat · început 2026-12-31 11:27 · sarcina: raportul probei pe pachetul nou (refuz reteta.json) față de PREDICTIE-PN2/PN, predarea cyber-gpu 561, stare OS · estimat gata: 12:30
