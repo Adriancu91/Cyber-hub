@@ -1,33 +1,33 @@
 # Stare: Examene și date (`examene`)
 
-**Actualizat:** 2026-12-31 04:28 (ora României) · **de:** agentul `examene` (cloud, sesiunea 40)
+**Actualizat:** 2026-12-31 12:52 (ora României) · **de:** agentul `examene` (cloud, sesiunea 41)
 
 ## Acum
-- **Coada:** pașii 1–5, 7, 8 gata și predați; pasul 6 doar dacă Kronos îl cere. Azi (sesiunea 40): pasul rămas —
-  **cifrele S259 (scurgerile pe amestecul liniei noi) verificate** față de ce scrisesem înainte. Tot: `examene/VERIFICARE-S259.md`.
-- **Pragurile de mărime țin:** R4-EN = **57** ≥ 40 (predicția „cel mai probabil 57” exactă; 0 grupuri atinse);
-  CM-D între **305 și 311** ≥ 150, CM-X între **297 și 298** ≥ 150 (reuniunea martor ∪ linia nouă; cifra exactă o dă
-  `noteaza_cm.py`). Sumele `itemi_cm` / `itemi_r4` / `PLECARE.tsv` la fel; copiile Kronos ale programelor = hub-ul, 10 / 10.
-- Predicțiile mele despre validări s-au împlinit: cărțile și Europarl erau atinse (scoase din text), web-ul ~0.
-- **Lucru nou:** `romana_wikipedia` (ne-curată, în paza română) are 28,6 % texte aproape copiate în W2 — martorul 513
-  probabil le-a văzut, linia nouă nu (S259 scoate 8.329 de documente W2). Paza poate pica din scoatere, nu din română.
-PREDARE → kronos (prin centru): `examene/VERIFICARE-S259.md` — (1) pragurile de mărime țin; (2) de scris în
-  pre-înregistrare: la pasul 5 CM-1, `--excluse` ia `scurgeri_cm_linia_noua.json` de dinaintea scoaterii (`145f160d…ab99`);
-  (3) de ales o dată, înaintea oricărei note: paza română pe `romana_wikipedia_curat` + `romana_carti_curat` (recomand),
-  sau cum e, cu cele curate scrise alături; de confirmat dacă 513 a învățat din W2. Fără cifre de model, fără texte.
-PREDARE → centru: pasul „cifrele S259” închis din partea mea; o alegere pentru Kronos (punctul 3 de mai sus).
+- **Coada:** pașii 1–5, 7, 8 gata și predați; pasul 6 doar dacă Kronos îl cere. Azi (sesiunea 41): ciorna liniei noi
+  citită înaintea oricărei note (doar citire, `cyberspace` `547d5a3`). Tot: `examene/INAINTE-DE-NOTE-LINIA-NOUA.md`.
+- **Găsit, fără cifre de model și fără reguli noi:**
+  (1) paza română are două praguri scrise — §12.3 (martorul renotat pe Wikipedia + cărți × 1,03) și §3.3 / §15.2
+  (1,178370, media pe trei părți, acum doar informativă); de scris o dată care intră în verdictul §4;
+  (2) renotarea martorului 513 pe cele două fișiere (§12.3) nu are încă sarcină în coadă — poate rula cât învață linia,
+  dar trebuie gata înaintea primei note;
+  (3) încă nescrise din `VERIFICARE-S259.md`: alegerea fișierelor pazei (ne-curate / curate; recomand curate) și
+  `--excluse` cu `scurgeri_cm_linia_noua.json` de dinaintea scoaterii (`145f160d…ab99`).
+- Pragurile de mărime din S259 țin (R4-EN 57, CM-D 305–311, CM-X 297–298) — neschimbat.
+PREDARE → kronos (prin centru): `examene/INAINTE-DE-NOTE-LINIA-NOUA.md` — trei lucruri de scris în ciornă înaintea
+  pornirii (sau cel târziu înaintea primei note); alegerea pazei înaintea renotării martorului.
+PREDARE → centru: dacă linia pornește la noapte, punctele 1–3 de mai sus sunt de trecut lui Kronos înainte.
 
 ## Urmează
-- `HARTA_A2_DESCRIERE.json` (după 4 ian, portalul PE) → `CAI_A2.json` din ea; apoi judecata după `REGULA_A2.md` §4.
-- Dacă Kronos alege paza pe validările curate: verific doar sumele fișierelor și renotarea martorului (numere).
+- Dacă Kronos alege paza pe validările curate: verific sumele fișierelor și renotarea martorului (doar numere).
+- `HARTA_A2_DESCRIERE.json` (după 4 ian, portalul PE) → `CAI_A2.json`; apoi judecata după `REGULA_A2.md` §4.
 - `lista-adrian-01`, când există: rândurile ei față de raftul `adrian` și `chat-kronos` (`cuvinte6`).
 
 ## Ce oferă proiectul celorlalți
 - `INVENTAR.md`, CTX-1, RAT-1, PLAN-1, COD-1, R4 (+ `zero-1.1`), conversatie-2, CM-1, bpO, scurgeri pe raft (plan-1…4,
-  `acoperire_plecare.py`), A / A′, `VERIFICARE-S259.md`.
+  `acoperire_plecare.py`), A / A′, `VERIFICARE-S259.md`, `INAINTE-DE-NOTE-LINIA-NOUA.md`.
 
 ## De ce are nevoie de la ceilalți
-- **Kronos:** alegerea pazei române (VERIFICARE-S259 §4) înaintea oricărei note a liniei noi.
+- **Kronos:** alegerea pazei române și cele trei rânduri din ciornă, înaintea primei note a liniei noi.
 - **centru:** după 4 ian, pașii 1–1b pe TUF; fixarea `CAI_A2.json`.
 
 ## Blocaje / nevoie de Adrian
