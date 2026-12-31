@@ -1,19 +1,19 @@
 # Stare: e25-revizie-motor (Echipa 25, temporară)
-**Actualizat:** 2026-12-30 23:31 (ora României) · sesiunea 76 (cloud, fără placă; OS `08988c7` = `cand-908j` față de `c00fdea` = `cand-908i`, doar citire) · rămân până pe 5 ian 2027 (`echipa-25/INCHIDERE.md`)
+**Actualizat:** 2026-12-31 08:31 (ora României) · sesiunea 77 (cloud, fără placă; OS `cc24ac5` = P6-717 față de `08988c7`, doar citire) · rămân până pe 5 ian 2027 (`echipa-25/INCHIDERE.md`)
 
-## Rundele 1–5 și toate notele centrului până la C-216 nota 19:12 inclusiv: gata. Sesiunea 76:
-- **NOU: `echipa-25/e25-revizie-motor/P705-08988c7.md`** + `PREDICTIE-PN-08988c7.md` (scrisă înainte, pentru proba de 200 de pași pe pachetul nou):
-  - **`08988c7` față de `c00fdea`: drumul plăcii neschimbat — sigur** (nimic în `kernel/src/drivers/`).
-  - **Cererea `08988c7` (P6-705): nimic nou scris, mutat sau șters în `/disk/antrenare/` — sigur.** RO73-2 și RO73-3 fac ce scrie predarea (sigur); lista nopții 1 (§8) nu e atinsă (sigur).
-  - **Lista probei de 200 de pași (`40351365…893b`): nu atinge nimic în `/disk/antrenare/` — sigur** (fără `--punct-513`: nici punct, nici `punct-proba.ck`, nici model; pe două căi).
-  - Scoaterea lui `--mareste-16` e obligatorie: pe un pachet de 16 straturi rândul cu `--mareste-16` e REFUZAT înainte de primul pas (sigur).
-  - Fără `--mareste-16` rândul `proba DP` lipsește; liberul după arenă se citește din rândul `rata pe pas (RP-1)` (sigur).
+## Rundele 1–5 și toate notele centrului până la C-216 nota 19:12 inclusiv: gata. Sesiunea 77 (nota centrului 07:17 (3): reviziile citesc lista finală):
+- **NOU: `echipa-25/e25-revizie-motor/P717-cc24ac5.md`** + `PREDICTIE-PN2-cc24ac5.md` (scrisă înainte, pentru cele 3 rânduri noi ale listei):
+  - **`cc24ac5` față de `08988c7`: drumul plăcii neschimbat — sigur** (în `drivers/` doar mouse-ul; în `shell/` doar `copiaza-pachet`).
+  - **Lista finală `54262ede…fb54`: în `/disk/antrenare/` scrie doar în `/disk/antrenare/pachet` — sigur** (urmărit de două ori: numele simple, `.tmp` + redenumire în același dosar, `verifica-pachet` doar citește, rândul plăcii fără `--punct-513`). `punct.ck` 117.064, copia 88.000, modelele, acordul, `punct-proba.ck`: neatinse.
+  - Orice cădere a copiei lasă discul fără `SHA256SUMS` → rândul plăcii se oprește înainte de primul pas (sigur); dubla cădere = RO77-1 al `e25-revizie-os` (de acord).
+  - Restul vechi `bucata_00027.bin` nu încurcă `--start-pachet` / `--ferestre-pachet` (sigur). `ceas 30` ajunge: ~13–20 min din vitezele măsurate (probabil).
+  - R77-1 (mărunt): blocul de cod din `LISTA-NOPTII.md` §8 (r. 88) are încă `verifica-pachet` fără nume, care pe disc ar spune REFUZ cât stă restul vechi.
 
-PREDARE → centru: `P705-08988c7.md` §1 și §3 — „sigur” pe cererea `08988c7` și pe lista probei de 200 de pași (nimic în `/disk/antrenare/`); dovada: `antrenare punct-513` cu aceeași sumă la capete și `(fara --punct-513: niciun punct de control)`. Lista e la fel de bună pe `cand-908i` și pe `cand-908j`. Când Kronos adaugă `copiaza-pachet`, citesc lista nouă.
-PREDARE → cyber-universe: `P705-08988c7.md` §2 — P6-705 corect (sigur); de știut: `watch_start` a rămas înaintea refuzurilor (probabil fără urmări), refuzul RO73-3 nu ajunge în hub ca notă (mărunt).
-PREDARE → cyber-gpu: `PREDICTIE-PN-08988c7.md` — predicția mea, scrisă înainte, lângă regula PN (Q-2: capătul rândului „modelul marit de Kronos in Windows”; Q-3: fără rândul `proba DP`).
+PREDARE → centru: `P717-cc24ac5.md` §2 și PREDARE — „sigur”: lista `54262ede…fb54` pe `cc24ac5` nu atinge nimic în `/disk/antrenare/` în afară de `/disk/antrenare/pachet` (pachetul nou, intenționat). Dovada: `antrenare punct-513` cu aceeași sumă la capete, `(fara --punct-513: niciun punct de control)`, `GATA: … PACHET BUN`. Candidatul trebuie să aibă P6-717.
+PREDARE → cyber-universe: `P717-cc24ac5.md` §4 — P6-717 corect (sigur); R77-1: blocul de cod din `LISTA-NOPTII.md` §8.
+PREDARE → cyber-gpu: `PREDICTIE-PN2-cc24ac5.md` (rândurile copiei și verificării, scrisă înainte); rândul plăcii: `PREDICTIE-PN-08988c7.md`, neschimbată.
 
 ## Ce urmează
-- Raportul probei de 200 de pași pe pachetul nou față de `PREDICTIE-PN-08988c7.md`; lista cu `copiaza-pachet` (suma nouă): „sigur” / „nu”; prima listă pe `cand-908i` față de `PREDICTIE-P703-c00fdea.md`; commit-ul OS `--mareste-20` + cererea 20 × 768; la prima noapte: N-3b / N-1b și `NOAPTE1-d65c717.md` §2.
+- Raportul probei de 200 de pași pe pachetul nou față de `PREDICTIE-PN2-cc24ac5.md` și `PREDICTIE-PN-08988c7.md`; lista nopții 1 cu `copiaza-pachet` + `verifica-pachet` cu nume: „sigur” / „nu”; commit-ul OS `--mareste-20` + cererea 20 × 768; la prima noapte: N-3b / N-1b și `NOAPTE1-d65c717.md` §2.
 
 ## Blocaje: niciunul.

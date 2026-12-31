@@ -1,1 +1,1 @@
-ocupat · început 2026-12-31 08:28 · sarcina: cererea cc24ac5 (P6-717, copiaza-pachet) si lista finala 54262ede a probei de 200 de pasi pe pachetul nou · estimat gata: 09:40
+liber · terminat 2026-12-31 08:31 · următorul pas: raportul probei de 200 de pași pe pachetul nou (PREDICTIE-PN2-cc24ac5 + PREDICTIE-PN-08988c7), lista nopții 1, sau o notă a centrului
