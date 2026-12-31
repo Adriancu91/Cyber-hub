@@ -10,7 +10,19 @@ Planul și pragurile: `navigator/js/docs/PLAN-N3b.md` (aprobat de centru, C-199,
 - Comanda, din `navigator/pagina/`: `cargo run --release --example wpt -- <copia WPT> dom/nodes`.
 - Pragurile: B1 = `dom/nodes` ≥ 50 %; B2 = `dom/events` ≥ 50 %.
 
-## Ultima măsurătoare (31 dec 2026, sesiunea 92)
+## Ultima măsurătoare (31 dec 2026, sesiunea 93)
+Cinci loturi (părțile 334–338), fiecare cu rândul și ținta scrise înainte de cod, toate păstrate: sunetul din `captureStream()` (334), `MediaRecorder` pe fluxul prins de la un `<video>` și `start(0)` (335), pistele prinse care urmează elementul (336), sunetul prins scris în înregistrare (337), pistele din alt site `muted` și fluxul prins auzit prin alt element (338). Doar `cyber_pagina`; `cyber_js` neatins.
+
+| Ce | Înainte | Acum |
+|---|---|---|
+| WPT `mediacapture-fromelement` | 3 / 12 | **9 / 12** (picatele rămase: două cer rulatorul cu server, una fișierul IDL) |
+| WPT `mediacapture-record` | 7 / 21 | **7 / 21** (aceleași fișiere) |
+| WPT `webaudio` | 268 / 306 | **268 / 306** (aceleași fișiere) |
+| Sunetul lui `captureStream()` ascultat în Web Audio (testul nou) | tăcere | **sunet întreg**, fără `volume` / `muted`; tăcere oprit |
+| Înregistrarea unui `<video>` prins (testul nou) | fără imagine, nimic înainte de `stop()` | **imagine 48×32 + sunet**; primul `dataavailable` la ~10 ms de la `start(0)` |
+| Toată pagina `bench/lumi-noi.html`, în instrucțiuni (`callgrind`, după 338) | 6,675 miliarde (după 333) | 6,677 miliarde (+0,03 %: preludiul puțin mai lung) |
+
+## Măsurătoarea din sesiunea 92 (31 dec 2026)
 Patru loturi mici (părțile 330–333), fiecare cu rândul și ținta scrise înainte de cod. Păstrate 331 (lumile worklet ale contextelor la care pagina nu mai ajunge se eliberează), 332 (un element cu `srcObject` se aude în Web Audio) și 333 (`mix` copiază direct); scoasă 330 (constructorul clasei lăsat „bare”: mai rău).
 
 | Ce | Înainte | Acum |
