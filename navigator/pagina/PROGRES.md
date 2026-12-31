@@ -10,7 +10,19 @@ Planul și pragurile: `navigator/js/docs/PLAN-N3b.md` (aprobat de centru, C-199,
 - Comanda, din `navigator/pagina/`: `cargo run --release --example wpt -- <copia WPT> dom/nodes`.
 - Pragurile: B1 = `dom/nodes` ≥ 50 %; B2 = `dom/events` ≥ 50 %.
 
-## Ultima măsurătoare (30 dec 2026, sesiunea 91)
+## Ultima măsurătoare (31 dec 2026, sesiunea 92)
+Patru loturi mici (părțile 330–333), fiecare cu rândul și ținta scrise înainte de cod. Păstrate 331 (lumile worklet ale contextelor la care pagina nu mai ajunge se eliberează), 332 (un element cu `srcObject` se aude în Web Audio) și 333 (`mix` copiază direct); scoasă 330 (constructorul clasei lăsat „bare”: mai rău).
+
+| Ce | Înainte | Acum |
+|---|---|---|
+| Toată pagina `bench/lumi-noi.html` (30 de lumi din fiecare fel), în instrucțiuni (`callgrind`) | 6,720 miliarde (cu preludiul de după 331–332) | **6,675 miliarde** după 333 (−0,67 %) |
+| `mix` din preludiu | 99,1 milioane | **49,1 milioane** |
+| Pagina întreagă pe ceas (60 din fiecare, timpul procesorului, de 8 ori, pe rând, programul de dinainte de 333 și cel de acum) | 2,16–2,69 s (media 2,43) | 2,23–2,62 s (media 2,48): **la fel, în zgomot** |
+| Contexte offline cu worklet făcute unul după altul (testul nou) | se oprea la 128 | **200 / 200** |
+| Element cu `srcObject` auzit de Web Audio (testul nou) | tăcere | **sunet, cu `volume` și `muted`** |
+| WPT `webaudio` | 268 / 306 | **268 / 306** (aceleași fișiere) |
+
+## Măsurătoarea din sesiunea 91 (30 dec 2026)
 Șase loturi mici (părțile 324–329), fiecare cu rândul și ținta scrise înainte de cod, măsurate pe rând în `callgrind`, iar la sfârșit și pe ceas. Păstrate 324 (numele din codul preludiului și cheile motorului sunt aceeași bucată de memorie) și 325 (textul preludiului făcut litere dintr-o trecere); scoase 326 (obiectul ar fi crescut peste 104 octeți), 327, 328, 329 (ținte ratate; 329 chiar mai rău).
 
 | Ce | Înainte | Acum |

@@ -1,1 +1,1 @@
-ocupat · început 2026-12-31 02:45 · sarcina: N3b lotul B6 — constructorul clasei „bare”, cheile de tablou, filter în worker · estimat gata: 05:30
+liber · terminat 2026-12-31 03:40 · următorul pas: sunetul din video.captureStream(); Object.defineProperty din preludiu mai scurt; split cu locul listei făcut o dată
