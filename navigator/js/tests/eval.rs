@@ -879,3 +879,25 @@ fn array_literal_elements_ignore_prototype_setters() {
     "#;
     assert_eq!(run(src), "9 true false 2 x true 1,2,,4,x,y,5,,6 1,2,9\n1 2");
 }
+
+/// Part 348: the steps of an engine iterator whose `next` is of another realm are done directly, in that realm:
+/// the same values, the `[k, v]` of `entries()` made there, and the iterator moved on as by the calls.
+#[test]
+fn iterators_of_another_realm_step_directly() {
+    let src = r#"
+        var other = $262.createRealm().global;
+        var a = other.eval('[1, 2, 3]'), m = other.eval('new Map([[1, "a"], [2, "b"]])'), s = other.eval('new Set([4, 5])');
+        var out = [];
+        for (var x of a) out.push(x);
+        var [p, ...q] = a.entries();
+        out.push(p.join(':'), p instanceof Array, p instanceof other.Array, q.length);
+        for (var [k, v] of m) out.push(k + v);
+        out.push([...s].join('+'), [...other.eval('"xy"')].join('|'));
+        var it = a.values(); var [first] = it; out.push(first, it.next().value);
+        print(out.join(' '));
+    "#;
+    let mut e = Engine::new(Out::default(), Limits::default());
+    e.enable_test262_host();
+    assert_eq!(e.eval_script(src, "t.js").err(), None);
+    assert_eq!(e.host().0.trim_end(), "1 2 3 0:1 false true 2 1a 2b 4+5 x|y 1 2");
+}
