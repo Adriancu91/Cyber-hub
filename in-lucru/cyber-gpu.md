@@ -1,1 +1,1 @@
-ocupat · început 2027-01-01 00:10 · sarcina: predarea e25 V80-RASPUNSURI §1 (R81-1 / R81-2: îndreptările la rezerva procesorului) · estimat gata: 01:10
+liber · terminat 2027-01-01 00:55 (sesiunea 565) · următorul pas: N-1 (simboluri, 61.440 B) în raportul rândului 7 al nopții 1; proba 20 × 768 după candidat; F7N după 5 ian
