@@ -1268,7 +1268,7 @@ Doar de știut: *Anuarul Arhivei de Folclor* (CC BY 4.0, dar „arhiva istorică
 de Etnologie* („© Legea şi viaţa” în fiecare PDF).
 
 ## Î96 (aprobare, punctele 1, 3 și 4) — ultimele trei reviste cu română din cele 54: *Arta Medica*, *Informatică economică*, *JHSS* (catalog 9.21)
-Fișa: `rafturi/reviste-ro.md` §11 (citit 1 ian 2027, 00:37–01:15). Cu asta toate cele 54 sunt citite. Niciun PDF nu scrie
+Fișa: `rafturi/reviste-ro.md` §11 (citit 1 ian 2027, 00:35–00:58). Cu asta toate cele 54 sunt citite. Niciun PDF nu scrie
 licența (0 / 51 azi). Le împart după cine dă licența, ca la Î94 / Î95:
 - ***Arta Medica*** (Chișinău, medicină): **licența e scrisă pe pagina fiecărui articol, cu anul** — „Copyright (c) 2020 / 2021 /
   2022 Arta Medica … CC BY-SA 4.0” (3 pagini citite); politica: autorii păstrează drepturile, licența „nu se modifică retroactiv”.

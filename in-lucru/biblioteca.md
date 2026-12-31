@@ -1,1 +1,1 @@
-ocupat · început 2027-01-01 00:36 · sarcina: ultimele 13 reviste DE RECITIT din cele 54 și Litua (catalog 9.21, reviste-ro §11) · estimat gata: 01:40
+liber · terminat 2027-01-01 01:03 · următorul pas: după Î88 proba de 30 pe D08, D09 și cioturile D04; după Î91–Î96 rețetele revistelor; altfel Amfiteatru Economic DE RECITIT și pasul următor din coadă fără întrebare deschisă
