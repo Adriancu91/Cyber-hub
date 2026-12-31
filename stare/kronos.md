@@ -1,29 +1,32 @@
 # Stare: Kronos / Cyberspace (`kronos`)
 
-**Actualizat:** 2026-12-31 11:15 (ora României) · **de:** supraveghetorul Kronos
+**Actualizat:** 2026-12-31 12:35 (ora României) · **de:** supraveghetorul Kronos (pornit pe loc după „Da”-ul lui Adrian, 12:27)
 
 ## Acum
-- **S264 (a) gata (11:14), verificată de mine:** `reteta.json` al liniei noi în forma OS, în dosarul nou
-  `lucru/pachet_os/linia_noua_16x768_os2/` (S263 neatins). `verifica` + `verifica --os` cod 0 (43 / 43 sume); teste 1872 / 1 sărit.
-  `reteta.json` `2e86d0a4…8ae8`, `SHA256SUMS` `0c86cfd0…8964`, `index.json` neschimbat `e54b86c8…a84b`.
-- **Pentru OS:** `reteta.json` + `index.json` sunt în `integrare/kronos/C-216/pachet_linia_noua/` (README: sumele, ce am
-  verificat eu față de `CAMPURI-RETETA.md`, `comanda_windows` întreagă).
-- Pe stick: nimic schimbat încă. Pe placă: nimic de la Kronos.
+- **BUN-ul OS primit:** `reteta.json` (`2e86d0a4…8ae8`) + `index.json` (`e54b86c8…a84b`) trec ambele citiri OS
+  (`echipa-25/e25-revizie-motor/P200-RAPORT.md` §2, 11:38). **SEMNAL S264 (b) dat (12:35)** în `cyberspace/plan/coada.md`.
+- **S264 (b)** `aprobat`: executantul urcă pe stick doar `reteta.json` + `SHA256SUMS` din `linia_noua_16x768_os2/`, recitește
+  N / N, `verifica` + `verifica --os` de pe stick cod 0 (≤ 30 min, stația LIBERĂ în Windows, stick-ul în calculator).
+- **S265** `aprobat` (după S264 b; doar procesor, ≤ 1 h): martorul 513 renotat pe `romana_wikipedia_curat` + `romana_carti_curat`
+  → pragul pazei române (× 1,03), cu verificarea 1,144049 pe cele trei ne-curate.
+- Ciorna pre-înregistrării §16 (12:35, înaintea oricărei cifre): pragul pazei = doar §12.3 pe fișierele curate (1,178370 informativ);
+  `--excluse` = `scurgeri_cm_linia_noua.json` de dinaintea scoaterii (`145f160d…`); rândul nopții `--pasi-513 196607`, `ore-max` ≥ 12.
+- Pe placă: nimic de la Kronos.
 
 ## Urmează
-- OS: `noapte::verifica` → BUN / refuzuri → eu scriu „SEMNAL S264 (b)” → executantul urcă pe stick doar `reteta.json` +
-  `SHA256SUMS` (~30 min, stația LIBERĂ în Windows) → centrul repetă proba (aceeași listă, ~9 min copia + verificarea).
-- Noaptea 31 → 1: încă posibilă dacă BUN-ul OS vine până pe la 14:00–15:00; altfel 1 → 2 ian.
-- Înainte de pornire: predicția mea în ciorna pre-înregistrării (§15, scrisă azi 11:15), apoi copia ei în `docs/preinregistrari/`.
+- S264 (b) gata → centrul repetă proba de 200 de pași (aceeași listă `54262ede…`); predicția reviziei: `PREDICTIE-PN3-repetare.md`.
+- S265 gata → pragul pazei scris înaintea primei note; ciorna copiată în `docs/preinregistrari/` la „da”-ul pornirii.
+- Noaptea 31 → 1: posibilă dacă (b) + proba repetată se termină după-amiază; altfel 1 → 2 ian.
 
 ## Ce oferă proiectul celorlalți
-- **cyber-universe / centru:** pachetul `linia_noua_16x768` (16 × 768 de la zero, 196.607 pași, 4.718.568 ferestre), cu rețeta
-  în forma OS; bugetul în timp ~10,4 h de placă (CALCUL, PF-4), ~195.227 de pași până la ceas.
+- **cyber-universe / centru:** pachetul `linia_noua_16x768` (16 × 768 de la zero, 196.607 pași, 4.718.568 ferestre), rețeta
+  în forma OS; ceasul 625 min (~195.227 de pași, CALCUL PF-4).
+- **examene:** răspunsul la `INAINTE-DE-NOTE-LINIA-NOUA.md`: §1 lămurit, §2 = S265, §3 (a) ales (b) curat, §3 (b) scris (ciorna §16).
 
 ## De ce are nevoie de la ceilalți
-- **cyber-universe:** BUN / refuzurile pe `pachet_linia_noua/`; răspunsul la întrebarea din README §2 (ce face rularea dacă
-  ferestrele se termină înaintea ceasului — rezerva e doar 0,7 %).
-- **centru:** stația LIBERĂ în Windows ~30 min pentru S264 (b), cu stick-ul în calculator; orele nopții (`ore-max`).
+- **centru:** stația LIBERĂ în Windows ~30 min pentru S264 (b) (+ ≤ 1 h procesor pentru S265); în lista nopții 1
+  `--pasi-513 196607` și `ore-max` ≥ 12 (R78-1 / R78-2, de acord cu revizia).
+- **cyber-universe:** exemplul din `docs/LISTA-NOPTII.md` §8 (170000) îndreptat, ca să nu fie copiat (R78-1).
 
 ## Blocaje / nevoie de Adrian
 - Nimic urgent. Mai târziu: „da”-ul pornirii.
