@@ -6466,11 +6466,11 @@ impl Vm {
                     self.push(inner);
                 }
             }
-            Op::MakeClass { has_heritage, name, name_from_stack } => {
+            Op::MakeClass { has_heritage, name, name_from_stack, proto_n, static_n } => {
                 let ctor = self.pop();
                 let heritage = if has_heritage { Some(self.pop()) } else { None };
                 let name_v = if name_from_stack { self.peek(0) } else { self.konst(name) };
-                self.make_class(ctor, heritage, name_v)?;
+                self.make_class(ctor, heritage, name_v, (proto_n, static_n))?;
             }
             Op::DefineMethod { name, kind } => {
                 let f = self.pop();
@@ -7010,7 +7010,8 @@ impl Vm {
 
     /// ClassDefinitionEvaluation steps for the constructor: [[Prototype]]s, `prototype`, `constructor`, name.
     /// Pushes F and the prototype object.
-    fn make_class(&mut self, ctor: Value, heritage: Option<Value>, name: Value) -> Res<()> {
+    /// `sizes`: how many methods the body puts on the prototype and on the constructor (part 339).
+    fn make_class(&mut self, ctor: Value, heritage: Option<Value>, name: Value, sizes: (u8, u8)) -> Res<()> {
         let Value::Obj(f) = ctor else { return self.type_error("bad class constructor") };
         let (proto_parent, ctor_parent) = match heritage.clone() {
             None => (self.intr.object_proto, self.intr.function_proto),
@@ -7052,8 +7053,13 @@ impl Vm {
             }
             o.props.insert(kn, Prop::data(Value::Str(name), false, false, true));
             o.props.insert(kp, Prop::data(Value::Obj(proto), false, false, false));
+            if sizes.1 != 0 {
+                o.props.reserve_total(o.props.places() + sizes.1 as usize);
+            }
         }
         if let Some(po) = self.obj_mut(proto) {
+            // One place more than `constructor` and the methods: a prototype often gets one more key next (`Symbol.toStringTag`).
+            po.props.reserve_total(2 + sizes.0 as usize);
             po.props.insert(kc, Prop::data(Value::Obj(f), true, false, true));
         }
         self.push(Value::Obj(f));
@@ -7063,12 +7069,56 @@ impl Vm {
 
     fn define_method(&mut self, o: &Value, k: PropKey, f: Value, kind: u8) -> Res<()> {
         let Value::Obj(oo) = o else { return Ok(()) };
+        let k = match self.put_method(*oo, k, &f, kind, false) {
+            Ok(()) => return Ok(()),
+            Err(k) => k,
+        };
         let d = match kind {
             1 => Desc { get: Some(f.as_obj()), enumerable: Some(false), configurable: Some(true), ..Desc::default() },
             2 => Desc { set: Some(f.as_obj()), enumerable: Some(false), configurable: Some(true), ..Desc::default() },
             _ => Desc::data(f, true, false, true),
         };
         self.define_or_throw(*oo, k, d)
+    }
+
+    /// A method (`kind` 0), getter (1) or setter (2) of a class or an object literal put straight on an ordinary,
+    /// extensible object (part 340): the result of OrdinaryDefineOwnProperty (10.1.6.3) with the descriptor
+    /// `{ value: f, writable: true, enumerable, configurable: true }` or `{ get / set: f, enumerable, configurable: true }`,
+    /// for a key that is absent or configurable. Any other case gives the key back, for the whole way.
+    fn put_method(&mut self, o: ObjId, k: PropKey, f: &Value, kind: u8, enumerable: bool) -> Result<(), PropKey> {
+        let Some(ob) = self.obj_mut(o) else { return Err(k) };
+        if ob.bare != 0 || ob.fixed == 2 || !ob.extensible || !matches!(ob.kind, Kind::Ordinary) {
+            return Err(k);
+        }
+        let Some(i) = ob.props.find(&k) else {
+            let slot = match kind {
+                0 => Slot::Data(f.clone()),
+                1 => Slot::Accessor { get: f.as_obj(), set: None },
+                _ => Slot::Accessor { get: None, set: f.as_obj() },
+            };
+            ob.props.insert_new(k, Prop { slot, writable: kind == 0, enumerable, configurable: true });
+            return Ok(());
+        };
+        let Some(p) = ob.props.prop_at_mut(i).filter(|p| p.configurable) else { return Err(k) };
+        match (kind, &mut p.slot) {
+            (0, _) => {
+                p.slot = Slot::Data(f.clone());
+                p.writable = true;
+            }
+            (1, Slot::Accessor { get, .. }) => *get = f.as_obj(),
+            (_, Slot::Accessor { set, .. }) if kind == 2 => *set = f.as_obj(),
+            // A data property becomes an accessor with only this half.
+            (1, _) => {
+                p.slot = Slot::Accessor { get: f.as_obj(), set: None };
+                p.writable = false;
+            }
+            _ => {
+                p.slot = Slot::Accessor { get: None, set: f.as_obj() };
+                p.writable = false;
+            }
+        }
+        p.enumerable = enumerable;
+        Ok(())
     }
 
     fn push_field_def(&mut self, f: &Value, def: FieldDef) {
@@ -7379,6 +7429,10 @@ impl Vm {
 
     fn define_accessor(&mut self, o: &Value, k: PropKey, f: Value, getter: bool) -> Res<()> {
         let Value::Obj(oo) = o else { return Ok(()) };
+        let k = match self.put_method(*oo, k, &f, if getter { 1 } else { 2 }, true) {
+            Ok(()) => return Ok(()),
+            Err(k) => k,
+        };
         let fo = f.as_obj();
         let d = if getter {
             Desc { get: Some(fo), enumerable: Some(true), configurable: Some(true), ..Desc::default() }
