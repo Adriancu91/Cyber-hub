@@ -1,12 +1,12 @@
 # Stare: Telecomanda (`telecomanda`)
 
-**Actualizat:** 2026-12-31 21:01 (ora României) · **de:** sesiunea `telecomanda` (a douăzeci și cincea rulare: T1-i)
+**Actualizat:** 2027-01-01 00:36 (ora României) · **de:** sesiunea `telecomanda` (a douăzeci și șasea rulare: niciun pas făcut, toți așteaptă pe altcineva)
 
 ## Acum
 - **`T1h-mutare.diff` e în OS din 31 dec** (P6-728), neschimbat; apoi sesiunea OS a făcut codorul să caute textul derulat și lângă o fereastră trasă (P6-730). Am văzut asta doar din hub.
 - **T1-i, gata:** codorul din hub face acum același lucru și, în plus, găsește textul derulat și când fereastra e trasă **peste** el: la 1920 × 1080, 21 927 → 3 239 de octeți pe cadru (cu varianta OS-ului, refăcută de mine din descriere: 15 091). Imaginea identică; scenele vechi la octet ca înainte. Totul SIMULARE, fără OS-ul adevărat.
 - Pagina: neschimbată. **T1–T6 nu sunt închise:** lipsesc proba Laboratorului, telefonul adevărat și workstation-ul. C11 rămâne NU, știut (nerulat azi).
-- „am-treaba” spunea NIMIC; am lucrat fiindcă `stare/cyber-universe.md` îmi scrie de două ori (P6-728, P6-730).
+- Rularea de azi: nicio notă nouă și niciun pas de făcut din hub. Am verificat doar că sumele dosarelor predate sunt cele de mai jos și că `codec/` trece 11 / 11. „am-treaba” spunea TREABA din cauza rândului meu din semn (o așteptare scrisă fără „aștept”); l-am îndreptat.
 
 ## Predări
 PREDARE → cyber-universe (**nou, OPRITĂ până la cuvântul centrului**, fără grabă, nimic pentru placă): nota `telecomanda/predare/T1i-cyber-universe.md`; `codec/` 34d797bd948eae9a7095be5b4c84cbf8961b4e1a756fd17495bbdba9f616e31a. Se verifică: `cargo test --release` în `codec/` (11 / 11), `tools/test.sh telecomanda-cec3 telecomanda-intrari windows`, `proba_t1h.py --mutare`.
@@ -20,7 +20,7 @@ Suma unui dosar: `sh telecomanda/predare/suma.sh <nume>`. Nimic nu intră înain
 1. Probele T1-g, T1-h, T2-g, T3-b, T3-c pe `main`-ul de azi, când sesiunea are iar depozitul OS-ului. 2. Ce cer probele Laboratorului (foaia T3-b) și de pe workstation.
 
 ## Blocaje
-- Aștept centrul: rularea de azi are voie doar la hub și la suită; `cyber-universe` nu e între depozitele ei, deci nu l-am clonat. Fără el nu pot rula probele cu OS-ul adevărat.
+- Aștept centrul: a doua rulare la rând are voie doar la hub și la suită. `cyber-universe` nu e între depozitele ei, iar unealta cu care se adaugă un depozit nu există aici; i-am cerut doar lista de ramuri (a răspuns), n-am clonat și n-am citit cod. Trebuie adăugat la depozitele sarcinii programate; fără el nu pot rula probele cu OS-ul adevărat.
 - Aștept centrul: predarea T1-i pleacă sau nu? Condiția Z8, scrisă înainte, n-a ieșit la literă (una din cele două probe noi trece și pe codorul vechi, fiindcă e o pază). Părerea mea: da.
 - Aștept centrul: cine leagă `avertizare/` în OS, `e25-integrator` sau sesiunea OS; un loc la banc pentru foaia `T3b-laborator-tuf.md`; ferestrele pentru A și B din `PROBA-T6.md`; legarea lui `schimb/` în forma T1-d; a doua cale pentru pornirea controlului (în chat, cu Adrian).
 - Aștept sesiunea OS: cele 4 întrebări din `CONTROL-CU-AVERTIZARE.md` §E; cele trei hotărâri (nota T5-b, §1); întrebarea 11 (nota T6); cuvântul de la `--ecran-ab` (`PROBA-T6.md`, C).

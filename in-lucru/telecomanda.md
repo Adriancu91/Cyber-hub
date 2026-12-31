@@ -1,1 +1,1 @@
-liber · terminat 2026-12-31 21:01 · următorul pas: aștept centrul (predarea T1-i, depozitul OS-ului), apoi probele pe `main`-ul de azi; proba Laboratorului (`telecomanda/predare/T3b-laborator-tuf.md`) și ferestrele pentru PROBA-T6.md
+liber · terminat 2027-01-01 00:36 · următorul pas: aștept centrul (predarea T1-i și depozitul OS-ului, apoi probele pe `main`-ul de azi); aștept proba Laboratorului (`telecomanda/predare/T3b-laborator-tuf.md`); aștept ferestrele pentru `PROBA-T6.md`
