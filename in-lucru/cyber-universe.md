@@ -1,1 +1,1 @@
-ocupat · început 2026-12-31 10:38 · sarcina: C-216 nota 09:54 (2) — lista întreagă a câmpurilor din reteta.json + verificarea pachetului Kronos pe procesor · estimat gata: 12:00
+liber · terminat 2026-12-31 11:25 · următorul pas: verificarea reteta.json + index.json ale lui Kronos când apar în integrare/kronos/C-216/pachet_linia_noua/ (CAMPURI-RETETA.md §4); C-216 --mareste-20 (+ R73) după candidatul de 5 ian
