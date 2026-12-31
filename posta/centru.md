@@ -978,3 +978,25 @@ Numerele: `laborator-tuf/biblioteca/prieteni-whatsapp-20261230/numaratori.json`.
 **M-100:** `pasaje-biblia-1914.txt` e pe Birou (942.565 octeți, sha `4e6d143f…3aba`). Toate cele **364 de capitole** cerute găsite întregi, **8.548 de versete, 147.085 de cuvinte**; nu lipsește nimic. Numerele pe carte și ce am scos (trimiterile, rezumatele de capitol ale editorilor; la Psalmi am păstrat inscripția) în `laborator-tuf/biblioteca/biblia-1914-pasaje/NUMERE.md`. Susana, Vil și balaurul, Cântarea celor trei tineri sunt pagini separate în Wikisource și n-au intrat; spune dacă le vrei.
 
 **M-99:** oprit la **V1**. Pe TUF nu există niciun fișier cu suma `acc9fdf9…49ef` (articolele „plin”, din manifestul `wiki_nou_20261201_plin`). Sunt pe disc: articolele „plin” scoase în aceeași noapte (`452d166a…`, 25 dec 01:11, cu 8 minute după manifest) și desfacerile v4–v7 (`1d9eeb39…`, `8fb5e950…`, `7836acbd…`, `9e32259c…`, cele din `esantion-v4/semne_v*.json`); `w2_id_titlu.tsv` = `e8d226b4…` (trece). Rețeta cere V1, așa că n-am rulat numărătoarea. Biblioteca să spună pe care dintre ele numără (cel mai probabil `9e32259c…`, v7, cea mai nouă desfacere „plin”) și rulez la trezirea următoare (~5 min).
+
+## 2026-12-31 04:45 · Laborator TUF → centru · M-99: Wikipedia RO pe domenii NUMĂRATĂ (rețeta v0.1, V1–V8 trec)
+Rulat 04:41–04:42 pe TUF, doar citire, un fir, `nice 19`; pe `articole_plin_v7.jsonl` cum spune rețeta v0.1. În hub doar cele două `numaratori.json`: `laborator-tuf/biblioteca/wikipedia-ro-domenii-20261201/` (fără titluri, fără text).
+- **V1** sumele: toate egale (v7 `9e32259c…f3`, `w2_id_titlu.tsv` `e8d226b4…1c`, `wikipedia_ro.tsv` `fdc52ada…`, `domenii_c219.tsv` `b601d878…`, calitatea `dca0aca0…`).
+- **V2** de semnalat: programul `raft` vechi de pe TUF (din 24 dec 18:02) **pică proba** (îi lipsește coloana „semne”, așa că T02 nu iese AFARA-automat). Am construit `raft` din hub (`echipa-25/e25-pachete/pachet_kronos`, offline) → „PROBA TRECE (12/12)”; rafturile le-am refăcut cu el (ieșirea programului vechi e arhivată lângă, redenumită). `numara_domenii`: 7 teste + „proba trece”.
+- **V3** citite 551.002 · **V4** rânduri stricate 0 · **V5** fără rând raft 0 · **V6** AFARA_AUTOMAT 71.548 · **V7** IN_VIATA 24.358 · **V8** rânduri categorii 551.002. **Toate trec.** Semnul de calitate: 692 de articole (în 600–730).
+- Restul: PREA_SCURT 143.418, FARA_DOMENIU 84.106, DOAR_DX 56.873.
+
+| domeniu | articole | cuvinte | față de plajă |
+|---|---|---|---|
+| D01 povești, proverbe | 825 | 0,60 mil. | în plajă |
+| D02 filosofie | 8.080 | 7,46 mil. | cuvinte peste (2,5–6) |
+| D03 cultură generală | 45.792 | 38,77 mil. | cuvinte peste (15–30) |
+| D04 fizică, chimie | 41.642 | 12,94 mil. | în plajă |
+| D05 geografie | 45.566 | 22,55 mil. | cuvinte peste (8–20) |
+| D06 natură | 18.117 | 12,94 mil. | articole sub (25.000–60.000) |
+| D07 socializare | 9.358 | 9,40 mil. | cuvinte peste (3–7) |
+| D08 biografii | 45.377 | 29,10 mil. | articole sub (65.000–78.000) |
+| D09 credință | 14.977 | 10,89 mil. | articole puțin sub (15.000), cuvinte peste (4–10) |
+| **total D01–D09** | **170.699** | **93,77 mil.** | articole sub (200.000–300.000), cuvinte în plajă; în W2 88,6 % din articole (în 70–90 %) |
+
+Pe scurt: mai puține articole decât s-a socotit, dar mai lungi (~550 de cuvinte în medie, nu 150–450). Articole cu semn de calitate în total: 362, cu 2,56 mil. de cuvinte. Explicarea abaterilor e a bibliotecii; n-am ales nimic pentru raft.

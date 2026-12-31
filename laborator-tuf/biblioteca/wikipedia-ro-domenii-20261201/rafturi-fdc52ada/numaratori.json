@@ -1,0 +1,302 @@
+{
+ "potrivire": "wikipedia_ro.tsv",
+ "potrivire_sha256": "fdc52ada7fa4263b384ae5a3e793efe64f37ebf147a9a8d389f39e2eb759cc5d",
+ "reguli": 2413,
+ "doar_categorii_scrise": false,
+ "articole": 551002,
+ "fara_categorii": 9076,
+ "fara_raft": 82514,
+ "semne": {
+  "AFARA-automat": 45954,
+  "SEMN-in-viata": 24798
+ },
+ "afara_automat_care_ar_fi_avut_raft": 45954,
+ "pe_doua_sau_mai_multe": 179566,
+ "pe_raft": {
+  "AFARA-automat": 25594,
+  "SEMN-in-viata": 24355,
+  "SEMN-tradus": 1,
+  "t1-limba": 8150,
+  "t1-povesti-folclor": 857,
+  "t10-agricultura-hrana": 5634,
+  "t10-inginerie": 11891,
+  "t10-medicina": 10367,
+  "t10-militar": 6325,
+  "t10-transport-auto": 6765,
+  "t11-arta-arhitectura": 13283,
+  "t11-film": 16092,
+  "t11-jocuri-umor": 2934,
+  "t11-lingvistica": 16586,
+  "t11-literatura": 19061,
+  "t11-muzica": 7700,
+  "t11-religie-teologie": 8579,
+  "t3-ani": 7475,
+  "t3-geografie": 56325,
+  "t3-inventii": 723,
+  "t3-istorie": 31093,
+  "t3-locuri": 159036,
+  "t3-natura": 14970,
+  "t3-oameni": 70457,
+  "t3-religii-mitologii": 10260,
+  "t3-societate": 10622,
+  "t3-sport": 19307,
+  "t3-timp-masuri": 1878,
+  "t4-matematica": 8378,
+  "t5-logica-rationament": 2694,
+  "t6-anatomie-fiziologie": 3194,
+  "t6-astronomie": 29345,
+  "t6-biologie": 44384,
+  "t6-chimie": 8373,
+  "t6-fizica": 8293,
+  "t6-pamant-clima": 1896,
+  "t6-stiinta-generala": 187,
+  "t8-informatica": 5084,
+  "t9-drept": 2811,
+  "t9-economie-business": 12179,
+  "t9-filosofie-etica": 6785,
+  "t9-politica-administratie": 12074,
+  "t9-psihologie-sociologie": 9900
+ },
+ "categoriile_articolelor_fara_raft": [
+  [
+   "Articole Wikipedia cu control de autoritate",
+   10547
+  ],
+  [
+   "Cioturi Geografia Franței",
+   4136
+  ],
+  [
+   "Cioturi Muscidae",
+   3570
+  ],
+  [
+   "Pagini cu legături externe nefuncționale",
+   2250
+  ],
+  [
+   "Cioturi plante",
+   1766
+  ],
+  [
+   "Drosophila",
+   1529
+  ],
+  [
+   "Cioturi lepidoptere",
+   1175
+  ],
+  [
+   "Liste de planete minore",
+   1151
+  ],
+  [
+   "Genuri de păianjeni",
+   1150
+  ],
+  [
+   "Cioturi Monumente",
+   893
+  ],
+  [
+   "Articole cu multe probleme",
+   643
+  ],
+  [
+   "Araneus",
+   633
+  ],
+  [
+   "Phaonia",
+   624
+  ],
+  [
+   "Helina",
+   603
+  ],
+  [
+   "Așezări de tip urban din Ucraina",
+   594
+  ],
+  [
+   "Phytomyza",
+   579
+  ],
+  [
+   "Pardosa",
+   520
+  ],
+  [
+   "Anopheles",
+   503
+  ],
+  [
+   "Clubiona",
+   438
+  ],
+  [
+   "Coenosia",
+   437
+  ],
+  [
+   "Foste raioane din Ucraina",
+   406
+  ],
+  [
+   "Liriomyza",
+   391
+  ],
+  [
+   "Zelotes",
+   381
+  ],
+  [
+   "Căpușe",
+   377
+  ],
+  [
+   "Melanagromyza",
+   368
+  ],
+  [
+   "Cioturi Artă",
+   352
+  ],
+  [
+   "Arondismente în Franța",
+   349
+  ],
+  [
+   "Cioturi Geografia Germaniei",
+   332
+  ],
+  [
+   "Limnophora",
+   329
+  ],
+  [
+   "Tetragnatha",
+   326
+  ],
+  [
+   "Dezambiguizări comitate SUA",
+   303
+  ],
+  [
+   "Pegomya",
+   299
+  ],
+  [
+   "Spilogona",
+   280
+  ],
+  [
+   "Cerodontha",
+   277
+  ],
+  [
+   "Domenii Internet",
+   277
+  ],
+  [
+   "Ophiomyia",
+   276
+  ],
+  [
+   "Monumente de arhitectură din Chișinău",
+   273
+  ],
+  [
+   "Atherigona",
+   266
+  ],
+  [
+   "Cioturi domenii internet",
+   265
+  ],
+  [
+   "Dichaetomyia",
+   264
+  ],
+  [
+   "Botanophila",
+   257
+  ],
+  [
+   "Ctenus",
+   250
+  ],
+  [
+   "Guatteria",
+   246
+  ],
+  [
+   "Philodromus",
+   240
+  ],
+  [
+   "Efferia",
+   238
+  ],
+  [
+   "Lycosa",
+   238
+  ],
+  [
+   "Magnolia",
+   237
+  ],
+  [
+   "Dysdera",
+   236
+  ],
+  [
+   "Numere naturale",
+   235
+  ],
+  [
+   "Hogna",
+   228
+  ],
+  [
+   "Ixodes",
+   224
+  ],
+  [
+   "Lucilia",
+   224
+  ],
+  [
+   "Cioturi Bavaria",
+   221
+  ],
+  [
+   "Cioturi artropode",
+   221
+  ],
+  [
+   "Myrmarachne",
+   217
+  ],
+  [
+   "Lymantria",
+   213
+  ],
+  [
+   "Agromyza (Agromyzidae)",
+   204
+  ],
+  [
+   "ATP Tour 2023",
+   203
+  ],
+  [
+   "ATP Tour 2024",
+   203
+  ],
+  [
+   "Cioturi legate de geografia Spaniei",
+   202
+  ]
+ ]
+}

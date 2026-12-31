@@ -1,0 +1,33 @@
+{
+  "format": "numara_domenii",
+  "versiune": "0.2.0",
+  "randuri_rafturi": 551002,
+  "randuri_w2": 442389,
+  "reguli_domenii": 25,
+  "randuri_categorii": 551002,
+  "categorii_calitate": 2,
+  "articole_cu_semn_calitate": 692,
+  "citite": 551002,
+  "randuri_stricate": 0,
+  "fara_rand_raft": 0,
+  "AFARA_AUTOMAT": 71548,
+  "IN_VIATA": 24358,
+  "PREA_SCURT": 143418,
+  "FARA_DOMENIU": 84106,
+  "DOAR_DX": 56873,
+  "pe_domeniu": {
+    "D01-povesti-proverbe-talc": {"articole": 825, "cuvinte": 596250, "articole_w2": 756, "cuvinte_w2": 501947, "articole_noi": 69, "cuvinte_noi": 94303, "cioturi": 67, "cuvinte_cioturi": 5062, "calitate": 2, "cuvinte_calitate": 8084},
+    "D02-rationament-filosofie": {"articole": 8080, "cuvinte": 7457768, "articole_w2": 6687, "cuvinte_w2": 5847562, "articole_noi": 1393, "cuvinte_noi": 1610206, "cioturi": 812, "cuvinte_cioturi": 58203, "calitate": 23, "cuvinte_calitate": 154082},
+    "D03-cultura-generala-fapte": {"articole": 45792, "cuvinte": 38774443, "articole_w2": 40787, "cuvinte_w2": 32147911, "articole_noi": 5005, "cuvinte_noi": 6626532, "cioturi": 5727, "cuvinte_cioturi": 405725, "calitate": 162, "cuvinte_calitate": 1277773},
+    "D04-fizica-chimie-stiinta-de-baza": {"articole": 41642, "cuvinte": 12938745, "articole_w2": 34164, "cuvinte_w2": 10662949, "articole_noi": 7478, "cuvinte_noi": 2275796, "cioturi": 27453, "cuvinte_cioturi": 1813166, "calitate": 55, "cuvinte_calitate": 328442},
+    "D05-geografie": {"articole": 45566, "cuvinte": 22547325, "articole_w2": 43283, "cuvinte_w2": 20542475, "articole_noi": 2283, "cuvinte_noi": 2004850, "cioturi": 10703, "cuvinte_cioturi": 629778, "calitate": 88, "cuvinte_calitate": 729361},
+    "D06-natura": {"articole": 18117, "cuvinte": 12944501, "articole_w2": 15081, "cuvinte_w2": 10030956, "articole_noi": 3036, "cuvinte_noi": 2913545, "cioturi": 3227, "cuvinte_cioturi": 218425, "calitate": 55, "cuvinte_calitate": 275170},
+    "D07-socializare-oameni-impreuna": {"articole": 9358, "cuvinte": 9399498, "articole_w2": 7795, "cuvinte_w2": 7680164, "articole_noi": 1563, "cuvinte_noi": 1719334, "cioturi": 792, "cuvinte_cioturi": 57181, "calitate": 27, "cuvinte_calitate": 217937},
+    "D08-biografii": {"articole": 45377, "cuvinte": 29098154, "articole_w2": 41202, "cuvinte_w2": 25884826, "articole_noi": 4175, "cuvinte_noi": 3213328, "cioturi": 6414, "cuvinte_cioturi": 457298, "calitate": 109, "cuvinte_calitate": 841238},
+    "D09-credinta-religie": {"articole": 14977, "cuvinte": 10886139, "articole_w2": 13147, "cuvinte_w2": 9679676, "articole_noi": 1830, "cuvinte_noi": 1206463, "cioturi": 2236, "cuvinte_cioturi": 150555, "calitate": 38, "cuvinte_calitate": 299997},
+    "Dx-matematica": {"articole": 8058, "cuvinte": 5683230, "articole_w2": 5942, "cuvinte_w2": 4688622, "articole_noi": 2116, "cuvinte_noi": 994608, "cioturi": 2266, "cuvinte_cioturi": 134537, "calitate": 26, "cuvinte_calitate": 143238},
+    "Dx-locuri-asezari": {"articole": 75798, "cuvinte": 13816898, "articole_w2": 74565, "cuvinte_w2": 12617208, "articole_noi": 1233, "cuvinte_noi": 1199690, "cioturi": 51779, "cuvinte_cioturi": 2940715, "calitate": 13, "cuvinte_calitate": 87450},
+    "Dx-politica": {"articole": 11021, "cuvinte": 12561745, "articole_w2": 8973, "cuvinte_w2": 10276378, "articole_noi": 2048, "cuvinte_noi": 2285367, "cioturi": 1018, "cuvinte_cioturi": 74221, "calitate": 57, "cuvinte_calitate": 546847}
+  },
+  "total_reuniune": {"articole": 170699, "cuvinte": 93766310, "articole_w2": 151172, "cuvinte_w2": 80440730, "articole_noi": 19527, "cuvinte_noi": 13325580, "cioturi": 51035, "cuvinte_cioturi": 3338778, "calitate": 362, "cuvinte_calitate": 2559675}
+}
