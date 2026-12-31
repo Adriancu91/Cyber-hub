@@ -1,0 +1,195 @@
+diff --git a/kernel/src/gfx/console.rs b/kernel/src/gfx/console.rs
+index 20d5fe9d..d5dc8b74 100644
+--- a/kernel/src/gfx/console.rs
++++ b/kernel/src/gfx/console.rs
+@@ -310,9 +310,14 @@ pub fn capture_gray(scale: usize) -> Option<(usize, usize, alloc::vec::Vec<u8>)>
+ 
+ /// P6-399 (the remote screen): the whole screen in full color (width, height, pixels row-major). `None` = no screen.
+ pub fn capture_rgb() -> Option<(usize, usize, alloc::vec::Vec<u32>)> {
++    capture_rgb_with(|| ()).map(|(w, h, px, ())| (w, h, px))
++}
++
++/// `capture_rgb`, and what `also` says while nobody can draw on the screen: the two belong together.
++pub fn capture_rgb_with<T>(also: impl FnOnce() -> T) -> Option<(usize, usize, alloc::vec::Vec<u32>, T)> {
+     with_console(|slot| {
+         let fb = &slot.as_ref()?.fb;
+-        Some((fb.width, fb.height, fb.copy_out()))
++        Some((fb.width, fb.height, fb.copy_out(), also()))
+     })
+ }
+ 
+diff --git a/kernel/src/net/telecomanda.rs b/kernel/src/net/telecomanda.rs
+index 686e25e0..e0723c8d 100644
+--- a/kernel/src/net/telecomanda.rs
++++ b/kernel/src/net/telecomanda.rs
+@@ -766,10 +766,10 @@ fn session(pipe: &mut dyn Pipe, ch: &mut Channel, mut inbox: Vec<u8>) -> (u32, u
+                 next = now_ms() + v.period(floor);
+                 // Taken before the picture: the page measures its delay by it.
+                 let hand = control.hand.as_ref().map_or((0, (0, 0)), Hand::last);
+-                let Some((w, h, px)) = crate::gfx::console::capture_rgb() else {
++                let Some((w, h, px, places)) = crate::ui::server::capture() else {
+                     return (frames, sent, "ecranul a disparut");
+                 };
+-                match v.frame(&px, w, h, hand, now_ms()) {
++                match v.frame(&px, w, h, places, hand, now_ms()) {
+                     Ok(Some(body)) => {
+                         let bytes = body.len();
+                         match send_msg(pipe, ch, body) {
+diff --git a/kernel/src/net/telecomanda_cadre.rs b/kernel/src/net/telecomanda_cadre.rs
+index 166d8f62..5b524991 100644
+--- a/kernel/src/net/telecomanda_cadre.rs
++++ b/kernel/src/net/telecomanda_cadre.rs
+@@ -8,7 +8,8 @@
+ //! and who has control stay in `telecomanda.rs`; control is only read here (to tell the page), never given.
+ 
+ use alloc::{format, string::String, vec::Vec};
+-use cyber_telecomanda::Encoder;
++use crate::ui::server::Place;
++use cyber_telecomanda::{Encoder, Move};
+ 
+ /// How long a new session waits for `salut` before the first old frame (a whole screen the new page could not use).
+ pub const GREET_MS: u64 = 1_000;
+@@ -39,9 +40,30 @@ pub struct View {
+     heard: u64,
+     /// The last `MOD ` told.
+     mode: &'static str,
++    /// Where the windows were in the last picture the encoder saw.
++    places: Vec<Place>,
+     out: Vec<u8>,
+ }
+ 
++/// The windows that only changed their place between two pictures of a `w` x `h` screen, each cut to what was and still is on
++/// the screen (a frame hangs over the right and the bottom edge only). A hint for the encoder: a wrong one (another window
++/// was above it) costs bytes, never the picture.
++fn moved(before: &[Place], now: &[Place], w: usize, h: usize) -> Vec<Move> {
++    let side = |n: usize| u16::try_from(n).ok();
++    let one = |(id, new): &Place| {
++        let old = before.iter().find(|(i, _)| i == id)?.1;
++        if (old.w, old.h) != (new.w, new.h) || (old.x, old.y) == (new.x, new.y) {
++            return None;
++        }
++        let (mw, mh) = (new.w.min(w.checked_sub(old.x.max(new.x))?), new.h.min(h.checked_sub(old.y.max(new.y))?));
++        if mw == 0 || mh == 0 {
++            return None;
++        }
++        Some(Move { sx: side(old.x)?, sy: side(old.y)?, dx: side(new.x)?, dy: side(new.y)?, w: side(mw)?, h: side(mh)? })
++    };
++    now.iter().filter_map(one).collect()
++}
++
+ impl View {
+     /// A row of the page, before the others look at it. `true` = it was for the new frames (its answers are in `answers`).
+     /// Before `salut` every row goes on as it always did.
+@@ -70,6 +92,7 @@ impl View {
+                 budget: BYTES,
+                 heard: now,
+                 mode: "",
++                places: Vec::new(),
+                 out: Vec::new(),
+             });
+             answers.push(format!("SAL 1 cec3 {}", super::telecomanda_intrari::KNOWS).into_bytes());
+@@ -130,7 +153,8 @@ impl View {
+ 
+     /// The message that brings the page from the frame before to `px` (`w` x `h`). `Ok(None)` = nothing changed. `hand` =
+     /// the number of the last mouse / text row done before the picture was taken, and where the page's mouse was then.
+-    pub fn frame(&mut self, px: &[u32], w: usize, h: usize, hand: (u32, (usize, usize)), now: u64) -> Result<Option<&[u8]>, &'static str> {
++    /// `places` = the windows in this picture.
++    pub fn frame(&mut self, px: &[u32], w: usize, h: usize, places: Vec<Place>, hand: (u32, (usize, usize)), now: u64) -> Result<Option<&[u8]>, &'static str> {
+         if self.enc.is_none() || self.size != (w, h) {
+             self.enc = Some(Encoder::new(w, h).map_err(|_| "ecran prea mare pentru CEC3")?);
+             self.size = (w, h);
+@@ -146,8 +170,10 @@ impl View {
+         if now < self.look_until {
+             enc.look_at(x, y);
+         }
+-        // No moves told: the encoder finds scrolled text by itself.
+-        match enc.frame(px, w, &[], input, self.budget, &mut self.out) {
++        // Scrolled text the encoder finds by itself; a window dragged sideways it cannot.
++        let moves = moved(&self.places, &places, w, h);
++        self.places = places;
++        match enc.frame(px, w, &moves, input, self.budget, &mut self.out) {
+             Ok(Some(_)) => {
+                 self.sent = enc.number();
+                 Ok(Some(&self.out))
+diff --git a/kernel/src/ui/server.rs b/kernel/src/ui/server.rs
+index 518a8d17..5b2a0937 100644
+--- a/kernel/src/ui/server.rs
++++ b/kernel/src/ui/server.rs
+@@ -76,6 +76,19 @@ const CURSOR_H: usize = 16;
+ 
+ pub type WindowId = u32;
+ 
++/// A window with a frame, and where its frame is on the screen.
++pub type Place = (WindowId, Rect);
++
++/// The windows as the screen shows them (bottom to top): written when the back buffer is copied to the screen and read when
++/// the screen is captured, both under the console's lock, so they always belong to the picture. For the remote screen: a
++/// window that only moved is told as a move (hub `telecomanda/PROTOCOL.md` §3).
++static SHOWN: crate::sched::Mutex<Vec<Place>> = crate::sched::Mutex::new(Vec::new());
++
++/// The screen's picture (width, height, pixels) and where the windows are in it. `None` = no screen.
++pub fn capture() -> Option<(usize, usize, Vec<u32>, Vec<Place>)> {
++    crate::gfx::console::capture_rgb_with(|| SHOWN.lock().clone())
++}
++
+ /// Something that happened to a window, for the program that owns it.
+ #[derive(Clone, Copy, Debug, PartialEq, Eq)]
+ pub enum Event {
+@@ -853,10 +866,13 @@ impl Server {
+             }
+             LAST_OUT_US.store(now, core::sync::atomic::Ordering::Relaxed);
+         }
+-        let screen = &mut self.screen;
++        let (screen, windows) = (&mut self.screen, &self.windows);
+         crate::gfx::console::with_console(|slot| {
+             if let Some(c) = slot {
+                 screen.present(c.framebuffer(), 0, 0);
++                let mut shown = SHOWN.lock();
++                shown.clear();
++                shown.extend(windows.iter().filter(|w| !w.background && !w.full).map(|w| (w.id, w.outer())));
+             }
+         });
+     }
+diff --git a/tools/telecomanda-intrari-test.py b/tools/telecomanda-intrari-test.py
+index 1ba3391d..260c6c27 100644
+--- a/tools/telecomanda-intrari-test.py
++++ b/tools/telecomanda-intrari-test.py
+@@ -7,6 +7,7 @@ number of the last row in the frames.
+ """
+ import importlib.util
+ import os
++import struct
+ import sys
+ import time
+ 
+@@ -45,6 +46,7 @@ def main():
+     ch = tc.connect("127.0.0.1", 12324, key, 90)
+     check(tc.read_msg(ch).startswith(b"TXT OK"), "salutul OS-ului")
+     scr = c3.New()
++    moves = []  # how many moves each frame had
+ 
+     def take(want, wait=30.0):
+         """Messages until one that starts with `want` (or for which it is true); frames go to the copy and are confirmed."""
+@@ -55,7 +57,7 @@ def main():
+             except tc.socket.timeout:
+                 continue
+             if m[:4] == b"CEC3":
+-                scr.apply(m)
++                moves.append(scr.apply(m)[1])
+                 ch.sendall(b"primit %d\n" % scr.number)
+             if want(m) if callable(want) else m.startswith(want):
+                 return m
+@@ -123,6 +125,13 @@ def main():
+     x, y = bx + 50, by - 10
+     rows(("m", x, y, 1), *[("m", x + 123 * i // 15, y + 77 * i // 15, 1) for i in range(1, 16)], ("m", x + 123, y + 77, 0), ("m", x + 200, y + 200, 0), ("t", "3"))
+     said("e unde a fost lasata")
++    # The window went down and to the right: the frame says so, instead of drawing it again (text scrolled up or down the
++    # encoder finds by itself; this it cannot).
++    moves.clear()
++    check(take(lambda m: any(moves)) is not None, f"fereastra trasa vine ca o mutare ({moves})")
++    ch.sendall(b"verifica\n")
++    m = take(b"HSH ")
++    check(m is not None and struct.unpack("<IQ", m[4:16]) == (scr.number, scr.hash()), "dupa mutare: copia = ecranul OS-ului")
+     # 4. The page loses its window while it holds the button.
+     x, y = x + 123, y + 77
+     rows(("m", x, y, 1), ("m", x + 10, y, 1), ("sus",), ("m", x + 90, y + 90, 0), ("t", "4"))

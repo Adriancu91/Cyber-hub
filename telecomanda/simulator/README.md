@@ -34,6 +34,7 @@
 | `proba_t1g.py` | proba T1-g: pagina cu OS-ul adevărat, pornit în QEMU (`--os` = un `cyber-universe` construit cu `tools/build.sh`) |
 | `proba_t3b.py` | proba T3-b: telefonul imitat, cu același OS adevărat în QEMU (`--minute 11` = fila cu adevărat ascunsă) |
 | `proba_t2g.py` | proba T2-g: rotița, touchpadul și două degete, cu același OS adevărat în QEMU (`--azi` = un OS fără `../predare/T2g-rotita.diff`) |
+| `proba_t1h.py` | proba T1-h: o fereastră trasă, octeții pe cadru, cu același OS adevărat în QEMU (`--mare` = 1920 × 1080, `--mutare` = un OS cu `../predare/T1h-mutare.diff`) |
 | `proba_t1.py` | proba T1, partea paginii: reluarea, potrivirea la ecran, clicul la pixel |
 
 **Cum se rulează** (cere `cargo`, `node`, Python cu `playwright` și Chromium):
@@ -60,6 +61,7 @@ python3 proba_t1g.py --os DIR                                    # ~3 minute; ce
 python3 proba_t3b.py --os DIR                                    # ~2 minute; la fel; --doar "f3 f8"
 xvfb-run -a python3 proba_t3b.py --os DIR --minute 11            # ~12 minute
 python3 proba_t2g.py --os DIR                                    # ~2 minute; la fel; --azi, --doar calculator, --poze <dosar>
+python3 proba_t1h.py --os DIR                                    # ~1 minut; la fel; --mare, --mutare, --poze <dosar>
 pip install zxing-cpp numpy pillow && python3 proba_patrat.py    # câteva secunde; și proba dinainte îl cere
 ./target/release/ab                                              # ~30 de secunde, cu calculatorul liber
 xvfb-run -a -s "-screen 0 1280x1024x24" python3 proba_t5.py     # ~2 minute; cere Xvfb și Chromium-ul întreg
@@ -643,3 +645,32 @@ Predicțiile: `../predictii/T1f.md`. Prima dată pe pixeli adevărați ai OS-ulu
 **Greșeala OS-ului, găsită pe drum:** un program trezit exact când alt fir ține lacătul ferestrelor adoarme la loc cu evenimentul în coadă, până la următoarea mișcare. Nota și reparația: `../predare/T2g-cyber-universe.md`.
 **Greșeli ale probelor:** W5: navigatorul comandat din program spune „o treaptă” la orice mișcare de rotiță, oricât de mică. T3-b, F4: compara două poze între care se schimbase minutul la ceasul mare de pe desktop; acum nu se mai uită la el.
 **Neprobat aici:** un mouse, un touchpad și un telefon adevărate (cât de repede derulează la un touchpad e o socoteală, nu o măsurătoare), Firefox, workstation-ul, probele lungi în fereastră (T1-b, T1-d, T2-e, T3-b cu 11 minute).
+
+## T1-h, probele pe OS-ul cu predările legate; fereastra trasă (31 dec 2026) — SIMULARE în cloud, cu OS-ul în QEMU
+`cyber-universe`, `main` la `027f6cf8` (cu P6-722, P6-723, P6-724: cele trei `diff`-uri ale mele, legate neschimbate), QEMU fără KVM pe 2 procesoare virtuale; pagina din 31 dec, **neschimbată**. „Cu `diff`-ul” = același OS și `../predare/T1h-mutare.diff`. **Nu ține locul probei Laboratorului.** Predicțiile: `../predictii/T1h.md`.
+
+| Nr. | Ce | Cifra | Verdict |
+|---|---|---|---|
+| X1 | `proba_t1g.py --rotita` | trece din prima; 11,2 cadre / s | DA |
+| X2 | `proba_t2g.py` | trece din prima | DA |
+| X3 | `proba_t3b.py --rotita` | trece din prima; de la atingere la imagine 79 ms (mediana) | DA |
+| X4 | `proba_t3c.py --meniu`, de 3 ori la rând | 3 din 3 (înainte S12 pica în 3 din 7) | DA |
+| X5 | `proba_t3c.py --mare --meniu` | trece; 105 ms | DA |
+| X6 | meniul Start peste Kronos mărit, la 1920 × 1080 | se vede; un clic alături îl închide | DA, după ce am reparat proba |
+| X7 | 11 minute adevărate în spatele altei file, de pe telefon | închisă de pagină la 601 s; legată singură, fără control; „a stat ascunsă 11 min” | DA |
+| X8 | scenariile `telecomanda`, `telecomanda-cec3`, `telecomanda-intrari` pe `main` | 3 din 3 | DA |
+| Y1 | OS-ul de azi, Kronos tras, 1280 × 800 | mediana 9 606 și 9 627 de octeți pe cadru (două rulări) | DA |
+| Y2 | cu `diff`-ul | 888: de 10,8 ori mai puțin | DA |
+| Y3 | copia după tras | identică, la fiecare rulare | DA |
+| Y4 | editorul tras peste Kronos și dincolo de margini | copia identică, nimic refuzat; 2 315 → 468 | DA, după ce am reparat proba |
+| Y5 | la 1920 × 1080 | 9 569 → 786: de 12,2 ori mai puțin | DA |
+| Y6 | cadre pe secundă la tras | 11,1 → 11,2; la 1920 × 1080 11,6 → 11,9 | DA |
+| Y7 | mouse-ul mișcat, scrisul | mouse 111 → 112; scris 58 → 53 | DA |
+| Y8 | pasul nou din `telecomanda-intrari` | pică pe `main`, trece cu `diff`-ul | DA |
+| Y9 | cele 7 scenarii ale OS-ului, cu `diff`-ul | trec | DA |
+| V | T1-g, T2-g, T3-b, T3-c (`--meniu`) pe OS-ul cu `diff`-ul | trec | DA |
+
+**Judecata, după regula scrisă înainte:** Y2, Y3, Y4 și Y9 sunt DA, deci `diff`-ul se predă. Pagina nu se schimbă, deci probele fără OS adevărat nu s-au rulat din nou.
+**Greșeli ale probei (`proba_t1h.py`), găsite la prima rulare:** Y4 compara lista de mesaje cu ea însăși, deși „Verifică” scrie un mesaj nou; X6 apăsa pe marginea de jos a imaginii micșorate, adică pe lângă ea. Reparate în probă; pragurile neschimbate.
+**Ce nu spune cifra:** cadrele pe secundă nu cresc aici, fiindcă limita e procesorul emulat. Pe o legătură slabă ar trebui să se simtă, dar asta n-am măsurat-o.
+**Neprobat aici:** telefonul și mouse-ul adevărate, Firefox, KVM, workstation-ul, releul adevărat, costul pe antrenare.

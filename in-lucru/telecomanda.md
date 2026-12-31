@@ -1,1 +1,1 @@
-ocupat · început 2026-12-31 12:35 · sarcina: T1-h, aceleași probe pe OS-ul din main (P6-722 – P6-724 legate) și indiciul „fereastra s-a mutat” · estimat gata: 15:05
+liber · terminat 2026-12-31 13:46 · următorul pas: aștept sesiunea OS (`telecomanda/predare/T1h-cyber-universe.md`), proba Laboratorului (`telecomanda/predare/T3b-laborator-tuf.md`) și ferestrele pentru PROBA-T6.md
