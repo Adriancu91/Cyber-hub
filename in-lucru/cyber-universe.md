@@ -1,1 +1,1 @@
-ocupat · început 2026-12-31 03:40 · sarcina: P6-714 RO74-5 / RO74-4 (rotița: coada evenimentelor cu margine, rotiri fantomă) · estimat gata: 04:40
+liber · terminat 2026-12-31 04:08 · următorul pas: lista probei de 200 de pași finală după numele pachetului de la Kronos (nota 20:31 (4)); C-216 --mareste-20 (+ R73) după candidatul de 5 ian
