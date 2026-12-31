@@ -1,1 +1,1 @@
-liber · terminat 2026-12-31 09:04 · următorul pas: candidatul lui cc24ac5 / 82ebfc8 pentru proba de 200 de pași pe pachetul nou (după pachetul lui Kronos); C-216 --mareste-20 (+ R73) după candidatul de 5 ian
+ocupat · început 2026-12-31 10:38 · sarcina: C-216 nota 09:54 (2) — lista întreagă a câmpurilor din reteta.json + verificarea pachetului Kronos pe procesor · estimat gata: 12:00
