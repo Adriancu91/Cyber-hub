@@ -10,7 +10,17 @@ Planul și pragurile: `navigator/js/docs/PLAN-N3b.md` (aprobat de centru, C-199,
 - Comanda, din `navigator/pagina/`: `cargo run --release --example wpt -- <copia WPT> dom/nodes`.
 - Pragurile: B1 = `dom/nodes` ≥ 50 %; B2 = `dom/events` ≥ 50 %.
 
-## Ultima măsurătoare (31 dec 2026, sesiunea 93)
+## Ultima măsurătoare (31 dec 2026, sesiunea 95)
+Opt loturi (părțile 344–351), fiecare cu rândul și ținta scrise înainte de cod. Păstrate 344 (numele dat la rulare unei funcții „bare” ținut în funcție), 345 (o clasă fără câmpuri nu-și face partea rară), 348 (pașii iteratorilor motorului din altă lume, direct), 349 (funcțiile motorului din altă lume pe drumul scurt) și 351 (o singură întrebare pentru colector); scoase 346, 347, 350 (ținte ratate). Doar `cyber_js`; preludiul și puntea neatinse.
+
+| Ce | Înainte | Acum |
+|---|---|---|
+| Toată pagina `bench/lumi-noi.html` (30 de lumi din fiecare fel), în instrucțiuni (`callgrind`) | 6,4757 miliarde (după 342) | 6,4064 după 344, 6,3878 după 345, 6,2968 după 348, 6,2865 după 349, **6,2768 miliarde** după 351 (**−3,1 %**) |
+| Aceeași pagină, pe ceas (de trei ori pe rând, programul de la începutul sesiunii și cel de acum) | 1,80–2,14 s | 1,71–1,77 s |
+| Obiecte `{ value, done }` făcute | 121 982 | 60 |
+| test262 | 48 954 / 48 974 | 48 954 / 48 974 |
+
+## Măsurătoarea din sesiunea 93 (31 dec 2026)
 Cinci loturi (părțile 334–338), fiecare cu rândul și ținta scrise înainte de cod, toate păstrate: sunetul din `captureStream()` (334), `MediaRecorder` pe fluxul prins de la un `<video>` și `start(0)` (335), pistele prinse care urmează elementul (336), sunetul prins scris în înregistrare (337), pistele din alt site `muted` și fluxul prins auzit prin alt element (338). Doar `cyber_pagina`; `cyber_js` neatins.
 
 | Ce | Înainte | Acum |
