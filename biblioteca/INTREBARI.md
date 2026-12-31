@@ -1266,3 +1266,27 @@ citite la aceste șase); la toate autorii își păstrează drepturile. Le împa
 Doar de știut: *Anuarul Arhivei de Folclor* (CC BY 4.0, dar „arhiva istorică … clarificată separat”; ≤ 2022 doar anul 2022) și
 *Biserica Ortodoxă Română* (religie, raftul lui Adrian) — catalogate, nu propun nimic acum. *Legea și Viața*: deoparte, ca *Revista
 de Etnologie* („© Legea şi viaţa” în fiecare PDF).
+
+## Î96 (aprobare, punctele 1, 3 și 4) — ultimele trei reviste cu română din cele 54: *Arta Medica*, *Informatică economică*, *JHSS* (catalog 9.21)
+Fișa: `rafturi/reviste-ro.md` §11 (citit 1 ian 2027, 00:37–01:15). Cu asta toate cele 54 sunt citite. Niciun PDF nu scrie
+licența (0 / 51 azi). Le împart după cine dă licența, ca la Î94 / Î95:
+- ***Arta Medica*** (Chișinău, medicină): **licența e scrisă pe pagina fiecărui articol, cu anul** — „Copyright (c) 2020 / 2021 /
+  2022 Arta Medica … CC BY-SA 4.0” (3 pagini citite); politica: autorii păstrează drepturile, licența „nu se modifică retroactiv”.
+  146 de articole 2020–2022 (MĂSURAT), română 8 / 8, ~0,6 mil. de cuvinte (SOCOTIT). Cel mai apropiat de Buletinul AȘM.
+- ***Informatică economică*** (ASE București): **revista ține drepturile** (autorii îi dau „all copyrights”), CC BY 4.0 în
+  subsolul site-ului, fără an; română doar 1997–2006 (8 / 8), apoi engleză; 855 de PDF-uri, ~1,7 mil. (SOCOTIT). Ca Î91: licență
+  pusă de cel care ține drepturile, dar pe o arhivă din anii '90 (nu știm ce au semnat autorii atunci).
+- ***Journal of Humanistic and Social Studies*** (Arad): **editura ține drepturile** („Transfer of Copyright”), CC BY 4.0 pe prima
+  pagină; numere întregi, cu română ~0,3–0,7 din text, restul engleză și franceză; ~0,6 mil. românești 2010–2022 (SOCOTIT, ±50 %).
+1. Variante: (a) *Arta Medica* 2020–2022 acum (licența pe articol, cu an); *Informatică economică* și *JHSS* odată cu răspunsul
+   la Î91 (revista ține drepturile); (b) toate trei acum, până la 31 dec 2022; (c) toate deoparte. **Recomand (a).**
+2. *Arta Medica* 2016–2019 (numere întregi, licența doar în subsolul general): nu acum, după regula anului (19:26 p. 4).
+3. Delicat — *Arta Medica*: sfaturi medicale, protocoale clinice, cazuri de pacienți (punctele 3, 4): propun ca la Buletinul AȘM,
+   raftul „medicină” cu anul publicării în manifest, fără etichete puse de mine. *Informatică economică*: în 1999 sunt **„teste
+   grilă pentru examenul de licență”** — întrebări de examen; propun o regulă care scoate din rețetă fișierele cu „grilă” /
+   „test” în titlu și le dă agentului `examene` doar ca listă de adrese (nu intră pe niciun raft).
+4. *JHSS*: rețeta ar tăia numerele pe articole (după cuprinsul din PDF-ul „Contents”, care e pe site) și ar păstra doar
+   articolele cu partea românească ≥ 0,15 (regulă scrisă, ca la §10); pierdem ~60–70 % din text (engleză, franceză), adică mai
+   mult de jumătate — de aceea întreb (punctul 6).
+Doar de știut: *One Health & Risk Management* (CC BY limpede, dar 9 / 13 în engleză) și *Metacritic* (engleză) — de ținut minte la
+raftul englezesc; *Amfiteatru Economic* (714 articole, DOAJ) — site căzut azi, DE RECITIT.
