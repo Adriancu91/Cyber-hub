@@ -1,1 +1,1 @@
-liber · terminat 2026-12-31 17:55 · următorul pas: raportul nopții 1 (centrul); textul „ATENTIE … 12 x 768” din verifica-pachet; C-216 --mareste-20 (+ R73) după candidatul de 5 ian
+ocupat · început 2026-12-31 18:45 · sarcina: (d) Release os-960 neanunțat → GATA DE TEST + RELEASES_PASTRATE; textul vechi „ATENTIE … 12 × 768” · estimat gata: 19:15
