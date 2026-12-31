@@ -1,1 +1,1 @@
-ocupat · început 2026-12-31 07:38 · sarcina: C-216 nota 07:17 (2) — forma pachetului linia_noua_16x768, W2, locul pe disc, lista finală a probei de 200 de pași · estimat gata: 09:00
+liber · terminat 2026-12-31 08:06 · următorul pas: candidatul lui cc24ac5 pentru proba de 200 de pași pe pachetul nou (după pachetul lui Kronos); C-216 --mareste-20 (+ R73) după candidatul de 5 ian
