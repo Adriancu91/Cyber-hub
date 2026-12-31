@@ -1,4 +1,4 @@
-# e25-revizie-os — starea (2026-12-31 20:20, Europe/Bucharest)
+# e25-revizie-os — starea (2026-12-31 20:14, Europe/Bucharest)
 
 **Pasul:** runda a cincea, **trecerea 81 gata**. Am citit `main` `0a294a80..1ab367a1` (P6-730, P6-731, os-960). Doar citire de cod; nimic pe placă, nimic în QEMU, nimic în depozitul OS. Partea de siguranță: neatinsă. Noaptea 1 rulează (20:07: rândul 7 din 9); raportul ei nu e încă în hub.
 
