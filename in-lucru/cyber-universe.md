@@ -1,1 +1,1 @@
-ocupat · început 2026-12-31 20:40 · sarcina: RO81-1 (culoarea temei în testul kronos-fereastra) · estimat gata: 21:40
+liber · terminat 2026-12-31 20:58 · următorul pas: CI pe 0f2a4ac și rularea TUF pe b2d9269 / 0f2a4ac; răspunsul centrului la textul „doar 12 × 768”; C-216 --mareste-20 (+ R73) și P6-680 după candidatul de 5 ian
