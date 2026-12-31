@@ -175,13 +175,13 @@ function recSnap(s, last = false) {
   if (!s.recVideo) return;
   const t = hNow() - s.began - s.pausedFor;
   for (const track of s.stream.getVideoTracks()) {
-    const st = S(track);
-    if (!st.canvasEl || st.state !== 'live') continue;
-    const gap = st.rate > 0 ? 1000 / st.rate : 1000 / 60;
+    const st = S(track), el = st.canvasEl ? null : st.info?.element;
+    if ((!st.canvasEl && !el) || st.state !== 'live') continue;
+    const gap = el ? 1000 / 30 : st.rate > 0 ? 1000 / st.rate : 1000 / 60;
     if (s.last !== null && t - s.last < (last ? 1 : gap - 0.5)) return;
     // A key frame every 2 s, or as often as the page asked (in time or in frames).
     const key = s.lastKey === null || (s.keyCount !== undefined ? s.sinceKey + 1 >= s.keyCount : t - s.lastKey >= (s.keyTime ?? 2000));
-    const f = st.enabled ? canvasKit().canvasFilm(S(st.canvasEl), s.quality, s.recId, key) : null;
+    const f = !st.enabled ? null : el ? elementFilm(s, el, key) : canvasKit().canvasFilm(S(st.canvasEl), s.quality, s.recId, key);
     if (f !== null) {
       s.frames.push({ t: Math.max(0, Math.round(t)), ...f, audio: false }); s.last = t;
       if (f.key) { s.lastKey = t; s.sinceKey = 0; } else s.sinceKey++;
@@ -189,6 +189,16 @@ function recSnap(s, last = false) {
     return; // (One picture track is written.)
   }
 }
+/** The picture of an element whose film was captured (`captureStream()`, part 335), drawn on the recording's own hidden
+ * canvas and written as VP8; null while it has none. */
+function elementFilm(s, m, key) {
+  if (m.ready < 2 || !(m.w > 0 && m.h > 0)) return null;
+  if (s.pad?.w !== m.w || s.pad.h !== m.h) { const c = new win.OffscreenCanvas(m.w, m.h); s.pad = { c, x: c.getContext('2d'), w: m.w, h: m.h }; }
+  s.pad.x.drawImage(m.s.self, 0, 0);
+  return canvasKit().canvasFilm(S(s.pad.c), s.quality, s.recId, key);
+}
+/** Is there something to give (the file begins only with a picture, when pictures are written)? */
+const recHas = (s) => (s.started ? s.frames.length > 0 : s.frames.some((f) => !f.audio || !s.recVideo));
 function recStop(r, error, name = 'InvalidModificationError') {
   const s = Rec_(r);
   if (s.state === 'inactive') return;
@@ -227,7 +237,9 @@ class MediaRecorder extends EventTarget {
     // What is written: pictures when the type allows them, sound when it allows it (a type that names only
     // one of them leaves the other out).
     const k = s.kind, may = (c) => k.codecs === null || k.codecs.some((x) => x === c || x.startsWith(`${c}.`));
-    const vt = s.stream.getVideoTracks().find((t) => S(t).canvasEl), at = s.stream.getAudioTracks()[0];
+    const vt = s.stream.getVideoTracks().find((t) => S(t).canvasEl || S(t).info?.element), at = s.stream.getAudioTracks()[0];
+    // (A canvas says when it has a new picture; an element's picture, and the sound alone, are looked at 30 times a second.)
+    const byTime = vt === undefined || !S(vt).canvasEl;
     const recVideo = k.kind !== 'audio' && may('vp8') && vt !== undefined, recAudio = may('opus') && at !== undefined;
     if (s.mimeType !== '' && !k.unknown && !(k.kind !== 'audio' && may('vp8') && s.stream.getVideoTracks().length) && !recAudio) fail('NotSupportedError', `'${s.mimeType}' cannot hold the tracks of this stream`);
     const from = at ? S(at).info?.from : undefined;
@@ -244,7 +256,7 @@ class MediaRecorder extends EventTarget {
       if (now.length !== s.tracks.length || now.some((t, i) => t !== s.tracks[i])) { recStop(r, 'A track was added to the stream or taken from it'); return; }
       if (!s.stream.active) { recStop(r, null); return; }
       if (s.state === 'recording') recSnap(s); else recSound(s); // (sound heard while paused is let go)
-      (X.framesWanted ??= new Set()).add(took);
+      if (byTime) addTimer(took, 1000 / 30, false, []); else (X.framesWanted ??= new Set()).add(took);
     };
     addTimer(() => {
       if (s.round !== round) return;
@@ -256,6 +268,8 @@ class MediaRecorder extends EventTarget {
     const watch = () => { if (s.round !== round || s.state === 'inactive') return; const now = s.stream.getTracks(); if (!s.stream.active || now.length !== s.tracks.length || now.some((t, i) => t !== s.tracks[i])) { took(); return; } addTimer(watch, 100, false, []); };
     addTimer(watch, 100, false, []);
     if (slice > 0) { const tick = () => { if (s.round !== round || s.state === 'inactive') return; if (s.state === 'recording') recFlush(r); addTimer(tick, slice, false, []); }; addTimer(tick, slice, false, []); }
+    // `start(0)`: what is written goes out as it comes (looked at every 10 ms; nothing new, no event).
+    else if (timeslice !== undefined) { const tick = () => { if (s.round !== round || s.state === 'inactive') return; if (s.state === 'recording' && recHas(s)) recFlush(r); addTimer(tick, 10, false, []); }; addTimer(tick, 10, false, []); }
   }
   stop() { recStop(this, null); }
   pause() {

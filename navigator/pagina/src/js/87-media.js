@@ -328,9 +328,10 @@ function mediaReady(m) {
   if (m.autoplaying && m.paused && hAttr(s.id, 'autoplay') !== null && mayPlay(m)) { m.paused = false; tellOpen(s); mediaEvent(m, 'play'); playingNow(m); }
   mediaTurn(m);
 }
-/** A `MediaStream`: it has no end. Its sound track knows its element: who hears it hears the element (`capsAgain`). */
+/** A `MediaStream`: it has no end. Its tracks know their element: who hears the sound one hears the element (`capsAgain`);
+ * a MediaRecorder writes the picture one from the element's picture (94-voce.js `elementFilm`). */
 function captured(m, c, kind, tell) {
-  const t = soundKit().newTrack(kind === 'audio' ? { kind, label: '', element: m } : { kind, label: '' });
+  const t = soundKit().newTrack({ kind, label: '', element: m });
   S(c).tracks.add(t);
   if (tell) addTimer(() => c.dispatchEvent(new win.MediaStreamTrackEvent('addtrack', { track: t })), 0, false, []);
 }
