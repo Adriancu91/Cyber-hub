@@ -1770,3 +1770,18 @@ Nicio constatare de pierdere de date sau de oprire a unei nopți. Nimic din trec
 
 ### Primele, acum
 1. **RO79-1 (`ore-max 13`; centrul a pus 13)** · 2. RO55-1 (probabil) · 3. RO55-2 (probabil) · 4. RO77-2 · 5. RO79-3 · 6. RO81-1 · restul ca în trecerea 59; RO80-1 intrat (P6-730).
+
+## Trecerea 82 (2026-12-31 23:11–23:14) — `main` `1ab367a1..40ed9a93` (P6-732, P6-733)
+
+Doar citire de cod; nimic pe placă, nimic în QEMU. Partea de siguranță: neatinsă. Raportul nopții 1 nu e încă în hub (în `rezultate/2026-12-31-noaptea-1/` e doar lista pusă).
+
+- **P6-732 `0f2a4ac` = RO81-1 la literă (sigur, urmărit de două ori).** În `test_kronos_window` (sub `cfg(feature = "test-kronos-fereastra")`, `kernel/src/main.rs` r. 9716) perechea (auriu, text) se alege o dată, după `ui::server::light()`: deschisă `0x1060A0` / `0x203040`, închisă `0xF5B942` / `0xE6F1FF` — exact `highlight` / `text` din `user/src/tema.rs` LIGHT / DARK (r. 31–52), iar fereastra Kronos le ia tot de acolo (`kronos.rs` r. 1892–1893). Toate cele 7 locuri folosesc perechea; în funcție nu mai e nicio culoare scrisă de mână. Steagul nucleului vine din același fișier de setări ca tema ferestrei (`main.rs` r. 318–321 la pornire, `ui::set_theme` la schimbare). Singura schimbare de cod din interval; nimic pentru placă, disc, listă sau punct.
+- **P6-733 `40ed9a9` doar documente (sigur).** Răspunsul V80-1 se potrivește cu codul: `--faza-bucati` e primit doar ca ultim cuvânt imediat după `--ferestre-pachet` (`ciclu.rs` r. 435–443) și doar cu `--ferestre-pachet --start-pachet --rata-kronos --punct-513` (r. 1214–1216), altfel FORMA → REFUZAT. Deci faza pe bucăți cu loturi sintetice cere cod nou, cum spune sesiunea OS.
+
+Nicio constatare nouă. Nimic din trecerea asta nu atinge noaptea 1 sau `punct.ck` / copia 117.064.
+
+### Predicția 80
+1 DA · 2 DA · 3 DA · 4 DA · 5 DA · 6 DA → 6 / 6.
+
+### Primele, acum
+1. **RO79-1 (`ore-max 13`; centrul a pus 13)** · 2. RO55-1 (probabil) · 3. RO55-2 (probabil) · 4. RO77-2 · 5. RO79-3 · restul ca în trecerea 59; RO81-1 intrat (P6-732).
