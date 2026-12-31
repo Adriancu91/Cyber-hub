@@ -31,3 +31,12 @@
 
 **Resurse:** memorie libera aproximativ 126 GB, folosita aproximativ 1,5 GB. Reteaua merge (100 Mb/s). Temperatura nu apare in date.
 
+2026-12-31 15:00 tura 1
+**Acum ruleaza** lista automata, la pasul 6 din 9: un test pe placa video (pana la 196.607 pasi, puncte de control la fiecare 4.000). Jurnalul nu arata inca pasi facuti, viteza sau pierderi, deci testul e in lucru fara cifre.
+
+**Calculatorul** e pornit de aproximativ 6 minute si 23 de secunde. Memoria e aproape toata libera: 130.542 MiB liberi, aproximativ 200 MiB folositi. Temperatura nu apare in date.
+
+**Reteaua** merge: legatura e activa la 100 Mb/s si adresa a fost primita automat. Discurile si stick-ul sunt montate cu scriere permisa.
+
+**Abateri:** nu apare nicio eroare si niciun avertisment. Placa de retea a raportat la pornire ca un pas de initializare nu s-a confirmat, dar a pornit si functioneaza normal. Cititorul de carduri gol a fost sarit, iar asta nu e o eroare.
+
