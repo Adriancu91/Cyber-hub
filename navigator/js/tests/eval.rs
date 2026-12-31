@@ -864,3 +864,18 @@ fn class_and_literal_members_put_directly() {
         "7,constructor,a,b,c,g,d,e,f,h,i,j,k,q;length,name,prototype,s,t,u;function,undefined,undefined,true,false,true;undefined,function,function,,false,true;undefined,function,undefined,,false,true;again;now a getter;2;3;x,y,m;undefined,function,function,,true,true;undefined,function,function,,true,true;function,undefined,undefined,true,true,true;y;5;number,undefined,undefined,true,true,true;9"
     );
 }
+
+/// Array literals put their elements as own data properties, whatever the prototypes say (part 342), with holes and
+/// spreads between.
+#[test]
+fn array_literal_elements_ignore_prototype_setters() {
+    let src = r#"
+        Object.defineProperty(Array.prototype, '1', { set(v) { throw new Error('setter ' + v); }, configurable: true });
+        var a = [1, 2, , 4, ...'xy', ...[5, , 6]], b = [...a.slice(0, 2), 9];
+        var own = (x, i) => Object.prototype.hasOwnProperty.call(x, i);
+        print(a.length, own(a, 1), own(a, 2), a[1], a[4], own(a, 8), a.join(), b.join());
+        delete Array.prototype[1];
+        var f = Object.freeze([1]); print(f.length, [...f, 2].length);
+    "#;
+    assert_eq!(run(src), "9 true false 2 x true 1,2,,4,x,y,5,,6 1,2,9\n1 2");
+}

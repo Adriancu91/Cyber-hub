@@ -5658,9 +5658,11 @@ impl Vm {
                 let v = self.pop();
                 let a = self.peek(0);
                 if let Value::Obj(ao) = a {
-                    let len = self.array_len(ao);
-                    if !self.fast_set_elem(ao, len, &v)? {
-                        self.create_data(ao, PropKey::index(len as u32), v)?;
+                    if let Err(v) = self.push_literal(ao, v) {
+                        let len = self.array_len(ao);
+                        if !self.fast_set_elem(ao, len, &v)? {
+                            self.create_data(ao, PropKey::index(len as u32), v)?;
+                        }
                     }
                 }
             }
@@ -5680,10 +5682,12 @@ impl Vm {
                 let items = self.iterate_to_vec(&src)?;
                 if let Value::Obj(ao) = a {
                     for v in items {
-                        // As for `[a, b]` (`ArrayPush`): the fast way when the array is a plain one (part 341).
-                        let len = self.array_len(ao);
-                        if !self.fast_set_elem(ao, len, &v)? {
-                            self.create_data(ao, PropKey::index(len as u32), v)?;
+                        // As for `[a, b]` (`ArrayPush`): the fast ways when the array is a plain one (parts 341, 342).
+                        if let Err(v) = self.push_literal(ao, v) {
+                            let len = self.array_len(ao);
+                            if !self.fast_set_elem(ao, len, &v)? {
+                                self.create_data(ao, PropKey::index(len as u32), v)?;
+                            }
                         }
                     }
                 }
@@ -7086,6 +7090,36 @@ impl Vm {
             _ => Desc::data(f, true, false, true),
         };
         self.define_or_throw(*oo, k, d)
+    }
+
+    /// An element of an array literal at its end (part 342): CreateDataPropertyOrThrow (13.2.4.1), so no prototype
+    /// matters, put at once when all the elements so far are in the dense part (no holes, no index keys in the table),
+    /// the array is extensible and its `length` writable. Otherwise the value is given back, for the whole way.
+    fn push_literal(&mut self, o: ObjId, v: Value) -> Result<(), Value> {
+        let Vm { objects, k_length, .. } = self;
+        let Some(Some(obj)) = objects.get_mut(o.0 as usize) else { return Err(v) };
+        if !obj.extensible || obj.props.index_count() != 0 {
+            return Err(v);
+        }
+        let len = if obj.bare != 0 {
+            obj.alen as f64
+        } else {
+            match obj.props.get_at(0, k_length) {
+                Some(Prop { slot: Slot::Data(Value::Num(n)), writable: true, .. }) => *n,
+                _ => return Err(v),
+            }
+        };
+        let Kind::Array(e) = &mut obj.kind else { return Err(v) };
+        if e.len() as f64 != len || e.len() >= 1 << 26 {
+            return Err(v);
+        }
+        // The first element of an array without room: room for 8 at once (as `fast_set_elem`, part 323).
+        if e.capacity() == 0 {
+            e.reserve_exact(8);
+        }
+        e.push(v);
+        put_array_len(obj, k_length, len + 1.0);
+        Ok(())
     }
 
     /// CreateDataProperty (7.3.5) of an object literal's field, straight on an ordinary, extensible object (part 341):
