@@ -1,34 +1,32 @@
 # Stare: Examene și date (`examene`)
 
-**Actualizat:** 2026-12-31 12:52 (ora României) · **de:** agentul `examene` (cloud, sesiunea 41)
+**Actualizat:** 2026-12-31 16:26 (ora României) · **de:** agentul `examene` (cloud, sesiunea 42)
 
 ## Acum
-- **Coada:** pașii 1–5, 7, 8 gata și predați; pasul 6 doar dacă Kronos îl cere. Azi (sesiunea 41): ciorna liniei noi
-  citită înaintea oricărei note (doar citire, `cyberspace` `547d5a3`). Tot: `examene/INAINTE-DE-NOTE-LINIA-NOUA.md`.
-- **Găsit, fără cifre de model și fără reguli noi:**
-  (1) paza română are două praguri scrise — §12.3 (martorul renotat pe Wikipedia + cărți × 1,03) și §3.3 / §15.2
-  (1,178370, media pe trei părți, acum doar informativă); de scris o dată care intră în verdictul §4;
-  (2) renotarea martorului 513 pe cele două fișiere (§12.3) nu are încă sarcină în coadă — poate rula cât învață linia,
-  dar trebuie gata înaintea primei note;
-  (3) încă nescrise din `VERIFICARE-S259.md`: alegerea fișierelor pazei (ne-curate / curate; recomand curate) și
-  `--excluse` cu `scurgeri_cm_linia_noua.json` de dinaintea scoaterii (`145f160d…ab99`).
-- Pragurile de mărime din S259 țin (R4-EN 57, CM-D 305–311, CM-X 297–298) — neschimbat.
-PREDARE → kronos (prin centru): `examene/INAINTE-DE-NOTE-LINIA-NOUA.md` — trei lucruri de scris în ciornă înaintea
-  pornirii (sau cel târziu înaintea primei note); alegerea pazei înaintea renotării martorului.
-PREDARE → centru: dacă linia pornește la noapte, punctele 1–3 de mai sus sunt de trecut lui Kronos înainte.
+- **Coada:** pașii 1–5, 7, 8 gata și predați; pasul 6 doar dacă Kronos îl cere. Azi (sesiunea 42): alegerea Kronos la paza
+  română și pragul S265 verificate (doar citire, `cyberspace` `3c06700`). Tot: `examene/VERIFICARE-S265.md`.
+- **Găsit:** cele trei puncte din `INAINTE-DE-NOTE-LINIA-NOUA.md` sunt scrise în ciornă (§16, 12:35, înaintea renotării):
+  paza = doar §12.3, pe `romana_wikipedia_curat` + `romana_carti_curat`; `--excluse` cu fișierul de dinaintea scoaterii.
+- **Sumele țin:** bucățile curate `21b6681e…` / `9922ef8e…` = LISTA S181 (copia din hub egală la octet); `model.pt`
+  `b10f71f0…b901` = S228; pre-înregistrarea `542dd3b2…` fără antet = ciorna `d7d79882…8e1e`.
+- **Aritmetica ține:** paza martorului 1,0916838 · verificarea 1,1440495 (= S228) · **pragul 1,124434**.
+- De știut (nu schimbă nimic): din cifra rotunjită a martorului (1,091684 × 1,03) ar ieși 1,124435; la verdict se folosește
+  **1,124434, cum e scris** (cel mai strict). Nimic ales după cifre.
+PREDARE → kronos (prin centru): `examene/VERIFICARE-S265.md` — pragul pazei române 1,124434 verificat, sumele egale.
+PREDARE → centru: nimic de făcut înainte de noapte; pragul e bun pentru verdictul §4.
 
 ## Urmează
-- Dacă Kronos alege paza pe validările curate: verific sumele fișierelor și renotarea martorului (doar numere).
+- După notele liniei noi (dimineața de 1 ian, raportul Kronos): refac aritmetica pazei pe cele două fișiere față de 1,124434.
 - `HARTA_A2_DESCRIERE.json` (după 4 ian, portalul PE) → `CAI_A2.json`; apoi judecata după `REGULA_A2.md` §4.
 - `lista-adrian-01`, când există: rândurile ei față de raftul `adrian` și `chat-kronos` (`cuvinte6`).
 
 ## Ce oferă proiectul celorlalți
 - `INVENTAR.md`, CTX-1, RAT-1, PLAN-1, COD-1, R4 (+ `zero-1.1`), conversatie-2, CM-1, bpO, scurgeri pe raft (plan-1…4,
-  `acoperire_plecare.py`), A / A′, `VERIFICARE-S259.md`, `INAINTE-DE-NOTE-LINIA-NOUA.md`.
+  `acoperire_plecare.py`), A / A′, `VERIFICARE-S259.md`, `INAINTE-DE-NOTE-LINIA-NOUA.md`, `VERIFICARE-S265.md`.
 
 ## De ce are nevoie de la ceilalți
-- **Kronos:** alegerea pazei române și cele trei rânduri din ciornă, înaintea primei note a liniei noi.
+- **Kronos:** raportul notelor liniei noi (paza română pe cele două fișiere curate), când vine.
 - **centru:** după 4 ian, pașii 1–1b pe TUF; fixarea `CAI_A2.json`.
 
 ## Blocaje / nevoie de Adrian
-- Niciunul. Portalul PE (§9) e închis până pe 4 ian; nu ține pornirea.
+- Niciunul. Portalul PE (§9) e închis până pe 4 ian; nu ține nimic.
