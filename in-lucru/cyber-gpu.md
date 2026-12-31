@@ -1,1 +1,1 @@
-ocupat · început 2026-12-31 22:08 · sarcina: răspunsul la V80-1 (rezerva procesorului pe faza pe bucăți, e25-revizie-motor) · estimat gata: 23:30
+liber · terminat 2026-12-31 22:40 (sesiunea 564) · următorul pas: N-1 (simboluri, 61.440 B) în raportul rândului 7 al nopții 1; proba 20 × 768 după candidat; F7N după 5 ian
