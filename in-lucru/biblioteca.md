@@ -1,1 +1,1 @@
-liber · terminat 2026-12-31 00:56 · următorul pas: după Î91 rețetele Buletinul AȘM și SIFR; la Î88 tabelul pe domenii; Î89 Biblia 1914; manifestul WhatsApp fara-titlu
+ocupat · început 2026-12-31 04:36 · sarcina: rețeta Wikipedia RO pe domenii — V1 îndreptat după M-99 (ce fișier se numără) · estimat gata: 05:40
