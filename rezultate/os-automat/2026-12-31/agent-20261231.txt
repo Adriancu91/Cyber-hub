@@ -20,3 +20,14 @@
 **Retea:** conectata la 100 Mb/s (nu la 1 Gb/s), adresa primita normal.
 **Abateri:** nicio eroare si niciun avertisment. Placa de retea a raportat la pornire ca un pas de initializare (LAN_INIT_DONE) nu a venit, dar legatura functioneaza. Oprirea de urgenta e activa, cu limita de 1 ora.
 
+2026-12-31 13:36 tura 1
+**Acum:** lista automata ruleaza ultimul pas (5 din 5), antrenarea „punct-513”. Jurnalul nu arata inca pasi, viteza sau pierderi pentru ea. Calculatorul e pornit de aproximativ 12 minute.
+
+**Testul placii video:** toti cei 17 pasi au trecut, cu 32.456 scrieri. Rapoartele au fost salvate pe stick si trimise cu succes in hub.
+
+**Abateri:**
+- Sistemul a blocat 11 scrieri cerute in afara zonei permise, toate la pasul „i8e-golden”. Testul a trecut totusi.
+- Firul 11 a fost oprit fortat (cod -9). Jurnalul nu spune care program era.
+
+**Resurse:** memorie libera aproximativ 126 GB, folosita aproximativ 1,5 GB. Reteaua merge (100 Mb/s). Temperatura nu apare in date.
+
