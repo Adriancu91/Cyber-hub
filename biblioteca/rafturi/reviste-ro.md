@@ -120,3 +120,15 @@ un articol din 2015 doar „© Universitatea de Stat din Moldova” (`e25-surse-
 - **Delicat:** seria Sociale are drept (legi ale R. Moldova, care se schimbă: anul pe text), politică, jurnalism (punctele 3, 4);
   Educație: copii și elevi în cercetări (punctul 2: nume? — de urmărit la proba de 30).
 - **Ce propun: Î92** (`INTREBARI.md`). Nimic adus, nicio rețetă.
+
+## 8. RTSA și *Symbolon* (cele două „de întrebat” ale lui `e25-surse-ro`, licența doar pe DOAJ) — încercat 31 dec 2026, ~09:00 (tura a cincizeci și noua)
+- **Nu le-am putut citi azi.** Paginile proprii ale revistelor (`rtsa.ro`, `uartpress.ro`, cu `robots.txt`) n-au putut fi
+  deschise din sesiune (cererile au fost refuzate înainte să plece); fișa DOAJ a RTSA a dat eroare. Nu am încercat alte căi.
+  Regula: fără licența citită pe pagina revistei și fără `robots.txt` citit, **nu se ia nimic**; rămân „de întrebat”, nicio rețetă.
+- **Ce s-a putut citi** (doar fișa DOAJ a *Symbolon*, `doaj.org/toc/2344-4460`, copie de dată necunoscută): editura UArtPres,
+  **Universitatea de Arte din Târgu Mureș** (nu cea din București); CC BY; „autorul își păstrează drepturile”; articole în
+  maghiară, engleză, română, franceză (deci româna e doar o parte; la `e25-surse-ro`: 12 din 18 titluri românești în probă).
+  Licența DOAJ nu ajunge (aceeași regulă ca la Î91): trebuie văzută pe site și în PDF.
+- Mărimea, după `e25-surse-ro` (nerecitită): RTSA ~586 de articole românești până în 2021, *Symbolon* ~154 (SOCOTIT de ei).
+  Ambele sunt în afara domeniilor C-219 (administrație publică; arte, teatru), deci nu grăbesc ținta. Le reîncerc la o tură
+  care poate deschide paginile.
