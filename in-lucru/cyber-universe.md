@@ -1,1 +1,1 @@
-liber · terminat 2026-12-31 15:00 · următorul pas: centrul — `ore-max` 12 sau 13 și „da”-ul pornirii nopții 1; predarea telecomenzii T1-h; textul „ATENTIE … 12 x 768” din verifica-pachet după pornire; C-216 --mareste-20 (+ R73) după candidatul de 5 ian
+ocupat · început 2026-12-31 15:40 · sarcina: P6-728 predarea telecomenzii T1-h (T1h-mutare.diff) · estimat gata: 16:40
