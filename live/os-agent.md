@@ -1,13 +1,18 @@
 # Agentul de bord — starea live (Cyber Universe OS)
 
-**Actualizat:** 2026-12-31 19:43 (ceasul OS-ului) · tura 135 · fara abateri noi
+**Actualizat:** 2026-12-31 19:45 (ceasul OS-ului) · tura 136 · fara abateri noi
 
-## Rezumatul lui Claude (2026-12-31 19:34; urmatorul la abatere sau la ~10 min)
-**Ce ruleaza:** lista automata e la testul 6 din 9 (test pe placa video, planificat la 196.607 pasi). Raportul se scrie in /usb/auto/raport-20261231-1454.txt. Nu e nicio alta lucrare pornita.
-**Placa video:** 61,7 °C, nucleu la 1950 MHz si incarcat 98%, memoria video la 9501 MHz si incarcata 60%. Consuma 243 W din limita de 290 W, in modul de performanta maxima. Nu incetineste din cauza caldurii.
-**Calculatorul:** merge de 4 ore si 41 de minute. Foloseste 5,4 GB de memorie, iar 122 GB sunt liberi. Reteaua e conectata la 100 Mb/s.
-**Pasi, viteza, pierderi:** randurile noi nu le raporteaza, deci nu se vede inca cat a avansat testul 6.
-**Abateri:** nicio eroare si niciun avertisment. Notele „scriere fara recitire” sunt doar informative.
+## Rezumatul lui Claude (2026-12-31 19:45, acum)
+**Ce ruleaza:** lista automata e la pasul 7 din 9, un test al placii video planificat pe 196.607 pasi. Testul abia porneste: pasul de pregatire „canal de lucru” a reusit, dar nu exista inca cifre de pasi facuti, viteza sau pierderi. Calculatorul e pornit de aproximativ 4 ore si 51 de minute.
+
+**Placa video:** temperatura e 48,3–48,5 °C, iar controlul de temperatura spune ca testul poate continua. Nucleul merge la 1785 MHz si memoria la 9501 MHz. Consumul e de aproximativ 75 W, din limita de 290 W.
+
+**De observat:**
+- Incarcarea placii apare 0%. Testul inca nu lucreaza efectiv.
+- Cererea de viteza maxima a fost acceptata fara efect, pentru ca placa era deja la viteza maxima.
+- Placa a raportat o singura data un motiv de incetinire, dar nu de la caldura. La citirea urmatoare nu mai aparea.
+
+**Memoria si reteaua:** sunt folositi aproximativ 5,4 GB, iar liberi raman aproximativ 125 GB. Reteaua e conectata la 100 Mb/s. Nu apar erori sau avertismente.
 
 ## Abateri noi
 - niciuna
@@ -15,29 +20,25 @@
 ## Cifrele brute (la fiecare 2 min, fara Claude)
 ```
 $ uptime
-pornit de 17356.04 s
+pornit de 17480.34 s
 $ mem
-memorie: libera 125199 MiB, folosita 5676800 KiB (heap 3376149 / 5249524 KiB)
+memorie: libera 125199 MiB, folosita 5676800 KiB (heap 32168 / 5249524 KiB)
 $ lucrare stare
 lucrarile din /usb/lucrari:
   niciuna (fisele: <nume>.txt; vezi docs/LUCRARI.md)
 $ net
   I219-LM  MAC xx:xx:xx:xx:xx:xx
-  pachete trimise 14476, primite 27098
+  pachete trimise 17003, primite 29394
   legatura: da, 100 Mb/s, full duplex; PHY 015400a6 (BMSR 796d); bloc DMA 0x23b1000
-  registre: CTRL 00100240, STATUS 40080443, CTRL_EXT 815a1027, EXTCNF_CTRL 002c0089, PHY_CTRL 0004000c, FWSM 60000040, FEXTNVM 08430a02, FEXTNVM4 20000007, RCTL 04008002, TCTL 000400fa, RDBAL 023b1000, RDBAH 00000000, RDH 0000001a, RDT 00000019, TDH 0000000c, TDT 0000000c (pasii de pornire: log e1000)
+  registre: CTRL 00100240, STATUS 40080443, CTRL_EXT 815a1027, EXTCNF_CTRL 002c0089, PHY_CTRL 0004000c, FWSM 60000040, FEXTNVM 08430a02, FEXTNVM4 20000007, RCTL 04008002, TCTL 000400fa, RDBAL 023b1000, RDBAH 00000000, RDH 00000012, RDT 00000011, TDH 0000000b, TDT 0000000b (pasii de pornire: log e1000)
   IPv4 x.x.x.x  masca x.x.x.x  ruta x.x.x.x  DNS x.x.x.x
 $ lista automata
-in lucru (/usb/auto/raport-20261231-1454.txt); ultimul rand pornit: [6/9] test-placa --baza --pas-q8-adunare-2 --viteza-513 --lot-513 6 --pasi-513 196607 --punct-513 4000 --rata-kronos --start-pachet --adunare-loturi-4 --ferestre-pachet --faza-bucati --zone-comune --greutati-o-data --fara-zone-moarte --p-impaturit --garda-scara --garda-creste 250
+in lucru (/usb/auto/raport-20261231-1454.txt); ultimul rand pornit: [7/9] test-placa --baza --pas-q8-adunare-2 --viteza-513 --lot-513 6 --pasi-513 196607 --punct-513 4000 --rata-kronos --start-pachet --adunare-loturi-4 --ferestre-pachet --faza-bucati --zone-comune --greutati-o-data --fara-zone-moarte --p-impaturit --garda-scara --garda-creste 250
 ```
 
 ## Ultimele randuri importante din jurnal
 ```
-[17342.320] INFO  gpu: jurnal: bar0 w 0xbb0090: 0x00000000 <- 0x00000001 => 0x00000000
-[17342.320] INFO  gpu: jurnal: nota: C-55 gpu lant: fereastra cu Adrian (P6-42)
-[17342.320] INFO  gpu: jurnal: bar0 w 0x001700: 0x0001fff0 <- 0x00001b33 => 0x00001b33
-[17342.320] INFO  gpu: jurnal: bar0 w 0x001700: 0x00001b33 <- 0x0000101f => 0x0000101f
-[17342.320] INFO  gpu: jurnal: bar0 w 0x001700: 0x0000101f <- 0x0001fff0 => 0x0001fff0
+[17487.540] INFO  gpu: jurnal: pas i9-canal-lucru: ok
 ```
 
 ## Puntea Claude (ultimele randuri din /disk/raport/punte.txt, fara continut)
