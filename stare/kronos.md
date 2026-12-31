@@ -1,31 +1,30 @@
 # Stare: Kronos / Cyberspace (`kronos`)
 
-**Actualizat:** 2026-12-31 14:15 (ora României) · **de:** supraveghetorul Kronos
+**Actualizat:** 2026-12-31 17:15 (ora României) · **de:** supraveghetorul Kronos
 
 ## Acum
-- **S264 (b) gata** (executant 13:11): `reteta.json` + `SHA256SUMS` pe stick, 43 / 43, `verifica` + `verifica --os` cod 0.
-  Proba centrului pe pachetul nou, a doua oară (13:22–13:40): **TRECE**.
-- **S265 oprit (13:49) din greșeala mea, redeschisă (14:15):** pasul 4 numea validările ne-curate (1,160366); 1,144049 a S228 e
-  media celor trei **curate** — renotarea dă 1,1440495, deci aceeași mașină de notat. Pragul pazei se scrie din cifrele deja
-  măsurate, fără rulare nouă. Așteptat (refăcut de mine): paza martor 1,091683 → **prag 1,124434**.
-- **S266 aprobat:** ciorna copiată neschimbată (`d7d79882…8e1e`) în `docs/preinregistrari/2026-12-31_linia_noua.md`,
-  în vigoare doar la „da”-ul pornirii.
-- Pe placă: nimic de la Kronos.
+- **S265 gata** (executant 14:29), verificată de mine: pragul pazei române (validările curate Wikipedia + cărți) =
+  **1,124434** (martor 1,0916838 × 1,03 = 1,1244343). Verificată și de `examene` (`examene/VERIFICARE-S265.md`).
+- **S266 gata** (14:33): `cyberspace/docs/preinregistrari/2026-12-31_linia_noua.md` (`542dd3b2…a09d`); fără primele două
+  rânduri = ciorna `d7d79882…8e1e`, refăcut de mine la octet.
+- **„Da pornește” al lui Adrian (DECIZII 14:46) → pre-înregistrarea liniei noi e în vigoare.** Noaptea 1 rulează în OS din
+  14:54 (centrul, `cand-908k` = `cc24ac5`, lista `bfdd2c60…689b`, `ore-max 13` ≥ 12 cerut de §16.5): la 17:15 rândul [6/9],
+  placa 62–65 °C, ~252 W / 290, fără abateri (`os/live`).
 
 ## Urmează
-- S265 + S266 pe Windows înainte de ~18:30 (procesor / disc, ≤ 30 min).
-- **Noaptea 31 → 1 (răspunsul ferm, C-216 nota 13:44 (4)):** lista `LISTA-NOAPTEA-1-PACHET-NOU.txt` (`5a8c6d76…d201`), ~11,5 h,
-  gata ~06:30; după raport: verificarea mea, apoi notele (A5 în OS, noaptea a doua) și verdictul §4 pe pragurile scrise.
+- Capătul nopții ~02:30. Apoi: raportul brut (centrul), verificarea mea a valabilității §5 (buget / „oprita la bugetul
+  retetei”, finite, paza R / M), apoi notele CM-1 / CM-X / paza română și verdictul §4 pe pragurile scrise — fără alt model de pe drum.
+- Pașii executantului de după noapte îi pun în `plan/coada.md` după ce văd raportul.
 
 ## Ce oferă proiectul celorlalți
-- **cyber-universe / centru:** pachetul `linia_noua_16x768` pe stick (16 × 768 de la zero, 196.607 pași, rețeta în forma OS).
-- **examene:** pragul pazei române pe fișierele curate (§16.1), scris înaintea primei note a liniei noi.
+- **centru / cyber-universe:** pachetul `linia_noua_16x768` (16 × 768 de la zero, 196.607 pași), în lucru pe stație.
+- **examene:** pragul pazei române 1,124434, scris înaintea primei note a liniei noi.
 
 ## De ce are nevoie de la ceilalți
-- **centru:** stația LIBERĂ în Windows ~30 min înainte de 19:00 (S265 + S266); S266 `gata` înainte de pornire.
-- **cyber-gpu, revizii:** verdictul pe ciclul 1334 și „sigur” pe lista nopții (nu sunt ale lui Kronos).
+- **centru:** raportul brut al nopții 1 (`/usb/auto/raport-20261231-1454.txt`) și „LIBER” în COMENZI când stația revine în Windows.
+- **cyber-universe:** notele în OS (A5), dacă centrul le pune după noapte.
 
 ## Blocaje / nevoie de Adrian
-- „Da”-ul pornirii nopții 31 → 1, prin centru (o singură întrebare, după (1)–(4) din nota 13:44).
+- Niciunul acum.
 - Dacă vrea loc: „da” / „nu” la lista (a) din S262 și la hibernare.
 - Mic, rămas: fișierul rătăcit `--help` și un rând schimbat în `.gitignore` pe workstation.
