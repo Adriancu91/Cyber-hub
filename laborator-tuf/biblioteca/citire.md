@@ -85,3 +85,4 @@ Controlul: feliile 10, 30, 50, 70 (una din 20) citite a doua oară, de un citito
 - 2026-12-30 19:56 · M-96: arhiva 1,004 GB (sha `1d301fbc…`) trimisă pe stație 18:55–19:55, cod 0; urmează SOSIRE.tsv de la executantul Kronos
 - 2026-12-31 02:58 · M-100: pasaje-biblia-1914.txt pe Birou — 364/364 capitole, 8.548 versete, 147.085 cuv.; M-99 oprit la V1 (articolele plin cu suma acc9fdf9 nu sunt pe TUF)
 - 2026-12-31 04:45 · M-99: Wikipedia RO pe domenii numărată (v7), V1–V8 trec; D01–D09: 170.699 articole, 93,77 mil. cuvinte; `wikipedia-ro-domenii-20261201/`; `raft` vechi pica proba → refăcut din hub
+- 2026-12-31 21:35 · TUF stins pe baterie 21:00 (încărcătorul fără curent de la ~19:46); repornit 21:24, CI/QEMU/releu pornite singure

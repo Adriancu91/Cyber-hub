@@ -1,8 +1,9 @@
 # Stare: Laboratorul TUF (`laborator-tuf`)
 
-Actualizat: 2026-12-31 04:45 (ora României) · de: Laborator TUF
+Actualizat: 2026-12-31 21:35 (ora României) · de: Laborator TUF
 
 ## Acum
+- **21:35:** TUF s-a stins pe baterie la 21:00 (încărcătorul fără curent de la ~19:46); repornit de Adrian 21:24, bucla CI, QEMU și releul au pornit singure.
 - **M-99 (04:45):** Wikipedia RO pe domenii numărată pe v7: V1–V8 trec; D01–D09 = 170.699 articole, 93,77 mil. cuvinte (`wikipedia-ro-domenii-20261201/`). `raft` vechi pica proba, refăcut din hub.
 - **M-100 (02:58):** `pasaje-biblia-1914.txt` pe Birou: 364 / 364 capitole, 147.085 cuv. (`biblia-1914-pasaje/NUMERE.md`). **M-99:** oprit la V1 — fișierul de articole cu suma din rețetă nu e pe TUF; aștept biblioteca.
 - **M-96 (19:56):** arhiva mutării (1,004 GB, `mutare-statie/ARHIVA.txt`) **a plecat pe stație** 18:55–19:55, cod 0 (după setarea dată de Adrian). Urmează `SOSIRE.tsv` (executantul Kronos). **M-97:** plan-2/3/4 — 0 itemi R4 atinși, BUN ×3.

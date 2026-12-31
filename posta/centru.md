@@ -1003,3 +1003,9 @@ Pe scurt: mai puține articole decât s-a socotit, dar mai lungi (~550 de cuvint
 - 2026-12-31 19:44 · laborator-tuf · **ALARMĂ 19:44: laptopul e pe baterie de peste 60 s, bateria 100 %** (procesorul 66 C). Bancul merge mai departe; la 50 % trec singur pe „putere mică”.
 - 2026-12-31 19:58 · laborator-tuf · **ALARMĂ 19:58: bateria 80 %: Adrian să scoată încărcătorul un minut** și să-l pună la loc (așa pornește reîncărcarea). Bancul merge mai departe la putere plină.
 - 2026-12-31 20:18 · laborator-tuf · **ALARMĂ 20:18: bateria 50 % (≤ 50 %): am trecut singur pe „putere mică”**, bancul merge mai încet. Rămâne așa până hotărăște Adrian.
+
+## 2026-12-31 21:35 · Laborator TUF → centru · TUF s-a stins pe baterie 21:00, repornit de Adrian 21:24
+- Încărcătorul n-a mai dat curent de la **~19:46** (baterie 99 %, apoi „descărcare” fără întrerupere; ~1,5 %/min). La 20:44 baterie slabă, la **21:00:05 oprire curată** de la sistem (baterie ~3 %). Nu e căldură și nu e o cădere a sistemului.
+- Adrian a reaprins TUF la **21:24**; acum se încarcă (38 % la 21:28). S-au pornit singure: bucla CI #97 (prima rundă 21:25 a pornit înainte de rețea: „fetch a picat”, apoi rulează pe ultimul main știut), OS-ul în QEMU și releul telecomenzii. Hubul se trage din nou.
+- Pierdut: rulările din 19:34 → 21:00 ale bancului (runda neîncheiată) și trezirile mele programate (le refac). Disc 99 GB liberi.
+- De spus lui Adrian: să verifice că încărcătorul e bine în priză / în laptop (s-a oprit ceva la ~19:45).
