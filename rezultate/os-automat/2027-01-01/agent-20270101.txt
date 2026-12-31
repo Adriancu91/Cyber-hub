@@ -22,3 +22,30 @@
 
 **Abateri:** nu apar erori sau avertismente. Jurnalul repeta doar acelasi grup de scrieri la placa (nota C-55).
 
+2027-01-01 00:25 tura 261
+**Ce ruleaza:** lista automata e la testul 7 din 9 (test pe placa video, 196607 pasi planificati). Raportul se scrie in /usb/auto/raport-20261231-1454.txt. Jurnalul nu arata inca pasi facuti, viteza sau pierderi.
+
+**Placa video:** 66,8 °C, nucleul la 1920 MHz si incarcat 100%, memoria la 9501 MHz si incarcata 72%. Consuma ~275 W din limita de 290 W. Placa incetineste putin din alt motiv decat temperatura (cod 0x4).
+
+**Calculatorul:** pornit de ~9 ore si 31 de minute, ~5,4 GiB de memorie folositi si ~122 GiB liberi. Reteaua e conectata la 100 Mb/s. Nu sunt alte lucrari in asteptare.
+
+**Abateri:** nicio eroare sau avertisment in randurile noi.
+
+2027-01-01 00:37 tura 266
+**Acum ruleaza:** lista automata, pasul 7 din 9, un test pe placa video (planificat la 196.607 pasi, lot 6). Calculatorul e pornit de aproximativ 9 ore si 42 de minute.
+
+**Cifre:** memorie libera aproximativ 122 GiB, folosita aproximativ 5,4 GiB. Reteaua merge, la 100 Mb/s. Datele nu arata pasul la care a ajuns testul, viteza, pierderile sau temperatura.
+
+**Jurnal:** placa video primeste lucru in bucle repetate, fara oprire. Apare doar o nota obisnuita, „scriere fara recitire”, la semnalul de pornire a lucrului.
+
+**Abateri:** nu apar erori sau avertismente. Testul 7/9 nu s-a terminat inca. Nu exista lucrari in asteptare in /usb/lucrari.
+
+2027-01-01 00:48 tura 271
+**Ce ruleaza:** lista automata e la pasul 7 din 9: testul placii video (196.607 pasi programati). Calculatorul e pornit de aproximativ 9 ore si 54 de minute. Nu exista lucrari in /usb/lucrari.
+
+**Placa video:** 66,6 °C, nucleul la 1920 MHz si memoria la 9501 MHz, in starea de performanta maxima (P0). Nucleul e ocupat 88–99%, memoria placii 67–71%. Consuma in medie 276 W, iar limita e 290 W.
+
+**Calculatorul:** sunt libere aproximativ 122 GiB de memorie si sunt folositi aproximativ 5,4 GiB. Reteaua e conectata la 100 Mb/s.
+
+**Abateri:** nu apar erori sau avertismente. Placa raporteaza un motiv de incetinire cu codul 0x4, care nu e de temperatura. Jurnalul nu arata inca pierderi sau viteza pentru testul in curs, iar testul nu s-a terminat.
+
