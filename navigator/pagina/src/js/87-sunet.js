@@ -575,7 +575,8 @@ idl(MediaElementAudioSourceNode);
 
 class MediaStreamTrack extends EventTarget {
   constructor() { if (makingTrack === null) illegal(); super(); Object.assign(S(this), makingTrack); makingTrack = null; }
-  get kind() { return T_(this).kind; } get id() { return T_(this).uuid; } get label() { return T_(this).label; } get muted() { T_(this); return false; } get readyState() { return T_(this).state; }
+  // (A track captured from a film of another site gives nothing of it: muted, part 338.)
+  get kind() { return T_(this).kind; } get id() { return T_(this).uuid; } get label() { return T_(this).label; } get muted() { return !!T_(this).info?.element?.foreign; } get readyState() { return T_(this).state; }
   get enabled() { return T_(this).enabled; } set enabled(v) { T_(this).enabled = !!v; if (X.capEars?.size) X.capsAgain(); }
   clone() { const s = T_(this); return newTrack({ ...s.info, state: s.state }); }
   stop() { T_(this).state = 'ended'; if (X.capEars?.size) X.capsAgain(); }
@@ -655,6 +656,7 @@ function elementStream(m, gain) {
   const o = m.s.heardBy, s = o ? S(o) : null;
   if (!s) return;
   const c = s.ctx;
+  if (s.capEar) { X.capForget(s.capEar); s.capEar = null; }
   if (s.sendKey) {
     const { c: fc, from } = s.sendFrom;
     if (fc.sends?.delete(s.sendKey) && fc.state !== 'closed') hSound(fc.cid, 'send', from, s.sendKey, false);
@@ -662,6 +664,8 @@ function elementStream(m, gain) {
     s.sendKey = 0; s.sendFrom = null;
   }
   const v = m.source, l = v !== null && S(v).stream ? [...S(v).tracks].filter((x) => S(x).kind === 'audio').sort((a, b) => (S(a).uuid < S(b).uuid ? -1 : 1)) : [];
+  // (A stream captured from another element: heard as that element's captured sound, with this element's volume; part 338.)
+  if (l.length && !S(l[0]).info?.from && S(l[0]).info?.element) { if (c.state !== 'closed') s.capEar = X.capHeard(c, s.n, l[0], gain); return; }
   const from = l.length ? S(l[0]).info?.from : null;
   if (!from?.c || from.c.state === 'closed' || c.state === 'closed') return;
   const key = ++sendKeys;

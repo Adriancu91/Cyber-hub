@@ -358,3 +358,8 @@ fn captured_tracks_follow_the_element() {
 fn recording_the_sound_captured_from_an_element() {
     assert_eq!(run(include_str!("media/inregistrare-captura.html")), ["ok 3"]);
 }
+
+#[test]
+fn what_is_captured_heard_through_another_element() {
+    assert_eq!(run(include_str!("media/captura-auzita.html")), ["ok 3"]);
+}

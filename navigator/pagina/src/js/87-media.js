@@ -363,11 +363,14 @@ function captureEnd(m) {
 // element while it plays, whole: the element's `volume` and `muted` do not count ("muting the audio on a media element does
 // not cause the capture to produce silence"); paused, or the track stopped or off, it is silence.
 
-/** Those who hear a captured sound track: { c, n, track, send }. */
+/** Those who hear a captured sound track: { c, n, track, send, gain }; `gain()` = how loud now (1 = whole), for a
+ * MediaElementAudioSourceNode whose element plays the captured stream (part 338). */
 const capEars = new Set();
 let capRoots = new Set();
 X.capEars = capEars;
-X.capHeard = (c, n, track) => { capEars.add({ c, n, track, send: null }); capsAgain(); };
+X.capHeard = (c, n, track, gain = null) => { const e = { c, n, track, send: null, gain }; capEars.add(e); capsAgain(); return e; };
+/** A listener hears no more. */
+X.capForget = (e) => { if (!capEars.delete(e)) return; if (e.send) soundKit().closeSend(e.send, e.c, e.n); capsAgain(); };
 const byUuid = (a, b) => (S(a).uuid < S(b).uuid ? -1 : 1);
 /** Where the sound of captured track `t` comes from: an element that plays a file (`root`) or a node of a context (`from`,
  * when the element plays a MediaStream, also one captured from another element); `on` = whether it comes now (each element on
@@ -395,8 +398,8 @@ function capsAgain() {
   for (const e of capEars) {
     const src = e.c.state === 'closed' ? null : capSource(e.track), from = src?.from ?? null;
     if (e.send && e.from !== from) { k.closeSend(e.send, e.c, e.n); e.send = null; e.from = null; }
-    if (from && !e.send) { e.from = from; e.send = k.openSend(e.c, e.n, from, e.track, () => (capSource(e.track)?.on ? 1 : 0)); }
-    if (src?.root) { const l = roots.get(src.root) ?? []; roots.set(src.root, l); if (src.on) l.push(e.c.cid, e.n); }
+    if (from && !e.send) { e.from = from; e.send = k.openSend(e.c, e.n, from, e.track, () => (capSource(e.track)?.on ? (e.gain ? e.gain() : 1) : 0)); }
+    if (src?.root) { const l = roots.get(src.root) ?? [], g = e.gain ? e.gain() : 1; roots.set(src.root, l); if (src.on && g > 0) l.push(e.c.cid, e.n, g); }
   }
   for (const m of capRoots) if (!roots.has(m)) hMedia('caps', m.s.id);
   capRoots = new Set(roots.keys());

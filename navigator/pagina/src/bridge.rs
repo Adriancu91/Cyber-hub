@@ -198,9 +198,9 @@ pub struct Bridge<P: Pagina> {
     ears: BTreeMap<Node, (u32, u32, bool)>,
     /// The sound of a heard element that the page engine plays, decoded for the node.
     twins: BTreeMap<Node, crate::filme::Film>,
-    /// Who hears the sound captured from an element now (`captureStream()`, part 334): (context, node), by element. The
-    /// prelude tells the whole list each time it changes (87-media.js `capsAgain`).
-    caps: BTreeMap<Node, Vec<(u32, u32)>>,
+    /// Who hears the sound captured from an element now (`captureStream()`, part 334): (context, node, how loud), by element.
+    /// The prelude tells the whole list each time it changes (87-media.js `capsAgain`).
+    caps: BTreeMap<Node, Vec<(u32, u32, f32)>>,
     /// What the recorders that write the sound captured from an element have not taken yet (part 337): by element, then by
     /// recorder, (its rate, the left and the right channel).
     cap_taps: BTreeMap<Node, BTreeMap<u32, (f64, [Vec<f32>; 2])>>,
@@ -877,7 +877,7 @@ impl<P: Pagina + 'static> Bridge<P> {
                     // (Heard by a node: the sound goes there, at the rate of its context, and not to the speakers.)
                     (Some((c, _, _)), _) => contexts.get(&c).map(|x| x.rate),
                     (None, _) if speakers => Some(self.page.sound_rate()),
-                    (None, Some(&(c, _))) => contexts.get(&c).map(|x| x.rate),
+                    (None, Some(&(c, _, _))) => contexts.get(&c).map(|x| x.rate),
                     (None, None) if taps => Some(48_000.0),
                     (None, None) => None,
                 };
@@ -912,12 +912,17 @@ impl<P: Pagina + 'static> Bridge<P> {
                     }
                     self.page.play_sound(OWN_SOUND | el, rate, heard);
                 }
-                for (c, n) in caps {
+                for (c, n, g) in caps {
                     if let Some(x) = self.sounds.contexts.get_mut(&c) {
                         if jumped {
                             x.feed(n, rate, None);
                         }
-                        x.feed(n, rate, Some(&ch));
+                        if g == 1.0 {
+                            x.feed(n, rate, Some(&ch));
+                        } else {
+                            let quieter: Vec<Vec<f32>> = ch.iter().map(|c| c.iter().map(|v| v * g).collect()).collect();
+                            x.feed(n, rate, Some(&quieter));
+                        }
                     }
                 }
                 for (r, [l, rt]) in self.cap_taps.get_mut(&el).into_iter().flat_map(|t| t.values_mut()) {
@@ -952,12 +957,12 @@ impl<P: Pagina + 'static> Bridge<P> {
                 }
                 V::List(alloc::vec![V::Number(*r), float_bytes(&core::mem::take(l)), float_bytes(&core::mem::take(rt))])
             }
-            // Who hears what is captured from [1] now, as (context, node) pairs after it; those left out hear silence at once.
+            // Who hears what is captured from [1] now, as (context, node, how loud) after it; those left out hear silence at once.
             "caps" => {
                 let Some(el) = node(a, 1) else { return V::Null };
-                let new: Vec<(u32, u32)> = (2..a.len().saturating_sub(1)).step_by(2).map(|i| (num(a, i) as u32, num(a, i + 1) as u32)).collect();
+                let new: Vec<(u32, u32, f32)> = (2..a.len().saturating_sub(2)).step_by(3).map(|i| (num(a, i) as u32, num(a, i + 1) as u32, num(a, i + 2).clamp(0.0, 1.0) as f32)).collect();
                 let old = if new.is_empty() { self.caps.remove(&el) } else { self.caps.insert(el, new.clone()) }.unwrap_or_default();
-                for (c, n) in old.into_iter().filter(|p| !new.contains(p)) {
+                for (c, n, _) in old.into_iter().filter(|p| !new.iter().any(|q| (q.0, q.1) == (p.0, p.1))) {
                     if let Some(x) = self.sounds.contexts.get_mut(&c) {
                         let r = x.rate;
                         x.feed(n, r, None);
@@ -1206,7 +1211,7 @@ impl<P: Pagina + 'static> Bridge<P> {
                             // (At the end what was given still plays out; a pause or a jump stops it.)
                             let ended = !now.playing && now.at >= f.duration - 1e-6;
                             if jumped && !ended {
-                                for &(c, n) in self.caps.get(&el).map_or(&[][..], Vec::as_slice) {
+                                for &(c, n, _) in self.caps.get(&el).map_or(&[][..], Vec::as_slice) {
                                     if let Some(x) = self.sounds.contexts.get_mut(&c) {
                                         let r = x.rate;
                                         x.feed(n, r, None);
@@ -1247,7 +1252,7 @@ impl<P: Pagina + 'static> Bridge<P> {
         }
         self.twins.remove(&el);
         let ear = self.ears.get(&el).map(|&(c, n, _)| (c, n));
-        for &(c, n) in ear.iter().chain(self.caps.get(&el).map_or(&[][..], Vec::as_slice)) {
+        for (c, n) in ear.into_iter().chain(self.caps.get(&el).into_iter().flatten().map(|&(c, n, _)| (c, n))) {
             if let Some(x) = self.sounds.contexts.get_mut(&c) {
                 let r = x.rate;
                 x.feed(n, r, None);
