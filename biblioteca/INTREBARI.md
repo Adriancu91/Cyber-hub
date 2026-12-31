@@ -1208,3 +1208,17 @@ aici licența stă pe fiecare articol, de la publicare, în depozitul unde l-a p
    (c) totul deoparte, ca acum. **Recomand (a)**: 653 de articole (MĂSURAT), ~3–4,5 mil. de cuvinte (SOCOTIT), limpede pe articol.
 2. Dacă (a): rețeta ar lua lista din Zenodo doar pe căile lăsate de `robots.txt` (de recitit atunci; am greșit o dată cu `/api`,
    §7) și PDF-urile de pe site-ul revistei; proba de 30 cu `DELICAT` (drept, politică, elevi) și anul pe fiecare text.
+
+## Î93 (aprobare, punctele 1 și 2) — *Symbolon* (Universitatea de Arte din Târgu Mureș): licența dată de autor, din declarația din dec 2020 (catalog 9.21)
+Fișa: `rafturi/reviste-ro.md` §8b (citit 31 dec, 12:36–13:05). Licența e scrisă pe site (CC BY 4.0, drepturile la autori) și pe
+pagina articolului (4 din 5), niciodată în PDF (0 / 5). Nou față de celelalte reviste: **declarația pe care o semnează autorul**
+(PDF făcut 18 dec 2020) spune limpede că el autorizează publicarea „conform licenței … CC BY”. Pentru articolele mai vechi nu
+știm ce au semnat autorii; DOAJ o are abia din ian 2023 (după tăietura noastră); paginile vechi au fost urcate pe site în 2020.
+1. Variante: (a) doar articolele românești din **numerele 2021–2022** (trimise după declarația din dec 2020; cu DOI și cu
+   licența pe pagina articolului) — ~21 de articole, ~85.000 de cuvinte (SOCOTIT); (b) românești **2015–2022**, după licența pusă
+   de site pe pagina articolului (~85 de articole, ~0,35 mil. de cuvinte, SOCOTIT); (c) doar catalogată, deoparte.
+   **Recomand (a)** (licența vine de la autor), cu prioritate mică: arte, teatru, muzică — în afara domeniilor C-219.
+2. Dacă (a): limba citită din text, nu din titlu (titlul poate fi în altă limbă); e-mailul și afilierea autorului scoase prin
+   program din text (numele autorului rămâne în manifest, cum cere CC BY); raft separat „arte (articole)”, cu anul; proba de 30.
+**RTSA** (*Revista Transilvană de Științe Administrative*): licența doar în DOAJ, pe site „© AMP”, 0 / 3 în PDF → trecută în
+`NU-SE-POATE.md` după regula deja dată (Î91, 19:26 p. 4); nu e întrebare.

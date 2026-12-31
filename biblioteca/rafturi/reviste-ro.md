@@ -121,14 +121,44 @@ un articol din 2015 doar „© Universitatea de Stat din Moldova” (`e25-surse-
   Educație: copii și elevi în cercetări (punctul 2: nume? — de urmărit la proba de 30).
 - **Ce propun: Î92** (`INTREBARI.md`). Nimic adus, nicio rețetă.
 
-## 8. RTSA și *Symbolon* (cele două „de întrebat” ale lui `e25-surse-ro`, licența doar pe DOAJ) — încercat 31 dec 2026, ~09:00 (tura a cincizeci și noua)
-- **Nu le-am putut citi azi.** Paginile proprii ale revistelor (`rtsa.ro`, `uartpress.ro`, cu `robots.txt`) n-au putut fi
-  deschise din sesiune (cererile au fost refuzate înainte să plece); fișa DOAJ a RTSA a dat eroare. Nu am încercat alte căi.
-  Regula: fără licența citită pe pagina revistei și fără `robots.txt` citit, **nu se ia nimic**; rămân „de întrebat”, nicio rețetă.
-- **Ce s-a putut citi** (doar fișa DOAJ a *Symbolon*, `doaj.org/toc/2344-4460`, copie de dată necunoscută): editura UArtPres,
-  **Universitatea de Arte din Târgu Mureș** (nu cea din București); CC BY; „autorul își păstrează drepturile”; articole în
-  maghiară, engleză, română, franceză (deci româna e doar o parte; la `e25-surse-ro`: 12 din 18 titluri românești în probă).
-  Licența DOAJ nu ajunge (aceeași regulă ca la Î91): trebuie văzută pe site și în PDF.
-- Mărimea, după `e25-surse-ro` (nerecitită): RTSA ~586 de articole românești până în 2021, *Symbolon* ~154 (SOCOTIT de ei).
-  Ambele sunt în afara domeniilor C-219 (administrație publică; arte, teatru), deci nu grăbesc ținta. Le reîncerc la o tură
-  care poate deschide paginile.
+## 8. RTSA și *Symbolon* (cele două „de întrebat” ale lui `e25-surse-ro`, licența doar pe DOAJ) — citite 31 dec 2026, 12:36–13:05 (tura a șaizecea)
+La tura de la 09:00 paginile nu s-au putut deschide; acum s-au deschis din terminal, la fel ca la §1 (câte o pagină la 2 s).
+Fișele DOAJ prin `doaj.org/api/search/journals/issn:…` (`robots.txt` al DOAJ lasă `/api`, oprește doar `/search`, conturile,
+`/admin` ș.a.; „ai-train=yes”). Nimic adus în hub; PDF-urile de probă au stat doar în sesiune.
+
+### 8a. *Revista Transilvană de Științe Administrative* (RTSA, `rtsa.ro/rtsa/`, UBB Cluj) → **nu se ia**
+- **`robots.txt`:** nu există (pagina „404” a site-ului, care spune că site-ul a fost mutat). Deci nimic oprit de el.
+- **DOAJ** (înregistrare din 3 nov 2010, adusă la zi 17 sep 2026): CC BY 4.0, `author_retains: true`, „oa_start 1998”, doar
+  română, `license_display: No` (adică articolele nu poartă licența). Trimite pentru licență la **prima pagină a revistei**,
+  iar pentru drepturi la `pages/view/pentruautori`.
+- **Pe site nu scrie nicăieri o licență:** prima pagină duce la arhivă (54 de numere, 2002–2026); „Despre revistă” are doar
+  politica de acces deschis („immediate open access to its content”), fără licență; „Înregistrare manuscrise” — fără drepturi
+  sau licență; pagina `pentruautori` dă 404; **subsolul tuturor paginilor: „© AMP”**. Pagina unui articol din 2021: fără licență.
+- **PDF-uri citite: 3** (2016, 2021, 2022; 5.706–9.671 de cuvinte, română): licență în **0 din 3**. Au în antet telefonul și
+  e-mailul autorului (date personale, punctul 2).
+- **Ce iese:** licența stă doar în DOAJ, pe site e „© AMP” → la fel ca regula de la Î91 (DOAJ nu ajunge) și ca 19:26 (4)
+  („anul de la care revista scrie licența”: revista nu o scrie deloc) → **`NU-SE-POATE.md`**. Se poate reciti dacă revista
+  își pune licența pe site. Nu cere întrebare: e regula deja dată.
+
+### 8b. *Symbolon* (`uartpress.ro/journals/index.php/symbolon/`, UArtPress, Universitatea de Arte din Târgu Mureș) → **Î93**
+- **`robots.txt`:** nu există (404 al serverului). DOAJ: în DOAJ abia din **19 ian 2023**; CC BY 4.0; `author_retains: true`;
+  „oa_start 2001”; limbile RO, EN, HU, FR; `license_display: No`.
+- **Pe site licența e scrisă:** pagina „Open Access Policy, Copyright…”: „Except otherwise noted, the content of the journal
+  uses a Creative Commons 4.0 CC BY license”; „Copyright of articles belongs to the authors.” „Guidelines for authors”: autorul
+  își păstrează drepturile „under the conditions of open access under the Creative Commons 4.0 CC BY license”.
+- **Declarația pe care o semnează autorul** (`public/guide/Symbolon-DeclaratieAutor-ro.pdf`, PDF făcut **18 dec 2020**):
+  autorul dă revistei gratuit drepturile de publicare și **„autorizez publicarea articolului meu complet … conform licenței
+  de tip Creative Commons 4.0 CC BY”**; tot acolo, acordul ca numele, afilierea și e-mailul să apară în articol.
+  → Pentru articolele trimise cu această declarație, licența vine **de la autor**: limpede. Pentru cele mai vechi nu știm ce
+  au semnat.
+- **Pagina articolului:** la 4 din 5 citite (numere din 2017, 2019, 2020, 2021, 2022) „This work is licensed under a Creative
+  Commons Attribution 4.0 International License”, cu legătura; la cea din numărul 2015 doar fraza „CC-BY permits …”, fără
+  legătură. **Data „Published” de pe pagină e a urcării pe site, nu a numărului** (numărul din 2015 urcat la 14 oct 2020;
+  numerele 2019–2020 urcate în sep–dec 2020). DOI-uri `10.46522/S.` din 2021.
+- **PDF-urile:** 5 citite (2015, 2019, 2020, 2021, 2022), 2.014–6.891 de cuvinte (MĂSURAT), cu text și diacritice: licență în
+  **0 din 5**; câte un e-mail de autor în fiecare (de scos prin program). Un fișier din 2017 e dat ca pagină HTML, nu PDF.
+- **Câte (doar numărate pe paginile numerelor):** 29 de numere online, 2015–2026; **253 de articole 2015–2022** (MĂSURAT); după
+  titlu, ~85 românești 2015–2022, din care ~21 în 2021–2022 (SOCOTIT din titluri, aproximativ: titlul poate fi în altă limbă
+  decât textul — 1 din 5 la probă). Cu ~4.000 de cuvinte pe articol: ~85.000 de cuvinte în 2021–2022, ~0,35 mil. 2015–2022 (SOCOTIT).
+- **Delicat:** puțin (arte, teatru, muzică, presă); un număr din 2022 e despre „cancel culture” (punctul 3, de urmărit la probă).
+- **Ce propun: Î93** (`INTREBARI.md`). Nimic adus, nicio rețetă. Raftul ar fi mic și în afara domeniilor C-219: prioritate mică.
