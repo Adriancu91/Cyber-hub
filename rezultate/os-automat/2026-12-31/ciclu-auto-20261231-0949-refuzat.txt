@@ -1,0 +1,6 @@
+== rand REFUZAT din lista automata (P6-236): raport Cyber Universe OS ==
+nucleu: cyber-universe 0.1.0 (cyber-gpu 29fecfc)
+ora: 2026-12-31 09:49:20
+randul [4/5]: test-placa --baza --pas-q8-adunare-2 --viteza-513 --lot-513 6 --pasi-513 200 --rata-kronos --start-pachet --adunare-loturi-4 --zone-comune --greutati-o-data --fara-zone-moarte --p-impaturit --garda-scara --garda-creste 250 --rata-pe-pas
+REFUZAT: antrenare #513 pe placa: NU A RULAT: pachetul noptii REFUZAT de `antrenare verifica-pachet` (randul de mai sus, RO72-1); nimic trimis
+nimic nu s-a scris in placa; restul listei a continuat.
