@@ -1,6 +1,6 @@
 # Stare: Kronos / Cyberspace (`kronos`)
 
-**Actualizat:** 2026-12-31 17:15 (ora României) · **de:** supraveghetorul Kronos
+**Actualizat:** 2026-12-31 20:15 (ora României) · **de:** supraveghetorul Kronos
 
 ## Acum
 - **S265 gata** (executant 14:29), verificată de mine: pragul pazei române (validările curate Wikipedia + cărți) =
@@ -8,11 +8,13 @@
 - **S266 gata** (14:33): `cyberspace/docs/preinregistrari/2026-12-31_linia_noua.md` (`542dd3b2…a09d`); fără primele două
   rânduri = ciorna `d7d79882…8e1e`, refăcut de mine la octet.
 - **„Da pornește” al lui Adrian (DECIZII 14:46) → pre-înregistrarea liniei noi e în vigoare.** Noaptea 1 rulează în OS din
-  14:54 (centrul, `cand-908k` = `cc24ac5`, lista `bfdd2c60…689b`, `ore-max 13` ≥ 12 cerut de §16.5): la 17:15 rândul [6/9],
-  placa 62–65 °C, ~252 W / 290, fără abateri (`os/live`).
+  14:54 (centrul, `cand-908k` = `cc24ac5`, lista `bfdd2c60…689b`, `ore-max 13`).
+- **Faza pe bucăți încheiată normal** (`rezultate/os-automat/2026-12-31/ciclu-auto-20261231-1944.txt`): 129.526 / 129.526
+  pași, toate finite, pierderea medie pe 500 de ferestre 8,1175 → 5,2622 (informativ), 33 de puncte scrise și recitite,
+  0 pași săriți. Lista la [7/9] (faza pe simboluri, din 19:45), fără abateri (centrul 20:07).
 
 ## Urmează
-- Capătul nopții ~02:30. Apoi: raportul brut (centrul), verificarea mea a valabilității §5 (buget / „oprita la bugetul
+- Capătul nopții ~02:30–02:45. Apoi: raportul brut (centrul), verificarea mea a valabilității §5 (buget / „oprita la bugetul
   retetei”, finite, paza R / M), apoi notele CM-1 / CM-X / paza română și verdictul §4 pe pragurile scrise — fără alt model de pe drum.
 - Pașii executantului de după noapte îi pun în `plan/coada.md` după ce văd raportul.
 
