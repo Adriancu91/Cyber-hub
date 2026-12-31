@@ -1,1 +1,1 @@
-ocupat · început 2026-12-31 23:40 · sarcina: CI roșu pe main (kronos-fereastra pe 0f2a4ac, teste-30) · estimat gata: 01:40
+liber · terminat 2027-01-01 00:16 · următorul pas: CI pe bc8ede0 (P6-734) și rularea întreagă TUF după el; răspunsul centrului la textul „doar 12 × 768”; C-216 --mareste-20 (+ R73) și P6-680 după candidatul de 5 ian
