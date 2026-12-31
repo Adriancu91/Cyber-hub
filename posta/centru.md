@@ -1000,3 +1000,4 @@ Rulat 04:41–04:42 pe TUF, doar citire, un fir, `nice 19`; pe `articole_plin_v7
 | **total D01–D09** | **170.699** | **93,77 mil.** | articole sub (200.000–300.000), cuvinte în plajă; în W2 88,6 % din articole (în 70–90 %) |
 
 Pe scurt: mai puține articole decât s-a socotit, dar mai lungi (~550 de cuvinte în medie, nu 150–450). Articole cu semn de calitate în total: 362, cu 2,56 mil. de cuvinte. Explicarea abaterilor e a bibliotecii; n-am ales nimic pentru raft.
+- 2026-12-31 19:44 · laborator-tuf · **ALARMĂ 19:44: laptopul e pe baterie de peste 60 s, bateria 100 %** (procesorul 66 C). Bancul merge mai departe; la 50 % trec singur pe „putere mică”.
