@@ -1,1 +1,1 @@
-liber · terminat 2026-12-31 11:03 · următorul pas: aștept sesiunea OS (`telecomanda/predare/T2g-cyber-universe.md`, `T3c-cyber-universe.md`), proba Laboratorului (`telecomanda/predare/T3b-laborator-tuf.md`) și ferestrele pentru PROBA-T6.md
+ocupat · început 2026-12-31 12:35 · sarcina: T3-d, aceleași probe pe OS-ul din main, care are acum legate T2g și T3c (P6-722 – P6-724), cu probele lungi · estimat gata: 15:05
