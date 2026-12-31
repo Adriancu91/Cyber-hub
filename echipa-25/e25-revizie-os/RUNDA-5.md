@@ -1644,3 +1644,22 @@ Am citit cod (OS `e1f448ea`). Nimic în QEMU, nimic pe placă, nimic în depozit
 
 ### Primele, acum
 1. **RO74-2 (startul de 16 straturi din pachet, nevăzut pe placă)** · 2. RO55-1 (probabil) · 3. RO55-2 (probabil) · 4. RO75-2 (lent, probabil) · 5. RO74-4 · 6. RO74-5 · 7. RO75-1 (mărunt, reparat) · 8. RO75-3 · restul ca în trecerea 59; RO74-1 și RO74-3 intrate (P6-709, P6-710).
+
+## Trecerea 76 (2026-12-31 05:12–05:15) — `main` `e1f448ea..989e2f72` (P6-713, P6-714, P6-715)
+Am citit cod (OS `989e2f72`). Nimic în QEMU, nimic pe placă, nimic în depozitul OS. Nicio CERERE DE PROBĂ nouă în `stare/cyber-universe.md` (04:58; ultima e tot `08988c7`). Predicția: `PREDICTIE-74.md`, scrisă înainte. Partea de siguranță: neatinsă.
+
+### Ce a intrat în `main`
+- **Nimic pentru placa video și nimic în `/disk/antrenare/` — sigur.** Atinse: `drivers/mouse.rs`, `drivers/usb/hid.rs`, `ui/server.rs`, `kronos.rs` (lista de modele), testele din `main.rs`, `js/`, `pagina/`; nimic în `shell/auto.rs`, `fs`, `mem`, drumul plăcii. Testul nou RO75-1 scrie în `/disk/antrenare/lista-proba/`, dar e sub `#[cfg(feature = "test-kronos-fereastra")]` (`main.rs` r. 9710): doar în nucleul de test.
+- **P6-713 = T75 — sigur.** RO75-1: aceleași rânduri ca `reparatii-5/T75/RO75-1.diff` (calea până la `size_x − 12`). RO75-2: mărimile citite o dată în `open_list` (`sizes`, aceeași lungime ca `models`), ținute în `picking`; nicio `stat` la desen (toate cele 6 locuri cu `picking` schimbate). RO75-3: `.min(2000)` la citirea opțiunii (o valoare mare devine 2000, nu eroare).
+- **P6-714 (rotița) — corect pe cod, sigur, cu o scăpare măruntă (RO76-1).** PS/2: după o pauză de peste 10 tăieri de ceas (`HZ` = 100 → ~100 ms) următorul octet începe un pachet nou; al 4-lea octet verificat (ID 3: −8 … 7; ID 4: biții 6 / 7 zero), altfel pachetul întreg aruncat. Un mouse fără rotiță (3 octeți) merge ca înainte: `wheel = Some(0)` → `push_wheel(0)` nu face nimic (`input/mod.rs` r. 44). Coada ferestrei: treptele se adună în ultimul eveniment `Wheel` din coadă (sumă 0 = scos); Kronos folosește mărimea treptei (`pick_wheel`, `wheeled`), deci nu se pierde derulare.
+- **P6-715 (Navigator: `js/`, `pagina/`)** — nu ține de placă sau de disc (sigur, după lista fișierelor); necitit în adâncime.
+
+### Constatări noi
+- **RO76-1 — `kernel/src/drivers/usb/hid.rs` `WheelFilter::take` (r. 44–58), mărunt, probabil (codul sigur, urmărit de două ori; „probabil” pentru că ține de mouse).** O rotiță adevărată, învârtită cu mouse-ul nemișcat, trimite un raport pe treaptă cu aceeași valoare (+1, +1, …) și de obicei niciun 0 între ele; filtrul le numără ca pe o fantomă și **oprește rotița după 64 de trepte la rând** (o derulare lungă prin istoric), până la următoarea mișcare a mouse-ului. **Reparat:** `reparatii-5/T76/RO76-1.diff` — numără doar rapoartele cu mișcare (fantoma stă la fel și când mouse-ul se mișcă, deci tot se oprește); `cargo check` în `kernel/` trece (cu și fără `test-mouse`); model `t76.py`: azi 63 din 200 de trepte, reparat 200 (TOATE TREC). Proba QEMU în `CITESTE.md`.
+- **RO76-2 — `kernel/src/drivers/mouse.rs` r. 63–64, mărunt, probabil.** La PS/2, un al 4-lea octet în afara marginilor aruncă pachetul întreg, cu mișcarea și butoanele lui. Pentru un pachet ieșit din pas e bine; un mouse care ar trimite mai mult de 7 trepte într-un pachet (ID 3) ar pierde și mișcarea. Starea butoanelor vine din nou în pachetul următor, deci doar o întârziere. De lăsat așa; doar de știut dacă apare „mouse-ul sare” la o rotire foarte rapidă.
+
+### Predicția 74
+1 DA · 2 DA · 3 DA · 4 DA · 5 DA (RO76-1; altă greșeală decât exemplele) · 6 DA · 7 DA (0 pierderi) → 7 / 7.
+
+### Primele, acum
+1. **RO74-2 (startul de 16 straturi din pachet, nevăzut pe placă)** · 2. RO55-1 (probabil) · 3. RO55-2 (probabil) · 4. RO76-1 (mărunt, reparat în T76) · 5. RO76-2 · restul ca în trecerea 59; RO74-4, RO74-5, RO75-1/2/3 intrate (P6-713, P6-714).

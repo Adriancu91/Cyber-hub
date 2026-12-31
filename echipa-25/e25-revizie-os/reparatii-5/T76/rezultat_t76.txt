@@ -1,0 +1,15 @@
+== Azi
+  PICA   derulare lunga, mouse-ul nemiscat: 200 de trepte +1: 63 trepte, oprita=True (asteptat 200, False)
+  PICA   derulare lunga in jos: 150 de trepte -1: -63 trepte, oprita=True (asteptat -150, False)
+  TRECE  fantoma: octetul 3 fix cu mouse-ul miscat, 84 de rapoarte: 189 trepte, oprita=True (asteptat 189, True)
+  TRECE  fantoma revine dupa un 0: 190 trepte, oprita=False (asteptat 190, False)
+  TRECE  valori mari nu sunt trepte: 8 trepte, oprita=False (asteptat 8, False)
+  TRECE  derulare cu mouse-ul miscat din cand in cand (0 intre): 150 trepte, oprita=False (asteptat 150, False)
+== Reparat
+  TRECE  derulare lunga, mouse-ul nemiscat: 200 de trepte +1: 200 trepte, oprita=False (asteptat 200, False)
+  TRECE  derulare lunga in jos: 150 de trepte -1: -150 trepte, oprita=False (asteptat -150, False)
+  TRECE  fantoma: octetul 3 fix cu mouse-ul miscat, 84 de rapoarte: 189 trepte, oprita=True (asteptat 189, True)
+  TRECE  fantoma revine dupa un 0: 190 trepte, oprita=False (asteptat 190, False)
+  TRECE  valori mari nu sunt trepte: 8 trepte, oprita=False (asteptat 8, False)
+  TRECE  derulare cu mouse-ul miscat din cand in cand (0 intre): 150 trepte, oprita=False (asteptat 150, False)
+REPARAT: TOATE TREC

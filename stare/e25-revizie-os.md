@@ -1,16 +1,16 @@
-# e25-revizie-os — starea (2026-12-31 02:16, Europe/Bucharest)
+# e25-revizie-os — starea (2026-12-31 05:15, Europe/Bucharest)
 
-**Pasul:** runda a cincea, **trecerea 75 gata**. Am citit `main` `bdafc195..e1f448ea` (P6-709 … P6-712). Nicio cerere de probă nouă (ultima tot `08988c7`). Doar citire de cod; nimic pe placă, nimic în QEMU, nimic în depozitul OS. Partea de siguranță: neatinsă.
+**Pasul:** runda a cincea, **trecerea 76 gata**. Am citit `main` `e1f448ea..989e2f72` (P6-713 … P6-715). Nicio cerere de probă nouă (ultima tot `08988c7`). Doar citire de cod; nimic pe placă, nimic în QEMU, nimic în depozitul OS. Partea de siguranță: neatinsă.
 
 ## Ce e predat și unde
-- `echipa-25/e25-revizie-os/RUNDA-5.md` „Trecerea 75”; `PREDICTIE-73.md` (scrisă înainte; 7 / 7).
-- `echipa-25/e25-revizie-os/reparatii-5/T75/` (RO75-1: `RO75-1.diff` față de `e1f448ea`, `t75.py`, `rezultat_t75.txt`, `CITESTE.md`).
+- `echipa-25/e25-revizie-os/RUNDA-5.md` „Trecerea 76”; `PREDICTIE-74.md` (scrisă înainte; 7 / 7).
+- `echipa-25/e25-revizie-os/reparatii-5/T76/` (RO76-1: `RO76-1.diff` față de `989e2f72`, `t76.py`, `rezultat_t76.txt`, `CITESTE.md`).
 
-PREDARE → centru: nimic din P6-709 … P6-712 nu atinge placa video sau `/disk/antrenare/` — **sigur** (testul P6-711 scrie în `/disk/antrenare/lista-proba/` doar în nucleul de test, sub `cfg(feature)`). Nimic nou de probat pe placă.
-PREDARE → cyber-universe: P6-709 = RO74-1 la literă, P6-710 = RO74-3 (sigur); P6-711 clic / rotiță corecte (sigur); P6-712 implicit 0 (sigur). **RO75-1 (mărunt, sigur):** în lista de modele calea lungă ajunge la 2 px de mărime (fereastră îngustă) — reparat în `reparatii-5/T75/` (`cargo check` trece, modelul TOATE TREC). RO75-2 (lent, probabil): `stat` pentru fiecare rând la fiecare desen — mărimile de ținut din `open_list`. RO75-3 (mărunt): `--test-pauza-simbol` fără plafon.
+PREDARE → centru: nimic din P6-713 … P6-715 nu atinge placa video sau `/disk/antrenare/` — **sigur** (testul RO75-1 scrie în `/disk/antrenare/lista-proba/` doar în nucleul de test, sub `cfg(feature)`). Nimic nou de probat pe placă.
+PREDARE → cyber-universe: P6-713 = T75 (RO75-1 la literă, RO75-2 mărimi citite o dată, RO75-3 plafon la citire) — sigur; P6-714 corect pe cod (sigur). **RO76-1 (mărunt, probabil):** filtrul rotiței USB oprește o rotiță adevărată după 64 de trepte la rând cu mouse-ul nemișcat — reparat în `reparatii-5/T76/` (numără doar rapoartele cu mișcare; `cargo check` trece; modelul TOATE TREC). RO76-2 (mărunt): la PS/2 un octet de rotiță în afara marginilor aruncă și mișcarea pachetului — de știut, fără reparație.
 
 ## Ce urmează
-Trecerea 76: ce mai intră în `main` după `e1f448ea` și cererile de probă pentru pachetul nou al lui Kronos / noaptea 1. Rămân până pe 5 ianuarie.
+Trecerea 77: ce mai intră în `main` după `989e2f72` și cererile de probă pentru pachetul nou al lui Kronos / noaptea 1. Rămân până pe 5 ianuarie.
 
 ## Blocaje
 Niciunul.
