@@ -1,16 +1,15 @@
-# e25-revizie-os — starea (2026-12-31 11:20, Europe/Bucharest)
+# e25-revizie-os — starea (2026-12-31 14:16, Europe/Bucharest)
 
-**Pasul:** runda a cincea, **trecerea 78 gata**. Am citit `main` `7c210775..e87269aa` (P6-718, P6-719, P6-720) și drumul copiei pe `cc24ac5` pentru repetarea probei de 200 de pași (nota centrului 09:54 (3)). Doar citire de cod + o probă pe procesor cu biblioteca `pachet_kronos`; nimic pe placă, nimic în QEMU, nimic în depozitul OS. Partea de siguranță: neatinsă.
+**Pasul:** runda a cincea, **trecerea 79 gata**. Am citit `main` `e87269aa..bd33e06d` (P6-721 … P6-726) și lista nopții 1 pe pachetul nou (nota centrului 13:44 (3)), pe `cc24ac5`. Doar citire de cod + raportul nopții 2 pentru timpi; nimic pe placă, nimic în QEMU, nimic în depozitul OS. Partea de siguranță: neatinsă.
 
 ## Ce e predat și unde
-- `echipa-25/e25-revizie-os/RUNDA-5.md` „Trecerea 78”; `PREDICTIE-76.md` (scrisă înainte; 6 / 7).
-- `echipa-25/e25-revizie-os/reparatii-5/T78/` (RO78-1: `RO78-1.diff` față de `e87269aa`, `main.rs` + `ruleaza.sh`, `rezultat_t78.txt`, `CITESTE.md`).
+- `echipa-25/e25-revizie-os/RUNDA-5.md` „Trecerea 79”; `PREDICTIE-77.md` (scrisă înainte; 8 / 8).
 
-PREDARE → centru: repetarea probei cu aceeași listă `54262ede…` pe `cc24ac5` **nu scrie, nu mută și nu șterge** `punct.ck` 117.064, copia 88.000, modelul sau acordul — **sigur** (lista și codul neschimbate). Copia ține cele 41 de fișiere deja pe disc cu aceeași sumă și scrie doar `reteta.json` + `SHA256SUMS`; locul ajunge (sigur). Timpul ~8–12 min, `ceas 30` ajunge (probabil).
-PREDARE → cyber-universe: P6-718 = RO77-1 la literă + refuzul copiei de lista albă (sigur, corect); P6-719 corect, lista câmpurilor = biblioteca, `CAMPURI-RETETA.md` §1–§2 = codul (sigur); P6-720 nu atinge nucleul (sigur). **RO78-1 (mărunt, sigur, probat):** un câmp lipsă din `argumente` e numit de două ori și „N motive” are unul în plus — reparat în `reparatii-5/T78/` (`cargo check` trece). RO78-2, RO78-3 mărunte, fără reparație.
+PREDARE → centru: lista nopții 1 `5a8c6d76…d201` pe `cc24ac5` **nu poate strica punctul 117.064 înainte de copie și nici copia după — sigur** (urmărit de două ori: `punct-deoparte` doar citește `punct.ck`, scrie `.nou`, recitește, redenumește la aceeași sumă; fără copie / fără pachet BUN nu e acord; fără acord rândul de 16 e refuzat; nimic din nucleu nu scrie în `deoparte/`). Primul lucru scris peste `punct.ck` = punctul 4.000 al nopții. Reluarea după pană: sigur, **cu o excepție (RO79-2)**: o pană înaintea primului punct al rândului 1 nu se reia; atunci se pune din nou lista nopții 1 neschimbată, nu lista (c). **`ore-max 12` lasă ~20 min marjă (RO79-1, probabil): propun 13.** Nevăzut pe placă: ferestrele adevărate ale pachetului nou pe bucăți, acordul pentru un rând de altă formă, trecerea la simboluri pe datele adevărate la 16 × 768, ~49 de puncte de ~1,4 GiB.
+PREDARE → cyber-universe: P6-721 = RO78-1 la literă; P6-722 … P6-724 nu ating placa / discul (sigur); P6-725 doar comentariu în cod. RO79-2: de adăugat la §4 din `LISTA-NOAPTEA-1-PACHET-NOU.md` cazul „pană în rândul 1 înaintea primului punct”. RO79-3 mărunt (`model-pe-stick` fără pas copiază toate modelele).
 
 ## Ce urmează
-Trecerea 79: ce mai intră în `main` după `e87269aa` (verificarea fișierelor lui Kronos din `integrare/kronos/C-216/pachet_linia_noua/`, când apar) și cererile de probă pentru pachetul nou / noaptea 1. Rămân până pe 5 ianuarie.
+Trecerea 80: ce mai intră în `main` după `bd33e06d`, raportul nopții 1 când vine (cele patru lucruri nevăzute) și cererile de probă noi. Rămân până pe 5 ianuarie.
 
 ## Blocaje
 Niciunul.
