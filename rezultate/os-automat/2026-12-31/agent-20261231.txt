@@ -408,3 +408,30 @@ Reteaua e conectata la 100 Mb/s. Nu apar erori sau avertismente.
 
 **Abateri:** placa raporteaza un motiv de incetinire activ (cod 4), dar nu este de la temperatura. Toate citirile placii au reusit. Nu apar erori sau avertismente, doar note repetate de tip „fereastra cu Adrian (P6-42)”.
 
+2026-12-31 22:11 tura 201
+**Ce ruleaza:** lista automata, testul 7 din 9 (test-placa, 196.607 pasi, lot 6). Jurnalul nu arata inca pasii parcursi, viteza sau pierderile.
+**Placa video:** 66,8 °C, nucleu la 1905–1920 MHz, memorie la 9501 MHz, la performanta maxima (P0). Incarcare bruta: nucleu 91, memorie 69.
+**Putere:** 275,9 W din limita de 290 W. Placa raporteaza incetinire cu codul 0x4. Nu e din cauza temperaturii.
+**Calculator:** pornit de aproximativ 7 h 17 min. Memorie folosita 5,4 GiB, libera aproximativ 122 GiB. Reteaua merge (100 Mb/s).
+**Abateri:** nicio eroare si niciun avertisment. Toate citirile placii au reusit.
+
+2026-12-31 22:22 tura 206
+**Ce ruleaza:** lista automata e la testul 7 din 9 (test-placa, tinta 196.607 pasi, lot 6). Randurile noi nu arata inca pasi facuti, viteza sau pierderi. Nu sunt lucrari in /usb/lucrari.
+
+**Placa video:** 66,9 °C, nucleu la 1920 MHz, memorie la 9501 MHz, stare P0 (performanta maxima). Incarcarea e 94 la nucleu si 69 la memorie. Consuma 275 W din limita de 290 W.
+
+**Calculator:** pornit de aproximativ 7 h 28 min. Are 122 GiB memorie libera si 5,4 GiB folosita. Reteaua e conectata la 100 Mb/s.
+
+**Abateri:** nu sunt erori sau avertismente. Placa raporteaza o incetinire cu codul 0x4, care nu este de la temperatura. Jurnalul noteaza de mai multe ori „soneria canalului de lucru: scriere fara recitire” (doar informativ). Testul 7/9 este inca in desfasurare.
+
+2026-12-31 22:33 tura 211
+**Ce ruleaza:** lista automata e la pasul 7 din 9, un test pe placa video (plan: 196.607 pasi, lot 6). Calculatorul e pornit de circa 7 ore si 39 de minute.
+
+**Placa video:** 67 °C, incarcare 100%, ceas 1920 MHz (memoria 9501 MHz), consum 277 W din limita de 290 W. Are un motiv de incetinire (cod 0x4), dar nu din cauza temperaturii.
+
+**Memoria calculatorului:** 5,4 GiB folosita, aproximativ 122 GiB libera. Reteaua e conectata la 100 Mb/s.
+
+**Lipsesc:** jurnalul nu arata pasii parcursi, viteza sau pierderile, asa ca nu se vede inca progresul testului.
+
+**Abateri:** nicio eroare si niciun avertisment in randurile noi, doar note obisnuite despre placa video.
+
