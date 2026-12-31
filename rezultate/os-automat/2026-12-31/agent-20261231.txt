@@ -182,3 +182,32 @@
 
 **Jurnal:** placa video repeta aceleasi scrieri cam la fiecare 20 ms (9852,62–9852,69 s). Toate sunt informative, fara erori sau avertismente. Scrierea care porneste lucrul pe placa revine ca 0, dar jurnalul o noteaza ca fiind fara verificare, deci nu e semn de problema.
 
+2026-12-31 17:49 tura 81
+**Ce ruleaza:** lista automata e la testul 6 din 9 (test pe placa video, planificat la 196.607 pasi). Randurile noi nu arata inca pasii facuti, viteza sau pierderile. Nu e nicio lucrare in coada.
+
+**Placa video:** 62,8 °C, nucleul ocupat 99% la 1950 MHz, memoria video ocupata 60% la 9501 MHz. Consuma 254,6 W din limita de 290 W, fara incetinire din cauza caldurii.
+
+**Calculatorul:** merge de aproximativ 2 ore si 55 de minute. Memoria: 5,4 GiB folositi, 122 GiB liberi. Reteaua e conectata la 100 Mb/s.
+
+**Abateri:** nicio eroare si niciun avertisment. Notele „scriere fara recitire” sunt doar informative.
+
+2026-12-31 17:59 tura 86
+**Ce ruleaza:** lista automata e la testul 6 din 9 (test pe placa video, planificat la 196.607 pasi, lot 6). Inca nu e terminat, iar jurnalul nu arata progresul pasilor, viteza sau pierderile. Nu exista alte lucrari in coada.
+
+**Placa video:** 63 °C, fara incetinire termica, la putere maxima de lucru (P0). Consuma aproximativ 221 W din limita de 290 W. Nucleul merge la 1950 MHz, memoria la 9501 MHz, cu incarcare bruta de 48 (nucleu) si 29 (memorie).
+
+**Calculatorul:** pornit de circa 3 ore si 6 minute. Memorie libera: aproximativ 122 GiB, folosita: aproximativ 5,4 GiB. Reteaua e conectata la 100 Mb/s.
+
+**Abateri:** nicio eroare si niciun avertisment. Toate citirile placii au reusit.
+
+2026-12-31 18:10 tura 91
+**Acum ruleaza** lista automata: testul 6 din 9 (test pe placa video, planificat pentru 196.607 pasi). Raportul se scrie in /usb/auto/raport-20261231-1454.txt. Nu exista alte lucrari pornite. Calculatorul merge de aproximativ 3 ore si 16 minute.
+
+**Placa video:** 64 °C, nucleul la 1950 MHz, memoria la 9501 MHz, in regimul de performanta maxima (P0). Nucleul este ocupat intre 62 si 98%, memoria intre 38 si 63%. Consuma 235-255 W, sub limita de 290 W. Nu este franata de temperatura.
+
+**Calculatorul:** foloseste aproximativ 5,4 GiB de memorie si mai are libere aproximativ 122 GiB. Reteaua merge la 100 Mb/s.
+
+**Ce lipseste:** randurile noi nu arata cati pasi s-au facut, viteza sau pierderea. Asa ca nu stiu inca cat a avansat testul.
+
+**Abateri:** nu sunt erori si nici avertismente. Apare de mai multe ori nota „scriere fara recitire” la soneria canalului de lucru. Este doar o nota din jurnal, nu o eroare.
+
