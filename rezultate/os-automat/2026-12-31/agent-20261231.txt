@@ -466,3 +466,26 @@ Reteaua e conectata la 100 Mb/s. Nu apar erori sau avertismente.
 
 **Abateri:** nu apar erori sau avertismente. Placa raporteaza totusi un motiv de incetinire activ (cod 0x4). Nu este de la temperatura.
 
+2026-12-31 23:18 tura 231
+**Acum ruleaza** lista automata, la testul 7 din 9 (test pe placa video, planificat la 196.607 pasi). Testul nu s-a terminat inca.
+
+**Cifre:** jurnalul nou nu arata pasi facuti, viteza, pierderi sau temperatura, doar comenzile trimise placii video. Calculatorul e pornit de aproximativ 8 ore si 24 de minute. Memoria e folosita doar cam 5,4 GB, iar libera e de aproximativ 122 GB.
+
+**Abateri:** nu apar erori sau avertismente, doar note de tip informativ. La pornirea fiecarei bucati de lucru, placa nu confirma inapoi semnalul primit, dar jurnalul o marcheaza ca asteptat. Reteaua e conectata la 100 Mb/s, iar in folderul de lucrari nu e nicio lucrare in asteptare.
+
+2026-12-31 23:29 tura 236
+**Acum ruleaza:** lista automata, testul 7 din 9 (test pe placa video, 196607 pasi planificati). Calculatorul e pornit de aproximativ 8 ore si 35 de minute.
+**Pasi, viteza, pierderi:** jurnalul nou nu contine aceste cifre, deci nu se vede cat a avansat testul.
+**Placa video:** 67 °C, incarcata 99%, memoria ei 71%, ceasuri 1920 MHz (nucleu) si 9501 MHz (memorie), la performanta maxima. Consuma in medie 276 W, sub limita de 290 W.
+**Memoria calculatorului:** aproximativ 122 GiB libere, 5,4 GiB folosite. Reteaua e conectata la 100 Mb/s.
+**Abateri:** nu apar erori sau avertismente. Placa raporteaza un motiv de incetinire (cod 0x4) care nu e de la caldura; cel mai probabil e limita de putere, pentru ca e aproape de ea.
+
+2026-12-31 23:41 tura 241
+**Ce ruleaza:** lista automata e la pasul 7 din 9, un test pe placa video (196.607 pasi programati). Nu e nicio lucrare in /usb/lucrari. Calculatorul e pornit de aproximativ 8 h 47 min.
+
+**Placa video:** 66 °C, nucleul la 1920 MHz si incarcat 99%, memoria la 9501 MHz si incarcata 71%. Consuma 276 W din limita de 290 W si e la performanta maxima (P0).
+
+**Memorie si retea:** sunt libere aproximativ 122 GiB, iar 5,4 GiB sunt folosite. Reteaua e conectata la 100 Mb/s.
+
+**Abateri:** nu sunt erori sau avertismente. Placa e putin incetinita, dar nu din cauza temperaturii (cod 0x4). Jurnalul nou nu arata cifre de pasi, viteza sau pierderi pentru test.
+
