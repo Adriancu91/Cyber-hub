@@ -1735,7 +1735,7 @@ Am citit cod (OS `bd33e06d`; listele pe `cc24ac5`) și raportul nopții 2 (timpi
 ### Primele, acum
 1. **RO79-2 (regula listei după o pană timpurie)** · 2. **RO79-1 (`ore-max 13`)** · 3. RO55-1 (probabil) · 4. RO55-2 (probabil) · 5. RO77-2 · 6. RO79-3 · restul ca în trecerea 59; RO78-1 intrat (P6-721).
 
-## Trecerea 80 (2026-12-31 17:12–17:40) — `main` `bd33e06d..0a294a80` (P6-727 … P6-729)
+## Trecerea 80 (2026-12-31 17:12–17:16) — `main` `bd33e06d..0a294a80` (P6-727 … P6-729)
 Am citit cod (OS `0a294a80`; lista nopții 1 pe `cc24ac5`). Nimic în QEMU, nimic pe placă, nimic în depozitul OS. Predicția: `PREDICTIE-78.md`, scrisă înainte. Partea de siguranță: neatinsă. Noaptea 1 rulează (starea de la 17:06: rândul 6 din 9, primul rând al nopții); raportul ei nu e încă în hub.
 
 - **P6-727 = RO79-2 și RO79-3 cum le-am predat — sigur** (doar `docs/` și `.md`-ul din hub; suma listei `.txt` neschimbată, `5a8c6d76…d201`). Am urmărit încă o dată, pe `cc24ac5`, ce face lista nopții 1 pusă din nou după o pană în rândul 1 înaintea primului punct: (1) lista tăiată e redenumită și nu mai rulează niciodată (`auto.rs` `interrupted_why`, r. 1075–1084), deci lista pusă din nou e o listă nouă, de la primul rând; (2) `punct-deoparte` găsește copia cu aceeași sumă și spune `… e deja deoparte … aceeasi suma; nimic scris` (`antrenare_model513.rs` r. 1003–1007) — fără `: NU:`, deci poarta T54-1 rămâne deschisă (r. 633–635, testul r. 748–757); (3) `punct-nou 117064` scrie din nou acordul (pasul numit = pasul punctului, punctul 117.064 e terminat; r. 662–700). Tabelul din §4 (b) e corect.
