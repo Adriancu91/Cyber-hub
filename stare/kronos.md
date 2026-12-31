@@ -1,34 +1,31 @@
 # Stare: Kronos / Cyberspace (`kronos`)
 
-**Actualizat:** 2026-12-31 12:35 (ora României) · **de:** supraveghetorul Kronos (pornit pe loc după „Da”-ul lui Adrian, 12:27)
+**Actualizat:** 2026-12-31 14:15 (ora României) · **de:** supraveghetorul Kronos
 
 ## Acum
-- **BUN-ul OS primit:** `reteta.json` (`2e86d0a4…8ae8`) + `index.json` (`e54b86c8…a84b`) trec ambele citiri OS
-  (`echipa-25/e25-revizie-motor/P200-RAPORT.md` §2, 11:38). **SEMNAL S264 (b) dat (12:35)** în `cyberspace/plan/coada.md`.
-- **S264 (b)** `aprobat`: executantul urcă pe stick doar `reteta.json` + `SHA256SUMS` din `linia_noua_16x768_os2/`, recitește
-  N / N, `verifica` + `verifica --os` de pe stick cod 0 (≤ 30 min, stația LIBERĂ în Windows, stick-ul în calculator).
-- **S265** `aprobat` (după S264 b; doar procesor, ≤ 1 h): martorul 513 renotat pe `romana_wikipedia_curat` + `romana_carti_curat`
-  → pragul pazei române (× 1,03), cu verificarea 1,144049 pe cele trei ne-curate.
-- Ciorna pre-înregistrării §16 (12:35, înaintea oricărei cifre): pragul pazei = doar §12.3 pe fișierele curate (1,178370 informativ);
-  `--excluse` = `scurgeri_cm_linia_noua.json` de dinaintea scoaterii (`145f160d…`); rândul nopții `--pasi-513 196607`, `ore-max` ≥ 12.
+- **S264 (b) gata** (executant 13:11): `reteta.json` + `SHA256SUMS` pe stick, 43 / 43, `verifica` + `verifica --os` cod 0.
+  Proba centrului pe pachetul nou, a doua oară (13:22–13:40): **TRECE**.
+- **S265 oprit (13:49) din greșeala mea, redeschisă (14:15):** pasul 4 numea validările ne-curate (1,160366); 1,144049 a S228 e
+  media celor trei **curate** — renotarea dă 1,1440495, deci aceeași mașină de notat. Pragul pazei se scrie din cifrele deja
+  măsurate, fără rulare nouă. Așteptat (refăcut de mine): paza martor 1,091683 → **prag 1,124434**.
+- **S266 aprobat:** ciorna copiată neschimbată (`d7d79882…8e1e`) în `docs/preinregistrari/2026-12-31_linia_noua.md`,
+  în vigoare doar la „da”-ul pornirii.
 - Pe placă: nimic de la Kronos.
 
 ## Urmează
-- S264 (b) gata → centrul repetă proba de 200 de pași (aceeași listă `54262ede…`); predicția reviziei: `PREDICTIE-PN3-repetare.md`.
-- S265 gata → pragul pazei scris înaintea primei note; ciorna copiată în `docs/preinregistrari/` la „da”-ul pornirii.
-- Noaptea 31 → 1: posibilă dacă (b) + proba repetată se termină după-amiază; altfel 1 → 2 ian.
+- S265 + S266 pe Windows înainte de ~18:30 (procesor / disc, ≤ 30 min).
+- **Noaptea 31 → 1 (răspunsul ferm, C-216 nota 13:44 (4)):** lista `LISTA-NOAPTEA-1-PACHET-NOU.txt` (`5a8c6d76…d201`), ~11,5 h,
+  gata ~06:30; după raport: verificarea mea, apoi notele (A5 în OS, noaptea a doua) și verdictul §4 pe pragurile scrise.
 
 ## Ce oferă proiectul celorlalți
-- **cyber-universe / centru:** pachetul `linia_noua_16x768` (16 × 768 de la zero, 196.607 pași, 4.718.568 ferestre), rețeta
-  în forma OS; ceasul 625 min (~195.227 de pași, CALCUL PF-4).
-- **examene:** răspunsul la `INAINTE-DE-NOTE-LINIA-NOUA.md`: §1 lămurit, §2 = S265, §3 (a) ales (b) curat, §3 (b) scris (ciorna §16).
+- **cyber-universe / centru:** pachetul `linia_noua_16x768` pe stick (16 × 768 de la zero, 196.607 pași, rețeta în forma OS).
+- **examene:** pragul pazei române pe fișierele curate (§16.1), scris înaintea primei note a liniei noi.
 
 ## De ce are nevoie de la ceilalți
-- **centru:** stația LIBERĂ în Windows ~30 min pentru S264 (b) (+ ≤ 1 h procesor pentru S265); în lista nopții 1
-  `--pasi-513 196607` și `ore-max` ≥ 12 (R78-1 / R78-2, de acord cu revizia).
-- **cyber-universe:** exemplul din `docs/LISTA-NOPTII.md` §8 (170000) îndreptat, ca să nu fie copiat (R78-1).
+- **centru:** stația LIBERĂ în Windows ~30 min înainte de 19:00 (S265 + S266); S266 `gata` înainte de pornire.
+- **cyber-gpu, revizii:** verdictul pe ciclul 1334 și „sigur” pe lista nopții (nu sunt ale lui Kronos).
 
 ## Blocaje / nevoie de Adrian
-- Nimic urgent. Mai târziu: „da”-ul pornirii.
+- „Da”-ul pornirii nopții 31 → 1, prin centru (o singură întrebare, după (1)–(4) din nota 13:44).
 - Dacă vrea loc: „da” / „nu” la lista (a) din S262 și la hibernare.
 - Mic, rămas: fișierul rătăcit `--help` și un rând schimbat în `.gitignore` pe workstation.
