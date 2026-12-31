@@ -65,9 +65,37 @@ antrenare model-pe-stick
 `ceas 120` · `run kronos --model /disk/antrenare/punct-513/model_513_pas_<N>.kgr --note-kronos /usb/antrenare` (N din numele modelului scris). Verificare: rândul
 `16 straturi, 12 capete, n_emb 768, context 512, vocabular 16384`, cele 7 note, cod 0.
 
-**(b) Calculatorul a căzut în timpul unui rând (pană de curent, blocare, repornire):** nu e nevoie de nicio listă nouă. `reia 2` face ca la repornire lista
+**(b) Calculatorul a căzut (pană de curent, blocare, repornire):** de cele mai multe ori nu e nevoie de nicio listă nouă. `reia 2` face ca la repornire lista
 să continue **chiar de la rândul tăiat** (cele de dinainte — copia, acordul — nu se mai rulează), din ultimul punct (la cel mult 4.000 de pași în urmă),
 de cel mult 2 ori. Raportul arată `== RELUARE k din 2: … continua de la punctul de control, pasul X ==`.
+**Îndreptat la P6-727 (RO79-2 al `e25-revizie-os`, confirmat de `e25-revizie-motor`, `LISTA-N1-5a8c6d76.md` §3; citit și de mine pe `cc24ac5`,
+`kernel/src/shell/reluare.rs` `decide` r. 130–166, `antrenare_model513.rs` r. 633–666 și 1003–1014):** nu orice pană se reia. Tabelul complet:
+
+| Când cade | Ce face `reia 2` | Ce pune centrul |
+|---|---|---|
+| în **rândul 1, înainte de primul lui punct** (pasul 4.000, ~10–25 min) | **nu reia**: pe disc e tot punctul 117.064 de 12 straturi, al altui rând (`e al altui rand … nu apucase sa scrie unul`) → INTRERUPT, lista ESUAT. Nimic pierdut: `punct.ck` și copia neatinse, acordul doar mutat în `acord-punct-nou-folosit.txt` | **din nou lista nopții 1, neschimbată** (`5a8c6d76…`). **Nu lista (c):** fără acord, ambele rânduri ar fi REFUZAT (T46-2) și nu s-ar lucra nimic |
+| în rândul 1, după un punct | reia rândul 1 din punct, apoi rândul 2 | nimic |
+| în rândul 2, înainte de primul lui punct | reia rândul 2 din capătul fazei pe bucăți | nimic |
+| în rândul 2, după un punct | reia rândul 2 din punct | nimic |
+| în timpul scrierii unui punct | punctul întreg dinainte e pus la loc; reia de acolo | nimic |
+| în rândurile 1–8 de dinainte (ceas, pachet, `punct-513`, copia, acordul) | nu reia (nu e un rând de antrenare) → INTRERUPT | din nou lista nopții 1 (vezi `.nou` mai jos) |
+| a treia pană / tăiere `ore-max` | — | lista (c) |
+
+- **Cum se recunoaște primul rând al tabelului:** raportul nopții 1 se termină cu rândul 1 INTRERUPT și **fără niciun punct scris** de el (niciun rând de punct
+  la pasul 4.000), iar la repornire raportul dă motivul `punctul de pe disc (pasul 117064) e al altui rand …; randul taiat nu apucase sa scrie unul`. La lista pusă din nou, primul `antrenare punct-513` arată **tot pasul 117064,
+  12 straturi, `20a67755…1c8c`** (dacă arată 16 straturi, pasul X → era alt caz: lista (c)).
+- **Ce spune lista nopții 1 pusă din nou** (cod citit): `punct-deoparte` = `… e deja deoparte la … (pasul 117064, sha256 20a67755…, aceeasi suma); nimic scris`
+  (nu e `NU`, deci poarta T54-1 rămâne deschisă; recitește ambele fișiere, ~2 × 1,1 GiB, câteva minute în plus); `punct-nou 117064` = `ACORD scris … pasul 117064`
+  (acordul vechi e deja `-folosit`); rândul 1 pornește iar de la pasul 1, pe bucăți.
+- **R79-1 (`e25-revizie-motor`) — o pană chiar în timpul copiei** (rândul 7, ~1–2 min din ~11,5 h, puțin probabil): rămâne
+  `/disk/antrenare/deoparte/punct-513-pas117064.ck.nou`. Codul nu-l șterge niciodată (`il poate sterge doar omul`), deci orice listă a nopții 1 pusă după aceea
+  spune `punct-deoparte: NU: a ramas … .nou` → `punct-nou` REFUZAT (T54-1) → rândurile REFUZAT, ESUAT, nimic trimis. `punct.ck` rămâne neatins, dar
+  **noaptea nu pornește până ce un om șterge fișierul `.nou`** — o ștergere, deci cu „da”-ul lui Adrian (`REGULI.md` §7). Nu se scrie cod pentru asta înainte de pornire.
+- **O pană între `punct-nou` și pornirea rândului 1** lasă acordul pe disc, nefolosit: fără pierdere (copia există); lista nopții 1 pusă din nou îl scrie iar.
+- **RO79-3 / R79-2 (mărunt):** `model-pe-stick` fără pas copiază toate modelele din `punct-513/` (cele deja pe stick: `DEJA PE STICK`, dar recitite;
+  stick-ul ~5,6 MB/s) — câteva minute în plus, după noapte; o tăiere acolo nu strică nimic.
+- **`ore-max` (RO79-1 / `e25-revizie-motor` §2):** ambele revizii socotesc ~690–710 min din 720 și propun `ore-max 13`. Lista `.txt` de mai sus rămâne cu 12
+  (suma `5a8c6d76…` neschimbată); cifra o alege centrul / Kronos. Dacă e 13, se schimbă doar rândul 2 al listei (`ore-max 13`) și suma, nimic altceva.
 
 **(c) `ore-max` a tăiat noaptea sau a treia pană a închis lista (punctul e la jumătate):** centrul pune pe stick **`LISTA-NOAPTEA-2-RELUARE.txt`**
 (743 o., sha256 `f9f48844e20796d1de4c6553d2a9d1bc3c8a0902247dd2dbf174c37ee50bbcbd`), pe **același candidat**:
@@ -92,7 +120,7 @@ antrenare model-pe-stick
     nimic trimis, punctul neatins` (P6-519 pasul 5) — **e așteptat**, nu o greșeală (lista se notează cu un refuz).
 - **Plasă de siguranță:** pusă pe stick după o noapte terminată la buget, lista (c) nu strică nimic: ambele rânduri spun `REFUZAT … ambele lui faze sunt gata`,
   nimic trimis. Și invers: dacă cineva pune din nou lista nopții 1, `punct-nou 117064` e `REFUZAT: pasul numit 117064 nu e al punctului`, iar rândurile își reiau
-  punctul (doar `punct-deoparte` ar face încă o copie, de ~1,5 GiB, a punctului nou). Recomand totuși lista (c), mai curată.
+  punctul (doar `punct-deoparte` ar face încă o copie, de ~1,5 GiB, a punctului nou). Recomand totuși lista (c), mai curată — afară de pana din rândul 1 înaintea primului punct (tabelul de la (b)), unde e greșită.
 - Cifra `ore-max` pentru (c) o poate micșora centrul după minutele rămase; 12 nu strică (rândul se oprește singur la buget).
 
 ## 5. Ce a rulat în sesiune

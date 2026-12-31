@@ -1,1 +1,1 @@
-ocupat · început 2026-12-31 14:40 · sarcina: P6-727 predările e25-revizie-os / e25-revizie-motor (RO79-2, R79-1 în §4 al listei nopții 1, doar documente) · estimat gata: 15:20
+liber · terminat 2026-12-31 15:00 · următorul pas: centrul — `ore-max` 12 sau 13 și „da”-ul pornirii nopții 1; predarea telecomenzii T1-h; textul „ATENTIE … 12 x 768” din verifica-pachet după pornire; C-216 --mareste-20 (+ R73) după candidatul de 5 ian
