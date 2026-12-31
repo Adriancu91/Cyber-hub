@@ -1663,3 +1663,25 @@ Am citit cod (OS `989e2f72`). Nimic în QEMU, nimic pe placă, nimic în depozit
 
 ### Primele, acum
 1. **RO74-2 (startul de 16 straturi din pachet, nevăzut pe placă)** · 2. RO55-1 (probabil) · 3. RO55-2 (probabil) · 4. RO76-1 (mărunt, reparat în T76) · 5. RO76-2 · restul ca în trecerea 59; RO74-4, RO74-5, RO75-1/2/3 intrate (P6-713, P6-714).
+
+## Trecerea 77 (2026-12-31 08:12–08:35) — `main` `989e2f72..7c210775` (P6-716, P6-717) și lista finală a probei de 200 de pași pe pachetul nou (nota centrului 07:17 (3))
+Am citit cod (OS `7c210775`; lista pe `cc24ac5`). Nimic în QEMU, nimic pe placă, nimic în depozitul OS. Predicția: `PREDICTIE-75.md`, scrisă înainte. Partea de siguranță: neatinsă.
+
+- **P6-716 = RO76-1 la literă — sigur.** `drivers/usb/hid.rs` și `main.rs` au aceleași sume de fișier (`82ed8bdc`) ca diff-ul din `reparatii-5/T76/`. De știut (mărunt, probabil, fără reparație): un al 4-lea octet fix care nu e rotiță, la un mouse care doar face clic fără să se miște, trece drept treaptă și nu se mai oprește (înainte: oprit după 64); de îndată ce mouse-ul se mișcă, se oprește ca înainte.
+- **P6-717 (`copiaza-pachet` primește bucățile din `SHA256SUMS`) — corect, sigur.** O bucată listată: suma din `SHA256SUMS` = cea din `index.json` (r. 198–201), mărimea = simboluri × lățime (r. 202–206), apoi se copiază cu celelalte fișiere, verificată de `SHA256SUMS` (r. 254–269) și recitită de `pk::check` (care hashează tot ce listează `SHA256SUMS`, `antrenare_pachet.rs` r. 77–85). Locul o socotește (`sizes`). Refuzul rămâne pentru numele fișierelor pachetului, `SHA256SUMS` și `*.tmp` (r. 192). Numele sunt simple pe ambele drumuri (`pk::sums` r. 55–58, `date_bucati::read_index` r. 85–87), deci copia scrie doar în `/disk/antrenare/pachet`.
+
+### Lista finală `LISTA-PROBA-200-PACHET-NOU.txt` (`54262ede…fb54`, 397 o., LF, fără CR)
+- **Nu scrie, nu mută și nu șterge `punct-513/punct.ck` (117.064), copia 88.000 din `deoparte/`, modelul 117.064 sau acordul — sigur.** Față de lista de la trecerea 74 (`40351365`, sigur) s-au schimbat doar două rânduri: `copiaza-pachet linia_noua_16x768` (scrie doar sub `/disk/antrenare/pachet`, urmărit de două ori: `copy_file` → `DEST/<nume simplu>`, `retire()` → `DEST/SHA256SUMS`) și `verifica-pachet linia_noua_16x768` (doar citește `/usb/antrenare/pachete/linia_noua_16x768`). Rândul plăcii e același (200 de pași, fără `--punct-513`: niciun punct, niciun model). `tools/verifica-rand.py` pe `cc24ac5` (rulat de mine): cele 5 rânduri PRIMITE.
+- **Ce se schimbă pe disc (de știut, nu pierdere):** `/disk/antrenare/pachet` devine pachetul nou; fișierele cu același nume ale lui S230 sunt înlocuite, `bucata_00027.bin` de la S218 rămâne. După probă, S230 nu mai e pe disc ca pachet (dacă mai trebuie, doar de pe stick). Copia vine **înaintea** verificării: un pachet refuzat de `verifica-pachet` ar fi deja pe disc (rândurile plăcii nu rulează, poarta P6-703).
+- **Drumul e echivalent cu verificarea pe disc — sigur:** rândul plăcii ia fiecare bucată întâi din `/disk/antrenare/pachet` (`read_index_in`, `date_bucati.rs` r. 97–107); toate sunt copiate acolo cu sumele aceluiași `SHA256SUMS`, deci resturile vechi nu sunt citite.
+- **Timpul (probabil):** copia citește ~1,41 GiB de pe stick la ~5 MB/s (măsurat la copiile de până acum) ≈ 5 min, `verifica-pachet` pe stick îi recitește ≈ 5 min, `pk::check` + verificarea bucăților la antrenare de pe disc ≈ 1 min, 200 de pași × 348 ms ≈ 70 s: ~13–15 min cu pornirea; `ceas 30` ajunge.
+
+### Constatări
+- **RO77-1 (lent / mărunt, probabil — reparat în `reparatii-5/T77/`):** o copie `REFUZAT` nu închide poarta listei. Dacă și scoaterea `SHA256SUMS` vechi pică (`ATENTIE: pachetul vechi a ramas pe disc`), stickul iese BUN și rândul plăcii rulează pe pachetul vechi de 12 straturi; în lista nopții 1 `punct-nou` ar scrie acordul pentru el (noapte pierdută; `punct.ck` e pus deoparte de `punct-deoparte` înainte). Reparația: un `copiaza-pachet` fără `GATA` / `DEJA PE DISC` închide poarta ca `verifica-pachet` (16 rânduri, `cargo check` trece, modelul `t77.py` TOATE TREC, azi DA greșeala). Nu oprește proba de azi: fără dubla cădere, drumul e cel bun.
+- **RO77-2 (lent, probabil, fără reparație):** bucățile se citesc de pe stick de două ori (copia, apoi `verifica-pachet` pe stick): ~5 min în plus pe listă. Se poate scoate când `/disk/antrenare/pachet` nu mai are resturi vechi (ștergerea cere „da”-ul lui Adrian); azi nu.
+
+### Predicția 75
+1 DA · 2 DA · 3 DA · 4 DA · 5 DA · 6 DA (RO77-1 e în poarta listei, scoasă la iveală de forma P6-717; RO77-2 lent) · 7 DA (0 pierderi) → 7 / 7.
+
+### Primele, acum
+1. **RO74-2 (startul de 16 straturi din pachet, nevăzut pe placă — proba de azi îl vede)** · 2. RO77-1 (reparat în T77) · 3. RO55-1 (probabil) · 4. RO55-2 (probabil) · 5. RO77-2 · 6. RO76-2 · restul ca în trecerea 59; RO76-1 intrat (P6-716).

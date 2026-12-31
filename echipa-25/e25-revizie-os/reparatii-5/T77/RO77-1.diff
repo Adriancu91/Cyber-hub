@@ -1,0 +1,38 @@
+diff --git a/kernel/src/shell/antrenare_copiaza_pachet.rs b/kernel/src/shell/antrenare_copiaza_pachet.rs
+index 03e8214a..458f9d8b 100644
+--- a/kernel/src/shell/antrenare_copiaza_pachet.rs
++++ b/kernel/src/shell/antrenare_copiaza_pachet.rs
+@@ -52,6 +52,9 @@ const BLOCK: usize = 1 << 20;
+ /// Free space kept on the disk beyond the copy (at most a sixteenth of a small disk).
+ const SPARE: u64 = 64 << 20;
+ const P: &str = "antrenare copiaza-pachet";
++/// RO77-1: what a whole copy prints (read by the automatic list, `auto.rs`): copied and checked, or already there.
++pub const DONE: &str = ": GATA: ";
++pub const THERE: &str = ": DEJA PE DISC: ";
+ /// The package's own file names (`antrenare pachet`'s four + `index.json`): never the name of a chunk.
+ const FILES_OF_PACKAGE: [&str; 5] = ["FORMAT.md", "ferestre.bin", "reteta.json", "start_f32.kgr", "index.json"];
+ 
+diff --git a/kernel/src/shell/auto.rs b/kernel/src/shell/auto.rs
+index e61f0e42..3b55f9ae 100644
+--- a/kernel/src/shell/auto.rs
++++ b/kernel/src/shell/auto.rs
+@@ -439,6 +439,19 @@ pub fn run_if_present() {
+             say(line);
+             out.add(line);
+         }
++        // RO77-1 (hub e25-revizie-os T77): a package copy of the list that did not end whole (`GATA: ... PACHET BUN` or
++        // `DEJA PE DISC`) holds back the package's rows too. The list may check the package on the stick by name, while the
++        // board rows read /disk/antrenare/pachet; if the copy failed and the old package kept its SHA256SUMS (its removal
++        // failed too), the rows would run on the old package and `punct-nou` would write the agreement for it.
++        if full.split_whitespace().take(2).eq(["antrenare", "copiaza-pachet"])
++            && !(text.contains(super::antrenare_copiaza_pachet::DONE) || text.contains(super::antrenare_copiaza_pachet::THERE))
++        {
++            super::antrenare_verifica_pachet::LIST_REFUSED.store(true, Ordering::SeqCst);
++            results.push(String::from("antrenare copiaza-pachet: NU TRECE: copia pachetului nu s-a incheiat (RO77-1)"));
++            let line = "auto: copia pachetului NU s-a incheiat (RO77-1): randurile listei care citesc pachetul nu ruleaza, `antrenare punct-nou` nu scrie acordul\n";
++            say(line);
++            out.add(line);
++        }
+         out.add(&format!("-- gata in {} ms\n", ms));
+         ran += 1;
+     }

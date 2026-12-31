@@ -1,0 +1,6 @@
+azi     | copia gata                       | randul de antrenare: RULEAZA pe pachetul de pe disc, forma 16x768
+reparat | copia gata                       | randul de antrenare: RULEAZA pe pachetul de pe disc, forma 16x768
+azi     | copia refuzata, vechiul ramas    | randul de antrenare: RULEAZA pe pachetul de pe disc, forma 12x768
+reparat | copia refuzata, vechiul ramas    | randul de antrenare: NU A RULAT
+azi: randul ruleaza pe pachetul vechi de 12 straturi dupa o copie esuata: DA (greseala)
+cu reparatia: TOATE TREC
