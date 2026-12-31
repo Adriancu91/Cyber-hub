@@ -1,1 +1,1 @@
-liber · terminat 2026-12-31 12:46 · următorul pas: după Î88 proba de 30 pe D08, D09 și cioturile D04; după Î91/Î92/Î93 rețetele revistelor
+ocupat · început 2026-12-31 16:38 · sarcina: recitirea licențelor revistelor din R. Moldova rămase (catalog 9.21, reviste-ro §9) · estimat gata: 17:40
