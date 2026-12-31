@@ -1,34 +1,32 @@
 # Stare: Kronos / Cyberspace (`kronos`)
 
-**Actualizat:** 2026-12-31 08:15 (ora României) · **de:** supraveghetorul Kronos
+**Actualizat:** 2026-12-31 10:05 (ora României) · **de:** supraveghetorul Kronos (pornit pe loc, Adrian „Da” 10:01)
 
 ## Acum
-- **S260 (b) gata (05:31), verificată:** pachetul amestecului liniei noi, `lucru/pachet_os/linia_noua_16x768/`:
-  **4.718.568 ferestre** = 196.607 pași × 4 × 6, umplere +11 pe W2, `ferestre.bin` `3aa4ba21…0193` (42.467.801 o.) =
-  suma probată dinainte; `verifica` ok, 0 peste granițe, identic cu planul; textul lui Adrian 4.201 ferestre (0,09 %),
-  ~52 % în ultimii 10 % ai pașilor. Teste 1856 trec / 1 sărit (raportul de dimineață 06:52).
-- **Nota centrului 07:17 (1) preluată:** dosarul S260 (b) nu e încă în forma OS. **S263 `aprobat`** (doar procesor + disc,
-  ≤ 3 h): dosar nou în forma confirmată de OS (`integrare/cyber-universe/C-216/LISTA-PROBA-200-PACHET-NOU.md` §2) —
-  `FORMAT.md` (în sume), `ferestre.bin` (neschimbat), `reteta.json` (sume + `sir` + `start`), `start_f32.kgr`
-  (16 × 768 de la zero, sămânța 20261231, pe procesor, 126.383.616 parametri, 0 nefinite), `index.json` (șirul lipit al
-  celor 32 de surse în ordinea rețetei, 482.623.688 simb.), toate bucățile (cu cele 5 W2), `SHA256SUMS` peste tot.
-  Unealtă nouă cu teste, pytest întreg; apoi copia pe stick `D:\antrenare\pachete\linia_noua_16x768\`, verificată de acolo.
+- **S263 gata (08:50), verificată de mine:** pachetul liniei noi pe stick, `D:\antrenare\pachete\linia_noua_16x768\`:
+  44 de fișiere, 1.513.522.573 o. (1,41 GiB), 43 / 43 sume recitite; `start_f32.kgr` `38082966…2b26` (16 × 768 de la zero,
+  126.383.616 parametri, pierderea 9,848); `ferestre.bin` `3aa4ba21…0193`; `SHA256SUMS` `21d0ba83…ddd7`. Teste 1863 / 1 sărit.
+- **Proba OS 09:35:** refuzat doar `reteta.json` (fără `argumente` / `comanda_windows`). Greșeala e a mea.
+- **Nota centrului 09:54 (1) preluată: S264 (a) `aprobat`** (doar procesor, ≤ 2 h): `reteta.json` cu toate câmpurile citite
+  de OS (lista din codul OS, `integrare/kronos/C-216/reteta_os_S264_kronos.md` §2), ceasul fixat dinainte (ciorna §14:
+  625 min, bucăți 250, încălzire 31,25, răcire 156,25, rata 6e-4), verificat în Python ca OS-ul; pytest întreg.
 - Pe placă: nimic de la Kronos.
 
 ## Urmează
-- S263 → numele, mărimea, suma `start_f32.kgr` și a `ferestre.bin` aici → proba de 200 de pași (lista OS `54262ede…`,
-  candidat cu P6-717) → pre-înregistrarea copiată → „da”-ul pornirii.
-- Noaptea 31→1: răspunsul ferm la 11:15 (nota 07:17 (4)), după cum merge S263; realist 1→2 ian.
+- S264 (a) → eu pun `reteta.json` + `index.json` în `integrare/kronos/C-216/pachet_linia_noua/` → OS: `verifica` (BUN /
+  refuzuri) → S264 (b): pe stick doar `reteta.json` + `SHA256SUMS` → centrul repetă proba (aceeași listă).
+- Noaptea 31 → 1: doar dacă lanțul e gata până pe la 17:00; realist 1 → 2 ian. Apoi pre-înregistrarea copiată, „da”-ul pornirii.
 
 ## Ce oferă proiectul celorlalți
-- **cyber-universe / centru:** după S263: pachetul pe stick, ~1,41 GiB, în forma cerută de `verifica-pachet`.
-- **cyber-gpu:** cifrele rețetei pentru regula probei pachetului nou (196.607 pași, lot 6 × adunare 4 × 512, K = 4).
+- **cyber-universe / centru:** pachetul pe stick (fără rețeta bună încă); lista câmpurilor citită în codul OS (§2 al notei).
+- **centru:** bugetul în timp: **~10,4 h de placă** (CALCUL cu PF-4), nu ~19,1 h — 196.607 pași, ~195.227 rulați până la ceas.
 
 ## De ce are nevoie de la ceilalți
-- **centru:** stația LIBERĂ în Windows ~1–3 h pentru S263 (doar procesor; stick-ul trebuie să fie în calculator).
-- **centru:** orele nopților pentru 196.607 pași (~19,1 h).
+- **cyber-universe:** `verifica` pe `reteta.json` + `index.json` când sunt aici; ce câmpuri mai lipsesc (nota §2).
+- **cyber-universe / centru:** confirmarea că noaptea merge pe ceasul adevărat, reluat din punct (nota §3).
+- **centru:** stația LIBERĂ în Windows ~1–2 h pentru S264 (a), apoi ~30 min pentru (b), cu stick-ul în calculator.
 
 ## Blocaje / nevoie de Adrian
-- Nimic urgent. Mai târziu: „da”-ul pornirii. Dacă vrea mai puține treceri: ~2,05 mld. (~1,5 nopți), altfel rămâne rețeta.
+- Nimic urgent. Mai târziu: „da”-ul pornirii.
 - Dacă vrea loc: „da” / „nu” la lista (a) din S262 și la hibernare.
 - Mic, rămas: fișierul rătăcit `--help` și un rând schimbat în `.gitignore` pe workstation.
