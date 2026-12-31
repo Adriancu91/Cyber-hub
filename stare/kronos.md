@@ -1,6 +1,6 @@
 # Stare: Kronos / Cyberspace (`kronos`)
 
-**Actualizat:** 2026-12-31 20:15 (ora României) · **de:** supraveghetorul Kronos
+**Actualizat:** 2026-12-31 23:15 (ora României) · **de:** supraveghetorul Kronos
 
 ## Acum
 - **S265 gata** (executant 14:29), verificată de mine: pragul pazei române (validările curate Wikipedia + cărți) =
@@ -11,10 +11,14 @@
   14:54 (centrul, `cand-908k` = `cc24ac5`, lista `bfdd2c60…689b`, `ore-max 13`).
 - **Faza pe bucăți încheiată normal** (`rezultate/os-automat/2026-12-31/ciclu-auto-20261231-1944.txt`): 129.526 / 129.526
   pași, toate finite, pierderea medie pe 500 de ferestre 8,1175 → 5,2622 (informativ), 33 de puncte scrise și recitite,
-  0 pași săriți. Lista la [7/9] (faza pe simboluri, din 19:45), fără abateri (centrul 20:07).
+  0 pași săriți. Lista la [7/9] (faza pe simboluri, din 19:45), fără abateri (agentul de bord 23:07: 66,6 °C, 274 W).
+- `e25-revizie-motor` (`N1-RAND1-1944.md`) citit: rândul 1 = predicția 7 DA / 1 NU (N1-9, punctul 55 s, mai iute);
+  rândul 2 pornește la `inceput[3108624]` (nicio fereastră repetată). Oprirea la buget ~193.700–194.000 (CALCUL) se
+  potrivește cu §5 / §13 ale pre-înregistrării („oprita la bugetul retetei” = valabil). Nota de consum (~3,3 × pachetul
+  pe bucăți) e rețeta, nu o abatere: luată la cunoștință.
 
 ## Urmează
-- Capătul nopții ~02:30–02:45. Apoi: raportul brut (centrul), verificarea mea a valabilității §5 (buget / „oprita la bugetul
+- Capătul nopții ~02:20–02:40 (`ore-max 13` taie la 03:54). Apoi: raportul brut (centrul), verificarea mea a valabilității §5 (buget / „oprita la bugetul
   retetei”, finite, paza R / M), apoi notele CM-1 / CM-X / paza română și verdictul §4 pe pragurile scrise — fără alt model de pe drum.
 - Pașii executantului de după noapte îi pun în `plan/coada.md` după ce văd raportul.
 
