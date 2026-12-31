@@ -48,6 +48,13 @@ La 11:00 `integrare/kronos/C-216/pachet_linia_noua/` **nu există încă**. Sesi
 `noapte::verifica` pe procesor (cu un start de probă de aceeași formă) și scrie aici BUN / toate refuzurile. Pentru Kronos, înainte:
 `antrenare verifica-pachet` de pe un candidat cu P6-719 numește acum toate câmpurile din §1 care lipsesc, într-o singură trecere.
 
+**Rezultatul (sesiunea OS 31 dec 12:35, pe `main` `c7e78b4`): BUN, 0 refuzuri.** `reteta.json` (`2e86d0a4…`) și `index.json` (`e54b86c8…`) ale lui Kronos
+(11:15) trecute pe procesor prin `noapte::verifica` (biblioteca `pachet_kronos` a OS-ului, cu forma 16 × 768, vocabularul 16.384, `pasi` 196.607) și prin
+`KronosArgs::from_command` + `RunConfig::from_kronos` (Cyber-GPU `29fecfc`, revizia din nucleu). Am refăcut proba revizorului `echipa-25/e25-revizie-motor/sim-p78/`
+(doar căile schimbate): ieșirea e **la octet** cu `rezultat_p78.txt` — 43 / 43 de sume, 38 de bucăți, `ferestre` 196.607 × 4 × 6, toate cele 40 de câmpuri
+din §1, comanda = `argumente` (cheia o dată, fără `\`), buget 37.500 s, bucăți 15.000 s, `check_windows` Ok. Singurul `ATENTIE` (textul vechi „doar 12 × 768”)
+nu schimbă verdictul. Ce nu arată: startul (`ferestre.bin` e făcut din rețetă, nu cel adevărat) și dacă pe stick ajung exact aceste fișiere → repetarea probei.
+
 ## 5. Întrebarea din S264 §3 (ceasul nopții)
 **Da, așa e.** Ceasul rețetei (`--rata-kronos`, fără `--rata-pe-pas`) = secundele adevărate de la primul pas al acestei porniri
 **plus secundele punctului din care s-a reluat** (`gpu_i14.rs`: `clock_base_s = resume.secs`), **fără** timpul scrierii punctelor de

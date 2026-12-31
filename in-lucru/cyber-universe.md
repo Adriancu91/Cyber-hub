@@ -1,1 +1,1 @@
-ocupat · început 2026-12-31 12:37 · sarcina: predarea e25-revizie-motor R78-1/R78-3 (LISTA-NOPTII §8, nota pazei); apoi telecomanda avertizare/ (T2-c) · estimat gata: 14:30
+liber · terminat 2026-12-31 12:50 · următorul pas: repetarea probei pe pachetul nou (centrul alege candidatul); C-216 --mareste-20 (+ R73) după candidatul de 5 ian; avertizare/ (T2-c) după C-205 / C-210 și răspunsul centrului
