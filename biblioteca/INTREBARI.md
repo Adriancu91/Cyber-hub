@@ -1222,3 +1222,21 @@ pagina articolului (4 din 5), niciodată în PDF (0 / 5). Nou față de celelalt
    program din text (numele autorului rămâne în manifest, cum cere CC BY); raft separat „arte (articole)”, cu anul; proba de 30.
 **RTSA** (*Revista Transilvană de Științe Administrative*): licența doar în DOAJ, pe site „© AMP”, 0 / 3 în PDF → trecută în
 `NU-SE-POATE.md` după regula deja dată (Î91, 19:26 p. 4); nu e întrebare.
+
+## Î94 (aprobare, punctele 1, 2 și 3) — *Dialogica* și *Psihologie* (R. Moldova): licența pusă de revistă, autorii păstrează drepturile (catalog 9.21)
+Fișa: `rafturi/reviste-ro.md` §9 (citit 31 dec, 16:38–16:55). Amândouă scriu CC BY pe site, niciuna în PDF (0 / 2 numere,
+0 / 6 articole); la amândouă autorii își păstrează drepturile. Diferența:
+- ***Dialogica*** (literatură, studii culturale; numere întregi în PDF, română curată): **revista** pune CC BY 4.0 „pe tot ce
+  publică”, ca SIFR (Î91) — deci depinde de răspunsul la Î91. DOAJ o are din 2021; acces deschis din 2019 (primul an al revistei).
+- ***Psihologie*** (UPS „Ion Creangă”): politica spune că **autorii** dau oricui dreptul de a folosi articolul liber (ca la
+  *Tyragetia* și, mai slab, ca declarația de la *Symbolon*, Î93), dar nu e o declarație semnată de autor; subsolul temei de site
+  scrie „Copyright. All rights reserved.” (textul temei, nu al revistei). Acces deschis din 2009 (DOAJ).
+1. Variante: (a) amândouă, **până la 31 dec 2022**: *Dialogica* 2019–2022 (13 numere, ~0,75 mil. de cuvinte, SOCOTIT din 2
+   numere MĂSURATE) și *Psihologie* 2009–2022 (~118 articole, ~0,4 mil., SOCOTIT); (b) doar *Psihologie* (licența dată în numele
+   autorilor), *Dialogica* după Î91; (c) amândouă deoparte, ca *Revista de Etnologie*. **Recomand (b)**, ca să fie aceeași regulă
+   ca la Î91 și Î93; *Dialogica* intră odată cu SIFR, dacă Î91 iese (a).
+2. Delicat (punctele 2 și 3): la *Psihologie* cercetări cu elevi, copii și pacienți (fără nume în cele 6 citite) și sfaturi de
+   psihologie → raft separat „psihologie (articole)”, cu anul, proba de 30 cu `DELICAT` urmărit (nume sau date de persoane: 0).
+   La *Dialogica*: textele literare citate în articole sunt ale altor autori (citate scurte, ca în orice studiu) — le las.
+3. Dacă (a) sau (b): în rețetă doar numele și afilierea autorilor păstrate în manifest (CC BY cere numele), e-mailurile scoase
+   prin program; foile de gardă (colegiul de redacție, cuprinsul) scoase prin regulă scrisă.
