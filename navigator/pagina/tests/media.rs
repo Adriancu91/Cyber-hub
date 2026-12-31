@@ -353,3 +353,8 @@ fn recording_what_is_captured_from_a_video() {
 fn captured_tracks_follow_the_element() {
     assert_eq!(run(include_str!("media/captura-capat.html")), ["ok 5"]);
 }
+
+#[test]
+fn recording_the_sound_captured_from_an_element() {
+    assert_eq!(run(include_str!("media/inregistrare-captura.html")), ["ok 3"]);
+}

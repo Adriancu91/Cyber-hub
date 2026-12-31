@@ -400,14 +400,13 @@ function capsAgain() {
   }
   for (const m of capRoots) if (!roots.has(m)) hMedia('caps', m.s.id);
   capRoots = new Set(roots.keys());
-  for (const [m, l] of roots) {
-    // (A file the page engine plays: its sound is decoded here too, as for a MediaElementAudioSourceNode.)
-    if (!m.own && !m.twin && m.bytes) m.twin = !!hMedia('twin', m.s.id, m.bytes.slice().buffer);
-    hMedia('caps', m.s.id, ...l);
-    ownSound(m);
-  }
+  for (const [m, l] of roots) { capTwin(m); hMedia('caps', m.s.id, ...l); ownSound(m); }
 }
 X.capsAgain = capsAgain;
+X.capSource = capSource;
+/** A file the page engine plays: its sound is decoded here too (as for a MediaElementAudioSourceNode), to be given. */
+function capTwin(m) { if (!m.own && !m.twin && m.bytes) m.twin = !!hMedia('twin', m.s.id, m.bytes.slice().buffer); ownSound(m); }
+X.capTwin = capTwin;
 function streamArrived(m) {
   // A film of a canvas has nothing to show before its first picture.
   const pictures = S(m.source).tracks ? [...S(m.source).tracks].filter((t) => S(t).kind === 'video') : [];

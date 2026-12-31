@@ -158,8 +158,29 @@ function recSound(s, last = false) {
   const c = a.from?.c;
   if (c !== undefined) {
     const heard = c.state === 'closed' ? null : hSound(c.cid, 'tapped', a.from.n);
-    if (heard !== null && heard !== undefined && s.state === 'recording' && S(a.track).enabled) got = hSound(0, 'opus', s.recId, c.rate, ch, s.audio, heard[0], heard[1]) ?? [];
+    // (A track captured from an element that plays a stream: only while all on the way play, part 337.)
+    const on = a.gate === null || !!X.capSource(a.gate)?.on;
+    if (heard !== null && heard !== undefined && s.state === 'recording' && S(a.track).enabled && on) got = hSound(0, 'opus', s.recId, c.rate, ch, s.audio, heard[0], heard[1]) ?? [];
     else if (heard && s.state === 'recording') got = hSound(0, 'opus', s.recId, c.rate, ch, s.audio, heard[0].byteLength / 4) ?? [];
+  } else if (a.root) {
+    // The sound captured from an element that plays a file, given while it plays (part 337). It comes a little ahead: what
+    // is ahead of the recording's time waits (`held`); when none comes, silence fills the time, so that the recording lasts
+    // as long as it took.
+    const h = hMedia('cap tapped', a.root.s.id, s.recId);
+    if (s.state === 'recording') {
+      if (h && X.capSource(a.track)?.on) {
+        if (a.held?.rate !== h[0]) a.held = { rate: h[0], l: new Float32Array(0), r: new Float32Array(0) };
+        const join = (x, y) => { const z = new Float32Array(x.length + y.byteLength / 4); z.set(x); z.set(new Float32Array(y.buffer ?? y, y.byteOffset ?? 0, y.byteLength / 4), x.length); return z; };
+        a.held.l = join(a.held.l, h[1]); a.held.r = join(a.held.r, h[2]);
+      } else if (h) a.held = null;
+      const time = (hNow() - s.began - s.pausedFor) / 1000, d = a.held;
+      if (d) {
+        const k = Math.min(d.l.length, Math.max(0, Math.round((time - a.givenS) * d.rate)));
+        if (k > 0) { got = hSound(0, 'opus', s.recId, d.rate, ch, s.audio, d.l.slice(0, k).buffer, d.r.slice(0, k).buffer) ?? []; d.l = d.l.slice(k); d.r = d.r.slice(k); a.givenS += k / d.rate; }
+      }
+      const due = time - a.givenS, rate = d?.rate ?? 48000;
+      if (due > 0.05) { const n = Math.floor(due * rate); got = got.concat(hSound(0, 'opus', s.recId, rate, ch, s.audio, n) ?? []); a.givenS += n / rate; }
+    }
   } else if (s.state === 'recording') {
     // (Silence, as long as the recording has lasted.)
     const t = hNow() - s.began - s.pausedFor, due = Math.max(0, Math.floor(t * 48) - a.given);
@@ -205,6 +226,7 @@ function recStop(r, error, name = 'InvalidModificationError') {
   if (s.state === 'recording' && s.stream.active) recSnap(s, true); // (what is on the canvas when it stops)
   if (s.recAudio) { const st = s.state; s.state = 'paused'; recSound(s, true); s.state = st; }
   if (s.sound?.from?.c && s.sound.from.c.state !== 'closed') hSound(s.sound.from.c.cid, 'tap', s.sound.from.n, false);
+  if (s.sound?.root) hMedia('cap tap', s.sound.root.s.id, s.recId, false);
   s.state = 'inactive'; s.round++;
   canvasKit().canvasFilm(null, 0, s.recId);
   addTimer(() => { if (error) dispatch(s, r, makeEvent(win.ErrorEvent, 'error', { error: new DOMException(error, name), message: error })); recFlush(r); recFire(r, 'stop'); }, 0, false, []);
@@ -242,13 +264,16 @@ class MediaRecorder extends EventTarget {
     const byTime = vt === undefined || !S(vt).canvasEl;
     const recVideo = k.kind !== 'audio' && may('vp8') && vt !== undefined, recAudio = may('opus') && at !== undefined;
     if (s.mimeType !== '' && !k.unknown && !(k.kind !== 'audio' && may('vp8') && s.stream.getVideoTracks().length) && !recAudio) fail('NotSupportedError', `'${s.mimeType}' cannot hold the tracks of this stream`);
-    const from = at ? S(at).info?.from : undefined;
+    // (A track captured from an element: the sound of its file, or of the stream it plays; part 337.)
+    const cap = at && !S(at).info?.from && S(at).info?.element ? X.capSource(at) : null;
+    const from = at ? S(at).info?.from ?? cap?.from : undefined, root = cap?.root ?? null;
+    if (root) { hMedia('cap tap', root.s.id, s.recId, true); X.capTwin(root); }
     const channels = from?.node ? Math.min(2, Math.max(1, S(from.node).count ?? 2)) : 2;
     if (from?.c && from.c.state !== 'closed') hSound(from.c.cid, 'tap', from.n, true);
     const chosen = recVideo && recAudio ? 'video/webm;codecs=vp8,opus' : recVideo ? 'video/webm;codecs=vp8' : recAudio ? 'audio/webm;codecs=opus' : 'video/webm';
     // About 0.8 at 2.5 Mbit/s, lower for fewer bits, never below 0.3.
     s.quality = Math.min(0.95, Math.max(0.3, 0.55 + Math.log2(Math.max(s.video, 1) / 2500000) * 0.1 + 0.25));
-    Object.assign(s, { tracks: s.stream.getTracks(), state: 'recording', began: hNow(), pausedFor: 0, pausedAt: 0, sent: 0, last: null, lastKey: null, sinceKey: 0, frames: [], started: false, recVideo, recAudio, channels, sound: { track: at, from, given: 0, sent: 0 } });
+    Object.assign(s, { tracks: s.stream.getTracks(), state: 'recording', began: hNow(), pausedFor: 0, pausedAt: 0, sent: 0, last: null, lastKey: null, sinceKey: 0, frames: [], started: false, recVideo, recAudio, channels, sound: { track: at, from, given: 0, sent: 0, root, gate: cap?.from ? at : null, givenS: 0, held: null } });
     const round = ++s.round;
     const took = () => {
       if (s.round !== round || s.state === 'inactive') return;

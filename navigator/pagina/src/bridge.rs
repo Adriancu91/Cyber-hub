@@ -201,6 +201,9 @@ pub struct Bridge<P: Pagina> {
     /// Who hears the sound captured from an element now (`captureStream()`, part 334): (context, node), by element. The
     /// prelude tells the whole list each time it changes (87-media.js `capsAgain`).
     caps: BTreeMap<Node, Vec<(u32, u32)>>,
+    /// What the recorders that write the sound captured from an element have not taken yet (part 337): by element, then by
+    /// recorder, (its rate, the left and the right channel).
+    cap_taps: BTreeMap<Node, BTreeMap<u32, (f64, [Vec<f32>; 2])>>,
     /// The sound decoders of `AudioDecoder` (87-decodor-sunet.js), by number.
     audio_dec: BTreeMap<u32, crate::sunet_dec::Decoder>,
     /// The Opus encoders of `AudioEncoder` (87-codor-sunet.js), by number.
@@ -868,12 +871,14 @@ impl<P: Pagina + 'static> Bridge<P> {
                 let ear = self.ears.get(&el).copied();
                 let caps = self.caps.get(&el).cloned().unwrap_or_default();
                 let speakers = ear.is_none() && self.own.contains_key(&el);
+                let taps = self.cap_taps.get(&el).is_some_and(|t| !t.is_empty());
                 let contexts = &self.sounds.contexts;
                 let rate = match (ear, caps.first()) {
                     // (Heard by a node: the sound goes there, at the rate of its context, and not to the speakers.)
                     (Some((c, _, _)), _) => contexts.get(&c).map(|x| x.rate),
                     (None, _) if speakers => Some(self.page.sound_rate()),
                     (None, Some(&(c, _))) => contexts.get(&c).map(|x| x.rate),
+                    (None, None) if taps => Some(48_000.0),
                     (None, None) => None,
                 };
                 let Some(rate) = rate else { return V::Null };
@@ -884,7 +889,7 @@ impl<P: Pagina + 'static> Bridge<P> {
                         None => return V::Null,
                     },
                 };
-                let whole = !caps.is_empty();
+                let whole = !caps.is_empty() || taps;
                 let Some((jumped, ch)) = f.sound_now(now, rate, if speakers { 0.2 } else { 0.1 }, whole) else { return V::Null };
                 // (Given whole for the captures: the element's own way out gets it with its volume.)
                 let scaled: Option<Vec<Vec<f32>>> = (whole && (ear.is_some() || speakers)).then(|| {
@@ -915,7 +920,37 @@ impl<P: Pagina + 'static> Bridge<P> {
                         x.feed(n, rate, Some(&ch));
                     }
                 }
+                for (r, [l, rt]) in self.cap_taps.get_mut(&el).into_iter().flat_map(|t| t.values_mut()) {
+                    if *r != rate {
+                        (*r, *l, *rt) = (rate, Vec::new(), Vec::new());
+                    }
+                    // (At most 10 s kept for a recorder that takes nothing.)
+                    if l.len() < 480_000 {
+                        let first = ch.first().map_or(&[][..], Vec::as_slice);
+                        l.extend_from_slice(first);
+                        rt.extend_from_slice(ch.get(1).map_or(first, Vec::as_slice));
+                    }
+                }
                 V::Null
+            }
+            // Recorder [2] writes the sound captured from [1] ([3] = on), or no more.
+            "cap tap" => {
+                let Some(el) = node(a, 1) else { return V::Null };
+                let t = self.cap_taps.entry(el).or_default();
+                if flag(a, 3) {
+                    t.entry(num(a, 2) as u32).or_insert((0.0, [Vec::new(), Vec::new()]));
+                } else {
+                    t.remove(&(num(a, 2) as u32));
+                }
+                V::Null
+            }
+            // What recorder [2] has not taken yet of the sound captured from [1]: [its rate, left, right], or null.
+            "cap tapped" => {
+                let Some((r, [l, rt])) = node(a, 1).and_then(|el| self.cap_taps.get_mut(&el)?.get_mut(&(num(a, 2) as u32))) else { return V::Null };
+                if l.is_empty() {
+                    return V::Null;
+                }
+                V::List(alloc::vec![V::Number(*r), float_bytes(&core::mem::take(l)), float_bytes(&core::mem::take(rt))])
             }
             // Who hears what is captured from [1] now, as (context, node) pairs after it; those left out hear silence at once.
             "caps" => {
@@ -3289,7 +3324,7 @@ impl<P: Pagina + 'static> Page<P> {
 
     /// The same, with the prelude kept in `cache` (first `None`) for the next pages: they start twice as fast.
     pub fn with_prelude(page: P, limits: Limits, cache: &mut Option<Prelude>) -> Result<Self, JsError> {
-        let mut engine = Engine::new(Bridge { page, hooks: BTreeMap::new(), selectors: Vec::new(), watch: 0, mirrors: false, targets: BTreeMap::new(), loose: Vec::new(), loose_mark: LOOSE, closed: 0, loose_groups: Vec::new(), hosts: BTreeMap::new(), shadows: BTreeMap::new(), focus: Rc::default(), maps: BTreeMap::new(), map_of: 0, drawings: Drawings::default(), shown: BTreeMap::new(), vp8: BTreeMap::new(), vp8_enc: BTreeMap::new(), own: BTreeMap::new(), ears: BTreeMap::new(), twins: BTreeMap::new(), caps: BTreeMap::new(), audio_dec: BTreeMap::new(), audio_enc: BTreeMap::new(),
+        let mut engine = Engine::new(Bridge { page, hooks: BTreeMap::new(), selectors: Vec::new(), watch: 0, mirrors: false, targets: BTreeMap::new(), loose: Vec::new(), loose_mark: LOOSE, closed: 0, loose_groups: Vec::new(), hosts: BTreeMap::new(), shadows: BTreeMap::new(), focus: Rc::default(), maps: BTreeMap::new(), map_of: 0, drawings: Drawings::default(), shown: BTreeMap::new(), vp8: BTreeMap::new(), vp8_enc: BTreeMap::new(), own: BTreeMap::new(), ears: BTreeMap::new(), twins: BTreeMap::new(), caps: BTreeMap::new(), cap_taps: BTreeMap::new(), audio_dec: BTreeMap::new(), audio_enc: BTreeMap::new(),
             sounds: Sounds::default(), feeds: Default::default(), rules: Default::default(), streams: Default::default(), packs: Default::default(), local: Local::default(), news: VecDeque::new(), marked: Vec::new(), apart: BTreeMap::new(), doubled: BTreeSet::new(), policed: false, work: Work::default() }, limits);
         let compiled = match cache {
             Some(p) => p.clone(),
