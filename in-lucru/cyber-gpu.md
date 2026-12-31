@@ -1,1 +1,1 @@
-ocupat · început 2026-12-31 10:12 · sarcina: verdictul probei pe pachetul nou (regula PN, cc24ac5 / cand-908k: pachet refuzat) + predarea e25 PREDICTIE-PN2 · estimat gata: 11:15
+liber · terminat 2026-12-31 11:00 (sesiunea 561) · următorul pas: răspunsul centrului la PN-0′; repetarea probei pe pachetul îndreptat (aceeași listă), apoi verdictul PN; N-3b / N-1 în primele minute ale nopții 1; proba 20 × 768 după candidat; F7N după 5 ian
