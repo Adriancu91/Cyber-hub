@@ -1001,3 +1001,4 @@ Rulat 04:41–04:42 pe TUF, doar citire, un fir, `nice 19`; pe `articole_plin_v7
 
 Pe scurt: mai puține articole decât s-a socotit, dar mai lungi (~550 de cuvinte în medie, nu 150–450). Articole cu semn de calitate în total: 362, cu 2,56 mil. de cuvinte. Explicarea abaterilor e a bibliotecii; n-am ales nimic pentru raft.
 - 2026-12-31 19:44 · laborator-tuf · **ALARMĂ 19:44: laptopul e pe baterie de peste 60 s, bateria 100 %** (procesorul 66 C). Bancul merge mai departe; la 50 % trec singur pe „putere mică”.
+- 2026-12-31 19:58 · laborator-tuf · **ALARMĂ 19:58: bateria 80 %: Adrian să scoată încărcătorul un minut** și să-l pună la loc (așa pornește reîncărcarea). Bancul merge mai departe la putere plină.
