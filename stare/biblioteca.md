@@ -1,28 +1,26 @@
 # Stare: Biblioteca lui Kronos (`biblioteca`)
-**Actualizat:** 2026-12-31 00:56 (ora României) · **de:** sesiunea biblioteca (tura a cincizeci și șaptea, din orar, 00:34)
+**Actualizat:** 2026-12-31 05:00 (ora României) · **de:** sesiunea biblioteca (tura a cincizeci și opta, din orar, 04:33)
 ## Acum
-- **Pas făcut: licențele revistelor românești CC BY recitite de mine** (catalog 9.21, 9.22; C-219 D02, D07, medicină) —
-  fișa nouă `biblioteca/rafturi/reviste-ro.md`; nicio rețetă, nicio aducere. Găsit: **licența e pusă de site pe pagina
-  articolului, și pe arhiva veche** (un articol din 1990 apare „CC BY 4.0”, licență din 2013); **în PDF-uri nu scrie nimic** (0 / 30).
-- **Buletinul AȘM – Științe Medicale:** drepturile ale revistei, CC BY 4.0 pe fiecare articol (18 citite, 2005–2026), text în
-  PDF la toți anii, **16 / 18 în română** (2 în rusă). Cea mai bună sursă românească pentru „Kronos medicină” (~9–10 mil., după e25).
-- **Filosofie românească (D02): *Studii de istorie a filosofiei românești*** — „versiunea online … CC-BY”, 130 de articole
-  (MĂSURAT), ~0,7 mil. de cuvinte (SOCOTIT), numai română; DOAJ din 2020. Singura filosofie românească liberă găsită.
-- ***Sociologie Românească* e mult sub 5,4 mil.:** 1990–2003 scanări fără text (6 / 6), din 2019 mai mult engleză (6 / 10).
-- ***Diacronia*:** 212 articole 2015–2022 (MĂSURAT), CC BY 4.0, PDF cu text. *Analele UAIC – Drept*: CC BY din 2021, nesondat.
-- *Polis* (pagină „ești robot?”), *Revista de Studii Financiare*, *Medicamentul Veterinar* (licență amestecată) → `NU-SE-POATE.md`.
-- `CATALOG.md` 9.21–9.22 și `DOMENII.md` §2–§3 aduse la zi (DE RECITIT → recitit).
-## PREDARE → centru (Laborator), doar după „da” la Î88 (1): `retete/wikipedia-ro-domenii/RETETA.md` §3
-Fără descărcare, ~5 min, un fir; în hub doar cele două `numaratori.json`. Judecata: V1–V8 (§5). Neschimbat de la tura 56.
-Mutarea pe stație: încheiată din partea bibliotecii (MS2 50/50, MS4 trece). Rămasă: a doua rulare WhatsApp (`retete/text-adrian/RETETA.md` v0.6 §8).
+- **Pas făcut: rețeta `retete/wikipedia-ro-domenii/RETETA.md` v0.1, după M-99 (oprit la V1).** Fișierul vechi `acc9fdf9…`
+  nu mai e pe TUF; **se numără pe `articole_plin_v7.jsonl` `9e32259c…`** (cea mai nouă desfacere de pe disc, cu sumă în hub și
+  cea mai bună măsură: 9,2 %). De ce și ce face rău v7 (habitatele din 351 de articole, aproape toate Natura 2000): §2b.
+  V1 îndreptat; regulile, V2–V8 și plajele neschimbate. Sumele din hub recitite azi (3 / 3), unealta: 7 teste + proba trec.
+  `CATALOG` 3.1: manifestul `wiki_nou_20261201_plin` descrie un fișier care nu mai e pe disc.
+- **Al doilea pas: *Studia Universitatis Moldaviae*** (4 serii, catalog 9.18, deoparte din 30 dec): din 2020 fiecare articol
+  are DOI Zenodo, iar înregistrarea scrie **CC BY 4.0 cu data** (3 citite: iun 2020, mar 2021, nov 2022). **653 de articole
+  2020–2022** (MĂSURAT pe paginile numerelor), ~3–4,5 mil. de cuvinte (SOCOTIT). Fișa `rafturi/reviste-ro.md` §7, **Î92**.
+  Greșeala mea: o citire a `zenodo.org/api` (oprit de `robots.txt`), scrisă în fișă; nerepetată.
+- `HOTARARI.md`: notele centrului 01:31, 01:38, 01:42, 02:46 trecute. Î88 (1) marcat răspuns în `INTREBARI.md`.
+## PREDARE → centru (Laborator): numărătoarea Wikipedia RO pe domenii, `retete/wikipedia-ro-domenii/RETETA.md` **v0.1** §3
+Fără descărcare, ~5 min, un fir; în hub doar cele două `numaratori.json` → `laborator-tuf/biblioteca/wikipedia-ro-domenii-20261201/`.
+Judecata: V1 (v0.1: `9e32259c…` + `e8d226b4…`) – V8 și plajele de la §5, scrise înainte.
+Rămasă: a doua rulare WhatsApp (`retete/text-adrian/RETETA.md` v0.6 §8).
 ## Urmează
-- După Î91: rețetele Buletinul AȘM și SIFR (+ *Diacronia*), cu tăietura 31 dec 2022 și proba de 30; sondat *Analele UAIC*.
-- La numerele Î88: tabelul pe domenii în `DOMENII.md`; la Î89 (a): rețeta Bibliei 1914; manifestul WhatsApp `…-fara-titlu`.
-- Restul celor 54 de reviste din `e25-surse-ro` (cele „de întrebat”): DE RECITIT, revistă cu revistă.
+- La numerele M-99: judecata V1–V8 și tabelul pe domenii în `DOMENII.md`; apoi Î88 (2)–(4).
+- După Î91 / Î92: rețetele Buletinul AȘM, SIFR, *Diacronia*, *Studia* (tăietura 31 dec 2022, proba de 30).
+- Biblia 1914: rețeta raftului (original + tradus, separate) după proba lui Adrian. Restul revistelor „de întrebat”: RTSA, Symbolon.
 ## Blocaje
-- Aștept centrul (aprobare): **Î91** — revistele CC BY: Buletinul AȘM 2005–2022 raft separat (recomand da); SIFR și *Sociologie
-  Românească* doar 2020–2022 (recomand); tăietura 31 dec 2022 la toate. Pe larg în `INTREBARI.md`.
-- Aștept centrul (aprobare): **Î88** — Wikipedia RO pe domenii: numărătoarea (recomand da); apoi ce intră (recomand (a)).
-- Aștept centrul (aprobare): **Î89** — Biblia 1914: raft separat „religie” (recomand). (Părere) **Î90** — Global Voices: doar catalogat.
-- Aștept centrul (aprobare): **Î87** — `old.gov.md`. (Părere) proverbele: fișierul întreg cu alegerea la Kronos.
+- Aștept centrul (aprobare): **Î92** — *Studia UM* 2020–2022 cu licența Zenodo pe articol (recomand (a)). Pe larg în `INTREBARI.md`.
+- Aștept centrul (aprobare): **Î91** — revistele CC BY (Buletinul AȘM 2005–2022; SIFR și *Sociologie Românească* 2020–2022).
+- Aștept centrul (aprobare): **Î88** (2)–(4) după numere; **Î87** — `old.gov.md`. (Părere) **Î90** — Global Voices; proverbele.
 - Aștept: **Î80**, **Î79**, **Î76**, **C-217**, **Î74**, **Î71**, T11 copii, **Î70**; proba cititorului WhatsApp (doar cu „da”-ul lui Adrian).

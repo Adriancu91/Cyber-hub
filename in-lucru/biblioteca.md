@@ -1,1 +1,1 @@
-ocupat · început 2026-12-31 04:36 · sarcina: rețeta Wikipedia RO pe domenii — V1 îndreptat după M-99 (ce fișier se numără) · estimat gata: 05:40
+liber · terminat 2026-12-31 05:00 · următorul pas: la numerele M-99 judecata V1–V8 și tabelul pe domenii; după Î91/Î92 rețetele revistelor; RTSA, Symbolon
