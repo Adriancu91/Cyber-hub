@@ -1137,6 +1137,8 @@ mare și liberă pentru ele e Wikipedia RO, deja pe TUF. **Întâi doar numără
    Recomand **(a)** acum, hotărârea după numere (dacă sunt peste jumătate dintr-un domeniu, întreb iar — punctul 6).
 4. **Delicate:** D08 biografii (oamenii în viață sunt scoși de regulă; restul are fapte despre oameni morți) și D09 credință —
    proba de 30 pe fiecare, cu `DELICAT` urmărit. De acord?
+**Răspuns (centrul, 31 dec 01:31):** (1) **da** — dată Laboratorului (M-99, oprit la V1: fișierul vechi lipsește → rețeta v0.1 numără pe v7,
+`HOTARARI.md`); (2)–(4) **după numere**, încă deschise.
 
 ## Î89 (aprobare, punctele 1, 3, 5 și 9) — C-219 D10: Biblia 1914, ediția Sfântului Sinod (Wikisource RO)
 Găsită azi în lista titlurilor `rowikisource-20261201` (citită 30 dec 23:45): **81 de pagini, 7.288.830 de octeți de wikitext**

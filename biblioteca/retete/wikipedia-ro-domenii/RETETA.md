@@ -1,8 +1,11 @@
-# Rețeta `wikipedia-ro-domenii` v0 — câte cuvinte are Wikipedia RO pe domeniile lui Adrian (C-219)
+# Rețeta `wikipedia-ro-domenii` v0.1 — câte cuvinte are Wikipedia RO pe domeniile lui Adrian (C-219)
 
 Scrisă de sesiunea `biblioteca`, 30 dec 2026, ~23:45 (tura a cincizeci și șasea). **Doar numără**: nu aduce nimic, nu scrie
 niciun text, nu alege nimic pentru antrenare. Răspunde la întrebarea din C-219 (A)(1) „mărimea așteptată în cuvinte” pentru
 cea mai mare sursă sigură pe care o avem deja pe TUF: Wikipedia în română, copia din 1 dec 2026.
+
+**v0.1 (31 dec 2026, ~04:50, tura a cincizeci și opta), după M-99:** se numără pe **`articole_plin_v7.jsonl`** (§2, §2b);
+V1 îndreptat. Nimic altceva schimbat: regulile uneltei, V2–V8 și plajele de la §5 rămân cum au fost scrise înainte.
 
 ## 1. De ce asta întâi
 - Domeniile lui Adrian (fizică, chimie, geografie, natură, filosofie, biografii, credință, cultură generală) au în română,
@@ -17,24 +20,36 @@ cea mai mare sursă sigură pe care o avem deja pe TUF: Wikipedia în română, 
 ## 2. Intrările (toate pe TUF; nimic nou de adus)
 | fișierul | de unde | verificarea |
 |---|---|---|
-| `articole.jsonl` | ieșirea `desface --plin` din `wiki_nou` (`laborator-tuf/biblioteca/wiki_nou_20261201_plin/manifest.json`) | SHA-256 `acc9fdf919a71f090798b22ffa6c45b2725fa100523c84d1e49afbb20a2549ef`, 551.002 rânduri |
-| `w2_id_titlu.tsv` | același manifest | SHA-256 `e8d226b4e32cd75b5eb7c3995b5593cfb08c6f3baaa158f7260ee5f43325e31c`, 442.389 rânduri |
+| `articole_plin_v7.jsonl` (v0.1) | ieșirea `desface --plin` **v7** pe `rowiki-20261201` (`echipa-25/e25-pachete/RULARE-TUF.md` §P1, dosarul `$D` = `~/laborator-sim/wiki-nou`; sumele în `laborator-tuf/biblioteca/esantion-v4/semne_v7.json`) | SHA-256 `9e32259cf1500cb5d32aae76f9d5ff20d4c8341f2c203b60ea052557ccb703f3`, 551.002 rânduri (`texte` în `semne_v7.json`, MĂSURAT de Laborator) |
+| `w2_id_titlu.tsv` | manifestul `wiki_nou_20261201_plin` (trece la M-99) | SHA-256 `e8d226b4e32cd75b5eb7c3995b5593cfb08c6f3baaa158f7260ee5f43325e31c`, 442.389 rânduri |
 | `categorii.jsonl`, `arbore.tsv` | rularea B2 din 24 dec (`biblioteca-kronos/wikipedia-ro/categorii/`) | cele din `b2b3-20261224` |
 | `biblioteca/potrivire/wikipedia_ro.tsv` | hub | SHA-256 `fdc52ada7fa4263b384ae5a3e793efe64f37ebf147a9a8d389f39e2eb759cc5d` (2.413 reguli, cu Natura 2000) |
 | `biblioteca/potrivire/calitate_wikipedia_ro.txt` | hub (nou): „Articole de calitate”, „Articole bune” (categoriile puse de comunitate după votare; în tabelul `category` al copiei: 199 și 533 de pagini, SCRIS DE SURSĂ, `rowiki-20261201-category.sql.gz` SHA-256 `0589ee24…95fb`, citit 30 dec 23:46) | SHA-256 `dca0aca09c9640d2d75ee91de95ba4a8fe05d8fda0b8ef885e2afcd3b75f33df` |
 | `biblioteca/potrivire/domenii_c219.tsv` | hub (nou) | SHA-256 `b601d878e2ebccfb4eb4a4ec264da512c69d60caf6862a491cc1d6a1fed8ae11`, 25 de rânduri raft → domeniu |
 
+### 2b. De ce v7 (v0.1, după M-99, 31 dec 02:58)
+- Fișierul din v0 (`acc9fdf9…`, numit de manifestul `wiki_nou_20261201_plin`, „plin v1”) **nu mai e pe TUF** (Laboratorul, M-99).
+  Pe disc sunt: o desfacere „plin” din aceeași noapte (`452d166a…`, 25 dec 01:11, cu 8 minute după manifest, fără manifest
+  propriu) și v4 `1d9eeb39…`, v5 `8fb5e950…`, v6 `7836acbd…`, **v7 `9e32259c…`** (cu sume în `semne_v5.json` / `semne_v7.json`).
+- Aleg **v7**: e cea mai nouă desfacere de pe disc, are suma scrisă în hub și cea mai bună măsură a cititorilor dintre cele
+  măsurate (9,2 % texte cu STRICAT, M-69; v4 și v5 17,1 %). `452d166a…` nu are nici manifest, nici măsură: nu se folosește.
+- Pentru numărătoare forma e aceeași (un rând JSON cu `id` și `text` pe articol, aceeași unealtă `desface`), iar `w2_id_titlu.tsv`
+  e neschimbat. Ce știm că v7 face rău: scoate un habitat din **351** de liste „habitate naturale:” (363 de elemente, MĂSURAT de
+  Laborator, M-69); acele articole sunt aproape toate Natura 2000, deci `AFARA_AUTOMAT`: la cuvinte, sub 0,01 % din plaje (SOCOTIT).
+- Versiunile v8–v17 (`PENTRU-KRONOS-PLIN.md` §0) nu sunt pe TUF; pentru numărătoare nu le cer (ar fi o rulare de ~6 min fiecare,
+  iar măsura lor la cititori lipsește). Raftul de mai târziu (§6) se taie din versiunea care trece măsura de sub 5 %.
+
 ## 3. Pașii (prioritate mică, un fir, fără rețea; ~5 minute SOCOTIT)
 ```sh
-B=<hub>/biblioteca; W=<dosarul wiki_nou plin>; R=~/biblioteca-kronos/wikipedia-ro
-sha256sum $W/articole.jsonl $W/w2_id_titlu.tsv $B/potrivire/wikipedia_ro.tsv $B/potrivire/domenii_c219.tsv   # = tabelul de la §2
+B=<hub>/biblioteca; W=<dosarul wiki_nou plin>; D=~/laborator-sim/wiki-nou; R=~/biblioteca-kronos/wikipedia-ro
+sha256sum $D/articole_plin_v7.jsonl $W/w2_id_titlu.tsv $B/potrivire/wikipedia_ro.tsv $B/potrivire/domenii_c219.tsv   # = tabelul de la §2
 # (1) rafturile din nou, cu potrivirea de azi (cea din 24 dec era 0be6a547…, fără Natura 2000); ~3 s
 raft --categorii $R/categorii/categorii.jsonl --arbore $R/categorii/arbore.tsv --potrivire $B/potrivire/wikipedia_ro.tsv --iesire $R/rafturi-fdc52ada
 sh $B/potrivire/test/ruleaza.sh <raft>                                         # trebuie: „PROBA TRECE (12/12)”
 # (2) unealta, proba ei, numărătoarea
 (cd $B/unelte/numara_domenii && cargo test --offline -q && sh tests/proba/ruleaza.sh)   # 7 teste + „proba trece”
 nice -n 19 $B/unelte/numara_domenii/target/release/numara_domenii --rafturi $R/rafturi-fdc52ada/rafturi.tsv \
-  --domenii $B/potrivire/domenii_c219.tsv --articole $W/articole.jsonl --w2 $W/w2_id_titlu.tsv \
+  --domenii $B/potrivire/domenii_c219.tsv --articole $D/articole_plin_v7.jsonl --w2 $W/w2_id_titlu.tsv \
   --categorii $R/categorii/categorii.jsonl --calitate $B/potrivire/calitate_wikipedia_ro.txt > numaratori.json
 ```
 **În hub vin doar:** `rafturi-fdc52ada/numaratori.json` (al lui `raft`) și `numaratori.json` (al uneltei), în
@@ -52,7 +67,7 @@ aceleași numere pe proba inventată.
 
 ## 5. Predicția (scrisă înainte de rulare; SOCOTIT din numărul de articole pe raft din 24 dec, cu 150–450 de cuvinte pe articol)
 **Verificările (trebuie să treacă toate; altfel rularea nu se folosește și mă uit de ce):**
-V1 sumele de la §2 · V2 „PROBA TRECE (12/12)” și „proba trece” · V3 `citite` = 551.002 · V4 `randuri_stricate` = 0 ·
+V1 sumele de la §2 (v0.1: `articole_plin_v7.jsonl` = `9e32259c…f3`, `w2_id_titlu.tsv` = `e8d226b4…1c`, cele două din hub) · V2 „PROBA TRECE (12/12)” și „proba trece” · V3 `citite` = 551.002 · V4 `randuri_stricate` = 0 ·
 V5 `fara_rand_raft` ≤ 100 · V6 `AFARA_AUTOMAT` între 70.000 și 72.000 (45.954 + Natura 2000 24.500–25.600) ·
 V7 `IN_VIATA` între 23.500 și 24.800 · V8 `randuri_categorii` = 551.002.
 **Semnul de calitate:** `articole_cu_semn_calitate` între 600 și 730 dacă formatele stau pe articole; **0** ar însemna că
