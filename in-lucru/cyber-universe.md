@@ -1,1 +1,1 @@
-ocupat · început 2026-12-31 15:40 · sarcina: P6-728 predarea telecomenzii T1-h (T1h-mutare.diff) · estimat gata: 16:40
+liber · terminat 2026-12-31 15:57 · următorul pas: raportul nopții 1 (centrul); textul „ATENTIE … 12 x 768” din verifica-pachet; C-216 --mareste-20 (+ R73) după candidatul de 5 ian
