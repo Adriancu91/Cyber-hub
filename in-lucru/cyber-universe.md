@@ -1,1 +1,1 @@
-ocupat · început 2026-12-31 05:38 · sarcina: P6-716 PREDAREA e25-revizie-os T76 (RO76-1 rotița USB la derulare lungă) · estimat gata: 06:30
+liber · terminat 2026-12-31 05:55 · următorul pas: lista probei de 200 de pași finală după numele pachetului de la Kronos (nota 20:31 (4)); C-216 --mareste-20 (+ R73) după candidatul de 5 ian
