@@ -1,0 +1,24 @@
+2027-01-01 00:03 tura 251
+**Ruleaza acum:** automatul este la pasul 7 din 9, un test pe placa video (196607 pasi planificati, lot 6). Raportul se scrie in /usb/auto/raport-20261231-1454.txt. Nu exista alte lucrari in coada.
+
+**Placa video:** 66,8 °C, nucleu la 1920 MHz, memorie la 9501 MHz, stare de performanta maxima (P0). Incarcarea bruta este 96 la nucleu si 72 la memorie.
+
+**Putere:** placa consuma 276,6 W din limita de 290 W (aproape 95%). Exista o incetinire cu codul 0x4, care **nu** este de la temperatura.
+
+**Calculator:** pornit de aproximativ 9 ore si 9 minute. Foloseste 5,4 GiB de memorie, iar 122 GiB sunt libere. Reteaua functioneaza la 100 Mb/s.
+
+**Abateri:** nu apar erori sau avertismente. Jurnalul nu arata inca pasii parcursi, viteza sau pierderile testului. Notele repetate „fereastra cu Adrian (P6-42)” si „scriere fara recitire” sunt doar informative.
+
+2027-01-01 00:14 tura 256
+**Ce ruleaza:** lista automata e la pasul 7 din 9, testul placii cu 196.607 pasi programati. Calculatorul e pornit de aproximativ 9 ore si 20 de minute.
+
+**Progres:** jurnalul nu arata inca pasi facuti, viteza sau pierderi pentru acest test. Testul e in desfasurare, nu terminat.
+
+**Placa video:** are 66,7–67 °C, ruleaza la viteza maxima (P0) si e incarcata 99%, iar memoria ei 71%. Ceasurile sunt de 1905 MHz pentru nucleu si 9501 MHz pentru memorie.
+
+**Consum:** 277,6 W dintr-o limita de 289 W (96%). Placa raporteaza o incetinire, dar nu din cauza temperaturii.
+
+**Memorie:** sunt folositi aproximativ 5,4 GB si liberi aproximativ 122 GB. Reteaua e conectata la 100 Mb/s.
+
+**Abateri:** nu apar erori sau avertismente. Jurnalul repeta doar acelasi grup de scrieri la placa (nota C-55).
+
