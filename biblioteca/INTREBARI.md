@@ -1210,7 +1210,7 @@ aici licența stă pe fiecare articol, de la publicare, în depozitul unde l-a p
    §7) și PDF-urile de pe site-ul revistei; proba de 30 cu `DELICAT` (drept, politică, elevi) și anul pe fiecare text.
 
 ## Î93 (aprobare, punctele 1 și 2) — *Symbolon* (Universitatea de Arte din Târgu Mureș): licența dată de autor, din declarația din dec 2020 (catalog 9.21)
-Fișa: `rafturi/reviste-ro.md` §8b (citit 31 dec, 12:36–13:05). Licența e scrisă pe site (CC BY 4.0, drepturile la autori) și pe
+Fișa: `rafturi/reviste-ro.md` §8b (citit 31 dec, 12:36–12:43). Licența e scrisă pe site (CC BY 4.0, drepturile la autori) și pe
 pagina articolului (4 din 5), niciodată în PDF (0 / 5). Nou față de celelalte reviste: **declarația pe care o semnează autorul**
 (PDF făcut 18 dec 2020) spune limpede că el autorizează publicarea „conform licenței … CC BY”. Pentru articolele mai vechi nu
 știm ce au semnat autorii; DOAJ o are abia din ian 2023 (după tăietura noastră); paginile vechi au fost urcate pe site în 2020.

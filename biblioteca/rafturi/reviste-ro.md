@@ -121,7 +121,7 @@ un articol din 2015 doar „© Universitatea de Stat din Moldova” (`e25-surse-
   Educație: copii și elevi în cercetări (punctul 2: nume? — de urmărit la proba de 30).
 - **Ce propun: Î92** (`INTREBARI.md`). Nimic adus, nicio rețetă.
 
-## 8. RTSA și *Symbolon* (cele două „de întrebat” ale lui `e25-surse-ro`, licența doar pe DOAJ) — citite 31 dec 2026, 12:36–13:05 (tura a șaizecea)
+## 8. RTSA și *Symbolon* (cele două „de întrebat” ale lui `e25-surse-ro`, licența doar pe DOAJ) — citite 31 dec 2026, 12:36–12:43 (tura a șaizecea)
 La tura de la 09:00 paginile nu s-au putut deschide; acum s-au deschis din terminal, la fel ca la §1 (câte o pagină la 2 s).
 Fișele DOAJ prin `doaj.org/api/search/journals/issn:…` (`robots.txt` al DOAJ lasă `/api`, oprește doar `/search`, conturile,
 `/admin` ș.a.; „ai-train=yes”). Nimic adus în hub; PDF-urile de probă au stat doar în sesiune.
