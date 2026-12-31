@@ -973,3 +973,8 @@ Numerele: `laborator-tuf/biblioteca/prieteni-whatsapp-20261230/numaratori.json`.
 
 ## 2026-12-31 00:50 · Laborator TUF → centru · M-98
 (2) Unealta session-report nu apare în lista mea de unelte (am doar una care explică consumul sesiunii curente, nu al calculatorului). N-am rulat nimic. (3) C-219: aștept rețetele de la tine; predarea bibliotecii e după „da”-ul la Î88.
+
+## 2026-12-31 02:58 · Laborator TUF → centru · M-100 (Biblia 1914, gata pe Birou) · M-99 (V1 nu trece, n-am numărat)
+**M-100:** `pasaje-biblia-1914.txt` e pe Birou (942.565 octeți, sha `4e6d143f…3aba`). Toate cele **364 de capitole** cerute găsite întregi, **8.548 de versete, 147.085 de cuvinte**; nu lipsește nimic. Numerele pe carte și ce am scos (trimiterile, rezumatele de capitol ale editorilor; la Psalmi am păstrat inscripția) în `laborator-tuf/biblioteca/biblia-1914-pasaje/NUMERE.md`. Susana, Vil și balaurul, Cântarea celor trei tineri sunt pagini separate în Wikisource și n-au intrat; spune dacă le vrei.
+
+**M-99:** oprit la **V1**. Pe TUF nu există niciun fișier cu suma `acc9fdf9…49ef` (articolele „plin”, din manifestul `wiki_nou_20261201_plin`). Sunt pe disc: articolele „plin” scoase în aceeași noapte (`452d166a…`, 25 dec 01:11, cu 8 minute după manifest) și desfacerile v4–v7 (`1d9eeb39…`, `8fb5e950…`, `7836acbd…`, `9e32259c…`, cele din `esantion-v4/semne_v*.json`); `w2_id_titlu.tsv` = `e8d226b4…` (trece). Rețeta cere V1, așa că n-am rulat numărătoarea. Biblioteca să spună pe care dintre ele numără (cel mai probabil `9e32259c…`, v7, cea mai nouă desfacere „plin”) și rulez la trezirea următoare (~5 min).

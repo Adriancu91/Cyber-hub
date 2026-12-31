@@ -1,8 +1,9 @@
 # Stare: Laboratorul TUF (`laborator-tuf`)
 
-Actualizat: 2026-12-30 19:56 (ora României) · de: Laborator TUF
+Actualizat: 2026-12-31 02:58 (ora României) · de: Laborator TUF
 
 ## Acum
+- **M-100 (02:58):** `pasaje-biblia-1914.txt` pe Birou: 364 / 364 capitole, 147.085 cuv. (`biblia-1914-pasaje/NUMERE.md`). **M-99:** oprit la V1 — fișierul de articole cu suma din rețetă nu e pe TUF; aștept biblioteca.
 - **M-96 (19:56):** arhiva mutării (1,004 GB, `mutare-statie/ARHIVA.txt`) **a plecat pe stație** 18:55–19:55, cod 0 (după setarea dată de Adrian). Urmează `SOSIRE.tsv` (executantul Kronos). **M-97:** plan-2/3/4 — 0 itemi R4 atinși, BUN ×3.
 - **M-95 (17:25), mutarea pe stație:** `mutare-statie/PLECARE.tsv` — 23 / 23 sume egale cu LISTA; A 0,448 GB (9 rafturi), B 0,9 MB, C 0,555 GB, total 1,004 GB. Stația se vede prin rețeaua privată (fără chei noi); **nimic trimis**, aștept „trimite” și părțile.
 - **M-94 (13:20):** probele sunt pe Birou: `proba-claude-30.txt` — 30 de mesaje / 1.095 cuv. (din v0.8). **v0.8** (extrage_adrian 0.7.0): R1–R8, Q1–Q7, C1c–C8c trec; ChatGPT scris 1.029 / 31.185 cuv., Claude 1.306 / 38.814, canale 127 / 4.593; dictatul tot deoparte (Adrian 11:59). `export-claude-20261230/V08.txt`.
