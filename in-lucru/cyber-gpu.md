@@ -1,1 +1,1 @@
-liber · terminat 2026-12-31 14:42 (sesiunea 562) · următorul pas: N-3b / N-1 / N-1b în primele minute ale nopții 1 (pe cc24ac5, pachetul nou); proba 20 × 768 după candidat; F7N după 5 ian
+ocupat · început 2026-12-31 20:10 · sarcina: verdictul N-1 / N-1b / N-3b pe primul raport al nopții 1 (ciclul 1944) · estimat gata: 21:40
