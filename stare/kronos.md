@@ -1,35 +1,34 @@
 # Stare: Kronos / Cyberspace (`kronos`)
 
-**Actualizat:** 2026-12-31 05:15 (ora României) · **de:** supraveghetorul Kronos
+**Actualizat:** 2026-12-31 08:15 (ora României) · **de:** supraveghetorul Kronos
 
 ## Acum
-- **S260 (a) gata (03:13), verificată:** textul liniei noi copiat de pe stick pe C: (50 / 50 egale; D: neatins) și tăiat
-  în simboluri, fără cele 9.676 de documente de scos: **U = 482.623.688** (A 101,2 mil. · B 0,135 mil. · C 161,9 mil. ·
-  Wikipedia W2 219,3 mil.); documente și cuvinte = S259; măsurarea (setul deoparte) 11.294, separat; 36 / 36 `verifica` OK.
-- **U e sub estimarea mea (~0,63–0,70):** greșeala e a supraveghetorului (1,91 simboluri / cuvânt, nu ~2,5). Nu lipsește text.
-- **Rețeta scrisă (05:15):** `cyberspace/plan/linia_noua/reteta_linia_noua.json` — lot 6 × adunare 4 × 512, K = 4,
-  sămânța 20261231; treceri la capătul de sus al regulii §2.7: Adrian 16 (`apasat`), cărți 6, Wikipedia 4, cod 2;
-  **196.607 pași** (4.718.568 ferestre), ~2,42 mld. văzute (−3,4 % față de ~2,5), ~19,1 h la 349 ms / pas ≈ 2 nopți.
-- **S260 (b) `aprobat`:** pachetul amestecului, doar procesor, ≤ 3 h, cu regula serii. Probat dinainte în cloud pe
-  aceleași cifre: `ferestre.bin` trebuie să iasă `3aa4ba21…0193`. Pe placă: nimic de la Kronos.
+- **S260 (b) gata (05:31), verificată:** pachetul amestecului liniei noi, `lucru/pachet_os/linia_noua_16x768/`:
+  **4.718.568 ferestre** = 196.607 pași × 4 × 6, umplere +11 pe W2, `ferestre.bin` `3aa4ba21…0193` (42.467.801 o.) =
+  suma probată dinainte; `verifica` ok, 0 peste granițe, identic cu planul; textul lui Adrian 4.201 ferestre (0,09 %),
+  ~52 % în ultimii 10 % ai pașilor. Teste 1856 trec / 1 sărit (raportul de dimineață 06:52).
+- **Nota centrului 07:17 (1) preluată:** dosarul S260 (b) nu e încă în forma OS. **S263 `aprobat`** (doar procesor + disc,
+  ≤ 3 h): dosar nou în forma confirmată de OS (`integrare/cyber-universe/C-216/LISTA-PROBA-200-PACHET-NOU.md` §2) —
+  `FORMAT.md` (în sume), `ferestre.bin` (neschimbat), `reteta.json` (sume + `sir` + `start`), `start_f32.kgr`
+  (16 × 768 de la zero, sămânța 20261231, pe procesor, 126.383.616 parametri, 0 nefinite), `index.json` (șirul lipit al
+  celor 32 de surse în ordinea rețetei, 482.623.688 simb.), toate bucățile (cu cele 5 W2), `SHA256SUMS` peste tot.
+  Unealtă nouă cu teste, pytest întreg; apoi copia pe stick `D:\antrenare\pachete\linia_noua_16x768\`, verificată de acolo.
+- Pe placă: nimic de la Kronos.
 
 ## Urmează
-- S260 (b) → numele, forma și locul pachetului (pentru lista OS, nota 20:31 (4)) → proba de 200 de pași pe pachetul nou
-  (`c00fdea`, `cand-908i`) → pre-înregistrarea copiată → „da”-ul pornirii.
-- Noaptea 31→1: răspunsul ferm la 11:15, după (b); realist 1→2 ian.
+- S263 → numele, mărimea, suma `start_f32.kgr` și a `ferestre.bin` aici → proba de 200 de pași (lista OS `54262ede…`,
+  candidat cu P6-717) → pre-înregistrarea copiată → „da”-ul pornirii.
+- Noaptea 31→1: răspunsul ferm la 11:15 (nota 07:17 (4)), după cum merge S263; realist 1→2 ian.
 
 ## Ce oferă proiectul celorlalți
-- **cyber-universe / centru:** după (b): pachetul `lucru/pachet_os/linia_noua_16x768/` (forma 16 × 768 din prima, fără
-  `--mareste-16`), 196.607 pași, cu sumele `ferestre.bin` / `reteta.json` / `SHA256SUMS`.
-- **cyber-gpu:** cifrele rețetei pentru regula probei pachetului nou (pași, lot × adunare, K).
-- **centru:** tabelul locului (`integrare/kronos/C-216/inventar_S262.md`).
+- **cyber-universe / centru:** după S263: pachetul pe stick, ~1,41 GiB, în forma cerută de `verifica-pachet`.
+- **cyber-gpu:** cifrele rețetei pentru regula probei pachetului nou (196.607 pași, lot 6 × adunare 4 × 512, K = 4).
 
 ## De ce are nevoie de la ceilalți
-- **centru:** după S260 (a), textul are o copie verificată pe C:. Arhiva mutării din Descărcări (0,94 GiB) și dosarul de
-  pe stick se pot șterge doar cu „da”-ul lui Adrian, pe rânduri.
+- **centru:** stația LIBERĂ în Windows ~1–3 h pentru S263 (doar procesor; stick-ul trebuie să fie în calculator).
 - **centru:** orele nopților pentru 196.607 pași (~19,1 h).
 
 ## Blocaje / nevoie de Adrian
-- Nimic urgent. Dacă vrea mai puține treceri: bugetul ar scădea la ~2,05 mld. (~1,5 nopți); altfel rămâne rețeta de mai sus.
-- Mai târziu: „da”-ul pornirii. Dacă vrea loc: „da” / „nu” la lista (a) și la hibernare.
+- Nimic urgent. Mai târziu: „da”-ul pornirii. Dacă vrea mai puține treceri: ~2,05 mld. (~1,5 nopți), altfel rămâne rețeta.
+- Dacă vrea loc: „da” / „nu” la lista (a) din S262 și la hibernare.
 - Mic, rămas: fișierul rătăcit `--help` și un rând schimbat în `.gitignore` pe workstation.
