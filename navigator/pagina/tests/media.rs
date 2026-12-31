@@ -348,3 +348,8 @@ fn recording_what_is_captured_from_a_video() {
     let lines = std::thread::Builder::new().stack_size(16 << 20).spawn(work).unwrap().join().unwrap();
     assert_eq!(lines, ["ok 5"]);
 }
+
+#[test]
+fn captured_tracks_follow_the_element() {
+    assert_eq!(run(include_str!("media/captura-capat.html")), ["ok 5"]);
+}
