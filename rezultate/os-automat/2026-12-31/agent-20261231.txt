@@ -14,3 +14,9 @@
 - **Abatere:** la 666 s, firul 14 s-a oprit cu codul **-9**, adica a fost oprit fortat, nu a terminat normal. Imediat dupa, agentul a cerut din nou cheile (GitHub si Claude).
 - **De stiut:** placa de retea a pornit fara semnalul „gata” de la memoria ei interna (LAN_INIT_DONE), dar legatura functioneaza. Pasii acestei placi sunt testati doar pe model, nu pe calculator real.
 
+2026-12-31 13:30 tura 1
+**Acum:** lista automata e la pasul 4 din 5, un test pe placa (200 de pasi). Raportul se scrie in `/usb/auto/raport-20261231-1323.txt`. Testul nu s-a terminat inca, iar jurnalul nu arata pasii facuti, viteza sau pierderile.
+**Calculatorul:** pornit de vreo 6 minute. Memorie libera aproximativ 130 GB, folosita aproximativ 200 MB. Temperatura nu apare in date.
+**Retea:** conectata la 100 Mb/s (nu la 1 Gb/s), adresa primita normal.
+**Abateri:** nicio eroare si niciun avertisment. Placa de retea a raportat la pornire ca un pas de initializare (LAN_INIT_DONE) nu a venit, dar legatura functioneaza. Oprirea de urgenta e activa, cu limita de 1 ora.
+
