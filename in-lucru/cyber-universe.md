@@ -1,1 +1,1 @@
-liber · terminat 2026-12-31 12:40 · următorul pas: predarea telecomenzii avertizare/ (T2-c); verificarea reteta.json + index.json ale lui Kronos când apar în integrare/kronos/C-216/pachet_linia_noua/; C-216 --mareste-20 (+ R73) după candidatul de 5 ian
+ocupat · început 2026-12-31 12:37 · sarcina: predarea e25-revizie-motor R78-1/R78-3 (LISTA-NOPTII §8, nota pazei); apoi telecomanda avertizare/ (T2-c) · estimat gata: 14:30
