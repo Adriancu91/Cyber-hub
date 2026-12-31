@@ -5680,8 +5680,11 @@ impl Vm {
                 let items = self.iterate_to_vec(&src)?;
                 if let Value::Obj(ao) = a {
                     for v in items {
-                        let len = self.array_len(ao) as u32;
-                        self.create_data(ao, PropKey::index(len), v)?;
+                        // As for `[a, b]` (`ArrayPush`): the fast way when the array is a plain one (part 341).
+                        let len = self.array_len(ao);
+                        if !self.fast_set_elem(ao, len, &v)? {
+                            self.create_data(ao, PropKey::index(len as u32), v)?;
+                        }
                     }
                 }
             }
@@ -5690,7 +5693,9 @@ impl Vm {
                 let o = self.peek(0);
                 if let Value::Obj(oo) = o {
                     let k = PropKey::Str(self.kname(n));
-                    self.create_data(oo, k, v)?;
+                    if let Err((k, v)) = self.put_field(oo, k, v) {
+                        self.create_data(oo, k, v)?;
+                    }
                 }
             }
             Op::DefineFieldElem => {
@@ -5699,7 +5704,9 @@ impl Vm {
                 let o = self.peek(0);
                 if let Value::Obj(oo) = o {
                     let k = self.to_property_key(&kv)?;
-                    self.create_data(oo, k, v)?;
+                    if let Err((k, v)) = self.put_field(oo, k, v) {
+                        self.create_data(oo, k, v)?;
+                    }
                 }
             }
             Op::DefineGetter(n) | Op::DefineSetter(n) => {
@@ -7079,6 +7086,24 @@ impl Vm {
             _ => Desc::data(f, true, false, true),
         };
         self.define_or_throw(*oo, k, d)
+    }
+
+    /// CreateDataProperty (7.3.5) of an object literal's field, straight on an ordinary, extensible object (part 341):
+    /// an absent key is added, a configurable one becomes `{ value: v, writable, enumerable, configurable: true }`.
+    /// Any other case gives the key and value back, for the whole way.
+    fn put_field(&mut self, o: ObjId, k: PropKey, v: Value) -> Result<(), (PropKey, Value)> {
+        let Some(ob) = self.obj_mut(o) else { return Err((k, v)) };
+        if ob.bare != 0 || ob.fixed == 2 || !ob.extensible || !matches!(ob.kind, Kind::Ordinary) {
+            return Err((k, v));
+        }
+        match ob.props.find(&k) {
+            None => ob.props.insert_new(k, Prop::data(v, true, true, true)),
+            Some(i) => match ob.props.prop_at_mut(i) {
+                Some(p) if p.configurable => *p = Prop::data(v, true, true, true),
+                _ => return Err((k, v)),
+            },
+        }
+        Ok(())
     }
 
     /// A method (`kind` 0), getter (1) or setter (2) of a class or an object literal put straight on an ordinary,
