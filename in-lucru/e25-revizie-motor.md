@@ -1,1 +1,1 @@
-liber · terminat 2026-12-31 11:39 · următorul pas: raportul repetării probei pe pachetul nou (PREDICTIE-PN3-repetare + PREDICTIE-PN-08988c7), lista nopții 1, sau o notă a centrului
+ocupat · început 2026-12-31 14:27 · sarcina: raportul repetării probei pe pachetul nou (proba-p200b) față de PREDICTIE-PN3 + lista nopții 1 · estimat gata: 15:30
