@@ -4434,7 +4434,8 @@ impl Vm {
             if self.fatal.is_some() {
                 return Err(Value::Empty);
             }
-            if (self.allocs_since_gc > self.gc_after || self.released_now > 24) && self.native_depth <= self.gc_base + 1 {
+            // (Past 24 realms let go, `gc_after` is 0: one question, part 351.)
+            if self.allocs_since_gc > self.gc_after && self.native_depth <= self.gc_base + 1 {
                 self.gc();
             }
             let fi = self.frames.len().wrapping_sub(1);
@@ -8068,6 +8069,10 @@ impl Vm {
             if r != 0 && !self.released.contains(&r) {
                 self.released.push(r);
                 self.released_now += 1;
+                if self.released_now > 24 {
+                    // The collector comes at the next step it may (it sets the threshold again).
+                    self.gc_after = 0;
+                }
                 if let Some(g) = self.guards.get_mut(&global) {
                     *g = None;
                 }
