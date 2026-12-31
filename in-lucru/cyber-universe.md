@@ -1,1 +1,1 @@
-ocupat · început 2026-12-31 17:38 · sarcina: RO80-1 (e25-revizie-os, trecerea 80) — derularea căutată și după mutările de ferestre (encode.rs) · estimat gata: 18:45
+liber · terminat 2026-12-31 17:55 · următorul pas: raportul nopții 1 (centrul); textul „ATENTIE … 12 x 768” din verifica-pachet; C-216 --mareste-20 (+ R73) după candidatul de 5 ian
