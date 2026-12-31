@@ -1240,3 +1240,29 @@ Fișa: `rafturi/reviste-ro.md` §9 (citit 31 dec, 16:38–16:45). Amândouă scr
    La *Dialogica*: textele literare citate în articole sunt ale altor autori (citate scurte, ca în orice studiu) — le las.
 3. Dacă (a) sau (b): în rețetă doar numele și afilierea autorilor păstrate în manifest (CC BY cere numele), e-mailurile scoase
    prin program; foile de gardă (colegiul de redacție, cuprinsul) scoase prin regulă scrisă.
+
+## Î95 (aprobare, punctele 1, 2 și 3) — încă șase reviste cu text românesc și CC pe site: *LLF*, *JAS*, *Philologia*, *Transilvania*, *HUI*, *Terra Sebus* (catalog 9.21)
+Fișa: `rafturi/reviste-ro.md` §10 (citit 31 dec, 20:38–21:10). Toate scriu CC pe site și **niciuna în PDF** (0 / 32 de PDF-uri
+citite la aceste șase); la toate autorii își păstrează drepturile. Le împart după cine dă licența, ca la Î93 / Î94:
+- **Licența dată sau primită de la autori** (ca *Tyragetia*, *Psihologie*): ***Limbă, Literatură, Folclor*** — „autorii acordă
+  oricărei terțe părți dreptul de a utiliza articolul în mod liber”, iar revista „© 2020 … licențiată CC BY 4.0” (anul scris:
+  2020); ≥ 70 de articole 2020–2022, ~0,25 mil. de cuvinte (SOCOTIT), română 5 / 5. ***Jurnalul Artelor Spectacolului*** —
+  autorii, publicând, „agree that their articles are distributed under” CC BY 4.0; 149 de articole 2009–2022 (MĂSURAT în datele
+  site-ului), ~0,5 mil. (SOCOTIT), mai ales română; nu scrie un an (DOAJ: 2009).
+- **Licența pusă de revistă** (ca *Dialogica*, deci după Î91 / Î94): ***Philologia*** (CC BY 4.0 „tuturor materialelor”; 132 de
+  articole 2020–2022, ~0,5 mil.; DOAJ: din 2013), ***Transilvania*** (CC BY 4.0, „authors retain the copyright”; PDF doar din
+  ~2016; ~5 mil. SOCOTIT, nesigur), ***Historia Universitatis Iassiensis*** (CC BY-SA 4.0 în subsolul site-ului, „© 2017
+  Editura…”; 85 de PDF-uri 2010–2022, ~0,6 mil.), ***Terra Sebus*** („Creative Commons Attribution License” fără versiune,
+  plus „site-ul și metadatele … CC BY-SA”; 477 de PDF-uri 2009–2022, nemăsurat în cuvinte).
+1. Variante: (a) *LLF* (din 2020, anul scris de revistă) și *JAS* (din anul DOAJ, 2009) acum, până la 31 dec 2022; celelalte
+   patru odată cu răspunsul la Î91 / Î94 (aceeași regulă ca *Dialogica*); (b) toate șase acum, până în 2022; (c) toate deoparte.
+   **Recomand (a).** La *Terra Sebus*, dacă iese, CC BY-SA (licența mai strictă dintre cele două scrise), cu numele autorilor.
+2. *Transilvania* e cea mai mare (~5 mil.) dar cifra e SOCOTITĂ din 6 numere; înainte de rețetă aș număra pe toate cele ~70 de
+   numere 2016–2022 (doar paginile, fără aducere). Aștept „da” și pentru numărătoare.
+3. Delicat: *Terra Sebus* (arheologie, istorie locală: nume din documente vechi — punctul 2, slab); *JAS* (interviuri cu oameni
+   de teatru în viață; fotografiile cu „©” sunt imagini, nu intră). În rețetă: numele și afilierea autorilor în manifest (CC le
+   cere), e-mailurile scoase prin program, foile de gardă scoase prin regulă scrisă; diacriticele cu sedilă (ş, ţ) aduse la
+   virgulă prin program (codare, nu ortografie).
+Doar de știut: *Anuarul Arhivei de Folclor* (CC BY 4.0, dar „arhiva istorică … clarificată separat”; ≤ 2022 doar anul 2022) și
+*Biserica Ortodoxă Română* (religie, raftul lui Adrian) — catalogate, nu propun nimic acum. *Legea și Viața*: deoparte, ca *Revista
+de Etnologie* („© Legea şi viaţa” în fiecare PDF).
