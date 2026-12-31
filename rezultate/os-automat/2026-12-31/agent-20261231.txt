@@ -242,3 +242,32 @@
 
 **Lipsesc:** pasii parcursi, viteza, pierderile si temperatura nu apar inca in datele primite.
 
+2026-12-31 18:52 tura 111
+**Ce ruleaza:** lista automata e la testul 6 din 9 (test pe placa video, 196.607 pasi, lot de 6). Calculatorul e pornit de aproximativ 3 ore si 58 de minute.
+
+**Progres:** randurile noi nu arata pasul atins, viteza sau pierderile. Contin doar scrieri de rutina catre placa video.
+
+**Placa video:** 62,6 °C, ceas nucleu 1950 MHz, memorie 9501 MHz, la putere maxima (P0). Incarcarea e 98 la nucleu si 61 la memorie. Consuma 225 W din limita de 290 W si nu incetineste din cauza caldurii.
+
+**Memoria:** sunt folositi aproximativ 5,4 GiB si raman liberi aproximativ 122 GiB.
+
+**Abateri:** nicio eroare si niciun avertisment. Reteaua e conectata la 100 Mb/s. Nu e incarcata nicio lucrare.
+
+2026-12-31 19:03 tura 116
+**Ce ruleaza:** lista automata e la testul 6 din 9 (test pe placa video, 196.607 pasi planificati, lot 6). Raportul se scrie in `raport-20261231-1454.txt`. Nu exista alte lucrari in coada.
+
+**Placa video:** 63 °C, fara incetinire termica. Nucleul e incarcat 98% la 1950 MHz, memoria 56% la 9501 MHz. Consuma 251 W din limita de 290 W si e la performanta maxima (P0).
+
+**Calculatorul:** pornit de aproximativ 4 h 9 min. Are 5,4 GiB de memorie folosita si aproximativ 122 GiB libera. Reteaua merge la 100 Mb/s.
+
+**Abateri:** nu sunt erori sau avertismente. Jurnalul nu arata inca pasii parcursi, viteza sau pierderile testului.
+
+2026-12-31 19:13 tura 121
+**Ce ruleaza:** lista automata este la testul 6 din 9, un test pe placa video cu 196.607 pasi planificati. Calculatorul e pornit de aproximativ 4 ore si 20 de minute.
+
+**Cifre:** memoria folosita este de circa 5,4 GB, iar cea libera de circa 122 GB. Rezerva interna a programului este ocupata cam 64% (3,2 din 5 GB). Reteaua e conectata la 100 Mb/s.
+
+**Ce lipseste:** in randurile primite nu apar pasii facuti pana acum, viteza, pierderile sau temperatura.
+
+**Jurnal:** placa video repeta acelasi ciclu de comenzi la cateva sutimi de secunda. Nu apar erori sau avertismente, doar mesaje obisnuite. Nu sunt lucrari in asteptare.
+
