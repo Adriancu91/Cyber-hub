@@ -297,3 +297,8 @@ fn audio_encoder() {
 fn many_worklets_one_after_another() {
     assert_eq!(run(include_str!("media/worklete-multe.html")), ["ok 4"]);
 }
+
+#[test]
+fn offline_worklets_go_after_rendering() {
+    assert_eq!(run(include_str!("media/worklete-offline.html")), ["ok 4"]);
+}
