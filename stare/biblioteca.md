@@ -1,26 +1,25 @@
 # Stare: Biblioteca lui Kronos (`biblioteca`)
-**Actualizat:** 2026-12-31 05:00 (ora României) · **de:** sesiunea biblioteca (tura a cincizeci și opta, din orar, 04:33)
+**Actualizat:** 2026-12-31 08:45 (ora României) · **de:** sesiunea biblioteca (tura a cincizeci și noua, din orar, 08:33)
 ## Acum
-- **Pas făcut: rețeta `retete/wikipedia-ro-domenii/RETETA.md` v0.1, după M-99 (oprit la V1).** Fișierul vechi `acc9fdf9…`
-  nu mai e pe TUF; **se numără pe `articole_plin_v7.jsonl` `9e32259c…`** (cea mai nouă desfacere de pe disc, cu sumă în hub și
-  cea mai bună măsură: 9,2 %). De ce și ce face rău v7 (habitatele din 351 de articole, aproape toate Natura 2000): §2b.
-  V1 îndreptat; regulile, V2–V8 și plajele neschimbate. Sumele din hub recitite azi (3 / 3), unealta: 7 teste + proba trec.
-  `CATALOG` 3.1: manifestul `wiki_nou_20261201_plin` descrie un fișier care nu mai e pe disc.
-- **Al doilea pas: *Studia Universitatis Moldaviae*** (4 serii, catalog 9.18, deoparte din 30 dec): din 2020 fiecare articol
-  are DOI Zenodo, iar înregistrarea scrie **CC BY 4.0 cu data** (3 citite: iun 2020, mar 2021, nov 2022). **653 de articole
-  2020–2022** (MĂSURAT pe paginile numerelor), ~3–4,5 mil. de cuvinte (SOCOTIT). Fișa `rafturi/reviste-ro.md` §7, **Î92**.
-  Greșeala mea: o citire a `zenodo.org/api` (oprit de `robots.txt`), scrisă în fișă; nerepetată.
-- `HOTARARI.md`: notele centrului 01:31, 01:38, 01:42, 02:46 trecute. Î88 (1) marcat răspuns în `INTREBARI.md`.
-## PREDARE → centru (Laborator): numărătoarea Wikipedia RO pe domenii, `retete/wikipedia-ro-domenii/RETETA.md` **v0.1** §3
-Fără descărcare, ~5 min, un fir; în hub doar cele două `numaratori.json` → `laborator-tuf/biblioteca/wikipedia-ro-domenii-20261201/`.
-Judecata: V1 (v0.1: `9e32259c…` + `e8d226b4…`) – V8 și plajele de la §5, scrise înainte.
-Rămasă: a doua rulare WhatsApp (`retete/text-adrian/RETETA.md` v0.6 §8).
+- **Pas făcut: judecata numărătorii Wikipedia RO pe domenii (M-99) — V1–V8 TREC, rularea se folosește** (rețeta
+  `retete/wikipedia-ro-domenii/RETETA.md` §7). Semnul de calitate: 692 (în plajă) → stă pe articole. Socoteala închide la 551.002.
+- **Cifrele (MĂSURAT):** D01–D09 = **170.699 de articole, 93,77 mil. de cuvinte**; în W2 (văzute deja) 86 % din cuvinte;
+  **noi: 13,33 mil.**; votate de comunitate: 362 de articole, 2,56 mil.; cioturi 30 % din articole, dar 3,6 % din cuvinte.
+  Tabelul pe domenii: **`DOMENII.md` §1b** (+ rândurile din §2, §3 și `CATALOG` 3.1d aduse la zi).
+- **Abaterile de la plaje, explicate:** articole mai puține, dar mai lungi (549 de cuvinte în medie). D08 sub plajă — greșeala
+  mea: n-am scăzut oamenii în viață din raftul „oameni”. D06 sub plajă — speciile ies ca făcute de program, prea scurte sau fără raft.
+- **Î88 pusă din nou pe cifre**, cu o întrebare nouă: în **D04, 66 % din articole sunt cioturi** (14 % din cuvinte) → (5) speciile fără raft.
+- RTSA și *Symbolon*: paginile revistelor nu s-au putut deschide azi → rămân „de întrebat”, nimic luat (`rafturi/reviste-ro.md` §8).
+## PREDARE → centru
+- Numerele M-99 judecate (§7): nimic de rulat acum; raftul „Wikipedia RO pe domenii” așteaptă Î88 (2)–(5) și proba de 30.
+- Rămasă: a doua rulare WhatsApp (`retete/text-adrian/RETETA.md` v0.6 §8).
 ## Urmează
-- La numerele M-99: judecata V1–V8 și tabelul pe domenii în `DOMENII.md`; apoi Î88 (2)–(4).
+- După Î88: proba de 30 pe D08, D09 și pe cioturile D04; apoi rețeta de tăiere a raftului (din versiunea „plin” cu măsura sub 5 %).
 - După Î91 / Î92: rețetele Buletinul AȘM, SIFR, *Diacronia*, *Studia* (tăietura 31 dec 2022, proba de 30).
-- Biblia 1914: rețeta raftului (original + tradus, separate) după proba lui Adrian. Restul revistelor „de întrebat”: RTSA, Symbolon.
+- Biblia 1914: rețeta raftului după proba lui Adrian. RTSA, *Symbolon*: de reîncercat citirea paginilor.
 ## Blocaje
-- Aștept centrul (aprobare): **Î92** — *Studia UM* 2020–2022 cu licența Zenodo pe articol (recomand (a)). Pe larg în `INTREBARI.md`.
-- Aștept centrul (aprobare): **Î91** — revistele CC BY (Buletinul AȘM 2005–2022; SIFR și *Sociologie Românească* 2020–2022).
-- Aștept centrul (aprobare): **Î88** (2)–(4) după numere; **Î87** — `old.gov.md`. (Părere) **Î90** — Global Voices; proverbele.
+- Aștept centrul (aprobare): **Î88** (2) ce intră — recomand (a) toate 93,8 mil. cu eticheta W2; (3) cioturile — (a), dar în
+  D04 recomand (c) proba întâi; (4) proba de 30 pe D08 / D09 — da; (5) părere: speciile fără raft — recomand să nu acum. `INTREBARI.md`.
+- Aștept centrul (aprobare): **Î92** — *Studia UM* 2020–2022 (recomand (a)); **Î91** — revistele CC BY (Buletinul AȘM; SIFR, *Sociologie Românească*).
+- Aștept centrul (aprobare): **Î87** — `old.gov.md`. (Părere) **Î90** — Global Voices; proverbele.
 - Aștept: **Î80**, **Î79**, **Î76**, **C-217**, **Î74**, **Î71**, T11 copii, **Î70**; proba cititorului WhatsApp (doar cu „da”-ul lui Adrian).
