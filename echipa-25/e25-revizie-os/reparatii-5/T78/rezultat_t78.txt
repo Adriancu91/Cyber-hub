@@ -1,0 +1,13 @@
+### azi (e87269aa)
+== bun, neschimbat: biblioteca 0 refuzuri -> cu P6-719 0 refuzuri (bun: true)
+== fara argumente.straturi (sume refacute): biblioteca 2 refuzuri -> cu P6-719 4 refuzuri (bun: false)
+   REFUZ reteta.json: comanda_windows nu e cea din argumente (OS-ul citește comanda): „python -X utf8 unelte/laborator_date.py --reteta 1 --minute-bucati 15.2 --samanta 4242 --iesire lucru/laborator/P2_amestec --straturi 2 --capete 2 --n-emb 16 --context 16 --lot 3 --adunare 4 --incalzire-minute 1.9 --racire-minute 9.5 --fara-r1 --amestec en=0.4,wiki=0.1,web=0.1,carti=0.1,cod=0.2,numere=0.1 --martori” față de „python -X utf8 unelte/laborator_date.py --reteta 1 --minute-bucati 15.2 --samanta 4242 --iesire lucru/laborator/P2_amestec --capete 2 --n-emb 16 --context 16 --lot 3 --adunare 4 --incalzire-minute 1.9 --racire-minute 9.5 --fara-r1 --amestec en=0.4,wiki=0.1,web=0.1,carti=0.1,cod=0.2,numere=0.1 --martori”
+   REFUZ reteta.json: lipsește straturi
+   REFUZ reteta.json: lipsește argumente.straturi (P6-719)
+   REFUZ reteta.json: lipsesc 1 campuri cerute de OS (P6-719, toate deodata): argumente.straturi
+### cu RO78-1.diff
+== bun, neschimbat: biblioteca 0 refuzuri -> cu P6-719 0 refuzuri (bun: true)
+== fara argumente.straturi (sume refacute): biblioteca 2 refuzuri -> cu P6-719 3 refuzuri (bun: false)
+   REFUZ reteta.json: comanda_windows nu e cea din argumente (OS-ul citește comanda): „python -X utf8 unelte/laborator_date.py --reteta 1 --minute-bucati 15.2 --samanta 4242 --iesire lucru/laborator/P2_amestec --straturi 2 --capete 2 --n-emb 16 --context 16 --lot 3 --adunare 4 --incalzire-minute 1.9 --racire-minute 9.5 --fara-r1 --amestec en=0.4,wiki=0.1,web=0.1,carti=0.1,cod=0.2,numere=0.1 --martori” față de „python -X utf8 unelte/laborator_date.py --reteta 1 --minute-bucati 15.2 --samanta 4242 --iesire lucru/laborator/P2_amestec --capete 2 --n-emb 16 --context 16 --lot 3 --adunare 4 --incalzire-minute 1.9 --racire-minute 9.5 --fara-r1 --amestec en=0.4,wiki=0.1,web=0.1,carti=0.1,cod=0.2,numere=0.1 --martori”
+   REFUZ reteta.json: lipsește argumente.straturi (P6-719)
+   REFUZ reteta.json: lipsesc 1 campuri cerute de OS (P6-719, toate deodata): argumente.straturi

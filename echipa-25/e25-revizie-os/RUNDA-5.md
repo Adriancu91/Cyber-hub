@@ -1685,3 +1685,26 @@ Am citit cod (OS `7c210775`; lista pe `cc24ac5`). Nimic în QEMU, nimic pe plac�
 
 ### Primele, acum
 1. **RO74-2 (startul de 16 straturi din pachet, nevăzut pe placă — proba de azi îl vede)** · 2. RO77-1 (reparat în T77) · 3. RO55-1 (probabil) · 4. RO55-2 (probabil) · 5. RO77-2 · 6. RO76-2 · restul ca în trecerea 59; RO76-1 intrat (P6-716).
+
+## Trecerea 78 (2026-12-31 11:12–11:20) — `main` `7c210775..e87269aa` (P6-718, P6-719, P6-720) și repetarea probei pe pachetul nou (nota centrului 09:54 (3))
+Am citit cod (OS `e87269aa`; copia pe `cc24ac5`). Am rulat pe procesor doar biblioteca `pachet_kronos` (proba RO78-1). Nimic în QEMU, nimic pe placă, nimic în depozitul OS. Predicția: `PREDICTIE-76.md`, scrisă înainte. Partea de siguranță: neatinsă.
+
+- **P6-718 = RO77-1 la literă — sigur.** Bucățile din `auto.rs` și `antrenare_copiaza_pachet.rs` sunt cele din `reparatii-5/T77/RO77-1.diff`, rând cu rând. În plus, corect: un rând `copiaza-pachet` refuzat de lista albă (`allowed`, r. 401–413) închide și el poarta — n-a rulat, deci pachetul de pe disc nu e al listei. Am urmărit toate ieșirile buclei înainte de copie (urgența, `ore-max`, RO73-3, placa, `live`, `lucrare`, `with_last_model`): niciuna nu sare peste un rând de copie fără să-l ruleze sau să-l refuze. Schimbarea din `antrenare_model513.rs` e doar textul refuzului. Pe drumul bun (`GATA` / `DEJA PE DISC`) nimic nu se schimbă.
+- **P6-719 (toate câmpurile lipsă deodată) — corect, cu o greșeală măruntă (RO78-1).** Lista `RECIPE_FIELDS` (37 + 3 ale ferestrelor) se potrivește cu ce cere biblioteca: cheile `argumente` citite cu `?` sau prin `setari_model(a)`, cele 15 chei ale `setari_model` comparate (fără `cale_tokenizer` / `dispozitiv`), `faze` (cu `bucati_secunde` doar la rețeta 1), `ferestre` doar lângă `ferestre.bin`. Copia (`antrenare pachet`) și rândul plăcii citesc doar `comanda_windows`, deja în listă. Pachetul bun de test rămâne BUN (rulat: 0 refuzuri). `CAMPURI-RETETA.md` §1–§2 (hub) = codul; cifrele pentru `linia_noua_16x768` le-am refăcut (37.500, 15.000, 1.875, 9.375, 516 / 513, 196.607 × 4 × 6 = 4.718.568).
+- **P6-720 (Navigator, `pagina/`) nu atinge nucleul, placa sau discul — sigur:** `cyber_pagina` nu e în `kernel/Cargo.toml` și nici în alt `Cargo.toml` al nucleului.
+
+### Repetarea probei (aceeași listă `54262ede…`, același candidat `cc24ac5`)
+- **Nu scrie, nu mută și nu șterge `punct.ck` 117.064, copia 88.000, modelul sau acordul — sigur**, ca la trecerea 77: lista și codul sunt aceleași, se schimbă doar `reteta.json` + `SHA256SUMS` pe stick.
+- **Ce face copia acum (sigur):** pe `/disk/antrenare/pachet` stau cele 43 de fișiere de la 09:35, fără `SHA256SUMS`. Copia nouă ține fiecare fișier cu aceeași mărime și același SHA-256 („deja pe disc, acelasi SHA-256”, r. 257–262) și scrie doar `reteta.json` și `SHA256SUMS`; locul se socotește cu fișierele ținute (`kept`, r. 232–243), deci nu refuză din lipsă de loc.
+- **Timpul (probabil):** copia recitește de pe disc cele ~1,5 GB pentru sume (mai repede decât stickul), `verifica-pachet` pe stick ~268 s ca azi, 200 de pași ~70 s: ~8–12 min; `ceas 30` ajunge.
+
+### Constatări
+- **RO78-1 (mărunt, sigur — probat pe procesor, reparat în `reparatii-5/T78/`):** un câmp lipsă din `argumente` (de ex. `straturi`) apare de două ori în raport — o dată cu textul bibliotecii (`lipsește straturi`), o dată cu al lui P6-719 (`lipsește argumente.straturi`) — și „N motive” are unul în plus; înlocuirea caută doar forma cu cale. Reparația: caută și forma scurtă (3 rânduri, `cargo check` trece; proba: 4 → 3 refuzuri, pachetul bun tot 0). Verdictul nu se schimbă.
+- **RO78-2 (mărunt, probabil, fără reparație):** P6-720, `bridge.rs` „own sound”: când se schimbă rata cu care e dat sunetul unui element (de ex. intră un ascultător nou), ce n-a luat încă un înregistrator (`cap_taps`) se aruncă (`*r != rate` → golit); o bucată scurtă lipsă din înregistrare.
+- **RO78-3 (mărunt, probabil, fără reparație):** P6-719 cere `argumente.samanta` / `rata` / `incalzire_minute` / `racire_minute` și acolo unde biblioteca, în cazul (nefiresc) „lipsește din `argumente` și e `null` în `setari_model`”, ar spune BUN. Nu atinge niciun pachet al lui Kronos (toate le au); de știut doar că P6-719 e cu un pas mai strict decât biblioteca.
+
+### Predicția 76
+1 DA (în plus doar rândul refuzat de listă; `antrenare_model513.rs` = text) · 2 DA · 3 DA (cu RO78-3, nefiresc) · 4 NU (nicio nepotrivire între listă și ce se citește) · 5 DA · 6 DA · 7 DA (0 pierderi) → 6 / 7.
+
+### Primele, acum
+1. **RO74-2 (startul de 16 straturi din pachet, nevăzut pe placă — repetarea probei îl vede)** · 2. RO55-1 (probabil) · 3. RO55-2 (probabil) · 4. RO77-2 · 5. RO78-1 (reparat în T78) · 6. RO76-2 · restul ca în trecerea 59; RO77-1 intrat (P6-718).

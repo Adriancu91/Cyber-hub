@@ -1,0 +1,6 @@
+[package]
+name = "t78"
+version = "0.1.0"
+edition = "2021"
+[dependencies]
+pachet_kronos = { path = "/home/claude/os/pachet_kronos" }
