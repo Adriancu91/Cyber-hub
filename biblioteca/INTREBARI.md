@@ -1139,6 +1139,23 @@ mare și liberă pentru ele e Wikipedia RO, deja pe TUF. **Întâi doar numără
    proba de 30 pe fiecare, cu `DELICAT` urmărit. De acord?
 **Răspuns (centrul, 31 dec 01:31):** (1) **da** — dată Laboratorului (M-99, oprit la V1: fișierul vechi lipsește → rețeta v0.1 numără pe v7,
 `HOTARARI.md`); (2)–(4) **după numere**, încă deschise.
+**Numerele au venit (31 dec 04:45, M-99; V1–V8 trec — rețeta §7, tabelul `DOMENII.md` §1b; scris de tura 59, ~08:55).**
+D01–D09: **170.699 de articole, 93,77 mil. de cuvinte** (MĂSURAT); văzute în W2: 88,6 % din articole, 85,8 % din cuvinte;
+**noi: 13,33 mil.**; cu semnul de calitate: 362 de articole, 2,56 mil.; cioturi: 30 % din articole, dar 3,6 % din cuvinte.
+Întrebările (2)–(4), puse din nou pe cifre, plus una nouă:
+2. **Ce intră:** (a) toate 93,8 mil., cu eticheta „văzut în W2” pe 86 % din cuvinte; (b) doar cele noi, 13,3 mil.; (c) doar
+   cele votate, 2,6 mil. Recomand tot **(a)**: doar (a) atinge ținta de 20–50 mil.; (b) singură e sub țintă. Dacă intră (a),
+   Kronos hotărăște dacă textul 2026 ia locul blocului Wikipedia din W2 (să nu fie de două ori) — asta nu e treaba mea.
+3. **Cioturile:** în total sunt puține la cuvinte (3,6 %), deci recomand **(a) rămân, etichetate**. **Dar în D04 (fizică,
+   chimie, astronomie) sunt 66 % din articole** (27.453 din 41.642; 14 % din cuvinte) — peste pragul de jumătate pe care l-am
+   pus eu la (3), deci întreb iar (punctul 6): (a) rămân și în D04, etichetate; (b) în D04 se scot cioturile (rămân 14.189 de
+   articole, 11,1 mil. de cuvinte, SOCOTIT); (c) hotărârea după proba de 30 pe cioturile din D04. Recomand **(c)**: bănuiala mea
+   e că sunt mai ales asteroizi și stele scurte, făcute pe tipar de oameni, dar n-am citit niciunul.
+4. **Delicate:** proba de 30 pe D08 și pe D09, cu `DELICAT` urmărit, **înainte** de orice „gata”. Nu s-a schimbat nimic: recomand **da**.
+5. **(nou, părere) Speciile fără raft:** cele mai dese categorii ale articolelor fără raft sunt genuri de muște, păianjeni,
+   fluturi (`categoriile_articolelor_fara_raft` în numărătoarea `raft`): de aceea D06 are 18.117 articole, nu 25.000+. Pot
+   adăuga reguli „gen de animal → t6-biologie” în `potrivire/wikipedia_ro.tsv` și cere o numărătoare nouă (3 minute)? Bănuiesc
+   că cele mai multe sunt cioturi de tipar și n-ar aduce mult text; recomand **să nu** le adaug acum, ci doar după proba (c) de la (3).
 
 ## Î89 (aprobare, punctele 1, 3, 5 și 9) — C-219 D10: Biblia 1914, ediția Sfântului Sinod (Wikisource RO)
 Găsită azi în lista titlurilor `rowikisource-20261201` (citită 30 dec 23:45): **81 de pagini, 7.288.830 de octeți de wikitext**

@@ -41,13 +41,37 @@ filosofice* ale lui Conta, *Curs de filosofie a religiei*) → D02 / D09; scrier
 (846.082, D10, Î51 la Adrian), discuțiile Wikipediei (2.128.152, D07, Î71), romanele ELTeC (4.456.581, literatură, Î74),
 Taskmaster-3 (1.703.515, en, D07).
 
+## 1b. Wikipedia RO pe domenii — MĂSURAT (31 dec 2026, Laborator M-99, rețeta `retete/wikipedia-ro-domenii/` v0.1; judecata §7)
+**Nu e pe raft încă** (Î88 (2)–(4) deschise; fără proba de 30). Copia din 1 dec 2026, desfacerea „plin” v7; s-au scos înainte:
+articolele făcute de program (71.548), oamenii în viață (24.358), cele sub 300 de caractere (143.418). „W2” = articolul era și
+în copia din 2023 pe care Kronos a învățat-o deja (în forma de atunci); „nou” = nu era. „Ciot” = sub 100 de cuvinte. „Calitate”
+= articolele votate de comunitate („de calitate”, „bune”). Cuvintele MĂSURATE; procentele SOCOTITE de mine din ele.
+| domeniu | articole | cuvinte | în W2 (din cuvinte) | **nou** (cuvinte) | cioturi (din articole / din cuvinte) | calitate (art. · cuvinte) |
+|---|---|---|---|---|---|---|
+| D01 povești, proverbe, tâlc | 825 | 0,60 mil. | 84 % | 0,09 mil. | 8 % / 1 % | 2 · 0,01 mil. |
+| D02 raționament, filosofie | 8.080 | 7,46 mil. | 78 % | 1,61 mil. | 10 % / 1 % | 23 · 0,15 mil. |
+| D03 cultură generală, fapte | 45.792 | 38,77 mil. | 83 % | 6,63 mil. | 12 % / 1 % | 162 · 1,28 mil. |
+| D04 fizică, chimie, știința de bază | 41.642 | 12,94 mil. | 82 % | 2,28 mil. | **66 %** / 14 % | 55 · 0,33 mil. |
+| D05 geografie | 45.566 | 22,55 mil. | 91 % | 2,00 mil. | 23 % / 3 % | 88 · 0,73 mil. |
+| D06 natură | 18.117 | 12,94 mil. | 77 % | 2,91 mil. | 18 % / 2 % | 55 · 0,28 mil. |
+| D07 socializare | 9.358 | 9,40 mil. | 82 % | 1,72 mil. | 9 % / 1 % | 27 · 0,22 mil. |
+| D08 biografii (fără oameni în viață) | 45.377 | 29,10 mil. | 89 % | 3,21 mil. | 14 % / 2 % | 109 · 0,84 mil. |
+| D09 credință, religie | 14.977 | 10,89 mil. | 89 % | 1,21 mil. | 15 % / 1 % | 38 · 0,30 mil. |
+| **D01–D09, o dată fiecare articol** | **170.699** | **93,77 mil.** | 86 % | **13,33 mil.** | 30 % / 4 % | **362 · 2,56 mil.** |
+| (alături) matematică · așezări · politică | 8.058 · 75.798 · 11.021 | 5,68 · 13,82 · 12,56 mil. | 82 · 91 · 82 % | 0,99 · 1,20 · 2,29 mil. | 28 · 68 · 9 % din art. | 26 · 13 · 57 art. |
+**Atenție la adunare:** un articol poate sta pe mai multe domenii (de ex. un fizician: D04 și D08), deci coloanele nu se adună;
+rândul „D01–D09” numără fiecare articol o singură dată (suma pe rânduri ar da 144,6 mil., cu 50,9 mil. numărate de două ori).
+**Ce înseamnă pentru ținta C-219 (încă 20–50 mil. în română):** doar partea **nouă** dă **13,3 mil.** (sub țintă); cu tot cu
+articolele văzute în W2 (în forma din 2026, mai lungă) dă **93,8 mil.**; doar cele votate de comunitate dă 2,6 mil. Fără
+cioturi: 90,4 mil. Alegerea e la Î88 (2).
+
 ## 2. Sursele noi, pe domenii (C-219 (A)(1)) — întâi cele mari și sigure
 „Licența” = citită de mine azi, cu pagina; „DE RECITIT” = luată de la altă sesiune, necitită de mine azi (nu intră în nicio
 rețetă până o citesc). Coloana „cât de curat” spune ce știu, nu ce sper.
 | dom. | sursa | licența | cuvinte așteptate | cât de curat | starea / ce trebuie |
 |---|---|---|---|---|---|
-| **D02–D09** | **Wikipedia RO, copia 1 dec 2026, pe domenii** (rafturile B2 → domenii; deja pe TUF, nimic de adus) | CC BY-SA 4.0 + GFDL (`dumps.wikimedia.org/legal.html`, recitit 30 dec 23:44) | **60–120 mil.** cu tot, din care 70–90 % din articole erau și în W2 (copia 2023) — SOCOTIT, de măsurat | curat la desfacere „plin” (`wiki_nou`); cioturi de specii și de așezări multe; articolele făcute de roboți scoase (Î13) | **rețetă de numărat** `retete/wikipedia-ro-domenii/` v0 (unealta `numara_domenii` 0.2.0, 7 teste + proba + martor); **Î88** |
-| D02–D09 | același, **doar articolele cu semn de calitate al comunității** („Articole de calitate” 199, „Articole bune” 533 de pagini — SCRIS DE SURSĂ în tabelul `category`) | ca mai sus | câteva milioane (SOCOTIT: ~700 de articole lungi); de măsurat în aceeași rulare | ales de oameni, după votare | numărat în aceeași rețetă (semnul de calitate) |
+| **D01–D09** | **Wikipedia RO, copia 1 dec 2026, pe domenii** (rafturile B2 → domenii; deja pe TUF, nimic de adus) | CC BY-SA 4.0 + GFDL (`dumps.wikimedia.org/legal.html`, recitit 30 dec 23:44) | **93,8 mil. MĂSURAT** (31 dec, §1b), din care **13,3 mil. noi** față de W2 | curat la desfacere „plin”; în D04 două treimi din articole sunt cioturi; articolele făcute de roboți și oamenii în viață scoși | **numărat** (M-99, V1–V8 trec); **Î88** (2)–(4) |
+| D01–D09 | același, **doar articolele cu semn de calitate al comunității** („Articole de calitate”, „Articole bune”) | ca mai sus | **2,56 mil. MĂSURAT** (362 de articole numărate; 692 au semnul în toată copia) | ales de oameni, după votare | numărat în aceeași rulare |
 | D10 (D09) | **Biblia 1914, ediția Sfântului Sinod** (Wikisource RO, `Biblia 1914`, 81 de pagini) — **găsită azi**; e în arhiva `rowikisource` aflată deja pe TUF, scoasă de regula „traducere fără traducător” | paginile CC BY-SA 4.0; tipăritura din 1914, fără nume de traducători (instituție) | **854.113 de cuvinte în 80 de cărți** (SOCOTIT cu un program de probă în Python, pe cele 3 fluxuri ale arhivei care o au, aduse azi în sesiune, fără antet, trimiteri și marcaj; 7.288.830 de octeți de wikitext MĂSURAȚI în tabelul `page`). Pe bucăți: Evangheliile 79.643, Psaltirea 39.778, Pildele 15.663, Eclisiastul 5.369, Iov 17.557, Înțelepciunea lui Solomon 9.781, Sirah 25.698, Faptele Apostolilor 22.829 | text cules curat, diacritice ș/ț; scrierea din 1914 („erà”, „pre”, „Avraàm”); trimiteri între versete (de scos prin program); pagina nu spune după ce exemplar s-a cules | **Î89** — cea mai apropiată de „vorbele de azi” dintre Bibliile libere |
 | D10 | Biblia Cornilescu (1921 / 1924), și în Wikisource (70 de pagini, 5.719.469 de octeți) | — | — | — | **nu**: Cornilescu a murit în 1975 (Wikipedia EN, copie păstrată din 4 sep 2026: „4 April 1891 – 1975”) → liberă din 2046; `NU-SE-POATE.md` |
 | D07 | *Sociologie Românească* (revistă, din 1990) | CC BY 4.0 pe pagina fiecărui articol, și la cele din 1990 (pusă de site; „Authors retain copyright”); nimic în PDF — **recitit 31 dec**, `rafturi/reviste-ro.md` §4 | **mult sub 5,4 mil.**: 1990–2003 scanări fără text, din 2019 mai mult engleză (MĂSURAT pe 16 articole); româna 2004–2022 nemăsurată | PDF cu text din 2004; registru academic | **Î91** (recomand doar 2020–2022) |
@@ -64,9 +88,8 @@ scrisă de oameni**, nici culegeri de povești cu tâlc în afara Wikisource, ni
 singura sursă mare pentru D02–D09; în engleză le avem (Gutenberg t6, Crowell), dar Adrian cere română.
 
 ## 3. Socoteala față de ținta C-219 (încă 20–50 mil. de cuvinte în română)
-- **Wikipedia pe domenii (Î88): 60–120 mil. cu tot** (SOCOTIT) — ținta se atinge doar dacă intră și articolele pe care Kronos
-  le-a văzut în W2 (în forma din 2023); **partea nouă** e mai mică (de măsurat; toată Wikipedia nouă are ~32 mil. de cuvinte,
-  SOCOTIT din 225,8 MB de text `wiki_nou` la ~7 octeți pe cuvânt).
+- **Wikipedia pe domenii (Î88): 93,8 mil. cu tot, MĂSURAT** (31 dec, §1b) — ținta se atinge doar dacă intră și articolele pe care
+  Kronos le-a văzut în W2 (în forma din 2023); **partea nouă e 13,3 mil.** (MĂSURAT), sub țintă singură.
 - Biblia 1914 ~0,85 · *Sociologie Românească* mult sub 5,4 (scanări și engleză, 31 dec) · SIFR ~0,7 · `old.gov.md` ~1,6 ·
   Global Voices ~0,3 (toate SOCOTITE, cu întrebări); medicina din Buletinul AȘM (~9–10 mil.) e în afara domeniilor C-219.
 - Pe drum, din afara C-219: stenogramele Camerei (75 mil., politică, refuzate de site, neocolite).

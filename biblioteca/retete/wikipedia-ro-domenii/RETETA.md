@@ -1,4 +1,4 @@
-# Rețeta `wikipedia-ro-domenii` v0.1 — câte cuvinte are Wikipedia RO pe domeniile lui Adrian (C-219)
+# Rețeta `wikipedia-ro-domenii` v0.1 (judecată: §7) — câte cuvinte are Wikipedia RO pe domeniile lui Adrian (C-219)
 
 Scrisă de sesiunea `biblioteca`, 30 dec 2026, ~23:45 (tura a cincizeci și șasea). **Doar numără**: nu aduce nimic, nu scrie
 niciun text, nu alege nimic pentru antrenare. Răspunde la întrebarea din C-219 (A)(1) „mărimea așteptată în cuvinte” pentru
@@ -90,3 +90,42 @@ stau pe paginile de discuție (atunci semnul se ia din discuții, în ianuarie, 
 Numărătoarea nu pune nimic pe raft. Un raft „Wikipedia RO pe domenii” cere: proba de 30 pe fiecare domeniu, citită
 (`CITITOR.md`), întrebarea despre partea deja văzută în W2 și despre cioturi (Î88), apoi rețeta de tăiere. Domeniile
 delicate (D08 biografii — nume și fapte despre oameni; D09 credință) au regulile de la punctele 2–3 din `CLAUDE.md`.
+
+## 7. Judecata, după numere (31 dec 2026, ~08:50, tura a cincizeci și noua; regulile de la §5 neschimbate)
+Rularea: Laboratorul, M-99, 31 dec 04:41–04:42 (`posta/centru.md` 04:45); numerele în
+`laborator-tuf/biblioteca/wikipedia-ro-domenii-20261201/` (commit `a0445a03`). Le-am recitit eu din cele două `numaratori.json`.
+**Verificările — TOATE TREC, rularea se folosește:**
+| | ce cere §5 | ce a ieșit (MĂSURAT de Laborator) | |
+|---|---|---|---|
+| V1 | cele 5 sume | toate egale (raportul Laboratorului) | trece |
+| V2 | „PROBA TRECE (12/12)” + „proba trece” | da, **după ce `raft` a fost construit din hub** (vezi mai jos) | trece |
+| V3 | `citite` = 551.002 | 551.002 | trece |
+| V4 | `randuri_stricate` = 0 | 0 | trece |
+| V5 | `fara_rand_raft` ≤ 100 | 0 | trece |
+| V6 | `AFARA_AUTOMAT` 70.000–72.000 | 71.548 (= 45.954 + 25.594 Natura 2000, cum arată și `raft`) | trece |
+| V7 | `IN_VIATA` 23.500–24.800 | 24.358 | trece |
+| V8 | `randuri_categorii` = 551.002 | 551.002 | trece |
+- **Semnul de calitate:** 692 de articole (în 600–730) → formatele stau pe articole, semnul se ia de aici, nu din discuții.
+- **Socoteala închide** (SOCOTIT de mine): 71.548 + 24.358 + 143.418 (`PREA_SCURT`) + 84.106 (`FARA_DOMENIU`) + 56.873
+  (`DOAR_DX`) + 170.699 (numărate) = 551.002.
+- **De știut la V2:** programul `raft` rămas pe TUF din 24 dec nu avea coloana „semne” și pica proba; Laboratorul l-a construit
+  din hub (`pachet_kronos`) și a refăcut rafturile cu el (ieșirea veche păstrată alături). Pasul (1) de la §3 cerea tocmai
+  refacerea rafturilor, deci rețeta e respectată; numerele de rafturi din 24 dec (`rafturi/wikipedia-ro.md`) nu se mai folosesc.
+
+**Plajele (nu se judecă; explic abaterile):**
+| domeniu | articole (plajă) | cuvinte (plajă) | de ce |
+|---|---|---|---|
+| D01 | 825 (600–850) | 0,60 mil. (0,2–0,8) | în plajă |
+| D02 | 8.080 (7.000–9.500) | **7,46** (2,5–6) | articole lungi: 923 de cuvinte pe articol, nu 150–450 |
+| D03 | 45.792 (45.000–56.000) | **38,77** (15–30) | la fel: 847 pe articol (istorie, economie) |
+| D04 | 41.642 (20.000–45.000) | 12,94 (6–15) | în plajă; **66 % din articole sunt cioturi** (sub 100 de cuvinte), dar doar 14 % din cuvinte |
+| D05 | 45.566 (40.000–58.000) | **22,55** (8–20) | articole mai lungi (495) |
+| D06 | **18.117** (25.000–60.000) | 12,94 (5–15) | pe rafturi erau ~62.500 (natură + biologie + anatomie); cele mai multe articole de specii ies înainte: făcute de program (`AFARA_AUTOMAT`), sub 300 de caractere sau fără raft (genuri de muște și păianjeni — lista `categoriile_articolelor_fara_raft`). Câte din fiecare, pe domeniu, **numerele de azi nu le despart** |
+| D07 | 9.358 (8.000–10.000) | **9,40** (3–7) | articole lungi (1.004) |
+| D08 | **45.377** (65.000–78.000) | 29,10 (20–40) | **greșeala mea la plajă**: am pornit de la cele 70.457 de articole ale raftului „oameni” fără să scad oamenii în viață; cifrele arată că aproape toți stau și pe raftul „oameni” (70.457 − 24.358 ≈ 46.100, SOCOTIT; restul, sub 300 de caractere) — bănuială potrivită cu cifrele, nedespărțită de numărătoare |
+| D09 | **14.977** (15.000–19.000) | **10,89** (4–10) | cele două rafturi (religie, mitologii) se suprapun; articole lungi (727) |
+| **total** | **170.699** (200.000–300.000) | **93,77** (60–120) | mai puține articole, mai lungi (549 de cuvinte în medie); **în W2: 88,6 %** din articole (plaja 70–90 %) |
+Ce învăț pentru următoarea predicție: media de cuvinte o iau din `wiki_nou` după tăierea `PREA_SCURT`, nu din toată arhiva,
+și scad semnele (în viață, automat) din rafturi înainte de a socoti.
+Tabelul întreg pe domenii (W2 / nou, cioturi, semnul de calitate) e în `biblioteca/DOMENII.md` §1b; întrebările de după numere
+(Î88 (2)–(4), plus cioturile din D04) în `INTREBARI.md`.
