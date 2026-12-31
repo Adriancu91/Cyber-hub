@@ -4,6 +4,13 @@ Scris de `laborator-tuf/ci/nota-rosu.sh` la fiecare rulare roșie a lui `main` (
 
 <!-- note -->
 
+## 2026-12-31 07:10 · `2d0daf7` · picat:  kronos-fereastra  
+- `kronos-fereastra`:
+  - - MOTIV: QEMU a iesit cu esec raportat de nucleu (35) dupa 37s, asteptat succes (33); texte gasite 34 din 66; panica: '[  35.080] ERR   PANIC: test kronos fereastra: Esc pe lista a inchis fereastra'; liniste pe serial 0s; QEMU a avut 6s de procesor; incarcarea 9.0 pe 16 nuclee
+  - - lipseste textul: 'kronos: fereastra: lista de modele:'
+  - - lipseste textul: 'test: kronos fereastra: Modele Kronos deschide lista, Esc inapoi la chat OK'
+  - - lipseste textul: 'kronos: fereastra: in lista'
+
 ## 2026-12-31 04:09 · `e1d0c6b` · picat:  kronos-fereastra  
 - `kronos-fereastra`:
   - - MOTIV: QEMU a iesit cu esec raportat de nucleu (35) dupa 8s, asteptat succes (33); texte gasite 4 din 62; panica: '[   5.940] ERR   PANIC: test kronos fereastra: n-am prins fereastra cat Kronos scrie'; liniste pe serial 0s; QEMU a avut 6s de procesor; incarcarea 9.5 pe 16 nuclee
