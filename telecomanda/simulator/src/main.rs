@@ -1,7 +1,7 @@
 //! The stand-in OS: dials the relay (`laborator-tuf/releu/releu.py`), waits for a page, and plays a screen made by a
 //! program through `telecomanda/PROTOCOL.md`. Everything on this machine; the key comes from a file made for the run.
 //!
-//!   os-de-proba --port P --cheie FILE [--scena tot|mouse|scris|derulare|fereastra|poza|liniste] [--ecran 1920x1080]
+//!   os-de-proba --port P --cheie FILE [--scena tot|mouse|scris|derulare|fereastra|trasa|poza|liniste] [--ecran 1920x1080]
 //!               [--scena kronos:DIR|intuneric:DIR|lumina:DIR]   the OS's own captures: see `capturi.rs`
 //!               [--kib N --ms N]   a slow link: N KiB in a second and N ms, each way
 //!               [--repede S]       the slow link becomes fast after S seconds

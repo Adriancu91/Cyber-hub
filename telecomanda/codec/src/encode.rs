@@ -39,6 +39,17 @@ pub struct Encoder {
 /// A rectangle: x, y, one past the right, one past the bottom.
 type Area = (usize, usize, usize, usize);
 
+/// The smallest rectangle around both.
+fn around(a: Area, b: Area) -> Area {
+    (a.0.min(b.0), a.1.min(b.1), a.2.max(b.2), a.3.max(b.3))
+}
+
+/// What both hold, if anything.
+fn common(a: Area, b: Area) -> Option<Area> {
+    let c = (a.0.max(b.0), a.1.max(b.1), a.2.min(b.2), a.3.min(b.3));
+    (c.0 < c.2 && c.1 < c.3).then_some(c)
+}
+
 impl Encoder {
     /// For a `w` x `h` screen. The first frame is a whole one.
     pub fn new(w: usize, h: usize) -> Result<Encoder, Error> {
@@ -90,10 +101,11 @@ impl Encoder {
             apply_moves(&mut self.sent, w, &moves);
         }
         let mut changed = self.changed(px, stride);
-        if !key && moves.is_empty() && changed.len() >= SCROLL_TILES {
-            moves = self.scrolled(px, stride, &changed);
-            if !moves.is_empty() {
-                apply_moves(&mut self.sent, w, &moves);
+        if !key && changed.len() >= SCROLL_TILES {
+            let found = self.scrolled(px, stride, &changed, &moves);
+            if !found.is_empty() {
+                apply_moves(&mut self.sent, w, &found);
+                moves.extend(found);
                 changed = self.changed(px, stride);
             }
         }
@@ -193,14 +205,37 @@ impl Encoder {
         found
     }
 
-    /// Text scrolled up or down inside the changed area: the shift most rows agree on, then the runs of rows it explains.
-    fn scrolled(&self, px: &[u32], stride: usize, changed: &[(usize, Area)]) -> Vec<Move> {
+    /// Text scrolled up or down inside the changed area, in a frame that may already have moves (a window dragged beside
+    /// the text, or over it). The other side reads every source from the picture before the frame, while `sent` already
+    /// has the `given` moves in it: so nothing found here may touch the places those moves write. That holds by itself, as
+    /// every area looked at stays clear of all of them.
+    fn scrolled(&self, px: &[u32], stride: usize, changed: &[(usize, Area)], given: &[Move]) -> Vec<Move> {
+        let taken = given.iter().flat_map(|m| [(m.sx, m.sy, m.w, m.h), (m.dx, m.dy, m.w, m.h)]).map(|(x, y, mw, mh)| {
+            (x as usize, y as usize, x as usize + mw as usize, y as usize + mh as usize)
+        }).reduce(around).unwrap_or((0, 0, 0, 0));
+        let areas = || changed.iter().map(|&(_, a)| a);
+        // All that changed clear of the window, when that is in one place; else what is left, right, above, below of it.
+        let mut parts: Vec<Area> = areas().filter(|&a| common(a, taken).is_none()).reduce(around).into_iter().collect();
+        if parts.iter().any(|&a| common(a, taken).is_some()) || parts.is_empty() {
+            let (w, h, (x0, y0, x1, y1)) = (self.w, self.h, taken);
+            let zones = [(0, 0, x0, h), (x1, 0, w, h), (x0, 0, x1, y0), (x0, y1, x1, h)];
+            parts = zones.iter().filter_map(|&z| areas().filter_map(|a| common(a, z)).reduce(around)).collect();
+        }
+        // It is one text, so a part too poor to tell its shift (the ends of the lines) takes the one the others are surest of.
+        let shifts: Vec<Option<(u32, isize)>> = parts.iter().map(|&a| self.shift(px, stride, a)).collect();
+        let Some((_, best)) = shifts.iter().flatten().max_by_key(|s| s.0).copied() else { return Vec::new() };
+        let mut moves = Vec::new();
+        for (&part, shift) in parts.iter().zip(shifts) {
+            self.runs(px, stride, part, shift.map_or(best, |s| s.1), MAX_MOVES - given.len(), &mut moves);
+        }
+        moves
+    }
+
+    /// The shift most rows of an area agree on, and how many do: what is now at row `y` was at `y` + the shift.
+    fn shift(&self, px: &[u32], stride: usize, (x0, y0, x1, y1): Area) -> Option<(u32, isize)> {
         let w = self.w;
-        let (x0, y0, x1, y1) = changed.iter().fold((usize::MAX, usize::MAX, 0, 0), |a, &(_, b)| {
-            (a.0.min(b.0), a.1.min(b.1), a.2.max(b.2), a.3.max(b.3))
-        });
         if x1 - x0 < SCROLL_COLS || y1 - y0 < 2 * SCROLL_ROWS {
-            return Vec::new();
+            return None;
         }
         let sum = |row: &[u32]| row.iter().fold(0u64, |s, &p| (s ^ u64::from(p & 0xFF_FFFF)).wrapping_mul(0x9E37_79B9_7F4A_7C15).rotate_left(23));
         let flat = |row: &[u32]| row.iter().all(|p| *p == row[0]);
@@ -224,24 +259,29 @@ impl Encoder {
             }
         }
         votes[span] = 0; // rows that did not move
-        let Some((best, _)) = votes.iter().enumerate().max_by_key(|&(_, n)| *n).filter(|&(_, n)| *n >= 8) else { return Vec::new() };
-        let mut moves = Vec::new();
+        let (best, &n) = votes.iter().enumerate().max_by_key(|&(_, n)| *n).filter(|&(_, n)| *n >= 8)?;
+        Some((n, best as isize - span as isize))
+    }
+
+    /// The runs of rows of an area that a shift explains, as moves, while `out` has fewer than `most`.
+    fn runs(&self, px: &[u32], stride: usize, (x0, y0, x1, y1): Area, shift: isize, most: usize, out: &mut Vec<Move>) {
+        let new = |y: usize| &px[y * stride + x0..y * stride + x1];
+        let old = |y: usize| &self.sent[y * self.w + x0..y * self.w + x1];
         let mut run: Option<usize> = None;
         for y in y0..=y1 {
-            let source = (y + best).checked_sub(span).filter(|s| (y0..y1).contains(s));
+            let source = y.checked_add_signed(shift).filter(|s| (y0..y1).contains(s));
             let same = y < y1 && source.is_some_and(|s| new(y) == old(s));
             match (same, run) {
                 (true, None) => run = Some(y),
                 (false, Some(top)) => {
-                    if y - top >= SCROLL_ROWS && moves.len() < MAX_MOVES {
-                        let from = top + best - span;
-                        moves.push(Move { sx: x0 as u16, sy: from as u16, dx: x0 as u16, dy: top as u16, w: (x1 - x0) as u16, h: (y - top) as u16 });
+                    if y - top >= SCROLL_ROWS && out.len() < most {
+                        let from = top.saturating_add_signed(shift);
+                        out.push(Move { sx: x0 as u16, sy: from as u16, dx: x0 as u16, dy: top as u16, w: (x1 - x0) as u16, h: (y - top) as u16 });
                     }
                     run = None;
                 }
                 _ => {}
             }
         }
-        moves
     }
 }

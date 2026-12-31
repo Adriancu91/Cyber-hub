@@ -70,6 +70,48 @@ fn scrolled_text_is_found() {
     }
 }
 
+/// Text that scrolls while a window is dragged beside it, over its end, over its middle: it still goes as moves.
+#[test]
+fn scrolled_text_is_found_next_to_a_dragged_window() {
+    let (w, h) = (1280, 720);
+    for (x, y) in [(768, 396), (600, 300), (256, 180), (60, 250)] {
+        let mut d = Desktop::new(w, h);
+        (d.windows[2].x, d.windows[2].y) = (x, y);
+        let mut p = Pair::new(w, h);
+        p.step(&d.show(), &[]);
+        for i in 0..6 {
+            d.scroll(1 + i % 3);
+            let (m, px) = (d.drag(2, 4, -6), d.show());
+            let s = p.enc.frame(&px, w, &[m], 0, 0, &mut p.buf).unwrap().unwrap();
+            p.out.apply(&p.buf).unwrap();
+            assert!(p.out.pixels == px, "ecranul refacut difera");
+            assert!(s.moves > 1 && s.bytes < 6_500, "derularea nu e gasita la {x} {y}: {s:?}");
+        }
+    }
+}
+
+/// The same with hints that lie, up to more than a frame may have: any bytes, but the right picture.
+#[test]
+fn scrolled_text_and_lying_hints() {
+    let (w, h) = (800, 480);
+    let mut r = Rng(41);
+    for _ in 0..40 {
+        let mut d = Desktop::new(w, h);
+        let mut p = Pair::new(w, h);
+        p.step(&d.show(), &[]);
+        for _ in 0..8 {
+            d.scroll(r.below(3));
+            let mut hints = vec![d.drag(r.below(3), r.below(41) as isize - 20, r.below(41) as isize - 20)];
+            for _ in 0..[0, 1, 3, 20][r.below(4)] {
+                let (mw, mh) = (1 + r.below(300), 1 + r.below(200));
+                let mut at = |n: usize| r.below(n) as u16;
+                hints.push(Move { sx: at(w - mw), sy: at(h - mh), dx: at(w - mw), dy: at(h - mh), w: mw as u16, h: mh as u16 });
+            }
+            p.step(&d.show(), &hints);
+        }
+    }
+}
+
 #[test]
 fn random_pictures_and_lying_hints() {
     let mut r = Rng(99);

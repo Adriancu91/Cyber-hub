@@ -35,6 +35,7 @@
 | `proba_t3b.py` | proba T3-b: telefonul imitat, cu același OS adevărat în QEMU (`--minute 11` = fila cu adevărat ascunsă) |
 | `proba_t2g.py` | proba T2-g: rotița, touchpadul și două degete, cu același OS adevărat în QEMU (`--azi` = un OS fără `../predare/T2g-rotita.diff`) |
 | `proba_t1h.py` | proba T1-h: o fereastră trasă, octeții pe cadru, cu același OS adevărat în QEMU (`--mare` = 1920 × 1080, `--mutare` = un OS cu `../predare/T1h-mutare.diff`) |
+| `proba_t1i.py` | proba T1-i: o fereastră trasă peste text care curge (`--scena trasa`), copia cerută din mers (`--dinainte` = un OS de probă cu codorul vechi) |
 | `proba_t1.py` | proba T1, partea paginii: reluarea, potrivirea la ecran, clicul la pixel |
 
 **Cum se rulează** (cere `cargo`, `node`, Python cu `playwright` și Chromium):
@@ -62,6 +63,7 @@ python3 proba_t3b.py --os DIR                                    # ~2 minute; la
 xvfb-run -a python3 proba_t3b.py --os DIR --minute 11            # ~12 minute
 python3 proba_t2g.py --os DIR                                    # ~2 minute; la fel; --azi, --doar calculator, --poze <dosar>
 python3 proba_t1h.py --os DIR                                    # ~1 minut; la fel; --mare, --mutare, --poze <dosar>
+python3 proba_t1i.py                                             # ~1 minut; --dinainte <program>, --poze <dosar>
 pip install zxing-cpp numpy pillow && python3 proba_patrat.py    # câteva secunde; și proba dinainte îl cere
 ./target/release/ab                                              # ~30 de secunde, cu calculatorul liber
 xvfb-run -a -s "-screen 0 1280x1024x24" python3 proba_t5.py     # ~2 minute; cere Xvfb și Chromium-ul întreg
@@ -674,3 +676,27 @@ Predicțiile: `../predictii/T1f.md`. Prima dată pe pixeli adevărați ai OS-ulu
 **Greșeli ale probei (`proba_t1h.py`), găsite la prima rulare:** Y4 compara lista de mesaje cu ea însăși, deși „Verifică” scrie un mesaj nou; X6 apăsa pe marginea de jos a imaginii micșorate, adică pe lângă ea. Reparate în probă; pragurile neschimbate.
 **Ce nu spune cifra:** cadrele pe secundă nu cresc aici, fiindcă limita e procesorul emulat. Pe o legătură slabă ar trebui să se simtă, dar asta n-am măsurat-o.
 **Neprobat aici:** telefonul și mouse-ul adevărate, Firefox, KVM, workstation-ul, releul adevărat, costul pe antrenare.
+
+## T1-i, textul derulat lângă și sub o fereastră trasă (31 dec 2026) — SIMULARE în cloud, fără OS-ul adevărat
+Codorul din hub, OS-ul de probă și pagina (**neschimbată**), 2 procesoare virtuale. „Azi” = codorul de dinainte, din hub; „A” = ce face OS-ul de la P6-730, **refăcut din descriere** (codul lui nu l-am citit); „B” = codorul nou. Predicțiile: `../predictii/T1i.md`.
+
+| Nr. | Ce | Cifra | Verdict |
+|---|---|---|---|
+| Z1 | lângă, azi, 1280 × 720 / 1920 × 1080 | 16 070 / 33 370 de octeți pe cadru | DA |
+| Z2 | lângă, A și B | amândouă 2 117 / 2 786 | DA |
+| Z3 | peste, azi | 9 644 / 21 927 | NU la 1280 × 720 (am zis cel puțin 10 000); DA la 1920 × 1080 |
+| Z4 | peste, A | 7 617 / 15 091: de 1,3 / 1,5 ori mai puțin | DA |
+| Z5 | peste, B | 2 593 / 3 239: de 3,7 / 6,8 ori mai puțin | DA |
+| Z6 | scenele vechi din `masura`, cu B | la octet ca înainte | DA |
+| Z7 | timpul codorului, peste, 1920 × 1080 | 2,9 ms (median), cel mult 3,4 (A: 4,6) | DA |
+| Z8 | `cargo test` | 11 / 11; cele 9 vechi trec | NU întreg: din cele două probe noi, una pică pe codorul de azi și pe A; cealaltă (indicii mincinoase) e pază și trece și pe el |
+| Z9 | decodorul din pagină față de cel din Rust | 4 826 de cadre bune (48 cu mutare și derulare), 1 373 refuzate, 0 diferențe | DA |
+| Z10 | `proba_t1i.py`: copia, cerută de 5 ori din mers, pe legătura locală și pe cea lentă | identică de fiecare dată | DA |
+| Z11 | `proba.py`, `proba_t1.py`, `proba_t2.py fara-ecran`, `proba_t3.py`, `proba_t6.py`; și `proba_t1f.py` (`codor`, `curge`) | trec din prima | DA |
+
+**În pagină, la 1920 × 1080:** pe legătura lentă 11,5 → 13,7 cadre / s (15 718 → 2 088 de octeți pe cadru); pe cea locală 13,7 → 14,0. Câte o rulare.
+**A față de B în 192 de locuri ale ferestrei** (două mărimi de ecran, două ferestre): 9 701 → 3 638 de octeți pe cadru în medie, nicăieri mai mult.
+**Prima formă a lui B n-a trecut regula:** în 4 locuri din 192 era mai slabă decât A cu 5–16 %. O bucată cu doar capetele rândurilor nu-și găsea pasul. Acum îl ia de la vecina ei, și n-a mai rămas niciun loc.
+**Paza imaginii:** cu ocolirea ferestrei scoasă anume din codor, două probe pică („ecranul refacut difera”).
+**Judecata, după regula scrisă înainte:** regula cerea ca Z5, Z6, Z8, Z9 și Z10 să fie toate DA, iar B nicăieri mai slab decât A. Z8 nu e DA întreg, deci **după litera regulii B nu se predă singur**. Cauza e vorba prea largă din predicție, nu codorul: proba care păzește câștigul pică pe codorul vechi, cum trebuie. Nu schimb eu regula după cifre: predarea e scrisă, dar stă până la cuvântul centrului. B rămâne în `codec/` din hub (de acolo îl ia doar OS-ul de probă); dacă centrul spune nu, se pune A.
+**Neprobat aici:** OS-ul adevărat. Depozitul lui n-a fost între drepturile acestei rulări, deci T1-g, T1-h, T2-g, T3-b și T3-c pe `main`-ul de azi n-au fost rulate. C11 și probele lungi: nerulate azi.

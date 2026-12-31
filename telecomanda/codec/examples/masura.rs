@@ -97,6 +97,21 @@ fn main() {
             s.print(if hinted { "fereastra trasa, cu indiciu" } else { "fereastra trasa, fara indiciu" }, false);
         }
 
+        // Text that scrolls while a window is dragged: beside the terminal, then over it.
+        for over in [false, true] {
+            let mut d = Desktop::new(w, h);
+            if over {
+                (d.windows[2].x, d.windows[2].y) = (w * 2 / 10, h * 25 / 100);
+            }
+            let mut s = Scene::new(&d);
+            for i in 0..60 {
+                d.scroll(1 + i % 3);
+                let m = d.drag(2, if i < 30 { -3 } else { 4 }, if i % 20 < 10 { -6 } else { 7 });
+                s.step(w, h, d.show(), std::slice::from_ref(&m));
+            }
+            s.print(if over { "fereastra trasa peste text derulat" } else { "fereastra trasa langa text derulat" }, false);
+        }
+
         let mut d = Desktop::new(w, h);
         let mut s = Scene::new(&d);
         for i in 0..20 {

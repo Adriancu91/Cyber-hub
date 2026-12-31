@@ -15,7 +15,7 @@ Ce are program se face singur. Toate cer Playwright cu Chromium; OS-ul se constr
 | 10a | `python3 telecomanda/simulator/proba_t3c.py --meniu --os <dosar>` (~2 minute): etichetele de pe bară, colțul ferestrei, marginea ecranului, meniul Start | „proba: OK” | trece, 3 din 3 |
 | 10b | aceeași, cu `--mare`: OS-ul la 1920 × 1080 (placa `bochs-display` din QEMU) | „proba: OK” | trece |
 | 10c | `python3 telecomanda/simulator/proba_t2g.py --os <dosar>` (~1 minut): rotița și două degete peste discuția cu Kronos | „proba: OK” | trece |
-| 10d | **nou, 31 dec:** `python3 telecomanda/simulator/proba_t1h.py --os <dosar>` (~1 minut), și cu `--mare`: fereastra trasă, octeții pe cadru, meniul peste Kronos mărit. Cu `--mutare` după ce `T1h-mutare.diff` e în `main` | „proba: OK” | trece, în amândouă felurile |
+| 10d | **nou, 31 dec:** `python3 telecomanda/simulator/proba_t1h.py --os <dosar>` (~1 minut), și cu `--mare`: fereastra trasă, octeții pe cadru, meniul peste Kronos mărit. Pe un `main` de la P6-728 încoace adăugați `--mutare` (`T1h-mutare.diff` e legat din 31 dec) | „proba: OK” | trece, în amândouă felurile |
 | 11 | `xvfb-run -a python3 telecomanda/simulator/proba_t3b.py --os <dosar> --minute 11` | „proba: OK” | trece |
 | 12 | de mână, în Firefox: legarea, „Verifică”, un rând scris, un fișier dus și luat | la fel ca în Chromium | neprobat |
 | 13 | cifrele din antet la mouse, scris, fereastră trasă | doar scrise. Predicția mea la 1280 × 800, cu KVM: ≥ 13 cadre / s, 65 % | doar pe procesor emulat |

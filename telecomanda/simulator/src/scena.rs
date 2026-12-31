@@ -46,7 +46,11 @@ fn shots(name: &str, w: usize, h: usize) -> Option<(Captures, Picture, Answer)> 
 
 impl Scene {
     pub fn new(name: &str, w: usize, h: usize) -> Scene {
-        Scene { name: name.into(), desk: Desktop::new(w, h), step: 0, marks: vec![], typed: 0, dragged: None, held: None, click: None, mouse: (w / 2, h / 2), shots: shots(name, w, h), picture: vec![] }
+        let mut desk = Desktop::new(w, h);
+        if name == "trasa" {
+            (desk.windows[2].x, desk.windows[2].y) = (w * 2 / 10, h * 25 / 100);
+        }
+        Scene { name: name.into(), desk, step: 0, marks: vec![], typed: 0, dragged: None, held: None, click: None, mouse: (w / 2, h / 2), shots: shots(name, w, h), picture: vec![] }
     }
 
     /// `tot` goes through all of them, 4 seconds each.
@@ -67,6 +71,13 @@ impl Scene {
             "derulare" => self.desk.scroll(1),
             "fereastra" => {
                 self.drag(2, if s / 40 % 2 == 0 { -8 } else { 8 }, if s / 15 % 2 == 0 { -5 } else { 5 });
+            }
+            // A window dragged over the terminal, which scrolls 10 lines a second (step T1-i).
+            "trasa" => {
+                if s % 3 == 0 {
+                    self.desk.scroll(1);
+                }
+                self.drag(2, if s / 60 % 2 == 0 { -3 } else { 3 }, if s / 25 % 2 == 0 { -4 } else { 4 });
             }
             "poza" if s % 15 == 0 => {
                 let p = photo(640, 480, &mut self.desk.rng);

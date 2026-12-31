@@ -2,10 +2,11 @@
 
 **Ce face:** `Encoder` ține minte ce ecran are pagina și scrie doar ce s-a schimbat; `Screen` reface ecranul. Forma octeților: `../PROTOCOL.md` §3.
 **Nou de la T4:** `look_at(x, y)` = la cadrul următor, bucățile de lângă locul acela pleacă primele; contează doar când bugetul taie cadrul. Octeții de mai jos ies la fel ca înainte.
+**Nou de la T1-i:** textul derulat se caută și în cadrele care au o fereastră mutată, și când ea stă **peste** text: bucata de la stânga, de la dreapta, de deasupra și de dedesubt, fiecare separat. Scenele vechi ies la octet ca înainte.
 **De ce depinde:** de nimic. `no_std + alloc`, fără `unsafe`.
 **Cum se folosește în OS:** un `Encoder::new(lățime, înălțime)` pe sesiune, apoi `frame(pixeli, pas, mutări, ultimul rând făcut, buget, &mut octeți)` la fiecare cadru. `Ok(None)` = nimic de trimis. Mutările sunt doar indicii: una greșită costă octeți, nu strică imaginea.
 **Memoria:** o copie a ecranului (8,3 MB la 1920 × 1080).
-**Cum se verifică:** `cargo test --release` (9 probe); fără sistem: `cargo build --release --target x86_64-unknown-none`; cifrele: `cargo run --release --example masura`.
+**Cum se verifică:** `cargo test --release` (11 probe); fără sistem: `cargo build --release --target x86_64-unknown-none`; cifrele: `cargo run --release --example masura`.
 
 ## Rezultatele (24 dec 2026) — SIMULARE în cloud
 Un fir, procesor virtual de 2,1 GHz, ecrane făcute de program. **Nu** sunt cifre din OS sau de pe workstation. Octeții ies la fel la fiecare rulare; timpii sunt din 3 rulări.
@@ -18,6 +19,8 @@ Un fir, procesor virtual de 2,1 GHz, ecrane făcute de program. **Nu** sunt cifr
 | text derulat | 2 897 | 232 356 | 80 | 4,2–5,2 |
 | fereastră trasă, cu indiciu | 405 | 65 459 | 162 | 0,9–1,4 |
 | fereastră trasă, fără indiciu | 8 112 | 65 459 | 8,1 | 2,2–2,7 |
+| fereastră trasă lângă text derulat (T1-i, 31 dec) | 2 786 (înainte 33 370) | 298 678 | 107 | 4,3–4,5 |
+| fereastră trasă peste text derulat (T1-i, 31 dec) | 3 239 (înainte 21 927) | 204 229 | 63 | 2,9 |
 | meniu deschis / închis | 3 327 | 22 678 | 6,8 | 1,3–1,7 |
 | poză nouă, 640 × 480 | 312 707 | 1 334 305 | 4,3 | 3,9–5,3 |
 | tot ecranul zgomot | 6 222 350 | 8 303 090 | 1,3 | 21,5–30,1 |
@@ -29,6 +32,7 @@ Un fir, procesor virtual de 2,1 GHz, ecrane făcute de program. **Nu** sunt cifr
 | o literă scrisă | 49 | 3 397 | 0,3 |
 | text derulat | 1 838 | 114 984 | 1,5 |
 | fereastră trasă, cu / fără indiciu | 291 / 5 197 | 41 932 | 0,4 / 1,0 |
+| fereastră trasă lângă / peste text derulat (T1-i, 31 dec) | 2 117 / 2 593 (înainte 16 070 / 9 644) | 156 911 / 104 035 | 1,8 / 1,2 |
 | poză nouă, 640 × 480 | 303 141 | 1 321 202 | 4,7 |
 | tot ecranul zgomot | 2 765 540 | 3 690 500 | 7,8 |
 
