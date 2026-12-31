@@ -1,1 +1,1 @@
-liber · terminat 2026-12-30 20:27 · următorul pas: după 4 ian HARTA_A2_DESCRIERE → CAI_A2.json; cifrele S259 (scurgeri_zero, CM-1 pasul 3) când vin
+ocupat · început 2026-12-31 04:27 · sarcina: verificarea cifrelor S259 (R4 zero, CM-1 pasul 3) față de pragurile scrise înainte · estimat gata: 06:00
