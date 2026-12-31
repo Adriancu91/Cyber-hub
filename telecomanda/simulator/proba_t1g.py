@@ -1,11 +1,12 @@
 #!/usr/bin/env python3
 """The proof of T1-g: the page against the real OS in QEMU (not the stand-in OS), on a test copy of the relay.
 
-  python3 proba_t1g.py --os DIR [--doar o3] [--poze DIR]
+  python3 proba_t1g.py --os DIR [--doar o3] [--poze DIR] [--rotita]
 
 DIR = a checkout of cyber-universe with `tools/build.sh` already run (build/cyber-universe.iso). Nothing is written in it.
 QEMU gets copies of the test disk (a key made here, the automatic list `telecomanda 60` + `ramai`), a bridge calls the relay
 as the OS does, and the one-time password is read from a picture of the OS's screen, as a person in front of it would.
+`--rotita`: the OS has predare/T2g-rotita.diff, so the page must not say that it knows no wheel.
 Everything on 127.0.0.1; the key and the disks are thrown away at the end. The predictions: ../predictii/T1g.md.
 """
 import argparse
@@ -57,8 +58,9 @@ class RealOs:
             sh("mcopy", "-o", "-i", image + "@@1M", self.path("cyber.rw"), "::/cyber.rw")
         sh("mcopy", "-o", "-i", self.disk + "@@1M", self.path("cheie"), "::/telecomanda.cheie")
         sh("mmd", "-i", self.stick + "@@1M", "::/auto")
+        for folder in dict.fromkeys(os.path.dirname(there) for _, there in stick):
+            sh("mmd", "-i", self.stick + "@@1M", "::" + folder)
         for here, there in stick:
-            sh("mmd", "-D", "s", "-i", self.stick + "@@1M", "::" + os.path.dirname(there))
             sh("mcopy", "-o", "-i", self.stick + "@@1M", here, "::" + there)
         self.relay = self.qemu = None
         self.relay_page()
@@ -345,6 +347,7 @@ def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--os", required=True)
     ap.add_argument("--poze")
+    ap.add_argument("--rotita", action="store_true")
     ap.add_argument("--doar", default="o1 o2 o3 o4 o5 o6 o7 o8 o9 o10 o11")
     a = ap.parse_args()
     parts = a.doar.lower().split()
@@ -400,7 +403,7 @@ def main():
                 shot(s, "nestiute")
                 m = s.messages()
                 told = page.evaluate("cifre.nestiute")
-                check("O4 ce nu stie OS-ul: pagina o spune", "rotiț" in m and len(told) >= 3 and page.inner_text("#stare").startswith("conectat, cu control"), f"{told} | {m[:300]!r}")
+                check("O4 ce nu stie OS-ul: pagina o spune", ("rotiț" in m) != a.rotita and len(told) >= 3 and page.inner_text("#stare").startswith("conectat, cu control"), f"{told} | {m[:300]!r}")
             if "o5" in parts:
                 want = "un rând\nalt rând\n„românești” — ăâîșț\n"
                 page.evaluate("t => { window.dispatchEvent(new Event('blur')); return navigator.clipboard.writeText(t); }", want)

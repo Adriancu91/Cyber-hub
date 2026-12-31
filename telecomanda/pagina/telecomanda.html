@@ -2392,7 +2392,7 @@ if (typeof document !== "undefined") (() => {
     soarece.ceas = 0;
     if (!poate("mouse")) return;
     const acum = performance.now(), m = soarece;
-    const dx = Math.trunc(m.dx), dy = Math.trunc(m.dy);
+    const dx = Math.round(m.dx), dy = Math.round(m.dy); // what is left is under a half: a whole step after it stays 120
     if (dx || dy) {
       const limita = (v) => Math.max(-32767, Math.min(32767, v));
       if (ses.intrare("r", `${m.x} ${m.y} ${limita(dx)} ${limita(dy)}`)) tine(cifre.miscari, acum);

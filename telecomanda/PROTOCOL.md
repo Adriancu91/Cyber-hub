@@ -107,7 +107,7 @@ Pagina trimite cel mult 60 de mișcări pe secundă; schimbările de butoane ple
 
 **[T2] Lămuriri** (cititorul gata scris: `intrari/`, Rust `no_std + alloc`):
 - **`m`:** dacă rândul are și alt loc, și alte butoane, OS-ul mută întâi, apoi apasă sau ridică. Un loc în afara ecranului se aduce la margine. Cât un buton e apăsat, pagina trimite mișcările și din afara imaginii.
-- **`r`:** `dx` pozitiv = la dreapta. Mai multe trepte pot veni adunate într-un rând.
+- **`r`:** `dx` pozitiv = la dreapta. Mai multe trepte pot veni adunate într-un rând. **[T2-g]** Poate veni și mai puțin de o treaptă (touchpad): OS-ul adună părțile și uită restul când sensul se schimbă; o treaptă întreagă pleacă mereu ca 120.
 - **Dublul clic** îl judecă OS-ul după ora la care primește rândurile. Propunem 500 ms și 4 pixeli: așa a fost probat pe o legătură care tremură cu 0–80 ms.
 - **`k`, codul:** OS-ul îl citește **ca pe o tastatură americană** (`KeyA` + Shift = `A`), oricare ar fi tastatura din fața paginii. Un semn pe care locul acela nu l-ar da pe tastatura americană (ă, ș, alt loc pentru Y / Z, Caps Lock, AltGr, cifrele din dreapta) vine ca `t`. Cu Ctrl, Alt sau Meta, pagina trimite litera scrisă pe tastă (Ctrl + tasta pe care scrie Z = `KeyZ`).
 - **`k`, ținut apăsat:** repetarea o face pagina: `k <n> 1 …` din nou pentru o tastă deja apăsată. OS-ul **nu** repetă singur tastele telecomenzii (altfel, la o legătură care se oprește, ar scrie la nesfârșit).

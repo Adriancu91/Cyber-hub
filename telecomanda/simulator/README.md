@@ -33,6 +33,7 @@
 | `src/capturi.rs`, `src/bin/capturi.rs`, `proba_t1f.py` | proba T1-f: capturile adevărate ale OS-ului (`rezultate/2026-12-28-infatisare/`), mișcate de program: prin codor și în pagină (`--scena kronos:DIR`, `intuneric:DIR`, `lumina:DIR`) |
 | `proba_t1g.py` | proba T1-g: pagina cu OS-ul adevărat, pornit în QEMU (`--os` = un `cyber-universe` construit cu `tools/build.sh`) |
 | `proba_t3b.py` | proba T3-b: telefonul imitat, cu același OS adevărat în QEMU (`--minute 11` = fila cu adevărat ascunsă) |
+| `proba_t2g.py` | proba T2-g: rotița, touchpadul și două degete, cu același OS adevărat în QEMU (`--azi` = un OS fără `../predare/T2g-rotita.diff`) |
 | `proba_t1.py` | proba T1, partea paginii: reluarea, potrivirea la ecran, clicul la pixel |
 
 **Cum se rulează** (cere `cargo`, `node`, Python cu `playwright` și Chromium):
@@ -58,6 +59,7 @@ python3 proba_t1f.py                                             # ~1 minut; cer
 python3 proba_t1g.py --os DIR                                    # ~3 minute; cere și QEMU, OVMF, mtools; --doar "o3 o7", --poze <dosar>
 python3 proba_t3b.py --os DIR                                    # ~2 minute; la fel; --doar "f3 f8"
 xvfb-run -a python3 proba_t3b.py --os DIR --minute 11            # ~12 minute
+python3 proba_t2g.py --os DIR                                    # ~2 minute; la fel; --azi, --doar calculator, --poze <dosar>
 pip install zxing-cpp numpy pillow && python3 proba_patrat.py    # câteva secunde; și proba dinainte îl cere
 ./target/release/ab                                              # ~30 de secunde, cu calculatorul liber
 xvfb-run -a -s "-screen 0 1280x1024x24" python3 proba_t5.py     # ~2 minute; cere Xvfb și Chromium-ul întreg
@@ -612,3 +614,32 @@ Predicțiile: `../predictii/T1f.md`. Prima dată pe pixeli adevărați ai OS-ulu
 **Greșeli ale probei, găsite la primele rulări:** la S7 săgeata mouse-ului intra în măsurătoarea ferestrei (abatere 9,6, apoi 208,5, amândouă false); la S6 Esc-ul probei închidea fereastra Kronos (așa am găsit S11); la S12 poza dinainte era luată cât fereastra încă se desena. La S13 pasul nou din scenariul `desktop` punea fereastra peste bară și a picat o dată; reparat pasul, nu OS-ul.
 **La 1920 × 1080** VGA-ul obișnuit din QEMU nu dă ecran OS-ului; merge cu `bochs-display`.
 **Neprobat aici:** iPhone-ul, degetele adevărate, meniul reparat la 1920 × 1080 (acolo cu diff-ul au trecut doar S8–S10), cele 11 minute (F12) pe `main` de seara, releul adevărat, placa.
+
+## T2-g, rotița și două degete cu OS-ul adevărat (31 dec 2026) — SIMULARE în cloud, cu OS-ul în QEMU
+`cyber-universe`, `main` la `7c21077`, QEMU fără KVM pe 2 procesoare virtuale, 1280 × 800; „reparat” = același, cu `../predare/T2g-rotita.diff` și `T2g-asteptare.diff`. Mouse-ul, touchpadul și telefonul sunt imitate de Chromium. Predicțiile: `../predictii/T2g.md`. Programul: `proba_t2g.py`.
+
+| Nr. | Ce | Cifra | Verdict |
+|---|---|---|---|
+| W1 | OS-ul de azi | nimic nu se mișcă; pagina o spune o dată, și pe telefon | DA |
+| W2 | OS-ul reparat | pagina folosește rotița, fără mesaj | DA |
+| W3 | o treaptă în sus, una în jos, peste discuția cu Kronos | o bulă mai sus, apoi înapoi | DA |
+| W4 | 5 trepte repede | 5 bule | DA |
+| W5 | touchpad: 12 mișcări de câte o șesime de treaptă | 2 bule | DA, după ce am reparat proba |
+| W6 | rotița peste fereastra din spate | derulează ea; cea din față rămâne în față și primește tastele | **NU** de 2 ori, apoi DA (W16) |
+| W7 | rotița și, lipit de ea, un clic în altă fereastră | fiecare la fereastra lui (scenariul OS-ului) | DA |
+| W8 | telefon: două degete, 90 de pixeli în jos, apoi în sus | 3 bule, apoi înapoi; un deget singur: nimic | DA |
+| W9 | telefon, la „Citeț” | două degete derulează, unul plimbă, depărtate măresc | DA |
+| W10 | fără control; rânduri greșite | refuzat; nimic nu se mișcă | DA |
+| W11 | scenariile OS-ului, reparat | `telecomanda` 32, `telecomanda-cec3` 15, `telecomanda-intrari` 14, `usb-mouse` 7, `windows` 6, `desktop` 19, `kronos-fereastra` 66: trec; pașii noi pică pe nucleul nereparat | DA |
+| W12 | probele vechi pe `main` de azi | T1-g trece; T3-b și T3-c au picat câte o dată | **NU** |
+| W13 | probele vechi pe OS-ul reparat | T1-g (11,8 cadre / s), T3-b, T3-c, T3-c la 1920 × 1080: trec | DA |
+| W14 | fereastra Kronos mărită / micșorată: nedesenată după 8 s | OS-ul de azi 5 din 30; reparat 0 din 60 | DA |
+| W15 | `proba_t3c.py` întreagă pe OS-ul reparat | 3 din 3 (pe cel de azi: S12 NU în 3 din 7) | DA |
+| W16 | după un touchpad, prima treaptă înapoi | se pierdea; acum nu | DA, după reparație |
+| V | probele vecine, după schimbarea paginii: decodorul, T0-d (`--scurt`), T1, T1-b – T1-f, T2 (amândouă), T2-b, T2-c, T2-e, T2-f, T3, T4, T5, T5-b, T6 | trec; C11 rămâne NU (6,2 cadre / s), știut | DA |
+| VV | pagina dinainte, cu OS-ul reparat | W6 pică, deci proba prinde greșeala paginii | DA |
+
+**Greșeala din pagină (mică):** după un touchpad pagina tăia zecimalele, deci o treaptă pleca drept 119 în loc de 120 și OS-ul o socotea abia la următoarea. Acum rotunjește: un singur rând schimbat.
+**Greșeala OS-ului, găsită pe drum:** un program trezit exact când alt fir ține lacătul ferestrelor adoarme la loc cu evenimentul în coadă, până la următoarea mișcare. Nota și reparația: `../predare/T2g-cyber-universe.md`.
+**Greșeli ale probelor:** W5: navigatorul comandat din program spune „o treaptă” la orice mișcare de rotiță, oricât de mică. T3-b, F4: compara două poze între care se schimbase minutul la ceasul mare de pe desktop; acum nu se mai uită la el.
+**Neprobat aici:** un mouse, un touchpad și un telefon adevărate (cât de repede derulează la un touchpad e o socoteală, nu o măsurătoare), Firefox, workstation-ul, probele lungi în fereastră (T1-b, T1-d, T2-e, T3-b cu 11 minute).

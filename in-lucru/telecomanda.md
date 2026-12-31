@@ -1,1 +1,1 @@
-ocupat · început 2026-12-31 08:35 · reînnoit 2026-12-31 10:28 · sarcina: T2-g, rotița; probele vecine ale paginii · estimat gata: 11:13
+liber · terminat 2026-12-31 11:03 · următorul pas: aștept sesiunea OS (`telecomanda/predare/T2g-cyber-universe.md`, `T3c-cyber-universe.md`), proba Laboratorului (`telecomanda/predare/T3b-laborator-tuf.md`) și ferestrele pentru PROBA-T6.md

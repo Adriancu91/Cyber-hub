@@ -1,0 +1,166 @@
+diff --git a/kernel/src/main.rs b/kernel/src/main.rs
+index 55101c8..7f55f6b 100644
+--- a/kernel/src/main.rs
++++ b/kernel/src/main.rs
+@@ -4948,10 +4948,16 @@ fn test_telecomanda_intrari() {
+         assert_eq!(next(A, wa), Event::Key(k), "test: tastele");
+     }
+     info!("test: telecomanda-intrari: tastele au ajuns ca de la tastatura OS-ului");
+-    // A text and a click elsewhere right after it: the text belongs to the window it was written in.
++    // The wheel turns over B, behind A: B gets it and stays behind. Less than a step at a time is added up.
++    assert_eq!(next(B, wb), Event::Wheel { x: 295, y: 195, notches: 2 }, "test: rotita peste B");
++    assert_eq!(next(A, wa), Event::Wheel { x: 5, y: 5, notches: -1 }, "test: trei parti de rotita peste A");
++    assert_eq!(ui::top_window().map(|w| w.0), Some(A), "test: rotita nu ridica fereastra");
++    info!("test: telecomanda-intrari: rotita a ajuns la fereastra de sub mouse");
++    // A text, a turn and a click elsewhere right after them: the text and the turn belong to the window they were made in.
+     for c in "Bună, ăîșț  1".chars() {
+         assert_eq!(next(A, wa), Event::Key(Key::Char(c)), "test: textul in A");
+     }
++    assert_eq!(next(A, wa), Event::Wheel { x: 5, y: 5, notches: 1 }, "test: rotita dinaintea clicului");
+     assert_eq!(next(B, wb), Event::Click { x: 295, y: 195, buttons: 1 }, "test: clicul pe B");
+     info!("test: telecomanda-intrari: textul inaintea clicului, fiecare la fereastra lui");
+     // Dragged by the title: the window stays where it was left, the moves after that do not take it along.
+diff --git a/kernel/src/net/telecomanda_intrari.rs b/kernel/src/net/telecomanda_intrari.rs
+index d3f11e6..0c2d09e 100644
+--- a/kernel/src/net/telecomanda_intrari.rs
++++ b/kernel/src/net/telecomanda_intrari.rs
+@@ -2,28 +2,31 @@
+ //! `salut 1 cec3`. The reader of the rows: `telecomanda/intrari`; here its events go to the desktop.
+ //!
+ //! Who may send them is decided before, in `telecomanda.rs` (`Control::line`), by the rule of the old rows (`tasta`, `clic`);
+-//! this file never looks at it. The OS has no wheel yet, so `SAL ` does not tell `rotita` and `r` is refused; a key it does
+-//! not have (Page Up, F2, Alt + a letter...) is told to the page (`NUT `), so nothing is lost without a word.
++//! this file never looks at it. The wheel (`r`) goes to the window under the page's mouse, like the wheel of the OS's own mouse
++//! (P6-706); that one turns only up and down, so `dx` moves nothing. A key the OS does not have (Page Up, F2, Alt + a
++//! letter...) is told to the page (`NUT `), so nothing is lost without a word.
+ 
+ use alloc::{format, string::String, vec::Vec};
+ use crate::drivers::keyboard::{Key, push_key};
+-use cyber_telecomanda_intrari::{ALT, ALT_GR, CTRL, Event, Input, META, SHIFT, us_character};
++use cyber_telecomanda_intrari::{ALT, ALT_GR, CTRL, Event, Input, META, SHIFT, WHEEL_STEP, us_character};
+ 
+ /// What `SAL ` says this OS can do.
+-pub const KNOWS: &str = "mouse,taste,text,copiere,fisiere";
++pub const KNOWS: &str = "mouse,rotita,taste,text,copiere,fisiere";
+ 
+ /// What one session's page holds down, and where its mouse is.
+ pub struct Hand {
+     input: Input,
+     at: (usize, usize),
+     buttons: u8,
++    /// The part of a wheel's step not turned yet (a touchpad sends less than a step at a time).
++    turned: i32,
+ }
+ 
+ impl Hand {
+     pub fn new() -> Hand {
+         let (w, h) = crate::ui::screen_size().unwrap_or((1, 1));
+         let side = |n: usize| u16::try_from(n).unwrap_or(u16::MAX);
+-        Hand { input: Input::new(side(w), side(h)), at: (0, 0), buttons: 0 }
++        Hand { input: Input::new(side(w), side(h)), at: (0, 0), buttons: 0, turned: 0 }
+     }
+ 
+     /// The number of the last row done (it goes in the frames) and where the page's mouse is.
+@@ -33,9 +36,6 @@ impl Hand {
+ 
+     /// Does one row of the page. `NUT <row> <code> <modifiers>` = the answer for a key this OS does not have.
+     pub fn row(&mut self, line: &str) -> Result<Option<String>, String> {
+-        if line.starts_with("r ") {
+-            return Err(format!("OS-ul nu are inca rotita (stie: {})", KNOWS));
+-        }
+         let mut events = Vec::new();
+         self.input.row(line, &mut events).map_err(|_| String::from("rand gresit"))?;
+         for e in events {
+@@ -52,13 +52,27 @@ impl Hand {
+                         return Err(String::from("desktopul nu ruleaza: mouse-ul are nevoie de cursor"));
+                     }
+                 }
++                // Down in the page = towards the user = less in the OS. The next row's `pointer` lets the desktop take the
++                // turn before it moves the mouse, so the turn stays with the window it was meant for.
++                Event::Wheel { dy, .. } => {
++                    if dy * self.turned < 0 {
++                        self.turned = 0; // turned back: the rest of the other way would eat its first step
++                    }
++                    self.turned += dy;
++                    let steps = self.turned / WHEEL_STEP;
++                    self.turned %= WHEEL_STEP;
++                    if !crate::ui::pointer(Some(self.at), self.buttons) {
++                        return Err(String::from("desktopul nu ruleaza: rotita are nevoie de cursor"));
++                    }
++                    crate::input::push_wheel(-steps);
++                }
+                 // The OS knows only presses. `Shift`, `Ctrl`... come as `modifiers` of the others.
+                 Event::Key { code, down: true, again, modifiers } if !is_modifier(&code) => match key(&code, modifiers) {
+                     Some(k) => write(k)?,
+                     None if again => {}
+                     None => return Ok(Some(format!("NUT {} {} {}", self.input.last(), code, modifiers))),
+                 },
+-                Event::Key { .. } | Event::Wheel { .. } => {}
++                Event::Key { .. } => {}
+             }
+         }
+         Ok(None)
+diff --git a/tests/scenarios.txt b/tests/scenarios.txt
+index 6070aa2..43b7dc1 100644
+--- a/tests/scenarios.txt
++++ b/tests/scenarios.txt
+@@ -41,7 +41,7 @@ tcp       | test-tcp         | success | net: DHCP;;tcp: GET /mic.txt -> 33 octe
+ remote    | test-remote      | success | test: remote: criptarea OK;;test: remote: cheia si lista alba OK;;remote: lipseste cheia;;test: remote: astept clientul;;remote: pornire automata (remote.porneste);;remote: pornit pe 10.0.2.15:2323;;remote: cheie gresita de la 10.0.2.2;;remote: pauza 3 s;;refuzat: pauza dupa 3 chei gresite;;remote: sesiune deschisa pentru 10.0.2.2;;remote: record stricat de la client;;remote: sesiune deschisa pentru 10.0.2.2;;remote: comanda: uptime;;remote: comanda: log --sumar;;remote: comanda: timp uptime;;timp: uptime = ;;remote: REFUZAT: timp reboot;;remote: REFUZAT: gpu i6 --scrie;;remote: REFUZAT: reboot;;remote: comanda: cat /disk/remote.cheie;;remote: comanda: remote opreste;;remote: sesiune inchisa;;remote: oprit;;test: remote: serviciul oprit din sesiune;;TEST READY | | disk=remote.img -nic user,model=e1000e,hostfwd=tcp:127.0.0.1:12323-:2323
+ telecomanda | test-telecomanda | success | test: telecomanda: stare si reporneste (refuzat fara control sau cu placa ocupata) OK;;test: telecomanda: parola ascunde ecranul, fereastra parolei OK;;test: telecomanda: placile si cheile separate OK;;telecomanda: lipseste cheia;;test: telecomanda: astept clientul;;telecomanda: pornit pe 10.0.2.15:2324;;telecomanda: cheie gresita de la 10.0.2.2;;telecomanda: pauza 3 s;;refuzat: pauza dupa 3 chei gresite;;telecomanda: sesiune deschisa pentru 10.0.2.2;;telecomanda: primul cadru: ecranul;;telecomanda: verificare ceruta: cadrul;;test: telecomanda: am scris 5 randuri pe ecran;;telecomanda: verificare ceruta: cadrul;;telecomanda: control cerut: parola unica afisata pe ecran;;telecomanda: ecranul ascuns cat parola e pe ecran;;telecomanda: parola de control gresita (1 din 3);;telecomanda: CONTROL PORNIT;;(CONTROL: tastatura si mouse de la distanta);;telecomanda: fisier primit: /disk/primite/proba-telefon.bin (30026 octeti, SHA-256 verificat);;telecomanda: fisier trimis: /disk/primite/proba-telefon.bin;;test: telecomanda: tastele si mouse-ul au ajuns;;test: telecomanda: placa ocupata;;telecomanda: control oprit: ruleaza o comanda pe placa video;;telecomanda: control cerut, refuzat: ruleaza o comanda pe placa video;;test: telecomanda: placa libera;;telecomanda: verificare ceruta: cadrul;;telecomanda: sesiune inchisa;;clientul a spus gata;;telecomanda: oprit;;test: telecomanda: gata;;TEST READY | | disk=telecomanda.img -nic user,model=e1000e,hostfwd=tcp:127.0.0.1:12324-:2324
+ telecomanda-cec3 | test-telecomanda-cec3 | success | telecomanda: pornit pe 10.0.2.15:2324;;telecomanda: sesiune deschisa pentru 10.0.2.2;;telecomanda: primul cadru: ecranul;;telecomanda: verificare ceruta: cadrul;;clientul a spus gata;;telecomanda: sesiune deschisa pentru 10.0.2.2;;telecomanda: primul cadru CEC3: ecranul;;telecomanda: ecranul ascuns cat parola e pe ecran;;telecomanda: CONTROL PORNIT;;clientul a spus gata;;telecomanda: primul cadru CEC3: ecranul;;30 s fara niciun rand de la client;;telecomanda: oprit;;test: telecomanda-cec3: 3 sesiuni;;TEST READY | | timeout=360 disk=telecomanda-cec3.img -nic user,model=e1000e,hostfwd=tcp:127.0.0.1:12324-:2324
+-telecomanda-intrari | test-telecomanda-intrari | success | telecomanda: pornit pe 10.0.2.15:2324;;test: telecomanda-intrari: ferestrele;;telecomanda: CONTROL PORNIT;;test: telecomanda-intrari: clicul a cazut pe pixelul cerut;;test: telecomanda-intrari: tastele au ajuns ca de la tastatura OS-ului;;test: telecomanda-intrari: textul inaintea clicului, fiecare la fereastra lui;;test: telecomanda-intrari: fereastra trasa e unde a fost lasata;;test: telecomanda-intrari: `sus` a ridicat butonul;;test: telecomanda-intrari: vedere: nimic nu a ramas apasat;;telecomanda: CONTROL PORNIT;;test: telecomanda-intrari: legatura rupta: nimic nu a ramas apasat;;test: telecomanda-intrari: gata;;TEST READY | | timeout=360 disk=telecomanda-intrari.img -nic user,model=e1000e,hostfwd=tcp:127.0.0.1:12324-:2324
++telecomanda-intrari | test-telecomanda-intrari | success | telecomanda: pornit pe 10.0.2.15:2324;;test: telecomanda-intrari: ferestrele;;telecomanda: CONTROL PORNIT;;test: telecomanda-intrari: clicul a cazut pe pixelul cerut;;test: telecomanda-intrari: tastele au ajuns ca de la tastatura OS-ului;;test: telecomanda-intrari: rotita a ajuns la fereastra de sub mouse;;test: telecomanda-intrari: textul inaintea clicului, fiecare la fereastra lui;;test: telecomanda-intrari: fereastra trasa e unde a fost lasata;;test: telecomanda-intrari: `sus` a ridicat butonul;;test: telecomanda-intrari: vedere: nimic nu a ramas apasat;;telecomanda: CONTROL PORNIT;;test: telecomanda-intrari: legatura rupta: nimic nu a ramas apasat;;test: telecomanda-intrari: gata;;TEST READY | | timeout=360 disk=telecomanda-intrari.img -nic user,model=e1000e,hostfwd=tcp:127.0.0.1:12324-:2324
+ telecomanda-schimb | test-telecomanda-schimb | success | telecomanda: pornit pe 10.0.2.15:2324;;telecomanda: CONTROL PORNIT;;test: telecomanda-schimb: textul paginii e in memoria de copiere;;telecomanda: fisier primit: /disk/primite/;;(600000 octeti);;telecomanda: fisier primit: /disk/primite/;;telecomanda: fisierul inceput a fost sters;;test: telecomanda-schimb: in dosar: ;;telecomanda: CONTROL PORNIT;;telecomanda: fisierul inceput a fost sters;;test: telecomanda-schimb: in dosar: ;;test: telecomanda-schimb: gata;;TEST READY | | timeout=420 disk=telecomanda-schimb.img -nic user,model=e1000e,hostfwd=tcp:127.0.0.1:12324-:2324
+ telecomanda-reporneste | test-telecomanda-reporneste | reset | telecomanda: pornit pe 10.0.2.15:2324;;telecomanda: CONTROL PORNIT;;telecomanda: repornire ceruta de la distanta, cu control;;telecomanda: clientul a primit raspunsul;;repornesc | | disk=telecomanda-reporneste.img -nic user,model=e1000e,hostfwd=tcp:127.0.0.1:12324-:2324
+ telecomanda-releu | test-telecomanda-releu | success | test: telecomanda: releu: adresa, raspunsul si pauzele OK;;telecomanda: releu: lipseste adresa;;telecomanda: releu porneste (configurat din /disk/telecomanda.releu;;telecomanda: releu: TLS refuzat: certificat refuzat: NameMismatch; refac in 5 s (incercarea 1);;telecomanda: releu: oprit;;test: releu: numele gresit refuzat, oprit in mijlocul pauzei;;telecomanda: releu: pornit singur (telecomanda.releu);;telecomanda: releu: 409 (alt OS tine locul); refac in 5 s (incercarea 1);;telecomanda: releu: legat (DNS ;;telecomanda: releu: cazut (;;telecomanda: releu: PERECHE dupa;;telecomanda: cheie gresita de la releu (1 la rand, 1 in total);;telecomanda: releu: sesiune incheiata; sun din nou in 5 s;;telecomanda: releu: PERECHE dupa;;telecomanda: sesiune deschisa pentru releu;;refuzat: o sesiune merge deja;;telecomanda: verificare ceruta: cadrul;;telecomanda: sesiune inchisa (releu);;clientul a spus gata;;telecomanda: releu: cazut (fara pong 3 s);;telecomanda: releu: legat (DNS ;;telefoane: 2, refaceri: 4;;test: releu: gata;;TEST READY | | timeout=180 disk=telecomanda-releu.img -nic user,model=e1000e,hostfwd=tcp:127.0.0.1:12324-:2324
+diff --git a/tools/telecomanda-cec3-test.py b/tools/telecomanda-cec3-test.py
+index d1b20f0..1c59942 100644
+--- a/tools/telecomanda-cec3-test.py
++++ b/tools/telecomanda-cec3-test.py
+@@ -20,7 +20,7 @@ tc = importlib.util.module_from_spec(spec)
+ spec.loader.exec_module(tc)
+ 
+ WHOLE, MORE = 1, 2
+-SAL = b"SAL 1 cec3 mouse,taste,text,copiere,fisiere"
++SAL = b"SAL 1 cec3 mouse,rotita,taste,text,copiere,fisiere"
+ 
+ 
+ class New(tc.Screen):
+diff --git a/tools/telecomanda-intrari-test.py b/tools/telecomanda-intrari-test.py
+index 00610cb..1ba3391 100644
+--- a/tools/telecomanda-intrari-test.py
++++ b/tools/telecomanda-intrari-test.py
+@@ -84,8 +84,8 @@ def main():
+     ch.sendall(b"salut 1 cec3\n")
+     check(take(b"SAL ") == c3.SAL, "raspunsul la salut")
+     ax, ay, bx, by = map(int, said("test: telecomanda-intrari: ferestrele ").split()[:4])
+-    ch.sendall(f"m 1 {ax + 50} {ay + 50} 1\nt 2 x\nk 3 1 KeyA 0\nsus 4\n".encode())
+-    for row in ("m", "t", "k", "sus"):
++    ch.sendall(f"m 1 {ax + 50} {ay + 50} 1\nt 2 x\nk 3 1 KeyA 0\nsus 4\nr 5 {bx + 50} {by + 50} 0 120\n".encode())
++    for row in ("m", "t", "k", "sus", "r"):
+         check(take(b"TXT ") == "TXT CONTROL REFUZAT: intai `control` si `parola <cod>` (acum doar vedere)".encode(), f"fara control: `{row}` refuzat")
+     control(1)
+ 
+@@ -97,7 +97,7 @@ def main():
+     check(take(lambda m: scr.input == want) is not None, f"cadrul spune ultimul rand facut ({scr.input}, asteptat {want})")
+     # Rows that must change nothing.
+     for row, answer in ((f"m {n} 1 1 0", "rand gresit"), (f"m {n + 1} 1 1", "rand gresit"), (f"m {n + 1} 1 1 8", "rand gresit"),
+-                        (f"r {n + 1} 1 1 0 120", "OS-ul nu are inca rotita")):
++                        (f"r {n + 1} 1 1 120", "rand gresit"), (f"r {n + 1} 1 1 0 40000", "rand gresit")):
+         ch.sendall(row.encode() + b"\n")
+         m = take(b"TXT ") or b""
+         check(m.decode().startswith("TXT REFUZAT: " + answer), f"`{row}`: {m.decode()!r}")
+@@ -113,8 +113,11 @@ def main():
+         check(m.decode() == f"NUT {n - 2} {code} {mod}", f"`{code}` {mod}: {m.decode()!r}")
+     m = take((b"NUT ", b"TXT "), 1.5)
+     check(m is None, f"nimic in plus dupa cele trei taste: {m!r}")
+-    # 2. A text for A and at once a click on B.
+-    rows(("t", "Bună, ăîșț  1"), ("m", bx + 295, by + 195, 1), ("m", bx + 295, by + 195, 0))
++    # The wheel: two steps up over B, which is behind; then a step down over A in three parts, as from a touchpad.
++    rows(("r", bx + 295, by + 195, 0, -240), *[("r", ax + 5, ay + 5, 0, 50)] * 3)
++    said("rotita a ajuns la fereastra de sub mouse")
++    # 2. A text for A, a step of the wheel up over it (what is left from the other way does not count) and at once a click on B.
++    rows(("t", "Bună, ăîșț  1"), ("r", ax + 5, ay + 5, 0, -120), ("m", bx + 295, by + 195, 1), ("m", bx + 295, by + 195, 0))
+     said("fiecare la fereastra lui")
+     # 3. B dragged by its title, left there; the mouse goes on.
+     x, y = bx + 50, by - 10

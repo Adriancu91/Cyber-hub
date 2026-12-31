@@ -1,10 +1,10 @@
 #!/usr/bin/env python3
 """The proof of T3-b: the page on a phone (made by Chromium, only fingers) against the real OS in QEMU.
 
-  python3 proba_t3b.py --os DIR [--doar f3] [--poze DIR]
+  python3 proba_t3b.py --os DIR [--doar f3] [--poze DIR] [--rotita]
   xvfb-run -a python3 proba_t3b.py --os DIR --minute 11     only F12: a real window, hidden behind another tab
 
-DIR as in proba_t1g.py, whose relay, bridge and QEMU are used here; the fingers and the phone's keyboard are those of proba_t3.py.
+DIR and `--rotita` as in proba_t1g.py, whose relay, bridge and QEMU are used here; the fingers and the phone's keyboard are those of proba_t3.py.
 What the OS shows is read from its own screen (QEMU's monitor), not from the page. The predictions: ../predictii/T3b.md.
 """
 import argparse
@@ -160,9 +160,10 @@ def differ(a, b):
     w, h = a[0], a[1]
     xs, ys = [], []
     for y in range(h - 32):                                      # the taskbar has a clock
-        ra, rb = a[2][3 * w * y:3 * w * (y + 1)], b[2][3 * w * y:3 * w * (y + 1)]
+        end = w - 190 if 24 <= y < 70 else w                     # the desktop has a big one, top right
+        ra, rb = a[2][3 * w * y:3 * (w * y + end)], b[2][3 * w * y:3 * (w * y + end)]
         if ra != rb:
-            row = [x for x in range(w) if ra[3 * x:3 * x + 3] != rb[3 * x:3 * x + 3]]
+            row = [x for x in range(end) if ra[3 * x:3 * x + 3] != rb[3 * x:3 * x + 3]]
             ys.append(y)
             xs += [row[0], row[-1]]
     return (min(xs), ys[0], max(xs), ys[-1]) if xs else None
@@ -212,12 +213,15 @@ def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--os", required=True)
     ap.add_argument("--poze")
+    ap.add_argument("--rotita", action="store_true")
     ap.add_argument("--minute", type=int)
     ap.add_argument("--doar", default="f1 f3 f4 f5 f6 f7 f8 f9 f10 f13 f11")
     a = ap.parse_args()
     parts = a.doar.lower().split()
     repo = os.path.abspath(a.os)
     real = RealOs(repo, extra=["-m", "1G", "-cpu", "max"], stick=[(os.path.join(repo, *MODEL), "/kronos/" + MODEL[-1])])
+
+    real.wheel = a.rotita
 
     def shot(p, name):
         if a.poze:
@@ -366,7 +370,7 @@ def phone(browser, real, parts, shot):
         p.up()
         time.sleep(1)
         m = page.inner_text("#mesaje")
-        check("F7 rotita cu doua degete: pagina spune ca OS-ul n-o stie; controlul ramane", "rotiț" in m and page.inner_text("#stare").startswith("conectat, cu control"), m[:160].replace("\n", " / "))
+        check("F7 rotita cu doua degete: " + ("pagina nu mai spune ca OS-ul n-o stie" if real.wheel else "pagina spune ca OS-ul n-o stie") + "; controlul ramane", ("rotiț" in m) != real.wheel and page.inner_text("#stare").startswith("conectat, cu control"), m[:160].replace("\n", " / "))
     if set(parts) & {"f8", "f9"}:
         p.program("vorbeste")         # "Vorbeste cu Kronos"
         time.sleep(3)
