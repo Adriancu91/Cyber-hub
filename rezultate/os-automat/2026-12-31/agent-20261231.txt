@@ -98,3 +98,29 @@
 
 **De retinut:** testul nu e terminat, mai sunt 3 dupa el. Nu exista lucrari in asteptare in /usb/lucrari.
 
+2026-12-31 16:14 tura 36
+**Acum ruleaza:** lista automata, pasul 6 din 9: testul pe placa video (`test-placa`), cu 196.607 pasi planificati. Calculatorul e pornit de aproximativ 1 ora si 20 de minute.
+
+**Memorie:** libera aproximativ 122 GB, folosita aproximativ 5,4 GB.
+
+**Retea:** conectata la 100 Mb/s (4037 pachete trimise, 7984 primite). Nu sunt lucrari in asteptare.
+
+**Jurnal:** apar doar scrieri repetate in registrele placii video, toate de tip INFO. O nota se repeta: „C-55 gpu lant: fereastra cu Adrian (P6-42)”. Nu sunt erori sau avertismente.
+
+**Lipsesc din date:** pasul la care a ajuns testul, viteza, pierderile si temperatura.
+
+2026-12-31 16:24 tura 41
+**Acum ruleaza:** lista automata, testul 6 din 9 (test pe placa video, planificat la 196.607 pasi). Jurnalul nu arata inca cati pasi s-au facut, viteza sau pierderile.
+
+**Placa video:** 64,8 °C, nucleu 1950 MHz, memorie 9501 MHz, la putere maxima (P0). Incarcare 98 (nucleu) si 61 (memorie), valori brute. Consum 256 W din limita de 290 W, fara incetinire.
+
+**Calculator:** pornit de aproximativ 1 h 30 min. Memorie folosita aproximativ 5,4 GiB, libera aproximativ 122 GiB. Reteaua merge (100 Mb/s).
+
+**Abateri:** nicio eroare si niciun avertisment. Apar doar note obisnuite de functionare.
+
+2026-12-31 16:35 tura 46
+**Acum ruleaza:** lista automata, pasul 6 din 9: testul pe placa video (test-placa), programat la 196.607 pasi, lot 6. Raportul se scrie in /usb/auto/raport-20261231-1454.txt.
+**Cifre:** calculatorul e pornit de circa 1 ora si 41 de minute. Memorie folosita circa 5,4 GiB, libera circa 122 GiB (heap circa 400 MiB din 5 GiB). Viteza, pierderile si temperatura nu apar inca in aceste randuri.
+**Jurnal:** doar mesaje normale (INFO) de la placa video. Repeta scrieri in registre si trimite comenzi pe canalul de lucru, cum e de asteptat in timpul testului.
+**Abateri:** nicio eroare si niciun avertisment. Reteaua e conectata (100 Mb/s) si nu exista lucrari in asteptare.
+
