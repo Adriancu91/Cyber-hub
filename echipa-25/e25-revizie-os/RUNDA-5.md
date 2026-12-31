@@ -1752,3 +1752,21 @@ Nicio constatare de pierdere de date sau de oprire a unei nopți.
 
 ### Primele, acum
 1. **RO79-1 (`ore-max 13`; centrul a pus 13)** · 2. RO55-1 (probabil) · 3. RO55-2 (probabil) · 4. RO77-2 · 5. RO80-1 · 6. RO79-3 · restul ca în trecerea 59; RO79-2 intrat (P6-727).
+
+## Trecerea 81 (2026-12-31 20:12–20:20) — `main` `0a294a80..1ab367a1` (P6-730, P6-731, os-960)
+Am citit cod (OS `1ab367a1`). Nimic în QEMU, nimic pe placă, nimic în depozitul OS. Predicția: `PREDICTIE-79.md`, scrisă înainte. Partea de siguranță: neatinsă. Noaptea 1 rulează (centrul, 20:07: rândul 7 din 9); raportul ei nu e încă în hub (doar `rezultate/2026-12-31-noaptea-1/LISTA-PUSA-ore-max-13.txt`).
+
+- **P6-730 = RO80-1, cum l-am propus, plus o pază bună în plus — sigur.** Căutarea derulării rulează acum și când cadrul are mutări date, pe bucățile schimbate care nu ating nici locul vechi, nici cel nou al vreunei mutări (`telecomanda/codec/src/encode.rs` r. 109–124), cu cel mult `MAX_MOVES` = 16 în total (r. 109, `take(MAX_MOVES - given)` r. 117; decodorul refuză peste 16, `decode.rs` r. 53). Am urmărit de două ori de ce poza rămâne aceeași la cele două capete: decodorul aplică toată lista deodată, citind întâi toate sursele din poza veche și scriind apoi în ordinea listei (`lib.rs` r. 80–97); codorul aplică întâi mutările date, apoi derulările peste poza deja mutată. Cele două dau la fel doar dacă sursa unei derulări nu cade în locul **nou** al unei mutări date — exact ce scoate filtrul (`!meets(s.from(), m.to())`, r. 117). O sursă care cade în locul **vechi** al mutării e bună (acolo copia codorului are tot poza veche, ca la decodor). Scrierile se fac în aceeași ordine la amândouă. Oricum, după mutări codorul socotește din nou bucățile schimbate (r. 121) și trimite tot ce diferă, iar `HSH` prinde orice nepotrivire. Fără mutări date, drumul e cel vechi la octet (`left` = toate bucățile, filtrul nu scoate nimic). Nu atinge placa, discul sau lista automată (sigur).
+- **P6-731 (testul `kronos-fereastra`) — doar test, sigur.** Schimbarea e în `test_kronos_window` (`kernel/src/main.rs` r. 10015–10020), sub `#[cfg(feature = "test-kronos-fereastra")]` (r. 9716): nu intră în nucleul de pe stick. Testul așteaptă bara aurie a rândului ales (`user/src/bin/kronos.rs` r. 2304–2306: `left` = 264 + 16 = 280, rândurile la `PICK_Y` = 86 + 16·k, bara 16 px înaltă) — eșantioanele din 16 în 16 px o prind oricare ar fi rândul ales. Nu poate trece prea devreme: ecranul de încărcare (r. 2423–2428) n-are auriu acolo, iar lista e deschisă înainte de primul desen al discuției (r. 2482–2485) și acoperă bulele (cu eticheta aurie „KRONOS” tot la x = 280).
+- **os-960:** un rând în `docs/RELEASES_PASTRATE.md`, nimic de cod.
+
+### Constatări
+- **RO81-1 (mărunt, sigur pe cod, doar test):** culoarea așteptată `0xF5B942` e cea a temei închise; în tema deschisă auriul e `0x1060A0` (`user/src/tema.rs` r. 51, `kronos.rs` r. 1892). Dacă testul ar rula vreodată cu tema deschisă, ar aștepta 60 s și ar pica (nu ar trece greșit). La fel și verificarea veche de la r. 9756 / 9782. **Reparația în cuvinte:** culoarea luată din paleta în vigoare, sau testul să pornească tema închisă. Nu e grabnic.
+
+Nicio constatare de pierdere de date sau de oprire a unei nopți. Nimic din trecerea asta nu atinge noaptea 1 sau `punct.ck` / copia 117.064.
+
+### Predicția 79
+1 DA · 2 DA (niciun caz de poză greșită) · 3 DA · 4 DA · 5 DA (0 pierderi) · 6 DA (raportul nu e în hub) → 6 / 6.
+
+### Primele, acum
+1. **RO79-1 (`ore-max 13`; centrul a pus 13)** · 2. RO55-1 (probabil) · 3. RO55-2 (probabil) · 4. RO77-2 · 5. RO79-3 · 6. RO81-1 · restul ca în trecerea 59; RO80-1 intrat (P6-730).
