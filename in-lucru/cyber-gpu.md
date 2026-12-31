@@ -1,1 +1,1 @@
-liber · terminat 2026-12-31 00:45 (sesiunea 560) · următorul pas: coada goală; verdictul probei pe pachetul nou (regula PN, §5 pentru citire) după proba centrului; N-3b / N-1 în primele minute ale nopții 1; proba 20 × 768 după candidat; F7N după 5 ian
+ocupat · început 2026-12-31 10:12 · sarcina: verdictul probei pe pachetul nou (regula PN, cc24ac5 / cand-908k: pachet refuzat) + predarea e25 PREDICTIE-PN2 · estimat gata: 11:15
