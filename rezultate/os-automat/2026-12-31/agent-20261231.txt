@@ -155,3 +155,30 @@
 
 **Abateri:** nicio eroare si niciun avertisment. Nu exista lucrari in coada.
 
+2026-12-31 17:17 tura 66
+- **Ce ruleaza:** lista automata e la pasul 6 din 9, un test pe placa video cu 196.607 pasi programati. Viteza si pierderile nu apar inca in jurnal. Nu e nicio lucrare in /usb/lucrari.
+- **Placa video:** 64,7 °C, fara incetinire din cauza caldurii. Nucleul merge la 1950 MHz, memoria la 9501 MHz, in starea de performanta maxima (P0).
+- **Consum placa:** incarcare bruta 98 la nucleu si 63 la memorie; putere 241 W din limita de 290 W.
+- **Calculator:** pornit de aproximativ 2 ore si 23 de minute. Memorie libera 122 GiB, folosita 5,4 GiB. Reteaua merge (100 Mb/s).
+- **Abateri:** nicio eroare si niciun avertisment in randurile noi.
+
+2026-12-31 17:28 tura 71
+**Ce ruleaza:** lista automata e la testul 6 din 9 (test pe placa video, programat la 196.607 pasi). Calculatorul merge de circa 2 ore si 34 de minute.
+
+**Placa video:** 63 °C, 248 W din limita de 290 W. Nucleul e incarcat 98% la 1950 MHz, memoria placii 61% la 9501 MHz. Placa e la performanta maxima si nu incetineste din cauza caldurii.
+
+**Memoria calculatorului:** circa 5,4 GB folosita si circa 122 GB libera.
+
+**Lipsesc din jurnal:** randurile noi nu arata cati pasi s-au facut, nici viteza sau pierderile, asa ca nu se vede cat a inaintat testul.
+
+**Abateri:** nicio eroare si niciun avertisment. Toate citirile placii au reusit.
+
+2026-12-31 17:38 tura 76
+**Acum:** lista automata e la pasul 6 din 9, un test pe placa video programat pentru 196.607 pasi. Raportul se scrie in /usb/auto/raport-20261231-1454.txt. Nu e nicio alta lucrare pornita.
+
+**Cifre:** calculatorul merge de aproximativ 2 ore si 44 de minute. Memorie: ocupati circa 5,4 GB, liberi circa 122 GB. Reteaua merge (100 Mb/s): 8.169 pachete trimise si 15.670 primite.
+
+**Lipsesc din date:** viteza, pierderile, temperatura si pasul la care a ajuns testul. Nu pot spune cat mai are pana termina.
+
+**Jurnal:** placa video repeta aceleasi scrieri cam la fiecare 20 ms (9852,62–9852,69 s). Toate sunt informative, fara erori sau avertismente. Scrierea care porneste lucrul pe placa revine ca 0, dar jurnalul o noteaza ca fiind fara verificare, deci nu e semn de problema.
+
