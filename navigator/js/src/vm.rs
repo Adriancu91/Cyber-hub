@@ -7197,7 +7197,8 @@ impl Vm {
         let Value::Obj(fo) = f else { return Ok(()) };
         let mut statics = Vec::new();
         if let Some(o) = self.obj_mut(*fo) {
-            if let Kind::Function(c) = &mut o.kind {
+            // No rare part: no fields, nothing to sort (part 345).
+            if let Kind::Function(c @ Closure { extra: Some(_), .. }) = &mut o.kind {
                 let all = core::mem::take(c.fields_mut());
                 for d in all {
                     if d.is_static {
