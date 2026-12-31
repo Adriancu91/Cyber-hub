@@ -1,1 +1,1 @@
-liber · terminat 2026-12-31 08:06 · următorul pas: candidatul lui cc24ac5 pentru proba de 200 de pași pe pachetul nou (după pachetul lui Kronos); C-216 --mareste-20 (+ R73) după candidatul de 5 ian
+ocupat · început 2026-12-31 08:37 · sarcina: predările T77 / P717 (RO77-1 poarta listei la copie REFUZAT; R77-1 LISTA-NOPTII §8) · estimat gata: 10:00
