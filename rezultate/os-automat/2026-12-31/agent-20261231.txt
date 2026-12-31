@@ -124,3 +124,34 @@
 **Jurnal:** doar mesaje normale (INFO) de la placa video. Repeta scrieri in registre si trimite comenzi pe canalul de lucru, cum e de asteptat in timpul testului.
 **Abateri:** nicio eroare si niciun avertisment. Reteaua e conectata (100 Mb/s) si nu exista lucrari in asteptare.
 
+2026-12-31 16:45 tura 51
+**Ce ruleaza:** lista automata e la testul 6 din 9 (test pe placa video, planificat la 196.607 pasi). Calculatorul e pornit de aproximativ 1 h 52 min.
+
+**Cifre:** jurnalul nu arata inca pasul la care a ajuns testul, viteza sau pierderile.
+
+**Placa video:** 62,5 °C, merge la viteza maxima (P0), nucleul e ocupat 98% la 1950 MHz, memoria 62% la 9501 MHz. Consuma aproximativ 248 W din limita de 290 W.
+
+**Memoria calculatorului:** sunt folositi aproximativ 5,4 GB, iar liberi aproximativ 122 GB. Reteaua e conectata la 100 Mb/s.
+
+**Abateri:** nu apar erori sau avertismente, iar placa nu se incetineste din cauza caldurii. Testul 6/9 nu s-a terminat inca.
+
+2026-12-31 16:56 tura 56
+**Ce ruleaza:** lista automata, pasul 6 din 9: testul placii video cu 196.607 pasi, lot 6. Raportul se scrie in /usb/auto/raport-20261231-1454.txt. Calculatorul e pornit de circa 2 ore si 2 minute.
+
+**Placa video:** 58,7 °C, nucleul la 1950 MHz si memoria la 9501 MHz, in starea de performanta maxima (P0). Incarcarea e 98 la nucleu si 63 la memorie. Consuma 245 W din limita de 290 W si nu incetineste din cauza caldurii.
+
+**Memoria:** sunt libere aproximativ 122 GiB. Programele folosesc 5,4 GiB, din care aproximativ 400 MiB din spatiul de lucru de 5 GiB.
+
+**Reteaua:** conectata la 100 Mb/s, cu 6112 pachete trimise si 12104 primite.
+
+**Abateri:** nu apar erori sau avertismente. Jurnalul nu arata inca pasul la care a ajuns testul, viteza sau pierderile.
+
+2026-12-31 17:06 tura 61
+**Acum ruleaza:** lista automata, testul 6 din 9 (test pe placa video, planificat la 196.607 pasi). Jurnalul nu arata inca cati pasi s-au facut, viteza sau pierderile.
+
+**Placa video:** 62–65 °C, incarcare 98%, ceas 1950 MHz (memoria 9501 MHz), putere 252 W din limita de 290 W. Nu incetineste din cauza caldurii.
+
+**Calculatorul:** pornit de circa 2 ore si 13 minute. Memorie folosita circa 5,4 GB, libera circa 122 GB. Reteaua merge (100 Mb/s).
+
+**Abateri:** nicio eroare si niciun avertisment. Nu exista lucrari in coada.
+
