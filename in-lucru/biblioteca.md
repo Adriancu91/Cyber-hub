@@ -1,1 +1,1 @@
-ocupat · început 2026-12-31 20:35 · sarcina: restul revistelor DE RECITIT (după notele centrului) · estimat gata: 21:45
+liber · terminat 2026-12-31 21:06 · următorul pas: după Î88 proba de 30 pe D08, D09 și cioturile D04; după Î91–Î95 rețetele revistelor; altfel ultimele 13 reviste DE RECITIT și Litua
