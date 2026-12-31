@@ -1,1 +1,1 @@
-liber · terminat 2026-12-31 20:58 · următorul pas: CI pe 0f2a4ac și rularea TUF pe b2d9269 / 0f2a4ac; răspunsul centrului la textul „doar 12 × 768”; C-216 --mareste-20 (+ R73) și P6-680 după candidatul de 5 ian
+ocupat · început 2026-12-31 22:38 · sarcina: PREDAREA cyber-gpu V80-1 (poate OS-ul rula faza pe bucăți cu loturi sintetice fără cod nou?) · estimat gata: 23:30
