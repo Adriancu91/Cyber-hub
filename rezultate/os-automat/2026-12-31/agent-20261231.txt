@@ -40,3 +40,34 @@
 
 **Abateri:** nu apare nicio eroare si niciun avertisment. Placa de retea a raportat la pornire ca un pas de initializare nu s-a confirmat, dar a pornit si functioneaza normal. Cititorul de carduri gol a fost sarit, iar asta nu e o eroare.
 
+2026-12-31 15:10 tura 6
+**Ce ruleaza:** lista automata e la testul 6 din 9 (test pe placa video, 196.607 pasi, lot 6). Calculatorul e pornit de aproximativ 17 minute.
+
+**Placa video:** 65 °C, putere 249 W din limita de 290 W, nucleu la 1950 MHz incarcat 98%, memoria video incarcata 62%. Placa nu se incetineste.
+
+**Pasi, viteza, pierderi:** jurnalul nu arata inca cifre de progres pentru acest test.
+
+**Memoria calculatorului:** folositi aproximativ 1,6 GB, liberi aproximativ 126 GB. Reteaua e conectata la 100 Mb/s.
+
+**Abateri:** nu apar erori sau avertismente. Testul 6 nu s-a terminat inca.
+
+2026-12-31 15:21 tura 11
+**Acum ruleaza:** lista automata, pasul 6 din 9: un test pe placa video, planificat la 196.607 pasi. Raportul se scrie in /usb/auto/raport-20261231-1454.txt.
+
+**Cifre:** calculatorul e pornit de aproximativ 27 de minute. Memoria are liberi circa 124 GB si folositi circa 4 GB. Reteaua merge la 100 Mb/s.
+
+**Din jurnal:** randurile noi arata doar comenzile trimise repetat catre placa video. Nu apar pasul curent, viteza, pierderile sau temperatura, asa ca nu le pot raporta acum.
+
+**Abateri:** nicio eroare si niciun avertisment, doar mesaje obisnuite. Testul 6/9 nu s-a terminat inca.
+
+2026-12-31 15:31 tura 16
+**Ce ruleaza:** lista automata e la testul 6 din 9 (test-placa, 196.607 pasi planificati). Calculatorul e pornit de aproximativ 38 de minute. Nu e nicio lucrare in /usb/lucrari.
+
+**Placa video:** 65 °C, ceas 1950 MHz (memorie 9501 MHz), la performanta maxima (P0). Incarcarea e de 98 la nucleu si 63 la memorie (valori brute). Consuma aproximativ 253 W din limita de 290 W, fara incetinire termica.
+
+**Memoria:** aproximativ 4 GiB folositi, aproximativ 124 GiB liberi.
+
+**Reteaua:** legatura e activa la 100 Mb/s.
+
+**Abateri:** nu apar erori sau avertismente. Randurile noi nu contin pasul curent, viteza sau pierderile testului, deci progresul nu se poate vedea de aici.
+
