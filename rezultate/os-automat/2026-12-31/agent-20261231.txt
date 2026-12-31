@@ -7,3 +7,10 @@
 
 **Abateri:** nicio eroare sau avertisment. Programul gh-ia citeste tokenul GitHub cam la fiecare 2 minute si iese de fiecare data fara probleme (cod 0). Oprirea de urgenta e activa.
 
+2026-12-31 09:50 tura 1
+- **Ce ruleaza:** lista automata e in lucru. Ultimul pas pornit e **[5/5] antrenare punct-513** (raport: /usb/auto/raport-20261231-0939.txt). Nu e nicio lucrare in /usb/lucrari.
+- **Cifre:** calculatorul e pornit de ~11 minute (668 s). Memoria e aproape toata libera: 130614 MiB liberi, ~129 MiB folositi. Reteaua merge (100 Mb/s, adresa primita prin DHCP).
+- **Antrenare:** jurnalul nu are inca nicio cifra de la antrenare (pasi, viteza, pierderi). Nici temperatura nu apare.
+- **Abatere:** la 666 s, firul 14 s-a oprit cu codul **-9**, adica a fost oprit fortat, nu a terminat normal. Imediat dupa, agentul a cerut din nou cheile (GitHub si Claude).
+- **De stiut:** placa de retea a pornit fara semnalul „gata” de la memoria ei interna (LAN_INIT_DONE), dar legatura functioneaza. Pasii acestei placi sunt testati doar pe model, nu pe calculator real.
+
