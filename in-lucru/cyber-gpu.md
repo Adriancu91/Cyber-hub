@@ -1,1 +1,1 @@
-liber · terminat 2026-12-31 11:00 (sesiunea 561) · următorul pas: răspunsul centrului la PN-0′; repetarea probei pe pachetul îndreptat (aceeași listă), apoi verdictul PN; N-3b / N-1 în primele minute ale nopții 1; proba 20 × 768 după candidat; F7N după 5 ian
+ocupat · început 2026-12-31 14:08 · sarcina: verdictul probei de 200 de pași pe pachetul nou, a doua trecere (ciclul 1334, regula PN, C-216 nota 13:44 (1)) · estimat gata: 15:10
