@@ -387,6 +387,9 @@ pub struct FuncTemplate {
     pub name: JsStr,
     pub length: u32,
     pub kind: FnKind,
+    /// The kind of constructor its closures are (part 344), and whether they are class constructors.
+    pub ctor: crate::object::CtorKind,
+    pub class_ctor: bool,
     pub is_async: bool,
     pub is_generator: bool,
     pub strict: bool,
@@ -1963,6 +1966,8 @@ impl Compiler {
             name: self.shared(&name),
             length: fn_length(func),
             kind: func.kind,
+            ctor: ctor_kind(func, is_arrow),
+            class_ctor: matches!(func.kind, FnKind::ClassConstructor | FnKind::DerivedConstructor),
             is_async: func.is_async,
             is_generator: func.is_generator,
             strict: func.strict,
@@ -5195,4 +5200,16 @@ fn class_table_sizes(members: &[ClassMember]) -> (u8, u8) {
         if is_static { stat += 1 } else { proto += 1 }
     }
     (proto.min(255) as u8, stat.min(255) as u8)
+}
+
+/// Which kind of constructor a function is ([[ConstructorKind]], or none: 10.2.3 OrdinaryFunctionCreate, 15.7.14).
+fn ctor_kind(func: &Function, is_arrow: bool) -> crate::object::CtorKind {
+    use crate::object::CtorKind;
+    if is_arrow || func.is_generator || func.is_async || matches!(func.kind, FnKind::Method | FnKind::Getter | FnKind::Setter | FnKind::ClassField) {
+        CtorKind::None
+    } else if func.kind == FnKind::DerivedConstructor {
+        CtorKind::Derived
+    } else {
+        CtorKind::Base
+    }
 }
