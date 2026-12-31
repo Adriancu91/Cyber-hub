@@ -7720,9 +7720,11 @@ impl Vm {
         let fo = *fo;
         let Some(Some(Object { kind: Kind::Native { f: nf, .. }, .. })) = self.objects.get(fo.0 as usize) else { return Ok(false) };
         let nf = *nf;
-        if self.native_depth > 400 || self.frames.len() as u32 >= self.limits.max_call_depth || (!self.realms.is_empty() && self.fn_realms.get(fo.0 as usize).copied().unwrap_or(0) as u32 != self.cur_realm && !homeless(nf)) {
+        if self.native_depth > 400 || self.frames.len() as u32 >= self.limits.max_call_depth {
             return Ok(false);
         }
+        // Its realm, while it runs (as `call` does; one of the engine's own: straight from the table, part 349).
+        let theirs = if self.realms.is_empty() || homeless(nf) { self.cur_realm } else { self.fn_realms.get(fo.0 as usize).copied().unwrap_or(0) as u32 };
         let mut args = self.spare.pop().unwrap_or_default();
         let mut this = Value::Undefined;
         if let Some(f) = self.frames.last_mut() {
@@ -7739,6 +7741,9 @@ impl Vm {
         });
         self.native_depth += 1;
         let saved = self.current_native.replace(fo);
+        if theirs != realm {
+            self.switch_realm(theirs);
+        }
         let r = nf(self, this, &args, None);
         if let Some((mark, base)) = open {
             self.roots.truncate(mark);

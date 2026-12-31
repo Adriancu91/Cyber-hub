@@ -901,3 +901,21 @@ fn iterators_of_another_realm_step_directly() {
     assert_eq!(e.eval_script(src, "t.js").err(), None);
     assert_eq!(e.host().0.trim_end(), "1 2 3 0:1 false true 2 1a 2b 4+5 x|y 1 2");
 }
+
+/// Part 349: a function of the engine from another realm, called on the short way, runs in its realm: what it makes
+/// (errors, arrays) is of that realm, and the caller's realm is back after it, also when it throws.
+#[test]
+fn engine_functions_of_another_realm_run_there() {
+    let src = r#"
+        var other = $262.createRealm().global;
+        var of = other.Array.of, keys = other.Object.keys, push = other.Array.prototype.push;
+        var e; try { push.call(Object.freeze([])); } catch (x) { e = x; }
+        var a = of(1, 2), k = keys({ p: 1 });
+        print(a instanceof other.Array, a instanceof Array, k instanceof other.Array, e instanceof other.TypeError,
+            e instanceof TypeError, [] instanceof Array, Object.getPrototypeOf([]) === Array.prototype);
+    "#;
+    let mut e = Engine::new(Out::default(), Limits::default());
+    e.enable_test262_host();
+    assert_eq!(e.eval_script(src, "t.js").err(), None);
+    assert_eq!(e.host().0.trim_end(), "true false true true false true true");
+}
