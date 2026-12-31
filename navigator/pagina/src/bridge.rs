@@ -198,6 +198,9 @@ pub struct Bridge<P: Pagina> {
     ears: BTreeMap<Node, (u32, u32, bool)>,
     /// The sound of a heard element that the page engine plays, decoded for the node.
     twins: BTreeMap<Node, crate::filme::Film>,
+    /// Who hears the sound captured from an element now (`captureStream()`, part 334): (context, node), by element. The
+    /// prelude tells the whole list each time it changes (87-media.js `capsAgain`).
+    caps: BTreeMap<Node, Vec<(u32, u32)>>,
     /// The sound decoders of `AudioDecoder` (87-decodor-sunet.js), by number.
     audio_dec: BTreeMap<u32, crate::sunet_dec::Decoder>,
     /// The Opus encoders of `AudioEncoder` (87-codor-sunet.js), by number.
@@ -856,40 +859,74 @@ impl<P: Pagina + 'static> Bridge<P> {
                 }
                 V::Number(self.drawings.keep(p) as f64)
             }
-            // Its sound, from where it was given up to a little ahead (called often while it plays).
+            // Its sound, from where it was given up to a little ahead (called often while it plays). It goes to the node that
+            // hears the element, else (our own film) to the speakers; and, whole (without the element's volume), to those who
+            // hear what is captured from it (`caps`).
             "own sound" => {
                 let Some(el) = node(a, 1) else { return V::Null };
                 let now = self.page.now_ms();
-                if let Some(&(c, n, foreign)) = self.ears.get(&el) {
-                    // (Heard by a node: the sound goes there, at the rate of its context, and nowhere else.)
-                    let Some(rate) = self.sounds.contexts.get(&c).map(|x| x.rate) else { return V::Null };
-                    let f = match self.own.get_mut(&el) {
+                let ear = self.ears.get(&el).copied();
+                let caps = self.caps.get(&el).cloned().unwrap_or_default();
+                let speakers = ear.is_none() && self.own.contains_key(&el);
+                let contexts = &self.sounds.contexts;
+                let rate = match (ear, caps.first()) {
+                    // (Heard by a node: the sound goes there, at the rate of its context, and not to the speakers.)
+                    (Some((c, _, _)), _) => contexts.get(&c).map(|x| x.rate),
+                    (None, _) if speakers => Some(self.page.sound_rate()),
+                    (None, Some(&(c, _))) => contexts.get(&c).map(|x| x.rate),
+                    (None, None) => None,
+                };
+                let Some(rate) = rate else { return V::Null };
+                let f = match self.own.get_mut(&el) {
+                    Some(f) => f,
+                    None => match self.twins.get_mut(&el) {
                         Some(f) => f,
-                        None => match self.twins.get_mut(&el) {
-                            Some(f) => f,
-                            None => return V::Null,
-                        },
-                    };
-                    if let Some((jumped, ch)) = f.sound_now(now, rate, 0.1) {
-                        let x = self.sounds.contexts.get_mut(&c);
-                        if let Some(x) = x {
-                            if jumped {
-                                x.feed(n, rate, None);
-                            }
-                            if !foreign {
-                                x.feed(n, rate, Some(&ch));
-                            }
+                        None => return V::Null,
+                    },
+                };
+                let whole = !caps.is_empty();
+                let Some((jumped, ch)) = f.sound_now(now, rate, if speakers { 0.2 } else { 0.1 }, whole) else { return V::Null };
+                // (Given whole for the captures: the element's own way out gets it with its volume.)
+                let scaled: Option<Vec<Vec<f32>>> = (whole && (ear.is_some() || speakers)).then(|| {
+                    let g = f.volume();
+                    ch.iter().map(|c| c.iter().map(|v| v * g).collect()).collect()
+                });
+                let heard: &[Vec<f32>] = scaled.as_deref().unwrap_or(&ch);
+                if let Some((c, n, foreign)) = ear {
+                    if let Some(x) = self.sounds.contexts.get_mut(&c) {
+                        if jumped {
+                            x.feed(n, rate, None);
+                        }
+                        if !foreign {
+                            x.feed(n, rate, Some(heard));
                         }
                     }
-                    return V::Null;
-                }
-                let rate = self.page.sound_rate();
-                let Some(f) = self.own.get_mut(&el) else { return V::Null };
-                if let Some((jumped, ch)) = f.sound_now(now, rate, 0.2) {
+                } else if speakers {
                     if jumped {
                         self.page.stop_sound(OWN_SOUND | el);
                     }
-                    self.page.play_sound(OWN_SOUND | el, rate, &ch);
+                    self.page.play_sound(OWN_SOUND | el, rate, heard);
+                }
+                for (c, n) in caps {
+                    if let Some(x) = self.sounds.contexts.get_mut(&c) {
+                        if jumped {
+                            x.feed(n, rate, None);
+                        }
+                        x.feed(n, rate, Some(&ch));
+                    }
+                }
+                V::Null
+            }
+            // Who hears what is captured from [1] now, as (context, node) pairs after it; those left out hear silence at once.
+            "caps" => {
+                let Some(el) = node(a, 1) else { return V::Null };
+                let new: Vec<(u32, u32)> = (2..a.len().saturating_sub(1)).step_by(2).map(|i| (num(a, i) as u32, num(a, i + 1) as u32)).collect();
+                let old = if new.is_empty() { self.caps.remove(&el) } else { self.caps.insert(el, new.clone()) }.unwrap_or_default();
+                for (c, n) in old.into_iter().filter(|p| !new.contains(p)) {
+                    if let Some(x) = self.sounds.contexts.get_mut(&c) {
+                        let r = x.rate;
+                        x.feed(n, r, None);
+                    }
                 }
                 V::Null
             }
@@ -1133,6 +1170,14 @@ impl<P: Pagina + 'static> Bridge<P> {
                             let jumped = f.told(Some(now.clone()), t) && f.has_sound();
                             // (At the end what was given still plays out; a pause or a jump stops it.)
                             let ended = !now.playing && now.at >= f.duration - 1e-6;
+                            if jumped && !ended {
+                                for &(c, n) in self.caps.get(&el).map_or(&[][..], Vec::as_slice) {
+                                    if let Some(x) = self.sounds.contexts.get_mut(&c) {
+                                        let r = x.rate;
+                                        x.feed(n, r, None);
+                                    }
+                                }
+                            }
                             match ear {
                                 Some((c, n, _)) if jumped && !ended => {
                                     if let Some(x) = self.sounds.contexts.get_mut(&c) {
@@ -1166,7 +1211,8 @@ impl<P: Pagina + 'static> Bridge<P> {
             }
         }
         self.twins.remove(&el);
-        if let Some(&(c, n, _)) = self.ears.get(&el) {
+        let ear = self.ears.get(&el).map(|&(c, n, _)| (c, n));
+        for &(c, n) in ear.iter().chain(self.caps.get(&el).map_or(&[][..], Vec::as_slice)) {
             if let Some(x) = self.sounds.contexts.get_mut(&c) {
                 let r = x.rate;
                 x.feed(n, r, None);
@@ -3243,7 +3289,7 @@ impl<P: Pagina + 'static> Page<P> {
 
     /// The same, with the prelude kept in `cache` (first `None`) for the next pages: they start twice as fast.
     pub fn with_prelude(page: P, limits: Limits, cache: &mut Option<Prelude>) -> Result<Self, JsError> {
-        let mut engine = Engine::new(Bridge { page, hooks: BTreeMap::new(), selectors: Vec::new(), watch: 0, mirrors: false, targets: BTreeMap::new(), loose: Vec::new(), loose_mark: LOOSE, closed: 0, loose_groups: Vec::new(), hosts: BTreeMap::new(), shadows: BTreeMap::new(), focus: Rc::default(), maps: BTreeMap::new(), map_of: 0, drawings: Drawings::default(), shown: BTreeMap::new(), vp8: BTreeMap::new(), vp8_enc: BTreeMap::new(), own: BTreeMap::new(), ears: BTreeMap::new(), twins: BTreeMap::new(), audio_dec: BTreeMap::new(), audio_enc: BTreeMap::new(),
+        let mut engine = Engine::new(Bridge { page, hooks: BTreeMap::new(), selectors: Vec::new(), watch: 0, mirrors: false, targets: BTreeMap::new(), loose: Vec::new(), loose_mark: LOOSE, closed: 0, loose_groups: Vec::new(), hosts: BTreeMap::new(), shadows: BTreeMap::new(), focus: Rc::default(), maps: BTreeMap::new(), map_of: 0, drawings: Drawings::default(), shown: BTreeMap::new(), vp8: BTreeMap::new(), vp8_enc: BTreeMap::new(), own: BTreeMap::new(), ears: BTreeMap::new(), twins: BTreeMap::new(), caps: BTreeMap::new(), audio_dec: BTreeMap::new(), audio_enc: BTreeMap::new(),
             sounds: Sounds::default(), feeds: Default::default(), rules: Default::default(), streams: Default::default(), packs: Default::default(), local: Local::default(), news: VecDeque::new(), marked: Vec::new(), apart: BTreeMap::new(), doubled: BTreeSet::new(), policed: false, work: Work::default() }, limits);
         let compiled = match cache {
             Some(p) => p.clone(),

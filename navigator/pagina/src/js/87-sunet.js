@@ -576,9 +576,9 @@ idl(MediaElementAudioSourceNode);
 class MediaStreamTrack extends EventTarget {
   constructor() { if (makingTrack === null) illegal(); super(); Object.assign(S(this), makingTrack); makingTrack = null; }
   get kind() { return T_(this).kind; } get id() { return T_(this).uuid; } get label() { return T_(this).label; } get muted() { T_(this); return false; } get readyState() { return T_(this).state; }
-  get enabled() { return T_(this).enabled; } set enabled(v) { T_(this).enabled = !!v; }
+  get enabled() { return T_(this).enabled; } set enabled(v) { T_(this).enabled = !!v; if (X.capEars?.size) X.capsAgain(); }
   clone() { const s = T_(this); return newTrack({ ...s.info, state: s.state }); }
-  stop() { T_(this).state = 'ended'; }
+  stop() { T_(this).state = 'ended'; if (X.capEars?.size) X.capsAgain(); }
   getSettings() { T_(this); return {}; } getConstraints() { T_(this); return {}; } getCapabilities() { T_(this); return {}; } async applyConstraints() { T_(this); }
 }
 let makingTrack = null;
@@ -620,12 +620,14 @@ class MediaStreamAudioDestinationNode extends AudioNode {
 idl(MediaStreamAudioDestinationNode);
 /** The node that hears a track: the track's node joined to it when both are of the same context; a feed, given the other
  * context's output as it is made (`render`, `sendOn`), when they are not. */
-const kindToHear = (c, track) => { const { from } = S(track).info ?? {}; return from?.c && from.c !== c ? 'feed' : 'gain'; };
+const kindToHear = (c, track) => { const { from, element } = S(track).info ?? {}; return element || (from?.c && from.c !== c) ? 'feed' : 'gain'; };
 let sendKeys = 0;
 function hear(o, c, track) {
-  const s = S(o), { from } = S(track).info ?? {};
+  const s = S(o), { from, element } = S(track).info ?? {};
   s.track = track;
-  if (from?.c === c) hSound(c.cid, 'connect', from.n, 0, s.n, 0, false, true);
+  // (A track captured from an element: its sound is given by the element's side, 87-media.js `capsAgain`.)
+  if (element) X.capHeard(c, s.n, track);
+  else if (from?.c === c) hSound(c.cid, 'connect', from.n, 0, s.n, 0, false, true);
   else if (from?.c && from.c.state !== 'closed') {
     const key = ++sendKeys;
     (from.c.sends ??= new Map()).set(key, { c, n: s.n, from: from.n, track });
@@ -667,6 +669,19 @@ function elementStream(m, gain) {
   if (from.c !== c) (c.hears ??= new Set()).add(from.c);
   hSound(from.c.cid, 'send', from.n, key, true);
   s.sendKey = key; s.sendFrom = { c: from.c, from: from.n };
+}
+/** The output of node `from.n` of context `from.c` goes to the feed node `n` of context `c` (of the same context too), as
+ * `gain()` lets it through (part 334); `closeSend` ends it, and the feed node hears silence at once. */
+function openSend(c, n, from, track, gain) {
+  const key = ++sendKeys;
+  (from.c.sends ??= new Map()).set(key, { c, n, from: from.n, track, gain });
+  if (from.c !== c) (c.hears ??= new Set()).add(from.c);
+  hSound(from.c.cid, 'send', from.n, key, true);
+  return { c: from.c, from: from.n, key };
+}
+function closeSend(h, c, n) {
+  if (h.c.sends?.delete(h.key) && h.c.state !== 'closed') hSound(h.c.cid, 'send', h.from, h.key, false);
+  if (c.state !== 'closed') hSound(c.cid, 'unfeed', n);
 }
 function unsend(c) { for (const l of c.sends?.values() ?? []) { l.c.hears?.delete(c); if (l.c.state !== 'closed') hSound(l.c.cid, 'unfeed', l.n); } c.sends?.clear(); c.hears = null; }
 class MediaStreamAudioSourceNode extends AudioNode {
@@ -961,5 +976,5 @@ function goOn(s) {
 
 const worklets = makeWorkletKit({ contextArg, prepare, adopt, channelOptions, newParam, word, count, single, real, listOf, floatsOf, later, fireAt, N_, AudioNode, TOP, now });
 const { newWorklet, runWorklet, endWorklet } = worklets;
-return { newTrack, MediaStreamTrack, elementStream };
+return { newTrack, MediaStreamTrack, elementStream, openSend, closeSend };
 }
