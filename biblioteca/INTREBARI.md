@@ -1224,7 +1224,7 @@ pagina articolului (4 din 5), niciodată în PDF (0 / 5). Nou față de celelalt
 `NU-SE-POATE.md` după regula deja dată (Î91, 19:26 p. 4); nu e întrebare.
 
 ## Î94 (aprobare, punctele 1, 2 și 3) — *Dialogica* și *Psihologie* (R. Moldova): licența pusă de revistă, autorii păstrează drepturile (catalog 9.21)
-Fișa: `rafturi/reviste-ro.md` §9 (citit 31 dec, 16:38–16:55). Amândouă scriu CC BY pe site, niciuna în PDF (0 / 2 numere,
+Fișa: `rafturi/reviste-ro.md` §9 (citit 31 dec, 16:38–16:45). Amândouă scriu CC BY pe site, niciuna în PDF (0 / 2 numere,
 0 / 6 articole); la amândouă autorii își păstrează drepturile. Diferența:
 - ***Dialogica*** (literatură, studii culturale; numere întregi în PDF, română curată): **revista** pune CC BY 4.0 „pe tot ce
   publică”, ca SIFR (Î91) — deci depinde de răspunsul la Î91. DOAJ o are din 2021; acces deschis din 2019 (primul an al revistei).

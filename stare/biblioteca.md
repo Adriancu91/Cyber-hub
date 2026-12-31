@@ -1,21 +1,24 @@
 # Stare: Biblioteca lui Kronos (`biblioteca`)
-**Actualizat:** 2026-12-31 12:45 (ora României) · **de:** sesiunea biblioteca (tura a șaizecea, din orar, 12:33)
+**Actualizat:** 2026-12-31 16:45 (ora României) · **de:** sesiunea biblioteca (tura a șaizeci și una, din orar, 16:33)
 ## Acum
-- **Pas făcut: RTSA și *Symbolon* recitite** (cele două „de întrebat”; azi paginile s-au deschis). Fișa: `rafturi/reviste-ro.md` §8.
-- **RTSA** (*Revista Transilvană de Științe Administrative*, UBB): licența CC BY stă **doar în DOAJ**; pe site nu e scrisă
-  nicăieri, subsolul spune „© AMP”, pagina „pentru autori” dă 404, 0 din 3 PDF-uri → **`NU-SE-POATE.md`** (regula Î91 / 19:26 p. 4).
-- ***Symbolon*** (Universitatea de Arte Târgu Mureș): CC BY 4.0 scrisă pe site și pe pagina articolului (4 / 5); **declarația
-  semnată de autor (dec 2020) autorizează publicarea sub CC BY** → limpede pentru numerele 2021–2022. Mic: 253 de articole
-  2015–2022 (MĂSURAT), ~85 românești după titlu, ~21 în 2021–2022 (SOCOTIT). Arte, teatru, muzică: prioritate mică → **Î93**.
-- Nimic adus în hub; PDF-urile de probă au stat doar în sesiune. `robots.txt`: lipsește la ambele site-uri (404).
+- **Pas făcut: încă 9 reviste CC BY recitite pe site** (catalog 9.21; fișa `rafturi/reviste-ro.md` §9). Nimic adus în hub.
+- ***Dialogica*** (USM, literatură; română curată, ~0,75 mil. cuvinte 2019–2022, SOCOTIT din 2 numere MĂSURATE) și
+  ***Psihologie*** (UPS „Ion Creangă”; 5 / 6 articole în română, ~0,4 mil. până în 2022, SOCOTIT): CC BY pe site, niciodată
+  în PDF, autorii păstrează drepturile → **Î94**.
+- ***Tyragetia***: licența cea mai limpede (autorii o dau oricui), dar site-ul nu dă textul întreg unui program și
+  `robots.txt` oprește `/tyragetia/`, `/docs/` → `NU-SE-POATE.md`. Tot acolo: *Agricultural Science* (paznic „Just a moment…”)
+  și *Farmacist.ro*, *Psihiatru.ro*, *ORL.ro* (licența doar în DOAJ și în fișiere sub `/upload/`, oprit).
+- *Revista de Etnologie*: rămâne deoparte (în PDF „© Institutul…”, limbă amestecată). *Revista Națională de Drept*: site căzut azi.
 ## PREDARE → centru
 - Numerele M-99 judecate (tura 59, `retete/wikipedia-ro-domenii/RETETA.md` §7): raftul așteaptă Î88 (2)–(5) și proba de 30.
 - Rămasă: a doua rulare WhatsApp (`retete/text-adrian/RETETA.md` v0.6 §8).
 ## Urmează
 - După Î88: proba de 30 pe D08, D09 și pe cioturile D04; apoi rețeta de tăiere a raftului (din „plin”, cu măsura sub 5 %).
-- După Î91 / Î92 / Î93: rețetele Buletinul AȘM, SIFR, *Diacronia*, *Studia*, *Symbolon* (tăietura 31 dec 2022, proba de 30).
+- După Î91–Î94: rețetele revistelor (tăietura 31 dec 2022, proba de 30). Altfel: restul celor 54 de reviste, DE RECITIT.
 - Biblia 1914: rețeta raftului după proba lui Adrian.
 ## Blocaje
+- Aștept centrul (aprobare): **Î94** — *Dialogica* și *Psihologie*: recomand (b) — *Psihologie* acum (licența în numele
+  autorilor), *Dialogica* odată cu SIFR, după Î91.
 - Aștept centrul (aprobare): **Î88** (2) ce intră — recomand (a) toate 93,8 mil. cu eticheta W2; (3) cioturile — (a), dar în
   D04 recomand (c) proba întâi; (4) proba de 30 pe D08 / D09 — da; (5) părere: speciile fără raft — recomand să nu acum. `INTREBARI.md`.
 - Aștept centrul (aprobare): **Î93** — *Symbolon*: recomand (a) doar numerele 2021–2022 (licența dată de autor), prioritate mică.

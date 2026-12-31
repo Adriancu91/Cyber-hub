@@ -163,7 +163,7 @@ Fișele DOAJ prin `doaj.org/api/search/journals/issn:…` (`robots.txt` al DOAJ 
 - **Delicat:** puțin (arte, teatru, muzică, presă); un număr din 2022 e despre „cancel culture” (punctul 3, de urmărit la probă).
 - **Ce propun: Î93** (`INTREBARI.md`). Nimic adus, nicio rețetă. Raftul ar fi mic și în afara domeniilor C-219: prioritate mică.
 
-## 9. Revistele „trece” și „de întrebat” rămase (R. Moldova, plus cele trei de pe `medichub.ro`) — citite 31 dec 2026, 16:38–16:55 (tura a șaizeci și una)
+## 9. Revistele „trece” și „de întrebat” rămase (R. Moldova, plus cele trei de pe `medichub.ro`) — citite 31 dec 2026, 16:38–16:45 (tura a șaizeci și una)
 Cum am citit: ca la §1 (`curl` cu nume de robot cinstit, `robots.txt` întâi, 2 s între pagini; la `medichub.ro` 5 s, cât cere
 `Crawl-delay`); fișele DOAJ prin `doaj.org/api`. Probele (2 numere *Dialogica*, 6 articole *Psihologie*, 1 număr *Revista de
 Etnologie*) au stat doar în sesiune. Limba: partea cuvintelor românești de legătură („și”, „să”, „în”, „care”…) în tot textul
