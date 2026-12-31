@@ -90,3 +90,33 @@ rând cu „Creative Commons / CC BY / © / copyright”.
 - ***Sociologie Românească*:** doar articolele românești cu text, **2004–2022**, și doar dacă centrul socotește valabilă
   licența dată de revistă pe arhivă deși autorii își păstrează drepturile. Recomand: **după anul DOAJ (2020–2022)**, ca la
   SIFR — puțin, dar limpede; arhiva veche doar catalogată.
+
+## 7. *Studia Universitatis Moldaviae* (USM, Chișinău; 4 serii) — recitit 31 dec 2026, ~04:43–05:00 (tura a cincizeci și opta)
+Seriile: Științe Sociale (`social.studiamsu.md`), Umanistice (`humanities.`), ale Educației (`educational.`), Reale și ale
+Naturii (`natural.`). Catalog 9.18; centrul (30 dec 19:26 p. 4) le pusese **deoparte**: licența doar în DOAJ / pe site, iar pe
+un articol din 2015 doar „© Universitatea de Stat din Moldova” (`e25-surse-ro2`, fișa 6). Am găsit ce lipsea pentru anii noi:
+**o licență pe fiecare articol, scrisă la data publicării**, nu în PDF, ci în depozitul public unde revista își pune articolele.
+- **`robots.txt`** (toate 4): opresc doar `/wp-admin/` și `/imunify-bot-check`. Citit întâi, câte o pagină la 2 s.
+- **Pagina „Etica publicării”** (`/publication-etics/`; DOAJ trimite la ea pentru licență; aceeași la toate 4): „Articolele sunt
+  licențiate în conformitate cu termenii Licenței Creative Commons Attribution (CC-BY)”, cu formula „… © 2007 by Moldova State
+  University is licensed under CC BY 4.0”. Tot acolo: autorii „își păstrează dreptul de autor” și dau revistei „dreptul primei
+  publicări”. **Se bate cu** „Pentru autori” (seria Sociale): autorii dau revistei „dreptul de publicare în exclusivitate”.
+  „Despre” și subsolul: fără licență („© 2026 Științe Sociale USM”). DOAJ (seria Sociale, prin `doaj.org/api`): CC BY,
+  `author_retains: true`, din 2007.
+- **PDF-urile:** licență scrisă în **0 din 5** în care am căutat-o (2015 și 2017 doar rezumatele, 2019, 2021, 2022).
+- **Zenodo:** din 2020 articolele au în antet un DOI `10.5281/zenodo.…` (7 din 7 PDF-uri 2020–2022 citite, din toate 4 seriile;
+  cele 2 din 2019: fără). Pagina publică a înregistrării (citită la 3 articole din seria Sociale, create **9 iun 2020, 1 mar 2021,
+  3 nov 2022**) scrie „License: Creative Commons Attribution 4.0 International”, „Published in STUDIA UNIVERSITATIS MOLDAVIAE …”
+  și limba („Romanian”; una din cele 3 e „English”). Cine a urcat înregistrarea nu scrie pe pagină.
+- **Greșeala mea (de spus cinstit):** am citit **o dată** `zenodo.org/api/records/7277387` în aceeași comandă cu `robots.txt`
+  al Zenodo, care oprește `/api` (lasă doar `/api/records/*/files`) și cere `Crawl-delay: 10`. N-am mai folosit `/api`; celelalte
+  le-am citit din paginile `/records/<id>` (lăsate), la 10 s. O rețetă ar folosi doar ce lasă `robots.txt` (de recitit atunci).
+- **Câte (MĂSURAT pe paginile numerelor, fără copertă / cuprins / rezumat, dublurile „-1” scoase; doar numărate, nimic adus):**
+  PDF-uri de articol 2020–2022: Sociale **198**, Umanistice **115**, Educație **205**, Reale **135** = **653**. Cuvinte pe articol
+  la cele 9 articole întregi citite: 673–12.966, media ~6.700 (MĂSURAT) → **~3–4,5 mil. de cuvinte** cu tot (SOCOTIT); partea română nemăsurată
+  (la `e25-surse-ro`, 34–49 din 39–49 titluri românești pe serie). 2007–2019: ~60 de numere pe serie, fără licență pe articol.
+- **Forma:** antetul paginii are diacriticele într-un font vechi („{tiin\e” în loc de „Științe”) → regulă de codare prin
+  program; corpul articolului din 2022: ș/ț corecte (primele rânduri văzute). Limba stă pe înregistrarea Zenodo.
+- **Delicat:** seria Sociale are drept (legi ale R. Moldova, care se schimbă: anul pe text), politică, jurnalism (punctele 3, 4);
+  Educație: copii și elevi în cercetări (punctul 2: nume? — de urmărit la proba de 30).
+- **Ce propun: Î92** (`INTREBARI.md`). Nimic adus, nicio rețetă.

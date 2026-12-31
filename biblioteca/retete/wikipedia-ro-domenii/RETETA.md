@@ -4,7 +4,7 @@ Scrisă de sesiunea `biblioteca`, 30 dec 2026, ~23:45 (tura a cincizeci și șas
 niciun text, nu alege nimic pentru antrenare. Răspunde la întrebarea din C-219 (A)(1) „mărimea așteptată în cuvinte” pentru
 cea mai mare sursă sigură pe care o avem deja pe TUF: Wikipedia în română, copia din 1 dec 2026.
 
-**v0.1 (31 dec 2026, ~04:50, tura a cincizeci și opta), după M-99:** se numără pe **`articole_plin_v7.jsonl`** (§2, §2b);
+**v0.1 (31 dec 2026, ~04:38, tura a cincizeci și opta), după M-99:** se numără pe **`articole_plin_v7.jsonl`** (§2, §2b);
 V1 îndreptat. Nimic altceva schimbat: regulile uneltei, V2–V8 și plajele de la §5 rămân cum au fost scrise înainte.
 
 ## 1. De ce asta întâi

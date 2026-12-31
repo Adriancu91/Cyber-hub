@@ -355,7 +355,7 @@ centrului:** dacă centrul spune altfel, se întorc (fiecare e scrisă ca să se
 | 17:36 (1) | mutarea pe stație: „trimite” pentru **A + B + C**, o arhivă `tar` cu căile din `PLECARE.tsv`; **partea C semnată de centru pentru mutare**, intrarea ei în antrenare la „da”-ul pornirii (Adrian); rândul 4 (Wikivoyage) = 745.554 de octeți | `LISTA.tsv` v1 = cele 50 de rânduri din `PLECARE.tsv`; MS1 23 / 23, MS3 6 / 7 (rândul 4, greșeala mea, îndreptat); `RETETA.md` §4; `GATA` §5 |
 | 17:36 (2) | **Î81:** (1) **b** — a doua rulare, cu `--fara-titlu`, în dosar nou, devine raftul; (2) **a** — regula validării nu se schimbă; (3) vorbele oamenilor = **1.822**, etichete + titluri = 348, cele 24 de rânduri fără etichetă = continuări; raftul în afara primei linii până la proba cititorului | `retete/text-adrian/RETETA.md` v0.6 §8 (comanda + predicția); fișa `rafturi/prieteni-whatsapp.md`; `GATA` §1c |
 
-## 2026-12-31 01:31–02:46 — CENTRUL și ADRIAN: Î88 (1), Î89, M-99 (trecute de tura a cincizeci și opta, 31 dec 2026, ~04:55)
+## 2026-12-31 01:31–02:46 — CENTRUL și ADRIAN: Î88 (1), Î89, M-99 (trecute de tura a cincizeci și opta, 31 dec 2026, ~04:40)
 | când | ce a hotărât | ce am făcut |
 |---|---|---|
 | 01:31 (Î88.1) | centrul: **da** la numărătoarea Wikipedia RO pe domenii (doar citire pe TUF, fără text în hub; V1–V8 și plajele rămân); (2)–(4) după numere (înclinarea centrului: (a), (a), da la proba de 30 pe D08 și D09 — **neaprobate** încă) | rețeta dată Laboratorului (M-99) |

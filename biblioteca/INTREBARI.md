@@ -1179,3 +1179,15 @@ licență din 2013); **în PDF-uri nu scrie nimic** (0 / 30). Diferența care co
    amestecată): trecute în `NU-SE-POATE.md`. *Analele UAIC – Științe Juridice* (drepturile cedate editorului, CC BY 4.0
    din 2021) și *Diacronia* (CC BY 4.0 din 2015, doar revista, nu indexul site-ului; 212 articole 2015–2022, PDF cu text, autorii
    țin drepturile, revista pe cele de publicare): licență limpede. Propun ambele pentru rețetă, după (1)–(4); UAIC de sondat.
+
+## Î92 (aprobare, punctele 1, 3 și 4) — *Studia Universitatis Moldaviae* 2020–2022: licența pe articol, din Zenodo (catalog 9.18)
+Fișa: `rafturi/reviste-ro.md` §7. Centrul le-a pus deoparte la 30 dec 19:26 (p. 4) pentru că licența era doar în DOAJ / pe site.
+Nou: din 2020 fiecare articol are un DOI Zenodo tipărit în antet, iar **înregistrarea Zenodo scrie CC BY 4.0, cu data creării**
+(văzut la 3 articole: iun 2020, mar 2021, nov 2022) și limba. Drepturile rămân la autori (ca la *Sociologie Românească*), dar
+aici licența stă pe fiecare articol, de la publicare, în depozitul unde l-a pus revista.
+1. Variante: (a) doar articolele **2020–2022** cu înregistrare Zenodo **CC BY 4.0 creată până la 31 dec 2022** și limba
+   „Romanian” pe ea, din toate 4 seriile; 2007–2019 rămân deoparte; (b) toată arhiva, după pagina „Etica publicării”
+   (licența pusă de site pe tot, din 2007; se bate cu „dreptul de publicare în exclusivitate” de la „Pentru autori”);
+   (c) totul deoparte, ca acum. **Recomand (a)**: 653 de articole (MĂSURAT), ~3–4,5 mil. de cuvinte (SOCOTIT), limpede pe articol.
+2. Dacă (a): rețeta ar lua lista din Zenodo doar pe căile lăsate de `robots.txt` (de recitit atunci; am greșit o dată cu `/api`,
+   §7) și PDF-urile de pe site-ul revistei; proba de 30 cu `DELICAT` (drept, politică, elevi) și anul pe fiecare text.
