@@ -1623,3 +1623,24 @@ Am citit cod (OS `bdafc195`; lista pe `c00fdea`). Nimic în QEMU, nimic pe plac�
 
 ### Primele, acum
 1. **RO74-2 (startul de 16 straturi din pachet, nevăzut pe placă)** · 2. RO55-1 (probabil) · 3. RO55-2 (probabil) · 4. RO74-1 (lent, sigur, reparat) · 5. RO74-3 · 6. RO74-4 · 7. RO74-5 · restul ca în trecerea 59; RO73-1/2/3 și RO70-2/4 intrate (lista probei, P6-705, P6-704).
+
+## Trecerea 75 (2026-12-31 02:12–02:25) — `main` `bdafc195..e1f448ea` (P6-709 … P6-712)
+Am citit cod (OS `e1f448ea`). Nimic în QEMU, nimic pe placă, nimic în depozitul OS. Nicio CERERE DE PROBĂ nouă în `stare/cyber-universe.md` (01:58; ultima e tot `08988c7`). Predicția: `PREDICTIE-73.md`, scrisă înainte. Partea de siguranță: neatinsă.
+
+### Ce a intrat în `main`
+- **Nimic pentru placa video și nimic în `/disk/antrenare/` — sigur.** Atinse doar `kernel/src/ui/server.rs` (P6-709), `user/src/bin/kronos.rs` (fereastra lui Kronos) și testul `kernel/src/main.rs`; nimic în `drivers/`, `shell/auto.rs`, `fs`, `mem`. Testul P6-711 scrie în `/disk/antrenare/lista-proba/`, dar e sub `#[cfg(feature = "test-kronos-fereastra")]` (`main.rs` r. 486, r. 9710): doar în nucleul de test, niciodată pe stick.
+- **P6-709 = `reparatii-5/T74/RO74-1.diff` la literă — sigur** (rândurile schimbate comparate unul cu altul: identice).
+- **P6-710 = culorile propuse la RO74-3 — sigur.** Gri `0x525E6A`, albastrul rândurilor mici `link` `0x185CA8`, bula ta `0xA8C4E8`; pe tema întunecată `link` = `0x22D3EE`, adică vechiul `cyan`, deci întunecata rămâne la bit. „Auriul” luminos: neschimbat (fără culoare propusă).
+- **P6-711 (lista de modele cu mouse-ul) — corect pe cod, sigur, cu o scăpare măruntă (RO75-1).** Clicul și desenul folosesc aceleași socoteli (`pick_first`, `PICK_Y`, `left = SIDE + 16`, `right = w() − 16`), deci rândul de sub clic e cel desenat, și la o listă derulată. Un clic vine doar la apăsare (`server.rs` `press_in`), nu și la tragere: o apăsare = un clic. Clic în afara rândurilor = nimic (lista rămâne). Două clicuri pe un rând neales îl deschid (al doilea cade pe cel ales) — cum scrie planul. Rotița: + = dinspre utilizator = un rând mai sus, ca la istoric; capetele listei ținute.
+- **P6-712 (`--test-pauza-simbol`) — sigur: implicit 0, nimic schimbat în afara testului.** Pauza se face doar dacă valoarea > 0; doar testul QEMU o dă (150 ms); fereastra pornită din lista de modele nu o moștenește (doar `--fereastra=…`).
+
+### Constatări noi
+- **RO75-1 — `user/src/bin/kronos.rs` r. 2305–2310 (lista de modele), mărunt, sigur (socotit de două ori).** Calea se scurtează cu `n + 2` caractere pentru mărime, dar e socotită până la `right`, iar mărimea stă la `right − 10 − 6n`: când calea se taie (fereastră sub ~900 px, căi lungi din `/disk/antrenare/…`), sfârșitul ei ajunge la 2–7 px de mărime în loc de 12 — „…pas_117064.kgr821 KiB”. **Reparat:** `reparatii-5/T75/RO75-1.diff` (calea până la `size_x − 12`; `cargo check --release --bin kronos` trece), model `t75.py`: azi cel mai mic loc 2 px, reparat 12 px (TOATE TREC). Proba QEMU în `CITESTE.md`.
+- **RO75-2 — aceeași listă, lent, probabil (nemăsurat).** `cyber_user::stat(path)` se cere pentru fiecare rând văzut (până la 18) la **fiecare** desen al listei (fiecare treaptă de rotiță, fiecare tastă), plus o dată pentru fiecare model la deschidere (și un rând în jurnal pentru fiecare). Pentru modelele de pe stick (`/usb/kronos`, FAT) fiecare `stat` caută prin dosar. Reparația, în cuvinte: mărimile citite o dată în `open_list` și ținute lângă căi (`picking: Some((models, sizes, at))`).
+- **RO75-3 — mărunt, sigur.** `--test-pauza-simbol` nu are margine de sus și, cât doarme, fereastra nu vede Esc: o valoare greșită (de ex. 150000) face fiecare simbol să aștepte minute întregi fără oprire. Doar o opțiune de test, scrisă de mână; reparația: plafon (de ex. 2000 ms) la citirea opțiunii.
+
+### Predicția 73
+1 DA · 2 DA · 3 DA · 4 DA · 5 DA (RO75-1) · 6 DA · 7 DA (0 pierderi) → 7 / 7.
+
+### Primele, acum
+1. **RO74-2 (startul de 16 straturi din pachet, nevăzut pe placă)** · 2. RO55-1 (probabil) · 3. RO55-2 (probabil) · 4. RO75-2 (lent, probabil) · 5. RO74-4 · 6. RO74-5 · 7. RO75-1 (mărunt, reparat) · 8. RO75-3 · restul ca în trecerea 59; RO74-1 și RO74-3 intrate (P6-709, P6-710).

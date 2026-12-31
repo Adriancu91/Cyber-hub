@@ -1,0 +1,6 @@
+azi: cel mai mic loc intre cale si marime = 2 px (fereastra 642 px, marimea 5 caractere, in folosinta=False)
+cu reparatia: cel mai mic loc intre cale si marime = 12 px (fereastra 640 px, marimea 5 caractere, in folosinta=False)
+fereastra 640 px, marimea '821 KiB': azi 6 px, cu reparatia 12 px
+fereastra 700 px, marimea '821 KiB': azi 6 px, cu reparatia 12 px
+fereastra 960 px, marimea '821 KiB': azi 26 px, cu reparatia 26 px
+TOATE TREC

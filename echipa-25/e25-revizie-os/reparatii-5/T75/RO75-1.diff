@@ -1,0 +1,21 @@
+diff --git a/user/src/bin/kronos.rs b/user/src/bin/kronos.rs
+index 8546bc2f..1f8e3125 100644
+--- a/user/src/bin/kronos.rs
++++ b/user/src/bin/kronos.rs
+@@ -2303,11 +2303,14 @@ mod chat_win {
+                     // inside the panel, 6 px a character from left + 10.
+                     // P6-711: the size at the right end of the row (as many characters fewer for the path, and 2 between).
+                     let size = size_label(cyber_user::stat(path));
++                    let size_x = right - 10 - size.len() * 6;
+                     if !size.is_empty() {
+-                        c.text(right - 10 - size.len() * 6, y, &size, if row == *at { pal().text } else { pal().dim }, 1);
++                        c.text(size_x, y, &size, if row == *at { pal().text } else { pal().dim }, 1);
+                     }
+                     let used = path == self.model;
+-                    let fits = (right - left - 10) / 6 - if size.is_empty() { 0 } else { size.len() + 2 };
++                    // RO75-1 (e25-revizie-os T75): the path ends 2 characters (12 px) left of where the size starts; counted
++                    // from `right` it ran up to 2 px from the size (the size sits 10 px in from `right`).
++                    let fits = if size.is_empty() { (right - left - 10) / 6 } else { size_x.saturating_sub(left + 10 + 12) / 6 };
+                     let keep = if used { fits.saturating_sub(16) } else { fits.min(96) };
+                     let chars: Vec<char> = path.chars().collect();
+                     let tail: String = chars[chars.len().saturating_sub(keep)..].iter().collect();
