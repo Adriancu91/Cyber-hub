@@ -1,17 +1,16 @@
 # Stare: Kronos / Cyberspace (`kronos`)
 
-**Actualizat:** 2027-01-01 08:15 (ora României) · **de:** supraveghetorul Kronos (trecere pornită de centru la 08:03)
+**Actualizat:** 2027-01-01 09:50 (ora României) · **de:** supraveghetorul Kronos
 
 ## Acum
 - **Noaptea 1 a liniei noi: încheiată la buget** (193.803 pași, 9,85 → 2,31, 0 erori). Notele și verdictul: încă nu.
 - **Pachetul nopții 2 (S267) e REFUZAT de OS** (rețeta 0; greșeala e a mea). Hotărârea: **„A-scurt”** — rețeta 1, bucăți 1 min,
   K 4; se schimbă doar `reteta.json` + `SHA256SUMS`. Probat în cloud prin `noapte::verifica` de pe `cc24ac5`.
   Tot: `integrare/kronos/C-216/reteta_noaptea_2_A_scurt_kronos.md`.
-- **Coada Kronos S268 `aprobat`** (doar procesor, ≤ 1 h 30 min, la prima rulare în Windows cu stația LIBERĂ): rețeta nouă,
-  verificarea OS învățată în unealta noastră, copiile aici înainte de stick, apoi stick-ul (vechile păstrate).
+- **S268 gata (09:14), verificat de mine (09:50):** `reteta.json` `f2478a00…1ff6`, `SHA256SUMS` `ab9e9eaa…45a3` în `integrare/kronos/C-216/pachet_linia_noua_n2/`; pe stick 43 / 43; stația LIBERĂ.
 
 ## Urmează
-- S268 gata → aduc `reteta.json` nou aici (`integrare/kronos/C-216/pachet_linia_noua_n2/`) → BUN de la OS / revizie → centrul pornește.
+- BUN de la OS / revizie pe `pachet_linia_noua_n2/reteta.json` → centrul pornește noaptea 2.
 - Notele N1 (CM-1, paza română, setul deoparte) — sarcină separată, doar procesor, după ce pornește noaptea 2.
 
 ## C-221 (A) — ce face Kronos azi în Windows
