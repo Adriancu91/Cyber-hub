@@ -1,1 +1,1 @@
-liber · terminat 2027-01-01 17:08 · următorul pas: CI pe 5522dd2 / f7f0ef2; P6-741 discul (cifra de pe stație, după 5 ian); noaptea 3 (B) pe un candidat cu P6-739; PR-2 la comanda centrului; RO84-4 / R31-1
+ocupat · început 2027-01-01 17:38 · sarcina: P6-754 RO88-1 (verifica-pachet --reteta vs rândul --faza-bucati) · estimat gata: 19:00
