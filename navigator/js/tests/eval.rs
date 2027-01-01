@@ -936,3 +936,17 @@ fn regexp_create_has_last_index_zero() {
     "#);
     assert_eq!(out.trim_end(), "0 ab 2 0 ab 2 0 true false false lastIndex 1 0 true 1 true");
 }
+
+/// Part 356: the backtrack list kept between runs of the expression machine; lookarounds (runs inside a run) and a
+/// run that stops with an error leave nothing behind for the next one.
+#[test]
+fn regexp_backtrack_list_kept_between_runs() {
+    let out = run(r#"
+        var r = /(a|ab)(?=(c|bc)(?!x))\w*?d/g, s = 'xxabcd abcxd abbcd abcd', seen = [];
+        for (var m; (m = r.exec(s)) !== null;) seen.push(m.index + ':' + m[0] + ':' + m[1] + ':' + m[2]);
+        var deep = /(?<=(a+)+b)c/.exec('aaabc');
+        seen.push(deep.index, deep[1], 'aaa'.replace(/a*?(?=a)/g, '-'), /^(?:(a)|b)*$/.exec('abab')[1]);
+        print(seen.join(' '));
+    "#);
+    assert_eq!(out.trim_end(), "2:abcd:a:bc 13:abbcd:ab:bc 19:abcd:a:bc 4 aaa -a-a-a");
+}

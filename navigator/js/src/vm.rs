@@ -394,6 +394,8 @@ pub struct Vm {
     pub local_zone: Option<Option<crate::temporal::Tz>>,
     /// Compiled regular expressions used lately.
     pub regexps: Vec<Option<crate::regexp_builtins::ReData>>,
+    /// The backtrack list of the expression machine, kept empty between runs (part 356).
+    pub(crate) re_stack: Vec<crate::regex_exec::Bt>,
     /// See `key`.
     names: core::cell::RefCell<Vec<Option<((usize, usize), PropKey)>>>,
     /// Operand stacks and argument lists of finished frames, to be used again.
@@ -571,6 +573,7 @@ impl Vm {
             direct: (0, 0),
             local_zone: None,
             regexps: Vec::new(),
+            re_stack: Vec::new(),
             spare: Vec::new(),
             pieces: Vec::new(),
             own_code: Vec::new(),
