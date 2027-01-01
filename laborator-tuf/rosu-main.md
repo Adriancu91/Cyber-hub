@@ -4,6 +4,20 @@ Scris de `laborator-tuf/ci/nota-rosu.sh` la fiecare rulare roșie a lui `main` (
 
 <!-- note -->
 
+## 2027-01-01 18:14 · `e7141dd` · picat:  player navigator-public update  
+- `player`:
+
+- `navigator-public`:
+  - - MOTIV: QEMU a iesit cum trebuia dupa 483s; texte gasite 12 din 14; ultimul rand: 'TEST READY'; liniste pe serial 0s; QEMU a avut 8s de procesor; incarcarea 15.5 pe 16 nuclee
+  - - lipseste textul: 'navigator: deschis https://ro.wikipedia.org/wiki/Cluj-Napoca (200):'
+  - - lipseste textul: 'titlu: Cluj-Napoca - Wikipedia'
+  - | [ 474.160] INFO  proces: firul 17 a iesit cu codul 0
+- `update`:
+  - - MOTIV: QEMU a iesit cu esec raportat de nucleu (35) dupa 130s, asteptat succes (33); texte gasite 57 din 63; panica: '[ 104.590] ERR   PANIC: test: nucleul placii a esuat'; liniste pe serial 0s; QEMU a avut 12s de procesor; incarcarea 12.9 pe 16 nuclee
+  - - lipseste textul: 'actualizeaza: nucleul care lucreaza cu placa video (kernel-gpu-scrie)'
+  - - lipseste textul: 'test: actualizare: discul cu pornitor: Limine inlocuit, pornitorul neatins, boot/vechi/ poate porni singura OK'
+  - - lipseste textul: 'test: actualizare: nucleul placii (peste 12 MiB) inlocuit'
+
 ## 2027-01-01 09:25 · `13bfbb7` · picat:  kronos-gpu-argmax-top-d2 ghpush kronos-gpu-argmax-top32 kronos-gpu-ln32-singur antrenare-copiaza-pachet kronos-gpu-ram-vram pregateste-disc web  
 - `kronos-gpu-argmax-top-d2`:
   - - MOTIV: timp depasit, oprit dupa 1333s; texte gasite 16 din 17; ultimul rand: 'cyber> gpu l'; liniste pe serial 1289s; QEMU a avut 15s de procesor; incarcarea 5.5 pe 16 nuclee
