@@ -151,3 +151,27 @@
 **Retea:** conectat la 100 Mb/s, cu 41.613 pachete trimise si 71.795 primite.
 **Jurnal:** nu apar erori sau avertismente. Programul gh-ia a cerut acces la cheia GitHub de pe stick, iar un proces (firul 378) s-a incheiat normal, fara eroare.
 
+2027-01-01 03:20 tura 336
+Calculatorul merge de aproximativ 12 ore și 25 de minute. Lista automată e la ultimul pas (9 din 9): antrenarea modelului pe stick. Raportul se scrie în /usb/auto/raport-20261231-1454.txt.
+Nu am primit încă cifre despre antrenare: pași, viteză, pierderi sau temperatură.
+Memorie: 5,2 GB folosiți, aproximativ 122 GB liberi. Nu rulează nicio lucrare separată.
+Rețeaua merge normal, la 100 Mb/s.
+În jurnal nu apare nicio eroare. E o singură notă: programul gh-ia a cerut acces la cheia GitHub (/usb/github.token).
+
+2027-01-01 03:32 tura 341
+**Acum:** lista automata e la ultimul pas, **9 din 9: antrenarea „model-pe-stick”**. Nu exista alte lucrari in asteptare.
+
+**Cifre:** calculatorul merge de **circa 12 ore si jumatate**. Memoria e aproape toata libera: **~122 GB liberi**, **~5,2 GB folositi**. Reteaua e conectata la 100 Mb/s (trimise 42.712 pachete, primite 73.858).
+
+**Lipsesc:** datele primite nu arata pasii, viteza, pierderile sau temperatura antrenarii, asa ca nu le pot raporta.
+
+**Jurnal:** programul „gh-ia” a cerut acces la cheia GitHub de pe stick, iar un proces s-a incheiat normal. **Nicio eroare si niciun avertisment.**
+
+2027-01-01 03:45 tura 346
+- **Ce ruleaza:** lista automata e la ultimul pas, **9 din 9: antrenarea modelului pe stick**. Raportul se scrie in /usb/auto/raport-20261231-1454.txt.
+- **Cifrele antrenarii:** pasii, viteza, pierderile si temperatura **nu apar** in datele primite.
+- **Calculatorul:** merge de aproximativ **12 ore si 50 de minute**. Memorie folosita circa 5,2 GB, libera circa 122 GB.
+- **Reteaua:** conectata la 100 Mb/s. Au trecut 43.212 pachete trimise si 74.921 primite.
+- **Jurnalul:** programul gh-ia a cerut tokenul GitHub de pe stick, iar un proces (firul 394) s-a incheiat normal, cu codul 0. Nu apar erori sau avertismente.
+- **Lucrari:** nu e pornita nicio lucrare separata.
+
