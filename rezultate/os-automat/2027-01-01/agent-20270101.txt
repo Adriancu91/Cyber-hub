@@ -193,3 +193,30 @@ Rețeaua merge normal, la 100 Mb/s.
 
 **Abateri:** in jurnal nu apar erori sau avertismente. Singura nota: placa de retea a pornit desi nu a dat semnalul de pornire asteptat (LAN_INIT_DONE), dar functioneaza.
 
+2027-01-01 09:47 tura 6
+**Acum:** lista automata e la testul 6 din 7, un test pe placa video cu 126.500 de pasi planificati. Calculatorul e pornit de circa 19 minute.
+
+**Cifre:** jurnalul nu arata inca pasi facuti, viteza, pierderi sau temperatura. Memorie: libera aproximativ 122 GiB, folosita aproximativ 4,9 GiB. Reteaua merge (100 Mb/s).
+
+**Jurnal:** doar scrieri de pregatire pe placa video si pornirea canalului de lucru, fara erori sau avertismente. Nu sunt alte lucrari in asteptare.
+
+2027-01-01 09:58 tura 11
+**Ce ruleaza:** lista automata e la testul 6 din 7 (test-placa, planificat pentru 126500 pasi). Randurile noi nu arata inca pasi, viteza sau pierderi, doar citiri de la placa video. Nu e nicio alta lucrare in coada.
+
+**Placa video:** 67 °C, lucreaza la 100% (memoria placii 72%), nucleul la 1920 MHz, memoria la 9501 MHz, in starea de performanta maxima (P0).
+
+**Putere:** consum de aproximativ 272-273 W, limita fiind 290 W. Placa raporteaza o incetinire cu codul 4, care nu e de la temperatura.
+
+**Calculatorul:** pornit de circa 30 de minute. Memorie folosita aproximativ 4,9 GiB, libera aproximativ 123 GiB. Reteaua e conectata la 100 Mb/s.
+
+**Abateri:** nicio eroare sau avertisment. Apare doar nota „scriere fara recitire” la canalul de lucru al placii, marcata ca informatie.
+
+2027-01-01 10:09 tura 16
+**Ce ruleaza:** lista automata e la testul 6 din 7 (test pe placa video, planificat la 126.500 de pasi). Calculatorul e pornit de aproximativ 40 de minute.
+
+**Placa video:** 67 °C, incarcare 100%, memoria placii folosita 71%, ceasuri 1905 MHz (nucleu) si 9501 MHz (memorie), la performanta maxima (P0). Consuma 275 W din limita de 290 W (95%).
+
+**Memoria calculatorului:** aproximativ 123 GiB libera si 4,9 GiB folosita. Reteaua e conectata (100 Mb/s) si nu sunt alte lucrari in asteptare.
+
+**Abateri:** nu apar erori sau avertismente. Placa e putin incetinita (cod 0x04), dar nu din cauza caldurii. Randurile noi nu arata inca pasul la care a ajuns testul, viteza sau pierderile, deci progresul nu se poate vedea de aici.
+
