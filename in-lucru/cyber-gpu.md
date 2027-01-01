@@ -1,1 +1,1 @@
-liber · terminat 2027-01-01 16:40 (sesiunea 569) · următorul pas: nimic în coadă; P-5 (TUF) citit ca informație când apare; PB-1 nouă la comanda rândului 3; proba 20 × 768 după candidat; F7N după 5 ian
+ocupat · început 2027-01-01 18:10 · sarcina: predarea e25-revizie-motor PB1-569 §1–§3 (martorul pozitiv PB-1, punctul de pornire) · estimat gata: 19:20
