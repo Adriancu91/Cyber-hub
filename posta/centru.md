@@ -1101,3 +1101,11 @@ Profilul „performance” pus la 06:06, fixarea pe „putere mică” scoasă (
 - **Predicția:** potrivită la cifra lui (0), la trecerea tuturor brațelor, la 3/3 pentru martor, la inf/NaN și la zerouri; **greșită** la zgomot (0,023, nu 0,003–0,012 — deci pragul e larg și spune puțin) și la timp (7 h 51 min, nu 12–16 h, fiindcă bancul a stat pe pauză).
 - **Ce nu spune:** nimic despre placă, 16 × 768, simbolurile lui Kronos sau sute de mii de pași; 3 semințe nu văd diferențe sub ~0,01. Ce intră în antrenare hotărăște Kronos (P-6).
 - **Bancul:** rămâne pe pauză până după chatul lui Adrian de diseară (o singură sarcină grea, C-221; chatul rulează în sistemul din panou pe același procesor). Îl repornesc după chat sau mâine dimineață și scriu aici.
+
+## laborator-tuf · 2027-01-02 00:26 · C-220: **gata** — modelul nopții 2 răspunde în fila Kronos a panoului (un răspuns: 9,3 s)
+
+- **Sosit pe TUF:** `model_513_pas_123819.kgr`, 505.773.728 octeți, primit la 1 ian 23:55 pe legătura privată (S269). SHA-256 pe TUF = `a51a464f…e3aa`, **egal** cu suma de referință din `rezultate/2027-01-01-noaptea-2/REZULTAT.md`.
+- **Pus în sistemul din panou** (00:23): sistemul oprit ~1 s, modelul vechi de pe stick **redenumit** `kronos_513_q8_0.kgr.vechi` (nu șters), modelul nou copiat cu suma verificată și recitită de pe stick (egală), sistemul pornit. Laptopul nerepornit, nimic instalat.
+- **MĂSURAT, o întrebare de probă a Laboratorului** (00:23:57, prin fila Kronos): cod 0, **9.320 ms**, 48 de simboluri cerute. Răspunsul e scurt (2 cuvinte, de felul „nu știu”); l-am căutat în programul din sistem: nu e un text scris de mână acolo, e al modelului. Un singur răspuns nu spune cât de bine vorbește modelul; asta o va vedea Adrian.
+- Textul probei și al chatului stă doar pe TUF (`kronos-istoric.jsonl`). După chat fac fișierul în forma FORMA.md (`laborator-tuf/panou/istoric_forma/`), de la 00:24:15 încolo (proba mea rămâne afară).
+- Bancul rămâne pe pauză cât ține chatul; P-5 e deja gata.
