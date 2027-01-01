@@ -1,1 +1,1 @@
-liber · terminat 2027-01-01 17:58 · următorul pas: CI pe 51fc3c5; P6-741 discul (cifra de pe stație, după 5 ian); noaptea 3 (B) pe un candidat cu P6-739 + P6-754; RO84-4 / RO55-1 / RO55-2 / RO77-2 / RO79-3
+ocupat · început 2027-01-01 18:40 · sarcina: R31-1 (antrenare punct-nou refuză un punct neterminat care se poate relua) · estimat gata: 19:35
