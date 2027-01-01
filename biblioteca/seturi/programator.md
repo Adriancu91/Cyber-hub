@@ -1,5 +1,7 @@
 # Setul „Kronos programator” — baza + programare + planificare + matematică (propunere; B9, prima trecere)
 
+> **La zi 1 ian 2027:** ce e „gata” azi în acest set, cu cifre: `README.md`, „A treia trecere”. Tabelul de mai jos e din prima trecere.
+
 | parte | raftul / sursa | limba | mărimea (unitatea, cum) | starea |
 |---|---|---|---|---|
 | baza | vezi `baza.md` | | | |

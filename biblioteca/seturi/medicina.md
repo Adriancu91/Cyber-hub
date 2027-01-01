@@ -1,5 +1,7 @@
 # Setul „Kronos medicină” — baza + biologie + chimie + medicină (propunere; B9, prima trecere)
 
+> **La zi 1 ian 2027:** ce e „gata” azi în acest set, cu cifre: `README.md`, „A treia trecere”. Tabelul de mai jos e din prima trecere.
+
 **De știut întâi (punctele 3 și 4 din `CLAUDE.md`):** sfaturile medicale și faptele care se învechesc cer părerea
 centrului la fiecare sursă; data fiecărui text se scrie pe raft (Î11).
 

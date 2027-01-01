@@ -1,5 +1,7 @@
 # Setul „baza” — română + raționament + discuții (propunere; B9, prima trecere, 25 dec 2026)
 
+> **La zi 1 ian 2027:** ce e „gata” azi în acest set, cu cifre: `README.md`, „A treia trecere”. Tabelul de mai jos e din prima trecere.
+
 Pentru modelul de bază: întâi limba română și raționamentul (`PLAN.md`, `HARTA.md` treptele 1–5). Toate celelalte
 seturi pornesc de aici.
 

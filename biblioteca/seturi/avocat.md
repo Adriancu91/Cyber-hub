@@ -1,5 +1,7 @@
 # Setul „Kronos avocat” — baza + legi + raționament (propunere; B9, prima trecere)
 
+> **La zi 1 ian 2027:** ce e „gata” azi în acest set, cu cifre: `README.md`, „A treia trecere”. Tabelul de mai jos e din prima trecere.
+
 **De știut întâi:** sfaturile juridice și legile abrogate sunt la punctele 3 și 4 din `CLAUDE.md`; legile vechi stau pe
 raftul „legi istorice”, cu anul scris, niciodată ca „legea de azi” (Î21).
 

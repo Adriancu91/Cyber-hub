@@ -44,3 +44,25 @@ antrenare (asta e a lui Adrian, după filtrul lui Kronos).
 Taskmaster-1 și 3), conversația v0 a picat proba și a venit v0.1, legile au trecut de la 14 / 30 la 24 / 29, iar dreptul
 UE are acum o sursă cu licență limpede (DGT-Acquis), oprită doar la regula site-ului. **Golul cel mare rămâne același:**
 româna pentru întrebare–răspuns, pas cu pas și discuție, dincolo de proiectele Wikimedia (`ACOPERIRE.md`).
+
+## A treia trecere (1 ian 2027, 08:50, tura a șaizeci și cincea) — ce e „gata” azi în fiecare set
+Doar cifrele din `GATA-PENTRU-KRONOS.md` (§1, semnat de centru 29 dec 21:35; DGT-TM 30 dec 04:41; §1c „datele noastre”, Adrian
+30 dec 15:31) puse pe seturile din `PLAN.md`; nimic măsurat din nou. Cuvintele: MĂSURAT pe TUF; sumele pe set: SOCOTIT de mine
+din ele (și se potrivesc cu totalurile din `GATA` §1: română **63.904.484**, engleză **92.232.647**). Un raft stă la un singur
+set (cel pentru care l-am adus), deși îl pot folosi și altele. Tot nimic „aprobat”: intrarea în antrenare e a lui Adrian.
+
+| set | gata, română (cuvinte) | gata, engleză (cuvinte) | din ce rafturi (`GATA` §1) | ce așteaptă (și unde) |
+|---|---|---|---|---|
+| **baza** | **15.657.244** + 1.145 de proverbe | **88.339.045** | RO: Wikisource (r. 1), Wikivoyage (4), proverbe (5), Alecsandri (6); EN: Taskmaster-1 (8), MultiWOZ (10, după `examene`), raționament vechi (12), Gutenberg științe și scris (13) | Wikipedia RO pe domenii (**Î88**), discuțiile Wikipediei (**Î71**), ELTeC-rom (**Î74**), revistele de filosofie și litere (**Î91**, **Î94**, **Î95**), felia de copii EN (T11) |
+| „datele noastre” (lângă baza, cu eticheta fiecăruia) | **83.326** la învățare (+ 6.896 validare) | — | `adrian` ChatGPT, Claude, canale; `adrian-carti` (§1c) | `prieteni-whatsapp` 2.171 (**Î81**, proba cititorului); `chat-kronos` gol (rețeta v0.3 la centru) |
+| **programator** | 0 | **3.031.441** (+ raționamentul din baza) | programare EN (11) | PEP-urile Python (28 / 30, catalog); în română nimic găsit |
+| **medicina** | 0 | 0 (doar științele vechi din baza, r. 13) | — | Buletinul AȘM (**Î91**), *Arta Medica* 2020–2022 (**Î96**); manualele EN de anatomie: OpenStax doar catalogat (**Î7**, al lui Adrian) |
+| **mecanica** | 0 | **862.161** | manuale EN: *Light and Matter*, Kuphaldt (14, 15) | în română nimic gata; științele vechi din baza (13) |
+| **avocat** | **48.247.240** | 0 | DGT-Acquis (2), legi istorice (3), Europarl (16, politică: în set doar cu hotărârea lui Adrian), Curtea UE (17), DGT-TM 2012 (18) | stenogramele Camerei (pe drum, site-ul refuză, neocolit), `old.gov.md` (**Î87**); legea română de azi: `NU-SE-POATE.md` (portalul) |
+| niciunul (deoparte) | 108.032 („știri vechi”) + 846.082 (Biblia 1688) | 1.703.515 (Taskmaster-3) | 7, 9; Î51 | Adrian / Kronos |
+
+**Ce se vede din tabel:** **avocat** are cea mai multă română gata (48,2 mil., dar toată e drept al UE și istorie, „niciodată
+legea de azi”); **baza** are 15,7 mil. de română veche (literatură) și aproape nimic de azi până la Î88; **medicina** și
+**mecanica** n-au nimic în română gata — revistele (Î91, Î96) sunt singurul drum găsit până acum. Economia și afacerile (raftul
+„business” din `PLAN.md`) n-au un set al lor: *Amfiteatru Economic* (Î97, ~3 mil.) și *Informatică economică* (Î96) ar sta azi
+doar pe raft.
