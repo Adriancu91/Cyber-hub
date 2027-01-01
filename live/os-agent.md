@@ -1,6 +1,6 @@
 # Agentul de bord — starea live (Cyber Universe OS)
 
-**Actualizat:** 2027-01-01 03:28 (ceasul OS-ului) · tura 339 · fara abateri noi
+**Actualizat:** 2027-01-01 03:30 (ceasul OS-ului) · tura 340 · fara abateri noi
 
 ## Rezumatul lui Claude (2027-01-01 03:20; urmatorul la abatere sau la ~10 min)
 Calculatorul merge de aproximativ 12 ore și 25 de minute. Lista automată e la ultimul pas (9 din 9): antrenarea modelului pe stick. Raportul se scrie în /usb/auto/raport-20261231-1454.txt.
@@ -15,7 +15,7 @@ Rețeaua merge normal, la 100 Mb/s.
 ## Cifrele brute (la fiecare 2 min, fara Claude)
 ```
 $ uptime
-pornit de 45204.60 s
+pornit de 45342.56 s
 $ mem
 memorie: libera 125393 MiB, folosita 5478448 KiB (heap 34673 / 5249524 KiB)
 $ lucrare stare
@@ -23,9 +23,9 @@ lucrarile din /usb/lucrari:
   niciuna (fisele: <nume>.txt; vezi docs/LUCRARI.md)
 $ net
   I219-LM  MAC xx:xx:xx:xx:xx:xx
-  pachete trimise 42525, primite 73330
+  pachete trimise 42618, primite 73594
   legatura: da, 100 Mb/s, full duplex; PHY 015400a6 (BMSR 796d); bloc DMA 0x23b1000
-  registre: CTRL 00100240, STATUS 40080443, CTRL_EXT 815a1027, EXTCNF_CTRL 002c0089, PHY_CTRL 0004000c, FWSM 60000040, FEXTNVM 08430a02, FEXTNVM4 20000007, RCTL 04008002, TCTL 000400fa, RDBAL 023b1000, RDBAH 00000000, RDH 00000012, RDT 00000011, TDH 0000001d, TDT 0000001d (pasii de pornire: log e1000)
+  registre: CTRL 00100240, STATUS 40080443, CTRL_EXT 815a1027, EXTCNF_CTRL 002c0089, PHY_CTRL 0004000c, FWSM 60000040, FEXTNVM 08430a02, FEXTNVM4 20000007, RCTL 04008002, TCTL 000400fa, RDBAL 023b1000, RDBAH 00000000, RDH 0000001a, RDT 00000019, TDH 0000001a, TDT 0000001a (pasii de pornire: log e1000)
   IPv4 x.x.x.x  masca x.x.x.x  ruta x.x.x.x  DNS x.x.x.x
 $ lista automata
 in lucru (/usb/auto/raport-20261231-1454.txt); ultimul rand pornit: [9/9] antrenare model-pe-stick
@@ -33,11 +33,11 @@ in lucru (/usb/auto/raport-20261231-1454.txt); ultimul rand pornit: [9/9] antren
 
 ## Ultimele randuri importante din jurnal
 ```
-[44888.270] INFO  proces: firul 385 a iesit cu codul 0
-[45025.810] INFO  drepturi: gh-ia a cerut /usb/github.token
 [45026.400] INFO  proces: firul 386 a iesit cu codul 0
 [45165.080] INFO  drepturi: gh-ia a cerut /usb/github.token
 [45165.700] INFO  proces: firul 387 a iesit cu codul 0
+[45303.330] INFO  drepturi: gh-ia a cerut /usb/github.token
+[45304.390] INFO  proces: firul 388 a iesit cu codul 0
 ```
 
 ## Puntea Claude (ultimele randuri din /disk/raport/punte.txt, fara continut)
