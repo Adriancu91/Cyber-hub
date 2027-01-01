@@ -1,1 +1,1 @@
-ocupat · început 2027-01-01 20:38 · sarcina: P6-757 RO89-1 (timp în fața rândurilor verifica-pachet/punct-nou/punct-deoparte/copiaza-pachet) · estimat gata: 21:45
+liber · terminat 2027-01-01 20:52 · următorul pas: CI pe ba186c8; P6-741 discul (cifra de pe stație, după 5 ian); noaptea 3 (B) pe un candidat cu P6-739 + P6-754 + P6-757; RO55-2 / RO77-2 / RO79-3 / RO83-1
