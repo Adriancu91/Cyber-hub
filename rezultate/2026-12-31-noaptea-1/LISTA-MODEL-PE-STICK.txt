@@ -1,0 +1,5 @@
+ceas 30
+ore-max 1
+antrenare punct-513
+antrenare model-pe-stick 193803
+antrenare punct-513
