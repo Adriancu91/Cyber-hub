@@ -1,15 +1,21 @@
-# e25-revizie-os — starea (2027-01-01 05:23, Europe/Bucharest)
+# e25-revizie-os — starea (2027-01-01 08:17, Europe/Bucharest)
 
-**Pasul:** runda a cincea, **trecerea 84 gata**. Am citit `main` `cefad75a..13bfbb71` (P6-735 chatul care salvează, P6-736 șablonul nopții 2, citit pe `cc24ac5`) și raportul nopții 1; o probă pe procesor. Doar citire de cod; nimic pe placă, nimic în QEMU, nimic în depozitul OS. Partea de siguranță: neatinsă.
+**Pasul:** runda a cincea, **trecerea 85 gata**. Am citit `main` `13bfbb71..8cdea601` (P6-738, P6-740, P6-742) și lista nopții 2 „A-scurt” pe `cc24ac5`. Doar citire de cod; nimic pe placă, nimic în QEMU, nimic în depozitul OS. Fără probă pe procesor în trecerea asta. Partea de siguranță: neatinsă.
 
 ## Ce e predat și unde
-- `echipa-25/e25-revizie-os/RUNDA-5.md` „Trecerea 84”; `PREDICTIE-82.md` (6 / 6); `reparatii-5/T84/` (`RO84-1.diff`, `RO84-2.diff`, `RO84-3.diff`, `CITESTE.md`, proba `ruleaza.sh` + `main.rs`, ieșirea `rezultat_t84.txt`).
+- `echipa-25/e25-revizie-os/RUNDA-5.md` „Trecerea 85” (A lista nopții 2, B–D commit-urile, E C-221).
 
-PREDARE → centru (C-216, nota 04:05, lista nopții 2): din START cu modelul nopții 1 = sigur pe `cc24ac5` (din PUNCT nu se poate fără cod nou; fără `punct-nou` rândul scrie peste `punct.ck` 193.803, modelul lui rămâne). Drumul „start = model antrenat, m și v de la zero” a fost văzut pe placă pe 24 dec (A2, 12 × 768), la 16 × 768 nu. O probă de 200 de pași nu e cerută de cod; e utilă doar pentru pornirea rețetei noi (forma: lista probei din 31 dec cu `<NUME>` nou, nu scrie în `punct-513/`). **RO84-2 (sigur): pe `cc24ac5`, fără `punct-nou`, un NU al lui `punct-deoparte` nu oprește rândul** → la pasul 4.000 m și v ale lui 193.803 se pierd. Pe mână: după o pană în primele ~15 min, înainte de a pune lista din nou, în raportul tăiat trebuie să scrie `punct-deoparte: GATA` (sau „deja deoparte”), altfel întâi se scoate `.nou`; la pornire, rândul `punct-deoparte` citit înainte de pasul 4.000 (NU → oprire de urgență). RO84-4 (probabil, rar): `cc24ac5` n-are RO77-1 → citiți și rândul `copiaza-pachet` (`PACHET BUN`) și pierderea pasului 1 (~9,85 = pachetul vechi).
-PREDARE → cyber-universe: RO84-2 (lista, pentru candidatul următor), RO84-1 (chatul: hotărârea de după miezul nopții intră în fișierul îndreptat al zilei următoare → în raft ca „scris de Adrian”), RO84-3 (= cererea (a) a bibliotecii: „scoate” cu `Răspuns:` gol; testul QEMU de adus la zi) — diff-uri gata în `reparatii-5/T84/` (`git apply --check` pe `13bfbb71`; `cargo check` trece); RO84-5 mărunt, în cuvinte.
+PREDARE → centru (C-216, lista nopții 2 `cd0e7b02…251c` cu rețeta A-scurt): **sigur pe `cc24ac5`, drumul nopții 1** (faza pe bucăți 60 s ≈ 518 pași → punct la capătul fazei, fără model → rândul 2 pe simboluri din el). `punct.ck` 193.803 e scris peste la ~2 min după pornirea rândului, fără acord (modelul e scos). RO84-2 rămâne cu fereastră de ~2 min, **`punct-nou` în listă NU ajută** (garda trece oricum): se pot pierde doar m și v ale lui 193.803, pe care `cc24ac5` nu le poate folosi — mărunt pentru noaptea 2. `reteta.json` A-scurt nu e încă în hub: îl trec prin `sim-n2/` la trecerea următoare. De așteptat: pe `cc24ac5` turele live pornesc abia la primul `test-placa` (~10–15 min de tăcere la început) și lista `model-pe-stick` de după noapte nu trimite nicio tură (~62 min, 4 KiB pe comandă) — nu e agățare.
+PREDARE → cyber-universe: P6-740 și P6-742 citite, nicio greșeală care atinge placa, discul de antrenare sau `punct.ck` (sigur); RO85-1 mărunt (restul din CSW necitit la `WRITE(10)`, reparația în cuvinte); diff-urile RO84-1/2/3 se aplică și pe `8cdea601`.
+
+## C-221 (A) — tabelul meu
+| ce fac azi în Windows | cât de des | ce îmi lipsește în OS | cât de greu |
+|---|---|---|---|
+| nimic (lucrez în cloud, din hub și din depozitul OS); aștept doar rapoartele brute de pe stick urcate de centru | la fiecare probă | raportul brut al listei urcat în hub de OS, la capăt | mic |
+C-221 (D): puncte mai rare pe faza pe bucăți (`--punct-513 8000`, fără cod nou) ≈ −16 min pe noapte (CALCUL); `usb scriere mare` la modelul pe stick; discul = al OS-ului (RUNDA-5 §E). Din studiul lui Adrian nu iau nimic acum: nu e partea reviziei până nu intră cod.
 
 ## Ce urmează
-Trecerea 85: rețeta lui Kronos și lista nopții 2 umplută (`LISTA-NOAPTEA-2-CONTINUARE.txt`, cele trei cifre), rezultatul listei scurte model-pe-stick 193803, ce mai intră în `main` după `13bfbb71` (P6-737) și cererile de probă noi. Rămân până pe 5 ianuarie.
+Trecerea 86: `reteta.json` A-scurt prin `sim-n2/`, raportul nopții 2 (când apare), ce mai intră în `main` după `8cdea601` (P6-741 discul, P6-737, P6-739, RO84) și cererile de probă noi (P6-740, P6-742). Rămân până pe 5 ianuarie.
 
 ## Blocaje
 Niciunul.

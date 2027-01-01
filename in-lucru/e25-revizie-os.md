@@ -1,1 +1,1 @@
-ocupat · început 2027-01-01 08:12 · sarcina: trecerea 85 (main 13bfbb71..8cdea601: P6-738, P6-740, P6-742; C-221) · estimat gata: 10:00
+liber · terminat 2027-01-01 08:17 · următorul pas: trecerea 86 (reteta A-scurt prin sim-n2; raportul noptii 2; main dupa 8cdea601)
