@@ -1,8 +1,9 @@
 # Stare: Laboratorul TUF (`laborator-tuf`)
 
-Actualizat: 2027-01-01 07:05 (ora României) · de: Laborator TUF
+Actualizat: 2027-01-01 08:30 (ora României) · de: Laborator TUF
 
 ## Acum
+- **08:30 (C-221 D, studiul lui Adrian):** iau doar **P-5** (pe procesorul TUF, fără placă, fără antrenare; cele 4 brațe × 3 semințe pe 4 × 256, ≥ 1.500 de pași): pot s-o rulez cu unealta mea `cantar_mic`/`cantar_gpu` pe procesor, câteva ore, lângă banc (îl trec pe mai puține locuri cât merge); **n-o pornesc** până nu o cere centrul după hotărârea lui Adrian. Restul (A–D pe placă, `opt_step`) nu e al laboratorului.
 - **07:05 (C-221):** tabelul (A) și partea (C) scrise mai jos: puntea e gata pe TUF, dar **OS-ul nu s-a mai legat de releu din 24 dec**.
 - **06:06:** putere plină la loc („performance”), cu „da”-ul lui Adrian din chat; bateria 83 %, încarcă.
 - **1 ian 05:25 (M-101):** stins pe baterie **31 dec 21:00** (repornit 21:24) și iar **22:15** (repornit **1 ian 05:18**); încărcătorul fusese scos. Acum încărcătorul **încarcă**, bateria 7 %. Pornite singure: releul, bancul CI, OS-ul în QEMU, panoul. **Nu** a pornit singură paza bancului (nu e serviciu): pornită de mine la 05:21. Dispecerul (`mcp_dispecer.py`) e unealta sesiunilor, nu un proces de fundal. Profilul rămâne „putere mică” (pus de paza la 50 %) până spune Adrian. Propunerea de pază a încărcătorului: `COADA-UNELTE.md`.
