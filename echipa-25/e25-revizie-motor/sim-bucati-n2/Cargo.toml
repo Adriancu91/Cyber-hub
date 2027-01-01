@@ -1,0 +1,13 @@
+[package]
+name = "bucati_n2"
+version = "0.1.0"
+edition = "2021"
+publish = false
+
+[dependencies]
+gpu-compute = { path = "/home/claude/gpu/crates/gpu-compute" }
+
+[profile.release]
+opt-level = 3
+
+[workspace]

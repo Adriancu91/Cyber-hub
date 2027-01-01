@@ -1,23 +1,20 @@
 # Stare: e25-revizie-motor (Echipa 25, temporară)
-**Actualizat:** 2027-01-01 08:35 (ora României) · sesiunea 84 (cloud, fără placă; OS `cc24ac5` + Cyber-GPU `29fecfc`, doar citire; hub) · rămân până pe 5 ian 2027
+**Actualizat:** 2027-01-01 11:47 (ora României) · sesiunea 85 (cloud, fără placă; OS `cc24ac5` + Cyber-GPU `29fecfc`, doar citire; hub) · rămân până pe 5 ian 2027
 
-## Rundele 1–5 și notele centrului până la C-216 nota 06:32: gata. Sesiunea 84 (rețeta „A-scurt” a lui Kronos, 08:15, și lista nopții 2):
-- **NOU: `echipa-25/e25-revizie-motor/RETETA-A-SCURT.md` + `sim-a-scurt/` (simulare pe procesor cu bibliotecile OS-ului; `sim-a-scurt/rezultat_a_scurt.txt`):**
-  - §1 **SIGUR: rețeta S267 (`1a630e6f…1d56`) + EXACT lista lui Kronos = `BUN`** la `verifica-pachet --forma 16x768 --pasi 126500`.
-    - Copia și startul primesc comanda și ferestrele (K 4). Ceasul și rata ies cum le-a scris Kronos.
-  - Lista e completă și necesară: fără oricare dintre cele 5 schimbări (de ex. `setari_model.minute_bucati`, greșeala prinsă de OS) vine alt refuz.
-  - `ferestre.bin` `9352609e…144a` rămâne bun. Comanda bună e scrisă octet cu octet în §1.
-  - §2 Lista `cd0e7b02…251c` e bună cu rețeta aceasta (sigur, la fel ca revizia OS).
-    - ~123.760 de pași, ~2,2 % sub capacul de 126.500 (CALCUL din noaptea 1): ceasul se oprește primul.
-    - `ore-max 15`: rămân ~95 min de rezervă.
-  - §3 Fișierul adevărat al executantului (S268) încă nu e în hub. Când vine, `sim-a-scurt` (modul „gata”) îl compară câmp cu câmp cu varianta verificată și îl trece prin `verifica`, în câteva secunde.
+## Rundele 1–5 și notele centrului până la C-216 nota 06:32: gata. Sesiunea 85 (noaptea 2 rulează din ~09:29):
+- **NOU: `echipa-25/e25-revizie-motor/BUCATI-N2.md` + `sim-bucati-n2/` (SIMULARE pe procesor, model mic; `sim-bucati-n2/rezultat_b2.txt`); predicția scrisă înainte: `PREDICTIE-BUCATI-N2.md`.**
+  - §1 **SIGUR: `reteta.json` S268 (`f2478a00…1ff6`) = „NICIO deosebire” față de varianta verificată, `verifica-pachet` BUN, `check_windows` Ok** (a doua citire, la fel cu a centrului).
+    - `SHA256SUMS` are 43 de rânduri; față de S267 se schimbă doar rândul lui `reteta.json`.
+  - §2 Rândul 1 (bucăți, 518 pași): 7,9861 → 6,4188, toate finite, 0 pași săriți. Cu rata ≤ 2,78 % din vârf, faza reface ~57 % din ce s-a uitat pe bucăți (Adam: fiecare greutate se mișcă cam cu rata).
+  - §3 SIM-B2, la rata plăcii (probabil): simbolurile cresc cu ~3–5 % după bucăți și revin în ~200–300 de pași. Modelul mic reface 60 % pe bucăți, placa 57 %.
+    - Predicțiile mele: P1 NU, P2 DA, P3 NU (la limită), P4 NU.
+  - §4 **Primul pas pe simboluri (~22:10): ≈ 2,85–2,95 (probabil).** O cifră între 3,0 și 3,2 NU ar însemna start greșit. Se citește cu media primilor 500 de pași.
 
-PREDARE → centru: `RETETA-A-SCURT.md` §4 — „sigur” pe rețeta A-scurt (S267 + lista lui Kronos = BUN pe `cc24ac5`) și pe lista `cd0e7b02…251c`.
-  - Condiția: `reteta.json` adevărat iese „NICIO deosebire” față de V1 (§3), sau Kronos / OS l-au trecut deja prin `verifica` cu BUN.
-PREDARE → kronos: `RETETA-A-SCURT.md` §1 (cele 5 câmpuri, toate necesare; comanda octet cu octet), §3 (cum se verifică S268: `SHA256SUMS` = 43 de rânduri, se schimbă doar suma lui `reteta.json`).
+PREDARE → centru: `BUCATI-N2.md` §1 (S268 BUN, a doua citire) și §4 (cum se citește primul pas pe simboluri dacă iese 3,0–3,2; P6 scris înainte de cifră).
+PREDARE → kronos: `BUCATI-N2.md` §2–§3 (faza de 1 minut nu lasă greutățile pe loc: +3–5 % pe simboluri, care trec în câteva sute de pași; probabil, pe model mic).
 
 ## Ce urmează
-- `reteta.json` S268, când apare în `integrare/kronos/C-216/pachet_linia_noua_n2/`: îl trec prin `sim-a-scurt` (VG) și dau BUN sau refuzurile.
-- Apoi raportul nopții 2 față de pre-înregistrare și cererile de probă noi.
+- Rândul 2 al nopții 2 (~22:10): primul pas pe simboluri față de P5 / P6, media primilor 500 de pași, capătul la buget.
+- Predarea Cyber-GPU C-221 (D) (`integrare/cyber-gpu/C-221/raspuns_C-221_AD_drumul_ram_placa.md` §3, PR-1…PT-1, doar hârtie): citirea mea, înaintea oricărei cereri de probă.
 
 ## Blocaje: niciunul.

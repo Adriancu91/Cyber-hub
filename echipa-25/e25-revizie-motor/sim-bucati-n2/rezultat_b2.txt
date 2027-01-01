@@ -1,0 +1,21 @@
+SIM-B2: text 752487 octeti (antrenare 677238, deoparte 75249); model Arch { vocab: 256, ctx: 64, n_emb: 64, heads: 4, layers: 2 }; lot 8; K 4
+start: pierderea deoparte simboluri 5.5604, bucati 5.5416 (ln 256 = 5,5452)
+  (un pas pe bucati: 29.1 ms)
+noaptea 1 mica: 2000 pasi pe bucati (ultimul 3.0179); deoparte: bucati 3.0333, simboluri 3.1401
+noaptea 1 mica: + 1000 pasi pe simboluri (ultimul 2.0059, ceasul 5000 / 5000); deoparte: bucati 3.7643, simboluri 2.0091; 177 s
+  uitarea pe bucati in faza pe simboluri: +0.7311 (pe placa: ~5,31 -> 7,99, +2,68)
+== martor (fara bucati): dupa faza pe bucati: deoparte bucati 3.7643 (+0.0000; refacut 0 % din uitare), simboluri 2.0091 (+0.0000 fata de N1 mic)
+   primul pas pe simboluri (lotul lui): 1.9499; deoparte dupa [pasi pe simboluri]: [0] 2.0091 [1] 2.0090 [10] 2.0084 [50] 2.0077 [100] 2.0061 [200] 2.0028 [300] 1.9996
+== bucati 518 pasi, rata x0.25: dupa faza pe bucati: deoparte bucati 3.5987 (-0.1656; refacut 23 % din uitare), simboluri 2.0151 (+0.0060 fata de N1 mic)
+   pe lotul de antrenare: primul pas pe bucati 3.5780, media ultimului sfert 3.5452 (pe placa 7,9861 / 6,4695)
+   primul pas pe simboluri (lotul lui): 1.9619; deoparte dupa [pasi pe simboluri]: [0] 2.0151 [1] 2.0152 [10] 2.0146 [50] 2.0106 [100] 2.0074 [200] 2.0031 [300] 1.9998
+== bucati 518 pasi, rata x1: dupa faza pe bucati: deoparte bucati 3.3251 (-0.4392; refacut 60 % din uitare), simboluri 2.0768 (+0.0677 fata de N1 mic)
+   pe lotul de antrenare: primul pas pe bucati 3.5910, media ultimului sfert 3.3042 (pe placa 7,9861 / 6,4695)
+   primul pas pe simboluri (lotul lui): 2.0443; deoparte dupa [pasi pe simboluri]: [0] 2.0768 [1] 2.0770 [10] 2.0723 [50] 2.0394 [100] 2.0214 [200] 2.0090 [300] 2.0036
+== bucati 518 pasi, rata x4: dupa faza pe bucati: deoparte bucati 3.1377 (-0.6266; refacut 86 % din uitare), simboluri 2.2139 (+0.2048 fata de N1 mic)
+   pe lotul de antrenare: primul pas pe bucati 3.7940, media ultimului sfert 3.1191 (pe placa 7,9861 / 6,4695)
+   primul pas pe simboluri (lotul lui): 2.2072; deoparte dupa [pasi pe simboluri]: [0] 2.2139 [1] 2.2137 [10] 2.2029 [50] 2.1260 [100] 2.0729 [200] 2.0341 [300] 2.0198
+== bucati 518 pasi, rata x16: dupa faza pe bucati: deoparte bucati 3.0568 (-0.7075; refacut 97 % din uitare), simboluri 2.4155 (+0.4063 fata de N1 mic)
+   pe lotul de antrenare: primul pas pe bucati 3.6980, media ultimului sfert 3.0366 (pe placa 7,9861 / 6,4695)
+   primul pas pe simboluri (lotul lui): 2.3946; deoparte dupa [pasi pe simboluri]: [0] 2.4155 [1] 2.4150 [10] 2.3999 [50] 2.2866 [100] 2.1908 [200] 2.1057 [300] 2.0656
+gata in 443 s
