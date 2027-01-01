@@ -1,0 +1,9 @@
+1 WRITE(10) intreg                                           corect=true  azi=true  reparat=true 
+2 WRITE(10) CSW 1                                            corect=false azi=false reparat=false
+3a REQUEST SENSE scurt                                       corect=true  azi=true  reparat=true 
+3b INQUIRY scurt                                             corect=true  azi=true  reparat=true 
+4 READ(10) pachet scurt la controler, stick: CSW 0 rest 0    corect=false azi=true  PICA reparat=false
+5a READ(10) tot mutat, stick spune rest 512                  corect=true  azi=false PICA reparat=true 
+5b WRITE(10) tot mutat, stick spune rest 4096                corect=true  azi=false PICA reparat=true 
+6 READ(10) etapa de date cazuta, CSW 0 rest 0                corect=false azi=true  PICA reparat=false
+azi: 4 gresite din 8; cu RO86-1: 0 gresite

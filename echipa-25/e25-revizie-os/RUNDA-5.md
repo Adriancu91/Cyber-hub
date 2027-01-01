@@ -1863,3 +1863,29 @@ Citit `storage.rs` (scrierea, `ensure_big`, `scsi_with`, `bulk`), `xhci.rs` (`qu
 
 ### Primele, acum
 1. **RO84-2** (pe `cc24ac5` fereastra e de ~2 min; doar m și v ale lui 193.803; `punct-nou` nu ajută) · 2. **RO84-1** (chatul după miezul nopții) · 3. RO84-4 (probabil) · 4. RO84-3 · 5. RO55-1 (probabil) · 6. RO55-2 (probabil) · 7. RO77-2 · 8. RO79-3 · 9. **RO85-1** (restul din CSW necitit) · 10. RO84-5. Diff-urile `reparatii-5/T84/RO84-1/2/3` se aplică și pe `8cdea601` (`git apply --check`, RO84-3 după RO84-1).
+
+## Trecerea 86 (2027-01-01 11:12–11:25) — `main` `8cdea601..5cbcf766` (P6-743, P6-744, P6-746, P6-745, P6-747) + noaptea 2 în lucru
+
+Doar citire de cod; nimic pe placă, nimic în QEMU, nimic în depozitul OS. Proba pe procesor: `reparatii-5/T86/` (predicția 83, scrisă înainte: 6 / 6). Partea de siguranță: neatinsă.
+**Noaptea 2** rulează pe `cc24ac5` (pornită 09:22): niciun commit de mai jos nu e în ea. `reteta.json` A-scurt (`f2478a00…`) a fost trecut de centru prin `sim-a-scurt` („NICIO deosebire”, `verifica-pachet` BUN): n-o mai trec și eu prin `sim-n2/` (ar fi aceeași rulare pe același cod).
+
+### A. P6-743 (`f10a641b`) = RO84-2 la literă — sigur
+Blocul din `auto.rs` e identic cu `reparatii-5/T84/RO84-2.diff` (doar mutat cu 10 rânduri). Scenariul nou `auto-lista-noaptea-2-copie-nu` face exact proba cerută (un `.nou` rămas → NU → rândul lung NU A RULAT, `punct.ck` cu aceeași sumă, nicio copie, niciun acord). Am urmărit și reluarea: `ASIDE_REFUSED` se șterge la începutul fiecărei porniri a listei (r. 276), dar un rând refuzat de RO84-2 nu scrie niciodată `in lucru (inceput)`, deci nu poate fi rândul reluat (`reluare::cut_command`, r. 44) — nicio gaură prin a doua pornire (sigur).
+
+### B. P6-744 (`28bdceca`) = RO84-1 + RO84-3 la literă — sigur
+`kronos.rs` e identic cu `RO84-1.diff` urmat de `RO84-3.diff`; testul `kronos-fereastra` e adus la zi cum scria `T84/CITESTE.md` (trei perechi, `Trei?` cu `Răspuns:` gol). Mărunt, fără reparație: după o hotărâre pe un răspuns de ieri și una pe unul de azi, fișierul de ieri primește la următoarea hotărâre un rând gol în plus înaintea perechii (`last` ține doar ultimul fișier) — nu schimbă citirea perechilor.
+
+### C. P6-746 (`c4f908ad`) = RO85-1 cum l-am scris eu în cuvinte; dar **reparația mea era prea strictă** → RO86-1
+**RO86-1 — blocaj, sigur pe cod / probabil pe stick-ul lui Adrian (nimeni nu știe azi ce rest raportează el).** Două lucruri în `storage.rs` la `c4f908ad`:
+1. `scsi_with` aruncă rezultatul etapei de date (r. 244, `let _ = self.bulk(...)`), iar `bulk` socotește „pachet scurt” drept reușit (r. 205) și nu citește câți octeți a mutat controlerul (câmpul există: `xhci.rs` `keep`, r. 306, `t.3`). Deci un `READ(10)` scurt la controler, cu un stick care spune CSW 0 și rest 0, trece ca întreg: bufferul rămâne cu octeți vechi (gaură nevăzută; probabil rar).
+2. De la P6-746, un stick care spune un rest ≠ 0 deși a mutat tot (se știe că unele stick-uri raportează restul greșit) dă **eroare la fiecare `READ(10)`**: nu se mai montează, lista `/usb/auto/teste.txt` nu se citește, `run_if_present` se întoarce fără ceas de siguranță (r. 157), deci OS-ul rămâne pornit și Windows nu mai revine singur. Înainte de P6-746 același stick mergea.
+**Reparația:** `reparatii-5/T86/RO86-1.diff` (se aplică pe `5cbcf766`; `cargo check` trece): verdictul la `READ(10)` / `WRITE(10)` după ce a mutat controlerul — lipsă sau etapă căzută = eroare; tot mutat dar stick-ul spune rest = merge, cu un singur rând în jurnal. Proba: `rezultat_t86.txt` (azi 4 greșite din 8, reparat 0). **QEMU:** `usb-disk`, `fat-mare`, `antrenare-model-pe-stick` trebuie să treacă ca azi.
+**Până intră RO86-1 (pentru centru):** candidații cu P6-746 sunt `cand-960c` (`c4f908a`) și cel al lui `3f136f0` (P6-745). Pentru probele P6-740 / P6-742 și pentru lista de după noaptea 2 aș pune `cand-960b` (`88e72e5`: are P6-740 și P6-742, n-are P6-746) sau `cc24ac5` (cel de acum). Dacă totuși pui un candidat cu P6-746: întâi o listă scurtă, la care cineva e lângă stație; dacă raportul ei apare pe stick, stick-ul trece și nu mai e nimic de temut.
+
+### D. P6-745 (`3f136f09`) — mărimea pachetului PCIe în turul plăcii: doar citiri — sigur
+`gpu_pci::payload::pcie_sizes` (Cyber-GPU `9478559`) citește doar `DEVCAP`, `DEVCTL`, `LNKCTL` (`read32` / `read16`); modelele QEMU numără 0 scrieri. Pinul Cyber-GPU `29fecfc → 9478559`: în `*.rs` se schimbă doar `gpu-pci` (`payload.rs` nou, un rând de documentare în `lib.rs`) și teste; **nimic din bibliotecile antrenării** (sigur, `git diff --stat` pe `*.rs`). Nu atinge `/disk/antrenare/`. Plafoanele din cerere (13,62 / 14,61 GB/s la Gen3 × 16) ies la fel cu rotunjirea nouă din `gbps`. Candidatul lui are și P6-746 (vezi C).
+
+### E. P6-747 (`3fd472b4`) — doar `js/` și `pagina/`, nimic în `kernel/` — sigur. Nimic pentru placă.
+
+### Primele, acum
+1. **RO86-1** (stick-ul care raportează restul greșit nu mai poate fi citit; pachetul scurt trece nevăzut) · 2. RO84-4 (probabil) · 3. RO55-1 (probabil) · 4. RO55-2 (probabil) · 5. RO77-2 · 6. RO79-3 · 7. RO84-5 · 8. mărunt B (rândul gol în fișierul de ieri). RO84-1/2/3 și RO85-1 sunt în `main` (P6-743, P6-744, P6-746).
