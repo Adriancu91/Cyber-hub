@@ -364,3 +364,32 @@ Rețeaua merge normal, la 100 Mb/s.
 
 **Lipsesc din randurile noi:** pasul curent, viteza si pierderile testului. Nu apar erori sau avertismente, doar informatii.
 
+2027-01-01 13:01 tura 96
+**Ruleaza:** lista automata, testul 6 din 7 (test pe placa video, tinta 126.500 de pasi, lot 6). Calculatorul e pornit de circa 3 ore si 32 de minute. Jurnalul nou nu arata inca pasul curent, viteza sau pierderile.
+
+**Placa video:** 67,6–67,8 °C, nucleul la 1920 MHz si memoria la 9501 MHz, in starea de performanta maxima (P0). Incarcarea bruta e 99 la nucleu si 71 la memorie. Consuma circa 275 W din limita de 290 W.
+
+**Memoria calculatorului:** libera circa 122,7 GiB, folosita circa 4,9 GiB.
+
+**Abateri:** fara erori sau avertismente. Placa raporteaza o incetinire cu codul 0x4, care nu e de temperatura; jurnalul nu spune ce inseamna. Reteaua e conectata (100 Mb/s).
+
+2027-01-01 13:12 tura 101
+**Acum ruleaza** lista automata, la pasul 6 din 7: un test pe placa video, planificat pentru 126.500 de pasi. Calculatorul e pornit de aproximativ 3 ore si 43 de minute.
+
+**Cifre:** jurnalul nu arata inca pasul la care a ajuns testul, viteza, pierderile sau temperatura. Se vad doar operatii tehnice repetate pe placa video. Memoria e folosita in proportie mica: aproximativ 4,9 GB ocupati, iar spatiul de lucru al sistemului e plin doar cam 8%.
+
+**Abateri:** nu apar erori sau avertismente. Jurnalul noteaza ca un semnal trimis placii video nu poate fi verificat dupa scriere. Aceasta e doar o nota informativa, nu o eroare. Testul 6/7 nu s-a terminat inca.
+
+**Altele:** nu exista lucrari in asteptare. Reteaua e conectata la 100 Mb/s.
+
+2027-01-01 13:23 tura 106
+**Ce ruleaza:** lista automata e la testul 6 din 7 (test-placa, 126.500 pasi planificati). Calculatorul e pornit de aproximativ 3 ore si 54 de minute.
+
+**Placa video:** lucreaza la 100%, memoria ei e ocupata 71%. Are 66 °C, nucleul merge la 1920 MHz, iar memoria la 9501 MHz. Consuma 273 W din limita de 290 W.
+
+**Pasi, viteza, pierderi:** randurile noi nu arata inca progresul testului, viteza sau pierderile.
+
+**Memoria calculatorului:** sunt folositi circa 4,9 GiB si raman liberi circa 123 GiB. Reteaua merge normal (100 Mb/s).
+
+**Abateri:** nicio eroare si niciun avertisment. Placa isi reduce putin viteza, dar nu din cauza temperaturii. Testul 6 e inca in lucru, iar testul 7 nu a pornit.
+
