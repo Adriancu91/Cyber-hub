@@ -9,6 +9,8 @@
 //   cantar_mic antreneaza --date DIR --rafturi a,b,c --martor NAME --busola FILE.bin
 //       --samanta S --pasi N --lot B --lot-busola BB --fire K --jurnal OUT.csv
 
+mod p5;
+
 use std::sync::atomic::{AtomicUsize, Ordering};
 use std::time::Instant;
 
@@ -814,8 +816,14 @@ fn main() {
             }
         }
         Some("antreneaza") => train(&args),
+        Some("p5") => p5::run(&args),
+        Some("p5-test") => {
+            if !p5::self_test() {
+                std::process::exit(1);
+            }
+        }
         _ => {
-            eprintln!("usage: cantar_mic test | antreneaza ...");
+            eprintln!("usage: cantar_mic test | antreneaza ... | p5 ... | p5-test");
             std::process::exit(2);
         }
     }

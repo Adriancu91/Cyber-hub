@@ -1,0 +1,12 @@
+{
+ "sursa": "articole_plin_v7.jsonl",
+ "sursa_randuri_citite": 54517,
+ "inv": {
+  "octeti": 20006888,
+  "sha256": "c3acff420d0981571c0552e2793710fbc5b2b56b12978a57840740f6455a6310"
+ },
+ "val": {
+  "octeti": 2000117,
+  "sha256": "1df24d96ed28afa8cda07686ba90bde514ae8935268ae600b671cdde1043ceda"
+ }
+}
