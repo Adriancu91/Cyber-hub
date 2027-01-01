@@ -35,3 +35,4 @@ Surse (MĂSURAT): raportul brut `D:\auto\raport-20261231-1454.txt` (6.153 de râ
 - **A ținut 3.688 s (61 de minute)**: ~137 KB/s la scrierea pe stick din OS. De aceea rândul 9 al nopții nu se încheiase nici după 92 de minute.
   `ore-max 1` a oprit lista după rândul 2 (2 rulate, 0 refuzate, 3.735 s); rândul 3 (`punct-513`) nu a mai rulat; `punct.ck` citit la rândul 1: pasul 193.803, `b3f998af…9d50`, neschimbat.
 - În această pornire a OS-ului nu a ajuns în hub nicio tură live (04:19 → 05:21). Pentru OS: scrierea pe stick e foarte lentă; turele lipsă.
+- Pentru Kronos (S267): modelul e pe stick la `D:\kgr-din-os\model_513_pas_193803.kgr` (în OS `/usb/kgr-din-os/`), 505.773.728 octeți, SHA-256 întreg `7dd7f9306548ec21710336e2191544d47b5ec1143facc72e9d9ad23de204ba14`.
