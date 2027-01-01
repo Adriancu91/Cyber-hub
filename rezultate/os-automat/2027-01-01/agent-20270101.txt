@@ -175,3 +175,21 @@ Rețeaua merge normal, la 100 Mb/s.
 - **Jurnalul:** programul gh-ia a cerut tokenul GitHub de pe stick, iar un proces (firul 394) s-a incheiat normal, cu codul 0. Nu apar erori sau avertismente.
 - **Lucrari:** nu e pornita nicio lucrare separata.
 
+2027-01-01 03:57 tura 351
+**Acum:** lista automata e la ultimul pas, **[9/9] antrenare model-pe-stick** (raport in `/usb/auto/raport-20261231-1454.txt`). Datele primite nu arata pasii, viteza, pierderile sau temperatura antrenarii.
+
+**Calculatorul:** pornit de aproximativ 13 ore. Memorie folosita aproximativ 5,2 GiB, libera aproximativ 122 GiB. Nu exista lucrari in `/usb/lucrari`.
+
+**Reteaua:** merge la 100 Mb/s. S-au trimis 43.824 pachete si s-au primit 75.657. Adresa de retea a fost reinnoita pentru 2 ore.
+
+**Jurnal:** nicio eroare sau avertisment. Firele 399 si 400 s-au incheiat normal (cod 0). Programul **gh-ia** a cerut fisierul cu cheia GitHub (`/usb/github.token`).
+
+2027-01-01 09:37 tura 1
+**Acum:** lista automata e la pasul 5 din 7, un test pe placa video planificat la 126.500 de pasi. E inca in lucru, fara rezultat pana acum. Nu exista alte lucrari pornite.
+
+**Cifre:** calculatorul e pornit de aproximativ 8 minute si jumatate. Memoria e aproape toata libera (circa 130 GB liberi, circa 174 MB folositi). Datele primite nu arata pasii facuti, viteza, pierderile sau temperatura.
+
+**Internet:** merge (cablu, 100 Mb/s). Discurile si stick-ul USB sunt montate normal.
+
+**Abateri:** in jurnal nu apar erori sau avertismente. Singura nota: placa de retea a pornit desi nu a dat semnalul de pornire asteptat (LAN_INIT_DONE), dar functioneaza.
+
