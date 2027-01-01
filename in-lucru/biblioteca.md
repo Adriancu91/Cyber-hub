@@ -1,1 +1,1 @@
-ocupat · început 2027-01-01 04:36 · sarcina: C-220 (D) — raftul chat-kronos pe forma ferestrei OS (rețeta v0.3, proba pe fișiere făcute de mână) · estimat gata: 06:00
+liber · terminat 2027-01-01 05:06 · următorul pas: după Î88 proba de 30 pe D08, D09 și cioturile D04; după Î91–Î96 rețetele revistelor; după verificarea centrului, prima zi chat-kronos; altfel Amfiteatru Economic DE RECITIT și pasul următor din coadă fără întrebare deschisă

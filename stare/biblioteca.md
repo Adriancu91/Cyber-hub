@@ -1,16 +1,16 @@
 # Stare: Biblioteca lui Kronos (`biblioteca`)
-**Actualizat:** 2027-01-01 01:02 (ora României) · **de:** sesiunea biblioteca (tura a șaizeci și treia, din orar, 00:33)
+**Actualizat:** 2027-01-01 05:05 (ora României) · **de:** sesiunea biblioteca (tura a șaizeci și patra, din orar, 04:33)
 ## Acum
-- **Pas făcut: ultimele 13 din cele 54 de reviste și *Litua* recitite pe site** (catalog 9.21; fișa `rafturi/reviste-ro.md` §11).
-  **Toate cele 54 sunt acum citite.** Nimic adus în hub, nicio rețetă. În niciun PDF (51 citite azi) nu scrie licența.
-- **Trei cu română → Î96:** ***Arta Medica*** (medicină, Chișinău; CC BY-SA scrisă pe fiecare articol, cu anul; 146 de articole
-  2020–2022, română 8 / 8, ~0,6 mil. de cuvinte SOCOTIT — titlurile englezești din DOAJ înșelau), ***Informatică economică***
-  (revista ține drepturile; română doar 1997–2006, ~1,7 mil.; are și „teste grilă pentru examenul de licență” — de scos) și
-  ***JHSS*** (editura ține drepturile; numere cu limbi amestecate, ~0,6 mil. românești).
-- În `NU-SE-POATE.md`: *Economica* (BY / BY-NC / „doar cu acordul autorului”), *RJAP* ≤ 2022 (fără CC, „Copyright … Publishing”
-  în PDF), *Journal of Social Sciences* (paznic), *RND*, *Moldoscopie*, *Supremația Dreptului* (gazda căzută a treia zi), *Litua*
-  (în construcție a doua oară). Mai ales engleză / franceză: *One Health*, *Metacritic*, *DICE*. *Amfiteatru Economic*: site căzut azi.
+- **Pas făcut: C-220 (D), raftul `chat-kronos` pe forma ferestrei din OS (P6-735).** `compara_chat` **0.3.0** (26 de teste):
+  proba de mână a arătat că 0.2.0 putea da un răspuns al lui Kronos drept „scris de Adrian” (aceeași întrebare de două ori);
+  acum paza etichetei (CK2, CK3) îl ține mereu la `kronos-primit`. Plus rata pe cele hotărâte și cuvintele raftului (ale lui
+  Adrian / ale lui Kronos neschimbate), cerute la pasul 3. Rețeta **v0.3** + `verifica.sh` (nume, titluri, zi încheiată, fără a
+  doua rulare). Proba de mână: 5 perechi, prezis = ieșit (rețeta §6). Fișa `rafturi/chat-kronos.md` cu eticheta din C-220.
+- *Amfiteatru Economic*: tot DE RECITIT — azi citirea paginii a cerut o aprobare pe care nu are cine s-o dea într-o tură din orar.
 ## PREDARE → centru
+- **Rețeta `chat-kronos` v0.3** (`retete/chat-kronos/RETETA.md`, fără descărcare; punctul 7): de verificat înainte de prima zi de
+  discuții. **Cerere pentru OS** (§7 a): „scoate” să scrie perechea cu `Răspuns:` gol, ca „scos” să nu se confunde cu „nehotărât”;
+  pentru Laborator (§7 b): fila de pe TUF cu aceeași formă și aceleași nume.
 - Numerele M-99 judecate (tura 59, `retete/wikipedia-ro-domenii/RETETA.md` §7): raftul așteaptă Î88 (2)–(5) și proba de 30.
 - Rămasă: a doua rulare WhatsApp (`retete/text-adrian/RETETA.md` v0.6 §8).
 ## Urmează
