@@ -67,3 +67,26 @@ Unealta nu alege și nu judecă textul: compară șiruri și numără. Cine a gr
   plus: `adaugate_cu_raspuns_din_chat` și lista `adaugate_cu_raspuns_din_chat_nr_indreptat`.
 - **Ce nu prinde (spus cinstit):** un răspuns al lui Kronos ușor atins de Adrian sub o întrebare schimbată mult rămâne „scris de
   Adrian”; la cele „îndreptate”, câte cuvinte ale lui Kronos au rămas se vede în `pastrate` (pe pereche).
+
+## 0.3.0 — forma ferestrei din OS (C-220; sesiunea `biblioteca`, 1 ian 2027, ~04:50, scrisă înainte de cod și de orice fișier adevărat)
+Temeiul: `COMENZI.md` C-220 (D) și felul în care scrie fereastra (`integrare/cyber-universe/C-220/RASPUNS-A.md`, P6-735):
+fișierul „îndreptat” **nu e o copie a originalului**, ci are doar perechile hotărâte „lasă” sau „îndreaptă”, în ordinea
+hotărârilor; „scoate” și răspunsurile neatinse nu scriu nimic. Proba de mână (`retete/chat-kronos/RETETA.md` §6) a arătat
+cu 0.2.0 o greșeală de etichetă: aceeași întrebare de două ori, prima scoasă, a doua lăsată → răspunsul lui Kronos ieșea
+„îndreptat”, cu eticheta „răspuns scris de Adrian”. Regulile de mai sus (N, P1, P2, felurile, rata) rămân; se adaugă:
+- **CK2 — la P1, întâi răspunsul egal.** Între perechile cu aceeași întrebare (după N), întâi se potrivesc cele care au și
+  răspunsul egal după N (nevid), în ordinea din fișiere; abia apoi restul, prima cu prima, ca până acum.
+- **CK3 — paza etichetei.** Niciun rând din `adrian-scris.jsonl` nu poate avea răspunsul egal după N cu răspunsul nevid al
+  **vreunei** perechi din original. Dacă ar avea (îndreptată sau adăugată), rândul merge în `kronos-primit.jsonl` cu eticheta
+  lui Kronos și `fel` = `indreptat_raspuns_din_chat` sau `adaugat_raspuns_din_chat`; felul perechii și rata nu se schimbă.
+  Se numără `paza_etichetei` (câte rânduri au fost mutate așa, în afara celor de la CK1) și lista lor `nr_indreptat`.
+- **RH — rata pe cele hotărâte** (în plus; `rata_greselilor` rămâne cum e): (îndreptate + scoase prin răspuns gol) /
+  (lăsate + îndreptate + scoase prin răspuns gol). Are înțeles doar dacă fereastra scrie „scoate” ca pereche cu `Răspuns:`
+  gol (cerere către OS, în rețetă); atunci o pereche lipsă din fișierul îndreptat = nehotărâtă, nu greșeală. Se scrie și
+  `lipsa_din_indreptat` = scoase − scoase prin răspuns gol (nehotărâte sau scoase fără urmă).
+- **C — cuvintele raftului** (după N, tăiate la spații, pe rândurile scrise în cele două `.jsonl`): `intrebari` (ale lui
+  Adrian), `raspunsuri_adrian_scris`, `raspunsuri_kronos_primit`, `kronos_pastrate_in_indreptate` (cuvintele lui Kronos
+  rămase în răspunsurile îndreptate, din `adrian-scris`); apoi `ale_lui_adrian` = `intrebari` + `raspunsuri_adrian_scris` −
+  `kronos_pastrate_in_indreptate` și `ale_lui_kronos_neschimbate` = `raspunsuri_kronos_primit` + `kronos_pastrate_in_indreptate`.
+- Titlul ferestrei (primul rând, înainte de prima întrebare) rămâne „rând în afara perechilor”; numele fișierelor și
+  potrivirea titlurilor le verifică rețeta (§2), nu unealta.

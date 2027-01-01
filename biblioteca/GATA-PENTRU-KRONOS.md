@@ -55,7 +55,7 @@ Taskmaster-3). Simbolurile Kronos le numără Laboratorul la pachet; câte trece
 | raftul | limba | cuvinte | eticheta | sumele | propun |
 |---|---|---|---|---|---|
 | `adrian-carti` — 20 de capitole din cărțile scurte ale lui Adrian (alese de centru) | ro | 8.734 învățare + 1.370 validare | **„scris de Adrian, trecut printr-un AI pentru capitole și gramatică (spus de el)”** — excepția lui Adrian, `DECIZII.md` 28 dec 18:38 | `manifeste/adrian-carti-2026-12-28.json` (M-81, la fel ca rularea centrului); fișa `rafturi/adrian-carti.md` | **intră**, raft separat cu eticheta; greutatea o alege Kronos |
-| `chat-kronos` — discuțiile lui Adrian cu Kronos, îndreptate de el | ro | 0 (gol) | „răspuns al lui Kronos, verificat și primit de Adrian” / „răspuns scris de Adrian” | — (rețeta `retete/chat-kronos/RETETA.md` v0.1) | după prima linie (Adrian 19:07; condițiile Kronos 19:40) |
+| `chat-kronos` — „discuții ale lui Adrian cu Kronos, alese și îndreptate de Adrian” (C-220) | ro | 0 (gol) | „răspuns al lui Kronos, primit de Adrian” / „răspuns scris de Adrian” | — (rețeta `retete/chat-kronos/RETETA.md` v0.3, forma ferestrei OS; de trecut pe la centru) | după prima linie (Adrian 19:07; condițiile Kronos 19:40) |
 
 ## 1c. Familia „datele noastre” (Adrian, 30 dec 00:19; `DECIZII.md` 30 dec 00:24) — nu depind de licențele altora
 Adrian: „ca mai târziu când avem bibliotecă mare doar de la mine care nu depinde de alte licențe să facem pachete din datele

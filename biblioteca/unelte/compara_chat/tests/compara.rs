@@ -364,9 +364,97 @@ fn t22_ck1_o_singura_data_si_doar_din_cele_scoase() {
     assert_eq!((n.lasate, n.scoase, n.scoase_raspuns_gol, n.adaugate), (1, 2, 1, 4));
     // doar „Doi?” e scoasă cu totul: răspunsul ei („Nu.”) trece o dată, la prima pereche adăugată care îl are
     assert_eq!(i.rezultat.adaugate_cu_raspuns_din_chat, vec![(3, 2)]);
-    assert_eq!(i.kronos_primit.lines().count(), 2); // „Unu?” lăsată + „Patru noi?”
-    assert_eq!(i.adrian_scris.lines().count(), 3); // „Cinci noi?”, „Șase noi?”, „Șapte?”
+    // 0.3.0, CK3 (paza etichetei, `FORMA.md`): „Cinci noi?” (Nu.), „Șase noi?” (Da., răspunsul perechii lăsate) și
+    // „Șapte?” (Poate., răspunsul perechii scoase prin răspuns gol) poartă întocmai răspunsuri ale lui Kronos →
+    // merg la kronos-primit (în 0.2.0 ieșeau, greșit, „scrise de Adrian”). CK1 rămâne doar (3, 2).
+    assert_eq!(i.rezultat.paza_etichetei, vec![4, 5, 6]);
+    assert_eq!(n.paza_etichetei, 3);
+    assert_eq!(i.kronos_primit.lines().count(), 5); // „Unu?” lăsată + „Patru noi?” (CK1) + cele trei de la CK3
+    assert_eq!(i.adrian_scris.lines().count(), 0);
     let vechi = ruleaza(ORIGINAL, INDREPTAT);
     assert_eq!(vechi.rezultat.numere.adaugate_cu_raspuns_din_chat, 0);
     assert_eq!(vechi.adrian_scris.lines().count(), 2);
+}
+
+// ---------------------------------------------------------------- 0.3.0 (C-220): forma ferestrei din OS, CK2, CK3, RH, C
+
+#[test]
+fn t23_ck2_aceeasi_intrebare_prima_scoasa_a_doua_lasata() {
+    // Cazul spus de OS (`RASPUNS-A.md`): fișierul îndreptat al ferestrei are doar perechea lăsată (a doua).
+    let orig = "Întrebare: Cât e ceasul?\nRăspuns: E ora mare.\nÎntrebare: Cât e ceasul?\nRăspuns: E ora zece.\n";
+    let ind = "Întrebare: Cât e ceasul?\nRăspuns: E ora zece.\n";
+    let i = ruleaza(orig, ind);
+    assert_eq!(feluri(&i.rezultat), vec![Fel::Scoasa, Fel::Lasata]);
+    assert_eq!(i.rezultat.soarta[1].nr_indreptat, Some(1));
+    assert_eq!(i.adrian_scris.lines().count(), 0); // în 0.2.0: 1 rând, răspunsul lui Kronos cu eticheta lui Adrian
+    assert_eq!(i.kronos_primit.lines().count(), 1);
+    // fără răspuns egal, rămâne „prima cu prima”
+    let ind2 = "Întrebare: Cât e ceasul?\nRăspuns: Nu știu încă.\n";
+    let i2 = ruleaza(orig, ind2);
+    assert_eq!(feluri(&i2.rezultat), vec![Fel::Indreptata, Fel::Scoasa]);
+}
+
+#[test]
+fn t24_ck3_indreptat_cu_raspunsul_altei_perechi() {
+    let orig = "Întrebare: Unu?\nRăspuns: Alfa.\nÎntrebare: Doi?\nRăspuns: Beta.\n";
+    let ind = "Întrebare: Unu?\nRăspuns: Beta.\nÎntrebare: Doi?\nRăspuns: Beta.\n";
+    let i = ruleaza(orig, ind);
+    assert_eq!(feluri(&i.rezultat), vec![Fel::Indreptata, Fel::Lasata]); // felul și rata nu se schimbă
+    assert_eq!(i.rezultat.numere.rata_la_mie(), Some(500));
+    assert_eq!(i.rezultat.paza_etichetei, vec![1]);
+    assert_eq!(i.adrian_scris.lines().count(), 0);
+    assert_eq!(i.kronos_primit.lines().count(), 2);
+    assert!(i.kronos_primit.contains("\"fel\":\"indreptat_raspuns_din_chat\""));
+    assert!(i.kronos_primit.lines().all(|l| l.contains(ETICHETA_KRONOS)));
+}
+
+#[test]
+fn t25_rh_scoate_ca_raspuns_gol_si_nehotarate() {
+    let orig = "Întrebare: A?\nRăspuns: Unu.\nÎntrebare: B?\nRăspuns: Doi.\nÎntrebare: C?\nRăspuns: Trei.\nÎntrebare: D?\nRăspuns: Patru.\n";
+    // A lăsată, B „scoate” (răspuns gol), C neatinsă (lipsă), D îndreptată
+    let ind = "Întrebare: A?\nRăspuns: Unu.\nÎntrebare: B?\nRăspuns:\nÎntrebare: D?\nRăspuns: Patru mere.\n";
+    let i = ruleaza(orig, ind);
+    let n = &i.rezultat.numere;
+    assert_eq!((n.lasate, n.indreptate, n.scoase, n.scoase_raspuns_gol), (1, 1, 2, 1));
+    assert_eq!(n.rata_la_mie(), Some(750));
+    assert_eq!(n.rata_hotarate_la_mie(), Some(666));
+    assert!(i.numaratori_json.contains("\"lipsa_din_indreptat\": 1,"));
+    assert!(i.numaratori_json.contains("\"rata_pe_hotarate\": {\"greseli\": 2, \"din\": 3, \"la_mie\": 666},"));
+    assert_eq!(ruleaza("", "").rezultat.numere.rata_hotarate_la_mie(), None);
+}
+
+/// Proba de mână în forma ferestrei (titlul, linia goală dintre discuții, răspuns pe două rânduri; fișierul îndreptat
+/// doar cu perechile hotărâte). Aceleași fișiere ca în `retete/chat-kronos/RETETA.md` §6.
+const FEREASTRA_ORIGINAL: &str = "Discuții cu Kronos · 2027-01-02 · de la 10:15 · model model_513_pas_193803_1a2b3c4d · originalul, scris de fereastra\n\
+Întrebare: Ce culoare are cerul ziua?\nRăspuns: Cerul este verde și se învârte încet.\n\
+Întrebare: Câte picioare are un câine?\nRăspuns: Un câine are trei picioare și o coadă.\n\
+\n\
+Întrebare: Cum se numește capitala României?\nRăspuns: Capitala este Bucureștiul,\nun oraș mare de pe Dâmbovița.\n\
+Întrebare: Câte picioare are un câine?\nRăspuns: Are patru picioare.\n\
+Întrebare: Ce faci azi?\nRăspuns: Azi fac azi fac azi fac.\n";
+const FEREASTRA_INDREPTAT: &str = "Discuții cu Kronos · 2027-01-02 · de la 10:15 · model model_513_pas_193803_1a2b3c4d · indreptat de Adrian\n\
+Întrebare: Ce culoare are cerul ziua?\nRăspuns: Ziua, cerul senin este albastru.\n\
+Întrebare: Cum se numește capitala României?\nRăspuns: Capitala este Bucureștiul,\nun oraș mare de pe Dâmbovița.\n\
+Întrebare: Câte picioare are un câine?\nRăspuns: Are patru picioare.\n";
+
+#[test]
+fn t26_proba_de_mana_in_forma_ferestrei() {
+    let i = ruleaza(FEREASTRA_ORIGINAL, FEREASTRA_INDREPTAT);
+    let r = &i.rezultat;
+    let n = &r.numere;
+    assert_eq!(feluri(r), vec![Fel::Indreptata, Fel::Scoasa, Fel::Lasata, Fel::Lasata, Fel::Scoasa]);
+    assert_eq!((n.lasate, n.indreptate, n.scoase, n.scoase_raspuns_gol, n.adaugate), (2, 1, 2, 0, 0));
+    assert_eq!((n.rata_la_mie(), n.rata_hotarate_la_mie(), n.mutate, n.paza_etichetei), (Some(600), Some(333), 0, 0));
+    assert_eq!((n.cuvinte_vechi, n.cuvinte_noi, n.cuvinte_pastrate), (7, 5, 1));
+    assert!(i.numaratori_json.contains(
+        "\"cuvinte_raft\": {\"intrebari\": 15, \"raspunsuri_adrian_scris\": 5, \"raspunsuri_kronos_primit\": 12, \
+\"kronos_pastrate_in_indreptate\": 1, \"ale_lui_adrian\": 19, \"ale_lui_kronos_neschimbate\": 13},"
+    ));
+    assert_eq!((i.kronos_primit.lines().count(), i.adrian_scris.lines().count()), (2, 1));
+    // titlul ferestrei: un rând în afara perechilor, în fiecare fișier
+    assert!(i.raport.contains("De văzut în discuția scoasă din chat: 1 rânduri în afara perechilor"));
+    // raportul nu are niciun cuvânt din discuție
+    for w in ["Bucureștiul", "albastru", "câine", "Kronos ·", "1a2b3c4d"] {
+        assert!(!i.raport.contains(w) && !i.numaratori_json.contains(w), "{}", w);
+    }
 }

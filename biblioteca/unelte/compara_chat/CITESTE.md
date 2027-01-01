@@ -1,5 +1,12 @@
 # compara_chat — numără greșelile lui Kronos din discuțiile îndreptate de Adrian
 
+**0.3.0 (sesiunea `biblioteca`, 1 ian 2027, C-220 D): forma ferestrei din OS.** Fișierul îndreptat al ferestrei are doar
+perechile hotărâte. Reguli noi, scrise în `FORMA.md` înainte de cod: **CK2** (aceeași întrebare de mai multe ori: întâi
+perechea cu același răspuns), **CK3** (paza etichetei: un rând cu răspunsul întocmai ca unul al lui Kronos din discuție merge
+mereu la `kronos-primit.jsonl`), **RH** (`rata_pe_hotarate`, `lipsa_din_indreptat`) și **C** (`cuvinte_raft`: ale lui Adrian,
+ale lui Kronos neschimbate). Felurile și `rata_greselilor` rămân cele din 0.1.0. 26 de teste (`t23`–`t26` noi; `t22`
+schimbat la CK3: în 0.2.0 trei răspunsuri ale lui Kronos sub întrebări noi ieșeau „scrise de Adrian”).
+
 **Copia bibliotecii, 0.2.0 (sesiunea `biblioteca`, 28 dec 2026, ~19:45).** Luată în primire din
 `echipa-25/e25-chat-unelte/compara_chat` (0.1.0; 20 de teste trecute aici, din nou) și mutată aici, la cererea predării.
 Singura schimbare: regula **CK1** (în `FORMA.md`, la sfârșit) — o pereche adăugată de Adrian care poartă **întocmai
@@ -50,7 +57,7 @@ Sunt în `FORMA.md` (scrise înainte de cod): normalizarea N, potrivirea întocm
 adăugată / mutată, cum se numără cuvintele schimbate (cel mai lung șir comun de cuvinte).
 
 ## Testele
-`cargo test` — 22 de teste (20 din 0.1.0 + `t21`, `t22` pentru CK1), toate pe texte inventate: pereche mutată (una și două), întrebare ușor schimbată,
+`cargo test` — 26 de teste (20 din 0.1.0 + `t21`, `t22` pentru CK1 + `t23`–`t26` pentru 0.3.0), toate pe texte inventate: pereche mutată (una și două), întrebare ușor schimbată,
 întrebare schimbată mult, răspuns gol (patru feluri), diacritice cu sedilă, fișier fără nicio schimbare, fișier gol
 (trei feluri), spații / BOM / rânduri de Windows, aceeași întrebare de două ori, cuvinte schimbate numărate de mână,
 etichetele și cele două JSONL, raportul fără text, titlu și răspuns pe mai multe rânduri, ghilimele în JSONL,
@@ -65,6 +72,7 @@ din standard.
 - Un răspuns îndreptat doar la ş → ș sau la spații se numără „lăsat”.
 - Literele scrise ca literă + semn lipit (alt fel de codare a diacriticelor) nu sunt aduse la aceeași formă;
   sfârșiturile de rând vechi de Mac (doar CR) nu sunt primite.
-- Forma fișierului scos de OS încă nu există; cititorul urmează `biblioteca/FORMAT-TEXT-ADRIAN.md` (felul „Dialog”).
-  Dacă OS-ul scrie altfel, se schimbă doar funcția `citeste`, nu regulile.
+- Forma fișierului scris de fereastra OS (P6-735, `integrare/cyber-universe/C-220/RASPUNS-A.md`) se citește fără nicio schimbare
+  la `citeste`: titlul e un „rând în afara perechilor”. Numele fișierelor și titlurile le verifică rețeta (`verifica.sh`).
+- `fel` în `.jsonl` poate fi și `indreptat_raspuns_din_chat` (CK3), tot în `kronos-primit.jsonl`.
 - Biblioteca folosește `no_std + alloc`; programul (`src/bin`) folosește `std` doar pentru fișiere. Fără dependențe.

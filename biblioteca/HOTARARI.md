@@ -362,3 +362,8 @@ centrului:** dacă centrul spune altfel, se întorc (fiecare e scrisă ca să se
 | 01:37 / 01:41 (Î89) | Adrian: Biblia 1914 **doar pasaje alese**, raft separat „religie”; pasajele **traduse în româna de azi de centru** (excepție a lui Adrian, știind că e de la regula lui; eticheta „traduse … de un AI”, originalul alături); unealta cu tabel de vorbe **nu se mai scrie** | nimic de scris acum: Laboratorul a scos pasajele (M-100); rețeta raftului o scriu după proba lui Adrian, cu cele două rafturi despărțite (original / tradus) |
 | 02:46 (1) | centrul: M-99 oprit la V1 — **biblioteca spune pe ce fișier se numără**, fără să aștepte centrul | rețeta **v0.1**: `articole_plin_v7.jsonl` `9e32259c…` (§2, §2b); `CATALOG` 3.1: manifestul vechi descrie un fișier care nu mai e pe disc |
 | 02:46 (2) | Biblia: 364 / 364 capitole, 8.548 versete, 147.085 cuvinte (Laborator); urmează traducerea centrului | — (Susana, Vil și balaurul, Cântarea celor trei tineri: le hotărăște centrul cu Adrian) |
+
+## 2027-01-01 02:10 — C-220 (Adrian 02:04–02:08, prin centru): chatul cu Kronos ca sursă de text (trecute de tura a șaizeci și patra, 1 ian 2027, ~05:20)
+| Când | Ce s-a hotărât | Ce am făcut |
+|---|---|---|
+| 02:10 (D) | biblioteca ia în primire `compara_chat`, scrie fișa și rețeta `chat-kronos`, eticheta „discuții ale lui Adrian cu Kronos, alese și îndreptate de Adrian”, proba pe un fișier mic făcut de mână; **numără, nu alege** | `compara_chat` **0.3.0** (CK2, CK3, RH, C; 26 de teste), rețeta **v0.3** + `verifica.sh` (forma ferestrei OS, P6-735), fișa adusă la zi, proba de mână (rețeta §6); cererea „scoate = răspuns gol” către OS prin centru |

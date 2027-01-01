@@ -14,7 +14,7 @@ use alloc::string::String;
 use alloc::vec::Vec;
 use core::fmt::Write as _;
 
-pub const VERSIUNE: &str = "compara_chat 0.2.0";
+pub const VERSIUNE: &str = "compara_chat 0.3.0";
 /// Eticheta perechilor lăsate (fișierul `kronos-primit.jsonl`).
 pub const ETICHETA_KRONOS: &str = "răspuns al lui Kronos, primit de Adrian";
 /// Eticheta perechilor îndreptate și adăugate (fișierul `adrian-scris.jsonl`).
@@ -334,6 +334,9 @@ pub struct Numere {
     /// CK1 (0.2.0, biblioteca): dintre cele adăugate, câte au răspunsul egal (după N) cu răspunsul unei perechi
     /// scoase din original — răspunsul e al lui Kronos, doar întrebarea a fost schimbată mult.
     pub adaugate_cu_raspuns_din_chat: usize,
+    /// CK3 (0.3.0): rânduri care ar fi mers în `adrian-scris.jsonl` dar au răspunsul egal (după N) cu răspunsul nevid al
+    /// unei perechi din original (în afara celor de la CK1) — merg în `kronos-primit.jsonl`.
+    pub paza_etichetei: usize,
     pub mutate: usize,
     pub intrebari_usor_schimbate: usize,
     pub cuvinte_vechi: usize,
@@ -349,6 +352,18 @@ impl Numere {
     /// Numitorul ratei: lăsate + îndreptate + scoase.
     pub fn din(&self) -> usize {
         self.lasate + self.indreptate + self.scoase
+    }
+    /// RH (0.3.0): numitorul ratei pe cele hotărâte: lăsate + îndreptate + scoase prin răspuns gol.
+    pub fn din_hotarate(&self) -> usize {
+        self.lasate + self.indreptate + self.scoase_raspuns_gol
+    }
+    /// RH la mie, rotunjită în jos; `None` dacă nu e nicio pereche hotărâtă.
+    pub fn rata_hotarate_la_mie(&self) -> Option<usize> {
+        if self.din_hotarate() == 0 {
+            None
+        } else {
+            Some((self.indreptate + self.scoase_raspuns_gol) * 1000 / self.din_hotarate())
+        }
     }
     /// Rata la mie, rotunjită în jos; `None` fără nicio pereche în original.
     pub fn rata_la_mie(&self) -> Option<usize> {
@@ -370,6 +385,8 @@ pub struct Rezultat {
     pub adaugate_fara_raspuns: Vec<usize>,
     /// CK1: (nr. în fișierul îndreptat, nr. perechii scoase din original al cărei răspuns îl are), în ordine.
     pub adaugate_cu_raspuns_din_chat: Vec<(usize, usize)>,
+    /// CK3: numerele (din fișierul îndreptat) ale rândurilor mutate la `kronos-primit.jsonl` de paza etichetei.
+    pub paza_etichetei: Vec<usize>,
     pub numere: Numere,
 }
 
@@ -404,7 +421,25 @@ pub fn compara(a: &Citit, b: &Citit) -> Rezultat {
     for (j, p) in b.perechi.iter().enumerate() {
         dupa_intrebare.entry(p.intrebare.as_str()).or_default().push_back(j);
     }
+    // CK2 (0.3.0): întâi perechile cu aceeași întrebare și același răspuns (nevid), în ordinea din fișiere.
     for (i, p) in a.perechi.iter().enumerate() {
+        if p.raspuns.is_empty() {
+            continue;
+        }
+        if let Some(coada) = dupa_intrebare.get_mut(p.intrebare.as_str()) {
+            if let Some(k) = coada.iter().position(|&j| b.perechi[j].raspuns == p.raspuns) {
+                if let Some(j) = coada.remove(k) {
+                    al_lui_a[i] = Some(j);
+                    luat_b[j] = true;
+                }
+            }
+        }
+    }
+    // Apoi restul, prima cu prima.
+    for (i, p) in a.perechi.iter().enumerate() {
+        if al_lui_a[i].is_some() {
+            continue;
+        }
         if let Some(coada) = dupa_intrebare.get_mut(p.intrebare.as_str()) {
             if let Some(j) = coada.pop_front() {
                 al_lui_a[i] = Some(j);
@@ -517,6 +552,34 @@ pub fn compara(a: &Citit, b: &Citit) -> Rezultat {
         }
     }
     r.numere.adaugate_cu_raspuns_din_chat = r.adaugate_cu_raspuns_din_chat.len();
+
+    // CK3 (0.3.0): paza etichetei. Un rând care ar merge la `adrian-scris.jsonl` (îndreptat sau adăugat, în afara CK1)
+    // și are răspunsul egal (după N) cu răspunsul nevid al oricărei perechi din original poartă text scris de Kronos.
+    let mut din_original: BTreeMap<&str, ()> = BTreeMap::new();
+    for p in &a.perechi {
+        if !p.raspuns.is_empty() {
+            din_original.insert(p.raspuns.as_str(), ());
+        }
+    }
+    let mut paza: Vec<usize> = Vec::new();
+    for s in &r.soarta {
+        if s.fel == Fel::Indreptata {
+            if let Some(j) = s.nr_indreptat {
+                if din_original.contains_key(b.perechi[j - 1].raspuns.as_str()) {
+                    paza.push(j);
+                }
+            }
+        }
+    }
+    for &j in &r.adaugate {
+        let ck1 = r.adaugate_cu_raspuns_din_chat.iter().any(|x| x.0 == j);
+        if !ck1 && din_original.contains_key(b.perechi[j - 1].raspuns.as_str()) {
+            paza.push(j);
+        }
+    }
+    paza.sort();
+    r.numere.paza_etichetei = paza.len();
+    r.paza_etichetei = paza;
     r
 }
 
@@ -614,27 +677,50 @@ pub fn ruleaza(original: &str, indreptat: &str) -> Iesire {
     let mut kronos = String::new();
     let mut adrian = String::new();
     let (mut randuri_k, mut randuri_a) = (0usize, 0usize);
+    // C (0.3.0): cuvintele raftului, pe rândurile scrise.
+    let (mut c_intrebari, mut c_adrian, mut c_kronos, mut c_pastrate) = (0usize, 0usize, 0usize, 0usize);
     for (j, p) in b.perechi.iter().enumerate() {
+        let pazit = r.paza_etichetei.contains(&(j + 1));
+        let (ci, cr) = (cuvinte(&p.intrebare).len(), cuvinte(&p.raspuns).len());
         match de_unde[j] {
             Some(s) if s.fel == Fel::Lasata => {
                 rand_jsonl(&mut kronos, ETICHETA_KRONOS, "lasat", Some(s.nr_original), j + 1, p);
                 randuri_k += 1;
+                c_intrebari += ci;
+                c_kronos += cr;
+            }
+            Some(s) if s.fel == Fel::Indreptata && pazit => {
+                rand_jsonl(&mut kronos, ETICHETA_KRONOS, "indreptat_raspuns_din_chat", Some(s.nr_original), j + 1, p);
+                randuri_k += 1;
+                c_intrebari += ci;
+                c_kronos += cr;
             }
             Some(s) if s.fel == Fel::Indreptata => {
                 rand_jsonl(&mut adrian, ETICHETA_ADRIAN, "indreptat", Some(s.nr_original), j + 1, p);
                 randuri_a += 1;
+                c_intrebari += ci;
+                c_adrian += cr;
+                c_pastrate += s.cuvinte_pastrate;
             }
             Some(_) => {}
             None => {
                 if !p.raspuns.is_empty() {
+                    c_intrebari += ci;
                     match r.adaugate_cu_raspuns_din_chat.iter().find(|x| x.0 == j + 1) {
                         Some(&(_, i)) => {
                             rand_jsonl(&mut kronos, ETICHETA_KRONOS, "adaugat_raspuns_din_chat", Some(i), j + 1, p);
                             randuri_k += 1;
+                            c_kronos += cr;
+                        }
+                        None if pazit => {
+                            rand_jsonl(&mut kronos, ETICHETA_KRONOS, "adaugat_raspuns_din_chat", None, j + 1, p);
+                            randuri_k += 1;
+                            c_kronos += cr;
                         }
                         None => {
                             rand_jsonl(&mut adrian, ETICHETA_ADRIAN, "adaugat", None, j + 1, p);
                             randuri_a += 1;
+                            c_adrian += cr;
                         }
                     }
                 }
@@ -650,8 +736,8 @@ pub fn ruleaza(original: &str, indreptat: &str) -> Iesire {
     json_fisier(&mut j, "indreptat", indreptat, &b);
     let _ = write!(
         j,
-        "  \"lasate\": {},\n  \"indreptate\": {},\n  \"scoase\": {},\n  \"scoase_din_care_raspuns_gol\": {},\n  \"adaugate\": {},\n  \"adaugate_fara_raspuns\": {},\n  \"adaugate_cu_raspuns_din_chat\": {},\n  \"mutate\": {},\n  \"intrebari_usor_schimbate\": {},\n",
-        n.lasate, n.indreptate, n.scoase, n.scoase_raspuns_gol, n.adaugate, n.adaugate_fara_raspuns, n.adaugate_cu_raspuns_din_chat, n.mutate, n.intrebari_usor_schimbate
+        "  \"lasate\": {},\n  \"indreptate\": {},\n  \"scoase\": {},\n  \"scoase_din_care_raspuns_gol\": {},\n  \"adaugate\": {},\n  \"adaugate_fara_raspuns\": {},\n  \"adaugate_cu_raspuns_din_chat\": {},\n  \"paza_etichetei\": {},\n  \"mutate\": {},\n  \"intrebari_usor_schimbate\": {},\n  \"lipsa_din_indreptat\": {},\n",
+        n.lasate, n.indreptate, n.scoase, n.scoase_raspuns_gol, n.adaugate, n.adaugate_fara_raspuns, n.adaugate_cu_raspuns_din_chat, n.paza_etichetei, n.mutate, n.intrebari_usor_schimbate, n.scoase - n.scoase_raspuns_gol
     );
     let _ = write!(j, "  \"rata_greselilor\": {{\"greseli\": {}, \"din\": {}, \"la_mie\": ", n.greseli(), n.din());
     match n.rata_la_mie() {
@@ -661,6 +747,29 @@ pub fn ruleaza(original: &str, indreptat: &str) -> Iesire {
         None => j.push_str("null"),
     }
     j.push_str("},\n");
+    let _ = write!(
+        j,
+        "  \"rata_pe_hotarate\": {{\"greseli\": {}, \"din\": {}, \"la_mie\": ",
+        n.indreptate + n.scoase_raspuns_gol,
+        n.din_hotarate()
+    );
+    match n.rata_hotarate_la_mie() {
+        Some(x) => {
+            let _ = write!(j, "{}", x);
+        }
+        None => j.push_str("null"),
+    }
+    j.push_str("},\n");
+    let _ = write!(
+        j,
+        "  \"cuvinte_raft\": {{\"intrebari\": {}, \"raspunsuri_adrian_scris\": {}, \"raspunsuri_kronos_primit\": {}, \"kronos_pastrate_in_indreptate\": {}, \"ale_lui_adrian\": {}, \"ale_lui_kronos_neschimbate\": {}}},\n",
+        c_intrebari,
+        c_adrian,
+        c_kronos,
+        c_pastrate,
+        c_intrebari + c_adrian - c_pastrate,
+        c_kronos + c_pastrate
+    );
     let _ = write!(
         j,
         "  \"cuvinte_raspunsuri_indreptate\": {{\"vechi\": {}, \"noi\": {}, \"pastrate\": {}, \"scoase\": {}, \"adaugate\": {}}},\n",
@@ -696,6 +805,7 @@ pub fn ruleaza(original: &str, indreptat: &str) -> Iesire {
     let _ = write!(j, "  \"adaugate_fara_raspuns_nr_indreptat\": [{}],\n", lista(&r.adaugate_fara_raspuns));
     let ck1: Vec<usize> = r.adaugate_cu_raspuns_din_chat.iter().map(|x| x.0).collect();
     let _ = write!(j, "  \"adaugate_cu_raspuns_din_chat_nr_indreptat\": [{}],\n", lista(&ck1));
+    let _ = write!(j, "  \"paza_etichetei_nr_indreptat\": [{}],\n", lista(&r.paza_etichetei));
     let _ = write!(
         j,
         "  \"iesiri\": {{\n    \"kronos-primit.jsonl\": {{\"sha256\": \"{}\", \"randuri\": {}}},\n    \"adrian-scris.jsonl\": {{\"sha256\": \"{}\", \"randuri\": {}}}\n  }}\n}}\n",
@@ -730,6 +840,25 @@ pub fn ruleaza(original: &str, indreptat: &str) -> Iesire {
         }
         None => t.push_str("                = nu se poate socoti: discuția scoasă din chat nu are nicio pereche\n"),
     }
+    t.push_str("Rata pe cele hotărâte = (îndreptate + scoase prin răspuns gol) / (lăsate + îndreptate + scoase prin răspuns gol)\n");
+    match n.rata_hotarate_la_mie() {
+        Some(x) => {
+            let _ = write!(
+                t,
+                "                = {} / {} = {} la mie (cam {} la sută)\n",
+                n.indreptate + n.scoase_raspuns_gol,
+                n.din_hotarate(),
+                x,
+                x / 10
+            );
+        }
+        None => t.push_str("                = nu se poate socoti: nicio pereche hotărâtă\n"),
+    }
+    let _ = write!(
+        t,
+        "Perechi care lipsesc din fișierul tău (nehotărâte sau scoase fără urmă): {}\n",
+        n.scoase - n.scoase_raspuns_gol
+    );
     let _ = write!(
         t,
         "\nCuvinte în răspunsurile îndreptate: {} vechi, {} noi; {} păstrate, {} scoase, {} adăugate.\n",
@@ -738,6 +867,12 @@ pub fn ruleaza(original: &str, indreptat: &str) -> Iesire {
         n.cuvinte_pastrate,
         n.cuvinte_vechi - n.cuvinte_pastrate,
         n.cuvinte_noi - n.cuvinte_pastrate
+    );
+    let _ = write!(
+        t,
+        "Cuvinte pe raft: {} ale tale (întrebări și răspunsuri scrise de tine), {} ale lui Kronos rămase neschimbate.\n",
+        c_intrebari + c_adrian - c_pastrate,
+        c_kronos + c_pastrate
     );
     t.push_str("\nPereche cu pereche (numărul = a câta pereche din discuția scoasă din chat):\n");
     if r.soarta.is_empty() {
@@ -781,6 +916,13 @@ pub fn ruleaza(original: &str, indreptat: &str) -> Iesire {
         }
         t.push('\n');
     }
+    if !r.paza_etichetei.is_empty() {
+        let _ = write!(
+            t,
+            "\nRânduri cu răspunsul întocmai ca unul al lui Kronos din discuție (merg la kronos-primit.jsonl, cu eticheta lui Kronos; numărul din fișierul tău): {}\n",
+            lista(&r.paza_etichetei)
+        );
+    }
     if !r.adaugate_fara_raspuns.is_empty() {
         let _ = write!(
             t,
@@ -797,7 +939,7 @@ pub fn ruleaza(original: &str, indreptat: &str) -> Iesire {
             );
         }
     }
-    t.push_str("\nCe intră în bibliotecă: perechile lăsate (și cele adăugate cu răspunsul lui Kronos) → kronos-primit.jsonl (");
+    t.push_str("\nCe intră în bibliotecă: perechile lăsate (și celelalte cu răspunsul lui Kronos) → kronos-primit.jsonl (");
     let _ = write!(t, "{} rânduri, „{}”);\n", randuri_k, ETICHETA_KRONOS);
     let _ = write!(t, "perechile îndreptate și celelalte adăugate → adrian-scris.jsonl ({} rânduri, „{}”).\n", randuri_a, ETICHETA_ADRIAN);
     t.push_str("Programul doar compară și numără: nu alege și nu judecă textul.\n");
