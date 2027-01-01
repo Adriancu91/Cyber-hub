@@ -1064,7 +1064,9 @@ fn plain_desc(vm: &Vm, o: ObjId) -> Option<Desc> {
     for (k, p) in obj.props.pairs() {
         let PropKey::Str(k) = k else { return None };
         let Slot::Data(v) = &p.slot else { return None };
-        match desc_key(k.units())? {
+        // The machine's own copies first, by address (part 355); then by the letters.
+        let at = vm.keys.desc.iter().position(|d| matches!(d, PropKey::Str(d) if d.ptr_eq(k)));
+        match at.or_else(|| desc_key(k.units()))? {
             0 => d.enumerable = Some(vm.to_boolean(v)),
             1 => d.configurable = Some(vm.to_boolean(v)),
             2 => d.value = Some(v.clone()),
