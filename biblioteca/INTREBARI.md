@@ -1289,4 +1289,28 @@ licența (0 / 51 azi). Le împart după cine dă licența, ca la Î94 / Î95:
    articolele cu partea românească ≥ 0,15 (regulă scrisă, ca la §10); pierdem ~60–70 % din text (engleză, franceză), adică mai
    mult de jumătate — de aceea întreb (punctul 6).
 Doar de știut: *One Health & Risk Management* (CC BY limpede, dar 9 / 13 în engleză) și *Metacritic* (engleză) — de ținut minte la
-raftul englezesc; *Amfiteatru Economic* (714 articole, DOAJ) — site căzut azi, DE RECITIT.
+raftul englezesc; *Amfiteatru Economic* (714 articole, DOAJ) — site căzut azi, DE RECITIT (recitită 1 ian 08:35 → Î97).
+
+## Î97 (aprobare, punctele 1, 6 și 8) — *Amfiteatru Economic* (ASE București), cea mai mare revistă românească citită (catalog 9.21)
+Fișa: `rafturi/reviste-ro.md` §12 (citit 1 ian 2027, 08:35–09:10). Revista scrie pe site CC BY 4.0 „pentru versiunile PDF ale
+articolelor publicate, în limba română și în limba engleză”, iar **autorii își păstrează drepturile** — deci licența e pusă de
+revistă, ca la *Dialogica* (Î94); în PDF nu scrie (0 / 8). PDF pe articol doar 2005–2022 (61 de numere, ~1.350 de articole,
+SOCOTIT). Două lucruri noi față de celelalte reviste:
+- **Revista e bilingvă prin regulă:** autorii români își scriu articolul în română **și** în engleză; echipele cu un coautor
+  străin tot în amândouă (3 / 8 la probă: Franța, Franța, Ungaria); autorii doar străini dau numai engleză, iar în dosarul
+  românesc stă **o pagină de rezumat tradusă, fără traducător scris** (1 / 8).
+- Nu putem ști, la niciun articol, care limbă e cea dintâi și dacă varianta română a fost făcută de mână sau cu un program de
+  traducere (nimic nu o spune în PDF). La echipele doar din România presupunerea cinstită e că româna e scrisă de ei.
+1. Licența — variante: (a) odată cu răspunsul la Î91 / Î94 (aceeași regulă ca *Dialogica*: licența pusă de revistă, autorii
+   păstrează drepturile); (b) acum, 2005–2022; (c) deoparte. **Recomand (a)**; dacă Î94 iese „da” pentru *Dialogica*, aici la fel.
+2. Ce intră (regulă scrisă, pe afilierea din capul PDF-ului) — variante: (a) **doar articolele cu toți autorii din România** și
+   textul întreg (≥ 3 pagini): ~3 mil. de cuvinte (SOCOTIT, ±50 %); (b) și echipele mixte: ~5 mil.; (c) fără regulă. **Recomand
+   (a)**: la echipele mixte varianta română poate fi traducerea unui text gândit în altă limbă (punctul 8). Rezumatele de o pagină
+   ale autorilor străini ies oricum, după „e25-p 3” (traducere fără traducător scris → afară). Cu (a) pierdem ~40 % din articole —
+   sub jumătate, dar o spun (punctul 6).
+3. Forma, pentru rețetă (de știut, nu de hotărât): PDF-urile se cer prin formularul paginii numărului (fără adresă directă),
+   site-ul e încet (~10–20 s pe pagină) — pentru Laborator, câte unul, la 3 s; la 2005 (văzut pe 1 / 1; 2009 nu mai are) coloanele RO / EN stau alăturate în
+   aceeași pagină: rețeta ia doar coloana română sau scoate anul, după proba de 30; e-mailurile (1–4 pe articol) scoase prin
+   program; numele și afilierea autorilor doar în manifest (CC BY le cere); antetele („Vol … • Nr. …”, „AE”) scoase prin regulă;
+   „ã” → „ă” și sedila → virgula prin program (codare).
+

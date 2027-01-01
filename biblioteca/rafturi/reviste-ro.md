@@ -238,7 +238,7 @@ legătură; la textele franceze lista românească urcă singură la ~0,05, din 
 | ***Romanian Journal of Applied Psychology*** (RJAP; Timișoara) | `reference-global.com`: `Crawl-delay: 5`, paginile revistei lăsate | pe `reference-global.com` (doar volumele 26–28, **2024–2026**): CC BY 4.0, autorii păstrează drepturile; arhiva veche (`rjap.psihologietm.ro`, 2009–2023): **nicio licență pe pagini**, iar în PDF „Copyright 2011 @ West University of Timisoara Publishing” | 0 / 2 | 2011 română, 2022 engleză (2 PDF-uri; al treilea, 2016, fără legătură bună) | — | ≤ 2022 fără licență CC → `NU-SE-POATE.md` |
 | ***Economica*** (`ase.md/revista-economica/`, ASEM Chișinău) | `/wp-admin/` | pagina revistei: „Open Access Policy: 2012 Creative Commons Attribution License”; dar „Publishing Policy” (PDF-ul revistei): „use of the texts … is possible only with the consent of the author” și, la sfârșit, legătura la **CC BY-NC 4.0**; politica instituției: „not be used to gain profit” | — | — | DOAJ: 249 de articole | licență amestecată (BY / BY-NC / „doar cu acordul autorului”) → `NU-SE-POATE.md` |
 | ***Journal of Social Sciences*** (`jss.utm.md`, UTM) | **nu se poate citi**: „Just a moment…” (403), de două ori (00:35, 00:56) | necitită | — | — | DOAJ: 164 | ca *Agricultural Science* (același paznic) → `NU-SE-POATE.md` |
-| ***Amfiteatru Economic*** (`amfiteatrueconomic.ro`, ASE București) | citit la 00:35: oprește doar căi de administrare | **necitită**: paginile nu mai răspund (3 încercări, până la 60 s; `http` dă 503) | — | — | DOAJ: 714 articole ≤ 2021 | **DE RECITIT** (site căzut azi, nu refuz) |
+| ***Amfiteatru Economic*** (`amfiteatrueconomic.ro`, ASE București) | citit la 00:35: oprește doar căi de administrare | **necitită**: paginile nu mai răspund (3 încercări, până la 60 s; `http` dă 503) | — | — | DOAJ: 714 articole ≤ 2021 | **DE RECITIT** (site căzut azi, nu refuz) → **recitit 1 ian 08:35, §12** |
 | ***Revista Națională de Drept***, ***Moldoscopie***, ***Supremația Dreptului*** (`revistestiintifice.md`, USM) | **nu se poate citi**: gazda nu răspunde (a treia zi: 28 dec, 31 dec, 1 ian; ieșirea spre internet spune „connect_unreachable”) | necitită (DOAJ: CC BY, autorul păstrează drepturile; limbi RO, EN, RU, FR) | — | — | DOAJ: 103 + ? + 29 | → `NU-SE-POATE.md` („nu se pot aduna, deocamdată”); arhivele lor stau și la IBN, care scrie `ai-train=no` (§10, *EcoSoEn*) |
 | ***Litua*** (`litua.ro`, Univ. Pitești) | `/wp-admin/` | **„Regret, lucrăm la site”** — a doua oară (31 dec, 1 ian) | — | — | — | → `NU-SE-POATE.md` („deocamdată”) |
 
@@ -248,3 +248,44 @@ legătură; la textele franceze lista românească urcă singură la ~0,05, din 
 → **Î96**. *One Health*, *Metacritic*, *DICE* sunt mai ales în engleză sau franceză; *Economica* (licență amestecată), *RJAP*
 (≤ 2022 fără CC), *Journal of Social Sciences* (paznic), cele trei de pe `revistestiintifice.md` (gazda căzută a treia zi) și
 *Litua* (în construcție) → `NU-SE-POATE.md`. *Amfiteatru Economic* rămâne DE RECITIT (site căzut azi).
+
+## 12. *Amfiteatru Economic* (ASE București) — recitit 1 ian 2027, 08:35–09:10 (tura a șaizeci și cincea)
+Cum am citit: ca la §11 (`curl` și un martor Python cu nume de robot cinstit, `robots.txt` întâi, 2–3 s între pagini; fișa
+DOAJ prin `doaj.org/api`). Site-ul a răspuns azi, dar încet (o pagină a depășit 60 s la prima încercare; a doua, după 10 s, a
+mers). Articolele de probă le-a ales programul (`shuf` cu sămânță fixă): 7 numere din cele 76 ≤ 2022, câte un articol din
+fiecare (fără cuprins, redacție, „vă recomandă”), plus unul din 2005 și cel din 2022/59 citit întâi = **8 PDF-uri**. Au stat
+doar în sesiune. Nimic adus în hub, nicio rețetă.
+- **`robots.txt`** (08:35): oprește doar `/TempPrimite/`, `/Administrare/`, `/bin/`, `/aspnet_client/`.
+- **Licența, citită pe site:** subsolul fiecărei pagini: „Această operă este pusă la dispoziţie sub Licenţa Creative Commons
+  Atribuire 4.0”; „Acces deschis”: autorii „păstrează drepturile de autor asupra operei lor, sub o licență de tipul” CC BY 4.0;
+  „Etica publicării” §2: revista lasă autorilor drepturile, „acordând o licență de publicare” CC BY 4.0, care „se aplică pentru
+  versiunile PDF ale articolelor publicate, în limba română și în limba engleză”. Nu scrie un an de la care. DOAJ: CC BY,
+  „author_retains”, acces deschis din **2010**, licența „Embed” (în articol) — dar **0 / 8 PDF-uri ≤ 2022 o scriu**.
+- **Forma:** 92 de numere 1999–2026, **76 ≤ 2022** (MĂSURAT în arhivă). **1999–2004: fără PDF pe articol** (2000/4, 2001/5,
+  2004/14 citite; butonul „Descarcă întreaga revistă” de la 2000/4 a întors pagina, nu un fișier) → nu se pot aduna.
+  **2005–2022: 61 de numere cu PDF pe articol**; 16–34 de articole pe număr, media 22 pe 9 numere (MĂSURAT) → **~1.350**
+  (SOCOTIT). PDF-ul nu are adresă: se cere prin formularul paginii (același „clic” ca în navigator), câte unul pe rând.
+- **Limba și cine a scris** (Ghidul autorilor: autorii români scriu articolul **în română și în engleză**, străinii doar în
+  engleză, echipele mixte în amândouă; Etica: „instrumentele GenAI” îngăduite „într-un mod limitat” la exprimare — politica de
+  azi, fără dată):
+
+| an | autorii (afilierea din PDF) | ce e în PDF-ul „Articol” | partea RO | cuvinte | licență în PDF | e-mail |
+|---|---|---|---|---|---|---|
+| 2005 | 1, ASE | articol întreg, **două coloane RO / EN alăturate** | 0,20 | 1.294 | nu | 1 |
+| 2009 | 4, București | articol întreg | 0,24 | 3.778 | nu | 4 |
+| 2010 | 2, ASE | articol întreg | 0,23 | 4.367 | nu | 1 |
+| 2012 | 2, ASE | articol întreg | 0,22 | 3.420 | nu | 1 |
+| 2017 | 4, un coautor din Franța | articol întreg | 0,26 | 5.823 | nu | 1 |
+| 2018 | 3, toți din Cehia | **doar o pagină: rezumatul în română** (traducător nescris) | 0,22 | 318 | nu | 1 |
+| 2019 | 4, un coautor din Franța | articol întreg | 0,27 | 7.421 | nu | 1 |
+| 2022 | 4, un coautor din Ungaria | articol întreg | 0,21 | 7.896 | nu | 1 |
+
+  (partea RO și cuvintele: MĂSURAT pe stratul de text; toate 8 au text, niciuna scanare.)
+- **Citit de mine, pe bucăți din 4 articole:** română de studiu economic, curată; resturi de program: antetul „Vol XII • Nr. 28 •
+  Iunie 2010” și „AE” pe fiecare pagină, note de subsol rupte în text, rânduri rupte cu cratimă (0–7 pe articol), „cã” în loc
+  de „că” (codare veche), sedila (ş, ţ) în 2005–2012 și virgula din 2017. Nicio bănuială de text de model (≤ 2022).
+- **Pe scurt:** licență CC BY 4.0 scrisă de revistă pentru PDF-urile românești și englezești, **autorii își păstrează
+  drepturile** (ca *Dialogica*, §9), niciodată în PDF; cea mai mare revistă citită: **~3 mil. de cuvinte românești 2005–2022 din
+  articolele cu autori doar din România, ~5 mil. cu echipele mixte** (SOCOTIT din 8 articole, ±50 %). Rezumatele autorilor
+  străini sunt traduceri fără traducător scris → afară după hotărârea „e25-p 3” (`HOTARARI.md`), prin regulă (PDF de 1–2 pagini
+  cu afiliere doar din străinătate). Întrebarea: **Î97**.
