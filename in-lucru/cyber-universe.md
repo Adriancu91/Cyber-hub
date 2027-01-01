@@ -1,1 +1,1 @@
-liber · terminat 2027-01-01 04:46 · următorul pas: C-216 lista nopții 2 — cele trei cifre din pachetul lui Kronos în șablon (.txt + sumă); P6-737 model-pe-stick ultimul; CI pe 3e33d25
+ocupat · început 2027-01-01 05:38 · sarcina: C-216 lista nopții 2 (rețeta lui Kronos, RETETA-N2, R83-1, RO84) · estimat gata: 07:00
