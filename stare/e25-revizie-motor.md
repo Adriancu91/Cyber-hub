@@ -1,24 +1,23 @@
 # Stare: e25-revizie-motor (Echipa 25, temporară)
-**Actualizat:** 2027-01-01 05:33 (ora României) · sesiunea 83 (cloud, fără placă; OS `cc24ac5` + Cyber-GPU `29fecfc`, doar citire; hub) · rămân până pe 5 ian 2027
+**Actualizat:** 2027-01-01 08:35 (ora României) · sesiunea 84 (cloud, fără placă; OS `cc24ac5` + Cyber-GPU `29fecfc`, doar citire; hub) · rămân până pe 5 ian 2027
 
-## Rundele 1–5 și notele centrului până la C-216 nota 19:12: gata. Sesiunea 83 (notele C-216 din 1 ian 04:05 / 04:16: rețeta și lista nopții 2):
-- **NOU: `echipa-25/e25-revizie-motor/RETETA-N2.md` + `sim-n2/` (simulare pe procesor cu bibliotecile OS-ului; `sim-n2/rezultat_n2.txt`):**
-  - §1 **SIGUR: varianta B a lui Kronos (rețeta 0, fără bucăți, „fără acc”) e REFUZATĂ pe `cc24ac5`, înainte de orice pas.**
-    - `verifica-pachet` cere rețeta 1 (`pachet_kronos/src/noapte.rs` r. 484–486). Fără `BUN`, rândul nopții nu rulează.
-    - Antetul `ferestre.bin` cu K 4 la rețeta 0: încă un refuz (`check_windows`, și la copie).
-    - `punct.ck` n-ar fi atins; s-ar pierde doar o pornire.
-  - §2 Fără cod nou trece doar **rețeta 1 cu bucăți** (varianta A a OS-ului, fără „fără acc”). De exemplu „A-scurt”, `minute_bucati` 1: simulat **BUN**.
-    - Ceasul și rata ies exact cum le-a scris Kronos. ~123.950 de pași < 126.500.
-    - `ferestre.bin` cu K 4 rămâne bun (probabil). Alegerea e a lui Kronos și a centrului.
-  - §3 La (a): pierderea pasului 1 e pe bucăți, deci se citește primul pas al rândului 2 (~2,3–2,6). RO84-2 se strânge: primul punct vine după ~1–2 min.
-  - §4 Proba de 200 de pași: codul nu o cere. Rețeta finală trebuie trecută întâi pe procesor prin `noapte::verifica`. La (a), 200 de pași văd doar bucățile.
-  - §5 Noaptea 1: N1-14 **NU** (rândul 9 tăiat), N1-15 jumătate; noaptea întreagă 11 DA, 2 NU, 1 jumătate. **R83-1 (sigur):** `model-pe-stick` ține ~61 min (scrierea pe stick) → lista scurtă de după noaptea 2 cu `ore-max 2`, nu 1.
+## Rundele 1–5 și notele centrului până la C-216 nota 06:32: gata. Sesiunea 84 (rețeta „A-scurt” a lui Kronos, 08:15, și lista nopții 2):
+- **NOU: `echipa-25/e25-revizie-motor/RETETA-A-SCURT.md` + `sim-a-scurt/` (simulare pe procesor cu bibliotecile OS-ului; `sim-a-scurt/rezultat_a_scurt.txt`):**
+  - §1 **SIGUR: rețeta S267 (`1a630e6f…1d56`) + EXACT lista lui Kronos = `BUN`** la `verifica-pachet --forma 16x768 --pasi 126500`.
+    - Copia și startul primesc comanda și ferestrele (K 4). Ceasul și rata ies cum le-a scris Kronos.
+  - Lista e completă și necesară: fără oricare dintre cele 5 schimbări (de ex. `setari_model.minute_bucati`, greșeala prinsă de OS) vine alt refuz.
+  - `ferestre.bin` `9352609e…144a` rămâne bun. Comanda bună e scrisă octet cu octet în §1.
+  - §2 Lista `cd0e7b02…251c` e bună cu rețeta aceasta (sigur, la fel ca revizia OS).
+    - ~123.760 de pași, ~2,2 % sub capacul de 126.500 (CALCUL din noaptea 1): ceasul se oprește primul.
+    - `ore-max 15`: rămân ~95 min de rezervă.
+  - §3 Fișierul adevărat al executantului (S268) încă nu e în hub. Când vine, `sim-a-scurt` (modul „gata”) îl compară câmp cu câmp cu varianta verificată și îl trece prin `verifica`, în câteva secunde.
 
-PREDARE → centru: `RETETA-N2.md` §1 (lista B, așa cum e, nu pornește: **nu o puneți pe stick**), §2 (drumurile fără cod nou), §4, §5 R83-1. „Sigur” pe lista nopții 2 dau doar după rețeta finală, trecută prin `noapte::verifica`.
-PREDARE → kronos: `RETETA-N2.md` §1–§3 (rețeta 0 nu trece de OS-ul de azi; A-scurt sau bucăți adevărate; citirea pierderii pasului 1). Alegerea e a voastră.
-PREDARE → cyber-universe: `RETETA-N2.md` §1 (lista B în `LISTA-NOAPTEA-2-CONTINUARE.md` nu trece de `verifica-pachet` pe `cc24ac5`; `verifica-rand.py` nu vede pachetul), §5 R83-1 (`ore-max 2` la lista `model-pe-stick`).
+PREDARE → centru: `RETETA-A-SCURT.md` §4 — „sigur” pe rețeta A-scurt (S267 + lista lui Kronos = BUN pe `cc24ac5`) și pe lista `cd0e7b02…251c`.
+  - Condiția: `reteta.json` adevărat iese „NICIO deosebire” față de V1 (§3), sau Kronos / OS l-au trecut deja prin `verifica` cu BUN.
+PREDARE → kronos: `RETETA-A-SCURT.md` §1 (cele 5 câmpuri, toate necesare; comanda octet cu octet), §3 (cum se verifică S268: `SHA256SUMS` = 43 de rânduri, se schimbă doar suma lui `reteta.json`).
 
 ## Ce urmează
-- Rețeta finală a lui Kronos și lista umplută (`LISTA-NOAPTEA-2-CONTINUARE.txt`): le trec prin `sim-n2` / `noapte::verifica` și dau „sigur” sau „nu”. Apoi cererile de probă noi.
+- `reteta.json` S268, când apare în `integrare/kronos/C-216/pachet_linia_noua_n2/`: îl trec prin `sim-a-scurt` (VG) și dau BUN sau refuzurile.
+- Apoi raportul nopții 2 față de pre-înregistrare și cererile de probă noi.
 
 ## Blocaje: niciunul.

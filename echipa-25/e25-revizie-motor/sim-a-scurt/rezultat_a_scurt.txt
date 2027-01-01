@@ -1,0 +1,123 @@
+intrarea: /home/claude/kronos/docs/rapoarte/2027-01-01_0547_S267_reteta.json sha256 1a630e6f698e8a26adce72b1e3322f58173c01e3763b17847e8e26c0f6181d56
+index.json: sha256 e54b86c8bc5bef24855fde5b3c2c3abe9351b377f6cfb78de84b65a7500ea84b
+
+################ V0: S267 asa cum e (reteta 0) ################
+  setari_model fata de cea facuta din argumente: la fel (chei si valori)
+  comanda_windows: python -X utf8 unelte/laborator_date.py --reteta 0 --minute 720.0 --minute-bucati 0.0 --samanta 20270101 --iesire lucru/linia_noua_16x768_n2 --straturi 16 --lot 6 --adunare 4 --rata 0.0003 --incalzire-minute 36.0 --racire-minute 180.0 --fara-r1 --martori
+  ferestre facute: 3036000 (reteta spune 3036000)
+== antrenare verifica-pachet --forma 16x768 --pasi 126500 (biblioteca, fara start): REFUZAT ==
+  REFUZ   reteta.json: rețeta 0: noaptea (--faza-bucati) cere rețeta 1, cu faza pe bucăți
+  REFUZ   ferestre.bin: K = 4, rețeta cere 1
+  bun     SHA256SUMS: 43 din 43 sume la fel, 44 fișiere în dosar (27356072 octeți)
+  bun     index.json: 482623688 simboluri (int16), 38 bucăți, sha256_tot 8a4a7d8f7c19…
+  bun     ferestre.bin: 126500 pași × 4 × 6 = 3036000 ferestre de 512 + 4, începuturile 0 … 263316918 (ultima se termină la 263317434 ≤ 482623688)
+== KronosArgs: buget 43200 s, bucati 0 s, incalzire 2160 s, racire 10800 s, varf 0.0003, k_bucata 1; check_windows Err("InvalidArgument(\"ferestre.bin: K differs from the recipe\")") ==
+  rata la ceasul       1 s: 1.3889e-7 (0.05 % din varf)
+  rata la ceasul      60 s: 8.3333e-6 (2.78 % din varf)
+  rata la ceasul      61 s: 8.4722e-6 (2.82 % din varf)
+  rata la ceasul    2160 s: 3.0000e-4 (100.00 % din varf)
+  rata la ceasul   32400 s: 3.0000e-4 (100.00 % din varf)
+  rata la ceasul   43199 s: 2.7778e-8 (0.01 % din varf)
+
+################ V1: S267 + TOATA lista A-scurt a lui Kronos ################
+  setari_model fata de cea facuta din argumente: la fel (chei si valori)
+  comanda_windows: python -X utf8 unelte/laborator_date.py --reteta 1 --minute 720.0 --minute-bucati 1.0 --samanta 20270101 --iesire lucru/linia_noua_16x768_n2 --straturi 16 --lot 6 --adunare 4 --rata 0.0003 --incalzire-minute 36.0 --racire-minute 180.0 --fara-r1 --martori
+  ferestre facute: 3036000 (reteta spune 3036000)
+== antrenare verifica-pachet --forma 16x768 --pasi 126500 (biblioteca, fara start): BUN ==
+  bun     SHA256SUMS: 43 din 43 sume la fel, 44 fișiere în dosar (27356073 octeți)
+  bun     index.json: 482623688 simboluri (int16), 38 bucăți, sha256_tot 8a4a7d8f7c19…
+  bun     ferestre.bin: 126500 pași × 4 × 6 = 3036000 ferestre de 512 + 4, începuturile 0 … 263316918 (ultima se termină la 263317434 ≤ 482623688)
+  bun     reteta.json: rețeta 1, 16 straturi × 768 (12 capete), context 512, lot 6 × adunare 4, 720 minute (bucăți 1 min, K 4); comanda = argumentele
+== KronosArgs: buget 43200 s, bucati 60 s, incalzire 2160 s, racire 10800 s, varf 0.0003, k_bucata 4; check_windows Ok(()) ==
+  rata la ceasul       1 s: 1.3889e-7 (0.05 % din varf)
+  rata la ceasul      60 s: 8.3333e-6 (2.78 % din varf)
+  rata la ceasul      61 s: 8.4722e-6 (2.82 % din varf)
+  rata la ceasul    2160 s: 3.0000e-4 (100.00 % din varf)
+  rata la ceasul   32400 s: 3.0000e-4 (100.00 % din varf)
+  rata la ceasul   43199 s: 2.7778e-8 (0.01 % din varf)
+
+################ V2: ca V1, fara setari_model.minute_bucati (prima incercare a lui Kronos) ################
+  setari_model fata de cea facuta din argumente: minute_bucati: are Some("0.0"), din argumente 1.0
+  comanda_windows: python -X utf8 unelte/laborator_date.py --reteta 1 --minute 720.0 --minute-bucati 1.0 --samanta 20270101 --iesire lucru/linia_noua_16x768_n2 --straturi 16 --lot 6 --adunare 4 --rata 0.0003 --incalzire-minute 36.0 --racire-minute 180.0 --fara-r1 --martori
+  ferestre facute: 3036000 (reteta spune 3036000)
+== antrenare verifica-pachet --forma 16x768 --pasi 126500 (biblioteca, fara start): REFUZAT ==
+  REFUZ   reteta.json: setari_model.minute_bucati = Real(0.0), din argumente iese Real(1.0)
+  bun     SHA256SUMS: 43 din 43 sume la fel, 44 fișiere în dosar (27356073 octeți)
+  bun     index.json: 482623688 simboluri (int16), 38 bucăți, sha256_tot 8a4a7d8f7c19…
+  bun     ferestre.bin: 126500 pași × 4 × 6 = 3036000 ferestre de 512 + 4, începuturile 0 … 263316918 (ultima se termină la 263317434 ≤ 482623688)
+== KronosArgs: buget 43200 s, bucati 60 s, incalzire 2160 s, racire 10800 s, varf 0.0003, k_bucata 4; check_windows Ok(()) ==
+  rata la ceasul       1 s: 1.3889e-7 (0.05 % din varf)
+  rata la ceasul      60 s: 8.3333e-6 (2.78 % din varf)
+  rata la ceasul      61 s: 8.4722e-6 (2.82 % din varf)
+  rata la ceasul    2160 s: 3.0000e-4 (100.00 % din varf)
+  rata la ceasul   32400 s: 3.0000e-4 (100.00 % din varf)
+  rata la ceasul   43199 s: 2.7778e-8 (0.01 % din varf)
+
+################ V3: ca V1, fara setari_model.k_bucata ################
+  setari_model fata de cea facuta din argumente: k_bucata: are Some("1"), din argumente 4
+  comanda_windows: python -X utf8 unelte/laborator_date.py --reteta 1 --minute 720.0 --minute-bucati 1.0 --samanta 20270101 --iesire lucru/linia_noua_16x768_n2 --straturi 16 --lot 6 --adunare 4 --rata 0.0003 --incalzire-minute 36.0 --racire-minute 180.0 --fara-r1 --martori
+  ferestre facute: 3036000 (reteta spune 3036000)
+== antrenare verifica-pachet --forma 16x768 --pasi 126500 (biblioteca, fara start): REFUZAT ==
+  REFUZ   reteta.json: setari_model.k_bucata = Int(1), din argumente iese Int(4)
+  bun     SHA256SUMS: 43 din 43 sume la fel, 44 fișiere în dosar (27356073 octeți)
+  bun     index.json: 482623688 simboluri (int16), 38 bucăți, sha256_tot 8a4a7d8f7c19…
+  bun     ferestre.bin: 126500 pași × 4 × 6 = 3036000 ferestre de 512 + 4, începuturile 0 … 263316918 (ultima se termină la 263317434 ≤ 482623688)
+== KronosArgs: buget 43200 s, bucati 60 s, incalzire 2160 s, racire 10800 s, varf 0.0003, k_bucata 4; check_windows Ok(()) ==
+  rata la ceasul       1 s: 1.3889e-7 (0.05 % din varf)
+  rata la ceasul      60 s: 8.3333e-6 (2.78 % din varf)
+  rata la ceasul      61 s: 8.4722e-6 (2.82 % din varf)
+  rata la ceasul    2160 s: 3.0000e-4 (100.00 % din varf)
+  rata la ceasul   32400 s: 3.0000e-4 (100.00 % din varf)
+  rata la ceasul   43199 s: 2.7778e-8 (0.01 % din varf)
+
+################ V4: ca V1, fara faze.bucati_secunde ################
+  setari_model fata de cea facuta din argumente: la fel (chei si valori)
+  comanda_windows: python -X utf8 unelte/laborator_date.py --reteta 1 --minute 720.0 --minute-bucati 1.0 --samanta 20270101 --iesire lucru/linia_noua_16x768_n2 --straturi 16 --lot 6 --adunare 4 --rata 0.0003 --incalzire-minute 36.0 --racire-minute 180.0 --fara-r1 --martori
+  ferestre facute: 3036000 (reteta spune 3036000)
+== antrenare verifica-pachet --forma 16x768 --pasi 126500 (biblioteca, fara start): REFUZAT ==
+  REFUZ   reteta.json: faze.bucati_secunde = 0, iar minute_bucati × 60 = 60
+  bun     SHA256SUMS: 43 din 43 sume la fel, 44 fișiere în dosar (27356072 octeți)
+  bun     index.json: 482623688 simboluri (int16), 38 bucăți, sha256_tot 8a4a7d8f7c19…
+  bun     ferestre.bin: 126500 pași × 4 × 6 = 3036000 ferestre de 512 + 4, începuturile 0 … 263316918 (ultima se termină la 263317434 ≤ 482623688)
+== KronosArgs: buget 43200 s, bucati 60 s, incalzire 2160 s, racire 10800 s, varf 0.0003, k_bucata 4; check_windows Ok(()) ==
+  rata la ceasul       1 s: 1.3889e-7 (0.05 % din varf)
+  rata la ceasul      60 s: 8.3333e-6 (2.78 % din varf)
+  rata la ceasul      61 s: 8.4722e-6 (2.82 % din varf)
+  rata la ceasul    2160 s: 3.0000e-4 (100.00 % din varf)
+  rata la ceasul   32400 s: 3.0000e-4 (100.00 % din varf)
+  rata la ceasul   43199 s: 2.7778e-8 (0.01 % din varf)
+
+################ V5: ca V1, fara faze.lungime_fereastra_bucati (ramane 513) ################
+  setari_model fata de cea facuta din argumente: la fel (chei si valori)
+  comanda_windows: python -X utf8 unelte/laborator_date.py --reteta 1 --minute 720.0 --minute-bucati 1.0 --samanta 20270101 --iesire lucru/linia_noua_16x768_n2 --straturi 16 --lot 6 --adunare 4 --rata 0.0003 --incalzire-minute 36.0 --racire-minute 180.0 --fara-r1 --martori
+  ferestre facute: 3036000 (reteta spune 3036000)
+== antrenare verifica-pachet --forma 16x768 --pasi 126500 (biblioteca, fara start): REFUZAT ==
+  REFUZ   reteta.json: faze.lungime_fereastra_bucati = Int(513), așteptam 516
+  bun     SHA256SUMS: 43 din 43 sume la fel, 44 fișiere în dosar (27356073 octeți)
+  bun     index.json: 482623688 simboluri (int16), 38 bucăți, sha256_tot 8a4a7d8f7c19…
+  bun     ferestre.bin: 126500 pași × 4 × 6 = 3036000 ferestre de 512 + 4, începuturile 0 … 263316918 (ultima se termină la 263317434 ≤ 482623688)
+== KronosArgs: buget 43200 s, bucati 60 s, incalzire 2160 s, racire 10800 s, varf 0.0003, k_bucata 4; check_windows Ok(()) ==
+  rata la ceasul       1 s: 1.3889e-7 (0.05 % din varf)
+  rata la ceasul      60 s: 8.3333e-6 (2.78 % din varf)
+  rata la ceasul      61 s: 8.4722e-6 (2.82 % din varf)
+  rata la ceasul    2160 s: 3.0000e-4 (100.00 % din varf)
+  rata la ceasul   32400 s: 3.0000e-4 (100.00 % din varf)
+  rata la ceasul   43199 s: 2.7778e-8 (0.01 % din varf)
+
+################ V6: ca V1, comanda_windows veche (--reteta 0) ################
+  setari_model fata de cea facuta din argumente: la fel (chei si valori)
+  comanda_windows: python -X utf8 unelte/laborator_date.py --reteta 0 --minute 720.0 --minute-bucati 0.0 --samanta 20270101 --iesire lucru/linia_noua_16x768_n2 --straturi 16 --lot 6 --adunare 4 --rata 0.0003 --incalzire-minute 36.0 --racire-minute 180.0 --fara-r1 --martori
+  ferestre facute: 3036000 (reteta spune 3036000)
+== antrenare verifica-pachet --forma 16x768 --pasi 126500 (biblioteca, fara start): REFUZAT ==
+  REFUZ   reteta.json: comanda_windows nu e cea din argumente (OS-ul citește comanda): „python -X utf8 unelte/laborator_date.py --reteta 0 --minute 720.0 --minute-bucati 0.0 --samanta 20270101 --iesire lucru/linia_noua_16x768_n2 --straturi 16 --lot 6 --adunare 4 --rata 0.0003 --incalzire-minute 36.0 --racire-minute 180.0 --fara-r1 --martori” față de „python -X utf8 unelte/laborator_date.py --reteta 1 --minute 720.0 --minute-bucati 1.0 --samanta 20270101 --iesire lucru/linia_noua_16x768_n2 --straturi 16 --lot 6 --adunare 4 --rata 0.0003 --incalzire-minute 36.0 --racire-minute 180.0 --fara-r1 --martori”
+  REFUZ   reteta.json: OS-ul citește din comandă ComandaOs { reteta: 0, minute: 720.0, k: 4, minute_bucati: 0.0, straturi: 16, capete: 12, n_emb: 768, context: 512, lot: 6, adunare: 4 }, argumentele spun ComandaOs { reteta: 1, minute: 720.0, k: 4, minute_bucati: 1.0, straturi: 16, capete: 12, n_emb: 768, context: 512, lot: 6, adunare: 4 }
+  bun     SHA256SUMS: 43 din 43 sume la fel, 44 fișiere în dosar (27356073 octeți)
+  bun     index.json: 482623688 simboluri (int16), 38 bucăți, sha256_tot 8a4a7d8f7c19…
+  bun     ferestre.bin: 126500 pași × 4 × 6 = 3036000 ferestre de 512 + 4, începuturile 0 … 263316918 (ultima se termină la 263317434 ≤ 482623688)
+== KronosArgs: buget 43200 s, bucati 0 s, incalzire 2160 s, racire 10800 s, varf 0.0003, k_bucata 1; check_windows Err("InvalidArgument(\"ferestre.bin: K differs from the recipe\")") ==
+  rata la ceasul       1 s: 1.3889e-7 (0.05 % din varf)
+  rata la ceasul      60 s: 8.3333e-6 (2.78 % din varf)
+  rata la ceasul      61 s: 8.4722e-6 (2.82 % din varf)
+  rata la ceasul    2160 s: 3.0000e-4 (100.00 % din varf)
+  rata la ceasul   32400 s: 3.0000e-4 (100.00 % din varf)
+  rata la ceasul   43199 s: 2.7778e-8 (0.01 % din varf)

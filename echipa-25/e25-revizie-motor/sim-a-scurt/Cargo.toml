@@ -1,0 +1,11 @@
+[package]
+name = "a_scurt"
+version = "0.1.0"
+edition = "2021"
+publish = false
+
+[dependencies]
+pachet_kronos = { path = "/home/claude/os/pachet_kronos" }
+gpu-compute = { path = "/home/claude/gpu/crates/gpu-compute" }
+
+[workspace]
