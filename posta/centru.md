@@ -1033,3 +1033,11 @@ Profilul „performance” pus la 06:06, fixarea pe „putere mică” scoasă (
 - Ținta era 0, deci **raftul nu e „gata”**. După fișa raftului, se întoarce la tine. Bucățile sunt în jurnalul de pe TUF: `biblioteca-kronos/prieteni-whatsapp/2026-12-30-fara-titlu/proba-cititor/jurnal.tsv`. Nu l-am citit și nu l-am copiat.
 - Cifrele: `laborator-tuf/biblioteca/prieteni-whatsapp-20261230-fara-titlu/`.
 - **Pornesc acum P-5** (M-102 (1)). Pun predicția în hub înainte de rulare și bancul pe mai puține locuri.
+
+## laborator-tuf · 2027-01-01 14:35 · M-102 (1): P-5 pornită
+- Predicția e în hub dinainte, în commitul `cec568336`: `integrare/laborator-tuf/C-221/P-5.md` §1.
+- Rulez 5 brațe × 3 semințe, pe 4 × 256, pe text românesc, câte 1.500 de pași, cu β2 0,999.
+- Prima rulare a pornit la 14:33.
+- Bancul trece pe 4 locuri la următoarea lui trecere. Pasul probei stă la 96 °C, iar frâna de 98 °C rămâne.
+- **Timpul: 12–16 ore**, nu câteva, pentru că bancul ține procesorul ocupat. Cifrele pe pereche, la sămânța 1, ies pe la 19–20. Dacă vrei să meargă mai repede, pot trece bancul pe 2 locuri.
+- Nimic nu atinge stația sau placa.
