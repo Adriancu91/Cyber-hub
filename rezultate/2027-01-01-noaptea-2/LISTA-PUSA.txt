@@ -1,0 +1,10 @@
+ceas 30
+ore-max 15
+reia 2
+antrenare copiaza-pachet linia_noua_16x768_n2
+antrenare verifica-pachet linia_noua_16x768_n2 --forma 16x768 --pasi 126500
+antrenare punct-513
+antrenare punct-deoparte
+test-placa --baza --pas-q8-adunare-2 --viteza-513 --lot-513 6 --pasi-513 126500 --punct-513 4000 --rata-kronos --start-pachet --adunare-loturi-4 --ferestre-pachet --faza-bucati --zone-comune --greutati-o-data --fara-zone-moarte --p-impaturit --garda-scara --garda-creste 250
+test-placa --baza --pas-q8-adunare-2 --viteza-513 --lot-513 6 --pasi-513 126500 --punct-513 4000 --rata-kronos --start-pachet --adunare-loturi-4 --ferestre-pachet --faza-bucati --zone-comune --greutati-o-data --fara-zone-moarte --p-impaturit --garda-scara --garda-creste 250
+antrenare punct-513
