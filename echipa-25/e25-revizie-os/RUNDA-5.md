@@ -1785,3 +1785,21 @@ Nicio constatare nouă. Nimic din trecerea asta nu atinge noaptea 1 sau `punct.c
 
 ### Primele, acum
 1. **RO79-1 (`ore-max 13`; centrul a pus 13)** · 2. RO55-1 (probabil) · 3. RO55-2 (probabil) · 4. RO77-2 · 5. RO79-3 · restul ca în trecerea 59; RO81-1 intrat (P6-732).
+
+## Trecerea 83 (2027-01-01 02:11–02:13) — `main` `40ed9a93..cefad75a` (P6-734)
+
+Doar citire de cod + o probă pe procesor a filtrului din `tools/build.sh`; nimic pe placă, nimic în QEMU. Partea de siguranță: neatinsă. Raportul nopții 1 nu e încă în hub (în `rezultate/2026-12-31-noaptea-1/` e doar lista pusă). C-220 nu numește revizia; am citit doar ce ține de cod, mai jos.
+
+- **P6-734 `bc8ede0` doar test (sigur, urmărit de două ori).** (a) `kernel/src/main.rs` r. 10019: lista pornită direct din `test_kronos_window` primește `--model /disk/kronos/mic_q8_0.kgr`, ca celelalte două porniri ale listei (r. 10054, 10103). (b) `tools/build.sh` r. 177–181: pentru `test-kronos-fereastra` se păstrează în `/disk/kronos` doar `mic_q8_0.kgr`, ca la `kronos-rezumat` (P6-387). Ștergerea e în `$BUILD/disk-$MODE` (r. 125–127: refăcut la fiecare construire din `boot/disk` + `tests/kronos`), nu în `tests/kronos/`: nimic din depozit nu se pierde. Scenariul are discul lui (`tests/scenarios.txt` r. 448: `disk=kronos-fereastra.img`, doar trăsătura aceasta), deci niciun alt test Kronos nu-și pierde modelele. Nimic pentru placă, disc, listă sau punct.
+- **Proba filtrului (`proba-83/proba_filtru.sh`, ieșirea în `proba-83/rezultat.txt`):** cu `test-kronos-fereastra` (singur sau după `qemu-test,`) rămân `mic_q8_0.kgr` + fișierele care nu sunt `.kgr`; `X.KGR` e șters; `kronos-513/477/459` întregi; cu `test-kronos-note` nu se șterge nimic.
+- **RO83-1 — mărunt, sigur (acoperirea testului, nu o greșeală).** Lista din partea P6-711 (r. 10043–10082) avea 5 rânduri (cele 4 modele din `/disk/kronos` + `zz_q8_0.kgr`); acum are 2. „Clicul pe alt rând” (`click_row(last - 1)`) cade acum pe rândul modelului în folosință, iar rotița face un singur pas între rânduri. Testul trece la fel și verifică tot ce spune, doar că pe mai puține rânduri. Reparația, în cuvinte, dacă o vrea sesiunea OS: încă o copie (de ex. `yy_q8_0.kgr`) în `/disk/antrenare/lista-proba/`, ștearsă la capăt ca `zz`, ca `last - 1` să nu fie modelul în folosință. Proba: QEMU `kronos-fereastra` trece la fel.
+- **„Probabil și roșul TUF din 31 dec e tot de aici” (starea OS):** probabil, nu am urmărit pe TUF. Pe cod se potrivește: fără `--model`, `default_model` (`user/src/bin/kronos.rs` r. 383–405) ia primul `.kgr` în ordinea dosarului, iar pe discul FAT ordinea e cea în care `mcopy` a scris, deci a gazdei.
+- **De știut pentru C-220 (C) / (E), din cod (nu e o constatare):** fereastra de chat pornită din meniu (`kronos-chat`, fără `--model`) deschide `kronos_513_q8_0.kgr` din `/usb/kronos`, adică modelul vechi, de 12 straturi (`kronos.rs` r. 19–20, 383–405; scris și în `docs/CHAT_KRONOS.md` r. 11, 23). Modelul noii linii se alege din „Modele Kronos” (lista, `model_list` r. 422–445: dosarul în folosință, `/disk/kronos`, `/usb/kronos`, apoi fiecare dosar din `/disk/antrenare`) — sigur. Copia făcută de `antrenare model-pe-stick` merge în `/usb/kgr-din-os/` (`antrenare_pe_stick.rs` r. 4), **care nu e în listă** — sigur: modelul se ia de pe disc (`/disk/antrenare/punct-513/model_513_pas_<N>.kgr`, probabil, după numele din r. 4), lângă `model_513_pas_117064.kgr` al nopții 2 (două rânduri cu nume asemănătoare; se deosebesc prin pas).
+
+Nimic din trecerea asta nu atinge noaptea 1 sau `punct.ck` / copia 117.064.
+
+### Predicția 81
+1 DA · 2 DA · 3 DA · 4 DA · 5 DA · 6 DA → 6 / 6 (scrisă după prima citire a diff-ului, înaintea probei).
+
+### Primele, acum
+1. **RO79-1 (`ore-max 13`; centrul a pus 13)** · 2. RO55-1 (probabil) · 3. RO55-2 (probabil) · 4. RO77-2 · 5. RO79-3 · restul ca în trecerea 59; RO83-1 mărunt, la coadă.

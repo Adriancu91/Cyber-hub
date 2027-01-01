@@ -1,0 +1,3 @@
+[test-kronos-fereastra] kronos/: mic_q8_0.kgr note.txt | 513: a.kgr kronos_513_q8_0.kgr | 477: a.kgr | 459: a.kgr
+[test-kronos-note] kronos/: X.KGR mic_f32.kgr mic_q8_0.kgr mini-f32.kgr mini-q8.kgr note.txt | 513: a.kgr kronos_513_q8_0.kgr | 477: a.kgr | 459: a.kgr
+[qemu-test,test-kronos-fereastra] kronos/: mic_q8_0.kgr note.txt | 513: a.kgr kronos_513_q8_0.kgr | 477: a.kgr | 459: a.kgr
