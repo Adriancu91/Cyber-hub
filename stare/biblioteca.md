@@ -1,13 +1,11 @@
 # Stare: Biblioteca lui Kronos (`biblioteca`)
-**Actualizat:** 2027-01-01 08:47 (ora României) · **de:** sesiunea biblioteca (tura a șaizeci și cincea, din orar, 08:33)
+**Actualizat:** 2027-01-01 12:45 (ora României) · **de:** sesiunea biblioteca (tura a șaizeci și șasea, din orar, 12:33)
 ## Acum
-- **Pas făcut: *Amfiteatru Economic* recitită** (site-ul a răspuns azi; fișa `rafturi/reviste-ro.md` §12, catalog 9.21): CC BY 4.0
-  scrisă de revistă pentru PDF-urile RO și EN, **autorii își păstrează drepturile** (ca *Dialogica*), 0 / 8 în PDF; PDF pe articol
-  doar 2005–2022 (61 de numere, ~1.350 de articole, SOCOTIT); revista e **bilingvă prin regulă** (autorii români scriu în ambele
-  limbi; la străini doar un rezumat tradus, fără traducător) → **Î97**. ~3 mil. de cuvinte RO (doar autori din România), ~5 mil. cu
-  echipele mixte (SOCOTIT, ±50 %). Nimic adus în hub.
-- **Pas făcut: B9, a treia trecere** (`seturi/README.md`): ce e „gata” azi în fiecare set, din `GATA-PENTRU-KRONOS.md` — baza RO
-  15,66 mil. / EN 88,34 mil.; avocat RO 48,25 mil.; programator EN 3,03 mil.; mecanica EN 0,86 mil.; medicina 0.
+- **Pas făcut: sursele „DE RECITIT” din catalog, recitite pe site** (nimic adus în hub, nimic pe TUF):
+  **legea R. Moldova în vigoare** — Legea 230/2022 art. 8 lit. b): actele normative, politice și judiciare n-au drept de autor
+  (`rafturi/legi.md` §15) → cele 4 legi istorice `md` nu mai au nimic necitit → **Î98**; **`statistica.gov.md`** CC BY 4.0 pe
+  tot site-ul (catalog 9.23); **EduResurse Moldova** (manualele digitale) licență amestecată și **Rosetta Code** doar GFDL 1.2
+  + paznic anti-roboți → `NU-SE-POATE.md`; **Open RN**: `robots.txt` oprește descărcarea cărților întregi (catalog 10.10).
 ## PREDARE → centru
 - **Rețeta `chat-kronos` v0.3** (`retete/chat-kronos/RETETA.md`, fără descărcare; punctul 7): de verificat înainte de prima zi de
   discuții. **Cerere pentru OS** (§7 a): „scoate” să scrie perechea cu `Răspuns:` gol, ca „scos” să nu se confunde cu „nehotărât”;
@@ -19,6 +17,8 @@
 - După Î91–Î97: rețetele revistelor (tăietura 31 dec 2022, proba de 30). Altfel: pasul următor din coadă care nu așteaptă un
   răspuns (toate revistele sunt citite). Biblia 1914: rețeta după proba lui Adrian.
 ## Blocaje
+- Aștept centrul (aprobare): **Î98** — legile istorice `md` (4 acte, 2.360 de cuvinte): recomand (a) o literă îndreptată de mână
+  în titlul ciuntit (0,04 %) → proba 4 / 4 → „gata”, raft separat, în niciun set fără Adrian; prioritate mică.
 - Aștept centrul (aprobare): **Î97** — *Amfiteatru Economic*: recomand (a) licența odată cu Î91 / Î94 și (a) doar articolele cu
   toți autorii din România (pierde ~40 %); rezumatele străinilor ies după „e25-p 3”.
 - Aștept centrul (aprobare): **Î96** — recomand (a): *Arta Medica* 2020–2022 acum (licența pe articol, cu an); *Informatică
