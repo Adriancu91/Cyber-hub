@@ -13,7 +13,7 @@ Etichete: MĂSURAT = citit din raport; SOCOTIT = aritmetică pe cifre măsurate.
 | Model | 16 × 768, 126.383.616 greutăți | același |
 | Text | pachetul `linia_noua_16x768`: 482,6 mil. simboluri (252 mil. cuvinte), 32 de surse | `linia_noua_16x768_n2`: același text, ferestre noi (amestecat din nou) |
 | Rețeta | bucăți 250 min, apoi simboluri; vârf 6e-4; buget 625 min | bucăți 1 min, apoi simboluri; vârf 3e-4 (încălzire 36 min, răcire 180 min); buget 720 min |
-| Durata antrenării | 11 h 27 min (MĂSURAT) | 12 h 34 min cu punctele (MĂSURAT) |
+| Durata antrenării | 11 h 27 min (MĂSURAT) | ~12 h 30 min (ceasul 43.200 s + 1.762 s de puncte; SOCOTIT) |
 | Pași | 193.803 (129.526 pe bucăți + 64.277 pe simboluri) | 123.819 (518 pe bucăți + 123.301 pe simboluri); oprită la buget |
 | Pasul pe bucăți | ~114,7 ms (MĂSURAT, Cyber-GPU 567) | ~114 ms (primii 10 pași, MĂSURAT) |
 | Pasul pe simboluri | 349,46 ms, mediana (MĂSURAT) | 349,47 ms, mediana (MĂSURAT) |
