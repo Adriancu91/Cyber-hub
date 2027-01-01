@@ -29,3 +29,9 @@ Surse (MĂSURAT): raportul brut `D:\auto\raport-20261231-1454.txt` (6.153 de râ
    lista scurtă `LISTA-MODEL-PE-STICK.txt` (`punct-513`, `model-pe-stick 193803`, `punct-513`). Rezultatul: mai jos, când vine.
 2. Notele lui Kronos pe modelul nopții 1 și paza română (pragul S265): ale lui Kronos.
 3. A doua antrenare (Adrian 04:04 / 04:12): nota C-216 de la 04:05 și 04:16.
+
+## Adăugat 1 ian 05:30 — modelul e pe stick (lista scurtă, raportul brut `D:\auto\raport-20270101-0418.txt`)
+- `antrenare model-pe-stick 193803`: `/usb/kgr-din-os/model_513_pas_193803.kgr` **COPIAT ȘI RECITIT de pe stick, ACEIASI OCTETI** (505.773.728 o., `7dd7f930…ba14`).
+- **A ținut 3.688 s (61 de minute)**: ~137 KB/s la scrierea pe stick din OS. De aceea rândul 9 al nopții nu se încheiase nici după 92 de minute.
+  `ore-max 1` a oprit lista după rândul 2 (2 rulate, 0 refuzate, 3.735 s); rândul 3 (`punct-513`) nu a mai rulat; `punct.ck` citit la rândul 1: pasul 193.803, `b3f998af…9d50`, neschimbat.
+- În această pornire a OS-ului nu a ajuns în hub nicio tură live (04:19 → 05:21). Pentru OS: scrierea pe stick e foarte lentă; turele lipsă.
