@@ -1,1 +1,1 @@
-liber · terminat 2027-01-01 14:52 · următorul pas: CI pe 3080416 / 807e2da; P6-741 discul (cifra întâi, după noaptea 2); P6-739
+ocupat · început 2027-01-01 15:38 · sarcina: P6-739 (rețeta 0 + --adunare-fara-acc în verifica-pachet / check_windows, pentru noaptea 3) · estimat gata: 16:40
