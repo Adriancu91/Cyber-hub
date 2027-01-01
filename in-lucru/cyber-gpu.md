@@ -1,1 +1,1 @@
-ocupat · început 2027-01-01 06:10 · sarcina: C-221 (A) tabelul „fără Windows” + (D) drumul RAM → placă pe hârtie, cu cifre măsurate (sesiunea 567) · estimat gata: 07:40
+liber · terminat 2027-01-01 07:20 (sesiunea 567) · următorul pas: nimic în coadă; C-221 (D) dat, aștept ordinea centrului; proba 20 × 768 după candidat; F7N după 5 ian
