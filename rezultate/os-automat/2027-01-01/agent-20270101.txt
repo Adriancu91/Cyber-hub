@@ -513,3 +513,30 @@ Rețeaua merge normal, la 100 Mb/s.
 
 **Ce lipseste:** inca nu apar in date pasul la care a ajuns testul, viteza, pierderile sau temperatura.
 
+2027-01-01 15:43 tura 171
+**Ce ruleaza:** lista automata e la testul 6 din 7 (test-placa, 126500 pasi planificati, lot 6). Raportul se scrie in /usb/auto/raport-20270101-0928.txt. In /usb/lucrari nu e nicio lucrare.
+
+**Cifrele:** jurnalul nou nu arata pasi facuti, viteza sau pierderi, doar lucrul placii video.
+- **Placa video:** 67 °C, nucleul la 1920 MHz si 100% ocupat, memoria placii la 9501 MHz si 69%, regim maxim (P0).
+- **Consum:** 274 W, limita e 290 W.
+- **Calculatorul:** pornit de ~6 h 14 min, ~4,9 GiB memorie folosita, ~122,7 GiB libera. Reteaua merge la 100 Mb/s.
+
+**Abateri:** nicio eroare si niciun avertisment. Placa e incetinita (cod 0x04), dar nu din cauza caldurii. Testul 6/7 nu e inca terminat.
+
+2027-01-01 15:54 tura 176
+**Ce ruleaza:** lista automata e la testul 6 din 7 (test pe placa video, tinta 126.500 pasi). Jurnalul nou nu arata inca pasi facuti, viteza sau pierderi. Calculatorul e pornit de circa 6 ore si 25 de minute.
+
+**Placa video:** 67,6 °C, la turatie maxima (P0). Nucleul merge la 1905 MHz si e incarcat 97%, memoria la 9501 MHz si 75%. Consuma circa 275 W din limita de 290 W. E incetinita, dar nu din cauza caldurii.
+
+**Memoria calculatorului:** aproape 4,9 GiB folositi, circa 122,7 GiB liberi.
+
+**Abateri:** nicio eroare si niciun avertisment. Reteaua e conectata (100 Mb/s). Nu exista lucrari in asteptare pe stick.
+
+2027-01-01 16:05 tura 181
+**Ce ruleaza:** lista automata e la pasul 6 din 7, un test pe placa video (126.500 pasi planificati, lot 6, salvare la fiecare 4.000 de pasi). Calculatorul e pornit de aproximativ 6 ore si 36 de minute.
+**Progres:** jurnalul nu arata inca pasul curent, viteza sau pierderile, asa ca nu se poate spune cat a avansat testul.
+**Placa video:** 67 °C, nucleul la 1890 MHz si incarcat 99%, memoria placii incarcata 71%. Consuma 277 W din limita de 290 W.
+**Incetinire:** placa e franata putin, dar nu din cauza caldurii. Masca 0x04 indica cel mai probabil limita de putere.
+**Memoria calculatorului:** folosit aproximativ 4,9 GiB, liber aproximativ 123 GiB. Reteaua merge (100 Mb/s).
+**Abateri:** nicio eroare si niciun avertisment, toate randurile sunt informative.
+
