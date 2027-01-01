@@ -919,3 +919,20 @@ fn engine_functions_of_another_realm_run_there() {
     assert_eq!(e.eval_script(src, "t.js").err(), None);
     assert_eq!(e.host().0.trim_end(), "true false true true false true true");
 }
+
+/// Part 354: a RegExp made by the engine (a literal, `match`, `search`) has its own `lastIndex` 0 from the start,
+/// writable, neither enumerable nor configurable, the only own property; `new RegExp` and subclasses are as before.
+#[test]
+fn regexp_create_has_last_index_zero() {
+    let out = run(r#"
+        var seen = [];
+        for (var i = 0; i < 2; i++) { var r = /a(b)?/g; seen.push(r.lastIndex, r.exec('ab')[0], r.lastIndex); }
+        var d = Object.getOwnPropertyDescriptor(/x/, 'lastIndex');
+        seen.push(d.value, d.writable, d.enumerable, d.configurable, Object.getOwnPropertyNames(/x/y).join());
+        var m; 'xay'.search({ toString() { m = 1; return 'a'; } });
+        class R extends RegExp {} var s = new R('q', 'g');
+        seen.push(m, s.lastIndex, s instanceof R, 'abc'.match('b').index, Object.isExtensible(/z/));
+        print(seen.join(' '));
+    "#);
+    assert_eq!(out.trim_end(), "0 ab 2 0 ab 2 0 true false false lastIndex 1 0 true 1 true");
+}
