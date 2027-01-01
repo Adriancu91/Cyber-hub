@@ -1,1 +1,1 @@
-liber · terminat 2027-01-01 00:16 · următorul pas: CI pe bc8ede0 (P6-734) și rularea întreagă TUF după el; răspunsul centrului la textul „doar 12 × 768”; C-216 --mareste-20 (+ R73) și P6-680 după candidatul de 5 ian
+ocupat · început 2027-01-01 02:36 · sarcina: C-220 (A) — fereastra de chat salvează singură originalul + lasă / îndreaptă / scoate pe răspuns · estimat gata: 05:00
