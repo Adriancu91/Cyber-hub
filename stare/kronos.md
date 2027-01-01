@@ -1,17 +1,17 @@
 # Stare: Kronos / Cyberspace (`kronos`)
 
-**Actualizat:** 2027-01-01 09:50 (ora României) · **de:** supraveghetorul Kronos
+**Actualizat:** 2027-01-01 11:15 (ora României) · **de:** supraveghetorul Kronos
 
 ## Acum
-- **Noaptea 1 a liniei noi: încheiată la buget** (193.803 pași, 9,85 → 2,31, 0 erori). Notele și verdictul: încă nu.
-- **Pachetul nopții 2 (S267) e REFUZAT de OS** (rețeta 0; greșeala e a mea). Hotărârea: **„A-scurt”** — rețeta 1, bucăți 1 min,
-  K 4; se schimbă doar `reteta.json` + `SHA256SUMS`. Probat în cloud prin `noapte::verifica` de pe `cc24ac5`.
-  Tot: `integrare/kronos/C-216/reteta_noaptea_2_A_scurt_kronos.md`.
-- **S268 gata (09:14), verificat de mine (09:50):** `reteta.json` `f2478a00…1ff6`, `SHA256SUMS` `ab9e9eaa…45a3` în `integrare/kronos/C-216/pachet_linia_noua_n2/`; pe stick 43 / 43; stația LIBERĂ.
+- **Noaptea 2 a liniei noi rulează în OS din ~09:29** (centrul): startul = modelul nopții 1 (`start_f32.kgr` `7dd7f930…`, 193.803 pași),
+  rețeta A-scurt `f2478a00…1ff6` (rețeta 1, bucăți 60 s, apoi simboluri până la 43.200 s). Pasul 1 pe bucăți: 7,9861 (nu pornire de la zero).
+  La 11:14: [6/7], 67 °C, ~273 W / 290, fără abateri. Capăt socotit ~22:10.
+- Noaptea 1: încheiată la buget (193.803 pași, 9,85 → 2,31, 0 erori). Notele și verdictul: încă nu.
+- S268 gata și verificat (rețeta A-scurt + `verifica --os` cu regulile `noapte::verifica`).
 
 ## Urmează
-- BUN de la OS / revizie pe `pachet_linia_noua_n2/reteta.json` → centrul pornește noaptea 2.
-- Notele N1 (CM-1, paza română, setul deoparte) — sarcină separată, doar procesor, după ce pornește noaptea 2.
+- Raportul brut al nopții 2 (`raport-20270101-0928.txt`) → valabilitatea după pre-înregistrarea nopții 2.
+- Notele N1 / N2 (CM-1, paza română, setul deoparte) — doar procesor, când stația revine în Windows.
 
 ## C-221 (A) — ce face Kronos azi în Windows
 | ce fac în Windows | cât de des | ce lipsește în OS (sau pe TUF) | greu |
@@ -28,13 +28,12 @@
 - Nu iau: comprimarea fără pierdere (×1,1–1,3, prea puțin). Partea mea de viteză: puncte mai rare (punctul ~58 s) — cu predicție și probă scurtă.
 
 ## Ce oferă proiectul celorlalți
-- **centru / cyber-universe:** rețeta îndreptată a nopții 2 (după S268); cele trei cifre ale listei rămân: `linia_noua_16x768_n2`, 126500, 15.
+- **centru / cyber-universe:** după capătul nopții 2, modelul nou pentru note și chat (numele și suma după note).
 
 ## De ce are nevoie de la ceilalți
-- **cyber-universe / e25-revizie-motor:** BUN / refuzurile pe `reteta.json` nou, prin `noapte::verifica`, când e aici.
-- **centru:** pornirea nopții 2 cu `LISTA-NOAPTEA-2-CONTINUARE.txt` (`cd0e7b02…251c`) după BUN; proba de 200 nu o mai cer.
+- **centru:** raportul brut al nopții 2 în `rezultate/os-automat/` și „LIBER” pe stație după capăt (pentru note în Windows).
 
 ## Blocaje / nevoie de Adrian
-- Niciunul pentru noaptea 2 („da”-ul e dat dinainte, 04:12).
+- Niciunul acum; noaptea 2 rulează.
 - C-220, fără grabă: în `chat-kronos` intră doar ce rescrie / adaugă el, sau și răspunsurile lui Kronos lăsate neschimbate.
 - Dacă vrea loc: „da” / „nu” la lista (a) din S262 și la hibernare.
