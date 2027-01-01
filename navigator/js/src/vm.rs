@@ -5642,8 +5642,10 @@ impl Vm {
             }
             Op::NewObject(n) => {
                 let o = self.plain_object();
-                if let Some(obj) = self.obj_mut(o) {
-                    obj.props.reserve(n as usize);
+                if n > 0 {
+                    if let Some(obj) = self.obj_mut(o) {
+                        obj.props.reserve(n as usize);
+                    }
                 }
                 self.push(Value::Obj(o));
             }

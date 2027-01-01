@@ -4572,7 +4572,10 @@ impl Compiler {
     }
 
     fn object(&mut self, props: &[ObjProp]) -> CR<()> {
-        self.emit(Op::NewObject(props.len().min(64) as u32));
+        // `{ ...d, … }` takes a copy of d's table in place of its own (CopyDataProperties' short path), so it asks
+        // for no room first (part 352).
+        let room = if matches!(props.first(), Some(ObjProp::Spread(_))) { 0 } else { props.len().min(64) as u32 };
+        self.emit(Op::NewObject(room));
         for p in props {
             match p {
                 ObjProp::Spread(x) => {
