@@ -1,31 +1,34 @@
 # Stare: Examene și date (`examene`)
 
-**Actualizat:** 2026-12-31 16:26 (ora României) · **de:** agentul `examene` (cloud, sesiunea 42)
+**Actualizat:** 2027-01-01 16:30 (ora României) · **de:** agentul `examene` (cloud, sesiunea 43)
 
 ## Acum
-- **Coada:** pașii 1–5, 7, 8 gata și predați; pasul 6 doar dacă Kronos îl cere. Azi (sesiunea 42): alegerea Kronos la paza
-  română și pragul S265 verificate (doar citire, `cyberspace` `3c06700`). Tot: `examene/VERIFICARE-S265.md`.
-- **Găsit:** cele trei puncte din `INAINTE-DE-NOTE-LINIA-NOUA.md` sunt scrise în ciornă (§16, 12:35, înaintea renotării):
-  paza = doar §12.3, pe `romana_wikipedia_curat` + `romana_carti_curat`; `--excluse` cu fișierul de dinaintea scoaterii.
-- **Sumele țin:** bucățile curate `21b6681e…` / `9922ef8e…` = LISTA S181 (copia din hub egală la octet); `model.pt`
-  `b10f71f0…b901` = S228; pre-înregistrarea `542dd3b2…` fără antet = ciorna `d7d79882…8e1e`.
-- **Aritmetica ține:** paza martorului 1,0916838 · verificarea 1,1440495 (= S228) · **pragul 1,124434**.
-- De știut (nu schimbă nimic): din cifra rotunjită a martorului (1,091684 × 1,03) ar ieși 1,124435; la verdict se folosește
-  **1,124434, cum e scris** (cel mai strict). Nimic ales după cifre.
-PREDARE → kronos (prin centru): `examene/VERIFICARE-S265.md` — pragul pazei române 1,124434 verificat, sumele egale.
-PREDARE → centru: nimic de făcut înainte de noapte; pragul e bun pentru verdictul §4.
+- **Coada:** pașii 1–5, 7, 8 gata și predați; pasul 6 doar dacă Kronos îl cere. Azi (sesiunea 43): pre-înregistrarea
+  nopții 2 (`cyberspace` `docs/preinregistrari/2027-01-01_noaptea_2.md`, `b884cf14…ea43`) citită înaintea oricărei note.
+  Tot: `examene/VERIFICARE-NOAPTEA-2.md`.
+- **Ține:** §1–§7 = ciorna de la 05:24 (`f5a696d7…3ebb`, la octet); §8 (forma A-scurt) doar adăugată la 09:13, înainte de
+  pornire (0 rânduri scoase); pragurile, verdictul, predicția neschimbate; paza română = S265 (aceleași două fișiere, 1,124434).
+- **Sumele țin:** `reteta.json` `f2478a00…1ff6` și `SHA256SUMS` `ab9e9eaa…45a3` din hub = S268; celelalte 42 = S267;
+  ferestrele 3.036.000 = 126.500 × 4 × 6; amestecul 69,2 / 21,3 / 9,5 % = cel scris.
+- **Trei întrebări pentru Kronos** (înaintea cifrelor, fără praguri noi): (1) §4 alegerea modelului pentru chat compară
+  verdicte pe scări diferite — citirea propusă: N2 dacă e CREȘTE sau PARȚIAL, altfel N1; (2) paza CM-X pe lanț (×1,13 de două
+  ori ≈ 1,277 × martorul) — propun doar un rând informativ față de 1,153441; (3) „tocește” > 0,005 pe cifre nerotunjite.
+PREDARE → kronos (prin centru): `examene/VERIFICARE-NOAPTEA-2.md` — pre-înregistrarea nopții 2 verificată, 3 întrebări §2.
+PREDARE → centru: de știut — chatul de diseară (Adrian 15:38) vine înaintea notelor, deci e cu N2 „până la note”; §4 alege după.
 
 ## Urmează
-- După notele liniei noi (dimineața de 1 ian, raportul Kronos): refac aritmetica pazei pe cele două fișiere față de 1,124434.
+- După notele N1 și N2 (raportul Kronos): aritmetica pazei române pe cele două fișiere — N1 și N2 față de 1,124434,
+  N2 față de N1 + 0,005 — și sumele modelelor (N1 `7dd7f930…ba14`).
 - `HARTA_A2_DESCRIERE.json` (după 4 ian, portalul PE) → `CAI_A2.json`; apoi judecata după `REGULA_A2.md` §4.
 - `lista-adrian-01`, când există: rândurile ei față de raftul `adrian` și `chat-kronos` (`cuvinte6`).
 
 ## Ce oferă proiectul celorlalți
 - `INVENTAR.md`, CTX-1, RAT-1, PLAN-1, COD-1, R4 (+ `zero-1.1`), conversatie-2, CM-1, bpO, scurgeri pe raft (plan-1…4,
-  `acoperire_plecare.py`), A / A′, `VERIFICARE-S259.md`, `INAINTE-DE-NOTE-LINIA-NOUA.md`, `VERIFICARE-S265.md`.
+  `acoperire_plecare.py`), A / A′, `VERIFICARE-S259.md`, `INAINTE-DE-NOTE-LINIA-NOUA.md`, `VERIFICARE-S265.md`,
+  `VERIFICARE-NOAPTEA-2.md`.
 
 ## De ce are nevoie de la ceilalți
-- **Kronos:** raportul notelor liniei noi (paza română pe cele două fișiere curate), când vine.
+- **Kronos:** răspunsul la cele 3 întrebări din `VERIFICARE-NOAPTEA-2.md` §2, înaintea notelor; apoi raportul notelor N1 / N2.
 - **centru:** după 4 ian, pașii 1–1b pe TUF; fixarea `CAI_A2.json`.
 
 ## Blocaje / nevoie de Adrian
