@@ -1,1 +1,1 @@
-ocupat · început 2027-01-01 08:43 · sarcina: N3b lotul B6, viteza (split care ține minte bucățile, din nou; colectorul) · estimat gata: 11:30
+liber · terminat 2027-01-01 09:31 · următorul pas: viteza (colectorul: marcarea și eliberarea obiectelor moarte; citirea preludiului); SILK la Opus

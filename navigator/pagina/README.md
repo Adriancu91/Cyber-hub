@@ -332,6 +332,11 @@ Model de urmat: `src/arbore.rs` (arborele de probă) și `examples/pagina.rs`.
 - Locurile din `@keyframes` pot fi scrise cu `calc()` (`calc(10%)`, `entry calc(10%)`).
 - `cyber_js` **nu s-a schimbat** în sesiunea asta.
 
+### Sesiunea 97 (1 ian 2027)
+- **Schimbat doar `cyber_js`** (preludiul și puntea `cyber_pagina` neschimbate), un lot păstrat (partea 362): `src/strings.rs` (`split`: la un text de cel mult 16 384 de litere tăiat fără limită, întâi `Vm::split_memo`, la sfârșit `Vm::split_keep`), `src/vm.rs` (câmpurile noi `splits`, `split_units`; `split_memo`, `split_keep`, `split_slot`, `split_cost`); un test nou în `tests/eval.rs` (`split_keeps_pieces_of_a_cut`).
+- **Mai repede, la fel de văzut din JavaScript** (pe pagina cu multe lumi, în `callgrind`: **6,2441 → 6,1523 miliarde** de instrucțiuni, **−1,47 %**; pe ceas în zgomot): un text tăiat din nou la fel de `split` își ia bucățile ținute minte, într-un tablou nou de fiecare dată, cu aceiași pași socotiți ca la tăiere; tabelul (2 048 de locuri) își numără memoria și se golește tot la ~1 milion (câțiva MB cel mult).
+- **De știut pentru gazdă:** nimic nou de legat.
+
 ### Sesiunea 96 (1 ian 2027)
 - **Schimbat doar `cyber_js`** (preludiul și puntea `cyber_pagina` neschimbate), patru loturi păstrate (părțile 352, 354, 355, 356), șase scoase (353, 357–361): `src/compiler.rs` (`object`: `NewObject(0)` când obiectul scris începe cu `...`), `src/vm.rs` (`Op::NewObject` nu cere loc pentru 0; câmpul nou `re_stack`), `src/regexp_builtins.rs` (`regexp_create`: `lastIndex` 0 de la început), `src/builtins.rs` (`plain_desc`: cheile descriptorului recunoscute după adresă), `src/regex_exec.rs` (`M::run` / `run_with`: lista de întoarceri păstrată de la o încercare la alta; `Bt` e `pub(crate)`); două teste noi în `tests/eval.rs` (`regexp_create_has_last_index_zero`, `regexp_backtrack_list_kept_between_runs`).
 - **Mai repede, la fel de văzut din JavaScript** (pe pagina cu multe lumi, în `callgrind`: **6,2757 → 6,2393 miliarde** de instrucțiuni, **−0,58 %**): `{ ...d, … }` și `{}` nu mai cer loc pe care îl aruncă; un `/…/` își primește `lastIndex = 0` dintr-o dată, fără drumul unei atribuiri; `Object.defineProperty` recunoaște `enumerable`, `get` … după adresă; motorul expresiilor regulate nu-și mai face lista de întoarceri la fiecare loc încercat.
