@@ -289,3 +289,19 @@ catalogat. Toate se citesc întregi (sunt mici și dense; codul din ele se verif
 | 11.7 | Wikisource RO: Biblia 1914, ediția Sfântului Sinod (81 de pagini) | paginile CC BY-SA 4.0; tipăritura din 1914, fără traducători numiți | 7.288.830 o. de wikitext (MĂSURAT), 854.113 de cuvinte în 80 de cărți (SOCOTIT, program de probă) | în arhiva de pe TUF; **Î89** |
 | 3.7 | Global Voices în română | CC BY 3.0 (pagina de republicare; subsolul `ro.globalvoices.org`); `Crawl-delay: 10` | ~350 de articole ≤ 2022, ~0,3 mil. (SOCOTIT) | doar catalogat; **Î90** |
 | 1.11 | proverbele lui Zanne (1895–1912) | domeniu public, dar fără text cules | — | `NU-SE-POATE.md` |
+
+## Tura 67 (1 ian 2027, 16:36–16:50) — corpusurile românești din listele de cercetare (C-219 (A)(1))
+Paginile citite prin unealta de citire, toate **copii păstrate** (fără dată); `robots.txt` al ELRC-SHARE necitibil. Patru
+pagini de depozite (HF / GitHub) n-au putut fi citite în tura aceasta (cererea de acces n-a avut răspuns) → **DE RECITIT**.
+| # | sursa | licența (citită) | mărimea (SCRIS DE SURSĂ) | starea |
+|---|---|---|---|---|
+| 9.24 | **MOROCO** (știri RO + MD, 6 subiecte) | CC BY-NC-SA 4.0 în depozitul autorilor; CC BY-SA / CC BY pe HF — amestecat; știrile n-au licența site-urilor | 33.564 de texte, „over 10 million tokens” | `NU-SE-POATE.md` |
+| 9.25 | **CURLICAT, partea română** (ELRC-SHARE) | niciuna scrisă; texte din CoRoLa, cu învoieli de la editori (28 / 62) | 26.477 de fișiere, 95,10 mil. de simboluri | `NU-SE-POATE.md` |
+| 9.26 | **ELRC-SHARE, corpusuri monolingve RO (ILSP)**: cultură (INP), drept, administrație publică, minutele Camerei 2016–2018 | „Open Under-PSI”, fără alte condiții; site-urile adunate nenumite | 2,92 mil. · 38,06 mil. simboluri · 9,06 mil. cuvinte (tăiat pe propoziții) · — | `NU-SE-POATE.md` |
+| 9.27 | OSCAR, CC-100 (web, partea română) | licența colecției, nu a paginilor (ca FuLG, FineWeb-2) | — | `NU-SE-POATE.md` |
+| 9.28 | *Romanian Presidential Discourses* (`github.com/grrrrah/RomanianPresidentialDiscourses`, discursuri 1990–2020) | **DE RECITIT** (depozitul necitit); dacă sunt discursurile oficiale ale președinților, pot fi texte oficiale (art. 9 lit. b, Legea 8/1996) — de văzut și regulile site-ului de unde sunt luate | nemăsurat | DE RECITIT |
+| 9.29 | *Romanian Categorized Web Dataset* (`bogsio`), *RO Text Summarization* (`readerbench`, ~72.000 de știri), *RoTex* (`aleris`: cărți, ziare, legi) | **DE RECITIT**; după numele lor sunt pagini și știri adunate de pe site-uri, deci probabil tot fără licența autorilor | nemăsurat | DE RECITIT |
+Celelalte din listă sunt deja trecute (Wikipedia, MARCELL, ELTeC, UD, stenogramele 9.20, RO-Stories / Romanian Language
+Repository, FuLG) sau nu sunt text scris de oameni cu licență (tweeturi, comentarii, GSM8K RO tradus automat, perechi
+făcute de program) ori sunt examene / seturi etichetate. **Concluzia turei: nicio sursă nouă mare cu licență limpede**;
+golul din `DOMENII.md` §2 („nu există, cinstit”) rămâne.
