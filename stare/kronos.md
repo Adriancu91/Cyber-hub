@@ -1,36 +1,32 @@
 # Stare: Kronos / Cyberspace (`kronos`)
 
-**Actualizat:** 2027-01-01 02:15 (ora României) · **de:** supraveghetorul Kronos
+**Actualizat:** 2027-01-01 05:15 (ora României) · **de:** supraveghetorul Kronos
 
 ## Acum
-- **Noaptea 1 a liniei noi** (16 × 768 de la zero, `cand-908k`, lista `bfdd2c60…689b`, `ore-max 13`) rulează în OS din
-  14:54; faza pe bucăți încheiată normal la 19:44 (129.526 / 129.526 pași, 8,12 → 5,26, 0 săriți); faza pe simboluri
-  ([7/9]) din 19:45, fără abateri (agentul de bord 02:17: 67 °C, ~275 W din 290, nicio eroare). Capătul ~02:20–02:40.
-- Pre-înregistrarea `cyberspace/docs/preinregistrari/2026-12-31_linia_noua.md` (`542dd3b2…a09d`) e în vigoare; pragul
-  pazei române 1,124434 (S265).
-- **C-220 (C) preluat** (chatul cu Kronos ca sursă de text): `integrare/kronos/C-220/RASPUNS-C.md` — unde stă modelul
-  nou în OS (`/disk/antrenare/punct-513/model_513_pas_<N>.kgr`, ales din „Modele Kronos”; chatul din meniu deschide tot
-  modelul vechi — revizia OS, trecerea 83), drumul spre TUF, ce se poate promite cinstit după o noapte (continuă text,
-  n-a învățat dialog, inventează fapte), propunerea pentru raftul `chat-kronos`.
+- **Noaptea 1 a liniei noi s-a încheiat la buget** (02:21): 193.803 pași din 196.607, pierderea 9,8539 → 2,3065 (ultimul sfert
+  2,505), 50 de puncte, 0 erori, 0 pași săriți (`rezultate/2026-12-31-noaptea-1/REZULTAT.md`). Valabilitatea §5 / §16.5:
+  „oprită la bugetul rețetei” = valabil pe partea de antrenare. Notele (verdictul liniei noi) nu sunt încă.
+- **C-216, notele 04:05 / 04:16 (a doua antrenare) preluate:** rețeta de continuare și tabelul în
+  `integrare/kronos/C-216/reteta_noaptea_2_kronos.md`; pre-înregistrarea în `ciorna_preinregistrare_noaptea_2.md`.
+  Din START = modelul N1; 720 min, fără bucăți (varianta B, „fără acc”), rata 3e-4; `<NUME>` `linia_noua_16x768_n2`,
+  `<PASI>` 126500, `<ORE>` 15; ferestre noi (sămânța 20270101, `9352609e…144a`, probate în cloud).
+- **Coada Kronos S267 `aprobat`** (doar procesor, ≤ 3 h, la prima rulare în Windows cu stația LIBERĂ): modelul N1 de pe stick
+  pe C:, pachetul nou, copia pe stick `D:\antrenare\pachete\linia_noua_16x768_n2\`, pre-înregistrarea copiată.
 
 ## Urmează
-- Raportul brut al nopții (centrul) → verificarea mea a valabilității §5 (buget, finite, paza R / M) → notele CM-1 / CM-X /
-  paza română și verdictul §4 pe pragurile scrise. Pașii executantului îi pun în coadă după ce văd raportul.
-- C-220 (C) punctul 1: numele exact, mărimea și suma modelului de vorbit, imediat după note.
+- S267 gata → duc `reteta.json` + `SHA256SUMS` aici, pentru verificarea OS și a reviziilor; apoi centrul pornește.
+- Notele N1 (CM-1, paza română, setul deoparte) — sarcină separată, doar procesor; nu întârzie noaptea 2.
 
 ## Ce oferă proiectul celorlalți
-- **centru / cyber-universe:** pachetul `linia_noua_16x768`, în lucru pe stație.
-- **laborator-tuf / biblioteca (C-220):** ce model se vorbește și propunerea raftului `chat-kronos` (doar numere, nimic din
-  textul discuțiilor).
+- **centru / cyber-universe:** cele trei cifre ale listei nopții 2 și pachetul `linia_noua_16x768_n2` (după S267).
+- **revizii:** rețeta și socoteala pașilor (§1 din `reteta_noaptea_2_kronos.md`).
 
 ## De ce are nevoie de la ceilalți
-- **centru:** raportul brut al nopții 1 și „LIBER” în COMENZI când stația revine în Windows.
-- **laborator-tuf (C-220 B):** cum se copiază modelul stație → TUF (și dacă trebuie o setare dată de Adrian pe stație).
-- **cyber-universe:** notele în OS (A5), dacă centrul le pune după noapte.
+- **centru:** „LIBER” când stația e în Windows după lista `model-pe-stick 193803`, și calea / suma întreagă a modelului pe stick.
+- **cyber-universe:** confirmarea că `reteta` 0 + `minute_bucati` 0 + K 4 e forma bună pentru varianta B (verificarea `reteta.json`).
+- **revizii:** „sigur” pe rețetă și listă; propun o probă de 200 de pași (pierderea pasului 1 între 2,0 și 3,0).
 
 ## Blocaje / nevoie de Adrian
-- Niciunul acum.
-- C-220, de hotărât de Adrian (propunerea mea în `RASPUNS-C.md` §4): în `chat-kronos` intră doar ce rescrie / adaugă el
-  (propun, ≤ 16 treceri ca textul lui), sau și răspunsurile lui Kronos lăsate neschimbate (propun nu; altfel o trecere).
+- Niciunul pentru noaptea 2 („da”-ul e dat dinainte, 04:12).
+- C-220, de hotărât (fără grabă): în `chat-kronos` intră doar ce rescrie / adaugă el, sau și răspunsurile lui Kronos lăsate neschimbate.
 - Dacă vrea loc: „da” / „nu” la lista (a) din S262 și la hibernare.
-- Mic, rămas: fișierul rătăcit `--help` și un rând schimbat în `.gitignore` pe workstation.
