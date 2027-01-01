@@ -1,0 +1,7 @@
+1 ultimul pas, fara oprit                azi: IA /disk/antrenare/punct-513/model_513_pas_126500.kgr   reparat: IA /disk/antrenare/punct-513/model_513_pas_126500.kgr                  run_end: Some(true)  corect: ia
+2 in mijloc, fara oprit                  azi: REFUZ antrenarea din /disk/antrenare/punct-513/punct.ck nu e terminata (pasul 60000) reparat: REFUZ antrenarea din /disk/antrenare/punct-513/punct.ck nu e terminata (pasul 60000; oprit: nu) run_end: Some(false)  corect: refuza
+3 oprit la buget                         azi: IA /disk/antrenare/punct-513/model_513_pas_117064.kgr   reparat: IA /disk/antrenare/punct-513/model_513_pas_117064.kgr                  run_end: Some(true)  corect: ia
+4 oprit de ore-max / din hub             azi: IA /disk/antrenare/punct-513/model_513_pas_90000.kgr    reparat: IA /disk/antrenare/punct-513/model_513_pas_90000.kgr                   run_end: Some(true)  corect: ia
+5 capatul fazei pe bucati                azi: IA /disk/antrenare/punct-513/model_513_pas_2400.kgr     reparat: REFUZ antrenarea din /disk/antrenare/punct-513/punct.ck nu e terminata (pasul 2400; oprit: faza pe bucati incheiata) run_end: Some(false)  corect: refuza
+6 fara pasi in semnatura, fara oprit     azi: REFUZ antrenarea din /disk/antrenare/punct-513/punct.ck nu e terminata (pasul 5000) reparat: REFUZ antrenarea din /disk/antrenare/punct-513/punct.ck nu e terminata (pasul 5000; oprit: nu) run_end: None  corect: refuza
+REZULTAT: azi 1 gresite din 6 (fata de run_end: 1 deosebiri); reparat 0 gresite din 6

@@ -1889,3 +1889,23 @@ Blocul din `auto.rs` e identic cu `reparatii-5/T84/RO84-2.diff` (doar mutat cu 1
 
 ### Primele, acum
 1. **RO86-1** (stick-ul care raportează restul greșit nu mai poate fi citit; pachetul scurt trece nevăzut) · 2. RO84-4 (probabil) · 3. RO55-1 (probabil) · 4. RO55-2 (probabil) · 5. RO77-2 · 6. RO79-3 · 7. RO84-5 · 8. mărunt B (rândul gol în fișierul de ieri). RO84-1/2/3 și RO85-1 sunt în `main` (P6-743, P6-744, P6-746).
+
+## Trecerea 87 (2027-01-01 14:10–14:15) — `main` `5cbcf766..0f38acb4` (P6-748, P6-749, P6-737, P6-750)
+
+Doar citire de cod; nimic pe placă, nimic în QEMU, nimic în depozitul OS. Proba pe procesor: `reparatii-5/T87/` (predicția 84, scrisă înainte: 5 / 6 — cazul 6 l-am prezis greșit, azi refuză și el). Partea de siguranță: neatinsă.
+**Noaptea 2** rulează încă pe `cc24ac5` (raportul nu e în hub; `rezultate/2027-01-01-noaptea-2/` are doar lista): niciun commit de mai jos nu e în ea.
+
+### A. P6-748 (`4fcdc9ad`) = RO86-1 la literă — sigur
+Rândurile `+` / `-` din `storage.rs` sunt identice cu `reparatii-5/T86/RO86-1.diff` (`diff` pe rândurile schimbate: nicio deosebire). `queue` pune un singur TRB Normal pe transfer (`xhci.rs` r. 453), deci „TRB Transfer Length” din eveniment e restul întregului transfer (sigur).
+
+### B. P6-749 (`28a89ec0`) — doar proba `tools/telecomanda-cec3-test.py`, nucleul neatins — sigur. Nimic pentru placă.
+
+### C. P6-737 (`a938bad2`) — `antrenare model-pe-stick ultimul`: scrie doar sub `/usb/kgr-din-os`, prin același `copy` (`.part`, recitire, nimic peste alt fișier) — sigur
+Lista albă primește doar `ultimul` / `ultimul-513` singure (`ultimul 4` refuzat); `step_of` primește și numele cu `-k`. Nu scrie nimic pe `/disk`, nu atinge `punct.ck`. Pentru proba din cerere (după noaptea 2, oprită la buget sau la ultimul pas): modelul luat e al nopții 2 (sigur).
+**RO87-1 — mărunt (trimite pe un drum rău), sigur.** `last_model` (r. 466–471) ia orice `oprit` drept capăt, și `oprit faza pe bucati incheiata`; `run_end` (regula lui `punct-nou`, T47-3) spune că acela nu e capăt. La capătul fazei nu se scrie model, deci `ultimul` se oprește cu „nu e modelul pasului N (`antrenare model-513` îl scrie)”; urmat, sfatul scoate modelul fazei întâi, punctul fazei devine „scos ca model” (`ckpt_513_guard` r. 24564) și poate fi scris peste de alt rând, iar `ultimul` copiază apoi modelul fazei întâi ca „al ultimei rulări terminate”. Se ajunge aici doar dacă al doilea rând al nopții (faza a doua) e refuzat sau tăiat înainte de primul lui punct (probabil rar). **Reparația:** `reparatii-5/T87/RO87-1.diff` (4 rânduri: `run_end(&h) != Some(true)` → „nu e terminata”; `git apply --check` + `cargo check` pe `0f38acb4` trec). Proba: `rezultat_t87.txt` (azi 1 greșit din 6, reparat 0). QEMU: în `antrenare-model-pe-stick-ultimul`, un punct la capătul fazei + un model al pasului lui → `REFUZAT`, nimic pe stick.
+
+### D. P6-750 (`30804161`) = RO84-5 cum l-am scris în cuvinte — sigur
+Ctrl+L cu o îndreptare începută nu mai deschide lista (singurul drum spre „alt model”: `open_list` se cheamă doar din Ctrl+L și din `--fereastra-modele` la pornire); rândul cu cele nehotărâte se scrie și la alegerea altui model, și la închiderea ferestrei. Nimic pentru placă.
+
+### Primele, acum
+1. RO84-4 (probabil) · 2. RO55-1 (probabil) · 3. RO55-2 (probabil) · 4. RO77-2 · 5. RO79-3 · 6. **RO87-1** · 7. mărunt B din trecerea 86 (rândul gol în fișierul de ieri) · 8. RO83-1. RO86-1 și RO84-5 sunt în `main` (P6-748, P6-750).
