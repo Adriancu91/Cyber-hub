@@ -1,1 +1,1 @@
-liber · terminat 2026-12-31 16:26 · următorul pas: după notele liniei noi (1 ian) aritmetica pazei față de 1,124434; după 4 ian HARTA_A2_DESCRIERE → CAI_A2.json
+ocupat · început 2027-01-01 16:27 · sarcina: pre-înregistrarea nopții 2 citită înaintea notelor (paza română, pragul 1,124434, semnul de tocire) · estimat gata: 17:30
