@@ -1,1 +1,1 @@
-ocupat · început 2027-01-01 04:38 · sarcina: C-216 lista nopții 2 (continuare din pasul 193803) + tabelul steagurilor OS · estimat gata: 06:15
+liber · terminat 2027-01-01 04:46 · următorul pas: C-216 lista nopții 2 — cele trei cifre din pachetul lui Kronos în șablon (.txt + sumă); P6-737 model-pe-stick ultimul; CI pe 3e33d25
