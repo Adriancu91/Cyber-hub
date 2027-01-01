@@ -1325,3 +1325,22 @@ sursă („Declarați”, o literă lipsă).
 - **Recomand (a).** E foarte puțin (2.360 de cuvinte), deci prioritate mică; pe TUF ar fi doar pasul 2 al rețetei v0.4 plus
   rândul nou din `corecturi.tsv` (sub o secundă, fără descărcare).
 
+
+## Î99 (aprobare, punctele 2, 3, 5 și 7; 1 ian 2027, tura 68) — VoxPopuli, discursurile în română din Parlamentul European 2009–2020 (catalog 9.30)
+Fișa: `rafturi/voxpopuli-ro.md`. Licența citită pe fișa setului: CC0, cu trimitere la avizul Parlamentului (cel citit de
+centru la Î68). Text scris de oameni (stenogramele plenului), discursuri ținute în română, 739 mii de jetoane (SCRIS DE
+SURSĂ), din care cea mai mare parte 2012–2020, ani pe care Europarl v7 nu îi are. Se aduce ușor: doar coloanele de text,
+sub 10 MB (SOCOTIT), fără sunet. Proba de 30: **23 / 30 curate**; cusurul mare e făcut de pregătirea setului: **toate
+cratimele au fost scoase** („m am”, „într adevăr”), semn în 10,2 % din bucăți.
+- (1) Cratima — variante: (a) o regulă de program care pune cratima la loc doar în tipare sigure, scrise într-un tabel în
+  hub (`într o`, `dintr o`, `m am`, `s a`, `l am`, `-ul` / `-ului` după nume străine…), cu numărătoarea schimbărilor, iar
+  bucățile cu tipare nesigure („a făcut o”) rămân cum sunt; (b) fără îndreptare: raftul intră „cu cratima lipsă”, scris pe
+  etichetă; (c) raftul rămâne deoparte. **Recomand (a)**, cu proba de 30 refăcută după regulă (ținta 9 / 10).
+- (2) Politica și oamenii: discursuri politice, cu nume de politicieni în viață (o bucată din 30 acuză pe nume). Variante:
+  (a) se iau ca raft separat „discursuri politice”, cu `speaker_id` și `gender` neaduse, în niciun set fără Adrian; (b) nu se
+  iau. **Recomand (a)**: sunt discursuri publice ale unor oameni în funcție, ca la Europarl.
+- (3) Dublura cu Europarl: recomand să scot ședințele dinainte de decembrie 2011 (16 % din bucăți, după validare).
+- (4) Împărțirile `validation` și `test` sunt ale unui examen de recunoaștere a vorbirii, nu ale lui Kronos; recomand să
+  le iau și pe ele. Dacă `examene` le vrea pentru notare, le las afară.
+- (5) Dacă „da”: scriu rețeta (cereri de interval pe cele 7 fișiere, doar 2 coloane, sumele), Laboratorul o rulează (sub
+  10 MB, câteva minute), apoi proba de 30 pe discursurile lipite. Prioritate mică–medie (~0,6–0,7 mil. de cuvinte).

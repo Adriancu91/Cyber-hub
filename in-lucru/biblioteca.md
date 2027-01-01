@@ -1,1 +1,1 @@
-ocupat · început 2027-01-01 20:38 · sarcina: catalog 9.28–9.29 DE RECITIT, apoi pasul din coadă fără întrebare deschisă · estimat gata: 21:45
+liber · terminat 2027-01-01 20:48 · următorul pas: după Î99 rețeta voxpopuli-ro; după Î88 proba de 30 pe D08, D09 și cioturile D04; după Î91–Î98 rețetele revistelor și legile md; altfel alte seturi RO de pe HF cu licență pe fișă
