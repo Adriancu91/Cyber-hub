@@ -1,0 +1,58 @@
+################ B-KRONOS (reteta 0, fara bucati, antetul K = 4 al uneltei de amestec) ################
+  comanda_windows: python -X utf8 unelte/laborator_date.py --reteta 0 --minute 720.0 --minute-bucati 0.0 --samanta 20270101 --iesire lucru/linia_noua_16x768_n2 --straturi 16 --lot 6 --adunare 4 --rata 0.0003 --incalzire-minute 36.0 --racire-minute 180.0 --fara-r1 --martori
+== antrenare verifica-pachet (biblioteca, fara start): REFUZAT ==
+  ATENTIE rețeta e 16 × 768: OS-ul de azi (main / cand-801k) pornește din pachet (--start-pachet) doar 12 × 768; BUN aici nu înseamnă că noaptea pornește — trebuie candidatul care ia forma din rețetă (L2)
+  REFUZ   reteta.json: rețeta 0: noaptea (--faza-bucati) cere rețeta 1, cu faza pe bucăți
+  REFUZ   ferestre.bin: K = 4, rețeta cere 1
+  (3 verificari bune)
+== KronosArgs (copiaza-pachet / --start-pachet / --rata-kronos) ==
+  buget 43200 s, bucati 0 s, incalzire 2160 s, racire 10800 s, varf 0.0003, k_bucata 1
+  check_windows: Err("InvalidArgument(\"ferestre.bin: K differs from the recipe\")")
+  rata la ceasul       1 s: 1.3889e-7 (0.05 % din varf)
+  rata la ceasul      60 s: 8.3333e-6 (2.78 % din varf)
+  rata la ceasul    2160 s: 3.0000e-4 (100.00 % din varf)
+  rata la ceasul   20000 s: 3.0000e-4 (100.00 % din varf)
+  rata la ceasul   32400 s: 3.0000e-4 (100.00 % din varf)
+  rata la ceasul   40000 s: 8.8889e-5 (29.63 % din varf)
+  rata la ceasul   43000 s: 5.5556e-6 (1.85 % din varf)
+  rata la ceasul   43199 s: 2.7778e-8 (0.01 % din varf)
+################ B-K1 (reteta 0, antetul K = 1) ################
+  comanda_windows: python -X utf8 unelte/laborator_date.py --reteta 0 --minute 720.0 --minute-bucati 0.0 --samanta 20270101 --iesire lucru/linia_noua_16x768_n2 --straturi 16 --lot 6 --adunare 4 --rata 0.0003 --incalzire-minute 36.0 --racire-minute 180.0 --fara-r1 --martori
+== antrenare verifica-pachet (biblioteca, fara start): REFUZAT ==
+  ATENTIE rețeta e 16 × 768: OS-ul de azi (main / cand-801k) pornește din pachet (--start-pachet) doar 12 × 768; BUN aici nu înseamnă că noaptea pornește — trebuie candidatul care ia forma din rețetă (L2)
+  REFUZ   reteta.json: rețeta 0: noaptea (--faza-bucati) cere rețeta 1, cu faza pe bucăți
+  (3 verificari bune)
+== KronosArgs (copiaza-pachet / --start-pachet / --rata-kronos) ==
+  buget 43200 s, bucati 0 s, incalzire 2160 s, racire 10800 s, varf 0.0003, k_bucata 1
+  check_windows: Ok(())
+  rata la ceasul       1 s: 1.3889e-7 (0.05 % din varf)
+  rata la ceasul      60 s: 8.3333e-6 (2.78 % din varf)
+  rata la ceasul    2160 s: 3.0000e-4 (100.00 % din varf)
+  rata la ceasul   20000 s: 3.0000e-4 (100.00 % din varf)
+  rata la ceasul   32400 s: 3.0000e-4 (100.00 % din varf)
+  rata la ceasul   40000 s: 8.8889e-5 (29.63 % din varf)
+  rata la ceasul   43000 s: 5.5556e-6 (1.85 % din varf)
+  rata la ceasul   43199 s: 2.7778e-8 (0.01 % din varf)
+################ A-SCURT (reteta 1, bucati 1 minut, K = 4) ################
+  comanda_windows: python -X utf8 unelte/laborator_date.py --reteta 1 --minute 720.0 --minute-bucati 1.0 --samanta 20270101 --iesire lucru/linia_noua_16x768_n2 --straturi 16 --lot 6 --adunare 4 --rata 0.0003 --incalzire-minute 36.0 --racire-minute 180.0 --fara-r1 --martori
+== antrenare verifica-pachet (biblioteca, fara start): BUN ==
+  ATENTIE rețeta e 16 × 768: OS-ul de azi (main / cand-801k) pornește din pachet (--start-pachet) doar 12 × 768; BUN aici nu înseamnă că noaptea pornește — trebuie candidatul care ia forma din rețetă (L2)
+  (4 verificari bune)
+== KronosArgs (copiaza-pachet / --start-pachet / --rata-kronos) ==
+  buget 43200 s, bucati 60 s, incalzire 2160 s, racire 10800 s, varf 0.0003, k_bucata 4
+  check_windows: Ok(())
+  rata la ceasul       1 s: 1.3889e-7 (0.05 % din varf)
+  rata la ceasul      60 s: 8.3333e-6 (2.78 % din varf)
+  rata la ceasul    2160 s: 3.0000e-4 (100.00 % din varf)
+  rata la ceasul   20000 s: 3.0000e-4 (100.00 % din varf)
+  rata la ceasul   32400 s: 3.0000e-4 (100.00 % din varf)
+  rata la ceasul   40000 s: 8.8889e-5 (29.63 % din varf)
+  rata la ceasul   43000 s: 5.5556e-6 (1.85 % din varf)
+  rata la ceasul   43199 s: 2.7778e-8 (0.01 % din varf)
+################ A-ZERO (reteta 1, bucati 0 minute, K = 4) ################
+  comanda_windows: python -X utf8 unelte/laborator_date.py --reteta 1 --minute 720.0 --minute-bucati 0.0 --samanta 20270101 --iesire lucru/linia_noua_16x768_n2 --straturi 16 --lot 6 --adunare 4 --rata 0.0003 --incalzire-minute 36.0 --racire-minute 180.0 --fara-r1 --martori
+== antrenare verifica-pachet (biblioteca, fara start): REFUZAT ==
+  ATENTIE rețeta e 16 × 768: OS-ul de azi (main / cand-801k) pornește din pachet (--start-pachet) doar 12 × 768; BUN aici nu înseamnă că noaptea pornește — trebuie candidatul care ia forma din rețetă (L2)
+  REFUZ   reteta.json: OS-ul ar refuza comanda_windows: rețeta 1 cere --k ≥ 2 și --minute-bucati > 0
+  (3 verificari bune)
+== KronosArgs: REFUZAT InvalidArgument("kronos command: recipe 1 needs --k >= 2 and --minute-bucati > 0") ==

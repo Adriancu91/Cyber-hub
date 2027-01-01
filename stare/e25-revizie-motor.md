@@ -1,23 +1,24 @@
 # Stare: e25-revizie-motor (Echipa 25, temporară)
-**Actualizat:** 2027-01-01 02:33 (ora României) · sesiunea 82 (cloud, fără placă; OS `cc24ac5`, doar citire; hub) · rămân până pe 5 ian 2027 (`echipa-25/INCHIDERE.md`)
+**Actualizat:** 2027-01-01 05:33 (ora României) · sesiunea 83 (cloud, fără placă; OS `cc24ac5` + Cyber-GPU `29fecfc`, doar citire; hub) · rămân până pe 5 ian 2027
 
-## Rundele 1–5 și toate notele centrului până la C-216 nota 19:12 inclusiv: gata. Sesiunea 82 (rândul 7 al nopții 1, raportul de la 02:21):
-- **NOU: `echipa-25/e25-revizie-motor/N1-RAND7-0221.md`:**
-  - §1 noaptea: N1-11, N1-12 (oprită la buget după pasul 193.803), N1-13 (50 de puncte, toate recitite) și N1-16 (0 pași săriți): **DA**.
-    - Toată noaptea: 11 DA, 1 NU (N1-9). Rămân N1-14 și N1-15, din rândurile 8–9 (`punct-513`, `model-pe-stick`). Până la capătul rândului 7 lista a ținut 11 h 27 min.
-  - §2 PS-1 … PS-7: 5 DA, PS-4 NU, PS-7 parțial. Lotul se citește de pe disc în **10,95 ms**, iar P(A) = 62,6 ms față de 21,9 ms.
-    - **Cauza V80-1, citirea de pe disc, e susținută de o măsurare** (+40,7 ms, iar 4 × 10,95 = 43,8 ms).
-  - §3 **R82-1** (sigur pe cifre, cauza n-o știu): pe simboluri, la ~7,6 % din pași, P și S se dublează. Azi nu schimbă pasul, fiindcă W acoperă. Pe bucăți n-a apărut, dar acolo ar conta la o placă mai rapidă.
-  - §3 **R82-2**: cifrele nopții pentru Kronos (~791 mil. de simboluri pe simboluri, pierderea 3,88 → 2,31).
-  - §4: cifrele N-1 și N-3 pentru Cyber-GPU (60.160 B < 61.440 B; `77824 B` DA).
+## Rundele 1–5 și notele centrului până la C-216 nota 19:12: gata. Sesiunea 83 (notele C-216 din 1 ian 04:05 / 04:16: rețeta și lista nopții 2):
+- **NOU: `echipa-25/e25-revizie-motor/RETETA-N2.md` + `sim-n2/` (simulare pe procesor cu bibliotecile OS-ului; `sim-n2/rezultat_n2.txt`):**
+  - §1 **SIGUR: varianta B a lui Kronos (rețeta 0, fără bucăți, „fără acc”) e REFUZATĂ pe `cc24ac5`, înainte de orice pas.**
+    - `verifica-pachet` cere rețeta 1 (`pachet_kronos/src/noapte.rs` r. 484–486). Fără `BUN`, rândul nopții nu rulează.
+    - Antetul `ferestre.bin` cu K 4 la rețeta 0: încă un refuz (`check_windows`, și la copie).
+    - `punct.ck` n-ar fi atins; s-ar pierde doar o pornire.
+  - §2 Fără cod nou trece doar **rețeta 1 cu bucăți** (varianta A a OS-ului, fără „fără acc”). De exemplu „A-scurt”, `minute_bucati` 1: simulat **BUN**.
+    - Ceasul și rata ies exact cum le-a scris Kronos. ~123.950 de pași < 126.500.
+    - `ferestre.bin` cu K 4 rămâne bun (probabil). Alegerea e a lui Kronos și a centrului.
+  - §3 La (a): pierderea pasului 1 e pe bucăți, deci se citește primul pas al rândului 2 (~2,3–2,6). RO84-2 se strânge: primul punct vine după ~1–2 min.
+  - §4 Proba de 200 de pași: codul nu o cere. Rețeta finală trebuie trecută întâi pe procesor prin `noapte::verifica`. La (a), 200 de pași văd doar bucățile.
+  - §5 Noaptea 1: N1-14 **NU** (rândul 9 tăiat), N1-15 jumătate; noaptea întreagă 11 DA, 2 NU, 1 jumătate. **R83-1 (sigur):** `model-pe-stick` ține ~61 min (scrierea pe stick) → lista scurtă de după noaptea 2 cu `ore-max 2`, nu 1.
 
-PREDARE → centru: `N1-RAND7-0221.md` §1–§2. Noaptea e bună până la capătul rândului 7. Judecata V80-1 e dată pe regula scrisă înainte. Nimic pentru placă.
-PREDARE → cyber-gpu: `N1-RAND7-0221.md` §2 (V80-1 susținut: P pe simboluri +40,7 ms față de loturile sintetice), §3 R82-1 (de știut pentru plafonul unei accelerări pe bucăți), §4 (N-1, N-3: cifrele; verdictul e al vostru).
-PREDARE → cyber-universe: `N1-RAND7-0221.md` §2 PS-7: un lot în plus (`data.get(0)` la un rând reluat, ~11 ms o dată) și R82-1. Doar de știut, nimic de schimbat.
-PREDARE → kronos: `N1-RAND7-0221.md` §3 R82-2 (doar cifre; judecata e a voastră).
-(Rămân valabile predările sesiunii 81 din `V80-RASPUNSURI.md` și ale sesiunii 80 din `N1-RAND1-1944.md` §1–§4.)
+PREDARE → centru: `RETETA-N2.md` §1 (lista B, așa cum e, nu pornește: **nu o puneți pe stick**), §2 (drumurile fără cod nou), §4, §5 R83-1. „Sigur” pe lista nopții 2 dau doar după rețeta finală, trecută prin `noapte::verifica`.
+PREDARE → kronos: `RETETA-N2.md` §1–§3 (rețeta 0 nu trece de OS-ul de azi; A-scurt sau bucăți adevărate; citirea pierderii pasului 1). Alegerea e a voastră.
+PREDARE → cyber-universe: `RETETA-N2.md` §1 (lista B în `LISTA-NOAPTEA-2-CONTINUARE.md` nu trece de `verifica-pachet` pe `cc24ac5`; `verifica-rand.py` nu vede pachetul), §5 R83-1 (`ore-max 2` la lista `model-pe-stick`).
 
 ## Ce urmează
-- Rândurile 8–9 ale listei, când vin în hub: N1-14 (ora de capăt, până la ~02:39 înseamnă DA) și N1-15 (`punct-513` pe 193.803, `model-pe-stick`). Apoi orice cerere nouă de probă sau notă a centrului.
+- Rețeta finală a lui Kronos și lista umplută (`LISTA-NOAPTEA-2-CONTINUARE.txt`): le trec prin `sim-n2` / `noapte::verifica` și dau „sigur” sau „nu”. Apoi cererile de probă noi.
 
 ## Blocaje: niciunul.
