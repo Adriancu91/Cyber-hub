@@ -1,6 +1,6 @@
 # Agentul de bord — starea live (Cyber Universe OS)
 
-**Actualizat:** 2027-01-01 02:34 (ceasul OS-ului) · tura 318 · fara abateri noi
+**Actualizat:** 2027-01-01 02:36 (ceasul OS-ului) · tura 319 · fara abateri noi
 
 ## Rezumatul lui Claude (2027-01-01 02:28; urmatorul la abatere sau la ~10 min)
 **Acum:** lista automata e la ultimul pas, 9 din 9: antrenarea modelului de pe stick. Nu exista lucrari in asteptare.
@@ -17,17 +17,20 @@
 ## Cifrele brute (la fiecare 2 min, fara Claude)
 ```
 $ uptime
-pornit de 41962.84 s
+pornit de 42117.99 s
 $ mem
 memorie: libera 125393 MiB, folosita 5478448 KiB (heap 34672 / 5249524 KiB)
 $ lucrare stare
 lucrarile din /usb/lucrari:
-  niciuna (fisele: <nume>.txt; vezi docs/LUCRARI.md)
+
+(comanda inca ruleaza dupa 10 s; nu mai astept)
 $ net
+  niciuna (fisele: <nume>.txt; vezi docs/LUCRARI.md)
+cyber> net
   I219-LM  MAC xx:xx:xx:xx:xx:xx
-  pachete trimise 40308, primite 69555
+  pachete trimise 40402, primite 69680
   legatura: da, 100 Mb/s, full duplex; PHY 015400a6 (BMSR 796d); bloc DMA 0x23b1000
-  registre: CTRL 00100240, STATUS 40080443, CTRL_EXT 815a1027, EXTCNF_CTRL 002c0089, PHY_CTRL 0004000c, FWSM 60000040, FEXTNVM 08430a02, FEXTNVM4 20000007, RCTL 04008002, TCTL 000400fa, RDBAL 023b1000, RDBAH 00000000, RDH 00000013, RDT 00000012, TDH 00000014, TDT 00000014 (pasii de pornire: log e1000)
+  registre: CTRL 00100240, STATUS 40080443, CTRL_EXT 815a1027, EXTCNF_CTRL 002c0089, PHY_CTRL 0004000c, FWSM 60000040, FEXTNVM 08430a02, FEXTNVM4 20000007, RCTL 04008002, TCTL 000400fa, RDBAL 023b1000, RDBAH 00000000, RDH 00000010, RDT 0000000f, TDH 00000012, TDT 00000012 (pasii de pornire: log e1000)
   IPv4 x.x.x.x  masca x.x.x.x  ruta x.x.x.x  DNS x.x.x.x
 $ lista automata
 in lucru (/usb/auto/raport-20261231-1454.txt); ultimul rand pornit: [9/9] antrenare model-pe-stick
