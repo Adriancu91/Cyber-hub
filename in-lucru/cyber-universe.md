@@ -1,1 +1,1 @@
-ocupat · început 2027-01-01 12:45 · sarcina: CI roșu pe 4553a97 (telecomanda-cec3, cursă la „gata”) → P6-749 · estimat gata: 13:40
+liber · terminat 2027-01-01 12:59 · următorul pas: CI pe a938bad; P6-741 discul (cifra întâi, după noaptea 2); P6-739
