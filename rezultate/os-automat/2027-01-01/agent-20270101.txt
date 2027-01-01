@@ -282,3 +282,27 @@ Rețeaua merge normal, la 100 Mb/s.
 
 **Abateri:** nu sunt erori sau avertismente. Placa raporteaza un motiv de incetinire cu codul 4, care nu e de temperatura. Testul e inca in lucru.
 
+2027-01-01 11:24 tura 51
+**Ce ruleaza:** lista automata e la pasul 6 din 7, un test al placii video planificat la 126.500 de pasi, pornit de aproximativ 1 h 56 min. Nu exista lucrari in coada. Reteaua e conectata (100 Mb/s).
+**Placa video:** 67 °C, nucleul la 1920 MHz cu incarcare 99, memoria la 9501 MHz cu incarcare 71. Consuma 274 W din limita de 290 W (circa 94%).
+**Memoria calculatorului:** aproximativ 4,9 GiB folositi si 122,7 GiB liberi.
+**Abateri:** nu apar erori sau avertismente. Jurnalul nu arata pasul curent, viteza sau pierderile, deci progresul testului nu se vede. Placa raporteaza o incetinire cu codul 0x04, care nu e de la temperatura. Testul 6/7 e inca in lucru.
+
+2027-01-01 11:35 tura 56
+**Ce ruleaza:** automatizarea e la testul 6 din 7 (test-placa, planificat pentru 126.500 de pasi). Calculatorul e pornit de aproximativ 2 ore si 6 minute.
+
+**Placa video:** 66,7 °C, incarcare 99 la nucleu si 71 la memorie (valori brute). Consuma 270,8 W din limita de 290 W, ceasul nucleului e la 1920 MHz, iar al memoriei la 9501 MHz, in starea de performanta maxima (P0).
+
+**Memoria calculatorului:** sunt folositi circa 4,9 GiB si sunt liberi circa 122,7 GiB. Reteaua e conectata (100 Mb/s).
+
+**Abateri:** nu apar erori sau avertismente. Placa raporteaza un motiv de incetinire (cod 0x04), dar nu e de la temperatura. In jurnal nu apar inca pasii facuti, viteza sau pierderile testului, asa ca nu se vede cat a avansat.
+
+2027-01-01 11:46 tura 61
+**Ce ruleaza:** lista automata e la testul 6 din 7 (test pe placa video, 126.500 de pasi). Jurnalul nu arata inca pasul curent, viteza sau pierderile. Calculatorul e pornit de aproximativ 2 ore si 17 minute.
+
+**Placa video:** 67 °C, incarcata 100% (memoria ei 69%), nucleu la 1920 MHz, memorie la 9501 MHz. Consuma aproximativ 275 W, din limita de 290 W.
+
+**Memoria calculatorului:** ocupa aproximativ 4,9 GiB, libera aproximativ 123 GiB. Reteaua merge (100 Mb/s).
+
+**Abateri:** nicio eroare si niciun avertisment. Placa raporteaza un motiv de incetinire (cod 0x04), dar nu din cauza caldurii. In jurnal apare des o nota „C-55 gpu lant: fereastra cu Adrian (P6-42)”.
+
