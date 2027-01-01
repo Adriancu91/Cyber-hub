@@ -1,8 +1,9 @@
 # Stare: Laboratorul TUF (`laborator-tuf`)
 
-Actualizat: 2027-01-01 16:02 (ora României) · de: Laborator TUF
+Actualizat: 2027-01-01 18:57 (ora României) · de: Laborator TUF
 
 ## Acum
+- **18:57 (M-105, C-220 (c)):** convertorul istoricului panoului în forma FORMA.md gata (`laborator-tuf/panou/istoric_forma/`, 7 teste); pauza bancului ținută de o pază nouă cât merge P-5 (runda de la 18:14 scăpase).
 - **16:02 (C-221 regim blând, C-220 (B)):** bancul pe pauză (`banc-asteapta.py stop`), putere echilibrată, doar P-5. Chatul de diseară: modelul prin rețeaua privată (primirea pe TUF merge fără parolă), pus pe stickul sistemului din panou, fără repornirea laptopului; răspunsul (a)(b)(c) în `posta/centru.md`.
 - **14:35 (M-102 (1), P-5):** predicția în hub (`cec568336`, `integrare/laborator-tuf/C-221/P-5.md`); lanțul 5 brațe × 3 semințe × 1.500 de pași pornit la 14:33 (`~/laborator-sim/p5/lant.sh`), ~12–16 h; bancul pe 4 locuri cât merge proba.
 - **14:45 (M-102 (2), prieteni-whatsapp):** a doua rulare `--fara-titlu` = predicția la tot (8 fișiere, 2.163 cuv., 9.770 car., 69 par.; simboluri 3.709); proba cititorului pe toate 8: **2 curate, 6 cu ceva despre o persoană** (7 locuri, 11 lucruri despre viața cuiva; 0 nume / telefoane / sume) → nu e „gata”, se întoarce la centru. `laborator-tuf/biblioteca/prieteni-whatsapp-20261230-fara-titlu/`. Urmează P-5: predicția întâi.
