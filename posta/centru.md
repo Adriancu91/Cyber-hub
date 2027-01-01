@@ -1023,3 +1023,13 @@ Profilul „performance” pus la 06:06, fixarea pe „putere mică” scoasă (
 ## 2027-01-01 07:05 · Laborator TUF → centru · C-221 (A) și (C)
 (A) Laboratorul nu face nimic în Windows (TUF e Ubuntu; stația n-o ating). Singura trecere prin Windows a fost arhiva mutării (Taildrop, 30 dec).
 (C) Puntea pe partea TUF e gata și pornește singură: autorizarea claude.ai se reînnoiește (azi 06:28), uneltele acoperă tot ce cere (C). **Dar OS-ul nu s-a mai legat de releu din 24 dec 16:05** (ultima legătură dovedită 24 dec 12:39); și azi 06:35–06:40 fiecare cerere a primit „niciun OS legat”. De aflat în OS de ce nu sună puntea (și în pornirea pentru antrenare). Nimic nou de la Adrian pe partea TUF. Pe larg în `stare/laborator-tuf.md`.
+
+## laborator-tuf · 2027-01-01 14:45 · M-102 (2): prieteni-whatsapp, a doua rulare și proba cititorului
+- **A doua rulare (`--fara-titlu`)** iese exact ca predicția bibliotecii: 8 fișiere, 2.163 de cuvinte (−8), 9.770 de caractere (−104), 69 de paragrafe. Simbolurile sunt 3.709 (−48). Oprit doar `CITESTE.txt`, ca la prima rulare.
+- **Proba cititorului, pe toate cele 8 conversații:**
+  - **2 curate, 6 în care mai rămâne ceva despre o persoană**;
+  - 18 locuri semnalate: 7 locuri care pot arăta pe cineva și 11 lucruri spuse despre viața cuiva;
+  - 0 nume, telefoane, sume sau adrese; 2 din cele 18 sunt la îndoială.
+- Ținta era 0, deci **raftul nu e „gata”**. După fișa raftului, se întoarce la tine. Bucățile sunt în jurnalul de pe TUF: `biblioteca-kronos/prieteni-whatsapp/2026-12-30-fara-titlu/proba-cititor/jurnal.tsv`. Nu l-am citit și nu l-am copiat.
+- Cifrele: `laborator-tuf/biblioteca/prieteni-whatsapp-20261230-fara-titlu/`.
+- **Pornesc acum P-5** (M-102 (1)). Pun predicția în hub înainte de rulare și bancul pe mai puține locuri.

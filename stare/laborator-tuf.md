@@ -1,8 +1,9 @@
 # Stare: Laboratorul TUF (`laborator-tuf`)
 
-Actualizat: 2027-01-01 08:30 (ora României) · de: Laborator TUF
+Actualizat: 2027-01-01 14:45 (ora României) · de: Laborator TUF
 
 ## Acum
+- **14:45 (M-102 (2), prieteni-whatsapp):** a doua rulare `--fara-titlu` = predicția la tot (8 fișiere, 2.163 cuv., 9.770 car., 69 par.; simboluri 3.709); proba cititorului pe toate 8: **2 curate, 6 cu ceva despre o persoană** (7 locuri, 11 lucruri despre viața cuiva; 0 nume / telefoane / sume) → nu e „gata”, se întoarce la centru. `laborator-tuf/biblioteca/prieteni-whatsapp-20261230-fara-titlu/`. Urmează P-5: predicția întâi.
 - **08:30 (C-221 D, studiul lui Adrian):** iau doar **P-5** (pe procesorul TUF, fără placă, fără antrenare; cele 4 brațe × 3 semințe pe 4 × 256, ≥ 1.500 de pași): pot s-o rulez cu unealta mea `cantar_mic`/`cantar_gpu` pe procesor, câteva ore, lângă banc (îl trec pe mai puține locuri cât merge); **n-o pornesc** până nu o cere centrul după hotărârea lui Adrian. Restul (A–D pe placă, `opt_step`) nu e al laboratorului.
 - **07:05 (C-221):** tabelul (A) și partea (C) scrise mai jos: puntea e gata pe TUF, dar **OS-ul nu s-a mai legat de releu din 24 dec**.
 - **06:06:** putere plină la loc („performance”), cu „da”-ul lui Adrian din chat; bateria 83 %, încarcă.
