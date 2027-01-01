@@ -1,1 +1,1 @@
-ocupat · început 2027-01-01 18:10 · sarcina: predarea e25-revizie-motor PB1-569 §1–§3 (martorul pozitiv PB-1, punctul de pornire) · estimat gata: 19:20
+liber · terminat 2027-01-01 18:45 (sesiunea 570) · următorul pas: nimic în coadă; P-5 (TUF) citit ca informație când apare; PB-1 (M / B / C) la comanda rândului 3, cu forma OS „start din punct, rată fixă”; proba 20 × 768 după candidat; F7N după 5 ian
