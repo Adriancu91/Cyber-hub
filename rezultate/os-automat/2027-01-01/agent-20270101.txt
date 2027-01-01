@@ -713,3 +713,34 @@ Rețeaua merge normal, la 100 Mb/s.
 
 **Abateri:** nicio eroare si niciun avertisment. Placa raporteaza un motiv de incetinire (cod 0x4), dar nu din cauza temperaturii. Se repeta des nota „C-55 gpu lant: fereastra cu Adrian (P6-42)”, cu scrieri de rutina in registrul placii.
 
+2027-01-01 19:31 tura 276
+**Ce ruleaza:** lista automata e la pasul 6 din 7, testul pe placa video (planificat pentru 126.500 de pasi). Jurnalul nou nu arata inca pasi facuti, viteza sau pierderi. Calculatorul e pornit de circa 10 ore.
+
+**Placa video:** 67 °C, incarcata 97-99%, memoria ei 70-74%. Ceasuri: 1920 MHz nucleul, 9501 MHz memoria, la performanta maxima (P0). Consuma circa 274 W din limita de 290 W.
+
+**Memoria calculatorului:** aproximativ 4,9 GiB folositi, 122,7 GiB liberi.
+
+**Abateri:** nicio eroare sau avertisment. Placa e incetinita putin (cod 0x4), dar nu din cauza caldurii. Reteaua e conectata la 100 Mb/s. Nu exista lucrari in asteptare.
+
+2027-01-01 19:42 tura 281
+**Acum ruleaza:** lista automata, pasul 6 din 7, un test pe placa video planificat la 126.500 de pasi. Calculatorul e pornit de circa 10 ore si 13 minute. Nu exista lucrari in asteptare.
+
+**Placa video:** lucreaza la maximum (nucleu 100%, memorie 71%), la 1920 MHz si memoria la 9501 MHz. Temperatura e de aproximativ 67 °C, iar puterea de circa 277 W, sub limita de 290 W.
+
+**Memoria calculatorului:** sunt folositi aproximativ 4,9 GiB, iar liberi circa 123 GiB. Reteaua e conectata la 100 Mb/s.
+
+**Abateri:** nu apar erori sau avertismente. Placa raporteaza un motiv de incetinire (cod 4), dar nu e de la temperatura. Jurnalul nu arata progresul testului: pasul curent, viteza si pierderile lipsesc.
+
+2027-01-01 19:53 tura 286
+**Ce ruleaza:** lista automata e la pasul 6 din 7, un test pe placa video cu 126.500 de pasi planificati. Jurnalul nu arata inca pasul curent, viteza sau pierderile. Nu e nicio lucrare in /usb/lucrari.
+
+**Placa video:**
+- lucreaza 100% la nucleu si 69% la memorie;
+- temperatura e ~67,6 °C;
+- consuma ~274 W din limita de 290 W;
+- ruleaza la turatie maxima (starea P0), cu ceasurile la 1920 MHz pe nucleu si 9501 MHz pe memorie.
+
+**Calculatorul:** merge de ~10 ore 24 minute. Memoria e folosita ~4,9 GiB, iar liberi sunt ~122,7 GiB. Reteaua e conectata la 100 Mb/s.
+
+**Abateri:** nicio eroare sau avertisment. Placa raporteaza o incetinire cu codul 0x4, care nu e cauzata de temperatura. Jurnalul repeta de multe ori aceeasi scriere in registrul 0x1700 (nota „C-55 fereastra cu Adrian”), toate marcate ca informative.
+
