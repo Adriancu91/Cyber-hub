@@ -1,0 +1,26 @@
+diff --git a/user/src/bin/kronos.rs b/user/src/bin/kronos.rs
+index ba24f7dc..8bf42d8f 100644
+--- a/user/src/bin/kronos.rs
++++ b/user/src/bin/kronos.rs
+@@ -2625,11 +2625,16 @@ mod chat_win {
+                     }
+                     Err(e) => self.status = alloc::format!("NU s-a scris in fisierul indreptat: {}", e),
+                 },
+-                Act::Drop => {
+-                    self.review[k].done = Some(Act::Drop);
+-                    self.status = alloc::format!("scos: raspunsul la \"{}\" nu intra in fisierul indreptat", q);
+-                    println!("kronos: fereastra: indreptare: scos raspunsul {} din {}", n, of);
+-                }
++                // RO84-3 (the hub's `biblioteca/retete/chat-kronos/RETETA.md` §7 (a)): "scoate" writes the pair with an empty
++                // `Răspuns:` (FORMA.md: "scoasa prin raspuns gol"), so a missing pair means "not decided", not "removed".
++                Act::Drop => match self.day.add_beside(&self.review[k].orig.clone(), &self.review[k].q.clone(), "") {
++                    Ok(path) => {
++                        self.review[k].done = Some(Act::Drop);
++                        self.status = alloc::format!("scos: raspunsul la \"{}\" e in {} cu raspunsul gol (nu intra in raft)", q, path);
++                        println!("kronos: fereastra: indreptare: scos raspunsul {} din {} ({})", n, of, path);
++                    }
++                    Err(e) => self.status = alloc::format!("NU s-a scris in fisierul indreptat: {}", e),
++                },
+                 Act::Fix => {
+                     self.editing = Some(k);
+                     self.input = self.review[k].a.replace('\n', " ");

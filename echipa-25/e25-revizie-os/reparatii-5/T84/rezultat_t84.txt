@@ -1,0 +1,16 @@
+TRECE shift_hours: 31 dec 23:30 UTC +2 = 1 ian 01:30 anul urmator
+TRECE shift_hours: 1 mar 00:30 -2 = 29 feb (2028, bisect)
+TRECE shift_hours: 1 mar 00:30 -2 = 28 feb (2027)
+TRECE originalul la 23:58 e al zilei 2027-01-01: /usb/kronos/discutii/2027-01-01_model_513_pas_193803_7dd7f930-original.txt
+PICA  AZI: hotararea de la 00:02 merge langa originalul ei (are /usb/kronos/discutii/2027-01-02_model_513_pas_193803_7dd7f930-indreptat.txt)
+TRECE RO84-1: hotararea de la 00:02 merge langa originalul ei (/usb/kronos/discutii/2027-01-01_model_513_pas_193803_7dd7f930-indreptat.txt)
+TRECE RO84-1: titlul fisierului indreptat are ziua din nume (2027-01-01)
+TRECE RO84-1: in aceeasi zi numele e ca azi
+TRECE RO84-1: fara ceas: fara-data, titlul `fara data`, ca azi
+PICA  AZI: dupa punct-deoparte NU, randul lung NU ruleaza (punct.ck e pe disc)
+TRECE RO84-2: dupa punct-deoparte NU, randul lung NU ruleaza (punct.ck e pe disc)
+TRECE RO84-2: fara punct pe disc, randul ruleaza ca azi
+TRECE RO84-2: copia buna nu opreste nimic (antrenare punct-deoparte: GATA: /disk/an...)
+TRECE RO84-2: copia buna nu opreste nimic (antrenare punct-deoparte: /disk/antrenar...)
+TRECE RO84-2: un rand care nu citeste pachetul (antrenare punct-513) ruleaza
+2 picate

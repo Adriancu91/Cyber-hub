@@ -1,15 +1,15 @@
-# e25-revizie-os — starea (2027-01-01 02:14, Europe/Bucharest)
+# e25-revizie-os — starea (2027-01-01 05:23, Europe/Bucharest)
 
-**Pasul:** runda a cincea, **trecerea 83 gata**. Am citit `main` `40ed9a93..cefad75a` (P6-734) și am probat pe procesor filtrul din `tools/build.sh`. Doar citire de cod; nimic pe placă, nimic în QEMU, nimic în depozitul OS. Partea de siguranță: neatinsă. Raportul nopții 1 nu e încă în hub.
+**Pasul:** runda a cincea, **trecerea 84 gata**. Am citit `main` `cefad75a..13bfbb71` (P6-735 chatul care salvează, P6-736 șablonul nopții 2, citit pe `cc24ac5`) și raportul nopții 1; o probă pe procesor. Doar citire de cod; nimic pe placă, nimic în QEMU, nimic în depozitul OS. Partea de siguranță: neatinsă.
 
 ## Ce e predat și unde
-- `echipa-25/e25-revizie-os/RUNDA-5.md` „Trecerea 83”; `PREDICTIE-81.md` (6 / 6); proba `proba-83/proba_filtru.sh` + `proba-83/rezultat.txt`.
+- `echipa-25/e25-revizie-os/RUNDA-5.md` „Trecerea 84”; `PREDICTIE-82.md` (6 / 6); `reparatii-5/T84/` (`RO84-1.diff`, `RO84-2.diff`, `RO84-3.diff`, `CITESTE.md`, proba `ruleaza.sh` + `main.rs`, ieșirea `rezultat_t84.txt`).
 
-PREDARE → cyber-universe: P6-734 corect (sigur, urmărit de două ori): doar test; ștergerea din `build.sh` e în copia construirii (`$BUILD/disk-$MODE`), nu în `tests/kronos/`, iar scenariul are discul lui, deci niciun alt test nu-și pierde modelele; proba pe procesor a filtrului dă ce trebuie. RO83-1 mărunt: lista din partea P6-711 are acum 2 rânduri în loc de 5 (clicul „pe alt rând” cade pe modelul în folosință); dacă vreți, încă o copie `yy_q8_0.kgr` în `lista-proba`.
-PREDARE → centru (C-220, de știut): chatul din meniu deschide tot modelul vechi `kronos_513_q8_0.kgr` de pe stick; modelul noii linii se alege din „Modele Kronos”, de pe disc (`/disk/antrenare/punct-513/`). Copia lui `model-pe-stick` (`/usb/kgr-din-os/`) nu apare în listă (sigur). Nimic nou care să atingă noaptea 1 sau `punct.ck` / copia 117.064.
+PREDARE → centru (C-216, nota 04:05, lista nopții 2): din START cu modelul nopții 1 = sigur pe `cc24ac5` (din PUNCT nu se poate fără cod nou; fără `punct-nou` rândul scrie peste `punct.ck` 193.803, modelul lui rămâne). Drumul „start = model antrenat, m și v de la zero” a fost văzut pe placă pe 24 dec (A2, 12 × 768), la 16 × 768 nu. O probă de 200 de pași nu e cerută de cod; e utilă doar pentru pornirea rețetei noi (forma: lista probei din 31 dec cu `<NUME>` nou, nu scrie în `punct-513/`). **RO84-2 (sigur): pe `cc24ac5`, fără `punct-nou`, un NU al lui `punct-deoparte` nu oprește rândul** → la pasul 4.000 m și v ale lui 193.803 se pierd. Pe mână: după o pană în primele ~15 min, înainte de a pune lista din nou, în raportul tăiat trebuie să scrie `punct-deoparte: GATA` (sau „deja deoparte”), altfel întâi se scoate `.nou`; la pornire, rândul `punct-deoparte` citit înainte de pasul 4.000 (NU → oprire de urgență). RO84-4 (probabil, rar): `cc24ac5` n-are RO77-1 → citiți și rândul `copiaza-pachet` (`PACHET BUN`) și pierderea pasului 1 (~9,85 = pachetul vechi).
+PREDARE → cyber-universe: RO84-2 (lista, pentru candidatul următor), RO84-1 (chatul: hotărârea de după miezul nopții intră în fișierul îndreptat al zilei următoare → în raft ca „scris de Adrian”), RO84-3 (= cererea (a) a bibliotecii: „scoate” cu `Răspuns:` gol; testul QEMU de adus la zi) — diff-uri gata în `reparatii-5/T84/` (`git apply --check` pe `13bfbb71`; `cargo check` trece); RO84-5 mărunt, în cuvinte.
 
 ## Ce urmează
-Trecerea 84: raportul nopții 1 când vine (ferestrele adevărate pe bucăți la 16 × 768, acordul pentru alt rând, trecerea la simboluri, ~49 de puncte mari), ce mai intră în `main` după `cefad75a` (C-220 (A): fereastra de chat care salvează și cele trei acțiuni) și cererile de probă noi. Rămân până pe 5 ianuarie.
+Trecerea 85: rețeta lui Kronos și lista nopții 2 umplută (`LISTA-NOAPTEA-2-CONTINUARE.txt`, cele trei cifre), rezultatul listei scurte model-pe-stick 193803, ce mai intră în `main` după `13bfbb71` (P6-737) și cererile de probă noi. Rămân până pe 5 ianuarie.
 
 ## Blocaje
 Niciunul.
