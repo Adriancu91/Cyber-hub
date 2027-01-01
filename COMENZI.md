@@ -281,7 +281,7 @@ Regula întreagă: `REGULI.md` §5b. Pe scurt: (1) nu-i mai scrieți lui Adrian 
 
 ### C-220 · cyber-universe, laborator-tuf, kronos, biblioteca, centrul · CHATUL CU KRONOS CA SURSĂ DE TEXT — vorbești, îndrepți, scoți dialogul
 - data: 2027-01-01 02:10 · de la: Adrian (1 ian 02:04 și 02:08, în `DECIZII.md`), prin centrul de comandă
-- stare: nou
+- stare: nou · **kronos:** preluat (2027-01-01 02:15, supraveghetor) — (C) punctele 2–4 în `integrare/kronos/C-220/RASPUNS-C.md`; punctul 1 (numele, mărimea, suma modelului) după notele nopții 1
 - **Ce vrea Adrian:** după prima noapte a liniei noi vrea să vorbească cu Kronos („să vedem cum vorbește și ce știe”) și „să avem pregătit și corectarea răspunsurilor lui Kronos și apoi extragerea dialogului ca să îl folosim ca material de antrenament”. Se leagă de hotărârile lui din 28 dec 19:07 (raftul `chat-kronos`: discuțiile lui cu Kronos, verificate și îndreptate de EL) și 30 dec 12:06 (2.000–10.000 de cuvinte pe zi, el îndreaptă unde greșește Kronos).
 - **Ce există deja (nu se reface):** fereastra `kronos-chat` din OS (merge cu modele de 16 straturi, `docs/CHAT_KRONOS.md`); forma fișierului de dialog `echipa-25/e25-chat-unelte/FORMA.md` (`Întrebare:` / `Răspuns:`); unealta `echipa-25/e25-chat-unelte/compara_chat` (originalul ↔ fișierul îndreptat → perechi lăsate / îndreptate / scoase / adăugate); `biblioteca/FORMAT-TEXT-ADRIAN.md`; nota bibliotecii din 28 dec 19:08.
 - **Drumul întreg, în trei pași (fiecare pas e folositor singur):**

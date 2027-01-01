@@ -483,3 +483,4 @@
 - 2026-12-31 17:15 · supraveghetor · S265 (prag 1,124434) și S266 (pre-înregistrarea `542dd3b2…` = ciorna la octet) verificate. „Da”-ul lui Adrian 14:46 → pre-înregistrarea în vigoare; noaptea 1 a liniei noi rulează din 14:54, fără abateri; nimic nou în coadă cât stația e ocupată.
 - 2026-12-31 20:15 · supraveghetor · noaptea 1: faza pe bucăți încheiată normal (129.526 / 129.526 pași, 8,12 → 5,26, 0 săriți); lista la [7/9]; nimic nou în coadă cât stația e ocupată.
 - 2026-12-31 23:15 · supraveghetor · noaptea 1 la [7/9], fără abateri; N1-RAND1-1944 (revizia motorului) citit: oprirea la buget ~193.800 = valabil după §5 / §13; nimic nou în coadă.
+- 2027-01-01 02:15 · supraveghetor · noaptea 1 la [7/9], fără abateri, capăt ~02:20–02:40. C-220 (C) preluat: `integrare/kronos/C-220/RASPUNS-C.md` (modelul nou se alege din „Modele Kronos”, drumul spre TUF, promisiunea cinstită, propunerea raftului `chat-kronos`; numele și suma modelului după note).
