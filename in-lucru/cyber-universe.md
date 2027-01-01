@@ -1,1 +1,1 @@
-ocupat · început 2027-01-01 10:38 · sarcina: P6-745 (P-1 pcie_sizes) · estimat gata: 11:40
+liber · terminat 2027-01-01 11:06 · următorul pas: CI pe 3f136f0; P6-741 discul (cifra întâi, după noaptea 2); P6-737; P6-739
