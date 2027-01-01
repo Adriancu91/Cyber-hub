@@ -1,1 +1,1 @@
-liber · terminat 2027-01-02 00:58 · următorul pas: CI pe e27a4ed; P6-741 discul (cifra de pe stație, după 5 ian); noaptea 3 (B) pe un candidat cu P6-739 + P6-754 + P6-757 + P6-760; RO79-3 / RO77-2 (cu ștergere aprobată)
+ocupat · început 2027-01-02 01:48 · sarcina: P6-762 (RO79-3 / R79-2: model-pe-stick nu mai recitește de pe stick modelele vechi, suma scrisă lângă copie) · estimat gata: 02:50
