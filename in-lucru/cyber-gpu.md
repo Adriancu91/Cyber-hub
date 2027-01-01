@@ -1,1 +1,1 @@
-ocupat · început 2027-01-01 22:10 · sarcina: predarea e25-revizie-motor PB1-570-CITIRE (R88-1…3: brațul B′, încălzirea / rândul pazei) · estimat gata: 23:40
+liber · terminat 2027-01-01 22:45 (sesiunea 571) · următorul pas: nimic în coadă; P-5 (TUF) citit ca informație când apare; PB-1 (M / B / B′ / C, regula `pb1_verdict::judge`) la comanda rândului 3, cu forma OS „start din punct, încălzire 200, rată fixă”; proba 20 × 768 după candidat; F7N după 5 ian
