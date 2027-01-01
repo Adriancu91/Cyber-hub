@@ -599,8 +599,9 @@ impl Parser {
                 while i > 0 {
                     i -= 1;
                     let sc = &mut self.scopes[i];
+                    // (The list is looked through only when the index has the name, part 365.)
                     let there = sc.known[0].has(sc.names.len(), |i| &sc.names[i].0, name);
-                    for (m, k) in sc.names.iter().filter(|_| there) {
+                    for (m, k) in sc.names.iter().take(if there { usize::MAX } else { 0 }) {
                         if m != name {
                             continue;
                         }
@@ -614,11 +615,14 @@ impl Parser {
                             _ => {}
                         }
                     }
-                    if !sc.known[1].has(sc.var_through.len(), |i| &sc.var_through[i], name) {
+                    // (A function declared at the top of its function is in `names`, which a later declaration of
+                    // the same name meets first: it need not pass through there too, part 365.)
+                    let top_fn = sc.is_function && kind == DeclKind::TopFn;
+                    if !top_fn && !sc.known[1].has(sc.var_through.len(), |i| &sc.var_through[i], name) {
                         sc.var_through.push(name.to_string());
                     }
                     if sc.is_function {
-                        if kind == DeclKind::TopFn {
+                        if top_fn {
                             sc.names.push((name.to_string(), DeclKind::TopFn));
                         }
                         break;
@@ -629,7 +633,7 @@ impl Parser {
             _ => {
                 let sc = &mut self.scopes[n - 1];
                 let there = sc.known[0].has(sc.names.len(), |i| &sc.names[i].0, name);
-                for (m, k) in sc.names.iter().filter(|_| there) {
+                for (m, k) in sc.names.iter().take(if there { usize::MAX } else { 0 }) {
                     if m != name {
                         continue;
                     }
