@@ -771,3 +771,28 @@ Rețeaua merge normal, la 100 Mb/s.
 
 **Abateri:** nu apar erori sau avertismente. Exista un motiv de incetinire activ (cod 0x4), dar nu este de la temperatura. Randurile noi din jurnal nu contin pasii facuti, viteza sau pierderile, asa ca progresul testului nu se poate vedea de aici.
 
+2027-01-01 20:37 tura 306
+**Ruleaza:** lista automata e la testul 6 din 7 (test pe placa, 126500 de pasi planificati, lot 6). Nicio lucrare in /usb/lucrari. Calculatorul e pornit de circa 11 ore.
+
+**Placa video:** lucreaza la incarcare maxima (nucleu 100%, memorie 70%), la 67 °C. Ceasul nucleului e 1920 MHz, al memoriei 9501 MHz. Consuma circa 274 W din limita de 290 W.
+
+**Memoria calculatorului:** sunt folositi circa 4,9 GiB si raman liberi circa 123 GiB. Reteaua e conectata la 100 Mb/s.
+
+**Abateri:** nu apar erori sau avertismente. Placa isi reduce putin viteza, dar nu din cauza caldurii. In jurnal nu apar inca cifre despre pasii facuti, viteza sau pierderi pentru testul curent.
+
+2027-01-01 20:47 tura 311
+- **Ce ruleaza:** lista automata, pasul 6 din 7: testul de placa (`test-placa`), cu 126500 de pasi planificati si lot 6. Jurnalul nu arata inca progresul pasilor, viteza sau pierderile. Nu e nicio lucrare in /usb/lucrari.
+- **Placa video:** 67,3 °C, nucleul la 1905 MHz si incarcat 100%, memoria la 9501 MHz si incarcata 72%. Functioneaza la performanta maxima (P0).
+- **Putere:** 273,5 W din limita de 290 W. Placa incetineste putin (cod 0x4), dar nu din cauza caldurii. Toate cele 7 valori ale placii s-au citit fara probleme.
+- **Calculatorul:** pornit de aproximativ 11 h 18 min. Memorie libera aproximativ 122,7 GiB, folosita aproximativ 4,9 GiB. Reteaua e conectata la 100 Mb/s.
+- **Abateri:** nicio eroare si niciun avertisment. Apare doar nota repetata „soneria canalului de lucru: scriere fara recitire”, marcata ca informatie.
+
+2027-01-01 20:58 tura 316
+**Ruleaza acum:** lista automata, testul 6 din 7 (test pe placa video, planificat la 126500 de pasi), inca neterminat. Jurnalul nu arata inca pasul curent, viteza sau pierderile. Nu e nicio alta lucrare in coada.
+
+**Placa video:** 67 °C, nucleu la 1920 MHz, memorie la 9501 MHz, stare de performanta maxima (P0). Incarcarea nucleului e de 87-99%, a memoriei de 66-71%. Consuma aproximativ 277 W, aproape de limita de 290 W.
+
+**Calculatorul:** merge de aproximativ 11 ore si 29 de minute. Memoria folosita e de aproximativ 4,9 GiB, iar cea libera de aproximativ 123 GiB. Reteaua e conectata la 100 Mb/s.
+
+**Abateri:** nu sunt erori sau avertismente. Placa semnaleaza o incetinire cu codul 0x4, care nu e de la temperatura.
+
