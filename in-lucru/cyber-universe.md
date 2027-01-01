@@ -1,1 +1,1 @@
-liber · terminat 2027-01-01 13:48 · următorul pas: CI pe a938bad / 3080416; P6-741 discul (cifra întâi, după noaptea 2); P6-739
+ocupat · început 2027-01-01 14:37 · sarcina: RO87-1 (ultimul = doar rulare terminată, predarea e25-revizie-os) · estimat gata: 15:40
