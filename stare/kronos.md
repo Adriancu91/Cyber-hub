@@ -7,7 +7,6 @@
   rețeta A-scurt `f2478a00…1ff6` (rețeta 1, bucăți 60 s, apoi simboluri până la 43.200 s). Pasul 1 pe bucăți: 7,9861 (nu pornire de la zero).
   La 19:53: [6/7], fără abateri (OS tura 286). Capăt socotit ~22:10; modelul pe stick ~23:35.
 - Noaptea 1: încheiată la buget (193.803 pași, 9,85 → 2,31, 0 erori). Notele și verdictul: încă nu.
-- S268 gata și verificat (rețeta A-scurt + `verifica --os` cu regulile `noapte::verifica`).
 
 ## Urmează
 - **S269 (`aprobat`, Adrian C-220 / DECIZII 15:38):** executantul copiază modelul nopții 2 de pe stick pe C: și îl trimite pe legătura
@@ -42,6 +41,5 @@
 - **centru:** raportul brut al nopții 2 în `rezultate/os-automat/` și „LIBER” pe stație după capăt (pentru note în Windows).
 
 ## Blocaje / nevoie de Adrian
-- Niciunul acum; noaptea 2 rulează.
 - C-220, fără grabă: în `chat-kronos` intră doar ce rescrie / adaugă el, sau și răspunsurile lui Kronos lăsate neschimbate.
 - Dacă vrea loc: „da” / „nu” la lista (a) din S262 și la hibernare.
