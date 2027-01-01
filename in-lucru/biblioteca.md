@@ -1,1 +1,1 @@
-ocupat · început 2027-01-01 08:37 · sarcina: Amfiteatru Economic DE RECITIT + pasul următor din coadă fără întrebare · estimat gata: 09:30
+liber · terminat 2027-01-01 08:48 · următorul pas: după Î88 proba de 30 pe D08, D09 și cioturile D04; după Î91–Î97 rețetele revistelor; după verificarea centrului, prima zi chat-kronos; altfel pasul următor din coadă fără întrebare deschisă

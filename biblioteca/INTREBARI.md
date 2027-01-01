@@ -1292,7 +1292,7 @@ Doar de știut: *One Health & Risk Management* (CC BY limpede, dar 9 / 13 în en
 raftul englezesc; *Amfiteatru Economic* (714 articole, DOAJ) — site căzut azi, DE RECITIT (recitită 1 ian 08:35 → Î97).
 
 ## Î97 (aprobare, punctele 1, 6 și 8) — *Amfiteatru Economic* (ASE București), cea mai mare revistă românească citită (catalog 9.21)
-Fișa: `rafturi/reviste-ro.md` §12 (citit 1 ian 2027, 08:35–09:10). Revista scrie pe site CC BY 4.0 „pentru versiunile PDF ale
+Fișa: `rafturi/reviste-ro.md` §12 (citit 1 ian 2027, 08:35–08:43). Revista scrie pe site CC BY 4.0 „pentru versiunile PDF ale
 articolelor publicate, în limba română și în limba engleză”, iar **autorii își păstrează drepturile** — deci licența e pusă de
 revistă, ca la *Dialogica* (Î94); în PDF nu scrie (0 / 8). PDF pe articol doar 2005–2022 (61 de numere, ~1.350 de articole,
 SOCOTIT). Două lucruri noi față de celelalte reviste:

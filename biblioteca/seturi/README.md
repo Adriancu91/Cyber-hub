@@ -45,7 +45,7 @@ Taskmaster-1 și 3), conversația v0 a picat proba și a venit v0.1, legile au t
 UE are acum o sursă cu licență limpede (DGT-Acquis), oprită doar la regula site-ului. **Golul cel mare rămâne același:**
 româna pentru întrebare–răspuns, pas cu pas și discuție, dincolo de proiectele Wikimedia (`ACOPERIRE.md`).
 
-## A treia trecere (1 ian 2027, 08:50, tura a șaizeci și cincea) — ce e „gata” azi în fiecare set
+## A treia trecere (1 ian 2027, 08:45, tura a șaizeci și cincea) — ce e „gata” azi în fiecare set
 Doar cifrele din `GATA-PENTRU-KRONOS.md` (§1, semnat de centru 29 dec 21:35; DGT-TM 30 dec 04:41; §1c „datele noastre”, Adrian
 30 dec 15:31) puse pe seturile din `PLAN.md`; nimic măsurat din nou. Cuvintele: MĂSURAT pe TUF; sumele pe set: SOCOTIT de mine
 din ele (și se potrivesc cu totalurile din `GATA` §1: română **63.904.484**, engleză **92.232.647**). Un raft stă la un singur

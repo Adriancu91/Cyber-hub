@@ -249,7 +249,7 @@ legătură; la textele franceze lista românească urcă singură la ~0,05, din 
 (≤ 2022 fără CC), *Journal of Social Sciences* (paznic), cele trei de pe `revistestiintifice.md` (gazda căzută a treia zi) și
 *Litua* (în construcție) → `NU-SE-POATE.md`. *Amfiteatru Economic* rămâne DE RECITIT (site căzut azi).
 
-## 12. *Amfiteatru Economic* (ASE București) — recitit 1 ian 2027, 08:35–09:10 (tura a șaizeci și cincea)
+## 12. *Amfiteatru Economic* (ASE București) — recitit 1 ian 2027, 08:35–08:43 (tura a șaizeci și cincea)
 Cum am citit: ca la §11 (`curl` și un martor Python cu nume de robot cinstit, `robots.txt` întâi, 2–3 s între pagini; fișa
 DOAJ prin `doaj.org/api`). Site-ul a răspuns azi, dar încet (o pagină a depășit 60 s la prima încercare; a doua, după 10 s, a
 mers). Articolele de probă le-a ales programul (`shuf` cu sămânță fixă): 7 numere din cele 76 ≤ 2022, câte un articol din
