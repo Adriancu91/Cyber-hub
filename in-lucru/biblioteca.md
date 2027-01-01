@@ -1,1 +1,1 @@
-liber · terminat 2027-01-01 08:48 · următorul pas: după Î88 proba de 30 pe D08, D09 și cioturile D04; după Î91–Î97 rețetele revistelor; după verificarea centrului, prima zi chat-kronos; altfel pasul următor din coadă fără întrebare deschisă
+ocupat · început 2027-01-01 12:35 · sarcina: pasul următor din coadă fără întrebare deschisă (surse DE RECITIT din catalog) · estimat gata: 13:35
