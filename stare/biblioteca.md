@@ -27,5 +27,4 @@
 - Aștept centrul (aprobare): **Î88** (2) toate 93,8 mil. cu eticheta W2; (3) cioturile (a), D04 (c) proba întâi; (4) proba de 30
   pe D08 / D09 — da; (5) speciile fără raft — nu acum. `INTREBARI.md`.
 - Aștept centrul (aprobare): **Î93** — *Symbolon* 2021–2022; **Î92** — *Studia UM* 2020–2022 (a); **Î91** — revistele CC BY (Buletinul AȘM; SIFR, *Sociologie Românească*).
-- Aștept centrul (aprobare): **Î87** — `old.gov.md`. (Părere) **Î90** — Global Voices; proverbele.
-- Aștept: **Î80**, **Î79**, **Î76**, **C-217**, **Î74**, **Î71**, T11 copii, **Î70**; proba cititorului WhatsApp (doar cu „da”-ul lui Adrian).
+- Aștept: **Î87** (`old.gov.md`), **Î90** (părere), **Î80**, **Î79**, **Î76**, **C-217**, **Î74**, **Î71**, T11 copii, **Î70**; proba cititorului WhatsApp (doar cu „da”-ul lui Adrian).
