@@ -39,3 +39,7 @@ Scris de centru la 22:29 din raportul brut al stației (`raport-20270101-0928.tx
 - Lista separată `LISTA-MODEL-PE-STICK.txt` (ceas 30 / ore-max 2 / punct-513 / model-pe-stick 123819 / punct-513), pornită **22:29**;
   socotit ~65 min. Rândul „COPIAT ȘI RECITIT” și confirmarea sumei de pe stick se adaugă aici la capăt.
 - **Suma de referință pentru Laborator (S269) și Kronos (S270) e cea de mai sus** (`a51a464f…e3aa`), scrisă de OS la capătul antrenării.
+- **Pe stick, confirmat (raportul brut `raport-20270101-2233.txt`, 3 rulate, 0 refuzate, 3.798 s; OS 22:34 → 23:37):**
+  `/usb/kgr-din-os/model_513_pas_123819.kgr` = `D:\kgr-din-os\model_513_pas_123819.kgr` — „COPIAT ȘI RECITIT de pe stick, ACEIASI OCTETI”,
+  505.773.728 octeți, SHA-256 `a51a464fde7fcfd1c1e1da95330eb36338ed8da8486026853900d8804ffde3aa` (aceeași ca pe discul OS-ului);
+  copia a luat 3.706 s (~136 KB/s). `punct-513` înainte și după: pasul 123.819, `d315fe42…7eae`, neschimbat. Stația în Windows, LIBERĂ, din ~23:38.
