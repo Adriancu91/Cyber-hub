@@ -17,6 +17,7 @@ pagina scrisă în `examene/*/SURSE.md`.
 ## Licență care nu lasă folosirea, sau nelimpede
 | sursa | de ce nu | unde e scris |
 |---|---|---|
+| **EduResurse Moldova** (`eduresurse.gov.md`, platforma națională a resurselor educaționale deschise a R. Moldova: manuale, lecții, video; ~12.600 de resurse în harta site-ului, SCRIS DE SURSĂ) | **licență amestecată**: pagina „Despre platformă” scrie că majoritatea resurselor sunt CC BY-SA, dar „Termeni și condiții” 4.2–4.3 dau folosirea „exclusiv în scopuri personale, educaționale și didactice” și opresc modificarea, distribuirea comercială și republicarea fără acordul autorilor (la fel în FAQ); subsolul: „Toate drepturile rezervate”; licența se scrie pe fiecare resursă, iar cea citită (o lecție de pregătire pentru examen, 2026) are „Licență custom” (citit 1 ian 2027); regula mai strictă câștigă. Resursele puse după 2022 pot avea și text făcut cu un program (platforma are „AI Asistent”) | `rafturi/manuale.md` §1 |
 | ***Revista de Studii Financiare*** (`revista.isfin.ro`) | licență amestecată: „Drepturile de proprietate intelectuală aparțin integral autorilor” și licența CC o alege autorul, dar subsolul pune CC BY 4.0 pe tot (citit 31 dec) | `rafturi/reviste-ro.md` §5, Î91 |
 | ***Medicamentul Veterinar*** (`veterinarypharmacon.com`) | licență amestecată: „CC BY 2.0 Generic” pe pagina revistei, dar „© 2026. Toate drepturile rezervate.” în subsolul aceluiași site (citit 31 dec) | `rafturi/reviste-ro.md` §5, Î91 |
 | ***Revista Transilvană de Științe Administrative*** (RTSA, `rtsa.ro/rtsa/`, UBB Cluj) | licența (CC BY 4.0, „autorul își păstrează drepturile”) stă doar în DOAJ; pe site nu e scrisă nicăieri (prima pagină, „Despre revistă”, pagina articolului), pagina „pentru autori” dă 404, subsolul spune „© AMP”; 0 din 3 PDF-uri (citit 31 dec, 12:40) | `rafturi/reviste-ro.md` §8a |
@@ -59,6 +60,7 @@ pagina scrisă în `examene/*/SURSE.md`.
 ## Nu se pot aduna (deocamdată)
 | sursa | de ce | unde e scris |
 |---|---|---|
+| **Rosetta Code** (`rosettacode.org`, aceeași problemă rezolvată în multe limbaje) | licența e **doar GFDL 1.2** (pagina „Rosetta Code:Copyrights”, citită 1 ian 2027; alte licențe doar dacă le dă fiecare autor pe pagina lui) → după Î31 (a) GFDL singură doar se catalogează; în plus, site-ul (găzduit la Miraheze) dă programelor o pagină „Checking your connection”, și la `robots.txt` — nu-l pot citi, deci mă opresc | `CATALOG.md` 8.11 |
 | ***Polis: Revista de Științe Politice*** (`revistapolis.ro`, CC BY 4.0 scrisă pe prima pagină) | documentele site-ului dau o pagină „verifică dacă ești robot” (31 dec); nu o ocolim | `rafturi/reviste-ro.md` §5, Î91 |
 | ***Tyragetia*** (Muzeul Național de Istorie a Moldovei, CC BY dată și de autori, limpede) | paginile articolelor dau doar titlul și rezumatul, fără legătură la textul întreg; `robots.txt` oprește `/tyragetia/` și `/docs/` pentru toți (citit 31 dec) | `rafturi/reviste-ro.md` §9 |
 | ***Agricultural Science*** (`press.utm.md`, UTM) | pagina „Just a moment…” a paznicului (403), chiar și la `robots.txt` (31 dec); nu o ocolim | `rafturi/reviste-ro.md` §9 |

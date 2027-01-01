@@ -1314,3 +1314,14 @@ SOCOTIT). Două lucruri noi față de celelalte reviste:
    program; numele și afilierea autorilor doar în manifest (CC BY le cere); antetele („Vol … • Nr. …”, „AE”) scoase prin regulă;
    „ã” → „ă” și sedila → virgula prin program (codare).
 
+## Î98 (aprobare, punctul 8; 1 ian 2027, tura 66) — legile istorice `md`: „gata”?
+Legea moldovenească în vigoare e recitită (`rafturi/legi.md` §15): Legea 230/2022 art. 8 lit. b) lasă fără drept de autor
+actele normative, administrative, politice și judiciare — cum aștepta §13. Cele 4 acte `md` v0.4 (2.360 de cuvinte, MĂSURAT;
+proba 3 / 4, toate citite întregi) nu mai au nimic necitit. Singurul cusur: titlul declarației suveranității e ciuntit de
+sursă („Declarați”, o literă lipsă).
+- Variante: (a) îndreptarea de mână a acelei litere (1 cuvânt, 0,04 %, trecută în `corecturi.tsv` pe TUF; în hub doar
+  numărătoarea), proba devine 4 / 4 → „gata”, raft separat „legi istorice R. Moldova”, cu eticheta anului și „niciodată legea
+  de azi”, în niciun set fără Adrian; (b) fără îndreptare, „gata” cu 3 / 4 (sub 9 / 10 → nu se poate); (c) rămâne deoparte.
+- **Recomand (a).** E foarte puțin (2.360 de cuvinte), deci prioritate mică; pe TUF ar fi doar pasul 2 al rețetei v0.4 plus
+  rândul nou din `corecturi.tsv` (sub o secundă, fără descărcare).
+

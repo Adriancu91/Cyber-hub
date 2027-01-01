@@ -57,8 +57,8 @@ potrivește cu anul citit: rămâne așa.** Pagina generală despre eTranslation
 ## 4. Wikisource RO: legile care sunt deja în arhiva de pe TUF (fără nicio aducere nouă)
 Măsurat aici pe `rowikisource-20261201-pages-articles.xml.bz2` (52.228.608 o., SHA-1 `083bfa1c…` = lista publică;
 arhiva e copia celei multistream de pe TUF, nu ceva nou). Licența paginilor: CC BY-SA 4.0 + GFDL; textele de lege:
-art. 9 lit. b) (cele românești); **cele ale Republicii Moldova** sunt după legea lor (**DE RECITIT** articolul din legea
-moldovenească a dreptului de autor despre textele oficiale).
+art. 9 lit. b) (cele românești); **cele ale Republicii Moldova** sunt după legea lor (recitit 1 ian 2027: Legea 230/2022
+art. 8 lit. b), §15).
 - **Cum le-am ales (program `legi_ws.py`, martor Python în afara hub-ului):** spațiul 0, fără redirecționări; categoriile
   `Documente legislative`, `Documente constituționale`, `Constituții ale României`, `Legi`, `Legi ale României`,
   `Legi ale Republicii Moldova` și ale celor trei legi cu anexe, plus titlurile care încep cu „Legea nr”, „Decretul”,
@@ -382,3 +382,20 @@ Hotărârile centrului din 27 dec 11:39 (Î57 și Î58, „(a) la toate”), în
   (MĂSURAT; **2.103 peste** plaja 4.465.000–4.470.000). De ce: rețeta §4h — socoteala mea n-a scăzut cele 6.164 de cuvinte ale
   actelor TM8c pe care TM7 le scotea deja; regula și datele, cum s-au scris. Centrul (30 dec 04:41): diferența explicată → **„gata”** (`GATA` §1, rândul 18).
   Corecturi de mână: 0.
+
+## 15. Legea R. Moldova în vigoare, recitită (tura a șaizeci și șasea, 1 ian 2027, ~12:40)
+- **Ce era DE RECITIT** (§4, §9, §13): ce spune legea moldovenească **de azi** despre textele oficiale; copia WIPO Lex citită
+  pe 25 dec era a legii vechi, marcată „Superseded Text”.
+- **Legea în vigoare: Legea nr. 230 din 28.07.2022 privind dreptul de autor și drepturile conexe** (Monitorul Oficial
+  nr. 278–282, 9 sep 2022, art. 578; în vigoare din 9 oct 2022). Pagina WIPO Lex `wipo.int/wipolex/en/legislation/details/21987`
+  o dă ca „Latest Version”, cu textul oficial în română (PDF `md162ro_1.pdf`, 1.336.903 o., MĂSURAT; citit de mine din terminal,
+  în afara hub-ului). `www.wipo.int/robots.txt` nu oprește `/wipolex/` (citit azi).
+- **Art. 8, „Obiecte neprotejate prin dreptul de autor”, lit. b):** nu au drept de autor „actele normative, actele cu caracter
+  administrativ, politic sau judiciar și nici traducerile oficiale ale acestora” — la fel ca art. 9 lit. b) din legea noastră.
+  (Tot acolo, lit. d): „expresiile folclorului” — de știut la proverbe, nu schimbă nimic azi.)
+- **Ce înseamnă pentru raft:** cele 4 acte `md` din v0.4 (declarația de independență 1991, declarația suveranității 1990,
+  actul unirii 1918, hotărârea zemstvei din Bălți 1918) sunt acte politice / normative → fără drept de autor; paginile
+  Wikisource rămân CC BY-SA 4.0 + GFDL. Nu mai lipsește nimic de citit; „gata” și îndreptarea de mână a titlului ciuntit
+  („Declarați” → o literă lipsă, 1 cuvânt din 2.360 = 0,04 %, sub 1 %) cer centrul → **Î98**. `md` rămâne în afara oricărui set.
+- Tot de aici: Curtea Constituțională a R. Moldova (`CATALOG` 9.17) — hotărârile sunt acte judiciare, lit. b); rămâne deoparte
+  pentru nume și pentru baza lor, nu pentru licență.

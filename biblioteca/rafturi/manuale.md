@@ -11,7 +11,9 @@ nume de cărți, de module, cifre. Probele sunt doar în afara hub-ului.
 ## 1. Pe scurt, pentru Adrian
 - **În română n-am găsit niciun manual liber** pentru științe, economie, medicină sau inginerie. Am mai verificat azi
   editura universitară din Cluj (cărțile se descarcă gratuit, dar scrie „In Copyright” — cu drepturi rezervate) și
-  manualele digitale ale Republicii Moldova (pagina lor nu s-a deschis: DE RECITIT). Golul rămâne.
+  manualele digitale ale Republicii Moldova (recitite 1 ian 2027, `eduresurse.gov.md`: pagina „Despre” spune CC BY-SA,
+  dar „Termeni și condiții” opresc modificarea și folosirea comercială fără acordul autorilor → licență amestecată,
+  `NU-SE-POATE.md`). Golul rămâne.
 - **În engleză am găsit cinci surse bune, scrise de profesori, cu licență liberă:** fizica lui Benjamin Crowell
   („Light and Matter”), două cursuri de electrotehnică și automatizări ale lui Tony Kuphaldt, mecanica lui Jacob Moore
   și cărțile de asistență medicală „Open RN”. Cele mai curate pentru noi sunt **Crowell** și **cartea de instrumentație
