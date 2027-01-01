@@ -651,3 +651,32 @@ Rețeaua merge normal, la 100 Mb/s.
 
 **Abateri:** nicio eroare si niciun avertisment. Placa e incetinita putin, dar nu din cauza caldurii (codul 0x4, nu cel termic). Testul 6/7 nu s-a terminat inca.
 
+2027-01-01 18:26 tura 246
+**Ce ruleaza:** lista automata e la testul 6 din 7 (test pe placa video, planificat la 126.500 de pasi). Calculatorul e pornit de aproape 9 ore. Nu e nicio lucrare in asteptare.
+
+**Placa video:** 67 °C, incarcare 99%, memoria placii folosita 71%. Consuma 274 W din limita de 290 W. Ceasurile sunt 1890 MHz (nucleu) si 9501 MHz (memorie), la performanta maxima.
+
+**Memoria calculatorului:** libere circa 123 GiB, folosite circa 4,9 GiB.
+
+**Abateri:** nu apar erori sau avertismente. Placa e usor incetinita (cod 0x04), dar nu din cauza caldurii. Randurile noi nu arata cati pasi s-au facut, viteza sau pierderile, asa ca nu stiu cat a avansat testul, care inca nu s-a terminat. Reteaua e conectata (100 Mb/s).
+
+2027-01-01 18:37 tura 251
+**Acum ruleaza:** lista automata, pasul 6 din 7, un test pe placa video (lot 6, tinta 126.500 de pasi). Nu e nicio lucrare separata pornita.
+
+**Calculatorul:** pornit de aproximativ 9 ore si 8 minute. Memorie folosita aproximativ 4,9 GB, libera aproximativ 123 GB (zona de lucru plina cam 71%). Reteaua e conectata la 100 Mb/s.
+
+**Jurnalul:** doar mesaje informative de la placa video, aceeasi secventa repetata la fiecare aproximativ 20 ms. Nu apar erori si nici avertismente.
+
+**Lipsesc:** pasul curent, viteza, pierderile si temperatura nu apar in randurile noi, asa ca nu pot spune cat a avansat testul.
+
+2027-01-01 18:48 tura 256
+**Ce ruleaza:** lista automata e la testul 6 din 7 (test pe placa video, 126.500 pasi, salvare la fiecare 4.000). Calculatorul e pornit de aproximativ 9 ore si 19 minute. Nu e nicio lucrare in /usb/lucrari.
+
+**Progres:** randurile noi nu arata pasul curent, viteza sau pierderile, deci nu se stie cat a avansat testul.
+
+**Placa video:** 67 °C, nucleul la 1920 MHz si memoria la 9501 MHz, in starea de performanta maxima (P0). Incarcarea e 100 pentru nucleu si 72 pentru memorie. Consuma 270 W din limita de 290 W. Are o incetinire cu codul 0x4, care nu e din cauza temperaturii.
+
+**Memoria calculatorului:** sunt ocupati aproximativ 4,9 GiB si raman liberi aproximativ 123 GiB.
+
+**Abateri:** nu sunt erori sau avertismente. Reteaua e conectata la 100 Mb/s.
+
