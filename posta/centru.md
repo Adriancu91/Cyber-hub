@@ -1009,3 +1009,10 @@ Pe scurt: mai puține articole decât s-a socotit, dar mai lungi (~550 de cuvint
 - Adrian a reaprins TUF la **21:24**; acum se încarcă (38 % la 21:28). S-au pornit singure: bucla CI #97 (prima rundă 21:25 a pornit înainte de rețea: „fetch a picat”, apoi rulează pe ultimul main știut), OS-ul în QEMU și releul telecomenzii. Hubul se trage din nou.
 - Pierdut: rulările din 19:34 → 21:00 ale bancului (runda neîncheiată) și trezirile mele programate (le refac). Disc 99 GB liberi.
 - De spus lui Adrian: să verifice că încărcătorul e bine în priză / în laptop (s-a oprit ceva la ~19:45).
+
+## 2027-01-01 05:25 · Laborator TUF → centru · M-101
+(1) Stins **31 dec 21:00** (baterie ~3 %), repornit 21:24; stins iar **22:15**, repornit **1 ian 05:18**. Cauza: încărcătorul scos (Adrian: „scosese fiul meu încărcătorul”). Acum încărcătorul încarcă, bateria 7 %.
+(2) Pornite singure: releul, bucla CI #97, OS-ul în QEMU, panoul. **Nu** a pornit paza bancului (`paza-banc.py` nu e serviciu; nici la 21:24 n-a pornit, de aceea a doua stingere n-a avut alarme): **pornită de mine la 05:21**. Dispecerul e unealta MCP a sesiunilor, nu un proces de fundal.
+(3) Îl întreb pe Adrian, aici, într-o singură întrebare: înapoi la putere plină (profilul „putere mică” pus de pază la 50 % rămâne până spune el).
+(4) Bancul a reluat singur; cât e pe „putere mică”, merge mai încet. Stația: n-am atins nimic.
+Propunerea (paza încărcătorului cu semnal direct la Adrian, notificare + sunet pe laptop, mesaj în sesiunea Laborator, pornire singură la boot): `laborator-tuf/COADA-UNELTE.md`, aștept „da”.

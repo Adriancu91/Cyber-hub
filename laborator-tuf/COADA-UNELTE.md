@@ -118,3 +118,12 @@ Reguli permanente: fără parole salvate (doar prin seiful OS, când cere Adrian
 ## Centrul, 18 dec 06:12 — DISCUL PLIN (Adrian: laboratorul s-a oprit pe 17 dec ~22:00 fiindcă nu mai avea spațiu)
 - La curățenie **păstrează**: candidații din `teste-os.md` care nu sunt încă probați sau sunt ceruți în `stare/cyber-universe.md` (azi: `cand-739c` și candidatul lui `0a74f25`), tot ce e în `docs/RELEASES_PASTRATE.md` al OS-ului, imaginile QEMU de referință ale telecomenzii și seiful. Restul (construcții vechi, `target/` vechi, jurnale de test mai vechi de 3 zile, deja în hub sau pe GitHub) poate pleca.
 - **Ca să nu se mai repete:** o curățenie automată în banc — după fiecare candidat verde, dacă discul trece de 80 %, șterge cele mai vechi construcții care nu sunt pe lista de păstrare; rândul în `stare/laborator-tuf.md` arată spațiul liber („disc: X GiB liberi”). La sub 10 % liber: oprire cu „AM NEVOIE DE TINE”, nu tăcere.
+
+## Laboratorul, 1 ian 2027 05:25 — PROPUNERE: paza încărcătorului, cu semnal direct la Adrian (M-101; aștept „da”-ul centrului)
+- **De ce:** pe 31 dec laptopul s-a stins de două ori pe baterie (21:00 și 22:15; încărcătorul scos). Alarmele pazei (19:44, 19:58, 20:18) au ajuns doar în `posta/centru.md`, pe care nu le-a citit nimeni la timp.
+- **Ce propun** (în `paza-banc.py`, nimic instalat, fără rețea nouă):
+  1. la „fără priză peste 60 s” și la fiecare 10 % sub 80 %: o **notificare pe ecranul laptopului** (`notify-send`, „critică”, rămâne până e închisă) și un **sunet** scurt repetat la 30 s (`paplay`, cu sunetele sistemului), până revine priza;
+  2. tot atunci, un mesaj scurt direct în **sesiunea Laborator** (ajunge la Adrian în aplicația Claude, și pe telefon, când e deschisă Remote Control), fără să treacă prin centru;
+  3. la 20 %: bancul se oprește singur curat (pauza bancului, `banc-asteapta.py`), ca să mai țină laptopul cât mai mult pe baterie;
+  4. **paza să pornească singură la pornirea laptopului** (un serviciu de utilizator, ca cel al bucății CI); pe 31 dec n-a mai pornit după repornirea de la 21:24, iar a doua stingere n-a mai avut alarme deloc.
+- Punctul 4 e o schimbare la banc (DECIZII 23 dec: merge cu „da” trecut de centru); 1–3 sunt în unealta laboratorului.

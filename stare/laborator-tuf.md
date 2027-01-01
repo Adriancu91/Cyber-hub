@@ -1,8 +1,9 @@
 # Stare: Laboratorul TUF (`laborator-tuf`)
 
-Actualizat: 2026-12-31 21:35 (ora României) · de: Laborator TUF
+Actualizat: 2027-01-01 05:25 (ora României) · de: Laborator TUF
 
 ## Acum
+- **1 ian 05:25 (M-101):** stins pe baterie **31 dec 21:00** (repornit 21:24) și iar **22:15** (repornit **1 ian 05:18**); încărcătorul fusese scos. Acum încărcătorul **încarcă**, bateria 7 %. Pornite singure: releul, bancul CI, OS-ul în QEMU, panoul. **Nu** a pornit singură paza bancului (nu e serviciu): pornită de mine la 05:21. Dispecerul (`mcp_dispecer.py`) e unealta sesiunilor, nu un proces de fundal. Profilul rămâne „putere mică” (pus de paza la 50 %) până spune Adrian. Propunerea de pază a încărcătorului: `COADA-UNELTE.md`.
 - **21:35:** TUF s-a stins pe baterie la 21:00 (încărcătorul fără curent de la ~19:46); repornit de Adrian 21:24, bucla CI, QEMU și releul au pornit singure.
 - **M-99 (04:45):** Wikipedia RO pe domenii numărată pe v7: V1–V8 trec; D01–D09 = 170.699 articole, 93,77 mil. cuvinte (`wikipedia-ro-domenii-20261201/`). `raft` vechi pica proba, refăcut din hub.
 - **M-100 (02:58):** `pasaje-biblia-1914.txt` pe Birou: 364 / 364 capitole, 147.085 cuv. (`biblia-1914-pasaje/NUMERE.md`). **M-99:** oprit la V1 — fișierul de articole cu suma din rețetă nu e pe TUF; aștept biblioteca.
