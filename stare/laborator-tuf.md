@@ -1,8 +1,9 @@
 # Stare: Laboratorul TUF (`laborator-tuf`)
 
-Actualizat: 2027-01-01 06:06 (ora României) · de: Laborator TUF
+Actualizat: 2027-01-01 07:05 (ora României) · de: Laborator TUF
 
 ## Acum
+- **07:05 (C-221):** tabelul (A) și partea (C) scrise mai jos: puntea e gata pe TUF, dar **OS-ul nu s-a mai legat de releu din 24 dec**.
 - **06:06:** putere plină la loc („performance”), cu „da”-ul lui Adrian din chat; bateria 83 %, încarcă.
 - **1 ian 05:25 (M-101):** stins pe baterie **31 dec 21:00** (repornit 21:24) și iar **22:15** (repornit **1 ian 05:18**); încărcătorul fusese scos. Acum încărcătorul **încarcă**, bateria 7 %. Pornite singure: releul, bancul CI, OS-ul în QEMU, panoul. **Nu** a pornit singură paza bancului (nu e serviciu): pornită de mine la 05:21. Dispecerul (`mcp_dispecer.py`) e unealta sesiunilor, nu un proces de fundal. Profilul rămâne „putere mică” (pus de paza la 50 %) până spune Adrian. Propunerea de pază a încărcătorului: `COADA-UNELTE.md`.
 - **21:35:** TUF s-a stins pe baterie la 21:00 (încărcătorul fără curent de la ~19:46); repornit de Adrian 21:24, bucla CI, QEMU și releul au pornit singure.
@@ -29,6 +30,18 @@ Actualizat: 2027-01-01 06:06 (ora României) · de: Laborator TUF
   conectorul separat `/dispecer-comenzi` (`trimite`, `trezeste`, `posta`), cu token propriu; la citire: `ce-e-nou`, `cauta`, `fisier`, `sanatate`, `verdict`, fișele `centru`, `adrian`, `invatare`, `siguranta`. Toate pazele §10 probate: `proba-dispecer2` **30 / 30**.
   **Curierul = sesiunea Laborator TUF** (un program nu poate trezi o sesiune: Claude Code de pe TUF nu e logat în afara aplicației). De pe TUF se trezește doar executantul Kronos; sesiunile din cloud (OS, Kronos supraveghetor, Cyber-GPU, Navigator) nu se văd: își citesc poșta la pornire.
 - **C-207 etapa 1 pornită (22 dec 19:46):** `stare.py` + unealta `/dispecer` + pagina lui Adrian în tailnet; conectorul centrului legat (Adrian, 22:47). Etapa 0: TUF → Kronos (workstation) trezit și răspuns în < 1 min.
+
+## C-221 (A) — ce face laboratorul în Windows (1 ian 07:05)
+| ce fac azi în Windows | cât de des | ce îmi lipsește în OS / pe TUF | cât de greu |
+|---|---|---|---|
+| nimic: TUF e Ubuntu, iar stația n-o ating (regula) | niciodată | — | — |
+| singurul drum prin Windows: arhiva mutării (M-96) a ajuns pe stație prin Taildrop, în Windows | o dată (30 dec) | primirea unui fișier mare de la TUF direct în OS (prin punte sau rețeaua privată) | mediu (OS) |
+
+## C-221 (C) — puntea Claude ↔ OS, partea laboratorului (1 ian 07:05)
+- **Ce există și merge (MĂSURAT în jurnalul releului):** releul și puntea rulează pe TUF (pornite singure și după stingerile din 31 dec); legătura claude.ai → releu e vie (autorizarea se reînnoiește singură, ultima azi 06:28); uneltele din conector: `stare`, `listeaza`, `citeste`, `scrie`, `copiaza`, `lista-verifica`, `lista-porneste`, `coada-porneste` / `-opreste`, `placa`, `reporneste`, `opreste-urgent`, `opreste-calculatorul`, `actualizeaza` — adică exact ce cere (C): o listă, raportul, candidatul, un fișier de pe discul OS-ului, pornit / oprit.
+- **Ce lipsește: OS-ul nu s-a mai legat de releu din 24 dec 16:05.** Ultima legătură dovedită: 24 dec 12:39 (cazută 16:05). De atunci fiecare cerere primește „niciun OS legat” (și azi, 06:35–06:40, cât stația era în OS). Partea releului e gata; de ce nu sună OS-ul (pornirea pentru antrenare fără legătura punții? rețeaua?) e de aflat în OS (cyber-universe).
+- **Ce ține de Adrian:** nimic nou pe partea TUF (cheia punții e deja pe TUF, în afara hubului). Dacă OS-ul cere o cheie nouă sau alt drum, doar Adrian, în chat.
+- **Ce propun:** OS-ul să pornească legătura punții în orice pornire (și în antrenare), iar pe TUF o probă a laboratorului: `stare` + `listeaza` prin punte în primele 2 minute ale fiecărei porniri, cu rândul în `posta/centru.md` (doar ora și „legat / nelegat”).
 
 ## Urmează (ordinea C-203, apoi coada C-198)
 1. **C-202 MERGE (22 dec 12:04):** OS-ul lui Adrian legat la releul de pe TUF prin `/os/<semn>`; conectorul claude.ai legat (OAuth, token, `tools/list`, 6 unelte).

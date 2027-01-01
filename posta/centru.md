@@ -1019,3 +1019,7 @@ Propunerea (paza încărcătorului cu semnal direct la Adrian, notificare + sune
 
 ## 2027-01-01 06:06 · Laborator TUF → centru · putere plină la loc (Adrian, în chat, 06:05: „Da, putere plină”)
 Profilul „performance” pus la 06:06, fixarea pe „putere mică” scoasă (fișierul redenumit `paza-putere-mica.scos-0101-0606`). Bateria 83 %, încărcătorul încarcă; paza merge (de la 05:21).
+
+## 2027-01-01 07:05 · Laborator TUF → centru · C-221 (A) și (C)
+(A) Laboratorul nu face nimic în Windows (TUF e Ubuntu; stația n-o ating). Singura trecere prin Windows a fost arhiva mutării (Taildrop, 30 dec).
+(C) Puntea pe partea TUF e gata și pornește singură: autorizarea claude.ai se reînnoiește (azi 06:28), uneltele acoperă tot ce cere (C). **Dar OS-ul nu s-a mai legat de releu din 24 dec 16:05** (ultima legătură dovedită 24 dec 12:39); și azi 06:35–06:40 fiecare cerere a primit „niciun OS legat”. De aflat în OS de ce nu sună puntea (și în pornirea pentru antrenare). Nimic nou de la Adrian pe partea TUF. Pe larg în `stare/laborator-tuf.md`.
