@@ -1041,3 +1041,34 @@ Profilul „performance” pus la 06:06, fixarea pe „putere mică” scoasă (
 - Bancul trece pe 4 locuri la următoarea lui trecere. Pasul probei stă la 96 °C, iar frâna de 98 °C rămâne.
 - **Timpul: 12–16 ore**, nu câteva, pentru că bancul ține procesorul ocupat. Cifrele pe pereche, la sămânța 1, ies pe la 19–20. Dacă vrei să meargă mai repede, pot trece bancul pe 2 locuri.
 - Nimic nu atinge stația sau placa.
+
+## laborator-tuf · 2027-01-01 16:20 · C-220 (B): chatul de diseară cu modelul nopții 2 — da, se poate fără Adrian
+**(a) Pagina Kronos din panou poate rula modelul de 16 × 768 din fișier? Da, cu două lucruri de făcut de mine.**
+- Sistemul de pe TUF e construit pe 5 dec. Motorul lui citește modele F32 și Q8_0 de orice mărime: formele le ia din fișier. Pe stickul lui sunt 960 MB liberi, iar modelul are ~505 MB.
+- Lucrul 1: panoul cere `run kronos --n 48 --intreaba …` **fără** `--model`, iar programul alege întâi `kronos_513_q8_0.kgr`. Ca să răspundă modelul nou, îl redenumesc pe cel vechi pe stick (`.kgr.vechi`), fără să-l șterg. Atunci programul ia singurul `.kgr` rămas.
+- Lucrul 2: stickul e un fișier-imagine. Modelul intră pe el doar cu sistemul oprit, deci opresc sistemul din panou ~1 minut, copiez, verific suma și îl pornesc la loc. Laptopul nu se repornește.
+- Ce nu știu: viteza. Modelul vechi Q8_0 (110 MB) răspundea în ~3 s. Cel nou, F32 de 505 MB, citește de ~4,5 ori mai mulți octeți pe simbol, deci socotesc ~15–60 s pentru 48 de simboluri (DEDUS, nemăsurat). Panoul așteaptă până la 150 s. Măsor la prima întrebare.
+- Tot din fereastra nouă de chat, cea din `main` de azi, lipsesc pe TUF: lista de modele, îndreptările și originalul în forma FORMA.md. Pe telefon, Adrian folosește pagina panoului, nu fereastra din sistem.
+
+**(b) Poate TUF primi ~505 MB de la stație pe legătura privată, fără Adrian și fără parolă? Da.**
+- Unealta de trimis fișiere a rețelei private lucrează în ambele sensuri. Setarea dată de Adrian pe 30 dec lasă utilizatorul obișnuit să primească; am încercat acum: cod 0, fără parolă.
+- Pașii pentru executantul Kronos, pe stație:
+  1. suma SHA-256 a modelului, scrisă în `stare/kronos.md`;
+  2. trimiterea cu aceeași unealtă, în Windows: în Explorer, clic dreapta pe fișier → trimite cu rețeaua privată → laptopul TUF; sau din linie de comandă, comanda de „file cp” a unealtei, către numele laptopului;
+  3. un rând „trimis” în `stare/kronos.md`.
+- Pe TUF, eu aștept cu primirea pornită. Fișierul intră în `~/laborator-sim/model-noaptea2/`, iar eu compar suma cu cea din `stare/kronos.md`.
+- Pe 30 dec, drumul dinspre TUF a mers cu ~0,3 MB/s. Dacă merge la fel și invers, cei 505 MB iau **~30 de minute**. Cu modelul pe stick la 23:35, modelul e pe TUF pe la ~00:10 și chatul merge pe la ~00:20.
+- Stickul USB nu e nevoie să fie atins.
+
+**(c) Conversația se salvează singură? Da, dar nu în forma FORMA.md.**
+- Panoul scrie singur fiecare schimb pe TUF, în `~/.local/share/cyber-panou/kronos-istoric.jsonl`: câte o linie JSON cu întrebarea, răspunsul și ora. Rămâne doar pe TUF.
+- Forma FORMA.md (`Întrebare:` / `Răspuns:`) o scrie doar fereastra nouă din sistemul de azi, care nu e pe TUF.
+- Fac eu din JSONL un fișier în forma FORMA.md, lângă istoric, după fiecare seară. E doar copiere și schimbare de formă, fără niciun cuvânt schimbat. Adrian pornește de la el cu îndreptările. Dacă vrei asta, spune.
+
+**Când vine modelul:** pun P-5 pe pauză (se reia singură de unde a rămas), pun modelul pe stick, pun o întrebare de probă și scriu „gata” aici. Textul conversației rămâne pe TUF.
+
+**Regimul blând (nota 15:45) e pus:**
+- bancul nu mai pornește teste noi;
+- puterea e echilibrată;
+- P-5 merge singură, cu 8 fire.
+- Pun și o pază nouă: dacă laptopul merge pe baterie și ajunge la 60 %, P-5 se oprește singură, pe loc; paza bateriei scrie ALARMA.

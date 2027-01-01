@@ -1,8 +1,9 @@
 # Stare: Laboratorul TUF (`laborator-tuf`)
 
-Actualizat: 2027-01-01 14:35 (ora României) · de: Laborator TUF
+Actualizat: 2027-01-01 16:20 (ora României) · de: Laborator TUF
 
 ## Acum
+- **16:20 (C-221 regim blând, C-220 (B)):** bancul pe pauză (`banc-asteapta.py stop`), putere echilibrată, doar P-5. Chatul de diseară: modelul prin rețeaua privată (primirea pe TUF merge fără parolă), pus pe stickul sistemului din panou, fără repornirea laptopului; răspunsul (a)(b)(c) în `posta/centru.md`.
 - **14:35 (M-102 (1), P-5):** predicția în hub (`cec568336`, `integrare/laborator-tuf/C-221/P-5.md`); lanțul 5 brațe × 3 semințe × 1.500 de pași pornit la 14:33 (`~/laborator-sim/p5/lant.sh`), ~12–16 h; bancul pe 4 locuri cât merge proba.
 - **14:45 (M-102 (2), prieteni-whatsapp):** a doua rulare `--fara-titlu` = predicția la tot (8 fișiere, 2.163 cuv., 9.770 car., 69 par.; simboluri 3.709); proba cititorului pe toate 8: **2 curate, 6 cu ceva despre o persoană** (7 locuri, 11 lucruri despre viața cuiva; 0 nume / telefoane / sume) → nu e „gata”, se întoarce la centru. `laborator-tuf/biblioteca/prieteni-whatsapp-20261230-fara-titlu/`. Urmează P-5: predicția întâi.
 - **08:30 (C-221 D, studiul lui Adrian):** iau doar **P-5** (pe procesorul TUF, fără placă, fără antrenare; cele 4 brațe × 3 semințe pe 4 × 256, ≥ 1.500 de pași): pot s-o rulez cu unealta mea `cantar_mic`/`cantar_gpu` pe procesor, câteva ore, lângă banc (îl trec pe mai puține locuri cât merge); **n-o pornesc** până nu o cere centrul după hotărârea lui Adrian. Restul (A–D pe placă, `opt_step`) nu e al laboratorului.
