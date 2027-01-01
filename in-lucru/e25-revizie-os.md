@@ -1,1 +1,1 @@
-liber · terminat 2027-01-01 02:14 · următorul pas: trecerea 84 (raportul noptii 1; main dupa cefad75a; C-220 (A); cererile de proba noi)
+ocupat · început 2027-01-01 05:12 · sarcina: trecerea 84 (raportul noptii 1; P6-735 C-220 A; P6-736 C-216 a doua antrenare) · estimat gata: 06:10
