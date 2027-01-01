@@ -1,1 +1,1 @@
-ocupat · început 2027-01-01 05:38 · sarcina: C-216 lista nopții 2 (rețeta lui Kronos, RETETA-N2, R83-1, RO84) · estimat gata: 07:00
+liber · terminat 2027-01-01 06:05 · următorul pas: C-221 (B) P6-740 scrierea pe stick (137 KB/s); verificat reteta.json S267 (rețeta 1); P6-737; P6-739

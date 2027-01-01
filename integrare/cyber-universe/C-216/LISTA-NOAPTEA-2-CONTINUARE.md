@@ -1,8 +1,40 @@
 # C-216 nota 1 ian 04:05 / 04:16 — partea OS-ului pentru a doua antrenare (16 × 768, după pasul 193.803)
 
 Sesiunea OS, 1 ian 2027, 04:38–04:50, P6-736. Citit în codul lui **`cc24ac5` (cand-908k)**, nu pe `main`. Nimic nu a rulat pe placă.
-**Nu e o listă de pornit încă:** trei cifre din ea sunt ale rețetei lui Kronos (§4). Când pachetul lui Kronos e în hub, sesiunea OS următoare
-(sau Kronos) pune cifrele, scrie `LISTA-NOAPTEA-2-CONTINUARE.txt` + suma și o trece prin `tools/verifica-rand.py`.
+**Lista de pornit e acum `LISTA-NOAPTEA-2-CONTINUARE.txt` (varianta A-scurt, §0).** §4 „Varianta B” e greșită pe `cc24ac5` (vezi §0).
+
+## 0. ÎNDREPTARE (sesiunea OS, 1 ian 05:40–06:10, P6-738) — citiți întâi aceasta; bate §4 „Varianta B” și rândul 1 din §7
+- **Greșeala mea din 04:50: varianta B NU merge pe `cc24ac5`.** Revizia motorului a găsit-o (`echipa-25/e25-revizie-motor/RETETA-N2.md` §1) și am
+  urmărit-o și eu în cod: `pachet_kronos/src/noapte.rs` r. 484–486 pune refuz pentru orice `reteta` ≠ 1 („noaptea (--faza-bucati) cere rețeta 1”),
+  iar la rețeta 0 K-ul cerut e 1 (r. 475), pe când `ferestre.bin` al lui Kronos are K 4 → încă un refuz (și în `copiaza-pachet`). Pe placă:
+  `verifica-pachet` = `REFUZAT`, rândul nopții `NU A RULAT`, `punct.ck` neatins — se pierdea doar o pornire. Am scris B fără să-l trec prin
+  `noapte::verifica`; `verifica-rand.py` citește doar cuvintele rândului, nu pachetul. **Am rulat din nou `sim-n2/` al reviziei** pe `pachet_kronos` din `cc24ac5` și
+  `gpu-compute` `29fecfc`: ieșirea e **identică la rând** cu `rezultat_n2.txt` (B-KRONOS, B-K1, A-ZERO: REFUZAT; **A-SCURT: BUN**, `check_windows` bun).
+  De acum orice listă nouă a mea trece și prin `verifica` pe o rețetă de probă, nu doar prin `verifica-rand.py`.
+- **Lista bună pe `cc24ac5`, fără cod nou = varianta A cu o fază pe bucăți foarte scurtă („A-scurt”):** fișierul **`LISTA-NOAPTEA-2-CONTINUARE.txt`**
+  (763 o., SHA-256 **`cd0e7b02d05c7322fec64b2065036a2744606791a9cf761a6ff5b165b113251c`**, și în `.sha256`) cu cifrele lui Kronos:
+  `<NUME>` = `linia_noua_16x768_n2`, `<PASI>` = `126500`, `<ORE>` = `15`. Rândul plăcii de două ori, cu `--faza-bucati`, **fără** `--adunare-fara-acc`
+  (OS-ul îl refuză lângă bucăți, P6-671). `tools/verifica-rand.py` pe codul lui `cc24ac5`: **PRIMIT** toate rândurile (10 rânduri, 0 refuzate).
+- **Ce trebuie să scrie Kronos în `reteta.json` (S267), ca să treacă `verifica-pachet`:** `reteta` **1**, `k` **4**, `minute` 720, `minute_bucati` **> 0**
+  (revizia a simulat 1 minut: BUN; codul cere doar > 0, r. 129), `faze.bucati_secunde` = `minute_bucati` × 60, `faze.k_bucata` 4, `comanda_windows`
+  făcută de unealtă din argumente (cu `--reteta 1 --minute-bucati …`). `ferestre.bin` cu K 4 rămâne cel făcut (`9352609e…144a`): unealta de amestec nu citește rețeta.
+  Rata, încălzirea (36 min) și răcirea (180 min) rămân ale lui Kronos; faza de 1 minut cade în primul minut al încălzirii (rata ≤ ~3 % din vârf, greutățile abia se mișcă).
+  **Înainte de stick:** `reteta.json` final trece pe procesor prin `noapte::verifica` (unealta lui Kronos cu `--os`, sau `sim-n2/` al reviziei) — `BUN` acolo = `BUN` pe placă.
+- **Prețul lui A față de B:** fără „fără `acc`” pasul are ~349,5 ms, nu ~344,6 ms → în 12 h ~123.950 de pași (~1,4 % mai puțini), tot sub 126.500, deci se oprește ceasul, nu ferestrele.
+  „Fără `acc`” pentru noaptea 3 = cod nou (rețeta 0 cu K 1 în `verifica-pachet` + o probă) — îl pun în coada OS, nu pentru noaptea 2.
+- **Ce se citește acum în raport (înlocuiește rândul 1 din §7):** rândul 1 = faza pe bucăți (~1 min, ~500 de pași): pierderea lui **nu** e pe simboluri,
+  deci „2,0–3,0” nu se aplică aici (în noaptea 1 faza s-a încheiat pe la 5,2). Dovada startului: rândul `startul din pachetul Kronos … start_f32.kgr 505773728 octeti,
+  SHA-256 7dd7f930…`. Rândul 1 se încheie cu punctul de la capătul fazei (~1–2 min după pornire). **Pierderea de judecat = primul pas al rândului 2 (pe simboluri):
+  ~2,3–2,6**; pe la 9,85 = startul nu e modelul nopții 1 → oprim.
+- **RO84-2 (revizia OS) pe `cc24ac5`, doar de mână:** un `punct-deoparte: NU` nu oprește rândul, iar cu faza de 1 minut primul punct scrie peste `punct.ck` la ~1–2 min.
+  Deci centrul citește rândul `punct-deoparte` (`GATA` sau „e deja deoparte”) **înainte** de a lăsa lista să treacă de el; dacă a rămas un `.nou` de la o pană, lista
+  nu se pune din nou până nu se hotărăște (se pierd doar m și v; greutățile lui 193.803 sunt pe disc, pe stick și în start). Oprirea automată = candidatul următor (diff-ul `reparatii-5/T84/`).
+- **Proba de 200 de pași (cererea lui Kronos):** codul nu o cere (lista pornește cu `verifica-pachet`; orice refuz oprește înaintea oricărei scrieri). Dacă centrul o vrea,
+  e gata: **`LISTA-PROBA-200-N2.txt`** (417 o., `746a7461…3340d`, PRIMIT), ca proba din 31 dec pe pachetul nou: fără `--punct-513`, nu scrie `punct.ck`, ~15 min.
+  Ea vede startul (pierderea pasului 1 **clar sub 9,85**), nu faza pe bucăți și nici trecerea. Părerea mea: nu e nevoie; `verifica` pe procesor prinde ce ar fi prins ea.
+- **După noapte, modelul pe stick (nota centrului 05:26 (1) și R83-1): listă separată, `ore-max 2`** — `LISTA-MODEL-PE-STICK-N2.sablon.txt`
+  (`ceas 30` · `ore-max 2` · `antrenare punct-513` · `antrenare model-pe-stick <N>` · `antrenare punct-513`), cu `<N>` citit din raport. Nu în lista nopții:
+  pasul de capăt nu se știe dinainte. Scrierea pe stick (~137 KB/s, 3.688 s pentru 505 MiB) o caut și o repar în C-221 (B), pentru un candidat nou.
 
 ## 1. START sau PUNCT — răspunsul limpede: **din START** (pe `cc24ac5` nu se poate altfel)
 - **Din PUNCT (greutăți + m + v + pasul AdamW) NU se poate fără cod nou.** `punct.ck` de acum (pasul 193.803) are `oprit: buget`. Pe `cc24ac5`
@@ -55,7 +87,7 @@ test-placa --baza --pas-q8-adunare-2 --viteza-513 --lot-513 6 --pasi-513 <PASI> 
 <același rând, a doua oară>
 antrenare punct-513
 ```
-**Varianta B (fără faza pe bucăți — doar simboluri, un singur rând, cu „fără `acc`”):**
+**Varianta B (fără faza pe bucăți — doar simboluri, un singur rând, cu „fără `acc`”) — REFUZATĂ pe `cc24ac5` (§0), nu se pune:**
 ```
 ceas 30
 ore-max <ORE>
@@ -72,7 +104,7 @@ antrenare punct-513
 - **Alegerea A / B e a lui Kronos** (dacă face iar faza pe bucăți). Pe `cc24ac5` `--adunare-fara-acc` e refuzat lângă `--faza-bucati` (P6-671), deci în A nu intră.
 - **`model-pe-stick` NU e în listă, cu bună știință.** „Cu pasul” nu se poate scrie dinainte: pasul la care se oprește rețeta după ceas nu se știe
   (noaptea 1: 193.803 din 196.607). Fără pas, comanda recitește toate modelele vechi și scrie rândurile abia la capăt (noaptea 1: tăiată după 92 min).
-  Deci după noapte centrul pune lista scurtă de azi, cu pasul citit din raport: `ceas 30` · `ore-max 1` · `antrenare punct-513` · `antrenare model-pe-stick <N>` · `antrenare punct-513`.
+  Deci după noapte centrul pune lista scurtă de azi, cu pasul citit din raport: `ceas 30` · `ore-max 2` (R83-1; era 1) · `antrenare punct-513` · `antrenare model-pe-stick <N>` · `antrenare punct-513`.
   (Codul nou — `model-pe-stick ultimul` și rândurile scrise pe parcurs — e sarcina OS următoare, pentru un candidat nou; nu pentru noaptea 2.)
 
 **`ore-max` (~90 min peste socoteală).** Noaptea 1: 625 min de rețetă → 14:54 → 02:21 = 687 min de listă (+10 %: puncte, pornire). Noaptea 2 are în plus
