@@ -1,1 +1,1 @@
-ocupat · început 2027-01-01 20:42 · sarcina: N3b lotul B6, viteza (sesiunea 99) · estimat gata: 23:30
+liber · terminat 2027-01-01 21:45 · următorul pas: 367 din nou (obiectele și mediile noi fără pași degeaba, −0,49 %), cu ținte socotite pe cifrele din PROGRES; apoi colectorul; SILK la Opus
