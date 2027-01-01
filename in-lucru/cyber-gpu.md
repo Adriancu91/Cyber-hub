@@ -1,1 +1,1 @@
-ocupat · început 2027-01-01 08:07 · sarcina: C-221 (D) nota 08:03 — citirea studiului lui Adrian (§4.1, §4.2, §4.4, §7), ce luăm și ce nu · estimat gata: 09:00
+liber · terminat 2027-01-01 08:47 (sesiunea 568) · următorul pas: nimic în coadă; studiul lui Adrian citit (C-221 D), hotărârile P-5 / rândul 3 / P-2, P-3 = Adrian prin centru; proba 20 × 768 după candidat; F7N după 5 ian
