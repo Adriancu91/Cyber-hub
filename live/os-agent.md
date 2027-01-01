@@ -1,14 +1,15 @@
 # Agentul de bord — starea live (Cyber Universe OS)
 
-**Actualizat:** 2027-01-01 03:45 (ceasul OS-ului) · tura 346 · fara abateri noi
+**Actualizat:** 2027-01-01 09:37 (ceasul OS-ului) · tura 1 · fara abateri noi
 
-## Rezumatul lui Claude (2027-01-01 03:45, acum)
-- **Ce ruleaza:** lista automata e la ultimul pas, **9 din 9: antrenarea modelului pe stick**. Raportul se scrie in /usb/auto/raport-20261231-1454.txt.
-- **Cifrele antrenarii:** pasii, viteza, pierderile si temperatura **nu apar** in datele primite.
-- **Calculatorul:** merge de aproximativ **12 ore si 50 de minute**. Memorie folosita circa 5,2 GB, libera circa 122 GB.
-- **Reteaua:** conectata la 100 Mb/s. Au trecut 43.212 pachete trimise si 74.921 primite.
-- **Jurnalul:** programul gh-ia a cerut tokenul GitHub de pe stick, iar un proces (firul 394) s-a incheiat normal, cu codul 0. Nu apar erori sau avertismente.
-- **Lucrari:** nu e pornita nicio lucrare separata.
+## Rezumatul lui Claude (2027-01-01 09:37, acum)
+**Acum:** lista automata e la pasul 5 din 7, un test pe placa video planificat la 126.500 de pasi. E inca in lucru, fara rezultat pana acum. Nu exista alte lucrari pornite.
+
+**Cifre:** calculatorul e pornit de aproximativ 8 minute si jumatate. Memoria e aproape toata libera (circa 130 GB liberi, circa 174 MB folositi). Datele primite nu arata pasii facuti, viteza, pierderile sau temperatura.
+
+**Internet:** merge (cablu, 100 Mb/s). Discurile si stick-ul USB sunt montate normal.
+
+**Abateri:** in jurnal nu apar erori sau avertismente. Singura nota: placa de retea a pornit desi nu a dat semnalul de pornire asteptat (LAN_INIT_DONE), dar functioneaza.
 
 ## Abateri noi
 - niciuna
@@ -16,29 +17,29 @@
 ## Cifrele brute (la fiecare 2 min, fara Claude)
 ```
 $ uptime
-pornit de 46225.22 s
+pornit de 504.19 s
 $ mem
-memorie: libera 125393 MiB, folosita 5478448 KiB (heap 34675 / 5249524 KiB)
+memorie: libera 130569 MiB, folosita 177724 KiB (heap 30072 / 153912 KiB)
 $ lucrare stare
 lucrarile din /usb/lucrari:
   niciuna (fisele: <nume>.txt; vezi docs/LUCRARI.md)
 $ net
   I219-LM  MAC xx:xx:xx:xx:xx:xx
-  pachete trimise 43212, primite 74921
+  pachete trimise 198, primite 520
   legatura: da, 100 Mb/s, full duplex; PHY 015400a6 (BMSR 796d); bloc DMA 0x23b1000
-  registre: CTRL 00100240, STATUS 40080443, CTRL_EXT 815a1027, EXTCNF_CTRL 002c0089, PHY_CTRL 0004000c, FWSM 60000040, FEXTNVM 08430a02, FEXTNVM4 20000007, RCTL 04008002, TCTL 000400fa, RDBAL 023b1000, RDBAH 00000000, RDH 00000009, RDT 00000008, TDH 0000000c, TDT 0000000c (pasii de pornire: log e1000)
+  registre: CTRL 00100240, STATUS 40080443, CTRL_EXT 815a1027, EXTCNF_CTRL 002c0089, PHY_CTRL 0004000c, FWSM 60000040, FEXTNVM 08430a02, FEXTNVM4 20000007, RCTL 04008002, TCTL 000400fa, RDBAL 023b1000, RDBAH 00000000, RDH 0000000a, RDT 00000007, TDH 00000006, TDT 00000006 (pasii de pornire: log e1000)
   IPv4 x.x.x.x  masca x.x.x.x  ruta x.x.x.x  DNS x.x.x.x
 $ lista automata
-in lucru (/usb/auto/raport-20261231-1454.txt); ultimul rand pornit: [9/9] antrenare model-pe-stick
+in lucru (/usb/auto/raport-20270101-0928.txt); ultimul rand pornit: [5/7] test-placa --baza --pas-q8-adunare-2 --viteza-513 --lot-513 6 --pasi-513 126500 --punct-513 4000 --rata-kronos --start-pachet --adunare-loturi-4 --ferestre-pachet --faza-bucati --zone-comune --greutati-o-data --fara-zone-moarte --p-impaturit --garda-scara --garda-creste 250
 ```
 
 ## Ultimele randuri importante din jurnal
 ```
-[45856.760] INFO  proces: firul 392 a iesit cu codul 0
-[45987.470] INFO  drepturi: gh-ia a cerut /usb/github.token
-[45988.020] INFO  proces: firul 393 a iesit cu codul 0
-[46113.700] INFO  drepturi: gh-ia a cerut /usb/github.token
-[46117.820] INFO  proces: firul 394 a iesit cu codul 0
+[ 490.750] INFO  proces: firul 12 a iesit cu codul 0
+[ 502.110] INFO  ecran: randul mare inaintea placii video (P6-606): pus
+[ 502.150] INFO  drepturi: agent a cerut /usb/github.token
+[ 503.750] INFO  drepturi: agent a cerut /usb/claude.cheie
+[ 503.840] INFO  drepturi: gh-ia a cerut /usb/github.token
 ```
 
 ## Puntea Claude (ultimele randuri din /disk/raport/punte.txt, fara continut)
