@@ -1,15 +1,12 @@
 # Agentul de bord — starea live (Cyber Universe OS)
 
-**Actualizat:** 2027-01-01 03:05 (ceasul OS-ului) · tura 330 · fara abateri noi
+**Actualizat:** 2027-01-01 03:07 (ceasul OS-ului) · tura 331 · fara abateri noi
 
-## Rezumatul lui Claude (2027-01-01 02:54; urmatorul la abatere sau la ~10 min)
-**Acum ruleaza:** lista automata e la ultimul pas, [9/9] antrenarea modelului pe stick. Calculatorul e pornit de circa 12 ore.
-
-**Cifre:** memoria e in regula, cu aproximativ 5,2 GiB folositi si 122 GiB liberi. Reteaua e conectata la 100 Mb/s (41.116 pachete trimise, 70.716 primite). Pentru antrenare nu apar inca pasi, viteza, pierderi sau temperatura.
-
-**Abateri:** comanda care arata starea lucrarilor nu a raspuns in 10 secunde, iar raspunsul ei a aparut amestecat cu cel al retelei: nicio lucrare in /usb/lucrari.
-
-**Din jurnal:** programul gh-ia a cerut fisierul cu cheia GitHub. Un proces (firul 373) s-a incheiat normal, cu codul 0.
+## Rezumatul lui Claude (2027-01-01 03:07, acum)
+**Acum ruleaza** lista automata, la ultimul pas, [9/9]: antrenarea modelului pe stick. Nu exista lucrari separate in coada.
+**Cifre:** calculatorul e pornit de aproximativ 12 ore si 13 minute. Memoria folosita e de circa 5,2 GB, iar cea libera de circa 122 GB. Pentru antrenare nu am primit pasi, viteza, pierderi sau temperatura.
+**Retea:** conectat la 100 Mb/s, cu 41.613 pachete trimise si 71.795 primite.
+**Jurnal:** nu apar erori sau avertismente. Programul gh-ia a cerut acces la cheia GitHub de pe stick, iar un proces (firul 378) s-a incheiat normal, fara eroare.
 
 ## Abateri noi
 - niciuna
@@ -17,7 +14,7 @@
 ## Cifrele brute (la fiecare 2 min, fara Claude)
 ```
 $ uptime
-pornit de 43852.31 s
+pornit de 43986.72 s
 $ mem
 memorie: libera 125393 MiB, folosita 5478448 KiB (heap 34673 / 5249524 KiB)
 $ lucrare stare
@@ -25,9 +22,9 @@ lucrarile din /usb/lucrari:
   niciuna (fisele: <nume>.txt; vezi docs/LUCRARI.md)
 $ net
   I219-LM  MAC xx:xx:xx:xx:xx:xx
-  pachete trimise 41518, primite 71667
+  pachete trimise 41613, primite 71795
   legatura: da, 100 Mb/s, full duplex; PHY 015400a6 (BMSR 796d); bloc DMA 0x23b1000
-  registre: CTRL 00100240, STATUS 40080443, CTRL_EXT 815a1027, EXTCNF_CTRL 002c0089, PHY_CTRL 0004000c, FWSM 60000040, FEXTNVM 08430a02, FEXTNVM4 20000007, RCTL 04008002, TCTL 000400fa, RDBAL 023b1000, RDBAH 00000000, RDH 00000013, RDT 00000012, TDH 0000000e, TDT 0000000e (pasii de pornire: log e1000)
+  registre: CTRL 00100240, STATUS 40080443, CTRL_EXT 815a1027, EXTCNF_CTRL 002c0089, PHY_CTRL 0004000c, FWSM 60000040, FEXTNVM 08430a02, FEXTNVM4 20000007, RCTL 04008002, TCTL 000400fa, RDBAL 023b1000, RDBAH 00000000, RDH 00000013, RDT 00000012, TDH 0000000d, TDT 0000000d (pasii de pornire: log e1000)
   IPv4 x.x.x.x  masca x.x.x.x  ruta x.x.x.x  DNS x.x.x.x
 $ lista automata
 in lucru (/usb/auto/raport-20261231-1454.txt); ultimul rand pornit: [9/9] antrenare model-pe-stick
