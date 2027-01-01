@@ -1,1 +1,1 @@
-ocupat · început 2027-01-01 18:40 · sarcina: R31-1 (antrenare punct-nou refuză un punct neterminat care se poate relua) · estimat gata: 19:35
+liber · terminat 2027-01-01 18:55 · următorul pas: CI pe e1ed212; P6-741 discul (cifra de pe stație, după 5 ian); noaptea 3 (B) pe un candidat cu P6-739 + P6-754; RO55-1 / RO55-2 / RO77-2 / RO79-3 / RO83-1
