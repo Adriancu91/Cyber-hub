@@ -1,1 +1,1 @@
-liber · terminat 2027-01-01 16:50 · următorul pas: după Î88 proba de 30 pe D08, D09 și cioturile D04; după Î91–Î98 rețetele revistelor și legile md; catalog 9.28–9.29 DE RECITIT; altfel pasul următor din coadă fără întrebare deschisă
+ocupat · început 2027-01-01 20:38 · sarcina: catalog 9.28–9.29 DE RECITIT, apoi pasul din coadă fără întrebare deschisă · estimat gata: 21:45
