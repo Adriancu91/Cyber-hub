@@ -1,1 +1,1 @@
-ocupat · început 2027-01-02 00:35 · sarcina: alte seturi RO de pe HF cu licență pe fișă (catalog) · estimat gata: 01:35
+liber · terminat 2027-01-02 00:47 · următorul pas: după Î99 rețeta voxpopuli-ro; după Î88 proba de 30 pe D08, D09 și cioturile D04; după Î91–Î98 rețetele revistelor și legile md; altfel ONRC de recitit când revine site-ul
