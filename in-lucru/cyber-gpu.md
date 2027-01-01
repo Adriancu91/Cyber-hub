@@ -1,1 +1,1 @@
-ocupat · început 2027-01-01 04:08 · sarcina: N-1 (P6-680, simboluri, 61.440 B) în raportul rândului 7 al nopții 1 + predarea nouă a reviziei motorului · estimat gata: 05:30
+liber · terminat 2027-01-01 04:10 (sesiunea 566) · următorul pas: nimic în coadă; P6-680 închis; proba 20 × 768 după candidat; F7N după 5 ian
