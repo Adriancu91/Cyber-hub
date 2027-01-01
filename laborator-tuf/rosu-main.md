@@ -4,6 +4,45 @@ Scris de `laborator-tuf/ci/nota-rosu.sh` la fiecare rulare roșie a lui `main` (
 
 <!-- note -->
 
+## 2027-01-01 09:25 · `13bfbb7` · picat:  kronos-gpu-argmax-top-d2 ghpush kronos-gpu-argmax-top32 kronos-gpu-ln32-singur antrenare-copiaza-pachet kronos-gpu-ram-vram pregateste-disc web  
+- `kronos-gpu-argmax-top-d2`:
+  - - MOTIV: timp depasit, oprit dupa 1333s; texte gasite 16 din 17; ultimul rand: 'cyber> gpu l'; liniste pe serial 1289s; QEMU a avut 15s de procesor; incarcarea 5.5 pe 16 nuclee
+  - - lipseste textul: 'TEST READY'
+  - | [  35.310] INFO  proces: firul 20 a iesit cu codul 0
+- `ghpush`:
+  - - MOTIV: timp depasit, oprit dupa 1331s; texte gasite 125 din 166; ultimul rand: '[  39.650] INFO  drepturi: gh-trimite a cerut /etc/github.token'; liniste pe serial 1289s; QEMU a avut 8s de procesor; incarcarea 5.5 pe 16 nuclee
+  - - lipseste textul: 'test: coada OS (P6-550): randul actualizare asteapta cheia'
+  - - lipseste textul: 'test: coada OS (P6-549): lista intreaga GATA / refuzata, taiata, oprita de urgenta, asteptarea unei reporniri OK'
+  - - lipseste textul: 'test: ciclu-test: refuzat fara cheile lui Adrian, oprit curat la actualizare OK'
+- `kronos-gpu-argmax-top32`:
+  - - MOTIV: timp depasit, oprit dupa 1295s; texte gasite 1 din 16; ultimul rand: 'cyber> gpu'; liniste pe serial 1289s; QEMU a avut 5s de procesor; incarcarea 5.5 pe 16 nuclee
+  - - lipseste textul: 'gpu argmax-sim: fara copie (SIMULARE'
+  - - lipseste textul: 'gpu lipit-sim: ln-32 singur (SIMULARE'
+  - - lipseste textul: 'gpu dieta-sim: pornita (SIMULARE'
+- `kronos-gpu-ln32-singur`:
+  - - MOTIV: timp depasit, oprit dupa 1329s; texte gasite 14 din 14; ultimul rand: 'cyber> test-g'; liniste pe serial 1289s; QEMU a avut 15s de procesor; incarcarea 5.5 pe 16 nuclee
+  - | [  31.510] INFO  proces: firul 20 a iesit cu codul 0
+- `antrenare-copiaza-pachet`:
+  - - MOTIV: timp depasit, oprit dupa 1341s; texte gasite 18 din 29; ultimul rand: 'cyber> a'; liniste pe serial 1289s; QEMU a avut 6s de procesor; incarcarea 5.5 pe 16 nuclee
+  - - lipseste textul: 'antrenare copiaza-pachet: REFUZAT: sursa /disk/antrenare/pachet e pe discul propriu'
+  - - lipseste textul: 'folosire: antrenare copiaza-pachet [sursa]'
+  - - lipseste textul: 'antrenare copiaza-pachet: REFUZAT: sursa /usb/antrenare/pachete/s9/SHA256SUMS:'
+- `kronos-gpu-ram-vram`:
+  - - MOTIV: timp depasit, oprit dupa 1299s; texte gasite 2 din 12; ultimul rand: 'cyber> run krono'; liniste pe serial 1289s; QEMU a avut 5s de procesor; incarcarea 5.5 pe 16 nuclee
+  - - lipseste textul: 'Scrie DA (litere mari)'
+  - - lipseste textul: 'gpu: kronos --gpu: confirmat cu DA'
+  - - lipseste textul: 'motorul de copiere (AMPERE_DMA_COPY_B) alocat pe canalul de lucru: obiectul'
+- `pregateste-disc`:
+  - - MOTIV: QEMU a iesit cu esec raportat de nucleu (35) dupa 8s, asteptat succes (33); texte gasite 4 din 10; panica: '[   4.720] ERR   PANIC: test pregatire: formatarea'; liniste pe serial 0s; QEMU a avut 7s de procesor; incarcarea 10.0 pe 16 nuclee
+  - - lipseste textul: 'pregateste-disc: GATA: disc'
+  - - lipseste textul: 'test: pregatire: tabela, EFI, NTFS si partitia mica neatinse (sume la fel)'
+  - - lipseste textul: 'test: pregatire: FAT32 deschis de OS, cu cyber.rw'
+- `web`:
+  - - MOTIV: QEMU a iesit cu esec raportat de nucleu (35) dupa 13s, asteptat succes (33); texte gasite 1 din 86; panica: '[   1.310] ERR   PANIC: temporizator: [43, 21, 43] intreruperi intr-o secunda la 3 masuratori (asteptat 100)'; liniste pe serial 0s; QEMU a avut 4s de procesor; incarcarea 20.5 pe 16 nuclee
+  - - lipseste textul: 'web: deschid https://test.cyber.local:18447/'
+  - - lipseste textul: 'web: 1052 octeti, 23 randuri, 4 legaturi'
+  - - lipseste textul: '== Pagina de test Cyber =='
+
 ## 2026-12-31 19:38 · `370a3c1` · picat:  kronos-fereastra  
 - `kronos-fereastra`:
   - - MOTIV: QEMU a iesit cu esec raportat de nucleu (35) dupa 36s, asteptat succes (33); texte gasite 34 din 66; panica: '[  34.660] ERR   PANIC: test kronos fereastra: Esc pe lista a inchis fereastra'; liniste pe serial 0s; QEMU a avut 5s de procesor; incarcarea 7.0 pe 16 nuclee
