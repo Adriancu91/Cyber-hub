@@ -1,1 +1,1 @@
-liber · terminat 2027-01-01 17:14 · următorul pas: trecerea 89 (raportul noptii 2; RO88-1; main dupa 8e341693)
+ocupat · început 2027-01-01 20:13 · sarcina: trecerea 89 (main 8e341693..0b0db90e: P6-754..756; raportul noptii 2) · estimat gata: 21:15
