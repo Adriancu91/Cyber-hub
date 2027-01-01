@@ -950,3 +950,24 @@ fn regexp_backtrack_list_kept_between_runs() {
     "#);
     assert_eq!(out.trim_end(), "2:abcd:a:bc 13:abbcd:ab:bc 19:abcd:a:bc 4 aaa -a-a-a");
 }
+
+/// Part 362: a text cut again the same way by `split` gives its kept pieces, in a new array each time; a limit,
+/// another separator or many long texts (the kept memory let go and filled again) give the same as cutting.
+#[test]
+fn split_keeps_pieces_of_a_cut() {
+    let out = run(r#"
+        var t = 'a,bb,,ccc', seen = [];
+        var x = t.split(','), y = ('a,b' + 'b,,ccc').split(','), z = t.split(',', 2);
+        x.push('q'); x[0] = 'w';
+        seen.push(x !== y, y.join('|'), y.length, z.join('|'), t.split(',,').join('|'), t.split(',').join('|'));
+        var ok = true;
+        for (var k = 0; k < 3; k++)
+            for (var i = 0; i < 150; i++) {
+                var s = ('x' + i + ' ').repeat(2000), p = s.split(' ');
+                if (p.length !== 2001 || p[1999] !== 'x' + i || p[2000] !== '') ok = false;
+            }
+        seen.push(ok, ''.split(',').length, 'abc'.split('').join('|'), 'abc'.split('abcd').join('|'));
+        print(seen.join(' '));
+    "#);
+    assert_eq!(out.trim_end(), "true a|bb||ccc 4 a|bb a,bb|ccc a|bb||ccc true 1 a|b|c abc");
+}

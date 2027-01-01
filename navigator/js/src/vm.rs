@@ -402,6 +402,10 @@ pub struct Vm {
     spare: Vec<Vec<Value>>,
     /// Short texts made by `piece` lately, two places for each hash (part 301).
     pieces: Vec<Option<JsStr>>,
+    /// Texts cut lately by `split`, with their pieces, two places for each hash (part 362); see `split_memo`.
+    splits: Vec<Option<(JsStr, JsStr, Vec<JsStr>)>>,
+    /// The memory `splits` holds, counted as in `split_cost`.
+    split_units: usize,
     /// The engine's own scripts (`eval_own`), translated once per machine (part 303).
     own_code: Vec<(&'static str, Rc<Code>)>,
     /// Names written in the engine's code, by their address (`static_atom`, part 305).
@@ -576,6 +580,8 @@ impl Vm {
             re_stack: Vec::new(),
             spare: Vec::new(),
             pieces: Vec::new(),
+            splits: Vec::new(),
+            split_units: 0,
             own_code: Vec::new(),
             static_atoms: Vec::new(),
             flag_places: Default::default(),
@@ -921,6 +927,48 @@ impl Vm {
         two[1] = two[0].take();
         two[0] = Some(s.clone());
         s
+    }
+
+    /// The pieces of `t` cut at every `sep`, if that same cut was kept lately by `split_keep` (part 362).
+    pub fn split_memo(&mut self, t: &JsStr, sep: &JsStr) -> Option<Vec<Value>> {
+        let i = split_slot(t, sep);
+        let two = self.splits.get_mut(i..i + 2)?;
+        for j in 0..2 {
+            if let Some((a, b, parts)) = &two[j] {
+                if (a.ptr_eq(t) || a == t) && (b.ptr_eq(sep) || b == sep) {
+                    let out = parts.iter().map(|p| Value::Str(p.clone())).collect();
+                    two.swap(0, j);
+                    return Some(out);
+                }
+            }
+        }
+        None
+    }
+
+    /// Keeps the pieces of a cut for `split_memo`; when the kept memory would pass ~1 million, all is let go first.
+    pub fn split_keep(&mut self, t: &JsStr, sep: &JsStr, parts: &[Value]) {
+        const SLOTS: usize = 2048;
+        const MAX: usize = 1 << 20;
+        let cost = split_cost(t, sep, parts.len());
+        if cost > MAX {
+            return;
+        }
+        if self.splits.is_empty() {
+            self.splits.resize(SLOTS, None);
+        }
+        if self.split_units + cost > MAX {
+            self.splits.iter_mut().for_each(|s| *s = None);
+            self.split_units = 0;
+        }
+        let i = split_slot(t, sep);
+        let Some(two) = self.splits.get_mut(i..i + 2) else { return };
+        if let Some((a, b, p)) = &two[1] {
+            self.split_units = self.split_units.saturating_sub(split_cost(a, b, p.len()));
+        }
+        let kept = parts.iter().filter_map(|v| if let Value::Str(s) = v { Some(s.clone()) } else { None }).collect();
+        two[1] = two[0].take();
+        two[0] = Some((t.clone(), sep.clone(), kept));
+        self.split_units += cost;
     }
 
     /// The one-unit string `u`.
@@ -8656,6 +8704,17 @@ pub fn make_undetectable(vm: &mut Vm, _t: Value, args: &[Value], _n: Option<ObjI
 }
 
 /// `charge(n)`: work that the host did at once for a script counts as `n` steps of it.
+/// The first of the two places of a cut in `Vm::splits`.
+fn split_slot(t: &JsStr, sep: &JsStr) -> usize {
+    let h = t.hash() ^ sep.hash().wrapping_mul(0x9E37_79B9);
+    (h as usize & 1023) * 2
+}
+
+/// The memory a kept cut counts for: the units of both texts and 24 for each piece.
+fn split_cost(t: &JsStr, sep: &JsStr, n: usize) -> usize {
+    t.len() + sep.len() + 24 * n
+}
+
 pub fn charge_many(vm: &mut Vm, _t: Value, args: &[Value], _n: Option<ObjId>) -> Res<Value> {
     if let Some(Value::Num(n)) = args.first() {
         vm.steps = vm.steps.saturating_add(*n as u64);
