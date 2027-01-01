@@ -1,8 +1,8 @@
 # Agentul de bord — starea live (Cyber Universe OS)
 
-**Actualizat:** 2027-01-01 03:57 (ceasul OS-ului) · tura 351 · fara abateri noi
+**Actualizat:** 2027-01-01 04:00 (ceasul OS-ului) · tura 352 · fara abateri noi
 
-## Rezumatul lui Claude (2027-01-01 03:57, acum)
+## Rezumatul lui Claude (2027-01-01 03:57; urmatorul la abatere sau la ~10 min)
 **Acum:** lista automata e la ultimul pas, **[9/9] antrenare model-pe-stick** (raport in `/usb/auto/raport-20261231-1454.txt`). Datele primite nu arata pasii, viteza, pierderile sau temperatura antrenarii.
 
 **Calculatorul:** pornit de aproximativ 13 ore. Memorie folosita aproximativ 5,2 GiB, libera aproximativ 122 GiB. Nu exista lucrari in `/usb/lucrari`.
@@ -17,17 +17,20 @@
 ## Cifrele brute (la fiecare 2 min, fara Claude)
 ```
 $ uptime
-pornit de 46959.19 s
+pornit de 47140.36 s
 $ mem
 memorie: libera 125393 MiB, folosita 5478448 KiB (heap 34675 / 5249524 KiB)
 $ lucrare stare
 lucrarile din /usb/lucrari:
-  niciuna (fisele: <nume>.txt; vezi docs/LUCRARI.md)
+
+(comanda inca ruleaza dupa 10 s; nu mai astept)
 $ net
+  niciuna (fisele: <nume>.txt; vezi docs/LUCRARI.md)
+cyber> net
   I219-LM  MAC xx:xx:xx:xx:xx:xx
-  pachete trimise 43824, primite 75657
+  pachete trimise 43966, primite 75833
   legatura: da, 100 Mb/s, full duplex; PHY 015400a6 (BMSR 796d); bloc DMA 0x23b1000
-  registre: CTRL 00100240, STATUS 40080443, CTRL_EXT 815a1027, EXTCNF_CTRL 002c0089, PHY_CTRL 0004000c, FWSM 60000040, FEXTNVM 08430a02, FEXTNVM4 20000007, RCTL 04008002, TCTL 000400fa, RDBAL 023b1000, RDBAH 00000000, RDH 00000009, RDT 00000008, TDH 00000010, TDT 00000010 (pasii de pornire: log e1000)
+  registre: CTRL 00100240, STATUS 40080443, CTRL_EXT 815a1027, EXTCNF_CTRL 002c0089, PHY_CTRL 0004000c, FWSM 60000040, FEXTNVM 08430a02, FEXTNVM4 20000007, RCTL 04008002, TCTL 000400fa, RDBAL 023b1000, RDBAH 00000000, RDH 00000019, RDT 00000018, TDH 0000001e, TDT 0000001e (pasii de pornire: log e1000)
   IPv4 x.x.x.x  masca x.x.x.x  ruta x.x.x.x  DNS x.x.x.x
 $ lista automata
 in lucru (/usb/auto/raport-20261231-1454.txt); ultimul rand pornit: [9/9] antrenare model-pe-stick
@@ -35,11 +38,11 @@ in lucru (/usb/auto/raport-20261231-1454.txt); ultimul rand pornit: [9/9] antren
 
 ## Ultimele randuri importante din jurnal
 ```
-[46830.820] INFO  drepturi: gh-ia a cerut /usb/github.token
-[46837.310] INFO  proces: firul 399 a iesit cu codul 0
-[46846.440] INFO  net: DHCP: adresa x.x.x.x, masca x.x.x.x, ruta x.x.x.x, DNS x.x.x.x, pentru 7200 s
-[46918.870] INFO  drepturi: gh-ia a cerut /usb/github.token
 [46926.120] INFO  proces: firul 400 a iesit cu codul 0
+[46993.010] INFO  drepturi: gh-ia a cerut /usb/github.token
+[46998.150] INFO  proces: firul 401 a iesit cu codul 0
+[47092.240] INFO  drepturi: gh-ia a cerut /usb/github.token
+[47093.230] INFO  proces: firul 402 a iesit cu codul 0
 ```
 
 ## Puntea Claude (ultimele randuri din /disk/raport/punte.txt, fara continut)
