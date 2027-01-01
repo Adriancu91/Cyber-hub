@@ -1,1 +1,1 @@
-liber · terminat 2027-01-01 20:17 · următorul pas: trecerea 90 (raportul noptii 2; RO89-1; main dupa 0b0db90e)
+ocupat · început 2027-01-01 23:12 · sarcina: runda a cincea, trecerea 90 (P6-757 RO89-1, P6-758 RO55-2, P6-759; raportul noptii 2) · estimat gata: 00:15
