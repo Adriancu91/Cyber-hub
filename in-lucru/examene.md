@@ -1,1 +1,1 @@
-ocupat · început 2027-01-02 00:35 · sarcina: S271 (notele N1 / N2) citit înaintea notelor + programul de verificare a pragurilor și verdictelor · estimat gata: 02:00
+liber · terminat 2027-01-02 01:10 · următorul pas: la raportul S271, verifica_note.py pe cifrele lui; după 4 ian HARTA_A2_DESCRIERE → CAI_A2.json
