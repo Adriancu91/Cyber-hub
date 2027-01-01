@@ -1,1 +1,1 @@
-liber · terminat 2027-01-01 05:23 · următorul pas: trecerea 85 (reteta Kronos + lista noptii 2 umpluta; main dupa 13bfbb71; lista model-pe-stick 193803)
+ocupat · început 2027-01-01 08:12 · sarcina: trecerea 85 (main 13bfbb71..8cdea601: P6-738, P6-740, P6-742; C-221) · estimat gata: 10:00
