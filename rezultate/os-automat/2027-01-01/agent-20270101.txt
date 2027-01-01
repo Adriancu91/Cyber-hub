@@ -744,3 +744,30 @@ Rețeaua merge normal, la 100 Mb/s.
 
 **Abateri:** nicio eroare sau avertisment. Placa raporteaza o incetinire cu codul 0x4, care nu e cauzata de temperatura. Jurnalul repeta de multe ori aceeasi scriere in registrul 0x1700 (nota „C-55 fereastra cu Adrian”), toate marcate ca informative.
 
+2027-01-01 20:04 tura 291
+**Acum ruleaza:** lista automata, testul 6 din 7 (test pe placa video, 126.500 pasi). Jurnalul nu arata inca pasul curent, viteza sau pierderile. Calculatorul e pornit de circa 10 h 35 min. Nu e nicio lucrare in coada.
+
+**Placa video:** lucreaza la 100%, memoria ei e ocupata 72%, la 66,4 °C, cu nucleul la 1920 MHz si memoria la 9501 MHz (performanta maxima). Consuma circa 273 W din limita de 290 W. Are o incetinire, dar nu din cauza temperaturii.
+
+**Memoria calculatorului:** liber circa 123 GiB, folosit circa 4,9 GiB. Reteaua merge la 100 Mb/s.
+
+**Abateri:** nicio eroare sau avertisment. Se repeta des acelasi grup de scrieri in placa video, insotit de nota „C-55 … fereastra cu Adrian (P6-42)”. Testul 6/7 nu s-a terminat inca.
+
+2027-01-01 20:15 tura 296
+**Ce ruleaza:** lista automata e la testul 6 din 7 pe placa video, cu 126.500 de pasi tinta si salvare la fiecare 4.000 de pasi. Jurnalul nu arata inca pasul curent, viteza sau pierderile. Nu e nicio lucrare in coada, iar calculatorul merge de aproximativ 10 ore si 46 de minute.
+
+**Placa video:** e incarcata 100% si memoria ei 71%. Merge la 1.935 MHz (memoria la 9.501 MHz). Are 64,7 °C si consuma 276 W din limita de 290 W.
+
+**Memoria calculatorului:** liberi aproximativ 123 GiB, folositi aproximativ 4,9 GiB.
+
+**Abateri:** nicio eroare si niciun avertisment. Placa raporteaza un motiv de incetinire (cod 4), dar nu e de la temperatura. Reteaua e conectata la 100 Mb/s.
+
+2027-01-01 20:26 tura 301
+**Acum ruleaza:** lista automata, pasul 6 din 7, testul pe placa video (tinta 126.500 de pasi, lot 6). Calculatorul e pornit de aproximativ 10 ore si 57 de minute. Nu exista lucrari in /usb/lucrari.
+
+**Placa video:** 66,7 °C, incarcata 99–100%, memoria ei ocupata 68–71%. Consuma aproximativ 274 W din limita de 290 W. Nucleul merge la 1920 MHz, memoria la 9501 MHz, in regim de performanta maxima (P0).
+
+**Memoria calculatorului:** aproximativ 4,9 GiB folositi si 122,7 GiB liberi. Reteaua e conectata la 100 Mb/s.
+
+**Abateri:** nu apar erori sau avertismente. Exista un motiv de incetinire activ (cod 0x4), dar nu este de la temperatura. Randurile noi din jurnal nu contin pasii facuti, viteza sau pierderile, asa ca progresul testului nu se poate vedea de aici.
+
