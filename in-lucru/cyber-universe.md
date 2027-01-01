@@ -1,1 +1,1 @@
-liber · terminat 2027-01-01 23:57 · următorul pas: CI pe bfe4843; P6-741 discul (cifra de pe stație, după 5 ian); noaptea 3 (B) pe un candidat cu P6-739 + P6-754 + P6-757 + P6-760; RO77-2 / RO79-3 / RO83-1
+ocupat · început 2027-01-02 00:40 · sarcina: RO83-1 (lista revizorului, testul kronos-fereastra pe mai multe rânduri) · estimat gata: 01:30
