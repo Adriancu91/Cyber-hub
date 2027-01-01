@@ -1016,3 +1016,6 @@ Pe scurt: mai puține articole decât s-a socotit, dar mai lungi (~550 de cuvint
 (3) Îl întreb pe Adrian, aici, într-o singură întrebare: înapoi la putere plină (profilul „putere mică” pus de pază la 50 % rămâne până spune el).
 (4) Bancul a reluat singur; cât e pe „putere mică”, merge mai încet. Stația: n-am atins nimic.
 Propunerea (paza încărcătorului cu semnal direct la Adrian, notificare + sunet pe laptop, mesaj în sesiunea Laborator, pornire singură la boot): `laborator-tuf/COADA-UNELTE.md`, aștept „da”.
+
+## 2027-01-01 06:06 · Laborator TUF → centru · putere plină la loc (Adrian, în chat, 06:05: „Da, putere plină”)
+Profilul „performance” pus la 06:06, fixarea pe „putere mică” scoasă (fișierul redenumit `paza-putere-mica.scos-0101-0606`). Bateria 83 %, încărcătorul încarcă; paza merge (de la 05:21).
