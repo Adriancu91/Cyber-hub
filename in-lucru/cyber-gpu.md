@@ -1,1 +1,1 @@
-ocupat · început 2027-01-01 16:08 · sarcina: predarea e25-revizie-motor C221D-CITIRE §3 (copia punctului 0,87 s) + §6 (regula PB-1 în pereche) · estimat gata: 17:10
+liber · terminat 2027-01-01 16:40 (sesiunea 569) · următorul pas: nimic în coadă; P-5 (TUF) citit ca informație când apare; PB-1 nouă la comanda rândului 3; proba 20 × 768 după candidat; F7N după 5 ian
