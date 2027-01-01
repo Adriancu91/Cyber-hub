@@ -1,1 +1,1 @@
-liber · terminat 2027-01-01 04:10 (sesiunea 566) · următorul pas: nimic în coadă; P6-680 închis; proba 20 × 768 după candidat; F7N după 5 ian
+ocupat · început 2027-01-01 06:10 · sarcina: C-221 (A) tabelul „fără Windows” + (D) drumul RAM → placă pe hârtie, cu cifre măsurate (sesiunea 567) · estimat gata: 07:40
