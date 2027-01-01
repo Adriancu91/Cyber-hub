@@ -589,3 +589,34 @@ Rețeaua merge normal, la 100 Mb/s.
 **Jurnalul:** contine doar mesaje obisnuite (INFO) de la placa video, care trimite comenzi repetate pe canalul de lucru. Nu apar erori sau avertismente.
 **Lipsesc:** in randurile noi nu sunt cifre de viteza, pierderi sau temperatura, asa ca testul nu se poate urmari inca dupa ele. Nu e terminat.
 
+2027-01-01 17:21 tura 216
+**Ce ruleaza:** lista automata e la testul 6 din 7 (test pe placa video, 126.500 pasi planificati). Inca nu s-a terminat. Calculatorul e pornit de aproximativ 7 ore si 52 de minute.
+
+**Placa video:** 67 °C, lucreaza la viteza maxima (P0). Nucleul merge la 1905 MHz si e incarcat 87–98%. Memoria merge la 9501 MHz si e incarcata 66–74%. Consuma 274 W din limita de 290 W.
+
+**Memoria calculatorului:** aproximativ 4,9 GiB folositi, aproximativ 123 GiB liberi.
+
+**Abateri:** nu apar erori sau avertismente. Placa raporteaza o incetinire (cod 0x4), dar nu din cauza temperaturii. Randurile noi nu contin pasul curent, viteza sau pierderile testului.
+
+2027-01-01 17:32 tura 221
+**Ce ruleaza:** lista automata e la pasul 6 din 7, testul placii video (tinta 126.500 pasi, punct de salvare la 4.000). Calculatorul e pornit de aproximativ 8 ore si 3 minute.
+
+**Placa video:** 67 °C, lucreaza la 100%, memoria ei la 72%, nucleul la 1905 MHz si memoria la 9501 MHz. Consuma 273 W din limita de 290 W.
+
+**Memoria calculatorului:** libera aproximativ 123 GiB, folosita aproximativ 4,9 GiB.
+
+**Reteaua:** conectata la 100 Mb/s.
+
+**Abateri:** nu sunt erori sau avertismente. Placa e putin incetinita (cod 0x04), dar nu din cauza caldurii. Jurnalul nu arata inca pasul curent, viteza sau pierderile testului.
+
+2027-01-01 17:42 tura 226
+**Ce ruleaza:** lista automata e la testul 6 din 7 (test-placa, planificat la 126.500 de pasi). Calculatorul e pornit de aproximativ 8 ore si 14 minute. Nu e nicio lucrare in coada.
+
+**Placa video:** 67 °C (a scazut usor la 66,9 °C), incarcata 100%, memoria placii 71%. Nucleul merge la 1920 MHz, memoria la 9501 MHz, in regim de performanta maxima. Consuma aproximativ 274 W din limita de 290 W.
+
+**Memoria calculatorului:** aproximativ 4,9 GiB folositi, 122,7 GiB liberi.
+
+**Pasi, viteza, pierderi:** randurile noi nu contin aceste cifre, doar citiri ale placii.
+
+**Abateri:** nicio eroare si niciun avertisment. Placa raporteaza o incetinire cu codul 4, care nu e de la temperatura. Reteaua e conectata la 100 Mb/s.
+
