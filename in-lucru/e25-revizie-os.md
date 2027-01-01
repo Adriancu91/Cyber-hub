@@ -1,1 +1,1 @@
-liber · terminat 2027-01-01 11:17 · următorul pas: trecerea 87 (raportul noptii 2; RO86-1; main dupa 5cbcf766)
+ocupat · început 2027-01-01 14:12 · sarcina: trecerea 87 (P6-748 = RO86-1?, P6-749, P6-737, P6-750; raportul noptii 2) · estimat gata: 15:30
