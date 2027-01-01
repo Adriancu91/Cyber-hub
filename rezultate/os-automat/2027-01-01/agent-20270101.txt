@@ -540,3 +540,30 @@ Rețeaua merge normal, la 100 Mb/s.
 **Memoria calculatorului:** folosit aproximativ 4,9 GiB, liber aproximativ 123 GiB. Reteaua merge (100 Mb/s).
 **Abateri:** nicio eroare si niciun avertisment, toate randurile sunt informative.
 
+2027-01-01 16:16 tura 186
+**Ce ruleaza:** lista automata e la pasul 6 din 7, un test pe placa video programat pentru 126.500 de pasi (raport in /usb/auto/raport-20270101-0928.txt). Nu sunt lucrari separate in coada.
+
+**Jurnalul:** placa video primeste comenzi in bucla, aceeasi secventa repetata la cateva milisecuri. Nu apar inca pasi facuti, viteza, pierderi sau temperatura, deci nu stim cat a avansat testul.
+
+**Calculatorul:** pornit de aproximativ 6 ore si 47 de minute. Memoria are liberi circa 123 GiB si folositi circa 4,9 GiB. Reteaua e conectata la 100 Mb/s.
+
+**Abateri:** nicio eroare si niciun avertisment, toate randurile sunt informative. Testul 6/7 nu s-a terminat inca.
+
+2027-01-01 16:27 tura 191
+**Ce ruleaza:** lista automata e la testul 6 din 7 (test-placa, planificat pentru 126.500 de pasi). Alte lucrari nu sunt in coada. Calculatorul merge de aproximativ 6 ore si 58 de minute.
+
+**Placa video:** 67,4 °C, nucleul la 1920 MHz si 100% ocupat, memoria placii la 9501 MHz si 71% ocupata. Consuma aproximativ 274 W din limita de 290 W. Este incetinita din motivul 0x4, care nu e de temperatura.
+
+**Memoria:** 122,7 GiB libera si 4,9 GiB folosita, din care 384 MiB heap (din 4,5 GiB).
+
+**Reteaua:** conectata, 100 Mb/s.
+
+**Abateri:** nu sunt erori sau avertismente. Randurile noi nu contin cifre de pasi, viteza sau pierderi. In jurnal se repeta scrieri in registrul 0x001700, marcate „fereastra cu Adrian (P6-42)”.
+
+2027-01-01 16:37 tura 196
+**Acum ruleaza:** lista automata, testul 6 din 7 (test-placa, tinta 126.500 pasi, lot 6). Calculatorul e pornit de circa 7 ore si 9 minute. Nu exista lucrari in coada.
+**Placa video:** 67,7 °C, nucleul incarcat 100 la suta la 1935 MHz, memoria 9501 MHz (incarcare 72). Consuma circa 274 W din limita de 290 W.
+**Pasi, viteza, pierderi:** randurile noi nu contin astfel de cifre, deci nu pot spune cat a avansat testul.
+**Memoria calculatorului:** circa 4,9 GiB folositi si 122,7 GiB liberi.
+**Abateri:** nicio eroare si niciun avertisment. Placa raporteaza un motiv de incetinire cu codul 0x4, care nu e de la temperatura. Testul 6/7 nu s-a terminat inca. Reteaua merge normal, la 100 Mb/s.
+
