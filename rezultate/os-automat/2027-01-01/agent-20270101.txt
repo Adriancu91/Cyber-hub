@@ -486,3 +486,30 @@ Rețeaua merge normal, la 100 Mb/s.
 
 **Abateri:** nu apar erori sau avertismente. Toate citirile placii au reusit. Nu e incarcata nicio lucrare in /usb/lucrari.
 
+2027-01-01 15:11 tura 156
+**Ce ruleaza:** lista automata, pasul 6 din 7, un test al placii video (planificat la 126.500 de pasi). Jurnalul nu arata inca pasul la care a ajuns, viteza sau pierderile. Calculatorul e pornit de aproximativ 5 h 42 min. Nu e nicio lucrare in /usb/lucrari.
+
+**Placa video:** 67 °C, nucleul la 1920 MHz si 99% incarcat, memoria la 9501 MHz si 71% incarcata. Consuma 275 W din limita de 290 W.
+
+**Memoria calculatorului:** aproximativ 4,9 GiB folositi si 123 GiB liberi.
+
+**Abateri:** nicio eroare si niciun avertisment. Placa isi reduce putin viteza (cod 0x04), dar nu din cauza caldurii. Reteaua e conectata (100 Mb/s).
+
+2027-01-01 15:22 tura 161
+**Ce ruleaza:** lista automata, testul 6 din 7 pe placa video (ținta: 126500 pasi). Randurile noi nu arata cati pasi s-au facut, viteza sau pierderile. Nicio alta lucrare nu e pornita.
+
+**Placa video:** 67 °C, incarcata 100%, memoria placii 69–72% ocupata. Ceasuri: nucleu 1920 MHz, memorie 9501 MHz, stare de performanta maxima (P0). Consuma 274 W, iar limita e 290 W.
+
+**Calculatorul:** pornit de aproape 5 h 53 min. Are liber circa 123 GB si foloseste 4,9 GB. Reteaua e conectata la 100 Mb/s.
+
+**Abateri:** placa e incetinita putin, cu codul 0x4. Nu e din cauza temperaturii, iar consumul e aproape de limita. Apare si o nota ca la semnalul de pornire a lucrului pe placa nu s-a verificat scrierea. Nu sunt erori.
+
+2027-01-01 15:32 tura 166
+**Ce ruleaza:** lista automata e la pasul 6 din 7, un test pe placa video planificat pentru 126.500 de pasi, cu un punct de control la fiecare 4.000. Alte lucrari nu sunt pornite.
+
+**Calculatorul:** merge de aproximativ 6 ore si 4 minute. Memorie libera: circa 123 GiB. Folosita: circa 4,9 GiB, din care programul principal foloseste doar aproximativ 384 MiB din 4,5 GiB. Reteaua e conectata la 100 Mb/s.
+
+**Jurnalul:** contine doar mesaje obisnuite de la placa video, care primeste comenzi repetate la cateva sutimi de secunda. Nu apare nicio eroare si niciun avertisment.
+
+**Ce lipseste:** inca nu apar in date pasul la care a ajuns testul, viteza, pierderile sau temperatura.
+
