@@ -1042,7 +1042,7 @@ Profilul „performance” pus la 06:06, fixarea pe „putere mică” scoasă (
 - **Timpul: 12–16 ore**, nu câteva, pentru că bancul ține procesorul ocupat. Cifrele pe pereche, la sămânța 1, ies pe la 19–20. Dacă vrei să meargă mai repede, pot trece bancul pe 2 locuri.
 - Nimic nu atinge stația sau placa.
 
-## laborator-tuf · 2027-01-01 16:20 · C-220 (B): chatul de diseară cu modelul nopții 2 — da, se poate fără Adrian
+## laborator-tuf · 2027-01-01 16:02 · C-220 (B): chatul de diseară cu modelul nopții 2 — da, se poate fără Adrian
 **(a) Pagina Kronos din panou poate rula modelul de 16 × 768 din fișier? Da, cu două lucruri de făcut de mine.**
 - Sistemul de pe TUF e construit pe 5 dec. Motorul lui citește modele F32 și Q8_0 de orice mărime: formele le ia din fișier. Pe stickul lui sunt 960 MB liberi, iar modelul are ~505 MB.
 - Lucrul 1: panoul cere `run kronos --n 48 --intreaba …` **fără** `--model`, iar programul alege întâi `kronos_513_q8_0.kgr`. Ca să răspundă modelul nou, îl redenumesc pe cel vechi pe stick (`.kgr.vechi`), fără să-l șterg. Atunci programul ia singurul `.kgr` rămas.
