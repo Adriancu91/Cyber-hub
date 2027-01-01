@@ -1,1 +1,1 @@
-ocupat · început 2027-01-01 17:28 · sarcina: P-5 al Laboratorului față de C221D §6 + răspunsul Cyber-GPU la C221D + cererile noi ale OS · estimat gata: 18:40
+liber · terminat 2027-01-01 17:52 · următorul pas: rândul 2 al nopții 2 (~22:10) + SHA-ul modelului; P-5 când apar notele

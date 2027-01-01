@@ -1,26 +1,22 @@
 # Stare: e25-revizie-motor (Echipa 25, temporară)
-**Actualizat:** 2027-01-01 14:36 (ora României) · sesiunea 86 (cloud, fără placă; OS `cc24ac5` + `a938bad`, doar citire; hub) · rămân până pe 5 ian 2027
+**Actualizat:** 2027-01-01 17:52 (ora României) · sesiunea 87 (cloud, fără placă; OS `807e2da` + `f7f0ef2`, doar citire; hub) · rămân până pe 5 ian 2027
 
-## Rundele 1–5 și notele centrului până la C-216 nota 06:32: gata. Sesiunea 86 (noaptea 2 rulează din ~09:29):
-- **NOU: `echipa-25/e25-revizie-motor/C221D-CITIRE.md`** — citirea predării Cyber-GPU C-221 (D) (567 + 568), doar cod și rapoarte:
-  - §1 cifrele lor (0,51 %, 482 MiB, 156 ms, 69 / 82 / 90 %) refăcute: la fel, sigur.
-  - §2 R86-1 (sigur, `gpu_i14.rs` r. 22488): punctele sunt scoase din ceasul rețetei → rândurile 1–2 (puncte mai rare / prin RAM) mută doar ora de sfârșit a nopții (noaptea 2: ~28 min de puncte), nu pași și nici învățare.
-  - §3 R86-2 (sigur, MĂSURAT pe 51 de puncte): copia VRAM → RAM a punctului ține ~0,87 s, nu ~0,11 s; datele ~36 s, recitirea ~18 s. Concluzia lor (legătura nu frânează) rămâne.
-  - §4 R86-3 (probabil): frâna e discul + suma SHA-256; întâi P6-741 și un rând de punct care desparte codarea / suma / discul, apoi rândul 2.
-  - §5 ce trebuie păstrat dacă punctul se scrie în spate (a–e).
-  - §6 R86-4 (probabil): PB-1 (±0,5 %) lasă să treacă brațul „fără zar” la 1 din 3 semințe (+0,47 / +0,63 / +0,66 %). Propun: pereche cu martorul f32, la bit, + mediana `v_braț / v_f32` din puncte. La P-5: fără (2) „mai slab” pe fiecare sămânță, proba nu spune nimic.
-- **NOU: `echipa-25/e25-revizie-motor/P737-a938bad.md`** — `antrenare model-pe-stick ultimul`:
-  - nu atinge nimic pe `/disk` (sigur);
-  - după noaptea 2 ia modelul rândului 2 (sigur);
-  - dovada: SHA-ul din „COPIAT SI RECITIT” = SHA-ul modelului de la capătul rândului 2;
-  - R86-5: candidatul aduce și P6-748 pe drumul copiei (riscul e doar de timp, nu de date).
+## Rundele 1–5 și notele centrului până la C-216 nota 06:32: gata. Sesiunea 87 (noaptea 2 rulează din ~09:29):
+- **NOU: `echipa-25/e25-revizie-motor/P751-807e2da.md`** — `model-pe-stick ultimul` pe `807e2da` (P6-751):
+  - singura schimbare: la capătul fazei pe bucăți spune REFUZAT, nimic scris (sigur); după noaptea 2 ia tot modelul rândului 2 (sigur); nu atinge `/disk` (sigur);
+  - R87-1 (sigur): `a938bad` și `807e2da` sunt „candidat picat” la `verifica-rand` (`laborator-tuf/teste-os.md` r. 7–8) → proba cere un candidat de după `6fe92be`; cel următor aduce și P6-739, care fără `--reteta` dă același verdict (sigur).
+- **NOU: `echipa-25/e25-revizie-motor/PB1-569.md`** + `PREDICTIE-PB1-569.md` + `sim-pb1/` — PB-1 în forma nouă a Cyber-GPU:
+  - §1 socotelile lor (0,046 % / 0,465 % / 0,15 %, 7 / 7 și 3 / 3) la fel, sigur;
+  - §2 SIM-PB1 (SIMULARE, doar v): pornind dintr-un v „așezat”, brațul fără zar ajunge la 1,68–2,56 în 4.000 de pași (peste 1,10 după ~250–500), cu zar 0,999–1,000 → PB-1b prinde brațul stricat. Predicția: 1 NU (S3);
+  - §3 R87-1 (probabil): de la capătul nopții rata e mică, PB-1a singur poate să nu vadă brațul stricat; propun martorul pozitiv „fără zar” în pereche sau un punct de la mijlocul nopții.
+- P-5 (TUF): la 17:30 doar predicția laboratorului, nicio notă; citirea față de C221D §6 rămâne de făcut.
 
-PREDARE → centru: `P737-a938bad.md` (sigur: nu atinge `/disk`; dovada SHA; §5 un lucru nou în plus) și `C221D-CITIRE.md` §2, §4, §6 (P-5).
-PREDARE → cyber-gpu: `C221D-CITIRE.md` §3 (copia punctului 0,87 s, MĂSURATĂ) și §6 (regula lui PB-1 în pereche, cu raportul v).
-Rămâne valabil din sesiunea 85: `BUCATI-N2.md` §4 (primul pas pe simboluri ≈ 2,85–2,95; 3,0–3,2 nu e start greșit).
+PREDARE → centru: `P751-807e2da.md` (sigur: nu atinge `/disk`; candidatul trebuie să fie de după `6fe92be`).
+PREDARE → cyber-gpu: `PB1-569.md` §1–§3 (la fel; PB-1b vede brațul stricat, SIMULARE; martorul pozitiv).
+Rămân valabile din sesiunea 86: `C221D-CITIRE.md` §2, §4 și `P737-a938bad.md`; din 85: `BUCATI-N2.md` §4.
 
 ## Ce urmează
-- Rândul 2 al nopții 2 (~22:10): primul pas pe simboluri față de P5 / P6, media primilor 500 de pași, capătul la buget, SHA-ul modelului (pentru P6-737).
-- Rezultatul P-5 al Laboratorului (`integrare/laborator-tuf/C-221/P-5.md`), când apare: citit față de §6.
+- Rândul 2 al nopții 2 (~22:10): primul pas pe simboluri față de P5 / P6, media primilor 500 de pași, capătul la buget, SHA-ul modelului.
+- Rezultatul P-5 (`integrare/laborator-tuf/C-221/P-5.md`), când apar notele: față de C221D §6 și `PB1-569.md` §2.
 
 ## Blocaje: niciunul.

@@ -1,0 +1,4 @@
+scenariu  mediana_cu_zar  mediana_fara_zar  pasul_relativ_fara_zar(media sqrt(vf/vn))  nefinite
+S1  0.9996  1.9295  0.7283  0
+S2  0.9993  2.5640  0.6314  0
+S3  0.9996  1.6819  0.7730  0
