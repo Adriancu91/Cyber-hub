@@ -1,0 +1,9 @@
+referinta AdamW (m, v pe 32 de biti): s0 1.9560; s1 1.9397; s2 1.9455   -> zgomotul dintre seminte (max - min) = 0.0163
+fel                                                stare o./greut.  diferenta fata de AdamW pe aceeasi samanta      media
+v pe u8.8, cu zar                                             6.00  s0 +0.0005; s1 -0.0003                        +0.0001
+m pe f16 + v pe u8.8 cu zar                                   4.00  s0 +0.0004; s1 -0.0003; s2 -0.0009            -0.0003
+v pe u8.8, FARA zar (cea mai apropiata treapta)               6.00  s0 +0.0091; s1 +0.0122; s2 +0.0128            +0.0114
+v pe 16 biti, cod logaritmic pe bloc, cu zar                  6.00  s0 +0.0009; s1 +0.0003                        +0.0006
+v pe 8 biti, cod logaritmic pe bloc, cu zar                   5.00  s0 -0.0040                                    -0.0040
+m si v pe 8 biti, cu zar                                      2.00  s0 -0.0175                                    -0.0175
+v pe bloc (Adam-mini)                                         4.04  s0 +0.0316                                    +0.0316

@@ -1,0 +1,9 @@
+numere pe fiecare tablou: 236928
+greutati w             zlib x1.077  lzma x1.081  zlib pe plane x1.176  cod ideal (exp+semn) x1.191  | exponent 2.87 biti din 8, semn 1.00, plane (jos->sus) 8.00 8.00 7.97 2.93  | zerouri  0.00 %
+gradient g             zlib x1.126  lzma x1.130  zlib pe plane x1.228  cod ideal (exp+semn) x1.166  | exponent 3.45 biti din 8, semn 1.00, plane (jos->sus) 7.87 7.87 7.84 3.48  | zerouri  4.81 %
+stare m                zlib x1.092  lzma x1.096  zlib pe plane x1.190  cod ideal (exp+semn) x1.163  | exponent 3.51 biti din 8, semn 1.00, plane (jos->sus) 7.89 7.97 7.94 3.55  | zerouri  1.73 %
+stare v                zlib x1.129  lzma x1.163  zlib pe plane x1.289  cod ideal (exp+semn) x1.202  | exponent 3.63 biti din 8, semn -0.00, plane (jos->sus) 7.97 7.97 7.94 2.67  | zerouri  1.73 %
+w(t) XOR w(t-1)        zlib pe plane x1.799  cod ideal pe plane x1.835  | plane 8.00 7.61 1.79 0.04  | neschimbate  0.01 %
+cod logaritmic pe  8 biti: treapta = x1.09125 ; abaterea cea mai mare a lui v = +-4.463 % ; a ratei (1/radical) = +-2.207 %
+cod logaritmic pe 16 biti: treapta = x1.00034 ; abaterea cea mai mare a lui v = +-0.017 % ; a ratei (1/radical) = +-0.008 %
+valori v > 0 sub fereastra blocului: 262 din 236928 (0.1106 %)
