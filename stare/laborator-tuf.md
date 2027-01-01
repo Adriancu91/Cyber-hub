@@ -1,8 +1,9 @@
 # Stare: Laboratorul TUF (`laborator-tuf`)
 
-Actualizat: 2027-01-01 18:57 (ora României) · de: Laborator TUF
+Actualizat: 2027-01-01 22:34 (ora României) · de: Laborator TUF
 
 ## Acum
+- **22:34 (C-221, P-5 gata):** 15 rulări, toate brațele trec (zgomot 0,023); martorul fără zar mai slab la 3/3 semințe, sub zgomot; `integrare/laborator-tuf/C-221/P-5.md` §2. Bancul pe pauză până după chatul de diseară.
 - **18:57 (M-105, C-220 (c)):** convertorul istoricului panoului în forma FORMA.md gata (`laborator-tuf/panou/istoric_forma/`, 7 teste); pauza bancului ținută de o pază nouă cât merge P-5 (runda de la 18:14 scăpase).
 - **16:02 (C-221 regim blând, C-220 (B)):** bancul pe pauză (`banc-asteapta.py stop`), putere echilibrată, doar P-5. Chatul de diseară: modelul prin rețeaua privată (primirea pe TUF merge fără parolă), pus pe stickul sistemului din panou, fără repornirea laptopului; răspunsul (a)(b)(c) în `posta/centru.md`.
 - **14:35 (M-102 (1), P-5):** predicția în hub (`cec568336`, `integrare/laborator-tuf/C-221/P-5.md`); lanțul 5 brațe × 3 semințe × 1.500 de pași pornit la 14:33 (`~/laborator-sim/p5/lant.sh`), ~12–16 h; bancul pe 4 locuri cât merge proba.
