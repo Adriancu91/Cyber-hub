@@ -17,8 +17,9 @@ def lant_alive():
 def log(s):
     with LOG.open("a") as f: f.write(datetime.datetime.now().strftime("%Y-%m-%d %H:%M:%S ") + s + "\n")
 log("paza pauzei bancului pornita")
-while lant_alive():
+HOLD = Path.home() / "laborator-sim/BANC-PAUZA"  # held by hand (e.g. during a chat): stays paused while it exists
+while lant_alive() or HOLD.exists():
     r = subprocess.run(["python3", TOOL, "stop"], capture_output=True, text=True)
     log("stop: " + (r.stdout.strip() or r.stderr.strip())[:120])
     time.sleep(60)
-log("lant.sh s-a terminat; ies, bancul ramane cum e")
+log("lant.sh gata si BANC-PAUZA lipsa; ies, bancul ramane cum e")
