@@ -1,1 +1,1 @@
-ocupat · început 2027-01-01 23:27 · sarcina: citirea nopții 2 (rândul 2, modelul a51a464f) + P-5 + răspunsul Cyber-GPU 571 · estimat gata: 00:40
+liber · terminat 2027-01-01 23:32 · următorul pas: suma modelului pe stick; notele N1/N2 (S271) față de §3; cereri de probă noi
