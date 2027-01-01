@@ -129,3 +129,25 @@
 
 **Jurnal:** nu apar erori sau avertismente. Programul gh-ia a cerut cheia GitHub de pe stick. Un proces s-a incheiat normal, fara eroare.
 
+2027-01-01 02:41 tura 321
+- **Ce ruleaza:** lista automata e la ultimul pas, **[9/9] antrenare model-pe-stick** (raport: /usb/auto/raport-20261231-1454.txt). Pasii, viteza, pierderile si temperatura antrenarii nu apar in datele primite.
+- **Calculator:** pornit de aproximativ 11 ore si 47 de minute. Memoria e folosita putin: circa 5,2 GB ocupati si circa 122 GB liberi.
+- **Retea:** legatura merge (100 Mb/s), cu 40.594 pachete trimise si 69.929 primite.
+- **Abatere:** comanda „lucrare stare” nu s-a terminat nici dupa 10 secunde. Pana atunci nu aratase nicio lucrare in /usb/lucrari, iar raspunsul ei s-a amestecat cu cel al comenzii „net”.
+- **Jurnal:** programul gh-ia a cerut acces la cheia GitHub (/usb/github.token). Un proces intern (firul 367) s-a incheiat normal, fara eroare.
+
+2027-01-01 02:54 tura 326
+**Acum ruleaza:** lista automata e la ultimul pas, [9/9] antrenarea modelului pe stick. Calculatorul e pornit de circa 12 ore.
+
+**Cifre:** memoria e in regula, cu aproximativ 5,2 GiB folositi si 122 GiB liberi. Reteaua e conectata la 100 Mb/s (41.116 pachete trimise, 70.716 primite). Pentru antrenare nu apar inca pasi, viteza, pierderi sau temperatura.
+
+**Abateri:** comanda care arata starea lucrarilor nu a raspuns in 10 secunde, iar raspunsul ei a aparut amestecat cu cel al retelei: nicio lucrare in /usb/lucrari.
+
+**Din jurnal:** programul gh-ia a cerut fisierul cu cheia GitHub. Un proces (firul 373) s-a incheiat normal, cu codul 0.
+
+2027-01-01 03:07 tura 331
+**Acum ruleaza** lista automata, la ultimul pas, [9/9]: antrenarea modelului pe stick. Nu exista lucrari separate in coada.
+**Cifre:** calculatorul e pornit de aproximativ 12 ore si 13 minute. Memoria folosita e de circa 5,2 GB, iar cea libera de circa 122 GB. Pentru antrenare nu am primit pasi, viteza, pierderi sau temperatura.
+**Retea:** conectat la 100 Mb/s, cu 41.613 pachete trimise si 71.795 primite.
+**Jurnal:** nu apar erori sau avertismente. Programul gh-ia a cerut acces la cheia GitHub de pe stick, iar un proces (firul 378) s-a incheiat normal, fara eroare.
+
