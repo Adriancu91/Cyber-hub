@@ -824,3 +824,27 @@ Rețeaua merge normal, la 100 Mb/s.
 
 **Abateri:** nu apar erori sau avertismente, doar note obisnuite de jurnal.
 
+2027-01-01 21:42 tura 336
+**Ce ruleaza:** lista automata e la testul 6 din 7 (test pe placa video, 126.500 pasi planificati). Pasul curent, viteza si pierderile nu apar in randurile noi.
+
+**Placa video:** 67 °C, incarcare 99% pe nucleu si 71% pe memorie, ceasuri 1920 / 9501 MHz, la performanta maxima. Consuma 275 W din limita de 290 W. Placa isi reduce putin viteza, dar nu din cauza temperaturii.
+
+**Calculator:** pornit de aproximativ 12 ore si 13 minute. Are aproximativ 123 GiB de memorie libera si aproximativ 5 GiB folositi. Reteaua e conectata la 100 Mb/s.
+
+**Abateri:** nu apar erori sau avertismente. Nu exista lucrari in coada. Testul automat nu s-a terminat inca (urmeaza pasul 7).
+
+2027-01-01 21:53 tura 341
+**Ce ruleaza:** lista automata e la pasul 6 din 7, un test pe placa video de 126.500 de pasi. Calculatorul e pornit de aproximativ 12 ore si 24 de minute.
+**Placa video:** la 66,8 °C, incarcata 98% (memoria ei 74%), ceasuri 1890 MHz nucleu si 9501 MHz memorie. Consuma 273 W din limita de 290 W.
+**Memoria calculatorului:** aproximativ 4,9 GB folositi, aproximativ 123 GB liberi.
+**Abateri:** placa raporteaza un motiv de incetinire (cod 4), dar nu din cauza temperaturii. Nu apar erori sau avertismente. In aceste randuri nu apar pasii facuti, viteza sau pierderile testului, asa ca nu se vede cat a avansat.
+
+2027-01-01 22:03 tura 346
+**Acum ruleaza:** lista automata, pasul 6 din 7 (`test-placa`, tinta 126.500 de pasi). Jurnalul nou nu arata pasii facuti, viteza sau pierderile. Nu exista lucrari in /usb/lucrari. Calculatorul e pornit de circa 12 h 34 min.
+
+**Placa video:** 66,6 °C, nucleu la 1920 MHz, memorie la 9501 MHz, performanta maxima (P0). Nucleul e incarcat 100, memoria 70 (valori brute). Consuma 272 W din limita de 290 W.
+
+**Memoria calculatorului:** 4,9 GiB folosita, 122,7 GiB libera.
+
+**Abateri:** nicio eroare sau avertisment. Placa raporteaza un motiv de incetinire (cod 0x4), dar nu e din cauza temperaturii. Nota repetata „scriere fara recitire” e doar informativa. Reteaua e conectata la 100 Mb/s.
+
