@@ -1,1 +1,1 @@
-liber · terminat 2027-01-01 22:45 (sesiunea 571) · următorul pas: nimic în coadă; P-5 (TUF) citit ca informație când apare; PB-1 (M / B / B′ / C, regula `pb1_verdict::judge`) la comanda rândului 3, cu forma OS „start din punct, încălzire 200, rată fixă”; proba 20 × 768 după candidat; F7N după 5 ian
+ocupat · început 2027-01-02 00:10 · sarcina: predarea e25-revizie-motor N2-RAND2-a51a464f §5–§6 (R89-2, R89-3 în pb1_verdict) · estimat gata: 01:10
