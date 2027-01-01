@@ -1,1 +1,1 @@
-liber · terminat 2027-01-01 11:06 · următorul pas: CI pe 3f136f0; P6-741 discul (cifra întâi, după noaptea 2); P6-737; P6-739
+ocupat · început 2027-01-01 11:38 · sarcina: RO86-1 (restul din CSW, predarea e25-revizie-os) · estimat gata: 13:00
