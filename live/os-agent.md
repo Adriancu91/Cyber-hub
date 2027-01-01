@@ -1,8 +1,8 @@
 # Agentul de bord — starea live (Cyber Universe OS)
 
-**Actualizat:** 2027-01-01 02:54 (ceasul OS-ului) · tura 326 · fara abateri noi
+**Actualizat:** 2027-01-01 02:57 (ceasul OS-ului) · tura 327 · fara abateri noi
 
-## Rezumatul lui Claude (2027-01-01 02:54, acum)
+## Rezumatul lui Claude (2027-01-01 02:54; urmatorul la abatere sau la ~10 min)
 **Acum ruleaza:** lista automata e la ultimul pas, [9/9] antrenarea modelului pe stick. Calculatorul e pornit de circa 12 ore.
 
 **Cifre:** memoria e in regula, cu aproximativ 5,2 GiB folositi si 122 GiB liberi. Reteaua e conectata la 100 Mb/s (41.116 pachete trimise, 70.716 primite). Pentru antrenare nu apar inca pasi, viteza, pierderi sau temperatura.
@@ -17,20 +17,17 @@
 ## Cifrele brute (la fiecare 2 min, fara Claude)
 ```
 $ uptime
-pornit de 43183.21 s
+pornit de 43385.88 s
 $ mem
 memorie: libera 125393 MiB, folosita 5478448 KiB (heap 34672 / 5249524 KiB)
 $ lucrare stare
 lucrarile din /usb/lucrari:
-
-(comanda inca ruleaza dupa 10 s; nu mai astept)
-$ net
   niciuna (fisele: <nume>.txt; vezi docs/LUCRARI.md)
-cyber> net
+$ net
   I219-LM  MAC xx:xx:xx:xx:xx:xx
-  pachete trimise 41116, primite 70716
+  pachete trimise 41234, primite 70977
   legatura: da, 100 Mb/s, full duplex; PHY 015400a6 (BMSR 796d); bloc DMA 0x23b1000
-  registre: CTRL 00100240, STATUS 40080443, CTRL_EXT 815a1027, EXTCNF_CTRL 002c0089, PHY_CTRL 0004000c, FWSM 60000040, FEXTNVM 08430a02, FEXTNVM4 20000007, RCTL 04008002, TCTL 000400fa, RDBAL 023b1000, RDBAH 00000000, RDH 0000001c, RDT 0000001b, TDH 0000001c, TDT 0000001c (pasii de pornire: log e1000)
+  registre: CTRL 00100240, STATUS 40080443, CTRL_EXT 815a1027, EXTCNF_CTRL 002c0089, PHY_CTRL 0004000c, FWSM 60000040, FEXTNVM 08430a02, FEXTNVM4 20000007, RCTL 04008002, TCTL 000400fa, RDBAL 023b1000, RDBAH 00000000, RDH 00000001, RDT 00000000, TDH 00000012, TDT 00000012 (pasii de pornire: log e1000)
   IPv4 x.x.x.x  masca x.x.x.x  ruta x.x.x.x  DNS x.x.x.x
 $ lista automata
 in lucru (/usb/auto/raport-20261231-1454.txt); ultimul rand pornit: [9/9] antrenare model-pe-stick
