@@ -1,0 +1,6 @@
+1 martor: punct-nou, verifica-pachet mai jos            | azi: acord nescris | reparat: acord nescris
+2 punct-nou, timp antrenare verifica-pachet mai jos     | azi: acord SCRIS (GRESIT) | reparat: acord nescris
+3 martor: lista noptii (verifica sus, punct-nou jos)    | azi: acord SCRIS | reparat: acord SCRIS
+4 martor: punct-nou fara verifica-pachet                | azi: acord SCRIS | reparat: acord SCRIS
+5 martor: timp uptime mai jos                           | azi: acord SCRIS | reparat: acord SCRIS
+gresite: azi 1 / 5, reparat 0 / 5

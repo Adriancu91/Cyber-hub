@@ -1954,3 +1954,39 @@ Fișier și rând: `auto.rs` r. 784 (`["timp", rest @ ..] => allowed(rest)`); pa
 
 ### Primele, acum
 1. RO84-4 (probabil) · 2. **RO89-1** (`timp` ocolește pazele; diff) · 3. RO55-2 (probabil) · 4. RO77-2 · 5. RO79-3 · 6. RO83-1. RO55-1 (P6-756), RO88-1 (P6-754) și măruntul B (P6-755) sunt în `main`.
+
+## Trecerea 90 (2027-01-01 23:12–23:17) — `main` `0b0db90e..12a91154` (P6-757, P6-758, P6-759) + raportul nopții 2
+
+**(A) P6-757 = RO89-1 la literă — sigur.** Blocul din `allowed` (`auto.rs` r. 798–802) și cele patru rânduri din `self_test` sunt
+identice cu `reparatii-5/T89/ro89-1.diff`. Adaosul sesiunii OS (r. 462–481): un rând refuzat de `allowed` care e (cu sau fără `timp`)
+`verifica-pachet` / `copiaza-pachet` pune `LIST_REFUSED`, iar `punct-deoparte` pune `ASIDE_REFUSED`. Urmărit de două ori: `allowed`
+nu refuză niciodată un `antrenare verifica-pachet` fără `timp` (r. 855), deci adaosul lovește doar forma cu `timp`; `ASIDE_REFUSED`
+duce `punct-nou` la refuzul T54-1 (`antrenare_model513.rs` r. 635), nu la citirea discului RO55-1 (r. 384 cere `!ASIDE_REFUSED`). Nu
+scrie pe disc. Bun.
+
+**RO90-1 — mărunt, sigur pe cod; diff gata.** Privirea înainte RO73-3 (r. 369–370) caută tot după primele două cuvinte. Starea de
+plecare: lista are `antrenare punct-nou <pas>` și MAI JOS `timp antrenare verifica-pachet …` (două greșeli de listă). Azi: RO73-3 nu
+vede rândul, `punct-nou` scrie `acord-punct-nou.txt`; abia apoi rândul `timp` e refuzat (P6-757 pune `LIST_REFUSED`, prea târziu),
+rândurile nopții nu rulează, dar acordul rămâne pe disc (nimeni nu-l șterge: `AGREE_FILE` se scoate doar în testele de pornire) —
+exact golul T48-1 pe care l-a închis RO73-3. Contează doar pentru un punct neterminat cu pasul numit (ca 88.000); punctul de azi
+(123.819, oprit la buget, modelul scos) e oricum fără apărare de acord (trecerea 85). **Reparația:** `skip_while(|w| *w == "timp")`
+în privirea înainte — `reparatii-5/T90/ro90-1.diff` (`git apply --check` pe `12a91154`). Proba: `reparatii-5/T90/rezultat_t90.txt`
+(azi 1 / 5 greșite, reparat 0 / 5; predicția 87: 5 / 5). QEMU în `reparatii-5/T90/CITESTE.md`.
+
+**(B) P6-758 = RO55-2 — sigur pe drumurile urmărite.** `row_shape_513` dă aceeași formă ca rularea: pe placă `M513`, apoi
+`package_arch_513(&M513, probe)` la `--start-pachet` (ca r. 15896), apoi `grow_to_513` la `--mareste-16/24` (ca r. 16226); în
+SIMULARE modelul mic al celor două faze (ca r. 15791, singurul drum cu `--faza-bucati`). Pașii comparați = `TRAIN_513_STEPS` (pe
+SIMULARE tăiați la `SIM_STEPS_513_MAX`), aceiași ca ai semnăturii (r. 15819 / 19086). Capul semnăturii e acum un singur loc
+(`ckpt_513_shape`). Ramura nouă cere `probe`: atinge doar `punct-proba.ck`, niciodată `punct.ck`, copia deoparte sau modelul
+(sigur). Rămâne, cum scrie planul: aceeași formă și pași, coadă diferită (alt `--lot-513`) → tot refuzat ca înainte (mărunt, fără
+pierdere).
+
+**(C) P6-759** e doar `js/` (mașina de JavaScript a navigatorului) și documente: nu atinge nucleul, antrenarea sau discul (sigur).
+
+**(D) Noaptea 2 față de ce am scris (trecerea 85):** faza pe bucăți — am spus ~518 pași, raportul: pașii 1–518; punctele — am
+spus ~58 s fiecare, raportul: 31 de puncte, ~57 s; copia deoparte făcută și recitită înaintea rândului; 7 rânduri rulate, 0 refuzate.
+Lista de după (`LISTA-MODEL-PE-STICK.txt`, 90 o., sha256 `64c322b2…a6c1`, verificat) pe `cc24ac5` e forma de la 1 ian 04:16, cu
+pasul numit 123.819 = pasul punctului; doar citește discul (trecerea 88); ~62–65 min fără ture în hub sunt așteptate (trecerea 85).
+
+**Primele 10 (după trecerea 90):** 1. RO84-4 (probabil) · 2. **RO90-1** (mărunt, sigur; diff) · 3. RO77-2 · 4. RO79-3 · 5. RO83-1 ·
+6. coada lui RO55-2 (aceeași formă, alt lot: refuz fără pierdere). Închise: RO89-1 (P6-757), RO55-2 (P6-758).
