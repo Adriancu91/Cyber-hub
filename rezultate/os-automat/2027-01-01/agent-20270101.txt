@@ -848,3 +848,22 @@ Rețeaua merge normal, la 100 Mb/s.
 
 **Abateri:** nicio eroare sau avertisment. Placa raporteaza un motiv de incetinire (cod 0x4), dar nu e din cauza temperaturii. Nota repetata „scriere fara recitire” e doar informativa. Reteaua e conectata la 100 Mb/s.
 
+2027-01-01 22:14 tura 351
+**Acum:** lista automata e la pasul 6 din 7, antrenarea #513 pe placa video. Calculatorul e pornit de aproximativ 12 ore si 45 de minute.
+
+**Antrenarea #513:** modelul de la capatul rularii a fost salvat dupa pasul 123.819, din 126.500 planificati, in 15,2 secunde. Nu e clar de ce s-a oprit inainte de tinta. Jurnalul nu arata viteza, pierderile sau temperatura.
+
+**Memorie:** sunt folositi aproximativ 4,9 GB, raman liberi aproximativ 125.687 MB.
+
+**Altele:**
+- Firul 397 s-a incheiat normal (cod 0).
+- Reteaua merge la 100 Mb/s.
+- Programul „gh-ia” a cerut acces la cheia GitHub de pe stick.
+- Placa video a scris doar randuri repetitive de lucru. Nu apar erori sau avertismente.
+
+2027-01-01 22:17 tura 1
+**Acum:** lista automata e in lucru, la ultimul pas, [7/7] antrenare punct-513. In randurile noi nu apar pasi, viteza, pierderi sau temperatura pentru antrenare.
+**Testul placii video nr. 2** s-a terminat: toti cei 16 pasi au trecut (16.782.828 scrieri). Rapoartele au fost trimise in hub cu succes.
+**Abateri:** protectia a refuzat 11 scrieri cerute in afara zonei permise, toate la pasul i8e-golden (testul a trecut totusi). Firul 13 a fost oprit fortat (cod -9).
+**Calculatorul:** pornit de circa 12 ore si 48 de minute. Memorie folosita circa 4,7 GiB, libera circa 123 GiB. Reteaua e conectata la 100 Mb/s.
+
