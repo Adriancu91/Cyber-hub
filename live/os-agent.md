@@ -1,15 +1,19 @@
 # Agentul de bord — starea live (Cyber Universe OS)
 
-**Actualizat:** 2027-01-01 22:12 (ceasul OS-ului) · tura 350 · fara abateri noi
+**Actualizat:** 2027-01-01 22:14 (ceasul OS-ului) · tura 351 · fara abateri noi
 
-## Rezumatul lui Claude (2027-01-01 22:03; urmatorul la abatere sau la ~10 min)
-**Acum ruleaza:** lista automata, pasul 6 din 7 (`test-placa`, tinta 126.500 de pasi). Jurnalul nou nu arata pasii facuti, viteza sau pierderile. Nu exista lucrari in /usb/lucrari. Calculatorul e pornit de circa 12 h 34 min.
+## Rezumatul lui Claude (2027-01-01 22:14, acum)
+**Acum:** lista automata e la pasul 6 din 7, antrenarea #513 pe placa video. Calculatorul e pornit de aproximativ 12 ore si 45 de minute.
 
-**Placa video:** 66,6 °C, nucleu la 1920 MHz, memorie la 9501 MHz, performanta maxima (P0). Nucleul e incarcat 100, memoria 70 (valori brute). Consuma 272 W din limita de 290 W.
+**Antrenarea #513:** modelul de la capatul rularii a fost salvat dupa pasul 123.819, din 126.500 planificati, in 15,2 secunde. Nu e clar de ce s-a oprit inainte de tinta. Jurnalul nu arata viteza, pierderile sau temperatura.
 
-**Memoria calculatorului:** 4,9 GiB folosita, 122,7 GiB libera.
+**Memorie:** sunt folositi aproximativ 4,9 GB, raman liberi aproximativ 125.687 MB.
 
-**Abateri:** nicio eroare sau avertisment. Placa raporteaza un motiv de incetinire (cod 0x4), dar nu e din cauza temperaturii. Nota repetata „scriere fara recitire” e doar informativa. Reteaua e conectata la 100 Mb/s.
+**Altele:**
+- Firul 397 s-a incheiat normal (cod 0).
+- Reteaua merge la 100 Mb/s.
+- Programul „gh-ia” a cerut acces la cheia GitHub de pe stick.
+- Placa video a scris doar randuri repetitive de lucru. Nu apar erori sau avertismente.
 
 ## Abateri noi
 - niciuna
@@ -17,17 +21,17 @@
 ## Cifrele brute (la fiecare 2 min, fara Claude)
 ```
 $ uptime
-pornit de 45804.00 s
+pornit de 45930.43 s
 $ mem
-memorie: libera 125687 MiB, folosita 5176700 KiB (heap 393411 / 4750400 KiB)
+memorie: libera 125687 MiB, folosita 5176700 KiB (heap 3361748 / 4750400 KiB)
 $ lucrare stare
 lucrarile din /usb/lucrari:
   niciuna (fisele: <nume>.txt; vezi docs/LUCRARI.md)
 $ net
   I219-LM  MAC xx:xx:xx:xx:xx:xx
-  pachete trimise 40467, primite 76600
+  pachete trimise 40558, primite 76774
   legatura: da, 100 Mb/s, full duplex; PHY 015400a6 (BMSR 796d); bloc DMA 0x23b1000
-  registre: CTRL 00100240, STATUS 40080443, CTRL_EXT 815a1027, EXTCNF_CTRL 002c0089, PHY_CTRL 0004000c, FWSM 60000040, FEXTNVM 08430a02, FEXTNVM4 20000007, RCTL 04008002, TCTL 000400fa, RDBAL 023b1000, RDBAH 00000000, RDH 00000018, RDT 00000017, TDH 00000013, TDT 00000013 (pasii de pornire: log e1000)
+  registre: CTRL 00100240, STATUS 40080443, CTRL_EXT 815a1027, EXTCNF_CTRL 002c0089, PHY_CTRL 0004000c, FWSM 60000040, FEXTNVM 08430a02, FEXTNVM4 20000007, RCTL 04008002, TCTL 000400fa, RDBAL 023b1000, RDBAH 00000000, RDH 00000006, RDT 00000005, TDH 0000000e, TDT 0000000e (pasii de pornire: log e1000)
   IPv4 x.x.x.x  masca x.x.x.x  ruta x.x.x.x  DNS x.x.x.x
 $ lista automata
 in lucru (/usb/auto/raport-20270101-0928.txt); ultimul rand pornit: [6/7] test-placa --baza --pas-q8-adunare-2 --viteza-513 --lot-513 6 --pasi-513 126500 --punct-513 4000 --rata-kronos --start-pachet --adunare-loturi-4 --ferestre-pachet --faza-bucati --zone-comune --greutati-o-data --fara-zone-moarte --p-impaturit --garda-scara --garda-creste 250
@@ -35,11 +39,11 @@ in lucru (/usb/auto/raport-20270101-0928.txt); ultimul rand pornit: [6/7] test-p
 
 ## Ultimele randuri importante din jurnal
 ```
-[45806.520] INFO  gpu: jurnal: valoare kd motivele incetinirii (masca; 0x20/0x40 = termic) = 0x00000004
-[45806.520] INFO  gpu: jurnal: valoare kd puterea medie a placii (mW) = 0x00042f32
-[45806.520] INFO  gpu: jurnal: valoare kd limita de putere impusa (mW) = 0x00046cd0
-[45806.520] INFO  gpu: jurnal: valoare kd sectiuni citite (biti: 0 ceasuri, 1 motive, 2 incarcare, 3 stare, 4 temperatura, 5 putere medie, 6 limita) = 0x0000007f
-[45806.520] INFO  gpu: jurnal: valoare kd sectiuni ocupate dupa 10 incercari (aceiasi biti) = 0x00000000
+[45886.610] INFO  gpu: jurnal: bar0 w 0x001700: 0x00001b33 <- 0x0000101f => 0x0000101f
+[45886.610] INFO  gpu: jurnal: bar0 w 0x001700: 0x0000101f <- 0x00000000 => 0x00000000
+[45902.160] INFO  pe parcurs: #513: antrenare #513 pe placa (arena in VRAM): modelul de la capatul rularii (C-201 p.1 c), dupa pasul 123819: /disk/antrenare/punct-513/model_513_pas_123819.kgr scris in 15222 ms (model: mo [...]
+[45906.120] INFO  drepturi: gh-ia a cerut /usb/github.token
+[45906.570] INFO  proces: firul 397 a iesit cu codul 0
 ```
 
 ## Puntea Claude (ultimele randuri din /disk/raport/punte.txt, fara continut)
