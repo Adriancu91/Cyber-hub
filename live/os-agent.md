@@ -1,15 +1,14 @@
 # Agentul de bord — starea live (Cyber Universe OS)
 
-**Actualizat:** 2027-01-01 03:42 (ceasul OS-ului) · tura 345 · fara abateri noi
+**Actualizat:** 2027-01-01 03:45 (ceasul OS-ului) · tura 346 · fara abateri noi
 
-## Rezumatul lui Claude (2027-01-01 03:32; urmatorul la abatere sau la ~10 min)
-**Acum:** lista automata e la ultimul pas, **9 din 9: antrenarea „model-pe-stick”**. Nu exista alte lucrari in asteptare.
-
-**Cifre:** calculatorul merge de **circa 12 ore si jumatate**. Memoria e aproape toata libera: **~122 GB liberi**, **~5,2 GB folositi**. Reteaua e conectata la 100 Mb/s (trimise 42.712 pachete, primite 73.858).
-
-**Lipsesc:** datele primite nu arata pasii, viteza, pierderile sau temperatura antrenarii, asa ca nu le pot raporta.
-
-**Jurnal:** programul „gh-ia” a cerut acces la cheia GitHub de pe stick, iar un proces s-a incheiat normal. **Nicio eroare si niciun avertisment.**
+## Rezumatul lui Claude (2027-01-01 03:45, acum)
+- **Ce ruleaza:** lista automata e la ultimul pas, **9 din 9: antrenarea modelului pe stick**. Raportul se scrie in /usb/auto/raport-20261231-1454.txt.
+- **Cifrele antrenarii:** pasii, viteza, pierderile si temperatura **nu apar** in datele primite.
+- **Calculatorul:** merge de aproximativ **12 ore si 50 de minute**. Memorie folosita circa 5,2 GB, libera circa 122 GB.
+- **Reteaua:** conectata la 100 Mb/s. Au trecut 43.212 pachete trimise si 74.921 primite.
+- **Jurnalul:** programul gh-ia a cerut tokenul GitHub de pe stick, iar un proces (firul 394) s-a incheiat normal, cu codul 0. Nu apar erori sau avertismente.
+- **Lucrari:** nu e pornita nicio lucrare separata.
 
 ## Abateri noi
 - niciuna
@@ -17,7 +16,7 @@
 ## Cifrele brute (la fiecare 2 min, fara Claude)
 ```
 $ uptime
-pornit de 46081.44 s
+pornit de 46225.22 s
 $ mem
 memorie: libera 125393 MiB, folosita 5478448 KiB (heap 34675 / 5249524 KiB)
 $ lucrare stare
@@ -25,9 +24,9 @@ lucrarile din /usb/lucrari:
   niciuna (fisele: <nume>.txt; vezi docs/LUCRARI.md)
 $ net
   I219-LM  MAC xx:xx:xx:xx:xx:xx
-  pachete trimise 43118, primite 74788
+  pachete trimise 43212, primite 74921
   legatura: da, 100 Mb/s, full duplex; PHY 015400a6 (BMSR 796d); bloc DMA 0x23b1000
-  registre: CTRL 00100240, STATUS 40080443, CTRL_EXT 815a1027, EXTCNF_CTRL 002c0089, PHY_CTRL 0004000c, FWSM 60000040, FEXTNVM 08430a02, FEXTNVM4 20000007, RCTL 04008002, TCTL 000400fa, RDBAL 023b1000, RDBAH 00000000, RDH 00000004, RDT 00000003, TDH 0000000e, TDT 0000000e (pasii de pornire: log e1000)
+  registre: CTRL 00100240, STATUS 40080443, CTRL_EXT 815a1027, EXTCNF_CTRL 002c0089, PHY_CTRL 0004000c, FWSM 60000040, FEXTNVM 08430a02, FEXTNVM4 20000007, RCTL 04008002, TCTL 000400fa, RDBAL 023b1000, RDBAH 00000000, RDH 00000009, RDT 00000008, TDH 0000000c, TDT 0000000c (pasii de pornire: log e1000)
   IPv4 x.x.x.x  masca x.x.x.x  ruta x.x.x.x  DNS x.x.x.x
 $ lista automata
 in lucru (/usb/auto/raport-20261231-1454.txt); ultimul rand pornit: [9/9] antrenare model-pe-stick
@@ -35,11 +34,11 @@ in lucru (/usb/auto/raport-20261231-1454.txt); ultimul rand pornit: [9/9] antren
 
 ## Ultimele randuri importante din jurnal
 ```
-[45715.790] INFO  proces: firul 391 a iesit cu codul 0
-[45852.150] INFO  drepturi: gh-ia a cerut /usb/github.token
 [45856.760] INFO  proces: firul 392 a iesit cu codul 0
 [45987.470] INFO  drepturi: gh-ia a cerut /usb/github.token
 [45988.020] INFO  proces: firul 393 a iesit cu codul 0
+[46113.700] INFO  drepturi: gh-ia a cerut /usb/github.token
+[46117.820] INFO  proces: firul 394 a iesit cu codul 0
 ```
 
 ## Puntea Claude (ultimele randuri din /disk/raport/punte.txt, fara continut)
