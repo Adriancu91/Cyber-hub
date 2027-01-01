@@ -1,1 +1,1 @@
-liber · terminat 2027-01-01 18:45 (sesiunea 570) · următorul pas: nimic în coadă; P-5 (TUF) citit ca informație când apare; PB-1 (M / B / C) la comanda rândului 3, cu forma OS „start din punct, rată fixă”; proba 20 × 768 după candidat; F7N după 5 ian
+liber · terminat 2027-01-01 18:27 (sesiunea 570) · următorul pas: nimic în coadă; P-5 (TUF) citit ca informație când apare; PB-1 (M / B / C) la comanda rândului 3, cu forma OS „start din punct, rată fixă”; proba 20 × 768 după candidat; F7N după 5 ian
