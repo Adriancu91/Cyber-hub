@@ -1909,3 +1909,27 @@ Ctrl+L cu o îndreptare începută nu mai deschide lista (singurul drum spre „
 
 ### Primele, acum
 1. RO84-4 (probabil) · 2. RO55-1 (probabil) · 3. RO55-2 (probabil) · 4. RO77-2 · 5. RO79-3 · 6. **RO87-1** · 7. mărunt B din trecerea 86 (rândul gol în fișierul de ieri) · 8. RO83-1. RO86-1 și RO84-5 sunt în `main` (P6-748, P6-750).
+
+## Trecerea 88 (2027-01-01 17:11–17:20) — `main` `0f38acb4..8e341693` (P6-751, P6-752, P6-739, P6-753)
+
+Doar citire de cod; nimic pe placă, nimic în QEMU, nimic în depozitul OS. Proba pe procesor: `reparatii-5/T88/` (predicția 85, scrisă înainte: 7 / 7). Partea de siguranță: neatinsă.
+**Noaptea 2:** raportul tot nu e în hub (`rezultate/2027-01-01-noaptea-2/` are doar `LISTA-PUSA.txt`); niciun commit de mai jos nu e în candidatul ei (`cc24ac5`). În `kernel/` s-au schimbat doar două fișiere (`antrenare_model513.rs`, `antrenare_verifica_pachet.rs`).
+
+### A. P6-751 (`807e2da4`) = RO87-1 la literă — sigur
+Rândurile `+` / `-` din `antrenare_model513.rs` sunt identice cu `reparatii-5/T87/RO87-1.diff` (`diff` pe rândurile schimbate: nicio deosebire). Scenariul nou `antrenare-model-pe-stick-ultimul-faza` pune exact cazul cerut (punct oprit la capătul fazei + un model al pasului lui).
+
+### B. P6-752 (`6fe92bec`) — `verifica-rand.py` adus la P6-737 — sigur
+La `807e2da4` unealta nu se compila (`E0425`: `is_last` / `LAST_MODEL` lipseau din copie) și dădea codul 2 pe orice rând. La `6fe92bec` și la `8e341693`: `ultimul`, `ultimul-513`, `117064` primite; `ultimul 4`, `ultima`, `4 --x` refuzate — același verdict ca listele `ok` / `bad` ale testului din nucleu (`auto.rs` r. 1394–1397). Ieșirea: `reparatii-5/T88/rezultat_t88.txt`. Copia ia `is_last` și `LAST_MODEL` din sursă, nu scrise de mână: dacă forma lor se schimbă, unealta se oprește (nu ghicește).
+
+### C. P6-739 (`5522dd23`) — `verifica-pachet --reteta 0` — sigur pentru disc și pentru drumul de azi
+1. Fără `--reteta` totul e ca pe `0f38acb4`: `cerut = ast.reteta.unwrap_or(1)` și ramurile vechi neschimbate (`noapte.rs` r. 487–501).
+2. `antrenare_verifica_pachet.rs` nu are nicio scriere, mutare sau ștergere (doar citiri; căutat `fs::write/create/remove/rename`): nu atinge `/disk/antrenare/`.
+3. `--reteta 2` (sau altceva) = eroare de folosire, nu tratat ca 1 pe tăcute (r. 147–153).
+4. La rețeta 0, K-ul se compară cu 1 (`kb = 1` când `rt != 1`, r. 479) și în `faze.k_bucata`, și în antetul `ferestre.bin`; antetul K 4 dă mesajul nou.
+5. Rândul însuși păzește a doua oară: cu `--faza-bucati`, o rețetă fără bucăți e refuzată (`antrenare_ferestre.rs` r. 169); fără el, `package_windows_513` cere K 1 și `check_windows` (`antrenare_mini.rs` r. 1508–1519). Deci un `--reteta` pus greșit nu poate porni o noapte de altă formă (sigur).
+**RO88-1 — lent (o noapte pierdută), probabil; fără diff.** Nimeni nu compară `--reteta` din rândul `verifica-pachet` al listei cu rândul nopții din aceeași listă. Starea de plecare: (i) un pachet de rețetă 0, lista cu `antrenare verifica-pachet --reteta 0` (BUN) și rândul nopții rămas cu `--faza-bucati`; sau (ii) un pachet de rețetă 1, `verifica-pachet` fără `--reteta` (BUN) și rândul fără `--faza-bucati` (un pachet de rețetă 0 fără `--reteta 0` e deja prins: `verifica-pachet` spune NU) → `verifica-pachet` spune BUN, `punct-nou` / `punct-deoparte` rulează, iar rândul e refuzat abia la pornire, fără nimic pe placă. Nimic stricat, dar noaptea nu se face. **Reparația, în cuvinte:** în `auto.rs`, la citirea listei (unde e deja RO73-3), dacă lista are `verifica-pachet --reteta 0` și un rând care citește pachetul cu `--faza-bucati` (sau fără `--reteta 0` și un rând cu `--ferestre-pachet` fără `--faza-bucati`, cazul ii), rândul nopții e refuzat înainte de `punct-nou`, cu motivul spus. Sau, fără cod în OS: unealta `proba` / `verifica-rand.py` verifică potrivirea la scrierea listei. **QEMU:** `auto-lista-noaptea-1` cu `--reteta 0` + rândul cu `--faza-bucati` → refuz înainte de acord. Contează doar pentru noaptea 3 în varianta B (după 5 ian).
+
+### D. P6-753 (`f7f0ef23`) — doar `js/` și `pagina/`, nimic în `kernel/` — sigur. Nimic pentru placă.
+
+### Primele, acum
+1. RO84-4 (probabil) · 2. RO55-1 (probabil) · 3. RO55-2 (probabil) · 4. RO77-2 · 5. RO79-3 · 6. **RO88-1** (lista B: `--reteta` nepotrivit cu rândul) · 7. mărunt B din trecerea 86 (rândul gol în fișierul de ieri) · 8. RO83-1. RO87-1 e în `main` (P6-751).

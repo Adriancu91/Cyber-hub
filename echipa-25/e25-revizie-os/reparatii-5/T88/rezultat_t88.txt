@@ -1,0 +1,24 @@
+=== 807e2da4
+[2] antrenare model-pe-stick ultimul :: For more information about this error, try `rustc --explain E0425`.
+[2] antrenare model-pe-stick ultimul-513 :: For more information about this error, try `rustc --explain E0425`.
+[2] antrenare model-pe-stick 117064 :: For more information about this error, try `rustc --explain E0425`.
+[2] antrenare model-pe-stick ultimul 4 :: For more information about this error, try `rustc --explain E0425`.
+[2] antrenare model-pe-stick ultima :: For more information about this error, try `rustc --explain E0425`.
+[2] antrenare model-pe-stick 4 --x :: For more information about this error, try `rustc --explain E0425`.
+[2] antrenare verifica-pachet --forma 16x768 --reteta 0 :: For more information about this error, try `rustc --explain E0425`.
+=== 6fe92bec
+[0] antrenare model-pe-stick ultimul :: verifica-rand: 1 primite, 0 refuzate (codul lui ciclu.rs)
+[0] antrenare model-pe-stick ultimul-513 :: verifica-rand: 1 primite, 0 refuzate (codul lui ciclu.rs)
+[0] antrenare model-pe-stick 117064 :: verifica-rand: 1 primite, 0 refuzate (codul lui ciclu.rs)
+[1] antrenare model-pe-stick ultimul 4 :: verifica-rand: 0 primite, 1 refuzate (codul lui ciclu.rs)
+[1] antrenare model-pe-stick ultima :: verifica-rand: 0 primite, 1 refuzate (codul lui ciclu.rs)
+[1] antrenare model-pe-stick 4 --x :: verifica-rand: 0 primite, 1 refuzate (codul lui ciclu.rs)
+[0] antrenare verifica-pachet --forma 16x768 --reteta 0 :: verifica-rand: 1 primite, 0 refuzate (codul lui ciclu.rs)
+=== 8e341693
+[0] antrenare model-pe-stick ultimul :: verifica-rand: 1 primite, 0 refuzate (codul lui ciclu.rs)
+[0] antrenare model-pe-stick ultimul-513 :: verifica-rand: 1 primite, 0 refuzate (codul lui ciclu.rs)
+[0] antrenare model-pe-stick 117064 :: verifica-rand: 1 primite, 0 refuzate (codul lui ciclu.rs)
+[1] antrenare model-pe-stick ultimul 4 :: verifica-rand: 0 primite, 1 refuzate (codul lui ciclu.rs)
+[1] antrenare model-pe-stick ultima :: verifica-rand: 0 primite, 1 refuzate (codul lui ciclu.rs)
+[1] antrenare model-pe-stick 4 --x :: verifica-rand: 0 primite, 1 refuzate (codul lui ciclu.rs)
+[0] antrenare verifica-pachet --forma 16x768 --reteta 0 :: verifica-rand: 1 primite, 0 refuzate (codul lui ciclu.rs)
