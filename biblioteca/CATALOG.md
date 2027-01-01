@@ -307,3 +307,21 @@ Celelalte din listă sunt deja trecute (Wikipedia, MARCELL, ELTeC, UD, stenogram
 Repository, FuLG) sau nu sunt text scris de oameni cu licență (tweeturi, comentarii, GSM8K RO tradus automat, perechi
 făcute de program) ori sunt examene / seturi etichetate. **Concluzia turei: nicio sursă nouă mare cu licență limpede**;
 golul din `DOMENII.md` §2 („nu există, cinstit”) rămâne.
+
+## Tura 69 (2 ian 2027, 00:35–00:45) — seturile românești de pe HF, a doua trecere (după fișă și licență)
+Lista luată din API-ul HF (limba `ro`, după descărcări, primele 1.000; păstrate cele cu cel mult 3 limbi: **151**, MĂSURAT).
+Din ele, ~110 se văd după nume și eticheta de licență: traduceri automate (`OpenLLM-Ro/*`, `surogate/*`, `faur-ai/ro-*`:
+Alpaca, Dolly, WildChat, no_robots…), licențe NC / ND, examene și seturi etichetate, sunet, web adunat (FuLG, fineweb2,
+finepdfs) — n-au nevoie de citire ca să cadă. **Citite de mine azi (fișa, uneori și primele rânduri): 19** — toate în
+`NU-SE-POATE.md` (afară de `moldova-ckan-shelf`: doar catalogul de date deschise al R. Moldova, fără text; `ro_vsr`: video, fără licență). Din orar, HF a limitat cererile o dată (am așteptat și am reluat mai rar); GitHub e închis sesiunii.
+| # | sursa | licența (citită 2 ian) | mărimea (SCRIS DE SURSĂ) | starea |
+|---|---|---|---|---|
+| 9.31 | `foreverworks/surse-oficiale-ro` (legi consolidate pe articole, cerințele ONRC, documentele tehnice ANAF; reconstruit în fiecare noapte) | CC BY 4.0 pe structură; legile libere după art. 9 lit. b — dar luate de pe `legislatie.just.ro`, `ai-train=no` (robots recitit azi) | 10K–100K rânduri | `NU-SE-POATE.md` (Î6); ONRC de recitit |
+| 9.32 | alte copii HF ale legilor RO / MD (`endomorphosis`, `justicedao` MD, `15juneee` — citite; `justicedao` RO și `jnorthrup` doar după nume: „…romania_laws_ir”, aceeași sursă) și Parlamentul MD din arhiva web (`icohesionlab`) | „other”; aceeași sursă oprită sau ocolită | 81.872 de acte (RO); 33.111 PDF-uri (MD) | `NU-SE-POATE.md` |
+| 9.33 | **Common Corpus** (`PleIAs/common_corpus`) | licențe deschise pe fiecare document, dar textele vechi **îndreptate de un model** | 2,27 bil. de jetoane, fără română în fișă | `NU-SE-POATE.md` (legea lui Kronos) |
+| 9.34 | *HistNERo* (ziare 1817–1990, din RODICA) | MIT pusă de cel care a adunat | 10.026 de propoziții, 323.865 de jetoane | `NU-SE-POATE.md`; RODICA căutat azi: nicio pagină de descărcare sau licență găsită (cel mai apropiat, *RoDia*, ACL W17-8101: arbore de dependențe pe Noul Testament de la Bălgrad 1648, fără licență pe pagină) |
+| 9.35 | RO-STS, Biblii moderne în perechi, Romanian-BabyLM, Noelle-Cristian, RoLiDi, ConversationalAgent-Ro, sentences-ro, recipes-ro, romanian-corpus, RoDNaC, esol | vezi rândurile lor din `NU-SE-POATE.md` | — | `NU-SE-POATE.md` |
+**Concluzia:** a doua trecere prin seturile românești de pe HF nu aduce nicio sursă nouă cu licență limpede și text doar al
+oamenilor. Urma RODICA (corpusul din care e făcut HistNERo) n-a dus la nimic descărcabil. Cu asta, pasul „alte seturi
+RO de pe HF” e **încheiat**: restul listei de 1.000 sunt seturi cu multe limbi, deja trecute pe sursele lor (Wikipedia, Europarl,
+DGT, Tatoeba, Gutenberg, Wikisource, OSCAR / CC-100 / HPLT).
