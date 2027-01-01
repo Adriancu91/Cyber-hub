@@ -4,6 +4,7 @@ Scrise de `laborator-tuf/ci/ci-tuf.sh`: build + toate scenariile QEMU, pe vârfu
 
 | Când | Ramura | Commit | Rezultat | Ce a picat | Durata |
 |---|---|---|---|---|---|
+| 01.01 11:07 | `main` [candidat] | `3f136f0` | **candidat bun** `cand-960d` (11 scenarii) | — | 42 min |
 | 01.01 09:09 | `main` [candidat] | `c4f908a` | **candidat bun** `cand-960c` (11 scenarii) | — | 39 min |
 | 01.01 05:19 | `main` | `13bfbb7` | **roșu** (480 trecute) | kronos-gpu-argmax-top-d2 ghpush kronos-gpu-argmax-top32 kronos-gpu-ln32-singur antrenare-copiaza-pachet kronos-gpu-ram-vram pregateste-disc web  | 4 h 5 min |
 | 01.01 08:31 | `main` [candidat] | `88e72e5` | **candidat bun** `cand-960b` (11 scenarii) | — | 38 min |
