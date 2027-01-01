@@ -1,1 +1,1 @@
-ocupat · început 2027-01-01 14:28 · sarcina: C-221 (D) Cyber-GPU citit + a938bad model-pe-stick ultimul (după noaptea 2) · estimat gata: 15:30
+liber · terminat 2027-01-01 14:36 · următorul pas: rândul 2 al nopții 2 (~22:10) față de P5 / P6 + SHA-ul modelului pentru P6-737; apoi P-5 față de C221D §6
