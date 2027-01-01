@@ -1,1 +1,1 @@
-liber · terminat 2027-01-01 08:47 (sesiunea 568) · următorul pas: nimic în coadă; studiul lui Adrian citit (C-221 D), hotărârile P-5 / rândul 3 / P-2, P-3 = Adrian prin centru; proba 20 × 768 după candidat; F7N după 5 ian
+liber · terminat 2027-01-01 08:18 (sesiunea 568) · următorul pas: nimic în coadă; studiul lui Adrian citit (C-221 D), hotărârile P-5 / rândul 3 / P-2, P-3 = Adrian prin centru; proba 20 × 768 după candidat; F7N după 5 ian
