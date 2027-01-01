@@ -1,1 +1,1 @@
-liber · terminat 2027-01-01 08:35 · următorul pas: reteta.json S268 prin sim-a-scurt (VG), apoi raportul nopții 2
+ocupat · început 2027-01-01 11:27 · sarcina: reteta.json S268 prin sim-a-scurt (VG) + primele rânduri ale nopții 2 (0942) · estimat gata: 12:30
