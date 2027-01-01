@@ -1,1 +1,1 @@
-liber · terminat 2027-01-01 07:59 · următorul pas: P6-741 discul (cifra întâi: timp + comenzi ATA pe punct); CI pe 88e72e5; P6-737; P6-739
+ocupat · început 2027-01-01 08:38 · sarcina: predări noi (C-221, e25-revizie-os) / P6-741 · estimat gata: 10:30
