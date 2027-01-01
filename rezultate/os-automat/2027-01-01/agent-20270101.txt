@@ -100,3 +100,32 @@
 **Calculatorul:** pornit de circa 11 ore. Memorie folosita 5,4 GiB, libera circa 122 GiB. Reteaua e conectata la 100 Mb/s.
 **Abateri:** nicio eroare si niciun avertisment in jurnal.
 
+2027-01-01 02:06 tura 306
+**Acum ruleaza:** lista automata, testul 7 din 9 (test pe placa video, setat la 196.607 pasi). Calculatorul e pornit de aproximativ 11 ore si 11 minute.
+
+**Placa video:** 67 °C, nucleul incarcat 99% la 1935 MHz, memoria placii incarcata 71% la 9501 MHz. Consuma 277 W din limita de 290 W. Exista o incetinire marcata (cod 4), dar nu din cauza temperaturii.
+
+**Memoria calculatorului:** 5,4 GiB folositi, aproximativ 122 GiB liberi. Reteaua e conectata la 100 Mb/s.
+
+**Pasi, viteza, pierderi:** randurile noi nu contin aceste cifre, deci nu pot spune cat a avansat testul.
+
+**Abateri:** nicio eroare si niciun avertisment. Testul 7/9 este inca in lucru, nu s-a terminat.
+
+2027-01-01 02:17 tura 311
+**Ruleaza acum:** lista automata, testul 7 din 9 (test-placa, 196.607 pasi planificati, lot 6). Jurnalul nou nu arata inca pasi, viteza sau pierderi, doar citiri de la placa video. Nu exista lucrari in /usb/lucrari.
+
+**Placa video:** 67 °C, lucreaza la maximum (nucleu 99%, memorie 71%), ceasuri 1920 / 9501 MHz. Consuma cam 274-276 W, iar limita este 290 W.
+
+**Calculatorul:** pornit de aproximativ 11 ore si 23 de minute. Memorie: 122 GiB libera, 5,4 GiB folosita. Reteaua este conectata la 100 Mb/s.
+
+**De urmarit:** placa raporteaza un motiv de incetinire (cod 0x04), dar nu din cauza caldurii. Nu apar erori sau avertismente.
+
+2027-01-01 02:28 tura 316
+**Acum:** lista automata e la ultimul pas, 9 din 9: antrenarea modelului de pe stick. Nu exista lucrari in asteptare.
+
+**Cifre:** calculatorul merge de aproximativ 11 ore si 34 de minute. Memoria folosita e de circa 5,2 GB, iar libera de circa 122 GB, deci e mult loc. Pentru antrenare nu am primit pasi, viteza, pierderi sau temperatura.
+
+**Retea:** e conectata la 100 Mb/s, cu circa 40.000 de pachete trimise si 69.000 primite.
+
+**Jurnal:** nu apar erori sau avertismente. Programul gh-ia a cerut cheia GitHub de pe stick. Un proces s-a incheiat normal, fara eroare.
+
