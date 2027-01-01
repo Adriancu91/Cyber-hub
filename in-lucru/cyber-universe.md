@@ -1,1 +1,1 @@
-ocupat · început 2027-01-01 06:39 · sarcina: C-221 (B) P6-740 scrierea pe stick și pe disc din OS (137 KB/s) · estimat gata: 08:40
+liber · terminat 2027-01-01 07:06 · următorul pas: P6-742 turele live într-o pornire scurtă + rândurile pe parcurs; CI pe c2050f7; P6-741 (discul, cifra întâi); P6-737; P6-739
