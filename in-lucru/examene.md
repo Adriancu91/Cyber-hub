@@ -1,1 +1,1 @@
-liber · terminat 2027-01-01 16:31 · următorul pas: după notele N1 / N2 aritmetica pazei române (1,124434 și N1 + 0,005); după 4 ian HARTA_A2_DESCRIERE → CAI_A2.json
+ocupat · început 2027-01-02 00:35 · sarcina: S271 (notele N1 / N2) citit înaintea notelor + programul de verificare a pragurilor și verdictelor · estimat gata: 02:00
