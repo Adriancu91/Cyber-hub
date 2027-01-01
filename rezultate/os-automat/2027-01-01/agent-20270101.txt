@@ -457,3 +457,32 @@ Rețeaua merge normal, la 100 Mb/s.
 
 **Abateri:** nicio eroare si niciun avertisment. Randurile noi nu arata pasul la care a ajuns testul, viteza sau pierderile, asa ca nu stiu inca cat a avansat.
 
+2027-01-01 14:38 tura 141
+**Ce ruleaza:** lista automata e la pasul 6 din 7, un test pe placa video planificat la 126.500 de pasi (lot 6). Jurnalul nu arata inca pasii facuti, viteza sau pierderile. Nu e nicio lucrare in coada. Calculatorul merge de aproximativ 5 ore si 10 minute.
+
+**Placa video:** 67,8 °C si incarcare 100% pe nucleu, 72% pe memorie. Nucleul merge la 1920 MHz, memoria la 9501 MHz, iar starea de performanta e maxima (P0). Consuma aproximativ 278 W din limita de 290 W.
+
+**Memoria calculatorului:** sunt folositi aproximativ 4,9 GiB si raman liberi aproximativ 123 GiB.
+
+**Abateri:** nu apar erori sau avertismente. Placa raporteaza o incetinire cu codul 0x04, care nu e de la caldura. Jurnalul repeta niste scrieri in registre si nota „fereastra cu Adrian (P6-42)”.
+
+2027-01-01 14:49 tura 146
+**Acum ruleaza:** lista automata, pasul 6 din 7: testul placii video (126.500 de pasi, lot 6). Jurnalul nu arata inca progresul pasilor, viteza sau pierderile.
+
+**Placa video:** 67 °C, ceas nucleu 1920 MHz, ceas memorie 9501 MHz, incarcare 100 (bruta), memorie placa 69. Consuma 274,5 W din limita de 290 W. Incetinire cu codul 0x4, nu din cauza temperaturii.
+
+**Calculatorul:** pornit de circa 5 ore si 20 de minute. Memorie folosita circa 4,9 GiB, libera circa 123 GiB. Reteaua merge (100 Mb/s).
+
+**Abateri:** nicio eroare si niciun avertisment. Nu exista lucrari in asteptare.
+
+2027-01-01 15:00 tura 151
+**Ce ruleaza:** lista automata e la testul 6 din 7 (test-placa, lot 6, 126.500 pasi planificati). Jurnalul nu arata pasii facuti, viteza sau pierderile. Calculatorul e pornit de circa 5 h 31 min.
+
+**Placa video:** lucreaza la maxim, cu nucleul incarcat 100% si memoria 70%. Temperatura e 67 °C. Ceasul nucleului e 1905–1920 MHz, iar al memoriei 9501 MHz.
+
+**Putere:** placa consuma 273,6 W din limita de 290 W. Incetinirea semnalata (cod 0x04) nu e din cauza caldurii.
+
+**Memorie:** 4,9 GiB folositi si circa 122,7 GiB liberi. Reteaua e conectata la 100 Mb/s.
+
+**Abateri:** nu apar erori sau avertismente. Toate citirile placii au reusit. Nu e incarcata nicio lucrare in /usb/lucrari.
+
