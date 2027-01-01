@@ -1,0 +1,20 @@
+=== 0b0db90e azi
+[0] timp antrenare verifica-pachet --reteta 0 :: PRIMIT   timp antrenare verifica-pachet --reteta 0
+[0] timp antrenare punct-nou 117064 :: PRIMIT   timp antrenare punct-nou 117064
+[0] timp antrenare punct-deoparte :: PRIMIT   timp antrenare punct-deoparte
+[0] timp antrenare copiaza-pachet :: PRIMIT   timp antrenare copiaza-pachet
+[0] antrenare verifica-pachet --reteta 0 :: PRIMIT   antrenare verifica-pachet --reteta 0
+[0] antrenare punct-nou 117064 :: PRIMIT   antrenare punct-nou 117064
+[0] antrenare punct-deoparte :: PRIMIT   antrenare punct-deoparte
+[0] antrenare copiaza-pachet :: PRIMIT   antrenare copiaza-pachet
+[0] timp uptime :: PRIMIT   timp uptime
+=== 0b0db90e reparat
+[1] timp antrenare verifica-pachet --reteta 0 ::          motiv: timp nu se pune in fata randurilor care pazesc pachetul si acordul (RO89-1); scrie randul fara timp
+[1] timp antrenare punct-nou 117064 ::          motiv: timp nu se pune in fata randurilor care pazesc pachetul si acordul (RO89-1); scrie randul fara timp
+[1] timp antrenare punct-deoparte ::          motiv: timp nu se pune in fata randurilor care pazesc pachetul si acordul (RO89-1); scrie randul fara timp
+[1] timp antrenare copiaza-pachet ::          motiv: timp nu se pune in fata randurilor care pazesc pachetul si acordul (RO89-1); scrie randul fara timp
+[0] antrenare verifica-pachet --reteta 0 :: PRIMIT   antrenare verifica-pachet --reteta 0
+[0] antrenare punct-nou 117064 :: PRIMIT   antrenare punct-nou 117064
+[0] antrenare punct-deoparte :: PRIMIT   antrenare punct-deoparte
+[0] antrenare copiaza-pachet :: PRIMIT   antrenare copiaza-pachet
+[0] timp uptime :: PRIMIT   timp uptime

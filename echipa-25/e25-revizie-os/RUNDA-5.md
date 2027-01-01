@@ -1933,3 +1933,24 @@ La `807e2da4` unealta nu se compila (`E0425`: `is_last` / `LAST_MODEL` lipseau d
 
 ### Primele, acum
 1. RO84-4 (probabil) · 2. RO55-1 (probabil) · 3. RO55-2 (probabil) · 4. RO77-2 · 5. RO79-3 · 6. **RO88-1** (lista B: `--reteta` nepotrivit cu rândul) · 7. mărunt B din trecerea 86 (rândul gol în fișierul de ieri) · 8. RO83-1. RO87-1 e în `main` (P6-751).
+
+## Trecerea 89 (2027-01-01 20:11–20:17) — `main` `8e341693..0b0db90e` (P6-754, P6-755, P6-756)
+
+Doar citire de cod; nimic pe placă, nimic în QEMU, nimic în depozitul OS. Proba pe procesor: `reparatii-5/T89/` (predicția 86, scrisă înainte: 5 / 5). Partea de siguranță: neatinsă.
+**Noaptea 2:** raportul tot nu e în hub (`rezultate/2027-01-01-noaptea-2/` are doar `LISTA-PUSA.txt`); niciun commit de mai jos nu e în candidatul ei (`cc24ac5`).
+
+### A. P6-754 (`51fc3c51`) = RO88-1 — sigur
+`recipe_mismatch` (`auto.rs` r. 1433–1447) face exact cele două cazuri (i) și (ii) din trecerea 88 C și e chemat înaintea lui `verifica-pachet` (r. 473); `LIST_REFUSED` oprește apoi rândurile pachetului (r. 341) și acordul (`punct_nou`, `antrenare_model513.rs` r. 641). Nu scrie nimic. Am căutat toate listele de test cu `verifica-pachet` + `--ferestre-pachet`: doar cea nouă cade în (ii); lista nopții 2 pusă (`LISTA-PUSA.txt`: ambele rânduri cu `--faza-bucati`) trece neschimbată. `--reteta 2`: niciun caz, apoi `verifica-pachet` însuși refuză → tot `LIST_REFUSED` (r. 513).
+
+### B. P6-755 (`e1ed2126`) = măruntul B din trecerea 86 — sigur
+`seen` ține toate fișierele discuției, golită la `new_discussion`; rândul gol vine doar la primul pas al fiecărui fișier în discuție. Testul nou scrie în `/disk/proba-zile` doar în construirea `test-kronos-fereastra` (`main.rs` r. 9761 `cfg`): nimic pe discul stației.
+
+### C. P6-756 (`9cd1cda7`) = RO55-1 — sigur
+`aside_on_disk` alege punctul cu aceeași regulă ca `punct_nou` (r. 645 față de r. 961), deci verifică copia punctului pe care l-ar acorda; `kept_aside` doar citește (mărime + SHA-256 la amândouă). Se uită pe disc doar când lista are `punct-deoparte` mai sus și semnul NU lipsește din memorie; cu semnul, refuzul T54-1 ca înainte. Costul: încă o recitire a punctului și a copiei (~40 s pe stație), cum scrie planul.
+
+### D. RO89-1 — `timp` în fața rândurilor-pază ocolește pazele listei — ocolirea: sigur; pierdere de date: probabil; diff + probă
+Fișier și rând: `auto.rs` r. 784 (`["timp", rest @ ..] => allowed(rest)`); pazele se uită la primele două cuvinte ale rândului: r. 369 (RO73-3), r. 382 (RO55-1), r. 473 (RO88-1), r. 513 (RO72-1, verdictul `verifica-pachet`), r. 525 (RO77-1, copia pachetului). Urmărit de două ori: `timp antrenare verifica-pachet …` e PRIMIT (și de `verifica-rand.py`), rulează prin `time_command` → `dispatch`, dar `full` începe cu `timp`, deci un pachet REFUZAT **nu** pune `LIST_REFUSED`.
+**Starea de plecare → rezultatul greșit:** o listă cu `timp antrenare verifica-pachet --forma 16x768` pe un pachet greșit (sau `timp antrenare copiaza-pachet` care nu se încheie) → verificarea spune REFUZAT în raport, dar `antrenare punct-nou` scrie acordul și rândurile nopții pornesc pe pachetul greșit, cu voie să scrie peste punct (exact ce opresc RO72-1 / RO77-1). La fel, `timp antrenare punct-nou` pus înaintea lui `verifica-pachet` ocolește RO73-3 și RO55-1. **Cât de grav:** pierdere de date posibilă (punctul scris pe alt pachet), dar doar dacă cineva pune `timp` în fața acestor rânduri: listele centrului de azi nu o fac, iar unealta `proba` și `verifica-rand.py` le primesc. **Reparația:** `reparatii-5/T89/ro89-1.diff` — `timp` nu se primește în fața celor patru rânduri (`verifica-pachet`, `punct-nou`, `punct-deoparte`, `copiaza-pachet`); restul neschimbat. **Proba pe procesor:** `rezultat_t89.txt` (azi 4 / 4 primite, reparat 4 / 4 refuzate, martorii 5 / 5 primiți). **QEMU:** `reparatii-5/T89/CITESTE.md`.
+
+### Primele, acum
+1. RO84-4 (probabil) · 2. **RO89-1** (`timp` ocolește pazele; diff) · 3. RO55-2 (probabil) · 4. RO77-2 · 5. RO79-3 · 6. RO83-1. RO55-1 (P6-756), RO88-1 (P6-754) și măruntul B (P6-755) sunt în `main`.
