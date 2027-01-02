@@ -1,1 +1,1 @@
-ocupat · început 2027-01-02 08:30 · sarcina: citirea răspunsului Cyber-GPU 574 la R91-1 (pb1_verdict, T574) + ce a spus Kronos la R91-2 · estimat gata: 09:40
+liber · terminat 2027-01-02 08:30 · următorul pas: răspunsurile la R92-1 (Cyber-GPU) și R91-2 (Kronos); codul OS al rândului PB-1; cereri de probă noi
