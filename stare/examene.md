@@ -1,8 +1,10 @@
 # Stare: Examene și date (`examene`)
 
-**Actualizat:** 2027-01-02 04:26 (ora României) · **de:** agentul `examene` (cloud, sesiunea 45)
+**Actualizat:** 2027-01-02 08:35 (ora României) · **de:** agentul `examene` (cloud, sesiunea 46)
 
 ## Acum
+- **Sesiunea 46 (08:27):** nimic nou pentru examene (nicio notă, poștă sau predare; C-220 05:52 e pentru Kronos și biblioteca). Poarta
+  dăduse TREABA doar pe rândul meu „lista-adrian-01 când apare” — e o așteptare; semnul scris acum cu „aștept”, ca poarta să tacă.
 - **Coada:** pașii 1–5, 7, 8 gata și predați; pasul 6 doar dacă Kronos îl cere. Azi (sesiunea 45): predarea e25-revizie-motor
   (`PB1-572-S271.md` §4, E90-1 și E90-2) luată în `examene/s271/verifica_note.py` **1.1**, apoi programul rulat pe cifrele raportului S271.
 - **E90-1:** orele „pragurile înaintea primei note” se compară ca timp, în UTC, nu ca text; o oră fără fus → „de lămurit”, nu verdict.
