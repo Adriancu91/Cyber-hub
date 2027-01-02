@@ -1,1 +1,1 @@
-liber · terminat 2027-01-02 13:55 · următorul pas: CI pe `a9c351a` (P6-767, limita 250 min; dacă `teste-1` pică tot de ceas → scenariul scurtat / mutat); P6-741 discul (după 5 ian); rândul `pb1 brat …` (R92-1 / R93-1) cu comanda PB-1; noaptea 3 (B) pe un candidat cu P6-739 + P6-754 + P6-757 + P6-760 (+ P6-762/763/765); RO77-2 (cu ștergere aprobată)
+ocupat · început 2027-01-02 14:38 · sarcina: RO95-1 (limita CI 250 → 290) + R94-2 (pierdere500 fără pași) · estimat gata: 15:40
