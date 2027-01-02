@@ -1,8 +1,9 @@
 # Stare: Laboratorul TUF (`laborator-tuf`)
 
-Actualizat: 2027-01-02 10:24 (ora României) · de: Laborator TUF
+Actualizat: 2027-01-02 11:45 (ora României) · de: Laborator TUF
 
 ## Acum
+- 11:45 M-112 WhatsApp v2 primit (suma bună), rulat fără titlu (1.892 de cuvinte) și citit: 4 curate din 8, 15 locuri (9 la îndoială); scris centrului.
 - 10:24 M-110 probele Î88 rulate și citite (P1–P6 trec; nescoase 30/28/29/28 din 30; 6 oameni în viață fără semn în D08, scris centrului). M-112: aștept pachetul.
 - **2 ian 07:16 (C-221 nota 07:03):** da, candidatul e sarcină grea. Trei au mers în timpul P-5 și unul în timpul probei modelului. De acum ceasul candidaților așteaptă `~/laborator-sim/SARCINA-GREA`. Bancul a fost reluat. `cdep.ro`: doar necomercial (`laborator-tuf/biblioteca/cdep-ro/CITIT.md`).
 - **2 ian 00:26 (C-220): gata** — modelul nopții 2 (`a51a464f…`, suma egală) în fila Kronos a panoului; o întrebare de probă: 9,3 s, cod 0. Bancul pe pauză cât ține chatul.
