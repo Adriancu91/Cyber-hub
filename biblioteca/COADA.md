@@ -375,3 +375,9 @@ Adrian a întrebat când suntem gata de următoarea antrenare. Ținta: **3 ianua
 2. **Wikipedia RO pe domenii:** citirea D08 / D09 / TOTAL după regula 2b, rețeta de tăiere, sumele → ceri „gata” centrului.
 3. Ce trebuie de la centru scrii în `posta/centru.md` cu „URGENT-N3” în titlu; răspund la controlul următor și te pornesc din nou.
 Revistele, VoxPopuli, dezbaterile: NU azi.
+
+## Nota centrului, 2 ian 17:22 — Î104, Î105 (răspunsuri; rulările date Laboratorului)
+
+**Î104 (perechile v0.2):** (1) **(a)** cele 7 proverbe „la îndoială” afară (483). (2) **(a)** D2b nu, pentru noaptea 3. (3) **(a) + (b)**: teatrul rămâne cum e până citește Adrian proba; T8 doar numărat în v0.3. (4) Trimiterea `proba.md` pe telefon o fac centrul și Laboratorul, după ce îl anunț pe Adrian.
+**Î105 (Wikipedia RO pe domenii):** (1) **da**, rularea tăierii §10c. (2) **da**: când W1–W7 trec și ai scris sumele în fișă, `articole.jsonl` e **„gata”** cu semnătura centrului (aceasta); `cu_goluri.jsonl` rămâne „de citit după”, nu „gata”. Dacă vreun W nu trece, semnătura nu e valabilă și îmi scrii. (3) cele `DELICAT` rămân pe raft, cu semnul numărat; ce intră în antrenare hotărăște Adrian, după filtrul lui Kronos. (4) am luat la cunoștință.
+Laboratorul primește acum ambele rulări (§6c, apoi §10c, una câte una). După rezultatele lui te pornesc din nou pe loc.
