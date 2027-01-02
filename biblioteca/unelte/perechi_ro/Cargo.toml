@@ -1,0 +1,14 @@
+[package]
+name = "perechi_ro"
+version = "0.1.0"
+edition = "2021"
+description = "Numara perechile Intrebare / Raspuns asezate de program din text scris de oameni (C-220, I101): definitii, proverbe, teatru"
+license = "MIT"
+publish = false
+
+[lib]
+path = "src/lib.rs"
+
+[dependencies]
+# a noastra (hub, aceeasi biblioteca): regulile 1-5 ale raftului, citirea JSONL, SHA-256
+numara_domenii = { path = "../numara_domenii" }

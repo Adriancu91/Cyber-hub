@@ -1372,3 +1372,17 @@ Pe hârtie, nimic rulat. Perechi „Întrebare / Răspuns” așezate de un prog
 4. **Ordinea:** definiții (60.000–100.000, SOCOTIT) + proverbe (501, MĂSURAT) + teatrul Wikisource (3.000–15.000, SOCOTIT) întâi;
    RoDraCor după Î76; discuțiile după Î71; WhatsApp / cărțile lui Adrian / `chat-kronos` le rulează centrul, tot fără AI.
 **Recomand da la toate.** Raftul `perechi-ro` e același text a doua oară, în altă formă: nu se adună la „scris de oameni”.
+
+## Î102 (aprobare, punctele 3, 5 și 6; 2 ian 2027, tura 72) — perechile: două lărgiri, proverbele vulgare, numărătoarea pe TUF (`retete/perechi-ro/RETETA.md`)
+Unealta `perechi_ro` 0.1.0 e gata (11 teste, martorul în Python la fel pe toate numerele); doar numără. Pe copiile publice
+(MĂSURAT): teatru **7.639 de perechi** din 27 de piese (178.475 de cuvinte; proba 29 / 30), proverbe **501** (proba 27 / 30),
+definiții **29 %** din articolele probei (proba 30 / 30 text neschimbat) → pe TUF 25.000–50.000 (SOCOTIT), mai puțin decât în propunere.
+1. **D2b — titlul fără precizarea de după virgulă** („Mlăceni, Vâlcea” → fraza „Mlăceni este un sat …”, întrebarea „Ce este
+   Mlăceni?”). E același fel de precizare ca paranteza din titlu, pe care ai aprobat-o. Pe probă ar aduce **141 de perechi în plus
+   la 208** (aproape toate sate și orașe, deci D05). (a) da; (b) nu; (c) doar numărat, hotărât după cifrele de pe TUF. **Recomand (c).**
+2. **D3b — o paranteză și apoi o apoziție** („Casa X (în germană …), numită și …, este …”): pe probă **1** pereche în plus. **Recomand nu** (nu merită o regulă în plus).
+3. **Proverbele vulgare** (punctul 3: conținutul pentru adulți se scoate): 1 din 30 la probă. (a) cititorul Laboratorului
+   citește toate cele 501 perechi pe TUF și dă lista de id-uri de scos (fără text în hub); (b) o listă scurtă de cuvinte, scrisă
+   de noi, în rețetă; (c) rămân, cu eticheta raftului. **Recomand (a)** (501 sunt puține; o listă de cuvinte ar scoate și ce nu trebuie).
+4. **Numărătoarea pe TUF** (§2 din rețetă, ~2 minute, fără rețea, în hub doar `numaratori.json`): da? Apoi v0.2 scrie perechile
+   și proba de 30 pentru Adrian (10 + 10 + 10).
