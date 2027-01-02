@@ -1,1 +1,1 @@
-ocupat · început 2027-01-02 05:38 · sarcina: RO92-1 (predarea e25-revizie-os trecerea 92: heal la model-pe-stick după tăiere în redenumire) + CI pe 80a227a · estimat gata: 07:00
+liber · terminat 2027-01-02 05:58 · următorul pas: CI pe 62f547b; P6-741 discul (cifra de pe stație, după 5 ian); noaptea 3 (B) pe un candidat cu P6-739 + P6-754 + P6-757 + P6-760 (+ P6-762/763/765); RO77-2 (cu ștergere aprobată)
