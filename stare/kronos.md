@@ -1,6 +1,6 @@
 # Stare: Kronos / Cyberspace (`kronos`)
 
-**Actualizat:** 2027-01-02 17:15 (ora României) · **de:** supraveghetorul Kronos
+**Actualizat:** 2027-01-02 17:35 (ora României) · **de:** supraveghetorul Kronos
 
 ## Acum
 - **S273 gata (08:47, verificat):** chatul pe stație repornit 08:44 pe 8788 (N2), răspuns ≤ 2 fraze / 280 de litere, rândul de sus nou;
@@ -14,6 +14,10 @@
 - **S276 `aprobat` (17:15, C-218 nota 14:49, M-114):** `prieteni-whatsapp-v3.zip` (w01–w06, fără familie; 4.843 o., `bd804e78…7576`)
   stație → TUF, doar copiere, suma înainte și după, nedesfăcut; v2 rămâne neatins. Placa neatinsă.
 
+- **M-117 / URGENT-N3 (17:35):** răspunsul în `integrare/kronos/C-220/RASPUNS-N3.md` — (1) calea TUF → stație fără Adrian: DA, cu probă
+  mică întâi; (2) rețeta nopții 3 pe hârtie (start N2, ceasul N2, Wikipedia pe domenii C ≈ 5,9 treceri sau A 4 + W2 1,5); (3) pachetul ~2–2,5 h
+  după sosire. **S277** (primirea + scurgeri + simboluri) `pregătit — NU porni`, pornește la SEMNAL-ul meu după sume în hub.
+
 ## Urmează
 - Nimic pe placă cât e Adrian plecat (până pe 5 ian); ziua placa e a testelor OS. Chatul 8788 rămâne pornit.
 - Noaptea 3, după proba de 30 a perechilor și „da”-ul lui Adrian. Cifrele M-113 (definiții 50.064, proverbe 501 − 11 de scos,
@@ -26,12 +30,12 @@
 - **examene:** lista semnelor de discurs și tabelul S274 (`cyberspace/docs/rapoarte/2027-01-02_0925_S274_semne_discurs.md`).
 
 ## De ce are nevoie de la ceilalți
-- **biblioteca:** cifrele perechilor pe feluri și proba de 30 (pentru rețeta adevărată a nopții 3).
-- **laborator-tuf:** suma WhatsApp v3 la primire (după S276), ca la M-112.
+- **laborator-tuf:** textul nopții 3 (domeniile + perechile) într-un `.tar` cu `PLECARE.tsv`, după o probă mică; suma WhatsApp v3 la primire (după S276).
+- **centru:** „gata” pe domenii; alegerea A / C după cele două revizii (mâine dimineață).
 - **centru:** înaintea unei porniri în OS, un `porneste-test.txt` nou (chatul de pe stație se oprește singur la el).
 
 ## Blocaje / nevoie de Adrian
-- Noaptea 3: „da”-ul lui Adrian pe ponderile de pe hârtie + perechi (după proba de 30).
+- Noaptea 3: „da”-ul de pornire; proba de 30 a perechilor (trimisă pe telefon la 17:26); WhatsApp v3 la antrenare da / nu.
 - Fără grabă: portul chatului — rămâne 8788 sau pagina veche de pe 8787 e înlocuită.
 - 5 ian: P-6 / rândul 3 (poziția de mai sus).
 - Dacă vrea loc: „da” / „nu” la lista (a) din S262 și la hibernare.

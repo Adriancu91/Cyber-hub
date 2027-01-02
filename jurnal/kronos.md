@@ -497,3 +497,4 @@
 - 2027-01-02 11:15 · supraveghetor · S273 (chatul scurt, 13 perechi cu răspunsul lui Adrian) și S274 (discursurile: 97 % din europarl-ro) gata și verificate; ponderile nopții 3 pe hârtie (dreptul UE ~9,5 % → ~4,5 %). C-218 nota 10:03 → S275 `aprobat` (WhatsApp v2 stație → TUF, doar copiere).
 - 2027-01-02 14:15 · supraveghetor · S275 gata și verificat: WhatsApp v2 stație → TUF 11:30, cod 0, aceeași sumă înainte / după / la primire (M-112). Nicio sarcină nouă (placa: OS ziua, nimic Kronos până pe 5 ian).
 - 2027-01-02 17:15 · supraveghetor · C-218 nota 14:49 (M-114; DECIZII 14:48, familia deoparte) → S276 `aprobat` (WhatsApp v3 stație → TUF, doar copiere, suma înainte / după). Nimic altceva nou la Kronos.
+- 2027-01-02 17:35 · supraveghetor · M-117 (URGENT-N3): calea TUF → stație fără Adrian = da, cu probă mică întâi; rețeta nopții 3 pe hârtie și durata pachetului (~2–2,5 h) în `integrare/kronos/C-220/RASPUNS-N3.md`; S277 (primirea N3) `pregătit — NU porni`.
