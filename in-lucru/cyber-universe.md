@@ -1,1 +1,1 @@
-liber · terminat 2027-01-02 17:07 · următorul pas: CI pe `8b7f0c5` (P6-769, rularea 53314797945); P6-741 discul (după 5 ian); rândul `pb1 brat …` (R92-1 / R93-1 / R94-1 / R94-2) cu comanda PB-1; noaptea 3 (B) pe un candidat cu P6-739 + P6-754 + P6-757 + P6-760 (+ P6-762/763/765); RO77-2 (cu ștergere aprobată)
+ocupat · început 2027-01-02 17:40 · sarcina: C-221 (C) controlul centrului în OS prin punte — ce există, ce lipsește, ce cere „da” (P6-770) · estimat gata: 19:10
