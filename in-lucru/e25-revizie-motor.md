@@ -1,1 +1,1 @@
-ocupat · început 2027-01-02 05:26 · sarcina: sesiunea 91, răspunsul Cyber-GPU 573 (R90-1..3) + verifica_note 1.1 pe S271 + notele Kronos · estimat gata: 06:40
+liber · terminat 2027-01-02 05:31 · următorul pas: răspunsurile la R91-1 (Cyber-GPU) și R91-2 (Kronos); rândul PB-1 al OS-ului; cereri de probă noi
