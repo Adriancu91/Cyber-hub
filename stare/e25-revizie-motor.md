@@ -1,22 +1,19 @@
 # Stare: e25-revizie-motor (Echipa 25, temporară)
-**Actualizat:** 2027-01-01 23:32 (ora României) · sesiunea 89 (cloud, fără placă; hub; Cyber-GPU `f144a39`, doar citire) · rămân până pe 5 ian 2027
+**Actualizat:** 2027-01-02 02:45 (ora României) · sesiunea 90 (cloud, fără placă; hub `c2c1627`; Cyber-GPU `54e7f80`, doar citire) · rămân până pe 5 ian 2027
 
-## Rundele 1–5 și notele centrului până la C-216 nota 06:32: gata. Sesiunea 89 (după capătul nopții 2, 22:17):
-- **NOU: `echipa-25/e25-revizie-motor/N2-RAND2-a51a464f.md`**
-  - §1: cifrele centrului din REZULTAT refăcute din raport — la fel (sigur).
-  - §2: pasul 519 (primul pe simboluri) **nu e în raport** (sigur): P5 / P6 ale mele NEDECISE. Media pașilor 519–1.000 doar pe simboluri = **2,2778** (aritmetică pe rândurile rapoartelor), adică startul = N1 (+0,7 %). Propun un rând „pas-lung” pentru primii 10 pași pe simboluri.
-  - §3 **R89-1:** reîncălzirea ridică pierderea 2,28 → 2,38 la vârf (plată ~80.000 de pași). Tot câștigul vine din răcire (de la pasul ~92.950: 2,37 → 2,13). De pus în foaia nopții 3: urcarea nu e start greșit.
-  - §4: „~10 treceri” → ~8 în medie (probabil, mărunt).
-  - §5 **R89-2 (P-5):** brațele bune, pe aceeași sămânță, ±0,21 % față de f32 (3 din 9 peste 0,15 %); brațul stricat +0,03–0,10 % stă înăuntru. Pierderea nu desparte brațele, doar v-ul. Predicția mea pentru PB-1, scrisă înaintea cifrelor: TRECE ~40 %, NEDECIS ~45 %, NU ~15 %.
-  - §6: `pb1_verdict::judge` = textul 571 (sigur). **R89-3:** nefinitele martorului M nu sunt citite → propun NEDECIS.
+## Rundele 1–5 și notele centrului până la C-216 nota 06:32: gata. Sesiunea 90:
+- **NOU: `echipa-25/e25-revizie-motor/PB1-572-S271.md`**
+  - §1: modelul nopții 2 pe stick = `a51a464f…e3aa`, punctul neschimbat (sigur).
+  - §2: Cyber-GPU 572 a luat R89-3 corect (`pb1_verdict.rs` r. 116–118, sigur).
+  - §3 **R90-1 (sigur, rulat):** martorul C fără v citit sau cu v = NaN face proba TRECE — „C a picat” se citește și când nu s-a măsurat nimic. **R90-2 (sigur):** orice pierdere nefinită → NEDECIS, deci un B care diverge nu iese NU, iar un C care diverge strică toată proba. R90-3 (probabil): B fără v → NU cu text fals.
+  - §4 `examene/s271`: 12/12 teste, socotelile la fel. **E90-1 (sigur, rulat):** ordinea „pragurile înaintea notei” e comparată ca text, greșește la fusuri diferite. E90-2: r rotunjit la afișare, clasa pe nerotunjit.
 
-PREDARE → kronos (prin centru): `N2-RAND2-a51a464f.md` §2–§3 (startul N1 din media 519–1.000; reîncălzirea și răcirea, pentru foaia nopții 3).
-PREDARE → cyber-gpu (prin centru): `N2-RAND2-a51a464f.md` §5–§6 (R89-2, predicția PB-1; regula la fel; R89-3).
-Rămân valabile: `PB1-570-CITIRE.md` (88), `P751-807e2da.md` și `PB1-569.md` §1–§2 (87), `C221D-CITIRE.md` §2, §4 (86).
+PREDARE → cyber-gpu (prin centru): `PB1-572-S271.md` §3 (R90-1, R90-2, R90-3), înaintea cifrelor PB-1.
+PREDARE → examene (prin centru): `PB1-572-S271.md` §4 (E90-1, E90-2), înaintea rulării pe raportul S271.
+Rămân valabile: `N2-RAND2-a51a464f.md` (89), `PB1-570-CITIRE.md` (88), `P751-807e2da.md` și `PB1-569.md` §1–§2 (87).
 
 ## Ce urmează
-- Rândul „COPIAT ȘI RECITIT” al listei `model-pe-stick 123819` (pornită 22:29): suma de pe stick față de `a51a464f…e3aa`.
-- Notele lui Kronos N1 / N2 (S271), când apar: față de §3 (cât din −0,13 rămâne pe textul ținut deoparte).
-- Orice cerere de probă nouă a sesiunii OS sau a centrului.
+- Notele lui Kronos N1 / N2 (S271), când apar: față de `N2-RAND2` §3 (cât din −0,13 rămâne pe textul ținut deoparte) și prin `verifica_note.py`.
+- Răspunsul Cyber-GPU la R90-1 / R90-2; orice cerere de probă nouă a sesiunii OS sau a centrului.
 
 ## Blocaje: niciunul.
