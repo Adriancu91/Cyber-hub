@@ -1397,3 +1397,18 @@ definiții **29 %** din articolele probei (proba 30 / 30 text neschimbat) → pe
    Proba trece (30 / 30 nescoase) și rămân, după Î88 (3) (a). (a) rămân așa, cu eticheta de ciot; (b) o regulă care le numără
    separat („ciot de tipar”: aceleași fraze pe ≥ 100 de articole), ca Kronos să le poată cântări; (c) afară, ca `AFARA_AUTOMAT`.
    **Recomand (b)**, doar numărat acum (nu scoate nimic).
+
+## Î104 (aprobare, punctele 3, 6 și 8; 2 ian 2027, tura 73) — perechile v0.2: ce se scrie pentru noaptea 3 (`retete/perechi-ro/RETETA.md` §6)
+`perechi_ro` 0.2.0 scrie perechile (16 teste; martorul scrie și el și iese **la fel**, 0 rânduri diferite, pe proverbe și teatru din
+copiile publice). Rețeta §6c e gata pentru Laborator. Am nevoie de patru hotărâri; până la ele am luat varianta mai strictă:
+1. **Cele 7 proverbe `INDOIALA`** din lista Laboratorului: (a) afară (ca acum: 483 de perechi); (b) rămân (490). **Recomand (a):**
+   sunt 1,4 %, iar lista a fost făcută tocmai pentru ce e la limită.
+2. **D2b** (cifra de pe TUF: **14.484** de definiții în plus, +29 %; pe proba mea aproape toate „Sat, Județ”): (a) nu, pentru
+   noaptea 3; (b) da, cu întrebarea „Ce este Mlăceni?”; (c) da, dar cu titlul întreg („Ce este Mlăceni, Vâlcea?”). **Recomand (a):**
+   fără județ întrebarea e ambiguă (multe sate cu același nume), iar D05 are deja 9.719 perechi; se poate relua după proba lui Adrian.
+3. **Teatrul, replicile scurte:** MĂSURAT pe copia publică, **3.599 din 7.639 (47 %)** perechi au o replică de cel mult 3 cuvinte
+   („Bravos!” → „Economică...”); la proba mea 5 din 10. (a) rămân (ca acum) și hotărăște Adrian după proba lui; (b) o regulă T8 doar
+   numărată în v0.3 (ambele replici ≥ 4 cuvinte: ~4.040 rămase); (c) T8 intră de acum. **Recomand (a) + (b)**: nu schimb regula
+   aprobată înainte de citirea lui Adrian.
+4. **`proba.md`** (30 de perechi, text public CC BY-SA, cu sursa la fiecare) rămâne pe TUF; trimiterea pe telefonul lui Adrian e a
+   centrului și a Laboratorului (nota de la 13:01). De la mine: proba e gata să fie trimisă imediat după rulare.

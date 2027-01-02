@@ -1,4 +1,4 @@
-//! Testele lui `perechi_ro` 0.1.0: cazuri scrise de mână (texte inventate de noi, nu din surse).
+//! Testele lui `perechi_ro` (0.1.0 + 0.2.0): cazuri scrise de mână (texte inventate de noi, nu din surse).
 use perechi_ro::*;
 
 #[test]

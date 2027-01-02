@@ -1,4 +1,4 @@
-# Rețeta `perechi-ro` v0.1 — numărătoarea perechilor (C-220; Î101 „da la toate”, nota centrului 2 ian 10:01)
+# Rețeta `perechi-ro` v0.2 — numărătoarea (v0.1) și scrierea perechilor (v0.2, §6) (C-220; Î101, Î102; notele centrului 2 ian 10:01, 13:01, 16:03)
 
 Scrisă de sesiunea `biblioteca`, 2 ian 2027, ~13:10 (tura a șaptezeci și doua). Propunerea pe hârtie: `PROPUNERE.md`.
 **v0.1 doar numără** (cerut de centru): nu scrie nicio pereche, niciun text. Raftul rămâne „numărat”, nu „gata”, până citește
@@ -73,3 +73,76 @@ Definițiile: Wikipedia RO, CC BY-SA 4.0 + GFDL (`dumps.wikimedia.org/legal.html
 CC BY-SA 4.0. Teatrul: Wikisource RO, CC BY-SA 4.0 pentru pagini, operele în domeniul public (regula celor 70 de ani).
 Eticheta raftului: „perechi așezate de un program din text scris de oameni (textul neschimbat; întrebarea = replica dinainte
 sau un tipar fix)”.
+
+## 6. v0.2 — scrierea perechilor și proba pentru Adrian (2 ian 2027, ~16:40, tura a șaptezeci și treia; nota centrului 16:03)
+Raftul rămâne **„numărat”**, nu „gata”, până citește Adrian proba de 30. Textul perechilor rămâne pe TUF; în hub vin doar numere,
+id-uri și sume.
+
+### 6a. Unealta: `perechi_ro` **0.2.0** (regulile S1–S4 în capul și la sfârșitul lui `src/lib.rs`)
+- **`--scrie DOSAR`**: scrie `definitii.jsonl`, `proverbe.jsonl`, `teatru.jsonl` (doar părțile cerute) și `ATRIBUIRE.txt`. Un rând:
+  `id`, `parte`, `sursa` (titlul articolului / pagina / titlul piesei), `domenii` (doar la definiții), `intrebare`, `raspuns`,
+  `cuvinte_tipar`, `cu_semn` (doar la teatru). Id-urile (S1): `d:<id articol>`, `p:<rândul din proverbe.jsonl>`, `t:<piesă>:<a câta pereche>`.
+  Perechile sunt exact cele numărate (aceleași reguli D1–D6, P1–P4, T1–T7); în `numaratori.json` intră rândurile, octeții și SHA-256 ale fiecărui fișier.
+- **Regula 2b pe definiții** (Î103 (1) „da”): `--categorii … --in-viata-nasteri`, la fel ca `numara_domenii` 0.4.0 (același cod al
+  regulii); articolele prinse se numără la `in_viata_nascut` și nu dau pereche.
+- **Lista de scos a proverbelor** (Î102 (3) (a)): `--proverbe-scoase de-scos.tsv` (a cititorului Laboratorului, pe rândul din
+  `proverbe.jsonl` cu SHA-256 `fb6d5833…`; **MĂSURAT de mine: copia mea publică, scoasă cu `proverbe` din `rowikiquote-20261201`, are
+  exact această sumă**, deci numerele de rând se potrivesc). Se scot **toate cele 18** (10 `VULGAR`, 1 `URA`, 7 `INDOIALA`: varianta mai
+  strictă până hotărăște centrul, **Î104**); `--pastreaza-cod INDOIALA` le-ar lăsa pe cele 7.
+- **Proba** (S4): `--proba-saminta S --proba-n 10 --proba-iesire DOSAR` → `proba.md` (de citit: întrebare, răspuns, sursa, „bine / nu”)
+  și `proba_ids.tsv` (doar id-uri și SHA-256). Alegerea = cele 10 perechi cu rangul SHA-256(`S⇥id`) cel mai mic, în fiecare parte.
+  **Sămânța, scrisă înainte: `20270102-adrian`.**
+- Fără opțiunile noi, numerele sunt cele din 0.1.0, la octet (afară de versiune).
+- **Teste: 16** (11 vechi + 5 noi în `tests/scrie.rs`, cu texte inventate) + **martorul** `tests/martor.py` (0.2.0: scrie și el perechile,
+  cu regula 2b și lista de scos scrise din nou în Python) + `tests/compara_scrise.py` (compară perechile rând cu rând, ca obiecte JSON).
+
+### 6b. Ce am rulat eu pe copiile publice (MĂSURAT; în afara hub-ului, nepăstrat)
+| parte | intrarea | 0.2.0 a scris | martorul |
+|---|---|---|---|
+| proverbe | `proverbe.jsonl` din `rowikiquote-20261201` (SHA-256 `fb6d5833…` = al Laboratorului) + `de-scos.tsv` | **483** (= 501 − 18; `scoase_din_lista` 10 / 7 / 1) | 483, **0 diferite**, numerele la fel |
+| teatru | `texte_vechi` pe `rowikisource-20261201` (SHA-256 `485baae8…`), fără `curata_texte` | **7.639** (27 de piese) | 7.639, **0 diferite**, numerele la fel |
+| definiții | texte inventate (6 articole, 2 oameni născuți după 1926 fără deces) | 3 perechi, `in_viata_nascut` 2 | la fel, 0 diferite |
+Definițiile pe Wikipedia nu le-am rulat acum: drumul lor de numărare e cel din 0.1.0 (proba mea 30 / 30), iar scrierea e aceeași
+pentru toate părțile; cifra adevărată o dă rularea de pe TUF (§6c).
+
+**Citirea mea (20 de perechi scrise, sămânța `20270102-proba-mea`, 10 proverbe + 10 teatru):** toate 20 au forma bună (întrebarea și
+răspunsul întregi, fără nume de personaje, fără didascalii, fără text schimbat). De știut pentru Adrian: la proverbe 1 e latinesc cu
+traducerea lui („Dum spiro spero”) și 1 explicație are o greșeală a omului („functioneză”, lăsată: textul e neschimbat); la teatru
+**5 din 10 sunt replici scurte care nu spun nimic fără scenă** („Bravos!” → „Economică...”). MĂSURAT pe cele 7.639: **3.599 (47 %)
+au o replică de cel mult 3 cuvinte** (1.182 de un cuvânt). Nu schimb regula acum; dacă Adrian vrea, o regulă T8 („ambele replici de
+cel puțin 4 cuvinte”, ~4.040 rămase) se poate întâi doar număra (**Î104 (3)**).
+
+### 6c. Pașii pe TUF (Laboratorul; prioritate mică, un fir, fără rețea; ~2–3 minute SOCOTIT, cât M-113 + scrierea ~60 MB)
+```sh
+# aceleași variabile ca la §2; în plus:
+C=$R/categorii/categorii.jsonl                      # cel din rularea §9c a rețetei wikipedia-ro-domenii (M-113)
+L=<hub>/laborator-tuf/biblioteca/perechi-ro/proverbe-vulgare-20270102/de-scos.tsv
+O=~/biblioteca-kronos/perechi-ro/perechi-20270102; P2=~/biblioteca-kronos/perechi-ro/proba-adrian-20270102
+sha256sum $D/articole_plin_v7.jsonl $R/rafturi-fdc52ada/rafturi.tsv $B/potrivire/domenii_c219.tsv $S/raft/curat.jsonl \
+  $P/proverbe.jsonl $B/retete/perechi-ro/piese.tsv $C $L
+(cd $B/unelte/perechi_ro && cargo build --release --offline -q && cargo test --release --offline -q)   # 16 teste
+A="--articole $D/articole_plin_v7.jsonl --rafturi $R/rafturi-fdc52ada/rafturi.tsv --domenii $B/potrivire/domenii_c219.tsv \
+   --categorii $C --in-viata-nasteri --proverbe $P/proverbe.jsonl --proverbe-scoase $L \
+   --texte $S/raft/curat.jsonl --piese $B/retete/perechi-ro/piese.tsv"
+mkdir -p $O $P2
+nice -n 19 $B/unelte/perechi_ro/target/release/perechi_ro $A --scrie $O \
+  --proba-saminta 20270102-adrian --proba-n 10 --proba-iesire $P2 > $O/numaratori.json
+python3 -I $B/unelte/perechi_ro/tests/martor.py $A --scrie /tmp/martor-perechi > /tmp/martor.json
+python3 -I $B/unelte/perechi_ro/tests/compara_scrise.py $O /tmp/martor-perechi
+sha256sum $O/*.jsonl
+```
+**Verificările (scrise înainte de rulare; trebuie să treacă toate):**
+- **V1** sumele: cele de la §2 la fel ca în M-113; `proverbe.jsonl` = `fb6d5833…`; `de-scos.tsv` = cel din hub.
+- **V2** 16 teste verzi.
+- **V3 definiții:** `in_viata_nascut` + `numarate_pe_raft` = **170.699** (M-113) și `numarate_pe_raft` = **165.278**
+  (`total_reuniune.articole` din `viata-20270102/numaratori.json`); `total.perechi` ≤ 50.064 și D08 ≤ 2.575. Predicția mea: definiții
+  **48.000–50.000** (2b scoate mai ales biografii, iar biografiile dau puține perechi: „a fost” nu intră; SOCOTIT), D08 **1.500–2.500**.
+- **V4 proverbe:** `in_lista_de_scos` 18, `scoase_din_lista` {INDOIALA 7, URA 1, VULGAR 10}, `total.perechi` **483**.
+- **V5 teatru:** `total.perechi` = **7.586** (la fel ca M-113: scrierea nu schimbă numărarea).
+- **V6** la fiecare fișier: `randuri` = `total.perechi` al părții, iar `sha256sum` = suma din `scrise`.
+- **V7 martorul:** fiecare număr al martorului e la fel în `numaratori.json` (cheie cu cheie, cu `json.load`; martorul nu scrie
+  `scrise` / `proba`) și `compara_scrise.py` spune **„LA FEL”**.
+- **V8 proba:** `proba_ids.tsv` are 30 de perechi (10 + 10 + 10); `proba.md` se deschide și are 30 de „bine / nu”.
+**În hub vin doar:** `numaratori.json` și `proba_ids.tsv`, în `laborator-tuf/biblioteca/perechi-ro/perechi-20270102/`, plus sumele V1
+și rezultatele V1–V8. **`proba.md` (text public, CC BY-SA) nu intră în hub:** merge la Adrian pe telefon, pe legătura privată, dacă
+centrul și Laboratorul hotărăsc așa (nota centrului 13:01); răspunsurile lui („bine / nu”, pe id) le aduce centrul.

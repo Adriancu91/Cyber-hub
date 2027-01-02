@@ -1,7 +1,8 @@
 //! `perechi_ro`: perechi `Întrebare` / `Răspuns` așezate de un program din text scris de oameni (comanda C-220; Î101, „da”
 //! al centrului 2 ian 10:01). Rețeta: `biblioteca/retete/perechi-ro/RETETA.md`. **Răspunsul e mereu textul omului,
 //! neschimbat** (doar scoaterile scrise mai jos); întrebarea e replica dinainte (teatru) sau un tipar fix de 2–3 cuvinte în
-//! jurul unui nume luat din sursă (definiții, proverbe), numărat separat (`cuvinte_tipar`). Versiunea 0.1 **doar numără**.
+//! jurul unui nume luat din sursă (definiții, proverbe), numărat separat (`cuvinte_tipar`). Versiunea 0.1 doar număra;
+//! **0.2 și scrie perechile** (regulile S1–S4, la sfârșitul fișierului), doar cu `--scrie`; fără opțiunile noi numerele sunt cele din 0.1, la octet (afară de versiune).
 //!
 //! **Definiții (D1–D6)**, pe un articol desfăcut (`text`) cu titlul lui:
 //! - D5 (întâi): titlul începe cu „Listă de” / „Lista ” → `LISTA`; fraza are „se poate referi la” → `DEZAMBIG`; fraza are
@@ -360,3 +361,68 @@ pub fn perechi_teatru(r: &[Replica]) -> Vec<(usize, usize)> {
 
 /// Pragul de acoperire (T7), în miimi.
 pub const ACOPERIRE_MINIMA: u64 = 800;
+
+// ——— scrierea perechilor (0.2.0; nota centrului 2 ian 16:03) ———
+//
+// **S1** fiecare pereche are un id fix, din sursă: definiții `d:<id articol>`, proverbe `p:<rândul din proverbe.jsonl,
+// numărat de la 1>`, teatru `t:<id piesă>:<a câta pereche din piesă, de la 1>`; oricine îl poate reface din aceleași intrări.
+// **S2** un rând JSONL pe pereche, cu cheile în ordinea: `id`, `parte`, `sursa`, [`domenii`], `intrebare`, `raspuns`,
+// `cuvinte_tipar`, [`cu_semn`]; textul e cel al perechii, neschimbat (aceleași reguli ca la numărare).
+// **S3** lista de scos a proverbelor (`rand⇥cod`, dată de cititorul Laboratorului): rândurile din listă nu se scriu și nu se
+// numără la total; se numără pe cod (`scoase_din_lista`). Un cod dat cu `--pastreaza-cod` rămâne (hotărârea centrului).
+// **S4** proba pentru citit: în fiecare parte, cele `n` perechi scrise cu rangul cel mai mic, rangul = SHA-256(`sămânța⇥id`)
+// în hex (ca regula 7 din `numara_domenii`): alegerea nu depinde de ordinea din fișier și se poate reface.
+
+/// S1: id-ul unei perechi de definiție.
+pub fn id_definitie(articol: &str) -> String { let mut s = String::from("d:"); s.push_str(articol); s }
+/// S1: id-ul unei perechi de proverb (rândul din fișier, de la 1).
+pub fn id_proverb(rand: u64) -> String { alloc::format!("p:{rand}") }
+/// S1: id-ul unei perechi de teatru (a câta din piesă, de la 1).
+pub fn id_teatru(piesa: &str, k: usize) -> String { alloc::format!("t:{piesa}:{k}") }
+
+/// O pereche de scris (S2).
+#[derive(Debug, PartialEq, Eq, Clone)]
+pub struct Scrisa { pub id: String, pub parte: &'static str, pub sursa: String, pub domenii: Vec<String>, pub pereche: Pereche, pub cu_semn: Option<bool> }
+
+/// S2: rândul JSONL al unei perechi (fără `\n` la sfârșit).
+pub fn linie_jsonl(s: &Scrisa) -> String {
+    let mut o = String::from("{\"id\": ");
+    o.push_str(&json_sir(&s.id));
+    o.push_str(", \"parte\": ");
+    o.push_str(&json_sir(s.parte));
+    o.push_str(", \"sursa\": ");
+    o.push_str(&json_sir(&s.sursa));
+    if !s.domenii.is_empty() {
+        o.push_str(", \"domenii\": [");
+        for (k, d) in s.domenii.iter().enumerate() { if k > 0 { o.push_str(", "); } o.push_str(&json_sir(d)); }
+        o.push(']');
+    }
+    o.push_str(", \"intrebare\": ");
+    o.push_str(&json_sir(&s.pereche.intrebare));
+    o.push_str(", \"raspuns\": ");
+    o.push_str(&json_sir(&s.pereche.raspuns));
+    o.push_str(&alloc::format!(", \"cuvinte_tipar\": {}", s.pereche.cuvinte_tipar));
+    if let Some(c) = s.cu_semn { o.push_str(if c { ", \"cu_semn\": true" } else { ", \"cu_semn\": false" }); }
+    o.push('}');
+    o
+}
+
+/// S3: lista de scos a proverbelor: rânduri `rand⇥cod`; `#` = comentariu; antetul (`rand⇥cod`) și rândurile stricate sar.
+pub fn citeste_scoase(t: &str) -> Vec<(u64, String)> {
+    let mut o = Vec::new();
+    for l in t.lines() {
+        let l = l.trim_end_matches('\r');
+        if l.trim().is_empty() || l.starts_with('#') { continue; }
+        let mut c = l.split('\t');
+        let (Some(r), Some(cod)) = (c.next(), c.next()) else { continue };
+        if let Ok(n) = r.trim().parse::<u64>() { o.push((n, String::from(cod.trim()))); }
+    }
+    o
+}
+
+/// S4: indicii celor `n` id-uri cu rangul cel mai mic, în ordinea rangului.
+pub fn alege_proba(saminta: &str, ids: &[String], n: usize) -> Vec<usize> {
+    let mut r: Vec<(String, usize)> = ids.iter().enumerate().map(|(i, id)| (numara_domenii::rang(saminta, id), i)).collect();
+    r.sort();
+    r.into_iter().take(n).map(|x| x.1).collect()
+}
