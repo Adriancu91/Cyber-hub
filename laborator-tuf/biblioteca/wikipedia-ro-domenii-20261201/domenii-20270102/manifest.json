@@ -1,0 +1,20 @@
+{
+  "format": "taie_domenii",
+  "versiune": "0.1.0",
+  "citite": 551002, "randuri_stricate": 0, "fara_rand_raft": 0, "in_afara": 380303, "in_viata_nascut": 5421,
+  "semne_gol": 228647,
+  "total": {"articole": 165278, "cuvinte": 91046819, "cioturi": 49721, "in_w2": 146316, "calitate": 351},
+  "articole.jsonl": {"articole": 121328, "cuvinte": 51605248, "cioturi": 40333, "in_w2": 113432, "calitate": 121},
+  "cu_goluri.jsonl": {"articole": 43950, "cuvinte": 39441571, "cioturi": 9388, "in_w2": 32884, "calitate": 230},
+  "pe_domeniu": {
+    "D01-povesti-proverbe-talc": {"articole.jsonl": {"articole": 670, "cuvinte": 341801, "cioturi": 63, "in_w2": 622, "calitate": 1}, "cu_goluri.jsonl": {"articole": 153, "cuvinte": 251657, "cioturi": 4, "in_w2": 132, "calitate": 1}},
+    "D02-rationament-filosofie": {"articole.jsonl": {"articole": 5742, "cuvinte": 4191284, "cioturi": 688, "in_w2": 4747, "calitate": 4}, "cu_goluri.jsonl": {"articole": 2277, "cuvinte": 3229591, "cioturi": 112, "in_w2": 1887, "calitate": 19}},
+    "D03-cultura-generala-fapte": {"articole.jsonl": {"articole": 35779, "cuvinte": 23483797, "cioturi": 5145, "in_w2": 32380, "calitate": 70}, "cu_goluri.jsonl": {"articole": 9434, "cuvinte": 14881596, "cioturi": 531, "in_w2": 7901, "calitate": 92}},
+    "D04-fizica-chimie-stiinta-de-baza": {"articole.jsonl": {"articole": 31102, "cuvinte": 7227877, "cioturi": 21369, "in_w2": 29859, "calitate": 11}, "cu_goluri.jsonl": {"articole": 10448, "cuvinte": 5672214, "cioturi": 6064, "in_w2": 4223, "calitate": 44}},
+    "D05-geografie": {"articole.jsonl": {"articole": 36097, "cuvinte": 12203554, "cioturi": 10112, "in_w2": 34655, "calitate": 29}, "cu_goluri.jsonl": {"articole": 9014, "cuvinte": 9988257, "cioturi": 533, "in_w2": 8278, "calitate": 57}},
+    "D06-natura": {"articole.jsonl": {"articole": 15389, "cuvinte": 8545000, "cioturi": 3042, "in_w2": 12911, "calitate": 25}, "cu_goluri.jsonl": {"articole": 2650, "cuvinte": 4353986, "cioturi": 172, "in_w2": 2106, "calitate": 30}},
+    "D07-socializare-oameni-impreuna": {"articole.jsonl": {"articole": 6830, "cuvinte": 5248372, "cioturi": 704, "in_w2": 5689, "calitate": 3}, "cu_goluri.jsonl": {"articole": 2424, "cuvinte": 4048660, "cioturi": 88, "in_w2": 2012, "calitate": 24}},
+    "D08-biografii": {"articole.jsonl": {"articole": 17238, "cuvinte": 9449404, "cioturi": 2640, "in_w2": 16605, "calitate": 9}, "cu_goluri.jsonl": {"articole": 22791, "cuvinte": 16967417, "cioturi": 2476, "in_w2": 19811, "calitate": 89}},
+    "D09-credinta-religie": {"articole.jsonl": {"articole": 10386, "cuvinte": 6232353, "cioturi": 1435, "in_w2": 9578, "calitate": 10}, "cu_goluri.jsonl": {"articole": 4402, "cuvinte": 4506672, "cioturi": 785, "in_w2": 3419, "calitate": 28}}
+  }
+}
