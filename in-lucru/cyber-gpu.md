@@ -1,1 +1,1 @@
-liber · terminat 2027-01-02 04:42 (sesiunea 573) · următorul pas: nimic în coadă; PB-1 (M / B / B′ / C, regula `pb1_verdict::judge` cu R89-3 și R90-1…3) la comanda rândului 3, cu forma OS „start din punct, încălzire 200, rată fixă”; proba 20 × 768 după candidat; F7N după 5 ian
+ocupat · început 2027-01-02 06:08 · sarcina: R91-1 (S271-NOTE-573 §4): oprirea B/B′ de pază sau nefinit → NU; lista câmpurilor Arm din raport · estimat gata: 07:30
