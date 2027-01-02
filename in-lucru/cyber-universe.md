@@ -1,1 +1,1 @@
-liber · terminat 2027-01-02 08:37 · următorul pas: P6-741 discul (cifra de pe stație, după 5 ian); rândul `pb1 brat …` (R92-2) doar cu comanda PB-1 (rândul 3, după 5 ian); noaptea 3 (B) pe un candidat cu P6-739 + P6-754 + P6-757 + P6-760 (+ P6-762/763/765); RO77-2 (cu ștergere aprobată)
+ocupat · început 2027-01-02 10:40 · sarcina: P6-766 predarea Navigator 98 (cyber_js put + preludiul cyber_pagina, la octet) + predarea cyber-gpu 576 citită · estimat gata: 11:40
