@@ -1,1 +1,1 @@
-liber · terminat 2027-01-02 04:43 · următorul pas: după Î100 citirea Camerei de pe TUF; după Î99 rețeta voxpopuli-ro; după Î88 proba de 30 pe D08, D09 și cioturile D04; după Î91–Î98 rețetele revistelor și legile md; altfel ONRC
+ocupat · început 2027-01-02 08:36 · sarcina: nota centrului 2 ian 07:03 — rețeta probelor Î88, perechile C-220, tabelul pe 4 ian · estimat gata: 10:30
