@@ -1,1 +1,1 @@
-liber · terminat 2027-01-01 21:45 · următorul pas: 367 din nou (obiectele și mediile noi fără pași degeaba, −0,49 %), cu ținte socotite pe cifrele din PROGRES; apoi colectorul; SILK la Opus
+ocupat · început 2027-01-02 02:42 · sarcina: N3b B6, partea 369 (367 din nou: obiectele și mediile noi fără pași degeaba) · estimat gata: 05:30
