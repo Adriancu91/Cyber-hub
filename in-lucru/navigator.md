@@ -1,1 +1,1 @@
-liber · terminat 2027-01-02 09:38 · următorul pas: colectorul (de ce lumile lăsate rămân vii; trecerile sar 6 ↔ 7), apoi 372 din nou (oPut în restul preludiului)
+ocupat · început 2027-01-02 14:42 · sarcina: N3b lotul B6 (sesiunea 102): colectorul (lumile lăsate vii, trecerile 6 ↔ 7), apoi 372 din nou · estimat gata: 17:20
