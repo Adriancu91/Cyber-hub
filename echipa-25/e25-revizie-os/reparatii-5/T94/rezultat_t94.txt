@@ -1,0 +1,25 @@
+la fel  · F1 getter · pornire gol · {"get":"function","set":"undefined","enumerable":true,"configurable":true}
+la fel  · F1 getter · pornire accesorVechi · {"get":"function","set":"undefined","enumerable":true,"configurable":true}
+la fel  · F1 getter · pornire valoareVeche · {"get":"function","set":"undefined","enumerable":true,"configurable":true}
+la fel  · F1 getter · pornire neconfigurabil · arunca TypeError
+la fel  · F1 getter+setter · pornire gol · {"get":"function","set":"function","enumerable":true,"configurable":true}
+la fel  · F1 getter+setter · pornire accesorVechi · {"get":"function","set":"function","enumerable":true,"configurable":true}
+la fel  · F1 getter+setter · pornire valoareVeche · {"get":"function","set":"function","enumerable":true,"configurable":true}
+la fel  · F1 getter+setter · pornire neconfigurabil · arunca TypeError
+la fel  · F1 doar enumerable · pornire gol · {"get":"function","set":"undefined","enumerable":true,"configurable":true}
+la fel  · F1 doar enumerable · pornire accesorVechi · {"get":"function","set":"undefined","enumerable":true,"configurable":true}
+la fel  · F1 doar enumerable · pornire valoareVeche · {"get":"function","set":"undefined","enumerable":true,"configurable":true}
+la fel  · F1 doar enumerable · pornire neconfigurabil · arunca TypeError
+la fel  · F2 constanta · pornire gol · {"value":7,"writable":false,"enumerable":true,"configurable":false,"get":"undefined","set":"undefined"}
+la fel  · F2 constanta · pornire accesorVechi · {"value":7,"writable":false,"enumerable":true,"configurable":true,"get":"undefined","set":"undefined"}
+la fel  · F2 constanta · pornire valoareVeche · {"value":7,"writable":true,"enumerable":true,"configurable":true,"get":"undefined","set":"undefined"}
+la fel  · F2 constanta · pornire neconfigurabil · arunca TypeError
+la fel  · F2 toStringTag · pornire gol · {"value":"N","writable":false,"enumerable":false,"configurable":true,"get":"undefined","set":"undefined"}
+la fel  · F2 toStringTag · pornire accesorVechi · {"value":"N","writable":false,"enumerable":false,"configurable":true,"get":"undefined","set":"undefined"}
+la fel  · F2 toStringTag · pornire valoareVeche · {"value":"N","writable":true,"enumerable":false,"configurable":true,"get":"undefined","set":"undefined"}
+la fel  · F2 toStringTag · pornire neconfigurabil · arunca TypeError
+la fel  · F2 expose · pornire gol · {"value":"C","writable":true,"enumerable":false,"configurable":true,"get":"undefined","set":"undefined"}
+la fel  · F2 expose · pornire accesorVechi · {"value":"C","writable":true,"enumerable":false,"configurable":true,"get":"undefined","set":"undefined"}
+la fel  · F2 expose · pornire valoareVeche · {"value":"C","writable":true,"enumerable":false,"configurable":true,"get":"undefined","set":"undefined"}
+la fel  · F2 expose · pornire neconfigurabil · arunca TypeError
+cazuri 24, diferite 0

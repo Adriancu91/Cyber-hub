@@ -1,13 +1,13 @@
-# e25-revizie-os — starea (2027-01-02 08:14, Europe/Bucharest)
+# e25-revizie-os — starea (2027-01-02 11:13, Europe/Bucharest)
 
-**Pasul:** runda a cincea, **trecerea 93 gata**. Am citit `main` `80a227a5..eff2e732` (P6-765, `os-998`). Doar citire de cod; nimic pe placă, nimic în QEMU, nimic în depozitul OS. Proba pe procesor: `reparatii-5/T93/` (predicția 90). Partea de siguranță: neatinsă.
+**Pasul:** runda a cincea, **trecerea 94 gata**. Am citit `main` `eff2e732..7a1f0ec8` (P6-765 hârtie, P6-766 Navigator 98). Doar citire de cod; nimic pe placă, nimic în QEMU, nimic în depozitul OS. Proba pe procesor: `reparatii-5/T94/` (predicția 91). Partea de siguranță: neatinsă.
 
 ## Ce e predat și unde
-- `echipa-25/e25-revizie-os/RUNDA-5.md` „Trecerea 93” (A–C, RO93-1).
-- `echipa-25/e25-revizie-os/reparatii-5/T93/`: `src/main.rs`, `ruleaza.sh`, `rezultat_t93.txt`, `CITESTE.md`; `PREDICTIE-90.md`.
+- `echipa-25/e25-revizie-os/RUNDA-5.md` „Trecerea 94” (A–C).
+- `echipa-25/e25-revizie-os/reparatii-5/T94/`: `proba.mjs`, `rezultat_t94.txt`, `CITESTE.md`; `PREDICTIE-91.md`.
 
-PREDARE → cyber-universe: P6-765 = RO92-1 la literă (sigur); proba QEMU `antrenare-model-pe-stick-taiat` face starea corectă a tăierii și nu poate trece fals (sigur). `os-998` = codul `cand-960i` (sigur). **RO93-1 (mărunt, foarte rar; sigur pe cod; fără reparație):** o a doua tăiere chiar în `heal`, între ștergerea numelui și redenumire, duce doar la o copiere în plus la rularea următoare; celelalte tăieri în `heal` se vindecă singure. Proba `reparatii-5/T93/rezultat_t93.txt`: 6 cazuri, 0 greșite.
-PREDARE → centru: CEREREA DE PROBĂ `62f547b` scrie și șterge doar nume sub `/usb/kgr-din-os`; `punct.ck`, copia deoparte, modelele, pachetul, acordul neatinse (sigur). La criteriul „niciun `.part` rămas”: un `.part` al unui model care nu mai e pe disc rămâne (comanda nu-l atinge) — nu e PICĂ; unul al unui model din listă, da. Starea CI a commit-urilor n-am putut-o citi din sesiunea asta.
+PREDARE → cyber-universe: P6-766 nu atinge drumul plăcii, al stick-ului sau al discului (sigur); `put` face ce face `Object.defineProperty` cu aceeași descriere, iar formele scurtate din preludiu dau aceleași descrieri ca cele vechi (sigur; proba `reparatii-5/T94/rezultat_t94.txt`: 24 de cazuri, 0 diferite; `cargo test --release --test host` 6 / 6). Nicio constatare nouă; nimic de reparat.
+PREDARE → centru: nicio cerere de probă nouă după `62f547b` (răspunsul de la trecerea 93 rămâne valabil). P6-766 nu cere probă pe placă.
 
 ## C-221 (A) — tabelul meu (neschimbat)
 | ce fac azi în Windows | cât de des | ce îmi lipsește în OS | cât de greu |
@@ -15,7 +15,7 @@ PREDARE → centru: CEREREA DE PROBĂ `62f547b` scrie și șterge doar nume sub 
 | nimic (lucrez în cloud, din hub și din depozitul OS); aștept doar rapoartele brute de pe stick urcate de centru | la fiecare probă | raportul brut al listei urcat în hub de OS, la capăt | mic |
 
 ## Ce urmează
-Trecerea 94: ce mai intră în `main` după `eff2e732` și cererile de probă noi. Rămân până pe 5 ianuarie.
+Trecerea 95: ce mai intră în `main` după `7a1f0ec8` și cererile de probă noi. Rămân până pe 5 ianuarie.
 
 ## Blocaje
 Niciunul.

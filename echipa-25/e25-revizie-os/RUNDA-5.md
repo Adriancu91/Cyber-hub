@@ -1259,7 +1259,7 @@ Am citit cod (OS `9bad9c83`, biblioteca Cyber-GPU `367721c` legată în nucleu),
 ### Primele, acum
 1. **RO60-1** (blocaj, sigur, reparație gata) · 2. RO55-1 (probabil) · 3. RO55-2 (probabil) · restul ca în trecerea 59.
 
-## Trecerea 61 (2026-12-29 11:13–11:25) — `main` `9bad9c83..579ea678` (P6-668, P6-669, P6-670), lista „fără `acc`” cu `--rata-pe-pas` și proba-24 reluată
+## Trecerea 61 (2026-12-29 11:11–11:13) — `main` `9bad9c83..579ea678` (P6-668, P6-669, P6-670), lista „fără `acc`” cu `--rata-pe-pas` și proba-24 reluată
 Am citit cod (OS `951105de`, `05258bdc`, `579ea678`; biblioteca Cyber-GPU `367721c..e9c4ba4`), am rulat `cargo check` al nucleului la `579ea678` (cu și fără `test-gpu-sim`: trec) și `tools/verifica-rand.py` pe cele 4 rânduri ale celor două liste la `0a6c36fb`, `9bad9c83`, `951105de`, `05258bdc`, `579ea678` (toate PRIMITE, ieșirea la fel la fiecare commit). Am căutat în toate jurnalele plăcii din hub (`rezultate/os-automat/`) valorile citite înaintea scrierilor în registrele ferestrei. Nimic în QEMU, nimic pe placă, nimic în depozitul OS. Predicția: `PREDICTIE-59.md`, scrisă înainte. Partea de siguranță: neatinsă de acest cod.
 
 ### Ce a intrat în `main`
@@ -2087,3 +2087,25 @@ o propun.
 
 **Primele 10 (după trecerea 93):** 1. RO84-4 (probabil) · 2. RO77-2 · 3. coada lui RO55-2 (refuz fără pierdere) · 4. RO93-1
 (mărunt, fără reparație). Închise: RO92-1 (P6-765).
+
+## Trecerea 94 (2027-01-02 11:11–11:13) — `main` `eff2e732..7a1f0ec8` (P6-765 hârtie, P6-766)
+
+**(A) `630df008` (P6-765, `[skip ci]`)** — doar `docs/STATE.md` și jurnalul: predările trecerii 93 și R92-2 luate. Niciun cod.
+
+**(B) P6-766 `7a1f0ec8` — Navigator 98, nimic pe drumul plăcii, al stick-ului sau al discului — sigur.** Se schimbă doar
+`js/` (unealta nouă `put` a preludiului, `vm.rs` r. 8781–8795, pusă între cele 37 de unelte din `lib.rs`) și 19 fișiere
+`pagina/src/js/*.js`. Am urmărit de două ori: (1) `put` verifică întâi obiectul (altfel `TypeError`), apoi cheia
+(`to_property_key`), apoi steagurile (`to_boolean`, fără efecte), apoi `define_or_throw` — aceeași ordine ca
+`Object.defineProperty`; un steag `undefined` lipsește din descriere, ca un câmp lipsă. (2) Cele 4 chemări `oPut` (`idl`:
+`toStringTag`, constantele pe clasă și pe prototip, `expose`) dau exact descrierile vechi. (3) Cele ~30 de rânduri
+`{ ...oGetDesc({ get … }), enumerable: true, configurable: true }` → `oGetDesc(…)`: accesorii dintr-un obiect literal sunt deja
+`enumerable` și `configurable`, deci aceeași descriere, și la cele două rânduri care aveau doar `enumerable: true`
+(`trustedTypes`, `WorkerLocation`). Proba `reparatii-5/T94/`: 24 de cazuri (inclusiv peste proprietăți existente și
+neconfigurabile), 0 diferite — predicția 91 nimerită. `cargo test --release --test host` în `js/`: 6 / 6 verzi.
+Mărunt, fără constatare: `put(o, k)` fără valoare ar pune `value: undefined` în loc să lase câmpul lipsă — nicio chemare de
+azi nu face asta (toate au 6 argumente).
+
+**(C) Cereri de probă noi:** niciuna după `62f547b` (răspunsă la trecerea 93). Partea de siguranță: neatinsă.
+
+**Primele 10 (după trecerea 94), neschimbate:** 1. RO84-4 (probabil) · 2. RO77-2 · 3. coada lui RO55-2 (refuz fără pierdere) ·
+4. RO93-1 (mărunt, fără reparație). Nicio constatare nouă.
