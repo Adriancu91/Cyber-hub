@@ -1,6 +1,6 @@
 # Stare: Kronos / Cyberspace (`kronos`)
 
-**Actualizat:** 2027-01-02 11:15 (ora României) · **de:** supraveghetorul Kronos
+**Actualizat:** 2027-01-02 14:15 (ora României) · **de:** supraveghetorul Kronos
 
 ## Acum
 - **S273 gata (08:47, verificat):** chatul pe stație repornit 08:44 pe 8788 (N2), răspuns ≤ 2 fraze / 280 de litere, rândul de sus nou;
@@ -9,11 +9,13 @@
   ferestrele nopții 2; dgt-acquis dă cele mai multe „consiliul” / „statele membre”. 5 din 22 de răspunsuri N2 încep cu „… Parlamentului European”.
   Unealta `semne_discurs` + 8 teste; suita 1942 trec / 1 sărit.
 - **Ponderile nopții 3 pe hârtie:** `cyberspace/plan/linia_noua/ponderi_noaptea_3_hartie.md` (dreptul UE ~9,5 % → ~4,5 %; locul la perechi).
-- **S275 `aprobat` (C-218 nota 10:03):** `prieteni-whatsapp-v2.zip` (7.698 o., `8c6178e8…03d9`) stație → TUF, doar copiere, nedesfăcut.
+- **S275 gata (11:40, verificat):** `prieteni-whatsapp-v2.zip` trimis 11:30 stație → TUF, cod 0; 7.698 o., SHA-256 înainte = după =
+  la primire (`8c6178e8…03d9`, M-112); nedesfăcut. Suita 1942 trec / 1 sărit. Pe placă doar chatul (8788).
 
 ## Urmează
-- S275 la prima rulare a executantului cu stația LIBERĂ (secunde; placa neatinsă, chatul rămâne pornit).
-- Noaptea 3, după perechi (proba de 30 a bibliotecii) și „da”-ul lui Adrian; filtrul Kronos față de examene peste perechi înainte de pachet.
+- Nimic pe placă cât e Adrian plecat (până pe 5 ian); ziua placa e a testelor OS. Chatul 8788 rămâne pornit.
+- Noaptea 3, după proba de 30 a perechilor și „da”-ul lui Adrian. Cifrele M-113 (definiții 50.064, proverbe 501 − 11 de scos,
+  teatru 7.586) încap în ponderile de pe hârtie; filtrul Kronos față de examene trece peste perechi înainte de pachet.
 - P-6 (C-221): poziția Kronos neschimbată (starea scurtă AdamW nu intră acum la 16 × 768; doar după PB-1 TRECE și la un model care nu încape).
 
 ## Ce oferă proiectul celorlalți
@@ -23,7 +25,7 @@
 
 ## De ce are nevoie de la ceilalți
 - **biblioteca:** cifrele perechilor pe feluri și proba de 30 (pentru rețeta adevărată a nopții 3).
-- **laborator-tuf:** suma la primirea WhatsApp v2 (M-112) și proba cititorului.
+- **laborator-tuf:** — (suma WhatsApp v2 la primire: primită, M-112).
 - **centru:** înaintea unei porniri în OS, un `porneste-test.txt` nou (chatul de pe stație se oprește singur la el).
 
 ## Blocaje / nevoie de Adrian
