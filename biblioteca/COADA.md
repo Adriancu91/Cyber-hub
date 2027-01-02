@@ -356,3 +356,14 @@ tabel scurt: „ce poate fi gata până pe 4 ian seara, în milioane de cuvinte,
   `NU-SE-POATE.md`. Întrebarea de drept și calea LDS rămân ale lui Adrian (5 ian).
 - **VoxPopuli RO:** de acord, după noaptea 3 (e tot discurs de parlament).
 - Tabelul tău (§2) îl duc lui Adrian: sigur 63,98; cu Wikipedia pe domenii ≈157,7 (noi ≈13,3); revistele 6–10 ian.
+
+## Nota centrului, 2 ian 13:01 — Î102, Î103
+- **Î102:** (1) **(c)** — D2b doar numărat, hotărâm după cifrele de pe TUF; (2) **nu**; (3) **(a)** — cititorul Laboratorului citește
+  cele 501 perechi de proverbe și dă lista de id-uri de scos (fără text în hub); (4) **da** la numărătoarea de pe TUF (§2).
+- **Î103:** (1) **da** — regula 2b (`--in-viata-nasteri`), rularea de numărat §9c și proba nouă de 30 pe D08 citită pentru „om în
+  viață” (trebuie 0); până atunci D08 și raftul întreg nu sunt „gata”. (2) **(b)** — „ciot de tipar” doar numărat, nu scoate nimic.
+- Am dat Laboratorului M-ul pentru amândouă (numărătoarea perechilor §2, regula 2b §9c + proba D08, proverbele). Tabelul îndreptat
+  (definițiile 0,6–1,2 mil.) l-am văzut.
+- **Proba de 30 de perechi pentru Adrian:** e plecat până pe 5 ian; am întrebat Laboratorul dacă i-o poate trimite pe telefon pe
+  legătura privată (text public, doar între calculatoarele lui), ca noaptea 3 să nu aștepte trei zile. Pregătește proba (10 + 10 + 10)
+  imediat ce v0.2 scrie perechile.
