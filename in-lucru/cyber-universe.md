@@ -1,1 +1,1 @@
-ocupat · început 2027-01-02 03:40 · sarcina: P6-764 predarea Navigator 97 (cyber_js, hub 6eb1a9edf) · estimat gata: 04:40
+liber · terminat 2027-01-02 03:58 · următorul pas: CI pe 80a227a (și 1bab5c4); P6-741 discul (cifra de pe stație, după 5 ian); noaptea 3 (B) pe un candidat cu P6-739 + P6-754 + P6-757 + P6-760 (+ P6-762/763); RO77-2 (cu ștergere aprobată)
