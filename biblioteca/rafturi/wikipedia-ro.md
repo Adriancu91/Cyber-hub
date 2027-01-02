@@ -176,6 +176,6 @@ nu e grabă. **Recomand (a) acum.**
 - **Rămân (MĂSURAT, M-113):** 165.278 de articole, 91.046.819 cuvinte (12.964.517 noi față de W2), pe D01–D09.
 - **Probele citite (4 × 30, după §8e, scrise înainte):** cioturi D04 30 / 30 nescoase; D08 (după 2b) 29 / 30 și 0 oameni în viață;
   D09 30 / 30; TOTAL 29 / 30 (+ 2 oameni în viață, scoși acum de 2b). Pe coduri: SCOT — RUPT 1, GOL 1; SEMN — GRESIT 18, DELICAT 10,
-  ALTUL 8, VECHI 4, GAURA 4 (D04); 0 `MASINA`, 0 `LIMBA`, 0 `URAT`, 0 `OAMENI` în citirea mea (Laboratorul: MASINA 1, MARCAJ 2, GOL 2 din 105).
+  ALTUL 8, VECHI 4, GAURA 4 (D04); 0 `MASINA`, 0 `LIMBA`, 0 `URAT`, 0 `OAMENI` în citirea mea (Laboratorul, pe textul v7 și cu proba D08 veche: MASINA 1–2, MARCAJ 2, GOL 1 din 105).
   Potrivirea cu Laboratorul pe „scos / nescos”: ≥ 27 / 30 la fiecare grup. **Peste 9 din 10 curate (nescoase) la toate grupurile.**
 - **Starea:** „numărat” + „tăiat” după rularea §10c a rețetei (`retete/wikipedia-ro-domenii/RETETA.md`); **„gata” cerut centrului (Î105)**.
