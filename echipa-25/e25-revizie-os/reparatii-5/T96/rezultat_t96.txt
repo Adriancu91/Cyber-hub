@@ -1,0 +1,9 @@
+Proba T96 (trecerea 96), 2027-01-02, pe procesor, clona OS main c4d2db3a (doar citire; cargo scrie doar in target/).
+1. RO95-1.diff aplicat pe cb059b70 -> ci.yml identic la octet cu 8c78e28a (P6-768):
+   sha256 4c28b58889bb379c03dffcf5934213906db7a5d3a3124a6fa52706cbd42789a7 (amandoua)
+2. proba T95 pe ci.yml din c4d2db3a: limita jobului 290 min; 2 parti cu un singur scenariu lung;
+   REZULTAT: 0 / 6 cu jobul taiat inaintea mesajului scenariului
+3. P6-769 (8c78e28a..8b7f0c5a): 53 de fisiere, 0 in afara js/ pagina/ docs/
+4. js: cargo test --release -> 1 + 1 + 64 + 6 + 5 + 9 = 86 verzi, 0 picate
+   pagina: cargo test --release --test pagina closed_frames -> closed_frames_go_at_once_unless_held ... ok
+Predictia 93: 4 / 4 nimerite.

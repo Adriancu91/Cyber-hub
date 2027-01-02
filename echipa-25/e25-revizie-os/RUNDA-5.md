@@ -2134,3 +2134,27 @@ cere ca mai multe să-și atingă limita deodată — nu o socotesc constatare. 
 
 **Primele 10 (după trecerea 95):** 1. RO84-4 (probabil) · 2. RO77-2 · 3. coada lui RO55-2 (refuz fără pierdere) ·
 4. RO93-1 (mărunt, fără reparație) · 5. RO95-1 (mărunt, probabil, reparația gata).
+
+## Trecerea 96 — `main` `cb059b70..c4d2db3a` (P6-768, P6-769), 2027-01-02 17:10–17:16
+
+**(A) `caac482c` și `c4d2db3a` (`[skip ci]`)** — doar `docs/STATE.md` și jurnalul. Niciun cod.
+
+**(B) P6-768 `8c78e28a` = RO95-1 la literă — sigur.** `ci.yml` r. 170–174: `timeout-minutes` 250 → 290 și comentariul;
+`RO95-1.diff` aplicat pe `cb059b70` dă același fișier la octet (sha256 `4c28b588…`). Proba T95 pe `main` de acum: 0 / 6.
+Nimic pentru placă, stick sau disc.
+
+**(C) P6-769 `8b7f0c5a` (predarea Navigator 99) — doar `js/` și `pagina/`, nimic pe drumul plăcii, al stick-ului sau al
+discului — sigur** (53 de fișiere, 0 în afara `js/`, `pagina/`, `docs/`; urmărit de două ori: `--stat` și `--name-only`).
+Am citit colectorul nou (`js/src/vm.rs` `gc`, `take_groups`; `pagina/src/unused.rs` `closed_groups`): grupurile cu un
+obiect atins sunt puse la loc în listă, cele neatinse rămân scoase și se eliberează în același pas (urmărit pe `mark`:
+grupul se golește în `vals` când un obiect al lui e marcat, și după faza WeakMap). Lista (`X.wrappers`) e una singură,
+comună tuturor lumilor (`X ??= …`, `00-baza.js` r. 21), ținută de lumea paginii, deci `group_list` nu rămâne spre un obiect
+eliberat — probabil (nu e rădăcină în `mark`, dar lumea 0 nu se eliberează niciodată, `release_realm` r. 8147). Costul:
+`closed_groups` parcurge documentele închise la fiecare trecere a colectorului, dar trecerile vin la ≥ 200.000 de alocări
+(`GC_MIN`) — nu o socotesc constatare. `js` 86 verzi și testul nou `closed_frames_go_at_once_unless_held` trec și aici
+(`reparatii-5/T96/`, predicția 93: 4 / 4).
+
+**(D) Cereri de probă noi:** niciuna după `62f547b`. Partea de siguranță: neatinsă. **Constatări noi: niciuna.**
+
+**Primele 10 (după trecerea 96):** 1. RO84-4 (probabil) · 2. RO77-2 · 3. coada lui RO55-2 (refuz fără pierdere) ·
+4. RO93-1 (mărunt, fără reparație). (RO95-1 închis de P6-768.)
