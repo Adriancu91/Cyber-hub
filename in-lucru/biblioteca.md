@@ -1,1 +1,1 @@
-liber · terminat 2027-01-02 09:20 · următorul pas: după M-ul probelor Î88 citirea celor 120 de articole (§8d–§8e); după Î101 unealta perechi_ro; altfel rețeta legilor md v0.5 (Î98) și revistele (Î91–Î97)
+ocupat · început 2027-01-02 12:36 · sarcina: nota centrului 2 ian 10:01 — unealta perechi_ro (doar numără), Camera în NU-SE-POATE, hotărârile · estimat gata: 14:00
