@@ -1,1 +1,1 @@
-liber · terminat 2027-01-02 07:12 (sesiunea 574) · următorul pas: nimic în coadă; PB-1 (M / B / B′ / C, regula `pb1_verdict::judge_stops` cu R89-3, R90-1…3, R91-1, rândul `pb1 brat …`) la comanda rândului 3, cu forma OS „start din punct, încălzire 200, rată fixă”; proba 20 × 768 după candidat; F7N după 5 ian
+ocupat · început 2027-01-02 08:08 · sarcina: C-221 nota 07:03 (1) — P-5 citit, pasul următor pe hârtie în stare · estimat gata: 08:50
