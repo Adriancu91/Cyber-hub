@@ -10,6 +10,9 @@ Planul și pragurile: `navigator/js/docs/PLAN-N3b.md` (aprobat de centru, C-199,
 - Comanda, din `navigator/pagina/`: `cargo run --release --example wpt -- <copia WPT> dom/nodes`.
 - Pragurile: B1 = `dom/nodes` ≥ 50 %; B2 = `dom/events` ≥ 50 %.
 
+## Sesiunea 100 (2 ian 2027)
+Un lot (partea 369, = 367 luată din nou), cu rândul și ținta scrise înainte de cod, **păstrat**: toate trei țintele atinse. Pagina cu multe lumi, în `callgrind`: **6,0185 → 5,9916 miliarde** (**−0,45 %**); `Vm::alloc` 145,4 → 128,3 milioane, `Vm::alloc_env` 87,2 → 79,8. Pe ceas, nu mai încet (mediana 1,012 → 1,010 s). test262 48 954 / 48 974, testele proprii verzi (85 + 260), construirea pentru nucleu merge. Căutat după lotul următor (colectorul, `malloc`, tabelele de proprietăți, pașii mașinii): nimic peste −0,4 % fără o schimbare mai mare; notat în stare.
+
 ## Sesiunea 99 (1 ian 2027)
 Trei loturi (părțile 366, 367, 368), fiecare cu rândul și ținta scrise înainte de cod: 366 și 367 scoase (câte o țintă ratată; 367 a arătat un câștig adevărat, −0,49 % pe total, de luat din nou cu ținte socotite mai bine), **368 păstrată**. Pagina cu multe lumi, în `callgrind`: **6,0283 → 6,0188 miliarde** (**−0,16 %**; programul de la început dă aceeași cifră la două rulări). Pe ceas în zgomot. test262 48 954 / 48 974, testele proprii verzi (84 + 260), construirea pentru nucleu merge.
 
